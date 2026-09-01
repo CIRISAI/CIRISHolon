@@ -269,92 +269,47 @@ impl AtomWorld {
                 s
             }
             Preset::LiH => {
-                let s = holon_render::generate_pair_table(
-                    &mut self.sim,
-                    LITHIUM,
-                    HYDROGEN,
-                    64,
-                );
+                let s = holon_render::generate_pair_table(&mut self.sim, LITHIUM, HYDROGEN, 64);
                 self.setup_dimer(LITHIUM, HYDROGEN);
                 s
             }
             Preset::HF => {
-                let s = holon_render::generate_pair_table(
-                    &mut self.sim,
-                    HYDROGEN,
-                    FLUORINE,
-                    64,
-                );
+                let s = holon_render::generate_pair_table(&mut self.sim, HYDROGEN, FLUORINE, 64);
                 self.setup_dimer(HYDROGEN, FLUORINE);
                 s
             }
             Preset::Li2 => {
-                let s = holon_render::generate_pair_table(
-                    &mut self.sim,
-                    LITHIUM,
-                    LITHIUM,
-                    64,
-                );
+                let s = holon_render::generate_pair_table(&mut self.sim, LITHIUM, LITHIUM, 64);
                 self.setup_dimer(LITHIUM, LITHIUM);
                 s
             }
             Preset::N2 => {
-                let s = holon_render::generate_pair_table(
-                    &mut self.sim,
-                    NITROGEN,
-                    NITROGEN,
-                    64,
-                );
+                let s = holon_render::generate_pair_table(&mut self.sim, NITROGEN, NITROGEN, 64);
                 self.setup_dimer(NITROGEN, NITROGEN);
                 s
             }
             Preset::F2 => {
-                let s = holon_render::generate_pair_table(
-                    &mut self.sim,
-                    FLUORINE,
-                    FLUORINE,
-                    64,
-                );
+                let s = holon_render::generate_pair_table(&mut self.sim, FLUORINE, FLUORINE, 64);
                 self.setup_dimer(FLUORINE, FLUORINE);
                 s
             }
             Preset::CO => {
-                let s = holon_render::generate_pair_table(
-                    &mut self.sim,
-                    CARBON,
-                    OXYGEN,
-                    64,
-                );
+                let s = holon_render::generate_pair_table(&mut self.sim, CARBON, OXYGEN, 64);
                 self.setup_dimer(CARBON, OXYGEN);
                 s
             }
             Preset::He2 => {
-                let s = holon_render::generate_pair_table(
-                    &mut self.sim,
-                    HELIUM,
-                    HELIUM,
-                    64,
-                );
+                let s = holon_render::generate_pair_table(&mut self.sim, HELIUM, HELIUM, 64);
                 self.setup_dimer(HELIUM, HELIUM);
                 s
             }
             Preset::Ne2 => {
-                let s = holon_render::generate_pair_table(
-                    &mut self.sim,
-                    NEON,
-                    NEON,
-                    64,
-                );
+                let s = holon_render::generate_pair_table(&mut self.sim, NEON, NEON, 64);
                 self.setup_dimer(NEON, NEON);
                 s
             }
             Preset::HCl => {
-                let s = holon_render::generate_pair_table(
-                    &mut self.sim,
-                    HYDROGEN,
-                    CHLORINE,
-                    64,
-                );
+                let s = holon_render::generate_pair_table(&mut self.sim, HYDROGEN, CHLORINE, 64);
                 self.setup_dimer(HYDROGEN, CHLORINE);
                 s
             }
@@ -384,7 +339,10 @@ impl AtomWorld {
         self.sim.reset(MAX_ATOMS);
         for i in 0..self.sim.n {
             let sp = if i % 2 == 0 { HYDROGEN } else { HELIUM };
-            assert!(self.sim.set_species(i, sp), "the bank refused the mixed scene");
+            assert!(
+                self.sim.set_species(i, sp),
+                "the bank refused the mixed scene"
+            );
         }
         // The opener's escape-speed derivation reads each pair's OWN curve, so it has to
         // run after the species are assigned, not before.

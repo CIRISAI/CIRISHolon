@@ -69,6 +69,54 @@ the staked set, larger than S2's 23,409 — whose table is being built anyway fo
 R2, so D1 gets its second species at zero extra cost). A frozen stake is not
 this lane's to change.
 
+## Live readings, and the one caveat so far
+
+| pair | grid | max \|A−B\| | |
+|---|---|---|---|
+| HCl | 176 knots | 4.83e-51 | OK |
+| NeAr | 80 knots | 2.31e-57 | OK |
+| ClF | 160 knots | 6.24e-34 | **3 points disagree** |
+
+**ClF's caveat is its last three knots and nothing else.** R = 12.966269044431,
+13.394232881517 and 13.840000000000 — the dissociation tail — disagree between
+routes at 3.8e-38, 3.3e-37 and 6.2e-34. Every other knot is under 1e-40. At
+those three, `gap_A` has collapsed to ~1e-13, BOTH routes hit `max_outer = 9`
+without reaching tolerance, route B is two orders worse than A, and the Temple
+bound is 4.9e-26 at the worst.
+
+This is the shape ELEMENTS-1 documented on F2, not a new defect: at a
+dissociation limit the singlet and triplet come together, the residual stops
+being a measure of convergence for a single vector (every direction inside the
+cluster has nearly the same Rayleigh quotient), and Temple's bound divides by
+the same collapsing gap. Two stages downstream exist for exactly it — `--recertify`
+redoes any geometry whose declared bound does not cover the 50th digit, and the
+assemble substitutes `level_gap_to_next` from the spin audit where the ground
+level is degenerate, which is what turned F2's 4.4e-44 bound into a usable one.
+**Not called anything until both have run.** If it survives them it is a real
+limit on ClF's tail and belongs in the file as a declared uncertainty, not in a
+fix.
+
+## R2's staked set is SEVEN
+
+The prereg's gate R2 names Cl2, S2, Ar2, HCl, ClF, NaH, SiO. NeAr is gate E1's
+second negative control and is NOT in R2's set; the first version of the manifest
+folded it in and widened the coverage invariant by one. mixtures-engine froze the
+seven independently and cross-checks rather than reading ours, which is the only
+reason it surfaced — had either lane read the other's list they would have agreed
+on whichever list was read. `present + owed = staked_seven` exactly; NeAr ships
+as `also_emitted`.
+
+## SiO: five knots, staked while its cache was empty
+
+Per the lead's ruling — resolve by GRID, never by precision. The wall, the
+first/middle/last knot inside the staked well window, and the separated-atom
+limit. A function of the window and the base grid alone, both frozen before any
+energy existed, so it regenerates from `R_ref` and the rule. What five knots
+cannot support is in the file: no stencil, so no referee-grade F or E2 and no
+Newton-refined R_e — declared absence or interpolant-grade over five points.
+Energies and spin stay exact-in-model at 50 digits. **Not started**; it sits
+behind the ELEMENTS-1 landings and the six ordinary pairs, at lowest priority.
+
 ## How this lane runs ELEMENTS-1's machinery without forking it
 
 `build_curves.py` does `import species as SP`. This directory ahead of

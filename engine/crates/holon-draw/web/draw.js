@@ -15,7 +15,8 @@
 //
 // KINDS (world z is up):
 //   1 quad, 9 patch   flat rectangle in the plane z = pos.z, size[0] by size[1], turned by angle about z
-//   2 line            a thin tube from pos to aux, WIDTH size[0]
+//   2 line            a thin tube from pos to aux, WIDTH size[0] (a batch with `ribbon: true`: a camera-facing
+//                     ribbon WIDTH size[0] DEVICE PIXELS, see RIBBON)
 //   3 arc             a quadratic Bezier from pos to aux, WIDTH size[0], bent by its CONTROL point:
 //                     the chord's midpoint raised size[1] along world z and moved size[2] along
 //                     the horizontal across the chord (z x chord, unit). size[1] = size[2] = 0
@@ -99,7 +100,7 @@
 //                                      else the buffer is reallocated; the handle stays h
 //   drawer.release(h)                  frees it; h may be handed out again by resident()
 //   batch = { kind, handle: h, first, count, offset, params, screen?, coarse?, shade?,
-//             castShadow?, slot?, vp?, pixelsPerUnit?, blend?, globe? }
+//             castShadow?, slot?, vp?, pixelsPerUnit?, blend?, globe?, ribbon? }
 //                                      records first .. first + count - 1 of that buffer,
 //                                      drawn with NO upload. `first` defaults to 0.
 // Everything else about a resident batch is a `bytes` batch's: one handle may hold many
@@ -212,6 +213,42 @@
 // the horizontal across it (half discs for round ends), which is what a map wants;
 // `flatLines` defaults to true when `opts.depthTest` is false, else false. A vertical line
 // has no horizontal across it that means anything: draw those as tubes.
+//
+// RIBBON (2026-11-23), per WORLD batch of lines or arcs: `ribbon: true` draws every record of the
+// batch as a CAMERA-FACING RIBBON whose width is in DEVICE PIXELS, whatever its depth: the
+// centre line (pos to aux; an arc bent as above) is projected, and each vertex is moved in pixels
+// across the line's direction on screen (the derivative of the projection along the line, exact at
+// every vertex) and, at an end, along it. WIDTH = size[0] px, raised by FLOOR (or FLOOR_CASING on a
+// casing) as a least HALF width in px, so a record of width 0 is FLOOR wide. Coverage, per pixel:
+//   cov = clamp(hw + 0.5 - dist, 0, 1)   hw the half width; dist the pixel's distance in pixels
+//                                        from the centre line (on a round cap, from the end point)
+// so the edge is antialiased over one pixel and the coverage summed across a line is its width
+// (tools/webgpu_parity.py's ribbon mode measures exactly that). The distance is linear on the
+// SCREEN at every depth (the vertex stage hands over a w and w alone, and the fragment stage
+// divides), so a ribbon under a perspective vp is as wide at its far end as at its near end.
+// ENDS: flush (the default) runs HALF A PIXEL past pos and aux with no falloff along the line, as
+// the twin's own antialiased lines do, so the segments of a polyline meet with no gap; with
+// VARIANT_ROUND each end is a round cap of the half width. A record whose pos equals its aux is
+// then a DOT: a camera-facing disc of diameter size[0] px (its coverage summed is
+// pi (hw^2 + 1/12)). A flush record of no length is a size[0] x 1 px bar.
+// Mesh: a line is 8 vertices and 6 triangles; an arc 38 and 36 (16 segments, as its tube).
+// What a ribbon is: UNLIT (even under `flatLit`; its normal would be the camera's), receives no
+// shadow and CASTS NONE (it is left out of the shadow map), not culled. Its depth is its centre
+// line's at every pixel, as a camera-facing square's is: a ribbon LAID ON a surface seen at a
+// slant is half hidden by the surface's nearer side with the depth test on, so a host lifts it or
+// draws it with `depthTest: false` (the twin's globe does the second). A fragment whose coverage
+// is under 1/255 is discarded (no depth where nothing is drawn). Colour modes, DIM, FADE, the
+// surface class (casing or road, so A_CASING and A_ROAD), the RING, FLOW (its dashes along the
+// line as on a tube; a round cap's reach estimated as FLOW's softness is), `blend`, GLOBE (taken
+// at the centre line's point), `vp` and `pixelsPerUnit` per batch, and resident buffers all apply
+// as to any world line. `flatLines` does not: a ribbon batch is a ribbon in every draw().
+// NEAR PLANE: a ribbon LINE is cut where it crosses the near plane (clip z + w = 0), so a line from
+// behind the eye is drawn from where it enters the view; a ribbon ARC is not cut (a sample behind
+// the eye projects wrongly), so a host splits an arc that crosses it.
+// Screen batches do not read `ribbon` (a screen line is already a quad in pixels). The core
+// (lib.rs) has no such field: it is a backend option, like `coarse`, and a record's size[0] is a
+// world width to the core's bounds, pick and report, so a core consumer that wanted ribbons would
+// need the core to learn this (INTERFACE.md section 17 says so).
 //
 // GLYPHS (kind 10). The low four bits of `variant` are the SHAPE, a closed list (GLYPH):
 //   0 DISC  1 ARROW  2 TICK  3 CROSS  4 RING  5 BAR  6 DOCUMENT  7 PHOTO  8 VIDEO  9 CHAT
@@ -661,7 +698,8 @@ attribute vec4 i_meta;     // kind, detail, flags, variant as 0..255
 uniform mat4 u_vp;
 uniform vec3 u_offset;
 uniform vec4 u_eye;        // homogeneous eye: xyz - p*w points from p to the viewer
-uniform vec2 u_mode;       // x: 0 sphere, 1 tube, 2 scaled-and-turned, 3 bent tube (arc); y: radius scale
+uniform vec2 u_mode;       // x: 0 sphere, 1 tube, 2 scaled-and-turned, 3 bent tube (arc), 4 triangle, 5 ribbon line,
+                           // 6 ribbon arc (RIBBON); y: radius scale
 uniform vec3 u_pix;        // half the viewport's height; pixels per world unit if given, else 0; kind code
                            // (0 other, 1 quad, 2 patch, 3 line or arc, 4 disc, 5 box or prism, 6 glyph)
 uniform vec4 u_wview;      // the CAMERA's viewport as GL has it: x, y (from the bottom), width, height, in pixels
@@ -677,16 +715,20 @@ uniform float u_lno;       // the normal offset for the shadow lookup, in world 
 varying PF vec4 v_ls;      // the position in the light's clip space
 #endif
 varying mediump float v_mat; // the material (0 kind, 1 matte, 2 metal, 3 glow)
-varying mediump vec3 v_n;
+varying mediump vec3 v_n;  // the normal. A RIBBON's (a, b, 1) times w / w0: a its pixels across from its centre line,
+                           // b its pixels beyond its end (a round cap's; 0 on the body and on a flush end), w the clip
+                           // w, w0 the clip w at the line's middle: the fragment stage divides by z, which makes a
+                           // and b linear on the SCREEN (perspective-correct interpolation of a w and of w alone)
 varying mediump vec3 v_v;
 varying lowp vec4 v_c;
 varying mediump vec4 v_dim;     // rgb: DIM; a: the alpha multiplier (class times FADE)
 varying PF vec2 v_np;      // the field's position; a glyph's place in its square (-1..1, y up); a FLOW line's
                            // dash coordinate and its lower clamp (see v_sp)
 varying PF vec3 v_fp;      // pixels per field unit; the field's amplitude (0 off); which field (0 ground, 1 canopy, 2 roof)
-                           // (a FLOW line, which has no field: x is pixels per dash cycle, y and z 0)
-varying PF vec2 v_sp;      // x: 0; a glyph's shape (1..15); 16 a FLOW line. y: the glyph's half size in pixels;
-                           // the flow's upper clamp
+                           // (a FLOW line, which has no field: x is pixels per dash cycle, y and z 0; a RIBBON: y its
+                           // half width in pixels)
+varying PF vec2 v_sp;      // x: 0; a glyph's shape (1..15); 16 a FLOW line; 32 more on a RIBBON. y: the glyph's
+                           // half size in pixels; the flow's upper clamp
 #ifndef HD_SHADOW
 varying mediump vec2 v_glb;  // GLOBE: x the unit normal about the centre dotted with the sun, y with the view vector
 #endif
@@ -717,7 +759,13 @@ void main() {
   vec3 p;
   vec3 n;
   vec3 o = i_pos + u_offset;
-  bool tri = u_mode.x > 3.5;             // a TRIANGLE: pos, size and aux are its three corners
+  bool tri = u_mode.x > 3.5 && u_mode.x < 4.5;   // a TRIANGLE: pos, size and aux are its three corners
+  bool rib = u_mode.x > 4.5;             // a RIBBON line (5) or arc (6): camera-facing, a width in pixels
+  bool arcm = u_mode.x > 2.5 && u_mode.x < 3.5 || u_mode.x > 5.5;   // bent by its control point
+  vec3 rC = vec3(0.0);                   // a ribbon's centre-line point and its direction (d/dt) there
+  vec3 rD = vec3(0.0);
+  float rHw = 0.0;                       // a ribbon's half width in pixels (after FLOOR)
+  float rW0 = 1.0;                       // a ribbon's clip w at its middle (v_n)
   if (tri) {
     vec3 tb = i_size + u_offset;
     vec3 tc = i_aux + u_offset;
@@ -732,9 +780,26 @@ void main() {
     vec3 d = i_aux - i_pos;
     // Along the axis: t in [0, 1] on the body; a cap's vertices lie beyond, by e radii.
     float t = clamp(a_p.z, 0.0, 1.0);
+    if (rib && !arcm) {
+      // A ribbon line is cut where it crosses the near plane (clip z + w = 0): the part behind it
+      // is not drawn, and its end there projects. Wholly behind: no area at all.
+      vec4 qa = u_vp * vec4(o, 1.0);
+      vec4 qb = u_vp * vec4(o + d, 1.0);
+      float fa = qa.z + qa.w;
+      float fb = qb.z + qb.w;
+      float t0 = 0.0;
+      float t1 = 1.0;
+      if (fa < 0.0 && fb < 0.0) { t0 = 0.0; t1 = 0.0; }
+      else if (fa < 0.0) t0 = fa / (fa - fb);
+      else if (fb < 0.0) t1 = fa / (fa - fb);
+      t = mix(t0, t1, t);
+      rW0 = (u_vp * vec4(o + d * (0.5 * (t0 + t1)), 1.0)).w;
+    } else if (rib) {
+      rW0 = (u_vp * vec4(o + 0.5 * d, 1.0)).w;
+    }
     vec3 c0 = o + d * t;     // the centre line's point at t
     vec3 dd = d;             // its direction
-    if (u_mode.x > 2.5) {
+    if (arcm) {
       // An arc: the quadratic Bezier o -> ctrl -> o + d, ctrl from size[1] (up) and size[2] (across).
       vec3 hz = vec3(d.xy, 0.0);
       float hl = length(hz);
@@ -762,6 +827,22 @@ void main() {
       fU = t;
       fLen = length(d);
     }
+    float fl = liney ? (bit0 > 0.5 ? u_params[5].y : u_params[6].x) : 0.0;
+    if (rib) {
+      // Laid out in pixels after the projection (below): here only the centre line, its
+      // direction and the half width, which FLOOR raises in pixels as it does a tube's.
+      rC = c0;
+      rD = dd;
+      rHw = max(0.5 * abs(i_size.x), fl);
+      p = c0;
+      n = vec3(0.0, 0.0, 1.0);
+      if (flow) {
+        // a cap's reach in pixels, as a share of the mark's length in pixels (estimated as FLOW's)
+        float ext = bit1 > 0.5 ? rHw + 1.0 : 0.5;
+        fU += a_p.y * ext / max(fLen * ppuAt((u_vp * vec4(c0, 1.0)).w), 1e-6);
+        fC = c0;
+      }
+    } else {
     float len = length(dd);
     vec3 dn = len > 1e-20 ? dd / len : vec3(0.0, 0.0, 1.0);
     vec3 up = abs(dn.z) < 0.999 ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
@@ -769,7 +850,6 @@ void main() {
     vec3 by = cross(dn, bx);
     float r = i_size.x * u_mode.y;
     float e = liney && bit1 > 0.5 ? a_p.z - t : 0.0;
-    float fl = liney ? (bit0 > 0.5 ? u_params[5].y : u_params[6].x) : 0.0;
     if (fl > 0.0) {
       // the street floor: at least this many pixels of half width, measured on the centre line
       r = max(r, fl / ppuAt((u_vp * vec4(c0, 1.0)).w));
@@ -779,6 +859,7 @@ void main() {
     if (flow) {
       fU += e * r / max(fLen, 1e-6);   // a round cap's reach, so u is affine along the mark
       fC = c0;
+    }
     }
   } else if (bill) {
     // The camera's right and up in world units, from vp alone: right keeps clip y and w
@@ -836,7 +917,7 @@ void main() {
   float cm = floor(var / 64.0);
   bool ramp = cm > 0.5 && cm < 1.5;
   bool tint = cm > 1.5 && cm < 2.5;
-  bool tube = u_mode.x > 0.5 && u_mode.x < 1.5 || u_mode.x > 2.5 && u_mode.x < 3.5;
+  bool tube = u_mode.x > 0.5 && u_mode.x < 1.5 || u_mode.x > 2.5 && u_mode.x < 3.5 || rib;
   vec3 rgb = i_color.rgb;
   float dens = 0.0;
   if (ramp) {
@@ -862,6 +943,24 @@ void main() {
     if (bit2 > 0.5) fk = 1.0;                                            // a disc with the canopy field
   }
   gl_Position = u_vp * vec4(p, 1.0);
+  vec3 rq = vec3(0.0);   // a ribbon's v_n
+  if (rib) {
+    // RIBBON: the centre line's point projected, then moved in PIXELS: across the line's direction
+    // on screen by the half width and one pixel of coverage falloff, and beyond an end by a round
+    // cap's half width and that pixel (a flush end by half a pixel). The direction on screen is the
+    // derivative of the projection along the line, so it is exact at every vertex; a line with no
+    // length (a DOT) takes the screen's x.
+    vec4 rd = u_vp * vec4(rD, 0.0);
+    vec2 hv = 0.5 * u_wview.zw;
+    vec2 T = (rd.xy * gl_Position.w - gl_Position.xy * rd.w) * hv;
+    float tl = length(T);
+    T = tl > 0.0 ? T / tl : vec2(1.0, 0.0);
+    float ext = bit1 > 0.5 ? rHw + 1.0 : 0.5;
+    vec2 off = vec2(-T.y, T.x) * (a_p.x * (rHw + 1.0)) + T * (a_p.y * ext);
+    gl_Position.xy += off / hv * gl_Position.w;
+    float wr = gl_Position.w / max(abs(rW0), 1e-20);
+    rq = vec3(a_p.x * (rHw + 1.0), bit1 > 0.5 ? abs(a_p.y) * ext : 0.0, 1.0) * wr;
+  }
 #ifdef HD_SHADOW
   v_ls = u_lvp * vec4(p + n * u_lno, 1.0);
 #endif
@@ -902,6 +1001,11 @@ void main() {
     v_np = vec2(fU * fN - ph, -ph);
     v_sp = vec2(16.0, fN - ph);
     v_fp = vec3(fLen * ppuAt((u_vp * vec4(fC, 1.0)).w) / fN, 0.0, 0.0);
+  }
+  if (rib) {
+    v_n = rq;
+    v_fp.y = rHw;
+    v_sp.x += 32.0;
   }
 }
 `;
@@ -976,6 +1080,21 @@ void hd_main() {
     ring = 1.0 - smoothstep(0.85, 1.0, length(min(abs(gl_FragCoord.xy - v_ring.xy) / v_ring.z, vec2(8.0))));
   }
   float gk = floor(v_sp.x + 0.5);
+  if (gk > 31.5) {
+    // A RIBBON: unlit, receives no shadow; its coverage from its distance to the centre line in
+    // pixels (to the end point on a round cap), about one pixel of falloff; no depth where none.
+    float rc = clamp(v_fp.y + 0.5 - length(vec2(v_n.x, v_n.y)) / v_n.z, 0.0, 1.0);
+    if (rc < 0.004) discard;
+    vec3 rb = v_c.rgb;
+    float ra = 1.0;
+    if (gk > 47.5) {
+      vec2 fl = hd_flow(clamp(v_np.x, v_np.y, v_sp.y), clamp(1.5 / max(v_fp.x, 0.001), 0.02, 0.25));
+      rb = mix(rb, vec3(1.0), fl.x);
+      ra = fl.y;
+    }
+    gl_FragColor = vec4(rb * v_dim.rgb, v_c.a * v_dim.a * ring * ra * rc);
+    return;
+  }
   if (gk > 0.5 && gk < 15.5) {
     // A glyph's shape: unlit, receives no shadow; where it covers under half, no depth.
     vec2 g = hd_glyphCov(gk, v_np, v_sp.y);
@@ -1374,6 +1493,19 @@ function ribbonMesh(arc) {
   return { v, ix };
 }
 
+// A RIBBON's mesh (RIBBON at the top): `segs` body segments of a strip, a cross-section at each
+// t = i / segs and one beyond each end. x is the side (-1, +1), y the end (-1 beyond t = 0, +1
+// beyond t = 1, 0 on the body), z the place t; the vertex stage lays it out in pixels. A line's
+// (segs 1) is 8 vertices and 6 triangles; an arc's (segs 16) 38 and 36.
+function pixelRibbonMesh(segs) {
+  const v = [], ix = [], cs = [[0, -1]];
+  for (let i = 0; i <= segs; i++) cs.push([i / segs, 0]);
+  cs.push([1, 1]);
+  for (const [t, e] of cs) v.push(-1, e, t, 0, 0, 1, 1, e, t, 0, 0, 1);
+  for (let i = 0; i + 1 < cs.length; i++) { const a = 2 * i; ix.push(a, a + 1, a + 3, a, a + 3, a + 2); }
+  return { v, ix };
+}
+
 function boxMesh() {
   const faces = [
     [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]],
@@ -1423,10 +1555,11 @@ function discMesh(sides) {
 // ---- slots: how a kind is drawn. Index = kind; 11 and 12 are the coarse sphere and rod. ----
 // mode: [vertex mode (0 sphere, 1 tube, 2 scaled-and-turned, 3 bent tube), radius scale or uniform-scale switch]; shade: [lit, specular, rim]; cull.
 // The vertex stage's kind code: 1 quad, 2 patch, 3 line or arc, 4 disc, 5 box or prism, 6 glyph, 0 the rest.
-// Slot 15 is the TRIANGLE (kind 13; vertex mode 4).
-const KIND_CODE = [0, 1, 3, 3, 4, 5, 5, 0, 0, 2, 6, 0, 0, 3, 3, 0];
-const SLOT_COARSE_SPHERE = 11, SLOT_COARSE_ROD = 12, SLOT_FLAT_LINE = 13, SLOT_FLAT_ARC = 14, SLOT_TRIANGLE = 15, N_SLOT = 16;
-const SCREEN_ID = 16;   // the id of every screen slot, for a resident batch's vertex arrays (after the world slots' 0..15)
+// Slot 15 is the TRIANGLE (kind 13; vertex mode 4); 17 and 18 the RIBBON line and arc (modes 5 and 6).
+const KIND_CODE = [0, 1, 3, 3, 4, 5, 5, 0, 0, 2, 6, 0, 0, 3, 3, 0, 0, 3, 3];
+const SLOT_COARSE_SPHERE = 11, SLOT_COARSE_ROD = 12, SLOT_FLAT_LINE = 13, SLOT_FLAT_ARC = 14, SLOT_TRIANGLE = 15, N_SLOT = 19;
+const SLOT_RIBBON_LINE = 17, SLOT_RIBBON_ARC = 18;
+const SCREEN_ID = 16;   // the id of every screen slot, for a resident batch's vertex arrays (between the world slots 0..15 and the ribbons 17, 18)
 const N_KIND = 14;      // instance buffers by kind, 1..13
 
 function compile(gl, type, src) {
@@ -1601,6 +1734,8 @@ export function createDrawer(gl, options) {
   const mQuad = mesh(quadMesh());
   const mDisc = mesh(discMesh(24));
   const mTri = mesh(triMesh());
+  const mRibLine = mesh(pixelRibbonMesh(1));
+  const mRibArc = mesh(pixelRibbonMesh(16));
 
   // slot -> { mesh, kind (whose instance buffer), mode x, mode y, lit, spec, rim, cull, vao }
   const slots = new Array(N_SLOT).fill(null);
@@ -1622,6 +1757,8 @@ export function createDrawer(gl, options) {
   slot(SLOT_FLAT_LINE, KIND.LINE, mRibbon, 1, 0.5, 0, 0, 0, false);
   slot(SLOT_FLAT_ARC, KIND.ARC, mArcRibbon, 3, 0.5, 0, 0, 0, false);
   slot(SLOT_TRIANGLE, KIND.TRIANGLE, mTri, 4, 0, 0, 0, 0, false);
+  slot(SLOT_RIBBON_LINE, KIND.LINE, mRibLine, 5, 0.5, 0, 0, 0, false);
+  slot(SLOT_RIBBON_ARC, KIND.ARC, mRibArc, 6, 0.5, 0, 0, 0, false);
 
   // Screen slots, by kind: vertex mode (0 rectangle, 1 circle, 2 line, 3 run).
   const sslots = new Array(13).fill(null);
@@ -1727,6 +1864,10 @@ export function createDrawer(gl, options) {
     if (b.screen === true) return sslots[k] || null;
     if (k === KIND.TRIANGLE) return slots[SLOT_TRIANGLE];
     if (k > 10) return null;
+    if (b.ribbon === true) {
+      if (k === KIND.LINE) return slots[SLOT_RIBBON_LINE];
+      if (k === KIND.ARC) return slots[SLOT_RIBBON_ARC];
+    }
     if (flat) {
       if (k === KIND.LINE) return slots[SLOT_FLAT_LINE];
       if (k === KIND.ARC) return slots[SLOT_FLAT_ARC];
@@ -2019,6 +2160,7 @@ export function createDrawer(gl, options) {
    *   `vp` and `pixelsPerUnit`, optional on a world batch: its own (BATCH MATRIX at the top);
    *   `blend`, optional on any batch: 'alpha' (default), 'add' or 'multiply' (BLEND at the top).
    *   `globe`, optional on a world batch: { sun, centre?, day?, rgb?, alpha?, lambert?, limb? } (GLOBE at the top).
+   *   `ribbon: true`, optional on a world batch of lines or arcs: camera-facing, a width in pixels (RIBBON at the top).
    * @param {Float32Array|null} vp column-major, 16 (world batches without their own; null if every one has its own)
    * @param {{light?:ArrayLike<number>, ambient?:number, flatLit?:boolean, viewport?:ArrayLike<number>, pixelsPerUnit?:number, depthTest?:boolean, flatLines?:boolean, shadow?:{center:ArrayLike<number>, radius:number, size?:number, strength?:number, bias?:number}}} [opts]
    *   A world batch may also carry `castShadow: false`.
@@ -2138,7 +2280,7 @@ export function createDrawer(gl, options) {
           const b = batches[i];
           if (b.castShadow === false || b.blend === 'add' || b.blend === 'multiply') continue;
           const s = slotOf(b);
-          if (!(s.lit || ((s.kind === KIND.LINE || s.kind === KIND.ARC) && !flat))) continue;
+          if (!(s.lit || ((s.kind === KIND.LINE || s.kind === KIND.ARC) && !flat && s.mx < 4.5))) continue;   // a ribbon casts none
           if (s !== zcur) {
             zcur = s;
             if (!hasVAO) meshAttribs(s.mesh);

@@ -19,6 +19,65 @@ graphics backend of its own yet.
   uniforms and draw order are untouched.
 - `abi.rs`: the wasm boundary, plain `extern "C"`.
 
+## Ribbons and dots, a width in pixels: what was built and checked, 2026-11-23
+
+For the CEWP twin's globe lines (CIRISAI/CEWP#27: about 160 to 210 thousand segments drawn as
+8-sided capped tubes cost 1.26 to 2.57 x the twin's own frame, whose line is one quad a segment)
+and for any host that wants a line or a dot sized in pixels. The contract is `web/draw.js`'s
+header (RIBBON) and `INTERFACE.md` §17. `lib.rs` is unchanged.
+
+- **`ribbon: true` on a world batch of lines or arcs.** Each record is drawn on a new mesh
+  (`pixelRibbonMesh`: 8 vertices and 6 triangles a line, 38 and 36 an arc; copied into
+  `draw-webgpu.js` and checked for drift with the other builders) as a camera-facing ribbon of
+  `size[0]` device pixels (FLOOR raising it as a least half width): the centre line is projected
+  and each vertex moved in pixels across the line's direction on screen, which is the
+  derivative of the projection along the line. Coverage `clamp(hw + 0.5 - d, 0, 1)`, the twin's
+  own line's; flush ends half a pixel past each end (the twin's), round caps with
+  `VARIANT_ROUND`. Vertex modes 5 and 6, slots 17 and 18. Unlit, casts and receives no shadow.
+  No new varying: the pixel distances ride in `v_n` (a ribbon has no normal to light) and the
+  half width in `v_fp.y` (a line has no field).
+- **The distances are linear on the screen.** The first version handed over the distances
+  themselves, which a perspective-correct interpolation bends: in the gate's perspective view a
+  line across the view measured 1.81 px for 3 and a line running away from the eye 4.44 to 5.27
+  px for 5. The vertex stage now hands over the distances times w / w0 and w / w0 (w0 the clip w
+  at the line's middle, to keep the numbers small in mediump), and the fragment stage divides:
+  3.000 and 5.000 after. Found by the gate before any commit.
+- **A line cut at the near plane.** A ribbon line crossing the near plane (clip z + w = 0) is cut
+  there before it is laid out, so its end there projects. An arc is not cut.
+- **Dots.** A ribbon record of no length with round ends is a camera-facing dot of a diameter in
+  pixels. The DISC glyph and D4 disc are world-sized and flat, so no existing mark did this.
+- **Depth.** A ribbon's depth is its centre line's at every pixel. Laid on a ground seen at a
+  slant, the ground's nearer half hid half the ribbon in the gate's first perspective scene (the
+  measured 1.81 px); the scene's ground now lies a unit below its lines, and the header says a
+  host lifts a ribbon off a surface or draws it without the depth test.
+
+**Checked**, with `tools/webgpu_parity.py --modes ribbon` (SwiftShader, headless Chrome 152, 960 x
+600), the new mode `ribbon`, on WebGL 2, WebGPU, WebGL 1, mediump, both, nohigh and bare WebGL 1,
+all the same numbers:
+- 26 measures of summed coverage. Across and down ribbon lines of 1, 2, 3.5, 6 and 11 px: the
+  width to 0.005 px. At 30 degrees (4 px): 4.681 against 4 / cos 30 = 4.619. An arc's apex (3 px),
+  a FLOOR of 2.5 px on a line of no width (5 px), three lines across a perspective view at three
+  depths (3 px) and one running away from the eye (5 px) at three depths: exact. A line from
+  behind the eye, cut at the near plane: 3.078 against 3.057. Dots of 3, 6 and 12 px: 7.333,
+  28.259 and 112.833 against pi (hw^2 + 1/12) = 7.330, 28.536, 113.359. A round-ended line,
+  100 x 8 px: 850.667 against 850.527; a flush one: 808 against (100 + 1) x 8. The largest miss
+  is 0.38 of its tolerance (0.15 px + 2 % of the want).
+- 7 points exact (difference 0, tolerance 2): an additive ribbon, a GLOBE-lit ribbon near its
+  terminator, a TRIANGLE wall in front of a ribbon (the depth test), and three grounds.
+- Resident batches draw what `bytes` batches draw (max 0), panels on and off; the resident scene
+  uploads 0 bytes. The GL blend state after `draw()` is GL STATE's.
+- WebGL 2 against WebGPU: mean_abs 0.0025, max 54 on 0.0023 % of pixels (antialiased edges).
+- Planted faults, `--plant`: `ribwidth` (every ribbon 1.25 x the width measured) fails every
+  width and area measure; `ribtube` (the perspective lines as tubes of the world width that is 3 px
+  at the middle depth) fails 7 of the 8 perspective measures (4.25 and 2.00 px for 3 at the near
+  and far depths); `ribflush` (the dots and the round line without round ends) fails all four
+  areas. Each run exits 1.
+- Every mode that existed before passes, and all 156 of its screenshots (and diff pictures) are
+  byte-identical to a run of the same tool at `ec971bc` (before this change) on the same machine.
+
+**Not checked here:** any frame time, and any picture of the twin's. Whether ribbons make the
+twin's globe lines pass their frame stake is the twin's gate (`tools/page/hd_globe/run.py`).
+
 ## CORRECTION 2026-11-23: the eye derived from `vp`
 
 Both backends derived the eye (specular's and rim's view vector, and now the GLOBE limb's) from the third ROW of

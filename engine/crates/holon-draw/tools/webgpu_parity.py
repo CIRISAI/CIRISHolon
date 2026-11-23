@@ -13,7 +13,7 @@ a screen panel, FLOW on lines and arcs (tube, flat ribbon, screen, one resident)
 ?tiles=1, 48 small flat-map tiles each with its own matrix (BATCH MATRIX), drawn in one draw();
 tiles3d: ?tiles=2, 42 tiles of lit marks and camera-facing glyphs in one perspective view, each
 tile's matrix the camera's times its own translation; add: ?add=1, BLEND 'add'; globe: ?globe=1,
-kind 13 TRIANGLE, GLOBE and BLEND 'multiply') and for
+kind 13 TRIANGLE, GLOBE and BLEND 'multiply'; ribbon: ?ribbon=1, RIBBON lines, arcs and dots) and for
 the scene alone (?overlay=0) and with the panels, it loads both pages in one headless Google
 Chrome at the same size, device pixel ratio 1 and camera, waits for the page's own
 `document.body.dataset.ready`, takes a screenshot of the canvas, and compares the two:
@@ -74,6 +74,17 @@ draw() is GL STATE's; and the WebGL 1 / mediump / nohigh / bare WebGL 1 pages pa
 and the triangle check with gl error 0. --plant tri|globe|mul plants a fault in the scene (one
 triangle's t moved; the sun turned 12 degrees from the one the points assume; the multiplying
 discs drawn with the alpha blend): the gate must then FAIL, and each did when this was written.
+THE RIBBON MODE IS GATED on each backend (2026-11-23, INTERFACE.md section 17): with the panels off,
+every rectangle the page lists (dataset.ribbon.measures: across ribbon lines of 1 to 11 px, down
+them, at 30 degrees, across an arc's apex, a FLOOR-widened line, three lines in perspective at three
+depths, one running away from the eye and one cut at the near plane; the area of three DOTS, a
+round-ended and a flush line) has a summed coverage within RIBBON_TOL of its `want`; every point
+(the additive line, the GLOBE-lit line, the wall in front of a line, the grounds) is the
+arithmetic's colour within ADD_TOL; on WebGL the blend state after draw() is GL STATE's; ?resident=1
+draws what bytes draw (max 0), panels on and off; and the WebGL 1 / mediump / nohigh / bare WebGL 1
+pages pass the same measures and points with gl error 0. --plant ribwidth|ribtube|ribflush (every
+ribbon 1.25 x the width measured; the perspective lines as tubes; the dots and round line flush)
+must make the gate FAIL.
 THE EYE (2026-11-23): tools/eye_check.mjs runs first and must pass: each backend's eyeFrom against
 a plain inverse over 200 orthographic and 200 perspective matrices (see the CORRECTION in INTERFACE.md §16).
 Exit status 0 when all of that holds; the pixel numbers are REPORTED, not gated (the two
@@ -118,15 +129,18 @@ CHROME_ARGS = [
 MODES = {"default": "", "map": "map=1", "noshadow": "shadow=0", "images": "images=1",
          "resident": "resident=1", "residentmap": "map=1&resident=1", "residentimages": "images=1&resident=1",
          "icons": "icons=1", "iconsmove": "icons=1&phase=0.75",
-         "tiles": "tiles=1", "tiles3d": "tiles=2", "add": "add=1", "globe": "globe=1"}
+         "tiles": "tiles=1", "tiles3d": "tiles=2", "add": "add=1", "globe": "globe=1", "ribbon": "ribbon=1"}
 TILES_MODES = ("tiles", "tiles3d")
 GL_VARIANTS = ("gl=1", "mediump=1", "gl=1&mediump=1", "nohigh=1", "gl=1&novao=1")
 ADD_TOL = 2
 GLOBE_TOL = 3   # the globe's varyings are interpolated over 3-degree triangles; the points assume the true sphere
 PLANTS = ("tri", "globe", "mul")
+RIBBON_PLANTS = ("ribwidth", "ribtube", "ribflush")
+# a measure's summed coverage against its want: |got - want| <= RIBBON_TOL[0] + RIBBON_TOL[1] * want
+RIBBON_TOL = (0.15, 0.02)
 RESIDENT_BASE = {"resident": "default", "residentmap": "map", "residentimages": "images"}
 MESH_FUNCS = ["sphereMesh", "tubeMesh", "capsuleMesh", "arcCapsuleMesh", "arcRibbonMesh", "triMesh",
-              "ribbonMesh", "boxMesh", "quadMesh", "discMesh"]
+              "ribbonMesh", "pixelRibbonMesh", "boxMesh", "quadMesh", "discMesh"]
 
 COMPARE_JS = """
 async ([a, b]) => {
@@ -189,6 +203,25 @@ async ([b64, pts]) => {
 }
 """
 
+# ?ribbon=1: each measure's summed coverage over its rectangle of pixels (inclusive), each pixel's
+# coverage (colour - ground) / (ink - ground) on the channel where ink and ground differ most.
+MEASURES_JS = """
+async ([b64, ms]) => {
+  const bmp = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+  const c = new OffscreenCanvas(bmp.width, bmp.height);
+  const g = c.getContext('2d');
+  g.drawImage(bmp, 0, 0);
+  const im = g.getImageData(0, 0, bmp.width, bmp.height), d = im.data, w = bmp.width;
+  return ms.map((m) => {
+    let ch = 0;
+    for (let k = 1; k < 3; k++) if (Math.abs(m.ink[k] - m.ground[k]) > Math.abs(m.ink[ch] - m.ground[ch])) ch = k;
+    let s = 0;
+    for (let y = m.y0; y <= m.y1; y++) for (let x = m.x0; x <= m.x1; x++) s += (d[4 * (y * w + x) + ch] - m.ground[ch]) / (m.ink[ch] - m.ground[ch]);
+    return s;
+  });
+}
+"""
+
 FPS_JS = """
 (ms) => new Promise((done) => {
   let n = 0; const t0 = performance.now();
@@ -237,6 +270,7 @@ def load(browser, url, w, h, shot):
                          "  flow: document.body.dataset.flow ? JSON.parse(document.body.dataset.flow) : null,"
                          "  add: document.body.dataset.add ? JSON.parse(document.body.dataset.add) : null,"
                          "  globe: document.body.dataset.globe ? JSON.parse(document.body.dataset.globe) : null,"
+                         "  ribbon: document.body.dataset.ribbon ? JSON.parse(document.body.dataset.ribbon) : null,"
                          "  refusals: document.body.dataset.refusals ? JSON.parse(document.body.dataset.refusals) : null })")
     png = page.locator("#c").screenshot(type="png") if shot else None
     return page, info, errs, png
@@ -249,7 +283,7 @@ def main():
     ap.add_argument("--height", type=int, default=600)
     ap.add_argument("--modes", default=",".join(MODES))
     ap.add_argument("--fps", type=float, default=0, help="seconds of ?spin=1 per page to count frames (0: skip)")
-    ap.add_argument("--plant", default="", choices=("",) + PLANTS, help="a fault planted in the globe mode's scene (?plant=); the gate must then FAIL")
+    ap.add_argument("--plant", default="", choices=("",) + PLANTS + RIBBON_PLANTS, help="a fault planted in the globe mode's scene (tri, globe, mul) or the ribbon mode's (ribwidth, ribtube, ribflush) (?plant=); the gate must then FAIL")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
 
@@ -505,6 +539,50 @@ def main():
                     tq = shot("test.html", qs + "&" + extra + "&triquads=1", "globe_%s_webgl_%s_triquads" % (tag, extra.replace("&", "_").replace("=", "")))
                     tri_quads("globe %s test.html?%s: QUAD vs TRIANGLE" % (tag, extra), tq[0], tq[1], (png, info))
 
+        def measures(png, ms):
+            pg = browser.new_page()
+            pg.goto(base + "test-scene.js")
+            v = pg.evaluate(MEASURES_JS, [png, ms])
+            pg.close()
+            return v
+
+        def ribbon_measures(label, png, info):
+            """Every measure of dataset.ribbon within RIBBON_TOL of its want; one report row."""
+            nonlocal ok
+            ms = (info.get("ribbon") or {}).get("measures") or []
+            got = measures(png, ms) if ms else []
+            worst, bad, rows = 0.0, [], []
+            for m, g in zip(ms, got):
+                d = abs(g - m["want"])
+                tol = RIBBON_TOL[0] + RIBBON_TOL[1] * m["want"]
+                worst = max(worst, d / tol)
+                rows.append(dict(what=m["what"], want=round(m["want"], 3), got=round(g, 3)))
+                if d > tol: bad.append("%s: %.3f, want %.3f (tolerance %.3f)" % (m["what"], g, m["want"], tol))
+            if not ms: bad.append("the page listed no measures")
+            print("     %-58s %d measures, the largest miss %.2f of its tolerance" % (label, len(ms), worst))
+            report.setdefault("ribbon_measures", []).append(dict(label=label, worst_share=round(worst, 3), rows=rows))
+            if bad:
+                ok = False
+                for x in bad: print("FAIL ribbon %s: %s" % (label, x))
+
+        def ribbon_gate(overlay, qs, pngs, infos):
+            """?ribbon=1: widths and areas measured, points as the arithmetic, resident as bytes, the GL variants."""
+            tag = "scene" if overlay == "0" else "panels"
+            for k, name in enumerate(("test.html", "test-webgpu.html")):
+                be = "webgl" if k == 0 else "webgpu"
+                if overlay == "0":
+                    ribbon_measures("ribbon %s %s" % (tag, be), pngs[k], infos[k])
+                    add_points("ribbon %s %s" % (tag, be), pngs[k], infos[k], k == 0, "ribbon", ADD_TOL)
+                png, info = shot(name, qs + "&resident=1", "ribbon_%s_%s_resident" % (tag, be))
+                wb = (infos[k]["stats"] or {}).get("bytesUploaded", 0) - ((info.get("resident") or {}).get("worldBytes") or 0)
+                same_as("ribbon %s %s ?resident=1 vs bytes" % (tag, be), png, info, (pngs[k], infos[k]), wb)
+            if overlay == "0":
+                for extra in GL_VARIANTS:
+                    png, info = shot("test.html", qs + "&" + extra, "ribbon_%s_webgl_%s" % (tag, extra.replace("&", "_").replace("=", "")))
+                    v = (info["stats"] or {}).get("version")
+                    ribbon_measures("ribbon %s test.html?%s (%s)" % (tag, extra, v), png, info)
+                    add_points("ribbon %s test.html?%s (%s)" % (tag, extra, v), png, info, True, "ribbon", ADD_TOL)
+
         def tri_quads(label, png, info, ref):
             """The 18 squares as QUAD records (png) against the same as 36 TRIANGLE records (ref): the
             pictures identical (max 0), the draw calls the same, 18 instances fewer, gl error 0."""
@@ -525,7 +603,8 @@ def main():
 
         for mode in args.modes.split(","):
             for overlay in ("0", "1"):
-                qs = "&".join(x for x in (MODES[mode], "overlay=0" if overlay == "0" else "", ("plant=" + args.plant) if args.plant and mode == "globe" else "") if x)
+                planted = args.plant and ((mode == "globe" and args.plant in PLANTS) or (mode == "ribbon" and args.plant in RIBBON_PLANTS))
+                qs = "&".join(x for x in (MODES[mode], "overlay=0" if overlay == "0" else "", ("plant=" + args.plant) if planted else "") if x)
                 pngs, infos = [], []
                 for name in ("test.html", "test-webgpu.html"):
                     tag = "%s_%s_%s" % (mode, "scene" if overlay == "0" else "panels", "webgl" if name == "test.html" else "webgpu")
@@ -557,6 +636,8 @@ def main():
                     add_gate(overlay, qs, pngs, infos)
                 if mode == "globe":
                     globe_gate(overlay, qs, pngs, infos)
+                if mode == "ribbon":
+                    ribbon_gate(overlay, qs, pngs, infos)
                 if mode in RESIDENT_BASE:
                     bm = RESIDENT_BASE[mode]
                     bqs = "&".join(x for x in (MODES[bm], "overlay=0" if overlay == "0" else "") if x)

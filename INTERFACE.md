@@ -816,8 +816,8 @@ builds the first. Where it and the text above disagree, this section holds. The 
 **1. RIBBON, per world batch of D2 `line` or D3 `arc` records (§1).** `ribbon: true` on a batch draws
 each record as a camera-facing ribbon whose WIDTH is `size[0]` DEVICE PIXELS at any depth (FLOOR, a
 least half width in pixels, raises it as it raises a tube's). The centre line is projected and each
-vertex is moved in pixels, across the line's direction on screen and past its ends: 8 vertices a
-line, 38 an arc (16 segments). Its coverage is `clamp(hw + 0.5 - d, 0, 1)` with `d` the pixel's
+vertex is moved in pixels, across the line's direction on screen and past its ends: 4 vertices a
+line (8 in the first commit of this section, `c02347c`), 38 an arc (16 segments). Its coverage is `clamp(hw + 0.5 - d, 0, 1)` with `d` the pixel's
 distance from the centre line in pixels, which is the twin's own line's. Flush ends run half a
 pixel past each end, as the twin's do. With `VARIANT_ROUND` each end is a round cap. It is unlit,
 casts and receives no shadow, and its depth is its centre line's at every pixel. A line that
@@ -831,7 +831,7 @@ that exist (casing, round, flow) keep their meaning on a ribbon.
 **2. Dots (D4 `disc` stays a world disc).** §1's disc and a DISC glyph are world-sized and lie in a
 plane, and glyph shapes 1..15 face the camera but have a world size. None is a dot of a size in
 pixels. A RIBBON record whose `pos` equals its `aux`, with `VARIANT_ROUND`, is one: a camera-facing
-disc of diameter `size[0]` pixels, 8 vertices, depth-tested at its centre. No new kind was needed.
+disc of diameter `size[0]` pixels, 4 vertices, depth-tested at its centre. No new kind was needed.
 
 **The core.** `lib.rs` has no `ribbon` field and does not emit one. To the core a line's `size[0]`
 is a world width: its bounding sphere, `pick` and `report` would be wrong for a ribbon's record by

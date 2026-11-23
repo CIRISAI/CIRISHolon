@@ -27,7 +27,7 @@ and for any host that wants a line or a dot sized in pixels. The contract is `we
 header (RIBBON) and `INTERFACE.md` §17. `lib.rs` is unchanged.
 
 - **`ribbon: true` on a world batch of lines or arcs.** Each record is drawn on a new mesh
-  (`pixelRibbonMesh`: 8 vertices and 6 triangles a line, 38 and 36 an arc; copied into
+  (`pixelRibbonMesh`: 4 vertices and 2 triangles a line, 38 and 36 an arc; copied into
   `draw-webgpu.js` and checked for drift with the other builders) as a camera-facing ribbon of
   `size[0]` device pixels (FLOOR raising it as a least half width): the centre line is projected
   and each vertex moved in pixels across the line's direction on screen, which is the
@@ -42,6 +42,17 @@ header (RIBBON) and `INTERFACE.md` §17. `lib.rs` is unchanged.
   px for 5. The vertex stage now hands over the distances times w / w0 and w / w0 (w0 the clip w
   at the line's middle, to keep the numbers small in mediump), and the fragment stage divides:
   3.000 and 5.000 after. Found by the gate before any commit.
+- **A line is 4 vertices (revised the same day, after `c02347c`).** The first commit drew a line
+  on 8 (a cross-section at each end and one past it). On the twin's globe that cost about twice
+  the twin's own lines (a probe at its four views: 3.0 ms against 1.3 at the planet, 4.4 against
+  2.2 at 4000 m a pixel), and its gate's frame stake failed (CEWP `hd_globe` run 3, 1.08 to 1.22 x).
+  A line's mesh is now its two ends alone, each half a pixel (flush) or a cap's reach (round) past
+  the end; its direction and length on screen come from its two projected ends (two products with
+  `vp` where there were five), and the fragment stage takes a round cap's distance from the pixels
+  along the line from its middle and the line's half length on screen (`v_fp.z`). The same probe
+  then put holon-draw's lines at the twin's own cost (8.5 against 8.5 ms, 14.5 against 14.3). An
+  arc keeps its 38. The measures below are the same to the third decimal, but for the line cut at
+  the near plane (3.078 before, 3.039 after, against 3.057).
 - **A line cut at the near plane.** A ribbon line crossing the near plane (clip z + w = 0) is cut
   there before it is laid out, so its end there projects. An arc is not cut.
 - **Dots.** A ribbon record of no length with round ends is a camera-facing dot of a diameter in
@@ -58,7 +69,7 @@ all the same numbers:
   width to 0.005 px. At 30 degrees (4 px): 4.681 against 4 / cos 30 = 4.619. An arc's apex (3 px),
   a FLOOR of 2.5 px on a line of no width (5 px), three lines across a perspective view at three
   depths (3 px) and one running away from the eye (5 px) at three depths: exact. A line from
-  behind the eye, cut at the near plane: 3.078 against 3.057. Dots of 3, 6 and 12 px: 7.333,
+  behind the eye, cut at the near plane: 3.039 against 3.057. Dots of 3, 6 and 12 px: 7.333,
   28.259 and 112.833 against pi (hw^2 + 1/12) = 7.330, 28.536, 113.359. A round-ended line,
   100 x 8 px: 850.667 against 850.527; a flush one: 808 against (100 + 1) x 8. The largest miss
   is 0.38 of its tolerance (0.15 px + 2 % of the want).
@@ -73,7 +84,10 @@ all the same numbers:
   and far depths); `ribflush` (the dots and the round line without round ends) fails all four
   areas. Each run exits 1.
 - Every mode that existed before passes, and all 156 of its screenshots (and diff pictures) are
-  byte-identical to a run of the same tool at `ec971bc` (before this change) on the same machine.
+  byte-identical to a run of the same tool at `ec971bc` (before this change) on the same machine,
+  at `c02347c` and again with the 4-vertex line. The ribbon mode's own pictures moved by at most 7
+  levels on about 1,000 pixels between the two (the projections now taken differently); the
+  plants were run again on the 4-vertex line and fail the same measures (26, 7 and 4).
 
 **Not checked here:** any frame time, and any picture of the twin's. Whether ribbons make the
 twin's globe lines pass their frame stake is the twin's gate (`tools/page/hd_globe/run.py`).

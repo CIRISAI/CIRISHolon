@@ -235,6 +235,8 @@ fn ppuAt(w: f32) -> f32 {
   var rD = vec3f(0.0);
   var rHw = 0.0;
   var rW0 = 1.0;
+  var rA = vec4f(0.0, 0.0, 0.0, 1.0);
+  var rB = vec4f(0.0, 0.0, 0.0, 1.0);
   if (tri) {
     let tb = a.i_size + D.offset.xyz;
     let tc = a.i_aux + D.offset.xyz;
@@ -262,7 +264,9 @@ fn ppuAt(w: f32) -> f32 {
       else if (fa < 0.0) { t0 = fa / (fa - fb); }
       else if (fb < 0.0) { t1 = fa / (fa - fb); }
       t = mix(t0, t1, t);
-      rW0 = (F.vp * vec4f(org + d * (0.5 * (t0 + t1)), 1.0)).w;
+      rA = mix(qa, qb, t0);
+      rB = mix(qa, qb, t1);
+      rW0 = 0.5 * (rA.w + rB.w);
     } else if (rib) {
       rW0 = (F.vp * vec4f(org + 0.5 * d, 1.0)).w;
     }
@@ -413,18 +417,30 @@ fn ppuAt(w: f32) -> f32 {
   }
   var pos = F.vp * vec4f(p, 1.0);
   var rq = vec3f(0.0);
+  var rH = 0.0;
   if (rib) {
-    // RIBBON (draw.js's): moved in pixels across the line's direction on screen and beyond its ends
-    let rd = F.vp * vec4f(rD, 0.0);
+    // RIBBON (draw.js's): moved in pixels across the line's direction on screen and beyond its ends;
+    // a line from its two projected ends, an arc from the derivative of the projection
     let hv = 0.5 * F.view.xy;
-    var T = (rd.xy * pos.w - pos.xy * rd.w) * hv;
+    let ext = select(0.5, rHw + 1.0, bit1);
+    var T: vec2f;
+    var along: f32;
+    if (arcm) {
+      let rd = F.vp * vec4f(rD, 0.0);
+      T = (rd.xy * pos.w - pos.xy * rd.w) * hv;
+      along = select(0.0, abs(a.a_p.y) * ext, bit1);
+    } else {
+      T = (rB.xy / rB.w - rA.xy / rA.w) * hv;
+      let L = length(T);
+      along = select(0.0, (a.a_p.z - 0.5) * L + a.a_p.y * ext, bit1);
+      rH = select(0.0, 0.5 * L, bit1);
+    }
     let tl = length(T);
     if (tl > 0.0) { T = T / tl; } else { T = vec2f(1.0, 0.0); }
-    let ext = select(0.5, rHw + 1.0, bit1);
     let off = vec2f(-T.y, T.x) * (a.a_p.x * (rHw + 1.0)) + T * (a.a_p.y * ext);
     pos = vec4f(pos.xy + off / hv * pos.w, pos.z, pos.w);
     let wr = pos.w / max(abs(rW0), 1e-20);
-    rq = vec3f(a.a_p.x * (rHw + 1.0), select(0.0, abs(a.a_p.y) * ext, bit1), 1.0) * wr;
+    rq = vec3f(a.a_p.x * (rHw + 1.0), along, 1.0) * wr;
   }
 ${shadow ? '  o.ls = F.lvp * vec4f(p + n * F.shp.w, 1.0);\n' : ''}  o.mat = f32((vr >> 4u) & 3u);
   let ringR = D.params[7].w;
@@ -466,6 +482,7 @@ ${zpass ? `  if (ringR > 0.0) {
   if (rib) {
     o.n = rq;
     o.fp.y = rHw;
+    o.fp.z = rH;
     o.sp.x += 32.0;
   }
   // GL's clip z in [-w, w] to WebGPU's [0, w]: the same window depth.
@@ -528,7 +545,7 @@ fn fsBody(i: VOut, ff: bool) -> vec4f {
   let gk = floor(i.sp.x + 0.5);
   if (gk > 31.5) {
     // a RIBBON (draw.js's)
-    let rc = clamp(i.fp.y + 0.5 - length(vec2f(i.n.x, i.n.y)) / i.n.z, 0.0, 1.0);
+    let rc = clamp(i.fp.y + 0.5 - length(vec2f(i.n.x / i.n.z, max(abs(i.n.y / i.n.z) - i.fp.z, 0.0))), 0.0, 1.0);
     if (rc < 0.004) { discard; }
     var rb = i.c.rgb;
     var ra = 1.0;
@@ -871,11 +888,11 @@ function ribbonMesh(arc) {
 
 // A RIBBON's mesh (RIBBON at the top): `segs` body segments of a strip, a cross-section at each
 // t = i / segs and one beyond each end. x is the side (-1, +1), y the end (-1 beyond t = 0, +1
-// beyond t = 1, 0 on the body), z the place t; the vertex stage lays it out in pixels. A line's
-// (segs 1) is 8 vertices and 6 triangles; an arc's (segs 16) 38 and 36.
+// beyond t = 1, 0 on the body), z the place t; the vertex stage lays it out in pixels. segs 0 is
+// a LINE's: its two ends alone, 4 vertices and 2 triangles. An arc's (segs 16) is 38 and 36.
 function pixelRibbonMesh(segs) {
   const v = [], ix = [], cs = [[0, -1]];
-  for (let i = 0; i <= segs; i++) cs.push([i / segs, 0]);
+  for (let i = 0; segs > 0 && i <= segs; i++) cs.push([i / segs, 0]);
   cs.push([1, 1]);
   for (const [t, e] of cs) v.push(-1, e, t, 0, 0, 1, 1, e, t, 0, 0, 1);
   for (let i = 0; i + 1 < cs.length; i++) { const a = 2 * i; ix.push(a, a + 1, a + 3, a, a + 3, a + 2); }
@@ -1110,7 +1127,7 @@ export async function createDrawerWebGPU(device, options) {
   const mQuad = mesh(quadMesh());
   const mDisc = mesh(discMesh(24));
   const mTri = mesh(triMesh());
-  const mRibLine = mesh(pixelRibbonMesh(1));
+  const mRibLine = mesh(pixelRibbonMesh(0));
   const mRibArc = mesh(pixelRibbonMesh(16));
 
   const slots = new Array(N_SLOT).fill(null);

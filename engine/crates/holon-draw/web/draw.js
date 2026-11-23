@@ -231,7 +231,8 @@
 // VARIANT_ROUND each end is a round cap of the half width. A record whose pos equals its aux is
 // then a DOT: a camera-facing disc of diameter size[0] px (its coverage summed is
 // pi (hw^2 + 1/12)). A flush record of no length is a size[0] x 1 px bar.
-// Mesh: a line is 8 vertices and 6 triangles; an arc 38 and 36 (16 segments, as its tube).
+// Mesh: a line is 4 vertices and 2 triangles (its two ends, each half a pixel or a cap's reach past
+// it); an arc 38 and 36 (16 segments, as its tube, and a cross-section past each end).
 // What a ribbon is: UNLIT (even under `flatLit`; its normal would be the camera's), receives no
 // shadow and CASTS NONE (it is left out of the shadow map), not culled. Its depth is its centre
 // line's at every pixel, as a camera-facing square's is: a ribbon LAID ON a surface seen at a
@@ -716,9 +717,10 @@ varying PF vec4 v_ls;      // the position in the light's clip space
 #endif
 varying mediump float v_mat; // the material (0 kind, 1 matte, 2 metal, 3 glow)
 varying mediump vec3 v_n;  // the normal. A RIBBON's (a, b, 1) times w / w0: a its pixels across from its centre line,
-                           // b its pixels beyond its end (a round cap's; 0 on the body and on a flush end), w the clip
-                           // w, w0 the clip w at the line's middle: the fragment stage divides by z, which makes a
-                           // and b linear on the SCREEN (perspective-correct interpolation of a w and of w alone)
+                           // b its pixels along it (a round-ended LINE: from its middle; an ARC: beyond its end on a
+                           // round cap; 0 on a flush end), w the clip w, w0 the clip w at the line's middle: the
+                           // fragment stage divides by z, which makes a and b linear on the SCREEN (perspective-correct
+                           // interpolation of a w and of w alone)
 varying mediump vec3 v_v;
 varying lowp vec4 v_c;
 varying mediump vec4 v_dim;     // rgb: DIM; a: the alpha multiplier (class times FADE)
@@ -726,7 +728,7 @@ varying PF vec2 v_np;      // the field's position; a glyph's place in its squar
                            // dash coordinate and its lower clamp (see v_sp)
 varying PF vec3 v_fp;      // pixels per field unit; the field's amplitude (0 off); which field (0 ground, 1 canopy, 2 roof)
                            // (a FLOW line, which has no field: x is pixels per dash cycle, y and z 0; a RIBBON: y its
-                           // half width in pixels)
+                           // half width in pixels, z a round-ended line's half length in pixels)
 varying PF vec2 v_sp;      // x: 0; a glyph's shape (1..15); 16 a FLOW line; 32 more on a RIBBON. y: the glyph's
                            // half size in pixels; the flow's upper clamp
 #ifndef HD_SHADOW
@@ -766,6 +768,8 @@ void main() {
   vec3 rD = vec3(0.0);
   float rHw = 0.0;                       // a ribbon's half width in pixels (after FLOOR)
   float rW0 = 1.0;                       // a ribbon's clip w at its middle (v_n)
+  vec4 rA = vec4(0.0, 0.0, 0.0, 1.0);    // a ribbon LINE's two ends in clip space (after the near plane's cut)
+  vec4 rB = vec4(0.0, 0.0, 0.0, 1.0);
   if (tri) {
     vec3 tb = i_size + u_offset;
     vec3 tc = i_aux + u_offset;
@@ -793,7 +797,9 @@ void main() {
       else if (fa < 0.0) t0 = fa / (fa - fb);
       else if (fb < 0.0) t1 = fa / (fa - fb);
       t = mix(t0, t1, t);
-      rW0 = (u_vp * vec4(o + d * (0.5 * (t0 + t1)), 1.0)).w;
+      rA = mix(qa, qb, t0);
+      rB = mix(qa, qb, t1);
+      rW0 = 0.5 * (rA.w + rB.w);
     } else if (rib) {
       rW0 = (u_vp * vec4(o + 0.5 * d, 1.0)).w;
     }
@@ -944,22 +950,36 @@ void main() {
   }
   gl_Position = u_vp * vec4(p, 1.0);
   vec3 rq = vec3(0.0);   // a ribbon's v_n
+  float rH = 0.0;        // a round-ended ribbon LINE's half length in pixels (v_fp.z)
   if (rib) {
     // RIBBON: the centre line's point projected, then moved in PIXELS: across the line's direction
     // on screen by the half width and one pixel of coverage falloff, and beyond an end by a round
-    // cap's half width and that pixel (a flush end by half a pixel). The direction on screen is the
-    // derivative of the projection along the line, so it is exact at every vertex; a line with no
+    // cap's half width and that pixel (a flush end by half a pixel). A LINE's mesh is its two ends
+    // alone (4 vertices): its direction and length on screen are its projected ends', and the
+    // pixels along it from its middle go to the fragment stage, which takes a round cap's distance
+    // from them. An ARC's direction on screen is the derivative of the projection along it, exact
+    // at every vertex, and a cap's own vertices carry the pixels beyond the end. A line with no
     // length (a DOT) takes the screen's x.
-    vec4 rd = u_vp * vec4(rD, 0.0);
     vec2 hv = 0.5 * u_wview.zw;
-    vec2 T = (rd.xy * gl_Position.w - gl_Position.xy * rd.w) * hv;
+    float ext = bit1 > 0.5 ? rHw + 1.0 : 0.5;
+    vec2 T;
+    float along;
+    if (arcm) {
+      vec4 rd = u_vp * vec4(rD, 0.0);
+      T = (rd.xy * gl_Position.w - gl_Position.xy * rd.w) * hv;
+      along = bit1 > 0.5 ? abs(a_p.y) * ext : 0.0;
+    } else {
+      T = (rB.xy / rB.w - rA.xy / rA.w) * hv;
+      float L = length(T);
+      along = bit1 > 0.5 ? (a_p.z - 0.5) * L + a_p.y * ext : 0.0;
+      rH = bit1 > 0.5 ? 0.5 * L : 0.0;
+    }
     float tl = length(T);
     T = tl > 0.0 ? T / tl : vec2(1.0, 0.0);
-    float ext = bit1 > 0.5 ? rHw + 1.0 : 0.5;
     vec2 off = vec2(-T.y, T.x) * (a_p.x * (rHw + 1.0)) + T * (a_p.y * ext);
     gl_Position.xy += off / hv * gl_Position.w;
     float wr = gl_Position.w / max(abs(rW0), 1e-20);
-    rq = vec3(a_p.x * (rHw + 1.0), bit1 > 0.5 ? abs(a_p.y) * ext : 0.0, 1.0) * wr;
+    rq = vec3(a_p.x * (rHw + 1.0), along, 1.0) * wr;
   }
 #ifdef HD_SHADOW
   v_ls = u_lvp * vec4(p + n * u_lno, 1.0);
@@ -1005,6 +1025,7 @@ void main() {
   if (rib) {
     v_n = rq;
     v_fp.y = rHw;
+    v_fp.z = rH;
     v_sp.x += 32.0;
   }
 }
@@ -1083,7 +1104,7 @@ void hd_main() {
   if (gk > 31.5) {
     // A RIBBON: unlit, receives no shadow; its coverage from its distance to the centre line in
     // pixels (to the end point on a round cap), about one pixel of falloff; no depth where none.
-    float rc = clamp(v_fp.y + 0.5 - length(vec2(v_n.x, v_n.y)) / v_n.z, 0.0, 1.0);
+    float rc = clamp(v_fp.y + 0.5 - length(vec2(v_n.x / v_n.z, max(abs(v_n.y / v_n.z) - v_fp.z, 0.0))), 0.0, 1.0);
     if (rc < 0.004) discard;
     vec3 rb = v_c.rgb;
     float ra = 1.0;
@@ -1495,11 +1516,11 @@ function ribbonMesh(arc) {
 
 // A RIBBON's mesh (RIBBON at the top): `segs` body segments of a strip, a cross-section at each
 // t = i / segs and one beyond each end. x is the side (-1, +1), y the end (-1 beyond t = 0, +1
-// beyond t = 1, 0 on the body), z the place t; the vertex stage lays it out in pixels. A line's
-// (segs 1) is 8 vertices and 6 triangles; an arc's (segs 16) 38 and 36.
+// beyond t = 1, 0 on the body), z the place t; the vertex stage lays it out in pixels. segs 0 is
+// a LINE's: its two ends alone, 4 vertices and 2 triangles. An arc's (segs 16) is 38 and 36.
 function pixelRibbonMesh(segs) {
   const v = [], ix = [], cs = [[0, -1]];
-  for (let i = 0; i <= segs; i++) cs.push([i / segs, 0]);
+  for (let i = 0; segs > 0 && i <= segs; i++) cs.push([i / segs, 0]);
   cs.push([1, 1]);
   for (const [t, e] of cs) v.push(-1, e, t, 0, 0, 1, 1, e, t, 0, 0, 1);
   for (let i = 0; i + 1 < cs.length; i++) { const a = 2 * i; ix.push(a, a + 1, a + 3, a, a + 3, a + 2); }
@@ -1734,7 +1755,7 @@ export function createDrawer(gl, options) {
   const mQuad = mesh(quadMesh());
   const mDisc = mesh(discMesh(24));
   const mTri = mesh(triMesh());
-  const mRibLine = mesh(pixelRibbonMesh(1));
+  const mRibLine = mesh(pixelRibbonMesh(0));
   const mRibArc = mesh(pixelRibbonMesh(16));
 
   // slot -> { mesh, kind (whose instance buffer), mode x, mode y, lit, spec, rim, cull, vao }

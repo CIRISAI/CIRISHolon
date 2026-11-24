@@ -19,6 +19,56 @@ graphics backend of its own yet.
   uniforms and draw order are untouched.
 - `abi.rs`: the wasm boundary, plain `extern "C"`.
 
+## Screen shapes, round caps, dashes, strokes and radial gradients: what was built and checked, 2026-11-23
+
+Four marks Holon's own pages built out of others in `docs/holon-draw/screen.js`, now drawn by both
+browser backends' screen program, each one mark cut from a signed distance, each by a bit of a
+screen record's `variant` (`web/draw.js`'s header, SCREEN SHAPES; `INTERFACE.md` §17 item 3; the
+core does not emit them, and what its report, pick and contrast would get wrong for them is
+listed there). No new varying, attribute or uniform: the pixel coordinates are recovered in the
+fragment stage from the two edge distances it already had, and the new numbers ride in the
+varyings a FLOW line uses.
+- **Round caps** on a screen line or arc (`VARIANT_ROUND`): the line's rectangle grown by its half
+  width at each end, its corners that round: a capsule, blended once.
+- **A static dash** (`VARIANT_DASH`, 0x08, on a screen line or arc): `size[1]` on, `size[2]` off,
+  `aux[2]` the pattern's place at `pos`; flat or round dashes as the line's ends are.
+- **A stroke** (`VARIANT_STROKE`, the same 0x08, on a screen disc, quad or patch): the outline, a
+  band centred on it, `size[1]` px wide on a disc (§1's "ring width"), `aux[1]` on a rectangle.
+- **A radial gradient** (`VARIANT_GRADIENT`, 0x10, on a screen disc): from an inner colour (`aux`,
+  alpha `pos[2]`) on an inner circle (centre `size[1]`, `size[2]` px from the disc's; radius
+  `angle` px) to the record's colour on the rim, Canvas's two-circle `createRadialGradient` with two
+  stops, per pixel, mixed premultiplied.
+
+**Checked**, with `tools/webgpu_parity.py --modes shapes` (SwiftShader, headless Chrome 152, 960 x
+600), the new mode `shapes`, on WebGL 2, WebGPU, WebGL 1, mediump, both, nohigh and bare WebGL 1,
+the same numbers on every page:
+- 7 measures of summed coverage: a flat line 200 x 6 px, 1200.611 (want 1200); round-capped,
+  1228.556 (1228.536); dashed 10 on 10 off, 608.690 and with a phase of 5 px 607.139 (want 600: the
+  corners of each dash, where two one-pixel ramps meet, take the larger coverage, about 0.8 px^2 a
+  dash); round dashes 10 on 14 off, 708.444 (708.289); a ring of radius 40 stroked 4 px, 1004.722
+  (2 pi r w = 1005.310); a rounded rectangle 120 x 60 (radius 12) stroked 3 px, 1018.204
+  (1018.195). The largest miss is 0.72 of its tolerance.
+- 36 points within 1 level of the arithmetic (tolerance 2): a dash and a gap of each pattern, the
+  hollow insides of the two strokes, and 27 pixels of three gradients (centred, along a radius at
+  12 places; a focal point moved and the rim transparent; a shaded ball with an inner circle, as
+  the atoms and unified pages draw one).
+- WebGL 2 against WebGPU identical (max 0). Resident batches draw what `bytes` batches draw
+  (max 0), panels on and off.
+- Planted faults, `--plant`: `sround` (the round line drawn flat) fails its area (1200.611 against
+  1228.536); `sdash` (the phase left out) fails the phase's gap point; `sstroke` (strokes 1.25 x
+  the width measured) fails both stroke areas; `sgrad` (the focal point left out) fails the moved
+  gradient's points. Each run exits 1.
+- The other modes: the whole gate (`tools/webgpu_parity.py`, all 15 modes) passes, and its 171
+  pictures of the 14 modes that were there before are byte for byte the pictures taken at
+  `ed267f0`, before the screen shapes.
+
+These numbers are from runs made after the gate was committed (`83be8a4`). The gate was first
+written and run in a session that was lost with nothing committed; of those runs only a draft of
+this section survived, and its numbers are the same as these.
+
+**Not checked here:** a real GPU (the gate runs on SwiftShader, as all its modes do); and
+`docs/holon-draw/screen.js` still builds these marks page-side: no page uses the engine's yet.
+
 ## Ribbons and dots, a width in pixels: what was built and checked, 2026-11-23
 
 For the CEWP twin's globe lines (CIRISAI/CEWP#27: about 160 to 210 thousand segments drawn as

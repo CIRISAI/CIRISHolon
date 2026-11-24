@@ -74,7 +74,8 @@
 //   10 glyph          shape 0 (DISC): that circle; shapes 1..15: GLYPHS, in a square of half size
 //                     size[0] px centred at pos, turned by angle
 //   2 line, 3 arc     from pos to aux, width size[0] px, flat ends (an arc is straight here);
-//                     FLOW as on a world line (VARIANT_FLOW, see FLOW)
+//                     FLOW as on a world line (VARIANT_FLOW, see FLOW); round caps and a DASH, see
+//                     SCREEN SHAPES below
 //   11 run            a text run from the text provider's atlas (`./text.js`): rectangle
 //                     size[0] by size[1] centred at pos, its top-left rounded to a whole pixel;
 //                     u0 = aux[0], v0 = aux[1], u1 = aux[2], v1 = angle; atlas page = variant
@@ -86,6 +87,35 @@
 //                     rgba.a. The core puts one slot in a batch, so the first record names it.
 //                     A batch whose slot holds no texture is skipped (stats().missingImages).
 // Shapes are cut by a signed distance in the fragment stage, with about 1 px of antialiasing.
+// SCREEN SHAPES (2026-11-23), each by a bit of `variant` (the colour mode keeps the top two bits):
+//   ROUND CAPS  a line or arc with VARIANT_ROUND (0x02): a round cap of the half width at each end
+//               (the shape is the capsule, one mark: a translucent line is blended once). Until this
+//               date the bit was ignored on screen and the ends were flat. A round FLOW line's dashes
+//               run along its body, its caps taking the ends' values.
+//   DASH        a line or arc with VARIANT_DASH (0x08) and size[1] > 0: a static dash pattern along
+//               it, size[1] px on, size[2] px off (0: as on), the pattern's place at pos being aux[2]
+//               px (Canvas's lineDashOffset: the dashes move toward pos as it grows). Each dash ends
+//               as the line does: flat, or round with VARIANT_ROUND (each dash a capsule). FLOW, when
+//               also set, wins (the dash is not drawn).
+//   STROKE      a disc, or a quad or patch, with VARIANT_STROKE (0x08, the same bit; the kinds
+//               differ): the outline only, a band of the given width CENTRED on it (as Canvas strokes):
+//               a disc's width is size[1] px (§1's "ring width"), a rectangle's aux[1] px (aux[0] is
+//               its corner radius). A disc so is a ring of any width.
+//   GRADIENT    a disc with VARIANT_GRADIENT (0x10) and no stroke: a radial gradient fill from an
+//               INNER colour on an inner circle to the record's colour (after the colour mode; in RAMP
+//               mode t 0) on its rim. Inner rgb = aux[0..2] (0..1), inner alpha = pos[2] (0..1); the
+//               inner circle's centre (the focal point) is (size[1], size[2]) px from the disc's
+//               centre (y down), held inside 0.98 of the radius, and its radius is `angle` px, held
+//               inside 0.98 of what is left (0: a point). For a pixel, t is the largest value for
+//               which the circle centred at mix(focal, centre, t), of radius mix(inner, disc's, t),
+//               passes through it, clamped to 0..1: Canvas's createRadialGradient(focal, inner,
+//               centre, radius) with two stops; t = |pixel - centre| / radius when the focal point is
+//               the centre and the inner radius 0, and inside the inner circle it is 0. The
+//               colour is mixed PREMULTIPLIED (rgb x alpha, then divided), so a stop that is
+//               transparent fades the other's colour, not toward black; DIM applies to both stops,
+//               FADE to the whole. Taken per pixel: no bands but the target's own 8-bit steps.
+// On a glyph (kind 10) these bits are its shape and nothing here applies. The core (lib.rs) emits
+// none of them; a host packing its own screen records uses them (INTERFACE.md section 17).
 // Other kinds in a screen batch, a run or an image in a world batch, and a run with no provider
 // bound are skipped. The viewport is `opts.viewport` ([x, y, w, h], as GL has it) or, without it,
 // gl.getParameter(gl.VIEWPORT), which allocates: a host that draws screen batches every
@@ -540,6 +570,9 @@ export const GLYPH = Object.freeze({
 });
 /** Bit 3 of `variant` on a box or prism: oriented, aux is its local z axis (see KINDS). */
 export const VARIANT_ORIENT = 0x08;
+// SCREEN SHAPES (2026-11-23): on a SCREEN line or arc, bit 3 is a static DASH; on a screen disc
+// or quad (or patch), bit 3 is a STROKE; on a screen disc, bit 4 a radial GRADIENT. See SCREEN BATCHES.
+export const VARIANT_DASH = 0x08, VARIANT_STROKE = 0x08, VARIANT_GRADIENT = 0x10;
 /** Bits 4..5 of `variant` on a lit mark: its material (see MATERIAL at the top). */
 export const VARIANT_MATERIAL = 0x30;
 export const MATERIAL = Object.freeze({ KIND: 0x00, MATTE: 0x10, METAL: 0x20, GLOW: 0x30 });
@@ -1222,13 +1255,16 @@ uniform float u_smode;   // 0 rectangle, 1 circle, 2 line, 3 run or image
 uniform vec4 u_sparams[8];
 varying PF vec2 v_a;     // max(v_a, v_b) = |local| - (half - radius): small near every edge; a glyph's own pixel
 varying PF vec2 v_b;
-varying PF vec2 v_uv;    // a run's or image's texture place; a FLOW line's dash coordinate and lower clamp
+varying PF vec2 v_uv;    // a run's or image's texture place; a FLOW line's dash coordinate and lower clamp;
+                         // a DASH's on and off lengths; a GRADIENT's focal point from the centre in pixels
 varying PF float v_r;    // the corner radius; a glyph's half size
-varying mediump float v_page;   // a run's atlas page; for a shape: 0, a glyph's shape (1..15), 16 a FLOW line
+varying mediump float v_page;   // a run's atlas page; for a shape: 0, a glyph's shape (1..15), 16 a FLOW line,
+                                // 17 a DASHED line, 18 a STROKE, 19 a GRADIENT disc
 varying lowp vec4 v_c;
 varying mediump float v_fade;
-varying lowp vec3 v_k;   // a glyph's ink, or the white a FLOW line's dashes go toward (both times DIM)
-varying PF vec2 v_fl;    // a FLOW line: the upper clamp, pixels per dash cycle
+varying lowp vec3 v_k;   // a glyph's ink, or the white a FLOW line's dashes go toward, or a GRADIENT's inner colour (all times DIM)
+varying PF vec2 v_fl;    // a FLOW line: the upper clamp, pixels per dash cycle; a DASH: the pattern's place at the
+                         // centre; a STROKE: its half width; a GRADIENT: its inner alpha
 vec3 hd_ink(vec3 c) {
   if (dot(c, vec3(0.2126, 0.7152, 0.0722)) > 0.45) {
     return vec3(0.08);
@@ -1240,6 +1276,18 @@ void main() {
   float shape = mod(var, 16.0);
   bool gly = u_smode > 0.5 && u_smode < 1.5 && i_meta.x > 9.5 && shape > 0.5;   // a glyph of shape 1..15
   bool flow = u_smode > 1.5 && u_smode < 2.5 && mod(floor(var / 4.0), 2.0) > 0.5;
+  // SCREEN SHAPES (2026-11-23): round caps and a static dash on a line; a stroke of a disc or a
+  // rectangle; a radial gradient on a disc (the header's SCREEN BATCHES)
+  float kd = floor(i_meta.x + 0.5);
+  bool lineM = u_smode > 1.5 && u_smode < 2.5;
+  bool discM = u_smode > 0.5 && u_smode < 1.5 && kd > 3.5 && kd < 4.5;   // a disc, not a glyph
+  bool bit3 = mod(floor(var / 8.0), 2.0) > 0.5;
+  bool roundL = lineM && mod(floor(var / 2.0), 2.0) > 0.5;
+  bool dash = lineM && !flow && bit3 && i_size.y > 0.0;
+  bool strk = (u_smode < 0.5 || discM) && bit3;
+  bool grad = discM && !strk && mod(floor(var / 16.0), 2.0) > 0.5;
+  float sw = strk ? abs(u_smode < 0.5 ? i_aux.y : i_size.y) : 0.0;   // the stroke's width
+  float blen = 0.0;                                                    // a line's length
   v_k = vec3(0.0);
   v_fl = vec2(0.0);
   vec2 o = i_pos.xy + u_soffset.xy;
@@ -1274,9 +1322,15 @@ void main() {
       if (len > 1e-6) ux = d / len;
       c = o + 0.5 * d;
       hs = vec2(0.5 * len, 0.5 * abs(i_size.x));
+      blen = len;
+      if (roundL) {
+        // a capsule: the rectangle grown by the half width at each end, its corners that round
+        hs.x += hs.y;
+        r = hs.y;
+      }
     }
     r = clamp(r, 0.0, min(hs.x, hs.y));
-    vec2 l = a_p.xy * 2.0 * (hs + 1.0);   // one pixel of margin for the antialiased edge
+    vec2 l = a_p.xy * 2.0 * (hs + 1.0 + 0.5 * sw);   // one pixel of margin for the antialiased edge (and half a stroke)
     px = c + ux * l.x + vec2(-ux.y, ux.x) * l.y;
     vec2 inner = hs - r;
     v_a = l - inner;
@@ -1292,20 +1346,36 @@ void main() {
     } else if (flow) {
       float fN = u_sparams[5].w > 0.0 ? u_sparams[5].w : 6.0;
       float ph = fract(u_sparams[5].z);
-      v_uv = vec2((0.5 + l.x / max(2.0 * hs.x, 1e-6)) * fN - ph, -ph);
-      v_fl = vec2(fN - ph, 2.0 * hs.x / fN);
+      v_uv = vec2((0.5 + l.x / max(blen, 1e-6)) * fN - ph, -ph);   // along the body (a round cap clamps)
+      v_fl = vec2(fN - ph, blen / fN);
       v_page = 16.0;
+    } else if (dash) {
+      v_uv = vec2(i_size.y, i_size.z > 0.0 ? i_size.z : i_size.y);   // on, off
+      v_fl = vec2(0.5 * blen + i_aux.z, 0.0);                          // from the centre to the pattern's start, less the phase
+      v_page = 17.0;
+    } else if (strk) {
+      v_fl = vec2(0.5 * sw, 0.0);
+      v_page = 18.0;
+    } else if (grad) {
+      vec2 f = i_size.yz;   // the focal point from the centre, in pixels; kept inside the disc
+      float fl = length(f);
+      if (fl > 0.98 * hs.x) { f *= 0.98 * hs.x / fl; fl = 0.98 * hs.x; }
+      v_uv = f;
+      // the inner alpha; the inner circle's radius (angle), kept inside the disc
+      v_fl = vec2(clamp(i_pos.z, 0.0, 1.0), clamp(i_angle, 0.0, 0.98 * (hs.x - fl)));
+      v_page = 19.0;
     }
   }
   vec3 rgb = i_color.rgb;
   if (u_smode < 2.5) {
     float cm = floor(i_meta.w / 64.0 + 0.01);
-    if (cm > 0.5 && cm < 1.5) rgb = mix(u_sparams[1].rgb, u_sparams[2].rgb, clamp(i_angle, 0.0, 1.0));
+    if (cm > 0.5 && cm < 1.5) rgb = mix(u_sparams[1].rgb, u_sparams[2].rgb, grad ? 0.0 : clamp(i_angle, 0.0, 1.0));
     else if (cm > 1.5 && cm < 2.5) rgb *= u_sparams[3].rgb;
   }
   v_c = vec4(rgb * u_sparams[0].rgb, i_color.a);
   if (gly) v_k = hd_ink(rgb) * u_sparams[0].rgb;
   else if (flow) v_k = u_sparams[0].rgb;
+  else if (grad) v_k = clamp(i_aux.xyz, 0.0, 1.0) * u_sparams[0].rgb;   // the inner colour, DIM applied
   v_fade = u_sparams[0].w;
   gl_Position = vec4(px.x / u_view.x * 2.0 - 1.0, 1.0 - px.y / u_view.y * 2.0, 0.0, 1.0);
 }
@@ -1349,10 +1419,37 @@ void hd_smain() {
   } else {
     vec2 q = max(v_a, v_b);
     float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - v_r;
+    if (v_page > 16.5 && v_page < 17.5) {
+      // DASH: the signed distance along the line to the nearest dash; a round-capped line's dashes
+      // are capsules of its half width (v_r)
+      vec2 l = 0.5 * (v_a - v_b);
+      float P = v_uv.x + v_uv.y;
+      float u = mod(l.x + v_fl.x, P);
+      float sd = min(max(-u, u - v_uv.x), P - u);
+      d = max(d, v_r > 0.0 ? length(vec2(max(sd, 0.0), l.y)) - v_r : sd);
+    } else if (v_page > 17.5 && v_page < 18.5) {
+      d = abs(d) - v_fl.x;   // STROKE: centred on the outline
+    }
     cov = clamp(0.5 - d, 0.0, 1.0);
-    if (v_page > 15.5) {
+    if (v_page > 15.5 && v_page < 16.5) {
       vec2 fl = hd_flow(clamp(v_uv.x, v_uv.y, v_fl.x), clamp(1.5 / max(v_fl.y, 0.001), 0.02, 0.25));
       gl_FragColor = vec4(mix(v_c.rgb, v_k, fl.x), v_c.a * cov * v_fade * fl.y);
+      return;
+    }
+    if (v_page > 18.5) {
+      // GRADIENT: t, 0 on the inner circle and 1 on the rim, from the circle through this pixel whose
+      // centre moves from the focal point to the disc's centre as its radius grows from the inner
+      // circle's to the disc's (in units of the radius, so mediump holds); colours mixed premultiplied
+      vec2 qf = (0.5 * (v_a - v_b) - v_uv) / v_r;
+      vec2 e = -v_uv / v_r;
+      float r0 = v_fl.y / v_r;
+      float dr = 1.0 - r0;
+      float a = dot(e, e) - dr * dr;
+      float b = dot(qf, e) + r0 * dr;
+      float t = clamp((b - sqrt(max(b * b - a * (dot(qf, qf) - r0 * r0), 0.0))) / a, 0.0, 1.0);
+      vec3 pc = mix(v_k * v_fl.x, v_c.rgb * v_c.a, t);
+      float pa = mix(v_fl.x, v_c.a, t);
+      gl_FragColor = vec4(pa > 0.0 ? pc / pa : vec3(0.0), pa * cov * v_fade);
       return;
     }
   }

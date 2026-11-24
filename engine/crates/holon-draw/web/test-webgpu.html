@@ -21,7 +21,7 @@
 // the first message (also in document.body.dataset.stats).
 import { createDrawerWebGPU } from './draw-webgpu.js';
 import { createTextProviderWebGPU } from './text.js';
-import { scene, createOverlay, viewProjection, makeResident, makeResidentImages, iconsScene, iconsResident, sumStats, tilesScene, tilesResident, tilesFrame, addScene, globeScene, globeRefusals, ribbonScene, toResident, tilesRefusals } from './test-scene.js';
+import { scene, createOverlay, viewProjection, makeResident, makeResidentImages, iconsScene, iconsResident, sumStats, tilesScene, tilesResident, tilesFrame, addScene, globeScene, globeRefusals, ribbonScene, shapesScene, toResident, tilesRefusals } from './test-scene.js';
 
 const q = new URLSearchParams(location.search);
 const canvas = document.getElementById('c');
@@ -56,7 +56,8 @@ const ts = q.get('tiles') === '1' || q.get('tiles') === '2' ? tilesScene(q, canv
 const ad = !ts && q.get('add') === '1' ? addScene(canvas) : null;   // ?add=1: BLEND 'add'
 const gs = !ts && !ad && q.get('globe') === '1' ? globeScene(canvas, q) : null;   // ?globe=1: TRIANGLE, GLOBE, BLEND 'multiply'
 const rb = !ts && !ad && !gs && q.get('ribbon') === '1' ? ribbonScene(canvas, q) : null;   // ?ribbon=1: RIBBON lines, arcs and dots
-const gm = gs || rb;   // the two scenes drawn the same way: one draw() of gm.main with gm.vp and gm.opts
+const sh = !ts && !ad && !gs && !rb && q.get('shapes') === '1' ? shapesScene(canvas, q) : null;   // ?shapes=1: SCREEN SHAPES
+const gm = gs || rb || sh;   // the scenes drawn the same way: one draw() of gm.main with gm.vp and gm.opts
 const perCall = q.get('percall') === '1';
 const state = { dim: Math.min(1, Math.max(0.3, +(q.get('dim') || 1))), tex: q.get('tex') === '0' ? 0 : 1 };
 const hit = { slider: null, button: null };
@@ -194,6 +195,7 @@ async function frame() {
     if (ad) document.body.dataset.add = JSON.stringify({ points: ad.points, ok: true });
     if (gs) document.body.dataset.globe = JSON.stringify({ points: gs.points, ok: true });
     if (rb) document.body.dataset.ribbon = JSON.stringify({ points: rb.points, measures: rb.measures, ok: true });
+    if (sh) document.body.dataset.shapes = JSON.stringify({ points: sh.points, measures: sh.measures, ok: true });
     document.body.dataset.ready = '1';
   }
   if (q.get('spin') === '1' || frames < 2 || !settled) invalidate();

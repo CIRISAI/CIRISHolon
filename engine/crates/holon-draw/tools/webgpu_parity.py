@@ -129,13 +129,14 @@ CHROME_ARGS = [
 MODES = {"default": "", "map": "map=1", "noshadow": "shadow=0", "images": "images=1",
          "resident": "resident=1", "residentmap": "map=1&resident=1", "residentimages": "images=1&resident=1",
          "icons": "icons=1", "iconsmove": "icons=1&phase=0.75",
-         "tiles": "tiles=1", "tiles3d": "tiles=2", "add": "add=1", "globe": "globe=1", "ribbon": "ribbon=1"}
+         "tiles": "tiles=1", "tiles3d": "tiles=2", "add": "add=1", "globe": "globe=1", "ribbon": "ribbon=1", "shapes": "shapes=1"}
 TILES_MODES = ("tiles", "tiles3d")
 GL_VARIANTS = ("gl=1", "mediump=1", "gl=1&mediump=1", "nohigh=1", "gl=1&novao=1")
 ADD_TOL = 2
 GLOBE_TOL = 3   # the globe's varyings are interpolated over 3-degree triangles; the points assume the true sphere
 PLANTS = ("tri", "globe", "mul")
 RIBBON_PLANTS = ("ribwidth", "ribtube", "ribflush")
+SHAPES_PLANTS = ("sround", "sdash", "sstroke", "sgrad")
 # a measure's summed coverage against its want: |got - want| <= RIBBON_TOL[0] + RIBBON_TOL[1] * want
 RIBBON_TOL = (0.15, 0.02)
 RESIDENT_BASE = {"resident": "default", "residentmap": "map", "residentimages": "images"}
@@ -271,6 +272,7 @@ def load(browser, url, w, h, shot):
                          "  add: document.body.dataset.add ? JSON.parse(document.body.dataset.add) : null,"
                          "  globe: document.body.dataset.globe ? JSON.parse(document.body.dataset.globe) : null,"
                          "  ribbon: document.body.dataset.ribbon ? JSON.parse(document.body.dataset.ribbon) : null,"
+                         "  shapes: document.body.dataset.shapes ? JSON.parse(document.body.dataset.shapes) : null,"
                          "  refusals: document.body.dataset.refusals ? JSON.parse(document.body.dataset.refusals) : null })")
     png = page.locator("#c").screenshot(type="png") if shot else None
     return page, info, errs, png
@@ -283,7 +285,7 @@ def main():
     ap.add_argument("--height", type=int, default=600)
     ap.add_argument("--modes", default=",".join(MODES))
     ap.add_argument("--fps", type=float, default=0, help="seconds of ?spin=1 per page to count frames (0: skip)")
-    ap.add_argument("--plant", default="", choices=("",) + PLANTS + RIBBON_PLANTS, help="a fault planted in the globe mode's scene (tri, globe, mul) or the ribbon mode's (ribwidth, ribtube, ribflush) (?plant=); the gate must then FAIL")
+    ap.add_argument("--plant", default="", choices=("",) + PLANTS + RIBBON_PLANTS + SHAPES_PLANTS, help="a fault planted in the globe mode's scene (tri, globe, mul), the ribbon mode's (ribwidth, ribtube, ribflush) or the shapes mode's (sround, sdash, sstroke, sgrad) (?plant=); the gate must then FAIL")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
 
@@ -546,10 +548,10 @@ def main():
             pg.close()
             return v
 
-        def ribbon_measures(label, png, info):
-            """Every measure of dataset.ribbon within RIBBON_TOL of its want; one report row."""
+        def ribbon_measures(label, png, info, key="ribbon"):
+            """Every measure of dataset.ribbon (or dataset.shapes) within RIBBON_TOL of its want; one report row."""
             nonlocal ok
-            ms = (info.get("ribbon") or {}).get("measures") or []
+            ms = (info.get(key) or {}).get("measures") or []
             got = measures(png, ms) if ms else []
             worst, bad, rows = 0.0, [], []
             for m, g in zip(ms, got):
@@ -560,28 +562,29 @@ def main():
                 if d > tol: bad.append("%s: %.3f, want %.3f (tolerance %.3f)" % (m["what"], g, m["want"], tol))
             if not ms: bad.append("the page listed no measures")
             print("     %-58s %d measures, the largest miss %.2f of its tolerance" % (label, len(ms), worst))
-            report.setdefault("ribbon_measures", []).append(dict(label=label, worst_share=round(worst, 3), rows=rows))
+            report.setdefault(key + "_measures", []).append(dict(label=label, worst_share=round(worst, 3), rows=rows))
             if bad:
                 ok = False
-                for x in bad: print("FAIL ribbon %s: %s" % (label, x))
+                for x in bad: print("FAIL %s %s: %s" % (key, label, x))
 
-        def ribbon_gate(overlay, qs, pngs, infos):
-            """?ribbon=1: widths and areas measured, points as the arithmetic, resident as bytes, the GL variants."""
+        def ribbon_gate(overlay, qs, pngs, infos, key="ribbon"):
+            """?ribbon=1 (and ?shapes=1, key "shapes"): widths and areas measured, points as the arithmetic,
+            resident as bytes, the GL variants."""
             tag = "scene" if overlay == "0" else "panels"
             for k, name in enumerate(("test.html", "test-webgpu.html")):
                 be = "webgl" if k == 0 else "webgpu"
                 if overlay == "0":
-                    ribbon_measures("ribbon %s %s" % (tag, be), pngs[k], infos[k])
-                    add_points("ribbon %s %s" % (tag, be), pngs[k], infos[k], k == 0, "ribbon", ADD_TOL)
-                png, info = shot(name, qs + "&resident=1", "ribbon_%s_%s_resident" % (tag, be))
+                    ribbon_measures("%s %s %s" % (key, tag, be), pngs[k], infos[k], key)
+                    add_points("%s %s %s" % (key, tag, be), pngs[k], infos[k], k == 0, key, ADD_TOL)
+                png, info = shot(name, qs + "&resident=1", "%s_%s_%s_resident" % (key, tag, be))
                 wb = (infos[k]["stats"] or {}).get("bytesUploaded", 0) - ((info.get("resident") or {}).get("worldBytes") or 0)
-                same_as("ribbon %s %s ?resident=1 vs bytes" % (tag, be), png, info, (pngs[k], infos[k]), wb)
+                same_as("%s %s %s ?resident=1 vs bytes" % (key, tag, be), png, info, (pngs[k], infos[k]), wb)
             if overlay == "0":
                 for extra in GL_VARIANTS:
-                    png, info = shot("test.html", qs + "&" + extra, "ribbon_%s_webgl_%s" % (tag, extra.replace("&", "_").replace("=", "")))
+                    png, info = shot("test.html", qs + "&" + extra, "%s_%s_webgl_%s" % (key, tag, extra.replace("&", "_").replace("=", "")))
                     v = (info["stats"] or {}).get("version")
-                    ribbon_measures("ribbon %s test.html?%s (%s)" % (tag, extra, v), png, info)
-                    add_points("ribbon %s test.html?%s (%s)" % (tag, extra, v), png, info, True, "ribbon", ADD_TOL)
+                    ribbon_measures("%s %s test.html?%s (%s)" % (key, tag, extra, v), png, info, key)
+                    add_points("%s %s test.html?%s (%s)" % (key, tag, extra, v), png, info, True, key, ADD_TOL)
 
         def tri_quads(label, png, info, ref):
             """The 18 squares as QUAD records (png) against the same as 36 TRIANGLE records (ref): the
@@ -603,7 +606,7 @@ def main():
 
         for mode in args.modes.split(","):
             for overlay in ("0", "1"):
-                planted = args.plant and ((mode == "globe" and args.plant in PLANTS) or (mode == "ribbon" and args.plant in RIBBON_PLANTS))
+                planted = args.plant and ((mode == "globe" and args.plant in PLANTS) or (mode == "ribbon" and args.plant in RIBBON_PLANTS) or (mode == "shapes" and args.plant in SHAPES_PLANTS))
                 qs = "&".join(x for x in (MODES[mode], "overlay=0" if overlay == "0" else "", ("plant=" + args.plant) if planted else "") if x)
                 pngs, infos = [], []
                 for name in ("test.html", "test-webgpu.html"):
@@ -638,6 +641,8 @@ def main():
                     globe_gate(overlay, qs, pngs, infos)
                 if mode == "ribbon":
                     ribbon_gate(overlay, qs, pngs, infos)
+                if mode == "shapes":
+                    ribbon_gate(overlay, qs, pngs, infos, "shapes")
                 if mode in RESIDENT_BASE:
                     bm = RESIDENT_BASE[mode]
                     bqs = "&".join(x for x in (MODES[bm], "overlay=0" if overlay == "0" else "") if x)

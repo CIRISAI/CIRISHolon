@@ -2,7 +2,7 @@
 // same records with the same camera and the same panels. Moved out of test.html unchanged
 // (test.html's behaviour is the same); the one addition is overlay()'s optional `verdict`,
 // which test.html does not pass, so its panel still says PASS and "gl error 0".
-import { KIND, INSTANCE_BYTES, PARAMS_NEUTRAL, COLOUR, PARAM, VARIANT_CASING, DISC_CASING, DISC_CANOPY_FIELD, VARIANT_ROUND, VARIANT_ORIENT, MATERIAL, GLYPH, VARIANT_FLOW } from './draw.js';
+import { KIND, INSTANCE_BYTES, PARAMS_NEUTRAL, COLOUR, PARAM, VARIANT_CASING, DISC_CASING, DISC_CANOPY_FIELD, VARIANT_ROUND, VARIANT_ORIENT, MATERIAL, GLYPH, VARIANT_FLOW, VARIANT_DASH, VARIANT_STROKE, VARIANT_GRADIENT } from './draw.js';
 import { STYLE } from './text.js';
 
 // ---- records ----
@@ -1027,4 +1027,74 @@ export function ribbonScene(canvas, q) {
   points.push({ what: 'the clear colour above the perspective ground', x: PX0 + 20, y: 20, want: CLEAR });
   main.push(pg, wall, pl);
   return { vp, main, points, measures, opts: { viewport: [0, 0, W, H] } };
+}
+
+// ---- ?shapes=1: the SCREEN SHAPES of draw.js's header (2026-11-23) ----
+// Screen batches only, in device pixels from the top-left, over a dark screen quad: a flat line, a
+// round-capped line (VARIANT_ROUND), three dashed lines (VARIANT_DASH: 10 on 10 off; the same with
+// a phase of 5 px; round-capped, 10 on 14 off), a ring (a STROKE of a disc, 4 px on a 40 px
+// radius), a stroke of a rounded rectangle (3 px), and three radial GRADIENT discs (one centred,
+// one with its focal point moved and its outer colour transparent, one with an inner circle). `measures` are summed
+// coverage over rectangles (as ?ribbon=1's): a line's area, length x width (+ pi (hw^2 + 1/12) for
+// round caps); a dashed line's, the dashes'; a stroke's, its centre line's length x its width.
+// `points` are pixels whose colour the arithmetic gives: a dash and a gap of each pattern, and
+// gradient colours along radii (premultiplied mixing, composited over the ground).
+// ?plant=sround|sdash|sstroke|sgrad plants a fault the gate must catch: the round line drawn
+// flat; the phase left out; the strokes 1.25 x the width measured; the focal point left out.
+export function shapesScene(canvas, q) {
+  const W = canvas.width, H = canvas.height, plant = q.get('plant') || '';
+  const DARK = [24, 28, 36], INK = [240, 220, 120, 255];
+  const ink = INK.slice(0, 3);
+  const S = (kind) => new Batch(kind, [0, 0, 0], false, true);
+  const ground = S(KIND.QUAD);
+  ground.add([W / 2, H / 2, 0], [W, H, 0], [0, 0, 0], 0, [...DARK, 255]);
+  const lines = S(KIND.LINE), discs = S(KIND.DISC), quads = S(KIND.QUAD);
+  const measures = [], points = [];
+  const box = (x0, x1, y0, y1, want, what) => measures.push({ what, x0, x1, y0, y1, ground: DARK, ink, want });
+  const area = (hw) => Math.PI * (hw * hw + 1 / 12);
+  const x0 = 40.3, L = 200, w = 6, hw = w / 2;
+  lines.add([x0, 60.4, 0], [w, 0, 0], [x0 + L, 60.4, 0], 0, INK);
+  box(30, 250, 50, 71, L * w, 'a flat line, 200 x 6 px');
+  lines.add([x0, 100.4, 0], [w, 0, 0], [x0 + L, 100.4, 0], 0, INK, 0, plant === 'sround' ? 0 : VARIANT_ROUND);
+  box(30, 250, 90, 111, L * w + area(hw), 'a round-capped line, 200 x 6 px');
+  lines.add([x0, 140.4, 0], [w, 10, 10], [x0 + L, 140.4, 0], 0, INK, 0, VARIANT_DASH);
+  box(30, 250, 130, 151, 10 * 10 * w, 'dashed 10 on 10 off, 200 px');
+  points.push({ what: 'dash 10/10: in the first dash', x: 45, y: 140, want: ink }, { what: 'dash 10/10: in the first gap', x: 55, y: 140, want: DARK });
+  lines.add([x0, 180.4, 0], [w, 10, 10], [x0 + L, 180.4, plant === 'sdash' ? 0 : 5], 0, INK, 0, VARIANT_DASH);
+  box(30, 250, 170, 191, 10 * 10 * w, 'dashed 10 on 10 off, phase 5 px, 200 px');
+  points.push({ what: 'dash phase 5: in the first (half) dash', x: 42, y: 180, want: ink }, { what: 'dash phase 5: in the first gap', x: 50, y: 180, want: DARK });
+  lines.add([x0, 220.4, 0], [w, 10, 14], [x0 + 178, 220.4, 0], 0, INK, 0, VARIANT_DASH | VARIANT_ROUND);
+  box(30, 230, 210, 231, 8 * (10 * w + area(hw)), 'dashed round, 10 on 14 off, 178 px: 8 capsules');
+  points.push({ what: 'dash round: in a gap', x: Math.floor(x0 + 17), y: 220, want: DARK });
+  // strokes
+  const sk = plant === 'sstroke' ? 1.25 : 1;
+  discs.add([330.3, 100.4, 0], [40, 4 * sk, 0], null, 0, INK, 0, VARIANT_STROKE);
+  box(280, 380, 50, 150, 2 * Math.PI * 40 * 4, 'a ring: a disc of radius 40 stroked 4 px');
+  points.push({ what: 'the ring\'s middle (empty)', x: 330, y: 100, want: DARK });
+  quads.add([330, 220, 0], [120, 60, 0], [12, 3 * sk, 0], 0, INK, 0, VARIANT_STROKE);
+  box(262, 398, 182, 258, (2 * (120 - 24) + 2 * (60 - 24) + 2 * Math.PI * 12) * 3, 'a rounded rectangle 120 x 60 (radius 12) stroked 3 px');
+  points.push({ what: 'the rectangle\'s inside (empty)', x: 330, y: 220, want: DARK });
+  // gradients: inner colour aux (0..1), inner alpha pos.z; focal point size[1], size[2]
+  const grad = (cx, cy, R, inner, ia, outer, f, label, offs, r0px = 0) => {
+    const ff = plant === 'sgrad' ? [0, 0] : f;
+    discs.add([cx, cy, ia], [R, ff[0], ff[1]], inner, r0px, outer, 0, VARIANT_GRADIENT);
+    for (const [dx, dy] of offs) {
+      const px = Math.floor(cx + dx), py = Math.floor(cy + dy);
+      // the header's t at the pixel's centre, in units of R
+      const q = [(px + 0.5 - cx - f[0]) / R, (py + 0.5 - cy - f[1]) / R], e = [-f[0] / R, -f[1] / R];
+      const r0 = r0px / R, dr = 1 - r0;
+      const a = e[0] * e[0] + e[1] * e[1] - dr * dr, b = q[0] * e[0] + q[1] * e[1] + r0 * dr;
+      const t = Math.min(1, Math.max(0, (b - Math.sqrt(Math.max(b * b - a * (q[0] * q[0] + q[1] * q[1] - r0 * r0), 0))) / a));
+      const oa = outer[3] / 255, pa = ia + (oa - ia) * t;
+      const want = [0, 1, 2].map((k) => Math.round(255 * (inner[k] * ia * (1 - t) + outer[k] / 255 * oa * t) + DARK[k] * (1 - pa)));
+      points.push({ what: label + ' at (' + dx + ', ' + dy + '), t ' + t.toFixed(3), x: px, y: py, want });
+    }
+  };
+  const radial = [];
+  for (let k = 0; k <= 11; k++) radial.push([0.3 + 4 * k, 0.2]);
+  grad(520.3, 100.4, 50, [1, 0.2, 0.1], 1, [40, 80, 200, 255], [0, 0], 'gradient (centred)', radial.concat([[0, -30], [-25, 25]]));
+  grad(680.3, 100.4, 50, [1, 0.9, 0.5], 1, [255, 255, 255, 0], [-20, -15], 'gradient (focal -20, -15; to transparent)', [[-20, -15], [-10, -8], [0, 0], [15, 10], [30, 20], [-30, 0], [0, 35]]);
+  // a shaded ball as Holon's pages draw one: Canvas's createRadialGradient(x - 0.3 r, y - 0.35 r, 0.15 r, x, y, r)
+  grad(840.3, 100.4, 50, [232 / 255, 160 / 255, 138 / 255], 1, [187, 76, 46, 255], [-15, -17.5], 'a shaded ball (inner radius 7.5)', [[-15, -17.5], [-12, -15], [-5, -5], [0, 0], [10, 10], [25, 20], [-30, 20], [35, -10]], 7.5);
+  return { vp: IDENTITY, main: [ground, lines, discs, quads], points, measures, opts: { viewport: [0, 0, W, H] } };
 }

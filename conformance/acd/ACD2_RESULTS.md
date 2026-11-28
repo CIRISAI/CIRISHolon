@@ -54,3 +54,24 @@
      selects southward `B_z` over `B_y` and `beta`. That is a direct real-world win for **D**
      at cross-system boundaries: *which* topological sector is carried depends on the downstream
      consumer's symmetry, even when all `4/4` instruments inside that consumer agree on the core.
+
+---
+
+## 4. Amendment 1 Results — Blind 2024 NASA OMNI-2 (`8,487` hours, Solar Cycle 25 Peak)
+
+*Frozen amendment: `ACD2_AMENDMENT_1.md` (`488f1f0`, `ADMITTED`). Never-read dataset:
+`https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni2_2024.dat` (`sha256=41f3b5891ce3f122…`,
+`8,487 / 8,783` valid consecutive hourly pairs). Enhanced `factors_tool.py` (`6/6` plants:
+added `P-HEAVY-TAIL` rank-normal `time_asym` and `P-RECTIFIER` `abs(s_i)` escalation).*
+
+| Stake | Test (Blind 2024 Increments `Δu`) | Frozen Bar | Measured | Verdict |
+|---|---|---|---|---|
+| **S1-A1** | Negative control `dF107` | `0` carried OR max red `< 2%` | `d1 = []`, `d2 = []`, max red = **`0.00000`** | **MET** |
+| **S2-A1** | `dDst` linear (`d = 1`) + automatic rectifier (`d = 2`) | `d1_red >= 15%`, `abs(Bz_gsm)` or `abs(E_y)` caught, `extra_red >= 2%` | `d1_red = 23.36%` (`R²_inc: 0.0325 → 0.2628`); `d = 2` automatically caught **`abs(Bz_gsm)`** (`54.4` bits), **`abs(By_gsm)`** (`67.7` bits), **`abs(E_y)`** (`19.8` bits), `extra_red = +2.82%` (`R²_inc → 0.2836`) | **MET** |
+| **S3-A1** | Multi-consumer invariance (`dDst, dKp, dap, dPCN`) | `d1` Jaccard `>= 0.60`, `['Bz_gsm', 'E_y']` in `4/4`, `all 4/4 >= 2` | `d1` Jaccard = **`0.5694`** (`0.03` shy of `0.60`); exact **`4/4` intersection core = `['Bz_gsm', 'E_y', 'abs(Bz_gsm)']`** (all 4 Earth networks automatically discovered half-wave reconnection!) | **FAILED (`d1_J = 0.5694 < 0.60`; `4/4` core MET)** |
+| **S4-A1** | Cross-system boundary + `beta` kurtosis fix | `asym_rn(beta) < 0.05` & blind `s* < 4/4` | `asym_rn(beta) = 0.0007` (down `450×` from raw `0.315`); blind `s* = sigma_V` carried by `2/4` Earth consumers | **MET** |
+
+**Synthesis (Crystal Clear):**
+- **Equilibrium (`water`, `TIERS.md` §1):** `C` holds (`H-bond Δ = 0`).
+- **Within one self-contained driven system (`ACD-1` Gray–Scott, `4/4` MET):** `A″` holds (`86.9%` conserved-balance defect cut, `R0'` clean `0/6`, `6/6` core, blind `s*` hits `5/6`).
+- **Across a real-world system-to-system interface (`ACD-2` 2023 + blind 2024 NASA OMNI-2):** `C` is refuted (`23–25%` defect cut on `dDst`, `0.000%` on `dF107`); vertical `Factors` recursion automatically discovers half-wave reconnection `['Bz_gsm', 'E_y', 'abs(Bz_gsm)']` across **all `4/4`** independent Earth networks; and at the cross-system interface itself, `D` holds (upstream blind ranking cannot infer Earth's dipole symmetry without the consumer).

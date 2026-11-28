@@ -1,0 +1,16 @@
+{"phase": "hetero_curve", "k": 4, "allocator": "box", "rms": 5.982197058327e0}
+{"phase": "hetero_curve", "k": 4, "allocator": "bits", "rms": 5.982197058327e0}
+{"phase": "hetero_curve", "k": 8, "allocator": "box", "rms": 5.560210754544e0}
+{"phase": "hetero_curve", "k": 8, "allocator": "bits", "rms": 2.139519773491e0}
+{"phase": "hetero_curve", "k": 12, "allocator": "box", "rms": 1.139680082162e0}
+{"phase": "hetero_curve", "k": 12, "allocator": "bits", "rms": 7.458417010548e-1}
+{"phase": "hetero_curve", "k": 16, "allocator": "box", "rms": 1.432008191971e0}
+{"phase": "hetero_curve", "k": 16, "allocator": "bits", "rms": 8.273447722347e-1}
+{"phase": "hetero_curve", "k": 20, "allocator": "box", "rms": 2.067583476976e0}
+{"phase": "hetero_curve", "k": 20, "allocator": "bits", "rms": 1.445508643980e0}
+{"phase": "hetero_curve", "k": 24, "allocator": "box", "rms": 1.131757819683e0}
+{"phase": "hetero_curve", "k": 24, "allocator": "bits", "rms": 1.085826518195e0}
+{"phase": "hetero_curve", "k": 28, "allocator": "box", "rms": 4.339708973052e-1}
+{"phase": "hetero_curve", "k": 28, "allocator": "bits", "rms": 3.738276509558e-1}
+{"phase": "hetero_curve", "k": 32, "allocator": "box", "rms": 0.000000000000e0}
+{"phase": "hetero_curve", "k": 32, "allocator": "bits", "rms": 0.000000000000e0}

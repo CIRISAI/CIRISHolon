@@ -1,0 +1,56 @@
+{"phase": "sel1_plant", "plant": "P-COUPLED", "seed": 1, "bits": 1.302212e2, "threshold": 1.960559e0, "carried": true}
+{"phase": "sel1_plant", "plant": "P-DECOUPLED", "seed": 1, "bits": -6.520165e-2, "threshold": 5.465387e0, "carried": false}
+{"phase": "sel1_plant", "plant": "P-COUPLED", "seed": 2, "bits": 1.361278e2, "threshold": 4.753389e0, "carried": true}
+{"phase": "sel1_plant", "plant": "P-DECOUPLED", "seed": 2, "bits": -2.788010e-1, "threshold": 4.084985e0, "carried": false}
+{"phase": "sel1_plant", "plant": "P-COUPLED", "seed": 3, "bits": 1.419635e2, "threshold": 2.550049e0, "carried": true}
+{"phase": "sel1_plant", "plant": "P-DECOUPLED", "seed": 3, "bits": 1.538884e0, "threshold": 5.123155e0, "carried": false}
+{"phase": "sel1_plant", "plant": "P-COUPLED", "seed": 4, "bits": 1.470835e2, "threshold": 4.484512e0, "carried": true}
+{"phase": "sel1_plant", "plant": "P-DECOUPLED", "seed": 4, "bits": -9.255416e-2, "threshold": 5.956545e0, "carried": false}
+{"phase": "sel1_plant", "plant": "P-COUPLED", "seed": 5, "bits": 1.467676e2, "threshold": 2.208109e0, "carried": true}
+{"phase": "sel1_plant", "plant": "P-DECOUPLED", "seed": 5, "bits": -1.052337e0, "threshold": 5.942197e0, "carried": false}
+{"phase": "sel1_plant", "plant": "P-COUPLED", "seed": 6, "bits": 1.497543e2, "threshold": 4.817871e0, "carried": true}
+{"phase": "sel1_plant", "plant": "P-DECOUPLED", "seed": 6, "bits": -1.756967e0, "threshold": 1.424023e0, "carried": false}
+{"phase": "sel1_plant", "plant": "P-COUPLED", "seed": 7, "bits": 1.619464e2, "threshold": 2.001020e0, "carried": true}
+{"phase": "sel1_plant", "plant": "P-DECOUPLED", "seed": 7, "bits": 7.538611e-1, "threshold": 3.829683e0, "carried": false}
+{"phase": "sel1_plant", "plant": "P-COUPLED", "seed": 8, "bits": 1.374358e2, "threshold": 9.382582e0, "carried": true}
+{"phase": "sel1_plant", "plant": "P-DECOUPLED", "seed": 8, "bits": 4.813361e-1, "threshold": 6.793081e0, "carried": false}
+{"phase": "sel1_plant", "plant": "P-COUPLED", "seed": 9, "bits": 1.432684e2, "threshold": 2.885528e0, "carried": true}
+{"phase": "sel1_plant", "plant": "P-DECOUPLED", "seed": 9, "bits": -2.158583e0, "threshold": 4.208829e0, "carried": false}
+{"phase": "sel1_plant", "plant": "P-COUPLED", "seed": 10, "bits": 1.515483e2, "threshold": 1.223693e1, "carried": true}
+{"phase": "sel1_plant", "plant": "P-DECOUPLED", "seed": 10, "bits": 1.356052e0, "threshold": 6.022845e0, "carried": false}
+{"phase": "acuity_b", "spacing": 3.0, "k": 8, "allocator": "box", "rms_bohr": 6.453293705676e0, "pair_saving": 0.739211, "pairs_fine": 1076736, "pairs_skipped": 3052032, "g1": true, "g2": false}
+{"phase": "acuity_b", "spacing": 3.0, "k": 8, "allocator": "bits", "rms_bohr": 6.453293705676e0, "pair_saving": 0.739211, "pairs_fine": 1076736, "pairs_skipped": 3052032, "g1": true, "g2": false}
+{"phase": "acuity_b", "spacing": 3.0, "k": 12, "allocator": "box", "rms_bohr": 5.407952251782e0, "pair_saving": 0.608817, "pairs_fine": 1615104, "pairs_skipped": 2513664, "g1": true, "g2": false}
+{"phase": "acuity_b", "spacing": 3.0, "k": 12, "allocator": "bits", "rms_bohr": 5.328202144596e0, "pair_saving": 0.629511, "pairs_fine": 1529664, "pairs_skipped": 2599104, "g1": true, "g2": false}
+{"phase": "acuity_b", "spacing": 3.0, "k": 16, "allocator": "box", "rms_bohr": 5.423617834522e0, "pair_saving": 0.501302, "pairs_fine": 2059008, "pairs_skipped": 2069760, "g1": true, "g2": false}
+{"phase": "acuity_b", "spacing": 3.0, "k": 16, "allocator": "bits", "rms_bohr": 6.358118112124e0, "pair_saving": 0.524290, "pairs_fine": 1964096, "pairs_skipped": 2164672, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 3.0, "k": 20, "allocator": "box", "rms_bohr": 4.533643918363e0, "pair_saving": 0.452086, "pairs_fine": 2262208, "pairs_skipped": 1866560, "g1": true, "g2": false}
+{"phase": "acuity_b", "spacing": 3.0, "k": 20, "allocator": "bits", "rms_bohr": 5.475378395378e0, "pair_saving": 0.443607, "pairs_fine": 2297216, "pairs_skipped": 1831552, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 3.0, "k": 24, "allocator": "box", "rms_bohr": 4.696942687399e0, "pair_saving": 0.370117, "pairs_fine": 2600640, "pairs_skipped": 1528128, "g1": true, "g2": false}
+{"phase": "acuity_b", "spacing": 3.0, "k": 24, "allocator": "bits", "rms_bohr": 4.476120869408e0, "pair_saving": 0.350803, "pairs_fine": 2680384, "pairs_skipped": 1448384, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 3.0, "k": 32, "allocator": "box", "rms_bohr": 4.044109625412e0, "pair_saving": 0.237956, "pairs_fine": 3146304, "pairs_skipped": 982464, "g1": true, "g2": false}
+{"phase": "acuity_b", "spacing": 3.0, "k": 32, "allocator": "bits", "rms_bohr": 4.310726654644e0, "pair_saving": 0.220099, "pairs_fine": 3220032, "pairs_skipped": 908736, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 3.0, "k": 40, "allocator": "box", "rms_bohr": 4.213438523942e0, "pair_saving": 0.127744, "pairs_fine": 3601344, "pairs_skipped": 527424, "g1": true, "g2": false}
+{"phase": "acuity_b", "spacing": 3.0, "k": 40, "allocator": "bits", "rms_bohr": 4.141224830876e0, "pair_saving": 0.129464, "pairs_fine": 3594240, "pairs_skipped": 534528, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 3.0, "k": 48, "allocator": "box", "rms_bohr": 3.598668372068e0, "pair_saving": 0.054781, "pairs_fine": 3902592, "pairs_skipped": 226176, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 3.0, "k": 48, "allocator": "bits", "rms_bohr": 3.835614959906e0, "pair_saving": 0.052858, "pairs_fine": 3910528, "pairs_skipped": 218240, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 3.0, "k": 56, "allocator": "box", "rms_bohr": 3.389676284181e0, "pair_saving": 0.012835, "pairs_fine": 4075776, "pairs_skipped": 52992, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 3.0, "k": 56, "allocator": "bits", "rms_bohr": 4.300859221358e0, "pair_saving": 0.012819, "pairs_fine": 4075840, "pairs_skipped": 52928, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 10.0, "k": 8, "allocator": "box", "rms_bohr": 2.497932933275e-1, "pair_saving": 0.763889, "pairs_fine": 974848, "pairs_skipped": 3153920, "g1": true, "g2": false}
+{"phase": "acuity_b", "spacing": 10.0, "k": 8, "allocator": "bits", "rms_bohr": 2.497932933275e-1, "pair_saving": 0.763889, "pairs_fine": 974848, "pairs_skipped": 3153920, "g1": true, "g2": false}
+{"phase": "acuity_b", "spacing": 10.0, "k": 12, "allocator": "box", "rms_bohr": 2.502266140627e-1, "pair_saving": 0.657738, "pairs_fine": 1413120, "pairs_skipped": 2715648, "g1": true, "g2": false}
+{"phase": "acuity_b", "spacing": 10.0, "k": 12, "allocator": "bits", "rms_bohr": 3.344309746433e-1, "pair_saving": 0.657738, "pairs_fine": 1413120, "pairs_skipped": 2715648, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 10.0, "k": 16, "allocator": "box", "rms_bohr": 3.352300083283e-1, "pair_saving": 0.559524, "pairs_fine": 1818624, "pairs_skipped": 2310144, "g1": true, "g2": false}
+{"phase": "acuity_b", "spacing": 10.0, "k": 16, "allocator": "bits", "rms_bohr": 3.337803374857e-1, "pair_saving": 0.559524, "pairs_fine": 1818624, "pairs_skipped": 2310144, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 10.0, "k": 20, "allocator": "box", "rms_bohr": 3.188180441989e-1, "pair_saving": 0.469246, "pairs_fine": 2191360, "pairs_skipped": 1937408, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 10.0, "k": 20, "allocator": "bits", "rms_bohr": 3.163573368166e-1, "pair_saving": 0.469246, "pairs_fine": 2191360, "pairs_skipped": 1937408, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 10.0, "k": 24, "allocator": "box", "rms_bohr": 3.162354349121e-1, "pair_saving": 0.386905, "pairs_fine": 2531328, "pairs_skipped": 1597440, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 10.0, "k": 24, "allocator": "bits", "rms_bohr": 3.184127483309e-1, "pair_saving": 0.386905, "pairs_fine": 2531328, "pairs_skipped": 1597440, "g1": true, "g2": false}
+{"phase": "acuity_b", "spacing": 10.0, "k": 32, "allocator": "box", "rms_bohr": 3.220390467850e-1, "pair_saving": 0.245551, "pairs_fine": 3114944, "pairs_skipped": 1013824, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 10.0, "k": 32, "allocator": "bits", "rms_bohr": 3.222831403316e-1, "pair_saving": 0.246032, "pairs_fine": 3112960, "pairs_skipped": 1015808, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 10.0, "k": 40, "allocator": "box", "rms_bohr": 3.215641797255e-1, "pair_saving": 0.136905, "pairs_fine": 3563520, "pairs_skipped": 565248, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 10.0, "k": 40, "allocator": "bits", "rms_bohr": 3.229664666639e-1, "pair_saving": 0.136905, "pairs_fine": 3563520, "pairs_skipped": 565248, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 10.0, "k": 48, "allocator": "box", "rms_bohr": 3.218944353958e-1, "pair_saving": 0.058826, "pairs_fine": 3885888, "pairs_skipped": 242880, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 10.0, "k": 48, "allocator": "bits", "rms_bohr": 3.233176610408e-1, "pair_saving": 0.059524, "pairs_fine": 3883008, "pairs_skipped": 245760, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 10.0, "k": 56, "allocator": "box", "rms_bohr": 3.228934930558e-1, "pair_saving": 0.013563, "pairs_fine": 4072768, "pairs_skipped": 56000, "g1": true, "g2": true}
+{"phase": "acuity_b", "spacing": 10.0, "k": 56, "allocator": "bits", "rms_bohr": 1.558165788686e-3, "pair_saving": 0.013455, "pairs_fine": 4073216, "pairs_skipped": 55552, "g1": true, "g2": true}

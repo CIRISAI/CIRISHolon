@@ -113,9 +113,9 @@ def main():
     non_forced = dealias & (~coarse_mask) & ((kx != 0) | (ky != 0))
 
     # -----------------------------------------------------------------------
-    # 1. Stationary sub-critical pilot (nu = 0.06, white isotropic kicks sigma=0.08)
+    # 1. Stationary sub-critical pilot (nu = 0.06, fresh seed 0xD15C_A303)
     # -----------------------------------------------------------------------
-    rng = np.random.default_rng(0xD15C_A101)
+    rng = np.random.default_rng(0xD15C_A303)
     nu_pilot = 0.06
     w_hat = np.zeros((N, N), dtype=np.complex128)
     w_hat[ix_f, iy_f] = f_hat[ix_f, iy_f] / (nu_pilot * KF * KF)
@@ -131,8 +131,10 @@ def main():
     n_snaps = 300
     defects = np.zeros(n_snaps)
     cand_e = {m[0]: np.zeros(n_snaps) for m in modes}
+    w_hist = np.zeros((n_snaps, N, N), dtype=np.complex128)
 
     for t in range(n_snaps):
+        w_hist[t] = w_hat
         for canon, ix, iy in modes:
             cand_e[canon][t] = abs(w_hat[ix, iy]) ** 2
         w_fn = rk4_step(w_hat, nu_pilot, kx, ky, k2, inv_k2, dealias, f_hat)
@@ -150,7 +152,6 @@ def main():
         b_o, thr_o, car_o = select_circular(defects, osc, rng)
         if not car_o:
             posc_rej += 1
-        print(json.dumps({"phase": "d2_posc", "id": j, "bits": b_o, "thr": thr_o, "carried": bool(car_o)}))
 
     ptriad_acc = 0
     for j in range(10):
@@ -161,29 +162,56 @@ def main():
         b_t, thr_t, car_t = select_circular(e_syn, a_p**2, rng)
         if car_t:
             ptriad_acc += 1
-        print(json.dumps({"phase": "d2_ptriad", "id": j, "bits": b_t, "thr": thr_t, "carried": bool(car_t)}))
 
-    # Blind SELECT-1 ranking on stationary sub-critical pilot
+    # Step 1 (d = 1): Blind single-mode SELECT-1
     sel_scores = []
-    eng_scores = []
     for canon, _, _ in modes:
         b, thr, carried = select_circular(defects, cand_e[canon], rng)
         sel_scores.append((canon, b, thr, carried))
-        k2_m = canon[0] ** 2 + canon[1] ** 2
-        eng_scores.append((canon, float(np.mean(cand_e[canon])) / k2_m))
     sel_scores.sort(key=lambda x: -x[1])
-    eng_scores.sort(key=lambda x: -x[1])
+    d1_carried = sum(1 for x in sel_scores if x[3])
+    top5_d1 = [x[0] for x in sel_scores[:5]]
 
-    top5_select1 = [x[0] for x in sel_scores[:5]]
-    top5_energy = [x[0] for x in eng_scores[:5]]
+    # Step 2 (d = 2 escalation): momentum-conserving joint pairs p + q = (0, KF)
+    def to_canon(a, b):
+        return (a, b) if (a > 0 or (a == 0 and b > 0)) else (-a, -b)
 
-    for rank, (canon, b, thr, carried) in enumerate(sel_scores[:10]):
-        print(json.dumps({"phase": "pilot_rank", "rank": rank, "mode": list(canon), "bits": b, "thr": thr, "carried": bool(carried)}))
+    pairs = []
+    seen_pairs = set()
+    for a in range(-7, 8):
+        for b in range(-7, 8):
+            if (a == 0 and b == 0) or (a == 0 and abs(b) == KF):
+                continue
+            qa, qb = -a, KF - b
+            if abs(qa) > 7 or abs(qb) > 7 or (qa == 0 and qb == 0) or (qa == 0 and abs(qb) == KF):
+                continue
+            key = tuple(sorted([(a, b), (qa, qb)]))
+            if key in seen_pairs:
+                continue
+            seen_pairs.add(key)
+            ix1, iy1 = mode_index(kx, ky, a, b)
+            ix2, iy2 = mode_index(kx, ky, qa, qb)
+            joint_series = np.abs(w_hist[:, ix1, iy1] * w_hist[:, ix2, iy2])
+            b_j, thr_j, car_j = select_circular(defects, joint_series, rng)
+            pairs.append((key, b_j, thr_j, car_j))
+    pairs.sort(key=lambda x: -x[1])
+    d2_carried = sum(1 for x in pairs if x[3])
+
+    for rank, (key, b_j, thr_j, car_j) in enumerate(pairs[:8]):
+        print(json.dumps({"phase": "d2_pair_rank", "rank": rank, "pair": [list(key[0]), list(key[1])], "bits": b_j, "thr": thr_j, "carried": bool(car_j)}))
+
+    # Constituent canonical modes from top-3 d=2 pairs
+    d2_modes = []
+    for key, _, _, _ in pairs[:3]:
+        for (a, b) in key:
+            cm = to_canon(a, b)
+            if cm not in d2_modes:
+                d2_modes.append(cm)
 
     # -----------------------------------------------------------------------
-    # 2. Supercritical unblind (nu = 0.012, fresh seed, zero stochastic forcing)
+    # 2. Supercritical unblind (nu = 0.012, fresh seed 0xD15C_A304)
     # -----------------------------------------------------------------------
-    rng2 = np.random.default_rng(0xD15C_A202)
+    rng2 = np.random.default_rng(0xD15C_A304)
     nu_super = 0.012
     w_s = np.zeros((N, N), dtype=np.complex128)
     w_s[ix_f, iy_f] = f_hat[ix_f, iy_f] / (nu_super * KF * KF)
@@ -194,7 +222,7 @@ def main():
         w_s = rk4_step(w_s, nu_super, kx, ky, k2, inv_k2, dealias, f_hat)
 
     aug_mask = coarse_mask.copy()
-    for a, b in top5_select1:
+    for a, b in d2_modes:
         ix1, iy1 = mode_index(kx, ky, a, b)
         ix2, iy2 = mode_index(kx, ky, -a, -b)
         aug_mask[ix1, iy1] = True
@@ -216,25 +244,27 @@ def main():
 
     true_ranked = sorted(super_energy.items(), key=lambda x: -x[1])
     top5_true = [x[0] for x in true_ranked[:5]]
-    recall_sel = len(set(top5_select1) & set(top5_true))
-    recall_eng = len(set(top5_energy) & set(top5_true))
+    recall_d1 = len(set(top5_d1) & set(top5_true))
+    recall_d2 = len(set(d2_modes) & set(top5_true))
     d3_ratio = math.sqrt(d_aug_sq / max(d_coarse_sq, 1e-30))
 
     summary = {
-        "phase": "summary",
-        "top5_select1": [list(m) for m in top5_select1],
-        "top5_energy": [list(m) for m in top5_energy],
+        "phase": "summary_a2",
+        "d1_carried_count": d1_carried,
+        "d2_carried_count": d2_carried,
+        "d2_modes": [list(m) for m in d2_modes],
+        "top5_d1": [list(m) for m in top5_d1],
         "top5_true": [list(m) for m in top5_true],
-        "d1_recall_select1": recall_sel,
-        "d1_recall_energy": recall_eng,
+        "recall_d1": recall_d1,
+        "recall_d2": recall_d2,
         "d2_posc_rejected": posc_rej,
         "d2_ptriad_accepted": ptriad_acc,
         "d3_defect_ratio": d3_ratio,
     }
     print(json.dumps(summary))
     print(
-        f"DISCOVER-1 A1 (k_f=3, 24x24): D1 recall select1={recall_sel}/5 ({top5_select1}) "
-        f"vs energy={recall_eng}/5 ({top5_energy}) against true={top5_true} | "
+        f"DISCOVER-1 A2 (d=1->d=2): d1_carried={d1_carried} d2_carried={d2_carried} | "
+        f"recall d1={recall_d1}/5 -> d2={recall_d2}/5 ({d2_modes}) vs true={top5_true} | "
         f"D2 P-OSC={posc_rej}/10 P-TRIAD={ptriad_acc}/10 | D3 defect_ratio={d3_ratio:.4f}",
         file=sys.stderr,
     )

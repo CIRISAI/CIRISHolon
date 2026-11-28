@@ -625,18 +625,19 @@ file's vocabulary (proved, measured, wager, open):
     (`2611.34924`, preprint under human audit) is tracked as a conceptual parallel to boundary
     closure; Fujita–Sasaki (*PRD* 2026, `2606.03671`) bounds sharp classical light cones under
     quantum matter. None of W1–W4 or the physical tower's kills are altered.
-- **W5 — Recursive closure normal form (staked 2026-11-28, DRY-collapsed to zero new primitives;
-  see `OBJECT.md` 2026-11-28 Addendum):** Every 2026-11-28 operational move across QVM (`PR #13`,
-  `PR #15`, `PR #17`), `SELECT-1` (`PR #16`), `DISCOVER-1` (`PR #18`), `holon-draw`
-  (`INTERFACE.md` L802), `CEWP#28`, `CEWPOS#23`, and `CIRISKernel#60` is a single recursive
-  application of the commuting square (`Closed v T`, `nonfactoring_iff_not_closed`,
-  `viewClosed_comp`): *vertically* on its own residual `e` over the view lattice (including
-  products `v₁ × v₂` and regime shifts `T → T'`), and *horizontally* across independent views
-  (constructive witness reuse `h = artifact`, price-ordered selection, sideways agreement
-  `|a_A − a_B| ≤ ε_A + ε_B + τ`, and direct witness-pair gating on any shared factor `f`).
-  *Kill:* a carrier where price-ordered constructive reuse breaks bit-identity beyond `τ`, where
-  an independent view-pair violates `|a_A − a_B| ≤ ε_A + ε_B + τ` with no defect in either view
-  or shared factor `f`, or where `|e| > ε` persists after recursing over products in `(T, ε)`.
+- **W5 — Recursive factoring normal form (staked 2026-11-28, DRY-collapsed to one predicate
+  `Factors` in `lean/CIRISHolon/Object.lean`; see `OBJECT.md` 2026-11-28 Addendum):** Both
+  selection (`Carried w s (u ∘ T)`, `carried_separates_witness`) and every 2026-11-28 operational
+  move across QVM (`PR #13`, `PR #15`, `PR #17`), `SELECT-1` (`PR #16`), `DISCOVER-1` (`PR #18`),
+  `holon-draw` (`INTERFACE.md` L802), `CEWP#28`, `CEWPOS#23`, and `CIRISKernel#60` are one
+  recursive application of `Factors v q` / `NonFactoring`: *vertically* on the consumer's target
+  `u ∘ T` and its residual `e_u` over the view lattice (including products `s₁ × s₂` and regime
+  shifts `T → T'`), and *horizontally* across independent views (constructive witness reuse
+  `h = artifact`, price-ordered selection, sideways agreement `|a_A − a_B| ≤ ε_A + ε_B + τ`, and
+  direct witness-pair gating on any shared factor `f`). *Kill:* a carrier where price-ordered
+  constructive reuse breaks bit-identity beyond `τ`, where an independent view-pair violates
+  `|a_A − a_B| ≤ ε_A + ε_B + τ` with no defect in either view or shared factor `f`, or where
+  `|e_u| > ε` persists after recursing over products in `(T, ε)`.
 - **What separates *re-finding* from *discovering* (standing bar, unchanged):** Every physical
   measurement to date re-finds known physics; the standing bar (`2026-11-13`) requires either
   passing `SELECT-1` (Issue #4) blind on an unread carrier or forcing a novel, nontrivial

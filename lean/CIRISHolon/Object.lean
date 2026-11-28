@@ -274,4 +274,63 @@ theorem diag_not_closed_under_coherence :
     ⟨ρplus, ρmix, fun _ => hadamard_splits_diagonal.1,
       hadamard_splits_diagonal.2⟩
 
+/-! ### Selection IS closure of the consumer's square (DRY collapse) -/
+
+/-- A target reading `q` factors through a view `v`: the single primitive behind
+    both self-closure (`q = v ∘ T`) and consumer selection (`q = u ∘ T`). -/
+def Factors {X C D : Type*} (v : X → C) (q : X → D) : Prop :=
+  ∃ h : C → D, q = h ∘ v
+
+/-- Self-closure is `Factors` with `q = v ∘ T`, definitionally. -/
+theorem closed_iff_factors {X C : Type*} {v : X → C} {T : X → X} :
+    Closed v T ↔ Factors v (v ∘ T) := Iff.rfl
+
+/-- `Factors` fails iff `NonFactoring` exhibits a witness pair. -/
+theorem nonfactoring_iff_not_factors {X C D : Type*} [Nonempty D]
+    {v : X → C} {q : X → D} :
+    NonFactoring (fun _ : Unit => v) q ↔ ¬ Factors v q := by
+  constructor
+  · rintro ⟨x, y, hv, hq⟩ ⟨h, hh⟩
+    have hxy : v x = v y := hv ()
+    have hx := congrFun hh x
+    have hy := congrFun hh y
+    simp only [Function.comp_apply] at hx hy
+    exact hq (by rw [hx, hy, hxy])
+  · intro h
+    by_contra hnf
+    apply h
+    have hfib : ∀ x y, v x = v y → q x = q y := by
+      intro x y hxy
+      by_contra hne
+      exact hnf ⟨x, y, fun _ => hxy, hne⟩
+    classical
+    refine ⟨fun c => if hc : ∃ x, v x = c then q hc.choose
+                     else Classical.arbitrary D, ?_⟩
+    funext x
+    have hex : ∃ y, v y = v x := ⟨x, rfl⟩
+    simp only [Function.comp_apply, dif_pos hex]
+    exact (hfib _ x hex.choose_spec).symm
+
+/-- A candidate summary `s` is **carried** by consumer target `q` over baseline
+    `w` when `w` alone fails to factor `q` and adjoining `s` closes it.
+    Zero new primitives: selection is factoring applied to `q = u ∘ T`. -/
+def Carried {X W S D : Type*} (w : X → W) (s : X → S) (q : X → D) : Prop :=
+  ¬ Factors w q ∧ Factors (fun x => (w x, s x)) q
+
+/-- **Selection normal form**: if `s` is carried by `q` over `w`, then `s`
+    separates a witness pair `(x, y)` of `(w, q)`. -/
+theorem carried_separates_witness {X W S D : Type*} [Nonempty D]
+    {w : X → W} {s : X → S} {q : X → D}
+    (hc : Carried w s q) :
+    ∃ x y : X, w x = w y ∧ q x ≠ q y ∧ s x ≠ s y := by
+  obtain ⟨x, y, hw, hq⟩ := nonfactoring_iff_not_factors.mpr hc.1
+  have hxy : w x = w y := hw ()
+  obtain ⟨h, hh⟩ := hc.2
+  refine ⟨x, y, hxy, hq, ?_⟩
+  intro hs
+  have hx := congrFun hh x
+  have hy := congrFun hh y
+  simp only [Function.comp_apply] at hx hy
+  exact hq (by rw [hx, hy, hxy, hs])
+
 end CIRISHolon.Object

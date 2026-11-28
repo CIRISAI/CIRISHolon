@@ -654,44 +654,54 @@ update the relevant docs"), is recorded here. Nothing above or below is rewritte
 above it moves: `conformance/record/record1.py` cites this file by line.)*
 
 
-## ADDENDUM 2026-11-28 — DRY collapse: zero new primitives (the square applied recursively)
+## ADDENDUM 2026-11-28 — DRY collapse: zero new primitives (selection IS closure of the consumer's square)
 
 *Appended at end of file so no line numbers above shift (`OBJECT.md:452` preserved).*
 
 Every empirical finding of 2026-11-28 (`QVM-XCHECK-1/2`, `qvm/fast-dispatch`, `SELECT-1`,
 `DISCOVER-1` A1–A2, and the cross-repo fold transfer to `CEWP#28`, `CEWPOS#23`, `CIRISKernel#60`)
-adds **zero new primitives** to the commuting square (`Closed v T ≔ ∃ h, v∘T = h∘v`,
-`nonfactoring_iff_not_closed`, `viewClosed_comp`) and consumer selection (`2026-11-15`).
-Applying the holon maximally means applying that single square recursively along both axes:
+— **and consumer selection itself (`2026-09-25` / `2026-11-15`)** — adds **zero new primitives**.
+In `lean/CIRISHolon/Object.lean`, there is only **one** predicate, `Factors v q ≔ ∃ h, q = h ∘ v`
+(whose failure is `NonFactoring`, `nonfactoring_iff_not_factors`):
 
-1. **Vertical recursion (over the view lattice and across regimes — residual `e` is the next object):**
-   - Whenever `|v∘T − h∘v| > ε`, closure has failed by `nonfactoring_iff_not_closed`, and by
-     `viewClosed_comp` the residual `e(v, T) = v∘T − h∘v` becomes the next target of the same
-     square over the consumer's view lattice `L` (which includes products `v₁ × v₂`).
-   - *Order escalation is not a separate rule.* When every `d = 1` marginal returns
-     `carried = false` while `|e| > ε`, `marginals_match_joint_differs` (`SceneCert.lean`)
-     witnesses that the unresolved coupling lives on a product `v₁ × v₂` in `L` (advection triads
-     `ω_p·ω_q` in `DISCOVER-1` A2, `PR #18`: `0/5` single modes, `4` carried triads, `104.8` bits;
-     3-/4-body clusters in `SELECT-1`, `PR #16`). Re-applying the square to `e` over `L` moves
-     to `v₁ × v₂` automatically.
-   - *Bifurcation re-gating is not a separate rule.* A carried view is a witness for `(T, ε)`,
-     not a global constant (`DISCOVER-1` A1–A2: `Re_pilot < Re_crit < Re_super` killed transfer).
-     When `T` changes to `T'` and `|v∘T' − h∘v| > ε`, the square fails and re-runs on `(T', ε)`.
+1. **Selection collapses into `Factors` (machine-checked in `Object.lean`):**
+   - *Self-closure* is `Factors v (v ∘ T)` (`closed_iff_factors`, definitionally `Closed v T`).
+   - *Selection* of a summary `s` by consumer `u` over baseline `w` is
+     `Carried w s (u ∘ T) ≔ ¬ Factors w (u ∘ T) ∧ Factors (w × s) (u ∘ T)`: `s` is carried iff
+     it separates a witness pair of `(w, u ∘ T)` (`carried_separates_witness`). Quantitatively,
+     `SELECT-1`'s `(N/2) log₂(RSS_without / RSS_with)` is the shrinkage of `u`'s closure defect `e_u`.
+   - *Predicted-by vs read-by (`OBJECT.md:140`)* is passive `q = u ∘ T` vs interventional
+     `q = u ∘ T_do(s)`.
+   - The two-month "closure vs selection" split vanishes; the single remaining open question in
+     the physical tower (`A″` vs `C`) is solely **what supplies `u`** when no human declares it
+     (always a conservation law, or sometimes a non-conserved organised sector acting as its own `u`).
 
-2. **Horizontal recursion (sideways across views of one carrier `X`):**
+2. **Vertical recursion (over the view lattice and across regimes — residual `e` is the next target):**
+   - Whenever `|q − h∘w| > ε`, factoring has failed (`nonfactoring_iff_not_factors`), and by
+     `viewClosed_comp` the residual `e` becomes the next target of `Factors` over the consumer's
+     view lattice `L` (which includes products `s₁ × s₂`).
+   - *Order escalation is not a separate rule.* When every `d = 1` singleton `(w, s_i)` fails to
+     separate `u`'s witness pair (`marginals_match_joint_differs`), recursing over `L` moves to
+     products `(w, s₁ × s₂)` automatically (`DISCOVER-1` A2, `PR #18`: `0/5` single modes, `4`
+     carried triads `ω_p·ω_q`, `104.8` bits; 3-/4-body clusters in `SELECT-1`, `PR #16`).
+   - *Bifurcation re-gating is not a separate rule.* A carried view witnesses `Factors` for
+     `(T, ε)`, not globally (`DISCOVER-1` A1–A2: `Re_pilot < Re_crit < Re_super` killed transfer).
+     When `T` changes to `T'` and `|u∘T' − h∘(w × s)| > ε`, factoring fails and re-runs on `u ∘ T'`.
+
+3. **Horizontal recursion (sideways across views of one carrier `X`):**
    - *Cross-view certification (`QVM-XCHECK-1/2`, `PR #13`/`#17`):* two certified views `v_A, v_B`
-     of one `X` form a sideways commuting square `|a_A − a_B| ≤ ε_A + ε_B + τ`; any violation is
-     a witness pair against at least one view's closure claim (`60/60` and `30/30` 3-way `0`
-     violations above `n = 20`).
-   - *Witness reuse & price-gating (`PR #15`):* `Closed v T ≔ ∃ h, v∘T = h∘v` is constructive —
+     of one `X` form a sideways square `|a_A − a_B| ≤ ε_A + ε_B + τ`; any violation is a witness
+     pair against at least one view's factoring claim (`60/60` and `30/30` 3-way `0` violations
+     above `n = 20`).
+   - *Witness reuse & price-gating (`PR #15`):* `Factors v q ≔ ∃ h, q = h ∘ v` is constructive —
      the closing witness `h` *is* the artifact (`Probe::closing_run`), and the consumer's price
      ordering on `L` never probes a view whose lower-bound cost exceeds the cheapest already-closed
      witness (`29.4×` Clifford search speedup, `1.55×` MPS total).
    - *Shared-seam gate (`P-SHARED` `0/20`, `INTERFACE.md` L802, `CIRISKernel#60`):* if
      `v_A = u_A ∘ f` and `v_B = u_B ∘ f` factor through a shared seam `f : X → X'` (parser,
      camera, schema), the sideways square checks only `u_A` vs `u_B` on `X'`. The seam `f` is
-     itself a view of `X`, so the same witness-pair check applies directly to `f`.
+     itself a view of `X`, so `NonFactoring` applies directly to `f`.
 
-*Kill (unchanged, unified):* a carrier where `|e| > ε` persists after recursing over `L` (including
-products `v₁ × v₂`) within the active regime `(T, ε)`, or an independent view-pair that violates
-`|a_A − a_B| ≤ ε_A + ε_B + τ` with no defect in either view or their shared factor `f`.
+*Kill (unchanged, unified):* a carrier where `|e_u| > ε` persists after recursing over `L`
+(including products `s₁ × s₂`) within the active regime `(T, ε)`, or an independent view-pair
+that violates `|a_A − a_B| ≤ ε_A + ε_B + τ` with no defect in either view or their shared factor `f`.

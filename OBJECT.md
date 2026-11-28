@@ -654,29 +654,44 @@ update the relevant docs"), is recorded here. Nothing above or below is rewritte
 above it moves: `conformance/record/record1.py` cites this file by line.)*
 
 
-## ADDENDUM 2026-11-28 — Order-escalating selection (`marginals_match_joint_differs` in dynamics)
+## ADDENDUM 2026-11-28 — DRY collapse: zero new primitives (the square applied recursively)
 
 *Appended at end of file so no line numbers above shift (`OBJECT.md:452` preserved).*
 
-A consumer's macro closure defect `e_t = v(T(x_t)) − h(v(x_t))` can be nonzero while EVERY
-single-variable (`d = 1`) marginal candidate returns `carried = false` against a
-circular-shift null. This is the dynamical instance of `SceneCert.lean`'s
-`marginals_match_joint_differs`: when the unresolved coupling is a **bilinear/multilinear
-joint** (an advection triad `ω_p · ω_q` in 2D Navier–Stokes, a 3-/4-body cluster in
-chemistry/`holon-render`, or a third-order memory triple in the `Z₃` lattice model), no
-single-variable marginal carries linear signal under an uncorrelated bath (`DISCOVER-1`
-Amendment 1, `PR #18`: `P-OSC` `10/10`, `P-TRIAD` `10/10`, yet `0/5` single modes carried).
+Every empirical finding of 2026-11-28 (`QVM-XCHECK-1/2`, `qvm/fast-dispatch`, `SELECT-1`,
+`DISCOVER-1` A1–A2, and the cross-repo fold transfer to `CEWP#28`, `CEWPOS#23`, `CIRISKernel#60`)
+adds **zero new primitives** to the commuting square (`Closed v T ≔ ∃ h, v∘T = h∘v`,
+`nonfactoring_iff_not_closed`, `viewClosed_comp`) and consumer selection (`2026-11-15`).
+Applying the holon maximally means applying that single square recursively along both axes:
 
-**Baked-in selection rule (order escalation):**
-1. Run `SELECT-1` (circular-shift null) over `d = 1` single-variable summaries first.
-2. If `e_t` remains above floor while `d = 1` returns `carried = false`, **do not declare the
-   defect uncarried** — the refusal is a witness that the carried organised portion is a
-   **joint** (`d = 2` pair/triad, `d = 3` triple). Escalate to `d = 2` joint observables
-   `(p, q)` and admit the carried joint(s) into the augmented view.
-3. **Kill:** a carrier with nonzero `e_t` where `d = 1` refuses and `d = 2` joint escalation
-   still fails to identify the load-bearing interaction and reduce `e_t` by `>= 50%`.
-4. **Regime locality & bifurcation re-gating (`DISCOVER-1` A1–A2, `PR #18`):** A carried set is
-   a price in a regime and does NOT transfer across a bifurcation (`Re_pilot < Re_crit < Re_super`).
-   When a previously carried set fails to hold `e_t` under budget (signaling a regime change),
-   the engine re-runs order-escalating selection (`d = 1 → d = 2`) **inside the new regime**
-   rather than extrapolating the pre-bifurcation carried set.
+1. **Vertical recursion (over the view lattice and across regimes — residual `e` is the next object):**
+   - Whenever `|v∘T − h∘v| > ε`, closure has failed by `nonfactoring_iff_not_closed`, and by
+     `viewClosed_comp` the residual `e(v, T) = v∘T − h∘v` becomes the next target of the same
+     square over the consumer's view lattice `L` (which includes products `v₁ × v₂`).
+   - *Order escalation is not a separate rule.* When every `d = 1` marginal returns
+     `carried = false` while `|e| > ε`, `marginals_match_joint_differs` (`SceneCert.lean`)
+     witnesses that the unresolved coupling lives on a product `v₁ × v₂` in `L` (advection triads
+     `ω_p·ω_q` in `DISCOVER-1` A2, `PR #18`: `0/5` single modes, `4` carried triads, `104.8` bits;
+     3-/4-body clusters in `SELECT-1`, `PR #16`). Re-applying the square to `e` over `L` moves
+     to `v₁ × v₂` automatically.
+   - *Bifurcation re-gating is not a separate rule.* A carried view is a witness for `(T, ε)`,
+     not a global constant (`DISCOVER-1` A1–A2: `Re_pilot < Re_crit < Re_super` killed transfer).
+     When `T` changes to `T'` and `|v∘T' − h∘v| > ε`, the square fails and re-runs on `(T', ε)`.
+
+2. **Horizontal recursion (sideways across views of one carrier `X`):**
+   - *Cross-view certification (`QVM-XCHECK-1/2`, `PR #13`/`#17`):* two certified views `v_A, v_B`
+     of one `X` form a sideways commuting square `|a_A − a_B| ≤ ε_A + ε_B + τ`; any violation is
+     a witness pair against at least one view's closure claim (`60/60` and `30/30` 3-way `0`
+     violations above `n = 20`).
+   - *Witness reuse & price-gating (`PR #15`):* `Closed v T ≔ ∃ h, v∘T = h∘v` is constructive —
+     the closing witness `h` *is* the artifact (`Probe::closing_run`), and the consumer's price
+     ordering on `L` never probes a view whose lower-bound cost exceeds the cheapest already-closed
+     witness (`29.4×` Clifford search speedup, `1.55×` MPS total).
+   - *Shared-seam gate (`P-SHARED` `0/20`, `INTERFACE.md` L802, `CIRISKernel#60`):* if
+     `v_A = u_A ∘ f` and `v_B = u_B ∘ f` factor through a shared seam `f : X → X'` (parser,
+     camera, schema), the sideways square checks only `u_A` vs `u_B` on `X'`. The seam `f` is
+     itself a view of `X`, so the same witness-pair check applies directly to `f`.
+
+*Kill (unchanged, unified):* a carrier where `|e| > ε` persists after recursing over `L` (including
+products `v₁ × v₂`) within the active regime `(T, ε)`, or an independent view-pair that violates
+`|a_A − a_B| ≤ ε_A + ε_B + τ` with no defect in either view or their shared factor `f`.

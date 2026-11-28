@@ -675,3 +675,8 @@ Amendment 1, `PR #18`: `P-OSC` `10/10`, `P-TRIAD` `10/10`, yet `0/5` single mode
    `(p, q)` and admit the carried joint(s) into the augmented view.
 3. **Kill:** a carrier with nonzero `e_t` where `d = 1` refuses and `d = 2` joint escalation
    still fails to identify the load-bearing interaction and reduce `e_t` by `>= 50%`.
+4. **Regime locality & bifurcation re-gating (`DISCOVER-1` A1–A2, `PR #18`):** A carried set is
+   a price in a regime and does NOT transfer across a bifurcation (`Re_pilot < Re_crit < Re_super`).
+   When a previously carried set fails to hold `e_t` under budget (signaling a regime change),
+   the engine re-runs order-escalating selection (`d = 1 → d = 2`) **inside the new regime**
+   rather than extrapolating the pre-bifurcation carried set.

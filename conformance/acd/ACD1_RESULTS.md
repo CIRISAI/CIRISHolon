@@ -72,3 +72,17 @@ RTX 4090 Laptop GPU (CuPy `13.6.0`, `float64`, `128 x 128` grid). Total GPU wall
   window makes `M(t+20) - M(t)` depend on the unresolved spatial variance `Var(v)` and
   interface structure — an exact dynamical instance of `nonfactoring_iff_not_closed` at finite
   coarse cadence `τ = 20`.
+
+---
+
+## 4. Amendment 1 Results (Fresh Seed `0x4143_4431_0002`, True Homogeneous `R0'`)
+
+*Frozen amendment: `ACD1_AMENDMENT_1.md` (`29e3010`, `ADMITTED`). Total GPU wall: `61.89 s`.*
+
+| Stake | Test | Frozen Bar | Measured | Verdict |
+|---|---|---|---|---|
+| **S2-A1** | Exp 1 (`A″` vs `C` on conserved `u_mass`, `R1'` vs `R0'`) | `R0'` `mean(active_area) < 0.001` & `0` carried; `R1'` `>= 1` carried & `>= 10%` red | `R0'`: `mean(active_area) = 0.000000`, `0/6` carried (`[]`). `R1'`: `5/6` carried, max red **`86.91%`** (`R²: 0.9179 → 0.9964`) | **MET (`A″` fires)** |
+| **S3-A1** | Exp 2 (`A″` vs `D` multi-consumer sweep, `u_1..u_6` in `R1'`) | Mean Jaccard `>= 0.50` & `maj >= 1` | Mean Jaccard = **`0.5552`**; exact **`6/6` intersection** = `['grad_u2', 'grad_v2', 'lap_v2', 'var_v']`; `>= 5/6` core = `5` features | **MET (`A″` fires)** |
+| **S4-A1** | Exp 3 (Zero-consumer blind `s*` in `R1'`) | Blind top-1 `s*` in `majority_core` (`>= 4/6`) | Blind `s* = active_area` (`r2_self = 0.5924`, `asym = 0.0297`, `score = 0.0176`, `10×` over #2) carried by **`5/6`** unseen consumers (#2 `var_v` & #3 `lap_v2` both `6/6`) | **MET (`A″` wins)** |
+
+**Amendment 1 verdict: `3/3` stakes MET (`4/4` including `S1` tool plants) on a fresh, never-read seed.**

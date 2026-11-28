@@ -26,6 +26,7 @@ pub mod magic;
 pub mod magic5;
 pub mod merge;
 pub mod mesh;
+pub mod pauli_prop;
 pub mod phasepoly;
 pub mod plane;
 pub mod prune;

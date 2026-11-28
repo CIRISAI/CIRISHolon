@@ -1,0 +1,19 @@
+{"phase": "d2_posc", "id": 0, "bits": -148.86016325686106, "thr": 1e-09, "carried": false}
+{"phase": "d2_posc", "id": 1, "bits": -23.912794259051545, "thr": 1e-09, "carried": false}
+{"phase": "d2_posc", "id": 2, "bits": -0.09161346911424495, "thr": 2.511666364295472, "carried": false}
+{"phase": "d2_posc", "id": 3, "bits": 0.4298606364254962, "thr": 4.340319848747218, "carried": false}
+{"phase": "d2_posc", "id": 4, "bits": -1.3377862926561779, "thr": 2.4164492504095874, "carried": false}
+{"phase": "d2_posc", "id": 5, "bits": -2.3145722577410823, "thr": 1.1052412341526048, "carried": false}
+{"phase": "d2_posc", "id": 6, "bits": -0.3299880425548059, "thr": 0.0009624942274991041, "carried": false}
+{"phase": "d2_posc", "id": 7, "bits": -0.35795804984643215, "thr": 0.7788404994841734, "carried": false}
+{"phase": "d2_posc", "id": 8, "bits": -0.7591059555472592, "thr": 0.3541157657180037, "carried": false}
+{"phase": "d2_posc", "id": 9, "bits": -0.10285192178317906, "thr": 0.09336732582804948, "carried": false}
+{"phase": "pilot_rank", "rank": 0, "mode": [3, -3], "bits": 43.14213551856055, "thr": 5.488963444327311, "carried": true}
+{"phase": "pilot_rank", "rank": 1, "mode": [4, 4], "bits": 5.3021473882663965, "thr": 1e-09, "carried": true}
+{"phase": "pilot_rank", "rank": 2, "mode": [4, -4], "bits": 4.786858668090843, "thr": 1e-09, "carried": true}
+{"phase": "pilot_rank", "rank": 3, "mode": [2, 5], "bits": -0.11775358253507164, "thr": 83.13799507341797, "carried": false}
+{"phase": "pilot_rank", "rank": 4, "mode": [4, 5], "bits": -0.16406207093757136, "thr": 25.23503400518733, "carried": false}
+{"phase": "pilot_rank", "rank": 5, "mode": [4, -5], "bits": -0.4824896716903886, "thr": 19.53719422744784, "carried": false}
+{"phase": "pilot_rank", "rank": 6, "mode": [5, 5], "bits": -0.7947936966421404, "thr": 1.7467747915174323, "carried": false}
+{"phase": "pilot_rank", "rank": 7, "mode": [5, -5], "bits": -0.9842684639415105, "thr": 10.30447175819513, "carried": false}
+{"phase": "summary", "top3_select1": [[3, -3], [4, 4], [4, -4]], "top3_energy": [[1, 0], [1, 2], [1, -2]], "top3_true": [[1, 0], [0, 1], [1, 2]], "d1_recall_select1": 0, "d1_recall_energy": 2, "d2_posc_rejected": 10, "d3_defect_ratio": 1.0}

@@ -16,6 +16,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple
 import numpy as np
+from scipy.stats import norm, rankdata
 
 
 def _to_2d(a: np.ndarray) -> np.ndarray:
@@ -222,9 +223,9 @@ def recursive_carried(
 
     d2_results: List[CarriedResult] = []
     escalated = False
-    if allow_products and r2_d1 < eps_r2 and len(names) >= 2:
+    if allow_products and r2_d1 < eps_r2 and len(names) >= 1:
         escalated = True
-        # Standardize singletons on train only before forming centered products
+        # Standardize singletons on train only before forming nonlinear terms
         std_cands: Dict[str, np.ndarray] = {}
         for name in names:
             c = np.asarray(candidates[name], dtype=np.float64).ravel()
@@ -232,10 +233,30 @@ def recursive_carried(
             sd = float(np.std(c[:n_tr]))
             std_cands[name] = (c - mu) / max(sd, 1e-12)
 
-        pair_idx = 0
+        nl_idx = 0
+        # 1) Rectifier / threshold basis `abs(z_i)` (spans half-wave max(0, +/-z_i))
+        for name in names:
+            nl_idx += 1
+            rname = f"abs({name})"
+            res = carried_test(
+                w_d1,
+                np.abs(std_cands[name]),
+                q_arr,
+                name=rname,
+                order=2,
+                train_frac=train_frac,
+                n_null=n_null,
+                thresh_mult=thresh_mult,
+                min_bits=min_bits,
+                ridge=ridge,
+                seed=seed + 100003 + 1009 * nl_idx,
+            )
+            d2_results.append(res)
+
+        # 2) Pairwise centered products `z_i * z_j`
         for i in range(len(names)):
             for j in range(i + 1, len(names)):
-                pair_idx += 1
+                nl_idx += 1
                 pname = f"{names[i]}*{names[j]}"
                 prod = std_cands[names[i]] * std_cands[names[j]]
                 res = carried_test(
@@ -249,7 +270,7 @@ def recursive_carried(
                     thresh_mult=thresh_mult,
                     min_bits=min_bits,
                     ridge=ridge,
-                    seed=seed + 100003 + 1009 * pair_idx,
+                    seed=seed + 100003 + 1009 * nl_idx,
                 )
                 d2_results.append(res)
 
@@ -263,11 +284,15 @@ def recursive_carried(
             mu = float(np.mean(c[:n_tr]))
             sd = float(np.std(c[:n_tr]))
             std_cands[name] = (c - mu) / max(sd, 1e-12)
-        prods = []
+        nl_cols = []
         for pname in d2_carried:
-            a, b = pname.split("*", 1)
-            prods.append((std_cands[a] * std_cands[b])[:, None])
-        w_all = np.hstack([w_d1] + prods)
+            if pname.startswith("abs(") and pname.endswith(")"):
+                base = pname[4:-1]
+                nl_cols.append(np.abs(std_cands[base])[:, None])
+            else:
+                a, b = pname.split("*", 1)
+                nl_cols.append((std_cands[a] * std_cands[b])[:, None])
+        w_all = np.hstack([w_d1] + nl_cols)
     else:
         w_all = w_d1
     _, r2_all = ridge_oos_rss(w_all[:n_tr], q_arr[:n_tr], w_all[n_tr:], q_arr[n_tr:], ridge=ridge)
@@ -364,13 +389,15 @@ def blind_rent_closure_rank(
     lag: int = 1,
     train_frac: float = 0.6,
     ridge: float = 1e-6,
+    robust: bool = True,
 ) -> List[BlindRankEntry]:
     """Zero-consumer ranker: `max(self_closure_r2, 0) * time_reversal_asymmetry`.
 
     - Conserved constant (`Held`): variance ~ 0 -> score = 0.
-    - Time-reversible equilibrium Gaussian / OU noise: `time_asym ~ 0` -> score ~ 0.
+    - Time-reversible equilibrium Gaussian / OU noise (even heavy-tailed when `robust=True`):
+      rank-normal (Gaussian-copula) `time_asym ~ 0` -> score ~ 0.
     - Driven self-maintaining dissipative structure: high `self_closure_r2` AND
-      nonzero `time_asym = |E[z_t^2 z_{t+lag} - z_t z_{t+lag}^2]|` -> high score.
+      nonzero `time_asym = |E[g_t^2 g_{t+lag} - g_t g_{t+lag}^2]|` -> high score.
     """
     entries: List[BlindRankEntry] = []
     for name, raw in candidates.items():
@@ -382,7 +409,12 @@ def blind_rent_closure_rank(
         if sd < 1e-12:
             entries.append(BlindRankEntry(name, 0.0, 0.0, 0.0))
             continue
-        z = (x - float(np.mean(x))) / sd
+        if robust:
+            # Gaussian-copula (rank-normal) transform eliminates heavy-tail kurtosis blow-up
+            u = (rankdata(x) - 0.5) / float(N)
+            z = norm.ppf(np.clip(u, 1e-6, 1.0 - 1e-6))
+        else:
+            z = (x - float(np.mean(x))) / sd
         x0, x1 = z[:-lag], z[lag:]
         n_tr = int(len(x0) * train_frac)
         _, r2_self = ridge_oos_rss(x0[:n_tr, None], x1[:n_tr], x0[n_tr:, None], x1[n_tr:], ridge=ridge)

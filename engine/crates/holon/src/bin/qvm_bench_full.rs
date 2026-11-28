@@ -146,4 +146,81 @@ fn main() {
         label: None,
     };
     bench_case("8. Pauli n=64 d=5 t=220", &q8, &k, false);
+
+    // 9. Arbitrary-angle 127-qubit IBM Eagle-scale kicked Ising (Rx(theta) + CZ brickwork, 4 layers)
+    {
+        use holon::pauli_prop::{pauli_prop_expectation, PauliBits, PauliGate};
+        let n = 127usize;
+        let theta = 0.25f64; // non-Clifford angle
+        let mut gates = Vec::new();
+        for layer in 0..4 {
+            for q in 0..n {
+                gates.push(PauliGate::Rx(q, theta));
+            }
+            let start = layer % 2;
+            let mut q = start;
+            while q + 1 < n {
+                gates.push(PauliGate::Cz(q, q + 1));
+                q += 2;
+            }
+        }
+        let r = pauli_prop_expectation(
+            n,
+            &gates,
+            PauliBits::ZERO,
+            PauliBits::single(63),
+            1e-4,
+            1024,
+            Duration::from_secs(10),
+        );
+        println!(
+            "9. Kicked Ising n=127 4L   | n=127 G={:4} Rx(0.25) | sel=pauli   (phase_III_arbitrary_angle    ) | \
+             new={:7.2}ms cert={:.2e} val={:+.6} terms={}",
+            gates.len(),
+            r.wall * 1e3,
+            r.certificate,
+            r.value.unwrap_or(f64::NAN),
+            r.max_terms_seen
+        );
+    }
+
+    // 10. Arbitrary-angle 256-qubit QAOA-like circuit (H + Rz(gamma) + CZ + Rx(beta), 3 layers)
+    {
+        use holon::pauli_prop::{pauli_prop_expectation, PauliBits, PauliGate};
+        let n = 256usize;
+        let mut gates = Vec::new();
+        for q in 0..n {
+            gates.push(PauliGate::H(q));
+        }
+        for layer in 0..3 {
+            let start = layer % 2;
+            let mut q = start;
+            while q + 1 < n {
+                gates.push(PauliGate::Cz(q, q + 1));
+                q += 2;
+            }
+            for q in 0..n {
+                gates.push(PauliGate::Rz(q, 0.20));
+                gates.push(PauliGate::Rx(q, 0.15));
+            }
+        }
+        let r = pauli_prop_expectation(
+            n,
+            &gates,
+            PauliBits::ZERO,
+            PauliBits::single(128),
+            1e-4,
+            1024,
+            Duration::from_secs(10),
+        );
+        println!(
+            "10. QAOA-like n=256 3L     | n=256 G={:4} Rz/Rx    | sel=pauli   (phase_III_arbitrary_angle    ) | \
+             new={:7.2}ms cert={:.2e} val={:+.6} terms={}",
+            gates.len(),
+            r.wall * 1e3,
+            r.certificate,
+            r.value.unwrap_or(f64::NAN),
+            r.max_terms_seen
+        );
+    }
 }

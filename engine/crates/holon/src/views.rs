@@ -1524,7 +1524,7 @@ pub fn run_phase_aware(
     // Phase III: Consumer-gated Heisenberg Pauli propagation for low-weight marginals
     // whenever exact alternatives are non-trivial (> 2 ms or beyond dense/low-T crossing).
     if let Observable::Marginal { qubits, .. } = &q.obs {
-        if q.n <= 64 && qubits.len() <= 4 {
+        if q.n <= crate::pauli_prop::MAX_QUBITS && qubits.len() <= 4 {
             let s_price = sum_price(q, &sec, k);
             let d_price = if q.n <= 24 {
                 k.c_dense * (1u64 << q.n) as f64 * q.gates.len() as f64

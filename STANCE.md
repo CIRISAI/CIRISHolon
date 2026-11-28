@@ -625,3 +625,20 @@ file's vocabulary (proved, measured, wager, open):
     (`2611.34924`, preprint under human audit) is tracked as a conceptual parallel to boundary
     closure; Fujita–Sasaki (*PRD* 2026, `2606.03671`) bounds sharp classical light cones under
     quantum matter. None of W1–W4 or the physical tower's kills are altered.
+- **W5 — The four-part fold normal form (staked 2026-11-28, steelmanned):** On every carrier
+  that supports multiple closed views at an acuity budget (quantum circuits, screen/scene
+  renderers, causal event stores), the procedure factors into four reusable moves:
+  (1) *price-gated selection* (never probe a view whose lower-bound cost exceeds the cheapest
+  already-closed view), (2) *witness reuse* (a closing closure test returns its computed state
+  as the artifact), (3) *referee-free cross-view certification* (`|a_A − a_B| ≤ ε_A + ε_B + τ`
+  above the dense/ground-truth crossing), and (4) *explicit shared-seam gates* (planted or
+  Lean-checked guards on shared parsers/cameras/schemas where cross-checking is provably
+  blind). *Measured* on QVM (`PR #13`, `PR #15`) and exhibited on `holon-draw`'s shared-eye
+  defect (`INTERFACE.md` L802). *Kill:* a carrier where price-gating fails to beat unconditioned
+  probing on the cheap sector, where witness reuse changes any bit beyond `τ`, or where an
+  independent view-pair violates `|a_A − a_B| ≤ ε_A + ε_B + τ` without a defect in one view.
+- **What separates *re-finding* from *discovering* (standing bar, unchanged):** Every physical
+  measurement to date re-finds known physics; the standing bar (`2026-11-13`) requires either
+  passing `SELECT-1` (Issue #4) blind on an unread carrier or forcing a novel, nontrivial
+  quantitative bound/prediction before data is read (`CAMPAIGNS.md` #1–#3, `View::PauliProp`
+  cross-check above `n > 20`). No subjective credence is staked here; the kills decide.

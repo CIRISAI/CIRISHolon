@@ -22,3 +22,21 @@
 1. **Why naive linear `SELECT-1` failed on a sub-critical decaying pilot:** At `ν = 0.08` (laminar stable), both the macro closure defect `e_t` and high-`k` modes `(3,-3), (4,±4)` decay monotonically on fast viscous timescales. Regressing `e_{t+1}` on `|a_m(t)|²` locked onto the shared **viscous-decay envelope** (a common decay clock) rather than the quadratic advection triad `(1, 0) + (0, 2) → (1, 2)` that drives the supercritical instability. Meanwhile, the energy-only baseline hit `2/3` simply because low-`k` modes have the smallest viscous damping `ν k²`.
 2. **Impact on Object A″:** This is a **clean, honest negative** against using linear `SELECT-1` on unforced/decaying sub-critical closure defects as a blind PDE instability oracle. To discover nonlinear breakdown modes blindly, a selector must read the **quadratic/triadic coupling structure** (or operate on a *statistically stationary* driven baseline where viscous decay cannot act as a confounding clock).
 3. **Methodological win (`D2`):** Circular-shift nulls rejected `10/10` decoupled deterministic oscillators cleanly.
+
+
+---
+
+## 3. Amendment 1 Re-Attack (Unread `k_f = 3`, `24 × 24` Stationary Pilot — `37bd6a1`)
+
+*Original `k_f = 2` (`16 × 16`) carrier marked **SPENT** (`M-RETRODICTION-AS-PREDICTION`, log preserved at `discover1_v1_raw.jsonl`). Amendment 1 ran on a fresh, unread `k_f = 3`, `24 × 24` grid with a statistically stationary sub-critical pilot (`ν = 0.06`, i.i.d. isotropic white kicks `σ = 0.08`) and same-step instantaneous drain `e_t`.*
+
+| Stake | Verdict | Measurement (Amendment 1) |
+|---|---|---|
+| **D2 — Plants (`P-OSC` & `P-TRIAD`)** | **MET** | `P-OSC`: **`10/10` (100%)** rejected; `P-TRIAD`: **`10/10` (100%)** accepted — **instrument verified clean.** |
+| **D1 — Blind discovery recall (`>= 3/5`, `>= energy`)** | **KILLED** | `SELECT-1` recall: **`1/5`** (`[(1,-5), (5,-4), (5,4), (1,1), (4,-1)]`, with **all top-5 returning `carried = false`**) vs. energy-only **`2/5`** (`[(1,0), (1,-3), (1,3), (2,0), (0,1)]`) against true supercritical breakdown modes `[(0,1), (1,0), (1,1), (1,-1), (2,-1)]`. |
+| **D3 — Two-portion closure-defect reduction (`<= 0.50`)** | **KILLED** | `defect_aug / defect_coarse = 1.0000`. |
+
+### Final Verdict on Hail Mary #1 (Two Independent Kills)
+With both plants firing `10/10`, Amendment 1 gives a clean, mechanism-identified **KILL** of single-mode `SELECT-1` as a blind sub-critical PDE instability predictor:
+- **Exact mechanism (`SceneCert.lean` `marginals_match_joint_differs`):** 2D Navier–Stokes advection into `(0, k_f)` is a **bilinear triad joint** `ω_p · ω_q` (`p + q = (0, k_f)`). Under an uncorrelated isotropic sub-critical bath, no single-mode marginal `|ω_m|²` carries linear signal about the signed triad flux (hence `carried = false` on all top-5 modes).
+- **Consequence for Object A″:** Single-mode marginal compression cannot blindly discover nonlinear PDE breakdown modes from a sub-critical bath; any discovery selector for nonlinear PDEs must search over **joint/triad observables** (`ω_p ω_q`), not single-mode marginals.

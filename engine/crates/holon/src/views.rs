@@ -55,8 +55,13 @@ pub const CAP_S: f64 = 60.0;
 /// their weight charged to the certificate.
 pub const SV_FLOOR: f64 = 1e-13;
 
-/// The bond caps the probe measures at, as frozen.
+/// The bond caps the probe measures at, as frozen in ACUITY-2.
 pub const PROBE_CHIS: [usize; 4] = [2, 4, 8, 16];
+
+/// Bond caps for [`ProbeMode::PriceGated`], stepped only while `mps_price(chi)` beats
+/// the cheapest exact alternative (kept at `chi <= 16` until the Jacobi SVD sweep-count term
+/// is priced in `mps_price`).
+pub const FAST_PROBE_CHIS: [usize; 4] = [2, 4, 8, 16];
 
 // ===========================================================================
 // complex arithmetic
@@ -1013,6 +1018,10 @@ pub enum ProbeMode {
     /// Amendment 1: the same measurement repeated every `2n` gates through the whole circuit —
     /// a `χ` is closed only if no checkpoint's projection exceeds the acuity.
     Cadence,
+    /// Price-gated cadence: skips probing any `χ` whose predicted MPS price cannot beat the
+    /// cheapest already-closed non-MPS view, widens the cap ladder to [`FAST_PROBE_CHIS`], and
+    /// retains the closing [`MpsRun`] for zero-waste reuse via [`run_selected`].
+    PriceGated,
 }
 
 impl ProbeMode {
@@ -1020,6 +1029,7 @@ impl ProbeMode {
         match self {
             ProbeMode::Prefix => "prefix",
             ProbeMode::Cadence => "cadence",
+            ProbeMode::PriceGated => "price-gated",
         }
     }
 }
@@ -1045,18 +1055,51 @@ pub struct Probe {
     pub at: Vec<ProbeAt>,
     /// The smallest `χ` whose projected certificate is under the acuity, if any.
     pub chi: Option<usize>,
+    /// When a full-circuit cadence probe closes, its completed [`MpsRun`] is retained here so
+    /// [`run_selected`] does not re-execute the circuit from scratch.
+    pub closing_run: Option<MpsRun>,
     pub wall: f64,
 }
 
 /// The MPS view's closure test. The acuity's share is ALL of `ε` (no other error enters the MPS
 /// view's answer).
 pub fn probe(q: &Query, mode: ProbeMode, deadline: Option<Instant>) -> Probe {
+    probe_budgeted(q, mode, None, 1.0, f64::INFINITY, deadline)
+}
+
+/// Price-budgeted MPS closure test. Under [`ProbeMode::PriceGated`], skips probing any `χ`
+/// whose predicted price `scale_mps * ops * (c_m0 + c_m3 * chi^3) >= max_price`. Under
+/// [`ProbeMode::Prefix`] and [`ProbeMode::Cadence`], behaves identically to [`probe`].
+pub fn probe_budgeted(
+    q: &Query,
+    mode: ProbeMode,
+    k: Option<&Constants>,
+    scale_mps: f64,
+    max_price: f64,
+    deadline: Option<Instant>,
+) -> Probe {
     let t0 = Instant::now();
     let g = q.gates.len();
     let window = (2 * q.n).max(1);
     let mut at = Vec::new();
     let mut chi = None;
-    for &c in &PROBE_CHIS {
+    let mut closing_run = None;
+    let chis: &[usize] = match mode {
+        ProbeMode::PriceGated => &FAST_PROBE_CHIS,
+        ProbeMode::Prefix | ProbeMode::Cadence => &PROBE_CHIS,
+    };
+    let ops_opt = if mode == ProbeMode::PriceGated && k.is_some() && max_price.is_finite() {
+        Some(two_site_ops(q.n, &q.gates) as f64)
+    } else {
+        None
+    };
+    for &c in chis {
+        if let (Some(kk), Some(ops)) = (k, ops_opt) {
+            let est = scale_mps * ops * (kk.c_m0 + kk.c_m3 * (c as f64).powi(3));
+            if est >= max_price {
+                break;
+            }
+        }
         let (run, projected) = match mode {
             ProbeMode::Prefix => {
                 let r = mps_run(q, c, window.min(g), MpsStop::Never, deadline);
@@ -1064,7 +1107,7 @@ pub fn probe(q: &Query, mode: ProbeMode, deadline: Option<Instant>) -> Probe {
                 let proj = r.certificate * g as f64 / gp;
                 (r, proj)
             }
-            ProbeMode::Cadence => {
+            ProbeMode::Cadence | ProbeMode::PriceGated => {
                 let r = mps_run(q, c, g, MpsStop::Cadence { window, limit: q.eps }, deadline);
                 let proj = if r.stopped.is_some() {
                     // the checkpoint that stopped it, re-projected
@@ -1093,10 +1136,13 @@ pub fn probe(q: &Query, mode: ProbeMode, deadline: Option<Instant>) -> Probe {
         });
         if closed {
             chi = Some(c);
+            if mode != ProbeMode::Prefix && run.value.is_some() {
+                closing_run = Some(run);
+            }
             break;
         }
     }
-    Probe { mode, at, chi, wall: t0.elapsed().as_secs_f64() }
+    Probe { mode, at, chi, closing_run, wall: t0.elapsed().as_secs_f64() }
 }
 
 // ===========================================================================
@@ -1286,17 +1332,19 @@ pub fn select_scaled(q: &Query, k: &Constants, mode: ProbeMode, scale: [f64; 4])
     let mut priced = Vec::with_capacity(4);
     // TABLEAU
     let tab_closed = sec.t_eff == 0;
+    let tab_price = if tab_closed { scale[0] * k.c_tab * n * n * g } else { f64::INFINITY };
     priced.push(Priced {
         view: View::Tableau,
         closed: tab_closed,
-        price: if tab_closed { scale[0] * k.c_tab * n * n * g } else { f64::INFINITY },
+        price: tab_price,
         detail: format!("t_eff={} removed={}", sec.t_eff, sec.removed.len()),
     });
     // SUM
+    let s_price = scale[1] * sum_price(q, &sec, k);
     priced.push(Priced {
         view: View::Sum,
         closed: true,
-        price: scale[1] * sum_price(q, &sec, k),
+        price: s_price,
         detail: format!(
             "t_eff={} N={} legs={}",
             sec.t_eff,
@@ -1304,29 +1352,36 @@ pub fn select_scaled(q: &Query, k: &Constants, mode: ProbeMode, scale: [f64; 4])
             sum_legs(q, &sec)
         ),
     });
+    // DENSE price computed BEFORE MPS probe so PriceGated knows the cheapest non-MPS ceiling.
+    let dclosed = q.n <= 24;
+    let d_price = if dclosed { scale[3] * k.c_dense * (1u64 << q.n) as f64 * g } else { f64::INFINITY };
+    let best_non_mps = tab_price.min(s_price).min(d_price);
     // MPS
     let deadline = Some(Instant::now() + Duration::from_secs_f64(CAP_S));
-    let pr = probe(q, mode, deadline);
+    let pr = probe_budgeted(q, mode, Some(k), scale[2], best_non_mps, deadline);
     let (mclosed, mprice, mdetail) = match pr.chi {
         Some(c) => (true, scale[2] * mps_price(q, c, k), format!("chi={c} probe={}", mode.name())),
         None => (
             false,
             f64::INFINITY,
-            format!(
-                "not closed at chi<=16 (probe={}, projected at 16: {:.3e} > eps {:.3e})",
-                mode.name(),
-                pr.at.last().map_or(f64::NAN, |a| a.projected),
-                q.eps
-            ),
+            if pr.at.is_empty() && mode == ProbeMode::PriceGated {
+                format!("skipped (mps_price(2) >= best_non_mps {:.3e})", best_non_mps)
+            } else {
+                format!(
+                    "not closed (probe={}, last projected: {:.3e} > eps {:.3e})",
+                    mode.name(),
+                    pr.at.last().map_or(f64::NAN, |a| a.projected),
+                    q.eps
+                )
+            },
         ),
     };
     priced.push(Priced { view: View::Mps, closed: mclosed, price: mprice, detail: mdetail });
-    // DENSE
-    let dclosed = q.n <= 24;
+    // DENSE (kept at View::Dense index 3)
     priced.push(Priced {
         view: View::Dense,
         closed: dclosed,
-        price: if dclosed { scale[3] * k.c_dense * (1u64 << q.n) as f64 * g } else { f64::INFINITY },
+        price: d_price,
         detail: format!("n={}", q.n),
     });
     let mut best = View::Dense;
@@ -1388,6 +1443,28 @@ impl ViewRun {
     fn none(view: View, note: String) -> ViewRun {
         ViewRun { view, value: None, certificate: f64::INFINITY, wall: f64::INFINITY, reached: false, note, chi: None, fraction: None }
     }
+}
+
+/// Execute the selected view, reusing the completed [`MpsRun`] from [`Probe::closing_run`] when
+/// `sel.selected == View::Mps` and a full-circuit probe already produced it.
+pub fn run_selected(q: &Query, sel: &Selection) -> ViewRun {
+    if sel.selected == View::Mps {
+        if let Some(ref r) = sel.probe.closing_run {
+            let reached = r.value.is_some() && r.certificate <= q.eps;
+            return ViewRun {
+                view: View::Mps,
+                value: r.value,
+                certificate: r.certificate,
+                wall: 0.0, // work already paid inside sel.wall_search
+                reached,
+                note: format!("reused probe chi={} max_bond={} ops={}", r.chi, r.max_bond, r.ops),
+                chi: Some(r.chi),
+                fraction: None,
+            };
+        }
+    }
+    let chi = if sel.selected == View::Mps { sel.probe.chi } else { None };
+    run_view(q, sel.selected, q.eps, chi, MpsStop::Never)
 }
 
 /// Run one view on a query at acuity `eps` (the sum takes `eps`; the MPS takes `chi`). The wall is

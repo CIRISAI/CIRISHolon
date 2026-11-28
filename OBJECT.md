@@ -652,3 +652,26 @@ update the relevant docs"), is recorded here. Nothing above or below is rewritte
 
 *(Placed at the end of the file and not beside the earlier CORRECTIONs, so that no line
 above it moves: `conformance/record/record1.py` cites this file by line.)*
+
+
+## ADDENDUM 2026-11-28 — Order-escalating selection (`marginals_match_joint_differs` in dynamics)
+
+*Appended at end of file so no line numbers above shift (`OBJECT.md:452` preserved).*
+
+A consumer's macro closure defect `e_t = v(T(x_t)) − h(v(x_t))` can be nonzero while EVERY
+single-variable (`d = 1`) marginal candidate returns `carried = false` against a
+circular-shift null. This is the dynamical instance of `SceneCert.lean`'s
+`marginals_match_joint_differs`: when the unresolved coupling is a **bilinear/multilinear
+joint** (an advection triad `ω_p · ω_q` in 2D Navier–Stokes, a 3-/4-body cluster in
+chemistry/`holon-render`, or a third-order memory triple in the `Z₃` lattice model), no
+single-variable marginal carries linear signal under an uncorrelated bath (`DISCOVER-1`
+Amendment 1, `PR #18`: `P-OSC` `10/10`, `P-TRIAD` `10/10`, yet `0/5` single modes carried).
+
+**Baked-in selection rule (order escalation):**
+1. Run `SELECT-1` (circular-shift null) over `d = 1` single-variable summaries first.
+2. If `e_t` remains above floor while `d = 1` returns `carried = false`, **do not declare the
+   defect uncarried** — the refusal is a witness that the carried organised portion is a
+   **joint** (`d = 2` pair/triad, `d = 3` triple). Escalate to `d = 2` joint observables
+   `(p, q)` and admit the carried joint(s) into the augmented view.
+3. **Kill:** a carrier with nonzero `e_t` where `d = 1` refuses and `d = 2` joint escalation
+   still fails to identify the load-bearing interaction and reduce `e_t` by `>= 50%`.

@@ -93,11 +93,12 @@ closed view of the circuit it can carry exactly, with a price for the rest.
 | view | closed on | the +1 (what it cannot carry) and its price | status |
 |---|---|---|---|
 | classical bit-planes | permutation / diagonal circuits | everything else, refused by name | BANKED |
-| stabilizer tableau | Clifford motions (`tableau_closed_under_hadamard`) | the T-gates in the light cone, `expected_branches(t_eff)` — exact, printed before the run | BANKED; parity with stim on one core at `d = 221`; the column-sharded cut correct and not paying (branch (b)); the transpose re-aim `0.41 ×` on a load-refused table |
+| stabilizer tableau | Clifford motions (`tableau_closed_under_hadamard`) | the T-gates in the light cone, `expected_branches(t_eff)` — exact, printed before the run | BANKED; parity with single-threaded stim on 1 core for **single-shot tableau** at `d = 221` (no many-shot sampler; GPU tableau baselines not met; CORRECTION 2026-11-28); the column-sharded cut correct and not paying (branch (b)); the transpose re-aim `0.41 ×` on a load-refused table |
 | stabilizer-rank sum | Clifford+T via Magic5FromCat (credited) | a certified remainder `R_k ≤ ε`; 450 of 450 runs | IN THE ENGINE (ACUITY-1 (a)); on the GPU bit-identical at `0.022–0.025 ×` the CPU mesh (GPUFOLD-1 (a)) |
 | certified MPS | low-entanglement circuits | the discarded weight `Σ√w`, a true 2-norm bound | BUILT for ACUITY-2 |
 | dense | `n ≤ 24` | none | referee |
-| **the dispatch** | picks the view unlabelled | 77 of 80 within `2 ×` of the hand-picked method, certificate 80/80; at `n ≤ 20` choosing costs more than running | MEASURED (ACUITY-2; two stakes void by prereg error) |
+| **the dispatch** | picks the view unlabelled | 77 of 80 within `2 ×` of the hand-picked method, certificate 80/80; at `n ≤ 20` choosing costs more than running (`112 ×` stim on C) | MEASURED (ACUITY-2; two stakes void by prereg error). **CORRECTION 2026-11-28:** circuit-dispatch architecture has direct prior art in García (`arXiv:2607.27075`, 2026-07-29, 8 weeks before ACUITY-2 froze) and de Colnet et al. (`arXiv:2605.29944`); `CIRISOntology`'s broader closure/view/rent programme predates García (`2026-07-22`), but QVM circuit dispatch is credited, not claimed |
+| **cross-view check (`n > 20`)** | independent `sum_run` vs `mps_run` where no dense referee exists | `\|a_S − a_M\| ≤ ε_S + ε_M + 10⁻¹²`; shared-frontend blind spot quantified (`0/20` xcheck vs `3/20` referee) | MEASURED (`QVM-XCHECK-1`, Amendment 1, PR #13: `60/60` closed, `41/60` truncated, `0/60` violations, `20/20` vacuity on both views) |
 | the stabilizer rank of `|H⟩^⊗7` | — | open cell `6 ≤ χ ≤ 9`: no six-term witness in 30.4 h; no 3+3 or 2+4 split; a second class of six-copy decompositions found | RANK-1 (b) |
 
 ## 3. The reasoning carrier — the one tier whose carried sector is not a conservation law

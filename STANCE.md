@@ -32,7 +32,9 @@ randomizer at minimal instances.
 
 ## Measured (exact instruments, plants firing, records in conformance/)
 
-- The tier ladder: ahead of stim 7/7 — re-staked 2026-09-19 on five
+- The tier ladder: ahead of single-threaded stim 7/7 on **single-shot tableau
+  simulation** (1 CPU core; no many-shot sampler; GPU tableau baselines not met;
+  scoped 2026-11-28) — re-staked 2026-09-19 on five
   circuits per size with the spread beside the lead: ahead on the WORST
   circuit at 7/7, worst ratio 0.76 on the quiet CI runner, scatter under
   the lead at 7/7 and narrowing with size as the lead widens
@@ -218,6 +220,36 @@ dense), a dense referee on every instance. `conformance/qasm/QVM_ACUITY2_RESULTS
   certificate that bounded the squared error) were amended alone before the
   read; the frozen probe was run beside the amended one and would have
   violated S3 on 52 of 60 instances — a plant that fired on the prereg itself.
+- **CORRECTION 2026-11-28 (prior art & timeline):** adaptive 4-backend circuit
+  dispatch (`{frame, dense, MPS, stabilizer rank}` by calibrated price + error
+  budget) has direct prior art in García (`arXiv:2607.27075`, 2026-07-29, 8 weeks
+  before `ACUITY-2` froze) and de Colnet et al. (`arXiv:2605.29944`). While the
+  overarching `CIRISOntology` closure/view/rent programme predates García
+  (`2026-07-22`, 373 commits by `07-28`), `ACUITY-2`'s *"what today's state of the
+  art does by hand"* sentence was false when frozen and is withdrawn; circuit
+  dispatch is credited, not claimed as novel.
+
+## Measured, added 2026-11-28 (QVM-XCHECK-1: referee-free cross-view certification above `n > 20`)
+
+*Scope: sixty Clifford+T shallow brickwork circuits at `n ∈ {21, 22, 24, 26, 28, 30}`
+(1–4 qubit marginals, no dense referee) plus `n ≤ 20` vacuity and common-mode suites;
+independent `holon::views::sum_run` and `holon::views::mps_run` untouched.
+`conformance/qasm/QVM_XCHECK1_RESULTS.md` (PR #13).*
+
+- **All four stakes MET under Amendment 1 (`0x5843_484B_0002`):** `60/60` closed
+  within `15 s` per view (`41/60` with nontrivial MPS truncation `ε_M > 10⁻⁶`),
+  **`0/60` violations** of `|a_S − a_M| ≤ ε_S + ε_M + 10⁻¹²` (max ratio `0.3321`
+  at `χ = 2`; 1 raw `f64` rounding margin `-3.48 × 10⁻¹⁵`, 300× below `τ`).
+- **Vacuity (`n ≤ 20`):** planted single-view faults (`P-SUM` perturbed even
+  branches; `P-MPS` under-charged in-cone SVD weight) detected **`20/20` (100%)**
+  each.
+- **Common-mode blind spot (`X4`):** a shared `affine::Gate` front-end fault
+  (`T → S`) was missed **`0/20` (0%)** by the cross-check and caught `3/20` by the
+  uncorrupted dense referee — confirming cross-view checks certify single-view
+  kernels/certificates above `n > 20`, not shared front-ends.
+- **Process:** the original freeze (`0x5843_484B_0001`) failed honestly on four
+  `M-PLANT-SECTOR` / `M-EMPTY-SECTOR` carrier defects (X1 VOID, X2 KILLED) and is
+  recorded verbatim beside Amendment 1.
 
 ## Measured, added 2026-09-22 (QVM-ACUITY-1: the general QVM's claim on Clifford+T)
 

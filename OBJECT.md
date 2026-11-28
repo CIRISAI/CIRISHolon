@@ -702,6 +702,19 @@ In `lean/CIRISHolon/Object.lean`, there is only **one** predicate, `Factors v q 
      camera, schema), the sideways square checks only `u_A` vs `u_B` on `X'`. The seam `f` is
      itself a view of `X`, so `NonFactoring` applies directly to `f`.
 
+4. **Within-system vs cross-system scope (`ACD-1` / `ACD-2`, `PR #20`):**
+   - *Within one self-contained dissipative system* (`ACD-1`, 2D Gray–Scott, `4/4` MET on fresh
+     seed), non-conserved self-maintaining structure cuts the conserved-balance defect (`86.9%`,
+     homogeneous `R0'` clean `0/6`), converges across `6/6` consumers, and is predicted blind
+     without a consumer by `self_closure × time_asym` (`5/6`).
+   - *Across a system-to-system interface* (`ACD-2`, NASA OMNI-2 Solar Wind → Earth), non-conserved
+     reconnection topology (`B_z, E_y`) still beats conservation alone (`+24.9%` on `u_Dst`, `0.00%`
+     on negative control `u_F107`) and is shared by `4/4` Earth instruments, **but** blind upstream
+     ranking cannot select `B_z` without knowing the downstream consumer's symmetry (Earth's dipole):
+     at cross-system boundaries, `Carried` is genuinely consumer-gated (`D` at the interface, `A″`
+     within a self-maintaining system).
+
 *Kill (unchanged, unified):* a carrier where `|e_u| > ε` persists after recursing over `L`
-(including products `s₁ × s₂`) within the active regime `(T, ε)`, or an independent view-pair
-that violates `|a_A − a_B| ≤ ε_A + ε_B + τ` with no defect in either view or their shared factor `f`.
+(including rectifiers `|s|` and products `s₁ × s₂`) within the active regime `(T, ε)`, or an
+independent view-pair that violates `|a_A − a_B| ≤ ε_A + ε_B + τ` with no defect in either view
+or their shared factor `f`.

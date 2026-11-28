@@ -702,17 +702,21 @@ In `lean/CIRISHolon/Object.lean`, there is only **one** predicate, `Factors v q 
      camera, schema), the sideways square checks only `u_A` vs `u_B` on `X'`. The seam `f` is
      itself a view of `X`, so `NonFactoring` applies directly to `f`.
 
-4. **Within-system vs cross-system scope (`ACD-1` / `ACD-2`, `PR #20`):**
-   - *Within one self-contained dissipative system* (`ACD-1`, 2D Gray–Scott, `4/4` MET on fresh
-     seed), non-conserved self-maintaining structure cuts the conserved-balance defect (`86.9%`,
-     homogeneous `R0'` clean `0/6`), converges across `6/6` consumers, and is predicted blind
-     without a consumer by `self_closure × time_asym` (`5/6`).
-   - *Across a system-to-system interface* (`ACD-2`, NASA OMNI-2 Solar Wind → Earth), non-conserved
-     reconnection topology (`B_z, E_y`) still beats conservation alone (`+24.9%` on `u_Dst`, `0.00%`
-     on negative control `u_F107`) and is shared by `4/4` Earth instruments, **but** blind upstream
-     ranking cannot select `B_z` without knowing the downstream consumer's symmetry (Earth's dipole):
-     at cross-system boundaries, `Carried` is genuinely consumer-gated (`D` at the interface, `A″`
-     within a self-maintaining system).
+4. **Phase map of coordination (PROVED in `lean/CIRISHolon/Object.lean`, measured in `ACD-1`/`ACD-2`, `PR #20`):**
+   - *Phase I — Equilibrium / conservation-closed (`C`, `phase_I_not_carried_of_factors`):* when
+     the conserved baseline `w` already factors `q`, NO candidate `s` (even if `Closed s T`) is
+     carried (water H-bond network `Δ = 0`; `ACD-1` homogeneous `R0'` `0/6`).
+   - *Phase II — Within-system autonomous core (`A″`, `phase_II_within_system_core`):* when all
+     internal consumers `q j` factor through a common system state `c` and `(w, s*)` factors `c`,
+     `s*` is simultaneously `Carried` by every internal consumer that `w` fails to close
+     (`ACD-1`, 2D Gray–Scott, `4/4` MET fresh seed: `86.9%` conserved-balance defect cut, `6/6`
+     core, blind `s*` predicts `5/6` unseen consumers).
+   - *Phase III — Cross-system symmetry wall (`D`, `phase_III_symmetry_transfers_carried`,
+     `phase_III_consumer_blind_impossibility`):* when an upstream symmetry `σ` preserves `w` and
+     swaps `s₁ ↔ s₂`, consumer-blind selection cannot pick the carried interface variable without
+     the downstream consumer's symmetry (`ACD-2`, NASA OMNI-2 2023 + blind 2024: `C` refuted
+     `23–25%` on `dDst`, `0.00%` on `dF107`; `4/4` Earth networks automatically discover
+     `['Bz_gsm', 'E_y', 'abs(Bz_gsm)']`, while blind upstream ranking misses Earth's dipole gate).
 
 *Kill (unchanged, unified):* a carrier where `|e_u| > ε` persists after recursing over `L`
 (including rectifiers `|s|` and products `s₁ × s₂`) within the active regime `(T, ε)`, or an

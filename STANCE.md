@@ -597,3 +597,31 @@ file's vocabulary (proved, measured, wager, open):
   consumer is an input. That is a weakness for the metaphysics and none for an engine.
 - **Count corrected:** the Lean tree holds 36 files, not the 31 stated at the head of this
   file.
+
+
+*Appended 2026-11-28 (QVM cross-check, fast dispatch, and November 2026 convergent findings).*
+- **Measured (`QVM-XCHECK-1`, PR #13; `qvm/fast-dispatch`, PR #15):** Above the dense
+  crossing (`n = 21..30`), two independent certified views (`sum_run`, `mps_run`) agree within
+  their certificates on `60/60` overlaps (`41/60` truncated, `0/60` violations at `τ = 10⁻¹²`)
+  with `20/20` vacuity on both views and a measured `0/20` common-mode blind spot to shared
+  `affine::Gate` faults; price-gated probing + probe reuse cuts Clifford search wall `29.4×`
+  (`26.0×` total) and MPS total `1.55×` with zero certificate regressions.
+- **Cross-system fold convergence (opened `CIRISAI/CEWP#28`, `CIRISAI/CEWPOS#23`,
+  `CIRISAI/CIRISKernel#60`):** The same four-part fold invariant (*price before probing →
+  witness = artifact → independent-view cross-check → shared-seam gate*) now appears verbatim
+  across QVM (`views.rs`), `holon-draw` (`INTERFACE.md` L802 shared-eye bug), `CEWP`/`CEWPOS`
+  (`SceneCert.lean`), and `CIRISKernel` (`pruned_view_closed` / `shared_drop_misreads`).
+- **Convergent external findings (`PRIOR_ART.md` §"November 2026 update"):**
+  - *Timeline & credit:* `CIRISOntology` (`2026-07-22`, 373 commits before `07-29`) predates
+    García (`2026-07-29`, `arXiv:2607.27075`) on the core closure/view/rent ontology; García
+    and de Colnet et al. (`2605.29944`) hold prior art specifically for adaptive multi-view
+    QVM circuit dispatch (`ACUITY-2`, `09-23`) and are credited.
+  - *External referees & next views:* Certified Pauli Propagation (`2510.22311`, `2611.15080`)
+    is the next candidate certified view above `n > 20`; non-Abelian `SU(2)` LGT magic
+    (`2606.14842`, `2609.28634`) and Schwinger string breaking (`2601.08825`) provide external
+    referees for `GF2`; DeepMind's Lean 4 QHL (`2611.09822`) and `Lean-QEC` (`2605.16523`)
+    reinforce Lean 4 trust gates while leaving verified simulator kernels vacant.
+  - *Watch-only (not evidence):* Chandrasekaran's null-cone quantization of vacuum GR
+    (`2611.34924`, preprint under human audit) is tracked as a conceptual parallel to boundary
+    closure; Fujita–Sasaki (*PRD* 2026, `2606.03671`) bounds sharp classical light cones under
+    quantum matter. None of W1–W4 or the physical tower's kills are altered.

@@ -102,3 +102,25 @@ closed, at what price, with plants that fire, is not what any of these results i
 - "A constant is a price in a regime": twenty-one instances by September, and the newest of 2026-11-23 is of the same family: `TIERS.md`'s chemistry cell read an in-sample error against the law's own Hamiltonian as a distance from MB-pol, and its hydrogen-bond cell cited the stake the record did not meet (CORRECTION 2026-11-23, on PR #8).
 - A view of where the programme stands that is not rewritten goes stale silently. This file sat for two months with dates that had passed. It is rewritten when a front closes or a date passes, or it says at its head that it has not been.
 - A push is banked when the `verify` run is green; the prereg audit runs before a freeze is committed.
+
+
+## 5. Update 2026-11-28 — QVM cross-check, fast dispatch, convergent findings, and cross-repo fold transfer
+
+*Appended at end of file so no line numbers above shift. PR #11 (`GANTT3` reset) and PR #12 (`KIND.PRISM` roof meshes) merged to `main` (`5bad5e1`).*
+
+### 5.1 Cleared / Shipped (2026-11-28)
+- **Issue #7 (`QVM-XCHECK-1`, PR #13):** Referee-free cross-view certification (`views::sum_run` vs `views::mps_run`) at `n = 21..30` — all 4 stakes **MET** under Amendment 1 (`60/60` closed, `41/60` nontrivial truncation `ε_M > 10⁻⁶`, `0/60` violations at `τ = 10⁻¹²`, `20/20` vacuity on both `P-SUM` and `P-MPS`, `0/20` cross-check vs `3/20` referee on `P-SHARED` quantifying the shared-frontend blind spot).
+- **QVM dispatch speedup (PR #15, `qvm/fast-dispatch`):** `ProbeMode::PriceGated` + `Probe::closing_run` reuse + `OnceLock` `Magic5Source` verification — cuts Clifford search wall **`29.4×`** (`26.0×` total), MPS total **`1.55×`**, Dense total **`1.54×`**, and `PQ-4` Sum/Tableau ratio from `12–21×` to **`1.05–1.10×`** with zero regressions on ACUITY-2 plants.
+- **QVM record corrections (§3 item 6, PR #14):** `PRIOR_ART.md`, `TIERS.md` §2, and `STANCE.md` updated with dated `2026-11-28` corrections crediting García (`2026-07-29`, `arXiv:2607.27075`) and de Colnet et al. (`2026-05`, `arXiv:2605.29944`) specifically for multi-view circuit dispatch while recording `CIRISOntology`'s `2026-07-22` precedence (373 commits before `07-29`) on the core closure/view/rent ontology; tableau row scoped to single-shot 1-core CPU.
+- **Cross-repo fold transfer:** Opened **`CIRISAI/CEWP#28`**, **`CIRISAI/CEWPOS#23`**, and **`CIRISAI/CIRISKernel#60`** porting the four-part fold invariant (*price before probing → witness = artifact → independent-view cross-check → shared-seam gate*).
+
+### 5.2 New Convergent Findings Referenced (2025 – Nov 2026 Screen, `PRIOR_ART.md` §"November 2026 update")
+| convergent finding | status | front touched | action / effect |
+|---|---|---|---|
+| **Chandrasekaran** (Nov 2026, `arXiv:2611.34924`) — algebraic quantization of 4D vacuum GR on intersecting null cones (type I factor / finite-dim causal-diamond Hilbert space) | preprint under human audit (not peer-reviewed) | cosmological / gravity rung | watch-only conceptual parallel to boundary closure; zero engineering dependency until peer audits land |
+| **Fujita & Sasaki** (*PRD* 2026, `arXiv:2606.03671`) — quantum matter induces operator-valued Shapiro delay on light cones | peer-reviewed | causal-cone / gravity rung | physical boundary condition on sharp classical light-cone charts |
+| **Shao–Cheng–Liu** (`arXiv:2510.22311`, OSE *a priori* Top-`K` bounds) & **Xia et al.** (Nov 2026, `arXiv:2611.15080`, sparse Pauli propagation `ε`-equivalence to 512q) | preprints | QVM (`n > 20` dictionary) | strongest candidate for a 5th certified view (`View::PauliProp`), directly cross-checkable via `QVM-XCHECK-1` |
+| **Kalra & Sinha** (*Quantum* 2026, `arXiv:2503.04101`) — Barnes-Wall norm & approximate stabilizer-rank bounds | peer-reviewed | QVM (`RANK-1`, `ACUITY-1`) | informs `R_k ≤ ε` vs rank tradeoffs alongside Labib–Russo (`2605.28586`, Lean 4) |
+| **Grieninger et al.** (`2601.08825`), **Froland & Grabowska** (`2606.14842`), **Jha et al.** (`2609.28634`) — magic (`M₂`) in Schwinger string breaking & `(2+1)`D `SU(2)` LGT tensor networks | preprints | fold below the atom (`GF1` → `GF2`) | external referees for non-Abelian `M₂` under Gauss's law before lifting `GF2` |
+| **DeepMind & Google Quantum AI** (Nov 2026, `arXiv:2611.09822`, `formal-quantum-computation`) + **Lean-QEC** (`2605.16523`) | Lean 4 kernel-verified | `lean/CIRISHolon/`, QVM | validates Lean 4 trust-gate architecture; simulator-kernel verification remains VACANT |
+| **2026 Water MBE benchmarks** (*Annual Reviews* `MB-pol`/`MB-nrg`, *PNAS* `DP_MBpol`, *ACS* Jul 2026 convergence audit, Cambridge 3-/4-body induction) | peer-reviewed | `atom → chemistry` (`COMPARE-0`, `EMBED2`) | physics-derived (non-fitted) induction reference points |

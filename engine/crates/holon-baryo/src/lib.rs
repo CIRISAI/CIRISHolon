@@ -400,6 +400,12 @@ pub enum Plant {
     WashoutNoHalf,
     /// `(W/4){P, N}`: the half applied twice.
     WashoutQuarter,
+    /// `E01 = 0`: the CP matrix's off-diagonal entry, the source of the flavour coherence, set
+    /// to zero. Sector: the coherence `s`, whose only source it is (nonzero for 0 < p < 1).
+    E01Zero,
+    /// The washout multiplied by `1 + 1e-5`: a plant near the comparison's tolerance (the
+    /// density-matrix system only).
+    WashoutUp,
     /// `W = 0` in the asymmetry's equations (the record's G3 patches `Wz` to zero; `D` is untouched).
     NoWashout,
 }
@@ -476,6 +482,7 @@ fn washout_factor(m: &Model) -> f64 {
         Plant::WashoutNoHalf => 2.0,
         Plant::WashoutQuarter => 0.5,
         Plant::NoWashout => 0.0,
+        Plant::WashoutUp => 1.0 + 1e-5,
         _ => 1.0,
     }
 }
@@ -488,7 +495,10 @@ pub fn generator(m: &Model, co: &Coef) -> Mat {
     let neq: f64 = co.n_eq;
     let c: f64 = m.theta.cos();
     let s: f64 = m.theta.sin();
-    let (e00, e11, e01) = e_entries(m.theta, m.eps1, m.deps);
+    let (e00, e11, mut e01) = e_entries(m.theta, m.eps1, m.deps);
+    if m.plant == Plant::E01Zero {
+        e01 = 0.0;
+    }
     let root2: f64 = std::f64::consts::SQRT_2;
 
     // dN_N/dz = -D N_N + D N_eq * 1

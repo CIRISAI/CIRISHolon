@@ -72,6 +72,50 @@ carried split measured as two numbers. After five carriers and one head-to-head 
 reading is a HIT (the instrument arriving at an object the field already knew; `STANCE.md`
 holds the definition and the ledger) and none is NEW.
 
+## What the results mean
+
+The current understanding, in five statements; `STANCE.md` ("The current understanding")
+holds all nine with their citations. Three standings are used: ESTABLISHED BY CONVERGENCE
+(rests on hits in the ledger in `STANCE.md`), THE PROJECT'S READING (an adopted
+interpretation, not measured), and STAKED, UNREAD (a prediction with its test named).
+
+1. **Closure selects what physics already found.** One definition, a description that
+   predicts its own future, applied across fields arrives at the established object each
+   time: a mass from the vacuum, a fermion as a wall, the fluid equations, and, on branches
+   or in a note, a melting point, crystal energies and the conditions for a matter excess.
+   Closure is a working test of what is real at a level, not a convention. *ESTABLISHED BY
+   CONVERGENCE.*
+2. **What is real at a level is the conserved quantities together with a short record of
+   themselves.** Every extra organised variable proposed as carried on a physical system
+   resolves to the conserved fields' own recent history or spatial slope. *ESTABLISHED BY
+   CONVERGENCE with the projection-and-memory picture of Mori and Zwanzig, from a review
+   that is a note and not on the main branch.* These are the static portion and the Record.
+   The two portions are not two substances: the organised portion is the record the
+   conserved core keeps of itself, and its price is how many frames of history must be kept.
+   *THE PROJECT'S READING.*
+3. **The exception is hidden state that the record cannot reconstruct, and there what
+   matters is a rate.** In a flavoured-leptogenesis model the hidden state is quantum
+   coherence: a wave when read more slowly than it evolves, a particle when read faster, and
+   in between neither description closes. *The crossover: ESTABLISHED BY CONVERGENCE with
+   the quantum Zeno crossover of Blanchet, Di Bari and Raffelt, on a model reproduced by a
+   second instrument (not on the main branch). That the reader's rate forces what is seen:
+   THE PROJECT'S READING.* The effect's size belongs to a two-flavour toy; a fuller
+   published calculation shows about 4 %.
+4. **Closure fixes forms and resting values, and leaves the sizes of transient passages to
+   rates.** Stationary quantities come out right to between a fraction of a per cent and two
+   per cent; the sizes that are missed are each set by how fast a system passes through a
+   matching point. A forced size, where one exists, should be a ratio of rates. *THE
+   PROJECT'S READING.*
+5. **In one sentence.** At every scale the project can test, the world reads as conserved
+   quantities, a short memory of them, and a reading rate. The first is established by
+   convergence on the main branch, the second by convergence in a note, and everything
+   unexplained (the size of the matter asymmetry, the size of dark energy's organised share,
+   whether any organised variable is ever independent of the record) sits in the third.
+   *THE PROJECT'S READING.* Two probes of the third are drafted on branches, both STAKED,
+   UNREAD: whether a cell's ice fraction is carried over the conserved fields with their
+   history (predicted not, because latent heat writes the phase into the energy), and a
+   collapse of the leptogenesis curves onto one combined variable.
+
 ## One predicate: selection is closure of the consumer's square
 
 In `lean/CIRISHolon/Object.lean` there is one predicate, `Factors v q ≔ ∃ h, q = h ∘ v`,
@@ -139,6 +183,9 @@ settling that. For the metaphysics an input consumer is a weakness; for an engin
 At every tier a thing has two portions: a STATIC one, the conserved core its consumer
 carries, and an ORGANISED one, structure that is closed, priced and small. Conservation and
 paid maintenance are not rival accounts of thinghood; the record shows both, in portions.
+They are not two substances either. On the current understanding ("What the results
+mean", statement 2) the organised portion is the record the conserved core keeps of itself,
+which is THE PROJECT'S READING and not a measurement; the table below is what is measured.
 
 | tier | the static portion (carried) | the organised portion (closed, priced) | record |
 |---|---|---|---|
@@ -154,7 +201,7 @@ the organised share rises with tier is UNMEASURED.
 
 What the reading has not earned: (i) it forbids less than either rival, and part of its
 weight is that. It owes a FORCED size, the organised portion at some tier predicted before
-it is read; today the sizes run from zero at the fluid to one part in ten thousand or less
+it is read; the sizes on the record run from zero at the fluid to one part in ten thousand or less
 at the cosmos, with no law joining them. (ii) At the cosmos, the static portion priced on
 the horizon's own entropy and temperature gives the right size in any universe and cannot
 be told from general relativity with a constant. (iii) The share a fit to the expansion
@@ -464,7 +511,7 @@ a new primitive. WAGER with three separable kills; no hadron has been computed.*
   volume around it, Fold III dies. **READ, passed** (`GF1_RESULTS.md`): a ten-site box of the
   Schwinger vacuum carries under four bits of magic at every coupling read,
   volume-independent, and `c(x)` is a converged function of the coupling. The weak-coupling
-  vacuum (`x = 16`) is outside the exact instrument's reach. HIT, found late: the result
+  vacuum (`x = 16`) is outside the exact instrument's reach. HIT, credited after the read: the result
   arrives at that of PRB 111 L081102.
 - **GF2 (the Σ(1080) hadron box)** against the proton, neutron, pion and the deuteron: if the
   derived nucleon–nucleon table misses its referees, Fold I's "forced, not fitted" dies.
@@ -555,7 +602,9 @@ word.*
 | **D.** Closure is observer-indexed with no observer-free fact | 0.06 | cadence and sample dependence is the acuity law, not observer relativity; the certified molecule's 0/111 controls cut against it |
 | **E.** The world-level organised portion is zero: the books are metaphor | 0.06 | the payable share is unreadable by any instrument yet named |
 
-A″ and C differ on a MEASURABLE: whether an organised portion ever has a price above zero to
+On the current understanding, A″ and C differ only on whether the record carries a price of
+its own, which is the question the ice-front test and the collapse stake read. In the
+record's terms, A″ and C differ on a MEASURABLE: whether an organised portion ever has a price above zero to
 its consumer when no conservation law selects it. The fluid's structural block reads zero;
 the reasoning carrier's conscience sector, at 2.2 standard errors, is where that is read.
 

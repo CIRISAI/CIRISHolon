@@ -347,9 +347,16 @@ pub enum Lattice {
     Diamond,
 }
 
-/// Stub: the fraction of the bonds in `then` that are still in `now`.
-pub fn bond_persistence(_then: &[(u32, u32)], _now: &[(u32, u32)]) -> f64 {
-    0.0
+/// BOND PERSISTENCE: the fraction of the bonds in `then` (sorted, from `bond_pairs`) that
+/// are still present in `now` (same pair of atom ids, same cutoff). NaN when `then` has
+/// no bonds, since the fraction is then undefined. No order threshold is involved: a solid's
+/// bond graph is static (near 1), a liquid's turns over.
+pub fn bond_persistence(then: &[(u32, u32)], now: &[(u32, u32)]) -> f64 {
+    if then.is_empty() {
+        return f64::NAN;
+    }
+    let kept = then.iter().filter(|p| now.binary_search(p).is_ok()).count();
+    kept as f64 / then.len() as f64
 }
 
 /// Why the core declined to produce or store a number.
@@ -717,10 +724,23 @@ impl SpeciesSim {
         phase::<3>(self.n, &edges)
     }
 
-    /// Stub (committed with its test, before the code): every bonded pair (i < j, minimum
-    /// image distance below `cutoff`), in lexicographic order.
-    pub fn bond_pairs(&self, _cutoff: f64) -> Vec<(u32, u32)> {
-        Vec::new()
+    /// Every bonded pair `(i, j)`, i < j, with minimum-image distance below `cutoff`, in
+    /// lexicographic order (the input `bond_persistence` reads). Atom ids are the array
+    /// indices, which `step` never reorders.
+    pub fn bond_pairs(&self, cutoff: f64) -> Vec<(u32, u32)> {
+        let (l, c2) = (self.box_ang, cutoff * cutoff);
+        let mut out = Vec::new();
+        for i in 0..self.n {
+            for j in (i + 1)..self.n {
+                let dx = min_image(self.x[j] - self.x[i], l);
+                let dy = min_image(self.y[j] - self.y[i], l);
+                let dz = min_image(self.z[j] - self.z[i], l);
+                if dx * dx + dy * dy + dz * dz < c2 {
+                    out.push((i as u32, j as u32));
+                }
+            }
+        }
+        out
     }
 
     /// A box that is half crystal (`z < L/2`, `t_crystal` K) and half liquid (`z >= L/2`,

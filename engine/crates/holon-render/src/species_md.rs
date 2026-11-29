@@ -448,10 +448,15 @@ fn min_image(d: f64, l: f64) -> f64 {
 }
 
 impl SpeciesSim {
-    /// Atoms at the given positions (Angstrom), at rest. Panics if `box_ang < 2 r_cut`.
+    /// Atoms at the given positions (Angstrom), at rest. Refuses a box under 2 r_cut, no atoms, or ragged coordinates.
     pub fn from_positions(pot: Potential, mass_amu: f64, box_ang: f64, x: Vec<f64>, y: Vec<f64>, z: Vec<f64>) -> Result<Self, Refusal> {
         let n = x.len();
-        assert!(y.len() == n && z.len() == n, "x, y, z must have equal length");
+        if y.len() != n || z.len() != n {
+            return Err(Refusal::LengthMismatch);
+        }
+        if n == 0 {
+            return Err(Refusal::NoAtoms);
+        }
         let s = SpeciesSim {
             pot,
             mass_amu,
@@ -475,18 +480,16 @@ impl SpeciesSim {
             cell_head: Vec::new(),
             cell_next: vec![-1; n],
         };
-        s.check_box();
+        s.check_box()?;
         Ok(s)
     }
 
-    fn check_box(&self) {
-        let rc = self.pot.r_cut_ang();
-        assert!(
-            self.box_ang >= 2.0 * rc - 1e-9,
-            "species_md: box {:.4} A is smaller than 2 * r_cut = {:.4} A; the minimum-image rule needs box >= 2 r_cut (use more cells or a shorter cutoff)",
-            self.box_ang,
-            2.0 * rc
-        );
+    fn check_box(&self) -> Result<(), Refusal> {
+        let needs_ang = 2.0 * self.pot.r_cut_ang();
+        if self.box_ang < needs_ang - 1e-9 {
+            return Err(Refusal::BoxTooSmall { box_ang: self.box_ang, needs_ang });
+        }
+        Ok(())
     }
 
     fn lattice(pot: Potential, mass: f64, cells: usize, a: f64, basis: &[[f64; 3]], temp_k: f64, seed: u64) -> Result<Self, Refusal> {
@@ -914,7 +917,7 @@ impl SpeciesSim {
     /// Pairs, forces and the ledger at the current positions, or the refusal naming the
     /// first non-finite quantity (the ledger is then left as it was).
     pub fn try_compute_forces(&mut self) -> Result<Ledger, Refusal> {
-        self.check_box();
+        self.check_box()?;
         self.build_pairs_cells();
         self.eval_forces()?;
         Ok(self.ledger)

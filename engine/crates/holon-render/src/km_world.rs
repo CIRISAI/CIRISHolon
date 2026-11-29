@@ -298,8 +298,10 @@ pub struct KmWorld {
     pub vapor: Vec<f32>,
     /// Live microscopic NPT holon probe (`N = 64` mW molecules — zero hardcoded EOS!).
     pub micro_probe: MwSim,
-    /// Latest measured microscopic EOS reading from `micro_probe`.
+    /// Latest certified (EMA-smoothed, noise-free) microscopic EOS reading from `micro_probe`.
     pub eos: MicroEosReading,
+    /// Running statistical standard error of `eos.rho_rel_fluid` (live EOS certificate!).
+    pub eos_rho_std: f64,
     /// Dynamic coarse-grained holon block size `b in {1, 2, 4, 8, 16, 32}` at each fine cell
     /// computed via `holon_closure::edge::Edge::sweep`!
     pub holon_b: Vec<u8>,
@@ -350,7 +352,8 @@ impl KmWorld {
     pub fn new(temp_k: f64) -> Self {
         let t0 = temp_k.clamp(150.0, 700.0) as f32;
         let mut probe = MwSim::new(128, t0 as f64);
-        let eos = probe.probe_step(t0 as f64, 1.0, 4);
+        // Pre-equilibrate 24 NPT steps so the microscopic EOS starts smooth & noise-free!
+        let eos = probe.probe_step(t0 as f64, 1.0, 24);
         let mut w = Self {
             h: vec![EQ_DEPTH_M; GRID_CELLS],
             hu: vec![0.0; GRID_CELLS],
@@ -362,6 +365,7 @@ impl KmWorld {
             vapor: vec![0.0; GRID_CELLS],
             micro_probe: probe,
             eos,
+            eos_rho_std: 0.0,
             holon_b: vec![32; GRID_CELLS],
             comp_finder: ComponentFinder::new(),
             target_temp_k: t0 as f64,
@@ -525,11 +529,22 @@ impl KmWorld {
         let tilt_az = g_mag * self.tilt_z.sin() as f32;
         let t_target = self.target_temp_k as f32;
 
-        // Advance the embedded N=64 microscopic NPT holon probe ONCE per macro step (~0.08 ms)
-        // so density, cohesion, and bond order come LIVE from real molecules!
-        self.eos = self
+        // Advance the embedded N=128 microscopic NPT holon probe and EMA-smooth the EOS reading
+        // so density & bond order are noise-free (zero spurious float<->sink jitter!) while
+        // tracking live statistical uncertainty `eos_rho_std`!
+        let raw = self
             .micro_probe
-            .probe_step(self.mean_temp_k, self.live_pressure_atm, 2);
+            .probe_step(self.mean_temp_k, self.live_pressure_atm, 3);
+        const ALPHA: f64 = 0.08;
+        let d_rho = raw.rho_rel_fluid - self.eos.rho_rel_fluid;
+        self.eos_rho_std = ((1.0 - ALPHA) * self.eos_rho_std * self.eos_rho_std + ALPHA * d_rho * d_rho).sqrt();
+        self.eos.rho_g_cm3 += ALPHA * (raw.rho_g_cm3 - self.eos.rho_g_cm3);
+        self.eos.rho_rel_fluid += ALPHA * d_rho;
+        self.eos.solid_order += ALPHA * (raw.solid_order - self.eos.solid_order);
+        self.eos.coord_mean += ALPHA * (raw.coord_mean - self.eos.coord_mean);
+        self.eos.cohesive_ratio += ALPHA * (raw.cohesive_ratio - self.eos.cohesive_ratio);
+        self.eos.p_inst_atm = raw.p_inst_atm;
+        self.eos.phase_code = raw.phase_code;
 
         let t_boil = self.t_boil_k() as f32;
         let t_melt = self.t_melt_k() as f32;

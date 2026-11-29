@@ -3102,6 +3102,24 @@ pub extern "C" fn holon_km_rho_rel() -> f64 {
 }
 
 #[no_mangle]
+pub extern "C" fn holon_km_rho_std() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.eos_rho_std))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_solid_order() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.eos.solid_order))
+        .unwrap_or(0.5)
+}
+
+#[no_mangle]
 pub extern "C" fn holon_km_t_melt() -> f64 {
     KM_WORLD
         .lock()

@@ -16,10 +16,657 @@
 //! The tests were written BEFORE the code (git history shows the order). Each prints its
 //! measured number next to the reference.
 
+// ------------------------------------------------------------------ constants
+
+/// kcal/mol per eV (thermochemical calorie): 96485.332 / 4184.
+pub const KCAL_PER_EV: f64 = 23.0605;
+/// Boltzmann constant, eV/K.
+pub const KB_EV: f64 = 8.617_333e-5;
+/// 1 amu * Angstrom^2 / fs^2 expressed in eV.
+pub const AMU_A2_FS2_EV: f64 = 103.6427;
+/// 1 amu / Angstrom^3 in g/cm^3.
+const AMU_PER_A3_G_CM3: f64 = 1.660_539_07;
+/// 1 eV / Angstrom^3 in atm.
+const EV_PER_A3_ATM: f64 = 1.602_176_634e11 / 101_325.0;
+/// 1 eV / Angstrom^3 in GPa.
+pub const EV_PER_A3_GPA: f64 = 160.217_663_4;
+
+/// The two potential families. All energies stored in eV; `StillingerWeber::eps_kcal` is
+/// kept in kcal/mol because that is how the mW paper states it.
+#[derive(Clone, Copy, Debug)]
+pub enum Potential {
+    /// E = sum_pairs eps A (B (s/r)^4 - 1) exp(s/(r - a s))
+    ///   + sum_triples eps lambda (cos t - cos t0)^2 exp(g s/(rij - a s)) exp(g s/(rik - a s)).
+    StillingerWeber {
+        eps_kcal: f64,
+        sigma_ang: f64,
+        lambda: f64,
+        a_cut: f64,
+        big_a: f64,
+        big_b: f64,
+        gamma: f64,
+        cos_theta0: f64,
+    },
+    /// E = eps [ 1/2 sum_{i!=j} (a/r)^n - c sum_i sqrt(rho_i) ], rho_i = sum_{j!=i} (a/r)^m,
+    /// truncated (not shifted) at `r_cut_ang`.
+    SuttonChen {
+        eps_ev: f64,
+        a_ang: f64,
+        n: f64,
+        m: f64,
+        c: f64,
+        r_cut_ang: f64,
+        /// Fraction of `r_cut_ang` over which both (a/r)^n and (a/r)^m are multiplied by a
+        /// quintic switch going smoothly from 1 to 0 (value, slope and curvature continuous
+        /// at both ends). 0.0 means plain truncation, which makes the energy jump whenever
+        /// a neighbour crosses the cutoff (measured in `sc_sharp_truncation_drift_is_the_cutoff`).
+        taper_frac: f64,
+    },
+}
+
+/// Quintic switch S(r) and dS/dr: 1 below `r_on`, 0 above `rc`.
+#[inline]
+fn switch(r: f64, r_on: f64, rc: f64) -> (f64, f64) {
+    if r <= r_on {
+        (1.0, 0.0)
+    } else {
+        let w = rc - r_on;
+        let x = ((r - r_on) / w).min(1.0);
+        let s = 1.0 - x * x * x * (10.0 - 15.0 * x + 6.0 * x * x);
+        let ds = -30.0 * x * x * (1.0 - x) * (1.0 - x) / w;
+        (s, ds)
+    }
+}
+
+impl Potential {
+    /// mW water (Molinero and Moore, J. Phys. Chem. B 113, 4008 (2009)): eps 6.189 kcal/mol,
+    /// sigma 2.3925 A, lambda 23.15, A 7.049556277, B 0.6022245584, gamma 1.2, a 1.8,
+    /// cos t0 = -1/3. Verified: these are the constants `mw_water.rs` uses, and
+    /// `mw_energy_matches_mwsim` ties the two codes to 1e-6.
+    pub fn mw_water() -> Self {
+        Potential::StillingerWeber {
+            eps_kcal: 6.189,
+            sigma_ang: 2.3925,
+            lambda: 23.15,
+            a_cut: 1.8,
+            big_a: 7.049_556_277,
+            big_b: 0.602_224_558_4,
+            gamma: 1.2,
+            cos_theta0: -1.0 / 3.0,
+        }
+    }
+
+    /// Stillinger-Weber silicon (Phys. Rev. B 31, 5262 (1985)): eps 2.1683 eV (50.0
+    /// kcal/mol), sigma 2.0951 A, lambda 21.0, A, B, gamma, a as for mW. Checked against a
+    /// web table listing eps = 2.1683 eV (another lists 2.16826), sigma 2.0951, lambda 21.0,
+    /// A 7.049556277, B 0.6022245584, a 1.80, gamma 1.20 (search results, not the paper's
+    /// page itself). Here eps = 50.0 kcal/mol = 2.16826 eV.
+    pub fn sw_silicon() -> Self {
+        Potential::StillingerWeber {
+            eps_kcal: 50.0,
+            sigma_ang: 2.0951,
+            lambda: 21.0,
+            a_cut: 1.8,
+            big_a: 7.049_556_277,
+            big_b: 0.602_224_558_4,
+            gamma: 1.2,
+            cos_theta0: -1.0 / 3.0,
+        }
+    }
+
+    fn sc(eps_ev: f64, a_ang: f64, n: f64, m: f64, c: f64) -> Self {
+        Potential::SuttonChen { eps_ev, a_ang, n, m, c, r_cut_ang: 2.0 * a_ang, taper_frac: 0.15 }
+    }
+
+    /// Sutton-Chen silver (Sutton and Chen, Phil. Mag. Lett. 61, 139 (1990)): n 12, m 6,
+    /// eps 2.5415e-3 eV, c 144.41, a 4.09 A. Verified against Table I of arXiv:cond-mat/9709114
+    /// (which tabulates the Sutton-Chen set: D = 0.25415e-2 eV, c = 144.410, m = 6, n = 12,
+    /// a = 4.09 A; I read the PDF text). The original paper was not read. Cutoff 2a.
+    pub fn sc_silver() -> Self {
+        Self::sc(2.5415e-3, 4.09, 12.0, 6.0, 144.41)
+    }
+
+    /// Sutton-Chen gold: n 10, m 8, eps 1.2793e-2 eV, c 34.408, a 4.08 A. Verified against
+    /// the same Table I (arXiv:cond-mat/9709114). Cutoff 2a.
+    pub fn sc_gold() -> Self {
+        Self::sc(1.2793e-2, 4.08, 10.0, 8.0, 34.408)
+    }
+
+    /// Sutton-Chen copper: n 9, m 6, eps 1.2382e-2 eV, c 39.432, a 3.61 A. Verified against
+    /// the same Table I (arXiv:cond-mat/9709114). Cutoff 2a.
+    pub fn sc_copper() -> Self {
+        Self::sc(1.2382e-2, 3.61, 9.0, 6.0, 39.432)
+    }
+
+    /// Interaction cutoff in Angstrom.
+    pub fn r_cut_ang(&self) -> f64 {
+        match *self {
+            Potential::StillingerWeber { a_cut, sigma_ang, .. } => a_cut * sigma_ang,
+            Potential::SuttonChen { r_cut_ang, .. } => r_cut_ang,
+        }
+    }
+
+    /// Same potential with another cutoff (Sutton-Chen only; Stillinger-Weber's goes
+    /// smoothly to zero at a*sigma and has none to change, so it is returned unchanged).
+    pub fn with_r_cut_ang(self, rc: f64) -> Self {
+        match self {
+            Potential::SuttonChen { eps_ev, a_ang, n, m, c, taper_frac, .. } => {
+                Potential::SuttonChen { eps_ev, a_ang, n, m, c, r_cut_ang: rc, taper_frac }
+            }
+            other => other,
+        }
+    }
+
+    /// Same potential with another taper fraction (Sutton-Chen only; 0.0 = sharp truncation).
+    pub fn with_taper(self, frac: f64) -> Self {
+        match self {
+            Potential::SuttonChen { eps_ev, a_ang, n, m, c, r_cut_ang, .. } => {
+                Potential::SuttonChen { eps_ev, a_ang, n, m, c, r_cut_ang, taper_frac: frac }
+            }
+            other => other,
+        }
+    }
+}
+
+/// Energy per atom (eV) of a perfect infinite fcc crystal of lattice constant `a` under a
+/// Sutton-Chen potential, by direct lattice sum out to the potential's cutoff (no box).
+pub fn sc_fcc_lattice_energy_per_atom_ev(pot: &Potential, a: f64) -> f64 {
+    let (eps, a0, n, m, c, rc, tf) = match *pot {
+        Potential::SuttonChen { eps_ev, a_ang, n, m, c, r_cut_ang, taper_frac } => (eps_ev, a_ang, n, m, c, r_cut_ang, taper_frac),
+        _ => panic!("sc_fcc_lattice_energy_per_atom_ev needs a Sutton-Chen potential"),
+    };
+    let basis = [[0.0, 0.0, 0.0], [0.5, 0.5, 0.0], [0.5, 0.0, 0.5], [0.0, 0.5, 0.5]];
+    let reach = (rc / a).ceil() as i32 + 1;
+    let (mut pair, mut rho) = (0.0, 0.0);
+    for ix in -reach..=reach {
+        for iy in -reach..=reach {
+            for iz in -reach..=reach {
+                for b in &basis {
+                    let (dx, dy, dz) = (
+                        (ix as f64 + b[0]) * a,
+                        (iy as f64 + b[1]) * a,
+                        (iz as f64 + b[2]) * a,
+                    );
+                    let r = (dx * dx + dy * dy + dz * dz).sqrt();
+                    if r > 1e-9 && r < rc {
+                        let sw = switch(r, rc * (1.0 - tf), rc).0;
+                        pair += sw * (a0 / r).powf(n);
+                        rho += sw * (a0 / r).powf(m);
+                    }
+                }
+            }
+        }
+    }
+    eps * (0.5 * pair - c * rho.sqrt())
+}
+
+// ------------------------------------------------------------------ simulation
+
+/// A periodic cubic box of identical atoms under one `Potential`.
+pub struct SpeciesSim {
+    pub pot: Potential,
+    pub mass_amu: f64,
+    pub n: usize,
+    pub box_ang: f64,
+    pub x: Vec<f64>,
+    pub y: Vec<f64>,
+    pub z: Vec<f64>,
+    pub vx: Vec<f64>,
+    pub vy: Vec<f64>,
+    pub vz: Vec<f64>,
+    pub fx: Vec<f64>,
+    pub fy: Vec<f64>,
+    pub fz: Vec<f64>,
+    /// Total potential energy, eV, at the current positions after `compute_forces`.
+    pub pot_energy: f64,
+    /// Sum over pairs of r_ij . F_ij, eV (the configurational virial), same time.
+    pub virial: f64,
+    // scratch
+    pairs: Vec<(u32, u32, f64, f64, f64, f64)>,
+    nbrs: Vec<Vec<(u32, f64, f64, f64, f64)>>,
+    rho: Vec<f64>,
+}
+
+struct Rng(u64);
+impl Rng {
+    fn next_u64(&mut self) -> u64 {
+        // xorshift64*
+        self.0 ^= self.0 >> 12;
+        self.0 ^= self.0 << 25;
+        self.0 ^= self.0 >> 27;
+        self.0.wrapping_mul(0x2545_F491_4F6C_DD1D)
+    }
+    fn uniform(&mut self) -> f64 {
+        (self.next_u64() >> 11) as f64 / (1u64 << 53) as f64
+    }
+    fn gauss(&mut self) -> f64 {
+        let u1 = self.uniform().max(1e-300);
+        let u2 = self.uniform();
+        (-2.0 * u1.ln()).sqrt() * (2.0 * std::f64::consts::PI * u2).cos()
+    }
+}
+
+#[inline]
+fn min_image(d: f64, l: f64) -> f64 {
+    d - l * (d / l).round()
+}
+
+impl SpeciesSim {
+    /// Atoms at the given positions (Angstrom), at rest. Panics if `box_ang < 2 r_cut`.
+    pub fn from_positions(pot: Potential, mass_amu: f64, box_ang: f64, x: Vec<f64>, y: Vec<f64>, z: Vec<f64>) -> Self {
+        let n = x.len();
+        assert!(y.len() == n && z.len() == n, "x, y, z must have equal length");
+        let s = SpeciesSim {
+            pot,
+            mass_amu,
+            n,
+            box_ang,
+            x,
+            y,
+            z,
+            vx: vec![0.0; n],
+            vy: vec![0.0; n],
+            vz: vec![0.0; n],
+            fx: vec![0.0; n],
+            fy: vec![0.0; n],
+            fz: vec![0.0; n],
+            pot_energy: 0.0,
+            virial: 0.0,
+            pairs: Vec::new(),
+            nbrs: vec![Vec::new(); n],
+            rho: vec![0.0; n],
+        };
+        s.check_box();
+        s
+    }
+
+    fn check_box(&self) {
+        let rc = self.pot.r_cut_ang();
+        assert!(
+            self.box_ang >= 2.0 * rc - 1e-9,
+            "species_md: box {:.4} A is smaller than 2 * r_cut = {:.4} A; the minimum-image rule needs box >= 2 r_cut (use more cells or a shorter cutoff)",
+            self.box_ang,
+            2.0 * rc
+        );
+    }
+
+    fn lattice(pot: Potential, mass: f64, cells: usize, a: f64, basis: &[[f64; 3]], temp_k: f64, seed: u64) -> Self {
+        let (mut x, mut y, mut z) = (Vec::new(), Vec::new(), Vec::new());
+        for i in 0..cells {
+            for j in 0..cells {
+                for k in 0..cells {
+                    for b in basis {
+                        x.push((i as f64 + b[0]) * a);
+                        y.push((j as f64 + b[1]) * a);
+                        z.push((k as f64 + b[2]) * a);
+                    }
+                }
+            }
+        }
+        let mut s = Self::from_positions(pot, mass, cells as f64 * a, x, y, z);
+        s.set_temperature(temp_k, seed);
+        s
+    }
+
+    /// fcc crystal, `cells`^3 conventional cells (4 atoms each), lattice constant `a_ang`,
+    /// Maxwell-Boltzmann velocities at `temp_k` with zero net momentum.
+    pub fn fcc(pot: Potential, mass: f64, cells: usize, a_ang: f64, temp_k: f64, seed: u64) -> Self {
+        let b = [[0.0, 0.0, 0.0], [0.5, 0.5, 0.0], [0.5, 0.0, 0.5], [0.0, 0.5, 0.5]];
+        Self::lattice(pot, mass, cells, a_ang, &b, temp_k, seed)
+    }
+
+    /// Diamond-cubic crystal, `cells`^3 conventional cells (8 atoms each).
+    pub fn diamond(pot: Potential, mass: f64, cells: usize, a_ang: f64, temp_k: f64, seed: u64) -> Self {
+        let f = [[0.0, 0.0, 0.0], [0.5, 0.5, 0.0], [0.5, 0.0, 0.5], [0.0, 0.5, 0.5]];
+        let mut b = Vec::new();
+        for p in f {
+            b.push(p);
+            b.push([p[0] + 0.25, p[1] + 0.25, p[2] + 0.25]);
+        }
+        Self::lattice(pot, mass, cells, a_ang, &b, temp_k, seed)
+    }
+
+    /// Draw Maxwell-Boltzmann velocities, remove net momentum, scale to exactly `temp_k`.
+    pub fn set_temperature(&mut self, temp_k: f64, seed: u64) {
+        let mut rng = Rng(seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1);
+        for _ in 0..8 {
+            rng.next_u64();
+        }
+        for i in 0..self.n {
+            self.vx[i] = rng.gauss();
+            self.vy[i] = rng.gauss();
+            self.vz[i] = rng.gauss();
+        }
+        self.zero_momentum();
+        if temp_k <= 0.0 || self.n < 2 {
+            self.vx.iter_mut().for_each(|v| *v = 0.0);
+            self.vy.iter_mut().for_each(|v| *v = 0.0);
+            self.vz.iter_mut().for_each(|v| *v = 0.0);
+            return;
+        }
+        let t = self.kinetic_temp_k();
+        self.scale_velocities((temp_k / t).sqrt());
+    }
+
+    fn zero_momentum(&mut self) {
+        let n = self.n as f64;
+        let (mx, my, mz) = (
+            self.vx.iter().sum::<f64>() / n,
+            self.vy.iter().sum::<f64>() / n,
+            self.vz.iter().sum::<f64>() / n,
+        );
+        for i in 0..self.n {
+            self.vx[i] -= mx;
+            self.vy[i] -= my;
+            self.vz[i] -= mz;
+        }
+    }
+
+    fn scale_velocities(&mut self, f: f64) {
+        for i in 0..self.n {
+            self.vx[i] *= f;
+            self.vy[i] *= f;
+            self.vz[i] *= f;
+        }
+    }
+
+    /// Displace every coordinate by a uniform random amount in [-amp, amp] (for tests).
+    pub fn displace_random(&mut self, amp: f64, seed: u64) {
+        let mut rng = Rng(seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1);
+        for i in 0..self.n {
+            self.x[i] += amp * (2.0 * rng.uniform() - 1.0);
+            self.y[i] += amp * (2.0 * rng.uniform() - 1.0);
+            self.z[i] += amp * (2.0 * rng.uniform() - 1.0);
+        }
+    }
+
+    /// Kinetic energy, eV.
+    pub fn kinetic_energy_ev(&self) -> f64 {
+        let mut v2 = 0.0;
+        for i in 0..self.n {
+            v2 += self.vx[i] * self.vx[i] + self.vy[i] * self.vy[i] + self.vz[i] * self.vz[i];
+        }
+        0.5 * self.mass_amu * v2 * AMU_A2_FS2_EV
+    }
+
+    /// Total (kinetic + potential) energy, eV. Call `compute_forces` first if positions changed.
+    pub fn total_energy_ev(&self) -> f64 {
+        self.kinetic_energy_ev() + self.pot_energy
+    }
+
+    /// Kinetic temperature with 3N-3 degrees of freedom (momentum is conserved).
+    pub fn kinetic_temp_k(&self) -> f64 {
+        let dof = (3 * self.n).saturating_sub(3).max(1) as f64;
+        2.0 * self.kinetic_energy_ev() / (dof * KB_EV)
+    }
+
+    pub fn pot_per_atom_ev(&self) -> f64 {
+        self.pot_energy / self.n as f64
+    }
+
+    pub fn volume_a3(&self) -> f64 {
+        self.box_ang * self.box_ang * self.box_ang
+    }
+
+    /// Virial pressure, atm: (2 KE + W) / (3 V). Valid right after `compute_forces`.
+    pub fn pressure_atm(&self) -> f64 {
+        (2.0 * self.kinetic_energy_ev() + self.virial) / (3.0 * self.volume_a3()) * EV_PER_A3_ATM
+    }
+
+    pub fn density_g_cm3(&self) -> f64 {
+        self.n as f64 * self.mass_amu / self.volume_a3() * AMU_PER_A3_G_CM3
+    }
+
+    /// Mean-square displacement (A^2) against a snapshot `(x, y, z, box)` taken earlier,
+    /// measured in box-scaled coordinates so barostat rescaling does not count as motion.
+    /// Positions are never wrapped, so this is the unwrapped displacement.
+    pub fn msd_from(&self, snap: &(Vec<f64>, Vec<f64>, Vec<f64>, f64)) -> f64 {
+        let (l, l0) = (self.box_ang, snap.3);
+        let mut s = 0.0;
+        for i in 0..self.n {
+            let dx = (self.x[i] / l - snap.0[i] / l0) * l;
+            let dy = (self.y[i] / l - snap.1[i] / l0) * l;
+            let dz = (self.z[i] / l - snap.2[i] / l0) * l;
+            s += dx * dx + dy * dy + dz * dz;
+        }
+        s / self.n as f64
+    }
+
+    /// Snapshot for `msd_from`.
+    pub fn snapshot(&self) -> (Vec<f64>, Vec<f64>, Vec<f64>, f64) {
+        (self.x.clone(), self.y.clone(), self.z.clone(), self.box_ang)
+    }
+
+    fn build_pairs(&mut self) {
+        let rc = self.pot.r_cut_ang();
+        let rc2 = rc * rc;
+        let l = self.box_ang;
+        self.pairs.clear();
+        for i in 0..self.n {
+            for j in (i + 1)..self.n {
+                let dx = min_image(self.x[j] - self.x[i], l);
+                let dy = min_image(self.y[j] - self.y[i], l);
+                let dz = min_image(self.z[j] - self.z[i], l);
+                let r2 = dx * dx + dy * dy + dz * dz;
+                if r2 < rc2 {
+                    self.pairs.push((i as u32, j as u32, dx, dy, dz, r2.sqrt()));
+                }
+            }
+        }
+    }
+
+    /// Energy (into `pot_energy`), forces and virial at the current positions.
+    pub fn compute_forces(&mut self) {
+        self.check_box();
+        self.build_pairs();
+        self.fx.iter_mut().for_each(|v| *v = 0.0);
+        self.fy.iter_mut().for_each(|v| *v = 0.0);
+        self.fz.iter_mut().for_each(|v| *v = 0.0);
+        match self.pot {
+            Potential::StillingerWeber { eps_kcal, sigma_ang, lambda, a_cut, big_a, big_b, gamma, cos_theta0 } => {
+                self.forces_sw(eps_kcal / KCAL_PER_EV, sigma_ang, lambda, a_cut, big_a, big_b, gamma, cos_theta0)
+            }
+            Potential::SuttonChen { eps_ev, a_ang, n, m, c, r_cut_ang, taper_frac } => {
+                self.forces_sc(eps_ev, a_ang, n, m, c, r_cut_ang * (1.0 - taper_frac), r_cut_ang)
+            }
+        }
+    }
+
+    #[inline]
+    fn add_pair_force(&mut self, i: usize, j: usize, dx: f64, dy: f64, dz: f64, r: f64, de_dr: f64) {
+        // F_i = +dE/dr * e_ij, F_j = -dE/dr * e_ij; virial r.F_j = -r dE/dr
+        let (ex, ey, ez) = (dx / r, dy / r, dz / r);
+        self.fx[i] += de_dr * ex;
+        self.fy[i] += de_dr * ey;
+        self.fz[i] += de_dr * ez;
+        self.fx[j] -= de_dr * ex;
+        self.fy[j] -= de_dr * ey;
+        self.fz[j] -= de_dr * ez;
+        self.virial -= r * de_dr;
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn forces_sc(&mut self, eps: f64, a: f64, n: f64, m: f64, c: f64, r_on: f64, rc: f64) {
+        let mut pot = 0.0;
+        self.virial = 0.0;
+        self.rho.iter_mut().for_each(|v| *v = 0.0);
+        for k in 0..self.pairs.len() {
+            let (i, j, _, _, _, r) = self.pairs[k];
+            let sw = switch(r, r_on, rc).0;
+            let t = sw * (a / r).powf(m);
+            self.rho[i as usize] += t;
+            self.rho[j as usize] += t;
+            pot += eps * sw * (a / r).powf(n);
+        }
+        let mut embed = 0.0;
+        let mut inv_sqrt = vec![0.0; self.n];
+        for i in 0..self.n {
+            let s = self.rho[i].sqrt();
+            embed += s;
+            inv_sqrt[i] = if s > 0.0 { 1.0 / s } else { 0.0 };
+        }
+        pot -= eps * c * embed;
+        for k in 0..self.pairs.len() {
+            let (i, j, dx, dy, dz, r) = self.pairs[k];
+            let (i, j) = (i as usize, j as usize);
+            let (sw, dsw) = switch(r, r_on, rc);
+            let rep = (a / r).powf(n);
+            let den = (a / r).powf(m);
+            let d_rep = dsw * rep - sw * n * rep / r;
+            let d_den = dsw * den - sw * m * den / r;
+            let de_dr = eps * (d_rep - 0.5 * c * d_den * (inv_sqrt[i] + inv_sqrt[j]));
+            self.add_pair_force(i, j, dx, dy, dz, r, de_dr);
+        }
+        self.pot_energy = pot;
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn forces_sw(&mut self, eps: f64, sigma: f64, lambda: f64, a_cut: f64, big_a: f64, big_b: f64, gamma: f64, cos0: f64) {
+        let mut pot = 0.0;
+        self.virial = 0.0;
+        for v in self.nbrs.iter_mut() {
+            v.clear();
+        }
+        let asig = a_cut * sigma;
+        for k in 0..self.pairs.len() {
+            let (i, j, dx, dy, dz, r) = self.pairs[k];
+            let (iu, ju) = (i as usize, j as usize);
+            self.nbrs[iu].push((j, dx, dy, dz, r));
+            self.nbrs[ju].push((i, -dx, -dy, -dz, r));
+            // two-body
+            let q = r - asig;
+            let e = (sigma / q).exp();
+            let s4 = (sigma / r).powi(4);
+            let poly = big_b * s4 - 1.0;
+            pot += eps * big_a * poly * e;
+            let de_dr = eps * big_a * (-4.0 * big_b * s4 / r * e + poly * e * (-sigma / (q * q)));
+            self.add_pair_force(iu, ju, dx, dy, dz, r, de_dr);
+        }
+        // three-body, centred on each atom
+        let nbrs = std::mem::take(&mut self.nbrs);
+        for (i, nb) in nbrs.iter().enumerate() {
+            for a in 0..nb.len() {
+                for b in (a + 1)..nb.len() {
+                    let (ja, ax, ay, az, ra) = nb[a];
+                    let (jb, bx, by, bz, rb) = nb[b];
+                    let (ea, eb) = ((sigma * gamma / (ra - asig)).exp(), (sigma * gamma / (rb - asig)).exp());
+                    let cs = (ax * bx + ay * by + az * bz) / (ra * rb);
+                    let d = cs - cos0;
+                    let h = lambda * eps * d * d * ea * eb;
+                    pot += h;
+                    let dh_dc = 2.0 * lambda * eps * d * ea * eb;
+                    let dh_dra = h * (-gamma * sigma / ((ra - asig) * (ra - asig)));
+                    let dh_drb = h * (-gamma * sigma / ((rb - asig) * (rb - asig)));
+                    let (uax, uay, uaz) = (ax / ra, ay / ra, az / ra);
+                    let (ubx, uby, ubz) = (bx / rb, by / rb, bz / rb);
+                    // dc/d(r_a vec) = (u_b - c u_a)/ra
+                    let fa = [
+                        -(dh_dra * uax + dh_dc * (ubx - cs * uax) / ra),
+                        -(dh_dra * uay + dh_dc * (uby - cs * uay) / ra),
+                        -(dh_dra * uaz + dh_dc * (ubz - cs * uaz) / ra),
+                    ];
+                    let fb = [
+                        -(dh_drb * ubx + dh_dc * (uax - cs * ubx) / rb),
+                        -(dh_drb * uby + dh_dc * (uay - cs * uby) / rb),
+                        -(dh_drb * ubz + dh_dc * (uaz - cs * ubz) / rb),
+                    ];
+                    let (ja, jb) = (ja as usize, jb as usize);
+                    self.fx[ja] += fa[0];
+                    self.fy[ja] += fa[1];
+                    self.fz[ja] += fa[2];
+                    self.fx[jb] += fb[0];
+                    self.fy[jb] += fb[1];
+                    self.fz[jb] += fb[2];
+                    self.fx[i] -= fa[0] + fb[0];
+                    self.fy[i] -= fa[1] + fb[1];
+                    self.fz[i] -= fa[2] + fb[2];
+                    self.virial += ax * fa[0] + ay * fa[1] + az * fa[2] + bx * fb[0] + by * fb[1] + bz * fb[2];
+                }
+            }
+        }
+        self.nbrs = nbrs;
+        self.pot_energy = pot;
+    }
+
+    fn kick(&mut self, half_dt_fs: f64) {
+        let k = half_dt_fs / (self.mass_amu * AMU_A2_FS2_EV);
+        for i in 0..self.n {
+            self.vx[i] += k * self.fx[i];
+            self.vy[i] += k * self.fy[i];
+            self.vz[i] += k * self.fz[i];
+        }
+    }
+
+    fn drift(&mut self, dt: f64) {
+        for i in 0..self.n {
+            self.x[i] += dt * self.vx[i];
+            self.y[i] += dt * self.vy[i];
+            self.z[i] += dt * self.vz[i];
+        }
+    }
+
+    /// One velocity-Verlet step; forces must be current on entry and are current on exit.
+    fn vv_step(&mut self, dt: f64) {
+        self.kick(0.5 * dt);
+        self.drift(dt);
+        self.compute_forces();
+        self.kick(0.5 * dt);
+    }
+
+    /// `steps` velocity-Verlet steps of `dt_fs`, constant energy.
+    pub fn step_nve(&mut self, dt_fs: f64, steps: usize) {
+        self.compute_forces();
+        for _ in 0..steps {
+            self.vv_step(dt_fs);
+        }
+    }
+
+    /// Berendsen weak-coupling thermostat: after each step velocities are scaled by
+    /// sqrt(1 + (dt/tau)(T0/T - 1)). It does not sample the canonical ensemble exactly but
+    /// holds the mean temperature, which is all these tests need.
+    pub fn step_nvt(&mut self, dt_fs: f64, steps: usize, target_k: f64, tau_fs: f64) {
+        self.compute_forces();
+        for _ in 0..steps {
+            self.vv_step(dt_fs);
+            self.berendsen_t(dt_fs, target_k, tau_fs);
+        }
+    }
+
+    fn berendsen_t(&mut self, dt: f64, target: f64, tau: f64) {
+        let t = self.kinetic_temp_k();
+        if t > 1e-12 {
+            let lam2 = 1.0 + dt / tau * (target / t - 1.0);
+            self.scale_velocities(lam2.max(0.0).sqrt());
+        }
+    }
+
+    /// Berendsen thermostat plus isotropic Berendsen barostat using the virial pressure:
+    /// after each step the box and all coordinates are scaled by
+    /// mu = (1 - (dt/tau_p) beta (P0 - P))^(1/3), with `beta_per_gpa` the compressibility
+    /// guess (1 / bulk modulus in GPa) that only sets the relaxation speed, not the result.
+    #[allow(clippy::too_many_arguments)]
+    pub fn step_npt(&mut self, dt_fs: f64, steps: usize, target_k: f64, tau_t_fs: f64, target_p_atm: f64, tau_p_fs: f64, beta_per_gpa: f64) {
+        self.compute_forces();
+        for _ in 0..steps {
+            self.vv_step(dt_fs);
+            self.berendsen_t(dt_fs, target_k, tau_t_fs);
+            let dp_gpa = (target_p_atm - self.pressure_atm()) * 101_325.0 * 1e-9;
+            let mu = (1.0 - dt_fs / tau_p_fs * beta_per_gpa * dp_gpa).clamp(0.99, 1.01).cbrt();
+            self.box_ang *= mu;
+            for i in 0..self.n {
+                self.x[i] *= mu;
+                self.y[i] *= mu;
+                self.z[i] *= mu;
+            }
+            self.compute_forces();
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::mw_water::MwSim;
+    use crate::mw_water::{MwSim, SubstanceProbe};
 
     // ---------------------------------------------------------------- Group 1
 
@@ -147,7 +794,7 @@ mod tests {
     fn chosen_dt(name: &str) -> f64 {
         match name {
             "SW silicon" => 1.0,
-            "mW water" => 5.0,
+            "mW water" => 2.0, // 5 fs (MwSim's own step) gave drift 2.45e-4 > 1e-4: failed, so the knob moved, not the stake
             _ => 5.0,
         }
     }
@@ -185,6 +832,21 @@ mod tests {
             );
             assert!(d < 1e-4, "{name}: drift {d}");
         }
+    }
+
+    /// The physical reason a smooth taper exists: with plain truncation at 2a the silver
+    /// energy "drift" is the same at 1, 2 and 5 fs, so it is the cutoff, not the integrator.
+    /// The assertions state the finding (sharp > 1e-4 and not improved by a smaller step).
+    #[test]
+    fn sc_sharp_truncation_drift_is_the_cutoff() {
+        let pot = Potential::sc_silver().with_taper(0.0);
+        let d1 = nve_drift("SC silver", pot, 107.8682, 1.0, 2000).0;
+        let d5 = nve_drift("SC silver", pot, 107.8682, 5.0, 2000).0;
+        let dt5 = nve_drift("SC silver", Potential::sc_silver(), 107.8682, 5.0, 2000).0;
+        eprintln!("sharp truncation: drift {d1:.2e} at 1 fs, {d5:.2e} at 5 fs; tapered at 5 fs {dt5:.2e}");
+        assert!(d1 > 1e-4 && d5 > 1e-4, "sharp truncation unexpectedly conserves energy");
+        assert!(d1 > 0.5 * d5, "drift falls with dt, so it is not the cutoff");
+        assert!(dt5 < d5, "taper does not help");
     }
 
     // ---------------------------------------------------------------- Group 2

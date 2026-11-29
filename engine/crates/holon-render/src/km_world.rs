@@ -2511,6 +2511,29 @@ mod tests {
         assert!(hi - lo < 5.0, "t_melt drifts by {} K across frames", hi - lo);
     }
 
+    /// STAKE (fixed before the fix): `t_melt_k` and `t_boil_k` are material constants, so over 200
+    /// consecutive frames of a calm 300 K world right after construction their frame-to-frame
+    /// standard deviations are under 1.0 K and 1.5 K. They read the probes' instantaneous
+    /// potential energy, which carries the thermal noise of about a hundred molecules.
+    #[test]
+    fn t_melt_frame_to_frame_jitter_is_small() {
+        let mut w = calm_world(300.0);
+        let (mut m, mut b) = (Vec::new(), Vec::new());
+        for _ in 0..200 {
+            w.step(0.016);
+            m.push(w.t_melt_k());
+            b.push(w.t_boil_k());
+        }
+        let sd = |v: &Vec<f64>| {
+            let mu = v.iter().sum::<f64>() / v.len() as f64;
+            (v.iter().map(|x| (x - mu) * (x - mu)).sum::<f64>() / v.len() as f64).sqrt()
+        };
+        let (sm, sb) = (sd(&m), sd(&b));
+        eprintln!("jitter: sd t_melt {sm:.3} K, sd t_boil {sb:.3} K");
+        assert!(sm < 1.0, "t_melt sd {sm} K");
+        assert!(sb < 1.5, "t_boil sd {sb} K");
+    }
+
     /// STAKE (written before the fix; added beyond the brief because t_boil shares the probe):
     /// t_boil_k of 300 K water at 1 atm is within 10 K of 373.15 K (experiment; the code comment
     /// has always said "H2O @ 1 atm -> 373 K") at the same five frames.

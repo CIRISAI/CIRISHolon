@@ -47,6 +47,12 @@ pub const EQ_DEPTH_M: f32 = 500.0; // 0.5 km fluid + 0.5 km headspace = 500.000 
 const G_ACCEL: f32 = 9.81;
 const R_GAS_SI: f64 = 8.314_462_618; // J / (mol * K)
 const P_ATM_PA: f64 = 101_325.0; // Pa / atm
+
+/// Probe equilibration rule (see `KmWorld::equilibrate_probes`).
+const EQUIL_BLOCK_CALLS: u32 = 60;
+const EQUIL_MIN_BLOCKS: u32 = 3;
+const EQUIL_REL_TOL: f64 = 0.005;
+const EQUIL_MAX_CALLS: u32 = 600;
 const BASE_DT_S: f32 = 0.018;
 
 /// Exact associative/commutative holon ledger (`holon::mesh` lesson):
@@ -551,14 +557,65 @@ impl KmWorld {
         (d_rho, refused)
     }
 
+    /// Advance both probes exactly as `step` does (3 NPT substeps per call) until each probe's
+    /// cohesive energy `-E_pot/N` is stationary: the means of two successive blocks of
+    /// `EQUIL_BLOCK_CALLS` calls differ by less than `EQUIL_REL_TOL`, after at least
+    /// `EQUIL_MIN_BLOCKS` blocks, with a hard cap of `EQUIL_MAX_CALLS` calls. A probe that is not
+    /// finite stops the loop. Returns the last readings and the number of calls used.
+    /// The rule was chosen from the 300 K referee series in `mw_water::referee_tests`, where the
+    /// cohesive energy is within 1 % of its plateau by call 150 and scatters by about 0.5 % per
+    /// sample afterwards; it is a convergence criterion for a noisy series, not a proof of
+    /// equilibrium, and the cap is what ends it when the series never settles (cold, glassy or
+    /// non-water probes).
+    fn equilibrate_probes(
+        a: &mut MwSim,
+        b: &mut MwSim,
+        t_a: f64,
+        t_b: f64,
+        p_atm: f64,
+    ) -> (MicroEosReading, MicroEosReading, u32) {
+        let mut ra = a.probe_step(t_a, p_atm, 3);
+        let mut rb = b.probe_step(t_b, p_atm, 3);
+        let (mut sum_a, mut sum_b) = (0.0f64, 0.0f64);
+        let (mut prev_a, mut prev_b): (Option<f64>, Option<f64>) = (None, None);
+        let mut blocks = 0u32;
+        let mut calls = 1u32;
+        while calls < EQUIL_MAX_CALLS {
+            ra = a.probe_step(t_a, p_atm, 3);
+            rb = b.probe_step(t_b, p_atm, 3);
+            calls += 1;
+            sum_a += -a.pot_kcal / a.n.max(1) as f64;
+            sum_b += -b.pot_kcal / b.n.max(1) as f64;
+            if calls % EQUIL_BLOCK_CALLS == 0 {
+                let (ma, mb) = (sum_a / EQUIL_BLOCK_CALLS as f64, sum_b / EQUIL_BLOCK_CALLS as f64);
+                sum_a = 0.0;
+                sum_b = 0.0;
+                blocks += 1;
+                if !ma.is_finite() || !mb.is_finite() {
+                    break;
+                }
+                let settled = |m: f64, prev: Option<f64>| {
+                    prev.map_or(false, |q| (m - q).abs() <= EQUIL_REL_TOL * q.abs().max(1e-9))
+                };
+                if blocks >= EQUIL_MIN_BLOCKS && settled(ma, prev_a) && settled(mb, prev_b) {
+                    break;
+                }
+                prev_a = Some(ma);
+                prev_b = Some(mb);
+            }
+        }
+        (ra, rb, calls)
+    }
+
     pub fn new(temp_k: f64) -> Self {
         let t0 = temp_k.clamp(150.0, 700.0) as f32;
         let mut probe = MwSim::new(128, t0 as f64);
         let mut probe_b = MwSim::new(64, (t0 as f64 + 12.0).clamp(150.0, 700.0));
-        // Pre-equilibrate 24 NPT steps on BOTH independent probes so the microscopic EOS
-        // starts smooth, noise-free, and redundantly cross-checked!
-        let eos_a = probe.probe_step(t0 as f64, 1.0, 24);
-        let eos_b = probe_b.probe_step(t0 as f64, 1.0, 24);
+        // Equilibrate BOTH independent probes until their cohesive energy is stationary
+        // (see `equilibrate_probes`), not for a fixed 24 steps, so the microscopic EOS starts
+        // smooth, noise-free, and redundantly cross-checked.
+        let (eos_a, eos_b, _calls) =
+            Self::equilibrate_probes(&mut probe, &mut probe_b, t0 as f64, (t0 as f64 + 12.0).clamp(150.0, 700.0), 1.0);
         let (eos_dis, eos_ref) = Self::eos_probes_disagree(&eos_a, &eos_b);
         let mut eos = if eos_a.rho_rel_fluid.is_finite() {
             eos_a
@@ -715,8 +772,13 @@ impl KmWorld {
         self.shard_h_rem.fill(0.0);
         self.shard_dropped_energy_j_m2.fill(0.0);
         self.certified_coarse_shards = 0;
-        let eos_a = self.micro_probe.probe_step(t_init, self.pressure_atm, 24);
-        let eos_b = self.micro_probe_b.probe_step(t_init, self.pressure_atm, 24);
+        let (eos_a, eos_b, _calls) = Self::equilibrate_probes(
+            &mut self.micro_probe,
+            &mut self.micro_probe_b,
+            t_init,
+            t_init,
+            self.pressure_atm,
+        );
         let (eos_dis, eos_ref) = Self::eos_probes_disagree(&eos_a, &eos_b);
         self.eos_probe_disagreement = eos_dis;
         self.eos_refused = eos_ref;
@@ -755,7 +817,7 @@ impl KmWorld {
     pub fn t_boil_k(&self) -> f64 {
         let eps_coh = self.consensus_eps_coh();
         let p = self.live_pressure_atm.clamp(0.0005, 100_000.0);
-        // Trouton-Clausius-Clapeyron relation calibrated to live mW cohesive energy (H2O @ 1 atm -> 373 K!)
+        // Trouton-Clausius-Clapeyron form, one-point calibrated (see `T_BOIL_FACTOR`).
         let inv_t = (0.001_987_204 * (12.8 - p.ln()).max(1.5)) / (eps_coh * 1.32);
         (1.0 / inv_t.max(1e-4)).clamp(40.0, 3600.0)
     }
@@ -764,7 +826,7 @@ impl KmWorld {
     #[inline]
     pub fn t_melt_k(&self) -> f64 {
         let eps_coh = self.consensus_eps_coh();
-        // Lindemann cohesive-energy melting proxy calibrated to live mW (H2O @ 1 atm -> 273 K!)
+        // Cohesive-energy melting proxy, one-point calibrated (see `T_MELT_PER_KCAL_MOL`).
         let base_tm = (eps_coh * 37.9).clamp(40.0, 2600.0);
         let dv_sign = (self.eos.rho_rel_fluid - 1.0).clamp(-0.15, 0.75);
         let p_gpa = (self.live_pressure_atm / 9869.23).min(12.0);

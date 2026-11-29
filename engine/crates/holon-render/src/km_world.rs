@@ -2465,6 +2465,23 @@ mod tests {
         eprintln!("KmWorld::new(300.0) best of 5: {:.3} s", best);
     }
 
+    /// MEASUREMENT, no stake: `t_melt_k` and `t_boil_k` for every substance id right after
+    /// `set_substance(id)`, with the cohesive energy they were computed from. Not tuned per substance.
+    #[test]
+    fn substances_table_is_printed() {
+        for id in 0..crate::mw_water::SUBSTANCES.len() as u32 {
+            let mut w = KmWorld::new(300.0);
+            w.set_substance(id);
+            eprintln!(
+                "substance {id}: coh {:.3} kcal/mol  t_melt {:.1} K  t_boil {:.1} K  (target T {:.0} K)",
+                w.consensus_eps_coh(),
+                w.t_melt_k(),
+                w.t_boil_k(),
+                w.target_temp_k
+            );
+        }
+    }
+
     #[test]
     fn seed_ice_decertifies_target_shard_only() {
         let mut w = KmWorld::new(300.0);

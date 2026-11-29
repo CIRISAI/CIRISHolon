@@ -2,8 +2,9 @@
 //
 // One ES module, no dependency. The record, the kinds, screen batches, tile settings, colour
 // modes, surface classes, line ends and shape, the field, oriented boxes, bent arcs,
-// materials, shadows, `shade`, `coarse`, `offset`, `flatLines`, the flat-map mode and
-// `pixelsPerUnit` are specified once, in the header of `./draw.js`, and are not repeated
+// materials, shadows, `shade`, `coarse`, `offset`, `flatLines`, `ribbon` (RIBBON, 2026-11-23: the same
+// mesh, the same arithmetic, the same w-and-w-alone hand-over for the pixel distances), the flat-map
+// mode and `pixelsPerUnit` are specified once, in the header of `./draw.js`, and are not repeated
 // here. A consumer switches backends without changing a batch. What differs is how the
 // backend is hosted, and that is all this header specifies.
 //
@@ -126,6 +127,7 @@ export {
   KIND, INSTANCE_BYTES, PARAM, PARAMS_NEUTRAL, COLOUR, VARIANT_CASING, VARIANT_ROUND, VARIANT_ORIENT,
   VARIANT_PRISM_TOP, PRISM, PRISM_FLAT, PRISM_GABLE_X, PRISM_GABLE_Y, PRISM_HIPPED, PRISM_SHED, PRISM_PYRAMID, PRISM_COURTYARD,
   VARIANT_MATERIAL, MATERIAL, DISC_CASING, DISC_CANOPY_FIELD, VARIANT_FLOW, VARIANT_GLYPH_SHAPE, GLYPH,
+  VARIANT_DASH, VARIANT_STROKE, VARIANT_GRADIENT,
 } from './draw.js';
 
 // draw.js's glyph shapes and flow dash (GLYPH_GLSL, a small subset of GLSL written for this)
@@ -228,7 +230,15 @@ fn ppuAt(w: f32) -> f32 {
   var p: vec3f;
   var n: vec3f;
   let org = a.i_pos + D.offset.xyz;
-  let tri = mx > 3.5;                    // a TRIANGLE: pos, size and aux are its three corners
+  let tri = mx > 3.5 && mx < 4.5;        // a TRIANGLE: pos, size and aux are its three corners
+  let rib = mx > 4.5;                    // a RIBBON line (5) or arc (6) (draw.js's RIBBON)
+  let arcm = (mx > 2.5 && mx < 3.5) || mx > 5.5;
+  var rC = vec3f(0.0);
+  var rD = vec3f(0.0);
+  var rHw = 0.0;
+  var rW0 = 1.0;
+  var rA = vec4f(0.0, 0.0, 0.0, 1.0);
+  var rB = vec4f(0.0, 0.0, 0.0, 1.0);
   if (tri) {
     let tb = a.i_size + D.offset.xyz;
     let tc = a.i_aux + D.offset.xyz;
@@ -243,10 +253,28 @@ fn ppuAt(w: f32) -> f32 {
   } else if (mx < 1.5 || mx > 2.5) {
     let d = a.i_aux - a.i_pos;
     // Along the axis: t in [0, 1] on the body; a cap's vertices lie beyond, by e radii.
-    let t = clamp(a.a_p.z, 0.0, 1.0);
+    var t = clamp(a.a_p.z, 0.0, 1.0);
+    if (rib && !arcm) {
+      // a ribbon line is cut where it crosses the near plane (clip z + w = 0)
+      let qa = F.vp * vec4f(org, 1.0);
+      let qb = F.vp * vec4f(org + d, 1.0);
+      let fa = qa.z + qa.w;
+      let fb = qb.z + qb.w;
+      var t0 = 0.0;
+      var t1 = 1.0;
+      if (fa < 0.0 && fb < 0.0) { t0 = 0.0; t1 = 0.0; }
+      else if (fa < 0.0) { t0 = fa / (fa - fb); }
+      else if (fb < 0.0) { t1 = fa / (fa - fb); }
+      t = mix(t0, t1, t);
+      rA = mix(qa, qb, t0);
+      rB = mix(qa, qb, t1);
+      rW0 = 0.5 * (rA.w + rB.w);
+    } else if (rib) {
+      rW0 = (F.vp * vec4f(org + 0.5 * d, 1.0)).w;
+    }
     var c0 = org + d * t;
     var dd = d;
-    if (mx > 2.5) {
+    if (arcm) {
       // An arc: the quadratic Bezier o -> ctrl -> o + d, ctrl from size[1] (up) and size[2] (across).
       let hz = vec3f(d.xy, 0.0);
       let hl = length(hz);
@@ -276,6 +304,21 @@ fn ppuAt(w: f32) -> f32 {
       fU = t;
       fLen = length(d);
     }
+    var fl = 0.0;
+    if (liney) { fl = select(D.params[6].x, D.params[5].y, bit0); }
+    if (rib) {
+      // laid out in pixels after the projection (below)
+      rC = c0;
+      rD = dd;
+      rHw = max(0.5 * abs(a.i_size.x), fl);
+      p = c0;
+      n = vec3f(0.0, 0.0, 1.0);
+      if (flow) {
+        let ext = select(0.5, rHw + 1.0, bit1);
+        fU += a.a_p.y * ext / max(fLen * ppuAt((F.vp * vec4f(c0, 1.0)).w), 1e-6);
+        fC = c0;
+      }
+    } else {
     let len = length(dd);
     var dn = vec3f(0.0, 0.0, 1.0);
     if (len > 1e-20) { dn = dd / len; }
@@ -286,8 +329,6 @@ fn ppuAt(w: f32) -> f32 {
     var r = a.i_size.x * D.mode.y;
     var e = 0.0;
     if (liney && bit1) { e = a.a_p.z - t; }
-    var fl = 0.0;
-    if (liney) { fl = select(D.params[6].x, D.params[5].y, bit0); }
     if (fl > 0.0) {
       // the street floor: at least this many pixels of half width, measured on the centre line
       r = max(r, fl / ppuAt((F.vp * vec4f(c0, 1.0)).w));
@@ -297,6 +338,7 @@ fn ppuAt(w: f32) -> f32 {
     if (flow) {
       fU += e * r / max(fLen, 1e-6);
       fC = c0;
+    }
     }
   } else if (bill) {
     // the camera's right and up from vp alone (draw.js says how)
@@ -358,7 +400,7 @@ fn ppuAt(w: f32) -> f32 {
   let cm = vr >> 6u;
   let ramp = cm == 1u;
   let tint = cm == 2u;
-  let tube = (mx > 0.5 && mx < 1.5) || (mx > 2.5 && mx < 3.5);
+  let tube = (mx > 0.5 && mx < 1.5) || (mx > 2.5 && mx < 3.5) || rib;
   var rgb = a.i_color.rgb;
   var dens = 0.0;
   if (ramp) {
@@ -383,7 +425,33 @@ fn ppuAt(w: f32) -> f32 {
     if (bit0) { am = D.params[6].z; }                                  // a disc in the casing class
     if (bit2) { fk = 1.0; }                                            // a disc with the canopy field
   }
-  let pos = F.vp * vec4f(p, 1.0);
+  var pos = F.vp * vec4f(p, 1.0);
+  var rq = vec3f(0.0);
+  var rH = 0.0;
+  if (rib) {
+    // RIBBON (draw.js's): moved in pixels across the line's direction on screen and beyond its ends;
+    // a line from its two projected ends, an arc from the derivative of the projection
+    let hv = 0.5 * F.view.xy;
+    let ext = select(0.5, rHw + 1.0, bit1);
+    var T: vec2f;
+    var along: f32;
+    if (arcm) {
+      let rd = F.vp * vec4f(rD, 0.0);
+      T = (rd.xy * pos.w - pos.xy * rd.w) * hv;
+      along = select(0.0, abs(a.a_p.y) * ext, bit1);
+    } else {
+      T = (rB.xy / rB.w - rA.xy / rA.w) * hv;
+      let L = length(T);
+      along = select(0.0, (a.a_p.z - 0.5) * L + a.a_p.y * ext, bit1);
+      rH = select(0.0, 0.5 * L, bit1);
+    }
+    let tl = length(T);
+    if (tl > 0.0) { T = T / tl; } else { T = vec2f(1.0, 0.0); }
+    let off = vec2f(-T.y, T.x) * (a.a_p.x * (rHw + 1.0)) + T * (a.a_p.y * ext);
+    pos = vec4f(pos.xy + off / hv * pos.w, pos.z, pos.w);
+    let wr = pos.w / max(abs(rW0), 1e-20);
+    rq = vec3f(a.a_p.x * (rHw + 1.0), along, 1.0) * wr;
+  }
 ${shadow ? '  o.ls = F.lvp * vec4f(p + n * F.shp.w, 1.0);\n' : ''}  o.mat = f32((vr >> 4u) & 3u);
   let ringR = D.params[7].w;
 ${zpass ? `  if (ringR > 0.0) {
@@ -420,6 +488,12 @@ ${zpass ? `  if (ringR > 0.0) {
     o.np = vec2f(fU * fN - ph, -ph);
     o.sp = vec2f(16.0, fN - ph);
     o.fp = vec3f(fLen * ppuAt((F.vp * vec4f(fC, 1.0)).w) / fN, 0.0, 0.0);
+  }
+  if (rib) {
+    o.n = rq;
+    o.fp.y = rHw;
+    o.fp.z = rH;
+    o.sp.x += 32.0;
   }
   // GL's clip z in [-w, w] to WebGPU's [0, w]: the same window depth.
   o.pos = vec4f(pos.x, pos.y, 0.5 * (pos.z + pos.w), pos.w);
@@ -479,6 +553,19 @@ fn fsBody(i: VOut, ff: bool) -> vec4f {
     ring = 1.0 - smoothstep(0.85, 1.0, length(min(abs(i.pos.xy - i.ring.xy) / i.ring.z, vec2f(8.0))));
   }
   let gk = floor(i.sp.x + 0.5);
+  if (gk > 31.5) {
+    // a RIBBON (draw.js's)
+    let rc = clamp(i.fp.y + 0.5 - length(vec2f(i.n.x / i.n.z, max(abs(i.n.y / i.n.z) - i.fp.z, 0.0))), 0.0, 1.0);
+    if (rc < 0.004) { discard; }
+    var rb = i.c.rgb;
+    var ra = 1.0;
+    if (gk > 47.5) {
+      let fl = hd_flow(clamp(i.np.x, i.np.y, i.sp.y), clamp(1.5 / max(i.fp.x, 0.001), 0.02, 0.25));
+      rb = mix(rb, vec3f(1.0), fl.x);
+      ra = fl.y;
+    }
+    return vec4f(rb * i.dim.rgb, i.c.a * i.dim.a * ring * ra * rc);
+  }
   if (gk > 0.5 && gk < 15.5) {
     let g = hd_glyphCov(gk, i.np, i.sp.y);
     let cov = max(g.x, g.y);
@@ -575,8 +662,8 @@ struct SOut {
   @location(4) page: f32,
   @location(5) c: vec4f,
   @location(6) fade: f32,
-  @location(7) k: vec3f,     // a glyph's ink, or the white a FLOW line's dashes go toward (both times DIM)
-  @location(8) fl: vec2f,    // a FLOW line: the upper clamp, pixels per dash cycle
+  @location(7) k: vec3f,     // a glyph's ink, or the white a FLOW line's dashes go toward, or a GRADIENT's inner colour (all times DIM)
+  @location(8) fl: vec2f,    // a FLOW line: the upper clamp, pixels per dash cycle; draw.js's v_fl for DASH, STROKE, GRADIENT
 };
 @vertex fn svs(a: VIn) -> SOut {
   var o: SOut;
@@ -586,6 +673,17 @@ struct SOut {
   let shape = f32(vr & 15u);
   let gly = sm > 0.5 && sm < 1.5 && a.i_meta.x > 9u && shape > 0.5;   // a glyph of shape 1..15
   let flow = sm > 1.5 && sm < 2.5 && (vr & 4u) != 0u;
+  // SCREEN SHAPES (draw.js's): round caps and a dash on a line, a stroke, a gradient on a disc
+  let lineM = sm > 1.5 && sm < 2.5;
+  let discM = sm > 0.5 && sm < 1.5 && a.i_meta.x == 4u;
+  let bit3 = (vr & 8u) != 0u;
+  let roundL = lineM && (vr & 2u) != 0u;
+  let dash = lineM && !flow && bit3 && a.i_size.y > 0.0;
+  let strk = (sm < 0.5 || discM) && bit3;
+  let grad = discM && !strk && (vr & 16u) != 0u;
+  var sw = 0.0;
+  if (strk) { sw = abs(select(a.i_size.y, a.i_aux.y, sm < 0.5)); }
+  var blen = 0.0;
   o.k = vec3f(0.0);
   o.fl = vec2f(0.0);
   var px: vec2f;
@@ -619,9 +717,14 @@ struct SOut {
       if (len > 1e-6) { ux = d / len; }
       c = org + 0.5 * d;
       hs = vec2f(0.5 * len, 0.5 * abs(a.i_size.x));
+      blen = len;
+      if (roundL) {
+        hs.x += hs.y;
+        r = hs.y;
+      }
     }
     r = clamp(r, 0.0, min(hs.x, hs.y));
-    let l = a.a_p.xy * 2.0 * (hs + 1.0);   // one pixel of margin for the antialiased edge
+    let l = a.a_p.xy * 2.0 * (hs + 1.0 + 0.5 * sw);   // one pixel of margin for the antialiased edge (and half a stroke)
     px = c + ux * l.x + vec2f(-ux.y, ux.x) * l.y;
     let inner = hs - r;
     o.a = l - inner;
@@ -638,19 +741,34 @@ struct SOut {
       var fN = 6.0;
       if (D.params[5].w > 0.0) { fN = D.params[5].w; }
       let ph = fract(D.params[5].z);
-      o.uv = vec2f((0.5 + l.x / max(2.0 * hs.x, 1e-6)) * fN - ph, -ph);
-      o.fl = vec2f(fN - ph, 2.0 * hs.x / fN);
+      o.uv = vec2f((0.5 + l.x / max(blen, 1e-6)) * fN - ph, -ph);
+      o.fl = vec2f(fN - ph, blen / fN);
       o.page = 16.0;
+    } else if (dash) {
+      o.uv = vec2f(a.i_size.y, select(a.i_size.y, a.i_size.z, a.i_size.z > 0.0));
+      o.fl = vec2f(0.5 * blen + a.i_aux.z, 0.0);
+      o.page = 17.0;
+    } else if (strk) {
+      o.fl = vec2f(0.5 * sw, 0.0);
+      o.page = 18.0;
+    } else if (grad) {
+      var f = a.i_size.yz;
+      var fl = length(f);
+      if (fl > 0.98 * hs.x) { f = f * (0.98 * hs.x / fl); fl = 0.98 * hs.x; }
+      o.uv = f;
+      o.fl = vec2f(clamp(a.i_pos.z, 0.0, 1.0), clamp(a.i_angle, 0.0, 0.98 * (hs.x - fl)));
+      o.page = 19.0;
     }
   }
   var rgb = a.i_color.rgb;
   if (sm < 2.5) {
     let cm = a.i_meta.w >> 6u;
-    if (cm == 1u) { rgb = mix(D.params[1].rgb, D.params[2].rgb, clamp(a.i_angle, 0.0, 1.0)); }
+    if (cm == 1u) { rgb = mix(D.params[1].rgb, D.params[2].rgb, select(clamp(a.i_angle, 0.0, 1.0), 0.0, grad)); }
     else if (cm == 2u) { rgb = rgb * D.params[3].rgb; }
   }
   o.c = vec4f(rgb * D.params[0].rgb, a.i_color.a);
   if (gly) { o.k = hd_ink(rgb) * D.params[0].rgb; } else if (flow) { o.k = D.params[0].rgb; }
+  else if (grad) { o.k = clamp(a.i_aux.xyz, vec3f(0.0), vec3f(1.0)) * D.params[0].rgb; }
   o.fade = D.params[0].w;
   o.pos = vec4f(px.x / F.view.x * 2.0 - 1.0, 1.0 - px.y / F.view.y * 2.0, 0.0, 1.0);
   return o;
@@ -672,11 +790,37 @@ fn sfsBody(i: SOut) -> vec4f {
     return vec4f(mix(i.c.rgb, i.k, g.y), i.c.a * max(g.x, g.y) * i.fade);
   } else {
     let q = max(i.a, i.b);
-    let d = length(max(q, vec2f(0.0))) + min(max(q.x, q.y), 0.0) - i.r;
+    var d = length(max(q, vec2f(0.0))) + min(max(q.x, q.y), 0.0) - i.r;
+    if (i.page > 16.5 && i.page < 17.5) {
+      // DASH (draw.js's)
+      let l = 0.5 * (i.a - i.b);
+      let P = i.uv.x + i.uv.y;
+      let x = l.x + i.fl.x;
+      let u = x - P * floor(x / P);
+      let sd = min(max(-u, u - i.uv.x), P - u);
+      d = max(d, select(sd, length(vec2f(max(sd, 0.0), l.y)) - i.r, i.r > 0.0));
+    } else if (i.page > 17.5 && i.page < 18.5) {
+      d = abs(d) - i.fl.x;
+    }
     cov = clamp(0.5 - d, 0.0, 1.0);
-    if (i.page > 15.5) {
+    if (i.page > 15.5 && i.page < 16.5) {
       let fl = hd_flow(clamp(i.uv.x, i.uv.y, i.fl.x), clamp(1.5 / max(i.fl.y, 0.001), 0.02, 0.25));
       return vec4f(mix(i.c.rgb, i.k, fl.x), i.c.a * cov * i.fade * fl.y);
+    }
+    if (i.page > 18.5) {
+      // GRADIENT (draw.js's)
+      let qf = (0.5 * (i.a - i.b) - i.uv) / i.r;
+      let e = -i.uv / i.r;
+      let r0 = i.fl.y / i.r;
+      let dr = 1.0 - r0;
+      let a = dot(e, e) - dr * dr;
+      let b = dot(qf, e) + r0 * dr;
+      let t = clamp((b - sqrt(max(b * b - a * (dot(qf, qf) - r0 * r0), 0.0))) / a, 0.0, 1.0);
+      let pc = mix(i.k * i.fl.x, i.c.rgb * i.c.a, t);
+      let pa = mix(i.fl.x, i.c.a, t);
+      var rgb = vec3f(0.0);
+      if (pa > 0.0) { rgb = pc / pa; }
+      return vec4f(rgb, pa * cov * i.fade);
     }
   }
   return vec4f(i.c.rgb, i.c.a * cov * i.fade);
@@ -806,6 +950,19 @@ function ribbonMesh(arc) {
   for (let k = 0; k <= arc; k++) { const a = (Math.PI * k) / arc; v.push(Math.cos(a), 0, -Math.sin(a), 0, 1, 0); }
   for (let k = 0; k <= arc; k++) { const a = (Math.PI * k) / arc; v.push(-Math.cos(a), 0, 1 + Math.sin(a), 0, 1, 0); }
   for (let k = 1; k + 1 < v.length / 6; k++) ix.push(0, k, k + 1);
+  return { v, ix };
+}
+
+// A RIBBON's mesh (RIBBON at the top): `segs` body segments of a strip, a cross-section at each
+// t = i / segs and one beyond each end. x is the side (-1, +1), y the end (-1 beyond t = 0, +1
+// beyond t = 1, 0 on the body), z the place t; the vertex stage lays it out in pixels. segs 0 is
+// a LINE's: its two ends alone, 4 vertices and 2 triangles. An arc's (segs 16) is 38 and 36.
+function pixelRibbonMesh(segs) {
+  const v = [], ix = [], cs = [[0, -1]];
+  for (let i = 0; segs > 0 && i <= segs; i++) cs.push([i / segs, 0]);
+  cs.push([1, 1]);
+  for (const [t, e] of cs) v.push(-1, e, t, 0, 0, 1, 1, e, t, 0, 0, 1);
+  for (let i = 0; i + 1 < cs.length; i++) { const a = 2 * i; ix.push(a, a + 1, a + 3, a, a + 3, a + 2); }
   return { v, ix };
 }
 
@@ -959,9 +1116,11 @@ function discMesh(sides) {
   return { v, ix };
 }
 
-// Slots as in draw.js: index = kind; 11 and 12 the coarse sphere and rod, 13 and 14 the flat line and arc, 16..21 prism tops 1..6.
-const KIND_CODE = [0, 1, 3, 3, 4, 5, 5, 0, 0, 2, 6, 0, 0, 3, 3, 0, 5, 5, 5, 5, 5, 5];
-const SLOT_COARSE_SPHERE = 11, SLOT_COARSE_ROD = 12, SLOT_FLAT_LINE = 13, SLOT_FLAT_ARC = 14, SLOT_TRIANGLE = 15, SLOT_PRISM_BASE = 16, N_SLOT = 22;
+// Slots as in draw.js: index = kind; 11 and 12 the coarse sphere and rod, 13 and 14 the flat line and arc, 16..21 prism tops 1..6,
+// 22 and 23 draw.js's RIBBON line and arc.
+const KIND_CODE = [0, 1, 3, 3, 4, 5, 5, 0, 0, 2, 6, 0, 0, 3, 3, 0, 5, 5, 5, 5, 5, 5, 3, 3];
+const SLOT_COARSE_SPHERE = 11, SLOT_COARSE_ROD = 12, SLOT_FLAT_LINE = 13, SLOT_FLAT_ARC = 14, SLOT_TRIANGLE = 15, SLOT_PRISM_BASE = 16, N_SLOT = 24;
+const SLOT_RIBBON_LINE = 22, SLOT_RIBBON_ARC = 23;
 const N_KIND = 14;      // instance buffers by kind, 1..13
 
 const MESH_LAYOUT = {
@@ -1149,6 +1308,8 @@ export async function createDrawerWebGPU(device, options) {
   const mQuad = mesh(quadMesh());
   const mDisc = mesh(discMesh(24));
   const mTri = mesh(triMesh());
+  const mRibLine = mesh(pixelRibbonMesh(0));
+  const mRibArc = mesh(pixelRibbonMesh(16));
 
   const slots = new Array(N_SLOT).fill(null);
   const slot = (i, kind, m, mx, my, lit, spec, rim, cull) => {
@@ -1169,6 +1330,8 @@ export async function createDrawerWebGPU(device, options) {
   slot(SLOT_FLAT_LINE, KIND.LINE, mRibbon, 1, 0.5, 0, 0, 0, false);
   slot(SLOT_FLAT_ARC, KIND.ARC, mArcRibbon, 3, 0.5, 0, 0, 0, false);
   slot(SLOT_TRIANGLE, KIND.TRIANGLE, mTri, 4, 0, 0, 0, 0, false);
+  slot(SLOT_RIBBON_LINE, KIND.LINE, mRibLine, 5, 0.5, 0, 0, 0, false);
+  slot(SLOT_RIBBON_ARC, KIND.ARC, mRibArc, 6, 0.5, 0, 0, 0, false);
   for (let t = 1; t <= 6; t++) slot(SLOT_PRISM_BASE + t - 1, KIND.PRISM, mPrisms[t], 2, 0, 1, 0.05, 0, true);
   const PRISM_SLOTS = [
     slots[KIND.PRISM],
@@ -1354,6 +1517,10 @@ export async function createDrawerWebGPU(device, options) {
     if (b.screen === true) return sslots[k] || null;
     if (k === KIND.TRIANGLE) return slots[SLOT_TRIANGLE];
     if (k > 10) return null;
+    if (b.ribbon === true) {
+      if (k === KIND.LINE) return slots[SLOT_RIBBON_LINE];
+      if (k === KIND.ARC) return slots[SLOT_RIBBON_ARC];
+    }
     if (flat) {
       if (k === KIND.LINE) return slots[SLOT_FLAT_LINE];
       if (k === KIND.ARC) return slots[SLOT_FLAT_ARC];
@@ -1754,7 +1921,7 @@ export async function createDrawerWebGPU(device, options) {
         const b = batches[i];
         if (b.castShadow === false || b.blend === 'add' || b.blend === 'multiply') continue;
         const s0 = wSlot[i];
-        if (!(s0.lit || ((s0.kind === KIND.LINE || s0.kind === KIND.ARC) && !flat))) continue;
+        if (!(s0.lit || ((s0.kind === KIND.LINE || s0.kind === KIND.ARC) && !flat && s0.mx < 4.5))) continue;   // a ribbon casts none
         const c = b.count | 0;
         const bppu = b.pixelsPerUnit > 0 ? +b.pixelsPerUnit : ppu;
         if (bppu !== zppu) {

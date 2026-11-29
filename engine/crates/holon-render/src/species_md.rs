@@ -372,6 +372,9 @@ pub struct SpeciesSim {
     pairs: Vec<(u32, u32, f64, f64, f64, f64)>,
     nbrs: Vec<Vec<(u32, f64, f64, f64, f64)>>,
     rho: Vec<f64>,
+    inv_sqrt: Vec<f64>,
+    cell_head: Vec<i32>,
+    cell_next: Vec<i32>,
 }
 
 struct Rng(u64);
@@ -423,6 +426,9 @@ impl SpeciesSim {
             pairs: Vec::new(),
             nbrs: vec![Vec::new(); n],
             rho: vec![0.0; n],
+            inv_sqrt: vec![0.0; n],
+            cell_head: Vec::new(),
+            cell_next: vec![-1; n],
         };
         s.check_box();
         s
@@ -744,7 +750,8 @@ impl SpeciesSim {
             + self.pairs.capacity() * std::mem::size_of::<(u32, u32, f64, f64, f64, f64)>()
             + self.nbrs.capacity() * std::mem::size_of::<Vec<(u32, f64, f64, f64, f64)>>()
             + self.nbrs.iter().map(|v| v.capacity() * per_nbr).sum::<usize>()
-            + self.rho.capacity() * f
+            + (self.rho.capacity() + self.inv_sqrt.capacity()) * f
+            + (self.cell_head.capacity() + self.cell_next.capacity()) * std::mem::size_of::<i32>()
     }
 
     pub fn volume_a3(&self) -> f64 {
@@ -780,6 +787,8 @@ impl SpeciesSim {
         (self.x.clone(), self.y.clone(), self.z.clone(), self.box_ang)
     }
 
+    /// The double loop over all pairs. Kept as the reference the cell list is tested against.
+    #[cfg(test)]
     fn build_pairs_all(&mut self) {
         let rc = self.pot.r_cut_ang();
         let rc2 = rc * rc;
@@ -798,16 +807,69 @@ impl SpeciesSim {
         }
     }
 
-    /// Cell-list pair builder (stub: the test `cell_list_finds_exactly_the_all_pairs_set`
-    /// is committed against it before the code).
+    /// Pairs within the cutoff by a periodic cell list. Cells have side L / nc >= r_cut with
+    /// nc = floor(L / r_cut) (at least 1); each atom is binned into a linked list. Every
+    /// cell is paired with each of its distinct neighbour cells of higher index (and with
+    /// itself, j after i): the 27-cell stencil is deduplicated, so a box of only 1 or 2
+    /// cells a side, where the stencil wraps onto the same cell, counts each pair once.
+    /// Distances are minimum-image on the raw coordinates. Buffers are reused between calls.
     fn build_pairs_cells(&mut self) {
+        let rc = self.pot.r_cut_ang();
+        let rc2 = rc * rc;
+        let l = self.box_ang;
+        let nc = ((l / rc) as usize).max(1);
+        let side = l / nc as f64;
+        let ncells = nc * nc * nc;
+        self.cell_head.clear();
+        self.cell_head.resize(ncells, -1);
+        self.cell_next.resize(self.n, -1);
+        let bin = |v: f64| (((v.rem_euclid(l)) / side) as usize).min(nc - 1);
+        for i in 0..self.n {
+            let c = (bin(self.x[i]) * nc + bin(self.y[i])) * nc + bin(self.z[i]);
+            self.cell_next[i] = self.cell_head[c];
+            self.cell_head[c] = i as i32;
+        }
         self.pairs.clear();
+        for c in 0..ncells {
+            let (cx, cy, cz) = (c / (nc * nc), (c / nc) % nc, c % nc);
+            let mut seen = [usize::MAX; 27];
+            let mut ns = 0;
+            for ox in 0..3 {
+                for oy in 0..3 {
+                    for oz in 0..3 {
+                        let c2 = (((cx + nc + ox - 1) % nc) * nc + (cy + nc + oy - 1) % nc) * nc + (cz + nc + oz - 1) % nc;
+                        if c2 >= c && !seen[..ns].contains(&c2) {
+                            seen[ns] = c2;
+                            ns += 1;
+                        }
+                    }
+                }
+            }
+            for &c2 in &seen[..ns] {
+                let mut a = self.cell_head[c];
+                while a >= 0 {
+                    let mut b = if c2 == c { self.cell_next[a as usize] } else { self.cell_head[c2] };
+                    while b >= 0 {
+                        let (i, j) = if a < b { (a as usize, b as usize) } else { (b as usize, a as usize) };
+                        let dx = min_image(self.x[j] - self.x[i], l);
+                        let dy = min_image(self.y[j] - self.y[i], l);
+                        let dz = min_image(self.z[j] - self.z[i], l);
+                        let r2 = dx * dx + dy * dy + dz * dz;
+                        if r2 < rc2 {
+                            self.pairs.push((i as u32, j as u32, dx, dy, dz, r2.sqrt()));
+                        }
+                        b = self.cell_next[b as usize];
+                    }
+                    a = self.cell_next[a as usize];
+                }
+            }
+        }
     }
 
     /// Energy (into `pot_energy`), forces and virial at the current positions.
     pub fn compute_forces(&mut self) {
         self.check_box();
-        self.build_pairs_all();
+        self.build_pairs_cells();
         self.eval_forces();
     }
 
@@ -853,7 +915,7 @@ impl SpeciesSim {
             pot += eps * sw * pw(a / r, n);
         }
         let mut embed = 0.0;
-        let mut inv_sqrt = vec![0.0; self.n];
+        let mut inv_sqrt = std::mem::take(&mut self.inv_sqrt);
         for i in 0..self.n {
             let s = self.rho[i].sqrt();
             embed += s;
@@ -871,6 +933,7 @@ impl SpeciesSim {
             let de_dr = eps * (d_rep - 0.5 * c * d_den * (inv_sqrt[i] + inv_sqrt[j]));
             self.add_pair_force(i, j, dx, dy, dz, r, de_dr);
         }
+        self.inv_sqrt = inv_sqrt;
         self.pot_energy = pot;
     }
 

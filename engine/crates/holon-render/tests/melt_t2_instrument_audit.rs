@@ -5,7 +5,7 @@
 //! Method: public API only, nothing under `src/` is edited. Atoms are placed by overwriting
 //! `x,y,z` of a small `MwSim`; `set_box_scale(3.0)` is public and recomputes forces and
 //! `pot_kcal` (the force routine itself is private). That scale is used both before placement
-//! (to get a box of at least 40 A) and after (the ratio is then exactly 1, positions unchanged).
+//! (to get a box of at least 34 A; Si, the smallest, gives 35.25) and after (the ratio is then exactly 1, positions unchanged).
 //!
 //! Units the code intends (read from `mw_water.rs` before any run): `pot_kcal` is the sum of
 //! the Stillinger-Weber terms built from the file constants EPS = 6.189 and SIGMA = 2.3925 A, so
@@ -58,7 +58,7 @@ const FILLERS: [(f64, f64, f64); 7] = [
 fn cluster_energy(sim: &mut MwSim, pts: &[(f64, f64, f64)]) -> f64 {
     assert!(pts.len() + FILLERS.len() >= sim.n);
     sim.set_box_scale(3.0);
-    assert!(sim.box_ang >= 38.0, "box too small for the isolation layout: {}", sim.box_ang);
+    assert!(sim.box_ang >= 34.0, "box too small for the isolation layout: {}", sim.box_ang);
     for (i, p) in pts.iter().enumerate() {
         sim.x[i] = p.0;
         sim.y[i] = p.1;

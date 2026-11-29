@@ -3068,7 +3068,7 @@ pub extern "C" fn holon_km_step(wall_dt_s: f64) {
 pub extern "C" fn holon_km_set_temp(temp_k: f64) {
     if let Ok(mut g) = KM_WORLD.lock() {
         if let Some(w) = g.as_mut() {
-            w.target_temp_k = temp_k.clamp(150.0, 650.0);
+            w.target_temp_k = temp_k.clamp(150.0, 700.0);
         }
     }
 }
@@ -3086,9 +3086,82 @@ pub extern "C" fn holon_km_set_speed(speed: f64) {
 pub extern "C" fn holon_km_set_pressure(p_atm: f64) {
     if let Ok(mut g) = KM_WORLD.lock() {
         if let Some(w) = g.as_mut() {
-            w.pressure_atm = p_atm.clamp(0.05, 100.0);
+            w.pressure_atm = p_atm.clamp(0.0005, 100_000.0);
+            w.live_pressure_atm = w.pressure_atm;
         }
     }
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_rho_rel() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.eos.rho_rel_fluid))
+        .unwrap_or(1.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_t_melt() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.t_melt_k()))
+        .unwrap_or(273.16)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_mean_holon_b() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.mean_holon_b))
+        .unwrap_or(32.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_active_holons() -> u32 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.active_holon_count as u32))
+        .unwrap_or(64)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_edge_fraction() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.edge_fraction))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_ice_holons() -> u32 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.ice_holon_count as u32))
+        .unwrap_or(0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_cloud_holons() -> u32 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.cloud_holon_count as u32))
+        .unwrap_or(0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_mesh_ledger_err_mt() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.mesh_ledger_err_mt))
+        .unwrap_or(0.0)
 }
 
 #[no_mangle]
@@ -3212,6 +3285,42 @@ pub extern "C" fn holon_km_water_mass_mt() -> f64 {
         .lock()
         .ok()
         .and_then(|g| g.as_ref().map(|w| w.total_water_mass_mt))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_live_pressure_atm() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.live_pressure_atm))
+        .unwrap_or(1.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_mean_ice_thick_m() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.mean_ice_thick_m))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_mean_cloud_m() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.mean_cloud_m))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_mean_damage() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.mean_damage))
         .unwrap_or(0.0)
 }
 

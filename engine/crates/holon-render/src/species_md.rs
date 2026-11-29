@@ -347,6 +347,11 @@ pub enum Lattice {
     Diamond,
 }
 
+/// Stub: the fraction of the bonds in `then` that are still in `now`.
+pub fn bond_persistence(_then: &[(u32, u32)], _now: &[(u32, u32)]) -> f64 {
+    0.0
+}
+
 /// Why the core declined to produce or store a number.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Refusal {
@@ -710,6 +715,12 @@ impl SpeciesSim {
             }
         }
         phase::<3>(self.n, &edges)
+    }
+
+    /// Stub (committed with its test, before the code): every bonded pair (i < j, minimum
+    /// image distance below `cutoff`), in lexicographic order.
+    pub fn bond_pairs(&self, _cutoff: f64) -> Vec<(u32, u32)> {
+        Vec::new()
     }
 
     /// A box that is half crystal (`z < L/2`, `t_crystal` K) and half liquid (`z >= L/2`,
@@ -1827,5 +1838,88 @@ mod tests {
         eprintln!("3 fcc cells of 4.09 A (box 12.27 < 2 r_cut = 16.36) -> {:?}", cells.as_ref().err());
         assert!(matches!(cells, Err(Refusal::BoxTooSmall { .. })));
         assert!(SpeciesSim::fcc(pot, 107.8682, 4, 4.09, 0.0, 1).is_ok());
+    }
+
+    // ---------------------------------------------------------------- Part 4: bond persistence
+
+    /// Bond persistence along one trajectory: the bonds present at t0 for each cutoff (fixed
+    /// from t0), and the fraction of them still present (same pair of atom ids, same cutoff)
+    /// after each step count in `checkpoints` (steps from t0). One row per cutoff.
+    fn persistence_series(s: &mut SpeciesSim, dt: f64, ens: Ensemble, checkpoints: &[usize], cutoffs: &[f64]) -> Vec<Vec<f64>> {
+        let b0: Vec<Vec<(u32, u32)>> = cutoffs.iter().map(|&c| s.bond_pairs(c)).collect();
+        let mut out = vec![Vec::new(); cutoffs.len()];
+        let mut done = 0;
+        for &k in checkpoints {
+            s.step(dt, k - done, ens).unwrap();
+            done = k;
+            for (row, (&c, b)) in out.iter_mut().zip(cutoffs.iter().zip(b0.iter())) {
+                row.push(bond_persistence(b, &s.bond_pairs(c)));
+            }
+        }
+        out
+    }
+
+    /// STAKE, written from physical reasoning before any run. A solid's bond graph is static:
+    /// a pair of nearest neighbours at 300 K vibrates by about a tenth of the spacing and
+    /// the cutoff (the first minimum of g(r), about 1.2 d_nn) sits well outside that, so
+    /// at tau = 1 ps persistence is above 0.95. A liquid at 2500 K diffuses by several
+    /// Angstrom in a picosecond (MSD about 5 A^2 per ps from the group 4 numbers, about
+    /// 0.8 d_nn rms), so a bond is as likely as not to have been replaced and persistence
+    /// is below 0.80. The configurations are those of `metal_snapshot` (silver, 500 atoms,
+    /// NPT at 1 atm); the measurement window continues that run at 5 fs (300 K) and
+    /// 2.5 fs (2500 K, a smaller step than the 3 fs the liquid was built with, so the
+    /// checkpoints fall on whole steps). tau = 0.25, 0.5, 1 and 2 ps are printed for both.
+    #[test]
+    fn metal_bond_persistence_separates_solid_from_liquid() {
+        let taus: [f64; 4] = [0.25, 0.5, 1.0, 2.0];
+        let mut at_1ps = [0.0f64; 2];
+        for (idx, (label, t_k, build_steps, dt)) in [("solid 300 K", 300.0, 400, 5.0), ("liquid 2500 K", 2500.0, 1000, 2.5)].into_iter().enumerate() {
+            let (mut s, _) = metal_snapshot(t_k, build_steps);
+            let ens = Ensemble::Npt { target_k: t_k, tau_fs: 100.0, target_atm: 1.0, tau_p_fs: 1000.0, beta_per_gpa: 0.01 };
+            let steps: Vec<usize> = taus.iter().map(|t| (t * 1000.0 / dt).round() as usize).collect();
+            let rc = s.first_minimum_bond_cutoff();
+            let p = persistence_series(&mut s, dt, ens, &steps, &[rc]).remove(0);
+            eprintln!("silver {label}: bond cutoff {rc:.3} A; persistence at tau 0.25 / 0.5 / 1 / 2 ps = {:.4} / {:.4} / {:.4} / {:.4}", p[0], p[1], p[2], p[3]);
+            at_1ps[idx] = p[2];
+        }
+        assert!(at_1ps[0] > 0.95, "solid persistence at 1 ps {} (stake > 0.95)", at_1ps[0]);
+        assert!(at_1ps[1] < 0.80, "liquid persistence at 1 ps {} (stake < 0.80)", at_1ps[1]);
+    }
+
+    /// PRINT ONLY, no stake (the instruction was to print): mW water as ice Ic at 200 K
+    /// (diamond oxygen lattice, 6.35 A) and as liquid at 300 K (MwSim's liquid start, 216
+    /// molecules), NPT at 1 atm at 2 fs for 2 ps of equilibration, then persistence at
+    /// 0.25, 0.5, 1 and 2 ps with the module's bond cutoff (first minimum of g(r)).
+    #[test]
+    fn water_bond_persistence_printout() {
+        let taus: [f64; 4] = [0.25, 0.5, 1.0, 2.0];
+        let dt: f64 = 2.0;
+        let ens = |t: f64| Ensemble::Npt { target_k: t, tau_fs: 100.0, target_atm: 1.0, tau_p_fs: 1000.0, beta_per_gpa: 0.2 };
+        let pot = Potential::mw_water();
+        let m = MwSim::new(216, 300.0);
+        let starts = vec![
+            ("ice Ic 200 K", 200.0, SpeciesSim::diamond(pot, 18.01528, 3, 6.35, 200.0, 21).unwrap()),
+            ("liquid 300 K", 300.0, SpeciesSim::from_positions(pot, 18.01528, m.box_ang, m.x.clone(), m.y.clone(), m.z.clone()).unwrap()),
+        ];
+        for (label, t_k, mut s) in starts {
+            if label.starts_with("liquid") {
+                s.set_temperature(t_k, 22);
+            }
+            s.step(dt, 1000, ens(t_k)).unwrap();
+            let steps: Vec<usize> = taus.iter().map(|t| (t * 1000.0 / dt).round() as usize).collect();
+            // The module's cutoff (first minimum of g(r) at t0), and mw_water's own
+            // hydrogen-bond cutoff of 3.5 A (R_HB_CUT2 there), because a first minimum read
+            // off a 216-molecule liquid snapshot can land on noise near the first peak.
+            let rc = s.first_minimum_bond_cutoff();
+            let rows = persistence_series(&mut s, dt, ens(t_k), &steps, &[rc, 3.5]);
+            for (name, c, p) in [("first-minimum cutoff", rc, &rows[0]), ("3.5 A (mw_water)", 3.5, &rows[1])] {
+                eprintln!(
+                    "mW water {label}: {} molecules, density {:.3} g/cm3, T {:.0} K; {name} {c:.3} A: persistence at tau 0.25 / 0.5 / 1 / 2 ps = {:.4} / {:.4} / {:.4} / {:.4}",
+                    s.n, s.density_g_cm3(), s.kinetic_temp_k(), p[0], p[1], p[2], p[3]
+                );
+            }
+            let p = &rows[0];
+            assert!(p.iter().all(|v| v.is_finite()));
+        }
     }
 }

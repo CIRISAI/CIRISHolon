@@ -912,4 +912,115 @@ mod tests {
             ((e2 - m.pot_kcal) / m.pot_kcal).abs()
         );
     }
+
+    // ---------------------------------------------------------------- Group 3
+
+    /// Vertex of the parabola through three equally spaced points.
+    fn parabola_min(a: [f64; 3], e: [f64; 3]) -> f64 {
+        let h = a[1] - a[0];
+        a[1] - 0.5 * h * (e[2] - e[0]) / (e[2] - 2.0 * e[1] + e[0])
+    }
+
+    fn diamond_e(a: f64) -> f64 {
+        let mut s = SpeciesSim::diamond(Potential::sw_silicon(), 28.0855, 2, a, 0.0, 1);
+        s.compute_forces();
+        s.pot_per_atom_ev()
+    }
+
+    #[test]
+    fn sw_silicon_diamond_cohesive_energy() {
+        let e = diamond_e(5.431);
+        let eref = -4.3363;
+        let rel = ((e - eref) / eref).abs();
+        eprintln!("SW Si diamond a=5.431: {e:.5} eV/atom vs {eref} (-2 eps = {:.5}), rel {rel:.2e} (stake 1e-3)", -2.0 * 50.0 / KCAL_PER_EV);
+        assert!(rel < 1e-3);
+        // scan +-2 percent
+        let (mut best, mut best_a) = (f64::INFINITY, 0.0);
+        for k in -40..=40 {
+            let a = 5.431 * (1.0 + 0.0005 * k as f64);
+            let ek = diamond_e(a);
+            if ek < best {
+                best = ek;
+                best_a = a;
+            }
+        }
+        let h = 5.431 * 0.0005;
+        let a_min = parabola_min([best_a - h, best_a, best_a + h], [diamond_e(best_a - h), best, diamond_e(best_a + h)]);
+        let rel_a = ((a_min - 5.431) / 5.431).abs();
+        eprintln!("SW Si energy-minimising a = {a_min:.4} A vs 5.431, rel {rel_a:.2e} (stake 2e-3), min E {best:.5}");
+        assert!(rel_a < 2e-3);
+        // interior of the scan, so it is a true minimum rather than an edge
+        assert!(best_a > 5.431 * 0.981 && best_a < 5.431 * 1.019);
+    }
+
+    /// (name, potential, mass, published a, experimental cohesive energy eV, experimental
+    /// bulk modulus GPa). Experimental values are Kittel's table as I recall it (Ag 2.95 eV,
+    /// 100.7 GPa; Au 3.81 eV, 173.2 GPa; Cu 3.49 eV, 137 GPa): UNVERIFIED here.
+    fn metals() -> Vec<(&'static str, Potential, f64, f64, f64, f64)> {
+        vec![
+            ("silver", Potential::sc_silver(), 107.8682, 4.09, 2.95, 100.7),
+            ("gold", Potential::sc_gold(), 196.966_57, 4.08, 3.81, 173.2),
+            ("copper", Potential::sc_copper(), 63.546, 3.61, 3.49, 137.0),
+        ]
+    }
+
+    fn min_a(pot: &Potential, a0: f64) -> (f64, f64) {
+        let (mut best, mut best_a) = (f64::INFINITY, a0);
+        for k in -60..=60 {
+            let a = a0 * (1.0 + 0.0005 * k as f64);
+            let e = sc_fcc_lattice_energy_per_atom_ev(pot, a);
+            if e < best {
+                best = e;
+                best_a = a;
+            }
+        }
+        let h = a0 * 0.0005;
+        let f = |a| sc_fcc_lattice_energy_per_atom_ev(pot, a);
+        (parabola_min([best_a - h, best_a, best_a + h], [f(best_a - h), best, f(best_a + h)]), best)
+    }
+
+    #[test]
+    fn sc_fcc_cohesive_energy_and_lattice_constant() {
+        for (name, pot, mass, a0, e_exp, _) in metals() {
+            let e = -sc_fcc_lattice_energy_per_atom_ev(&pot, a0);
+            let sharp2 = -sc_fcc_lattice_energy_per_atom_ev(&pot.with_taper(0.0), a0);
+            let long = -sc_fcc_lattice_energy_per_atom_ev(&pot.with_r_cut_ang(6.0 * a0).with_taper(0.0), a0);
+            let long8 = -sc_fcc_lattice_energy_per_atom_ev(&pot.with_r_cut_ang(8.0 * a0).with_taper(0.0), a0);
+            eprintln!(
+                "{name}: cohesive at a={a0}: production (2a, tapered) {e:.4} eV; sharp 2a {sharp2:.4}; sharp 6a {long:.4}; sharp 8a {long8:.4}; experiment {e_exp}. Cutoff shift (production - 8a) {:+.4} eV = {:+.2} percent",
+                e - long8,
+                100.0 * (e - long8) / long8
+            );
+            let rel = ((e - e_exp) / e_exp).abs();
+            eprintln!("{name}: |E - exp|/exp = {rel:.3e} (stake 2e-2)");
+            assert!(rel < 0.02, "{name}");
+            let (a_min, _) = min_a(&pot, a0);
+            let (a_long, _) = min_a(&pot.with_r_cut_ang(6.0 * a0).with_taper(0.0), a0);
+            let rel_a = ((a_min - a0) / a0).abs();
+            eprintln!("{name}: minimising a {a_min:.4} (sharp 6a: {a_long:.4}) vs published {a0}, rel {rel_a:.2e} (stake 1e-2)");
+            assert!(rel_a < 0.01, "{name}");
+            // The periodic box and the lattice sum are the same number (4 cells = box 2 r_cut).
+            let mut s = SpeciesSim::fcc(pot, mass, 4, a0, 0.0, 1);
+            s.compute_forces();
+            let diff = (s.pot_per_atom_ev() - sc_fcc_lattice_energy_per_atom_ev(&pot, a0)).abs();
+            eprintln!("{name}: periodic box vs lattice sum: {diff:.2e} eV/atom, residual force {:.2e}", s.fx.iter().map(|v| v.abs()).fold(0.0, f64::max));
+            assert!(diff < 1e-9);
+        }
+    }
+
+    #[test]
+    fn sc_bulk_modulus() {
+        for (name, pot, _, a0, _, b_exp) in metals() {
+            let (a_eq, _) = min_a(&pot, a0);
+            // e(V), V = a^3/4 per atom; B = V e''(V) at the minimum, central differences.
+            let v0 = a_eq.powi(3) / 4.0;
+            let dv = 0.004 * v0;
+            let e_of_v = |v: f64| sc_fcc_lattice_energy_per_atom_ev(&pot, (4.0 * v).cbrt());
+            let (ep, e0, em) = (e_of_v(v0 + dv), e_of_v(v0), e_of_v(v0 - dv));
+            let b_gpa = v0 * (ep - 2.0 * e0 + em) / (dv * dv) * EV_PER_A3_GPA;
+            let rel = ((b_gpa - b_exp) / b_exp).abs();
+            eprintln!("{name}: bulk modulus {b_gpa:.1} GPa vs experiment {b_exp} (recalled, unverified), rel {rel:.2e} (stake 0.25)");
+            assert!(rel < 0.25, "{name}");
+        }
+    }
 }

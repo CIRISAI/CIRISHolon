@@ -1137,4 +1137,107 @@ mod tests {
     fn sc_silver_is_solid_at_300k_and_liquid_at_2500k() {
         solid_and_liquid("silver", Potential::sc_silver(), 107.8682, 4.09, 100.0, 10.49);
     }
+
+    // ---------------------------------------------------------------- Group 5
+    // Added after the redirect: phase readings from `holon-closure::phase`, the observables
+    // the world's probe reports, and the half-crystal / half-liquid slab. Written before the
+    // code for them.
+
+    #[test]
+    fn mw_observables_match_mwsim() {
+        // Everything `MwSim` reports that the world uses, read from the same configuration.
+        let mut m = MwSim::new(128, 300.0);
+        m.step(6);
+        let mut s = SpeciesSim::from_positions(Potential::mw_water(), 18.01528, m.box_ang, m.x.clone(), m.y.clone(), m.z.clone());
+        s.compute_forces();
+        let d = ((s.density_g_cm3() - m.density_g_cm3()) / m.density_g_cm3()).abs();
+        let coh_mine = s.pot_per_atom_kcal();
+        let coh_mw = m.pot_kcal / m.n as f64;
+        let w_mine = s.virial * KCAL_PER_EV;
+        let w_mw = m.virial_kcal;
+        eprintln!("density {:.6} vs {:.6} (rel {d:.1e}); cohesive {coh_mine:.6} vs {coh_mw:.6} kcal/mol/molecule; virial {w_mine:.4} vs {w_mw:.4} kcal/mol", s.density_g_cm3(), m.density_g_cm3());
+        assert!(d < 1e-9);
+        assert!(((coh_mine - coh_mw) / coh_mw).abs() < 1e-6);
+        assert!(((w_mine - w_mw) / w_mw).abs() < 1e-6);
+        // pressure and kinetic temperature come out finite and in range for a liquid at 300 K
+        s.vx = m.vx.clone();
+        s.vy = m.vy.clone();
+        s.vz = m.vz.clone();
+        eprintln!("T {:.1} K (MwSim says {:.1}), P {:.0} atm", s.kinetic_temp_k(), m.temp_k, s.pressure_atm());
+        assert!(s.kinetic_temp_k().is_finite() && s.pressure_atm().is_finite());
+    }
+
+    fn metal_snapshot(t_k: f64, steps: usize) -> (SpeciesSim, f64) {
+        let pot = Potential::sc_silver();
+        let mut s = SpeciesSim::fcc(pot, 107.8682, 4, 4.09, t_k, 3);
+        s.step_nvt(if t_k > 1000.0 { 3.0 } else { 5.0 }, steps, t_k, 100.0);
+        let snap = s.snapshot();
+        s.step_nvt(if t_k > 1000.0 { 3.0 } else { 5.0 }, steps, t_k, 100.0);
+        let msd = s.msd_from(&snap);
+        (s, msd)
+    }
+
+    /// The bond cutoff is the first minimum of the pair distribution g(r), found on the
+    /// configuration itself, so it is not a threshold chosen by hand. For fcc it must fall
+    /// between the first shell (d_nn) and the second (1.414 d_nn).
+    #[test]
+    fn bond_cutoff_is_the_first_minimum_of_gr() {
+        let (s, _) = metal_snapshot(300.0, 300);
+        let dnn = s.box_ang / 4.0 / 2f64.sqrt();
+        let rc = s.first_minimum_bond_cutoff();
+        eprintln!("silver 300 K: first minimum of g(r) at {rc:.3} A = {:.3} d_nn (stake: between 1.05 and 1.35 d_nn)", rc / dnn);
+        assert!(rc > 1.05 * dnn && rc < 1.35 * dnn);
+    }
+
+    /// PREDICTION, committed before the run: the bond graph at the first-minimum cutoff
+    /// percolates and winds in the solid AND in the hot liquid (a metal liquid is as
+    /// connected as its crystal at the first-neighbour distance), so `holon-closure::phase`
+    /// does NOT separate the two for a metal on this definition of bond, while MSD does.
+    /// Stakes: largest fraction >= 0.99 and spanning in both; MSD < 0.6 vs > 6 A^2. The
+    /// mean degree is printed, with no threshold put on it.
+    #[test]
+    fn metal_bond_graph_and_msd_on_solid_and_liquid() {
+        for (label, t_k, steps) in [("solid 300 K", 300.0, 400), ("liquid 2500 K", 2500.0, 600)] {
+            let (s, msd) = metal_snapshot(t_k, steps);
+            let rc = s.first_minimum_bond_cutoff();
+            let ph = s.phase_reading(rc);
+            eprintln!(
+                "silver {label}: MSD {msd:.2} A^2; bond cutoff {rc:.3} A; nodes {}, edges {}, largest fraction {:.4}, winds {:?}, spans {}, mean degree {:.2}",
+                ph.nodes, ph.edges, ph.largest_fraction, ph.largest_winds, ph.largest_spans, ph.degree
+            );
+            assert!(ph.largest_fraction >= 0.99 && ph.largest_spans, "{label}");
+            if t_k < 1000.0 {
+                assert!(msd < 0.6);
+            } else {
+                assert!(msd > 6.0);
+            }
+        }
+    }
+
+    /// The slab: half the box crystal, half liquid, for any lattice the module builds. The
+    /// two halves are told apart by a coordination reading (neighbours in the empty gap
+    /// between the first and second fcc shells) and by the bond graph's mean degree on each
+    /// half. Stakes: crystal half gap occupancy < 0.2, liquid half > 0.5.
+    #[test]
+    fn slab_has_two_distinguishable_halves() {
+        let s = SpeciesSim::slab(Potential::sc_silver(), 107.8682, Lattice::Fcc, 5, 4.09, 300.0, 2500.0, 3.0, 800, 4);
+        let l = s.box_ang;
+        let dnn = l / 5.0 / 2f64.sqrt();
+        let (lo, hi) = (1.2 * dnn, 1.3 * dnn);
+        let (mut c_n, mut c_sum, mut l_n, mut l_sum) = (0, 0usize, 0, 0usize);
+        for i in 0..s.n {
+            let z = s.z[i].rem_euclid(l);
+            let g = s.neighbours_in(i, lo, hi);
+            if (z - 0.25 * l).abs() < 0.125 * l {
+                c_n += 1;
+                c_sum += g;
+            } else if (z - 0.75 * l).abs() < 0.125 * l {
+                l_n += 1;
+                l_sum += g;
+            }
+        }
+        let (gc, gl) = (c_sum as f64 / c_n as f64, l_sum as f64 / l_n as f64);
+        eprintln!("slab: {} atoms; crystal-half gap occupancy {gc:.3} ({c_n} atoms, stake < 0.2); liquid-half {gl:.3} ({l_n} atoms, stake > 0.5)", s.n);
+        assert!(gc < 0.2 && gl > 0.5);
+    }
 }

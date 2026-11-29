@@ -1,164 +1,191 @@
 # CIRISHolon
 
-**A decentralized physics and graphics unified engine, designed for
-scalability and performance — from WASM in a browser up through large
-clusters — in which every level of detail is a certified view of the level
-below.**
+A physics and graphics engine in which every level of detail is meant to be a certified
+view of the level below, from WASM in a browser up to large clusters, with the same
+deterministic, auditable results at every scale.
 
-One recursive object — the holon — carries every tier: bit-exact classical
-and quantum simulation at the bottom (measured against the field's own
-tools; see `conformance/BENCHMARKS.md`), matter and graphics tiers above,
-one merge law and one transport square binding them, and the same
-deterministic, auditable results at every scale from a browser tab to a
-thousand-shard mesh. The tier ladder, its referees, and its benchmark
-targets live in `TIERS.md`.
+**What the project has earned so far.** Its purpose is to say what is real, and the test of
+that is whether its primitives (closure, the commuting square, carriage, the two portions)
+reach what the field has already established without being told the answer. Each such
+arrival is a CONVERGENT FINDING, credited by name to the programme it belongs to. On the
+main branch the record holds 23 convergent findings, 17 hits (stakes of the project's own,
+typed before the read, that landed inside their bars), no result counted as NEW (one
+candidate), and 20 named misses. Further convergent findings read on branches and in notes
+are listed beside the ledger (`STANCE.md`, "What the project has earned: the
+convergent-findings ledger").
 
-## What that means, concretely
+**What the results mean.** At every scale the project can test, the world reads as conserved
+quantities, a short memory of them, and a reading rate. The first is established by
+convergence on the main branch; the second by convergence with the Mori–Zwanzig picture, in
+a note not on the main branch. Everything unexplained (the size of the matter asymmetry, the
+size of dark energy's organised share, whether any organised variable is ever independent of
+that memory) sits in the third, which is the project's reading and is probed by two staked,
+unread tests. A further reading, "The frame" in `OBJECT.md`, counts every large and small
+number in frames of the Planck time: mass as a reversal rate, the matter excess as the
+difference between the two orders of a walk, dark energy as one over the universe's frame
+count squared. It is napkin arithmetic and the project's reading, with one staked, unread
+coefficient and two named kills. The lead's judgement of where the weight sits among the rival readings is a
+table in `OBJECT.md`. All ten statements, with their standings, are in `STANCE.md`, "The current
+understanding".
 
-The engine's unit is the **holon**: a component that is simultaneously a
-whole (it runs its own dynamics) and a part (it is a coarse reading of finer
-holons). A **tier** — grain, sandbox, landscape, up the ladder — is not a
-separately-authored physics module. It is a *view* `v` of the tier below,
-and it is admitted into the engine only when its square commutes: some
-update `h` on the coarse readings reproduces what the fine dynamics `T`
-does, `v ∘ T = h ∘ v`, within a stated budget. That property is called
-**Closed**, it is defined in `lean/CIRISHolon/Object.lean`, and it is the
-acceptance criterion for every tier boundary, level-of-detail scheme, and
-chart in this engine.
+## What a holon is
 
-The payoff is engineering, not philosophy:
+The engine's unit is the **holon**: a component that is at once a whole (it runs its own
+dynamics) and a part (it is a coarse reading of finer holons). A **tier** is not a
+separately authored physics module. It is a *view* `v` of the tier below, a lossy reading
+of its state, and it is admitted only when two things hold.
 
-- **Scaling is correct by construction.** A tier that passes its closure
-  gate may be run *in place of* the tier below it. *(CORRECTION 2026-11-15:
-  closure alone does not license this. A closed view the level above does not carry
-  is a sector, not a tier: `OBJECT.md`, corrections of 2026-09-25 and 2026-11-15. A
-  generated scene, which has no motion to close over, is certified differently:
-  `OBJECT.md` "The scene certificate".)* The budget for the
-  approximation (`K ≤ 1` non-expansiveness) is tested, not assumed.
-- **Failures are certificates, not mysteries.** When a coarse view is wrong,
-  it is wrong in exactly one way: two fine states the view cannot tell apart
-  that evolve to readings it can. The conformance harness hunts those
-  witness pairs directly (`nonfactoring_iff_not_closed`).
-- **Charts carry their condition numbers.** A near-cancelling aggregate
-  (e.g. net momentum of a settled region) amplifies noise by the inverse of
-  its coherence — exactly, provably. Such quantities are never exposed as
-  engine state without their conditioning declared.
-- **Maintenance is priced, never tuned.** Refresh/decay budgets follow a
-  closed-form law (`Ginf`, `Wstar`): choose a retention target, the dose is
-  computed.
-- **The quantum boundary is honest.** The classical engine is the diagonal
-  retract of a quantum carrier; classical circuits run at mesh cost,
-  stabilizer circuits in a closed tableau view, and past the point where
-  coherence makes closure impossible (a theorem, not a policy) the engine
-  spends known-exponential resources, delegates to hardware, or **refuses
-  by name**. The QASM conformance target exercises exactly this boundary.
+- It is **closed**: some update `h` on the coarse readings reproduces what the fine dynamics
+  `T` does, `v ∘ T = h ∘ v`, within a stated budget. This is `Closed` in
+  `lean/CIRISHolon/Object.lean`.
+- It is **carried**: its consumer, the thing that reads it (in the physical tower, the law
+  of the tier above), loses more than the budget when the view is taken away. A view that
+  is closed and not carried is a sector, not a tier.
 
-## One predicate, three phases of coordination
+Both are one predicate in Lean, `Factors v q ≔ ∃ h, q = h ∘ v`: closure is
+`Factors v (v ∘ T)`, and a summary `s` is carried over a baseline `w` when `w` alone does
+not factor the consumer's target and `w` with `s` does. A generated scene, which has no
+motion to close over, is certified differently (`OBJECT.md`, "The scene certificate").
 
-In `lean/CIRISHolon/Object.lean`, both **closure** (`Closed v T ≔ Factors v (v ∘ T)`)
-and **consumer selection** (`Carried w s q ≔ ¬ Factors w q ∧ Factors (w × s) q`)
-collapse into a single primitive, `Factors v q ≔ ∃ h, q = h ∘ v`, whose failure is a
-witness pair (`nonfactoring_iff_not_factors`). Applying that one predicate recursively
-yields a **machine-checked three-phase map of coordination** (zero `sorry`):
+What this buys as engineering:
 
-1. **Phase I — Equilibrium / conservation-closed (`phase_I_not_carried_of_factors`):**
-   When baseline `w` already factors the consumer target `q`, no additional sector `s`
-   is carried — even if `s` is self-closed (e.g., equilibrium water's H-bond network,
-   `Δ = 0`; homogeneous Gray–Scott control `R0'`, `0/6`).
-2. **Phase II — Within-system autonomous core (`phase_II_within_system_core`):**
-   When a family of internal consumers `q j` all factor through a shared system
-   bottleneck `c` and `(w, s*)` factors `c`, `s*` is simultaneously carried by every
-   internal consumer that `w` fails to close (e.g., driven 2D Gray–Scott `ACD-1`, `4/4`
-   MET on fresh seed: `86.9%` conserved-balance defect cut, `6/6` consumer core, blind
-   zero-consumer `s*` predicting `5/6` unseen consumers).
-3. **Phase III — Cross-system symmetry wall (`phase_III_symmetry_transfers_carried`,
-   `phase_III_consumer_blind_impossibility`):**
-   Across a symmetry-preserving interface (`σ` preserving `w` and swapping `s₁ ↔ s₂`),
-   consumer-blind selection is provably impossible: which channel is carried depends on
-   the downstream consumer's symmetry (e.g., NASA OMNI-2 Solar Wind → Earth `ACD-2`
-   2023 + blind 2024: non-conserved reconnection beats conservation `+23–25%` with
-   `0.000%` on negative control `F10.7`, all `4/4` Earth magnetometer networks
-   automatically discover half-wave reconnection `['Bz_gsm', 'E_y', 'abs(Bz_gsm)']`,
-   while upstream blind ranking cannot infer Earth's dipole gate without the consumer).
+- **A coarse tier may run in place of a fine one, with a tested budget.** The budget for the
+  approximation (non-expansiveness, `K ≤ 1`) is tested, not assumed.
+- **Failures are certificates.** When a coarse view is wrong it is wrong in exactly one way:
+  two fine states the view cannot tell apart that evolve to readings it can. The conformance
+  harness hunts those witness pairs directly (`nonfactoring_iff_not_closed`).
+- **Charts carry their condition numbers.** A near-cancelling aggregate (for example the net
+  momentum of a settled region) amplifies noise by the inverse of its coherence, exactly.
+  Such quantities are never exposed as engine state without their conditioning declared.
+- **Maintenance is priced, never tuned.** Refresh and decay budgets follow a closed-form law
+  (`Ginf`, `Wstar`): choose a retention target and the dose is computed.
+- **The quantum boundary is stated.** The classical engine is the diagonal retract of a
+  quantum carrier. Classical circuits run at mesh cost and stabilizer circuits in a closed
+  tableau view; past the point where coherence makes closure impossible (a theorem) the
+  engine spends known-exponential resources, delegates to hardware, or refuses by name.
 
-In engineering, the same recursive contract unifies QVM multi-view dispatch
-(`Tableau`, `PauliProp`, `MPS`, `Sum`, `Dense` with price-gated probing, constructive
-witness reuse, 3-way cross-view certification above `n > 20`, and explicit shared-seam
-gates), `holon-render`, `CEWP`, `CEWPOS`, and `CIRISKernel`.
+## What is established and what is a wager
+
+The three documents below carry this in full. In brief:
+
+- **Proved** (Lean 4 with Mathlib, 36 files, no `sorry`): the closure and factoring
+  theorems, budget composition, the stabilizer stratum's closure, the scene certificate's
+  section law, and a three-regime map of coordination. The map is a formal taxonomy; it does
+  not show which regime a physical system is in.
+- **Measured**: exact results on finite models (a gravity sequence on finite groups, a rent
+  law across three domains, the Schwinger model's meson mass to 2.0 % of the continuum, a
+  chemistry tower from exact diagonalisation); a tier ladder from the gauge vacuum in 1+1
+  dimensions to a model liquid's hydrodynamics, with each tier's carried and dropped sectors
+  priced; and a quantum virtual machine whose views carry certificates. The liquid is a
+  derived minimal-basis model and is not real water. The nucleus is a declared input.
+- **Convergent findings, and nothing yet new**: every physical measurement on the record
+  arrives at known physics, credited to whose it is, and none is new. What the programme has produced of
+  its own is the gate, with plants, stakes frozen before a run, and the closed-against-carried
+  split measured.
+- **Wagers**: that the procedure holds on every tier, that the receipt format survives
+  larger evaluations by lawful extension, and a cosmological reading that has no instrument.
+
+Read next:
+
+- `OBJECT.md`: the contract. Definitions, design rules, the strongest case for the idea
+  with the kill for each part, and the current judgement of where the weight sits.
+- `TIERS.md`: the ladder. Each tier's carried object, dropped sectors, prices and status,
+  the quantum machine's views, and what is owed.
+- `STANCE.md`: every claim sorted by strength (proved, measured, wager, open), with its kill.
 
 ## Repository layout
 
-- `lean/` — the object: the engine's contract as machine-checked theorems,
-  verified under Lean 4 / Mathlib (toolchain and revision pinned).
-  `Object.lean` (the question, conditioning, rent, the diagonal and its
-  wall), `Tiers.lean` (stacking algebra), `Tier.lean` (the certified
-  boundary as a bundle), `Transport.lean` (re-rooting and the certificate
-  fence), `Mixing.lean` (why stochastic tiers self-heal and deterministic
-  ones never do), `Budget.lean` (error composition; the K ≤ 1 linear
-  budget), `Stabilizer.lean` (the Clifford stratum's closure kernel and the
-  magic wall).
-- `OBJECT.md` — the contract in prose: definitions, design rules, and the
-  conformance obligations every tier owes.
-- `LESSONS.md` — binding design rules distilled from the predecessor
-  sandbox's measured failures. Read before writing any tier.
-- `conformance/` — the acceptance battery, transplanted with its bands.
-- `engine/` — the predecessor crates, grandfathered (see `engine/ENGINE.md`):
-  working and gated by their own CI script, not yet certified tier by tier;
-  any crate touched enters the battery at that touch.
+- `lean/`: the contract as machine-checked theorems, under a pinned Lean 4 toolchain and
+  Mathlib revision. `Object.lean` (the question, factoring, conditioning, rent, the diagonal
+  and its wall), `Tiers.lean` (stacking algebra), `Tier.lean` (the certified boundary as a
+  bundle), `Transport.lean` (re-rooting and the certificate fence), `Mixing.lean` (why
+  stochastic tiers self-heal and deterministic ones never do), `Budget.lean` (error
+  composition; the `K ≤ 1` linear budget), `Stabilizer.lean` (the Clifford stratum's closure
+  kernel and the magic wall), `SceneCert.lean` (the certificate of a generated scene).
+- `conformance/`: the acceptance battery and the measurement records, one directory per
+  campaign family. Benchmarks against the field's own tools are in
+  `conformance/BENCHMARKS.md`.
+- `engine/`: the Rust crates (see `engine/ENGINE.md`). The predecessor crates are working
+  and gated by their own script, and are not yet certified tier by tier; any crate touched
+  enters the battery at that touch.
+- `docs/`: the browser pages, built on the committed WASM and the `holon-draw` drawing
+  layer: the workbench, the atom viewers, the ladder, and the water cube.
+- `LESSONS.md`: binding design rules distilled from measured failures. Read before writing
+  any tier.
+- `GANTT.md`, `GANTT2.md` and the later `GANTT` files: the build graph and the running log
+  of campaigns. They are logs and keep their history.
+
+## Running the checks
+
+Continuous integration runs these (`.github/workflows/verify.yml`):
+
+```
+cd lean && lake build && lake env lean Audit/AxiomAudit.lean
+cd engine && ./ci-gates.sh
+```
+
+The first builds the Lean tree and audits every theorem's axioms. The second needs the
+`wasm32-unknown-unknown` and `wasm32-wasip1` Rust targets and Python with numpy; it builds
+and tests the crates and runs the page checks. The workbench page check also runs alone,
+with no build, against the committed WASM:
+
+```
+node docs/workbench/smoke.mjs
+```
+
+## Live pages
+
+- **The workbench** (`docs/workbench/`): the certified molecular scene and the bands below
+  it, each labelled with what is measured and what is declared.
+- **The water cube** (`docs/water-cube/`): a 64³ GPU fluid with a mass-conserving
+  volume-of-fluid interface, drawn by `holon-draw` on WebGL2. It is an engineering artifact,
+  not a certified tier. Its molecular level simulates water (the mW model), refereed
+  against the model's published values; other materials (silicon, silver, gold, copper) are
+  in progress. The melting and boiling points it uses are calibrations to the mW model, not measurements.
+  Details are in `STANCE.md`, "Toy checks and engineering artifacts".
 
 ## License and ethical use
 
-CIRISHolon is licensed under the **GNU AGPL-3.0** (see `LICENSE`). This
-project is intended for **ethical use cases only**, as understood by the
-[CIRIS Covenant](https://ciris.ai). We state precisely how that intention
-binds, because pretending a copyright license can carry it would be false:
+CIRISHolon is licensed under the **GNU AGPL-3.0** (see `LICENSE`). This project is intended
+for **ethical use cases only**, as understood by the [CIRIS Covenant](https://ciris.ai). We
+state precisely how that intention binds, because pretending a copyright license can carry
+it would be false:
 
-- **The code license is pure AGPL-3.0, with no added restrictions.** The AGPL
-  grants its freedoms without discrimination by field of use, and its terms
-  (§7, §10) do not permit bolting an ethics clause onto it; a license modified
-  to do so would no longer be the AGPL and would be incompatible with the
-  ecosystem this project belongs to. We do not pretend otherwise. The AGPL's
-  network copyleft is itself the structural safeguard we rely on most: anyone
-  operating a modified CIRISHolon as a service must offer its source to that
-  service's users.
-- **The name is where the ethics gate is enforceable.** "CIRISHolon" and the
-  CIRIS marks may be used only by deployments consistent with the CIRIS
-  Covenant. Forks are welcome under the AGPL; calling an unethical deployment
-  by this project's name is not.
-- **The community is governed by the Covenant.** Contribution, maintainer
-  support, partnership, and any commercial licensing beyond the AGPL are
-  extended only to Covenant-aligned uses, at the maintainers' discretion.
+- **The code license is pure AGPL-3.0, with no added restrictions.** The AGPL grants its
+  freedoms without discrimination by field of use, and its terms (§7, §10) do not permit
+  bolting an ethics clause onto it; a license modified to do so would no longer be the AGPL
+  and would be incompatible with the ecosystem this project belongs to. The AGPL's network
+  copyleft is itself the structural safeguard we rely on most: anyone operating a modified
+  CIRISHolon as a service must offer its source to that service's users.
+- **The name is where the ethics gate is enforceable.** "CIRISHolon" and the CIRIS marks may
+  be used only by deployments consistent with the CIRIS Covenant. Forks are welcome under
+  the AGPL; calling an unethical deployment by this project's name is not.
+- **The community is governed by the Covenant.** Contribution, maintainer support,
+  partnership, and any commercial licensing beyond the AGPL are extended only to
+  Covenant-aligned uses, at the maintainers' discretion.
 
-If your use case needs a grant the AGPL does not give, the ethical-use
-review IS the licensing conversation: contact the maintainers.
+If your use case needs a grant the AGPL does not give, the ethical-use review IS the
+licensing conversation: contact the maintainers.
 
 ## Relationship to CIRISOntology
 
-The theorems in `lean/` are transplanted verbatim from
-[CIRISAI/CIRISOntology](https://github.com/CIRISAI/CIRISOntology), where
-they were developed, machine-checked, and pressed against measurement
-campaigns (a quantum device, a thermodynamic memory dataset, and the
-predecessor engine). That repository is the research programme; this one is
-the engine. They are deliberately decoupled: the only dependency is the
-pinned conformance contract, and misfits found here are reported back there.
+The founding theorems in `lean/` were transplanted from
+[CIRISAI/CIRISOntology](https://github.com/CIRISAI/CIRISOntology), where they were
+developed, machine-checked, and pressed against measurement campaigns (a quantum device, a
+thermodynamic memory dataset, and the predecessor engine). That repository is the research
+programme; this one is the engine. They are deliberately decoupled: the only dependency is
+the pinned conformance contract, and misfits found here are reported back there.
 
 ## Convergent work
 
-An independent 2026 programme, **"Six Birds"** (Ioannis Tsiokos — arXiv
+An independent 2026 programme, **"Six Birds"** (Ioannis Tsiokos; arXiv
 [2602.00134](https://arxiv.org/abs/2602.00134),
-[2604.03239](https://arxiv.org/abs/2604.03239), code at
-[ioannist/six-birds-agent](https://github.com/ioannist/six-birds-agent)),
-arrived at much of the same object from its own direction: objects as
-induced closures under a coarse-graining lens, a computable idempotence
-defect where we compute a closure defect, ledger-gated maintenance where we
-charge rent, and a measured "enabling repair collapses the defect" where we
-prove that maintenance creates what it maintains. No citation links the two
-programmes in either direction; we treat the convergence as corroboration
-that the underlying object is real, not as a priority contest. The verified
-two-way concept map and the cross-validation protocol live in
-`conformance/omega/PRIOR_ART_CONVERGENCE.md`.
-
-## Latest Live Demos & Frontier Record (2026-11-29)
-
-- **1 km³ 64³ GPU Physics Cube (`docs/water-cube/`, unified `holon-draw` WebGL2, zero Bevy):** Live `262,144`-voxel 3D Navier–Stokes + strictly mass-conserving Olsson–Kreiss VOF + Snell refraction + 0 G CSF surface-tension sphere + supercritical vanishing meniscus + 6-substance Periodic Table (`H₂O, Si, Ar, CO₂, Fe, Au`) driven by live `mW`/SW NPT EOS and `NUC-0` nuclear binding in `951 KB` SIMD128 WASM.
-- **Verified Frontier Result (`STAB-ALIGN`, PRs #44–#45):** Exact zero-float 128-bit integer computer-assisted proof (independently verified by dense matrices) that every real 4-qubit Boolean phase state (`|CCCCZ⟩`, `F = 49/64`) and every real cubic (CCZ-type) phase state on $\le 6$ qubits is stabilizer-aligned under BBCCGH (2019), implying strict multiplicativity for arbitrary tensor products of these states. *(Note: earlier GANTT4–6 entries `NUC-0`, `BARYO-2/3`, `GAUGE-2D-MATTER`, and `CARRIED-UNIV` were retracted in the 2026-11-29 independent audit; see `GANTT4.md`–`GANTT6.md` and `STANCE.md`.)*
+[2604.03239](https://arxiv.org/abs/2604.03239); code at
+[ioannist/six-birds-agent](https://github.com/ioannist/six-birds-agent)), arrived at much of
+the same object from its own direction: objects as induced closures under a coarse-graining
+lens, a computable idempotence defect where we compute a closure defect, ledger-gated
+maintenance where we charge rent, and a measured "enabling repair collapses the defect"
+where we prove that maintenance creates what it maintains. No citation links the two
+programmes in either direction; we count it as a convergent finding, corroboration that the
+underlying object is real, not a priority contest. The two-way concept map and the
+cross-validation protocol are in `conformance/omega/PRIOR_ART_CONVERGENCE.md`.

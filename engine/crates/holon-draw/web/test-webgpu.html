@@ -21,7 +21,7 @@
 // the first message (also in document.body.dataset.stats).
 import { createDrawerWebGPU } from './draw-webgpu.js';
 import { createTextProviderWebGPU } from './text.js';
-import { scene, createOverlay, viewProjection, makeResident, makeResidentImages, iconsScene, iconsResident, sumStats, tilesScene, tilesResident, tilesFrame, addScene, globeScene, globeRefusals, toResident, tilesRefusals } from './test-scene.js';
+import { scene, createOverlay, viewProjection, makeResident, makeResidentImages, iconsScene, iconsResident, sumStats, tilesScene, tilesResident, tilesFrame, addScene, globeScene, globeRefusals, ribbonScene, shapesScene, toResident, tilesRefusals } from './test-scene.js';
 
 const q = new URLSearchParams(location.search);
 const canvas = document.getElementById('c');
@@ -55,6 +55,9 @@ const ic = isIcons ? iconsScene(q, OFF, canvas) : null;
 const ts = q.get('tiles') === '1' || q.get('tiles') === '2' ? tilesScene(q, canvas) : null;   // ?tiles=1|2: BATCH MATRIX
 const ad = !ts && q.get('add') === '1' ? addScene(canvas) : null;   // ?add=1: BLEND 'add'
 const gs = !ts && !ad && q.get('globe') === '1' ? globeScene(canvas, q) : null;   // ?globe=1: TRIANGLE, GLOBE, BLEND 'multiply'
+const rb = !ts && !ad && !gs && q.get('ribbon') === '1' ? ribbonScene(canvas, q) : null;   // ?ribbon=1: RIBBON lines, arcs and dots
+const sh = !ts && !ad && !gs && !rb && q.get('shapes') === '1' ? shapesScene(canvas, q) : null;   // ?shapes=1: SCREEN SHAPES
+const gm = gs || rb || sh;   // the scenes drawn the same way: one draw() of gm.main with gm.vp and gm.opts
 const perCall = q.get('percall') === '1';
 const state = { dim: Math.min(1, Math.max(0.3, +(q.get('dim') || 1))), tex: q.get('tex') === '0' ? 0 : 1 };
 const hit = { slider: null, button: null };
@@ -89,7 +92,7 @@ const dist = 19;
 
 const noShadow = q.get('shadow') === '0';
 const SHADOW = { center: [OFF[0], OFF[1], 1], radius: 10 };
-const all = (ts ? [] : ad ? ad.main : gs ? gs.main : isMap ? city : isIcons ? ic.world : batches).slice();
+const all = (ts ? [] : ad ? ad.main : gm ? gm.main : isMap ? city : isIcons ? ic.world : batches).slice();
 const showOverlay = q.get('overlay') !== '0';
 if (showOverlay) for (const p of panels) all.push(...p.batches);
 const viewport = [0, 0, canvas.width, canvas.height];
@@ -105,13 +108,13 @@ else if (isResident && ad) {
   residentLog = { worldBytes: drawer.stats().residentBytes, imageBytes: 0, buffers: drawer.stats().residentBuffers, ok: true };
   for (let k = 0; k < n; k++) all[k] = r[k];
   ad.main = r.slice(0, n); ad.depthA = [r[n]]; ad.depthB = [r[n + 1]];
-} else if (isResident && gs) {
-  const r = toResident(drawer, gs.main);
+} else if (isResident && gm) {
+  const r = toResident(drawer, gm.main);
   residentLog = { worldBytes: drawer.stats().residentBytes, imageBytes: 0, buffers: drawer.stats().residentBuffers, ok: true };
   for (let k = 0; k < r.length; k++) all[k] = r[k];
-  gs.main = r;
+  gm.main = r;
 } else if (isResident) residentLog = makeResident(drawer, all, tryDraw);
-const panelBatches = all.slice(ad ? ad.main.length : gs ? gs.main.length : 0);
+const panelBatches = all.slice(ad ? ad.main.length : gm ? gm.main.length : 0);
 // ?tiles=1|2: what draw() refuses, tried once (tilesRefusals), in document.body.dataset.refusals.
 const refusalTry = (bs, v, o) => { try { drawer.draw(bs, v, { ...o, target: ctx.getCurrentTexture(), }); return null; } catch (e) { return String(e && e.message || e); } };
 const refusals = ts ? tilesRefusals(ts, refusalTry) : gs ? globeRefusals(gs, refusalTry) : null;
@@ -155,12 +158,12 @@ async function frame() {
   if (scoped) { device.pushErrorScope('validation'); device.pushErrorScope('out-of-memory'); }
   const t0 = performance.now();
   let s;
-  if (ts || ad || gs) {
+  if (ts || ad || gm) {
     // the first draw() of the frame clears; the rest load what is there
     let first = true;
     const drawCopy = (bs, v, o) => { drawer.draw(bs, v, { ...o, target: ctx.getCurrentTexture(), clear: first ? CLEAR : undefined }); first = false; return { ...drawer.stats() }; };
     if (ts) s = tilesFrame(ts, panelBatches, perCall, drawCopy, null);
-    else if (gs) s = drawCopy(all, gs.vp, gs.opts);
+    else if (gm) s = drawCopy(all, gm.vp, gm.opts);
     else s = sumStats(sumStats(drawCopy(all, ad.vp, ad.opts), drawCopy(ad.depthA, ad.vp, { viewport })), drawCopy(ad.depthB, ad.vp, { viewport }));
   } else {
     // ?icons=1: the flat ribbons first (a draw() of their own, with flatLines, which clears), then the rest over them.
@@ -191,6 +194,8 @@ async function frame() {
     if (refusals) document.body.dataset.refusals = JSON.stringify(refusals);
     if (ad) document.body.dataset.add = JSON.stringify({ points: ad.points, ok: true });
     if (gs) document.body.dataset.globe = JSON.stringify({ points: gs.points, ok: true });
+    if (rb) document.body.dataset.ribbon = JSON.stringify({ points: rb.points, measures: rb.measures, ok: true });
+    if (sh) document.body.dataset.shapes = JSON.stringify({ points: sh.points, measures: sh.measures, ok: true });
     document.body.dataset.ready = '1';
   }
   if (q.get('spin') === '1' || frames < 2 || !settled) invalidate();

@@ -1,0 +1,88 @@
+2026-11-29T19:51:33Z
+ea6c92025b33ae58dd3cccb5dfa33ce01924093d
+cargo_guard: lock held, 15 GB available, cap 3 GB, jobs 2, threads 4: cargo test --release -p holon-baryo --no-fail-fast -- --ignored --nocapture --test-threads=1
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.07s
+     Running unittests src/lib.rs (target/release/deps/holon_baryo-74a7c6f82d9e36d9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/eq0.rs (target/release/deps/eq0-2bfcbaf43ca1fe87)
+
+running 1 test
+test eq0c_unflavoured_efficiency_against_the_published_fit ... EQ0(c): K = 10: ours 3.16120425e-2 (estimate 5.551115123125783e-17); BDP Eq. (63) 3.82728530e-2; ours/BDP = 0.8260
+EQ0(c): K = 30: ours 8.22139171e-3 (estimate 2.2551405187698492e-17); BDP Eq. (63) 9.49899491e-3; ours/BDP = 0.8655
+EQ0(c): K = 100: ours 2.04029058e-3 (estimate 2.168404344971009e-18); BDP Eq. (63) 2.26981047e-3; ours/BDP = 0.8989
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 1.32s
+
+     Running tests/instrument.rs (target/release/deps/instrument-a0e8206798b08328)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.00s
+
+     Running tests/plants2.rs (target/release/deps/plants2-0e0cdf1a3c8b3cb7)
+
+running 1 test
+test staked_comparison_plants_are_seen ... baseline p=0.3 K=30: 0 mismatches of 63 compared; worst estimate 4.0934231847877304e-14
+P-E01: 63 mismatches of 63
+P-WUP: 30 mismatches of 63
+P-COARSE: 1 mismatches of 63; worst estimate 1.0722727637716998e-6 against 1e-9
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 2.04s
+
+     Running tests/repro.rs (target/release/deps/repro-e69dee0568364faf)
+
+running 11 tests
+test bessel_against_the_records_fifteen_edges ... ok
+test kappa_grid_holds_the_records_peaks ... ok
+test monotone_checker_matches_the_records_numbers ... ok
+test plant_pnp_shift_is_near_the_records ... ok
+test staked_a1_first_order_slope ... ==== A1, twelve rows ====
+checked 36 numbers; 0 mismatches; 0 not converged
+  note: prediction P1: largest |slope/S1 - 1| over the twelve rows = 3.219646771412954e-14; P1 HELD (bar 5e-8)
+  branch for this block: REPRODUCED
+ok
+test staked_curves_and_arms ... ==== fifteen curves; arms A2, A2s, A3, A4; the overshoot table ====
+checked 1138 numbers; 0 mismatches; 0 not converged
+  note: A3 rows out of band: ["p=0.15 K=10 (ratio 1.9672, kappa90 2.1258 against edge/3 1.8710)"]
+  note: A4 curves the checker passes: ["p=0.15 K=10"]
+  branch for this block: REPRODUCED
+ok
+test staked_gauges ... ==== gauges G1, G2, G4, G6, G7 ====
+checked 21 numbers; 0 mismatches; 0 not converged
+  branch for this block: REPRODUCED
+ok
+test staked_phantom_curves ... ==== four phantom curves ====
+checked 268 numbers; 0 mismatches; 0 not converged
+  branch for this block: REPRODUCED
+ok
+test staked_predictions ... ==== predictions, fifteen rows and three slopes ====
+checked 123 numbers; 0 mismatches; 0 not converged
+  branch for this block: REPRODUCED
+ok
+test staked_record_plants_fire ... ==== the record's W-scaled and K-scaled plants ====
+checked 8 numbers; 0 mismatches; 0 not converged
+  branch for this block: REPRODUCED
+ok
+test tangent_is_near_the_records_slope ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 14.66s
+
+     Running tests/s1_offlattice.rs (target/release/deps/s1_offlattice-82e7474b508bb323)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests holon_baryo
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+2026-11-29T19:51:51Z

@@ -397,6 +397,13 @@ cargo test -q --release -p holon-lens 2>/dev/null >/dev/null \
 # L=64 run, holon-render's reproduces `units_reading` on the 128-water LIQUID-1 start box,
 # and holon-lens's unit tests check the shared phase against `largest_domain`. Those three
 # are what make one type one type; this line is the type's own suite.
+# holon-baryo: the second instrument of BARYO-REPRO-0 (conformance/baryo/). Its staked
+# reproduction tests are #[ignore]d by design (run once under the frozen prereg); this runs
+# the instrument suite, which needs no record and no network.
+cargo test -q --release -p holon-baryo 2>/dev/null >/dev/null \
+  && ok "holon-baryo: the instrument suite passes (staked reproduction tests are ignored by design)" \
+  || no "holon-baryo: the instrument suite passes"
+
 n_closure=$(cargo test -q -p holon-closure -- --list 2>/dev/null | grep -c ': test$')
 [ "${n_closure:-0}" -gt 0 ] \
   && ok "holon-closure reaches $n_closure tests" \

@@ -64,6 +64,7 @@ pub mod thermostat;
 pub mod trimer_bank;
 pub mod waterbox;
 pub mod mw_water;
+pub mod species_md;
 pub mod km_world;
 pub mod draw_pack;
 

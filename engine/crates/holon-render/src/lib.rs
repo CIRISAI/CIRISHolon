@@ -3148,8 +3148,8 @@ pub extern "C" fn holon_km_height(cell: u32) -> f64 {
     KM_WORLD
         .lock()
         .ok()
-        .and_then(|g| g.as_ref().and_then(|w| w.h.get(cell as usize).copied()))
-        .unwrap_or(km_world::EQ_DEPTH_M)
+        .and_then(|g| g.as_ref().and_then(|w| w.h.get(cell as usize).map(|&v| v as f64)))
+        .unwrap_or(km_world::EQ_DEPTH_M as f64)
 }
 
 #[no_mangle]
@@ -3157,7 +3157,7 @@ pub extern "C" fn holon_km_ice(cell: u32) -> f64 {
     KM_WORLD
         .lock()
         .ok()
-        .and_then(|g| g.as_ref().and_then(|w| w.ice.get(cell as usize).copied()))
+        .and_then(|g| g.as_ref().and_then(|w| w.ice.get(cell as usize).map(|&v| v as f64)))
         .unwrap_or(0.0)
 }
 
@@ -3166,7 +3166,7 @@ pub extern "C" fn holon_km_vapor(cell: u32) -> f64 {
     KM_WORLD
         .lock()
         .ok()
-        .and_then(|g| g.as_ref().and_then(|w| w.vapor.get(cell as usize).copied()))
+        .and_then(|g| g.as_ref().and_then(|w| w.vapor.get(cell as usize).map(|&v| v as f64)))
         .unwrap_or(0.0)
 }
 

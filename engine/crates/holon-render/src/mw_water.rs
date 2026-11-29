@@ -89,7 +89,7 @@ impl MwSim {
             ((rng >> 11) as f64) * (1.0 / (1u64 << 53) as f64)
         };
 
-        let (n, box_ang, mut x, mut y, mut z, mut vx, mut vy, mut vz) = if ice_f > 0.15 {
+        let (n, box_ang, x, y, z, mut vx, mut vy, mut vz) = if ice_f > 0.15 {
             // Real diamond-cubic Ice Ic lattice: 8 molecules per unit cell, a = 6.35 Å
             // (rho_ice = 0.935 g/cm³, exact 109.47° tetrahedral coordination!)
             const BASIS: [[f64; 3]; 8] = [
@@ -369,8 +369,12 @@ impl MwSim {
         }
 
         // 3. 3-body Stillinger-Weber tetrahedral forces around each center atom i
+        // Precompute inv_r, inv_d, exp_sw ONCE per neighbor (cuts exp() calls by ~12×!)
         let lam_eps = SW_LAMBDA * EPS;
         let gam_sig = SW_GAMMA * SIGMA;
+        let mut inv_r_nb = [0.0f64; MAX_NEIGH];
+        let mut inv_d_nb = [0.0f64; MAX_NEIGH];
+        let mut exp_nb = [0.0f64; MAX_NEIGH];
         for i in 0..n {
             let cnt = self.neigh_cnt[i] as usize;
             if cnt < 2 {
@@ -378,16 +382,21 @@ impl MwSim {
             }
             let base = i * MAX_NEIGH;
             for a in 0..cnt {
+                let r = self.neigh_r[base + a];
+                let inv_d = 1.0 / (r - R_CUT);
+                inv_r_nb[a] = 1.0 / r;
+                inv_d_nb[a] = inv_d;
+                exp_nb[a] = (gam_sig * inv_d).exp();
+            }
+            for a in 0..cnt {
                 let sa = base + a;
                 let j = self.neigh_idx[sa] as usize;
                 let dx1 = self.neigh_dx[sa];
                 let dy1 = self.neigh_dy[sa];
                 let dz1 = self.neigh_dz[sa];
-                let r1 = self.neigh_r[sa];
-                let d1 = r1 - R_CUT;
-                let inv_d1 = 1.0 / d1;
-                let e1 = (gam_sig * inv_d1).exp();
-                let inv_r1 = 1.0 / r1;
+                let inv_d1 = inv_d_nb[a];
+                let e1 = exp_nb[a];
+                let inv_r1 = inv_r_nb[a];
 
                 for b in (a + 1)..cnt {
                     let sb = base + b;
@@ -395,11 +404,9 @@ impl MwSim {
                     let dx2 = self.neigh_dx[sb];
                     let dy2 = self.neigh_dy[sb];
                     let dz2 = self.neigh_dz[sb];
-                    let r2 = self.neigh_r[sb];
-                    let d2 = r2 - R_CUT;
-                    let inv_d2 = 1.0 / d2;
-                    let e12 = e1 * (gam_sig * inv_d2).exp();
-                    let inv_r2 = 1.0 / r2;
+                    let inv_d2 = inv_d_nb[b];
+                    let e12 = e1 * exp_nb[b];
+                    let inv_r2 = inv_r_nb[b];
 
                     let cos_t = (dx1 * dx2 + dy1 * dy2 + dz1 * dz2) * (inv_r1 * inv_r2);
                     let diff = cos_t - COS_THETA0;

@@ -680,6 +680,9 @@ impl Scene for EarthMoon {
     fn status(&self) -> Status {
         Status::Catalogue
     }
+    fn phase(&self) -> crate::CoordinationPhase {
+        crate::CoordinationPhase::PhaseIII
+    }
     fn source(&self) -> &'static str {
         if host_sun().is_some() {
             return "The Earth at its mean radius (6371 km) with day and night where the host draws its sun (the host's own model of the sun and its own clock, not an almanac); the Moon at its mean radius (1737 km) and mean distance (384,400 km) on an orbit tilted 5.1 degrees, placed to about 0.3 degrees and never drawn under 3 pixels, its night side at three tenths of full light so that it can be found; a ring marks the Earth once it is a speck. No land, cloud or ice is drawn.";
@@ -1163,6 +1166,9 @@ impl Scene for MilkyWay {
     fn status(&self) -> Status {
         Status::Illustration
     }
+    fn phase(&self) -> crate::CoordinationPhase {
+        crate::CoordinationPhase::Wager
+    }
     fn source(&self) -> &'static str {
         "A drawing, not a map: a barred spiral of four arms made by rule, at the Milky Way's measured size (a disc about 100,000 light years, 1e21 m, across) with the Sun ringed at its measured 26,000 light years from the centre and its orbit drawn. No point is a real star, and the points are far fewer than the stars."
     }
@@ -1302,6 +1308,9 @@ impl Scene for LocalGroup {
     fn status(&self) -> Status {
         Status::Illustration
     }
+    fn phase(&self) -> crate::CoordinationPhase {
+        crate::CoordinationPhase::Wager
+    }
     fn source(&self) -> &'static str {
         "The Milky Way, Andromeda (2.5 million light years away), Triangulum and the two Magellanic Clouds, each a drawing at its measured place, distance and rough size (galactic coordinates from NED, rounded); the tilt of each disc is chosen, not measured. Once they are specks the measured ones wear a thin ring. The galaxies and small groups beyond are scattered by rule, none of them a real one, except that the Virgo cluster is put at its measured direction and distance (54 million light years)."
     }
@@ -1379,6 +1388,9 @@ impl Scene for CosmicWeb {
     }
     fn status(&self) -> Status {
         Status::Illustration
+    }
+    fn phase(&self) -> crate::CoordinationPhase {
+        crate::CoordinationPhase::Wager
     }
     fn source(&self) -> &'static str {
         "A drawing, not a survey: threads and knots of galaxies made by rule, inside a sphere at the edge of the observable universe (4.4e26 m, 46 billion light years, from the standard cosmology). The cells are true to size (about 100 million light years) only near the middle; farther out they are enlarged ten and a hundred times so that a web can be seen at all. Only the ring about the Local Group and the Virgo cluster beside it are placed by measurement. This repository computes nothing at this scale: its cosmological rung is a wager (TIERS.md section 4)."

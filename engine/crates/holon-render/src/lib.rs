@@ -3082,6 +3082,43 @@ pub extern "C" fn holon_km_set_speed(speed: f64) {
 }
 
 #[no_mangle]
+pub extern "C" fn holon_km_set_pressure(p_atm: f64) {
+    if let Ok(mut g) = KM_WORLD.lock() {
+        if let Some(w) = g.as_mut() {
+            w.pressure_atm = p_atm.clamp(0.05, 100.0);
+        }
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_t_boil() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.t_boil_k()))
+        .unwrap_or(373.15)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_set_gravity(g_earth: f64) {
+    if let Ok(mut g) = KM_WORLD.lock() {
+        if let Some(w) = g.as_mut() {
+            w.gravity_g = g_earth.clamp(0.0, 3.0);
+        }
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_set_tilt(tilt_x_rad: f64, tilt_z_rad: f64) {
+    if let Ok(mut g) = KM_WORLD.lock() {
+        if let Some(w) = g.as_mut() {
+            w.tilt_x = tilt_x_rad.clamp(-0.7, 0.7);
+            w.tilt_z = tilt_z_rad.clamp(-0.7, 0.7);
+        }
+    }
+}
+
+#[no_mangle]
 pub extern "C" fn holon_km_slosh(ax: f64, az: f64) {
     if let Ok(mut g) = KM_WORLD.lock() {
         if let Some(w) = g.as_mut() {

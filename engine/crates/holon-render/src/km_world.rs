@@ -23,6 +23,15 @@ use crate::mw_water::{MicroEosReading, MwSim, SubstanceProbe};
 
 pub const GRID_N: usize = 256;
 pub const GRID_CELLS: usize = GRID_N * GRID_N;
+pub const SHARD_B: usize = 32;
+pub const SHARDS_N: usize = GRID_N / SHARD_B; // 8
+pub const NUM_SHARDS: usize = SHARDS_N * SHARDS_N; // 64
+/// Single physical closure-defect budget (meters of water equivalent) replacing 4 arbitrary spread thresholds.
+pub const CLOSURE_DEFECT_BUDGET_M: f64 = 0.25;
+/// Two-sided Gauss-law flux agreement budget per 32×32 shard (Megatonnes).
+pub const GAUSS_FLUX_BUDGET_MT: f64 = 1e-4;
+/// Inter-probe microscopic EOS density disagreement budget (`|rho_A - rho_B|`).
+pub const EOS_DISAGREE_BUDGET: f64 = 0.12;
 pub const DOMAIN_M: f64 = 1000.0;
 pub const DX_M: f32 = (DOMAIN_M / GRID_N as f64) as f32; // 3.90625 m
 pub const EQ_DEPTH_M: f32 = 500.0; // 0.5 km fluid + 0.5 km headspace = 500.000 Mt
@@ -83,6 +92,8 @@ impl CondensedLayer {
     }
 
     /// Strictly conservative upwind advection across all interior X & Z faces (zero wall flux).
+    /// When `shard_flux_net` is provided, accumulates exact face fluxes crossing `32×32` shard
+    /// boundaries for the two-sided Gauss-law flux ledger!
     fn advect_conservative(
         &mut self,
         u: &[f32],
@@ -92,14 +103,17 @@ impl CondensedLayer {
         base_mob: f32,
         dmg_mob: f32,
         thick_drag: f32,
+        mut shard_flux_net: Option<&mut [f64; NUM_SHARDS]>,
     ) {
         self.begin_advect();
         for iz in 0..GRID_N {
             let row = iz * GRID_N;
+            let sz = iz / SHARD_B;
             for ix in 0..(GRID_N - 1) {
                 let kl = row + ix;
                 let kr = kl + 1;
                 let u_face = 0.5 * (u[kl] + u[kr]) * vel_scale;
+                let mut net_lr = 0.0f32;
                 if u_face > 0.01 {
                     let m = self.mass_m[kl];
                     if m > 1e-4 {
@@ -111,6 +125,7 @@ impl CondensedLayer {
                         self.mass_next[kr] += f_m;
                         self.dmg_next[kl] -= f_d;
                         self.dmg_next[kr] += f_d;
+                        net_lr = f_m;
                     }
                 } else if u_face < -0.01 {
                     let m = self.mass_m[kr];
@@ -123,6 +138,14 @@ impl CondensedLayer {
                         self.mass_next[kl] += f_m;
                         self.dmg_next[kr] -= f_d;
                         self.dmg_next[kl] += f_d;
+                        net_lr = -f_m;
+                    }
+                }
+                if net_lr != 0.0 && (ix & (SHARD_B - 1)) == (SHARD_B - 1) {
+                    if let Some(ref mut sflux) = shard_flux_net {
+                        let sx = ix / SHARD_B;
+                        sflux[sz * SHARDS_N + sx] -= net_lr as f64;
+                        sflux[sz * SHARDS_N + sx + 1] += net_lr as f64;
                     }
                 }
             }
@@ -130,10 +153,13 @@ impl CondensedLayer {
         for iz in 0..(GRID_N - 1) {
             let r0 = iz * GRID_N;
             let r1 = r0 + GRID_N;
+            let on_shard_z = (iz & (SHARD_B - 1)) == (SHARD_B - 1);
+            let sz = iz / SHARD_B;
             for ix in 0..GRID_N {
                 let kd = r0 + ix;
                 let ku = r1 + ix;
                 let v_face = 0.5 * (v[kd] + v[ku]) * vel_scale;
+                let mut net_du = 0.0f32;
                 if v_face > 0.01 {
                     let m = self.mass_m[kd];
                     if m > 1e-4 {
@@ -145,6 +171,7 @@ impl CondensedLayer {
                         self.mass_next[ku] += f_m;
                         self.dmg_next[kd] -= f_d;
                         self.dmg_next[ku] += f_d;
+                        net_du = f_m;
                     }
                 } else if v_face < -0.01 {
                     let m = self.mass_m[ku];
@@ -157,6 +184,14 @@ impl CondensedLayer {
                         self.mass_next[kd] += f_m;
                         self.dmg_next[ku] -= f_d;
                         self.dmg_next[kd] += f_d;
+                        net_du = -f_m;
+                    }
+                }
+                if net_du != 0.0 && on_shard_z {
+                    if let Some(ref mut sflux) = shard_flux_net {
+                        let sx = ix / SHARD_B;
+                        sflux[sz * SHARDS_N + sx] -= net_du as f64;
+                        sflux[(sz + 1) * SHARDS_N + sx] += net_du as f64;
                     }
                 }
             }
@@ -222,22 +257,28 @@ impl<'a> BlockView for KmBlockView<'a> {
         if self.b <= 1 {
             return false;
         }
+        // At the 32×32 shard tier, use the measured commuting-square closure defect & certification directly!
+        if self.b == SHARD_B && cell < NUM_SHARDS {
+            return !self.world.shard_certified[cell]
+                || self.world.shard_closure_defect_m[cell] > CLOSURE_DEFECT_BUDGET_M;
+        }
         let nb = GRID_N / self.b;
         let bx = cell % nb;
         let bz = cell / nb;
         let x0 = bx * self.b;
         let z0 = bz * self.b;
+        // Single unified physical closure defect in meters of water equivalent:
+        // sub-grid L_inf reconstruction defect of column depth h + condensed ice + sky clouds
+        // + damage-weighted ice front against the single budget `CLOSURE_DEFECT_BUDGET_M`.
+        let step = (self.b / 4).max(1);
         let mut h_min = f32::INFINITY;
         let mut h_max = f32::NEG_INFINITY;
         let mut i_min = f32::INFINITY;
         let mut i_max = f32::NEG_INFINITY;
-        let mut d_min = f32::INFINITY;
-        let mut d_max = f32::NEG_INFINITY;
         let mut c_min = f32::INFINITY;
         let mut c_max = f32::NEG_INFINITY;
-
-        // Sample corners & stride inside the b×b block (O(1) for large b, exact for small b)
-        let step = (self.b / 4).max(1);
+        let mut d_min = f32::INFINITY;
+        let mut d_max = f32::NEG_INFINITY;
         let mut iz = z0;
         while iz < z0 + self.b {
             let row = iz * GRID_N;
@@ -246,25 +287,23 @@ impl<'a> BlockView for KmBlockView<'a> {
                 let k = row + ix;
                 let hk = self.world.h[k];
                 let ik = self.world.ice_layer.mass_m[k];
-                let dk = self.world.ice_layer.damage[k];
                 let ck = self.world.cloud_layer.mass_m[k];
+                let dk = self.world.ice_layer.damage[k];
                 if hk < h_min { h_min = hk; }
                 if hk > h_max { h_max = hk; }
                 if ik < i_min { i_min = ik; }
                 if ik > i_max { i_max = ik; }
-                if dk < d_min { d_min = dk; }
-                if dk > d_max { d_max = dk; }
                 if ck < c_min { c_min = ck; }
                 if ck > c_max { c_max = ck; }
+                if dk < d_min { d_min = dk; }
+                if dk > d_max { d_max = dk; }
                 ix += step;
             }
             iz += step;
         }
-        // Fiber splits when the coarse block cannot close over wave, solid-front, crack, or cloud gradients
-        (h_max - h_min) > 2.2
-            || (i_max - i_min) > 0.35
-            || (d_max - d_min) > 0.14
-            || (c_max - c_min) > 0.12
+        // Half-spread = L_inf deviation from block midpoint (all in meters of water equivalent)
+        let defect_m = 0.5 * ((h_max - h_min) + (i_max - i_min) + (c_max - c_min) + (i_max.min(2.0)) * (d_max - d_min));
+        (defect_m as f64) > CLOSURE_DEFECT_BUDGET_M
     }
 
     fn position(&self, cell: usize) -> [f64; 2] {
@@ -296,15 +335,35 @@ pub struct KmWorld {
     pub ice: Vec<f32>,
     /// Invisible airborne vapor equivalent depth (m) in the `500 m` air half.
     pub vapor: Vec<f32>,
-    /// Live microscopic NPT holon probe (`N = 64` mW molecules — zero hardcoded EOS!).
+    /// Live microscopic NPT holon probes (`N = 128` primary + `N = 64` independent redundant witness).
     pub micro_probe: MwSim,
+    pub micro_probe_b: MwSim,
     /// Latest certified (EMA-smoothed, noise-free) microscopic EOS reading from `micro_probe`.
     pub eos: MicroEosReading,
     /// Running statistical standard error of `eos.rho_rel_fluid` (live EOS certificate!).
     pub eos_rho_std: f64,
+    /// Inter-probe EOS disagreement `|rho_A - rho_B|` (finite-size remainder near phase boundaries).
+    pub eos_probe_disagreement: f64,
+    /// True when the two independent probes disagree beyond budget (`|Δρ| > 0.12`, `|Δsolid_order| > 0.25`,
+    /// or `phase_code` mismatch, or non-finite — refused by name!).
+    pub eos_refused: bool,
     /// Dynamic coarse-grained holon block size `b in {1, 2, 4, 8, 16, 32}` at each fine cell
     /// computed via `holon_closure::edge::Edge::sweep`!
     pub holon_b: Vec<u8>,
+    /// 8×8 = 64 coarse shards (each 32×32 = 1,024 fine cells): certified coarse-holon state!
+    pub shard_certified: [bool; 64],
+    /// Measured coarse-vs-fine closure defect (meters) per 32×32 shard.
+    pub shard_closure_defect_m: [f64; 64],
+    /// Two-sided Gauss-law flux residual `|Delta M_own - Delta M_nbr|` (Mt) per 32×32 shard.
+    pub shard_gauss_err_mt: [f64; 64],
+    /// Per-shard `f64` sub-ULP mass carry-over (m * cells) preventing `f32` rounding drift on coarse shards.
+    shard_h_rem: [f64; 64],
+    /// Number of 32×32 shards currently running as ONE certified coarse holon (skipping interior FVM/fine physics).
+    pub certified_coarse_shards: usize,
+    /// Max coarse-vs-fine closure defect across all 64 shards (m).
+    pub max_closure_defect_m: f64,
+    /// Max two-sided Gauss-law flux residual across all 64 shards (Mt) — replaces vacuous reorder fold!
+    pub gauss_flux_err_mt: f64,
     /// Pre-allocated `holon_closure::phase::ComponentFinder` (`EDGE-0` cluster holon tracker).
     comp_finder: ComponentFinder,
     /// Environmental controls
@@ -349,11 +408,52 @@ pub struct KmWorld {
 }
 
 impl KmWorld {
+    fn eos_probes_disagree(a: &MicroEosReading, b: &MicroEosReading) -> (f64, bool) {
+        if !a.rho_rel_fluid.is_finite()
+            || !b.rho_rel_fluid.is_finite()
+            || !a.solid_order.is_finite()
+            || !b.solid_order.is_finite()
+        {
+            return (f64::NAN, true);
+        }
+        let d_rho = (a.rho_rel_fluid - b.rho_rel_fluid).abs();
+        let d_ord = (a.solid_order - b.solid_order).abs();
+        let refused = d_rho > EOS_DISAGREE_BUDGET || d_ord > 0.25 || a.phase_code != b.phase_code;
+        (d_rho, refused)
+    }
+
     pub fn new(temp_k: f64) -> Self {
         let t0 = temp_k.clamp(150.0, 700.0) as f32;
         let mut probe = MwSim::new(128, t0 as f64);
-        // Pre-equilibrate 24 NPT steps so the microscopic EOS starts smooth & noise-free!
-        let eos = probe.probe_step(t0 as f64, 1.0, 24);
+        let mut probe_b = MwSim::new(64, (t0 as f64 + 12.0).clamp(150.0, 700.0));
+        // Pre-equilibrate 24 NPT steps on BOTH independent probes so the microscopic EOS
+        // starts smooth, noise-free, and redundantly cross-checked!
+        let eos_a = probe.probe_step(t0 as f64, 1.0, 24);
+        let eos_b = probe_b.probe_step(t0 as f64, 1.0, 24);
+        let (eos_dis, eos_ref) = Self::eos_probes_disagree(&eos_a, &eos_b);
+        let mut eos = if eos_a.rho_rel_fluid.is_finite() {
+            eos_a
+        } else if eos_b.rho_rel_fluid.is_finite() {
+            eos_b
+        } else {
+            MicroEosReading {
+                rho_g_cm3: 1.0,
+                rho_rel_fluid: 1.0,
+                solid_order: 0.0,
+                coord_mean: 4.0,
+                cohesive_ratio: 10.0,
+                p_inst_atm: 1.0,
+                molar_mass_kg: 0.018_015_28,
+                phase_code: 1,
+            }
+        };
+        if !eos_ref {
+            eos.rho_g_cm3 = 0.5 * (eos_a.rho_g_cm3 + eos_b.rho_g_cm3);
+            eos.rho_rel_fluid = 0.5 * (eos_a.rho_rel_fluid + eos_b.rho_rel_fluid);
+            eos.solid_order = 0.5 * (eos_a.solid_order + eos_b.solid_order);
+            eos.coord_mean = 0.5 * (eos_a.coord_mean + eos_b.coord_mean);
+            eos.cohesive_ratio = 0.5 * (eos_a.cohesive_ratio + eos_b.cohesive_ratio);
+        }
         let mut w = Self {
             h: vec![EQ_DEPTH_M; GRID_CELLS],
             hu: vec![0.0; GRID_CELLS],
@@ -364,9 +464,19 @@ impl KmWorld {
             ice: vec![0.0; GRID_CELLS],
             vapor: vec![0.0; GRID_CELLS],
             micro_probe: probe,
+            micro_probe_b: probe_b,
             eos,
             eos_rho_std: 0.0,
+            eos_probe_disagreement: eos_dis,
+            eos_refused: eos_ref,
             holon_b: vec![32; GRID_CELLS],
+            shard_certified: [false; NUM_SHARDS],
+            shard_closure_defect_m: [0.0; NUM_SHARDS],
+            shard_gauss_err_mt: [0.0; NUM_SHARDS],
+            shard_h_rem: [0.0; NUM_SHARDS],
+            certified_coarse_shards: 0,
+            max_closure_defect_m: 0.0,
+            gauss_flux_err_mt: 0.0,
             comp_finder: ComponentFinder::new(),
             target_temp_k: t0 as f64,
             pressure_atm: 1.0,
@@ -441,6 +551,7 @@ impl KmWorld {
     /// and pre-equilibrate 24 NPT steps for noise-free EOS (zero hardcoded phase curves!).
     pub fn set_substance(&mut self, id: u32) {
         self.micro_probe.set_species(id);
+        self.micro_probe_b.set_species(id);
         let t_init = match id {
             1 => 1750.0, // molten Silicon
             2 => 90.0,   // liquid Argon
@@ -455,17 +566,48 @@ impl KmWorld {
         self.ice_layer.damage.fill(0.0);
         self.cloud_layer.mass_m.fill(0.0);
         self.vapor.fill(0.0);
-        self.eos = self.micro_probe.probe_step(t_init, self.pressure_atm, 24);
+        self.shard_certified.fill(false);
+        self.shard_h_rem.fill(0.0);
+        self.certified_coarse_shards = 0;
+        let eos_a = self.micro_probe.probe_step(t_init, self.pressure_atm, 24);
+        let eos_b = self.micro_probe_b.probe_step(t_init, self.pressure_atm, 24);
+        let (eos_dis, eos_ref) = Self::eos_probes_disagree(&eos_a, &eos_b);
+        self.eos_probe_disagreement = eos_dis;
+        self.eos_refused = eos_ref;
+        if !self.eos_refused {
+            self.eos = eos_a;
+            self.eos.rho_g_cm3 = 0.5 * (eos_a.rho_g_cm3 + eos_b.rho_g_cm3);
+            self.eos.rho_rel_fluid = 0.5 * (eos_a.rho_rel_fluid + eos_b.rho_rel_fluid);
+            self.eos.solid_order = 0.5 * (eos_a.solid_order + eos_b.solid_order);
+            self.eos.coord_mean = 0.5 * (eos_a.coord_mean + eos_b.coord_mean);
+            self.eos.cohesive_ratio = 0.5 * (eos_a.cohesive_ratio + eos_b.cohesive_ratio);
+        } else if eos_a.rho_rel_fluid.is_finite() {
+            self.eos = eos_a;
+        }
         self.eos_rho_std = 0.0;
         self.update_telemetry();
     }
 
+    #[inline]
+    fn consensus_eps_coh(&self) -> f64 {
+        let eps_ratio = self.micro_probe.species.eps / 6.189;
+        let coh_a = (-self.micro_probe.pot_kcal * eps_ratio) / self.micro_probe.n.max(1) as f64;
+        let coh_b = (-self.micro_probe_b.pot_kcal * eps_ratio) / self.micro_probe_b.n.max(1) as f64;
+        let coh = if coh_a.is_finite() && coh_b.is_finite() {
+            0.5 * (coh_a + coh_b)
+        } else if coh_a.is_finite() {
+            coh_a
+        } else {
+            coh_b
+        };
+        coh.clamp(0.15, 160.0)
+    }
+
     /// Measured effective boiling temperature proxy derived purely from the live microscopic
-    /// cohesive potential `|E_pot|/N` and `live_pressure_atm` (works for H2O, Si, Ar, CO2, Fe, Au!).
+    /// cohesive potential `|E_pot|/N` (averaged across both independent probes) and `live_pressure_atm`.
     #[inline]
     pub fn t_boil_k(&self) -> f64 {
-        let eps_ratio = self.micro_probe.species.eps / 6.189;
-        let eps_coh = ((-self.micro_probe.pot_kcal * eps_ratio) / self.micro_probe.n.max(1) as f64).clamp(0.15, 160.0);
+        let eps_coh = self.consensus_eps_coh();
         let p = self.live_pressure_atm.clamp(0.0005, 100_000.0);
         // Trouton-Clausius-Clapeyron relation calibrated to live mW cohesive energy (H2O @ 1 atm -> 373 K!)
         let inv_t = (0.001_987_204 * (12.8 - p.ln()).max(1.5)) / (eps_coh * 1.32);
@@ -475,8 +617,7 @@ impl KmWorld {
     /// Measured effective melting temperature proxy from live microscopic cohesive energy & density!
     #[inline]
     pub fn t_melt_k(&self) -> f64 {
-        let eps_ratio = self.micro_probe.species.eps / 6.189;
-        let eps_coh = ((-self.micro_probe.pot_kcal * eps_ratio) / self.micro_probe.n.max(1) as f64).clamp(0.15, 160.0);
+        let eps_coh = self.consensus_eps_coh();
         // Lindemann cohesive-energy melting proxy calibrated to live mW (H2O @ 1 atm -> 273 K!)
         let base_tm = (eps_coh * 37.9).clamp(40.0, 2600.0);
         let dv_sign = (self.eos.rho_rel_fluid - 1.0).clamp(-0.15, 0.75);
@@ -484,8 +625,8 @@ impl KmWorld {
         (base_tm + dv_sign * p_gpa * 110.0).clamp(35.0, 3200.0)
     }
 
-    /// Plant a thin surface condensed nucleation seed at `(cx, cz)`.
-    pub fn seed_ice(&mut self, cx: usize, cz: usize) {
+    /// Internal ice-seed writer (no telemetry pass — safe to call before substep initialization).
+    fn seed_ice_cells_only(&mut self, cx: usize, cz: usize) {
         let cx = cx.min(GRID_N - 1);
         let cz = cz.min(GRID_N - 1);
         for iz in cz.saturating_sub(5)..=(cz + 5).min(GRID_N - 1) {
@@ -499,9 +640,18 @@ impl KmWorld {
                     self.ice_layer.mass_m[k] = self.ice_layer.mass_m[k].max(3.5 * prof);
                     self.ice[k] = (self.ice_layer.mass_m[k] * 0.5).clamp(0.0, 1.0);
                     self.ice_layer.damage[k] = 0.0;
+                    // Decertify ALL shards touched by the radius-5 disc!
+                    let s = (iz / SHARD_B) * SHARDS_N + (ix / SHARD_B);
+                    self.shard_certified[s] = false;
                 }
             }
         }
+        self.certified_coarse_shards = self.shard_certified.iter().filter(|&&c| c).count();
+    }
+
+    /// Plant a thin surface condensed nucleation seed at `(cx, cz)`.
+    pub fn seed_ice(&mut self, cx: usize, cz: usize) {
+        self.seed_ice_cells_only(cx, cz);
         self.update_telemetry();
     }
 
@@ -511,6 +661,11 @@ impl KmWorld {
         let az = az as f32;
         self.slosh_ax = (self.slosh_ax + ax).clamp(-22.0, 22.0);
         self.slosh_az = (self.slosh_az + az).clamp(-22.0, 22.0);
+        // Any lateral momentum impulse invalidates coarse certification until re-verified!
+        if ax.abs() > 1e-4 || az.abs() > 1e-4 {
+            self.shard_certified.fill(false);
+            self.certified_coarse_shards = 0;
+        }
         let inv_n = 1.0f32 / GRID_N as f32;
         for iz in 0..GRID_N {
             let cz = (((iz as f32 + 0.5) * inv_n - 0.5) * std::f32::consts::PI).cos();
@@ -550,22 +705,34 @@ impl KmWorld {
         let tilt_az = g_mag * self.tilt_z.sin() as f32;
         let t_target = self.target_temp_k as f32;
 
-        // Advance the embedded N=128 microscopic NPT holon probe and EMA-smooth the EOS reading
-        // so density & bond order are noise-free (zero spurious float<->sink jitter!) while
-        // tracking live statistical uncertainty `eos_rho_std`!
-        let raw = self
+        // Advance BOTH independent microscopic NPT holon probes (N=128 primary + N=64 witness).
+        // Accept EOS consensus only when they agree within `EOS_DISAGREE_BUDGET`; otherwise refuse by name!
+        let raw_a = self
             .micro_probe
             .probe_step(self.mean_temp_k, self.live_pressure_atm, 3);
-        const ALPHA: f64 = 0.08;
-        let d_rho = raw.rho_rel_fluid - self.eos.rho_rel_fluid;
-        self.eos_rho_std = ((1.0 - ALPHA) * self.eos_rho_std * self.eos_rho_std + ALPHA * d_rho * d_rho).sqrt();
-        self.eos.rho_g_cm3 += ALPHA * (raw.rho_g_cm3 - self.eos.rho_g_cm3);
-        self.eos.rho_rel_fluid += ALPHA * d_rho;
-        self.eos.solid_order += ALPHA * (raw.solid_order - self.eos.solid_order);
-        self.eos.coord_mean += ALPHA * (raw.coord_mean - self.eos.coord_mean);
-        self.eos.cohesive_ratio += ALPHA * (raw.cohesive_ratio - self.eos.cohesive_ratio);
-        self.eos.p_inst_atm = raw.p_inst_atm;
-        self.eos.phase_code = raw.phase_code;
+        let raw_b = self
+            .micro_probe_b
+            .probe_step(self.mean_temp_k, self.live_pressure_atm, 3);
+        let (eos_dis, eos_ref) = Self::eos_probes_disagree(&raw_a, &raw_b);
+        self.eos_probe_disagreement = eos_dis;
+        self.eos_refused = eos_ref;
+        if !self.eos_refused {
+            const ALPHA: f64 = 0.08;
+            let raw_rho_rel = 0.5 * (raw_a.rho_rel_fluid + raw_b.rho_rel_fluid);
+            let raw_rho_g = 0.5 * (raw_a.rho_g_cm3 + raw_b.rho_g_cm3);
+            let raw_solid = 0.5 * (raw_a.solid_order + raw_b.solid_order);
+            let raw_coord = 0.5 * (raw_a.coord_mean + raw_b.coord_mean);
+            let raw_coh = 0.5 * (raw_a.cohesive_ratio + raw_b.cohesive_ratio);
+            let d_rho = raw_rho_rel - self.eos.rho_rel_fluid;
+            self.eos_rho_std = ((1.0 - ALPHA) * self.eos_rho_std * self.eos_rho_std + ALPHA * d_rho * d_rho).sqrt();
+            self.eos.rho_g_cm3 += ALPHA * (raw_rho_g - self.eos.rho_g_cm3);
+            self.eos.rho_rel_fluid += ALPHA * d_rho;
+            self.eos.solid_order += ALPHA * (raw_solid - self.eos.solid_order);
+            self.eos.coord_mean += ALPHA * (raw_coord - self.eos.coord_mean);
+            self.eos.cohesive_ratio += ALPHA * (raw_coh - self.eos.cohesive_ratio);
+            self.eos.p_inst_atm = 0.5 * (raw_a.p_inst_atm + raw_b.p_inst_atm);
+            self.eos.phase_code = raw_a.phase_code;
+        }
 
         let t_boil = self.t_boil_k() as f32;
         let t_melt = self.t_melt_k() as f32;
@@ -574,338 +741,750 @@ impl KmWorld {
         let near_tp = t_boil <= t_melt + 4.0;
         let below_tp = t_boil <= t_melt + 0.5;
         let supercrit = self.eos.cohesive_ratio < 0.85 && self.live_pressure_atm > 180.0;
+        let cell_area = (DX_M as f64) * (DX_M as f64);
+        let inv_shard_cells = 1.0f64 / ((SHARD_B * SHARD_B) as f64);
+        let mut step_max_gauss_mt = 0.0f64;
+        let mut step_shard_gauss_mt = [0.0f64; NUM_SHARDS];
 
         for _ in 0..n_sub {
-            for k in 0..GRID_CELLS {
-                let hk = self.h[k].max(1.0);
-                let inv_h = 1.0 / hk;
-                self.u_buf[k] = self.hu[k] * inv_h;
-                self.v_buf[k] = self.hv[k] * inv_h;
-                self.c_buf[k] = (g_eff * hk).sqrt();
+            // Spontaneous nucleation BEFORE run_coarse / *_next setup so all touched shards
+            // decertify cleanly with zero stale-buffer corruption or mid-substep telemetry calls!
+            let micro_ordered = self.eos.solid_order > 0.55 || (self.mean_temp_k as f32) < (t_melt - 35.0);
+            if self.mean_ice < 0.0005 && (micro_ordered || (near_tp && (self.mean_temp_k as f32) <= t_melt + 1.5)) {
+                let sx = (self.steps as usize * 37 + 41) % (GRID_N - 48) + 24;
+                let sz = (self.steps as usize * 53 + 67) % (GRID_N - 48) + 24;
+                self.seed_ice_cells_only(sx, sz);
             }
 
-            self.h_next.copy_from_slice(&self.h);
-            self.hu_next.copy_from_slice(&self.hu);
-            self.hv_next.copy_from_slice(&self.hv);
+            // Re-verify coarse-vs-fine commuting-square closure every 8 steps (or if none certified yet)
+            let verify_closure = (self.steps % 8 == 0) || self.certified_coarse_shards == 0;
+            let mut run_coarse = [false; NUM_SHARDS];
+            if !verify_closure {
+                for s in 0..NUM_SHARDS {
+                    run_coarse[s] = self.shard_certified[s];
+                }
+            }
 
-            // 1. CONSERVATIVE X-FACE WATER FVM FLUXES
+            // Record per-shard pre-step total mass (for two-sided Gauss-law flux check)
+            // and pre-step coarse means (for commuting-square T_coarse(v(x)) verification).
+            let mut shard_mass_before = [0.0f64; NUM_SHARDS];
+            let mut h_bar = [0.0f64; NUM_SHARDS];
+            let mut hu_bar = [0.0f64; NUM_SHARDS];
+            let mut hv_bar = [0.0f64; NUM_SHARDS];
+            for sz in 0..SHARDS_N {
+                let z0 = sz * SHARD_B;
+                for sx in 0..SHARDS_N {
+                    let s = sz * SHARDS_N + sx;
+                    let x0 = sx * SHARD_B;
+                    if run_coarse[s] {
+                        let k0 = z0 * GRID_N + x0;
+                        let hk = self.h[k0].max(1.0);
+                        let inv_h = 1.0 / hk;
+                        let uc = self.hu[k0] * inv_h;
+                        let vc = self.hv[k0] * inv_h;
+                        let cc = (g_eff * hk).sqrt();
+                        let m0 = self.h[k0] as f64 + self.vapor[k0] as f64 + self.cloud_layer.mass_m[k0] as f64;
+                        shard_mass_before[s] = m0 * (SHARD_B * SHARD_B) as f64;
+                        h_bar[s] = self.h[k0] as f64;
+                        hu_bar[s] = self.hu[k0] as f64;
+                        hv_bar[s] = self.hv[k0] as f64;
+                        for iz in z0..(z0 + SHARD_B) {
+                            let row = iz * GRID_N + x0;
+                            self.u_buf[row..(row + SHARD_B)].fill(uc);
+                            self.v_buf[row..(row + SHARD_B)].fill(vc);
+                            self.c_buf[row..(row + SHARD_B)].fill(cc);
+                        }
+                    } else {
+                        let mut m_sum = 0.0f64;
+                        let mut hs = 0.0f64;
+                        let mut hus = 0.0f64;
+                        let mut hvs = 0.0f64;
+                        for iz in z0..(z0 + SHARD_B) {
+                            let row = iz * GRID_N;
+                            for ix in x0..(x0 + SHARD_B) {
+                                let k = row + ix;
+                                let hk = self.h[k].max(1.0);
+                                let inv_h = 1.0 / hk;
+                                self.u_buf[k] = self.hu[k] * inv_h;
+                                self.v_buf[k] = self.hv[k] * inv_h;
+                                self.c_buf[k] = (g_eff * hk).sqrt();
+                                m_sum += self.h[k] as f64 + self.vapor[k] as f64 + self.cloud_layer.mass_m[k] as f64;
+                                hs += self.h[k] as f64;
+                                hus += self.hu[k] as f64;
+                                hvs += self.hv[k] as f64;
+                            }
+                        }
+                        shard_mass_before[s] = m_sum;
+                        h_bar[s] = hs * inv_shard_cells;
+                        hu_bar[s] = hus * inv_shard_cells;
+                        hv_bar[s] = hvs * inv_shard_cells;
+                    }
+                }
+            }
+
+            // Only copy fine-stepped shards into *_next; certified coarse shards overwrite via slice::fill.
+            for sz in 0..SHARDS_N {
+                let z0 = sz * SHARD_B;
+                for sx in 0..SHARDS_N {
+                    let s = sz * SHARDS_N + sx;
+                    if !run_coarse[s] {
+                        let x0 = sx * SHARD_B;
+                        for iz in z0..(z0 + SHARD_B) {
+                            let r = iz * GRID_N + x0;
+                            self.h_next[r..(r + SHARD_B)].copy_from_slice(&self.h[r..(r + SHARD_B)]);
+                            self.hu_next[r..(r + SHARD_B)].copy_from_slice(&self.hu[r..(r + SHARD_B)]);
+                            self.hv_next[r..(r + SHARD_B)].copy_from_slice(&self.hv[r..(r + SHARD_B)]);
+                        }
+                    }
+                }
+            }
+
+            // Two-sided Gauss-law shard boundary flux accumulators + coarse holon boundary deltas
+            let mut shard_flux_net = [0.0f64; NUM_SHARDS];
+            let mut coarse_dh = [0.0f64; NUM_SHARDS];
+            let mut coarse_dhu = [0.0f64; NUM_SHARDS];
+            let mut coarse_dhv = [0.0f64; NUM_SHARDS];
+            let mut coarse_dvap = [0.0f64; NUM_SHARDS];
+            let mut coarse_dcl = [0.0f64; NUM_SHARDS];
+
+            // 1. CONSERVATIVE X-FACE WATER FVM FLUXES (interior faces SKIPPED inside certified coarse shards!)
             for iz in 0..GRID_N {
                 let row = iz * GRID_N;
-                for ix in 0..(GRID_N - 1) {
-                    let kl = row + ix;
-                    let kr = kl + 1;
-                    let hl = self.h[kl];
-                    let hr = self.h[kr];
-                    let ul = self.u_buf[kl];
-                    let ur = self.u_buf[kr];
-                    let vl = self.v_buf[kl];
-                    let vr = self.v_buf[kr];
-                    let smax = (ul.abs() + self.c_buf[kl]).max(ur.abs() + self.c_buf[kr]).max(0.5);
+                let sz = iz / SHARD_B;
+                for sx in 0..SHARDS_N {
+                    let s_l = sz * SHARDS_N + sx;
+                    let x0 = sx * SHARD_B;
+                    let x_end = x0 + SHARD_B - 1;
+                    // Interior X-faces of shard s_l: skipped completely when certified coarse!
+                    if !run_coarse[s_l] {
+                        for ix in x0..x_end {
+                            let kl = row + ix;
+                            let kr = kl + 1;
+                            let hl = self.h[kl];
+                            let hr = self.h[kr];
+                            let ul = self.u_buf[kl];
+                            let ur = self.u_buf[kr];
+                            let vl = self.v_buf[kl];
+                            let vr = self.v_buf[kr];
+                            let smax = (ul.abs() + self.c_buf[kl]).max(ur.abs() + self.c_buf[kr]).max(0.5);
 
-                    let df_h = half_lam * ((self.hu[kl] + self.hu[kr]) - smax * (hr - hl));
-                    let df_hu = half_lam * ((hl * ul * ul + half_g * hl * hl + hr * ur * ur + half_g * hr * hr)
-                        - smax * (self.hu[kr] - self.hu[kl]));
-                    let df_hv = half_lam * ((hl * ul * vl + hr * ur * vr) - smax * (self.hv[kr] - self.hv[kl]));
+                            let df_h = half_lam * ((self.hu[kl] + self.hu[kr]) - smax * (hr - hl));
+                            let df_hu = half_lam * ((hl * ul * ul + half_g * hl * hl + hr * ur * ur + half_g * hr * hr)
+                                - smax * (self.hu[kr] - self.hu[kl]));
+                            let df_hv = half_lam * ((hl * ul * vl + hr * ur * vr) - smax * (self.hv[kr] - self.hv[kl]));
 
-                    self.h_next[kl] -= df_h;
-                    self.h_next[kr] += df_h;
-                    self.hu_next[kl] -= df_hu;
-                    self.hu_next[kr] += df_hu;
-                    self.hv_next[kl] -= df_hv;
-                    self.hv_next[kr] += df_hv;
+                            self.h_next[kl] -= df_h;
+                            self.h_next[kr] += df_h;
+                            self.hu_next[kl] -= df_hu;
+                            self.hu_next[kr] += df_hu;
+                            self.hv_next[kl] -= df_hv;
+                            self.hv_next[kr] += df_hv;
+                        }
+                    }
+                    // Shard boundary X-face between s_l and s_r = s_l + 1 (always evaluated for Gauss ledger!)
+                    if sx + 1 < SHARDS_N {
+                        let s_r = s_l + 1;
+                        let kl = row + x_end;
+                        let kr = kl + 1;
+                        let hl = self.h[kl];
+                        let hr = self.h[kr];
+                        let ul = self.u_buf[kl];
+                        let ur = self.u_buf[kr];
+                        let vl = self.v_buf[kl];
+                        let vr = self.v_buf[kr];
+                        let smax = (ul.abs() + self.c_buf[kl]).max(ur.abs() + self.c_buf[kr]).max(0.5);
+
+                        let df_h = half_lam * ((self.hu[kl] + self.hu[kr]) - smax * (hr - hl));
+                        let df_hu = half_lam * ((hl * ul * ul + half_g * hl * hl + hr * ur * ur + half_g * hr * hr)
+                            - smax * (self.hu[kr] - self.hu[kl]));
+                        let df_hv = half_lam * ((hl * ul * vl + hr * ur * vr) - smax * (self.hv[kr] - self.hv[kl]));
+
+                        shard_flux_net[s_l] -= df_h as f64;
+                        shard_flux_net[s_r] += df_h as f64;
+                        if run_coarse[s_l] {
+                            coarse_dh[s_l] -= df_h as f64;
+                            coarse_dhu[s_l] -= df_hu as f64;
+                            coarse_dhv[s_l] -= df_hv as f64;
+                        } else {
+                            self.h_next[kl] -= df_h;
+                            self.hu_next[kl] -= df_hu;
+                            self.hv_next[kl] -= df_hv;
+                        }
+                        if run_coarse[s_r] {
+                            coarse_dh[s_r] += df_h as f64;
+                            coarse_dhu[s_r] += df_hu as f64;
+                            coarse_dhv[s_r] += df_hv as f64;
+                        } else {
+                            self.h_next[kr] += df_h;
+                            self.hu_next[kr] += df_hu;
+                            self.hv_next[kr] += df_hv;
+                        }
+                    }
                 }
                 let k0 = row;
                 let kn = row + GRID_N - 1;
-                self.hu_next[k0] += lam * half_g * self.h[k0] * self.h[k0];
-                self.hu_next[kn] -= lam * half_g * self.h[kn] * self.h[kn];
+                let s0 = sz * SHARDS_N;
+                let sn = s0 + SHARDS_N - 1;
+                let p0 = lam * half_g * self.h[k0] * self.h[k0];
+                let pn = lam * half_g * self.h[kn] * self.h[kn];
+                if run_coarse[s0] {
+                    coarse_dhu[s0] += p0 as f64;
+                } else {
+                    self.hu_next[k0] += p0;
+                }
+                if run_coarse[sn] {
+                    coarse_dhu[sn] -= pn as f64;
+                } else {
+                    self.hu_next[kn] -= pn;
+                }
             }
 
-            // 2. CONSERVATIVE Z-FACE WATER FVM FLUXES
-            for iz in 0..(GRID_N - 1) {
-                let row0 = iz * GRID_N;
-                let row1 = row0 + GRID_N;
-                for ix in 0..GRID_N {
-                    let kd = row0 + ix;
-                    let ku = row1 + ix;
-                    let hd = self.h[kd];
-                    let hu_d = self.h[ku];
-                    let ud = self.u_buf[kd];
-                    let uu = self.u_buf[ku];
-                    let vd = self.v_buf[kd];
-                    let vu = self.v_buf[ku];
-                    let smax = (vd.abs() + self.c_buf[kd]).max(vu.abs() + self.c_buf[ku]).max(0.5);
+            // 2. CONSERVATIVE Z-FACE WATER FVM FLUXES (interior faces SKIPPED inside certified coarse shards!)
+            for sz in 0..SHARDS_N {
+                let z0 = sz * SHARD_B;
+                let z_end = z0 + SHARD_B - 1;
+                for iz in z0..z_end {
+                    let row0 = iz * GRID_N;
+                    let row1 = row0 + GRID_N;
+                    for sx in 0..SHARDS_N {
+                        let s = sz * SHARDS_N + sx;
+                        if run_coarse[s] {
+                            continue;
+                        }
+                        let x0 = sx * SHARD_B;
+                        for ix in x0..(x0 + SHARD_B) {
+                            let kd = row0 + ix;
+                            let ku = row1 + ix;
+                            let hd = self.h[kd];
+                            let hu_d = self.h[ku];
+                            let ud = self.u_buf[kd];
+                            let uu = self.u_buf[ku];
+                            let vd = self.v_buf[kd];
+                            let vu = self.v_buf[ku];
+                            let smax = (vd.abs() + self.c_buf[kd]).max(vu.abs() + self.c_buf[ku]).max(0.5);
 
-                    let dg_h = half_lam * ((self.hv[kd] + self.hv[ku]) - smax * (hu_d - hd));
-                    let dg_hu = half_lam * ((hd * ud * vd + hu_d * uu * vu) - smax * (self.hu[ku] - self.hu[kd]));
-                    let dg_hv = half_lam * ((hd * vd * vd + half_g * hd * hd + hu_d * vu * vu + half_g * hu_d * hu_d)
-                        - smax * (self.hv[ku] - self.hv[kd]));
+                            let dg_h = half_lam * ((self.hv[kd] + self.hv[ku]) - smax * (hu_d - hd));
+                            let dg_hu = half_lam * ((hd * ud * vd + hu_d * uu * vu) - smax * (self.hu[ku] - self.hu[kd]));
+                            let dg_hv = half_lam * ((hd * vd * vd + half_g * hd * hd + hu_d * vu * vu + half_g * hu_d * hu_d)
+                                - smax * (self.hv[ku] - self.hv[kd]));
 
-                    self.h_next[kd] -= dg_h;
-                    self.h_next[ku] += dg_h;
-                    self.hu_next[kd] -= dg_hu;
-                    self.hu_next[ku] += dg_hu;
-                    self.hv_next[kd] -= dg_hv;
-                    self.hv_next[ku] += dg_hv;
+                            self.h_next[kd] -= dg_h;
+                            self.h_next[ku] += dg_h;
+                            self.hu_next[kd] -= dg_hu;
+                            self.hu_next[ku] += dg_hu;
+                            self.hv_next[kd] -= dg_hv;
+                            self.hv_next[ku] += dg_hv;
+                        }
+                    }
+                }
+                // Shard boundary Z-face between sz and sz + 1
+                if sz + 1 < SHARDS_N {
+                    let row0 = z_end * GRID_N;
+                    let row1 = row0 + GRID_N;
+                    for sx in 0..SHARDS_N {
+                        let s_d = sz * SHARDS_N + sx;
+                        let s_u = (sz + 1) * SHARDS_N + sx;
+                        let x0 = sx * SHARD_B;
+                        for ix in x0..(x0 + SHARD_B) {
+                            let kd = row0 + ix;
+                            let ku = row1 + ix;
+                            let hd = self.h[kd];
+                            let hu_d = self.h[ku];
+                            let ud = self.u_buf[kd];
+                            let uu = self.u_buf[ku];
+                            let vd = self.v_buf[kd];
+                            let vu = self.v_buf[ku];
+                            let smax = (vd.abs() + self.c_buf[kd]).max(vu.abs() + self.c_buf[ku]).max(0.5);
+
+                            let dg_h = half_lam * ((self.hv[kd] + self.hv[ku]) - smax * (hu_d - hd));
+                            let dg_hu = half_lam * ((hd * ud * vd + hu_d * uu * vu) - smax * (self.hu[ku] - self.hu[kd]));
+                            let dg_hv = half_lam * ((hd * vd * vd + half_g * hd * hd + hu_d * vu * vu + half_g * hu_d * hu_d)
+                                - smax * (self.hv[ku] - self.hv[kd]));
+
+                            shard_flux_net[s_d] -= dg_h as f64;
+                            shard_flux_net[s_u] += dg_h as f64;
+                            if run_coarse[s_d] {
+                                coarse_dh[s_d] -= dg_h as f64;
+                                coarse_dhu[s_d] -= dg_hu as f64;
+                                coarse_dhv[s_d] -= dg_hv as f64;
+                            } else {
+                                self.h_next[kd] -= dg_h;
+                                self.hu_next[kd] -= dg_hu;
+                                self.hv_next[kd] -= dg_hv;
+                            }
+                            if run_coarse[s_u] {
+                                coarse_dh[s_u] += dg_h as f64;
+                                coarse_dhu[s_u] += dg_hu as f64;
+                                coarse_dhv[s_u] += dg_hv as f64;
+                            } else {
+                                self.h_next[ku] += dg_h;
+                                self.hu_next[ku] += dg_hu;
+                                self.hv_next[ku] += dg_hv;
+                            }
+                        }
+                    }
                 }
             }
             for ix in 0..GRID_N {
                 let k0 = ix;
                 let kn = (GRID_N - 1) * GRID_N + ix;
-                self.hv_next[k0] += lam * half_g * self.h[k0] * self.h[k0];
-                self.hv_next[kn] -= lam * half_g * self.h[kn] * self.h[kn];
-            }
-
-            // Spontaneous nucleation driven by live microscopic order or deep supercooling!
-            let micro_ordered = self.eos.solid_order > 0.55 || (self.mean_temp_k as f32) < (t_melt - 35.0);
-            if self.mean_ice < 0.0005 && (micro_ordered || (near_tp && (self.mean_temp_k as f32) <= t_melt + 1.5)) {
-                let sx = (self.steps as usize * 37 + 41) % (GRID_N - 48) + 24;
-                let sz = (self.steps as usize * 53 + 67) % (GRID_N - 48) + 24;
-                self.seed_ice(sx, sz);
+                let sx = ix / SHARD_B;
+                let s0 = sx;
+                let sn = (SHARDS_N - 1) * SHARDS_N + sx;
+                let p0 = lam * half_g * self.h[k0] * self.h[k0];
+                let pn = lam * half_g * self.h[kn] * self.h[kn];
+                if run_coarse[s0] {
+                    coarse_dhv[s0] += p0 as f64;
+                } else {
+                    self.hv_next[k0] += p0;
+                }
+                if run_coarse[sn] {
+                    coarse_dhv[sn] -= pn as f64;
+                } else {
+                    self.hv_next[kn] -= pn;
+                }
             }
 
             // 3. DRY CONSERVATIVE ADVECTION for BOTH ocean condensed layer AND sky clouds/cirrus
+            let mut coarse_dice = [0.0f64; NUM_SHARDS];
             if self.mean_ice_thick_m > 1e-4 {
-                self.ice_layer
-                    .advect_conservative(&self.u_buf, &self.v_buf, lam, 1.0, 0.18, 0.72, 0.025);
+                self.ice_layer.advect_conservative(
+                    &self.u_buf,
+                    &self.v_buf,
+                    lam,
+                    1.0,
+                    0.18,
+                    0.72,
+                    0.025,
+                    Some(&mut coarse_dice),
+                );
             } else {
                 self.ice_layer.begin_advect();
             }
             if self.mean_cloud_m > 1e-4 {
-                self.cloud_layer
-                    .advect_conservative(&self.u_buf, &self.v_buf, lam, -0.65, 0.45, 0.50, 0.004);
+                let mut cloud_sflux = [0.0f64; NUM_SHARDS];
+                self.cloud_layer.advect_conservative(
+                    &self.u_buf,
+                    &self.v_buf,
+                    lam,
+                    -0.65,
+                    0.45,
+                    0.50,
+                    0.004,
+                    Some(&mut cloud_sflux),
+                );
+                for s in 0..NUM_SHARDS {
+                    shard_flux_net[s] += cloud_sflux[s];
+                    coarse_dcl[s] += cloud_sflux[s];
+                }
             } else {
                 self.cloud_layer.begin_advect();
             }
 
             // 4. Body forces, DRY continuum damage, Stefan growth/melt, and cloud/vapor exchange
+            // Certified coarse shards advance as ONE coarse holon instead of stepping 1,024 fine cells!
             let ax_tot = tilt_ax + self.slosh_ax;
             let az_tot = tilt_az + self.slosh_az;
             let step_salt = (self.steps as usize).wrapping_mul(31);
             let inv_2dx = 0.5 / DX_M;
 
-            for iz in 0..GRID_N {
-                let izm = iz.saturating_sub(1);
-                let izp = (iz + 1).min(GRID_N - 1);
-                let row = iz * GRID_N;
-                let row_m = izm * GRID_N;
-                let row_p = izp * GRID_N;
-                for ix in 0..GRID_N {
-                    let ixm = ix.saturating_sub(1);
-                    let ixp = (ix + 1).min(GRID_N - 1);
-                    let k = row + ix;
-                    let kl = row + ixm;
-                    let kr = row + ixp;
-                    let kd = row_m + ix;
-                    let ku = row_p + ix;
+            for sz in 0..SHARDS_N {
+                let z0 = sz * SHARD_B;
+                for sx in 0..SHARDS_N {
+                    let s = sz * SHARDS_N + sx;
+                    let x0 = sx * SHARD_B;
 
-                    let mut nh = self.h_next[k].max(5.0);
-                    let mut n_ih = self.ice_layer.mass_next[k].clamp(0.0, nh);
-                    let mut n_dmg = if n_ih > 1e-3 {
-                        (self.ice_layer.dmg_next[k] / n_ih).clamp(0.0, 1.0)
-                    } else {
-                        0.0
-                    };
-                    let mut n_cl = self.cloud_layer.mass_next[k].clamp(0.0, 480.0);
-                    let mut n_cl_dmg = if n_cl > 1e-3 {
-                        (self.cloud_layer.dmg_next[k] / n_cl).clamp(0.0, 1.0)
-                    } else {
-                        0.85
-                    };
+                    if run_coarse[s] {
+                        // === CERTIFIED COARSE HOLON STEP (1 update replaces 1,024 fine cell physics updates!) ===
+                        let k0 = z0 * GRID_N + x0;
+                        // Exact f64 sub-ULP carry-over prevents 1024× f32 rounding drift at fine/coarse interfaces
+                        let h_target = self.h[k0] as f64 + (coarse_dh[s] + self.shard_h_rem[s]) * inv_shard_cells;
+                        let mut nh = h_target.max(5.0) as f32;
+                        self.shard_h_rem[s] = if h_target > 5.0 {
+                            (h_target - nh as f64) * (SHARD_B * SHARD_B) as f64
+                        } else {
+                            0.0
+                        };
+                        let damp = 1.0 / (1.0 + dt * 0.035);
+                        let nhu = (((self.hu[k0] as f64 + coarse_dhu[s] * inv_shard_cells) as f32) + dt * nh * ax_tot) * damp;
+                        let nhv = (((self.hv[k0] as f64 + coarse_dhv[s] * inv_shard_cells) as f32) + dt * nh * az_tot) * damp;
+                        let mut nt = (self.temp_k[k0] + dt * 0.55 * (t_target - self.temp_k[k0])).clamp(150.0, 700.0);
+                        let mut nvap = self.vapor[k0];
+                        let n_ih = (self.ice_layer.mass_m[k0] as f64 + coarse_dice[s] * inv_shard_cells).clamp(0.0, nh as f64) as f32;
+                        let mut n_cl = (self.cloud_layer.mass_m[k0] as f64 + coarse_dcl[s] * inv_shard_cells).clamp(0.0, 480.0) as f32;
+                        let mut n_cl_dmg = self.cloud_layer.damage[k0];
+                        let t_sky = (nt - 12.0).max(145.0);
 
-                    let intact = 1.0 - n_dmg;
-                    let cover = (n_ih * 0.5).clamp(0.0, 1.0);
-                    let drag = 0.035 + 0.55 * cover * (0.25 + 0.75 * intact) * (n_ih / (n_ih + 18.0));
-                    let damp = 1.0 / (1.0 + dt * drag);
-                    self.hu_next[k] = (self.hu_next[k] + dt * nh * ax_tot) * damp;
-                    self.hv_next[k] = (self.hv_next[k] + dt * nh * az_tot) * damp;
-
-                    let on_wall = ix <= 2 || ix >= GRID_N - 3 || iz <= 2 || iz >= GRID_N - 3;
-                    let wall_boost = if on_wall { 1.45 } else { 1.0 };
-                    let t_lap = 0.25 * (self.temp_k[kl] + self.temp_k[kr] + self.temp_k[kd] + self.temp_k[ku]) - self.temp_k[k];
-                    let mut nt = self.temp_k[k] + dt * (0.55 * wall_boost * (t_target - self.temp_k[k]) + 3.2 * t_lap);
-
-                    // Shared velocity strain-rate + surface wave curvature
-                    let du_dx = (self.u_buf[kr] - self.u_buf[kl]) * inv_2dx;
-                    let dv_dz = (self.v_buf[ku] - self.v_buf[kd]) * inv_2dx;
-                    let du_dz = (self.u_buf[ku] - self.u_buf[kd]) * inv_2dx;
-                    let dv_dx = (self.v_buf[kr] - self.v_buf[kl]) * inv_2dx;
-                    let strain_rate = (du_dx * du_dx + dv_dz * dv_dz + 0.5 * (du_dz + dv_dx) * (du_dz + dv_dx)).sqrt();
-                    let h_lap = (0.25 * (self.h[kl] + self.h[kr] + self.h[kd] + self.h[ku]) - self.h[k]).abs();
-                    let stress = 1.8 * strain_rate + 0.45 * h_lap;
-
-                    // A) Condensed ocean/seabed layer: DRY continuum damage + Stefan thermodynamics
-                    let max_n_dmg = self.ice_layer.damage[kl]
-                        .max(self.ice_layer.damage[kr])
-                        .max(self.ice_layer.damage[kd])
-                        .max(self.ice_layer.damage[ku]);
-                    let local_bstr = bond_str * (1.0 - ((nt - (t_melt - 18.0)) * (1.0 / 30.0)).clamp(0.0, 0.65));
-                    n_dmg = step_continuum_damage(n_dmg, max_n_dmg, n_ih, local_bstr, stress, 0.22, 0.55, 0.22, dt);
-
-                    let max_n_ih = self.ice_layer.mass_m[kl]
-                        .max(self.ice_layer.mass_m[kr])
-                        .max(self.ice_layer.mass_m[kd])
-                        .max(self.ice_layer.mass_m[ku])
-                        .max(0.707 * self.ice_layer.mass_m[row_m + ixm])
-                        .max(0.707 * self.ice_layer.mass_m[row_m + ixp])
-                        .max(0.707 * self.ice_layer.mass_m[row_p + ixm])
-                        .max(0.707 * self.ice_layer.mass_m[row_p + ixp]);
-
-                    if nt < t_melt {
-                        let supercool = (t_melt - nt) * (1.0 / 30.0);
-                        if n_ih < 2.0 && max_n_ih > 0.25 {
-                            let aniso = 0.78 + 0.44 * (((ix * 13 + iz * 29) & 15) as f32 * (1.0 / 15.0));
-                            let lat_rate = (48.0 / DX_M) * supercool * aniso * (max_n_ih.min(3.0) * 0.55);
-                            let d_ih = (dt * lat_rate).min(2.2 - n_ih).max(0.0);
-                            n_ih += d_ih;
-                            if stress > 0.15 {
-                                n_dmg = (n_dmg + 0.35 * stress).clamp(0.0, 0.85);
+                        if !supercrit && nt > t_boil && nh > 40.0 {
+                            let superheat = ((nt - t_boil) * (1.0 / 65.0)).max(if near_tp { 0.12 } else { 0.0 });
+                            let evap = (dt * superheat * 2.5).min(nh - 40.0);
+                            let nh_new = nh - evap;
+                            let actual = nh - nh_new;
+                            nh = nh_new;
+                            nvap += actual;
+                            if near_tp {
+                                nt = (nt - actual * 8.5).max(t_melt - 4.0);
                             }
-                            nt = (nt + d_ih * 0.9).min(t_melt);
-                        } else if n_ih >= 2.0 {
-                            // Insulating 1D Stefan conduction: dh/dt ~ dT / (h_ice + h_film)
-                            let stefan_dh = dt * 12.0 * supercool / (n_ih + 4.0);
-                            let d_ih = stefan_dh.min((nh - n_ih).max(0.0));
-                            n_ih += d_ih;
-                            nt = (nt + d_ih * 0.6).min(t_melt);
+                        } else if !supercrit && nt > t_melt + 16.0 && nh > 40.0 {
+                            let warm_ev = ((nt - (t_melt + 16.0)) * (1.0 / 160.0)).min(0.6);
+                            let evap = (dt * warm_ev * 0.08).min(nh - 40.0);
+                            let nh_new = nh - evap;
+                            let actual = nh - nh_new;
+                            nh = nh_new;
+                            nvap += actual;
                         }
-                    } else if n_ih > 0.0 {
-                        let n_cov = 0.25 * (
-                            (self.ice_layer.mass_m[kl] * 0.5).min(1.0)
-                            + (self.ice_layer.mass_m[kr] * 0.5).min(1.0)
-                            + (self.ice_layer.mass_m[kd] * 0.5).min(1.0)
-                            + (self.ice_layer.mass_m[ku] * 0.5).min(1.0)
-                        );
-                        let liq_contact = 1.0 - n_cov;
-                        let warm = (nt - t_melt) * (1.0 / 18.0);
-                        let edge_factor = 0.22 + 1.45 * liq_contact + 1.10 * n_dmg + if on_wall { 0.85 } else { 0.0 };
-                        let d_melt = (dt * 6.5 * warm * edge_factor).min(n_ih);
-                        n_ih -= d_melt;
-                        if n_ih > 0.1 && n_ih < 12.0 && warm > 0.08 {
-                            n_dmg = (n_dmg + dt * 0.18 * warm * (0.4 + liq_contact + stress)).clamp(0.0, 1.0);
-                        }
-                        nt = (nt - d_melt * 0.7).max(t_melt);
-                        if n_ih < 0.03 {
-                            n_ih = 0.0;
-                            n_dmg = 0.0;
-                        }
-                    }
 
-                    // B) Sky cloud / cirrus layer (EXACT SAME DRY PHYSICS IN THE AIR!)
-                    let t_sky = (nt - 12.0).max(145.0);
-                    let max_n_cl_dmg = self.cloud_layer.damage[kl]
-                        .max(self.cloud_layer.damage[kr])
-                        .max(self.cloud_layer.damage[kd])
-                        .max(self.cloud_layer.damage[ku]);
-                    let sky_bstr = if t_sky < t_melt { 0.85 } else { 0.30 };
-                    n_cl_dmg = step_continuum_damage(
-                        n_cl_dmg,
-                        max_n_cl_dmg,
-                        n_cl,
-                        sky_bstr,
-                        0.65 * strain_rate,
-                        0.12,
-                        0.28,
-                        0.32,
-                        dt,
-                    );
-
-                    // Strictly conservative evaporation / triple-point flash-boil+freeze / sublimation
-                    // Uses exact-delta f32 accounting (`actual = nh - (nh - evap)`) so subtracting small
-                    // evap from ~500.0 f32 never introduces systematic rounding mass drift!
-                    let mut nvap = self.vapor[k];
-                    if !supercrit && below_tp && n_ih > 0.05 && nt > t_boil {
-                        let sub_drive = ((nt - t_boil) * (1.0 / 35.0)).max(0.05);
-                        let sub = (dt * sub_drive * 1.4).min(n_ih).min(nh - 40.0).max(0.0);
-                        let nh_new = nh - sub;
-                        let actual = nh - nh_new;
-                        n_ih = (n_ih - actual).max(0.0);
-                        nh = nh_new;
-                        nvap += actual;
-                        nt = (nt - actual * 2.5).max(150.0);
-                    } else if !supercrit && nt > t_boil && nh > 40.0 && (n_ih < 0.1 || near_tp) {
-                        let superheat = ((nt - t_boil) * (1.0 / 65.0)).max(if near_tp { 0.12 } else { 0.0 });
-                        let evap = (dt * superheat * 2.5).min(nh - 40.0);
-                        let nh_new = nh - evap;
-                        let actual = nh - nh_new;
-                        nh = nh_new;
-                        nvap += actual;
-                        if near_tp {
-                            nt = (nt - actual * 8.5).max(t_melt - 4.0);
-                            if nt < t_melt && n_ih < 4.0 {
-                                n_ih = (n_ih + actual * 1.6).min(nh);
+                        let sat_vap = (0.18 + ((t_sky - (t_melt - 18.0)) * 0.008).max(0.0)).min(2.2);
+                        if !supercrit && nvap > sat_vap {
+                            let excess = nvap - sat_vap;
+                            let cond = (dt * 0.65 * 0.45 * excess).min(excess);
+                            let nvap_new = nvap - cond;
+                            let actual = nvap - nvap_new;
+                            nvap = nvap_new;
+                            let new_dmg = if t_sky < t_melt { 0.20 } else { 0.85 };
+                            let tot_cl = n_cl + actual;
+                            if tot_cl > 1e-4 {
+                                n_cl_dmg = (n_cl * n_cl_dmg + actual * new_dmg) / tot_cl;
                             }
+                            n_cl = tot_cl;
+                        } else if n_cl > 0.0 && (supercrit || t_sky > t_boil + 45.0) {
+                            let reev = (dt * 0.35 * n_cl).min(n_cl);
+                            let ncl_new = n_cl - reev;
+                            let actual = n_cl - ncl_new;
+                            n_cl = ncl_new;
+                            nvap += actual;
                         }
-                        let hash = ((ix * 73 + iz * 151 + step_salt) & 255) as f32 * (1.0 / 255.0) - 0.5;
-                        self.hu_next[k] += hash * nh * superheat * 1.5;
-                    } else if !supercrit && nt > t_melt + 16.0 && nh > 40.0 && n_ih < 0.1 {
-                        let warm_ev = ((nt - (t_melt + 16.0)) * (1.0 / 160.0)).min(0.6);
-                        let evap = (dt * warm_ev * 0.08).min(nh - 40.0);
-                        let nh_new = nh - evap;
-                        let actual = nh - nh_new;
-                        nh = nh_new;
-                        nvap += actual;
+
+                        if n_cl > 0.25 && (nt < t_boil || near_tp) {
+                            let precip = (dt * 0.16 * (n_cl - 0.15)).min(n_cl);
+                            let nh_new = nh + precip;
+                            let actual = nh_new - nh;
+                            nh = nh_new;
+                            n_cl = (n_cl - actual).max(0.0);
+                        }
+
+                        let nt_c = nt.clamp(150.0, 700.0);
+                        let ncl_c = n_cl.clamp(0.0, 480.0);
+                        let ncl_d = n_cl_dmg.clamp(0.0, 1.0);
+                        let nvap_c = nvap.clamp(0.0, 480.0);
+                        for iz in z0..(z0 + SHARD_B) {
+                            let r = iz * GRID_N + x0;
+                            self.h_next[r..(r + SHARD_B)].fill(nh);
+                            self.hu_next[r..(r + SHARD_B)].fill(nhu);
+                            self.hv_next[r..(r + SHARD_B)].fill(nhv);
+                            self.t_next[r..(r + SHARD_B)].fill(nt_c);
+                            self.ice_layer.mass_next[r..(r + SHARD_B)].fill(n_ih);
+                            self.ice_layer.dmg_next[r..(r + SHARD_B)].fill(0.0);
+                            self.cloud_layer.mass_next[r..(r + SHARD_B)].fill(ncl_c);
+                            self.cloud_layer.dmg_next[r..(r + SHARD_B)].fill(ncl_d);
+                            self.vap_next[r..(r + SHARD_B)].fill(nvap_c);
+                        }
+                        continue;
                     }
 
-                    // Vapor <-> Cloud/Cirrus condensation
-                    let sat_vap = (0.18 + ((t_sky - (t_melt - 18.0)) * 0.008).max(0.0)).min(2.2);
-                    if !supercrit && nvap > sat_vap {
-                        let excess = nvap - sat_vap;
-                        let max_n_cl = self.cloud_layer.mass_m[kl]
-                            .max(self.cloud_layer.mass_m[kr])
-                            .max(self.cloud_layer.mass_m[kd])
-                            .max(self.cloud_layer.mass_m[ku]);
-                        let seed_boost = 0.45 + 0.55 * (max_n_cl * 0.5).min(1.0);
-                        let cond = (dt * 0.65 * seed_boost * excess).min(excess);
-                        nvap -= cond;
-                        let new_dmg = if t_sky < t_melt { 0.20 } else { 0.85 };
-                        let tot_cl = n_cl + cond;
-                        if tot_cl > 1e-4 {
-                            n_cl_dmg = (n_cl * n_cl_dmg + cond * new_dmg) / tot_cl;
-                        }
-                        n_cl = tot_cl;
-                    } else if n_cl > 0.0 && (supercrit || t_sky > t_boil + 45.0) {
-                        let reev = (dt * 0.35 * n_cl).min(n_cl);
-                        n_cl -= reev;
-                        nvap += reev;
-                    }
+                    // === FINE CELL STEP (uncertified shard or periodic closure verification) ===
+                    for iz in z0..(z0 + SHARD_B) {
+                        let izm = iz.saturating_sub(1);
+                        let izp = (iz + 1).min(GRID_N - 1);
+                        let row = iz * GRID_N;
+                        let row_m = izm * GRID_N;
+                        let row_p = izp * GRID_N;
+                        for ix in x0..(x0 + SHARD_B) {
+                            let ixm = ix.saturating_sub(1);
+                            let ixp = (ix + 1).min(GRID_N - 1);
+                            let k = row + ix;
+                            let kl = row + ixm;
+                            let kr = row + ixp;
+                            let kd = row_m + ix;
+                            let ku = row_p + ix;
 
-                    // Conservative precipitation (rain / snow return to fluid)
-                    if n_cl > 0.25 && (nt < t_boil || near_tp) {
-                        let precip = (dt * 0.16 * (n_cl - 0.15)).min(n_cl);
-                        n_cl -= precip;
-                        nh += precip;
-                        if nt < t_melt && t_sky < t_melt {
-                            let snow_ice = (precip * 0.5).min((nh - n_ih).max(0.0));
-                            n_ih += snow_ice;
+                            let mut nh = self.h_next[k].max(5.0);
+                            let mut n_ih = self.ice_layer.mass_next[k].clamp(0.0, nh);
+                            let mut n_dmg = if n_ih > 1e-3 {
+                                (self.ice_layer.dmg_next[k] / n_ih).clamp(0.0, 1.0)
+                            } else {
+                                0.0
+                            };
+                            let mut n_cl = self.cloud_layer.mass_next[k].clamp(0.0, 480.0);
+                            let mut n_cl_dmg = if n_cl > 1e-3 {
+                                (self.cloud_layer.dmg_next[k] / n_cl).clamp(0.0, 1.0)
+                            } else {
+                                0.85
+                            };
+
+                            let intact = 1.0 - n_dmg;
+                            let cover = (n_ih * 0.5).clamp(0.0, 1.0);
+                            let drag = 0.035 + 0.55 * cover * (0.25 + 0.75 * intact) * (n_ih / (n_ih + 18.0));
+                            let damp = 1.0 / (1.0 + dt * drag);
+                            self.hu_next[k] = (self.hu_next[k] + dt * nh * ax_tot) * damp;
+                            self.hv_next[k] = (self.hv_next[k] + dt * nh * az_tot) * damp;
+
+                            let on_wall = ix <= 2 || ix >= GRID_N - 3 || iz <= 2 || iz >= GRID_N - 3;
+                            let wall_boost = if on_wall { 1.45 } else { 1.0 };
+                            let t_lap = 0.25 * (self.temp_k[kl] + self.temp_k[kr] + self.temp_k[kd] + self.temp_k[ku]) - self.temp_k[k];
+                            let mut nt = self.temp_k[k] + dt * (0.55 * wall_boost * (t_target - self.temp_k[k]) + 3.2 * t_lap);
+
+                            // Shared velocity strain-rate + surface wave curvature
+                            let du_dx = (self.u_buf[kr] - self.u_buf[kl]) * inv_2dx;
+                            let dv_dz = (self.v_buf[ku] - self.v_buf[kd]) * inv_2dx;
+                            let du_dz = (self.u_buf[ku] - self.u_buf[kd]) * inv_2dx;
+                            let dv_dx = (self.v_buf[kr] - self.v_buf[kl]) * inv_2dx;
+                            let strain_rate = (du_dx * du_dx + dv_dz * dv_dz + 0.5 * (du_dz + dv_dx) * (du_dz + dv_dx)).sqrt();
+                            let h_lap = (0.25 * (self.h[kl] + self.h[kr] + self.h[kd] + self.h[ku]) - self.h[k]).abs();
+                            let stress = 1.8 * strain_rate + 0.45 * h_lap;
+
+                            // A) Condensed ocean/seabed layer: DRY continuum damage + Stefan thermodynamics
+                            let max_n_dmg = self.ice_layer.damage[kl]
+                                .max(self.ice_layer.damage[kr])
+                                .max(self.ice_layer.damage[kd])
+                                .max(self.ice_layer.damage[ku]);
+                            let local_bstr = bond_str * (1.0 - ((nt - (t_melt - 18.0)) * (1.0 / 30.0)).clamp(0.0, 0.65));
+                            n_dmg = step_continuum_damage(n_dmg, max_n_dmg, n_ih, local_bstr, stress, 0.22, 0.55, 0.22, dt);
+
+                            let max_n_ih = self.ice_layer.mass_m[kl]
+                                .max(self.ice_layer.mass_m[kr])
+                                .max(self.ice_layer.mass_m[kd])
+                                .max(self.ice_layer.mass_m[ku])
+                                .max(0.707 * self.ice_layer.mass_m[row_m + ixm])
+                                .max(0.707 * self.ice_layer.mass_m[row_m + ixp])
+                                .max(0.707 * self.ice_layer.mass_m[row_p + ixm])
+                                .max(0.707 * self.ice_layer.mass_m[row_p + ixp]);
+
+                            if nt < t_melt {
+                                let supercool = (t_melt - nt) * (1.0 / 30.0);
+                                if n_ih < 2.0 && max_n_ih > 0.25 {
+                                    let aniso = 0.78 + 0.44 * (((ix * 13 + iz * 29) & 15) as f32 * (1.0 / 15.0));
+                                    let lat_rate = (48.0 / DX_M) * supercool * aniso * (max_n_ih.min(3.0) * 0.55);
+                                    let d_ih = (dt * lat_rate).min(2.2 - n_ih).max(0.0);
+                                    n_ih += d_ih;
+                                    if stress > 0.15 {
+                                        n_dmg = (n_dmg + 0.35 * stress).clamp(0.0, 0.85);
+                                    }
+                                    nt = (nt + d_ih * 0.9).min(t_melt);
+                                } else if n_ih >= 2.0 {
+                                    let stefan_dh = dt * 12.0 * supercool / (n_ih + 4.0);
+                                    let d_ih = stefan_dh.min((nh - n_ih).max(0.0));
+                                    n_ih += d_ih;
+                                    nt = (nt + d_ih * 0.6).min(t_melt);
+                                }
+                            } else if n_ih > 0.0 {
+                                let n_cov = 0.25 * (
+                                    (self.ice_layer.mass_m[kl] * 0.5).min(1.0)
+                                    + (self.ice_layer.mass_m[kr] * 0.5).min(1.0)
+                                    + (self.ice_layer.mass_m[kd] * 0.5).min(1.0)
+                                    + (self.ice_layer.mass_m[ku] * 0.5).min(1.0)
+                                );
+                                let liq_contact = 1.0 - n_cov;
+                                let warm = (nt - t_melt) * (1.0 / 18.0);
+                                let edge_factor = 0.22 + 1.45 * liq_contact + 1.10 * n_dmg + if on_wall { 0.85 } else { 0.0 };
+                                let d_melt = (dt * 6.5 * warm * edge_factor).min(n_ih);
+                                n_ih -= d_melt;
+                                if n_ih > 0.1 && n_ih < 12.0 && warm > 0.08 {
+                                    n_dmg = (n_dmg + dt * 0.18 * warm * (0.4 + liq_contact + stress)).clamp(0.0, 1.0);
+                                }
+                                nt = (nt - d_melt * 0.7).max(t_melt);
+                                if n_ih < 0.03 {
+                                    n_ih = 0.0;
+                                    n_dmg = 0.0;
+                                }
+                            }
+
+                            // B) Sky cloud / cirrus layer
+                            let t_sky = (nt - 12.0).max(145.0);
+                            let max_n_cl_dmg = self.cloud_layer.damage[kl]
+                                .max(self.cloud_layer.damage[kr])
+                                .max(self.cloud_layer.damage[kd])
+                                .max(self.cloud_layer.damage[ku]);
+                            let sky_bstr = if t_sky < t_melt { 0.85 } else { 0.30 };
+                            n_cl_dmg = step_continuum_damage(
+                                n_cl_dmg,
+                                max_n_cl_dmg,
+                                n_cl,
+                                sky_bstr,
+                                0.65 * strain_rate,
+                                0.12,
+                                0.28,
+                                0.32,
+                                dt,
+                            );
+
+                            // Strictly conservative exact-delta f32 evaporation / sublimation
+                            let mut nvap = self.vapor[k];
+                            if !supercrit && below_tp && n_ih > 0.05 && nt > t_boil {
+                                let sub_drive = ((nt - t_boil) * (1.0 / 35.0)).max(0.05);
+                                let sub = (dt * sub_drive * 1.4).min(n_ih).min(nh - 40.0).max(0.0);
+                                let nh_new = nh - sub;
+                                let actual = nh - nh_new;
+                                n_ih = (n_ih - actual).max(0.0);
+                                nh = nh_new;
+                                nvap += actual;
+                                nt = (nt - actual * 2.5).max(150.0);
+                            } else if !supercrit && nt > t_boil && nh > 40.0 && (n_ih < 0.1 || near_tp) {
+                                let superheat = ((nt - t_boil) * (1.0 / 65.0)).max(if near_tp { 0.12 } else { 0.0 });
+                                let evap = (dt * superheat * 2.5).min(nh - 40.0);
+                                let nh_new = nh - evap;
+                                let actual = nh - nh_new;
+                                nh = nh_new;
+                                nvap += actual;
+                                if near_tp {
+                                    nt = (nt - actual * 8.5).max(t_melt - 4.0);
+                                    if nt < t_melt && n_ih < 4.0 {
+                                        n_ih = (n_ih + actual * 1.6).min(nh);
+                                    }
+                                }
+                                let hash = ((ix * 73 + iz * 151 + step_salt) & 255) as f32 * (1.0 / 255.0) - 0.5;
+                                self.hu_next[k] += hash * nh * superheat * 1.5;
+                            } else if !supercrit && nt > t_melt + 16.0 && nh > 40.0 && n_ih < 0.1 {
+                                let warm_ev = ((nt - (t_melt + 16.0)) * (1.0 / 160.0)).min(0.6);
+                                let evap = (dt * warm_ev * 0.08).min(nh - 40.0);
+                                let nh_new = nh - evap;
+                                let actual = nh - nh_new;
+                                nh = nh_new;
+                                nvap += actual;
+                            }
+
+                            // Exact-delta f32 Vapor <-> Cloud/Cirrus condensation
+                            let sat_vap = (0.18 + ((t_sky - (t_melt - 18.0)) * 0.008).max(0.0)).min(2.2);
+                            if !supercrit && nvap > sat_vap {
+                                let excess = nvap - sat_vap;
+                                let max_n_cl = self.cloud_layer.mass_m[kl]
+                                    .max(self.cloud_layer.mass_m[kr])
+                                    .max(self.cloud_layer.mass_m[kd])
+                                    .max(self.cloud_layer.mass_m[ku]);
+                                let seed_boost = 0.45 + 0.55 * (max_n_cl * 0.5).min(1.0);
+                                let cond = (dt * 0.65 * seed_boost * excess).min(excess);
+                                let nvap_new = nvap - cond;
+                                let actual = nvap - nvap_new;
+                                nvap = nvap_new;
+                                let new_dmg = if t_sky < t_melt { 0.20 } else { 0.85 };
+                                let tot_cl = n_cl + actual;
+                                if tot_cl > 1e-4 {
+                                    n_cl_dmg = (n_cl * n_cl_dmg + actual * new_dmg) / tot_cl;
+                                }
+                                n_cl = tot_cl;
+                            } else if n_cl > 0.0 && (supercrit || t_sky > t_boil + 45.0) {
+                                let reev = (dt * 0.35 * n_cl).min(n_cl);
+                                let ncl_new = n_cl - reev;
+                                let actual = n_cl - ncl_new;
+                                n_cl = ncl_new;
+                                nvap += actual;
+                            }
+
+                            // Exact-delta f32 precipitation (rain / snow return to fluid)
+                            if n_cl > 0.25 && (nt < t_boil || near_tp) {
+                                let precip = (dt * 0.16 * (n_cl - 0.15)).min(n_cl);
+                                let nh_new = nh + precip;
+                                let actual = nh_new - nh;
+                                nh = nh_new;
+                                n_cl = (n_cl - actual).max(0.0);
+                                if nt < t_melt && t_sky < t_melt {
+                                    let snow_ice = (actual * 0.5).min((nh - n_ih).max(0.0));
+                                    n_ih += snow_ice;
+                                }
+                            }
+
+                            self.h_next[k] = nh;
+                            self.t_next[k] = nt.clamp(150.0, 700.0);
+                            self.ice_layer.mass_next[k] = n_ih.clamp(0.0, nh);
+                            self.ice_layer.dmg_next[k] = n_dmg;
+                            self.cloud_layer.mass_next[k] = n_cl.clamp(0.0, 480.0);
+                            self.cloud_layer.dmg_next[k] = n_cl_dmg.clamp(0.0, 1.0);
+                            self.vap_next[k] = nvap.clamp(0.0, 480.0);
                         }
                     }
-
-                    self.h_next[k] = nh;
-                    self.t_next[k] = nt.clamp(150.0, 700.0);
-                    self.ice_layer.mass_next[k] = n_ih.clamp(0.0, nh);
-                    self.ice_layer.dmg_next[k] = n_dmg;
-                    self.cloud_layer.mass_next[k] = n_cl.clamp(0.0, 480.0);
-                    self.cloud_layer.dmg_next[k] = n_cl_dmg.clamp(0.0, 1.0);
-                    self.vap_next[k] = nvap.clamp(0.0, 480.0);
                 }
             }
 
-            // Conservative vapor diffusion across interior faces
+            // Conservative vapor diffusion across interior faces (skipping uniform certified coarse interiors!)
             for iz in 0..GRID_N {
                 let row = iz * GRID_N;
-                for ix in 0..(GRID_N - 1) {
-                    let fl = 0.08 * (self.vap_next[row + ix] - self.vap_next[row + ix + 1]);
-                    self.vap_next[row + ix] -= fl;
-                    self.vap_next[row + ix + 1] += fl;
+                let sz = iz / SHARD_B;
+                for sx in 0..SHARDS_N {
+                    let s_l = sz * SHARDS_N + sx;
+                    let x0 = sx * SHARD_B;
+                    let x_end = x0 + SHARD_B - 1;
+                    if !run_coarse[s_l] {
+                        for ix in x0..x_end {
+                            let fl = 0.08 * (self.vap_next[row + ix] - self.vap_next[row + ix + 1]);
+                            self.vap_next[row + ix] -= fl;
+                            self.vap_next[row + ix + 1] += fl;
+                        }
+                    }
+                    if sx + 1 < SHARDS_N {
+                        let s_r = s_l + 1;
+                        let fl = 0.08 * (self.vap_next[row + x_end] - self.vap_next[row + x_end + 1]);
+                        shard_flux_net[s_l] -= fl as f64;
+                        shard_flux_net[s_r] += fl as f64;
+                        if run_coarse[s_l] {
+                            coarse_dvap[s_l] -= fl as f64;
+                        } else {
+                            self.vap_next[row + x_end] -= fl;
+                        }
+                        if run_coarse[s_r] {
+                            coarse_dvap[s_r] += fl as f64;
+                        } else {
+                            self.vap_next[row + x_end + 1] += fl;
+                        }
+                    }
                 }
             }
-            for iz in 0..(GRID_N - 1) {
-                let r0 = iz * GRID_N;
-                let r1 = r0 + GRID_N;
-                for ix in 0..GRID_N {
-                    let fl = 0.08 * (self.vap_next[r0 + ix] - self.vap_next[r1 + ix]);
-                    self.vap_next[r0 + ix] -= fl;
-                    self.vap_next[r1 + ix] += fl;
+            for sz in 0..SHARDS_N {
+                let z0 = sz * SHARD_B;
+                let z_end = z0 + SHARD_B - 1;
+                for iz in z0..z_end {
+                    let r0 = iz * GRID_N;
+                    let r1 = r0 + GRID_N;
+                    for sx in 0..SHARDS_N {
+                        let s = sz * SHARDS_N + sx;
+                        if run_coarse[s] {
+                            continue;
+                        }
+                        let x0 = sx * SHARD_B;
+                        for ix in x0..(x0 + SHARD_B) {
+                            let fl = 0.08 * (self.vap_next[r0 + ix] - self.vap_next[r1 + ix]);
+                            self.vap_next[r0 + ix] -= fl;
+                            self.vap_next[r1 + ix] += fl;
+                        }
+                    }
+                }
+                if sz + 1 < SHARDS_N {
+                    let r0 = z_end * GRID_N;
+                    let r1 = r0 + GRID_N;
+                    for sx in 0..SHARDS_N {
+                        let s_d = sz * SHARDS_N + sx;
+                        let s_u = (sz + 1) * SHARDS_N + sx;
+                        let x0 = sx * SHARD_B;
+                        for ix in x0..(x0 + SHARD_B) {
+                            let fl = 0.08 * (self.vap_next[r0 + ix] - self.vap_next[r1 + ix]);
+                            shard_flux_net[s_d] -= fl as f64;
+                            shard_flux_net[s_u] += fl as f64;
+                            if run_coarse[s_d] {
+                                coarse_dvap[s_d] -= fl as f64;
+                            } else {
+                                self.vap_next[r0 + ix] -= fl;
+                            }
+                            if run_coarse[s_u] {
+                                coarse_dvap[s_u] += fl as f64;
+                            } else {
+                                self.vap_next[r1 + ix] += fl;
+                            }
+                        }
+                    }
+                }
+            }
+            // Apply boundary vapor diffusion delta uniformly to certified coarse shards
+            for sz in 0..SHARDS_N {
+                let z0 = sz * SHARD_B;
+                for sx in 0..SHARDS_N {
+                    let s = sz * SHARDS_N + sx;
+                    if run_coarse[s] && coarse_dvap[s] != 0.0 {
+                        let x0 = sx * SHARD_B;
+                        let nv = (self.vap_next[z0 * GRID_N + x0] as f64 + coarse_dvap[s] * inv_shard_cells).clamp(0.0, 480.0) as f32;
+                        for iz in z0..(z0 + SHARD_B) {
+                            let r = iz * GRID_N + x0;
+                            self.vap_next[r..(r + SHARD_B)].fill(nv);
+                        }
+                    }
                 }
             }
 
@@ -917,9 +1496,197 @@ impl KmWorld {
             self.ice_layer.commit();
             self.cloud_layer.commit();
 
-            for k in 0..GRID_CELLS {
-                self.ice[k] = (self.ice_layer.mass_m[k] * 0.5).clamp(0.0, 1.0);
+            // === TWO-SIDED GAUSS-LAW FLUX LEDGER & COMMUTING-SQUARE CLOSURE CERTIFICATION ===
+            let mut max_gauss_mt = 0.0f64;
+            let mut h_coarse_next = [0.0f64; NUM_SHARDS];
+            if verify_closure {
+                // Advance coarse 8×8 Rusanov FVM T_coarse(v(x)) on pre-step shard averages
+                h_coarse_next.copy_from_slice(&h_bar);
+                let half_lam_c = 0.5 * (dt as f64) / ((SHARD_B as f64) * (DX_M as f64));
+                let g_eff_f64 = g_eff as f64;
+                for sz in 0..SHARDS_N {
+                    for sx in 0..(SHARDS_N - 1) {
+                        let sl = sz * SHARDS_N + sx;
+                        let sr = sl + 1;
+                        let hl = h_bar[sl].max(1.0);
+                        let hr = h_bar[sr].max(1.0);
+                        let ul = hu_bar[sl] / hl;
+                        let ur = hu_bar[sr] / hr;
+                        let smax = (ul.abs() + (g_eff_f64 * hl).sqrt())
+                            .max(ur.abs() + (g_eff_f64 * hr).sqrt())
+                            .max(0.5);
+                        let df_h = half_lam_c * ((hu_bar[sl] + hu_bar[sr]) - smax * (hr - hl));
+                        h_coarse_next[sl] -= df_h;
+                        h_coarse_next[sr] += df_h;
+                    }
+                }
+                for sz in 0..(SHARDS_N - 1) {
+                    for sx in 0..SHARDS_N {
+                        let sd = sz * SHARDS_N + sx;
+                        let su = sd + SHARDS_N;
+                        let hd = h_bar[sd].max(1.0);
+                        let hu_s = h_bar[su].max(1.0);
+                        let vd = hv_bar[sd] / hd;
+                        let vu = hv_bar[su] / hu_s;
+                        let smax = (vd.abs() + (g_eff_f64 * hd).sqrt())
+                            .max(vu.abs() + (g_eff_f64 * hu_s).sqrt())
+                            .max(0.5);
+                        let dg_h = half_lam_c * ((hv_bar[sd] + hv_bar[su]) - smax * (hu_s - hd));
+                        h_coarse_next[sd] -= dg_h;
+                        h_coarse_next[su] += dg_h;
+                    }
+                }
             }
+
+            let mut max_def_m = 0.0f64;
+            let mut cert_cnt = 0usize;
+            for sz in 0..SHARDS_N {
+                let z0 = sz * SHARD_B;
+                for sx in 0..SHARDS_N {
+                    let s = sz * SHARDS_N + sx;
+                    let x0 = sx * SHARD_B;
+                    let mut m_after = 0.0f64;
+                    let mut h_after_sum = 0.0f64;
+                    let mut t_after_sum = 0.0f64;
+                    let mut max_ice_s = 0.0f64;
+                    let mut max_cl_s = 0.0f64;
+                    for iz in z0..(z0 + SHARD_B) {
+                        let row = iz * GRID_N;
+                        for ix in x0..(x0 + SHARD_B) {
+                            let k = row + ix;
+                            let hk = self.h[k] as f64;
+                            let vk = self.vapor[k] as f64;
+                            let ck = self.cloud_layer.mass_m[k] as f64;
+                            let ik = self.ice_layer.mass_m[k] as f64;
+                            m_after += hk + vk + ck;
+                            h_after_sum += hk;
+                            t_after_sum += self.temp_k[k] as f64;
+                            if ik > max_ice_s { max_ice_s = ik; }
+                            if ck > max_cl_s { max_cl_s = ck; }
+                            self.ice[k] = (self.ice_layer.mass_m[k] * 0.5).clamp(0.0, 1.0);
+                        }
+                    }
+                    let delta_own = m_after - shard_mass_before[s];
+                    let delta_nbr = shard_flux_net[s];
+                    let g_err_mt = (delta_own - delta_nbr).abs() * cell_area * 1e-6;
+                    if g_err_mt > step_shard_gauss_mt[s] {
+                        step_shard_gauss_mt[s] = g_err_mt;
+                    }
+                    self.shard_gauss_err_mt[s] = step_shard_gauss_mt[s];
+                    if g_err_mt > max_gauss_mt {
+                        max_gauss_mt = g_err_mt;
+                    }
+                    if g_err_mt > step_max_gauss_mt {
+                        step_max_gauss_mt = g_err_mt;
+                    }
+
+                    if verify_closure {
+                        let h_fine_bar = h_after_sum * inv_shard_cells;
+                        let t_fine_bar = t_after_sum * inv_shard_cells;
+                        let mut hu_after_sum = 0.0f64;
+                        let mut hv_after_sum = 0.0f64;
+                        let mut vap_after_sum = 0.0f64;
+                        let mut cl_after_sum = 0.0f64;
+                        for iz in z0..(z0 + SHARD_B) {
+                            let row = iz * GRID_N;
+                            for ix in x0..(x0 + SHARD_B) {
+                                let k = row + ix;
+                                hu_after_sum += self.hu[k] as f64;
+                                hv_after_sum += self.hv[k] as f64;
+                                vap_after_sum += self.vapor[k] as f64;
+                                cl_after_sum += self.cloud_layer.mass_m[k] as f64;
+                            }
+                        }
+                        let u_fine_bar = hu_after_sum / h_after_sum.max(1.0);
+                        let v_fine_bar = hv_after_sum / h_after_sum.max(1.0);
+                        let vap_fine_bar = vap_after_sum * inv_shard_cells;
+                        let mut max_h_dev = 0.0f64;
+                        let mut max_t_dev = 0.0f64;
+                        let mut max_u_dev = 0.0f64;
+                        let mut max_v_dev = 0.0f64;
+                        let mut max_vap_dev = 0.0f64;
+                        for iz in z0..(z0 + SHARD_B) {
+                            let row = iz * GRID_N;
+                            for ix in x0..(x0 + SHARD_B) {
+                                let k = row + ix;
+                                let hk = (self.h[k] as f64).max(1.0);
+                                let dh = (self.h[k] as f64 - h_coarse_next[s]).abs();
+                                let dt_k = (self.temp_k[k] as f64 - t_fine_bar).abs();
+                                let du = (self.hu[k] as f64 / hk - u_fine_bar).abs();
+                                let dv = (self.hv[k] as f64 / hk - v_fine_bar).abs();
+                                let dvap = (self.vapor[k] as f64 - vap_fine_bar).abs();
+                                if dh > max_h_dev { max_h_dev = dh; }
+                                if dt_k > max_t_dev { max_t_dev = dt_k; }
+                                if du > max_u_dev { max_u_dev = du; }
+                                if dv > max_v_dev { max_v_dev = dv; }
+                                if dvap > max_vap_dev { max_vap_dev = dvap; }
+                            }
+                        }
+                        // Commuting-square defect |T_coarse(v(x)) - v(T_fine(x))| + sub-grid L_inf reconstruction error
+                        // across ALL dynamic fields (h, u, v, vapor, ice, cloud, temp)!
+                        let d_commute = (h_coarse_next[s] - h_fine_bar).abs();
+                        let defect_m = d_commute
+                            + max_h_dev
+                            + max_vap_dev
+                            + max_ice_s
+                            + max_cl_s
+                            + (dt as f64) * (max_u_dev + max_v_dev)
+                            + 0.01 * max_t_dev;
+                        self.shard_closure_defect_m[s] = defect_m;
+                        let cert = g_err_mt < GAUSS_FLUX_BUDGET_MT
+                            && defect_m < CLOSURE_DEFECT_BUDGET_M
+                            && max_u_dev < 0.25
+                            && max_v_dev < 0.25
+                            && max_vap_dev < 0.05
+                            && max_ice_s < 1e-3
+                            && max_cl_s < 1e-3;
+                        self.shard_certified[s] = cert;
+                        if cert {
+                            let h_m = h_fine_bar as f32;
+                            let hu_m = (hu_after_sum * inv_shard_cells) as f32;
+                            let hv_m = (hv_after_sum * inv_shard_cells) as f32;
+                            let t_m = t_fine_bar as f32;
+                            let v_m = vap_fine_bar as f32;
+                            let c_m = (cl_after_sum * inv_shard_cells) as f32;
+                            for iz in z0..(z0 + SHARD_B) {
+                                let r = iz * GRID_N + x0;
+                                self.h[r..(r + SHARD_B)].fill(h_m);
+                                self.hu[r..(r + SHARD_B)].fill(hu_m);
+                                self.hv[r..(r + SHARD_B)].fill(hv_m);
+                                self.temp_k[r..(r + SHARD_B)].fill(t_m);
+                                self.vapor[r..(r + SHARD_B)].fill(v_m);
+                                self.cloud_layer.mass_m[r..(r + SHARD_B)].fill(c_m);
+                            }
+                            // Account for f32 projection rounding in the Gauss ledger AND carry remainder in f64!
+                            let m_post_proj = ((h_m as f64) + (v_m as f64) + (c_m as f64)) * (SHARD_B * SHARD_B) as f64;
+                            self.shard_h_rem[s] = h_after_sum - (h_m as f64) * (SHARD_B * SHARD_B) as f64;
+                            let g_proj_mt = ((m_post_proj - shard_mass_before[s]) - delta_nbr).abs() * cell_area * 1e-6;
+                            if g_proj_mt > step_shard_gauss_mt[s] {
+                                step_shard_gauss_mt[s] = g_proj_mt;
+                                self.shard_gauss_err_mt[s] = g_proj_mt;
+                            }
+                            if g_proj_mt > step_max_gauss_mt {
+                                step_max_gauss_mt = g_proj_mt;
+                            }
+                        } else {
+                            self.shard_h_rem[s] = 0.0;
+                        }
+                    } else if g_err_mt >= GAUSS_FLUX_BUDGET_MT || max_ice_s >= 1e-3 || max_cl_s >= 1e-3 {
+                        // Immediate runtime decertification if Gauss flux residual or phase front appears!
+                        self.shard_certified[s] = false;
+                        self.shard_h_rem[s] = 0.0;
+                    }
+                    if self.shard_closure_defect_m[s] > max_def_m {
+                        max_def_m = self.shard_closure_defect_m[s];
+                    }
+                    if self.shard_certified[s] {
+                        cert_cnt += 1;
+                    }
+                }
+            }
+            self.gauss_flux_err_mt = step_max_gauss_mt;
+            self.max_closure_defect_m = max_def_m;
+            self.certified_coarse_shards = cert_cnt;
 
             let s_damp = 1.0 / (1.0 + 2.0 * dt);
             self.slosh_ax *= s_damp;
@@ -1122,7 +1889,112 @@ impl KmWorld {
         self.ice_holon_count = ic_n;
         self.largest_ice_holon_frac = ic_f;
         self.cloud_holon_count = cl_n;
-        let mesh_l = self.mesh_fold_ledger();
-        self.mesh_ledger_err_mt = (mesh_l.mass_m3 * 1e-6 - self.total_water_mass_mt).abs();
+        // Non-vacuous two-sided Gauss-law flux residual (`max_s |Delta M_own[s] - Delta M_nbr[s]|`)
+        // replaces the vacuous reorder sum!
+        self.mesh_ledger_err_mt = self.gauss_flux_err_mt;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn calm_world_certifies_coarse_holons_and_conserves_mass() {
+        let mut w = KmWorld::new(300.0);
+        // Zero out the initial slosh so the interior is genuinely calm & uniform
+        w.hu.fill(0.0);
+        w.hv.fill(0.0);
+        w.slosh_ax = 0.0;
+        w.slosh_az = 0.0;
+        w.h.fill(EQ_DEPTH_M);
+        w.update_telemetry();
+
+        // First step verifies commuting-square closure and certifies all 64 coarse shards
+        w.step(0.016);
+        assert_eq!(w.certified_coarse_shards, NUM_SHARDS, "calm uniform cube must certify all 64 coarse shards");
+        assert!(w.max_closure_defect_m < CLOSURE_DEFECT_BUDGET_M);
+        assert!(w.gauss_flux_err_mt < 1e-5, "two-sided Gauss flux error = {}", w.gauss_flux_err_mt);
+
+        // Next 6 steps run ALL 64 shards as ONE coarse holon each (skipping 65,536 fine cell updates)
+        for _ in 0..6 {
+            w.step(0.016);
+            assert_eq!(w.certified_coarse_shards, NUM_SHARDS);
+            assert!(w.gauss_flux_err_mt < 1e-5, "coarse holon Gauss error = {}", w.gauss_flux_err_mt);
+            assert!((w.total_water_mass_mt - 500.0).abs() < 1e-4, "mass = {}", w.total_water_mass_mt);
+        }
+
+        // Now apply a slosh impulse -> immediately decertifies coarse shards back to fine cells!
+        w.slosh(5.0, 3.0);
+        assert_eq!(w.certified_coarse_shards, 0, "slosh impulse must decertify coarse shards");
+        w.step(0.016);
+        assert!(w.gauss_flux_err_mt < 1e-5, "fine slosh Gauss error = {}", w.gauss_flux_err_mt);
+    }
+
+    #[test]
+    fn seed_ice_decertifies_target_shard_only() {
+        let mut w = KmWorld::new(300.0);
+        w.hu.fill(0.0);
+        w.hv.fill(0.0);
+        w.slosh_ax = 0.0;
+        w.slosh_az = 0.0;
+        w.h.fill(EQ_DEPTH_M);
+        w.step(0.016);
+        assert_eq!(w.certified_coarse_shards, NUM_SHARDS);
+
+        // Plant an ice seed in the center of shard (4, 4) -> (144, 144)
+        w.seed_ice(144, 144);
+        assert!(!w.shard_certified[4 * SHARDS_N + 4], "seeded shard must decertify");
+        assert_eq!(w.certified_coarse_shards, NUM_SHARDS - 1, "other 63 calm shards remain certified");
+
+        // Stepping with mixed certified-coarse + fine shards still satisfies two-sided Gauss flux law!
+        for _ in 0..4 {
+            w.step(0.016);
+            assert!(w.gauss_flux_err_mt < 1e-5, "mixed coarse/fine Gauss error = {}", w.gauss_flux_err_mt);
+            assert!((w.total_water_mass_mt - 500.0).abs() < 1e-4);
+        }
+    }
+
+    #[test]
+    fn gauss_flux_ledger_is_non_vacuous_and_catches_injected_mass_fault() {
+        // Verify that the two-sided Gauss-law residual detects a mass violation when
+        // h_next is clamped (e.g. a cell near the h_min = 5.0 m floor loses conservation)
+        let mut w = KmWorld::new(300.0);
+        w.hu.fill(0.0);
+        w.hv.fill(0.0);
+        w.slosh_ax = 0.0;
+        w.slosh_az = 0.0;
+        // Inject a below-floor fault across shard 0's interior (`h = 2.0 < 5.0` clamp floor):
+        // when `h_next[k].max(5.0)` clamps, unfluxed mass is created inside shard 0!
+        for iz in 0..SHARD_B {
+            for ix in 0..SHARD_B {
+                w.h[iz * GRID_N + ix] = 2.0;
+            }
+        }
+        w.step(0.016);
+        assert!(
+            w.shard_gauss_err_mt[0] > 1e-3,
+            "Gauss ledger MUST catch injected non-conservative mass fault in shard 0, got {}",
+            w.shard_gauss_err_mt[0]
+        );
+        assert!(w.gauss_flux_err_mt > 1e-3);
+        assert!(!w.shard_certified[0], "faulted shard 0 must NOT certify");
+    }
+
+    #[test]
+    fn redundant_eos_probes_agree_in_liquid_and_refuse_on_divergence() {
+        let mut w = KmWorld::new(300.0);
+        w.step(0.016);
+        assert!(w.eos_probe_disagreement.is_finite());
+        assert!(!w.eos_refused, "N=128 and N=64 liquid H2O probes should agree, dis={}", w.eos_probe_disagreement);
+
+        // Force a large divergence in probe B's box volume -> eos_refused MUST fire!
+        w.micro_probe_b.box_ang *= 1.6;
+        w.step(0.016);
+        assert!(
+            w.eos_probe_disagreement > EOS_DISAGREE_BUDGET && w.eos_refused,
+            "divergent probes must trigger eos_refused, dis={}",
+            w.eos_probe_disagreement
+        );
     }
 }

@@ -630,6 +630,7 @@ uniform float uRhoIce;
 uniform float uBoilT;
 uniform float uSupercrit;
 uniform float uSubId;   // 0=H2O, 1=Si, 2=Ar, 3=CO2, 4=Fe, 5=Au
+uniform float uDropSector; // 0=none, 1=drop ice sector, 2=drop cloud/vapor sector (Rule 18 frame-as-consumer!)
 out vec4 fragColor;
 
 // Physically-based Planck blackbody incandescence for high-T molten metals/silicon (T > 850 K)
@@ -706,12 +707,13 @@ float cloudSunTrans(vec3 pVox) {
 // Gradient normal of 3D water+ice surface for silky-smooth Fresnel & Snell refraction
 vec3 fluidNormal(vec3 pVox) {
   float e = 1.65;
-  float gx = (sample3D(uPhase, pVox + vec3(e,0,0)).x + sample3D(uPhase, pVox + vec3(e,0,0)).y)
-           - (sample3D(uPhase, pVox - vec3(e,0,0)).x + sample3D(uPhase, pVox - vec3(e,0,0)).y);
-  float gy = (sample3D(uPhase, pVox + vec3(0,e,0)).x + sample3D(uPhase, pVox + vec3(0,e,0)).y)
-           - (sample3D(uPhase, pVox - vec3(0,e,0)).x + sample3D(uPhase, pVox - vec3(0,e,0)).y);
-  float gz = (sample3D(uPhase, pVox + vec3(0,0,e)).x + sample3D(uPhase, pVox + vec3(0,0,e)).y)
-           - (sample3D(uPhase, pVox - vec3(0,0,e)).x + sample3D(uPhase, pVox - vec3(0,0,e)).y);
+  float iceW = (uDropSector > 0.5 && uDropSector < 1.5) ? 0.0 : 1.0;
+  float gx = (sample3D(uPhase, pVox + vec3(e,0,0)).x + iceW * sample3D(uPhase, pVox + vec3(e,0,0)).y)
+           - (sample3D(uPhase, pVox - vec3(e,0,0)).x + iceW * sample3D(uPhase, pVox - vec3(e,0,0)).y);
+  float gy = (sample3D(uPhase, pVox + vec3(0,e,0)).x + iceW * sample3D(uPhase, pVox + vec3(0,e,0)).y)
+           - (sample3D(uPhase, pVox - vec3(0,e,0)).x + iceW * sample3D(uPhase, pVox - vec3(0,e,0)).y);
+  float gz = (sample3D(uPhase, pVox + vec3(0,0,e)).x + iceW * sample3D(uPhase, pVox + vec3(0,0,e)).y)
+           - (sample3D(uPhase, pVox - vec3(0,0,e)).x + iceW * sample3D(uPhase, pVox - vec3(0,0,e)).y);
   vec3 g = -vec3(gx, gy, gz);
   float l = length(g);
   return l > 1e-4 ? g / l : vec3(0.0, 0.0, 1.0);
@@ -807,12 +809,12 @@ void main() {
     vec4 ph  = sample3D(uPhase, pVox);
     vec4 air = sample3D(uAir, pVox);
     float phiW = ph.x;
-    float phiI = ph.y;
+    float phiI = (uDropSector > 0.5 && uDropSector < 1.5) ? 0.0 : ph.y;
     float dmg  = ph.z;
     float T    = ph.w;
-    float cld  = air.y;
-    float cir  = air.z;
-    float vap  = air.x;
+    float cld  = (uDropSector > 1.5) ? 0.0 : air.y;
+    float cir  = (uDropSector > 1.5) ? 0.0 : air.z;
+    float vap  = (uDropSector > 1.5) ? 0.0 : air.x;
 
     // 1) VOLUMETRIC 3D CLOUDS, STEAM & CIRRUS (Henyey-Greenstein + Beer-Lambert self-shadowing!)
     float cloudDens = cld * 1.4 + cir * 0.9 + max(0.0, vap - 0.30) * 0.28;
@@ -1176,8 +1178,8 @@ export function createFluid3D(gl) {
     sloshAcc[2] *= decay;
   };
 
-  const render = (W, H, invVP, camPos, params) => {
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const renderTo = (targetFbo, W, H, invVP, camPos, params, dropSector = 0.0) => {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, targetFbo);
     gl.viewport(0, 0, W, H);
     gl.disable(gl.DEPTH_TEST);
     gl.disable(gl.BLEND);
@@ -1192,7 +1194,69 @@ export function createFluid3D(gl) {
     gl.uniform1f(gl.getUniformLocation(progs.raymarch, "uBoilT"), params.boilT ?? 373.15);
     gl.uniform1f(gl.getUniformLocation(progs.raymarch, "uSupercrit"), params.supercrit ? 1.0 : 0.0);
     gl.uniform1f(gl.getUniformLocation(progs.raymarch, "uSubId"), params.subId ?? 0.0);
+    gl.uniform1f(gl.getUniformLocation(progs.raymarch, "uDropSector"), dropSector);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+
+  const render = (W, H, invVP, camPos, params) => {
+    renderTo(null, W, H, invVP, camPos, params, 0.0);
+  };
+
+  // Pre-allocated 64×64 offscreen probe for Rule 18 realised frame cost (`Delta px` on sector drop)
+  const PROBE_N = 64;
+  const probeTex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, probeTex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, PROBE_N, PROBE_N, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  const probeFbo = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, probeFbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, probeTex, 0);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const probePxA = new Uint8Array(PROBE_N * PROBE_N * 4);
+  const probePxB = new Uint8Array(PROBE_N * PROBE_N * 4);
+
+  const diffProbes = (sector) => {
+    let sumSq = 0;
+    let maxD = 0;
+    const nPx = PROBE_N * PROBE_N;
+    for (let i = 0; i < nPx * 4; i += 4) {
+      const dr = (probePxA[i] - probePxB[i]) / 255.0;
+      const dg = (probePxA[i + 1] - probePxB[i + 1]) / 255.0;
+      const db = (probePxA[i + 2] - probePxB[i + 2]) / 255.0;
+      const d2 = (dr * dr + dg * dg + db * db) / 3.0;
+      sumSq += d2;
+      const d = Math.sqrt(d2);
+      if (d > maxD) maxD = d;
+    }
+    return {
+      rmsPx: Math.sqrt(sumSq / nPx),
+      maxPx: maxD,
+      sector,
+    };
+  };
+
+  const measureDropCost = (invVP, camPos, params, sector = 1) => {
+    renderTo(probeFbo, PROBE_N, PROBE_N, invVP, camPos, params, 0.0);
+    gl.readPixels(0, 0, PROBE_N, PROBE_N, gl.RGBA, gl.UNSIGNED_BYTE, probePxA);
+    renderTo(probeFbo, PROBE_N, PROBE_N, invVP, camPos, params, sector);
+    gl.readPixels(0, 0, PROBE_N, PROBE_N, gl.RGBA, gl.UNSIGNED_BYTE, probePxB);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    return diffProbes(sector);
+  };
+
+  // Single-baseline probe for both ice (1) and cloud (2) sectors (3 passes instead of 4!)
+  const measureAllDropCosts = (invVP, camPos, params) => {
+    renderTo(probeFbo, PROBE_N, PROBE_N, invVP, camPos, params, 0.0);
+    gl.readPixels(0, 0, PROBE_N, PROBE_N, gl.RGBA, gl.UNSIGNED_BYTE, probePxA);
+    renderTo(probeFbo, PROBE_N, PROBE_N, invVP, camPos, params, 1.0);
+    gl.readPixels(0, 0, PROBE_N, PROBE_N, gl.RGBA, gl.UNSIGNED_BYTE, probePxB);
+    const ice = diffProbes(1);
+    renderTo(probeFbo, PROBE_N, PROBE_N, invVP, camPos, params, 2.0);
+    gl.readPixels(0, 0, PROBE_N, PROBE_N, gl.RGBA, gl.UNSIGNED_BYTE, probePxB);
+    const cloud = diffProbes(2);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    return { ice, cloud };
   };
 
   // Optional GPU->CPU telemetry readback for automated textbook-physics verification (zero cost in normal loop)
@@ -1243,6 +1307,8 @@ export function createFluid3D(gl) {
     addSlosh,
     step,
     render,
+    measureDropCost,
+    measureAllDropCosts,
     readStats,
   };
 }

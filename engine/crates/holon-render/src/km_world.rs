@@ -2701,6 +2701,22 @@ mod tests {
     /// shards DO decertify as the wave moves (64 down to 0 by the quarter period), and most of the
     /// error (0.19 m) is the flat-mean overwrite at the first certification, not drift after it.
     /// Sampled at six frames only, so 0.279 m is a lower bound on the peak.
+    ///
+    /// CORRECTION 2026-11-29: the decertification above was not caused by the wave. It was the
+    /// unequilibrated probe's melting-point estimate (`t_melt_k` climbing from 316 K to 375 K as
+    /// the 24-step probe relaxed) freezing the 300 K world and knocking out the shards (the same
+    /// 64, 64, 56, 44, 12, 0 counts occur in a flat calm world,
+    /// `calm_world_stays_certified_for_448_frames`). So the samples after frame 64 compared a
+    /// mostly-fine world to a fine one and said little about the coarse path. With the probes
+    /// equilibrated and `t_melt_k` fixed at the mW value, this test prints, on the fixed code,
+    /// Linf in metres at frames 1, 8, 64, 128, 256, 448: 0.0116, 0.0119, 0.0171, 0.0261, 0.0180,
+    /// 0.0118, with 64 certified shards at every sample, fine range 2.0 down to 0.14 m, control 0,
+    /// and the stake (0.25 m) holds. Not explained: the same test run on the unfixed code in a
+    /// clean worktree (commit 048169c) prints Linf 0.0116, 0.0119, 0.0171, 0.0261, 0.0178, 0.0078
+    /// and also passes, so the Linf values and the failing verdict in the READ paragraph above
+    /// (0.188 ... 0.279) did not reproduce here; only its shard counts did. The READ was taken on
+    /// some other state of the code that was not recorded, and its claim that most of the error is
+    /// the flat-mean overwrite is not supported by this measurement.
     #[test]
     fn coarse_path_tracks_fine_path_on_a_standing_wave() {
         fn world(amp: f32, coarse: bool) -> KmWorld {

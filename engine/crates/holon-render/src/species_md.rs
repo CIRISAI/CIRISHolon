@@ -780,7 +780,7 @@ impl SpeciesSim {
         (self.x.clone(), self.y.clone(), self.z.clone(), self.box_ang)
     }
 
-    fn build_pairs(&mut self) {
+    fn build_pairs_all(&mut self) {
         let rc = self.pot.r_cut_ang();
         let rc2 = rc * rc;
         let l = self.box_ang;
@@ -798,10 +798,21 @@ impl SpeciesSim {
         }
     }
 
+    /// Cell-list pair builder (stub: the test `cell_list_finds_exactly_the_all_pairs_set`
+    /// is committed against it before the code).
+    fn build_pairs_cells(&mut self) {
+        self.pairs.clear();
+    }
+
     /// Energy (into `pot_energy`), forces and virial at the current positions.
     pub fn compute_forces(&mut self) {
         self.check_box();
-        self.build_pairs();
+        self.build_pairs_all();
+        self.eval_forces();
+    }
+
+    /// Forces, energy and virial from the pair list already in `self.pairs`.
+    fn eval_forces(&mut self) {
         self.fx.iter_mut().for_each(|v| *v = 0.0);
         self.fy.iter_mut().for_each(|v| *v = 0.0);
         self.fz.iter_mut().for_each(|v| *v = 0.0);
@@ -1545,5 +1556,92 @@ mod tests {
         let (gc, gl) = (c_sum as f64 / c_n as f64, l_sum as f64 / l_n as f64);
         eprintln!("slab: {} atoms; crystal-half gap occupancy {gc:.3} ({c_n} atoms, stake < 0.2); liquid-half {gl:.3} ({l_n} atoms, stake > 0.5)", s.n);
         assert!(gc < 0.2 && gl > 0.5);
+    }
+
+    // ---------------------------------------------------------------- Strip-down (a)
+
+    /// A random configuration with a minimum pair distance, so no energy is astronomical.
+    fn random_config(pot: Potential, mass: f64, box_ang: f64, n: usize, seed: u64) -> SpeciesSim {
+        let mut rng = Rng(seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1);
+        for _ in 0..8 {
+            rng.next_u64();
+        }
+        let (mut x, mut y, mut z): (Vec<f64>, Vec<f64>, Vec<f64>) = (vec![], vec![], vec![]);
+        while x.len() < n {
+            let p = [rng.uniform() * box_ang, rng.uniform() * box_ang, rng.uniform() * box_ang];
+            let ok = (0..x.len()).all(|k| {
+                let d = [min_image(p[0] - x[k], box_ang), min_image(p[1] - y[k], box_ang), min_image(p[2] - z[k], box_ang)];
+                d[0] * d[0] + d[1] * d[1] + d[2] * d[2] > 1.8 * 1.8
+            });
+            if ok {
+                x.push(p[0]);
+                y.push(p[1]);
+                z.push(p[2]);
+            }
+        }
+        SpeciesSim::from_positions(pot, mass, box_ang, x, y, z)
+    }
+
+    /// STAKE (committed before the cell list exists): on every configuration the set of pairs
+    /// within the cutoff from the cell list equals the set from the double loop (same i<j,
+    /// same minimum-image displacement), and the energy and every force component agree to
+    /// 1e-12 relative (a component's error is judged against |F_ref| plus the largest
+    /// |F| in the system, so components that cancel to nearly zero are not judged on their
+    /// own size). Configurations per potential: two jittered lattices, and uniform random
+    /// atoms in a box of 2.001, 2.9 and 4.5 cutoffs (2, 2 and 4 cells a side: the stencil must
+    /// not double count where the cells wrap onto themselves).
+    #[test]
+    fn cell_list_finds_exactly_the_all_pairs_set() {
+        for (name, pot, mass) in all_potentials() {
+            let rc = pot.r_cut_ang();
+            let dens = match pot {
+                Potential::StillingerWeber { .. } => 0.033,
+                _ => 0.055,
+            };
+            let mut configs: Vec<(String, SpeciesSim)> = vec![
+                ("jittered lattice A".into(), test_config(name, pot, mass)),
+                ("jittered lattice B".into(), {
+                    let mut s = test_config(name, pot, mass);
+                    s.displace_random(0.2, 99);
+                    s
+                }),
+            ];
+            for (k, f) in [2.001, 2.9, 4.5].iter().enumerate() {
+                let l = f * rc;
+                let n = (dens * l * l * l) as usize;
+                configs.push((format!("random, box {f} rc ({n} atoms)"), random_config(pot, mass, l, n, 17 + k as u64)));
+            }
+            for (label, mut s) in configs {
+                s.build_pairs_all();
+                let mut reference = s.pairs.clone();
+                s.eval_forces();
+                let (e_ref, v_ref) = (s.pot_energy, s.virial);
+                let f_ref: Vec<[f64; 3]> = (0..s.n).map(|i| [s.fx[i], s.fy[i], s.fz[i]]).collect();
+                s.build_pairs_cells();
+                let mut cells = s.pairs.clone();
+                s.eval_forces();
+                reference.sort_by_key(|p| (p.0, p.1));
+                cells.sort_by_key(|p| (p.0, p.1));
+                assert_eq!(reference.len(), cells.len(), "{name} {label}: pair count");
+                for (a, b) in reference.iter().zip(cells.iter()) {
+                    assert!((a.0, a.1) == (b.0, b.1), "{name} {label}: pair sets differ at {:?} vs {:?}", (a.0, a.1), (b.0, b.1));
+                    for c in 2..6 {
+                        let (u, v) = (if c == 2 { a.2 } else if c == 3 { a.3 } else if c == 4 { a.4 } else { a.5 }, if c == 2 { b.2 } else if c == 3 { b.3 } else if c == 4 { b.4 } else { b.5 });
+                        assert!((u - v).abs() < 1e-12, "{name} {label}: displacement differs");
+                    }
+                }
+                let e_rel = ((s.pot_energy - e_ref) / e_ref).abs();
+                let fscale = f_ref.iter().flat_map(|f| f.iter()).fold(0.0f64, |m, v| m.max(v.abs()));
+                let mut f_worst = 0.0f64;
+                for i in 0..s.n {
+                    for (c, v) in [s.fx[i], s.fy[i], s.fz[i]].iter().enumerate() {
+                        f_worst = f_worst.max((v - f_ref[i][c]).abs() / (f_ref[i][c].abs() + fscale));
+                    }
+                }
+                let v_rel = ((s.virial - v_ref) / v_ref).abs();
+                eprintln!("{name} {label}: {} pairs, energy rel {e_rel:.1e}, force worst {f_worst:.1e}, virial rel {v_rel:.1e} (stake 1e-12)", cells.len());
+                assert!(e_rel < 1e-12 && f_worst < 1e-12 && v_rel < 1e-12, "{name} {label}");
+            }
+        }
     }
 }

@@ -17,6 +17,10 @@ Statuses used below:
 - **WAGER**: a chosen position with a kill (the observation that would refute it).
 - **NOT A TIER**: closed, but the tier above does not carry it.
 
+HIT, NEW and MISS are defined in `STANCE.md` ("Three words"), which also holds the ledger
+of hits. A hit is the instrument arriving at an established result, credited by name; it
+never changes a status above.
+
 ## 0. What a tier is
 
 **A tier is a closed view of the tier below that its consumer carries** (`OBJECT.md`, "One
@@ -63,7 +67,7 @@ configuration interaction.
 
 | tier | carried (the object) | dropped sectors, at a measured price | the remainder owed upward | window | status |
 |---|---|---|---|---|---|
-| **the fold below the atom** (gauge vacuum, hadron) | colour-singlet closure on Gauss's law; the vacuum's conserved charges | none priced | the magic density `c(x)·N`, extensive at every coupling; a ten-site box's price `2^{M₂} ≤ 16` (`GF1_RESULTS.md`; a re-finding of PRB 111 L081102) | not measured | MEASURED on 1+1D only; SCHWINGER-3 `M_V/g = 0.553116`, `2.0 %` from the continuum; GF0 SCHWINGER-4: the residual between screened static pairs decays at the banked meson mass to 0.6% (`SCHWINGER4_RESULTS.md`), Fold II's first measurement below the atom, 1+1D only; GF2 (the hadron box) GATED |
+| **the fold below the atom** (gauge vacuum, hadron) | colour-singlet closure on Gauss's law; the vacuum's conserved charges | none priced | the magic density `c(x)·N`, extensive at every coupling; a ten-site box's price `2^{M₂} ≤ 16` (`GF1_RESULTS.md`; a HIT on PRB 111 L081102, found late) | not measured | MEASURED on 1+1D only; SCHWINGER-3 `M_V/g = 0.553116`, `2.0 %` from the continuum; GF0 SCHWINGER-4: the residual between screened static pairs decays at the banked meson mass to 0.6% (`SCHWINGER4_RESULTS.md`), Fold II's first measurement below the atom, 1+1D only; GF2 (the hadron box) GATED |
 | **nucleus** | `Z`, `N` (proton and neutron number), mass, spin, charge radius, all declared inputs | none | none | none | DECLARED. The engine's nuclear binding readout (`conformance/nuclear/nuc0.py`, `engine/crates/holon-render/src/nucleus.rs`) is a semi-empirical mass formula with an ad hoc shell term: a proxy, not a measurement, and no shell structure is derived |
 | **atom → chemistry** | exact FCI cores; the derived force law (charges, walls, contacts, charge transfer as a table) | the higher many-body terms, priced at the seam | the seam: three-body dispersion harvested to `10⁻¹²` (`EMBED2_RESULTS.md`); charge transfer, the sixth channel (`CT1_RESULTS.md` to `CT3_RESULTS.md`); the bare many-body ladder does NOT terminate (24/24 over bound) | not measured | MEASURED; derived, not fitted; `2.10` mHa RMS against MB-pol (`COMPARE0_RESULTS.md`), behind the fitted state of the art, by design |
 | **molecule** | the rigid unit: six degrees of freedom (mass, momentum, orientation) | the three vibrations: MORE closed than the object (purity `1.00`, cross-block `0.009`) and dropped, `+0.325 kT` per water at the handoff | none the fluid needs at these cadences | not measured | MEASURED on three all-atom walks (`MOLSEARCH1_RESULTS.md`); certified strict on the 12-atom scene (893.8 fs against 834, 0/111 controls; `CENSUS_RESULTS.md`) |
@@ -157,7 +161,7 @@ engine's quantum virtual machine; MPS is a matrix-product state; `n` is the qubi
 | certified MPS | low-entanglement circuits | the discarded weight `Σ√w`, a true 2-norm bound | BUILT for ACUITY-2 |
 | dense | `n ≤ 24` | none | referee |
 | **certified Pauli propagation** (`engine/crates/holon/src/pauli_prop.rs`) | Heisenberg bitmask evolution, `n ≤ 64`, no dependencies | a rigorous `L₁` pruning remainder `ε_P` | BUILT and MEASURED (`QVM_XCHECK2_RESULTS.md`: `0/20` dense violations, `30/30` three-way with `0` violations at `n = 21..30`, `15/15` at `n = 36, 40, 48` in milliseconds with `ε_P ≤ 0.1`) |
-| **the dispatch** | picks the view without a label | 77 of 80 within `2 ×` of the hand-picked method, certificate 80/80 (`QVM_ACUITY2_RESULTS.md`); at `n ≤ 20` the search costs more than the run it selects (`0.7–8` ms to pick runs of `40 µs–2 ms`); price-gated probing with reuse of the closing run cuts the Clifford search `29.4 ×` (`26.0 ×` total) and MPS total `1.55 ×` | MEASURED. Adaptive multi-backend circuit dispatch is prior art (García, arXiv:2607.27075; de Colnet et al., arXiv:2605.29944) and is credited, not claimed |
+| **the dispatch** | picks the view without a label | 77 of 80 within `2 ×` of the hand-picked method, certificate 80/80 (`QVM_ACUITY2_RESULTS.md`); at `n ≤ 20` the search costs more than the run it selects (`0.7–8` ms to pick runs of `40 µs–2 ms`); price-gated probing with reuse of the closing run cuts the Clifford search `29.4 ×` (`26.0 ×` total) and MPS total `1.55 ×` | MEASURED. HIT, found late: the procedure applied to circuits arrives at adaptive multi-backend dispatch, established by García (arXiv:2607.27075) and de Colnet et al. (arXiv:2605.29944); not claimed as new |
 | **cross-view check, `n > 20`** | independent sum, MPS and Pauli-propagation runs where no dense referee exists | `\|a_A − a_B\| ≤ ε_A + ε_B + 10⁻¹²`. It certifies single-view kernels and certificates, not a shared front end: a planted shared-parser fault was caught `0/20` by the cross-check and `3/20` by the dense referee | MEASURED (`QVM_XCHECK1_RESULTS.md`: `60/60` closed, `41/60` with real truncation, `0/60` violations, planted single-view faults caught `20/20`; three-way in `QVM_XCHECK2_RESULTS.md`) |
 | **exact stabilizer fidelity** | exact integer transforms over all stabilizer states, no floating point | an exact rational `F_stab(ψ)` | MEASURED (`STABFID1_RESULTS.md`, `STABFID2_RESULTS.md`: CPU `n = 1..5` in `0.19 s`; one RTX 4090 `n = 6` in `3.0 ms`, `n = 7` in `0.957 s`, exact `81/256`, a planted GPU fault convicted). For REAL flat-amplitude states the exact reduction reaches `n = 8` (`81/256`), `n = 9` (`729/4096`) and `n = 10` (`1/4`) (`STABFID3_RESULTS.md` for `n = 8`; `stabfid4_n9_cuda.cu` and `stabfid5_n10_cuda.cu` for the other two, which have no results file, and the `n = 10` run has no committed preregistration or fault check) |
 | **stabilizer alignment** | exact 128-bit integer arithmetic over all stabilizer projectors (`conformance/rank/stab_align_exact.cpp`, `STAB_ALIGN_PREREG.md`) | none: a computer-assisted proof | PROVED BY EXACT COMPUTATION: every real 4-qubit Boolean phase state, and every real cubic (CCZ-type) phase state on at most 6 qubits, is stabilizer-aligned; by the theorem of Bravyi et al. (arXiv:1808.00128) stabilizer fidelity is then multiplicative over tensor products of these states. Checked independently by dense matrices at `n ≤ 4` and by a second verifier at `n = 4, 5`. The 7-qubit cubic orbits are not done |
@@ -165,13 +169,13 @@ engine's quantum virtual machine; MPS is a matrix-product state; `n` is the qubi
 
 Three smaller readings sit beside this table at their own strength. Multiplicativity sweeps
 on pairs of states of at most three qubits each (`conformance/rank/stabfid_mult_weighted.py`,
-`stabfid_complex_mult.py`, `stabfid_complex_6q_cuda.cu`) confirm a known theorem (all states
-on at most three qubits are stabilizer-aligned) and are oracle checks; open complex territory
-begins at 4+4 qubits. The `4+4` real sweep (`stabfid_mult_cuda.cu`) reduces to two pairs
+`stabfid_complex_mult.py`, `stabfid_complex_6q_cuda.cu`) are a HIT on the theorem of Bravyi et al. (2019) that all
+states on at most three qubits are stabilizer-aligned: confirmation, with no open territory
+tested, which for complex states begins at 4+4 qubits. The `4+4` real sweep (`stabfid_mult_cuda.cu`) reduces to two pairs
 outside that theorem, both settled by the alignment proof above. Screening of `1,471`
-nine-variable Boolean functions for second-order nonlinearity (`rm2_n9_*_cuda.cu`) found none
-above `196`, which is the known cubic ceiling (Brier and Langevin 2003); a sample of that
-size out of `2^512` says nothing about the global maximum.
+nine-variable Boolean functions for second-order nonlinearity (`rm2_n9_*_cuda.cu`) is a HIT on
+Brier and Langevin's 2003 cubic ceiling: none is above `196`. A sample of that size out of
+`2^512` says nothing about the global maximum.
 
 ## 3. The reasoning carrier: the one tier whose carried sector is not a conservation law
 
@@ -261,8 +265,9 @@ sibling repository: a transcription error in the microwave background's entropy 
   and Noé 2013, Wu and Noé 2020) inside a stricter discipline: plants (known answers the
   instrument must find or reject), stakes frozen before the run, the closed-versus-carried
   split measured, ordered removability with a price. After five carriers and one head-to-head
-  it re-finds known objects and has not discovered one. What it has produced of its own is
-  the gate, the window, and the reading of the hydrogen-bond network as a sector.
+  every reading is a HIT, the instrument arriving at an object the field already knew, and
+  none is NEW. What it has produced of its own is the gate, the window, and the reading of
+  the hydrogen-bond network as a sector.
 
 ## 6. Owed, by tier
 

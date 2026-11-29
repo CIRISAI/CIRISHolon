@@ -89,7 +89,12 @@ interpretation, not measured), and STAKED, UNREAD (a prediction with its test na
    themselves.** Every extra organised variable proposed as carried on a physical system
    resolves to the conserved fields' own recent history or spatial slope. *ESTABLISHED BY
    CONVERGENCE with the projection-and-memory picture of Mori and Zwanzig, from a review
-   that is a note and not on the main branch.* These are the static portion and the Record.
+   that is a note and not on the main branch, and MEASURED in the water cube for one case: a
+   coarse block carrying the conserved mean alone sits about `0.19` m from the fine solution
+   and one carrying mean and slope within `0.026` m, against a `0.25` m budget (on the main
+   branch; the mean alone stays inside the budget there, so what is measured is that the
+   record tightens closure, not that the core alone fails).* These are the static portion
+   and the Record.
    The two portions are not two substances: the organised portion is the record the
    conserved core keeps of itself, and its price is how many frames of history must be kept.
    *THE PROJECT'S READING.*
@@ -185,7 +190,12 @@ carries, and an ORGANISED one, structure that is closed, priced and small. Conse
 paid maintenance are not rival accounts of thinghood; the record shows both, in portions.
 They are not two substances either. On the current understanding ("What the results
 mean", statement 2) the organised portion is the record the conserved core keeps of itself,
-which is THE PROJECT'S READING and not a measurement; the table below is what is measured.
+which is THE PROJECT'S READING. The table below lists the closed sectors that have been
+priced as candidates; a sector priced at zero is a candidate that is not carried, and is not
+evidence for conservation alone. Needing the record is the two-portion reading: in the
+water cube the slope of the conserved mean cuts the coarse path's distance from the fine
+solution from about `0.19` m to `0.026` m (`STANCE.md`, "The current understanding",
+statement 2).
 
 | tier | the static portion (carried) | the organised portion (closed, priced) | record |
 |---|---|---|---|
@@ -201,8 +211,8 @@ the organised share rises with tier is UNMEASURED.
 
 What the reading has not earned: (i) it forbids less than either rival, and part of its
 weight is that. It owes a FORCED size, the organised portion at some tier predicted before
-it is read; the sizes on the record run from zero at the fluid to one part in ten thousand or less
-at the cosmos, with no law joining them. (ii) At the cosmos, the static portion priced on
+it is read; the record's depth is measured in one case (the cube's slope), and the payable
+share at the cosmos is one part in ten thousand or less, with no law joining them. (ii) At the cosmos, the static portion priced on
 the horizon's own entropy and temperature gives the right size in any universe and cannot
 be told from general relativity with a constant. (iii) The share a fit to the expansion
 history wants (`0.4`) is not the share the writer can pay for (`≤ 10⁻⁴`). (iv) The reading
@@ -591,26 +601,17 @@ temperature, with a Stokes–Einstein ratio about `0.13` of water's at `k = 0.27
 ## Where the weight sits — the lead's calibrated read
 
 *A judgement, not a measurement: mutually exclusive readings of what a holon most likely IS,
-with probabilities that sum to one, proposed by the lead's agent and locked on the lead's
-word.*
+with probabilities that sum to one, locked on the lead's word.*
 
-| reading | p | what bears on it |
+| reading | p | what supports it |
 |---|---|---|
-| **A″.** Two portions at every tier: a conserved static core the consumer carries, and a priced organised portion; the selection principle still its named open item | **0.63** | every measured tier shows the split; the cosmological kills read as the split's own sign; three discrepancies resolved by one move |
-| **C.** Conservation ALONE: organisation carries no price of its own; rent is thermodynamics repackaged | 0.20 | the hydrogen-bond network's increment of exactly `0` and the order parameter at `≤ 0`: organised sectors that cost the level above nothing |
-| **R.** Rent ALONE is thinghood | 0.05 | the carried object at every measured tier is a conserved sector |
-| **D.** Closure is observer-indexed with no observer-free fact | 0.06 | cadence and sample dependence is the acuity law, not observer relativity; the certified molecule's 0/111 controls cut against it |
-| **E.** The world-level organised portion is zero: the books are metaphor | 0.06 | the payable share is unreadable by any instrument yet named |
+| **A″.** Two portions at every tier: a conserved static core the consumer carries, and a priced organised portion; the selection principle still its named open item | **0.74** | The core: the hits ledger (23 rows on the main branch, `STANCE.md`). The organised portion, on the current understanding, is the record the core keeps of itself, and where it has been tested the core with a short record closes more tightly than the core alone: in the water cube a coarse block carrying the conserved mean alone sits about `0.19` m from the fine solution while every shard is certified, and one carrying mean and slope stays within `0.026` m, against a `0.25` m budget (`coarse_path_tracks_fine_path_on_a_standing_wave` in `engine/crates/holon-render/src/km_world.rs`, on the main branch; the mean-alone figures are in that test's doc comment, whose `0.279` m peak is read while shards are decertifying for an unrelated reason and says little about the coarse path); in the driven reaction–diffusion bulk the conserved baseline at one instant fits to `0.918` and with its own two previous frames to `1.000` (an audit's reading of an EXPLORATORY campaign, in a note and not on the main branch). The record's depth is the price, and it is non-zero where measured |
+| **C.** Conservation ALONE: organisation carries no price of its own; rent is thermodynamics repackaged | 0.11 | Where the conserved baseline already answers the consumer nothing else is carried: the hydrogen-bond network's increment is exactly `0`. Against it: the instantaneous conserved fields do worse than the fields with their record in the two cases above, though in the cube the mean alone stays inside the budget at the certified samples. What keeps it alive: the record's price may be nothing beyond bookkeeping the conservation laws already imply |
+| **R.** Rent ALONE is thinghood | 0.03 | Nothing on the ledger is carried without a conserved core |
+| **D.** Closure is observer-indexed with no observer-free fact | 0.08 | Which of matter and antimatter is called matter is the consumer's label, and what is seen depends on the reader's rate (the project's reading; the leptogenesis model, pull request #53, not on the main branch); the hits themselves are observer-free facts |
+| **E.** The world-level organised portion is zero: the books are metaphor | 0.04 | A record with measured non-zero depth is not zero |
 
-On the current understanding, A″ and C differ only on whether the record carries a price of
-its own, which is the question the ice-front test and the collapse stake read. In the
-record's terms, A″ and C differ on a MEASURABLE: whether an organised portion ever has a price above zero to
-its consumer when no conservation law selects it. The fluid's structural block reads zero;
-the reasoning carrier's conscience sector, at 2.2 standard errors, is where that is read.
-
-What moves the table next: a forced size of the organised portion; the perturbation channel
-at the cosmological rung (`conformance/omega/COSMOS_CMB_CHANNEL.md`; nothing is claimed from
-it yet); the selection rule passing blind on an unread carrier; and the sibling seed's reader
-rule, if it reproduces on this engine. That rule's leak is rent, not a price, and its one
-seven-digit pass is an identity; what it has that counts is a slope of the right sign and
-size where the published criterion has the wrong sign (`PREDICT.md`, `PREDICT_REVIEW.md`).
+What separates A″ from C is whether the record's price is its own or only a restatement of
+the conservation laws. The ice-front test reads that: is a cell's ice fraction carried over
+the conserved fields with their history. It is STAKED, UNREAD. A reading of "carried" would
+raise A″; "not carried" would raise C.

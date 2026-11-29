@@ -1,0 +1,124 @@
+### STABFID-45 Rust verification, commit 3e4ac59437f5792179529eabd7642931c5747d4e, 2026-11-29 15:08:09
+cargo_guard: lock held, 12 GB available, cap 3 GB, jobs 2, threads 4: cargo build --release -p holon --example stabfid45_verify
+   Compiling holon v0.1.0 (/tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/engine/crates/holon)
+warning: unused variable: `d`
+   --> crates/holon/src/cyclo.rs:180:13
+    |
+180 |         let d = self.c.len();
+    |             ^ help: if this is intentional, prefix it with an underscore: `_d`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `holon` (lib) generated 1 warning (run `cargo fix --lib -p holon` to apply 1 suggestion)
+    Finished `release` profile [optimized + debuginfo] target(s) in 27.38s
+### [identity]
+n=1 |S_n|=6 sector sum 6 R_n=4 EQUAL
+n=2 |S_n|=60 sector sum 60 R_n=24 EQUAL
+n=3 |S_n|=1080 sector sum 1080 R_n=240 EQUAL
+n=4 |S_n|=36720 sector sum 36720 R_n=4320 EQUAL
+n=5 |S_n|=2423520 sector sum 2423520 R_n=146880 EQUAL
+n=6 |S_n|=315057600 sector sum 315057600 R_n=9694080 EQUAL
+n=7 |S_n|=81284860800 sector sum 81284860800 R_n=1260230400 EQUAL
+n=8 |S_n|=41780418451200 sector sum 41780418451200 R_n=325139443200 EQUAL
+n=9 |S_n|=42866709330931200 sector sum 42866709330931200 R_n=167121673804800 EQUAL
+n=10 |S_n|=87876754128408960000 sector sum 87876754128408960000 R_n=171466837323724800 EQUAL
+VERDICT: PASS
+### wall=0.00s peak_rss_kb=1952
+### exit=0
+### [verify /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_witnesses.jsonl]
+k5-brute5 target k5 k=4 overlap 1/2 claim_matches Some(true) tot_matches None -> CERTIFIED
+ccz3-k9 target ccz3 k=9 overlap 729/4096 claim_matches Some(true) tot_matches Some(true) -> CERTIFIED
+ccz3-k8 target ccz3 k=8 overlap 81/512 claim_matches Some(true) tot_matches Some(true) -> CERTIFIED
+ccz3-k7 target ccz3 k=7 overlap 9/64 claim_matches Some(true) tot_matches Some(true) -> CERTIFIED
+k5x2-k10 target k5x2 k=10 overlap 625/4096 claim_matches Some(true) tot_matches Some(true) -> CERTIFIED
+k5x2-k9 target k5x2 k=9 overlap 25/128 claim_matches Some(true) tot_matches Some(true) -> CERTIFIED
+k5x2-k8 target k5x2 k=8 overlap 1/4 claim_matches Some(true) tot_matches Some(true) -> CERTIFIED
+VERDICT: PASS
+### wall=0.00s peak_rss_kb=1936
+### exit=0
+### [plants /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_witnesses.jsonl]
+ccz3-k9: P2a corrupted overlap 11881/65536 rejected true | P3 sign-flip/times-i/doubled rejected [true, true, true]
+ccz3-k8: P2a corrupted overlap 5329/32768 rejected true | P3 sign-flip/times-i/doubled rejected [true, true, true]
+ccz3-k7: P2a corrupted overlap 2209/16384 rejected true | P3 sign-flip/times-i/doubled rejected [true, true, true]
+k5x2-k10: P2a corrupted overlap 40401/262144 rejected true | P3 sign-flip/times-i/doubled rejected [true, true, true]
+k5x2-k9: P2a corrupted overlap 25281/131072 rejected true | P3 sign-flip/times-i/doubled rejected [true, true, true]
+k5x2-k8: P2a corrupted overlap 16129/65536 rejected true | P3 sign-flip/times-i/doubled rejected [true, true, true]
+P3iii |CCZ> itself rejected true
+VERDICT: PASS
+### wall=0.00s peak_rss_kb=2320
+### exit=0
+### [brute ccz]
+ccz n=3 all states 1080 F = 9/16
+  sector k=0: F_k = 1/8
+  sector k=1: F_k = 1/4
+  sector k=2: F_k = 1/2
+  sector k=3: F_k = 9/16
+  argmax witness certified: true overlap 9/16
+VERDICT: PASS
+### wall=0.00s peak_rss_kb=1944
+### exit=0
+### [brute k4]
+k4 n=4 all states 36720 F = 9/16
+  sector k=0: F_k = 1/16
+  sector k=1: F_k = 1/8
+  sector k=2: F_k = 1/4
+  sector k=3: F_k = 1/2
+  sector k=4: F_k = 9/16
+  argmax witness certified: true overlap 9/16
+VERDICT: PASS
+### wall=0.00s peak_rss_kb=1996
+### exit=0
+### [brute k5]
+k5 n=5 all states 2423520 F = 1/2
+  sector k=0: F_k = 1/32
+  sector k=1: F_k = 1/16
+  sector k=2: F_k = 1/8
+  sector k=3: F_k = 1/4
+  sector k=4: F_k = 1/2
+  sector k=5: F_k = 25/64
+  argmax witness certified: true overlap 1/2
+VERDICT: PASS
+### wall=0.17s peak_rss_kb=1936
+### exit=0
+### [brute k5 real]
+k5 n=5 real(c=0) states 146880 F = 1/2
+  sector k=0: F_k = 1/32
+  sector k=1: F_k = 1/16
+  sector k=2: F_k = 1/8
+  sector k=3: F_k = 1/4
+  sector k=4: F_k = 1/2
+  sector k=5: F_k = 25/64
+  argmax witness certified: true overlap 1/2
+VERDICT: PASS
+### wall=0.02s peak_rss_kb=1936
+### exit=0
+### [brute ccz2]
+ccz2 n=6 all states 315057600 F = 81/256
+  sector k=0: F_k = 1/64
+  sector k=1: F_k = 1/32
+  sector k=2: F_k = 1/16
+  sector k=3: F_k = 1/8
+  sector k=4: F_k = 1/4
+  sector k=5: F_k = 9/32
+  sector k=6: F_k = 81/256
+  argmax witness certified: true overlap 81/256
+VERDICT: PASS
+### wall=28.91s peak_rss_kb=2452
+### exit=0
+### [probe /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_probe_n9.json]
+probe: 64 tasks, 0 mismatches
+VERDICT: PASS
+### wall=0.13s peak_rss_kb=2176
+### exit=0
+### [probe /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_probe_n10.json]
+probe: 64 tasks, 0 mismatches
+VERDICT: PASS
+### wall=0.61s peak_rss_kb=2200
+### exit=0
+### [orbits /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_raw.log]
+reps5: 34 classes, labelled total 1024, identical to recomputation: true
+reps4: 11 classes, labelled total 64, identical to recomputation: true
+VERDICT: PASS
+### wall=0.00s peak_rss_kb=2040
+### exit=0
+### rust verification complete, fail=0

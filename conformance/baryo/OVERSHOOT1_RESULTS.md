@@ -90,3 +90,23 @@ and moving up to 6 % under a half-tick shift; the banked finding that it fails i
 The walk's per-point numbers are the frozen prediction table (`fresh_predictions.json`, SHA-256 in the prereg header); the instrument is the BARYO-REPRO-0 instrument at its frozen commit; no n-ladder was run at the fresh points beyond the instrument's own three-grid estimate (at most `4.1e-14`
 away from the primary points). The second plant (g-clock), the ninth point, the kappa band and the branches are the review's changes, made before the run and recorded in `OVERSHOOT1_REVIEW.md`. The unstaked readings come from `overshoot1/unstaked_reading.py` (`unstaked_reading.log`), run after the score and
 changing nothing. T5's claim that the overshoot is physical is not tested here and the 4 % published bump is not reproduced by anything in this study.
+
+
+---
+
+## Scoring of record: the Rust port (added after run 1; the lead's rule, "No python, only rust on our dry engine")
+
+Run 1 above was scored by the frozen Python (`score.py`, predictions from `predict_v2.py` and `fresh_predictions.py`); that stays on the record as run 1 and as the earlier form. The walk and the scorer are now also Rust inside the
+engine, `engine/crates/holon-baryo/src/walk.rs` (predictor) and `walk_score.rs` (scorer, S1 to S7, the gates, the first-match branches), with `json.rs`; the command line is the example `overshoot1_rust` (`predict`, `bands`, `score FILE`).
+**No re-run of the reference instrument was made**; the Rust scorer read the same `run/instrument_fresh.jsonl`. This is not an amendment: no prediction, bar, plant or branch changed.
+
+- **The Rust walk reproduces the frozen Python prediction table.** Unit test `rust_walk_reproduces_the_frozen_python_prediction_table`: all 15 points, every walk (clock, Hubble, unit-z, `ln z`, g-clock), `Tr_peak/Tr0`, `Tr0`, `Tinf`, the edge value, the tick count, `Wtot`, the half-tick shift,
+  the read-off and washout-off identities, the monotone and interior flags: worst relative difference **3.4e-13** (bar 1e-9; for `overshoot` and `shift_effect`, which vanish on monotone curves, the bar is absolute 1e-9).
+  One exception, said plainly: `kappa_peak` is compared where the top is curved (overshoot at least 1 %, the only place S2 stakes it) and agrees there to the same 3.4e-13; on flat tops (monotone readings, where the parabola's vertex moves under 1e-15 changes in a
+  curve flat to 1e-12) the position differs by up to 41 % between the two programs and is not used by any stake. The Python table is the earlier form (SHA-256 `14c2cc8a...1100fe`, in the freeze); the Rust table as produced by `overshoot1_rust predict`
+  is `overshoot1/fresh_predictions_rust.json`, SHA-256 `bfdaceb1eb2b8fdef76c6480be3a6897ec72e14758028873eebb4a77c5f3959a`.
+- **The Rust bands equal the frozen bands.** `overshoot1_rust bands` recomputes them from T5's banked curves by the rule: ratio 0.064074150267, kappa factor 2.152228310494, shift 0.029350728373, spread 7.875005473898 points; identical to `tables.json` to the twelve digits printed.
+- **The Rust scorer gives the identical result on the run-1 file.** Gates pass (the same five rows); counts line identical to `run1.log` character for character (S1 0, S2 0, S3 0 of 9, S4 2 of 12, S5 6/7/min 6, S6 d6 0.70, S7 0); verdicts S1 MET, S2 MET, S3 MET, S4 BETWEEN, S5 MET, S6 MET, S7 MET;
+  **BRANCH `partial`**, no KILL present; every per-point line identical. Output: `overshoot1/run1_rust_score.log`.
+- Unit tests (`cargo test --release -p holon-baryo --lib -- walk json`, 13 tests, pass): the edges, the interp, the peak finder on an exact parabola, the tick count `ceil(Wtot)` (12 at `K = 10`) with one washout unit per tick, the equal-count plants, the read-off and washout-off identities, a banked-point sanity check,
+  the class edges, the branch order over all 3^7 outcomes (no KILL ever enters `pass` or `partial`), and a walk file scored `pass` while a Hubble-tick file is KILL on S1, S2, S3, S4, S6.

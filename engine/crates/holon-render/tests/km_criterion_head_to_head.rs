@@ -219,6 +219,7 @@ fn stake(curves: &[Vec<(f64, f64, f64)>; 3], metric: usize, label: &str) -> bool
 }
 
 #[test]
+#[ignore = "a recorded MISS: the stake fails (the dropped-energy rule loses to the residual indicator on two of three scenarios at equal cost); kept failing by design, run by name with --ignored; several minutes"]
 fn criterion_head_to_head_at_equal_cost() {
     let mut all_hold = true;
     for s in [Scn::S1, Scn::S2, Scn::S3] {

@@ -1,0 +1,20 @@
+CAL K=10 p=0.50 ticks 12 banked 2.7336 kp 1.407 | clock 2.8121 (+2.9%) kp 1.705 | half shift -0.6% | Tr0 rel 2.5e-04 | hubble +7% uniform -0% wrong +15%
+CAL K=30 p=0.50 ticks 36 banked 2.8142 kp 0.630 | clock 2.8408 (+0.9%) kp 0.649 | half shift -1.5% | Tr0 rel 1.3e-03 | hubble +39% uniform +2% wrong +2%
+CAL K=10 p=0.30 ticks 12 banked 2.7415 kp 2.344 | clock 2.8294 (+3.2%) kp 3.439 | half shift -0.2% | Tr0 rel 2.5e-04 | hubble -1% uniform -0% wrong +10%
+CAL K=30 p=0.30 ticks 36 banked 2.8477 kp 0.835 | clock 2.8879 (+1.4%) kp 0.857 | half shift -0.9% | Tr0 rel 1.3e-03 | hubble +35% uniform +1% wrong +4%
+CAL K=10 p=0.15 ticks 12 banked 2.7195 kp 10000.000 | clock 2.6975 (-0.8%) kp 105.925 | half shift +0.2% | Tr0 rel 2.5e-04 | hubble -20% uniform -8% wrong -9%
+CAL K=30 p=0.15 ticks 36 banked 2.9644 kp 2.121 | clock 3.0221 (+1.9%) kp 2.219 | half shift -0.1% | Tr0 rel 1.3e-03 | hubble +12% uniform +1% wrong +15%
+primary K=   3.3 p=0.19 ticks    4 Wtot 3.89 | clock 1.7197 kp 29.854 os 0.000 mono=True | shift +0.6% | hubble 1.5881(mono) uniform 1.7417(mono) wrong 1.0913 kp 59.6(mono) | read-off/Tr0 1.000000000907 washout-off [1. 1. 1.]
+primary K=   4.6 p=0.08 ticks    6 Wtot 5.42 | clock 1.5652 kp 47.315 os 0.000 mono=True | shift +0.7% | hubble 1.4025(mono) uniform 1.5527(mono) wrong 1.3029 kp 188(mono) | read-off/Tr0 1.000000000179 washout-off [1. 1. 1.]
+primary K=   6.4 p=0.34 ticks    8 Wtot 7.54 | clock 2.6992 kp 65.313 os 0.000 mono=True | shift +1.1% | hubble 2.4465(mono) uniform 2.5868(mono) wrong 2.4784 kp 266(mono) | read-off/Tr0 1.000000001593 washout-off [1. 1. 1.]
+primary K=   8.2 p=0.27 ticks   10 Wtot 9.66 | clock 2.7716 kp 84.140 os 0.000 mono=True | shift +0.5% | hubble 2.4873(mono) uniform 2.6423(mono) wrong 2.6922 kp 473(mono) | read-off/Tr0 1.000000002381 washout-off [1. 1. 1.]
+primary K=  11.5 p=0.44 ticks   14 Wtot 13.55 | clock 2.8074 kp 1.397 os 0.039 mono=False | shift +0.1% | hubble 3.0304(mono) uniform 2.7405(peak) wrong 3.2201 kp 473(mono) | read-off/Tr0 0.999999999337 washout-off [1. 1. 1.]
+primary K=    14 p=0.36 ticks   17 Wtot 16.49 | clock 2.8262 kp 1.299 os 0.054 mono=False | shift +0.1% | hubble 3.1457(mono) uniform 2.7671(peak) wrong 3.2685 kp 596(mono) | read-off/Tr0 1.000000003541 washout-off [1. 1. 1.]
+primary K=    24 p=0.34 ticks   29 Wtot 28.27 | clock 2.8601 kp 0.868 os 0.136 mono=False | shift -1.0% | hubble 3.6935(mono) uniform 2.8446(peak) wrong 3.0348 kp 944(mono) | read-off/Tr0 0.999999999759 washout-off [1. 1. 1.]
+primary K=    38 p=0.19 ticks   45 Wtot 44.77 | clock 2.9886 kp 1.290 os 0.134 mono=False | shift -0.6% | hubble 3.7534(mono) uniform 2.9729(peak) wrong 3.1256 kp 1.5e+03(mono) | read-off/Tr0 1.000000001444 washout-off [1. 1. 1.]
+spread  K=    22 p=0.08 ticks   26 Wtot 25.92 | clock 3.0239 kp 237.137 os 0.000 mono=True | shift +0.0% | hubble 2.3238(mono) uniform 2.5975(mono) wrong 2.9679 kp 944(mono) | read-off/Tr0 1.000000001958 washout-off [1. 1. 1.]
+spread  K=    22 p=0.19 ticks   26 Wtot 25.92 | clock 2.9645 kp 2.096 os 0.040 mono=False | shift -0.8% | hubble 3.2157(mono) uniform 2.9120(mono) wrong 3.3645 kp 944(mono) | read-off/Tr0 1.000000001958 washout-off [1. 1. 1.]
+spread  K=    22 p=0.34 ticks   26 Wtot 25.92 | clock 2.8512 kp 0.989 os 0.115 mono=False | shift -0.7% | hubble 3.6049(mono) uniform 2.8315(peak) wrong 3.1225 kp 750(mono) | read-off/Tr0 1.000000001958 washout-off [1. 1. 1.]
+spread  K=    22 p=0.47 ticks   26 Wtot 25.92 | clock 2.8138 kp 0.827 os 0.133 mono=False | shift -0.4% | hubble 3.6681(mono) uniform 2.8129(peak) wrong 2.9990 kp 841(mono) | read-off/Tr0 1.000000001958 washout-off [1. 1. 1.]
+check   K=   190 p=0.26 ticks  224 Wtot 223.84 | clock 3.0257 kp 0.517 os 0.309 mono=False | shift +0.5% | hubble 5.3152(mono) uniform 2.8629(peak) wrong 3.0526 kp 0.493(peak) | read-off/Tr0 0.999999979941 washout-off [1. 1. 1.]
+check   K=  2300 p=0.18 ticks 2710 Wtot 2709.62 | clock 3.4105 kp 0.425 os 0.522 mono=False | shift +0.8% | hubble 10.7338(mono) uniform 3.0185(peak) wrong 3.5124 kp 0.409(peak) | read-off/Tr0 0.999999891804 washout-off [1. 1. 1.]

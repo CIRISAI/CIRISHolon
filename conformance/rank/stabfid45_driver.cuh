@@ -251,11 +251,11 @@ static int driver_main(int argc, char** argv, int program_n) {
     for (int x : flips) psi[x] = (int8_t)-psi[x];
     std::string gspec = o.group == "auto" ? T.group : o.group;
     std::vector<Perm> group = group_by_spec(gspec, n);
-    if (!o.noinv && flips.empty()) {
+    if (!o.noinv) {
         if (!verify_group_invariance(n, psi, group)) { fprintf(stderr, "FATAL: group %s does not fix the target\n", gspec.c_str()); return 1; }
         printf("{\"event\":\"group\",\"spec\":\"%s\",\"order\":%zu,\"invariant\":true,\"amplitudes_checked\":%d}\n", gspec.c_str(), group.size(), 1 << n);
     } else {
-        printf("{\"event\":\"group\",\"spec\":\"%s\",\"order\":%zu,\"invariant\":\"not checked (%s)\"}\n", gspec.c_str(), group.size(), flips.empty() ? "flag" : "corrupted target");
+        printf("{\"event\":\"group\",\"spec\":\"%s\",\"order\":%zu,\"invariant\":\"not checked (flag)\"}\n", gspec.c_str(), group.size());
     }
     int kmin = o.kmin < 0 ? 0 : o.kmin, kmax = o.kmax < 0 ? n : o.kmax;
     auto t_all = std::chrono::steady_clock::now();
@@ -332,6 +332,11 @@ static int driver_main(int argc, char** argv, int program_n) {
                 pairs.push_back({c5.rep[i], c4.rep[j]}); w.push_back((uint64_t)c5.orbit[i] * c4.orbit[j]);
             }
             uint64_t sumw = 0; for (auto x : w) sumw += x;
+            printf("{\"event\":\"k10_graph_orbits\",\"reps5\":[");
+            for (size_t i = 0; i < c5.rep.size(); ++i) printf("%s[%u,%u]", i ? "," : "", c5.rep[i], c5.orbit[i]);
+            printf("],\"reps4\":[");
+            for (size_t i = 0; i < c4.rep.size(); ++i) printf("%s[%u,%u]", i ? "," : "", c4.rep[i], c4.orbit[i]);
+            printf("]}\n");
             FlatInfo ff = full_flat(psi, n);
             SectorOut so = run_k10(pairs, ff.fs, o.fault, o.tie);
             u128 cov = 0; bool tasks_ok = true;

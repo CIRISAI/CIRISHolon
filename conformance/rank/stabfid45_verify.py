@@ -11,6 +11,8 @@ Sub-commands:
   real-reduction            G3-real: full complex (with c) vs real-only (c = 0), exhaustive
   verify-witness FILE       G1/P3/P2a: certify the witnesses in FILE against their targets
   probe-check FILE          G3-half: per-task GPU `tot` vs Python brute force over all last columns
+  plants FILE               P2a and P3 on the committed witnesses of the staked targets
+  orbits-check LOG          the device's graph-orbit table vs orbits recomputed here
   coverage                  G4 arithmetic: count identity, per-sector counts, graph-orbit weights
 """
 import sys, json, itertools, random
@@ -736,6 +738,60 @@ def cmd_probe_check(a):
     print("probe-check:", len(data["tasks"]), "tasks,", bad, "mismatches")
     sys.exit(1 if bad else 0)
 
+def cmd_plants(a):
+    """P2a and P3 of the prereg, on the committed witnesses of the staked targets."""
+    allgood = True
+    for w in load_witnesses(a[0]):
+        if w["target"] not in ("ccz3", "k5x2"):
+            continue
+        n, signs = target_signs(w["target"])
+        ok, info = verify_witness(w, w["target"])
+        assert ok and info["claim_matches"], "the genuine witness must verify before it is mutated"
+        x0, basis = info["x0"], info["basis"]
+        v = stab_vector(n, x0, basis, [tuple(p) for p in info["q_pairs"]], info["b"])
+        xs = flat_xs(x0, basis)
+        res = {"event": "plant", "witness": w["name"]}
+        # P2a: the target given to the verifier has one amplitude flipped at a point of the witness's flat
+        s2 = list(signs)
+        s2[xs[1]] = -s2[xs[1]]
+        ov2 = overlap_fraction(v, s2, n)
+        res["P2a_corrupted_overlap"] = [ov2.numerator, ov2.denominator]
+        res["P2a_rejected"] = bool(ov2 != Fraction(*w["claimed"]))
+        # P3 (i) one amplitude's sign flipped, (ii) one amplitude times i, (iv) one amplitude doubled
+        m1 = list(v); m1[xs[1]] = (-m1[xs[1]][0], -m1[xs[1]][1])
+        m2 = list(v); m2[xs[1]] = gmul(m2[xs[1]], (0, 1))
+        m4 = list(v); m4[xs[1]] = (2 * m4[xs[1]][0], 2 * m4[xs[1]][1])
+        for key, mv in (("P3i_sign_flip", m1), ("P3ii_times_i", m2), ("P3iv_doubled", m4)):
+            okm, why = certify(mv, n)
+            res[key + "_rejected"] = (not okm)
+            res[key + "_reason"] = why if not okm else None
+        res["k"] = info["k"]
+        allgood &= res["P2a_rejected"] and res["P3i_sign_flip_rejected"] and res["P3ii_times_i_rejected"] and res["P3iv_doubled_rejected"]
+        print(json.dumps(res))
+    ccz = [(1, 0)] * 7 + [(-1, 0)]
+    okc, why = certify(ccz, 3)
+    print(json.dumps({"event": "plant", "witness": "P3iii |CCZ> itself", "rejected": (not okc), "reason": why if not okc else None}))
+    allgood &= (not okc)
+    print("PLANTS P2a/P3:", "ALL CONVICTED (none accepted)" if allgood else "A PLANT WAS ACCEPTED -- plant FAILED")
+    sys.exit(0 if allgood else 1)
+
+def cmd_orbits_check(a):
+    """The device program's own graph-orbit table (event k10_graph_orbits in its output) against orbits recomputed here."""
+    ev = None
+    for line in open(a[0]):
+        line = line.strip()
+        if line.startswith("{") and '"k10_graph_orbits"' in line:
+            ev = json.loads(line)
+    assert ev, "no k10_graph_orbits event"
+    ok = True
+    for key, nv in (("reps5", 5), ("reps4", 4)):
+        mine = sorted([g, w] for g, w in graph_orbits(nv).items())
+        theirs = sorted(ev[key])
+        same = (mine == theirs)
+        ok &= same
+        print(key, "classes", len(theirs), "labelled total", sum(w for _, w in theirs), "identical to the independent recomputation:", same)
+    sys.exit(0 if ok else 1)
+
 def cmd_coverage(_):
     print("== G4 arithmetic ==")
     for n in (9, 10):
@@ -750,7 +806,7 @@ def cmd_coverage(_):
 
 if __name__ == "__main__":
     cmds = {"selftest": cmd_selftest, "brute5": cmd_brute5, "real-reduction": cmd_real_reduction,
-            "verify-witness": cmd_verify_witness, "probe-check": cmd_probe_check, "coverage": cmd_coverage}
+            "verify-witness": cmd_verify_witness, "plants": cmd_plants, "orbits-check": cmd_orbits_check, "probe-check": cmd_probe_check, "coverage": cmd_coverage}
     if len(sys.argv) < 2 or sys.argv[1] not in cmds:
         print(__doc__)
         sys.exit(2)

@@ -353,6 +353,12 @@ pub enum Refusal {
     /// A conserved or reported quantity came out NaN or infinite (two atoms on top of each
     /// other, or a blown-up trajectory). Nothing was stored.
     NonFinite { quantity: &'static str },
+    /// The box is smaller than twice the cutoff, so the minimum-image rule fails.
+    BoxTooSmall { box_ang: f64, needs_ang: f64 },
+    /// A system of zero atoms.
+    NoAtoms,
+    /// x, y and z have different lengths.
+    LengthMismatch,
 }
 
 /// The conserved or reported quantities of one instant, refused whole if any is not finite.
@@ -443,7 +449,7 @@ fn min_image(d: f64, l: f64) -> f64 {
 
 impl SpeciesSim {
     /// Atoms at the given positions (Angstrom), at rest. Panics if `box_ang < 2 r_cut`.
-    pub fn from_positions(pot: Potential, mass_amu: f64, box_ang: f64, x: Vec<f64>, y: Vec<f64>, z: Vec<f64>) -> Self {
+    pub fn from_positions(pot: Potential, mass_amu: f64, box_ang: f64, x: Vec<f64>, y: Vec<f64>, z: Vec<f64>) -> Result<Self, Refusal> {
         let n = x.len();
         assert!(y.len() == n && z.len() == n, "x, y, z must have equal length");
         let s = SpeciesSim {
@@ -470,7 +476,7 @@ impl SpeciesSim {
             cell_next: vec![-1; n],
         };
         s.check_box();
-        s
+        Ok(s)
     }
 
     fn check_box(&self) {
@@ -483,7 +489,7 @@ impl SpeciesSim {
         );
     }
 
-    fn lattice(pot: Potential, mass: f64, cells: usize, a: f64, basis: &[[f64; 3]], temp_k: f64, seed: u64) -> Self {
+    fn lattice(pot: Potential, mass: f64, cells: usize, a: f64, basis: &[[f64; 3]], temp_k: f64, seed: u64) -> Result<Self, Refusal> {
         let (mut x, mut y, mut z) = (Vec::new(), Vec::new(), Vec::new());
         for i in 0..cells {
             for j in 0..cells {
@@ -496,20 +502,20 @@ impl SpeciesSim {
                 }
             }
         }
-        let mut s = Self::from_positions(pot, mass, cells as f64 * a, x, y, z);
+        let mut s = Self::from_positions(pot, mass, cells as f64 * a, x, y, z)?;
         s.set_temperature(temp_k, seed);
-        s
+        Ok(s)
     }
 
     /// fcc crystal, `cells`^3 conventional cells (4 atoms each), lattice constant `a_ang`,
     /// Maxwell-Boltzmann velocities at `temp_k` with zero net momentum.
-    pub fn fcc(pot: Potential, mass: f64, cells: usize, a_ang: f64, temp_k: f64, seed: u64) -> Self {
+    pub fn fcc(pot: Potential, mass: f64, cells: usize, a_ang: f64, temp_k: f64, seed: u64) -> Result<Self, Refusal> {
         let b = [[0.0, 0.0, 0.0], [0.5, 0.5, 0.0], [0.5, 0.0, 0.5], [0.0, 0.5, 0.5]];
         Self::lattice(pot, mass, cells, a_ang, &b, temp_k, seed)
     }
 
     /// Diamond-cubic crystal, `cells`^3 conventional cells (8 atoms each).
-    pub fn diamond(pot: Potential, mass: f64, cells: usize, a_ang: f64, temp_k: f64, seed: u64) -> Self {
+    pub fn diamond(pot: Potential, mass: f64, cells: usize, a_ang: f64, temp_k: f64, seed: u64) -> Result<Self, Refusal> {
         let f = [[0.0, 0.0, 0.0], [0.5, 0.5, 0.0], [0.5, 0.0, 0.5], [0.0, 0.5, 0.5]];
         let mut b = Vec::new();
         for p in f {
@@ -709,10 +715,10 @@ impl SpeciesSim {
     /// side, so the two halves are not at their own equilibrium densities until an NPT run;
     /// the liquid half is still at `t_melt` on return. Two interfaces (z = L/2 and z = 0).
     #[allow(clippy::too_many_arguments)]
-    pub fn slab(pot: Potential, mass: f64, kind: Lattice, cells: usize, a_ang: f64, t_crystal: f64, t_melt: f64, dt_fs: f64, melt_steps: usize, seed: u64) -> Self {
+    pub fn slab(pot: Potential, mass: f64, kind: Lattice, cells: usize, a_ang: f64, t_crystal: f64, t_melt: f64, dt_fs: f64, melt_steps: usize, seed: u64) -> Result<Self, Refusal> {
         let mut s = match kind {
-            Lattice::Fcc => Self::fcc(pot, mass, cells, a_ang, t_crystal, seed),
-            Lattice::Diamond => Self::diamond(pot, mass, cells, a_ang, t_crystal, seed),
+            Lattice::Fcc => Self::fcc(pot, mass, cells, a_ang, t_crystal, seed)?,
+            Lattice::Diamond => Self::diamond(pot, mass, cells, a_ang, t_crystal, seed)?,
         };
         let l = s.box_ang;
         for i in 0..s.n {
@@ -750,9 +756,9 @@ impl SpeciesSim {
             }
         };
         rescale_mobile(&mut s, t_melt, 1.0);
-        s.compute_forces();
+        s.try_compute_forces()?;
         for _ in 0..melt_steps {
-            s.vv_step(dt_fs).expect("species_md: the slab melt produced a non-finite quantity");
+            s.vv_step(dt_fs)?;
             rescale_mobile(&mut s, t_melt, dt_fs / 100.0);
         }
         // release, and give the crystal half its own thermal velocities
@@ -775,8 +781,8 @@ impl SpeciesSim {
             s.vz[i] *= f;
         }
         s.frozen.iter_mut().for_each(|f| *f = false);
-        s.compute_forces();
-        s
+        s.try_compute_forces()?;
+        Ok(s)
     }
 
     /// Bytes held by the state and the scratch buffers, from the capacities of every vector
@@ -1195,11 +1201,11 @@ mod tests {
         let mut s = match pot {
             Potential::StillingerWeber { .. } => {
                 let a = if name.contains("water") { 6.35 } else { 5.431 };
-                SpeciesSim::diamond(pot, mass, 2, a, 0.0, 1)
+                SpeciesSim::diamond(pot, mass, 2, a, 0.0, 1).unwrap()
             }
             Potential::SuttonChen { a_ang, .. } => {
                 let p = pot.with_r_cut_ang(1.5 * a_ang);
-                SpeciesSim::fcc(p, mass, 3, a_ang, 0.0, 1)
+                SpeciesSim::fcc(p, mass, 3, a_ang, 0.0, 1).unwrap()
             }
         };
         s.displace_random(0.12, 7);
@@ -1289,10 +1295,10 @@ mod tests {
         let (mut s, t0) = match pot {
             Potential::StillingerWeber { .. } => {
                 let a = if name.contains("water") { 6.35 } else { 5.431 };
-                (SpeciesSim::diamond(pot, mass, 2, a, 300.0, 11), 300.0)
+                (SpeciesSim::diamond(pot, mass, 2, a, 300.0, 11).unwrap(), 300.0)
             }
             Potential::SuttonChen { a_ang, .. } => {
-                (SpeciesSim::fcc(pot, mass, 4, a_ang, 300.0, 11), 300.0)
+                (SpeciesSim::fcc(pot, mass, 4, a_ang, 300.0, 11).unwrap(), 300.0)
             }
         };
         s.compute_forces();
@@ -1357,7 +1363,7 @@ mod tests {
             m.x.clone(),
             m.y.clone(),
             m.z.clone(),
-        );
+        ).unwrap();
         s.compute_forces();
         let e_kcal = s.ledger.potential_ev * KCAL_PER_EV;
         let rel = ((e_kcal - m.pot_kcal) / m.pot_kcal).abs();
@@ -1375,7 +1381,7 @@ mod tests {
             m.x.clone(),
             m.y.clone(),
             m.z.clone(),
-        );
+        ).unwrap();
         s2.compute_forces();
         let e2 = s2.ledger.potential_ev * KCAL_PER_EV;
         eprintln!(
@@ -1395,7 +1401,7 @@ mod tests {
     }
 
     fn diamond_e(a: f64) -> f64 {
-        let mut s = SpeciesSim::diamond(Potential::sw_silicon(), 28.0855, 2, a, 0.0, 1);
+        let mut s = SpeciesSim::diamond(Potential::sw_silicon(), 28.0855, 2, a, 0.0, 1).unwrap();
         s.compute_forces();
         s.pot_per_atom_ev()
     }
@@ -1473,7 +1479,7 @@ mod tests {
             eprintln!("{name}: minimising a {a_min:.4} (sharp 6a: {a_long:.4}) vs published {a0}, rel {rel_a:.2e} (stake 1e-2)");
             assert!(rel_a < 0.01, "{name}");
             // The periodic box and the lattice sum are the same number (4 cells = box 2 r_cut).
-            let mut s = SpeciesSim::fcc(pot, mass, 4, a0, 0.0, 1);
+            let mut s = SpeciesSim::fcc(pot, mass, 4, a0, 0.0, 1).unwrap();
             s.compute_forces();
             let diff = (s.pot_per_atom_ev() - sc_fcc_lattice_energy_per_atom_ev(&pot, a0)).abs();
             eprintln!("{name}: periodic box vs lattice sum: {diff:.2e} eV/atom, residual force {:.2e}", s.fx.iter().map(|v| v.abs()).fold(0.0, f64::max));
@@ -1535,7 +1541,7 @@ mod tests {
     /// Returns (mean density g/cm3 over the measurement window, msd, gap occupancy).
     fn npt_phase(name: &str, pot: Potential, mass: f64, a0: f64, t_k: f64, dt: f64, b_gpa: f64) -> (f64, f64, f64) {
         let cells = 5; // 500 atoms, box 5a >= 2 r_cut = 4a with room for the barostat
-        let mut s = SpeciesSim::fcc(pot, mass, cells, a0, t_k, 5);
+        let mut s = SpeciesSim::fcc(pot, mass, cells, a0, t_k, 5).unwrap();
         let (tau_t, tau_p) = (100.0, 1000.0);
         s.step(dt, 1000, Ensemble::Npt { target_k: t_k, tau_fs: tau_t, target_atm: 1.0, tau_p_fs: tau_p, beta_per_gpa: 1.0 / b_gpa }).unwrap();
         let snap = s.snapshot();
@@ -1590,7 +1596,7 @@ mod tests {
         // Everything `MwSim` reports that the world uses, read from the same configuration.
         let mut m = MwSim::new(128, 300.0);
         m.step(6);
-        let mut s = SpeciesSim::from_positions(Potential::mw_water(), 18.01528, m.box_ang, m.x.clone(), m.y.clone(), m.z.clone());
+        let mut s = SpeciesSim::from_positions(Potential::mw_water(), 18.01528, m.box_ang, m.x.clone(), m.y.clone(), m.z.clone()).unwrap();
         s.compute_forces();
         let d = ((s.density_g_cm3() - m.density_g_cm3()) / m.density_g_cm3()).abs();
         let coh_mine = s.pot_per_atom_kcal();
@@ -1611,7 +1617,7 @@ mod tests {
 
     fn metal_snapshot(t_k: f64, steps: usize) -> (SpeciesSim, f64) {
         let pot = Potential::sc_silver();
-        let mut s = SpeciesSim::fcc(pot, 107.8682, 5, 4.09, t_k, 3);
+        let mut s = SpeciesSim::fcc(pot, 107.8682, 5, 4.09, t_k, 3).unwrap();
         let dt = if t_k > 1000.0 { 3.0 } else { 5.0 };
         s.step(dt, steps, Ensemble::Npt { target_k: t_k, tau_fs: 100.0, target_atm: 1.0, tau_p_fs: 1000.0, beta_per_gpa: 0.01 }).unwrap();
         let snap = s.snapshot();
@@ -1663,7 +1669,7 @@ mod tests {
     /// half. Stakes: crystal half gap occupancy < 0.2, liquid half > 0.5.
     #[test]
     fn slab_has_two_distinguishable_halves() {
-        let s = SpeciesSim::slab(Potential::sc_silver(), 107.8682, Lattice::Fcc, 5, 4.09, 300.0, 2500.0, 3.0, 800, 4);
+        let s = SpeciesSim::slab(Potential::sc_silver(), 107.8682, Lattice::Fcc, 5, 4.09, 300.0, 2500.0, 3.0, 800, 4).unwrap();
         let l = s.box_ang;
         let dnn = l / 5.0 / 2f64.sqrt();
         let (lo, hi) = (1.2 * dnn, 1.3 * dnn);
@@ -1705,7 +1711,7 @@ mod tests {
                 z.push(p[2]);
             }
         }
-        SpeciesSim::from_positions(pot, mass, box_ang, x, y, z)
+        SpeciesSim::from_positions(pot, mass, box_ang, x, y, z).unwrap()
     }
 
     /// STAKE (committed before the cell list exists): on every configuration the set of pairs
@@ -1781,7 +1787,7 @@ mod tests {
     fn coincident_atoms_are_refused_not_stored() {
         for (name, pot, mass) in all_potentials() {
             let l = 2.5 * pot.r_cut_ang();
-            let mut s = SpeciesSim::from_positions(pot, mass, l, vec![1.0, 1.0], vec![2.0, 2.0], vec![3.0, 3.0]);
+            let mut s = SpeciesSim::from_positions(pot, mass, l, vec![1.0, 1.0], vec![2.0, 2.0], vec![3.0, 3.0]).unwrap();
             let r = s.try_compute_forces();
             eprintln!("{name}: two atoms on top of each other -> {r:?}");
             assert!(matches!(r, Err(Refusal::NonFinite { .. })), "{name}: {r:?}");
@@ -1795,5 +1801,28 @@ mod tests {
             eprintln!("{name}: healthy ledger PE {:.6} KE {:.6} W {:.6} eV, |P| max {pmax:.1e}", led.potential_ev, led.kinetic_ev, led.virial_ev);
             assert!(pmax < 1e-9, "{name}: net momentum {pmax}");
         }
+    }
+
+    // ---------------------------------------------------------------- Strip-down (d)
+
+    /// STAKE (committed before the code): the two construction errors, and the length
+    /// mismatch, come back as named refusals from the constructors and do not panic.
+    #[test]
+    fn construction_errors_are_typed_refusals() {
+        let pot = Potential::sc_silver();
+        let rc = pot.r_cut_ang();
+        let small = SpeciesSim::from_positions(pot, 107.8682, 1.9 * rc, vec![0.0], vec![0.0], vec![0.0]);
+        eprintln!("box 1.9 r_cut -> {:?}", small.as_ref().err());
+        assert!(matches!(small, Err(Refusal::BoxTooSmall { .. })));
+        let none = SpeciesSim::from_positions(pot, 107.8682, 3.0 * rc, vec![], vec![], vec![]);
+        eprintln!("zero atoms -> {:?}", none.as_ref().err());
+        assert!(matches!(none, Err(Refusal::NoAtoms)));
+        let ragged = SpeciesSim::from_positions(pot, 107.8682, 3.0 * rc, vec![0.0, 1.0], vec![0.0], vec![0.0]);
+        eprintln!("ragged x, y, z -> {:?}", ragged.as_ref().err());
+        assert!(matches!(ragged, Err(Refusal::LengthMismatch)));
+        let cells = SpeciesSim::fcc(pot, 107.8682, 3, 4.09, 0.0, 1);
+        eprintln!("3 fcc cells of 4.09 A (box 12.27 < 2 r_cut = 16.36) -> {:?}", cells.as_ref().err());
+        assert!(matches!(cells, Err(Refusal::BoxTooSmall { .. })));
+        assert!(SpeciesSim::fcc(pot, 107.8682, 4, 4.09, 0.0, 1).is_ok());
     }
 }

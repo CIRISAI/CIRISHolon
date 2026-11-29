@@ -90,9 +90,9 @@ struct Case {
 
 fn build(c: &Case, cells: usize) -> SpeciesSim {
     let mut s = if c.diamond {
-        SpeciesSim::diamond(c.pot, c.mass, cells, c.a, 300.0, 11)
+        SpeciesSim::diamond(c.pot, c.mass, cells, c.a, 300.0, 11).unwrap()
     } else {
-        SpeciesSim::fcc(c.pot, c.mass, cells, c.a, 300.0, 11)
+        SpeciesSim::fcc(c.pot, c.mass, cells, c.a, 300.0, 11).unwrap()
     };
     s.displace_random(0.1, 5);
     s
@@ -169,7 +169,7 @@ fn main() {
             }
         })
         .unwrap();
-        let mut s = SpeciesSim::from_positions(Potential::mw_water(), 18.01528, m.box_ang, m.x.clone(), m.y.clone(), m.z.clone());
+        let mut s = SpeciesSim::from_positions(Potential::mw_water(), 18.01528, m.box_ang, m.x.clone(), m.y.clone(), m.z.clone()).unwrap();
         s.vx = m.vx.clone();
         s.vy = m.vy.clone();
         s.vz = m.vz.clone();

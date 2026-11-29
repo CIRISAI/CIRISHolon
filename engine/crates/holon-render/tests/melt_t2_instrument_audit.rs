@@ -400,3 +400,12 @@ fn part5_posthoc_300k_probe_all_species() {
         );
     }
 }
+
+// READ 2026-11-29: part5 (post-hoc, no stake), equilibrated at 300 K, 1 atm under the 0.5 % block
+// rule (300 to 600 calls): -E/N raw is 10.04 (Si), 9.38 (Ar), 9.21 (CO2), 10.07 (Fe), 10.08 (Au),
+// i.e. water's liquid value (10.06) for every species; times eps_ratio that is 81.1, 0.361,
+// 0.670, 85.4, 63.5 kcal/mol. The previous run's Fe 15.83 (raw 1.87) is therefore NOT the
+// equilibrated value: the probe was not equilibrated there (the referee test above records the
+// same effect for water at the old 24-step start). Equilibrated, the "cohesive energy" is
+// eps_ratio x 10.06 by construction, whatever the substance; it lands near real Si/Fe/Au values
+// (107/99/88) only because eps is of that order.

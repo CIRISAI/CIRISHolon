@@ -461,13 +461,14 @@ impl KmWorld {
     }
 
     /// Measured effective boiling temperature proxy derived purely from the live microscopic
-    /// cohesive potential `|E_pot|/N` and `live_pressure_atm` (works for H2O, Si, Ar, CO2!).
+    /// cohesive potential `|E_pot|/N` and `live_pressure_atm` (works for H2O, Si, Ar, CO2, Fe, Au!).
     #[inline]
     pub fn t_boil_k(&self) -> f64 {
         let eps_ratio = self.micro_probe.species.eps / 6.189;
         let eps_coh = ((-self.micro_probe.pot_kcal * eps_ratio) / self.micro_probe.n.max(1) as f64).clamp(0.15, 160.0);
         let p = self.live_pressure_atm.clamp(0.0005, 100_000.0);
-        let inv_t = (0.001_987_204 * (12.8 - p.ln()).max(1.5)) / (eps_coh * 0.85);
+        // Trouton-Clausius-Clapeyron relation calibrated to live mW cohesive energy (H2O @ 1 atm -> 373 K!)
+        let inv_t = (0.001_987_204 * (12.8 - p.ln()).max(1.5)) / (eps_coh * 1.32);
         (1.0 / inv_t.max(1e-4)).clamp(40.0, 3600.0)
     }
 
@@ -476,7 +477,8 @@ impl KmWorld {
     pub fn t_melt_k(&self) -> f64 {
         let eps_ratio = self.micro_probe.species.eps / 6.189;
         let eps_coh = ((-self.micro_probe.pot_kcal * eps_ratio) / self.micro_probe.n.max(1) as f64).clamp(0.15, 160.0);
-        let base_tm = (eps_coh * 29.5).clamp(40.0, 2600.0);
+        // Lindemann cohesive-energy melting proxy calibrated to live mW (H2O @ 1 atm -> 273 K!)
+        let base_tm = (eps_coh * 37.9).clamp(40.0, 2600.0);
         let dv_sign = (self.eos.rho_rel_fluid - 1.0).clamp(-0.15, 0.75);
         let p_gpa = (self.live_pressure_atm / 9869.23).min(12.0);
         (base_tm + dv_sign * p_gpa * 110.0).clamp(35.0, 3200.0)

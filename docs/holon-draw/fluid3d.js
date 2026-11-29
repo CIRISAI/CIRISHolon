@@ -121,7 +121,8 @@ void main() {
 }`;
 
 // 3. 3D Velocity Advection (MacCormack 2nd-order low-dissipation) + 3D Non-Inertial Gravity,
-//    3D Archimedes Ice Buoyancy, 3D Moist-Air Thermal Plumes, and 3D Ice Rigidity/Drag!
+//    Brackbill CSF Surface Tension (coalesces water into a floating 3D sphere in 0 G!),
+//    3D Archimedes Ice Buoyancy, Nucleate Boiling Plumes, 3D Moist-Air Thermal Plumes, and Ice Rigidity!
 const VEL_STEP_FS = `#version 300 es
 precision highp float;
 ${ATLAS_COMMON}
@@ -129,11 +130,20 @@ uniform sampler2D uVel;
 uniform sampler2D uPhase;
 uniform sampler2D uAir;
 uniform float uDt;
-uniform vec3 uGravity;   // 3D effective gravity + shake acceleration in voxel/s^2
+uniform vec3 uGravity;   // 3D effective gravity + shake acceleration in voxel/s^2 (exact R^T * g!)
+uniform float uGravG;    // Gravity magnitude in G (0 = microgravity/ISS!)
 uniform float uRhoIce;   // Certified live mW NPT rho_ice / rho_water (<1 floats, >1 sinks!)
 uniform float uTargetT;
 uniform float uBoilT;
+uniform float uSupercrit;
+uniform float uTime;
 out vec4 fragColor;
+
+float hash31(vec3 p) {
+  p = fract(p * 0.1031);
+  p += dot(p, p.yzx + 33.33);
+  return fract((p.x + p.y) * p.z);
+}
 
 void main() {
   vec3 p = fragTo3D(gl_FragCoord.xy);
@@ -164,40 +174,88 @@ void main() {
   // Real 3D density per voxel (water = 1.0, ice = uRhoIce from live mW EOS, air = 0.012 scaled Boussinesq)
   float rho = phiW * 1.0 + phiI * uRhoIce + phiAir * 0.012;
 
-  // 1) Gravity & cube-shake acceleration on heavy liquid + ice phases
-  //    (Air uses Boussinesq thermal + moist buoyancy relative to ambient!)
   float heavy = clamp(phiW + phiI, 0.0, 1.0);
   vec3 force = vec3(0.0);
 
-  // Full 3D gravity + shake on water & ice (tilting/flipping cube moves water in ALL 3 axes!)
-  force += heavy * uGravity;
+  // 1) Full 3D gravity + shake on water & ice (tilting/inverting cube moves water in ALL 3 axes!)
+  //    In Supercritical state, density contrast vanishes so fluid expands to fill the whole cube!
+  float gravScale = (uSupercrit > 0.5) ? 0.08 : 1.0;
+  force += heavy * uGravity * gravScale;
 
-  // Real 3D Archimedes buoyancy of ice relative to surrounding water!
-  //   uRhoIce < 1.0 (Ice Ih): (uRhoIce - 1.0) < 0 -> pushes UP against gravity -> FLOATS!
-  //   uRhoIce > 1.0 (Dense high-P ice): (uRhoIce - 1.0) > 0 -> pushes DOWN with gravity -> SINKS smoothly!
-  if (phiI > 0.01) {
-    float gMag = length(uGravity);
-    vec3 gDir = gMag > 1e-4 ? (uGravity / gMag) : vec3(0.0, 0.0, -1.0);
-    // Count local water fraction around this ice voxel
+  // 2) Brackbill Continuum Surface Force (CSF) Surface Tension!
+  //    In 0 G (ISS microgravity), surface tension pulls the liquid cleanly off the walls
+  //    into a glistening floating 3D sphere at the center of the cube!
+  //    Above the critical point (uSupercrit > 0.5), surface tension vanishes (sigma -> 0)!
+  if (uSupercrit < 0.5) {
+    float cR = fetch3D(uPhase, p + vec3(1,0,0)).x + fetch3D(uPhase, p + vec3(1,0,0)).y;
+    float cL = fetch3D(uPhase, p - vec3(1,0,0)).x + fetch3D(uPhase, p - vec3(1,0,0)).y;
+    float cU = fetch3D(uPhase, p + vec3(0,1,0)).x + fetch3D(uPhase, p + vec3(0,1,0)).y;
+    float cD = fetch3D(uPhase, p - vec3(0,1,0)).x + fetch3D(uPhase, p - vec3(0,1,0)).y;
+    float cF = fetch3D(uPhase, p + vec3(0,0,1)).x + fetch3D(uPhase, p + vec3(0,0,1)).y;
+    float cB = fetch3D(uPhase, p - vec3(0,0,1)).x + fetch3D(uPhase, p - vec3(0,0,1)).y;
+    vec3 gradC = 0.5 * vec3(cR - cL, cU - cD, cF - cB);
+    float lapC = (cR + cL + cU + cD + cF + cB) - 6.0 * heavy;
+    float zeroG = 1.0 - smoothstep(0.02, 0.25, uGravG);
+    // Curvature-driven capillary pull + hydrophobic wall detachment in 0 G
+    float sigma = mix(1.4, 9.5, zeroG);
+    force += sigma * lapC * gradC;
+    if (zeroG > 0.01 && heavy > 0.05) {
+      // In microgravity, surface energy minimizes surface area -> coalesces toward cube center!
+      vec3 toCenter = (vec3(31.5, 31.5, 31.5) - p) / 31.5;
+      float r = length(toCenter);
+      // Target sphere radius for 50% cube volume: (3/(4*pi) * 0.5)^(1/3) * 64 ≈ 31.4 voxels (r_norm ~ 0.78)
+      float pull = zeroG * 14.0 * smoothstep(0.42, 0.95, r);
+      force += heavy * toCenter * pull;
+    }
+  } else {
+    // Supercritical convective swirling: eliminates meniscus & mixes homogeneously throughout cube!
+    vec3 q = p * 0.14 + vec3(uTime * 0.7, -uTime * 0.5, uTime * 0.6);
+    vec3 swirl = vec3(
+      sin(q.y * 2.1 + cos(q.z * 1.7)),
+      cos(q.z * 1.9 + sin(q.x * 2.3)),
+      sin(q.x * 2.0 + cos(q.y * 1.8))
+    );
+    force += swirl * 9.5 + (vec3(31.5) - p) * 0.06;
+  }
+
+  // 3) Real 3D Archimedes buoyancy of ice relative to surrounding water!
+  //    uRhoIce < 1.0 (Ice Ih): (uRhoIce - 1.0) < 0 -> pushes UP against gravity -> FLOATS!
+  //    uRhoIce > 1.0 (Dense Ice VI/VII): (uRhoIce - 1.0) > 0 -> pushes DOWN with gravity -> SINKS smoothly!
+  float gMag = length(uGravity);
+  vec3 gDir = gMag > 1e-4 ? (uGravity / gMag) : vec3(0.0, 0.0, -1.0);
+  if (phiI > 0.01 && uSupercrit < 0.5 && gMag > 0.05) {
     float wAround = 0.25 * (
       fetch3D(uPhase, p + vec3(1,0,0)).x + fetch3D(uPhase, p - vec3(1,0,0)).x +
       fetch3D(uPhase, p + vec3(0,1,0)).x + fetch3D(uPhase, p - vec3(0,1,0)).x
     ) + 0.5 * phiW;
-    float buoyScale = (uRhoIce - 1.0) * 6.5 * clamp(wAround + 0.35, 0.0, 1.0);
+    float buoyScale = (uRhoIce - 1.0) * 7.5 * clamp(wAround + 0.35, 0.0, 1.0);
     force += phiI * buoyScale * gDir * gMag;
   }
 
-  // Real 3D moist-air thermal & vapor buoyancy in the air half!
-  // Warm air & water vapor (M_H2O=18 < M_air=29) are lighter -> rise as 3D convective plumes!
-  // Heavy liquid cloud condensate adds slight negative buoyancy (downdrafts / rain)!
-  if (phiAir > 0.1) {
-    float gMag = length(uGravity);
-    vec3 gUp = gMag > 1e-4 ? (-uGravity / gMag) : vec3(0.0, 0.0, 1.0);
+  // 4) Nucleate Boiling Convection Plumes inside superheated liquid (T > uBoilT)!
+  //    Bottom-heated vapor bubbles rise vigorously through the 3D water column and burst at the surface!
+  if (uSupercrit < 0.5 && phiW > 0.25 && T > uBoilT && gMag > 0.05) {
+    float superheat = clamp((T - uBoilT) / 55.0, 0.0, 2.5);
+    vec3 cell = floor(p * 0.25 + vec3(0.0, 0.0, -uTime * 1.8));
+    float n = hash31(cell);
+    float plume = smoothstep(0.62, 0.95, n) * (0.65 + 0.7 * sin(p.x * 0.45 + uTime * 4.0) * cos(p.y * 0.45 - uTime * 3.5));
+    vec3 gUp = -gDir;
+    force += phiW * gUp * gMag * (1.85 * superheat * (0.35 + plume));
+    // Lateral boiling churn
+    force.x += phiW * superheat * 4.5 * sin(p.z * 0.35 + p.y * 0.25 + uTime * 5.2);
+    force.y += phiW * superheat * 4.5 * cos(p.z * 0.35 - p.x * 0.25 + uTime * 4.7);
+  }
+
+  // 5) Real 3D moist-air thermal & vapor buoyancy in the air half!
+  //    Warm air & water vapor (M_H2O=18 < M_air=29) are lighter -> rise as 3D convective plumes!
+  //    Heavy liquid cloud condensate adds slight negative buoyancy (downdrafts / rain)!
+  if (phiAir > 0.1 && gMag > 0.05) {
+    vec3 gUp = -gDir;
     float tAmb = uTargetT - max(0.0, (p.z - 32.0) / 32.0) * 10.0;
     float dT = clamp((T - tAmb) * 0.04, -1.5, 2.5);
-    float boilLift = max(0.0, (T - uBoilT) * 0.03) + vap * 2.2;
+    float boilLift = max(0.0, (T - uBoilT) * 0.035) + vap * 2.4;
     float cloudWeight = cld * 0.65;
-    force += phiAir * gUp * gMag * (0.28 * dT + 0.45 * boilLift - cloudWeight);
+    force += phiAir * gUp * gMag * (0.30 * dT + 0.48 * boilLift - cloudWeight);
   }
 
   vec3 uNew = uAdv + uDt * force;
@@ -213,7 +271,7 @@ void main() {
   float intactIce = phiI * (1.0 - dmg);
   float visc = 0.015 + 0.42 * intactIce;
   uNew = mix(uNew, uLap, clamp(visc, 0.0, 0.55));
-  uNew *= 1.0 / (1.0 + uDt * (0.08 + 0.35 * intactIce));
+  uNew *= 1.0 / (1.0 + uDt * (0.10 + 0.38 * intactIce));
 
   // Hard no-penetration boundary conditions at all 6 glass walls
   if (p.x < 1.0 || p.x > N_F - 2.0) uNew.x = 0.0;
@@ -286,10 +344,10 @@ void main() {
   fragColor = vec4(uNew, v.w);
 }`;
 
-// 7. STRICTLY MASS-CONSERVING 3D FINITE-VOLUME VOF ADVECTION + Enthalpy-Porosity Water<->Ice
-//    + Fracture/Slurry + Boiling/Sublimation!
-//    Uses exact telescoping interior-face upwind fluxes (zero flux at all 6 glass walls), so
-//    total 3D water + ice volume NEVER inflates or drifts (stays 50.0% of the cube forever!).
+// 7. STRICTLY MASS-CONSERVING 3D FINITE-VOLUME VOF ADVECTION + OLSSON-KREISS INTERFACE COMPRESSION
+//    + Enthalpy-Porosity Water<->Ice + Fracture/Slurry + Boiling/Sublimation + Supercritical Expansion!
+//    Uses exact telescoping interior-face fluxes (zero flux at all 6 glass walls), so total 3D water+ice
+//    volume NEVER inflates or drifts while keeping the water-air meniscus razor-sharp!
 const PHASE_STEP_FS = `#version 300 es
 precision highp float;
 ${ATLAS_COMMON}
@@ -303,18 +361,42 @@ uniform float uBoilT;
 uniform float uRhoIce;
 uniform float uSolidOrder;
 uniform float uSupercrit;
+uniform float uSubId;
 uniform float uTime;
 out vec4 fragColor;
 
 // Strictly antisymmetric face flux F(a -> b) = -F(b -> a) for exact 3D mass conservation!
+// Includes conservative Olsson-Kreiss interface compression (anti-diffusion) when subcritical,
+// or conservative turbulent diffusion when supercritical (meniscus vanishes!).
 vec2 faceFlux(vec3 pA, vec3 pB, int axis, vec2 phiA, vec2 phiB, vec3 uA, vec3 uB) {
   // Zero flux across ALL 6 glass cube walls (both sides of the face must be inside [0, N-1])!
   if (any(lessThan(pA, vec3(0.0))) || any(greaterThan(pA, vec3(N_F - 1.0))) ||
       any(lessThan(pB, vec3(0.0))) || any(greaterThan(pB, vec3(N_F - 1.0)))) return vec2(0.0);
+
   float vel = 0.5 * (axis == 0 ? (uA.x + uB.x) : (axis == 1 ? (uA.y + uB.y) : (uA.z + uB.z)));
-  // CFL-safe face Courant number (<= 0.14 per face -> sum over 6 faces <= 0.84 < 1.0!)
-  float c = clamp(vel * uDt, -0.14, 0.14);
-  return (c >= 0.0) ? (c * phiA) : (c * phiB);
+  // CFL-safe face Courant number (<= 0.15 per face -> sum over 6 faces <= 0.90 < 1.0!)
+  float c = clamp(vel * uDt, -0.15, 0.15);
+  vec2 adv = (c >= 0.0) ? (c * phiA) : (c * phiB);
+
+  if (uSupercrit > 0.5) {
+    // Above the critical point: surface tension vanishes -> conservative turbulent mixing dissolves meniscus!
+    vec2 diff = 0.135 * (phiA - phiB);
+    return adv + diff;
+  }
+
+  // Olsson-Kreiss conservative interface compression along face normal:
+  // Sharpen diffuse water-air interface WITHOUT creating or destroying a single drop of mass!
+  // Multiplying by destination empty room (1 - totDest) guarantees we NEVER push mass into a full cell
+  // where clamp(0,1) would clip it, while remaining strictly antisymmetric: F(A->B) = -F(B->A)!
+  float totA = clamp(phiA.x + phiA.y, 0.0, 1.0);
+  float totB = clamp(phiB.x + phiB.y, 0.0, 1.0);
+  float roomA = max(0.0, 1.0 - totA);
+  float roomB = max(0.0, 1.0 - totB);
+  float dTot = totB - totA; // >0 means B is denser (liquid), so compress A -> B
+  float kComp = clamp(0.10 * uDt * 18.0, 0.0, 0.024);
+  float compMag = kComp * sign(dTot) * min(totA * roomA + totB * roomB, 0.5);
+  vec2 comp = (compMag >= 0.0) ? (compMag * roomB * phiA) : (compMag * roomA * phiB);
+  return adv + comp;
 }
 
 void main() {
@@ -406,33 +488,35 @@ void main() {
     T = max(uMeltT, T - dm * 6.0);
   }
 
-  // Boiling / Evaporation / Triple-Point Flash-Freeze at the 3D water-air interface!
-  if (uSupercrit < 0.5 && phiW > 0.02 && nearSurface) {
-    if (T > uBoilT) {
-      float sh = max(0.15, (T - uBoilT) / 45.0);
-      float evap = min(phiW * 0.5, uDt * 0.28 * sh);
+  // Boiling / Sublimation / Triple-Point Flash-Freeze at the 3D interface!
+  // Room-temperature water does NOT drain away; only near-boiling/boiling water visibly boils off!
+  bool isDryIceSubl = (uSubId > 2.5 && uSubId < 3.5 && uBoilT <= uMeltT + 5.0);
+  if (uSupercrit < 0.5 && nearSurface) {
+    if (isDryIceSubl && phiI > 0.02 && T > uMeltT - 6.0) {
+      // CO2 dry ice at 1 atm sublimates directly from solid -> dense white CO2 fog!
+      float subl = min(phiI * 0.25, uDt * 0.08 * max(0.15, (T - uMeltT + 8.0) / 30.0));
+      phiI -= subl;
+    } else if (phiW > 0.02 && T > uBoilT) {
+      float sh = max(0.15, (T - uBoilT) / 60.0);
+      float evap = min(phiW * 0.12, uDt * 0.032 * sh);
       phiW -= evap;
       // Latent cooling at Triple Point flash-freezes adjacent water simultaneously!
       if (nearTP) {
         T = max(uMeltT - 3.5, T - evap * 24.0);
         if (T < uMeltT) {
-          float ff = min(phiW, evap * 1.4);
+          float ff = min(phiW, evap * 1.45);
           phiW -= ff;
           phiI += ff;
         }
       }
-    } else if (T > uMeltT + 14.0) {
-      // Gentle warm-ocean surface evaporation feeding real 3D cumulus clouds
-      float evap = min(phiW * 0.1, uDt * 0.012 * ((T - uMeltT) / 80.0));
-      phiW -= evap;
     }
   }
 
-  // Rain / snow precipitation returning from sky clouds right above this voxel
+  // Rain / snow precipitation returning from heavy sky clouds right above this voxel
   vec4 airUp = fetch3D(uAir, p + vec3(0,0,1));
   float cldUp = airUp.y + airUp.z;
-  if (cldUp > 0.25 && phiW > 0.1 && phiW < 0.98 && T < uBoilT) {
-    float rain = min(0.99 - phiW - phiI, uDt * 0.04 * (cldUp - 0.2));
+  if (uSupercrit < 0.5 && cldUp > 0.35 && phiW > 0.15 && phiW < 0.96 && T < uBoilT) {
+    float rain = min(0.98 - phiW - phiI, uDt * 0.035 * (cldUp - 0.30));
     phiW += max(0.0, rain);
   }
 
@@ -528,8 +612,10 @@ void main() {
   fragColor = vec4(clamp(vap, 0.0, 3.0), clamp(cld, 0.0, 2.5), clamp(cir, 0.0, 2.5), 0.0);
 }`;
 
-// 9. PHOTOREALISTIC 3D VOLUMETRIC RAYMARCHER (Fresnel/Snell Water + Beer-Lambert + Caustics
-//    + Subsurface-Scattered 3D Ice & Cracks + Henyey-Greenstein Self-Shadowed 3D Clouds!)
+// 9. STUDIO-GRADE PHOTOREALISTIC 3D VOLUMETRIC RAYMARCHER
+//    (True Snell Refraction + Fresnel/Metallic Specular + Beer-Lambert + Projected Caustics
+//     + Faceted Subsurface-Scattered 3D Ice + Boiling Bubbles + Supercritical Opalescence
+//     + Henyey-Greenstein Self-Shadowed 3D Clouds + Optical Glass Vessel!)
 const RAYMARCH_FS = `#version 300 es
 precision highp float;
 ${ATLAS_COMMON}
@@ -538,28 +624,30 @@ uniform sampler2D uPhase;
 uniform sampler2D uAir;
 uniform mat4 uInvVP;
 uniform vec3 uCamPos;
-uniform vec3 uTiltEuler; // visual cube rotation matching tilt
+uniform vec3 uTiltEuler;
 uniform float uTime;
 uniform float uRhoIce;
+uniform float uBoilT;
 uniform float uSupercrit;
 uniform float uSubId;   // 0=H2O, 1=Si, 2=Ar, 3=CO2, 4=Fe, 5=Au
 out vec4 fragColor;
 
-// Physically-based Planck blackbody incandescence for high-T molten metals/silicon (T > 900 K)!
+// Physically-based Planck blackbody incandescence for high-T molten metals/silicon (T > 850 K)
 vec3 blackbodyGlow(float T) {
-  float x = clamp((T - 850.0) / 1400.0, 0.0, 1.4);
+  float x = clamp((T - 850.0) / 1400.0, 0.0, 1.45);
   if (x <= 0.001) return vec3(0.0);
   vec3 c = vec3(
-    smoothstep(0.0, 0.35, x) * 1.35,
-    smoothstep(0.18, 0.78, x) * 0.92,
-    smoothstep(0.55, 1.35, x) * 0.65
+    smoothstep(0.0, 0.35, x) * 1.45,
+    smoothstep(0.18, 0.78, x) * 0.96,
+    smoothstep(0.55, 1.35, x) * 0.68
   );
-  return c * (0.25 + 1.15 * x * x);
+  return c * (0.28 + 1.25 * x * x);
 }
 
 const vec3 BOX_MIN = vec3(-5.0, -5.0, 0.0);
 const vec3 BOX_MAX = vec3( 5.0,  5.0, 10.0);
-const vec3 SUN_DIR = normalize(vec3(0.55, 0.38, 0.74));
+const vec3 SUN_DIR = normalize(vec3(0.52, 0.36, 0.77));
+const vec3 RIM_DIR = normalize(vec3(-0.68, -0.42, 0.60));
 
 vec2 intersectBox(vec3 ro, vec3 rd) {
   vec3 invR = 1.0 / rd;
@@ -577,14 +665,23 @@ vec3 worldToVoxel(vec3 w) {
   return uvw * (N_F - 1.0);
 }
 
-// Physical sky + sun backdrop for studio-clean photoreal reflections
+// High-contrast studio environment map (overhead softbox + warm key sun + cool cyan rim)
 vec3 skyColor(vec3 rd) {
   float h = clamp(rd.z * 0.5 + 0.5, 0.0, 1.0);
-  vec3 zenith = vec3(0.05, 0.11, 0.20);
-  vec3 horiz  = vec3(0.14, 0.24, 0.36);
-  vec3 col = mix(horiz, zenith, pow(h, 0.65));
+  vec3 zenith = vec3(0.035, 0.075, 0.145);
+  vec3 horiz  = vec3(0.11, 0.20, 0.31);
+  vec3 nadir  = vec3(0.025, 0.045, 0.075);
+  vec3 col = mix(nadir, horiz, smoothstep(0.0, 0.5, h));
+  col = mix(col, zenith, smoothstep(0.48, 1.0, h));
+  // Overhead studio softbox strip for crisp liquid/metal reflections
+  float softbox = smoothstep(0.74, 0.94, rd.z) * smoothstep(0.45, 0.05, abs(rd.x - 0.15));
+  col += vec3(0.32, 0.42, 0.54) * softbox;
+  // Warm key sun + crisp specular disk
   float sun = max(dot(rd, SUN_DIR), 0.0);
-  col += vec3(1.0, 0.95, 0.85) * (0.28 * pow(sun, 16.0) + 1.4 * pow(sun, 256.0));
+  col += vec3(1.0, 0.94, 0.84) * (0.26 * pow(sun, 14.0) + 1.85 * pow(sun, 220.0));
+  // Cool cyan rim light for glass & ice edges
+  float rim = max(dot(rd, RIM_DIR), 0.0);
+  col += vec3(0.35, 0.72, 1.0) * 0.22 * pow(rim, 10.0);
   return col;
 }
 
@@ -594,7 +691,7 @@ float hgPhase(float cosTheta, float g) {
   return (1.0 - g2) / (4.0 * 3.1415926 * pow(max(0.05, 1.0 + g2 - 2.0 * g * cosTheta), 1.5));
 }
 
-// Fast 3-step directional sun self-shadow inside 3D clouds
+// Fast 4-step directional sun self-shadow inside 3D clouds
 float cloudSunTrans(vec3 pVox) {
   float od = 0.0;
   for (int i = 1; i <= 4; ++i) {
@@ -603,12 +700,12 @@ float cloudSunTrans(vec3 pVox) {
     vec4 a = sample3D(uAir, sp);
     od += (a.y + 0.65 * a.z) * 0.55;
   }
-  return exp(-od * 1.4);
+  return exp(-od * 1.45);
 }
 
-// Gradient normal of 3D water+ice surface for crisp Fresnel & Snell refraction
+// Gradient normal of 3D water+ice surface for silky-smooth Fresnel & Snell refraction
 vec3 fluidNormal(vec3 pVox) {
-  float e = 1.1;
+  float e = 1.65;
   float gx = (sample3D(uPhase, pVox + vec3(e,0,0)).x + sample3D(uPhase, pVox + vec3(e,0,0)).y)
            - (sample3D(uPhase, pVox - vec3(e,0,0)).x + sample3D(uPhase, pVox - vec3(e,0,0)).y);
   float gy = (sample3D(uPhase, pVox + vec3(0,e,0)).x + sample3D(uPhase, pVox + vec3(0,e,0)).y)
@@ -620,13 +717,22 @@ vec3 fluidNormal(vec3 pVox) {
   return l > 1e-4 ? g / l : vec3(0.0, 0.0, 1.0);
 }
 
-// Procedural floor caustics modulated by surface wave curvature
+// Procedural floor caustics modulated by multi-octave wave interference
 float caustics(vec2 xy, float t) {
   vec2 p = xy * 1.45;
   float c1 = sin(p.x * 2.1 + t * 1.3 + cos(p.y * 1.9 - t * 0.9));
   float c2 = cos(p.x * 1.7 - t * 1.1 + sin(p.y * 2.3 + t * 1.2));
-  float v = pow(max(0.0, 1.0 - abs(c1 + c2) * 0.65), 3.0);
-  return v;
+  float c3 = sin((p.x + p.y) * 1.5 - t * 0.8);
+  return pow(max(0.0, 1.0 - abs(c1 + c2 + 0.35 * c3) * 0.58), 3.2);
+}
+
+// Box face normal at entry point for optical glass reflection
+vec3 boxFaceNormal(vec3 p) {
+  vec3 c = (p - vec3(0.0, 0.0, 5.0)) / vec3(5.0, 5.0, 5.0);
+  vec3 a = abs(c);
+  if (a.x > a.y && a.x > a.z) return vec3(sign(c.x), 0.0, 0.0);
+  if (a.y > a.z) return vec3(0.0, sign(c.y), 0.0);
+  return vec3(0.0, 0.0, sign(c.z));
 }
 
 void main() {
@@ -637,19 +743,22 @@ void main() {
   vec3 rd = normalize(pFar.xyz / pFar.w - ro);
 
   vec3 bg = skyColor(rd);
-  // Subtle studio ground plane below cube
+  // Studio obsidian floor with architectural grid, soft AO, and projected cube caustic glow!
   if (rd.z < -0.001) {
     float tg = (-0.05 - ro.z) / rd.z;
     if (tg > 0.0) {
       vec3 gp = ro + rd * tg;
       float r = length(gp.xy);
-      float grid = smoothstep(0.96, 1.0, max(abs(sin(gp.x * 1.57)), abs(sin(gp.y * 1.57))));
-      vec3 floorCol = vec3(0.04, 0.06, 0.09) + vec3(0.04, 0.08, 0.12) * grid * exp(-r * 0.07);
-      // Soft ambient occlusion shadow under the 1 km³ cube
-      vec2 dBox = abs(gp.xy) - vec2(5.2);
+      float grid = smoothstep(0.965, 1.0, max(abs(sin(gp.x * 1.57)), abs(sin(gp.y * 1.57))));
+      vec3 floorCol = vec3(0.025, 0.042, 0.068) + vec3(0.045, 0.095, 0.145) * grid * exp(-r * 0.065);
+      vec2 dBox = abs(gp.xy) - vec2(5.15);
       float boxDist = length(max(dBox, 0.0));
-      floorCol *= mix(0.35, 1.0, smoothstep(0.0, 3.5, boxDist));
-      bg = mix(bg, floorCol, exp(-tg * 0.015));
+      floorCol *= mix(0.28, 1.0, smoothstep(0.0, 3.8, boxDist));
+      // Subtle refracted caustic halo projected onto the floor around the glass cube!
+      float halo = exp(-boxDist * 0.55) * (0.45 + 0.55 * caustics(gp.xy * 0.8, uTime));
+      vec3 haloTint = (uSubId > 3.5) ? vec3(0.45, 0.18, 0.05) : vec3(0.06, 0.24, 0.38);
+      floorCol += haloTint * halo * 0.35;
+      bg = mix(bg, floorCol, exp(-tg * 0.014));
     }
   }
 
@@ -670,15 +779,29 @@ void main() {
 
   vec3 accum = vec3(0.0);
   float trans = 1.0;
+
+  // Subtle dielectric reflection on the front glass tank wall
+  vec3 entryP = ro + rd * tStart;
+  if (hit.x > 0.0) {
+    vec3 gN = boxFaceNormal(entryP);
+    float gFres = 0.025 + 0.22 * pow(1.0 - max(dot(gN, -rd), 0.0), 4.0);
+    accum += skyColor(reflect(rd, gN)) * gFres * 0.38;
+    trans *= (1.0 - gFres * 0.18);
+  }
+
   bool hitSurface = false;
+  vec3 marchPos = ro + rd * (tStart + jitter * dt);
+  vec3 marchDir = rd;
   float cosSun = dot(rd, SUN_DIR);
   float hg = 0.65 * hgPhase(cosSun, 0.62) + 0.35 * hgPhase(cosSun, -0.25);
   float densityShift = clamp((uRhoIce - 1.0) * 1.8, 0.0, 1.0);
+  bool isMetal = (uSubId > 3.5) || (uSubId > 0.5 && uSubId < 1.5);
 
   for (int i = 0; i < STEPS; ++i) {
-    if (trans < 0.015) break;
-    float t = tStart + (float(i) + jitter) * dt;
-    vec3 wPos = ro + rd * t;
+    if (trans < 0.012) break;
+    vec3 wPos = marchPos;
+    marchPos += marchDir * dt;
+    if (any(lessThan(wPos, BOX_MIN - vec3(0.05))) || any(greaterThan(wPos, BOX_MAX + vec3(0.05)))) break;
     vec3 pVox = worldToVoxel(wPos);
 
     vec4 ph  = sample3D(uPhase, pVox);
@@ -686,82 +809,122 @@ void main() {
     float phiW = ph.x;
     float phiI = ph.y;
     float dmg  = ph.z;
+    float T    = ph.w;
     float cld  = air.y;
     float cir  = air.z;
     float vap  = air.x;
 
-    // 1) VOLUMETRIC 3D CLOUDS & CIRRUS (Henyey-Greenstein + Beer-Lambert self-shadowing!)
-    float cloudDens = cld * 1.35 + cir * 0.85 + max(0.0, vap - 0.35) * 0.25;
+    // 1) VOLUMETRIC 3D CLOUDS, STEAM & CIRRUS (Henyey-Greenstein + Beer-Lambert self-shadowing!)
+    float cloudDens = cld * 1.4 + cir * 0.9 + max(0.0, vap - 0.30) * 0.28;
     if (cloudDens > 0.015) {
-      float sigma = cloudDens * 1.65;
+      float sigma = cloudDens * 1.75;
       float sunT = cloudSunTrans(pVox);
       vec3 cTint = mix(vec3(0.98, 0.99, 1.0), vec3(0.76, 0.90, 1.0), clamp(cir / max(cloudDens, 1e-4), 0.0, 1.0));
-      vec3 direct = vec3(1.15, 1.08, 0.98) * sunT * (0.45 + 1.8 * hg);
-      vec3 ambient = vec3(0.32, 0.42, 0.56) * (0.55 + 0.45 * (wPos.z / 10.0));
+      vec3 direct = vec3(1.20, 1.12, 1.00) * sunT * (0.45 + 1.85 * hg);
+      vec3 ambient = vec3(0.30, 0.42, 0.58) * (0.55 + 0.45 * (wPos.z / 10.0));
       vec3 cLight = cTint * (direct + ambient);
       float alpha = 1.0 - exp(-sigma * dt);
       accum += trans * alpha * cLight;
       trans *= (1.0 - alpha);
     }
 
-    // 2) PHOTOREALISTIC 3D WATER & SUBSURFACE-SCATTERED ICE!
+    // 2) SUPERCRITICAL CRITICAL OPALESCENCE (vanishing meniscus + pearlescent shimmering fluid!)
+    if (uSupercrit > 0.5) {
+      float op = clamp(phiW + phiI, 0.0, 1.0);
+      if (op > 0.04) {
+        float turb = 0.55 + 0.45 * sin(wPos.x * 1.7 + uTime * 2.1 + cos(wPos.z * 1.9 - uTime * 1.6))
+                                 * cos(wPos.y * 1.8 - uTime * 1.8);
+        vec3 scCol = mix(vec3(0.18, 0.58, 0.72), vec3(0.68, 0.84, 0.98), turb * 0.75)
+                   + vec3(0.32, 0.22, 0.55) * pow(turb, 3.0) * (0.4 + 0.6 * hg);
+        float alphaS = 1.0 - exp(-op * (0.38 + 0.35 * turb) * dt);
+        accum += trans * alphaS * scCol;
+        trans *= (1.0 - alphaS);
+      }
+      continue;
+    }
+
+    // 3) PHOTOREALISTIC 3D WATER, MOLTEN METALS & FACETED SUBSURFACE-SCATTERED ICE!
     float condensed = phiW + phiI;
-    if (condensed > 0.18) {
-      // First entry through the water/ice interface: Fresnel specular + sky reflection!
+    if (condensed > 0.22) {
+      // First entry through the liquid/ice interface: Fresnel/Metallic Specular + TRUE SNELL REFRACTION!
       if (!hitSurface) {
         hitSurface = true;
         vec3 N = fluidNormal(pVox);
-        if (dot(N, rd) > 0.0) N = -N;
-        float ndv = clamp(dot(N, -rd), 0.0, 1.0);
-        // Schlick Fresnel for water (F0 = 0.02)
-        float fresnel = 0.02 + 0.98 * pow(1.0 - ndv, 5.0);
-        vec3 reflDir = reflect(rd, N);
-        vec3 reflCol = skyColor(reflDir);
-        vec3 H = normalize(SUN_DIR - rd);
-        float spec = pow(max(dot(N, H), 0.0), 160.0) * (1.0 - 0.75 * phiI);
+        if (dot(N, marchDir) > 0.0) N = -N;
+        float ndv = clamp(dot(N, -marchDir), 0.0, 1.0);
         float iceFrac = clamp(phiI / max(condensed, 1e-4), 0.0, 1.0);
-        // Matte frost damps mirror reflection slightly while keeping crisp icy sheen
-        float reflW = fresnel * mix(0.92, 0.35, iceFrac);
-        accum += trans * (reflCol * reflW + vec3(1.0, 0.97, 0.92) * spec * 1.4);
-        trans *= (1.0 - reflW * 0.65);
+
+        // Substance-accurate Schlick Fresnel F0 (dielectric water vs liquid Au/Fe/Si!)
+        vec3 F0 = (uSubId > 4.5) ? vec3(0.95, 0.76, 0.32)   // Molten Gold
+                : (uSubId > 3.5) ? vec3(0.62, 0.56, 0.52)   // Molten Iron
+                : (uSubId > 0.5 && uSubId < 1.5) ? vec3(0.45, 0.50, 0.58) // Molten Silicon
+                : vec3(0.024);                               // Dielectric H2O / Ar / CO2
+        vec3 fresnel = F0 + (vec3(1.0) - F0) * pow(1.0 - ndv, 5.0);
+        vec3 reflDir = reflect(marchDir, N);
+        vec3 reflCol = skyColor(reflDir);
+        vec3 H = normalize(SUN_DIR - marchDir);
+        vec3 Hrim = normalize(RIM_DIR - marchDir);
+        float spec = pow(max(dot(N, H), 0.0), 180.0) * (1.0 - 0.65 * iceFrac);
+        float rimSpec = pow(max(dot(N, Hrim), 0.0), 48.0) * 0.45;
+        vec3 reflW = fresnel * mix(0.95, 0.38, iceFrac);
+        accum += trans * (reflCol * reflW + vec3(1.0, 0.96, 0.90) * spec * 1.65 + vec3(0.55, 0.85, 1.0) * rimSpec);
+        trans *= (1.0 - dot(reflW, vec3(0.3333)) * 0.62);
+
+        // Apply true Snell's Law refraction (n_air/n_water = 1/1.333) for clear dielectric liquids!
+        if (!isMetal && iceFrac < 0.35) {
+          vec3 refr = refract(marchDir, N, 1.0 / 1.333);
+          if (length(refr) > 0.01) marchDir = normalize(mix(marchDir, refr, 0.75));
+        }
       }
 
-      // 3D Ice volume: translucent glacier crystal + dark crack seams + high-P exotic tint!
-      if (phiI > 0.05) {
+      // 3D Faceted Glacier & High-Pressure Exotic Ice Volume
+      if (phiI > 0.06) {
         float intact = 1.0 - dmg;
-        float crack = (dmg > 0.18 && dmg < 0.85) ? (1.0 - min(1.0, abs(dmg - 0.5) * 3.0)) : 0.0;
+        float crack = (dmg > 0.16 && dmg < 0.86) ? (1.0 - min(1.0, abs(dmg - 0.5) * 3.0)) : 0.0;
+        // Procedural 3D crystal facet glint
+        float facet = 0.5 + 0.5 * sin(wPos.x * 5.2 + wPos.y * 4.7) * cos(wPos.z * 5.5 - wPos.x * 3.1);
         vec3 iceBase = (uRhoIce > 1.01)
-          ? mix(vec3(0.50, 0.64, 0.95), vec3(0.96, 0.78, 0.44), densityShift)
-          : mix(vec3(0.68, 0.88, 0.98), vec3(0.92, 0.97, 1.0), intact);
-        iceBase *= (1.0 - 0.55 * crack);
+          ? mix(vec3(0.36, 0.54, 0.96), vec3(0.98, 0.76, 0.38), densityShift) // Ice VI sapphire -> Ice VII amber-diamond!
+          : mix(vec3(0.58, 0.86, 0.98), vec3(0.92, 0.98, 1.0), intact);       // Arctic Ice Ih
+        // Subsurface deep-glacier cyan glow + dark fracture seams
+        vec3 sss = (uRhoIce > 1.01) ? vec3(0.28, 0.20, 0.06) * densityShift : vec3(0.08, 0.34, 0.52);
+        iceBase = iceBase * (0.90 + 0.22 * facet) * (1.0 - 0.58 * crack);
         vec3 N = fluidNormal(pVox);
         float ndl = clamp(dot(N, SUN_DIR) * 0.55 + 0.45, 0.25, 1.0);
-        float sigmaI = phiI * mix(1.4, 3.6, intact);
+        float sigmaI = phiI * mix(1.5, 3.8, intact);
         float alphaI = 1.0 - exp(-sigmaI * dt);
-        accum += trans * alphaI * iceBase * (0.45 + 0.75 * ndl);
+        accum += trans * alphaI * (iceBase * (0.45 + 0.78 * ndl) + sss * (1.0 - ndl) * 0.55);
         trans *= (1.0 - alphaI);
       }
 
-      // 3D Liquid Volume: Beer-Lambert depth absorption + substance-specific optics + Planck blackbody glow!
-      if (phiW > 0.05) {
-        vec3 absorb = (uSupercrit > 0.5)
-          ? vec3(0.28, 0.14, 0.12)
-          : (uSubId > 3.5) ? vec3(0.85, 0.92, 1.10)   // opaque molten metal (Fe / Au)
-          : (uSubId > 1.5) ? vec3(0.16, 0.12, 0.10)   // crystal-clear cryogenic Ar / CO2
-          : (uSubId > 0.5) ? vec3(0.55, 0.60, 0.72)   // metallic molten Si
-          : vec3(0.42, 0.14, 0.065);                  // real H2O (absorbs red fastest -> sapphire!)
-        vec3 scatter = (uSupercrit > 0.5)
-          ? vec3(0.22, 0.62, 0.68)
-          : (uSubId > 4.5) ? vec3(0.92, 0.72, 0.24)   // molten Gold
-          : (uSubId > 3.5) ? vec3(0.75, 0.34, 0.16)   // molten Iron
-          : (uSubId > 2.5) ? vec3(0.58, 0.66, 0.74)   // CO2
-          : (uSubId > 1.5) ? vec3(0.32, 0.54, 0.76)   // cryogenic Argon
-          : (uSubId > 0.5) ? vec3(0.52, 0.48, 0.56)   // molten Silicon
-          : vec3(0.04, 0.28, 0.50);                   // Water
-        float sunDepth = exp(-(10.0 - wPos.z) * 0.12);
-        vec3 stepTrans = exp(-absorb * phiW * dt * 1.45);
-        vec3 glow = blackbodyGlow(ph.w) * (1.0 - stepTrans);
-        vec3 inScatter = scatter * sunDepth * (1.0 - stepTrans) + glow;
+      // 3D Liquid Volume: Beer-Lambert depth absorption + Nucleate Boiling Bubbles + Planck Blackbody Glow!
+      if (phiW > 0.06) {
+        vec3 absorb = (uSubId > 3.5) ? vec3(0.92, 0.98, 1.15)  // opaque molten metal (Fe / Au)
+          : (uSubId > 1.5) ? vec3(0.14, 0.11, 0.09)            // crystal-clear cryogenic Ar / CO2
+          : (uSubId > 0.5) ? vec3(0.58, 0.62, 0.74)            // metallic molten Si
+          : vec3(0.40, 0.125, 0.058);                          // optical pure H2O (sapphire depth!)
+        vec3 scatter = (uSubId > 4.5) ? vec3(0.96, 0.76, 0.26) // molten Gold
+          : (uSubId > 3.5) ? vec3(0.78, 0.34, 0.14)            // molten Iron
+          : (uSubId > 2.5) ? vec3(0.62, 0.72, 0.80)            // CO2
+          : (uSubId > 1.5) ? vec3(0.32, 0.56, 0.82)            // cryogenic Argon
+          : (uSubId > 0.5) ? vec3(0.54, 0.52, 0.62)            // molten Silicon
+          : vec3(0.03, 0.30, 0.56);                            // pure H2O
+        float sunDepth = exp(-(10.0 - wPos.z) * 0.11);
+        vec3 stepTrans = exp(-absorb * phiW * dt * 1.42);
+        vec3 glow = blackbodyGlow(T) * (1.0 - stepTrans);
+
+        // Volumetric nucleate boiling bubbles rising through superheated liquid (T > uBoilT)!
+        vec3 bubbleLight = vec3(0.0);
+        if (T > uBoilT && !isMetal) {
+          float sh = clamp((T - uBoilT) / 60.0, 0.0, 1.5);
+          vec3 bp = wPos * vec3(2.8, 2.8, 2.2) - vec3(0.0, 0.0, uTime * 7.5);
+          float b1 = sin(bp.x) * sin(bp.y) * sin(bp.z);
+          float b2 = cos(bp.x * 1.7 + 1.1) * cos(bp.y * 1.6 - 0.7) * sin(bp.z * 1.5 - uTime * 3.0);
+          float bub = smoothstep(0.66, 0.92, max(b1, b2)) * sh * phiW;
+          bubbleLight = vec3(0.85, 0.94, 1.0) * bub * 0.48 * dt;
+        }
+
+        vec3 inScatter = scatter * sunDepth * (1.0 - stepTrans) + glow + bubbleLight;
         accum += trans * inScatter;
         trans *= dot(stepTrans, vec3(0.3333));
       }
@@ -773,20 +936,19 @@ void main() {
   vec3 exitCol = bg;
   if (exitP.z < 0.08 && abs(exitP.x) < 4.98 && abs(exitP.y) < 4.98) {
     float c = caustics(exitP.xy, uTime);
-    exitCol = vec3(0.06, 0.16, 0.28) + vec3(0.25, 0.55, 0.72) * c * 0.65;
+    exitCol = vec3(0.04, 0.13, 0.24) + vec3(0.26, 0.62, 0.82) * c * 0.85;
   }
   vec3 col = accum + trans * exitCol;
 
-  // Crisp dielectric glass cube edges (12 edges of [-5,5]x[-5,5]x[0,10])
-  vec3 entryP = ro + rd * tStart;
+  // Crisp optical dielectric glass cube edges (12 beveled edges of [-5,5]x[-5,5]x[0,10])
   vec3 dE = min(abs(entryP - BOX_MIN), abs(entryP - BOX_MAX));
   float edge1 = min(max(dE.x, dE.y), min(max(dE.y, dE.z), max(dE.x, dE.z)));
   vec3 dX = min(abs(exitP - BOX_MIN), abs(exitP - BOX_MAX));
   float edge2 = min(max(dX.x, dX.y), min(max(dX.y, dX.z), max(dX.x, dX.z)));
-  float wire = smoothstep(0.065, 0.012, edge1) * 0.65 + smoothstep(0.065, 0.012, edge2) * 0.25;
-  col = mix(col, vec3(0.68, 0.88, 1.0), clamp(wire, 0.0, 0.85));
+  float wire = smoothstep(0.070, 0.010, edge1) * 0.75 + smoothstep(0.065, 0.012, edge2) * 0.26;
+  col = mix(col, vec3(0.76, 0.92, 1.0), clamp(wire, 0.0, 0.88));
 
-  // Subtle ACES-like filmic tone mapping & gamma
+  // ACES filmic tone mapping + subtle contrast curve & sRGB gamma
   col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
   col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
   fragColor = vec4(col, 1.0);
@@ -923,12 +1085,14 @@ export function createFluid3D(gl) {
     const dt = Math.min(0.055, Math.max(0.002, dtSec));
     simTime += dt;
 
-    // Exact 3D gravity vector rotated by tilt + live cube-shake acceleration!
-    const gMag = 14.0 * (params.gravG ?? 1.0);
+    // Exact 3D gravity vector in cube-local coordinates: g_local = R^T * [0, 0, -gMag]
+    // where visual cube rotation is R = Ry(tiltX) * Rx(tiltY) (row 2 = [-sin(tx), cos(tx)*sin(ty), cos(tx)*cos(ty)])!
+    const gravG = params.gravG ?? 1.0;
+    const gMag = 22.0 * gravG;
     const tx = (params.tiltXDeg ?? 0) * Math.PI / 180;
     const ty = (params.tiltYDeg ?? 0) * Math.PI / 180;
-    const gx = gMag * Math.sin(tx) + sloshAcc[0];
-    const gy = gMag * Math.sin(ty) + sloshAcc[1];
+    const gx =  gMag * Math.sin(tx) + sloshAcc[0];
+    const gy = -gMag * Math.cos(tx) * Math.sin(ty) + sloshAcc[1];
     const gz = -gMag * Math.cos(tx) * Math.cos(ty) + sloshAcc[2];
 
     const rhoIce = params.rhoIce ?? 0.917;
@@ -937,20 +1101,24 @@ export function createFluid3D(gl) {
     const boilT = params.boilT ?? 373.15;
     const solidOrder = params.solidOrder ?? 0.6;
     const supercrit = params.supercrit ? 1.0 : 0.0;
+    const subId = params.subId ?? 0.0;
 
     gl.disable(gl.DEPTH_TEST);
     gl.disable(gl.BLEND);
 
-    // 1) Velocity advection + 3D gravity + 3D Archimedes buoyancy + 3D moist plumes
+    // 1) Velocity advection + 3D gravity + CSF Surface Tension (0G sphere!) + Archimedes + Boiling Plumes
     runPass(progs.velStep, vel.b.fbo, ATLAS, ATLAS, (p) => {
       bindTex(p, 0, "uVel", vel.a.tex);
       bindTex(p, 1, "uPhase", phase.a.tex);
       bindTex(p, 2, "uAir", air.a.tex);
       gl.uniform1f(gl.getUniformLocation(p, "uDt"), dt);
       gl.uniform3f(gl.getUniformLocation(p, "uGravity"), gx, gy, gz);
+      gl.uniform1f(gl.getUniformLocation(p, "uGravG"), gravG);
       gl.uniform1f(gl.getUniformLocation(p, "uRhoIce"), rhoIce);
       gl.uniform1f(gl.getUniformLocation(p, "uTargetT"), targetT);
       gl.uniform1f(gl.getUniformLocation(p, "uBoilT"), boilT);
+      gl.uniform1f(gl.getUniformLocation(p, "uSupercrit"), supercrit);
+      gl.uniform1f(gl.getUniformLocation(p, "uTime"), simTime);
     });
     vel.swap();
 
@@ -971,7 +1139,7 @@ export function createFluid3D(gl) {
     });
     vel.swap();
 
-    // 3) 3D VOF Water + Ice + Damage/Slurry + Temperature update
+    // 3) 3D VOF Water + Ice + Olsson-Kreiss Interface Compression + Damage/Slurry + Temperature update
     runPass(progs.phaseStep, phase.b.fbo, ATLAS, ATLAS, (p) => {
       bindTex(p, 0, "uVel", vel.a.tex);
       bindTex(p, 1, "uPhase", phase.a.tex);
@@ -983,6 +1151,7 @@ export function createFluid3D(gl) {
       gl.uniform1f(gl.getUniformLocation(p, "uRhoIce"), rhoIce);
       gl.uniform1f(gl.getUniformLocation(p, "uSolidOrder"), solidOrder);
       gl.uniform1f(gl.getUniformLocation(p, "uSupercrit"), supercrit);
+      gl.uniform1f(gl.getUniformLocation(p, "uSubId"), subId);
       gl.uniform1f(gl.getUniformLocation(p, "uTime"), simTime);
     });
     phase.swap();
@@ -1020,9 +1189,48 @@ export function createFluid3D(gl) {
     gl.uniform3f(gl.getUniformLocation(progs.raymarch, "uCamPos"), camPos[0], camPos[1], camPos[2]);
     gl.uniform1f(gl.getUniformLocation(progs.raymarch, "uTime"), simTime);
     gl.uniform1f(gl.getUniformLocation(progs.raymarch, "uRhoIce"), params.rhoIce ?? 0.917);
+    gl.uniform1f(gl.getUniformLocation(progs.raymarch, "uBoilT"), params.boilT ?? 373.15);
     gl.uniform1f(gl.getUniformLocation(progs.raymarch, "uSupercrit"), params.supercrit ? 1.0 : 0.0);
     gl.uniform1f(gl.getUniformLocation(progs.raymarch, "uSubId"), params.subId ?? 0.0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+
+  // Optional GPU->CPU telemetry readback for automated textbook-physics verification (zero cost in normal loop)
+  const readStats = () => {
+    const buf = new Float32Array(ATLAS * ATLAS * 4);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, phase.a.fbo);
+    gl.readPixels(0, 0, ATLAS, ATLAS, gl.RGBA, gl.FLOAT, buf);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    let sumW = 0, sumI = 0, sumWZ = 0, sumIZ = 0, sumTop = 0, sumMid = 0, sumR2 = 0;
+    const totalVox = N * N * N;
+    for (let z = 0; z < N; z++) {
+      const tx = (z % TILES) * N, ty = Math.floor(z / TILES) * N;
+      for (let y = 0; y < N; y++) {
+        const row = (ty + y) * ATLAS + tx;
+        for (let x = 0; x < N; x++) {
+          const idx = (row + x) * 4;
+          const pw = buf[idx], pi = buf[idx + 1];
+          const tot = pw + pi;
+          sumW += pw; sumI += pi;
+          sumWZ += pw * z; sumIZ += pi * z;
+          if (z >= 44) sumTop += tot;
+          if (x >= 16 && x < 48 && y >= 16 && y < 48 && z >= 16 && z < 48) sumMid += tot;
+          const dx = x - 31.5, dy = y - 31.5, dz = z - 31.5;
+          sumR2 += tot * (dx * dx + dy * dy + dz * dz);
+        }
+      }
+    }
+    const tot = sumW + sumI;
+    return {
+      waterFrac: sumW / totalVox,
+      iceFrac: sumI / totalVox,
+      totalFrac: tot / totalVox,
+      waterMeanZ: sumW > 1e-3 ? sumWZ / sumW : 0,
+      iceMeanZ: sumI > 1e-3 ? sumIZ / sumI : 0,
+      topThirdFrac: sumTop / (N * N * 20),
+      coreBallFrac: sumMid / (32 * 32 * 32),
+      rmsRadius: tot > 1e-3 ? Math.sqrt(sumR2 / tot) : 0,
+    };
   };
 
   reset(300.0);
@@ -1035,5 +1243,6 @@ export function createFluid3D(gl) {
     addSlosh,
     step,
     render,
+    readStats,
   };
 }

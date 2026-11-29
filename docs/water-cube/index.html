@@ -27,26 +27,31 @@
     #hud-top {
       position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px;
-      padding: 7px 14px; border-radius: 10px;
-      background: var(--panel); border: 1px solid var(--border);
-      backdrop-filter: blur(8px); font-size: 12px; font-variant-numeric: tabular-nums;
+      padding: 8px 15px; border-radius: 12px;
+      background: rgba(9, 17, 26, 0.78); border: 1px solid rgba(145, 208, 250, 0.24);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      font-size: 12px; font-variant-numeric: tabular-nums;
       max-width: calc(100vw - 20px); pointer-events: auto;
     }
     #hud-top a { color: var(--accent); text-decoration: none; font-weight: 600; }
     .pill { color: var(--muted); }
     .pill b { color: var(--ink); font-weight: 600; }
     #phase-badge {
-      padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11px;
+      padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 11px; letter-spacing: 0.02em;
       background: rgba(78, 195, 247, 0.2); color: #8ee0ff; border: 1px solid rgba(78, 195, 247, 0.45);
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
     }
 
     /* Compact bottom FSD-W1 control dock (zero scrolling drawer) */
     #hud-dock {
       position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
       display: flex; flex-direction: column; gap: 8px;
-      padding: 10px 14px; border-radius: 12px;
-      background: var(--panel); border: 1px solid var(--border);
-      backdrop-filter: blur(10px); width: min(980px, calc(100vw - 20px));
+      padding: 11px 15px; border-radius: 14px;
+      background: rgba(9, 17, 26, 0.78); border: 1px solid rgba(145, 208, 250, 0.24);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      width: min(980px, calc(100vw - 20px));
     }
     .row {
       display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between;
@@ -138,6 +143,7 @@
         <button id="b-sc" title="Supercritical Fluid (665 K, 260 atm): liquid/vapor meniscus vanishes!">⚡ Supercrit</button>
         <button id="b-mode" title="Toggle dragging between Orbit Camera and Shake/Slosh Cube (or Shift+drag anytime)">🎥 Orbit</button>
         <button id="b-slosh">🌊 Slosh</button>
+        <button id="b-zerog" title="Toggle 0 G Microgravity (ISS): surface tension coalesces water into a floating 3D sphere!">🪐 0 G</button>
         <button id="b-pause">⏸</button>
         <select id="sel-sub" title="Live Periodic Table SubstanceProbe (zero hardcoded EOS!)">
           <option value="0" selected>💧 H₂O (Water · ¹⁶O)</option>
@@ -396,11 +402,6 @@
       $("v-speed").textContent = `${state.speed.toFixed(2)}×`;
       syncPhysicsControls();
     });
-    $("sl-grav").addEventListener("input", (e) => {
-      state.gravG = Number(e.target.value);
-      $("v-grav").textContent = `${state.gravG.toFixed(2)} G`;
-      syncPhysicsControls();
-    });
     $("sl-tx").addEventListener("input", (e) => {
       state.tiltX = Number(e.target.value);
       $("v-tx").textContent = `${state.tiltX}°`;
@@ -421,47 +422,82 @@
       { sym: "Au",  nuc: "¹⁹⁷Au", tMin: 900, tMax: 3000, tDef: 1450 },
     ];
     state.subId = 0;
-    $("sel-sub").addEventListener("change", (e) => {
-      const id = parseInt(e.target.value, 10) || 0;
+    const selectSubstance = (id) => {
+      if (state.subId === id) return;
       state.subId = id;
+      $("sel-sub").value = String(id);
       const m = SUB_META[id] || SUB_META[0];
       $("sl-temp").min = m.tMin;
       $("sl-temp").max = m.tMax;
       w.holon_km_set_substance(id);
       setTemp(m.tDef);
       if (fluid3d) fluid3d.reset(m.tDef);
-    });
+    };
+    $("sel-sub").addEventListener("change", (e) => selectSubstance(parseInt(e.target.value, 10) || 0));
     $("sel-n").addEventListener("change", (e) => {
       state.molN = parseInt(e.target.value, 10) || 1000;
       if (state.inMolecules) { w.holon_km_zoom_to_mw(state.molN); syncPhysicsControls(); }
     });
-    $("b-freeze").addEventListener("click", () => setTemp(205));
+    const setGrav = (g) => {
+      state.gravG = g;
+      $("sl-grav").value = g;
+      $("v-grav").textContent = `${g.toFixed(2)} G`;
+      $("b-zerog").classList.toggle("active", g < 0.05);
+      syncPhysicsControls();
+    };
+    $("sl-grav").addEventListener("input", (e) => setGrav(Number(e.target.value)));
+    $("b-freeze").addEventListener("click", () => {
+      const m = SUB_META[state.subId] || SUB_META[0];
+      const tMelt = w.holon_km_t_melt();
+      setTemp(Math.max(m.tMin, Math.round(tMelt * 0.78)));
+    });
     $("b-seed").addEventListener("click", () => {
+      const m = SUB_META[state.subId] || SUB_META[0];
       const gn = w.holon_km_grid_n();
       const rx = 0.2 + 0.6 * Math.random(), rz = 0.2 + 0.6 * Math.random();
-      if (state.tempK >= w.holon_km_t_melt()) setTemp(225);
+      const tMelt = w.holon_km_t_melt();
+      if (state.tempK >= tMelt) setTemp(Math.max(m.tMin, Math.round(tMelt * 0.85)));
       w.holon_km_seed_ice(Math.floor(rx * gn), Math.floor(rz * gn));
       if (fluid3d) fluid3d.seedIce(rx, rz, w.holon_km_rho_rel() > 1.01);
     });
-    $("b-thaw").addEventListener("click", () => setTemp(290));
-    $("b-liquid").addEventListener("click", () => setTemp(300));
-    $("b-boil").addEventListener("click", () => { setPress(1.0); setTemp(500); });
+    $("b-thaw").addEventListener("click", () => {
+      const m = SUB_META[state.subId] || SUB_META[0];
+      const tMelt = w.holon_km_t_melt();
+      setTemp(Math.min(m.tMax, Math.round(tMelt * 1.08)));
+    });
+    $("b-liquid").addEventListener("click", () => {
+      const m = SUB_META[state.subId] || SUB_META[0];
+      setPress(1.0);
+      setTemp(m.tDef);
+    });
+    $("b-boil").addEventListener("click", () => {
+      const m = SUB_META[state.subId] || SUB_META[0];
+      setPress(1.0);
+      const tBoil = w.holon_km_t_boil();
+      setTemp(Math.min(m.tMax, Math.round(Math.max(tBoil + 65, tBoil * 1.25))));
+    });
     $("b-triple").addEventListener("click", () => {
+      selectSubstance(0);
       setPress(0.006); setTemp(273.16);
       w.holon_km_seed_ice(128, 128);
       if (fluid3d) fluid3d.seedIce(0.5, 0.5, false);
     });
     $("b-ice6").addEventListener("click", () => {
+      selectSubstance(0);
       setPress(12000); setTemp(305);
       w.holon_km_seed_ice(128, 128);
       if (fluid3d) fluid3d.seedIce(0.5, 0.5, true);
     });
     $("b-ice7").addEventListener("click", () => {
+      selectSubstance(0);
       setPress(50000); setTemp(440);
       w.holon_km_seed_ice(128, 128);
       if (fluid3d) fluid3d.seedIce(0.5, 0.5, true);
     });
-    $("b-sc").addEventListener("click", () => { setPress(260); setTemp(665); });
+    $("b-sc").addEventListener("click", () => {
+      selectSubstance(0);
+      setPress(260); setTemp(665);
+    });
     $("b-mode").addEventListener("click", () => {
       state.shakeMode = !state.shakeMode;
       $("b-mode").textContent = state.shakeMode ? "✋ Shake Cube" : "🎥 Orbit";
@@ -472,22 +508,27 @@
       w.holon_km_slosh(9.0, 5.5);
       if (fluid3d) fluid3d.addSlosh(24.0, 16.0, 6.0);
     });
+    $("b-zerog").addEventListener("click", () => {
+      setGrav(state.gravG < 0.05 ? 1.0 : 0.0);
+    });
     $("b-pause").addEventListener("click", () => {
       state.paused = !state.paused;
       $("b-pause").textContent = state.paused ? "▶" : "⏸";
       $("b-pause").classList.toggle("active", state.paused);
     });
     $("b-reset").addEventListener("click", () => {
-      state.tiltX = 0; state.tiltY = 0; state.gravG = 1.0; state.pressAtm = 1.0; state.speed = 1.0;
+      state.tiltX = 0; state.tiltY = 0; state.pressAtm = 1.0; state.speed = 1.0;
       $("sl-tx").value = 0; $("v-tx").textContent = "0°";
       $("sl-ty").value = 0; $("v-ty").textContent = "0°";
-      $("sl-grav").value = 1; $("v-grav").textContent = "1.00 G";
+      setGrav(1.0);
       $("sl-press").value = 0; $("v-press").textContent = "1.0 atm";
       $("sl-speed").value = 1; $("v-speed").textContent = "1.0×";
-      setTemp(300);
-      w.holon_km_enable(300.0);
+      const m = SUB_META[state.subId] || SUB_META[0];
+      setTemp(m.tDef);
+      w.holon_km_enable(m.tDef);
+      w.holon_km_set_substance(state.subId);
       w.holon_km_slosh(2.2, 1.3);
-      if (fluid3d) fluid3d.reset(300.0);
+      if (fluid3d) fluid3d.reset(m.tDef);
       if (state.inMolecules) w.holon_km_zoom_to_mw(state.molN);
     });
 
@@ -529,6 +570,7 @@
             boilT: tBoil,
             solidOrder,
             supercrit: isSupercrit,
+            subId: state.subId,
           });
         }
         if (state.inMolecules) {
@@ -551,7 +593,7 @@
                 state.tiltX * Math.PI / 180, state.tiltY * Math.PI / 180);
         if (fluid3d) {
           invertMat4(vp, invVP);
-          fluid3d.render(W, H, invVP, camPos, { rhoIce: rhoRel, supercrit: isSupercrit, subId: state.subId });
+          fluid3d.render(W, H, invVP, camPos, { rhoIce: rhoRel, boilT: tBoil, supercrit: isSupercrit, subId: state.subId });
         } else {
           gl.viewport(0, 0, W, H);
           gl.clearColor(0.045, 0.075, 0.105, 1);
@@ -571,14 +613,28 @@
         const meanB = w.holon_km_mean_holon_b();
         const nHolons = w.holon_km_active_holons();
         const nIceH = w.holon_km_ice_holons();
+        const isZeroG = state.gravG < 0.05;
+        const isBoiling = !isSupercrit && state.tempK > tBoil && (state.subId === 0 || state.subId === 2);
+        const isMolten = (state.subId === 4 || state.subId === 5 || state.subId === 1) && state.tempK > tMelt;
         const phaseTxt = isSupercrit ? "SUPERCRITICAL FLUID"
           : (livePNow <= 0.02 && icePct > 3 && (vapM + cloudM) > 0.02) ? "TRIPLE PT COEXISTENCE"
           : (sinks && icePct > 5) ? `DENSE SOLID (ρ=${rhoRel.toFixed(2)}, SINKS)`
           : icePct > 55 ? (dmgPct > 35 ? "SLURRY / CRACKED ICE" : "FLOATING ICE SHEET")
           : (icePct > 8 ? (dmgPct > 35 ? "FLOATING SLURRY" : "FLOATING ICE ISLAND")
-          : ((vapM + cloudM) > 1.0 ? "BOILING / CLOUDS" : "LIQUID"));
+          : (isBoiling || (vapM + cloudM) > 1.0 ? "BOILING / STEAM PLUMES"
+          : isZeroG ? "MICROGRAVITY 0 G SPHERE"
+          : isMolten ? "INCANDESCENT MOLTEN"
+          : "LIQUID"));
+        const badge = $("phase-badge");
+        badge.textContent = phaseTxt;
+        const [bgC, fgC, bdC] = isSupercrit ? ["rgba(155,95,255,0.24)", "#d5b4ff", "rgba(180,130,255,0.55)"]
+          : (sinks && icePct > 5) ? ["rgba(245,175,65,0.22)", "#ffd580", "rgba(245,175,65,0.55)"]
+          : (isBoiling || isMolten) ? ["rgba(255,105,65,0.24)", "#ffb296", "rgba(255,120,75,0.55)"]
+          : isZeroG ? ["rgba(105,125,255,0.24)", "#b8c6ff", "rgba(125,145,255,0.55)"]
+          : icePct > 8 ? ["rgba(185,235,255,0.22)", "#e2f7ff", "rgba(185,235,255,0.55)"]
+          : ["rgba(78,195,247,0.20)", "#8ee0ff", "rgba(78,195,247,0.45)"];
+        badge.style.background = bgC; badge.style.color = fgC; badge.style.borderColor = bdC;
         $("s-scale").textContent = `1 km³ · 64³ 3D GPU (${massMt.toFixed(0)} Mt · ${nHolons} holons, ⟨b⟩=${meanB.toFixed(1)})`;
-        $("phase-badge").textContent = phaseTxt;
         $("s-temp").textContent = `${tMean.toFixed(1)} K (${(tMean - 273.15).toFixed(0)} °C)`;
         $("s-metric").innerHTML = `Ice <b>${icePct.toFixed(0)}%</b> (${iceM.toFixed(1)}m, ${nIceH}h) · Cloud <b>${cloudM.toFixed(2)}m</b> · ρ <b>${rhoRel.toFixed(2)}±${w.holon_km_rho_std().toFixed(2)}</b>`;
       } else {

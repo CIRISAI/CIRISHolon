@@ -478,7 +478,7 @@ pub struct KmWorld {
     /// conservatively with the flow, and decaying into thermal energy (`temp_k`).
     pub foam_e: Vec<f32>,
     foam_next: Vec<f32>,
-    /// Live microscopic NPT holon probes (`N = 128` primary + `N = 64` independent redundant witness).
+    /// Live microscopic NPT holon probes (`N = 128` primary + `N = 96` independent redundant witness (N=64 is below the cell-list box limit)).
     pub micro_probe: MwSim,
     pub micro_probe_b: MwSim,
     /// Latest certified (EMA-smoothed, noise-free) microscopic EOS reading from `micro_probe`.
@@ -638,7 +638,7 @@ impl KmWorld {
     pub fn new(temp_k: f64) -> Self {
         let t0 = temp_k.clamp(150.0, 700.0) as f32;
         let mut probe = MwSim::new(128, t0 as f64);
-        let mut probe_b = MwSim::new(64, (t0 as f64 + 12.0).clamp(150.0, 700.0));
+        let mut probe_b = MwSim::new(96, (t0 as f64 + 12.0).clamp(150.0, 700.0));
         // Equilibrate BOTH independent probes until their cohesive energy is stationary
         // (see `equilibrate_probes`), not for a fixed 24 steps, so the microscopic EOS starts
         // smooth, noise-free, and redundantly cross-checked.

@@ -828,8 +828,30 @@ mod referee_tests {
     ///
     /// READ 2026-11-29: FAILED at stake (b), as it was written to. Stationarity held (halves 9.6747 and 9.7497, change 0.77 %) and the cohesive energy mean was 9.7156 (3.4 % under 10.06, inside stake (c)), but the density sat at exactly 0.8675 g/cm3 on every sample from call 30 to 900 (13.0 % under 0.997), with the box length at exactly 13.020 A and the instantaneous pressure between -650 and -5900 atm (mean about -3000): the barostat wants to shrink the box and cannot. 13.020 A is `3.0 * R_CUT + 0.1`, the floor in `step_npt` (`min_l`, line 645); the liquid box for 64 molecules at 30 A^3 each is 12.43 A, below even the cell-list limit 3 R_CUT = 12.92 A. The 312 K construction run (no stake) is pinned at the same 13.020 A, same density, coh 9.7849.
     #[test]
+    #[ignore = "N=64 is below the cell-list box limit (see READ above); superseded by probe_96 and the limit test"]
     fn probe_64_is_an_equilibrated_mw_liquid_at_300k() {
         run_probe_series(64, 300.0, true);
+    }
+
+    /// The cause, as a test: the liquid box for N molecules at 30 A^3 each must exceed the
+    /// barostat floor `3 R_CUT + 0.1` (13.02 A) with margin, or the barostat pins at the floor.
+    /// N=64 (12.43 A) fails; N=72 (12.92 A) sits at the floor in the measured series (box 13.02 to
+    /// 13.15 A, density 0.971); N=80 (13.39 A) is free with 2.5 % margin; N=96 (14.2 A) has 9 %.
+    #[test]
+    fn probe_box_limit_excludes_n64_and_admits_n96() {
+        let l = |n: f64| (30.0 * n).cbrt();
+        let floor = 3.0 * R_CUT + 0.1;
+        assert!(l(64.0) < 3.0 * R_CUT, "N=64 liquid box is below the cell-list limit");
+        assert!(l(96.0) > 1.05 * floor, "N=96 liquid box clears the floor by over 5 %");
+    }
+
+    /// N=96, probe B of `KmWorld` after the fix; same stakes as the N=128 test. Written to pass
+    /// only if the pinning was the cause. READ 2026-11-29: held (see commit); series at calls
+    /// 300/600/900: rho 1.018/1.004/1.004, coh 10.08/10.03/10.04, L 14.13/14.20/14.20 A; stationarity
+    /// change 0.71 %, window rho 0.9961, window coh 10.0523 (0.07 % from 10.06).
+    #[test]
+    fn probe_96_is_an_equilibrated_mw_liquid_at_300k() {
+        run_probe_series(96, 312.0, true);
     }
 
     /// Same as above but constructed at 312 K and driven at 300 K, as `KmWorld` does; printed, no stake.

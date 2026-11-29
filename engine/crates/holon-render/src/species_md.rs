@@ -39,6 +39,16 @@
 //! only narrowly (1.3 and 1.5 percent). Minimising a: Ag 4.0868 (published 4.09), Au 4.0793
 //! (4.08), Cu 3.6057 (3.61). Bulk modulus: Ag 111 GPa (exp 100.7), Au 158.6 (173.2), Cu 143
 //! (137). A periodic 4-cell box and the infinite-lattice sum agree to 2e-13 eV/atom.
+//!
+//! READ 2026-11-29 (group 4, 500 atoms, NPT, Berendsen thermostat tau 100 fs and barostat
+//! tau 1 ps, 1 atm; 5 fs at 300 K, 3 fs at 2500 K). At 300 K both stay crystalline: MSD over
+//! 7.5 ps is 0.06 A^2 (Au) and 0.045 A^2 (Ag) and flat, gap occupancy 0.04 and 0.01. Density
+//! 18.83 g/cm3 for gold (experiment 19.3, 2.4 percent low) and 10.26 for silver (10.49, 2.2
+//! percent low). At 2500 K from the perfect lattice both melt: MSD grows linearly to 28 A^2
+//! (Au) and 26 A^2 (Ag) in 4.5 ps, gap occupancy 2.1 to 2.2 (a liquid has no empty gap).
+//! The 2500 K liquid is NOT equilibrated in density: pressure is still 13 to 18 katm and the
+//! density still falling (Au 14.4, Ag 7.5 g/cm3 at the end), so the liquid densities are not
+//! results. No melting point is claimed; that is the coexistence work.
 
 // ------------------------------------------------------------------ constants
 

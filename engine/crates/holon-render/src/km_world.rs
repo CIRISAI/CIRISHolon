@@ -53,6 +53,34 @@ const EQUIL_BLOCK_CALLS: u32 = 60;
 const EQUIL_MIN_BLOCKS: u32 = 3;
 const EQUIL_REL_TOL: f64 = 0.005;
 const EQUIL_MAX_CALLS: u32 = 600;
+
+/// Cohesive energy `-E_pot/N` (kcal/mol) of the 128-molecule mW probe, equilibrated, at 300 K and
+/// 1 atm, as measured by `mw_water::referee_tests::probe_128_is_an_equilibrated_mw_liquid_at_300k`
+/// over calls 600 to 900 (mean 10.0515, rounded). The published mW enthalpy of vaporization at
+/// 298 K is 10.65 kcal/mol (Molinero & Moore 2009, Table 1), i.e. 10.06 after subtracting RT.
+const E_COH_REF_MW_300K: f64 = 10.05;
+
+/// Melting temperature of hexagonal ice in the mW model, K (Molinero & Moore 2009, Table 1).
+const T_MELT_MW_K: f64 = 274.6;
+
+/// Boiling point of water at 1 atm, K (experiment; the mW paper does not tabulate it).
+const T_BOIL_WATER_1ATM_K: f64 = 373.15;
+
+/// Slope of the melting-point proxy, K per (kcal/mol of cohesive energy).
+/// ONE-POINT CALIBRATION: this is `274.6 K / 10.05 kcal/mol`, a proportionality between melting
+/// point and cohesive energy fixed so that equilibrated mW water at 300 K and 1 atm reads the mW
+/// model's published melting point. It is not a measurement of melting and it is not a physical
+/// law: it carries no information about any other substance, and it was calibrated on one probe
+/// (N = 128), one temperature and one pressure. The earlier 37.9 was fitted to an unequilibrated
+/// 24-step probe whose cohesive energy was 8 to 9.5 and then drifted to 10.05.
+const T_MELT_PER_KCAL_MOL: f64 = T_MELT_MW_K / E_COH_REF_MW_300K;
+
+/// Replaces the 1.32 in the boiling-point proxy `T = eps * F / (R * (12.8 - ln p))`.
+/// ONE-POINT CALIBRATION, same caveats as `T_MELT_PER_KCAL_MOL`: fixed so that equilibrated mW
+/// water at 300 K and 1 atm reads 373.15 K, the experimental boiling point. Note that the real mW
+/// model's own boiling point is not what this reproduces, and that with the old 1.32 the same
+/// cohesive energy gave about 520 K.
+const T_BOIL_FACTOR: f64 = T_BOIL_WATER_1ATM_K * 0.001_987_204 * 12.8 / E_COH_REF_MW_300K;
 const BASE_DT_S: f32 = 0.018;
 
 /// Exact associative/commutative holon ledger (`holon::mesh` lesson):
@@ -818,7 +846,7 @@ impl KmWorld {
         let eps_coh = self.consensus_eps_coh();
         let p = self.live_pressure_atm.clamp(0.0005, 100_000.0);
         // Trouton-Clausius-Clapeyron form, one-point calibrated (see `T_BOIL_FACTOR`).
-        let inv_t = (0.001_987_204 * (12.8 - p.ln()).max(1.5)) / (eps_coh * 1.32);
+        let inv_t = (0.001_987_204 * (12.8 - p.ln()).max(1.5)) / (eps_coh * T_BOIL_FACTOR);
         (1.0 / inv_t.max(1e-4)).clamp(40.0, 3600.0)
     }
 
@@ -827,7 +855,7 @@ impl KmWorld {
     pub fn t_melt_k(&self) -> f64 {
         let eps_coh = self.consensus_eps_coh();
         // Cohesive-energy melting proxy, one-point calibrated (see `T_MELT_PER_KCAL_MOL`).
-        let base_tm = (eps_coh * 37.9).clamp(40.0, 2600.0);
+        let base_tm = (eps_coh * T_MELT_PER_KCAL_MOL).clamp(40.0, 2600.0);
         let dv_sign = (self.eos.rho_rel_fluid - 1.0).clamp(-0.15, 0.75);
         let p_gpa = (self.live_pressure_atm / 9869.23).min(12.0);
         (base_tm + dv_sign * p_gpa * 110.0).clamp(35.0, 3200.0)

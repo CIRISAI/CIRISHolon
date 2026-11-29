@@ -18,7 +18,8 @@ convergence on the main branch; the second by convergence with the Mori–Zwanzi
 a note not on the main branch. Everything unexplained (the size of the matter asymmetry, the
 size of dark energy's organised share, whether any organised variable is ever independent of
 that memory) sits in the third, which is the project's reading and is probed by two staked,
-unread tests. All nine statements, with their standings, are in `STANCE.md`, "The current
+unread tests. The lead's judgement of where the weight sits among the rival readings is a
+table in `OBJECT.md`. All nine statements, with their standings, are in `STANCE.md`, "The current
 understanding".
 
 ## What a holon is

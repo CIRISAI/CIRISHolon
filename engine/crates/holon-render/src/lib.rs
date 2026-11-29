@@ -3156,6 +3156,15 @@ pub extern "C" fn holon_km_cloud_holons() -> u32 {
 }
 
 #[no_mangle]
+pub extern "C" fn holon_km_mesh_ledger_err_mt() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.mesh_ledger_err_mt))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
 pub extern "C" fn holon_km_t_boil() -> f64 {
     KM_WORLD
         .lock()

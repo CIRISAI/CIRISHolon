@@ -31,6 +31,30 @@ const R_GAS_SI: f64 = 8.314_462_618; // J / (mol * K)
 const P_ATM_PA: f64 = 101_325.0; // Pa / atm
 const BASE_DT_S: f32 = 0.018;
 
+/// Exact associative/commutative holon ledger (`holon::mesh` lesson):
+/// Every fine cell, every dynamic coarse `b × b` holon shard, and the global parent cube
+/// carry the EXACT SAME ledger type — so folding children into parents via `merge` costs
+/// zero precision (`|mesh_fold.mass - fine_sum.mass| == 0` up to FP rounding).
+#[derive(Clone, Copy, Debug, Default)]
+pub struct HolonLedger {
+    pub mass_m3: f64,
+    pub px_m4_s: f64,
+    pub pz_m4_s: f64,
+    pub thermal_k_m3: f64,
+}
+
+impl HolonLedger {
+    #[inline]
+    pub fn merge(self, other: Self) -> Self {
+        Self {
+            mass_m3: self.mass_m3 + other.mass_m3,
+            px_m4_s: self.px_m4_s + other.px_m4_s,
+            pz_m4_s: self.pz_m4_s + other.pz_m4_s,
+            thermal_k_m3: self.thermal_k_m3 + other.thermal_k_m3,
+        }
+    }
+}
+
 /// DRY buoyant condensed-matter sheet: instantiated for BOTH surface condensed phase
 /// (ocean ice/slurry or seabed crystal) AND sky condensed phase (clouds/cirrus)!
 pub struct CondensedLayer {
@@ -318,6 +342,8 @@ pub struct KmWorld {
     pub ice_holon_count: usize,
     pub largest_ice_holon_frac: f64,
     pub cloud_holon_count: usize,
+    /// Mesh-fold exactness certificate (`|mesh_fold.mass_mt - total_water_mass_mt|`, `holon::mesh` lesson).
+    pub mesh_ledger_err_mt: f64,
 }
 
 impl KmWorld {
@@ -371,6 +397,7 @@ impl KmWorld {
             ice_holon_count: 0,
             largest_ice_holon_frac: 0.0,
             cloud_holon_count: 0,
+            mesh_ledger_err_mt: 0.0,
         };
         w.slosh(1.6, 0.9);
         w.update_telemetry();
@@ -907,6 +934,39 @@ impl KmWorld {
         self.active_holon_count = holon_equiv.ceil().max(1.0) as usize;
     }
 
+    /// Deterministic shard-invariant mesh fold (`holon::mesh` lesson):
+    /// Folds the 256×256 fine cells into deterministic 32×32 coarse shard `HolonLedger`s
+    /// (in canonical ascending shard order) and folds those shards into the parent ledger.
+    pub fn mesh_fold_ledger(&self) -> HolonLedger {
+        const SHARD_B: usize = 32;
+        const NB: usize = GRID_N / SHARD_B;
+        let cell_area = (DX_M as f64) * (DX_M as f64);
+        let mut parent = HolonLedger::default();
+        for bz in 0..NB {
+            for bx in 0..NB {
+                let mut shard = HolonLedger::default();
+                let z0 = bz * SHARD_B;
+                let x0 = bx * SHARD_B;
+                for iz in z0..(z0 + SHARD_B) {
+                    let row = iz * GRID_N;
+                    for ix in x0..(x0 + SHARD_B) {
+                        let k = row + ix;
+                        let vol = (self.h[k] as f64 + self.vapor[k] as f64 + self.cloud_layer.mass_m[k] as f64) * cell_area;
+                        let cell_l = HolonLedger {
+                            mass_m3: vol,
+                            px_m4_s: self.hu[k] as f64 * cell_area,
+                            pz_m4_s: self.hv[k] as f64 * cell_area,
+                            thermal_k_m3: self.temp_k[k] as f64 * vol,
+                        };
+                        shard = shard.merge(cell_l);
+                    }
+                }
+                parent = parent.merge(shard);
+            }
+        }
+        parent
+    }
+
     /// Run `holon_closure::phase::ComponentFinder` (`EDGE-0`) on a 4× subsampled 64×64 bond graph
     /// of condensed cells (bonded iff intact & adjacent) to track composite holons in O(4096)!
     fn count_condensed_holons(finder: &mut ComponentFinder, layer: &CondensedLayer, thresh: f32) -> (usize, f64) {
@@ -1018,5 +1078,7 @@ impl KmWorld {
         self.ice_holon_count = ic_n;
         self.largest_ice_holon_frac = ic_f;
         self.cloud_holon_count = cl_n;
+        let mesh_l = self.mesh_fold_ledger();
+        self.mesh_ledger_err_mt = (mesh_l.mass_m3 * 1e-6 - self.total_water_mass_mt).abs();
     }
 }

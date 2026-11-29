@@ -343,3 +343,45 @@ fn part4_fe_nve_energy_conservation() {
     );
     assert!(m5 < 0.02 * ke5, "stake 4: max energy deviation {m5:.4} exceeds 2 % of mean KE {ke5:.2}");
 }
+
+// READ 2026-11-29: first run (after the guard CORRECTION, which changed no stake). PART 1 (dimer):
+// the raw minimum is at 2.6855 A = 1.1225 x 2.3925 for ALL six species, with raw depth 6.1890
+// for all six. Stake 1a (depth x eps_ratio = eps_species, 1 %) held for all six, by construction
+// of the rescale. Stake 1b (raw depth, what the integrator feels, = eps_species) failed for Si,
+// Ar, CO2, Fe, Au. Stake 1c (position within 1 % of 1.1225 sigma_species) failed for the same
+// five (wanted Si 2.352, Ar 3.822, CO2 4.221, Fe 2.604, Au 2.963). H2O passed all three. The
+// prediction was right. PART 1b (trimer, right angle at 1.1225 SIGMA_W): the three-body energy
+// is +0.6475 kcal/mol for every species, identical to six digits, including Ar, CO2, Fe, Au
+// whose lambda is 0; stake failed for all four, as predicted (SW_LAMBDA is hard-wired).
+//
+// READ 2026-11-29: PART 2 (cold phase, N = 128, set_species after new, probe_step(T,1,3), every
+// run converged under the 0.5 % block rule within 180 to 600 calls). Columns: T target, -E/N raw
+// kcal/mol, x eps_ratio, in eps_s, N sigma_s^3/V, rho vs ref, box, T_probe, T with species mass.
+// H2O 156 K: 10.89, 10.89, 1.76, 0.462, 1.009 vs 0.997, 15.60, 147.6, 147.6.
+// Si 1000 K: 4.96, 40.04, 0.80, 0.052, 0.261 vs 2.570, 28.37 (the barostat cap, 2.4 x base),
+//   1035.8, 1614.8.   Ar 50 K: 10.25, 0.394, 1.66, 0.712, 1.197 vs 1.400, 19.21, 51.5, 114.2.
+// CO2 50 K: 10.16, 0.739, 1.64, 0.833, 1.146 vs 1.180, 20.14, 50.1, 122.5.
+// Fe 1000 K: 6.18, 52.44, 1.00, 0.151, 1.123 vs 6.980, 21.94, 1009.8, 3130.3.
+// Au 981 K: 6.64, 41.85, 1.07, 0.267, 4.738 vs 17.31, 20.67, 963.7, 10536.7.
+// Stakes: 2a (probe temperature within 10 %) held for all six; 2b (box >= 2 x 4.3065 A) held for
+// all six; 2c (lambda = 0 species bind >= 3 eps) FAILED for Ar 1.66, CO2 1.64, Fe 1.00, Au 1.07;
+// 2d (reduced density equal within 10 %) FAILED, spread 5.51 (0.151 Fe to 0.833 CO2). The
+// prediction for 2d was WRONG: set_species scales the box once, but the barostat then moves it,
+// so the reduced density is not preserved. The 2c prediction was right. Note what 2c measures:
+// raw -E/N is 6 to 10 kcal/mol (1 to 1.8 water eps per atom) for every species and sits in
+// water's potential, so scaling by eps_ratio makes Fe "1.00 eps" only because 6.18/6.189 is
+// 1.00 raw.
+//
+// READ 2026-11-29: PART 3 (which constant): the species path uses water's EPS (line 407, 413),
+// SIGMA (345, 440), A_CUT (399), R_CUT (373, 452), SW_LAMBDA (439) in compute_forces, and
+// FORCE_TO_ACC (525) and KE_TO_KCAL (549) in step, for every species; set_species (666 to 680)
+// changes only species, the positions and box, and a local cell count (677). The measured
+// check: recomputing the kinetic temperature with the species mass gives T_species / T_probe =
+// 1.559, 2.217, 2.443, 3.100, 10.933 for Si, Ar, CO2, Fe, Au, equal to m_species / 18.01528 to
+// the digits printed. In the one run where Fe and Au (different eps AND mass) start from the
+// same positions in the same box, 20 steps differ by at most 8.9e-15 A, so neither mass nor eps
+// reaches the dynamics. PART 4 (Fe NVE with my own velocity-Verlet, 900 steps): at 5 fs the
+// total energy drifts -0.144 kcal/mol with max deviation 0.314 on a mean kinetic energy of 147.9
+// (0.21 %); at 1.25 fs the max deviation is 0.020 (0.013 %). Stake 4 (2 %) held. But this is the
+// water potential, with water's well, so it says 5 fs is fine for water's stiffness and says
+// nothing about a stiff eps = 52.5 well, which the integrator never feels.

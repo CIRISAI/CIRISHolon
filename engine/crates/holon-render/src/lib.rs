@@ -3068,9 +3068,37 @@ pub extern "C" fn holon_km_step(wall_dt_s: f64) {
 pub extern "C" fn holon_km_set_temp(temp_k: f64) {
     if let Ok(mut g) = KM_WORLD.lock() {
         if let Some(w) = g.as_mut() {
-            w.target_temp_k = temp_k.clamp(150.0, 700.0);
+            w.target_temp_k = temp_k.clamp(20.0, 3500.0);
         }
     }
+}
+
+/// Switch the live periodic-table species (`0=H2O, 1=Si, 2=Ar, 3=CO2`) on the 1 km³ cube!
+#[no_mangle]
+pub extern "C" fn holon_km_set_substance(id: u32) {
+    if let Ok(mut g) = KM_WORLD.lock() {
+        if let Some(w) = g.as_mut() {
+            w.set_substance(id);
+        }
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_substance_nuc_z() -> u32 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.micro_probe.species.nuc_z))
+        .unwrap_or(8)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_substance_nuc_n() -> u32 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.micro_probe.species.nuc_n))
+        .unwrap_or(8)
 }
 
 #[no_mangle]

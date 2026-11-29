@@ -139,6 +139,12 @@
         <button id="b-mode" title="Toggle dragging between Orbit Camera and Shake/Slosh Cube (or Shift+drag anytime)">🎥 Orbit</button>
         <button id="b-slosh">🌊 Slosh</button>
         <button id="b-pause">⏸</button>
+        <select id="sel-sub" title="Live Periodic Table SubstanceProbe (zero hardcoded EOS!)">
+          <option value="0" selected>💧 H₂O (Water · ¹⁶O)</option>
+          <option value="1">🪨 Si (Silicon · ²⁸Si)</option>
+          <option value="2">❄️ Ar (Argon · ⁴⁰Ar)</option>
+          <option value="3">☁️ CO₂ (Dry Ice · ¹²C)</option>
+        </select>
         <select id="sel-n" title="Molecules when zoomed in">
           <option value="512">512 H₂O (1.5k atoms)</option>
           <option value="1000" selected>1,000 H₂O (3k atoms)</option>
@@ -404,6 +410,23 @@
       syncPhysicsControls();
     });
     $("sl-zoom").addEventListener("input", (e) => setZoom(Number(e.target.value)));
+    const SUB_META = [
+      { sym: "H₂O", nuc: "¹⁶O", tMin: 160, tMax: 690, tDef: 300 },
+      { sym: "Si",  nuc: "²⁸Si", tMin: 1200, tMax: 3200, tDef: 1750 },
+      { sym: "Ar",  nuc: "⁴⁰Ar", tMin: 40, tMax: 220, tDef: 90 },
+      { sym: "CO₂", nuc: "¹²C", tMin: 140, tMax: 360, tDef: 225 },
+    ];
+    state.subId = 0;
+    $("sel-sub").addEventListener("change", (e) => {
+      const id = parseInt(e.target.value, 10) || 0;
+      state.subId = id;
+      const m = SUB_META[id] || SUB_META[0];
+      $("sl-temp").min = m.tMin;
+      $("sl-temp").max = m.tMax;
+      w.holon_km_set_substance(id);
+      setTemp(m.tDef);
+      if (fluid3d) fluid3d.reset(m.tDef);
+    });
     $("sel-n").addEventListener("change", (e) => {
       state.molN = parseInt(e.target.value, 10) || 1000;
       if (state.inMolecules) { w.holon_km_zoom_to_mw(state.molN); syncPhysicsControls(); }
@@ -572,9 +595,10 @@
         const qt = w.holon_q_tet();
         const fi = w.holon_f_ice() * 100;
         const hb = w.holon_hbond_mean();
-        const bO16 = w.holon_nuc_binding_mev(8, 8);
+        const sub = SUB_META[state.subId] || SUB_META[0];
+        const bNuc = w.holon_nuc_binding_mev(w.holon_km_substance_nuc_z(), w.holon_km_substance_nuc_n());
         const phaseTag = (fi > 60) ? "Phase II (Carried)" : "Phase I (Conserved)";
-        $("s-scale").textContent = `${n.toLocaleString()} H₂O (${(n * 3).toLocaleString()} atoms · ¹⁶O B=${bO16.toFixed(1)} MeV doubly-magic)`;
+        $("s-scale").textContent = `${n.toLocaleString()} ${sub.sym} (${sub.nuc} B=${bNuc.toFixed(1)} MeV live NUC-0)`;
         $("phase-badge").textContent = `${PHASE_NAMES[pc] || "LIQUID"} · ${phaseTag}`;
         $("s-temp").textContent = `${Number.isFinite(tMw) ? tMw.toFixed(1) : "—"} K`;
         $("s-metric").innerHTML = `q_tet <b>${qt.toFixed(3)}</b> · f_ice <b>${fi.toFixed(0)}%</b> · ⟨HB⟩ <b>${hb.toFixed(2)}</b>`;

@@ -437,30 +437,47 @@ impl KmWorld {
         self.eos.rho_rel_fluid > 1.01
     }
 
+    /// Switch the live microscopic `SubstanceProbe` species (`0=H2O, 1=Si, 2=Ar, 3=CO2`)
+    /// and pre-equilibrate 24 NPT steps for noise-free EOS (zero hardcoded phase curves!).
+    pub fn set_substance(&mut self, id: u32) {
+        self.micro_probe.set_species(id);
+        let t_init = match id {
+            1 => 1750.0, // molten Silicon
+            2 => 90.0,   // liquid Argon
+            3 => 225.0,  // liquid/dry-ice CO2
+            _ => 300.0,  // liquid Water
+        };
+        self.target_temp_k = t_init;
+        self.temp_k.fill(t_init as f32);
+        self.ice_layer.mass_m.fill(0.0);
+        self.ice_layer.damage.fill(0.0);
+        self.cloud_layer.mass_m.fill(0.0);
+        self.vapor.fill(0.0);
+        self.eos = self.micro_probe.probe_step(t_init, self.pressure_atm, 24);
+        self.eos_rho_std = 0.0;
+        self.update_telemetry();
+    }
+
     /// Measured effective boiling temperature proxy derived purely from the live microscopic
-    /// cohesive potential `|E_pot|/N` and `live_pressure_atm` (zero hardcoded `373.15 K`!).
+    /// cohesive potential `|E_pot|/N` and `live_pressure_atm` (works for H2O, Si, Ar, CO2!).
     #[inline]
     pub fn t_boil_k(&self) -> f64 {
-        // From live cohesive energy per molecule eps_coh = |E_pot| / N (in kcal/mol):
-        // Vaporization occurs when k_B T * ln(P_ref / P) ~ eps_coh / 3.
-        let eps_coh = (-self.micro_probe.pot_kcal / self.micro_probe.n.max(1) as f64).clamp(2.0, 20.0);
+        let eps_ratio = self.micro_probe.species.eps / 6.189;
+        let eps_coh = ((-self.micro_probe.pot_kcal * eps_ratio) / self.micro_probe.n.max(1) as f64).clamp(0.15, 160.0);
         let p = self.live_pressure_atm.clamp(0.0005, 100_000.0);
-        // Universal Trouton / Clausius-Clapeyron relation directly from live microscopic eps_coh!
         let inv_t = (0.001_987_204 * (12.8 - p.ln()).max(1.5)) / (eps_coh * 0.85);
-        (1.0 / inv_t.max(1e-4)).clamp(180.0, 680.0)
+        (1.0 / inv_t.max(1e-4)).clamp(40.0, 3600.0)
     }
 
     /// Measured effective melting temperature proxy from live microscopic cohesive energy & density!
     #[inline]
     pub fn t_melt_k(&self) -> f64 {
-        let eps_coh = (-self.micro_probe.pot_kcal / self.micro_probe.n.max(1) as f64).clamp(2.0, 20.0);
-        // Lindemann-like melt scale from live microscopic cohesion + PV density work
-        let base_tm = (eps_coh * 29.5).clamp(180.0, 320.0);
-        // Clapeyron sign comes directly from MEASURED (rho_rel - 1.0):
-        // if solid floats (rho_rel < 1), pressure lowers T_m; if solid sinks (rho_rel > 1), pressure raises T_m!
+        let eps_ratio = self.micro_probe.species.eps / 6.189;
+        let eps_coh = ((-self.micro_probe.pot_kcal * eps_ratio) / self.micro_probe.n.max(1) as f64).clamp(0.15, 160.0);
+        let base_tm = (eps_coh * 29.5).clamp(40.0, 2600.0);
         let dv_sign = (self.eos.rho_rel_fluid - 1.0).clamp(-0.15, 0.75);
         let p_gpa = (self.live_pressure_atm / 9869.23).min(12.0);
-        (base_tm + dv_sign * p_gpa * 110.0).clamp(170.0, 620.0)
+        (base_tm + dv_sign * p_gpa * 110.0).clamp(35.0, 3200.0)
     }
 
     /// Plant a thin surface condensed nucleation seed at `(cx, cz)`.

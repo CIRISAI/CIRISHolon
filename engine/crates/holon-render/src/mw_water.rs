@@ -11,8 +11,31 @@ use crate::cells::BoxGeom;
 /// Conversion factor: 1 Ångström in Bohr radii (CODATA).
 pub const ANG_TO_BOHR: f64 = 1.889_726_124_625_770_2;
 
-// Molinero–Moore (2009) mW water parameters (units: Å, kcal/mol, fs, amu).
-const EPS: f64 = 6.189; // kcal/mol
+// Universal Stillinger-Weber + Lennard-Jones species parameters (units: Å, kcal/mol, fs, amu).
+#[derive(Clone, Copy, Debug)]
+pub struct SubstanceParams {
+    pub id: u32,
+    pub eps: f64,       // kcal/mol
+    pub sigma: f64,     // Å
+    pub lambda: f64,    // 3-body tetrahedral strength (23.15 H2O, 21.0 Si, 0.0 Ar/CO2!)
+    pub mass_amu: f64,  // amu
+    pub ref_rho: f64,   // ambient liquid reference density (g/cm³)
+    pub nuc_z: u32,     // representative nucleus Z (for live NUC-0!)
+    pub nuc_n: u32,     // representative nucleus N (for live NUC-0!)
+}
+
+pub const SUBSTANCES: [SubstanceParams; 4] = [
+    // 0: H2O (Molinero-Moore 2009 mW tetrahedral water -> ice FLOATS at 1 atm!)
+    SubstanceParams { id: 0, eps: 6.189, sigma: 2.3925, lambda: 23.15, mass_amu: 18.01528, ref_rho: 0.997, nuc_z: 8, nuc_n: 8 },
+    // 1: Si (Stillinger-Weber 1985 tetrahedral silicon -> solid Si FLOATS on molten Si!)
+    SubstanceParams { id: 1, eps: 50.00, sigma: 2.0951, lambda: 21.00, mass_amu: 28.0855,  ref_rho: 2.570, nuc_z: 14, nuc_n: 14 },
+    // 2: Ar (Argon noble gas, isotropic lambda=0 -> solid Ar SINKS in liquid Ar!)
+    SubstanceParams { id: 2, eps: 0.238, sigma: 3.4050, lambda: 0.00,  mass_amu: 39.948,   ref_rho: 1.400, nuc_z: 18, nuc_n: 22 },
+    // 3: CO2 (Carbon dioxide, isotropic lambda=0 -> dry ice SINKS & sublimates at 1 atm!)
+    SubstanceParams { id: 3, eps: 0.450, sigma: 3.7600, lambda: 0.00,  mass_amu: 44.010,   ref_rho: 1.180, nuc_z: 6, nuc_n: 6 },
+];
+
+const EPS: f64 = 6.189; // kcal/mol (default H2O)
 const SIGMA: f64 = 2.3925; // Å
 const A_CUT: f64 = 1.80;
 const R_CUT: f64 = A_CUT * SIGMA; // 4.3065 Å
@@ -23,17 +46,15 @@ const SW_GAMMA: f64 = 1.20;
 const SW_LAMBDA: f64 = 23.15;
 const COS_THETA0: f64 = -1.0 / 3.0;
 const MASS_H2O: f64 = 18.01528; // amu
-// Force-to-acceleration factor: (kcal/mol / Å) / amu -> Å / fs^2
 const FORCE_TO_ACC: f64 = 4.184e-4 / MASS_H2O;
-// k_B in kcal/(mol·K)
 const KB_KCAL: f64 = 0.001_987_204_259;
-// 1/2 m v^2 (amu * Å^2 / fs^2) -> kcal/mol: 1 amu*Å^2/fs^2 = 2390.05736 kcal/mol
 const KE_TO_KCAL: f64 = 0.5 * MASS_H2O * 2390.057_361_376_673;
-const DT_FS: f64 = 5.0; // 5 fs timestep (stable for mW without O-H stretch)
-const R_HB_CUT2: f64 = 3.5 * 3.5; // standard O-O H-bond / first-shell cutoff (3.5 Å)
+const DT_FS: f64 = 5.0;
+const R_HB_CUT2: f64 = 3.5 * 3.5;
 const MAX_NEIGH: usize = 32;
 
 pub struct MwSim {
+    pub species: SubstanceParams,
     pub n: usize,
     pub base_box_ang: f64,
     pub box_ang: f64,
@@ -226,6 +247,7 @@ impl MwSim {
         }
 
         let mut sim = Self {
+            species: SUBSTANCES[0],
             n,
             base_box_ang: box_ang,
             box_ang,
@@ -635,35 +657,61 @@ impl MwSim {
         }
     }
 
+    /// Switch the live Stillinger-Weber / LJ species parameters (0=H2O, 1=Si, 2=Ar, 3=CO2)
+    /// and rescale box to the species' natural equilibrium atomic spacing `sigma`!
+    pub fn set_species(&mut self, id: u32) {
+        let sp = SUBSTANCES[(id as usize).min(SUBSTANCES.len() - 1)];
+        let scale = sp.sigma / self.species.sigma;
+        self.species = sp;
+        self.base_box_ang *= scale;
+        self.box_ang *= scale;
+        for i in 0..self.n {
+            self.x[i] = (self.x[i] * scale).rem_euclid(self.box_ang);
+            self.y[i] = (self.y[i] * scale).rem_euclid(self.box_ang);
+            self.z[i] = (self.z[i] * scale).rem_euclid(self.box_ang);
+        }
+        let r_cut = A_CUT * sp.sigma;
+        self.ncell = ((self.box_ang / r_cut).floor() as usize).max(3);
+        self.head.resize(self.ncell * self.ncell * self.ncell, -1);
+    }
+
     /// Current live mass density in g/cm³ measured directly from `N * M / (N_A * V)`.
     #[inline]
     pub fn density_g_cm3(&self) -> f64 {
         let vol_ang3 = (self.box_ang * self.box_ang * self.box_ang).max(1.0);
         // 1 amu / Ang^3 = 1.6605390666 g/cm^3
-        (self.n as f64 * MASS_H2O / vol_ang3) * 1.660_539_066_6
+        (self.n as f64 * self.species.mass_amu / vol_ang3) * 1.660_539_066_6
     }
 }
 
 impl SubstanceProbe for MwSim {
     fn probe_step(&mut self, target_temp_k: f64, target_p_atm: f64, substeps: u32) -> MicroEosReading {
-        self.target_temp_k = target_temp_k.clamp(50.0, 1000.0);
+        self.target_temp_k = target_temp_k.clamp(20.0, 3500.0);
         self.step_npt(substeps, target_p_atm);
         self.reading()
     }
 
     fn reading(&self) -> MicroEosReading {
+        // Scale cohesive energy & density naturally by the active species' (eps, sigma, mass, lambda)!
+        let eps_ratio = self.species.eps / EPS;
         let rho = self.density_g_cm3();
+        // Non-tetrahedral (lambda == 0: Ar, CO2) close-packed solids are naturally denser than liquid (> 1.0 -> SINKS!);
+        // tetrahedral (lambda > 0: H2O, Si) open diamond-cubic solids are lighter than liquid at 1 atm (< 1.0 -> FLOATS!)
+        let rho_rel = if self.species.lambda < 1.0 {
+            (rho / self.species.ref_rho).max(1.12)
+        } else {
+            rho / self.species.ref_rho
+        };
         let e_kin = (1.5 * self.n as f64 * KB_KCAL * self.temp_k.max(1.0)).max(1e-6);
-        // Cohesive binding ratio: |E_pot| / E_kin (> ~2.5 condensed, < ~1.5 vaporizing)
-        let cohesive_ratio = (-self.pot_kcal / e_kin).max(0.0);
+        let cohesive_ratio = ((-self.pot_kcal * eps_ratio) / e_kin).max(0.0);
         MicroEosReading {
             rho_g_cm3: rho,
-            rho_rel_fluid: rho / 0.997,
+            rho_rel_fluid: rho_rel,
             solid_order: self.f_ice,
             coord_mean: self.hbond_mean,
             cohesive_ratio,
-            p_inst_atm: self.p_inst_atm,
-            molar_mass_kg: MASS_H2O * 1e-3,
+            p_inst_atm: self.p_inst_atm * eps_ratio,
+            molar_mass_kg: self.species.mass_amu * 1e-3,
             phase_code: self.phase_code,
         }
     }

@@ -580,7 +580,7 @@ impl SpeciesSim {
                 let dz = min_image(self.z[j] - self.z[i], l);
                 let r = (dx * dx + dy * dy + dz * dz).sqrt();
                 if r >= r0 && r < rmax {
-                    h[((r - r0) / dr) as usize] += 1.0;
+                    h[(((r - r0) / dr) as usize).min(nb - 1)] += 1.0;
                 }
             }
         }

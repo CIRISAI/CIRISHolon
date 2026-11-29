@@ -50,7 +50,8 @@ into what the tier is.
 
 **A tier has two portions.** The *static* portion is the conserved core the consumer carries.
 The *organised* portion is what is closed, priced and small: the closed sectors of §1 that
-the tier above does not carry. The split is the measured thing. What this reading still owes
+the tier above does not carry, and, on the current understanding (`STANCE.md`), the record
+the conserved core keeps of itself. The split is the measured thing. What this reading still owes
 is a size of the organised portion that it forces before the size is read.
 
 **What is shared across tiers is the procedure, not the law.** Each tier's law is forced by

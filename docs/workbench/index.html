@@ -373,11 +373,24 @@
             <div class="kv"><span>f_ice (q &gt; 0.75)</span><b id="f-ice-val">—</b></div>
             <div class="kv"><span>⟨H-bonds⟩ (&lt; 3.5 Å)</span><b id="hbond-val">—</b></div>
             <div class="kv"><span>Refinement patch</span><b id="refinement-val">—</b></div>
+            <div class="kv"><span>1 km³ Water World</span><b id="km-status-val">OFF</b></div>
             <div class="kv"><span>Realtime mW box</span><b id="mw-status-val">OFF (atomistic)</b></div>
           </div>
           <div class="panel-row" style="margin-top:.5rem; flex-wrap:wrap; gap:.35rem">
-            <button id="btn-refinement-toggle" class="btn-micro" title="Toggle ledgered local AcuityFrame refinement patch (holon_set_refinement_patch)">⬡ toggle refinement patch</button>
-            <button id="btn-mw-toggle" class="btn-micro" title="Toggle O(N) SIMD128 mW water holon box (up to 4,096 H2O = 12,288 H+O atoms at realtime 60 FPS)">💧 realtime water box</button>
+            <button id="btn-km-toggle" class="btn-micro" title="Launch 1 km × 1 km × 1 km half-water / half-air cube (500 Mt water, waves, ice sheet, boiling clouds)">🌍 1 km³ water world</button>
+            <button id="btn-km-slosh" class="btn-micro" title="Apply lateral slosh impulse to the 1 km³ water cube (holon_km_slosh)">🌊 slosh</button>
+            <button id="btn-km-zoom-mw" class="btn-micro" title="Zoom seamlessly from 1 km³ cube into live 3,000+ H+O molecular mW patch seeded at local T">🔬 zoom → molecules</button>
+            <select id="sel-km-speed" class="btn-micro" title="Time speed multiplier (slow-mo to fast-forward)">
+              <option value="0.1">0.1× slow</option>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1× realtime</option>
+              <option value="4">4× fast</option>
+              <option value="10">10× turbo</option>
+            </select>
+          </div>
+          <div class="panel-row" style="margin-top:.35rem; flex-wrap:wrap; gap:.35rem">
+            <button id="btn-refinement-toggle" class="btn-micro" title="Toggle ledgered local AcuityFrame refinement patch (holon_set_refinement_patch)">⬡ refinement patch</button>
+            <button id="btn-mw-toggle" class="btn-micro" title="Toggle O(N) SIMD128 mW water holon box (up to 4,096 H2O = 12,288 H+O atoms at realtime 60 FPS)">💧 mW molecules</button>
             <select id="sel-mw-n" class="btn-micro" title="Number of H2O molecules (3 atoms each)">
               <option value="256">256 H₂O (768 atoms)</option>
               <option value="512">512 H₂O (1,536 atoms)</option>
@@ -387,10 +400,10 @@
             </select>
           </div>
           <div class="panel-row" style="margin-top:.35rem; flex-wrap:wrap; gap:.35rem">
-            <button id="btn-mw-freeze" class="btn-micro" title="Quench to 205 K (nucleate tetrahedral ice)">❄ freeze 205 K</button>
-            <button id="btn-mw-thaw" class="btn-micro" title="Warm to 290 K (melt ice above 274.6 K)">☀ thaw 290 K</button>
+            <button id="btn-mw-freeze" class="btn-micro" title="Freeze to 205 K (grows floating ice sheet / tetrahedral ice)">❄ freeze 205 K</button>
+            <button id="btn-mw-thaw" class="btn-micro" title="Thaw at 290 K (melts ice above 274.6 K)">☀ thaw 290 K</button>
             <button id="btn-mw-liquid" class="btn-micro" title="Equilibrate liquid at 300 K">💧 liquid 300 K</button>
-            <button id="btn-mw-boil" class="btn-micro" title="Heat to 550 K + expand box 1.8x (boil to vapor)">♨ boil 550 K</button>
+            <button id="btn-mw-boil" class="btn-micro" title="Boil at 480–550 K (evaporates water, forms steam clouds & rain)">♨ boil 500 K</button>
           </div>
         </div>
 

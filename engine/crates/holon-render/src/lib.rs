@@ -64,6 +64,7 @@ pub mod thermostat;
 pub mod trimer_bank;
 pub mod waterbox;
 pub mod mw_water;
+pub mod km_world;
 
 use sim::{Boundary, Sim};
 
@@ -3026,4 +3027,168 @@ pub extern "C" fn holon_mw_z(i: u32) -> f64 {
         .and_then(|g| g.as_ref().and_then(|m| m.z.get(i as usize).copied()))
         .map(|v| v * mw_water::ANG_TO_BOHR)
         .unwrap_or(0.0)
+}
+
+// ------------------------------------------- Tier 1+2: 1 km x 1 km x 1 km Half-Water / Half-Air Cube
+
+static KM_WORLD: std::sync::Mutex<Option<km_world::KmWorld>> = std::sync::Mutex::new(None);
+
+#[no_mangle]
+pub extern "C" fn holon_km_enable(temp_k: f64) -> u32 {
+    if let Ok(mut g) = KM_WORLD.lock() {
+        *g = Some(km_world::KmWorld::new(temp_k));
+        return km_world::GRID_N as u32;
+    }
+    0
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_disable() {
+    if let Ok(mut g) = KM_WORLD.lock() {
+        *g = None;
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_active() -> u32 {
+    KM_WORLD.lock().map(|g| u32::from(g.is_some())).unwrap_or(0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_step(wall_dt_s: f64) {
+    if let Ok(mut g) = KM_WORLD.lock() {
+        if let Some(w) = g.as_mut() {
+            w.step(wall_dt_s);
+        }
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_set_temp(temp_k: f64) {
+    if let Ok(mut g) = KM_WORLD.lock() {
+        if let Some(w) = g.as_mut() {
+            w.target_temp_k = temp_k.clamp(150.0, 650.0);
+        }
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_set_speed(speed: f64) {
+    if let Ok(mut g) = KM_WORLD.lock() {
+        if let Some(w) = g.as_mut() {
+            w.sim_speed = speed.clamp(0.05, 20.0);
+        }
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_slosh(ax: f64, az: f64) {
+    if let Ok(mut g) = KM_WORLD.lock() {
+        if let Some(w) = g.as_mut() {
+            w.slosh(ax, az);
+        }
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_grid_n() -> u32 {
+    km_world::GRID_N as u32
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_height(cell: u32) -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().and_then(|w| w.h.get(cell as usize).copied()))
+        .unwrap_or(km_world::EQ_DEPTH_M)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_ice(cell: u32) -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().and_then(|w| w.ice.get(cell as usize).copied()))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_vapor(cell: u32) -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().and_then(|w| w.vapor.get(cell as usize).copied()))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_mean_temp() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.mean_temp_k))
+        .unwrap_or(f64::NAN)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_mean_ice() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.mean_ice))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_mean_vapor() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.mean_vapor))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_wave_energy_mj() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.wave_energy_mj))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_water_mass_mt() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.total_water_mass_mt))
+        .unwrap_or(0.0)
+}
+
+/// Seamless multi-scale zoom from the 1 km³ cube into the `mw_water` molecular patch:
+/// seeds `n_holons` mW H₂O molecules with the live temperature and boiling expansion
+/// of the 1 km³ cube! Returns the actual mW holon count.
+#[no_mangle]
+pub extern "C" fn holon_km_zoom_to_mw(n_holons: u32) -> u32 {
+    let (temp_k, scale) = KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| {
+            g.as_ref().map(|w| {
+                let s = if w.mean_temp_k > 373.15 || w.mean_vapor > 15.0 {
+                    1.85
+                } else {
+                    1.0
+                };
+                (w.mean_temp_k, s)
+            })
+        })
+        .unwrap_or((300.0, 1.0));
+    let actual = holon_mw_enable(n_holons, temp_k);
+    if scale > 1.01 {
+        holon_mw_set_box_scale(scale);
+    }
+    actual
 }

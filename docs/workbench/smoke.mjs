@@ -2965,6 +2965,39 @@ want(/check-exports\.js/.test(buildScript),
   want(mw.holon_mw_active() === 0, "mW water holon mode disables cleanly", "expected 0");
 }
 
+// Tier 1+2: 1 km x 1 km x 1 km half-water / half-air world cube (slosh, freeze, boil, zoom)
+{
+  const km = await freshEngine();
+  want(km.holon_km_enable(300.0) === 32 && km.holon_km_active() === 1,
+    "1 km³ water world initializes 32x32 coupled columns cleanly",
+    `active=${km.holon_km_active()}`);
+  km.holon_km_slosh(8.0, 4.0);
+  km.holon_km_step(0.05);
+  want(km.holon_km_wave_energy_mj() > 100.0 && Math.abs(km.holon_km_water_mass_mt() - 500.0) < 5.0,
+    "1 km³ water world sloshes with positive wave energy and conserves ~500 Mt water mass",
+    `e=${km.holon_km_wave_energy_mj()}, mass=${km.holon_km_water_mass_mt()}`);
+  // Freeze at 205 K (10x turbo) -> grows floating ice sheet
+  km.holon_km_set_speed(10.0);
+  km.holon_km_set_temp(205.0);
+  for (let i = 0; i < 40; i++) km.holon_km_step(0.05);
+  want(km.holon_km_mean_ice() > 0.25,
+    "1 km³ water world grows a floating ice sheet below 274.6 K",
+    `mean_ice=${km.holon_km_mean_ice()}`);
+  // Boil at 500 K -> evaporates vapor into 500 m air half while conserving total mass
+  km.holon_km_set_temp(500.0);
+  for (let i = 0; i < 60; i++) km.holon_km_step(0.05);
+  want(km.holon_km_mean_vapor() > 1.0 && km.holon_km_mean_ice() < 0.05,
+    "1 km³ water world thaws ice and boils water into the 500 m air half",
+    `vapor=${km.holon_km_mean_vapor()}, ice=${km.holon_km_mean_ice()}`);
+  // Seamless zoom from 1 km³ into live mW molecules
+  const zoomedN = km.holon_km_zoom_to_mw(1000);
+  want(zoomedN === 1000 && km.holon_mw_active() === 1,
+    "1 km³ water world zooms seamlessly into N=1000 live mW water holons",
+    `zoomedN=${zoomedN}`);
+  km.holon_mw_disable();
+  km.holon_km_disable();
+}
+
 // HOW MANY CHECKS RAN, not just how many failed.
 //
 // This file threw once while being written — a botched `new Function` in the acuity block

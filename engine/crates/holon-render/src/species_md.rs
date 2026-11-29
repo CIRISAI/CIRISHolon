@@ -1036,22 +1036,35 @@ impl SpeciesSim {
         self.kick(0.5 * dt);
     }
 
-    /// `steps` velocity-Verlet steps of `dt_fs`, constant energy.
-    pub fn step_nve(&mut self, dt_fs: f64, steps: usize) {
+    /// `steps` velocity-Verlet steps of `dt_fs` in the given ensemble. The thermostat and
+    /// barostat are Berendsen weak coupling: they hold the mean temperature and pressure but
+    /// do not sample the canonical ensemble exactly, which is all these tests need.
+    ///
+    /// * `Nvt`: after each step velocities are scaled by sqrt(1 + (dt/tau)(T0/T - 1)).
+    /// * `Npt`: the same thermostat, plus after each step the box and all coordinates are
+    ///   scaled by mu = (1 - (dt/tau_p) beta (P0 - P))^(1/3) from the virial pressure, with
+    ///   `beta_per_gpa` a compressibility guess (1 / bulk modulus in GPa) that only sets the
+    ///   relaxation speed, not the result; forces are recomputed after the rescale.
+    pub fn step(&mut self, dt_fs: f64, steps: usize, ensemble: Ensemble) {
         self.compute_forces();
         for _ in 0..steps {
             self.vv_step(dt_fs);
-        }
-    }
-
-    /// Berendsen weak-coupling thermostat: after each step velocities are scaled by
-    /// sqrt(1 + (dt/tau)(T0/T - 1)). It does not sample the canonical ensemble exactly but
-    /// holds the mean temperature, which is all these tests need.
-    pub fn step_nvt(&mut self, dt_fs: f64, steps: usize, target_k: f64, tau_fs: f64) {
-        self.compute_forces();
-        for _ in 0..steps {
-            self.vv_step(dt_fs);
-            self.berendsen_t(dt_fs, target_k, tau_fs);
+            match ensemble {
+                Ensemble::Nve => {}
+                Ensemble::Nvt { target_k, tau_fs } => self.berendsen_t(dt_fs, target_k, tau_fs),
+                Ensemble::Npt { target_k, tau_fs, target_atm, tau_p_fs, beta_per_gpa } => {
+                    self.berendsen_t(dt_fs, target_k, tau_fs);
+                    let dp_gpa = (target_atm - self.pressure_atm()) * 101_325.0 * 1e-9;
+                    let mu = (1.0 - dt_fs / tau_p_fs * beta_per_gpa * dp_gpa).clamp(0.99, 1.01).cbrt();
+                    self.box_ang *= mu;
+                    for i in 0..self.n {
+                        self.x[i] *= mu;
+                        self.y[i] *= mu;
+                        self.z[i] *= mu;
+                    }
+                    self.compute_forces();
+                }
+            }
         }
     }
 
@@ -1062,28 +1075,18 @@ impl SpeciesSim {
             self.scale_velocities(lam2.max(0.0).sqrt());
         }
     }
+}
 
-    /// Berendsen thermostat plus isotropic Berendsen barostat using the virial pressure:
-    /// after each step the box and all coordinates are scaled by
-    /// mu = (1 - (dt/tau_p) beta (P0 - P))^(1/3), with `beta_per_gpa` the compressibility
-    /// guess (1 / bulk modulus in GPa) that only sets the relaxation speed, not the result.
-    #[allow(clippy::too_many_arguments)]
-    pub fn step_npt(&mut self, dt_fs: f64, steps: usize, target_k: f64, tau_t_fs: f64, target_p_atm: f64, tau_p_fs: f64, beta_per_gpa: f64) {
-        self.compute_forces();
-        for _ in 0..steps {
-            self.vv_step(dt_fs);
-            self.berendsen_t(dt_fs, target_k, tau_t_fs);
-            let dp_gpa = (target_p_atm - self.pressure_atm()) * 101_325.0 * 1e-9;
-            let mu = (1.0 - dt_fs / tau_p_fs * beta_per_gpa * dp_gpa).clamp(0.99, 1.01).cbrt();
-            self.box_ang *= mu;
-            for i in 0..self.n {
-                self.x[i] *= mu;
-                self.y[i] *= mu;
-                self.z[i] *= mu;
-            }
-            self.compute_forces();
-        }
-    }
+/// The ensemble `SpeciesSim::step` integrates in.
+#[derive(Clone, Copy, Debug)]
+pub enum Ensemble {
+    /// Constant energy.
+    Nve,
+    /// Berendsen thermostat to `target_k` with relaxation time `tau_fs`.
+    Nvt { target_k: f64, tau_fs: f64 },
+    /// Berendsen thermostat (`target_k`, `tau_fs`) and barostat (`target_atm`, `tau_p_fs`,
+    /// `beta_per_gpa`).
+    Npt { target_k: f64, tau_fs: f64, target_atm: f64, tau_p_fs: f64, beta_per_gpa: f64 },
 }
 
 #[cfg(test)]
@@ -1236,7 +1239,7 @@ mod tests {
         let e0 = s.total_energy_ev();
         let mut worst = 0.0f64;
         for _ in 0..(steps / 100) {
-            s.step_nve(dt, 100);
+            s.step(dt, 100, Ensemble::Nve);
             worst = worst.max((s.total_energy_ev() - e0).abs());
         }
         let _ = t0;
@@ -1474,11 +1477,11 @@ mod tests {
         let cells = 5; // 500 atoms, box 5a >= 2 r_cut = 4a with room for the barostat
         let mut s = SpeciesSim::fcc(pot, mass, cells, a0, t_k, 5);
         let (tau_t, tau_p) = (100.0, 1000.0);
-        s.step_npt(dt, 1000, t_k, tau_t, 1.0, tau_p, 1.0 / b_gpa);
+        s.step(dt, 1000, Ensemble::Npt { target_k: t_k, tau_fs: tau_t, target_atm: 1.0, tau_p_fs: tau_p, beta_per_gpa: 1.0 / b_gpa });
         let snap = s.snapshot();
         let (mut rho_sum, mut rho_n) = (0.0, 0);
         for block in 0..6 {
-            s.step_npt(dt, 250, t_k, tau_t, 1.0, tau_p, 1.0 / b_gpa);
+            s.step(dt, 250, Ensemble::Npt { target_k: t_k, tau_fs: tau_t, target_atm: 1.0, tau_p_fs: tau_p, beta_per_gpa: 1.0 / b_gpa });
             rho_sum += s.density_g_cm3();
             rho_n += 1;
             eprintln!(
@@ -1550,9 +1553,9 @@ mod tests {
         let pot = Potential::sc_silver();
         let mut s = SpeciesSim::fcc(pot, 107.8682, 5, 4.09, t_k, 3);
         let dt = if t_k > 1000.0 { 3.0 } else { 5.0 };
-        s.step_npt(dt, steps, t_k, 100.0, 1.0, 1000.0, 0.01);
+        s.step(dt, steps, Ensemble::Npt { target_k: t_k, tau_fs: 100.0, target_atm: 1.0, tau_p_fs: 1000.0, beta_per_gpa: 0.01 });
         let snap = s.snapshot();
-        s.step_npt(dt, steps, t_k, 100.0, 1.0, 1000.0, 0.01);
+        s.step(dt, steps, Ensemble::Npt { target_k: t_k, tau_fs: 100.0, target_atm: 1.0, tau_p_fs: 1000.0, beta_per_gpa: 0.01 });
         let msd = s.msd_from(&snap);
         (s, msd)
     }

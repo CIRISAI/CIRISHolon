@@ -35,7 +35,7 @@
 //! Run: cargo run --release -p holon-render --example species_md_bench
 
 use holon_render::mw_water::MwSim;
-use holon_render::species_md::{Potential, SpeciesSim};
+use holon_render::species_md::{Ensemble, Potential, SpeciesSim};
 use std::time::Instant;
 
 const REPS: usize = 5;
@@ -131,7 +131,7 @@ fn main() {
                 continue;
             };
             let mut s2 = build(c, cells);
-            let st = best(|k| s2.step_nve(c.dt, k)).unwrap();
+            let st = best(|k| s2.step(c.dt, k, Ensemble::Nve)).unwrap();
             println!(
                 "{:<11} {:>6} {:>12.4} {:>12.1} {:>11.1} {:>12.4} {:>9.0}",
                 c.name,
@@ -179,7 +179,7 @@ fn main() {
             }
         })
         .unwrap();
-        let st = best(|k| s.step_nve(2.0, k)).unwrap();
+        let st = best(|k| s.step(2.0, k, Ensemble::Nve)).unwrap();
         println!("{:<11} {:>6} {:>12.4} {:>12.4} {:>12.2}", "mW water", s.n, f * 1e3, st * 1e3, mt / st);
     }
     println!();

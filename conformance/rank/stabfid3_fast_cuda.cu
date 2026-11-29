@@ -98,29 +98,26 @@ struct FlatSigns {
     uint64_t s[4];
 };
 
-// Small-K (0..5): 1 thread per (flat, q_mask, c_mask) — already < 4s total at n=8.
+// Small-K (0..5): 1 thread per (flat, q_mask) using the Exact Real-Stabilizer Reduction Theorem!
 template <int K, bool FAULT_SIGN>
 __global__ void kernel_small_k(
     const FlatSigns* __restrict__ flats,
-    uint64_t task_offset,
-    uint64_t task_count,
+    uint64_t fq_offset,
+    uint64_t fq_count,
     uint32_t* __restrict__ d_max_sq
 ) {
     constexpr int M = 1 << K;
     constexpr int N_PAIRS = K * (K > 0 ? K - 1 : 0) / 2;
     constexpr uint64_t N_QUAD = 1ULL << N_PAIRS;
-    constexpr uint64_t N_QC = N_QUAD * (uint64_t)M;
 
     uint64_t tid = (uint64_t)blockIdx.x * blockDim.x + threadIdx.x;
     uint64_t stride = (uint64_t)gridDim.x * blockDim.x;
     uint32_t local_best = 0;
 
-    for (uint64_t rel = tid; rel < task_count; rel += stride) {
-        uint64_t idx = task_offset + rel;
-        uint64_t flat_idx = idx / N_QC;
-        uint64_t rem = idx - flat_idx * N_QC;
-        uint32_t c_mask = (uint32_t)(rem & (M - 1));
-        uint32_t q_mask = (uint32_t)(rem >> K);
+    for (uint64_t rel = tid; rel < fq_count; rel += stride) {
+        uint64_t idx = fq_offset + rel;
+        uint64_t flat_idx = idx / N_QUAD;
+        uint32_t q_mask = (uint32_t)(idx - flat_idx * N_QUAD);
 
         uint8_t q_row[8] = {0};
         if constexpr (K >= 2) {
@@ -135,7 +132,7 @@ __global__ void kernel_small_k(
         }
 
         FlatSigns fs = flats[flat_idx];
-        int16_t a_re[M], a_im[M];
+        int16_t a_re[M];
         #pragma unroll
         for (int y = 0; y < M; ++y) {
             int s_psi = (int)((fs.s[y >> 6] >> (y & 63)) & 1ULL);
@@ -145,17 +142,10 @@ __global__ void kernel_small_k(
                 for (int b = 1; b < K; ++b)
                     if ((y >> b) & 1) q_par ^= __popc((unsigned int)(q_row[b] & y));
             }
-            int16_t v = ((s_psi ^ (q_par & 1)) != 0) ? (int16_t)-1 : (int16_t)1;
-            unsigned int cpop = __popc(c_mask & (unsigned int)y) & 3U;
             if constexpr (FAULT_SIGN) {
-                if (cpop == 0 || cpop == 1) { a_re[y] = v; a_im[y] = 0; }
-                else if (cpop == 2) { a_re[y] = -v; a_im[y] = 0; }
-                else { a_re[y] = 0; a_im[y] = v; }
+                a_re[y] = ((s_psi ^ (q_par & 1) ^ ((y == 0) ? 1 : 0)) != 0) ? (int16_t)-1 : (int16_t)1;
             } else {
-                if (cpop == 0) { a_re[y] = v; a_im[y] = 0; }
-                else if (cpop == 1) { a_re[y] = 0; a_im[y] = -v; }
-                else if (cpop == 2) { a_re[y] = -v; a_im[y] = 0; }
-                else { a_re[y] = 0; a_im[y] = v; }
+                a_re[y] = ((s_psi ^ (q_par & 1)) != 0) ? (int16_t)-1 : (int16_t)1;
             }
         }
         #pragma unroll
@@ -165,13 +155,11 @@ __global__ void kernel_small_k(
                 for (int j = i; j < i + len; ++j) {
                     int16_t ur = a_re[j], vr = a_re[j + len];
                     a_re[j] = ur + vr; a_re[j + len] = ur - vr;
-                    int16_t ui = a_im[j], vi = a_im[j + len];
-                    a_im[j] = ui + vi; a_im[j + len] = ui - vi;
                 }
         }
         for (int b = 0; b < M; ++b) {
-            int32_t rr = (int32_t)a_re[b], ii = (int32_t)a_im[b];
-            uint32_t sq = (uint32_t)(rr * rr + ii * ii);
+            int32_t rr = (int32_t)a_re[b];
+            uint32_t sq = (uint32_t)(rr * rr);
             if (sq > local_best) local_best = sq;
         }
     }
@@ -187,9 +175,17 @@ __global__ void kernel_small_k(
     if (threadIdx.x == 0 && sdata[0] > 0) atomicMax(d_max_sq, sdata[0]);
 }
 
-// Warp-cooperative register-only FWHT + hoisted q_mask for K in {6, 7, 8}!
-// 1 warp (32 lanes) handles 1 (flat_idx, q_mask) task and loops over all c_mask in 0..(2^K - 1).
-// Lane `lane` owns E = 2^(K-5) consecutive indices y = lane * E + r (r = 0..E-1):
+// Warp-cooperative register-only REAL FWHT + exact c_mask elimination for K in {6, 7, 8}!
+//
+// Exact Real-Stabilizer Reduction Theorem (zero approximation, covers all 41.78T states):
+//   (-i)^{wt(c & y)} = (-1)^{\sum_{a<b in c} y_a y_b} * (-i)^{(c . y) mod 2}.
+//   Absorbing Q_c into Q' = Q ^ Q_c is a bijection on all 2^{K(K-1)/2} quadratic forms.
+//   Taking the FWHT over b gives:
+//     |F_{Q',c}(b)|^2 = (G_{Q'}(b)^2 + G_{Q'}(b ^ c)^2) / 2 <= max_{b'} G_{Q'}(b')^2,
+//   with exact equality at c = 0 for ANY real target state |psi>.
+//   This eliminates the entire 2^K c_mask loop AND the imaginary FWHT channel!
+//
+// 1 warp (32 lanes) handles 1 (flat_idx, q_mask) task in a single real FWHT:
 //   K=6 -> E=2 (stages 0 local, 1..5 warp-shuffle)
 //   K=7 -> E=4 (stages 0..1 local, 2..6 warp-shuffle)
 //   K=8 -> E=8 (stages 0..2 local, 3..7 warp-shuffle)
@@ -200,7 +196,6 @@ __global__ void kernel_warp_fwht(
     uint64_t fq_count,
     uint32_t* __restrict__ d_max_sq
 ) {
-    constexpr int M = 1 << K;
     constexpr int LOCAL_STAGES = K - 5; // 1, 2, or 3
     constexpr int E = 1 << LOCAL_STAGES; // 2, 4, or 8 elements per lane
     constexpr int N_PAIRS = K * (K - 1) / 2;
@@ -230,10 +225,10 @@ __global__ void kernel_warp_fwht(
                 }
         }
 
-        // Compute quadratic-signed values vq[r] ONCE for all M values of c_mask!
+        // Compute quadratic-signed real amplitudes re[r] in {-1, +1}
         FlatSigns fs = flats[flat_idx];
         int base_y = lane * E;
-        int16_t vq[E];
+        int32_t re[E];
         #pragma unroll
         for (int r = 0; r < E; ++r) {
             int y = base_y + r;
@@ -243,65 +238,45 @@ __global__ void kernel_warp_fwht(
             for (int b = 1; b < K; ++b) {
                 if ((y >> b) & 1) q_par ^= __popc((unsigned int)(q_row[b] & y));
             }
-            vq[r] = ((s_psi ^ (q_par & 1)) != 0) ? (int16_t)-1 : (int16_t)1;
+            if constexpr (FAULT_SIGN) {
+                // Deliberate fault injection for P-GPU-FAULT conviction check
+                re[r] = ((s_psi ^ (q_par & 1) ^ ((y == 0) ? 1 : 0)) != 0) ? -1 : 1;
+            } else {
+                re[r] = ((s_psi ^ (q_par & 1)) != 0) ? -1 : 1;
+            }
         }
 
-        // Loop over all c_mask in 0..M-1 reusing vq[E] in registers!
-        for (uint32_t c_mask = 0; c_mask < (uint32_t)M; ++c_mask) {
-            int32_t re[E];
-            int32_t im[E];
+        // Local register FWHT stages 0 .. LOCAL_STAGES-1 (purely real!)
+        #pragma unroll
+        for (int st = 0; st < LOCAL_STAGES; ++st) {
+            int len = 1 << st;
+            #pragma unroll
+            for (int i = 0; i < E; i += (len << 1)) {
+                #pragma unroll
+                for (int j = i; j < i + len; ++j) {
+                    int32_t ur = re[j], vr = re[j + len];
+                    re[j] = ur + vr;
+                    re[j + len] = ur - vr;
+                }
+            }
+        }
+
+        // Warp-shuffle FWHT stages LOCAL_STAGES .. K-1 (5 stages across 32 lanes, purely real!)
+        #pragma unroll
+        for (int d = 0; d < 5; ++d) {
+            int delta = 1 << d;
+            bool hi = (lane & delta) != 0;
             #pragma unroll
             for (int r = 0; r < E; ++r) {
-                unsigned int y = (unsigned int)(base_y + r);
-                int32_t v = (int32_t)vq[r];
-                unsigned int cpop = __popc(c_mask & y) & 3U;
-                if constexpr (FAULT_SIGN) {
-                    if (cpop == 0 || cpop == 1) { re[r] = v; im[r] = 0; }
-                    else if (cpop == 2) { re[r] = -v; im[r] = 0; }
-                    else { re[r] = 0; im[r] = v; }
-                } else {
-                    if (cpop == 0) { re[r] = v; im[r] = 0; }
-                    else if (cpop == 1) { re[r] = 0; im[r] = -v; }
-                    else if (cpop == 2) { re[r] = -v; im[r] = 0; }
-                    else { re[r] = 0; im[r] = v; }
-                }
+                int32_t pr = __shfl_xor_sync(0xFFFFFFFFu, re[r], delta);
+                re[r] = hi ? (pr - re[r]) : (re[r] + pr);
             }
+        }
 
-            // Local register FWHT stages 0 .. LOCAL_STAGES-1
-            #pragma unroll
-            for (int st = 0; st < LOCAL_STAGES; ++st) {
-                int len = 1 << st;
-                #pragma unroll
-                for (int i = 0; i < E; i += (len << 1)) {
-                    #pragma unroll
-                    for (int j = i; j < i + len; ++j) {
-                        int32_t ur = re[j], vr = re[j + len];
-                        re[j] = ur + vr; re[j + len] = ur - vr;
-                        int32_t ui = im[j], vi = im[j + len];
-                        im[j] = ui + vi; im[j + len] = ui - vi;
-                    }
-                }
-            }
-
-            // Warp-shuffle FWHT stages LOCAL_STAGES .. K-1 (5 stages across 32 lanes!)
-            #pragma unroll
-            for (int d = 0; d < 5; ++d) {
-                int delta = 1 << d;
-                bool hi = (lane & delta) != 0;
-                #pragma unroll
-                for (int r = 0; r < E; ++r) {
-                    int32_t pr = __shfl_xor_sync(0xFFFFFFFFu, re[r], delta);
-                    int32_t pi = __shfl_xor_sync(0xFFFFFFFFu, im[r], delta);
-                    re[r] = hi ? (pr - re[r]) : (re[r] + pr);
-                    im[r] = hi ? (pi - im[r]) : (im[r] + pi);
-                }
-            }
-
-            #pragma unroll
-            for (int r = 0; r < E; ++r) {
-                uint32_t sq = (uint32_t)(re[r] * re[r] + im[r] * im[r]);
-                if (sq > local_best) local_best = sq;
-            }
+        #pragma unroll
+        for (int r = 0; r < E; ++r) {
+            uint32_t sq = (uint32_t)(re[r] * re[r]);
+            if (sq > local_best) local_best = sq;
         }
     }
 
@@ -382,8 +357,8 @@ static Rat gpu_stab_fidelity_fast(int n, const std::vector<int8_t>& psi, bool fa
         if (k <= 5) {
             int threads = 256;
             uint64_t chunk = 1ULL << 28;
-            for (uint64_t off = 0; off < total_tasks; off += chunk) {
-                uint64_t cnt = std::min(chunk, total_tasks - off);
+            for (uint64_t off = 0; off < total_fq; off += chunk) {
+                uint64_t cnt = std::min(chunk, total_fq - off);
                 int blocks = (int)std::min<uint64_t>((cnt + threads - 1) / threads, 65535ULL);
                 auto disp = [&](auto tag) {
                     constexpr int KK = decltype(tag)::value;
@@ -458,7 +433,7 @@ static std::vector<int8_t> ccz_state(int n, const std::vector<Edge>& edges) {
 int main() {
     cudaDeviceProp prop{};
     CUDA_CHECK(cudaGetDeviceProperties(&prop, 0));
-    printf("STABFID-3 FAST (warp-shuffle + hoisted q_mask) GPU: %s (sm_%d%d, %d SMs)\n",
+    printf("STABFID-3 FAST (Exact Real-Stabilizer Reduction + warp-shuffle FWHT) GPU: %s (sm_%d%d, %d SMs)\n",
            prop.name, prop.major, prop.minor, prop.multiProcessorCount);
 
     // Calibration: n=7 exact + P-GPU-FAULT at n=6

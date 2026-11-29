@@ -15,6 +15,19 @@
 //!
 //! The tests were written BEFORE the code (git history shows the order). Each prints its
 //! measured number next to the reference.
+//!
+//! READ 2026-11-29 (groups 1 and 2). Constants match CODATA-derived values to better than
+//! 1e-6. Forces equal the central-difference gradient (h = 1e-5 A) to worst 3e-6 relative /
+//! 4e-8 eV/A absolute for all five potentials (SW sets on 64 atoms, Sutton-Chen on 108 atoms
+//! with a 1.5a cutoff, the smallest box the minimum-image rule allows). Sum of forces below
+//! 1e-14 eV/A. NVE, 2000 steps from 300 K lattices, max |E-E0|/|E|: mW water 4.0e-5 at 2 fs
+//! (2.45e-4 at 5 fs FAILED the stake, so the step moved, not the stake), SW Si 1.0e-5 at 1 fs,
+//! Sutton-Chen Ag 2.5e-5, Au 7.9e-6, Cu 3.2e-5 at 5 fs. Plain truncation of Sutton-Chen at 2a
+//! failed the stake at every step size (Ag 2.8e-4 at 1 fs, 2.6e-4 at 5 fs): a real cutoff
+//! effect, so the production Sutton-Chen potential tapers the last 15 percent of the cutoff
+//! (quintic switch on both power laws). `MwSim::step` energy equals `SpeciesSim`'s to 1e-14
+//! relative on 128 molecules; right after `probe_step` `pot_kcal` is stale by the box
+//! rescale (4 percent off), as `mw_energy_matches_mwsim` explains.
 
 // ------------------------------------------------------------------ constants
 

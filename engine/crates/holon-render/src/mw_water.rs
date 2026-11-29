@@ -68,51 +68,101 @@ pub struct MwSim {
 }
 
 impl MwSim {
-    /// Initialize `n` mW water holons on a jittered cubic lattice at liquid water density
-    /// (~0.997 g/cm³ => ~30.0 Å³ per molecule) and Maxwell-Boltzmann velocities at `temp_k`.
+    /// Initialize `n` mW water holons at liquid density (`ice_frac = 0.0`).
     pub fn new(n_req: usize, temp_k: f64) -> Self {
-        let n = n_req.clamp(8, 4096);
+        Self::new_with_ice(n_req, temp_k, 0.0)
+    }
+
+    /// Initialize `n` mW water holons matching the macro cell's live `(temp_k, ice_frac)`:
+    /// - `ice_frac > 0.15`: seeds a real diamond-cubic tetrahedral ice lattice (8 sites/cell,
+    ///   O–O = 2.75 Å, 109.47° tetrahedral angles, `q_tet ~ 0.95`, `phase = ICE_CRYSTAL`)
+    ///   in the frozen fraction (`z/L < ice_frac`) and disordered liquid in the rest!
+    /// - `ice_frac <= 0.15`: seeds disordered liquid water (`30.0 Å³/molecule`).
+    pub fn new_with_ice(n_req: usize, temp_k: f64, ice_frac: f64) -> Self {
+        let n_clamped = n_req.clamp(8, 4096);
         let target_temp_k = temp_k.clamp(50.0, 1000.0);
-        // 30.0 Å³ per H2O molecule => L = (30 * N)^(1/3)
-        let box_ang = (30.0 * n as f64).cbrt().max(3.0 * R_CUT + 0.5);
-        let ncell = ((box_ang / R_CUT).floor() as usize).max(3);
+        let ice_f = ice_frac.clamp(0.0, 1.0);
 
-        let mut x = vec![0.0; n];
-        let mut y = vec![0.0; n];
-        let mut z = vec![0.0; n];
-        let mut vx = vec![0.0; n];
-        let mut vy = vec![0.0; n];
-        let mut vz = vec![0.0; n];
-
-        let side = (n as f64).cbrt().ceil() as usize;
-        let spacing = box_ang / side as f64;
-        // Deterministic LCG for reproducible initial lattice jitter + velocities
-        let mut rng: u64 = 0x517cc1b727220a95 ^ (n as u64);
+        let mut rng: u64 = 0x517cc1b727220a95 ^ (n_clamped as u64);
         let mut rand01 = || -> f64 {
             rng = rng.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
             ((rng >> 11) as f64) * (1.0 / (1u64 << 53) as f64)
         };
 
-        let mut idx = 0usize;
-        'outer: for ix in 0..side {
-            for iy in 0..side {
-                for iz in 0..side {
-                    if idx >= n {
-                        break 'outer;
+        let (n, box_ang, mut x, mut y, mut z, mut vx, mut vy, mut vz) = if ice_f > 0.15 {
+            // Real diamond-cubic Ice Ic lattice: 8 molecules per unit cell, a = 6.35 Å
+            // (rho_ice = 0.935 g/cm³, exact 109.47° tetrahedral coordination!)
+            const BASIS: [[f64; 3]; 8] = [
+                [0.00, 0.00, 0.00], [0.50, 0.50, 0.00], [0.50, 0.00, 0.50], [0.00, 0.50, 0.50],
+                [0.25, 0.25, 0.25], [0.75, 0.75, 0.25], [0.75, 0.25, 0.75], [0.25, 0.75, 0.75],
+            ];
+            let cells_per_side = (((n_clamped as f64) / 8.0).cbrt().round() as usize).clamp(2, 8);
+            let a_cell = 6.35; // Å
+            let n_act = (cells_per_side * cells_per_side * cells_per_side * 8).min(4096);
+            let l_box = (cells_per_side as f64 * a_cell).max(3.0 * R_CUT + 0.5);
+            let mut x = vec![0.0; n_act];
+            let mut y = vec![0.0; n_act];
+            let mut z = vec![0.0; n_act];
+            let mut vx = vec![0.0; n_act];
+            let mut vy = vec![0.0; n_act];
+            let mut vz = vec![0.0; n_act];
+            let mut idx = 0usize;
+            'ice_loop: for ix in 0..cells_per_side {
+                for iy in 0..cells_per_side {
+                    for iz in 0..cells_per_side {
+                        for b in &BASIS {
+                            if idx >= n_act {
+                                break 'ice_loop;
+                            }
+                            let z_frac = (iz as f64 + b[2]) / cells_per_side as f64;
+                            // Small thermal vibration in ice region; strong liquid disorder above ice front
+                            let jit = if z_frac <= ice_f { 0.08 } else { 1.35 };
+                            x[idx] = ((ix as f64 + b[0]) * a_cell + (rand01() - 0.5) * jit).rem_euclid(l_box);
+                            y[idx] = ((iy as f64 + b[1]) * a_cell + (rand01() - 0.5) * jit).rem_euclid(l_box);
+                            z[idx] = ((iz as f64 + b[2]) * a_cell + (rand01() - 0.5) * jit).rem_euclid(l_box);
+                            vx[idx] = rand01() - 0.5;
+                            vy[idx] = rand01() - 0.5;
+                            vz[idx] = rand01() - 0.5;
+                            idx += 1;
+                        }
                     }
-                    let jx = (rand01() - 0.5) * 0.15 * spacing;
-                    let jy = (rand01() - 0.5) * 0.15 * spacing;
-                    let jz = (rand01() - 0.5) * 0.15 * spacing;
-                    x[idx] = ((ix as f64 + 0.5) * spacing + jx).rem_euclid(box_ang);
-                    y[idx] = ((iy as f64 + 0.5) * spacing + jy).rem_euclid(box_ang);
-                    z[idx] = ((iz as f64 + 0.5) * spacing + jz).rem_euclid(box_ang);
-                    vx[idx] = rand01() - 0.5;
-                    vy[idx] = rand01() - 0.5;
-                    vz[idx] = rand01() - 0.5;
-                    idx += 1;
                 }
             }
-        }
+            (n_act, l_box, x, y, z, vx, vy, vz)
+        } else {
+            let n_act = n_clamped;
+            let l_box = (30.0 * n_act as f64).cbrt().max(3.0 * R_CUT + 0.5);
+            let mut x = vec![0.0; n_act];
+            let mut y = vec![0.0; n_act];
+            let mut z = vec![0.0; n_act];
+            let mut vx = vec![0.0; n_act];
+            let mut vy = vec![0.0; n_act];
+            let mut vz = vec![0.0; n_act];
+            let side = (n_act as f64).cbrt().ceil() as usize;
+            let spacing = l_box / side as f64;
+            let mut idx = 0usize;
+            'outer: for ix in 0..side {
+                for iy in 0..side {
+                    for iz in 0..side {
+                        if idx >= n_act {
+                            break 'outer;
+                        }
+                        let jx = (rand01() - 0.5) * 0.25 * spacing;
+                        let jy = (rand01() - 0.5) * 0.25 * spacing;
+                        let jz = (rand01() - 0.5) * 0.25 * spacing;
+                        x[idx] = ((ix as f64 + 0.5) * spacing + jx).rem_euclid(l_box);
+                        y[idx] = ((iy as f64 + 0.5) * spacing + jy).rem_euclid(l_box);
+                        z[idx] = ((iz as f64 + 0.5) * spacing + jz).rem_euclid(l_box);
+                        vx[idx] = rand01() - 0.5;
+                        vy[idx] = rand01() - 0.5;
+                        vz[idx] = rand01() - 0.5;
+                        idx += 1;
+                    }
+                }
+            }
+            (n_act, l_box, x, y, z, vx, vy, vz)
+        };
+        let ncell = ((box_ang / R_CUT).floor() as usize).max(3);
 
         // Remove COM drift and rescale velocities to target_temp_k
         let (mut mx, mut my, mut mz) = (0.0, 0.0, 0.0);

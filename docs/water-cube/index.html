@@ -128,9 +128,11 @@
       </div>
       <div class="btns">
         <button id="b-freeze">❄ Freeze</button>
+        <button id="b-seed" title="Plant a crystal seed so ice propagates outward">🌱 Seed Ice</button>
         <button id="b-thaw">☀ Thaw</button>
         <button id="b-liquid">💧 Liquid</button>
         <button id="b-boil">♨ Boil</button>
+        <button id="b-mode" title="Toggle dragging between Orbit Camera and Shake/Slosh Cube (or Shift+drag anytime)">🎥 Orbit</button>
         <button id="b-slosh">🌊 Slosh</button>
         <button id="b-pause">⏸</button>
         <select id="sel-n" title="Molecules when zoomed in">
@@ -298,16 +300,29 @@
       $("v-zoom").textContent = state.inMolecules ? "3 Å–4 nm" : `${Math.round(1000 * Math.pow(0.05, state.zoom / 0.65))} m`;
     }
 
-    // ---- Pointer orbit + wheel zoom ----
+    // ---- Pointer: Orbit OR Shake/Slosh Cube (Shift+drag, right-drag, or Shake mode!) ----
     let drag = null;
+    state.shakeMode = false;
+    canvas.addEventListener("contextmenu", (e) => e.preventDefault());
     canvas.addEventListener("pointerdown", (e) => {
       canvas.setPointerCapture(e.pointerId);
-      drag = { x: e.clientX, y: e.clientY };
+      const shaking = state.shakeMode || e.shiftKey || e.button === 2;
+      drag = { x: e.clientX, y: e.clientY, shaking };
     });
     canvas.addEventListener("pointermove", (e) => {
       if (!drag) return;
-      state.yaw -= (e.clientX - drag.x) * 0.006;
-      state.pitch = Math.max(-1.35, Math.min(1.45, state.pitch + (e.clientY - drag.y) * 0.006));
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      if (drag.shaking && !state.inMolecules) {
+        // Physically shake/accelerate the 1 km³ cube in the camera's horizontal plane!
+        const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+        const ax = (dx * -sy + dy * -cy) * 0.14;
+        const az = (dx * cy + dy * -sy) * 0.14;
+        w.holon_km_slosh(ax, az);
+      } else {
+        state.yaw -= dx * 0.006;
+        state.pitch = Math.max(-1.35, Math.min(1.45, state.pitch + dy * 0.006));
+      }
       drag.x = e.clientX; drag.y = e.clientY;
     });
     const endDrag = () => { drag = null; };
@@ -357,9 +372,21 @@
       if (state.inMolecules) { w.holon_km_zoom_to_mw(state.molN); syncPhysicsControls(); }
     });
     $("b-freeze").addEventListener("click", () => setTemp(205));
+    $("b-seed").addEventListener("click", () => {
+      const gn = w.holon_km_grid_n();
+      const cx = Math.floor((0.2 + 0.6 * Math.random()) * gn);
+      const cz = Math.floor((0.2 + 0.6 * Math.random()) * gn);
+      if (state.tempK >= 274.6) setTemp(225);
+      w.holon_km_seed_ice(cx, cz);
+    });
     $("b-thaw").addEventListener("click", () => setTemp(290));
     $("b-liquid").addEventListener("click", () => setTemp(300));
     $("b-boil").addEventListener("click", () => setTemp(500));
+    $("b-mode").addEventListener("click", () => {
+      state.shakeMode = !state.shakeMode;
+      $("b-mode").textContent = state.shakeMode ? "✋ Shake Cube" : "🎥 Orbit";
+      $("b-mode").classList.toggle("active", state.shakeMode);
+    });
     $("b-slosh").addEventListener("click", () => {
       if (state.inMolecules) setZoom(0.18);
       w.holon_km_slosh(9.0, 5.5);

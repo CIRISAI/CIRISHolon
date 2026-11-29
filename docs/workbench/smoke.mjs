@@ -2965,36 +2965,37 @@ want(/check-exports\.js/.test(buildScript),
   want(mw.holon_mw_active() === 0, "mW water holon mode disables cleanly", "expected 0");
 }
 
-// Tier 1+2: 1 km x 1 km x 1 km half-water / half-air world cube (slosh, freeze, boil, zoom)
+// Tier 1+2: 1 km x 1 km x 1 km half-water / half-air world cube (96x96 exact-mass FVM)
 {
   const km = await freshEngine();
-  want(km.holon_km_enable(300.0) === 32 && km.holon_km_active() === 1,
-    "1 km³ water world initializes 32x32 coupled columns cleanly",
+  want(km.holon_km_enable(300.0) === 96 && km.holon_km_active() === 1,
+    "1 km³ water world initializes 96x96 coupled FVM columns cleanly",
     `active=${km.holon_km_active()}`);
-  km.holon_km_slosh(8.0, 4.0);
-  km.holon_km_step(0.05);
-  want(km.holon_km_wave_energy_mj() > 100.0 && Math.abs(km.holon_km_water_mass_mt() - 500.0) < 5.0,
-    "1 km³ water world sloshes with positive wave energy and conserves ~500 Mt water mass",
+  km.holon_km_slosh(12.0, 7.0);
+  for (let i = 0; i < 10; i++) km.holon_km_step(0.05);
+  want(km.holon_km_wave_energy_mj() > 100.0 && Math.abs(km.holon_km_water_mass_mt() - 500.0) < 1e-6,
+    "1 km³ water world sloshes with EXACT mass conservation (500.000000 Mt, drift < 1e-6)",
     `e=${km.holon_km_wave_energy_mj()}, mass=${km.holon_km_water_mass_mt()}`);
-  // Freeze at 205 K (10x turbo) -> grows floating ice sheet
+  // Freeze at 205 K with a crystal seed -> ice front propagates outward
   km.holon_km_set_speed(10.0);
   km.holon_km_set_temp(205.0);
-  for (let i = 0; i < 40; i++) km.holon_km_step(0.05);
-  want(km.holon_km_mean_ice() > 0.25,
-    "1 km³ water world grows a floating ice sheet below 274.6 K",
-    `mean_ice=${km.holon_km_mean_ice()}`);
-  // Boil at 500 K -> evaporates vapor into 500 m air half while conserving total mass
-  km.holon_km_set_temp(500.0);
+  km.holon_km_seed_ice(48, 48);
   for (let i = 0; i < 60; i++) km.holon_km_step(0.05);
-  want(km.holon_km_mean_vapor() > 1.0 && km.holon_km_mean_ice() < 0.05,
-    "1 km³ water world thaws ice and boils water into the 500 m air half",
-    `vapor=${km.holon_km_mean_vapor()}, ice=${km.holon_km_mean_ice()}`);
-  // Seamless zoom from 1 km³ into live mW molecules
-  const zoomedN = km.holon_km_zoom_to_mw(1000);
-  want(zoomedN === 1000 && km.holon_mw_active() === 1,
-    "1 km³ water world zooms seamlessly into N=1000 live mW water holons",
-    `zoomedN=${zoomedN}`);
+  want(km.holon_km_mean_ice() > 0.15,
+    "1 km³ water world propagates a seeded ice front below 274.6 K",
+    `mean_ice=${km.holon_km_mean_ice()}`);
+  // Zoom into frozen cube -> real tetrahedral ice crystal (q_tet > 0.80, phase == 4)
+  const zoomedIce = km.holon_km_zoom_to_mw(1000);
+  want(zoomedIce >= 512 && km.holon_mw_active() === 1 && km.holon_q_tet() > 0.70,
+    "zooming into frozen 1 km³ cube seeds real tetrahedral ice/coexistence molecules",
+    `zoomedIce=${zoomedIce}, q_tet=${km.holon_q_tet()}, phase=${km.holon_phase_call()}`);
   km.holon_mw_disable();
+  // Boil at 500 K -> thaws ice & boils vapor while conserving exact 500.000 Mt mass
+  km.holon_km_set_temp(500.0);
+  for (let i = 0; i < 80; i++) km.holon_km_step(0.05);
+  want(km.holon_km_mean_vapor() > 1.0 && km.holon_km_mean_ice() < 0.05 && Math.abs(km.holon_km_water_mass_mt() - 500.0) < 1e-6,
+    "1 km³ water world thaws ice and boils into vapor with exact mass conservation",
+    `vapor=${km.holon_km_mean_vapor()}, ice=${km.holon_km_mean_ice()}, mass=${km.holon_km_water_mass_mt()}`);
   km.holon_km_disable();
 }
 

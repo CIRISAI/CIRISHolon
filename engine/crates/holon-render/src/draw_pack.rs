@@ -7,9 +7,9 @@ use crate::km_world::{KmWorld, GRID_N};
 use crate::mw_water::{MwSim, ANG_TO_BOHR};
 
 /// Tag namespaces (L1: every holon row has one stable tag; 0 = decoration).
-pub const TAG_KM_WATER_BASE: u32 = 1; // 1 ..= 1024 (32×32 water columns)
-pub const TAG_KM_ICE_BASE: u32 = 2_001; // 2001 ..= 3024 (floating ice slabs)
-pub const TAG_MW_MOL_BASE: u32 = 10_001; // 10001 ..= 14096 (mW H2O molecules)
+pub const TAG_KM_WATER_BASE: u32 = 1; // 1 ..= 9216 (96×96 water columns)
+pub const TAG_KM_ICE_BASE: u32 = 20_001; // 20001 ..= 29216 (floating ice slabs)
+pub const TAG_MW_MOL_BASE: u32 = 40_001; // 40001 ..= 44096 (mW H2O molecules)
 
 pub struct DrawBatch {
     pub kind: Kind,
@@ -31,9 +31,9 @@ impl DrawPacker {
     pub fn new() -> Self {
         Self {
             batches: Vec::with_capacity(4),
-            b_water: Vec::with_capacity(1024 * 52),
-            b_ice: Vec::with_capacity(1024 * 52),
-            b_vapor: Vec::with_capacity(512 * 52),
+            b_water: Vec::with_capacity(GRID_N * GRID_N * 52),
+            b_ice: Vec::with_capacity(GRID_N * GRID_N * 52),
+            b_vapor: Vec::with_capacity(2048 * 52),
             b_wire: Vec::with_capacity(16 * 52),
             b_mol: Vec::with_capacity(12288 * 52),
         }
@@ -94,18 +94,19 @@ impl DrawPacker {
                 n_water += 1;
 
                 if ice > 0.03 {
-                    let ih = (0.08 + 0.28 * ice) as f32;
-                    let mut box_i = Instance::new(Kind::Box, [wx, wy, hz], [cell_w * 1.01, cell_w * 1.01, ih])
+                    // Buoyant crystal ice crust + visible depth growth into the water column
+                    let ih = (0.10 + 0.55 * ice) as f32;
+                    let mut box_i = Instance::new(Kind::Box, [wx, wy, (hz - ih * 0.65).max(0.0)], [cell_w * 1.02, cell_w * 1.02, ih])
                         .tagged(TAG_KM_ICE_BASE + k as u32);
-                    box_i.rgba = [215, 242, 255, 248];
+                    box_i.rgba = [210, 240, 255, 250];
                     box_i.variant = MATERIAL_MATTE;
                     box_i.pack(&mut self.b_ice);
                     n_ice += 1;
                 }
 
-                if vap > 1.2 && ((ix + iz) & 1) == 0 {
-                    let cz = (hz as f64 + 1.0 + (vap * 0.035).min(3.8)).min(9.6) as f32;
-                    let rad = (0.16 + vap * 0.005).min(0.65) as f32;
+                if vap > 1.2 && (ix % 3 == 0) && (iz % 3 == 0) {
+                    let cz = (hz as f64 + 0.9 + (vap * 0.035).min(3.8)).min(9.6) as f32;
+                    let rad = (0.14 + vap * 0.0045).min(0.55) as f32;
                     let alpha = (45.0 + vap * 2.2).min(185.0) as u8;
                     let mut sph = Instance::new(Kind::Sphere, [wx, wy, cz], [rad, 0.0, 0.0]);
                     sph.rgba = [236, 245, 255, alpha];

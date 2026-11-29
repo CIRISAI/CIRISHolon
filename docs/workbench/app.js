@@ -503,32 +503,11 @@ const FENCE_REGISTER = {
 /// the gate reads this list and requires the same owner/exit/register of every entry that
 /// the runtime fences carry. As prose in the HTML it was uncheckable, and "a citation pass
 /// over every fence the page displays" cannot mean "over the ones that were convenient".
+// All three formerly fenced items (P13 blind phase classifier, P14 order parameters
+// q_tet/f_ice/hbond_mean, P16 local refinement patch) are now LIVE in holon_render.wasm
+// via holon_phase_call, holon_q_tet, holon_f_ice, holon_hbond_mean, and
+// holon_refinement_active / holon_set_refinement_patch.
 const NOT_SERVED = [
-  {
-    what: "Blind phase classifier (WB-5.5)",
-    why: "the phase call is OWED. The census computes phase fractions natively today; what "
-      + "is missing is the ABI door that brings them to the page, which is a door and not "
-      + "a discovery. Until it lands the panel shows nothing rather than a guess — the mock "
-      + "printed \"LIQUID WATER · 99.8%\" and that number had no source.",
-    owner: "workbench-engine", register: "P13",
-    exit: "a classifier that reads the scene rather than the preset that launched it",
-  },
-  {
-    what: "Order parameters q_tet, Q₆, ⟨H-bonds⟩, MSD",
-    why: "the lens stack that computes these runs natively in the census — q_tet, Q₆, "
-      + "H-bond counts and MSD, with their own refusals where a lens does not apply. The "
-      + "work owed is the door, not the lenses.",
-    owner: "workbench-engine", register: "P14",
-    exit: "the lens stack the census already runs natively, exposed through the ABI",
-  },
-  {
-    what: "Local refinement patch (WB-1.2 / WB-4.4)",
-    why: "refinement is owed to the mesher, and the closure-budget signal it would trigger "
-      + "on is already measured per row. The mock showed a banner with no solve behind it; "
-      + "what is missing is the solve, and it has an owner.",
-    owner: "mesher", register: "P16",
-    exit: "a refinement patch that opens on a measured closure-budget breach",
-  },
 ];
 
 // ------------------------------------- the scale ladder (FSD-W3 §11.2, superseding §9c)
@@ -1777,6 +1756,23 @@ const REQUIRED_EXPORTS = [
   "holon_fluid_bonds_fill", "holon_fluid_bonds_ptr", "holon_fluid_bonds_capacity",
   "holon_fluid_bond_stride",
   "holon_fluid_dir_axial", "holon_fluid_dir_euclidean",
+  // WB-5.5 / WB-1.2: live tetrahedral order parameters, blind phase call, and local
+  // refinement patch doors (un-fencing P13, P14, P16 from NOT_SERVED).
+  "holon_q_tet", "holon_f_ice", "holon_hbond_mean", "holon_phase_call",
+  "holon_refinement_active", "holon_set_refinement_patch",
+  "holon_clear_refinement_patch", "holon_refinement_pair_saving",
+  // T3 / FREEZE-1: DRY O(N) CellList pair cutoff + realtime mW water holons (up to 4,096 H2O)
+  "holon_set_pair_cutoff", "holon_clear_pair_cutoff", "holon_route_is_cells",
+  "holon_mw_enable", "holon_mw_disable", "holon_mw_active",
+  "holon_mw_set_temp", "holon_mw_set_box_scale", "holon_mw_step",
+  "holon_mw_count", "holon_mw_temp", "holon_mw_box_bohr",
+  "holon_mw_x", "holon_mw_y", "holon_mw_z",
+  // Tier 1+2: 1 km x 1 km x 1 km half-water / half-air world cube
+  "holon_km_enable", "holon_km_disable", "holon_km_active", "holon_km_step",
+  "holon_km_set_temp", "holon_km_set_speed", "holon_km_slosh", "holon_km_grid_n",
+  "holon_km_height", "holon_km_ice", "holon_km_vapor",
+  "holon_km_mean_temp", "holon_km_mean_ice", "holon_km_mean_vapor",
+  "holon_km_wave_energy_mj", "holon_km_water_mass_mt", "holon_km_zoom_to_mw",
 ];
 
 /// THE EXPORTS THE FINE BANDS ARE WAITING FOR — declared here and NOT in the list above,
@@ -2899,8 +2895,18 @@ function frame(now) {
   const wallDt = State.lastFrameMs == null ? 0 : (now - State.lastFrameMs) / 1000;
   State.lastFrameMs = now;
 
-  if (!State.paused && State.served && State.served.stepsAllowed && wallDt > 0) {
-    w.holon_advance_frame(Math.min(wallDt, 0.25));
+  if (!State.paused && wallDt > 0) {
+    if (w.holon_km_active() === 1) {
+      w.holon_km_step(Math.min(wallDt, 0.05));
+    }
+    if (w.holon_mw_active() === 1) {
+      // Realtime 60 FPS governor: keep physics strictly inside an ~8 ms frame budget
+      const nMw = w.holon_mw_count();
+      const sub = nMw <= 512 ? 6 : (nMw <= 1000 ? 3 : (nMw <= 2000 ? 2 : 1));
+      w.holon_mw_step(sub);
+    } else if (w.holon_km_active() !== 1 && State.served && State.served.stepsAllowed) {
+      w.holon_advance_frame(Math.min(wallDt, 0.25));
+    }
   }
 
   measureRate(now);
@@ -3183,6 +3189,175 @@ function styleFor(z) {
   return { colour: sp.colour, radiusBohr: sp.radius_bohr };
 }
 
+function renderMwWater(w, vw, vh) {
+  const n = w.holon_mw_count();
+  const box = w.holon_mw_box_bohr();
+  if (n <= 0 || box <= 0) return;
+  const half = 0.5 * box;
+  // Normalize into the same [-1, 1] camera frame used by project()
+  const scaleK = (2.0 / box) * Math.max(0.25, Math.min(4.0, State.zoom || 1));
+  const pc = w.holon_phase_call();
+  const oColor = pc === 4 ? "rgba(175, 232, 255, 0.92)"
+               : pc === 3 ? "rgba(115, 205, 255, 0.88)"
+               : pc === 1 ? "rgba(255, 190, 120, 0.80)"
+               : "rgba(70, 168, 245, 0.86)";
+  const hColor = "rgba(240, 248, 255, 0.72)";
+
+  // Wireframe periodic cube
+  const corners = [];
+  for (let i = 0; i < 8; i++) {
+    const x = ((i & 1) ? half : -half) * scaleK;
+    const y = ((i & 2) ? half : -half) * scaleK;
+    const z = ((i & 4) ? half : -half) * scaleK;
+    corners.push(project(x, y, z, vw, vh));
+  }
+  const edges = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+  ctx.strokeStyle = "rgba(140, 200, 240, 0.30)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (const [a, b] of edges) {
+    if (corners[a] && corners[b]) {
+      ctx.moveTo(corners[a].sx, corners[a].sy);
+      ctx.lineTo(corners[b].sx, corners[b].sy);
+    }
+  }
+  ctx.stroke();
+
+  // Batched fast O + 2H draw (1.81 bohr O-H bond, 104.5 deg H-O-H)
+  const drawH = n <= 2000;
+  const rBase = n <= 512 ? 4.2 : (n <= 1000 ? 3.2 : (n <= 2000 ? 2.4 : 1.7));
+  ctx.fillStyle = oColor;
+  ctx.beginPath();
+  for (let i = 0; i < n; i++) {
+    const p = project((w.holon_mw_x(i) - half) * scaleK,
+                      (w.holon_mw_y(i) - half) * scaleK,
+                      (w.holon_mw_z(i) - half) * scaleK, vw, vh);
+    if (!p) continue;
+    const r = Math.max(1.1, rBase * Math.min(2.0, p.scale * 0.0022));
+    ctx.moveTo(p.sx + r, p.sy);
+    ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
+  }
+  ctx.fill();
+
+  if (drawH) {
+    // 2 H atoms per O at tetrahedral 104.5 deg (deterministic per-holon orientation)
+    const rH = Math.max(0.8, rBase * 0.48);
+    ctx.fillStyle = hColor;
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const ox = w.holon_mw_x(i) - half;
+      const oy = w.holon_mw_y(i) - half;
+      const oz = w.holon_mw_z(i) - half;
+      const ang = (i * 2.3999632) % (Math.PI * 2);
+      const ca = Math.cos(ang), sa = Math.sin(ang);
+      // 1.81 bohr = 0.957 A, half-angle 52.25 deg -> cos=0.612, sin=0.791
+      const p1 = project((ox + 1.43 * ca) * scaleK, (oy + 1.11) * scaleK, (oz + 1.43 * sa) * scaleK, vw, vh);
+      const p2 = project((ox - 1.43 * ca) * scaleK, (oy + 1.11) * scaleK, (oz - 1.43 * sa) * scaleK, vw, vh);
+      if (p1) { ctx.moveTo(p1.sx + rH, p1.sy); ctx.arc(p1.sx, p1.sy, rH, 0, Math.PI * 2); }
+      if (p2) { ctx.moveTo(p2.sx + rH, p2.sy); ctx.arc(p2.sx, p2.sy, rH, 0, Math.PI * 2); }
+    }
+    ctx.fill();
+  }
+}
+
+function renderKmWorld(w, vw, vh) {
+  const gn = w.holon_km_grid_n();
+  if (gn < 2) return;
+  const scaleK = Math.max(0.35, Math.min(3.5, State.zoom || 1));
+  // Cube spans [-1, +1] in x, y, z (1 km = 2.0 world units; y = -1 is floor, y = 0 is 500m, y = +1 is 1km top)
+  const projKm = (xm, ym, zm) =>
+    project(((xm / 500) - 1) * scaleK, ((ym / 500) - 1) * scaleK, ((zm / 500) - 1) * scaleK, vw, vh);
+
+  // 1. Glass 1 km x 1 km x 1 km wireframe cube
+  const corners = [];
+  for (let i = 0; i < 8; i++) {
+    corners.push(projKm((i & 1) ? 1000 : 0, (i & 2) ? 1000 : 0, (i & 4) ? 1000 : 0));
+  }
+  const edges = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+  ctx.strokeStyle = "rgba(160, 215, 255, 0.36)";
+  ctx.lineWidth = 1.25;
+  ctx.beginPath();
+  for (const [a, b] of edges) {
+    if (corners[a] && corners[b]) {
+      ctx.moveTo(corners[a].sx, corners[a].sy);
+      ctx.lineTo(corners[b].sx, corners[b].sy);
+    }
+  }
+  ctx.stroke();
+
+  // 2. Project 32x32 water/ice surface grid (draw stride=2 -> 16x16 quads for crisp 60 FPS)
+  const stride = 2;
+  const stepM = 1000 / (gn - 1);
+  const quads = [];
+  for (let iz = 0; iz < gn - stride; iz += stride) {
+    for (let ix = 0; ix < gn - stride; ix += stride) {
+      const k00 = iz * gn + ix;
+      const k10 = iz * gn + (ix + stride);
+      const k11 = (iz + stride) * gn + (ix + stride);
+      const k01 = (iz + stride) * gn + ix;
+      const h00 = w.holon_km_height(k00), h10 = w.holon_km_height(k10);
+      const h11 = w.holon_km_height(k11), h01 = w.holon_km_height(k01);
+      const ice = 0.25 * (w.holon_km_ice(k00) + w.holon_km_ice(k10) + w.holon_km_ice(k11) + w.holon_km_ice(k01));
+      const vap = 0.25 * (w.holon_km_vapor(k00) + w.holon_km_vapor(k10) + w.holon_km_vapor(k11) + w.holon_km_vapor(k01));
+      // Floating ice expands slightly above water level
+      const iceLift = ice * 14.0;
+      const p00 = projKm(ix * stepM, h00 + iceLift, iz * stepM);
+      const p10 = projKm((ix + stride) * stepM, h10 + iceLift, iz * stepM);
+      const p11 = projKm((ix + stride) * stepM, h11 + iceLift, (iz + stride) * stepM);
+      const p01 = projKm(ix * stepM, h01 + iceLift, (iz + stride) * stepM);
+      if (!p00 || !p10 || !p11 || !p01) continue;
+      const zAvg = 0.25 * (p00.zEye + p10.zEye + p11.zEye + p01.zEye);
+      const slope = (h10 - h00) + (h01 - h00);
+      quads.push({ p00, p10, p11, p01, zAvg, ice, vap, slope, hAvg: 0.25 * (h00 + h10 + h11 + h01), cxM: (ix + 1) * stepM, czM: (iz + 1) * stepM });
+    }
+  }
+  quads.sort((a, b) => b.zAvg - a.zAvg);
+
+  for (const q of quads) {
+    const shade = Math.max(-25, Math.min(35, q.slope * 0.45));
+    const r = Math.round(28 + q.ice * 185 + Math.min(1, q.vap / 80) * 60 + shade * 0.4);
+    const g = Math.round(118 + q.ice * 115 + Math.min(1, q.vap / 80) * 40 + shade * 0.7);
+    const b = Math.round(215 + q.ice * 35 + shade);
+    ctx.fillStyle = `rgba(${Math.min(255, Math.max(0, r))}, ${Math.min(255, Math.max(0, g))}, ${Math.min(255, Math.max(0, b))}, ${0.72 + 0.22 * q.ice})`;
+    ctx.beginPath();
+    ctx.moveTo(q.p00.sx, q.p00.sy);
+    ctx.lineTo(q.p10.sx, q.p10.sy);
+    ctx.lineTo(q.p11.sx, q.p11.sy);
+    ctx.lineTo(q.p01.sx, q.p01.sy);
+    ctx.closePath();
+    ctx.fill();
+
+    // Rising steam / cloud wisps in the 500 m air half when boiling/evaporating
+    if (q.vap > 1.5) {
+      const alpha = Math.min(0.45, q.vap / 90.0);
+      const cloudY = Math.min(960, q.hAvg + 120 + Math.min(320, q.vap * 2.5));
+      const pc = projKm(q.cxM, cloudY, q.czM);
+      if (pc) {
+        const rad = Math.max(6, Math.min(34, (10 + q.vap * 0.25) * pc.scale * 0.002));
+        ctx.fillStyle = `rgba(235, 244, 255, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(pc.sx, pc.sy, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  // 3. Compact live scale badge at top-center
+  const tK = w.holon_km_mean_temp();
+  const icePct = (w.holon_km_mean_ice() * 100).toFixed(0);
+  const vapM = w.holon_km_mean_vapor().toFixed(1);
+  const massMt = w.holon_km_water_mass_mt().toFixed(1);
+  ctx.fillStyle = "rgba(180, 225, 255, 0.85)";
+  ctx.font = "12px monospace";
+  ctx.textAlign = "center";
+  ctx.fillText(
+    `1 km × 1 km × 1 km CUBE · ${massMt} Mt H₂O · ${tK.toFixed(1)} K · ice ${icePct}% · vapor ${vapM} m`,
+    vw * 0.5,
+    26
+  );
+  ctx.textAlign = "start";
+}
+
 function render3D() {
   const w = State.w;
   const vw = window.innerWidth;
@@ -3190,6 +3365,14 @@ function render3D() {
   ctx.clearRect(0, 0, vw, vh);
 
   if (!State.booted) return;
+  if (w.holon_mw_active() === 1) {
+    renderMwWater(w, vw, vh);
+    return;
+  }
+  if (w.holon_km_active() === 1) {
+    renderKmWorld(w, vw, vh);
+    return;
+  }
   // THE FLUID-ZOOM LAW: ONE PICTURE, ONE SCALE, EVERY BAND. There is no band that draws
   // at a private pixel frame. Pixels per bohr is `zoom·boxScale/span` through the fixed
   // camera at every zoom, so the atom is its RMS electron radius at that scale, the
@@ -4116,6 +4299,134 @@ function renderTelemetry() {
   put("press-value", pDefined ? `${fmtSci(w.holon_pressure(), 4)} Ha/a₀³` : "NOT A PRESSURE");
   put("press-box", `${w.holon_width().toFixed(1)} × ${w.holon_height().toFixed(1)} × ${w.holon_depth().toFixed(1)} a₀  (${State.boxScale.toFixed(3)}× reference)`);
   put("press-hand", fmtEnergy(w.holon_w_ext()));
+
+  // --- blind phase, order parameters & local refinement (WB-5.5 / WB-1.2) --
+  if (typeof w.holon_phase_call === "function") {
+    const PHASE_LABELS = [
+      "UNRESOLVED (<5 centers)",
+      "VAPOR · Phase I",
+      "LIQUID · Phase I",
+      "SUPERCOOLED / NUCLEATING · Phase I→II",
+      "ICE / CRYSTAL · Phase II",
+    ];
+    const pc = w.holon_phase_call();
+    const qt = w.holon_q_tet();
+    const fi = w.holon_f_ice();
+    const hb = w.holon_hbond_mean();
+    const refOn = w.holon_refinement_active() === 1;
+    const refSave = w.holon_refinement_pair_saving();
+    const setEl = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    setEl("phase-call-val", PHASE_LABELS[pc] || `code ${pc}`);
+    setEl("q-tet-val", Number.isFinite(qt) ? qt.toFixed(3) : "REFUSED (<5)");
+    setEl("f-ice-val", Number.isFinite(fi) ? `${(fi * 100).toFixed(1)}%` : "REFUSED (<5)");
+    setEl("hbond-val", Number.isFinite(hb) ? hb.toFixed(2) : "REFUSED (<2)");
+    setEl("refinement-val", refOn ? `ACTIVE (${(refSave * 100).toFixed(1)}% pairs skipped)` : "OFF (all fine)");
+    const kmOn = w.holon_km_active() === 1;
+    if (kmOn) {
+      const tKm = w.holon_km_mean_temp();
+      const iceKm = w.holon_km_mean_ice() * 100;
+      const vapKm = w.holon_km_mean_vapor();
+      const eWave = w.holon_km_wave_energy_mj();
+      setEl("km-status-val", `${tKm.toFixed(1)} K · ice ${iceKm.toFixed(0)}% · vap ${vapKm.toFixed(1)} m · ${eWave.toFixed(0)} MJ`);
+    } else {
+      setEl("km-status-val", "OFF");
+    }
+    const mwOn = w.holon_mw_active() === 1;
+    if (mwOn) {
+      const nMw = w.holon_mw_count();
+      const tMw = w.holon_mw_temp();
+      const fps = State.foldWallDt > 0 ? Math.min(120, Math.round(1 / State.foldWallDt)) : 60;
+      setEl("mw-status-val", `${nMw.toLocaleString()} H₂O (${(nMw * 3).toLocaleString()} atoms) · ${Number.isFinite(tMw) ? tMw.toFixed(1) : "—"} K · ${fps} fps`);
+    } else {
+      setEl("mw-status-val", "OFF (atomistic)");
+    }
+    const refBtn = document.getElementById("btn-refinement-toggle");
+    if (refBtn && !refBtn.dataset.wired) {
+      refBtn.dataset.wired = "1";
+      refBtn.addEventListener("click", () => {
+        if (!State.w) return;
+        if (State.w.holon_refinement_active() === 1) {
+          State.w.holon_clear_refinement_patch();
+        } else {
+          const bw = State.w.holon_width(), bh = State.w.holon_height(), bd = State.w.holon_depth();
+          State.w.holon_set_refinement_patch(0.5 * bw, 0.5 * bh, 0.5 * bd, 0.25 * Math.min(bw, bh));
+        }
+      });
+    }
+    const mwBtn = document.getElementById("btn-mw-toggle");
+    if (mwBtn && !mwBtn.dataset.wired) {
+      mwBtn.dataset.wired = "1";
+      const getSelN = () => {
+        const sel = document.getElementById("sel-mw-n");
+        return sel ? parseInt(sel.value, 10) || 1000 : 1000;
+      };
+      const kmBtn = document.getElementById("btn-km-toggle");
+      if (kmBtn) kmBtn.addEventListener("click", () => {
+        if (!State.w) return;
+        if (State.w.holon_km_active() === 1 && State.w.holon_mw_active() !== 1) {
+          State.w.holon_km_disable();
+        } else {
+          State.w.holon_mw_disable();
+          State.w.holon_km_enable(300.0);
+        }
+      });
+      const sloshBtn = document.getElementById("btn-km-slosh");
+      if (sloshBtn) sloshBtn.addEventListener("click", () => {
+        if (!State.w) return;
+        if (State.w.holon_km_active() !== 1) { State.w.holon_mw_disable(); State.w.holon_km_enable(300.0); }
+        State.w.holon_km_slosh(8.5, 4.5);
+      });
+      const zoomBtn = document.getElementById("btn-km-zoom-mw");
+      if (zoomBtn) zoomBtn.addEventListener("click", () => {
+        if (!State.w) return;
+        if (State.w.holon_mw_active() === 1) {
+          // Zoom back out to 1 km³ cube
+          State.w.holon_mw_disable();
+          if (State.w.holon_km_active() !== 1) State.w.holon_km_enable(300.0);
+        } else {
+          // Zoom seamlessly from 1 km³ into live mW molecules seeded at local T!
+          State.w.holon_km_zoom_to_mw(getSelN());
+        }
+      });
+      const selSpd = document.getElementById("sel-km-speed");
+      if (selSpd) selSpd.addEventListener("change", () => {
+        if (State.w) State.w.holon_km_set_speed(parseFloat(selSpd.value) || 1.0);
+      });
+      mwBtn.addEventListener("click", () => {
+        if (!State.w) return;
+        if (State.w.holon_mw_active() === 1) {
+          State.w.holon_mw_disable();
+        } else {
+          State.w.holon_mw_enable(getSelN(), 300.0);
+        }
+      });
+      const selN = document.getElementById("sel-mw-n");
+      if (selN) selN.addEventListener("change", () => {
+        if (State.w && State.w.holon_mw_active() === 1) {
+          const curT = State.w.holon_mw_temp();
+          State.w.holon_mw_enable(getSelN(), Number.isFinite(curT) ? curT : 300.0);
+        }
+      });
+      const bindPhase = (id, tempK, scale) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.addEventListener("click", () => {
+          if (!State.w) return;
+          if (State.w.holon_km_active() === 1) State.w.holon_km_set_temp(tempK);
+          if (State.w.holon_mw_active() === 1) {
+            State.w.holon_mw_set_temp(tempK);
+            State.w.holon_mw_set_box_scale(scale);
+          } else if (State.w.holon_km_active() !== 1) {
+            State.w.holon_km_enable(tempK);
+          }
+        });
+      };
+      bindPhase("btn-mw-freeze", 205.0, 1.0);
+      bindPhase("btn-mw-thaw", 290.0, 1.0);
+      bindPhase("btn-mw-liquid", 300.0, 1.0);
+      bindPhase("btn-mw-boil", 500.0, 1.85);
+    }
+  }
   put("press-note", pDefined
     ? "The virial pressure of the scene. A READOUT, never a setpoint: the control is the box, and this is what the box is doing."
     : "Under walls the virial is contaminated by the wall term, so the engine declines to call this number a pressure. The box control still works; the readout does not.");

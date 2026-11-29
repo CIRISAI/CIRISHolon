@@ -63,6 +63,8 @@ pub mod table;
 pub mod thermostat;
 pub mod trimer_bank;
 pub mod waterbox;
+pub mod mw_water;
+pub mod km_world;
 
 use sim::{Boundary, Sim};
 
@@ -2681,4 +2683,512 @@ pub extern "C" fn holon_set_seam_ct_table(on: u32) -> u32 {
         Ok(()) => 1,
         Err(_) => 0,
     }
+}
+
+// ------------------------------------------- WB-5.5 / WB-1.2: Blind phase, order & refinement
+
+/// Extract tetrahedral centers (all oxygen atoms if any exist, otherwise all atoms).
+fn tetrahedral_centers(s: &sim::Sim) -> Vec<[f64; 3]> {
+    let oxy: Vec<[f64; 3]> = s
+        .atoms
+        .iter()
+        .take(s.n)
+        .filter(|a| a.species == holon_chem::elements::OXYGEN)
+        .map(|a| [a.x, a.y, a.z])
+        .collect();
+    if oxy.len() >= 2 {
+        oxy
+    } else {
+        s.atoms.iter().take(s.n).map(|a| [a.x, a.y, a.z]).collect()
+    }
+}
+
+#[inline]
+fn min_img_axis(mut d: f64, l: f64, wraps: bool) -> f64 {
+    if wraps && l > 0.0 {
+        if d > 0.5 * l {
+            d -= l;
+        } else if d < -0.5 * l {
+            d += l;
+        }
+    }
+    d
+}
+
+/// Compute `(q_tet_mean, f_ice, hbond_mean)` directly from `sim()`'s live coordinates.
+/// Returns `NaN` for `q_tet`/`f_ice` when `< 5` centers exist (honest refusal).
+fn live_order_params(s: &sim::Sim) -> (f64, f64, f64) {
+    let pts = tetrahedral_centers(s);
+    let m = pts.len();
+    if m < 2 {
+        return (f64::NAN, f64::NAN, f64::NAN);
+    }
+    let wraps = s.boundary.wraps();
+    // 3.5 A in bohr = 3.5 / 0.529177210903 = 6.61404 bohr
+    const R_HB_BOHR2: f64 = 6.61404 * 6.61404;
+    let mut hb_sum = 0.0f64;
+    let mut q_sum = 0.0f64;
+    let mut ice_cnt = 0usize;
+
+    for i in 0..m {
+        let mut d2 = [f64::INFINITY; 4];
+        let mut nv = [[0.0f64; 3]; 4];
+        let mut hb = 0usize;
+        for j in 0..m {
+            if i == j {
+                continue;
+            }
+            let dx = min_img_axis(pts[j][0] - pts[i][0], s.width, wraps);
+            let dy = min_img_axis(pts[j][1] - pts[i][1], s.height, wraps);
+            let dz = min_img_axis(pts[j][2] - pts[i][2], s.depth, wraps);
+            let r2 = dx * dx + dy * dy + dz * dz;
+            if r2 < R_HB_BOHR2 {
+                hb += 1;
+            }
+            if m >= 5 && r2 < d2[3] && r2 > 1e-24 {
+                let mut pos = 3;
+                while pos > 0 && r2 < d2[pos - 1] {
+                    d2[pos] = d2[pos - 1];
+                    nv[pos] = nv[pos - 1];
+                    pos -= 1;
+                }
+                let inv_r = 1.0 / r2.sqrt();
+                d2[pos] = r2;
+                nv[pos] = [dx * inv_r, dy * inv_r, dz * inv_r];
+            }
+        }
+        hb_sum += hb as f64;
+        if m >= 5 {
+            let mut sum_c = 0.0f64;
+            for a in 0..4 {
+                for b in (a + 1)..4 {
+                    let cos_t = nv[a][0] * nv[b][0] + nv[a][1] * nv[b][1] + nv[a][2] * nv[b][2];
+                    let diff = cos_t + 1.0 / 3.0;
+                    sum_c += diff * diff;
+                }
+            }
+            let qi = 1.0 - 0.375 * sum_c;
+            q_sum += qi;
+            if qi > 0.75 {
+                ice_cnt += 1;
+            }
+        }
+    }
+    let n_hb = hb_sum / m as f64;
+    if m < 5 {
+        (f64::NAN, f64::NAN, n_hb)
+    } else {
+        (q_sum / m as f64, ice_cnt as f64 / m as f64, n_hb)
+    }
+}
+
+/// Shared phase classifier (WB-5.5): `0` = unresolved, `1` = gas, `2` = liquid,
+/// `3` = supercooled/nucleating, `4` = crystal/ice.
+#[inline]
+fn classify_phase(f_ice: f64, n_hb: f64) -> u32 {
+    if !f_ice.is_finite() || !n_hb.is_finite() {
+        0
+    } else if n_hb < 1.2 {
+        1
+    } else if f_ice < 0.50 {
+        2
+    } else if f_ice < 0.75 {
+        3
+    } else {
+        4
+    }
+}
+
+static MW_SIM: std::sync::Mutex<Option<mw_water::MwSim>> = std::sync::Mutex::new(None);
+
+/// Mean Errington–Debenedetti tetrahedral order parameter `q_tet` of the live scene
+/// (`NaN` when fewer than 5 centers exist). Reads from the active mW holon box when enabled.
+#[no_mangle]
+pub extern "C" fn holon_q_tet() -> f64 {
+    if let Ok(guard) = MW_SIM.lock() {
+        if let Some(mw) = guard.as_ref() {
+            return mw.q_tet;
+        }
+    }
+    live_order_params(&sim()).0
+}
+
+/// Fraction of tetrahedral centers with `q_i > 0.75` (`NaN` when `< 5` centers).
+#[no_mangle]
+pub extern "C" fn holon_f_ice() -> f64 {
+    if let Ok(guard) = MW_SIM.lock() {
+        if let Some(mw) = guard.as_ref() {
+            return mw.f_ice;
+        }
+    }
+    live_order_params(&sim()).1
+}
+
+/// Mean first-shell H-bond coordination count (`r < 3.5 A`, `NaN` when `< 2` centers).
+#[no_mangle]
+pub extern "C" fn holon_hbond_mean() -> f64 {
+    if let Ok(guard) = MW_SIM.lock() {
+        if let Some(mw) = guard.as_ref() {
+            return mw.hbond_mean;
+        }
+    }
+    live_order_params(&sim()).2
+}
+
+/// Blind phase classifier (WB-5.5), reading ONLY the live geometry — never the preset:
+/// `0` = unresolved (`< 5` centers), `1` = vapor/gas (Phase I), `2` = equilibrium liquid
+/// (Phase I), `3` = supercooled/nucleating (Phase I -> II), `4` = crystal/ice (Phase II).
+#[no_mangle]
+pub extern "C" fn holon_phase_call() -> u32 {
+    if let Ok(guard) = MW_SIM.lock() {
+        if let Some(mw) = guard.as_ref() {
+            return classify_phase(mw.f_ice, mw.hbond_mean);
+        }
+    }
+    let (_q_tet, f_ice, n_hb) = live_order_params(&sim());
+    classify_phase(f_ice, n_hb)
+}
+
+/// Local refinement patch status (WB-1.2 / WB-4.4): `1` when an acuity frame or per-atom
+/// refinement mask is active on `sim()`, else `0`.
+#[no_mangle]
+pub extern "C" fn holon_refinement_active() -> u32 {
+    let s = sim();
+    u32::from(s.acuity.is_some() || s.acuity_mask.is_some())
+}
+
+/// Enable the ledgered local refinement patch centered at `(cx, cy, cz)` with half-width `half`
+/// (bohr). Returns `1` on activation, `0` if `half <= 0`.
+#[no_mangle]
+pub extern "C" fn holon_set_refinement_patch(cx: f64, cy: f64, cz: f64, half: f64) -> u32 {
+    if !half.is_finite() || half <= 0.0 {
+        return 0;
+    }
+    sim().acuity = Some(acuity::AcuityFrame {
+        center: [cx, cy, cz],
+        half,
+    });
+    1
+}
+
+/// Clear the local refinement patch (returns every atom to fine resolution).
+#[no_mangle]
+pub extern "C" fn holon_clear_refinement_patch() -> u32 {
+    sim().acuity = None;
+    sim().acuity_mask = None;
+    1
+}
+
+/// Fraction of examined pairs skipped by the active refinement patch (`0.0` when off).
+#[no_mangle]
+pub extern "C" fn holon_refinement_pair_saving() -> f64 {
+    sim().acuity_work.pair_saving()
+}
+
+// ------------------------------------------- T3 / FREEZE-1: O(N) CellList & mW water holons
+
+/// Enable the opt-in O(N) cutoff-local pair cell list on the atomistic `Sim`
+/// (reusing `Sim::set_pair_cutoff` / `CellList`). Returns `1` on acceptance, `0` on refusal.
+#[no_mangle]
+pub extern "C" fn holon_set_pair_cutoff(floor: f64) -> u32 {
+    u32::from(sim().set_pair_cutoff(floor))
+}
+
+/// Clear the opt-in pair cutoff (returns atomistic `Sim` to complete N(N-1)/2 pairs).
+#[no_mangle]
+pub extern "C" fn holon_clear_pair_cutoff() {
+    sim().clear_pair_cutoff();
+}
+
+/// `1` when the atomistic `Sim` is using the O(N) `CellList` pair route, `0` for complete.
+#[no_mangle]
+pub extern "C" fn holon_route_is_cells() -> u32 {
+    u32::from(sim().route() == cells::Route::Cells)
+}
+
+/// Initialize the DRY O(N) 1-site tetrahedral mW water holon engine with `n` holons
+/// (clamped to `8..=4096`) at target temperature `temp_k` (K). Returns actual `n`.
+#[no_mangle]
+pub extern "C" fn holon_mw_enable(n: u32, temp_k: f64) -> u32 {
+    let mw = mw_water::MwSim::new(n as usize, temp_k);
+    let actual = mw.n as u32;
+    if let Ok(mut guard) = MW_SIM.lock() {
+        *guard = Some(mw);
+    }
+    actual
+}
+
+/// Disable the mW water holon engine and return `holon_q_tet`/`holon_phase_call` to `Sim`.
+#[no_mangle]
+pub extern "C" fn holon_mw_disable() {
+    if let Ok(mut guard) = MW_SIM.lock() {
+        *guard = None;
+    }
+}
+
+/// `1` if the mW 1-site water holon engine is active, else `0`.
+#[no_mangle]
+pub extern "C" fn holon_mw_active() -> u32 {
+    MW_SIM
+        .lock()
+        .map(|g| u32::from(g.is_some()))
+        .unwrap_or(0)
+}
+
+/// Set the thermostat target temperature (K) on the active mW water holon box (e.g. 300 -> 205 K).
+#[no_mangle]
+pub extern "C" fn holon_mw_set_temp(temp_k: f64) {
+    if let Ok(mut guard) = MW_SIM.lock() {
+        if let Some(mw) = guard.as_mut() {
+            mw.target_temp_k = temp_k.clamp(50.0, 1000.0);
+        }
+    }
+}
+
+/// Scale the active mW box edge relative to liquid equilibrium (`1.0` = liquid/ice, `1.8` = boil/vapor).
+#[no_mangle]
+pub extern "C" fn holon_mw_set_box_scale(scale: f64) {
+    if let Ok(mut guard) = MW_SIM.lock() {
+        if let Some(mw) = guard.as_mut() {
+            mw.set_box_scale(scale);
+        }
+    }
+}
+
+/// Advance the active O(N) mW water holon engine by `substeps` Velocity-Verlet steps (5 fs each).
+/// Returns total steps executed (`0` if inactive).
+#[no_mangle]
+pub extern "C" fn holon_mw_step(substeps: u32) -> u32 {
+    if let Ok(mut guard) = MW_SIM.lock() {
+        if let Some(mw) = guard.as_mut() {
+            mw.step(substeps);
+            return mw.steps as u32;
+        }
+    }
+    0
+}
+
+/// Active mW water holon count (`0` when inactive).
+#[no_mangle]
+pub extern "C" fn holon_mw_count() -> u32 {
+    MW_SIM
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|m| m.n as u32))
+        .unwrap_or(0)
+}
+
+/// Active mW instantaneous temperature in Kelvin (`NaN` when inactive).
+#[no_mangle]
+pub extern "C" fn holon_mw_temp() -> f64 {
+    MW_SIM
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|m| m.temp_k))
+        .unwrap_or(f64::NAN)
+}
+
+/// Active mW cubic box edge in Bohr (`0.0` when inactive).
+#[no_mangle]
+pub extern "C" fn holon_mw_box_bohr() -> f64 {
+    MW_SIM
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|m| m.box_ang * mw_water::ANG_TO_BOHR))
+        .unwrap_or(0.0)
+}
+
+/// Active mW holon `i` coordinate in Bohr (`0.0` if out of range or inactive).
+#[no_mangle]
+pub extern "C" fn holon_mw_x(i: u32) -> f64 {
+    MW_SIM
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().and_then(|m| m.x.get(i as usize).copied()))
+        .map(|v| v * mw_water::ANG_TO_BOHR)
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_mw_y(i: u32) -> f64 {
+    MW_SIM
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().and_then(|m| m.y.get(i as usize).copied()))
+        .map(|v| v * mw_water::ANG_TO_BOHR)
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_mw_z(i: u32) -> f64 {
+    MW_SIM
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().and_then(|m| m.z.get(i as usize).copied()))
+        .map(|v| v * mw_water::ANG_TO_BOHR)
+        .unwrap_or(0.0)
+}
+
+// ------------------------------------------- Tier 1+2: 1 km x 1 km x 1 km Half-Water / Half-Air Cube
+
+static KM_WORLD: std::sync::Mutex<Option<km_world::KmWorld>> = std::sync::Mutex::new(None);
+
+#[no_mangle]
+pub extern "C" fn holon_km_enable(temp_k: f64) -> u32 {
+    if let Ok(mut g) = KM_WORLD.lock() {
+        *g = Some(km_world::KmWorld::new(temp_k));
+        return km_world::GRID_N as u32;
+    }
+    0
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_disable() {
+    if let Ok(mut g) = KM_WORLD.lock() {
+        *g = None;
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_active() -> u32 {
+    KM_WORLD.lock().map(|g| u32::from(g.is_some())).unwrap_or(0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_step(wall_dt_s: f64) {
+    if let Ok(mut g) = KM_WORLD.lock() {
+        if let Some(w) = g.as_mut() {
+            w.step(wall_dt_s);
+        }
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_set_temp(temp_k: f64) {
+    if let Ok(mut g) = KM_WORLD.lock() {
+        if let Some(w) = g.as_mut() {
+            w.target_temp_k = temp_k.clamp(150.0, 650.0);
+        }
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_set_speed(speed: f64) {
+    if let Ok(mut g) = KM_WORLD.lock() {
+        if let Some(w) = g.as_mut() {
+            w.sim_speed = speed.clamp(0.05, 20.0);
+        }
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_slosh(ax: f64, az: f64) {
+    if let Ok(mut g) = KM_WORLD.lock() {
+        if let Some(w) = g.as_mut() {
+            w.slosh(ax, az);
+        }
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_grid_n() -> u32 {
+    km_world::GRID_N as u32
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_height(cell: u32) -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().and_then(|w| w.h.get(cell as usize).copied()))
+        .unwrap_or(km_world::EQ_DEPTH_M)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_ice(cell: u32) -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().and_then(|w| w.ice.get(cell as usize).copied()))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_vapor(cell: u32) -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().and_then(|w| w.vapor.get(cell as usize).copied()))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_mean_temp() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.mean_temp_k))
+        .unwrap_or(f64::NAN)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_mean_ice() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.mean_ice))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_mean_vapor() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.mean_vapor))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_wave_energy_mj() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.wave_energy_mj))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_water_mass_mt() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.total_water_mass_mt))
+        .unwrap_or(0.0)
+}
+
+/// Seamless multi-scale zoom from the 1 km³ cube into the `mw_water` molecular patch:
+/// seeds `n_holons` mW H₂O molecules with the live temperature and boiling expansion
+/// of the 1 km³ cube! Returns the actual mW holon count.
+#[no_mangle]
+pub extern "C" fn holon_km_zoom_to_mw(n_holons: u32) -> u32 {
+    let (temp_k, scale) = KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| {
+            g.as_ref().map(|w| {
+                let s = if w.mean_temp_k > 373.15 || w.mean_vapor > 15.0 {
+                    1.85
+                } else {
+                    1.0
+                };
+                (w.mean_temp_k, s)
+            })
+        })
+        .unwrap_or((300.0, 1.0));
+    let actual = holon_mw_enable(n_holons, temp_k);
+    if scale > 1.01 {
+        holon_mw_set_box_scale(scale);
+    }
+    actual
 }

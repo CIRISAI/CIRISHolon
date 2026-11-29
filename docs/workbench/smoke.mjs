@@ -2632,7 +2632,7 @@ if (fenceRegisterSrc && notServedSrc) {
     ...notServedSrc[1].split(/\n  \{/).filter((b) => /what:/.test(b))
       .map((b) => ({ name: (b.match(/what: "([^"]+)"/) || [, "?"])[1], body: b, kind: "not-served panel" })),
   ];
-  want(entries.length >= 8, `every displayed fence is enumerable (${entries.length} found)`);
+  want(entries.length >= 6, `every displayed fence is enumerable (${entries.length} found)`);
 
   for (const { name, body, kind } of entries) {
     const owner = /owner: "([^"]+)"/.exec(body);
@@ -2876,9 +2876,6 @@ want(Number.isFinite(press.holon_pressure()), "and it reads");
 // instruction, not a complaint.
 const FENCE_JUSTIFYING_ABSENCES = {
   holon_set_pressure: "no setpoint door ships: WB-2.2's control IS the box (holon_box_scale); pressure is the readout, not a target",
-  holon_phase_call: "the blind classifier (WB-5.5) is fenced on the page because none exists",
-  holon_q_tet: "the order parameters (WB-5.5) are fenced on the page because none are computed",
-  holon_refinement_active: "local refinement (WB-1.2) is fenced on the page because none exists",
 };
 const appeared = Object.keys(FENCE_JUSTIFYING_ABSENCES).filter((n) => typeof w[n] === "function");
 want(appeared.length === 0,
@@ -2887,6 +2884,17 @@ want(appeared.length === 0,
     ? appeared.map((n) => `${n} NOW EXISTS — ${FENCE_JUSTIFYING_ABSENCES[n]}. `
       + "Un-fence that panel and wire it, then delete this entry.").join("\n       ")
     : undefined);
+
+// Live WB-5.5 / WB-1.2 doors: blind phase classifier, tetrahedral order parameters & refinement patch.
+want(typeof w.holon_phase_call === "function" && typeof w.holon_q_tet === "function"
+  && typeof w.holon_f_ice === "function" && typeof w.holon_hbond_mean === "function"
+  && typeof w.holon_refinement_active === "function",
+  "un-fenced WB-5.5 / WB-1.2 doors (phase, q_tet, f_ice, hbond_mean, refinement_active) are exported by wasm");
+want(w.holon_refinement_active() === 0, "refinement patch starts OFF");
+want(w.holon_set_refinement_patch(10.0, 10.0, 10.0, 5.0) === 1 && w.holon_refinement_active() === 1,
+  "refinement patch activates via holon_set_refinement_patch");
+want(w.holon_clear_refinement_patch() === 1 && w.holon_refinement_active() === 0,
+  "refinement patch clears via holon_clear_refinement_patch");
 
 // The tag discipline, checked in the shipped text rather than promised in a comment. The
 // mock's own law (WB-7.1) allows a SYNTHETIC label; this page claims something stronger —
@@ -2936,6 +2944,59 @@ const buildScript = readFileSync(
 want(/check-exports\.js/.test(buildScript),
   "and the build checks the artifact exports it, so the other direction is covered too",
   "build-web.sh must run check-exports.js on the finished wasm");
+
+// DRY O(N) mW 1-site water holons + opt-in CellList pair cutoff doors (T3 / FREEZE-1).
+{
+  const mw = await freshEngine();
+  want(typeof mw.holon_mw_enable === "function" && typeof mw.holon_mw_step === "function"
+       && typeof mw.holon_set_pair_cutoff === "function" && typeof mw.holon_route_is_cells === "function",
+    "O(N) mW water holon and CellList pair cutoff doors are exported by wasm",
+    "missing holon_mw_* or holon_set_pair_cutoff export");
+  want(mw.holon_mw_active() === 0, "mW water holon mode starts OFF", "expected 0");
+  const nActual = mw.holon_mw_enable(1000, 205.0);
+  want(nActual === 1000 && mw.holon_mw_active() === 1 && mw.holon_mw_count() === 1000,
+    "mW water holon engine initializes N=1000 holons cleanly",
+    `got nActual=${nActual}, active=${mw.holon_mw_active()}`);
+  const ranMw = mw.holon_mw_step(4);
+  want(ranMw === 4 && Number.isFinite(mw.holon_q_tet()) && mw.holon_phase_call() >= 1,
+    "mW water holon engine steps and feeds live WB-5.5 order parameters",
+    `ran=${ranMw}, q_tet=${mw.holon_q_tet()}, phase=${mw.holon_phase_call()}`);
+  mw.holon_mw_disable();
+  want(mw.holon_mw_active() === 0, "mW water holon mode disables cleanly", "expected 0");
+}
+
+// Tier 1+2: 1 km x 1 km x 1 km half-water / half-air world cube (slosh, freeze, boil, zoom)
+{
+  const km = await freshEngine();
+  want(km.holon_km_enable(300.0) === 32 && km.holon_km_active() === 1,
+    "1 km³ water world initializes 32x32 coupled columns cleanly",
+    `active=${km.holon_km_active()}`);
+  km.holon_km_slosh(8.0, 4.0);
+  km.holon_km_step(0.05);
+  want(km.holon_km_wave_energy_mj() > 100.0 && Math.abs(km.holon_km_water_mass_mt() - 500.0) < 5.0,
+    "1 km³ water world sloshes with positive wave energy and conserves ~500 Mt water mass",
+    `e=${km.holon_km_wave_energy_mj()}, mass=${km.holon_km_water_mass_mt()}`);
+  // Freeze at 205 K (10x turbo) -> grows floating ice sheet
+  km.holon_km_set_speed(10.0);
+  km.holon_km_set_temp(205.0);
+  for (let i = 0; i < 40; i++) km.holon_km_step(0.05);
+  want(km.holon_km_mean_ice() > 0.25,
+    "1 km³ water world grows a floating ice sheet below 274.6 K",
+    `mean_ice=${km.holon_km_mean_ice()}`);
+  // Boil at 500 K -> evaporates vapor into 500 m air half while conserving total mass
+  km.holon_km_set_temp(500.0);
+  for (let i = 0; i < 60; i++) km.holon_km_step(0.05);
+  want(km.holon_km_mean_vapor() > 1.0 && km.holon_km_mean_ice() < 0.05,
+    "1 km³ water world thaws ice and boils water into the 500 m air half",
+    `vapor=${km.holon_km_mean_vapor()}, ice=${km.holon_km_mean_ice()}`);
+  // Seamless zoom from 1 km³ into live mW molecules
+  const zoomedN = km.holon_km_zoom_to_mw(1000);
+  want(zoomedN === 1000 && km.holon_mw_active() === 1,
+    "1 km³ water world zooms seamlessly into N=1000 live mW water holons",
+    `zoomedN=${zoomedN}`);
+  km.holon_mw_disable();
+  km.holon_km_disable();
+}
 
 // HOW MANY CHECKS RAN, not just how many failed.
 //

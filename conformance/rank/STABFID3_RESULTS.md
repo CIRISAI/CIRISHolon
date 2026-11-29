@@ -29,13 +29,17 @@ GPU (`sm_89`, 76 SMs, CUDA 12.0, zero floating-point arithmetic).*
 | 8 | 1 | 68,719,476,736 | 17,592,186,044,416 | 20,736 | **`81/256`** | `804.684` |
 | **Total** | — | — | **`41,780,418,451,200`** | **20,736** | **`81/256`** | **`1,202.48`** |
 
-## 3. Notes & Scaling to `n = 9`
-- **Honest wall-cap note:** The `n = 8` exhaustion finished mathematically exact (`81/256`,
-  Branch (b)), `2.48 s` above the frozen `1200 s` wall cap (`1202.48 s`) due to `k = 8`
-  register/local-memory pressure (`a_re[256]`, `a_im[256]`) reducing throughput from
-  `8.5 × 10¹⁰` states/s at `n = 7` to `3.475 × 10¹⁰` states/s at `n = 8`.
+## 3. Warp-Shuffle + Hoisted `q_mask` Optimization (`stabfid3_fast_cuda.cu`)
+Eliminating `k = 7, 8` local-memory register spill via warp-cooperative `__shfl_xor_sync`
+FWHT (4 elements/lane at `k = 7`, 8 elements/lane at `k = 8`, 100% in registers) and
+hoisting quadratic phase `q_mask` outside the `c_mask` loop cut total `n = 8` wall time
+from `1,202.48 s` down to **`257.89 s` (`4 min 18 s`)** — **`4.66×` overall speedup**
+(**`7.05×` on `k = 8`**: `804.68 s → 114.20 s`, **`3.37×` on `k = 7`**: `356.65 s → 105.82 s`),
+sustaining **`1.620 × 10¹¹` stabilizer states/s** (`162 billion` states/s) on one laptop
+RTX 4090 with bit-identical `F_stab = 81/256` (`n = 7` `0.562 s` = `1.90×` speedup,
+`P-GPU-FAULT` convicted `225/512`), comfortably inside the frozen `1,200 s` cap.
+
 - **Scaling to `n = 9`:** `|S_9| = 1,026 × |S_8| = 42,866,709,330,931,200` (`42.87` quadrillion
-  states). Brute-force exhaustion at `3.475 × 10¹⁰` states/s on one RTX 4090 would take
-  `~14.3 days`; reaching `n = 9` in minutes/hours requires either warp-level shared-memory
-  FWHT + automorphism-group quotienting of symmetric states (cutting work by `|Aut|`) or a
-  multi-GPU cluster.
+  states). At `1.62 × 10¹¹` states/s, brute-force `n = 9` drops from `~14.3 days` to
+  **`~3.06 days`** on one laptop RTX 4090 (or **minutes** with automorphism-group quotienting
+  for symmetric magic states).

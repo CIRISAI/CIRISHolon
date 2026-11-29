@@ -1,6 +1,13 @@
-# GANTT5 — Periodic-Table Cube, Anti-Periodic Rung V, and Quantum Frontier Closure (2026-11-29)
+# GANTT5 — Periodic-Table Cube, Anti-Periodic Rung V, and Quantum Frontier Closure (2026-11-29 — **AUDITED & PARTIALLY RETRACTED 2026-11-29**)
 
-*Follows `GANTT4.md` (PR #34) and the complete Bevy purge (`holon-render-3d` removed, PR #35).*
+> [!CAUTION]
+> **Independent Audit (2026-11-29):**
+> - **G5-1 (`BARYO-3`) — RETRACTED:** Anti-periodic `-1` sign was omitted from `build_smg` (gauge-inconsistent across the `x=3→0` branch cut), `smg_sites=[2,3]` hits all 4 sites, hopping is vector-like (doubled), and `9.0σ` divided by `np.std` of a deterministic unitary trajectory (statistically invalid).
+> - **G5-2 (`RM2-9b`):** 48 samples out of $\sim 10^{36}$ is not a "structural proof."
+> - **G5-3 (`STABFID-MULT-WT`):** `3+3` pairs are already proved multiplicative by BBCCGH (2019, `arXiv:1808.00128`) — oracle check only, not open territory.
+> - **G5-4 (`PERIODIC-CUBE`):** Inherits the retracted ad-hoc `NUC-0` shell bump (`¹⁶O` `+3.7%` off AME2020).
+
+*Original table kept below for historical traceability only.*
 
 | ID | Track | Measured Result & Plant Verdict | Record | Status |
 |---|---|---|---|---|

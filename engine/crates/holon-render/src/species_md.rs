@@ -347,6 +347,24 @@ pub enum Lattice {
     Diamond,
 }
 
+/// Why the core declined to produce or store a number.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Refusal {
+    /// A conserved or reported quantity came out NaN or infinite (two atoms on top of each
+    /// other, or a blown-up trajectory). Nothing was stored.
+    NonFinite { quantity: &'static str },
+}
+
+/// The conserved or reported quantities of one instant, refused whole if any is not finite.
+#[derive(Clone, Copy, Debug, PartialEq, Default)]
+pub struct Ledger {
+    pub potential_ev: f64,
+    pub kinetic_ev: f64,
+    pub virial_ev: f64,
+    /// Total linear momentum, amu A / fs, per axis.
+    pub momentum: [f64; 3],
+}
+
 /// A periodic cubic box of identical atoms under one `Potential`.
 pub struct SpeciesSim {
     pub pot: Potential,
@@ -864,6 +882,12 @@ impl SpeciesSim {
                 }
             }
         }
+    }
+
+    /// Stub (committed with its test, before the code): forces and a ledger, refusing nothing.
+    pub fn try_compute_forces(&mut self) -> Result<Ledger, Refusal> {
+        self.compute_forces();
+        Ok(Ledger::default())
     }
 
     /// Energy (into `pot_energy`), forces and virial at the current positions.
@@ -1708,6 +1732,32 @@ mod tests {
                 eprintln!("{name} {label}: {} pairs, energy rel {e_rel:.1e}, force worst {f_worst:.1e}, virial rel {v_rel:.1e} (stake 1e-12)", cells.len());
                 assert!(e_rel < 1e-12 && f_worst < 1e-12 && v_rel < 1e-12, "{name} {label}");
             }
+        }
+    }
+
+    // ---------------------------------------------------------------- Strip-down (c)
+
+    /// STAKE (committed before the ledger exists): two atoms on top of each other give a
+    /// named refusal from `try_compute_forces`, not a NaN in a stored number and not a
+    /// panic, for every potential; and a healthy configuration gives a ledger that equals
+    /// the fields it summarises, with zero net momentum.
+    #[test]
+    fn coincident_atoms_are_refused_not_stored() {
+        for (name, pot, mass) in all_potentials() {
+            let l = 2.5 * pot.r_cut_ang();
+            let mut s = SpeciesSim::from_positions(pot, mass, l, vec![1.0, 1.0], vec![2.0, 2.0], vec![3.0, 3.0]);
+            let r = s.try_compute_forces();
+            eprintln!("{name}: two atoms on top of each other -> {r:?}");
+            assert!(matches!(r, Err(Refusal::NonFinite { .. })), "{name}: {r:?}");
+            let mut ok = test_config(name, pot, mass);
+            ok.set_temperature(300.0, 3);
+            let led = ok.try_compute_forces().expect("healthy configuration");
+            assert_eq!(led.potential_ev, ok.pot_energy);
+            assert_eq!(led.virial_ev, ok.virial);
+            assert!((led.kinetic_ev - ok.kinetic_energy_ev()).abs() <= 1e-12 * led.kinetic_ev.abs());
+            let pmax = led.momentum.iter().fold(0.0f64, |m, v| m.max(v.abs()));
+            eprintln!("{name}: healthy ledger PE {:.6} KE {:.6} W {:.6} eV, |P| max {pmax:.1e}", led.potential_ev, led.kinetic_ev, led.virial_ev);
+            assert!(pmax < 1e-9, "{name}: net momentum {pmax}");
         }
     }
 }

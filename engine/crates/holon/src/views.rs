@@ -1467,6 +1467,115 @@ pub fn run_selected(q: &Query, sel: &Selection) -> ViewRun {
     run_view(q, sel.selected, q.eps, chi, MpsStop::Never)
 }
 
+/// Output of [`run_phase_aware`]: unified consumer-gated dispatch across all five views
+/// (`Tableau`, `PauliProp`, `Mps`, `Sum`, `Dense`) with constructive witness reuse.
+#[derive(Clone, Debug)]
+pub struct PhaseRun {
+    pub selected: &'static str,
+    pub phase: &'static str,
+    pub t_eff: usize,
+    pub value: Option<ObsValue>,
+    pub certificate: f64,
+    pub reached: bool,
+    pub wall_search: f64,
+    pub wall_run: f64,
+    pub note: String,
+}
+
+/// Phase-aware, consumer-gated QVM dispatch (`OBJECT.md` Phase Map of Coordination):
+///
+/// 1. **Phase I (Clifford / light-cone closed, `t_eff == 0`):** runs `Tableau` directly with
+///    zero probing (`certificate = 0`).
+/// 2. **Phase III (Consumer-gated Heisenberg path):** when `q.obs` is a low-weight
+///    [`Observable::Marginal`] (`qubits.len() <= 4`, `q.n <= 64`) and the cheapest exact
+///    alternative exceeds `2 ms` (or `q.n > 20 && t_eff > 12`), probes certified
+///    [`crate::pauli_prop::pauli_prop_marginal`] and reuses its result directly when
+///    `certificate <= q.eps`.
+/// 3. **Phase II (Price-gated bulk fallback):** runs [`select`] with [`ProbeMode::PriceGated`]
+///    and [`run_selected`] (constructive witness reuse for MPS / cheapest exact view).
+pub fn run_phase_aware(
+    q: &Query,
+    k: &Constants,
+    pauli_trunc_tol: f64,
+    pauli_max_terms: usize,
+    pauli_cap: Duration,
+) -> PhaseRun {
+    let t_total = Instant::now();
+    let sec = sector::locate(&q.gates, &q.obs);
+
+    // Phase I: Clifford / light-cone closed -> exact Tableau immediately (zero probing).
+    if sec.t_eff == 0 {
+        let t_run = Instant::now();
+        let val = tableau_run(q, &sec);
+        let w_run = t_run.elapsed().as_secs_f64();
+        return PhaseRun {
+            selected: "tableau",
+            phase: "phase_I_clifford_closed",
+            t_eff: 0,
+            value: Some(val),
+            certificate: 0.0,
+            reached: true,
+            wall_search: (t_total.elapsed().as_secs_f64() - w_run).max(0.0),
+            wall_run: w_run,
+            note: format!("removed={}", sec.removed.len()),
+        };
+    }
+
+    // Phase III: Consumer-gated Heisenberg Pauli propagation for low-weight marginals
+    // whenever exact alternatives are non-trivial (> 2 ms or beyond dense/low-T crossing).
+    if let Observable::Marginal { qubits, .. } = &q.obs {
+        if q.n <= crate::pauli_prop::MAX_QUBITS && qubits.len() <= 4 {
+            let s_price = sum_price(q, &sec, k);
+            let d_price = if q.n <= 24 {
+                k.c_dense * (1u64 << q.n) as f64 * q.gates.len() as f64
+            } else {
+                f64::INFINITY
+            };
+            let best_exact = s_price.min(d_price);
+            if best_exact > 2.0e-3 || (q.n > 20 && sec.t_eff > 12) {
+                let pr = crate::pauli_prop::pauli_prop_marginal(
+                    q.n,
+                    &q.gates,
+                    &q.obs,
+                    pauli_trunc_tol,
+                    pauli_max_terms,
+                    pauli_cap,
+                );
+                if let Some(p) = pr.value {
+                    if pr.certificate <= q.eps {
+                        return PhaseRun {
+                            selected: "pauli",
+                            phase: "phase_III_consumer_heisenberg",
+                            t_eff: sec.t_eff,
+                            value: Some(ObsValue::Prob(p)),
+                            certificate: pr.certificate,
+                            reached: true,
+                            wall_search: 0.0,
+                            wall_run: pr.wall,
+                            note: format!("max_terms={} pruned={}", pr.max_terms_seen, pr.pruned_terms),
+                        };
+                    }
+                }
+            }
+        }
+    }
+
+    // Phase II: Price-gated selection + constructive witness reuse across Tableau/Sum/MPS/Dense.
+    let sel = select(q, k, ProbeMode::PriceGated);
+    let run = run_selected(q, &sel);
+    PhaseRun {
+        selected: sel.selected.name(),
+        phase: "phase_II_price_gated",
+        t_eff: sel.t_eff,
+        value: run.value,
+        certificate: run.certificate,
+        reached: run.reached,
+        wall_search: sel.wall_search,
+        wall_run: run.wall,
+        note: run.note,
+    }
+}
+
 /// Run one view on a query at acuity `eps` (the sum takes `eps`; the MPS takes `chi`). The wall is
 /// the median over a few repetitions when a run is short. `stop` governs the MPS only.
 pub fn run_view(q: &Query, view: View, eps: f64, chi: Option<usize>, stop: MpsStop) -> ViewRun {

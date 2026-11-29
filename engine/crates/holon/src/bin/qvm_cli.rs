@@ -9,7 +9,7 @@
 use holon::pauli_prop::pauli_prop_marginal;
 use holon::qasm;
 use holon::sector::{self, ObsValue, Observable};
-use holon::views::{self, MpsStop, ProbeMode, Query, View};
+use holon::views::{self, MpsStop, Query, View};
 use std::time::{Duration, Instant};
 
 const TAU: f64 = 1e-12;
@@ -156,49 +156,23 @@ fn main() {
             );
         }
         "auto" => {
-            // Fast path: for n > 24 marginals with high t_eff, route directly to certified PauliProp.
-            if q.n > 24 && matches!(q.obs, Observable::Marginal { .. }) && sec.t_eff > 16 {
-                let pr = pauli_prop_marginal(q.n, &q.gates, &q.obs, trunc_tol, max_terms, cap);
-                let val = pr.value.map(ObsValue::Prob);
-                let reached = pr.value.is_some() && pr.certificate <= eps;
-                println!(
-                    "{{\"view\": \"auto\", \"selected\": \"pauli\", \"n\": {}, \"gates\": {}, \"t_eff\": {}, \
-                     \"wall_parse\": {:.6e}, \"wall_search\": 0.0, \"wall_run\": {:.6e}, \
-                     \"value\": {}, \"certificate\": {:.12e}, \"reached\": {}}}",
-                    q.n,
-                    q.gates.len(),
-                    sec.t_eff,
-                    wall_parse,
-                    pr.wall,
-                    jval(val),
-                    pr.certificate,
-                    reached
-                );
-                return;
-            }
             let k = views::calibrate();
-            let sel = views::select(&q, &k, ProbeMode::Cadence);
-            let run = views::run_view(
-                &q,
-                sel.selected,
-                eps,
-                if sel.selected == View::Mps { sel.probe.chi } else { None },
-                MpsStop::Never,
-            );
+            let pr = views::run_phase_aware(&q, &k, trunc_tol, max_terms, cap);
             println!(
-                "{{\"view\": \"auto\", \"selected\": \"{}\", \"n\": {}, \"gates\": {}, \"t_eff\": {}, \
+                "{{\"view\": \"auto\", \"selected\": \"{}\", \"phase\": \"{}\", \"n\": {}, \"gates\": {}, \"t_eff\": {}, \
                  \"wall_parse\": {:.6e}, \"wall_search\": {:.6e}, \"wall_run\": {:.6e}, \
                  \"value\": {}, \"certificate\": {:.12e}, \"reached\": {}}}",
-                sel.selected.name(),
+                pr.selected,
+                pr.phase,
                 q.n,
                 q.gates.len(),
-                sec.t_eff,
+                pr.t_eff,
                 wall_parse,
-                sel.wall_search,
-                run.wall,
-                jval(run.value),
-                run.certificate,
-                run.reached
+                pr.wall_search,
+                pr.wall_run,
+                jval(pr.value),
+                pr.certificate,
+                pr.reached
             );
         }
         "xcheck" => {

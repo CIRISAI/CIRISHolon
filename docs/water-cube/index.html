@@ -572,8 +572,10 @@
         const qt = w.holon_q_tet();
         const fi = w.holon_f_ice() * 100;
         const hb = w.holon_hbond_mean();
-        $("s-scale").textContent = `${n.toLocaleString()} H₂O (${(n * 3).toLocaleString()} H+O atoms)`;
-        $("phase-badge").textContent = PHASE_NAMES[pc] || "LIQUID";
+        const bO16 = w.holon_nuc_binding_mev(8, 8);
+        const phaseTag = (fi > 60) ? "Phase II (Carried)" : "Phase I (Conserved)";
+        $("s-scale").textContent = `${n.toLocaleString()} H₂O (${(n * 3).toLocaleString()} atoms · ¹⁶O B=${bO16.toFixed(1)} MeV doubly-magic)`;
+        $("phase-badge").textContent = `${PHASE_NAMES[pc] || "LIQUID"} · ${phaseTag}`;
         $("s-temp").textContent = `${Number.isFinite(tMw) ? tMw.toFixed(1) : "—"} K`;
         $("s-metric").innerHTML = `q_tet <b>${qt.toFixed(3)}</b> · f_ice <b>${fi.toFixed(0)}%</b> · ⟨HB⟩ <b>${hb.toFixed(2)}</b>`;
       }

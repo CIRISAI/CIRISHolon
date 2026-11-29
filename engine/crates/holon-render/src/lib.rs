@@ -3128,6 +3128,16 @@ pub extern "C" fn holon_km_slosh(ax: f64, az: f64) {
     }
 }
 
+/// Plant an ice crystal nucleation seed at grid cell `(cx, cz)` so ice propagates outward!
+#[no_mangle]
+pub extern "C" fn holon_km_seed_ice(cx: u32, cz: u32) {
+    if let Ok(mut g) = KM_WORLD.lock() {
+        if let Some(w) = g.as_mut() {
+            w.seed_ice(cx as usize, cz as usize);
+        }
+    }
+}
+
 #[no_mangle]
 pub extern "C" fn holon_km_grid_n() -> u32 {
     km_world::GRID_N as u32
@@ -3206,25 +3216,29 @@ pub extern "C" fn holon_km_water_mass_mt() -> f64 {
 }
 
 /// Seamless multi-scale zoom from the 1 km³ cube into the `mw_water` molecular patch:
-/// seeds `n_holons` mW H₂O molecules with the live temperature and boiling expansion
-/// of the 1 km³ cube! Returns the actual mW holon count.
+/// seeds `n_holons` mW H₂O molecules with the live temperature, ice fraction (real
+/// diamond-cubic tetrahedral ice crystal / coexistence interface!), and boiling expansion!
 #[no_mangle]
 pub extern "C" fn holon_km_zoom_to_mw(n_holons: u32) -> u32 {
-    let (temp_k, scale) = KM_WORLD
+    let (temp_k, ice_frac, scale) = KM_WORLD
         .lock()
         .ok()
         .and_then(|g| {
             g.as_ref().map(|w| {
-                let s = if w.mean_temp_k > 373.15 || w.mean_vapor > 15.0 {
+                let s = if w.mean_temp_k > w.t_boil_k() || w.mean_vapor > 15.0 {
                     1.85
                 } else {
                     1.0
                 };
-                (w.mean_temp_k, s)
+                (w.mean_temp_k, w.mean_ice, s)
             })
         })
-        .unwrap_or((300.0, 1.0));
-    let actual = holon_mw_enable(n_holons, temp_k);
+        .unwrap_or((300.0, 0.0, 1.0));
+    let mw = mw_water::MwSim::new_with_ice(n_holons as usize, temp_k, ice_frac);
+    let actual = mw.n as u32;
+    if let Ok(mut guard) = MW_SIM.lock() {
+        *guard = Some(mw);
+    }
     if scale > 1.01 {
         holon_mw_set_box_scale(scale);
     }

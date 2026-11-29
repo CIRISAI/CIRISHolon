@@ -679,3 +679,8 @@ fn criterion_head_to_head_at_equal_cost() {
 // Prediction scorecard: S1 predicted DroppedEnergy wins, observed tie; S2 predicted Residual,
 // observed Residual; S3 predicted GradientJump about Residual, both above DroppedEnergy,
 // observed so; stake predicted to fail, observed to fail.
+//
+// CORRECTION 2026-11-29: the example numbers in the S2 sentence above were mis-copied. From the
+// violation lists: S2 E_h at cost 0.425 is 0.0531 (DroppedEnergy) against 0.0449 (Residual), and
+// at cost 0.525 it is 0.0125 against 0.0065. S3 at cost 0.45 and 0.475: DroppedEnergy 0.0038 and
+// 0.0036 against 2.9e-4 and 6e-5 for both prior-art criteria.

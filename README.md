@@ -7,10 +7,12 @@ deterministic, auditable results at every scale.
 **What the project has earned so far.** Its purpose is to say what is real, and the test of
 that is whether its primitives (closure, the commuting square, carriage, the two portions)
 reach what the field has already established without being told the answer. Each such
-convergence is a HIT, credited by name to whoever established it first. On the main branch
-the ledger holds 23 hits, one candidate for NEW that is not yet counted, and 20 named
-misses; further hits read on branches and in notes are listed beside it (`STANCE.md`, "What
-the project has earned: the hits ledger").
+arrival is a CONVERGENT FINDING, credited by name to the programme it belongs to. On the
+main branch the record holds 23 convergent findings, 17 hits (stakes of the project's own,
+typed before the read, that landed inside their bars), no result counted as NEW (one
+candidate), and 20 named misses. Further convergent findings read on branches and in notes
+are listed beside the ledger (`STANCE.md`, "What the project has earned: the
+convergent-findings ledger").
 
 **What the results mean.** At every scale the project can test, the world reads as conserved
 quantities, a short memory of them, and a reading rate. The first is established by
@@ -72,8 +74,8 @@ The three documents below carry this in full. In brief:
   dimensions to a model liquid's hydrodynamics, with each tier's carried and dropped sectors
   priced; and a quantum virtual machine whose views carry certificates. The liquid is a
   derived minimal-basis model and is not real water. The nucleus is a declared input.
-- **Hits, and nothing yet new**: every physical measurement on the record is a hit, the
-  instrument arriving at known physics, and none is new. What the programme has produced of
+- **Convergent findings, and nothing yet new**: every physical measurement on the record
+  arrives at known physics, credited to whose it is, and none is new. What the programme has produced of
   its own is the gate, with plants, stakes frozen before a run, and the closed-against-carried
   split measured.
 - **Wagers**: that the procedure holds on every tier, that the receipt format survives
@@ -180,6 +182,6 @@ the same object from its own direction: objects as induced closures under a coar
 lens, a computable idempotence defect where we compute a closure defect, ledger-gated
 maintenance where we charge rent, and a measured "enabling repair collapses the defect"
 where we prove that maintenance creates what it maintains. No citation links the two
-programmes in either direction; we count the convergence as a hit, corroboration that the
+programmes in either direction; we count it as a convergent finding, corroboration that the
 underlying object is real, not a priority contest. The two-way concept map and the
 cross-validation protocol are in `conformance/omega/PRIOR_ART_CONVERGENCE.md`.

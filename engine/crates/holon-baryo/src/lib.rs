@@ -889,53 +889,31 @@ pub fn first_order_slope_on(m: &Model, grid: &Grid) -> f64 {
     acc * grid.dt
 }
 
-/// `S1` on a Gauss grid, with no quadrature after the fact: the integral is carried as part of
-/// one linear system of twelve entries. With `v(z) = exp(-integral_z^{Z1} W)`, which obeys
-/// `v' = W v` and ends at 1, the state is `x` (the five entries of the `kappa = 0` density
-/// system), `y = v x` (so `y' = (G + W I) y`), and `I1' = sqrt(2) C S x_s`,
-/// `I2' = sqrt(2) C S y_s`; then `S1 = I1 - I2 = integral of (written rate)(1 - v) dz`. The one
-/// number the system needs from outside is `v(Z0) = exp(-integral_{Z0}^{Z1} W dz)`, got by
-/// five-point Gauss-Legendre on every step of the grid (exact to rounding for this smooth
-/// integrand). That `y_one(Z1) = v(Z1) = 1` is a check made by [`s1_end_check`].
+/// `S1` on a Gauss grid, with no quadrature after the fact (AMENDMENT 1 form).
+///
+/// `S1 = d Tr N(Z1) / d kappa` at `kappa = 0` is `integral w(z) x_s(z) (1 - v(z)) dz`, where
+/// `w = sqrt(2) C S` is the rate at which the reading writes `x_s = s` into the protected
+/// population and `v(z) = exp(-integral_z^{Z1} W)` is the survival of what the washout acts on.
+/// Run 1 carried `v` itself (and `y = v x`), which starts at `v(Z0) = exp(-1.18 K)` (zero in
+/// double precision at `K = 1000`). Here `v` is never formed. Split the integral as `I1 - R`
+/// with `I1 = integral w x_s dz` and `R(z) = integral_{Z0}^{z} w x_s(zeta) exp(-integral_zeta^z W) dzeta`,
+/// so `R(Z1) = integral w x_s v dz`. `R` is the first-order change of the washed (parallel)
+/// population: it obeys the tangent equation `R' = w x_s - W R`, `R(Z0) = 0`, which only decays.
+/// So the system is the five-entry `kappa = 0` density system plus `I1' = w x_s` and
+/// `R' = w x_s - W R`, seven entries, advanced by the same Gauss rule; `S1 = I1 - R` at `Z1`.
 pub fn first_order_slope_gauss(m: &Model, grid: &Grid) -> f64 {
-    s1_gauss(m, grid).0
-}
-
-/// What the carried `v` ends at (it must be 1): the residual of the S1 system's own bookkeeping.
-pub fn s1_end_check(m: &Model, grid: &Grid) -> f64 {
-    (s1_gauss(m, grid).1 - 1.0).abs()
-}
-
-const GL5_X: [f64; 5] = [-0.906_179_845_938_664, -0.538_469_310_105_683, 0.0, 0.538_469_310_105_683, 0.906_179_845_938_664];
-const GL5_W: [f64; 5] = [0.236_926_885_056_189, 0.478_628_670_499_366, 0.568_888_888_888_889, 0.478_628_670_499_366, 0.236_926_885_056_189];
-
-fn s1_gauss(m: &Model, grid: &Grid) -> (f64, f64) {
     let mut m0: Model = *m;
     m0.kappa = 0.0;
     m0.tangent = false;
-    // tau0 = integral of W dz = integral of z W dt, five-point Gauss on each step.
-    let t0: f64 = Z0.ln();
-    let mut tau0: f64 = 0.0;
-    for i in 0..grid.n {
-        let tm: f64 = t0 + grid.dt * ((i as f64) + 0.5);
-        for q in 0..5 {
-            let z: f64 = (tm + 0.5 * grid.dt * GL5_X[q]).exp();
-            tau0 += 0.5 * grid.dt * GL5_W[q] * z * m.k * w_unit(z);
-        }
-    }
-    let v0: f64 = (-tau0).exp();
     let c: f64 = m.theta.cos();
     let s: f64 = m.theta.sin();
     let wr: f64 = std::f64::consts::SQRT_2 * c * s;
     let mut x0: Vek = [0.0; DIM];
     x0[I_NN] = grid.nodes[0].n_eq;
     x0[I_ONE] = 1.0;
-    for j in 0..5 {
-        x0[5 + j] = v0 * x0[j];
-    }
     let mut sink: Vec<f64> = Vec::new();
     let x: Vek = gauss_propagate(
-        12,
+        7,
         x0,
         grid,
         |co: &Coef| {
@@ -945,18 +923,17 @@ fn s1_gauss(m: &Model, grid: &Grid) -> (f64, f64) {
             for j in 0..5 {
                 for k in 0..5 {
                     big[j][k] = g[j][k];
-                    big[5 + j][5 + k] = g[j][k];
                 }
-                big[5 + j][5 + j] += w;
             }
-            big[10][I_S] = wr;
-            big[11][5 + I_S] = wr;
+            big[5][I_S] = wr;
+            big[6][I_S] = wr;
+            big[6][6] = -w;
             big
         },
         None,
         &mut sink,
     );
-    (x[10] - x[11], x[5 + I_ONE])
+    x[5] - x[6]
 }
 
 /// `S1` with its error estimate.

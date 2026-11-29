@@ -465,11 +465,7 @@ fn gauss_rule_matches_closed_forms_at_high_order() {
 fn s1_gauss_system_closes_and_agrees_with_the_midpoint_trapezoid() {
     let m: Model = density(10.0, 0.4, 0.0);
     let g: Grids = make_grids_gauss(1000);
-    for grid in [&g.g1, &g.g2, &g.g4].iter() {
-        let c: f64 = s1_end_check(&m, grid);
-        println!("S1 system: |v(Z1) - 1| = {:e} on {} steps", c, grid.n);
-        assert!(c < 1e-10, "{:e}", c);
-    }
+    // AMENDMENT 1: the carried-v bookkeeping check (|v(Z1) - 1|) went with the carried v.
     let sg: Converged = first_order_slope(&m, &g);
     let sm: Converged = first_order_slope(&m, &make_grids(4000));
     println!("S1: Gauss {:.12e} (estimate {:e}), midpoint-trapezoid {:.12e} (estimate {:e})", sg.value, sg.estimate, sm.value, sm.estimate);

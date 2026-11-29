@@ -2020,6 +2020,13 @@ mod tests {
     /// NON-VACUITY: the coarse world must actually run certified shards, and the fine world none.
     /// CONTROL: on a flat calm world the two paths agree to 1e-3 m (the instrument reads zero
     /// where there is nothing to read).
+    ///
+    /// READ 2026-11-29 (first run, opt-level 2): the stake FAILS, narrowly. Linf in metres at
+    /// frames 1, 8, 64, 128, 256, 448: 0.188, 0.187, 0.186, 0.178, 0.279, 0.101 (budget 0.25);
+    /// certified shards 64, 64, 56, 44, 12, 0; control 0. Two things the reviewer had wrong: the
+    /// shards DO decertify as the wave moves (64 down to 0 by the quarter period), and most of the
+    /// error (0.19 m) is the flat-mean overwrite at the first certification, not drift after it.
+    /// Sampled at six frames only, so 0.279 m is a lower bound on the peak.
     #[test]
     fn coarse_path_tracks_fine_path_on_a_standing_wave() {
         fn world(amp: f32, coarse: bool) -> KmWorld {

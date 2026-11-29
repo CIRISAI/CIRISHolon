@@ -365,6 +365,29 @@ pub struct Ledger {
     pub momentum: [f64; 3],
 }
 
+impl Ledger {
+    /// The ledger of one instant, or the first non-finite quantity named. This mirrors the
+    /// rule of `holon_closure::closure::LedgerRow::served` (a non-finite value is refused,
+    /// never stored); that type is not reused because its rows are the six closure
+    /// channels (presence, accommodation, ...) and a row cannot carry a kinetic energy.
+    pub fn record(potential_ev: f64, kinetic_ev: f64, virial_ev: f64, momentum: [f64; 3]) -> Result<Ledger, Refusal> {
+        let named = [
+            ("potential energy", potential_ev),
+            ("kinetic energy", kinetic_ev),
+            ("virial", virial_ev),
+            ("momentum x", momentum[0]),
+            ("momentum y", momentum[1]),
+            ("momentum z", momentum[2]),
+        ];
+        for (quantity, v) in named {
+            if !v.is_finite() {
+                return Err(Refusal::NonFinite { quantity });
+            }
+        }
+        Ok(Ledger { potential_ev, kinetic_ev, virial_ev, momentum })
+    }
+}
+
 /// A periodic cubic box of identical atoms under one `Potential`.
 pub struct SpeciesSim {
     pub pot: Potential,
@@ -380,10 +403,9 @@ pub struct SpeciesSim {
     pub fx: Vec<f64>,
     pub fy: Vec<f64>,
     pub fz: Vec<f64>,
-    /// Total potential energy, eV, at the current positions after `compute_forces`.
-    pub pot_energy: f64,
-    /// Sum over pairs of r_ij . F_ij, eV (the configurational virial), same time.
-    pub virial: f64,
+    /// Potential energy, kinetic energy, configurational virial and net momentum as of the
+    /// last force evaluation or integration step. Never holds a non-finite value.
+    pub ledger: Ledger,
     /// Atoms held fixed (no kick, no drift); used to melt one half of a slab.
     pub frozen: Vec<bool>,
     // scratch
@@ -438,8 +460,7 @@ impl SpeciesSim {
             fx: vec![0.0; n],
             fy: vec![0.0; n],
             fz: vec![0.0; n],
-            pot_energy: 0.0,
-            virial: 0.0,
+            ledger: Ledger::default(),
             frozen: vec![false; n],
             pairs: Vec::new(),
             nbrs: vec![Vec::new(); n],
@@ -563,7 +584,7 @@ impl SpeciesSim {
 
     /// Total (kinetic + potential) energy, eV. Call `compute_forces` first if positions changed.
     pub fn total_energy_ev(&self) -> f64 {
-        self.kinetic_energy_ev() + self.pot_energy
+        self.kinetic_energy_ev() + self.ledger.potential_ev
     }
 
     /// Kinetic temperature with 3N-3 degrees of freedom (momentum is conserved).
@@ -573,7 +594,7 @@ impl SpeciesSim {
     }
 
     pub fn pot_per_atom_ev(&self) -> f64 {
-        self.pot_energy / self.n as f64
+        self.ledger.potential_ev / self.n as f64
     }
 
     /// Potential energy per atom in kcal/mol (per molecule, for mW water).
@@ -731,7 +752,7 @@ impl SpeciesSim {
         rescale_mobile(&mut s, t_melt, 1.0);
         s.compute_forces();
         for _ in 0..melt_steps {
-            s.vv_step(dt_fs);
+            s.vv_step(dt_fs).expect("species_md: the slab melt produced a non-finite quantity");
             rescale_mobile(&mut s, t_melt, dt_fs / 100.0);
         }
         // release, and give the crystal half its own thermal velocities
@@ -778,7 +799,7 @@ impl SpeciesSim {
 
     /// Virial pressure, atm: (2 KE + W) / (3 V). Valid right after `compute_forces`.
     pub fn pressure_atm(&self) -> f64 {
-        (2.0 * self.kinetic_energy_ev() + self.virial) / (3.0 * self.volume_a3()) * EV_PER_A3_ATM
+        (2.0 * self.kinetic_energy_ev() + self.ledger.virial_ev) / (3.0 * self.volume_a3()) * EV_PER_A3_ATM
     }
 
     pub fn density_g_cm3(&self) -> f64 {
@@ -884,36 +905,51 @@ impl SpeciesSim {
         }
     }
 
-    /// Stub (committed with its test, before the code): forces and a ledger, refusing nothing.
+    /// Pairs, forces and the ledger at the current positions, or the refusal naming the
+    /// first non-finite quantity (the ledger is then left as it was).
     pub fn try_compute_forces(&mut self) -> Result<Ledger, Refusal> {
-        self.compute_forces();
-        Ok(Ledger::default())
-    }
-
-    /// Energy (into `pot_energy`), forces and virial at the current positions.
-    pub fn compute_forces(&mut self) {
         self.check_box();
         self.build_pairs_cells();
-        self.eval_forces();
+        self.eval_forces()?;
+        Ok(self.ledger)
     }
 
-    /// Forces, energy and virial from the pair list already in `self.pairs`.
-    fn eval_forces(&mut self) {
+    /// `try_compute_forces` for callers that treat a refusal as a bug: panics naming it.
+    pub fn compute_forces(&mut self) {
+        if let Err(r) = self.try_compute_forces() {
+            panic!("species_md refused: {r:?}");
+        }
+    }
+
+    /// Forces on the pair list already in `self.pairs`; stores the ledger or refuses.
+    fn eval_forces(&mut self) -> Result<(), Refusal> {
         self.fx.iter_mut().for_each(|v| *v = 0.0);
         self.fy.iter_mut().for_each(|v| *v = 0.0);
         self.fz.iter_mut().for_each(|v| *v = 0.0);
-        match self.pot {
+        let (pot, virial) = match self.pot {
             Potential::StillingerWeber { eps_kcal, sigma_ang, lambda, a_cut, big_a, big_b, gamma, cos_theta0 } => {
                 self.forces_sw(eps_kcal / KCAL_PER_EV, sigma_ang, lambda, a_cut, big_a, big_b, gamma, cos_theta0)
             }
             Potential::SuttonChen { eps_ev, a_ang, n, m, c, r_cut_ang, taper_frac } => {
                 self.forces_sc(eps_ev, a_ang, n, m, c, r_cut_ang * (1.0 - taper_frac), r_cut_ang)
             }
-        }
+        };
+        self.seal(pot, virial)
+    }
+
+    /// Net linear momentum, amu A / fs.
+    fn momentum(&self) -> [f64; 3] {
+        [self.vx.iter().sum::<f64>() * self.mass_amu, self.vy.iter().sum::<f64>() * self.mass_amu, self.vz.iter().sum::<f64>() * self.mass_amu]
+    }
+
+    /// Record the ledger from the given potential energy and virial and the current motion.
+    fn seal(&mut self, pot: f64, virial: f64) -> Result<(), Refusal> {
+        self.ledger = Ledger::record(pot, self.kinetic_energy_ev(), virial, self.momentum())?;
+        Ok(())
     }
 
     #[inline]
-    fn add_pair_force(&mut self, i: usize, j: usize, dx: f64, dy: f64, dz: f64, r: f64, de_dr: f64) {
+    fn add_pair_force(&mut self, i: usize, j: usize, dx: f64, dy: f64, dz: f64, r: f64, de_dr: f64) -> f64 {
         // F_i = +dE/dr * e_ij, F_j = -dE/dr * e_ij; virial r.F_j = -r dE/dr
         let (ex, ey, ez) = (dx / r, dy / r, dz / r);
         self.fx[i] += de_dr * ex;
@@ -922,13 +958,12 @@ impl SpeciesSim {
         self.fx[j] -= de_dr * ex;
         self.fy[j] -= de_dr * ey;
         self.fz[j] -= de_dr * ez;
-        self.virial -= r * de_dr;
+        -r * de_dr
     }
 
     #[allow(clippy::too_many_arguments)]
-    fn forces_sc(&mut self, eps: f64, a: f64, n: f64, m: f64, c: f64, r_on: f64, rc: f64) {
-        let mut pot = 0.0;
-        self.virial = 0.0;
+    fn forces_sc(&mut self, eps: f64, a: f64, n: f64, m: f64, c: f64, r_on: f64, rc: f64) -> (f64, f64) {
+        let (mut pot, mut w) = (0.0, 0.0);
         self.rho.iter_mut().for_each(|v| *v = 0.0);
         for k in 0..self.pairs.len() {
             let (i, j, _, _, _, r) = self.pairs[k];
@@ -955,16 +990,15 @@ impl SpeciesSim {
             let d_rep = dsw * rep - sw * n * rep / r;
             let d_den = dsw * den - sw * m * den / r;
             let de_dr = eps * (d_rep - 0.5 * c * d_den * (inv_sqrt[i] + inv_sqrt[j]));
-            self.add_pair_force(i, j, dx, dy, dz, r, de_dr);
+            w += self.add_pair_force(i, j, dx, dy, dz, r, de_dr);
         }
         self.inv_sqrt = inv_sqrt;
-        self.pot_energy = pot;
+        (pot, w)
     }
 
     #[allow(clippy::too_many_arguments)]
-    fn forces_sw(&mut self, eps: f64, sigma: f64, lambda: f64, a_cut: f64, big_a: f64, big_b: f64, gamma: f64, cos0: f64) {
-        let mut pot = 0.0;
-        self.virial = 0.0;
+    fn forces_sw(&mut self, eps: f64, sigma: f64, lambda: f64, a_cut: f64, big_a: f64, big_b: f64, gamma: f64, cos0: f64) -> (f64, f64) {
+        let (mut pot, mut w) = (0.0, 0.0);
         for v in self.nbrs.iter_mut() {
             v.clear();
         }
@@ -981,7 +1015,7 @@ impl SpeciesSim {
             let poly = big_b * s4 - 1.0;
             pot += eps * big_a * poly * e;
             let de_dr = eps * big_a * (-4.0 * big_b * s4 / r * e + poly * e * (-sigma / (q * q)));
-            self.add_pair_force(iu, ju, dx, dy, dz, r, de_dr);
+            w += self.add_pair_force(iu, ju, dx, dy, dz, r, de_dr);
         }
         // three-body, centred on each atom
         let nbrs = std::mem::take(&mut self.nbrs);
@@ -1021,12 +1055,12 @@ impl SpeciesSim {
                     self.fx[i] -= fa[0] + fb[0];
                     self.fy[i] -= fa[1] + fb[1];
                     self.fz[i] -= fa[2] + fb[2];
-                    self.virial += ax * fa[0] + ay * fa[1] + az * fa[2] + bx * fb[0] + by * fb[1] + bz * fb[2];
+                    w += ax * fa[0] + ay * fa[1] + az * fa[2] + bx * fb[0] + by * fb[1] + bz * fb[2];
                 }
             }
         }
         self.nbrs = nbrs;
-        self.pot_energy = pot;
+        (pot, w)
     }
 
     fn kick(&mut self, half_dt_fs: f64) {
@@ -1053,11 +1087,12 @@ impl SpeciesSim {
     }
 
     /// One velocity-Verlet step; forces must be current on entry and are current on exit.
-    fn vv_step(&mut self, dt: f64) {
+    fn vv_step(&mut self, dt: f64) -> Result<(), Refusal> {
         self.kick(0.5 * dt);
         self.drift(dt);
-        self.compute_forces();
+        let led = self.try_compute_forces()?;
         self.kick(0.5 * dt);
+        self.seal(led.potential_ev, led.virial_ev)
     }
 
     /// `steps` velocity-Verlet steps of `dt_fs` in the given ensemble. The thermostat and
@@ -1069,10 +1104,10 @@ impl SpeciesSim {
     ///   scaled by mu = (1 - (dt/tau_p) beta (P0 - P))^(1/3) from the virial pressure, with
     ///   `beta_per_gpa` a compressibility guess (1 / bulk modulus in GPa) that only sets the
     ///   relaxation speed, not the result; forces are recomputed after the rescale.
-    pub fn step(&mut self, dt_fs: f64, steps: usize, ensemble: Ensemble) {
-        self.compute_forces();
+    pub fn step(&mut self, dt_fs: f64, steps: usize, ensemble: Ensemble) -> Result<(), Refusal> {
+        self.try_compute_forces()?;
         for _ in 0..steps {
-            self.vv_step(dt_fs);
+            self.vv_step(dt_fs)?;
             match ensemble {
                 Ensemble::Nve => {}
                 Ensemble::Nvt { target_k, tau_fs } => self.berendsen_t(dt_fs, target_k, tau_fs),
@@ -1086,10 +1121,11 @@ impl SpeciesSim {
                         self.y[i] *= mu;
                         self.z[i] *= mu;
                     }
-                    self.compute_forces();
+                    self.try_compute_forces()?;
                 }
             }
         }
+        Ok(())
     }
 
     fn berendsen_t(&mut self, dt: f64, target: f64, tau: f64) {
@@ -1193,11 +1229,11 @@ mod tests {
                     let orig = unsafe { *p };
                     unsafe { *p = orig + h };
                     s.compute_forces();
-                    let ep = s.pot_energy;
+                    let ep = s.ledger.potential_ev;
                     let p = get(&mut s);
                     unsafe { *p = orig - h };
                     s.compute_forces();
-                    let em = s.pot_energy;
+                    let em = s.ledger.potential_ev;
                     let p = get(&mut s);
                     unsafe { *p = orig };
                     let fd = -(ep - em) / (2.0 * h);
@@ -1263,7 +1299,7 @@ mod tests {
         let e0 = s.total_energy_ev();
         let mut worst = 0.0f64;
         for _ in 0..(steps / 100) {
-            s.step(dt, 100, Ensemble::Nve);
+            s.step(dt, 100, Ensemble::Nve).unwrap();
             worst = worst.max((s.total_energy_ev() - e0).abs());
         }
         let _ = t0;
@@ -1323,7 +1359,7 @@ mod tests {
             m.z.clone(),
         );
         s.compute_forces();
-        let e_kcal = s.pot_energy * KCAL_PER_EV;
+        let e_kcal = s.ledger.potential_ev * KCAL_PER_EV;
         let rel = ((e_kcal - m.pot_kcal) / m.pot_kcal).abs();
         eprintln!(
             "n {} box {:.4} A: SpeciesSim {:.6} kcal/mol, MwSim.pot_kcal {:.6}, rel diff {:.2e} (stake 1e-6)",
@@ -1341,7 +1377,7 @@ mod tests {
             m.z.clone(),
         );
         s2.compute_forces();
-        let e2 = s2.pot_energy * KCAL_PER_EV;
+        let e2 = s2.ledger.potential_ev * KCAL_PER_EV;
         eprintln!(
             "after probe_step (stale by the box rescale): SpeciesSim {:.6} vs pot_kcal {:.6}, rel {:.2e}",
             e2,
@@ -1501,11 +1537,11 @@ mod tests {
         let cells = 5; // 500 atoms, box 5a >= 2 r_cut = 4a with room for the barostat
         let mut s = SpeciesSim::fcc(pot, mass, cells, a0, t_k, 5);
         let (tau_t, tau_p) = (100.0, 1000.0);
-        s.step(dt, 1000, Ensemble::Npt { target_k: t_k, tau_fs: tau_t, target_atm: 1.0, tau_p_fs: tau_p, beta_per_gpa: 1.0 / b_gpa });
+        s.step(dt, 1000, Ensemble::Npt { target_k: t_k, tau_fs: tau_t, target_atm: 1.0, tau_p_fs: tau_p, beta_per_gpa: 1.0 / b_gpa }).unwrap();
         let snap = s.snapshot();
         let (mut rho_sum, mut rho_n) = (0.0, 0);
         for block in 0..6 {
-            s.step(dt, 250, Ensemble::Npt { target_k: t_k, tau_fs: tau_t, target_atm: 1.0, tau_p_fs: tau_p, beta_per_gpa: 1.0 / b_gpa });
+            s.step(dt, 250, Ensemble::Npt { target_k: t_k, tau_fs: tau_t, target_atm: 1.0, tau_p_fs: tau_p, beta_per_gpa: 1.0 / b_gpa }).unwrap();
             rho_sum += s.density_g_cm3();
             rho_n += 1;
             eprintln!(
@@ -1559,7 +1595,7 @@ mod tests {
         let d = ((s.density_g_cm3() - m.density_g_cm3()) / m.density_g_cm3()).abs();
         let coh_mine = s.pot_per_atom_kcal();
         let coh_mw = m.pot_kcal / m.n as f64;
-        let w_mine = s.virial * KCAL_PER_EV;
+        let w_mine = s.ledger.virial_ev * KCAL_PER_EV;
         let w_mw = m.virial_kcal;
         eprintln!("density {:.6} vs {:.6} (rel {d:.1e}); cohesive {coh_mine:.6} vs {coh_mw:.6} kcal/mol/molecule; virial {w_mine:.4} vs {w_mw:.4} kcal/mol", s.density_g_cm3(), m.density_g_cm3());
         assert!(d < 1e-6);
@@ -1577,9 +1613,9 @@ mod tests {
         let pot = Potential::sc_silver();
         let mut s = SpeciesSim::fcc(pot, 107.8682, 5, 4.09, t_k, 3);
         let dt = if t_k > 1000.0 { 3.0 } else { 5.0 };
-        s.step(dt, steps, Ensemble::Npt { target_k: t_k, tau_fs: 100.0, target_atm: 1.0, tau_p_fs: 1000.0, beta_per_gpa: 0.01 });
+        s.step(dt, steps, Ensemble::Npt { target_k: t_k, tau_fs: 100.0, target_atm: 1.0, tau_p_fs: 1000.0, beta_per_gpa: 0.01 }).unwrap();
         let snap = s.snapshot();
-        s.step(dt, steps, Ensemble::Npt { target_k: t_k, tau_fs: 100.0, target_atm: 1.0, tau_p_fs: 1000.0, beta_per_gpa: 0.01 });
+        s.step(dt, steps, Ensemble::Npt { target_k: t_k, tau_fs: 100.0, target_atm: 1.0, tau_p_fs: 1000.0, beta_per_gpa: 0.01 }).unwrap();
         let msd = s.msd_from(&snap);
         (s, msd)
     }
@@ -1704,12 +1740,12 @@ mod tests {
             for (label, mut s) in configs {
                 s.build_pairs_all();
                 let mut reference = s.pairs.clone();
-                s.eval_forces();
-                let (e_ref, v_ref) = (s.pot_energy, s.virial);
+                s.eval_forces().unwrap();
+                let (e_ref, v_ref) = (s.ledger.potential_ev, s.ledger.virial_ev);
                 let f_ref: Vec<[f64; 3]> = (0..s.n).map(|i| [s.fx[i], s.fy[i], s.fz[i]]).collect();
                 s.build_pairs_cells();
                 let mut cells = s.pairs.clone();
-                s.eval_forces();
+                s.eval_forces().unwrap();
                 reference.sort_by_key(|p| (p.0, p.1));
                 cells.sort_by_key(|p| (p.0, p.1));
                 assert_eq!(reference.len(), cells.len(), "{name} {label}: pair count");
@@ -1720,7 +1756,7 @@ mod tests {
                         assert!((u - v).abs() < 1e-12, "{name} {label}: displacement differs");
                     }
                 }
-                let e_rel = ((s.pot_energy - e_ref) / e_ref).abs();
+                let e_rel = ((s.ledger.potential_ev - e_ref) / e_ref).abs();
                 let fscale = f_ref.iter().flat_map(|f| f.iter()).fold(0.0f64, |m, v| m.max(v.abs()));
                 let mut f_worst = 0.0f64;
                 for i in 0..s.n {
@@ -1728,7 +1764,7 @@ mod tests {
                         f_worst = f_worst.max((v - f_ref[i][c]).abs() / (f_ref[i][c].abs() + fscale));
                     }
                 }
-                let v_rel = ((s.virial - v_ref) / v_ref).abs();
+                let v_rel = ((s.ledger.virial_ev - v_ref) / v_ref).abs();
                 eprintln!("{name} {label}: {} pairs, energy rel {e_rel:.1e}, force worst {f_worst:.1e}, virial rel {v_rel:.1e} (stake 1e-12)", cells.len());
                 assert!(e_rel < 1e-12 && f_worst < 1e-12 && v_rel < 1e-12, "{name} {label}");
             }
@@ -1752,8 +1788,8 @@ mod tests {
             let mut ok = test_config(name, pot, mass);
             ok.set_temperature(300.0, 3);
             let led = ok.try_compute_forces().expect("healthy configuration");
-            assert_eq!(led.potential_ev, ok.pot_energy);
-            assert_eq!(led.virial_ev, ok.virial);
+            assert_eq!(led.potential_ev, ok.ledger.potential_ev);
+            assert_eq!(led.virial_ev, ok.ledger.virial_ev);
             assert!((led.kinetic_ev - ok.kinetic_energy_ev()).abs() <= 1e-12 * led.kinetic_ev.abs());
             let pmax = led.momentum.iter().fold(0.0f64, |m, v| m.max(v.abs()));
             eprintln!("{name}: healthy ledger PE {:.6} KE {:.6} W {:.6} eV, |P| max {pmax:.1e}", led.potential_ev, led.kinetic_ev, led.virial_ev);

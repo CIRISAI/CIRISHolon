@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>CIRISHolon · 1 km³ Water Cube (holon-draw WebGL2 · FSD-W1)</title>
+  <style>
+    :root {
+      --bg: #0b1319;
+      --panel: rgba(11, 20, 28, 0.84);
+      --border: rgba(130, 195, 240, 0.24);
+      --ink: #e8f3fa;
+      --muted: #8fb0c7;
+      --accent: #4ec3f7;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-user-select: none; user-select: none;
+    }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+
+    /* Single-line top telemetry strip */
+    #hud-top {
+      position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px;
+      padding: 7px 14px; border-radius: 10px;
+      background: var(--panel); border: 1px solid var(--border);
+      backdrop-filter: blur(8px); font-size: 12px; font-variant-numeric: tabular-nums;
+      max-width: calc(100vw - 20px); pointer-events: auto;
+    }
+    #hud-top a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .pill { color: var(--muted); }
+    .pill b { color: var(--ink); font-weight: 600; }
+    #phase-badge {
+      padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11px;
+      background: rgba(78, 195, 247, 0.2); color: #8ee0ff; border: 1px solid rgba(78, 195, 247, 0.45);
+    }
+
+    /* Compact bottom FSD-W1 control dock (zero scrolling drawer) */
+    #hud-dock {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 10px 14px; border-radius: 12px;
+      background: var(--panel); border: 1px solid var(--border);
+      backdrop-filter: blur(10px); width: min(980px, calc(100vw - 20px));
+    }
+    .row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between;
+    }
+    .ctrl {
+      display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted);
+      min-width: 155px; flex: 1 1 155px;
+    }
+    .ctrl label { white-space: nowrap; min-width: 54px; }
+    .ctrl input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .ctrl .val { color: var(--ink); font-variant-numeric: tabular-nums; min-width: 56px; text-align: right; font-weight: 600; }
+    .btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    button, select {
+      background: rgba(255, 255, 255, 0.08); color: var(--ink);
+      border: 1px solid var(--border); border-radius: 7px;
+      padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    button:hover, select:hover { background: rgba(78, 195, 247, 0.22); border-color: var(--accent); }
+    button.active { background: rgba(78, 195, 247, 0.32); border-color: var(--accent); color: #fff; }
+    #err {
+      position: fixed; inset: 0; display: none; place-items: center;
+      padding: 24px; text-align: center; background: var(--bg); color: #ff9c9c;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="err"></div>
+
+  <div id="hud-top">
+    <a href="../" title="Back to CIRISHolon demos">← CIRISHolon</a>
+    <span class="pill">Scale: <b id="s-scale">1 km³ cube (500 Mt H₂O)</b></span>
+    <span id="phase-badge">LIQUID</span>
+    <span class="pill">T: <b id="s-temp">300.0 K</b></span>
+    <span class="pill">P: <b id="s-press">1.0 atm</b> <span id="s-tboil">(boil 373 K)</span></span>
+    <span class="pill">g: <b id="s-grav">1.0 G</b></span>
+    <span class="pill" id="s-metric">Ice <b>0%</b> · Vapor <b>0.0 m</b></span>
+    <span class="pill"><b id="s-fps">60</b> fps</span>
+  </div>
+
+  <div id="hud-dock">
+    <div class="row">
+      <div class="ctrl">
+        <label>Temp</label>
+        <input id="sl-temp" type="range" min="160" max="580" step="1" value="300" />
+        <span class="val" id="v-temp">300 K</span>
+      </div>
+      <div class="ctrl">
+        <label>Pressure</label>
+        <input id="sl-press" type="range" min="-1" max="2" step="0.02" value="0" />
+        <span class="val" id="v-press">1.0 atm</span>
+      </div>
+      <div class="ctrl">
+        <label>Time</label>
+        <input id="sl-speed" type="range" min="0.05" max="10" step="0.05" value="1" />
+        <span class="val" id="v-speed">1.0×</span>
+      </div>
+      <div class="ctrl">
+        <label>Gravity</label>
+        <input id="sl-grav" type="range" min="0" max="3" step="0.05" value="1" />
+        <span class="val" id="v-grav">1.00 G</span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="ctrl">
+        <label>Tilt X</label>
+        <input id="sl-tx" type="range" min="-35" max="35" step="1" value="0" />
+        <span class="val" id="v-tx">0°</span>
+      </div>
+      <div class="ctrl">
+        <label>Tilt Y</label>
+        <input id="sl-ty" type="range" min="-35" max="35" step="1" value="0" />
+        <span class="val" id="v-ty">0°</span>
+      </div>
+      <div class="ctrl">
+        <label>Zoom</label>
+        <input id="sl-zoom" type="range" min="0" max="1" step="0.005" value="0.18" />
+        <span class="val" id="v-zoom">1 km</span>
+      </div>
+      <div class="btns">
+        <button id="b-freeze">❄ Freeze</button>
+        <button id="b-thaw">☀ Thaw</button>
+        <button id="b-liquid">💧 Liquid</button>
+        <button id="b-boil">♨ Boil</button>
+        <button id="b-slosh">🌊 Slosh</button>
+        <button id="b-pause">⏸</button>
+        <select id="sel-n" title="Molecules when zoomed in">
+          <option value="512">512 H₂O (1.5k atoms)</option>
+          <option value="1000" selected>1,000 H₂O (3k atoms)</option>
+          <option value="2000">2,000 H₂O (6k atoms)</option>
+          <option value="4096">4,096 H₂O (12k atoms)</option>
+        </select>
+        <button id="b-reset">↺ Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createDrawer } from "../holon-draw/draw.js";
+
+    const $ = (id) => document.getElementById(id);
+    const canvas = $("c");
+    const fail = (msg) => { $("err").style.display = "grid"; $("err").textContent = msg; };
+
+    const gl = canvas.getContext("webgl2", { antialias: true }) || canvas.getContext("webgl", { antialias: true });
+    if (!gl) { fail("WebGL is not available in this browser."); throw new Error("No WebGL"); }
+
+    const DPR = Math.min(2, window.devicePixelRatio || 1);
+    const drawer = createDrawer(gl, {});
+
+    // Load our shared SIMD128 holon_render.wasm (zero duplicate binaries!)
+    const wasmResp = await fetch("../workbench/holon_render.wasm");
+    if (!wasmResp.ok) { fail("Failed to fetch holon_render.wasm (" + wasmResp.status + ")"); throw new Error("fetch"); }
+    const { instance } = await WebAssembly.instantiate(await wasmResp.arrayBuffer(), {});
+    const w = instance.exports;
+
+    // Initialize 1 km × 1 km × 1 km cube immediately on load!
+    w.holon_km_enable(300.0);
+    w.holon_km_slosh(2.2, 1.3);
+
+    const state = {
+      yaw: 0.72,
+      pitch: 0.44,
+      zoom: 0.18, // 0..0.64 = 1 km³ cube, 0.65..1.0 = live mW H₂O molecules
+      paused: false,
+      tempK: 300.0,
+      pressAtm: 1.0,
+      speed: 1.0,
+      gravG: 1.0,
+      tiltX: 0.0,
+      tiltY: 0.0,
+      molN: 1000,
+      inMolecules: false,
+      lastMs: performance.now(),
+      fpsSmooth: 60,
+    };
+
+    // ---- 52-byte holon-draw instance packer (world z is up) ----
+    const STRIDE = 52;
+    function makeBuf(maxCount) {
+      const ab = new ArrayBuffer(maxCount * STRIDE);
+      return { bytes: new Uint8Array(ab), dv: new DataView(ab), count: 0 };
+    }
+    function pushInst(buf, x, y, z, sx, sy, sz, ax, ay, az, angle, r, g, b, a, kind, variant = 0) {
+      const o = buf.count * STRIDE;
+      const dv = buf.dv;
+      dv.setFloat32(o + 0, x, true);
+      dv.setFloat32(o + 4, y, true);
+      dv.setFloat32(o + 8, z, true);
+      dv.setFloat32(o + 12, sx, true);
+      dv.setFloat32(o + 16, sy, true);
+      dv.setFloat32(o + 20, sz, true);
+      dv.setFloat32(o + 24, ax, true);
+      dv.setFloat32(o + 28, ay, true);
+      dv.setFloat32(o + 32, az, true);
+      dv.setFloat32(o + 36, angle, true);
+      buf.bytes[o + 40] = r;
+      buf.bytes[o + 41] = g;
+      buf.bytes[o + 42] = b;
+      buf.bytes[o + 43] = a;
+      dv.setUint32(o + 44, 0, true);
+      buf.bytes[o + 48] = kind;
+      buf.bytes[o + 49] = 0;
+      buf.bytes[o + 50] = 0;
+      buf.bytes[o + 51] = variant;
+      buf.count++;
+    }
+
+    // Pre-allocated GPU batch buffers (zero per-frame allocations!)
+    const waterBoxes = makeBuf(1024);
+    const iceBoxes = makeBuf(1024);
+    const vaporSpheres = makeBuf(1024);
+    const wireLines = makeBuf(32);
+    const molSpheres = makeBuf(12288); // up to 4,096 O + 8,192 H = 12,288 lit 3D spheres!
+
+    // ---- Camera VP matrix (column-major Float32Array(16), world Z is up) ----
+    const vp = new Float32Array(16);
+    function buildVP(yaw, pitch, dist, cx, cy, cz, aspect, tiltXRad, tiltYRad) {
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const ex = cx + dist * cp * Math.cos(yaw);
+      const ey = cy + dist * cp * Math.sin(yaw);
+      const ez = cz + dist * sp;
+
+      // View basis (right-handed, Z up)
+      let fx = cx - ex, fy = cy - ey, fz = cz - ez;
+      const fl = Math.hypot(fx, fy, fz) || 1;
+      fx /= fl; fy /= fl; fz /= fl;
+      let rx = fy * 1 - fz * 0, ry = fz * 0 - fx * 1, rz = fx * 0 - fy * 0;
+      // cross(f, [0,0,1]) = (fy, -fx, 0)
+      rx = fy; ry = -fx; rz = 0;
+      const rl = Math.hypot(rx, ry, rz) || 1;
+      rx /= rl; ry /= rl;
+      // u = cross(r, f)
+      const ux = ry * fz - rz * fy;
+      const uy = rz * fx - rx * fz;
+      const uz = rx * fy - ry * fx;
+
+      // Perspective (fov = 42 deg)
+      const fov = 42 * Math.PI / 180;
+      const f = 1 / Math.tan(fov * 0.5);
+      const near = 0.2, far = 200;
+      const nf = 1 / (near - far);
+
+      // View matrix M_v
+      const v0 = rx, v4 = ry, v8 = rz, v12 = -(rx * ex + ry * ey + rz * ez);
+      const v1 = ux, v5 = uy, v9 = uz, v13 = -(ux * ex + uy * ey + uz * ez);
+      const v2 = -fx, v6 = -fy, v10 = -fz, v14 = (fx * ex + fy * ey + fz * ez);
+
+      // Optional cube tilt model matrix around (cx, cy, cz)
+      const ctx = Math.cos(tiltXRad), stx = Math.sin(tiltXRad);
+      const cty = Math.cos(tiltYRad), sty = Math.sin(tiltYRad);
+      // R = Ry(tiltX) * Rx(tiltY)
+      const r00 = ctx, r01 = stx * sty, r02 = stx * cty;
+      const r10 = 0,   r11 = cty,       r12 = -sty;
+      const r20 = -stx, r21 = ctx * sty, r22 = ctx * cty;
+      // Translate to center, rotate, translate back: p' = R*(p - c) + c
+      const tx = cx - (r00 * cx + r01 * cy + r02 * cz);
+      const ty = cy - (r10 * cx + r11 * cy + r12 * cz);
+      const tz = cz - (r20 * cx + r21 * cy + r22 * cz);
+
+      // MV = V * M
+      const mv0  = v0 * r00 + v4 * r10 + v8  * r20;
+      const mv1  = v1 * r00 + v5 * r10 + v9  * r20;
+      const mv2  = v2 * r00 + v6 * r10 + v10 * r20;
+      const mv4  = v0 * r01 + v4 * r11 + v8  * r21;
+      const mv5  = v1 * r01 + v5 * r11 + v9  * r21;
+      const mv6  = v2 * r01 + v6 * r11 + v10 * r21;
+      const mv8  = v0 * r02 + v4 * r12 + v8  * r22;
+      const mv9  = v1 * r02 + v5 * r12 + v9  * r22;
+      const mv10 = v2 * r02 + v6 * r12 + v10 * r22;
+      const mv12 = v0 * tx  + v4 * ty  + v8  * tz  + v12;
+      const mv13 = v1 * tx  + v5 * ty  + v9  * tz  + v13;
+      const mv14 = v2 * tx  + v6 * ty  + v10 * tz  + v14;
+
+      const p0 = f / aspect, p5 = f, p10 = (far + near) * nf, p14 = 2 * far * near * nf;
+      vp[0] = p0 * mv0;  vp[1] = p5 * mv1;  vp[2] = p10 * mv2;  vp[3] = -mv2;
+      vp[4] = p0 * mv4;  vp[5] = p5 * mv5;  vp[6] = p10 * mv6;  vp[7] = -mv6;
+      vp[8] = p0 * mv8;  vp[9] = p5 * mv9;  vp[10] = p10 * mv10; vp[11] = -mv10;
+      vp[12] = p0 * mv12; vp[13] = p5 * mv13; vp[14] = p10 * mv14 + p14; vp[15] = -mv14;
+    }
+
+    function addCubeWireframe(buf, x0, x1, y0, y1, z0, z1, r, g, b, a, width) {
+      const pts = [
+        [x0,y0,z0],[x1,y0,z0],[x0,y1,z0],[x1,y1,z0],
+        [x0,y0,z1],[x1,y0,z1],[x0,y1,z1],[x1,y1,z1],
+      ];
+      const ed = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+      for (const [i, j] of ed) {
+        pushInst(buf, pts[i][0], pts[i][1], pts[i][2], width, 0, 0,
+                 pts[j][0], pts[j][1], pts[j][2], 0, r, g, b, a, 2, 0);
+      }
+    }
+
+    function syncPhysicsControls() {
+      w.holon_km_set_temp(state.tempK);
+      w.holon_km_set_pressure(state.pressAtm);
+      w.holon_km_set_speed(state.speed);
+      w.holon_km_set_gravity(state.gravG);
+      w.holon_km_set_tilt(state.tiltX * Math.PI / 180, state.tiltY * Math.PI / 180);
+      if (w.holon_mw_active() === 1) {
+        w.holon_mw_set_temp(state.tempK);
+        const tBoil = w.holon_km_t_boil();
+        w.holon_mw_set_box_scale(state.tempK > tBoil ? 1.85 : Math.max(0.92, Math.min(1.3, Math.pow(1 / state.pressAtm, 0.06))));
+      }
+    }
+
+    function setZoom(z) {
+      state.zoom = Math.max(0, Math.min(1, z));
+      $("sl-zoom").value = state.zoom.toFixed(3);
+      const wantMol = state.zoom >= 0.65;
+      if (wantMol && !state.inMolecules) {
+        state.inMolecules = true;
+        w.holon_km_zoom_to_mw(state.molN);
+        syncPhysicsControls();
+      } else if (!wantMol && state.inMolecules) {
+        state.inMolecules = false;
+        w.holon_mw_disable();
+      }
+      $("v-zoom").textContent = state.inMolecules ? "3 Å–4 nm" : `${Math.round(1000 * Math.pow(0.05, state.zoom / 0.65))} m`;
+    }
+
+    // ---- Pointer orbit + wheel zoom ----
+    let drag = null;
+    canvas.addEventListener("pointerdown", (e) => {
+      canvas.setPointerCapture(e.pointerId);
+      drag = { x: e.clientX, y: e.clientY };
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      state.yaw -= (e.clientX - drag.x) * 0.006;
+      state.pitch = Math.max(-1.35, Math.min(1.45, state.pitch + (e.clientY - drag.y) * 0.006));
+      drag.x = e.clientX; drag.y = e.clientY;
+    });
+    const endDrag = () => { drag = null; };
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      setZoom(state.zoom - e.deltaY * 0.0005);
+    }, { passive: false });
+
+    // ---- HUD bindings ----
+    const setTemp = (t) => {
+      state.tempK = t;
+      $("sl-temp").value = t;
+      $("v-temp").textContent = `${Math.round(t)} K`;
+      syncPhysicsControls();
+    };
+    $("sl-temp").addEventListener("input", (e) => setTemp(Number(e.target.value)));
+    $("sl-press").addEventListener("input", (e) => {
+      state.pressAtm = Math.pow(10, Number(e.target.value));
+      $("v-press").textContent = state.pressAtm < 10 ? `${state.pressAtm.toFixed(2)} atm` : `${state.pressAtm.toFixed(0)} atm`;
+      syncPhysicsControls();
+    });
+    $("sl-speed").addEventListener("input", (e) => {
+      state.speed = Number(e.target.value);
+      $("v-speed").textContent = `${state.speed.toFixed(2)}×`;
+      syncPhysicsControls();
+    });
+    $("sl-grav").addEventListener("input", (e) => {
+      state.gravG = Number(e.target.value);
+      $("v-grav").textContent = `${state.gravG.toFixed(2)} G`;
+      syncPhysicsControls();
+    });
+    $("sl-tx").addEventListener("input", (e) => {
+      state.tiltX = Number(e.target.value);
+      $("v-tx").textContent = `${state.tiltX}°`;
+      syncPhysicsControls();
+    });
+    $("sl-ty").addEventListener("input", (e) => {
+      state.tiltY = Number(e.target.value);
+      $("v-ty").textContent = `${state.tiltY}°`;
+      syncPhysicsControls();
+    });
+    $("sl-zoom").addEventListener("input", (e) => setZoom(Number(e.target.value)));
+    $("sel-n").addEventListener("change", (e) => {
+      state.molN = parseInt(e.target.value, 10) || 1000;
+      if (state.inMolecules) { w.holon_km_zoom_to_mw(state.molN); syncPhysicsControls(); }
+    });
+    $("b-freeze").addEventListener("click", () => setTemp(205));
+    $("b-thaw").addEventListener("click", () => setTemp(290));
+    $("b-liquid").addEventListener("click", () => setTemp(300));
+    $("b-boil").addEventListener("click", () => setTemp(500));
+    $("b-slosh").addEventListener("click", () => {
+      if (state.inMolecules) setZoom(0.18);
+      w.holon_km_slosh(9.0, 5.5);
+    });
+    $("b-pause").addEventListener("click", () => {
+      state.paused = !state.paused;
+      $("b-pause").textContent = state.paused ? "▶" : "⏸";
+      $("b-pause").classList.toggle("active", state.paused);
+    });
+    $("b-reset").addEventListener("click", () => {
+      state.tiltX = 0; state.tiltY = 0; state.gravG = 1.0; state.pressAtm = 1.0; state.speed = 1.0;
+      $("sl-tx").value = 0; $("v-tx").textContent = "0°";
+      $("sl-ty").value = 0; $("v-ty").textContent = "0°";
+      $("sl-grav").value = 1; $("v-grav").textContent = "1.00 G";
+      $("sl-press").value = 0; $("v-press").textContent = "1.0 atm";
+      $("sl-speed").value = 1; $("v-speed").textContent = "1.0×";
+      setTemp(300);
+      w.holon_km_enable(300.0);
+      w.holon_km_slosh(2.2, 1.3);
+      if (state.inMolecules) w.holon_km_zoom_to_mw(state.molN);
+    });
+
+    const PHASE_NAMES = ["UNRESOLVED", "VAPOR / GAS", "LIQUID", "SUPERCOOLED", "ICE CRYSTAL"];
+    const viewport = [0, 0, 0, 0];
+    const drawOpts = { viewport };
+
+    function frame(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - state.lastMs) / 1000));
+      state.lastMs = now;
+      state.fpsSmooth = 0.9 * state.fpsSmooth + 0.1 * (1 / dt);
+
+      if (!state.paused) {
+        w.holon_km_step(dt);
+        if (state.inMolecules) {
+          const nMw = w.holon_mw_count();
+          const baseSub = nMw <= 512 ? 6 : (nMw <= 1000 ? 3 : (nMw <= 2000 ? 2 : 1));
+          const sub = Math.max(1, Math.min(12, Math.round(baseSub * Math.sqrt(state.speed))));
+          w.holon_mw_step(sub);
+        }
+      }
+
+      const W = Math.max(1, (canvas.clientWidth * DPR) | 0);
+      const H = Math.max(1, (canvas.clientHeight * DPR) | 0);
+      if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+      viewport[2] = W; viewport[3] = H;
+      gl.viewport(0, 0, W, H);
+      gl.clearColor(0.045, 0.075, 0.105, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+      const batches = [];
+      const tBoil = w.holon_km_t_boil();
+
+      if (!state.inMolecules) {
+        // ---- TIER 1+2: 1 km × 1 km × 1 km HALF-WATER / HALF-AIR CUBE (holon-draw WebGL2!) ----
+        const dist = 26 * Math.pow(0.32, state.zoom / 0.65);
+        buildVP(state.yaw, state.pitch, dist, 0, 0, 5.0, W / H,
+                state.tiltX * Math.PI / 180, state.tiltY * Math.PI / 180);
+
+        const gn = w.holon_km_grid_n();
+        const cellW = 10.0 / gn;
+        waterBoxes.count = 0;
+        iceBoxes.count = 0;
+        vaporSpheres.count = 0;
+        wireLines.count = 0;
+
+        for (let iz = 0; iz < gn; iz++) {
+          const wy = -5.0 + (iz + 0.5) * cellW;
+          for (let ix = 0; ix < gn; ix++) {
+            const wx = -5.0 + (ix + 0.5) * cellW;
+            const k = iz * gn + ix;
+            const hm = w.holon_km_height(k);
+            const hz = Math.max(0.15, hm * 0.01);
+            const ice = w.holon_km_ice(k);
+            const vap = w.holon_km_vapor(k);
+
+            // Lit 3D water column (color shifts with wave crest & boiling heat)
+            const crest = Math.max(-25, Math.min(45, (hm - 500) * 0.45));
+            const r = Math.min(255, Math.max(0, (20 + Math.min(1, vap / 90) * 55 + crest * 0.3) | 0));
+            const g = Math.min(255, Math.max(0, (112 + crest * 0.8 + ice * 35) | 0));
+            const b = Math.min(255, Math.max(0, (212 + crest) | 0));
+            pushInst(waterBoxes, wx, wy, 0, cellW * 0.99, cellW * 0.99, hz, 0, 0, 0, 0, r, g, b, 232, 5, 0);
+
+            // Floating ice sheet slab (buoyant above liquid!)
+            if (ice > 0.03) {
+              const ih = 0.08 + 0.28 * ice;
+              pushInst(iceBoxes, wx, wy, hz, cellW * 1.01, cellW * 1.01, ih, 0, 0, 0, 0, 215, 242, 255, 248, 5, 0x10);
+            }
+
+            // Rising boiling steam / cloud spheres in the 500 m air half
+            if (vap > 1.2 && ((ix + iz) & 1) === 0) {
+              const cz = Math.min(9.6, hz + 1.0 + Math.min(3.8, vap * 0.035));
+              const rad = Math.min(0.65, 0.16 + vap * 0.005);
+              const alpha = Math.min(185, (45 + vap * 2.2) | 0);
+              pushInst(vaporSpheres, wx, wy, cz, rad, 0, 0, 0, 0, 0, 0, 236, 245, 255, alpha, 7, 0x10);
+            }
+          }
+        }
+
+        // Glass 1 km × 1 km × 1 km cube wireframe + 500 m waterline marker
+        addCubeWireframe(wireLines, -5.02, 5.02, -5.02, 5.02, 0, 10.0, 150, 210, 250, 145, 0.045);
+
+        if (waterBoxes.count) batches.push({ kind: 5, offset: [0,0,0], count: waterBoxes.count, screen: false, bytes: waterBoxes.bytes.subarray(0, waterBoxes.count * STRIDE) });
+        if (iceBoxes.count) batches.push({ kind: 5, offset: [0,0,0], count: iceBoxes.count, screen: false, bytes: iceBoxes.bytes.subarray(0, iceBoxes.count * STRIDE) });
+        if (vaporSpheres.count) batches.push({ kind: 7, offset: [0,0,0], count: vaporSpheres.count, screen: false, bytes: vaporSpheres.bytes.subarray(0, vaporSpheres.count * STRIDE) });
+        batches.push({ kind: 2, offset: [0,0,0], count: wireLines.count, screen: false, bytes: wireLines.bytes.subarray(0, wireLines.count * STRIDE) });
+
+        // Top HUD readouts (1 km³ cube)
+        const tMean = w.holon_km_mean_temp();
+        const icePct = w.holon_km_mean_ice() * 100;
+        const vapM = w.holon_km_mean_vapor();
+        const massMt = w.holon_km_water_mass_mt();
+        const phaseTxt = icePct > 55 ? "ICE SHEET" : (icePct > 15 ? "FREEZING" : (vapM > 8 ? "BOILING / STEAM" : "LIQUID"));
+        $("s-scale").textContent = `1 km³ cube (${massMt.toFixed(0)} Mt H₂O)`;
+        $("phase-badge").textContent = phaseTxt;
+        $("s-temp").textContent = `${tMean.toFixed(1)} K (${(tMean - 273.15).toFixed(0)} °C)`;
+        $("s-metric").innerHTML = `Ice <b>${icePct.toFixed(0)}%</b> · Vapor <b>${vapM.toFixed(1)} m</b> · Waves <b>${w.holon_km_wave_energy_mj().toFixed(0)} MJ</b>`;
+      } else {
+        // ---- TIER 3: LIVE 3D mW H₂O MOLECULES (3,000–12,288 LIT GPU SPHERES!) ----
+        const n = w.holon_mw_count();
+        const box = w.holon_mw_box_bohr() || 50;
+        const half = 0.5 * box;
+        const scale = 10.0 / box;
+        const zoomFrac = (state.zoom - 0.65) / 0.35;
+        const dist = 22 * Math.pow(0.42, zoomFrac);
+        buildVP(state.yaw, state.pitch, dist, 0, 0, 5.0, W / H, 0, 0);
+
+        molSpheres.count = 0;
+        wireLines.count = 0;
+        const pc = w.holon_phase_call();
+        const [or, og, ob] = pc === 4 ? [170, 232, 255]
+                           : pc === 3 ? [110, 200, 255]
+                           : pc === 1 ? [255, 185, 110]
+                           : [55, 155, 245];
+        const rO = Math.max(0.11, 1.55 * scale);
+        const rH = rO * 0.56;
+        const drawH = n <= 4096;
+
+        for (let i = 0; i < n; i++) {
+          const ox = (w.holon_mw_x(i) - half) * scale;
+          const oy = (w.holon_mw_y(i) - half) * scale;
+          const oz = w.holon_mw_z(i) * scale;
+          pushInst(molSpheres, ox, oy, oz, rO, 0, 0, 0, 0, 0, 0, or, og, ob, 255, 7, 0);
+          if (drawH) {
+            const ang = (i * 2.3999632) % (Math.PI * 2);
+            const dx = 1.43 * scale * Math.cos(ang);
+            const dy = 1.43 * scale * Math.sin(ang);
+            const dz = 1.11 * scale;
+            pushInst(molSpheres, ox + dx, oy + dy, oz + dz, rH, 0, 0, 0, 0, 0, 0, 242, 248, 255, 245, 7, 0x10);
+            pushInst(molSpheres, ox - dx, oy - dy, oz + dz, rH, 0, 0, 0, 0, 0, 0, 242, 248, 255, 245, 7, 0x10);
+          }
+        }
+        addCubeWireframe(wireLines, -5.0, 5.0, -5.0, 5.0, 0, 10.0, 150, 210, 250, 120, 0.04);
+        batches.push({ kind: 7, offset: [0,0,0], count: molSpheres.count, screen: false, bytes: molSpheres.bytes.subarray(0, molSpheres.count * STRIDE) });
+        batches.push({ kind: 2, offset: [0,0,0], count: wireLines.count, screen: false, bytes: wireLines.bytes.subarray(0, wireLines.count * STRIDE) });
+
+        const tMw = w.holon_mw_temp();
+        const qt = w.holon_q_tet();
+        const fi = w.holon_f_ice() * 100;
+        const hb = w.holon_hbond_mean();
+        $("s-scale").textContent = `${n.toLocaleString()} H₂O (${(n * 3).toLocaleString()} H+O atoms)`;
+        $("phase-badge").textContent = PHASE_NAMES[pc] || "LIQUID";
+        $("s-temp").textContent = `${Number.isFinite(tMw) ? tMw.toFixed(1) : "—"} K`;
+        $("s-metric").innerHTML = `q_tet <b>${qt.toFixed(3)}</b> · f_ice <b>${fi.toFixed(0)}%</b> · ⟨HB⟩ <b>${hb.toFixed(2)}</b>`;
+      }
+
+      $("s-press").textContent = state.pressAtm < 10 ? `${state.pressAtm.toFixed(2)} atm` : `${state.pressAtm.toFixed(0)} atm`;
+      $("s-tboil").textContent = `(boil ${Math.round(tBoil)} K)`;
+      $("s-grav").textContent = `${state.gravG.toFixed(2)} G`;
+      $("s-fps").textContent = `${Math.round(state.fpsSmooth)}`;
+
+      drawer.draw(batches, vp, drawOpts);
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

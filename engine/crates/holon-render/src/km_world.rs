@@ -36,6 +36,15 @@ pub struct KmWorld {
     pub vapor: [f64; GRID_CELLS],
     /// Environmental target temperature (K).
     pub target_temp_k: f64,
+    /// Ambient pressure in atmospheres (`0.1..=100.0`, default `1.0 atm`).
+    /// Shifts boiling point via Clausius-Clapeyron and enters evaporation rate.
+    pub pressure_atm: f64,
+    /// Gravity multiplier in Earth G (`0.0..=3.0`, default `1.0 G`).
+    pub gravity_g: f64,
+    /// Cube orientation tilt angles `(tilt_x, tilt_z)` in radians (`-0.7..=0.7`).
+    /// Tilting the cube tilts the gravity vector so the 500 Mt water physically sloshes!
+    pub tilt_x: f64,
+    pub tilt_z: f64,
     /// Time-speed multiplier (`0.05..=20.0`).
     pub sim_speed: f64,
     /// Transient lateral slosh acceleration `(ax, az)` (m/s²), decays smoothly.
@@ -67,6 +76,10 @@ impl KmWorld {
             ice: [0.0; GRID_CELLS],
             vapor: [0.0; GRID_CELLS],
             target_temp_k: t0,
+            pressure_atm: 1.0,
+            gravity_g: 1.0,
+            tilt_x: 0.0,
+            tilt_z: 0.0,
             sim_speed: 1.0,
             slosh_ax: 0.0,
             slosh_az: 0.0,
@@ -112,6 +125,15 @@ impl KmWorld {
         }
     }
 
+    /// Clausius-Clapeyron boiling point `T_boil(P)` in Kelvin (`373.15 K` at `1 atm`).
+    #[inline]
+    pub fn t_boil_k(&self) -> f64 {
+        let p = self.pressure_atm.clamp(0.05, 100.0);
+        // R / dH_vap = 8.31446 / 40660 = 2.04487e-4 K^-1
+        let inv_t = (1.0 / T_BOIL_WATER) - 2.04487e-4 * p.ln();
+        (1.0 / inv_t.max(1e-4)).clamp(275.0, 647.0)
+    }
+
     /// Advance the 1 km³ water/air cube by `wall_dt_s * sim_speed` seconds using CFL-stable substeps.
     pub fn step(&mut self, wall_dt_s: f64) {
         let sim_dt = (wall_dt_s.clamp(0.0, 0.1) * self.sim_speed).clamp(0.0, 2.0);
@@ -121,9 +143,14 @@ impl KmWorld {
         let n_sub = ((sim_dt / BASE_DT_S).ceil() as usize).clamp(1, 16);
         let dt = sim_dt / n_sub as f64;
         let inv_2dx = 0.5 / DX_M;
+        let g_mag = G_ACCEL * self.gravity_g.clamp(0.0, 3.0);
+        let g_eff = g_mag * self.tilt_x.cos() * self.tilt_z.cos();
+        let tilt_ax = g_mag * self.tilt_x.sin();
+        let tilt_az = g_mag * self.tilt_z.sin();
+        let t_boil = self.t_boil_k();
 
         for _ in 0..n_sub {
-            // 1. Momentum update (shallow-water pressure gradient + slosh + ice/viscous drag)
+            // 1. Momentum update (shallow-water pressure gradient + gravity tilt + slosh + ice drag)
             for iz in 0..GRID_N {
                 let iz_m = iz.saturating_sub(1);
                 let iz_p = (iz + 1).min(GRID_N - 1);
@@ -138,8 +165,8 @@ impl KmWorld {
                     // Ice crust strongly damps wave motion
                     let drag = 0.025 + 1.8 * self.ice[k];
                     let damp = (-drag * dt).exp();
-                    let mut nvx = (self.vx[k] + dt * (-G_ACCEL * dh_dx + self.slosh_ax)) * damp;
-                    let mut nvz = (self.vz[k] + dt * (-G_ACCEL * dh_dz + self.slosh_az)) * damp;
+                    let mut nvx = (self.vx[k] + dt * (-g_eff * dh_dx + tilt_ax + self.slosh_ax)) * damp;
+                    let mut nvz = (self.vz[k] + dt * (-g_eff * dh_dz + tilt_az + self.slosh_az)) * damp;
 
                     // Reflecting impermeable cube walls at x = 0, 1km and z = 0, 1km
                     if ix == 0 && nvx < 0.0 { nvx = -0.6 * nvx; }
@@ -189,11 +216,11 @@ impl KmWorld {
                         self.ice[k] = (self.ice[k] - dt * warm * 0.22).clamp(0.0, 1.0);
                     }
 
-                    // Boiling / evaporation (T > 373.15 K) <-> condensation/rain return (exact mass conservation!)
+                    // Boiling / evaporation (T > T_boil(P)) <-> condensation/rain return (exact mass conservation!)
                     let mut nvap = 0.94 * self.vapor[k]
                         + 0.015 * (self.vapor[kl] + self.vapor[kr] + self.vapor[kd] + self.vapor[ku]);
-                    if t_cur > T_BOIL_WATER && nh > 40.0 {
-                        let superheat = (t_cur - T_BOIL_WATER) / 80.0;
+                    if t_cur > t_boil && nh > 40.0 {
+                        let superheat = (t_cur - t_boil) / 80.0;
                         let evap = (dt * superheat * 1.8).min(nh - 40.0);
                         nh -= evap;
                         nvap += evap;
@@ -202,7 +229,7 @@ impl KmWorld {
                         nh += phase_hash * superheat * 1.2;
                     } else if nvap > 0.0 {
                         // Cloud condensation & rainfall return to the water surface
-                        let cool_rate = if t_cur < T_BOIL_WATER { 0.12 } else { 0.02 };
+                        let cool_rate = if t_cur < t_boil { 0.12 } else { 0.02 };
                         let rain = (dt * cool_rate * nvap).min(nvap);
                         nvap -= rain;
                         nh += rain;

@@ -2384,6 +2384,87 @@ mod tests {
         }
     }
 
+    fn calm_world(temp_k: f64) -> KmWorld {
+        let mut w = KmWorld::new(temp_k);
+        w.hu.fill(0.0);
+        w.hv.fill(0.0);
+        w.slosh_ax = 0.0;
+        w.slosh_az = 0.0;
+        w.h.fill(EQ_DEPTH_M);
+        w.shard_certified.fill(false);
+        w.certified_coarse_shards = 0;
+        w.update_telemetry();
+        w
+    }
+
+    /// STAKE (written before the fix): the melting point the world uses for water at 1 atm is
+    /// the mW model's published 274.6 K (Molinero & Moore, J. Phys. Chem. B 113, 4008 (2009),
+    /// Table 1, hexagonal ice, read from arXiv 0809.2811 on 2026-11-29), to within 10 K at
+    /// frames 1, 64, 128, 256, 448 of a calm 300 K world, and the five readings spread by less
+    /// than 5 K. This is a statement about a calibrated proxy, not a measured melting point.
+    #[test]
+    fn t_melt_for_water_at_1atm_is_274_6_and_does_not_drift() {
+        let mut w = calm_world(300.0);
+        let mut reads = Vec::new();
+        for frame in 1..=448usize {
+            w.step(0.016);
+            if [1, 64, 128, 256, 448].contains(&frame) {
+                reads.push((frame, w.t_melt_k(), w.live_pressure_atm));
+            }
+        }
+        eprintln!("t_melt (frame, K, p_atm) = {:?}", reads);
+        let lo = reads.iter().map(|r| r.1).fold(f64::INFINITY, f64::min);
+        let hi = reads.iter().map(|r| r.1).fold(f64::NEG_INFINITY, f64::max);
+        for (frame, t, _) in &reads {
+            assert!((t - 274.6).abs() < 10.0, "frame {frame}: t_melt {t} K not within 10 K of 274.6");
+        }
+        assert!(hi - lo < 5.0, "t_melt drifts by {} K across frames", hi - lo);
+    }
+
+    /// STAKE (written before the fix; added beyond the brief because t_boil shares the probe):
+    /// t_boil_k of 300 K water at 1 atm is within 10 K of 373.15 K (experiment; the code comment
+    /// has always said "H2O @ 1 atm -> 373 K") at the same five frames.
+    #[test]
+    fn t_boil_for_water_at_1atm_is_373_and_does_not_drift() {
+        let mut w = calm_world(300.0);
+        let mut reads = Vec::new();
+        for frame in 1..=448usize {
+            w.step(0.016);
+            if [1, 64, 128, 256, 448].contains(&frame) {
+                reads.push((frame, w.t_boil_k(), w.live_pressure_atm));
+            }
+        }
+        eprintln!("t_boil (frame, K, p_atm) = {:?}", reads);
+        for (frame, t, _) in &reads {
+            assert!((t - 373.15).abs() < 10.0, "frame {frame}: t_boil {t} K not within 10 K of 373.15");
+        }
+    }
+
+    /// STAKE (written before the fix; may already hold on the unmodified code): a 230 K world
+    /// still freezes, so the fix does not turn nucleation off.
+    #[test]
+    fn cold_world_still_freezes() {
+        let mut w = calm_world(230.0);
+        for _ in 0..200 {
+            w.step(0.016);
+        }
+        eprintln!("cold 200 frames: mean_ice = {}, t_melt = {}", w.mean_ice, w.t_melt_k());
+        assert!(w.mean_ice > 0.0005, "230 K world did not freeze: mean_ice = {}", w.mean_ice);
+    }
+
+    /// MEASUREMENT, no stake: wall time of `KmWorld::new(300.0)` (best of 5) in the test profile.
+    #[test]
+    fn new_world_construction_cost_is_printed() {
+        let mut best = f64::INFINITY;
+        for _ in 0..5 {
+            let t = std::time::Instant::now();
+            let w = KmWorld::new(300.0);
+            best = best.min(t.elapsed().as_secs_f64());
+            std::hint::black_box(&w);
+        }
+        eprintln!("KmWorld::new(300.0) best of 5: {:.3} s", best);
+    }
+
     #[test]
     fn seed_ice_decertifies_target_shard_only() {
         let mut w = KmWorld::new(300.0);

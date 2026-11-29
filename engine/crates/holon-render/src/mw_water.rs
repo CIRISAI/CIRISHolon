@@ -720,3 +720,58 @@ impl SubstanceProbe for MwSim {
         }
     }
 }
+
+#[cfg(test)]
+mod referee_tests {
+    use super::*;
+
+    /// REFEREE 2026-11-29: is the N=128 mW probe a correct, equilibrated mW liquid at 300 K when
+    /// advanced the way `KmWorld::step` advances it (`probe_step(300.0, 1.0, 3)` per call)?
+    ///
+    /// Reference values (Molinero & Moore, J. Phys. Chem. B 113, 4008 (2009), Table 1, read from
+    /// the arXiv copy 0809.2811 on 2026-11-29): mW melting point of hexagonal ice 274.6 K;
+    /// liquid density at 298 K 0.997 g/cm3 (experiment 0.997); enthalpy of vaporization at 298 K
+    /// 10.65 kcal/mol (experiment 10.52). The cohesive energy target is
+    /// dHvap - RT = 10.65 - 0.001987 * 298 = 10.06 kcal/mol, which assumes the vapour is an ideal
+    /// gas of molecules with negligible cohesion; that step is this test's own, not the paper's.
+    ///
+    /// Stakes, fixed before the first run, over calls 600..=900 (samples every 30 calls):
+    /// (a) stationarity: mean cohesive energy of samples at calls 600..=720 and of samples at
+    ///     750..=900 differ by less than 1 %;
+    /// (b) the window-mean density is within 3 % of 0.997 g/cm3;
+    /// (c) the window-mean cohesive energy -E_pot/N is within 5 % of 10.06 kcal/mol.
+    #[test]
+    fn probe_128_is_an_equilibrated_mw_liquid_at_300k() {
+        let mut sim = MwSim::new(128, 300.0);
+        let mut rows: Vec<(u32, f64, f64, f64)> = Vec::new();
+        let sample = |sim: &MwSim, k: u32, rows: &mut Vec<(u32, f64, f64, f64)>| {
+            let r = sim.reading();
+            let coh = -sim.pot_kcal / sim.n as f64;
+            eprintln!(
+                "call {k:4}  rho {:.4} g/cm3  coh {:.4} kcal/mol  f_ice {:.4}  T {:.1}",
+                r.rho_g_cm3, coh, r.solid_order, sim.temp_k
+            );
+            rows.push((k, r.rho_g_cm3, coh, r.solid_order));
+        };
+        sample(&sim, 0, &mut rows);
+        for k in 1..=900u32 {
+            sim.probe_step(300.0, 1.0, 3);
+            if k % 30 == 0 {
+                sample(&sim, k, &mut rows);
+            }
+        }
+        let mean = |f: &dyn Fn(&(u32, f64, f64, f64)) -> bool, g: &dyn Fn(&(u32, f64, f64, f64)) -> f64| {
+            let v: Vec<f64> = rows.iter().filter(|r| f(r)).map(|r| g(r)).collect();
+            v.iter().sum::<f64>() / v.len() as f64
+        };
+        let coh1 = mean(&|r| (600..=720).contains(&r.0), &|r| r.2);
+        let coh2 = mean(&|r| (750..=900).contains(&r.0), &|r| r.2);
+        let rho = mean(&|r| r.0 >= 600, &|r| r.1);
+        let coh = mean(&|r| r.0 >= 600, &|r| r.2);
+        eprintln!("coh first-half {coh1:.4}  second-half {coh2:.4}  rel change {:.4}", (coh2 - coh1).abs() / coh1);
+        eprintln!("window rho {rho:.4}  window coh {coh:.4}");
+        assert!((coh2 - coh1).abs() / coh1 < 0.01, "(a) stationarity");
+        assert!((rho - 0.997).abs() / 0.997 < 0.03, "(b) density");
+        assert!((coh - 10.06).abs() / 10.06 < 0.05, "(c) cohesive energy");
+    }
+}

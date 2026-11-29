@@ -740,6 +740,19 @@ mod referee_tests {
     ///     750..=900 differ by less than 1 %;
     /// (b) the window-mean density is within 3 % of 0.997 g/cm3;
     /// (c) the window-mean cohesive energy -E_pot/N is within 5 % of 10.06 kcal/mol.
+    ///
+    /// READ 2026-11-29: all three stakes held, the first run. Series (call: rho, coh): 0: 0.997,
+    /// not yet evaluated (the stored potential is unset, so coh prints -1.59); 30: 0.832, 8.84
+    /// (T 534 K, the box is still relaxing); 60: 0.941, 9.49; 90: 0.994, 9.87; 120: 0.984, 9.95;
+    /// 150: 0.983, 10.02; from call 150 on coh stays between 9.95 and 10.15 and rho between 0.98
+    /// and 1.02. Window 600..900: first-half coh 10.0424, second-half 10.0591 (change 0.17 %,
+    /// stake (a) under 1 %); mean rho 0.9985 (stake (b), 0.15 % from 0.997); mean coh 10.0515
+    /// (stake (c), 0.08 % from 10.06). The cohesive energy is therefore in the mW liquid's
+    /// range once the box has had about 150 calls (450 MD substeps); the old 24-step start sits
+    /// at 8 to 9.5. Observed, not a stake: the instantaneous probe temperature wanders 276 to
+    /// 331 K around the 300 K target, and `solid_order` sits at 0.36 to 0.51 in a liquid, so it is
+    /// a bond-graph score, not an ice fraction. The 10.06 target is dHvap - RT, so it assumes an
+    /// ideal-gas vapour.
     #[test]
     fn probe_128_is_an_equilibrated_mw_liquid_at_300k() {
         let mut sim = MwSim::new(128, 300.0);

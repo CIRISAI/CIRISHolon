@@ -1,13 +1,17 @@
 # BARYO-REPRO-0 — T5's arithmetic on the Holon engine: a second integrator, different in kind, reproduces every number T5 banked, its three passes and its two kills alike. PREREGISTRATION (DRAFT)
 
-*DRAFT of 2026-11-23, on the lead's word ("yes vendor and prove baryogenesis on our engine").
-NOT FROZEN, and not to be frozen before a second reader has attacked it (§"Open to the
-reviewer"). **Nothing has been run.** No trajectory of the model has been integrated in this
-repository by anyone; the second instrument (`engine/crates/holon-baryo`) is committed after
-this text and has never compiled, because the shared machine was under a wind-down the day
-this was written. Every number below about T5 is read from the vendored record
-(`conformance/baryo/t5/`, with its `PROVENANCE.md`); every tolerance is derived on paper from
-that record's stated settings.*
+*DRAFT of 2026-11-23, on the lead's word ("yes vendor and prove baryogenesis on our engine"),
+REVISED 2026-11-29 on the adversarial reviewer's verdict (FREEZE AFTER NAMED FIXES) and on the
+build worker's finding that the first draft's grid was too coarse at stiff points. NOT YET
+FROZEN. **The staked comparison with T5 has not been run by anyone.** What HAS been run, and
+is recorded below, is the instrument's own tests on problems with known answers and the
+convergence ladders at points that are not T5's. The instrument
+(`engine/crates/holon-baryo`) compiles; its first draft integrator, the exponential midpoint
+rule, was found unable to meet this draft's own bars at stiff points (§"The convergence
+ladder") and was replaced as the staked rule by a three-stage Gauss-Legendre rule, with the
+midpoint rule kept as a cross-check. Every number below about T5 is read from the vendored
+record (`conformance/baryo/t5/`, with its `PROVENANCE.md`); every tolerance is derived on paper
+from that record's stated settings and is UNCHANGED from the first draft.*
 
 *What the lead's sentence can and cannot mean. T5's own verdict is: "**The framework does
 not solve the matter/antimatter asymmetry and adds nothing to its size.**" That verdict is
@@ -25,7 +29,10 @@ number in it. Today's pricing note on this side (`conformance/crystal/MATTER_SWE
 branch `gantt3-reset-2026-11-23`) was written without knowing T5 existed and owes it credit.
 
 Before anything is built on T5 it should stand on two legs. This campaign is the second leg:
-a reproduction with a stake written first, so that agreement is a result and not a courtesy.
+a second integration of the same transcription, with a stake written first, so that
+agreement is a result and not a courtesy. It is NOT an independent derivation: the
+equations are shared (§"What is shared, and so NOT tested"), and stake EQ0 checks them only
+as far as the three items there reach.
 
 ## What is already known (credited; none of it is claimed)
 
@@ -37,9 +44,11 @@ a reproduction with a stake written first, so that agreement is a result and not
   is Blanchet–Di Bari–Raffelt's, and its two quantitative pieces (a leak rate independent of
   `W`; the size of an overshoot) hold in a toy that omits oscillations, spectators and
   `ΔL = 2` terms. T5's prior-art list is in its results and is not repeated.
-- **The method of this instrument** is textbook: the exponential midpoint rule for a linear
-  system (the lowest Magnus integrator), Richardson extrapolation, the matrix exponential by
-  scaling and squaring, and the integral representation of `K_ν`.
+- **The method of this instrument** is textbook: the three-stage Gauss-Legendre collocation
+  rule (the order-six symmetric Runge-Kutta method) on a fixed grid, with the linear stage
+  equations solved by Gaussian elimination; the exponential midpoint rule (the lowest Magnus
+  integrator) with Richardson extrapolation and the matrix exponential by scaling and
+  squaring, kept as a cross-check; and the integral representation of `K_ν`.
 - This campaign adds no physics. If every stake is met, the sentence earned is "T5's
   arithmetic reproduces".
 
@@ -77,22 +86,34 @@ Taken from the code, not from either document; where they differ, §"Disagreemen
 
 ## The second instrument, and why agreement would mean something
 
-`engine/crates/holon-baryo` (zero dependencies; UNBUILT at this draft).
+`engine/crates/holon-baryo` (zero dependencies; builds; its instrument tests pass).
 
-- **Different in kind.** T5 steps with an implicit Runge–Kutta collocation method under
-  adaptive per-step error control, solving a nonlinear-solver problem each step. The crate
-  uses neither. With a constant `1` carried in the state the system is linear,
-  `dx/dz = G(z) x`; in `t = ln z` one step is `x ← exp(Δt · z_mid · G(z_mid)) x`, a matrix
-  exponential on a FIXED uniform grid in `ln z`. The rule is symmetric, so its error runs in
-  even powers of `Δt`. Three grids of `2,000`, `4,000` and `8,000` steps give two
-  fourth-order Richardson values; their difference is the instrument's own error estimate
-  and their combination is the reading. `κ` is constant in `z`, so the stiff part of each
-  step is exact.
+- **What differs from T5's, and what does not.** T5 steps with SciPy's Radau IIA (an
+  implicit Runge-Kutta collocation method of order five, L-stable) under adaptive per-step
+  error control, with a Newton iteration for the stages. The staked rule here is also a
+  collocation Runge-Kutta method, **of the same family**: three-stage Gauss-Legendre
+  (order six, A-stable, symmetric), on a FIXED uniform grid in `ln z` with no error control and
+  no Newton iteration (the system is linear, so the stage equations are solved exactly by
+  elimination). The code shares nothing with SciPy; the family it shares with it. The
+  first draft's rule, the exponential midpoint rule (with the constant `1` carried in the
+  state the system is linear, `dx/dz = G(z) x`; one step is a matrix exponential on a fixed
+  grid in `ln z`), was different in KIND from T5's and is kept in the crate and used as a
+  cross-check (gate G-X); it cannot be the staked rule because it does not converge at the
+  draft's own bars at `K` of a few hundred or more (§"The convergence ladder").
+- **The staked grids.** Three nested grids of `1,000`, `2,000` and `4,000` steps. The reading
+  is the value on the finest (`4,000`); the instrument's own estimate is the difference of
+  the two finest readings, `|T(4,000) - T(2,000)|`, which bounds the error of the coarser and
+  so is cautious for the finer. No extrapolation is made.
 - **Different Bessel functions.** `K₀, K₁, K₂` from `∫₀^∞ e^{−z cosh t} cosh(νt) dt` by the
   trapezoid rule at step `0.05`, not from SciPy.
-- **A different slope.** A1's measured slope is taken from the tangent equations (the exact
+- **A different slope (tangent).** A1's measured slope is taken from the tangent equations (the exact
   derivative with respect to `κ`, integrated beside the state), not from a difference
   quotient. T5's quotient is also coded, for the plants.
+- **A different `S1`.** `S1` is not a quadrature of the `κ = 0`
+  trajectory afterwards: it is carried in one linear system of twelve entries (the state, the
+  state multiplied by `v(z) = exp(-∫_z^{Z1} W)`, and two integrals), with `v(Z0)` from a
+  five-point Gauss-Legendre quadrature of `W`; that `v` ends at 1 is a check made on every
+  grid.
 - **A different zero-finder.** False position (Illinois) in `ln κ` to `10⁻⁹`, returning
   whether it converged; a search that runs out is reported as no crossing, never as one.
 - **Nothing shared at run time.** The crate reads no file. T5's numbers are constants in
@@ -101,7 +122,64 @@ Taken from the code, not from either document; where they differ, §"Disagreemen
 - **What is shared, and so NOT tested:** the equations as transcribed from `lepto.py`. A
   transcription error common to both would pass. The guard is the plants (§"Plants") and the
   three gauges with a known answer: G1 (`κ = 0` is the unflavoured equation), G2 (`κ → ∞` is
-  the flavoured one) and G3 (with no washout the trace does not move with `κ`).
+  the flavoured one) and G3 (with no washout the trace does not move with `κ`), and the
+  checks of EQ0, which read the equations against a published paper and against
+  conservation and not against `lepto.py`.
+
+## The convergence ladder (run 2026-11-29, at points that are not T5's)
+
+Run before this draft was frozen, to decide the staked rule, on `p = 0.4`, `Δε = 0.1` (and
+`p = 0.13`, `Δε = 0`; `p = 0.7`, `Δε = 0.3`), `κ ∈ {0, 0.7, 10⁷}`, `K ∈ {10, 20, 50, 100, 300,
+1000}` (and `3000`, beyond the draft's range). None of these is a point of T5's lattice; no
+number of T5's was used. Code: `engine/crates/holon-baryo/examples/ladder.rs` and
+`tests/instrument.rs`.
+
+**The exponential midpoint rule at the draft's base of 2,000 FAILED the draft's own bars.**
+The estimate (`|r₂ - r₁|/|Tr|`) was `9×10⁻⁸`, `7×10⁻⁷`, `6×10⁻⁶`, `2×10⁻⁶` at `K = 10, 20,
+100, 1000` against `T-OURS = 10⁻⁹`; bases 2,000 and 4,000 differed by up to `2.2×10⁻⁶` against
+`T-TRACE = 10⁻⁸`. The ladder shows the cause: the rule is second order only once the
+stiffness of the washout, `W Δz`, is well below 1 where it acts; before that its Richardson
+estimates change sign and their ratio is far from 4 (at `K = 100`, `κ = 0.7`: ratios 4.4, 5.0,
+6.1, 9.6, -146). The smallest base at which successive Richardson estimates are monotone and
+their ratio within 20 % of 4, and the estimate under `10⁻⁹`:
+
+| `K` | 10 | 20 | 50 | 100 | 300 | 1000 |
+|---|---|---|---|---|---|---|
+| base steps (midpoint) | 8,000 | 16,000 | 32,000 | 64,000 | not reached by 128,000 | not reached by 128,000 |
+
+so about `640 K` steps, about `4.5×10⁶` steps for a three-grid reading at `K = 1000`, and the
+campaign has more than 3,500 trajectories. Not affordable.
+
+Two repairs were tried before a change of rule. (i) Using the step's exact integral of the
+generator (five-point Gauss-Legendre in place of the midpoint value) changed the ladder
+little (`K = 1000`, `κ = 0.7`: ratios of successive differences 3.3, 3.6, 3.9, 4.2, 4.6 against 3.3, 3.6, 3.9, 4.2,
+4.6 before): the error is the ordering of production and washout within a step, not the
+sampling of the coefficients. (ii) A two-point Gauss-Magnus variant, tried by the build
+worker, blew up at `K = 1000`. A non-uniform grid concentrated where `W` acts would gain a
+factor of about four (on paper), not the three decades needed.
+
+**Three-stage Gauss-Legendre, fixed grid.** Raw readings on doubling grids from 125 steps,
+relative difference of successive readings (`K = 10`: `2×10⁻¹⁰`, `3×10⁻¹²`, `5×10⁻¹⁴`;
+`K = 100`: `1.4×10⁻⁸`, `2.2×10⁻¹⁰`, `3.4×10⁻¹²`; `K = 1000`: `7.1×10⁻⁸`, `1.2×10⁻⁹`,
+`7×10⁻¹¹`, then the rounding floor), each halving falling by about 64 (sixth order) until the
+floor. The floor rises with `K` (the stage matrix carries `h K z²`): about `10⁻¹²` at `K =
+1000`, `10⁻¹⁰` at `K = 3000`. The staked bases (1,000 / 2,000 / 4,000) give, at the 15
+stiff off-lattice points of `tests/instrument.rs`: estimates `1×10⁻¹⁴` to `5×10⁻¹²` for `K ≤
+1000` and `3×10⁻¹⁰` at `K = 3000`, all under `T-OURS`; bases 1,000 and 2,000 agree to `7×10⁻¹³`
+for `K ≤ 1000` (`1.5×10⁻¹⁰` at `K = 3000`), under `T-TRACE`. The criterion adopted for a
+sixth-order rule replaces "ratio within 20 % of 4" (which is the second-order value): each
+halving of the step reduces the raw difference at least 32-fold until it is at the rounding
+floor `10⁻¹¹` (for `K ≤ 1000`), and the estimate is under `T-OURS`. It holds at all
+fifteen points. (That criterion was written after the ladder was read; the bars `T-OURS` and
+`T-TRACE` are the first draft's, unchanged.)
+
+**The cross-check.** The two rules, sharing only the coefficients and the transcription,
+agree where the midpoint rule is in its asymptotic regime (`K = 10, 20`; `κ = 0.7, 10⁷`): to
+`1.7×10⁻¹³`, `1.2×10⁻¹³`, `1.9×10⁻¹³`, `1.5×10⁻¹³` relative (gate G-X, bar `10⁻⁹`).
+
+**No tolerance of §"Tolerances" is changed.** The base is `N0 = 1,000` (finest 4,000) in place
+of the first draft's `2,000` (finest 8,000) with a different rule, and the compute bill falls
+(a trace is 8 ms).
 
 ## Tolerances, each with its reason
 
@@ -110,8 +188,8 @@ sum of what T5's settings allow and what this instrument's own bar allows.
 
 | id | quantity | tolerance | reason |
 |---|---|---|---|
-| T-OURS | this instrument's own estimate on any trace, slope or `S1` | `≤ 10⁻⁹` relative, else that number is VOID | a bar on our side, set a decade under T-TRACE |
-| T-TRACE | a trace (`Tr(0)`, `Tr(10⁷)`, the two limits, any grid point) | `10⁻⁸` relative | T5's `rtol = 10⁻¹⁰` bounds each step; `10⁻⁸` allows a hundred steps to add. T5's own cross-checks sit far within it (`Tr(0)` against the unflavoured equation `2.3 × 10⁻¹³` on the fifteen curves; `rtol 10⁻¹⁰` against `10⁻¹²` at the peaks `4.4 × 10⁻¹⁴` in `f`; Radau against LSODA `2.2 × 10⁻⁹` in `f`). **Named blank B1:** the lead may tighten this to `2 × 10⁻⁹` on that evidence |
+| T-OURS | this instrument's own estimate `|T(4,000) - T(2,000)|` on any trace, slope or `S1` | `≤ 10⁻⁹` relative to the quantity it estimates (the trace, slope or `S1` itself, absolute value), else that number is VOID. The curve gate (`worst_relative_estimate`) takes every trace's estimate on the curve relative to `|Tr(0)|` of that curve | a bar on our side, set a decade under T-TRACE |
+| T-TRACE | a trace (`Tr(0)`, `Tr(10⁷)`, the two limits, any grid point) | `10⁻⁸` relative | T5's `rtol = 10⁻¹⁰` bounds each step; `10⁻⁸` allows a hundred steps to add (an assumption: T5's step count is not in its record). T5's own cross-checks sit far within it (`Tr(0)` against the unflavoured equation `2.3 × 10⁻¹³` on the fifteen curves; `rtol 10⁻¹⁰` against `10⁻¹²` at the peaks `4.4 × 10⁻¹⁴` in `f`; Radau against LSODA `2.2 × 10⁻⁹` in `f`). **Named blank B1:** the lead may tighten this to `2 × 10⁻⁹` on that evidence |
 | T-F | a value of `f` on the grid | `10⁻⁷` absolute | `δf ≤ δ_rel·(|Tr| + |f||Tr_∞| + |1−f||Tr₀|)/|Tr_∞ − Tr₀|`; with `δ_rel = 1.1 × 10⁻⁸` the worst row (`p = 0.5`, `K = 1000`: numerator `8.5 Tr₀`, denominator `1.146 Tr₀`) gives `8.2 × 10⁻⁸`; the phantom rows give at most `7.5 × 10⁻⁸` |
 | T-STEP | the smallest step of `f` | `2 × 10⁻⁷` absolute | two values of `f` |
 | T-KAPPA | `κ½`, `κ90` | `2 × 10⁻⁶ + 10⁻⁷/|df/d ln κ|` relative, the slope taken from our own curve across the bracket | `brentq` at `xtol = 10⁻⁶` in `ln κ` leaves the zero within about `2 × 10⁻⁶`; T-F moves it by `δf` over the slope. T5 itself read one midpoint twice (`p = 0.5`, `K = 100`: `0.0440556781` on the curve, `0.4405568173/10` through its `K-scaled` reparametrisation) and the two differ by `8.3 × 10⁻⁸` |
@@ -132,7 +210,11 @@ fifteen times T-STEP away; A3's failing row has `κ90 = 2.126` against `1.871`).
 - **G0 (the parts; EXACT or to rounding).** `K_ν` against table values at `z = 1, 2` to
   `10⁻¹³` and against `K₂ = K₀ + (2/z)K₁` at seven `z` in `[10⁻², 60]` to `10⁻¹²`; the
   fifteen edges of `t5/predictions.json` to T-BESSEL; the matrix exponential on four known
-  answers to `10⁻¹¹`; the Richardson combination on a planted series to `10⁻¹³`; the
+  answers to `10⁻¹¹` and on the stiff, nearly neutral 2x2 `[[-m, q], [q, -L]]`
+  (`m = 10⁻⁷`, `q = 10⁻⁴`, `L = 2.6×10⁶`) against its closed form to `10⁻¹³` relative on
+  the slow entries (it read `5.8×10⁻¹⁰` before the repair of `expm`, and `0` after); the
+  Richardson combination on a planted series to `10⁻¹³`; the Gauss rule on two problems with
+  closed forms at sixth order; the
   zero-finder on `cos` to `10⁻¹⁰`, and its refusal of a non-bracket.
 - **G1 (EXACT in structure).** On one grid, `Tr` at `κ = 0` equals the unflavoured equation
   to `10⁻¹⁰` at `K ∈ {10, 100}`, `p ∈ {0.5, 0.15}`, `Δε ∈ {0, 0.3}`: the trace is a closed
@@ -142,7 +224,15 @@ fifteen times T-STEP away; A3's failing row has `κ90 = 2.126` against `1.871`).
   (`2.0 × 10⁻⁷` … `5.1 × 10⁻⁷`, `t5/gauge.log` lines 9–16) to `2.2 × 10⁻⁸` absolute.
 - **G3 (the conservation gate).** With `W = 0` in the flavour equations, `Tr` at
   `κ = 0.1, 10, 10³` equals `Tr` at `κ = 0` to `10⁻¹⁰` (`K = 10`, `θ = 0.6`, `Δε = 0.3`,
-  T5's configuration). T5 read at most `3.8 × 10⁻¹⁵`.
+  T5's configuration). T5 read at most `3.8 × 10⁻¹⁵`. The bar `10⁻¹⁰` is the rounding
+  floor of this instrument's stage solves on that carrier, read from the ladder (`10⁻¹⁴` to
+  `10⁻¹²` for `K ≤ 100`), with two decades of margin. The first draft's sentence ("a hundred
+  times the rounding expected from some twenty squarings a step") described the midpoint rule's
+  matrix exponential, which this gate no longer uses, and which lost precision in a slow
+  entry at a large norm (about `2×10⁻¹⁶` times the norm per step, the reviewer's finding)
+  until `expm` was repaired to carry `exp(A) - I`.
+- **G-X (the two rules).** The Gauss reading against the midpoint rule's three-grid reading
+  at `K = 10, 20`, `κ = 0.7, 10⁷`, off T5's lattice, to `10⁻⁹` relative.
 - **G4.** Unflavoured efficiency over T5's analytic anchor at `K = 10, 30, 100` equals
   `0.98034`, `0.95285`, `0.92824` (`t5/gauge.log` lines 20–22) to T-TRACE.
 - **G6, G7.** The slope ratio at `K = 30`, `p = 0.3` against T5's `0.9999998879` within
@@ -174,6 +264,46 @@ fifteen times T-STEP away; A3's failing row has `κ90 = 2.126` against `1.871`).
   `K = 10, 100` to T-KAPPA; the first fires A2 (ratio `4.42`, outside `[0.5, 2]`) and the
   second fires A2s (slope `+0.492`, outside `−0.343 ± 0.15`).
 
+- **EQ0 (the equations, read without `lepto.py` and without a number of T5's).** Three
+  parts, each with its status stated.
+  - **(a) Detailed balance.** In the code's normalisation `N_eq = z²K₂/2`,
+    `D = K z K₁/K₂`, `W = K z³K₁/4`, so `W/D = z²K₂/4 = N_eq/2` for every `K` and `z` (the
+    derivation is one line: `(K z³K₁/4)/(K z K₁/K₂)`). It agrees with the literature: BDP
+    (Buchmuller, Di Bari, Plumacher, hep-ph/0401240) Eq. (22), `W_ID = ½ D N_{N₁}^eq/N_l^eq`,
+    with their Eq. (20), `N_{N₁}^eq = (3/8) z² K₂(z)` and `N_l^eq = 3/4`, whose ratio is
+    `z²K₂/2`, the code's `N_eq` (and `N_eq(0) = 1`); their Eq. (21), `W_ID = ¼ K z³ K₁(z)`, and
+    Eq. (18), `D = K z K₁/K₂`, are the code's `W` and `D`. Checked on the crate's
+    functions at nine `z` in `[10⁻², 60]` to `10⁻¹³` relative (it read `1.4×10⁻¹⁶`). The
+    paper was read on 2026-11-29 through an HTML rendering (ar5iv) by a delegated reader and its
+    equations are quoted here as that reader transcribed them; the reader's own summary of
+    the page was found wrong in places and only its verbatim transcription was used.
+    **Unverified by a second reading**: the quotation, not the identity, is the weak link.
+  - **(b) Zero washout, thermal start.** With the washout off, `Tr N(Z1) = ε₁ (N_{N}(Z₀) -
+    N_{N}(Z₁))` exactly (the trace of `E` is `ε₁` and `D(N_N - N_eq) = -dN_N/dz`), which is
+    `N_eq(10⁻²) = 0.999975` less a number below `10⁻²⁰`, at 16 points (`κ ∈ {0, 0.1, 10,
+    1000}`, `K ∈ {10, 100}`, `Δε ∈ {0, 0.3}`) to `10⁻¹⁰` relative (it read `4.6×10⁻¹⁵`), and
+    within `3×10⁻⁵` of 1 (it read `2.5×10⁻⁵`).
+  - **(c) One published value, WEAKLY.** The unflavoured efficiency (`Tr` at `κ = 0`,
+    `ε₁ = 1`, thermal start) against BDP Eq. (63), `κ_f = (2/(z_B K))(1 - exp(-½ z_B K))`, with
+    Eq. (62), `z_B = 1 + ½ ln(1 + (πK²/1024) [ln(3125πK²/1024)]⁵)` (the text calls it "a rather
+    accurate expression for `z_B(K)` for all values of `K`"), at `K = 10, 30, 100`. **The bar is
+    30 % relative**, the only accuracy BDP state for the fit (largest discrepancy with their
+    numerics "about 30 % around `K ∼ 1`"; none is stated for `K` = 10 to 100). A bar of that
+    width can only show that `D`, `W`, `N_eq` are not wrong by a factor of order two (the plant
+    P-HALF moves the `K = 10` trace by about 100 %); it cannot show agreement to a few percent.
+    **A number read off BDP's Fig. 6, or a table, to 1-2 % is OWED**; the reader found
+    no table in the text it read (the figure plots `κ_f` against `K`). Disclosure: the
+    formula's values (`0.0383`, `0.00950`, `0.00227` at `K = 10, 30, 100`) were computed, and
+    T5's own ratio of its integral to its anchor (`0.98`, `0.95`, `0.93`, where its anchor is
+    a different `z_B`, `2 + 4K^0.13 e^{-2.5/K}`, which differs from BDP's by `16 %`, `9 %`, `3 %`
+    at these `K`) was already known, BEFORE this bar was written; and instrument readings at
+    `K = 10` and `100` had been seen in the ladders. The bar is nevertheless the paper's own
+    worst case and not derived from any of those, but a reader should count (c) as a weak
+    check that was not blind. If the staked run reads outside 30 %, the verdict is branch (V).
+  - A pass of EQ0 shows only that **"a second integration of the same transcription reproduces
+    T5's arithmetic"** and that the transcription is not out by a factor of order two in `D`,
+    `W` or `N_eq`; it does not check `(W/2){P, N}`, the reading `-κ offdiag N` or `E`.
+
 **A prediction recorded beside the stakes, and not one of them (P1).** With the slope taken
 from the tangent equations, `slope/S1` equals `1` to `5 × 10⁻⁸` on all twelve rows of A1:
 nearer `1` than any of T5's (`1.0 × 10⁻⁷` to `3.1 × 10⁻⁷` under). The reasoning is the
@@ -188,9 +318,12 @@ P1 could come out otherwise; it is the one sentence here that is not already kno
   into the computing side, every stake would pass by construction. The crate reads no file;
   the constants appear only as the second argument of a comparison.
 - **A VOID that hides a miss.** T-OURS turns a number whose estimate is poor into VOID. A
-  VOID is not a pass: any VOID puts the campaign in branch (b), never (a).
+  VOID is not a pass: a VOID in a verdict-determining number puts the campaign in branch (U), in
+  any other number in (b), never in (a).
 - **Nothing checked.** Each staked block prints how many numbers it compared and fails if
-  that count is not the one written here: `21` on the gauges, `36` on A1, `123` on the
+  that count is not the one written here (EQ0: `10`, `32` and `3` numbers; the three added
+  plants: `63` compared numbers at the baseline with none mismatched, and at least one
+  mismatch in each of P-E01 and P-WUP, and the coarse grid's estimate above T-OURS): `21` on the gauges, `36` on A1, `123` on the
   predictions, `1,138` on the fifteen curves with their arms and the overshoot table, `268`
   on the phantom curves, `8` on T5's two plants. A different count is itself a mismatch.
 - **A stop at the first mismatch.** Every block collects all of its mismatches and prints
@@ -199,9 +332,17 @@ P1 could come out otherwise; it is the one sentence here that is not already kno
 
 ## Plants
 
-plants: seven, each with its carrier, the sector it must be nonzero in, and where it lands
-ON PAPER. None has been run. A plant that does not land where this section says voids the
+plants: ten, each with its carrier, the sector it must be nonzero in, and where it lands
+ON PAPER. The first seven are the first draft's; P-E01, P-COARSE and P-WUP were added on the
+reviewer's finding. The ones with a quick test at a point that is not T5's have been run
+(and two of my on-paper claims were wrong and are corrected below); the staked versions
+against T5's numbers have not. A plant that does not land where this section says voids the
 campaign before any stake is read.
+
+**What the plants can and cannot catch.** P-HALF's figures below are RELATIVE shifts of the
+trace. `f` is a ratio, `(Tr(κ) - Tr(0))/(Tr(∞) - Tr(0))`, and does not change when `E` is
+multiplied by a constant (a factor in `ε₁`, or a whole-`E` slip): such a slip is caught only
+by the trace constants `Tr(0)` and `Tr(10⁷)` (T-TRACE), not by any of the 915 values of `f`.
 
 - **P-DOUBLE** (carrier: `K = 30`, `p = 0.3`, `κ = 0`, the tangent equations; sector: the
   reading rate, which must be nonzero in the flavour coherence `c`, and is, since `E₀₁ ≠ 0`
@@ -222,7 +363,7 @@ campaign before any stake is read.
   projected population `pᵀNp`, nonzero wherever `W > 0`). The anticommutator's half left out
   (`W{P, N}`) and applied twice (`(W/4){P, N}`). On paper, with T5's strong-washout formula
   for the efficiency (good to `2–7 %` by its own G4) and the washout's `K` doubled or halved:
-  the `κ = 0` trace moves by about `−0.57` (`K = 10`) and `−0.54` (`K = 100`) in the first
+  the `κ = 0` trace moves RELATIVELY by about `−0.57` (`K = 10`) and `−0.54` (`K = 100`) in the first
   case, `+1.49` and `+1.19` in the second. G1's bar is `10⁻⁷`; this plant's is `0.2` in
   magnitude with the stated sign.
 - **P-PNP** (carrier: `K = 30`, `p = 0.3`, `κ = 3`, `Δε = 0.3`; sector: the washout
@@ -234,6 +375,25 @@ campaign before any stake is read.
   the first has no negative step; T5's checker returned smallest steps `0.0` and `−0.01289`
   and greatest values `1.0` and `1.04995` (`t5/gauge2.log` lines 7–8), and ours must return
   the same to `10⁻¹²`.
+- **P-E01** (carrier: `K = 20`, `p = 0.4`, `κ = 0.7`, `Δε = 0.1` for the quick test, the
+  curve `p = 0.3`, `K = 30` for the staked one; sector: the flavour coherence `s`, whose CP
+  source `E₀₁ = CS ε₁ + Δε (C² - S²)` is nonzero for `0 < p < 1`). `E₀₁` set to zero. On paper
+  the trace moves at `κ = 0` and at `κ = 0.7`; bar: more than `10⁻²` relative at both. (It read
+  `34` and `3.0` in relative shift. The first run of the test also asserted that the plant
+  would equal the fully flavoured equation, on the argument that with `E₀₁ = 0` the coherence
+  is never written; that was wrong, since the washout writes it from `a + b`; the claim
+  was withdrawn.) Staked: at the T5 curve `p = 0.3`, `K = 30`, at least one of the 63 compared
+  numbers must be a mismatch.
+- **P-COARSE** (carrier: `K = 1000`, `p = 0.4`, `κ = 0.7` quick; the curve `p = 0.3`, `K = 30`
+  staked; sector: the whole trace). A grid whose finest has 100 steps (grids of 25, 50, 100).
+  The estimate must exceed T-OURS and the reading must come out VOID, not a pass. On paper
+  `~10⁻⁵` (sixth order from the ladder); read `9.4×10⁻⁶`. (A first reading of "100 steps" as
+  grids of 100, 200, 400 gave `1.09×10⁻⁹`, VOID by 9 % only; that reading was mine and is replaced.)
+- **P-WUP** (carrier: `K = 20` and `100`, `p = 0.4`, `κ = 0`; sector: the washout of the
+  projected population, nonzero wherever `W > 0`). The washout multiplied by `1 + 10⁻⁵`, a
+  plant near the comparison's tolerance (1,000 times T-TRACE). On paper `d ln Tr/d ln W` is
+  between `-0.8` and `-1.3`, so the shift is in `[-2×10⁻⁵, -3×10⁻⁶]`; read `-1.20×10⁻⁵`
+  and `-1.14×10⁻⁵`. Staked: at the T5 curve `p = 0.3`, `K = 30`, at least one mismatch.
 - **P-G3** (carrier: `K = 10`, `θ = 0.6`, `Δε = 0.3`, `W = 0`; sector: the trace, which
   must be nonzero, and is about `1` there since every decay converts). The conservation
   gate itself. On paper `d(a + b)/dz = ε₁ D(N_N − N_eq) − W pᵀNp`, in which `κ` does not
@@ -241,28 +401,57 @@ campaign before any stake is read.
   column, so the difference is rounding. Bar `10⁻¹⁰`, about a hundred times the rounding
   expected from some twenty squarings a step over `14,000` steps.
 
-## Branches (in this order)
+## Branches (in the order they are resolved)
 
-- **(V) VOID.** Any plant fails to land where §"Plants" says, or G0 fails. Nothing is read.
-  The instrument is mended under an amendment committed alone, and every stake is rerun.
-- **(a) REPRODUCED.** Every number of G1–G7 and R1–R10 within its tolerance, no VOID, and
-  both kills fire as kills (R6, R7) by the same rows. The sentence licensed: "an
-  independent integration on the Holon engine reproduces T5's arithmetic."
-- **(b) REPRODUCED WITH NAMED EXCEPTIONS.** At least one number outside its tolerance or
-  VOID, while every verdict (A1, A2, A2s PASS; A3, A4 KILL, by the same rows) is the same.
-  Each exception is named with both values. To tell a fault of T5 from a fault of ours, a
-  THIRD integration is made of each excepted number, tighter on both sides: ours at
-  `8,000`, `16,000` and `32,000` steps, T5's code at `rtol = 10⁻¹²`, `atol = 10⁻¹⁷` (its
-  own G5 setting). The side whose number moves toward the other by more than its stated
-  tolerance was the one at fault. If neither moves, the two instruments integrate different
-  equations, and the exception is a finding about the transcription, to be traced to a line.
-- **(c) NOT REPRODUCED.** A verdict differs: an arm that passed in T5 fails here, a kill does
-  not fire, or it fires by a different row. T5 may not be cited as banked on this record
-  until the third integration says which side is wrong.
+Every number compared is one of three things: AGREE (within its tolerance), DIFFER (outside
+it) or VOID (our own estimate above T-OURS, or a search for a crossing that did not converge:
+a VOID is never a pass). Every verdict (A1, A2, A2s PASS; A3, A4 KILL, each by the same rows
+as in T5) is SAME, DIFFERENT, or UNDETERMINED. A verdict is UNDETERMINED if any number that
+determines it is VOID. **The numbers that determine a verdict** are: for A1, the twelve
+measured slopes and `S1`s; for A2 and A2s, the thirteen staked rows' `κ½` and `κ½,pred`, the
+curves' `f` values at the grid cells that bracket each crossing, and the three fitted slopes;
+for A3, the rows' `κ90`, `κ90,pred` and the edge; for A4, every curve's `f` values (the
+monotone and range checks) and `Tr(0)`, `Tr(10⁷)`. Every other compared number is
+non-determining.
 
-The branches are exclusive in the order given and exhaust the outcomes: (V) is decided
-before any reading; then either some verdict differs (c), or none does and some number
-does (b), or nothing does (a).
+The branches are applied in this order, the first that holds is the outcome, and every possible
+result falls in exactly one:
+
+1. **(V) OUR INSTRUMENT IS WRONG.** Any gate with a known answer fails: G0, G1, G2, G3, G-X,
+   EQ0 (a), (b) or (c) outside its bar; or any plant (§"Plants") does not land where that
+   section says. G1, G3 and EQ0 (a), (b) have answers independent of T5; G2's limit has an
+   independent law (a `1/κ` approach), and it is placed here by the lead's instruction. Nothing
+   after this line is read. The instrument is mended under an amendment committed alone, and every
+   stake is rerun. No claim about T5 is made.
+2. **(U) UNDETERMINED.** Not (V), and some verdict-determining number is VOID. It licenses
+   nothing about T5; what follows is to fix the instrument (by amendment) and rerun. A VOID in a
+   non-determining number is not (U); it is a named exception in (b).
+3. **(c) NOT REPRODUCED.** Not (V) or (U), and some verdict is DIFFERENT: an arm that passed
+   in T5 fails here, a kill does not fire, or it fires by a different row. T5 may not be cited
+   as banked on this record until the disagreement protocol below has been carried out.
+4. **(b) REPRODUCED WITH NAMED EXCEPTIONS.** Not (V), (U) or (c): every verdict is SAME, and at
+   least one compared number DIFFERs or is VOID (a non-determining one). Each exception is named
+   with both values and goes through the disagreement protocol.
+5. **(a) REPRODUCED.** Every compared number AGREEs, nothing is VOID, and both kills fire as
+   kills by the same rows. The sentence licensed: "a second integration of the same
+   transcription reproduces T5's arithmetic." Nothing more.
+
+## The disagreement protocol (for any DIFFER, in (b) or (c))
+
+The third integration is **the same two methods run tighter, not a third method**: ours on
+grids of 2,000, 4,000 and 8,000 steps (then 4,000, 8,000, 16,000 if needed), and T5's code at
+`rtol = 10⁻¹²`, `atol = 10⁻¹⁷` (its own G5 setting), run on the lead's word. Then, for each
+excepted number:
+
+- **Believe the side whose number is stationary under refinement**, that is, moved by less than
+  its own tolerance. If ours moved by more than T-OURS, ours was not converged and the number
+  becomes VOID (branch (U)); if T5's moved by more than the tolerance in question, T5's banked
+  number is not good at that digit and the exception is a finding about T5.
+- **If both are stationary and they differ, the two instruments integrate different
+  equations**: the transcription of the equations differs. T5 is then not to be cited
+  until a line-by-line audit of `lepto.py` against the source papers (BDJM eq. 52-55 and 65;
+  hep-ph/0611337) has been made; this campaign does not make that audit.
+- If both moved, neither is believed, and the report says so.
 
 ## Disagreements found between T5's code and its two documents
 
@@ -310,8 +499,9 @@ population view as a function of `κ` and a stake on where it crosses a declared
 
 ## What it earns, and what it does not
 
-- **Earns, if (a):** T5 on two instruments, one of them gated in this engine, so that the
-  matter sweep and any later stake stand on a checked reading and not on a scratch folder.
+- **Earns, if (a):** T5's arithmetic integrated twice, the second time in this engine and
+  gated there. A second integration of the same transcription reproduces it. Nothing here
+  checks the transcription beyond EQ0.
 - **Does not earn:** any discovery. A reproduction is a referee's act.
 - **It says nothing about** `ε₁`, any source of CP violation, any violation of `B` or `L`, or
   the observed asymmetry `η_B ≈ 6.1 × 10⁻¹⁰`. **The observed asymmetry is not predicted
@@ -324,35 +514,38 @@ population view as a function of `κ` and a stake on where it crosses a declared
 
 ## Compute
 
-Tasks, not durations. **Nothing runs until the shared machine is free and the lead says go.**
+Tasks, not durations. **The staked run is made once, after the freeze.**
 
-1. First build of the crate (it has never compiled); mend what the compiler refuses, in
-   commits that say so.
-2. The quick tests: the parts and the seven plants on a coarse grid.
-3. The staked tests in an optimised build: about `2,000` trajectories of `14,000` steps
-   each, every step two dozen products of `5 × 5` matrices. Memory is a few megabytes.
-4. Only in branch (b) or (c): the third integration, which needs T5's Python to be run at
-   its tighter setting, on the lead's word.
+1. The quick tests (everything not `#[ignore]`d) have been run and pass on the revised crate.
+2. The staked group: more than 3,500 trajectories (each three grids of 1,000, 2,000 and 4,000
+   steps); a trace costs about 8 ms in an optimised build, the grids about a third of a second to
+   build. Memory is a few megabytes.
+3. Only in branch (b) or (c): the third integration, which needs T5's Python to be run at its
+   tighter setting, on the lead's word.
 
 ## Open to the reviewer
 
 Weakest first.
 
-1. **The crate has never compiled.** Every claim about it is a claim about text. The first
-   build may show errors that change what is tested; if a fix touches a stake, a
-   tolerance or a plant, this draft is amended before the run, not after.
+1. **The crate compiled, and what that changed is recorded here.** The first draft's rule
+   failed its own bars at stiff points (§"The convergence ladder"); the staked rule was changed
+   to Gauss-Legendre, the tolerances not. The new rule is of the same family as T5's
+   (collocation Runge-Kutta), so the independence of method is weaker than the first draft
+   claimed; the cross-check G-X against the midpoint rule at `K ≤ 20` is the evidence that the
+   code is not tuned to one scheme, and no more than that.
 2. **T-TRACE is a bound, not a measurement.** "A hundred steps" is assumed; T5's step count
    is not in its record. T5's own cross-checks argue for a bar forty times tighter (B1).
    A loose bar here cannot hide a wrong model (the plants land at `0.01` to `13`), but it
    could hide a real disagreement of `10⁻⁹` to `10⁻⁸`.
-3. **The exponential midpoint rule is untested on this problem.** Its even-power error is
-   textbook for smooth non-stiff problems. Here `κ z Δt` reaches `10⁶`. The stiff part is
-   constant in `z` and exact within a step, which is the reason to expect good behaviour;
-   that is an argument, not a measurement. If the three grids do not converge at
-   `κ = 10⁷`, every `f` is VOID and the campaign lands in (b) on our fault.
+3. **The exponential midpoint rule was tested on this problem and failed** (§"The convergence
+   ladder"). The Gauss rule at `K = 3000`, beyond the draft's range, sits at a rounding floor
+   of `3×10⁻¹⁰`, so a curve at that `K` would be near T-OURS. The draft's largest `K` is 1,000,
+   where the floor is `10⁻¹²`.
 4. **T-S1 and T-A1 rest on the author's model of T5's errors,** which T5 does not report.
 5. **The transcription is shared.** Both instruments integrate what `lepto.py` says. An
-   error in reading the papers' equations into `lepto.py` is invisible to this campaign.
+   error in reading the papers' equations into `lepto.py` is invisible to this campaign
+   except through EQ0 (§"Stakes"), which reaches `D`, `W`, `N_eq` and the thermal start, not
+   the density-matrix washout `(W/2){P, N}`, not the reading `-κ offdiag N`, and not `E`.
    Nobody here has checked `lepto.py` against BDJM's eq. 65 at source.
 6. **The claim that `S1` is the exact derivative,** on which P1 rests. At `κ = 0`, in the
    `(p, ⊥)` basis, `N_pp` decays at `W`, `N_⊥⊥` is conserved and the trace has no
@@ -371,11 +564,11 @@ witness: none (every stake is a comparison of two numerical integrations; no Lea
 
 - M-PLANT-OBS: each plant is shown on paper to land outside the band it guards before it is proposed; none has been run, and a plant that misses voids the campaign (branch V).
 - M-PLANT-SECTOR: each plant names its carrier and the quantity it must be nonzero in.
-- M-BAR-FROM-THE-READ: no bar comes from a reading of this instrument, which has none. Several come from T5's reads (T-A1 from its `κ0`; T-S1 from what its A1 leaves unexplained); those are flagged as the author's model and as blanks B1 and B2.
+- M-BAR-FROM-THE-READ: no tolerance comes from a reading of this instrument; the ladder criterion for the sixth-order rule was written after the ladder was read, and that is stated in §"The convergence ladder"; EQ0(c)'s bar is the paper's own 30 %, written after the instrument's readings at `K = 10` and `100` had been seen (§"Stakes"). Several come from T5's reads (T-A1 from its `κ0`; T-S1 from what its A1 leaves unexplained); those are flagged as the author's model and as blanks B1 and B2.
 - M-VACUOUS-SUCCESS: every block prints the count of numbers compared and fails on zero.
 - M-FIRST-VIOLATION-ONLY: every block collects all mismatches before it fails.
 - M-EXIT-DISCRIMINATOR: the zero-finder returns whether it converged, and a search that ran out is reported as no crossing.
-- M-STALE-INSTRUMENT: the instrument is committed after this draft and before any run; a fix that touches a stake amends this text first.
+- M-STALE-INSTRUMENT: the instrument (a three-stage Gauss-Legendre rule, after the first draft's midpoint rule failed its bars) was committed and its convergence ladder recorded here before the freeze and before any staked run; after the freeze a fix that touches a stake is an AMENDMENT committed alone.
 - M-FORMAT-FLOOR: the record's constants are taken from its JSON at full precision, not from the rounded figures of its results or logs.
 - M-PROVENANCE-OVERREACH: the hashes show which files were copied, not when they were made; §"Open to the reviewer" item 7.
 - M-VALIDATED-NOT-WIRED: the staked tests call the same public functions the quick tests gate; there is no second code path.

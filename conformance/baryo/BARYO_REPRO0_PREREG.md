@@ -1,9 +1,8 @@
-# BARYO-REPRO-0 — T5's arithmetic on the Holon engine: a second integrator, different in kind, reproduces every number T5 banked, its three passes and its two kills alike. PREREGISTRATION (DRAFT)
+# BARYO-REPRO-0 — T5's arithmetic on the Holon engine: a second integrator, different in kind, reproduces every number T5 banked, its three passes and its two kills alike. PREREGISTRATION (FROZEN 2026-11-29)
 
 *DRAFT of 2026-11-23, on the lead's word ("yes vendor and prove baryogenesis on our engine"),
 REVISED 2026-11-29 on the adversarial reviewer's verdict (FREEZE AFTER NAMED FIXES) and on the
-build worker's finding that the first draft's grid was too coarse at stiff points. NOT YET
-FROZEN. **The staked comparison with T5 has not been run by anyone.** What HAS been run, and
+build worker's finding that the first draft's grid was too coarse at stiff points. **The staked comparison with T5 has not been run by anyone.** What HAS been run, and
 is recorded below, is the instrument's own tests on problems with known answers and the
 convergence ladders at points that are not T5's. The instrument
 (`engine/crates/holon-baryo`) compiles; its first draft integrator, the exponential midpoint
@@ -12,6 +11,12 @@ ladder") and was replaced as the staked rule by a three-stage Gauss-Legendre rul
 midpoint rule kept as a cross-check. Every number below about T5 is read from the vendored
 record (`conformance/baryo/t5/`, with its `PROVENANCE.md`); every tolerance is derived on paper
 from that record's stated settings and is UNCHANGED from the first draft.*
+
+*FROZEN 2026-11-29, at the code of commit `bed180a` (the last commit that touches
+`engine/crates/holon-baryo`; the tests, tolerances, plants and instrument named here are as of
+that commit). From this commit the prereg, the tolerances, the plants and the instrument may
+not be edited: a change is an AMENDMENT file committed alone before any re-run, stating what
+changed and why, and the earlier run stays on the record.*
 
 *What the lead's sentence can and cannot mean. T5's own verdict is: "**The framework does
 not solve the matter/antimatter asymmetry and adds nothing to its size.**" That verdict is
@@ -130,7 +135,7 @@ Taken from the code, not from either document; where they differ, §"Disagreemen
 
 Run before this draft was frozen, to decide the staked rule, on `p = 0.4`, `Δε = 0.1` (and
 `p = 0.13`, `Δε = 0`; `p = 0.7`, `Δε = 0.3`), `κ ∈ {0, 0.7, 10⁷}`, `K ∈ {10, 20, 50, 100, 300,
-1000}` (and `3000`, beyond the draft's range). None of these is a point of T5's lattice; no
+1000}` (and `3000`, beyond the draft's range). None of these is a point of T5's set of points; no
 number of T5's was used. Code: `engine/crates/holon-baryo/examples/ladder.rs` and
 `tests/instrument.rs`.
 
@@ -150,7 +155,7 @@ their ratio within 20 % of 4, and the estimate under `10⁻⁹`:
 so about `640 K` steps, about `4.5×10⁶` steps for a three-grid reading at `K = 1000`, and the
 campaign has more than 3,500 trajectories. Not affordable.
 
-Two repairs were tried before a change of rule. (i) Using the step's exact integral of the
+Two fixs were tried before a change of rule. (i) Using the step's exact integral of the
 generator (five-point Gauss-Legendre in place of the midpoint value) changed the ladder
 little (`K = 1000`, `κ = 0.7`: ratios of successive differences 3.3, 3.6, 3.9, 4.2, 4.6 against 3.3, 3.6, 3.9, 4.2,
 4.6 before): the error is the ordering of production and washout within a step, not the
@@ -164,7 +169,7 @@ relative difference of successive readings (`K = 10`: `2×10⁻¹⁰`, `3×10⁻
 `7×10⁻¹¹`, then the rounding floor), each halving falling by about 64 (sixth order) until the
 floor. The floor rises with `K` (the stage matrix carries `h K z²`): about `10⁻¹²` at `K =
 1000`, `10⁻¹⁰` at `K = 3000`. The staked bases (1,000 / 2,000 / 4,000) give, at the 15
-stiff off-lattice points of `tests/instrument.rs`: estimates `1×10⁻¹⁴` to `5×10⁻¹²` for `K ≤
+stiff off-record points of `tests/instrument.rs`: estimates `1×10⁻¹⁴` to `5×10⁻¹²` for `K ≤
 1000` and `3×10⁻¹⁰` at `K = 3000`, all under `T-OURS`; bases 1,000 and 2,000 agree to `7×10⁻¹³`
 for `K ≤ 1000` (`1.5×10⁻¹⁰` at `K = 3000`), under `T-TRACE`. The criterion adopted for a
 sixth-order rule replaces "ratio within 20 % of 4" (which is the second-order value): each
@@ -212,7 +217,7 @@ fifteen times T-STEP away; A3's failing row has `κ90 = 2.126` against `1.871`).
   fifteen edges of `t5/predictions.json` to T-BESSEL; the matrix exponential on four known
   answers to `10⁻¹¹` and on the stiff, nearly neutral 2x2 `[[-m, q], [q, -L]]`
   (`m = 10⁻⁷`, `q = 10⁻⁴`, `L = 2.6×10⁶`) against its closed form to `10⁻¹³` relative on
-  the slow entries (it read `5.8×10⁻¹⁰` before the repair of `expm`, and `0` after); the
+  the slow entries (it read `5.8×10⁻¹⁰` before the fix of `expm`, and `0` after); the
   Richardson combination on a planted series to `10⁻¹³`; the Gauss rule on two problems with
   closed forms at sixth order; the
   zero-finder on `cos` to `10⁻¹⁰`, and its refusal of a non-bracket.
@@ -230,9 +235,9 @@ fifteen times T-STEP away; A3's failing row has `κ90 = 2.126` against `1.871`).
   times the rounding expected from some twenty squarings a step") described the midpoint rule's
   matrix exponential, which this gate no longer uses, and which lost precision in a slow
   entry at a large norm (about `2×10⁻¹⁶` times the norm per step, the reviewer's finding)
-  until `expm` was repaired to carry `exp(A) - I`.
-- **G-X (the two rules).** The Gauss reading against the midpoint rule's three-grid reading
-  at `K = 10, 20`, `κ = 0.7, 10⁷`, off T5's lattice, to `10⁻⁹` relative.
+  until `expm` was fixed to carry `exp(A) - I`.
+- **G-X (the two rules, bar `10⁻⁹`).** The Gauss reading against the midpoint rule's three-grid reading
+  at `K = 10, 20`, `κ = 0.7, 10⁷`, off T5's set of points, to `10⁻⁹` relative.
 - **G4.** Unflavoured efficiency over T5's analytic anchor at `K = 10, 30, 100` equals
   `0.98034`, `0.95285`, `0.92824` (`t5/gauge.log` lines 20–22) to T-TRACE.
 - **G6, G7.** The slope ratio at `K = 30`, `p = 0.3` against T5's `0.9999998879` within
@@ -443,7 +448,7 @@ grids of 2,000, 4,000 and 8,000 steps (then 4,000, 8,000, 16,000 if needed), and
 `rtol = 10⁻¹²`, `atol = 10⁻¹⁷` (its own G5 setting), run on the lead's word. Then, for each
 excepted number:
 
-- **Believe the side whose number is stationary under refinement**, that is, moved by less than
+- **The side whose number is stationary under refinement is the one believed**, that is, moved by less than
   its own tolerance. If ours moved by more than T-OURS, ours was not converged and the number
   becomes VOID (branch (U)); if T5's moved by more than the tolerance in question, T5's banked
   number is not good at that digit and the exception is a finding about T5.

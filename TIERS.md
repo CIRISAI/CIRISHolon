@@ -67,7 +67,7 @@ configuration interaction.
 
 | tier | carried (the object) | dropped sectors, at a measured price | the remainder owed upward | window | status |
 |---|---|---|---|---|---|
-| **the fold below the atom** (gauge vacuum, hadron) | colour-singlet closure on Gauss's law; the vacuum's conserved charges | none priced | the magic density `c(x)·N`, extensive at every coupling; a ten-site box's price `2^{M₂} ≤ 16` (`GF1_RESULTS.md`; a HIT on PRB 111 L081102, found late) | not measured | MEASURED on 1+1D only; SCHWINGER-3 `M_V/g = 0.553116`, `2.0 %` from the continuum; GF0 SCHWINGER-4: the residual between screened static pairs decays at the banked meson mass to 0.6% (`SCHWINGER4_RESULTS.md`), Fold II's first measurement below the atom, 1+1D only; GF2 (the hadron box) GATED |
+| **the fold below the atom** (gauge vacuum, hadron) | colour-singlet closure on Gauss's law; the vacuum's conserved charges | none priced | the magic density `c(x)·N`, extensive at every coupling; a ten-site box's price `2^{M₂} ≤ 16` (`GF1_RESULTS.md`; a HIT on PRB 111 L081102, credited after the read) | not measured | MEASURED on 1+1D only; SCHWINGER-3 `M_V/g = 0.553116`, `2.0 %` from the continuum; GF0 SCHWINGER-4: the residual between screened static pairs decays at the banked meson mass to 0.6% (`SCHWINGER4_RESULTS.md`), Fold II's first measurement below the atom, 1+1D only; GF2 (the hadron box) GATED. STAKED, UNREAD: with the lattice chain's hidden mass included (Dempsey, Klebanov, Pufu and Zan) the vacuum's gap at the three banked couplings matches the continuum mass-perturbation formula with no free parameter; this is a retrodiction in a note that is in no tree, with blind stakes in draft, and is not a hit |
 | **nucleus** | `Z`, `N` (proton and neutron number), mass, spin, charge radius, all declared inputs | none | none | none | DECLARED. The engine's nuclear binding readout (`conformance/nuclear/nuc0.py`, `engine/crates/holon-render/src/nucleus.rs`) is a semi-empirical mass formula with an ad hoc shell term: a proxy, not a measurement, and no shell structure is derived |
 | **atom → chemistry** | exact FCI cores; the derived force law (charges, walls, contacts, charge transfer as a table) | the higher many-body terms, priced at the seam | the seam: three-body dispersion harvested to `10⁻¹²` (`EMBED2_RESULTS.md`); charge transfer, the sixth channel (`CT1_RESULTS.md` to `CT3_RESULTS.md`); the bare many-body ladder does NOT terminate (24/24 over bound) | not measured | MEASURED; derived, not fitted; `2.10` mHa RMS against MB-pol (`COMPARE0_RESULTS.md`), behind the fitted state of the art, by design |
 | **molecule** | the rigid unit: six degrees of freedom (mass, momentum, orientation) | the three vibrations: MORE closed than the object (purity `1.00`, cross-block `0.009`) and dropped, `+0.325 kT` per water at the handoff | none the fluid needs at these cadences | not measured | MEASURED on three all-atom walks (`MOLSEARCH1_RESULTS.md`); certified strict on the 12-atom scene (893.8 fs against 834, 0/111 controls; `CENSUS_RESULTS.md`) |
@@ -136,6 +136,14 @@ of that rung's own record, not a proof that physics obeys the taxonomy.
 | the QVM dispatch | I / II / III by view | tableau (`0.15–0.48 ms`), Pauli propagation (`n = 48..64` in `0.26–0.33 ms`), price-gated MPS, sum and dense (§2) |
 | cosmic web / dark sector | none | a WAGER (§4) |
 
+On the current understanding (`STANCE.md`, "The current understanding", statements 2 and 3)
+every physical tier read so far is Phase I with a short record: the conserved quantities
+together with their own recent history or spatial slope. That is the project's reading,
+supported by a review that is a note and not on the main branch. The atom row's seam is read
+above as Phase II, and whether it is such a record has not been examined. The one candidate
+beyond Phase I with a record is a model where a reader's rate matters, flavoured
+leptogenesis (not on the main branch).
+
 No driven or cross-system instance of Phase II or Phase III is established by measurement.
 The two campaigns that were aimed at them, ACD-1 (a driven Gray–Scott system) and ACD-2
 (solar wind to Earth on NASA OMNI-2 data), are EXPLORATORY only
@@ -161,7 +169,7 @@ engine's quantum virtual machine; MPS is a matrix-product state; `n` is the qubi
 | certified MPS | low-entanglement circuits | the discarded weight `Σ√w`, a true 2-norm bound | BUILT for ACUITY-2 |
 | dense | `n ≤ 24` | none | referee |
 | **certified Pauli propagation** (`engine/crates/holon/src/pauli_prop.rs`) | Heisenberg bitmask evolution, `n ≤ 64`, no dependencies | a rigorous `L₁` pruning remainder `ε_P` | BUILT and MEASURED (`QVM_XCHECK2_RESULTS.md`: `0/20` dense violations, `30/30` three-way with `0` violations at `n = 21..30`, `15/15` at `n = 36, 40, 48` in milliseconds with `ε_P ≤ 0.1`) |
-| **the dispatch** | picks the view without a label | 77 of 80 within `2 ×` of the hand-picked method, certificate 80/80 (`QVM_ACUITY2_RESULTS.md`); at `n ≤ 20` the search costs more than the run it selects (`0.7–8` ms to pick runs of `40 µs–2 ms`); price-gated probing with reuse of the closing run cuts the Clifford search `29.4 ×` (`26.0 ×` total) and MPS total `1.55 ×` | MEASURED. HIT, found late: the procedure applied to circuits arrives at adaptive multi-backend dispatch, established by García (arXiv:2607.27075) and de Colnet et al. (arXiv:2605.29944); not claimed as new |
+| **the dispatch** | picks the view without a label | 77 of 80 within `2 ×` of the hand-picked method, certificate 80/80 (`QVM_ACUITY2_RESULTS.md`); at `n ≤ 20` the search costs more than the run it selects (`0.7–8` ms to pick runs of `40 µs–2 ms`); price-gated probing with reuse of the closing run cuts the Clifford search `29.4 ×` (`26.0 ×` total) and MPS total `1.55 ×` | MEASURED. HIT, credited after the read: the procedure applied to circuits arrives at adaptive multi-backend dispatch, established by García (arXiv:2607.27075) and de Colnet et al. (arXiv:2605.29944); not claimed as new |
 | **cross-view check, `n > 20`** | independent sum, MPS and Pauli-propagation runs where no dense referee exists | `\|a_A − a_B\| ≤ ε_A + ε_B + 10⁻¹²`. It certifies single-view kernels and certificates, not a shared front end: a planted shared-parser fault was caught `0/20` by the cross-check and `3/20` by the dense referee | MEASURED (`QVM_XCHECK1_RESULTS.md`: `60/60` closed, `41/60` with real truncation, `0/60` violations, planted single-view faults caught `20/20`; three-way in `QVM_XCHECK2_RESULTS.md`) |
 | **exact stabilizer fidelity** | exact integer transforms over all stabilizer states, no floating point | an exact rational `F_stab(ψ)` | MEASURED (`STABFID1_RESULTS.md`, `STABFID2_RESULTS.md`: CPU `n = 1..5` in `0.19 s`; one RTX 4090 `n = 6` in `3.0 ms`, `n = 7` in `0.957 s`, exact `81/256`, a planted GPU fault convicted). For REAL flat-amplitude states the exact reduction reaches `n = 8` (`81/256`), `n = 9` (`729/4096`) and `n = 10` (`1/4`) (`STABFID3_RESULTS.md` for `n = 8`; `stabfid4_n9_cuda.cu` and `stabfid5_n10_cuda.cu` for the other two, which have no results file, and the `n = 10` run has no committed preregistration or fault check) |
 | **stabilizer alignment** | exact 128-bit integer arithmetic over all stabilizer projectors (`conformance/rank/stab_align_exact.cpp`, `STAB_ALIGN_PREREG.md`) | none: a computer-assisted proof | PROVED BY EXACT COMPUTATION: every real 4-qubit Boolean phase state, and every real cubic (CCZ-type) phase state on at most 6 qubits, is stabilizer-aligned; by the theorem of Bravyi et al. (arXiv:1808.00128) stabilizer fidelity is then multiplicative over tensor products of these states. Checked independently by dense matrices at `n ≤ 4` and by a second verifier at `n = 4, 5`. The 7-qubit cubic orbits are not done |
@@ -240,6 +248,13 @@ What the arithmetic says (`conformance/omega/COSMOS_TWO_PORTION.md`, reviewed in
 5. **The kills.** DESI DR3 can neither kill nor support the wager at the Landauer size, and
    the sharpest kill the one-portion ledger had (it has no constant limit) does not apply to
    two portions. A stake for DR3 has been drafted and is not freezable as written.
+
+**A kill condition, STAKED, UNREAD.** If the organised portion is tied to collapsed
+structure through one shared variable, the departure of the equation of state from a
+constant at the present epoch is bounded at about `0.03` for the stated bound on the
+perturbation amplitude, against a survey hint several times larger; if the hint firms, this
+reading is dead. The relation used is the known expansion–growth consistency relation (a
+note, not on the main branch), and no fit to data has been made.
 
 **Status.** WAGER, with no instrument. There is no live test on the background expansion.
 The perturbation channel (a portion that clumps with galaxies or avoids them changes the

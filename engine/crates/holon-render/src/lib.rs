@@ -2944,6 +2944,16 @@ pub extern "C" fn holon_mw_set_temp(temp_k: f64) {
     }
 }
 
+/// Scale the active mW box edge relative to liquid equilibrium (`1.0` = liquid/ice, `1.8` = boil/vapor).
+#[no_mangle]
+pub extern "C" fn holon_mw_set_box_scale(scale: f64) {
+    if let Ok(mut guard) = MW_SIM.lock() {
+        if let Some(mw) = guard.as_mut() {
+            mw.set_box_scale(scale);
+        }
+    }
+}
+
 /// Advance the active O(N) mW water holon engine by `substeps` Velocity-Verlet steps (5 fs each).
 /// Returns total steps executed (`0` if inactive).
 #[no_mangle]

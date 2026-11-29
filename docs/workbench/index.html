@@ -373,9 +373,24 @@
             <div class="kv"><span>f_ice (q &gt; 0.75)</span><b id="f-ice-val">—</b></div>
             <div class="kv"><span>⟨H-bonds⟩ (&lt; 3.5 Å)</span><b id="hbond-val">—</b></div>
             <div class="kv"><span>Refinement patch</span><b id="refinement-val">—</b></div>
+            <div class="kv"><span>Realtime mW box</span><b id="mw-status-val">OFF (atomistic)</b></div>
           </div>
-          <div class="panel-row" style="margin-top:.5rem">
+          <div class="panel-row" style="margin-top:.5rem; flex-wrap:wrap; gap:.35rem">
             <button id="btn-refinement-toggle" class="btn-micro" title="Toggle ledgered local AcuityFrame refinement patch (holon_set_refinement_patch)">⬡ toggle refinement patch</button>
+            <button id="btn-mw-toggle" class="btn-micro" title="Toggle O(N) SIMD128 mW water holon box (up to 4,096 H2O = 12,288 H+O atoms at realtime 60 FPS)">💧 realtime water box</button>
+            <select id="sel-mw-n" class="btn-micro" title="Number of H2O molecules (3 atoms each)">
+              <option value="256">256 H₂O (768 atoms)</option>
+              <option value="512">512 H₂O (1,536 atoms)</option>
+              <option value="1000" selected>1,000 H₂O (3,000 atoms)</option>
+              <option value="2000">2,000 H₂O (6,000 atoms)</option>
+              <option value="4096">4,096 H₂O (12,288 atoms)</option>
+            </select>
+          </div>
+          <div class="panel-row" style="margin-top:.35rem; flex-wrap:wrap; gap:.35rem">
+            <button id="btn-mw-freeze" class="btn-micro" title="Quench to 205 K (nucleate tetrahedral ice)">❄ freeze 205 K</button>
+            <button id="btn-mw-thaw" class="btn-micro" title="Warm to 290 K (melt ice above 274.6 K)">☀ thaw 290 K</button>
+            <button id="btn-mw-liquid" class="btn-micro" title="Equilibrate liquid at 300 K">💧 liquid 300 K</button>
+            <button id="btn-mw-boil" class="btn-micro" title="Heat to 550 K + expand box 1.8x (boil to vapor)">♨ boil 550 K</button>
           </div>
         </div>
 

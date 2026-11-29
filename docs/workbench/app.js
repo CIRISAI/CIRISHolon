@@ -1761,6 +1761,12 @@ const REQUIRED_EXPORTS = [
   "holon_q_tet", "holon_f_ice", "holon_hbond_mean", "holon_phase_call",
   "holon_refinement_active", "holon_set_refinement_patch",
   "holon_clear_refinement_patch", "holon_refinement_pair_saving",
+  // T3 / FREEZE-1: DRY O(N) CellList pair cutoff + realtime mW water holons (up to 4,096 H2O)
+  "holon_set_pair_cutoff", "holon_clear_pair_cutoff", "holon_route_is_cells",
+  "holon_mw_enable", "holon_mw_disable", "holon_mw_active",
+  "holon_mw_set_temp", "holon_mw_set_box_scale", "holon_mw_step",
+  "holon_mw_count", "holon_mw_temp", "holon_mw_box_bohr",
+  "holon_mw_x", "holon_mw_y", "holon_mw_z",
 ];
 
 /// THE EXPORTS THE FINE BANDS ARE WAITING FOR — declared here and NOT in the list above,
@@ -2883,8 +2889,15 @@ function frame(now) {
   const wallDt = State.lastFrameMs == null ? 0 : (now - State.lastFrameMs) / 1000;
   State.lastFrameMs = now;
 
-  if (!State.paused && State.served && State.served.stepsAllowed && wallDt > 0) {
-    w.holon_advance_frame(Math.min(wallDt, 0.25));
+  if (!State.paused && wallDt > 0) {
+    if (w.holon_mw_active() === 1) {
+      // Realtime 60 FPS governor: keep physics strictly inside an ~8 ms frame budget
+      const nMw = w.holon_mw_count();
+      const sub = nMw <= 512 ? 6 : (nMw <= 1000 ? 3 : (nMw <= 2000 ? 2 : 1));
+      w.holon_mw_step(sub);
+    } else if (State.served && State.served.stepsAllowed) {
+      w.holon_advance_frame(Math.min(wallDt, 0.25));
+    }
   }
 
   measureRate(now);
@@ -3167,6 +3180,77 @@ function styleFor(z) {
   return { colour: sp.colour, radiusBohr: sp.radius_bohr };
 }
 
+function renderMwWater(w, vw, vh) {
+  const n = w.holon_mw_count();
+  const box = w.holon_mw_box_bohr();
+  if (n <= 0 || box <= 0) return;
+  const half = 0.5 * box;
+  // Normalize into the same [-1, 1] camera frame used by project()
+  const scaleK = (2.0 / box) * Math.max(0.25, Math.min(4.0, State.zoom || 1));
+  const pc = w.holon_phase_call();
+  const oColor = pc === 4 ? "rgba(175, 232, 255, 0.92)"
+               : pc === 3 ? "rgba(115, 205, 255, 0.88)"
+               : pc === 1 ? "rgba(255, 190, 120, 0.80)"
+               : "rgba(70, 168, 245, 0.86)";
+  const hColor = "rgba(240, 248, 255, 0.72)";
+
+  // Wireframe periodic cube
+  const corners = [];
+  for (let i = 0; i < 8; i++) {
+    const x = ((i & 1) ? half : -half) * scaleK;
+    const y = ((i & 2) ? half : -half) * scaleK;
+    const z = ((i & 4) ? half : -half) * scaleK;
+    corners.push(project(x, y, z, vw, vh));
+  }
+  const edges = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+  ctx.strokeStyle = "rgba(140, 200, 240, 0.30)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (const [a, b] of edges) {
+    if (corners[a] && corners[b]) {
+      ctx.moveTo(corners[a].sx, corners[a].sy);
+      ctx.lineTo(corners[b].sx, corners[b].sy);
+    }
+  }
+  ctx.stroke();
+
+  // Batched fast O + 2H draw (1.81 bohr O-H bond, 104.5 deg H-O-H)
+  const drawH = n <= 2000;
+  const rBase = n <= 512 ? 4.2 : (n <= 1000 ? 3.2 : (n <= 2000 ? 2.4 : 1.7));
+  ctx.fillStyle = oColor;
+  ctx.beginPath();
+  for (let i = 0; i < n; i++) {
+    const p = project((w.holon_mw_x(i) - half) * scaleK,
+                      (w.holon_mw_y(i) - half) * scaleK,
+                      (w.holon_mw_z(i) - half) * scaleK, vw, vh);
+    if (!p) continue;
+    const r = Math.max(1.1, rBase * Math.min(2.0, p.scale * 0.0022));
+    ctx.moveTo(p.sx + r, p.sy);
+    ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
+  }
+  ctx.fill();
+
+  if (drawH) {
+    // 2 H atoms per O at tetrahedral 104.5 deg (deterministic per-holon orientation)
+    const rH = Math.max(0.8, rBase * 0.48);
+    ctx.fillStyle = hColor;
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const ox = w.holon_mw_x(i) - half;
+      const oy = w.holon_mw_y(i) - half;
+      const oz = w.holon_mw_z(i) - half;
+      const ang = (i * 2.3999632) % (Math.PI * 2);
+      const ca = Math.cos(ang), sa = Math.sin(ang);
+      // 1.81 bohr = 0.957 A, half-angle 52.25 deg -> cos=0.612, sin=0.791
+      const p1 = project((ox + 1.43 * ca) * scaleK, (oy + 1.11) * scaleK, (oz + 1.43 * sa) * scaleK, vw, vh);
+      const p2 = project((ox - 1.43 * ca) * scaleK, (oy + 1.11) * scaleK, (oz - 1.43 * sa) * scaleK, vw, vh);
+      if (p1) { ctx.moveTo(p1.sx + rH, p1.sy); ctx.arc(p1.sx, p1.sy, rH, 0, Math.PI * 2); }
+      if (p2) { ctx.moveTo(p2.sx + rH, p2.sy); ctx.arc(p2.sx, p2.sy, rH, 0, Math.PI * 2); }
+    }
+    ctx.fill();
+  }
+}
+
 function render3D() {
   const w = State.w;
   const vw = window.innerWidth;
@@ -3174,6 +3258,10 @@ function render3D() {
   ctx.clearRect(0, 0, vw, vh);
 
   if (!State.booted) return;
+  if (w.holon_mw_active() === 1) {
+    renderMwWater(w, vw, vh);
+    return;
+  }
   // THE FLUID-ZOOM LAW: ONE PICTURE, ONE SCALE, EVERY BAND. There is no band that draws
   // at a private pixel frame. Pixels per bohr is `zoom·boxScale/span` through the fixed
   // camera at every zoom, so the atom is its RMS electron radius at that scale, the
@@ -4122,6 +4210,15 @@ function renderTelemetry() {
     setEl("f-ice-val", Number.isFinite(fi) ? `${(fi * 100).toFixed(1)}%` : "REFUSED (<5)");
     setEl("hbond-val", Number.isFinite(hb) ? hb.toFixed(2) : "REFUSED (<2)");
     setEl("refinement-val", refOn ? `ACTIVE (${(refSave * 100).toFixed(1)}% pairs skipped)` : "OFF (all fine)");
+    const mwOn = w.holon_mw_active() === 1;
+    if (mwOn) {
+      const nMw = w.holon_mw_count();
+      const tMw = w.holon_mw_temp();
+      const fps = State.foldWallDt > 0 ? Math.min(120, Math.round(1 / State.foldWallDt)) : 60;
+      setEl("mw-status-val", `${nMw.toLocaleString()} H₂O (${(nMw * 3).toLocaleString()} atoms) · ${Number.isFinite(tMw) ? tMw.toFixed(1) : "—"} K · ${fps} fps`);
+    } else {
+      setEl("mw-status-val", "OFF (atomistic)");
+    }
     const refBtn = document.getElementById("btn-refinement-toggle");
     if (refBtn && !refBtn.dataset.wired) {
       refBtn.dataset.wired = "1";
@@ -4134,6 +4231,43 @@ function renderTelemetry() {
           State.w.holon_set_refinement_patch(0.5 * bw, 0.5 * bh, 0.5 * bd, 0.25 * Math.min(bw, bh));
         }
       });
+    }
+    const mwBtn = document.getElementById("btn-mw-toggle");
+    if (mwBtn && !mwBtn.dataset.wired) {
+      mwBtn.dataset.wired = "1";
+      const getSelN = () => {
+        const sel = document.getElementById("sel-mw-n");
+        return sel ? parseInt(sel.value, 10) || 1000 : 1000;
+      };
+      mwBtn.addEventListener("click", () => {
+        if (!State.w) return;
+        if (State.w.holon_mw_active() === 1) {
+          State.w.holon_mw_disable();
+        } else {
+          State.w.holon_mw_enable(getSelN(), 300.0);
+        }
+      });
+      const selN = document.getElementById("sel-mw-n");
+      if (selN) selN.addEventListener("change", () => {
+        if (State.w && State.w.holon_mw_active() === 1) {
+          const curT = State.w.holon_mw_temp();
+          State.w.holon_mw_enable(getSelN(), Number.isFinite(curT) ? curT : 300.0);
+        }
+      });
+      const bindPhase = (id, tempK, scale) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.addEventListener("click", () => {
+          if (!State.w) return;
+          if (State.w.holon_mw_active() !== 1) State.w.holon_mw_enable(getSelN(), tempK);
+          State.w.holon_mw_set_temp(tempK);
+          State.w.holon_mw_set_box_scale(scale);
+        });
+      };
+      bindPhase("btn-mw-freeze", 205.0, 1.0);
+      bindPhase("btn-mw-thaw", 290.0, 1.0);
+      bindPhase("btn-mw-liquid", 300.0, 1.0);
+      bindPhase("btn-mw-boil", 550.0, 1.85);
     }
   }
   put("press-note", pDefined

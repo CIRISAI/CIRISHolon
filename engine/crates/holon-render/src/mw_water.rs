@@ -35,6 +35,7 @@ const MAX_NEIGH: usize = 32;
 
 pub struct MwSim {
     pub n: usize,
+    pub base_box_ang: f64,
     pub box_ang: f64,
     pub target_temp_k: f64,
     pub temp_k: f64,
@@ -143,6 +144,7 @@ impl MwSim {
 
         let mut sim = Self {
             n,
+            base_box_ang: box_ang,
             box_ang,
             target_temp_k,
             temp_k: target_temp_k,
@@ -178,6 +180,27 @@ impl MwSim {
     #[inline]
     fn geom(&self) -> BoxGeom {
         BoxGeom::new(self.box_ang, self.box_ang, self.box_ang, true)
+    }
+
+    /// Scale cubic box edge relative to equilibrium liquid box (`scale` clamped to `0.9..=3.0`).
+    /// Expanding to `~1.8x` creates real vapor/boiling headspace; `1.0` restores liquid density.
+    pub fn set_box_scale(&mut self, scale: f64) {
+        let s = scale.clamp(0.9, 3.0);
+        let new_l = (self.base_box_ang * s).max(3.0 * R_CUT + 0.5);
+        let ratio = new_l / self.box_ang;
+        for i in 0..self.n {
+            self.x[i] = (self.x[i] * ratio).rem_euclid(new_l);
+            self.y[i] = (self.y[i] * ratio).rem_euclid(new_l);
+            self.z[i] = (self.z[i] * ratio).rem_euclid(new_l);
+        }
+        self.box_ang = new_l;
+        let new_nc = ((new_l / R_CUT).floor() as usize).clamp(3, 32);
+        if new_nc != self.ncell {
+            self.ncell = new_nc;
+            self.head = vec![-1; new_nc * new_nc * new_nc];
+        }
+        self.compute_forces();
+        self.update_order_params();
     }
 
     /// O(N) 3D periodic cell-list force evaluation (Stillinger-Weber 2-body + 3-body).

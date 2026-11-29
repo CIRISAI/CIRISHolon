@@ -141,7 +141,8 @@ SHAPES_PLANTS = ("sround", "sdash", "sstroke", "sgrad")
 RIBBON_TOL = (0.15, 0.02)
 RESIDENT_BASE = {"resident": "default", "residentmap": "map", "residentimages": "images"}
 MESH_FUNCS = ["sphereMesh", "tubeMesh", "capsuleMesh", "arcCapsuleMesh", "arcRibbonMesh", "triMesh",
-              "ribbonMesh", "pixelRibbonMesh", "boxMesh", "quadMesh", "discMesh"]
+              "ribbonMesh", "pixelRibbonMesh", "boxMesh", "quadMesh", "discMesh", "polyMesh", "prismGableXMesh",
+              "prismGableYMesh", "prismHippedMesh", "prismShedMesh", "prismPyramidMesh", "prismCourtyardMesh"]
 
 COMPARE_JS = """
 async ([a, b]) => {

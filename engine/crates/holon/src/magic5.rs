@@ -389,17 +389,22 @@ impl Magic5Source {
     pub fn with_mutation(c: &Circuit, mutation: Mutation) -> Self {
         let t = c.t_count();
         let n = c.n_qubits;
-        // The identity is re-derived at every construction. It is cheap (32
-        // exact amplitude sums on five qubits) and it is the whole warrant.
-        assert!(magic5_is_exact(), "the Magic5FromCat identity is NOT exact");
-        assert!(
-            crate::magic::decomposition_is_exact(&a2_terms(), 2),
-            "the |A^2⟩ tail split is NOT exact"
-        );
-        assert!(
-            crate::magic::decomposition_is_exact(&a1_terms(), 1),
-            "the |A⟩ tail split is NOT exact"
-        );
+        // The static identities are exact-verified once per process via OnceLock
+        // (32 exact amplitude sums on five qubits + |A²⟩/|A⟩ tails). Caching the
+        // verification avoids repeating the ~10x startup tax on small t_eff queries
+        // while keeping the exact-ring warrant live before any branch runs.
+        static IDENTITIES_VERIFIED: std::sync::OnceLock<()> = std::sync::OnceLock::new();
+        IDENTITIES_VERIFIED.get_or_init(|| {
+            assert!(magic5_is_exact(), "the Magic5FromCat identity is NOT exact");
+            assert!(
+                crate::magic::decomposition_is_exact(&a2_terms(), 2),
+                "the |A^2⟩ tail split is NOT exact"
+            );
+            assert!(
+                crate::magic::decomposition_is_exact(&a1_terms(), 1),
+                "the |A⟩ tail split is NOT exact"
+            );
+        });
 
         let mut ext_gates = Vec::with_capacity(c.gates.len() + t);
         let mut ti = 0usize;

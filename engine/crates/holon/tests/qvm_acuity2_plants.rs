@@ -249,3 +249,75 @@ fn pq5_the_family_label_is_never_read() {
     }
     println!("PQ-5: {n} instances, the revealed label changed nothing");
 }
+
+
+/// Price-gated dispatch (`ProbeMode::PriceGated`) + `run_selected` probe reuse:
+/// 1. Skips the MPS probe completely on Clifford family C (`probe.at.is_empty()`).
+/// 2. Reuses `probe.closing_run` on MPS-selected family L (`run.wall == 0.0`, bit-identical value).
+/// 3. Holds every certificate (`|val - ref| <= cert + 1e-12`) across all 4 families while
+///    dramatically reducing search + total procedure wall vs `ProbeMode::Cadence`.
+#[test]
+fn price_gated_probe_skips_clifford_reuses_mps_and_holds_certificates() {
+    let k = views::calibrate();
+    let mut c_skipped = 0usize;
+    let mut l_reused = 0usize;
+    for fam in ['C', 'T', 'L', 'D'] {
+        let mut cad_search = 0.0f64;
+        let mut cad_total = 0.0f64;
+        let mut pg_search = 0.0f64;
+        let mut pg_total = 0.0f64;
+        for i in 0..8usize {
+            let inst = views::family_instance(fam, i, 2026);
+            let q = inst.query();
+            let sel_c = views::select(&q, &k, ProbeMode::Cadence);
+            let run_c = views::run_view(
+                &q,
+                sel_c.selected,
+                q.eps,
+                if sel_c.selected == View::Mps { sel_c.probe.chi } else { None },
+                MpsStop::Never,
+            );
+            cad_search += sel_c.wall_search;
+            cad_total += sel_c.wall_search + run_c.wall;
+
+            let sel_p = views::select(&q, &k, ProbeMode::PriceGated);
+            let run_p = views::run_selected(&q, &sel_p);
+            pg_search += sel_p.wall_search;
+            pg_total += sel_p.wall_search + run_p.wall;
+
+            if fam == 'C' {
+                assert!(
+                    matches!(sel_p.selected, View::Tableau | View::Sum),
+                    "Clifford must pick exact view, got {:?}",
+                    sel_p.selected
+                );
+                if sel_p.probe.at.is_empty() {
+                    c_skipped += 1;
+                }
+            }
+            if fam == 'L' && sel_p.selected == View::Mps {
+                assert!(sel_p.probe.closing_run.is_some(), "L must retain closing_run");
+                assert_eq!(run_p.wall, 0.0, "run_selected must reuse closing_run");
+                l_reused += 1;
+            }
+            let referee = sector::referee::value(q.n, &q.gates, &q.obs);
+            let err = run_p.value.expect("closed value").abs_diff(referee);
+            assert!(
+                err <= run_p.certificate + 1e-12,
+                "fam={fam} i={i}: err={err:.3e} > cert={:.3e} + 1e-12",
+                run_p.certificate
+            );
+        }
+        println!(
+            "PriceGated vs Cadence [{fam}, 8 insts]: search {:.3}ms -> {:.3}ms ({:.1}x faster) | total {:.3}ms -> {:.3}ms ({:.2}x)",
+            cad_search * 1e3,
+            pg_search * 1e3,
+            cad_search / pg_search.max(1e-9),
+            cad_total * 1e3,
+            pg_total * 1e3,
+            cad_total / pg_total.max(1e-9),
+        );
+    }
+    assert_eq!(c_skipped, 8, "every Clifford instance must skip MPS probe");
+    assert_eq!(l_reused, 8, "every L instance must reuse closing_run");
+}

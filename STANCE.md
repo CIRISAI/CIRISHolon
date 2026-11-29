@@ -32,7 +32,9 @@ randomizer at minimal instances.
 
 ## Measured (exact instruments, plants firing, records in conformance/)
 
-- The tier ladder: ahead of stim 7/7 — re-staked 2026-09-19 on five
+- The tier ladder: ahead of single-threaded stim 7/7 on **single-shot tableau
+  simulation** (1 CPU core; no many-shot sampler; GPU tableau baselines not met;
+  scoped 2026-11-28) — re-staked 2026-09-19 on five
   circuits per size with the spread beside the lead: ahead on the WORST
   circuit at 7/7, worst ratio 0.76 on the quiet CI runner, scatter under
   the lead at 7/7 and narrowing with size as the lead widens
@@ -218,6 +220,36 @@ dense), a dense referee on every instance. `conformance/qasm/QVM_ACUITY2_RESULTS
   certificate that bounded the squared error) were amended alone before the
   read; the frozen probe was run beside the amended one and would have
   violated S3 on 52 of 60 instances — a plant that fired on the prereg itself.
+- **CORRECTION 2026-11-28 (prior art & timeline):** adaptive 4-backend circuit
+  dispatch (`{frame, dense, MPS, stabilizer rank}` by calibrated price + error
+  budget) has direct prior art in García (`arXiv:2607.27075`, 2026-07-29, 8 weeks
+  before `ACUITY-2` froze) and de Colnet et al. (`arXiv:2605.29944`). While the
+  overarching `CIRISOntology` closure/view/rent programme predates García
+  (`2026-07-22`, 373 commits by `07-28`), `ACUITY-2`'s *"what today's state of the
+  art does by hand"* sentence was false when frozen and is withdrawn; circuit
+  dispatch is credited, not claimed as novel.
+
+## Measured, added 2026-11-28 (QVM-XCHECK-1: referee-free cross-view certification above `n > 20`)
+
+*Scope: sixty Clifford+T shallow brickwork circuits at `n ∈ {21, 22, 24, 26, 28, 30}`
+(1–4 qubit marginals, no dense referee) plus `n ≤ 20` vacuity and common-mode suites;
+independent `holon::views::sum_run` and `holon::views::mps_run` untouched.
+`conformance/qasm/QVM_XCHECK1_RESULTS.md` (PR #13).*
+
+- **All four stakes MET under Amendment 1 (`0x5843_484B_0002`):** `60/60` closed
+  within `15 s` per view (`41/60` with nontrivial MPS truncation `ε_M > 10⁻⁶`),
+  **`0/60` violations** of `|a_S − a_M| ≤ ε_S + ε_M + 10⁻¹²` (max ratio `0.3321`
+  at `χ = 2`; 1 raw `f64` rounding margin `-3.48 × 10⁻¹⁵`, 300× below `τ`).
+- **Vacuity (`n ≤ 20`):** planted single-view faults (`P-SUM` perturbed even
+  branches; `P-MPS` under-charged in-cone SVD weight) detected **`20/20` (100%)**
+  each.
+- **Common-mode blind spot (`X4`):** a shared `affine::Gate` front-end fault
+  (`T → S`) was missed **`0/20` (0%)** by the cross-check and caught `3/20` by the
+  uncorrupted dense referee — confirming cross-view checks certify single-view
+  kernels/certificates above `n > 20`, not shared front-ends.
+- **Process:** the original freeze (`0x5843_484B_0001`) failed honestly on four
+  `M-PLANT-SECTOR` / `M-EMPTY-SECTOR` carrier defects (X1 VOID, X2 KILLED) and is
+  recorded verbatim beside Amendment 1.
 
 ## Measured, added 2026-09-22 (QVM-ACUITY-1: the general QVM's claim on Clifford+T)
 
@@ -534,6 +566,14 @@ discovered none. That is a validated instrument and not yet a discovering one; t
 freeze that could change the sentence is the selection principle stated as arithmetic and
 tested blind.
 
+*Appended 2026-11-23.* The object has two portions and the record held them as rivals: a
+static core the level above carries by conservation, and an organised portion that is closed,
+priced and small. Every measured tier shows the split, and the cosmological legs that were
+killed were killed as one portion asked to be the whole (`OBJECT.md`, CORRECTION 2026-11-23).
+The instrument is unchanged and has still discovered nothing; what changed is what it is
+understood to be measuring. The sentence that would change next is a size of the organised
+portion predicted before it is read.
+
 *Appended 2026-11-15 (issues #3 and #4; the lessons of the generated-world work).* In this
 file's vocabulary (proved, measured, wager, open):
 
@@ -557,3 +597,95 @@ file's vocabulary (proved, measured, wager, open):
   consumer is an input. That is a weakness for the metaphysics and none for an engine.
 - **Count corrected:** the Lean tree holds 36 files, not the 31 stated at the head of this
   file.
+
+
+*Appended 2026-11-28 (QVM cross-check, fast dispatch, and November 2026 convergent findings).*
+- **Measured (`QVM-XCHECK-1`, PR #13; `qvm/fast-dispatch`, PR #15):** Above the dense
+  crossing (`n = 21..30`), two independent certified views (`sum_run`, `mps_run`) agree within
+  their certificates on `60/60` overlaps (`41/60` truncated, `0/60` violations at `τ = 10⁻¹²`)
+  with `20/20` vacuity on both views and a measured `0/20` common-mode blind spot to shared
+  `affine::Gate` faults; price-gated probing + probe reuse cuts Clifford search wall `29.4×`
+  (`26.0×` total) and MPS total `1.55×` with zero certificate regressions.
+- **Cross-system fold convergence (opened `CIRISAI/CEWP#28`, `CIRISAI/CEWPOS#23`,
+  `CIRISAI/CIRISKernel#60`):** The same four-part fold invariant (*price before probing →
+  witness = artifact → independent-view cross-check → shared-seam gate*) now appears verbatim
+  across QVM (`views.rs`), `holon-draw` (`INTERFACE.md` L802 shared-eye bug), `CEWP`/`CEWPOS`
+  (`SceneCert.lean`), and `CIRISKernel` (`pruned_view_closed` / `shared_drop_misreads`).
+- **Convergent external findings (`PRIOR_ART.md` §"November 2026 update"):**
+  - *Timeline & credit:* `CIRISOntology` (`2026-07-22`, 373 commits before `07-29`) predates
+    García (`2026-07-29`, `arXiv:2607.27075`) on the core closure/view/rent ontology; García
+    and de Colnet et al. (`2605.29944`) hold prior art specifically for adaptive multi-view
+    QVM circuit dispatch (`ACUITY-2`, `09-23`) and are credited.
+  - *External referees & next views:* Certified Pauli Propagation (`2510.22311`, `2611.15080`)
+    is the next candidate certified view above `n > 20`; non-Abelian `SU(2)` LGT magic
+    (`2606.14842`, `2609.28634`) and Schwinger string breaking (`2601.08825`) provide external
+    referees for `GF2`; DeepMind's Lean 4 QHL (`2611.09822`) and `Lean-QEC` (`2605.16523`)
+    reinforce Lean 4 trust gates while leaving verified simulator kernels vacant.
+  - *Watch-only (not evidence):* Chandrasekaran's null-cone quantization of vacuum GR
+    (`2611.34924`, preprint under human audit) is tracked as a conceptual parallel to boundary
+    closure; Fujita–Sasaki (*PRD* 2026, `2606.03671`) bounds sharp classical light cones under
+    quantum matter. None of W1–W4 or the physical tower's kills are altered.
+- **W5 — Recursive factoring normal form (staked 2026-11-28, DRY-collapsed to one predicate
+  `Factors` in `lean/CIRISHolon/Object.lean`; see `OBJECT.md` 2026-11-28 Addendum):** Both
+  selection (`Carried w s (u ∘ T)`, `carried_separates_witness`) and every 2026-11-28 operational
+  move across QVM (`PR #13`, `PR #15`, `PR #17`), `SELECT-1` (`PR #16`), `DISCOVER-1` (`PR #18`),
+  `holon-draw` (`INTERFACE.md` L802), `CEWP#28`, `CEWPOS#23`, and `CIRISKernel#60` are one
+  recursive application of `Factors v q` / `NonFactoring`: *vertically* on the consumer's target
+  `u ∘ T` and its residual `e_u` over the view lattice (including products `s₁ × s₂` and regime
+  shifts `T → T'`), and *horizontally* across independent views (constructive witness reuse
+  `h = artifact`, price-ordered selection, sideways agreement `|a_A − a_B| ≤ ε_A + ε_B + τ`, and
+  direct witness-pair gating on any shared factor `f`). *Kill:* a carrier where price-ordered
+  constructive reuse breaks bit-identity beyond `τ`, where an independent view-pair violates
+  `|a_A − a_B| ≤ ε_A + ε_B + τ` with no defect in either view or shared factor `f`, or where
+  `|e_u| > ε` persists after recursing over products in `(T, ε)`.
+- **What separates *re-finding* from *discovering* (standing bar, unchanged):** Every physical
+  measurement to date re-finds known physics; the standing bar (`2026-11-13`) requires either
+  passing `SELECT-1` (Issue #4) blind on an unread carrier or forcing a novel, nontrivial
+  quantitative bound/prediction before data is read (`CAMPAIGNS.md` #1–#3, `View::PauliProp`
+  cross-check above `n > 20`). No subjective credence is staked here; the kills decide.
+- **Measured, added 2026-11-28 (PRs #20–#30 — **AUDITED 2026-11-29**):**
+  - *`STABFID-3` / `STABFID-4` / `STABFID-5` (PRs #23, #26, #32) — **MATHEMATICALLY SOUND (for real flat-amplitude states)**:* Independent audit confirmed both the Exact Real-Stabilizer Reduction and Exact Half-Split FWHT theorems are exact for real states, standing for `n = 8` (`|K_4^(3)⟩²`, `81/256`), `n = 9` (`|CCZ⟩³`, `729/4096`), and `n = 10` (`|K_5^(3)⟩²`, `1/4`). *(Minor caveats: comment typos in `|S_9|`/`|S_10|` header strings; `STABFID-5` lacks a committed prereg/fault-check.)*
+  - *`FREEZE-1` (PR #24) — **RETRACTED AS CRYSTALLIZATION / NETWORK GATE REOPENED (2026-11-29)**:* Independent audit found `R_freeze` is a `300 ps` instantaneous `300 K → 205 K` thermal quench (not equilibrated crystallization), preregistered precondition `S1` FAILED (`300 K` liquid `f_ice = 0.434 > 0.20`), `e3_frac` overlaps target `E_pot`, and circular-shifting a monotonic cooling drift invalidates the null (`r205_intersection_core = []`). `TIERS.md §6` (`the network` row) is reopened.
+  - *`ACD-1` / `ACD-2` (PR #20) — **DOWNGRADED TO EXPLORATORY / `4/4 MET` RETRACTED (2026-11-29)**:* Independent audit found test-set selection leakage in `factors_tool.py`, post-hoc sign-flip on `ACD-2 S4`, failed `S3-A1` (`0.5694 < 0.60`, `all_jaccard = 0.3213`), non-independent `Kp`/`ap` (1-to-1 scale conversion of the same 3-hour GFZ index), daily step-function `dF107`, and trivialized `v ≡ 0` control `R0'` in `ACD-1`.
+  - *Retina `1 km³` Water Cube (PRs #25, #27–#30):* Engineering artifact (`holon-draw` WebGL2, `583/583` `smoke.mjs` PASS after PR #41 exact-delta `f32` fix).
+
+
+## Measured, added 2026-11-29 (GANTT4 — **AUDITED & PARTIALLY RETRACTED 2026-11-29**)
+
+- **`RM2-9` Exact $RM(2, 9)$ 2nd-Order Nonlinearity (`conformance/rank/rm2_n9_record_cuda.cu`):** `111` exact zero-symmetry `n = 9` evaluations (`0.815 s`/fn on 1× RTX 4090) matching the already-known Brier–Langevin cubic ceiling `nl_2 = 196` *(audit note: omitted cubic RSBF orbit `{0,1,7}` and did not check `AGL(9,2)` equivalence)*.
+- **`STABFID-MULT` Exact `4+4` Stabilizer-Fidelity Check (`conformance/rank/stabfid_mult_cuda.cu`):** Evaluated `91` pairs (`3.80 quadrillion` states in `0.99 s`, `Ratio = 1.000000`). *(Audit correction 2026-11-29: exact ANF / $\mathrm{AGL}(4,2)/RM(2,4)$ classification shows the 13 four-qubit states collapse to **3 affine orbits**: `1` quadratic stabilizer `tt=0x178E`, `1` cubic orbit `|CCZ⟩⊗|+⟩` [5 states, stabilizer-aligned by BBCCGH $\le 3$q], and `1` quartic orbit `|CCCCZ⟩` [7 states]. Because BBCCGH Theorem 3 requires **both** states to be stabilizer-aligned, `91/91` reduces to **2 non-trivial pairs outside BBCCGH**: `|CCCCZ⟩⊗|CCCCZ⟩` and `|CCZ⟩⊗|CCCCZ⟩` — both now settled by exact zero-float `STAB-ALIGN`, PR #44/#45.)*
+- **`NUC-0` — RETRACTED (2026-11-29):** `conformance/nuclear/nuc0.py` computes `e_sum` and never uses it, replaces it with an ad-hoc magic-number exponential bump that worsens `¹⁶O` `7.6×` (`132.38` vs `127.62 MeV`), hides a spurious magic number `14` via subset inclusion, and uses a circular `N = 82` spike in `Plant NUC-A`. `TIERS.md:51` demoted back to `DECLARED (SEMF+bump proxy)`.
+- **`GAUGE-2D` (`conformance/gauge2d/gauge2d_plaquette.py`):** Toy `3×3` = 9-spin open transverse-field Ising lattice with boundary longitudinal fields; no area-law or glueball volume scaling.
+- **`BARYO-2` — RETRACTED (2026-11-29):** `smg_sites = [2, 3]` on `L = 4` hits all 4 sites (no gapless bulk) and naive 1D hopping is vector-like (fermion doubling).
+- **`CARRIED-UNIV` — RETRACTED (2026-11-29):** `conformance/carried_univ/carried_univ.py` is a hardcoded dictionary of 5 cherry-picked ratios (zero simulations, apples-to-oranges).
+- **1 km³ 64³ GPU 3D Water Cube (PR #33):** `262,144` `RGBA16F` voxels running 3D GPU Navier–Stokes + VOF + volumetric raymarching (`NUC-0` readout in HUD is the retracted SEMF+bump proxy).
+
+
+## Measured, added 2026-11-29 (GANTT5 — **AUDITED & PARTIALLY RETRACTED 2026-11-29**)
+
+- **`BARYO-3` — RETRACTED (2026-11-29):** Anti-periodic `-1` sign was omitted from `build_smg` (gauge-inconsistent across the `x=3→0` branch cut), `smg_sites=[2,3]` hits all 4 sites, hopping is vector-like (doubled), and `9.0σ` divided by `np.std` of a deterministic unitary evolution (statistically invalid).
+- **`STABFID-MULT-WT` (`conformance/rank/stabfid_mult_weighted.py`):** `21/21` exact `3+3` real pairs gave `max_ratio = 1.000000` *(BBCCGH 2019 $\le 3$-qubit theorem/oracle check only, not open territory)*.
+- **`RM2-9b` (`conformance/rank/rm2_n9_mm_cuda.cu`):** `48` Maiorana–McFarland samples peaked at `nl_2 = 176` *(48 samples out of $\sim 10^{36}$ is not a structural proof)*.
+- **`PERIODIC-CUBE` (`mw_water.rs` + `km_world.rs` + `docs/water-cube/`):** Multi-substance Stillinger–Weber / LJ selector (`H₂O, Si, Ar, CO₂`) in `958 KB` WASM, zero Bevy *(inherits the retracted SEMF+bump proxy for nuclear binding readout)*.
+
+
+## Measured, added 2026-11-29 (GANTT6 — **AUDITED & PARTIALLY RETRACTED 2026-11-29**)
+
+- **`STABFID-COMPLEX` (`conformance/rank/stabfid_complex_mult.py`):** `21/21` exact `2+2`/`3+2` complex pairs gave `max_ratio = 1.000000` *(BBCCGH 2019 $\le 3$-qubit theorem/oracle check only; open complex territory starts at `4+4 = 8` qubits complex)*.
+- **`GAUGE-2D-MATTER` — RETRACTED (2026-11-29):** Docstring claimed static probe charges and Fredenhagen–Marcu flux tubes that do not exist in the code; the code is a uniform Zeeman field `-h_m ∑ Z_l` polarizing 12 links in unitary gauge (trivial polarization, not static-charge string breaking).
+- **`RM2-9c` (`conformance/rank/rm2_n9_gf512_cuda.cu`):** Evaluated `62` trace monomials *(audit note: hardcoded list omitted 11 true deg-4/5/6 coset leaders and included 4 weight-7/8 exponents; "best hit `Tr(x^255)`" is degree 8, not degree 4/5/6)*.
+- **`CUBE-PHYSICS-2`:** 6-substance selector (`H₂O, Si, Ar, CO₂, Fe, Au`) + Planck blackbody incandescence in `docs/holon-draw/fluid3d.js`.
+
+
+## Measured, added 2026-11-29 (GANTT7 — Toy 3+1D/SU(2) Cells, 6q Complex Oracle Check, Early-Exit RM(2,9) & PLANT-L96; Peer-Audited)
+
+- **`GAUGE-3D-Z2` (`conformance/gauge3d/gauge3d_z2_cube.py`):** Minimal finite-volume toy 3+1D 2-cube $\mathbb{Z}_2$ cell (`9` independent plaquettes, `dim = 512`, `G_v = +1` `max_err = 0`): finite-size gap dip `17.863 → 2.314 → 6.773`, `<W_plaq>: 0.025 → 0.992`. No volume scaling; not evidence of a 3+1D thermodynamic phase transition.
+- **`GAUGE-SU2` (`conformance/gauge3d/gauge_su2_plaquette.py`):** Minimal 2-plaquette Wigner-$6j$ $SU(2)$ toy ladder (`dim = 42` pure gauge / `dim = 95` with fundamental `j=1/2` quark pairs): truncation-converged toy gap `2.10472`, `<q_pair>: 0 → 0.369`. The `8/3` ratio at `B = 0` is an input algebra check of `j(j+1)`, not a dynamical Casimir measurement. Full 3+1D $SU(3)$ (`GF2`) remains gated.
+- **`STABFID-COMPLEX-6Q` (`conformance/rank/stabfid_complex_6q_cuda.cu`):** `36/36` exact `3+3 = 6q` complex pairs (`11.34B` complex stabilizer states in `1.07 s` on RTX 4090, Plant `|T⟩³` err `2.39e-8`, `max_ratio = 1.000000`). **Prior-art correction:** BBCCGH (2019, `arXiv:1808.00128`) proved all $\le 3$-qubit pure states are stabilizer-aligned, so `2+2`, `3+2`, and `3+3` sweeps confirm a known theorem (oracle validation); open complex territory starts at `4+4 = 8` qubits complex.
+- **`RM2-9d` (`conformance/rank/rm2_n9_evo_cuda.cu`):** Sound exact early-exit (`abort_thresh = 120`, `778.2 fn/s` on RTX 4090) screened `1,250` additional `n=9` candidates in `1.61 s` (`1,471` total banked; `0` beat `196`; `1,471` out of $2^{512}$ functions says nothing about global rigidity).
+- **`PLANT-L96` (demoted from `ACD-3`, `conformance/acd/acd3_lorenz96_blind.py`):** Known-answer synthetic ODE plant (two-scale Lorenz-96, `84` ODEs). Circular (recovers the `-(h·c/b)·ΣY` term written into the ODE) and failed its original `dR² > 5%` docstring stake (`0.66%`); NOT blind and NOT a 6th empirical domain.
+- **64³ 3D Cube & Strict CI Restoration (PRs #38–#41):** Strictly mass-conserving Olsson–Kreiss VOF, exact `g_local = R^T g`, 0 G CSF surface-tension sphere, supercritical vanishing meniscus, calibrated live `mW` `T_boil/T_melt`, exact-delta `f32` evaporation accounting in `km_world.rs`, and restored strict `smoke.mjs` bounds (`vapor > 1.0`, `|mass - 500.0| < 1e-3`, `583/583` PASS).
+- **Prior-Art & Tension Note (2026-11-29, pre-execution):** Quantum Darwinism (Zurek 2003/2009; Blume-Kohout & Zurek 2006) directly addresses this file's standing open question ("what supplies the consumer when no human declares one?") via redundant recording across disjoint environment fragments ($R_\delta$). This exposes a structural tension with `holon-closure::removable` (unique information vs. redundant recording). Any conjecture that conserved charges or order parameters have high classical redundancy is **NOT** recorded here as a finding; it remains an untested stake pending a dedicated pre-registration. Likewise, for real Boolean phase states $|f\rangle$, the full-support ($k=n$) squared real stabilizer overlap is $(1 - 2\,\mathrm{nl}_2(f)/2^n)^2$ (with full $F_{\text{stab}}$ also maximizing over lower-dimensional affine supports $k < n$), `196` is the proven cubic ceiling at $n=9$ (Brier–Langevin 2003), and naive all-code `STAB-ALIGN` fits 1× RTX 4090 only through `n = 7` (`6.33e12` projectors vs `1.33e16` at `n = 8`).
+- **`STAB-ALIGN` (`n ≤ 6` Exact Zero-Float Theorem, `conformance/rank/stab_align_exact.cpp`, audited 2026-11-29):** Executing the frozen PR #43 protocol with 128-bit exact integer arithmetic (including $r = 0$, $\Pi = I$) and exact symplectic Gaussian-binomial count verification across all stabilizer projectors proved:
+  1. **All real 4-qubit Boolean phase states are stabilizer-aligned** (`|CCCCZ⟩`: $F = 49/64$, `0` violations across all `150,451` projectors in `0.5 ms`), which by BBCCGH Theorem 3 settles multiplicativity for all tensor products of arbitrarily many real 4-qubit Boolean phase states (including both previously open `STABFID-MULT` pairs `|CCCCZ⟩⊗|CCCCZ⟩` and `|CCZ⟩⊗|CCCCZ⟩`).
+  2. **All real CCZ-type Clifford magic states on $\le 6$ qubits are stabilizer-aligned:** exhausted both non-zero $\mathrm{GL}(5,2)$ cubic orbits of $RM(3,5)/RM(2,5)$ (`1 + 155 + 868 = 1,024`; `C5-2: F = 1/2`, plus `|CCCCCZ⟩: F = 225/256`; `21,555,667` projectors each) and all 5 non-zero $\mathrm{GL}(6,2)$ cubic orbits of $RM(3,6)/RM(2,6)$ (`1 + 1,395 + 54,684 + 166,656 + 357,120 + 468,720 = 1,048,576`; `C6-2: 1/2`, `C6-3: 1/4`, `C6-4: 81/256`, `C6-5: 9/32`; `7,454,080,531` projectors each, `0` violations). By BBCCGH Theorem 3, stabilizer fidelity is strictly multiplicative for every tensor product of arbitrarily many real CCZ-type Clifford magic states on $\le 6$ qubits. (`n = 7` cubic orbits remain queued for the RTX 4090 GPU port.)

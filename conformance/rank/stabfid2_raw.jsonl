@@ -1,0 +1,9 @@
+{"phase": "sf2_1_count", "n": 6, "got": 315057600, "expected": 315057600, "exact": true}
+{"phase": "sf2_1_count", "n": 7, "got": 81284860800, "expected": 81284860800, "exact": true}
+{"phase": "sf2_2_bitid_n5", "gpu": "1/2", "cpu": "1/2", "match": true, "fault_gpu": "73/128"}
+{"phase": "sf2_2_bitid_n6", "gpu": "81/256", "cpu": "81/256", "match": true, "wall_gpu": 0.0031, "wall_cpu": 1.4651}
+{"phase": "sf2_3_sweep", "name": "n6_CCZ_x2", "n": 6, "edges": 2, "tau": 2, "f_num": 81, "f_den": 256, "f_val": 0.3164062500, "lb_2neg_tau": 0.2500000000, "ok_lb": true, "wall_gpu": 0.0031}
+{"phase": "sf2_3_sweep", "name": "n6_octa", "n": 6, "edges": 8, "tau": 2, "f_num": 9, "f_den": 16, "f_val": 0.5625000000, "lb_2neg_tau": 0.2500000000, "ok_lb": true, "wall_gpu": 0.0031}
+{"phase": "sf2_3_sweep", "name": "n6_2star", "n": 6, "edges": 6, "tau": 2, "f_num": 9, "f_den": 32, "f_val": 0.2812500000, "lb_2neg_tau": 0.2500000000, "ok_lb": true, "wall_gpu": 0.0032}
+{"phase": "sf2_3_sweep", "name": "n6_K6_3", "n": 6, "edges": 20, "tau": 4, "f_num": 1, "f_den": 2, "f_val": 0.5000000000, "lb_2neg_tau": 0.0625000000, "ok_lb": true, "wall_gpu": 0.0030}
+{"phase": "sf2_3_sweep", "name": "n7_CCZ_x_K4", "n": 7, "edges": 5, "tau": 3, "f_num": 81, "f_den": 256, "f_val": 0.3164062500, "lb_2neg_tau": 0.1250000000, "ok_lb": true, "wall_gpu": 0.9568}

@@ -48,9 +48,26 @@
 use holon_render::km_world::*;
 
 const INF: f64 = f64::INFINITY;
-const DE_SCALES: [f64; 12] = [0.0, 1e-3, 1e-2, 3e-2, 0.1, 0.3, 1.0, 3.0, 10.0, 100.0, 1e4, INF];
-const GRAD_THR: [f64; 12] = [0.0, 1e-4, 3e-4, 1e-3, 3e-3, 1e-2, 3e-2, 0.1, 0.3, 1.0, 3.0, INF];
-const RES_THR: [f64; 12] = [0.0, 1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 3e-3, 1e-2, 3e-2, 0.1, 0.3, INF];
+/// CORRECTION 2026-11-29: the grids of run 1 (12 values each, about half a decade apart) were too
+/// sparse for the linear interpolation in cost; they are now 0, then three values per decade
+/// from `lo` to `hi`, then infinity, identically in form for all three criteria.
+fn grid(lo: f64, hi: f64) -> Vec<f64> {
+    let mut g = vec![0.0];
+    let mut k = 0;
+    loop {
+        let v = lo * 10f64.powf(k as f64 / 3.0);
+        if v > hi * 1.0001 {
+            break;
+        }
+        g.push(v);
+        k += 1;
+    }
+    g.push(INF);
+    g
+}
+fn de_scales() -> Vec<f64> { grid(1e-4, 10.0) }
+fn grad_thr() -> Vec<f64> { grid(1e-4, 3.2) }
+fn res_thr() -> Vec<f64> { grid(1e-6, 0.32) }
 
 #[derive(Clone, Copy)]
 enum Scn {
@@ -208,10 +225,10 @@ fn criterion_head_to_head_at_equal_cost() {
         let r = run_reference(s);
         eprintln!("\n=== {} ({} frames, fine cost {} shard-steps) ===", s.name(), s.frames(), r.cost);
         let mut curves: [Vec<(f64, f64, f64)>; 3] = [vec![], vec![], vec![]];
-        let sets: [(CoarseCriterion, &[f64], &str); 3] = [
-            (CoarseCriterion::DroppedEnergy, &DE_SCALES, "DroppedEnergy (scale)"),
-            (CoarseCriterion::GradientJump, &GRAD_THR, "GradientJump (m)"),
-            (CoarseCriterion::Residual, &RES_THR, "Residual (m)"),
+        let sets: [(CoarseCriterion, Vec<f64>, &str); 3] = [
+            (CoarseCriterion::DroppedEnergy, de_scales(), "DroppedEnergy (scale)"),
+            (CoarseCriterion::GradientJump, grad_thr(), "GradientJump (m)"),
+            (CoarseCriterion::Residual, res_thr(), "Residual (m)"),
         ];
         for (i, (crit, grid, name)) in sets.iter().enumerate() {
             eprintln!("{name}\n  {:>10} {:>9} {:>11} {:>11}", "threshold", "cost", "E_h (m)", "E_E (rel)");

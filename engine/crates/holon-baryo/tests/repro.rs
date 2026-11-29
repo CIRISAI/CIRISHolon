@@ -21,8 +21,10 @@ use holon_baryo::*;
 
 /// The coarse grid of the quick tests.
 const N0_QUICK: usize = 200;
-/// The stake's grid: 2,000, 4,000 and 8,000 steps in ln z (draft, §"Carrier").
-const N0: usize = 2000;
+/// The stake's grid: 1,000, 2,000 and 4,000 steps in ln z of the three-stage Gauss-Legendre
+/// rule (draft, §"Carrier" and §"The convergence ladder"; the first draft's exponential
+/// midpoint at 2,000 steps was not convergent at stiff points).
+const N0: usize = 1000;
 
 // ---- tolerances, each with the draft's section that derives it -------------------------
 
@@ -384,7 +386,7 @@ fn monotone_checker_matches_the_records_numbers() {
 /// of the squarings).
 #[test]
 fn g3_reading_does_not_write() {
-    let grids: Grids = make_grids(N0_QUICK);
+    let grids: Grids = make_grids_gauss(N0_QUICK);
     let mut m: Model = density(10.0, 0.5, 0.0);
     m.theta = 0.6;
     m.deps = 0.3;
@@ -404,7 +406,7 @@ fn g3_reading_does_not_write() {
 /// for step, so the two agree to rounding on any grid.
 #[test]
 fn g1_kappa_zero_is_the_unflavoured_equation() {
-    let grid: Grid = make_grid(4 * N0_QUICK);
+    let grid: Grid = make_grid_gauss(4 * N0_QUICK);
     let ks: [f64; 2] = [10.0, 100.0];
     let ps: [f64; 2] = [0.5, 0.15];
     let des: [f64; 2] = [0.0, 0.3];
@@ -426,7 +428,7 @@ fn g1_kappa_zero_is_the_unflavoured_equation() {
 /// The tangent equations against the record's difference quotient, on one grid.
 #[test]
 fn tangent_agrees_with_the_difference_quotient() {
-    let grid: Grid = make_grid(4 * N0_QUICK);
+    let grid: Grid = make_grid_gauss(4 * N0_QUICK);
     let m: Model = density(10.0, 0.5, 0.0);
     let mut mt: Model = m;
     mt.tangent = true;
@@ -440,7 +442,7 @@ fn tangent_agrees_with_the_difference_quotient() {
 #[test]
 #[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
 fn tangent_is_near_the_records_slope() {
-    let grid: Grid = make_grid(4 * N0_QUICK);
+    let grid: Grid = make_grid_gauss(4 * N0_QUICK);
     let mut mt: Model = density(10.0, 0.5, 0.0);
     mt.tangent = true;
     let tangent: f64 = trace_tangent_of(&integrate(&mt, &grid, false).x);
@@ -451,7 +453,7 @@ fn tangent_is_near_the_records_slope() {
 /// On paper both are exact, because kappa enters the generator linearly.
 #[test]
 fn plant_double_and_sign_flip_land_at_two_and_minus_one() {
-    let grid: Grid = make_grid(2 * N0_QUICK);
+    let grid: Grid = make_grid_gauss(2 * N0_QUICK);
     let mut m: Model = density(30.0, 0.3, 0.0);
     m.tangent = true;
     let s_model: f64 = trace_tangent_of(&integrate(&m, &grid, false).x);
@@ -473,7 +475,7 @@ fn plant_double_and_sign_flip_land_at_two_and_minus_one() {
 /// order), so the measured ratio lands at 0, far outside A1's band.
 #[test]
 fn plant_single_commutator_lands_at_zero() {
-    let grid: Grid = make_grid(2 * N0_QUICK);
+    let grid: Grid = make_grid_gauss(2 * N0_QUICK);
     let m: Model = density(30.0, 0.3, 0.0);
     let mut mt: Model = m;
     mt.tangent = true;
@@ -491,7 +493,7 @@ fn plant_single_commutator_lands_at_zero() {
 /// (W/4){P,N} by about +1.49 and +1.19. G1's bar is 1e-7; the plant's bar is 0.2.
 #[test]
 fn plant_washout_half_fires_g1() {
-    let grid: Grid = make_grid(2 * N0_QUICK);
+    let grid: Grid = make_grid_gauss(2 * N0_QUICK);
     let ks: [f64; 2] = [10.0, 100.0];
     for k in ks.iter() {
         let d: Model = density(*k, 0.5, 0.0);
@@ -513,7 +515,7 @@ fn plant_washout_half_fires_g1() {
 /// (gauge.log line 27), against a bar of 1e-2. Coarse grid: only the bar is asserted here.
 #[test]
 fn plant_pnp_moves_an_intermediate_trace() {
-    let grid: Grid = make_grid(2 * N0_QUICK);
+    let grid: Grid = make_grid_gauss(2 * N0_QUICK);
     let mut m: Model = density(30.0, 0.3, 3.0);
     m.deps = 0.3;
     let mut mp: Model = m;
@@ -528,7 +530,7 @@ fn plant_pnp_moves_an_intermediate_trace() {
 #[test]
 #[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
 fn plant_pnp_shift_is_near_the_records() {
-    let grid: Grid = make_grid(2 * N0_QUICK);
+    let grid: Grid = make_grid_gauss(2 * N0_QUICK);
     let mut m: Model = density(30.0, 0.3, 3.0);
     m.deps = 0.3;
     let mut mp: Model = m;
@@ -547,7 +549,7 @@ fn plant_pnp_shift_is_near_the_records() {
 #[test]
 #[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
 fn staked_gauges() {
-    let grids: Grids = make_grids(N0);
+    let grids: Grids = make_grids_gauss(N0);
     let mut rep: Report = Report::new("gauges G1, G2, G4, G6, G7");
     let ks: [f64; 2] = [10.0, 100.0];
     let ps: [f64; 2] = [0.5, 0.15];
@@ -627,7 +629,7 @@ fn staked_gauges() {
 #[test]
 #[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
 fn staked_a1_first_order_slope() {
-    let grids: Grids = make_grids(N0);
+    let grids: Grids = make_grids_gauss(N0);
     let mut rep: Report = Report::new("A1, twelve rows");
     let mut worst_from_one: f64 = 0.0;
     for r in t5::A1.iter() {
@@ -664,7 +666,7 @@ fn staked_a1_first_order_slope() {
 #[test]
 #[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
 fn staked_predictions() {
-    let grids: Grids = make_grids(N0);
+    let grids: Grids = make_grids_gauss(N0);
     let mut rep: Report = Report::new("predictions, fifteen rows and three slopes");
     let mut ours_half: Vec<f64> = Vec::new();
     for r in t5::PRED.iter() {
@@ -702,7 +704,7 @@ fn staked_predictions() {
 #[test]
 #[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
 fn staked_curves_and_arms() {
-    let grids: Grids = make_grids(N0);
+    let grids: Grids = make_grids_gauss(N0);
     let kg: Vec<f64> = kappa_grid();
     let mut rep: Report = Report::new("fifteen curves; arms A2, A2s, A3, A4; the overshoot table");
     let mut half: Vec<f64> = Vec::new();
@@ -830,7 +832,7 @@ fn staked_curves_and_arms() {
 #[test]
 #[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
 fn staked_phantom_curves() {
-    let grids: Grids = make_grids(N0);
+    let grids: Grids = make_grids_gauss(N0);
     let kg: Vec<f64> = kappa_grid();
     let mut rep: Report = Report::new("four phantom curves");
     for c in t5::PHANTOM.iter() {
@@ -859,7 +861,7 @@ fn staked_phantom_curves() {
 #[test]
 #[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
 fn staked_record_plants_fire() {
-    let grids: Grids = make_grids(N0);
+    let grids: Grids = make_grids_gauss(N0);
     let kg: Vec<f64> = kappa_grid();
     let mut rep: Report = Report::new("the record's W-scaled and K-scaled plants");
     let ks: [f64; 2] = [10.0, 100.0];

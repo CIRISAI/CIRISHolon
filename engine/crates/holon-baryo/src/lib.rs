@@ -60,7 +60,7 @@ pub const Z0: f64 = 1e-2;
 pub const Z1: f64 = 60.0;
 
 /// Storage size of every state vector and matrix. A run uses the first `n <= DIM` entries.
-pub const DIM: usize = 8;
+pub const DIM: usize = 12;
 /// A dense square matrix; only the leading `n` by `n` block is used.
 pub type Mat = [[f64; DIM]; DIM];
 /// A state vector; only the leading `n` entries are used.
@@ -277,21 +277,37 @@ pub fn coef_at(z: f64) -> Coef {
     Coef { z, n_eq: n_eq(z), d_unit: d_unit(z), w_unit: w_unit(z) }
 }
 
-/// A uniform grid of `n` steps in `ln z` on `[Z0, Z1]`: its `n + 1` nodes and `n` middles.
+/// Which time-stepping rule a [`Grid`] is built for.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Method {
+    /// The exponential midpoint rule (second order; one matrix exponential per step).
+    Midpoint,
+    /// The three-stage Gauss-Legendre collocation rule (order six, A-stable, symmetric), fixed
+    /// step in `ln z`, the linear stage equations solved exactly by LU. No error control and no
+    /// Newton iteration.
+    Gauss3,
+}
+
+/// A uniform grid of `n` steps in `ln z`: its `n + 1` nodes and, for [`Method::Midpoint`], the
+/// `n` geometric middles, or, for [`Method::Gauss3`], the three Gauss points of every step.
 #[derive(Clone, Debug)]
 pub struct Grid {
+    pub method: Method,
     pub n: usize,
     pub dt: f64,
     pub nodes: Vec<Coef>,
     pub mids: Vec<Coef>,
+    pub stages: Vec<[Coef; 3]>,
 }
 
-pub fn make_grid(n: usize) -> Grid {
+/// The Gauss-Legendre abscissae on `[0, 1]`: `1/2 - sqrt(15)/10`, `1/2`, `1/2 + sqrt(15)/10`.
+pub const GL_C: [f64; 3] = [0.112_701_665_379_258_31, 0.5, 0.887_298_334_620_741_7];
+
+fn grid_nodes(n: usize) -> (f64, f64, f64, Vec<Coef>) {
     let t0: f64 = Z0.ln();
     let t1: f64 = Z1.ln();
     let dt: f64 = (t1 - t0) / (n as f64);
     let mut nodes: Vec<Coef> = Vec::with_capacity(n + 1);
-    let mut mids: Vec<Coef> = Vec::with_capacity(n);
     for i in 0..(n + 1) {
         let z: f64 = if i == 0 {
             Z0
@@ -302,11 +318,32 @@ pub fn make_grid(n: usize) -> Grid {
         };
         nodes.push(coef_at(z));
     }
+    (t0, t1, dt, nodes)
+}
+
+pub fn make_grid(n: usize) -> Grid {
+    let (t0, _t1, dt, nodes) = grid_nodes(n);
+    let mut mids: Vec<Coef> = Vec::with_capacity(n);
     for i in 0..n {
         let z: f64 = (t0 + dt * ((i as f64) + 0.5)).exp();
         mids.push(coef_at(z));
     }
-    Grid { n, dt, nodes, mids }
+    Grid { method: Method::Midpoint, n, dt, nodes, mids, stages: Vec::new() }
+}
+
+/// A grid of `n` steps for the three-stage Gauss-Legendre rule.
+pub fn make_grid_gauss(n: usize) -> Grid {
+    let (t0, _t1, dt, nodes) = grid_nodes(n);
+    let mut stages: Vec<[Coef; 3]> = Vec::with_capacity(n);
+    for i in 0..n {
+        let ti: f64 = t0 + dt * (i as f64);
+        stages.push([
+            coef_at((ti + GL_C[0] * dt).exp()),
+            coef_at((ti + GL_C[1] * dt).exp()),
+            coef_at((ti + GL_C[2] * dt).exp()),
+        ]);
+    }
+    Grid { method: Method::Gauss3, n, dt, nodes, mids: Vec::new(), stages }
 }
 
 /// Three nested grids of `n0`, `2 n0` and `4 n0` steps.
@@ -319,6 +356,11 @@ pub struct Grids {
 
 pub fn make_grids(n0: usize) -> Grids {
     Grids { g1: make_grid(n0), g2: make_grid(2 * n0), g4: make_grid(4 * n0) }
+}
+
+/// Three nested Gauss-Legendre grids of `n0`, `2 n0` and `4 n0` steps.
+pub fn make_grids_gauss(n0: usize) -> Grids {
+    Grids { g1: make_grid_gauss(n0), g2: make_grid_gauss(2 * n0), g4: make_grid_gauss(4 * n0) }
 }
 
 // ---------------------------------------------------------------------------------------
@@ -550,7 +592,7 @@ pub struct Run {
     pub s_nodes: Vec<f64>,
 }
 
-/// Integrate one model on one grid by the exponential midpoint rule.
+/// Integrate one model on one grid, by the rule the grid was built for.
 pub fn integrate(m: &Model, grid: &Grid, keep_s: bool) -> Run {
     assert!(
         !(m.tangent && m.system != System::Density),
@@ -560,6 +602,22 @@ pub fn integrate(m: &Model, grid: &Grid, keep_s: bool) -> Run {
         !(m.tangent && m.plant == Plant::SingleCommutator),
         "slot 5 cannot hold both the tangent and the antisymmetric part"
     );
+    let n: usize = dimension(m);
+    let mut x0: Vek = [0.0; DIM];
+    x0[I_NN] = grid.nodes[0].n_eq;
+    x0[I_ONE] = 1.0;
+    match grid.method {
+        Method::Midpoint => integrate_midpoint(m, grid, keep_s),
+        Method::Gauss3 => {
+            let mut s_nodes: Vec<f64> = Vec::new();
+            let x: Vek = gauss_propagate(n, x0, grid, |co: &Coef| generator(m, co), if keep_s { Some(I_S) } else { None }, &mut s_nodes);
+            Run { x, s_nodes }
+        }
+    }
+}
+
+/// The exponential midpoint rule.
+fn integrate_midpoint(m: &Model, grid: &Grid, keep_s: bool) -> Run {
     let n: usize = dimension(m);
     let mut x: Vek = [0.0; DIM];
     x[I_NN] = grid.nodes[0].n_eq;
@@ -585,6 +643,118 @@ pub fn integrate(m: &Model, grid: &Grid, keep_s: bool) -> Run {
         }
     }
     Run { x, s_nodes }
+}
+
+/// Largest stage system: three stages of the largest state (`DIM`).
+const STAGE_MAX: usize = 3 * DIM;
+
+/// The solution of the dense system `a x = b` of order `m` by Gaussian elimination with partial
+/// pivoting; `b` is overwritten by `x`.
+fn solve_dense(a: &mut [[f64; STAGE_MAX]; STAGE_MAX], b: &mut [f64; STAGE_MAX], m: usize) {
+    for c in 0..m {
+        let mut p: usize = c;
+        for r in (c + 1)..m {
+            if a[r][c].abs() > a[p][c].abs() {
+                p = r;
+            }
+        }
+        if p != c {
+            a.swap(c, p);
+            b.swap(c, p);
+        }
+        let d: f64 = a[c][c];
+        for r in (c + 1)..m {
+            let f: f64 = a[r][c] / d;
+            if f != 0.0 {
+                for k in c..m {
+                    let v: f64 = a[c][k];
+                    a[r][k] -= f * v;
+                }
+                let v: f64 = b[c];
+                b[r] -= f * v;
+            }
+        }
+    }
+    for c in (0..m).rev() {
+        let mut acc: f64 = b[c];
+        for k in (c + 1)..m {
+            acc -= a[c][k] * b[k];
+        }
+        b[c] = acc / a[c][c];
+    }
+}
+
+/// Advance `dx/dz = G(z) x` of dimension `n` over a Gauss grid, in `t = ln z` (so the system
+/// matrix is `z G(z)`), by the three-stage Gauss-Legendre rule: the stage derivatives `k_i`
+/// solve `k_i - h sum_j a_ij F_i k_j = F_i x_n` (linear, solved exactly), and
+/// `x_{n+1} = x_n + h sum_i b_i k_i`. If `record` is `Some(j)`, `x[j]` at every node is pushed
+/// onto `out`.
+pub fn gauss_propagate<F: Fn(&Coef) -> Mat>(
+    n: usize,
+    x0: Vek,
+    grid: &Grid,
+    gen: F,
+    record: Option<usize>,
+    out: &mut Vec<f64>,
+) -> Vek {
+    assert!(grid.method == Method::Gauss3, "a Gauss grid is needed");
+    let s15: f64 = 15f64.sqrt();
+    let a: [[f64; 3]; 3] = [
+        [5.0 / 36.0, 2.0 / 9.0 - s15 / 15.0, 5.0 / 36.0 - s15 / 30.0],
+        [5.0 / 36.0 + s15 / 24.0, 2.0 / 9.0, 5.0 / 36.0 - s15 / 24.0],
+        [5.0 / 36.0 + s15 / 30.0, 2.0 / 9.0 + s15 / 15.0, 5.0 / 36.0],
+    ];
+    let bw: [f64; 3] = [5.0 / 18.0, 4.0 / 9.0, 5.0 / 18.0];
+    let h: f64 = grid.dt;
+    let m: usize = 3 * n;
+    let mut x: Vek = x0;
+    if let Some(j) = record {
+        out.reserve(grid.n + 1);
+        out.push(x[j]);
+    }
+    for i in 0..grid.n {
+        let mut f: [Mat; 3] = [mat_zero(), mat_zero(), mat_zero()];
+        for q in 0..3 {
+            let co: &Coef = &grid.stages[i][q];
+            let mut g: Mat = gen(co);
+            for r in 0..n {
+                for c in 0..n {
+                    g[r][c] *= co.z;
+                }
+            }
+            f[q] = g;
+        }
+        let mut mat: [[f64; STAGE_MAX]; STAGE_MAX] = [[0.0; STAGE_MAX]; STAGE_MAX];
+        let mut rhs: [f64; STAGE_MAX] = [0.0; STAGE_MAX];
+        for qi in 0..3 {
+            for r in 0..n {
+                let mut acc: f64 = 0.0;
+                for c in 0..n {
+                    acc += f[qi][r][c] * x[c];
+                }
+                rhs[qi * n + r] = acc;
+                mat[qi * n + r][qi * n + r] += 1.0;
+                for qj in 0..3 {
+                    let coef: f64 = h * a[qi][qj];
+                    for c in 0..n {
+                        mat[qi * n + r][qj * n + c] -= coef * f[qi][r][c];
+                    }
+                }
+            }
+        }
+        solve_dense(&mut mat, &mut rhs, m);
+        for r in 0..n {
+            let mut acc: f64 = 0.0;
+            for q in 0..3 {
+                acc += bw[q] * rhs[q * n + r];
+            }
+            x[r] += h * acc;
+        }
+        if let Some(j) = record {
+            out.push(x[j]);
+        }
+    }
+    x
 }
 
 /// `Tr N` of a final state (for the unflavoured system slot `b` is zero, so this is `N_L`).
@@ -621,12 +791,23 @@ pub fn richardson3(t1: f64, t2: f64, t4: f64) -> Converged {
     Converged { value, estimate: (r2 - r1).abs(), raw: [t1, t2, t4] }
 }
 
+/// Combine the three readings of a [`Grids`] by the rule its grids were built for. For the
+/// exponential midpoint rule, the two Richardson values ([`richardson3`]). For the Gauss rule
+/// (order six) no extrapolation is made: the value is the reading on the finest grid, and the
+/// estimate is `|t4 - t2|`, which bounds the error of `t2` and so is cautious for `t4`.
+pub fn combine3(method: Method, t1: f64, t2: f64, t4: f64) -> Converged {
+    match method {
+        Method::Midpoint => richardson3(t1, t2, t4),
+        Method::Gauss3 => Converged { value: t4, estimate: (t4 - t2).abs(), raw: [t1, t2, t4] },
+    }
+}
+
 /// `Tr N` at `z = Z1`, with its error estimate.
 pub fn trace_final(m: &Model, grids: &Grids) -> Converged {
     let t1: f64 = trace_of(&integrate(m, &grids.g1, false).x);
     let t2: f64 = trace_of(&integrate(m, &grids.g2, false).x);
     let t4: f64 = trace_of(&integrate(m, &grids.g4, false).x);
-    richardson3(t1, t2, t4)
+    combine3(grids.g1.method, t1, t2, t4)
 }
 
 /// `d Tr N / d kappa` at the model's own `kappa`, from the tangent equations (no difference
@@ -637,7 +818,7 @@ pub fn trace_slope(m: &Model, grids: &Grids) -> Converged {
     let t1: f64 = trace_tangent_of(&integrate(&mt, &grids.g1, false).x);
     let t2: f64 = trace_tangent_of(&integrate(&mt, &grids.g2, false).x);
     let t4: f64 = trace_tangent_of(&integrate(&mt, &grids.g4, false).x);
-    richardson3(t1, t2, t4)
+    combine3(grids.g1.method, t1, t2, t4)
 }
 
 /// The record's own difference quotient for the slope at `kappa = 0`
@@ -664,6 +845,9 @@ pub fn slope_by_differences(m: &Model, grid: &Grid, h: f64) -> f64 {
 /// `s(z) = 2 C S c(z)` is what the reading writes into the protected population per unit
 /// `kappa` along the `kappa = 0` trajectory. Both integrals are trapezoids in `t = ln z`.
 pub fn first_order_slope_on(m: &Model, grid: &Grid) -> f64 {
+    if grid.method == Method::Gauss3 {
+        return first_order_slope_gauss(m, grid);
+    }
     let mut m0: Model = *m;
     m0.kappa = 0.0;
     m0.tangent = false;
@@ -695,12 +879,82 @@ pub fn first_order_slope_on(m: &Model, grid: &Grid) -> f64 {
     acc * grid.dt
 }
 
+/// `S1` on a Gauss grid, with no quadrature after the fact: the integral is carried as part of
+/// one linear system of twelve entries. With `v(z) = exp(-integral_z^{Z1} W)`, which obeys
+/// `v' = W v` and ends at 1, the state is `x` (the five entries of the `kappa = 0` density
+/// system), `y = v x` (so `y' = (G + W I) y`), and `I1' = sqrt(2) C S x_s`,
+/// `I2' = sqrt(2) C S y_s`; then `S1 = I1 - I2 = integral of (written rate)(1 - v) dz`. The one
+/// number the system needs from outside is `v(Z0) = exp(-integral_{Z0}^{Z1} W dz)`, got by
+/// five-point Gauss-Legendre on every step of the grid (exact to rounding for this smooth
+/// integrand). That `y_one(Z1) = v(Z1) = 1` is a check made by [`s1_end_check`].
+pub fn first_order_slope_gauss(m: &Model, grid: &Grid) -> f64 {
+    s1_gauss(m, grid).0
+}
+
+/// What the carried `v` ends at (it must be 1): the residual of the S1 system's own bookkeeping.
+pub fn s1_end_check(m: &Model, grid: &Grid) -> f64 {
+    (s1_gauss(m, grid).1 - 1.0).abs()
+}
+
+const GL5_X: [f64; 5] = [-0.906_179_845_938_664, -0.538_469_310_105_683, 0.0, 0.538_469_310_105_683, 0.906_179_845_938_664];
+const GL5_W: [f64; 5] = [0.236_926_885_056_189, 0.478_628_670_499_366, 0.568_888_888_888_889, 0.478_628_670_499_366, 0.236_926_885_056_189];
+
+fn s1_gauss(m: &Model, grid: &Grid) -> (f64, f64) {
+    let mut m0: Model = *m;
+    m0.kappa = 0.0;
+    m0.tangent = false;
+    // tau0 = integral of W dz = integral of z W dt, five-point Gauss on each step.
+    let t0: f64 = Z0.ln();
+    let mut tau0: f64 = 0.0;
+    for i in 0..grid.n {
+        let tm: f64 = t0 + grid.dt * ((i as f64) + 0.5);
+        for q in 0..5 {
+            let z: f64 = (tm + 0.5 * grid.dt * GL5_X[q]).exp();
+            tau0 += 0.5 * grid.dt * GL5_W[q] * z * m.k * w_unit(z);
+        }
+    }
+    let v0: f64 = (-tau0).exp();
+    let c: f64 = m.theta.cos();
+    let s: f64 = m.theta.sin();
+    let wr: f64 = std::f64::consts::SQRT_2 * c * s;
+    let mut x0: Vek = [0.0; DIM];
+    x0[I_NN] = grid.nodes[0].n_eq;
+    x0[I_ONE] = 1.0;
+    for j in 0..5 {
+        x0[5 + j] = v0 * x0[j];
+    }
+    let mut sink: Vec<f64> = Vec::new();
+    let x: Vek = gauss_propagate(
+        12,
+        x0,
+        grid,
+        |co: &Coef| {
+            let g: Mat = generator(&m0, co);
+            let w: f64 = m0.k * co.w_unit;
+            let mut big: Mat = mat_zero();
+            for j in 0..5 {
+                for k in 0..5 {
+                    big[j][k] = g[j][k];
+                    big[5 + j][5 + k] = g[j][k];
+                }
+                big[5 + j][5 + j] += w;
+            }
+            big[10][I_S] = wr;
+            big[11][5 + I_S] = wr;
+            big
+        },
+        None,
+        &mut sink,
+    );
+    (x[10] - x[11], x[5 + I_ONE])
+}
+
 /// `S1` with its error estimate.
 pub fn first_order_slope(m: &Model, grids: &Grids) -> Converged {
     let t1: f64 = first_order_slope_on(m, &grids.g1);
     let t2: f64 = first_order_slope_on(m, &grids.g2);
     let t4: f64 = first_order_slope_on(m, &grids.g4);
-    richardson3(t1, t2, t4)
+    combine3(grids.g1.method, t1, t2, t4)
 }
 
 // ---------------------------------------------------------------------------------------

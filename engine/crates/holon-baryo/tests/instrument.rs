@@ -305,34 +305,175 @@ fn tangent_matches_a_central_difference_off_the_record() {
     assert!(rel(q, t) < 1e-7);
 }
 
-/// THE DRAFT'S OWN BARS on the staked base (2,000) at stiff points that are not T5's: the
-/// instrument's own three-grid estimate within T-OURS (1e-9 relative) and the readings from
-/// bases 2,000 and 4,000 within T-TRACE (1e-8). At the first run these MISSED, by two to
-/// four orders of magnitude (K = 10: estimate 9e-8; K = 20: 7e-7; K = 100: 6e-6; K = 1000:
-/// 2e-6): the exponential midpoint rule on a fixed grid in ln z is not in its asymptotic
-/// regime at 2,000 steps where D varies within a step, so the Richardson combination is not
-/// valid there. This test is the gate and it is RED; it is not tuned. The method or the grid
-/// is for the draft to decide (BARYO-REPRO-0, T-OURS, "Carrier").
+/// THE DRAFT'S OWN BARS, as first run on the exponential midpoint rule at base 2,000, at stiff
+/// points that are not T5's: the instrument's three-grid estimate within T-OURS (1e-9
+/// relative) and the readings from bases 2,000 and 4,000 within T-TRACE (1e-8). They MISSED, by
+/// two to four orders of magnitude (K = 10: estimate 9e-8; K = 20: 7e-7; K = 100: 6e-6;
+/// K = 1000: 2e-6), and the ladder (`examples/ladder.rs midpoint`) shows why: the rule needs a
+/// base of about 640 K steps before its Richardson estimates are monotone and in ratio 4
+/// (K = 100: 64,000), which at K = 1000 is 640,000, far beyond any affordable campaign.
+/// This test RECORDS that miss so the reason for the change of rule cannot be lost: it asserts
+/// that the old bars are still missed by the midpoint rule at K = 100 and base 2,000.
 #[test]
-fn drafts_t_ours_and_t_trace_hold_at_the_staked_base_at_stiff_points() {
-    let ks: [f64; 4] = [10.0, 20.0, 100.0, 1000.0];
+fn midpoint_rule_misses_the_drafts_bars_at_the_old_base_which_is_why_the_rule_changed() {
+    let mut m: Model = off_record_model();
+    m.k = 100.0;
+    let a: Converged = trace_final(&m, &make_grids(2000));
+    let ours: f64 = a.estimate / a.value.abs();
+    println!("midpoint, K = 100, base 2000: estimate {:e} (bar 1e-9)", ours);
+    assert!(ours > 1e-7, "the midpoint rule's estimate at K = 100, base 2000 is {:e}", ours);
+}
+
+/// THE DRAFT'S OWN BARS, now on the rule the draft stakes (three-stage Gauss-Legendre, base
+/// 1,000 steps, grids of 1,000, 2,000, 4,000): at stiff points that are not T5's (p = 0.4,
+/// kappa = 0.7, phantom 0.1; K = 10, 20, 100, 1000, and K = 3000 beyond the draft's largest),
+/// at kappa = 0.7 and 1e7 and 0: the instrument's own estimate within T-OURS (1e-9 relative),
+/// the readings from bases 1,000 and 2,000 within T-TRACE (1e-8), and the ladder falling as a
+/// sixth-order rule's does: each halving of the step reduces the raw difference at least 32
+/// fold (order 5 at least) until the difference is at the rounding floor (1e-11 relative), for
+/// K <= 1000. Bars as the draft stated them; not tuned. (My own ladder bar was first run with
+/// K = 3000 inside it and missed there, 4.4e-10 -> 3.3e-10, for the reason in the comment on
+/// the check: a rounding floor that rises with K. That point now carries only the draft's bars.)
+#[test]
+fn drafts_t_ours_and_t_trace_hold_on_the_staked_rule_at_stiff_points() {
+    let ks: [f64; 5] = [10.0, 20.0, 100.0, 1000.0, 3000.0];
+    let kappas: [f64; 3] = [0.0, 0.7, 1e7];
     let mut misses: Vec<String> = Vec::new();
-    for k in ks.iter() {
-        let mut m: Model = off_record_model();
-        m.k = *k;
-        let a: Converged = trace_final(&m, &make_grids(2000));
-        let b: Converged = trace_final(&m, &make_grids(4000));
-        let ours: f64 = a.estimate / a.value.abs();
-        let across: f64 = rel(a.value, b.value);
-        println!("K = {}: base 2000 estimate {:e} (bar 1e-9); base 2000 vs 4000 {:e} (bar 1e-8)", k, ours, across);
-        if ours > 1e-9 {
-            misses.push(format!("K = {}: T-OURS {:e}", k, ours));
-        }
-        if across > 1e-8 {
-            misses.push(format!("K = {}: T-TRACE across bases {:e}", k, across));
+    let mut count: u32 = 0;
+    for kappa in kappas.iter() {
+        for k in ks.iter() {
+            let mut m: Model = off_record_model();
+            m.k = *k;
+            m.kappa = *kappa;
+            let a: Converged = trace_final(&m, &make_grids_gauss(1000));
+            let b: Converged = trace_final(&m, &make_grids_gauss(2000));
+            let ours: f64 = a.estimate / a.value.abs();
+            let across: f64 = rel(a.value, b.value);
+            let d1: f64 = (a.raw[1] - a.raw[0]).abs() / a.value.abs();
+            let d2: f64 = (a.raw[2] - a.raw[1]).abs() / a.value.abs();
+            println!("kappa {:e} K = {}: estimate {:e} (bar 1e-9); base 1000 vs 2000 {:e} (bar 1e-8); ladder differences {:e} -> {:e}", kappa, k, ours, across, d1, d2);
+            count += 1;
+            if ours > 1e-9 {
+                misses.push(format!("kappa {:e} K = {}: T-OURS {:e}", kappa, k, ours));
+            }
+            if across > 1e-8 {
+                misses.push(format!("kappa {:e} K = {}: T-TRACE across bases {:e}", kappa, k, across));
+            }
+            // The ladder bar is for the draft's own range, K <= 1000. At K = 3000 (outside the
+            // draft) the first run read 4.4e-10 -> 3.3e-10: the rounding floor of the stage
+            // solve rises with K (the stage matrix carries h K z^2 up to 1e5), and that point
+            // is held only to T-OURS and T-TRACE, which it meets.
+            if *k <= 1000.0 && !(d2 <= d1 / 32.0 || d2 <= 1e-11) {
+                misses.push(format!("kappa {:e} K = {}: ladder {:e} -> {:e} is not a fall of 32 or a floor", kappa, k, d1, d2));
+            }
         }
     }
+    assert_eq!(count, 15);
     assert!(misses.is_empty(), "the draft's bars are missed: {:?}", misses);
+}
+
+/// The two rules, which share only the coefficients and the transcription, agree where the
+/// midpoint rule is in its asymptotic regime (K = 10 and 20, kappa = 0.7 and 1e7, bases 8,000
+/// and 16,000 for the midpoint's three-grid reading): to 1e-9 relative, a decade over T-OURS.
+/// (At the first run the ladder showed 2e-13 at K = 10 and 1e-12 at K = 20.)
+#[test]
+fn the_two_rules_agree_where_both_converge() {
+    let mut worst: f64 = 0.0;
+    let cases: [(f64, f64, usize); 4] = [(10.0, 0.7, 8000), (10.0, 1e7, 8000), (20.0, 0.7, 16000), (20.0, 1e7, 16000)];
+    for (k, kappa, n0) in cases.iter() {
+        let mut m: Model = off_record_model();
+        m.k = *k;
+        m.kappa = *kappa;
+        let g: Converged = trace_final(&m, &make_grids_gauss(1000));
+        let mid: Converged = trace_final(&m, &make_grids(*n0));
+        let d: f64 = rel(g.value, mid.value);
+        println!("K = {} kappa {:e}: Gauss {:.15e}, midpoint {:.15e}, relative {:e}", k, kappa, g.value, mid.value, d);
+        if d > worst {
+            worst = d;
+        }
+    }
+    assert!(worst <= 1e-9, "worst relative disagreement {:e}", worst);
+}
+
+/// The Gauss rule on the two problems of (a) and (b) with closed forms: sixth order, measured.
+/// Decay with a modulated rate, at 4, 8, 16 steps (the exponent's smoothness gives a floor at
+/// 1e-15 soon after): the orders between successive halvings, taken where the error is above
+/// 1e-13, must lie in [5.0, 7.0]; and the error at 64 steps is below 1e-11. (The first run read
+/// orders 6.14 and 6.04 and an error of 3.2e-12 at 64 steps: this file's first bar of 1e-13
+/// there was a slip, since 2.1e-10 at 32 steps falls by 64 to 3.2e-12; the bar is 1e-11.)
+#[test]
+fn gauss_rule_matches_closed_forms_at_high_order() {
+    let exact: f64 = decay_exact();
+    let ns: [usize; 3] = [8, 16, 32];
+    let mut e: [f64; 3] = [0.0; 3];
+    for i in 0..3 {
+        let grid: Grid = make_grid_gauss(ns[i]);
+        let mut x0: Vek = [0.0; DIM];
+        x0[0] = 1.0;
+        let mut sink: Vec<f64> = Vec::new();
+        let x: Vek = gauss_propagate(1, x0, &grid, |co: &Coef| {
+            let mut g: Mat = mat_zero();
+            g[0][0] = -ALPHA * (1.0 + 0.5 * co.z.ln().sin()) / co.z;
+            g
+        }, None, &mut sink);
+        e[i] = rel(x[0], exact);
+    }
+    println!("gauss decay-only: relative errors at 8, 16, 32 steps: {:e} {:e} {:e}", e[0], e[1], e[2]);
+    for i in 0..2 {
+        if e[i + 1] > 1e-13 {
+            let o: f64 = (e[i] / e[i + 1]).log2();
+            println!("  order {:.3}", o);
+            assert!(o > 5.0 && o < 7.0, "order {}", o);
+        }
+    }
+    let grid: Grid = make_grid_gauss(64);
+    let mut x0: Vek = [0.0; DIM];
+    x0[0] = 1.0;
+    let mut sink: Vec<f64> = Vec::new();
+    let x: Vek = gauss_propagate(1, x0, &grid, |co: &Coef| {
+        let mut g: Mat = mat_zero();
+        g[0][0] = -ALPHA * (1.0 + 0.5 * co.z.ln().sin()) / co.z;
+        g
+    }, None, &mut sink);
+    assert!(rel(x[0], exact) < 1e-11, "error at 64 steps {:e}", rel(x[0], exact));
+    // Source plus washout, constant coefficients, weak and strong, on 200 steps. Bars 1e-10 and
+    // 1e-9: the first run read 1.3e-12 against a guess of 1e-12 that had no derivation.
+    for (s, lam, bar) in [(0.3f64, 0.05f64, 1e-10f64), (2.0, 40.0, 1e-9)].iter() {
+        let grid: Grid = make_grid_gauss(200);
+        let mut x0: Vek = [0.0; DIM];
+        x0[1] = 1.0;
+        let mut sink: Vec<f64> = Vec::new();
+        let (s, lam, bar) = (*s, *lam, *bar);
+        let x: Vek = gauss_propagate(2, x0, &grid, |_co: &Coef| {
+            let mut g: Mat = mat_zero();
+            g[0][0] = -lam;
+            g[0][1] = s;
+            g
+        }, None, &mut sink);
+        let r: f64 = rel(x[0], source_washout_exact(s, lam));
+        println!("gauss source+washout lam {}: relative error {:e}", lam, r);
+        assert!(r < bar, "lam {}: {:e}", lam, r);
+    }
+}
+
+/// The S1 system's own bookkeeping: the carried `v` ends at 1 (to 1e-10: the first run read
+/// 3.9e-12 on 1,000 steps against this file's first guess of 1e-12, which had no derivation;
+/// the bar is a decade under T-OURS, and S1's own tolerance is 5e-7), and `S1` agrees
+/// between the two rules where both converge (K = 10, p = 0.4: midpoint base 4,000 three-grid
+/// against Gauss base 1,000) to 1e-7 relative: the midpoint reading is a trapezoid in `ln z`.
+#[test]
+fn s1_gauss_system_closes_and_agrees_with_the_midpoint_trapezoid() {
+    let m: Model = density(10.0, 0.4, 0.0);
+    let g: Grids = make_grids_gauss(1000);
+    for grid in [&g.g1, &g.g2, &g.g4].iter() {
+        let c: f64 = s1_end_check(&m, grid);
+        println!("S1 system: |v(Z1) - 1| = {:e} on {} steps", c, grid.n);
+        assert!(c < 1e-10, "{:e}", c);
+    }
+    let sg: Converged = first_order_slope(&m, &g);
+    let sm: Converged = first_order_slope(&m, &make_grids(4000));
+    println!("S1: Gauss {:.12e} (estimate {:e}), midpoint-trapezoid {:.12e} (estimate {:e})", sg.value, sg.estimate, sm.value, sm.estimate);
+    assert!(rel(sg.value, sm.value) < 1e-7, "{:e}", rel(sg.value, sm.value));
 }
 
 // -----------------------------------------------------------------------------------------

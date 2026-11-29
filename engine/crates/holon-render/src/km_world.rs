@@ -360,6 +360,9 @@ pub struct KmWorld {
     shard_h_rem: [f64; 64],
     /// Number of 32×32 shards currently running as ONE certified coarse holon (skipping interior FVM/fine physics).
     pub certified_coarse_shards: usize,
+    /// `false` turns the coarse path OFF: no shard is ever certified, projected to its mean, or
+    /// stepped as one holon. The fine-only reference for the coarse-versus-fine wave test.
+    pub coarse_enabled: bool,
     /// Max coarse-vs-fine closure defect across all 64 shards (m).
     pub max_closure_defect_m: f64,
     /// Max two-sided Gauss-law flux residual across all 64 shards (Mt) — replaces vacuous reorder fold!
@@ -484,6 +487,7 @@ impl KmWorld {
             tilt_x: 0.0,
             tilt_z: 0.0,
             sim_speed: 1.0,
+            coarse_enabled: true,
             slosh_ax: 0.0,
             slosh_az: 0.0,
             sim_time_s: 0.0,
@@ -1633,7 +1637,8 @@ impl KmWorld {
                             + (dt as f64) * (max_u_dev + max_v_dev)
                             + 0.01 * max_t_dev;
                         self.shard_closure_defect_m[s] = defect_m;
-                        let cert = g_err_mt < GAUSS_FLUX_BUDGET_MT
+                        let cert = self.coarse_enabled
+                            && g_err_mt < GAUSS_FLUX_BUDGET_MT
                             && defect_m < CLOSURE_DEFECT_BUDGET_M
                             && max_u_dev < 0.25
                             && max_v_dev < 0.25
@@ -1995,6 +2000,86 @@ mod tests {
             w.eos_probe_disagreement > EOS_DISAGREE_BUDGET && w.eos_refused,
             "divergent probes must trigger eos_refused, dis={}",
             w.eos_probe_disagreement
+        );
+    }
+
+    /// THE COARSE-VERSUS-FINE WAVE TEST (stake written and committed before its first run).
+    ///
+    /// The claim under test: a shard certified against `CLOSURE_DEFECT_BUDGET_M` may be run as one
+    /// coarse holon, i.e. the world with the coarse path ON stays within that budget of the same
+    /// world with the coarse path OFF.
+    ///
+    /// Carrier: the box's gravest standing mode, `h = 500 + 1.0 * cos(pi x / 1000 m)`, at rest.
+    /// Its spread inside one 125 m shard is at most 0.196 m about the shard mean, so every shard
+    /// is under the budget at t = 0 and may certify; its range across the box is 2 m, so the
+    /// coarse path has 2 m to get wrong. Run to about a quarter period (448 frames of 16 ms).
+    ///
+    /// STAKE: `max_k |h_coarse[k] - h_fine[k]| <= CLOSURE_DEFECT_BUDGET_M` at every sample.
+    /// KILL of the reviewer's reading (flat-mean overwrite + 125 m smearing break the wave): the
+    /// stake holds. Reviewer's prediction, recorded before the run: the stake FAILS.
+    /// NON-VACUITY: the coarse world must actually run certified shards, and the fine world none.
+    /// CONTROL: on a flat calm world the two paths agree to 1e-3 m (the instrument reads zero
+    /// where there is nothing to read).
+    #[test]
+    fn coarse_path_tracks_fine_path_on_a_standing_wave() {
+        fn world(amp: f32, coarse: bool) -> KmWorld {
+            let mut w = KmWorld::new(300.0);
+            w.coarse_enabled = coarse;
+            w.hu.fill(0.0);
+            w.hv.fill(0.0);
+            w.slosh_ax = 0.0;
+            w.slosh_az = 0.0;
+            for iz in 0..GRID_N {
+                for ix in 0..GRID_N {
+                    let x = (ix as f32 + 0.5) / GRID_N as f32;
+                    w.h[iz * GRID_N + ix] = EQ_DEPTH_M + amp * (std::f32::consts::PI * x).cos();
+                }
+            }
+            w.shard_certified.fill(false);
+            w.certified_coarse_shards = 0;
+            w.update_telemetry();
+            w
+        }
+        fn linf(a: &KmWorld, b: &KmWorld) -> f64 {
+            a.h.iter().zip(b.h.iter()).map(|(x, y)| (*x as f64 - *y as f64).abs()).fold(0.0, f64::max)
+        }
+
+        // CONTROL: flat and calm, 32 frames.
+        let (mut c0, mut f0) = (world(0.0, true), world(0.0, false));
+        for _ in 0..32 {
+            c0.step(0.016);
+            f0.step(0.016);
+        }
+        let ctrl = linf(&c0, &f0);
+        eprintln!("control (flat, 32 frames): Linf = {ctrl:.3e} m, coarse shards = {}", c0.certified_coarse_shards);
+        assert!(ctrl < 1e-3, "control: flat world coarse vs fine Linf = {ctrl}");
+
+        let (mut c, mut f) = (world(1.0, true), world(1.0, false));
+        let samples = [1usize, 8, 64, 128, 256, 448];
+        let mut worst = 0.0f64;
+        let mut max_cert = 0usize;
+        let mut curve = Vec::new();
+        for frame in 1..=448usize {
+            c.step(0.016);
+            f.step(0.016);
+            max_cert = max_cert.max(c.certified_coarse_shards);
+            assert_eq!(f.certified_coarse_shards, 0, "the fine reference must never certify");
+            if samples.contains(&frame) {
+                let e = linf(&c, &f);
+                worst = worst.max(e);
+                let fine_range = f.h.iter().cloned().fold(f32::NEG_INFINITY, f32::max)
+                    - f.h.iter().cloned().fold(f32::INFINITY, f32::min);
+                eprintln!(
+                    "frame {frame:4}  t = {:7.3} s  Linf(h_coarse - h_fine) = {e:.4} m  fine range = {fine_range:.4} m  coarse shards = {}",
+                    f.sim_time_s, c.certified_coarse_shards
+                );
+                curve.push((frame, e));
+            }
+        }
+        assert!(max_cert > 0, "vacuous: the coarse world never ran a certified shard");
+        assert!(
+            worst <= CLOSURE_DEFECT_BUDGET_M,
+            "coarse path left the fine path by {worst:.4} m > budget {CLOSURE_DEFECT_BUDGET_M} m; curve = {curve:?}"
         );
     }
 }

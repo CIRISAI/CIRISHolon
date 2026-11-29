@@ -170,3 +170,29 @@ fn c_old_input_depends_on_probe_temperature() {
     eprintln!("C max/min of old input = {:.3}", mx / mn);
     assert!(mx / mn > 1.10, "stake C: old input varied only {:.3}x", mx / mn);
 }
+
+// READ 2026-11-29: stake A FAILED, stake B(ii) FAILED, stake B(iii) not reached (the test panicked at
+// B(ii) after printing, so its assert never ran; its printed errors are -91 % Fe and -93 % Au, so it
+// would have failed too), stake C held (old input varies 1.97x across Ar at 50, 300, 1000 K).
+// Cause of A, read from mw_water.rs: `compute_forces` and `step` use only the water constants
+// EPS (6.189), SIGMA (2.3925), SW_LAMBDA (23.15), MASS_H2O and KE_TO_KCAL; `set_species` writes
+// `self.species` and rescales the box (and `reading()` uses eps_ratio, density uses mass_amu) but
+// no force, mass, or lambda term reads the species. So every "species" is the mW water dynamics
+// in a rescaled box, three-body term included even for lambda = 0. `pot_kcal` is therefore in
+// kcal/mol of the WATER potential (eps 6.189) for every species, about 10 kcal/mol per particle
+// (Ar 10.4, CO2 9.7, Fe 10.3, Au 10.4 at t* 0.7, 0.7, 0.01, 0.01). `consensus_eps_coh`'s eps_ratio
+// then multiplies that water-unit number by eps_species/6.189; it is not a double count of a
+// species-scaled pot (pot is not species-scaled) but it is a relabelling, which is the only
+// place species eps enters. Reduced cohesion (-E/N)/eps_species spreads 68 % and 70 % (Ar vs CO2),
+// 30 % and 47 % (Fe vs Au); reduced density spreads 1.2 %, 29 %, 34 %, 76 %. Normalised by the
+// water eps instead, coh/eps_water is 1.49 to 1.68 across all four species at the lower t*s.
+// No reduced temperature fits all four species in the 50..1000 K clamp (Ar/CO2 need t* >= 0.42,
+// Fe/Au t* <= 0.038), so two pairs were run. Kinetic temperatures tracked the targets within
+// 2 to 3 %. Reduced pressure was not controlled (1 atm for all); the Ar/CO2 density agreement at
+// t* 0.7 (1.2 %) against 29 % at t* 1.5 does not show pressure mattering, the box clamp and
+// thermal expansion of the water-dynamics fluid do. B: Ar-calibrated t_star(0) = 0.6997; CO2
+// 158.4 K (-26.8 %), Fe 18485 K (+921 %), Au 13732 K (+927 %). eps needed for the real Tm: Fe 5.14,
+// Au 3.80 kcal/mol (table 52.5, 39.0); implied cohesion with 8.61 eps (LJ fcc, external) is 44 and
+// 33 kcal/mol against 99 and 88, so no single eps gives both for this pair-potential form.
+// C: old E_coh 0.398, 0.361, 0.202 kcal/mol at 50, 300, 1000 K (old T_melt hit the 40 K clamp each
+// time); eps is a constant 0.238. Run time 3.7 s. Real melting/cohesion values are from the task text.

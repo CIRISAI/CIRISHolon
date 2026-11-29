@@ -2682,3 +2682,175 @@ pub extern "C" fn holon_set_seam_ct_table(on: u32) -> u32 {
         Err(_) => 0,
     }
 }
+
+// ------------------------------------------- WB-5.5 / WB-1.2: Blind phase, order & refinement
+
+/// Extract tetrahedral centers (all oxygen atoms if any exist, otherwise all atoms).
+fn tetrahedral_centers(s: &sim::Sim) -> Vec<[f64; 3]> {
+    let oxy: Vec<[f64; 3]> = s
+        .atoms
+        .iter()
+        .take(s.n)
+        .filter(|a| a.species == holon_chem::elements::OXYGEN)
+        .map(|a| [a.x, a.y, a.z])
+        .collect();
+    if oxy.len() >= 2 {
+        oxy
+    } else {
+        s.atoms.iter().take(s.n).map(|a| [a.x, a.y, a.z]).collect()
+    }
+}
+
+#[inline]
+fn min_img_axis(mut d: f64, l: f64, wraps: bool) -> f64 {
+    if wraps && l > 0.0 {
+        if d > 0.5 * l {
+            d -= l;
+        } else if d < -0.5 * l {
+            d += l;
+        }
+    }
+    d
+}
+
+/// Compute `(q_tet_mean, f_ice, hbond_mean)` directly from `sim()`'s live coordinates.
+/// Returns `NaN` for `q_tet`/`f_ice` when `< 5` centers exist (honest refusal).
+fn live_order_params(s: &sim::Sim) -> (f64, f64, f64) {
+    let pts = tetrahedral_centers(s);
+    let m = pts.len();
+    if m < 2 {
+        return (f64::NAN, f64::NAN, f64::NAN);
+    }
+    let wraps = s.boundary.wraps();
+    // 3.5 A in bohr = 3.5 / 0.529177210903 = 6.61404 bohr
+    const R_HB_BOHR2: f64 = 6.61404 * 6.61404;
+    let mut hb_sum = 0.0f64;
+    let mut q_sum = 0.0f64;
+    let mut ice_cnt = 0usize;
+
+    for i in 0..m {
+        let mut d2 = [f64::INFINITY; 4];
+        let mut nv = [[0.0f64; 3]; 4];
+        let mut hb = 0usize;
+        for j in 0..m {
+            if i == j {
+                continue;
+            }
+            let dx = min_img_axis(pts[j][0] - pts[i][0], s.width, wraps);
+            let dy = min_img_axis(pts[j][1] - pts[i][1], s.height, wraps);
+            let dz = min_img_axis(pts[j][2] - pts[i][2], s.depth, wraps);
+            let r2 = dx * dx + dy * dy + dz * dz;
+            if r2 < R_HB_BOHR2 {
+                hb += 1;
+            }
+            if m >= 5 && r2 < d2[3] && r2 > 1e-24 {
+                let mut pos = 3;
+                while pos > 0 && r2 < d2[pos - 1] {
+                    d2[pos] = d2[pos - 1];
+                    nv[pos] = nv[pos - 1];
+                    pos -= 1;
+                }
+                let inv_r = 1.0 / r2.sqrt();
+                d2[pos] = r2;
+                nv[pos] = [dx * inv_r, dy * inv_r, dz * inv_r];
+            }
+        }
+        hb_sum += hb as f64;
+        if m >= 5 {
+            let mut sum_c = 0.0f64;
+            for a in 0..4 {
+                for b in (a + 1)..4 {
+                    let cos_t = nv[a][0] * nv[b][0] + nv[a][1] * nv[b][1] + nv[a][2] * nv[b][2];
+                    let diff = cos_t + 1.0 / 3.0;
+                    sum_c += diff * diff;
+                }
+            }
+            let qi = 1.0 - 0.375 * sum_c;
+            q_sum += qi;
+            if qi > 0.75 {
+                ice_cnt += 1;
+            }
+        }
+    }
+    let n_hb = hb_sum / m as f64;
+    if m < 5 {
+        (f64::NAN, f64::NAN, n_hb)
+    } else {
+        (q_sum / m as f64, ice_cnt as f64 / m as f64, n_hb)
+    }
+}
+
+/// Mean Errington–Debenedetti tetrahedral order parameter `q_tet` of the live scene
+/// (`NaN` when fewer than 5 centers exist).
+#[no_mangle]
+pub extern "C" fn holon_q_tet() -> f64 {
+    live_order_params(&sim()).0
+}
+
+/// Fraction of tetrahedral centers with `q_i > 0.75` (`NaN` when `< 5` centers).
+#[no_mangle]
+pub extern "C" fn holon_f_ice() -> f64 {
+    live_order_params(&sim()).1
+}
+
+/// Mean first-shell H-bond coordination count (`r < 3.5 A`, `NaN` when `< 2` centers).
+#[no_mangle]
+pub extern "C" fn holon_hbond_mean() -> f64 {
+    live_order_params(&sim()).2
+}
+
+/// Blind phase classifier (WB-5.5), reading ONLY the live geometry — never the preset:
+/// `0` = unresolved (`< 5` centers), `1` = vapor/gas (Phase I), `2` = equilibrium liquid
+/// (Phase I), `3` = supercooled/nucleating (Phase I -> II), `4` = crystal/ice (Phase II).
+#[no_mangle]
+pub extern "C" fn holon_phase_call() -> u32 {
+    let (_q_tet, f_ice, n_hb) = live_order_params(&sim());
+    if !f_ice.is_finite() || !n_hb.is_finite() {
+        return 0;
+    }
+    if n_hb < 1.2 {
+        1
+    } else if f_ice < 0.50 {
+        2
+    } else if f_ice < 0.75 {
+        3
+    } else {
+        4
+    }
+}
+
+/// Local refinement patch status (WB-1.2 / WB-4.4): `1` when an acuity frame or per-atom
+/// refinement mask is active on `sim()`, else `0`.
+#[no_mangle]
+pub extern "C" fn holon_refinement_active() -> u32 {
+    let s = sim();
+    u32::from(s.acuity.is_some() || s.acuity_mask.is_some())
+}
+
+/// Enable the ledgered local refinement patch centered at `(cx, cy, cz)` with half-width `half`
+/// (bohr). Returns `1` on activation, `0` if `half <= 0`.
+#[no_mangle]
+pub extern "C" fn holon_set_refinement_patch(cx: f64, cy: f64, cz: f64, half: f64) -> u32 {
+    if !half.is_finite() || half <= 0.0 {
+        return 0;
+    }
+    sim().acuity = Some(acuity::AcuityFrame {
+        center: [cx, cy, cz],
+        half,
+    });
+    1
+}
+
+/// Clear the local refinement patch (returns every atom to fine resolution).
+#[no_mangle]
+pub extern "C" fn holon_clear_refinement_patch() -> u32 {
+    sim().acuity = None;
+    sim().acuity_mask = None;
+    1
+}
+
+/// Fraction of examined pairs skipped by the active refinement patch (`0.0` when off).
+#[no_mangle]
+pub extern "C" fn holon_refinement_pair_saving() -> f64 {
+    sim().acuity_work.pair_saving()
+}

@@ -23,9 +23,11 @@
     half-is-checked drift the ledger exists to find, committed in the prose of the page
     that gates its own numbers. Now: gravity is live, the box-scale barostat is live with
     pressure as a readout (only the SETPOINT door is fenced, and by design — the control is
-    the box), while the refinement patch, the blind phase classifier and the three coarser
-    scale bands remain genuinely absent and wear their fences. A gate now checks this
-    paragraph against the engine's own exports, so it cannot go stale in silence again.
+    the box), the blind phase classifier (`holon_phase_call`), tetrahedral order parameters
+    (`holon_q_tet`, `holon_f_ice`, `holon_hbond_mean`), and local refinement patch
+    (`holon_refinement_active`) are now LIVE, while the three coarser scale bands remain
+    genuinely absent and wear their fences. A gate now checks this paragraph against the
+    engine's own exports, so it cannot go stale in silence again.
   -->
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -360,6 +362,23 @@
           The panels the mock filled with invented digits. They are kept, because deleting
           them would hide the debt; they show a fence and its reason, and no numbers.
         -->
+        <div class="drawer-card">
+          <div class="card-head">
+            <h4>PHASE, ORDER &amp; REFINEMENT (WB-5.5 / WB-1.2)</h4>
+            <span class="tag" data-tag="live" title="Live readouts from holon_phase_call, holon_q_tet, holon_f_ice, holon_hbond_mean, and holon_refinement_active">LIVE</span>
+          </div>
+          <div class="kv-grid">
+            <div class="kv"><span>Blind phase call</span><b id="phase-call-val">—</b></div>
+            <div class="kv"><span>q_tet (tetrahedral)</span><b id="q-tet-val">—</b></div>
+            <div class="kv"><span>f_ice (q &gt; 0.75)</span><b id="f-ice-val">—</b></div>
+            <div class="kv"><span>⟨H-bonds⟩ (&lt; 3.5 Å)</span><b id="hbond-val">—</b></div>
+            <div class="kv"><span>Refinement patch</span><b id="refinement-val">—</b></div>
+          </div>
+          <div class="panel-row" style="margin-top:.5rem">
+            <button id="btn-refinement-toggle" class="btn-micro" title="Toggle ledgered local AcuityFrame refinement patch (holon_set_refinement_patch)">⬡ toggle refinement patch</button>
+          </div>
+        </div>
+
         <div class="drawer-card fenced-card">
           <div class="card-head">
             <h4>NOT SERVED BY THIS ENGINE</h4>

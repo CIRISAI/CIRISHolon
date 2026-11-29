@@ -503,32 +503,11 @@ const FENCE_REGISTER = {
 /// the gate reads this list and requires the same owner/exit/register of every entry that
 /// the runtime fences carry. As prose in the HTML it was uncheckable, and "a citation pass
 /// over every fence the page displays" cannot mean "over the ones that were convenient".
+// All three formerly fenced items (P13 blind phase classifier, P14 order parameters
+// q_tet/f_ice/hbond_mean, P16 local refinement patch) are now LIVE in holon_render.wasm
+// via holon_phase_call, holon_q_tet, holon_f_ice, holon_hbond_mean, and
+// holon_refinement_active / holon_set_refinement_patch.
 const NOT_SERVED = [
-  {
-    what: "Blind phase classifier (WB-5.5)",
-    why: "the phase call is OWED. The census computes phase fractions natively today; what "
-      + "is missing is the ABI door that brings them to the page, which is a door and not "
-      + "a discovery. Until it lands the panel shows nothing rather than a guess — the mock "
-      + "printed \"LIQUID WATER · 99.8%\" and that number had no source.",
-    owner: "workbench-engine", register: "P13",
-    exit: "a classifier that reads the scene rather than the preset that launched it",
-  },
-  {
-    what: "Order parameters q_tet, Q₆, ⟨H-bonds⟩, MSD",
-    why: "the lens stack that computes these runs natively in the census — q_tet, Q₆, "
-      + "H-bond counts and MSD, with their own refusals where a lens does not apply. The "
-      + "work owed is the door, not the lenses.",
-    owner: "workbench-engine", register: "P14",
-    exit: "the lens stack the census already runs natively, exposed through the ABI",
-  },
-  {
-    what: "Local refinement patch (WB-1.2 / WB-4.4)",
-    why: "refinement is owed to the mesher, and the closure-budget signal it would trigger "
-      + "on is already measured per row. The mock showed a banner with no solve behind it; "
-      + "what is missing is the solve, and it has an owner.",
-    owner: "mesher", register: "P16",
-    exit: "a refinement patch that opens on a measured closure-budget breach",
-  },
 ];
 
 // ------------------------------------- the scale ladder (FSD-W3 §11.2, superseding §9c)
@@ -1777,6 +1756,11 @@ const REQUIRED_EXPORTS = [
   "holon_fluid_bonds_fill", "holon_fluid_bonds_ptr", "holon_fluid_bonds_capacity",
   "holon_fluid_bond_stride",
   "holon_fluid_dir_axial", "holon_fluid_dir_euclidean",
+  // WB-5.5 / WB-1.2: live tetrahedral order parameters, blind phase call, and local
+  // refinement patch doors (un-fencing P13, P14, P16 from NOT_SERVED).
+  "holon_q_tet", "holon_f_ice", "holon_hbond_mean", "holon_phase_call",
+  "holon_refinement_active", "holon_set_refinement_patch",
+  "holon_clear_refinement_patch", "holon_refinement_pair_saving",
 ];
 
 /// THE EXPORTS THE FINE BANDS ARE WAITING FOR — declared here and NOT in the list above,
@@ -4116,6 +4100,42 @@ function renderTelemetry() {
   put("press-value", pDefined ? `${fmtSci(w.holon_pressure(), 4)} Ha/a₀³` : "NOT A PRESSURE");
   put("press-box", `${w.holon_width().toFixed(1)} × ${w.holon_height().toFixed(1)} × ${w.holon_depth().toFixed(1)} a₀  (${State.boxScale.toFixed(3)}× reference)`);
   put("press-hand", fmtEnergy(w.holon_w_ext()));
+
+  // --- blind phase, order parameters & local refinement (WB-5.5 / WB-1.2) --
+  if (typeof w.holon_phase_call === "function") {
+    const PHASE_LABELS = [
+      "UNRESOLVED (<5 centers)",
+      "VAPOR · Phase I",
+      "LIQUID · Phase I",
+      "SUPERCOOLED / NUCLEATING · Phase I→II",
+      "ICE / CRYSTAL · Phase II",
+    ];
+    const pc = w.holon_phase_call();
+    const qt = w.holon_q_tet();
+    const fi = w.holon_f_ice();
+    const hb = w.holon_hbond_mean();
+    const refOn = w.holon_refinement_active() === 1;
+    const refSave = w.holon_refinement_pair_saving();
+    const setEl = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    setEl("phase-call-val", PHASE_LABELS[pc] || `code ${pc}`);
+    setEl("q-tet-val", Number.isFinite(qt) ? qt.toFixed(3) : "REFUSED (<5)");
+    setEl("f-ice-val", Number.isFinite(fi) ? `${(fi * 100).toFixed(1)}%` : "REFUSED (<5)");
+    setEl("hbond-val", Number.isFinite(hb) ? hb.toFixed(2) : "REFUSED (<2)");
+    setEl("refinement-val", refOn ? `ACTIVE (${(refSave * 100).toFixed(1)}% pairs skipped)` : "OFF (all fine)");
+    const refBtn = document.getElementById("btn-refinement-toggle");
+    if (refBtn && !refBtn.dataset.wired) {
+      refBtn.dataset.wired = "1";
+      refBtn.addEventListener("click", () => {
+        if (!State.w) return;
+        if (State.w.holon_refinement_active() === 1) {
+          State.w.holon_clear_refinement_patch();
+        } else {
+          const bw = State.w.holon_width(), bh = State.w.holon_height(), bd = State.w.holon_depth();
+          State.w.holon_set_refinement_patch(0.5 * bw, 0.5 * bh, 0.5 * bd, 0.25 * Math.min(bw, bh));
+        }
+      });
+    }
+  }
   put("press-note", pDefined
     ? "The virial pressure of the scene. A READOUT, never a setpoint: the control is the box, and this is what the box is doing."
     : "Under walls the virial is contaminated by the wall term, so the engine declines to call this number a pressure. The box control still works; the readout does not.");

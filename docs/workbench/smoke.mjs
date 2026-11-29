@@ -2632,7 +2632,7 @@ if (fenceRegisterSrc && notServedSrc) {
     ...notServedSrc[1].split(/\n  \{/).filter((b) => /what:/.test(b))
       .map((b) => ({ name: (b.match(/what: "([^"]+)"/) || [, "?"])[1], body: b, kind: "not-served panel" })),
   ];
-  want(entries.length >= 8, `every displayed fence is enumerable (${entries.length} found)`);
+  want(entries.length >= 6, `every displayed fence is enumerable (${entries.length} found)`);
 
   for (const { name, body, kind } of entries) {
     const owner = /owner: "([^"]+)"/.exec(body);
@@ -2876,9 +2876,6 @@ want(Number.isFinite(press.holon_pressure()), "and it reads");
 // instruction, not a complaint.
 const FENCE_JUSTIFYING_ABSENCES = {
   holon_set_pressure: "no setpoint door ships: WB-2.2's control IS the box (holon_box_scale); pressure is the readout, not a target",
-  holon_phase_call: "the blind classifier (WB-5.5) is fenced on the page because none exists",
-  holon_q_tet: "the order parameters (WB-5.5) are fenced on the page because none are computed",
-  holon_refinement_active: "local refinement (WB-1.2) is fenced on the page because none exists",
 };
 const appeared = Object.keys(FENCE_JUSTIFYING_ABSENCES).filter((n) => typeof w[n] === "function");
 want(appeared.length === 0,
@@ -2887,6 +2884,17 @@ want(appeared.length === 0,
     ? appeared.map((n) => `${n} NOW EXISTS — ${FENCE_JUSTIFYING_ABSENCES[n]}. `
       + "Un-fence that panel and wire it, then delete this entry.").join("\n       ")
     : undefined);
+
+// Live WB-5.5 / WB-1.2 doors: blind phase classifier, tetrahedral order parameters & refinement patch.
+want(typeof w.holon_phase_call === "function" && typeof w.holon_q_tet === "function"
+  && typeof w.holon_f_ice === "function" && typeof w.holon_hbond_mean === "function"
+  && typeof w.holon_refinement_active === "function",
+  "un-fenced WB-5.5 / WB-1.2 doors (phase, q_tet, f_ice, hbond_mean, refinement_active) are exported by wasm");
+want(w.holon_refinement_active() === 0, "refinement patch starts OFF");
+want(w.holon_set_refinement_patch(10.0, 10.0, 10.0, 5.0) === 1 && w.holon_refinement_active() === 1,
+  "refinement patch activates via holon_set_refinement_patch");
+want(w.holon_clear_refinement_patch() === 1 && w.holon_refinement_active() === 0,
+  "refinement patch clears via holon_clear_refinement_patch");
 
 // The tag discipline, checked in the shipped text rather than promised in a comment. The
 // mock's own law (WB-7.1) allows a SYNTHETIC label; this page claims something stronger —

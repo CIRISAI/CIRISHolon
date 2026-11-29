@@ -2572,6 +2572,44 @@ mod tests {
         }
     }
 
+    /// PLANT (committed before its first run): the certification is not vacuous after a long
+    /// calm. After 200 calm frames (a) `seed_ice(144, 144)` makes shard 4*SHARDS_N+4 uncertified
+    /// while at least 60 other shards stay certified; (b) in a fresh world after 200 calm frames,
+    /// a +5.0 m bump on a 16x16 patch inside shard (2, 2), stepped 16 frames, leaves that shard
+    /// uncertified.
+    #[test]
+    fn disturbance_still_decertifies_after_long_calm() {
+        let mut w = calm_world(300.0);
+        for _ in 0..200 {
+            w.step(0.016);
+        }
+        eprintln!("after 200 calm frames: certified = {}", w.certified_coarse_shards);
+        assert!(w.certified_coarse_shards >= 60, "premise: calm world is certified, got {}", w.certified_coarse_shards);
+        w.seed_ice(144, 144);
+        let s = 4 * SHARDS_N + 4;
+        let others = (0..NUM_SHARDS).filter(|&k| k != s && w.shard_certified[k]).count();
+        eprintln!("(a) seeded shard certified = {}, others certified = {others}", w.shard_certified[s]);
+        assert!(!w.shard_certified[s], "(a) seeded shard still certified");
+        assert!(others >= 60, "(a) only {others} other shards certified");
+
+        let mut w = calm_world(300.0);
+        for _ in 0..200 {
+            w.step(0.016);
+        }
+        // shard (2, 2) spans cells 64..96 in both directions; the patch is 72..88.
+        for iz in 72..88 {
+            for ix in 72..88 {
+                w.h[iz * GRID_N + ix] += 5.0;
+            }
+        }
+        for _ in 0..16 {
+            w.step(0.016);
+        }
+        let s2 = 2 * SHARDS_N + 2;
+        eprintln!("(b) bumped shard certified = {}, total certified = {}", w.shard_certified[s2], w.certified_coarse_shards);
+        assert!(!w.shard_certified[s2], "(b) bumped shard still certified after 16 frames");
+    }
+
     #[test]
     fn seed_ice_decertifies_target_shard_only() {
         let mut w = KmWorld::new(300.0);

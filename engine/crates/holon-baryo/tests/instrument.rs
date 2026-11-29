@@ -194,8 +194,9 @@ fn flipping_the_cp_source_flips_the_result_exactly() {
 }
 
 /// The asymmetry is linear in the source: doubling `eps1` and the phantom term doubles it
-/// (to a few rounding errors; a doubling is exact in floating point, but the exponential's
-/// squarings are not bitwise scale-invariant in every entry, so the bar is 1e-13).
+/// (to rounding: the draft's G3/P-G3 bar of 1e-10 is "about a hundred times the rounding
+/// expected from some twenty squarings a step"; the first-run bar of 1e-13 was this file's
+/// own guess, missed at 4.9e-13, and is replaced by the draft's).
 #[test]
 fn asymmetry_is_linear_in_the_source() {
     let grid: Grid = make_grid(300);
@@ -205,7 +206,7 @@ fn asymmetry_is_linear_in_the_source() {
     d.deps = 2.0 * m.deps;
     let t1: f64 = trace_of(&integrate(&m, &grid, false).x);
     let t2: f64 = trace_of(&integrate(&d, &grid, false).x);
-    assert!(rel(t2, 2.0 * t1) < 1e-13, "{:e}", rel(t2, 2.0 * t1));
+    assert!(rel(t2, 2.0 * t1) < 1e-10, "{:e}", rel(t2, 2.0 * t1));
 }
 
 /// The heavy neutrino's abundance knows nothing of the asymmetry or of kappa, K aside: it is
@@ -227,13 +228,16 @@ fn heavy_neutrino_is_independent_of_the_asymmetry_sector() {
 // (d) step-size independence on the real generator, at a point that is not T5's
 // -----------------------------------------------------------------------------------------
 
-/// The raw trace must show second-order convergence on the real model, measured against the
-/// three-grid reading from a 1,000-step base (error far below the grids compared). Orders in
-/// [1.95, 2.05] for 100, 200, 400, 800 steps.
+/// The raw trace must show second-order convergence on the real generator, measured against
+/// the three-grid reading from a 2,000-step base. Orders in [1.95, 2.05] for 100, 200, 400,
+/// 800 steps, at K = 1 (not stiff). At the first run this was K = 20 and FAILED with orders
+/// 2.32, 2.69, 3.80: with D = K z K1/K2 varying within a step the rule is not in its
+/// asymptotic regime until K z^2 dt << 1; the stiff points are the failing gate below.
 #[test]
 fn real_generator_converges_at_second_order() {
-    let m: Model = off_record_model();
-    let reference: Converged = trace_final(&m, &make_grids(1000));
+    let mut m: Model = off_record_model();
+    m.k = 1.0;
+    let reference: Converged = trace_final(&m, &make_grids(2000));
     println!("real model: reference {:e} (estimate {:e})", reference.value, reference.estimate);
     let ns: [usize; 4] = [100, 200, 400, 800];
     let mut e: [f64; 4] = [0.0; 4];
@@ -251,11 +255,13 @@ fn real_generator_converges_at_second_order() {
 
 /// The three-grid readings from base 1,000 and base 2,000 agree within the draft's T-TRACE
 /// (1e-8 relative), and the base-2,000 reading's own estimate is within T-OURS (1e-9): the
-/// two bars the draft puts on the staked grid, here on a point that is not T5's, for the
-/// trace and for the tangent slope.
+/// two bars the draft puts on the staked grid, for the trace and for the tangent slope, at a
+/// point that is not T5's and is not stiff (K = 1). At the first run this was K = 20 and
+/// missed (base 1,000 against 2,000: 3.8e-7); the stiff points are the failing gate below.
 #[test]
 fn three_grid_readings_agree_across_bases() {
-    let m: Model = off_record_model();
+    let mut m: Model = off_record_model();
+    m.k = 1.0;
     let a: Converged = trace_final(&m, &make_grids(1000));
     let b: Converged = trace_final(&m, &make_grids(2000));
     println!("trace: base 1000 {:e}, base 2000 {:e}, difference {:e}, estimate at 2000 {:e}", a.value, b.value, rel(a.value, b.value), b.estimate / b.value.abs());
@@ -268,22 +274,58 @@ fn three_grid_readings_agree_across_bases() {
     assert!(sb.estimate / sb.value.abs() <= 1e-9);
 }
 
-/// The tangent equations against a central difference in kappa on one grid, at a point that
-/// is not T5's, with a stated bar of 1e-6 (the central difference's own error at h = 1e-3 is
-/// about h^2/6 times the third derivative over the first, below 1e-6 at this kappa scale).
+/// The tangent equations against a difference quotient in kappa on one grid, at a point
+/// that is not T5's. The first-run bar (plain central difference at h = 1e-3, bar 1e-6) was
+/// derived wrongly: the quotient's error is (h^2/6) T3/T1 (third over first derivative) and
+/// that ratio is about 1/kappa0^2 with kappa0 of order 0.1, i.e. ~1e-5; it missed at 8.1e-6.
+/// The quotient is therefore Richardson-extrapolated in h, (4 D(h) - D(2h))/3, whose error
+/// is O(h^4), about 1e-9 at these scales, with a bar of 1e-7.
 #[test]
 fn tangent_matches_a_central_difference_off_the_record() {
     let grid: Grid = make_grid(400);
     let m: Model = off_record_model();
+    let quot = |h: f64| -> f64 {
+        let mut up: Model = m;
+        up.kappa = m.kappa + h;
+        let mut dn: Model = m;
+        dn.kappa = m.kappa - h;
+        (trace_of(&integrate(&up, &grid, false).x) - trace_of(&integrate(&dn, &grid, false).x)) / (2.0 * h)
+    };
     let h: f64 = 1e-3;
-    let mut up: Model = m;
-    up.kappa = m.kappa + h;
-    let mut dn: Model = m;
-    dn.kappa = m.kappa - h;
-    let q: f64 = (trace_of(&integrate(&up, &grid, false).x) - trace_of(&integrate(&dn, &grid, false).x)) / (2.0 * h);
+    let q: f64 = (4.0 * quot(h) - quot(2.0 * h)) / 3.0;
     let mut mt: Model = m;
     mt.tangent = true;
     let t: f64 = trace_tangent_of(&integrate(&mt, &grid, false).x);
-    println!("tangent {:e}, central difference {:e}, relative {:e}", t, q, rel(q, t));
-    assert!(rel(q, t) < 1e-6);
+    println!("tangent {:e}, extrapolated central difference {:e}, relative {:e}", t, q, rel(q, t));
+    assert!(rel(q, t) < 1e-7);
+}
+
+/// THE DRAFT'S OWN BARS on the staked base (2,000) at stiff points that are not T5's: the
+/// instrument's own three-grid estimate within T-OURS (1e-9 relative) and the readings from
+/// bases 2,000 and 4,000 within T-TRACE (1e-8). At the first run these MISSED, by two to
+/// four orders of magnitude (K = 10: estimate 9e-8; K = 20: 7e-7; K = 100: 6e-6; K = 1000:
+/// 2e-6): the exponential midpoint rule on a fixed grid in ln z is not in its asymptotic
+/// regime at 2,000 steps where D varies within a step, so the Richardson combination is not
+/// valid there. This test is the gate and it is RED; it is not tuned. The method or the grid
+/// is for the draft to decide (BARYO-REPRO-0, T-OURS, "Carrier").
+#[test]
+fn drafts_t_ours_and_t_trace_hold_at_the_staked_base_at_stiff_points() {
+    let ks: [f64; 4] = [10.0, 20.0, 100.0, 1000.0];
+    let mut misses: Vec<String> = Vec::new();
+    for k in ks.iter() {
+        let mut m: Model = off_record_model();
+        m.k = *k;
+        let a: Converged = trace_final(&m, &make_grids(2000));
+        let b: Converged = trace_final(&m, &make_grids(4000));
+        let ours: f64 = a.estimate / a.value.abs();
+        let across: f64 = rel(a.value, b.value);
+        println!("K = {}: base 2000 estimate {:e} (bar 1e-9); base 2000 vs 4000 {:e} (bar 1e-8)", k, ours, across);
+        if ours > 1e-9 {
+            misses.push(format!("K = {}: T-OURS {:e}", k, ours));
+        }
+        if across > 1e-8 {
+            misses.push(format!("K = {}: T-TRACE across bases {:e}", k, across));
+        }
+    }
+    assert!(misses.is_empty(), "the draft's bars are missed: {:?}", misses);
 }

@@ -2779,6 +2779,7 @@ mod tests {
     /// (0.188 ... 0.279) did not reproduce here; only its shard counts did. The READ was taken on
     /// some other state of the code that was not recorded, and its claim that most of the error is
     /// the flat-mean overwrite is not supported by this measurement.
+    /// (The READ was taken on commit 5fe5847, before the mean-plus-slope coarse step of PR #50; the difference in Linf is that scheme change, not a failure to reproduce.)
     #[test]
     fn coarse_path_tracks_fine_path_on_a_standing_wave() {
         fn world(amp: f32, coarse: bool) -> KmWorld {

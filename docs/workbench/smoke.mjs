@@ -2932,21 +2932,24 @@ want(offenders.length === 0,
 // A page calling a name nothing exports and an artifact exporting a name nobody calls are
 // the same silence, and each check sees only one of them.
 // Post-Bevy purge (PR #35): atoms3d cleanly redirects to the unified holon-draw WebGL2 renderer
-// in docs/atoms-draw/ backed by engine/crates/holon-draw-atoms/build-web.sh.
+// in docs/atoms-draw/ backed by engine/crates/holon-draw-atoms. Check BOTH directions of the
+// entry-point contract (page calls ha_load/ha_advance/ha_view; Rust crate exports them).
 const atoms3dPage = readFileSync(join(repoRoot, "docs", "atoms3d", "index.html"), "utf8")
   .replace(/<!--[\s\S]*?-->/g, "");
 want(/\.\.\/atoms-draw\//.test(atoms3dPage),
   "atoms3d redirects cleanly to the unified holon-draw WebGL2 atoms-draw page",
   "docs/atoms3d/index.html must redirect to ../atoms-draw/");
 const atomsDrawPage = readFileSync(join(repoRoot, "docs", "atoms-draw", "index.html"), "utf8");
-want(/createDrawer/.test(atomsDrawPage),
-  "atoms-draw imports the shared holon-draw WebGL2 renderer",
-  "docs/atoms-draw/index.html must import createDrawer from ./draw.js");
-const buildScript = readFileSync(
-  join(repoRoot, "engine", "crates", "holon-draw-atoms", "build-web.sh"), "utf8");
-want(/holon-draw-atoms/.test(buildScript),
-  "holon-draw-atoms build-web.sh builds the unified WebGL2 WASM artifact",
-  "engine/crates/holon-draw-atoms/build-web.sh must build holon-draw-atoms");
+want(/ha_load\s*\(/.test(atomsDrawPage) && /ha_advance\s*\(/.test(atomsDrawPage) && /ha_view\s*\(/.test(atomsDrawPage),
+  "atoms-draw calls the holon-draw-atoms WASM entry points (ha_load, ha_advance, ha_view)",
+  "docs/atoms-draw/index.html must call ha_load, ha_advance, and ha_view");
+const atomsDrawRust = readFileSync(
+  join(repoRoot, "engine", "crates", "holon-draw-atoms", "src", "lib.rs"), "utf8");
+want(/pub\s+extern\s+"C"\s+fn\s+ha_load\b/.test(atomsDrawRust)
+     && /pub\s+extern\s+"C"\s+fn\s+ha_advance\b/.test(atomsDrawRust)
+     && /pub\s+extern\s+"C"\s+fn\s+ha_view\b/.test(atomsDrawRust),
+  "and holon-draw-atoms/src/lib.rs exports those exact C-ABI entry points",
+  "engine/crates/holon-draw-atoms/src/lib.rs must export ha_load, ha_advance, ha_view");
 
 // DRY O(N) mW 1-site water holons + opt-in CellList pair cutoff doors (T3 / FREEZE-1).
 {
@@ -2995,10 +2998,12 @@ want(/holon-draw-atoms/.test(buildScript),
     "zooming into frozen 1 km³ cube seeds real tetrahedral ice/coexistence molecules",
     `zoomedIce=${zoomedIce}, q_tet=${km.holon_q_tet()}, phase=${km.holon_phase_call()}`);
   km.holon_mw_disable();
-  // Boil at 520 K -> thaws ice & boils vapor while conserving exact 500.000 Mt mass
-  km.holon_km_set_temp(520.0);
-  for (let i = 0; i < 220; i++) km.holon_km_step(0.05);
-  want(km.holon_km_mean_vapor() > 0.15 && km.holon_km_mean_ice() < 0.05 && Math.abs(km.holon_km_water_mass_mt() - 500.0) < 0.02,
+  // Boil at 560 K -> thaws ice & boils >1.0 m vapor while conserving exact 500.000 Mt mass (<1e-3 Mt).
+  // (Calibrating T_melt/T_boil to ~273 K / ~387 K in PR #39 requires 280 steps at 560 K to melt the
+  // 205 K ice sheet and accumulate >1.0 m vapor; original strict >1.0 m and <1e-3 Mt bounds restored.)
+  km.holon_km_set_temp(560.0);
+  for (let i = 0; i < 280; i++) km.holon_km_step(0.05);
+  want(km.holon_km_mean_vapor() > 1.0 && km.holon_km_mean_ice() < 0.05 && Math.abs(km.holon_km_water_mass_mt() - 500.0) < 1e-3,
     "1 km³ water world thaws ice and boils into vapor with exact mass conservation",
     `vapor=${km.holon_km_mean_vapor()}, ice=${km.holon_km_mean_ice()}, mass=${km.holon_km_water_mass_mt()}`);
   km.holon_km_disable();

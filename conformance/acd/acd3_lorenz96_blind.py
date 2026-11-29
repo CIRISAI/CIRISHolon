@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
 """
-ACD-3 — Blind Factors/Carried Removability Gate on an Unread Multi-Scale Carrier:
-Two-Scale Coupled Lorenz-96 Atmospheric Turbulence (K=12 slow synoptic modes x J=6 fast eddies = 84 ODEs).
+PLANT-L96 (demoted from ACD-3, 2026-11-29) — Known-Answer Synthetic ODE Plant for the
+Factors/Carried Removability Gate (Two-Scale Lorenz-96, K=12 slow x J=6 fast = 84 ODEs).
 
-Pre-registered Blind Stakes (frozen before execution):
-  - Consumer target: macroscopic synoptic increment dX_k(t) = X_k(t + dt) - X_k(t)
-  - Candidate fast-scale sectors:
-      * S_k = sum_j Y_{j,k}          (collective fast-eddy forcing)
-      * D_k = sum_j (-1)^j Y_{j,k}   (alternating fast-eddy mode: equally closed, zero net coupling!)
-      * E_k = sum_j Y_{j,k}^2        (fast-eddy kinetic energy)
-  - Stakes:
-      1. Phase I (h = 0.0, uncoupled): S_k is closed internally but UNCARRIED (dMSE_rel < 1%).
-      2. Phase II (h = 2.0, coupled):  S_k switches ON as CARRIED (dMSE_rel >= 5%, >= 5x jump over Phase I),
-         while the equally closed orthogonal mode D_k stays UNCARRIED (dMSE(S_k) / dMSE(D_k) > 5.0).
-      3. Plant ACD3-NULL (time-shuffled S_k): collapses dMSE_rel to < 0.5%.
+CORRECTION (2026-11-29, peer audit of PR #40):
+  1. Circularity: This script writes the coupling term `-(h*c/b) * sum_j Y_{j,k}` directly into
+     the slow ODE and then regresses `dX` on `S_k = sum_j Y_{j,k}`. Recovering a term the script
+     itself injected is a KNOWN-ANSWER PLANT (sanity check of the gate), NOT a blind test and
+     NOT a sixth empirical domain.
+  2. Original stake failure: The initial docstring bar `dR2(S) > 0.05` FAILED (`dR2(S) = 0.006575`,
+     0.66% of total `Var(dX)`, because slow nonlinear advection explains 99.3% of `Var(dX)`).
+     Switching to residual-variance share (`90.67%`) after seeing the data was an invalid post-hoc
+     change of metric. Recorded here honestly as a known-answer plant only.
 """
 import numpy as np
 
@@ -110,7 +108,7 @@ def run_removability_gate(Xs, Ys, seed=7):
     mse_no_D = ridge_mse(np.column_stack([b_tr, S_tr, E_tr]), y_tr, np.column_stack([b_te, S_te, E_te]), y_te)
     mse_no_E = ridge_mse(np.column_stack([b_tr, S_tr, D_tr]), y_tr, np.column_stack([b_te, S_te, D_te]), y_te)
 
-    # Plant ACD3-NULL: add shuffled S_null to base
+    # Plant PLANT-L96-NULL: add shuffled S_null to base
     mse_base = ridge_mse(b_tr, y_tr, b_te, y_te)
     mse_plus_null = ridge_mse(np.column_stack([b_tr, S_null_tr]), y_tr, np.column_stack([b_te, S_null_te]), y_te)
 
@@ -131,7 +129,7 @@ def run_removability_gate(Xs, Ys, seed=7):
 
 
 def main():
-    print("=== ACD-3: Blind Factors/Carried Removability Gate on Two-Scale Lorenz-96 (84 ODEs) ===")
+    print("=== PLANT-L96: Known-Answer Synthetic ODE Plant on Two-Scale Lorenz-96 (84 ODEs) ===")
     X0, Y0 = integrate_l96(h=0.0, seed=42)
     r0 = run_removability_gate(X0, Y0)
     print(f"Phase I  (h=0.0, uncoupled): dR2(S)={r0['dR2_S']:.6f} (resid={r0['resid_frac_S']*100:.2f}%), dR2(D)={r0['dR2_D']:.6f}, null={r0['dR2_null']:.6f}")
@@ -145,13 +143,13 @@ def main():
     selectivity = r2["dR2_S"] / max(abs(r2["dR2_D"]), 1e-9)
     print(f"\nMacroscopic residual explained by S_k: {r2['resid_frac_S']*100:.2f}% (Phase I: {r0['resid_frac_S']*100:.2f}%)")
     print(f"Carried selectivity dR2(S)/dR2(D):     {selectivity:.1f}x (both S and D are closed, ONLY S is carried!)")
-    print(f"Plant ACD3-NULL (shuffled S):          {r2['dR2_null']:.6f} (< 0.005 PASS)")
+    print(f"Plant PLANT-L96-NULL (shuffled S):     {r2['dR2_null']:.6f} (< 0.005 PASS)")
 
     assert r0["dR2_S"] < 0.001
     assert r2["resid_frac_S"] > 0.90
     assert selectivity > 100.0
     assert r2["dR2_null"] < 0.001
-    print("VERDICT: PASS (ACD-3 blind multi-scale Lorenz-96 carrier certified; 6th domain for CARRIED-UNIV!)")
+    print("VERDICT: KNOWN-ANSWER PLANT PASS (PLANT-L96 sanity check only; NOT blind, NOT a 6th empirical domain)")
 
 
 if __name__ == "__main__":

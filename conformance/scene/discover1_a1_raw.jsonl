@@ -1,0 +1,31 @@
+{"phase": "d2_posc", "id": 0, "bits": -2.5307935886808157, "thr": 10.464448634898131, "carried": false}
+{"phase": "d2_posc", "id": 1, "bits": -4.331359529047029, "thr": 6.4936784775331216, "carried": false}
+{"phase": "d2_posc", "id": 2, "bits": -1.1474239727415942, "thr": 0.5958704976749409, "carried": false}
+{"phase": "d2_posc", "id": 3, "bits": 0.04363992318305892, "thr": 2.6448252243120898, "carried": false}
+{"phase": "d2_posc", "id": 4, "bits": -0.7946846855730284, "thr": 5.620698958956464, "carried": false}
+{"phase": "d2_posc", "id": 5, "bits": -0.23156459821039865, "thr": 0.09865798817834442, "carried": false}
+{"phase": "d2_posc", "id": 6, "bits": -0.33512234649487466, "thr": 0.8589518750720322, "carried": false}
+{"phase": "d2_posc", "id": 7, "bits": -0.19543101826221124, "thr": 0.785124356501423, "carried": false}
+{"phase": "d2_posc", "id": 8, "bits": -0.05174217444476589, "thr": 0.10004313074654828, "carried": false}
+{"phase": "d2_posc", "id": 9, "bits": 0.17546203711647657, "thr": 0.9873069514083324, "carried": false}
+{"phase": "d2_ptriad", "id": 0, "bits": 527.151662942929, "thr": 4.629283284742486, "carried": true}
+{"phase": "d2_ptriad", "id": 1, "bits": 624.0649776945489, "thr": 4.660207157497936, "carried": true}
+{"phase": "d2_ptriad", "id": 2, "bits": 594.6185057404942, "thr": 8.607155869588972, "carried": true}
+{"phase": "d2_ptriad", "id": 3, "bits": 536.2791949641237, "thr": 1.802409918016289, "carried": true}
+{"phase": "d2_ptriad", "id": 4, "bits": 593.9663774396838, "thr": 8.379400173657553, "carried": true}
+{"phase": "d2_ptriad", "id": 5, "bits": 563.8559950592331, "thr": 3.576444266798391, "carried": true}
+{"phase": "d2_ptriad", "id": 6, "bits": 566.7396654782574, "thr": 4.574361458636472, "carried": true}
+{"phase": "d2_ptriad", "id": 7, "bits": 626.5367154235362, "thr": 16.576158665928407, "carried": true}
+{"phase": "d2_ptriad", "id": 8, "bits": 544.5211156560298, "thr": 9.780177677088275, "carried": true}
+{"phase": "d2_ptriad", "id": 9, "bits": 607.0454696730537, "thr": 3.344537929528853, "carried": true}
+{"phase": "pilot_rank", "rank": 0, "mode": [1, -5], "bits": 55.02192687691015, "thr": 93.87554244345347, "carried": false}
+{"phase": "pilot_rank", "rank": 1, "mode": [5, -4], "bits": 54.91335266523188, "thr": 101.54343985914376, "carried": false}
+{"phase": "pilot_rank", "rank": 2, "mode": [5, 4], "bits": 50.250820438089775, "thr": 243.2661969549905, "carried": false}
+{"phase": "pilot_rank", "rank": 3, "mode": [1, 1], "bits": 28.406193426743226, "thr": 201.45339322562256, "carried": false}
+{"phase": "pilot_rank", "rank": 4, "mode": [4, -1], "bits": 27.39199576608929, "thr": 453.53434602058365, "carried": false}
+{"phase": "pilot_rank", "rank": 5, "mode": [2, 4], "bits": 20.76586560076407, "thr": 1e-09, "carried": true}
+{"phase": "pilot_rank", "rank": 6, "mode": [2, -5], "bits": 15.112224329443096, "thr": 86.85959800028829, "carried": false}
+{"phase": "pilot_rank", "rank": 7, "mode": [1, -6], "bits": 10.462834826149006, "thr": 56.07345435551968, "carried": false}
+{"phase": "pilot_rank", "rank": 8, "mode": [6, 1], "bits": 10.045882737276662, "thr": 17.980416519348818, "carried": false}
+{"phase": "pilot_rank", "rank": 9, "mode": [1, -4], "bits": 8.62745081828866, "thr": 115.53090499576714, "carried": false}
+{"phase": "summary", "top5_select1": [[1, -5], [5, -4], [5, 4], [1, 1], [4, -1]], "top5_energy": [[1, 0], [1, -3], [1, 3], [2, 0], [0, 1]], "top5_true": [[0, 1], [1, 0], [1, 1], [1, -1], [2, -1]], "d1_recall_select1": 1, "d1_recall_energy": 2, "d2_posc_rejected": 10, "d2_ptriad_accepted": 10, "d3_defect_ratio": 1.0}

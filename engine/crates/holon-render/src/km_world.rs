@@ -83,6 +83,29 @@ const T_MELT_PER_KCAL_MOL: f64 = T_MELT_MW_K / E_COH_REF_MW_300K;
 const T_BOIL_FACTOR: f64 = T_BOIL_WATER_1ATM_K * 0.001_987_204 * 12.8 / E_COH_REF_MW_300K;
 const BASE_DT_S: f32 = 0.018;
 
+/// Water's critical temperature, K, and pressure, atm (from memory, unverified: 647.1 K and
+/// about 218 atm). Above the critical temperature there is no liquid-vapour distinction and no
+/// surface at any pressure. A later stage reads these from the molecular level; until then they
+/// are named constants, replacing the earlier `cohesive_ratio < 0.85 && p > 180` rule.
+pub const T_CRIT_WATER_K: f64 = 647.1;
+pub const P_CRIT_WATER_ATM: f64 = 218.0;
+
+/// Phase codes the world reports (`KmWorld::phase_code`), exported as `holon_km_phase`.
+pub const PHASE_LIQUID_SURFACE: u32 = 0;
+/// Mean temperature at or above `T_CRIT_WATER_K`: one fluid, no surface (a gas at low pressure,
+/// a dense supercritical fluid above `P_CRIT_WATER_ATM`).
+pub const PHASE_SINGLE_FLUID: u32 = 1;
+/// Below the critical temperature but the liquid has boiled away: vapour only, no surface.
+pub const PHASE_VAPOUR_DRY: u32 = 2;
+
+/// The shallow-water solver needs a positive depth, so a dry column keeps this numerical film
+/// (the solver's existing 5 m floor). The film carries no drawn surface and is excluded from
+/// `liquid_fraction`; it IS counted in the mass ledger (it is 1 % of the 500 Mt).
+pub const DRY_FILM_M: f32 = 5.0;
+/// Upper bound of a vapour or cloud column, m of water equivalent: twice the whole column, so
+/// the old 480 m cap (which silently destroyed mass once a 500 m column boiled) cannot bind.
+pub const COLUMN_CAP_M: f32 = 2.0 * EQ_DEPTH_M;
+
 /// Exact associative/commutative holon ledger (`holon::mesh` lesson):
 /// Every fine cell, every dynamic coarse `b × b` holon shard, and the global parent cube
 /// carry the EXACT SAME ledger type — so folding children into parents via `merge` costs
@@ -2554,6 +2577,26 @@ impl KmWorld {
         (n_comps, largest as f64 / active as f64)
     }
 
+    /// Fraction of the world's water that is LIQUID with a drawable surface: the part of each
+    /// column's `h` that is neither ice (`ice_layer`) nor the numerical film `DRY_FILM_M`, summed
+    /// over the grid and divided by all water (`h` + vapour + cloud). Vapour and cloud are not
+    /// liquid here; the film is excluded because a dry cell carries no surface (see `DRY_FILM_M`).
+    pub fn liquid_fraction(&self) -> f64 {
+        let mut liquid = 0.0f64;
+        let mut total = 0.0f64;
+        for k in 0..GRID_CELLS {
+            let hk = self.h[k] as f64;
+            liquid += (hk - self.ice_layer.mass_m[k] as f64 - DRY_FILM_M as f64).max(0.0);
+            total += hk + self.vapor[k] as f64 + self.cloud_layer.mass_m[k] as f64;
+        }
+        if total > 0.0 { liquid / total } else { 0.0 }
+    }
+
+    /// The phase the world reports (HUD label and renderer): one of `PHASE_*`.
+    pub fn phase_code(&self) -> u32 {
+        PHASE_LIQUID_SURFACE
+    }
+
     pub fn update_telemetry(&mut self) {
         let mut t_sum = 0.0f64;
         let mut ice_cov_sum = 0.0f64;
@@ -3110,5 +3153,92 @@ mod tests {
                 assert!(!w.shard_certified[3] && !w.shard_certified[4], "BOTH bore-front shards must decertify to fine cells");
             }
         }
+    }
+
+    // ---- The steam box (page "1 km water cube", 690 K, 1 atm, Time 10x) ----
+    //
+    // The page steps the world every second animation frame with `step(2 * dt)`, `dt` capped at
+    // 0.05 s, and `sim_speed` = 10, so each step is one CFL-limited sim step (`max_sim_dt`
+    // = 0.0447 s). `STEAM_FRAMES` page steps are therefore about 67 sim seconds, chosen from the
+    // measured evaporation rate (printed by the test below), not guessed.
+    const STEAM_FRAMES: usize = 1500;
+
+    fn steam_world(temp_k: f64, p_atm: f64) -> KmWorld {
+        let mut w = calm_world(temp_k);
+        w.target_temp_k = temp_k;
+        w.pressure_atm = p_atm;
+        w.live_pressure_atm = p_atm;
+        w.sim_speed = 10.0;
+        w
+    }
+
+    /// STAKE (written before the fix): an open box at 1 atm held at 690 K boils dry. After
+    /// `STEAM_FRAMES` page steps less than 1 % of the water is liquid (film excluded), and the
+    /// ledger (liquid + vapour + cloud + ice, which is part of `h`) is still 500 Mt to 1e-4 Mt,
+    /// the tolerance the calm-world tests already use.
+    #[test]
+    fn hot_open_box_boils_dry() {
+        let mut w = steam_world(690.0, 1.0);
+        let mut series = Vec::new();
+        for frame in 1..=STEAM_FRAMES {
+            w.step(0.05);
+            if frame % 100 == 0 || frame == 1 {
+                series.push((frame, w.liquid_fraction(), w.total_water_mass_mt, w.mean_vapor, w.mean_cloud_m));
+            }
+        }
+        for s in &series {
+            eprintln!("frame {:5}  liquid {:.5}  mass {:.6} Mt  vapour {:.2} m  cloud {:.3} m", s.0, s.1, s.2, s.3, s.4);
+        }
+        let lf = w.liquid_fraction();
+        assert!(lf < 0.01, "liquid fraction after {STEAM_FRAMES} frames = {lf}");
+        assert!((w.total_water_mass_mt - 500.0).abs() < 1e-4, "mass = {} Mt", w.total_water_mass_mt);
+    }
+
+    /// STAKE (written before the fix): at 690 K, above water's critical temperature, the world
+    /// reports one fluid with no surface at pressure controls of 1, 50 and 250 atm.
+    #[test]
+    fn above_critical_temperature_there_is_no_liquid_at_any_pressure() {
+        for p in [1.0, 50.0, 250.0] {
+            let w = steam_world(690.0, p);
+            assert_eq!(w.phase_code(), PHASE_SINGLE_FLUID, "at {p} atm, 690 K");
+        }
+        // And the other side of the line: 600 K water at 250 atm still has a liquid surface.
+        let w = steam_world(600.0, 250.0);
+        assert_eq!(w.phase_code(), PHASE_LIQUID_SURFACE, "at 250 atm, 600 K");
+    }
+
+    /// STAKE (written before the fix): the box is PRESSURE-CONTROLLED, because the page offers
+    /// a pressure slider. The pressure the world reports is the control, whatever the vapour
+    /// content, and the boiling point that the evaporation rule and the HUD use is evaluated at
+    /// that same pressure: 373 K at 1 atm and, from memory (unverified), about 558 K at 69.4 atm,
+    /// whatever the temperature the world is at (a boiling point is not a state variable).
+    #[test]
+    fn pressure_readout_respects_the_control() {
+        let mut w = steam_world(690.0, 1.0);
+        for _ in 0..300 {
+            w.step(0.05);
+        }
+        assert!(w.mean_vapor > 5.0, "premise: the box has boiled, vapour = {} m", w.mean_vapor);
+        assert!((w.live_pressure_atm - 1.0).abs() < 1e-9, "reported {} atm, control 1.0", w.live_pressure_atm);
+        assert!((w.t_boil_k() - 373.15).abs() < 10.0, "boil at 1 atm, 690 K world: {} K", w.t_boil_k());
+        w.pressure_atm = 69.4;
+        w.step(0.05);
+        assert!((w.live_pressure_atm - 69.4).abs() < 1e-9, "reported {} atm, control 69.4", w.live_pressure_atm);
+        assert!((w.t_boil_k() - 558.0).abs() < 15.0, "boil at 69.4 atm: {} K (558 K from memory, unverified)", w.t_boil_k());
+    }
+
+    /// STAKE (written before the fix; must keep holding): a calm 300 K world is unchanged:
+    /// 64 of 64 coarse blocks certified, mass 500 Mt, nearly all liquid, phase = liquid surface
+    /// (the reported pressure is tested in `pressure_readout_respects_the_control`).
+    #[test]
+    fn cold_world_is_unchanged() {
+        let mut w = calm_world(300.0);
+        for _ in 0..64 {
+            w.step(0.016);
+        }
+        assert_eq!(w.certified_coarse_shards, NUM_SHARDS);
+        assert!((w.total_water_mass_mt - 500.0).abs() < 1e-4, "mass = {}", w.total_water_mass_mt);
+        assert!(w.liquid_fraction() > 0.98, "liquid = {}", w.liquid_fraction());
+        assert_eq!(w.phase_code(), PHASE_LIQUID_SURFACE);
     }
 }

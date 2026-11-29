@@ -2,6 +2,7 @@
 //!
 //! ```text
 //! cargo run --release -p q8-mps --example vacuum_gap1 -- gap      N x mu alpha chi [coulomb=1] [sweeps=14]
+//! cargo run --release -p q8-mps --example vacuum_gap1 -- fit x N1:M1 N2:M2 N3:M3 [...]   (box law M_inf + c/N^2, leave-one-out)
 //! cargo run --release -p q8-mps --example vacuum_gap1 -- response N x mu alpha chi [coulomb=1] [sweeps=14] [delta=0.02]
 //! ```
 //!
@@ -21,6 +22,41 @@ use std::time::Instant;
 
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
+    if a.first().map(String::as_str) == Some("fit") {
+        // vacuum_gap1 fit x N1:M1 N2:M2 N3:M3 ...  (M = M/g); prints the box-law fit and c against the free-box value
+        let x: f64 = a[1].parse().expect("x");
+        let (mut sizes, mut gaps) = (Vec::new(), Vec::new());
+        for p in &a[2..] {
+            let (n, m) = p.split_once(':').expect("N:M");
+            sizes.push(n.parse::<usize>().expect("N"));
+            gaps.push(m.parse::<f64>().expect("M"));
+        }
+        let f = q8_mps::extrapolate::box_fit(&sizes, &gaps);
+        let c_box = std::f64::consts::PI.powi(2) * x / (2.0 * f.m_inf);
+        println!("vacuum_gap1 mode=fit x={x} sizes={sizes:?} M_inf={:.6} c={:.4} c_over_cbox={:.3} loo={:.6}", f.m_inf, f.c, f.c / c_box, f.loo);
+        return;
+    }
+    if a.first().map(String::as_str) == Some("formula") {
+        // vacuum_gap1 formula x mu: the CONTINUUM massive-Schwinger formula (theory, not a lattice reading)
+        // M/g = 1/sqrt(pi) + e^gamma m + 0.1907 m^2 at m = m_h + mu/(2 sqrt x), m_h = 1/(8 sqrt x).
+        let x: f64 = a[1].parse().expect("x");
+        let mu: f64 = a[2].parse().expect("mu");
+        let eg = 0.577_215_664_901_532_9_f64.exp();
+        let m = 1.0 / (8.0 * x.sqrt()) + mu / (2.0 * x.sqrt());
+        let (zero, first, second) = (1.0 / std::f64::consts::PI.sqrt(), eg * m, 0.1907 * m * m);
+        println!("vacuum_gap1 mode=formula x={x} mu={mu} m_over_g={m:.6} inv_sqrt_pi={zero:.6} first_order={first:.6} second_order={second:.6} M_over_g={:.6} first_order_only={:.6}", zero + first + second, zero + first);
+        return;
+    }
+    if a.first().map(String::as_str) == Some("freefit") {
+        // vacuum_gap1 freefit x mu N1 N2 N3 ...: the closed-form free-chain gaps and their box-law fit
+        let x: f64 = a[1].parse().expect("x");
+        let mu: f64 = a[2].parse().expect("mu");
+        let sizes: Vec<usize> = a[3..].iter().map(|v| v.parse().expect("N")).collect();
+        let gaps: Vec<f64> = sizes.iter().map(|&n| q8_mps::schwinger::free_gap_exact(n, x, mu) / (2.0 * x.sqrt())).collect();
+        let f = q8_mps::extrapolate::box_fit(&sizes, &gaps);
+        println!("vacuum_gap1 mode=freefit x={x} mu={mu} sizes={sizes:?} exact_M_over_g={gaps:.8?} fit_M_inf={:.6} continuum={:.6} fit_over_continuum={:.5} loo={:.6}", f.m_inf, mu.abs() / x.sqrt(), f.m_inf / (mu.abs() / x.sqrt()), f.loo);
+        return;
+    }
     if a.len() < 6 {
         eprintln!("usage: vacuum_gap1 gap|response N x mu alpha chi [coulomb=1] [sweeps=14] [delta=0.02]");
         std::process::exit(2);

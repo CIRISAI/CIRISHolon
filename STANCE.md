@@ -643,3 +643,8 @@ file's vocabulary (proved, measured, wager, open):
   passing `SELECT-1` (Issue #4) blind on an unread carrier or forcing a novel, nontrivial
   quantitative bound/prediction before data is read (`CAMPAIGNS.md` #1–#3, `View::PauliProp`
   cross-check above `n > 20`). No subjective credence is staked here; the kills decide.
+- **Measured, added 2026-11-28 (PRs #20–#30 — `ACD-1/2`, `FREEZE-1`, `STABFID-3/4`, Retina `holon-draw` Water Cube):**
+  - *`ACD-1` / `ACD-2` (PR #20):* 3-phase coordination map empirically verified across 2D Gray–Scott (`Phase II`, `4/4` MET) and NASA OMNI-2 2023 + blind 2024 Solar Wind → Earth (`Phase III`, `4/4` core `['Bz_gsm', 'E_y', 'abs(Bz_gsm)']`).
+  - *`FREEZE-1` (PR #24):* `N = 1,000` mW tetrahedral water on RTX 4090 transitions `Phase I` (`300 K` liquid) → `Phase II` (`205 K` freezing, `q_tet: 0.707 → 0.834`, `f_ice: 0.455 → 0.830`, `dE_pot` `4.0×` jump, core `['e3_frac', 'n_hb']`), closing `TIERS.md §6`'s network gate.
+  - *`STABFID-3` / `STABFID-4` (PRs #23, #26):* Exact Real-Stabilizer Reduction + Exact Half-Split FWHT Theorem achieve zero-float exact stabilizer fidelity at **`n = 8`** (`41.78T` states, `|K_4^(3)⟩²`) in **`0.008 s`** (`150,310×` speedup, `81/256`) and **`n = 9`** (`42.87Q` states, `|CCZ⟩³`) in **`1.154 s`** (`3.72 × 10¹⁶` states/s, `729/4096`).
+  - *Retina `1 km³` Water Cube (PRs #25, #27–#30):* Un-fenced `WB-5.5`/`WB-1.2`, conservative `256 × 256` FVM (`500.000 Mt` exact mass), seeded Stefan ice front, diamond-cubic Ice Ic zoom (`q_tet = 0.999`), zero-copy `holon_draw::Instance::pack` (`6.69 ms/frame`, `583/583` smoke PASS).

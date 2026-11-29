@@ -6,12 +6,11 @@ license = "AGPL-3.0-or-later"
 publish = false
 description = "An independent integrator for the vendored T5 record (two-flavour density-matrix leptogenesis): the referee's second instrument for a reproduction, not a theory of the matter-antimatter asymmetry"
 
-# UNBUILT as of 2026-11-23: written under a no-build day; the first cargo test is the first
-# time this compiled.
+# BUILT AND RUN since the 2026-11-23 draft (run 1 and run 2 of BARYO-REPRO-0, 2026-11-29).
 #
 # ZERO dependencies, std only, no unsafe: the same isolation profile as `holon-scene`,
 # `holon-closure` and `q-seam`, so this crate cannot perturb the core's feature resolution or
-# the isolation gates in `ci-gates.sh`. It is NOT in `ci-gates.sh` yet: it has never compiled.
+# the isolation gates in `ci-gates.sh`. Its non-ignored suite is gate 16a in `ci-gates.sh`; the staked tests are not.
 # Nothing depends on it. The stake it serves is `conformance/baryo/BARYO_REPRO0_PREREG_DRAFT.md`;
 # the record it is measured against is `conformance/baryo/t5/`.
 #

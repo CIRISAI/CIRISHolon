@@ -832,6 +832,14 @@ cargo test -q --release -p holon-chem 2>/dev/null >/dev/null \
 cargo test -q --release -p holon-render 2>/dev/null >/dev/null \
   && ok "holon-render ledger/amendment/cluster gates pass" || no "holon-render ledger/amendment/cluster gates pass"
 
+# 16a. holon-baryo (BARYO-REPRO-0's independent integrator). The staked reproduction tests are
+#      #[ignore]d on purpose (an optimised multi-minute job, run by hand with
+#      `cargo test --release -p holon-baryo -- --ignored`, never inside a gate); a plain
+#      `cargo test` here runs only the non-ignored suite: the instrument tests and the
+#      off-lattice S1 test of Amendment 1 (the one that failed on the code before the fix).
+cargo test -q --release -p holon-baryo 2>/dev/null >/dev/null \
+  && ok "holon-baryo non-ignored suite passes (instrument, off-lattice S1)" || no "holon-baryo non-ignored suite passes (instrument, off-lattice S1)"
+
 # 16b. THE C2 CARRIER (WB-8.3). The tower's third node is real-time MPS electronic
 #      dynamics, and holon-chem's C2_MpsTdvp is a thin shell over q8-mps's integrator --
 #      so the gate that means anything is the integrator's, not the shell's.

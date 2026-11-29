@@ -125,6 +125,19 @@ pub trait SubstanceProbe {
     fn reading(&self) -> MicroEosReading;
 }
 
+/// Phase-call thresholds, set from the measured per-call ranges (see the READ 2026-11-29 table
+/// on `order_parameters_in_ice_and_liquid_are_printed`): liquid 300 K max f_ice 0.552 / q_tet
+/// 0.730; liquid 280 K max 0.664 / 0.765; full ice (200 K, 260 K) min 0.995 / 0.955.
+/// ICE line: midpoint of the 280 K liquid max and the ice min. The classifier needs both
+/// order parameters to clear their line.
+const PHASE_ICE_F: f64 = 0.83; // (0.664 + 0.995) / 2
+const PHASE_ICE_Q: f64 = 0.86; // (0.765 + 0.955) / 2
+/// MIXED line: midpoint of the 300 K liquid max and the 280 K liquid max, so a 300 K liquid is
+/// never called mixed. Only liquids were measured; no mixed or supercooled state has been, so
+/// this band's upper edge (the ICE line) and its lower edge are unvalidated against such a state.
+const PHASE_MIXED_F: f64 = 0.61; // (0.552 + 0.664) / 2
+const PHASE_MIXED_Q: f64 = 0.75; // (0.730 + 0.765) / 2
+
 impl MwSim {
     /// Initialize `n` mW water holons at liquid density (`ice_frac = 0.0`).
     pub fn new(n_req: usize, temp_k: f64) -> Self {
@@ -626,9 +639,9 @@ impl MwSim {
         self.hbond_mean = hb_sum as f64 / n as f64;
         self.phase_code = if self.hbond_mean < 1.2 {
             0 // GAS
-        } else if self.q_tet >= 0.78 && self.f_ice >= 0.65 {
+        } else if self.q_tet >= PHASE_ICE_Q && self.f_ice >= PHASE_ICE_F {
             2 // ICE_CRYSTAL
-        } else if self.q_tet >= 0.68 && self.f_ice >= 0.35 {
+        } else if self.q_tet >= PHASE_MIXED_Q && self.f_ice >= PHASE_MIXED_F {
             3 // SUPERCOOLED_OR_MIXED
         } else {
             1 // LIQUID
@@ -717,6 +730,217 @@ impl SubstanceProbe for MwSim {
             p_inst_atm: self.p_inst_atm * eps_ratio,
             molar_mass_kg: self.species.mass_amu * 1e-3,
             phase_code: self.phase_code,
+        }
+    }
+}
+
+#[cfg(test)]
+mod referee_tests {
+    use super::*;
+
+    /// REFEREE 2026-11-29: is the N=128 mW probe a correct, equilibrated mW liquid at 300 K when
+    /// advanced the way `KmWorld::step` advances it (`probe_step(300.0, 1.0, 3)` per call)?
+    ///
+    /// Reference values (Molinero & Moore, J. Phys. Chem. B 113, 4008 (2009), Table 1, read from
+    /// the arXiv copy 0809.2811 on 2026-11-29): mW melting point of hexagonal ice 274.6 K;
+    /// liquid density at 298 K 0.997 g/cm3 (experiment 0.997); enthalpy of vaporization at 298 K
+    /// 10.65 kcal/mol (experiment 10.52). The cohesive energy target is
+    /// dHvap - RT = 10.65 - 0.001987 * 298 = 10.06 kcal/mol, which assumes the vapour is an ideal
+    /// gas of molecules with negligible cohesion; that step is this test's own, not the paper's.
+    ///
+    /// Stakes, fixed before the first run, over calls 600..=900 (samples every 30 calls):
+    /// (a) stationarity: mean cohesive energy of samples at calls 600..=720 and of samples at
+    ///     750..=900 differ by less than 1 %;
+    /// (b) the window-mean density is within 3 % of 0.997 g/cm3;
+    /// (c) the window-mean cohesive energy -E_pot/N is within 5 % of 10.06 kcal/mol.
+    ///
+    /// READ 2026-11-29: all three stakes held, the first run. Series (call: rho, coh): 0: 0.997,
+    /// not yet evaluated (the stored potential is unset, so coh prints -1.59); 30: 0.832, 8.84
+    /// (T 534 K, the box is still relaxing); 60: 0.941, 9.49; 90: 0.994, 9.87; 120: 0.984, 9.95;
+    /// 150: 0.983, 10.02; from call 150 on coh stays between 9.95 and 10.15 and rho between 0.98
+    /// and 1.02. Window 600..900: first-half coh 10.0424, second-half 10.0591 (change 0.17 %,
+    /// stake (a) under 1 %); mean rho 0.9985 (stake (b), 0.15 % from 0.997); mean coh 10.0515
+    /// (stake (c), 0.08 % from 10.06). The cohesive energy is therefore in the mW liquid's
+    /// range once the box has had about 150 calls (450 MD substeps); the old 24-step start sits
+    /// at 8 to 9.5. Observed, not a stake: the instantaneous probe temperature wanders 276 to
+    /// 331 K around the 300 K target, and `solid_order` sits at 0.36 to 0.51 in a liquid, so it is
+    /// a bond-graph score, not an ice fraction. The 10.06 target is dHvap - RT, so it assumes an
+    /// ideal-gas vapour.
+    #[test]
+    fn probe_128_is_an_equilibrated_mw_liquid_at_300k() {
+        let mut sim = MwSim::new(128, 300.0);
+        let mut rows: Vec<(u32, f64, f64, f64)> = Vec::new();
+        let sample = |sim: &MwSim, k: u32, rows: &mut Vec<(u32, f64, f64, f64)>| {
+            let r = sim.reading();
+            let coh = -sim.pot_kcal / sim.n as f64;
+            eprintln!(
+                "call {k:4}  rho {:.4} g/cm3  coh {:.4} kcal/mol  f_ice {:.4}  T {:.1}",
+                r.rho_g_cm3, coh, r.solid_order, sim.temp_k
+            );
+            rows.push((k, r.rho_g_cm3, coh, r.solid_order));
+        };
+        sample(&sim, 0, &mut rows);
+        for k in 1..=900u32 {
+            sim.probe_step(300.0, 1.0, 3);
+            if k % 30 == 0 {
+                sample(&sim, k, &mut rows);
+            }
+        }
+        let mean = |f: &dyn Fn(&(u32, f64, f64, f64)) -> bool, g: &dyn Fn(&(u32, f64, f64, f64)) -> f64| {
+            let v: Vec<f64> = rows.iter().filter(|r| f(r)).map(|r| g(r)).collect();
+            v.iter().sum::<f64>() / v.len() as f64
+        };
+        let coh1 = mean(&|r| (600..=720).contains(&r.0), &|r| r.2);
+        let coh2 = mean(&|r| (750..=900).contains(&r.0), &|r| r.2);
+        let rho = mean(&|r| r.0 >= 600, &|r| r.1);
+        let coh = mean(&|r| r.0 >= 600, &|r| r.2);
+        eprintln!("coh first-half {coh1:.4}  second-half {coh2:.4}  rel change {:.4}", (coh2 - coh1).abs() / coh1);
+        eprintln!("window rho {rho:.4}  window coh {coh:.4}");
+        assert!((coh2 - coh1).abs() / coh1 < 0.01, "(a) stationarity");
+        assert!((rho - 0.997).abs() / 0.997 < 0.03, "(b) density");
+        assert!((coh - 10.06).abs() / 10.06 < 0.05, "(c) cohesive energy");
+    }
+    /// Shared procedure for the N-probe referee tests below: the same stakes and calls as the
+    /// N=128 test, with box length and instantaneous pressure printed. `stake` false prints only.
+    fn run_probe_series(n: usize, t_init: f64, stake: bool) -> (f64, f64, f64) {
+        let mut sim = MwSim::new(n, t_init);
+        let mut rows: Vec<(u32, f64, f64)> = Vec::new();
+        for k in 0..=900u32 {
+            if k > 0 {
+                sim.probe_step(300.0, 1.0, 3);
+            }
+            if k % 30 == 0 {
+                let r = sim.reading();
+                let coh = -sim.pot_kcal / sim.n as f64;
+                eprintln!(
+                    "N {n} call {k:4}  rho {:.4}  coh {:.4}  L {:.3} A (3 R_CUT {:.3})  P {:.0} atm  T {:.1}",
+                    r.rho_g_cm3, coh, sim.box_ang, 3.0 * R_CUT, sim.p_inst_atm, sim.temp_k
+                );
+                rows.push((k, r.rho_g_cm3, coh));
+            }
+        }
+        let mean = |lo: u32, hi: u32, g: &dyn Fn(&(u32, f64, f64)) -> f64| {
+            let v: Vec<f64> = rows.iter().filter(|r| (lo..=hi).contains(&r.0)).map(|r| g(r)).collect();
+            v.iter().sum::<f64>() / v.len() as f64
+        };
+        let coh1 = mean(600, 720, &|r| r.2);
+        let coh2 = mean(750, 900, &|r| r.2);
+        let rho = mean(600, 900, &|r| r.1);
+        let coh = mean(600, 900, &|r| r.2);
+        eprintln!("N {n} t_init {t_init}: coh halves {coh1:.4} {coh2:.4} (change {:.4}); window rho {rho:.4} coh {coh:.4}", (coh2 - coh1).abs() / coh1);
+        if stake {
+            assert!((coh2 - coh1).abs() / coh1 < 0.01, "(a) stationarity");
+            assert!((rho - 0.997).abs() / 0.997 < 0.03, "(b) density");
+            assert!((coh - 10.06).abs() / 10.06 < 0.05, "(c) cohesive energy");
+        }
+        (rho, coh, (coh2 - coh1).abs() / coh1)
+    }
+
+    /// REFEREE 2026-11-29: same procedure and stakes as `probe_128_is_an_equilibrated_mw_liquid_at_300k`,
+    /// for the N=64 probe B of `KmWorld`. Written before the first run.
+    ///
+    /// READ 2026-11-29: FAILED at stake (b), as it was written to. Stationarity held (halves 9.6747 and 9.7497, change 0.77 %) and the cohesive energy mean was 9.7156 (3.4 % under 10.06, inside stake (c)), but the density sat at exactly 0.8675 g/cm3 on every sample from call 30 to 900 (13.0 % under 0.997), with the box length at exactly 13.020 A and the instantaneous pressure between -650 and -5900 atm (mean about -3000): the barostat wants to shrink the box and cannot. 13.020 A is `3.0 * R_CUT + 0.1`, the floor in `step_npt` (`min_l`, line 645); the liquid box for 64 molecules at 30 A^3 each is 12.43 A, below even the cell-list limit 3 R_CUT = 12.92 A. The 312 K construction run (no stake) is pinned at the same 13.020 A, same density, coh 9.7849.
+    #[test]
+    #[ignore = "N=64 is below the cell-list box limit (see READ above); superseded by probe_96 and the limit test"]
+    fn probe_64_is_an_equilibrated_mw_liquid_at_300k() {
+        run_probe_series(64, 300.0, true);
+    }
+
+    /// The cause, as a test: the liquid box for N molecules at 30 A^3 each must exceed the
+    /// barostat floor `3 R_CUT + 0.1` (13.02 A) with margin, or the barostat pins at the floor.
+    /// N=64 (12.43 A) fails; N=72 (12.92 A) sits at the floor in the measured series (box 13.02 to
+    /// 13.15 A, density 0.971); N=80 (13.39 A) is free with 2.5 % margin; N=96 (14.2 A) has 9 %.
+    #[test]
+    fn probe_box_limit_excludes_n64_and_admits_n96() {
+        let l = |n: f64| (30.0 * n).cbrt();
+        let floor = 3.0 * R_CUT + 0.1;
+        assert!(l(64.0) < 3.0 * R_CUT, "N=64 liquid box is below the cell-list limit");
+        assert!(l(96.0) > 1.05 * floor, "N=96 liquid box clears the floor by over 5 %");
+    }
+
+    /// N=96, probe B of `KmWorld` after the fix; same stakes as the N=128 test. Written to pass
+    /// only if the pinning was the cause. READ 2026-11-29: held (see commit); series at calls
+    /// 300/600/900: rho 1.018/1.004/1.004, coh 10.08/10.03/10.04, L 14.13/14.20/14.20 A; stationarity
+    /// change 0.71 %, window rho 0.9961, window coh 10.0523 (0.07 % from 10.06).
+    #[test]
+    fn probe_96_is_an_equilibrated_mw_liquid_at_300k() {
+        run_probe_series(96, 312.0, true);
+    }
+
+    /// Same as above but constructed at 312 K and driven at 300 K, as `KmWorld` does; printed, no stake.
+    #[test]
+    fn probe_64_constructed_at_312k_driven_at_300k_printed() {
+        run_probe_series(64, 312.0, false);
+    }
+    /// Per-call min, mean, max of `f_ice` and `q_tet` over calls 300..600 (after the calls
+    /// before them as equilibration), `probe_step(T, 1.0, 3)` per call. Measurement, no stake.
+    fn order_range(mut sim: MwSim, t: f64) -> (f64, f64, f64, f64, f64, f64, u32) {
+        let (mut fl, mut fs, mut fh) = (f64::MAX, 0.0, f64::MIN);
+        let (mut ql, mut qs, mut qh) = (f64::MAX, 0.0, f64::MIN);
+        let mut cnt = 0.0;
+        for k in 1..600u32 {
+            sim.probe_step(t, 1.0, 3);
+            if k >= 300 {
+                fl = fl.min(sim.f_ice); fh = fh.max(sim.f_ice); fs += sim.f_ice;
+                ql = ql.min(sim.q_tet); qh = qh.max(sim.q_tet); qs += sim.q_tet;
+                cnt += 1.0;
+            }
+        }
+        (fl, fs / cnt, fh, ql, qs / cnt, qh, sim.phase_code)
+    }
+
+    /// READ 2026-11-29: per-call min / mean / max over calls 300..600 of `probe_step(T, 1.0, 3)`
+    /// (N is the molecule count actually built; the ice lattice rounds 128 up to 216).
+    ///
+    /// | case | N | f_ice min / mean / max | q_tet min / mean / max |
+    /// |---|---|---|---|
+    /// | liquid 300 K | 128 | 0.297 / 0.406 / 0.547 | 0.646 / 0.691 / 0.730 |
+    /// | liquid 300 K | 96 | 0.323 / 0.411 / 0.552 | 0.650 / 0.693 / 0.729 |
+    /// | liquid 280 K | 128 | 0.352 / 0.481 / 0.664 | 0.671 / 0.718 / 0.765 |
+    /// | ice 200 K | 216 | 1.000 / 1.000 / 1.000 | 0.970 / 0.974 / 0.980 |
+    /// | ice 260 K | 216 | 0.995 / 1.000 / 1.000 | 0.955 / 0.962 / 0.970 |
+    ///
+    /// The instantaneous ranges do not overlap between liquid and ice (liquid max f_ice 0.664,
+    /// q_tet 0.765; ice min 0.995, 0.955), so a single line separates them. The old mixed line
+    /// (q_tet 0.68, f_ice 0.35) sits inside the 300 K liquid's own range on both axes.
+    #[test]
+    fn order_parameters_in_ice_and_liquid_are_printed() {
+        let cases: Vec<(&str, MwSim, f64)> = vec![
+            ("liquid 300K N=128", MwSim::new(128, 300.0), 300.0),
+            ("liquid 300K N=96", MwSim::new(96, 312.0), 300.0),
+            ("liquid 280K N=128", MwSim::new(128, 280.0), 280.0),
+            ("ice 200K", MwSim::new_with_ice(128, 200.0, 1.0), 200.0),
+            ("ice 260K", MwSim::new_with_ice(128, 260.0, 1.0), 260.0),
+        ];
+        for (name, sim, t) in cases {
+            let n = sim.n;
+            let (fl, fm, fh, ql, qm, qh, ph) = order_range(sim, t);
+            eprintln!("{name:20} n {n}  f_ice min {fl:.3} mean {fm:.3} max {fh:.3}  q_tet min {ql:.3} mean {qm:.3} max {qh:.3}  last phase {ph}");
+        }
+    }
+    /// Stake, fixed before the run: after 600 calls of equilibration, over the next 300 calls the
+    /// phase code of a 300 K liquid is LIQUID (1) on every call for N=128 and N=96, and the phase
+    /// code of the 260 K full-ice lattice is ICE_CRYSTAL (2) on every call.
+    #[test]
+    fn phase_call_is_stable_in_300k_liquid_and_in_260k_ice() {
+        let cases: Vec<(&str, MwSim, f64, u32)> = vec![
+            ("liquid N=128", MwSim::new(128, 300.0), 300.0, 1),
+            ("liquid N=96", MwSim::new(96, 312.0), 300.0, 1),
+            ("ice 260K", MwSim::new_with_ice(128, 260.0, 1.0), 260.0, 2),
+        ];
+        for (name, mut sim, t, want) in cases {
+            for _ in 0..600 {
+                sim.probe_step(t, 1.0, 3);
+            }
+            let mut wrong = 0;
+            for _ in 0..300 {
+                sim.probe_step(t, 1.0, 3);
+                if sim.phase_code != want {
+                    wrong += 1;
+                }
+            }
+            eprintln!("{name}: {wrong} of 300 calls not phase {want}");
+            assert_eq!(wrong, 0, "{name}: phase call flickers");
         }
     }
 }

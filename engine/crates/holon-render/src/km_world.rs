@@ -47,6 +47,40 @@ pub const EQ_DEPTH_M: f32 = 500.0; // 0.5 km fluid + 0.5 km headspace = 500.000 
 const G_ACCEL: f32 = 9.81;
 const R_GAS_SI: f64 = 8.314_462_618; // J / (mol * K)
 const P_ATM_PA: f64 = 101_325.0; // Pa / atm
+
+/// Probe equilibration rule (see `KmWorld::equilibrate_probes`).
+const EQUIL_BLOCK_CALLS: u32 = 60;
+const EQUIL_MIN_BLOCKS: u32 = 3;
+const EQUIL_REL_TOL: f64 = 0.005;
+const EQUIL_MAX_CALLS: u32 = 600;
+
+/// Cohesive energy `-E_pot/N` (kcal/mol) of the 128-molecule mW probe, equilibrated, at 300 K and
+/// 1 atm, as measured by `mw_water::referee_tests::probe_128_is_an_equilibrated_mw_liquid_at_300k`
+/// over calls 600 to 900 (mean 10.0515, rounded). The published mW enthalpy of vaporization at
+/// 298 K is 10.65 kcal/mol (Molinero & Moore 2009, Table 1), i.e. 10.06 after subtracting RT.
+const E_COH_REF_MW_300K: f64 = 10.05;
+
+/// Melting temperature of hexagonal ice in the mW model, K (Molinero & Moore 2009, Table 1).
+const T_MELT_MW_K: f64 = 274.6;
+
+/// Boiling point of water at 1 atm, K (experiment; the mW paper does not tabulate it).
+const T_BOIL_WATER_1ATM_K: f64 = 373.15;
+
+/// Slope of the melting-point proxy, K per (kcal/mol of cohesive energy).
+/// ONE-POINT CALIBRATION: this is `274.6 K / 10.05 kcal/mol`, a proportionality between melting
+/// point and cohesive energy fixed so that equilibrated mW water at 300 K and 1 atm reads the mW
+/// model's published melting point. It is not a measurement of melting and it is not a physical
+/// law: it carries no information about any other substance, and it was calibrated on one probe
+/// (N = 128), one temperature and one pressure. The earlier 37.9 was fitted to an unequilibrated
+/// 24-step probe whose cohesive energy was 8 to 9.5 and then drifted to 10.05.
+const T_MELT_PER_KCAL_MOL: f64 = T_MELT_MW_K / E_COH_REF_MW_300K;
+
+/// Replaces the 1.32 in the boiling-point proxy `T = eps * F / (R * (12.8 - ln p))`.
+/// ONE-POINT CALIBRATION, same caveats as `T_MELT_PER_KCAL_MOL`: fixed so that equilibrated mW
+/// water at 300 K and 1 atm reads 373.15 K, the experimental boiling point. Note that the real mW
+/// model's own boiling point is not what this reproduces, and that with the old 1.32 the same
+/// cohesive energy gave about 520 K.
+const T_BOIL_FACTOR: f64 = T_BOIL_WATER_1ATM_K * 0.001_987_204 * 12.8 / E_COH_REF_MW_300K;
 const BASE_DT_S: f32 = 0.018;
 
 /// Exact associative/commutative holon ledger (`holon::mesh` lesson):
@@ -444,13 +478,15 @@ pub struct KmWorld {
     /// conservatively with the flow, and decaying into thermal energy (`temp_k`).
     pub foam_e: Vec<f32>,
     foam_next: Vec<f32>,
-    /// Live microscopic NPT holon probes (`N = 128` primary + `N = 64` independent redundant witness).
+    /// Live microscopic NPT holon probes (`N = 128` primary + `N = 96` independent redundant witness (N=64 is below the cell-list box limit)).
     pub micro_probe: MwSim,
     pub micro_probe_b: MwSim,
     /// Latest certified (EMA-smoothed, noise-free) microscopic EOS reading from `micro_probe`.
     pub eos: MicroEosReading,
     /// Running statistical standard error of `eos.rho_rel_fluid` (live EOS certificate!).
     pub eos_rho_std: f64,
+    /// Exponentially averaged consensus cohesive energy (kcal/mol) read by `t_melt_k`/`t_boil_k`.
+    eps_coh_avg: f64,
     /// Inter-probe EOS disagreement `|rho_A - rho_B|` (finite-size remainder near phase boundaries).
     pub eos_probe_disagreement: f64,
     /// True when the two independent probes disagree beyond budget (`|Δρ| > 0.12`, `|Δsolid_order| > 0.25`,
@@ -551,14 +587,70 @@ impl KmWorld {
         (d_rho, refused)
     }
 
+    /// Advance both probes exactly as `step` does (3 NPT substeps per call) until each probe's
+    /// cohesive energy `-E_pot/N` is stationary: the means of two successive blocks of
+    /// `EQUIL_BLOCK_CALLS` calls differ by less than `EQUIL_REL_TOL`, after at least
+    /// `EQUIL_MIN_BLOCKS` blocks, with a hard cap of `EQUIL_MAX_CALLS` calls. A probe that is not
+    /// finite stops the loop. Returns the last readings, the number of calls used, and the last
+    /// finite pair of block-mean cohesive energies (the seed of `eps_coh_avg`).
+    /// The rule was chosen from the 300 K referee series in `mw_water::referee_tests`, where the
+    /// cohesive energy is within 1 % of its plateau by call 150 and scatters by about 0.5 % per
+    /// sample afterwards; it is a convergence criterion for a noisy series, not a proof of
+    /// equilibrium, and the cap is what ends it when the series never settles (cold, glassy or
+    /// non-water probes).
+    fn equilibrate_probes(
+        a: &mut MwSim,
+        b: &mut MwSim,
+        t_a: f64,
+        t_b: f64,
+        p_atm: f64,
+    ) -> (MicroEosReading, MicroEosReading, u32, Option<(f64, f64)>) {
+        let mut last_means: Option<(f64, f64)> = None;
+        let mut ra = a.probe_step(t_a, p_atm, 3);
+        let mut rb = b.probe_step(t_b, p_atm, 3);
+        let (mut sum_a, mut sum_b) = (0.0f64, 0.0f64);
+        let (mut prev_a, mut prev_b): (Option<f64>, Option<f64>) = (None, None);
+        let mut blocks = 0u32;
+        let mut calls = 1u32;
+        while calls < EQUIL_MAX_CALLS {
+            ra = a.probe_step(t_a, p_atm, 3);
+            rb = b.probe_step(t_b, p_atm, 3);
+            calls += 1;
+            sum_a += -a.pot_kcal / a.n.max(1) as f64;
+            sum_b += -b.pot_kcal / b.n.max(1) as f64;
+            if calls % EQUIL_BLOCK_CALLS == 0 {
+                let (ma, mb) = (sum_a / EQUIL_BLOCK_CALLS as f64, sum_b / EQUIL_BLOCK_CALLS as f64);
+                sum_a = 0.0;
+                sum_b = 0.0;
+                blocks += 1;
+                if ma.is_finite() && mb.is_finite() {
+                    last_means = Some((ma, mb));
+                }
+                if !ma.is_finite() || !mb.is_finite() {
+                    break;
+                }
+                let settled = |m: f64, prev: Option<f64>| {
+                    prev.map_or(false, |q| (m - q).abs() <= EQUIL_REL_TOL * q.abs().max(1e-9))
+                };
+                if blocks >= EQUIL_MIN_BLOCKS && settled(ma, prev_a) && settled(mb, prev_b) {
+                    break;
+                }
+                prev_a = Some(ma);
+                prev_b = Some(mb);
+            }
+        }
+        (ra, rb, calls, last_means)
+    }
+
     pub fn new(temp_k: f64) -> Self {
         let t0 = temp_k.clamp(150.0, 700.0) as f32;
         let mut probe = MwSim::new(128, t0 as f64);
-        let mut probe_b = MwSim::new(64, (t0 as f64 + 12.0).clamp(150.0, 700.0));
-        // Pre-equilibrate 24 NPT steps on BOTH independent probes so the microscopic EOS
-        // starts smooth, noise-free, and redundantly cross-checked!
-        let eos_a = probe.probe_step(t0 as f64, 1.0, 24);
-        let eos_b = probe_b.probe_step(t0 as f64, 1.0, 24);
+        let mut probe_b = MwSim::new(96, (t0 as f64 + 12.0).clamp(150.0, 700.0));
+        // Equilibrate BOTH independent probes until their cohesive energy is stationary
+        // (see `equilibrate_probes`), not for a fixed 24 steps, so the microscopic EOS starts
+        // smooth, noise-free, and redundantly cross-checked.
+        let (eos_a, eos_b, _calls, coh_means) =
+            Self::equilibrate_probes(&mut probe, &mut probe_b, t0 as f64, (t0 as f64 + 12.0).clamp(150.0, 700.0), 1.0);
         let (eos_dis, eos_ref) = Self::eos_probes_disagree(&eos_a, &eos_b);
         let mut eos = if eos_a.rho_rel_fluid.is_finite() {
             eos_a
@@ -598,6 +690,7 @@ impl KmWorld {
             micro_probe_b: probe_b,
             eos,
             eos_rho_std: 0.0,
+            eps_coh_avg: f64::NAN,
             eos_probe_disagreement: eos_dis,
             eos_refused: eos_ref,
             holon_b: vec![32; GRID_CELLS],
@@ -654,6 +747,7 @@ impl KmWorld {
             cloud_holon_count: 0,
             mesh_ledger_err_mt: 0.0,
         };
+        w.eps_coh_avg = w.eps_coh_seed(coh_means);
         w.slosh(1.6, 0.9);
         w.update_telemetry();
         w
@@ -715,8 +809,13 @@ impl KmWorld {
         self.shard_h_rem.fill(0.0);
         self.shard_dropped_energy_j_m2.fill(0.0);
         self.certified_coarse_shards = 0;
-        let eos_a = self.micro_probe.probe_step(t_init, self.pressure_atm, 24);
-        let eos_b = self.micro_probe_b.probe_step(t_init, self.pressure_atm, 24);
+        let (eos_a, eos_b, _calls, coh_means) = Self::equilibrate_probes(
+            &mut self.micro_probe,
+            &mut self.micro_probe_b,
+            t_init,
+            t_init,
+            self.pressure_atm,
+        );
         let (eos_dis, eos_ref) = Self::eos_probes_disagree(&eos_a, &eos_b);
         self.eos_probe_disagreement = eos_dis;
         self.eos_refused = eos_ref;
@@ -731,22 +830,44 @@ impl KmWorld {
             self.eos = eos_a;
         }
         self.eos_rho_std = 0.0;
+        self.eps_coh_avg = self.eps_coh_seed(coh_means);
         self.update_telemetry();
     }
 
+    /// Instantaneous consensus cohesive energy of the two probes (kcal/mol, species-scaled).
     #[inline]
-    fn consensus_eps_coh(&self) -> f64 {
+    fn consensus_eps_coh_raw(&self) -> f64 {
         let eps_ratio = self.micro_probe.species.eps / 6.189;
         let coh_a = (-self.micro_probe.pot_kcal * eps_ratio) / self.micro_probe.n.max(1) as f64;
         let coh_b = (-self.micro_probe_b.pot_kcal * eps_ratio) / self.micro_probe_b.n.max(1) as f64;
-        let coh = if coh_a.is_finite() && coh_b.is_finite() {
+        if coh_a.is_finite() && coh_b.is_finite() {
             0.5 * (coh_a + coh_b)
         } else if coh_a.is_finite() {
             coh_a
         } else {
             coh_b
-        };
-        coh.clamp(0.15, 160.0)
+        }
+    }
+
+    /// Consensus cohesive energy that `t_melt_k` and `t_boil_k` read: the exponentially averaged
+    /// `eps_coh_avg` (same ALPHA as the other `eos` fields; seeded from the equilibration's last
+    /// block means), because a material constant must not carry the thermal noise of ~100 molecules.
+    #[inline]
+    fn consensus_eps_coh(&self) -> f64 {
+        let v = if self.eps_coh_avg.is_finite() { self.eps_coh_avg } else { self.consensus_eps_coh_raw() };
+        v.clamp(0.15, 160.0)
+    }
+
+    /// Seed value for `eps_coh_avg` from the equilibration's last block means (falls back to the
+    /// instantaneous consensus when no finite block completed).
+    fn eps_coh_seed(&self, means: Option<(f64, f64)>) -> f64 {
+        match means {
+            Some((ma, mb)) => {
+                let eps_ratio = self.micro_probe.species.eps / 6.189;
+                0.5 * (ma + mb) * eps_ratio
+            }
+            None => self.consensus_eps_coh_raw(),
+        }
     }
 
     /// Measured effective boiling temperature proxy derived purely from the live microscopic
@@ -755,8 +876,8 @@ impl KmWorld {
     pub fn t_boil_k(&self) -> f64 {
         let eps_coh = self.consensus_eps_coh();
         let p = self.live_pressure_atm.clamp(0.0005, 100_000.0);
-        // Trouton-Clausius-Clapeyron relation calibrated to live mW cohesive energy (H2O @ 1 atm -> 373 K!)
-        let inv_t = (0.001_987_204 * (12.8 - p.ln()).max(1.5)) / (eps_coh * 1.32);
+        // Trouton-Clausius-Clapeyron form, one-point calibrated (see `T_BOIL_FACTOR`).
+        let inv_t = (0.001_987_204 * (12.8 - p.ln()).max(1.5)) / (eps_coh * T_BOIL_FACTOR);
         (1.0 / inv_t.max(1e-4)).clamp(40.0, 3600.0)
     }
 
@@ -764,8 +885,8 @@ impl KmWorld {
     #[inline]
     pub fn t_melt_k(&self) -> f64 {
         let eps_coh = self.consensus_eps_coh();
-        // Lindemann cohesive-energy melting proxy calibrated to live mW (H2O @ 1 atm -> 273 K!)
-        let base_tm = (eps_coh * 37.9).clamp(40.0, 2600.0);
+        // Cohesive-energy melting proxy, one-point calibrated (see `T_MELT_PER_KCAL_MOL`).
+        let base_tm = (eps_coh * T_MELT_PER_KCAL_MOL).clamp(40.0, 2600.0);
         let dv_sign = (self.eos.rho_rel_fluid - 1.0).clamp(-0.15, 0.75);
         let p_gpa = (self.live_pressure_atm / 9869.23).min(12.0);
         (base_tm + dv_sign * p_gpa * 110.0).clamp(35.0, 3200.0)
@@ -876,6 +997,14 @@ impl KmWorld {
             self.eos.solid_order += ALPHA * (raw_solid - self.eos.solid_order);
             self.eos.coord_mean += ALPHA * (raw_coord - self.eos.coord_mean);
             self.eos.cohesive_ratio += ALPHA * (raw_coh - self.eos.cohesive_ratio);
+            let raw_eps = self.consensus_eps_coh_raw();
+            if raw_eps.is_finite() {
+                self.eps_coh_avg = if self.eps_coh_avg.is_finite() {
+                    self.eps_coh_avg + ALPHA * (raw_eps - self.eps_coh_avg)
+                } else {
+                    raw_eps
+                };
+            }
             self.eos.p_inst_atm = 0.5 * (raw_a.p_inst_atm + raw_b.p_inst_atm);
             self.eos.phase_code = raw_a.phase_code;
         }
@@ -2360,6 +2489,190 @@ mod tests {
     }
 
     #[test]
+    fn calm_world_stays_certified_for_448_frames() {
+        let mut w = KmWorld::new(300.0);
+        w.hu.fill(0.0);
+        w.hv.fill(0.0);
+        w.slosh_ax = 0.0;
+        w.slosh_az = 0.0;
+        w.h.fill(EQ_DEPTH_M);
+        w.shard_certified.fill(false);
+        w.certified_coarse_shards = 0;
+        w.update_telemetry();
+        let mut counts = Vec::new();
+        for frame in 1..=448usize {
+            w.step(0.016);
+            if [1, 8, 64, 128, 256, 448].contains(&frame) {
+                counts.push((frame, w.certified_coarse_shards, w.total_water_mass_mt));
+            }
+        }
+        eprintln!("calm 448: (frame, certified, mass_mt) = {:?}", counts);
+        for (frame, c, m) in &counts {
+            assert_eq!(*c, NUM_SHARDS, "frame {frame}: calm world lost certified shards");
+            assert!((m - 500.0).abs() < 1e-4, "frame {frame}: mass {m}");
+        }
+    }
+
+    fn calm_world(temp_k: f64) -> KmWorld {
+        let mut w = KmWorld::new(temp_k);
+        w.hu.fill(0.0);
+        w.hv.fill(0.0);
+        w.slosh_ax = 0.0;
+        w.slosh_az = 0.0;
+        w.h.fill(EQ_DEPTH_M);
+        w.shard_certified.fill(false);
+        w.certified_coarse_shards = 0;
+        w.update_telemetry();
+        w
+    }
+
+    /// STAKE (written before the fix): the melting point the world uses for water at 1 atm is
+    /// the mW model's published 274.6 K (Molinero & Moore, J. Phys. Chem. B 113, 4008 (2009),
+    /// Table 1, hexagonal ice, read from arXiv 0809.2811 on 2026-11-29), to within 10 K at
+    /// frames 1, 64, 128, 256, 448 of a calm 300 K world, and the five readings spread by less
+    /// than 5 K. This is a statement about a calibrated proxy, not a measured melting point.
+    #[test]
+    fn t_melt_for_water_at_1atm_is_274_6_and_does_not_drift() {
+        let mut w = calm_world(300.0);
+        let mut reads = Vec::new();
+        for frame in 1..=448usize {
+            w.step(0.016);
+            if [1, 64, 128, 256, 448].contains(&frame) {
+                reads.push((frame, w.t_melt_k(), w.live_pressure_atm));
+            }
+        }
+        eprintln!("t_melt (frame, K, p_atm) = {:?}", reads);
+        let lo = reads.iter().map(|r| r.1).fold(f64::INFINITY, f64::min);
+        let hi = reads.iter().map(|r| r.1).fold(f64::NEG_INFINITY, f64::max);
+        for (frame, t, _) in &reads {
+            assert!((t - 274.6).abs() < 10.0, "frame {frame}: t_melt {t} K not within 10 K of 274.6");
+        }
+        assert!(hi - lo < 5.0, "t_melt drifts by {} K across frames", hi - lo);
+    }
+
+    /// STAKE (fixed before the fix): `t_melt_k` and `t_boil_k` are material constants, so over 200
+    /// consecutive frames of a calm 300 K world right after construction their frame-to-frame
+    /// standard deviations are under 1.0 K and 1.5 K. They read the probes' instantaneous
+    /// potential energy, which carries the thermal noise of about a hundred molecules.
+    #[test]
+    fn t_melt_frame_to_frame_jitter_is_small() {
+        let mut w = calm_world(300.0);
+        let (mut m, mut b) = (Vec::new(), Vec::new());
+        for _ in 0..200 {
+            w.step(0.016);
+            m.push(w.t_melt_k());
+            b.push(w.t_boil_k());
+        }
+        let sd = |v: &Vec<f64>| {
+            let mu = v.iter().sum::<f64>() / v.len() as f64;
+            (v.iter().map(|x| (x - mu) * (x - mu)).sum::<f64>() / v.len() as f64).sqrt()
+        };
+        let (sm, sb) = (sd(&m), sd(&b));
+        eprintln!("jitter: sd t_melt {sm:.3} K, sd t_boil {sb:.3} K");
+        assert!(sm < 1.0, "t_melt sd {sm} K");
+        assert!(sb < 1.5, "t_boil sd {sb} K");
+    }
+
+    /// STAKE (written before the fix; added beyond the brief because t_boil shares the probe):
+    /// t_boil_k of 300 K water at 1 atm is within 10 K of 373.15 K (experiment; the code comment
+    /// has always said "H2O @ 1 atm -> 373 K") at the same five frames.
+    #[test]
+    fn t_boil_for_water_at_1atm_is_373_and_does_not_drift() {
+        let mut w = calm_world(300.0);
+        let mut reads = Vec::new();
+        for frame in 1..=448usize {
+            w.step(0.016);
+            if [1, 64, 128, 256, 448].contains(&frame) {
+                reads.push((frame, w.t_boil_k(), w.live_pressure_atm));
+            }
+        }
+        eprintln!("t_boil (frame, K, p_atm) = {:?}", reads);
+        for (frame, t, _) in &reads {
+            assert!((t - 373.15).abs() < 10.0, "frame {frame}: t_boil {t} K not within 10 K of 373.15");
+        }
+    }
+
+    /// STAKE (written before the fix; may already hold on the unmodified code): a 230 K world
+    /// still freezes, so the fix does not turn nucleation off.
+    #[test]
+    fn cold_world_still_freezes() {
+        let mut w = calm_world(230.0);
+        for _ in 0..200 {
+            w.step(0.016);
+        }
+        eprintln!("cold 200 frames: mean_ice = {}, t_melt = {}", w.mean_ice, w.t_melt_k());
+        assert!(w.mean_ice > 0.0005, "230 K world did not freeze: mean_ice = {}", w.mean_ice);
+    }
+
+    /// MEASUREMENT, no stake: wall time of `KmWorld::new(300.0)` (best of 5) in the test profile.
+    #[test]
+    fn new_world_construction_cost_is_printed() {
+        let mut best = f64::INFINITY;
+        for _ in 0..5 {
+            let t = std::time::Instant::now();
+            let w = KmWorld::new(300.0);
+            best = best.min(t.elapsed().as_secs_f64());
+            std::hint::black_box(&w);
+        }
+        eprintln!("KmWorld::new(300.0) best of 5: {:.3} s", best);
+    }
+
+    /// MEASUREMENT, no stake: `t_melt_k` and `t_boil_k` for every substance id right after
+    /// `set_substance(id)`, with the cohesive energy they were computed from. Not tuned per substance.
+    #[test]
+    fn substances_table_is_printed() {
+        for id in 0..crate::mw_water::SUBSTANCES.len() as u32 {
+            let mut w = KmWorld::new(300.0);
+            w.set_substance(id);
+            eprintln!(
+                "substance {id}: coh {:.3} kcal/mol  t_melt {:.1} K  t_boil {:.1} K  (target T {:.0} K)",
+                w.consensus_eps_coh(),
+                w.t_melt_k(),
+                w.t_boil_k(),
+                w.target_temp_k
+            );
+        }
+    }
+
+    /// PLANT (committed before its first run): the certification is not vacuous after a long
+    /// calm. After 200 calm frames (a) `seed_ice(144, 144)` makes shard 4*SHARDS_N+4 uncertified
+    /// while at least 60 other shards stay certified; (b) in a fresh world after 200 calm frames,
+    /// a +5.0 m bump on a 16x16 patch inside shard (2, 2), stepped 16 frames, leaves that shard
+    /// uncertified.
+    #[test]
+    fn disturbance_still_decertifies_after_long_calm() {
+        let mut w = calm_world(300.0);
+        for _ in 0..200 {
+            w.step(0.016);
+        }
+        eprintln!("after 200 calm frames: certified = {}", w.certified_coarse_shards);
+        assert!(w.certified_coarse_shards >= 60, "premise: calm world is certified, got {}", w.certified_coarse_shards);
+        w.seed_ice(144, 144);
+        let s = 4 * SHARDS_N + 4;
+        let others = (0..NUM_SHARDS).filter(|&k| k != s && w.shard_certified[k]).count();
+        eprintln!("(a) seeded shard certified = {}, others certified = {others}", w.shard_certified[s]);
+        assert!(!w.shard_certified[s], "(a) seeded shard still certified");
+        assert!(others >= 60, "(a) only {others} other shards certified");
+
+        let mut w = calm_world(300.0);
+        for _ in 0..200 {
+            w.step(0.016);
+        }
+        // shard (2, 2) spans cells 64..96 in both directions; the patch is 72..88.
+        for iz in 72..88 {
+            for ix in 72..88 {
+                w.h[iz * GRID_N + ix] += 5.0;
+            }
+        }
+        for _ in 0..16 {
+            w.step(0.016);
+        }
+        let s2 = 2 * SHARDS_N + 2;
+        eprintln!("(b) bumped shard certified = {}, total certified = {}", w.shard_certified[s2], w.certified_coarse_shards);
+        assert!(!w.shard_certified[s2], "(b) bumped shard still certified after 16 frames");
+    }
+
+    #[test]
     fn seed_ice_decertifies_target_shard_only() {
         let mut w = KmWorld::new(300.0);
         w.hu.fill(0.0);
@@ -2450,6 +2763,23 @@ mod tests {
     /// shards DO decertify as the wave moves (64 down to 0 by the quarter period), and most of the
     /// error (0.19 m) is the flat-mean overwrite at the first certification, not drift after it.
     /// Sampled at six frames only, so 0.279 m is a lower bound on the peak.
+    ///
+    /// CORRECTION 2026-11-29: the decertification above was not caused by the wave. It was the
+    /// unequilibrated probe's melting-point estimate (`t_melt_k` climbing from 316 K to 375 K as
+    /// the 24-step probe relaxed) freezing the 300 K world and knocking out the shards (the same
+    /// 64, 64, 56, 44, 12, 0 counts occur in a flat calm world,
+    /// `calm_world_stays_certified_for_448_frames`). So the samples after frame 64 compared a
+    /// mostly-fine world to a fine one and said little about the coarse path. With the probes
+    /// equilibrated and `t_melt_k` fixed at the mW value, this test prints, on the fixed code,
+    /// Linf in metres at frames 1, 8, 64, 128, 256, 448: 0.0116, 0.0119, 0.0171, 0.0261, 0.0180,
+    /// 0.0118, with 64 certified shards at every sample, fine range 2.0 down to 0.14 m, control 0,
+    /// and the stake (0.25 m) holds. Not explained: the same test run on the unfixed code in a
+    /// clean worktree (commit 048169c) prints Linf 0.0116, 0.0119, 0.0171, 0.0261, 0.0178, 0.0078
+    /// and also passes, so the Linf values and the failing verdict in the READ paragraph above
+    /// (0.188 ... 0.279) did not reproduce here; only its shard counts did. The READ was taken on
+    /// some other state of the code that was not recorded, and its claim that most of the error is
+    /// the flat-mean overwrite is not supported by this measurement.
+    /// (The READ was taken on commit 5fe5847, before the mean-plus-slope coarse step of PR #50; the difference in Linf is that scheme change, not a failure to reproduce.)
     #[test]
     fn coarse_path_tracks_fine_path_on_a_standing_wave() {
         fn world(amp: f32, coarse: bool) -> KmWorld {

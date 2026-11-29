@@ -3415,6 +3415,24 @@ pub extern "C" fn holon_km_eos_refused() -> u32 {
         .unwrap_or(0)
 }
 
+#[no_mangle]
+pub extern "C" fn holon_km_foam_energy_mj() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.foam_energy_mj))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_heat_from_foam_mj() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.heat_from_foam_mj))
+        .unwrap_or(0.0)
+}
+
 /// Seamless multi-scale zoom from the 1 km³ cube into the `mw_water` molecular patch:
 /// seeds `n_holons` mW H₂O molecules with the live temperature, ice fraction (real
 /// diamond-cubic tetrahedral ice crystal / coexistence interface!), and boiling expansion!

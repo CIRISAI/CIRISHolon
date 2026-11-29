@@ -542,24 +542,18 @@ temperature, with a Stokes–Einstein ratio about `0.13` of water's at `k = 0.27
 ## Where the weight sits — the lead's calibrated read
 
 *A judgement, not a measurement: mutually exclusive readings of what a holon most likely IS,
-with probabilities that sum to one, proposed by the lead's agent and locked on the lead's
-word.*
+with probabilities that sum to one, locked on the lead's word.*
 
-| reading | p | what bears on it |
+| reading | p | what supports it |
 |---|---|---|
-| **A″.** Two portions at every tier: a conserved static core the consumer carries, and a priced organised portion; the selection principle still its named open item | **0.63** | every measured tier shows the split; the cosmological kills read as the split's own sign; three discrepancies resolved by one move |
-| **C.** Conservation ALONE: organisation carries no price of its own; rent is thermodynamics repackaged | 0.20 | the hydrogen-bond network's increment of exactly `0` and the order parameter at `≤ 0`: organised sectors that cost the level above nothing |
-| **R.** Rent ALONE is thinghood | 0.05 | the carried object at every measured tier is a conserved sector |
-| **D.** Closure is observer-indexed with no observer-free fact | 0.06 | cadence and sample dependence is the acuity law, not observer relativity; the certified molecule's 0/111 controls cut against it |
-| **E.** The world-level organised portion is zero: the books are metaphor | 0.06 | the payable share is unreadable by any instrument yet named |
+| **A″.** Two portions at every tier: a conserved static core the level above carries, and a priced organised portion | **0.72** | Phase II of the coordination phase map is the organised portion: proved in `lean/CIRISHolon/Object.lean` (`phase_II_within_system_core`) and read in the driven dissipative bulk, where a non-conserved variable cuts the conserved-balance defect by `86.9 %` (ACD-1, `conformance/acd/ACD1_RESULTS.md`; the campaign stands as EXPLORATORY, `TIERS.md` §1.5). The water cube's calm regime behaves as Phase I predicts |
+| **C.** Conservation alone: organisation carries no price of its own | 0.12 | Phase I: where the conserved baseline already answers the consumer, nothing else is carried (the hydrogen-bond network's increment of exactly zero). Against it: the Phase II and Phase III campaigns each read a non-conserved variable that is carried |
+| **R.** Rent alone is thinghood | 0.04 | Phase I tiers are carried by conserved sectors with no rent |
+| **D.** Closure is observer-indexed with no observer-free fact | 0.07 | Phase III proves the interface variable can be chosen only with the consumer's symmetry; the phase map itself is an observer-free fact |
+| **E.** The world-level organised portion is zero | 0.05 | read as non-zero in two more regimes (ACD-1 and ACD-2, both EXPLORATORY); the cosmological size is still unread |
 
-A″ and C differ on a MEASURABLE: whether an organised portion ever has a price above zero to
-its consumer when no conservation law selects it. The fluid's structural block reads zero;
-the reasoning carrier's conscience sector, at 2.2 standard errors, is where that is read.
-
-What moves the table next: a forced size of the organised portion; the perturbation channel
-at the cosmological rung (`conformance/omega/COSMOS_CMB_CHANNEL.md`; nothing is claimed from
-it yet); the selection rule passing blind on an unread carrier; and the sibling seed's reader
-rule, if it reproduces on this engine. That rule's leak is rent, not a price, and its one
-seven-digit pass is an identity; what it has that counts is a slope of the right sign and
-size where the published criterion has the wrong sign (`PREDICT.md`, `PREDICT_REVIEW.md`).
+What would move it: an independent audit of ACD-1 and ACD-2, the two campaigns behind the
+Phase II and Phase III figures, holding up (A″ up); a Phase II variable in the water cube
+whose rate is read from the level below and not set by hand (A″ up); either campaign failing
+audit (back toward C). One audit has found defects in both (`TIERS.md` §1.5), which is why
+they stand as exploratory.

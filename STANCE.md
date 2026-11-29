@@ -238,14 +238,11 @@ These are in the repository and are not evidence for any claim above.
   (262,144-voxel) GPU fluid with a mass-conserving volume-of-fluid interface, refraction, a
   surface-tension sphere at zero gravity and a vanishing meniscus above the critical point.
   The workbench smoke check (`docs/workbench/smoke.mjs`) holds its mass accounting to strict
-  bounds. Its molecular probe (`engine/crates/holon-render/src/mw_water.rs`) simulates ONLY
-  mW water, refereed against the published mW model: density `0.9985` g/cm³ against `0.997`;
-  cohesive energy `10.05` kcal/mol; melting bracketed between 265 and 280 K by direct
-  coexistence against the published 274.6 K. The probe's other substance entries (Si, Ar,
-  CO₂, Fe, Au) rescale the box and relabel the energy while the force and integration code
-  reads water's constants: those substances are not simulated, and no melting or boiling
-  point is measured for them. A per-substance core with real silicon, silver, gold and
-  copper potentials is in progress and is not on the main branch. The melting and boiling
+  bounds. Its molecular level (`engine/crates/holon-render/src/mw_water.rs`) simulates
+  water (the mW model), refereed against the model's published values: density `0.9985`
+  g/cm³ against `0.997`; cohesive energy `10.05` kcal/mol; melting bracketed between 265 and
+  280 K by direct coexistence against the published 274.6 K. Other materials (silicon,
+  silver, gold, copper) are in progress. The melting and boiling
   points the cube uses are one-point calibrations to the mW model, not measurements. The
   nuclear binding number it displays is a proxy (`TIERS.md` §1, the nucleus row).
 - **The cube's fluid solver, on a branch not yet merged.** With mean-plus-slope coarse

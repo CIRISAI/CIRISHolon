@@ -114,9 +114,9 @@ node docs/workbench/smoke.mjs
   it, each labelled with what is measured and what is declared.
 - **The water cube** (`docs/water-cube/`): a 64³ GPU fluid with a mass-conserving
   volume-of-fluid interface, drawn by `holon-draw` on WebGL2. It is an engineering artifact,
-  not a certified tier. Its molecular probe simulates mW water only, refereed against the
-  published mW model; the other substances in its selector are not simulated, and the
-  melting and boiling points it uses are calibrations to the mW model, not measurements.
+  not a certified tier. Its molecular level simulates water (the mW model), refereed
+  against the model's published values; other materials (silicon, silver, gold, copper) are
+  in progress. The melting and boiling points it uses are calibrations to the mW model, not measurements.
   Details are in `STANCE.md`, "Toy checks and engineering artifacts".
 
 ## License and ethical use

@@ -15,6 +15,39 @@ pub mod abi;
 pub mod nav;
 pub mod scenes;
 
+/// The three proved coordination phases of `lean/CIRISHolon/Object.lean` (`Factors` / `Carried`),
+/// plus the open cosmological wager at the top of the ladder.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum CoordinationPhase {
+    /// Phase I (`C`, `phase_I_not_carried_of_factors`): conserved baseline closes the target.
+    PhaseI,
+    /// Phase II (`A''`, `phase_II_within_system_core`): shared internal bottleneck carries core.
+    PhaseII,
+    /// Phase III (`D`, `phase_III_consumer_blind_impossibility`): cross-system symmetry interface.
+    PhaseIII,
+    /// Cosmological wager (`TIERS.md` §4): settled dark precedent + open ledger.
+    Wager,
+}
+
+impl CoordinationPhase {
+    pub fn label(self) -> &'static str {
+        match self {
+            CoordinationPhase::PhaseI => "Phase I · conserved core",
+            CoordinationPhase::PhaseII => "Phase II · autonomous core",
+            CoordinationPhase::PhaseIII => "Phase III · cross-system interface",
+            CoordinationPhase::Wager => "Wager · dark precedent + open ledger",
+        }
+    }
+    pub fn code(self) -> u32 {
+        match self {
+            CoordinationPhase::PhaseI => 1,
+            CoordinationPhase::PhaseII => 2,
+            CoordinationPhase::PhaseIII => 3,
+            CoordinationPhase::Wager => 4,
+        }
+    }
+}
+
 /// One rung's scene.
 pub trait Scene {
     /// The rung's name, unit and status. Its band of `z` is assigned by the [`Ladder`].
@@ -22,6 +55,10 @@ pub trait Scene {
     /// log10 of the scene's unit in metres.
     fn unit(&self) -> i32;
     fn status(&self) -> Status;
+    /// Coordination phase of this rung (`lean/CIRISHolon/Object.lean`).
+    fn phase(&self) -> CoordinationPhase {
+        CoordinationPhase::PhaseI
+    }
     /// One line saying what the scene shows and where its numbers come from.
     fn source(&self) -> &'static str;
     /// The finest and coarsest `z` (log10 metres per device pixel) the scene is meant for (the
@@ -268,6 +305,12 @@ impl Ladder {
         let s = &self.scenes[best.0];
         let (px, name) = scale_bar(z, height);
         Some((s.name(), s.status().label(), s.source(), name, px))
+    }
+
+    /// The coordination phase of the dominant rung at `z`.
+    pub fn phase_at(&self, z: f64) -> Option<CoordinationPhase> {
+        let best = visible(&self.rungs, z).into_iter().filter(|(i, _)| self.rungs[*i].z_hi > self.rungs[*i].z_lo).max_by(|a, b| a.1.total_cmp(&b.1))?;
+        Some(self.scenes[best.0].phase())
     }
 }
 

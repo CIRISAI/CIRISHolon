@@ -540,7 +540,7 @@ keeps a price from becoming a wall.
   three to four times more sluggish than water at the same temperature, with a
   Stokes–Einstein ratio `~0.13` of water's at `k = 0.27 Å⁻¹`.
 
-## Where the weight sits — the lead's calibrated read (2026-09-21; SUPERSEDED by the corrected table in the CORRECTION of 2026-09-25 above, kept legible here)
+## Where the weight sits — the lead's calibrated read (2026-09-21; SUPERSEDED by the corrected table in the CORRECTION of 2026-09-25 above, itself superseded by the table in the CORRECTION of 2026-11-23 at the END of this file; kept legible here)
 
 *Mutually exclusive readings of what a holon most likely IS; probabilities sum to one.*
 
@@ -557,3 +557,176 @@ whether a dynamic in-budget chart appears at scale); node E's quantum nuclei on 
 (A and C separate on whether persistence needs more than conservation); DESI DR3 (E fires or
 Move 5 survives). The two derived defect laws and the harvest sharpen Move 3's instrument
 without moving a weight.
+
+## CORRECTION 2026-11-23 — two portions, not one or the other: the tie between A′ and C was a false choice (the lead's; locked text above and below kept legible)
+
+*The lead, 2026-11-23, on the cosmological rung: "dark energy needs to accommodate both a
+portion of static dynamics AND a portion of higher organization - we assumed one or the other
+not both." Then, when the lead's agent lowered the thesis on it: "our entire record just
+clarified". The agent's reading of that, put to the lead and confirmed ("Yes, lock it in and
+update the relevant docs"), is recorded here. Nothing above or below is rewritten.*
+
+1. **The claim.** At every tier a thing has TWO portions: a STATIC one, the conserved core
+   the level above carries, and an ORGANISED one, the structure that is closed, priced, and
+   small. The CORRECTION of 2026-09-25 left one question open as "the known unknown": whether
+   "the level above carries it" is a fact about conservation alone (C) or about paid
+   maintenance (A′), and it said "the tie stands". The tie stood because the question was
+   wrong. It is both, in portions, and the record had been measuring the split all along
+   without reading it as one:
+
+   | tier | the static portion (carried) | the organised portion (closed, priced) | record |
+   |---|---|---|---|
+   | fluid element | the conserved densities, fluxes on the faces | the structural and count blocks at `≤ 0.003`; the order parameter at `≤ 0` | `TIERS.md` §1; `REPLACE1_RESULTS.md`; `OBJECTIVE1_RESULTS.md` |
+   | molecule | the rigid unit, six degrees of freedom | the three vibrations, more closed than the object, `+0.325 ± 0.099 kT` a water | `MOLSEARCH1_RESULTS.md`; `replace0/README.md` |
+   | the hydrogen-bond network | — | closed on S2, and its increment to the momentum law is exactly `0` | `TSCAN_HBOND_SEARCH_RESULTS.md` |
+   | the cosmos (WAGER) | a constant | the Record: what is written as structure forms, small | `TIERS.md` §4; `conformance/omega/COSMOS_TWO_PORTION.md` and its review |
+
+   *Corrected the same day, after the review of TIER-TREND-0
+   (`conformance/replace1/TIER_TREND0_REVIEW.md`):* the fluid row misfiles the COUNT block.
+   The record calls it "a second chart of the density mode", so it belongs to the static
+   portion; the fluid's organised portion is the structural block and the order parameter,
+   jointly priced at `−0.0025, −0.0048, +0.0003` on three seeds, which is zero. And the
+   table is a reading of sectors, not a measurement of shares: there is no unit in which an
+   organised share can be compared across tiers yet, and the only organised sector priced
+   above zero to anything above it is the reasoning chains' conscience block, at 2.2
+   standard errors. Whether the organised share rises with tier (the lead's "higher tiers
+   ... WAY more") is therefore UNMEASURED, neither supported nor refuted.
+
+2. **What it does to Move 5's dead legs.** They killed the one-portion framing and not the
+   thesis. The stock leg asked the Record to be ALL of dark energy and fell short by four to
+   twelve orders; read as a portion, that shortfall is the organised portion's size. The
+   flow rescue, which broke the FIRAS limit, existed only to close that gap and is not
+   needed. A static portion takes the rent ledger from `3.8 / 2.7 / 1.5` standard errors to
+   `0.4 / 0.4 / 0.3` against the DESI DR2 combinations with supernovae. Move 5's sentence
+   "two legs are dead and kept" stands as history; "what survives is the shape" is replaced
+   by: what survives is the split.
+
+3. **Why a kill turning into a pass counts here, and how much.** A rescue that could absorb
+   any outcome earns nothing. This one could not: (i) a portion cannot exceed the whole, so
+   a stock that came out too LARGE could not have been saved, and every self-consistent
+   pairing came out short; (ii) one move resolves the magnitude kill, the rescue's kill and
+   the shape misfit together; (iii) it was not invented for the cosmos, the split was
+   measured at the lower tiers first and is applied upward.
+
+4. **What it has NOT earned, kept beside it.** (i) The two-portion reading forbids less than
+   either rival, and part of its weight is that. It owes a FORCED size: the organised
+   portion at some tier, predicted before it is read. Today the sizes run from about three
+   parts in a thousand at the fluid to one in ten thousand or less at the cosmos, with no
+   law joining them. (ii) At the cosmos the static portion priced on the horizon's own
+   entropy and temperature gives the right size exactly, in any universe: it cannot be told
+   from general relativity with a constant. (iii) The share the shape fit wants (`0.4`) is
+   not the share the writer can pay for (`≤ 10⁻⁴`). (iv) The amendment was written after
+   DESI DR2 (M-RETRODICTION-AS-PREDICTION, registered the same day); DR2 does not count for
+   it. (v) Where it becomes a prediction is the perturbation channel (voids, the
+   galaxy cross-correlation, lensing, the largest angles), being priced as
+   `conformance/omega/COSMOS_CMB_CHANNEL.md`; nothing is claimed from it yet.
+
+5. **Corrected table** (the 2026-09-25 table kept above it; weights proposed by the lead's
+   agent and locked on the lead's word):
+
+   | reading | p | what moved it |
+   |---|---|---|
+   | **A″.** Two portions at every tier: a conserved static core the level above carries, and a priced organised portion; the selection principle still its named open item | **0.63** (A′ 0.55, with the part of C that accepted measured prices) | every measured tier shows the split; the cosmological kills re-read as the split's own sign; three discrepancies resolved by one move |
+   | **C.** Conservation ALONE: organisation carries no price of its own; rent is thermodynamics repackaged | 0.20 (0.32) | the hydrogen-bond network's increment of exactly `0` and the order parameter at `≤ 0` are its evidence: organised sectors that cost the level above nothing |
+   | **R.** Rent ALONE is thinghood (the 2026-09-21 table's A, read strictly) | 0.05 | the carried object at every measured tier is a conserved sector |
+   | **D.** Closure is observer-indexed with no observer-free fact | 0.06 (0.08) | untouched today |
+   | **E.** The world-level organised portion is zero: the books are metaphor | 0.06 (0.05) | the payable share is unreadable by any instrument yet named; the dead legs no longer count for E |
+
+   A″ and C now differ on a MEASURABLE: whether an organised portion ever has a price above
+   zero to the level above when no conservation law selects it. The fluid's structural block
+   (`≤ 0.003`, above zero or not?) and the reasoning carrier's conscience sector are where
+   that is read.
+
+6. **What moves the table next.** A forced size (item 4 (i)); the perturbation channel
+   (item 4 (v)); the sibling seed's reader rule on this engine (`conformance/baryo/`, vendored
+   2026-11-23, unbuilt), whose leak law is a price for an organised portion with forward
+   calls that passed and kills that fired; SELECT-1, still unwritten.
+
+   *Corrected the same day, after the review of `PREDICT.md` (`PREDICT_REVIEW.md` §1, §2):*
+   the reader rule's leak is, in this record's words, RENT (the decay of a held quantity)
+   and not a price; it shares one exact lemma with Move 1 and no map beyond it; its one
+   seven-digit pass is an identity, and its staked band could not tell its closure from a
+   rival. What it has that counts is a slope in `K` of the right sign and size where the
+   published criterion has the wrong sign. It still moves the table if it reproduces here,
+   by less than the sentence above says.
+
+*(Placed at the end of the file and not beside the earlier CORRECTIONs, so that no line
+above it moves: `conformance/record/record1.py` cites this file by line.)*
+
+
+## ADDENDUM 2026-11-28 — DRY collapse: zero new primitives (selection IS closure of the consumer's square)
+
+*Appended at end of file so no line numbers above shift (`OBJECT.md:452` preserved).*
+
+Every empirical finding of 2026-11-28 (`QVM-XCHECK-1/2`, `qvm/fast-dispatch`, `SELECT-1`,
+`DISCOVER-1` A1–A2, and the cross-repo fold transfer to `CEWP#28`, `CEWPOS#23`, `CIRISKernel#60`)
+— **and consumer selection itself (`2026-09-25` / `2026-11-15`)** — adds **zero new primitives**.
+In `lean/CIRISHolon/Object.lean`, there is only **one** predicate, `Factors v q ≔ ∃ h, q = h ∘ v`
+(whose failure is `NonFactoring`, `nonfactoring_iff_not_factors`):
+
+1. **Selection collapses into `Factors` (machine-checked in `Object.lean`):**
+   - *Self-closure* is `Factors v (v ∘ T)` (`closed_iff_factors`, definitionally `Closed v T`).
+   - *Selection* of a summary `s` by consumer `u` over baseline `w` is
+     `Carried w s (u ∘ T) ≔ ¬ Factors w (u ∘ T) ∧ Factors (w × s) (u ∘ T)`: `s` is carried iff
+     it separates a witness pair of `(w, u ∘ T)` (`carried_separates_witness`). Quantitatively,
+     `SELECT-1`'s `(N/2) log₂(RSS_without / RSS_with)` is the shrinkage of `u`'s closure defect `e_u`.
+   - *Predicted-by vs read-by (`OBJECT.md:140`)* is passive `q = u ∘ T` vs interventional
+     `q = u ∘ T_do(s)`.
+   - The two-month "closure vs selection" split vanishes; the single remaining open question in
+     the physical tower (`A″` vs `C`) is solely **what supplies `u`** when no human declares it
+     (always a conservation law, or sometimes a non-conserved organised sector acting as its own `u`).
+
+2. **Vertical recursion (over the view lattice and across regimes — residual `e` is the next target):**
+   - Whenever `|q − h∘w| > ε`, factoring has failed (`nonfactoring_iff_not_factors`), and by
+     `viewClosed_comp` the residual `e` becomes the next target of `Factors` over the consumer's
+     view lattice `L` (which includes products `s₁ × s₂`).
+   - *Order escalation is not a separate rule.* When every `d = 1` singleton `(w, s_i)` fails to
+     separate `u`'s witness pair (`marginals_match_joint_differs`), recursing over `L` moves to
+     products `(w, s₁ × s₂)` automatically (`DISCOVER-1` A2, `PR #18`: `0/5` single modes, `4`
+     carried triads `ω_p·ω_q`, `104.8` bits; 3-/4-body clusters in `SELECT-1`, `PR #16`).
+   - *Bifurcation re-gating is not a separate rule.* A carried view witnesses `Factors` for
+     `(T, ε)`, not globally (`DISCOVER-1` A1–A2: `Re_pilot < Re_crit < Re_super` killed transfer).
+     When `T` changes to `T'` and `|u∘T' − h∘(w × s)| > ε`, factoring fails and re-runs on `u ∘ T'`.
+
+3. **Horizontal recursion (sideways across views of one carrier `X`):**
+   - *Cross-view certification (`QVM-XCHECK-1/2`, `PR #13`/`#17`):* two certified views `v_A, v_B`
+     of one `X` form a sideways square `|a_A − a_B| ≤ ε_A + ε_B + τ`; any violation is a witness
+     pair against at least one view's factoring claim (`60/60` and `30/30` 3-way `0` violations
+     above `n = 20`).
+   - *Witness reuse & price-gating (`PR #15`):* `Factors v q ≔ ∃ h, q = h ∘ v` is constructive —
+     the closing witness `h` *is* the artifact (`Probe::closing_run`), and the consumer's price
+     ordering on `L` never probes a view whose lower-bound cost exceeds the cheapest already-closed
+     witness (`29.4×` Clifford search speedup, `1.55×` MPS total).
+   - *Shared-seam gate (`P-SHARED` `0/20`, `INTERFACE.md` L802, `CIRISKernel#60`):* if
+     `v_A = u_A ∘ f` and `v_B = u_B ∘ f` factor through a shared seam `f : X → X'` (parser,
+     camera, schema), the sideways square checks only `u_A` vs `u_B` on `X'`. The seam `f` is
+     itself a view of `X`, so `NonFactoring` applies directly to `f`.
+
+4. **Phase map of coordination (PROVED in `lean/CIRISHolon/Object.lean`, measured in `ACD-1`/`ACD-2`, `PR #20`):**
+   - *Phase I — Equilibrium / conservation-closed (`C`, `phase_I_not_carried_of_factors`):* when
+     the conserved baseline `w` already factors `q`, NO candidate `s` (even if `Closed s T`) is
+     carried (water H-bond network `Δ = 0`; `ACD-1` homogeneous `R0'` `0/6`).
+   - *Phase II — Within-system autonomous core (`A″`, `phase_II_within_system_core`):* when all
+     internal consumers `q j` factor through a common system state `c` and `(w, s*)` factors `c`,
+     `s*` is simultaneously `Carried` by every internal consumer that `w` fails to close
+     (`ACD-1`, 2D Gray–Scott, `4/4` MET fresh seed: `86.9%` conserved-balance defect cut, `6/6`
+     core, blind `s*` predicts `5/6` unseen consumers).
+   - *Phase III — Cross-system symmetry wall (`D`, `phase_III_symmetry_transfers_carried`,
+     `phase_III_consumer_blind_impossibility`):* when an upstream symmetry `σ` preserves `w` and
+     swaps `s₁ ↔ s₂`, consumer-blind selection cannot pick the carried interface variable without
+     the downstream consumer's symmetry (`ACD-2`, NASA OMNI-2 2023 + blind 2024: `C` refuted
+     `23–25%` on `dDst`, `0.00%` on `dF107`; `4/4` Earth networks automatically discover
+     `['Bz_gsm', 'E_y', 'abs(Bz_gsm)']`, while blind upstream ranking misses Earth's dipole gate).
+
+*Kill (unchanged, unified):* a carrier where `|e_u| > ε` persists after recursing over `L`
+(including rectifiers `|s|` and products `s₁ × s₂`) within the active regime `(T, ε)`, or an
+independent view-pair that violates `|a_A − a_B| ≤ ε_A + ε_B + τ` with no defect in either view
+or their shared factor `f`.
+
+
+---
+
+## 2026-11-29 Addendum — GANTT4–GANTT7 Audited Record (Retractions & `STAB-ALIGN`)
+
+- **Retracted GANTT4–6 entries (2026-11-29 independent audit):** `CARRIED-UNIV` (hardcoded dict), `NUC-0` (unused `e_sum`, ad-hoc shell bump worsening `¹⁶O` `7.6×`, spurious magic `14`; `TIERS.md:51` demoted back to `DECLARED`), `BARYO-2/3` (all-site overlap, doubled hopping, gauge-inconsistent APBC, bogus `9.0σ`), and `GAUGE-2D-MATTER` (docstring vs code mismatch; uniform Zeeman polarization).
+- **Retained verified results:** Exact zero-float `STAB-ALIGN` computer-assisted proof (`conformance/rank/stab_align_exact.cpp`, independently verified by dense matrices at `n ≤ 4` and independent Python verifier at `n = 4, 5`, PRs #44–#45) proving all real 4-qubit Boolean phase states (`|CCCCZ⟩`, `F = 49/64`) and all real cubic (CCZ-type) phase states on $\le 6$ qubits (`RM(3,5)/RM(2,5)` and `RM(3,6)/RM(2,6)`) are stabilizer-aligned; plus `holon-closure::redundancy` (PR #46). Note: `Object.lean` establishes a formal taxonomy; physical re-descriptions do not prove physics obeys it.

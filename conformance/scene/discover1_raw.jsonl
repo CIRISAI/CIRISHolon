@@ -1,0 +1,9 @@
+{"phase": "d2_pair_rank", "rank": 0, "pair": [[-3, 2], [3, 1]], "bits": 121.49259157342095, "thr": 355.8093347109321, "carried": false}
+{"phase": "d2_pair_rank", "rank": 1, "pair": [[-2, 6], [2, -3]], "bits": 104.83660149868622, "thr": 1e-09, "carried": true}
+{"phase": "d2_pair_rank", "rank": 2, "pair": [[-1, 5], [1, -2]], "bits": 34.64807125627318, "thr": 26.30230303031315, "carried": true}
+{"phase": "d2_pair_rank", "rank": 3, "pair": [[-6, 4], [6, -1]], "bits": 21.79342195627818, "thr": 42.216630627375466, "carried": false}
+{"phase": "d2_pair_rank", "rank": 4, "pair": [[-4, 4], [4, -1]], "bits": 10.613722694089345, "thr": 1e-09, "carried": true}
+{"phase": "d2_pair_rank", "rank": 5, "pair": [[-6, 7], [6, -4]], "bits": 8.064447241671983, "thr": 22.354973144321413, "carried": false}
+{"phase": "d2_pair_rank", "rank": 6, "pair": [[-7, 1], [7, 2]], "bits": 7.343954752912978, "thr": 8.687551416658692, "carried": false}
+{"phase": "d2_pair_rank", "rank": 7, "pair": [[-5, -1], [5, 4]], "bits": 6.918279055171465, "thr": 49.778311902097364, "carried": false}
+{"phase": "summary_a2", "d1_carried_count": 6, "d2_carried_count": 4, "d2_modes": [[3, -2], [3, 1], [2, -6], [2, -3], [1, -5], [1, -2]], "top5_d1": [[6, -5], [4, 4], [6, -4], [6, -1], [7, 0]], "top5_true": [[1, 0], [0, 1], [1, -1], [1, 1], [2, 1]], "recall_d1": 0, "recall_d2": 0, "d2_posc_rejected": 10, "d2_ptriad_accepted": 10, "d3_defect_ratio": 1.000880077100215}

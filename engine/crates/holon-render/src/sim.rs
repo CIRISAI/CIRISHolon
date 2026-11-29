@@ -777,6 +777,9 @@ pub struct Sim {
     // --- the observer's frame (ACUITY-B) ---
     /// The scene box. `None` means every atom is fine and none of the acuity code runs.
     pub acuity: Option<crate::acuity::AcuityFrame>,
+    /// Optional explicit per-atom fine mask (SELECT-1 allocator); when `Some`, overrides
+    /// `AcuityFrame::contains` inside `refresh_acuity` while preserving the same ledger/work path.
+    pub acuity_mask: Option<Vec<bool>>,
     /// Per-atom membership this step (true = coarse). Sized lazily to `n`.
     pub coarse: Vec<bool>,
     /// Membership at the previous force pass, for transition accounting.
@@ -927,6 +930,7 @@ impl Sim {
             frame: 0,
             e_rel_max: f64::NEG_INFINITY,
             acuity: None,
+            acuity_mask: None,
             coarse: Vec::new(),
             coarse_prev: Vec::new(),
             coarse_rel_v: Vec::new(),
@@ -5025,6 +5029,20 @@ impl Sim {
 
     // ---------------------------------------------------------------- ACUITY-B
 
+    /// Install an explicit per-atom fine mask (SELECT-1 bits allocator). Uses the exact same
+    /// ledgered transition, momentum, and work-partition machinery as `set_acuity`.
+    pub fn set_acuity_mask(&mut self, mask: Option<Vec<bool>>) {
+        if mask.is_some() && self.seam.is_some() {
+            return;
+        }
+        self.acuity_mask = mask;
+        if self.acuity_mask.is_some() {
+            self.set_acuity(Some(crate::acuity::AcuityFrame::everything()));
+        } else {
+            self.set_acuity(None);
+        }
+    }
+
     /// Install (or clear) the observer's frame. Membership is refreshed on the next step.
     /// Clearing restores every banked relative velocity as a ledgered re-admission.
     pub fn set_acuity(&mut self, frame: Option<crate::acuity::AcuityFrame>) {
@@ -5116,10 +5134,14 @@ impl Sim {
         let Some(frame) = self.acuity else { return };
         let n = self.n;
         self.size_acuity(n);
-        // 1. inside the scene box, by position.
-        let mut fine: Vec<bool> = (0..n)
-            .map(|i| frame.contains([self.atoms[i].x, self.atoms[i].y, self.atoms[i].z]))
-            .collect();
+        // 1. fine membership: explicit SELECT-1 mask if set, else scene box by position.
+        let mut fine: Vec<bool> = if let Some(ref mask) = self.acuity_mask {
+            (0..n).map(|i| mask.get(i).copied().unwrap_or(true)).collect()
+        } else {
+            (0..n)
+                .map(|i| frame.contains([self.atoms[i].x, self.atoms[i].y, self.atoms[i].z]))
+                .collect()
+        };
         // 2. a composite is fine if ANY member is inside: no molecule is torn.
         for g in self.coarse_group.iter_mut() {
             *g = u32::MAX;

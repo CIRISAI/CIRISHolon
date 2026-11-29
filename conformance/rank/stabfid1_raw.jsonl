@@ -1,0 +1,20 @@
+{"phase": "sf1_count", "n": 1, "got": 6, "expected": 6, "exact": true}
+{"phase": "sf1_count", "n": 2, "got": 60, "expected": 60, "exact": true}
+{"phase": "sf1_count", "n": 3, "got": 1080, "expected": 1080, "exact": true}
+{"phase": "sf1_count", "n": 4, "got": 36720, "expected": 36720, "exact": true}
+{"phase": "sf1_count", "n": 5, "got": 2423520, "expected": 2423520, "exact": true}
+{"phase": "plant_cliff_inv", "num": 9, "den": 16, "expected": "9/16", "pass": true}
+{"phase": "sf2_hypergraph", "name": "n3_CCZ", "n": 3, "edges": 1, "tau": 1, "f_num": 9, "f_den": 16, "f_val": 0.56250000, "lb_2neg_tau": 0.50000000, "ok_lb": true, "strict_gt": true, "wall": 0.0003}
+{"phase": "sf2_hypergraph", "name": "n4_1edge", "n": 4, "edges": 1, "tau": 1, "f_num": 9, "f_den": 16, "f_val": 0.56250000, "lb_2neg_tau": 0.50000000, "ok_lb": true, "strict_gt": true, "wall": 0.0006}
+{"phase": "sf2_hypergraph", "name": "n4_2edge", "n": 4, "edges": 2, "tau": 1, "f_num": 9, "f_den": 16, "f_val": 0.56250000, "lb_2neg_tau": 0.50000000, "ok_lb": true, "strict_gt": true, "wall": 0.0005}
+{"phase": "sf2_hypergraph", "name": "n4_3edge", "n": 4, "edges": 3, "tau": 1, "f_num": 9, "f_den": 16, "f_val": 0.56250000, "lb_2neg_tau": 0.50000000, "ok_lb": true, "strict_gt": true, "wall": 0.0006}
+{"phase": "sf2_hypergraph", "name": "n4_K4_3", "n": 4, "edges": 4, "tau": 2, "f_num": 9, "f_den": 16, "f_val": 0.56250000, "lb_2neg_tau": 0.25000000, "ok_lb": true, "strict_gt": true, "wall": 0.0004}
+{"phase": "sf2_hypergraph", "name": "n5_1edge", "n": 5, "edges": 1, "tau": 1, "f_num": 9, "f_den": 16, "f_val": 0.56250000, "lb_2neg_tau": 0.50000000, "ok_lb": true, "strict_gt": true, "wall": 0.0138}
+{"phase": "sf2_hypergraph", "name": "n5_2edge_ov2", "n": 5, "edges": 2, "tau": 1, "f_num": 9, "f_den": 16, "f_val": 0.56250000, "lb_2neg_tau": 0.50000000, "ok_lb": true, "strict_gt": true, "wall": 0.0143}
+{"phase": "sf2_hypergraph", "name": "n5_2edge_ov1", "n": 5, "edges": 2, "tau": 1, "f_num": 1, "f_den": 2, "f_val": 0.50000000, "lb_2neg_tau": 0.50000000, "ok_lb": true, "strict_gt": false, "wall": 0.0140}
+{"phase": "sf2_hypergraph", "name": "n5_3edge_star", "n": 5, "edges": 3, "tau": 1, "f_num": 1, "f_den": 2, "f_val": 0.50000000, "lb_2neg_tau": 0.50000000, "ok_lb": true, "strict_gt": false, "wall": 0.0162}
+{"phase": "sf2_hypergraph", "name": "n5_3edge_path", "n": 5, "edges": 3, "tau": 1, "f_num": 1, "f_den": 2, "f_val": 0.50000000, "lb_2neg_tau": 0.50000000, "ok_lb": true, "strict_gt": false, "wall": 0.0143}
+{"phase": "sf2_hypergraph", "name": "n5_K4_disj", "n": 5, "edges": 4, "tau": 2, "f_num": 9, "f_den": 16, "f_val": 0.56250000, "lb_2neg_tau": 0.25000000, "ok_lb": true, "strict_gt": true, "wall": 0.0148}
+{"phase": "sf2_hypergraph", "name": "n5_C5_3", "n": 5, "edges": 5, "tau": 2, "f_num": 1, "f_den": 2, "f_val": 0.50000000, "lb_2neg_tau": 0.25000000, "ok_lb": true, "strict_gt": true, "wall": 0.0261}
+{"phase": "sf2_hypergraph", "name": "n5_K5_3", "n": 5, "edges": 10, "tau": 3, "f_num": 1, "f_den": 2, "f_val": 0.50000000, "lb_2neg_tau": 0.12500000, "ok_lb": true, "strict_gt": true, "wall": 0.0235}
+{"phase": "sf3_shards", "s1": "1/2", "s4": "1/2", "s8": "1/2", "bit_identical": true}

@@ -1,0 +1,148 @@
+{
+  "source": "https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni2_2024.dat",
+  "sha256": "41f3b5891ce3f1220719d5c1ea808f3014f28a1704557d3363eefb5ee7c249b1",
+  "n_valid_pairs": 8487,
+  "s1_neg_control_df107": {
+    "r2_baseline": 0.00044918793984682903,
+    "r2_with_all": 0.00044918793984682903,
+    "all_carried": [],
+    "max_defect_reduced": 0.0
+  },
+  "earth_increments": {
+    "u_Dst": {
+      "r2_baseline": 0.03251711001814939,
+      "r2_with_d1": 0.26275335177250436,
+      "r2_with_all": 0.28356880168074805,
+      "d1_carried": [
+        "Bz_gsm",
+        "E_y"
+      ],
+      "d2_carried": [
+        "abs(Bz_gsm)",
+        "abs(By_gsm)",
+        "abs(E_y)",
+        "Bz_gsm*sigma_B",
+        "By_gsm*sigma_V",
+        "By_gsm*beta",
+        "sigma_B*sigma_V",
+        "sigma_B*E_y",
+        "E_y*beta"
+      ]
+    },
+    "u_Kp": {
+      "r2_baseline": 0.05478763920340246,
+      "r2_with_d1": 0.11818331915824154,
+      "r2_with_all": 0.12902374630950264,
+      "d1_carried": [
+        "Bz_gsm",
+        "sigma_B",
+        "sigma_V",
+        "E_y"
+      ],
+      "d2_carried": [
+        "abs(Bz_gsm)",
+        "abs(sigma_B)",
+        "Bz_gsm*E_y"
+      ]
+    },
+    "u_ap": {
+      "r2_baseline": 0.024591811205165293,
+      "r2_with_d1": 0.07107553353245766,
+      "r2_with_all": 0.09834758900171903,
+      "d1_carried": [
+        "Bz_gsm",
+        "By_gsm",
+        "sigma_B",
+        "E_y"
+      ],
+      "d2_carried": [
+        "abs(Bz_gsm)",
+        "abs(sigma_B)",
+        "abs(E_y)",
+        "Bz_gsm*sigma_B",
+        "By_gsm*sigma_V"
+      ]
+    },
+    "u_PCN": {
+      "r2_baseline": 0.10089889771904392,
+      "r2_with_d1": 0.22387941451247817,
+      "r2_with_all": 0.26344366977587996,
+      "d1_carried": [
+        "Bz_gsm",
+        "sigma_V",
+        "E_y"
+      ],
+      "d2_carried": [
+        "abs(Bz_gsm)",
+        "abs(sigma_V)",
+        "Bz_gsm*By_gsm",
+        "By_gsm*E_y",
+        "sigma_B*sigma_V"
+      ]
+    }
+  },
+  "dDst_rectifier_extra_red": 0.0282340380363731,
+  "multi_consumer": {
+    "d1_jaccard": 0.5694444444444444,
+    "d1_4of4": [
+      "Bz_gsm",
+      "E_y"
+    ],
+    "all_jaccard": 0.3212842712842713,
+    "all_4of4": [
+      "Bz_gsm",
+      "E_y",
+      "abs(Bz_gsm)"
+    ]
+  },
+  "blind_rank_robust": [
+    {
+      "name": "sigma_V",
+      "self_closure_r2": 0.37363980661057195,
+      "time_asym_rn": 0.02244207842585189,
+      "rent_closure_score": 0.008385253842974588,
+      "earth_consumers_carrying": 2
+    },
+    {
+      "name": "By_gsm",
+      "self_closure_r2": 0.7381637536048037,
+      "time_asym_rn": 0.00579410786940222,
+      "rent_closure_score": 0.004277000413669074,
+      "earth_consumers_carrying": 1
+    },
+    {
+      "name": "beta",
+      "self_closure_r2": 0.8170696334755952,
+      "time_asym_rn": 0.0006536176461823041,
+      "rent_closure_score": 0.0005340511305993564,
+      "earth_consumers_carrying": 0
+    },
+    {
+      "name": "E_y",
+      "self_closure_r2": 0.565411991382279,
+      "time_asym_rn": 0.000706264318578747,
+      "rent_closure_score": 0.0003993303148098577,
+      "earth_consumers_carrying": 4
+    },
+    {
+      "name": "sigma_B",
+      "self_closure_r2": 0.35445802551506056,
+      "time_asym_rn": 0.0010424806667071668,
+      "rent_closure_score": 0.0003695156387586463,
+      "earth_consumers_carrying": 2
+    },
+    {
+      "name": "Bz_gsm",
+      "self_closure_r2": 0.5800757472769056,
+      "time_asym_rn": 0.0005424904177252512,
+      "rent_closure_score": 0.00031468553445253576,
+      "earth_consumers_carrying": 4
+    }
+  ],
+  "verdict": {
+    "S1_A1_met": true,
+    "S2_A1_met": true,
+    "S3_A1_met": false,
+    "S4_A1_met": true
+  }
+}

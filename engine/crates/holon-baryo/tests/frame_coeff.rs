@@ -99,3 +99,15 @@ fn flipping_the_cp_source_flips_both_traces_and_leaves_the_ratio_alone() {
         assert!(((a + b) / a).abs() < 1e-12, "{:?}: {} {}", ord, a, b);
     }
 }
+
+/// The scan over a kappa grid gives the same numbers as the single-point entry on the same ladder.
+#[test]
+fn the_scan_equals_the_single_point_function() {
+    let s = source(30.0);
+    let ks = [0.3, 1.0, 17.0];
+    let sc = defect_coefficient_scan(&s, 0.3, &ks, &FRAME_LADDER);
+    for (i, &kap) in ks.iter().enumerate() {
+        let (c, e, o) = defect_coefficient_ladder(&s, 0.3, kap, &FRAME_LADDER);
+        assert!((sc[i].0 - c).abs() <= 1e-12 * c.abs() && (sc[i].1 - e).abs() <= 1e-9 * e.abs().max(1e-30) && (sc[i].2 - o).abs() < 1e-9);
+    }
+}

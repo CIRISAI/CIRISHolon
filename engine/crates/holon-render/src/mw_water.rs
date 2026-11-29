@@ -787,4 +787,54 @@ mod referee_tests {
         assert!((rho - 0.997).abs() / 0.997 < 0.03, "(b) density");
         assert!((coh - 10.06).abs() / 10.06 < 0.05, "(c) cohesive energy");
     }
+    /// Shared procedure for the N-probe referee tests below: the same stakes and calls as the
+    /// N=128 test, with box length and instantaneous pressure printed. `stake` false prints only.
+    fn run_probe_series(n: usize, t_init: f64, stake: bool) -> (f64, f64, f64) {
+        let mut sim = MwSim::new(n, t_init);
+        let mut rows: Vec<(u32, f64, f64)> = Vec::new();
+        for k in 0..=900u32 {
+            if k > 0 {
+                sim.probe_step(300.0, 1.0, 3);
+            }
+            if k % 30 == 0 {
+                let r = sim.reading();
+                let coh = -sim.pot_kcal / sim.n as f64;
+                eprintln!(
+                    "N {n} call {k:4}  rho {:.4}  coh {:.4}  L {:.3} A (3 R_CUT {:.3})  P {:.0} atm  T {:.1}",
+                    r.rho_g_cm3, coh, sim.box_ang, 3.0 * R_CUT, sim.p_inst_atm, sim.temp_k
+                );
+                rows.push((k, r.rho_g_cm3, coh));
+            }
+        }
+        let mean = |lo: u32, hi: u32, g: &dyn Fn(&(u32, f64, f64)) -> f64| {
+            let v: Vec<f64> = rows.iter().filter(|r| (lo..=hi).contains(&r.0)).map(|r| g(r)).collect();
+            v.iter().sum::<f64>() / v.len() as f64
+        };
+        let coh1 = mean(600, 720, &|r| r.2);
+        let coh2 = mean(750, 900, &|r| r.2);
+        let rho = mean(600, 900, &|r| r.1);
+        let coh = mean(600, 900, &|r| r.2);
+        eprintln!("N {n} t_init {t_init}: coh halves {coh1:.4} {coh2:.4} (change {:.4}); window rho {rho:.4} coh {coh:.4}", (coh2 - coh1).abs() / coh1);
+        if stake {
+            assert!((coh2 - coh1).abs() / coh1 < 0.01, "(a) stationarity");
+            assert!((rho - 0.997).abs() / 0.997 < 0.03, "(b) density");
+            assert!((coh - 10.06).abs() / 10.06 < 0.05, "(c) cohesive energy");
+        }
+        (rho, coh, (coh2 - coh1).abs() / coh1)
+    }
+
+    /// REFEREE 2026-11-29: same procedure and stakes as `probe_128_is_an_equilibrated_mw_liquid_at_300k`,
+    /// for the N=64 probe B of `KmWorld`. Written before the first run.
+    ///
+    /// READ 2026-11-29: FAILED at stake (b), as it was written to. Stationarity held (halves 9.6747 and 9.7497, change 0.77 %) and the cohesive energy mean was 9.7156 (3.4 % under 10.06, inside stake (c)), but the density sat at exactly 0.8675 g/cm3 on every sample from call 30 to 900 (13.0 % under 0.997), with the box length at exactly 13.020 A and the instantaneous pressure between -650 and -5900 atm (mean about -3000): the barostat wants to shrink the box and cannot. 13.020 A is `3.0 * R_CUT + 0.1`, the floor in `step_npt` (`min_l`, line 645); the liquid box for 64 molecules at 30 A^3 each is 12.43 A, below even the cell-list limit 3 R_CUT = 12.92 A. The 312 K construction run (no stake) is pinned at the same 13.020 A, same density, coh 9.7849.
+    #[test]
+    fn probe_64_is_an_equilibrated_mw_liquid_at_300k() {
+        run_probe_series(64, 300.0, true);
+    }
+
+    /// Same as above but constructed at 312 K and driven at 300 K, as `KmWorld` does; printed, no stake.
+    #[test]
+    fn probe_64_constructed_at_312k_driven_at_300k_printed() {
+        run_probe_series(64, 312.0, false);
+    }
 }

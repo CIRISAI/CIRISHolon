@@ -431,3 +431,251 @@ fn criterion_head_to_head_at_equal_cost() {
 // test's grids were too sparse for the procedure; this is a fault of the test, corrected in the
 // next commit by refining every criterion's grid alike. The stake, the scenarios and the cost
 // definition are not changed.
+
+// READ 2026-11-29 (run 2, after the grid CORRECTION in 016737e, opt-level 2, 310 s):
+// The stake FAILS in S1 (E_E only), S2 and S3. Full output:
+//
+// === S1 standing wave 1 m (224 frames, fine cost 28672 shard-steps) ===
+// DroppedEnergy (scale)
+//    threshold      cost     E_h (m)   E_E (rel)
+//        0.0e0    1.0000     0.00000     0.000e0
+//       1.0e-4    1.0000     0.00000     0.000e0
+//       2.2e-4    1.0000     0.00000     0.000e0
+//       4.6e-4    1.0000     0.00000     0.000e0
+//       1.0e-3    1.0000     0.00000     0.000e0
+//       2.2e-3    0.7812     0.01382    3.079e-3
+//       4.6e-3    0.7812     0.01382    3.079e-3
+//       1.0e-2    0.7812     0.01382    3.079e-3
+//       2.2e-2    0.5625     0.01517    5.516e-3
+//       4.6e-2    0.1289     0.02655    6.869e-3
+//       1.0e-1    0.1250     0.02655    6.772e-3
+//       2.2e-1    0.1250     0.02655    6.772e-3
+//       4.6e-1    0.1250     0.02655    6.772e-3
+//        1.0e0    0.1250     0.02655    6.772e-3
+//        2.2e0    0.1250     0.02655    6.772e-3
+//        4.6e0    0.1250     0.02655    6.772e-3
+//        1.0e1    0.1250     0.02655    6.772e-3
+//          inf    0.1250     0.02655    6.772e-3
+// GradientJump (m)
+//    threshold      cost     E_h (m)   E_E (rel)
+//        0.0e0    1.0000     0.00000     0.000e0
+//       1.0e-4    1.0000     0.00000     0.000e0
+//       2.2e-4    1.0000     0.00000     0.000e0
+//       4.6e-4    1.0000     0.00000     0.000e0
+//       1.0e-3    1.0000     0.00000     0.000e0
+//       2.2e-3    1.0000     0.00000     0.000e0
+//       4.6e-3    1.0000     0.00000     0.000e0
+//       1.0e-2    0.9704     0.01205    1.730e-4
+//       2.2e-2    0.3438     0.01926    5.415e-3
+//       4.6e-2    0.1250     0.02655    6.772e-3
+//       1.0e-1    0.1250     0.02655    6.772e-3
+//       2.2e-1    0.1250     0.02655    6.772e-3
+//       4.6e-1    0.1250     0.02655    6.772e-3
+//        1.0e0    0.1250     0.02655    6.772e-3
+//        2.2e0    0.1250     0.02655    6.772e-3
+//          inf    0.1250     0.02655    6.772e-3
+// Residual (m)
+//    threshold      cost     E_h (m)   E_E (rel)
+//        0.0e0    1.0000     0.00000     0.000e0
+//       1.0e-6    1.0000     0.00000     0.000e0
+//       2.2e-6    1.0000     0.00000     0.000e0
+//       4.6e-6    1.0000     0.00000     0.000e0
+//       1.0e-5    1.0000     0.00000     0.000e0
+//       2.2e-5    1.0000     0.00000     0.000e0
+//       4.6e-5    1.0000     0.00000     0.000e0
+//       1.0e-4    1.0000     0.00000     0.000e0
+//       2.2e-4    1.0000     0.00000     0.000e0
+//       4.6e-4    1.0000     0.00000     0.000e0
+//       1.0e-3    0.7949     0.01382    2.958e-3
+//       2.2e-3    0.5625     0.01517    5.516e-3
+//       4.6e-3    0.1250     0.02655    6.772e-3
+//       1.0e-2    0.1250     0.02655    6.772e-3
+//       2.2e-2    0.1250     0.02655    6.772e-3
+//       4.6e-2    0.1250     0.02655    6.772e-3
+//       1.0e-1    0.1250     0.02655    6.772e-3
+//       2.2e-1    0.1250     0.02655    6.772e-3
+//          inf    0.1250     0.02655    6.772e-3
+//   stake on E_h: 5 cost levels tested, 0 violated
+//   stake on E_E: 5 cost levels tested, 3 violated
+//     cost 0.925: DroppedEnergy 0.00106 > 1.1 x min(Gradient 0.00055, Residual 0.00108)
+//     cost 0.950: DroppedEnergy 0.00070 > 1.1 x min(Gradient 0.00034, Residual 0.00072)
+//     cost 0.975: DroppedEnergy 0.00035 > 1.1 x min(Gradient 0.00015, Residual 0.00036)
+//   S1 standing wave 1 m stake FAILS
+// 
+// === S2 Gaussian hump 2 m, sigma 60 m (200 frames, fine cost 25600 shard-steps) ===
+// DroppedEnergy (scale)
+//    threshold      cost     E_h (m)   E_E (rel)
+//        0.0e0    0.9823     0.00000     0.000e0
+//       1.0e-4    0.4903     0.01346    2.514e-4
+//       2.2e-4    0.4695     0.02264    5.469e-4
+//       4.6e-4    0.4509     0.03149    1.072e-3
+//       1.0e-3    0.4378     0.04132    1.897e-3
+//       2.2e-3    0.4247     0.05334    3.622e-3
+//       4.6e-3    0.4050     0.07971    8.617e-3
+//       1.0e-2    0.3470     0.11404    2.638e-2
+//       2.2e-2    0.2956     0.18213    4.667e-2
+//       4.6e-2    0.2902     0.26941    5.617e-2
+//       1.0e-1    0.2891     0.28644    5.789e-2
+//       2.2e-1    0.2891     0.28644    5.789e-2
+//       4.6e-1    0.2891     0.28644    5.789e-2
+//        1.0e0    0.1797     0.25217    2.118e-1
+//        2.2e0    0.1797     0.25217    2.118e-1
+//        4.6e0    0.1797     0.25217    2.118e-1
+//        1.0e1    0.1611     0.22510    2.395e-1
+//          inf    0.1250     0.51523    3.313e-1
+// GradientJump (m)
+//    threshold      cost     E_h (m)   E_E (rel)
+//        0.0e0    0.9889     0.00000     0.000e0
+//       1.0e-4    0.7452     0.00021    6.571e-7
+//       2.2e-4    0.7025     0.00034    8.616e-7
+//       4.6e-4    0.6445     0.00058    1.337e-6
+//       1.0e-3    0.6095     0.00168    7.112e-6
+//       2.2e-3    0.5748     0.00504    3.644e-5
+//       4.6e-3    0.5373     0.01801    1.766e-4
+//       1.0e-2    0.4936     0.02014    7.011e-4
+//       2.2e-2    0.4531     0.06897    4.419e-3
+//       4.6e-2    0.4411     0.14609    9.448e-2
+//       1.0e-1    0.3175     0.50812    3.053e-1
+//       2.2e-1    0.1939     0.50812    3.389e-1
+//       4.6e-1    0.1414     0.50812    3.342e-1
+//        1.0e0    0.1250     0.51523    3.313e-1
+//        2.2e0    0.1250     0.51523    3.313e-1
+//          inf    0.1250     0.51523    3.313e-1
+// Residual (m)
+//    threshold      cost     E_h (m)   E_E (rel)
+//        0.0e0    0.9823     0.00000     0.000e0
+//       1.0e-6    0.7495     0.00009    3.366e-7
+//       2.2e-6    0.7462     0.00012    2.380e-7
+//       4.6e-6    0.7309     0.00021    4.356e-7
+//       1.0e-5    0.6905     0.00024    8.138e-7
+//       2.2e-5    0.6577     0.00043    1.455e-6
+//       4.6e-5    0.6019     0.00137    4.854e-6
+//       1.0e-4    0.5669     0.00256    1.948e-5
+//       2.2e-4    0.5231     0.00662    8.337e-5
+//       4.6e-4    0.4859     0.01337    2.959e-4
+//       1.0e-3    0.4509     0.03149    1.072e-3
+//       2.2e-3    0.4083     0.05350    5.034e-3
+//       4.6e-3    0.3230     0.11404    2.981e-2
+//       1.0e-2    0.2902     0.26941    5.617e-2
+//       2.2e-2    0.1797     0.25217    2.118e-1
+//       4.6e-2    0.1567     0.22034    2.459e-1
+//       1.0e-1    0.1250     0.51523    3.313e-1
+//       2.2e-1    0.1250     0.51523    3.313e-1
+//          inf    0.1250     0.51523    3.313e-1
+//   stake on E_h: 14 cost levels tested, 10 violated
+//     cost 0.150: DroppedEnergy 0.31427 > 1.1 x min(Gradient 0.50812, Residual 0.28280)
+//     cost 0.325: DroppedEnergy 0.14322 > 1.1 x min(Gradient 0.48615, Residual 0.11260)
+//     cost 0.350: DroppedEnergy 0.11229 > 1.1 x min(Gradient 0.41292, Residual 0.09486)
+//     cost 0.425: DroppedEnergy 0.05306 > 1.1 x min(Gradient 0.19323, Residual 0.04487)
+//     cost 0.500: DroppedEnergy 0.01319 > 1.1 x min(Gradient 0.01983, Residual 0.01082)
+//     cost 0.525: DroppedEnergy 0.01251 > 1.1 x min(Gradient 0.01861, Residual 0.00645)
+//     cost 0.900: DroppedEnergy 0.00225 > 1.1 x min(Gradient 0.00008, Residual 0.00003)
+//     cost 0.925: DroppedEnergy 0.00157 > 1.1 x min(Gradient 0.00006, Residual 0.00002)
+//     cost 0.950: DroppedEnergy 0.00088 > 1.1 x min(Gradient 0.00003, Residual 0.00001)
+//     cost 0.975: DroppedEnergy 0.00020 > 1.1 x min(Gradient 0.00001, Residual 0.00000)
+//   stake on E_E: 14 cost levels tested, 8 violated
+//     cost 0.325: DroppedEnergy 0.03508 > 1.1 x min(Gradient 0.29251, Residual 0.02922)
+//     cost 0.350: DroppedEnergy 0.02547 > 1.1 x min(Gradient 0.24986, Residual 0.02196)
+//     cost 0.500: DroppedEnergy 0.00025 > 1.1 x min(Gradient 0.00062, Residual 0.00022)
+//     cost 0.525: DroppedEnergy 0.00023 > 1.1 x min(Gradient 0.00032, Residual 0.00008)
+//     cost 0.900: DroppedEnergy 0.00004 > 1.1 x min(Gradient 0.00000, Residual 0.00000)
+//     cost 0.925: DroppedEnergy 0.00003 > 1.1 x min(Gradient 0.00000, Residual 0.00000)
+//     cost 0.950: DroppedEnergy 0.00002 > 1.1 x min(Gradient 0.00000, Residual 0.00000)
+//     cost 0.975: DroppedEnergy 0.00000 > 1.1 x min(Gradient 0.00000, Residual 0.00000)
+//   S2 Gaussian hump 2 m, sigma 60 m stake FAILS
+// 
+// === S3 dam break 4 m (120 frames, fine cost 15360 shard-steps) ===
+// DroppedEnergy (scale)
+//    threshold      cost     E_h (m)   E_E (rel)
+//        0.0e0    0.9781     0.00006    3.724e-8
+//       1.0e-4    0.4313     0.00394    3.251e-5
+//       2.2e-4    0.4313     0.00394    3.251e-5
+//       4.6e-4    0.4240     0.00723    7.811e-5
+//       1.0e-3    0.4240     0.00723    7.811e-5
+//       2.2e-3    0.4167     0.02875    4.759e-5
+//       4.6e-3    0.4130     0.02875    5.190e-5
+//       1.0e-2    0.4094     0.02875    5.200e-5
+//       2.2e-2    0.4021     0.05865    1.496e-4
+//       4.6e-2    0.3948     0.11325    2.952e-4
+//       1.0e-1    0.3875     0.11505    8.242e-4
+//       2.2e-1    0.3802     0.27777    1.477e-3
+//       4.6e-1    0.3656     0.32507    3.479e-3
+//        1.0e0    0.3438     0.60165    7.137e-3
+//        2.2e0    0.3438     0.60165    7.137e-3
+//        4.6e0    0.3438     0.60165    7.137e-3
+//        1.0e1    0.1250     1.27936    2.510e-2
+//          inf    0.1250     1.27936    2.510e-2
+// GradientJump (m)
+//    threshold      cost     E_h (m)   E_E (rel)
+//        0.0e0    0.9781     0.00006    3.724e-8
+//       1.0e-4    0.4604     0.00006    1.136e-6
+//       2.2e-4    0.4604     0.00006    1.136e-6
+//       4.6e-4    0.4531     0.00021    3.779e-6
+//       1.0e-3    0.4531     0.00021    3.779e-6
+//       2.2e-3    0.4458     0.00040    1.054e-5
+//       4.6e-3    0.4385     0.00137    3.080e-6
+//       1.0e-2    0.4385     0.00137    3.080e-6
+//       2.2e-2    0.4313     0.00394    3.251e-5
+//       4.6e-2    0.4240     0.00723    7.811e-5
+//       1.0e-1    0.4094     0.05872    9.940e-5
+//       2.2e-1    0.3948     0.11520    8.573e-4
+//       4.6e-1    0.3292     0.46457    2.542e-2
+//        1.0e0    0.1615     0.85809    2.588e-2
+//        2.2e0    0.1396     0.95410    2.554e-2
+//          inf    0.1250     1.27936    2.510e-2
+// Residual (m)
+//    threshold      cost     E_h (m)   E_E (rel)
+//        0.0e0    0.9781     0.00006    3.724e-8
+//       1.0e-6    0.9781     0.00006    3.724e-8
+//       2.2e-6    0.9344     0.00003    2.575e-7
+//       4.6e-6    0.4604     0.00006    1.136e-6
+//       1.0e-5    0.4531     0.00021    3.779e-6
+//       2.2e-5    0.4531     0.00021    3.779e-6
+//       4.6e-5    0.4458     0.00040    1.054e-5
+//       1.0e-4    0.4422     0.00125    3.137e-6
+//       2.2e-4    0.4385     0.00137    3.080e-6
+//       4.6e-4    0.4313     0.00394    3.251e-5
+//       1.0e-3    0.4240     0.00723    7.811e-5
+//       2.2e-3    0.4167     0.02875    4.759e-5
+//       4.6e-3    0.4094     0.02875    5.200e-5
+//       1.0e-2    0.3948     0.11325    2.952e-4
+//       2.2e-2    0.3802     0.27777    1.477e-3
+//       4.6e-2    0.3438     0.60165    7.137e-3
+//       1.0e-1    0.3365     0.55768    1.181e-2
+//       2.2e-1    0.1250     1.27936    2.510e-2
+//          inf    0.1250     1.27936    2.510e-2
+//   stake on E_h: 12 cost levels tested, 9 violated
+//     cost 0.325: DroppedEnergy 0.65974 > 1.1 x min(Gradient 0.47435, Residual 0.59678)
+//     cost 0.350: DroppedEnergy 0.52263 > 1.1 x min(Gradient 0.35366, Residual 0.54613)
+//     cost 0.375: DroppedEnergy 0.29466 > 1.1 x min(Gradient 0.22057, Residual 0.32404)
+//     cost 0.450: DroppedEnergy 0.00380 > 1.1 x min(Gradient 0.00029, Residual 0.00029)
+//     cost 0.475: DroppedEnergy 0.00363 > 1.1 x min(Gradient 0.00006, Residual 0.00006)
+//     cost 0.900: DroppedEnergy 0.00061 > 1.1 x min(Gradient 0.00006, Residual 0.00003)
+//     cost 0.925: DroppedEnergy 0.00044 > 1.1 x min(Gradient 0.00006, Residual 0.00003)
+//     cost 0.950: DroppedEnergy 0.00026 > 1.1 x min(Gradient 0.00006, Residual 0.00004)
+//     cost 0.975: DroppedEnergy 0.00008 > 1.1 x min(Gradient 0.00006, Residual 0.00006)
+//   stake on E_E: 12 cost levels tested, 6 violated
+//     cost 0.450: DroppedEnergy 0.00003 > 1.1 x min(Gradient 0.00001, Residual 0.00001)
+//     cost 0.475: DroppedEnergy 0.00003 > 1.1 x min(Gradient 0.00000, Residual 0.00000)
+//     cost 0.900: DroppedEnergy 0.00000 > 1.1 x min(Gradient 0.00000, Residual 0.00000)
+//     cost 0.925: DroppedEnergy 0.00000 > 1.1 x min(Gradient 0.00000, Residual 0.00000)
+//     cost 0.950: DroppedEnergy 0.00000 > 1.1 x min(Gradient 0.00000, Residual 0.00000)
+//     cost 0.975: DroppedEnergy 0.00000 > 1.1 x min(Gradient 0.00000, Residual 0.00000)
+//   S3 dam break 4 m stake FAILS
+//
+// Reading of run 2. Per scenario, stake as written: S1 FAILS on E_E only (3 levels at cost
+// 0.925-0.975, where DroppedEnergy has no measured point, 0.78 to 1.0; E_h holds, and E_h
+// is identical for the three criteria wherever they share a cost). S2 FAILS (E_h 10 of 14
+// levels, E_E 8 of 14). S3 FAILS (E_h 9 of 12, E_E 6 of 12). Violations at cost >= 0.9 in all
+// scenarios are in the region where DroppedEnergy's grid is still empty (its first nonzero value
+// 1e-4 already drops cost from ~0.98 to ~0.49), so those are largely interpolation across a gap.
+// Violations at mid cost are measured, not artefacts: S2 cost 0.325-0.525 Residual beats
+// DroppedEnergy by 1.2x to 2x on E_h (e.g. 0.0645 vs 0.0525 at cost ~0.41, 0.0065 vs 0.0125 at
+// 0.525), GradientJump is worse than both there; S3 cost 0.45-0.475 GradientJump and Residual
+// reach E_h 3e-4 to 6e-5 where DroppedEnergy has 3.6e-3 (an order of magnitude or more), the
+// same shards being fine at every cost below 0.43 and the prior art then adding the few shards
+// that carry the front. Winners: S1 tie; S2 Residual (DroppedEnergy second, GradientJump third at
+// low cost, best at 0.6-0.75); S3 GradientJump and Residual about even, DroppedEnergy last.
+// Prediction scorecard: S1 predicted DroppedEnergy wins, observed tie; S2 predicted Residual,
+// observed Residual; S3 predicted GradientJump about Residual, both above DroppedEnergy,
+// observed so; stake predicted to fail, observed to fail.

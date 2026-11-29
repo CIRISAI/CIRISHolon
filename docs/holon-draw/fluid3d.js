@@ -530,7 +530,20 @@ uniform vec3 uTiltEuler; // visual cube rotation matching tilt
 uniform float uTime;
 uniform float uRhoIce;
 uniform float uSupercrit;
+uniform float uSubId;   // 0=H2O, 1=Si, 2=Ar, 3=CO2, 4=Fe, 5=Au
 out vec4 fragColor;
+
+// Physically-based Planck blackbody incandescence for high-T molten metals/silicon (T > 900 K)!
+vec3 blackbodyGlow(float T) {
+  float x = clamp((T - 850.0) / 1400.0, 0.0, 1.4);
+  if (x <= 0.001) return vec3(0.0);
+  vec3 c = vec3(
+    smoothstep(0.0, 0.35, x) * 1.35,
+    smoothstep(0.18, 0.78, x) * 0.92,
+    smoothstep(0.55, 1.35, x) * 0.65
+  );
+  return c * (0.25 + 1.15 * x * x);
+}
 
 const vec3 BOX_MIN = vec3(-5.0, -5.0, 0.0);
 const vec3 BOX_MAX = vec3( 5.0,  5.0, 10.0);
@@ -717,17 +730,26 @@ void main() {
         trans *= (1.0 - alphaI);
       }
 
-      // 3D Liquid Water volume: Beer-Lambert depth absorption + subsurface turquoise scatter!
+      // 3D Liquid Volume: Beer-Lambert depth absorption + substance-specific optics + Planck blackbody glow!
       if (phiW > 0.05) {
         vec3 absorb = (uSupercrit > 0.5)
           ? vec3(0.28, 0.14, 0.12)
-          : vec3(0.42, 0.14, 0.065); // real water absorbs red fastest -> deep sapphire blue!
+          : (uSubId > 3.5) ? vec3(0.85, 0.92, 1.10)   // opaque molten metal (Fe / Au)
+          : (uSubId > 1.5) ? vec3(0.16, 0.12, 0.10)   // crystal-clear cryogenic Ar / CO2
+          : (uSubId > 0.5) ? vec3(0.55, 0.60, 0.72)   // metallic molten Si
+          : vec3(0.42, 0.14, 0.065);                  // real H2O (absorbs red fastest -> sapphire!)
         vec3 scatter = (uSupercrit > 0.5)
           ? vec3(0.22, 0.62, 0.68)
-          : vec3(0.04, 0.28, 0.50);
+          : (uSubId > 4.5) ? vec3(0.92, 0.72, 0.24)   // molten Gold
+          : (uSubId > 3.5) ? vec3(0.75, 0.34, 0.16)   // molten Iron
+          : (uSubId > 2.5) ? vec3(0.58, 0.66, 0.74)   // CO2
+          : (uSubId > 1.5) ? vec3(0.32, 0.54, 0.76)   // cryogenic Argon
+          : (uSubId > 0.5) ? vec3(0.52, 0.48, 0.56)   // molten Silicon
+          : vec3(0.04, 0.28, 0.50);                   // Water
         float sunDepth = exp(-(10.0 - wPos.z) * 0.12);
         vec3 stepTrans = exp(-absorb * phiW * dt * 1.45);
-        vec3 inScatter = scatter * sunDepth * (1.0 - stepTrans);
+        vec3 glow = blackbodyGlow(ph.w) * (1.0 - stepTrans);
+        vec3 inScatter = scatter * sunDepth * (1.0 - stepTrans) + glow;
         accum += trans * inScatter;
         trans *= dot(stepTrans, vec3(0.3333));
       }
@@ -987,6 +1009,7 @@ export function createFluid3D(gl) {
     gl.uniform1f(gl.getUniformLocation(progs.raymarch, "uTime"), simTime);
     gl.uniform1f(gl.getUniformLocation(progs.raymarch, "uRhoIce"), params.rhoIce ?? 0.917);
     gl.uniform1f(gl.getUniformLocation(progs.raymarch, "uSupercrit"), params.supercrit ? 1.0 : 0.0);
+    gl.uniform1f(gl.getUniformLocation(progs.raymarch, "uSubId"), params.subId ?? 0.0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 

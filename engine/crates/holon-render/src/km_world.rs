@@ -445,6 +445,8 @@ impl KmWorld {
             1 => 1750.0, // molten Silicon
             2 => 90.0,   // liquid Argon
             3 => 225.0,  // liquid/dry-ice CO2
+            4 => 1900.0, // molten Iron (56Fe)
+            5 => 1450.0, // molten Gold (197Au)
             _ => 300.0,  // liquid Water
         };
         self.target_temp_k = t_init;

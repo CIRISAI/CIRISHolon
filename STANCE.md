@@ -667,3 +667,11 @@ file's vocabulary (proved, measured, wager, open):
 - **`STABFID-MULT-WT` (`conformance/rank/stabfid_mult_weighted.py`):** `21/21` exact continuous-amplitude non-Boolean real `3+3` magic pairs certified strictly multiplicative (`max_ratio = 1.000000`), bringing our total exact multi-qubit real-state certification to `112/112` pairs (`0` counterexamples).
 - **`RM2-9b` (`conformance/rank/rm2_n9_mm_cuda.cu`):** `48` exact $4+4$ Maiorana–McFarland bent concatenations cap at `nl_2 = 176`, isolating indivisible 9-variable algebraic coupling as necessary to surpass `196`.
 - **`PERIODIC-CUBE` (`mw_water.rs` + `km_world.rs` + `docs/water-cube/`):** Generic `SubstanceProbe` + `NUC-0` now drives **H₂O, Silicon (`T_melt = 1764 K` live from SW potential!), Argon, and CO₂** in the 64³ GPU 3D Cube (`958 KB` LTO+SIMD128 WASM, zero Bevy).
+
+
+## Measured, added 2026-11-29 (GANTT6 — Complex Magic, 2+1D String Breaking & 6-Substance Blackbody Cube)
+
+- **`STABFID-COMPLEX` (`conformance/rank/stabfid_complex_mult.py`):** `21/21` exact complex-phase pairs (`4q` over `36,720` complex stabilizer states + `5q` over `2.42M` complex stabilizer states, including `|T⟩`, `|CS⟩`, and Haar-complex states) certified strictly multiplicative (`max_ratio = 1.000000`; **`133/133` total real + complex pairs certified**).
+- **`GAUGE-2D-MATTER` (`conformance/gauge2d/gauge2d_matter_string.py`):** Exact 12-link (`dim = 4,096`) 2+1D $\mathbb{Z}_2$ Fradkin–Shenker plaquette lattice demonstrates exact pure-gauge confinement (`h_m = 0`: `<Z> = 0.00000`, `<W(2×2)> = 0.00000`) transitioning via 2+1D dynamical matter string breaking to Higgs screening (`h_m = 5.0`: `<Z> = 0.903`, `<W(2×2)> = 0.433`).
+- **`RM2-9c` (`conformance/rank/rm2_n9_gf512_cuda.cu`):** `62` exact indivisible $\mathbb{F}_{2^9}$ degree-4/5/6 trace evaluations (`50.86 s` on RTX 4090) peak at `nl_2 = 182` (`Tr(x^255)`), keeping our cubic `Tr(x^73)` / RSBF `nl_2 = 196` champion intact across `221` total exact `n = 9` evaluations.
+- **`CUBE-PHYSICS-2`:** 6-substance Periodic Table (`H₂O, Si, Ar, CO₂, Fe, Au`) + Planck blackbody incandescence + live `NUC-0` nuclear binding (`¹⁶O` to `¹⁹⁷Au`) running in the `64³` GPU volumetric raymarcher + `~958 KB` WASM.

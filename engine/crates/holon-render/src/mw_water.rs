@@ -859,4 +859,50 @@ mod referee_tests {
     fn probe_64_constructed_at_312k_driven_at_300k_printed() {
         run_probe_series(64, 312.0, false);
     }
+    /// Per-call min, mean, max of `f_ice` and `q_tet` over calls 300..600 (after the calls
+    /// before them as equilibration), `probe_step(T, 1.0, 3)` per call. Measurement, no stake.
+    fn order_range(mut sim: MwSim, t: f64) -> (f64, f64, f64, f64, f64, f64, u32) {
+        let (mut fl, mut fs, mut fh) = (f64::MAX, 0.0, f64::MIN);
+        let (mut ql, mut qs, mut qh) = (f64::MAX, 0.0, f64::MIN);
+        let mut cnt = 0.0;
+        for k in 1..600u32 {
+            sim.probe_step(t, 1.0, 3);
+            if k >= 300 {
+                fl = fl.min(sim.f_ice); fh = fh.max(sim.f_ice); fs += sim.f_ice;
+                ql = ql.min(sim.q_tet); qh = qh.max(sim.q_tet); qs += sim.q_tet;
+                cnt += 1.0;
+            }
+        }
+        (fl, fs / cnt, fh, ql, qs / cnt, qh, sim.phase_code)
+    }
+
+    /// READ 2026-11-29: per-call min / mean / max over calls 300..600 of `probe_step(T, 1.0, 3)`
+    /// (N is the molecule count actually built; the ice lattice rounds 128 up to 216).
+    ///
+    /// | case | N | f_ice min / mean / max | q_tet min / mean / max |
+    /// |---|---|---|---|
+    /// | liquid 300 K | 128 | 0.297 / 0.406 / 0.547 | 0.646 / 0.691 / 0.730 |
+    /// | liquid 300 K | 96 | 0.323 / 0.411 / 0.552 | 0.650 / 0.693 / 0.729 |
+    /// | liquid 280 K | 128 | 0.352 / 0.481 / 0.664 | 0.671 / 0.718 / 0.765 |
+    /// | ice 200 K | 216 | 1.000 / 1.000 / 1.000 | 0.970 / 0.974 / 0.980 |
+    /// | ice 260 K | 216 | 0.995 / 1.000 / 1.000 | 0.955 / 0.962 / 0.970 |
+    ///
+    /// The instantaneous ranges do not overlap between liquid and ice (liquid max f_ice 0.664,
+    /// q_tet 0.765; ice min 0.995, 0.955), so a single line separates them. The old mixed line
+    /// (q_tet 0.68, f_ice 0.35) sits inside the 300 K liquid's own range on both axes.
+    #[test]
+    fn order_parameters_in_ice_and_liquid_are_printed() {
+        let cases: Vec<(&str, MwSim, f64)> = vec![
+            ("liquid 300K N=128", MwSim::new(128, 300.0), 300.0),
+            ("liquid 300K N=96", MwSim::new(96, 312.0), 300.0),
+            ("liquid 280K N=128", MwSim::new(128, 280.0), 280.0),
+            ("ice 200K", MwSim::new_with_ice(128, 200.0, 1.0), 200.0),
+            ("ice 260K", MwSim::new_with_ice(128, 260.0, 1.0), 260.0),
+        ];
+        for (name, sim, t) in cases {
+            let n = sim.n;
+            let (fl, fm, fh, ql, qm, qh, ph) = order_range(sim, t);
+            eprintln!("{name:20} n {n}  f_ice min {fl:.3} mean {fm:.3} max {fh:.3}  q_tet min {ql:.3} mean {qm:.3} max {qh:.3}  last phase {ph}");
+        }
+    }
 }

@@ -181,8 +181,7 @@ Predictions, fifteen rows: `S1`, `κ₀`, `κ½,pred`, `κ90,pred` all differ fr
 Our `S1` is a steady `2×10⁻⁸` below T5's at every `K`, shrinking slowly with `K`, the same sign
 at all rows: a small systematic offset, inside the tolerance by a factor of 12 to 24, not a
 scatter. T5's `S1` is a trapezoid on 40,001 points of a dense-output trajectory; ours has its
-own estimate at `10⁻¹⁵` to `10⁻¹¹`; and at `K = 100` and `300` T5's is above the finest
-midpoint-trapezoid readings in run 1's diagnosis too. That the offset is T5's trapezoid error
+own estimate at `10⁻¹⁵` to `10⁻¹¹`. That the offset is T5's trapezoid error
 is a reading I have not tested (no run was made with T5's 40,001-point rule on our trajectory),
 and it is not needed for the branch: the staked difference is within its frozen tolerance. If a
 later amendment tightens T-S1, this offset is the first thing it would meet.

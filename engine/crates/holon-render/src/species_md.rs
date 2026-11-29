@@ -28,6 +28,17 @@
 //! (quintic switch on both power laws). `MwSim::step` energy equals `SpeciesSim`'s to 1e-14
 //! relative on 128 molecules; right after `probe_step` `pot_kcal` is stale by the box
 //! rescale (4 percent off), as `mw_energy_matches_mwsim` explains.
+//!
+//! READ 2026-11-29 (group 3, zero temperature). Si diamond at 5.431 A: -4.33642 eV/atom
+//! (exactly -2 eps; stake 0.1 percent vs -4.3363: 2.8e-5), energy-minimising a 5.4310 A
+//! (9e-6). Sutton-Chen cohesive energy at the published a, production cutoff 2a with the taper
+//! vs a sharp 8a lattice sum (the converged published fit) vs experiment (recalled Kittel
+//! values, unverified): Ag 2.912 / 2.959 / 2.95; Au 3.773 / 3.780 / 3.81; Cu 3.438 / 3.499 /
+//! 3.49 eV. The cutoff shift (2a tapered minus 8a) is -0.047 eV (-1.6 percent) Ag, -0.007 eV
+//! (-0.2 percent) Au, -0.061 eV (-1.75 percent) Cu; Ag and Cu are within the 2 percent stake
+//! only narrowly (1.3 and 1.5 percent). Minimising a: Ag 4.0868 (published 4.09), Au 4.0793
+//! (4.08), Cu 3.6057 (3.61). Bulk modulus: Ag 111 GPa (exp 100.7), Au 158.6 (173.2), Cu 143
+//! (137). A periodic 4-cell box and the infinite-lattice sum agree to 2e-13 eV/atom.
 
 // ------------------------------------------------------------------ constants
 

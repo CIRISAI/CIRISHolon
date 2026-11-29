@@ -734,6 +734,19 @@ impl SpeciesSim {
         s
     }
 
+    /// Bytes held by the state and the scratch buffers, from the capacities of every vector
+    /// (a measurement accessor for the benchmark; it changes no behaviour).
+    pub fn state_bytes(&self) -> usize {
+        let f = std::mem::size_of::<f64>();
+        let per_nbr = std::mem::size_of::<(u32, f64, f64, f64, f64)>();
+        9 * self.x.capacity() * f
+            + self.frozen.capacity()
+            + self.pairs.capacity() * std::mem::size_of::<(u32, u32, f64, f64, f64, f64)>()
+            + self.nbrs.capacity() * std::mem::size_of::<Vec<(u32, f64, f64, f64, f64)>>()
+            + self.nbrs.iter().map(|v| v.capacity() * per_nbr).sum::<usize>()
+            + self.rho.capacity() * f
+    }
+
     pub fn volume_a3(&self) -> f64 {
         self.box_ang * self.box_ang * self.box_ang
     }

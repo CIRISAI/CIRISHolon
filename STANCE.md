@@ -268,12 +268,13 @@ These are in the repository and are not evidence for any claim above.
   silver, gold, copper) are in progress. The melting and boiling
   points the cube uses are one-point calibrations to the mW model, not measurements. The
   nuclear binding number it displays is a proxy (`TIERS.md` §1, the nucleus row).
-- **The cube's fluid solver, on a branch not yet merged.** With mean-plus-slope coarse
-  blocks, a 1 m standing wave stays within `0.026` m of the fine solver against a `0.25` m
-  budget. The fine shallow-water solver passes three outside referees (standing-wave period
-  to `0.0014 %`, the Stoker dam-break plateau and shock position, a lake at rest); its shock
-  is smeared over about 14 cells and a standing wave loses `1.6 %` of its amplitude in half
-  a period.
+- **The cube's coarse path** (on the main branch): with mean-plus-slope coarse blocks a 1 m
+  standing wave stays within `0.026` m of the fine solver against a `0.25` m budget
+  (`coarse_path_tracks_fine_path_on_a_standing_wave`, `engine/crates/holon-render/src/km_world.rs`).
+- **The cube's fine solver, on a branch not yet merged.** The fine shallow-water solver
+  passes three outside referees (standing-wave period to `0.0014 %`, the Stoker dam-break
+  plateau and shock position, a lake at rest); its shock is smeared over about 14 cells and
+  a standing wave loses `1.6 %` of its amplitude in half a period.
 
 ## The current understanding
 
@@ -295,7 +296,10 @@ cites, and a result that lives on a branch or in a note is marked where it is us
    themselves.** Every extra organised variable proposed as carried on a physical system
    resolves to the conserved fields' own recent history or spatial slope. *ESTABLISHED BY
    CONVERGENCE with the projection-and-memory picture of Mori and Zwanzig, from a review of
-   sixty failed results that is a note and not on the main branch.* In the project's
+   sixty failed results that is a note and not on the main branch, and MEASURED in the water
+   cube for one case: in the water cube a coarse block carrying the conserved mean alone sits about `0.19` m from the fine solution while every shard is certified, and one carrying mean and slope stays within `0.026` m, against a `0.25` m budget (`coarse_path_tracks_fine_path_on_a_standing_wave` in `engine/crates/holon-render/src/km_world.rs`, on the main branch; the mean-alone figures are in that test's doc comment, whose `0.279` m peak is read while shards are decertifying for an unrelated reason and says little about the coarse path). The mean alone stays inside the budget
+   at the certified samples, so what is measured is that the record tightens closure
+   sevenfold, not that the core alone fails.* In the project's
    vocabulary these are the static portion and the Record. The two portions are not two
    substances: the organised portion is the record the conserved core keeps of itself, and
    its price is how many frames of history must be kept. *THE PROJECT'S READING.*

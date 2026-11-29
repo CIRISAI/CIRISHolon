@@ -128,6 +128,21 @@
 //! The 2500 K liquid is NOT equilibrated in density: pressure is still 13 to 18 katm and the
 //! density still falling (Au 14.4, Ag 7.5 g/cm3 at the end), so the liquid densities are not
 //! results. No melting point is claimed; that is the coexistence work.
+//!
+//! READ 2026-11-29 (group 5). mW observables vs `MwSim` on 128 molecules: density to 2e-9
+//! (MwSim's constants are rounded), cohesive energy -4.648705 kcal/mol per molecule and the
+//! virial 15772.96 kcal/mol identical to 1e-6. Bond cutoff at the first minimum of g(r): 1.20
+//! d_nn (3.48 to 3.52 A) for silver. Bond graph via `holon-closure::phase::phase::<3>`
+//! (silver, 500 atoms, NPT): solid 300 K MSD 0.04 A^2, 3000 edges, mean degree 12.00; liquid
+//! 2500 K MSD 21.7 A^2, mean degree 8.18; in BOTH the largest component holds every atom and
+//! winds on all three axes. The prediction held: on this definition of bond the phase module
+//! does not separate a metal's solid from its liquid (both span); MSD does, and the mean
+//! degree differs (12.0 vs 8.2) but no threshold is put on it. Slab (silver, 500 atoms, upper
+//! half melted at 2500 K with the lower half frozen): gap occupancy 0.010 in the crystal
+//! half, 0.871 in the liquid half. Two test errors were corrected (see the CORRECTION
+//! commit): a 1e-9 density stake against MwSim's rounded constants, and a hot case run at
+//! constant 300 K volume where the superheated crystal did not melt (MSD 0.36 A^2). The
+//! whole `holon-render --lib` suite passes (50 tests, 31 s).
 
 // ------------------------------------------------------------------ constants
 

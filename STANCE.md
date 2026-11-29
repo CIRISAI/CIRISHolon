@@ -380,6 +380,32 @@ cites, and a result that lives on a branch or in a note is marked where it is us
     UNREAD.* The kills: a measured coefficient whose sign or scaling is wrong, or an order
     difference that does not change sign with the CP source.
 
+    What the frame accounts for, at napkin level and as the project's reading (the list
+    with its arithmetic and records is `OBJECT.md`, "What the frame explains"; convergent
+    findings are credited from memory):
+    - in physics: why nothing outruns light (one cell per frame); time dilation (convergent
+      finding, with the square root taken from special relativity and not derived); rest
+      energy as a reversal rate; the energy–time uncertainty relation (convergent finding);
+      wave and particle as the two orders of a read (convergent finding: quantum Zeno and
+      decoherence); the arrow of time as an append-only Record; horizon entropy (convergent
+      finding: Bekenstein and Hawking); the smallness of dark energy, to a factor of about
+      twelve (convergent finding: holographic dark energy); gravity's weakness, where
+      `(7.7e-20)² × 137 = 8.1e-37` is the known proton ratio rewritten, an identity;
+    - on this record: why the conserved fields with a short record close (the water cube's
+      slope, about `0.19` m to `0.026` m); why resting values come out and transient sizes
+      do not; why the flavour mix enters through one variable (staked, unread); why a walk
+      ticking once per Hubble time fails (a blind run on a branch); why shot noise is the
+      Record leaking back (`conformance/water_observatory/FLUID_ELEMENT_RESPONSE.md`); why
+      the viewer's frame sets budgets (`conformance/water_observatory/ACUITY_B_RESULTS.md`);
+      why a fermion is a wall between cells (`conformance/crystal/FERMION0_RESULTS.md`,
+      `conformance/crystal/KINK0_RESULTS.md`); why the lattice chain's hidden mass is a
+      reversal rate (a note in no tree);
+    - weaker than the rest: the dispatch's search cost is consistent with the frame, which
+      predicts no crossover size; and the one-step certificate line has no registered record
+      on the main branch.
+    The frame does not explain the fine-structure constant, the three generations, the size
+    of the CP bias, the factor of twelve in dark energy's density, or the coefficient `k`.
+
 ## What the project has earned: the convergent-findings ledger
 
 Each row is a convergent finding: the project's primitives or instrument arriving at a

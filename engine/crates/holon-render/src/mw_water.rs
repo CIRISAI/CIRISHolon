@@ -905,4 +905,29 @@ mod referee_tests {
             eprintln!("{name:20} n {n}  f_ice min {fl:.3} mean {fm:.3} max {fh:.3}  q_tet min {ql:.3} mean {qm:.3} max {qh:.3}  last phase {ph}");
         }
     }
+    /// Stake, fixed before the run: after 600 calls of equilibration, over the next 300 calls the
+    /// phase code of a 300 K liquid is LIQUID (1) on every call for N=128 and N=96, and the phase
+    /// code of the 260 K full-ice lattice is ICE_CRYSTAL (2) on every call.
+    #[test]
+    fn phase_call_is_stable_in_300k_liquid_and_in_260k_ice() {
+        let cases: Vec<(&str, MwSim, f64, u32)> = vec![
+            ("liquid N=128", MwSim::new(128, 300.0), 300.0, 1),
+            ("liquid N=96", MwSim::new(96, 312.0), 300.0, 1),
+            ("ice 260K", MwSim::new_with_ice(128, 260.0, 1.0), 260.0, 2),
+        ];
+        for (name, mut sim, t, want) in cases {
+            for _ in 0..600 {
+                sim.probe_step(t, 1.0, 3);
+            }
+            let mut wrong = 0;
+            for _ in 0..300 {
+                sim.probe_step(t, 1.0, 3);
+                if sim.phase_code != want {
+                    wrong += 1;
+                }
+            }
+            eprintln!("{name}: {wrong} of 300 calls not phase {want}");
+            assert_eq!(wrong, 0, "{name}: phase call flickers");
+        }
+    }
 }

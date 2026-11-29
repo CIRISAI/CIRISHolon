@@ -47,7 +47,7 @@ in the direction of a pass. Fix F3: restore `(17, 0.11)` as a ninth primary poin
 **4. S1 cannot separate the walk from a table lookup.** T5's banked peaks, interpolated in `ln K` and `p`, give 2.747, 2.769, 2.820,
 2.954 at the four S1 points; the walk gives 2.807, 2.826, 2.860, 2.989: the walk is within 2.2 % of the lookup at every one, and a
 constant 2.85 is within 4 % of the lookup everywhere. The S1 band is 6.4 %. So S1 is met by any predictor that knows the banked
-numbers exist; it separates the clock from the Hubble tick (which is 8 to 31 % from the lookup) and nothing finer. The same
+numbers exist; it separates the clock from the Hubble tick (which is 10 to 31 % from the lookup; corrected from `8 to 31` after the fixes were applied) and nothing finer. The same
 holds for S6's vacuous side: any instrument spread up to 15.1 % passes with the walk at 7.2 %. A PASS of S1 therefore licenses "not
 absurd at these points", not "the walk predicts the ratio". The draft already says the banked `K = 10, 30` agreement is two errors
 cancelling; it does not say that a PASS here is a pass of the same kind (the walk's plateau is 13 to 21 % above the exact flavoured

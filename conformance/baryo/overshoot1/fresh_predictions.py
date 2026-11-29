@@ -28,6 +28,16 @@ def edges_wrong(K):
     return np.geomspace(Z0, Z1, len(edges_clock(K)))
 
 
+def edges_g(K):
+    """Second plant (review fix F4): the same COUNT of ticks as the washout clock, edges at equal integral of the source
+    g = D (N_N - N_eq) instead of W."""
+    z, g, W = source(K)
+    n = len(edges_clock(K)) - 1
+    c = np.concatenate([[0.0], np.cumsum(0.5 * (g[1:] + g[:-1]) * np.diff(z))])
+    e = np.interp(np.linspace(0.0, c[-1], n + 1), c, z); e[0] = Z0; e[-1] = Z1
+    return np.unique(e)
+
+
 def pk(K, p, edges):
     T0, Tf = limits(K, p)
     tr = walk(K, p, KGRID, edges, 'sym'); r = tr / T0
@@ -37,7 +47,7 @@ def pk(K, p, edges):
                 monotone=bool(r.max() <= r[-1] * (1 + 1e-3)), Tr0=T0, Tinf=Tf, edge_over_Tr0=float(edge_ratio))
 
 
-PRIMARY = [(3.3, 0.19), (4.6, 0.08), (6.4, 0.34), (8.2, 0.27), (11.5, 0.44), (14.0, 0.36), (24.0, 0.34), (38.0, 0.19)]
+PRIMARY = [(3.3, 0.19), (4.6, 0.08), (6.4, 0.34), (8.2, 0.27), (11.5, 0.44), (14.0, 0.36), (17.0, 0.11), (24.0, 0.34), (38.0, 0.19)]
 SPREAD = [(22.0, 0.08), (22.0, 0.19), (22.0, 0.34), (22.0, 0.47)]
 CHECK = [(190.0, 0.26), (2300.0, 0.18)]
 
@@ -68,9 +78,9 @@ if __name__ == '__main__':
     for tag, pts in (('primary', PRIMARY), ('spread', SPREAD), ('check', CHECK)):
         for K, p in pts:
             ec = edges_clock(K); a = pk(K, p, ec); b = pk(K, p, edges_clock(K, 0.5))
-            h = pk(K, p, edges_geo(1)); u = pk(K, p, edges_uniform(1.0)); w = pk(K, p, edges_wrong(K))
+            h = pk(K, p, edges_geo(1)); u = pk(K, p, edges_uniform(1.0)); w = pk(K, p, edges_wrong(K)); gc = pk(K, p, edges_g(K))
             row = dict(set=tag, K=K, p=p, Wtot=wtotal(K), ticks=len(ec) - 1, clock=a, half_shift=b['peak_over_Tr0'],
-                       shift_effect=b['peak_over_Tr0'] / a['peak_over_Tr0'] - 1, hubble=h, uniform=u, wrong=w,
+                       shift_effect=b['peak_over_Tr0'] / a['peak_over_Tr0'] - 1, hubble=h, uniform=u, wrong=w, gclock=gc,
                        # paper values of the plants
                        read_off=float(walk(K, p, [0.0], ec)[0] / a['Tr0']),
                        washout_off=[float(x) for x in (walk(K, p, [0.0, 1.0, 100.0], ec, washout=False) / walk(K, p, [0.0], ec, washout=False)[0])])

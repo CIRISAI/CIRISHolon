@@ -1,13 +1,15 @@
 //! OVERSHOOT-1 reference run (conformance/baryo/OVERSHOOT1_PREREG_DRAFT.md): the frozen BARYO-REPRO-0 instrument,
 //! its staked Gauss grids (base 1,000; 2,000; 4,000), at the fresh points of the draft. One JSON line per point:
 //! Tr N(z = 60) at kappa = 0 and on the 121-point grid 10^(-2 + 6 i/120), each as [value, own estimate].
-//! The no-washout plant at two points. Written BEFORE any run; changes no tolerance or stake.
+//! The no-washout plant at two points, and two of T5's banked curves (set "gate"). Written BEFORE any run; changes no tolerance or stake.
 //! Usage: cargo run --release -p holon-baryo --example overshoot1_run > conformance/baryo/overshoot1/run/instrument_fresh.jsonl
 use holon_baryo::*;
 
-const PRIMARY: [(f64, f64); 8] = [(3.3, 0.19), (4.6, 0.08), (6.4, 0.34), (8.2, 0.27), (11.5, 0.44), (14.0, 0.36), (24.0, 0.34), (38.0, 0.19)];
+const PRIMARY: [(f64, f64); 9] = [(3.3, 0.19), (4.6, 0.08), (6.4, 0.34), (8.2, 0.27), (11.5, 0.44), (14.0, 0.36), (17.0, 0.11), (24.0, 0.34), (38.0, 0.19)];
 const SPREAD: [(f64, f64); 4] = [(22.0, 0.08), (22.0, 0.19), (22.0, 0.34), (22.0, 0.47)];
 const CHECK: [(f64, f64); 2] = [(190.0, 0.26), (2300.0, 0.18)];
+/// Gate (d): two of T5's banked curves, run by the same code path and scored against the banked peaks.
+const GATE: [(f64, f64); 2] = [(10.0, 0.5), (30.0, 0.3)];
 const NOWASHOUT: [(f64, f64); 2] = [(6.4, 0.34), (38.0, 0.19)];
 
 fn line(kind: &str, set: &str, k: f64, p: f64, plant: Plant, grids: &Grids) -> String {
@@ -32,7 +34,7 @@ fn line(kind: &str, set: &str, k: f64, p: f64, plant: Plant, grids: &Grids) -> S
 
 fn main() {
     let grids: Grids = make_grids_gauss(1000);
-    for (set, pts) in [("primary", &PRIMARY[..]), ("spread", &SPREAD[..]), ("check", &CHECK[..])].iter() {
+    for (set, pts) in [("gate", &GATE[..]), ("primary", &PRIMARY[..]), ("spread", &SPREAD[..]), ("check", &CHECK[..])].iter() {
         for &(k, p) in pts.iter() {
             println!("{}", line("curve", set, k, p, Plant::None, &grids));
         }

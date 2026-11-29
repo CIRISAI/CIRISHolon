@@ -2945,6 +2945,26 @@ want(/check-exports\.js/.test(buildScript),
   "and the build checks the artifact exports it, so the other direction is covered too",
   "build-web.sh must run check-exports.js on the finished wasm");
 
+// DRY O(N) mW 1-site water holons + opt-in CellList pair cutoff doors (T3 / FREEZE-1).
+{
+  const mw = await freshEngine();
+  want(typeof mw.holon_mw_enable === "function" && typeof mw.holon_mw_step === "function"
+       && typeof mw.holon_set_pair_cutoff === "function" && typeof mw.holon_route_is_cells === "function",
+    "O(N) mW water holon and CellList pair cutoff doors are exported by wasm",
+    "missing holon_mw_* or holon_set_pair_cutoff export");
+  want(mw.holon_mw_active() === 0, "mW water holon mode starts OFF", "expected 0");
+  const nActual = mw.holon_mw_enable(1000, 205.0);
+  want(nActual === 1000 && mw.holon_mw_active() === 1 && mw.holon_mw_count() === 1000,
+    "mW water holon engine initializes N=1000 holons cleanly",
+    `got nActual=${nActual}, active=${mw.holon_mw_active()}`);
+  const ranMw = mw.holon_mw_step(4);
+  want(ranMw === 4 && Number.isFinite(mw.holon_q_tet()) && mw.holon_phase_call() >= 1,
+    "mW water holon engine steps and feeds live WB-5.5 order parameters",
+    `ran=${ranMw}, q_tet=${mw.holon_q_tet()}, phase=${mw.holon_phase_call()}`);
+  mw.holon_mw_disable();
+  want(mw.holon_mw_active() === 0, "mW water holon mode disables cleanly", "expected 0");
+}
+
 // HOW MANY CHECKS RAN, not just how many failed.
 //
 // This file threw once while being written — a botched `new Function` in the acuity block

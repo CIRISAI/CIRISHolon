@@ -13,6 +13,85 @@
 //! Units throughout the struct: Angstrom, femtosecond, amu, eV. Constructors convert.
 //! No temperature clamp anywhere. std only, f64, no threads, no clock, no files.
 //!
+//!
+//! # What this replaces
+//!
+//! INVENTORY, written 2026-11-29 for the project lead's direction "clean new core, delete what
+//! it replaces". Nothing below is edited or deleted by this module. Line numbers are in this
+//! branch's base. Users were found by grep over `engine/crates` and `docs/`; "n files" counts
+//! are of files naming the module, not of call sites.
+//!
+//! ## Survey answers
+//!
+//! * (a) How a pair table reaches a `Sim`: `PairBank` (`bank.rs`, `MAX_SPECIES` slots) holds
+//!   one `PotentialTable` per species pair; `Sim::table_for` (`sim.rs:996`) picks it,
+//!   `Sim::set_species` (`sim.rs:1210`) and `sync_species` (`sim.rs:1035`) relabel atoms and
+//!   re-point tables. The tables come from `holon-chem` (ab initio H2, `WaterTable`,
+//!   `TrimerTable`) or the JSON fallback. I found NO Ag-Ag or Au-Au table, and nothing
+//!   suggests `holon-chem` generates one: `elements.rs` defines `SILVER` (`elements.rs:2083`)
+//!   as element data, not as a potential. Not run; "can be generated" is unverified.
+//! * (b) `TripleTerm` (`sim.rs:365`) is a three-atom term (the trimer correction, evaluated
+//!   beside `PairTerm`, `sim.rs:345`). It is a function of the three positions, so it IS a
+//!   many-body energy, but a tabulated three-body correction for hydrogen/water, not an
+//!   embedding term; there is no density-dependent (embedded-atom) energy anywhere in `sim.rs`.
+//! * (c) `lattice.rs` builds three seeded ICE polymorphs (module header); there is no fcc or
+//!   diamond-cubic builder. `species_md` builds both.
+//! * (d) `Sim` units: Hartree atomic units (bohr, hartree, electron masses, hbar/E_h;
+//!   `sim.rs:1-5`). `species_md` is Angstrom, fs, amu, eV; `mw_water` is kcal/mol and
+//!   Angstrom with `ANG_TO_BOHR` for export.
+//! * (e) `holon-chem/src/embed.rs` is an electrostatic embedding field (external point
+//!   charges inside a cluster's electronic Hamiltonian, for many-body expansion of water). It
+//!   is NOT an embedded-atom metal potential. `trimer.rs` is the H3 three-body correction;
+//!   `cluster.rs` is order-generic many-body expansion machinery. None gives a metal.
+//! * (f) Existing tests build a periodic `Sim` and call `enable_barostat(p, T)`
+//!   (`tests/t3_barostat.rs:136`, `:194`, `:257`); thermostats are in `tests/thermostat.rs`.
+//! * (g) `holon-closure/src/phase.rs`: `phase::<D>(nodes, edges)` returns largest component,
+//!   `largest_fraction`, whether it WINDS per axis (integer wrap counts on `PhaseEdge`),
+//!   `any_spans`, mean degree (`phase.rs:230`, struct `phase.rs:58`); `ComponentFinder`
+//!   (`phase.rs:122`) is the allocation-free partition. It refuses to name a phase (header,
+//!   "What it refuses"). `edge.rs` (`Edge`, `BlockView`) reads where a coarse view splits.
+//!   `sim.rs` uses neither (grep for `holon_closure` and `phase::` in `sim.rs`: none);
+//!   `km_world.rs:20-21` uses `Edge`, `BlockView`, `ComponentFinder`. This module uses
+//!   `phase::phase::<3>` through [`SpeciesSim::phase_reading`].
+//!
+//! ## Per old file: what it does, who depends on it
+//!
+//! * `sim.rs` (5656 lines): the Hartree-unit `Sim`, ledgers and gates. Named by ~110 examples
+//!   and tests in `holon-render`, by `holon-md` (`lib.rs:48`, the threaded `ForceExecutor`),
+//!   `holon-lens` (`lens.rs:393`, a copy of `Boundary`), `holon-draw-atoms` (`lib.rs:18`),
+//!   and in `lib.rs` behind most of the ~310 `extern "C"` exports (`holon_step`, `holon_x`,
+//!   ...), which `docs/atoms`, `docs/unified`, `docs/workbench` (app.js and smoke.mjs) call.
+//! * `cells.rs` (791): cell and neighbour lists, `BoxGeom`, `switch_c2`. Used by `sim.rs`,
+//!   `ewald.rs`, `longrange.rs`, `mw_water.rs`(by name), `lib.rs:2908`; tests `t3_replay`,
+//!   `t3_scale`, `b2_longrange`; `holon-md` (`carrier3d`, `bit_identity`).
+//! * `thermostat.rs` (370): Berendsen and stochastic-rescaling thermostats. Used by `sim.rs`;
+//!   `tests/thermostat.rs`, `examples/replace0.rs`, `examples/liquid2.rs`.
+//! * `barostat.rs` (586): chain thermostat and barostat, `scale_box`. Used by `sim.rs` and
+//!   `lib.rs:1544`; `tests/t3_barostat.rs`, `scale_box.rs`, `examples/cryo_h_compress.rs`.
+//! * `lattice.rs` (404): seeded ice builders. Used by `fluid_door.rs`; `tests/ice_seeds.rs`.
+//! * `ewald.rs` (502): Ewald sums. Used by `sim.rs`, `field.rs`; `tests/ewald.rs`.
+//! * `longrange.rs` (1119): long-range channel. Used by `sim.rs`, `channel.rs`; tests
+//!   `b2_longrange`, `pbc_legality`, `channel_ledger`.
+//! * `checkpoint.rs` (653): save/restore. Used by `sim.rs`; `replace0`, `t3_replay`.
+//! * `waterbox.rs` (170): water box builder. No in-crate user; `tests/liquid.rs`,
+//!   `rigid_adapter.rs`, `ct3_smooth.rs`, `fence_census.rs`, examples `liquid1/2`, `replace0`.
+//! * `rigid_adapter.rs` (168): rigid water to the operator contract. Used by `tests/rigid_adapter.rs`,
+//!   `examples/replace0.rs`.
+//! * `seam.rs` (1571): the seam model (extra pair terms). Used by `sim.rs`, `closure.rs`,
+//!   `checkpoint.rs`, `rigid_adapter.rs`, `lib.rs:1009` (`holon_*_seam` exports) and ~25
+//!   examples/tests.
+//! * `mw_water.rs` (722): the small mW probe. Used by `lib.rs:2804` (`MW_SIM`) behind the
+//!   `holon_mw_*` exports (`holon_mw_enable/step/x/y/z/count/box_bohr/temp/set_temp/
+//!   set_box_scale/active/disable`, and `holon_q_tet`, `holon_f_ice` when active), by
+//!   `draw_pack.rs:14` (`pack_mw`) and `km_world.rs:22` (`MwSim`, `SubstanceProbe`,
+//!   `MicroEosReading`; two probes per world). `docs/water-cube/index.html`,
+//!   `docs/workbench/{app.js,smoke.mjs}` call the `holon_mw_*` exports. No other crate
+//!   names it.
+//!
+//! What a replacement of `mw_water` must keep: the `holon_mw_*` ABI, `SubstanceProbe` /
+//! `MicroEosReading`, positions in bohr via `ANG_TO_BOHR`. The old force code exists, tested,
+//! only for water (`mw_energy_matches_mwsim` shows the two agree to 1e-14).
+//!
 //! The tests were written BEFORE the code (git history shows the order). Each prints its
 //! measured number next to the reference.
 //!
@@ -246,6 +325,13 @@ pub fn sc_fcc_lattice_energy_per_atom_ev(pot: &Potential, a: f64) -> f64 {
 
 // ------------------------------------------------------------------ simulation
 
+/// Crystal structure for the lattice builders and the slab.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Lattice {
+    Fcc,
+    Diamond,
+}
+
 /// A periodic cubic box of identical atoms under one `Potential`.
 pub struct SpeciesSim {
     pub pot: Potential,
@@ -265,6 +351,8 @@ pub struct SpeciesSim {
     pub pot_energy: f64,
     /// Sum over pairs of r_ij . F_ij, eV (the configurational virial), same time.
     pub virial: f64,
+    /// Atoms held fixed (no kick, no drift); used to melt one half of a slab.
+    pub frozen: Vec<bool>,
     // scratch
     pairs: Vec<(u32, u32, f64, f64, f64, f64)>,
     nbrs: Vec<Vec<(u32, f64, f64, f64, f64)>>,
@@ -316,6 +404,7 @@ impl SpeciesSim {
             fz: vec![0.0; n],
             pot_energy: 0.0,
             virial: 0.0,
+            frozen: vec![false; n],
             pairs: Vec::new(),
             nbrs: vec![Vec::new(); n],
             rho: vec![0.0; n],
@@ -446,6 +535,188 @@ impl SpeciesSim {
 
     pub fn pot_per_atom_ev(&self) -> f64 {
         self.pot_energy / self.n as f64
+    }
+
+    /// Potential energy per atom in kcal/mol (per molecule, for mW water).
+    pub fn pot_per_atom_kcal(&self) -> f64 {
+        self.pot_per_atom_ev() * KCAL_PER_EV
+    }
+
+    /// How many other atoms lie at a minimum-image distance in `[lo, hi]` of atom `i`.
+    pub fn neighbours_in(&self, i: usize, lo: f64, hi: f64) -> usize {
+        let l = self.box_ang;
+        let mut c = 0;
+        for j in 0..self.n {
+            if j == i {
+                continue;
+            }
+            let dx = min_image(self.x[j] - self.x[i], l);
+            let dy = min_image(self.y[j] - self.y[i], l);
+            let dz = min_image(self.z[j] - self.z[i], l);
+            let r = (dx * dx + dy * dy + dz * dz).sqrt();
+            if r >= lo && r <= hi {
+                c += 1;
+            }
+        }
+        c
+    }
+
+    /// The bond cutoff, found on the configuration: the first minimum of the pair
+    /// distribution g(r) after its first peak. Pair distances (minimum image, up to half the
+    /// box) are histogrammed in 0.04 A bins from 1.5 A, divided by r^2, smoothed over 5 bins;
+    /// the first peak is the first local maximum reaching half the global maximum; the
+    /// minimum is the first plateau-or-valley after it, taken at the middle of a flat run
+    /// (an empty gap in a cold crystal is flat zero). Panics if no minimum exists (a gas).
+    pub fn first_minimum_bond_cutoff(&self) -> f64 {
+        let (r0, dr) = (1.5, 0.04);
+        let rmax = 0.5 * self.box_ang;
+        let nb = ((rmax - r0) / dr) as usize;
+        let mut h = vec![0.0f64; nb];
+        let l = self.box_ang;
+        for i in 0..self.n {
+            for j in (i + 1)..self.n {
+                let dx = min_image(self.x[j] - self.x[i], l);
+                let dy = min_image(self.y[j] - self.y[i], l);
+                let dz = min_image(self.z[j] - self.z[i], l);
+                let r = (dx * dx + dy * dy + dz * dz).sqrt();
+                if r >= r0 && r < rmax {
+                    h[((r - r0) / dr) as usize] += 1.0;
+                }
+            }
+        }
+        for (k, v) in h.iter_mut().enumerate() {
+            let r = r0 + (k as f64 + 0.5) * dr;
+            *v /= r * r;
+        }
+        let sm: Vec<f64> = (0..nb)
+            .map(|k| {
+                let (a, b) = (k.saturating_sub(2), (k + 3).min(nb));
+                h[a..b].iter().sum::<f64>() / (b - a) as f64
+            })
+            .collect();
+        let gmax = sm.iter().cloned().fold(0.0, f64::max);
+        let peak = (1..nb - 1)
+            .find(|&k| sm[k] >= sm[k - 1] && sm[k] > sm[k + 1] && sm[k] >= 0.5 * gmax)
+            .expect("species_md: no first peak in g(r)");
+        let valley = (peak + 1..nb - 1)
+            .find(|&k| sm[k] <= sm[k - 1] && sm[k] < sm[k + 1] + 1e-300 && sm[k + 1] >= sm[k])
+            .expect("species_md: no first minimum in g(r) (a gas has no bond graph)");
+        let mut a = valley;
+        let mut b = valley;
+        while a > peak && (sm[a - 1] - sm[valley]).abs() < 1e-12 {
+            a -= 1;
+        }
+        while b + 1 < nb && (sm[b + 1] - sm[valley]).abs() < 1e-12 {
+            b += 1;
+        }
+        r0 + ((a + b) as f64 * 0.5 + 0.5) * dr
+    }
+
+    /// The bond graph at `cutoff` (atoms closer than it are bonded), read by
+    /// `holon_closure::phase::phase::<3>`: largest-component fraction, whether it winds
+    /// round the periodic box, mean degree. Edge displacements are the integer wrap counts
+    /// of the wrapped coordinates, as the module requires. No phase is named here.
+    pub fn phase_reading(&self, cutoff: f64) -> holon_closure::phase::Phase<3> {
+        use holon_closure::phase::{phase, PhaseEdge};
+        let l = self.box_ang;
+        let w: Vec<[f64; 3]> = (0..self.n)
+            .map(|i| [self.x[i].rem_euclid(l), self.y[i].rem_euclid(l), self.z[i].rem_euclid(l)])
+            .collect();
+        let mut edges = Vec::new();
+        for i in 0..self.n {
+            for j in (i + 1)..self.n {
+                let d = [w[j][0] - w[i][0], w[j][1] - w[i][1], w[j][2] - w[i][2]];
+                let m = [min_image(d[0], l), min_image(d[1], l), min_image(d[2], l)];
+                if m[0] * m[0] + m[1] * m[1] + m[2] * m[2] < cutoff * cutoff {
+                    edges.push(PhaseEdge::<3> {
+                        a: i as u32,
+                        b: j as u32,
+                        displacement: [
+                            (d[0] / l).round() as i32,
+                            (d[1] / l).round() as i32,
+                            (d[2] / l).round() as i32,
+                        ],
+                    });
+                }
+            }
+        }
+        phase::<3>(self.n, &edges)
+    }
+
+    /// A box that is half crystal (`z < L/2`, `t_crystal` K) and half liquid (`z >= L/2`,
+    /// melted at `t_melt` K for `melt_steps` steps of `dt_fs` while the crystal half is
+    /// frozen, then everything released). The box is cubic, `cells` conventional cells a
+    /// side, so the two halves are not at their own equilibrium densities until an NPT run;
+    /// the liquid half is still at `t_melt` on return. Two interfaces (z = L/2 and z = 0).
+    #[allow(clippy::too_many_arguments)]
+    pub fn slab(pot: Potential, mass: f64, kind: Lattice, cells: usize, a_ang: f64, t_crystal: f64, t_melt: f64, dt_fs: f64, melt_steps: usize, seed: u64) -> Self {
+        let mut s = match kind {
+            Lattice::Fcc => Self::fcc(pot, mass, cells, a_ang, t_crystal, seed),
+            Lattice::Diamond => Self::diamond(pot, mass, cells, a_ang, t_crystal, seed),
+        };
+        let l = s.box_ang;
+        for i in 0..s.n {
+            s.frozen[i] = s.z[i].rem_euclid(l) < 0.5 * l - 1e-9;
+        }
+        let mobile: Vec<usize> = (0..s.n).filter(|&i| !s.frozen[i]).collect();
+        let dof = (3 * mobile.len()) as f64;
+        // heat the mobile half: give it t_melt velocities, then Berendsen on it alone
+        let mut rng = Rng(seed.wrapping_mul(0xD1B5_4A32_D192_ED03) | 1);
+        for &i in &mobile {
+            s.vx[i] = rng.gauss();
+            s.vy[i] = rng.gauss();
+            s.vz[i] = rng.gauss();
+        }
+        for i in 0..s.n {
+            if s.frozen[i] {
+                s.vx[i] = 0.0;
+                s.vy[i] = 0.0;
+                s.vz[i] = 0.0;
+            }
+        }
+        let rescale_mobile = |s: &mut SpeciesSim, target: f64, gain: f64| {
+            let mut ke = 0.0;
+            for &i in &mobile {
+                ke += s.vx[i] * s.vx[i] + s.vy[i] * s.vy[i] + s.vz[i] * s.vz[i];
+            }
+            let t = s.mass_amu * ke * AMU_A2_FS2_EV / (dof * KB_EV);
+            if t > 1e-12 {
+                let f = (1.0 + gain * (target / t - 1.0)).max(0.0).sqrt();
+                for &i in &mobile {
+                    s.vx[i] *= f;
+                    s.vy[i] *= f;
+                    s.vz[i] *= f;
+                }
+            }
+        };
+        rescale_mobile(&mut s, t_melt, 1.0);
+        s.compute_forces();
+        for _ in 0..melt_steps {
+            s.vv_step(dt_fs);
+            rescale_mobile(&mut s, t_melt, dt_fs / 100.0);
+        }
+        // release, and give the crystal half its own thermal velocities
+        for i in 0..s.n {
+            if s.frozen[i] {
+                s.vx[i] = rng.gauss();
+                s.vy[i] = rng.gauss();
+                s.vz[i] = rng.gauss();
+            }
+        }
+        let cr: Vec<usize> = (0..s.n).filter(|&i| s.frozen[i]).collect();
+        let mut ke = 0.0;
+        for &i in &cr {
+            ke += s.vx[i] * s.vx[i] + s.vy[i] * s.vy[i] + s.vz[i] * s.vz[i];
+        }
+        let f = (t_crystal / (s.mass_amu * ke * AMU_A2_FS2_EV / (3.0 * cr.len() as f64 * KB_EV))).sqrt();
+        for &i in &cr {
+            s.vx[i] *= f;
+            s.vy[i] *= f;
+            s.vz[i] *= f;
+        }
+        s.frozen.iter_mut().for_each(|f| *f = false);
+        s.compute_forces();
+        s
     }
 
     pub fn volume_a3(&self) -> f64 {
@@ -635,6 +906,9 @@ impl SpeciesSim {
     fn kick(&mut self, half_dt_fs: f64) {
         let k = half_dt_fs / (self.mass_amu * AMU_A2_FS2_EV);
         for i in 0..self.n {
+            if self.frozen[i] {
+                continue;
+            }
             self.vx[i] += k * self.fx[i];
             self.vy[i] += k * self.fy[i];
             self.vz[i] += k * self.fz[i];
@@ -643,6 +917,9 @@ impl SpeciesSim {
 
     fn drift(&mut self, dt: f64) {
         for i in 0..self.n {
+            if self.frozen[i] {
+                continue;
+            }
             self.x[i] += dt * self.vx[i];
             self.y[i] += dt * self.vy[i];
             self.z[i] += dt * self.vz[i];

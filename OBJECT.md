@@ -176,6 +176,102 @@ both waves and particles as they walk the commuting square at the universe's fra
    its coefficient. *Kills:* a measured coefficient whose sign or scaling is wrong; an order
    difference that does not change sign with the CP source.
 
+### What the frame explains
+
+*Every line is THE PROJECT'S READING unless it is marked as a convergent finding or cites a
+record of this repository. The convergent findings are credited from memory and unverified
+at source. "Accounts for" means the frame gives a plain reason at napkin level; none of
+these lines is a derivation.*
+
+**Physics the frame accounts for.**
+
+1. *Why nothing outruns light.* A wall moves at most one cell per frame. `c` is the grid's
+   own step, the same rule as the stability limit of this engine's solvers: one cell per
+   step.
+2. *Time dilation and the mass shell.* A wall has one move per frame, so frames spent on net
+   motion are not available for its internal reversals. Of `N` frames a wall moving at `v`
+   steps `(1 + v/c)/2` one way and `(1 − v/c)/2` the other; if its internal rate goes as the
+   geometric mean of the two, it falls by `√(1 − v²/c²)`. The geometric mean is taken from
+   special relativity, not derived here; a plain count of the frames left over gives
+   `1 − v/c`, which is wrong. (Convergent finding: time dilation, the light-clock argument,
+   Feynman's checkerboard.)
+3. *Inertia and rest energy.* `E = m c²` is `ħ` times the reversal rate. A heavier thing is
+   one that turns around more often.
+4. *The uncertainty relation.* One step carries one unit of action, so energy times duration
+   cannot be resolved below about `ħ`: a rate cannot be read in fewer frames than one of its
+   periods. (Convergent finding: the energy–time uncertainty relation.)
+5. *Wave and particle.* Between reads the walk is a wave; at a read it is a particle. A
+   thing read more slowly than it evolves shows interference; read faster, it is frozen in
+   place. (Convergent finding: the quantum Zeno effect and decoherence; in the leptogenesis
+   model, the crossover of Blanchet, Di Bari and Raffelt, reproduced by a second instrument
+   in pull request #53, not on the main branch.)
+6. *The arrow of time.* The Record is append-only: a read writes a frame that is not
+   unwritten. Equilibrium is the state in which the walk's order difference averages to
+   nothing; a departure from equilibrium is an order difference that survives.
+7. *Horizons and entropy.* A horizon of area `A` holds an entropy of `A` divided by four
+   cell areas. (Convergent finding: Bekenstein and Hawking.) The universe's horizon is of
+   order `1e122` cells, the capacity of the Record.
+8. *The smallness of dark energy.* One over the frame count squared is `1.4e-122`, against
+   `1.1e-123` measured in Planck units, a factor of about twelve. (Convergent finding:
+   holographic dark energy.) In the two-portion language the static portion is set by the
+   frame count and the organised portion is the Record written up to the present frame.
+9. *Gravity's weakness.* `G = c⁵ τ² / ħ`. A proton's reversal rate is `7.7e-20` per frame,
+   and gravity between two protons is weaker than electromagnetism by that number squared
+   divided by the fine-structure constant: `(7.7e-20)² / (1/137) = 5.9e-39 × 137 = 8.1e-37`,
+   against the known ratio of about `1e-36`. This is the known ratio rewritten in frame
+   units, an identity and not an explanation of its size. (Convergent finding: the
+   large-number ratios of Dirac.)
+10. *The matter excess, the neutrino mass, the photon count.* Items 4, 5 and 7 above.
+
+**Results on this record the frame accounts for.**
+
+11. *Why the conserved fields with a SHORT record close* ("What the results mean",
+    statement 2). A few frames of history and one slope are the two axes of the commuting
+    square taken one step each; closure at the frame rate needs no more. In the water cube
+    the slope tightens closure sevenfold, about `0.19` m to `0.026` m
+    (`coarse_path_tracks_fine_path_on_a_standing_wave`,
+    `engine/crates/holon-render/src/km_world.rs`).
+12. *Why closure fixes forms and resting values and leaves transient sizes to rates*
+    (statement 4). A resting value does not depend on the frame; a passage is a count of the
+    frames spent crossing a matching point.
+13. *Why the flavour mix enters only through one combined variable* (`STANCE.md`, statement
+    5; STAKED, UNREAD). The reader acts once per frame on the coherence alone; the mix only
+    sets how much coherence there is to read.
+14. *Why a walk ticking once per Hubble time fails and the washout clock works* (a blind run
+    on a branch, not on the main branch). The frame is far finer than the expansion; what
+    matters to the asymmetry is how many reads fall within one washout time.
+15. *Why shot noise is the Record leaking back*
+    (`conformance/water_observatory/FLUID_ELEMENT_RESPONSE.md`, "The 0:1:0:1 walk").
+    Coarsening moves identity into the Record, and each fine frame returns a forgotten
+    molecule as a count. That note derives it from the square without the frame; the frame
+    adds only the words "each fine frame".
+16. *Why the viewer's frame sets every budget* (the renderer's frame as a declared consumer,
+    "The DRY register"; `conformance/water_observatory/ACUITY_B_RESULTS.md`). A holon is
+    simulated as finely as its reader's frame can resolve and no finer; retina acuity is the
+    same statement at the screen. The record says the frame selects allocation, not
+    thinghood, and this line claims no more.
+17. *Why a certificate that verifies one step after overwriting a state with its mean could
+    hardly fail.* It checks the walk over a single frame from a state with no record. No
+    registered entry for this misfit is in `conformance/gravity/MISFITS.md` on the main
+    branch, so the line rests on the reasoning alone.
+18. *Why the dispatch's search costs more than the run at small sizes*
+    (`conformance/qasm/QVM_ACUITY2_RESULTS.md`: `0.7–8` ms to pick runs of `40 µs–2 ms` at
+    `n ≤ 20`). Reading is not free. The frame names this and predicts no crossover size, so
+    it is consistent with the record and does not account for the number.
+19. *Why a fermion is a closed view of a vacuum that holds none, and a charge is the step of
+    its field* (`conformance/crystal/FERMION0_RESULTS.md`: what the tier above must carry is
+    one bit per bound pair, on the relationship; `conformance/crystal/KINK0_RESULTS.md`). A
+    wall is a difference between neighbouring cells, and nothing in either cell.
+20. *Why the "massless" lattice chain has a mass.* On a grid a wall that hops between two
+    sublattices reverses at a rate the spacing sets; the hidden mass is that reversal rate,
+    and it vanishes as the cell shrinks. (The shift is Dempsey, Klebanov, Pufu and Zan's, a
+    convergent finding; the match of the vacuum's gap is a retrodiction in a note that is in
+    no tree. This reading of the shift is the project's.)
+
+**What the frame does not explain:** the value of the fine-structure constant, why there are
+three generations, the size of the CP bias itself, the factor of twelve in dark energy's
+density, and the value of the coefficient `k`.
+
 ## One predicate: selection is closure of the consumer's square
 
 In `lean/CIRISHolon/Object.lean` there is one predicate, `Factors v q ≔ ∃ h, q = h ∘ v`,

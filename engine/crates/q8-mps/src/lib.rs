@@ -6,6 +6,8 @@
 
 pub mod dmrg;
 pub mod eigen;
+pub mod extrapolate;
+pub mod gap;
 pub mod lanczos;
 pub mod magic;
 pub mod mpo;

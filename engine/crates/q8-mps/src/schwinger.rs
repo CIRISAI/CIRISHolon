@@ -225,3 +225,16 @@ impl Schwinger {
         Ok((res.energy + self.constant(), res))
     }
 }
+
+/// The exact lowest charge-zero excitation of the FREE chain (`Mutation::CoulombOff`, no static
+/// charges, no background): `W = x Σ (σ⁺σ⁻ + h.c.) + (μ/2) Σ (−1)ⁿ σᶻ + λQ²` is, by Jordan–Wigner,
+/// free fermions with hopping `x` and an on-site staggered energy `±μ`. The hopping `T` anticommutes
+/// with the staggered sign, so `H² = T² + μ²` and the open chain's single-particle levels are
+/// `± sqrt(μ² + 4x² cos²(π j/(N+1)))`, `j = 1..N`; the lowest `Q = 0` excitation lifts one particle
+/// across the gap at `j = N/2`, where `cos(π N / (2(N+1))) = sin(π / (2(N+1)))`:
+///
+/// `gap(N) = 2 sqrt(μ² + 4x² sin²(π / (2(N+1))))  →  2|μ|`   (`M/g = |μ| / √x` in the continuum).
+pub fn free_gap_exact(n: usize, x: f64, mu: f64) -> f64 {
+    let s = (std::f64::consts::PI / (2.0 * (n as f64 + 1.0))).sin();
+    2.0 * (mu * mu + 4.0 * x * x * s * s).sqrt()
+}

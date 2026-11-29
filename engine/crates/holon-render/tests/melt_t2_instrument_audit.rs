@@ -385,3 +385,18 @@ fn part4_fe_nve_energy_conservation() {
 // (0.21 %); at 1.25 fs the max deviation is 0.020 (0.013 %). Stake 4 (2 %) held. But this is the
 // water potential, with water's well, so it says 5 fs is fine for water's stiffness and says
 // nothing about a stiff eps = 52.5 well, which the integrator never feels.
+
+/// POST-HOC DIAGNOSTIC (written after the first run, no stake, not part of the committed stakes):
+/// reconcile the previous run's 300 K / 1 atm E_coh (Fe 15.83 = raw 1.87) with part 2, which ran
+/// cold. Same recipe as KmWorld (new(128,300), set_species, probe_step(300,1,3) x 600).
+#[test]
+fn part5_posthoc_300k_probe_all_species() {
+    for (id, sp) in SUBSTANCES.iter().enumerate() {
+        let c = cold_run(id as u32, 300.0);
+        eprintln!(
+            "300K {:3}: -E/N raw {:.3}, x eps_ratio {:.3} | rho {:.3} vs ref {:.3} | box {:.2} (base {:.2}, species-sigma start box would be {:.2}) | T_probe {:.1} | p_raw {:.0} | calls {} conv {}",
+            NAMES[id], c.coh_raw, c.coh_raw * sp.eps / EPS_W, c.rho, sp.ref_rho, c.box_ang,
+            13.4 * sp.sigma / SIGMA_W, 13.4 * sp.sigma / SIGMA_W, c.t_probe, c.p_raw, c.calls, c.converged
+        );
+    }
+}

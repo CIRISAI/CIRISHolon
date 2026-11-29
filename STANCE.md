@@ -659,3 +659,11 @@ file's vocabulary (proved, measured, wager, open):
 - **`BARYO-2` Domain-Wall `3-4-5-0` (`conformance/crystal/baryo0/baryo2_domain_wall_3450.py`):** Extended `BARYO-1` to `L = 4` (16 qubits, `Q_g = 24`, `dim = 4,096`); Plants V-A & V-B pass to `5e-14`, and `L = 4` reveals an even-`L` free-fermion zero-mode degeneracy (`gap = 0.0000`), identifying twisted-BC / odd-`L` as the condition for a unique gapped SMG mirror boundary.
 - **`CARRIED-UNIV` 5-Domain `Factors/Carried` Law (`conformance/carried_univ/carried_univ.py`):** All 5 live domains (`FREEZE-1`, `BARYO-0/1`, `NUC-0`, `GAUGE-2D`, `STABFID`) show a `≥ 2.7×` Phase I → Phase II carried-closure jump with clean plant collapse.
 - **1 km³ 64³ GPU 3D Water Cube (PR #33 + WASM `NUC-0` bake-in):** `262,144` `RGBA16F` voxels running 3D MacCormack Navier–Stokes + VOF + buoyant/sinking ice + 3D volumetric Henyey–Greenstein clouds + certified EMA `N=128` `mW` NPT EOS + live `NUC-0` `¹⁶O` binding in `955 KB` LTO+SIMD128 WASM.
+
+
+## Measured, added 2026-11-29 (GANTT5 — Anti-Periodic Rung V, Weighted Magic & Periodic-Table Cube)
+
+- **`BARYO-3` Anti-Periodic Domain-Wall `3-4-5-0` (`conformance/crystal/baryo0/baryo3_antiperiodic_3450.py`):** Imposing Neveu–Schwarz anti-periodic BC on `L = 4` (16 qubits, `dim = 4,096`) lifts `BARYO-2`'s even-`L` zero mode (`gap = 1.4031`, `<Q_B>0 = 8.0000`) and pumps **`ΔQ_B = ±0.011715 ± 0.0013` (`9.0σ`, C-odd to 6 digits)** across the domain-wall SMG boundary (`Plants V-A/B < 3e-14`).
+- **`STABFID-MULT-WT` (`conformance/rank/stabfid_mult_weighted.py`):** `21/21` exact continuous-amplitude non-Boolean real `3+3` magic pairs certified strictly multiplicative (`max_ratio = 1.000000`), bringing our total exact multi-qubit real-state certification to `112/112` pairs (`0` counterexamples).
+- **`RM2-9b` (`conformance/rank/rm2_n9_mm_cuda.cu`):** `48` exact $4+4$ Maiorana–McFarland bent concatenations cap at `nl_2 = 176`, isolating indivisible 9-variable algebraic coupling as necessary to surpass `196`.
+- **`PERIODIC-CUBE` (`mw_water.rs` + `km_world.rs` + `docs/water-cube/`):** Generic `SubstanceProbe` + `NUC-0` now drives **H₂O, Silicon (`T_melt = 1764 K` live from SW potential!), Argon, and CO₂** in the 64³ GPU 3D Cube (`958 KB` LTO+SIMD128 WASM, zero Bevy).

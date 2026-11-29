@@ -24,15 +24,19 @@ pub struct SubstanceParams {
     pub nuc_n: u32,     // representative nucleus N (for live NUC-0!)
 }
 
-pub const SUBSTANCES: [SubstanceParams; 4] = [
+pub const SUBSTANCES: [SubstanceParams; 6] = [
     // 0: H2O (Molinero-Moore 2009 mW tetrahedral water -> ice FLOATS at 1 atm!)
-    SubstanceParams { id: 0, eps: 6.189, sigma: 2.3925, lambda: 23.15, mass_amu: 18.01528, ref_rho: 0.997, nuc_z: 8, nuc_n: 8 },
+    SubstanceParams { id: 0, eps: 6.189, sigma: 2.3925, lambda: 23.15, mass_amu: 18.01528, ref_rho: 0.997, nuc_z: 8,  nuc_n: 8 },
     // 1: Si (Stillinger-Weber 1985 tetrahedral silicon -> solid Si FLOATS on molten Si!)
     SubstanceParams { id: 1, eps: 50.00, sigma: 2.0951, lambda: 21.00, mass_amu: 28.0855,  ref_rho: 2.570, nuc_z: 14, nuc_n: 14 },
     // 2: Ar (Argon noble gas, isotropic lambda=0 -> solid Ar SINKS in liquid Ar!)
     SubstanceParams { id: 2, eps: 0.238, sigma: 3.4050, lambda: 0.00,  mass_amu: 39.948,   ref_rho: 1.400, nuc_z: 18, nuc_n: 22 },
     // 3: CO2 (Carbon dioxide, isotropic lambda=0 -> dry ice SINKS & sublimates at 1 atm!)
-    SubstanceParams { id: 3, eps: 0.450, sigma: 3.7600, lambda: 0.00,  mass_amu: 44.010,   ref_rho: 1.180, nuc_z: 6, nuc_n: 6 },
+    SubstanceParams { id: 3, eps: 0.450, sigma: 3.7600, lambda: 0.00,  mass_amu: 44.010,   ref_rho: 1.180, nuc_z: 6,  nuc_n: 6 },
+    // 4: Fe (Molten Iron, peak nuclear binding 56Fe, dense BCC/FCC -> solid Fe SINKS at ~1811 K!)
+    SubstanceParams { id: 4, eps: 52.50, sigma: 2.3200, lambda: 0.00,  mass_amu: 55.845,   ref_rho: 6.980, nuc_z: 26, nuc_n: 30 },
+    // 5: Au (Molten Gold, heavy dense FCC metal 197Au -> solid Au SINKS at ~1337 K!)
+    SubstanceParams { id: 5, eps: 39.00, sigma: 2.6400, lambda: 0.00,  mass_amu: 196.967,  ref_rho: 17.31, nuc_z: 79, nuc_n: 118 },
 ];
 
 const EPS: f64 = 6.189; // kcal/mol (default H2O)

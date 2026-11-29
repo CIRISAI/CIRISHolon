@@ -144,6 +144,8 @@
           <option value="1">🪨 Si (Silicon · ²⁸Si)</option>
           <option value="2">❄️ Ar (Argon · ⁴⁰Ar)</option>
           <option value="3">☁️ CO₂ (Dry Ice · ¹²C)</option>
+          <option value="4">🔥 Fe (Molten Iron · ⁵⁶Fe)</option>
+          <option value="5">✨ Au (Molten Gold · ¹⁹⁷Au)</option>
         </select>
         <select id="sel-n" title="Molecules when zoomed in">
           <option value="512">512 H₂O (1.5k atoms)</option>
@@ -415,6 +417,8 @@
       { sym: "Si",  nuc: "²⁸Si", tMin: 1200, tMax: 3200, tDef: 1750 },
       { sym: "Ar",  nuc: "⁴⁰Ar", tMin: 40, tMax: 220, tDef: 90 },
       { sym: "CO₂", nuc: "¹²C", tMin: 140, tMax: 360, tDef: 225 },
+      { sym: "Fe",  nuc: "⁵⁶Fe", tMin: 1200, tMax: 3400, tDef: 1900 },
+      { sym: "Au",  nuc: "¹⁹⁷Au", tMin: 900, tMax: 3000, tDef: 1450 },
     ];
     state.subId = 0;
     $("sel-sub").addEventListener("change", (e) => {
@@ -547,7 +551,7 @@
                 state.tiltX * Math.PI / 180, state.tiltY * Math.PI / 180);
         if (fluid3d) {
           invertMat4(vp, invVP);
-          fluid3d.render(W, H, invVP, camPos, { rhoIce: rhoRel, supercrit: isSupercrit });
+          fluid3d.render(W, H, invVP, camPos, { rhoIce: rhoRel, supercrit: isSupercrit, subId: state.subId });
         } else {
           gl.viewport(0, 0, W, H);
           gl.clearColor(0.045, 0.075, 0.105, 1);

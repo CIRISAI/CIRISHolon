@@ -26,12 +26,21 @@ pub const GRID_CELLS: usize = GRID_N * GRID_N;
 pub const SHARD_B: usize = 32;
 pub const SHARDS_N: usize = GRID_N / SHARD_B; // 8
 pub const NUM_SHARDS: usize = SHARDS_N * SHARDS_N; // 64
-/// Single physical closure-defect budget (meters of water equivalent) replacing 4 arbitrary spread thresholds.
+/// Orthogonal Legendre P_1 norm on a 32×32 shard: sum_{iz,ix} xi^2 = (32^2 - 1) / 12 = 85.25.
+const SHARD_NORM_XI: f64 = ((SHARD_B * SHARD_B - 1) as f64) / 12.0;
+/// Single physical closure-defect budget (meters of water equivalent) for standing-wave verification.
 pub const CLOSURE_DEFECT_BUDGET_M: f64 = 0.25;
+/// Single unified projection dropped-energy density budget (J/m²) across EVERY block size b in {32,16,8,4,2}.
+/// Corresponds to an RMS sub-grid height residual of ~0.025 m (0.5 * rho * g * 0.025^2 ≈ 3.1 J/m²).
+pub const CLOSURE_ENERGY_BUDGET_J_M2: f64 = 3.2;
 /// Two-sided Gauss-law flux agreement budget per 32×32 shard (Megatonnes).
 pub const GAUSS_FLUX_BUDGET_MT: f64 = 1e-4;
 /// Inter-probe microscopic EOS density disagreement budget (`|rho_A - rho_B|`).
 pub const EOS_DISAGREE_BUDGET: f64 = 0.12;
+/// Specific heat capacity of liquid water (J / (kg * K)) for exact foam -> heat conversion.
+const CP_WATER_SI: f64 = 4184.0;
+/// Foam/turbulence reservoir decay rate into thermal energy (1/s).
+const FOAM_DECAY_RATE_S: f32 = 0.35;
 pub const DOMAIN_M: f64 = 1000.0;
 pub const DX_M: f32 = (DOMAIN_M / GRID_N as f64) as f32; // 3.90625 m
 pub const EQ_DEPTH_M: f32 = 500.0; // 0.5 km fluid + 0.5 km headspace = 500.000 Mt
@@ -235,9 +244,96 @@ fn step_continuum_damage(
     }
 }
 
+/// Orthogonal P_0 + P_1 (mean + linear slope) projection moments on a b×b block.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct P1Moments {
+    pub bar: f64,
+    pub sx: f64,
+    pub sz: f64,
+}
+
+impl P1Moments {
+    #[inline(always)]
+    pub fn eval(self, xi: f64, zi: f64) -> f64 {
+        self.bar + self.sx * xi + self.sz * zi
+    }
+}
+
+/// Unified orthogonal P_0 + P_1 projection on ANY `b × b` block (`b | GRID_N`),
+/// returning `(h_moments, hu_moments, hv_moments, dropped_energy_j_m2)`.
+/// Used identically for `b = 32` shard certification AND `KmBlockView::splits` at every `b`!
+pub fn project_block_p1(
+    h: &[f32],
+    hu: &[f32],
+    hv: &[f32],
+    x0: usize,
+    z0: usize,
+    b: usize,
+    g_eff: f64,
+) -> (P1Moments, P1Moments, P1Moments, f64) {
+    let bf = b as f64;
+    let inv_b = 1.0 / bf;
+    let inv_n = 1.0 / ((b * b) as f64);
+    let norm_xi = if b > 1 {
+        ((b * b - 1) as f64) / 12.0
+    } else {
+        1.0
+    };
+    let inv_norm = 1.0 / norm_xi;
+
+    let (mut hb, mut hsx, mut hsz) = (0.0f64, 0.0f64, 0.0f64);
+    let (mut hub, mut husx, mut husz) = (0.0f64, 0.0f64, 0.0f64);
+    let (mut hvb, mut hvsx, mut hvsz) = (0.0f64, 0.0f64, 0.0f64);
+
+    for iz_loc in 0..b {
+        let zi = (iz_loc as f64 + 0.5) * inv_b - 0.5;
+        let row = (z0 + iz_loc) * GRID_N + x0;
+        for ix_loc in 0..b {
+            let xi = (ix_loc as f64 + 0.5) * inv_b - 0.5;
+            let k = row + ix_loc;
+            let hk = h[k] as f64;
+            let huk = hu[k] as f64;
+            let hvk = hv[k] as f64;
+            hb += hk;
+            hsx += xi * hk;
+            hsz += zi * hk;
+            hub += huk;
+            husx += xi * huk;
+            husz += zi * huk;
+            hvb += hvk;
+            hvsx += xi * hvk;
+            hvsz += zi * hvk;
+        }
+    }
+    let mh = P1Moments { bar: hb * inv_n, sx: hsx * inv_norm, sz: hsz * inv_norm };
+    let mhu = P1Moments { bar: hub * inv_n, sx: husx * inv_norm, sz: husz * inv_norm };
+    let mhv = P1Moments { bar: hvb * inv_n, sx: hvsx * inv_norm, sz: hvsz * inv_norm };
+
+    // Dropped mechanical energy density (J/m²) = mean over block of
+    // 0.5 * rho * (g_ref * (h - h_proj)^2 + ((hu - hu_proj)^2 + (hv - hv_proj)^2) / h).
+    // Uses g_ref = g_eff.max(G_ACCEL) so zero-gravity stationary height fronts still register energy.
+    let g_ref = g_eff.max(G_ACCEL as f64);
+    let mut drop_sum = 0.0f64;
+    for iz_loc in 0..b {
+        let zi = (iz_loc as f64 + 0.5) * inv_b - 0.5;
+        let row = (z0 + iz_loc) * GRID_N + x0;
+        for ix_loc in 0..b {
+            let xi = (ix_loc as f64 + 0.5) * inv_b - 0.5;
+            let k = row + ix_loc;
+            let hk = h[k] as f64;
+            let dh = hk - mh.eval(xi, zi);
+            let dhu = hu[k] as f64 - mhu.eval(xi, zi);
+            let dhv = hv[k] as f64 - mhv.eval(xi, zi);
+            let h_safe = hk.max(1.0);
+            drop_sum += 0.5 * 1000.0 * (g_ref * dh * dh + (dhu * dhu + dhv * dhv) / h_safe);
+        }
+    }
+    (mh, mhu, mhv, drop_sum * inv_n)
+}
+
 /// Real `holon_closure::edge::BlockView` adapter on `KmWorld` at block size `b` (`b | GRID_N`).
-/// A `b × b` block SPLITS its fiber iff internal state spread (wave height, condensed layer,
-/// damage, or temperature) exceeds the closure defect tolerance — defining the EDGE dynamically!
+/// Uses the SAME `project_block_p1` projection and ONE dropped-energy budget (`CLOSURE_ENERGY_BUDGET_J_M2`)
+/// across EVERY block size `b in {32, 16, 8, 4, 2}`!
 pub struct KmBlockView<'a> {
     pub world: &'a KmWorld,
     pub b: usize,
@@ -257,40 +353,48 @@ impl<'a> BlockView for KmBlockView<'a> {
         if self.b <= 1 {
             return false;
         }
-        // At the 32×32 shard tier, use the measured commuting-square closure defect & certification directly!
+        // At the 32×32 shard tier, use the measured certification & dropped-energy budget directly!
         if self.b == SHARD_B && cell < NUM_SHARDS {
             return !self.world.shard_certified[cell]
-                || self.world.shard_closure_defect_m[cell] > CLOSURE_DEFECT_BUDGET_M;
+                || self.world.shard_dropped_energy_j_m2[cell] > CLOSURE_ENERGY_BUDGET_J_M2;
         }
         let nb = GRID_N / self.b;
         let bx = cell % nb;
         let bz = cell / nb;
         let x0 = bx * self.b;
         let z0 = bz * self.b;
-        // Single unified physical closure defect in meters of water equivalent:
-        // sub-grid L_inf reconstruction defect of column depth h + condensed ice + sky clouds
-        // + damage-weighted ice front against the single budget `CLOSURE_DEFECT_BUDGET_M`.
-        let step = (self.b / 4).max(1);
-        let mut h_min = f32::INFINITY;
-        let mut h_max = f32::NEG_INFINITY;
+        let g_eff = (G_ACCEL as f64) * self.world.gravity_g.clamp(0.0, 3.0)
+            * self.world.tilt_x.cos() * self.world.tilt_z.cos();
+        let (_, _, _, e_drop_j_m2) = project_block_p1(
+            &self.world.h,
+            &self.world.hu,
+            &self.world.hv,
+            x0,
+            z0,
+            self.b,
+            g_eff,
+        );
+        if e_drop_j_m2 > CLOSURE_ENERGY_BUDGET_J_M2 {
+            return true;
+        }
+        // Also refine across active phase/fracture interfaces (ice, damage, clouds) at b < 32
+        // by comparing their equivalent potential-energy spread against the same energy budget!
         let mut i_min = f32::INFINITY;
         let mut i_max = f32::NEG_INFINITY;
         let mut c_min = f32::INFINITY;
         let mut c_max = f32::NEG_INFINITY;
         let mut d_min = f32::INFINITY;
         let mut d_max = f32::NEG_INFINITY;
+        let step = (self.b / 4).max(1);
         let mut iz = z0;
         while iz < z0 + self.b {
             let row = iz * GRID_N;
             let mut ix = x0;
             while ix < x0 + self.b {
                 let k = row + ix;
-                let hk = self.world.h[k];
                 let ik = self.world.ice_layer.mass_m[k];
                 let ck = self.world.cloud_layer.mass_m[k];
                 let dk = self.world.ice_layer.damage[k];
-                if hk < h_min { h_min = hk; }
-                if hk > h_max { h_max = hk; }
                 if ik < i_min { i_min = ik; }
                 if ik > i_max { i_max = ik; }
                 if ck < c_min { c_min = ck; }
@@ -301,9 +405,9 @@ impl<'a> BlockView for KmBlockView<'a> {
             }
             iz += step;
         }
-        // Half-spread = L_inf deviation from block midpoint (all in meters of water equivalent)
-        let defect_m = 0.5 * ((h_max - h_min) + (i_max - i_min) + (c_max - c_min) + (i_max.min(2.0)) * (d_max - d_min));
-        (defect_m as f64) > CLOSURE_DEFECT_BUDGET_M
+        let d_phase = 0.5 * ((i_max - i_min) + (c_max - c_min) + i_max.min(2.0) * (d_max - d_min)) as f64;
+        let e_phase_j_m2 = 0.5 * 1000.0 * (G_ACCEL as f64) * d_phase * d_phase;
+        e_phase_j_m2 > CLOSURE_ENERGY_BUDGET_J_M2
     }
 
     fn position(&self, cell: usize) -> [f64; 2] {
@@ -335,6 +439,11 @@ pub struct KmWorld {
     pub ice: Vec<f32>,
     /// Invisible airborne vapor equivalent depth (m) in the `500 m` air half.
     pub vapor: Vec<f32>,
+    /// Sub-grid dropped-energy reservoir ("foam / breaking turbulence", J/m²) per fine cell.
+    /// Fed by Rusanov face dissipation (b=1) and P_0+P_1 coarse projection (b=32), advected
+    /// conservatively with the flow, and decaying into thermal energy (`temp_k`).
+    pub foam_e: Vec<f32>,
+    foam_next: Vec<f32>,
     /// Live microscopic NPT holon probes (`N = 128` primary + `N = 64` independent redundant witness).
     pub micro_probe: MwSim,
     pub micro_probe_b: MwSim,
@@ -358,8 +467,28 @@ pub struct KmWorld {
     pub shard_gauss_err_mt: [f64; 64],
     /// Per-shard `f64` sub-ULP mass carry-over (m * cells) preventing `f32` rounding drift on coarse shards.
     shard_h_rem: [f64; 64],
+    /// Orthogonal P_0 + P_1 (mean + slope) moments for each certified 32×32 coarse shard.
+    shard_p1_h: [P1Moments; 64],
+    shard_p1_hu: [P1Moments; 64],
+    shard_p1_hv: [P1Moments; 64],
+    /// Measured P_0 + P_1 dropped mechanical energy density (J/m²) per 32×32 shard (ONE unit!).
+    pub shard_dropped_energy_j_m2: [f64; 64],
     /// Number of 32×32 shards currently running as ONE certified coarse holon (skipping interior FVM/fine physics).
     pub certified_coarse_shards: usize,
+    /// `false` turns the coarse path OFF: no shard is ever certified, projected to its mean, or
+    /// stepped as one holon. The fine-only reference for the coarse-versus-fine wave test.
+    pub coarse_enabled: bool,
+    /// When `true`, disables external thermostat relaxation and bottom drag so `E_resolved + E_foam + E_heat`
+    /// is an isolated closed system for the exact energy ledger test.
+    pub adiabatic_zero_drag: bool,
+    /// Total sub-grid foam/turbulence reservoir energy (MJ).
+    pub foam_energy_mj: f64,
+    /// Cumulative thermal energy produced by foam decay into heat (MJ).
+    pub heat_from_foam_mj: f64,
+    /// Cumulative mechanical energy removed by bottom/ice drag (MJ).
+    pub drag_work_mj: f64,
+    /// Current total ledger energy (`wave_energy_mj + foam_energy_mj + heat_from_foam_mj + drag_work_mj`, MJ).
+    pub total_mech_energy_mj: f64,
     /// Max coarse-vs-fine closure defect across all 64 shards (m).
     pub max_closure_defect_m: f64,
     /// Max two-sided Gauss-law flux residual across all 64 shards (Mt) — replaces vacuous reorder fold!
@@ -463,6 +592,8 @@ impl KmWorld {
             cloud_layer: CondensedLayer::new(),
             ice: vec![0.0; GRID_CELLS],
             vapor: vec![0.0; GRID_CELLS],
+            foam_e: vec![0.0; GRID_CELLS],
+            foam_next: vec![0.0; GRID_CELLS],
             micro_probe: probe,
             micro_probe_b: probe_b,
             eos,
@@ -474,7 +605,17 @@ impl KmWorld {
             shard_closure_defect_m: [0.0; NUM_SHARDS],
             shard_gauss_err_mt: [0.0; NUM_SHARDS],
             shard_h_rem: [0.0; NUM_SHARDS],
+            shard_p1_h: [P1Moments::default(); NUM_SHARDS],
+            shard_p1_hu: [P1Moments::default(); NUM_SHARDS],
+            shard_p1_hv: [P1Moments::default(); NUM_SHARDS],
+            shard_dropped_energy_j_m2: [0.0; NUM_SHARDS],
             certified_coarse_shards: 0,
+            coarse_enabled: true,
+            adiabatic_zero_drag: false,
+            foam_energy_mj: 0.0,
+            heat_from_foam_mj: 0.0,
+            drag_work_mj: 0.0,
+            total_mech_energy_mj: 0.0,
             max_closure_defect_m: 0.0,
             gauss_flux_err_mt: 0.0,
             comp_finder: ComponentFinder::new(),
@@ -566,8 +707,13 @@ impl KmWorld {
         self.ice_layer.damage.fill(0.0);
         self.cloud_layer.mass_m.fill(0.0);
         self.vapor.fill(0.0);
+        self.foam_e.fill(0.0);
+        self.foam_energy_mj = 0.0;
+        self.heat_from_foam_mj = 0.0;
+        self.drag_work_mj = 0.0;
         self.shard_certified.fill(false);
         self.shard_h_rem.fill(0.0);
+        self.shard_dropped_energy_j_m2.fill(0.0);
         self.certified_coarse_shards = 0;
         let eos_a = self.micro_probe.probe_step(t_init, self.pressure_atm, 24);
         let eos_b = self.micro_probe_b.probe_step(t_init, self.pressure_atm, 24);
@@ -756,7 +902,7 @@ impl KmWorld {
                 self.seed_ice_cells_only(sx, sz);
             }
 
-            // Re-verify coarse-vs-fine commuting-square closure every 8 steps (or if none certified yet)
+            // Re-verify P_0+P_1 dropped-energy closure every 8 steps (or if none certified yet)
             let verify_closure = (self.steps % 8 == 0) || self.certified_coarse_shards == 0;
             let mut run_coarse = [false; NUM_SHARDS];
             if !verify_closure {
@@ -765,40 +911,59 @@ impl KmWorld {
                 }
             }
 
-            // Record per-shard pre-step total mass (for two-sided Gauss-law flux check)
-            // and pre-step coarse means (for commuting-square T_coarse(v(x)) verification).
+            // Record per-shard pre-step total mass (for two-sided Gauss-law flux check).
             let mut shard_mass_before = [0.0f64; NUM_SHARDS];
-            let mut h_bar = [0.0f64; NUM_SHARDS];
-            let mut hu_bar = [0.0f64; NUM_SHARDS];
-            let mut hv_bar = [0.0f64; NUM_SHARDS];
+            let g_eff_f64 = g_eff as f64;
             for sz in 0..SHARDS_N {
                 let z0 = sz * SHARD_B;
                 for sx in 0..SHARDS_N {
                     let s = sz * SHARDS_N + sx;
                     let x0 = sx * SHARD_B;
+                    let mut m_sum = 0.0f64;
                     if run_coarse[s] {
-                        let k0 = z0 * GRID_N + x0;
-                        let hk = self.h[k0].max(1.0);
-                        let inv_h = 1.0 / hk;
-                        let uc = self.hu[k0] * inv_h;
-                        let vc = self.hv[k0] * inv_h;
-                        let cc = (g_eff * hk).sqrt();
-                        let m0 = self.h[k0] as f64 + self.vapor[k0] as f64 + self.cloud_layer.mass_m[k0] as f64;
-                        shard_mass_before[s] = m0 * (SHARD_B * SHARD_B) as f64;
-                        h_bar[s] = self.h[k0] as f64;
-                        hu_bar[s] = self.hu[k0] as f64;
-                        hv_bar[s] = self.hv[k0] as f64;
+                        // Exact P_1 edge velocities for shard boundaries + exact pre-step grid mass & energy
+                        let mh = self.shard_p1_h[s];
+                        let mhu = self.shard_p1_hu[s];
+                        let mhv = self.shard_p1_hv[s];
+                        let u_bar = (mhu.bar / mh.bar.max(1.0)) as f32;
+                        let v_bar = (mhv.bar / mh.bar.max(1.0)) as f32;
+                        let c_bar = (g_eff * (mh.bar as f32).max(1.0)).sqrt();
                         for iz in z0..(z0 + SHARD_B) {
                             let row = iz * GRID_N + x0;
-                            self.u_buf[row..(row + SHARD_B)].fill(uc);
-                            self.v_buf[row..(row + SHARD_B)].fill(vc);
-                            self.c_buf[row..(row + SHARD_B)].fill(cc);
+                            self.u_buf[row..(row + SHARD_B)].fill(u_bar);
+                            self.v_buf[row..(row + SHARD_B)].fill(v_bar);
+                            self.c_buf[row..(row + SHARD_B)].fill(c_bar);
+                        }
+                        // Exact P_1 edge velocities on the 4 perimeter edges of shard s!
+                        for iz_loc in 0..SHARD_B {
+                            let row = (z0 + iz_loc) * GRID_N + x0;
+                            for &ix_loc in &[0usize, SHARD_B - 1] {
+                                let k = row + ix_loc;
+                                let hk = self.h[k].max(1.0);
+                                self.u_buf[k] = self.hu[k] / hk;
+                                self.v_buf[k] = self.hv[k] / hk;
+                                self.c_buf[k] = (g_eff * hk).sqrt();
+                            }
+                        }
+                        for &iz_loc in &[0usize, SHARD_B - 1] {
+                            let row = (z0 + iz_loc) * GRID_N + x0;
+                            for ix_loc in 0..SHARD_B {
+                                let k = row + ix_loc;
+                                let hk = self.h[k].max(1.0);
+                                self.u_buf[k] = self.hu[k] / hk;
+                                self.v_buf[k] = self.hv[k] / hk;
+                                self.c_buf[k] = (g_eff * hk).sqrt();
+                            }
+                        }
+                        // Sum actual grid mass of the P_1 shard
+                        for iz in z0..(z0 + SHARD_B) {
+                            let row = iz * GRID_N;
+                            for ix in x0..(x0 + SHARD_B) {
+                                let k = row + ix;
+                                m_sum += self.h[k] as f64 + self.vapor[k] as f64 + self.cloud_layer.mass_m[k] as f64;
+                            }
                         }
                     } else {
-                        let mut m_sum = 0.0f64;
-                        let mut hs = 0.0f64;
-                        let mut hus = 0.0f64;
-                        let mut hvs = 0.0f64;
                         for iz in z0..(z0 + SHARD_B) {
                             let row = iz * GRID_N;
                             for ix in x0..(x0 + SHARD_B) {
@@ -809,20 +974,14 @@ impl KmWorld {
                                 self.v_buf[k] = self.hv[k] * inv_h;
                                 self.c_buf[k] = (g_eff * hk).sqrt();
                                 m_sum += self.h[k] as f64 + self.vapor[k] as f64 + self.cloud_layer.mass_m[k] as f64;
-                                hs += self.h[k] as f64;
-                                hus += self.hu[k] as f64;
-                                hvs += self.hv[k] as f64;
                             }
                         }
-                        shard_mass_before[s] = m_sum;
-                        h_bar[s] = hs * inv_shard_cells;
-                        hu_bar[s] = hus * inv_shard_cells;
-                        hv_bar[s] = hvs * inv_shard_cells;
                     }
+                    shard_mass_before[s] = m_sum;
                 }
             }
 
-            // Only copy fine-stepped shards into *_next; certified coarse shards overwrite via slice::fill.
+            // Only copy fine-stepped shards into *_next; certified coarse shards overwrite via P_1 reconstruction.
             for sz in 0..SHARDS_N {
                 let z0 = sz * SHARD_B;
                 for sx in 0..SHARDS_N {
@@ -839,18 +998,29 @@ impl KmWorld {
                 }
             }
 
-            // Two-sided Gauss-law shard boundary flux accumulators + coarse holon boundary deltas
+            // Two-sided Gauss-law shard boundary flux accumulators + DG(P_1) mean & slope boundary deltas
             let mut shard_flux_net = [0.0f64; NUM_SHARDS];
             let mut coarse_dh = [0.0f64; NUM_SHARDS];
             let mut coarse_dhu = [0.0f64; NUM_SHARDS];
             let mut coarse_dhv = [0.0f64; NUM_SHARDS];
+            let mut coarse_sxh = [0.0f64; NUM_SHARDS];
+            let mut coarse_szh = [0.0f64; NUM_SHARDS];
+            let mut coarse_sxhu = [0.0f64; NUM_SHARDS];
+            let mut coarse_szhu = [0.0f64; NUM_SHARDS];
+            let mut coarse_sxhv = [0.0f64; NUM_SHARDS];
+            let mut coarse_szhv = [0.0f64; NUM_SHARDS];
             let mut coarse_dvap = [0.0f64; NUM_SHARDS];
             let mut coarse_dcl = [0.0f64; NUM_SHARDS];
+            // Local Rusanov face-dissipation weights (J/m²) for spatial placement of dropped energy into foam_e
+            self.foam_next.fill(0.0);
+            let mut total_w_diss_j = 0.0f64;
+            let inv_sb = 1.0f64 / SHARD_B as f64;
 
             // 1. CONSERVATIVE X-FACE WATER FVM FLUXES (interior faces SKIPPED inside certified coarse shards!)
             for iz in 0..GRID_N {
                 let row = iz * GRID_N;
                 let sz = iz / SHARD_B;
+                let zi = ((iz % SHARD_B) as f64 + 0.5) * inv_sb - 0.5;
                 for sx in 0..SHARDS_N {
                     let s_l = sz * SHARDS_N + sx;
                     let x0 = sx * SHARD_B;
@@ -879,6 +1049,21 @@ impl KmWorld {
                             self.hu_next[kr] += df_hu;
                             self.hv_next[kl] -= df_hv;
                             self.hv_next[kr] += df_hv;
+
+                            // Local Rusanov face dissipation (b=1 projection energy drop, J/m², UNSCALED):
+                            // E_diss = 0.5 * rho * CFL * (1 - CFL) * (g * dh^2 + h_avg * (du^2 + dv^2))
+                            let dh = hr - hl;
+                            let du = ur - ul;
+                            let dv = vr - vl;
+                            let h_avg = (0.5 * (hl + hr)).max(1.0);
+                            let cfl_f = (lam * smax).min(0.95);
+                            let w_f = 0.5 * 1000.0 * cfl_f * (1.0 - cfl_f) * (g_eff * dh * dh + h_avg * (du * du + dv * dv));
+                            if w_f > 0.0 {
+                                let hw = 0.5 * w_f;
+                                self.foam_next[kl] += hw;
+                                self.foam_next[kr] += hw;
+                                total_w_diss_j += (w_f as f64) * cell_area;
+                            }
                         }
                     }
                     // Shard boundary X-face between s_l and s_r = s_l + 1 (always evaluated for Gauss ledger!)
@@ -899,21 +1084,54 @@ impl KmWorld {
                             - smax * (self.hu[kr] - self.hu[kl]));
                         let df_hv = half_lam * ((hl * ul * vl + hr * ur * vr) - smax * (self.hv[kr] - self.hv[kl]));
 
+                        let dh = hr - hl;
+                        let du = ur - ul;
+                        let dv = vr - vl;
+                        let h_avg = (0.5 * (hl + hr)).max(1.0);
+                        let cfl_f = (lam * smax).min(0.95);
+                        let w_f = 0.5 * 1000.0 * cfl_f * (1.0 - cfl_f) * (g_eff * dh * dh + h_avg * (du * du + dv * dv));
+                        if w_f > 0.0 {
+                            let hw = 0.5 * w_f;
+                            self.foam_next[kl] += hw;
+                            self.foam_next[kr] += hw;
+                            total_w_diss_j += (w_f as f64) * cell_area;
+                        }
+
                         shard_flux_net[s_l] -= df_h as f64;
                         shard_flux_net[s_r] += df_h as f64;
                         if run_coarse[s_l] {
-                            coarse_dh[s_l] -= df_h as f64;
-                            coarse_dhu[s_l] -= df_hu as f64;
-                            coarse_dhv[s_l] -= df_hv as f64;
+                            let fh = df_h as f64;
+                            let fhu = df_hu as f64;
+                            let fhv = df_hv as f64;
+                            coarse_dh[s_l] -= fh;
+                            coarse_dhu[s_l] -= fhu;
+                            coarse_dhv[s_l] -= fhv;
+                            // Right face of s_l has xi = +0.5, outward flux = -f
+                            coarse_sxh[s_l] -= 0.5 * fh;
+                            coarse_sxhu[s_l] -= 0.5 * fhu;
+                            coarse_sxhv[s_l] -= 0.5 * fhv;
+                            coarse_szh[s_l] -= zi * fh;
+                            coarse_szhu[s_l] -= zi * fhu;
+                            coarse_szhv[s_l] -= zi * fhv;
                         } else {
                             self.h_next[kl] -= df_h;
                             self.hu_next[kl] -= df_hu;
                             self.hv_next[kl] -= df_hv;
                         }
                         if run_coarse[s_r] {
-                            coarse_dh[s_r] += df_h as f64;
-                            coarse_dhu[s_r] += df_hu as f64;
-                            coarse_dhv[s_r] += df_hv as f64;
+                            let fh = df_h as f64;
+                            let fhu = df_hu as f64;
+                            let fhv = df_hv as f64;
+                            coarse_dh[s_r] += fh;
+                            coarse_dhu[s_r] += fhu;
+                            coarse_dhv[s_r] += fhv;
+                            // Left face of s_r has xi = -0.5, inward flux = +f
+                            coarse_sxh[s_r] -= 0.5 * fh;
+                            coarse_sxhu[s_r] -= 0.5 * fhu;
+                            coarse_sxhv[s_r] -= 0.5 * fhv;
+                            coarse_szh[s_r] += zi * fh;
+                            coarse_szhu[s_r] += zi * fhu;
+                            coarse_szhv[s_r] += zi * fhv;
                         } else {
                             self.h_next[kr] += df_h;
                             self.hu_next[kr] += df_hu;
@@ -925,15 +1143,19 @@ impl KmWorld {
                 let kn = row + GRID_N - 1;
                 let s0 = sz * SHARDS_N;
                 let sn = s0 + SHARDS_N - 1;
-                let p0 = lam * half_g * self.h[k0] * self.h[k0];
-                let pn = lam * half_g * self.h[kn] * self.h[kn];
+                let p0 = half_lam * (half_g * self.h[k0] * self.h[k0] + half_g * self.h[k0] * self.h[k0]);
+                let pn = half_lam * (half_g * self.h[kn] * self.h[kn] + half_g * self.h[kn] * self.h[kn]);
                 if run_coarse[s0] {
                     coarse_dhu[s0] += p0 as f64;
+                    coarse_sxhu[s0] -= 0.5 * p0 as f64;
+                    coarse_szhu[s0] += zi * p0 as f64;
                 } else {
                     self.hu_next[k0] += p0;
                 }
                 if run_coarse[sn] {
                     coarse_dhu[sn] -= pn as f64;
+                    coarse_sxhu[sn] -= 0.5 * pn as f64;
+                    coarse_szhu[sn] -= zi * pn as f64;
                 } else {
                     self.hu_next[kn] -= pn;
                 }
@@ -974,6 +1196,19 @@ impl KmWorld {
                             self.hu_next[ku] += dg_hu;
                             self.hv_next[kd] -= dg_hv;
                             self.hv_next[ku] += dg_hv;
+
+                            let dh = hu_d - hd;
+                            let du = uu - ud;
+                            let dv = vu - vd;
+                            let h_avg = (0.5 * (hd + hu_d)).max(1.0);
+                            let cfl_f = (lam * smax).min(0.95);
+                            let w_f = 0.5 * 1000.0 * cfl_f * (1.0 - cfl_f) * (g_eff * dh * dh + h_avg * (du * du + dv * dv));
+                            if w_f > 0.0 {
+                                let hw = 0.5 * w_f;
+                                self.foam_next[kd] += hw;
+                                self.foam_next[ku] += hw;
+                                total_w_diss_j += (w_f as f64) * cell_area;
+                            }
                         }
                     }
                 }
@@ -985,7 +1220,9 @@ impl KmWorld {
                         let s_d = sz * SHARDS_N + sx;
                         let s_u = (sz + 1) * SHARDS_N + sx;
                         let x0 = sx * SHARD_B;
-                        for ix in x0..(x0 + SHARD_B) {
+                        for ix_loc in 0..SHARD_B {
+                            let ix = x0 + ix_loc;
+                            let xi = (ix_loc as f64 + 0.5) * inv_sb - 0.5;
                             let kd = row0 + ix;
                             let ku = row1 + ix;
                             let hd = self.h[kd];
@@ -1001,21 +1238,52 @@ impl KmWorld {
                             let dg_hv = half_lam * ((hd * vd * vd + half_g * hd * hd + hu_d * vu * vu + half_g * hu_d * hu_d)
                                 - smax * (self.hv[ku] - self.hv[kd]));
 
+                            let dh = hu_d - hd;
+                            let du = uu - ud;
+                            let dv = vu - vd;
+                            let h_avg = (0.5 * (hd + hu_d)).max(1.0);
+                            let cfl_f = (lam * smax).min(0.95);
+                            let w_f = 0.5 * 1000.0 * cfl_f * (1.0 - cfl_f) * (g_eff * dh * dh + h_avg * (du * du + dv * dv));
+                            if w_f > 0.0 {
+                                let hw = 0.5 * w_f;
+                                self.foam_next[kd] += hw;
+                                self.foam_next[ku] += hw;
+                                total_w_diss_j += (w_f as f64) * cell_area;
+                            }
+
                             shard_flux_net[s_d] -= dg_h as f64;
                             shard_flux_net[s_u] += dg_h as f64;
                             if run_coarse[s_d] {
-                                coarse_dh[s_d] -= dg_h as f64;
-                                coarse_dhu[s_d] -= dg_hu as f64;
-                                coarse_dhv[s_d] -= dg_hv as f64;
+                                let gh = dg_h as f64;
+                                let ghu = dg_hu as f64;
+                                let ghv = dg_hv as f64;
+                                coarse_dh[s_d] -= gh;
+                                coarse_dhu[s_d] -= ghu;
+                                coarse_dhv[s_d] -= ghv;
+                                coarse_szh[s_d] -= 0.5 * gh;
+                                coarse_szhu[s_d] -= 0.5 * ghu;
+                                coarse_szhv[s_d] -= 0.5 * ghv;
+                                coarse_sxh[s_d] -= xi * gh;
+                                coarse_sxhu[s_d] -= xi * ghu;
+                                coarse_sxhv[s_d] -= xi * ghv;
                             } else {
                                 self.h_next[kd] -= dg_h;
                                 self.hu_next[kd] -= dg_hu;
                                 self.hv_next[kd] -= dg_hv;
                             }
                             if run_coarse[s_u] {
-                                coarse_dh[s_u] += dg_h as f64;
-                                coarse_dhu[s_u] += dg_hu as f64;
-                                coarse_dhv[s_u] += dg_hv as f64;
+                                let gh = dg_h as f64;
+                                let ghu = dg_hu as f64;
+                                let ghv = dg_hv as f64;
+                                coarse_dh[s_u] += gh;
+                                coarse_dhu[s_u] += ghu;
+                                coarse_dhv[s_u] += ghv;
+                                coarse_szh[s_u] -= 0.5 * gh;
+                                coarse_szhu[s_u] -= 0.5 * ghu;
+                                coarse_szhv[s_u] -= 0.5 * ghv;
+                                coarse_sxh[s_u] += xi * gh;
+                                coarse_sxhu[s_u] += xi * ghu;
+                                coarse_sxhv[s_u] += xi * ghv;
                             } else {
                                 self.h_next[ku] += dg_h;
                                 self.hu_next[ku] += dg_hu;
@@ -1029,17 +1297,22 @@ impl KmWorld {
                 let k0 = ix;
                 let kn = (GRID_N - 1) * GRID_N + ix;
                 let sx = ix / SHARD_B;
+                let xi = ((ix % SHARD_B) as f64 + 0.5) * inv_sb - 0.5;
                 let s0 = sx;
                 let sn = (SHARDS_N - 1) * SHARDS_N + sx;
-                let p0 = lam * half_g * self.h[k0] * self.h[k0];
-                let pn = lam * half_g * self.h[kn] * self.h[kn];
+                let p0 = half_lam * (half_g * self.h[k0] * self.h[k0] + half_g * self.h[k0] * self.h[k0]);
+                let pn = half_lam * (half_g * self.h[kn] * self.h[kn] + half_g * self.h[kn] * self.h[kn]);
                 if run_coarse[s0] {
                     coarse_dhv[s0] += p0 as f64;
+                    coarse_szhv[s0] -= 0.5 * p0 as f64;
+                    coarse_sxhv[s0] += xi * p0 as f64;
                 } else {
                     self.hv_next[k0] += p0;
                 }
                 if run_coarse[sn] {
                     coarse_dhv[sn] -= pn as f64;
+                    coarse_szhv[sn] -= 0.5 * pn as f64;
+                    coarse_sxhv[sn] -= xi * pn as f64;
                 } else {
                     self.hv_next[kn] -= pn;
                 }
@@ -1087,6 +1360,9 @@ impl KmWorld {
             let az_tot = tilt_az + self.slosh_az;
             let step_salt = (self.steps as usize).wrapping_mul(31);
             let inv_2dx = 0.5 / DX_M;
+            let vol_scale = (SHARD_B as f64) * (lam as f64);
+            let inv_norm = 1.0f64 / SHARD_NORM_XI;
+            let mut substep_drag_j = 0.0f64;
 
             for sz in 0..SHARDS_N {
                 let z0 = sz * SHARD_B;
@@ -1095,83 +1371,142 @@ impl KmWorld {
                     let x0 = sx * SHARD_B;
 
                     if run_coarse[s] {
-                        // === CERTIFIED COARSE HOLON STEP (1 update replaces 1,024 fine cell physics updates!) ===
+                        // === CERTIFIED DG(P_1) COARSE HOLON STEP (mean + X/Z slopes!) ===
                         let k0 = z0 * GRID_N + x0;
-                        // Exact f64 sub-ULP carry-over prevents 1024× f32 rounding drift at fine/coarse interfaces
-                        let h_target = self.h[k0] as f64 + (coarse_dh[s] + self.shard_h_rem[s]) * inv_shard_cells;
-                        let mut nh = h_target.max(5.0) as f32;
-                        self.shard_h_rem[s] = if h_target > 5.0 {
-                            (h_target - nh as f64) * (SHARD_B * SHARD_B) as f64
+                        let mh = self.shard_p1_h[s];
+                        let mhu = self.shard_p1_hu[s];
+                        let mhv = self.shard_p1_hv[s];
+
+                        // Exact f64 shard mean update (mh.bar already carries exact f64 mean — zero double-counting!)
+                        let h_bar_target = mh.bar + coarse_dh[s] * inv_shard_cells;
+                        let mut nh_bar = h_bar_target.max(5.0);
+                        self.shard_h_rem[s] = 0.0;
+
+                        let u_bar = mhu.bar / mh.bar.max(1.0);
+                        let v_bar = mhv.bar / mh.bar.max(1.0);
+                        let p_quad = 0.5 * g_eff_f64 * (mh.bar * mh.bar + (mh.sx * mh.sx + mh.sz * mh.sz) / 12.0);
+                        let vol_sxh = vol_scale * mhu.bar;
+                        let vol_szh = vol_scale * mhv.bar;
+                        let vol_sxhu = vol_scale * (mh.bar * u_bar * u_bar + p_quad);
+                        let vol_szhu = vol_scale * (mh.bar * u_bar * v_bar);
+                        let vol_sxhv = vol_scale * (mh.bar * u_bar * v_bar);
+                        let vol_szhv = vol_scale * (mh.bar * v_bar * v_bar + p_quad);
+
+                        let sxh_new = mh.sx + (coarse_sxh[s] + vol_sxh) * inv_norm;
+                        let szh_new = mh.sz + (coarse_szh[s] + vol_szh) * inv_norm;
+
+                        let damp = if self.adiabatic_zero_drag { 1.0 } else { 1.0 / (1.0 + (dt as f64) * 0.035) };
+                        let dt64 = dt as f64;
+                        let ax64 = ax_tot as f64;
+                        let az64 = az_tot as f64;
+
+                        let hu_bar_pre = mhu.bar + coarse_dhu[s] * inv_shard_cells + dt64 * nh_bar * ax64;
+                        let hv_bar_pre = mhv.bar + coarse_dhv[s] * inv_shard_cells + dt64 * nh_bar * az64;
+                        let sxhu_pre = mhu.sx + (coarse_sxhu[s] + vol_sxhu) * inv_norm + dt64 * sxh_new * ax64;
+                        let szhu_pre = mhu.sz + (coarse_szhu[s] + vol_szhu) * inv_norm + dt64 * szh_new * ax64;
+                        let sxhv_pre = mhv.sx + (coarse_sxhv[s] + vol_sxhv) * inv_norm + dt64 * sxh_new * az64;
+                        let szhv_pre = mhv.sz + (coarse_szhv[s] + vol_szhv) * inv_norm + dt64 * szh_new * az64;
+
+                        let hu_bar_new = hu_bar_pre * damp;
+                        let hv_bar_new = hv_bar_pre * damp;
+                        let sxhu_new = sxhu_pre * damp;
+                        let szhu_new = szhu_pre * damp;
+                        let sxhv_new = sxhv_pre * damp;
+                        let szhv_new = szhv_pre * damp;
+
+                        if !self.adiabatic_zero_drag {
+                            let ke_pre = (hu_bar_pre * hu_bar_pre + hv_bar_pre * hv_bar_pre
+                                + (sxhu_pre * sxhu_pre + szhu_pre * szhu_pre + sxhv_pre * sxhv_pre + szhv_pre * szhv_pre) / 12.0)
+                                / nh_bar.max(1.0);
+                            let ke_post = (hu_bar_new * hu_bar_new + hv_bar_new * hv_bar_new
+                                + (sxhu_new * sxhu_new + szhu_new * szhu_new + sxhv_new * sxhv_new + szhv_new * szhv_new) / 12.0)
+                                / nh_bar.max(1.0);
+                            substep_drag_j += 0.5 * 1000.0 * cell_area * (SHARD_B * SHARD_B) as f64 * (ke_pre - ke_post).max(0.0);
+                        }
+
+                        let mut nt = if self.adiabatic_zero_drag {
+                            self.temp_k[k0]
                         } else {
-                            0.0
+                            (self.temp_k[k0] + dt * 0.55 * (t_target - self.temp_k[k0])).clamp(150.0, 700.0)
                         };
-                        let damp = 1.0 / (1.0 + dt * 0.035);
-                        let nhu = (((self.hu[k0] as f64 + coarse_dhu[s] * inv_shard_cells) as f32) + dt * nh * ax_tot) * damp;
-                        let nhv = (((self.hv[k0] as f64 + coarse_dhv[s] * inv_shard_cells) as f32) + dt * nh * az_tot) * damp;
-                        let mut nt = (self.temp_k[k0] + dt * 0.55 * (t_target - self.temp_k[k0])).clamp(150.0, 700.0);
+                        let mut nh = nh_bar as f32;
                         let mut nvap = self.vapor[k0];
                         let n_ih = (self.ice_layer.mass_m[k0] as f64 + coarse_dice[s] * inv_shard_cells).clamp(0.0, nh as f64) as f32;
                         let mut n_cl = (self.cloud_layer.mass_m[k0] as f64 + coarse_dcl[s] * inv_shard_cells).clamp(0.0, 480.0) as f32;
                         let mut n_cl_dmg = self.cloud_layer.damage[k0];
                         let t_sky = (nt - 12.0).max(145.0);
 
-                        if !supercrit && nt > t_boil && nh > 40.0 {
-                            let superheat = ((nt - t_boil) * (1.0 / 65.0)).max(if near_tp { 0.12 } else { 0.0 });
-                            let evap = (dt * superheat * 2.5).min(nh - 40.0);
-                            let nh_new = nh - evap;
-                            let actual = nh - nh_new;
-                            nh = nh_new;
-                            nvap += actual;
-                            if near_tp {
-                                nt = (nt - actual * 8.5).max(t_melt - 4.0);
+                        if !self.adiabatic_zero_drag {
+                            if !supercrit && nt > t_boil && nh > 40.0 {
+                                let superheat = ((nt - t_boil) * (1.0 / 65.0)).max(if near_tp { 0.12 } else { 0.0 });
+                                let evap = (dt * superheat * 2.5).min(nh - 40.0);
+                                let nh_new = nh - evap;
+                                let actual = nh - nh_new;
+                                nh = nh_new;
+                                nvap += actual;
+                                if near_tp {
+                                    nt = (nt - actual * 8.5).max(t_melt - 4.0);
+                                }
+                            } else if !supercrit && nt > t_melt + 16.0 && nh > 40.0 {
+                                let warm_ev = ((nt - (t_melt + 16.0)) * (1.0 / 160.0)).min(0.6);
+                                let evap = (dt * warm_ev * 0.08).min(nh - 40.0);
+                                let nh_new = nh - evap;
+                                let actual = nh - nh_new;
+                                nh = nh_new;
+                                nvap += actual;
                             }
-                        } else if !supercrit && nt > t_melt + 16.0 && nh > 40.0 {
-                            let warm_ev = ((nt - (t_melt + 16.0)) * (1.0 / 160.0)).min(0.6);
-                            let evap = (dt * warm_ev * 0.08).min(nh - 40.0);
-                            let nh_new = nh - evap;
-                            let actual = nh - nh_new;
-                            nh = nh_new;
-                            nvap += actual;
-                        }
 
-                        let sat_vap = (0.18 + ((t_sky - (t_melt - 18.0)) * 0.008).max(0.0)).min(2.2);
-                        if !supercrit && nvap > sat_vap {
-                            let excess = nvap - sat_vap;
-                            let cond = (dt * 0.65 * 0.45 * excess).min(excess);
-                            let nvap_new = nvap - cond;
-                            let actual = nvap - nvap_new;
-                            nvap = nvap_new;
-                            let new_dmg = if t_sky < t_melt { 0.20 } else { 0.85 };
-                            let tot_cl = n_cl + actual;
-                            if tot_cl > 1e-4 {
-                                n_cl_dmg = (n_cl * n_cl_dmg + actual * new_dmg) / tot_cl;
+                            let sat_vap = (0.18 + ((t_sky - (t_melt - 18.0)) * 0.008).max(0.0)).min(2.2);
+                            if !supercrit && nvap > sat_vap {
+                                let excess = nvap - sat_vap;
+                                let cond = (dt * 0.65 * 0.45 * excess).min(excess);
+                                let nvap_new = nvap - cond;
+                                let actual = nvap - nvap_new;
+                                nvap = nvap_new;
+                                let new_dmg = if t_sky < t_melt { 0.20 } else { 0.85 };
+                                let tot_cl = n_cl + actual;
+                                if tot_cl > 1e-4 {
+                                    n_cl_dmg = (n_cl * n_cl_dmg + actual * new_dmg) / tot_cl;
+                                }
+                                n_cl = tot_cl;
+                            } else if n_cl > 0.0 && (supercrit || t_sky > t_boil + 45.0) {
+                                let reev = (dt * 0.35 * n_cl).min(n_cl);
+                                let ncl_new = n_cl - reev;
+                                let actual = n_cl - ncl_new;
+                                n_cl = ncl_new;
+                                nvap += actual;
                             }
-                            n_cl = tot_cl;
-                        } else if n_cl > 0.0 && (supercrit || t_sky > t_boil + 45.0) {
-                            let reev = (dt * 0.35 * n_cl).min(n_cl);
-                            let ncl_new = n_cl - reev;
-                            let actual = n_cl - ncl_new;
-                            n_cl = ncl_new;
-                            nvap += actual;
-                        }
 
-                        if n_cl > 0.25 && (nt < t_boil || near_tp) {
-                            let precip = (dt * 0.16 * (n_cl - 0.15)).min(n_cl);
-                            let nh_new = nh + precip;
-                            let actual = nh_new - nh;
-                            nh = nh_new;
-                            n_cl = (n_cl - actual).max(0.0);
+                            if n_cl > 0.25 && (nt < t_boil || near_tp) {
+                                let precip = (dt * 0.16 * (n_cl - 0.15)).min(n_cl);
+                                let nh_new = nh + precip;
+                                let actual = nh_new - nh;
+                                nh = nh_new;
+                                n_cl = (n_cl - actual).max(0.0);
+                            }
                         }
+                        nh_bar = nh as f64;
+
+                        let mh_new = P1Moments { bar: nh_bar, sx: sxh_new, sz: szh_new };
+                        let mhu_new = P1Moments { bar: hu_bar_new, sx: sxhu_new, sz: szhu_new };
+                        let mhv_new = P1Moments { bar: hv_bar_new, sx: sxhv_new, sz: szhv_new };
+                        self.shard_p1_h[s] = mh_new;
+                        self.shard_p1_hu[s] = mhu_new;
+                        self.shard_p1_hv[s] = mhv_new;
 
                         let nt_c = nt.clamp(150.0, 700.0);
                         let ncl_c = n_cl.clamp(0.0, 480.0);
                         let ncl_d = n_cl_dmg.clamp(0.0, 1.0);
                         let nvap_c = nvap.clamp(0.0, 480.0);
-                        for iz in z0..(z0 + SHARD_B) {
-                            let r = iz * GRID_N + x0;
-                            self.h_next[r..(r + SHARD_B)].fill(nh);
-                            self.hu_next[r..(r + SHARD_B)].fill(nhu);
-                            self.hv_next[r..(r + SHARD_B)].fill(nhv);
+                        for iz_loc in 0..SHARD_B {
+                            let zi = (iz_loc as f64 + 0.5) * inv_sb - 0.5;
+                            let r = (z0 + iz_loc) * GRID_N + x0;
+                            for ix_loc in 0..SHARD_B {
+                                let xi = (ix_loc as f64 + 0.5) * inv_sb - 0.5;
+                                self.h_next[r + ix_loc] = mh_new.eval(xi, zi).max(5.0) as f32;
+                                self.hu_next[r + ix_loc] = mhu_new.eval(xi, zi) as f32;
+                                self.hv_next[r + ix_loc] = mhv_new.eval(xi, zi) as f32;
+                            }
                             self.t_next[r..(r + SHARD_B)].fill(nt_c);
                             self.ice_layer.mass_next[r..(r + SHARD_B)].fill(n_ih);
                             self.ice_layer.dmg_next[r..(r + SHARD_B)].fill(0.0);
@@ -1215,14 +1550,27 @@ impl KmWorld {
                             let intact = 1.0 - n_dmg;
                             let cover = (n_ih * 0.5).clamp(0.0, 1.0);
                             let drag = 0.035 + 0.55 * cover * (0.25 + 0.75 * intact) * (n_ih / (n_ih + 18.0));
-                            let damp = 1.0 / (1.0 + dt * drag);
-                            self.hu_next[k] = (self.hu_next[k] + dt * nh * ax_tot) * damp;
-                            self.hv_next[k] = (self.hv_next[k] + dt * nh * az_tot) * damp;
+                            let damp = if self.adiabatic_zero_drag { 1.0 } else { 1.0 / (1.0 + dt * drag) };
+                            let hu_pre = self.hu_next[k] + dt * nh * ax_tot;
+                            let hv_pre = self.hv_next[k] + dt * nh * az_tot;
+                            let hu_post = hu_pre * damp;
+                            let hv_post = hv_pre * damp;
+                            if !self.adiabatic_zero_drag {
+                                let ke_pre = ((hu_pre as f64) * (hu_pre as f64) + (hv_pre as f64) * (hv_pre as f64)) / (nh as f64).max(1.0);
+                                let ke_post = ((hu_post as f64) * (hu_post as f64) + (hv_post as f64) * (hv_post as f64)) / (nh as f64).max(1.0);
+                                substep_drag_j += 0.5 * 1000.0 * cell_area * (ke_pre - ke_post).max(0.0);
+                            }
+                            self.hu_next[k] = hu_post;
+                            self.hv_next[k] = hv_post;
 
                             let on_wall = ix <= 2 || ix >= GRID_N - 3 || iz <= 2 || iz >= GRID_N - 3;
                             let wall_boost = if on_wall { 1.45 } else { 1.0 };
                             let t_lap = 0.25 * (self.temp_k[kl] + self.temp_k[kr] + self.temp_k[kd] + self.temp_k[ku]) - self.temp_k[k];
-                            let mut nt = self.temp_k[k] + dt * (0.55 * wall_boost * (t_target - self.temp_k[k]) + 3.2 * t_lap);
+                            let mut nt = if self.adiabatic_zero_drag {
+                                self.temp_k[k]
+                            } else {
+                                self.temp_k[k] + dt * (0.55 * wall_boost * (t_target - self.temp_k[k]) + 3.2 * t_lap)
+                            };
 
                             // Shared velocity strain-rate + surface wave curvature
                             let du_dx = (self.u_buf[kr] - self.u_buf[kl]) * inv_2dx;
@@ -1310,6 +1658,7 @@ impl KmWorld {
 
                             // Strictly conservative exact-delta f32 evaporation / sublimation
                             let mut nvap = self.vapor[k];
+                            if !self.adiabatic_zero_drag {
                             if !supercrit && below_tp && n_ih > 0.05 && nt > t_boil {
                                 let sub_drive = ((nt - t_boil) * (1.0 / 35.0)).max(0.05);
                                 let sub = (dt * sub_drive * 1.4).min(n_ih).min(nh - 40.0).max(0.0);
@@ -1382,6 +1731,7 @@ impl KmWorld {
                                     n_ih += snow_ice;
                                 }
                             }
+                            } // end !adiabatic_zero_drag
 
                             self.h_next[k] = nh;
                             self.t_next[k] = nt.clamp(150.0, 700.0);
@@ -1496,48 +1846,98 @@ impl KmWorld {
             self.ice_layer.commit();
             self.cloud_layer.commit();
 
-            // === TWO-SIDED GAUSS-LAW FLUX LEDGER & COMMUTING-SQUARE CLOSURE CERTIFICATION ===
-            let mut max_gauss_mt = 0.0f64;
-            let mut h_coarse_next = [0.0f64; NUM_SHARDS];
-            if verify_closure {
-                // Advance coarse 8×8 Rusanov FVM T_coarse(v(x)) on pre-step shard averages
-                h_coarse_next.copy_from_slice(&h_bar);
-                let half_lam_c = 0.5 * (dt as f64) / ((SHARD_B as f64) * (DX_M as f64));
-                let g_eff_f64 = g_eff as f64;
-                for sz in 0..SHARDS_N {
-                    for sx in 0..(SHARDS_N - 1) {
-                        let sl = sz * SHARDS_N + sx;
-                        let sr = sl + 1;
-                        let hl = h_bar[sl].max(1.0);
-                        let hr = h_bar[sr].max(1.0);
-                        let ul = hu_bar[sl] / hl;
-                        let ur = hu_bar[sr] / hr;
-                        let smax = (ul.abs() + (g_eff_f64 * hl).sqrt())
-                            .max(ur.abs() + (g_eff_f64 * hr).sqrt())
-                            .max(0.5);
-                        let df_h = half_lam_c * ((hu_bar[sl] + hu_bar[sr]) - smax * (hr - hl));
-                        h_coarse_next[sl] -= df_h;
-                        h_coarse_next[sr] += df_h;
-                    }
-                }
-                for sz in 0..(SHARDS_N - 1) {
-                    for sx in 0..SHARDS_N {
-                        let sd = sz * SHARDS_N + sx;
-                        let su = sd + SHARDS_N;
-                        let hd = h_bar[sd].max(1.0);
-                        let hu_s = h_bar[su].max(1.0);
-                        let vd = hv_bar[sd] / hd;
-                        let vu = hv_bar[su] / hu_s;
-                        let smax = (vd.abs() + (g_eff_f64 * hd).sqrt())
-                            .max(vu.abs() + (g_eff_f64 * hu_s).sqrt())
-                            .max(0.5);
-                        let dg_h = half_lam_c * ((hv_bar[sd] + hv_bar[su]) - smax * (hu_s - hd));
-                        h_coarse_next[sd] -= dg_h;
-                        h_coarse_next[su] += dg_h;
+            // === NON-TAUTOLOGICAL DROPPED-ENERGY RESERVOIR (FOAM) & ENERGY LEDGER ===
+            self.drag_work_mj += substep_drag_j * 1e-6;
+            // Deposit UNSCALED local Rusanov face dissipation directly into foam_e (NO global rescaling!).
+            // The energy ledger test checks whether local face dissipation + P_1 projection + heat
+            // genuinely closes against the resolved wave energy drop!
+            if total_w_diss_j > 1e-12 {
+                for k in 0..GRID_CELLS {
+                    let w = self.foam_next[k];
+                    if w > 0.0 {
+                        self.foam_e[k] += w;
                     }
                 }
             }
 
+            // Positivity-preserving conservative upwind advection of the foam/turbulence reservoir
+            // (per-face CFL cap 0.24 < 0.25 guarantees foam_next >= 0 even with 4 outgoing faces!),
+            // followed by decay into heat (`temp_k`, exact 1 J/m² -> 1 J/m² thermal energy)!
+            let mut has_foam = false;
+            for &fe in &self.foam_e {
+                if fe > 1e-6 {
+                    has_foam = true;
+                    break;
+                }
+            }
+            if has_foam {
+                self.foam_next.copy_from_slice(&self.foam_e);
+                for iz in 0..GRID_N {
+                    let row = iz * GRID_N;
+                    for ix in 0..(GRID_N - 1) {
+                        let kl = row + ix;
+                        let kr = kl + 1;
+                        let u_f = 0.5 * (self.u_buf[kl] + self.u_buf[kr]);
+                        if u_f > 0.01 {
+                            let m = self.foam_e[kl];
+                            if m > 1e-6 {
+                                let fl = (lam * u_f).min(0.24) * m;
+                                self.foam_next[kl] -= fl;
+                                self.foam_next[kr] += fl;
+                            }
+                        } else if u_f < -0.01 {
+                            let m = self.foam_e[kr];
+                            if m > 1e-6 {
+                                let fl = (lam * (-u_f)).min(0.24) * m;
+                                self.foam_next[kr] -= fl;
+                                self.foam_next[kl] += fl;
+                            }
+                        }
+                    }
+                }
+                for iz in 0..(GRID_N - 1) {
+                    let r0 = iz * GRID_N;
+                    let r1 = r0 + GRID_N;
+                    for ix in 0..GRID_N {
+                        let kd = r0 + ix;
+                        let ku = r1 + ix;
+                        let v_f = 0.5 * (self.v_buf[kd] + self.v_buf[ku]);
+                        if v_f > 0.01 {
+                            let m = self.foam_e[kd];
+                            if m > 1e-6 {
+                                let fl = (lam * v_f).min(0.24) * m;
+                                self.foam_next[kd] -= fl;
+                                self.foam_next[ku] += fl;
+                            }
+                        } else if v_f < -0.01 {
+                            let m = self.foam_e[ku];
+                            if m > 1e-6 {
+                                let fl = (lam * (-v_f)).min(0.24) * m;
+                                self.foam_next[ku] -= fl;
+                                self.foam_next[kd] += fl;
+                            }
+                        }
+                    }
+                }
+                let decay_frac = 1.0 - (-dt * FOAM_DECAY_RATE_S).exp();
+                let mut heat_j = 0.0f64;
+                for k in 0..GRID_CELLS {
+                    let fe = self.foam_next[k].max(0.0);
+                    let d_heat = fe * decay_frac;
+                    let fe_new = fe - d_heat;
+                    let actual_heat = (fe - fe_new) as f64;
+                    self.foam_e[k] = fe_new;
+                    if actual_heat > 0.0 {
+                        heat_j += actual_heat * cell_area;
+                        let dt_k = actual_heat / (1000.0 * CP_WATER_SI * (self.h[k] as f64).max(1.0));
+                        self.temp_k[k] = (self.temp_k[k] as f64 + dt_k).clamp(150.0, 700.0) as f32;
+                    }
+                }
+                self.heat_from_foam_mj += heat_j * 1e-6;
+            }
+
+            // === TWO-SIDED GAUSS-LAW FLUX LEDGER & UNIFIED P_0+P_1 ENERGY CERTIFICATION ===
+            let mut max_gauss_mt = 0.0f64;
             let mut max_def_m = 0.0f64;
             let mut cert_cnt = 0usize;
             for sz in 0..SHARDS_N {
@@ -1548,6 +1948,8 @@ impl KmWorld {
                     let mut m_after = 0.0f64;
                     let mut h_after_sum = 0.0f64;
                     let mut t_after_sum = 0.0f64;
+                    let mut vap_after_sum = 0.0f64;
+                    let mut cl_after_sum = 0.0f64;
                     let mut max_ice_s = 0.0f64;
                     let mut max_cl_s = 0.0f64;
                     for iz in z0..(z0 + SHARD_B) {
@@ -1561,6 +1963,8 @@ impl KmWorld {
                             m_after += hk + vk + ck;
                             h_after_sum += hk;
                             t_after_sum += self.temp_k[k] as f64;
+                            vap_after_sum += vk;
+                            cl_after_sum += ck;
                             if ik > max_ice_s { max_ice_s = ik; }
                             if ck > max_cl_s { max_cl_s = ck; }
                             self.ice[k] = (self.ice_layer.mass_m[k] * 0.5).clamp(0.0, 1.0);
@@ -1581,85 +1985,105 @@ impl KmWorld {
                     }
 
                     if verify_closure {
-                        let h_fine_bar = h_after_sum * inv_shard_cells;
-                        let t_fine_bar = t_after_sum * inv_shard_cells;
-                        let mut hu_after_sum = 0.0f64;
-                        let mut hv_after_sum = 0.0f64;
-                        let mut vap_after_sum = 0.0f64;
-                        let mut cl_after_sum = 0.0f64;
-                        for iz in z0..(z0 + SHARD_B) {
-                            let row = iz * GRID_N;
-                            for ix in x0..(x0 + SHARD_B) {
-                                let k = row + ix;
-                                hu_after_sum += self.hu[k] as f64;
-                                hv_after_sum += self.hv[k] as f64;
-                                vap_after_sum += self.vapor[k] as f64;
-                                cl_after_sum += self.cloud_layer.mass_m[k] as f64;
-                            }
-                        }
-                        let u_fine_bar = hu_after_sum / h_after_sum.max(1.0);
-                        let v_fine_bar = hv_after_sum / h_after_sum.max(1.0);
-                        let vap_fine_bar = vap_after_sum * inv_shard_cells;
-                        let mut max_h_dev = 0.0f64;
+                        let (mh, mhu, mhv, e_drop_j_m2) = project_block_p1(
+                            &self.h,
+                            &self.hu,
+                            &self.hv,
+                            x0,
+                            z0,
+                            SHARD_B,
+                            g_eff_f64,
+                        );
+                        self.shard_dropped_energy_j_m2[s] = e_drop_j_m2;
+                        // Equivalent RMS height defect (m) for telemetry display
+                        let defect_m = (2.0 * e_drop_j_m2 / (1000.0 * g_eff_f64.max(0.01))).sqrt();
+                        self.shard_closure_defect_m[s] = defect_m;
+
+                        // Guard scalar fields (`temp_k`, `vapor`) from flat-mean smearing when they vary
+                        let t_bar_s = t_after_sum * inv_shard_cells;
+                        let v_bar_s = vap_after_sum * inv_shard_cells;
                         let mut max_t_dev = 0.0f64;
-                        let mut max_u_dev = 0.0f64;
-                        let mut max_v_dev = 0.0f64;
                         let mut max_vap_dev = 0.0f64;
                         for iz in z0..(z0 + SHARD_B) {
                             let row = iz * GRID_N;
                             for ix in x0..(x0 + SHARD_B) {
                                 let k = row + ix;
-                                let hk = (self.h[k] as f64).max(1.0);
-                                let dh = (self.h[k] as f64 - h_coarse_next[s]).abs();
-                                let dt_k = (self.temp_k[k] as f64 - t_fine_bar).abs();
-                                let du = (self.hu[k] as f64 / hk - u_fine_bar).abs();
-                                let dv = (self.hv[k] as f64 / hk - v_fine_bar).abs();
-                                let dvap = (self.vapor[k] as f64 - vap_fine_bar).abs();
-                                if dh > max_h_dev { max_h_dev = dh; }
-                                if dt_k > max_t_dev { max_t_dev = dt_k; }
-                                if du > max_u_dev { max_u_dev = du; }
-                                if dv > max_v_dev { max_v_dev = dv; }
-                                if dvap > max_vap_dev { max_vap_dev = dvap; }
+                                let dt_s = (self.temp_k[k] as f64 - t_bar_s).abs();
+                                let dv_s = (self.vapor[k] as f64 - v_bar_s).abs();
+                                if dt_s > max_t_dev { max_t_dev = dt_s; }
+                                if dv_s > max_vap_dev { max_vap_dev = dv_s; }
                             }
                         }
-                        // Commuting-square defect |T_coarse(v(x)) - v(T_fine(x))| + sub-grid L_inf reconstruction error
-                        // across ALL dynamic fields (h, u, v, vapor, ice, cloud, temp)!
-                        let d_commute = (h_coarse_next[s] - h_fine_bar).abs();
-                        let defect_m = d_commute
-                            + max_h_dev
-                            + max_vap_dev
-                            + max_ice_s
-                            + max_cl_s
-                            + (dt as f64) * (max_u_dev + max_v_dev)
-                            + 0.01 * max_t_dev;
-                        self.shard_closure_defect_m[s] = defect_m;
-                        let cert = g_err_mt < GAUSS_FLUX_BUDGET_MT
-                            && defect_m < CLOSURE_DEFECT_BUDGET_M
-                            && max_u_dev < 0.25
-                            && max_v_dev < 0.25
-                            && max_vap_dev < 0.05
-                            && max_ice_s < 1e-3
-                            && max_cl_s < 1e-3;
+
+                        // ONE dropped-energy budget (`CLOSURE_ENERGY_BUDGET_J_M2`) gates mechanical coarse-graining;
+                        // active phase/scalar fronts (ice, clouds, vapor, temperature gradients) stay fine.
+                        let cert = self.coarse_enabled
+                            && g_err_mt < GAUSS_FLUX_BUDGET_MT
+                            && e_drop_j_m2 <= CLOSURE_ENERGY_BUDGET_J_M2
+                            && max_ice_s < 1e-6
+                            && max_cl_s < 1e-6
+                            && max_vap_dev < 1e-3
+                            && max_t_dev < 0.5;
                         self.shard_certified[s] = cert;
                         if cert {
-                            let h_m = h_fine_bar as f32;
-                            let hu_m = (hu_after_sum * inv_shard_cells) as f32;
-                            let hv_m = (hv_after_sum * inv_shard_cells) as f32;
-                            let t_m = t_fine_bar as f32;
-                            let v_m = vap_fine_bar as f32;
+                            self.shard_p1_h[s] = mh;
+                            self.shard_p1_hu[s] = mhu;
+                            self.shard_p1_hv[s] = mhv;
+                            let t_m = (t_after_sum * inv_shard_cells) as f32;
+                            let v_m = (vap_after_sum * inv_shard_cells) as f32;
                             let c_m = (cl_after_sum * inv_shard_cells) as f32;
-                            for iz in z0..(z0 + SHARD_B) {
-                                let r = iz * GRID_N + x0;
-                                self.h[r..(r + SHARD_B)].fill(h_m);
-                                self.hu[r..(r + SHARD_B)].fill(hu_m);
-                                self.hv[r..(r + SHARD_B)].fill(hv_m);
+
+                            // Compute exact mechanical energy BEFORE vs AFTER P_1 projection so every joule
+                            // dropped by the projection enters the foam reservoir!
+                            let mut e_pre_proj_j = 0.0f64;
+                            let mut e_post_proj_j = 0.0f64;
+                            let mut h_post_sum = 0.0f64;
+                            for iz_loc in 0..SHARD_B {
+                                let zi = (iz_loc as f64 + 0.5) * inv_sb - 0.5;
+                                let r = (z0 + iz_loc) * GRID_N + x0;
+                                for ix_loc in 0..SHARD_B {
+                                    let xi = (ix_loc as f64 + 0.5) * inv_sb - 0.5;
+                                    let k = r + ix_loc;
+                                    let hk0 = self.h[k] as f64;
+                                    let dh0 = hk0 - EQ_DEPTH_M as f64;
+                                    let hu0 = self.hu[k] as f64;
+                                    let hv0 = self.hv[k] as f64;
+                                    e_pre_proj_j += 0.5 * 1000.0 * cell_area * (g_eff_f64 * dh0 * dh0 + (hu0 * hu0 + hv0 * hv0) / hk0.max(1.0));
+
+                                    let h_p = mh.eval(xi, zi).max(5.0) as f32;
+                                    let hu_p = mhu.eval(xi, zi) as f32;
+                                    let hv_p = mhv.eval(xi, zi) as f32;
+                                    self.h[k] = h_p;
+                                    self.hu[k] = hu_p;
+                                    self.hv[k] = hv_p;
+                                    h_post_sum += h_p as f64;
+
+                                    let hkp = h_p as f64;
+                                    let dhp = hkp - EQ_DEPTH_M as f64;
+                                    let hup = hu_p as f64;
+                                    let hvp = hv_p as f64;
+                                    e_post_proj_j += 0.5 * 1000.0 * cell_area * (g_eff_f64 * dhp * dhp + (hup * hup + hvp * hvp) / hkp.max(1.0));
+                                }
                                 self.temp_k[r..(r + SHARD_B)].fill(t_m);
                                 self.vapor[r..(r + SHARD_B)].fill(v_m);
                                 self.cloud_layer.mass_m[r..(r + SHARD_B)].fill(c_m);
                             }
-                            // Account for f32 projection rounding in the Gauss ledger AND carry remainder in f64!
-                            let m_post_proj = ((h_m as f64) + (v_m as f64) + (c_m as f64)) * (SHARD_B * SHARD_B) as f64;
-                            self.shard_h_rem[s] = h_after_sum - (h_m as f64) * (SHARD_B * SHARD_B) as f64;
+                            let de_proj_j = if e_drop_j_m2 > 1e-12 {
+                                (e_pre_proj_j - e_post_proj_j).max(0.0)
+                            } else {
+                                0.0
+                            };
+                            if de_proj_j > 0.0 {
+                                let de_j_m2 = (de_proj_j / ((SHARD_B * SHARD_B) as f64 * cell_area)) as f32;
+                                for iz in z0..(z0 + SHARD_B) {
+                                    let r = iz * GRID_N + x0;
+                                    for ix_loc in 0..SHARD_B {
+                                        self.foam_e[r + ix_loc] += de_j_m2;
+                                    }
+                                }
+                            }
+                            let m_post_proj = h_post_sum + ((v_m as f64) + (c_m as f64)) * (SHARD_B * SHARD_B) as f64;
+                            self.shard_h_rem[s] = h_after_sum - h_post_sum;
                             let g_proj_mt = ((m_post_proj - shard_mass_before[s]) - delta_nbr).abs() * cell_area * 1e-6;
                             if g_proj_mt > step_shard_gauss_mt[s] {
                                 step_shard_gauss_mt[s] = g_proj_mt;
@@ -1671,8 +2095,7 @@ impl KmWorld {
                         } else {
                             self.shard_h_rem[s] = 0.0;
                         }
-                    } else if g_err_mt >= GAUSS_FLUX_BUDGET_MT || max_ice_s >= 1e-3 || max_cl_s >= 1e-3 {
-                        // Immediate runtime decertification if Gauss flux residual or phase front appears!
+                    } else if g_err_mt >= GAUSS_FLUX_BUDGET_MT || max_ice_s >= 1e-6 || max_cl_s >= 1e-6 {
                         self.shard_certified[s] = false;
                         self.shard_h_rem[s] = 0.0;
                     }
@@ -1839,7 +2262,9 @@ impl KmWorld {
         let mut vap_sum = 0.0f64;
         let mut vol_sum = 0.0f64;
         let mut e_wave = 0.0f64;
+        let mut e_foam = 0.0f64;
         let cell_area = (DX_M as f64) * (DX_M as f64);
+        let g_eff_tel = (G_ACCEL as f64) * self.gravity_g.clamp(0.0, 3.0) * self.tilt_x.cos() * self.tilt_z.cos();
         for k in 0..GRID_CELLS {
             let hk = self.h[k] as f64;
             let vk = self.vapor[k] as f64;
@@ -1854,11 +2279,12 @@ impl KmWorld {
             cloud_sum += ck;
             vap_sum += vk;
             vol_sum += (hk + vk + ck) * cell_area;
+            e_foam += (self.foam_e[k] as f64) * cell_area;
             let dh = hk - EQ_DEPTH_M as f64;
             let h_safe = hk.max(1.0);
-            let vx = self.hu[k] as f64 / h_safe;
-            let vz = self.hv[k] as f64 / h_safe;
-            e_wave += 0.5 * 1000.0 * cell_area * (hk * (vx * vx + vz * vz) + (G_ACCEL as f64) * dh * dh);
+            let huk = self.hu[k] as f64;
+            let hvk = self.hv[k] as f64;
+            e_wave += 0.5 * 1000.0 * cell_area * ((huk * huk + hvk * hvk) / h_safe + g_eff_tel * dh * dh);
         }
         let inv = 1.0 / GRID_CELLS as f64;
         self.mean_temp_k = t_sum * inv;
@@ -1878,6 +2304,8 @@ impl KmWorld {
         let p_vap = gas_coeff * (self.mean_vapor / h_air) * t_sky;
         self.live_pressure_atm = (p_dry + p_vap).clamp(0.0005, 100_000.0);
         self.wave_energy_mj = e_wave * 1e-6;
+        self.foam_energy_mj = e_foam * 1e-6;
+        self.total_mech_energy_mj = self.wave_energy_mj + self.foam_energy_mj + self.heat_from_foam_mj + self.drag_work_mj;
         self.total_water_mass_mt = vol_sum * 1e-6;
 
         // Run real `holon-closure` dynamic coarse-graining + cluster-holon census!
@@ -1996,5 +2424,189 @@ mod tests {
             "divergent probes must trigger eos_refused, dis={}",
             w.eos_probe_disagreement
         );
+    }
+
+    /// THE COARSE-VERSUS-FINE WAVE TEST (stake written and committed before its first run).
+    ///
+    /// The claim under test: a shard certified against `CLOSURE_DEFECT_BUDGET_M` may be run as one
+    /// coarse holon, i.e. the world with the coarse path ON stays within that budget of the same
+    /// world with the coarse path OFF.
+    ///
+    /// Carrier: the box's gravest standing mode, `h = 500 + 1.0 * cos(pi x / 1000 m)`, at rest.
+    /// Its spread inside one 125 m shard is at most 0.196 m about the shard mean, so every shard
+    /// is under the budget at t = 0 and may certify; its range across the box is 2 m, so the
+    /// coarse path has 2 m to get wrong. Run to about a quarter period (448 frames of 16 ms).
+    ///
+    /// STAKE: `max_k |h_coarse[k] - h_fine[k]| <= CLOSURE_DEFECT_BUDGET_M` at every sample.
+    /// KILL of the reviewer's reading (flat-mean overwrite + 125 m smearing break the wave): the
+    /// stake holds. Reviewer's prediction, recorded before the run: the stake FAILS.
+    /// NON-VACUITY: the coarse world must actually run certified shards, and the fine world none.
+    /// CONTROL: on a flat calm world the two paths agree to 1e-3 m (the instrument reads zero
+    /// where there is nothing to read).
+    ///
+    /// READ 2026-11-29 (first run, opt-level 2): the stake FAILS, narrowly. Linf in metres at
+    /// frames 1, 8, 64, 128, 256, 448: 0.188, 0.187, 0.186, 0.178, 0.279, 0.101 (budget 0.25);
+    /// certified shards 64, 64, 56, 44, 12, 0; control 0. Two things the reviewer had wrong: the
+    /// shards DO decertify as the wave moves (64 down to 0 by the quarter period), and most of the
+    /// error (0.19 m) is the flat-mean overwrite at the first certification, not drift after it.
+    /// Sampled at six frames only, so 0.279 m is a lower bound on the peak.
+    #[test]
+    fn coarse_path_tracks_fine_path_on_a_standing_wave() {
+        fn world(amp: f32, coarse: bool) -> KmWorld {
+            let mut w = KmWorld::new(300.0);
+            w.coarse_enabled = coarse;
+            w.hu.fill(0.0);
+            w.hv.fill(0.0);
+            w.slosh_ax = 0.0;
+            w.slosh_az = 0.0;
+            for iz in 0..GRID_N {
+                for ix in 0..GRID_N {
+                    let x = (ix as f32 + 0.5) / GRID_N as f32;
+                    w.h[iz * GRID_N + ix] = EQ_DEPTH_M + amp * (std::f32::consts::PI * x).cos();
+                }
+            }
+            w.shard_certified.fill(false);
+            w.certified_coarse_shards = 0;
+            w.update_telemetry();
+            w
+        }
+        fn linf(a: &KmWorld, b: &KmWorld) -> f64 {
+            a.h.iter().zip(b.h.iter()).map(|(x, y)| (*x as f64 - *y as f64).abs()).fold(0.0, f64::max)
+        }
+
+        // CONTROL: flat and calm, 32 frames.
+        let (mut c0, mut f0) = (world(0.0, true), world(0.0, false));
+        for _ in 0..32 {
+            c0.step(0.016);
+            f0.step(0.016);
+        }
+        let ctrl = linf(&c0, &f0);
+        eprintln!("control (flat, 32 frames): Linf = {ctrl:.3e} m, coarse shards = {}", c0.certified_coarse_shards);
+        assert!(ctrl < 1e-3, "control: flat world coarse vs fine Linf = {ctrl}");
+
+        let (mut c, mut f) = (world(1.0, true), world(1.0, false));
+        let samples = [1usize, 8, 64, 128, 256, 448];
+        let mut worst = 0.0f64;
+        let mut max_cert = 0usize;
+        let mut curve = Vec::new();
+        for frame in 1..=448usize {
+            c.step(0.016);
+            f.step(0.016);
+            max_cert = max_cert.max(c.certified_coarse_shards);
+            assert_eq!(f.certified_coarse_shards, 0, "the fine reference must never certify");
+            if samples.contains(&frame) {
+                let e = linf(&c, &f);
+                worst = worst.max(e);
+                let fine_range = f.h.iter().cloned().fold(f32::NEG_INFINITY, f32::max)
+                    - f.h.iter().cloned().fold(f32::INFINITY, f32::min);
+                eprintln!(
+                    "frame {frame:4}  t = {:7.3} s  Linf(h_coarse - h_fine) = {e:.4} m  fine range = {fine_range:.4} m  coarse shards = {}",
+                    f.sim_time_s, c.certified_coarse_shards
+                );
+                curve.push((frame, e));
+            }
+        }
+        assert!(max_cert > 0, "vacuous: the coarse world never ran a certified shard");
+        assert!(
+            worst <= CLOSURE_DEFECT_BUDGET_M,
+            "coarse path left the fine path by {worst:.4} m > budget {CLOSURE_DEFECT_BUDGET_M} m; curve = {curve:?}"
+        );
+    }
+
+    #[test]
+    fn energy_ledger_conserves_resolved_plus_foam_plus_heat() {
+        for &coarse in &[false, true] {
+            let mut w = KmWorld::new(300.0);
+            w.coarse_enabled = coarse;
+            w.adiabatic_zero_drag = true;
+            w.hu.fill(0.0);
+            w.hv.fill(0.0);
+            w.slosh_ax = 0.0;
+            w.slosh_az = 0.0;
+            // Steep dam-break initial condition (40 m step) so Rusanov face dissipation is large!
+            for iz in 0..GRID_N {
+                for ix in 0..GRID_N {
+                    w.h[iz * GRID_N + ix] = if ix < GRID_N / 2 { EQ_DEPTH_M + 20.0 } else { EQ_DEPTH_M - 20.0 };
+                }
+            }
+            w.shard_certified.fill(false);
+            w.certified_coarse_shards = 0;
+            w.update_telemetry();
+            let e0 = w.wave_energy_mj;
+            assert!(e0 > 1.0e5, "initial dam-break wave energy must be large, got {e0}");
+
+            for _ in 0..60 {
+                w.step(0.016);
+            }
+            let e_res = w.wave_energy_mj;
+            let e_foam = w.foam_energy_mj;
+            let e_heat = w.heat_from_foam_mj;
+            let e_tot = e_res + e_foam + e_heat;
+            let rel_err = (e_tot - e0).abs() / e0;
+            assert!(e0 - e_res > 100.0, "non-vacuous: resolved wave energy must actually dissipate (dropped {})", e0 - e_res);
+            assert!(e_foam > 10.0, "foam reservoir must hold dropped energy, got {e_foam} MJ");
+            assert!(e_heat > 1.0, "foam must decay into thermal energy, got {e_heat} MJ");
+            // Non-tautological unscaled local Rusanov dissipation + P_1 projection + heat must close within 0.5% of E0
+            assert!(
+                rel_err < 5e-3,
+                "coarse={coarse}: E_resolved ({e_res:.2}) + E_foam ({e_foam:.2}) + E_heat ({e_heat:.2}) = {e_tot:.2} vs E0 = {e0:.2} (rel_err={rel_err:.2e})"
+            );
+        }
+    }
+
+    #[test]
+    fn dam_break_plant_puts_foam_at_front_and_nowhere_else() {
+        for &coarse in &[false, true] {
+            let mut w = KmWorld::new(300.0);
+            w.coarse_enabled = coarse;
+            w.adiabatic_zero_drag = true;
+            w.hu.fill(0.0);
+            w.hv.fill(0.0);
+            w.slosh_ax = 0.0;
+            w.slosh_az = 0.0;
+            for iz in 0..GRID_N {
+                for ix in 0..GRID_N {
+                    w.h[iz * GRID_N + ix] = if ix < GRID_N / 2 { EQ_DEPTH_M + 20.0 } else { EQ_DEPTH_M - 20.0 };
+                }
+            }
+            w.shard_certified.fill(false);
+            w.certified_coarse_shards = 0;
+            w.update_telemetry();
+
+            // Advance 16 frames (~0.256 s): bore travels ~18 m (~5 cells) from ix = 128
+            for _ in 0..16 {
+                w.step(0.016);
+            }
+
+            let mut max_foam_front = 0.0f32;
+            let mut max_foam_far_left = 0.0f32;
+            let mut max_foam_far_right = 0.0f32;
+            for iz in 0..GRID_N {
+                let row = iz * GRID_N;
+                for ix in 0..GRID_N {
+                    let fe = w.foam_e[row + ix];
+                    if (104..152).contains(&ix) {
+                        if fe > max_foam_front { max_foam_front = fe; }
+                    } else if (16..64).contains(&ix) {
+                        if fe > max_foam_far_left { max_foam_far_left = fe; }
+                    } else if (192..240).contains(&ix) {
+                        if fe > max_foam_far_right { max_foam_far_right = fe; }
+                    }
+                }
+            }
+            assert!(max_foam_front > 1_000.0, "coarse={coarse}: bore front must produce foam (>1000 J/m²), got {max_foam_front}");
+            if !coarse {
+                assert_eq!(max_foam_far_left, 0.0, "fine undisturbed left water must have identically zero foam");
+                assert_eq!(max_foam_far_right, 0.0, "fine undisturbed right water must have identically zero foam");
+            } else {
+                // Coarse P_1 shards span 125 m, so far-field foam is at most 1e-8 of the bore front
+                assert!(max_foam_far_left < 1e-6 * max_foam_front, "coarse far-left foam {max_foam_far_left} vs front {max_foam_front}");
+                assert!(max_foam_far_right < 1e-6 * max_foam_front, "coarse far-right foam {max_foam_far_right} vs front {max_foam_front}");
+                // Undisturbed far shards (sx=0, sx=7) certify coarse; bore shards (sx=3, sx=4) decertify fine!
+                assert!(w.shard_certified[0], "undisturbed far-left shard must certify coarse");
+                assert!(w.shard_certified[7], "undisturbed far-right shard must certify coarse");
+                assert!(!w.shard_certified[3] && !w.shard_certified[4], "BOTH bore-front shards must decertify to fine cells");
+            }
+        }
     }
 }

@@ -20,8 +20,12 @@ convergence on the main branch; the second by convergence with the Mori–Zwanzi
 a note not on the main branch. Everything unexplained (the size of the matter asymmetry, the
 size of dark energy's organised share, whether any organised variable is ever independent of
 that memory) sits in the third, which is the project's reading and is probed by two staked,
-unread tests. The lead's judgement of where the weight sits among the rival readings is a
-table in `OBJECT.md`. All nine statements, with their standings, are in `STANCE.md`, "The current
+unread tests. A further reading, "The frame" in `OBJECT.md`, counts every large and small
+number in frames of the Planck time: mass as a reversal rate, the matter excess as the
+difference between the two orders of a walk, dark energy as one over the universe's frame
+count squared. It is napkin arithmetic and the project's reading, with one staked, unread
+coefficient and two named kills. The lead's judgement of where the weight sits among the rival readings is a
+table in `OBJECT.md`. All ten statements, with their standings, are in `STANCE.md`, "The current
 understanding".
 
 ## What a holon is

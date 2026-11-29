@@ -304,7 +304,7 @@ static std::vector<uint8_t> make_tt(int n, const std::vector<uint32_t> &monos) {
     return tt;
 }
 
-static void check_state(const char *name, int n, const std::vector<uint8_t> &tt) {
+static bool check_state(const char *name, int n, const std::vector<uint8_t> &tt, bool mutate_drop_rank_factor = false) {
     auto t0 = std::chrono::steady_clock::now();
     auto exp_tab = build_pauli_exp_table(tt, n);
 
@@ -323,20 +323,20 @@ static void check_state(const char *name, int n, const std::vector<uint8_t> &tt)
     double F = (double)p / (double)q;
 
     bool aligned = true;
-    double worst_ratio = 0.0;
-    int worst_r = n;
+    double max_nontriv_ratio = 0.0;
+    int max_nontriv_r = 0;
+    double per_rank_ratio[8] = {0};
 
     // Explicit r = 0 (k = n, Pi = I) check: 1 <= 2^{n/2} * F  <=>  q^2 <= 2^n * p^2
     {
+        int shift0 = mutate_drop_rank_factor ? 0 : n;
         __uint128_t lhs0 = (__uint128_t)q * q;
-        __uint128_t rhs0 = ((__uint128_t)1 << n) * (__uint128_t)p * (__uint128_t)p;
-        double ratio0 = 1.0 / (std::pow(2.0, 0.5 * n) * F);
-        if (ratio0 > worst_ratio) { worst_ratio = ratio0; worst_r = 0; }
-        if (lhs0 > rhs0) {
-            aligned = false;
-            printf("  [VIOLATION!!] %s (n=%d) at r=0 (k=%d, Pi=I): 1.0 > 2^(n/2)*F=%.8f (ratio=%.8f)\n",
-                   name, n, n, std::pow(2.0, 0.5 * n) * F, ratio0);
-        }
+        __uint128_t rhs0 = ((__uint128_t)1 << shift0) * (__uint128_t)p * (__uint128_t)p;
+        double denom0 = (mutate_drop_rank_factor ? 1.0 : std::pow(2.0, 0.5 * n)) * F;
+        double ratio0 = 1.0 / denom0;
+        per_rank_ratio[0] = ratio0;
+        if (ratio0 > max_nontriv_ratio) { max_nontriv_ratio = ratio0; max_nontriv_r = 0; }
+        if (lhs0 > rhs0) aligned = false;
     }
 
     for (int r = 1; r <= n; ++r) {
@@ -348,34 +348,45 @@ static void check_state(const char *name, int n, const std::vector<uint8_t> &tt)
             exit(1);
         }
         int k = n - r;
-        // Exact 128-bit integer check: q^2 * A^2 <= 2^{3n + r} * p^2
+        int shift = mutate_drop_rank_factor ? (2 * (n + r)) : (3 * n + r);
+        // Exact 128-bit integer check: q^2 * A^2 <= 2^{3n + r} * p^2 (or 2^{2(n+r)} * p^2 if mutated)
         __uint128_t lhs = (__uint128_t)q * q * (__uint128_t)res.max_A * (__uint128_t)res.max_A;
-        __uint128_t rhs = ((__uint128_t)1 << (3 * n + r)) * (__uint128_t)p * (__uint128_t)p;
+        __uint128_t rhs = ((__uint128_t)1 << shift) * (__uint128_t)p * (__uint128_t)p;
         double ov = (double)res.max_A / (double)(1ULL << (n + r));
-        double bound = std::pow(2.0, 0.5 * k) * F;
+        double bound = (mutate_drop_rank_factor ? 1.0 : std::pow(2.0, 0.5 * k)) * F;
         double ratio = ov / bound;
-        if (ratio > worst_ratio) { worst_ratio = ratio; worst_r = r; }
+        per_rank_ratio[r] = ratio;
+        if (r < n && ratio > max_nontriv_ratio) { max_nontriv_ratio = ratio; max_nontriv_r = r; }
         if (lhs > rhs) {
             aligned = false;
-            printf("  [VIOLATION!!] %s (n=%d) at r=%d (k=%d): ov=%.8f > 2^(k/2)*F=%.8f (ratio=%.8f)\n",
-                   name, n, r, k, ov, bound, ratio);
-            printf("    Witness generators (2n-bit x|z): ");
-            for (int i = 0; i < r; ++i) printf("0x%X ", res.best_gens[i]);
-            printf("| s=0x%X\n", res.best_s);
+            if (!mutate_drop_rank_factor) {
+                printf("  [VIOLATION!!] %s (n=%d) at r=%d (k=%d): ov=%.8f > 2^(k/2)*F=%.8f (ratio=%.8f)\n",
+                       name, n, r, k, ov, bound, ratio);
+                printf("    Witness generators (2n-bit x|z): ");
+                for (int i = 0; i < r; ++i) printf("0x%X ", res.best_gens[i]);
+                printf("| s=0x%X\n", res.best_s);
+            }
         }
     }
     auto t1 = std::chrono::steady_clock::now();
     double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
-    printf("n=%d | %-28s | F=%4llu/%-4llu (%.6f) | max_ratio=%.6f (r=%d) | %s | %.1f ms\n",
-           n, name, (unsigned long long)p, (unsigned long long)q, F, worst_ratio, worst_r,
-           aligned ? "ALIGNED (EXACT)" : "MISALIGNED!!", ms);
+    printf("n=%d | %-26s | F=%3llu/%-3llu | r=0..%d ratios: [",
+           n, name, (unsigned long long)p, (unsigned long long)q, n - 1);
+    for (int r = 0; r < n; ++r) printf("%s%.4f", r ? ", " : "", per_rank_ratio[r]);
+    printf("] | max=%.4f (r=%d) | %s | %.1f ms\n",
+           max_nontriv_ratio, max_nontriv_r,
+           aligned ? "ALIGNED" : "MISALIGNED", ms);
+    return aligned;
 }
 
 int main() {
     printf("=== STAB-ALIGN EXACT ZERO-FLOAT INTEGER VERIFICATION (PR #43 FREEZE) ===\n\n");
 
-    // 1. n=3 Plant verification
+    // 1. n=3 Plant verification + NEGATIVE MUTATION PLANT (proves violation detector fires!)
     check_state("Plant n=3 |CCZ>", 3, make_tt(3, {0b111}));
+    bool neg_ok = !check_state("Plant SA-NEG |CCZ> (no 2^k/2)", 3, make_tt(3, {0b111}), true);
+    if (!neg_ok) { fprintf(stderr, "PLANT SA-NEG FAILED: violation detector did not fire!\n"); return 1; }
+    printf("Plant SA-NEG PASS: removing 2^(k/2) rank factor cleanly triggers MISALIGNED.\n");
 
     auto print_banner = [](int n) {
         uint64_t tot_sub = 0, tot_proj = 1; // +1 for r=0 (Pi = I)

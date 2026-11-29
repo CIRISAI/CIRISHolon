@@ -2360,6 +2360,31 @@ mod tests {
     }
 
     #[test]
+    fn calm_world_stays_certified_for_448_frames() {
+        let mut w = KmWorld::new(300.0);
+        w.hu.fill(0.0);
+        w.hv.fill(0.0);
+        w.slosh_ax = 0.0;
+        w.slosh_az = 0.0;
+        w.h.fill(EQ_DEPTH_M);
+        w.shard_certified.fill(false);
+        w.certified_coarse_shards = 0;
+        w.update_telemetry();
+        let mut counts = Vec::new();
+        for frame in 1..=448usize {
+            w.step(0.016);
+            if [1, 8, 64, 128, 256, 448].contains(&frame) {
+                counts.push((frame, w.certified_coarse_shards, w.total_water_mass_mt));
+            }
+        }
+        eprintln!("calm 448: (frame, certified, mass_mt) = {:?}", counts);
+        for (frame, c, m) in &counts {
+            assert_eq!(*c, NUM_SHARDS, "frame {frame}: calm world lost certified shards");
+            assert!((m - 500.0).abs() < 1e-4, "frame {frame}: mass {m}");
+        }
+    }
+
+    #[test]
     fn seed_ice_decertifies_target_shard_only() {
         let mut w = KmWorld::new(300.0);
         w.hu.fill(0.0);

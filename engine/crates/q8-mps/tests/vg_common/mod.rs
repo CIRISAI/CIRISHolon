@@ -86,12 +86,13 @@ pub fn dense_identity_rhs(s: &Schwinger, staggered_coeff: f64) -> Vec<f64> {
     h
 }
 
-/// `Mpo::dense` orders site 0 as the most significant digit with `s = 0` meaning `sz = +1`;
-/// this is the basis index in the helper's own convention for an MPO index.
+/// `Mpo::dense` builds by `kron(new_site_block, inner)`, so site `k` is bit `k` of its index (site 0
+/// least significant), with physical index `s = 0` meaning `sz = +1`; this is the helper's own
+/// basis index (bit `k` set iff `sz_k = +1`) for an MPO index.
 pub fn mpo_index_to_bits(idx: usize, n: usize) -> usize {
     let mut b = 0usize;
     for k in 0..n {
-        let digit = (idx >> (n - 1 - k)) & 1;
+        let digit = (idx >> k) & 1;
         if digit == 0 {
             b |= 1 << k;
         }

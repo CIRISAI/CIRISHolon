@@ -44,7 +44,9 @@ fn the_mpo_carries_mu_and_alpha_entry_by_entry() {
                                 d = d.max((m[i * dim + j] + add - reference[bi * dim + bj]).abs());
                             }
                         }
-                        assert!(d <= 1e-11, "N={n} x={x} mu={mu} alpha={alpha} {mutation:?}: MPO vs dense differ by {d:e}");
+                        let scale = reference.iter().fold(0.0f64, |a, v| a.max(v.abs()));
+                        let tol = 1e-12f64.max(8.0 * f64::EPSILON * scale);
+                        assert!(d <= tol, "N={n} x={x} mu={mu} alpha={alpha} {mutation:?}: MPO vs dense differ by {d:e} (bar {tol:e})");
                         worst = worst.max(d);
                     }
                 }
@@ -54,7 +56,9 @@ fn the_mpo_carries_mu_and_alpha_entry_by_entry() {
     println!("worst MPO-vs-dense entry residual: {worst:e}");
 }
 
-/// THE IDENTITY, as matrices, at N = 6 and 8 and x = 0.7 and 49, to 1e-12: the "massless"
+/// THE IDENTITY, as matrices, at N = 6 and 8 and x = 0.7 and 49, to 1e-12 (absolute; where an entry
+/// is large, as with the sector penalty lam Q^2 at x = 49, the bar is 8 machine epsilons of the
+/// largest entry, i.e. rounding of the entry itself, and the test prints both): the "massless"
 /// chain (mu = 0) equals the explicit form with the (1/8) staggered term; therefore the chain
 /// at mu = -1/4 has none.
 #[test]
@@ -81,8 +85,10 @@ fn the_massless_chain_carries_one_eighth_staggered_term() {
                         dmpo = dmpo.max((mpo0[i * dim + j] + add - rhs0[bi * dim + bj]).abs());
                     }
                 }
-                assert!(d0 <= 1e-12 && dm <= 1e-12 && dmpo <= 1e-12,
-                    "N={n} x={x} alpha={alpha}: mu=0 residual {d0:e}, mu=-1/4 residual {dm:e}, MPO residual {dmpo:e}");
+                let scale = rhs0.iter().fold(0.0f64, |a, v| a.max(v.abs()));
+                let tol = 1e-12f64.max(8.0 * f64::EPSILON * scale);
+                assert!(d0 <= tol && dm <= tol && dmpo <= tol,
+                    "N={n} x={x} alpha={alpha}: mu=0 residual {d0:e}, mu=-1/4 residual {dm:e}, MPO residual {dmpo:e} (bar {tol:e})");
                 worst = worst.max(d0).max(dm).max(dmpo);
             }
         }

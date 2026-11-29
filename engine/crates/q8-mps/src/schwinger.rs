@@ -51,6 +51,13 @@ pub struct Schwinger {
     /// `(site, charge)`; charges are ±1 (any integer is accepted).
     pub charges: Vec<(usize, i32)>,
     pub mutation: Mutation,
+    /// The staggered mass `mu` of `(mu/2) Σ (−1)^n σᶻ_n` (`mu = 2 (m/g) √x`). `0.0` reproduces the
+    /// banked chain exactly. By the operator identity (`tests/vacuum_gap_identity.rs`) the chain at
+    /// `mu = 0` carries a HIDDEN staggered coefficient `+1/8`, i.e. `mu_hidden = +1/4`, so the
+    /// chain with no staggered offset at all is `mu = -1/4`.
+    pub mu: f64,
+    /// A uniform background field `alpha` on every link: `(L_n + alpha)²` for `n < N-1`.
+    pub alpha: f64,
 }
 
 type Block = [[f64; 2]; 2];
@@ -81,7 +88,19 @@ impl Schwinger {
         for &(s, _) in &charges {
             assert!(s < n, "static charge at site {s} outside the chain of {n}");
         }
-        Self { n, x, lam: 20.0 * (x + 1.0), charges, mutation: Mutation::None }
+        Self { n, x, lam: 20.0 * (x + 1.0), charges, mutation: Mutation::None, mu: 0.0, alpha: 0.0 }
+    }
+
+    /// The staggered mass `mu` (see the field).
+    pub fn with_mu(mut self, mu: f64) -> Self {
+        self.mu = mu;
+        self
+    }
+
+    /// The uniform background `alpha` (see the field).
+    pub fn with_alpha(mut self, alpha: f64) -> Self {
+        self.alpha = alpha;
+        self
     }
 
     pub fn with_mutation(mut self, m: Mutation) -> Self {
@@ -98,7 +117,7 @@ impl Schwinger {
     /// `ε_k = Σ_{j≤k} Q^ext_j` on link `k` (the last entry is never read).
     pub fn background_flux(&self) -> Vec<f64> {
         (0..self.n)
-            .map(|k| self.charges.iter().filter(|&&(s, _)| s <= k).map(|&(_, q)| q as f64).sum())
+            .map(|k| self.alpha + self.charges.iter().filter(|&&(s, _)| s <= k).map(|&(_, q)| q as f64).sum::<f64>())
             .collect()
     }
 
@@ -146,7 +165,10 @@ impl Schwinger {
         w[0][4] = q;
         w[4][4] = I2;
         w[4][5] = scale(q, 2.0 * self.lam);
-        w[0][5] = add(diag, scale(q, c));
+        // the staggered mass (mu/2)(-1)^l sigma^z_l, with sigma^z = diag(1, -1) in this basis
+        let stag = if l % 2 == 0 { 1.0 } else { -1.0 };
+        let mass = [[0.5 * self.mu * stag, 0.0], [0.0, -0.5 * self.mu * stag]];
+        w[0][5] = add(add(diag, scale(q, c)), mass);
         w[5][5] = I2;
         w
     }

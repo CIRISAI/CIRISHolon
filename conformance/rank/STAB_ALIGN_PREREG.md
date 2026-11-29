@@ -16,7 +16,7 @@ For any Boolean phase state $|f\rangle = 2^{-n/2} \sum_{x \in \mathbb{F}_2^n} (-
 1. Every Pauli expectation value satisfies $e(P) := 2^n \langle f | P | f \rangle \in \mathbb{Z}$ (and $e(P) = 0$ whenever $P$ has an odd number of $Y$ factors).
 2. For any isotropic subgroup $G$ with $r$ independent Hermitian generators $\{g_0, \dots, g_{r-1}\}$ and exact product signs $\phi_G(y) \in \{\pm 1\}$ ($y \in \mathbb{F}_2^r$), the integer-scaled projector overlap for all $2^r$ sign choices $s \in \mathbb{F}_2^r$ is given by a single exact integer FWHT:
    $$A(G, s) := 2^{n + r} \langle f | \Pi_{G, s} | f \rangle = \sum_{y \in \mathbb{F}_2^r} (-1)^{s \cdot y} \, \phi_G(y) \, e\big(P_G(y)\big) \in \mathbb{Z}_{\ge 0}$$
-3. Let $F(|f\rangle) = p / q$ be the exact rational stabilizer fidelity obtained at $r = n$ ($k = 0$). Since $\langle f | \Pi_{G, s} | f \rangle \ge 0$, the BBCCGH alignment inequality holds iff the **exact integer inequality** holds for every $(G, s)$ across all $r \in \{1, \dots, n\}$:
+3. Let $F(|f\rangle) = p / q$ be the exact rational stabilizer fidelity obtained at $r = n$ ($k = 0$). Since $\langle f | \Pi_{G, s} | f \rangle \ge 0$, the BBCCGH alignment inequality holds iff the **exact integer inequality** holds for $r = 0$ ($q^2 \le 2^n p^2$) AND for every $(G, s)$ across all $r \in \{1, \dots, n\}$:
    $$q^2 \cdot A(G, s)^2 \le 2^{3n + r} \cdot p^2$$
    *(Zero floating-point tolerance; any violation $q^2 A^2 > 2^{3n+r} p^2$ is an exact algebraic counterexample with its explicit generator basis $G$ and sign vector $s$ printed as a machine-checkable witness.)*
 
@@ -37,12 +37,12 @@ Additional plants frozen for the $n \ge 4$ kernel before evaluating any target s
 
 ## 3. Target Scope & Exact Compute Pricing (`n = 4, 5, 6, 7` Only)
 
-| $n$ | Total Projectors ($r = 1..n$) | Total Isotropic Subgroups (FWHTs) | Target State Family | Est. 1× RTX 4090 Time |
+| $n$ | Exact Projectors ($r = 1..n$) | Exact Isotropic Subgroups ($r = 1..n$) | Target State Family | Est. Runtime |
 |---|---|---|---|---|
-| **4** | `1.504 × 10⁵` | `1.41 × 10⁴` | Unique quartic orbit `|CCCCZ⟩` (settles BOTH open pairs of `STABFID-MULT`: `|CCCCZ⟩⊗|CCCCZ⟩` and `|CCZ⟩⊗|CCCCZ⟩`!) | `< 1 ms` (exact CPU/GPU) |
-| **5** | `2.156 × 10⁷` | `1.04 × 10⁶` | Exhaustive non-zero cubic orbits of $RM(3,5)/RM(2,5)$ + `|C^4Z⟩` | `< 0.1 s` / state |
-| **6** | `7.454 × 10⁹` | `1.73 × 10⁸` | Exhaustive non-zero cubic orbits of $RM(3,6)/RM(2,6)$ | `~0.5 s` / state |
-| **7** | `6.330 × 10¹²` | `7.34 × 10¹⁰` | Exhaustive non-zero cubic orbits of $RM(3,7)/RM(2,7)$ | `~1–3 min` / state |
+| **4** | `150,450` | `19,380` | Unique quartic orbit `|CCCCZ⟩` (settles BOTH open pairs of `STABFID-MULT`: `|CCCCZ⟩⊗|CCCCZ⟩` and `|CCZ⟩⊗|CCCCZ⟩`!) | `< 1 ms` (exact CPU) |
+| **5** | `21,555,666` | `1,728,903` | Exhaustive non-zero cubic orbits of $RM(3,5)/RM(2,5)$ + `|CCCCCZ⟩` | `~35 ms` / state (CPU) |
+| **6** | `7,454,080,530` | `374,218,650` | Exhaustive non-zero cubic orbits of $RM(3,6)/RM(2,6)$ | `~10 s` / state (CPU) |
+| **7** | `6,330,101,532,306` | `199,277,372,973` | Exhaustive non-zero cubic orbits of $RM(3,7)/RM(2,7)$ | `~2–4 min` / state (GPU) |
 
 - **Explicitly OUT OF SCOPE for this freeze (`n = 8, 9`):** Naive all-code enumeration requires `1.33 × 10¹⁶` projectors at $n = 8$ and `6.99 × 10¹⁹` projectors at $n = 9$ (infeasible on 1× RTX 4090 without first proving whether real stabilizer projectors suffice for real $|f\rangle$).
 

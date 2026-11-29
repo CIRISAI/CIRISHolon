@@ -114,7 +114,7 @@ Each item names its kill.
   EXTENSIONALLY the non-abelian test: it selects nothing within the non-abelian world and
   does not enrich toward structure that embeds the Standard Model
   (`conformance/selector/SELECTOR6_RESULTS.md`; four of five forward predictions on held-out
-  orders confirmed, the fifth fired). An earlier funnel died on its own base rate, 94.4 %
+  orders confirmed, the fifth fired). A selection funnel died on its own base rate, 94.4 %
   (`conformance/selector/SELECTOR5_REFUTATION.md`). It does not select our universe.
 - **Mass from the vacuum.** The Schwinger model's vector-meson mass from gauge-coupled DMRG
   on the engine's own machinery: `M_V/g = 0.553116` against the continuum `1/√π = 0.564190`
@@ -131,7 +131,7 @@ Each item names its kill.
   itself on any real state of definite parity, by theorem, so no area-law quantity exists to
   claim. At `x = 16` the variance gate refuses every `N ≥ 16`. HIT: from Fold III's price
   clause the instrument arrives at the extensive magic density reported in arXiv 2409.01789
-  (PRB 111, L081102, 2025); the prior art was found after the read.
+  (PRB 111, L081102, 2025), credited after the read.
 - **The vacuum-to-chemistry tower**, from the engine's own exact-in-model full configuration
   interaction with no molecular input: H₂ binds and the H₃ barrier is emergent
   (`conformance/atomworld/SATURATION1_RESULTS.md`); water arrives bent and saturated
@@ -205,7 +205,7 @@ path is given.*
   hydrodynamic block survives alone on every seed, the structural block is dropped at
   `≤ 0.003`, and the conscience block survives on the chains at `+0.016` with a clean null.
   Two of its bars were set from the read they graded and are recorded as such.
-- **Two hits whose prior art was found late**: the magic density (above), and the slow
+- **Two hits credited after the read**: the magic density (above), and the slow
   structural coordinate, where the search arrives at tetrahedral order, Errington and
   Debenedetti's (`SLOW1_RESULTS.md`). A learned dictionary integrated into the search was
   killed by its own planted-variable plant (`SLOW2_RESULTS.md`); fixed and frozen, it awaits
@@ -229,8 +229,8 @@ The table of views, with each one's price and status, is `TIERS.md` §2. What it
   lands within `2 ×` of the hand-picked method on 77 of 80; the certificate never lied on 80
   of 80. Two stakes are VOID, not killed: they tested the labels given to two circuit
   families, not the search. One finding stands against the claim: at `n ≤ 20` the search
-  costs more than the run it selects (`0.7–8` ms to pick runs of `40 µs–2 ms`). HIT, found
-  late: the procedure applied to circuits arrives at adaptive dispatch over these backends,
+  costs more than the run it selects (`0.7–8` ms to pick runs of `40 µs–2 ms`). HIT, credited
+  after the read: the procedure applied to circuits arrives at adaptive dispatch over these backends,
   established by García (arXiv:2607.27075) and de Colnet et al. (arXiv:2605.29944); it is
   not claimed as new.
 - **Cross-view certification above the dense referee** (`conformance/qasm/QVM_XCHECK1_RESULTS.md`,
@@ -275,18 +275,100 @@ These are in the repository and are not evidence for any claim above.
   is smeared over about 14 cells and a standing wave loses `1.6 %` of its amplitude in half
   a period.
 
+## The current understanding
+
+What the results mean, in nine statements. Each carries one of three standings.
+**ESTABLISHED BY CONVERGENCE** rests on hits in the ledger below. **THE PROJECT'S READING**
+is an interpretation the lead has adopted; it is not measured. **STAKED, UNREAD** is a
+prediction with its test named. None of the nine is a measurement beyond the ledger rows it
+cites, and a result that lives on a branch or in a note is marked where it is used.
+
+1. **Closure selects what physics already found.** One definition, a description that
+   predicts its own future, applied across fields arrives at the established object each
+   time: a mass from the vacuum, a fermion as a wall, the fluid equations (ledger rows
+   "gauge-coupled DMRG", "the charge as the step of its field", "the closure search on the
+   liquid"); and, in the list of readings not on the main branch, a melting point, crystal
+   energies and the conditions for a matter excess. Closure is therefore a working test of
+   what is real at a level, not a convention. *ESTABLISHED BY CONVERGENCE, the ledger; three
+   of the six arrivals named here are on branches or in a note.*
+2. **What is real at a level is the conserved quantities together with a short record of
+   themselves.** Every extra organised variable proposed as carried on a physical system
+   resolves to the conserved fields' own recent history or spatial slope. *ESTABLISHED BY
+   CONVERGENCE with the projection-and-memory picture of Mori and Zwanzig, from a review of
+   sixty failed results that is a note and not on the main branch.* In the project's
+   vocabulary these are the static portion and the Record. The two portions are not two
+   substances: the organised portion is the record the conserved core keeps of itself, and
+   its price is how many frames of history must be kept. *THE PROJECT'S READING.*
+3. **The exception is hidden state that the record cannot reconstruct, and there what
+   matters is a rate.** In the flavoured-leptogenesis model the hidden state is quantum
+   coherence. It behaves as a wave when it is read more slowly than it evolves and as a
+   particle when it is read faster; in between neither description closes, and the asymmetry
+   is largest there. The clock that matters is the reader's rate against the washout, not
+   the cosmic expansion. *The crossover: ESTABLISHED BY CONVERGENCE with the quantum Zeno
+   crossover of Blanchet, Di Bari and Raffelt, on a model reproduced by a second instrument
+   (pull request #53, not on the main branch). "The frame rate forces what is seen", the
+   frame being the reader's rate: THE PROJECT'S READING.* The overshoot's size belongs to a
+   two-flavour toy; a fuller published calculation shows about a 4 % effect.
+4. **Closure fixes forms and resting values, and leaves the sizes of transient passages to
+   rates.** Stationary quantities come out right to between a fraction of a per cent and two
+   per cent: the vacuum's meson mass (ledger, 2.0 %), and on branches the melting point and
+   a wave period. The sizes that are missed, the overshoot's height from an
+   instantaneous-rate argument and dark energy's organised share (misses 5 and 6), are each
+   set by how fast a system passes through a matching point. A forced size, where one
+   exists, should be a ratio of rates. *THE PROJECT'S READING, supported by the ledger's
+   hits and the named misses.*
+5. **In the leptogenesis model the flavour mix enters only through one combined variable**,
+   the reader's rate times `p(1 − p)` (`p` the flavour fraction), up to the first peak, so
+   the peak's height against the unread value depends on washout strength alone. *STAKED,
+   UNREAD: the test is a collapse of curves at fresh flavour mixes and washout strengths,
+   with bars of 10 %, 3 % and 6 % as in the theory note. On the banked curves it holds, and
+   that is a retrodiction, not a test.*
+6. **Matter and antimatter.** Which of the two is called matter is the consumer's label;
+   how much survives is a bias times an efficiency. The project's primitives arrive at
+   Sakharov's conditions; "dark is the base, light the dynamics on top, one shared variable"
+   arrives at asymmetric dark matter, with a dark particle near 5 GeV under four stated
+   discrete choices; working backwards from the observed ratio arrives at the
+   Davidson–Ibarra floor on the heavy neutrino's mass. *ESTABLISHED BY CONVERGENCE for the
+   three arrivals, from a theory note that is unreviewed and not on the main branch.* The
+   project adds no size. The sibling study's verdict stands as quoted: the framework does
+   not solve the matter–antimatter asymmetry and adds nothing to its size.
+7. **Cosmology has a kill condition.** If dark energy's organised portion is tied to
+   collapsed structure through one shared variable, the departure of its equation of state
+   from a constant at the present epoch is bounded, at about `0.03` for the stated bound on
+   the perturbation amplitude, against a survey hint several times larger. If the hint
+   firms, this reading is dead. *The relation used is the known expansion–growth consistency
+   relation of clustering and interacting dark energy: ESTABLISHED BY CONVERGENCE, from a
+   note. The reading and its kill: STAKED, UNREAD against future survey data; no fit to data
+   has been made.* Nothing forces the size (`TIERS.md` §4).
+8. **The bottom tier closes on conserved quantities alone.** With the lattice chain's hidden
+   mass included (the staggered mass shift of Dempsey, Klebanov, Pufu and Zan), the vacuum's
+   gap at the three banked couplings matches the continuum mass-perturbation formula with no
+   free parameter, to 0.1 to 0.5 %. *STAKED, UNREAD: this is a retrodiction in a note that is
+   in no tree; blind stakes at fresh couplings and with the mass cancelled are in draft. It
+   is not a hit on the main branch.*
+9. **In one sentence.** At every scale the project can test, the world reads as conserved
+   quantities, a short memory of them, and a reading rate. The first is established by
+   convergence on the main branch and the second by convergence in a note (statement 2);
+   everything unexplained (the size of the asymmetry, the size of dark energy's organised
+   share, whether any organised variable is ever independent of the record) sits in the
+   third. *THE PROJECT'S READING.* Two probes of the third piece are drafted on branches:
+   the ice-front test (is a cell's ice fraction carried over the conserved fields with their
+   history; predicted not, because latent heat writes the phase into the energy) and the
+   collapse stake of statement 5. *Both STAKED, UNREAD.*
+
 ## What the project has earned: the hits ledger
 
 Each row is a convergence on the record: the project's primitives or instrument arriving at
 something the field established first. The last column keeps every caveat. "Confirmation"
-means the established value was known when the stake was frozen; "found late" means the
-prior art was found after the read. Standing is unchanged by appearing here.
+means the established value is known when the stake is frozen; "credited after the read"
+means the prior art is not named in the stake. Standing is unchanged by appearing here.
 
 | started from | arrived at, and whose it is | closeness and caveats | record |
 |---|---|---|---|
 | gauge-coupled DMRG on the exact-first stack, no meson input | the Schwinger model's vector-meson mass, the continuum value `1/√π` of QED in 1+1 dimensions | `0.553116` against `0.564190`, 2.0 %; confirmation; 1+1D only | `conformance/crystal/SCHWINGER3_RESULTS.md` |
 | Fold II: the mass gap makes the far field free | a Yukawa-form decay of the residual between screened pairs, at the meson mass | rate at the gap to 0.6 % on both columns; confirmation against the banked mass | `conformance/crystal/SCHWINGER4_RESULTS.md` |
-| Fold III's price clause | the extensive magic density of the Schwinger vacuum, arXiv 2409.01789 (PRB 111, L081102, 2025) | converged density read at five couplings; found late | `conformance/crystal/GF1_RESULTS.md` |
+| the charge as the step of its field, on the massive Schwinger model | Coleman's 1976 result: at half a unit of background a unit charge moves freely in the bulk at finite positive cost | every stake met with plants firing; confirmation, not blind (the readings could have been interpolated beforehand) | `conformance/crystal/KINK0_RESULTS.md` |
+| Fold III's price clause | the extensive magic density of the Schwinger vacuum, arXiv 2409.01789 (PRB 111, L081102, 2025) | converged density read at five couplings; credited after the read | `conformance/crystal/GF1_RESULTS.md` |
 | colour as conserved integer lanes | the 1+1D hadron sectors of Silvi et al. (2019) and Hayata, Hidaka and Nishimura (2023) | exact colour-lane referee met on all six `N = 8` sectors; no runtime compared | `conformance/crystal/GF2A_QCD2_RESULTS.md` |
 | exact diagonalisation from nuclear charges, no molecular input | textbook chemistry: H₂ binds, the H₃ barrier, water bent and saturated | on the staked branches; a minimal-basis model | `conformance/atomworld/SATURATION1_RESULTS.md`, `SATURATION2_RESULTS.md` |
 | the same solver across H–Xe | Hund's rules | five rows refused on the convergence bar | `conformance/atomworld/ELEMENTS3_RESULTS.md` |
@@ -295,14 +377,14 @@ prior art was found after the read. Standing is unchanged by appearing here.
 | the same liquid's temperature scan | water's activation energy for diffusion, `19` kJ/mol | Arrhenius to 526 K; mobility a quarter of water's | `conformance/water_observatory/TSCAN1_RESULTS.md` |
 | the closure search on the liquid, no chart named | hydrodynamics: the first-harmonic density modes with a transverse-current admixture | `R² ≥ 0.99` on every carrier; the search itself is Wu and Noé's (2020), adopted | `conformance/water_observatory/VIEW_SEARCH_RESULTS.md` |
 | the engine's closed-direction search, head to head | the direction TICA returns (Pérez-Hernández and Noé 2013) | the same to `10⁻⁴` on the same inputs; the search added nothing over TICA | `conformance/water_observatory/SLOW2_RESULTS.md` |
-| a search for the liquid's slow structural coordinate | tetrahedral order, Errington and Debenedetti's | found late | `conformance/water_observatory/SLOW1_RESULTS.md` |
+| a search for the liquid's slow structural coordinate | tetrahedral order, Errington and Debenedetti's | credited after the read | `conformance/water_observatory/SLOW1_RESULTS.md` |
 | the conservation law selecting the flux's carrier | the staggered (MAC) grid of finite-volume practice, 1965 | defect `0.735 → 0.164`; `ρ = 0.69` against the slab's `0.07`; one model liquid | `conformance/water_observatory/RESPONSE1_AMENDMENT_5.md`, `conformance/replace1/REPLACE1_RESULTS.md` |
 | the rent of a driven closed mode | the fluctuation–dissipation relation: the driven rate equals the equilibrium one | `η = 4.4 × 10⁻⁴` Pa s both ways; one box | `conformance/water_observatory/RESPONSE1_RESULTS.md` |
 | the model liquid's sound speed at the box wavevector | water's measured dispersion at that wavevector (Teixeira et al. 1985; Sette et al. 1996) | `2,800–3,300` m/s against roughly `2,500–3,200`; recognised after the read; the long-wavelength speed is not reached | `conformance/water_observatory/RESPONSE1_RESULTS.md` |
 | the weak carried direction that is not conserved | the order parameter, Landau's | a reading of two sectors (tetrahedral order; the conscience sector) | `conformance/water_observatory/ORDER1_RESULTS.md` |
 | pricing the T-gates in the light cone before the run | the published count exponent `0.396` of the stabilizer-rank decomposition (Bravyi and Gosset; Kissinger, van de Wetering and Vilmart) | `0.3962`; the decomposition is ported, so this confirms the port | `conformance/qasm/QVM_ACUITY1_RESULTS.md` |
-| search, select, price applied to circuits | adaptive dispatch over simulation backends, García (arXiv:2607.27075) and de Colnet et al. (arXiv:2605.29944) | 77 of 80 within `2 ×` of the hand-picked method; found late | `conformance/qasm/QVM_ACUITY2_RESULTS.md` |
-| exact stabilizer-fidelity sweeps on states of at most three qubits | the alignment theorem of Bravyi et al. (2019, arXiv:1808.00128) | ratio `1.000000` on every pair; the theorem was found late; no open territory tested | `conformance/rank/stabfid_mult_weighted.py`, `stabfid_complex_mult.py`, `stabfid_complex_6q_cuda.cu` |
+| search, select, price applied to circuits | adaptive dispatch over simulation backends, García (arXiv:2607.27075) and de Colnet et al. (arXiv:2605.29944) | 77 of 80 within `2 ×` of the hand-picked method; credited after the read | `conformance/qasm/QVM_ACUITY2_RESULTS.md` |
+| exact stabilizer-fidelity sweeps on states of at most three qubits | the alignment theorem of Bravyi et al. (2019, arXiv:1808.00128) | ratio `1.000000` on every pair; the theorem is credited after the read; no open territory tested | `conformance/rank/stabfid_mult_weighted.py`, `stabfid_complex_mult.py`, `stabfid_complex_6q_cuda.cu` |
 | an exact screen of nine-variable Boolean functions | the cubic ceiling `196` of Brier and Langevin (2003) | none of `1,471` above it; says nothing about the global maximum | `conformance/rank/rm2_n9_evo_cuda.cu` |
 | closure, view, defect and rent as one object | the same objects reached independently by "Six Birds" (Tsiokos 2026), with the ancestors named under "Credits and priority" | a two-way concept map; cross-validation not yet run | `conformance/omega/PRIOR_ART_CONVERGENCE.md` |
 | the phase-map tool on solar-wind data, no driver named | Burton's 1975 driver of the ring current: the southward field and the electric field built from it | the campaign stands as EXPLORATORY (`TIERS.md` §1.5), and it did not credit Burton, which is a fault recorded here | `conformance/acd/ACD2_RESULTS.md` |

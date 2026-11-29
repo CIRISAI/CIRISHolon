@@ -27,6 +27,58 @@
 //
 // load average at end: 6.23 8.39 11.22
 //
+// AFTER STRIP-DOWN 2026-11-29:
+// load average at start: 12.84 8.00 9.31
+//
+// potential        N     ms/force     forces/s     ns/atom  ms/NVE step    B/atom
+// mW water        64       0.0454      22036.3       709.1       0.0702       580
+// mW water       512       0.5450       1834.8      1064.5       0.7221       579
+// mW water      1728       1.7197        581.5       995.2       2.5767       623
+// mW water      8000       7.5546        132.4       944.3      12.1371       588
+// SW silicon      64       0.0519      19269.0       810.9       0.0598       608
+// SW silicon     512       0.6132       1630.9      1197.6       0.6044       601
+// SW silicon    1728       1.7919        558.1      1037.0       1.9773       644
+// SW silicon    8000       7.8881        126.8       986.0      11.2916       610
+// SC gold        256       0.9821       1018.2      3836.4       1.0626      5237
+// SC gold        500       2.6125        382.8      5225.0       3.1051      5362
+// SC gold       2048      14.3013         69.9      6983.0      28.1970      5237
+// SC gold       8788      73.1249         13.7      8321.0     142.8971      4952
+//
+// reference: mw_water::MwSim, its own force-plus-step call (step(1), 5 fs, liquid start)
+// MwSim            N   ms/step(1)      calls/s
+// MwSim          128       0.2567       3895.6
+// MwSim          512       0.9122       1096.2
+//
+// like for like: the new core's mW water on MwSim's own configuration (positions and box from MwSim::new), 5 fs
+// new core         N     ms/force  ms/NVE step MwSim step(1)/NVE step
+// mW water       128       0.2306       0.2322         1.00
+// mW water       512       0.8878       1.0037         0.88
+//
+// layout measurement (strip-down item f; stand-in mW kernel, same list, same formulas; the core is not converted)
+//      N       SoA ms   records ms    records/SoA    E check
+//   1728       1.3366       1.2160          0.910      0.0e0
+//   8000       6.2948       6.0710          0.964      0.0e0
+//
+// load average at end: 23.88 11.43 10.42
+//
+// RATIO AFTER/BEFORE 2026-11-29:
+// ratio after/before (below 1 is faster or smaller); load averages differ between the runs
+// potential        N   ms/force   ms/NVE step   B/atom
+// mW water        64      1.046         1.114    1.021
+// mW water       512      0.395         0.429    1.023
+// mW water      1728      0.121         0.091    1.021
+// mW water      8000      0.026         0.021    1.023
+// SW silicon      64      1.028         1.168    1.022
+// SW silicon     512      0.419         0.399    1.022
+// SW silicon    1728      0.125         0.071    1.021
+// SW silicon    8000      0.027         0.020    1.023
+// SC gold        256      1.109         1.164    1.002
+// SC gold        500      1.135         1.230    1.002
+// SC gold       2048      0.609         0.592    1.002
+// SC gold       8788      0.200         0.194    1.002
+// MwSim reference rows (not changed by the strip-down): before 0.2461 / 0.9517 ms, after 0.2567 / 0.9122 ms
+//
+//
 //! Benchmark of the `species_md` core. No arguments; prints one plain table.
 //! Release build, best of 5 repetitions after one warm-up. Each repetition runs enough
 //! calls to last about 50 ms and reports the per-call time. The machine is shared, so the

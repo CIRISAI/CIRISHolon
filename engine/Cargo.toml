@@ -159,7 +159,6 @@ exclude = [
   "crates/wasm-probe",
   "crates/ciris-sim-component",
   "crates/h3ere2-eval",
-  "crates/holon-render-3d",
 ]
 
 # Consolidated from holon-swarm's and holon-mesh's own (now-removed) `[profile.release]`

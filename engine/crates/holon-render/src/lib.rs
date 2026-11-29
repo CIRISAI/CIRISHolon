@@ -3370,6 +3370,51 @@ pub extern "C" fn holon_km_mean_damage() -> f64 {
         .unwrap_or(0.0)
 }
 
+#[no_mangle]
+pub extern "C" fn holon_km_gauss_flux_err_mt() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.gauss_flux_err_mt))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_max_closure_defect_m() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.max_closure_defect_m))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_certified_coarse_shards() -> u32 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.certified_coarse_shards as u32))
+        .unwrap_or(0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_eos_disagreement() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.eos_probe_disagreement))
+        .unwrap_or(0.0)
+}
+
+#[no_mangle]
+pub extern "C" fn holon_km_eos_refused() -> u32 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| u32::from(w.eos_refused)))
+        .unwrap_or(0)
+}
+
 /// Seamless multi-scale zoom from the 1 km³ cube into the `mw_water` molecular patch:
 /// seeds `n_holons` mW H₂O molecules with the live temperature, ice fraction (real
 /// diamond-cubic tetrahedral ice crystal / coexistence interface!), and boiling expansion!

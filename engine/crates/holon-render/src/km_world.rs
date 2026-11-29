@@ -810,23 +810,29 @@ impl KmWorld {
                     );
 
                     // Strictly conservative evaporation / triple-point flash-boil+freeze / sublimation
+                    // Uses exact-delta f32 accounting (`actual = nh - (nh - evap)`) so subtracting small
+                    // evap from ~500.0 f32 never introduces systematic rounding mass drift!
                     let mut nvap = self.vapor[k];
                     if !supercrit && below_tp && n_ih > 0.05 && nt > t_boil {
                         let sub_drive = ((nt - t_boil) * (1.0 / 35.0)).max(0.05);
                         let sub = (dt * sub_drive * 1.4).min(n_ih).min(nh - 40.0).max(0.0);
-                        n_ih -= sub;
-                        nh -= sub;
-                        nvap += sub;
-                        nt = (nt - sub * 2.5).max(150.0);
+                        let nh_new = nh - sub;
+                        let actual = nh - nh_new;
+                        n_ih = (n_ih - actual).max(0.0);
+                        nh = nh_new;
+                        nvap += actual;
+                        nt = (nt - actual * 2.5).max(150.0);
                     } else if !supercrit && nt > t_boil && nh > 40.0 && (n_ih < 0.1 || near_tp) {
                         let superheat = ((nt - t_boil) * (1.0 / 65.0)).max(if near_tp { 0.12 } else { 0.0 });
                         let evap = (dt * superheat * 2.5).min(nh - 40.0);
-                        nh -= evap;
-                        nvap += evap;
+                        let nh_new = nh - evap;
+                        let actual = nh - nh_new;
+                        nh = nh_new;
+                        nvap += actual;
                         if near_tp {
-                            nt = (nt - evap * 8.5).max(t_melt - 4.0);
+                            nt = (nt - actual * 8.5).max(t_melt - 4.0);
                             if nt < t_melt && n_ih < 4.0 {
-                                n_ih = (n_ih + evap * 1.6).min(nh);
+                                n_ih = (n_ih + actual * 1.6).min(nh);
                             }
                         }
                         let hash = ((ix * 73 + iz * 151 + step_salt) & 255) as f32 * (1.0 / 255.0) - 0.5;
@@ -834,8 +840,10 @@ impl KmWorld {
                     } else if !supercrit && nt > t_melt + 16.0 && nh > 40.0 && n_ih < 0.1 {
                         let warm_ev = ((nt - (t_melt + 16.0)) * (1.0 / 160.0)).min(0.6);
                         let evap = (dt * warm_ev * 0.08).min(nh - 40.0);
-                        nh -= evap;
-                        nvap += evap;
+                        let nh_new = nh - evap;
+                        let actual = nh - nh_new;
+                        nh = nh_new;
+                        nvap += actual;
                     }
 
                     // Vapor <-> Cloud/Cirrus condensation

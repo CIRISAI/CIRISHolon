@@ -722,3 +722,11 @@ In `lean/CIRISHolon/Object.lean`, there is only **one** predicate, `Factors v q 
 (including rectifiers `|s|` and products `s₁ × s₂`) within the active regime `(T, ε)`, or an
 independent view-pair that violates `|a_A − a_B| ≤ ε_A + ε_B + τ` with no defect in either view
 or their shared factor `f`.
+
+
+---
+
+## 2026-11-29 Addendum — GANTT4 Cross-Domain Closure & Sub-Atomic Fold
+
+- **Universal `Factors/Carried` confirmation (`conformance/carried_univ/carried_univ.py`):** The Phase I (conserved-charge core) → Phase II (carried organized sector) dichotomy proved in `Object.lean` now has five independent, falsification-planted empirical witnesses in this repository: water freezing (`FREEZE-1`, `4.0×`), 1+1D baryogenesis (`BARYO-0/1`, C-odd `ΔQ_B = ±0.0933`), nuclear magic-number shell closures (`NUC-0`, `2.7×` `S_2n` jump & `1.61%` AME2020 error), 2+1D $\mathbb{Z}_2$ plaquette deconfinement (`GAUGE-2D`, `<W(2×2)>: 0 → 0.9975`), and exact quantum stabilizer fidelity (`STABFID-5` `n=10` `87.88Q` states + `STABFID-MULT` `91/91` `4+4` pairs exact multiplicativity).
+- **Sub-atomic fold & 3D continuum honesty:** `nucleus` (`TIERS.md:51`) is now `MEASURED` (live in WASM `nucleus.rs` and surfaced in the 1 km³ Water Cube zoom ladder); `GAUGE-2D` adds real 2+1D transverse magnetic plaquettes & glueballs; and the 1 km³ Water Cube now runs true `64³` GPU 3D Navier–Stokes + volumetric raymarching driven by a noise-free EMA-certified `mW` NPT EOS (`zero` hardcoded phase curves).

@@ -125,6 +125,19 @@ pub trait SubstanceProbe {
     fn reading(&self) -> MicroEosReading;
 }
 
+/// Phase-call thresholds, set from the measured per-call ranges (see the READ 2026-11-29 table
+/// on `order_parameters_in_ice_and_liquid_are_printed`): liquid 300 K max f_ice 0.552 / q_tet
+/// 0.730; liquid 280 K max 0.664 / 0.765; full ice (200 K, 260 K) min 0.995 / 0.955.
+/// ICE line: midpoint of the 280 K liquid max and the ice min. The classifier needs both
+/// order parameters to clear their line.
+const PHASE_ICE_F: f64 = 0.83; // (0.664 + 0.995) / 2
+const PHASE_ICE_Q: f64 = 0.86; // (0.765 + 0.955) / 2
+/// MIXED line: midpoint of the 300 K liquid max and the 280 K liquid max, so a 300 K liquid is
+/// never called mixed. Only liquids were measured; no mixed or supercooled state has been, so
+/// this band's upper edge (the ICE line) and its lower edge are unvalidated against such a state.
+const PHASE_MIXED_F: f64 = 0.61; // (0.552 + 0.664) / 2
+const PHASE_MIXED_Q: f64 = 0.75; // (0.730 + 0.765) / 2
+
 impl MwSim {
     /// Initialize `n` mW water holons at liquid density (`ice_frac = 0.0`).
     pub fn new(n_req: usize, temp_k: f64) -> Self {
@@ -626,9 +639,9 @@ impl MwSim {
         self.hbond_mean = hb_sum as f64 / n as f64;
         self.phase_code = if self.hbond_mean < 1.2 {
             0 // GAS
-        } else if self.q_tet >= 0.78 && self.f_ice >= 0.65 {
+        } else if self.q_tet >= PHASE_ICE_Q && self.f_ice >= PHASE_ICE_F {
             2 // ICE_CRYSTAL
-        } else if self.q_tet >= 0.68 && self.f_ice >= 0.35 {
+        } else if self.q_tet >= PHASE_MIXED_Q && self.f_ice >= PHASE_MIXED_F {
             3 // SUPERCOOLED_OR_MIXED
         } else {
             1 // LIQUID

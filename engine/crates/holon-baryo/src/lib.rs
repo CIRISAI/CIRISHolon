@@ -195,11 +195,17 @@ pub fn mat_norm1(a: &Mat, n: usize) -> f64 {
 /// remainder is below `0.25^13 / 13! = 2.4e-18` of the leading term.
 pub const TAYLOR_DEGREE: u32 = 12;
 
-/// The matrix exponential of the leading `n` by `n` block, by scaling and squaring.
+/// The matrix exponential of the leading `n` by `n` block, by scaling and squaring, carried as
+/// `Y = exp(A) - I` so that a slow, nearly neutral entry is never added to a 1.
 ///
-/// The matrix is halved until its 1-norm is at most 1/4, a degree-12 Taylor polynomial is
-/// evaluated by Horner's rule, and the result is squared back. A row of zeros in the input
-/// (the constant `1`'s row) stays `e_i^T` exactly through both phases.
+/// The matrix is halved until its 1-norm is at most 1/4, `Y = x + x^2/2 + ... + x^12/12!` is
+/// evaluated by Horner's rule WITHOUT the identity, and each squaring is `Y <- 2Y + Y*Y`
+/// (since `(I+Y)^2 - I`); the result is `I + Y`. Written as `r = I + ...; r = r*r` instead, every
+/// squaring adds rounding of about `2e-16` to entries of size 1, and a slow entry of size
+/// `1e-7` in a matrix of norm `2.6e6` (twenty-three squarings) came out wrong in the tenth
+/// digit (the reviewer's finding of 2026-11-29; the known-answer test is
+/// `tests/instrument.rs::expm_stiff_nearly_neutral_matches_closed_form`). A row of zeros in the
+/// input (the constant `1`'s row) stays `e_i^T` exactly: its `Y` row is zero throughout.
 pub fn expm(a: &Mat, n: usize) -> Mat {
     let norm: f64 = mat_norm1(a, n);
     let mut squarings: u32 = 0;
@@ -214,26 +220,41 @@ pub fn expm(a: &Mat, n: usize) -> Mat {
             x[i][j] = a[i][j] * scale;
         }
     }
-    // Horner: r = I + x (I + x/2 (I + x/3 ( ... ))).
-    let mut r: Mat = mat_identity(n);
-    let mut k: u32 = TAYLOR_DEGREE;
-    while k >= 1 {
-        let xr: Mat = mat_mul(&x, &r, n);
+    // Horner without the identity: Y = x (I + x/2 (I + x/3 (... (I + x/12)))).
+    // Start from t = I + x/12, then t <- I + x t / k for k = 11 down to 2, and Y = x t.
+    let mut t: Mat = mat_identity(n);
+    for i in 0..n {
+        for j in 0..n {
+            t[i][j] += x[i][j] / (TAYLOR_DEGREE as f64);
+        }
+    }
+    let mut k: u32 = TAYLOR_DEGREE - 1;
+    while k >= 2 {
+        let xt: Mat = mat_mul(&x, &t, n);
         let inv: f64 = 1.0 / (k as f64);
-        r = mat_identity(n);
+        t = mat_identity(n);
         for i in 0..n {
             for j in 0..n {
-                r[i][j] += xr[i][j] * inv;
+                t[i][j] += xt[i][j] * inv;
             }
         }
         k -= 1;
     }
+    let mut y: Mat = mat_mul(&x, &t, n);
     let mut done: u32 = 0;
     while done < squarings {
-        r = mat_mul(&r, &r, n);
+        let yy: Mat = mat_mul(&y, &y, n);
+        for i in 0..n {
+            for j in 0..n {
+                y[i][j] = 2.0 * y[i][j] + yy[i][j];
+            }
+        }
         done += 1;
     }
-    r
+    for i in 0..n {
+        y[i][i] += 1.0;
+    }
+    y
 }
 
 // ---------------------------------------------------------------------------------------

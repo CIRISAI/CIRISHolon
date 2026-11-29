@@ -91,12 +91,12 @@
     <div class="row">
       <div class="ctrl">
         <label>Temp</label>
-        <input id="sl-temp" type="range" min="160" max="580" step="1" value="300" />
+        <input id="sl-temp" type="range" min="160" max="690" step="1" value="300" />
         <span class="val" id="v-temp">300 K</span>
       </div>
       <div class="ctrl">
         <label>Pressure</label>
-        <input id="sl-press" type="range" min="-1" max="2" step="0.02" value="0" />
+        <input id="sl-press" type="range" min="-3" max="5" step="0.04" value="0" />
         <span class="val" id="v-press">1.0 atm</span>
       </div>
       <div class="ctrl">
@@ -132,6 +132,10 @@
         <button id="b-thaw">☀ Thaw</button>
         <button id="b-liquid">💧 Liquid</button>
         <button id="b-boil">♨ Boil</button>
+        <button id="b-triple" title="Triple Point (273.16 K, 0.006 atm): simultaneous boiling + freezing + ice/liquid/vapor!">⚖ Triple Pt</button>
+        <button id="b-ice6" title="Exotic Ice VI (310 K, 12,000 atm): hot dense ice that SINKS to the floor!">🧊 Ice VI</button>
+        <button id="b-ice7" title="Exotic Ice VII (450 K, 50,000 atm): boiling-hot cubic seabed ice!">💎 Ice VII</button>
+        <button id="b-sc" title="Supercritical Fluid (665 K, 260 atm): liquid/vapor meniscus vanishes!">⚡ Supercrit</button>
         <button id="b-mode" title="Toggle dragging between Orbit Camera and Shake/Slosh Cube (or Shift+drag anytime)">🎥 Orbit</button>
         <button id="b-slosh">🌊 Slosh</button>
         <button id="b-pause">⏸</button>
@@ -341,11 +345,16 @@
       syncPhysicsControls();
     };
     $("sl-temp").addEventListener("input", (e) => setTemp(Number(e.target.value)));
-    $("sl-press").addEventListener("input", (e) => {
-      state.pressAtm = Math.pow(10, Number(e.target.value));
-      $("v-press").textContent = state.pressAtm < 10 ? `${state.pressAtm.toFixed(2)} atm` : `${state.pressAtm.toFixed(0)} atm`;
+    const setPress = (p) => {
+      state.pressAtm = Math.max(0.0005, Math.min(100000, p));
+      $("sl-press").value = Math.log10(state.pressAtm);
+      $("v-press").textContent = state.pressAtm < 0.1 ? `${state.pressAtm.toFixed(4)} atm`
+        : state.pressAtm < 10 ? `${state.pressAtm.toFixed(2)} atm`
+        : state.pressAtm >= 1000 ? `${(state.pressAtm / 1000).toFixed(1)}k atm`
+        : `${state.pressAtm.toFixed(0)} atm`;
       syncPhysicsControls();
-    });
+    };
+    $("sl-press").addEventListener("input", (e) => setPress(Math.pow(10, Number(e.target.value))));
     $("sl-speed").addEventListener("input", (e) => {
       state.speed = Number(e.target.value);
       $("v-speed").textContent = `${state.speed.toFixed(2)}×`;
@@ -381,7 +390,11 @@
     });
     $("b-thaw").addEventListener("click", () => setTemp(290));
     $("b-liquid").addEventListener("click", () => setTemp(300));
-    $("b-boil").addEventListener("click", () => setTemp(500));
+    $("b-boil").addEventListener("click", () => { setPress(1.0); setTemp(500); });
+    $("b-triple").addEventListener("click", () => { setPress(0.006); setTemp(273.16); w.holon_km_seed_ice(128, 128); });
+    $("b-ice6").addEventListener("click", () => { setPress(12000); setTemp(305); w.holon_km_seed_ice(128, 128); });
+    $("b-ice7").addEventListener("click", () => { setPress(50000); setTemp(440); w.holon_km_seed_ice(128, 128); });
+    $("b-sc").addEventListener("click", () => { setPress(260); setTemp(665); });
     $("b-mode").addEventListener("click", () => {
       state.shakeMode = !state.shakeMode;
       $("b-mode").textContent = state.shakeMode ? "✋ Shake Cube" : "🎥 Orbit";
@@ -450,13 +463,27 @@
 
         const tMean = w.holon_km_mean_temp();
         const icePct = w.holon_km_mean_ice() * 100;
+        const iceM = w.holon_km_mean_ice_thick_m();
+        const dmgPct = w.holon_km_mean_damage() * 100;
+        const cloudM = w.holon_km_mean_cloud_m();
         const vapM = w.holon_km_mean_vapor();
         const massMt = w.holon_km_water_mass_mt();
-        const phaseTxt = icePct > 55 ? "ICE SHEET" : (icePct > 15 ? "FREEZING" : (vapM > 8 ? "BOILING / STEAM" : "LIQUID"));
-        $("s-scale").textContent = `1 km³ cube (${massMt.toFixed(0)} Mt H₂O)`;
+        const rhoRel = w.holon_km_rho_rel();
+        const sinks = rhoRel > 1.01;
+        const livePNow = w.holon_km_live_pressure_atm();
+        const meanB = w.holon_km_mean_holon_b();
+        const nHolons = w.holon_km_active_holons();
+        const nIceH = w.holon_km_ice_holons();
+        const phaseTxt = (livePNow >= 180 && tMean >= 640) ? "SUPERCRITICAL FLUID"
+          : (livePNow <= 0.02 && icePct > 3 && (vapM + cloudM) > 0.02) ? "TRIPLE PT COEXISTENCE"
+          : (sinks && icePct > 5) ? `DENSE SOLID (ρ=${rhoRel.toFixed(2)}, SINKS)`
+          : icePct > 55 ? (dmgPct > 35 ? "SLURRY / CRACKED ICE" : "FLOATING ICE SHEET")
+          : (icePct > 8 ? (dmgPct > 35 ? "FLOATING SLURRY" : "FLOATING ICE ISLAND")
+          : ((vapM + cloudM) > 1.0 ? "BOILING / CLOUDS" : "LIQUID"));
+        $("s-scale").textContent = `1 km³ (${massMt.toFixed(0)} Mt · ${nHolons.toLocaleString()} holons, ⟨b⟩=${meanB.toFixed(1)})`;
         $("phase-badge").textContent = phaseTxt;
         $("s-temp").textContent = `${tMean.toFixed(1)} K (${(tMean - 273.15).toFixed(0)} °C)`;
-        $("s-metric").innerHTML = `Ice <b>${icePct.toFixed(0)}%</b> · Vapor <b>${vapM.toFixed(1)} m</b> · Waves <b>${w.holon_km_wave_energy_mj().toFixed(0)} MJ</b>`;
+        $("s-metric").innerHTML = `Ice <b>${icePct.toFixed(0)}%</b> (${iceM.toFixed(1)}m, ${nIceH}h) · Cloud <b>${cloudM.toFixed(2)}m</b> · ρ <b>${rhoRel.toFixed(2)}</b>`;
       } else {
         // ---- TIER 3: LIVE 3D mW H₂O MOLECULES (zero-copy Rust holon-draw, up to 12,288 lit spheres!) ----
         const n = w.holon_mw_count();
@@ -476,7 +503,8 @@
         $("s-metric").innerHTML = `q_tet <b>${qt.toFixed(3)}</b> · f_ice <b>${fi.toFixed(0)}%</b> · ⟨HB⟩ <b>${hb.toFixed(2)}</b>`;
       }
 
-      $("s-press").textContent = state.pressAtm < 10 ? `${state.pressAtm.toFixed(2)} atm` : `${state.pressAtm.toFixed(0)} atm`;
+      const liveP = w.holon_km_live_pressure_atm();
+      $("s-press").textContent = liveP < 10 ? `${liveP.toFixed(2)} atm` : `${liveP.toFixed(1)} atm`;
       $("s-tboil").textContent = `(boil ${Math.round(tBoil)} K)`;
       $("s-grav").textContent = `${state.gravG.toFixed(2)} G`;
       $("s-fps").textContent = `${Math.round(state.fpsSmooth)}`;

@@ -60,11 +60,44 @@ pub struct MwSim {
     neigh_dy: Vec<f64>,
     neigh_dz: Vec<f64>,
     neigh_r: Vec<f64>,
-    // Cached live order parameters
+    // Cached live order parameters & exact virial thermodynamics (zero hardcoded EOS!)
     pub q_tet: f64,
     pub f_ice: f64,
     pub hbond_mean: f64,
     pub phase_code: u32,
+    pub pot_kcal: f64,
+    pub virial_kcal: f64,
+    pub p_inst_atm: f64,
+}
+
+/// Substance-agnostic microscopic equation-of-state reading returned by ANY live
+/// microscopic holon simulator (`MwSim` for H₂O today, or any `holon-chem` / periodic-table
+/// species tomorrow!). Zero hardcoded phase tables!
+#[derive(Clone, Copy, Debug)]
+pub struct MicroEosReading {
+    /// Live mass density (g/cm³) measured directly from `N * M / (N_A * V)` in the NPT box.
+    pub rho_g_cm3: f64,
+    /// Live density ratio relative to reference ambient fluid (`< 1` floats, `> 1` sinks!).
+    pub rho_rel_fluid: f64,
+    /// Live crystalline / bond-graph order parameter in `[0, 1]` (measured `f_ice`).
+    pub solid_order: f64,
+    /// Live mean coordination / H-bond degree (measured from neighbor graph).
+    pub coord_mean: f64,
+    /// Live ratio of cohesive binding energy to thermal kinetic energy `|E_pot| / E_kin`.
+    /// When `< 1`, thermal motion overcomes cohesion -> gas/vapor; when `> 1`, condensed!
+    pub cohesive_ratio: f64,
+    /// Live microscopic virial pressure (atm).
+    pub p_inst_atm: f64,
+    /// Species molar mass (kg/mol) for universal Ideal Gas Law (`0.018015` for H₂O).
+    pub molar_mass_kg: f64,
+    /// Measured microscopic phase code (`0` = gas, `1` = liquid, `2` = crystal, `3` = mixed).
+    pub phase_code: u32,
+}
+
+/// Generic trait so `KmWorld` works for ANY element or molecule in the periodic table!
+pub trait SubstanceProbe {
+    fn probe_step(&mut self, target_temp_k: f64, target_p_atm: f64, substeps: u32) -> MicroEosReading;
+    fn reading(&self) -> MicroEosReading;
 }
 
 impl MwSim {
@@ -221,6 +254,9 @@ impl MwSim {
             f_ice: 0.0,
             hbond_mean: 0.0,
             phase_code: 1,
+            pot_kcal: 0.0,
+            virial_kcal: 0.0,
+            p_inst_atm: 1.0,
         };
         sim.compute_forces();
         sim.update_order_params();
@@ -276,6 +312,8 @@ impl MwSim {
             self.next[i] = self.head[c];
             self.head[c] = i as i32;
         }
+        let mut pot = 0.0f64;
+        let mut virial = 0.0f64;
 
         // 2. Build per-atom neighbor lists + accumulate 2-body Stillinger-Weber forces
         let inv_sig = 1.0 / SIGMA;
@@ -346,6 +384,8 @@ impl MwSim {
                                                 // F_i = -(dV/dr) * (r_i - r_j)/r = +(dV/dr) * (dx,dy,dz)/r
                                                 // since dx = x_j - x_i
                                                 let f_over_r = (d_v2_drs * inv_sig) / r;
+                                                pot += SW_A * EPS * poly * exp_term;
+                                                virial += -f_over_r * r2;
                                                 let fx_ij = f_over_r * dx;
                                                 let fy_ij = f_over_r * dy;
                                                 let fz_ij = f_over_r * dz;
@@ -440,9 +480,16 @@ impl MwSim {
                     self.fx[i] -= fjx + fkx;
                     self.fy[i] -= fjy + fky;
                     self.fz[i] -= fjz + fkz;
+                    pot += v3;
+                    virial += dx1 * fjx + dy1 * fjy + dz1 * fjz + dx2 * fkx + dy2 * fky + dz2 * fkz;
                 }
             }
         }
+        self.pot_kcal = pot;
+        self.virial_kcal = virial;
+        let vol = (self.box_ang * self.box_ang * self.box_ang).max(1.0);
+        // 1 kcal/(mol * Ang^3) = 68568.41 atm
+        self.p_inst_atm = ((self.n as f64 * KB_KCAL * self.temp_k + (1.0 / 3.0) * virial) / vol) * 68_568.41;
     }
 
     /// Advance `substeps` Velocity-Verlet steps with mild Berendsen thermostat.
@@ -560,5 +607,64 @@ impl MwSim {
         } else {
             1 // LIQUID
         };
+    }
+
+    /// Real Berendsen NPT barostat + thermostat step: lets the periodic box `box_ang`
+    /// expand or compress dynamically under `target_p_atm` (zero hardcoded density curves!).
+    pub fn step_npt(&mut self, substeps: u32, target_p_atm: f64) {
+        self.step(substeps);
+        // Gentle isothermal compressibility coupling (beta_T / tau_P ~ 1.5e-6 atm^-1)
+        let dp = (self.p_inst_atm - target_p_atm).clamp(-80_000.0, 80_000.0);
+        let mu = (1.0 + 6.5e-6 * dp).clamp(0.94, 1.06).cbrt();
+        let min_l = (self.base_box_ang * 0.72).max(3.0 * R_CUT + 0.1);
+        let max_l = self.base_box_ang * 2.4;
+        let new_l = (self.box_ang * mu).clamp(min_l, max_l);
+        let ratio = new_l / self.box_ang;
+        if (ratio - 1.0).abs() > 1e-6 {
+            self.box_ang = new_l;
+            for i in 0..self.n {
+                self.x[i] = (self.x[i] * ratio).rem_euclid(new_l);
+                self.y[i] = (self.y[i] * ratio).rem_euclid(new_l);
+                self.z[i] = (self.z[i] * ratio).rem_euclid(new_l);
+            }
+            let nc_new = ((new_l / R_CUT).floor() as usize).max(3);
+            if nc_new != self.ncell {
+                self.ncell = nc_new;
+                self.head.resize(nc_new * nc_new * nc_new, -1);
+            }
+        }
+    }
+
+    /// Current live mass density in g/cm³ measured directly from `N * M / (N_A * V)`.
+    #[inline]
+    pub fn density_g_cm3(&self) -> f64 {
+        let vol_ang3 = (self.box_ang * self.box_ang * self.box_ang).max(1.0);
+        // 1 amu / Ang^3 = 1.6605390666 g/cm^3
+        (self.n as f64 * MASS_H2O / vol_ang3) * 1.660_539_066_6
+    }
+}
+
+impl SubstanceProbe for MwSim {
+    fn probe_step(&mut self, target_temp_k: f64, target_p_atm: f64, substeps: u32) -> MicroEosReading {
+        self.target_temp_k = target_temp_k.clamp(50.0, 1000.0);
+        self.step_npt(substeps, target_p_atm);
+        self.reading()
+    }
+
+    fn reading(&self) -> MicroEosReading {
+        let rho = self.density_g_cm3();
+        let e_kin = (1.5 * self.n as f64 * KB_KCAL * self.temp_k.max(1.0)).max(1e-6);
+        // Cohesive binding ratio: |E_pot| / E_kin (> ~2.5 condensed, < ~1.5 vaporizing)
+        let cohesive_ratio = (-self.pot_kcal / e_kin).max(0.0);
+        MicroEosReading {
+            rho_g_cm3: rho,
+            rho_rel_fluid: rho / 0.997,
+            solid_order: self.f_ice,
+            coord_mean: self.hbond_mean,
+            cohesive_ratio,
+            p_inst_atm: self.p_inst_atm,
+            molar_mass_kg: MASS_H2O * 1e-3,
+            phase_code: self.phase_code,
+        }
     }
 }

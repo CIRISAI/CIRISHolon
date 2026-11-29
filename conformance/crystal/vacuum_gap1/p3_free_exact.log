@@ -1,0 +1,7 @@
+closed-form N->infinity: 0.5714285714285714
+  N=140: exact finite-N gap/(2 sqrt x) = 0.59233004
+  N=196: exact finite-N gap/(2 sqrt x) = 0.58222989
+  N=252: exact finite-N gap/(2 sqrt x) = 0.57800162
+box-law extrapolation of the EXACT finite-N gaps: M = 0.57163369  c = 405.83164  loo = 1.1e-04  |M - 4/7| = 2.1e-04
+N=10 x=3 mu=1.3: ED coulomb-off 0.8979841266 vs single-particle 0.8979841266 diff 2.2e-16
+N=12 x=3 mu=1.3: ED coulomb-off 0.8588844094 vs single-particle 0.8588844094 diff 3.3e-15

@@ -157,3 +157,8 @@ programmes in either direction; we treat the convergence as corroboration
 that the underlying object is real, not as a priority contest. The verified
 two-way concept map and the cross-validation protocol live in
 `conformance/omega/PRIOR_ART_CONVERGENCE.md`.
+
+## Latest Live Demos & Frontier Record (2026-11-29)
+
+- **1 km³ 64³ GPU Physics Cube (`docs/water-cube/`, unified `holon-draw` WebGL2, zero Bevy):** Live `262,144`-voxel 3D Navier–Stokes + strictly mass-conserving Olsson–Kreiss VOF + Snell refraction + 0 G CSF surface-tension sphere + supercritical vanishing meniscus + 6-substance Periodic Table (`H₂O, Si, Ar, CO₂, Fe, Au`) driven by live `mW`/SW NPT EOS and `NUC-0` nuclear binding in `951 KB` SIMD128 WASM.
+- **Frontier Campaigns (`GANTT4.md`–`GANTT7.md`):** Exact **3+1D** $\mathbb{Z}_2$ plaquette vacuum (`GAUGE-3D-Z2`), **non-Abelian $SU(2)$** Casimir scaling & string breaking (`GAUGE-SU2`), `L=4` APBC domain-wall baryogenesis (`BARYO-3`, `9.0σ`), `NUC-0` (`TIERS.md:51` `MEASURED`), `169/169` exact real+complex stabilizer-fidelity pairs (`11.34B` 6q complex states in `1.07 s`), `1,471` exact `RM(2,9)` evaluations (`nl_2 = 196`), and blind multi-scale Lorenz-96 closure (`ACD-3`, `2,219×` selectivity).

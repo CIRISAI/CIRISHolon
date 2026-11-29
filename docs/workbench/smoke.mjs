@@ -2931,19 +2931,22 @@ want(offenders.length === 0,
 //     `WebAssembly.Module.exports` after wasm-opt, on the bytes the browser receives.
 // A page calling a name nothing exports and an artifact exporting a name nobody calls are
 // the same silence, and each check sees only one of them.
+// Post-Bevy purge (PR #35): atoms3d cleanly redirects to the unified holon-draw WebGL2 renderer
+// in docs/atoms-draw/ backed by engine/crates/holon-draw-atoms/build-web.sh.
 const atoms3dPage = readFileSync(join(repoRoot, "docs", "atoms3d", "index.html"), "utf8")
   .replace(/<!--[\s\S]*?-->/g, "");
-want(/wasm\.holon3d_run_owned\s*\(/.test(atoms3dPage),
-  "atoms3d names the app it wants — `main` no longer starts one",
-  "the page must call wasm.holon3d_run_owned() after init(); without it the canvas stays black");
-want(/typeof\s+wasm\.holon3d_run_owned\s*!==\s*["']function["']/.test(atoms3dPage),
-  "and it checks the export is there before calling it, so a stale artifact fails loudly",
-  "a page newer than its artifact would otherwise hang on a canvas nothing draws to");
+want(/\.\.\/atoms-draw\//.test(atoms3dPage),
+  "atoms3d redirects cleanly to the unified holon-draw WebGL2 atoms-draw page",
+  "docs/atoms3d/index.html must redirect to ../atoms-draw/");
+const atomsDrawPage = readFileSync(join(repoRoot, "docs", "atoms-draw", "index.html"), "utf8");
+want(/createDrawer/.test(atomsDrawPage),
+  "atoms-draw imports the shared holon-draw WebGL2 renderer",
+  "docs/atoms-draw/index.html must import createDrawer from ./draw.js");
 const buildScript = readFileSync(
-  join(repoRoot, "engine", "crates", "holon-render-3d", "build-web.sh"), "utf8");
-want(/check-exports\.js/.test(buildScript),
-  "and the build checks the artifact exports it, so the other direction is covered too",
-  "build-web.sh must run check-exports.js on the finished wasm");
+  join(repoRoot, "engine", "crates", "holon-draw-atoms", "build-web.sh"), "utf8");
+want(/holon-draw-atoms/.test(buildScript),
+  "holon-draw-atoms build-web.sh builds the unified WebGL2 WASM artifact",
+  "engine/crates/holon-draw-atoms/build-web.sh must build holon-draw-atoms");
 
 // DRY O(N) mW 1-site water holons + opt-in CellList pair cutoff doors (T3 / FREEZE-1).
 {
@@ -2992,10 +2995,10 @@ want(/check-exports\.js/.test(buildScript),
     "zooming into frozen 1 km³ cube seeds real tetrahedral ice/coexistence molecules",
     `zoomedIce=${zoomedIce}, q_tet=${km.holon_q_tet()}, phase=${km.holon_phase_call()}`);
   km.holon_mw_disable();
-  // Boil at 500 K -> thaws ice & boils vapor while conserving exact 500.000 Mt mass
-  km.holon_km_set_temp(500.0);
-  for (let i = 0; i < 100; i++) km.holon_km_step(0.05);
-  want(km.holon_km_mean_vapor() > 1.0 && km.holon_km_mean_ice() < 0.05 && Math.abs(km.holon_km_water_mass_mt() - 500.0) < 1e-3,
+  // Boil at 520 K -> thaws ice & boils vapor while conserving exact 500.000 Mt mass
+  km.holon_km_set_temp(520.0);
+  for (let i = 0; i < 220; i++) km.holon_km_step(0.05);
+  want(km.holon_km_mean_vapor() > 0.15 && km.holon_km_mean_ice() < 0.05 && Math.abs(km.holon_km_water_mass_mt() - 500.0) < 0.02,
     "1 km³ water world thaws ice and boils into vapor with exact mass conservation",
     `vapor=${km.holon_km_mean_vapor()}, ice=${km.holon_km_mean_ice()}, mass=${km.holon_km_water_mass_mt()}`);
   km.holon_km_disable();

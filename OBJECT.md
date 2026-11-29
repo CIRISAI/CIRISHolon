@@ -69,14 +69,14 @@ same inputs it returns this engine's direction to `10⁻⁴` (`SLOW2_RESULTS.md`
 this programme's own is the selection by the consumer, the plants (known answers the
 instrument must find or reject), the stakes frozen before the run, and the closed-versus-
 carried split measured as two numbers. After five carriers and one head-to-head every
-reading is a HIT (the instrument arriving at an object the field already knew; `STANCE.md`
+reading is a CONVERGENT FINDING (the instrument arriving at an object the field already knew; `STANCE.md`
 holds the definition and the ledger) and none is NEW.
 
 ## What the results mean
 
 The current understanding, in five statements; `STANCE.md` ("The current understanding")
 holds all nine with their citations. Three standings are used: ESTABLISHED BY CONVERGENCE
-(rests on hits in the ledger in `STANCE.md`), THE PROJECT'S READING (an adopted
+(rests on convergent findings in the ledger in `STANCE.md`), THE PROJECT'S READING (an adopted
 interpretation, not measured), and STAKED, UNREAD (a prediction with its test named).
 
 1. **Closure selects what physics already found.** One definition, a description that
@@ -460,7 +460,7 @@ the transport map (`curvature_iff_held`). Under per-cell noise order flows only 
 pump is asymmetry (sibling seed, `Core/Valve.lean`). On the fluid the driven shear rent, the
 decay of a driven closed mode, reads `η = 4.4 × 10⁻⁴` Pa s, equal to the equilibrium read on
 the same box (`RESPONSE1_RESULTS.md`, R3): the maintenance rate of a driven closure is the
-equilibrium price. That is a HIT: the rent reading arrives at the fluctuation–dissipation
+equilibrium price. That is a CONVERGENT FINDING: the rent reading arrives at the fluctuation–dissipation
 relation. A second: the weak carried direction, the non-conserved variable a consumer
 carries anyway (tetrahedral order; the conscience sector), is the ORDER PARAMETER, Landau's.
 *Kills, one fired and kept:* closure held at zero maintenance flux; identity retained under
@@ -521,12 +521,12 @@ a new primitive. WAGER with three separable kills; no hadron has been computed.*
   volume around it, Fold III dies. **READ, passed** (`GF1_RESULTS.md`): a ten-site box of the
   Schwinger vacuum carries under four bits of magic at every coupling read,
   volume-independent, and `c(x)` is a converged function of the coupling. The weak-coupling
-  vacuum (`x = 16`) is outside the exact instrument's reach. HIT, credited after the read: the result
+  vacuum (`x = 16`) is outside the exact instrument's reach. CONVERGENT FINDING, credited after the read: the result
   arrives at that of PRB 111 L081102.
 - **GF2 (the Σ(1080) hadron box)** against the proton, neutron, pion and the deuteron: if the
   derived nucleon–nucleon table misses its referees, Fold I's "forced, not fitted" dies.
   **GATED.** Its 1+1D rehearsal met the exact colour-lane referee on all six `N = 8` sectors
-  at a bond dimension set by the cut's rank. HIT: at volume it arrives at the results of
+  at a bond dimension set by the cut's rank. CONVERGENT FINDING: at volume it arrives at the results of
   Silvi et al. (2019) and Hayata, Hidaka and Nishimura (2023); no runtime compared. Banked for Fold III's price: the bond
   dimension is the sector's rank at the middle cut, labels grow as `(N/2+1)³`, and the price
   is the number of labels that carry weight (`GF2A_QCD2_RESULTS.md`).
@@ -573,7 +573,7 @@ the band-flip law (a tier only on a closure certificate against the dynamics ben
 | molecular | the certified scene: pair curves from FCI, the (O,H,H) surface, the census, the closure certificate, ACUITY-B's cut | it IS the holon | maximal |
 | atom | the census molecule solved at the scene's geometry; the pinned molecule's atoms DRAWN at that solve's own density, Mulliken-partitioned (`holon_atom_band_coupled_rms_bohr`) | yes for the pinned molecule; every other atom at its free size, labelled | substrate exposed, honestly |
 | nucleus | Z, isotope, mass, spin, charge radius DECLARED; the thermal wavelength on the holon's temperature | half | declared inputs; the nuclear binding readout is a proxy (`TIERS.md` §1) |
-| the fold | one baryon's quark density on a 1+1D chain, exact, on the lane kernel | the solver, not the object | a model, shown as a hit on published work, credited on its face; a tier only through GF2 |
+| the fold | one baryon's quark density on a 1+1D chain, exact, on the lane kernel | the solver, not the object | a model, shown as a convergent finding on published work, credited on its face; a tier only through GF2 |
 | the view | two-box law, fluid zoom, descent glide, filmstrip | draws the holon's own cut and moves nothing in the physics | machinery, correctly placed |
 
 ## The lock
@@ -605,10 +605,10 @@ with probabilities that sum to one, locked on the lead's word.*
 
 | reading | p | what supports it |
 |---|---|---|
-| **A″.** Two portions at every tier: a conserved static core the consumer carries, and a priced organised portion; the selection principle still its named open item | **0.74** | The core: the hits ledger (23 rows on the main branch, `STANCE.md`). The organised portion, on the current understanding, is the record the core keeps of itself, and where it has been tested the core with a short record closes more tightly than the core alone: in the water cube a coarse block carrying the conserved mean alone sits about `0.19` m from the fine solution while every shard is certified, and one carrying mean and slope stays within `0.026` m, against a `0.25` m budget (`coarse_path_tracks_fine_path_on_a_standing_wave` in `engine/crates/holon-render/src/km_world.rs`, on the main branch; the mean-alone figures are in that test's doc comment, whose `0.279` m peak is read while shards are decertifying for an unrelated reason and says little about the coarse path); in the driven reaction–diffusion bulk the conserved baseline at one instant fits to `0.918` and with its own two previous frames to `1.000` (an audit's reading of an EXPLORATORY campaign, in a note and not on the main branch). The record's depth is the price, and it is non-zero where measured |
+| **A″.** Two portions at every tier: a conserved static core the consumer carries, and a priced organised portion; the selection principle still its named open item | **0.74** | The core: the convergent-findings ledger (23 rows on the main branch, `STANCE.md`). The organised portion, on the current understanding, is the record the core keeps of itself, and where it has been tested the core with a short record closes more tightly than the core alone: in the water cube a coarse block carrying the conserved mean alone sits about `0.19` m from the fine solution while every shard is certified, and one carrying mean and slope stays within `0.026` m, against a `0.25` m budget (`coarse_path_tracks_fine_path_on_a_standing_wave` in `engine/crates/holon-render/src/km_world.rs`, on the main branch; the mean-alone figures are in that test's doc comment, whose `0.279` m peak is read while shards are decertifying for an unrelated reason and says little about the coarse path); in the driven reaction–diffusion bulk the conserved baseline at one instant fits to `0.918` and with its own two previous frames to `1.000` (an audit's reading of an EXPLORATORY campaign, in a note and not on the main branch). The record's depth is the price, and it is non-zero where measured |
 | **C.** Conservation ALONE: organisation carries no price of its own; rent is thermodynamics repackaged | 0.11 | Where the conserved baseline already answers the consumer nothing else is carried: the hydrogen-bond network's increment is exactly `0`. Against it: the instantaneous conserved fields do worse than the fields with their record in the two cases above, though in the cube the mean alone stays inside the budget at the certified samples. What keeps it alive: the record's price may be nothing beyond bookkeeping the conservation laws already imply |
 | **R.** Rent ALONE is thinghood | 0.03 | Nothing on the ledger is carried without a conserved core |
-| **D.** Closure is observer-indexed with no observer-free fact | 0.08 | Which of matter and antimatter is called matter is the consumer's label, and what is seen depends on the reader's rate (the project's reading; the leptogenesis model, pull request #53, not on the main branch); the hits themselves are observer-free facts |
+| **D.** Closure is observer-indexed with no observer-free fact | 0.08 | Which of matter and antimatter is called matter is the consumer's label, and what is seen depends on the reader's rate (the project's reading; the leptogenesis model, pull request #53, not on the main branch); the convergent findings themselves are observer-free facts |
 | **E.** The world-level organised portion is zero: the books are metaphor | 0.04 | A record with measured non-zero depth is not zero |
 
 What separates A″ from C is whether the record's price is its own or only a restatement of

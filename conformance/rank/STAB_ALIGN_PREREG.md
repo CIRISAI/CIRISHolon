@@ -57,3 +57,26 @@ Additional plants frozen for the $n \ge 4$ kernel before evaluating any target s
    - **If all orbits are aligned:** Proves stabilizer fidelity is multiplicative for *every* real CCZ-type Clifford magic state on $\le 7$ qubits, for any number of copies.
    - **If any orbit fails:** Produces an explicit finite counterexample to BBCCGH §5.3 with an exact, machine-verifiable Pauli generator witness $(G, s)$.
 3. **Kill on implementation:** If either Plant SA-1 or Plant SA-2 fails, or if the enumerated subgroup count for any $r$ deviates from the exact symplectic Gaussian binomial formula by even `1`, the run is **INVALID** and aborted.
+
+---
+
+## CORRECTION 2026-11-29 (appended; the frozen text above is unchanged)
+
+The freeze omitted the header items the prereg audit requires. They are supplied here, in
+substance from `STAB_ALIGN_AMENDMENT_1.md` (written after the results; no stake, bar, kill,
+plant, state or scope above is altered).
+
+- `witness: none (the claim is a finite exact-integer enumeration, and no theorem in lean/CIRISHolon/ instantiates stabilizer alignment of a Boolean phase state; stab_align_verify_independent.py is a second implementation with zero shared code, evidence and not a Lean witness, covering n = 4 and n = 5 only, at r = 0 and r = 1 plus an independent exact stabilizer fidelity at n = 5)`
+- `misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-DEVICE-CLASS`
+  - `M-PLANT-OBS`: the plants SA-1, SA-2 and the n = 3 plant were re-derived for this kernel, but all are stabilizer-aligned and cannot observe a violation.
+  - `M-PLANT-SECTOR`: stated below.
+  - `M-DEVICE-CLASS`: the freeze prices n = 7 on a GPU; the recorded campaign is the exact integer CPU kernel (n <= 6), bit-exact, and no n = 7 GPU rung is on record.
+
+Plants, carrier and sector: the carrier of each is the exact integer table of Pauli
+expectation values run through the same subgroup enumeration the targets use. SA-1 (`|+>^n`) is nonzero in the full-rank sector r = n (F = 1 and the exact subgroup count); SA-2 (`|CCZ> x |+>^(n-3)`) likewise reads F = 9/16 and is aligned by theorem. Neither is nonzero in the violation sector. SA-NEG (the n = 3 `|CCZ>` with the `2^(k/2)` factor removed) is nonzero in the violation sector and must flag MISALIGNED.
+
+Findings, stated plainly:
+1. No plant fires the violation detector at n >= 4: SA-1 and SA-2 are aligned states and cannot; SA-NEG fires only at n = 3 and was committed after the freeze.
+2. The frozen scope names n = 4 to 7, while the program stops at n = 6 and no n = 7 run is on record.
+
+Standing: the results at n <= 6 stand as computed; the campaign's plant coverage above n = 3 is absent and is owed.

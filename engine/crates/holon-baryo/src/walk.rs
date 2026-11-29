@@ -300,6 +300,33 @@ pub fn defect_coefficient(k: f64, p: f64, kappa: f64) -> (f64, f64, f64) {
     defect_coefficient_ladder(&source(k), p, kappa, &FRAME_LADDER)
 }
 
+
+/// `(c, c_err, order)` at every `kappa` of a grid on one `ladder`, with each tick table built once per rung: the same numbers as
+/// [`defect_coefficient_ladder`] called per kappa.
+pub fn defect_coefficient_scan(s: &Source, p: f64, kappas: &[f64], ladder: &[f64]) -> Vec<(f64, f64, f64)> {
+    let m = ladder.len();
+    assert!(m >= 3);
+    let mut d: Vec<Vec<f64>> = Vec::new();
+    for &n in &ladder[m - 3..] {
+        let e = edges_geo(n, 0.0);
+        let re = walk(s, p, kappas, &e, Order::RE, true, true);
+        let er = walk(s, p, kappas, &e, Order::ER, true, true);
+        let sy = walk(s, p, kappas, &e, Order::Sym, true, true);
+        d.push((0..kappas.len()).map(|i| (re[i] - er[i]) / sy[i]).collect());
+    }
+    let x: Vec<f64> = ladder[m - 3..].iter().map(|n| n.ln()).collect();
+    let mx = x.iter().sum::<f64>() / 3.0;
+    (0..kappas.len())
+        .map(|i| {
+            let f: Vec<f64> = (0..3).map(|j| ladder[m - 3 + j] * d[j][i]).collect();
+            let (r1, r2) = (2.0 * f[1] - f[0], 2.0 * f[2] - f[1]);
+            let y: Vec<f64> = (0..3).map(|j| d[j][i].abs().ln()).collect();
+            let my = y.iter().sum::<f64>() / 3.0;
+            let sl = (0..3).map(|j| (x[j] - mx) * (y[j] - my)).sum::<f64>() / (0..3).map(|j| (x[j] - mx) * (x[j] - mx)).sum::<f64>();
+            (r2, (r2 - r1).abs(), -sl)
+        })
+        .collect()
+}
 /// Grid maximum plus parabolic refinement in `ln kappa`: `(kappa, value, interior)`; an edge maximum is not refined.
 pub fn peak(lk: &[f64], y: &[f64]) -> (f64, f64, bool) {
     let mut i = 0;

@@ -8,9 +8,18 @@ deterministic, auditable results at every scale.
 that is whether its primitives (closure, the commuting square, carriage, the two portions)
 reach what the field has already established without being told the answer. Each such
 convergence is a HIT, credited by name to whoever established it first. On the main branch
-the ledger holds 22 hits, one candidate for NEW that is not yet counted, and 20 named
+the ledger holds 23 hits, one candidate for NEW that is not yet counted, and 20 named
 misses; further hits read on branches and in notes are listed beside it (`STANCE.md`, "What
 the project has earned: the hits ledger").
+
+**What the results mean.** At every scale the project can test, the world reads as conserved
+quantities, a short memory of them, and a reading rate. The first is established by
+convergence on the main branch; the second by convergence with the Mori–Zwanzig picture, in
+a note not on the main branch. Everything unexplained (the size of the matter asymmetry, the
+size of dark energy's organised share, whether any organised variable is ever independent of
+that memory) sits in the third, which is the project's reading and is probed by two staked,
+unread tests. All nine statements, with their standings, are in `STANCE.md`, "The current
+understanding".
 
 ## What a holon is
 

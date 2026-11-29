@@ -238,3 +238,66 @@ fn melt_t3_direct_coexistence_bracket() {
     }
     assert!(fails.is_empty(), "failed stakes: {fails:?}");
 }
+
+// READ 2026-11-29: all three stakes held on the first run; no stake or rule was changed after it.
+// Part 1 (n 1728, means over calls 210..300, every 10): full ice lattice 200 K, box 37.44 A: -E/N
+// 11.739 kcal/mol, q_tet 0.973, f_ice 1.000, W2 0.996. Liquid 300 K, box 37.26 A: -E/N 10.063,
+// q_tet 0.701, f_ice 0.432, W2 0.051. So f_ice does separate the two here (1.00 vs 0.43), but a
+// liquid at 0.43 is the reason it is a poor ice COUNT; W2 separates them by 0.946 and W1 by 1.675.
+//
+// Part 2 (phi1 | phi2: reference at calls 200-300, end = last five samples; class):
+//   230 K  +0.534 -> +0.909 | +0.506 -> +0.958   GROW   (d1 +0.375, d2 +0.452)
+//   250 K  +0.491 -> +0.869 | +0.491 -> +0.953   GROW   (+0.378, +0.461)
+//   265 K  +0.428 -> +0.604 | +0.456 -> +0.630   GROW   (+0.177, +0.174; still rising at call 4000)
+//   280 K  +0.371 -> +0.311 | +0.420 -> +0.312   SHRINK (-0.059, -0.108)
+//   295 K  +0.332 -> +0.015 | +0.394 -> +0.008   SHRINK (-0.316, -0.386)
+//   320 K  +0.218 -> -0.054 | +0.326 -> -0.004   SHRINK (-0.272, -0.330)
+// Bracket [265, 280] K, width 15 K, contains 274.6 K. Stake (a) held, (b) held, (c) held with the
+// published value inside the bracket (distance 0). UNDECIDED runs: 0 of 6. Actual n 1728, box 38.100 A
+// at start (6 x 6.35 A; the barostat then settles it near 37.4 A).
+// Limits, stated plainly: the 280 K SHRINK is marginal on witness 1 (d1 -0.059 against the -0.05
+// threshold; it would be UNDECIDED at a threshold of 0.06, and the series falls steadily, phi1 0.374 at
+// call 200 to 0.307 at call 4000). The bracket is only as narrow as the temperature grid (15 K); the
+// 265 K run is growing slowly and not converged, so the crossing could lie anywhere in 265-280 K and
+// the run says nothing finer. The slab is isotropic-barostatted, 19 A per phase, two interfaces, one
+// seed (the constructor's seed depends only on n), and runs are 4000 calls = 60 ps; none of these was
+// varied, so finite-size and run-length bias are NOT measured here, only possible. phi is normalised
+// with 200 K ice and 300 K liquid endpoints, so absolute phi at other T is off (phi < 0 at 320 K
+// is that); only changes within a run were thresholded. Call-0 values (W1 8.2) are the unrelaxed
+// disordered half and are excluded by the reference window.
+// Part 3 cost: 10.2 ms per call at n 1728 (including the O(N^2) W2 sample every 100 calls), so one
+// 4000-call run is 41 s; the six-temperature bracket 245 s, whole test 251 s, on a loaded shared machine.
+// One substance at world start-up would need at least a two-temperature bisection of several runs, so tens
+// of seconds to minutes per substance: too slow for start-up; a cached table (or n 512 and fewer
+// calls, which this test did not try) would be needed.
+//
+// Part 4, a reading of src/mw_water.rs (not tested here):
+// - new_with_ice is water-only: a_cell = 6.35 A is a literal, the basis is diamond cubic, and it never
+//   reads `species`. More basically, compute_forces and step ignore `self.species` completely: they use
+//   the file constants EPS, SIGMA, SW_A, SW_B, SW_LAMBDA, A_CUT, SW_GAMMA and MASS_H2O. set_species only
+//   rescales the box and the coordinates by sigma ratio and swaps parameters used by `reading()` (eps_ratio
+//   on the printed cohesive ratio and pressure, mass for density). So today every "species" is mW water
+//   dynamics in a rescaled box; a coexistence run on Si, Ar, CO2, Fe or Au would measure mW's melting.
+// - Diamond cubic is right for Si (SW Si is the original SW model; but its parameters must be Si's:
+//   eps 50 kcal/mol, sigma 2.0951, lambda 21, same A, B, gamma, a = 5.431 A) and for water (ice Ic); it is wrong for
+//   Ar, CO2 (lambda 0: fcc), Fe (bcc below 1185 K, fcc 1185-1667 K, bcc again to the melt) and Au (fcc).
+//   With lambda = 0 the 3-body term vanishes and the SW 2-body term is not Lennard-Jones, so Ar/CO2/Fe/Au
+//   would need either a real LJ (or EAM for the metals) pair routine, an fcc/bcc lattice builder, and an
+//   order measure that is not tetrahedral q_i (e.g. Steinhardt q6 or a common-neighbour count).
+//   Fe and Au as LJ with eps 52.5 and 39 kcal/mol are not credible metals anyway.
+// - Temperature: new_with_ice clamps the INITIAL target to 50..1000 K, which only sets the starting
+//   velocity scale; probe_step overwrites target_temp_k with a 20..3500 clamp, so 1337, 1685 and 1811 K
+//   are reachable by the clamp. They are not meaningful, because the thermostat T is in physical kelvin
+//   against the water energy scale; the species' own melting point appears only after the energy scale
+//   is the species' eps (dimensionless T* = kT/eps would carry over).
+// - What would have to be added to src/, per substance (none added): (1) a species-aware force routine
+//   (eps, sigma, lambda, A, B, gamma, r_cut from SubstanceParams or a new table; mass in KE and FORCE_TO_ACC);
+//   (2) a lattice builder per crystal: diamond for H2O (a 6.35, current) and Si (5.431 A, sigma-scaled),
+//   fcc for Ar (5.26 A), CO2 (Pa-3 in reality; a united-atom fcc is an approximation), Au (4.078 A), bcc or
+//   fcc for Fe, with the box length from cells x a and a constructor n that is not tied to 8 sites per
+//   cell; (3) a crystal-order observable per lattice (q_i for diamond, q6/CNA for fcc/bcc); (4) a
+//   barostat/density start for each species liquid; (5) for Fe and Au a pair model with a defined melting
+//   point (EAM or similar) before any measured Tm can be compared with 1811 K and 1337 K; (6) a per-substance
+//   cache keyed by model parameters, since a run is tens of seconds even for water.
+// Not verified: all of Part 4 is read from the code, none run; the per-substance lattice constants quoted
+// above are textbook values from memory, not checked against a source in this session.

@@ -51,9 +51,9 @@ fn main() {
         "gap" => {
             let r = s.gap(&opts).expect("gap");
             println!(
-                "vacuum_gap1 mode=gap N={n} x={x} mu={mu} alpha={alpha} coulomb={coulomb} chi={chi} gap_W={:.10} M_over_g={:.8} e0={:.8} e1={:.8} overlap={:.2e} sweeps0={} sweeps1={} conv0={} conv1={} last_dE1={:.2e} resid={:.1e} disc0={:.2e} disc1={:.2e} maxbond={} seconds={:.1}",
+                "vacuum_gap1 mode=gap N={n} x={x} mu={mu} alpha={alpha} coulomb={coulomb} chi={chi} gap_W={:.10} M_over_g={:.8} e0={:.8} e1={:.8} overlap={:.2e} sweeps0={} sweeps1={} conv0={} conv1={} last_dE1={:.2e} resid_all={:.1e} resid1_last={:.1e} lanczos_its={:.1} disc0={:.2e} disc1={:.2e} maxbond={} seconds={:.1}",
                 r.gap, r.gap_over_g, r.e0, r.e1_expectation, r.overlap, r.sweeps0, r.sweeps1, r.converged0, r.converged1,
-                r.last_delta1, r.worst_lanczos_residual, r.max_discarded0, r.max_discarded1, r.max_bond, t.elapsed().as_secs_f64()
+                r.last_delta1, r.worst_lanczos_residual, r.last_sweep_residual1, r.lanczos_mean_iters1, r.max_discarded0, r.max_discarded1, r.max_bond, t.elapsed().as_secs_f64()
             );
         }
         "response" => {

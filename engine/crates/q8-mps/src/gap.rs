@@ -18,7 +18,6 @@
 //! at `c = N/2 - 1, N/2`; `w0 = dE_c/d alpha` is the odd part of the difference at `+-delta`.
 
 use crate::dmrg::{dmrg_sweep, DmrgConfig, Refusal, RefusalPolicy};
-use crate::lanczos;
 use crate::mps::{self, Env, TensorSite};
 use crate::schwinger::Schwinger;
 
@@ -60,6 +59,11 @@ pub struct GapReading {
     /// Last-sweep energy change of the excited state, absolute.
     pub last_delta1: f64,
     pub worst_lanczos_residual: f64,
+    /// The excited state's worst local Lanczos residual in its LAST sweep only (the early sweeps,
+    /// before the bonds have grown, can sit at 1e-2 and say nothing about the result).
+    pub last_sweep_residual1: f64,
+    /// Mean Lanczos iterations per local solve of the excited sweeps.
+    pub lanczos_mean_iters1: f64,
     /// Largest discarded weight over the bonds of the last sweep, ground and excited.
     pub max_discarded0: f64,
     pub max_discarded1: f64,
@@ -170,6 +174,9 @@ struct ExcitedRun {
     converged: bool,
     last_delta: f64,
     worst_residual: f64,
+    last_sweep_residual: f64,
+    iterations: usize,
+    solves: usize,
     discarded: Vec<f64>,
 }
 
@@ -264,6 +271,9 @@ fn excited_sweeps(
 
     let mut discarded = vec![0.0; l - 1];
     let mut worst_residual = 0.0f64;
+    let mut last_sweep_residual = 0.0f64;
+    let mut iterations = 0usize;
+    let mut solves = 0usize;
     let mut prev = f64::INFINITY;
     let mut last = 0.0;
     let mut sweeps = 0;
@@ -278,8 +288,9 @@ fn excited_sweeps(
                       left_env: &Env,
                       right_env: &Env,
                       ol: &[f64],
-                      or: &[f64]|
-     -> (f64, f64, f64) {
+                      or: &[f64],
+                      lanczos_tol: f64|
+     -> (f64, f64, f64, usize) {
         let (chi_l, chi_r) = (tensors[j].chi_l, tensors[j + 1].chi_r);
         let mid = tensors[j].chi_r;
         let dim = chi_l * 4 * chi_r;
@@ -302,7 +313,7 @@ fn excited_sweeps(
         }
         let phi = project_two_site(psi0, j, ol, or, chi_l, chi_r, inv_norm);
         let (live_l, live_r) = (mps::live_channels(left_env), mps::live_channels(right_env));
-        let gs = lanczos::ground_state(
+        let (g_energy, g_vector, g_resid, _it) = lowest_pair(
             |psi| {
                 let mut out = mps::apply_effective_h_mpo_live(
                     left_env, &mpo.sites[j], &mpo.sites[j + 1], right_env, psi, chi_l, chi_r, &live_l, &live_r,
@@ -315,47 +326,55 @@ fn excited_sweeps(
             },
             &seed,
             dim,
-        )
-        .expect("penalised local Lanczos failed to converge");
-        let (a_left, a_right, dw, _) = mps::split_two_site(&gs.vector, chi_l, chi_r, opts.chi_max, absorb_s_left);
+            lanczos_tol,
+        );
+        let (a_left, a_right, dw, _) = mps::split_two_site(&g_vector, chi_l, chi_r, opts.chi_max, absorb_s_left);
         tensors[j] = a_left;
         tensors[j + 1] = a_right;
-        (gs.energy, dw, gs.residual)
+        (g_energy, dw, g_resid, _it)
     };
 
     for sweep in 0..opts.max_sweeps {
         sweeps = sweep + 1;
+        let tol_now = sweep_tol_schedule(sweep);
+        last_sweep_residual = 0.0;
         let mut left_envs: Vec<Env> = vec![mps::trivial_left_env_mpo(mpo.sites[0].d_l)];
         let mut left_ov: Vec<Vec<f64>> = vec![vec![1.0]];
         for j in 0..l - 1 {
-            let (e, dw, res) =
-                update(&mut tensors, j, false, &left_envs[j], &right_envs[j + 2], &left_ov[j], &right_ov[j + 2]);
+            let (e, dw, res, its) =
+                update(&mut tensors, j, false, &left_envs[j], &right_envs[j + 2], &left_ov[j], &right_ov[j + 2], tol_now);
             last = e;
             discarded[j] = dw;
             worst_residual = worst_residual.max(res);
+            last_sweep_residual = last_sweep_residual.max(res);
+            iterations += its;
+            solves += 1;
             let grown = mps::grow_left_mpo(&left_envs[j], &mpo.sites[j], &tensors[j]);
             left_envs.push(grown);
             let gov = grow_left_ov(&left_ov[j], &psi0[j], &tensors[j]);
             left_ov.push(gov);
         }
         for j in (0..l - 1).rev() {
-            let (e, dw, res) =
-                update(&mut tensors, j, true, &left_envs[j], &right_envs[j + 2], &left_ov[j], &right_ov[j + 2]);
+            let (e, dw, res, its) =
+                update(&mut tensors, j, true, &left_envs[j], &right_envs[j + 2], &left_ov[j], &right_ov[j + 2], tol_now);
             last = e;
             discarded[j] = dw;
             worst_residual = worst_residual.max(res);
+            last_sweep_residual = last_sweep_residual.max(res);
+            iterations += its;
+            solves += 1;
             right_envs[j + 1] = mps::grow_right_mpo(&right_envs[j + 2], &mpo.sites[j + 1], &tensors[j + 1]);
             right_ov[j + 1] = grow_right_ov(&right_ov[j + 2], &psi0[j + 1], &tensors[j + 1]);
         }
         last_delta = (last - prev).abs();
-        quiet = if last_delta <= opts.tol { quiet + 1 } else { 0 };
+        quiet = if last_delta <= opts.tol && tol_now <= 1e-10 { quiet + 1 } else { 0 };
         if quiet >= 2 {
             converged = true;
             break;
         }
         prev = last;
     }
-    ExcitedRun { tensors, e_pen: last, sweeps, converged, last_delta, worst_residual, discarded }
+    ExcitedRun { tensors, e_pen: last, sweeps, converged, last_delta, worst_residual, last_sweep_residual, iterations, solves, discarded }
 }
 
 /// A `Q = 0` product state different from the vacuum: the neighbouring pair `(c, c+1)` flipped
@@ -480,6 +499,8 @@ impl Schwinger {
             converged1: run.converged,
             last_delta1: run.last_delta,
             worst_lanczos_residual: g.worst_lanczos_residual.max(run.worst_residual),
+            last_sweep_residual1: run.last_sweep_residual,
+            lanczos_mean_iters1: run.iterations as f64 / run.solves.max(1) as f64,
             max_discarded0: g.discarded_weight.iter().cloned().fold(0.0, f64::max),
             max_discarded1: run.discarded.iter().cloned().fold(0.0, f64::max),
             max_bond,
@@ -515,5 +536,102 @@ impl Schwinger {
             e_centre_zero: c0,
             max_discarded: d1.max(d2).max(d3),
         })
+    }
+}
+
+// ------------------------------------------------------------------ a cheaper local eigensolver
+
+/// Lowest eigenpair of a symmetric operator by Lanczos with FULL reorthogonalisation (a second
+/// pass only when the first loses more than 30 % of the norm), the Ritz problem solved every
+/// `every` steps from step `min_check`, the stop on the residual estimate `beta |y_m|` against
+/// `tol * max(|e|, 1)`. Same shape as `lanczos::ground_state`, with a TUNABLE tolerance (the engine's is
+/// fixed at `1e-10`) and without a Jacobi solve of the Ritz matrix at every step: the sweeps' early
+/// bonds do not need machine-precision eigenvectors, and the Ritz solve was a large part of the cost.
+/// Returns `(energy, vector, residual_estimate, iterations)`.
+pub(crate) fn lowest_pair<F: Fn(&[f64]) -> Vec<f64>>(
+    apply: F,
+    seed: &[f64],
+    dim: usize,
+    tol: f64,
+) -> (f64, Vec<f64>, f64, usize) {
+    const MAX_ITERS: usize = 120;
+    const MIN_CHECK: usize = 6;
+    const EVERY: usize = 2;
+    let sn = dot(seed, seed).sqrt();
+    assert!(sn > 0.0, "Lanczos seed vector is exactly zero");
+    let max_iters = MAX_ITERS.min(dim);
+    let mut basis: Vec<Vec<f64>> = vec![seed.iter().map(|v| v / sn).collect()];
+    let (mut alpha, mut beta): (Vec<f64>, Vec<f64>) = (Vec::new(), Vec::new());
+    let mut out = (0.0, Vec::new(), f64::INFINITY, 0usize);
+    for j in 0..max_iters {
+        let mut w = apply(&basis[j]);
+        let a = dot(&w, &basis[j]);
+        alpha.push(a);
+        for k in 0..dim {
+            w[k] -= a * basis[j][k];
+        }
+        if j > 0 {
+            let b = beta[j - 1];
+            for k in 0..dim {
+                w[k] -= b * basis[j - 1][k];
+            }
+        }
+        let before = dot(&w, &w).sqrt();
+        for pass in 0..2 {
+            for u in basis.iter() {
+                let c = dot(&w, u);
+                for k in 0..dim {
+                    w[k] -= c * u[k];
+                }
+            }
+            if pass == 0 && dot(&w, &w).sqrt() > 0.7 * before {
+                break;
+            }
+        }
+        let b = dot(&w, &w).sqrt();
+        let m = alpha.len();
+        let last = j == max_iters - 1 || b <= 1e-13;
+        if last || (m >= MIN_CHECK && m % EVERY == 0) {
+            let mut tri = vec![0.0; m * m];
+            for i in 0..m {
+                tri[i * m + i] = alpha[i];
+                if i + 1 < m {
+                    tri[i * m + i + 1] = beta[i];
+                    tri[(i + 1) * m + i] = beta[i];
+                }
+            }
+            let eig = crate::eigen::jacobi_eigen(tri, m);
+            let e0 = eig.values[0];
+            let est = b * eig.vectors[0][m - 1].abs();
+            if est <= tol * e0.abs().max(1.0) || last {
+                let mut ritz = vec![0.0; dim];
+                for (k, uk) in basis.iter().enumerate() {
+                    let c = eig.vectors[0][k];
+                    for i in 0..dim {
+                        ritz[i] += c * uk[i];
+                    }
+                }
+                let nr = dot(&ritz, &ritz).sqrt();
+                ritz.iter_mut().for_each(|v| *v /= nr);
+                out = (e0, ritz, est / e0.abs().max(1.0), m);
+                break;
+            }
+        }
+        beta.push(b);
+        for k in 0..dim {
+            w[k] /= b;
+        }
+        basis.push(w);
+    }
+    out
+}
+
+/// The local Lanczos tolerance by sweep: loose while the bonds are still growing, the engine's
+/// `1e-10` once they have.
+pub(crate) fn sweep_tol_schedule(sweep: usize) -> f64 {
+    match sweep {
+        0 | 1 => 1e-5,
+        2 | 3 => 1e-8,
+        _ => 1e-10,
     }
 }

@@ -1,4 +1,14 @@
-# OVERSHOOT-1 — does one read per unit of integrated washout reproduce the flavour overshoot where it has few ticks? PREREGISTRATION DRAFT (2026-11-29; reviewed in `OVERSHOOT1_REVIEW.md`, fixes F1 to F7 applied below; not yet frozen)
+# OVERSHOOT-1 — does one read per unit of integrated washout reproduce the flavour overshoot where it has few ticks? PREREGISTRATION, FROZEN 2026-11-29
+
+> **FROZEN 2026-11-29**, at the code of commit `9da0b52f22d2a7133cb5b169bb09062648266dfb` (the draft after the review's fixes F1 to F7, `OVERSHOOT1_REVIEW.md`; this file is that draft renamed, with this
+> header and the title line the only changes). From the freeze commit nothing in this file, in the predictions, the bands, the scoring or the plants may be edited:
+> any change is an AMENDMENT file committed alone before a re-run, and an earlier run stays on the record. The code comments in `overshoot1_run.rs` and the scripts that cite the draft's
+> path (OVERSHOOT1_PREREG_DRAFT.md, before the rename) mean this file. SHA-256 of the files that carry the prediction and the rule:
+> - the prediction table, `conformance/baryo/overshoot1/fresh_predictions.json`: `14c2cc8a74368aa98c57c9fd1fb4d4fc94758d394ead19dd96567ef9121100fe`
+> - the bands and paper values, `conformance/baryo/overshoot1/tables.json`: `6eeeef5f6520beb949f905e0dcf80bed7ded5b1b8acd2310c43fb959435c5f8d`
+> - the scorer, `conformance/baryo/overshoot1/score.py`: `b3c35e54d0c1aac5fad21a5521133c3c8d008bee5ba1853edd1cd4e47f657203`
+> - the runner, `engine/crates/holon-baryo/examples/overshoot1_run.rs`: `ce851ae47e5d48e4517a71dc6cdd3b39d37ca81945604005a94ae2bd8a582cdb`
+> (`sha256sum` of each file at the frozen commit reproduces these; any later difference is a change to the registered test.)
 
 > **CHANGES MADE AFTER THE ADVERSARIAL REVIEW** (`conformance/baryo/OVERSHOOT1_REVIEW.md`, verdict FREEZE AFTER NAMED FIXES; none
 > made after any instrument number: the reference instrument has not been run at any fresh point). F1: the branches now name a branch for every
@@ -793,8 +803,9 @@ not a defect of the test.
 
 ---
 witness: none (every stake compares a closed-form walk with a numerical integration; no Lean theorem in `lean/CIRISHolon/` instantiates the density-matrix equation)
-**misfits:** M-PLANT-OBS, M-PLANT-SECTOR, M-RETRODICTION-AS-PREDICTION, M-VOLUME-SCALE, M-BAR-FROM-THE-READ, M-STALE-INSTRUMENT, M-ONE-MODEL-DELTA, M-VACUOUS-SUCCESS, M-SORTS-NOT-SEPARATES, M-JOINT-PASS-REGION, M-FLOOR-UNSTAKED, M-FIRST-VIOLATION-ONLY.
+**misfits:** M-PROVENANCE-OVERREACH, M-PLANT-OBS, M-PLANT-SECTOR, M-RETRODICTION-AS-PREDICTION, M-VOLUME-SCALE, M-BAR-FROM-THE-READ, M-STALE-INSTRUMENT, M-ONE-MODEL-DELTA, M-VACUOUS-SUCCESS, M-SORTS-NOT-SEPARATES, M-JOINT-PASS-REGION, M-FLOOR-UNSTAKED, M-FIRST-VIOLATION-ONLY.
 
+- M-PROVENANCE-OVERREACH: the hashes in the header name the four files that were frozen and nothing inferred beside them (they pin bytes, not correctness).
 - M-RETRODICTION-AS-PREDICTION: the clock was found on the banked curves; the stake is on fresh points only, and the draft says so on its first lines.
 - M-BAR-FROM-THE-READ: the bands come from the walk's own residuals on banked curves, by a stated rule (twice the worst); none from a reading of the instrument.
 - M-VOLUME-SCALE: no lattice or size sweep is claimed; the tick count is the scale in play and the check points are labelled non-discriminating.

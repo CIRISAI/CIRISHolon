@@ -652,3 +652,73 @@ update the relevant docs"), is recorded here. Nothing above or below is rewritte
 
 *(Placed at the end of the file and not beside the earlier CORRECTIONs, so that no line
 above it moves: `conformance/record/record1.py` cites this file by line.)*
+
+
+## ADDENDUM 2026-11-28 — DRY collapse: zero new primitives (selection IS closure of the consumer's square)
+
+*Appended at end of file so no line numbers above shift (`OBJECT.md:452` preserved).*
+
+Every empirical finding of 2026-11-28 (`QVM-XCHECK-1/2`, `qvm/fast-dispatch`, `SELECT-1`,
+`DISCOVER-1` A1–A2, and the cross-repo fold transfer to `CEWP#28`, `CEWPOS#23`, `CIRISKernel#60`)
+— **and consumer selection itself (`2026-09-25` / `2026-11-15`)** — adds **zero new primitives**.
+In `lean/CIRISHolon/Object.lean`, there is only **one** predicate, `Factors v q ≔ ∃ h, q = h ∘ v`
+(whose failure is `NonFactoring`, `nonfactoring_iff_not_factors`):
+
+1. **Selection collapses into `Factors` (machine-checked in `Object.lean`):**
+   - *Self-closure* is `Factors v (v ∘ T)` (`closed_iff_factors`, definitionally `Closed v T`).
+   - *Selection* of a summary `s` by consumer `u` over baseline `w` is
+     `Carried w s (u ∘ T) ≔ ¬ Factors w (u ∘ T) ∧ Factors (w × s) (u ∘ T)`: `s` is carried iff
+     it separates a witness pair of `(w, u ∘ T)` (`carried_separates_witness`). Quantitatively,
+     `SELECT-1`'s `(N/2) log₂(RSS_without / RSS_with)` is the shrinkage of `u`'s closure defect `e_u`.
+   - *Predicted-by vs read-by (`OBJECT.md:140`)* is passive `q = u ∘ T` vs interventional
+     `q = u ∘ T_do(s)`.
+   - The two-month "closure vs selection" split vanishes; the single remaining open question in
+     the physical tower (`A″` vs `C`) is solely **what supplies `u`** when no human declares it
+     (always a conservation law, or sometimes a non-conserved organised sector acting as its own `u`).
+
+2. **Vertical recursion (over the view lattice and across regimes — residual `e` is the next target):**
+   - Whenever `|q − h∘w| > ε`, factoring has failed (`nonfactoring_iff_not_factors`), and by
+     `viewClosed_comp` the residual `e` becomes the next target of `Factors` over the consumer's
+     view lattice `L` (which includes products `s₁ × s₂`).
+   - *Order escalation is not a separate rule.* When every `d = 1` singleton `(w, s_i)` fails to
+     separate `u`'s witness pair (`marginals_match_joint_differs`), recursing over `L` moves to
+     products `(w, s₁ × s₂)` automatically (`DISCOVER-1` A2, `PR #18`: `0/5` single modes, `4`
+     carried triads `ω_p·ω_q`, `104.8` bits; 3-/4-body clusters in `SELECT-1`, `PR #16`).
+   - *Bifurcation re-gating is not a separate rule.* A carried view witnesses `Factors` for
+     `(T, ε)`, not globally (`DISCOVER-1` A1–A2: `Re_pilot < Re_crit < Re_super` killed transfer).
+     When `T` changes to `T'` and `|u∘T' − h∘(w × s)| > ε`, factoring fails and re-runs on `u ∘ T'`.
+
+3. **Horizontal recursion (sideways across views of one carrier `X`):**
+   - *Cross-view certification (`QVM-XCHECK-1/2`, `PR #13`/`#17`):* two certified views `v_A, v_B`
+     of one `X` form a sideways square `|a_A − a_B| ≤ ε_A + ε_B + τ`; any violation is a witness
+     pair against at least one view's factoring claim (`60/60` and `30/30` 3-way `0` violations
+     above `n = 20`).
+   - *Witness reuse & price-gating (`PR #15`):* `Factors v q ≔ ∃ h, q = h ∘ v` is constructive —
+     the closing witness `h` *is* the artifact (`Probe::closing_run`), and the consumer's price
+     ordering on `L` never probes a view whose lower-bound cost exceeds the cheapest already-closed
+     witness (`29.4×` Clifford search speedup, `1.55×` MPS total).
+   - *Shared-seam gate (`P-SHARED` `0/20`, `INTERFACE.md` L802, `CIRISKernel#60`):* if
+     `v_A = u_A ∘ f` and `v_B = u_B ∘ f` factor through a shared seam `f : X → X'` (parser,
+     camera, schema), the sideways square checks only `u_A` vs `u_B` on `X'`. The seam `f` is
+     itself a view of `X`, so `NonFactoring` applies directly to `f`.
+
+4. **Phase map of coordination (PROVED in `lean/CIRISHolon/Object.lean`, measured in `ACD-1`/`ACD-2`, `PR #20`):**
+   - *Phase I — Equilibrium / conservation-closed (`C`, `phase_I_not_carried_of_factors`):* when
+     the conserved baseline `w` already factors `q`, NO candidate `s` (even if `Closed s T`) is
+     carried (water H-bond network `Δ = 0`; `ACD-1` homogeneous `R0'` `0/6`).
+   - *Phase II — Within-system autonomous core (`A″`, `phase_II_within_system_core`):* when all
+     internal consumers `q j` factor through a common system state `c` and `(w, s*)` factors `c`,
+     `s*` is simultaneously `Carried` by every internal consumer that `w` fails to close
+     (`ACD-1`, 2D Gray–Scott, `4/4` MET fresh seed: `86.9%` conserved-balance defect cut, `6/6`
+     core, blind `s*` predicts `5/6` unseen consumers).
+   - *Phase III — Cross-system symmetry wall (`D`, `phase_III_symmetry_transfers_carried`,
+     `phase_III_consumer_blind_impossibility`):* when an upstream symmetry `σ` preserves `w` and
+     swaps `s₁ ↔ s₂`, consumer-blind selection cannot pick the carried interface variable without
+     the downstream consumer's symmetry (`ACD-2`, NASA OMNI-2 2023 + blind 2024: `C` refuted
+     `23–25%` on `dDst`, `0.00%` on `dF107`; `4/4` Earth networks automatically discover
+     `['Bz_gsm', 'E_y', 'abs(Bz_gsm)']`, while blind upstream ranking misses Earth's dipole gate).
+
+*Kill (unchanged, unified):* a carrier where `|e_u| > ε` persists after recursing over `L`
+(including rectifiers `|s|` and products `s₁ × s₂`) within the active regime `(T, ε)`, or an
+independent view-pair that violates `|a_A − a_B| ≤ ε_A + ε_B + τ` with no defect in either view
+or their shared factor `f`.

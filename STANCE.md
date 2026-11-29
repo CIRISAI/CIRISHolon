@@ -32,7 +32,9 @@ randomizer at minimal instances.
 
 ## Measured (exact instruments, plants firing, records in conformance/)
 
-- The tier ladder: ahead of stim 7/7 — re-staked 2026-09-19 on five
+- The tier ladder: ahead of single-threaded stim 7/7 on **single-shot tableau
+  simulation** (1 CPU core; no many-shot sampler; GPU tableau baselines not met;
+  scoped 2026-11-28) — re-staked 2026-09-19 on five
   circuits per size with the spread beside the lead: ahead on the WORST
   circuit at 7/7, worst ratio 0.76 on the quiet CI runner, scatter under
   the lead at 7/7 and narrowing with size as the lead widens
@@ -218,6 +220,36 @@ dense), a dense referee on every instance. `conformance/qasm/QVM_ACUITY2_RESULTS
   certificate that bounded the squared error) were amended alone before the
   read; the frozen probe was run beside the amended one and would have
   violated S3 on 52 of 60 instances — a plant that fired on the prereg itself.
+- **CORRECTION 2026-11-28 (prior art & timeline):** adaptive 4-backend circuit
+  dispatch (`{frame, dense, MPS, stabilizer rank}` by calibrated price + error
+  budget) has direct prior art in García (`arXiv:2607.27075`, 2026-07-29, 8 weeks
+  before `ACUITY-2` froze) and de Colnet et al. (`arXiv:2605.29944`). While the
+  overarching `CIRISOntology` closure/view/rent programme predates García
+  (`2026-07-22`, 373 commits by `07-28`), `ACUITY-2`'s *"what today's state of the
+  art does by hand"* sentence was false when frozen and is withdrawn; circuit
+  dispatch is credited, not claimed as novel.
+
+## Measured, added 2026-11-28 (QVM-XCHECK-1: referee-free cross-view certification above `n > 20`)
+
+*Scope: sixty Clifford+T shallow brickwork circuits at `n ∈ {21, 22, 24, 26, 28, 30}`
+(1–4 qubit marginals, no dense referee) plus `n ≤ 20` vacuity and common-mode suites;
+independent `holon::views::sum_run` and `holon::views::mps_run` untouched.
+`conformance/qasm/QVM_XCHECK1_RESULTS.md` (PR #13).*
+
+- **All four stakes MET under Amendment 1 (`0x5843_484B_0002`):** `60/60` closed
+  within `15 s` per view (`41/60` with nontrivial MPS truncation `ε_M > 10⁻⁶`),
+  **`0/60` violations** of `|a_S − a_M| ≤ ε_S + ε_M + 10⁻¹²` (max ratio `0.3321`
+  at `χ = 2`; 1 raw `f64` rounding margin `-3.48 × 10⁻¹⁵`, 300× below `τ`).
+- **Vacuity (`n ≤ 20`):** planted single-view faults (`P-SUM` perturbed even
+  branches; `P-MPS` under-charged in-cone SVD weight) detected **`20/20` (100%)**
+  each.
+- **Common-mode blind spot (`X4`):** a shared `affine::Gate` front-end fault
+  (`T → S`) was missed **`0/20` (0%)** by the cross-check and caught `3/20` by the
+  uncorrupted dense referee — confirming cross-view checks certify single-view
+  kernels/certificates above `n > 20`, not shared front-ends.
+- **Process:** the original freeze (`0x5843_484B_0001`) failed honestly on four
+  `M-PLANT-SECTOR` / `M-EMPTY-SECTOR` carrier defects (X1 VOID, X2 KILLED) and is
+  recorded verbatim beside Amendment 1.
 
 ## Measured, added 2026-09-22 (QVM-ACUITY-1: the general QVM's claim on Clifford+T)
 
@@ -565,3 +597,49 @@ file's vocabulary (proved, measured, wager, open):
   consumer is an input. That is a weakness for the metaphysics and none for an engine.
 - **Count corrected:** the Lean tree holds 36 files, not the 31 stated at the head of this
   file.
+
+
+*Appended 2026-11-28 (QVM cross-check, fast dispatch, and November 2026 convergent findings).*
+- **Measured (`QVM-XCHECK-1`, PR #13; `qvm/fast-dispatch`, PR #15):** Above the dense
+  crossing (`n = 21..30`), two independent certified views (`sum_run`, `mps_run`) agree within
+  their certificates on `60/60` overlaps (`41/60` truncated, `0/60` violations at `τ = 10⁻¹²`)
+  with `20/20` vacuity on both views and a measured `0/20` common-mode blind spot to shared
+  `affine::Gate` faults; price-gated probing + probe reuse cuts Clifford search wall `29.4×`
+  (`26.0×` total) and MPS total `1.55×` with zero certificate regressions.
+- **Cross-system fold convergence (opened `CIRISAI/CEWP#28`, `CIRISAI/CEWPOS#23`,
+  `CIRISAI/CIRISKernel#60`):** The same four-part fold invariant (*price before probing →
+  witness = artifact → independent-view cross-check → shared-seam gate*) now appears verbatim
+  across QVM (`views.rs`), `holon-draw` (`INTERFACE.md` L802 shared-eye bug), `CEWP`/`CEWPOS`
+  (`SceneCert.lean`), and `CIRISKernel` (`pruned_view_closed` / `shared_drop_misreads`).
+- **Convergent external findings (`PRIOR_ART.md` §"November 2026 update"):**
+  - *Timeline & credit:* `CIRISOntology` (`2026-07-22`, 373 commits before `07-29`) predates
+    García (`2026-07-29`, `arXiv:2607.27075`) on the core closure/view/rent ontology; García
+    and de Colnet et al. (`2605.29944`) hold prior art specifically for adaptive multi-view
+    QVM circuit dispatch (`ACUITY-2`, `09-23`) and are credited.
+  - *External referees & next views:* Certified Pauli Propagation (`2510.22311`, `2611.15080`)
+    is the next candidate certified view above `n > 20`; non-Abelian `SU(2)` LGT magic
+    (`2606.14842`, `2609.28634`) and Schwinger string breaking (`2601.08825`) provide external
+    referees for `GF2`; DeepMind's Lean 4 QHL (`2611.09822`) and `Lean-QEC` (`2605.16523`)
+    reinforce Lean 4 trust gates while leaving verified simulator kernels vacant.
+  - *Watch-only (not evidence):* Chandrasekaran's null-cone quantization of vacuum GR
+    (`2611.34924`, preprint under human audit) is tracked as a conceptual parallel to boundary
+    closure; Fujita–Sasaki (*PRD* 2026, `2606.03671`) bounds sharp classical light cones under
+    quantum matter. None of W1–W4 or the physical tower's kills are altered.
+- **W5 — Recursive factoring normal form (staked 2026-11-28, DRY-collapsed to one predicate
+  `Factors` in `lean/CIRISHolon/Object.lean`; see `OBJECT.md` 2026-11-28 Addendum):** Both
+  selection (`Carried w s (u ∘ T)`, `carried_separates_witness`) and every 2026-11-28 operational
+  move across QVM (`PR #13`, `PR #15`, `PR #17`), `SELECT-1` (`PR #16`), `DISCOVER-1` (`PR #18`),
+  `holon-draw` (`INTERFACE.md` L802), `CEWP#28`, `CEWPOS#23`, and `CIRISKernel#60` are one
+  recursive application of `Factors v q` / `NonFactoring`: *vertically* on the consumer's target
+  `u ∘ T` and its residual `e_u` over the view lattice (including products `s₁ × s₂` and regime
+  shifts `T → T'`), and *horizontally* across independent views (constructive witness reuse
+  `h = artifact`, price-ordered selection, sideways agreement `|a_A − a_B| ≤ ε_A + ε_B + τ`, and
+  direct witness-pair gating on any shared factor `f`). *Kill:* a carrier where price-ordered
+  constructive reuse breaks bit-identity beyond `τ`, where an independent view-pair violates
+  `|a_A − a_B| ≤ ε_A + ε_B + τ` with no defect in either view or shared factor `f`, or where
+  `|e_u| > ε` persists after recursing over products in `(T, ε)`.
+- **What separates *re-finding* from *discovering* (standing bar, unchanged):** Every physical
+  measurement to date re-finds known physics; the standing bar (`2026-11-13`) requires either
+  passing `SELECT-1` (Issue #4) blind on an unread carrier or forcing a novel, nontrivial
+  quantitative bound/prediction before data is read (`CAMPAIGNS.md` #1–#3, `View::PauliProp`
+  cross-check above `n > 20`). No subjective credence is staked here; the kills decide.

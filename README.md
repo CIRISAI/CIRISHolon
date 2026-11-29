@@ -53,6 +53,39 @@ The payoff is engineering, not philosophy:
   spends known-exponential resources, delegates to hardware, or **refuses
   by name**. The QASM conformance target exercises exactly this boundary.
 
+## One predicate, three phases of coordination
+
+In `lean/CIRISHolon/Object.lean`, both **closure** (`Closed v T ≔ Factors v (v ∘ T)`)
+and **consumer selection** (`Carried w s q ≔ ¬ Factors w q ∧ Factors (w × s) q`)
+collapse into a single primitive, `Factors v q ≔ ∃ h, q = h ∘ v`, whose failure is a
+witness pair (`nonfactoring_iff_not_factors`). Applying that one predicate recursively
+yields a **machine-checked three-phase map of coordination** (zero `sorry`):
+
+1. **Phase I — Equilibrium / conservation-closed (`phase_I_not_carried_of_factors`):**
+   When baseline `w` already factors the consumer target `q`, no additional sector `s`
+   is carried — even if `s` is self-closed (e.g., equilibrium water's H-bond network,
+   `Δ = 0`; homogeneous Gray–Scott control `R0'`, `0/6`).
+2. **Phase II — Within-system autonomous core (`phase_II_within_system_core`):**
+   When a family of internal consumers `q j` all factor through a shared system
+   bottleneck `c` and `(w, s*)` factors `c`, `s*` is simultaneously carried by every
+   internal consumer that `w` fails to close (e.g., driven 2D Gray–Scott `ACD-1`, `4/4`
+   MET on fresh seed: `86.9%` conserved-balance defect cut, `6/6` consumer core, blind
+   zero-consumer `s*` predicting `5/6` unseen consumers).
+3. **Phase III — Cross-system symmetry wall (`phase_III_symmetry_transfers_carried`,
+   `phase_III_consumer_blind_impossibility`):**
+   Across a symmetry-preserving interface (`σ` preserving `w` and swapping `s₁ ↔ s₂`),
+   consumer-blind selection is provably impossible: which channel is carried depends on
+   the downstream consumer's symmetry (e.g., NASA OMNI-2 Solar Wind → Earth `ACD-2`
+   2023 + blind 2024: non-conserved reconnection beats conservation `+23–25%` with
+   `0.000%` on negative control `F10.7`, all `4/4` Earth magnetometer networks
+   automatically discover half-wave reconnection `['Bz_gsm', 'E_y', 'abs(Bz_gsm)']`,
+   while upstream blind ranking cannot infer Earth's dipole gate without the consumer).
+
+In engineering, the same recursive contract unifies QVM multi-view dispatch
+(`Tableau`, `PauliProp`, `MPS`, `Sum`, `Dense` with price-gated probing, constructive
+witness reuse, 3-way cross-view certification above `n > 20`, and explicit shared-seam
+gates), `holon-render`, `CEWP`, `CEWPOS`, and `CIRISKernel`.
+
 ## Repository layout
 
 - `lean/` — the object: the engine's contract as machine-checked theorems,

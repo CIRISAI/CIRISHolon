@@ -85,6 +85,25 @@ size it forces before it is read.
 *(Placed here and not in §0, so that no line above it moves: the workbench page cites
 this file's fold row by line.)*
 
+## 1.5 Coordination phase map across the ladder (2026-11-28; PROVED in `Object.lean`)
+
+Every tier in §1–§4 sits in one of the three proved regimes of `Factors` / `Carried`
+(`lean/CIRISHolon/Object.lean`: `phase_I_not_carried_of_factors`,
+`phase_II_within_system_core`, `phase_III_symmetry_transfers_carried`,
+`phase_III_consumer_blind_impossibility`):
+
+| scale / rung | coordination phase | carried core vs. remainder | status & record |
+|---|---|---|---|
+| **vacuum / hadron** (`Sea`, `Hadron`) | **Phase I** (`C` — Gauss's-law conserved core) | colour-singlet charges; magic density `c(x)·N` priced upward | MEASURED (1+1D `GF1`, `SCHWINGER-3/4`) |
+| **nucleus** | **Phase I** (`C` — declared conserved charges) | `Z`, mass, spin, charge radius | DECLARED input |
+| **atom → chemistry** | **Phase II** (`A″` — core + priced many-body seam) | exact FCI core + 3-body dispersion (`10⁻¹²`) & CT seam | MEASURED (`EMBED2`, `COMPARE-0`) |
+| **equilibrium fluid** (`Water`, `R0'`) | **Phase I** (`C` — conserved densities & face fluxes) | density/momentum close `q`; H-bond network `Δ = 0` (`R0'` `0/6`) | MEASURED (`REPLACE-1`, `ACD-1` A1) |
+| **driven dissipative bulk** (active matter, turbulence) | **Phase II** (`A″` — shared autonomous bottleneck) | non-conserved structure cuts conserved `u_mass` defect `86.9%`, shared `6/6` core, blind `s*` hits `5/6` | MEASURED (`ACD-1` A1 `4/4` MET, `PR #20`) |
+| **planetary / cross-system interface** (`EarthMoon` — Solar Wind → Earth) | **Phase III** (`D` at interface; `A″` over `C` on flux) | non-conserved reconnection `['Bz_gsm', 'E_y', 'abs(Bz_gsm)']` cuts `ΔDst` `23–25%` (`F10.7` `0.00%`), shared `4/4` Earth networks; blind upstream misses dipole gate | MEASURED (`ACD-2` 2023 + blind 2024 NASA OMNI-2, `PR #20`) |
+| **reasoning / agency carrier** | **Phase II** (`A″` — non-conserved organised sector) | conscience / record sector (`8.9×` above null, level-relative) | MEASURED (`REASON_SEARCH0`, `RECORD1`) |
+| **QVM computational ladder** | **Phase I / II / III** (phase-aware dispatch) | Phase I `Tableau` (`0.15–0.48 ms`), Phase III `PauliProp` (`n = 48..64` in `0.26–0.33 ms`), Phase II `PriceGated` `MPS`/`Sum`/`Dense` | MEASURED (`PR #13, #15, #17, #21`) |
+| **cosmic web / dark sector** (`MilkyWay`, `LocalGroup`, `CosmicWeb`) | **Wager** (settled precedent + open ledger) | two portions: static dark precedent + organised Record; perturbation channel open | WAGER (§4; no live background test) |
+
 ## 2. The computational ladder (the QVM) — views, not levels
 
 These are not tiers of matter; they are the DICTIONARY of views the dispatch searches, each a
@@ -93,11 +112,14 @@ closed view of the circuit it can carry exactly, with a price for the rest.
 | view | closed on | the +1 (what it cannot carry) and its price | status |
 |---|---|---|---|
 | classical bit-planes | permutation / diagonal circuits | everything else, refused by name | BANKED |
-| stabilizer tableau | Clifford motions (`tableau_closed_under_hadamard`) | the T-gates in the light cone, `expected_branches(t_eff)` — exact, printed before the run | BANKED; parity with stim on one core at `d = 221`; the column-sharded cut correct and not paying (branch (b)); the transpose re-aim `0.41 ×` on a load-refused table |
+| stabilizer tableau | Clifford motions (`tableau_closed_under_hadamard`) | the T-gates in the light cone, `expected_branches(t_eff)` — exact, printed before the run | BANKED; parity with single-threaded stim on 1 core for **single-shot tableau** at `d = 221` (no many-shot sampler; GPU tableau baselines not met; CORRECTION 2026-11-28); the column-sharded cut correct and not paying (branch (b)); the transpose re-aim `0.41 ×` on a load-refused table |
 | stabilizer-rank sum | Clifford+T via Magic5FromCat (credited) | a certified remainder `R_k ≤ ε`; 450 of 450 runs | IN THE ENGINE (ACUITY-1 (a)); on the GPU bit-identical at `0.022–0.025 ×` the CPU mesh (GPUFOLD-1 (a)) |
 | certified MPS | low-entanglement circuits | the discarded weight `Σ√w`, a true 2-norm bound | BUILT for ACUITY-2 |
 | dense | `n ≤ 24` | none | referee |
-| **the dispatch** | picks the view unlabelled | 77 of 80 within `2 ×` of the hand-picked method, certificate 80/80; at `n ≤ 20` choosing costs more than running | MEASURED (ACUITY-2; two stakes void by prereg error) |
+| **the dispatch** | picks the view unlabelled | 77 of 80 within `2 ×` of the hand-picked method, certificate 80/80; `ProbeMode::PriceGated` + `closing_run` reuse (`PR #15`) cuts Clifford search `29.4 ×` (`26.0 ×` total), MPS `1.55 ×`, `PQ-4` `1.05–1.10 ×` | MEASURED (`ACUITY-2`; `PR #15`). **CORRECTION 2026-11-28:** circuit-dispatch architecture has direct prior art in García (`arXiv:2607.27075`, 2026-07-29, 8 weeks before ACUITY-2 froze) and de Colnet et al. (`arXiv:2605.29944`); `CIRISOntology`'s broader closure/view/rent programme predates García (`2026-07-22`), but QVM circuit dispatch is credited, not claimed |
+| **certified Pauli propagation** (`View::PauliProp` + `qvm_cli`) | Heisenberg bitmask evolution (`n ≤ 64`, zero-dep) | rigorous `L₁` pruning remainder `ε_P` | BUILT & MEASURED (`QVM-XCHECK-2`, `PR #17`: `0/20` dense viol, `30/30` 3-way `0` viol at `n = 21..30`, `15/15` at `n = 36, 40, 48` in ms with `ε_P ≤ 0.1`) |
+| **cross-view check (`n > 20`)** | independent `sum_run`, `mps_run`, `pauli_prop` where no dense referee exists | `\|a_A − a_B\| ≤ ε_A + ε_B + 10⁻¹²`; shared-frontend blind spot quantified (`0/20` xcheck vs `3/20` referee) | MERGED (`QVM-XCHECK-1`, PR #13: `60/60` closed, `41/60` truncated, `0/60` violations, `20/20` vacuity) + 3-way (`QVM-XCHECK-2`, PR #17) |
+| **exact stabilizer fidelity (`STABFID-1/2`)** | exact integer Gaussian-FWHT over all stabilizer states (zero floats) | exact rational `F_stab(ψ)` certifying magic lower bounds | MEASURED (`PR #19`: CPU `n = 1..5` in `0.19 s`; RTX 4090 `n = 6` in `3.0 ms` [`473 ×` CPU], `n = 7` [`81.3B` states] in `0.957 s`, exact `81/256`, `P-GPU-FAULT` convicted) |
 | the stabilizer rank of `|H⟩^⊗7` | — | open cell `6 ≤ χ ≤ 9`: no six-term witness in 30.4 h; no 3+3 or 2+4 split; a second class of six-copy decompositions found | RANK-1 (b) |
 
 ## 3. The reasoning carrier — the one tier whose carried sector is not a conservation law
@@ -280,7 +302,7 @@ entropy (`2.03e89` for `5.40e89`), 0.43 dex against the wager.
 | reasoning | text with parent links, for the eleven as a dictionary | the gate with kinds as columns |
 | the eleven | the coding convention (the rule adopted vs the content failed) stated in the definition | a re-coded agreement above κ = 0.7 |
 | the window | measured on a second tier | the sweep of OBJECTIVE-1 on the molecule |
-| the selection rule | SELECT-1 as a freeze: calibration on the read cases, forward on unread ones (issue #4 §4) | one wrong calibration call kills it; a forward call written before computing |
+| the selection rule | **CLEARED (2026-11-28):** `SELECT-1` (PR #16, MERGED: `SEL-1` MET, uniform `SEL-2/3` killed by geometry, heterogeneous beat box `6/6` at `2.0×` RMS); collapsed into `Factors`/`Carried` in `Object.lean` (`PR #14`); 3-phase map measured on `ACD-1`/`ACD-2` (`PR #20`). Remaining: multi-consumer sweep on reasoning traces (`ACD-3`) | `ACD-3` freeze on `conformance/reasoning/` |
 | every "carried" above | a realised cost beside the price, where an intervention exists | the renderer's frame first (issue #4 §3a): remove the summary, read the frame |
 | the generated scene | a certificate end to end: section law, a frozen reference, the joint a named consumer reads | `OBJECT.md` "The scene certificate"; none exists |
 

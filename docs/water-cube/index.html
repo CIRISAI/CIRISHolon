@@ -184,43 +184,25 @@
       fpsSmooth: 60,
     };
 
-    // ---- 52-byte holon-draw instance packer (world z is up) ----
+    // Zero-copy holon-draw batches: Rust packs real `holon_draw::Instance` records with
+    // stable holon tags directly in WASM linear memory (0 per-atom JS calls/frame!).
     const STRIDE = 52;
-    function makeBuf(maxCount) {
-      const ab = new ArrayBuffer(maxCount * STRIDE);
-      return { bytes: new Uint8Array(ab), dv: new DataView(ab), count: 0 };
+    const batches = [];
+    function collectWasmBatches(nb) {
+      batches.length = 0;
+      const mem = w.memory.buffer;
+      for (let i = 0; i < nb; i++) {
+        const count = w.holon_draw_batch_len(i);
+        if (count <= 0) continue;
+        batches.push({
+          kind: w.holon_draw_batch_kind(i),
+          offset: [0, 0, 0],
+          count,
+          screen: false,
+          bytes: new Uint8Array(mem, w.holon_draw_batch_ptr(i), count * STRIDE),
+        });
+      }
     }
-    function pushInst(buf, x, y, z, sx, sy, sz, ax, ay, az, angle, r, g, b, a, kind, variant = 0) {
-      const o = buf.count * STRIDE;
-      const dv = buf.dv;
-      dv.setFloat32(o + 0, x, true);
-      dv.setFloat32(o + 4, y, true);
-      dv.setFloat32(o + 8, z, true);
-      dv.setFloat32(o + 12, sx, true);
-      dv.setFloat32(o + 16, sy, true);
-      dv.setFloat32(o + 20, sz, true);
-      dv.setFloat32(o + 24, ax, true);
-      dv.setFloat32(o + 28, ay, true);
-      dv.setFloat32(o + 32, az, true);
-      dv.setFloat32(o + 36, angle, true);
-      buf.bytes[o + 40] = r;
-      buf.bytes[o + 41] = g;
-      buf.bytes[o + 42] = b;
-      buf.bytes[o + 43] = a;
-      dv.setUint32(o + 44, 0, true);
-      buf.bytes[o + 48] = kind;
-      buf.bytes[o + 49] = 0;
-      buf.bytes[o + 50] = 0;
-      buf.bytes[o + 51] = variant;
-      buf.count++;
-    }
-
-    // Pre-allocated GPU batch buffers (zero per-frame allocations!)
-    const waterBoxes = makeBuf(1024);
-    const iceBoxes = makeBuf(1024);
-    const vaporSpheres = makeBuf(1024);
-    const wireLines = makeBuf(32);
-    const molSpheres = makeBuf(12288); // up to 4,096 O + 8,192 H = 12,288 lit 3D spheres!
 
     // ---- Camera VP matrix (column-major Float32Array(16), world Z is up) ----
     const vp = new Float32Array(16);
@@ -286,18 +268,6 @@
       vp[4] = p0 * mv4;  vp[5] = p5 * mv5;  vp[6] = p10 * mv6;  vp[7] = -mv6;
       vp[8] = p0 * mv8;  vp[9] = p5 * mv9;  vp[10] = p10 * mv10; vp[11] = -mv10;
       vp[12] = p0 * mv12; vp[13] = p5 * mv13; vp[14] = p10 * mv14 + p14; vp[15] = -mv14;
-    }
-
-    function addCubeWireframe(buf, x0, x1, y0, y1, z0, z1, r, g, b, a, width) {
-      const pts = [
-        [x0,y0,z0],[x1,y0,z0],[x0,y1,z0],[x1,y1,z0],
-        [x0,y0,z1],[x1,y0,z1],[x0,y1,z1],[x1,y1,z1],
-      ];
-      const ed = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
-      for (const [i, j] of ed) {
-        pushInst(buf, pts[i][0], pts[i][1], pts[i][2], width, 0, 0,
-                 pts[j][0], pts[j][1], pts[j][2], 0, r, g, b, a, 2, 0);
-      }
     }
 
     function syncPhysicsControls() {
@@ -414,7 +384,10 @@
 
     const PHASE_NAMES = ["UNRESOLVED", "VAPOR / GAS", "LIQUID", "SUPERCOOLED", "ICE CRYSTAL"];
     const viewport = [0, 0, 0, 0];
-    const drawOpts = { viewport };
+    const drawOpts = {
+      viewport,
+      shadow: { center: [0, 0, 5.0], radius: 9.5, size: 1024, strength: 0.42 },
+    };
 
     function frame(now) {
       const dt = Math.min(0.05, Math.max(0.001, (now - state.lastMs) / 1000));
@@ -439,64 +412,15 @@
       gl.clearColor(0.045, 0.075, 0.105, 1);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
-      const batches = [];
       const tBoil = w.holon_km_t_boil();
 
       if (!state.inMolecules) {
-        // ---- TIER 1+2: 1 km × 1 km × 1 km HALF-WATER / HALF-AIR CUBE (holon-draw WebGL2!) ----
+        // ---- TIER 1+2: 1 km × 1 km × 1 km HALF-WATER / HALF-AIR CUBE (zero-copy Rust holon-draw!) ----
         const dist = 26 * Math.pow(0.32, state.zoom / 0.65);
         buildVP(state.yaw, state.pitch, dist, 0, 0, 5.0, W / H,
                 state.tiltX * Math.PI / 180, state.tiltY * Math.PI / 180);
+        collectWasmBatches(w.holon_draw_pack_km());
 
-        const gn = w.holon_km_grid_n();
-        const cellW = 10.0 / gn;
-        waterBoxes.count = 0;
-        iceBoxes.count = 0;
-        vaporSpheres.count = 0;
-        wireLines.count = 0;
-
-        for (let iz = 0; iz < gn; iz++) {
-          const wy = -5.0 + (iz + 0.5) * cellW;
-          for (let ix = 0; ix < gn; ix++) {
-            const wx = -5.0 + (ix + 0.5) * cellW;
-            const k = iz * gn + ix;
-            const hm = w.holon_km_height(k);
-            const hz = Math.max(0.15, hm * 0.01);
-            const ice = w.holon_km_ice(k);
-            const vap = w.holon_km_vapor(k);
-
-            // Lit 3D water column (color shifts with wave crest & boiling heat)
-            const crest = Math.max(-25, Math.min(45, (hm - 500) * 0.45));
-            const r = Math.min(255, Math.max(0, (20 + Math.min(1, vap / 90) * 55 + crest * 0.3) | 0));
-            const g = Math.min(255, Math.max(0, (112 + crest * 0.8 + ice * 35) | 0));
-            const b = Math.min(255, Math.max(0, (212 + crest) | 0));
-            pushInst(waterBoxes, wx, wy, 0, cellW * 0.99, cellW * 0.99, hz, 0, 0, 0, 0, r, g, b, 232, 5, 0);
-
-            // Floating ice sheet slab (buoyant above liquid!)
-            if (ice > 0.03) {
-              const ih = 0.08 + 0.28 * ice;
-              pushInst(iceBoxes, wx, wy, hz, cellW * 1.01, cellW * 1.01, ih, 0, 0, 0, 0, 215, 242, 255, 248, 5, 0x10);
-            }
-
-            // Rising boiling steam / cloud spheres in the 500 m air half
-            if (vap > 1.2 && ((ix + iz) & 1) === 0) {
-              const cz = Math.min(9.6, hz + 1.0 + Math.min(3.8, vap * 0.035));
-              const rad = Math.min(0.65, 0.16 + vap * 0.005);
-              const alpha = Math.min(185, (45 + vap * 2.2) | 0);
-              pushInst(vaporSpheres, wx, wy, cz, rad, 0, 0, 0, 0, 0, 0, 236, 245, 255, alpha, 7, 0x10);
-            }
-          }
-        }
-
-        // Glass 1 km × 1 km × 1 km cube wireframe + 500 m waterline marker
-        addCubeWireframe(wireLines, -5.02, 5.02, -5.02, 5.02, 0, 10.0, 150, 210, 250, 145, 0.045);
-
-        if (waterBoxes.count) batches.push({ kind: 5, offset: [0,0,0], count: waterBoxes.count, screen: false, bytes: waterBoxes.bytes.subarray(0, waterBoxes.count * STRIDE) });
-        if (iceBoxes.count) batches.push({ kind: 5, offset: [0,0,0], count: iceBoxes.count, screen: false, bytes: iceBoxes.bytes.subarray(0, iceBoxes.count * STRIDE) });
-        if (vaporSpheres.count) batches.push({ kind: 7, offset: [0,0,0], count: vaporSpheres.count, screen: false, bytes: vaporSpheres.bytes.subarray(0, vaporSpheres.count * STRIDE) });
-        batches.push({ kind: 2, offset: [0,0,0], count: wireLines.count, screen: false, bytes: wireLines.bytes.subarray(0, wireLines.count * STRIDE) });
-
-        // Top HUD readouts (1 km³ cube)
         const tMean = w.holon_km_mean_temp();
         const icePct = w.holon_km_mean_ice() * 100;
         const vapM = w.holon_km_mean_vapor();
@@ -507,44 +431,14 @@
         $("s-temp").textContent = `${tMean.toFixed(1)} K (${(tMean - 273.15).toFixed(0)} °C)`;
         $("s-metric").innerHTML = `Ice <b>${icePct.toFixed(0)}%</b> · Vapor <b>${vapM.toFixed(1)} m</b> · Waves <b>${w.holon_km_wave_energy_mj().toFixed(0)} MJ</b>`;
       } else {
-        // ---- TIER 3: LIVE 3D mW H₂O MOLECULES (3,000–12,288 LIT GPU SPHERES!) ----
+        // ---- TIER 3: LIVE 3D mW H₂O MOLECULES (zero-copy Rust holon-draw, up to 12,288 lit spheres!) ----
         const n = w.holon_mw_count();
-        const box = w.holon_mw_box_bohr() || 50;
-        const half = 0.5 * box;
-        const scale = 10.0 / box;
         const zoomFrac = (state.zoom - 0.65) / 0.35;
         const dist = 22 * Math.pow(0.42, zoomFrac);
         buildVP(state.yaw, state.pitch, dist, 0, 0, 5.0, W / H, 0, 0);
+        collectWasmBatches(w.holon_draw_pack_mw());
 
-        molSpheres.count = 0;
-        wireLines.count = 0;
         const pc = w.holon_phase_call();
-        const [or, og, ob] = pc === 4 ? [170, 232, 255]
-                           : pc === 3 ? [110, 200, 255]
-                           : pc === 1 ? [255, 185, 110]
-                           : [55, 155, 245];
-        const rO = Math.max(0.11, 1.55 * scale);
-        const rH = rO * 0.56;
-        const drawH = n <= 4096;
-
-        for (let i = 0; i < n; i++) {
-          const ox = (w.holon_mw_x(i) - half) * scale;
-          const oy = (w.holon_mw_y(i) - half) * scale;
-          const oz = w.holon_mw_z(i) * scale;
-          pushInst(molSpheres, ox, oy, oz, rO, 0, 0, 0, 0, 0, 0, or, og, ob, 255, 7, 0);
-          if (drawH) {
-            const ang = (i * 2.3999632) % (Math.PI * 2);
-            const dx = 1.43 * scale * Math.cos(ang);
-            const dy = 1.43 * scale * Math.sin(ang);
-            const dz = 1.11 * scale;
-            pushInst(molSpheres, ox + dx, oy + dy, oz + dz, rH, 0, 0, 0, 0, 0, 0, 242, 248, 255, 245, 7, 0x10);
-            pushInst(molSpheres, ox - dx, oy - dy, oz + dz, rH, 0, 0, 0, 0, 0, 0, 242, 248, 255, 245, 7, 0x10);
-          }
-        }
-        addCubeWireframe(wireLines, -5.0, 5.0, -5.0, 5.0, 0, 10.0, 150, 210, 250, 120, 0.04);
-        batches.push({ kind: 7, offset: [0,0,0], count: molSpheres.count, screen: false, bytes: molSpheres.bytes.subarray(0, molSpheres.count * STRIDE) });
-        batches.push({ kind: 2, offset: [0,0,0], count: wireLines.count, screen: false, bytes: wireLines.bytes.subarray(0, wireLines.count * STRIDE) });
-
         const tMw = w.holon_mw_temp();
         const qt = w.holon_q_tet();
         const fi = w.holon_f_ice() * 100;

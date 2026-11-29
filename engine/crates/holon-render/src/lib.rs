@@ -65,6 +65,7 @@ pub mod trimer_bank;
 pub mod waterbox;
 pub mod mw_water;
 pub mod km_world;
+pub mod draw_pack;
 
 use sim::{Boundary, Sim};
 
@@ -3228,4 +3229,65 @@ pub extern "C" fn holon_km_zoom_to_mw(n_holons: u32) -> u32 {
         holon_mw_set_box_scale(scale);
     }
     actual
+}
+
+// ------------------------------------------- Zero-copy holon-draw GPU batch doors
+
+static DRAW_PACKER: std::sync::Mutex<Option<draw_pack::DrawPacker>> = std::sync::Mutex::new(None);
+
+fn with_packer<R>(f: impl FnOnce(&mut draw_pack::DrawPacker) -> R) -> R {
+    let mut g = DRAW_PACKER.lock().unwrap();
+    let p = g.get_or_insert_with(draw_pack::DrawPacker::new);
+    f(p)
+}
+
+/// Pack the active 1 km³ cube into zero-copy `holon_draw::Instance` batches in WASM memory.
+/// Returns the number of batches (0..=4).
+#[no_mangle]
+pub extern "C" fn holon_draw_pack_km() -> u32 {
+    let km_guard = match KM_WORLD.lock() {
+        Ok(g) => g,
+        Err(_) => return 0,
+    };
+    let Some(w) = km_guard.as_ref() else { return 0 };
+    with_packer(|p| {
+        p.reclaim();
+        p.pack_km(w)
+    })
+}
+
+/// Pack the active mW H₂O molecular box (up to 4,096 O + 8,192 H = 12,288 lit spheres)
+/// into zero-copy `holon_draw::Instance` batches in WASM memory.
+#[no_mangle]
+pub extern "C" fn holon_draw_pack_mw() -> u32 {
+    let mw_guard = match MW_SIM.lock() {
+        Ok(g) => g,
+        Err(_) => return 0,
+    };
+    let Some(mw) = mw_guard.as_ref() else { return 0 };
+    let pc = classify_phase(mw.f_ice, mw.hbond_mean);
+    with_packer(|p| {
+        p.reclaim();
+        p.pack_mw(mw, pc)
+    })
+}
+
+#[no_mangle]
+pub extern "C" fn holon_draw_batch_kind(idx: u32) -> u32 {
+    with_packer(|p| p.batches.get(idx as usize).map(|b| b.kind as u32).unwrap_or(0))
+}
+
+#[no_mangle]
+pub extern "C" fn holon_draw_batch_len(idx: u32) -> u32 {
+    with_packer(|p| p.batches.get(idx as usize).map(|b| b.count).unwrap_or(0))
+}
+
+#[no_mangle]
+pub extern "C" fn holon_draw_batch_ptr(idx: u32) -> *const u8 {
+    with_packer(|p| {
+        p.batches
+            .get(idx as usize)
+            .map(|b| b.bytes.as_ptr())
+            .unwrap_or(std::ptr::null())
+    })
 }

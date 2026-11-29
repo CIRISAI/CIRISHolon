@@ -334,3 +334,48 @@ fn drafts_t_ours_and_t_trace_hold_at_the_staked_base_at_stiff_points() {
     }
     assert!(misses.is_empty(), "the draft's bars are missed: {:?}", misses);
 }
+
+// -----------------------------------------------------------------------------------------
+// (e) the matrix exponential on a stiff, nearly neutral 2x2 with a closed form. Added on the
+//     adversarial reviewer's finding (2026-11-29) BEFORE the fix, and committed failing.
+//     A = [[-m, q], [q, -L]], m = 1e-7, q = 1e-4, L = 2.6e6 (1-norm 2.6e6).
+//     With sigma = -(m+L)/2, d = (L-m)/2, delta = sqrt(d^2 + q^2) and the two eigenvalues
+//     ls = sigma + delta (slow), lf = sigma - delta (fast; exp(lf) underflows to 0 here):
+//       E00 = e^{ls} (delta + d) / (2 delta)
+//       E01 = E10 = q e^{ls} / (2 delta)
+//       E11 = e^{ls} (delta - d) / (2 delta) = e^{ls} q^2 / (2 delta (delta + d))
+//     with ls = (q^2 - m L) / (delta + (m + L)/2), which has no cancellation.
+//     Bars: 1e-13 relative on E00, E01, E10 (each is a slow-mode entry; the rounding of the
+//     squaring is the thing tested). E11 is about 1.5e-21; `I + Y` cannot hold an entry that
+//     small beside the 1 it adds to (the unit roundoff of 1 is 1e-16), so its bar is 1e-15
+//     ABSOLUTE and the reason is stated here, not hidden.
+// -----------------------------------------------------------------------------------------
+
+#[test]
+fn expm_stiff_nearly_neutral_matches_closed_form() {
+    let (m, q, big_l): (f64, f64, f64) = (1e-7, 1e-4, 2.6e6);
+    let d: f64 = 0.5 * (big_l - m);
+    let delta: f64 = (d * d + q * q).sqrt();
+    let ls: f64 = (q * q - m * big_l) / (delta + 0.5 * (m + big_l));
+    let es: f64 = ls.exp();
+    let e00: f64 = es * (delta + d) / (2.0 * delta);
+    let e01: f64 = q * es / (2.0 * delta);
+    let e11: f64 = es * q * q / (2.0 * delta * (delta + d));
+    let mut a: Mat = mat_zero();
+    a[0][0] = -m;
+    a[0][1] = q;
+    a[1][0] = q;
+    a[1][1] = -big_l;
+    println!("norm {:e}; closed form E00 {:e} E01 {:e} E11 {:e}", mat_norm1(&a, 2), e00, e01, e11);
+    let e: Mat = expm(&a, 2);
+    println!("expm            E00 {:e} E01 {:e} E10 {:e} E11 {:e}", e[0][0], e[0][1], e[1][0], e[1][1]);
+    let r00: f64 = rel(e[0][0], e00);
+    let r01: f64 = rel(e[0][1], e01);
+    let r10: f64 = rel(e[1][0], e01);
+    let a11: f64 = (e[1][1] - e11).abs();
+    println!("relative errors: E00 {:e} E01 {:e} E10 {:e}; absolute E11 {:e}", r00, r01, r10, a11);
+    assert!(r00 <= 1e-13, "E00 {:e}", r00);
+    assert!(r01 <= 1e-13, "E01 {:e}", r01);
+    assert!(r10 <= 1e-13, "E10 {:e}", r10);
+    assert!(a11 <= 1e-15, "E11 {:e}", a11);
+}

@@ -259,6 +259,47 @@ pub fn walk(s: &Source, p: f64, kappas: &[f64], edges: &[f64], order: Order, was
         .collect()
 }
 
+/// The order defect at `n` frames per Hubble time (`n` ticks per e-fold of `z`, `edges_geo(n, 0)`), `washout` and `read` on:
+/// `(Tr_RE, Tr_ER, Tr_sym, D)` with `D = (Tr_RE - Tr_ER) / Tr_sym`. Both one-sided orders use the same sign of the CP source.
+pub fn order_defect(k: f64, p: f64, kappa: f64, n: f64) -> (f64, f64, f64, f64) {
+    order_defect_with(&source(k), p, kappa, n)
+}
+
+/// As [`order_defect`] with a source already built.
+pub fn order_defect_with(s: &Source, p: f64, kappa: f64, n: f64) -> (f64, f64, f64, f64) {
+    let e = edges_geo(n, 0.0);
+    let re = walk(s, p, &[kappa], &e, Order::RE, true, true)[0];
+    let er = walk(s, p, &[kappa], &e, Order::ER, true, true)[0];
+    let sym = walk(s, p, &[kappa], &e, Order::Sym, true, true)[0];
+    (re, er, sym, (re - er) / sym)
+}
+
+/// The default ladder of `n`: 16 to 512 by doubling.
+pub const FRAME_LADDER: [f64; 6] = [16.0, 32.0, 64.0, 128.0, 256.0, 512.0];
+
+/// `c = lim n D(n)` from the last three rungs of a doubling `ladder` by Richardson on `D = c/n + c2/n^2`
+/// (`R = 2 f(n) - f(n/2)` with `f = n D`); `c_err` is the difference of the last two Richardson values; `order` is the least-squares
+/// slope of `ln |D|` against `ln n` over the last three rungs, (minus) one for a first-order defect.
+/// Returns `(c, c_err, order)` with `order` reported as the positive exponent `q` in `|D| ~ n^-q`.
+pub fn defect_coefficient_ladder(s: &Source, p: f64, kappa: f64, ladder: &[f64]) -> (f64, f64, f64) {
+    let m = ladder.len();
+    assert!(m >= 3);
+    let d: Vec<f64> = ladder[m - 3..].iter().map(|&n| order_defect_with(s, p, kappa, n).3).collect();
+    let f: Vec<f64> = (0..3).map(|i| ladder[m - 3 + i] * d[i]).collect();
+    let r1 = 2.0 * f[1] - f[0];
+    let r2 = 2.0 * f[2] - f[1];
+    let x: Vec<f64> = ladder[m - 3..].iter().map(|n| n.ln()).collect();
+    let y: Vec<f64> = d.iter().map(|v| v.abs().ln()).collect();
+    let (mx, my) = (x.iter().sum::<f64>() / 3.0, y.iter().sum::<f64>() / 3.0);
+    let slope = (0..3).map(|i| (x[i] - mx) * (y[i] - my)).sum::<f64>() / (0..3).map(|i| (x[i] - mx) * (x[i] - mx)).sum::<f64>();
+    (r2, (r2 - r1).abs(), -slope)
+}
+
+/// [`defect_coefficient_ladder`] on [`FRAME_LADDER`].
+pub fn defect_coefficient(k: f64, p: f64, kappa: f64) -> (f64, f64, f64) {
+    defect_coefficient_ladder(&source(k), p, kappa, &FRAME_LADDER)
+}
+
 /// Grid maximum plus parabolic refinement in `ln kappa`: `(kappa, value, interior)`; an edge maximum is not refined.
 pub fn peak(lk: &[f64], y: &[f64]) -> (f64, f64, bool) {
     let mut i = 0;

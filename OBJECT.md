@@ -75,7 +75,7 @@ holds the definition and the ledger) and none is NEW.
 ## What the results mean
 
 The current understanding, in five statements; `STANCE.md` ("The current understanding")
-holds all nine with their citations. Three standings are used: ESTABLISHED BY CONVERGENCE
+holds all ten with their citations. Three standings are used: ESTABLISHED BY CONVERGENCE
 (rests on convergent findings in the ledger in `STANCE.md`), THE PROJECT'S READING (an adopted
 interpretation, not measured), and STAKED, UNREAD (a prediction with its test named).
 
@@ -120,6 +120,61 @@ interpretation, not measured), and STAKED, UNREAD (a prediction with its test na
    UNREAD: whether a cell's ice fraction is carried over the conserved fields with their
    history (predicted not, because latent heat writes the phase into the energy), and a
    collapse of the leptogenesis curves onto one combined variable.
+
+## The frame
+
+*Standing: THE PROJECT'S READING throughout, except where a sentence is marked otherwise. This
+is napkin arithmetic: products and ratios of known constants, not a derivation and not a
+measurement. The convergent findings named here are credited from memory and are unverified
+at source, so none is in the ledger's count. In the lead's words: "Fermions and baryons are
+both waves and particles as they walk the commuting square at the universe's frame rate."
+"The frame rate of the universe forces what we see."*
+
+1. **The walk.** The commuting square has two axes, scale and time, and the universe takes
+   it one frame at a time. One frame is taken to be the Planck time, `5.39e-44` s, and one
+   cell the Planck length, `1.62e-35` m. The speed of light is one cell per frame: the step,
+   not a speed something has.
+2. **Mass.** A wall that steps the same way every frame is light. A wall that sometimes
+   reverses is matter, and mass is the reversal rate: `m c² = ħ × rate`. A proton reverses
+   once in `1.3e19` frames, an electron once in `2.4e22`, a neutrino of `0.05` eV once in
+   `2.4e29`. Wave and particle are the two orders of one walk: between reads a wave, at a
+   read a particle. *A convergent finding with Feynman's checkerboard for the
+   one-dimensional Dirac equation; from memory, unverified at source.*
+3. **Gravity.** With frame `τ`, step `c` and action `ħ`, `G = c⁵ τ² / ħ`: gravity's strength
+   is the frame rate in other units. *This is an identity once the frame is the Planck
+   time, not a derivation.*
+4. **The matter excess.** In the leptogenesis walk the two orders, read then evolve and
+   evolve then read, disagree by an amount that falls as one over the number of frames per
+   Hubble time. *The first-order fall-off is read in the model's walk on a branch, not on
+   the main branch; its coefficient is STAKED, UNREAD.* Read as the matter excess,
+   `η = k / n`, with `η = 6.1e-10` observed, `n` the frames per Hubble time and `k` a
+   coefficient of order one: the excess is set when a Hubble time holds `2e7` to `2e9`
+   frames, at a temperature of `7e13` to `6e14` GeV and an expansion rate of `7e9` to `5e11`
+   GeV. In one line: the matter excess is the expansion rate at that moment, in frames. This
+   identification is the project's own; it would be a candidate for NEW if it holds, and it
+   is not staked blind. A walk with one frame per Hubble time is excluded by a blind run (a
+   MISS, on a branch): the frame is far finer than the expansion.
+5. **The neutrino mass.** That epoch is the heavy-neutrino scale. The seesaw relation with
+   the electroweak scale `v = 174` GeV gives `m_ν = (v² / M_Planck) × √(17 k / η)`, with
+   `v² / M_Planck = 2.5e-6` eV: `0.05` eV at `k = 0.015` and `0.4` eV at `k = 1`, against a
+   measured scale near `0.05` eV. One relation joins the matter excess, the Planck mass, the
+   electroweak scale and the neutrino mass. Until `k` is measured the relation spans a
+   factor of eight and predicts nothing. *The seesaw and the leptogenesis scale are
+   convergent findings, from memory; the joined relation is the project's reading.*
+6. **Dark energy.** The universe is `8.5e60` frames across. One over that squared is
+   `1.4e-122`; dark energy's density in Planck units is `1.1e-123`, a factor of about twelve
+   below it. The horizon's area is about `7e121` cells, the capacity of the Record: the
+   static portion and the Record of `TIERS.md` §4, counted in cells. *A convergent finding
+   with the holographic dark-energy relation; from memory.*
+7. **Photons.** The frame count to the power `3/2` is `2.5e91`; the horizon holds about
+   `1e89` to `1e90` photons, a factor of 25 to 250 below it. *A loose resemblance to the
+   large-number relations of Dirac and Eddington; from memory.*
+8. **In one sentence.** Three inputs (a frame, a step of one cell per frame, an action per
+   step), and every large and small number above is a count of frames. What is established
+   is the convergent findings named, once each is verified at source and credited. What is
+   the project's own and unread is the matter excess as the walk's order difference, with
+   its coefficient. *Kills:* a measured coefficient whose sign or scaling is wrong; an order
+   difference that does not change sign with the CP source.
 
 ## One predicate: selection is closure of the consumer's square
 

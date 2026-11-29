@@ -485,6 +485,8 @@ pub struct KmWorld {
     pub eos: MicroEosReading,
     /// Running statistical standard error of `eos.rho_rel_fluid` (live EOS certificate!).
     pub eos_rho_std: f64,
+    /// Exponentially averaged consensus cohesive energy (kcal/mol) read by `t_melt_k`/`t_boil_k`.
+    eps_coh_avg: f64,
     /// Inter-probe EOS disagreement `|rho_A - rho_B|` (finite-size remainder near phase boundaries).
     pub eos_probe_disagreement: f64,
     /// True when the two independent probes disagree beyond budget (`|Δρ| > 0.12`, `|Δsolid_order| > 0.25`,
@@ -589,7 +591,8 @@ impl KmWorld {
     /// cohesive energy `-E_pot/N` is stationary: the means of two successive blocks of
     /// `EQUIL_BLOCK_CALLS` calls differ by less than `EQUIL_REL_TOL`, after at least
     /// `EQUIL_MIN_BLOCKS` blocks, with a hard cap of `EQUIL_MAX_CALLS` calls. A probe that is not
-    /// finite stops the loop. Returns the last readings and the number of calls used.
+    /// finite stops the loop. Returns the last readings, the number of calls used, and the last
+    /// finite pair of block-mean cohesive energies (the seed of `eps_coh_avg`).
     /// The rule was chosen from the 300 K referee series in `mw_water::referee_tests`, where the
     /// cohesive energy is within 1 % of its plateau by call 150 and scatters by about 0.5 % per
     /// sample afterwards; it is a convergence criterion for a noisy series, not a proof of
@@ -601,7 +604,8 @@ impl KmWorld {
         t_a: f64,
         t_b: f64,
         p_atm: f64,
-    ) -> (MicroEosReading, MicroEosReading, u32) {
+    ) -> (MicroEosReading, MicroEosReading, u32, Option<(f64, f64)>) {
+        let mut last_means: Option<(f64, f64)> = None;
         let mut ra = a.probe_step(t_a, p_atm, 3);
         let mut rb = b.probe_step(t_b, p_atm, 3);
         let (mut sum_a, mut sum_b) = (0.0f64, 0.0f64);
@@ -619,6 +623,9 @@ impl KmWorld {
                 sum_a = 0.0;
                 sum_b = 0.0;
                 blocks += 1;
+                if ma.is_finite() && mb.is_finite() {
+                    last_means = Some((ma, mb));
+                }
                 if !ma.is_finite() || !mb.is_finite() {
                     break;
                 }
@@ -632,7 +639,7 @@ impl KmWorld {
                 prev_b = Some(mb);
             }
         }
-        (ra, rb, calls)
+        (ra, rb, calls, last_means)
     }
 
     pub fn new(temp_k: f64) -> Self {
@@ -642,7 +649,7 @@ impl KmWorld {
         // Equilibrate BOTH independent probes until their cohesive energy is stationary
         // (see `equilibrate_probes`), not for a fixed 24 steps, so the microscopic EOS starts
         // smooth, noise-free, and redundantly cross-checked.
-        let (eos_a, eos_b, _calls) =
+        let (eos_a, eos_b, _calls, coh_means) =
             Self::equilibrate_probes(&mut probe, &mut probe_b, t0 as f64, (t0 as f64 + 12.0).clamp(150.0, 700.0), 1.0);
         let (eos_dis, eos_ref) = Self::eos_probes_disagree(&eos_a, &eos_b);
         let mut eos = if eos_a.rho_rel_fluid.is_finite() {
@@ -683,6 +690,7 @@ impl KmWorld {
             micro_probe_b: probe_b,
             eos,
             eos_rho_std: 0.0,
+            eps_coh_avg: f64::NAN,
             eos_probe_disagreement: eos_dis,
             eos_refused: eos_ref,
             holon_b: vec![32; GRID_CELLS],
@@ -739,6 +747,7 @@ impl KmWorld {
             cloud_holon_count: 0,
             mesh_ledger_err_mt: 0.0,
         };
+        w.eps_coh_avg = w.eps_coh_seed(coh_means);
         w.slosh(1.6, 0.9);
         w.update_telemetry();
         w
@@ -800,7 +809,7 @@ impl KmWorld {
         self.shard_h_rem.fill(0.0);
         self.shard_dropped_energy_j_m2.fill(0.0);
         self.certified_coarse_shards = 0;
-        let (eos_a, eos_b, _calls) = Self::equilibrate_probes(
+        let (eos_a, eos_b, _calls, coh_means) = Self::equilibrate_probes(
             &mut self.micro_probe,
             &mut self.micro_probe_b,
             t_init,
@@ -821,22 +830,44 @@ impl KmWorld {
             self.eos = eos_a;
         }
         self.eos_rho_std = 0.0;
+        self.eps_coh_avg = self.eps_coh_seed(coh_means);
         self.update_telemetry();
     }
 
+    /// Instantaneous consensus cohesive energy of the two probes (kcal/mol, species-scaled).
     #[inline]
-    fn consensus_eps_coh(&self) -> f64 {
+    fn consensus_eps_coh_raw(&self) -> f64 {
         let eps_ratio = self.micro_probe.species.eps / 6.189;
         let coh_a = (-self.micro_probe.pot_kcal * eps_ratio) / self.micro_probe.n.max(1) as f64;
         let coh_b = (-self.micro_probe_b.pot_kcal * eps_ratio) / self.micro_probe_b.n.max(1) as f64;
-        let coh = if coh_a.is_finite() && coh_b.is_finite() {
+        if coh_a.is_finite() && coh_b.is_finite() {
             0.5 * (coh_a + coh_b)
         } else if coh_a.is_finite() {
             coh_a
         } else {
             coh_b
-        };
-        coh.clamp(0.15, 160.0)
+        }
+    }
+
+    /// Consensus cohesive energy that `t_melt_k` and `t_boil_k` read: the exponentially averaged
+    /// `eps_coh_avg` (same ALPHA as the other `eos` fields; seeded from the equilibration's last
+    /// block means), because a material constant must not carry the thermal noise of ~100 molecules.
+    #[inline]
+    fn consensus_eps_coh(&self) -> f64 {
+        let v = if self.eps_coh_avg.is_finite() { self.eps_coh_avg } else { self.consensus_eps_coh_raw() };
+        v.clamp(0.15, 160.0)
+    }
+
+    /// Seed value for `eps_coh_avg` from the equilibration's last block means (falls back to the
+    /// instantaneous consensus when no finite block completed).
+    fn eps_coh_seed(&self, means: Option<(f64, f64)>) -> f64 {
+        match means {
+            Some((ma, mb)) => {
+                let eps_ratio = self.micro_probe.species.eps / 6.189;
+                0.5 * (ma + mb) * eps_ratio
+            }
+            None => self.consensus_eps_coh_raw(),
+        }
     }
 
     /// Measured effective boiling temperature proxy derived purely from the live microscopic
@@ -966,6 +997,14 @@ impl KmWorld {
             self.eos.solid_order += ALPHA * (raw_solid - self.eos.solid_order);
             self.eos.coord_mean += ALPHA * (raw_coord - self.eos.coord_mean);
             self.eos.cohesive_ratio += ALPHA * (raw_coh - self.eos.cohesive_ratio);
+            let raw_eps = self.consensus_eps_coh_raw();
+            if raw_eps.is_finite() {
+                self.eps_coh_avg = if self.eps_coh_avg.is_finite() {
+                    self.eps_coh_avg + ALPHA * (raw_eps - self.eps_coh_avg)
+                } else {
+                    raw_eps
+                };
+            }
             self.eos.p_inst_atm = 0.5 * (raw_a.p_inst_atm + raw_b.p_inst_atm);
             self.eos.phase_code = raw_a.phase_code;
         }

@@ -88,6 +88,16 @@ pub enum Potential {
     },
 }
 
+/// x^k, by repeated multiplication when k is a whole number (the Sutton-Chen sets all are).
+#[inline]
+fn pw(x: f64, k: f64) -> f64 {
+    if k == k.trunc() {
+        x.powi(k as i32)
+    } else {
+        x.powf(k)
+    }
+}
+
 /// Quintic switch S(r) and dS/dr: 1 below `r_on`, 0 above `rc`.
 #[inline]
 fn switch(r: f64, r_on: f64, rc: f64) -> (f64, f64) {
@@ -214,8 +224,8 @@ pub fn sc_fcc_lattice_energy_per_atom_ev(pot: &Potential, a: f64) -> f64 {
                     let r = (dx * dx + dy * dy + dz * dz).sqrt();
                     if r > 1e-9 && r < rc {
                         let sw = switch(r, rc * (1.0 - tf), rc).0;
-                        pair += sw * (a0 / r).powf(n);
-                        rho += sw * (a0 / r).powf(m);
+                        pair += sw * pw(a0 / r, n);
+                        rho += sw * pw(a0 / r, m);
                     }
                 }
             }
@@ -517,10 +527,10 @@ impl SpeciesSim {
         for k in 0..self.pairs.len() {
             let (i, j, _, _, _, r) = self.pairs[k];
             let sw = switch(r, r_on, rc).0;
-            let t = sw * (a / r).powf(m);
+            let t = sw * pw(a / r, m);
             self.rho[i as usize] += t;
             self.rho[j as usize] += t;
-            pot += eps * sw * (a / r).powf(n);
+            pot += eps * sw * pw(a / r, n);
         }
         let mut embed = 0.0;
         let mut inv_sqrt = vec![0.0; self.n];
@@ -534,8 +544,8 @@ impl SpeciesSim {
             let (i, j, dx, dy, dz, r) = self.pairs[k];
             let (i, j) = (i as usize, j as usize);
             let (sw, dsw) = switch(r, r_on, rc);
-            let rep = (a / r).powf(n);
-            let den = (a / r).powf(m);
+            let rep = pw(a / r, n);
+            let den = pw(a / r, m);
             let d_rep = dsw * rep - sw * n * rep / r;
             let d_den = dsw * den - sw * m * den / r;
             let de_dr = eps * (d_rep - 0.5 * c * d_den * (inv_sqrt[i] + inv_sqrt[j]));
@@ -1033,5 +1043,88 @@ mod tests {
             eprintln!("{name}: bulk modulus {b_gpa:.1} GPa vs experiment {b_exp} (recalled, unverified), rel {rel:.2e} (stake 0.25)");
             assert!(rel < 0.25, "{name}");
         }
+    }
+
+    // ---------------------------------------------------------------- Group 4
+
+    /// Two diagnostics, defined here and fixed before the first run.
+    ///
+    /// 1. MSD (A^2) of the unwrapped, box-scaled positions over a 4.5 to 5 ps window. A
+    ///    crystal vibrates about its sites: MSD is the vibration amplitude, below 0.6 A^2 at
+    ///    300 K for these metals (Lindemann: sqrt(<u^2>) is under about 0.1 of the nearest
+    ///    neighbour distance, so MSD = 3<u^2> is under about 0.1 * 8 A^2 / ... in practice
+    ///    0.1 to 0.3 A^2). A liquid diffuses: MSD grows linearly, D = MSD / (6 t); stake
+    ///    MSD > 6 A^2 over the window (D > 1e-5 cm^2/s... a real liquid metal near 2500 K is
+    ///    several times that).
+    /// 2. Gap occupancy: mean number of neighbours per atom with distance in
+    ///    [1.2, 1.3] x d_nn, d_nn = a_box / sqrt(2) with a_box the instantaneous cubic lattice
+    ///    constant (box / cells). In fcc the first shell (12) sits at d_nn and the second
+    ///    at 1.414 d_nn, so this interval is empty up to thermal broadening; in a liquid
+    ///    the shells merge and it is occupied. Stakes: solid below 0.2, liquid above 0.5.
+    fn gap_occupancy(s: &SpeciesSim, cells: usize) -> f64 {
+        let dnn = s.box_ang / cells as f64 / 2f64.sqrt();
+        let (lo, hi) = (1.2 * dnn, 1.3 * dnn);
+        let l = s.box_ang;
+        let mut cnt = 0usize;
+        for i in 0..s.n {
+            for j in (i + 1)..s.n {
+                let dx = min_image(s.x[j] - s.x[i], l);
+                let dy = min_image(s.y[j] - s.y[i], l);
+                let dz = min_image(s.z[j] - s.z[i], l);
+                let r = (dx * dx + dy * dy + dz * dz).sqrt();
+                if r >= lo && r <= hi {
+                    cnt += 2;
+                }
+            }
+        }
+        cnt as f64 / s.n as f64
+    }
+
+    /// Returns (mean density g/cm3 over the measurement window, msd, gap occupancy).
+    fn npt_phase(name: &str, pot: Potential, mass: f64, a0: f64, t_k: f64, dt: f64, b_gpa: f64) -> (f64, f64, f64) {
+        let cells = 5; // 500 atoms, box 5a >= 2 r_cut = 4a with room for the barostat
+        let mut s = SpeciesSim::fcc(pot, mass, cells, a0, t_k, 5);
+        let (tau_t, tau_p) = (100.0, 1000.0);
+        s.step_npt(dt, 1000, t_k, tau_t, 1.0, tau_p, 1.0 / b_gpa);
+        let snap = s.snapshot();
+        let (mut rho_sum, mut rho_n) = (0.0, 0);
+        for block in 0..6 {
+            s.step_npt(dt, 250, t_k, tau_t, 1.0, tau_p, 1.0 / b_gpa);
+            rho_sum += s.density_g_cm3();
+            rho_n += 1;
+            eprintln!(
+                "  {name} {t_k} K t={:.2} ps: T {:.0} K, rho {:.3}, P {:.0} atm, MSD {:.3} A^2, gap {:.3}",
+                (block + 1) as f64 * 250.0 * dt / 1000.0,
+                s.kinetic_temp_k(),
+                s.density_g_cm3(),
+                s.pressure_atm(),
+                s.msd_from(&snap),
+                gap_occupancy(&s, cells)
+            );
+        }
+        (rho_sum / rho_n as f64, s.msd_from(&snap), gap_occupancy(&s, cells))
+    }
+
+    fn solid_and_liquid(name: &str, pot: Potential, mass: f64, a0: f64, b_gpa: f64, rho_exp: f64) {
+        let (rho, msd, gap) = npt_phase(name, pot, mass, a0, 300.0, 5.0, b_gpa);
+        let rel = ((rho - rho_exp) / rho_exp).abs();
+        eprintln!("{name} 300 K: density {rho:.3} vs {rho_exp} g/cm3 (rel {rel:.3e}, stake 0.05); MSD {msd:.3} A^2 (stake < 0.6); gap {gap:.3} (stake < 0.2)");
+        assert!(rel < 0.05, "{name} density");
+        assert!(msd < 0.6, "{name} solid MSD");
+        assert!(gap < 0.2, "{name} solid gap");
+        let (rho_l, msd_l, gap_l) = npt_phase(name, pot, mass, a0, 2500.0, 3.0, b_gpa);
+        eprintln!("{name} 2500 K: density {rho_l:.3} g/cm3; MSD {msd_l:.2} A^2 (stake > 6); gap {gap_l:.3} (stake > 0.5)");
+        assert!(msd_l > 6.0, "{name} liquid MSD");
+        assert!(gap_l > 0.5, "{name} liquid gap");
+    }
+
+    #[test]
+    fn sc_gold_is_solid_at_300k_and_liquid_at_2500k() {
+        solid_and_liquid("gold", Potential::sc_gold(), 196.966_57, 4.08, 173.0, 19.3);
+    }
+
+    #[test]
+    fn sc_silver_is_solid_at_300k_and_liquid_at_2500k() {
+        solid_and_liquid("silver", Potential::sc_silver(), 107.8682, 4.09, 100.0, 10.49);
     }
 }

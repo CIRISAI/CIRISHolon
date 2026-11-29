@@ -4,6 +4,14 @@ A physics and graphics engine in which every level of detail is meant to be a ce
 view of the level below, from WASM in a browser up to large clusters, with the same
 deterministic, auditable results at every scale.
 
+**What the project has earned so far.** Its purpose is to say what is real, and the test of
+that is whether its primitives (closure, the commuting square, carriage, the two portions)
+reach what the field has already established without being told the answer. Each such
+convergence is a HIT, credited by name to whoever established it first. On the main branch
+the ledger holds 22 hits, one candidate for NEW that is not yet counted, and 20 named
+misses; further hits read on branches and in notes are listed beside it (`STANCE.md`, "What
+the project has earned: the hits ledger").
+
 ## What a holon is
 
 The engine's unit is the **holon**: a component that is at once a whole (it runs its own
@@ -54,9 +62,10 @@ The three documents below carry this in full. In brief:
   dimensions to a model liquid's hydrodynamics, with each tier's carried and dropped sectors
   priced; and a quantum virtual machine whose views carry certificates. The liquid is a
   derived minimal-basis model and is not real water. The nucleus is a declared input.
-- **Re-finding, not discovery**: every physical measurement on the record re-finds known
-  physics. What the programme has produced of its own is the gate, with plants, stakes
-  frozen before a run, and the closed-against-carried split measured.
+- **Hits, and nothing yet new**: every physical measurement on the record is a hit, the
+  instrument arriving at known physics, and none is new. What the programme has produced of
+  its own is the gate, with plants, stakes frozen before a run, and the closed-against-carried
+  split measured.
 - **Wagers**: that the procedure holds on every tier, that the receipt format survives
   larger evaluations by lawful extension, and a cosmological reading that has no instrument.
 
@@ -161,6 +170,6 @@ the same object from its own direction: objects as induced closures under a coar
 lens, a computable idempotence defect where we compute a closure defect, ledger-gated
 maintenance where we charge rent, and a measured "enabling repair collapses the defect"
 where we prove that maintenance creates what it maintains. No citation links the two
-programmes in either direction; we treat the convergence as corroboration that the
-underlying object is real, not as a priority contest. The two-way concept map and the
+programmes in either direction; we count the convergence as a hit, corroboration that the
+underlying object is real, not a priority contest. The two-way concept map and the
 cross-validation protocol are in `conformance/omega/PRIOR_ART_CONVERGENCE.md`.

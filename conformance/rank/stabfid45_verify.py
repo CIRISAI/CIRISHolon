@@ -13,6 +13,7 @@ Sub-commands:
   probe-check FILE          G3-half: per-task GPU `tot` vs Python brute force over all last columns
   plants FILE               P2a and P3 on the committed witnesses of the staked targets
   orbits-check LOG          the device's graph-orbit table vs orbits recomputed here
+  export IN OUT             re-verify the witnesses and write the machine-readable record
   coverage                  G4 arithmetic: count identity, per-sector counts, graph-orbit weights
 """
 import sys, json, itertools, random
@@ -792,6 +793,43 @@ def cmd_orbits_check(a):
         print(key, "classes", len(theirs), "labelled total", sum(w for _, w in theirs), "identical to the independent recomputation:", same)
     sys.exit(0 if ok else 1)
 
+def exact_rank(M):
+    """rank over Q of an integer matrix (list of lists), exact (Fractions)."""
+    A = [[Fraction(x) for x in row] for row in M]
+    r = 0
+    for c in range(len(A[0])):
+        piv = next((i for i in range(r, len(A)) if A[i][c] != 0), None)
+        if piv is None:
+            continue
+        A[r], A[piv] = A[piv], A[r]
+        for i in range(len(A)):
+            if i != r and A[i][c] != 0:
+                f = A[i][c] / A[r][c]
+                A[i] = [x - f * y for x, y in zip(A[i], A[r])]
+        r += 1
+    return r
+
+def cmd_export(a):
+    """Re-verify every witness in JSONL a[0] and write the machine-readable record a[1]."""
+    out = []
+    for w in load_witnesses(a[0]):
+        ok, info = verify_witness(w, w["target"])
+        rec = {"name": w["name"], "target": w["target"], "n": info and w["n"] if ok else w.get("n"), "certified_stabilizer_state": ok}
+        if ok:
+            n = w["n"]
+            rec.update({"k": info["k"], "x0": info["x0"], "basis": info["basis"], "q_pairs": info["q_pairs"], "b": info["b"],
+                        "generators_a_u_eps": info["generators"], "overlap_exact": info["overlap"],
+                        "claimed": w["claimed"], "claim_matches": info["claim_matches"]})
+            if n == 10:                                     # Schmidt rank across the 5|5 cut, exact over Q
+                v = stab_vector(n, info["x0"], info["basis"], [tuple(p) for p in info["q_pairs"]], info["b"])
+                M = [[v[b0 | (b1 << 5)][0] for b0 in range(32)] for b1 in range(32)]
+                rec["schmidt_rank_across_qubits_0to4_vs_5to9"] = exact_rank(M)
+        else:
+            rec["reason"] = info
+        out.append(rec)
+    json.dump({"campaign": "STABFID-45", "witnesses": out}, open(a[1], "w"), indent=1)
+    print("wrote", a[1], len(out), "witnesses; all certified:", all(r["certified_stabilizer_state"] for r in out))
+
 def cmd_coverage(_):
     print("== G4 arithmetic ==")
     for n in (9, 10):
@@ -806,7 +844,7 @@ def cmd_coverage(_):
 
 if __name__ == "__main__":
     cmds = {"selftest": cmd_selftest, "brute5": cmd_brute5, "real-reduction": cmd_real_reduction,
-            "verify-witness": cmd_verify_witness, "plants": cmd_plants, "orbits-check": cmd_orbits_check, "probe-check": cmd_probe_check, "coverage": cmd_coverage}
+            "verify-witness": cmd_verify_witness, "plants": cmd_plants, "orbits-check": cmd_orbits_check, "export": cmd_export, "probe-check": cmd_probe_check, "coverage": cmd_coverage}
     if len(sys.argv) < 2 or sys.argv[1] not in cmds:
         print(__doc__)
         sys.exit(2)

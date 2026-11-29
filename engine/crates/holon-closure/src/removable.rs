@@ -648,6 +648,74 @@ pub fn closure_r2(units: &[Unit], q: &Question) -> f64 {
     pooled_r2(&fold_sums(&d, units, q, &cols), q.ridge.pool, None)
 }
 
+/// Disjoint-fragment redundancy reading — the companion to [`IncrementRead`] (unique info).
+///
+/// Under Partial Information Decomposition (Williams & Beer 2010) and Quantum Darwinism
+/// (Zurek 2003/2009), a sector's unique price (`increment`) and its redundant recording across
+/// disjoint consumer fragments (`redundancy`) are distinct quantities. A single fragment's
+/// recovery is `closure_r2(&[fragment], q)`; the threshold `tau` is anchored above the worst
+/// half-rolled shift null across fragments (`max(margin, max_null + margin)`).
+///
+/// Caveat (shared-seam blind spot): two disjoint fragments that share a common-mode upstream
+/// fault will agree on that fault, so runtime cross-checking requires a shared-seam gate
+/// alongside `redundancy`.
+#[derive(Clone, Debug, PartialEq)]
+pub struct RedundancyRead {
+    /// Held-out `R²` of the sector from each disjoint fragment `j`.
+    pub per_fragment_r2: Vec<f64>,
+    /// Half-rolled shift-null `R²` for each disjoint fragment `j`.
+    pub per_fragment_null_r2: Vec<f64>,
+    /// Null-anchored recovery threshold `max(margin, max_j max(0, null_j) + margin)`.
+    pub threshold: f64,
+    /// Number of disjoint fragments recovering the sector at or above `threshold` (`R_delta`).
+    pub count: usize,
+    /// Total number of disjoint fragments tested.
+    pub n_fragments: usize,
+}
+
+/// THE COMPANION STATISTIC: how many disjoint consumer fragments independently recover the
+/// sector (`target`) above a null-anchored threshold `tau`, on the exact same [`Unit`] and
+/// [`Question`] types as [`increment`].
+///
+/// Each element of `fragments` is one disjoint consumer fragment (`kept` = fragment's own
+/// observables, `target` = candidate sector `S` on the same time axis). Requires `TimeBlocks`
+/// folds (since each fragment is evaluated individually as a single unit).
+pub fn redundancy(fragments: &[Unit], q: &Question, margin: f64) -> RedundancyRead {
+    assert!(!fragments.is_empty(), "redundancy: no fragments");
+    assert!(margin > 0.0 && margin.is_finite(), "redundancy: margin must be positive and finite");
+    for f in fragments {
+        assert_eq!(f.target.rows, f.kept.rows, "redundancy: fragment kept and target on different time axes");
+    }
+
+    let mut per_fragment_r2 = Vec::with_capacity(fragments.len());
+    let mut per_fragment_null_r2 = Vec::with_capacity(fragments.len());
+    let mut max_null = 0.0_f64;
+
+    for f in fragments {
+        let r2 = closure_r2(std::slice::from_ref(f), q);
+        let r2_clean = if r2.is_finite() { r2 } else { 0.0 };
+        per_fragment_r2.push(r2_clean);
+
+        let rolled = Unit { kept: f.kept.clone(), target: f.target.roll(f.target.rows / 2) };
+        let null_r2 = closure_r2(&[rolled], q);
+        let null_clean = if null_r2.is_finite() { null_r2 } else { 0.0 };
+        if null_clean > max_null {
+            max_null = null_clean;
+        }
+        per_fragment_null_r2.push(null_clean);
+    }
+
+    let threshold = margin.max(max_null + margin);
+    let count = per_fragment_r2.iter().filter(|&&r| r >= threshold).count();
+    RedundancyRead {
+        per_fragment_r2,
+        per_fragment_null_r2,
+        threshold,
+        count,
+        n_fragments: fragments.len(),
+    }
+}
+
 // ---------------------------------------------------------------------------------------------
 // The re-paired nulls
 // ---------------------------------------------------------------------------------------------
@@ -1495,5 +1563,57 @@ mod tests {
         let a = ou_field(500, 3, 2.0, &mut rng);
         let s = vamp_heldout_full(&a, &a, &a, &a);
         assert!(close(s, 3.0, 1e-4), "{s}");
+    }
+
+    #[test]
+    fn redundancy_plants_separate_shared_private_null_and_constant() {
+        let mut rng = NumpyPcg64::new(42);
+        let t = 600;
+        let signal = ou_field(t, 1, 4.0, &mut rng);
+        let q_tb = Question {
+            lag: 1,
+            horizon: Horizon::Future,
+            folds: Folds::TimeBlocks { k: 4 },
+            ridge: Ridge::HBOND,
+        };
+
+        // Plant R1: 4 disjoint fragments each observe signal + independent noise -> count == 4
+        let shared_frags: Vec<Unit> = (0..4)
+            .map(|_| {
+                let noise = ou_field(t, 1, 1.5, &mut rng);
+                let mut obs = Vec::with_capacity(t);
+                for i in 0..t {
+                    obs.push(signal.data[i] + 0.35 * noise.data[i]);
+                }
+                Unit { kept: Mat::from_cols(&[obs]), target: signal.clone() }
+            })
+            .collect();
+        let r_shared = redundancy(&shared_frags, &q_tb, 0.20);
+        assert_eq!(r_shared.count, 4, "shared plant should read R=4: {r_shared:?}");
+
+        // Plant R2: ONLY fragment 0 observes signal; fragments 1..3 are independent noise -> count == 1
+        let mut private_frags = vec![shared_frags[0].clone()];
+        for _ in 1..4 {
+            let ind = ou_field(t, 1, 2.0, &mut rng);
+            private_frags.push(Unit { kept: ind, target: signal.clone() });
+        }
+        let r_priv = redundancy(&private_frags, &q_tb, 0.20);
+        assert_eq!(r_priv.count, 1, "private plant should read R=1 (<2): {r_priv:?}");
+
+        // Plant R3: all 4 fragments observe independent noise -> count == 0
+        let null_frags: Vec<Unit> = (0..4)
+            .map(|_| Unit { kept: ou_field(t, 1, 2.0, &mut rng), target: signal.clone() })
+            .collect();
+        let r_null = redundancy(&null_frags, &q_tb, 0.20);
+        assert_eq!(r_null.count, 0, "null plant should read R=0: {r_null:?}");
+
+        // Plant R4: constant (zero-variance) target returns count == 0 cleanly (zero NaN/panic)
+        let const_target = Mat::from_cols(&[vec![5.0; t]]);
+        let const_frags: Vec<Unit> = (0..4)
+            .map(|_| Unit { kept: ou_field(t, 1, 2.0, &mut rng), target: const_target.clone() })
+            .collect();
+        let r_const = redundancy(&const_frags, &q_tb, 0.20);
+        assert_eq!(r_const.count, 0, "constant target must guard cleanly: {r_const:?}");
+        assert!(r_const.threshold.is_finite());
     }
 }

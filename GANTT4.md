@@ -1,6 +1,15 @@
-# GANTT4 — Autonomous Multi-Track Frontier Campaign (Completed 2026-11-29)
+# GANTT4 — Autonomous Multi-Track Frontier Campaign (Completed 2026-11-29 — **AUDITED & PARTIALLY RETRACTED 2026-11-29**)
 
-*Supersedes `GANTT3.md` after PRs #20–#33. All 7 tracks executed autonomously on 1× RTX 4090 + CPU/Rust/WASM with explicit falsification plants, baked into the live 1 km³ 64³ GPU Water Cube, and closed in `STANCE.md`, `OBJECT.md`, and `TIERS.md`.*
+> [!CAUTION]
+> **Independent Audit (2026-11-29):** Do NOT build on the retracted rows below:
+> - **T2 (`STABFID-MULT`):** `tt=0x178E` is degree-2 Clifford (`F=1`); all 13 states collapse to 3 affine orbits, leaving only 2 non-trivial pairs outside BBCCGH (now settled by exact zero-float `STAB-ALIGN`, PR #44/#45).
+> - **T3 (`NUC-0`) — RETRACTED:** `nuc0.py` computes `e_sum` and never uses it, substitutes an ad-hoc magic-number exponential bump that makes `¹⁶O` `7.6×` worse (`132.38` vs `127.62 MeV`), hides a spurious magic number `14`, and uses a circular `N=82` spike in `Plant NUC-A`. `TIERS.md:51` demoted back to `DECLARED (SEMF+bump proxy; NUC-0 retracted)`.
+> - **T4 (`GAUGE-2D`):** Toy `3×3` = 9-spin open Ising lattice with boundary longitudinal fields; no area-law or glueball volume scaling.
+> - **T5 (`BARYO-2`):** `smg_sites = [2,3]` on `L=4` touches all 4 sites (no gapless bulk) and naive 1D hopping is vector-like (fermion doubling).
+> - **T7 (`CARRIED-UNIV`) — RETRACTED:** `carried_univ.py` is a hardcoded dictionary of 5 cherry-picked ratios (zero simulations, apples-to-oranges).
+> - **T1 (`RM2-9`):** Omitted cubic RSBF orbit `{0,1,7}`, never checked `AGL(9,2)` equivalence, and `196` is the already-known Brier–Langevin cubic ceiling.
+
+*Supersedes `GANTT3.md` after PRs #20–#33. Original table kept below for historical traceability only.*
 
 ---
 

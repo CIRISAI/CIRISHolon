@@ -1,6 +1,12 @@
-# GANTT6 — Complex Magic, 2+1D String Breaking & 6-Substance Blackbody 3D Cube (2026-11-29)
+# GANTT6 — Complex Magic, 2+1D String Breaking & 6-Substance Blackbody 3D Cube (2026-11-29 — **AUDITED & PARTIALLY RETRACTED 2026-11-29**)
 
-*Follows `GANTT5.md` (PR #36).*
+> [!CAUTION]
+> **Independent Audit (2026-11-29):**
+> - **G6-1 (`STABFID-COMPLEX`):** `2+2` and `3+2` pairs are already proved multiplicative by BBCCGH (2019, `arXiv:1808.00128`) — oracle check only, zero new territory.
+> - **G6-2 (`RM2-9c`):** Hardcoded coset-leader list omitted 11 true deg-4/5/6 leaders and included 4 weight-7/8 exponents (`191, 223, 239, 255`); "best hit `Tr(x^255)`" is degree 8, not degree 4/5/6.
+> - **G6-3 (`GAUGE-2D-MATTER`) — RETRACTED:** Docstring claimed static probe charges and Fredenhagen–Marcu flux-tube measurement, none of which exist in the code; the code is a uniform Zeeman field `-h_m ∑ Z_l` polarizing 12 links in unitary gauge (trivial polarization, not static-charge string breaking).
+
+*Original table kept below for historical traceability only.*
 
 | ID | Track | Measured Result & Plant Verdict | Record | Status |
 |---|---|---|---|---|

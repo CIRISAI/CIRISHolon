@@ -674,41 +674,66 @@ def cmd_real_reduction(_):
             sys.exit(1)
     print("G3-real PASSED")
 
+def load_witnesses(path):
+    """a JSON file {"witnesses": [...]} or JSON-lines, one witness object per line."""
+    txt = open(path).read()
+    try:
+        d = json.loads(txt)
+        if isinstance(d, dict) and "witnesses" in d:
+            return d["witnesses"]
+        if isinstance(d, dict):
+            return [d]
+    except ValueError:
+        pass
+    return [json.loads(line) for line in txt.splitlines() if line.strip()]
+
 def cmd_verify_witness(a):
-    data = json.load(open(a[0]))
     allok = True
-    for w in data["witnesses"]:
-        ok, info = verify_witness(w, w["target"])
-        good = ok and info.get("claim_matches", False)
-        allok &= good
-        print(w["name"], "target", w["target"], "certified:", ok, "overlap:", info.get("overlap") if ok else info,
-              "claim_matches:", info.get("claim_matches") if ok else None)
+    for path in a:
+        for w in load_witnesses(path):
+            ok, info = verify_witness(w, w["target"])
+            good = ok and info.get("claim_matches", False)
+            allok &= good
+            print(w["name"], "target", w["target"], "certified:", ok, "overlap:", info.get("overlap") if ok else info,
+                  "claim_matches:", info.get("claim_matches") if ok else None, "tot_matches:", info.get("tot_matches") if ok else None)
     sys.exit(0 if allok else 1)
 
 def cmd_probe_check(a):
+    """Per-task check of the half-split theorem + kernel: the GPU's `tot` for a task (Q_lo) must equal the maximum
+    over EVERY last column q (2^{K-1} of them) and every shift b of |sum_y psi'(y) (-1)^{Q(y)+b.y}|, by full FWHTs."""
     data = json.load(open(a[0]))
     n, signs = target_signs(data["target"])
     x0, basis = data["x0"], data["basis"]
     K = len(basis)
+    M = 1 << (K - 1)
     xs = flat_xs(x0, basis)
     f = np.array([signs[x] for x in xs], dtype=np.int64)
+    ys = np.arange(1 << K)
+    ylo = np.arange(M)
+    qcols = np.arange(M)
+    PAR = np.zeros((M, M), dtype=np.int64)                  # parity(q & ylo)
+    for bit in range(K - 1):
+        PAR ^= ((qcols[:, None] >> bit) & 1) & ((ylo[None, :] >> bit) & 1)
     bad = 0
     for t in data["tasks"]:
-        qlo = [tuple(p) for p in t["qlo_pairs"]]
-        best = 0
-        for qc in range(1 << (K - 1)):                       # every last column
-            qp = qlo + [(aa, K - 1) for aa in range(K - 1) if (qc >> aa) & 1]
-            g = f.copy()
-            for y in range(1 << K):
-                s = 0
-                for (aa, bb) in qp:
-                    s ^= ((y >> aa) & 1) & ((y >> bb) & 1)
-                if s:
-                    g[y] = -g[y]
-            best = max(best, int(np.abs(fwht(g)).max()))
+        s = np.zeros(1 << K, dtype=np.int64)
+        for (aa, bb) in t["qlo_pairs"]:
+            s ^= ((ys >> aa) & 1) & ((ys >> bb) & 1)
+        g = f * (1 - 2 * s)                                 # includes Q_lo(y_lo) for both halves of y_top
+        G = np.tile(g, (M, 1))                              # one row per last column q
+        G[:, M:] *= (1 - 2 * PAR)                           # y_top = 1: extra (-1)^{q . y_lo}
+        h = 1
+        while h < (1 << K):
+            G = G.reshape(M, -1, 2, h)
+            u, v = G[:, :, 0].copy(), G[:, :, 1].copy()
+            G[:, :, 0], G[:, :, 1] = u + v, u - v
+            G = G.reshape(M, 1 << K)
+            h <<= 1
+        best = int(np.abs(G).max())
         if best != t["tot"]:
             bad += 1
         print("task", t.get("id"), "gpu tot", t["tot"], "brute", best, "OK" if best == t["tot"] else "MISMATCH")
+    print("probe-check:", len(data["tasks"]), "tasks,", bad, "mismatches")
     sys.exit(1 if bad else 0)
 
 def cmd_coverage(_):

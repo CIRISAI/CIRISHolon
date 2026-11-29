@@ -68,8 +68,9 @@ finds closed sectors is TICA/VAMP (Pérez-Hernández and Noé 2013; Wu and Noé 
 same inputs it returns this engine's direction to `10⁻⁴` (`SLOW2_RESULTS.md`, C1). What is
 this programme's own is the selection by the consumer, the plants (known answers the
 instrument must find or reject), the stakes frozen before the run, and the closed-versus-
-carried split measured as two numbers. After five carriers and one head-to-head the
-instrument re-finds known objects and has not discovered one.
+carried split measured as two numbers. After five carriers and one head-to-head every
+reading is a HIT (the instrument arriving at an object the field already knew; `STANCE.md`
+holds the definition and the ledger) and none is NEW.
 
 ## One predicate: selection is closure of the consumer's square
 
@@ -89,7 +90,7 @@ consumer's next state by more than the null's floor. Estimator:
 `(N/2)·log₂(RSS_without / RSS_with)` on held-out data, a monotone rescaling of the increment
 `holon-closure::removable` already reads. Threshold: a multiple of the time-shuffled null's
 own floor, derived per case, in place of typed bars. Calibration: a planted coupling per
-case, so a zero is the scene's and not the instrument's. Prior art, credited first: the
+case, so a zero is the scene's and not the instrument's. The established ground it stands on, credited first: the
 information bottleneck (Tishby, Pereira, Bialek 1999) with the relevance variable fixed by
 the consumer, and the causal state of computational mechanics (Crutchfield and Young 1989;
 Shalizi and Crutchfield 2001). What it has shown: it separates planted coupled summaries
@@ -402,9 +403,9 @@ the transport map (`curvature_iff_held`). Under per-cell noise order flows only 
 pump is asymmetry (sibling seed, `Core/Valve.lean`). On the fluid the driven shear rent, the
 decay of a driven closed mode, reads `η = 4.4 × 10⁻⁴` Pa s, equal to the equilibrium read on
 the same box (`RESPONSE1_RESULTS.md`, R3): the maintenance rate of a driven closure is the
-equilibrium price, the fluctuation–dissipation relation in the object's terms. The weak
-carried direction, the non-conserved variable a consumer carries anyway (tetrahedral order;
-the conscience sector), is the ORDER PARAMETER, Landau's.
+equilibrium price. That is a HIT: the rent reading arrives at the fluctuation–dissipation
+relation. A second: the weak carried direction, the non-conserved variable a consumer
+carries anyway (tetrahedral order; the conscience sector), is the ORDER PARAMETER, Landau's.
 *Kills, one fired and kept:* closure held at zero maintenance flux; identity retained under
 design-blind repair; and on hardware the rent clause's RATE survived parameter-free within
 7 % while its exponential SHAPE died (a stretched-exponential substrate), so the law is a
@@ -449,7 +450,8 @@ a new primitive. WAGER with three separable kills; no hadron has been computed.*
   for boxes of a few dozen sites. No area-law clause is claimed: the non-local magic, over
   local Cliffords or over any product of single-site unitaries, is `M₂` itself on a real
   vacuum of definite parity, by theorem (`GF1_RESULTS.md`). Finite subgroups of SU(3) as link
-  groups are prior art (Petcher–Weingarten 1980, Bhanot–Rebbi 1981, Alexandru et al. 2019);
+  groups are an established method, adopted with credit (Petcher–Weingarten 1980,
+  Bhanot–Rebbi 1981, Alexandru et al. 2019);
   Floquet gauge steps at the grain are Clifford (`Grain.lean`); staggered quarks suffice
   (the Nielsen–Ninomiya obstruction is chiral-only, `LEPTON_LADDER.md`).
 
@@ -462,13 +464,13 @@ a new primitive. WAGER with three separable kills; no hadron has been computed.*
   volume around it, Fold III dies. **READ, passed** (`GF1_RESULTS.md`): a ten-site box of the
   Schwinger vacuum carries under four bits of magic at every coupling read,
   volume-independent, and `c(x)` is a converged function of the coupling. The weak-coupling
-  vacuum (`x = 16`) is outside the exact instrument's reach. The result re-finds prior art
-  (PRB 111 L081102).
+  vacuum (`x = 16`) is outside the exact instrument's reach. HIT, found late: the result
+  arrives at that of PRB 111 L081102.
 - **GF2 (the Σ(1080) hadron box)** against the proton, neutron, pion and the deuteron: if the
   derived nucleon–nucleon table misses its referees, Fold I's "forced, not fitted" dies.
   **GATED.** Its 1+1D rehearsal met the exact colour-lane referee on all six `N = 8` sectors
-  at a bond dimension set by the cut's rank, and is prior art at volume (Silvi et al. 2019;
-  Hayata–Hidaka–Nishimura 2023; no runtime compared). Banked for Fold III's price: the bond
+  at a bond dimension set by the cut's rank. HIT: at volume it arrives at the results of
+  Silvi et al. (2019) and Hayata, Hidaka and Nishimura (2023); no runtime compared. Banked for Fold III's price: the bond
   dimension is the sector's rank at the middle cut, labels grow as `(N/2+1)³`, and the price
   is the number of labels that carry weight (`GF2A_QCD2_RESULTS.md`).
 
@@ -514,7 +516,7 @@ the band-flip law (a tier only on a closure certificate against the dynamics ben
 | molecular | the certified scene: pair curves from FCI, the (O,H,H) surface, the census, the closure certificate, ACUITY-B's cut | it IS the holon | maximal |
 | atom | the census molecule solved at the scene's geometry; the pinned molecule's atoms DRAWN at that solve's own density, Mulliken-partitioned (`holon_atom_band_coupled_rms_bohr`) | yes for the pinned molecule; every other atom at its free size, labelled | substrate exposed, honestly |
 | nucleus | Z, isotope, mass, spin, charge radius DECLARED; the thermal wavelength on the holon's temperature | half | declared inputs; the nuclear binding readout is a proxy (`TIERS.md` §1) |
-| the fold | one baryon's quark density on a 1+1D chain, exact, on the lane kernel | the solver, not the object | a model, credited as prior art on its face; a tier only through GF2 |
+| the fold | one baryon's quark density on a 1+1D chain, exact, on the lane kernel | the solver, not the object | a model, shown as a hit on published work, credited on its face; a tier only through GF2 |
 | the view | two-box law, fluid zoom, descent glide, filmstrip | draws the holon's own cut and moves nothing in the physics | machinery, correctly placed |
 
 ## The lock

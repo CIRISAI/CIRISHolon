@@ -37,6 +37,8 @@ fn world(h_of_x: impl Fn(f64) -> f64) -> KmWorld {
 /// Unstaked: |a(T/2)| / A (1.0 for the exact solution; less is the scheme's damping).
 ///
 /// NOT YET RUN.
+///
+/// READ 2026-11-29: measured T/4 = 7.1391 s against exact 7.1392 s (rel err 0.0014 %, stake 1 %: held). Unstaked: |a(T/2)|/A = 0.98377 (a(T/2) = -0.491883 m), i.e. 1.6 % amplitude loss by half a period.
 #[test]
 fn r1_standing_wave_period() {
     let (amp, len) = (0.5f64, DOMAIN_M);
@@ -117,6 +119,8 @@ fn stoker(hl: f64, hr: f64) -> (f64, f64, f64, f64) {
 /// Unstaked: shock width in cells between the 10 % and 90 % points of the jump.
 ///
 /// NOT YET RUN.
+///
+/// READ 2026-11-29: plateau window 465.68..605.58 m (36 cells), t = 2.0000 s. Plateau depth 499.92174 vs exact 499.94981, err 0.028 m (stake 0.05: held). Plateau velocity 1.39745 vs 1.40081 m/s, rel err 0.24 % (stake 2 %: held). Shock position 640.439 vs 640.774 m, 0.086 cells off (stake 2 cells: held). Unstaked: 10-90 % shock width 13.76 cells (exact 1).
 #[test]
 fn r2_dam_break_stoker() {
     let (hl, hr) = (510.0f64, 490.0f64);
@@ -183,6 +187,8 @@ fn r2_dam_break_stoker() {
 /// total of h over all cells changes by less than 1e-6 relative.
 ///
 /// NOT YET RUN.
+///
+/// READ 2026-11-29: max |h-500| = 0 m, max |u| = 0, relative mass change 0 after 448 frames (7.168 s) (all three stakes held; the result is exact zero, so the test is a necessary check only).
 #[test]
 fn r3_lake_at_rest_and_mass() {
     let mut w = world(|_| EQ_DEPTH_M as f64);

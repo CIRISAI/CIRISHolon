@@ -187,6 +187,7 @@ fn bessel_values_and_recurrence() {
 }
 
 #[test]
+#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
 fn bessel_against_the_records_fifteen_edges() {
     // predictions.json's bdr_fully_flavoured_edge is 2 W(z_B(pK), K): a closed form whose
     // only numerical content is SciPy's K1 at fifteen values of z between about 3 and 9.
@@ -269,10 +270,16 @@ fn fitted_slope_of_an_exact_line() {
 }
 
 #[test]
-fn kappa_grid_is_the_records() {
+fn kappa_grid_is_log_uniform() {
     let g: Vec<f64> = kappa_grid();
     assert_eq!(g.len(), 61);
     assert!(rel(g[0], 1e-4) < 1e-12 && rel(g[60], 1e4) < 1e-12 && rel(g[30], 1.0) < 1e-12);
+}
+
+#[test]
+#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
+fn kappa_grid_holds_the_records_peaks() {
+    let g: Vec<f64> = kappa_grid();
     // Every peak the record names (posthoc_overshoot.json, kappa_peak) is a point of this grid.
     for pk in t5::PEAKS.iter() {
         let mut found: bool = false;
@@ -325,10 +332,8 @@ fn generator_structure() {
     assert!(gn[I_A][I_S] == 0.0 && gn[I_B][I_S] == 0.0 && gn[I_A][I_A] == 0.0 && gn[I_B][I_B] == 0.0);
 }
 
-#[test]
-fn monotone_checker_on_the_records_two_synthetic_curves() {
+fn synthetic_curves() -> (Vec<f64>, Vec<f64>) {
     // gauge2.py: good = 1 - exp(-kappa/0.1); bump = min(good + 0.05 exp(-ln(kappa)^2), 1.2).
-    // gauge2.log, lines 7 and 8, hold what the record's checker returned for each.
     let kg: Vec<f64> = kappa_grid();
     let mut good: Vec<f64> = Vec::new();
     let mut bump: Vec<f64> = Vec::new();
@@ -339,11 +344,33 @@ fn monotone_checker_on_the_records_two_synthetic_curves() {
         good.push(gv);
         bump.push(if bv < 1.2 { bv } else { 1.2 });
     }
+    (good, bump)
+}
+
+/// INSTRUMENT: the checker's verdicts and the closed-form values of the good curve. No
+/// number of the record's output is compared here.
+#[test]
+fn monotone_checker_verdicts_on_synthetic_curves() {
+    let (good, bump) = synthetic_curves();
     let cg: MonotoneCheck = monotone_check(&good, 1e-6);
     assert!(cg.monotone && cg.in_range, "the planted monotone curve must be called monotone");
-    assert!((cg.min_step - 0.0).abs() < 1e-12 && (cg.fmin - 0.000999500166624978).abs() < 1e-12 && (cg.fmax - 1.0).abs() < 1e-12);
+    // Closed forms: smallest value 1 - exp(-1e-3), greatest 1 - exp(-1e5) = 1, no negative step.
+    assert!(cg.min_step >= 0.0 && cg.min_step.abs() < 1e-12);
+    assert!((cg.fmin - (1.0 - (-1e-3f64).exp())).abs() < 1e-12 && (cg.fmax - 1.0).abs() < 1e-12);
     let cb: MonotoneCheck = monotone_check(&bump, 1e-6);
     assert!(!cb.monotone && !cb.in_range, "the planted bump must fire the checker");
+    assert!(cb.min_step < -1e-3 && cb.fmax > 1.04);
+}
+
+/// STAKED (P-MONO): the checker's numbers on the bump against what the record's checker
+/// returned (gauge2.log, lines 7 and 8).
+#[test]
+#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
+fn monotone_checker_matches_the_records_numbers() {
+    let (good, bump) = synthetic_curves();
+    let cg: MonotoneCheck = monotone_check(&good, 1e-6);
+    assert!((cg.fmin - 0.000999500166624978).abs() < 1e-12);
+    let cb: MonotoneCheck = monotone_check(&bump, 1e-6);
     assert!((cb.min_step + 0.012887947179102355).abs() < 1e-12 && (cb.fmax - 1.0499546000702376).abs() < 1e-12);
 }
 
@@ -406,6 +433,17 @@ fn tangent_agrees_with_the_difference_quotient() {
     let tangent: f64 = trace_tangent_of(&integrate(&mt, &grid, false).x);
     let quotient: f64 = slope_by_differences(&m, &grid, 1e-4);
     assert!(rel(quotient, tangent) <= 1e-5, "{} against {}", quotient, tangent);
+    assert!(tangent > 0.0, "the slope must be positive: {}", tangent);
+}
+
+/// STAKED: the tangent's value at the record's point against the record's rough slope.
+#[test]
+#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
+fn tangent_is_near_the_records_slope() {
+    let grid: Grid = make_grid(4 * N0_QUICK);
+    let mut mt: Model = density(10.0, 0.5, 0.0);
+    mt.tangent = true;
+    let tangent: f64 = trace_tangent_of(&integrate(&mt, &grid, false).x);
     assert!(tangent > 0.1 && tangent < 0.4, "the record's slope at this point is 0.2271: {}", tangent);
 }
 
@@ -484,6 +522,20 @@ fn plant_pnp_moves_an_intermediate_trace() {
     let t_pnp: f64 = trace_of(&integrate(&mp, &grid, false).x);
     let shift: f64 = (t_pnp / t_ok - 1.0).abs();
     assert!(shift >= 1e-2, "PNP shift {}", shift);
+}
+
+/// STAKED: the PNP shift against the record's 13.06.
+#[test]
+#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
+fn plant_pnp_shift_is_near_the_records() {
+    let grid: Grid = make_grid(2 * N0_QUICK);
+    let mut m: Model = density(30.0, 0.3, 3.0);
+    m.deps = 0.3;
+    let mut mp: Model = m;
+    mp.plant = Plant::Pnp;
+    let t_ok: f64 = trace_of(&integrate(&m, &grid, false).x);
+    let t_pnp: f64 = trace_of(&integrate(&mp, &grid, false).x);
+    let shift: f64 = (t_pnp / t_ok - 1.0).abs();
     assert!(shift > 10.0 && shift < 16.0, "the record reads 13.06 here: {}", shift);
 }
 
@@ -493,7 +545,7 @@ fn plant_pnp_moves_an_intermediate_trace() {
 
 /// The record's gauges G1, G2, G4, G6, G7 (gauge.log lines 1-27; gauge.py).
 #[test]
-#[ignore]
+#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
 fn staked_gauges() {
     let grids: Grids = make_grids(N0);
     let mut rep: Report = Report::new("gauges G1, G2, G4, G6, G7");
@@ -573,7 +625,7 @@ fn staked_gauges() {
 
 /// A1: the first-order slope on twelve rows (arms.log lines 1-12).
 #[test]
-#[ignore]
+#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
 fn staked_a1_first_order_slope() {
     let grids: Grids = make_grids(N0);
     let mut rep: Report = Report::new("A1, twelve rows");
@@ -610,7 +662,7 @@ fn staked_a1_first_order_slope() {
 /// The advance predictions (predict.log lines 1-18): the two limits, S1, kappa0, the
 /// predicted crossovers and the three predicted slopes in ln K.
 #[test]
-#[ignore]
+#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
 fn staked_predictions() {
     let grids: Grids = make_grids(N0);
     let mut rep: Report = Report::new("predictions, fifteen rows and three slopes");
@@ -648,7 +700,7 @@ fn staked_predictions() {
 /// The fifteen curves and the four arms read from them: A2, A2s, A3, A4, and the record's
 /// post-hoc overshoot table (arms.log lines 13-27; analyze.log; posthoc_overshoot.json).
 #[test]
-#[ignore]
+#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
 fn staked_curves_and_arms() {
     let grids: Grids = make_grids(N0);
     let kg: Vec<f64> = kappa_grid();
@@ -776,7 +828,7 @@ fn staked_curves_and_arms() {
 
 /// The four phantom curves (delta-epsilon = 0.3; unstaked in the record; arms.log lines 28-31).
 #[test]
-#[ignore]
+#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
 fn staked_phantom_curves() {
     let grids: Grids = make_grids(N0);
     let kg: Vec<f64> = kappa_grid();
@@ -805,7 +857,7 @@ fn staked_phantom_curves() {
 /// The record's two posability plants (gauge2.log): each must fire the arm it guards, and
 /// each midpoint must be the record's.
 #[test]
-#[ignore]
+#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
 fn staked_record_plants_fire() {
     let grids: Grids = make_grids(N0);
     let kg: Vec<f64> = kappa_grid();

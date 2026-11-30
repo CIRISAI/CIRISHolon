@@ -1,6 +1,6 @@
 # VACUUM-GAP-1 results: the lattice chain's "massless" gap excess is its hidden mass, and the chain at μ = −¼ is massless: its gap converges on 1/√π
 
-All four stakes MET, branch (a). **Convergent finding:** the mass shift (`m_lat = m − g²a/8`, arXiv 2206.05308) and the mass-perturbation formula belong to Dempsey, Klebanov, Pufu and Zan (the formula to Coleman, Jackiw and Susskind with Adam's second order); this is their result, blind-confirmed here at two new couplings (`x = 7`, `12.25`) on an open chain, with one new arm (`μ = −¼`). Instrument commit `e5c5177`, clean tree.
+All four stakes MET, branch (a). The mass shift and its formula are Dempsey, Klebanov, Pufu and Zan's (arXiv:2206.05308); this is a blind confirmation at two new couplings: a convergent finding. Instrument commit `e5c5177`, clean tree.
 Engine line (`vacuum_gap1 verdict`, instrument commit `e5c5177`, clean tree; `vacuum_gap1/rust_runs/staked_verdict.log`):
 
 
@@ -31,13 +31,10 @@ Raw gap lines: `vacuum_gap1/rust_runs/staked_runs.log` (every line through the g
 `121 s`, the `χ = 48`, `N = 126` check; no waits beyond a few minutes). The arms handed to `verdict` are the three points per stake with their
 `conv`, `overlap`, `disc1`, `last_dE1` fields and the `χ` difference, taken from that log by shell.
 
-## What the branch licenses (§8 (a), exactly)
+## What it shows
 
 On this open chain at `x = 7` and `12.25` the `μ = 0` chain's excess over the `μ = −¼` chain is, to `3 %` of the excess, the mass-perturbation
 response to the hidden mass `1/(8√x)`, and the `μ = −¼` chain sits at `1/√π` to `1.5 %` (`10 %` of the excess). Not licensed: anything in three
-dimensions, baryons or the real universe; chirality (vector-like model); screening (S3 was deferred and not run); a separate test of the
-second-order term (`0.5 %` of `D`); a discovery (the shift is Dempsey, Klebanov, Pufu and Zan's, the formula is textbook; this is a reproduction on
-this instrument with the `μ = −¼` arm and the pairing, credited in §1).
 
 ## Provenance
 

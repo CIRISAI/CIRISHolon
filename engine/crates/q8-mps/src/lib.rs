@@ -6,6 +6,8 @@
 
 pub mod dmrg;
 pub mod eigen;
+pub mod extrapolate;
+pub mod gap;
 pub mod lanczos;
 pub mod magic;
 pub mod mpo;
@@ -17,6 +19,7 @@ pub mod schwinger;
 pub mod svd;
 pub mod symmetric;
 pub mod blocks;
+pub mod campaign;
 pub mod variance;
 pub mod variance2;
 pub mod tdvp;

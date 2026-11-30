@@ -1,0 +1,231 @@
+"""VACUUM-GAP-1 copy of conformance/crystal/instrument/dmrg_schwinger.py (the SCHWINGER-3 instrument), library part only,
+with three additions marked VACUUM-GAP-1: the staggered mass term (mu/2)(-1)^l sz, a Coulomb switch and a background alpha (the constant (N-1) alpha^2 is not in the MPO).
+At mu = 0, coulomb = 1 it is byte-for-byte the same MPO as the banked one (checked by the gate).  The banked file is not edited."""
+import os
+import sys, json
+import numpy as np
+from math import sqrt, pi
+from scipy.sparse.linalg import eigsh, LinearOperator
+
+SP = np.array([[0.0, 1.0], [0.0, 0.0]])   # sigma+
+SM = SP.T
+I2 = np.eye(2)
+
+def site_ops(n_sites, l):
+    stag = 1.0 if l % 2 == 0 else -1.0
+    q = 0.5 * (np.diag([1.0, -1.0]) + stag * I2)
+    return q
+
+def mpo(n, x, mutate=None, lam=None, mu=0.0, coulomb=1.0, alpha=0.0):
+    """W[l]: (6, 6, 2, 2). Channels: 0 id-start, 1 after sp, 2 after sm,
+    3 Coulomb accumulator, 4 total-charge accumulator (sector penalty
+    lam*Q^2 — the MPS roams all charge sectors and the global minimum lives
+    outside Q=0, measured: DMRG -27.99 vs Q=0 ED -26.17), 5 done."""
+    if lam is None:
+        lam = 20.0 * (x + 1.0)
+    ws = []
+    for l in range(n):
+        a = float(n - 1 - l)
+        a_pair = a
+        if mutate == "coeff-off-by-one":
+            # Planted OBSERVABLE off-by-one: the pair channel uses N-l while
+            # the diagonal keeps N-1-l, so DH = Q^2 - sum q^2 -- visible in the
+            # physical sector. (The first plant, a uniform shift, was EXACTLY
+            # Q^2 and identically zero on the Q=0 sector: measured 0.0000
+            # shift -- a mathematically null mutation, caught by its own
+            # gauge.)
+            a_pair = float(n - l)
+        q = site_ops(n, l)
+        w = np.zeros((6, 6, 2, 2))
+        w[0, 0] = I2
+        w[0, 1] = SP
+        w[1, 5] = x * SM
+        w[0, 2] = SM
+        w[2, 5] = x * SP
+        w[0, 3] = q
+        w[3, 3] = I2
+        w[3, 5] = 2.0 * a_pair * q * coulomb
+        w[0, 4] = q
+        w[4, 4] = I2
+        w[4, 5] = 2.0 * lam * q
+        # VACUUM-GAP-1 addition: the staggered mass term (mu/2)(-1)^l sz and a Coulomb switch (coulomb=0 is plant P3)
+        w[0, 5] = coulomb * a * (q @ q) + lam * (q @ q) + coulomb * 2.0 * alpha * a * q + 0.5 * mu * (1.0 if l % 2 == 0 else -1.0) * np.diag([1.0, -1.0])
+        w[5, 5] = I2
+        ws.append(w)
+    return ws
+
+def random_mps(n, chi):
+    rng = np.random.default_rng(7)
+    mps, d = [], 1
+    for l in range(n):
+        dr = min(chi, 2 ** min(l + 1, n - l - 1))
+        mps.append(rng.standard_normal((d, 2, dr)) * 0.1)
+        d = dr
+    return mps
+
+def right_envs(mps, ws, chi_none=None):
+    n = len(mps)
+    envs = [None] * (n + 1)
+    envs[n] = np.ones((1, 1, 1))
+    for l in range(n - 1, -1, -1):
+        A, W, R = mps[l], ws[l], envs[l + 1]
+        # R: (ar, wr, br). A: (al, s, ar). W: (wl, wr, s, s')
+        T = np.einsum("asr,rwb->aswb", A, R)
+        T = np.einsum("aswb,vwts->avtb", T, W)
+        envs[l] = np.einsum("avtb,ctb->avc", T, np.conj(mps[l]).transpose(0, 2, 1).transpose(0, 2, 1) if False else mps[l].conj())
+        # simpler: contract ket-bra properly below
+        envs[l] = np.einsum("asr,vwts,ctb,rwb->avc", A, W, mps[l].conj(), R, optimize=True)
+    return envs
+
+# VACUUM-GAP-1 speed-up (arithmetic unchanged): the environment updates and the effective-Hamiltonian matvec as
+# tensordot chains instead of 4-operand einsum(optimize=True), which re-plans a contraction path at every call
+# (about 1000 times slower at chi = 16).  vg1_dmrg_einsum_reference.py keeps the einsum form; gate.py compares them.
+def _upd_left(L, A, W, Ac):
+    T = np.tensordot(L, A, axes=(0, 0)); T = np.tensordot(T, W, axes=([0, 2], [0, 3])); return np.tensordot(T, Ac, axes=([0, 3], [0, 1]))
+def _upd_right(A, W, Ac, R):
+    T = np.tensordot(A, R, axes=(2, 0)); T = np.tensordot(T, W, axes=([1, 2], [3, 1])); return np.tensordot(T, Ac, axes=([1, 3], [2, 1]))
+def _matvec(Le, Wl, Wr, Re, psi):
+    X = np.tensordot(Le, psi, axes=(0, 0)); X = np.tensordot(X, Wl, axes=([0, 2], [0, 3]))
+    X = np.tensordot(X, Wr, axes=([1, 3], [3, 0])); return np.tensordot(X, Re, axes=([1, 3], [0, 1]))
+
+def dmrg(n, x, chi, n_sweeps=14, penalty=None, w_pen=None, mutate=None, seed=7,
+         init=None, mu=0.0, coulomb=1.0, alpha=0.0):
+    # AMENDMENT 2026-08-27 (prereg amendment A1, pre-data): `init` warm-starts
+    # from a previously converged MPS (the chi-ladder reuses the chi=40 state
+    # for chi=64 -- the Arguello Cruz lesson: never start from random when a
+    # converged neighbour exists). Correctness is NOT delegated to the warm
+    # start: the staked driver's chi/N convergence premises (unchanged) are
+    # what catch a badly-converged point, as VOID.
+    ws = mpo(n, x, mutate, mu=mu, coulomb=coulomb, alpha=alpha)
+    rng = np.random.default_rng(seed)
+    if init is not None:
+        mps = [t.copy() for t in init]
+        assert len(mps) == n
+    else:
+        mps, d = [], 1
+        for l in range(n):
+            dr = min(chi, 2 ** min(l + 1, n - l - 1))
+            mps.append(rng.standard_normal((d, 2, dr)) * 0.1)
+            d = dr
+    # right-canonicalize
+    for l in range(n - 1, 0, -1):
+        a, s, b = mps[l].shape
+        m = mps[l].reshape(a, s * b)
+        q_, r_ = np.linalg.qr(m.T)
+        mps[l] = q_.T.reshape(-1, s, b)
+        mps[l - 1] = np.einsum("asr,rb->asb", mps[l - 1], r_.T)
+    # environments
+    L = [None] * (n + 1)
+    R = [None] * (n + 1)
+    # Boundary CHANNEL SELECTORS, not all-ones: einsum broadcasts a size-1
+    # axis across the six MPO channels, which silently sums every partial
+    # channel path (measured: e0 = -103.7 vs dense truth -7.955 at N=4).
+    nch = ws[0].shape[0]
+    L[0] = np.zeros((1, nch, 1))
+    L[0][0, 0, 0] = 1.0
+    R[n] = np.zeros((1, nch, 1))
+    R[n][0, nch - 1, 0] = 1.0
+    for l in range(n - 1, 0, -1):
+        R[l] = _upd_right(mps[l], ws[l], mps[l].conj(), R[l + 1])
+    # penalty overlap environments
+    if penalty is not None:
+        Lp = [None] * (n + 1)
+        Rp = [None] * (n + 1)
+        Lp[0] = np.ones((1, 1))
+        Rp[n] = np.ones((1, 1))
+        for l in range(n - 1, 0, -1):
+            Rp[l] = np.einsum("asr,csb,rb->ac", penalty[l], mps[l].conj(), Rp[l + 1], optimize=True)
+    energy = None
+    # A1: sweep-adaptive Lanczos tolerance (loose early, machine-precision
+    # late; warm starts skip the loose rungs) and a GUARDED stagnation exit:
+    # only after two consecutive machine-precision sweeps whose energy moved
+    # <= 1e-10 relative. The exit saves sweeps; the premises do the catching.
+    prev_e, stall = None, 0
+    for sweep in range(n_sweeps):
+        if init is None:
+            tol = 1e-6 if sweep < 2 else (1e-9 if sweep < 4 else 0)
+        else:
+            tol = 1e-9 if sweep < 1 else 0
+        for direction in (range(n - 1), range(n - 2, -1, -1)):
+            for l in direction:
+                Wl, Wr = ws[l], ws[l + 1]
+                Le, Re = L[l], R[l + 2]
+                al = Le.shape[0]
+                br = Re.shape[0]
+                dim = al * 2 * 2 * br
+                def matvec(v):
+                    psi = v.reshape(al, 2, 2, br)
+                    t = np.einsum("avc,astb->vstcb", Le, psi, optimize=True)
+                    t = np.einsum("vstcb,vwtusa->wuacb", t, W2, optimize=True)
+                    # indices: t (w, s'_l→u?, ...) — fully explicit contraction:
+                    out = np.einsum("avc,astb,vwtusa2,rwb->cuar", Le, psi, W2, Re, optimize=True) if False else None
+                    return t  # replaced below
+                # do the contraction explicitly and correctly:
+                def matvec2(v):
+                    return _matvec(Le, Wl, Wr, Re, v.reshape(al, 2, 2, br)).reshape(dim)
+                mv = matvec2
+                if penalty is not None:
+                    ov = np.einsum("ac,astb,br->cstr", Lp[l],
+                                   np.einsum("asm,mtb->astb", penalty[l], penalty[l + 1]),
+                                   Rp[l + 2], optimize=True).reshape(dim)
+                    nrm = np.linalg.norm(ov)
+                    ovn = ov / nrm if nrm > 1e-12 else ov
+                    base = mv
+                    def mv_pen(v, base=base, ovn=ovn):
+                        return base(v) + w_pen * ovn * (ovn @ v)
+                    op = LinearOperator((dim, dim), matvec=mv_pen)
+                else:
+                    op = LinearOperator((dim, dim), matvec=mv)
+                v0 = np.einsum("asm,mtb->astb", mps[l], mps[l + 1]).reshape(dim)
+                # Rung ladder (the fci.py CO lesson, applied here after the x=16
+                # N=144 point died the same death): rung (a) is the ORIGINAL request,
+                # so every point computed before this edit reproduces identically.
+                # Rung (b) widens the Krylov basis and asks for seed-grade tolerance
+                # instead of tol=0 -- the sweep's own stagnation criterion (below)
+                # still governs final quality, so nothing about convergence loosens.
+                try:
+                    val, vec = eigsh(op, k=1, which="SA", v0=v0, maxiter=300, tol=tol)
+                except Exception:
+                    dim = op.shape[0]
+                    val, vec = eigsh(op, k=1, which="SA", v0=v0,
+                                     maxiter=5000, tol=max(tol, 1e-12),
+                                     ncv=min(dim - 1, 48))
+                energy = val[0]
+                psi = vec[:, 0].reshape(al * 2, 2 * br)
+                u, sv, vt = np.linalg.svd(psi, full_matrices=False)
+                keep = min(chi, np.sum(sv > 1e-10))
+                u, sv, vt = u[:, :keep], sv[:keep], vt[:keep]
+                going_right = direction == range(n - 1) or (isinstance(direction, range) and direction.step == 1)
+                if going_right:
+                    mps[l] = u.reshape(al, 2, keep)
+                    mps[l + 1] = (np.diag(sv) @ vt).reshape(keep, 2, br)
+                    L[l + 1] = _upd_left(L[l], mps[l], ws[l], mps[l].conj())
+                    if penalty is not None:
+                        Lp[l + 1] = np.einsum("ac,asb,csd->bd", Lp[l], penalty[l], mps[l].conj(), optimize=True)
+                else:
+                    mps[l] = (u @ np.diag(sv)).reshape(al, 2, keep)
+                    mps[l + 1] = vt.reshape(keep, 2, br)
+                    R[l + 1] = _upd_right(mps[l + 1], ws[l + 1], mps[l + 1].conj(), R[l + 2])
+                    if penalty is not None:
+                        Rp[l + 1] = np.einsum("asr,csb,rb->ac", penalty[l + 1], mps[l + 1].conj(), Rp[l + 2], optimize=True)
+        if tol == 0 and prev_e is not None and \
+                abs(energy - prev_e) <= 1e-10 * max(1.0, abs(energy)):
+            stall += 1
+            if stall >= 2:
+                break
+        else:
+            stall = 0
+        prev_e = energy
+    return energy, mps
+
+def gap(n, x, chi, mutate=None, states=None, return_states=False, mu=0.0, coulomb=1.0, alpha=0.0):
+    i0, i1 = states if states is not None else (None, None)
+    e0, gs = dmrg(n, x, chi, mutate=mutate, init=i0, mu=mu, coulomb=coulomb, alpha=alpha)
+    scale = abs(e0) if abs(e0) > 1 else 1.0
+    e1, es = dmrg(n, x, chi, penalty=gs, w_pen=20.0 * scale, mutate=mutate, seed=11,
+                  init=i1, mu=mu, coulomb=coulomb, alpha=alpha)
+    m = (e1 - e0) / (2.0 * sqrt(x))
+    if return_states:
+        return m, e0, e1, (gs, es)
+    return m, e0, e1
+

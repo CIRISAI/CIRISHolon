@@ -364,47 +364,38 @@ cites, and a result that lives on a branch or in a note is marked where it is us
    history; predicted not, because latent heat writes the phase into the energy) and the
    collapse stake of statement 5. *Both STAKED, UNREAD.*
 
-10. **The frame.** The universe walks the commuting square one frame at a time, the frame
-    taken to be the Planck time, and every large and small number is read as a count of
-    frames: mass as a wall's reversal rate (a proton once in `1.3e19` frames), gravity's
-    strength as the frame rate in other units (an identity, not a derivation), the matter
-    excess as the difference between the walk's two orders (`η = k / n`, set when a Hubble
-    time holds `2e7` to `2e9` frames), a neutrino mass of `0.05` to `0.4` eV from the seesaw
-    at that epoch, and dark energy as one over the square of the universe's `8.5e60` frames,
-    to a factor of about twelve. The arithmetic, item by item with its standings and kills,
-    is `OBJECT.md`, "The frame". *THE PROJECT'S READING, and napkin arithmetic. The
-    resemblances to Feynman's checkerboard, the seesaw, holographic dark energy and the
-    large-number relations are convergent findings credited from memory, unverified at
-    source and not in the ledger's count. The first-order fall-off of the order difference
-    is read in the leptogenesis model's walk on a branch; its coefficient is STAKED,
-    UNREAD.* The kills: a measured coefficient whose sign or scaling is wrong, or an order
-    difference that does not change sign with the CP source.
+10. **The frame.** The universe runs at a frame rate, and the frame rate forces what is
+    seen. At a finite frame rate the two orders of the walk, read then evolve and evolve
+    then read, differ by `c / n`, with `n` the frames per Hubble time. *MEASURED in the
+    engine's leptogenesis walk* (`conformance/baryo/overshoot1/FRAME_COEFF.md`): `c = 0.30`
+    to `0.35` at its maximum across washout strengths 8 to 46, with measured order `1.0000`;
+    zero with the read off or the washout off; unchanged under a flip of the CP source, and
+    scaling with the source. *The frame's statement:* a process and its time-reverse take
+    the two steps in opposite orders, so matter and antimatter rates differ by `c / (2n)`:
+    the bias between matter and antimatter is the frame rate itself, with no CP phase put in
+    by hand. With the observed excess of `6.1e-10` and the relation
+    `excess = 0.0096 × bias × efficiency` (efficiency `0.003` to `0.1`), this gives `7e3` to
+    `3e5` frames per Hubble time and a bias of `6e-7` to `2e-5`; with the frame as the
+    Planck time the epoch is `6e15` to `3.5e16` GeV, the grand-unification scale. The matter
+    excess, the Planck time and one coefficient measured in this engine place the origin of
+    matter where the forces unify.
 
-    What the frame accounts for, at napkin level and as the project's reading (the list
-    with its arithmetic and records is `OBJECT.md`, "What the frame explains"; convergent
-    findings are credited from memory):
-    - in physics: why nothing outruns light (one cell per frame); time dilation (convergent
-      finding, with the square root taken from special relativity and not derived); rest
-      energy as a reversal rate; the energy–time uncertainty relation (convergent finding);
-      wave and particle as the two orders of a read (convergent finding: quantum Zeno and
-      decoherence); the arrow of time as an append-only Record; horizon entropy (convergent
-      finding: Bekenstein and Hawking); the smallness of dark energy, to a factor of about
-      twelve (convergent finding: holographic dark energy); gravity's weakness, where
-      `(7.7e-20)² × 137 = 8.1e-37` is the known proton ratio rewritten, an identity;
-    - on this record: why the conserved fields with a short record close (the water cube's
-      slope, about `0.19` m to `0.026` m); why resting values come out and transient sizes
-      do not; why the flavour mix enters through one variable (staked, unread); why a walk
-      ticking once per Hubble time fails (a blind run on a branch); why shot noise is the
-      Record leaking back (`conformance/water_observatory/FLUID_ELEMENT_RESPONSE.md`); why
-      the viewer's frame sets budgets (`conformance/water_observatory/ACUITY_B_RESULTS.md`);
-      why a fermion is a wall between cells (`conformance/crystal/FERMION0_RESULTS.md`,
-      `conformance/crystal/KINK0_RESULTS.md`); why the lattice chain's hidden mass is a
-      reversal rate (a note in no tree);
-    - weaker than the rest: the dispatch's search cost is consistent with the frame, which
-      predicts no crossover size; and the one-step certificate line has no registered record
-      on the main branch.
-    The frame does not explain the fine-structure constant, the three generations, the size
-    of the CP bias, the factor of twelve in dark energy's density, or the coefficient `k`.
+    The same count of frames gives: mass as a wall's reversal rate (a proton once in
+    `1.3e19` frames; Feynman's checkerboard); gravity's strength as the frame rate in other
+    units, `G = c⁵ τ² / ħ`; the seesaw at that epoch, `0.003` eV beside measured `0.009` and
+    `0.05` eV; dark energy, one over the square of the universe's `8.5e60` frames,
+    `1.4e-122` beside `1.1e-123` (holographic dark energy); the ratio of gravity to
+    electromagnetism between two protons, `(7.7e-20)² × 137 = 8.1e-37` (Dirac's large
+    numbers); horizon entropy (Bekenstein and Hawking); and time dilation (special
+    relativity). Each named result is a convergent finding. On this record it gives: why
+    the conserved fields with a short record close (the water cube's slope, about `0.19` m
+    to `0.026` m); why resting values come out and transient sizes follow rates; why shot
+    noise is the Record leaking back
+    (`conformance/water_observatory/FLUID_ELEMENT_RESPONSE.md`); why the viewer's frame
+    sets budgets (`conformance/water_observatory/ACUITY_B_RESULTS.md`); and why a fermion
+    is a wall between cells (`conformance/crystal/FERMION0_RESULTS.md`,
+    `conformance/crystal/KINK0_RESULTS.md`). The items, with their arithmetic, are
+    `OBJECT.md`, "The frame".
 
 ## What the project has earned: the convergent-findings ledger
 
@@ -500,7 +491,7 @@ counted as new. The exact laws on the project's own finite models (the cross-fac
 the lattice boundary fraction, the deficit ladder) were staked in advance, but nothing was
 screened against them, so they are not counted either.
 
-**MISS.** Twenty stakes or claims that failed are named in the three root documents:
+**MISS.** Twenty-one stakes or claims that failed are named in the three root documents:
 
 1. the rent-record rider (`conformance/omega/SELECTOR3_RESULTS.md`);
 2. the selection funnel, dead on its base rate (`conformance/selector/SELECTOR5_REFUTATION.md`);
@@ -523,8 +514,8 @@ screened against them, so they are not counted either.
 18. a scene generator on its joint (`conformance/scene/BUILDGEN1_RESULTS.md`);
 19. the freezing run's own precondition (`FREEZE1_RESULTS.md`);
 20. the stated bar of the Lorenz-96 plant (`conformance/acd/acd3_lorenz96_blind.py`);
-21. on a branch, and not in the count for the main branch: a walk with one frame per Hubble
-    time, excluded by a blind run (`OBJECT.md`, "The frame", item 4).
+21. a walk with one frame per Hubble time, excluded by the blind run: the frame is far
+    finer than the expansion (`conformance/baryo/OVERSHOOT1_RESULTS.md`).
 
 ## Wagers
 

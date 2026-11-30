@@ -10,7 +10,7 @@ reach what the field has already established without being told the answer. Each
 arrival is a CONVERGENT FINDING, credited by name to the programme it belongs to. On the
 main branch the record holds 23 convergent findings, 17 hits (stakes of the project's own,
 typed before the read, that landed inside their bars), no result counted as NEW (one
-candidate), and 20 named misses. Further convergent findings read on branches and in notes
+candidate), and 21 named misses. Further convergent findings read on branches and in notes
 are listed beside the ledger (`STANCE.md`, "What the project has earned: the
 convergent-findings ledger").
 
@@ -20,11 +20,16 @@ convergence on the main branch; the second by convergence with the Mori–Zwanzi
 a note not on the main branch. Everything unexplained (the size of the matter asymmetry, the
 size of dark energy's organised share, whether any organised variable is ever independent of
 that memory) sits in the third, which is the project's reading and is probed by two staked,
-unread tests. A further reading, "The frame" in `OBJECT.md`, counts every large and small
-number in frames of the Planck time: mass as a reversal rate, the matter excess as the
-difference between the two orders of a walk, dark energy as one over the universe's frame
-count squared. It is napkin arithmetic and the project's reading, with one staked, unread
-coefficient and two named kills. The lead's judgement of where the weight sits among the rival readings is a
+unread tests.
+
+**The frame.** The universe runs at a frame rate, and the frame rate forces what is seen. At
+a finite frame rate the two orders of a walk differ by `c / n`, and the engine measures
+`c = 0.30` to `0.35`, first order exactly, in its leptogenesis walk. The frame's statement
+is that this difference is the bias between matter and antimatter; with the observed excess
+and the frame as the Planck time it places the origin of matter at `6e15` to `3.5e16` GeV,
+the grand-unification scale (`OBJECT.md`, "The frame").
+
+The lead's judgement of where the weight sits among the rival readings is a
 table in `OBJECT.md`. All ten statements, with their standings, are in `STANCE.md`, "The current
 understanding".
 

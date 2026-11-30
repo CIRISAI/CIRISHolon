@@ -22,7 +22,7 @@
   "63b8bceeb04d0b5b74da6d0f4abd085e57927e34ee005e6bc4eeb573475f85d9": "standard/registry/twin.ocean_and_atmosphere.json",
   "663677660f1addb0c743373eb8e60fa23cd2ff65a95c075f2ffe89cdac80693e": "standard/registry/tiers.fluid_element.json",
   "6681644f8914e5ac6cf4d0fd713e5a4cc1e837b9e714d53e7be0aafe63c7da95": "standard/registry/sandbox.landscape.json",
-  "6a7d1e47662e0e3e916113f759fe67f625fbc52063134a3e0a8c31595b62490f": "standard/tools/holonc.py",
+  "6745a9ea6e5bce35b72018961f233241dbbfc9b8eeff171eb2e2656affc0d8fb": "standard/registry/cosmos.frame.json",
   "6b99434088892dc91b9bd66407dedcb014c0b8aa5c5f8667da2cf30c6acd43a6": "standard/registry/ladder.local_group.json",
   "73fa3a5e627923172a73987b4062cdd3f25ee90925b91c06e453f6b947c55eee": "standard/registry/twin.wm_power.json",
   "7f75858157308630a5de1f5b7326b854d20ec49975090515dc50595bda8b2a28": "standard/registry/qvm.dispatch.json",
@@ -37,6 +37,7 @@
   "b2fee00b94e34a6828efe903f585a1bf541f27a10dcb96057fa6cf4e2dc749b6": "standard/registry/sectors.slow_shell_coordinate.json",
   "b9a0b9aa143a1b22b4e26efb298228e1ef0ade46feb3fa3758414d532cac7f21": "standard/registry/sectors.hbond_network.json",
   "bd56306bfc8675069e6e91b0eaad6f95fe7cb3999fbfc465f548a9cd7c033263": "standard/registry/qvm.bit_planes.json",
+  "c2ebacbf2c6a9c462fb9aca209cdf3e086478a5ed5ccd1a045b31c551a5a1bf9": "standard/tools/holonc.py",
   "c5c4d3628958f81f5ba9b0ff6747caabc99be02daa8043ed47c1e32e0363caff": "standard/registry/ladder.ground.json",
   "c8e4aed98d8b4fc393f06062045a08d842b74e4027a5b6f5514d43c8d44cce49": "standard/registry/tiers.continuum.json",
   "d37a21633b72e6d1cc4073b98cea037e11073b2b75153f7d8988d1eb9d401ba5": "standard/registry/air.json",
@@ -68,8 +69,8 @@
    "declaration": "b9a0b9aa143a1b22b4e26efb298228e1ef0ade46feb3fa3758414d532cac7f21",
    "evidence_refs": [
     "38ba2589da93d3954b642fa0f6c8afb95c6126e9a2c3b9450fbcca631bf2b6bc",
-    "6a7d1e47662e0e3e916113f759fe67f625fbc52063134a3e0a8c31595b62490f",
     "b9a0b9aa143a1b22b4e26efb298228e1ef0ade46feb3fa3758414d532cac7f21",
+    "c2ebacbf2c6a9c462fb9aca209cdf3e086478a5ed5ccd1a045b31c551a5a1bf9",
     "f6aef8612d6f8ec57a00a7adfa8a2868af5895983a059196e1dc59a30c1f2ebd"
    ],
    "body": {
@@ -97,8 +98,8 @@
    "evidence_refs": [
     "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6",
     "38ba2589da93d3954b642fa0f6c8afb95c6126e9a2c3b9450fbcca631bf2b6bc",
-    "6a7d1e47662e0e3e916113f759fe67f625fbc52063134a3e0a8c31595b62490f",
     "b9a0b9aa143a1b22b4e26efb298228e1ef0ade46feb3fa3758414d532cac7f21",
+    "c2ebacbf2c6a9c462fb9aca209cdf3e086478a5ed5ccd1a045b31c551a5a1bf9",
     "f6aef8612d6f8ec57a00a7adfa8a2868af5895983a059196e1dc59a30c1f2ebd"
    ],
    "body": {
@@ -123,7 +124,7 @@
     "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6",
     "38ba2589da93d3954b642fa0f6c8afb95c6126e9a2c3b9450fbcca631bf2b6bc",
     "566298919556991083fd98fa28de36b30472febf01b7c2ae735f1eb3cd585ad1",
-    "6a7d1e47662e0e3e916113f759fe67f625fbc52063134a3e0a8c31595b62490f"
+    "c2ebacbf2c6a9c462fb9aca209cdf3e086478a5ed5ccd1a045b31c551a5a1bf9"
    ],
    "body": {
     "bound": [
@@ -146,8 +147,8 @@
    "evidence_refs": [
     "15bf5e92676260b27a8ece683555e77a3dd65672e844589d949a8dde299dd1e9",
     "38ba2589da93d3954b642fa0f6c8afb95c6126e9a2c3b9450fbcca631bf2b6bc",
-    "6a7d1e47662e0e3e916113f759fe67f625fbc52063134a3e0a8c31595b62490f",
-    "b2fee00b94e34a6828efe903f585a1bf541f27a10dcb96057fa6cf4e2dc749b6"
+    "b2fee00b94e34a6828efe903f585a1bf541f27a10dcb96057fa6cf4e2dc749b6",
+    "c2ebacbf2c6a9c462fb9aca209cdf3e086478a5ed5ccd1a045b31c551a5a1bf9"
    ],
    "body": {
     "bound": [
@@ -171,7 +172,7 @@
     "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6",
     "38ba2589da93d3954b642fa0f6c8afb95c6126e9a2c3b9450fbcca631bf2b6bc",
     "663677660f1addb0c743373eb8e60fa23cd2ff65a95c075f2ffe89cdac80693e",
-    "6a7d1e47662e0e3e916113f759fe67f625fbc52063134a3e0a8c31595b62490f",
+    "c2ebacbf2c6a9c462fb9aca209cdf3e086478a5ed5ccd1a045b31c551a5a1bf9",
     "f2feaecd456b7d782f8225c389253daf10284b46b8cb5289766b06d99024dae0"
    ],
    "body": {
@@ -201,7 +202,7 @@
     "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6",
     "38ba2589da93d3954b642fa0f6c8afb95c6126e9a2c3b9450fbcca631bf2b6bc",
     "663677660f1addb0c743373eb8e60fa23cd2ff65a95c075f2ffe89cdac80693e",
-    "6a7d1e47662e0e3e916113f759fe67f625fbc52063134a3e0a8c31595b62490f"
+    "c2ebacbf2c6a9c462fb9aca209cdf3e086478a5ed5ccd1a045b31c551a5a1bf9"
    ],
    "body": {
     "bound": [

@@ -5,6 +5,7 @@
 | id | name | status | standing | step | stands on | views: consumer (budget) | certificate | answer | declaration sha256 |
 |---|---|---|---|---|---|---|---|---|---|
 | `air` | the air | catalogue | medium | static | nothing | transmittance: holon_draw (1 level); inscatter: holon_draw (1 level) | none | holds | `d37a21633b72e6d1…` |
+| `cosmos.frame` | the universe as a grid of frames | wager | recorded | declared | ladder.cosmic_web (context) | none | none | holds | `6745a9ea6e5bce35…` |
 | `cosmos.ledger_wager` | the cosmological rung | wager | recorded | declared | nothing | none | none | holds | `f2e84a497aa628ee…` |
 | `ladder.atoms` | hydrogen, atom by atom | simulated | rung | computed | ladder.nucleus (shared_edge) | picture: holon_draw (1 px) | none | holds | `da05498a1b8de9c6…` |
 | `ladder.baryon` | below the nucleus: a baryon on a chain | simulated | rung | computed | ladder.sea (shared_edge) | picture: holon_draw (1 px) | none | holds | `d5713843271c6fc7…` |
@@ -65,13 +66,16 @@
 | `twin.wm_presence` | the twin's layer wm-presence | catalogue | rung | static | nothing | picture: twin_page | none | holds | `4c8e95834171724c…` |
 | `twin.wm_uneven` | the twin's layer wm-uneven | catalogue | rung | static | nothing | picture: twin_page | none | holds | `1baa524a40fb95e7…` |
 
-60 declarations: 9 catalogue, 4 declared, 7 illustration, 15 measured, 24 simulated, 1 wager.
+61 declarations: 9 catalogue, 4 declared, 7 illustration, 15 measured, 24 simulated, 2 wager.
 
 ## Owed
 
 - `air`: The evaluator: the two integrals along a ray, in an engine of this repository. Nothing draws the air yet, so the renderer named here reads nothing today.
 - `air`: The display transform (exposure, tone map, transfer function) under which a display level is defined.
 - `air`: A bound certificate for each view. Until they exist the status stays catalogue and nothing is claimed of any picture.
+- `cosmos.frame`: The closed form t = (2N/3) atanh(n/N), n/N = tanh(3t / 2N), and the figures that follow from it are the project lead's statement of 2026-11-29 and are in no root document; they were recomputed (awk) to the digits given and agree. Until the form is written in OBJECT.md the figures under parameters cite the lead's statement, which nothing here checks.
+- `cosmos.frame`: The root documents state the horizon's area as about 7e121 cells (OBJECT.md, The frame, item 6; TIERS.md section 4): that is n squared, the radius squared, with no factor of pi. This declaration states the final horizon's area as 4 pi N^2 and the Record's capacity as pi N^2 (one quarter of the area, in cell areas, after Bekenstein and Hawking), 3.3e122 at N and 2.3e122 at n today. The two counts differ by a factor of about 3 today; which one the Record's capacity is, is for the root documents to say.
+- `cosmos.frame`: The kill above is this declaration's own, stated on 2026-11-29: the root documents carry no dated kill for the frame, only the blind run's exclusion of one frame per Hubble time (STANCE.md, item 21 of the MISS list).
 - `cosmos.ledger_wager`: What 'DESI DR3 fires' means: the threshold is not stated anywhere in this repository. Until it is, this kill points at a condition held elsewhere.
 - `cosmos.ledger_wager`: TIERS.md section 4, as merged 2026-11-29, now says DESI DR3 can neither kill nor support the wager at the Landauer size and that the one-portion ledger's sharpest kill does not apply to two portions; its live kill is the STAKED, UNREAD bound on the equation of state's departure from a constant (about 0.03). The kill text above predates that and is kept as dated; reconciling it is the owner's.
 - `ladder.earth_moon`: The ground rung is of no particular place and the Earth rung is the Earth. They meet only when no host draws the band between them; with a host (the CEWP twin) the host's globe stands there, and its sun replaces the almanac's. Only the unhosted ladder is declared and checked.

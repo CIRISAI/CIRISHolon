@@ -386,7 +386,12 @@ cites, and a result that lives on a branch or in a note is marked where it is us
     `0.05` eV; the cosmological constant, `3 / N² = 2.850e-122` in Planck units with
     `N = 1.026e61` the horizon's final size in cells, and the dark-energy fraction,
     `(n / N)² = 0.8276² = 0.685` with `n = 8.492e60` the horizon in cells; the Record's
-    capacity, `π N² = 3.307e122` (Gibbons and Hawking); the ratio of gravity to
+    capacity, `π N² = 3.307e122` (Gibbons and Hawking); `N` itself, `1.024e61` from the flat
+    Friedmann equation and the matter the frame counts, and `N × n* = 0.0201 (M_Planck / v)⁴
+    = 4.883e65` from the seesaw mass at the epoch, `2.24` meV, with `N = 1.026e61` at
+    `n* = 4.76e4` (`conformance/omega/DERIVE_N_NOTE.md`; the scale coincidence is Fardon,
+    Nelson and Weiner's); `N` in atomic units, `N (m_p / M_Planck)² (m_e / M_Planck) = 2.54`
+    (Dicke; Carr and Rees); the photons in the Hubble sphere, `4.448e87`; the ratio of gravity to
     electromagnetism between two protons, `(7.7e-20)² × 137 = 8.1e-37` (Dirac's large
     numbers); horizon entropy (Bekenstein and Hawking); and time dilation (special
     relativity). Each named result is a convergent finding. On this record it gives: why

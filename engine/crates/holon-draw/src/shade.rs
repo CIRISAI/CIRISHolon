@@ -761,7 +761,7 @@ mod tests {
         let (l, t) = (1e-3, 300.0);
         assert!(close(planck(l, t) / (2.0 * c * k * t / l.powi(4)), 1.0, 1e-2));
         // Planck at 500 nm, 5800 K, to the constants: 2 h c^2 / l^5 / (exp(h c / l k T) - 1)
-        let (h, l, t) = (6.62607015e-34, 500e-9, 5800.0);
+        let (h, l, t): (f64, f64, f64) = (6.62607015e-34, 500e-9, 5800.0);
         let want = 2.0 * h * c * c / l.powi(5) / ((h * c / (l * k * t)).exp() - 1.0);
         assert!(close(planck(l, t) / want, 1.0, 1e-9));
     }

@@ -108,3 +108,30 @@ Exact integers only. Exhaustive: coloured sub-multisets satisfying conditions 4 
 indexed by their (1, 2, 3, parity) vector; colourless sub-multisets are enumerated depth first in canonical
 order (non-decreasing field index, so no relabelling is counted twice) and each looks up the coloured
 partner that cancels it. The state bound is the only cut.
+
+---
+
+## CORRECTION and amendment, 2026-11-30, after the first arm-A run and before any further run
+
+**What the run showed.** S1 as staked is a miss. The smallest R2 solution has **14 states, not 15**, and there
+are twelve of them (R3 gives the same twelve). They are the sets
+`(1,2,0) + (3bar,2,0) + (3,1,y) + (3,1,-y)` for `y6 = 1..6`, and the colour-swapped twelve-fold family
+`(1,2,0) + (3,2,0) + (3bar,1,y) + (3bar,1,-y)`. Every one passes all six conditions: the two coloured
+singlets have equal and opposite hypercharge (so U(1)^3, gravity and SU(3)^2 U(1) cancel between them), the
+coloured doublet at `Y = 0` supplies the SU(3)^3 cancellation, the lone `Y = 0` doublet makes the doublet count
+`3 + 1 = 4`, even. They are chiral by the stake's rule (no field with its conjugate present). They carry
+hypercharge only on colour singlets of the weak group, and their doublets carry none. At 15 states the run
+finds exactly four sets, and they are the orbit of the generation (S1's uniqueness half holds at 15).
+S1 is therefore recorded as: **miss on size (a named 14-state family exists), hit on uniqueness at 15.**
+
+**Amendment, a fourth reading, written after seeing the result and labelled so.**
+
+- **R4, a field charged under all three factors.** R2 plus: some field is a colour triplet or anti-triplet,
+  a weak doublet, and has `y6 != 0` (a field of the kind `Q` is). This excludes the 14-state family, whose
+  doublets all have `y6 = 0`.
+- The choice of R4 was made after the R2 result. It is not a blind stake and its verdict is reported as a
+  post-run reading beside, not in place of, the S1 miss.
+- R4 stake: the smallest R4 solution has 15 states, the 15-state R4 solutions are exactly the four-set orbit
+  of the generation, and there is none below 15. Plants P0 to P3 are unchanged and run on R2 as before.
+- A cross-check added to the tests: the colour-sector-split search is compared with a naive enumeration of
+  every chiral multiset on a small alphabet (bound 2, up to 8 states).

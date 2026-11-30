@@ -964,3 +964,78 @@ mod tests {
         assert_eq!((b.count, b.best), (315_057_600, (81, 256)));
     }
 }
+
+// ================================================================== STABFID-6B extension ====
+//
+// STUB (signatures for `tests/stabfid6b.rs`): the exact `Z[i]`-vector certifier of G3, the two
+// enumerations of G2 and the canonicalisation modulo global phase.
+
+pub use crate::stabalign::Zi;
+
+/// The stabilizer states of `n` qubits as canonical phase vectors: state `s` has amplitudes
+/// `2^{-k_s/2} i^{ph[s*dim + x]}` at `x` where `ph != 4`, and `0` where `ph == 4`; the first
+/// present amplitude has exponent `0` (canonical modulo global phase).
+#[derive(Clone, Debug)]
+pub struct StabTable {
+    pub n: usize,
+    pub k: Vec<u8>,
+    pub ph: Vec<u8>,
+}
+
+impl StabTable {
+    pub fn dim(&self) -> usize {
+        todo!()
+    }
+    pub fn len(&self) -> usize {
+        todo!()
+    }
+    pub fn is_empty(&self) -> bool {
+        todo!()
+    }
+    pub fn row(&self, s: usize) -> &[u8] {
+        todo!()
+    }
+    pub fn from_rows(n: usize, rows: Vec<Vec<u8>>) -> StabTable {
+        todo!()
+    }
+    pub fn sorted_keys(&self) -> Vec<Vec<u8>> {
+        todo!()
+    }
+    pub fn filter(&self, keep: &[bool]) -> StabTable {
+        todo!()
+    }
+}
+
+pub fn canonical_phases(ph: &[u8]) -> Vec<u8> {
+    todo!()
+}
+pub fn enumerate_a(n: usize) -> StabTable {
+    todo!()
+}
+pub fn enumerate_b(n: usize) -> StabTable {
+    todo!()
+}
+pub fn tables_equal_mod_phase(a: &StabTable, b: &StabTable) -> bool {
+    todo!()
+}
+pub fn zi_norm(v: &[Zi]) -> i128 {
+    todo!()
+}
+pub fn overlap_z(v: &[Zi], t: &StabTable, s: usize) -> (i64, i64) {
+    todo!()
+}
+/// `(F as (num, den) reduced, index of an argmax state)`.
+pub fn max_fidelity(v: &[Zi], t: &StabTable) -> ((u128, u128), usize) {
+    todo!()
+}
+/// Every state has `p_s < tn/td`, exactly.
+pub fn certified_below(v: &[Zi], t: &StabTable, tn: u128, td: u128) -> bool {
+    todo!()
+}
+pub fn certified_below_quarter(v: &[Zi], t: &StabTable) -> bool {
+    todo!()
+}
+/// The states `s` with `p_s >= tn/td` against `v`, as a keep-mask (`true` = not removed).
+pub fn keep_mask_below(v: &[Zi], t: &StabTable, tn: u128, td: u128) -> Vec<bool> {
+    todo!()
+}

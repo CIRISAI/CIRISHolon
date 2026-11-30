@@ -106,6 +106,15 @@ pub const DRY_FILM_M: f32 = 5.0;
 /// the old 480 m cap (which silently destroyed mass once a 500 m column boiled) cannot bind.
 pub const COLUMN_CAP_M: f32 = 2.0 * EQ_DEPTH_M;
 
+/// Round a phase-change transfer DOWN to a multiple of 2^-14 m. Column values are f32 below 1024 m,
+/// so their spacing is at most 2^-14; a transfer that is a multiple of it is added to one column
+/// and taken from the other EXACTLY, and the ledger gains nothing from f32 rounding. (Measured
+/// before: 5.2e-3 Mt, 10 ppm, accumulated while columns evaporated.)
+#[inline]
+fn exact_transfer(t: f32) -> f32 {
+    (t.max(0.0) * 16384.0).floor() / 16384.0
+}
+
 /// Exact associative/commutative holon ledger (`holon::mesh` lesson):
 /// Every fine cell, every dynamic coarse `b × b` holon shard, and the global parent cube
 /// carry the EXACT SAME ledger type — so folding children into parents via `merge` costs
@@ -1672,7 +1681,7 @@ impl KmWorld {
                         if !self.adiabatic_zero_drag {
                             if !supercrit && nt > t_boil && nh > DRY_FILM_M {
                                 let superheat = ((nt - t_boil) * (1.0 / 65.0)).max(if near_tp { 0.12 } else { 0.0 });
-                                let evap = (dt * superheat * 2.5).min(nh - DRY_FILM_M);
+                                let evap = exact_transfer((dt * superheat * 2.5).min(nh - DRY_FILM_M));
                                 let nh_new = nh - evap;
                                 let actual = nh - nh_new;
                                 nh = nh_new;
@@ -1682,7 +1691,7 @@ impl KmWorld {
                                 }
                             } else if !supercrit && nt > t_melt + 16.0 && nh > DRY_FILM_M {
                                 let warm_ev = ((nt - (t_melt + 16.0)) * (1.0 / 160.0)).min(0.6);
-                                let evap = (dt * warm_ev * 0.08).min(nh - DRY_FILM_M);
+                                let evap = exact_transfer((dt * warm_ev * 0.08).min(nh - DRY_FILM_M));
                                 let nh_new = nh - evap;
                                 let actual = nh - nh_new;
                                 nh = nh_new;
@@ -1906,7 +1915,7 @@ impl KmWorld {
                             if !self.adiabatic_zero_drag {
                             if !supercrit && below_tp && n_ih > 0.05 && nt > t_boil {
                                 let sub_drive = ((nt - t_boil) * (1.0 / 35.0)).max(0.05);
-                                let sub = (dt * sub_drive * 1.4).min(n_ih).min(nh - DRY_FILM_M).max(0.0);
+                                let sub = exact_transfer((dt * sub_drive * 1.4).min(n_ih).min(nh - DRY_FILM_M).max(0.0));
                                 let nh_new = nh - sub;
                                 let actual = nh - nh_new;
                                 n_ih = (n_ih - actual).max(0.0);
@@ -1915,7 +1924,7 @@ impl KmWorld {
                                 nt = (nt - actual * 2.5).max(150.0);
                             } else if !supercrit && nt > t_boil && nh > DRY_FILM_M && (n_ih < 0.1 || near_tp) {
                                 let superheat = ((nt - t_boil) * (1.0 / 65.0)).max(if near_tp { 0.12 } else { 0.0 });
-                                let evap = (dt * superheat * 2.5).min(nh - DRY_FILM_M);
+                                let evap = exact_transfer((dt * superheat * 2.5).min(nh - DRY_FILM_M));
                                 let nh_new = nh - evap;
                                 let actual = nh - nh_new;
                                 nh = nh_new;
@@ -1930,7 +1939,7 @@ impl KmWorld {
                                 self.hu_next[k] += hash * nh * superheat * 1.5;
                             } else if !supercrit && nt > t_melt + 16.0 && nh > DRY_FILM_M && n_ih < 0.1 {
                                 let warm_ev = ((nt - (t_melt + 16.0)) * (1.0 / 160.0)).min(0.6);
-                                let evap = (dt * warm_ev * 0.08).min(nh - DRY_FILM_M);
+                                let evap = exact_transfer((dt * warm_ev * 0.08).min(nh - DRY_FILM_M));
                                 let nh_new = nh - evap;
                                 let actual = nh - nh_new;
                                 nh = nh_new;

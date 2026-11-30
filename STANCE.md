@@ -158,8 +158,9 @@ Each item names its kill.
 
 *Scope, narrower than the section above: these are NOT exact finite models. The carrier is a
 minimal-basis (STO-3G) water on classical nuclei at an IMPOSED density; closure is
-statistical over staked windows with declared budgets; the law's gap to MB-pol is 3.4× its
-own error (`COMPARE0_RESULTS.md`). Records are in `conformance/water_observatory/` unless a
+statistical over staked windows with declared budgets; MB-pol stands `7.06` mHa from the exact answer of the
+minimal-basis Hamiltonian, 3.4× the served law's own in-sample error against that answer,
+`2.10` mHa (`COMPARE0_RESULTS.md`). Records are in `conformance/water_observatory/` unless a
 path is given.*
 
 - **A liquid whose structure lands in experimental bands on pre-committed predictions, three

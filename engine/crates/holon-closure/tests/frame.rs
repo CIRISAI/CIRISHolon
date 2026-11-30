@@ -207,3 +207,66 @@ fn refusals() {
     assert!(frames_per_hubble_time_at(0.0, 106.75).is_err());
     assert!(order_bias(0.3, 0.0).is_err());
 }
+
+// ---- the two ends joined (OBJECT.md "The frame", DERIVE_N_NOTE.md "The seesaw chain") ----
+//
+// Expected values are the documents' own figures, worked there by hand: `N x n* = 4.883e65`,
+// `n* = 4.76e4` at `N = 1.026e61`, the epoch temperature `1.35e16` GeV, and the seesaw mass
+// `2.24` meV. The electroweak scale is `v = 174` GeV and `g* = 106.75`, as the existing epoch
+// tests use.
+
+#[test]
+fn the_joining_product_is_fixed_by_the_electroweak_scale() {
+    let p = joining_product(ELECTROWEAK_V_GEV, G_STAR_SM).unwrap();
+    close(p, 4.883e65, 1e-3, "N x n*");
+    // it goes as v to the minus four: doubling v divides it by sixteen
+    let p2 = joining_product(2.0 * ELECTROWEAK_V_GEV, G_STAR_SM).unwrap();
+    close(p / p2, 16.0, 1e-12, "v^-4");
+}
+
+#[test]
+fn the_origin_count_follows_from_the_end_count() {
+    let n_star = n_star_for(uni().n_final(), ELECTROWEAK_V_GEV, G_STAR_SM).unwrap();
+    close(n_star, 4.76e4, 2e-3, "n*");
+    // and the epoch it names is the document's: 1.35e16 GeV
+    close(epoch_temperature_gev(n_star, G_STAR_SM).unwrap(), 1.35e16, 2e-3, "T*");
+    // the product of the two ends is the joining product, to the last digit
+    close(n_star * uni().n_final(), joining_product(ELECTROWEAK_V_GEV, G_STAR_SM).unwrap(), 1e-12, "n* N");
+}
+
+#[test]
+fn the_seesaw_mass_at_the_epoch_is_dark_energys_scale() {
+    let n_star = n_star_for(uni().n_final(), ELECTROWEAK_V_GEV, G_STAR_SM).unwrap();
+    let m_ev = seesaw_mass_ev(n_star, ELECTROWEAK_V_GEV, G_STAR_SM).unwrap();
+    close(m_ev, 2.24e-3, 3e-3, "seesaw mass in eV (2.24 meV)");
+    // rho_Lambda^(1/4) from the engine's own density, in eV: the same number, within the
+    // document's rounding. Planck mass in eV times (density in Planck units)^(1/4).
+    let rho = dark_energy_density_planck(uni().n(), OL).unwrap();
+    close(rho.powf(0.25) * PLANCK_MASS_GEV * 1.0e9, 2.2404e-3, 2e-3, "rho_Lambda^(1/4)");
+}
+
+#[test]
+fn the_joining_functions_refuse_what_is_out_of_domain() {
+    assert!(joining_product(0.0, G_STAR_SM).is_err());
+    assert!(joining_product(-174.0, G_STAR_SM).is_err());
+    assert!(joining_product(174.0, 0.0).is_err());
+    assert!(joining_product(f64::NAN, G_STAR_SM).is_err());
+    assert!(n_star_for(0.0, 174.0, 106.75).is_err());
+    assert!(n_star_for(-1.0, 174.0, 106.75).is_err());
+    assert!(seesaw_mass_ev(0.0, 174.0, 106.75).is_err());
+    assert!(seesaw_mass_ev(4.76e4, 0.0, 106.75).is_err());
+    assert!(seesaw_mass_ev(f64::INFINITY, 174.0, 106.75).is_err());
+}
+
+#[test]
+fn the_summary_rows_are_the_registrys_twenty_one_in_order() {
+    let rows = uni().summary().rows();
+    let names: Vec<&str> = rows.iter().map(|r| r.0).collect();
+    assert_eq!(names.len(), 21);
+    assert_eq!(&names[..4], ["h0", "omega_lambda", "cell", "frame"]);
+    assert_eq!(names[20], "dark_energy_density_planck");
+    let get = |n: &str| rows.iter().find(|r| r.0 == n).unwrap().1;
+    close(get("n_final"), 1.026028e61, 1e-6, "n_final row");
+    close(get("record_written_fraction"), 0.685, 1e-3, "written fraction row");
+    close(get("age_gyr"), 13.796, 1e-3, "age row");
+}

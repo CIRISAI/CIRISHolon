@@ -35,7 +35,7 @@ fn main() {
         ("to_0999", s.to_0999_frames, "frames"),
         ("to_0999_gyr", s.to_0999_gyr, "Gyr"),
         ("n_frames_gyr", s.n_frames_gyr, "Gyr"),
-        ("record_capacity", s.capacity_cells, "cells"),
+        ("record_capacity", s.capacity_nats, "nats"),
         ("record_written_fraction", s.written_fraction, ""),
         ("lambda_cell_units", s.lambda_cell_units, "cell^-2"),
         ("lambda_per_m2", s.lambda_per_m2, "m^-2"),

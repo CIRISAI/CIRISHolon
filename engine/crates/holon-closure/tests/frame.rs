@@ -42,7 +42,7 @@ fn the_registry_numbers_at_h0_67_4_and_ol_0_685() {
     close(s.to_099_gyr, 17.1, 5e-3, "Gyr to 0.99 N");
     close(s.to_0999_gyr, 30.6, 5e-3, "Gyr to 0.999 N");
     close(s.n_frames_gyr, 17.53, 5e-3, "N frames in Gyr");
-    close(s.capacity_cells, 3.307e122, 1e-3, "record capacity");
+    close(s.capacity_nats, 3.307e122, 1e-3, "record capacity");
     close(s.written_fraction, 0.685, 1e-3, "record written fraction");
     close(s.cell_m, 1.616255e-35, 1e-12, "cell");
     close(s.frame_s, 5.391247e-44, 1e-12, "frame");

@@ -1952,3 +1952,19 @@ one pricing note. Records cited.*
   organised portion; the first build of `holon-baryo`; ANOMALY-1 redesigned with arm B
   (approved); the QVM's corrections after the lead's read.
 
+
+## CORRECTION 2026-11-29: three labels of `cosmos.frame`, no value changed
+
+The first freeze of `standard/registry/cosmos.frame.json` (declaration digest
+`09e552adc735518f505d3a5a14f6c173782dfc58d95df499ffafc579381000a7`) carried three wrong labels.
+(1) The Record's capacity `π N² = 3.307262e122` was labelled in cells; it is in nats, the
+horizon's entropy, a quarter of the horizon's area `4 π N²` in cell areas (the engine's
+`frame_summary` printed the unit, and `Summary.capacity_cells` named it). (2) The reversal
+figures were worded as a rate; they are the reversal amplitude per frame, `m / M_Planck`, and
+its coherent period in frames, not a probability or a rate of events. (3) The measured claim,
+the coefficient's maximum `0.294581`, was measured on the walk with a fixed count of frames per
+Hubble time (`edges_geo(n, 0)`: the frame width proportional to the age), not on a frame of one
+Planck time; its view and consumer now say so, which makes it a different claim key. The
+fixed-duration walk is owed (branch `baryo/const-tau-walk`), with no value predicted here.
+The plain text also now says what is put in: no CP phase; the two sectors are assigned opposite
+step orders (the CPT-consistent pairing), and which sector takes which order.

@@ -195,3 +195,8 @@ original `.cu` files are left untouched. Compile: `nvcc -O3 -arch=sm_89 -std=c++
 kernels and in the Python expansion (`int`, `Fraction`, Python big integers; `numpy` only where an overflow
 is impossible and said so). Device class: results are integers, device-independent (`M-DEVICE-CLASS` does not
 bite) but the run records the device name. Each numbered step is its own commit; this file is committed alone.
+
+## CORRECTION 2026-11-29 (appended; the lines above are unchanged)
+
+- Line 43 cites the alignment theorem of Bravyi et al. (arXiv:1808.00128) as "Theorem 3". It is **Theorem 5** (in both arXiv v1 and v2); Theorem 3 there is the lower bound on the stabilizer rank of `|H>`. Theorem 5: stabilizer-aligned states are multiplicative, and a non-aligned phi gives `F(phi (x) phi*) > F(phi) F(phi*)`.
+- No number, gate, bar or branch in this file changes.

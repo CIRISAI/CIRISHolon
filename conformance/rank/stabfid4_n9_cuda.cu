@@ -567,3 +567,9 @@ int main() {
            dt_total, (double)s9 / dt_total);
     return 0;
 }
+
+// CORRECTION 2026-11-29: the header above prints a wrong state count. The number of stabilizer
+// states on n qubits is |S_n| = 2^n * prod_{i=1..n} (2^i + 1), so |S_9| = 42,866,709,330,931,200
+// (not 169,289,679,595,212,800). The target of this file, |CCZ>^{(x)3}, has F_stab = 729/4096 =
+// (9/16)^3 (certified witness, branch B9-2). The record is conformance/rank/STABFID45_RESULTS.md
+// (verifier of record: STABFID45_RUST_RESULTS.md). The code above this block is unchanged.

@@ -278,6 +278,19 @@ else
 fi
 rm -f "$holon_log"
 
+# holon stabfid: the exact stabilizer-fidelity verifier of record for STABFID-45
+# (conformance/rank/STABFID45_RUST_RESULTS.md): exact Z[i] witness certification, the n-qubit
+# brute force by flats, the planted-corruption rejections, the |S_n| identity. The two
+# n = 5 / n = 6 exhaustive tests are #[ignore]d (release-only); this runs the unit suite and
+# refuses a run that reaches no test.
+n_stabfid=$(cargo test -q -p holon --lib stabfid -- --list 2>/dev/null | grep -c ': test$')
+[ "${n_stabfid:-0}" -gt 0 ] \
+  && ok "holon stabfid reaches $n_stabfid tests" \
+  || no "holon stabfid reaches 0 tests (gate 9's disease: passing without covering anything)"
+cargo test -q -p holon --lib stabfid 2>/dev/null >/dev/null \
+  && ok "holon stabfid: exact witness certification, plants rejected, |S_n| identity" \
+  || no "holon stabfid: exact witness certification, plants rejected, |S_n| identity"
+
 # holon-qasm: the stratified QASM simulator. The in-crate three-way tier
 # conformance (each cheap tier vs the statevector carrier, exact) plus
 # planted-mutation detection is the CI backbone of the QASM suite; the
@@ -544,6 +557,17 @@ n_hdl=$(cargo test -q -p holon-draw-ladder -- --list 2>/dev/null | grep -c ': te
 cargo test -q -p holon-draw-ladder 2>/dev/null >/dev/null \
   && ok "holon-draw-ladder: rungs tile the range, a pixel spans the same metres on every window, the hadron chain solves and steps" \
   || no "holon-draw-ladder: rungs tile the range, a pixel spans the same metres on every window, the hadron chain solves and steps"
+# The holon declaration, version 0 (standard/HOLON-DECL.md): the registry compiles; the engine's
+# ladder agrees with it in the name, unit, status and cuts of every rung and draws no rung that
+# is not declared, with the same marks, band, label and joins; every refusal of the vocabulary is
+# expected by a known-answer vector; and standard/HOLONS.md is what the registry generates. A
+# failure prints the compiler's reasons.
+rungs_tsv=$(mktemp)
+cargo run -q -p holon-draw-ladder --example rungs_dump 2>/dev/null > "$rungs_tsv" \
+  && { python3 ../standard/tools/holonc.py --ladder "$rungs_tsv" --vectors --check > "$rungs_tsv.out" 2>&1 || { cat "$rungs_tsv.out"; false; }; } \
+  && ok "holon declarations: the registry compiles, agrees with the engine's ladder, every refusal has a vector, HOLONS.md is fresh" \
+  || no "holon declarations: the registry compiles, agrees with the engine's ladder, every refusal has a vector, HOLONS.md is fresh"
+rm -f "$rungs_tsv" "$rungs_tsv.out"
 
 # 12. A CROSS-REFERENCE IS A WARRANT ONLY IF ITS TARGET EXISTS (team-lead's ruling,
 #     2026-08-24). Q10_PREREG.md §10 cites "M1-M6 carry over from Q9's brief unchanged" —

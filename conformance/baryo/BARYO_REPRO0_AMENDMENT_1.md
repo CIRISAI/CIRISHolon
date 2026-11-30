@@ -89,3 +89,20 @@ three-stage Gauss collocation rule, of the same family as T5's Radau method; the
 already says so. Independence of method is weaker than the title says. What stays independent
 is the code, the equations' transcription, the grid (fixed in `ln z` against adaptive steps)
 and the error estimate.
+
+---
+
+## CORRECTION 2026-11-29 (appended; the frozen text above is unchanged)
+
+This amendment lacked the header items the prereg audit requires. They are supplied here, in
+substance from `BARYO_REPRO0_AMENDMENT_2.md` (written after run 2). Nothing in this amendment's
+content, in the prereg, or in either run changes.
+
+- `witness: none (every stake is a comparison of two numerical integrations of the density-matrix equation, and no theorem in lean/CIRISHolon/ instantiates it; the prereg's gate G-X, Gauss against the exponential-midpoint rule, is evidence and not a Lean witness and agrees only where the midpoint rule is asymptotic, K = 10 and 20, so the large-K S1 corrected here is covered by this amendment's off-lattice finite-difference test)`
+- `misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-VOLUME-SCALE, M-COND-PROBE`
+  - `M-PLANT-OBS`: the off-lattice test failed on the old code and passed after the fix, on the instrument's own S1.
+  - `M-PLANT-SECTOR`: the plants are the prereg's own, each with carrier and sector, unchanged; this amendment adds none.
+  - `M-VOLUME-SCALE`: the audit's match is the word "off-lattice" (test points off T5's table); the grid is fixed in ln z and the instrument's own error estimate decides VOID.
+  - `M-COND-PROBE`: a false contact ("inside the 10^-6 figure" is a tolerance); no operator is applied after a step.
+
+Carrier and sector: the prereg's plants section carries each plant's carrier and sector. For S1 the carrier is the first-order slope at kappa = 0, nonzero in the washed-population part of the tangent equation, `R(Z1)`.

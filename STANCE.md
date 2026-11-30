@@ -249,7 +249,7 @@ The table of views, with each one's price and status, is `TIERS.md` §2. What it
   numbers. The alignment result is a computer-assisted proof for real 4-qubit Boolean phase
   states and real cubic phase states on at most 6 qubits; sweeps on states of at most three
   qubits are a CONVERGENT FINDING on the theorem of Bravyi et al. (2019): confirmation, with no open
-  territory tested.
+  territory tested. The exact search at `n = 9` (`|CCZ>^{⊗3}`, `729/4096`) and `n = 10` (`|K_5^(3)>^{⊗2}`, `1/4`, multiplicative) is banked in `conformance/rank/STABFID45_RESULTS.md`, Rust-verified in `STABFID45_RUST_RESULTS.md`.
 
 ## Toy checks and engineering artifacts
 

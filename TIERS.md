@@ -257,10 +257,13 @@ perturbation amplitude, against a survey hint several times larger; if the hint 
 reading is dead. The relation used is the known expansion–growth consistency relation (a
 note, not on the main branch), and no fit to data has been made.
 
-**The frame count.** Counted in frames of the Planck time the universe is `8.5e60` frames
-across; one over that squared is `1.4e-122`, and dark energy's density in Planck units is
-`1.1e-123`. The horizon's area, about `7e121` cells, is the capacity of the Record. This is a
-convergent finding with the holographic dark-energy relation (`OBJECT.md`, "The frame").
+**The lambda function.** In frame units the cosmological constant is `3 / N² = 2.850e-122`,
+with `N = 1.026e61` the horizon's final size in cells, and the dark-energy fraction is the
+square of how far the horizon has grown toward it, `(n / N)² = 0.8276² = 0.685`. In frames
+the two portions are these: the static portion is the fixed number `N`, and the organised
+portion is how much of the Record's capacity, `π N² = 3.307e122` (a convergent finding with
+Gibbons and Hawking), is written. What remains to calculate is `N` itself (`OBJECT.md`, "The
+frame").
 
 **Status.** WAGER, with no instrument. There is no live test on the background expansion.
 The perturbation channel (a portion that clumps with galaxies or avoids them changes the

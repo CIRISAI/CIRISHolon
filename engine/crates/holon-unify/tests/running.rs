@@ -175,6 +175,19 @@ fn run_report() {
             Err(e) => println!("mS {ms:.0e} tb {tb}: {e:?}"),
         }
     }
+    println!("m_S scan, tan beta 50 (secondary rows, no stake):");
+    for ms in [M_Z_GEV, 300.0, 500.0, 1.0e3, 1.5e3, 2.0e3, 3.0e3, 5.0e3, 1.0e4, 3.0e4, 1.0e5] {
+        let u = unification_scale(&Config::stake(ms)).unwrap();
+        println!("  mS {ms:>9.1}: M_U {:.4e}  1/aU {:.4}  D {:+.4}  {:?}", u.m_u, u.inv_u, u.d, classify(Some(&u)));
+    }
+    for edge in [EPOCH_GEV.1, EPOCH_GEV.0] {
+        let (mut lo, mut hi) = (M_Z_GEV.ln(), 1.0e6_f64.ln());
+        for _ in 0..60 {
+            let mid = 0.5 * (lo + hi);
+            if unification_scale(&Config::stake(mid.exp())).unwrap().m_u > edge { lo = mid } else { hi = mid }
+        }
+        println!("  M_U = {edge:.2e} at m_S = {:.4e} GeV", (0.5 * (lo + hi)).exp());
+    }
     let mut nc = Config::stake(3.0e3);
     nc.dr_conversion = false;
     let u = unification_scale(&nc).unwrap();
@@ -195,5 +208,5 @@ fn run_report() {
     println!("P-SM: M_U {:.4e} D {:+.4}; at 1.35e16 1/a = {:?}", u.m_u, u.d, st.inv);
     let mut sw = Config::stake(3.0e3);
     sw.swap_b12 = true;
-    println!("P-swap: {:?}", unification_scale(&sw).map(|u| u.m_u));
+    println!("P-swap: {:?}; 1/alpha at 1e16: {:?}", unification_scale(&sw).map(|u| u.m_u), run_two_loop(&sw, 1.0e16).map(|s| s.inv));
 }

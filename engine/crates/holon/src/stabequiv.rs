@@ -22,8 +22,8 @@
 //!
 //! # The decision
 //!
-//! Cheap exact invariants first ([`invariants`]): the multiset of term dimensions, the multiset
-//! of `|⟨s_i|s_j⟩|²` (Gram moduli), the multiset of `|c_i|²`, all as exact integers. If they
+//! Cheap exact invariants first ([`invariants`]): the multiset of `|⟨s_i|s_j⟩|²` (Gram moduli), the multiset of `|c_i|²`, all as exact integers. (The multiset of term dimensions is NOT one: a Hadamard on a copy changes a
+//! term's dimension, so it cannot separate classes; it is reported only.) If they
 //! differ the answer is NOT EQUIVALENT with no search. If they agree, [`find_equivalence`]
 //! searches the whole group (bound: 92 160 elements; for each, one image of one term, looked
 //! up in the other set, and a full check on a hit) and returns an element that is then verified
@@ -174,14 +174,6 @@ pub fn find_equivalence(a: &[Stab], b: &[Stab]) -> Option<GroupElt> {
     if a.len() != b.len() || a.is_empty() {
         return None;
     }
-    let dims = |t: &[Stab]| {
-        let mut d: Vec<u8> = t.iter().map(|s| s.k).collect();
-        d.sort();
-        d
-    };
-    if dims(a) != dims(b) {
-        return None;
-    }
     let n = a[0].n as usize;
     let bset: HashSet<&Stab> = b.iter().collect();
     let target = sorted(b);
@@ -222,7 +214,8 @@ pub fn partition(ds: &[Decomp]) -> Vec<Vec<usize>> {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Invariants {
-    /// sorted term dimensions
+    /// sorted term dimensions. NOT invariant under the group (a Hadamard changes a term's
+    /// dimension); reported only. Compare [`Invariants::group_invariant`].
     pub dims: Vec<u8>,
     /// sorted `|⟨s_i|s_j⟩|²` (normalised states), each as `(odd-reduced numerator, power of 2
     /// in the denominator)`, `i < j`
@@ -240,6 +233,13 @@ fn gcd(a: i128, b: i128) -> i128 {
         b = t;
     }
     a
+}
+
+impl Invariants {
+    /// The part that is constant on an equivalence class: Gram moduli and coefficient moduli.
+    pub fn group_invariant(&self) -> (&Vec<(i128, u32)>, &Vec<(i128, i128, i128)>) {
+        (&self.gram, &self.coeffs)
+    }
 }
 
 pub fn invariants(d: &Decomp) -> Invariants {

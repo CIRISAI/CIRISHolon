@@ -91,14 +91,19 @@ fn planted_a_decomposition_of_a_different_state_is_not_equivalent() {
 }
 
 #[test]
-fn invariants_agree_on_images_and_differ_on_a_different_dimension_pattern() {
+fn group_invariants_agree_on_images_but_term_dimensions_do_not() {
+    // CORRECTION to the brief: the multiset of term dimensions is not preserved by the group
+    // (H on a copy changes a term's dimension), so only Gram and coefficient moduli are invariant.
     let ds = all_witnesses();
     let mut rng = Rng::new(11);
-    let g = random_element(6, &mut rng);
-    let img = Decomp::from_terms("img", apply_to_set(&ds[0].terms, &g));
-    assert_eq!(invariants(&ds[0]), invariants(&img));
-    // the PR's file b (k = 1,4,4,5,5,6) and the board witness (k = 1,2,5,5,6,6) differ in dimensions
-    assert_ne!(invariants(&ds[0]).dims, invariants(&ds[2]).dims);
+    let mut dims_moved = false;
+    for _ in 0..8 {
+        let g = random_element(6, &mut rng);
+        let img = Decomp::from_terms("img", apply_to_set(&ds[0].terms, &g));
+        assert_eq!(invariants(&ds[0]).group_invariant(), invariants(&img).group_invariant());
+        dims_moved |= invariants(&ds[0]).dims != invariants(&img).dims;
+    }
+    assert!(dims_moved, "some group element must change the dimension multiset");
 }
 
 #[test]

@@ -1,6 +1,6 @@
 # VACUUM-GAP-1 — the "massless" lattice vacuum's gap excess is its hidden mass, and the chain at `μ = −¼` is the truly massless one. PREREGISTRATION (DRAFT 2, Rust instrument, after the adversarial review)
 
-*DRAFT 2 of 2026-11-30. NOT FROZEN. Draft 1 (`cc5e5bb`) was attacked by an independent reader
+*FROZEN 2026-11-30 by the lead, after two adversarial review passes (the file keeps its draft name because the engine's `gap.rs`, whose bytes the freeze pins, cites it). Draft 1 (`cc5e5bb`) was attacked by an independent reader
 (`conformance/crystal/VACUUM_GAP1_REVIEW.md`: FREEZE AFTER its changes; its items and what became of each are in §11). This
 draft is written around the engine's own Rust instrument (`engine/crates/q8-mps`, example `vacuum_gap1`); the earlier Python
 instrument is abandoned and is not evidence (`conformance/crystal/vacuum_gap1/python_abandoned/README.md`). Its gate and plants are outside the reserved region

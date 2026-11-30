@@ -235,3 +235,85 @@ pub fn bias_scan(s: &Source, p: f64, kappas: &[f64], ladder: &[f64]) -> Vec<Bias
         })
         .collect()
 }
+
+// The ladders and the per-frame response of the fixed-duration walk (CONST_TAU_STAKE.md), moved here from walk.rs so that walk.rs stays the bytes standard/registry/cosmos.frame.json cites.
+/// Uniform-in-z ladder: edges `z_min + k/n_l` below `z_max (1 - 1e-12)`, then `z_max`. The first frame is full width, the last is truncated.
+/// Frame width `1/n_l` in z, i.e. `n_l z` frames per e-fold of z: the width is constant, so `delta = 0`.
+pub fn edges_lin(n_l: f64, z_min: f64, z_max: f64) -> Vec<f64> {
+    let mut e = vec![z_min];
+    let mut k = 1.0f64;
+    loop {
+        let v = z_min + k / n_l;
+        if v >= z_max * (1.0 - 1e-12) {
+            break;
+        }
+        e.push(v);
+        k += 1.0;
+    }
+    e.push(z_max);
+    e
+}
+
+/// Constant frame in cosmic time (radiation era, `t ~ z^2`): ticks uniform in z^2, edges `sqrt(z_min^2 + 2k/n_m)` below `z_max (1 - 1e-12)`,
+/// then `z_max`. The first frame starts at `z_min` and is full width in z^2; the last is truncated at `z_max`. A frame spans `d ln z = 1/(n_m z^2)`:
+/// `n(z) = n_m z^2` frames per e-fold of z, i.e. per Hubble time (the walk's own definition), `n_m` the rate at `z = 1`.
+pub fn edges_tau(n_m: f64, z_min: f64, z_max: f64) -> Vec<f64> {
+    let mut e = vec![z_min];
+    let mut k = 1.0f64;
+    loop {
+        let v = (z_min * z_min + 2.0 * k / n_m).sqrt();
+        if v >= z_max * (1.0 - 1e-12) {
+            break;
+        }
+        e.push(v);
+        k += 1.0;
+    }
+    e.push(z_max);
+    e
+}
+
+/// The Sym walk with a multiplier `mult[k]` on the read strength of the read that follows evolve `k` (width `(h_k + h_{k+1})/2`) on prepared frame tables.
+fn profile_ticks(om: &[f64], sv: &[f64], h: &[f64], p: f64, kap: f64, mult: &[f64]) -> f64 {
+    let s2 = 2.0 * (p * (1.0 - p)).sqrt();
+    let c2 = 2.0 * p - 1.0;
+    let vec3 = [s2, -s2, c2];
+    let m = h.len();
+    let mut y = [0.0f64; 3];
+    for k in 0..m {
+        y[0] = y[0] * (-om[k]).exp() + sv[k];
+        y[2] *= (-0.5 * om[k]).exp();
+        let nxt = if k + 1 < m { h[k + 1] } else { 0.0 };
+        let c = 0.5 * s2 * (y[0] - y[1]) + c2 * y[2];
+        let f = ((-kap * mult[k] * 0.5 * (h[k] + nxt)).exp() - 1.0) * c;
+        for j in 0..3 {
+            y[j] += f * vec3[j];
+        }
+    }
+    y[0] + y[1]
+}
+
+/// `Tr N(z = 60)` of the Sym walk along `edges` with the read after frame `k` scaled by `mult[k]`. All multipliers 1 is `walk(.., Order::Sym, true, true)`.
+pub fn walk_profile(s: &Source, p: f64, kappa: f64, edges: &[f64], mult: &[f64]) -> f64 {
+    let (om, sv, h) = tick_data(s, edges);
+    assert_eq!(mult.len(), h.len());
+    profile_ticks(&om, &sv, &h, p, kappa, mult)
+}
+
+/// The per-frame response `rho_k = d ln Tr_sym / d ln kappa_k` of the symmetric yield to the read strength of read `k` alone (central difference,
+/// multiplier `e^{+-0.01}`). `sum_k rho_k` is `d ln Tr_sym / d ln kappa`. The read `k` sits at the end of frame `k`, at `edges[k + 1]`.
+pub fn rho_frames(s: &Source, p: f64, kappa: f64, edges: &[f64]) -> Vec<f64> {
+    let (om, sv, h) = tick_data(s, edges);
+    let m = h.len();
+    let eps = 0.01f64;
+    let mut mult = vec![1.0f64; m];
+    (0..m)
+        .map(|k| {
+            mult[k] = eps.exp();
+            let a = profile_ticks(&om, &sv, &h, p, kappa, &mult);
+            mult[k] = (-eps).exp();
+            let b = profile_ticks(&om, &sv, &h, p, kappa, &mult);
+            mult[k] = 1.0;
+            (a.ln() - b.ln()) / (2.0 * eps)
+        })
+        .collect()
+}

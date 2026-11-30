@@ -501,11 +501,11 @@ what these documents state, not of every met gate in `conformance/`.
 18. the two-sector walk's tests (a) to (f), committed before the module that passes them;
     test (e) carries one tolerance changed after its first run (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`).
 
-**NEW.** One candidate, and no more: the stabilizer-alignment proof (`TIERS.md` §2), run
-under a frozen protocol (`conformance/rank/STAB_ALIGN_PREREG.md`) and extending the theorem
-of Bravyi et al. A screen of the neighbourhood is in `PRIOR_ART.md` (2026-11-29); no entry
-screens the specific extension (real 4-qubit and cubic at most 6-qubit alignment), so it is
-a candidate and not yet counted as new. The exact laws on the project's own finite models (the cross-face rent law,
+**NEW.** Screened 2026-11-29 against Bravyi et al. (2019, sections 6.2 to 6.3): the alignment
+criterion, and the `n = 9` and `n = 10` values it forces, are theirs (a CONVERGENT FINDING).
+New, as far as the screen read: the enumeration of alignment over real 4-qubit Boolean and cubic
+states on at most 6 qubits, `F(K_5^(3)) = 1/2`, and exact integer fidelity with a certified best
+state at `n = 10` (published reach: `n = 9`, floating point). The exact laws on the project's own finite models (the cross-face rent law,
 the lattice boundary fraction, the deficit ladder) were staked in advance, but nothing was
 screened against them, so they are not counted either.
 

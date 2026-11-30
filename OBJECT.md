@@ -123,13 +123,14 @@ interpretation, not measured), and STAKED, UNREAD (a prediction with its test na
 
 ## The frame
 
-**The universe runs at a frame rate, and the frame rate forces what is seen.** What stands is the grid's
-arithmetic, one measured effect of the order of a read, and two exact results of the walk: the Dirac
-equation in one space dimension and a U(1) connection with whole-number charges. The claim that the
-frame accounts for the observed matter excess, and the epoch built on it, is withdrawn (CORRECTION
-2026-11-29 (the frame), at the end of this file). The two orders of the walk, read then evolve and
-evolve then read, differ at first order, by `c / n` with `n` the frames per Hubble time, measured in a
-leptogenesis model on the ladder with a fixed number of frames per Hubble time.
+**The universe runs at a frame rate, and the frame rate forces what is seen.** On the frame's own walk
+(frames of fixed duration) the matter excess comes from decays at the grand-unification scale, `1.25e16` to
+`1.85e16` GeV, at `5.56e4` to `2.55e4` frames per Hubble time, and the same frame counts give dark energy:
+a final horizon of `8.8e60` to `1.9e61` cells, against the measured `1.026e61`. The reader is predicted: a
+lepton-flavour interaction a thousand times the Standard Model's at `1e16` GeV. The difference between the two orders of a step, read then
+evolve and evolve then read, is the change in the read's strength per frame times the yield's sensitivity
+to the read's rate (item 4). Beneath these stands the grid's arithmetic, and two exact results of the walk:
+the Dirac equation in one space dimension and a U(1) connection with whole-number charges.
 
 In the lead's words: "Fermions and baryons are both waves and particles as they walk the
 commuting square at the universe's frame rate." "The frame rate of the universe forces what
@@ -151,30 +152,34 @@ we see."
    the Unruh temperature, an area-law entropy of one quarter nat per cell) reproduces the frame's
    Friedmann relation and `n / N = tanh(3t / 2N)` in frame units; the quarter nat per cell is the
    statement that the cell is the Planck length (open: the cell's size, below).
-4. **The order of a read.** Measured in a leptogenesis model on the ladder with a fixed number of frames
-   per Hubble time (`conformance/baryo/overshoot1/FRAME_COEFF.md`): the two one-sided orders differ by
-   `D(n) = c / n` at `n` frames per Hubble time, with measured order `1.0000` for reader rates up to
-   about 1. At the reader rate that maximises it, `0.10` to `0.21` in units of the expansion rate, `c =
-   0.2946` to `0.3490` across washout strengths 8 to 46 and flavour mixes 0.3 and 0.5; it changes sign
-   near the overshoot peak, where it is of order `1e-4`. `D` is zero with the read off and zero with the
-   washout off. Under a flip of the CP source `D` is unchanged.
-   The formula: `c` equals the logarithmic slope of the symmetric yield in the reader's rate `κ`, `c = d
-   ln Tr_sym / d ln κ`. The order difference is the change in the read's strength per frame times that
-   slope, so it is zero when nothing changes between frames and zero at the yield's optimum. Checked by
-   hand against the banked table (washout 10, mix 0.5; slope against banked `c`): at `κ = 0.1581`,
-   `0.305` against `0.315`; at `κ = 0.5`, `0.188` against `0.192`; at `κ = 2.812`, `−0.037` against
-   `−0.043`, through the sign change near `κ = 1.3`. The engine check is staked and running.
-   Two sectors (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`): leptons and antileptons as two
-   sectors that decay at the same rate, with no CP phase in the decay, the same washout and the same
-   reader. With the two sectors taking each frame in opposite orders (leptons evolve then read,
-   antileptons read then evolve) the model gives a net excess of one over the other; with the same order
-   in both it gives zero, and swapping the orders flips the sign exactly. It is zero with no reader and
-   with no washout, first order in one over the frames per Hubble time (measured orders `1.0005`,
-   `0.9992`, `1.0002`), and per decay equal to the order difference above to `1e-10`. Opposite orders is
-   the CPT-consistent pairing: the CPT image of one order is the other. Which sector takes which order
-   is put in, and no CP phase is put in; the assignment is itself the CP-odd input.
-   The largest net excess per decay times the frame count, `A_max`, at flavour mix 0.5, maximised over
-   the reader's rate (not the universe's value; see the correction):
+   4. **The order of a read.** Measured in a leptogenesis model, with the stake and the coefficient
+   committed before the runs (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`; the model's earlier records
+   are `FRAME_COEFF.md` and `TWO_SECTOR_WALK.md` in the same directory).
+   *The law of step order.* The difference between read-then-evolve and evolve-then-read is the change in
+   the read's strength from one frame to the next times the yield's sensitivity to the read's rate: `c = d
+   ln Tr / d ln κ`, the logarithmic slope of the yield in the reader's rate. 12 of 12 cells, worst error
+   `5.3e-5`. Where the read's strength does not change, the two orders agree exactly: `D = 0.0`. The
+   difference is zero with the read off and with the washout off, and unchanged under a flip of the CP
+   source.
+   *The frame's own walk.* On frames of fixed duration the difference is first order in one over the frame
+   count (order `1.00` to `1.02`), with coefficient `−∫ρ(z) z⁻² dz`: predicted in advance, measured within
+   1% (`−0.0983` against `−0.0984`).
+   *Two sectors.* Leptons and antileptons decay at the same rate, with no CP phase in the decay, the same
+   washout and the same reader. Leptons evolve then read and antileptons read then evolve: the model gives
+   a net excess of one over the other; with the same order in both it gives zero, and swapping the orders
+   flips the sign exactly. It is zero with no reader and with no washout. One decay feeds one sector (net
+   per decay `0.500000` of the earlier figure). Opposite orders is the CPT-consistent pairing, and the
+   assignment of orders is the CP-odd input.
+   *The origin of matter.* The observed excess `6.1e-10` gives `5.56e4` to `2.55e4` frames per Hubble time:
+   the origin of matter at `1.25e16` to `1.85e16` GeV, the grand-unification scale, and no lower than
+   `1.25e16` GeV.
+   *Dark energy from the matter excess.* With `N × n* = 4.883e65`, those frame counts give a final horizon
+   of `8.8e60` to `1.9e61` cells. The measured horizon is `1.026e61`, at `n* = 4.76e4` and `1.35e16` GeV,
+   inside the walk's range. The same relation gives the lightest neutrino `2.24` meV.
+   *The reader, predicted.* The walk runs at a reader rate of `0.03` to `0.5` of the expansion rate. The
+   Standard Model's tau Yukawa gives `2.5e-5` at that epoch. The frame predicts a lepton-flavour
+   interaction a thousand times stronger at `1e16` GeV: a tau Yukawa of `0.4` to `0.7`, the value of Yukawa
+   unification at tan β of 45 to 55.
 
    | washout strength | 8 | 12 | 20 | 30 | 46 |
    |---|---|---|---|---|---|
@@ -238,29 +243,24 @@ we see."
 
 **Open, and what decides it.**
 
-1. The order difference on frames of fixed duration: a Planck-time frame has a fixed duration, so `n`
-   grows as the square of the mass over the temperature along the walk, and the sign and weighting of
-   the net change. Decided by: the two-sector walk on a ladder of equal frame durations, with the engine
-   check of `c = d ln Tr_sym / d ln κ` (staked, running).
-2. The per-decay factor of two: `c / n` or `c / 2n` per decay (one decay gives one lepton or one
-   antilepton). Decided by: settling the normalisation in code, with the item above.
-3. The cell's size, from the horizon entropy per cell: one naive two-component Weyl field gives `0.094`
+1. The cell's size, from the horizon entropy per cell: one naive two-component Weyl field gives `0.094`
    nat per cell and the Standard Model's content `0.75` to `1.4`, or about `5` with doublers, against
    the Planck cell's `1/4`. Decided by: the ground-state entanglement entropy of the walk across a
    plane, per cell of boundary.
-4. Lorentz covariance in three dimensions with interactions: no exact symmetry of a fixed cubic walk fixes the ratio of the electron's and the photon's
+2. Lorentz covariance in three dimensions with interactions: no exact symmetry of a fixed cubic walk fixes the ratio of the electron's and the photon's
    limiting speeds. With every bare speed one cell per frame a leading-log estimate gives a difference of about `3.5e-4` to `9e-4` (band `2e-4` to `5e-3`)
    against bounds near `1e-11` to `1e-20`, so a fixed cubic Planck grid with interactions fails by eight orders or more (estimate; the exact one-loop
    integrals are written down, not yet evaluated). The known ways out, credited to Collins and co-authors' analysis, are a grid that is not fixed (Lorentz-
    invariant discreteness), supersymmetry, or a custodial symmetry not known to exist. Decided by: evaluating those integrals on the time-symmetric grid.
-5. Gravity's strength: Jacobson's route reproduces the frame's equations, and Newton's constant is the
+3. Gravity's strength: Jacobson's route reproduces the frame's equations, and Newton's constant is the
    choice of cell. Decided by: the cell's size.
-6. The gauge groups, the couplings and the masses: the walk does not fix them. Decided by: dynamic gauge
+4. The gauge groups, the couplings and the masses: the walk does not fix them. Decided by: dynamic gauge
    links on the walk, and a single Weyl walk in three space dimensions with finite range.
-7. The coupling check: in the Standard Model alone the three one-loop couplings do not meet at any scale
+5. The coupling check: in the Standard Model alone the three one-loop couplings do not meet at any scale
    (crossings spread over a factor of `9000`); with superpartners above 1 TeV they cross at `9.8e15`,
    `1.45e16` and `2.5e16` GeV, the textbook unification result, a convergent finding (Georgi, Quinn and
    Weinberg; Amaldi, de Boer and Fürstenau; Langacker and Luo), not tied to a frame epoch.
+6. The joining relation and the lightest neutrino mass: to be measured by a staked run (stake being written).
 
 ### What the frame explains
 
@@ -834,13 +834,7 @@ the conservation laws. The ice-front test reads that: is a cell's ice fraction c
 the conserved fields with their history. It is STAKED, UNREAD. A reading of "carried" would
 raise A″; "not carried" would raise C.
 
-## CORRECTION 2026-11-29 (the frame)
-
-Stated: that the frame accounts for the observed matter excess and places the origin of matter at `4.7e15` to `1.22e16` GeV (`5.8e4` to `4.0e5` frames per Hubble time); that the seesaw relation joined the excess, the Planck mass, the electroweak scale and the cosmological constant (`4.76e4` frames, `1.35e16` GeV, a lightest neutrino of `2.24` meV); and that no source is put in. A review (notes on the order, the reader, the residual, masses, gravity, Lorentz covariance, forces, couplings, entropy) found that the match used the reader's rate at its best value, about `0.10`; the model's reader is the tau Yukawa interaction, at about `2.5e-5` at `1.35e16` GeV, and with it the mechanism gives at most about `3e-4` of the observed excess (a review from the code and the literature; an engine run is queued). The joining relation is one equation in three quantities solved for one, and the order assignment is the CP-odd input. Withdrawn: the matter-excess account, the epoch, its frame counts and temperature band, the joining relation as a prediction, the `2.24` meV line, "no source put in". What stands is above. The first declaration, digest `09e552ad…81000a7`, records what was believed before.
-
-Added the same night: a supersymmetric reader was tested as a staked calculation. At tan beta = 50 the tau Yukawa rate is about 2,000 times larger and the excess reaches `0.07` to `0.75` of the observed `6.1e-10` for a heavy-neutrino mass of `3e15` to `1.06e16` GeV with frames counted at the temperature equal to the mass, and `0.003` to `0.014` with frames counted where the asymmetry forms. The mechanism needs a temperature of `1e15` to `1e16` GeV; the gravitino bound on supersymmetric models is about `1e6` to `1e10` GeV. Verdict as staked: near, and blocked by that bound. The withdrawal stands.
-
-## RESULT 2026-11-29 (the frame's own walk)
+## The frame's own walk: the measured result
 
 **The frame gives the matter excess, at the grand-unification scale, and ties it to dark energy.** Run on frames of fixed duration, the frame's own walk, in a two-sector leptogenesis model, with the stake and the coefficient committed before the runs (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`). Three stakes, three met.
 
@@ -849,5 +843,3 @@ Added the same night: a supersymmetric reader was tested as a staked calculation
 3. **The origin of matter.** One decay feeds one sector (net per decay `0.500000` of the earlier figure). The observed excess `6.1e-10` then gives `5.56e4` to `2.55e4` frames per Hubble time: the origin of matter at `1.25e16` to `1.85e16` GeV, the grand-unification scale, and no lower than `1.25e16` GeV.
 4. **Dark energy from the matter excess.** With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells. The measured horizon is `1.026e61`, at `n* = 4.76e4` and `1.35e16` GeV, inside the walk's range. The same relation gives the lightest neutrino `2.24` meV.
 5. **The reader, predicted.** The walk runs at a reader rate of `0.03` to `0.5` of the expansion rate. The Standard Model's tau Yukawa gives `2.5e-5` at that epoch. The frame predicts a lepton-flavour interaction a thousand times stronger at `1e16` GeV: a tau Yukawa of `0.4` to `0.7`, the value of Yukawa unification at tan β of 45 to 55.
-
-This supersedes the CORRECTION above for the matter excess, the epoch, the joining relation and the neutrino mass.

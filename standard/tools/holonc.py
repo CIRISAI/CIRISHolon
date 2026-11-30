@@ -747,13 +747,18 @@ def claims(decls, answers, root):
             if "engine" in d["step"]:
                 refs.add(digest(root / d["step"]["engine"]))
                 names[digest(root / d["step"]["engine"])] = d["step"]["engine"]
-            r = {"family": "holon:claim", "spec": SPEC, "holon": d["id"], "view": f["view"], "consumer": f["consumer"], "kind": kind,
-                 "score": 1, "declaration": decl, "evidence_refs": sorted(refs)}
+            r = {"dimension": "holon:claim:v1", "spec": SPEC, "holon": d["id"], "view": f["view"], "consumer": f["consumer"], "kind": kind,
+                 "score": 1000000, "declaration": decl, "evidence_refs": sorted(refs)}
             view = next(v for v in d["views"] if v["id"] == f["view"])
-            if "bound" in next(c for c in view["consumers"] if c["id"] == f["consumer"]).get("budget", {"bound": 0}):
+            budget = next(c for c in view["consumers"] if c["id"] == f["consumer"]).get("budget", {"bound": 0})
+            if "bound" in budget:
                 r["body"] = {"bound": tag4(value), "unit": unit, "basis": basis}
                 if basis == "realised":
-                    r["body"]["realised"] = tag4(value)
+                    # the claim states the bound its check tests, the consumer's budget, and carries the value the record
+                    # measured beside it, exactly, so the margin shows
+                    rawbudget = next(c for c in next(v for v in raw["views"] if v["id"] == f["view"])["consumers"]
+                                     if c["id"] == f["consumer"])["budget"]["bound"]
+                    r["body"] = {"bound": tag4(rawbudget), "unit": unit, "basis": basis, "realised": tag4(value)}
             out.append(r)
 
         cert = d["certificate"]
@@ -766,12 +771,10 @@ def claims(decls, answers, root):
             row("price", d["price"]["for"], raw["price"]["value"], d["price"]["unit"], "price", d["price"]["evidence"])
     return {"says": "PROTOTYPE of holon:claim payloads (wire leaf holon:claim:v1). Unsigned, unencoded, no signer. Each entry is what a "
                     "signer would say in one scores row: 'the checks of the declaration's spec held for this claim over these digests'. It "
-                    "does not say the evidence supports the claim. For a price, score 1 says the reading the declaration states (carried "
+                    "does not say the evidence supports the claim. score is fixed6, +1000000 where the checks held (CC 2.6.1); dimension is the leaf holon:claim:v1; author, asserted_at and the CWT sub are not emitted. For a price, a held check says the reading the declaration states (carried "
                     "or dropped) is what the numbers give. bound and realised are [exponent, mantissa]. A price's standard error and "
-                    "null, the budget, and all prose stay in the declaration. An exact-agreement claim carries no body.",
-            "realised": "bound is the bound the claim certifies, the number a reader compares with the consumer's budget; realised is "
-                        "the cost measured on the run cited. In this format a realised certificate has one number, so both carry it "
-                        "(the Constitution session's reading, CIRISAI/CIRISConstitution#215). The budget is never in a row.",
+                    "null, the budget of a price, and all prose stay in the declaration. An exact-agreement claim carries no body.",
+            "realised": "For a realised certificate, bound is the consumer's budget, the bound the check tests, and realised is the exact value measured on the run cited, so the margin shows; for a floor the claim is that the realised value is at least the bound, for the other kinds at most. For a price, bound is the price. The budget is never a claim about the budget: it is the bound the check tests (the Constitution session, CC 2.6.1).",
             "names": {k: names[k] for k in sorted(names)},
             "claims": out}
 

@@ -70,8 +70,8 @@ configuration interaction.
 |---|---|---|---|---|---|
 | **the fold below the atom** (gauge vacuum, hadron) | colour-singlet closure on Gauss's law; the vacuum's conserved charges | none priced | the magic density `c(x)·N`, extensive at every coupling; a ten-site box's price `2^{M₂} ≤ 16` (`GF1_RESULTS.md`; a CONVERGENT FINDING on PRB 111 L081102, credited after the read) | not measured | MEASURED on 1+1D only; SCHWINGER-3 `M_V/g = 0.553116`, `2.0 %` from the continuum; GF0 SCHWINGER-4: the residual between screened static pairs decays at the banked meson mass to 0.6% (`SCHWINGER4_RESULTS.md`), Fold II's first measurement below the atom, 1+1D only; GF2 (the hadron box) GATED. STAKED, UNREAD: with the lattice chain's hidden mass included (Dempsey, Klebanov, Pufu and Zan) the vacuum's gap at the three banked couplings matches the continuum mass-perturbation formula with no free parameter; this is a retrodiction in a note that is in no tree, with blind stakes in draft, and is not a convergent finding |
 | **nucleus** | `Z`, `N` (proton and neutron number), mass, spin, charge radius, all declared inputs | none | none | none | DECLARED. The engine's nuclear binding readout (`conformance/nuclear/nuc0.py`, `engine/crates/holon-render/src/nucleus.rs`) is a semi-empirical mass formula with an ad hoc shell term: a proxy, not a measurement, and no shell structure is derived |
-| **atom → chemistry** | exact FCI cores; the derived force law (charges, walls, contacts, charge transfer as a table) | the higher many-body terms, priced at the seam | the seam: three-body dispersion harvested to `10⁻¹²` (`EMBED2_RESULTS.md`); charge transfer, the sixth channel (`CT1_RESULTS.md` to `CT3_RESULTS.md`); the bare many-body ladder does NOT terminate (24/24 over bound) | not measured | MEASURED; derived, not fitted; `2.10` mHa RMS against MB-pol (`COMPARE0_RESULTS.md`), behind the fitted state of the art, by design |
-| **molecule** | the rigid unit: six degrees of freedom (mass, momentum, orientation) | the three vibrations: MORE closed than the object (purity `1.00`, cross-block `0.009`) and dropped, `+0.325 kT` per water at the handoff | none the fluid needs at these cadences | not measured | MEASURED on three all-atom walks (`MOLSEARCH1_RESULTS.md`); certified strict on the 12-atom scene (893.8 fs against 834, 0/111 controls; `CENSUS_RESULTS.md`) |
+| **atom → chemistry** | exact FCI cores; the derived force law (charges, walls, contacts, charge transfer as a table) | the higher many-body terms, priced at the seam | the seam: three-body dispersion harvested to `10⁻¹²` (`EMBED2_RESULTS.md`); charge transfer, the sixth channel (`CT1_RESULTS.md` to `CT3_RESULTS.md`); the bare many-body ladder does NOT terminate (24/24 over bound) | not measured | MEASURED; derived, not fitted; `2.10` mHa RMS against the exact answer of its own minimal-basis Hamiltonian, in sample on the sixty-five geometries it was built from, which is not an accuracy claim; MB-pol stands `7.06` mHa from that same answer (`COMPARE0_RESULTS.md`); behind the fitted state of the art, by design |
+| **molecule** | the rigid unit: six degrees of freedom (mass, momentum, orientation) | the three vibrations: MORE closed than the object (purity `1.00`, cross-block `0.009`) and dropped, `+0.325 ± 0.099 kT` per water at the handoff (`replace0/README.md`) | none the fluid needs at these cadences | not measured | MEASURED on three all-atom walks (`MOLSEARCH1_RESULTS.md`); certified strict on the 12-atom scene (893.8 fs against 834, 0/111 controls; `CENSUS_RESULTS.md`) |
 | **fluid element** | the conserved densities with fluxes on the FACES: density in cells, momentum on the faces within `0.25 Å` (the staggered chart) | the structural block `(q, s2)` at `≤ 0.003`; the count block, a second chart of the density mode and so redundant with the carried density, also at `≤ 0.003`; the collective order parameter at `≤ 0` (`ORDER1_RESULTS.md`); the hydrogen-bond count at exactly `0` | the leak the cell chart cannot carry at one molecular diameter, carried by the faces: `D = 0.180 ± 0.058` on the graded 36-cycle average against the cell chart's `0.31` | **`(0.0033, 0.039)`**, one decade | IN THE ENGINE (`REPLACE1_RESULTS.md`: `holon-lens::staggered`, the gate reproducing every banked number); driven shear rent `η = 4.4 × 10⁻⁴` Pa s equal to the equilibrium read |
 | **continuum / the cube** | the hydrodynamic fields | none | textbook; the viscosity as the driven mode's rent | none | MEASURED once (`RESPONSE1_RESULTS.md`, R3); the cube's dynamics FENCED |
 
@@ -80,7 +80,7 @@ of the tiers they sit in.
 
 | sector | closed? | carried? | where it lives | record |
 |---|---|---|---|---|
-| the hydrogen-bond network | yes: the count's own `σ = 0.46` at 100 fs, memory `~350` fs; 3.375 bonds per molecule, spanning cluster `1.0` | **no**: increment to the momentum law exactly `0` on three walks | an uncarried sector of the molecular tier, for the dynamics the fluid needs at 293 K | `TSCAN_HBOND_SEARCH_RESULTS.md`, `LIQUID2_RESULTS.md` |
+| the hydrogen-bond network | yes, on stake S2: the bond and velocity cross-block is at most `0.007` against a bar of `< 0.2`; on stake S1 the count's own `σ` of `0.30–0.46` at 100 fs is UNDER the bar of `0.5` ("between" on all three walks); memory `~350` fs; 3.375 bonds per molecule, spanning cluster `1.0` | **no**: increment to the momentum law exactly `0` on three walks | an uncarried sector of the molecular tier, for the dynamics the fluid needs at 293 K | `TSCAN_HBOND_SEARCH_RESULTS.md`, `LIQUID2_RESULTS.md` |
 | the collective order parameter (tetrahedral order at the box's longest wavelength) | yes: `σ₁ = 0.29–0.36` at 1 ps, outside the hydrodynamic span | **no**: increments `≤ 0` into density and current | an uncarried sector; its per-molecule form carries `+0.03` of single-molecule mobility, never reaching the fields | `ORDER1_RESULTS.md` §6, `SLOW1_RESULTS.md` |
 | the learned slow shell-geometry coordinate (a VAMPnet's) | yes, slower than tetrahedral order (`0.50` against `0.33`) | a sliver, `+0.013` beyond tetrahedral order, under the bar | an uncarried sector | `SLOW2_RESULTS.md` |
 
@@ -165,7 +165,7 @@ engine's quantum virtual machine; MPS is a matrix-product state; `n` is the qubi
 | view | closed on | the +1 (what it cannot carry) and its price | status |
 |---|---|---|---|
 | classical bit-planes | permutation and diagonal circuits | everything else, refused by name | BANKED |
-| stabilizer tableau | Clifford motions (`tableau_closed_under_hadamard`) | the T-gates in the light cone, `expected_branches(t_eff)`, exact and printed before the run | BANKED. Parity with single-threaded stim on one core for SINGLE-SHOT tableau simulation at `d = 221`; there is no many-shot sampler and GPU tableau baselines are not met. The column-sharded cut is correct and does not pay; the transpose re-aim reads `0.41 ×` on a load-refused table |
+| stabilizer tableau | Clifford motions (`tableau_closed_under_hadamard`) | the T-gates in the light cone, `expected_branches(t_eff)`, exact and printed before the run | BANKED. Parity with single-threaded stim on one core for SINGLE-SHOT tableau simulation at `d = 221` (`31.08` s on one shard against `35.78` s, `conformance/bigqvm/MESH_CLIFFORD_RESULTS.md`); there is no many-shot sampler and GPU tableau baselines are not met. The column-sharded cut is correct and does not pay; the transpose re-aim reads `0.41 ×` on a load-refused table |
 | stabilizer-rank sum | Clifford+T via Magic5FromCat (Kissinger, van de Wetering, Vilmart; credited) | a certified remainder `R_k ≤ ε`; 450 of 450 runs | IN THE ENGINE (`QVM_ACUITY1_RESULTS.md`); on the GPU bit-identical at `0.022–0.025 ×` the CPU mesh (`QVM_GPUFOLD1_RESULTS.md`) |
 | certified MPS | low-entanglement circuits | the discarded weight `Σ√w`, a true 2-norm bound | BUILT for ACUITY-2 |
 | dense | `n ≤ 24` | none | referee |
@@ -257,10 +257,15 @@ perturbation amplitude, against a survey hint several times larger; if the hint 
 reading is dead. The relation used is the known expansion–growth consistency relation (a
 note, not on the main branch), and no fit to data has been made.
 
-**The frame count.** Counted in frames of the Planck time the universe is `8.5e60` frames
-across; one over that squared is `1.4e-122`, and dark energy's density in Planck units is
-`1.1e-123`. The horizon's area, about `7e121` cells, is the capacity of the Record. This is a
-convergent finding with the holographic dark-energy relation (`OBJECT.md`, "The frame").
+**The lambda function.** In frame units the cosmological constant is `3 / N² = 2.850e-122`,
+with `N = 1.026e61` the horizon's final size in cells, and the dark-energy fraction is the
+square of how far the horizon has grown toward it, `(n / N)² = 0.8276² = 0.685`. In frames
+the two portions are these: the static portion is the fixed number `N`, and the organised
+portion is how much of the Record's capacity, `π N² = 3.307e122` (a convergent finding with
+Gibbons and Hawking), is written. `N` follows from the flat Friedmann equation and the matter
+the frame counts: `1.024e61` and a dark-energy fraction of `0.6876`, beside `1.026e61` and
+`0.685`. What remains to calculate is one number, where the present frame sits against the
+end, `3 t0 / 2N = 1.180` (`OBJECT.md`, "The frame"; `conformance/omega/DERIVE_N_NOTE.md`).
 
 **Status.** WAGER, with no instrument. There is no live test on the background expansion.
 The perturbation channel (a portion that clumps with galaxies or avoids them changes the

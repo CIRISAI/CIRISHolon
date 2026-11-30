@@ -174,13 +174,73 @@ we see."
    that epoch, `M = 1e16` GeV, gives `v² / M = 0.003` eV, beside measured mass scales of
    `0.009` and `0.05` eV from the two splittings. The seesaw relation is a convergent
    finding.
-6. **Dark energy.** The universe is `8.5e60` frames across. One over that squared is
-   `1.4e-122`; dark energy's density in Planck units is `1.1e-123`. The horizon's area is
-   about `7e121` cells, the capacity of the Record: the static portion and the Record of
-   `TIERS.md` §4, counted in cells. This is a convergent finding with the holographic
-   dark-energy relation.
-7. **Photons.** The frame count to the power `3/2` is `2.5e91`; the horizon holds about
-   `1e89` to `1e90` photons. The large-number relations are Dirac's and Eddington's.
+6. **Dark energy: the lambda function.** In frame units the cosmological constant is exact:
+   `Λ × cell area = 3 / N²`, where `N` is the final size of the horizon in cells, the de
+   Sitter radius `√(3/Λ)`. With `Λ = 1.091e-52` per square metre and a cell of `1.616e-35` m,
+   `N = 1.026e61`, and `3 / N² = 2.850e-122` is `Λ` in Planck units.
+
+   As a function of time, the dark-energy fraction is the square of how far the horizon has
+   grown toward its final size: `Ω_Λ = (n / N)²`, with `n` the horizon in cells (the
+   Friedmann equation in frame units). The horizon is `n = 8.492e60` cells (Hubble constant
+   67.4 km/s/Mpc), `n / N = 0.8276`, and `0.8276² = 0.685`, the measured dark-energy
+   fraction.
+
+   | `n / N` | 0.10 | 0.30 | 0.50 | 0.70 | 0.8276 | 0.95 | 1.00 |
+   |---|---|---|---|---|---|---|---|
+   | `Ω_Λ` | 0.01 | 0.09 | 0.25 | 0.49 | 0.685 | 0.9025 | 1.00 |
+
+   Dark energy's density in Planck units is `(3 / 8π) × Ω_Λ / n² = 1.134e-123`. One over the
+   frame count squared is `1.387e-122`, and the ratio of the two, `8π / (3 × 0.685) = 12.23`,
+   is the Friedmann factor. Why it is small: three over the square of a count of `1e61`.
+   Why it matters at the present frame: its share grows as the square of the horizon's size,
+   and the horizon is 83 % of the way to its final size.
+
+   The Record's capacity is `π N² = 3.307e122 = 3π / Λ` in Planck units, the horizon's
+   entropy: a convergent finding with Gibbons and Hawking. In frames, the two portions of
+   `TIERS.md` §4 are these: the static portion is the fixed number `N`, and the organised
+   portion is how much of that capacity is written, the horizon at the present frame. The
+   frame coefficient's maximum rises with washout strength toward `0.375`, passing `0.3425`,
+   half of `0.685`, at a washout strength of 31 to 34.
+
+   **Where N comes from** (`conformance/omega/DERIVE_N_NOTE.md`).
+
+   *From the matter in the universe, exactly.* In frames and cells the flat Friedmann
+   equation reads `1 / N² = 1 / n0² − (8π/3)(ρ_m + ρ_r)`, with `n0` the horizon in cells and
+   the densities in Planck units. The matter density is fixed by the baryon-to-photon ratio
+   `6.1e-10`, the photon temperature `2.7255` K, the proton's reversal rate `7.685e-20` per
+   frame and the dark-to-baryon ratio `5.36`: `ρ_m = 5.170e-124`. With
+   `1 / n0² = 1.38675e-122` this gives `N = 1.024e61` and a dark-energy fraction of `0.6876`,
+   beside `1.026e61` and `0.685`. The same numbers give a baryon density of
+   `Ω_b h² = 0.02231`. Flatness and the Friedmann equation are a convergent finding. The two
+   ends of the frame picture agree: the horizon count at the epoch, grown by standard
+   expansion to the photon temperature of the present frame, returns `n0 = 8.519e60` beside
+   `8.492e60`.
+
+   *From the epoch, with no Hubble constant.* Set dark energy's density equal to the fourth
+   power of a mass `m = v² / M*`, with `v = 174` GeV the electroweak scale and `M*` the
+   epoch's temperature. Then `N × n* = 0.0201 (M_Planck / v)⁴ = 4.883e65`, where `n*` is the
+   frames per Hubble time at the epoch: the horizon count at the end times the horizon count
+   at the origin of matter is fixed by the electroweak scale. The frame's range for `n*`,
+   `7e3` to `3e5`, gives `N` between `1.6e60` and `7.0e61`; `N = 1.026e61` at
+   `n* = 4.76e4`, a temperature of `1.35e16` GeV. The mass is `2.24` meV: dark energy's
+   energy scale, and on this relation the seesaw mass of the lightest neutrino at that
+   epoch. The seesaw relation is a convergent finding, and the coincidence of the
+   dark-energy scale with the neutrino mass scale is Fardon, Nelson and Weiner's. One
+   relation joins the matter excess, the Planck mass, the electroweak scale, the neutrino
+   mass and the cosmological constant.
+
+   *In atomic units.* `N × (m_p / M_Planck)² × (m_e / M_Planck) = 2.54`. As times: `N` frames
+   are `17.53` billion years, and `(M_Planck / m_p)² ħ / (m_e c²)` is `6.91` billion years,
+   the lifetime of a star. This is a convergent finding with Dicke, and with Carr and Rees.
+
+   *What fixes the present frame.* `3 t0 / 2N = 1.180`, with `t0` the age in frames: the
+   horizon is `0.8276` of its final size. What remains to calculate is one number, where the
+   present frame sits against the end, `3 t0 / 2N = 1.180`; equivalently the epoch's frame
+   count, `n* = 4.76e4`.
+7. **Photons.** The Hubble sphere, which is what `n0` measures, holds `4.448e87` photons,
+   and `n0^(3/2) = 2.475e91`. Their ratio, `5563`, is fixed by the Friedmann equation:
+   `(1.66 √g0)^(3/2) / (1.0203 Ω_r^(3/4))`, with `g0 = 3.3626` and `Ω_r` the radiation
+   fraction.
 8. **In one sentence.** Three inputs (a frame, a step of one cell per frame, an action per
    step), and every large and small number above is a count of frames.
 
@@ -210,12 +270,12 @@ we see."
    unwritten. Equilibrium is the state in which the walk's order difference averages to
    nothing; a departure from equilibrium is an order difference that survives.
 7. *Horizons and entropy.* A horizon of area `A` holds an entropy of `A` divided by four
-   cell areas, a convergent finding with Bekenstein and Hawking. The universe's horizon is
-   of order `1e122` cells, the capacity of the Record.
-8. *The smallness of dark energy.* One over the frame count squared is `1.4e-122`, beside
-   `1.1e-123` measured in Planck units: a convergent finding with holographic dark energy.
-   In the two-portion language the static portion is set by the frame count and the
-   organised portion is the Record written up to the present frame.
+   cell areas, a convergent finding with Bekenstein and Hawking. The universe's final
+   horizon holds `π N² = 3.307e122`, the capacity of the Record (Gibbons and Hawking).
+8. *The smallness of dark energy.* `Λ` in Planck units is `3 / N² = 2.850e-122`, three over
+   the square of a count of `1e61`, and its share is `(n / N)² = 0.685` (item 6 above). In
+   the two-portion language the static portion is the fixed number `N` and the organised
+   portion is the horizon written up to the present frame.
 9. *Gravity's weakness.* `G = c⁵ τ² / ħ`. A proton's reversal rate is `7.7e-20` per frame,
    and gravity between two protons is weaker than electromagnetism by that number squared
    divided by the fine-structure constant: `(7.7e-20)² / (1/137) = 5.9e-39 × 137 = 8.1e-37`,
@@ -341,7 +401,7 @@ statement 2).
 |---|---|---|---|
 | fluid element | the conserved densities, fluxes on the faces; the count block, a second chart of the density mode | the structural block and the order parameter, jointly priced at `−0.0025, −0.0048, +0.0003` on three seeds, which is zero | `TIERS.md` §1; `conformance/replace1/REPLACE1_RESULTS.md`; `conformance/replace1/TIER_TREND0_REVIEW.md` |
 | molecule | the rigid unit, six degrees of freedom | the three vibrations, more closed than the object, `+0.325 ± 0.099 kT` per water | `MOLSEARCH1_RESULTS.md`; `replace0/README.md` |
-| the hydrogen-bond network | none | closed, and its increment to the momentum law is exactly `0` | `TSCAN_HBOND_SEARCH_RESULTS.md` |
+| the hydrogen-bond network | none | closed on S2, and its increment to the momentum law is exactly `0` | `TSCAN_HBOND_SEARCH_RESULTS.md` |
 | the cosmos (WAGER) | a constant | the Record: what is written as structure forms, small | `TIERS.md` §4; `conformance/omega/COSMOS_TWO_PORTION.md` and its review |
 
 This table is a reading of sectors, not a measurement of shares. There is no unit in which an

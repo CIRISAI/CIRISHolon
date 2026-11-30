@@ -158,8 +158,9 @@ Each item names its kill.
 
 *Scope, narrower than the section above: these are NOT exact finite models. The carrier is a
 minimal-basis (STO-3G) water on classical nuclei at an IMPOSED density; closure is
-statistical over staked windows with declared budgets; the law's gap to MB-pol is 3.4× its
-own error (`COMPARE0_RESULTS.md`). Records are in `conformance/water_observatory/` unless a
+statistical over staked windows with declared budgets; MB-pol stands `7.06` mHa from the exact answer of the
+minimal-basis Hamiltonian, 3.4× the served law's own in-sample error against that answer,
+`2.10` mHa (`COMPARE0_RESULTS.md`). Records are in `conformance/water_observatory/` unless a
 path is given.*
 
 - **A liquid whose structure lands in experimental bands on pre-committed predictions, three
@@ -383,8 +384,15 @@ cites, and a result that lives on a branch or in a note is marked where it is us
     The same count of frames gives: mass as a wall's reversal rate (a proton once in
     `1.3e19` frames; Feynman's checkerboard); gravity's strength as the frame rate in other
     units, `G = c⁵ τ² / ħ`; the seesaw at that epoch, `0.003` eV beside measured `0.009` and
-    `0.05` eV; dark energy, one over the square of the universe's `8.5e60` frames,
-    `1.4e-122` beside `1.1e-123` (holographic dark energy); the ratio of gravity to
+    `0.05` eV; the cosmological constant, `3 / N² = 2.850e-122` in Planck units with
+    `N = 1.026e61` the horizon's final size in cells, and the dark-energy fraction,
+    `(n / N)² = 0.8276² = 0.685` with `n = 8.492e60` the horizon in cells; the Record's
+    capacity, `π N² = 3.307e122` (Gibbons and Hawking); `N` itself, `1.024e61` from the flat
+    Friedmann equation and the matter the frame counts, and `N × n* = 0.0201 (M_Planck / v)⁴
+    = 4.883e65` from the seesaw mass at the epoch, `2.24` meV, with `N = 1.026e61` at
+    `n* = 4.76e4` (`conformance/omega/DERIVE_N_NOTE.md`; the scale coincidence is Fardon,
+    Nelson and Weiner's); `N` in atomic units, `N (m_p / M_Planck)² (m_e / M_Planck) = 2.54`
+    (Dicke; Carr and Rees); the photons in the Hubble sphere, `4.448e87`; the ratio of gravity to
     electromagnetism between two protons, `(7.7e-20)² × 137 = 8.1e-37` (Dirac's large
     numbers); horizon entropy (Bekenstein and Hawking); and time dilation (special
     relativity). Each named result is a convergent finding. On this record it gives: why

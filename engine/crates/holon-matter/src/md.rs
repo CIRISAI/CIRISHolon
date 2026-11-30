@@ -90,7 +90,7 @@
 //!
 //! What a replacement of `mw_water` must keep: the `holon_mw_*` ABI, `SubstanceProbe` /
 //! `MicroEosReading`, positions in bohr via `ANG_TO_BOHR`. The old force code exists, tested,
-//! only for water (`mw_energy_matches_mwsim` shows the two agree to 1e-14).
+//! only for water (`tests/frozen_mw.rs` (`mw_energy_matches_frozen_mwsim`) shows the two agree to 1e-14).
 //!
 //! The tests were written BEFORE the code (git history shows the order). Each prints its
 //! measured number next to the reference.
@@ -106,7 +106,7 @@
 //! effect, so the production Sutton-Chen potential tapers the last 15 percent of the cutoff
 //! (quintic switch on both power laws). `MwSim::step` energy equals `SpeciesSim`'s to 1e-14
 //! relative on 128 molecules; right after `probe_step` `pot_kcal` is stale by the box
-//! rescale (4 percent off), as `mw_energy_matches_mwsim` explains.
+//! rescale (4 percent off), as `tests/frozen_mw.rs` (`mw_energy_matches_frozen_mwsim`) explains.
 //!
 //! READ 2026-11-29 (group 3, zero temperature). Si diamond at 5.431 A: -4.33642 eV/atom
 //! (exactly -2 eps; stake 0.1 percent vs -4.3363: 2.8e-5), energy-minimising a 5.4310 A
@@ -220,7 +220,7 @@ impl Potential {
     /// mW water (Molinero and Moore, J. Phys. Chem. B 113, 4008 (2009)): eps 6.189 kcal/mol,
     /// sigma 2.3925 A, lambda 23.15, A 7.049556277, B 0.6022245584, gamma 1.2, a 1.8,
     /// cos t0 = -1/3. Verified: these are the constants `mw_water.rs` uses, and
-    /// `mw_energy_matches_mwsim` ties the two codes to 1e-6.
+    /// `tests/frozen_mw.rs` (`mw_energy_matches_frozen_mwsim`) ties the two codes to 1e-6.
     pub fn mw_water() -> Self {
         Potential::StillingerWeber {
             eps_kcal: 6.189,
@@ -1192,7 +1192,6 @@ pub enum Ensemble {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::mw_water::{MwSim, SubstanceProbe};
 
     // ---------------------------------------------------------------- Group 1
 
@@ -1377,54 +1376,10 @@ mod tests {
 
     // ---------------------------------------------------------------- Group 2
 
-    #[test]
-    fn mw_energy_matches_mwsim() {
-        // `MwSim::step_npt` (what `probe_step` calls) rescales the box and every position
-        // AFTER its last force evaluation, so `pot_kcal` after `probe_step` belongs to the
-        // pre-rescale positions and is stale. `MwSim::step` (public) ends with a force
-        // evaluation at the final positions (the thermostat only scales velocities), so
-        // after `step` the pair (x, pot_kcal) is current. We use that for the stake, and
-        // print the stale `probe_step` difference as information.
-        let mut m = MwSim::new(128, 300.0);
-        for _ in 0..3 {
-            m.probe_step(300.0, 1.0, 3);
-        }
-        m.step(3);
-        let mut s = SpeciesSim::from_positions(
-            Potential::mw_water(),
-            18.01528,
-            m.box_ang,
-            m.x.clone(),
-            m.y.clone(),
-            m.z.clone(),
-        ).unwrap();
-        s.compute_forces();
-        let e_kcal = s.ledger.potential_ev * KCAL_PER_EV;
-        let rel = ((e_kcal - m.pot_kcal) / m.pot_kcal).abs();
-        eprintln!(
-            "n {} box {:.4} A: SpeciesSim {:.6} kcal/mol, MwSim.pot_kcal {:.6}, rel diff {:.2e} (stake 1e-6)",
-            s.n, m.box_ang, e_kcal, m.pot_kcal, rel
-        );
-        assert!(rel < 1e-6);
-        // Information: the stale reading right after probe_step.
-        m.probe_step(300.0, 1.0, 3);
-        let mut s2 = SpeciesSim::from_positions(
-            Potential::mw_water(),
-            18.01528,
-            m.box_ang,
-            m.x.clone(),
-            m.y.clone(),
-            m.z.clone(),
-        ).unwrap();
-        s2.compute_forces();
-        let e2 = s2.ledger.potential_ev * KCAL_PER_EV;
-        eprintln!(
-            "after probe_step (stale by the box rescale): SpeciesSim {:.6} vs pot_kcal {:.6}, rel {:.2e}",
-            e2,
-            m.pot_kcal,
-            ((e2 - m.pot_kcal) / m.pot_kcal).abs()
-        );
-    }
+    // The two tests that read `mw_water::MwSim` live (`tests/frozen_mw.rs` (`mw_energy_matches_frozen_mwsim`),
+    // `mw_observables_match_mwsim`) are `tests/frozen_mw.rs`: this crate must not depend on
+    // the old probe, so its numbers are literals there.
+
 
     // ---------------------------------------------------------------- Group 3
 
@@ -1625,29 +1580,6 @@ mod tests {
     // the world's probe reports, and the half-crystal / half-liquid slab. Written before the
     // code for them.
 
-    #[test]
-    fn mw_observables_match_mwsim() {
-        // Everything `MwSim` reports that the world uses, read from the same configuration.
-        let mut m = MwSim::new(128, 300.0);
-        m.step(6);
-        let mut s = SpeciesSim::from_positions(Potential::mw_water(), 18.01528, m.box_ang, m.x.clone(), m.y.clone(), m.z.clone()).unwrap();
-        s.compute_forces();
-        let d = ((s.density_g_cm3() - m.density_g_cm3()) / m.density_g_cm3()).abs();
-        let coh_mine = s.pot_per_atom_kcal();
-        let coh_mw = m.pot_kcal / m.n as f64;
-        let w_mine = s.ledger.virial_ev * KCAL_PER_EV;
-        let w_mw = m.virial_kcal;
-        eprintln!("density {:.6} vs {:.6} (rel {d:.1e}); cohesive {coh_mine:.6} vs {coh_mw:.6} kcal/mol/molecule; virial {w_mine:.4} vs {w_mw:.4} kcal/mol", s.density_g_cm3(), m.density_g_cm3());
-        assert!(d < 1e-6);
-        assert!(((coh_mine - coh_mw) / coh_mw).abs() < 1e-6);
-        assert!(((w_mine - w_mw) / w_mw).abs() < 1e-6);
-        // pressure and kinetic temperature come out finite and in range for a liquid at 300 K
-        s.vx = m.vx.clone();
-        s.vy = m.vy.clone();
-        s.vz = m.vz.clone();
-        eprintln!("T {:.1} K (MwSim says {:.1}), P {:.0} atm", s.kinetic_temp_k(), m.temp_k, s.pressure_atm());
-        assert!(s.kinetic_temp_k().is_finite() && s.pressure_atm().is_finite());
-    }
 
     fn metal_snapshot(t_k: f64, steps: usize) -> (SpeciesSim, f64) {
         let pot = Potential::sc_silver();
@@ -1907,7 +1839,7 @@ mod tests {
     }
 
     /// PRINT ONLY, no stake (the instruction was to print): mW water as ice Ic at 200 K
-    /// (diamond oxygen lattice, 6.35 A) and as liquid at 300 K (MwSim's liquid start, 216
+    /// (diamond oxygen lattice, 6.35 A) and as liquid at 300 K (the frozen MwSim liquid start, 128
     /// molecules), NPT at 1 atm at 2 fs for 2 ps of equilibration, then persistence at
     /// 0.25, 0.5, 1 and 2 ps with the module's bond cutoff (first minimum of g(r)).
     #[test]
@@ -1916,10 +1848,23 @@ mod tests {
         let dt: f64 = 2.0;
         let ens = |t: f64| Ensemble::Npt { target_k: t, tau_fs: 100.0, target_atm: 1.0, tau_p_fs: 1000.0, beta_per_gpa: 0.2 };
         let pot = Potential::mw_water();
-        let m = MwSim::new(216, 300.0);
+        // The liquid start is the frozen 128-molecule MwSim configuration `tests/data/mw128_b.cfg`
+        // (it was MwSim::new(216, 300.0) while the probe was a dependency; print-only, no stake).
+        let (box_ang, lx, ly, lz) = {
+            let mut it = include_str!("../tests/data/mw128_b.cfg").lines();
+            let l: f64 = it.next().unwrap().trim().parse().unwrap();
+            let (mut x, mut y, mut z) = (vec![], vec![], vec![]);
+            for line in it {
+                let f: Vec<f64> = line.split_whitespace().map(|t| t.parse().unwrap()).collect();
+                x.push(f[0]);
+                y.push(f[1]);
+                z.push(f[2]);
+            }
+            (l, x, y, z)
+        };
         let starts = vec![
             ("ice Ic 200 K", 200.0, SpeciesSim::diamond(pot, 18.01528, 3, 6.35, 200.0, 21).unwrap()),
-            ("liquid 300 K", 300.0, SpeciesSim::from_positions(pot, 18.01528, m.box_ang, m.x.clone(), m.y.clone(), m.z.clone()).unwrap()),
+            ("liquid 300 K", 300.0, SpeciesSim::from_positions(pot, 18.01528, box_ang, lx, ly, lz).unwrap()),
         ];
         for (label, t_k, mut s) in starts {
             if label.starts_with("liquid") {

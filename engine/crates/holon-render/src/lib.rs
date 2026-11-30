@@ -64,7 +64,9 @@ pub mod thermostat;
 pub mod trimer_bank;
 pub mod waterbox;
 pub mod mw_water;
-pub mod species_md;
+/// The molecular core now lives in `holon-matter` (`holon_matter::md`); this path is kept so
+/// existing callers (`holon_render::species_md::...`) keep compiling. Nothing here is a copy.
+pub use holon_matter::md as species_md;
 pub mod km_world;
 pub mod draw_pack;
 

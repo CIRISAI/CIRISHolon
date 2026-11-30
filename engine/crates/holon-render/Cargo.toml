@@ -58,6 +58,9 @@ holon-draw = { path = "../holon-draw" }
 # standard as `holon-chem`'s: std-only code and no dependency, which its manifest states as
 # a rule rather than as a fact about today.
 holon-closure = { path = "../holon-closure" }
+# holon-matter: the molecular-dynamics core (moved out of this crate, stage 1a of the cube plan)
+# and the committed property table. std and holon-closure only; one-way, this crate depends on it.
+holon-matter = { path = "../holon-matter" }
 # holon-runtime: the EXECUTABLE holon (GANTT2, the fourth review) -- the operator contract
 # and oriented rigid water. `src/rigid_adapter.rs` reads a `Sim`'s water units into the
 # operator's `Fine` state and writes them back; `sim.rs` is untouched by it. ZERO runtime

@@ -16,7 +16,7 @@ Gauss-law physical sector G_v = q_static(v) * (-1)^{n_v} via exact unitary gauge
       Fredenhagen-Marcu / Wilson-loop ratio and electric-flux tube <E_l> between corners!
 
 Verifies:
-  1. Pure gauge limit (h_m = 0, Plant M-A): exact confinement (<W(2x2)> -> 0 as g grows, zero string breaking).
+  1. Pure gauge limit (h_m = 0, PLANT-A): exact confinement (<W(2x2)> -> 0 as g grows, zero string breaking).
   2. Dynamical matter ON (h_m > 0, Fradkin-Shenker): dynamical pair creation SCREENS the confining
      flux tube -> <W(2x2)> rises sharply above pure-gauge area law (2+1D string breaking!) and
      connects smoothly to the Higgs regime!
@@ -96,13 +96,13 @@ def main():
         print(f"  {h_m:5.2f} | {e0:+9.4f} | {gap:7.4f} | {w1:8.5f} | {w2:8.5f} | {zm:21.5f} | {phase}")
         res[h_m] = (w2, zm)
 
-    # Plant M-A: pure gauge (h_m = 0) has exact Z_2 symmetry <Z_link> = 0 and confined <W(2x2)> < 1e-4!
-    assert abs(res[0.0][1]) < 1e-12, f"Plant M-A failed: <Z_link>={res[0.0][1]}"
+    # PLANT-A: pure gauge (h_m = 0) has exact Z_2 symmetry <Z_link> = 0 and confined <W(2x2)> < 1e-4!
+    assert abs(res[0.0][1]) < 1e-12, f"PLANT-A failed: <Z_link>={res[0.0][1]}"
     assert res[0.0][0] < 1e-3, f"Pure gauge not confined: <W(2x2)>={res[0.0][0]}"
     # Live string breaking: turning on dynamical matter h_m = 3.5 screens the flux tube (<W(2x2)> jumps > 100x!)
     assert res[3.5][0] > 0.05 and res[3.5][1] > 0.5, "2+1D string breaking / screening not observed!"
     print("================================================================================")
-    print("GAUGE-2D-MATTER VERDICT: PASS! Pure-gauge Plant M-A exact (<Z>=0), 2+1D string breaking live!")
+    print("GAUGE-2D-MATTER VERDICT: PASS! Pure-gauge PLANT-A exact (<Z>=0), 2+1D string breaking live!")
     print("================================================================================")
 
 

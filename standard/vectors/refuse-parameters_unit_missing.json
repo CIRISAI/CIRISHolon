@@ -1,0 +1,38 @@
+{
+  "expect": ["member_missing"],
+  "declarations": [
+    {
+      "spec": "ciris/holon-decl/0",
+      "id": "v.parameters",
+      "name": "a vector",
+      "plain": "A declaration made to be checked.",
+      "status": "declared",
+      "standing": "rung",
+      "carrier": {
+        "state": "one number"
+      },
+      "step": {
+        "kind": "static"
+      },
+      "below": [],
+      "source": [
+        {
+          "path": "standard/vectors/fixture/record.txt"
+        }
+      ],
+      "views": [],
+      "certificate": {
+        "kind": "none"
+      },
+      "parameters": {
+        "cell": {
+          "value": 1.616255e-35,
+          "source": {
+            "external": "a published constant"
+          }
+        }
+      },
+      "rules": ["One frame at a time."]
+    }
+  ]
+}

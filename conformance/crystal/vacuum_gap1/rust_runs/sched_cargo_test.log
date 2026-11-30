@@ -1,0 +1,39 @@
+# cargo test --release -p q8-mps through the scheduler. First pass (whole crate) was SIGTERMed by the 3 GB cargo guard inside tests/gf1_plants.rs (unrelated to this campaign); passes of every other bi
+     Running unittests src/lib.rs (target/release/deps/q8_mps-19041693ffa83b43)
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.97s
+     Running tests/c2_tdvp_gates.rs (target/release/deps/c2_tdvp_gates-10f9f8177fdb10ca)
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.56s
+     Running tests/canonical_sweep.rs (target/release/deps/canonical_sweep-34dea66773fb507a)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+     Running tests/electronic_dmrg.rs (target/release/deps/electronic_dmrg-40afdf5c5dd6a0b5)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+     Running tests/full_grid_gates.rs (target/release/deps/full_grid_gates-2e74a070731d7c3c)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/g0_sector_shift.rs (target/release/deps/g0_sector_shift-3f9c1a3b194bb5d2)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+     Running tests/g1_mpo_correctness.rs (target/release/deps/g1_mpo_correctness-79096b005dcfb783)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+     Running tests/g5_refusal.rs (target/release/deps/g5_refusal-dbce456d22409fdb)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+     Running tests/gf1_plants.rs (target/release/deps/gf1_plants-597008491e2e3ea9)
+grace-sched: 170936-050714 done: rc -15, 24 s, need 2.95 GB (memory.peak 2.95, estimate 3.1)
+# second pass: the remaining test binaries
+     Running tests/observables_check.rs (target/release/deps/observables_check-851e0530a9db8e9b)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+     Running tests/qcd2_gauge.rs (target/release/deps/qcd2_gauge-0418701cef6c76d1)
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.37s
+     Running tests/schwinger_gauge.rs (target/release/deps/schwinger_gauge-e9710559d079bf8a)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+     Running tests/smoke_n2.rs (target/release/deps/smoke_n2-1662fe4759ec6f92)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/smoke_n4_truncation.rs (target/release/deps/smoke_n4_truncation-6377ace766c5002b)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/svd_gates.rs (target/release/deps/svd_gates-48294d3f74a16acf)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/transition_metals.rs (target/release/deps/transition_metals-1aec207371d26f92)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/vacuum_gap_identity.rs (target/release/deps/vacuum_gap_identity-b6f1f693103f2424)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+     Running tests/vacuum_gap_observables.rs (target/release/deps/vacuum_gap_observables-17693f490a1fede6)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.36s
+grace-sched: 173218-5a82d5 done: rc 0, 80 s, need 0 GB (memory.peak 0, estimate 3)

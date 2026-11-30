@@ -1,0 +1,14 @@
+STABFID-4 EXACT n=9 GPU: NVIDIA GeForce RTX 4090 Laptop GPU (sm_89, 76 SMs)
+Gate 1 (n=6 |CCZ>^2): F=81/256 | P-GPU-FAULT=361/1024 (convicted=YES)
+Gate 2 (n=8 |K4(3)>^2, |G|=1152): k=8 F=81/256, k=7 (28/510 flats) F=9/32, k<=6 pruned (1/4 < 81/256) -> F=81/256 in 0.007s!
+
+=== STABFID-4 EXACT n=9 |CCZ>^3 (42,866,709,330,931,200 states) ===
+  Verified |G| = 1296 (S_3 wr S_3) exact invariance on all 512 amplitudes.
+  k=9: PURE Half-Split (ZERO k=9 symmetry, 2^28 warps = 68.72B real Q exact) | max_sq=46656 F=729/4096 (0.903s)
+  k=8: 38/1022 G-orbit flats | max_sq=20736 F=81/512 (0.159s)
+  k=7: 1069/173740 G-orbit flats | max_sq=9216 F=9/64 (0.211s)
+  k=0..6: PRUNED EXACTLY by Cauchy-Schwarz (2^{k-9} <= 1/8 = 512/4096 < 729/4096)
+
+=== STABFID-4 EXACT n=9 VERDICT ===
+F_stab(|CCZ>^3) = 729/4096 (0.177978516) | Product bound = 729/4096 (0.177978516)
+Total states covered = 42866709330931200 | Wall = 1.276s | Effective = 3.359e+16 states/s

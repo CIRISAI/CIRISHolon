@@ -1,0 +1,4 @@
+vacuum_gap1 mode=verdict arm=S1 M_inf=0.647223 loo=0.000126 c_over_cbox=0.904 chi_diff=1.6e-6 void=[]
+vacuum_gap1 mode=verdict arm=S2a M_inf=0.563094 loo=0.000145 c_over_cbox=0.912 chi_diff=2.1e-6 void=[]
+vacuum_gap1 mode=verdict arm=S2b M_inf=0.563638 loo=0.000129 c_over_cbox=0.929 chi_diff=2.1e-5 void=[]
+vacuum_gap1 mode=verdict S1=Met S2a=Met S2b=Met SD=Met D=0.084130 rerun=[] branch=a

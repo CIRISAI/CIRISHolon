@@ -115,11 +115,18 @@ members = [
   # holon-matter: the molecular-dynamics core and the committed property table. std and
   # holon-closure only; holon-render depends on it one-way. Builds for wasm32.
   "crates/holon-matter",
+  # holon-unify: the forces on the walk (running couplings, charges, links, the weak sector,
+  # the cell, the proton). ZERO dependencies, std only, the isolation profile of q-seam; each
+  # campaign owns one module file, so lanes do not collide on a shared file.
+  "crates/holon-unify",
   # holon-scene: the generated world as engine types -- exact apportionment, seeded random
   # access, the population and edge section laws, the ladder, the verdict, and the checker
   # for sums a consumer emits (issue #3; lean/CIRISHolon/{SceneCert,ScenePopulation,Ladder}).
   # ZERO dependencies, std only, integers only: same isolation profile as holon-closure.
   "crates/holon-scene",
+  # holon-baryo: an independent integrator for the vendored T5 record (conformance/baryo/).
+  # ZERO dependencies, std only. UNBUILT as of 2026-11-23 and not in ci-gates.sh.
+  "crates/holon-baryo",
   # holon-runtime: the EXECUTABLE holon -- the operator contract (state, project, advance,
   # exchange, reconstruct, clock, validate, refresh, cost) with its validity record kept APART
   # from holon-closure's rent, and its first and only operator, oriented rigid water (GANTT2,

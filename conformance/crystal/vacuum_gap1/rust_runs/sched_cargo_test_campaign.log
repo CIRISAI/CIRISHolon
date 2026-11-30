@@ -1,0 +1,187 @@
+grace-sched: 031926-2d2771 queued: holon:holon vacuum-gap cargo test campaign plants, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: per-class build is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical CIRISVerify:CIRISVerify: cargo nextest run is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist: present lane tests, one job is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist lint: lib + integration tests, 2 jobs is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist: present lane tests, one job is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: test ifaces is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: per-class tests is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: round 2 gate m is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical CIRISVerify:CIRISVerify: sh -c cargo nextest run -p ciris-verify-core --features pqc --no-fail-fast 2>&1 | grep -E "^\s+FAIL|Summary|^error" | sort -u | head -30; cargo clippy -p ciris-verify-core --features pqc --all-targets -- -D warnings 2>&1 | grep -E "^(error|warning)" -A6 | head -40; echo CLIPPY-DONE is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist: present lane tests, one job is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: test ifaces is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: mut1 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist lint: lib + integration tests, 2 jobs is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: exp4 build is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: final b is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical CIRISVerify:CIRISVerify: cargo nextest run is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist lint: lib + integration tests, 2 jobs is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: clippy ifaces is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: mut2 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist: present lane tests, one job is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: final mls is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical CIRISVerify:CIRISVerify: cargo nextest run is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist: present lane tests, one job is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: test mesh is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: per-class clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: round 3 gate is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical CIRISVerify:CIRISVerify: cargo nextest run is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: test mesh is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: per-class run 1 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: round 3 gate 2 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical CIRISVerify:CIRISVerify: git commit -q is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist: present lane tests, one job is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: per-class run 2 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: round 3 mls is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: clippy default is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist lint: lib + integration tests, 2 jobs is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist commit hook: light lint is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: per-class run 3 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: round 4 gate is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47: push candidate rev 2 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: clippy rns lane is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: test is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist lint: lib + integration tests, 2 jobs is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: fallback ends is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: round 4 gate 2 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 A: re-pin build (persist e9df53e4) clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: test auto is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist: present lane tests, one job is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: sticky mutation is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: round 4 mls is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: test auto is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: test is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: fallback clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist lint: lib + integration tests, 2 jobs is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: round 4b gate is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: test is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: fallback run 1 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: test auto is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist lint: lib + integration tests, 2 jobs is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: round 4b gate 2 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: fallback run 2 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: test auto is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist: present lane tests, one job is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: round 4b mls is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: fallback run 3 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: disk: 30 GB free, under the 30 GB floor; free space (old target dirs) before anything starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: fallback run 3 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist commit hook: light lint is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47: push candidate rev 3 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: test mesh is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: adapter probe is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: accord set is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: test is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: behind edge:edge 47 K6: hidden derive, which has waited 175 min; nothing passes it now
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: accord set b is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: link 209f4a8f gate is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: accord clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 A: re-pin build (persist 6168d7bf) clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: link 209f4a8f gate 2 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: test is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: accord run 2 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist lint: lib + integration tests, 2 jobs is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 A: re-pin (6168d7bf) clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist lint: lib + integration tests, 2 jobs is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: disk: 30 GB free, under the 30 GB floor; free space (old target dirs) before anything starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist lint: lib + integration tests, 2 jobs is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: auto test output is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: accord run 3 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist: present lane tests, one job is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 A: re-pin test is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: link 209f4a8f mls is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: disk: 30 GB free, under the 30 GB floor; free space (old target dirs) before anything starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: link 209f4a8f mls is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist lint: lib + integration tests, 2 jobs is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: lost have is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: test is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist lint: lib + integration tests, 2 jobs is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: disk: 30 GB free, under the 30 GB floor; free space (old target dirs) before anything starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 A: route live tests is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47: push candidate rev 3a is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: replicate 15fac7c6 gate is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist: present lane tests, one job is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: mut linkup is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: disk: 30 GB free, under the 30 GB floor; free space (old target dirs) before anything starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: mut linkup is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: test is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 A: route live tests is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist lint: lib + integration tests, 2 jobs is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: mut tick is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist lint: lib + integration tests, 2 jobs is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 A: route live tests is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: mut linkup again is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist lint: lib + integration tests, 2 jobs is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist: present lane tests, one job is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 A: route live tests is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: test is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: lost have clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: rns witness is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist commit hook: light lint is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 A: clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: lost have run 1 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: rns witness is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist commit hook: light lint is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 A: test is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: lost have run 2 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: rns witness x10 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: test is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist lint: lib + integration tests, 2 jobs is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 A: mesh tests (call sites) is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: lost have run 3 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: witness no-repeat-announce is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist: present lane tests, one job is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: clippy witness is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 A: own-route carry tests is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical persist:persist commit hook: light lint is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: test is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 A: clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: rns-witness gate is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 A: test is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 L: layer fixes is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: rns-witness gate 2 is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 A: clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: accord merge build is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 integrate: rns-witness mls is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 A: test is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: clippy is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: accord merge build is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: behind edge:edge 47 K6: hidden derive, which has waited 229 min; nothing passes it now
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 N: test is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: behind edge:edge 47 K6: hidden derive, which has waited 229 min; nothing passes it now
+grace-sched: 031926-2d2771 waits: the critical edge:edge 47 W: accord merge build is waiting for memory; nothing lower takes memory until it starts
+grace-sched: 031926-2d2771 waits: behind edge:edge 47 K6: hidden derive, which has waited 230 min; nothing passes it now
+grace-sched: 031926-2d2771 waits: behind edge:edge 47 K6: hidden table, which has waited 128 min; nothing passes it now
+grace-sched: 031926-2d2771 waits: memory: needs 3.5 GB for its cap and 2.0 GB plus the 6 GB floor for its expected peak, 3.8 GB projected free once running jobs reach their peaks
+grace-sched: 031926-2d2771 running (cap 3.5 GB, KSM merge on): env RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 CARGO_GUARD_LOCK=/tmp/cargo_guard.holon.lock CARGO_GUARD_MAX_GB=3 CARGO_GUARD_FLOOR_GB=8 CARGO_INCREMENTAL=0 CARGO_BUILD_JOBS=2 nice -n 19 cargo_guard.sh carg
+cargo_guard: lock held, 14 GB available, cap 3 GB, jobs 2, threads 2: cargo test --release -p q8-mps --test vacuum_gap_plants
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling q8-mps v0.1.0 (/tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-gap/engine/crates/q8-mps)
+    Finished `release` profile [optimized + debuginfo] target(s) in 5.89s
+     Running tests/vacuum_gap_plants.rs (target/release/deps/vacuum_gap_plants-e7bb16ba6c38ea16)
+
+running 5 tests
+test only_the_listed_staked_runs_are_allowed ... ok
+test p1_is_silent_when_the_wrong_sign_is_swapped_in_and_p2_when_there_is_no_shift ... ok
+test p1_and_p2_fire_on_data_that_follows_the_formula ... ok
+test p3_fires_on_the_closed_form_and_is_silent_on_a_one_percent_offset ... ok
+test the_formula_gives_the_papers_values_at_x_49 ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+grace-sched: 031926-2d2771 done: rc 0, 9 s, need 0 GB (memory.peak 0, estimate 2)

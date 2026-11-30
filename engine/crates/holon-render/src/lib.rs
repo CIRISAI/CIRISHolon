@@ -3346,6 +3346,59 @@ pub extern "C" fn holon_km_live_pressure_atm() -> f64 {
         .unwrap_or(1.0)
 }
 
+/// Fraction of all water that is liquid with a drawable surface (film and ice excluded).
+#[no_mangle]
+pub extern "C" fn holon_km_liquid_fraction() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.liquid_fraction()))
+        .unwrap_or(1.0)
+}
+
+/// Mean liquid depth as a fraction of the initial fill (1 = the world as constructed, 0 = dry):
+/// the level the page draws the surface at.
+#[no_mangle]
+pub extern "C" fn holon_km_liquid_level() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.liquid_level()))
+        .unwrap_or(1.0)
+}
+
+/// Phase the world reports: 0 liquid with a surface, 1 single fluid (no surface, at or above
+/// the critical temperature), 2 vapour only (liquid boiled away, no surface).
+#[no_mangle]
+pub extern "C" fn holon_km_phase() -> u32 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.phase_code()))
+        .unwrap_or(0)
+}
+
+/// 1 when the world is a dense supercritical fluid (at or above water's critical temperature AND
+/// critical pressure), where the page draws the opalescent single fluid; else 0.
+#[no_mangle]
+pub extern "C" fn holon_km_dense_fluid() -> u32 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| u32::from(w.is_dense_supercritical())))
+        .unwrap_or(0)
+}
+
+/// Gas density in the air space as a fraction of liquid density (steam haze strength).
+#[no_mangle]
+pub extern "C" fn holon_km_steam_density() -> f64 {
+    KM_WORLD
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|w| w.steam_density()))
+        .unwrap_or(0.0)
+}
+
 #[no_mangle]
 pub extern "C" fn holon_km_mean_ice_thick_m() -> f64 {
     KM_WORLD

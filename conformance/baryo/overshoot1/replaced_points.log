@@ -1,0 +1,2 @@
+replaced K=12.5 p=0.45 ticks 15 clock 2.8111 kappa_peak 1.282 overshoot 0.0519 monotone=False | unit-z 2.7463 hubble 3.1097 wrong 3.2326
+replaced K=17 p=0.11 ticks 21 clock 2.9583 kappa_peak 188.365 overshoot 0.0000 monotone=True | unit-z 2.6489 hubble 2.3915 wrong 2.9345

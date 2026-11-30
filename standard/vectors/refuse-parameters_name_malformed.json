@@ -1,0 +1,39 @@
+{
+  "expect": ["id_malformed"],
+  "declarations": [
+    {
+      "spec": "ciris/holon-decl/0",
+      "id": "v.parameters",
+      "name": "a vector",
+      "plain": "A declaration made to be checked.",
+      "status": "declared",
+      "standing": "rung",
+      "carrier": {
+        "state": "one number"
+      },
+      "step": {
+        "kind": "static"
+      },
+      "below": [],
+      "source": [
+        {
+          "path": "standard/vectors/fixture/record.txt"
+        }
+      ],
+      "views": [],
+      "certificate": {
+        "kind": "none"
+      },
+      "parameters": {
+        "Cell Size": {
+          "value": 1.0,
+          "unit": "metres",
+          "source": {
+            "external": "a published constant"
+          }
+        }
+      },
+      "rules": ["One frame at a time."]
+    }
+  ]
+}

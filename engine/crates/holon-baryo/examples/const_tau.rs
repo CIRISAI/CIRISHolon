@@ -124,11 +124,59 @@ fn epoch() {
     }
 }
 
+
+/// Per-decay normalisation: the banked sectors are each driven by the full source `g` and divided by the total decays `Sum g`. Physically one decay feeds
+/// the lepton OR the antilepton sector (weight 1/2 each at epsilon = 0), so each sector gets `g/2`. Linear model: run it with `sv` halved.
+fn split() {
+    println!("SPLIT-SOURCE CHECK: net per decay with each sector driven by the full source (banked) and by half of it (g/2 to each, divided by the same total decays Sum g).");
+    println!("{:>5} {:>8} {:>6} {:>15} {:>15} {:>10}", "K", "kappa", "n", "net full", "net half", "ratio");
+    for &(k, kap) in [(10.0, 0.1581), (46.0, 0.1581), (46.0, 1.0)].iter() {
+        let s = source(k);
+        for (name, e) in [("geo64", edges_geo(64.0, 0.0)), ("tau16", edges_tau(16.0, Z0, Z1))] {
+            let t = Ticks::new(&s, &e);
+            let full = two_sector_ticks(&t, 0.5, kap, Order::ER, Order::RE, true, true).net_per_decay;
+            let mut th = Ticks { om: t.om.clone(), sv: t.sv.iter().map(|v| 0.5 * v).collect(), h: t.h.clone(), decays: t.decays };
+            let half = two_sector_ticks(&th, 0.5, kap, Order::ER, Order::RE, true, true).net_per_decay;
+            th.decays = t.decays;
+            println!("{:>5} {:>8.4} {:>6} {:>15.8e} {:>15.8e} {:>10.6}", k, kap, name, full, half, half / full);
+        }
+    }
+}
+
+/// Net per decay (physical, source split 1/2 each) against kappa, on the constant-frame ladder and the banked one, with the n and T each implies.
+fn table() {
+    let (eta, mpl, gs, dil) = (6.1e-10, 1.2209e19, 106.75f64, 0.0096);
+    let cc = 1.66 * gs.sqrt();
+    let kaps = [2.5e-5, 4e-5, 0.03, 0.06, 0.1, 0.11, 0.2, 0.5, 1.0];
+    println!("A_phys = lim n * (net per decay) with the source split g/2 to each sector = A_banked/2; n = {} |A_phys| / {:e}; T = M_Pl / sqrt({:.4} n). tau ladder: n = n_M at z = 1 (T = M); geo ladder: n frames per Hubble time at every T.", dil, eta, cc);
+    println!("tau Richardson on n_M = 32, 64, 128; geo on 128, 256, 512.");
+    println!("{:>5} {:>9} | {:>13} {:>12} {:>12} | {:>13} {:>12} {:>12}", "K", "kappa", "A_tau/2", "n_M", "T=M (GeV)", "A_geo/2", "n", "T (GeV)");
+    for &k in [10.0, 46.0].iter() {
+        let s = source(k);
+        let rich = |ladder: [f64; 3], tau: bool| -> Vec<f64> {
+            let a: Vec<Vec<f64>> = ladder.iter().map(|&n| {
+                let e = if tau { edges_tau(n, Z0, Z1) } else { edges_geo(n, 0.0) };
+                let t = Ticks::new(&s, &e);
+                kaps.iter().map(|&x| 0.5 * n * two_sector_ticks(&t, 0.5, x, Order::ER, Order::RE, true, true).net_per_decay).collect()
+            }).collect();
+            (0..kaps.len()).map(|i| 2.0 * a[2][i] - a[1][i]).collect()
+        };
+        let at = rich([32.0, 64.0, 128.0], true);
+        let ag = rich([128.0, 256.0, 512.0], false);
+        for (i, &x) in kaps.iter().enumerate() {
+            let (nt, ng) = (dil * at[i].abs() / eta, dil * ag[i].abs() / eta);
+            println!("{:>5} {:>9.2e} | {:>13.5e} {:>12.4e} {:>12.4e} | {:>13.5e} {:>12.4e} {:>12.4e}", k, x, at[i], nt, mpl / (cc * nt).sqrt(), ag[i], ng, mpl / (cc * ng).sqrt());
+        }
+    }
+}
+
 fn main() {
     match std::env::args().nth(1).as_deref() {
         Some("pred") => pred(),
         Some("tau") => tau(),
         Some("epoch") => epoch(),
+        Some("split") => split(),
+        Some("table") => table(),
         _ => eprintln!("usage: const_tau pred|tau|epoch"),
     }
 }

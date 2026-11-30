@@ -367,18 +367,32 @@ cites, and a result that lives on a branch or in a note is marked where it is us
 10. **The frame.** The universe walks the commuting square one frame at a time, the frame
     taken to be the Planck time, and every large and small number is read as a count of
     frames: mass as a wall's reversal rate (a proton once in `1.3e19` frames), gravity's
-    strength as the frame rate in other units (an identity, not a derivation), the matter
-    excess as the difference between the walk's two orders (`η = k / n`, set when a Hubble
-    time holds `2e7` to `2e9` frames), a neutrino mass of `0.05` to `0.4` eV from the seesaw
-    at that epoch, and dark energy as one over the square of the universe's `8.5e60` frames,
-    to a factor of about twelve. The arithmetic, item by item with its standings and kills,
-    is `OBJECT.md`, "The frame". *THE PROJECT'S READING, and napkin arithmetic. The
-    resemblances to Feynman's checkerboard, the seesaw, holographic dark energy and the
-    large-number relations are convergent findings credited from memory, unverified at
-    source and not in the ledger's count. The first-order fall-off of the order difference
-    is read in the leptogenesis model's walk on a branch; its coefficient is STAKED,
-    UNREAD.* The kills: a measured coefficient whose sign or scaling is wrong, or an order
-    difference that does not change sign with the CP source.
+    strength as the frame rate in other units (an identity, not a derivation), and dark
+    energy as one over the square of the universe's `8.5e60` frames, to a factor of about
+    twelve. *THE PROJECT'S READING, and napkin arithmetic; the resemblances to Feynman's
+    checkerboard, the seesaw, holographic dark energy and the large-number relations are
+    convergent findings credited from memory, unverified at source and not in the ledger's
+    count.* The arithmetic, item by item, is `OBJECT.md`, "The frame".
+
+    *MEASURED, in the leptogenesis model's walk*
+    (`conformance/baryo/overshoot1/FRAME_COEFF.md`): the two one-sided orders differ by
+    `D(n) = c / n` at `n` frames per Hubble time, with measured order `1.0000` for reader
+    rates up to about 1 and a maximum coefficient of `0.30` to `0.35`; `D` is zero with the
+    read off or the washout off; and it is even under a flip of the CP source, so it is not
+    itself an asymmetry, and its absolute size is proportional to the source. The model is a
+    two-flavour pure-reader model; a fuller published calculation shows about a 4 %
+    overshoot.
+
+    *THE PROJECT'S READING, which the model does not show:* the order difference is a bias
+    between matter and antimatter rates of about `c / (2n)`, on the premise that a process
+    and its time-reverse take the two steps in opposite orders. With the standard relation
+    (excess about `0.0096 × bias × efficiency`, efficiency `0.003` to `0.1` from memory) the
+    observed `6.1e-10` gives `7e3` to `3e5` frames per Hubble time and a temperature of
+    `6e15` to `3.5e16` GeV, the grand-unification scale (a convergent finding if it holds,
+    from memory). The seesaw at that scale gives about `0.003` eV, low by a factor of 3 to
+    17. The kills: the time-reverse of the model's process does not correspond to swapping
+    the two orders (STAKED, UNREAD); a fuller model's order difference is not first order in
+    `1/n`; the coefficient at the real epoch's reader rates is wrong by orders of magnitude.
 
     What the frame accounts for, at napkin level and as the project's reading (the list
     with its arithmetic and records is `OBJECT.md`, "What the frame explains"; convergent
@@ -404,7 +418,8 @@ cites, and a result that lives on a branch or in a note is marked where it is us
       predicts no crossover size; and the one-step certificate line has no registered record
       on the main branch.
     The frame does not explain the fine-structure constant, the three generations, the size
-    of the CP bias, the factor of twelve in dark energy's density, or the coefficient `k`.
+    of the CP bias, or the factor of twelve in dark energy's density. Whether the order
+    difference is the CP bias is the open question.
 
 ## What the project has earned: the convergent-findings ledger
 

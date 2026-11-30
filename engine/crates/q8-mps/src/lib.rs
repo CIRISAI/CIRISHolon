@@ -19,6 +19,7 @@ pub mod schwinger;
 pub mod svd;
 pub mod symmetric;
 pub mod blocks;
+pub mod campaign;
 pub mod variance;
 pub mod variance2;
 pub mod tdvp;

@@ -52,7 +52,8 @@ GATE = re.compile(r'\bok "([^"$]+)"')  # a gate is the whole message of an ok li
 # ---------------------------------------------------------------- phase A: shape
 # A shape is: ("str",) a non-empty string; ("id",); ("int",); ("num",) a finite number >= 0;
 # ("anynum",) a finite number; ("word", vocabulary); ("list", shape, least length);
-# ("map", {member: (shape, required)}); ("one", [shapes]) the first that fits; ("sha",); ("date",).
+# ("map", {member: (shape, required)}); ("dict", shape) a map whose every key is an id and every value fits shape;
+# ("one", [shapes]) the first that fits; ("sha",); ("date",).
 def shapes():
     ref = ("one", [("map", {"path": (("str",), True), "note": (("str",), False), "quote": (("str",), False)}),
                    ("map", {"external": (("str",), True), "edition": (("str",), False)})])
@@ -120,6 +121,9 @@ def shapes():
                            "evidence": (("list", evid, 1), True)}), False),
         "evidence": (("list", evid, 1), False),
         "plants": (("list", plant, 1), False),
+        # added 2026-11-29: the numbers a declaration states (name -> value, unit, source) and its rules in plain words
+        "parameters": (("dict", ("map", {"value": (("anynum",), True), "unit": (("str",), True), "source": (ref, True)})), False),
+        "rules": (("list", ("str",), 1), False),
         "not_claimed": (("list", ("str",), 1), False),
         "owed": (("list", ("str",), 1), False),
     })
@@ -175,6 +179,12 @@ def fits(x, shape, V, where, fail):
                 elif not fits(x[name], shape[1][name][0], V, f"{where}.{name}", fail):
                     good = False
             return good
+    elif k == "dict":
+        if not isinstance(x, dict) or not x:
+            ok = False
+        else:
+            return all([fits(key, ("id",), V, f"{where} key", fail) and fits(v, shape[1], V, f"{where}.{key}", fail)
+                        for key, v in x.items()])
     elif k == "one":
         if any(fits(x, alt, V, where, lambda *_: None) for alt in shape[1]):
             return True
@@ -308,6 +318,11 @@ def meaning(d, world, root, gates, register=False):
         if "path" in s and held(s["path"], root) is None:
             fail("source_not_found", f"source {s['path']!r} is not a file of this repository")
         quoted(s, "source", root, fail)
+    for name, par in d.get("parameters", {}).items():
+        s = par["source"]
+        if "path" in s and held(s["path"], root) is None:
+            fail("source_not_found", f"parameter {name}: {s['path']!r} is not a file of this repository")
+        quoted(s, f"parameter {name}", root, fail)
     row = d.get("row")
     if row is not None:
         if held(row["path"], root) is None:

@@ -114,6 +114,8 @@ which the two disagreed, each now a known answer (Section 7).
 | `drops` | no | `{ what, price, closed? }`: what was closed and dropped, at what cost, and how closed it was |
 | `kill` | wager only | `{ text, stated_at }`: what would show it wrong, and the date that was said |
 | `draw` | by status | `marks`, `label`, `join_below`, `join_above`, `fade_owed`; for a rung of the scale ladder, `rung` and `span_z` |
+| `parameters` | no | a map from a name (an id) to `{ value, unit, source }`: the numbers the declaration states. The source is a reference, and a quote it carries must occur in its file. Added 2026-11-29 |
+| `rules` | no | a list of lines in plain words: the rules the declared holon runs by. Free text, never checked. Added 2026-11-29 |
 | `not_claimed`, `owed` | no | free text, never checked |
 
 ## 4. The closed vocabularies

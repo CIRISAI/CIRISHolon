@@ -27,6 +27,8 @@ holon-decl = {
   ? drops: [+ { what: text1, price: text1, ? closed: text1 }],
   ? kill: { text: text1, stated_at: date },
   ? draw: draw,
+  ? parameters: { + holon-id => { value: number, unit: text1, source: reference } },   ; added 2026-11-29: the numbers it states
+  ? rules: [+ text1],             ; added 2026-11-29: its rules, one line each, in plain words
   ? not_claimed: [+ text1],
   ? owed: [+ text1],
 }

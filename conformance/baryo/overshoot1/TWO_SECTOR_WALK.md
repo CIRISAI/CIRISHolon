@@ -332,3 +332,7 @@ Literal maximum of the SIGNED n*net over kappa (the positive branch; where the g
    46   0.3     1.4952      true    1.82565e-3     2.87316e4    1.73922e16    4.24933e14
    46   0.5     1.1419      true    2.03636e-3     3.20476e4    1.64678e16    3.80964e14
 ```
+
+## Measured on the frame's own walk: see `CONST_TAU_WALK.md`
+
+On frames of fixed duration the tables above are recomputed in `conformance/baryo/overshoot1/CONST_TAU_WALK.md`. One decay feeds one sector, so the net per decay is half the figure printed here (ratio `0.500000`). With that normalisation, on the frame's own walk, the observed excess `6.1e-10` gives `5.56e4` to `2.55e4` frames per Hubble time and the origin of matter at `1.25e16` to `1.85e16` GeV, no lower than `1.25e16` GeV. The claim and its evidence are the declaration `cosmos.frame_walk`.

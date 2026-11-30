@@ -17,3 +17,7 @@ description = "An independent integrator for the vendored T5 record (two-flavour
 # The staked tests are #[ignore]d because an unoptimised build makes them slow; they are run
 # with `cargo test --release -p holon-baryo -- --ignored --nocapture`.
 [dependencies]
+
+# FRAME-JOIN-1: the example `frame_join` joins the walk's n* to the final horizon with `holon_closure::frame`; a dev-dependency only (std-only crate), so the library and its isolation profile are unchanged.
+[dev-dependencies]
+holon-closure = { path = "../holon-closure" }

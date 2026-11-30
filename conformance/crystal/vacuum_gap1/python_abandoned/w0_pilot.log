@@ -1,0 +1,8 @@
+identity N=10 x=0.7 mu=0.0: w0_mean (field) 0.61314468 vs E0''/(2(N-1)) 0.61329987: diff 1.6e-04
+identity N=12 x=49.0 mu=-0.25: w0_mean (field) 0.90439125 vs E0''/(2(N-1)) 0.90439127: diff 1.8e-08
+x=1.0 N=14: w0_centre at mu=0 0.5280, at mu=-1/4 0.0677 (ratio 0.128), at mu=+40 (heavy, no screening) 1.0000 (ratio 1.89)
+x=1.0 N=16: w0_centre at mu=0 0.5262, at mu=-1/4 0.0546 (ratio 0.104), at mu=+40 (heavy, no screening) 1.0000 (ratio 1.90)
+x=1.0 N=18: w0_centre at mu=0 0.5259, at mu=-1/4 0.0500 (ratio 0.095), at mu=+40 (heavy, no screening) 1.0000 (ratio 1.90)
+x=0.5 N=14: w0_centre at mu=0 0.6799, at mu=-1/4 0.1485 (ratio 0.218), at mu=+40 (heavy, no screening) 1.0000 (ratio 1.47)
+x=0.5 N=16: w0_centre at mu=0 0.6798, at mu=-1/4 0.1462 (ratio 0.215), at mu=+40 (heavy, no screening) 1.0000 (ratio 1.47)
+x=0.5 N=18: w0_centre at mu=0 0.6798, at mu=-1/4 0.1459 (ratio 0.215), at mu=+40 (heavy, no screening) 1.0000 (ratio 1.47)

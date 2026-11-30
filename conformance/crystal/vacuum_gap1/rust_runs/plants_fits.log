@@ -1,0 +1,7 @@
+vacuum_gap1 mode=plants x=49 sizes=[98, 120, 140] M_inf(-1/4)=0.566002 loo=0.000202 M_inf(0)=0.597765 loo=0.000187 M_inf(+1/4)=0.629638 loo=0.000172
+vacuum_gap1 mode=plants P2: M(0)-M(-1/4)=0.031763 paper=0.031866 window=+-0.002 massless_over_inv_sqrt_pi=1.00321 bar=+-0.015 -> FIRES
+vacuum_gap1 mode=plants P1: M(+1/4)-M(-1/4)=0.063636 paper=0.063853 window=+-0.004 ordering=true -> FIRES
+P12 FIRE
+grace-sched: 052217-7a01ce done: rc 0, 5 s, need 0 GB (memory.peak 0, estimate 2)
+vacuum_gap1 mode=p3 x=49 mu=4 sizes=[44, 56, 72] exact=[0.75183355, 0.68945051, 0.64596233] worst_size_deviation=0.00006 fit_lattice=0.584019 fit_exact=0.583966 fit_deviation=0.00009 bar=0.003 -> FIRES
+P3 FIRE

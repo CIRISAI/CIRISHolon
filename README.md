@@ -8,7 +8,7 @@ deterministic, auditable results at every scale.
 that is whether its primitives (closure, the commuting square, carriage, the two portions)
 reach what the field has already established without being told the answer. Each such
 arrival is a CONVERGENT FINDING, credited by name to the programme it belongs to. On the
-main branch the record holds 23 convergent findings, 17 hits (stakes of the project's own,
+main branch the record holds 23 convergent findings, 18 hits (stakes of the project's own,
 typed before the read, that landed inside their bars), no result counted as NEW (one
 candidate), and 21 named misses. Further convergent findings read on branches and in notes
 are listed beside the ledger (`STANCE.md`, "What the project has earned: the
@@ -24,9 +24,10 @@ unread tests.
 
 **The frame.** The universe runs at a frame rate, and the frame rate forces what is seen. At
 a finite frame rate the two orders of a walk differ by `c / n`, and the engine measures
-`c = 0.30` to `0.35`, first order exactly, in its leptogenesis walk. The frame's statement
-is that this difference is the bias between matter and antimatter; with the observed excess
-and the frame as the Planck time it places the origin of matter at `6e15` to `3.5e16` GeV,
+`c = 0.30` to `0.35`, first order exactly, in its leptogenesis walk. With leptons and
+antileptons as two sectors taking each frame in opposite orders, and no CP phase in the
+decay, the engine measures a net excess of one over the other; with the observed excess and
+the frame as the Planck time it places the origin of matter at `4.7e15` to `1.22e16` GeV,
 the grand-unification scale. In frame units the cosmological constant is `3 / N²` with `N`
 the horizon's final size in cells, and the dark-energy fraction is the square of how far
 the horizon has grown toward it, `0.8276² = 0.685`. `N` follows from the flat Friedmann equation and the

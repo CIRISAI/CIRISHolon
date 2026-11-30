@@ -60,6 +60,7 @@
     "px",
     "level",
     "relative",
+    "coefficient",
     "absolute",
     "bits",
     "seconds",
@@ -70,6 +71,7 @@
     "closure": "The commuting square v o T = h o v for the named consumer, exactly or within its bound (lean/CIRISHolon/Object.lean, Tier.lean; the statistical form in StatClosure.lean).",
     "scene": "For a generated holon: an exact section law, and a transport cost against a frozen reference sample (lean/CIRISHolon/SceneCert.lean; OBJECT.md, 'The scene certificate').",
     "bound": "A stated bound on the named consumer's error.",
+    "floor": "A stated lower bound on a measured quantity that the named consumer needs at least that large: the bound is the least value the record supports, and it must not be below the consumer's budget, which is the least the consumer can use.",
     "none": "No certificate. Required for an illustration."
   },
   "basis": {
@@ -129,7 +131,7 @@
     "budget_unit_mismatch": "B. A renderer's budget is in neither px nor level.",
     "certificate_owed": "B. status is measured and certificate.kind is none.",
     "certificate_unbound": "B. A certificate does not name a view and consumer of this holon, its bound, and whether that is a price or a realised cost; or kind is none and it carries those members.",
-    "certificate_exceeds_budget": "B. The certificate's bound is in another unit than the consumer's budget, or looser than it.",
+    "certificate_exceeds_budget": "B. The certificate's bound is in another unit than the consumer's budget, or looser than it (for a floor, below it).",
     "illustration_certified": "B. status is illustration and certificate.kind is not none.",
     "illustration_undrawn": "B. status is illustration and there is no draw view, so no label says it is one.",
     "scene_not_generated": "B. A scene certificate on a holon that is not generated; or a generated holon with a closure or bound certificate.",

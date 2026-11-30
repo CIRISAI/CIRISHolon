@@ -427,7 +427,7 @@ def meaning(d, world, root, gates, register=False):
                     fail("certificate_exceeds_budget", f"{f['consumer']} needs agreement with {b['agrees_with']}; a bound of {bound['value']} is not zero")
             elif bound["value"] < 0:
                 fail("bound_negative", f"a {kind} certificate's bound is {bound['value']}: a bound is not below zero (a price may be)")
-            elif b["unit"] != bound["unit"] or bound["value"] > b["bound"]:
+            elif b["unit"] != bound["unit"] or (bound["value"] < b["bound"] if kind == "floor" else bound["value"] > b["bound"]):
                 fail("certificate_exceeds_budget", f"the certificate's {bound['value']} {bound['unit']} does not meet the budget of {b['bound']} {b['unit']}")
         if "regime" not in d:
             fail("regime_missing", f"a {kind} certificate with no regime")
@@ -725,7 +725,7 @@ def tag4(text):
 
 def claims(decls, answers, root):
     """One prototype per certificate and per price of a declaration that holds, shaped as the payload rule holon-claim
-    (CC 3.1.11, registered provisionally on the Constitution's rc22 at eeb4d0c; HOLON-DECL Section 9). Not rows: nothing
+    (CC 3.1.11, registered provisionally on the Constitution's rc22, tagged v1.0-rc22 (f467193); HOLON-DECL Section 9). Not rows: nothing
     is encoded or signed, and there is no signer."""
     ans = {r["label"]: r["answer"] for r in answers}
     tools = {digest(STD / "tools" / "holonc.py"): "standard/tools/holonc.py", digest(STD / "vocabulary.json"): "standard/vocabulary.json"}

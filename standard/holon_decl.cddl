@@ -42,7 +42,7 @@ bound-number = (uint / float) .ge 0           ; finite
 status   = "simulated" / "measured" / "catalogue" / "declared" / "wager" / "illustration"
 standing = "tier" / "sector" / "rung" / "input" / "medium" / "recorded"
 relation = "function" / "shared_edge" / "theory_change" / "context"
-unit     = "px" / "level" / "relative" / "absolute" / "bits" / "seconds" / "metres" / "count"
+unit     = "px" / "level" / "relative" / "coefficient" / "absolute" / "bits" / "seconds" / "metres" / "count"
 
 step = { kind: "computed" / "static" / "generated" / "measured" / "declared", ? engine: text1, ? engine_external: text1 }
        ; phase B: a computed step names exactly one of the two, and no other kind names either
@@ -60,7 +60,7 @@ consumer = {
 }
 
 certificate = {
-  kind: "closure" / "scene" / "bound" / "none",
+  kind: "closure" / "scene" / "bound" / "floor" / "none",
   ? for: { view: text1, consumer: text1 },
   ? bound: { value: number, unit: unit },   ; phase B: not below zero (bound_negative)
   ? basis: "price" / "realised",

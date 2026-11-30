@@ -1,0 +1,22 @@
+OVERSHOOT-1 run 1, 2026-11-29T21:02:33Z, frozen commit d8572ff (code 9da0b52)
+--- runner (stderr)
+cargo_guard: lock held, 9 GB available, cap 3 GB, jobs 2, threads 4: cargo run --release -p holon-baryo --example overshoot1_run
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.17s
+     Running `target/release/examples/overshoot1_run`
+--- scorer (score.py, frozen)
+gate (d) readings (instrument ratio, banked, instrument kappa, banked, Tr0 rel): [((10.0, 0.5), 2.7333934278895167, 2.733608284872103, 1.3781672786141157, 1.4069789999211344, -4.218847493575595e-14), ((30.0, 0.3), 2.847133663209874, 2.8476842863555403, 0.8315619731408435, 0.8351628143349434, -1.694200335577989e-13)]
+gate: pass [('self-estimate <= 1e-9 on every trace except the check points', True), ('instrument Tr(0) within 3e-3 of the walk quadrature (primary and spread)', True), ('washout-off plant: kappa-independent to 1e-8 at both points (and both present)', True), ('runner reproduces the banked peak at (K, p) = (10.0, 0.5): ratio 1 %, kappa x1.25, Tr(0) 1e-8', True), ('runner reproduces the banked peak at (K, p) = (30.0, 0.3): ratio 1 %, kappa x1.25, Tr(0) 1e-8', True)]
+S1 ratio misses on O (4 points): 0 | S2 kappa misses: 0 | S3 wrong calls (9): 0 | S4 not-won 2 of 12 pairs | S5 misses (9 points) ln-z plant 6, g-clock plant 7, min 6 | S6 spread inst 7.91% walk 7.21% d6 0.70 | S7 shift points over band: 0
+{'S1': 'MET', 'S2': 'MET', 'S3': 'MET', 'S4': 'BETWEEN', 'S5': 'MET', 'S6': 'MET', 'S7': 'MET'}
+BRANCH: partial | every KILL present: []
+point K=3.3 p=0.19 instrument peak 1.8708 kappa_peak 10000.0000 overshoot 0.0000 | clock 1.7197 kappa 29.8538 os 0.0000 | hubble 1.5881 unit-z 1.7417 ln-z 1.0913 g-clock 1.7682
+point K=4.6 p=0.08 instrument peak 1.6929 kappa_peak 10000.0000 overshoot 0.0000 | clock 1.5652 kappa 47.3151 os 0.0000 | hubble 1.4025 unit-z 1.5527 ln-z 1.3029 g-clock 1.6091
+point K=6.4 p=0.34 instrument peak 2.6325 kappa_peak 5.5361 overshoot 0.0060 | clock 2.6992 kappa 65.3131 os 0.0000 | hubble 2.4465 unit-z 2.5868 ln-z 2.4784 g-clock 2.9537
+point K=8.2 p=0.27 instrument peak 2.6945 kappa_peak 4.7558 overshoot 0.0095 | clock 2.7716 kappa 84.1395 os 0.0000 | hubble 2.4873 unit-z 2.6423 ln-z 2.6922 g-clock 3.0373
+point K=11.5 p=0.44 instrument peak 2.7453 kappa_peak 1.2224 overshoot 0.1059 | clock 2.8074 kappa 1.3967 os 0.0387 | hubble 3.0304 unit-z 2.7405 ln-z 3.2201 g-clock 3.0609
+point K=14 p=0.36 instrument peak 2.7692 kappa_peak 1.1790 overshoot 0.1174 | clock 2.8262 kappa 1.2994 os 0.0539 | hubble 3.1457 unit-z 2.7671 ln-z 3.2685 g-clock 3.0582
+point K=17 p=0.11 instrument peak 2.9228 kappa_peak 32.2356 overshoot 0.0006 | clock 2.9583 kappa 188.3649 os 0.0000 | hubble 2.3915 unit-z 2.6489 ln-z 2.9345 g-clock 3.1797
+point K=24 p=0.34 instrument peak 2.8154 kappa_peak 0.8409 overshoot 0.1868 | clock 2.8601 kappa 0.8679 os 0.1356 | hubble 3.6935 unit-z 2.8446 ln-z 3.0348 g-clock 3.0196
+point K=38 p=0.19 instrument peak 2.9361 kappa_peak 1.2308 overshoot 0.1829 | clock 2.9886 kappa 1.2895 os 0.1344 | hubble 3.7534 unit-z 2.9729 ln-z 3.1256 g-clock 3.1720
+check (reported only, no verdict) K=190 p=0.26 walk 3.026 instrument 3.053 own estimate 8.5e-13
+check (reported only, no verdict) K=2300 p=0.18 walk 3.410 instrument 3.398 own estimate 8.0e-11

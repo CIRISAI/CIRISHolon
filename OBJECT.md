@@ -100,7 +100,7 @@ interpretation, not measured), and STAKED, UNREAD (a prediction with its test na
    *THE PROJECT'S READING.*
 3. **The exception is hidden state that the record cannot reconstruct, and there what
    matters is a rate.** In a flavoured-leptogenesis model the hidden state is quantum
-   coherence: a wave when read more slowly than it evolves, a particle when read faster, and
+   coherence: a wave when read more slowly than it evolves (travels), a particle when read faster, and
    in between neither description closes. *The crossover: ESTABLISHED BY CONVERGENCE with
    the quantum Zeno crossover of Blanchet, Di Bari and Raffelt, on a model reproduced by a
    second instrument (not on the main branch). That the reader's rate forces what is seen:
@@ -137,7 +137,7 @@ commuting square at the universe's frame rate." "The frame rate of the universe 
 we see."
 
 1. **The walk.** The commuting square has two axes, scale and time, and the universe takes it one frame
-   at a time. One frame is the Planck time, `5.39e-44` s, and one cell the Planck length, `1.62e-35` m.
+   at a time. A frame is one view held for one step. One frame is the Planck time, `5.39e-44` s, and one cell the Planck length, `1.62e-35` m.
    The speed of light is one cell per frame: the step, not a speed something has. In one space dimension
    the walk gives the Dirac equation exactly as its long-wavelength limit, with an exact light cone: a
    convergent finding with Feynman's checkerboard and its successors. The counts here take the cell as
@@ -145,7 +145,7 @@ we see."
 2. **Mass.** A wall that steps the same way every frame is light. A wall that sometimes reverses is matter, and mass is the reversal rate
    (an amplitude per frame and its coherent period, not a chance: `m c² = ħ × rate`). A proton reverses once in `1.3e19` frames,
    an electron once in `2.4e22`, a `0.05` eV neutrino once in `2.4e29`. These are known masses written as counts: the walk
-   fixes no mass. Wave and particle are the two orders of one walk: between reads a wave, at a read a particle.
+   fixes no mass. Wave and particle are the two halves of every frame: between reads a wave, at a read a particle. The two orders of the halves belong to matter and antimatter.
    The one-dimensional walk is a convergent finding with Feynman's checkerboard.
 3. **Gravity.** `G = c⁵ τ² / ħ` is the definition of the Planck time, so gravity's strength is the
    choice of the cell, not an output. Jacobson's route (the Clausius relation on every local horizon,
@@ -255,7 +255,7 @@ we see."
 3. Gravity's strength: Jacobson's route reproduces the frame's equations, and Newton's constant is the
    choice of cell. Decided by: the cell's size.
 4. The gauge groups, the couplings and the masses: the walk does not fix them. Decided by: dynamic gauge
-   links on the walk, and a single Weyl walk in three space dimensions with finite range.
+   links (handovers) on the walk, and a single Weyl walk in three space dimensions with finite range.
 5. The coupling check: in the Standard Model alone the three one-loop couplings do not meet at any scale
    (crossings spread over a factor of `9000`); with superpartners above 1 TeV they cross at `9.8e15`,
    `1.45e16` and `2.5e16` GeV, the textbook unification result, a convergent finding (Georgi, Quinn and

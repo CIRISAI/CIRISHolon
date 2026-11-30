@@ -309,7 +309,7 @@ cites, and a result that lives on a branch or in a note is marked where it is us
    its price is how many frames of history must be kept. *THE PROJECT'S READING.*
 3. **The exception is hidden state that the record cannot reconstruct, and there what
    matters is a rate.** In the flavoured-leptogenesis model the hidden state is quantum
-   coherence. It behaves as a wave when it is read more slowly than it evolves and as a
+   coherence. It behaves as a wave when it is read more slowly than it evolves (travels) and as a
    particle when it is read faster; in between neither description closes, and the asymmetry
    is largest there. The clock that matters is the reader's rate against the washout, not
    the cosmic expansion. *The crossover: ESTABLISHED BY CONVERGENCE with the quantum Zeno

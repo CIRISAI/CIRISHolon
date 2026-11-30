@@ -248,11 +248,11 @@ we see."
    nat per cell and the Standard Model's content `0.75` to `1.4`, or about `5` with doublers, against
    the Planck cell's `1/4`. Decided by: the ground-state entanglement entropy of the walk across a
    plane, per cell of boundary.
-4. Lorentz covariance in three dimensions with interactions: a first-order chiral grid violates it by up
-   to `0.39` of the Planck energy, a time-symmetric split walk at second order, which passes the
-   free-particle bounds; with interactions the Collins et al. argument gives percent-level violation
-   against bounds of `1e-15` to `1e-27`. Decided by: the one-loop low-energy speeds of fermion and
-   photon in an interacting walk on the time-symmetric grid.
+4. Lorentz covariance in three dimensions with interactions: no exact symmetry of a fixed cubic walk fixes the ratio of the electron's and the photon's
+   limiting speeds. With every bare speed one cell per frame a leading-log estimate gives a difference of about `3.5e-4` to `9e-4` (band `2e-4` to `5e-3`)
+   against bounds near `1e-11` to `1e-20`, so a fixed cubic Planck grid with interactions fails by eight orders or more (estimate; the exact one-loop
+   integrals are written down, not yet evaluated). The known ways out, credited to Collins and co-authors' analysis, are a grid that is not fixed (Lorentz-
+   invariant discreteness), supersymmetry, or a custodial symmetry not known to exist. Decided by: evaluating those integrals on the time-symmetric grid.
 5. Gravity's strength: Jacobson's route reproduces the frame's equations, and Newton's constant is the
    choice of cell. Decided by: the cell's size.
 6. The gauge groups, the couplings and the masses: the walk does not fix them. Decided by: dynamic gauge

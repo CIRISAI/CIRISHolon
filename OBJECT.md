@@ -141,11 +141,11 @@ we see."
    the walk gives the Dirac equation exactly as its long-wavelength limit, with an exact light cone: a
    convergent finding with Feynman's checkerboard and its successors. The counts here take the cell as
    exactly one Planck length, which is put in.
-2. **Mass.** A wall that steps the same way every frame is light. A wall that sometimes reverses is
-   massive, and in frame units mass is the reversal rate: `m c² = ħ × rate`. A proton reverses once in
-   `1.3e19` frames, an electron once in `2.4e22`, a neutrino of `0.05` eV once in `2.4e29`. These are
-   known masses written as counts: the walk fixes no mass. Wave and particle are the two orders of one
-   walk: between reads a wave, at a read a particle, a convergent finding with Feynman's checkerboard.
+2. **Mass.** A wall that steps the same way every frame is light. A wall that sometimes reverses is matter, and mass is the reversal rate
+   (an amplitude per frame and its coherent period, not a chance: `m c² = ħ × rate`). A proton reverses once in `1.3e19` frames,
+   an electron once in `2.4e22`, a `0.05` eV neutrino once in `2.4e29`. These are known masses written as counts: the walk
+   fixes no mass. Wave and particle are the two orders of one walk: between reads a wave, at a read a particle.
+   The one-dimensional walk is a convergent finding with Feynman's checkerboard.
 3. **Gravity.** `G = c⁵ τ² / ħ` is the definition of the Planck time, so gravity's strength is the
    choice of the cell, not an output. Jacobson's route (the Clausius relation on every local horizon,
    the Unruh temperature, an area-law entropy of one quarter nat per cell) reproduces the frame's
@@ -204,15 +204,15 @@ we see."
    frame: its share grows as the square of the horizon's size, and the horizon is 83 % of the way to its
    final size.
 
-   The Record's capacity is `π N² = 3.307e122` nats, the horizon's entropy: a quarter of its area in
-   Planck cells (equivalently its area in cells of two Planck lengths, an exact fact of arithmetic), a
+   The Record's capacity is `π N² = 3.307e122 = 3π / Λ` in Planck units, the horizon's entropy in nats: a quarter
+   of its area in Planck cells (equivalently its area in cells of two Planck lengths, exact arithmetic), a
    convergent finding with Gibbons and Hawking. In frames, the two portions of `TIERS.md` §4 are these:
    the static portion is the fixed number `N`, and the organised portion is how much of that capacity is
    written, the horizon at the present frame. The ratios, the tanh form and the capacity as an entropy
    do not depend on the cell's size; the counts do.
 
    The present frame and the remaining life (`conformance/omega/FRAME_SUMMARY.txt`): the age is `t0 =
-   8.075669e60` frames (`13.80` Gyr), `3 t0 / 2N = 1.180` and `n / N = tanh(1.180) = 0.8276`. From now
+   8.075669e60` frames (`13.80` Gyr), `3 t0 / 2N = 1.180`, with `t0` the age in frames: the horizon is `0.8276` of its final size. From now
    the horizon reaches `0.90` of its final size in `1.9946e60` frames (`3.41` Gyr), `0.99` in
    `1.0028e61` frames (`17.13` Gyr) and `0.999` in `1.7918e61` frames (`30.61` Gyr); `N` frames are
    `17.53` Gyr. This is standard flat-Lambda cosmology written in cells and frames, from `H0 = 67.4`

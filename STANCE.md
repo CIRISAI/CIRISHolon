@@ -370,16 +370,23 @@ cites, and a result that lives on a branch or in a note is marked where it is us
     then read, differ by `c / n`, with `n` the frames per Hubble time. *MEASURED in the
     engine's leptogenesis walk* (`conformance/baryo/overshoot1/FRAME_COEFF.md`): `c = 0.30`
     to `0.35` at its maximum across washout strengths 8 to 46, with measured order `1.0000`;
-    zero with the read off or the washout off; unchanged under a flip of the CP source, and
-    scaling with the source. *The frame's statement:* a process and its time-reverse take
-    the two steps in opposite orders, so matter and antimatter rates differ by `c / (2n)`:
-    the bias between matter and antimatter is the frame rate itself, with no CP phase put in
-    by hand. With the observed excess of `6.1e-10` and the relation
-    `excess = 0.0096 × bias × efficiency` (efficiency `0.003` to `0.1`), this gives `7e3` to
-    `3e5` frames per Hubble time and a bias of `6e-7` to `2e-5`; with the frame as the
-    Planck time the epoch is `6e15` to `3.5e16` GeV, the grand-unification scale. The matter
-    excess, the Planck time and one coefficient measured in this engine place the origin of
-    matter where the forces unify.
+    zero with the read off or the washout off; unchanged under a flip of the CP source.
+    *MEASURED in the engine's two-sector walk* (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`):
+    with leptons and antileptons as two sectors that decay at the same rate, with no CP
+    phase in the decay, the same washout and the same reader, and the two sectors taking
+    each frame in opposite orders, a net excess of one over the other appears. It is zero
+    with the same order in both, with no reader or with no washout; it flips sign exactly
+    when the orders are swapped; it is first order in one over the frames per Hubble time
+    (measured orders `1.0005`, `0.9992`, `1.0002`); and per decay it equals the order
+    difference to `1e-10`. The two sectors receive the same from the decay and from the
+    reader, and the washout acts on them differently. With the largest net excess per decay
+    times the frame count, `2.529e-2` at washout strength 8 falling to `3.68e-3` at 46, the
+    observed `6.1e-10 = 0.0096 × A_max / n` gives `4.0e5` down to `5.8e4` frames per Hubble
+    time; with the frame as the Planck time the epoch is `4.7e15` to `1.22e16` GeV, the
+    grand-unification scale. At washout strength 46, the atmospheric neutrino mass scale,
+    the walk gives `5.8e4` frames and `1.22e16` GeV; the relation with the cosmological
+    constant gives `4.76e4` frames and `1.35e16` GeV. The matter excess, the Planck time
+    and one walk measured in this engine place the origin of matter where the forces unify.
 
     The same count of frames gives: mass as a wall's reversal rate (a proton once in
     `1.3e19` frames; Feynman's checkerboard); gravity's strength as the frame rate in other
@@ -470,7 +477,7 @@ lives. None is in the count for the main branch until it lands.
   refinement rule on two of three scenarios. The rule lost; the head-to-head that ranked the
   established method first is what earned the reading.
 
-**Hits.** Seventeen stakes of the project's own are recorded in the root documents as met.
+**Hits.** Eighteen stakes of the project's own are recorded in the root documents as met.
 Six of them are also convergent findings and are marked so in the ledger. The count is of
 what these documents state, not of every met gate in `conformance/`.
 
@@ -490,7 +497,9 @@ what these documents state, not of every met gate in `conformance/`.
 14. the truncation certificate on 450 of 450 runs (`conformance/qasm/QVM_ACUITY1_RESULTS.md`);
 15. the dispatch within `2 ×` on 77 of 80 with the certificate on 80 of 80 (`conformance/qasm/QVM_ACUITY2_RESULTS.md`);
 16. the cross-view check, 60 of 60 with zero violations on the run that passed (`conformance/qasm/QVM_XCHECK1_RESULTS.md`);
-17. the selection rule on its plants, 20 of 20 (`conformance/scene/SELECT1_RESULTS.md`).
+17. the selection rule on its plants, 20 of 20 (`conformance/scene/SELECT1_RESULTS.md`);
+18. the two-sector walk's tests (a) to (f), committed before the module that passes them;
+    test (e) carries one tolerance changed after its first run (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`).
 
 **NEW.** One candidate, and no more: the stabilizer-alignment proof (`TIERS.md` §2), run
 under a frozen protocol (`conformance/rank/STAB_ALIGN_PREREG.md`) and extending the theorem

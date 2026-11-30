@@ -200,3 +200,6 @@ impl CoarseHolon {
 }
 pub mod stabfid;
 pub mod stabalign;
+
+// STABFID-6B (conformance/rank/STABFID6B_PREREG.md): the minimiser (the alignment module is stab-align's).
+pub mod stabfid_min;

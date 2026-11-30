@@ -1,0 +1,59 @@
+{
+  "spec": "ciris/holon-decl/0",
+  "id": "ladder.counted_gap",
+  "name": "the counted gap",
+  "plain": "The counted gap: nothing on this record is computed between one cell and the first rung that is (the one-space-dimension chain, at about 1e-18 m). The picture is the same world line as the rung below, straight at one cell per frame, with a tick at every power of ten frames, and nothing else; the only thing the engine computes here is the count, in cells and in frames (holon-closure, frame::cells and frame::frames). An invented picture of the vacuum between would be a price in a regime the record does not have, so none is drawn. Where the first horizon's scene lands it will take part of this stretch.",
+  "status": "illustration",
+  "standing": "rung",
+  "carrier": {
+    "state": "the same straight world line, a tick at every power of ten frames, and a count of cells and frames; nothing else is computed between one cell and the first computed rung",
+    "unit_log10_m": -27
+  },
+  "step": {
+    "kind": "static"
+  },
+  "below": [
+    {
+      "id": "ladder.one_cell",
+      "relation": "shared_edge",
+      "basis": {
+        "path": "engine/crates/holon-draw-ladder/src/scenes/frame/grid.rs",
+        "note": "both rungs draw the one world line through the origin at one cell per frame, so the cross-fade between them shows the same line at two sizes"
+      }
+    }
+  ],
+  "views": [
+    {
+      "id": "picture",
+      "reads": "the rung's marks at the zoom's metres per pixel",
+      "consumers": [
+        {
+          "id": "holon_draw",
+          "kind": "renderer",
+          "budget": {
+            "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
+            "bound": 1.0,
+            "unit": "px"
+          }
+        }
+      ]
+    }
+  ],
+  "certificate": {
+    "kind": "none"
+  },
+  "draw": {
+    "rung": "the counted gap",
+    "marks": [
+      "disc",
+      "line"
+    ],
+    "span_z": [
+      -34.5,
+      -18.75
+    ],
+    "join_below": "fade",
+    "join_above": "cut",
+    "label": "illustration, not computed"
+  }
+}

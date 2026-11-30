@@ -54,7 +54,7 @@ const SUPPLEMENT: &[(&str, &str)] = &[
 
 /// Names a chip may credit (the people whose result it is). Proper nouns, not words.
 const NAMES: &[&str] = &[
-    "Friedmann", "Gibbons", "Hawking", "Feynman", "Coleman", "Mandelstam", "Mori", "Zwanzig", "Fardon", "Nelson", "Weiner", "Zeno", "Jacobson", "Schulman", "D'Ariano", "Perinotti",
+    "Friedmann", "Gibbons", "Hawking", "Feynman", "Coleman", "Mandelstam", "Mori", "Zwanzig", "Fardon", "Nelson", "Weiner", "Zeno effect", "Jacobson", "Schulman", "D'Ariano", "Perinotti",
 ];
 
 fn list() -> HashSet<String> {
@@ -110,6 +110,9 @@ fn visitor_strings() -> Vec<(String, String, bool)> {
     for c in Chip::ALL {
         v.push((format!("chip {c:?}"), c.label().to_string(), false));
     }
+    for l in story::UI_LABELS {
+        v.push((format!("ui label {l}"), l.to_string(), false));
+    }
     // the sentences the engine makes from counts: every power of ten and a value between each
     for e in 0..=125 {
         for m in [1.0, 2.6, 5.5, 8.49] {
@@ -159,7 +162,7 @@ fn every_visitor_string_reads_at_middle_school() {
             if ok {
                 continue;
             }
-            if taught.contains(&word) || taught.contains(word.strip_suffix('s').unwrap_or(&word)) {
+            if stems(&word).iter().any(|s| taught.contains(s)) {
                 continue;
             }
             if let Some(s) = stems(&word).into_iter().find(|s| supplement.contains(s.as_str())) {

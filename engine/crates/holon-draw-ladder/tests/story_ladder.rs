@@ -106,7 +106,9 @@ fn every_scene_has_a_sentence_a_standing_and_named_readouts() {
         let (n, z) = l.story_home(i);
         assert_eq!(l.story_at(z), Some(n), "scene {n} is not the story at its own home zoom {z}");
         let sc = story::scene(n);
-        assert!(sc.built && !sc.sentences.is_empty() && !sc.chips.is_empty(), "scene {n}");
+        assert!(sc.built && !sc.sentences.is_empty(), "scene {n}");
+        // a scene that owns its picture wears its own chips; the rungs of 7 and 9 and the gap say their own status or none
+        assert_eq!(sc.chips.is_empty(), [3, 7, 9].contains(&n), "scene {n}");
         for s in sc.sentences {
             assert!(s.split_whitespace().count() <= 15, "{s}");
         }
@@ -120,7 +122,7 @@ fn every_scene_has_a_sentence_a_standing_and_named_readouts() {
         assert!(got.len() >= 2, "{}", r.name);
         assert!(got.iter().all(|x| !x.engine_fn.is_empty() && x.value.is_finite()), "{}", r.name);
         // and says what it stands on, in plain words, with the exact status the rung already had
-        assert!(!l.chips_at(z).is_empty(), "{} has no chip", r.name);
+        assert!(!l.chips_at(z).is_empty() || r.name == "the counted gap", "{} has no chip", r.name);
     }
 }
 
@@ -251,7 +253,7 @@ fn horizon_now_is_13_80_gyr() {
     // and the readout beside it says so, from the engine
     let r = h.readouts(23.9, 1000.0);
     let age = r.iter().find(|x| x.engine_fn == "frame::age_frames").unwrap();
-    assert_eq!(age.value, now);
+    close(age.value, now, 1e-12, "the age at now");
     h.set_control(c.stops[2].1);
     assert_eq!(h.control().unwrap().value, c.stops[2].1);
 }

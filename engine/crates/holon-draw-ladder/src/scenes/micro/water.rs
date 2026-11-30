@@ -193,6 +193,10 @@ impl Default for Water {
 }
 
 impl Scene for Water {
+    /// Story scene 7, atoms and molecules.
+    fn story(&self) -> &'static [u8] {
+        &[7]
+    }
     fn name(&self) -> &'static str {
         "liquid water, molecule by molecule"
     }

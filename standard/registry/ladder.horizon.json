@@ -1,0 +1,60 @@
+{
+  "spec": "ciris/holon-decl/0",
+  "id": "ladder.horizon",
+  "name": "the horizon",
+  "plain": "The edge of what can ever be seen, drawn from the frame's own arithmetic (holon-closure, frame.rs): the Hubble horizon is n cells across now and approaches N = 1.026e61 cells, from H0 = 67.4 km/s/Mpc and a dark-energy share of 0.685 taken as the registry's inputs (conformance/omega/FRAME_SUMMARY.txt). The sphere is the final horizon's size; its surface, cut into equal patches, is the Record's capacity, and the lit patches are the share written, (n over N) squared, which is also dark energy's share of the density. The curve is the flat matter-plus-constant solution with radiation neglected: Friedmann's, with the horizon-entropy reading of Gibbons and Hawking. Reading the lit share as the Record written is the project's. This repository does not test the cosmology; its cosmological rung is a wager (TIERS.md section 4).",
+  "status": "simulated",
+  "standing": "rung",
+  "carrier": {
+    "state": "the final horizon as a sphere cut into equal patches, the share written lit, and the horizon now inside it; the flat matter-plus-constant curve in frames, radiation neglected",
+    "unit_log10_m": 26
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/crates/holon-closure/src/frame.rs"
+  },
+  "below": [
+    {
+      "id": "ladder.cosmic_web",
+      "relation": "shared_edge",
+      "basis": {
+        "path": "engine/crates/holon-draw-ladder/src/scenes/horizon.rs",
+        "note": "the web hands over to the horizon at one zoom; the web draws a sphere at the edge of the observable universe and the horizon draws the Hubble sphere, and the caption says which"
+      }
+    }
+  ],
+  "views": [
+    {
+      "id": "picture",
+      "reads": "the rung's marks at the zoom's metres per pixel",
+      "consumers": [
+        {
+          "id": "holon_draw",
+          "kind": "renderer",
+          "budget": {
+            "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
+            "bound": 1.0,
+            "unit": "px"
+          }
+        }
+      ]
+    }
+  ],
+  "certificate": {
+    "kind": "none"
+  },
+  "draw": {
+    "rung": "the horizon",
+    "marks": [
+      "quad",
+      "sphere"
+    ],
+    "span_z": [
+      23.3,
+      24.5
+    ],
+    "join_below": "fade",
+    "join_above": "none",
+    "label": "simulated live"
+  }
+}

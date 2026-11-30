@@ -4,16 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#0b0f0e" />
-    <title>CIRISHolon · from the vacuum to the universe</title>
+    <title>CIRISHolon · the story of the frame, from one cell to the horizon</title>
     <style>
       html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #0b0f0e; }
       canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+      #numbers { position: fixed; left: 0; right: 0; bottom: 0; color: #ede9df; font: 12px/1.4 sans-serif; pointer-events: none; }
+      #numbers summary { pointer-events: auto; cursor: pointer; width: max-content; margin: 0 0 6px 50%; transform: translateX(-50%); padding: 3px 10px; background: rgba(23,32,29,.85); border-radius: 10px; }
+      #numbers[open] { pointer-events: auto; background: rgba(11,15,14,.94); max-height: 60vh; overflow: auto; }
+      #numbers table { border-collapse: collapse; margin: 6px auto 12px; font: 12px monospace; }
+      #numbers td { padding: 2px 10px; border-bottom: 1px solid rgba(112,166,142,.2); }
+      #numbers td:first-child { color: #70a68e; }
       #err { position: fixed; inset: 0; display: none; place-items: center; padding: 24px; color: #ede9df; font: 14px sans-serif; text-align: center; }
     </style>
   </head>
   <body data-engine="loading">
-    <canvas id="c" aria-label="One zoom from the vacuum to the universe. Wheel or pinch to zoom, W and S to fly in and out, drag to turn, B switches between the host band and the whole range."></canvas>
+    <canvas id="c" aria-label="The story of the frame: one zoom from one cell to the horizon of the universe. Wheel or pinch to zoom, W and S to fly in and out, drag to turn, B switches between the host band and the whole range."></canvas>
     <div id="err"></div>
+    <details id="numbers"><summary>the numbers, in full</summary><table id="numbers-table"></table></details>
     <script type="module">
       import { createDrawer } from "./draw.js";
       import { createTextProvider } from "./text.js";
@@ -45,18 +52,22 @@
       const BAND = [Number(q.get("lo") || -1.0), Number(q.get("hi") || 4.2)];
       const hosted = q.has("lo") || q.has("hi");
       let clamp = q.get("switch") === "on";
-      const setBand = () => clamp ? w.hl_band(BAND[0], BAND[1], 1) : hosted ? w.hl_band(BAND[0], BAND[1], 0) : w.hl_band(0, 0, 0);
-      setBand();
+      const setBand = () => { clamp ? w.hl_band(BAND[0], BAND[1], 1) : hosted ? w.hl_band(BAND[0], BAND[1], 0) : w.hl_band(0, 0, 0); setLine(); };
       // the zoom (log10 metres per device pixel) eases toward a target, so a wheel notch or a key is
-      // a smooth move; it opens on the ground underfoot, at human scale, unless ?z= says otherwise
-      const view = { z: q.get("z") ? Number(q.get("z")) : -2.2, yaw: 0.8, pitch: 0.42 };
+      // a smooth move; it opens on the story's first scene, one cell and one frame, unless ?z= or
+      // ?scene= says otherwise. The engine says where each scene is best seen.
+      const sceneAt = (n) => { for (let i = 0; i < w.hl_story_len(); i++) if (w.hl_story_scene(i) === n) return i; return -1; };
+      const home = (i) => ({ z: w.hl_story_home(i, 0), yaw: w.hl_story_home(i, 1), pitch: w.hl_story_home(i, 2) });
+      const start = home(Math.max(0, sceneAt(Number(q.get("scene") || 1))));
+      const view = { z: q.get("z") ? Number(q.get("z")) : start.z, yaw: q.get("z") ? 0.8 : start.yaw, pitch: q.get("z") ? 0.42 : start.pitch };
       let target = view.z;
-      const NAV = 0x50000000;
+      const NAV = 0x50000000, STORY = 0x51000000, STORY_SLIDER = STORY + 2;
       const zoomBy = (d) => { target = w.hl_clamp_z(target + d); };
       const setLine = () => {
-        const s = (clamp ? "switch ON: street to globe" : "switch OFF: universe to vacuum") + "  ·  1 px = 10^" + view.z.toFixed(1) + " m  ·  fly: W/S in and out, A/D, R/F, Q/E, arrows; drag to turn, right-drag to pan";
+        const s = (clamp ? "switch ON: street to globe" : "switch OFF: one cell to the horizon") + "  ·  fly: W/S in and out, A/D, R/F, Q/E, arrows; drag to turn, right-drag to pan";
         const b = enc.encode(s); const p = w.hl_scratch(b.length); new Uint8Array(w.memory.buffer, p, b.length).set(b); w.hl_caption_line(p, b.length);
       };
+      setBand();
       // FLIGHT: keys held move continuously. W and S fly in and out (the zoom, two decades a
       // second), A and D slide left and right, R and F up and down (a fifth of the view a second),
       // Q and E turn, the arrow keys turn and tilt; shift goes three times as fast.
@@ -116,7 +127,7 @@
           case 8: panBy(step, 0); break;
           case 9: zoomBy(-1); break;
           case 10: zoomBy(1); break;
-          case 12: target = w.hl_clamp_z(-2.2); view.yaw = 0.8; view.pitch = 0.42; w.hl_pan_reset(); break;
+          case 12: { const h = home(0); target = w.hl_clamp_z(h.z); view.yaw = h.yaw; view.pitch = h.pitch; w.hl_pan_reset(); break; }
           case 13: clamp = !clamp; setBand(); target = w.hl_clamp_z(target); view.z = w.hl_clamp_z(view.z); break;
         }
       };
@@ -124,6 +135,8 @@
       canvas.addEventListener("pointerdown", (e) => {
         canvas.setPointerCapture(e.pointerId); touches.set(e.pointerId, [e.clientX, e.clientY]);
         const [x, y] = dev(e), tag = w.hl_pick(x, y);
+        if (tag === STORY_SLIDER) { drag = { mode: "story-slider" }; w.hl_story_slide(x); return; }
+        if (tag >= STORY && tag < STORY + 0x1000000) { const to = w.hl_story_act(tag); if (!Number.isNaN(to)) target = w.hl_clamp_z(to); drag = null; return; }
         if (tag === NAV + 1) drag = { mode: "ring", x: e.clientX, y: e.clientY, a: Math.atan2(y - w.hl_nav(1), x - w.hl_nav(0)) };
         else if (tag === NAV + 11) { drag = { mode: "slider" }; target = w.hl_clamp_z(w.hl_nav_z(y)); }
         else if (tag) { act(tag); drag = null; }
@@ -136,18 +149,26 @@
         const [x, y] = dev(e);
         if (drag.mode === "ring") { const a = Math.atan2(y - w.hl_nav(1), x - w.hl_nav(0)); view.yaw += a - drag.a; drag.a = a; }
         else if (drag.mode === "slider") target = w.hl_clamp_z(w.hl_nav_z(y));
+        else if (drag.mode === "story-slider") w.hl_story_slide(x);
         else if (drag.mode === "pan") { const s = canvas.width / canvas.getBoundingClientRect().width; panBy(-(e.clientX - drag.x) * s, (e.clientY - drag.y) * s); }
         else { view.yaw -= (e.clientX - drag.x) * 0.006; view.pitch = Math.max(-1.45, Math.min(1.45, view.pitch + (e.clientY - drag.y) * 0.006)); }
         drag.x = e.clientX; drag.y = e.clientY;
       });
       const up = (e) => { touches.delete(e.pointerId); pinch = null; drag = null; };
       canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
+      const str = (len) => dec.decode(new Uint8Array(w.memory.buffer, w.hl_text_ptr(), len));
+      { const t = document.getElementById("numbers-table");
+        for (let i = 0; i < w.hl_frame_summary_len(); i++) {
+          const tr = document.createElement("tr");
+          for (const which of [0, 1, 2]) { const td = document.createElement("td"); td.textContent = str(w.hl_frame_summary_text(i, which)); tr.appendChild(td); }
+          t.appendChild(tr);
+        } }
       const batches = []; const pool = [];
       let last = performance.now(), first = true;
       function frame(now) {
         const dt = Math.min(0.1, (now - last) / 1000); last = now;
         fly(dt);
-        view.z += (target - view.z) * Math.min(1, dt * 10); // ease toward the target
+        { const d = (target - view.z) * Math.min(1, dt * 10); view.z += Math.sign(d) * Math.min(Math.abs(d), 12 * dt); } // ease toward the target, at most a dozen decades a second
         if (Math.abs(target - view.z) < 1e-4) view.z = target;
         const W = canvas.clientWidth * DPR | 0, H = canvas.clientHeight * DPR | 0;
         if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
@@ -155,7 +176,6 @@
         gl.clearColor(0.043, 0.059, 0.055, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         text.beginFrame();
         w.hl_advance(dt);
-        setLine();
         const epoch = text.epoch;
         let n = w.hl_view(view.z, view.yaw, view.pitch, W, H, DPR, Date.now() / 1000);
         if (text.epoch !== epoch) { w.hl_text_stale(); n = w.hl_view(view.z, view.yaw, view.pitch, W, H, DPR, Date.now() / 1000); }

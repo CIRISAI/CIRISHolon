@@ -1,0 +1,62 @@
+{
+  "spec": "ciris/holon-decl/0",
+  "id": "ladder.one_cell",
+  "name": "one cell, one frame",
+  "plain": "A diagram, not a photograph: nothing this small can be seen. The grid is the frame's own arithmetic (holon-closure, frame.rs): one cell is the Planck length, 1.6e-35 m, and one frame is the Planck time, 5.4e-44 s; light moves one cell per frame, so a wall that never turns steps one cell every frame and its world line is a straight diagonal. The rows below the wall are the frames already taken, stacked and never edited. The constants are CODATA 2018 values typed from memory of the tables and held only by the module's own consistency tests. That space is a grid of cells and time a count of frames is the project's reading (STANCE.md statement 10), not a measurement; Feynman, Jacobson and Schulman, and D'Ariano and Perinotti walked on such grids first.",
+  "status": "declared",
+  "standing": "rung",
+  "carrier": {
+    "state": "a grid of cells in one space dimension, one wall that steps one cell per frame, and the frames already taken stacked below it",
+    "unit_log10_m": -35
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/grid.rs"
+  },
+  "below": [],
+  "source": [
+    {
+      "path": "engine/crates/holon-closure/src/frame.rs",
+      "note": "the cell is PLANCK_LENGTH_M and the frame PLANCK_TIME_S, CODATA 2018, typed from memory of the tables"
+    },
+    {
+      "path": "STANCE.md",
+      "note": "statement 10: the universe runs at a frame rate"
+    }
+  ],
+  "views": [
+    {
+      "id": "picture",
+      "reads": "the rung's marks at the zoom's metres per pixel",
+      "consumers": [
+        {
+          "id": "holon_draw",
+          "kind": "renderer",
+          "budget": {
+            "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
+            "bound": 1.0,
+            "unit": "px"
+          }
+        }
+      ]
+    }
+  ],
+  "certificate": {
+    "kind": "none"
+  },
+  "draw": {
+    "rung": "one cell, one frame",
+    "marks": [
+      "disc",
+      "line",
+      "quad"
+    ],
+    "span_z": [
+      -38,
+      -34.5
+    ],
+    "join_below": "none",
+    "join_above": "fade",
+    "label": "declared input"
+  }
+}

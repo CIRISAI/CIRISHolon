@@ -1,0 +1,666 @@
+//! The story of the frame, told on the ladder: three layers of words, the words for numbers, and
+//! the one screen tile that draws them.
+//!
+//! # Three layers
+//!
+//! 1. **The sentence** (always on screen): middle-school English, no digit, no symbol, no unit.
+//!    Numbers in it are WORDS made by [`plain_number`]; the exact figure is in the fine print.
+//! 2. **The chip** (always on screen, plain words): where the picture stands, one of the seven
+//!    [`Chip`]s. A chip tells the visitor whose result or whose claim it is.
+//! 3. **The fine print** (one tap on a chip): the exact number from the engine with the name of
+//!    the engine function it came from, the scene's technical captions, and the rung's own
+//!    `source()` paragraph, unchanged.
+//!
+//! Every sentence below is the lead's wording (`STORY_PLAN.md` Revision 2, 2026-11-29), with one
+//! change: the `/` in a control label is written "or", because the reading-level gate
+//! (`tests/story_reading.rs`) bans symbols and the lead's own rule says the same.
+//!
+//! Nothing here computes a physical number. Every count is a `holon_closure::frame` function,
+//! called by the scene that owns it and named in the [`Readout`].
+use holon_draw::ladder::Status;
+use holon_draw::ui::{Text, Ui};
+use holon_draw::{Instance, Kind, Tile, PARAMS_NEUTRAL};
+
+/// The story's handles on a screen tile. A host maps a picked handle to [`crate::abi::hl_story_act`].
+pub const STORY: u32 = 0x5100_0000;
+/// A chip, or the fine-print label: a tap opens or closes the fine print.
+pub const FINE: u32 = STORY + 1;
+/// The control's slider track and thumb: a drag sets the control.
+pub const SLIDER: u32 = STORY + 2;
+/// The control, when it is a button.
+pub const BUTTON: u32 = STORY + 3;
+
+/// What the page says on the fine-print tap, and after it was tapped.
+pub const UI_LABELS: [&str; 2] = ["the fine print", "hide the fine print"];
+
+/// The seven words the story teaches, and the scene that teaches each. A taught word is used
+/// only from its scene on, and its scene is the first to use it (`tests/story_reading.rs`).
+pub const TAUGHT: [(&str, u8); 7] = [("cell", 1), ("frame", 1), ("matter", 2), ("antimatter", 2), ("atom", 7), ("molecule", 7), ("dark energy", 10)];
+
+// ---------------------------------------------------------------------------------------
+// chips
+// ---------------------------------------------------------------------------------------
+
+/// Where a picture stands, in plain words. The first six replace the technical standings
+/// (`MEASURED IN THE ENGINE`, `CONVERGENT FINDING`, `THE PROJECT'S READING`, `DECLARED INPUT`,
+/// `CATALOGUE VALUES`, `ILLUSTRATION`, `WAGER`); the exact term is in the fine print.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Chip {
+    /// The engine computed this as you watch, or read it from a banked engine run.
+    Measured,
+    /// A result that belongs to another programme; always with the name.
+    OthersFirst,
+    /// An adopted interpretation of the project's.
+    OurClaim,
+    /// An input taken as given.
+    Given,
+    /// A value someone else measured and published.
+    OtherMeasure,
+    /// A picture: nothing computes it.
+    Drawing,
+    /// A position with a kill.
+    Bet,
+}
+
+impl Chip {
+    pub const ALL: [Chip; 7] = [Chip::Measured, Chip::OthersFirst, Chip::OurClaim, Chip::Given, Chip::OtherMeasure, Chip::Drawing, Chip::Bet];
+
+    pub fn label(self) -> &'static str {
+        match self {
+            Chip::Measured => "the engine measured this",
+            Chip::OthersFirst => "others found this first",
+            Chip::OurClaim => "this is our claim",
+            Chip::Given => "given, not worked out",
+            Chip::OtherMeasure => "other people's measurements",
+            Chip::Drawing => "a drawing, not worked out",
+            Chip::Bet => "a bet",
+        }
+    }
+
+    /// The technical standing this chip stands for, shown in the fine print.
+    pub fn standing(self) -> &'static str {
+        match self {
+            Chip::Measured => "MEASURED IN THE ENGINE",
+            Chip::OthersFirst => "CONVERGENT FINDING",
+            Chip::OurClaim => "THE PROJECT'S READING",
+            Chip::Given => "DECLARED INPUT",
+            Chip::OtherMeasure => "CATALOGUE VALUES",
+            Chip::Drawing => "ILLUSTRATION",
+            Chip::Bet => "WAGER",
+        }
+    }
+
+    /// The chip a rung's [`Status`] says.
+    pub fn from_status(s: Status) -> Chip {
+        match s {
+            Status::Simulated | Status::Measured => Chip::Measured,
+            Status::Declared => Chip::Given,
+            Status::Catalogue => Chip::OtherMeasure,
+            Status::Wager => Chip::Bet,
+            Status::Illustration => Chip::Drawing,
+        }
+    }
+
+    fn colour(self) -> [u8; 4] {
+        match self {
+            Chip::Measured => [35, 105, 87, 255],
+            Chip::OthersFirst => [60, 86, 120, 255],
+            Chip::OurClaim => [140, 98, 40, 255],
+            Chip::Given => [92, 82, 112, 255],
+            Chip::OtherMeasure => [70, 92, 70, 255],
+            Chip::Drawing => [74, 80, 78, 255],
+            Chip::Bet => [128, 66, 46, 255],
+        }
+    }
+}
+
+/// The chip's words with the credit that goes after a colon.
+pub fn chip_text(c: Chip, credit: &str) -> String {
+    if c == Chip::OthersFirst && !credit.is_empty() {
+        format!("{}: {}", c.label(), credit)
+    } else {
+        c.label().to_string()
+    }
+}
+
+// ---------------------------------------------------------------------------------------
+// the scenes' words
+// ---------------------------------------------------------------------------------------
+
+/// One scene of the story: what the visitor reads, and the fine print under it.
+#[derive(Debug)]
+pub struct StoryScene {
+    pub n: u8,
+    pub name: &'static str,
+    /// Told on the ladder today. The others are written and gated now, and shown when their
+    /// stage lands (`STORY_PLAN.md` Revision 2, section R5).
+    pub built: bool,
+    /// The visitor's sentences, in order. Each is a sentence of its own, at most fifteen words.
+    pub sentences: &'static [&'static str],
+    /// The chips this scene wears when it owns its picture (empty: the rung's own status).
+    pub chips: &'static [Chip],
+    /// Whose result, for an `OthersFirst` chip.
+    pub credit: &'static str,
+    /// The control's label, as the visitor reads it.
+    pub control: Option<&'static str>,
+    /// The scene's technical lines, one tap down, unchanged from `STORY_PLAN.md` section C.
+    pub fine: &'static [&'static str],
+    /// The zoom, yaw and pitch the scene is best seen at.
+    pub home: (f64, f64, f64),
+}
+
+const FLAT: f64 = std::f64::consts::FRAC_PI_2;
+
+pub static SCENES: [StoryScene; 11] = [
+    StoryScene {
+        n: 1,
+        name: "one cell, one frame",
+        built: true,
+        sentences: &[
+            "This is the smallest piece of space.",
+            "We call it a cell.",
+            "Time moves in tiny ticks.",
+            "We call each tick a frame.",
+            "Light moves one cell every frame.",
+            "Nothing this small can be seen.",
+            "So this is a diagram.",
+        ],
+        chips: &[Chip::OurClaim],
+        credit: "",
+        control: Some("Slower or faster"),
+        fine: &[
+            "THE PROJECT'S READING. One frame is the Planck time and one cell the Planck length. Walks on such a grid: Feynman; Jacobson and Schulman; D'Ariano and Perinotti.",
+            "The cell and the frame are `holon_closure::frame::PLANCK_LENGTH_M` and `PLANCK_TIME_S` (CODATA 2018, typed from memory of the tables and checked by the module's consistency tests). The wall steps one cell per engine frame; the control sets engine frames per second of the visitor's time, at most one engine frame per drawn frame.",
+        ],
+        home: (-37.0, -FLAT, 1.2),
+    },
+    StoryScene {
+        n: 2,
+        name: "the first horizon: two orders",
+        built: false,
+        sentences: &[
+            "Each frame has two parts.",
+            "Things change, and things get looked at.",
+            "Matter does them in one order.",
+            "Antimatter, its mirror twin, does them in the other.",
+            "A little more matter is left over.",
+            "That is us.",
+        ],
+        chips: &[Chip::Measured, Chip::OurClaim],
+        credit: "",
+        control: Some("Frames in one beat of the young universe"),
+        fine: &[
+            "The engine ran a small model of how matter began. We set the two orders opposite. We did not prove nature does.",
+            "Engine run: a two-flavour leptogenesis model. No CP phase in the decay; the opposite orders are the setup, not a result.",
+            "The excess comes from the washout acting on the two sectors at different moments. It is not a source. Size: a two-flavour toy's.",
+            "That matter and antimatter take opposite orders, and the epoch this gives, are the project's reading.",
+        ],
+        home: (-33.0, -FLAT, 1.2),
+    },
+    StoryScene {
+        n: 3,
+        name: "the counted gap",
+        built: true,
+        sentences: &["Nothing we have worked out lives at these sizes.", "So we just count cells."],
+        chips: &[],
+        credit: "",
+        control: None,
+        fine: &["No rung: nothing on this record is computed between these scales. The counter is arithmetic (`holon_closure::frame::cells`, `frames`). Until the first horizon's scene lands, the stretch from `z = -34.5` to the first computed rung is all gap."],
+        home: (-27.0, -FLAT, 1.2),
+    },
+    StoryScene {
+        n: 4,
+        name: "a wall that reverses",
+        built: false,
+        sentences: &["Light never turns around.", "Matter does.", "The more often a thing turns around, the heavier it is."],
+        chips: &[Chip::OthersFirst],
+        credit: "Feynman",
+        control: Some("Which one: proton, electron, neutrino"),
+        fine: &["Mass as a reversal rate, in one space dimension. The walk shown is this engine's, at a step far coarser than a cell."],
+        home: (-19.0, -FLAT, 1.2),
+    },
+    StoryScene {
+        n: 5,
+        name: "four waveforms",
+        built: false,
+        sentences: &[
+            "Flat is empty space.",
+            "One step up is a wall that can travel.",
+            "Two bumps are a pair that stays together.",
+            "One step down is the wall's mirror twin.",
+        ],
+        chips: &[Chip::OthersFirst],
+        credit: "Coleman and Mandelstam",
+        control: Some("Push from outside: off or half"),
+        fine: &["The massive Schwinger model, one dimension, twelve sites, ground states only. Measured here as a confirmation (KINK-0). The two-bit names are the project's reading."],
+        home: (-17.5, -FLAT, 1.2),
+    },
+    StoryScene {
+        n: 6,
+        name: "wave and particle",
+        built: false,
+        sentences: &["When nobody looks, it spreads out like a wave.", "When it is looked at, it is in one place.", "How often you look changes what you see."],
+        chips: &[Chip::OthersFirst],
+        credit: "the quantum Zeno effect",
+        control: Some("How often it is looked at"),
+        fine: &["The walk of scene 4 with a reader added. Each dot is one seeded draw at a read; the spread is over all draws."],
+        home: (-15.0, -FLAT, 1.2),
+    },
+    StoryScene {
+        n: 7,
+        name: "atoms and molecules",
+        built: true,
+        sentences: &[
+            "Atoms stick together and make molecules.",
+            "From far away, you only need a few facts about each one.",
+            "Atoms are too small to see too.",
+            "We draw each one as a ball at its true size.",
+        ],
+        chips: &[],
+        credit: "",
+        control: None,
+        fine: &["The chip is each rung's own status: the live hydrogen pair is simulated, the liquid is an illustration. A molecular sample is a sample of the cell above, not this cell's own molecules."],
+        home: (-12.7, 0.8, 0.42),
+    },
+    StoryScene {
+        n: 8,
+        name: "the water cube",
+        built: false,
+        sentences: &[
+            "To know this water, keep what cannot be lost.",
+            "That is how much there is and how it moves.",
+            "Add a short memory: each block's level and its tilt.",
+            "That is enough.",
+            "From here up, it is drawn the way it would really look.",
+        ],
+        chips: &[Chip::Measured, Chip::OthersFirst],
+        credit: "Mori and Zwanzig",
+        control: Some("Tilt the cube"),
+        fine: &["One case: the record tightens closure. The mean alone also stays inside the budget here.", "Temperature is relaxed by a thermostat, not conserved. Constants marked unexplained are unexplained."],
+        home: (-5.0, 0.8, 0.42),
+    },
+    StoryScene {
+        n: 9,
+        name: "the tiers between",
+        built: true,
+        sentences: &["From here to the edge, our engine only counts.", "Every distance is a number of cells."],
+        chips: &[],
+        credit: "",
+        control: None,
+        fine: &["As the rungs say: catalogue values and drawings. The count of cells and frames is computed; the picture is not."],
+        home: (10.0, 0.8, 0.42),
+    },
+    StoryScene {
+        n: 10,
+        name: "the horizon",
+        built: true,
+        sentences: &[
+            "This is the edge of what we can ever see.",
+            "Dark energy is the thing making space grow faster.",
+            "The lit part shows how much of the story is written.",
+            "Dark energy's share is the same amount.",
+        ],
+        chips: &[Chip::OthersFirst, Chip::OurClaim],
+        credit: "Friedmann; Gibbons and Hawking",
+        control: Some("Time: the start, now, or far ahead"),
+        fine: &[
+            "The horizon is the Hubble radius. The curve is the flat matter-plus-constant solution. Reading the filled share as the Record written is the project's.",
+            "The cosmological rung remains a wager (TIERS.md section 4).",
+            "The sphere is drawn at the final horizon's size, N cells; its surface is cut into equal patches and the lit patches are the share (n over N) squared. The inner glow sphere is the horizon now. The curve is `holon_closure::frame::horizon_fraction_at`; radiation is neglected.",
+        ],
+        home: (23.9, 0.8, 0.42),
+    },
+    StoryScene {
+        n: 11,
+        name: "the two ends",
+        built: true,
+        sentences: &[
+            "Take the edge when matter began.",
+            "Take the edge at the very end.",
+            "Multiply them.",
+            "You always get the same number.",
+            "The smallest and the biggest are tied together.",
+        ],
+        chips: &[Chip::OurClaim],
+        credit: "",
+        control: Some("Go back to one cell"),
+        fine: &[
+            "The count at the origin is solved from this relation, so it is not yet a prediction. The walk alone gives 5.8e4, not 4.76e4.",
+            "Dark energy's scale beside the neutrino's: Fardon, Nelson and Weiner. The seesaw relation is a convergent finding.",
+            "The bars are the logarithms of the two counts, end to end: their total length is the logarithm of the product, `holon_closure::frame::joining_product`.",
+        ],
+        home: (24.4, 0.8, 0.42),
+    },
+];
+
+/// The scene numbered `n` (1 to 11).
+pub fn scene(n: u8) -> &'static StoryScene {
+    &SCENES[(n as usize).clamp(1, 11) - 1]
+}
+
+// ---------------------------------------------------------------------------------------
+// readouts and controls
+// ---------------------------------------------------------------------------------------
+
+/// A number on the story: what it is, its value, its unit, and the engine function it came from.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Readout {
+    pub label: &'static str,
+    pub value: f64,
+    pub unit: &'static str,
+    pub engine_fn: &'static str,
+}
+
+/// The two counts every rung carries: how many cells across the view, and how many frames light
+/// takes to cross it, for a view `width_px` device pixels wide at zoom `z` (log10 metres per
+/// pixel). Both from `holon_closure::frame`.
+pub fn view_readouts(z: f64, width_px: f64) -> Vec<Readout> {
+    let metres = 10f64.powf(z) * width_px;
+    let cells = holon_closure::frame::cells(metres).unwrap_or(f64::NAN);
+    let frames = holon_closure::frame::frames(metres / holon_closure::frame::C_M_S).unwrap_or(f64::NAN);
+    vec![
+        Readout { label: "cells across the view", value: cells, unit: "cells", engine_fn: "frame::cells" },
+        Readout { label: "frames for light to cross the view", value: frames, unit: "frames", engine_fn: "frame::frames" },
+    ]
+}
+
+/// The one control a scene may have: a slider (with named stops) or a button.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Control {
+    pub label: &'static str,
+    pub lo: f64,
+    pub hi: f64,
+    pub value: f64,
+    /// The slider runs on a logarithm.
+    pub log: bool,
+    /// Named positions on the slider: label and value.
+    pub stops: Vec<(&'static str, f64)>,
+    /// A button, not a slider.
+    pub button: bool,
+}
+
+impl Control {
+    pub fn button(label: &'static str) -> Control {
+        Control { label, lo: 0.0, hi: 0.0, value: 0.0, log: false, stops: Vec::new(), button: true }
+    }
+    /// Where `v` sits on the track, 0 to 1.
+    pub fn fraction(&self, v: f64) -> f64 {
+        let (lo, hi, v) = if self.log { (self.lo.ln(), self.hi.ln(), v.max(self.lo).ln()) } else { (self.lo, self.hi, v) };
+        if hi > lo { ((v - lo) / (hi - lo)).clamp(0.0, 1.0) } else { 0.0 }
+    }
+    /// The value at a place on the track, 0 to 1.
+    pub fn value_at(&self, f: f64) -> f64 {
+        let f = f.clamp(0.0, 1.0);
+        if self.log { (self.lo.ln() + f * (self.hi.ln() - self.lo.ln())).exp() } else { self.lo + f * (self.hi - self.lo) }
+    }
+}
+
+// ---------------------------------------------------------------------------------------
+// the words for numbers
+// ---------------------------------------------------------------------------------------
+
+const ONES: [&str; 20] = [
+    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen",
+];
+const TENS: [&str; 10] = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+const GROUPS: [&str; 5] = ["", "thousand", "million", "billion", "trillion"];
+
+/// A whole number below a quadrillion in English words: `fifty thousand`, `one hundred twenty-two`.
+fn number_words(n: u64) -> String {
+    if n < 20 {
+        return ONES[n as usize].to_string();
+    }
+    if n < 100 {
+        let (t, o) = (n / 10, n % 10);
+        return if o == 0 { TENS[t as usize].to_string() } else { format!("{}-{}", TENS[t as usize], ONES[o as usize]) };
+    }
+    if n < 1000 {
+        let (h, r) = (n / 100, n % 100);
+        return if r == 0 { format!("{} hundred", ONES[h as usize]) } else { format!("{} hundred {}", ONES[h as usize], number_words(r)) };
+    }
+    let mut groups: Vec<(u64, usize)> = Vec::new();
+    let (mut rest, mut k) = (n, 0usize);
+    while rest > 0 {
+        groups.push((rest % 1000, k));
+        rest /= 1000;
+        k += 1;
+    }
+    groups.iter().rev().filter(|g| g.0 > 0).map(|g| format!("{} {}", number_words(g.0), GROUPS[g.1.min(4)]).trim_end().to_string()).collect::<Vec<_>>().join(" ")
+}
+
+/// A count in plain English words, with no digit in it. Small numbers are exact (`fourteen`),
+/// larger ones are rounded to one figure with `about` (`about fifty thousand`), a share under one
+/// is in tenths (`about seven tenths`), and past a trillion the count is a figure and its zeros
+/// (`about a one followed by sixty-one zeros`): the frame's own numbers are that large. Returns
+/// the empty string for a negative or non-finite number, which it cannot say.
+pub fn plain_number(x: f64) -> String {
+    if !x.is_finite() || x < 0.0 {
+        return String::new();
+    }
+    if x == 0.0 {
+        return "zero".to_string();
+    }
+    if x < 0.05 {
+        return "almost none".to_string();
+    }
+    if x < 1.0 {
+        let t = (x * 10.0).round() as u64;
+        let exact = (x * 10.0 - t as f64).abs() < 1e-9;
+        let body = if t >= 10 { "one".to_string() } else { format!("{} tenth{}", ONES[t as usize], if t == 1 { "" } else { "s" }) };
+        return if exact { body } else { format!("about {body}") };
+    }
+    if x < 99.5 {
+        let n = x.round() as u64;
+        let exact = (x - n as f64).abs() < 1e-9 * x.max(1.0);
+        return if exact { number_words(n) } else { format!("about {}", number_words(n)) };
+    }
+    let mut e = x.log10().floor() as i32;
+    let mut r = (x / 10f64.powi(e)).round() as u64;
+    if r >= 10 {
+        r = 1;
+        e += 1;
+    }
+    let v = r as f64 * 10f64.powi(e);
+    let exact = (x - v).abs() <= 1e-9 * x;
+    let body = if e <= 14 {
+        number_words(r * 10u64.pow(e as u32))
+    } else {
+        let lead = if r == 1 { "a one".to_string() } else { number_words(r) };
+        format!("{lead} followed by {} zeros", number_words(e as u64))
+    };
+    if exact { body } else { format!("about {body}") }
+}
+
+/// A number to four figures for the fine print: fixed from a thousandth to ten thousand,
+/// scientific beyond (`1.026e61`). Exactly what the engine's value is, to those figures.
+pub fn exact(x: f64) -> String {
+    if x == 0.0 {
+        return "0".to_string();
+    }
+    if !x.is_finite() {
+        return "not a number".to_string();
+    }
+    let a = x.abs();
+    if (1.0e-3..1.0e4).contains(&a) {
+        let digits = 3 - a.log10().floor() as i32;
+        format!("{:.*}", digits.max(0) as usize, x)
+    } else {
+        format!("{:.3e}", x)
+    }
+}
+
+/// The two sentences the engine makes from a view's counts, in words.
+pub fn count_sentences(cells: f64, frames: f64) -> [String; 2] {
+    [format!("Cells across this view: {}.", plain_number(cells)), format!("Frames for light to cross it: {}.", plain_number(frames))]
+}
+
+/// What the visitor reads for a scene's view: the scene's sentences (if the view is in one),
+/// then the two count sentences made from the first two readouts (cells, frames).
+pub fn view_sentences(sc: Option<&StoryScene>, readouts: &[Readout]) -> Vec<String> {
+    let mut v: Vec<String> = sc.map(|s| s.sentences.iter().map(|x| x.to_string()).collect()).unwrap_or_default();
+    if let (Some(c), Some(f)) = (readouts.first(), readouts.get(1)) {
+        v.extend(count_sentences(c.value, f.value));
+    }
+    v
+}
+
+// ---------------------------------------------------------------------------------------
+// the tile
+// ---------------------------------------------------------------------------------------
+
+/// Everything the tile shows at one view.
+pub struct View<'a> {
+    pub name: &'a str,
+    pub status: &'a str,
+    pub phase: &'a str,
+    pub source: &'a str,
+    pub z: f64,
+    pub story: Option<&'static StoryScene>,
+    pub chips: &'a [Chip],
+    pub readouts: &'a [Readout],
+    pub control: Option<&'a Control>,
+    pub fine_open: bool,
+    pub scale: (&'a str, f64),
+    pub switch_line: Option<&'a str>,
+}
+
+/// Where the control's slider track is, in device pixels: left, right, and its y.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Geometry {
+    pub slider: Option<[f32; 3]>,
+}
+
+const PANEL: [u8; 4] = [23, 32, 29, 224];
+const PAPER: [u8; 4] = [237, 233, 223, 255];
+const MUTED: [u8; 4] = [150, 160, 154, 255];
+const FAINT: [u8; 4] = [105, 115, 110, 255];
+const GREEN: [u8; 4] = [112, 166, 142, 255];
+const AMBER: [u8; 4] = [212, 154, 54, 255];
+
+/// The story as one screen tile at the bottom left of a `width` by `height` viewport.
+pub fn tile(text: &mut dyn Text, v: &View, width: f32, height: f32, dpr: f32) -> (Tile, Geometry) {
+    let mut ui = Ui::new(text, dpr);
+    let pad = ui.px(12.0);
+    let w = (ui.px(if v.fine_open { 500.0 } else { 380.0 })).min(width - 2.0 * ui.px(16.0));
+    let x = ui.px(16.0);
+    let inner = w - 2.0 * pad;
+    let mut geo = Geometry::default();
+    // the background goes in first (a placeholder, sized at the end), so it draws under all
+    ui.quad(0.0, 0.0, 1.0, 1.0, ui.px(8.0), PANEL, 0);
+    let mut cy = pad;
+
+    // 1. the chips; a tap on any opens the fine print
+    let chip_h = ui.line(4) + ui.px(6.0);
+    let mut cx = 0.0f32;
+    let credit = v.story.map_or("", |s| s.credit);
+    let mut chips: Vec<String> = v.chips.iter().map(|c| chip_text(*c, credit)).collect();
+    chips.push((if v.fine_open { UI_LABELS[1] } else { UI_LABELS[0] }).to_string());
+    let n_chips = v.chips.len();
+    for (k, label) in chips.iter().enumerate() {
+        let tw = ui.measure(label, 4);
+        let bw = tw + ui.px(14.0);
+        if cx > 0.0 && cx + bw > inner {
+            cx = 0.0;
+            cy += chip_h + ui.px(4.0);
+        }
+        let colour = if k < n_chips { v.chips[k].colour() } else { [44, 58, 52, 255] };
+        ui.quad(x + pad + cx, cy, bw, chip_h, chip_h * 0.5, colour, FINE);
+        ui.run(label, 4, PAPER, x + pad + cx + ui.px(7.0), cy + ui.px(3.0));
+        cx += bw + ui.px(6.0);
+    }
+    cy += chip_h + ui.px(8.0);
+
+    // 2. the sentences, then the counts in words
+    let sentences = view_sentences(v.story, v.readouts);
+    let scene_n = v.story.map_or(0, |s| s.sentences.len());
+    if scene_n > 0 {
+        cy += ui.flow(&sentences[..scene_n].join(" "), 3, PAPER, x + pad, cy, inner, false) + ui.px(6.0);
+    }
+    if sentences.len() > scene_n {
+        cy += ui.flow(&sentences[scene_n..].join(" "), 3, GREEN, x + pad, cy, inner, false) + ui.px(8.0);
+    }
+
+    // 3. the control
+    if let Some(c) = v.control {
+        if c.button {
+            let tw = ui.measure(c.label, 3);
+            let (bw, bh) = (tw + ui.px(22.0), ui.line(3) + ui.px(10.0));
+            ui.quad(x + pad, cy, bw, bh, ui.px(6.0), [35, 105, 87, 255], BUTTON);
+            ui.run(c.label, 3, PAPER, x + pad + ui.px(11.0), cy + ui.px(5.0));
+            cy += bh + ui.px(8.0);
+        } else {
+            ui.run(c.label, 4, MUTED, x + pad, cy);
+            cy += ui.line(4) + ui.px(6.0);
+            let (x0, x1) = (x + pad + ui.px(8.0), x + pad + inner - ui.px(8.0));
+            let ty = cy + ui.px(8.0);
+            ui.quad(x0, ty - ui.px(2.0), x1 - x0, ui.px(4.0), ui.px(2.0), [58, 72, 66, 255], SLIDER);
+            let tx = x0 + c.fraction(c.value) as f32 * (x1 - x0);
+            ui.quad(x0, ty - ui.px(2.0), tx - x0, ui.px(4.0), ui.px(2.0), AMBER, SLIDER);
+            ui.marks.push(Instance::new(Kind::Disc, [tx, ty, 0.0], [ui.px(8.0), 0.0, 0.0]).colour(PAPER).tagged(SLIDER));
+            cy += ui.px(20.0);
+            if !c.stops.is_empty() {
+                for (label, val) in &c.stops {
+                    let sx = x0 + c.fraction(*val) as f32 * (x1 - x0);
+                    let lw = ui.measure(label, 4);
+                    let lx = (sx - 0.5 * lw).clamp(x + pad, x + pad + inner - lw);
+                    ui.run(label, 4, FAINT, lx, cy);
+                }
+                cy += ui.line(4) + ui.px(6.0);
+            }
+            geo.slider = Some([x0, x1, ty]);
+        }
+    }
+
+    // 4. the fine print
+    if v.fine_open {
+        cy += ui.px(4.0);
+        ui.run("THE FINE PRINT", 1, MUTED, x + pad, cy);
+        cy += ui.line(1) + ui.px(4.0);
+        if let Some(s) = v.story {
+            for line in s.fine {
+                cy += ui.flow(line, 4, PAPER, x + pad, cy, inner, false) + ui.px(4.0);
+            }
+        }
+        for c in v.chips {
+            cy += ui.flow(&format!("{} = {}", c.label(), c.standing()), 4, MUTED, x + pad, cy, inner, false);
+        }
+        cy += ui.px(4.0);
+        for r in v.readouts {
+            cy += ui.flow(&format!("{}: {} {}  [{}]", r.label, exact(r.value), r.unit, r.engine_fn), 4, PAPER, x + pad, cy, inner, false);
+        }
+        cy += ui.px(6.0);
+        ui.run(v.name, 1, GREEN, x + pad, cy);
+        cy += ui.line(1);
+        let status = if v.phase.is_empty() { v.status.to_string() } else { format!("{}  ·  {}", v.status, v.phase) };
+        ui.run(&status, 0, PAPER, x + pad, cy);
+        cy += ui.line(0) + ui.px(2.0);
+        cy += ui.flow(v.source, 4, FAINT, x + pad, cy, inner, false) + ui.px(6.0);
+        cy += ui.flow(&format!("1 pixel = 10^{:.1} m", v.z), 4, PAPER, x + pad, cy, inner, false);
+        if let Some(l) = v.switch_line {
+            cy += ui.flow(l, 4, [237, 233, 223, 200], x + pad, cy, inner, false);
+        }
+        // the scale bar: a line of the stated length and its name
+        let by = cy + ui.px(10.0);
+        let len = v.scale.1.round().min(inner - ui.px(90.0)).max(1.0) as f32;
+        let mut bar = Instance::new(Kind::Line, [x + pad, by, 0.0], [ui.px(2.0), 0.0, 0.0]).colour([237, 233, 223, 230]);
+        bar.aux = [x + pad + len, by, 0.0];
+        ui.marks.push(bar);
+        ui.run(v.scale.0, 4, PAPER, x + pad + len + ui.px(8.0), by - 0.5 * ui.line(4));
+        cy = by + ui.line(4);
+    }
+    let h = cy + pad;
+    let top = (height - h - ui.px(16.0)).max(ui.px(8.0));
+    // size the background, then move everything to its place on the screen
+    ui.marks[0].size = [w, h, 0.0];
+    for m in ui.marks.iter_mut() {
+        if m.kind == Kind::Line {
+            m.aux[1] += top;
+        }
+        m.pos[1] += top;
+    }
+    ui.marks[0].pos = [x + 0.5 * w, top + 0.5 * h, 0.0];
+    if let Some(s) = geo.slider.as_mut() {
+        s[2] += top;
+    }
+    (Tile { id: 9999, origin: [0.0; 3], version: 1, layer: 250, screen: true, params: PARAMS_NEUTRAL, marks: std::mem::take(&mut ui.marks) }, geo)
+}

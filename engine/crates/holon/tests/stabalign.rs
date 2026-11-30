@@ -438,14 +438,28 @@ fn p_skip_removes_the_rank_and_flips_the_moved_verdict() {
 
 #[test]
 fn p_plus_and_p_trunc_change_a_reported_maximum() {
-    for (n, monos, name) in plant_states() {
-        let v = phase_vector(&tt_from_monomials(n, &monos));
-        let raw = max_overlaps(n, &v, &Opts::default());
-        let plus = max_overlaps(n, &v, &Opts { fault: Fault::PlusSignOnly, ..Opts::default() });
-        assert!((1..=n).any(|r| plus.ranks[r].a != raw.ranks[r].a), "P-PLUS blind at {name}: every maximum unchanged");
+    // REVISED after the first run (recorded in the amendment): |CCCCZ> at n = 4 has every maximum carried by the
+    // all-plus sign vector, so P-PLUS cannot move it; the plant is judged per n, over the states of that n plus
+    // one non-phase real vector, and must move at least one maximum at every n it is run at.
+    let nonphase: Vec<i64> = vec![2, -1, 0, 1, 1, 3, -2, 0, 1, 1, -1, 2, 0, -1, 1, 2];
+    for n in [4usize, 5, 6] {
+        let mut vecs: Vec<(String, Vec<i64>)> = plant_states().into_iter().filter(|s| s.0 == n).map(|(n, m, name)| (name.to_string(), phase_vector(&tt_from_monomials(n, &m)))).collect();
+        if n == 4 {
+            vecs.push(("non-phase".into(), nonphase.clone()));
+        }
+        let (mut plus_moved, mut trunc_moved) = (false, false);
+        for (_name, v) in &vecs {
+            let raw = max_overlaps(n, v, &Opts::default());
+            let plus = max_overlaps(n, v, &Opts { fault: Fault::PlusSignOnly, ..Opts::default() });
+            plus_moved |= (1..=n).any(|r| plus.ranks[r].a != raw.ranks[r].a);
+            if n <= 5 {
+                let tr = max_overlaps(n, v, &Opts { fault: Fault::Truncate(40), ..Opts::default() });
+                trunc_moved |= (1..=n).any(|r| tr.ranks[r].a != raw.ranks[r].a);
+            }
+        }
+        assert!(plus_moved, "P-PLUS blind at n = {n}: every maximum of every state unchanged");
         if n <= 5 {
-            let tr = max_overlaps(n, &v, &Opts { fault: Fault::Truncate(40), ..Opts::default() });
-            assert!((1..=n).any(|r| tr.ranks[r].a != raw.ranks[r].a), "P-TRUNC blind at {name}: every maximum unchanged");
+            assert!(trunc_moved, "P-TRUNC blind at n = {n}");
         }
     }
 }

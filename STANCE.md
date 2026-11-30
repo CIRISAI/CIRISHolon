@@ -376,8 +376,8 @@ cites, and a result that lives on a branch or in a note is marked where it is us
     (`conformance/omega/DERIVE_N_NOTE.md`).
 
     *MEASURED in a leptogenesis model on the ladder with a fixed number of frames per Hubble time*
-    (`conformance/baryo/overshoot1/FRAME_COEFF.md`): the two orders of the walk, read then evolve and evolve
-    then read, differ by `c / n` with `n` the frames per Hubble time; `c = 0.2946` to `0.3490` at the reader
+    (`conformance/baryo/overshoot1/FRAME_COEFF.md`). At a finite frame rate the two orders of the walk, read then evolve and evolve
+    then read, differ by `c / n`, with `n` the frames per Hubble time. Measured: `c = 0.2946` to `0.3490` at the reader
     rate that maximises it, across washout strengths 8 to 46, with measured order `1.0000`; zero with the
     read off or the washout off; unchanged under a flip of the CP source. `c` equals the logarithmic slope
     of the symmetric yield in the reader's rate: the order difference is the change in the read's strength

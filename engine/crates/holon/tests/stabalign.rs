@@ -29,6 +29,7 @@ fn referee() -> Vec<(usize, String, (u128, u128), Vec<String>, bool)> {
 /// the states of the referee's `main`, in its order (SA-NEG excluded), as ANF monomial lists
 fn referee_states() -> Vec<(usize, Vec<u32>)> {
     vec![
+        (3, vec![7]),
         (4, vec![]),
         (4, vec![0b0111]),
         (4, vec![0b1111]),

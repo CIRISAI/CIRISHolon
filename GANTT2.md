@@ -1952,3 +1952,11 @@ one pricing note. Records cited.*
   organised portion; the first build of `holon-baryo`; ANOMALY-1 redesigned with arm B
   (approved); the QVM's corrections after the lead's read.
 
+
+### 2026-11-29, later — STABFID-45: the exact stabilizer fidelity at n = 9 and n = 10 banked
+
+- **Preregistered and amended before any run** (`conformance/rank/STABFID45_PREREG.md`, `STABFID45_AMENDMENT_1.md`; `STABFID45_AMENDMENT_2.md` made the Rust verifier the verifier of record).
+- **Results** (`STABFID45_RESULTS.md`, `STABFID45_RUST_RESULTS.md`): `n = 9`, `|CCZ>^{⊗3}`, `F = 729/4096 = (9/16)^3`, certified witness, branch B9-2; `n = 10`, `|K_5^(3)>^{⊗2}`, `F = 1/4 = (1/2)^2`, multiplicative, certified `k = 8` witness, branch B10-3. The single copy is `F = 1/2` by two exhaustive methods; `25/64` is its `k = 5` sector value only. The planted GPU fault is convicted at `n = 6, 9, 10`. Sampled, not exhaustive, at `n = 10`: the quotient check and the `k = 7` Cauchy-Schwarz check; the upper bound also rests on the alignment route (`K_5^(3)` ALIGNED, one program).
+- **Rust verifier of record** (`engine/crates/holon/src/stabfid.rs`, `examples/stabfid45_verify.rs`) agrees with the first Python run on every gate; no gate re-opened.
+- **Banked into the record** (branch `rank/stabfid45-banked`): the `TIERS.md` row (same line), `STANCE.md`, `GANTT3.md` line 123, a CORRECTION block at the end of `stabfid4_n9_cuda.cu` and `stabfid5_n10_cuda.cu` (`|S_9| = 42,866,709,330,931,200`, `|S_10| = 87,876,754,128,408,960,000`, `25/64` a sector value), the stabfid unit tests in `engine/ci-gates.sh`, and the misfit `M-SECTOR-VALUE-AS-WHOLE` registered for the quoted sector value (with `M-STALE-INSTRUMENT` and `M-VACUOUS-SUCCESS` already on the record's list).
+- **Not claimed:** novelty; any non-multiplicativity (none found). **Owed:** a registry declaration in `standard/`, after the current declaration freeze.

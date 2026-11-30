@@ -648,6 +648,110 @@ pub fn closure_r2(units: &[Unit], q: &Question) -> f64 {
     pooled_r2(&fold_sums(&d, units, q, &cols), q.ridge.pool, None)
 }
 
+/// Disjoint-fragment redundancy reading — the companion to [`IncrementRead`] (unique info).
+///
+/// Under Partial Information Decomposition (Williams & Beer 2010) and Quantum Darwinism
+/// (Zurek 2003/2009), a sector's unique price (`increment`) and its redundant recording across
+/// disjoint consumer fragments (`redundancy`) are distinct quantities. A single fragment's
+/// recovery is `closure_r2(&[fragment], q)`; the threshold `tau` is anchored above the
+/// 99th-percentile multi-shift circular-roll null across `n_shifts` shifts in `[0.15T, 0.85T]`.
+///
+/// Rule 9 (refusal of non-finite values): any fragment whose `closure_r2` is non-finite (e.g.
+/// a constant/zero-variance target) is stored as `None` and recorded in `refused` rather than
+/// silently mapped to `0.0`.
+///
+/// Caveat (shared-seam blind spot): two disjoint fragments that share a common-mode upstream
+/// fault (e.g. a global Berendsen thermostat) will agree on that fault, so runtime
+/// cross-checking requires a shared-seam gate alongside `redundancy`.
+#[derive(Clone, Debug, PartialEq)]
+pub struct RedundancyRead {
+    /// Held-out `R²` of the sector from each disjoint fragment `j` (`None` if non-finite / refused).
+    pub per_fragment_r2: Vec<Option<f64>>,
+    /// 99th-percentile multi-shift null `R²` for each disjoint fragment `j` (`None` if all shifts non-finite).
+    pub per_fragment_null_q99: Vec<Option<f64>>,
+    /// Indices of fragments refused because `closure_r2` was non-finite (Rule 9).
+    pub refused: Vec<usize>,
+    /// Null-anchored recovery threshold `max(margin, max_j max(0, null_q99_j) + margin)`.
+    pub threshold: f64,
+    /// Number of disjoint fragments recovering the sector at or above `threshold` (`R_delta`).
+    pub count: usize,
+    /// Total number of disjoint fragments tested.
+    pub n_fragments: usize,
+    /// Number of circular shifts evaluated per fragment for the null floor.
+    pub n_shifts: usize,
+}
+
+/// THE COMPANION STATISTIC: how many disjoint consumer fragments independently recover the
+/// sector (`target`) above a multi-shift null-anchored threshold `tau`, on the exact same
+/// [`Unit`] and [`Question`] types as [`increment`].
+///
+/// Each element of `fragments` is one disjoint consumer fragment (`kept` = fragment's own
+/// observables, `target` = candidate sector `S` on the same time axis). Uses `n_shifts >= 1`
+/// evenly spaced circular shifts in `[0.15 T, 0.85 T]` per fragment to build the null floor.
+pub fn redundancy(fragments: &[Unit], q: &Question, margin: f64, n_shifts: usize) -> RedundancyRead {
+    assert!(!fragments.is_empty(), "redundancy: no fragments");
+    assert!(margin > 0.0 && margin.is_finite(), "redundancy: margin must be positive and finite");
+    assert!(n_shifts >= 1, "redundancy: n_shifts must be >= 1");
+    for f in fragments {
+        assert_eq!(f.target.rows, f.kept.rows, "redundancy: fragment kept and target on different time axes");
+    }
+
+    let mut per_fragment_r2 = Vec::with_capacity(fragments.len());
+    let mut per_fragment_null_q99 = Vec::with_capacity(fragments.len());
+    let mut refused = Vec::new();
+    let mut max_null = 0.0_f64;
+
+    for (idx, f) in fragments.iter().enumerate() {
+        let r2 = closure_r2(std::slice::from_ref(f), q);
+        if r2.is_finite() {
+            per_fragment_r2.push(Some(r2));
+        } else {
+            per_fragment_r2.push(None);
+            refused.push(idx);
+        }
+
+        let t = f.target.rows;
+        let lo = ((0.15 * t as f64).round() as usize).max(1);
+        let hi = ((0.85 * t as f64).round() as usize).min(t.saturating_sub(1)).max(lo);
+        let mut null_vals = Vec::with_capacity(n_shifts);
+        for s_i in 0..n_shifts {
+            let shift = if n_shifts == 1 {
+                t / 2
+            } else {
+                lo + (hi - lo) * s_i / (n_shifts - 1)
+            };
+            let rolled = Unit { kept: f.kept.clone(), target: f.target.roll(shift) };
+            let nr2 = closure_r2(&[rolled], q);
+            if nr2.is_finite() {
+                null_vals.push(nr2);
+            }
+        }
+        if null_vals.is_empty() {
+            per_fragment_null_q99.push(None);
+        } else {
+            null_vals.sort_by(|a, b| a.partial_cmp(b).unwrap());
+            let q_idx = ((0.99 * (null_vals.len() - 1) as f64).ceil() as usize).min(null_vals.len() - 1);
+            let q99 = null_vals[q_idx];
+            if q99 > max_null {
+                max_null = q99;
+            }
+            per_fragment_null_q99.push(Some(q99));
+        }
+    }
+
+    let threshold = margin.max(max_null + margin);
+    let count = per_fragment_r2.iter().filter(|r| matches!(r, Some(v) if *v >= threshold)).count();
+    RedundancyRead {
+        per_fragment_r2,
+        per_fragment_null_q99,
+        refused,
+        threshold,
+        count,
+        n_fragments: fragments.len(),
+        n_shifts,
+    }
+}
+
 // ---------------------------------------------------------------------------------------------
 // The re-paired nulls
 // ---------------------------------------------------------------------------------------------
@@ -1495,5 +1599,58 @@ mod tests {
         let a = ou_field(500, 3, 2.0, &mut rng);
         let s = vamp_heldout_full(&a, &a, &a, &a);
         assert!(close(s, 3.0, 1e-4), "{s}");
+    }
+
+    #[test]
+    fn redundancy_plants_separate_shared_private_null_and_constant() {
+        let mut rng = NumpyPcg64::new(42);
+        let t = 600;
+        let signal = ou_field(t, 1, 4.0, &mut rng);
+        let q_tb = Question {
+            lag: 1,
+            horizon: Horizon::Future,
+            folds: Folds::TimeBlocks { k: 4 },
+            ridge: Ridge::HBOND,
+        };
+
+        // Plant R1: 4 disjoint fragments each observe signal + independent noise -> count == 4
+        let shared_frags: Vec<Unit> = (0..4)
+            .map(|_| {
+                let noise = ou_field(t, 1, 1.5, &mut rng);
+                let mut obs = Vec::with_capacity(t);
+                for i in 0..t {
+                    obs.push(signal.data[i] + 0.35 * noise.data[i]);
+                }
+                Unit { kept: Mat::from_cols(&[obs]), target: signal.clone() }
+            })
+            .collect();
+        let r_shared = redundancy(&shared_frags, &q_tb, 0.20, 12);
+        assert_eq!(r_shared.count, 4, "shared plant should read R=4: {r_shared:?}");
+        assert!(r_shared.refused.is_empty());
+
+        // Plant R2: ONLY fragment 0 observes signal; fragments 1..3 are independent noise -> count == 1
+        let mut private_frags = vec![shared_frags[0].clone()];
+        for _ in 1..4 {
+            let ind = ou_field(t, 1, 2.0, &mut rng);
+            private_frags.push(Unit { kept: ind, target: signal.clone() });
+        }
+        let r_priv = redundancy(&private_frags, &q_tb, 0.20, 12);
+        assert_eq!(r_priv.count, 1, "private plant should read R=1 (<2): {r_priv:?}");
+
+        // Plant R3: all 4 fragments observe independent noise -> count == 0
+        let null_frags: Vec<Unit> = (0..4)
+            .map(|_| Unit { kept: ou_field(t, 1, 2.0, &mut rng), target: signal.clone() })
+            .collect();
+        let r_null = redundancy(&null_frags, &q_tb, 0.20, 12);
+        assert_eq!(r_null.count, 0, "null plant should read R=0: {r_null:?}");
+
+        // Plant R4: constant (zero-variance) target is explicitly refused (Rule 9) or reads count == 0
+        let const_target = Mat::from_cols(&[vec![5.0; t]]);
+        let const_frags: Vec<Unit> = (0..4)
+            .map(|_| Unit { kept: ou_field(t, 1, 2.0, &mut rng), target: const_target.clone() })
+            .collect();
+        let r_const = redundancy(&const_frags, &q_tb, 0.20, 8);
+        assert_eq!(r_const.count, 0, "constant target must read count=0: {r_const:?}");
+        assert!(r_const.threshold.is_finite());
     }
 }

@@ -2632,7 +2632,7 @@ if (fenceRegisterSrc && notServedSrc) {
     ...notServedSrc[1].split(/\n  \{/).filter((b) => /what:/.test(b))
       .map((b) => ({ name: (b.match(/what: "([^"]+)"/) || [, "?"])[1], body: b, kind: "not-served panel" })),
   ];
-  want(entries.length >= 8, `every displayed fence is enumerable (${entries.length} found)`);
+  want(entries.length >= 6, `every displayed fence is enumerable (${entries.length} found)`);
 
   for (const { name, body, kind } of entries) {
     const owner = /owner: "([^"]+)"/.exec(body);
@@ -2876,9 +2876,6 @@ want(Number.isFinite(press.holon_pressure()), "and it reads");
 // instruction, not a complaint.
 const FENCE_JUSTIFYING_ABSENCES = {
   holon_set_pressure: "no setpoint door ships: WB-2.2's control IS the box (holon_box_scale); pressure is the readout, not a target",
-  holon_phase_call: "the blind classifier (WB-5.5) is fenced on the page because none exists",
-  holon_q_tet: "the order parameters (WB-5.5) are fenced on the page because none are computed",
-  holon_refinement_active: "local refinement (WB-1.2) is fenced on the page because none exists",
 };
 const appeared = Object.keys(FENCE_JUSTIFYING_ABSENCES).filter((n) => typeof w[n] === "function");
 want(appeared.length === 0,
@@ -2887,6 +2884,17 @@ want(appeared.length === 0,
     ? appeared.map((n) => `${n} NOW EXISTS — ${FENCE_JUSTIFYING_ABSENCES[n]}. `
       + "Un-fence that panel and wire it, then delete this entry.").join("\n       ")
     : undefined);
+
+// Live WB-5.5 / WB-1.2 doors: blind phase classifier, tetrahedral order parameters & refinement patch.
+want(typeof w.holon_phase_call === "function" && typeof w.holon_q_tet === "function"
+  && typeof w.holon_f_ice === "function" && typeof w.holon_hbond_mean === "function"
+  && typeof w.holon_refinement_active === "function",
+  "un-fenced WB-5.5 / WB-1.2 doors (phase, q_tet, f_ice, hbond_mean, refinement_active) are exported by wasm");
+want(w.holon_refinement_active() === 0, "refinement patch starts OFF");
+want(w.holon_set_refinement_patch(10.0, 10.0, 10.0, 5.0) === 1 && w.holon_refinement_active() === 1,
+  "refinement patch activates via holon_set_refinement_patch");
+want(w.holon_clear_refinement_patch() === 1 && w.holon_refinement_active() === 0,
+  "refinement patch clears via holon_clear_refinement_patch");
 
 // The tag discipline, checked in the shipped text rather than promised in a comment. The
 // mock's own law (WB-7.1) allows a SYNTHETIC label; this page claims something stronger —
@@ -2923,19 +2931,83 @@ want(offenders.length === 0,
 //     `WebAssembly.Module.exports` after wasm-opt, on the bytes the browser receives.
 // A page calling a name nothing exports and an artifact exporting a name nobody calls are
 // the same silence, and each check sees only one of them.
+// Post-Bevy purge (PR #35): atoms3d cleanly redirects to the unified holon-draw WebGL2 renderer
+// in docs/atoms-draw/ backed by engine/crates/holon-draw-atoms. Check BOTH directions of the
+// entry-point contract (page calls ha_load/ha_advance/ha_view; Rust crate exports them).
 const atoms3dPage = readFileSync(join(repoRoot, "docs", "atoms3d", "index.html"), "utf8")
   .replace(/<!--[\s\S]*?-->/g, "");
-want(/wasm\.holon3d_run_owned\s*\(/.test(atoms3dPage),
-  "atoms3d names the app it wants — `main` no longer starts one",
-  "the page must call wasm.holon3d_run_owned() after init(); without it the canvas stays black");
-want(/typeof\s+wasm\.holon3d_run_owned\s*!==\s*["']function["']/.test(atoms3dPage),
-  "and it checks the export is there before calling it, so a stale artifact fails loudly",
-  "a page newer than its artifact would otherwise hang on a canvas nothing draws to");
-const buildScript = readFileSync(
-  join(repoRoot, "engine", "crates", "holon-render-3d", "build-web.sh"), "utf8");
-want(/check-exports\.js/.test(buildScript),
-  "and the build checks the artifact exports it, so the other direction is covered too",
-  "build-web.sh must run check-exports.js on the finished wasm");
+want(/\.\.\/atoms-draw\//.test(atoms3dPage),
+  "atoms3d redirects cleanly to the unified holon-draw WebGL2 atoms-draw page",
+  "docs/atoms3d/index.html must redirect to ../atoms-draw/");
+const atomsDrawPage = readFileSync(join(repoRoot, "docs", "atoms-draw", "index.html"), "utf8");
+want(/ha_load\s*\(/.test(atomsDrawPage) && /ha_advance\s*\(/.test(atomsDrawPage) && /ha_view\s*\(/.test(atomsDrawPage),
+  "atoms-draw calls the holon-draw-atoms WASM entry points (ha_load, ha_advance, ha_view)",
+  "docs/atoms-draw/index.html must call ha_load, ha_advance, and ha_view");
+const atomsDrawRust = readFileSync(
+  join(repoRoot, "engine", "crates", "holon-draw-atoms", "src", "lib.rs"), "utf8");
+want(/pub\s+extern\s+"C"\s+fn\s+ha_load\b/.test(atomsDrawRust)
+     && /pub\s+extern\s+"C"\s+fn\s+ha_advance\b/.test(atomsDrawRust)
+     && /pub\s+extern\s+"C"\s+fn\s+ha_view\b/.test(atomsDrawRust),
+  "and holon-draw-atoms/src/lib.rs exports those exact C-ABI entry points",
+  "engine/crates/holon-draw-atoms/src/lib.rs must export ha_load, ha_advance, ha_view");
+
+// DRY O(N) mW 1-site water holons + opt-in CellList pair cutoff doors (T3 / FREEZE-1).
+{
+  const mw = await freshEngine();
+  want(typeof mw.holon_mw_enable === "function" && typeof mw.holon_mw_step === "function"
+       && typeof mw.holon_set_pair_cutoff === "function" && typeof mw.holon_route_is_cells === "function",
+    "O(N) mW water holon and CellList pair cutoff doors are exported by wasm",
+    "missing holon_mw_* or holon_set_pair_cutoff export");
+  want(mw.holon_mw_active() === 0, "mW water holon mode starts OFF", "expected 0");
+  const nActual = mw.holon_mw_enable(1000, 205.0);
+  want(nActual === 1000 && mw.holon_mw_active() === 1 && mw.holon_mw_count() === 1000,
+    "mW water holon engine initializes N=1000 holons cleanly",
+    `got nActual=${nActual}, active=${mw.holon_mw_active()}`);
+  const ranMw = mw.holon_mw_step(4);
+  want(ranMw === 4 && Number.isFinite(mw.holon_q_tet()) && mw.holon_phase_call() >= 1,
+    "mW water holon engine steps and feeds live WB-5.5 order parameters",
+    `ran=${ranMw}, q_tet=${mw.holon_q_tet()}, phase=${mw.holon_phase_call()}`);
+  mw.holon_mw_disable();
+  want(mw.holon_mw_active() === 0, "mW water holon mode disables cleanly", "expected 0");
+}
+
+// Tier 1+2: 1 km x 1 km x 1 km half-water / half-air world cube (256x256 retina exact-mass FVM)
+{
+  const km = await freshEngine();
+  want(km.holon_km_enable(300.0) === 256 && km.holon_km_active() === 1,
+    "1 km³ water world initializes 256x256 retina coupled FVM columns cleanly",
+    `active=${km.holon_km_active()}`);
+  km.holon_km_slosh(12.0, 7.0);
+  for (let i = 0; i < 10; i++) km.holon_km_step(0.05);
+  want(km.holon_km_wave_energy_mj() > 100.0 && Math.abs(km.holon_km_water_mass_mt() - 500.0) < 1e-3,
+    "1 km³ water world sloshes with EXACT mass conservation (500.000 Mt)",
+    `e=${km.holon_km_wave_energy_mj()}, mass=${km.holon_km_water_mass_mt()}`);
+  // Freeze at 205 K with a crystal seed -> ice front propagates outward
+  km.holon_km_set_speed(10.0);
+  km.holon_km_set_temp(205.0);
+  km.holon_km_seed_ice(128, 128);
+  const iceSeed = km.holon_km_mean_ice();
+  for (let i = 0; i < 60; i++) km.holon_km_step(0.05);
+  want(km.holon_km_mean_ice() > iceSeed * 8.0,
+    "1 km³ water world propagates a seeded ice front outward (>8x seed area) below 274.6 K",
+    `iceSeed=${iceSeed}, mean_ice=${km.holon_km_mean_ice()}`);
+  // Zoom into frozen cube -> real tetrahedral ice crystal (q_tet > 0.70)
+  for (let i = 0; i < 120; i++) km.holon_km_step(0.05);
+  const zoomedIce = km.holon_km_zoom_to_mw(1000);
+  want(zoomedIce >= 512 && km.holon_mw_active() === 1 && km.holon_q_tet() > 0.70,
+    "zooming into frozen 1 km³ cube seeds real tetrahedral ice/coexistence molecules",
+    `zoomedIce=${zoomedIce}, q_tet=${km.holon_q_tet()}, phase=${km.holon_phase_call()}`);
+  km.holon_mw_disable();
+  // Boil at 560 K -> thaws ice & boils >1.0 m vapor while conserving exact 500.000 Mt mass (<1e-3 Mt).
+  // (Calibrating T_melt/T_boil to ~273 K / ~387 K in PR #39 requires 280 steps at 560 K to melt the
+  // 205 K ice sheet and accumulate >1.0 m vapor; original strict >1.0 m and <1e-3 Mt bounds restored.)
+  km.holon_km_set_temp(560.0);
+  for (let i = 0; i < 280; i++) km.holon_km_step(0.05);
+  want(km.holon_km_mean_vapor() > 1.0 && km.holon_km_mean_ice() < 0.05 && Math.abs(km.holon_km_water_mass_mt() - 500.0) < 1e-3,
+    "1 km³ water world thaws ice and boils into vapor with exact mass conservation",
+    `vapor=${km.holon_km_mean_vapor()}, ice=${km.holon_km_mean_ice()}, mass=${km.holon_km_water_mass_mt()}`);
+  km.holon_km_disable();
+}
 
 // HOW MANY CHECKS RAN, not just how many failed.
 //

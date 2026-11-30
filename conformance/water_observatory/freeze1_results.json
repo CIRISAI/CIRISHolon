@@ -1,0 +1,21 @@
+{
+  "r300_f_ice_mean": 0.43364583333333334,
+  "r205_f_ice_min": 0.455,
+  "r205_f_ice_max": 0.83,
+  "r300_dE_pot_max_red": 0.020717729482667292,
+  "r205_dE_pot_max_red": 0.08300090503251524,
+  "r205_msd_max_red": 0.0,
+  "r205_majority_core": [
+    "e3_frac",
+    "n_hb"
+  ],
+  "r205_intersection_core": [],
+  "r205_jaccard": 0.14267676767676765,
+  "r205_blind_s_star": "q_tet",
+  "verdict": {
+    "S1_met": false,
+    "S2_met": true,
+    "S3_met": true,
+    "S4_blind_in_maj": false
+  }
+}

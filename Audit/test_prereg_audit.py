@@ -127,6 +127,54 @@ def main() -> int:
                 f"'{kw}' uncited and was admitted — the date cutoff disabled the gate"
             )
 
+    # ---- 6. THE FOUR TEXT CHECKS registered 2026-11-29 (M-CONTROL-CANNOT-FAIL,
+    #         M-BASELINE-STARVED, M-BOUND-HYPOTHESIS-UNMET, M-VERDICT-DROPS-A-STAKE).
+    #         Each is shown to REFUSE the omission and to ADMIT the statement, on a freeze
+    #         dated after the registration; and shown NOT to refuse a freeze dated on or
+    #         before it (an audit refuses forward only), nor an undated one.
+    def dated(body, d="2026-12-01"):
+        return skeleton(body).replace("# Synthetic freeze", f"# Synthetic freeze\n\nFrozen {d}")
+
+    def has(errs, tag):
+        return [e for e in errs if tag in e]
+
+    cases = [
+        ("M-CONTROL-CANNOT-FAIL",
+         "Plant P1 is injected into the carrier and the control C1 is run on a shuffled copy.",
+         "Plant P1 is injected into the carrier and the control C1 is run on a shuffled copy. "
+         "Plant P1 FAILS if the recovered amplitude is under 0.5 of the injected one; "
+         "control C1 FAILS if it reads above 0.1."),
+        ("M-BASELINE-STARVED",
+         "The baseline is the conserved-variable model, fitted on the same rows.",
+         "The baseline is the conserved-variable model, fitted on the same rows, "
+         "and is allowed 2 lags of its own history."),
+        ("M-BOUND-HYPOTHESIS-UNMET",
+         "By Theorem 3 the symmetry holds, so the gate follows from it.",
+         "By Theorem 3 the symmetry holds; the experiment constructs hypothesis (b) of the "
+         "theorem by building the group action explicitly."),
+    ]
+    for tag, bad, good in cases:
+        if not has(run(dated(bad)), tag):
+            failures.append(f"NOT REFUSED: the omission behind {tag} was admitted on a 2026-12-01 freeze")
+        if has(run(dated(good)), tag):
+            failures.append(f"REFUSED ANYWAY: the statement that discharges {tag} did not clear it")
+        if has(run(dated(bad, "2026-11-29")), tag):
+            failures.append(f"REFUSED BACKWARD: a same-day (2026-11-29) freeze was refused by {tag}")
+        if has(run(skeleton(bad)), tag):
+            failures.append(f"REFUSED an UNDATED freeze on {tag}; frozen history must keep passing")
+        if not has(A.audit_text(skeleton(bad), all_dates=True), tag):
+            failures.append(f"the survey mode (all_dates) did not report {tag}")
+
+    # 6d. a results file must give every stake of its prereg a verdict.
+    pre = ("# P\n\nFrozen 2026-12-01\n\n- **S1 — a**: reads under 0.5.\n"
+           "- **S2 — b**: reads under 0.6.\n- **G1 — c**: within 1e-3.\n")
+    ok_res = "S1: PASS (0.4)\nS2: FAIL (0.569 against 0.60)\nG1: PASS\n"
+    drop_res = "S1: PASS (0.4)\nG1: PASS\nS2 was discussed at length but never graded.\n"
+    if A.results_omissions(pre, ok_res):
+        failures.append("a results file grading every stake was reported as omitting one")
+    if A.results_omissions(pre, drop_res) != ["S2"]:
+        failures.append(f"the omitted failed sub-stake was not found: {A.results_omissions(pre, drop_res)}")
+
     # ---- 3. M-VACUOUS-SUCCESS: this file must have done work proportional to the table.
     if checked != len(A.CONTACT):
         failures.append(f"checked {checked} keywords against a table of {len(A.CONTACT)}")
@@ -147,6 +195,29 @@ def main() -> int:
     missing = sorted(owed - set(A.CONTACT.values()))
     if missing:
         failures.append(f"registered but NOT grep-armed: {missing}")
+
+    # ---- 4b. The six ids armed on 2026-11-23, named for the same reason: three drafts
+    #          were sent back by review that day, and an arm that silently drops out of
+    #          the table would put the next one back in front of a reviewer.
+    owed_1123 = {
+        "M-NAMED-POINT-SHIFTED",
+        "M-RESERVE-BREACHED",
+        "M-REFEREE-FIT-FORM",
+        "M-RETRODICTION-AS-PREDICTION",
+        "M-KILL-DISSOLVED",
+        "M-SCREEN-SCOPE-UNSTATED",
+    }
+    missing = sorted(owed_1123 - set(A.CONTACT.values()))
+    if missing:
+        failures.append(f"registered 2026-11-23 but NOT grep-armed: {missing}")
+    # A row's FIRST date is its registration date. M-PLANT-OBS carries none and must keep
+    # none: annotating it with a date would exempt every earlier freeze from citing it.
+    if A.REG_DATES.get("M-PLANT-OBS") is not None:
+        failures.append("M-PLANT-OBS's row gained a date; every freeze before it is now exempt")
+    for mid in sorted(owed_1123):
+        if A.REG_DATES.get(mid) != "2026-11-23":
+            failures.append(f"{mid} reads registration date {A.REG_DATES.get(mid)}, not 2026-11-23 "
+                            f"(an earlier date in its row would refuse backward)")
 
     # ---- 5. Every registry id should eventually be reachable. Reported, not enforced:
     #         some misfits are about process rather than about a word a freeze would use,

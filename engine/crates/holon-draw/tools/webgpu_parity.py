@@ -9,7 +9,11 @@ For each mode (default: the 3D scene with shadows; map: ?map=1; noshadow: ?shado
 and images modes with ?resident=1, the world batches, and in residentimages the image panel's
 batches, drawn from resident buffers; icons: ?icons=1, the 16 glyph shapes in the world and on
 a screen panel, FLOW on lines and arcs (tube, flat ribbon, screen, one resident) at phase
-0.25, and a 400-unit ground patch under the RING; iconsmove: the same at phase 0.75) and for
+0.25, and a 400-unit ground patch under the RING; iconsmove: the same at phase 0.75; tiles:
+?tiles=1, 48 small flat-map tiles each with its own matrix (BATCH MATRIX), drawn in one draw();
+tiles3d: ?tiles=2, 42 tiles of lit marks and camera-facing glyphs in one perspective view, each
+tile's matrix the camera's times its own translation; add: ?add=1, BLEND 'add'; globe: ?globe=1,
+kind 13 TRIANGLE, GLOBE and BLEND 'multiply'; ribbon: ?ribbon=1, RIBBON lines, arcs and dots) and for
 the scene alone (?overlay=0) and with the panels, it loads both pages in one headless Google
 Chrome at the same size, device pixel ratio 1 and camera, waits for the page's own
 `document.body.dataset.ready`, takes a screenshot of the canvas, and compares the two:
@@ -42,6 +46,47 @@ iconsmove must differ from icons on the same backend (the dashes moved); and tes
 with the panels must draw with gl error 0 on WebGL 1, with ?mediump=1, both, ?nohigh=1 (the
 twin's no-highp gate; no fragment source may still say highp) and bare WebGL 1 (?novao=1),
 each compared with WebGL 2 and the numbers reported.
+TILES MODES ARE GATED on each backend: draw() must throw on a batch's own vp with opts.shadow,
+on a blend other than 'alpha' or 'add', on a vp of fewer than 16 numbers and on a world batch
+with no matrix at all, and must draw a batch's own pixelsPerUnit with shadows
+(document.body.dataset.refusals.ok); the one-draw() picture against ?percall=1 (one draw() per
+tile, with the twin's GL state restore after each on WebGL), ?resident=1 (each tile's batches
+in a resident buffer of its own) and ?resident=1&percall=1 must be identical (max 0), with the
+same draw calls and instances, and with the panels off the resident pages upload no record;
+with the panels, test.html is also drawn on WebGL 1, with ?mediump=1, both, ?nohigh=1 and bare
+WebGL 1, one draw() against per call (max 0) with gl error 0 and no highp left.
+THE ADD MODE IS GATED on each backend, with the panels off: at every point the page lists
+(document.body.dataset.add.points: each ground alone, each additive disc alone, the two
+overlapping, world and screen, over a dark and a bright ground, and the depth check) the
+screenshot is the arithmetic's colour within ADD_TOL per channel; on WebGL the blend state read
+back after draw() is the one GL STATE promises (dataset.add.ok); ?resident=1 is identical to
+the bytes page (max 0), panels on and off; and the WebGL 1 / mediump / nohigh / bare WebGL 1
+pages pass the same points with gl error 0.
+THE GLOBE MODE IS GATED on each backend (2026-11-23): draw() must throw on a globe with
+shadows, with no sun, a zero sun or a short `day`, and on a bad blend, and must draw a multiply
+batch and a sun-only globe (dataset.refusals.ok); with the panels off, at every point the page
+lists (dataset.globe.points: nine on the lit hemisphere, from the day side through the
+terminator to the limb, and sixteen of multiplying discs, world and screen, over a dark and a
+bright ground) the screenshot is the arithmetic's colour within GLOBE_TOL per channel; the 18
+squares drawn as 36 TRIANGLE records and as 18 QUAD records (?triquads=1) are identical (max 0);
+?resident=1 is identical to bytes (max 0), panels on and off; on WebGL the blend state after
+draw() is GL STATE's; and the WebGL 1 / mediump / nohigh / bare WebGL 1 pages pass the points
+and the triangle check with gl error 0. --plant tri|globe|mul plants a fault in the scene (one
+triangle's t moved; the sun turned 12 degrees from the one the points assume; the multiplying
+discs drawn with the alpha blend): the gate must then FAIL, and each did when this was written.
+THE RIBBON MODE IS GATED on each backend (2026-11-23, INTERFACE.md section 17): with the panels off,
+every rectangle the page lists (dataset.ribbon.measures: across ribbon lines of 1 to 11 px, down
+them, at 30 degrees, across an arc's apex, a FLOOR-widened line, three lines in perspective at three
+depths, one running away from the eye and one cut at the near plane; the area of three DOTS, a
+round-ended and a flush line) has a summed coverage within RIBBON_TOL of its `want`; every point
+(the additive line, the GLOBE-lit line, the wall in front of a line, the grounds) is the
+arithmetic's colour within ADD_TOL; on WebGL the blend state after draw() is GL STATE's; ?resident=1
+draws what bytes draw (max 0), panels on and off; and the WebGL 1 / mediump / nohigh / bare WebGL 1
+pages pass the same measures and points with gl error 0. --plant ribwidth|ribtube|ribflush (every
+ribbon 1.25 x the width measured; the perspective lines as tubes; the dots and round line flush)
+must make the gate FAIL.
+THE EYE (2026-11-23): tools/eye_check.mjs runs first and must pass: each backend's eyeFrom against
+a plain inverse over 200 orthographic and 200 perspective matrices (see the CORRECTION in INTERFACE.md §16).
 Exit status 0 when all of that holds; the pixel numbers are REPORTED, not gated (the two
 backends rasterise on different paths, see the README).
 
@@ -83,10 +128,21 @@ CHROME_ARGS = [
 ]
 MODES = {"default": "", "map": "map=1", "noshadow": "shadow=0", "images": "images=1",
          "resident": "resident=1", "residentmap": "map=1&resident=1", "residentimages": "images=1&resident=1",
-         "icons": "icons=1", "iconsmove": "icons=1&phase=0.75"}
+         "icons": "icons=1", "iconsmove": "icons=1&phase=0.75",
+         "tiles": "tiles=1", "tiles3d": "tiles=2", "add": "add=1", "globe": "globe=1", "ribbon": "ribbon=1", "shapes": "shapes=1"}
+TILES_MODES = ("tiles", "tiles3d")
+GL_VARIANTS = ("gl=1", "mediump=1", "gl=1&mediump=1", "nohigh=1", "gl=1&novao=1")
+ADD_TOL = 2
+GLOBE_TOL = 3   # the globe's varyings are interpolated over 3-degree triangles; the points assume the true sphere
+PLANTS = ("tri", "globe", "mul")
+RIBBON_PLANTS = ("ribwidth", "ribtube", "ribflush")
+SHAPES_PLANTS = ("sround", "sdash", "sstroke", "sgrad")
+# a measure's summed coverage against its want: |got - want| <= RIBBON_TOL[0] + RIBBON_TOL[1] * want
+RIBBON_TOL = (0.15, 0.02)
 RESIDENT_BASE = {"resident": "default", "residentmap": "map", "residentimages": "images"}
-MESH_FUNCS = ["sphereMesh", "tubeMesh", "capsuleMesh", "arcCapsuleMesh", "arcRibbonMesh",
-              "ribbonMesh", "boxMesh", "quadMesh", "discMesh"]
+MESH_FUNCS = ["sphereMesh", "tubeMesh", "capsuleMesh", "arcCapsuleMesh", "arcRibbonMesh", "triMesh",
+              "ribbonMesh", "pixelRibbonMesh", "boxMesh", "quadMesh", "discMesh", "polyMesh", "prismGableXMesh",
+              "prismGableYMesh", "prismHippedMesh", "prismShedMesh", "prismPyramidMesh", "prismCourtyardMesh"]
 
 COMPARE_JS = """
 async ([a, b]) => {
@@ -139,6 +195,35 @@ async ([b64, x, y]) => {
 # clear colour), at 960x600: between the panels, inside the ring, and near its rim.
 GROUND_PX = [(480, 180), (480, 250), (300, 330)]
 
+PIXELS_JS = """
+async ([b64, pts]) => {
+  const bmp = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+  const c = new OffscreenCanvas(bmp.width, bmp.height);
+  const g = c.getContext('2d');
+  g.drawImage(bmp, 0, 0);
+  return pts.map(([x, y]) => Array.from(g.getImageData(x, y, 1, 1).data));
+}
+"""
+
+# ?ribbon=1: each measure's summed coverage over its rectangle of pixels (inclusive), each pixel's
+# coverage (colour - ground) / (ink - ground) on the channel where ink and ground differ most.
+MEASURES_JS = """
+async ([b64, ms]) => {
+  const bmp = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+  const c = new OffscreenCanvas(bmp.width, bmp.height);
+  const g = c.getContext('2d');
+  g.drawImage(bmp, 0, 0);
+  const im = g.getImageData(0, 0, bmp.width, bmp.height), d = im.data, w = bmp.width;
+  return ms.map((m) => {
+    let ch = 0;
+    for (let k = 1; k < 3; k++) if (Math.abs(m.ink[k] - m.ground[k]) > Math.abs(m.ink[ch] - m.ground[ch])) ch = k;
+    let s = 0;
+    for (let y = m.y0; y <= m.y1; y++) for (let x = m.x0; x <= m.x1; x++) s += (d[4 * (y * w + x) + ch] - m.ground[ch]) / (m.ink[ch] - m.ground[ch]);
+    return s;
+  });
+}
+"""
+
 FPS_JS = """
 (ms) => new Promise((done) => {
   let n = 0; const t0 = performance.now();
@@ -184,7 +269,12 @@ def load(browser, url, w, h, shot):
     info = page.evaluate("({ error: document.body.dataset.error || null, verdict: document.body.dataset.verdict || null,"
                          "  stats: document.body.dataset.stats ? JSON.parse(document.body.dataset.stats) : null,"
                          "  resident: document.body.dataset.resident ? JSON.parse(document.body.dataset.resident) : null,"
-                         "  flow: document.body.dataset.flow ? JSON.parse(document.body.dataset.flow) : null })")
+                         "  flow: document.body.dataset.flow ? JSON.parse(document.body.dataset.flow) : null,"
+                         "  add: document.body.dataset.add ? JSON.parse(document.body.dataset.add) : null,"
+                         "  globe: document.body.dataset.globe ? JSON.parse(document.body.dataset.globe) : null,"
+                         "  ribbon: document.body.dataset.ribbon ? JSON.parse(document.body.dataset.ribbon) : null,"
+                         "  shapes: document.body.dataset.shapes ? JSON.parse(document.body.dataset.shapes) : null,"
+                         "  refusals: document.body.dataset.refusals ? JSON.parse(document.body.dataset.refusals) : null })")
     png = page.locator("#c").screenshot(type="png") if shot else None
     return page, info, errs, png
 
@@ -196,6 +286,7 @@ def main():
     ap.add_argument("--height", type=int, default=600)
     ap.add_argument("--modes", default=",".join(MODES))
     ap.add_argument("--fps", type=float, default=0, help="seconds of ?spin=1 per page to count frames (0: skip)")
+    ap.add_argument("--plant", default="", choices=("",) + PLANTS + RIBBON_PLANTS + SHAPES_PLANTS, help="a fault planted in the globe mode's scene (tri, globe, mul), the ribbon mode's (ribwidth, ribtube, ribflush) or the shapes mode's (sround, sdash, sstroke, sgrad) (?plant=); the gate must then FAIL")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
 
@@ -208,6 +299,14 @@ def main():
         print("FAIL mesh builders differ between draw.js and draw-webgpu.js:", ", ".join(drift))
     else:
         print("ok   mesh builders in draw-webgpu.js are draw.js's, source for source")
+
+    # the eye each backend derives from vp, against a plain inverse (tools/eye_check.mjs; the CORRECTION of 2026-11-23)
+    import subprocess
+    ec = subprocess.run(["node", os.path.join(HERE, "eye_check.mjs")], capture_output=True, text=True)
+    report["eye_check"] = ec.stdout.strip().splitlines()
+    print(("ok   " if ec.returncode == 0 else "FAIL ") + "eye from vp (tools/eye_check.mjs): " + " | ".join(report["eye_check"]))
+    if ec.returncode != 0:
+        ok = False
 
     srv = serve()
     base = "http://127.0.0.1:%d/" % srv.server_address[1]
@@ -324,9 +423,192 @@ def main():
                 for x in bad:
                     print("FAIL icons %s %s: %s" % (mode, tag, x))
 
+        def pixels(png, pts):
+            pg = browser.new_page()
+            pg.goto(base + "test-scene.js")
+            v = pg.evaluate(PIXELS_JS, [png, pts])
+            pg.close()
+            return v
+
+        def same_as(label, png, info, ref, want_bytes=None):
+            """A page that must draw ref's picture exactly (max 0) with the same draw calls and instances."""
+            nonlocal ok
+            r = compare(png, ref[0])
+            r.pop("diff_png", None)
+            st, rs = info["stats"] or {}, ref[1]["stats"] or {}
+            bad = []
+            if r.get("max") != 0: bad.append("pixels differ (max %s, mean_abs %s)" % (r.get("max"), r.get("mean_abs")))
+            if st.get("drawCalls") != rs.get("drawCalls") or st.get("instances") != rs.get("instances"):
+                bad.append("draw calls/instances %s/%s, want %s/%s" % (st.get("drawCalls"), st.get("instances"), rs.get("drawCalls"), rs.get("instances")))
+            if want_bytes is not None and st.get("bytesUploaded") != want_bytes: bad.append("bytesUploaded %s, want %s" % (st.get("bytesUploaded"), want_bytes))
+            if "glError" in st and st.get("glError") != 0: bad.append("glError %s" % st.get("glError"))
+            if st.get("fragHighp"): bad.append("a fragment source still says highp outside the gate")
+            print("     %-58s max %s  draw calls %s (in %s draw() calls)  bytesUploaded %s" % (label, r.get("max"), st.get("drawCalls"), st.get("calls"), st.get("bytesUploaded")))
+            report.setdefault("same", []).append(dict(label=label, max=r.get("max"), mean_abs=r.get("mean_abs"), drawCalls=st.get("drawCalls"),
+                                                      calls=st.get("calls"), bytesUploaded=st.get("bytesUploaded"), glError=st.get("glError")))
+            if bad:
+                ok = False
+                print("FAIL %s: %s" % (label, "; ".join(bad)))
+
+        def tiles_gate(mode, overlay, qs, pngs, infos):
+            """One draw() with a matrix per batch draws what one draw() per tile does, resident or not."""
+            nonlocal ok
+            tag = "scene" if overlay == "0" else "panels"
+            for k, name in enumerate(("test.html", "test-webgpu.html")):
+                be = "webgl" if k == 0 else "webgpu"
+                ref = (pngs[k], infos[k])
+                rf = infos[k].get("refusals") or {}
+                print("     %-58s %s" % ("%s %s %s refusals" % (mode, tag, be), "ok: throws on a vp with shadows, a bad blend, a short vp, no vp at all; a batch's pixelsPerUnit with shadows draws" if rf.get("ok") else "FAILED"))
+                report.setdefault("refusals", []).append(dict(mode=mode, tag=tag, backend=be, **rf))
+                if not rf.get("ok"):
+                    ok = False
+                    print("FAIL %s %s %s refusals: %s" % (mode, tag, be, json.dumps(rf)))
+                for extra in ("percall=1", "resident=1", "resident=1&percall=1"):
+                    png, info = shot(name, qs + "&" + extra, "%s_%s_%s_%s" % (mode, tag, be, extra.replace("&", "_").replace("=", "")))
+                    wb = None
+                    if "resident" in extra:
+                        wb = (infos[k]["stats"] or {}).get("bytesUploaded", 0) - ((info.get("resident") or {}).get("worldBytes") or 0)
+                    same_as("%s %s %s ?%s vs one draw()" % (mode, tag, be, extra), png, info, ref, wb)
+            if overlay == "1":
+                for extra in GL_VARIANTS:
+                    one = shot("test.html", qs + "&" + extra, "%s_%s_webgl_%s" % (mode, tag, extra.replace("&", "_").replace("=", "")))
+                    per = shot("test.html", qs + "&" + extra + "&percall=1", "%s_%s_webgl_%s_percall" % (mode, tag, extra.replace("&", "_").replace("=", "")))
+                    same_as("%s %s test.html?%s: per call vs one draw()" % (mode, tag, extra), per[0], per[1], one)
+                    r = compare(one[0], pngs[0])
+                    r.pop("diff_png", None)
+                    print("     %-58s vs WebGL 2 highp: max %s, over_8 %s%%" % ("%s %s test.html?%s (%s)" % (mode, tag, extra, (one[1]["stats"] or {}).get("version")), r.get("max"), r.get("over_8")))
+
+        def add_points(label, png, info, gl_state, key="add", tol=ADD_TOL):
+            nonlocal ok
+            a = info.get(key) or {}
+            pts = a.get("points") or []
+            got = pixels(png, [[p["x"], p["y"]] for p in pts])
+            worst, bad = 0, []
+            for p, g in zip(pts, got):
+                d = max(abs(g[c] - p["want"][c]) for c in range(3))
+                worst = max(worst, d)
+                if d > tol: bad.append("%s at (%d, %d): rgb %s, want %s" % (p["what"], p["x"], p["y"], g[:3], p["want"]))
+            if not pts: bad.append("the page listed no points")
+            if gl_state and not a.get("ok"): bad.append("the blend state after draw() is not GL STATE's: %s" % json.dumps({k: a.get(k) for k in ("afterMain", "afterDepthA", "after")}))
+            st = info["stats"] or {}
+            if "glError" in st and st.get("glError") != 0: bad.append("glError %s" % st.get("glError"))
+            print("     %-58s %d points, largest difference from the arithmetic %d (tolerance %d)%s" % (label, len(pts), worst, tol, "; blend state after draw() as promised" if gl_state and a.get("ok") else ""))
+            report.setdefault(key, []).append(dict(label=label, points=len(pts), worst=worst, state=(a.get("afterMain") or a.get("after")) if gl_state else None, state_ok=a.get("ok") if gl_state else None))
+            if bad:
+                ok = False
+                for x in bad: print("FAIL %s %s: %s" % (key, label, x))
+
+        def add_gate(overlay, qs, pngs, infos):
+            tag = "scene" if overlay == "0" else "panels"
+            for k, name in enumerate(("test.html", "test-webgpu.html")):
+                be = "webgl" if k == 0 else "webgpu"
+                if overlay == "0":
+                    add_points("add %s %s" % (tag, be), pngs[k], infos[k], k == 0)
+                png, info = shot(name, qs + "&resident=1", "add_%s_%s_resident" % (tag, be))
+                wb = (infos[k]["stats"] or {}).get("bytesUploaded", 0) - ((info.get("resident") or {}).get("worldBytes") or 0)
+                same_as("add %s %s ?resident=1 vs bytes" % (tag, be), png, info, (pngs[k], infos[k]), wb)
+            if overlay == "0":
+                for extra in GL_VARIANTS:
+                    png, info = shot("test.html", qs + "&" + extra, "add_%s_webgl_%s" % (tag, extra.replace("&", "_").replace("=", "")))
+                    add_points("add %s test.html?%s (%s)" % (tag, extra, (info["stats"] or {}).get("version")), png, info, True)
+
+        def globe_gate(overlay, qs, pngs, infos):
+            """?globe=1: the TRIANGLE squares draw what the same squares as QUAD records draw (max 0), the
+            globe and the multiplying discs give the header's arithmetic at every listed point, draw()
+            refuses what GLOBE and BLEND say it refuses, resident draws what bytes draw, and on WebGL the
+            blend state after draw() is GL STATE's; WebGL 1, mediump, nohigh and bare WebGL 1 pass the points."""
+            nonlocal ok
+            tag = "scene" if overlay == "0" else "panels"
+            for k, name in enumerate(("test.html", "test-webgpu.html")):
+                be = "webgl" if k == 0 else "webgpu"
+                rf = infos[k].get("refusals") or {}
+                print("     %-58s %s" % ("globe %s %s refusals" % (tag, be), "ok: throws on a globe with shadows, no sun, a zero sun, a short day, a bad blend; a multiply batch and a sun-only globe draw" if rf.get("ok") else "FAILED"))
+                report.setdefault("refusals", []).append(dict(mode="globe", tag=tag, backend=be, **rf))
+                if not rf.get("ok"):
+                    ok = False
+                    print("FAIL globe %s %s refusals: %s" % (tag, be, json.dumps(rf)))
+                if overlay == "0":
+                    add_points("globe %s %s" % (tag, be), pngs[k], infos[k], k == 0, "globe", GLOBE_TOL)
+                if overlay == "0":
+                    png, info = shot(name, qs + "&triquads=1", "globe_%s_%s_triquads" % (tag, be))
+                    tri_quads("globe %s %s: the squares as QUAD records vs TRIANGLE" % (tag, be), png, info, (pngs[k], infos[k]))
+                png, info = shot(name, qs + "&resident=1", "globe_%s_%s_resident" % (tag, be))
+                wb = (infos[k]["stats"] or {}).get("bytesUploaded", 0) - ((info.get("resident") or {}).get("worldBytes") or 0)
+                same_as("globe %s %s ?resident=1 vs bytes" % (tag, be), png, info, (pngs[k], infos[k]), wb)
+            if overlay == "0":
+                for extra in GL_VARIANTS:
+                    png, info = shot("test.html", qs + "&" + extra, "globe_%s_webgl_%s" % (tag, extra.replace("&", "_").replace("=", "")))
+                    add_points("globe %s test.html?%s (%s)" % (tag, extra, (info["stats"] or {}).get("version")), png, info, True, "globe", GLOBE_TOL)
+                    tq = shot("test.html", qs + "&" + extra + "&triquads=1", "globe_%s_webgl_%s_triquads" % (tag, extra.replace("&", "_").replace("=", "")))
+                    tri_quads("globe %s test.html?%s: QUAD vs TRIANGLE" % (tag, extra), tq[0], tq[1], (png, info))
+
+        def measures(png, ms):
+            pg = browser.new_page()
+            pg.goto(base + "test-scene.js")
+            v = pg.evaluate(MEASURES_JS, [png, ms])
+            pg.close()
+            return v
+
+        def ribbon_measures(label, png, info, key="ribbon"):
+            """Every measure of dataset.ribbon (or dataset.shapes) within RIBBON_TOL of its want; one report row."""
+            nonlocal ok
+            ms = (info.get(key) or {}).get("measures") or []
+            got = measures(png, ms) if ms else []
+            worst, bad, rows = 0.0, [], []
+            for m, g in zip(ms, got):
+                d = abs(g - m["want"])
+                tol = RIBBON_TOL[0] + RIBBON_TOL[1] * m["want"]
+                worst = max(worst, d / tol)
+                rows.append(dict(what=m["what"], want=round(m["want"], 3), got=round(g, 3)))
+                if d > tol: bad.append("%s: %.3f, want %.3f (tolerance %.3f)" % (m["what"], g, m["want"], tol))
+            if not ms: bad.append("the page listed no measures")
+            print("     %-58s %d measures, the largest miss %.2f of its tolerance" % (label, len(ms), worst))
+            report.setdefault(key + "_measures", []).append(dict(label=label, worst_share=round(worst, 3), rows=rows))
+            if bad:
+                ok = False
+                for x in bad: print("FAIL %s %s: %s" % (key, label, x))
+
+        def ribbon_gate(overlay, qs, pngs, infos, key="ribbon"):
+            """?ribbon=1 (and ?shapes=1, key "shapes"): widths and areas measured, points as the arithmetic,
+            resident as bytes, the GL variants."""
+            tag = "scene" if overlay == "0" else "panels"
+            for k, name in enumerate(("test.html", "test-webgpu.html")):
+                be = "webgl" if k == 0 else "webgpu"
+                if overlay == "0":
+                    ribbon_measures("%s %s %s" % (key, tag, be), pngs[k], infos[k], key)
+                    add_points("%s %s %s" % (key, tag, be), pngs[k], infos[k], k == 0, key, ADD_TOL)
+                png, info = shot(name, qs + "&resident=1", "%s_%s_%s_resident" % (key, tag, be))
+                wb = (infos[k]["stats"] or {}).get("bytesUploaded", 0) - ((info.get("resident") or {}).get("worldBytes") or 0)
+                same_as("%s %s %s ?resident=1 vs bytes" % (key, tag, be), png, info, (pngs[k], infos[k]), wb)
+            if overlay == "0":
+                for extra in GL_VARIANTS:
+                    png, info = shot("test.html", qs + "&" + extra, "%s_%s_webgl_%s" % (key, tag, extra.replace("&", "_").replace("=", "")))
+                    v = (info["stats"] or {}).get("version")
+                    ribbon_measures("%s %s test.html?%s (%s)" % (key, tag, extra, v), png, info, key)
+                    add_points("%s %s test.html?%s (%s)" % (key, tag, extra, v), png, info, True, key, ADD_TOL)
+
+        def tri_quads(label, png, info, ref):
+            """The 18 squares as QUAD records (png) against the same as 36 TRIANGLE records (ref): the
+            pictures identical (max 0), the draw calls the same, 18 instances fewer, gl error 0."""
+            nonlocal ok
+            r = compare(png, ref[0])
+            r.pop("diff_png", None)
+            st, rs = info["stats"] or {}, ref[1]["stats"] or {}
+            bad = []
+            if r.get("max") != 0: bad.append("pixels differ (max %s, mean_abs %s)" % (r.get("max"), r.get("mean_abs")))
+            if st.get("drawCalls") != rs.get("drawCalls") or (rs.get("instances") or 0) - (st.get("instances") or 0) != 18:
+                bad.append("draw calls %s vs %s, instances %s vs %s (want the same calls, 18 instances more as triangles)" % (st.get("drawCalls"), rs.get("drawCalls"), st.get("instances"), rs.get("instances")))
+            if "glError" in st and st.get("glError") != 0: bad.append("glError %s" % st.get("glError"))
+            print("     %-58s max %s  instances %s as quads, %s as triangles" % (label, r.get("max"), st.get("instances"), rs.get("instances")))
+            report.setdefault("triquads", []).append(dict(label=label, max=r.get("max"), mean_abs=r.get("mean_abs")))
+            if bad:
+                ok = False
+                print("FAIL %s: %s" % (label, "; ".join(bad)))
+
         for mode in args.modes.split(","):
             for overlay in ("0", "1"):
-                qs = "&".join(x for x in (MODES[mode], "overlay=0" if overlay == "0" else "") if x)
+                planted = args.plant and ((mode == "globe" and args.plant in PLANTS) or (mode == "ribbon" and args.plant in RIBBON_PLANTS) or (mode == "shapes" and args.plant in SHAPES_PLANTS))
+                qs = "&".join(x for x in (MODES[mode], "overlay=0" if overlay == "0" else "", ("plant=" + args.plant) if planted else "") if x)
                 pngs, infos = [], []
                 for name in ("test.html", "test-webgpu.html"):
                     tag = "%s_%s_%s" % (mode, "scene" if overlay == "0" else "panels", "webgl" if name == "test.html" else "webgpu")
@@ -352,6 +634,16 @@ def main():
                                               stats={"webgl": infos[0]["stats"], "webgpu": infos[1]["stats"]}))
                 if mode in ("icons", "iconsmove"):
                     icons_gate(mode, overlay, qs, pngs, infos)
+                if mode in TILES_MODES:
+                    tiles_gate(mode, overlay, qs, pngs, infos)
+                if mode == "add":
+                    add_gate(overlay, qs, pngs, infos)
+                if mode == "globe":
+                    globe_gate(overlay, qs, pngs, infos)
+                if mode == "ribbon":
+                    ribbon_gate(overlay, qs, pngs, infos)
+                if mode == "shapes":
+                    ribbon_gate(overlay, qs, pngs, infos, "shapes")
                 if mode in RESIDENT_BASE:
                     bm = RESIDENT_BASE[mode]
                     bqs = "&".join(x for x in (MODES[bm], "overlay=0" if overlay == "0" else "") if x)

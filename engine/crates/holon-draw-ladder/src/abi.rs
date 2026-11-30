@@ -149,6 +149,11 @@ pub extern "C" fn hl_rung_text(i: u32) -> u32 {
 }
 
 #[no_mangle]
+pub extern "C" fn hl_rung_phase(i: u32) -> u32 {
+    with(0, |s| s.ladder.scenes.get(i as usize).map_or(0, |sc| sc.phase().code()))
+}
+
+#[no_mangle]
 pub extern "C" fn hl_text_ptr() -> *const u8 {
     OUT.with(|o| o.borrow().as_ptr())
 }
@@ -170,8 +175,9 @@ pub extern "C" fn hl_view(z: f64, yaw: f64, pitch: f64, width: f64, height: f64,
         let share = 1.0 - s.ladder.host_share(z);
         let hosted = s.ladder.host.is_some();
         if let Some(cap) = s.ladder.caption(z, height).filter(|_| s.overlay.0 && (!hosted || share > 0.0)) {
-            s.caption_key = format!("{}|{}|{}", cap.0, cap.3, dpr);
-            let mut t = caption_tile(&mut s.text, cap, width as f32, height as f32, dpr as f32);
+            let phase_lbl = s.ladder.phase_at(z).map_or("", |p| p.label());
+            s.caption_key = format!("{}|{}|{}|{}", cap.0, cap.3, phase_lbl, dpr);
+            let mut t = caption_tile(&mut s.text, cap, phase_lbl, width as f32, height as f32, dpr as f32);
             if hosted {
                 t.params[holon_draw::PARAM_DIM + 3] = share as f32;
             }
@@ -232,7 +238,7 @@ pub extern "C" fn hl_pan_reset() {
 }
 
 
-fn caption_tile(text: &mut dyn Text, cap: (&str, &str, &str, String, f64), width: f32, height: f32, dpr: f32) -> Tile {
+fn caption_tile(text: &mut dyn Text, cap: (&str, &str, &str, String, f64), phase_lbl: &str, width: f32, height: f32, dpr: f32) -> Tile {
     let mut ui = Ui::new(text, dpr);
     let pad = ui.px(10.0);
     let w = (ui.px(360.0)).min(width - 2.0 * ui.px(16.0));
@@ -247,7 +253,8 @@ fn caption_tile(text: &mut dyn Text, cap: (&str, &str, &str, String, f64), width
     let mut cy = y + pad;
     ui.run(cap.0, 1, [112, 166, 142, 255], x + pad, cy);
     cy += ui.line(1);
-    ui.run(cap.1, 0, [237, 233, 223, 255], x + pad, cy);
+    let status_phase = if phase_lbl.is_empty() { cap.1.to_string() } else { format!("{}  ·  {}", cap.1, phase_lbl) };
+    ui.run(&status_phase, 0, [237, 233, 223, 255], x + pad, cy);
     cy += ui.line(0);
     cy += ui.flow(cap.2, 4, [105, 115, 110, 255], x + pad, cy, w - 2.0 * pad, false);
     if let Some(line) = SWITCH_LINE.with(|l| l.borrow().clone()) {

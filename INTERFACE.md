@@ -693,3 +693,186 @@ take the distance from the fragment's own window position. In the shadow pass th
 measured in the shadow map's own pixels, which meant nothing. It is now the camera's ring,
 taken at the caster's own point, and a point behind the camera's eye counts as outside. Under
 an orthographic view (the flat map) the old interpolation was exact up to rounding.
+
+## 15. A matrix per batch, and additive blending (2026-11-23)
+
+The CEWP twin is moving to draw only through holon-draw. Two gaps in the browser backends
+blocked it, and both are built. Where this section and the text above disagree, this section
+holds. The code is `engine/crates/holon-draw/web` (`draw.js`, whose header is the contract:
+BATCH MATRIX, BLEND, GL STATE; and `draw-webgpu.js`) at the commit that adds this section. The
+core, `lib.rs`, is unchanged.
+
+**1. S1 `camera` (§1): a matrix per batch.** §1 says the camera is "orthographic or
+perspective, as an input; orbit, map and globe are hosts' choices over one matrix." A host
+still chooses the matrix, but it may now choose one per batch: a world batch may carry its own
+`vp` (and its own `pixelsPerUnit`), and is drawn with it; a batch without one is drawn with the
+call's. The twin's street tier draws many small tiles, each with its own flat-map affine. Until
+now it made one `draw()` call per tile and paid the call's setup each time. It can now put
+every tile in one call. Everything a backend derives from the matrix (the eye, so specular
+and rim; the camera-facing glyph squares; the pixels per unit estimated from the clip w) is
+derived from the batch's own. C1's "one draw call per tile and mark" is unchanged: what
+changed is how many `draw()` calls a host needs around those draw calls.
+
+The matrix is a backend option, like `castShadow` and `shade`, and not a field of the core's
+`Batch`. The core places a tile by its offset from the camera's focus and draws a frame with
+one camera, so a host that uses the core's frames has no need of it.
+
+**Shadows are refused with it.** A `draw()` with `opts.shadow` and any world batch carrying its
+own `vp` throws before it changes any state. A shadow map is one light over one world space. A
+batch's own matrix folds a model matrix into the camera, so it does not say where the batch is
+in that world, and a shadow drawn from it would mean nothing. A batch's own `pixelsPerUnit` is
+allowed with shadows.
+
+**2. The marks' blending (§1).** §1 does not say how marks blend. Both backends have always
+blended every mark as straight alpha over what is already drawn (`SRC_ALPHA,
+ONE_MINUS_SRC_ALPHA`). A batch may now carry `blend: 'add'`, for light that adds, such as the
+twin's night-lights glow. Its colour is added: destination plus source rgb times source alpha,
+clamped by the target. The destination's alpha is left unchanged. The default is `'alpha'`,
+and any other value throws. It works for world and screen batches, resident or not. An
+additive batch writes no depth and casts no shadow. In GL, `draw()` still returns with the
+alpha blend function and `depthMask(true)`, as its GL STATE section promises. On WebGPU, blend
+is pipeline state, so additive pipeline variants are made on first use.
+
+Blending is set per batch, not per mark. In the core's terms, additive marks go in a tile of
+their own.
+
+**Checked** (SwiftShader in headless Chrome, both backends, `tools/webgpu_parity.py`; numbers
+in the crate README's 2026-11-23 section). Pixel for pixel, one `draw()` of 48 flat-map tiles,
+each batch with its tile's matrix, draws what one `draw()` per tile draws. The same holds for
+42 perspective tiles with lit marks and glyphs. It holds on both backends, for resident and
+`bytes` batches, and on WebGL 1, mediump, the no-highp gate and bare WebGL 1. Additive discs
+over a dark ground and a bright one, in the world and on screen, match the arithmetic at all
+17 points checked, and the GL blend state read back after `draw()` is the promised one. On the
+machine's GPU, the GL calls for flat-map tiles fell from 51.0 a tile (one call per tile, the
+twin's way) to 19.1 (one call for all). **NOT checked:** the twin's own timing witness with the
+twin using one call. The twin's code is not changed here, so the stake in its README (at most
+1.10 x its own program's frame) is not yet answered.
+
+## 16. A triangle mark, a globe light, and a multiplying blend (2026-11-23)
+
+The CEWP twin's globe is still drawn by its own WebGL programs (CIRISAI/CEWP#24 lists them). Three
+gaps were the smallest that stood between those programs and this engine, and all three are built
+in the browser backends. Where this section and the text above disagree, this section holds. The
+contract is `web/draw.js`'s header (TRIANGLE, GLOBE, BLEND, PRECISION, GL STATE); `draw-webgpu.js`
+draws the same. The core, `lib.rs`, is unchanged.
+
+**1. A thirteenth mark: `triangle` (kind 13).** §1's marks are shapes the engine knows: a disc, a
+box, a line. A land fill, a terrain or a lit sphere seen as a map is none of them: it is a mesh the
+host already holds. The record carries three corners (`pos`, `size`, `aux`) and a colour, so a mesh
+is a batch of records, drawn by instancing like every other mark, resident or not. It is flat and
+unlit (lit under `flatLit`), never culled, in no surface class, world only. It is a backend kind,
+like the matrix per batch of §15: the core's `Kind` stops at 12 and does not emit it, and a host
+packing its own records uses it. Bringing it into the core (its bounding sphere, `pick`, `report`)
+is owed if a core consumer needs it.
+
+**2. GLOBE: a sphere's day and night as a batch's light (§1 S1).** Every globe program of the twin
+computes `dot(p, sun)` itself and shades by it. A world batch may now carry `globe`: a centre, the
+direction toward a sun, a terminator, factors on rgb and alpha for night and day, a Lambert share,
+and a limb fade toward the viewer. It is the host's sun, not the frame's light, and it applies to
+any mark in the batch, not only to triangles: a coastline drawn as lines takes it as the land does.
+It is refused with `opts.shadow` on both backends, because the GL shadow program has no room for
+its varying.
+
+**3. BLEND 'multiply' (§15 item 2).** The 2x multiply: `2 x destination x mix(0.5, source,
+alpha)`. Mid grey leaves the picture as it is, and alpha fades the effect toward none. It is what
+the twin's relief does to the land under it. Like 'add', it writes no depth and casts no shadow.
+
+**Checked** (SwiftShader in headless Chrome, both backends, `tools/webgpu_parity.py`, mode
+`globe`, numbers in the crate README's section of this date). Eighteen squares drawn as 36 triangle
+records are identical, pixel for pixel, to the same squares as 18 quad records, on both backends,
+on WebGL 1, mediump, the no-highp gate and bare WebGL 1. Nine points on a lit hemisphere and
+sixteen of multiplying discs match the header's arithmetic within 1 per channel (the gate allows
+3). Resident batches draw what `bytes` batches draw. The GL blend state after `draw()` is the
+promised one. Three planted faults (a triangle's ramp position, the sun turned 12 degrees, the
+multiply drawn as alpha) each make the gate fail. **NOT checked here:** any twin picture. Whether
+the twin's globe drawn this way looks as its own programs draw it is the twin's gate, with its own
+stakes.
+
+**4. CORRECTION 2026-11-23: the eye a backend derives from `vp` was wrong.** Both backends take the eye (the
+viewer's position, or under an orthographic `vp` the direction toward the viewer) as the preimage of clip
+(0, 0, -1, 0), from the inverse of `vp`. They took the inverse's third ROW where its third COLUMN was meant.
+The two agree only when that row equals the column, which it does not for a camera that turns. So the view
+vector `v` was wrong for every perspective and every turned orthographic `vp` that `tools/eye_check.mjs`
+tries (400 random matrices). It was found because the GLOBE limb reads `v`: at the twin's globe view the eye
+was 8.6 degrees off, and the limb dropped a band of land along the rim. What reads `v` is specular, rim and
+now the globe's limb. Shapes, positions, the camera-facing glyph squares (taken from the rows of `vp`) and
+unlit marks do not read it. After the fix, the lit 3D modes of `tools/webgpu_parity.py` change by up to 77
+to 79 levels on about 7 % of their pixels (the highlights move to where the camera is). The flat map, the
+tiles, add and globe modes are unchanged, and the icons mode changes on 0.01 % of its pixels. The two
+backends still agree, because they shared the error. Every consumer's lit picture (the ladder, CEWPOS's
+story) changes the same way. `tools/eye_check.mjs` is now a step of `webgpu_parity.py`, and its `--plant`
+(the old formula) fails all 800 matrices.
+
+## 17. Ribbons and dots: lines whose width is in pixels (2026-11-23)
+
+Two consumers showed what the engine lacked. The CEWP twin's globe draws its coasts, borders and
+rivers (about 160 to 210 thousand segments) through holon-draw as world lines, each an 8-sided tube
+with capped ends, and that cost 1.26 to 2.57 times the twin's own frame (CEWP#27), where the twin's
+own antialiased line is one quad a segment, of a width in pixels, facing the camera. Holon's own
+pages fake several screen marks in a page-side helper (`docs/holon-draw/screen.js`). This section
+builds both: items 1 and 2 for the first, item 3 for the second. Where it and the text above
+disagree, this section holds. The contract is
+`web/draw.js`'s header (RIBBON), which `draw-webgpu.js` draws the same; `lib.rs` is unchanged.
+
+**1. RIBBON, per world batch of D2 `line` or D3 `arc` records (§1).** `ribbon: true` on a batch draws
+each record as a camera-facing ribbon whose WIDTH is `size[0]` DEVICE PIXELS at any depth (FLOOR, a
+least half width in pixels, raises it as it raises a tube's). The centre line is projected and each
+vertex is moved in pixels, across the line's direction on screen and past its ends: 4 vertices a
+line (8 in the first commit of this section, `c02347c`), 38 an arc (16 segments). Its coverage is `clamp(hw + 0.5 - d, 0, 1)` with `d` the pixel's
+distance from the centre line in pixels, which is the twin's own line's. Flush ends run half a
+pixel past each end, as the twin's do. With `VARIANT_ROUND` each end is a round cap. It is unlit,
+casts and receives no shadow, and its depth is its centre line's at every pixel. A line that
+crosses the near plane is cut there; an arc is not. Colour modes, the tile settings, FLOW, the
+RING, `blend`, GLOBE, a batch's own `vp`, and resident buffers apply as to any world line.
+
+Why a batch option and not a bit of `variant`: the mesh is chosen per batch (as `coarse` chooses a
+sphere's), and a record bit would need one mesh to serve both a tube and a ribbon. The line bits
+that exist (casing, round, flow) keep their meaning on a ribbon.
+
+**2. Dots (D4 `disc` stays a world disc).** §1's disc and a DISC glyph are world-sized and lie in a
+plane, and glyph shapes 1..15 face the camera but have a world size. None is a dot of a size in
+pixels. A RIBBON record whose `pos` equals its `aux`, with `VARIANT_ROUND`, is one: a camera-facing
+disc of diameter `size[0]` pixels, 4 vertices, depth-tested at its centre. No new kind was needed.
+
+**3. Screen shapes (§1 D2, D3, D4, D1 on a screen tile).** Four marks Holon's pages built out of
+others in `docs/holon-draw/screen.js`, now drawn by the engine, each one mark cut from a signed
+distance, by a bit of `variant` (added the same day, in a later commit than items 1 and 2):
+- a screen line or arc with `VARIANT_ROUND` has a round cap at each end. Until this date the bit
+  was ignored on screen;
+- a screen line or arc with `VARIANT_DASH` (0x08) is a static dash pattern: `size[1]` px on,
+  `size[2]` px off, its place at `pos` given by `aux[2]` px. Each dash ends as the line does;
+- a screen disc, quad or patch with `VARIANT_STROKE` (0x08; the kinds differ from a line's) is its
+  outline, a band centred on it: a disc's width is `size[1]` px, which is §1's "ring width" on D4,
+  promised and not built until now; a rectangle's is `aux[1]` px;
+- a screen disc with `VARIANT_GRADIENT` (0x10) is a radial gradient from an inner colour (`aux`,
+  alpha `pos[2]`) at a focal point (`size[1]`, `size[2]` px from the centre) to the record's colour
+  on its rim, taken per pixel and mixed premultiplied.
+
+**The core and the screen shapes.** `lib.rs` does not emit these bits, and three of its answers
+would be wrong for a record that carried them. `screen_rect` (report and pick) takes a stroked
+disc's or rectangle's box without the outer half of its stroke. A dashed ARC's box is grown by
+`hypot(size[1], size[2])`, which is its bend's reach, from the dash lengths: too large, never too
+small. The contrast check (§13 item 3) would take a STROKED quad under a run as an opaque ground,
+when only its outline is drawn, and it reads a gradient disc's colour as its rim colour. These are
+OWED to a core consumer that asks, and until then a host that wants the core's legibility answer
+does not put a run on a stroked quad. The other answers (a round cap inside the line's box; a dash
+inside it) hold.
+
+**The core.** `lib.rs` has no `ribbon` field and does not emit one. To the core a line's `size[0]`
+is a world width: its bounding sphere, `pick` and `report` would be wrong for a ribbon's record by
+the ratio of a pixel to a world unit. A host that packs its own records (the twin does) uses
+ribbons today. A core consumer that wanted them would need the core to learn the option, its
+bounds in pixels and its pick. That is OWED, and only if such a consumer asks.
+
+**Checked** (SwiftShader in headless Chrome, both backends, `tools/webgpu_parity.py` mode `ribbon`;
+numbers in the crate README's section of this date). The coverage summed across ribbon lines of
+1, 2, 3.5, 6 and 11 px, down and across, at 30 degrees, at an arc's apex, a FLOOR-widened line,
+and in a perspective view at three depths, running away from the eye and cut at the near plane, is
+the width within 0.07 px (the largest miss, at 30 degrees). The area of three dots and of a
+round-ended line is within 1 % of `pi (hw^2 + 1/12)` (+ length x width), and a flush line's is
+(length + 1) x width exactly. The
+additive line, the GLOBE-lit line and a wall in front of a line are the arithmetic's colour
+exactly. These hold on WebGL 2, WebGPU, WebGL 1, mediump, both, nohigh and bare WebGL 1. Resident
+batches draw what `bytes` batches draw (max 0). Three planted faults fail the gate: every ribbon
+1.25 x wide, the perspective lines drawn as tubes, and the dots drawn flush. Every mode that
+existed before draws screenshots identical to the engine's before this change.

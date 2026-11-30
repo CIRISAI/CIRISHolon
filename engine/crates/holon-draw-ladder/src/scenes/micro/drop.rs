@@ -72,6 +72,9 @@ impl Scene for Drop {
     fn status(&self) -> Status {
         Status::Illustration
     }
+    fn phase(&self) -> crate::CoordinationPhase {
+        crate::CoordinationPhase::PhaseII
+    }
     fn source(&self) -> &'static str {
         "A picture at true size: a dew drop 2 mm across on the paving, then its surface, which is smooth at every scale down to the molecules. The specks afloat on it (25 nm to 24 µm across, soot to a pollen grain) are drawn from a seed so that something of known size is always in view. Nothing is measured or computed."
     }

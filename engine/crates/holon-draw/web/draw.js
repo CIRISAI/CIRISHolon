@@ -15,7 +15,8 @@
 //
 // KINDS (world z is up):
 //   1 quad, 9 patch   flat rectangle in the plane z = pos.z, size[0] by size[1], turned by angle about z
-//   2 line            a thin tube from pos to aux, WIDTH size[0]
+//   2 line            a thin tube from pos to aux, WIDTH size[0] (a batch with `ribbon: true`: a camera-facing
+//                     ribbon WIDTH size[0] DEVICE PIXELS, see RIBBON)
 //   3 arc             a quadratic Bezier from pos to aux, WIDTH size[0], bent by its CONTROL point:
 //                     the chord's midpoint raised size[1] along world z and moved size[2] along
 //                     the horizontal across the chord (z x chord, unit). size[1] = size[2] = 0
@@ -24,8 +25,13 @@
 //   4 disc            flat 24-gon in the plane z = pos.z, radius size[0]
 //   10 glyph          its SHAPE is the low four bits of `variant` (see GLYPHS): shape 0, DISC, is the
 //                     disc above; shapes 1..15 are a camera-facing square of half size size[0]
-//   5 box, 6 prism    base centre pos, size = (x, y, z extents), turned by angle about z (prism: flat top)
-//                     With bit 3 of `variant` set (0x08, VARIANT_ORIENT) the box is ORIENTED: aux is
+//   5 box, 6 prism    base centre pos, size = (x, y, z extents), turned by angle about z.
+//                     On a PRISM, the low three bits of `variant` (0x07, VARIANT_PRISM_TOP) choose its
+//                     roof/top mesh from the closed list PRISM_* (`0` FLAT, `1` GABLE_X, `2` GABLE_Y,
+//                     `3` HIPPED, `4` SHED, `5` PYRAMID, `6` COURTYARD; `7` falls back to FLAT), all
+//                     normalized to x, y in [-0.5, 0.5], z in [0, 1]. A KIND.PRISM batch splits cleanly by
+//                     `variant & 0x07` while preserving colour, material, orient, shadows and resident().
+//                     With bit 3 of `variant` set (0x08, VARIANT_ORIENT) the box or prism is ORIENTED: aux is
 //                     its local z axis (any length; zero means world z), size.z runs along it from
 //                     pos, and angle turns its local x about that axis, starting from world x
 //                     projected onto the plane across the axis (world y when the axis is along x).
@@ -33,6 +39,7 @@
 //                     has no RAMP t (aux is taken), so in RAMP mode it reads t = 0.
 //   7 sphere          centre pos, radius size[0]
 //   8 rod             capped cylinder from pos to aux, radius size[0]
+//   13 triangle       a filled triangle whose corners are pos, size and aux (2026-11-23; see TRIANGLE)
 // Boxes, prisms, spheres and rods are lit. Flat marks and lines are drawn in their exact
 // colour unless `opts.flatLit` is set.
 //
@@ -72,7 +79,8 @@
 //   10 glyph          shape 0 (DISC): that circle; shapes 1..15: GLYPHS, in a square of half size
 //                     size[0] px centred at pos, turned by angle
 //   2 line, 3 arc     from pos to aux, width size[0] px, flat ends (an arc is straight here);
-//                     FLOW as on a world line (VARIANT_FLOW, see FLOW)
+//                     FLOW as on a world line (VARIANT_FLOW, see FLOW); round caps and a DASH, see
+//                     SCREEN SHAPES below
 //   11 run            a text run from the text provider's atlas (`./text.js`): rectangle
 //                     size[0] by size[1] centred at pos, its top-left rounded to a whole pixel;
 //                     u0 = aux[0], v0 = aux[1], u1 = aux[2], v1 = angle; atlas page = variant
@@ -84,6 +92,35 @@
 //                     rgba.a. The core puts one slot in a batch, so the first record names it.
 //                     A batch whose slot holds no texture is skipped (stats().missingImages).
 // Shapes are cut by a signed distance in the fragment stage, with about 1 px of antialiasing.
+// SCREEN SHAPES (2026-11-23), each by a bit of `variant` (the colour mode keeps the top two bits):
+//   ROUND CAPS  a line or arc with VARIANT_ROUND (0x02): a round cap of the half width at each end
+//               (the shape is the capsule, one mark: a translucent line is blended once). Until this
+//               date the bit was ignored on screen and the ends were flat. A round FLOW line's dashes
+//               run along its body, its caps taking the ends' values.
+//   DASH        a line or arc with VARIANT_DASH (0x08) and size[1] > 0: a static dash pattern along
+//               it, size[1] px on, size[2] px off (0: as on), the pattern's place at pos being aux[2]
+//               px (Canvas's lineDashOffset: the dashes move toward pos as it grows). Each dash ends
+//               as the line does: flat, or round with VARIANT_ROUND (each dash a capsule). FLOW, when
+//               also set, wins (the dash is not drawn).
+//   STROKE      a disc, or a quad or patch, with VARIANT_STROKE (0x08, the same bit; the kinds
+//               differ): the outline only, a band of the given width CENTRED on it (as Canvas strokes):
+//               a disc's width is size[1] px (§1's "ring width"), a rectangle's aux[1] px (aux[0] is
+//               its corner radius). A disc so is a ring of any width.
+//   GRADIENT    a disc with VARIANT_GRADIENT (0x10) and no stroke: a radial gradient fill from an
+//               INNER colour on an inner circle to the record's colour (after the colour mode; in RAMP
+//               mode t 0) on its rim. Inner rgb = aux[0..2] (0..1), inner alpha = pos[2] (0..1); the
+//               inner circle's centre (the focal point) is (size[1], size[2]) px from the disc's
+//               centre (y down), held inside 0.98 of the radius, and its radius is `angle` px, held
+//               inside 0.98 of what is left (0: a point). For a pixel, t is the largest value for
+//               which the circle centred at mix(focal, centre, t), of radius mix(inner, disc's, t),
+//               passes through it, clamped to 0..1: Canvas's createRadialGradient(focal, inner,
+//               centre, radius) with two stops; t = |pixel - centre| / radius when the focal point is
+//               the centre and the inner radius 0, and inside the inner circle it is 0. The
+//               colour is mixed PREMULTIPLIED (rgb x alpha, then divided), so a stop that is
+//               transparent fades the other's colour, not toward black; DIM applies to both stops,
+//               FADE to the whole. Taken per pixel: no bands but the target's own 8-bit steps.
+// On a glyph (kind 10) these bits are its shape and nothing here applies. The core (lib.rs) emits
+// none of them; a host packing its own screen records uses them (INTERFACE.md section 17).
 // Other kinds in a screen batch, a run or an image in a world batch, and a run with no provider
 // bound are skipped. The viewport is `opts.viewport` ([x, y, w, h], as GL has it) or, without it,
 // gl.getParameter(gl.VIEWPORT), which allocates: a host that draws screen batches every
@@ -98,7 +135,8 @@
 //                                      else the buffer is reallocated; the handle stays h
 //   drawer.release(h)                  frees it; h may be handed out again by resident()
 //   batch = { kind, handle: h, first, count, offset, params, screen?, coarse?, shade?,
-//             castShadow?, slot? }     records first .. first + count - 1 of that buffer,
+//             castShadow?, slot?, vp?, pixelsPerUnit?, blend?, globe?, ribbon? }
+//                                      records first .. first + count - 1 of that buffer,
 //                                      drawn with NO upload. `first` defaults to 0.
 // Everything else about a resident batch is a `bytes` batch's: one handle may hold many
 // batches of any kinds (the batch's `kind` says how its range is drawn), a world one is drawn
@@ -113,16 +151,31 @@
 // in 0..255. On a `bytes` image batch `slot` is not read (byte 51 names it, as before).
 // stats() gains residentBuffers and residentBytes: what is resident now (bytes allocated, so
 // a shrinking update() does not lower it), not reset by draw().
-// WHAT A RESIDENT BATCH COSTS IN GL CALLS, after its first draw:
+// WHAT A BATCH COSTS IN GL CALLS (revised 2026-11-23), a resident one after its first draw:
 //   with vertex array objects (WebGL 2, or WebGL 1 with OES_vertex_array_object):
-//     bind its vertex array (skipped when it is the one bound), the offset uniform, the draw.
+//     bind its vertex array (skipped when it is the one bound) and the draw.
 //     Each distinct (handle, slot's mesh, first) gets its own vertex array, made on first use
 //     (about 25 calls, once; the shadow pass and the picture share it) and deleted with the
 //     handle; at most 256 per handle, beyond which that batch is drawn the bare way below.
-//   bare WebGL 1: bind the buffer, 6 attribute pointers, the offset uniform, the draw.
+//   bare WebGL 1: bind the buffer, 6 attribute pointers, the draw.
 //   a `bytes` batch, for comparison: the same plus its upload.
-// As before, add the slot's uniforms when the slot changes from the batch before, and the
-// tile settings when they differ from the last uploaded.
+// Then, each only where its numbers differ from what the program holds now (a program keeps its
+// uniforms between draw() calls, and this file remembers them, so the comparison spans calls):
+//   the offset (uniform3f); the tile settings (uniform4fv; not even compared when the batch's
+//   `params` is the same object as the batch before's in this draw()); the kind's vertex mode
+//   (uniform2f), and the half height, pixels per unit and kind code (uniform3f): so a change of
+//   kind usually costs these two; the shade (uniform4f); the culling switch; the matrix
+//   (uniformMatrix4fv) and the eye derived from it (uniform4f), see BATCH MATRIX; the blend
+//   (blendFuncSeparate and depthMask), see BLEND.
+// A draw() call costs, besides its batches, 8 calls of frame state, useProgram, the light and
+// viewport uniforms where they differ, and 4 calls on return (more with shadows or screen
+// batches). Counted with every method of a WebGL 2 context wrapped (web/bench-tiles.html
+// ?count=1; tools/tiles_timing.py --count-only), for flat-map tiles of 5 resident batches (11
+// records) each, as the twin draws them, on Chrome 152 / ANGLE / Mesa Intel RPL-S:
+//   one draw() per tile plus the twin's 4-call restore after each: 51.0 calls a tile with the
+//     draw.js before 2026-11-23, 38.0 with this one (the same pictures);
+//   ONE draw() for all, each batch with its tile's vp and pixelsPerUnit: 19.1 calls a tile, 3.8
+//     a batch (at 200 tiles: 3 818 calls a frame, against 10 203 before).
 //
 // TILE SETTINGS (`batch.params`, 32 numbers = 8 groups of 4; absent means neutral). Slots:
 //   [0..2]   DIM     rgb multiplier on every colour of the tile, applied last (after lighting)
@@ -196,6 +249,43 @@
 // `flatLines` defaults to true when `opts.depthTest` is false, else false. A vertical line
 // has no horizontal across it that means anything: draw those as tubes.
 //
+// RIBBON (2026-11-23), per WORLD batch of lines or arcs: `ribbon: true` draws every record of the
+// batch as a CAMERA-FACING RIBBON whose width is in DEVICE PIXELS, whatever its depth: the
+// centre line (pos to aux; an arc bent as above) is projected, and each vertex is moved in pixels
+// across the line's direction on screen (the derivative of the projection along the line, exact at
+// every vertex) and, at an end, along it. WIDTH = size[0] px, raised by FLOOR (or FLOOR_CASING on a
+// casing) as a least HALF width in px, so a record of width 0 is FLOOR wide. Coverage, per pixel:
+//   cov = clamp(hw + 0.5 - dist, 0, 1)   hw the half width; dist the pixel's distance in pixels
+//                                        from the centre line (on a round cap, from the end point)
+// so the edge is antialiased over one pixel and the coverage summed across a line is its width
+// (tools/webgpu_parity.py's ribbon mode measures exactly that). The distance is linear on the
+// SCREEN at every depth (the vertex stage hands over a w and w alone, and the fragment stage
+// divides), so a ribbon under a perspective vp is as wide at its far end as at its near end.
+// ENDS: flush (the default) runs HALF A PIXEL past pos and aux with no falloff along the line, as
+// the twin's own antialiased lines do, so the segments of a polyline meet with no gap; with
+// VARIANT_ROUND each end is a round cap of the half width. A record whose pos equals its aux is
+// then a DOT: a camera-facing disc of diameter size[0] px (its coverage summed is
+// pi (hw^2 + 1/12)). A flush record of no length is a size[0] x 1 px bar.
+// Mesh: a line is 4 vertices and 2 triangles (its two ends, each half a pixel or a cap's reach past
+// it); an arc 38 and 36 (16 segments, as its tube, and a cross-section past each end).
+// What a ribbon is: UNLIT (even under `flatLit`; its normal would be the camera's), receives no
+// shadow and CASTS NONE (it is left out of the shadow map), not culled. Its depth is its centre
+// line's at every pixel, as a camera-facing square's is: a ribbon LAID ON a surface seen at a
+// slant is half hidden by the surface's nearer side with the depth test on, so a host lifts it or
+// draws it with `depthTest: false` (the twin's globe does the second). A fragment whose coverage
+// is under 1/255 is discarded (no depth where nothing is drawn). Colour modes, DIM, FADE, the
+// surface class (casing or road, so A_CASING and A_ROAD), the RING, FLOW (its dashes along the
+// line as on a tube; a round cap's reach estimated as FLOW's softness is), `blend`, GLOBE (taken
+// at the centre line's point), `vp` and `pixelsPerUnit` per batch, and resident buffers all apply
+// as to any world line. `flatLines` does not: a ribbon batch is a ribbon in every draw().
+// NEAR PLANE: a ribbon LINE is cut where it crosses the near plane (clip z + w = 0), so a line from
+// behind the eye is drawn from where it enters the view; a ribbon ARC is not cut (a sample behind
+// the eye projects wrongly), so a host splits an arc that crosses it.
+// Screen batches do not read `ribbon` (a screen line is already a quad in pixels). The core
+// (lib.rs) has no such field: it is a backend option, like `coarse`, and a record's size[0] is a
+// world width to the core's bounds, pick and report, so a core consumer that wanted ribbons would
+// need the core to learn this (INTERFACE.md section 17 says so).
+//
 // GLYPHS (kind 10). The low four bits of `variant` are the SHAPE, a closed list (GLYPH):
 //   0 DISC  1 ARROW  2 TICK  3 CROSS  4 RING  5 BAR  6 DOCUMENT  7 PHOTO  8 VIDEO  9 CHAT
 //   10 KEY  11 BALLOT  12 PERSON  13 HEART  14 STOP  15 LOCK
@@ -265,16 +355,100 @@
 // disc, ..., patch) and orders tiles by layer: a host splits a leaf into tiles on layers
 // (ground, streets, buildings).
 //
+// BATCH MATRIX (2026-11-23). A world batch may carry its own `vp` (16 numbers, column-major, the
+// meaning of draw()'s `vp` argument) and its own `pixelsPerUnit` (the meaning of
+// `opts.pixelsPerUnit`). It is drawn with them; a batch without them is drawn with the call's.
+// So many tiles, each with its own flat-map affine, go in ONE draw() (the twin's street tier
+// made one draw() per tile and paid the call's setup every time). Everything this header derives
+// from vp is derived from the batch's own: the clip position, the eye (the view vector, so
+// specular and rim), the camera-facing glyph squares, and the pixels per unit estimated from
+// the clip w when no pixelsPerUnit is given (the field's fade, FLOOR, a glyph's antialiasing,
+// FLOW's dash softness). The rest is the call's: the light, `ambient`, the viewport, `flatLit`,
+// `depthTest`, `flatLines`. The RING is in viewport pixels and does not involve vp. Screen
+// batches ignore both fields. The call's `vp` may be null when every world batch carries its
+// own. draw() throws, before it changes any state, on a world batch with no `vp` when the call
+// has none, and on a `vp` of fewer than 16 numbers.
+// SHADOWS ARE REFUSED with it: draw() throws (before any state is changed) when `opts.shadow` is
+// set and any world batch carries its own `vp`. A shadow map is one light over one world space.
+// A batch's own matrix says only where its records land on the screen (a model matrix and the
+// camera folded together), not where they are in that world, so neither what it would cast nor
+// its own lookup would mean anything; drawing it without shadows instead would be a silent
+// difference. A host draws such batches in a draw() without `opts.shadow`. A batch's own
+// `pixelsPerUnit` IS allowed with shadows (the shadow pass reads it as it reads the call's).
+// Order and depth are as for any batches: one draw() of tiles A, B, C, each batch with its own
+// matrix, draws what draw(A, vpA), draw(B, vpB), draw(C, vpC) do, pixel for pixel
+// (tools/webgpu_parity.py's tiles modes check exactly that on both backends).
+// What switching costs: see WHAT A BATCH COSTS IN GL CALLS below.
+//
+// TRIANGLE (kind 13, 2026-11-23). A record is one filled triangle: its three corners are `pos`,
+// `size` and `aux` (each plus the tile's offset), drawn on a three-vertex mesh whose vertices are
+// the barycentric weights of the corners, so a corner lands exactly where its record says. Flat:
+// unlit (lit under `flatLit`, by the normal of pos -> size x pos -> aux, either face), not
+// culled, in no surface class (no class alpha, no field), casting no shadow and receiving one as
+// any flat mark does. Colour modes as for any kind; in RAMP its t is `angle` (as on a line).
+// WORLD ONLY: a triangle in a screen batch is skipped. Any mesh a host holds as triangles (a
+// land fill, a terrain, a sphere for GLOBE below) is drawn as such records, one draw call per
+// batch, resident or not. Two triangles drawing a square draw exactly what one QUAD record of
+// that square draws, pixel for pixel, when they split it along the quad mesh's own diagonal
+// (corner 0 to corner 2: (x0, y0), (x1, y0), (x1, y1) and (x0, y0), (x1, y1), (x0, y1)). The
+// core (lib.rs) does not emit this kind: its `Kind` stops at 12. A host packing its own records
+// uses it; INTERFACE.md §16 says so.
+//
+// GLOBE (2026-11-23), per WORLD batch: `globe: { sun, centre?, day?, rgb?, alpha?, lambert?,
+// limb? }` lights the batch's marks as the day and night sides of a sphere, unlit by the frame's
+// light. For each vertex, n = the unit vector from `centre` (default the origin) to the vertex,
+// s = n . sun (sun: the direction toward the sun, normalised here) and e = n . v (v: the unit
+// vector from the vertex toward the viewer, as for specular). s and e are interpolated as varyings
+// and, in the fragment stage, after the mark's own colour, DIM, FADE and RING:
+//   day = smoothstep(day[0], day[1], s)                                     default day [-0.1, 0.1]
+//   rgb *= mix(rgb[0], rgb[1], day * mix(1, max(s, 0), lambert))            default rgb [1, 1], lambert 0
+//   alpha *= mix(alpha[0], alpha[1], day)                                   default alpha [1, 1]
+//   alpha *= smoothstep(limb[0], limb[1], e)    only with `limb`            (a sphere's rim, seen orthographically)
+// so rgb [0.4, 1] darkens the night side; rgb [1, 0] keeps only the night side (a glow of lights at
+// night); lambert 1 shades the day side by the sun's height; limb [0, 0.1] fades what lies on the
+// sphere's far side and at its rim. A mark need not lie ON the sphere: n is its direction from the
+// centre. The terminator is per pixel to the extent s is interpolated linearly between vertices: a
+// mark whose vertices are far apart along the sphere (a great circle as one long line) gets a
+// chord's s, not the sphere's; a host splits such marks. Screen batches ignore `globe`.
+// draw() throws, before it changes any state, on a `globe` with no `sun` or a zero one, any field
+// of the wrong length or not finite, and on any world batch with a `globe` when `opts.shadow` is
+// set (the GL shadow program uses all eight of WebGL 1's varying vectors, so the globe's varying
+// exists only in the program without shadows; WebGPU refuses the same, so the two agree).
+//
+// BLEND (2026-11-23), per batch: `blend: 'add'` draws a batch ADDITIVELY, for light that adds
+// (a glow, lit windows at night): colour = destination + source rgb x source alpha (clamped by
+// the target), destination alpha unchanged, i.e. blendFuncSeparate(SRC_ALPHA, ONE, ZERO, ONE)
+// with the equation the host leaves (FUNC_ADD; see GL STATE). `blend: 'alpha'`, the default, is
+// the frame's blend (GL STATE). Any other value throws, before any state is changed. World and
+// screen batches, resident or `bytes`. An additive batch WRITES NO DEPTH (depthMask(false)
+// while it is drawn; where the depth test is on it is still tested), so what is drawn after it
+// is not hidden by it, and it CASTS NO SHADOW (it is left out of the shadow map; it receives
+// as any mark does). It adds to what was drawn before it, so order matters as for translucent
+// marks. The switch is one blendFuncSeparate and one depthMask each way, made only where two
+// consecutive batches differ; draw() returns with the frame's blend and depthMask(true) in
+// every case.
+// `blend: 'multiply'` (2026-11-23, a second date the same day) is the 2x MULTIPLY: colour =
+// 2 x destination x mix(0.5, source rgb, source alpha), clamped by the target; destination
+// alpha unchanged. So a source of mid grey (0.5) leaves what is drawn as it is, darker darkens and
+// lighter lightens, and alpha (FADE, a mark's coverage at its antialiased edge) fades the effect
+// toward none rather than toward black: shading laid over a drawn colour, as the twin's relief is.
+// The fragment stage writes mix(0.5, rgb, alpha) with alpha 1 (a uniform switch, u_blendm or
+// u_sblendm, set only where it changes) and the blend is blendFuncSeparate(DST_COLOR, SRC_COLOR,
+// ZERO, ONE). Like 'add': world and screen, resident or `bytes`, WRITES NO DEPTH, CASTS NO SHADOW,
+// and draw() returns with the frame's blend and depthMask(true).
+//
 // PRECISION (INTERFACE.md §7): NO UNIFORM NAME APPEARS IN BOTH SHADER STAGES, in either
 // program. World programs: the vertex stage owns u_vp, u_offset, u_eye, u_mode, u_pix,
-// u_wview, u_params (and, with HD_SHADOW, u_lvp and u_lno); the fragment stage owns u_light,
-// u_shade (and, with HD_SHADOW, u_shadow and u_shp). The shadow program is the world vertex
+// u_wview, u_params, u_gsun, u_gcen (and, with HD_SHADOW, u_lvp and u_lno); the fragment stage
+// owns u_light, u_shade, u_gk, u_gd, u_gl, u_blendm (and, with HD_SHADOW, u_shadow and u_shp). The shadow program is the world vertex
 // stage compiled with HD_ZPASS (which adds u_cvp, the camera's vp, to the vertex stage) with a
 // fragment stage that has no uniforms. The world program with shadows uses EIGHT varying
 // vectors as GLSL ES packs them (v_ls, v_c, v_dim; v_n, v_v, v_fp, v_ring with v_mat in a
 // spare column; v_np and v_sp sharing one), which is WebGL 1's guaranteed minimum: there is no
-// room for another varying there without packing it into one of these. Screen program: the vertex stage owns
-// u_view, u_soffset, u_smode, u_sparams; the fragment stage owns u_fmode, u_t0..u_t3. So
+// room for another varying there without packing it into one of these. The program WITHOUT shadows
+// has one more, v_glb (GLOBE), which makes eight there too; it is not declared under HD_SHADOW,
+// which is why a globe is refused with shadows. Screen program: the vertex stage owns
+// u_view, u_soffset, u_smode, u_sparams; the fragment stage owns u_fmode, u_t0..u_t3, u_sblendm. So
 // there is no pair whose precision could disagree at link. The tile settings are read in
 // the VERTEX stage only; what the fragment stage needs of them arrives as varyings.
 // Lighting is `mediump`. Three things want more where the device has it: the field's
@@ -300,10 +474,14 @@
 // framebuffer, scissor, stencil or colour mask. It CHANGES, and leaves changed:
 //   - the current program (left as one of this drawer's two programs);
 //   - BLEND enabled, blendFuncSeparate(SRC_ALPHA, ONE_MINUS_SRC_ALPHA, ONE, ONE_MINUS_SRC_ALPHA)
-//     (the blend equation is not touched: a host that uses another must restore FUNC_ADD first);
+//     on return in every case; while a `blend: 'add'` batch is drawn it is (SRC_ALPHA, ONE,
+//     ZERO, ONE), while a `blend: 'multiply'` batch is drawn (DST_COLOR, SRC_COLOR, ZERO, ONE)
+//     (see BLEND). The blend equation is not touched: a host that uses another must
+//     restore FUNC_ADD first;
 //   - DEPTH_TEST enabled, depthFunc(LEQUAL), depthMask(true) (the test is off while screen
 //     batches are drawn, and for world batches under `opts.depthTest: false`; it is
-//     enabled again on return in every case);
+//     enabled again on return in every case; depthMask is false while an additive or
+//     multiplying batch is drawn and true on return in every case);
 //   - CULL_FACE is off while flat marks are drawn and enabled again on return;
 //   - CULL_FACE (left enabled), cullFace(BACK), frontFace(CCW);
 //   - ARRAY_BUFFER binding (left null);
@@ -344,7 +522,7 @@
 export const INSTANCE_BYTES = 52;
 
 export const KIND = Object.freeze({
-  QUAD: 1, LINE: 2, ARC: 3, DISC: 4, BOX: 5, PRISM: 6, SPHERE: 7, ROD: 8, PATCH: 9, GLYPH: 10, RUN: 11, IMAGE: 12,
+  QUAD: 1, LINE: 2, ARC: 3, DISC: 4, BOX: 5, PRISM: 6, SPHERE: 7, ROD: 8, PATCH: 9, GLYPH: 10, RUN: 11, IMAGE: 12, TRIANGLE: 13,
 });
 
 // Attribute slots, bound before link. Slot 0 is a mesh attribute (never instanced), which
@@ -397,6 +575,27 @@ export const GLYPH = Object.freeze({
 });
 /** Bit 3 of `variant` on a box or prism: oriented, aux is its local z axis (see KINDS). */
 export const VARIANT_ORIENT = 0x08;
+// SCREEN SHAPES (2026-11-23): on a SCREEN line or arc, bit 3 is a static DASH; on a screen disc
+// or quad (or patch), bit 3 is a STROKE; on a screen disc, bit 4 a radial GRADIENT. See SCREEN BATCHES.
+export const VARIANT_DASH = 0x08, VARIANT_STROKE = 0x08, VARIANT_GRADIENT = 0x10;
+/** The low three bits of a prism's `variant`: its roof/top form (0..6, see KINDS). */
+export const VARIANT_PRISM_TOP = 0x07;
+export const PRISM_FLAT = 0;
+export const PRISM_GABLE_X = 1;
+export const PRISM_GABLE_Y = 2;
+export const PRISM_HIPPED = 3;
+export const PRISM_SHED = 4;
+export const PRISM_PYRAMID = 5;
+export const PRISM_COURTYARD = 6;
+export const PRISM = Object.freeze({
+  FLAT: PRISM_FLAT,
+  GABLE_X: PRISM_GABLE_X,
+  GABLE_Y: PRISM_GABLE_Y,
+  HIPPED: PRISM_HIPPED,
+  SHED: PRISM_SHED,
+  PYRAMID: PRISM_PYRAMID,
+  COURTYARD: PRISM_COURTYARD,
+});
 /** Bits 4..5 of `variant` on a lit mark: its material (see MATERIAL at the top). */
 export const VARIANT_MATERIAL = 0x30;
 export const MATERIAL = Object.freeze({ KIND: 0x00, MATTE: 0x10, METAL: 0x20, GLOW: 0x30 });
@@ -556,11 +755,14 @@ attribute vec4 i_meta;     // kind, detail, flags, variant as 0..255
 uniform mat4 u_vp;
 uniform vec3 u_offset;
 uniform vec4 u_eye;        // homogeneous eye: xyz - p*w points from p to the viewer
-uniform vec2 u_mode;       // x: 0 sphere, 1 tube, 2 scaled-and-turned, 3 bent tube (arc); y: radius scale
+uniform vec2 u_mode;       // x: 0 sphere, 1 tube, 2 scaled-and-turned, 3 bent tube (arc), 4 triangle, 5 ribbon line,
+                           // 6 ribbon arc (RIBBON); y: radius scale
 uniform vec3 u_pix;        // half the viewport's height; pixels per world unit if given, else 0; kind code
                            // (0 other, 1 quad, 2 patch, 3 line or arc, 4 disc, 5 box or prism, 6 glyph)
 uniform vec4 u_wview;      // the CAMERA's viewport as GL has it: x, y (from the bottom), width, height, in pixels
 uniform vec4 u_params[8];  // the tile's settings
+uniform vec4 u_gsun;       // GLOBE: xyz the unit direction toward the sun, w 1 on (0 off)
+uniform vec3 u_gcen;       // GLOBE: the sphere's centre
 #ifdef HD_ZPASS
 uniform mat4 u_cvp;        // the camera's view-projection (the shadow pass's u_vp is the light's)
 #endif
@@ -570,16 +772,24 @@ uniform float u_lno;       // the normal offset for the shadow lookup, in world 
 varying PF vec4 v_ls;      // the position in the light's clip space
 #endif
 varying mediump float v_mat; // the material (0 kind, 1 matte, 2 metal, 3 glow)
-varying mediump vec3 v_n;
+varying mediump vec3 v_n;  // the normal. A RIBBON's (a, b, 1) times w / w0: a its pixels across from its centre line,
+                           // b its pixels along it (a round-ended LINE: from its middle; an ARC: beyond its end on a
+                           // round cap; 0 on a flush end), w the clip w, w0 the clip w at the line's middle: the
+                           // fragment stage divides by z, which makes a and b linear on the SCREEN (perspective-correct
+                           // interpolation of a w and of w alone)
 varying mediump vec3 v_v;
 varying lowp vec4 v_c;
 varying mediump vec4 v_dim;     // rgb: DIM; a: the alpha multiplier (class times FADE)
 varying PF vec2 v_np;      // the field's position; a glyph's place in its square (-1..1, y up); a FLOW line's
                            // dash coordinate and its lower clamp (see v_sp)
 varying PF vec3 v_fp;      // pixels per field unit; the field's amplitude (0 off); which field (0 ground, 1 canopy, 2 roof)
-                           // (a FLOW line, which has no field: x is pixels per dash cycle, y and z 0)
-varying PF vec2 v_sp;      // x: 0; a glyph's shape (1..15); 16 a FLOW line. y: the glyph's half size in pixels;
-                           // the flow's upper clamp
+                           // (a FLOW line, which has no field: x is pixels per dash cycle, y and z 0; a RIBBON: y its
+                           // half width in pixels, z a round-ended line's half length in pixels)
+varying PF vec2 v_sp;      // x: 0; a glyph's shape (1..15); 16 a FLOW line; 32 more on a RIBBON. y: the glyph's
+                           // half size in pixels; the flow's upper clamp
+#ifndef HD_SHADOW
+varying mediump vec2 v_glb;  // GLOBE: x the unit normal about the centre dotted with the sun, y with the view vector
+#endif
 varying PF vec3 v_ring;    // the RING. Picture: the ring's centre in WINDOW pixels (GL's, from the bottom) and
                            // its radius, the same at every vertex; 0 when off. Shadow pass (HD_ZPASS): the
                            // camera's (pixel - centre) / radius times the camera's clip w, and that w;
@@ -607,16 +817,51 @@ void main() {
   vec3 p;
   vec3 n;
   vec3 o = i_pos + u_offset;
-  if (u_mode.x < 0.5) {
+  bool tri = u_mode.x > 3.5 && u_mode.x < 4.5;   // a TRIANGLE: pos, size and aux are its three corners
+  bool rib = u_mode.x > 4.5;             // a RIBBON line (5) or arc (6): camera-facing, a width in pixels
+  bool arcm = u_mode.x > 2.5 && u_mode.x < 3.5 || u_mode.x > 5.5;   // bent by its control point
+  vec3 rC = vec3(0.0);                   // a ribbon's centre-line point and its direction (d/dt) there
+  vec3 rD = vec3(0.0);
+  float rHw = 0.0;                       // a ribbon's half width in pixels (after FLOOR)
+  float rW0 = 1.0;                       // a ribbon's clip w at its middle (v_n)
+  vec4 rA = vec4(0.0, 0.0, 0.0, 1.0);    // a ribbon LINE's two ends in clip space (after the near plane's cut)
+  vec4 rB = vec4(0.0, 0.0, 0.0, 1.0);
+  if (tri) {
+    vec3 tb = i_size + u_offset;
+    vec3 tc = i_aux + u_offset;
+    p = o * a_p.x + tb * a_p.y + tc * a_p.z;
+    vec3 tn = cross(tb - o, tc - o);
+    float tl = length(tn);
+    n = tl > 1e-30 ? tn / tl : vec3(0.0, 0.0, 1.0);
+  } else if (u_mode.x < 0.5) {
     n = a_n;
     p = o + a_p * i_size.x;
   } else if (u_mode.x < 1.5 || u_mode.x > 2.5) {
     vec3 d = i_aux - i_pos;
     // Along the axis: t in [0, 1] on the body; a cap's vertices lie beyond, by e radii.
     float t = clamp(a_p.z, 0.0, 1.0);
+    if (rib && !arcm) {
+      // A ribbon line is cut where it crosses the near plane (clip z + w = 0): the part behind it
+      // is not drawn, and its end there projects. Wholly behind: no area at all.
+      vec4 qa = u_vp * vec4(o, 1.0);
+      vec4 qb = u_vp * vec4(o + d, 1.0);
+      float fa = qa.z + qa.w;
+      float fb = qb.z + qb.w;
+      float t0 = 0.0;
+      float t1 = 1.0;
+      if (fa < 0.0 && fb < 0.0) { t0 = 0.0; t1 = 0.0; }
+      else if (fa < 0.0) t0 = fa / (fa - fb);
+      else if (fb < 0.0) t1 = fa / (fa - fb);
+      t = mix(t0, t1, t);
+      rA = mix(qa, qb, t0);
+      rB = mix(qa, qb, t1);
+      rW0 = 0.5 * (rA.w + rB.w);
+    } else if (rib) {
+      rW0 = (u_vp * vec4(o + 0.5 * d, 1.0)).w;
+    }
     vec3 c0 = o + d * t;     // the centre line's point at t
     vec3 dd = d;             // its direction
-    if (u_mode.x > 2.5) {
+    if (arcm) {
       // An arc: the quadratic Bezier o -> ctrl -> o + d, ctrl from size[1] (up) and size[2] (across).
       vec3 hz = vec3(d.xy, 0.0);
       float hl = length(hz);
@@ -644,6 +889,22 @@ void main() {
       fU = t;
       fLen = length(d);
     }
+    float fl = liney ? (bit0 > 0.5 ? u_params[5].y : u_params[6].x) : 0.0;
+    if (rib) {
+      // Laid out in pixels after the projection (below): here only the centre line, its
+      // direction and the half width, which FLOOR raises in pixels as it does a tube's.
+      rC = c0;
+      rD = dd;
+      rHw = max(0.5 * abs(i_size.x), fl);
+      p = c0;
+      n = vec3(0.0, 0.0, 1.0);
+      if (flow) {
+        // a cap's reach in pixels, as a share of the mark's length in pixels (estimated as FLOW's)
+        float ext = bit1 > 0.5 ? rHw + 1.0 : 0.5;
+        fU += a_p.y * ext / max(fLen * ppuAt((u_vp * vec4(c0, 1.0)).w), 1e-6);
+        fC = c0;
+      }
+    } else {
     float len = length(dd);
     vec3 dn = len > 1e-20 ? dd / len : vec3(0.0, 0.0, 1.0);
     vec3 up = abs(dn.z) < 0.999 ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
@@ -651,7 +912,6 @@ void main() {
     vec3 by = cross(dn, bx);
     float r = i_size.x * u_mode.y;
     float e = liney && bit1 > 0.5 ? a_p.z - t : 0.0;
-    float fl = liney ? (bit0 > 0.5 ? u_params[5].y : u_params[6].x) : 0.0;
     if (fl > 0.0) {
       // the street floor: at least this many pixels of half width, measured on the centre line
       r = max(r, fl / ppuAt((u_vp * vec4(c0, 1.0)).w));
@@ -661,6 +921,7 @@ void main() {
     if (flow) {
       fU += e * r / max(fLen, 1e-6);   // a round cap's reach, so u is affine along the mark
       fC = c0;
+    }
     }
   } else if (bill) {
     // The camera's right and up in world units, from vp alone: right keeps clip y and w
@@ -685,6 +946,14 @@ void main() {
     float c = cos(i_angle);
     float sn = sin(i_angle);
     vec3 q = a_p * s;
+    vec3 ln = a_n;
+    if (kc > 4.5 && kc < 5.5) {
+      float sm = max(max(abs(s.x), abs(s.y)), max(abs(s.z), 1e-20));
+      vec3 us = s / sm;
+      vec3 tn = a_n * vec3(us.y * us.z, us.z * us.x, us.x * us.y);
+      float tnl = length(tn);
+      if (tnl > 1e-20) ln = tn / tnl;
+    }
     if (orient) {
       // The box's own frame: z along aux; x from world x (world y if aux is along x) laid
       // across it, then turned by angle about z.
@@ -696,22 +965,33 @@ void main() {
       vec3 ex = c * x0 + sn * y0;
       vec3 ey = cross(ez, ex);
       p = o + ex * q.x + ey * q.y + ez * q.z;
-      n = ex * a_n.x + ey * a_n.y + ez * a_n.z;
+      n = ex * ln.x + ey * ln.y + ez * ln.z;
     } else {
       p = o + vec3(c * q.x - sn * q.y, sn * q.x + c * q.y, q.z);
-      n = vec3(c * a_n.x - sn * a_n.y, sn * a_n.x + c * a_n.y, a_n.z);
+      n = vec3(c * ln.x - sn * ln.y, sn * ln.x + c * ln.y, ln.z);
     }
   }
   v_n = n;
   v_v = normalize(u_eye.xyz - p * u_eye.w);
+#ifndef HD_SHADOW
+  // GLOBE: the point's direction from the sphere's centre against the sun and the view (per vertex, as a varying)
+  if (u_gsun.w > 0.5) {
+    vec3 gn = p - u_gcen;
+    float gl = length(gn);
+    gn = gl > 1e-30 ? gn / gl : vec3(0.0, 0.0, 1.0);
+    v_glb = vec2(dot(gn, u_gsun.xyz), dot(gn, v_v));
+  } else {
+    v_glb = vec2(0.0);
+  }
+#endif
   float cm = floor(var / 64.0);
   bool ramp = cm > 0.5 && cm < 1.5;
   bool tint = cm > 1.5 && cm < 2.5;
-  bool tube = u_mode.x > 0.5 && u_mode.x < 1.5 || u_mode.x > 2.5;
+  bool tube = u_mode.x > 0.5 && u_mode.x < 1.5 || u_mode.x > 2.5 && u_mode.x < 3.5 || rib;
   vec3 rgb = i_color.rgb;
   float dens = 0.0;
   if (ramp) {
-    dens = clamp(tube ? i_angle : orient ? 0.0 : i_aux.x, 0.0, 1.0);
+    dens = clamp(tube || tri ? i_angle : orient ? 0.0 : i_aux.x, 0.0, 1.0);
     rgb = mix(u_params[1].rgb, u_params[2].rgb, dens);
   } else if (tint) {
     rgb *= u_params[3].rgb;
@@ -733,6 +1013,38 @@ void main() {
     if (bit2 > 0.5) fk = 1.0;                                            // a disc with the canopy field
   }
   gl_Position = u_vp * vec4(p, 1.0);
+  vec3 rq = vec3(0.0);   // a ribbon's v_n
+  float rH = 0.0;        // a round-ended ribbon LINE's half length in pixels (v_fp.z)
+  if (rib) {
+    // RIBBON: the centre line's point projected, then moved in PIXELS: across the line's direction
+    // on screen by the half width and one pixel of coverage falloff, and beyond an end by a round
+    // cap's half width and that pixel (a flush end by half a pixel). A LINE's mesh is its two ends
+    // alone (4 vertices): its direction and length on screen are its projected ends', and the
+    // pixels along it from its middle go to the fragment stage, which takes a round cap's distance
+    // from them. An ARC's direction on screen is the derivative of the projection along it, exact
+    // at every vertex, and a cap's own vertices carry the pixels beyond the end. A line with no
+    // length (a DOT) takes the screen's x.
+    vec2 hv = 0.5 * u_wview.zw;
+    float ext = bit1 > 0.5 ? rHw + 1.0 : 0.5;
+    vec2 T;
+    float along;
+    if (arcm) {
+      vec4 rd = u_vp * vec4(rD, 0.0);
+      T = (rd.xy * gl_Position.w - gl_Position.xy * rd.w) * hv;
+      along = bit1 > 0.5 ? abs(a_p.y) * ext : 0.0;
+    } else {
+      T = (rB.xy / rB.w - rA.xy / rA.w) * hv;
+      float L = length(T);
+      along = bit1 > 0.5 ? (a_p.z - 0.5) * L + a_p.y * ext : 0.0;
+      rH = bit1 > 0.5 ? 0.5 * L : 0.0;
+    }
+    float tl = length(T);
+    T = tl > 0.0 ? T / tl : vec2(1.0, 0.0);
+    vec2 off = vec2(-T.y, T.x) * (a_p.x * (rHw + 1.0)) + T * (a_p.y * ext);
+    gl_Position.xy += off / hv * gl_Position.w;
+    float wr = gl_Position.w / max(abs(rW0), 1e-20);
+    rq = vec3(a_p.x * (rHw + 1.0), along, 1.0) * wr;
+  }
 #ifdef HD_SHADOW
   v_ls = u_lvp * vec4(p + n * u_lno, 1.0);
 #endif
@@ -773,6 +1085,12 @@ void main() {
     v_np = vec2(fU * fN - ph, -ph);
     v_sp = vec2(16.0, fN - ph);
     v_fp = vec3(fLen * ppuAt((u_vp * vec4(fC, 1.0)).w) / fN, 0.0, 0.0);
+  }
+  if (rib) {
+    v_n = rq;
+    v_fp.y = rHw;
+    v_fp.z = rH;
+    v_sp.x += 32.0;
   }
 }
 `;
@@ -839,7 +1157,7 @@ float litFraction(float ndl) {
   return s * 0.25;
 }
 #endif
-void main() {
+void hd_main() {
   // The ring, from this fragment's own window position (v_ring: the centre in window pixels).
   float ring = 1.0;
   if (v_ring.z > 0.0) {
@@ -847,6 +1165,21 @@ void main() {
     ring = 1.0 - smoothstep(0.85, 1.0, length(min(abs(gl_FragCoord.xy - v_ring.xy) / v_ring.z, vec2(8.0))));
   }
   float gk = floor(v_sp.x + 0.5);
+  if (gk > 31.5) {
+    // A RIBBON: unlit, receives no shadow; its coverage from its distance to the centre line in
+    // pixels (to the end point on a round cap), about one pixel of falloff; no depth where none.
+    float rc = clamp(v_fp.y + 0.5 - length(vec2(v_n.x / v_n.z, max(abs(v_n.y / v_n.z) - v_fp.z, 0.0))), 0.0, 1.0);
+    if (rc < 0.004) discard;
+    vec3 rb = v_c.rgb;
+    float ra = 1.0;
+    if (gk > 47.5) {
+      vec2 fl = hd_flow(clamp(v_np.x, v_np.y, v_sp.y), clamp(1.5 / max(v_fp.x, 0.001), 0.02, 0.25));
+      rb = mix(rb, vec3(1.0), fl.x);
+      ra = fl.y;
+    }
+    gl_FragColor = vec4(rb * v_dim.rgb, v_c.a * v_dim.a * ring * ra * rc);
+    return;
+  }
   if (gk > 0.5 && gk < 15.5) {
     // A glyph's shape: unlit, receives no shadow; where it covers under half, no depth.
     vec2 g = hd_glyphCov(gk, v_np, v_sp.y);
@@ -894,6 +1227,27 @@ void main() {
   vec3 flatc = base * mix(1.0 - strength, 1.0, shf);
   gl_FragColor = vec4(mix(flatc, shaded, u_shade.x) * v_dim.rgb, v_c.a * v_dim.a * ring * flowA);
 }
+// GLOBE and BLEND 'multiply' (the header's), applied to what the mark's own drawing gave.
+uniform vec4 u_gk;        // GLOBE: the rgb factor at night and by day; the alpha factor at night and by day
+uniform vec4 u_gd;        // GLOBE: the terminator's lo and hi; the Lambert share; w 1 on (0 off)
+uniform vec3 u_gl;        // GLOBE: the limb's lo and hi; z 1 on (0 off)
+uniform float u_blendm;   // 1 while a MULTIPLY batch is drawn
+#ifndef HD_SHADOW
+varying mediump vec2 v_glb;
+#endif
+void main() {
+  hd_main();
+#ifndef HD_SHADOW
+  if (u_gd.w > 0.5) {
+    float day = smoothstep(u_gd.x, u_gd.y, v_glb.x);
+    gl_FragColor.rgb *= mix(u_gk.x, u_gk.y, day * mix(1.0, max(v_glb.x, 0.0), u_gd.z));
+    float ga = mix(u_gk.z, u_gk.w, day);
+    if (u_gl.z > 0.5) ga *= smoothstep(u_gl.x, u_gl.y, v_glb.y);
+    gl_FragColor.a *= ga;
+  }
+#endif
+  if (u_blendm > 0.5) gl_FragColor = vec4(mix(vec3(0.5), gl_FragColor.rgb, gl_FragColor.a), 1.0);
+}
 `;
 
 // The shadow map's fragment stage: depth packed in RGBA8. No uniforms (so none can be shared
@@ -932,13 +1286,16 @@ uniform float u_smode;   // 0 rectangle, 1 circle, 2 line, 3 run or image
 uniform vec4 u_sparams[8];
 varying PF vec2 v_a;     // max(v_a, v_b) = |local| - (half - radius): small near every edge; a glyph's own pixel
 varying PF vec2 v_b;
-varying PF vec2 v_uv;    // a run's or image's texture place; a FLOW line's dash coordinate and lower clamp
+varying PF vec2 v_uv;    // a run's or image's texture place; a FLOW line's dash coordinate and lower clamp;
+                         // a DASH's on and off lengths; a GRADIENT's focal point from the centre in pixels
 varying PF float v_r;    // the corner radius; a glyph's half size
-varying mediump float v_page;   // a run's atlas page; for a shape: 0, a glyph's shape (1..15), 16 a FLOW line
+varying mediump float v_page;   // a run's atlas page; for a shape: 0, a glyph's shape (1..15), 16 a FLOW line,
+                                // 17 a DASHED line, 18 a STROKE, 19 a GRADIENT disc
 varying lowp vec4 v_c;
 varying mediump float v_fade;
-varying lowp vec3 v_k;   // a glyph's ink, or the white a FLOW line's dashes go toward (both times DIM)
-varying PF vec2 v_fl;    // a FLOW line: the upper clamp, pixels per dash cycle
+varying lowp vec3 v_k;   // a glyph's ink, or the white a FLOW line's dashes go toward, or a GRADIENT's inner colour (all times DIM)
+varying PF vec2 v_fl;    // a FLOW line: the upper clamp, pixels per dash cycle; a DASH: the pattern's place at the
+                         // centre; a STROKE: its half width; a GRADIENT: its inner alpha
 vec3 hd_ink(vec3 c) {
   if (dot(c, vec3(0.2126, 0.7152, 0.0722)) > 0.45) {
     return vec3(0.08);
@@ -950,6 +1307,18 @@ void main() {
   float shape = mod(var, 16.0);
   bool gly = u_smode > 0.5 && u_smode < 1.5 && i_meta.x > 9.5 && shape > 0.5;   // a glyph of shape 1..15
   bool flow = u_smode > 1.5 && u_smode < 2.5 && mod(floor(var / 4.0), 2.0) > 0.5;
+  // SCREEN SHAPES (2026-11-23): round caps and a static dash on a line; a stroke of a disc or a
+  // rectangle; a radial gradient on a disc (the header's SCREEN BATCHES)
+  float kd = floor(i_meta.x + 0.5);
+  bool lineM = u_smode > 1.5 && u_smode < 2.5;
+  bool discM = u_smode > 0.5 && u_smode < 1.5 && kd > 3.5 && kd < 4.5;   // a disc, not a glyph
+  bool bit3 = mod(floor(var / 8.0), 2.0) > 0.5;
+  bool roundL = lineM && mod(floor(var / 2.0), 2.0) > 0.5;
+  bool dash = lineM && !flow && bit3 && i_size.y > 0.0;
+  bool strk = (u_smode < 0.5 || discM) && bit3;
+  bool grad = discM && !strk && mod(floor(var / 16.0), 2.0) > 0.5;
+  float sw = strk ? abs(u_smode < 0.5 ? i_aux.y : i_size.y) : 0.0;   // the stroke's width
+  float blen = 0.0;                                                    // a line's length
   v_k = vec3(0.0);
   v_fl = vec2(0.0);
   vec2 o = i_pos.xy + u_soffset.xy;
@@ -984,9 +1353,15 @@ void main() {
       if (len > 1e-6) ux = d / len;
       c = o + 0.5 * d;
       hs = vec2(0.5 * len, 0.5 * abs(i_size.x));
+      blen = len;
+      if (roundL) {
+        // a capsule: the rectangle grown by the half width at each end, its corners that round
+        hs.x += hs.y;
+        r = hs.y;
+      }
     }
     r = clamp(r, 0.0, min(hs.x, hs.y));
-    vec2 l = a_p.xy * 2.0 * (hs + 1.0);   // one pixel of margin for the antialiased edge
+    vec2 l = a_p.xy * 2.0 * (hs + 1.0 + 0.5 * sw);   // one pixel of margin for the antialiased edge (and half a stroke)
     px = c + ux * l.x + vec2(-ux.y, ux.x) * l.y;
     vec2 inner = hs - r;
     v_a = l - inner;
@@ -1002,20 +1377,36 @@ void main() {
     } else if (flow) {
       float fN = u_sparams[5].w > 0.0 ? u_sparams[5].w : 6.0;
       float ph = fract(u_sparams[5].z);
-      v_uv = vec2((0.5 + l.x / max(2.0 * hs.x, 1e-6)) * fN - ph, -ph);
-      v_fl = vec2(fN - ph, 2.0 * hs.x / fN);
+      v_uv = vec2((0.5 + l.x / max(blen, 1e-6)) * fN - ph, -ph);   // along the body (a round cap clamps)
+      v_fl = vec2(fN - ph, blen / fN);
       v_page = 16.0;
+    } else if (dash) {
+      v_uv = vec2(i_size.y, i_size.z > 0.0 ? i_size.z : i_size.y);   // on, off
+      v_fl = vec2(0.5 * blen + i_aux.z, 0.0);                          // from the centre to the pattern's start, less the phase
+      v_page = 17.0;
+    } else if (strk) {
+      v_fl = vec2(0.5 * sw, 0.0);
+      v_page = 18.0;
+    } else if (grad) {
+      vec2 f = i_size.yz;   // the focal point from the centre, in pixels; kept inside the disc
+      float fl = length(f);
+      if (fl > 0.98 * hs.x) { f *= 0.98 * hs.x / fl; fl = 0.98 * hs.x; }
+      v_uv = f;
+      // the inner alpha; the inner circle's radius (angle), kept inside the disc
+      v_fl = vec2(clamp(i_pos.z, 0.0, 1.0), clamp(i_angle, 0.0, 0.98 * (hs.x - fl)));
+      v_page = 19.0;
     }
   }
   vec3 rgb = i_color.rgb;
   if (u_smode < 2.5) {
     float cm = floor(i_meta.w / 64.0 + 0.01);
-    if (cm > 0.5 && cm < 1.5) rgb = mix(u_sparams[1].rgb, u_sparams[2].rgb, clamp(i_angle, 0.0, 1.0));
+    if (cm > 0.5 && cm < 1.5) rgb = mix(u_sparams[1].rgb, u_sparams[2].rgb, grad ? 0.0 : clamp(i_angle, 0.0, 1.0));
     else if (cm > 1.5 && cm < 2.5) rgb *= u_sparams[3].rgb;
   }
   v_c = vec4(rgb * u_sparams[0].rgb, i_color.a);
   if (gly) v_k = hd_ink(rgb) * u_sparams[0].rgb;
   else if (flow) v_k = u_sparams[0].rgb;
+  else if (grad) v_k = clamp(i_aux.xyz, 0.0, 1.0) * u_sparams[0].rgb;   // the inner colour, DIM applied
   v_fade = u_sparams[0].w;
   gl_Position = vec4(px.x / u_view.x * 2.0 - 1.0, 1.0 - px.y / u_view.y * 2.0, 0.0, 1.0);
 }
@@ -1039,7 +1430,7 @@ varying mediump float v_fade;
 varying lowp vec3 v_k;
 varying PF vec2 v_fl;
 HD_GLYPH_SOURCE
-void main() {
+void hd_smain() {
   float cov;
   if (u_fmode > 1.5) {
     vec4 im = texture2D(u_img, v_uv);
@@ -1059,16 +1450,70 @@ void main() {
   } else {
     vec2 q = max(v_a, v_b);
     float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - v_r;
+    if (v_page > 16.5 && v_page < 17.5) {
+      // DASH: the signed distance along the line to the nearest dash; a round-capped line's dashes
+      // are capsules of its half width (v_r)
+      vec2 l = 0.5 * (v_a - v_b);
+      float P = v_uv.x + v_uv.y;
+      float u = mod(l.x + v_fl.x, P);
+      float sd = min(max(-u, u - v_uv.x), P - u);
+      d = max(d, v_r > 0.0 ? length(vec2(max(sd, 0.0), l.y)) - v_r : sd);
+    } else if (v_page > 17.5 && v_page < 18.5) {
+      d = abs(d) - v_fl.x;   // STROKE: centred on the outline
+    }
     cov = clamp(0.5 - d, 0.0, 1.0);
-    if (v_page > 15.5) {
+    if (v_page > 15.5 && v_page < 16.5) {
       vec2 fl = hd_flow(clamp(v_uv.x, v_uv.y, v_fl.x), clamp(1.5 / max(v_fl.y, 0.001), 0.02, 0.25));
       gl_FragColor = vec4(mix(v_c.rgb, v_k, fl.x), v_c.a * cov * v_fade * fl.y);
+      return;
+    }
+    if (v_page > 18.5) {
+      // GRADIENT: t, 0 on the inner circle and 1 on the rim, from the circle through this pixel whose
+      // centre moves from the focal point to the disc's centre as its radius grows from the inner
+      // circle's to the disc's (in units of the radius, so mediump holds); colours mixed premultiplied
+      vec2 qf = (0.5 * (v_a - v_b) - v_uv) / v_r;
+      vec2 e = -v_uv / v_r;
+      float r0 = v_fl.y / v_r;
+      float dr = 1.0 - r0;
+      float a = dot(e, e) - dr * dr;
+      float b = dot(qf, e) + r0 * dr;
+      float t = clamp((b - sqrt(max(b * b - a * (dot(qf, qf) - r0 * r0), 0.0))) / a, 0.0, 1.0);
+      vec3 pc = mix(v_k * v_fl.x, v_c.rgb * v_c.a, t);
+      float pa = mix(v_fl.x, v_c.a, t);
+      gl_FragColor = vec4(pa > 0.0 ? pc / pa : vec3(0.0), pa * cov * v_fade);
       return;
     }
   }
   gl_FragColor = vec4(v_c.rgb, v_c.a * cov * v_fade);
 }
+uniform mediump float u_sblendm;   // 1 while a MULTIPLY batch is drawn (BLEND)
+void main() {
+  hd_smain();
+  if (u_sblendm > 0.5) gl_FragColor = vec4(mix(vec3(0.5), gl_FragColor.rgb, gl_FragColor.a), 1.0);
+}
 `;
+
+// GLOBE (at the top): what draw() refuses in a world batch's `globe`, before any state is changed.
+// Exported for draw-webgpu.js, which refuses the same; a host has no use for it.
+export function checkGlobe(g, i, wantShadow) {
+  if (g === undefined || g === null) return;
+  const bad = (why) => { throw new Error('holon-draw: batch ' + i + ' has a `globe` ' + why); };
+  if (typeof g !== 'object') bad('that is not an object');
+  const nums = (v, n, name, need) => {
+    if (v === undefined || v === null) { if (need) bad('with no `' + name + '`'); return; }
+    if (!(v.length >= n)) bad('whose `' + name + '` is not ' + n + ' numbers');
+    for (let k = 0; k < n; k++) if (!isFinite(v[k])) bad('whose `' + name + '` is not ' + n + ' finite numbers');
+  };
+  nums(g.sun, 3, 'sun', true);
+  if (!(Math.hypot(g.sun[0], g.sun[1], g.sun[2]) > 0)) bad('whose `sun` has no length');
+  nums(g.centre, 3, 'centre', false);
+  nums(g.day, 2, 'day', false);
+  nums(g.rgb, 2, 'rgb', false);
+  nums(g.alpha, 2, 'alpha', false);
+  nums(g.limb, 2, 'limb', false);
+  if (g.lambert !== undefined && !isFinite(g.lambert)) bad('whose `lambert` is not a finite number');
+  if (wantShadow) bad('and this draw() asks for shadows (opts.shadow): a globe is lit by its own sun, and the shadow program has no room for its varying. Draw globe batches in a draw() without opts.shadow');
+}
 
 // ---- unit meshes: interleaved position (3) and normal (3), 16-bit indices ----
 
@@ -1197,6 +1642,19 @@ function ribbonMesh(arc) {
   return { v, ix };
 }
 
+// A RIBBON's mesh (RIBBON at the top): `segs` body segments of a strip, a cross-section at each
+// t = i / segs and one beyond each end. x is the side (-1, +1), y the end (-1 beyond t = 0, +1
+// beyond t = 1, 0 on the body), z the place t; the vertex stage lays it out in pixels. segs 0 is
+// a LINE's: its two ends alone, 4 vertices and 2 triangles. An arc's (segs 16) is 38 and 36.
+function pixelRibbonMesh(segs) {
+  const v = [], ix = [], cs = [[0, -1]];
+  for (let i = 0; segs > 0 && i <= segs; i++) cs.push([i / segs, 0]);
+  cs.push([1, 1]);
+  for (const [t, e] of cs) v.push(-1, e, t, 0, 0, 1, 1, e, t, 0, 0, 1);
+  for (let i = 0; i + 1 < cs.length; i++) { const a = 2 * i; ix.push(a, a + 1, a + 3, a, a + 3, a + 2); }
+  return { v, ix };
+}
+
 function boxMesh() {
   const faces = [
     [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]],
@@ -1221,11 +1679,120 @@ function boxMesh() {
   return { v, ix };
 }
 
+function polyMesh(faces) {
+  const v = [], ix = [];
+  for (const f of faces) {
+    let nx = 0, ny = 0, nz = 0;
+    for (let i = 0; i < f.length; i++) {
+      const a = f[i], b = f[(i + 1) % f.length];
+      nx += (a[1] - b[1]) * (a[2] + b[2]);
+      ny += (a[2] - b[2]) * (a[0] + b[0]);
+      nz += (a[0] - b[0]) * (a[1] + b[1]);
+    }
+    const l = Math.hypot(nx, ny, nz) || 1;
+    nx /= l; ny /= l; nz /= l;
+    const k = v.length / 6;
+    for (const p of f) v.push(p[0], p[1], p[2], nx, ny, nz);
+    for (let i = 1; i + 1 < f.length; i++) ix.push(k, k + i, k + i + 1);
+  }
+  return { v, ix };
+}
+
+function prismGableXMesh() {
+  const a = [-0.5, -0.5, 0], b = [0.5, -0.5, 0], c = [0.5, 0.5, 0], d = [-0.5, 0.5, 0];
+  const r0 = [-0.5, 0, 1], r1 = [0.5, 0, 1];
+  return polyMesh([
+    [a, d, c, b],
+    [a, b, r1, r0],
+    [c, d, r0, r1],
+    [d, a, r0],
+    [b, c, r1],
+  ]);
+}
+
+function prismGableYMesh() {
+  const a = [-0.5, -0.5, 0], b = [0.5, -0.5, 0], c = [0.5, 0.5, 0], d = [-0.5, 0.5, 0];
+  const r0 = [0, -0.5, 1], r1 = [0, 0.5, 1];
+  return polyMesh([
+    [a, d, c, b],
+    [b, c, r1, r0],
+    [d, a, r0, r1],
+    [a, b, r0],
+    [c, d, r1],
+  ]);
+}
+
+function prismHippedMesh() {
+  const a = [-0.5, -0.5, 0], b = [0.5, -0.5, 0], c = [0.5, 0.5, 0], d = [-0.5, 0.5, 0];
+  const r0 = [-0.28, 0, 1], r1 = [0.28, 0, 1];
+  return polyMesh([
+    [a, d, c, b],
+    [a, b, r1, r0],
+    [c, d, r0, r1],
+    [b, c, r1],
+    [d, a, r0],
+  ]);
+}
+
+function prismShedMesh() {
+  const a = [-0.5, -0.5, 0], b = [0.5, -0.5, 0], c = [0.5, 0.5, 0], d = [-0.5, 0.5, 0];
+  const e = [-0.5, -0.5, 0.15], f = [0.5, -0.5, 0.15], g = [0.5, 0.5, 1], h = [-0.5, 0.5, 1];
+  return polyMesh([
+    [a, d, c, b],
+    [e, f, g, h],
+    [a, b, f, e],
+    [c, d, h, g],
+    [b, c, g, f],
+    [d, a, e, h],
+  ]);
+}
+
+function prismPyramidMesh() {
+  const a = [-0.5, -0.5, 0], b = [0.5, -0.5, 0], c = [0.5, 0.5, 0], d = [-0.5, 0.5, 0];
+  const p = [0, 0, 1];
+  return polyMesh([
+    [a, d, c, b],
+    [a, b, p],
+    [b, c, p],
+    [c, d, p],
+    [d, a, p],
+  ]);
+}
+
+function prismCourtyardMesh() {
+  const r = 0.32, h = 0.3;
+  const a0 = [-0.5, -0.5, 0], b0 = [0.5, -0.5, 0], c0 = [0.5, 0.5, 0], d0 = [-0.5, 0.5, 0];
+  const a1 = [-0.5, -0.5, 1], b1 = [0.5, -0.5, 1], c1 = [0.5, 0.5, 1], d1 = [-0.5, 0.5, 1];
+  const i0 = [-r, -r, h], j0 = [r, -r, h], k0 = [r, r, h], l0 = [-r, r, h];
+  const i1 = [-r, -r, 1], j1 = [r, -r, 1], k1 = [r, r, 1], l1 = [-r, r, 1];
+  return polyMesh([
+    [a0, d0, c0, b0],
+    [a0, b0, b1, a1],
+    [b0, c0, c1, b1],
+    [c0, d0, d1, c1],
+    [d0, a0, a1, d1],
+    [a1, b1, j1, i1],
+    [b1, c1, k1, j1],
+    [c1, d1, l1, k1],
+    [d1, a1, i1, l1],
+    [i1, j1, j0, i0],
+    [j1, k1, k0, j0],
+    [k1, l1, l0, k0],
+    [l1, i1, i0, l0],
+    [i0, j0, k0, l0],
+  ]);
+}
+
 function quadMesh() {
   return {
     v: [-0.5, -0.5, 0, 0, 0, 1, 0.5, -0.5, 0, 0, 0, 1, 0.5, 0.5, 0, 0, 0, 1, -0.5, 0.5, 0, 0, 0, 1],
     ix: [0, 1, 2, 0, 2, 3],
   };
+}
+
+// A TRIANGLE's mesh: three vertices whose positions are barycentric weights of the record's corners.
+function triMesh() {
+  return { v: [1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1], ix: [0, 1, 2] };
 }
 
 function discMesh(sides) {
@@ -1241,9 +1808,13 @@ function discMesh(sides) {
 // ---- slots: how a kind is drawn. Index = kind; 11 and 12 are the coarse sphere and rod. ----
 // mode: [vertex mode (0 sphere, 1 tube, 2 scaled-and-turned, 3 bent tube), radius scale or uniform-scale switch]; shade: [lit, specular, rim]; cull.
 // The vertex stage's kind code: 1 quad, 2 patch, 3 line or arc, 4 disc, 5 box or prism, 6 glyph, 0 the rest.
-const KIND_CODE = [0, 1, 3, 3, 4, 5, 5, 0, 0, 2, 6, 0, 0, 3, 3];
-const SLOT_COARSE_SPHERE = 11, SLOT_COARSE_ROD = 12, SLOT_FLAT_LINE = 13, SLOT_FLAT_ARC = 14, N_SLOT = 15;
-const SCREEN_ID = 15;   // the id of every screen slot, for a resident batch's vertex arrays (after the world slots' 0..14)
+// Slot 15 is the TRIANGLE (kind 13; vertex mode 4). Slots 16..21 are PRISM top variants 1..6 (top 0 is KIND.PRISM);
+// 22 and 23 the RIBBON line and arc (modes 5 and 6).
+const KIND_CODE = [0, 1, 3, 3, 4, 5, 5, 0, 0, 2, 6, 0, 0, 3, 3, 0, 5, 5, 5, 5, 5, 5, 3, 3];
+const SLOT_COARSE_SPHERE = 11, SLOT_COARSE_ROD = 12, SLOT_FLAT_LINE = 13, SLOT_FLAT_ARC = 14, SLOT_TRIANGLE = 15, SLOT_PRISM_BASE = 16, N_SLOT = 24;
+const SLOT_RIBBON_LINE = 22, SLOT_RIBBON_ARC = 23;
+const SCREEN_ID = 24;   // the id of every screen slot, for a resident batch's vertex arrays (after the world slots' 0..23)
+const N_KIND = 14;      // instance buffers by kind, 1..13
 
 function compile(gl, type, src) {
   const s = gl.createShader(type);
@@ -1307,6 +1878,7 @@ export function createDrawer(gl, options) {
   const headV = med + PF_HEAD_V, headF = med + PF_HEAD_F;
   // Two world programs: without shadows (what every draw() without opts.shadow uses, at no
   // cost from them) and with them (HD_SHADOW: the light-space varying and the four-tap lookup).
+  const nan = (n) => new Float32Array(n).fill(NaN);
   function worldProgram(defs, fsrc) {
     const vs = compile(gl, gl.VERTEX_SHADER, defs + headV + VS);
     const fs = compile(gl, gl.FRAGMENT_SHADER, defs + headF + fsrc.replace('HD_GLYPH_SOURCE', GLYPH_GLSL));
@@ -1335,6 +1907,12 @@ export function createDrawer(gl, options) {
       uLight: u('u_light'), uShade: u('u_shade'), uPix: u('u_pix'), uWView: u('u_wview'),
       uParams: u('u_params[0]'), uLvp: u('u_lvp'), uLno: u('u_lno'), uShadow: u('u_shadow'),
       uShp: u('u_shp'), uCvp: u('u_cvp'), samplerSet: false, last: new Float32Array(32).fill(NaN),
+      uGsun: u('u_gsun'), uGcen: u('u_gcen'), uGk: u('u_gk'), uGd: u('u_gd'), uGl: u('u_gl'), uBlendM: u('u_blendm'),
+      cGsun: nan(4), cGcen: nan(3), cGk: nan(4), cGd: nan(4), cGl: nan(3), cBlendM: nan(1),
+      // What each uniform holds now (a program keeps its uniforms between frames): an upload is
+      // skipped when the value is the same, number by number. NaN at the start: the first uploads.
+      cVP: nan(16), cEye: nan(4), cOff: nan(3), cShade: nan(4), cMode: nan(2), cPix: nan(3),
+      cWView: nan(4), cLight: nan(3), pRef: undefined,
     };
   }
   const WP = worldProgram('', FS);
@@ -1379,6 +1957,7 @@ export function createDrawer(gl, options) {
   const uFMode = gl.getUniformLocation(sprogram, 'u_fmode');
   const uTex = [0, 1, 2, 3].map((i) => gl.getUniformLocation(sprogram, 'u_t' + i));
   const uImg = gl.getUniformLocation(sprogram, 'u_img');
+  const uSBlendM = gl.getUniformLocation(sprogram, 'u_sblendm');
   let samplersSet = false;
   const text = options.text || null;
 
@@ -1406,8 +1985,20 @@ export function createDrawer(gl, options) {
   const mArc = mesh(arcCapsuleMesh(8, 3, 16));
   const mArcRibbon = mesh(arcRibbonMesh(10, 16));
   const mBox = mesh(boxMesh());
+  const mPrisms = [
+    mBox,
+    mesh(prismGableXMesh()),
+    mesh(prismGableYMesh()),
+    mesh(prismHippedMesh()),
+    mesh(prismShedMesh()),
+    mesh(prismPyramidMesh()),
+    mesh(prismCourtyardMesh()),
+  ];
   const mQuad = mesh(quadMesh());
   const mDisc = mesh(discMesh(24));
+  const mTri = mesh(triMesh());
+  const mRibLine = mesh(pixelRibbonMesh(0));
+  const mRibArc = mesh(pixelRibbonMesh(16));
 
   // slot -> { mesh, kind (whose instance buffer), mode x, mode y, lit, spec, rim, cull, vao }
   const slots = new Array(N_SLOT).fill(null);
@@ -1428,6 +2019,19 @@ export function createDrawer(gl, options) {
   slot(SLOT_COARSE_ROD, KIND.ROD, mRodCoarse, 1, 1, 1, 0.18, 0.08, true);
   slot(SLOT_FLAT_LINE, KIND.LINE, mRibbon, 1, 0.5, 0, 0, 0, false);
   slot(SLOT_FLAT_ARC, KIND.ARC, mArcRibbon, 3, 0.5, 0, 0, 0, false);
+  slot(SLOT_TRIANGLE, KIND.TRIANGLE, mTri, 4, 0, 0, 0, 0, false);
+  slot(SLOT_RIBBON_LINE, KIND.LINE, mRibLine, 5, 0.5, 0, 0, 0, false);
+  slot(SLOT_RIBBON_ARC, KIND.ARC, mRibArc, 6, 0.5, 0, 0, 0, false);
+  for (let t = 1; t <= 6; t++) slot(SLOT_PRISM_BASE + t - 1, KIND.PRISM, mPrisms[t], 2, 0, 1, 0.05, 0, true);
+  const PRISM_SLOTS = [
+    slots[KIND.PRISM],
+    slots[SLOT_PRISM_BASE],
+    slots[SLOT_PRISM_BASE + 1],
+    slots[SLOT_PRISM_BASE + 2],
+    slots[SLOT_PRISM_BASE + 3],
+    slots[SLOT_PRISM_BASE + 4],
+    slots[SLOT_PRISM_BASE + 5],
+  ];
 
   // Screen slots, by kind: vertex mode (0 rectangle, 1 circle, 2 line, 3 run).
   const sslots = new Array(13).fill(null);
@@ -1481,15 +2085,43 @@ export function createDrawer(gl, options) {
   // One instance buffer per kind, grown as needed and reused. Within one draw() every batch
   // of a kind is written at its own offset in that buffer, so a later batch never overwrites
   // bytes an earlier draw call of the same frame still reads.
-  const instBuf = new Array(13).fill(null);
-  const instCap = new Int32Array(13);
-  const need = new Int32Array(13);
-  const cursor = new Int32Array(13);
+  const instBuf = new Array(N_KIND).fill(null);
+  const instCap = new Int32Array(N_KIND);
+  const need = new Int32Array(N_KIND);
+  const cursor = new Int32Array(N_KIND);
 
   // Scratch, allocated once.
   const light = new Float32Array(3);
   const lvp = new Float32Array(16);
-  let wAt = new Int32Array(64);   // per batch: where its records were uploaded this draw(), or -1
+  let wAt = new Int32Array(64);   // per batch: where its records were uploaded this draw(), -2 resident, -3 split resident, -1 not drawn
+  let wSlot = new Array(64).fill(null);
+  let wSlices = new Array(64).fill(null);
+  let wBuf = new Array(64).fill(null);
+  let prismScratch = new Uint8Array(0);
+  const prismTop = (v) => { const t = v & 7; return t < 7 ? t : 0; };
+  const bytesOf = (b) => b instanceof Uint8Array ? b : new Uint8Array(b.buffer, b.byteOffset, b.byteLength);
+  const ensurePrismScratch = (len) => {
+    if (prismScratch.byteLength < len) prismScratch = new Uint8Array(len);
+    return prismScratch;
+  };
+  const packPrismBuckets = (src, firstByte, count, out, outOff, slices) => {
+    const counts = [0, 0, 0, 0, 0, 0, 0];
+    for (let j = 0; j < count; j++) counts[prismTop(src[firstByte + j * INSTANCE_BYTES + 51])]++;
+    const offs = new Int32Array(7);
+    let curOff = outOff;
+    for (let t = 0; t < 7; t++) {
+      if (counts[t] === 0) continue;
+      offs[t] = curOff;
+      slices.push({ slot: PRISM_SLOTS[t], top: t, off: curOff, count: counts[t] });
+      curOff += counts[t] * INSTANCE_BYTES;
+    }
+    for (let j = 0; j < count; j++) {
+      const o = firstByte + j * INSTANCE_BYTES;
+      const t = prismTop(src[o + 51]);
+      out.set(src.subarray(o, o + INSTANCE_BYTES), offs[t]);
+      offs[t] += INSTANCE_BYTES;
+    }
+  };
   const inv = new Float64Array(16);
   const st = { drawCalls: 0, instances: 0, bytesUploaded: 0, paramUploads: 0, missingImages: 0, residentBuffers: 0, residentBytes: 0 };
   let dead = false;
@@ -1511,10 +2143,14 @@ export function createDrawer(gl, options) {
       return;
     }
     // Third column of the inverse (elements 8..11 of a column-major inverse), negated.
-    let x = -(a31 * b05 - a32 * b04 + a33 * b03) / det;
-    let y = -(a32 * b02 - a30 * b05 - a33 * b01) / det;
+    // CORRECTION 2026-11-23: these were elements 2, 6, 10 and 14 (the inverse's third ROW), which is the
+    // preimage only when that row equals the column. It does not for a camera that turns: the eye was wrong
+    // for every perspective and turned orthographic vp tried (tools/eye_check.mjs), 8.6 degrees off at the CEWP
+    // twin's globe view, where the GLOBE limb found it. Specular and rim read this eye (v_v).
+    let x = -(a10 * b10 - a11 * b08 + a13 * b06) / det;
+    let y = -(a01 * b08 - a00 * b10 - a03 * b06) / det;
     let z = -(a30 * b04 - a31 * b02 + a33 * b00) / det;
-    let w = -(a31 * b01 - a30 * b03 - a32 * b00) / det;
+    let w = -(a21 * b02 - a20 * b04 - a23 * b00) / det;
     // Scale so the numbers are tame in f32, and so that w >= 0.
     let s = Math.max(Math.abs(x), Math.abs(y), Math.abs(z), Math.abs(w));
     if (!(s > 0) || !isFinite(s)) { x = 0; y = 0; z = 1; w = 0; s = 1; }
@@ -1525,9 +2161,14 @@ export function createDrawer(gl, options) {
   // The slot a batch is drawn with, or null if it is not drawn.
   function slotOf(b) {
     const k = b.kind | 0;
-    if (k < 1 || k > 12) return null;
-    if (b.screen === true) return sslots[k];
+    if (k < 1 || k > 13) return null;
+    if (b.screen === true) return sslots[k] || null;
+    if (k === KIND.TRIANGLE) return slots[SLOT_TRIANGLE];
     if (k > 10) return null;
+    if (b.ribbon === true) {
+      if (k === KIND.LINE) return slots[SLOT_RIBBON_LINE];
+      if (k === KIND.ARC) return slots[SLOT_RIBBON_ARC];
+    }
     if (flat) {
       if (k === KIND.LINE) return slots[SLOT_FLAT_LINE];
       if (k === KIND.ARC) return slots[SLOT_FLAT_ARC];
@@ -1542,8 +2183,14 @@ export function createDrawer(gl, options) {
   // The settings last uploaded to each program (a program keeps its uniforms between
   // frames, so these do too). NaN at the start: the first batch always uploads.
   const lastS = new Float32Array(32).fill(NaN);
-  function settings(loc, last, src) {
+  // The screen program's uniform values now, as a world program's cOff and pRef.
+  const SP = { cOff: nan(3), cView: nan(2), cBlendM: nan(1), pRef: undefined };
+  // P: the program's record (its pRef is the params object of the batch before in this draw();
+  // the same object again is not compared: nothing can change it during one draw()).
+  function settings(loc, last, src, P) {
     if (!src) src = PARAMS_NEUTRAL;
+    if (src === P.pRef) return;
+    P.pRef = src;
     let same = true;
     for (let i = 0; i < 32; i++) {
       const v = Math.fround(src[i]);
@@ -1554,17 +2201,91 @@ export function createDrawer(gl, options) {
     st.paramUploads++;
   }
 
-  // Upload one `bytes` batch at its kind's cursor; its offset in that kind's buffer.
-  function upload(b, k, len) {
+  // Uniforms through the program's record of their values: uploaded only when a number differs.
+  function set2(loc, c, x, y) {
+    x = Math.fround(x); y = Math.fround(y);
+    if (c[0] === x && c[1] === y) return;
+    c[0] = x; c[1] = y;
+    gl.uniform2f(loc, x, y);
+  }
+  function set3(loc, c, x, y, z) {
+    x = Math.fround(x); y = Math.fround(y); z = Math.fround(z);
+    if (c[0] === x && c[1] === y && c[2] === z) return;
+    c[0] = x; c[1] = y; c[2] = z;
+    gl.uniform3f(loc, x, y, z);
+  }
+  function set4(loc, c, x, y, z, w) {
+    x = Math.fround(x); y = Math.fround(y); z = Math.fround(z); w = Math.fround(w);
+    if (c[0] === x && c[1] === y && c[2] === z && c[3] === w) return;
+    c[0] = x; c[1] = y; c[2] = z; c[3] = w;
+    gl.uniform4f(loc, x, y, z, w);
+  }
+  // A world program's view-projection (and the eye, which is derived from it alone): uploaded
+  // only when a number of the matrix differs from what the program holds.
+  function setVP(P, m) {
+    const c = P.cVP;
+    let same = true;
+    for (let i = 0; i < 16; i++) {
+      const v = Math.fround(m[i]);
+      if (c[i] !== v) { c[i] = v; same = false; }   // a NaN never equals: it uploads every time
+    }
+    if (same) return;
+    gl.uniformMatrix4fv(P.uVP, false, c);
+    eyeFrom(m);
+    set4(P.uEye, P.cEye, inv[0], inv[1], inv[2], inv[3]);
+  }
+  function setOffset(loc, c, o) {
+    if (o) set3(loc, c, o[0], o[1], o[2]); else set3(loc, c, 0, 0, 0);
+  }
+  // Blend for one batch (BLEND at the top): 0 'alpha' (the frame's), 1 'add', 2 'multiply'. An
+  // additive or multiplying batch writes no depth.
+  let blendMode = 0;
+  const blendOf = (b) => (b.blend === 'add' ? 1 : b.blend === 'multiply' ? 2 : 0);
+  function blendFor(m) {
+    if (m === blendMode) return;
+    blendMode = m;
+    if (m === 1) gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE, gl.ZERO, gl.ONE);
+    else if (m === 2) gl.blendFuncSeparate(gl.DST_COLOR, gl.SRC_COLOR, gl.ZERO, gl.ONE);
+    else gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(m === 0);
+  }
+  // The fragment stage's multiply switch (u_blendm, u_sblendm), through the program's record.
+  function setMul(loc, c, on) {
+    const v = on ? 1 : 0;
+    if (c[0] === v) return;
+    c[0] = v;
+    gl.uniform1f(loc, v);
+  }
+  // GLOBE (at the top) for one world batch; off when the batch has none.
+  function setGlobe(P, g) {
+    if (!g) {
+      set4(P.uGsun, P.cGsun, 0, 0, 0, 0);
+      set4(P.uGd, P.cGd, 0, 0, 0, 0);
+      return;
+    }
+    const sn = g.sun, sl = Math.hypot(sn[0], sn[1], sn[2]);
+    set4(P.uGsun, P.cGsun, sn[0] / sl, sn[1] / sl, sn[2] / sl, 1);
+    const c = g.centre;
+    if (c) set3(P.uGcen, P.cGcen, c[0], c[1], c[2]); else set3(P.uGcen, P.cGcen, 0, 0, 0);
+    const d = g.day, r = g.rgb, a = g.alpha, l = g.limb;
+    set4(P.uGk, P.cGk, r ? r[0] : 1, r ? r[1] : 1, a ? a[0] : 1, a ? a[1] : 1);
+    set4(P.uGd, P.cGd, d ? d[0] : -0.1, d ? d[1] : 0.1, g.lambert > 0 ? Math.min(1, +g.lambert) : 0, 1);
+    if (l) set3(P.uGl, P.cGl, l[0], l[1], 1); else set3(P.uGl, P.cGl, 0, 0, 0);
+  }
+
+  // Upload bytes at `k`'s cursor; its offset in that kind's buffer.
+  function uploadBytes(bytes, k, len) {
     const at = cursor[k];
     cursor[k] = at + len;
     gl.bindBuffer(gl.ARRAY_BUFFER, instBuf[k]);
-    const bytes = b.bytes;
     if (bytes.byteLength === len) gl.bufferSubData(gl.ARRAY_BUFFER, at, bytes);
     else if (isGL2) gl.bufferSubData(gl.ARRAY_BUFFER, at, bytes, 0, len);
     else gl.bufferSubData(gl.ARRAY_BUFFER, at, bytes.subarray(0, len)); // the one view made; pass exact-length bytes to avoid it
     st.bytesUploaded += len;
     return at;
+  }
+  function upload(b, k, len) {
+    return uploadBytes(b.bytes, k, len);
   }
   // Point the instanced attributes at records `at` bytes into `buf`.
   function pointers(buf, at) {
@@ -1578,10 +2299,11 @@ export function createDrawer(gl, options) {
   }
 
   // ---- resident buffers (RESIDENT BUFFERS at the top) ----
-  // handles[h]: { buf, cap (bytes allocated), size (bytes of records now), vaos: Map(first * 32 + slot id -> vertex array) }
+  // handles[h]: { buf, cap (bytes allocated), size (bytes of records now), vaos: Map(first * 32 + slot id -> vertex array), prismTop, prismTops, prismRaw, prismCache }
   const handles = [null];
   const freeHandles = [];
   const VAO_CAP = 256;
+  const PRISM_CACHE_CAP = 256;
   function handleOf(h, what) {
     const r = typeof h === 'number' ? handles[h] : undefined;
     if (!r) throw new Error('holon-draw: ' + what + ': no resident buffer with handle ' + h);
@@ -1592,15 +2314,78 @@ export function createDrawer(gl, options) {
       throw new Error('holon-draw: ' + what + ' takes whole 52-byte records (an ArrayBufferView whose byteLength is a multiple of 52)');
     }
   }
+  function scanPrism(r, bytes) {
+    const ub = bytesOf(bytes);
+    const n = ub.byteLength / INSTANCE_BYTES;
+    let firstTop = -1, mixed = false;
+    for (let j = 0; j < n; j++) {
+      const o = j * INSTANCE_BYTES;
+      const k = ub[o + 48];
+      if (k === KIND.PRISM || k === 0) {
+        const t = prismTop(ub[o + 51]);
+        if (firstTop < 0) firstTop = t;
+        else if (t !== firstTop) { mixed = true; break; }
+      }
+    }
+    if (!mixed) {
+      r.prismTop = firstTop > 0 ? firstTop : 0;
+      r.prismTops = null;
+      r.prismRaw = null;
+    } else {
+      const tops = new Uint8Array(n);
+      for (let j = 0; j < n; j++) tops[j] = prismTop(ub[j * INSTANCE_BYTES + 51]);
+      r.prismTop = -1;
+      r.prismTops = tops;
+      r.prismRaw = ub.slice();
+    }
+  }
+  function clearPrismCache(r) {
+    if (!r.prismCache) return;
+    for (const e of r.prismCache.values()) {
+      if (e.vaos) for (const v of e.vaos) if (v) deleteVAO(v);
+      if (e.buf) gl.deleteBuffer(e.buf);
+    }
+    r.prismCache.clear();
+  }
+  function residentPrismPlan(r, first, c, transientPrism) {
+    if (!r.prismCache) r.prismCache = new Map();
+    const key = first + ':' + c;
+    let e = r.prismCache.get(key);
+    if (e) return e;
+    const t0 = r.prismTops[first];
+    let mixed = false;
+    for (let j = 1; j < c; j++) {
+      if (r.prismTops[first + j] !== t0) { mixed = true; break; }
+    }
+    if (!mixed) {
+      e = { slot: PRISM_SLOTS[t0] };
+    } else {
+      const packed = new Uint8Array(c * INSTANCE_BYTES);
+      const slices = [];
+      packPrismBuckets(r.prismRaw, first * INSTANCE_BYTES, c, packed, 0, slices);
+      const buf = gl.createBuffer();
+      const prev = gl.getParameter(gl.ARRAY_BUFFER_BINDING);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, packed, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, prev);
+      e = { buf, slices, vaos: hasVAO ? new Array(7).fill(null) : null };
+      if (r.prismCache.size < PRISM_CACHE_CAP) r.prismCache.set(key, e);
+      else transientPrism.push(e);
+      return e;
+    }
+    if (r.prismCache.size < PRISM_CACHE_CAP) r.prismCache.set(key, e);
+    return e;
+  }
   /** Upload records once; returns their handle (see RESIDENT BUFFERS at the top). */
   function resident(bytes) {
     if (dead) throw new Error('holon-draw: resident() after destroy()');
     recordBytes(bytes, 'resident()');
     const prev = gl.getParameter(gl.ARRAY_BUFFER_BINDING);
-    const r = { buf: gl.createBuffer(), cap: bytes.byteLength, size: bytes.byteLength, vaos: hasVAO ? new Map() : null };
+    const r = { buf: gl.createBuffer(), cap: bytes.byteLength, size: bytes.byteLength, vaos: hasVAO ? new Map() : null, prismTop: 0, prismTops: null, prismRaw: null, prismCache: null };
     gl.bindBuffer(gl.ARRAY_BUFFER, r.buf);
     gl.bufferData(gl.ARRAY_BUFFER, bytes, gl.STATIC_DRAW);
     gl.bindBuffer(gl.ARRAY_BUFFER, prev);
+    scanPrism(r, bytes);
     const h = freeHandles.length ? freeHandles.pop() : handles.length;
     handles[h] = r;
     st.residentBuffers++;
@@ -1612,6 +2397,7 @@ export function createDrawer(gl, options) {
     if (dead) throw new Error('holon-draw: update() after destroy()');
     const r = handleOf(h, 'update()');
     recordBytes(bytes, 'update()');
+    clearPrismCache(r);
     const prev = gl.getParameter(gl.ARRAY_BUFFER_BINDING);
     gl.bindBuffer(gl.ARRAY_BUFFER, r.buf);
     if (bytes.byteLength <= r.cap) {
@@ -1624,10 +2410,12 @@ export function createDrawer(gl, options) {
     }
     r.size = bytes.byteLength;
     gl.bindBuffer(gl.ARRAY_BUFFER, prev);
+    scanPrism(r, bytes);
   }
   /** Free a handle's buffer (and its vertex arrays); the number may be handed out again. */
   function release(h) {
     const r = handleOf(h, 'release()');
+    clearPrismCache(r);
     if (r.vaos) { for (const v of r.vaos.values()) deleteVAO(v); r.vaos.clear(); }
     gl.deleteBuffer(r.buf);
     handles[h] = null;
@@ -1668,6 +2456,41 @@ export function createDrawer(gl, options) {
       bound = vao;
     }
     pointers(r.buf, first * INSTANCE_BYTES);
+  }
+  function attachPrismSlice(entry, sl) {
+    st.drawCalls++;
+    st.instances += sl.count;
+    if (!hasVAO) { pointers(entry.buf, sl.off); return; }
+    let v = entry.vaos[sl.top];
+    if (v !== null) {
+      if (bound !== v) { bindVAO(v); bound = v; }
+      return;
+    }
+    v = createVAO();
+    entry.vaos[sl.top] = v;
+    bindVAO(v);
+    bound = v;
+    meshAttribs(sl.slot.mesh);
+    pointers(entry.buf, sl.off);
+  }
+
+  // The per-batch fields of BATCH MATRIX and BLEND (at the top): what draw() refuses.
+  function checkBatch(b, i, vp, wantShadow) {
+    const bl = b.blend;
+    if (bl !== undefined && bl !== 'alpha' && bl !== 'add' && bl !== 'multiply') {
+      throw new Error('holon-draw: batch ' + i + ' has blend ' + JSON.stringify(bl) + ': a batch\'s blend is \'alpha\' (the default), \'add\' or \'multiply\'');
+    }
+    if (b.screen === true) return;
+    checkGlobe(b.globe, i, wantShadow);
+    const m = b.vp;
+    if (m !== undefined && m !== null) {
+      if (!(m.length >= 16)) throw new Error('holon-draw: batch ' + i + ' has a `vp` that is not a 4x4 matrix (16 numbers, column-major)');
+      if (wantShadow) {
+        throw new Error('holon-draw: batch ' + i + ' has its own `vp` and this draw() asks for shadows (opts.shadow): a shadow map is drawn from one light over one world, and a batch with its own matrix is in its own space. Draw such batches in a draw() without opts.shadow');
+      }
+    } else if (!vp) {
+      throw new Error('holon-draw: batch ' + i + ' is a world batch with no `vp` of its own, and draw() was given no vp');
+    }
   }
 
   // The light's orthographic view-projection over the sphere (c, r), into lvp.
@@ -1720,7 +2543,11 @@ export function createDrawer(gl, options) {
    *   BUFFERS; `first` its first record, and `slot` on a resident image batch).
    *   `shade`, optional on a world batch of a lit kind: [specular, rim] for that batch in place
    *   of the kind's own (box and prism 0.05, 0; sphere 0.3, 0.18; rod 0.18, 0.08).
-   * @param {Float32Array} vp column-major, 16 (world batches only)
+   *   `vp` and `pixelsPerUnit`, optional on a world batch: its own (BATCH MATRIX at the top);
+   *   `blend`, optional on any batch: 'alpha' (default), 'add' or 'multiply' (BLEND at the top).
+   *   `globe`, optional on a world batch: { sun, centre?, day?, rgb?, alpha?, lambert?, limb? } (GLOBE at the top).
+   *   `ribbon: true`, optional on a world batch of lines or arcs: camera-facing, a width in pixels (RIBBON at the top).
+   * @param {Float32Array|null} vp column-major, 16 (world batches without their own; null if every one has its own)
    * @param {{light?:ArrayLike<number>, ambient?:number, flatLit?:boolean, viewport?:ArrayLike<number>, pixelsPerUnit?:number, depthTest?:boolean, flatLines?:boolean, shadow?:{center:ArrayLike<number>, radius:number, size?:number, strength?:number, bias?:number}}} [opts]
    *   A world batch may also carry `castShadow: false`.
    */
@@ -1728,10 +2555,12 @@ export function createDrawer(gl, options) {
     if (dead) throw new Error('holon-draw: draw() after destroy()');
     st.drawCalls = 0; st.instances = 0; st.bytesUploaded = 0; st.paramUploads = 0; st.missingImages = 0;
     flat = !!opts && (opts.flatLines === true || (opts.flatLines !== false && opts.depthTest === false));
-    if (opts && opts.shadow && opts.shadow.center && opts.shadow.radius > 0) shadowPrograms();
+    const wantShadow = !!(opts && opts.shadow && opts.shadow.center && opts.shadow.radius > 0);
+    if (wantShadow) shadowPrograms();
     const nb = batches.length;
 
-    // Pass 1: bytes needed per kind; how many world and screen batches there are.
+    // Pass 1: bytes needed per kind; how many world and screen batches there are. Every throw
+    // is here, before any GL state is changed.
     need.fill(0);
     let nWorld = 0, nScreen = 0;
     for (let i = 0; i < nb; i++) {
@@ -1739,6 +2568,7 @@ export function createDrawer(gl, options) {
       if (c <= 0) continue;
       const s = slotOf(b);
       if (!s) continue;
+      checkBatch(b, i, vp, wantShadow);
       if (b.handle !== undefined) {
         const r = handleOf(b.handle, 'batch ' + i), first = b.first === undefined ? 0 : b.first;
         if (first !== (first | 0) || first < 0 || (first + c) * INSTANCE_BYTES > r.size) {
@@ -1757,7 +2587,7 @@ export function createDrawer(gl, options) {
     }
     if (nWorld + nScreen === 0) return;
 
-    for (let k = 1; k <= 12; k++) {
+    for (let k = 1; k < N_KIND; k++) {
       cursor[k] = 0;
       if (need[k] <= instCap[k]) continue;
       let cap = instCap[k] || 64 * INSTANCE_BYTES;
@@ -1770,6 +2600,8 @@ export function createDrawer(gl, options) {
 
     // Frame state.
     bound = null;
+    blendMode = 0;
+    WP.pRef = undefined; if (WS) WS.pRef = undefined; if (Z) Z.pRef = undefined; SP.pRef = undefined;
     gl.enable(gl.BLEND);
     gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.enable(gl.DEPTH_TEST);
@@ -1781,13 +2613,69 @@ export function createDrawer(gl, options) {
     let culling = true;
 
     // Pass 2: the world batches, in the order given (uploaded once, read by the shadow pass
-    // too). wAt[i]: where batch i was uploaded; -2 resident (nothing to upload); -1 not drawn.
+    // too). wAt[i]: where batch i was uploaded; -2 resident; -3 split resident; -1 not drawn.
+    const transientPrism = [];
     if (nWorld > 0) {
-      if (wAt.length < nb) wAt = new Int32Array(Math.max(nb, 2 * wAt.length));
+      if (wAt.length < nb) {
+        const cap = Math.max(nb, 2 * wAt.length);
+        wAt = new Int32Array(cap);
+        wSlot = new Array(cap).fill(null);
+        wSlices = new Array(cap).fill(null);
+        wBuf = new Array(cap).fill(null);
+      }
       for (let i = 0; i < nb; i++) {
         const b = batches[i], c = b.count | 0;
         const s = c > 0 && b.screen !== true ? slotOf(b) : null;
-        wAt[i] = !s ? -1 : b.handle !== undefined ? -2 : upload(b, s.kind, c * INSTANCE_BYTES);
+        if (!s) { wAt[i] = -1; continue; }
+        if (s.kind !== KIND.PRISM) {
+          wSlot[i] = s;
+          wSlices[i] = null;
+          wBuf[i] = null;
+          wAt[i] = b.handle !== undefined ? -2 : upload(b, s.kind, c * INSTANCE_BYTES);
+        } else if (b.handle !== undefined) {
+          const r = handles[b.handle], first = b.first | 0;
+          if (r.prismTop >= 0) {
+            wSlot[i] = PRISM_SLOTS[r.prismTop];
+            wSlices[i] = null;
+            wBuf[i] = null;
+            wAt[i] = -2;
+          } else {
+            const plan = residentPrismPlan(r, first, c, transientPrism);
+            if (plan.slot) {
+              wSlot[i] = plan.slot;
+              wSlices[i] = null;
+              wBuf[i] = null;
+              wAt[i] = -2;
+            } else {
+              wSlot[i] = plan.slices[0].slot;
+              wSlices[i] = plan.slices;
+              wBuf[i] = plan;
+              wAt[i] = -3;
+            }
+          }
+        } else {
+          const ub = bytesOf(b.bytes);
+          const t0 = prismTop(ub[51]);
+          let mixed = false;
+          for (let j = 1; j < c; j++) {
+            if (prismTop(ub[j * INSTANCE_BYTES + 51]) !== t0) { mixed = true; break; }
+          }
+          if (!mixed) {
+            wSlot[i] = PRISM_SLOTS[t0];
+            wSlices[i] = null;
+            wBuf[i] = null;
+            wAt[i] = upload(b, KIND.PRISM, c * INSTANCE_BYTES);
+          } else {
+            const slices = [];
+            const len = c * INSTANCE_BYTES;
+            const sc = ensurePrismScratch(len);
+            packPrismBuckets(ub, 0, c, sc, 0, slices);
+            wAt[i] = uploadBytes(sc, KIND.PRISM, len);
+            wSlot[i] = slices[0].slot;
+            wSlices[i] = slices;
+            wBuf[i] = null;
+          }
+        }
       }
       let lx = 0.35, ly = -0.5, lz = 0.8;
       const L = opts && opts.light;
@@ -1803,7 +2691,6 @@ export function createDrawer(gl, options) {
       const vx = V ? V[0] : 0, vy = V ? V[1] : 0;
       const halfH = 0.5 * vh;
       const ppu = opts && opts.pixelsPerUnit > 0 ? +opts.pixelsPerUnit : 0;
-      eyeFrom(vp);
 
       // The shadow map, drawn from the light, before the picture.
       const so = opts && opts.shadow;
@@ -1832,25 +2719,33 @@ export function createDrawer(gl, options) {
         let zcur = null;
         for (let i = 0; i < nb; i++) {
           if (wAt[i] === -1) continue;
-          const b = batches[i];
-          if (b.castShadow === false) continue;
-          const s = slotOf(b);
-          if (!(s.lit || ((s.kind === KIND.LINE || s.kind === KIND.ARC) && !flat))) continue;
-          if (s !== zcur) {
-            zcur = s;
-            if (!hasVAO) meshAttribs(s.mesh);
-            gl.uniform2f(Z.uMode, s.mx, s.my);
-            gl.uniform3f(Z.uPix, 0.5 * size, ppu, s.kc);
-            if (s.cull !== culling) {
-              culling = s.cull;
-              if (culling) gl.enable(gl.CULL_FACE); else gl.disable(gl.CULL_FACE);
+          const b = batches[i], c = b.count | 0;
+          if (b.castShadow === false || b.blend === 'add' || b.blend === 'multiply') continue;
+          const s0 = wSlot[i];
+          if (!(s0.lit || ((s0.kind === KIND.LINE || s0.kind === KIND.ARC) && !flat && s0.mx < 4.5))) continue;   // a ribbon casts none
+          settings(Z.uParams, Z.last, b.params, Z);
+          setOffset(Z.uOffset, Z.cOff, b.offset);
+          const bppu = b.pixelsPerUnit > 0 ? +b.pixelsPerUnit : ppu;
+          const slices = wSlices[i], resEntry = wBuf[i];
+          const nSub = slices ? slices.length : 1;
+          for (let k = 0; k < nSub; k++) {
+            const sl = slices ? slices[k] : null;
+            const s = sl ? sl.slot : s0;
+            const cnt = sl ? sl.count : c;
+            if (s !== zcur) {
+              zcur = s;
+              if (!hasVAO) meshAttribs(s.mesh);
+              set2(Z.uMode, Z.cMode, s.mx, s.my);
+              if (s.cull !== culling) {
+                culling = s.cull;
+                if (culling) gl.enable(gl.CULL_FACE); else gl.disable(gl.CULL_FACE);
+              }
             }
+            set3(Z.uPix, Z.cPix, 0.5 * size, bppu, s.kc);
+            if (resEntry) attachPrismSlice(resEntry, sl);
+            else attach(b, s, sl ? wAt[i] + sl.off : wAt[i], s.vao, cnt);
+            drawInstanced(s.mesh.n, cnt);
           }
-          attach(b, s, wAt[i], s.vao, b.count | 0);
-          settings(Z.uParams, Z.last, b.params);
-          const o = b.offset;
-          if (o) gl.uniform3f(Z.uOffset, o[0], o[1], o[2]); else gl.uniform3f(Z.uOffset, 0, 0, 0);
-          drawInstanced(s.mesh.n, b.count | 0);
         }
         gl.cullFace(gl.BACK);
         gl.enable(gl.BLEND);
@@ -1866,10 +2761,8 @@ export function createDrawer(gl, options) {
 
       const W = shadowsOn ? WS : WP;
       gl.useProgram(W.program);
-      gl.uniformMatrix4fv(W.uVP, false, vp);
-      gl.uniform4f(W.uEye, inv[0], inv[1], inv[2], inv[3]);
-      gl.uniform3fv(W.uLight, light);
-      gl.uniform4f(W.uWView, vx, vy, vw, vh);
+      set3(W.uLight, W.cLight, light[0], light[1], light[2]);
+      set4(W.uWView, W.cWView, vx, vy, vw, vh);
       if (shadowsOn) {
         gl.uniformMatrix4fv(W.uLvp, false, lvp);
         // look the shadow up a texel and a half out along the normal: no self-shadow banding
@@ -1882,32 +2775,42 @@ export function createDrawer(gl, options) {
       }
       if (opts && opts.depthTest === false) gl.disable(gl.DEPTH_TEST);
 
-      let cur = null, curSpec = -1, curRim = -1;
+      let cur = null, curM = null;
       for (let i = 0; i < nb; i++) {
         if (wAt[i] === -1) continue;
         const b = batches[i], c = b.count | 0;
-        const s = slotOf(b);
+        const s0 = wSlot[i];
         const sh = b.shade;
-        const spec = sh ? +sh[0] : s.spec, rim = sh ? +sh[1] : s.rim;
-        if (s !== cur || spec !== curSpec || rim !== curRim) {
-          curSpec = spec; curRim = rim;
-          gl.uniform4f(W.uShade, s.lit || flatLit ? 1 : 0, ambient, spec, rim);
-        }
-        if (s !== cur) {
-          cur = s;
-          if (!hasVAO) meshAttribs(s.mesh);
-          gl.uniform2f(W.uMode, s.mx, s.my);
-          gl.uniform3f(W.uPix, halfH, ppu, s.kc);
-          if (s.cull !== culling) {
-            culling = s.cull;
-            if (culling) gl.enable(gl.CULL_FACE); else gl.disable(gl.CULL_FACE);
+        const m = b.vp || vp;
+        if (m !== curM) { curM = m; setVP(W, m); }
+        const bm = blendOf(b);
+        blendFor(bm);
+        setMul(W.uBlendM, W.cBlendM, bm === 2);
+        if (!shadowsOn) setGlobe(W, b.globe);
+        settings(W.uParams, W.last, b.params, W);
+        setOffset(W.uOffset, W.cOff, b.offset);
+        const bppu = b.pixelsPerUnit > 0 ? +b.pixelsPerUnit : ppu;
+        const slices = wSlices[i], resEntry = wBuf[i];
+        const nSub = slices ? slices.length : 1;
+        for (let k = 0; k < nSub; k++) {
+          const sl = slices ? slices[k] : null;
+          const s = sl ? sl.slot : s0;
+          const cnt = sl ? sl.count : c;
+          set4(W.uShade, W.cShade, s.lit || flatLit ? 1 : 0, ambient, sh ? +sh[0] : s.spec, sh ? +sh[1] : s.rim);
+          set3(W.uPix, W.cPix, halfH, bppu, s.kc);
+          if (s !== cur) {
+            cur = s;
+            if (!hasVAO) meshAttribs(s.mesh);
+            set2(W.uMode, W.cMode, s.mx, s.my);
+            if (s.cull !== culling) {
+              culling = s.cull;
+              if (culling) gl.enable(gl.CULL_FACE); else gl.disable(gl.CULL_FACE);
+            }
           }
+          if (resEntry) attachPrismSlice(resEntry, sl);
+          else attach(b, s, sl ? wAt[i] + sl.off : wAt[i], s.vao, cnt);
+          drawInstanced(s.mesh.n, cnt);
         }
-        attach(b, s, wAt[i], s.vao, c);
-        settings(W.uParams, W.last, b.params);
-        const o = b.offset;
-        if (o) gl.uniform3f(W.uOffset, o[0], o[1], o[2]); else gl.uniform3f(W.uOffset, 0, 0, 0);
-        drawInstanced(s.mesh.n, c);
       }
     }
 
@@ -1917,7 +2820,7 @@ export function createDrawer(gl, options) {
       gl.disable(gl.DEPTH_TEST);
       if (culling) { gl.disable(gl.CULL_FACE); culling = false; }
       const V = (opts && opts.viewport) || gl.getParameter(gl.VIEWPORT);
-      gl.uniform2f(uView, V[2], V[3]);
+      set2(uView, SP.cView, V[2], V[3]);
       if (!hasVAO) meshAttribs(mQuad);
       let smode = -1, fmode = -1, textured = false, imageUnitSet = false;
       for (let i = 0; i < nb; i++) {
@@ -1958,14 +2861,18 @@ export function createDrawer(gl, options) {
           }
           gl.activeTexture(gl.TEXTURE0);
         }
+        const bm = blendOf(b);
+        blendFor(bm);
+        setMul(uSBlendM, SP.cBlendM, bm === 2);
         attach(b, s, b.handle !== undefined ? -2 : upload(b, s.kind, c * INSTANCE_BYTES), screenVAO, c);
-        settings(uSParams, lastS, b.params);
+        settings(uSParams, lastS, b.params, SP);
         const o = b.offset;
-        if (o) gl.uniform3f(uSOffset, o[0], o[1], 0); else gl.uniform3f(uSOffset, 0, 0, 0);
+        if (o) set3(uSOffset, SP.cOff, o[0], o[1], 0); else set3(uSOffset, SP.cOff, 0, 0, 0);
         drawInstanced(mQuad.n, c);
       }
     }
     gl.enable(gl.DEPTH_TEST);
+    blendFor(0);   // the frame's blend and depthMask(true) again, if the last batch added or multiplied
 
     // Leave as documented at the top of this file.
     if (hasVAO) {
@@ -1979,6 +2886,10 @@ export function createDrawer(gl, options) {
     }
     gl.bindBuffer(gl.ARRAY_BUFFER, null);
     if (!culling) gl.enable(gl.CULL_FACE);
+    for (const e of transientPrism) {
+      if (e.vaos) for (const v of e.vaos) if (v) deleteVAO(v);
+      if (e.buf) gl.deleteBuffer(e.buf);
+    }
   }
 
   /**

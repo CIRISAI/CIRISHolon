@@ -2,8 +2,9 @@
 //
 // One ES module, no dependency. The record, the kinds, screen batches, tile settings, colour
 // modes, surface classes, line ends and shape, the field, oriented boxes, bent arcs,
-// materials, shadows, `shade`, `coarse`, `offset`, `flatLines`, the flat-map mode and
-// `pixelsPerUnit` are specified once, in the header of `./draw.js`, and are not repeated
+// materials, shadows, `shade`, `coarse`, `offset`, `flatLines`, `ribbon` (RIBBON, 2026-11-23: the same
+// mesh, the same arithmetic, the same w-and-w-alone hand-over for the pixel distances), the flat-map
+// mode and `pixelsPerUnit` are specified once, in the header of `./draw.js`, and are not repeated
 // here. A consumer switches backends without changing a batch. What differs is how the
 // backend is hosted, and that is all this header specifies.
 //
@@ -76,8 +77,31 @@
 //     previous draw of the same pass), so the two backends' counts can be compared;
 //     `uniformBytes` is what this backend actually wrote.
 //   - Pipelines. The world pipeline exists in variants by (shadows on or off, culling,
-//     depth test on or off), each made on first use; without `opts.shadow` no shadow
+//     depth test on or off, blend), each made on first use; without `opts.shadow` no shadow
 //     variant is ever made and no draw pays for shadow code (the same split as HD_SHADOW).
+//   - BLEND 'add' (draw.js's BLEND). Blend is pipeline state here, so an additive batch is
+//     drawn with an ADDITIVE variant of its world pipeline (colour: src-alpha, one, add;
+//     alpha: zero, one, add; depth writes off) or of the screen pipeline, each made with
+//     createRenderPipeline on the first draw() that needs it. A switch between consecutive
+//     batches that differ is one setPipeline. The shadow pass leaves additive batches out.
+//   - BLEND 'multiply' (draw.js's): a MULTIPLY variant of the world or screen pipeline (colour:
+//     dst, src, add; alpha: zero, one, add; depth writes off) whose fragment entry point (fsm,
+//     sfsm) returns mix(0.5, rgb, alpha) with alpha 1, where draw.js switches a uniform. Made on
+//     first use, as the additive ones.
+//   - GLOBE (draw.js's) and kind 13 TRIANGLE (draw.js's TRIANGLE). The globe's numbers are in the
+//     batch's Draw slot (struct Draw: gsun, gcen, gk, gd, glimb; Draw is 256 bytes now, one
+//     aligned slot as before), the terminator applied by fn globe() on fsBody's colour, and its
+//     varying (glb) exists in every world pipeline. It is refused with shadows all the same, so a
+//     host's draw() throws on both backends alike.
+//   - BATCH MATRIX (draw.js's). A batch's own `vp` and `pixelsPerUnit` are written into a FRAME
+//     slot of its own (struct Frame: the matrix, the eye derived from it, its pixels per unit;
+//     the light, viewport, origin and shadow numbers copied from the call's), one slot per run of
+//     consecutive batches with the same matrix object and pixelsPerUnit; batches with the call's
+//     own read the main frame. Switching costs a 256-byte slot in the one writeBuffer of the
+//     draw() and a different dynamic offset in the setBindGroup every draw makes anyway: no
+//     extra command. The shaders are unchanged. In the shadow pass a batch's own pixelsPerUnit
+//     gets a shadow frame of its own the same way; a batch's own `vp` with `opts.shadow` throws,
+//     as in draw.js.
 //   - Text. The atlas pages are r8unorm textures (coverage in red) sampled LINEAR, clamped,
 //     with textureSampleLevel(level 0): the same filtering as the GL ALPHA pages.
 //   - Glyph shapes and the FLOW dash are not ported by hand: draw.js's GLYPH_GLSL (written in
@@ -98,10 +122,12 @@
 //
 // Not handled, as in draw.js: a `vp` that mirrors the picture flips winding.
 
-import { KIND, INSTANCE_BYTES, PARAMS_NEUTRAL, GLYPH_GLSL } from './draw.js';
+import { KIND, INSTANCE_BYTES, PARAMS_NEUTRAL, GLYPH_GLSL, checkGlobe } from './draw.js';
 export {
   KIND, INSTANCE_BYTES, PARAM, PARAMS_NEUTRAL, COLOUR, VARIANT_CASING, VARIANT_ROUND, VARIANT_ORIENT,
+  VARIANT_PRISM_TOP, PRISM, PRISM_FLAT, PRISM_GABLE_X, PRISM_GABLE_Y, PRISM_HIPPED, PRISM_SHED, PRISM_PYRAMID, PRISM_COURTYARD,
   VARIANT_MATERIAL, MATERIAL, DISC_CASING, DISC_CANOPY_FIELD, VARIANT_FLOW, VARIANT_GLYPH_SHAPE, GLYPH,
+  VARIANT_DASH, VARIANT_STROKE, VARIANT_GRADIENT,
 } from './draw.js';
 
 // draw.js's glyph shapes and flow dash (GLYPH_GLSL, a small subset of GLSL written for this)
@@ -122,7 +148,7 @@ const GLYPH_WGSL = wgslOf(GLYPH_GLSL);
 
 const MAX_PAGES = 4;
 const FRAME_FLOATS = 52;   // struct Frame: 208 bytes
-const DRAW_FLOATS = 44;    // struct Draw: 176 bytes
+const DRAW_FLOATS = 64;    // struct Draw: 256 bytes
 
 // ---- WGSL ----
 
@@ -142,6 +168,11 @@ struct Draw {
   mode: vec4f,     // world: x vertex mode (0 sphere, 1 tube, 2 scaled-and-turned, 3 bent tube), y radius scale, z kind code
                    // screen: x mode (0 rectangle, 1 circle, 2 line, 3 run or image), w 1 for a run, 2 for an image
   shade: vec4f,    // x lit (0 or 1), y ambient, z specular, w rim
+  gsun: vec4f,     // GLOBE: xyz the unit direction toward the sun, w 1 on (0 off)
+  gcen: vec4f,     // GLOBE: the sphere's centre
+  gk: vec4f,       // GLOBE: the rgb factor at night and by day; the alpha factor at night and by day
+  gd: vec4f,       // GLOBE: the terminator's lo and hi, the Lambert share
+  glimb: vec4f,    // GLOBE: the limb's lo and hi; z 1 on (0 off)
 };
 @group(0) @binding(0) var<uniform> F: Frame;
 @group(0) @binding(1) var<uniform> D: Draw;
@@ -172,6 +203,7 @@ struct VOut {
   @location(6) ring: vec3f,    // draw.js's v_ring (picture: the centre in the target's pixels, here from the top)
   @location(7) mat: f32,       // the material (0 kind, 1 matte, 2 metal, 3 glow)
 ${shadow ? '  @location(8) ls: vec4f,      // the position in the light\'s clip space\n' : ''}  @location(9) sp: vec2f,      // draw.js's v_sp: a glyph's shape and half size in pixels; 16 and a flow's upper clamp
+  @location(10) glb: vec2f,    // draw.js's v_glb (GLOBE)
 };
 // Pixels per world unit at clip w.
 fn ppuAt(w: f32) -> f32 {
@@ -198,16 +230,51 @@ fn ppuAt(w: f32) -> f32 {
   var p: vec3f;
   var n: vec3f;
   let org = a.i_pos + D.offset.xyz;
-  if (mx < 0.5) {
+  let tri = mx > 3.5 && mx < 4.5;        // a TRIANGLE: pos, size and aux are its three corners
+  let rib = mx > 4.5;                    // a RIBBON line (5) or arc (6) (draw.js's RIBBON)
+  let arcm = (mx > 2.5 && mx < 3.5) || mx > 5.5;
+  var rC = vec3f(0.0);
+  var rD = vec3f(0.0);
+  var rHw = 0.0;
+  var rW0 = 1.0;
+  var rA = vec4f(0.0, 0.0, 0.0, 1.0);
+  var rB = vec4f(0.0, 0.0, 0.0, 1.0);
+  if (tri) {
+    let tb = a.i_size + D.offset.xyz;
+    let tc = a.i_aux + D.offset.xyz;
+    p = org * a.a_p.x + tb * a.a_p.y + tc * a.a_p.z;
+    let tn = cross(tb - org, tc - org);
+    let tl = length(tn);
+    n = vec3f(0.0, 0.0, 1.0);
+    if (tl > 1e-30) { n = tn / tl; }
+  } else if (mx < 0.5) {
     n = a.a_n;
     p = org + a.a_p * a.i_size.x;
   } else if (mx < 1.5 || mx > 2.5) {
     let d = a.i_aux - a.i_pos;
     // Along the axis: t in [0, 1] on the body; a cap's vertices lie beyond, by e radii.
-    let t = clamp(a.a_p.z, 0.0, 1.0);
+    var t = clamp(a.a_p.z, 0.0, 1.0);
+    if (rib && !arcm) {
+      // a ribbon line is cut where it crosses the near plane (clip z + w = 0)
+      let qa = F.vp * vec4f(org, 1.0);
+      let qb = F.vp * vec4f(org + d, 1.0);
+      let fa = qa.z + qa.w;
+      let fb = qb.z + qb.w;
+      var t0 = 0.0;
+      var t1 = 1.0;
+      if (fa < 0.0 && fb < 0.0) { t0 = 0.0; t1 = 0.0; }
+      else if (fa < 0.0) { t0 = fa / (fa - fb); }
+      else if (fb < 0.0) { t1 = fa / (fa - fb); }
+      t = mix(t0, t1, t);
+      rA = mix(qa, qb, t0);
+      rB = mix(qa, qb, t1);
+      rW0 = 0.5 * (rA.w + rB.w);
+    } else if (rib) {
+      rW0 = (F.vp * vec4f(org + 0.5 * d, 1.0)).w;
+    }
     var c0 = org + d * t;
     var dd = d;
-    if (mx > 2.5) {
+    if (arcm) {
       // An arc: the quadratic Bezier o -> ctrl -> o + d, ctrl from size[1] (up) and size[2] (across).
       let hz = vec3f(d.xy, 0.0);
       let hl = length(hz);
@@ -237,6 +304,21 @@ fn ppuAt(w: f32) -> f32 {
       fU = t;
       fLen = length(d);
     }
+    var fl = 0.0;
+    if (liney) { fl = select(D.params[6].x, D.params[5].y, bit0); }
+    if (rib) {
+      // laid out in pixels after the projection (below)
+      rC = c0;
+      rD = dd;
+      rHw = max(0.5 * abs(a.i_size.x), fl);
+      p = c0;
+      n = vec3f(0.0, 0.0, 1.0);
+      if (flow) {
+        let ext = select(0.5, rHw + 1.0, bit1);
+        fU += a.a_p.y * ext / max(fLen * ppuAt((F.vp * vec4f(c0, 1.0)).w), 1e-6);
+        fC = c0;
+      }
+    } else {
     let len = length(dd);
     var dn = vec3f(0.0, 0.0, 1.0);
     if (len > 1e-20) { dn = dd / len; }
@@ -247,8 +329,6 @@ fn ppuAt(w: f32) -> f32 {
     var r = a.i_size.x * D.mode.y;
     var e = 0.0;
     if (liney && bit1) { e = a.a_p.z - t; }
-    var fl = 0.0;
-    if (liney) { fl = select(D.params[6].x, D.params[5].y, bit0); }
     if (fl > 0.0) {
       // the street floor: at least this many pixels of half width, measured on the centre line
       r = max(r, fl / ppuAt((F.vp * vec4f(c0, 1.0)).w));
@@ -258,6 +338,7 @@ fn ppuAt(w: f32) -> f32 {
     if (flow) {
       fU += e * r / max(fLen, 1e-6);
       fC = c0;
+    }
     }
   } else if (bill) {
     // the camera's right and up from vp alone (draw.js says how)
@@ -282,6 +363,14 @@ fn ppuAt(w: f32) -> f32 {
     let c = cos(a.i_angle);
     let sn = sin(a.i_angle);
     let q = a.a_p * s;
+    var ln = a.a_n;
+    if (kc > 4.5 && kc < 5.5) {
+      let sm = max(max(abs(s.x), abs(s.y)), max(abs(s.z), 1e-20));
+      let us = s / sm;
+      let tn = a.a_n * vec3f(us.y * us.z, us.z * us.x, us.x * us.y);
+      let tnl = length(tn);
+      if (tnl > 1e-20) { ln = tn / tnl; }
+    }
     if (orient) {
       let al = length(a.i_aux);
       var ez = vec3f(0.0, 0.0, 1.0);
@@ -293,22 +382,29 @@ fn ppuAt(w: f32) -> f32 {
       let ex = c * x0 + sn * y0;
       let ey = cross(ez, ex);
       p = org + ex * q.x + ey * q.y + ez * q.z;
-      n = ex * a.a_n.x + ey * a.a_n.y + ez * a.a_n.z;
+      n = ex * ln.x + ey * ln.y + ez * ln.z;
     } else {
       p = org + vec3f(c * q.x - sn * q.y, sn * q.x + c * q.y, q.z);
-      n = vec3f(c * a.a_n.x - sn * a.a_n.y, sn * a.a_n.x + c * a.a_n.y, a.a_n.z);
+      n = vec3f(c * ln.x - sn * ln.y, sn * ln.x + c * ln.y, ln.z);
     }
   }
   o.n = n;
   o.v = normalize(F.eye.xyz - p * F.eye.w);
+  o.glb = vec2f(0.0);
+  if (D.gsun.w > 0.5) {
+    var gn = p - D.gcen.xyz;
+    let gl = length(gn);
+    if (gl > 1e-30) { gn = gn / gl; } else { gn = vec3f(0.0, 0.0, 1.0); }
+    o.glb = vec2f(dot(gn, D.gsun.xyz), dot(gn, o.v));
+  }
   let cm = vr >> 6u;
   let ramp = cm == 1u;
   let tint = cm == 2u;
-  let tube = (mx > 0.5 && mx < 1.5) || mx > 2.5;
+  let tube = (mx > 0.5 && mx < 1.5) || (mx > 2.5 && mx < 3.5) || rib;
   var rgb = a.i_color.rgb;
   var dens = 0.0;
   if (ramp) {
-    dens = clamp(select(select(a.i_aux.x, 0.0, orient), a.i_angle, tube), 0.0, 1.0);
+    dens = clamp(select(select(a.i_aux.x, 0.0, orient), a.i_angle, tube || tri), 0.0, 1.0);
     rgb = mix(D.params[1].rgb, D.params[2].rgb, dens);
   } else if (tint) {
     rgb = rgb * D.params[3].rgb;
@@ -329,7 +425,33 @@ fn ppuAt(w: f32) -> f32 {
     if (bit0) { am = D.params[6].z; }                                  // a disc in the casing class
     if (bit2) { fk = 1.0; }                                            // a disc with the canopy field
   }
-  let pos = F.vp * vec4f(p, 1.0);
+  var pos = F.vp * vec4f(p, 1.0);
+  var rq = vec3f(0.0);
+  var rH = 0.0;
+  if (rib) {
+    // RIBBON (draw.js's): moved in pixels across the line's direction on screen and beyond its ends;
+    // a line from its two projected ends, an arc from the derivative of the projection
+    let hv = 0.5 * F.view.xy;
+    let ext = select(0.5, rHw + 1.0, bit1);
+    var T: vec2f;
+    var along: f32;
+    if (arcm) {
+      let rd = F.vp * vec4f(rD, 0.0);
+      T = (rd.xy * pos.w - pos.xy * rd.w) * hv;
+      along = select(0.0, abs(a.a_p.y) * ext, bit1);
+    } else {
+      T = (rB.xy / rB.w - rA.xy / rA.w) * hv;
+      let L = length(T);
+      along = select(0.0, (a.a_p.z - 0.5) * L + a.a_p.y * ext, bit1);
+      rH = select(0.0, 0.5 * L, bit1);
+    }
+    let tl = length(T);
+    if (tl > 0.0) { T = T / tl; } else { T = vec2f(1.0, 0.0); }
+    let off = vec2f(-T.y, T.x) * (a.a_p.x * (rHw + 1.0)) + T * (a.a_p.y * ext);
+    pos = vec4f(pos.xy + off / hv * pos.w, pos.z, pos.w);
+    let wr = pos.w / max(abs(rW0), 1e-20);
+    rq = vec3f(a.a_p.x * (rHw + 1.0), along, 1.0) * wr;
+  }
 ${shadow ? '  o.ls = F.lvp * vec4f(p + n * F.shp.w, 1.0);\n' : ''}  o.mat = f32((vr >> 4u) & 3u);
   let ringR = D.params[7].w;
 ${zpass ? `  if (ringR > 0.0) {
@@ -366,6 +488,12 @@ ${zpass ? `  if (ringR > 0.0) {
     o.np = vec2f(fU * fN - ph, -ph);
     o.sp = vec2f(16.0, fN - ph);
     o.fp = vec3f(fLen * ppuAt((F.vp * vec4f(fC, 1.0)).w) / fN, 0.0, 0.0);
+  }
+  if (rib) {
+    o.n = rq;
+    o.fp.y = rHw;
+    o.fp.z = rH;
+    o.sp.x += 32.0;
   }
   // GL's clip z in [-w, w] to WebGPU's [0, w]: the same window depth.
   o.pos = vec4f(pos.x, pos.y, 0.5 * (pos.z + pos.w), pos.w);
@@ -418,13 +546,26 @@ fn litFraction(ls: vec4f, ndl: f32) -> f32 {
   return s * 0.25;
 }
 ` : ''}
-@fragment fn fs(i: VOut, @builtin(front_facing) ff: bool) -> @location(0) vec4f {
+fn fsBody(i: VOut, ff: bool) -> vec4f {
   // the ring, from this fragment's own position in the target
   var ring = 1.0;
   if (i.ring.z > 0.0) {
     ring = 1.0 - smoothstep(0.85, 1.0, length(min(abs(i.pos.xy - i.ring.xy) / i.ring.z, vec2f(8.0))));
   }
   let gk = floor(i.sp.x + 0.5);
+  if (gk > 31.5) {
+    // a RIBBON (draw.js's)
+    let rc = clamp(i.fp.y + 0.5 - length(vec2f(i.n.x / i.n.z, max(abs(i.n.y / i.n.z) - i.fp.z, 0.0))), 0.0, 1.0);
+    if (rc < 0.004) { discard; }
+    var rb = i.c.rgb;
+    var ra = 1.0;
+    if (gk > 47.5) {
+      let fl = hd_flow(clamp(i.np.x, i.np.y, i.sp.y), clamp(1.5 / max(i.fp.x, 0.001), 0.02, 0.25));
+      rb = mix(rb, vec3f(1.0), fl.x);
+      ra = fl.y;
+    }
+    return vec4f(rb * i.dim.rgb, i.c.a * i.dim.a * ring * ra * rc);
+  }
   if (gk > 0.5 && gk < 15.5) {
     let g = hd_glyphCov(gk, i.np, i.sp.y);
     let cov = max(g.x, g.y);
@@ -470,6 +611,26 @@ ${shadow ? `  var shf = 1.0;
   let flatc = base * mix(1.0 - strength, 1.0, shf);
   return vec4f(mix(flatc, shaded, D.shade.x) * i.dim.rgb, i.c.a * i.dim.a * ring * flowA);
 }
+// GLOBE (draw.js's), on what the mark's own drawing gave.
+fn globe(c0: vec4f, i: VOut) -> vec4f {
+  var c = c0;
+  if (D.gsun.w > 0.5) {
+    let day = smoothstep(D.gd.x, D.gd.y, i.glb.x);
+    c = vec4f(c.rgb * mix(D.gk.x, D.gk.y, day * mix(1.0, max(i.glb.x, 0.0), D.gd.z)), c.a);
+    var ga = mix(D.gk.z, D.gk.w, day);
+    if (D.glimb.z > 0.5) { ga = ga * smoothstep(D.glimb.x, D.glimb.y, i.glb.y); }
+    c = vec4f(c.rgb, c.a * ga);
+  }
+  return c;
+}
+@fragment fn fs(i: VOut, @builtin(front_facing) ff: bool) -> @location(0) vec4f {
+  return globe(fsBody(i, ff), i);
+}
+// BLEND 'multiply': 2 x destination x mix(0.5, source rgb, source alpha); the pipeline does the 2 x destination
+@fragment fn fsm(i: VOut, @builtin(front_facing) ff: bool) -> @location(0) vec4f {
+  let c = globe(fsBody(i, ff), i);
+  return vec4f(mix(vec3f(0.5), c.rgb, c.a), 1.0);
+}
 `;
 }
 
@@ -501,8 +662,8 @@ struct SOut {
   @location(4) page: f32,
   @location(5) c: vec4f,
   @location(6) fade: f32,
-  @location(7) k: vec3f,     // a glyph's ink, or the white a FLOW line's dashes go toward (both times DIM)
-  @location(8) fl: vec2f,    // a FLOW line: the upper clamp, pixels per dash cycle
+  @location(7) k: vec3f,     // a glyph's ink, or the white a FLOW line's dashes go toward, or a GRADIENT's inner colour (all times DIM)
+  @location(8) fl: vec2f,    // a FLOW line: the upper clamp, pixels per dash cycle; draw.js's v_fl for DASH, STROKE, GRADIENT
 };
 @vertex fn svs(a: VIn) -> SOut {
   var o: SOut;
@@ -512,6 +673,17 @@ struct SOut {
   let shape = f32(vr & 15u);
   let gly = sm > 0.5 && sm < 1.5 && a.i_meta.x > 9u && shape > 0.5;   // a glyph of shape 1..15
   let flow = sm > 1.5 && sm < 2.5 && (vr & 4u) != 0u;
+  // SCREEN SHAPES (draw.js's): round caps and a dash on a line, a stroke, a gradient on a disc
+  let lineM = sm > 1.5 && sm < 2.5;
+  let discM = sm > 0.5 && sm < 1.5 && a.i_meta.x == 4u;
+  let bit3 = (vr & 8u) != 0u;
+  let roundL = lineM && (vr & 2u) != 0u;
+  let dash = lineM && !flow && bit3 && a.i_size.y > 0.0;
+  let strk = (sm < 0.5 || discM) && bit3;
+  let grad = discM && !strk && (vr & 16u) != 0u;
+  var sw = 0.0;
+  if (strk) { sw = abs(select(a.i_size.y, a.i_aux.y, sm < 0.5)); }
+  var blen = 0.0;
   o.k = vec3f(0.0);
   o.fl = vec2f(0.0);
   var px: vec2f;
@@ -545,9 +717,14 @@ struct SOut {
       if (len > 1e-6) { ux = d / len; }
       c = org + 0.5 * d;
       hs = vec2f(0.5 * len, 0.5 * abs(a.i_size.x));
+      blen = len;
+      if (roundL) {
+        hs.x += hs.y;
+        r = hs.y;
+      }
     }
     r = clamp(r, 0.0, min(hs.x, hs.y));
-    let l = a.a_p.xy * 2.0 * (hs + 1.0);   // one pixel of margin for the antialiased edge
+    let l = a.a_p.xy * 2.0 * (hs + 1.0 + 0.5 * sw);   // one pixel of margin for the antialiased edge (and half a stroke)
     px = c + ux * l.x + vec2f(-ux.y, ux.x) * l.y;
     let inner = hs - r;
     o.a = l - inner;
@@ -564,24 +741,39 @@ struct SOut {
       var fN = 6.0;
       if (D.params[5].w > 0.0) { fN = D.params[5].w; }
       let ph = fract(D.params[5].z);
-      o.uv = vec2f((0.5 + l.x / max(2.0 * hs.x, 1e-6)) * fN - ph, -ph);
-      o.fl = vec2f(fN - ph, 2.0 * hs.x / fN);
+      o.uv = vec2f((0.5 + l.x / max(blen, 1e-6)) * fN - ph, -ph);
+      o.fl = vec2f(fN - ph, blen / fN);
       o.page = 16.0;
+    } else if (dash) {
+      o.uv = vec2f(a.i_size.y, select(a.i_size.y, a.i_size.z, a.i_size.z > 0.0));
+      o.fl = vec2f(0.5 * blen + a.i_aux.z, 0.0);
+      o.page = 17.0;
+    } else if (strk) {
+      o.fl = vec2f(0.5 * sw, 0.0);
+      o.page = 18.0;
+    } else if (grad) {
+      var f = a.i_size.yz;
+      var fl = length(f);
+      if (fl > 0.98 * hs.x) { f = f * (0.98 * hs.x / fl); fl = 0.98 * hs.x; }
+      o.uv = f;
+      o.fl = vec2f(clamp(a.i_pos.z, 0.0, 1.0), clamp(a.i_angle, 0.0, 0.98 * (hs.x - fl)));
+      o.page = 19.0;
     }
   }
   var rgb = a.i_color.rgb;
   if (sm < 2.5) {
     let cm = a.i_meta.w >> 6u;
-    if (cm == 1u) { rgb = mix(D.params[1].rgb, D.params[2].rgb, clamp(a.i_angle, 0.0, 1.0)); }
+    if (cm == 1u) { rgb = mix(D.params[1].rgb, D.params[2].rgb, select(clamp(a.i_angle, 0.0, 1.0), 0.0, grad)); }
     else if (cm == 2u) { rgb = rgb * D.params[3].rgb; }
   }
   o.c = vec4f(rgb * D.params[0].rgb, a.i_color.a);
   if (gly) { o.k = hd_ink(rgb) * D.params[0].rgb; } else if (flow) { o.k = D.params[0].rgb; }
+  else if (grad) { o.k = clamp(a.i_aux.xyz, vec3f(0.0), vec3f(1.0)) * D.params[0].rgb; }
   o.fade = D.params[0].w;
   o.pos = vec4f(px.x / F.view.x * 2.0 - 1.0, 1.0 - px.y / F.view.y * 2.0, 0.0, 1.0);
   return o;
 }
-@fragment fn sfs(i: SOut) -> @location(0) vec4f {
+fn sfsBody(i: SOut) -> vec4f {
   var cov: f32;
   if (D.mode.w > 1.5) {
     let im = textureSampleLevel(img, ismp, i.uv, 0.0);
@@ -598,14 +790,48 @@ struct SOut {
     return vec4f(mix(i.c.rgb, i.k, g.y), i.c.a * max(g.x, g.y) * i.fade);
   } else {
     let q = max(i.a, i.b);
-    let d = length(max(q, vec2f(0.0))) + min(max(q.x, q.y), 0.0) - i.r;
+    var d = length(max(q, vec2f(0.0))) + min(max(q.x, q.y), 0.0) - i.r;
+    if (i.page > 16.5 && i.page < 17.5) {
+      // DASH (draw.js's)
+      let l = 0.5 * (i.a - i.b);
+      let P = i.uv.x + i.uv.y;
+      let x = l.x + i.fl.x;
+      let u = x - P * floor(x / P);
+      let sd = min(max(-u, u - i.uv.x), P - u);
+      d = max(d, select(sd, length(vec2f(max(sd, 0.0), l.y)) - i.r, i.r > 0.0));
+    } else if (i.page > 17.5 && i.page < 18.5) {
+      d = abs(d) - i.fl.x;
+    }
     cov = clamp(0.5 - d, 0.0, 1.0);
-    if (i.page > 15.5) {
+    if (i.page > 15.5 && i.page < 16.5) {
       let fl = hd_flow(clamp(i.uv.x, i.uv.y, i.fl.x), clamp(1.5 / max(i.fl.y, 0.001), 0.02, 0.25));
       return vec4f(mix(i.c.rgb, i.k, fl.x), i.c.a * cov * i.fade * fl.y);
     }
+    if (i.page > 18.5) {
+      // GRADIENT (draw.js's)
+      let qf = (0.5 * (i.a - i.b) - i.uv) / i.r;
+      let e = -i.uv / i.r;
+      let r0 = i.fl.y / i.r;
+      let dr = 1.0 - r0;
+      let a = dot(e, e) - dr * dr;
+      let b = dot(qf, e) + r0 * dr;
+      let t = clamp((b - sqrt(max(b * b - a * (dot(qf, qf) - r0 * r0), 0.0))) / a, 0.0, 1.0);
+      let pc = mix(i.k * i.fl.x, i.c.rgb * i.c.a, t);
+      let pa = mix(i.fl.x, i.c.a, t);
+      var rgb = vec3f(0.0);
+      if (pa > 0.0) { rgb = pc / pa; }
+      return vec4f(rgb, pa * cov * i.fade);
+    }
   }
   return vec4f(i.c.rgb, i.c.a * cov * i.fade);
+}
+@fragment fn sfs(i: SOut) -> @location(0) vec4f {
+  return sfsBody(i);
+}
+// BLEND 'multiply' (see fsm)
+@fragment fn sfsm(i: SOut) -> @location(0) vec4f {
+  let c = sfsBody(i);
+  return vec4f(mix(vec3f(0.5), c.rgb, c.a), 1.0);
 }
 `;
 
@@ -727,6 +953,19 @@ function ribbonMesh(arc) {
   return { v, ix };
 }
 
+// A RIBBON's mesh (RIBBON at the top): `segs` body segments of a strip, a cross-section at each
+// t = i / segs and one beyond each end. x is the side (-1, +1), y the end (-1 beyond t = 0, +1
+// beyond t = 1, 0 on the body), z the place t; the vertex stage lays it out in pixels. segs 0 is
+// a LINE's: its two ends alone, 4 vertices and 2 triangles. An arc's (segs 16) is 38 and 36.
+function pixelRibbonMesh(segs) {
+  const v = [], ix = [], cs = [[0, -1]];
+  for (let i = 0; segs > 0 && i <= segs; i++) cs.push([i / segs, 0]);
+  cs.push([1, 1]);
+  for (const [t, e] of cs) v.push(-1, e, t, 0, 0, 1, 1, e, t, 0, 0, 1);
+  for (let i = 0; i + 1 < cs.length; i++) { const a = 2 * i; ix.push(a, a + 1, a + 3, a, a + 3, a + 2); }
+  return { v, ix };
+}
+
 function boxMesh() {
   const faces = [
     [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]],
@@ -751,11 +990,120 @@ function boxMesh() {
   return { v, ix };
 }
 
+function polyMesh(faces) {
+  const v = [], ix = [];
+  for (const f of faces) {
+    let nx = 0, ny = 0, nz = 0;
+    for (let i = 0; i < f.length; i++) {
+      const a = f[i], b = f[(i + 1) % f.length];
+      nx += (a[1] - b[1]) * (a[2] + b[2]);
+      ny += (a[2] - b[2]) * (a[0] + b[0]);
+      nz += (a[0] - b[0]) * (a[1] + b[1]);
+    }
+    const l = Math.hypot(nx, ny, nz) || 1;
+    nx /= l; ny /= l; nz /= l;
+    const k = v.length / 6;
+    for (const p of f) v.push(p[0], p[1], p[2], nx, ny, nz);
+    for (let i = 1; i + 1 < f.length; i++) ix.push(k, k + i, k + i + 1);
+  }
+  return { v, ix };
+}
+
+function prismGableXMesh() {
+  const a = [-0.5, -0.5, 0], b = [0.5, -0.5, 0], c = [0.5, 0.5, 0], d = [-0.5, 0.5, 0];
+  const r0 = [-0.5, 0, 1], r1 = [0.5, 0, 1];
+  return polyMesh([
+    [a, d, c, b],
+    [a, b, r1, r0],
+    [c, d, r0, r1],
+    [d, a, r0],
+    [b, c, r1],
+  ]);
+}
+
+function prismGableYMesh() {
+  const a = [-0.5, -0.5, 0], b = [0.5, -0.5, 0], c = [0.5, 0.5, 0], d = [-0.5, 0.5, 0];
+  const r0 = [0, -0.5, 1], r1 = [0, 0.5, 1];
+  return polyMesh([
+    [a, d, c, b],
+    [b, c, r1, r0],
+    [d, a, r0, r1],
+    [a, b, r0],
+    [c, d, r1],
+  ]);
+}
+
+function prismHippedMesh() {
+  const a = [-0.5, -0.5, 0], b = [0.5, -0.5, 0], c = [0.5, 0.5, 0], d = [-0.5, 0.5, 0];
+  const r0 = [-0.28, 0, 1], r1 = [0.28, 0, 1];
+  return polyMesh([
+    [a, d, c, b],
+    [a, b, r1, r0],
+    [c, d, r0, r1],
+    [b, c, r1],
+    [d, a, r0],
+  ]);
+}
+
+function prismShedMesh() {
+  const a = [-0.5, -0.5, 0], b = [0.5, -0.5, 0], c = [0.5, 0.5, 0], d = [-0.5, 0.5, 0];
+  const e = [-0.5, -0.5, 0.15], f = [0.5, -0.5, 0.15], g = [0.5, 0.5, 1], h = [-0.5, 0.5, 1];
+  return polyMesh([
+    [a, d, c, b],
+    [e, f, g, h],
+    [a, b, f, e],
+    [c, d, h, g],
+    [b, c, g, f],
+    [d, a, e, h],
+  ]);
+}
+
+function prismPyramidMesh() {
+  const a = [-0.5, -0.5, 0], b = [0.5, -0.5, 0], c = [0.5, 0.5, 0], d = [-0.5, 0.5, 0];
+  const p = [0, 0, 1];
+  return polyMesh([
+    [a, d, c, b],
+    [a, b, p],
+    [b, c, p],
+    [c, d, p],
+    [d, a, p],
+  ]);
+}
+
+function prismCourtyardMesh() {
+  const r = 0.32, h = 0.3;
+  const a0 = [-0.5, -0.5, 0], b0 = [0.5, -0.5, 0], c0 = [0.5, 0.5, 0], d0 = [-0.5, 0.5, 0];
+  const a1 = [-0.5, -0.5, 1], b1 = [0.5, -0.5, 1], c1 = [0.5, 0.5, 1], d1 = [-0.5, 0.5, 1];
+  const i0 = [-r, -r, h], j0 = [r, -r, h], k0 = [r, r, h], l0 = [-r, r, h];
+  const i1 = [-r, -r, 1], j1 = [r, -r, 1], k1 = [r, r, 1], l1 = [-r, r, 1];
+  return polyMesh([
+    [a0, d0, c0, b0],
+    [a0, b0, b1, a1],
+    [b0, c0, c1, b1],
+    [c0, d0, d1, c1],
+    [d0, a0, a1, d1],
+    [a1, b1, j1, i1],
+    [b1, c1, k1, j1],
+    [c1, d1, l1, k1],
+    [d1, a1, i1, l1],
+    [i1, j1, j0, i0],
+    [j1, k1, k0, j0],
+    [k1, l1, l0, k0],
+    [l1, i1, i0, l0],
+    [i0, j0, k0, l0],
+  ]);
+}
+
 function quadMesh() {
   return {
     v: [-0.5, -0.5, 0, 0, 0, 1, 0.5, -0.5, 0, 0, 0, 1, 0.5, 0.5, 0, 0, 0, 1, -0.5, 0.5, 0, 0, 0, 1],
     ix: [0, 1, 2, 0, 2, 3],
   };
+}
+
+// A TRIANGLE's mesh: three vertices whose positions are barycentric weights of the record's corners.
+function triMesh() {
+  return { v: [1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1], ix: [0, 1, 2] };
 }
 
 function discMesh(sides) {
@@ -768,9 +1116,12 @@ function discMesh(sides) {
   return { v, ix };
 }
 
-// Slots as in draw.js: index = kind; 11 and 12 the coarse sphere and rod, 13 and 14 the flat line and arc.
-const KIND_CODE = [0, 1, 3, 3, 4, 5, 5, 0, 0, 2, 6, 0, 0, 3, 3];
-const SLOT_COARSE_SPHERE = 11, SLOT_COARSE_ROD = 12, SLOT_FLAT_LINE = 13, SLOT_FLAT_ARC = 14, N_SLOT = 15;
+// Slots as in draw.js: index = kind; 11 and 12 the coarse sphere and rod, 13 and 14 the flat line and arc, 16..21 prism tops 1..6,
+// 22 and 23 draw.js's RIBBON line and arc.
+const KIND_CODE = [0, 1, 3, 3, 4, 5, 5, 0, 0, 2, 6, 0, 0, 3, 3, 0, 5, 5, 5, 5, 5, 5, 3, 3];
+const SLOT_COARSE_SPHERE = 11, SLOT_COARSE_ROD = 12, SLOT_FLAT_LINE = 13, SLOT_FLAT_ARC = 14, SLOT_TRIANGLE = 15, SLOT_PRISM_BASE = 16, N_SLOT = 24;
+const SLOT_RIBBON_LINE = 22, SLOT_RIBBON_ARC = 23;
+const N_KIND = 14;      // instance buffers by kind, 1..13
 
 const MESH_LAYOUT = {
   arrayStride: 24, stepMode: 'vertex',
@@ -860,14 +1211,29 @@ export async function createDrawerWebGPU(device, options) {
     color: { srcFactor: 'src-alpha', dstFactor: 'one-minus-src-alpha', operation: 'add' },
     alpha: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha', operation: 'add' },
   };
-  function worldDesc(shadow, cull, depthOn) {
+  // blend: 'add' (draw.js's BLEND): colour + source rgb times source alpha; the alpha kept.
+  const BLEND_ADD = {
+    color: { srcFactor: 'src-alpha', dstFactor: 'one', operation: 'add' },
+    alpha: { srcFactor: 'zero', dstFactor: 'one', operation: 'add' },
+  };
+  // blend: 'multiply' (draw.js's BLEND): destination x source + source x destination, the fragment
+  // stage's output being mix(0.5, rgb, alpha) (entry points fsm, sfsm); the alpha kept.
+  const BLEND_MUL = {
+    color: { srcFactor: 'dst', dstFactor: 'src', operation: 'add' },
+    alpha: { srcFactor: 'zero', dstFactor: 'one', operation: 'add' },
+  };
+  const BLENDS = [BLEND, BLEND_ADD, BLEND_MUL], BLEND_NAME = ['', ' add', ' multiply'];
+  // add: the batch's blend, 0 'alpha', 1 'add', 2 'multiply'
+  function worldDesc(shadow, cull, depthOn, add) {
+    add = add | 0;
     return {
-      label: 'holon-draw world' + (shadow ? '+shadow' : '') + (cull ? ' cull' : '') + (depthOn ? '' : ' nodepth'),
+      label: 'holon-draw world' + (shadow ? '+shadow' : '') + (cull ? ' cull' : '') + (depthOn ? '' : ' nodepth') + BLEND_NAME[add],
       layout: shadow ? plWorldS : plWorld,
       vertex: { module: shadow ? mWorldS : mWorld, entryPoint: 'vs', buffers: [MESH_LAYOUT, INSTANCE_LAYOUT] },
-      fragment: { module: shadow ? mWorldS : mWorld, entryPoint: 'fs', targets: [{ format, blend: BLEND }] },
+      fragment: { module: shadow ? mWorldS : mWorld, entryPoint: add === 2 ? 'fsm' : 'fs', targets: [{ format, blend: BLENDS[add] }] },
       primitive: { topology: 'triangle-list', frontFace: 'ccw', cullMode: cull ? 'back' : 'none' },
-      depthStencil: { format: depthFormat, depthWriteEnabled: depthOn, depthCompare: depthOn ? 'less-equal' : 'always' },
+      // an additive or multiplying batch writes no depth
+      depthStencil: { format: depthFormat, depthWriteEnabled: depthOn && !add, depthCompare: depthOn ? 'less-equal' : 'always' },
       multisample: { count: sampleCount },
     };
   }
@@ -883,26 +1249,28 @@ export async function createDrawerWebGPU(device, options) {
   }
   // Pipelines by key; the four without shadows are made now, the shadow ones on first use.
   const pipes = new Map();
-  const key = (shadow, cull, depthOn) => (shadow ? 4 : 0) | (cull ? 2 : 0) | (depthOn ? 1 : 0);
+  const key = (shadow, cull, depthOn, add) => ((add | 0) << 3) | (shadow ? 4 : 0) | (cull ? 2 : 0) | (depthOn ? 1 : 0);
   const made = await Promise.all([[false, false], [false, true], [true, false], [true, true]].map(([c, d]) => device.createRenderPipelineAsync(worldDesc(false, c, d))));
   pipes.set(key(false, false, false), made[0]); pipes.set(key(false, false, true), made[1]);
   pipes.set(key(false, true, false), made[2]); pipes.set(key(false, true, true), made[3]);
-  function worldPipe(shadow, cull, depthOn) {
-    const k = key(shadow, cull, depthOn);
+  function worldPipe(shadow, cull, depthOn, add) {
+    const k = key(shadow, cull, depthOn, add);
     let p = pipes.get(k);
-    if (!p) { p = device.createRenderPipeline(worldDesc(shadow, cull, depthOn)); pipes.set(k, p); }
+    if (!p) { p = device.createRenderPipeline(worldDesc(shadow, cull, depthOn, add)); pipes.set(k, p); }
     return p;
   }
   let zPipes = null;
-  const screenPipe = await device.createRenderPipelineAsync({
-    label: 'holon-draw screen',
+  const screenDesc = (add) => ({
+    label: 'holon-draw screen' + BLEND_NAME[add | 0],
     layout: plScreen,
     vertex: { module: mScreen, entryPoint: 'svs', buffers: [MESH_LAYOUT, INSTANCE_LAYOUT] },
-    fragment: { module: mScreen, entryPoint: 'sfs', targets: [{ format, blend: BLEND }] },
+    fragment: { module: mScreen, entryPoint: (add | 0) === 2 ? 'sfsm' : 'sfs', targets: [{ format, blend: BLENDS[add | 0] }] },
     primitive: { topology: 'triangle-list', cullMode: 'none' },
     depthStencil: { format: depthFormat, depthWriteEnabled: false, depthCompare: 'always' },
     multisample: { count: sampleCount },
   });
+  const screenPipe = await device.createRenderPipelineAsync(screenDesc(false));
+  const screenPipes = [screenPipe, null, null];   // by blend; 'add' and 'multiply' made on first use
 
   // Meshes.
   const owned = [];   // buffers and textures destroy() frees
@@ -928,8 +1296,20 @@ export async function createDrawerWebGPU(device, options) {
   const mArc = mesh(arcCapsuleMesh(8, 3, 16));
   const mArcRibbon = mesh(arcRibbonMesh(10, 16));
   const mBox = mesh(boxMesh());
+  const mPrisms = [
+    mBox,
+    mesh(prismGableXMesh()),
+    mesh(prismGableYMesh()),
+    mesh(prismHippedMesh()),
+    mesh(prismShedMesh()),
+    mesh(prismPyramidMesh()),
+    mesh(prismCourtyardMesh()),
+  ];
   const mQuad = mesh(quadMesh());
   const mDisc = mesh(discMesh(24));
+  const mTri = mesh(triMesh());
+  const mRibLine = mesh(pixelRibbonMesh(0));
+  const mRibArc = mesh(pixelRibbonMesh(16));
 
   const slots = new Array(N_SLOT).fill(null);
   const slot = (i, kind, m, mx, my, lit, spec, rim, cull) => {
@@ -949,6 +1329,19 @@ export async function createDrawerWebGPU(device, options) {
   slot(SLOT_COARSE_ROD, KIND.ROD, mRodCoarse, 1, 1, 1, 0.18, 0.08, true);
   slot(SLOT_FLAT_LINE, KIND.LINE, mRibbon, 1, 0.5, 0, 0, 0, false);
   slot(SLOT_FLAT_ARC, KIND.ARC, mArcRibbon, 3, 0.5, 0, 0, 0, false);
+  slot(SLOT_TRIANGLE, KIND.TRIANGLE, mTri, 4, 0, 0, 0, 0, false);
+  slot(SLOT_RIBBON_LINE, KIND.LINE, mRibLine, 5, 0.5, 0, 0, 0, false);
+  slot(SLOT_RIBBON_ARC, KIND.ARC, mRibArc, 6, 0.5, 0, 0, 0, false);
+  for (let t = 1; t <= 6; t++) slot(SLOT_PRISM_BASE + t - 1, KIND.PRISM, mPrisms[t], 2, 0, 1, 0.05, 0, true);
+  const PRISM_SLOTS = [
+    slots[KIND.PRISM],
+    slots[SLOT_PRISM_BASE],
+    slots[SLOT_PRISM_BASE + 1],
+    slots[SLOT_PRISM_BASE + 2],
+    slots[SLOT_PRISM_BASE + 3],
+    slots[SLOT_PRISM_BASE + 4],
+    slots[SLOT_PRISM_BASE + 5],
+  ];
 
   const sslots = new Array(12).fill(null);
   sslots[KIND.QUAD] = { kind: KIND.QUAD, smode: 0 };
@@ -993,10 +1386,10 @@ export async function createDrawerWebGPU(device, options) {
 
   // One instance buffer per kind, grown as needed and reused. Within one draw() every batch
   // of a kind is written at its own offset in that buffer, as in draw.js.
-  const instBuf = new Array(13).fill(null);
-  const instCap = new Int32Array(13);
-  const need = new Int32Array(13);
-  const cursor = new Int32Array(13);
+  const instBuf = new Array(N_KIND).fill(null);
+  const instCap = new Int32Array(N_KIND);
+  const need = new Int32Array(N_KIND);
+  const cursor = new Int32Array(N_KIND);
 
   // Uniforms: [main frame][shadow frame][one Draw per draw call], each slot `align` bytes.
   let ubuf = null, ucap = 0, uniBG = null;
@@ -1053,6 +1446,39 @@ export async function createDrawerWebGPU(device, options) {
   const light = new Float32Array(3);
   const lvp = new Float32Array(16);
   let wAt = new Int32Array(64);
+  let wSlot = new Array(64).fill(null);
+  let wSlices = new Array(64).fill(null);
+  let wBuf = new Array(64).fill(null);
+  let prismScratch = new Uint8Array(0);
+  const prismTop = (v) => { const t = v & 7; return t < 7 ? t : 0; };
+  const bytesOf = (b) => b instanceof Uint8Array ? b : new Uint8Array(b.buffer, b.byteOffset, b.byteLength);
+  const ensurePrismScratch = (len) => {
+    if (prismScratch.byteLength < len) prismScratch = new Uint8Array(len);
+    return prismScratch;
+  };
+  const popcount7 = (m) => {
+    let c = 0;
+    for (let t = 0; t < 7; t++) if (m & (1 << t)) c++;
+    return c;
+  };
+  const packPrismBuckets = (src, firstByte, count, out, outOff, slices) => {
+    const counts = [0, 0, 0, 0, 0, 0, 0];
+    for (let j = 0; j < count; j++) counts[prismTop(src[firstByte + j * INSTANCE_BYTES + 51])]++;
+    const offs = new Int32Array(7);
+    let curOff = outOff;
+    for (let t = 0; t < 7; t++) {
+      if (counts[t] === 0) continue;
+      offs[t] = curOff;
+      slices.push({ slot: PRISM_SLOTS[t], top: t, off: curOff, count: counts[t] });
+      curOff += counts[t] * INSTANCE_BYTES;
+    }
+    for (let j = 0; j < count; j++) {
+      const o = firstByte + j * INSTANCE_BYTES;
+      const t = prismTop(src[o + 51]);
+      out.set(src.subarray(o, o + INSTANCE_BYTES), offs[t]);
+      offs[t] += INSTANCE_BYTES;
+    }
+  };
   const inv = new Float64Array(16);
   const st = { drawCalls: 0, instances: 0, bytesUploaded: 0, paramUploads: 0, uniformBytes: 0, missingImages: 0, residentBuffers: 0, residentBytes: 0 };
   let dead = false;
@@ -1071,10 +1497,14 @@ export async function createDrawerWebGPU(device, options) {
       inv[0] = 0; inv[1] = 0; inv[2] = 1; inv[3] = 0;
       return;
     }
-    let x = -(a31 * b05 - a32 * b04 + a33 * b03) / det;
-    let y = -(a32 * b02 - a30 * b05 - a33 * b01) / det;
+    // CORRECTION 2026-11-23: these were elements 2, 6, 10 and 14 (the inverse's third ROW), which is the
+    // preimage only when that row equals the column. It does not for a camera that turns: the eye was wrong
+    // for every perspective and turned orthographic vp tried (tools/eye_check.mjs), 8.6 degrees off at the CEWP
+    // twin's globe view, where the GLOBE limb found it. Specular and rim read this eye (v_v).
+    let x = -(a10 * b10 - a11 * b08 + a13 * b06) / det;
+    let y = -(a01 * b08 - a00 * b10 - a03 * b06) / det;
     let z = -(a30 * b04 - a31 * b02 + a33 * b00) / det;
-    let w = -(a31 * b01 - a30 * b03 - a32 * b00) / det;
+    let w = -(a21 * b02 - a20 * b04 - a23 * b00) / det;
     let s = Math.max(Math.abs(x), Math.abs(y), Math.abs(z), Math.abs(w));
     if (!(s > 0) || !isFinite(s)) { x = 0; y = 0; z = 1; w = 0; s = 1; }
     if (Math.abs(w) > 1e-12 * s) s = w; else { w = 0; s = Math.hypot(x, y, z) || 1; }
@@ -1083,9 +1513,14 @@ export async function createDrawerWebGPU(device, options) {
 
   function slotOf(b) {
     const k = b.kind | 0;
-    if (k < 1 || k > 12) return null;
-    if (b.screen === true) return sslots[k];
+    if (k < 1 || k > 13) return null;
+    if (b.screen === true) return sslots[k] || null;
+    if (k === KIND.TRIANGLE) return slots[SLOT_TRIANGLE];
     if (k > 10) return null;
+    if (b.ribbon === true) {
+      if (k === KIND.LINE) return slots[SLOT_RIBBON_LINE];
+      if (k === KIND.ARC) return slots[SLOT_RIBBON_ARC];
+    }
     if (flat) {
       if (k === KIND.LINE) return slots[SLOT_FLAT_LINE];
       if (k === KIND.ARC) return slots[SLOT_FLAT_ARC];
@@ -1115,20 +1550,23 @@ export async function createDrawerWebGPU(device, options) {
     lvp[15] = 1;
   }
 
-  // Upload one batch at its kind's cursor, as it is; its offset in that kind's buffer.
-  function upload(b, k, len) {
+  // Upload bytes at `k`'s cursor, as they are; its offset in that kind's buffer.
+  function uploadBytes(bytes, k, len) {
     const at = cursor[k];
     cursor[k] = at + len;
-    const bytes = b.bytes;
     device.queue.writeBuffer(instBuf[k], at, bytes.buffer, bytes.byteOffset, len);
     st.bytesUploaded += len;
     return at;
   }
+  function upload(b, k, len) {
+    return uploadBytes(b.bytes, k, len);
+  }
 
   // ---- resident buffers (draw.js's RESIDENT BUFFERS) ----
-  // handles[h]: { buf (GPUBuffer), cap (bytes allocated), size (bytes of records now) }
+  // handles[h]: { buf (GPUBuffer), cap (bytes allocated), size (bytes of records now), prismTop, prismTops, prismRaw, prismCache }
   const handles = [null];
   const freeHandles = [];
+  const PRISM_CACHE_CAP = 256;
   function handleOf(h, what) {
     const r = typeof h === 'number' ? handles[h] : undefined;
     if (!r) throw new Error('holon-draw: ' + what + ': no resident buffer with handle ' + h);
@@ -1146,11 +1584,68 @@ export async function createDrawerWebGPU(device, options) {
   function write(buf, bytes) {
     if (bytes.byteLength > 0) device.queue.writeBuffer(buf, 0, bytes.buffer, bytes.byteOffset, bytes.byteLength);
   }
+  function scanPrism(r, bytes) {
+    const ub = bytesOf(bytes);
+    const n = ub.byteLength / INSTANCE_BYTES;
+    let firstTop = -1, mixed = false;
+    for (let j = 0; j < n; j++) {
+      const o = j * INSTANCE_BYTES;
+      const k = ub[o + 48];
+      if (k === KIND.PRISM || k === 0) {
+        const t = prismTop(ub[o + 51]);
+        if (firstTop < 0) firstTop = t;
+        else if (t !== firstTop) { mixed = true; break; }
+      }
+    }
+    if (!mixed) {
+      r.prismTop = firstTop > 0 ? firstTop : 0;
+      r.prismTops = null;
+      r.prismRaw = null;
+    } else {
+      const tops = new Uint8Array(n);
+      for (let j = 0; j < n; j++) tops[j] = prismTop(ub[j * INSTANCE_BYTES + 51]);
+      r.prismTop = -1;
+      r.prismTops = tops;
+      r.prismRaw = ub.slice();
+    }
+  }
+  function clearPrismCache(r) {
+    if (!r.prismCache) return;
+    for (const e of r.prismCache.values()) if (e.buf) e.buf.destroy();
+    r.prismCache.clear();
+  }
+  function residentPrismPlan(r, first, c, transientPrism) {
+    if (!r.prismCache) r.prismCache = new Map();
+    const key = first + ':' + c;
+    let e = r.prismCache.get(key);
+    if (e) return e;
+    const t0 = r.prismTops[first];
+    let mixed = false;
+    for (let j = 1; j < c; j++) {
+      if (r.prismTops[first + j] !== t0) { mixed = true; break; }
+    }
+    if (!mixed) {
+      e = { slot: PRISM_SLOTS[t0] };
+    } else {
+      const packed = new Uint8Array(c * INSTANCE_BYTES);
+      const slices = [];
+      packPrismBuckets(r.prismRaw, first * INSTANCE_BYTES, c, packed, 0, slices);
+      const buf = residentBuffer(packed.byteLength);
+      write(buf, packed);
+      e = { buf, slices };
+      if (r.prismCache.size < PRISM_CACHE_CAP) r.prismCache.set(key, e);
+      else transientPrism.push(e);
+      return e;
+    }
+    if (r.prismCache.size < PRISM_CACHE_CAP) r.prismCache.set(key, e);
+    return e;
+  }
   function resident(bytes) {
     if (dead) throw new Error('holon-draw: resident() after destroy()');
     recordBytes(bytes, 'resident()');
-    const r = { buf: residentBuffer(bytes.byteLength), cap: bytes.byteLength, size: bytes.byteLength };
+    const r = { buf: residentBuffer(bytes.byteLength), cap: bytes.byteLength, size: bytes.byteLength, prismTop: 0, prismTops: null, prismRaw: null, prismCache: null };
     write(r.buf, bytes);
+    scanPrism(r, bytes);
     const h = freeHandles.length ? freeHandles.pop() : handles.length;
     handles[h] = r;
     st.residentBuffers++;
@@ -1161,6 +1656,7 @@ export async function createDrawerWebGPU(device, options) {
     if (dead) throw new Error('holon-draw: update() after destroy()');
     const r = handleOf(h, 'update()');
     recordBytes(bytes, 'update()');
+    clearPrismCache(r);
     if (bytes.byteLength > r.cap) {
       r.buf.destroy();
       r.buf = residentBuffer(bytes.byteLength);
@@ -1169,9 +1665,11 @@ export async function createDrawerWebGPU(device, options) {
     }
     write(r.buf, bytes);
     r.size = bytes.byteLength;
+    scanPrism(r, bytes);
   }
   function release(h) {
     const r = handleOf(h, 'release()');
+    clearPrismCache(r);
     r.buf.destroy();
     handles[h] = null;
     freeHandles.push(h);
@@ -1181,7 +1679,7 @@ export async function createDrawerWebGPU(device, options) {
 
   // Write a Draw slot; returns its byte offset. `cmpParams` counts what draw.js would upload.
   let uNext = 0;
-  function drawSlot(params, o, mx, my, kc, sw, shade0, shade1, shade2, shade3) {
+  function drawSlot(params, o, mx, my, kc, sw, shade0, shade1, shade2, shade3, g) {
     const base = uNext * alignF;
     uNext++;
     const src = params || PARAMS_NEUTRAL;
@@ -1195,6 +1693,17 @@ export async function createDrawerWebGPU(device, options) {
     ustage[base + 32] = o ? o[0] : 0; ustage[base + 33] = o ? o[1] : 0; ustage[base + 34] = o ? o[2] : 0; ustage[base + 35] = 0;
     ustage[base + 36] = mx; ustage[base + 37] = my; ustage[base + 38] = kc; ustage[base + 39] = sw;
     ustage[base + 40] = shade0; ustage[base + 41] = shade1; ustage[base + 42] = shade2; ustage[base + 43] = shade3;
+    // GLOBE (draw.js's setGlobe): gsun, gcen, gk, gd, glimb
+    if (g) {
+      const sn = g.sun, sl = Math.hypot(sn[0], sn[1], sn[2]), c = g.centre, d = g.day, r = g.rgb, a = g.alpha, l = g.limb;
+      ustage[base + 44] = sn[0] / sl; ustage[base + 45] = sn[1] / sl; ustage[base + 46] = sn[2] / sl; ustage[base + 47] = 1;
+      ustage[base + 48] = c ? c[0] : 0; ustage[base + 49] = c ? c[1] : 0; ustage[base + 50] = c ? c[2] : 0; ustage[base + 51] = 0;
+      ustage[base + 52] = r ? r[0] : 1; ustage[base + 53] = r ? r[1] : 1; ustage[base + 54] = a ? a[0] : 1; ustage[base + 55] = a ? a[1] : 1;
+      ustage[base + 56] = d ? d[0] : -0.1; ustage[base + 57] = d ? d[1] : 0.1; ustage[base + 58] = g.lambert > 0 ? Math.min(1, +g.lambert) : 0; ustage[base + 59] = 0;
+      ustage[base + 60] = l ? l[0] : 0; ustage[base + 61] = l ? l[1] : 0; ustage[base + 62] = l ? 1 : 0; ustage[base + 63] = 0;
+    } else {
+      for (let k = 44; k < 64; k++) ustage[base + k] = 0;
+    }
     return base * 4;
   }
   // m: the frame's vp; m2: what F.lvp holds (the light's in the picture, the camera's in the shadow pass)
@@ -1211,6 +1720,25 @@ export async function createDrawerWebGPU(device, options) {
   const eyeL = new Float64Array(4);
   const dynOff = [0, 0];
 
+  // draw.js's checkBatch: the per-batch fields of BATCH MATRIX and BLEND, and what is refused.
+  function checkBatch(b, i, vp, wantShadow) {
+    const bl = b.blend;
+    if (bl !== undefined && bl !== 'alpha' && bl !== 'add' && bl !== 'multiply') {
+      throw new Error('holon-draw: batch ' + i + ' has blend ' + JSON.stringify(bl) + ': a batch\'s blend is \'alpha\' (the default), \'add\' or \'multiply\'');
+    }
+    if (b.screen === true) return;
+    checkGlobe(b.globe, i, wantShadow);
+    const m = b.vp;
+    if (m !== undefined && m !== null) {
+      if (!(m.length >= 16)) throw new Error('holon-draw: batch ' + i + ' has a `vp` that is not a 4x4 matrix (16 numbers, column-major)');
+      if (wantShadow) {
+        throw new Error('holon-draw: batch ' + i + ' has its own `vp` and this draw() asks for shadows (opts.shadow): a shadow map is drawn from one light over one world, and a batch with its own matrix is in its own space. Draw such batches in a draw() without opts.shadow');
+      }
+    } else if (!vp) {
+      throw new Error('holon-draw: batch ' + i + ' is a world batch with no `vp` of its own, and draw() was given no vp');
+    }
+  }
+
   /**
    * @param {Array} batches as draw.js takes them
    * @param {Float32Array} vp column-major, 16, GL clip convention (world batches only)
@@ -1221,16 +1749,19 @@ export async function createDrawerWebGPU(device, options) {
     if (!opts || !opts.target) throw new Error('holon-draw webgpu: opts.target (a GPUTexture or GPUTextureView) is required');
     st.drawCalls = 0; st.instances = 0; st.bytesUploaded = 0; st.paramUploads = 0; st.uniformBytes = 0; st.missingImages = 0;
     flat = opts.flatLines === true || (opts.flatLines !== false && opts.depthTest === false);
+    const wantShadow = !!(opts.shadow && opts.shadow.center && opts.shadow.radius > 0);
     const nb = batches.length;
 
-    // Pass 1: bytes needed per kind; how many world and screen batches there are.
+    // Pass 1: bytes needed per kind; how many world and screen batches (and world sub-draws) there are.
     need.fill(0);
-    let nWorld = 0, nScreen = 0;
+    let nWorld = 0, nWorldDraws = 0, nScreen = 0;
     for (let i = 0; i < nb; i++) {
       const b = batches[i], c = b.count | 0;
       if (c <= 0) continue;
       const s = slotOf(b);
       if (!s) continue;
+      checkBatch(b, i, vp, wantShadow);
+      let draws = 1;
       if (b.handle !== undefined) {
         const r = handleOf(b.handle, 'batch ' + i), first = b.first === undefined ? 0 : b.first;
         if (first !== (first | 0) || first < 0 || (first + c) * INSTANCE_BYTES > r.size) {
@@ -1239,13 +1770,24 @@ export async function createDrawerWebGPU(device, options) {
         if (s.image && !(b.slot === (b.slot | 0) && b.slot >= 0 && b.slot <= 255)) {
           throw new Error('holon-draw: batch ' + i + ' is a resident image batch: it needs `slot` (0..255), since its first record is not in hand');
         }
+        if (b.screen !== true && s.kind === KIND.PRISM && r.prismTop < 0) {
+          let mask = 0;
+          for (let j = 0; j < c; j++) mask |= 1 << r.prismTops[first + j];
+          draws = popcount7(mask);
+        }
       } else {
         if (b.bytes.byteLength < c * INSTANCE_BYTES) {
           throw new Error('holon-draw: batch ' + i + ' (kind ' + b.kind + ') has ' + b.bytes.byteLength + ' bytes for ' + c + ' records of ' + INSTANCE_BYTES);
         }
         need[s.kind] += c * INSTANCE_BYTES;
+        if (b.screen !== true && s.kind === KIND.PRISM) {
+          const ub = bytesOf(b.bytes);
+          let mask = 0;
+          for (let j = 0; j < c; j++) mask |= 1 << prismTop(ub[j * INSTANCE_BYTES + 51]);
+          draws = popcount7(mask);
+        }
       }
-      if (b.screen === true) nScreen++; else nWorld++;
+      if (b.screen === true) nScreen++; else { nWorld++; nWorldDraws += draws; }
     }
     const clear = opts.clear;
     if (nWorld + nScreen === 0 && !clear) return;
@@ -1261,7 +1803,7 @@ export async function createDrawerWebGPU(device, options) {
     const vw = V ? V[2] : tw, vh = V ? V[3] : th;
     ownTargets(tw, th, !opts.depthTarget);
 
-    for (let k = 1; k <= 12; k++) {
+    for (let k = 1; k < N_KIND; k++) {
       cursor[k] = 0;
       if (need[k] <= instCap[k]) continue;
       let cap = instCap[k] || 64 * INSTANCE_BYTES;
@@ -1270,7 +1812,9 @@ export async function createDrawerWebGPU(device, options) {
       instBuf[k] = device.createBuffer({ label: 'holon-draw instances ' + k, size: cap, usage: U.VERTEX | U.COPY_DST });
       instCap[k] = cap;
     }
-    ensureUniforms(2 + 2 * nWorld + nScreen);
+    // two frames, a draw slot per world sub-draw and pass + screen batches, and at most one
+    // frame slot per world batch in each pass (its own matrix or pixelsPerUnit)
+    ensureUniforms(2 + 2 * nWorld + 2 * nWorldDraws + nScreen);
     uNext = 2;
     lastP.fill(NaN);
 
@@ -1284,12 +1828,68 @@ export async function createDrawerWebGPU(device, options) {
     const depthOn = opts.depthTest !== false;
 
     // Pass 2a: upload the world batches (read by the shadow pass too); the light; the eye.
+    const transientPrism = [];
     if (nWorld > 0) {
-      if (wAt.length < nb) wAt = new Int32Array(Math.max(nb, 2 * wAt.length));
+      if (wAt.length < nb) {
+        const cap = Math.max(nb, 2 * wAt.length);
+        wAt = new Int32Array(cap);
+        wSlot = new Array(cap).fill(null);
+        wSlices = new Array(cap).fill(null);
+        wBuf = new Array(cap).fill(null);
+      }
       for (let i = 0; i < nb; i++) {
         const b = batches[i], c = b.count | 0;
         const s = c > 0 && b.screen !== true ? slotOf(b) : null;
-        wAt[i] = !s ? -1 : b.handle !== undefined ? -2 : upload(b, s.kind, c * INSTANCE_BYTES);   // -2: resident
+        if (!s) { wAt[i] = -1; continue; }
+        if (s.kind !== KIND.PRISM) {
+          wSlot[i] = s;
+          wSlices[i] = null;
+          wBuf[i] = null;
+          wAt[i] = b.handle !== undefined ? -2 : upload(b, s.kind, c * INSTANCE_BYTES);   // -2: resident
+        } else if (b.handle !== undefined) {
+          const r = handles[b.handle], first = b.first | 0;
+          if (r.prismTop >= 0) {
+            wSlot[i] = PRISM_SLOTS[r.prismTop];
+            wSlices[i] = null;
+            wBuf[i] = null;
+            wAt[i] = -2;
+          } else {
+            const plan = residentPrismPlan(r, first, c, transientPrism);
+            if (plan.slot) {
+              wSlot[i] = plan.slot;
+              wSlices[i] = null;
+              wBuf[i] = null;
+              wAt[i] = -2;
+            } else {
+              wSlot[i] = plan.slices[0].slot;
+              wSlices[i] = plan.slices;
+              wBuf[i] = plan;
+              wAt[i] = -3;
+            }
+          }
+        } else {
+          const ub = bytesOf(b.bytes);
+          const t0 = prismTop(ub[51]);
+          let mixed = false;
+          for (let j = 1; j < c; j++) {
+            if (prismTop(ub[j * INSTANCE_BYTES + 51]) !== t0) { mixed = true; break; }
+          }
+          if (!mixed) {
+            wSlot[i] = PRISM_SLOTS[t0];
+            wSlices[i] = null;
+            wBuf[i] = null;
+            wAt[i] = upload(b, KIND.PRISM, c * INSTANCE_BYTES);
+          } else {
+            const slices = [];
+            const len = c * INSTANCE_BYTES;
+            const sc = ensurePrismScratch(len);
+            packPrismBuckets(ub, 0, c, sc, 0, slices);
+            wAt[i] = uploadBytes(sc, KIND.PRISM, len);
+            wSlot[i] = slices[0].slot;
+            wSlices[i] = slices;
+            wBuf[i] = null;
+          }
+        }
       }
       let lx = 0.35, ly = -0.5, lz = 0.8;
       const L = opts.light;
@@ -1297,7 +1897,7 @@ export async function createDrawerWebGPU(device, options) {
       let ll = Math.sqrt(lx * lx + ly * ly + lz * lz);
       if (!(ll > 0) || !isFinite(ll)) { lx = 0; ly = 0; lz = 1; ll = 1; }
       light[0] = lx / ll; light[1] = ly / ll; light[2] = lz / ll;
-      eyeFrom(vp);
+      if (vp) eyeFrom(vp);
     }
 
     // The shadow map, drawn from the light, before the picture.
@@ -1314,39 +1914,55 @@ export async function createDrawerWebGPU(device, options) {
         colorAttachments: [],
         depthStencilAttachment: { view: zView, depthClearValue: 1, depthLoadOp: 'clear', depthStoreOp: 'store' },
       });
-      let zcur = null, zpipe = null;
+      let zcur = null, zpipe = null, zppu = ppu;
       dynOff[0] = align;
       for (let i = 0; i < nb; i++) {
         if (wAt[i] === -1) continue;
         const b = batches[i];
-        if (b.castShadow === false) continue;
-        const s = slotOf(b);
-        if (!(s.lit || ((s.kind === KIND.LINE || s.kind === KIND.ARC) && !flat))) continue;
+        if (b.castShadow === false || b.blend === 'add' || b.blend === 'multiply') continue;
+        const s0 = wSlot[i];
+        if (!(s0.lit || ((s0.kind === KIND.LINE || s0.kind === KIND.ARC) && !flat && s0.mx < 4.5))) continue;   // a ribbon casts none
         const c = b.count | 0;
-        if (s !== zcur) {
-          zcur = s;
-          const p = zPipes[s.cull ? 1 : 0];
-          if (p !== zpipe) { zpipe = p; zp.setPipeline(p); }
-          zp.setVertexBuffer(0, s.mesh.vbo);
-          zp.setIndexBuffer(s.mesh.ibo, 'uint16');
+        const bppu = b.pixelsPerUnit > 0 ? +b.pixelsPerUnit : ppu;
+        if (bppu !== zppu) {
+          // a batch's own pixelsPerUnit: a shadow frame of its own (the light's matrix, as the pass's)
+          zppu = bppu;
+          dynOff[0] = uNext * align;
+          uNext++;
+          frameSlot(dynOff[0], lvp, vp || lvp, light, eyeL, vw, vh, 0.5 * size, bppu, 0, 0, 0, 0, 0, 0);
         }
-        if (wAt[i] === -2) zp.setVertexBuffer(1, handles[b.handle].buf, (b.first | 0) * INSTANCE_BYTES);
-        else zp.setVertexBuffer(1, instBuf[s.kind], wAt[i]);
-        dynOff[1] = drawSlot(b.params, b.offset, s.mx, s.my, s.kc, 0, 0, 0, 0, 0);
-        zp.setBindGroup(0, uniBG, dynOff);
-        zp.drawIndexed(s.mesh.n, c);
-        st.drawCalls++; st.instances += c;
+        const slices = wSlices[i], resEntry = wBuf[i];
+        const nSub = slices ? slices.length : 1;
+        for (let k = 0; k < nSub; k++) {
+          const sl = slices ? slices[k] : null;
+          const s = sl ? sl.slot : s0;
+          const cnt = sl ? sl.count : c;
+          if (s !== zcur) {
+            zcur = s;
+            const p = zPipes[s.cull ? 1 : 0];
+            if (p !== zpipe) { zpipe = p; zp.setPipeline(p); }
+            zp.setVertexBuffer(0, s.mesh.vbo);
+            zp.setIndexBuffer(s.mesh.ibo, 'uint16');
+          }
+          if (resEntry) zp.setVertexBuffer(1, resEntry.buf, sl.off);
+          else if (wAt[i] === -2) zp.setVertexBuffer(1, handles[b.handle].buf, (b.first | 0) * INSTANCE_BYTES);
+          else zp.setVertexBuffer(1, instBuf[s.kind], sl ? wAt[i] + sl.off : wAt[i]);
+          dynOff[1] = drawSlot(b.params, b.offset, s.mx, s.my, s.kc, 0, 0, 0, 0, 0);
+          zp.setBindGroup(0, uniBG, dynOff);
+          zp.drawIndexed(s.mesh.n, cnt);
+          st.drawCalls++; st.instances += cnt;
+        }
       }
       zp.end();
     }
 
     // The main frame: the world's matrix, eye and light; the screen's viewport.
-    frameSlot(0, vp || lvp, lvp, light, inv, vw, vh, 0.5 * vh, ppu,
-      shadowsOn ? (typeof so.strength === 'number' ? Math.max(0, Math.min(1, so.strength)) : 0.55) : 0,
-      shadowsOn ? 1 / zSize : 0,
-      shadowsOn ? (typeof so.bias === 'number' ? so.bias : 0.0006) : 0,
-      shadowsOn ? 3 * +so.radius / zSize : 0,
-      V ? V[0] : 0, V ? th - V[1] - V[3] : 0);
+    const shp0 = shadowsOn ? (typeof so.strength === 'number' ? Math.max(0, Math.min(1, so.strength)) : 0.55) : 0;
+    const shp1 = shadowsOn ? 1 / zSize : 0;
+    const shp2 = shadowsOn ? (typeof so.bias === 'number' ? so.bias : 0.0006) : 0;
+    const shp3 = shadowsOn ? 3 * +so.radius / zSize : 0;
+    const orgX = V ? V[0] : 0, orgY = V ? th - V[1] - V[3] : 0;
+    frameSlot(0, vp || lvp, lvp, light, inv, vw, vh, 0.5 * vh, ppu, shp0, shp1, shp2, shp3, orgX, orgY);
 
     const cc = clear || [0, 0, 0, 0];
     const colour = sampleCount > 1
@@ -1364,33 +1980,61 @@ export async function createDrawerWebGPU(device, options) {
     // Pass 2b: the world batches, in the order given.
     if (nWorld > 0) {
       if (shadowsOn) pass.setBindGroup(1, zBG);
-      let cur = null, curPipe = null;
+      let cur = null, curPipe = null, curAdd = 0, curM = vp, curPpu = ppu;
       for (let i = 0; i < nb; i++) {
         if (wAt[i] === -1) continue;
         const b = batches[i], c = b.count | 0;
-        const s = slotOf(b);
+        const s0 = wSlot[i];
         const sh = b.shade;
-        const spec = sh ? +sh[0] : s.spec, rim = sh ? +sh[1] : s.rim;
-        if (s !== cur) {
-          cur = s;
-          const p = worldPipe(shadowsOn, s.cull, depthOn);
-          if (p !== curPipe) { curPipe = p; pass.setPipeline(p); }
-          pass.setVertexBuffer(0, s.mesh.vbo);
-          pass.setIndexBuffer(s.mesh.ibo, 'uint16');
+        const add = b.blend === 'add' ? 1 : b.blend === 'multiply' ? 2 : 0;
+        const m = b.vp || vp, bppu = b.pixelsPerUnit > 0 ? +b.pixelsPerUnit : ppu;
+        if (m !== curM || bppu !== curPpu) {
+          // BATCH MATRIX: a frame slot of its own (its matrix, the eye from it, its pixels per unit),
+          // written when the matrix or pixelsPerUnit differs from the batch before's; the call's own
+          // is the main frame
+          curM = m; curPpu = bppu;
+          if (m === vp && bppu === ppu) dynOff[0] = 0;
+          else {
+            eyeFrom(m);
+            dynOff[0] = uNext * align;
+            uNext++;
+            frameSlot(dynOff[0], m, lvp, light, inv, vw, vh, 0.5 * vh, bppu, shp0, shp1, shp2, shp3, orgX, orgY);
+          }
         }
-        if (wAt[i] === -2) pass.setVertexBuffer(1, handles[b.handle].buf, (b.first | 0) * INSTANCE_BYTES);
-        else pass.setVertexBuffer(1, instBuf[s.kind], wAt[i]);
-        dynOff[1] = drawSlot(b.params, b.offset, s.mx, s.my, s.kc, 0, s.lit || flatLit ? 1 : 0, ambient, spec, rim);
-        pass.setBindGroup(0, uniBG, dynOff);
-        pass.drawIndexed(s.mesh.n, c);
-        st.drawCalls++; st.instances += c;
+        const slices = wSlices[i], resEntry = wBuf[i];
+        const nSub = slices ? slices.length : 1;
+        for (let k = 0; k < nSub; k++) {
+          const sl = slices ? slices[k] : null;
+          const s = sl ? sl.slot : s0;
+          const cnt = sl ? sl.count : c;
+          const spec = sh ? +sh[0] : s.spec, rim = sh ? +sh[1] : s.rim;
+          if (s !== cur || add !== curAdd) {
+            const p = worldPipe(shadowsOn, s.cull, depthOn, add);
+            if (p !== curPipe) { curPipe = p; pass.setPipeline(p); }
+            curAdd = add;
+          }
+          if (s !== cur) {
+            cur = s;
+            pass.setVertexBuffer(0, s.mesh.vbo);
+            pass.setIndexBuffer(s.mesh.ibo, 'uint16');
+          }
+          if (resEntry) pass.setVertexBuffer(1, resEntry.buf, sl.off);
+          else if (wAt[i] === -2) pass.setVertexBuffer(1, handles[b.handle].buf, (b.first | 0) * INSTANCE_BYTES);
+          else pass.setVertexBuffer(1, instBuf[s.kind], sl ? wAt[i] + sl.off : wAt[i]);
+          dynOff[1] = drawSlot(b.params, b.offset, s.mx, s.my, s.kc, 0, s.lit || flatLit ? 1 : 0, ambient, spec, rim, shadowsOn ? null : b.globe);
+          pass.setBindGroup(0, uniBG, dynOff);
+          pass.drawIndexed(s.mesh.n, cnt);
+          st.drawCalls++; st.instances += cnt;
+        }
       }
     }
 
     // Pass 3: the screen batches, over everything, in the order given.
     if (nScreen > 0) {
       lastP.fill(NaN);
+      dynOff[0] = 0;
       pass.setPipeline(screenPipe);
+      let sAdd = 0;
       pass.setVertexBuffer(0, mQuad.vbo);
       pass.setIndexBuffer(mQuad.ibo, 'uint16');
       let atlas = false, imgBG = null;
@@ -1413,6 +2057,12 @@ export async function createDrawerWebGPU(device, options) {
           imgBG = want.group;
           pass.setBindGroup(2, imgBG);
         }
+        const add = b.blend === 'add' ? 1 : b.blend === 'multiply' ? 2 : 0;
+        if (add !== sAdd) {
+          sAdd = add;
+          if (!screenPipes[add]) screenPipes[add] = device.createRenderPipeline(screenDesc(add));
+          pass.setPipeline(screenPipes[add]);
+        }
         if (b.handle !== undefined) pass.setVertexBuffer(1, handles[b.handle].buf, (b.first | 0) * INSTANCE_BYTES);
         else pass.setVertexBuffer(1, instBuf[s.kind], upload(b, s.kind, c * INSTANCE_BYTES));
         dynOff[1] = drawSlot(b.params, b.offset, s.smode, 0, 0, s.image ? 2 : s.smode === 3 ? 1 : 0, 0, 0, 0, 0);
@@ -1427,6 +2077,7 @@ export async function createDrawerWebGPU(device, options) {
     st.uniformBytes = uNext * align;
     device.queue.writeBuffer(ubuf, 0, ustage, 0, uNext * alignF);
     device.queue.submit([enc.finish()]);
+    for (const e of transientPrism) if (e.buf) e.buf.destroy();
   }
 
   /** The counts of the last draw(), and residentBuffers/residentBytes now (as draw.js). The SAME object every call. */

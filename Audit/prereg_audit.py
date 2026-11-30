@@ -127,6 +127,33 @@ CONTACT = {
     "remainder transferred": "M-EXTRAPOLATED-HOLE",
     "first violation": "M-FIRST-VIOLATION-ONLY", "returns none": "M-FIRST-VIOLATION-ONLY",
     "boundedness gate": "M-FIRST-VIOLATION-ONLY", "every class": "M-FIRST-VIOLATION-ONLY",
+    # --- 2026-11-23: three drafts were sent back by adversarial review in one day
+    # (SEAM-NS-0, ANOMALY-1, and the two-portion wager priced as a misfit campaign), and
+    # six of the seven ids registered from those reviews are about words a freeze uses.
+    # Armed on the phrases those drafts actually wrote. The seventh, M-STALE-STANDING-VIEW,
+    # is process and stays unarmed on purpose (see the note at the bottom of this file).
+    # Keywords stay NARROW: "massless" alone, "reserved" alone, "extrapolat" and "post hoc"
+    # were each tried against the tree and each would have flipped an undated draft or
+    # amendment that predates the registration (ANOMALY0 and KINK0-V2 drafts; CONNECT0B),
+    # which is refusing backward by another door. Verified against all 199 preregistrations,
+    # amendments and drafts in the tree at the time of the edit: the only documents whose
+    # status changed are the drafts of 2026-11-23 themselves, which is the point.
+    # What these keywords CANNOT see is structure -- a bar beside a cell of its own table,
+    # a plant that lands on the wrong side on paper, a reserve containing the campaign's
+    # own points. That is Audit/prereview_check.py's job, not a keyword's.
+    "massless chain": "M-NAMED-POINT-SHIFTED", "massless lattice": "M-NAMED-POINT-SHIFTED",
+    "zero lattice mass": "M-NAMED-POINT-SHIFTED",
+    "stay unread": "M-RESERVE-BREACHED", "reserved region": "M-RESERVE-BREACHED",
+    "unread region": "M-RESERVE-BREACHED",
+    "M_∞": "M-REFEREE-FIT-FORM", "fit form": "M-REFEREE-FIT-FORM",
+    "infinite-size value": "M-REFEREE-FIT-FORM",
+    "retrodict": "M-RETRODICTION-AS-PREDICTION",
+    "after the release": "M-RETRODICTION-AS-PREDICTION",
+    "standing kill": "M-KILL-DISSOLVED", "second portion": "M-KILL-DISSOLVED",
+    "additional component": "M-KILL-DISSOLVED",
+    "nobody has computed": "M-SCREEN-SCOPE-UNSTATED",
+    "not on the record": "M-SCREEN-SCOPE-UNSTATED",
+    "no prior art": "M-SCREEN-SCOPE-UNSTATED",
 }
 
 def contact_table_is_sound():
@@ -148,8 +175,77 @@ def lean_resolves(name):
             return True
     return False
 
-def audit(path):
-    t = pathlib.Path(path).read_text()
+# --- 2026-11-29: four checks decided from a prereg's TEXT, born of that day's audits
+# (ACD-1, ACD-2, BARYO-0, the water cube). They apply FORWARD ONLY and STRICTLY AFTER this
+# date, and an UNDATED document is not refused by them -- unlike the keyword contacts above,
+# which treat an undated freeze strictly. The reason is not leniency: CI audits every
+# *_PREREG.md and *AMENDMENT*.md in the tree, those are frozen records and are not edited,
+# and a structural check that refused them would only get them added to PREREG_EXEMPT, which
+# is how an audit gets switched off. `all_dates=True` (the `--survey` flag) lifts the
+# restriction so the tool can COUNT what a check would have flagged, without refusing.
+TEXT_CHECKS_AFTER = "2026-11-29"
+
+FAIL_STATEMENT = re.compile(
+    r"(\bfails?\b\s+(if|when|unless|means|is)|\bfailing\b\s+(is|means|outcome|reads?|if)|"
+    r"\bwould\s+fail\b|counts?\s+as\s+(a\s+)?fail|\bfailure\s+(is|means|reads?|if)|"
+    r"\bFAILS\b|\bthe\s+outcome\s+that\s+fails\b)", re.I)
+HISTORY_STATEMENT = re.compile(
+    r"(\blags?\b|\bhistory\b|look-?back|previous\s+(time\s+)?steps?|prior\s+steps?|"
+    r"memory\s+depth|time\s+steps?\s+of\s+its\s+own)", re.I)
+
+
+def text_checks(t, low):
+    """The four checks that read only the prereg's words (M-CONTROL-CANNOT-FAIL,
+    M-BASELINE-STARVED, M-BOUND-HYPOTHESIS-UNMET). The fourth, M-VERDICT-DROPS-A-STAKE,
+    needs the results file and lives in `results_omissions`."""
+    errs = []
+    if re.search(r"\b(plants?|controls?)\b", low) and not FAIL_STATEMENT.search(t):
+        errs.append("M-CONTROL-CANNOT-FAIL: plants or controls are named but none states the "
+                    "outcome that would count as it FAILING (a control with no failing "
+                    "outcome cannot fail; state it, with a number, beside each one)")
+    if re.search(r"\bbaselines?\b", low) and not HISTORY_STATEMENT.search(t):
+        errs.append("M-BASELINE-STARVED: a baseline is named but the freeze does not state "
+                    "what history (lags, previous steps) it is allowed; a baseline denied the "
+                    "history the method has is a strawman")
+    if re.search(r"\b(theorem|lemma|proposition)\b", low) and not (
+            "hypothes" in low and re.search(r"construct", low)):
+        errs.append("M-BOUND-HYPOTHESIS-UNMET: a theorem is cited but the freeze does not "
+                    "state which of its hypotheses the experiment CONSTRUCTS (citing a "
+                    "theorem about a symmetry is not building the symmetry)")
+    return errs
+
+
+STAKE_ROW = re.compile(r"^\s*-\s*\*\*((?:G|R|B|S)\d+[A-Za-z']*)\b", re.M)
+VERDICT_WORD = re.compile(
+    r"\b(PASS(ED)?|FAIL(ED|S)?|MET|KILL(ED)?|VOID|UNDETERMINED|CONFIRMED|REFUTED|"
+    r"HOLDS?|BROKE|BREAKS?|NOT MET|BETWEEN|OPEN)\b")
+
+
+def results_omissions(prereg_text, results_text):
+    """Stake ids of the prereg that the results file never gives a verdict
+    (M-VERDICT-DROPS-A-STAKE). A stake is graded when its id appears on a line (or the line
+    after it, for a table row split over two) that also carries a verdict word. A failed
+    sub-stake dropped from the synthesis is the case this exists for."""
+    ids = list(dict.fromkeys(STAKE_ROW.findall(prereg_text)))
+    lines = results_text.splitlines()
+    out = []
+    for i in ids:
+        pat = re.compile(rf"(?<![A-Za-z0-9]){re.escape(i)}(?![A-Za-z0-9'])")
+        graded = False
+        for k, ln in enumerate(lines):
+            if pat.search(ln) and VERDICT_WORD.search(ln + " " + (lines[k + 1] if k + 1 < len(lines) else "")):
+                graded = True
+                break
+        if not graded:
+            out.append(i)
+    return out
+
+
+def audit(path, all_dates=False):
+    return audit_text(pathlib.Path(path).read_text(), all_dates)
+
+
+def audit_text(t, all_dates=False):
     errs = []
     wits = re.findall(r"witness:\s*`?([A-Za-z0-9_.']+)`?", t)
     if not wits:
@@ -180,6 +276,8 @@ def audit(path):
     for ln in gates:
         if not (re.search(r"\d", ln) or "EXACT" in ln.upper()):
             errs.append(f"gate row has no numeric criterion and is not EXACT: {ln.strip()[:70]}")
+    if all_dates or (fdate and fdate > TEXT_CHECKS_AFTER):
+        errs.extend(text_checks(t, low))
     if "plant" in low:
         for m in re.finditer(r"\(i+v?\)|\(i\)|\(ii\)", t):
             pass
@@ -207,8 +305,21 @@ if __name__ == "__main__":
               f"keyword and cannot be caught by this audit:")
         print("      " + ", ".join(unarmed))
     bad = 0
-    for p in sys.argv[1:]:
-        errs = audit(p)
+    survey = "--survey" in sys.argv
+    args = [a for a in sys.argv[1:] if a != "--survey"]
+    for p in args:
+        if p.endswith("RESULTS.md"):
+            # a results file is audited against its sibling prereg: every stake graded
+            pre = pathlib.Path(p.replace("_RESULTS.md", "_PREREG.md"))
+            errs = []
+            if pre.exists():
+                pt = pre.read_text()
+                fd = freeze_date(pt)
+                if survey or (fd and fd > TEXT_CHECKS_AFTER):
+                    errs = [f"M-VERDICT-DROPS-A-STAKE: the prereg stakes {i}, the results never "
+                            f"give it a verdict" for i in results_omissions(pt, pathlib.Path(p).read_text())]
+        else:
+            errs = audit(p, all_dates=survey)
         tag = pathlib.Path(p).name
         if errs:
             bad += 1

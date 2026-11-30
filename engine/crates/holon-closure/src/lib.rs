@@ -91,6 +91,6 @@ pub use grammar::{
 };
 pub use phase::{components, phase, ComponentFinder, Phase, PhaseEdge};
 pub use removable::{
-    admit, admit_certified, refuse_drop, Admission, Candidate, Certificate, Folds, Horizon, Nulls,
-    Price, Question, Refusal, Ridge, Swap, Unit, Verdict,
+    admit, admit_certified, redundancy, refuse_drop, Admission, Candidate, Certificate, Folds,
+    Horizon, Nulls, Price, Question, RedundancyRead, Refusal, Ridge, Swap, Unit, Verdict,
 };

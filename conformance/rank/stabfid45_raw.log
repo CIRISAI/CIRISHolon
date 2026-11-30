@@ -1,0 +1,683 @@
+====================================================================================================
+### STABFID-45 recorded run, instrument commit 03830fefe07a4722b82d15086204b75583fb3d74, 2026-11-29 14:47:54
+### nvidia-smi: NVIDIA GeForce RTX 4090 Laptop GPU, 580.142, 15 MiB
+### [build stabfid4_n9_witness_cuda.cu] nvcc -O3 -arch=sm_89 -std=c++17 /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid4_n9_witness_cuda.cu -o /tmp/stabfid45_bin/n9w
+
+/tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_driver.cuh(320): warning #550-D: variable "lowest_run" was set but never used
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+In static member function ‘static _Up* std::__copy_move<_IsMove, true, std::random_access_iterator_tag>::__copy_m(_Tp*, _Tp*, _Up*) [with _Tp = const Edge; _Up = Edge; bool _IsMove = false]’,
+    inlined from ‘_OI std::__copy_move_a2(_II, _II, _OI) [with bool _IsMove = false; _II = const Edge*; _OI = Edge*]’ at /usr/include/c++/12/bits/stl_algobase.h:500:141,
+    inlined from ‘_OI std::__copy_move_a1(_II, _II, _OI) [with bool _IsMove = false; _II = const Edge*; _OI = Edge*]’ at /usr/include/c++/12/bits/stl_algobase.h:528:40,
+    inlined from ‘_OI std::__copy_move_a(_II, _II, _OI) [with bool _IsMove = false; _II = const Edge*; _OI = Edge*]’ at /usr/include/c++/12/bits/stl_algobase.h:535:25,
+    inlined from ‘_OI std::copy(_II, _II, _OI) [with _II = const Edge*; _OI = Edge*]’ at /usr/include/c++/12/bits/stl_algobase.h:625:64,
+    inlined from ‘static _ForwardIterator std::__uninitialized_copy<true>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const Edge*; _ForwardIterator = Edge*]’ at /usr/include/c++/12/bits/stl_uninitialized.h:147:19,
+    inlined from ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const Edge*; _ForwardIterator = Edge*]’ at /usr/include/c++/12/bits/stl_uninitialized.h:184:90,
+    inlined from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, allocator<_Tp>&) [with _InputIterator = const Edge*; _ForwardIterator = Edge*; _Tp = Edge]’ at /usr/include/c++/12/bits/stl_uninitialized.h:372:31,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_assign_aux(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const Edge*; _Tp = Edge; _Alloc = std::allocator<Edge>]’ at /usr/include/c++/12/bits/vector.tcc:338:58,
+    inlined from ‘std::vector<_Tp, _Alloc>& std::vector<_Tp, _Alloc>::operator=(std::initializer_list<_Tp>) [with _Tp = Edge; _Alloc = std::allocator<Edge>]’ at /usr/include/c++/12/bits/stl_vector.h:787:20,
+    inlined from ‘bool target_by_name(const std::string&, TargetSpec&)’ at /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_witness_common.cuh:231:63,
+    inlined from ‘int driver_main(int, char**, int)’ at /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_driver.cuh:243:21:
+/usr/include/c++/12/bits/stl_algobase.h:434:25: warning: ‘void* __builtin_memmove(void*, const void*, long unsigned int)’ reading between 13 and 9223372036854775807 bytes from a region of size 12 [-Wstringop-overread]
+  434 |             __builtin_memmove(__result, __first, sizeof(_Tp) * _Num);
+      |             ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_witness_common.cuh: In function ‘int driver_main(int, char**, int)’:
+/tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_witness_common.cuh:231:63: note: at offset [0, 11] into source object ‘<anonymous>’ of size 12
+  231 |     if (name == "ccz_k4") { t.n = 7; t.edges = {{0,1,2}}; auto k = triples_of(3, 7); t.edges.insert(t.edges.end(), k.begin(), k.end()); t.group = "prod:3,4"; return true; }
+      |                                                               ^
+### peak_rss_kb=301688
+### [build stabfid4_n9_witness_cuda.cu] exit=0 wall=18.15s
+### [build stabfid5_n10_witness_cuda.cu] nvcc -O3 -arch=sm_89 -std=c++17 /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid5_n10_witness_cuda.cu -o /tmp/stabfid45_bin/n10w
+
+/tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_driver.cuh(320): warning #550-D: variable "lowest_run" was set but never used
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+In static member function ‘static _Up* std::__copy_move<_IsMove, true, std::random_access_iterator_tag>::__copy_m(_Tp*, _Tp*, _Up*) [with _Tp = const Edge; _Up = Edge; bool _IsMove = false]’,
+    inlined from ‘_OI std::__copy_move_a2(_II, _II, _OI) [with bool _IsMove = false; _II = const Edge*; _OI = Edge*]’ at /usr/include/c++/12/bits/stl_algobase.h:500:141,
+    inlined from ‘_OI std::__copy_move_a1(_II, _II, _OI) [with bool _IsMove = false; _II = const Edge*; _OI = Edge*]’ at /usr/include/c++/12/bits/stl_algobase.h:528:40,
+    inlined from ‘_OI std::__copy_move_a(_II, _II, _OI) [with bool _IsMove = false; _II = const Edge*; _OI = Edge*]’ at /usr/include/c++/12/bits/stl_algobase.h:535:25,
+    inlined from ‘_OI std::copy(_II, _II, _OI) [with _II = const Edge*; _OI = Edge*]’ at /usr/include/c++/12/bits/stl_algobase.h:625:64,
+    inlined from ‘static _ForwardIterator std::__uninitialized_copy<true>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const Edge*; _ForwardIterator = Edge*]’ at /usr/include/c++/12/bits/stl_uninitialized.h:147:19,
+    inlined from ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const Edge*; _ForwardIterator = Edge*]’ at /usr/include/c++/12/bits/stl_uninitialized.h:184:90,
+    inlined from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, allocator<_Tp>&) [with _InputIterator = const Edge*; _ForwardIterator = Edge*; _Tp = Edge]’ at /usr/include/c++/12/bits/stl_uninitialized.h:372:31,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_assign_aux(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const Edge*; _Tp = Edge; _Alloc = std::allocator<Edge>]’ at /usr/include/c++/12/bits/vector.tcc:338:58,
+    inlined from ‘std::vector<_Tp, _Alloc>& std::vector<_Tp, _Alloc>::operator=(std::initializer_list<_Tp>) [with _Tp = Edge; _Alloc = std::allocator<Edge>]’ at /usr/include/c++/12/bits/stl_vector.h:787:20,
+    inlined from ‘bool target_by_name(const std::string&, TargetSpec&)’ at /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_witness_common.cuh:231:63,
+    inlined from ‘int driver_main(int, char**, int)’ at /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_driver.cuh:243:21:
+/usr/include/c++/12/bits/stl_algobase.h:434:25: warning: ‘void* __builtin_memmove(void*, const void*, long unsigned int)’ reading between 13 and 9223372036854775807 bytes from a region of size 12 [-Wstringop-overread]
+  434 |             __builtin_memmove(__result, __first, sizeof(_Tp) * _Num);
+      |             ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_witness_common.cuh: In function ‘int driver_main(int, char**, int)’:
+/tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_witness_common.cuh:231:63: note: at offset [0, 11] into source object ‘<anonymous>’ of size 12
+  231 |     if (name == "ccz_k4") { t.n = 7; t.edges = {{0,1,2}}; auto k = triples_of(3, 7); t.edges.insert(t.edges.end(), k.begin(), k.end()); t.group = "prod:3,4"; return true; }
+      |                                                               ^
+### peak_rss_kb=306556
+### [build stabfid5_n10_witness_cuda.cu] exit=0 wall=19.66s
+### [build g6] g++ -O3 -march=native -fopenmp -std=c++17 /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stab_align_k5_driver.cpp -o /tmp/stabfid45_bin/stab_align_k5
+
+### peak_rss_kb=282520
+### [build g6] exit=0 wall=6.37s
+### [selftest] /usr/bin/python3 /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_verify.py selftest
+== selftest ==
+  ok: count identity |S_1| = 6 (closed form == sector sum)
+  ok: count identity |S_2| = 60 (closed form == sector sum)
+  ok: count identity |S_3| = 1080 (closed form == sector sum)
+  ok: count identity |S_4| = 36720 (closed form == sector sum)
+  ok: count identity |S_5| = 2423520 (closed form == sector sum)
+  ok: count identity |S_6| = 315057600 (closed form == sector sum)
+  ok: count identity |S_7| = 81284860800 (closed form == sector sum)
+  ok: count identity |S_8| = 41780418451200 (closed form == sector sum)
+  ok: count identity |S_9| = 42866709330931200 (closed form == sector sum)
+  ok: count identity |S_10| = 87876754128408960000 (closed form == sector sum)
+  ok: |S_9|, |S_10| as stated in the prereg
+  ok: certifier accepts |000>
+  ok: certifier accepts GHZ_3 (k=1) with 3 applied generators
+  ok: certifier REJECTS the CCZ vector (X-type generator does not fix the vector (not a stabilizer state))
+  ok: method A: F(CCZ) = 9/16 over 1080 states
+  ok: method B: F(CCZ) = 9/16 over 1080 (Lagrangian, sign) pairs
+  ok: F(|+++>) = 1 by both methods
+  ok: witness of the CCZ argmax certifies, exact overlap 9/16
+  ok: method A's k=3, x0=0 family: 512 distinct vectors
+  ok: certifier accepts EXACTLY those 512 of the 16384 unit full-support vectors with v[0]=1
+  ok: all 1080 enumerated 3-qubit stabilizer states certify and are distinct vectors (1080)
+  ok: half-split completion of the full CCZ flat gives a certified witness (tot^2/2^6)
+  ok: base 4-qubit stabilizer vector (k=4) certifies
+  ok: certifier REJECTS the mutation 'one sign flipped' (X-type generator does not fix the vector (not a stabilizer state))
+  ok: certifier REJECTS the mutation 'one amplitude times i' (X-type generator does not fix the vector (not a stabilizer state))
+  ok: certifier REJECTS the mutation 'one amplitude doubled' (amplitude at 3 is not a unit of Z[i]: (2, 0))
+selftest PASSED
+### peak_rss_kb=31028
+### [selftest] exit=0 wall=0.68s
+### [G2 brute5] /usr/bin/python3 /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_verify.py brute5
+== G2: single copy K_5^(3), n = 5 ==
+method A (flats, c, Q, b): 1/2 states 2423520
+method B (Lagrangians x signs): 1/2 states 2423520
+witness (method A argmax) certified: True overlap [1, 2]
+{"F_A": [1, 2], "F_B": [1, 2], "agree": true, "states_A": 2423520, "states_B": 2423520, "witness": {"n": 5, "k": 4, "x0": 0, "basis": [17, 18, 20, 24], "c": 0, "b": 0, "q_pairs": [], "tot": null, "sq": 256, "overlap": [1, 2], "generators": [[17, 0, [1, 0]], [9, 0, [1, 0]], [5, 0, [1, 0]], [3, 0, [1, 0]], [0, 31, [1, 0]]]}}
+### peak_rss_kb=154432
+### [G2 brute5] exit=0 wall=78.16s
+### [G3-real] /usr/bin/python3 /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_verify.py real-reduction
+== G3-real: full complex vs real-only ==
+ccz n=3 F_complex 9/16 F_real 9/16 states 1080 (=|S_n|:True) 240 (=R_n:True) EQUAL
+k4 n=4 F_complex 9/16 F_real 9/16 states 36720 (=|S_n|:True) 4320 (=R_n:True) EQUAL
+k5 n=5 F_complex 1/2 F_real 1/2 states 2423520 (=|S_n|:True) 146880 (=R_n:True) EQUAL
+ccz2 n=6 F_complex 81/256 F_real 81/256 states 315057600 (=|S_n|:True) 9694080 (=R_n:True) EQUAL
+random n=4 seed 0 F_complex 49/64 F_real 49/64 EQUAL
+random n=4 seed 1 F_complex 49/64 F_real 49/64 EQUAL
+random n=4 seed 2 F_complex 9/16 F_real 9/16 EQUAL
+random n=4 seed 3 F_complex 49/64 F_real 49/64 EQUAL
+random n=4 seed 4 F_complex 9/16 F_real 9/16 EQUAL
+G3-real PASSED
+### peak_rss_kb=147144
+### [G3-real] exit=0 wall=48.87s
+### [G4 arithmetic] /usr/bin/python3 /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_verify.py coverage
+== G4 arithmetic ==
+n=9 |S_n|=42866709330931200  R_n=167121673804800  identity True
+   k=0 flats=512 real states=512
+   k=1 flats=130816 real states=261632
+   k=2 flats=5559680 real states=44477440
+   k=3 flats=50434240 real states=3227791360
+   k=4 flats=105911904 real states=108453789696
+   k=5 flats=52955952 real states=1735260635136
+   k=6 flats=6304280 real states=13221033410560
+   k=7 flats=173740 real states=46637976125440
+   k=8 flats=1022 real states=70231305224192
+   k=9 flats=1 real states=35184372088832
+n=10 |S_n|=87876754128408960000  R_n=171466837323724800  identity True
+   k=0 flats=1024 real states=1024
+   k=1 flats=523776 real states=1047552
+   k=2 flats=44608256 real states=356866048
+   k=3 flats=812507520 real states=52000481280
+   k=4 flats=3439615168 real states=3522165932032
+   k=5 flats=3495092832 real states=114527201918976
+   k=6 flats=859903792 real states=1803348957200384
+   k=7 flats=50781720 real states=13631614164664320
+   k=8 flats=697004 real states=47897750162898944
+   k=9 flats=2046 real states=71987225293750272
+   k=10 flats=1 real states=36028797018963968
+graph orbits: 5 vertices 34 classes, labelled total 1024 ; 4 vertices 11 classes, labelled total 64
+{"orbits5": [[0, 1], [1, 10], [3, 30], [7, 20], [15, 5], [19, 10], [20, 15], [21, 60], [23, 60], [28, 30], [29, 60], [31, 30], [54, 15], [55, 30], [58, 60], [59, 60], [62, 60], [63, 60], [126, 10], [127, 10], [183, 5], [184, 10], [185, 60], [187, 60], [191, 20], [207, 15], [220, 12], [221, 60], [223, 60], [254, 30], [255, 30], [495, 15], [511, 10], [1023, 1]], "orbits4": [[0, 1], [1, 6], [3, 12], [7, 4], [11, 4], [12, 3], [13, 12], [15, 12], [30, 3], [31, 6], [63, 1]]}
+### peak_rss_kb=30236
+### [G4 arithmetic] exit=0 wall=0.21s
+### [G6 alignment K5] /tmp/stabfid45_bin/stab_align_k5
+=== STABFID-45 G6: stabilizer alignment of |K_5^(3)> (10 triples) ===
+n=5 | control C5-2 (x0x1x4+x0x2x3) | F=  1/2   | r=0..4 ratios: [0.3536, 0.3750, 0.4419, 0.5625, 0.7513] | max=0.7513 (r=4) | ALIGNED | 90.9 ms
+n=5 | TARGET K_5^(3) (10 triples) | F=  1/2   | r=0..4 ratios: [0.3536, 0.3750, 0.4419, 0.5625, 0.7513] | max=0.7513 (r=4) | ALIGNED | 78.0 ms
+n=5 | SA-NEG on K_5^(3) (no 2^(k/2)) | F=  1/2   | r=0..4 ratios: [2.0000, 1.5000, 1.2500, 1.1250, 1.0625] | max=2.0000 (r=0) | MISALIGNED | 75.1 ms
+G6 RESULT: K_5^(3) ALIGNED | control C5-2 ALIGNED | SA-NEG mutation fires: yes
+### peak_rss_kb=3840
+### [G6 alignment K5] exit=0 wall=0.25s
+### [G3-half n6] /tmp/stabfid45_bin/n9w --target ccz2 --kmin 6 --kmax 6 --both
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz2","n":6,"fault":false}
+{"event":"group","spec":"wr:2:3","order":72,"invariant":true,"amplitudes_checked":64}
+{"event":"sector","target":"ccz2","n":6,"k":6,"kind":"half-split","reps":1,"raw_flats":1,"closed_flats":"1","sum_orbit_weights":1,"dropped_orbit":0,"max_tot":36,"max_sq":1296,"F":[81,256],"covered_real":"2097152","expected_real":"2097152","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.121,"witness":{"name":"ccz2-k6","target":"ccz2","n":6,"k":6,"x0":0,"basis":[1,2,4,8,16,32],"qlo_pairs":[[0,1],[0,2],[1,2],[3,4]],"claimed":[81,256],"tot":36}}
+{"event":"half_vs_plain","target":"ccz2","k":6,"flats":1,"half_max":36,"plain_max":36,"flat_mismatches":0,"equal":true,"plain_seconds":0.000}
+{"event":"prune","target":"ccz2","pruned_sectors":"0..5","bound":[1,2],"best":[81,256],"best_exceeds_bound":false,"enumerated_real":"2097152","pruned_real_closed":"7596928","R_n":"9694080","enumerated_plus_pruned_equals_R_n":true}
+{"event":"summary","target":"ccz2","n":6,"kmin":6,"kmax":6,"best_F":[81,256],"all_counts_ok":true,"count_stab_formula":"315057600","wall_seconds":0.121}
+### peak_rss_kb=99076
+### [G3-half n6] exit=0 wall=0.35s
+### [G3-half n7] /tmp/stabfid45_bin/n9w --target ccz_k4 --kmin 6 --kmax 7 --both
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz_k4","n":7,"fault":false}
+{"event":"group","spec":"prod:3,4","order":144,"invariant":true,"amplitudes_checked":128}
+{"event":"sector","target":"ccz_k4","n":7,"k":7,"kind":"half-split","reps":1,"raw_flats":1,"closed_flats":"1","sum_orbit_weights":1,"dropped_orbit":0,"max_tot":72,"max_sq":5184,"F":[81,256],"covered_real":"268435456","expected_real":"268435456","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.110,"witness":{"name":"ccz_k4-k7","target":"ccz_k4","n":7,"k":7,"x0":0,"basis":[1,2,4,8,16,32,64],"qlo_pairs":[[0,1],[0,2],[1,2],[3,4],[3,5],[4,5]],"claimed":[81,256],"tot":72}}
+{"event":"half_vs_plain","target":"ccz_k4","k":7,"flats":1,"half_max":72,"plain_max":72,"flat_mismatches":0,"equal":true,"plain_seconds":0.004}
+{"event":"sector","target":"ccz_k4","n":7,"k":6,"kind":"half-split","reps":38,"raw_flats":254,"closed_flats":"254","sum_orbit_weights":254,"dropped_orbit":0,"max_tot":48,"max_sq":2304,"F":[9,32],"covered_real":"532676608","expected_real":"532676608","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.000,"witness":{"name":"ccz_k4-k6","target":"ccz_k4","n":7,"k":6,"x0":4,"basis":[5,6,8,16,32,64],"qlo_pairs":[[0,1],[2,3],[2,4],[3,4]],"claimed":[9,32],"tot":48}}
+{"event":"half_vs_plain","target":"ccz_k4","k":6,"flats":38,"half_max":48,"plain_max":48,"flat_mismatches":0,"equal":true,"plain_seconds":0.002}
+{"event":"prune","target":"ccz_k4","pruned_sectors":"0..5","bound":[1,4],"best":[81,256],"best_exceeds_bound":true,"enumerated_real":"801112064","pruned_real_closed":"459118336","R_n":"1260230400","enumerated_plus_pruned_equals_R_n":true}
+{"event":"summary","target":"ccz_k4","n":7,"kmin":6,"kmax":7,"best_F":[81,256],"all_counts_ok":true,"count_stab_formula":"81284860800","wall_seconds":0.118}
+### peak_rss_kb=98900
+### [G3-half n7] exit=0 wall=0.38s
+### [G3-half n8] /tmp/stabfid45_bin/n9w --target k4x2 --kmin 7 --kmax 8 --both
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"k4x2","n":8,"fault":false}
+{"event":"group","spec":"wr:2:4","order":1152,"invariant":true,"amplitudes_checked":256}
+{"event":"sector","target":"k4x2","n":8,"k":8,"kind":"half-split","reps":1,"raw_flats":1,"closed_flats":"1","sum_orbit_weights":1,"dropped_orbit":0,"max_tot":144,"max_sq":20736,"F":[81,256],"covered_real":"68719476736","expected_real":"68719476736","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.254,"witness":{"name":"k4x2-k8","target":"k4x2","n":8,"k":8,"x0":0,"basis":[1,2,4,8,16,32,64,128],"qlo_pairs":[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3],[4,5],[4,6],[5,6]],"claimed":[81,256],"tot":144}}
+{"event":"half_vs_plain","target":"k4x2","k":8,"flats":1,"half_max":144,"plain_max":144,"flat_mismatches":0,"equal":true,"plain_seconds":1.257}
+{"event":"sector","target":"k4x2","n":8,"k":7,"kind":"half-split","reps":28,"raw_flats":510,"closed_flats":"510","sum_orbit_weights":510,"dropped_orbit":0,"max_tot":96,"max_sq":9216,"F":[9,32],"covered_real":"136902082560","expected_real":"136902082560","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.002,"witness":{"name":"k4x2-k7","target":"k4x2","n":8,"k":7,"x0":128,"basis":[1,2,4,8,144,160,192],"qlo_pairs":[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3],[4,5]],"claimed":[9,32],"tot":96}}
+{"event":"half_vs_plain","target":"k4x2","k":7,"flats":28,"half_max":96,"plain_max":96,"flat_mismatches":0,"equal":true,"plain_seconds":0.109}
+{"event":"prune","target":"k4x2","pruned_sectors":"0..6","bound":[1,4],"best":[81,256],"best_exceeds_bound":true,"enumerated_real":"205621559296","pruned_real_closed":"119517883904","R_n":"325139443200","enumerated_plus_pruned_equals_R_n":true}
+{"event":"summary","target":"k4x2","n":8,"kmin":7,"kmax":8,"best_F":[81,256],"all_counts_ok":true,"count_stab_formula":"41780418451200","wall_seconds":1.634}
+### peak_rss_kb=99000
+### [G3-half n8] exit=0 wall=1.98s
+### [G3-half probe n9] /tmp/stabfid45_bin/n9w --target ccz3 --probe 64 --seed 45 --probe-out /tmp/stabfid45_bin/probe_n9.json
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz3","n":9,"fault":false}
+{"event":"group","spec":"wr:3:3","order":1296,"invariant":true,"amplitudes_checked":512}
+### peak_rss_kb=99176
+### [G3-half probe n9] exit=0 wall=0.62s
+### [G3-half probe-check n9] /usr/bin/python3 /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_verify.py probe-check /tmp/stabfid45_bin/probe_n9.json
+task 0 gpu tot 104 brute 104 OK
+task 1 gpu tot 72 brute 72 OK
+task 2 gpu tot 104 brute 104 OK
+task 3 gpu tot 72 brute 72 OK
+task 4 gpu tot 72 brute 72 OK
+task 5 gpu tot 72 brute 72 OK
+task 6 gpu tot 72 brute 72 OK
+task 7 gpu tot 72 brute 72 OK
+task 8 gpu tot 72 brute 72 OK
+task 9 gpu tot 72 brute 72 OK
+task 10 gpu tot 104 brute 104 OK
+task 11 gpu tot 104 brute 104 OK
+task 12 gpu tot 104 brute 104 OK
+task 13 gpu tot 88 brute 88 OK
+task 14 gpu tot 72 brute 72 OK
+task 15 gpu tot 88 brute 88 OK
+task 16 gpu tot 104 brute 104 OK
+task 17 gpu tot 72 brute 72 OK
+task 18 gpu tot 72 brute 72 OK
+task 19 gpu tot 72 brute 72 OK
+task 20 gpu tot 72 brute 72 OK
+task 21 gpu tot 88 brute 88 OK
+task 22 gpu tot 88 brute 88 OK
+task 23 gpu tot 88 brute 88 OK
+task 24 gpu tot 104 brute 104 OK
+task 25 gpu tot 72 brute 72 OK
+task 26 gpu tot 88 brute 88 OK
+task 27 gpu tot 88 brute 88 OK
+task 28 gpu tot 72 brute 72 OK
+task 29 gpu tot 72 brute 72 OK
+task 30 gpu tot 72 brute 72 OK
+task 31 gpu tot 72 brute 72 OK
+task 32 gpu tot 72 brute 72 OK
+task 33 gpu tot 88 brute 88 OK
+task 34 gpu tot 72 brute 72 OK
+task 35 gpu tot 72 brute 72 OK
+task 36 gpu tot 88 brute 88 OK
+task 37 gpu tot 72 brute 72 OK
+task 38 gpu tot 88 brute 88 OK
+task 39 gpu tot 72 brute 72 OK
+task 40 gpu tot 72 brute 72 OK
+task 41 gpu tot 72 brute 72 OK
+task 42 gpu tot 72 brute 72 OK
+task 43 gpu tot 88 brute 88 OK
+task 44 gpu tot 72 brute 72 OK
+task 45 gpu tot 72 brute 72 OK
+task 46 gpu tot 72 brute 72 OK
+task 47 gpu tot 72 brute 72 OK
+task 48 gpu tot 72 brute 72 OK
+task 49 gpu tot 72 brute 72 OK
+task 50 gpu tot 88 brute 88 OK
+task 51 gpu tot 88 brute 88 OK
+task 52 gpu tot 72 brute 72 OK
+task 53 gpu tot 72 brute 72 OK
+task 54 gpu tot 88 brute 88 OK
+task 55 gpu tot 72 brute 72 OK
+task 56 gpu tot 104 brute 104 OK
+task 57 gpu tot 72 brute 72 OK
+task 58 gpu tot 72 brute 72 OK
+task 59 gpu tot 72 brute 72 OK
+task 60 gpu tot 88 brute 88 OK
+task 61 gpu tot 104 brute 104 OK
+task 62 gpu tot 72 brute 72 OK
+task 63 gpu tot 88 brute 88 OK
+probe-check: 64 tasks, 0 mismatches
+### peak_rss_kb=36128
+### [G3-half probe-check n9] exit=0 wall=0.61s
+### [G3-half probe n10] /tmp/stabfid45_bin/n10w --target k5x2 --probe 64 --seed 45 --probe-out /tmp/stabfid45_bin/probe_n10.json
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid5_n10_witness","target":"k5x2","n":10,"fault":false}
+{"event":"group","spec":"wr:2:5","order":28800,"invariant":true,"amplitudes_checked":1024}
+### peak_rss_kb=99284
+### [G3-half probe n10] exit=0 wall=0.79s
+### [G3-half probe-check n10] /usr/bin/python3 /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_verify.py probe-check /tmp/stabfid45_bin/probe_n10.json
+task 0 gpu tot 144 brute 144 OK
+task 1 gpu tot 160 brute 160 OK
+task 2 gpu tot 128 brute 128 OK
+task 3 gpu tot 128 brute 128 OK
+task 4 gpu tot 128 brute 128 OK
+task 5 gpu tot 112 brute 112 OK
+task 6 gpu tot 96 brute 96 OK
+task 7 gpu tot 128 brute 128 OK
+task 8 gpu tot 144 brute 144 OK
+task 9 gpu tot 128 brute 128 OK
+task 10 gpu tot 128 brute 128 OK
+task 11 gpu tot 128 brute 128 OK
+task 12 gpu tot 112 brute 112 OK
+task 13 gpu tot 128 brute 128 OK
+task 14 gpu tot 160 brute 160 OK
+task 15 gpu tot 128 brute 128 OK
+task 16 gpu tot 112 brute 112 OK
+task 17 gpu tot 128 brute 128 OK
+task 18 gpu tot 144 brute 144 OK
+task 19 gpu tot 128 brute 128 OK
+task 20 gpu tot 112 brute 112 OK
+task 21 gpu tot 128 brute 128 OK
+task 22 gpu tot 128 brute 128 OK
+task 23 gpu tot 128 brute 128 OK
+task 24 gpu tot 128 brute 128 OK
+task 25 gpu tot 128 brute 128 OK
+task 26 gpu tot 112 brute 112 OK
+task 27 gpu tot 112 brute 112 OK
+task 28 gpu tot 96 brute 96 OK
+task 29 gpu tot 128 brute 128 OK
+task 30 gpu tot 128 brute 128 OK
+task 31 gpu tot 128 brute 128 OK
+task 32 gpu tot 144 brute 144 OK
+task 33 gpu tot 128 brute 128 OK
+task 34 gpu tot 144 brute 144 OK
+task 35 gpu tot 144 brute 144 OK
+task 36 gpu tot 128 brute 128 OK
+task 37 gpu tot 128 brute 128 OK
+task 38 gpu tot 128 brute 128 OK
+task 39 gpu tot 144 brute 144 OK
+task 40 gpu tot 128 brute 128 OK
+task 41 gpu tot 112 brute 112 OK
+task 42 gpu tot 128 brute 128 OK
+task 43 gpu tot 128 brute 128 OK
+task 44 gpu tot 128 brute 128 OK
+task 45 gpu tot 128 brute 128 OK
+task 46 gpu tot 144 brute 144 OK
+task 47 gpu tot 128 brute 128 OK
+task 48 gpu tot 144 brute 144 OK
+task 49 gpu tot 144 brute 144 OK
+task 50 gpu tot 112 brute 112 OK
+task 51 gpu tot 128 brute 128 OK
+task 52 gpu tot 128 brute 128 OK
+task 53 gpu tot 112 brute 112 OK
+task 54 gpu tot 128 brute 128 OK
+task 55 gpu tot 96 brute 96 OK
+task 56 gpu tot 128 brute 128 OK
+task 57 gpu tot 112 brute 112 OK
+task 58 gpu tot 144 brute 144 OK
+task 59 gpu tot 128 brute 128 OK
+task 60 gpu tot 112 brute 112 OK
+task 61 gpu tot 128 brute 128 OK
+task 62 gpu tot 128 brute 128 OK
+task 63 gpu tot 128 brute 128 OK
+probe-check: 64 tasks, 0 mismatches
+### peak_rss_kb=54492
+### [G3-half probe-check n10] exit=0 wall=2.21s
+### run complete 2026-11-29 14:50:59
+====================================================================================================
+### STABFID-45 recorded run, instrument commit 03830fefe07a4722b82d15086204b75583fb3d74, 2026-11-29 14:51:10
+### nvidia-smi: NVIDIA GeForce RTX 4090 Laptop GPU, 580.142, 15 MiB
+### [G3-CS n6 all k] /tmp/stabfid45_bin/n9w --target ccz2 --kmin 0 --kmax 6
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz2","n":6,"fault":false}
+{"event":"group","spec":"wr:2:3","order":72,"invariant":true,"amplitudes_checked":64}
+{"event":"sector","target":"ccz2","n":6,"k":6,"kind":"half-split","reps":1,"raw_flats":1,"closed_flats":"1","sum_orbit_weights":1,"dropped_orbit":0,"max_tot":36,"max_sq":1296,"F":[81,256],"covered_real":"2097152","expected_real":"2097152","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.126,"witness":{"name":"ccz2-k6","target":"ccz2","n":6,"k":6,"x0":0,"basis":[1,2,4,8,16,32],"qlo_pairs":[[0,1],[0,2],[1,2],[3,4]],"claimed":[81,256],"tot":36}}
+{"event":"sector","target":"ccz2","n":6,"k":5,"kind":"plain","reps":18,"raw_flats":126,"closed_flats":"126","sum_orbit_weights":126,"dropped_orbit":0,"max_tot":24,"max_sq":576,"F":[9,32],"covered_real":"4128768","expected_real":"4128768","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.000}
+{"event":"sector","target":"ccz2","n":6,"k":4,"kind":"plain","reps":140,"raw_flats":2604,"closed_flats":"2604","sum_orbit_weights":2604,"dropped_orbit":0,"max_tot":16,"max_sq":256,"F":[1,4],"covered_real":"2666496","expected_real":"2666496","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.000}
+{"event":"sector","target":"ccz2","n":6,"k":3,"kind":"plain","reps":393,"raw_flats":11160,"closed_flats":"11160","sum_orbit_weights":11160,"dropped_orbit":0,"max_tot":8,"max_sq":64,"F":[1,8],"covered_real":"714240","expected_real":"714240","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.000}
+{"event":"sector","target":"ccz2","n":6,"k":2,"kind":"plain","reps":368,"raw_flats":10416,"closed_flats":"10416","sum_orbit_weights":10416,"dropped_orbit":0,"max_tot":4,"max_sq":16,"F":[1,16],"covered_real":"83328","expected_real":"83328","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.000}
+{"event":"sector","target":"ccz2","n":6,"k":1,"kind":"plain","reps":109,"raw_flats":2016,"closed_flats":"2016","sum_orbit_weights":2016,"dropped_orbit":0,"max_tot":2,"max_sq":4,"F":[1,32],"covered_real":"4032","expected_real":"4032","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.000}
+{"event":"sector","target":"ccz2","n":6,"k":0,"kind":"plain","reps":10,"raw_flats":64,"closed_flats":"64","sum_orbit_weights":64,"dropped_orbit":0,"max_tot":1,"max_sq":1,"F":[1,64],"covered_real":"64","expected_real":"64","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.000}
+{"event":"summary","target":"ccz2","n":6,"kmin":0,"kmax":6,"best_F":[81,256],"all_counts_ok":true,"count_stab_formula":"315057600","wall_seconds":0.141}
+### peak_rss_kb=99972
+### [G3-CS n6 all k] exit=0 wall=0.45s
+### [G3-CS n7 all k] /tmp/stabfid45_bin/n9w --target ccz_k4 --kmin 0 --kmax 7
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz_k4","n":7,"fault":false}
+{"event":"group","spec":"prod:3,4","order":144,"invariant":true,"amplitudes_checked":128}
+{"event":"sector","target":"ccz_k4","n":7,"k":7,"kind":"half-split","reps":1,"raw_flats":1,"closed_flats":"1","sum_orbit_weights":1,"dropped_orbit":0,"max_tot":72,"max_sq":5184,"F":[81,256],"covered_real":"268435456","expected_real":"268435456","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.113,"witness":{"name":"ccz_k4-k7","target":"ccz_k4","n":7,"k":7,"x0":0,"basis":[1,2,4,8,16,32,64],"qlo_pairs":[[0,1],[0,2],[1,2],[3,4],[3,5],[4,5]],"claimed":[81,256],"tot":72}}
+{"event":"sector","target":"ccz_k4","n":7,"k":6,"kind":"half-split","reps":38,"raw_flats":254,"closed_flats":"254","sum_orbit_weights":254,"dropped_orbit":0,"max_tot":48,"max_sq":2304,"F":[9,32],"covered_real":"532676608","expected_real":"532676608","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.000,"witness":{"name":"ccz_k4-k6","target":"ccz_k4","n":7,"k":6,"x0":4,"basis":[5,6,8,16,32,64],"qlo_pairs":[[0,1],[2,3],[2,4],[3,4]],"claimed":[9,32],"tot":48}}
+{"event":"sector","target":"ccz_k4","n":7,"k":5,"kind":"plain","reps":463,"raw_flats":10668,"closed_flats":"10668","sum_orbit_weights":10668,"dropped_orbit":0,"max_tot":32,"max_sq":1024,"F":[1,4],"covered_real":"349569024","expected_real":"349569024","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.001}
+{"event":"sector","target":"ccz_k4","n":7,"k":4,"kind":"plain","reps":2117,"raw_flats":94488,"closed_flats":"94488","sum_orbit_weights":94488,"dropped_orbit":0,"max_tot":16,"max_sq":256,"F":[1,8],"covered_real":"96755712","expected_real":"96755712","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.001}
+{"event":"sector","target":"ccz_k4","n":7,"k":3,"kind":"plain","reps":3454,"raw_flats":188976,"closed_flats":"188976","sum_orbit_weights":188976,"dropped_orbit":0,"max_tot":8,"max_sq":64,"F":[1,16],"covered_real":"12094464","expected_real":"12094464","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.001}
+{"event":"sector","target":"ccz_k4","n":7,"k":2,"kind":"plain","reps":1915,"raw_flats":85344,"closed_flats":"85344","sum_orbit_weights":85344,"dropped_orbit":0,"max_tot":4,"max_sq":16,"F":[1,32],"covered_real":"682752","expected_real":"682752","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.001}
+{"event":"sector","target":"ccz_k4","n":7,"k":1,"kind":"plain","reps":357,"raw_flats":8128,"closed_flats":"8128","sum_orbit_weights":8128,"dropped_orbit":0,"max_tot":2,"max_sq":4,"F":[1,64],"covered_real":"16256","expected_real":"16256","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.000}
+{"event":"sector","target":"ccz_k4","n":7,"k":0,"kind":"plain","reps":20,"raw_flats":128,"closed_flats":"128","sum_orbit_weights":128,"dropped_orbit":0,"max_tot":1,"max_sq":1,"F":[1,128],"covered_real":"128","expected_real":"128","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.000}
+{"event":"summary","target":"ccz_k4","n":7,"kmin":0,"kmax":7,"best_F":[81,256],"all_counts_ok":true,"count_stab_formula":"81284860800","wall_seconds":0.346}
+### peak_rss_kb=110996
+### [G3-CS n7 all k] exit=0 wall=0.55s
+### [G3-CS n9 k=6] /tmp/stabfid45_bin/n9w --target ccz3 --kmin 6 --kmax 6
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz3","n":9,"fault":false}
+{"event":"group","spec":"wr:3:3","order":1296,"invariant":true,"amplitudes_checked":512}
+{"event":"sector","target":"ccz3","n":9,"k":6,"kind":"half-split","reps":15440,"raw_flats":6304280,"closed_flats":"6304280","sum_orbit_weights":6304280,"dropped_orbit":0,"max_tot":64,"max_sq":4096,"F":[1,8],"covered_real":"13221033410560","expected_real":"13221033410560","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.121,"witness":{"name":"ccz3-k6","target":"ccz3","n":9,"k":6,"x0":292,"basis":[5,6,40,48,320,384],"qlo_pairs":[[0,1],[2,3]],"claimed":[1,8],"tot":64}}
+{"event":"prune","target":"ccz3","pruned_sectors":"0..5","bound":[1,16],"best":[1,8],"best_exceeds_bound":true,"enumerated_real":"13221033410560","pruned_real_closed":"1846986955776","R_n":"167121673804800","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"ccz3","n":9,"kmin":6,"kmax":6,"best_F":[1,8],"all_counts_ok":true,"count_stab_formula":"42866709330931200","wall_seconds":8.651}
+### peak_rss_kb=395840
+### [G3-CS n9 k=6] exit=0 wall=8.99s
+### [G3-CS n10 k=7 sample] /tmp/stabfid45_bin/n10w --target k5x2 --sample-sector 7 --sample 2000 --seed 45
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid5_n10_witness","target":"k5x2","n":10,"fault":false}
+{"event":"group","spec":"wr:2:5","order":28800,"invariant":true,"amplitudes_checked":1024}
+{"event":"sample_sector","target":"k5x2","n":10,"k":7,"sampled_flats":2000,"seed":45,"max_tot":96,"F":[9,128],"bound":[1,8],"within_bound":true,"seconds":0.199}
+### peak_rss_kb=404148
+### [G3-CS n10 k=7 sample] exit=0 wall=2.80s
+### [G3-sym ccz2 k=5] /tmp/stabfid45_bin/n9w --target ccz2 --kmin 5 --kmax 5 --symcheck 5
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz2","n":6,"fault":false}
+{"event":"group","spec":"wr:2:3","order":72,"invariant":true,"amplitudes_checked":64}
+{"event":"sector","target":"ccz2","n":6,"k":5,"kind":"plain","reps":18,"raw_flats":126,"closed_flats":"126","sum_orbit_weights":126,"dropped_orbit":0,"max_tot":24,"max_sq":576,"F":[9,32],"covered_real":"4128768","expected_real":"4128768","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.323}
+{"event":"symcheck","target":"ccz2","k":5,"labelled_flats":126,"reps":18,"mismatches":0,"unmapped":0,"distinct_rep_maxima":2,"control_wrong_rep_differs":27,"sampled":false}
+{"event":"prune","target":"ccz2","pruned_sectors":"0..4","bound":[1,4],"best":[9,32],"best_exceeds_bound":true,"enumerated_real":"4128768","pruned_real_closed":"3468160","R_n":"9694080","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"ccz2","n":6,"kmin":5,"kmax":5,"best_F":[9,32],"all_counts_ok":true,"count_stab_formula":"315057600","wall_seconds":0.324}
+### peak_rss_kb=98720
+### [G3-sym ccz2 k=5] exit=0 wall=0.61s
+### [G3-sym ccz2 k=5 identity group] /tmp/stabfid45_bin/n9w --target ccz2 --group none --kmin 5 --kmax 5
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz2","n":6,"fault":false}
+{"event":"group","spec":"none","order":1,"invariant":true,"amplitudes_checked":64}
+{"event":"sector","target":"ccz2","n":6,"k":5,"kind":"plain","reps":126,"raw_flats":126,"closed_flats":"126","sum_orbit_weights":126,"dropped_orbit":0,"max_tot":24,"max_sq":576,"F":[9,32],"covered_real":"4128768","expected_real":"4128768","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.121}
+{"event":"prune","target":"ccz2","pruned_sectors":"0..4","bound":[1,4],"best":[9,32],"best_exceeds_bound":true,"enumerated_real":"4128768","pruned_real_closed":"3468160","R_n":"9694080","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"ccz2","n":6,"kmin":5,"kmax":5,"best_F":[9,32],"all_counts_ok":true,"count_stab_formula":"315057600","wall_seconds":0.121}
+### peak_rss_kb=98920
+### [G3-sym ccz2 k=5 identity group] exit=0 wall=0.39s
+### [G3-sym ccz2 k=4] /tmp/stabfid45_bin/n9w --target ccz2 --kmin 4 --kmax 4 --symcheck 4
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz2","n":6,"fault":false}
+{"event":"group","spec":"wr:2:3","order":72,"invariant":true,"amplitudes_checked":64}
+{"event":"sector","target":"ccz2","n":6,"k":4,"kind":"plain","reps":140,"raw_flats":2604,"closed_flats":"2604","sum_orbit_weights":2604,"dropped_orbit":0,"max_tot":16,"max_sq":256,"F":[1,4],"covered_real":"2666496","expected_real":"2666496","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.113}
+{"event":"symcheck","target":"ccz2","k":4,"labelled_flats":2604,"reps":140,"mismatches":0,"unmapped":0,"distinct_rep_maxima":2,"control_wrong_rep_differs":19,"sampled":false}
+{"event":"prune","target":"ccz2","pruned_sectors":"0..3","bound":[1,8],"best":[1,4],"best_exceeds_bound":true,"enumerated_real":"2666496","pruned_real_closed":"801664","R_n":"9694080","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"ccz2","n":6,"kmin":4,"kmax":4,"best_F":[1,4],"all_counts_ok":true,"count_stab_formula":"315057600","wall_seconds":0.120}
+### peak_rss_kb=100772
+### [G3-sym ccz2 k=4] exit=0 wall=0.38s
+### [G3-sym ccz2 k=4 identity group] /tmp/stabfid45_bin/n9w --target ccz2 --group none --kmin 4 --kmax 4
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz2","n":6,"fault":false}
+{"event":"group","spec":"none","order":1,"invariant":true,"amplitudes_checked":64}
+{"event":"sector","target":"ccz2","n":6,"k":4,"kind":"plain","reps":2604,"raw_flats":2604,"closed_flats":"2604","sum_orbit_weights":2604,"dropped_orbit":0,"max_tot":16,"max_sq":256,"F":[1,4],"covered_real":"2666496","expected_real":"2666496","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.118}
+{"event":"prune","target":"ccz2","pruned_sectors":"0..3","bound":[1,8],"best":[1,4],"best_exceeds_bound":true,"enumerated_real":"2666496","pruned_real_closed":"801664","R_n":"9694080","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"ccz2","n":6,"kmin":4,"kmax":4,"best_F":[1,4],"all_counts_ok":true,"count_stab_formula":"315057600","wall_seconds":0.120}
+### peak_rss_kb=100152
+### [G3-sym ccz2 k=4 identity group] exit=0 wall=0.31s
+### [G3-sym ccz_k4 k=6] /tmp/stabfid45_bin/n9w --target ccz_k4 --kmin 6 --kmax 6 --symcheck 6
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz_k4","n":7,"fault":false}
+{"event":"group","spec":"prod:3,4","order":144,"invariant":true,"amplitudes_checked":128}
+{"event":"sector","target":"ccz_k4","n":7,"k":6,"kind":"half-split","reps":38,"raw_flats":254,"closed_flats":"254","sum_orbit_weights":254,"dropped_orbit":0,"max_tot":48,"max_sq":2304,"F":[9,32],"covered_real":"532676608","expected_real":"532676608","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.146,"witness":{"name":"ccz_k4-k6","target":"ccz_k4","n":7,"k":6,"x0":4,"basis":[5,6,8,16,32,64],"qlo_pairs":[[0,1],[2,3],[2,4],[3,4]],"claimed":[9,32],"tot":48}}
+{"event":"symcheck","target":"ccz_k4","k":6,"labelled_flats":254,"reps":38,"mismatches":0,"unmapped":0,"distinct_rep_maxima":3,"control_wrong_rep_differs":23,"sampled":false}
+{"event":"prune","target":"ccz_k4","pruned_sectors":"0..5","bound":[1,4],"best":[9,32],"best_exceeds_bound":true,"enumerated_real":"532676608","pruned_real_closed":"459118336","R_n":"1260230400","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"ccz_k4","n":7,"kmin":6,"kmax":6,"best_F":[9,32],"all_counts_ok":true,"count_stab_formula":"81284860800","wall_seconds":0.149}
+### peak_rss_kb=98756
+### [G3-sym ccz_k4 k=6] exit=0 wall=0.34s
+### [G3-sym ccz_k4 k=6 identity group] /tmp/stabfid45_bin/n9w --target ccz_k4 --group none --kmin 6 --kmax 6
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz_k4","n":7,"fault":false}
+{"event":"group","spec":"none","order":1,"invariant":true,"amplitudes_checked":128}
+{"event":"sector","target":"ccz_k4","n":7,"k":6,"kind":"half-split","reps":254,"raw_flats":254,"closed_flats":"254","sum_orbit_weights":254,"dropped_orbit":0,"max_tot":48,"max_sq":2304,"F":[9,32],"covered_real":"532676608","expected_real":"532676608","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.109,"witness":{"name":"ccz_k4-k6","target":"ccz_k4","n":7,"k":6,"x0":1,"basis":[2,4,8,16,32,64],"qlo_pairs":[[0,1],[2,3],[2,4],[3,4]],"claimed":[9,32],"tot":48}}
+{"event":"prune","target":"ccz_k4","pruned_sectors":"0..5","bound":[1,4],"best":[9,32],"best_exceeds_bound":true,"enumerated_real":"532676608","pruned_real_closed":"459118336","R_n":"1260230400","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"ccz_k4","n":7,"kmin":6,"kmax":6,"best_F":[9,32],"all_counts_ok":true,"count_stab_formula":"81284860800","wall_seconds":0.109}
+### peak_rss_kb=98792
+### [G3-sym ccz_k4 k=6 identity group] exit=0 wall=0.36s
+### [G3-sym ccz_k4 k=5] /tmp/stabfid45_bin/n9w --target ccz_k4 --kmin 5 --kmax 5 --symcheck 5
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz_k4","n":7,"fault":false}
+{"event":"group","spec":"prod:3,4","order":144,"invariant":true,"amplitudes_checked":128}
+{"event":"sector","target":"ccz_k4","n":7,"k":5,"kind":"plain","reps":463,"raw_flats":10668,"closed_flats":"10668","sum_orbit_weights":10668,"dropped_orbit":0,"max_tot":32,"max_sq":1024,"F":[1,4],"covered_real":"349569024","expected_real":"349569024","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.185}
+{"event":"symcheck","target":"ccz_k4","k":5,"labelled_flats":10668,"reps":463,"mismatches":0,"unmapped":0,"distinct_rep_maxima":3,"control_wrong_rep_differs":815,"sampled":false}
+{"event":"prune","target":"ccz_k4","pruned_sectors":"0..4","bound":[1,8],"best":[1,4],"best_exceeds_bound":true,"enumerated_real":"349569024","pruned_real_closed":"109549312","R_n":"1260230400","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"ccz_k4","n":7,"kmin":5,"kmax":5,"best_F":[1,4],"all_counts_ok":true,"count_stab_formula":"81284860800","wall_seconds":0.274}
+### peak_rss_kb=105568
+### [G3-sym ccz_k4 k=5] exit=0 wall=0.60s
+### [G3-sym ccz_k4 k=5 identity group] /tmp/stabfid45_bin/n9w --target ccz_k4 --group none --kmin 5 --kmax 5
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz_k4","n":7,"fault":false}
+{"event":"group","spec":"none","order":1,"invariant":true,"amplitudes_checked":128}
+{"event":"sector","target":"ccz_k4","n":7,"k":5,"kind":"plain","reps":10668,"raw_flats":10668,"closed_flats":"10668","sum_orbit_weights":10668,"dropped_orbit":0,"max_tot":32,"max_sq":1024,"F":[1,4],"covered_real":"349569024","expected_real":"349569024","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.133}
+{"event":"prune","target":"ccz_k4","pruned_sectors":"0..4","bound":[1,8],"best":[1,4],"best_exceeds_bound":true,"enumerated_real":"349569024","pruned_real_closed":"109549312","R_n":"1260230400","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"ccz_k4","n":7,"kmin":5,"kmax":5,"best_F":[1,4],"all_counts_ok":true,"count_stab_formula":"81284860800","wall_seconds":0.143}
+### peak_rss_kb=103032
+### [G3-sym ccz_k4 k=5 identity group] exit=0 wall=0.44s
+### [G3-sym k4x2 k=7] /tmp/stabfid45_bin/n9w --target k4x2 --kmin 7 --kmax 7 --symcheck 7
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"k4x2","n":8,"fault":false}
+{"event":"group","spec":"wr:2:4","order":1152,"invariant":true,"amplitudes_checked":256}
+{"event":"sector","target":"k4x2","n":8,"k":7,"kind":"half-split","reps":28,"raw_flats":510,"closed_flats":"510","sum_orbit_weights":510,"dropped_orbit":0,"max_tot":96,"max_sq":9216,"F":[9,32],"covered_real":"136902082560","expected_real":"136902082560","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.224,"witness":{"name":"k4x2-k7","target":"k4x2","n":8,"k":7,"x0":128,"basis":[1,2,4,8,144,160,192],"qlo_pairs":[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3],[4,5]],"claimed":[9,32],"tot":96}}
+{"event":"symcheck","target":"k4x2","k":7,"labelled_flats":510,"reps":28,"mismatches":0,"unmapped":0,"distinct_rep_maxima":3,"control_wrong_rep_differs":127,"sampled":false}
+{"event":"prune","target":"k4x2","pruned_sectors":"0..6","bound":[1,4],"best":[9,32],"best_exceeds_bound":true,"enumerated_real":"136902082560","pruned_real_closed":"119517883904","R_n":"325139443200","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"k4x2","n":8,"kmin":7,"kmax":7,"best_F":[9,32],"all_counts_ok":true,"count_stab_formula":"41780418451200","wall_seconds":0.266}
+### peak_rss_kb=98204
+### [G3-sym k4x2 k=7] exit=0 wall=0.56s
+### [G3-sym k4x2 k=7 identity group] /tmp/stabfid45_bin/n9w --target k4x2 --group none --kmin 7 --kmax 7
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"k4x2","n":8,"fault":false}
+{"event":"group","spec":"none","order":1,"invariant":true,"amplitudes_checked":256}
+{"event":"sector","target":"k4x2","n":8,"k":7,"kind":"half-split","reps":510,"raw_flats":510,"closed_flats":"510","sum_orbit_weights":510,"dropped_orbit":0,"max_tot":96,"max_sq":9216,"F":[9,32],"covered_real":"136902082560","expected_real":"136902082560","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.133,"witness":{"name":"k4x2-k7","target":"k4x2","n":8,"k":7,"x0":2,"basis":[3,4,8,16,32,64,128],"qlo_pairs":[[1,2],[3,4],[3,5],[4,5]],"claimed":[9,32],"tot":96}}
+{"event":"prune","target":"k4x2","pruned_sectors":"0..6","bound":[1,4],"best":[9,32],"best_exceeds_bound":true,"enumerated_real":"136902082560","pruned_real_closed":"119517883904","R_n":"325139443200","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"k4x2","n":8,"kmin":7,"kmax":7,"best_F":[9,32],"all_counts_ok":true,"count_stab_formula":"41780418451200","wall_seconds":0.134}
+### peak_rss_kb=99000
+### [G3-sym k4x2 k=7 identity group] exit=0 wall=0.41s
+### [G3-sym k4x2 k=6] /tmp/stabfid45_bin/n9w --target k4x2 --kmin 6 --kmax 6 --symcheck 6
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"k4x2","n":8,"fault":false}
+{"event":"group","spec":"wr:2:4","order":1152,"invariant":true,"amplitudes_checked":256}
+{"event":"sector","target":"k4x2","n":8,"k":6,"kind":"half-split","reps":435,"raw_flats":43180,"closed_flats":"43180","sum_orbit_weights":43180,"dropped_orbit":0,"max_tot":64,"max_sq":4096,"F":[1,4],"covered_real":"90555023360","expected_real":"90555023360","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.124,"witness":{"name":"k4x2-k6","target":"k4x2","n":8,"k":6,"x0":136,"basis":[9,10,12,144,160,192],"qlo_pairs":[[0,1],[0,2],[1,2],[3,4]],"claimed":[1,4],"tot":64}}
+{"event":"symcheck","target":"k4x2","k":6,"labelled_flats":43180,"reps":435,"mismatches":0,"unmapped":0,"distinct_rep_maxima":4,"control_wrong_rep_differs":9695,"sampled":false}
+{"event":"prune","target":"k4x2","pruned_sectors":"0..5","bound":[1,8],"best":[1,4],"best_exceeds_bound":true,"enumerated_real":"90555023360","pruned_real_closed":"28962860544","R_n":"325139443200","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"k4x2","n":8,"kmin":6,"kmax":6,"best_F":[1,4],"all_counts_ok":true,"count_stab_formula":"41780418451200","wall_seconds":0.441}
+### peak_rss_kb=121708
+### [G3-sym k4x2 k=6] exit=0 wall=0.73s
+### [G3-sym k4x2 k=6 identity group] /tmp/stabfid45_bin/n9w --target k4x2 --group none --kmin 6 --kmax 6
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"k4x2","n":8,"fault":false}
+{"event":"group","spec":"none","order":1,"invariant":true,"amplitudes_checked":256}
+{"event":"sector","target":"k4x2","n":8,"k":6,"kind":"half-split","reps":43180,"raw_flats":43180,"closed_flats":"43180","sum_orbit_weights":43180,"dropped_orbit":0,"max_tot":64,"max_sq":4096,"F":[1,4],"covered_real":"90555023360","expected_real":"90555023360","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.141,"witness":{"name":"k4x2-k6","target":"k4x2","n":8,"k":6,"x0":34,"basis":[3,4,8,48,64,128],"qlo_pairs":[[1,2]],"claimed":[1,4],"tot":64}}
+{"event":"prune","target":"k4x2","pruned_sectors":"0..5","bound":[1,8],"best":[1,4],"best_exceeds_bound":true,"enumerated_real":"90555023360","pruned_real_closed":"28962860544","R_n":"325139443200","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"k4x2","n":8,"kmin":6,"kmax":6,"best_F":[1,4],"all_counts_ok":true,"count_stab_formula":"41780418451200","wall_seconds":0.198}
+### peak_rss_kb=114280
+### [G3-sym k4x2 k=6 identity group] exit=0 wall=0.48s
+### [G3-sym ccz3 k=8] /tmp/stabfid45_bin/n9w --target ccz3 --kmin 8 --kmax 8 --symcheck 8
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz3","n":9,"fault":false}
+{"event":"group","spec":"wr:3:3","order":1296,"invariant":true,"amplitudes_checked":512}
+{"event":"sector","target":"ccz3","n":9,"k":8,"kind":"half-split","reps":38,"raw_flats":1022,"closed_flats":"1022","sum_orbit_weights":1022,"dropped_orbit":0,"max_tot":144,"max_sq":20736,"F":[81,512],"covered_real":"70231305224192","expected_real":"70231305224192","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.417,"witness":{"name":"ccz3-k8","target":"ccz3","n":9,"k":8,"x0":256,"basis":[1,2,4,8,16,32,320,384],"qlo_pairs":[[0,1],[0,2],[1,2],[3,4],[3,5],[4,5]],"claimed":[81,512],"tot":144}}
+{"event":"symcheck","target":"ccz3","k":8,"labelled_flats":1022,"reps":38,"mismatches":0,"unmapped":0,"distinct_rep_maxima":3,"control_wrong_rep_differs":79,"sampled":false}
+{"event":"prune","target":"ccz3","pruned_sectors":"0..7","bound":[1,4],"best":[81,512],"best_exceeds_bound":false,"enumerated_real":"70231305224192","pruned_real_closed":"61705996491776","R_n":"167121673804800","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"ccz3","n":9,"kmin":8,"kmax":8,"best_F":[81,512],"all_counts_ok":true,"count_stab_formula":"42866709330931200","wall_seconds":7.731}
+### peak_rss_kb=99408
+### [G3-sym ccz3 k=8] exit=0 wall=8.03s
+### [G3-sym ccz3 k=8 identity group] /tmp/stabfid45_bin/n9w --target ccz3 --group none --kmin 8 --kmax 8
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz3","n":9,"fault":false}
+{"event":"group","spec":"none","order":1,"invariant":true,"amplitudes_checked":512}
+{"event":"sector","target":"ccz3","n":9,"k":8,"kind":"half-split","reps":1022,"raw_flats":1022,"closed_flats":"1022","sum_orbit_weights":1022,"dropped_orbit":0,"max_tot":144,"max_sq":20736,"F":[81,512],"covered_real":"70231305224192","expected_real":"70231305224192","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":7.562,"witness":{"name":"ccz3-k8","target":"ccz3","n":9,"k":8,"x0":1,"basis":[2,4,8,16,32,64,128,256],"qlo_pairs":[[0,1],[2,3],[2,4],[3,4],[5,6]],"claimed":[81,512],"tot":144}}
+{"event":"prune","target":"ccz3","pruned_sectors":"0..7","bound":[1,4],"best":[81,512],"best_exceeds_bound":false,"enumerated_real":"70231305224192","pruned_real_closed":"61705996491776","R_n":"167121673804800","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"ccz3","n":9,"kmin":8,"kmax":8,"best_F":[81,512],"all_counts_ok":true,"count_stab_formula":"42866709330931200","wall_seconds":7.567}
+### peak_rss_kb=99308
+### [G3-sym ccz3 k=8 identity group] exit=0 wall=7.93s
+### [G3-sym ccz3 k=7] /tmp/stabfid45_bin/n9w --target ccz3 --kmin 7 --kmax 7 --symcheck 7
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz3","n":9,"fault":false}
+{"event":"group","spec":"wr:3:3","order":1296,"invariant":true,"amplitudes_checked":512}
+{"event":"sector","target":"ccz3","n":9,"k":7,"kind":"half-split","reps":1069,"raw_flats":173740,"closed_flats":"173740","sum_orbit_weights":173740,"dropped_orbit":0,"max_tot":96,"max_sq":9216,"F":[9,64],"covered_real":"46637976125440","expected_real":"46637976125440","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.173,"witness":{"name":"ccz3-k7","target":"ccz3","n":9,"k":7,"x0":288,"basis":[1,2,4,40,48,320,384],"qlo_pairs":[[0,1],[0,2],[1,2],[3,4]],"claimed":[9,64],"tot":96}}
+{"event":"symcheck","target":"ccz3","k":7,"labelled_flats":173740,"reps":1069,"mismatches":0,"unmapped":0,"distinct_rep_maxima":5,"control_wrong_rep_differs":16737,"sampled":false}
+{"event":"prune","target":"ccz3","pruned_sectors":"0..6","bound":[1,8],"best":[9,64],"best_exceeds_bound":true,"enumerated_real":"46637976125440","pruned_real_closed":"15068020366336","R_n":"167121673804800","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"ccz3","n":9,"kmin":7,"kmax":7,"best_F":[9,64],"all_counts_ok":true,"count_stab_formula":"42866709330931200","wall_seconds":8.710}
+### peak_rss_kb=187552
+### [G3-sym ccz3 k=7] exit=0 wall=9.01s
+### [G3-sym ccz3 k=7 identity group] /tmp/stabfid45_bin/n9w --target ccz3 --group none --kmin 7 --kmax 7
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz3","n":9,"fault":false}
+{"event":"group","spec":"none","order":1,"invariant":true,"amplitudes_checked":512}
+{"event":"sector","target":"ccz3","n":9,"k":7,"kind":"half-split","reps":173740,"raw_flats":173740,"closed_flats":"173740","sum_orbit_weights":173740,"dropped_orbit":0,"max_tot":96,"max_sq":9216,"F":[9,64],"covered_real":"46637976125440","expected_real":"46637976125440","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":7.547,"witness":{"name":"ccz3-k7","target":"ccz3","n":9,"k":7,"x0":9,"basis":[2,4,16,32,64,128,256],"qlo_pairs":[[0,1],[2,3],[4,5]],"claimed":[9,64],"tot":96}}
+{"event":"prune","target":"ccz3","pruned_sectors":"0..6","bound":[1,8],"best":[9,64],"best_exceeds_bound":true,"enumerated_real":"46637976125440","pruned_real_closed":"15068020366336","R_n":"167121673804800","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"ccz3","n":9,"kmin":7,"kmax":7,"best_F":[9,64],"all_counts_ok":true,"count_stab_formula":"42866709330931200","wall_seconds":7.878}
+### peak_rss_kb=156244
+### [G3-sym ccz3 k=7 identity group] exit=0 wall=8.14s
+### [G3-sym k5x2 k=8 sampled] /tmp/stabfid45_bin/n10w --target k5x2 --kmin 8 --kmax 8 --symcheck 8 --sample 32 --seed 45
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid5_n10_witness","target":"k5x2","n":10,"fault":false}
+{"event":"group","spec":"wr:2:5","order":28800,"invariant":true,"amplitudes_checked":1024}
+{"event":"sector","target":"k5x2","n":10,"k":8,"kind":"half-split","reps":1103,"raw_flats":697004,"closed_flats":"697004","sum_orbit_weights":697004,"dropped_orbit":0,"max_tot":256,"max_sq":65536,"F":[1,4],"covered_real":"47897750162898944","expected_real":"47897750162898944","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":8.532,"witness":{"name":"k5x2-k8","target":"k5x2","n":10,"k":8,"x0":528,"basis":[17,18,20,24,544,576,640,768],"qlo_pairs":[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3],[4,5],[4,6],[5,6]],"claimed":[1,4],"tot":256}}
+{"event":"symcheck","target":"k5x2","k":8,"labelled_flats":32,"reps":1103,"mismatches":0,"unmapped":0,"distinct_rep_maxima":8,"control_wrong_rep_differs":6,"sampled":true}
+{"event":"prune","target":"k5x2","pruned_sectors":"0..7","bound":[1,8],"best":[1,4],"best_exceeds_bound":true,"enumerated_real":"47897750162898944","pruned_real_closed":"15553064848111616","R_n":"171466837323724800","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"k5x2","n":10,"kmin":8,"kmax":8,"best_F":[1,4],"all_counts_ok":true,"count_stab_formula":"87876754128408960000","wall_seconds":37.819}
+### peak_rss_kb=213104
+### [G3-sym k5x2 k=8 sampled] exit=0 wall=38.75s
+### [G3-sym k5x2 k=9 sampled] /tmp/stabfid45_bin/n10w --target k5x2 --kmin 9 --kmax 9 --symcheck 9 --sample 32 --seed 45
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid5_n10_witness","target":"k5x2","n":10,"fault":false}
+{"event":"group","spec":"wr:2:5","order":28800,"invariant":true,"amplitudes_checked":1024}
+{"event":"sector","target":"k5x2","n":10,"k":9,"kind":"half-split","reps":40,"raw_flats":2046,"closed_flats":"2046","sum_orbit_weights":2046,"dropped_orbit":0,"max_tot":320,"max_sq":102400,"F":[25,128],"covered_real":"71987225293750272","expected_real":"71987225293750272","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":58.000,"witness":{"name":"k5x2-k9","target":"k5x2","n":10,"k":9,"x0":512,"basis":[1,2,4,8,16,544,576,640,768],"qlo_pairs":[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4],[5,6],[5,7],[6,7]],"claimed":[25,128],"tot":320}}
+{"event":"symcheck","target":"k5x2","k":9,"labelled_flats":32,"reps":40,"mismatches":0,"unmapped":0,"distinct_rep_maxima":5,"control_wrong_rep_differs":12,"sampled":true}
+{"event":"prune","target":"k5x2","pruned_sectors":"0..8","bound":[1,4],"best":[25,128],"best_exceeds_bound":false,"enumerated_real":"71987225293750272","pruned_real_closed":"63450815011010560","R_n":"171466837323724800","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"k5x2","n":10,"kmin":9,"kmax":9,"best_F":[25,128],"all_counts_ok":true,"count_stab_formula":"87876754128408960000","wall_seconds":172.928}
+### peak_rss_kb=99560
+### [G3-sym k5x2 k=9 sampled] exit=0 wall=173.54s
+### [G3-sym k5x2 k=10 pairs] /tmp/stabfid45_bin/n10w --target k5x2 --kmin 10 --kmax 10 --pairs-check 32 --seed 45
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid5_n10_witness","target":"k5x2","n":10,"fault":false}
+{"event":"group","spec":"wr:2:5","order":28800,"invariant":true,"amplitudes_checked":1024}
+{"event":"k10_graph_orbits","reps5":[[0,1],[1,10],[3,30],[7,20],[15,5],[19,10],[20,15],[21,60],[23,60],[28,30],[29,60],[31,30],[54,15],[55,30],[58,60],[59,60],[62,60],[63,60],[126,10],[127,10],[183,5],[184,10],[185,60],[187,60],[191,20],[207,15],[220,12],[221,60],[223,60],[254,30],[255,30],[495,15],[511,10],[1023,1]],"reps4":[[0,1],[1,6],[3,12],[7,4],[11,4],[12,3],[13,12],[15,12],[30,3],[31,6],[63,1]]}
+{"event":"sector","target":"k5x2","n":10,"k":10,"kind":"k10-canon374","reps":374,"sum_orbit_weights":65536,"sum_orbit_expected":65536,"max_tot":400,"max_sq":160000,"F":[625,4096],"covered_real":"36028797018963968","expected_real":"36028797018963968","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":5.704,"witness":{"name":"k5x2-k10","target":"k5x2","n":10,"k":10,"x0":0,"basis":[1,2,4,8,16,32,64,128,256,512],"qlo_pairs":[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4],[5,6],[5,7],[5,8],[6,7],[6,8],[7,8]],"claimed":[625,4096],"tot":400}}
+{"event":"pairs_check","target":"k5x2","labelled_pairs":32,"reps":374,"mismatches":0,"distinct_rep_maxima":6,"control_wrong_rep_differs":16,"seconds":5.987}
+{"event":"prune","target":"k5x2","pruned_sectors":"0..9","bound":[1,2],"best":[625,4096],"best_exceeds_bound":false,"enumerated_real":"36028797018963968","pruned_real_closed":"135438040304760832","R_n":"171466837323724800","enumerated_plus_pruned_equals_R_n":true}
+{"event":"summary","target":"k5x2","n":10,"kmin":10,"kmax":10,"best_F":[625,4096],"all_counts_ok":true,"count_stab_formula":"87876754128408960000","wall_seconds":11.695}
+### peak_rss_kb=99400
+### [G3-sym k5x2 k=10 pairs] exit=0 wall=12.79s
+### [G4 T9 clean] /tmp/stabfid45_bin/n9w --target ccz3 --kmin 7 --kmax 9 --witness-out /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_witnesses.jsonl
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz3","n":9,"fault":false}
+{"event":"group","spec":"wr:3:3","order":1296,"invariant":true,"amplitudes_checked":512}
+{"event":"sector","target":"ccz3","n":9,"k":9,"kind":"half-split","reps":1,"raw_flats":1,"closed_flats":"1","sum_orbit_weights":1,"dropped_orbit":0,"max_tot":216,"max_sq":46656,"F":[729,4096],"covered_real":"35184372088832","expected_real":"35184372088832","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":1.486,"witness":{"name":"ccz3-k9","target":"ccz3","n":9,"k":9,"x0":0,"basis":[1,2,4,8,16,32,64,128,256],"qlo_pairs":[[0,1],[0,2],[1,2],[3,4],[3,5],[4,5],[6,7]],"claimed":[729,4096],"tot":216}}
+{"event":"sector","target":"ccz3","n":9,"k":8,"kind":"half-split","reps":38,"raw_flats":1022,"closed_flats":"1022","sum_orbit_weights":1022,"dropped_orbit":0,"max_tot":144,"max_sq":20736,"F":[81,512],"covered_real":"70231305224192","expected_real":"70231305224192","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.303,"witness":{"name":"ccz3-k8","target":"ccz3","n":9,"k":8,"x0":256,"basis":[1,2,4,8,16,32,320,384],"qlo_pairs":[[0,1],[0,2],[1,2],[3,4],[3,5],[4,5]],"claimed":[81,512],"tot":144}}
+{"event":"sector","target":"ccz3","n":9,"k":7,"kind":"half-split","reps":1069,"raw_flats":173740,"closed_flats":"173740","sum_orbit_weights":173740,"dropped_orbit":0,"max_tot":96,"max_sq":9216,"F":[9,64],"covered_real":"46637976125440","expected_real":"46637976125440","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":0.026,"witness":{"name":"ccz3-k7","target":"ccz3","n":9,"k":7,"x0":288,"basis":[1,2,4,40,48,320,384],"qlo_pairs":[[0,1],[0,2],[1,2],[3,4]],"claimed":[9,64],"tot":96}}
+{"event":"prune","target":"ccz3","pruned_sectors":"0..6","bound":[1,8],"best":[729,4096],"best_exceeds_bound":true,"enumerated_real":"152053653438464","pruned_real_closed":"15068020366336","R_n":"167121673804800","enumerated_plus_pruned_equals_R_n":true}
+{"event":"summary","target":"ccz3","n":9,"kmin":7,"kmax":9,"best_F":[729,4096],"all_counts_ok":true,"count_stab_formula":"42866709330931200","wall_seconds":2.339}
+### peak_rss_kb=110072
+### [G4 T9 clean] exit=0 wall=2.66s
+### [G4 T10 clean] /tmp/stabfid45_bin/n10w --target k5x2 --kmin 8 --kmax 10 --witness-out /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_witnesses.jsonl
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid5_n10_witness","target":"k5x2","n":10,"fault":false}
+{"event":"group","spec":"wr:2:5","order":28800,"invariant":true,"amplitudes_checked":1024}
+{"event":"k10_graph_orbits","reps5":[[0,1],[1,10],[3,30],[7,20],[15,5],[19,10],[20,15],[21,60],[23,60],[28,30],[29,60],[31,30],[54,15],[55,30],[58,60],[59,60],[62,60],[63,60],[126,10],[127,10],[183,5],[184,10],[185,60],[187,60],[191,20],[207,15],[220,12],[221,60],[223,60],[254,30],[255,30],[495,15],[511,10],[1023,1]],"reps4":[[0,1],[1,6],[3,12],[7,4],[11,4],[12,3],[13,12],[15,12],[30,3],[31,6],[63,1]]}
+{"event":"sector","target":"k5x2","n":10,"k":10,"kind":"k10-canon374","reps":374,"sum_orbit_weights":65536,"sum_orbit_expected":65536,"max_tot":400,"max_sq":160000,"F":[625,4096],"covered_real":"36028797018963968","expected_real":"36028797018963968","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":5.606,"witness":{"name":"k5x2-k10","target":"k5x2","n":10,"k":10,"x0":0,"basis":[1,2,4,8,16,32,64,128,256,512],"qlo_pairs":[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4],[5,6],[5,7],[5,8],[6,7],[6,8],[7,8]],"claimed":[625,4096],"tot":400}}
+{"event":"sector","target":"k5x2","n":10,"k":9,"kind":"half-split","reps":40,"raw_flats":2046,"closed_flats":"2046","sum_orbit_weights":2046,"dropped_orbit":0,"max_tot":320,"max_sq":102400,"F":[25,128],"covered_real":"71987225293750272","expected_real":"71987225293750272","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":61.416,"witness":{"name":"k5x2-k9","target":"k5x2","n":10,"k":9,"x0":512,"basis":[1,2,4,8,16,544,576,640,768],"qlo_pairs":[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4],[5,6],[5,7],[6,7]],"claimed":[25,128],"tot":320}}
+{"event":"sector","target":"k5x2","n":10,"k":8,"kind":"half-split","reps":1103,"raw_flats":697004,"closed_flats":"697004","sum_orbit_weights":697004,"dropped_orbit":0,"max_tot":256,"max_sq":65536,"F":[1,4],"covered_real":"47897750162898944","expected_real":"47897750162898944","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":8.745,"witness":{"name":"k5x2-k8","target":"k5x2","n":10,"k":8,"x0":528,"basis":[17,18,20,24,544,576,640,768],"qlo_pairs":[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3],[4,5],[4,6],[5,6]],"claimed":[1,4],"tot":256}}
+{"event":"prune","target":"k5x2","pruned_sectors":"0..7","bound":[1,8],"best":[1,4],"best_exceeds_bound":true,"enumerated_real":"155913772475613184","pruned_real_closed":"15553064848111616","R_n":"171466837323724800","enumerated_plus_pruned_equals_R_n":true}
+{"event":"summary","target":"k5x2","n":10,"kmin":8,"kmax":10,"best_F":[1,4],"all_counts_ok":true,"count_stab_formula":"87876754128408960000","wall_seconds":85.435}
+### peak_rss_kb=144624
+### [G4 T10 clean] exit=0 wall=86.23s
+### [tie count T9 k=9 clean] /tmp/stabfid45_bin/n9w --target ccz3 --kmin 9 --kmax 9 --tie-target 216
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz3","n":9,"fault":false}
+{"event":"group","spec":"wr:3:3","order":1296,"invariant":true,"amplitudes_checked":512}
+{"event":"sector","target":"ccz3","n":9,"k":9,"kind":"half-split","reps":1,"raw_flats":1,"closed_flats":"1","sum_orbit_weights":1,"dropped_orbit":0,"max_tot":216,"max_sq":46656,"F":[729,4096],"covered_real":"35184372088832","expected_real":"35184372088832","tasks_exact":true,"counts_ok":true,"ties":128,"fault":false,"seconds":1.414,"witness":{"name":"ccz3-k9","target":"ccz3","n":9,"k":9,"x0":0,"basis":[1,2,4,8,16,32,64,128,256],"qlo_pairs":[[0,1],[0,2],[1,2],[3,4],[3,5],[4,5],[6,7]],"claimed":[729,4096],"tot":216}}
+{"event":"prune","target":"ccz3","pruned_sectors":"0..8","bound":[1,2],"best":[729,4096],"best_exceeds_bound":false,"enumerated_real":"35184372088832","pruned_real_closed":"131937301715968","R_n":"167121673804800","enumerated_plus_pruned_equals_R_n":true}
+{"event":"summary","target":"ccz3","n":9,"kmin":9,"kmax":9,"best_F":[729,4096],"all_counts_ok":true,"count_stab_formula":"42866709330931200","wall_seconds":1.414}
+### peak_rss_kb=98492
+### [tie count T9 k=9 clean] exit=0 wall=1.70s
+### [tie count T10 k=10 clean] /tmp/stabfid45_bin/n10w --target k5x2 --kmin 10 --kmax 10 --tie-target 400
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid5_n10_witness","target":"k5x2","n":10,"fault":false}
+{"event":"group","spec":"wr:2:5","order":28800,"invariant":true,"amplitudes_checked":1024}
+{"event":"k10_graph_orbits","reps5":[[0,1],[1,10],[3,30],[7,20],[15,5],[19,10],[20,15],[21,60],[23,60],[28,30],[29,60],[31,30],[54,15],[55,30],[58,60],[59,60],[62,60],[63,60],[126,10],[127,10],[183,5],[184,10],[185,60],[187,60],[191,20],[207,15],[220,12],[221,60],[223,60],[254,30],[255,30],[495,15],[511,10],[1023,1]],"reps4":[[0,1],[1,6],[3,12],[7,4],[11,4],[12,3],[13,12],[15,12],[30,3],[31,6],[63,1]]}
+{"event":"sector","target":"k5x2","n":10,"k":10,"kind":"k10-canon374","reps":374,"sum_orbit_weights":65536,"sum_orbit_expected":65536,"max_tot":400,"max_sq":160000,"F":[625,4096],"covered_real":"36028797018963968","expected_real":"36028797018963968","tasks_exact":true,"counts_ok":true,"ties":36,"fault":false,"seconds":5.506,"witness":{"name":"k5x2-k10","target":"k5x2","n":10,"k":10,"x0":0,"basis":[1,2,4,8,16,32,64,128,256,512],"qlo_pairs":[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4],[5,6],[5,7],[5,8],[6,7],[6,8],[7,8]],"claimed":[625,4096],"tot":400}}
+{"event":"prune","target":"k5x2","pruned_sectors":"0..9","bound":[1,2],"best":[625,4096],"best_exceeds_bound":false,"enumerated_real":"36028797018963968","pruned_real_closed":"135438040304760832","R_n":"171466837323724800","enumerated_plus_pruned_equals_R_n":true}
+{"event":"summary","target":"k5x2","n":10,"kmin":10,"kmax":10,"best_F":[625,4096],"all_counts_ok":true,"count_stab_formula":"87876754128408960000","wall_seconds":5.506}
+### peak_rss_kb=98772
+### [tie count T10 k=10 clean] exit=0 wall=5.99s
+### [G1 verify-witness] /usr/bin/python3 /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_verify.py verify-witness /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_witnesses.jsonl
+k5-brute5 target k5 certified: True overlap: [1, 2] claim_matches: True tot_matches: None
+ccz3-k9 target ccz3 certified: True overlap: [729, 4096] claim_matches: True tot_matches: True
+ccz3-k8 target ccz3 certified: True overlap: [81, 512] claim_matches: True tot_matches: True
+ccz3-k7 target ccz3 certified: True overlap: [9, 64] claim_matches: True tot_matches: True
+k5x2-k10 target k5x2 certified: True overlap: [625, 4096] claim_matches: True tot_matches: True
+k5x2-k9 target k5x2 certified: True overlap: [25, 128] claim_matches: True tot_matches: True
+k5x2-k8 target k5x2 certified: True overlap: [1, 4] claim_matches: True tot_matches: True
+### peak_rss_kb=29940
+### [G1 verify-witness] exit=0 wall=0.39s
+### [G4 orbits-check] /usr/bin/python3 /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_verify.py orbits-check /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_raw.log
+reps5 classes 34 labelled total 1024 identical to the independent recomputation: True
+reps4 classes 11 labelled total 64 identical to the independent recomputation: True
+### peak_rss_kb=29588
+### [G4 orbits-check] exit=0 wall=0.29s
+### [P2a/P3 plants] /usr/bin/python3 /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_verify.py plants /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-stabfid/conformance/rank/stabfid45_witnesses.jsonl
+{"event": "plant", "witness": "ccz3-k9", "P2a_corrupted_overlap": [11881, 65536], "P2a_rejected": true, "P3i_sign_flip_rejected": true, "P3i_sign_flip_reason": "X-type generator does not fix the vector (not a stabilizer state)", "P3ii_times_i_rejected": true, "P3ii_times_i_reason": "phase ratio along a shift is not +-1 (not a Pauli action)", "P3iv_doubled_rejected": true, "P3iv_doubled_reason": "amplitude at 1 is not a unit of Z[i]: (-2, 0)", "k": 9}
+{"event": "plant", "witness": "ccz3-k8", "P2a_corrupted_overlap": [5329, 32768], "P2a_rejected": true, "P3i_sign_flip_rejected": true, "P3i_sign_flip_reason": "X-type generator does not fix the vector (not a stabilizer state)", "P3ii_times_i_rejected": true, "P3ii_times_i_reason": "phase ratio along a shift is not +-1 (not a Pauli action)", "P3iv_doubled_rejected": true, "P3iv_doubled_reason": "amplitude at 257 is not a unit of Z[i]: (-2, 0)", "k": 8}
+{"event": "plant", "witness": "ccz3-k7", "P2a_corrupted_overlap": [2209, 16384], "P2a_rejected": true, "P3i_sign_flip_rejected": true, "P3i_sign_flip_reason": "X-type generator does not fix the vector (not a stabilizer state)", "P3ii_times_i_rejected": true, "P3ii_times_i_reason": "X-type generator does not fix the vector (not a stabilizer state)", "P3iv_doubled_rejected": true, "P3iv_doubled_reason": "amplitude at 289 is not a unit of Z[i]: (-2, 0)", "k": 7}
+{"event": "plant", "witness": "k5x2-k10", "P2a_corrupted_overlap": [40401, 262144], "P2a_rejected": true, "P3i_sign_flip_rejected": true, "P3i_sign_flip_reason": "X-type generator does not fix the vector (not a stabilizer state)", "P3ii_times_i_rejected": true, "P3ii_times_i_reason": "phase ratio along a shift is not +-1 (not a Pauli action)", "P3iv_doubled_rejected": true, "P3iv_doubled_reason": "amplitude at 1 is not a unit of Z[i]: (-2, 0)", "k": 10}
+{"event": "plant", "witness": "k5x2-k9", "P2a_corrupted_overlap": [25281, 131072], "P2a_rejected": true, "P3i_sign_flip_rejected": true, "P3i_sign_flip_reason": "X-type generator does not fix the vector (not a stabilizer state)", "P3ii_times_i_rejected": true, "P3ii_times_i_reason": "phase ratio along a shift is not +-1 (not a Pauli action)", "P3iv_doubled_rejected": true, "P3iv_doubled_reason": "amplitude at 513 is not a unit of Z[i]: (-2, 0)", "k": 9}
+{"event": "plant", "witness": "k5x2-k8", "P2a_corrupted_overlap": [16129, 65536], "P2a_rejected": true, "P3i_sign_flip_rejected": true, "P3i_sign_flip_reason": "X-type generator does not fix the vector (not a stabilizer state)", "P3ii_times_i_rejected": true, "P3ii_times_i_reason": "phase ratio along a shift is not +-1 (not a Pauli action)", "P3iv_doubled_rejected": true, "P3iv_doubled_reason": "amplitude at 513 is not a unit of Z[i]: (2, 0)", "k": 8}
+{"event": "plant", "witness": "P3iii |CCZ> itself", "rejected": true, "reason": "X-type generator does not fix the vector (not a stabilizer state)"}
+PLANTS P2a/P3: ALL CONVICTED (none accepted)
+### peak_rss_kb=30204
+### [P2a/P3 plants] exit=0 wall=0.32s
+### [P1 n6] /tmp/stabfid45_bin/n9w --target ccz2 --kmin 6 --kmax 6 --fault
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz2","n":6,"fault":true}
+{"event":"group","spec":"wr:2:3","order":72,"invariant":true,"amplitudes_checked":64}
+{"event":"sector","target":"ccz2","n":6,"k":6,"kind":"half-split","reps":1,"raw_flats":1,"closed_flats":"1","sum_orbit_weights":1,"dropped_orbit":0,"max_tot":38,"max_sq":1444,"F":[361,1024],"covered_real":"2097152","expected_real":"2097152","tasks_exact":true,"counts_ok":true,"ties":0,"fault":true,"seconds":0.100,"witness":{"name":"ccz2-k6","target":"ccz2","n":6,"k":6,"x0":0,"basis":[1,2,4,8,16,32],"qlo_pairs":[[0,1],[0,2],[1,2],[3,4]],"claimed":[361,1024],"tot":38}}
+{"event":"prune","target":"ccz2","pruned_sectors":"0..5","bound":[1,2],"best":[361,1024],"best_exceeds_bound":false,"enumerated_real":"2097152","pruned_real_closed":"7596928","R_n":"9694080","enumerated_plus_pruned_equals_R_n":true}
+{"event":"summary","target":"ccz2","n":6,"kmin":6,"kmax":6,"best_F":[361,1024],"all_counts_ok":true,"count_stab_formula":"315057600","wall_seconds":0.100}
+### peak_rss_kb=98836
+### [P1 n6] exit=0 wall=0.31s
+### [P1 n9] /tmp/stabfid45_bin/n9w --target ccz3 --kmin 9 --kmax 9 --fault
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz3","n":9,"fault":true}
+{"event":"group","spec":"wr:3:3","order":1296,"invariant":true,"amplitudes_checked":512}
+{"event":"sector","target":"ccz3","n":9,"k":9,"kind":"half-split","reps":1,"raw_flats":1,"closed_flats":"1","sum_orbit_weights":1,"dropped_orbit":0,"max_tot":218,"max_sq":47524,"F":[11881,65536],"covered_real":"35184372088832","expected_real":"35184372088832","tasks_exact":true,"counts_ok":true,"ties":0,"fault":true,"seconds":1.523,"witness":{"name":"ccz3-k9","target":"ccz3","n":9,"k":9,"x0":0,"basis":[1,2,4,8,16,32,64,128,256],"qlo_pairs":[[0,1],[0,2],[1,2],[3,4],[3,5],[4,5],[6,7]],"claimed":[11881,65536],"tot":218}}
+{"event":"prune","target":"ccz3","pruned_sectors":"0..8","bound":[1,2],"best":[11881,65536],"best_exceeds_bound":false,"enumerated_real":"35184372088832","pruned_real_closed":"131937301715968","R_n":"167121673804800","enumerated_plus_pruned_equals_R_n":true}
+{"event":"summary","target":"ccz3","n":9,"kmin":9,"kmax":9,"best_F":[11881,65536],"all_counts_ok":true,"count_stab_formula":"42866709330931200","wall_seconds":1.524}
+### peak_rss_kb=98844
+### [P1 n9] exit=0 wall=1.78s
+### [P1 n10] /tmp/stabfid45_bin/n10w --target k5x2 --kmin 10 --kmax 10 --fault
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid5_n10_witness","target":"k5x2","n":10,"fault":true}
+{"event":"group","spec":"wr:2:5","order":28800,"invariant":true,"amplitudes_checked":1024}
+{"event":"k10_graph_orbits","reps5":[[0,1],[1,10],[3,30],[7,20],[15,5],[19,10],[20,15],[21,60],[23,60],[28,30],[29,60],[31,30],[54,15],[55,30],[58,60],[59,60],[62,60],[63,60],[126,10],[127,10],[183,5],[184,10],[185,60],[187,60],[191,20],[207,15],[220,12],[221,60],[223,60],[254,30],[255,30],[495,15],[511,10],[1023,1]],"reps4":[[0,1],[1,6],[3,12],[7,4],[11,4],[12,3],[13,12],[15,12],[30,3],[31,6],[63,1]]}
+{"event":"sector","target":"k5x2","n":10,"k":10,"kind":"k10-canon374","reps":374,"sum_orbit_weights":65536,"sum_orbit_expected":65536,"max_tot":402,"max_sq":161604,"F":[40401,262144],"covered_real":"36028797018963968","expected_real":"36028797018963968","tasks_exact":true,"counts_ok":true,"ties":0,"fault":true,"seconds":5.530,"witness":{"name":"k5x2-k10","target":"k5x2","n":10,"k":10,"x0":0,"basis":[1,2,4,8,16,32,64,128,256,512],"qlo_pairs":[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4],[5,7],[5,8],[6,7],[6,8]],"claimed":[40401,262144],"tot":402}}
+{"event":"prune","target":"k5x2","pruned_sectors":"0..9","bound":[1,2],"best":[40401,262144],"best_exceeds_bound":false,"enumerated_real":"36028797018963968","pruned_real_closed":"135438040304760832","R_n":"171466837323724800","enumerated_plus_pruned_equals_R_n":true}
+{"event":"summary","target":"k5x2","n":10,"kmin":10,"kmax":10,"best_F":[40401,262144],"all_counts_ok":true,"count_stab_formula":"87876754128408960000","wall_seconds":5.531}
+### peak_rss_kb=99316
+### [P1 n10] exit=0 wall=6.06s
+### [P2b n9] /tmp/stabfid45_bin/n9w --target ccz3 --kmin 9 --kmax 9 --flip 1 --no-invariance-check --tie-target 216
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz3","n":9,"fault":false}
+{"event":"group","spec":"wr:3:3","order":1296,"invariant":"not checked (flag)"}
+{"event":"sector","target":"ccz3","n":9,"k":9,"kind":"half-split","reps":1,"raw_flats":1,"closed_flats":"1","sum_orbit_weights":1,"dropped_orbit":0,"max_tot":218,"max_sq":47524,"F":[11881,65536],"covered_real":"35184372088832","expected_real":"35184372088832","tasks_exact":true,"counts_ok":true,"ties":0,"fault":false,"seconds":1.415,"witness":{"name":"ccz3-k9","target":"ccz3","n":9,"k":9,"x0":0,"basis":[1,2,4,8,16,32,64,128,256],"qlo_pairs":[[0,1],[0,2],[1,2],[3,4],[3,5],[4,5],[6,7]],"claimed":[11881,65536],"tot":218}}
+{"event":"prune","target":"ccz3","pruned_sectors":"0..8","bound":[1,2],"best":[11881,65536],"best_exceeds_bound":false,"enumerated_real":"35184372088832","pruned_real_closed":"131937301715968","R_n":"167121673804800","enumerated_plus_pruned_equals_R_n":true}
+{"event":"summary","target":"ccz3","n":9,"kmin":9,"kmax":9,"best_F":[11881,65536],"all_counts_ok":true,"count_stab_formula":"42866709330931200","wall_seconds":1.415}
+### peak_rss_kb=98576
+### [P2b n9] exit=0 wall=1.67s
+### [P2b n10] /tmp/stabfid45_bin/n10w --target k5x2 --kmin 10 --kmax 10 --flip 1,2,4,8,16,32,64,128,256,512 --tie-target 400
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid5_n10_witness","target":"k5x2","n":10,"fault":false}
+{"event":"group","spec":"wr:2:5","order":28800,"invariant":true,"amplitudes_checked":1024}
+{"event":"k10_graph_orbits","reps5":[[0,1],[1,10],[3,30],[7,20],[15,5],[19,10],[20,15],[21,60],[23,60],[28,30],[29,60],[31,30],[54,15],[55,30],[58,60],[59,60],[62,60],[63,60],[126,10],[127,10],[183,5],[184,10],[185,60],[187,60],[191,20],[207,15],[220,12],[221,60],[223,60],[254,30],[255,30],[495,15],[511,10],[1023,1]],"reps4":[[0,1],[1,6],[3,12],[7,4],[11,4],[12,3],[13,12],[15,12],[30,3],[31,6],[63,1]]}
+{"event":"sector","target":"k5x2","n":10,"k":10,"kind":"k10-canon374","reps":374,"sum_orbit_weights":65536,"sum_orbit_expected":65536,"max_tot":420,"max_sq":176400,"F":[11025,65536],"covered_real":"36028797018963968","expected_real":"36028797018963968","tasks_exact":true,"counts_ok":true,"ties":7,"fault":false,"seconds":5.568,"witness":{"name":"k5x2-k10","target":"k5x2","n":10,"k":10,"x0":0,"basis":[1,2,4,8,16,32,64,128,256,512],"qlo_pairs":[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4],[5,6],[5,7],[5,8],[6,7],[6,8],[7,8]],"claimed":[11025,65536],"tot":420}}
+{"event":"prune","target":"k5x2","pruned_sectors":"0..9","bound":[1,2],"best":[11025,65536],"best_exceeds_bound":false,"enumerated_real":"36028797018963968","pruned_real_closed":"135438040304760832","R_n":"171466837323724800","enumerated_plus_pruned_equals_R_n":true}
+{"event":"summary","target":"k5x2","n":10,"kmin":10,"kmax":10,"best_F":[11025,65536],"all_counts_ok":true,"count_stab_formula":"87876754128408960000","wall_seconds":5.568}
+### peak_rss_kb=99168
+### [P2b n10] exit=0 wall=6.16s
+### [P4 n9 last] /tmp/stabfid45_bin/n9w --target ccz3 --kmin 8 --kmax 8 --drop-rep last
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz3","n":9,"fault":false}
+{"event":"group","spec":"wr:3:3","order":1296,"invariant":true,"amplitudes_checked":512}
+{"event":"sector","target":"ccz3","n":9,"k":8,"kind":"half-split","reps":37,"raw_flats":1022,"closed_flats":"1022","sum_orbit_weights":1022,"dropped_orbit":1,"max_tot":144,"max_sq":20736,"F":[81,512],"covered_real":"70162585747456","expected_real":"70231305224192","tasks_exact":true,"counts_ok":false,"ties":0,"fault":false,"seconds":0.371,"witness":{"name":"ccz3-k8","target":"ccz3","n":9,"k":8,"x0":256,"basis":[1,2,4,8,16,32,320,384],"qlo_pairs":[[0,1],[0,2],[1,2],[3,4],[3,5],[4,5]],"claimed":[81,512],"tot":144}}
+{"event":"prune","target":"ccz3","pruned_sectors":"0..7","bound":[1,4],"best":[81,512],"best_exceeds_bound":false,"enumerated_real":"70162585747456","pruned_real_closed":"61705996491776","R_n":"167121673804800","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"ccz3","n":9,"kmin":8,"kmax":8,"best_F":[81,512],"all_counts_ok":false,"count_stab_formula":"42866709330931200","wall_seconds":0.381}
+### peak_rss_kb=98856
+### [P4 n9 last] exit=0 wall=0.66s
+### [P4 n10 last] /tmp/stabfid45_bin/n10w --target k5x2 --kmin 9 --kmax 9 --drop-rep last
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid5_n10_witness","target":"k5x2","n":10,"fault":false}
+{"event":"group","spec":"wr:2:5","order":28800,"invariant":true,"amplitudes_checked":1024}
+{"event":"sector","target":"k5x2","n":10,"k":9,"kind":"half-split","reps":39,"raw_flats":2046,"closed_flats":"2046","sum_orbit_weights":2046,"dropped_orbit":1,"max_tot":320,"max_sq":102400,"F":[25,128],"covered_real":"71952040921661440","expected_real":"71987225293750272","tasks_exact":true,"counts_ok":false,"ties":0,"fault":false,"seconds":59.043,"witness":{"name":"k5x2-k9","target":"k5x2","n":10,"k":9,"x0":512,"basis":[1,2,4,8,16,544,576,640,768],"qlo_pairs":[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4],[5,6],[5,7],[6,7]],"claimed":[25,128],"tot":320}}
+{"event":"prune","target":"k5x2","pruned_sectors":"0..8","bound":[1,4],"best":[25,128],"best_exceeds_bound":false,"enumerated_real":"71952040921661440","pruned_real_closed":"63450815011010560","R_n":"171466837323724800","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"k5x2","n":10,"kmin":9,"kmax":9,"best_F":[25,128],"all_counts_ok":false,"count_stab_formula":"87876754128408960000","wall_seconds":59.424}
+### peak_rss_kb=99452
+### [P4 n10 last] exit=0 wall=60.07s
+### [P4 n9 largest] /tmp/stabfid45_bin/n9w --target ccz3 --kmin 8 --kmax 8 --drop-rep largest
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid4_n9_witness","target":"ccz3","n":9,"fault":false}
+{"event":"group","spec":"wr:3:3","order":1296,"invariant":true,"amplitudes_checked":512}
+{"event":"sector","target":"ccz3","n":9,"k":8,"kind":"half-split","reps":37,"raw_flats":1022,"closed_flats":"1022","sum_orbit_weights":1022,"dropped_orbit":81,"max_tot":144,"max_sq":20736,"F":[81,512],"covered_real":"64665027608576","expected_real":"70231305224192","tasks_exact":true,"counts_ok":false,"ties":0,"fault":false,"seconds":0.405,"witness":{"name":"ccz3-k8","target":"ccz3","n":9,"k":8,"x0":256,"basis":[1,2,4,8,16,32,320,384],"qlo_pairs":[[0,1],[0,2],[1,2],[3,4],[3,5],[4,5]],"claimed":[81,512],"tot":144}}
+{"event":"prune","target":"ccz3","pruned_sectors":"0..7","bound":[1,4],"best":[81,512],"best_exceeds_bound":false,"enumerated_real":"64665027608576","pruned_real_closed":"61705996491776","R_n":"167121673804800","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"ccz3","n":9,"kmin":8,"kmax":8,"best_F":[81,512],"all_counts_ok":false,"count_stab_formula":"42866709330931200","wall_seconds":0.418}
+### peak_rss_kb=98668
+### [P4 n9 largest] exit=0 wall=0.66s
+### [P4 n10 largest] /tmp/stabfid45_bin/n10w --target k5x2 --kmin 9 --kmax 9 --drop-rep largest
+{"event":"device","name":"NVIDIA GeForce RTX 4090 Laptop GPU","sm":"89","program":"stabfid5_n10_witness","target":"k5x2","n":10,"fault":false}
+{"event":"group","spec":"wr:2:5","order":28800,"invariant":true,"amplitudes_checked":1024}
+{"event":"sector","target":"k5x2","n":10,"k":9,"kind":"half-split","reps":39,"raw_flats":2046,"closed_flats":"2046","sum_orbit_weights":2046,"dropped_orbit":200,"max_tot":320,"max_sq":102400,"F":[25,128],"covered_real":"64950350875983872","expected_real":"71987225293750272","tasks_exact":true,"counts_ok":false,"ties":0,"fault":false,"seconds":58.497,"witness":{"name":"k5x2-k9","target":"k5x2","n":10,"k":9,"x0":512,"basis":[1,2,4,8,16,544,576,640,768],"qlo_pairs":[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4],[5,6],[5,7],[6,7]],"claimed":[25,128],"tot":320}}
+{"event":"prune","target":"k5x2","pruned_sectors":"0..8","bound":[1,4],"best":[25,128],"best_exceeds_bound":false,"enumerated_real":"64950350875983872","pruned_real_closed":"63450815011010560","R_n":"171466837323724800","enumerated_plus_pruned_equals_R_n":false}
+{"event":"summary","target":"k5x2","n":10,"kmin":9,"kmax":9,"best_F":[25,128],"all_counts_ok":false,"count_stab_formula":"87876754128408960000","wall_seconds":58.760}
+### peak_rss_kb=99344
+### [P4 n10 largest] exit=0 wall=59.41s
+### run complete 2026-11-29 15:01:05
+### [post-hoc diagnostic, run after all gates, not a gate] single copy K_5^(3) by sector (verifier exhaustive_A, c included)
+single copy K5, sector k=0: max|H|^2=1  F_k=1/32  states=32
+single copy K5, sector k=1: max|H|^2=4  F_k=1/16  states=1984
+single copy K5, sector k=2: max|H|^2=16  F_k=1/8  states=39680
+single copy K5, sector k=3: max|H|^2=64  F_k=1/4  states=317440
+single copy K5, sector k=4: max|H|^2=256  F_k=1/2  states=1015808
+single copy K5, sector k=5: max|H|^2=400  F_k=25/64  states=1048576

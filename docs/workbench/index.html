@@ -23,9 +23,11 @@
     half-is-checked drift the ledger exists to find, committed in the prose of the page
     that gates its own numbers. Now: gravity is live, the box-scale barostat is live with
     pressure as a readout (only the SETPOINT door is fenced, and by design — the control is
-    the box), while the refinement patch, the blind phase classifier and the three coarser
-    scale bands remain genuinely absent and wear their fences. A gate now checks this
-    paragraph against the engine's own exports, so it cannot go stale in silence again.
+    the box), the blind phase classifier (`holon_phase_call`), tetrahedral order parameters
+    (`holon_q_tet`, `holon_f_ice`, `holon_hbond_mean`), and local refinement patch
+    (`holon_refinement_active`) are now LIVE, while the three coarser scale bands remain
+    genuinely absent and wear their fences. A gate now checks this paragraph against the
+    engine's own exports, so it cannot go stale in silence again.
   -->
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -360,6 +362,51 @@
           The panels the mock filled with invented digits. They are kept, because deleting
           them would hide the debt; they show a fence and its reason, and no numbers.
         -->
+        <div class="drawer-card">
+          <div class="card-head">
+            <h4>PHASE, ORDER &amp; REFINEMENT (WB-5.5 / WB-1.2)</h4>
+            <span class="tag" data-tag="live" title="Live readouts from holon_phase_call, holon_q_tet, holon_f_ice, holon_hbond_mean, and holon_refinement_active">LIVE</span>
+          </div>
+          <div class="kv-grid">
+            <div class="kv"><span>Blind phase call</span><b id="phase-call-val">—</b></div>
+            <div class="kv"><span>q_tet (tetrahedral)</span><b id="q-tet-val">—</b></div>
+            <div class="kv"><span>f_ice (q &gt; 0.75)</span><b id="f-ice-val">—</b></div>
+            <div class="kv"><span>⟨H-bonds⟩ (&lt; 3.5 Å)</span><b id="hbond-val">—</b></div>
+            <div class="kv"><span>Refinement patch</span><b id="refinement-val">—</b></div>
+            <div class="kv"><span>1 km³ Water World</span><b id="km-status-val">OFF</b></div>
+            <div class="kv"><span>Realtime mW box</span><b id="mw-status-val">OFF (atomistic)</b></div>
+          </div>
+          <div class="panel-row" style="margin-top:.5rem; flex-wrap:wrap; gap:.35rem">
+            <button id="btn-km-toggle" class="btn-micro" title="Launch 1 km × 1 km × 1 km half-water / half-air cube (500 Mt water, waves, ice sheet, boiling clouds)">🌍 1 km³ water world</button>
+            <button id="btn-km-slosh" class="btn-micro" title="Apply lateral slosh impulse to the 1 km³ water cube (holon_km_slosh)">🌊 slosh</button>
+            <button id="btn-km-zoom-mw" class="btn-micro" title="Zoom seamlessly from 1 km³ cube into live 3,000+ H+O molecular mW patch seeded at local T">🔬 zoom → molecules</button>
+            <select id="sel-km-speed" class="btn-micro" title="Time speed multiplier (slow-mo to fast-forward)">
+              <option value="0.1">0.1× slow</option>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1× realtime</option>
+              <option value="4">4× fast</option>
+              <option value="10">10× turbo</option>
+            </select>
+          </div>
+          <div class="panel-row" style="margin-top:.35rem; flex-wrap:wrap; gap:.35rem">
+            <button id="btn-refinement-toggle" class="btn-micro" title="Toggle ledgered local AcuityFrame refinement patch (holon_set_refinement_patch)">⬡ refinement patch</button>
+            <button id="btn-mw-toggle" class="btn-micro" title="Toggle O(N) SIMD128 mW water holon box (up to 4,096 H2O = 12,288 H+O atoms at realtime 60 FPS)">💧 mW molecules</button>
+            <select id="sel-mw-n" class="btn-micro" title="Number of H2O molecules (3 atoms each)">
+              <option value="256">256 H₂O (768 atoms)</option>
+              <option value="512">512 H₂O (1,536 atoms)</option>
+              <option value="1000" selected>1,000 H₂O (3,000 atoms)</option>
+              <option value="2000">2,000 H₂O (6,000 atoms)</option>
+              <option value="4096">4,096 H₂O (12,288 atoms)</option>
+            </select>
+          </div>
+          <div class="panel-row" style="margin-top:.35rem; flex-wrap:wrap; gap:.35rem">
+            <button id="btn-mw-freeze" class="btn-micro" title="Freeze to 205 K (grows floating ice sheet / tetrahedral ice)">❄ freeze 205 K</button>
+            <button id="btn-mw-thaw" class="btn-micro" title="Thaw at 290 K (melts ice above 274.6 K)">☀ thaw 290 K</button>
+            <button id="btn-mw-liquid" class="btn-micro" title="Equilibrate liquid at 300 K">💧 liquid 300 K</button>
+            <button id="btn-mw-boil" class="btn-micro" title="Boil at 480–550 K (evaporates water, forms steam clouds & rain)">♨ boil 500 K</button>
+          </div>
+        </div>
+
         <div class="drawer-card fenced-card">
           <div class="card-head">
             <h4>NOT SERVED BY THIS ENGINE</h4>

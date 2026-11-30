@@ -117,6 +117,9 @@ members = [
   # for sums a consumer emits (issue #3; lean/CIRISHolon/{SceneCert,ScenePopulation,Ladder}).
   # ZERO dependencies, std only, integers only: same isolation profile as holon-closure.
   "crates/holon-scene",
+  # holon-baryo: an independent integrator for the vendored T5 record (conformance/baryo/).
+  # ZERO dependencies, std only. UNBUILT as of 2026-11-23 and not in ci-gates.sh.
+  "crates/holon-baryo",
   # holon-runtime: the EXECUTABLE holon -- the operator contract (state, project, advance,
   # exchange, reconstruct, clock, validate, refresh, cost) with its validity record kept APART
   # from holon-closure's rent, and its first and only operator, oriented rigid water (GANTT2,
@@ -159,7 +162,6 @@ exclude = [
   "crates/wasm-probe",
   "crates/ciris-sim-component",
   "crates/h3ere2-eval",
-  "crates/holon-render-3d",
 ]
 
 # Consolidated from holon-swarm's and holon-mesh's own (now-removed) `[profile.release]`

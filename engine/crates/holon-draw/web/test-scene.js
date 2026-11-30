@@ -2,7 +2,7 @@
 // same records with the same camera and the same panels. Moved out of test.html unchanged
 // (test.html's behaviour is the same); the one addition is overlay()'s optional `verdict`,
 // which test.html does not pass, so its panel still says PASS and "gl error 0".
-import { KIND, INSTANCE_BYTES, PARAMS_NEUTRAL, COLOUR, PARAM, VARIANT_CASING, DISC_CASING, DISC_CANOPY_FIELD, VARIANT_ROUND, VARIANT_ORIENT, MATERIAL, GLYPH, VARIANT_FLOW } from './draw.js';
+import { KIND, INSTANCE_BYTES, PARAMS_NEUTRAL, COLOUR, PARAM, VARIANT_CASING, DISC_CASING, DISC_CANOPY_FIELD, VARIANT_ROUND, VARIANT_ORIENT, MATERIAL, GLYPH, VARIANT_FLOW, VARIANT_DASH, VARIANT_STROKE, VARIANT_GRADIENT } from './draw.js';
 import { STYLE } from './text.js';
 
 // ---- records ----
@@ -574,4 +574,527 @@ export function sumStats(a, b) {
   const o = { ...b };
   for (const k of ['drawCalls', 'instances', 'bytesUploaded', 'paramUploads', 'uniformBytes', 'missingImages']) if (typeof b[k] === 'number') o[k] = (a[k] || 0) + b[k];
   return o;
+}
+
+// ---- ?tiles=1, ?tiles=2: many small tiles, each with its own matrix (BATCH MATRIX in draw.js) ----
+// tiles=1 is the twin's street tier in small: a flat map (no depth test) of `n` tiles (default
+// 48, an 8 x 6 grid; ?n=N for the timing page), each in its own local frame (0..10 units) with its
+// own affine to the screen (a scale of 9 to 9.75 device pixels a unit and a turn of up to 0.08
+// radians), its own pixelsPerUnit and its own tile settings (DIM, RAMP, TINT, NOISE, the field,
+// FLOOR, the RING about the canvas's centre): a RAMP ground patch, three trees, two casings and
+// two streets, two TINT roofs and a cast shadow, in five batches. tiles=2 is a perspective view
+// of 42 tiles (7 x 6) on one plane, each tile's matrix the camera's times its own translation,
+// with the depth test on and lit marks (a METAL box, a sphere, a rod, a tube) and two
+// camera-facing glyphs a tile, so the eye and the billboards are taken from each batch's own
+// matrix. A tile is { batches, vp, ppu }; opts is the draw() options every tile shares.
+export function tilesScene(q, canvas) {
+  const W = canvas.width, H = canvas.height;
+  const three = q.get('tiles') === '2';
+  const n = Math.max(1, +(q.get('n') || (three ? 42 : 48)) | 0);
+  const tiles = [];
+  if (!three) {
+    const cols = Math.max(1, Math.round(Math.sqrt(n * W / H)));
+    const rows = Math.ceil(n / cols);
+    const cw = W / cols, ch = H / rows;
+    for (let i = 0; i < n; i++) {
+      const cx = i % cols, ry = Math.floor(i / cols);
+      const s = (9 + 0.25 * (i % 4)) * Math.min(cw / 120, ch / 100), th = 0.04 * ((i % 5) - 2);
+      const ox = cx * cw + 0.08 * cw, oy = ry * ch + 0.05 * ch + (th < 0 ? 10 * s * Math.sin(-th) : 0);
+      const c = Math.cos(th), sn = Math.sin(th);
+      const vp = new Float32Array([2 * s * c / W, 2 * s * sn / H, 0, 0, -2 * s * sn / W, 2 * s * c / H, 0, 0, 0, 0, -0.01, 0, 2 * ox / W - 1, 2 * oy / H - 1, 0, 1]);
+      const p = Float32Array.from(PARAMS_NEUTRAL);
+      const d = 0.7 + 0.3 * ((i * 7) % 5) / 4;
+      p.set([d, d, d, 1], PARAM.DIM);
+      p.set([0.14 + 0.02 * (i % 3), 0.30, 0.13], PARAM.RAMP0); p.set([0.52, 0.48 - 0.03 * (i % 4), 0.42], PARAM.RAMP1);
+      p.set([1.0, 0.72 + 0.05 * (i % 3), 0.55], PARAM.TINT);
+      p.set([cx * 200, ry * 200, 20, 20], PARAM.NOISE); p[PARAM.TEX] = 1;
+      p[PARAM.FLOOR] = 0.6; p[PARAM.FLOOR_CASING] = 1.1;
+      p.set([W / 2, H / 2, 0.62 * Math.min(W, H)], PARAM.RING);
+      const ground = new Batch(KIND.PATCH), trees = new Batch(KIND.DISC), casings = new Batch(KIND.LINE), streets = new Batch(KIND.LINE), roofs = new Batch(KIND.QUAD);
+      ground.add([5, 5, 0], [10, 10, 0], [0.25 + 0.5 * ((i * 3) % 7) / 6, 0, 0], 0, [255, 255, 255, 255], 0, COLOUR.RAMP);
+      for (let k = 0; k < 3; k++) trees.add([1.6 + 3.2 * k, 8.3 - 0.6 * (k % 2), 0], [0.7 + 0.15 * ((i + k) % 3), 0, 0], null, 0, [46, 92, 50, 235], 0, DISC_CASING | DISC_CANOPY_FIELD);
+      casings.add([0.5, 3, 0], [1.1, 0, 0], [9.5, 3.4, 0], 0, [70, 70, 74, 255], 0, VARIANT_CASING | VARIANT_ROUND);
+      casings.add([6.5, 0.5, 0], [0.9, 0, 0], [6.1, 9.5, 0], 0, [70, 70, 74, 255], 0, VARIANT_CASING | VARIANT_ROUND);
+      streets.add([0.5, 3, 0], [0.7, 0, 0], [9.5, 3.4, 0], 0, [236, 232, 220, 255], 0, VARIANT_ROUND);
+      streets.add([6.5, 0.5, 0], [0.5, 0, 0], [6.1, 9.5, 0], 0, [236, 232, 220, 255], 0, VARIANT_ROUND);
+      roofs.add([2.9, 5.7, 0], [2.4, 1.6, 0], null, 0.12, [0, 0, 0, 80]);   // a cast shadow (a literal quad)
+      roofs.add([2.6, 6.0, 0], [2.4, 1.6, 0], null, 0.12, [200, 128, 96, 255], 0, COLOUR.TINT);
+      roofs.add([8.3, 1.6, 0], [1.6, 1.8, 0], null, -0.3, [180, 170, 160, 255], 0, COLOUR.TINT);
+      const batches = [ground, trees, casings, streets, roofs];
+      for (const b of batches) b.params = p;
+      tiles.push({ batches, vp, ppu: s });
+    }
+    return { tiles, opts: { viewport: [0, 0, W, H], depthTest: false }, flat: true };
+  }
+  const aspect = W / H;
+  const camVP = mul(perspective((40 * Math.PI) / 180, aspect, 0.5, 200), lookAt([4, -34, 22], [0, 1, 0], [0, 0, 1]));
+  const cols = 7;
+  for (let i = 0; i < n; i++) {
+    const cx = i % cols, ry = Math.floor(i / cols);
+    const tx = (cx - cols / 2) * 5, ty = (ry - 3) * 5;
+    const T = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, tx, ty, 0, 1]);
+    const vp = mul(camVP, T);
+    const p = Float32Array.from(PARAMS_NEUTRAL);
+    const d = 0.75 + 0.25 * ((i * 3) % 4) / 3;
+    p.set([d, d, d, 1], PARAM.DIM);
+    p.set([0.20, 0.34, 0.18], PARAM.RAMP0); p.set([0.46, 0.44, 0.40], PARAM.RAMP1);
+    const ground = new Batch(KIND.PATCH), boxes = new Batch(KIND.BOX), spheres = new Batch(KIND.SPHERE), rods = new Batch(KIND.ROD), tubes = new Batch(KIND.LINE), glyphs = new Batch(KIND.GLYPH);
+    ground.add([2, 2, 0], [4.6, 4.6, 0], [((i * 5) % 7) / 6, 0, 0], 0, [255, 255, 255, 255], 0, COLOUR.RAMP);
+    boxes.add([1.2, 1.4, 0], [1.2, 1.0, 0.8 + 0.3 * (i % 4)], null, 0.2 * (i % 3), [205, 130 + 10 * (i % 5), 90, 255], 0, MATERIAL.METAL);
+    spheres.add([3.0, 2.8, 0.6], [0.55, 0, 0], null, 0, [120, 170, 230, 255]);
+    rods.add([3.2, 0.8, 0.2], [0.15, 0, 0], [3.6, 1.2, 1.6], 0, [230, 200, 120, 255]);
+    tubes.add([0.4, 3.6, 0.15], [0.12, 0, 0], [2.4, 3.8, 0.15], 0, [240, 240, 240, 255]);
+    const cl = ICON_COLOURS_LIGHT[i % 4], cd = ICON_COLOURS_DARK[i % 4];
+    glyphs.add([1.2, 1.4, 2.6], [0.45, 0, 0], null, 0.3 * (i % 3), [cl[0], cl[1], cl[2], 255], 0, 1 + (i % 15));
+    glyphs.add([3.0, 2.8, 1.7], [0.3, 0, 0], null, 0, [cd[0], cd[1], cd[2], 255], 0, 1 + ((i + 7) % 15));
+    const batches = [ground, boxes, spheres, rods, tubes, glyphs];
+    for (const b of batches) b.params = p;
+    tiles.push({ batches, vp, ppu: 0 });
+  }
+  return { tiles, opts: { viewport: [0, 0, W, H], light: [0.35, -0.5, 0.8], ambient: 0.25 }, flat: false };
+}
+
+// A batch as draw() takes it, with every field the engine reads (and `extra` on top).
+const asBatch = (b, extra) => Object.assign({ kind: b.kind, count: b.count, bytes: b.bytes, handle: b.handle, first: b.first, offset: b.offset, params: b.params, coarse: b.coarse, screen: b.screen, shade: b.shade, blend: b.blend, globe: b.globe, ribbon: b.ribbon, vp: b.vp }, extra);
+// The batches of `list` (bytes) in ONE resident buffer, each a range of it; returns the new batches.
+export function toResident(drawer, list) {
+  let n = 0;
+  for (const b of list) n += b.count * INSTANCE_BYTES;
+  const out = new Uint8Array(n), firsts = [];
+  let at = 0;
+  for (const b of list) { firsts.push(at / INSTANCE_BYTES); out.set(b.bytes.subarray(0, b.count * INSTANCE_BYTES), at); at += b.count * INSTANCE_BYTES; }
+  const h = drawer.resident(out);
+  return list.map((b, j) => { const r = asBatch(b, { handle: h, first: firsts[j] }); delete r.bytes; return r; });
+}
+// ?resident=1: every tile's batches in a buffer of its own (the twin's way); returns the bytes made resident.
+export function tilesResident(drawer, ts) {
+  let bytes = 0;
+  for (const t of ts.tiles) { for (const b of t.batches) bytes += b.count * INSTANCE_BYTES; t.batches = toResident(drawer, t.batches); }
+  return bytes;
+}
+// One frame of the tiles: PER CALL (one draw() per tile with its matrix as the call's vp and its
+// pixelsPerUnit in opts, then the state the twin puts back after each, `restore()`; the panels in
+// a last draw()) or in ONE draw() (each batch carrying its tile's `vp` and `pixelsPerUnit`, the
+// panels after them). draw(batches, vp, opts) draws and returns a copy of stats(). Returns the
+// counts summed over the frame's calls.
+export function tilesFrame(ts, panels, perCall, draw, restore) {
+  const parts = [];
+  if (perCall) {
+    for (const t of ts.tiles) {
+      parts.push(draw(t.batches, t.vp, t.ppu > 0 ? { ...ts.opts, pixelsPerUnit: t.ppu } : ts.opts));
+      if (restore) restore();
+    }
+    if (panels.length) parts.push(draw(panels, IDENTITY, { viewport: ts.opts.viewport }));
+  } else {
+    if (!ts.one) {
+      ts.one = [];
+      for (const t of ts.tiles) for (const b of t.batches) ts.one.push(asBatch(b, t.ppu > 0 ? { vp: t.vp, pixelsPerUnit: t.ppu } : { vp: t.vp }));
+    }
+    parts.push(draw(ts.one.concat(panels), null, ts.opts));
+  }
+  let s = parts[0];
+  for (let k = 1; k < parts.length; k++) s = sumStats(s, parts[k]);
+  return { ...s, calls: parts.length };
+}
+export const IDENTITY = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+
+// ---- ?add=1: BLEND 'add' (draw.js), checked against the arithmetic ----
+// World units are device pixels here (x right, y UP from the canvas's bottom; vp maps them to
+// clip). Three draw() calls a frame:
+//   main   (no depth test) a dark ground on the left half and a bright one on the right; on each,
+//          two overlapping ADDITIVE world discs (A: rgb 200 40 20 at alpha 128; B: 30 120 200 at
+//          255), and the same two as additive SCREEN discs lower down. The last batch adds.
+//   depthA (depth test on) one additive world disc at z 0.5, over the dark ground
+//   depthB (depth test on) an opaque quad at z 0.2 under it (farther from this top-down view):
+//          an additive batch writes no depth, so the quad must show where the disc is.
+// `points` are where the screenshot is checked, top-left device pixels, with the colour the
+// arithmetic gives (8-bit: dst + round(src * alpha), clamped at 255, one add after another).
+export function addScene(canvas) {
+  const W = canvas.width, H = canvas.height;
+  const vp = new Float32Array([2 / W, 0, 0, 0, 0, 2 / H, 0, 0, 0, 0, -0.01, 0, -1, -1, 0, 1]);
+  const DARK = [20, 22, 30], BRIGHT = [210, 200, 190], A = [200, 40, 20, 128], B = [30, 120, 200, 255], Q = [90, 160, 110];
+  const ground = new Batch(KIND.QUAD);
+  ground.add([W / 4, H / 2, 0], [W / 2, H, 0], null, 0, [...DARK, 255]);
+  ground.add([3 * W / 4, H / 2, 0], [W / 2, H, 0], null, 0, [...BRIGHT, 255]);
+  const r = Math.round(Math.min(W, H) * 0.11), dx = Math.round(r * 0.6);
+  const wy = Math.round(H * 0.75), sy = Math.round(H * 0.55);   // world discs' y (from the bottom), screen discs' y (from the top)
+  const world = new Batch(KIND.DISC), scr = new Batch(KIND.DISC, [0, 0, 0], false, true);
+  for (const cx of [Math.round(W / 4), Math.round(3 * W / 4)]) {
+    world.add([cx - dx, wy, 0], [r, 0, 0], null, 0, A);
+    world.add([cx + dx, wy, 0], [r, 0, 0], null, 0, B);
+    scr.add([cx - dx, sy, 0], [r, 0, 0], null, 0, A);
+    scr.add([cx + dx, sy, 0], [r, 0, 0], null, 0, B);
+  }
+  world.blend = 'add'; scr.blend = 'add';
+  const dz = new Batch(KIND.DISC), dq = new Batch(KIND.QUAD);
+  const qx = Math.round(W / 4), qy = Math.round(H * 0.12);
+  dz.add([qx, qy, 0.5], [r * 0.5, 0, 0], null, 0, [255, 255, 255, 255]); dz.blend = 'add';
+  dq.add([qx, qy, 0.2], [r * 1.6, r * 0.8, 0], null, 0, [...Q, 255]);
+  const add = (d, c) => d.map((v, k) => Math.min(255, v + Math.round(c[k] * c[3] / 255)));
+  const points = [];
+  for (const [g, cx, name] of [[DARK, Math.round(W / 4), 'dark'], [BRIGHT, Math.round(3 * W / 4), 'bright']]) {
+    for (const [y, what] of [[H - wy, 'world'], [sy, 'screen']]) {
+      points.push({ what: what + ' ' + name + ' ground', x: cx, y: y - r - Math.round(r * 0.5), want: g });
+      points.push({ what: what + ' ' + name + ' A alone', x: cx - dx - Math.round(r * 0.7), y, want: add(g, A) });
+      points.push({ what: what + ' ' + name + ' B alone', x: cx + dx + Math.round(r * 0.7), y, want: add(g, B) });
+      points.push({ what: what + ' ' + name + ' A then B', x: cx, y, want: add(add(g, A), B) });
+    }
+  }
+  points.push({ what: 'depth: the quad over an additive disc nearer the eye', x: qx, y: H - qy, want: Q });
+  return { vp, main: [ground, world, scr], depthA: [dz], depthB: [dq], points, opts: { viewport: [0, 0, W, H], depthTest: false } };
+}
+// The GL blend and depth-write state now, as names (draw.js's GL STATE promises it on return).
+export function glBlendState(gl) {
+  const nm = (v) => ({ [gl.ONE]: 'ONE', [gl.ZERO]: 'ZERO', [gl.SRC_ALPHA]: 'SRC_ALPHA', [gl.ONE_MINUS_SRC_ALPHA]: 'ONE_MINUS_SRC_ALPHA', [gl.FUNC_ADD]: 'FUNC_ADD' }[v] || String(v));
+  return { blend: gl.isEnabled(gl.BLEND), srcRGB: nm(gl.getParameter(gl.BLEND_SRC_RGB)), dstRGB: nm(gl.getParameter(gl.BLEND_DST_RGB)),
+    srcAlpha: nm(gl.getParameter(gl.BLEND_SRC_ALPHA)), dstAlpha: nm(gl.getParameter(gl.BLEND_DST_ALPHA)),
+    equation: nm(gl.getParameter(gl.BLEND_EQUATION_RGB)), depthMask: gl.getParameter(gl.DEPTH_WRITEMASK) };
+}
+export const BLEND_PROMISED = { blend: true, srcRGB: 'SRC_ALPHA', dstRGB: 'ONE_MINUS_SRC_ALPHA', srcAlpha: 'ONE', dstAlpha: 'ONE_MINUS_SRC_ALPHA', equation: 'FUNC_ADD', depthMask: true };
+
+// ?tiles=1|2: what draw() must refuse (BATCH MATRIX, BLEND), each tried once before the first
+// frame. tryDraw(batches, vp, opts) draws and returns the error's message, or null if none.
+// The last try is a draw that must NOT throw: a batch's own pixelsPerUnit with shadows.
+export function tilesRefusals(ts, tryDraw) {
+  const b = ts.tiles[0].batches[0], vp = ts.tiles[0].vp, viewport = ts.opts.viewport;
+  const shadow = { center: [5, 5, 0], radius: 8 };
+  const log = {
+    vpWithShadow: tryDraw([asBatch(b, { vp })], vp, { viewport, shadow }),
+    badBlend: tryDraw([asBatch(b, { blend: 'screen' })], vp, { viewport }),
+    shortVp: tryDraw([asBatch(b, { vp: vp.subarray(0, 12) })], vp, { viewport }),
+    noVpAtAll: tryDraw([asBatch(b)], null, { viewport }),
+    ppuWithShadow: tryDraw([asBatch(b, { pixelsPerUnit: 9 })], vp, { viewport, shadow }),
+  };
+  log.ok = !!log.vpWithShadow && !!log.badBlend && !!log.shortVp && !!log.noVpAtAll && log.ppuWithShadow === null;
+  return log;
+}
+
+// ---- ?globe=1: kind 13 TRIANGLE, GLOBE and BLEND 'multiply' (draw.js's header) ----
+// One flat pixel-space view (no depth test), the panels optional:
+//   top left   18 squares, each as two TRIANGLE records (literal, RAMP with t = angle, TINT), under
+//              a tile's FADE and DIM. With ?triquads=1 the same squares are QUAD records, and the
+//              two pictures must be the same, pixel for pixel.
+//   top right  a hemisphere of radius R facing the viewer, built of triangles on a 3-degree grid,
+//              grey, with a `globe` (a sun, the terminator, rgb and alpha by night and day, a
+//              Lambert share, the limb), over a dark ground. `points` lists pixels and the
+//              colour the header's arithmetic gives there.
+//   bottom     a dark and a bright ground; multiplying discs (one opaque, one at alpha 0.5, and
+//              the two overlapping), in the world and on screen; `points` again.
+// ?plant=tri|globe|mul plants a fault the gate must catch: one triangle's t moved by 0.3 (the
+// triquads picture then differs); the sun turned 12 degrees from the one the points assume; the
+// multiplying discs drawn with the alpha blend.
+export function globeScene(canvas, q) {
+  const W = canvas.width, H = canvas.height, plant = q.get('plant') || '';
+  const vp = new Float32Array([2 / W, 0, 0, 0, 0, 2 / H, 0, 0, 0, 0, -0.001, 0, -1, -1, 0, 1]);
+  const main = [], points = [];
+  const shot = (x, yw) => [x, H - 1 - yw];   // a pixel's (x, y from the top) from its world y (pixel rows from the bottom)
+  // the triangles (or quads)
+  const asQuads = q.get('triquads') === '1';
+  const tp = PARAMS_NEUTRAL.slice();
+  tp[PARAM.DIM] = 0.9; tp[PARAM.DIM + 1] = 0.95; tp[PARAM.DIM + 2] = 1; tp[PARAM.FADE] = 0.8;
+  tp[PARAM.RAMP0] = 0.9; tp[PARAM.RAMP0 + 1] = 0.2; tp[PARAM.RAMP0 + 2] = 0.1;
+  tp[PARAM.RAMP1] = 0.1; tp[PARAM.RAMP1 + 1] = 0.7; tp[PARAM.RAMP1 + 2] = 0.9;
+  tp[PARAM.TINT] = 0.5; tp[PARAM.TINT + 1] = 0.9; tp[PARAM.TINT + 2] = 0.6;
+  const tris = new Batch(asQuads ? KIND.QUAD : KIND.TRIANGLE);
+  tris.params = tp;
+  const S = 40, X0 = 24, Y0 = H - 24 - 3 * S;
+  for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) {
+    const x0 = X0 + i * (S + 4), y0 = Y0 + j * (S + 4), x1 = x0 + S, y1 = y0 + S, k = j * 6 + i;
+    const mode = [0, COLOUR.RAMP, COLOUR.TINT][j], t = i / 5;
+    const rgba = [60 + 30 * i, 220 - 25 * i, 90 + 20 * j, 255 - 20 * (i % 3)];
+    if (asQuads) tris.add([x0 + S / 2, y0 + S / 2, 0], [S, S, 0], [t, 0, 0], 0, rgba, 0, mode);
+    else {
+      const tt = plant === 'tri' && k === 7 ? t + 0.3 : t;
+      tris.add([x0, y0, 0], [x1, y0, 0], [x1, y1, 0], tt, rgba, 0, mode);
+      tris.add([x0, y0, 0], [x1, y1, 0], [x0, y1, 0], tt, rgba, 0, mode);
+    }
+  }
+  main.push(tris);
+  // the globe
+  const R = Math.round(Math.min(W, H) * 0.22), cx = Math.round(W * 0.72), cy = Math.round(H * 0.68);
+  const G = [24, 30, 44], GREY = [200, 200, 200, 255];
+  const ground = new Batch(KIND.QUAD);
+  ground.add([cx, cy, -0.5], [2.4 * R, 2.4 * R, 0], null, 0, [...G, 255]);
+  main.push(ground);
+  const norm = (v) => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
+  const sun = norm([-0.45, 0.35, 0.55]);
+  const turn = (v, a) => [v[0] * Math.cos(a) - v[2] * Math.sin(a), v[1], v[0] * Math.sin(a) + v[2] * Math.cos(a)];
+  const globe = { centre: [cx, cy, 0], sun: plant === 'globe' ? turn(sun, 12 * Math.PI / 180) : sun, day: [-0.1, 0.15], rgb: [0.3, 1.2], alpha: [0.6, 1], lambert: 0.5, limb: [0, 0.25] };
+  const sph = new Batch(KIND.TRIANGLE);
+  sph.globe = globe;
+  const P = (th, ph) => { const a = th * Math.PI / 180, b = ph * Math.PI / 180; return [cx + R * Math.sin(a) * Math.cos(b), cy + R * Math.sin(a) * Math.sin(b), R * Math.cos(a)]; };
+  for (let th = 0; th < 90; th += 3) for (let ph = 0; ph < 360; ph += 3) {
+    const a = P(th, ph), b = P(th + 3, ph), c = P(th + 3, ph + 3), d = P(th, ph + 3);
+    sph.add(a, b, c, 0, GREY);
+    if (th > 0) sph.add(a, c, d, 0, GREY);
+  }
+  main.push(sph);
+  const sstep = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  const mix = (a, b, t) => a + (b - a) * t;
+  for (const [u, v] of [[0, 0], [-0.5, 0.4], [0.55, -0.4], [0.2, 0.25], [-0.82, 0.3], [0.95, 0.2], [0.6, 0.5], [0.35, 0.05], [-0.2, -0.6]]) {
+    const x = Math.round(cx + u * R), yw = Math.round(cy + v * R);
+    const nx = (x + 0.5 - cx) / R, ny = (yw + 0.5 - cy) / R, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+    const d = nx * sun[0] + ny * sun[1] + nz * sun[2], day = sstep(globe.day[0], globe.day[1], d);
+    const f = mix(globe.rgb[0], globe.rgb[1], day * mix(1, Math.max(d, 0), globe.lambert));
+    const a = mix(globe.alpha[0], globe.alpha[1], day) * sstep(globe.limb[0], globe.limb[1], nz);
+    const want = G.map((g, k) => Math.round(Math.min(1, GREY[k] / 255 * f) * 255 * a + g * (1 - a)));
+    const [sx, sy] = shot(x, yw);
+    points.push({ what: 'globe at (' + u + ', ' + v + '): sun ' + d.toFixed(3) + ', limb ' + nz.toFixed(3), x: sx, y: sy, want });
+  }
+  // multiply
+  const DARK = [60, 80, 100], BRIGHT = [200, 190, 170], MA = [220, 120, 40, 255], MB = [100, 180, 220, 128];
+  const mg = new Batch(KIND.QUAD);
+  const hb = Math.round(H * 0.42);
+  mg.add([W / 4, hb / 2, 0], [W / 2, hb, 0], null, 0, [...DARK, 255]);
+  mg.add([3 * W / 4, hb / 2, 0], [W / 2, hb, 0], null, 0, [...BRIGHT, 255]);
+  main.push(mg);
+  const r = Math.round(Math.min(W, H) * 0.07), dx = Math.round(r * 0.6);
+  const wy = Math.round(hb * 0.72), sy = H - Math.round(hb * 0.28);   // world discs' y from the bottom; screen discs' y from the top
+  const mw = new Batch(KIND.DISC), ms = new Batch(KIND.DISC, [0, 0, 0], false, true);
+  for (const cxx of [Math.round(W / 4), Math.round(3 * W / 4)]) {
+    mw.add([cxx - dx, wy, 0], [r, 0, 0], null, 0, MA); mw.add([cxx + dx, wy, 0], [r, 0, 0], null, 0, MB);
+    ms.add([cxx - dx, sy, 0], [r, 0, 0], null, 0, MA); ms.add([cxx + dx, sy, 0], [r, 0, 0], null, 0, MB);
+  }
+  mw.blend = ms.blend = plant === 'mul' ? 'alpha' : 'multiply';
+  main.push(mw, ms);
+  const mul = (dst, c) => dst.map((v, k) => Math.round(255 * Math.min(1, 2 * (v / 255) * mix(0.5, c[k] / 255, c[3] / 255))));
+  for (const [g, cxx, name] of [[DARK, Math.round(W / 4), 'dark'], [BRIGHT, Math.round(3 * W / 4), 'bright']]) {
+    for (const [y, what] of [[H - 1 - wy, 'world'], [sy, 'screen']]) {
+      points.push({ what: 'multiply ' + what + ' ' + name + ' ground', x: cxx, y: y - r - Math.round(r * 0.5), want: g });
+      points.push({ what: 'multiply ' + what + ' ' + name + ' A alone', x: cxx - dx - Math.round(r * 0.7), y, want: mul(g, MA) });
+      points.push({ what: 'multiply ' + what + ' ' + name + ' B alone (alpha 0.5)', x: cxx + dx + Math.round(r * 0.7), y, want: mul(g, MB) });
+      points.push({ what: 'multiply ' + what + ' ' + name + ' A then B', x: cxx, y, want: mul(mul(g, MA), MB) });
+    }
+  }
+  return { vp, main, points, opts: { viewport: [0, 0, W, H], depthTest: false } };
+}
+// ?globe=1: what draw() refuses (GLOBE, BLEND), each tried once before the first frame; the last
+// two are draws that must NOT throw (a multiplying batch; a globe with only a sun).
+export function globeRefusals(gs, tryDraw) {
+  const sph = gs.main[2], vp = gs.vp, viewport = gs.opts.viewport;
+  const g = sph.globe;
+  const log = {
+    withShadow: tryDraw([asBatch(sph)], vp, { viewport, shadow: { center: g.centre, radius: 50 } }),
+    noSun: tryDraw([asBatch(sph, { globe: { day: [0, 1] } })], vp, { viewport }),
+    zeroSun: tryDraw([asBatch(sph, { globe: { sun: [0, 0, 0] } })], vp, { viewport }),
+    shortDay: tryDraw([asBatch(sph, { globe: { sun: [0, 0, 1], day: [0] } })], vp, { viewport }),
+    badBlend: tryDraw([asBatch(sph, { blend: 'screen' })], vp, { viewport }),
+    multiplyDraws: tryDraw([asBatch(gs.main[4])], vp, { viewport }),
+    sunOnlyDraws: tryDraw([asBatch(sph, { globe: { sun: [0, 0, 1] } })], vp, { viewport }),
+  };
+  log.ok = !!log.withShadow && !!log.noSun && !!log.zeroSun && !!log.shortDay && !!log.badBlend && log.multiplyDraws === null && log.sunOnlyDraws === null;
+  return log;
+}
+
+// ---- ?ribbon=1: RIBBON lines and arcs, and DOTS (draw.js's header, 2026-11-23) ----
+// One draw() with the depth test on. Left (x < 576 device pixels): a pixel-space orthographic view
+// (world units are device pixels, y UP from the canvas's bottom) over a dark ground:
+//   ribbon lines across (widths 1, 2, 3.5, 6, 11 px) and down (the same), a line at 30 degrees
+//   (4 px), a bent arc (3 px), DOTS (lines of no length with round ends; 3, 6, 12 px), a round-ended
+//   and a flush line (8 px), a line of no width of its own whose FLOOR is 2.5 px (so 5 px), an
+//   additive line, a GLOBE-lit line, and FLOW on a line and an arc.
+// Right (x >= 600): a perspective view of a ground, with its own `vp` per batch (BATCH MATRIX):
+//   ribbon lines (3 px) across the view at three depths, one (5 px) running away from the eye, one
+//   (3 px) that starts behind the eye (cut at the near plane), and a wall of TRIANGLE records in
+//   front of the farthest line.
+// `measures` are rectangles of pixels whose summed COVERAGE (each pixel's (colour - ground) /
+// (ink - ground) on the channel where those differ most) must be `want`: across a line, its width
+// in pixels over the cosine of the scan's angle to the line's normal (exact for the header's
+// coverage, which falls off linearly over one pixel); over a dot or a round-ended line, the area
+// pi (hw^2 + 1/12) (+ length x width); over a flush line, (length + 1) x width. `points` are pixels
+// with the colour the arithmetic gives (the additive line, the globe's line, the wall in front).
+// ?plant=ribwidth|ribtube|ribflush plants a fault the gate must catch: every ribbon 1.25 x the
+// width the measures assume; the perspective lines drawn as tubes (no `ribbon`) of the world width
+// that is 3 px at the middle depth; the dots and the round line drawn without VARIANT_ROUND.
+export function ribbonScene(canvas, q) {
+  const W = canvas.width, H = canvas.height, plant = q.get('plant') || '';
+  const vp = new Float32Array([2 / W, 0, 0, 0, 0, 2 / H, 0, 0, 0, 0, -0.001, 0, -1, -1, 0, 1]);
+  const K = plant === 'ribwidth' ? 1.25 : 1;
+  const ROUND = plant === 'ribflush' ? 0 : VARIANT_ROUND;
+  const DARK = [24, 28, 36], LC = [240, 220, 120, 255], CLEAR = [16, 20, 28];
+  const main = [], measures = [], points = [];
+  const row = (yw) => H - 1 - Math.floor(yw);   // the pixel row (from the top) holding world y
+  const ground = new Batch(KIND.QUAD);
+  ground.add([288, H / 2, -0.5], [576, H, 0], null, 0, [...DARK, 255]);
+  main.push(ground);
+  const lines = new Batch(KIND.LINE), arcs = new Batch(KIND.ARC);
+  lines.ribbon = true; arcs.ribbon = true;
+  const col = (x, yw, half, want, what, g, ink) => measures.push({ what, x0: Math.floor(x), x1: Math.floor(x), y0: row(yw) - half, y1: row(yw) + half, ground: g || DARK, ink: ink || LC.slice(0, 3), want });
+  const rowm = (xw, yw, half, want, what, g, ink) => measures.push({ what, x0: Math.floor(xw) - half, x1: Math.floor(xw) + half, y0: row(yw), y1: row(yw), ground: g || DARK, ink: ink || LC.slice(0, 3), want });
+  const box = (x0, x1, y0w, y1w, want, what) => measures.push({ what, x0: Math.floor(x0), x1: Math.floor(x1), y0: row(y1w), y1: row(y0w), ground: DARK, ink: LC.slice(0, 3), want });
+  const WS = [1, 2, 3.5, 6, 11];
+  WS.forEach((w, i) => {
+    const y = 560.37 - 28 * i;
+    lines.add([20, y, 0], [w * K, 0, 0], [260, y, 0], 0, LC);
+    col(140, y, Math.ceil(w / 2) + 4, w, 'across, ' + w + ' px');
+    const x = 300.21 + 30 * i;
+    lines.add([x, 430, 0], [w * K, 0, 0], [x, 580, 0], 0, LC);
+    rowm(x, 505, Math.ceil(w / 2) + 4, w, 'down, ' + w + ' px');
+  });
+  points.push({ what: 'the middle of the 6 px line across', x: 140, y: row(476.37), want: LC.slice(0, 3) });
+  // 30 degrees, 4 px: a column crosses it over 4 / cos 30
+  const a30 = Math.PI / 6;
+  lines.add([20, 300, 0], [4 * K, 0, 0], [200, 300 + 180 * Math.tan(a30), 0], 0, LC);
+  col(110, 300 + 90 * Math.tan(a30), 8, 4 / Math.cos(a30), 'at 30 degrees, 4 px');
+  // an arc bent 40 px across its chord (its apex 20 px up), 3 px: across at the apex
+  arcs.add([20, 230, 0], [3 * K, 0, 40], [260, 230, 0], 0, LC);
+  col(140, 250, 6, 3, 'an arc at its apex, 3 px');
+  // dots and round and flush ends
+  const area = (hw) => Math.PI * (hw * hw + 1 / 12);
+  [3, 6, 12].forEach((d, k) => {
+    const x = 320 + 40 * k, y = 380;
+    lines.add([x, y, 0], [d * K, 0, 0], [x, y, 0], 0, LC, 0, ROUND);
+    box(x - d / 2 - 3, x + d / 2 + 3, y - d / 2 - 3, y + d / 2 + 3, area(d / 2), 'a dot, ' + d + ' px');
+  });
+  lines.add([310, 320, 0], [8 * K, 0, 0], [410, 320, 0], 0, LC, 0, ROUND);
+  box(300, 420, 311, 329, 100 * 8 + area(4), 'a round-ended line, 100 x 8 px');
+  lines.add([310, 290, 0], [8 * K, 0, 0], [410, 290, 0], 0, LC);
+  box(300, 420, 281, 299, 101 * 8, 'a flush line, 100 x 8 px (half a pixel past each end)');
+  main.push(lines, arcs);
+  // FLOOR: a line of no width of its own, 2.5 px of half width from the tile setting
+  const floor = new Batch(KIND.LINE);
+  floor.ribbon = true;
+  floor.params = PARAMS_NEUTRAL.slice(); floor.params[PARAM.FLOOR] = 2.5 * K;
+  floor.add([20, 200.37, 0], [0, 0, 0], [260, 200.37, 0], 0, LC);
+  col(140, 200.37, 7, 5, 'FLOOR 2.5 px of half width');
+  main.push(floor);
+  // additive
+  const A = [200, 40, 20, 128];
+  const add = new Batch(KIND.LINE);
+  add.ribbon = true; add.blend = 'add';
+  add.add([20, 160, 0], [9 * K, 0, 0], [260, 160, 0], 0, A);
+  points.push({ what: 'an additive line\'s middle', x: 140, y: row(160), want: DARK.map((v, k) => Math.min(255, v + Math.round(A[k] * A[3] / 255))) });
+  main.push(add);
+  // GLOBE: the centre right under the line's middle, the sun along +x, so s is about 0 there. s is
+  // taken at the ends (n from the centre to each) and interpolated linearly between them (GLOBE).
+  const gl = new Batch(KIND.LINE);
+  gl.ribbon = true;
+  gl.globe = { centre: [140, 120, -50], sun: [1, 0, 0], day: [-0.1, 0.1], rgb: [0.4, 1], alpha: [1, 1] };
+  gl.add([20, 120, 0], [9 * K, 0, 0], [260, 120, 0], 0, LC);
+  const sEnd = 120 / Math.hypot(120, 50), sAt = -sEnd + 2 * sEnd * (140.5 - 20) / 240;
+  const ss = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  const gf = 0.4 + 0.6 * ss(-0.1, 0.1, sAt);
+  points.push({ what: 'a GLOBE-lit line near its terminator (s ' + sAt.toFixed(4) + ', rgb x ' + gf.toFixed(3) + ')', x: 140, y: row(120), want: LC.slice(0, 3).map((v) => Math.round(v * gf)) });
+  main.push(gl);
+  // FLOW on a ribbon line and arc (drawn; not measured)
+  const fl = new Batch(KIND.LINE), fa = new Batch(KIND.ARC);
+  fl.ribbon = true; fa.ribbon = true;
+  fl.params = fa.params = PARAMS_NEUTRAL.slice(); fl.params[PARAM.FLOW] = 0.25;
+  fl.add([20, 80, 0], [6 * K, 0, 0], [260, 80, 0], 0, [90, 200, 255, 255], 0, VARIANT_FLOW);
+  fa.add([300, 120, 0], [4 * K, 0, 30], [540, 120, 0], 0, [255, 140, 200, 255], 0, VARIANT_FLOW | VARIANT_ROUND);
+  main.push(fl, fa);
+  points.push({ what: 'the ground between lines', x: 140, y: row(140), want: DARK });
+  // the perspective panel, x 600..960: its own matrix, shifted into that part of the canvas
+  const PX0 = 600, PW = W - PX0;
+  const S = new Float32Array([PW / W, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, (PX0 + PW / 2) / (W / 2) - 1, 0, 0, 1]);
+  const eye = [0, -30, 18];
+  const pvp = mul(S, mul(perspective(40 * Math.PI / 180, PW / H, 1, 200), lookAt(eye, [0, 4, 0], [0, 0, 1])));
+  const proj = (p) => { const c = [0, 1, 2, 3].map((r) => pvp[r] * p[0] + pvp[4 + r] * p[1] + pvp[8 + r] * p[2] + pvp[12 + r]); return [(c[0] / c[3] + 1) / 2 * W, (1 - c[1] / c[3]) / 2 * H]; };
+  const DARK2 = [36, 40, 52], WALL = [150, 60, 60];
+  const pg = new Batch(KIND.QUAD), wall = new Batch(KIND.TRIANGLE), pl = new Batch(KIND.LINE);
+  pg.vp = wall.vp = pl.vp = pvp;
+  // The ground lies 1 unit below the lines: a ribbon's depth is its centre line's at every pixel
+  // (it faces the camera), so on a ground it lay on, the ground's nearer half would hide it.
+  pg.add([0, 2.5, -1], [30, 35, 0], null, 0, [...DARK2, 255]);
+  wall.add([-4, 5, -1], [-1, 5, -1], [-1, 5, 3], 0, [...WALL, 255]);
+  wall.add([-4, 5, -1], [-1, 5, 3], [-4, 5, 3], 0, [...WALL, 255]);
+  const tube = plant === 'ribtube';
+  pl.ribbon = !tube;
+  // a tube's world width that is 3 px at y = 0 (pixels per world unit there, across the view)
+  const ppu0 = Math.abs(proj([0.5, 0, 0.01])[0] - proj([-0.5, 0, 0.01])[0]);
+  const pw = (w) => (tube ? w / ppu0 : w * K);
+  const ink = LC.slice(0, 3);
+  const dirOf = (a, b) => { const p = proj(a), r = proj(b), l = Math.hypot(r[0] - p[0], r[1] - p[1]); return [(r[0] - p[0]) / l, (r[1] - p[1]) / l]; };
+  for (const y of [-10, 0, 10]) {
+    pl.add([-12, y, 0.01], [pw(3), 0, 0], [12, y, 0.01], 0, LC);
+    const [sx, sy] = proj([2, y, 0.01]);
+    measures.push({ what: 'perspective, across at depth y = ' + y + ', 3 px', x0: Math.floor(sx), x1: Math.floor(sx), y0: Math.floor(sy) - 7, y1: Math.floor(sy) + 7, ground: DARK2, ink, want: 3 });
+  }
+  pl.add([0, -12, 0.01], [pw(5), 0, 0], [0, 17, 0.01], 0, LC);
+  for (const y of [-8, 4, 14]) {
+    const [sx, sy] = proj([0, y, 0.01]);
+    measures.push({ what: 'perspective, running away from the eye, at y = ' + y + ', 5 px', x0: Math.floor(sx) - 8, x1: Math.floor(sx) + 8, y0: Math.floor(sy), y1: Math.floor(sy), ground: DARK2, ink, want: 5 });
+  }
+  pl.add([4, -70, 0.01], [pw(3), 0, 0], [4, 15, 0.01], 0, LC);   // from behind the eye (its start, y = -70, lies behind the eye)
+  for (const y of [-6, 8]) {
+    const [sx, sy] = proj([4, y, 0.01]), d = dirOf([4, y - 0.5, 0.01], [4, y + 0.5, 0.01]);
+    measures.push({ what: 'perspective, a line cut at the near plane, at y = ' + y + ', 3 px', x0: Math.floor(sx) - 9, x1: Math.floor(sx) + 9, y0: Math.floor(sy), y1: Math.floor(sy), ground: DARK2, ink, want: 3 / Math.abs(d[1]) });
+  }
+  const [wx, wy] = proj([-2.5, 10, 0.01]);
+  points.push({ what: 'the wall in front of the farthest line', x: Math.floor(wx), y: Math.floor(wy), want: WALL });
+  const [gx, gy] = proj([-8, 3, -1]);
+  points.push({ what: 'the perspective ground between lines', x: Math.floor(gx), y: Math.floor(gy), want: DARK2 });
+  points.push({ what: 'the clear colour above the perspective ground', x: PX0 + 20, y: 20, want: CLEAR });
+  main.push(pg, wall, pl);
+  return { vp, main, points, measures, opts: { viewport: [0, 0, W, H] } };
+}
+
+// ---- ?shapes=1: the SCREEN SHAPES of draw.js's header (2026-11-23) ----
+// Screen batches only, in device pixels from the top-left, over a dark screen quad: a flat line, a
+// round-capped line (VARIANT_ROUND), three dashed lines (VARIANT_DASH: 10 on 10 off; the same with
+// a phase of 5 px; round-capped, 10 on 14 off), a ring (a STROKE of a disc, 4 px on a 40 px
+// radius), a stroke of a rounded rectangle (3 px), and three radial GRADIENT discs (one centred,
+// one with its focal point moved and its outer colour transparent, one with an inner circle). `measures` are summed
+// coverage over rectangles (as ?ribbon=1's): a line's area, length x width (+ pi (hw^2 + 1/12) for
+// round caps); a dashed line's, the dashes'; a stroke's, its centre line's length x its width.
+// `points` are pixels whose colour the arithmetic gives: a dash and a gap of each pattern, and
+// gradient colours along radii (premultiplied mixing, composited over the ground).
+// ?plant=sround|sdash|sstroke|sgrad plants a fault the gate must catch: the round line drawn
+// flat; the phase left out; the strokes 1.25 x the width measured; the focal point left out.
+export function shapesScene(canvas, q) {
+  const W = canvas.width, H = canvas.height, plant = q.get('plant') || '';
+  const DARK = [24, 28, 36], INK = [240, 220, 120, 255];
+  const ink = INK.slice(0, 3);
+  const S = (kind) => new Batch(kind, [0, 0, 0], false, true);
+  const ground = S(KIND.QUAD);
+  ground.add([W / 2, H / 2, 0], [W, H, 0], [0, 0, 0], 0, [...DARK, 255]);
+  const lines = S(KIND.LINE), discs = S(KIND.DISC), quads = S(KIND.QUAD);
+  const measures = [], points = [];
+  const box = (x0, x1, y0, y1, want, what) => measures.push({ what, x0, x1, y0, y1, ground: DARK, ink, want });
+  const area = (hw) => Math.PI * (hw * hw + 1 / 12);
+  const x0 = 40.3, L = 200, w = 6, hw = w / 2;
+  lines.add([x0, 60.4, 0], [w, 0, 0], [x0 + L, 60.4, 0], 0, INK);
+  box(30, 250, 50, 71, L * w, 'a flat line, 200 x 6 px');
+  lines.add([x0, 100.4, 0], [w, 0, 0], [x0 + L, 100.4, 0], 0, INK, 0, plant === 'sround' ? 0 : VARIANT_ROUND);
+  box(30, 250, 90, 111, L * w + area(hw), 'a round-capped line, 200 x 6 px');
+  lines.add([x0, 140.4, 0], [w, 10, 10], [x0 + L, 140.4, 0], 0, INK, 0, VARIANT_DASH);
+  box(30, 250, 130, 151, 10 * 10 * w, 'dashed 10 on 10 off, 200 px');
+  points.push({ what: 'dash 10/10: in the first dash', x: 45, y: 140, want: ink }, { what: 'dash 10/10: in the first gap', x: 55, y: 140, want: DARK });
+  lines.add([x0, 180.4, 0], [w, 10, 10], [x0 + L, 180.4, plant === 'sdash' ? 0 : 5], 0, INK, 0, VARIANT_DASH);
+  box(30, 250, 170, 191, 10 * 10 * w, 'dashed 10 on 10 off, phase 5 px, 200 px');
+  points.push({ what: 'dash phase 5: in the first (half) dash', x: 42, y: 180, want: ink }, { what: 'dash phase 5: in the first gap', x: 50, y: 180, want: DARK });
+  lines.add([x0, 220.4, 0], [w, 10, 14], [x0 + 178, 220.4, 0], 0, INK, 0, VARIANT_DASH | VARIANT_ROUND);
+  box(30, 230, 210, 231, 8 * (10 * w + area(hw)), 'dashed round, 10 on 14 off, 178 px: 8 capsules');
+  points.push({ what: 'dash round: in a gap', x: Math.floor(x0 + 17), y: 220, want: DARK });
+  // strokes
+  const sk = plant === 'sstroke' ? 1.25 : 1;
+  discs.add([330.3, 100.4, 0], [40, 4 * sk, 0], null, 0, INK, 0, VARIANT_STROKE);
+  box(280, 380, 50, 150, 2 * Math.PI * 40 * 4, 'a ring: a disc of radius 40 stroked 4 px');
+  points.push({ what: 'the ring\'s middle (empty)', x: 330, y: 100, want: DARK });
+  quads.add([330, 220, 0], [120, 60, 0], [12, 3 * sk, 0], 0, INK, 0, VARIANT_STROKE);
+  box(262, 398, 182, 258, (2 * (120 - 24) + 2 * (60 - 24) + 2 * Math.PI * 12) * 3, 'a rounded rectangle 120 x 60 (radius 12) stroked 3 px');
+  points.push({ what: 'the rectangle\'s inside (empty)', x: 330, y: 220, want: DARK });
+  // gradients: inner colour aux (0..1), inner alpha pos.z; focal point size[1], size[2]
+  const grad = (cx, cy, R, inner, ia, outer, f, label, offs, r0px = 0) => {
+    const ff = plant === 'sgrad' ? [0, 0] : f;
+    discs.add([cx, cy, ia], [R, ff[0], ff[1]], inner, r0px, outer, 0, VARIANT_GRADIENT);
+    for (const [dx, dy] of offs) {
+      const px = Math.floor(cx + dx), py = Math.floor(cy + dy);
+      // the header's t at the pixel's centre, in units of R
+      const q = [(px + 0.5 - cx - f[0]) / R, (py + 0.5 - cy - f[1]) / R], e = [-f[0] / R, -f[1] / R];
+      const r0 = r0px / R, dr = 1 - r0;
+      const a = e[0] * e[0] + e[1] * e[1] - dr * dr, b = q[0] * e[0] + q[1] * e[1] + r0 * dr;
+      const t = Math.min(1, Math.max(0, (b - Math.sqrt(Math.max(b * b - a * (q[0] * q[0] + q[1] * q[1] - r0 * r0), 0))) / a));
+      const oa = outer[3] / 255, pa = ia + (oa - ia) * t;
+      const want = [0, 1, 2].map((k) => Math.round(255 * (inner[k] * ia * (1 - t) + outer[k] / 255 * oa * t) + DARK[k] * (1 - pa)));
+      points.push({ what: label + ' at (' + dx + ', ' + dy + '), t ' + t.toFixed(3), x: px, y: py, want });
+    }
+  };
+  const radial = [];
+  for (let k = 0; k <= 11; k++) radial.push([0.3 + 4 * k, 0.2]);
+  grad(520.3, 100.4, 50, [1, 0.2, 0.1], 1, [40, 80, 200, 255], [0, 0], 'gradient (centred)', radial.concat([[0, -30], [-25, 25]]));
+  grad(680.3, 100.4, 50, [1, 0.9, 0.5], 1, [255, 255, 255, 0], [-20, -15], 'gradient (focal -20, -15; to transparent)', [[-20, -15], [-10, -8], [0, 0], [15, 10], [30, 20], [-30, 0], [0, 35]]);
+  // a shaded ball as Holon's pages draw one: Canvas's createRadialGradient(x - 0.3 r, y - 0.35 r, 0.15 r, x, y, r)
+  grad(840.3, 100.4, 50, [232 / 255, 160 / 255, 138 / 255], 1, [187, 76, 46, 255], [-15, -17.5], 'a shaded ball (inner radius 7.5)', [[-15, -17.5], [-12, -15], [-5, -5], [0, 0], [10, 10], [25, 20], [-30, 20], [35, -10]], 7.5);
+  return { vp: IDENTITY, main: [ground, lines, discs, quads], points, measures, opts: { viewport: [0, 0, W, H] } };
 }

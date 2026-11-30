@@ -101,6 +101,9 @@ impl Scene for Atoms {
     fn status(&self) -> Status {
         Status::Simulated
     }
+    fn phase(&self) -> crate::CoordinationPhase {
+        crate::CoordinationPhase::PhaseII
+    }
     fn source(&self) -> &'static str {
         "Computed as you watch by this repository's engine (holon-render's Sim, through holon-draw-atoms): one H2 molecule, started stretched 15% and turning with kT at 300 K, in the engine's 24-bohr walled box (the frame), followed by its first atom. The pair curve is the engine's own: H2 in the STO-3G basis, full CI (holon-chem), computed ahead of time on the 492 knots the atoms page solves on load and built in (holon-draw-atoms/data/h2_sto3g.json; R_e 1.3887 bohr, D_e 0.2041 Eh), because the solve takes over a second. Exact in that model, not a prediction of experiment. No three-body table is loaded; two atoms need none. Atoms are drawn as the engine draws them, as balls of half that bond length."
     }

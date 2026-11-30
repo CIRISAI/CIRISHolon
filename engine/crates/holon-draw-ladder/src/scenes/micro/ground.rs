@@ -91,6 +91,9 @@ impl Scene for Ground {
     fn status(&self) -> Status {
         Status::Illustration
     }
+    fn phase(&self) -> crate::CoordinationPhase {
+        crate::CoordinationPhase::PhaseII
+    }
     fn source(&self) -> &'static str {
         "A picture at true size, of no particular place: 40 cm paving slabs with 8 mm joints, a 10 cm kerb, soil crumbs of 1 to 7 mm, grass blades 4 to 10 cm tall, grit, and a dew drop 2 mm across on the slab. Every position is drawn from a seed; nothing is measured or computed."
     }

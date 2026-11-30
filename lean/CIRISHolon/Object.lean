@@ -274,4 +274,168 @@ theorem diag_not_closed_under_coherence :
     ⟨ρplus, ρmix, fun _ => hadamard_splits_diagonal.1,
       hadamard_splits_diagonal.2⟩
 
+/-! ### Selection IS closure of the consumer's square (DRY collapse) -/
+
+/-- A target reading `q` factors through a view `v`: the single primitive behind
+    both self-closure (`q = v ∘ T`) and consumer selection (`q = u ∘ T`). -/
+def Factors {X C D : Type*} (v : X → C) (q : X → D) : Prop :=
+  ∃ h : C → D, q = h ∘ v
+
+/-- Self-closure is `Factors` with `q = v ∘ T`, definitionally. -/
+theorem closed_iff_factors {X C : Type*} {v : X → C} {T : X → X} :
+    Closed v T ↔ Factors v (v ∘ T) := Iff.rfl
+
+/-- `Factors` fails iff `NonFactoring` exhibits a witness pair. -/
+theorem nonfactoring_iff_not_factors {X C D : Type*} [Nonempty D]
+    {v : X → C} {q : X → D} :
+    NonFactoring (fun _ : Unit => v) q ↔ ¬ Factors v q := by
+  constructor
+  · rintro ⟨x, y, hv, hq⟩ ⟨h, hh⟩
+    have hxy : v x = v y := hv ()
+    have hx := congrFun hh x
+    have hy := congrFun hh y
+    simp only [Function.comp_apply] at hx hy
+    exact hq (by rw [hx, hy, hxy])
+  · intro h
+    by_contra hnf
+    apply h
+    have hfib : ∀ x y, v x = v y → q x = q y := by
+      intro x y hxy
+      by_contra hne
+      exact hnf ⟨x, y, fun _ => hxy, hne⟩
+    classical
+    refine ⟨fun c => if hc : ∃ x, v x = c then q hc.choose
+                     else Classical.arbitrary D, ?_⟩
+    funext x
+    have hex : ∃ y, v y = v x := ⟨x, rfl⟩
+    simp only [Function.comp_apply, dif_pos hex]
+    exact (hfib _ x hex.choose_spec).symm
+
+/-- A candidate summary `s` is **carried** by consumer target `q` over baseline
+    `w` when `w` alone fails to factor `q` and adjoining `s` closes it.
+    Zero new primitives: selection is factoring applied to `q = u ∘ T`. -/
+def Carried {X W S D : Type*} (w : X → W) (s : X → S) (q : X → D) : Prop :=
+  ¬ Factors w q ∧ Factors (fun x => (w x, s x)) q
+
+/-- **Selection normal form**: if `s` is carried by `q` over `w`, then `s`
+    separates a witness pair `(x, y)` of `(w, q)`. -/
+theorem carried_separates_witness {X W S D : Type*} [Nonempty D]
+    {w : X → W} {s : X → S} {q : X → D}
+    (hc : Carried w s q) :
+    ∃ x y : X, w x = w y ∧ q x ≠ q y ∧ s x ≠ s y := by
+  obtain ⟨x, y, hw, hq⟩ := nonfactoring_iff_not_factors.mpr hc.1
+  have hxy : w x = w y := hw ()
+  obtain ⟨h, hh⟩ := hc.2
+  refine ⟨x, y, hxy, hq, ?_⟩
+  intro hs
+  have hx := congrFun hh x
+  have hy := congrFun hh y
+  simp only [Function.comp_apply] at hx hy
+  exact hq (by rw [hx, hy, hxy, hs])
+
+/-! ### Phase map of coordination (C / A″ / D from one predicate `Factors`) -/
+
+/-- Factoring composes transitively: if `c` factors through `v` and `q` factors
+    through `c`, then `q` factors through `v`. -/
+theorem factors_trans {X C₁ C₂ D : Type*} {v : X → C₁} {c : X → C₂} {q : X → D}
+    (hvc : Factors v c) (hcq : Factors c q) : Factors v q := by
+  rcases hvc with ⟨h₁, hh₁⟩
+  rcases hcq with ⟨h₂, hh₂⟩
+  exact ⟨h₂ ∘ h₁, by rw [hh₂, hh₁]; rfl⟩
+
+/-- **Phase I (Conservation-closed / `C`)**: when the baseline `w` already factors
+    the consumer target `q`, NO candidate summary `s` is carried — even if `s` is
+    self-closed (`Closed s T`). -/
+theorem phase_I_not_carried_of_factors {X W S D : Type*}
+    {w : X → W} {s : X → S} {q : X → D}
+    (hf : Factors w q) : ¬ Carried w s q :=
+  fun hc => hc.1 hf
+
+/-- **Phase II (Within-system bottleneck / `A″`)**: if a family of internal
+    consumers `q j` all factor through a common system state `c`, and `(w, s*)`
+    factors `c`, then `s*` is simultaneously `Carried` by EVERY internal consumer
+    that `w` alone fails to close — independent of which `q j` is read. -/
+theorem phase_II_within_system_core {X W S C J : Type*} {D : J → Type*}
+    {w : X → W} {s : X → S} {c : X → C} {q : (j : J) → X → D j}
+    (hcore : Factors (fun x => (w x, s x)) c)
+    (hcons : ∀ j, Factors c (q j)) :
+    ∀ j, ¬ Factors w (q j) → Carried w s (q j) :=
+  fun j hfail => ⟨hfail, factors_trans hcore (hcons j)⟩
+
+/-- **Phase IIIa (Cross-system symmetry transfer / `D`)**: if an upstream
+    surjection `σ` (with right inverse `σ_inv`) preserves baseline `w` and maps
+    candidate `s₁` to `s₂ = s₁ ∘ σ`, then `s₁` carried by `q` transfers to
+    `s₂` carried by the rotated consumer `q ∘ σ`. -/
+theorem phase_III_symmetry_transfers_carried {X W S D : Type*}
+    {w : X → W} {s₁ : X → S} {q : X → D}
+    (σ σ_inv : X → X)
+    (hinv_r : ∀ x, σ (σ_inv x) = x)
+    (hw : w ∘ σ = w)
+    (hc : Carried w s₁ q) :
+    Carried w (s₁ ∘ σ) (q ∘ σ) := by
+  constructor
+  · rintro ⟨h, hh⟩
+    apply hc.1
+    refine ⟨h, ?_⟩
+    funext x
+    have hx := congrFun hh (σ_inv x)
+    have hwx : w (σ (σ_inv x)) = w (σ_inv x) := congrFun hw (σ_inv x)
+    simp only [Function.comp_apply, hinv_r] at hx hwx ⊢
+    rw [hx, ← hwx]
+  · rcases hc.2 with ⟨h, hh⟩
+    refine ⟨h, ?_⟩
+    funext x
+    have hx := congrFun hh (σ x)
+    have hwx : w (σ x) = w x := congrFun hw x
+    simp only [Function.comp_apply] at hx ⊢
+    rw [hx, hwx]
+
+/-- **Phase IIIb (Consumer-blind impossibility across an interface / `D`)**:
+    on the minimal 2-channel upstream carrier `Bool × Bool` with swap symmetry
+    `Prod.swap`, two downstream consumers (`Prod.fst`, `Prod.snd`) carry disjoint
+    channels (`fst` vs `snd`). Hence NO consumer-blind choice of channel `s`
+    can simultaneously be carried by both consumers. -/
+theorem phase_III_consumer_blind_impossibility :
+    let w : Bool × Bool → Unit := fun _ => ()
+    (Carried w Prod.fst Prod.fst ∧ ¬ Carried w Prod.snd Prod.fst) ∧
+    (Carried w Prod.snd Prod.snd ∧ ¬ Carried w Prod.fst Prod.snd) ∧
+    (∀ s : Bool × Bool → Bool,
+      s = Prod.fst ∨ s = Prod.snd →
+      ¬ (Carried w s Prod.fst ∧ Carried w s Prod.snd)) := by
+  intro w
+  have hnf_fst : ¬ Factors w Prod.fst := by
+    rintro ⟨h, hh⟩
+    have h1 := congrFun hh (true, false)
+    have h2 := congrFun hh (false, false)
+    simp [w] at h1 h2
+    rw [h1] at h2
+    exact Bool.noConfusion h2
+  have hnf_snd : ¬ Factors w Prod.snd := by
+    rintro ⟨h, hh⟩
+    have h1 := congrFun hh (false, true)
+    have h2 := congrFun hh (false, false)
+    simp [w] at h1 h2
+    rw [h1] at h2
+    exact Bool.noConfusion h2
+  have hcf_ff : Carried w Prod.fst Prod.fst := ⟨hnf_fst, ⟨Prod.snd, rfl⟩⟩
+  have hcf_ss : Carried w Prod.snd Prod.snd := ⟨hnf_snd, ⟨Prod.snd, rfl⟩⟩
+  have hnc_sf : ¬ Carried w Prod.snd Prod.fst := by
+    rintro ⟨_, h, hh⟩
+    have h1 := congrFun hh (true, false)
+    have h2 := congrFun hh (false, false)
+    simp [w] at h1 h2
+    rw [h1] at h2
+    exact Bool.noConfusion h2
+  have hnc_fs : ¬ Carried w Prod.fst Prod.snd := by
+    rintro ⟨_, h, hh⟩
+    have h1 := congrFun hh (false, true)
+    have h2 := congrFun hh (false, false)
+    simp [w] at h1 h2
+    rw [h1] at h2
+    exact Bool.noConfusion h2
+  refine ⟨⟨hcf_ff, hnc_sf⟩, ⟨hcf_ss, hnc_fs⟩, ?_⟩
+  rintro s (rfl | rfl) ⟨h1, h2⟩
+  · exact hnc_fs h2
+  · exact hnc_sf h1
+
 end CIRISHolon.Object

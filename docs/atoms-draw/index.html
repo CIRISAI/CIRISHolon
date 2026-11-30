@@ -73,8 +73,25 @@
       const up = () => { if (pointer && pointer.held) w.ha_release(); pointer = null; };
       canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
       canvas.addEventListener("wheel", (e) => { e.preventDefault(); view.dist = Math.max(24, Math.min(24 * 6, view.dist * Math.exp(e.deltaY * 0.001))); }, { passive: false });
+      // Two-finger pinch zoom (parity with the retired Bevy shell)
+      let pinchDist = null;
+      canvas.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 2) {
+          pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        }
+      }, { passive: true });
+      canvas.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 2 && pinchDist) {
+          const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+          if (d > 10) { view.dist = Math.max(24, Math.min(24 * 6, view.dist * (pinchDist / d))); pinchDist = d; }
+        }
+      }, { passive: true });
+      canvas.addEventListener("touchend", () => { pinchDist = null; }, { passive: true });
 
-      const batches = [], viewport = [0, 0, 0, 0], opts = { viewport };
+      const batches = [], viewport = [0, 0, 0, 0], opts = {
+        viewport,
+        shadow: { center: [0, 0, 0], radius: 18, size: 1024, strength: 0.36 },
+      };
       let shown = false, calibrated = false, epoch = text.epoch;
       function frame(now) {
         if (calibrated) {

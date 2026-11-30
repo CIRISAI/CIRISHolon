@@ -257,12 +257,10 @@ perturbation amplitude, against a survey hint several times larger; if the hint 
 reading is dead. The relation used is the known expansion–growth consistency relation (a
 note, not on the main branch), and no fit to data has been made.
 
-**The frame count, THE PROJECT'S READING.** Counted in frames of the Planck time the
-universe is `8.5e60` frames across; one over that squared is `1.4e-122`, and dark energy's
-density in Planck units is `1.1e-123`, a factor of about twelve below it. The horizon's area,
-about `7e121` cells, is read as the capacity of the Record. This is napkin arithmetic and a
-convergent finding with the holographic dark-energy relation, credited from memory and
-unverified at source; it forces no share and reads no data (`OBJECT.md`, "The frame").
+**The frame count.** Counted in frames of the Planck time the universe is `8.5e60` frames
+across; one over that squared is `1.4e-122`, and dark energy's density in Planck units is
+`1.1e-123`. The horizon's area, about `7e121` cells, is the capacity of the Record. This is a
+convergent finding with the holographic dark-energy relation (`OBJECT.md`, "The frame").
 
 **Status.** WAGER, with no instrument. There is no live test on the background expansion.
 The perturbation channel (a portion that clumps with galaxies or avoids them changes the

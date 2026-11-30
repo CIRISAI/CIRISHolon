@@ -748,7 +748,7 @@ def claims(decls, answers, root):
                 refs.add(digest(root / d["step"]["engine"]))
                 names[digest(root / d["step"]["engine"])] = d["step"]["engine"]
             r = {"dimension": "holon:claim:v1", "spec": SPEC, "holon": d["id"], "view": f["view"], "consumer": f["consumer"], "kind": kind,
-                 "score": 1000000, "declaration": decl, "evidence_refs": sorted(refs)}
+                 "score": 1000000, "declaration": decl, "evidence_refs": [decl] + sorted(refs - {decl})}
             view = next(v for v in d["views"] if v["id"] == f["view"])
             budget = next(c for c in view["consumers"] if c["id"] == f["consumer"]).get("budget", {"bound": 0})
             if "bound" in budget:

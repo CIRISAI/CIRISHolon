@@ -73,14 +73,14 @@
       "reads": "the walk's order difference D(n) = (Tr_RE - Tr_ER) / Tr_sym at n frames per Hubble time, as its first-order coefficient c = lim n D(n), maximised over the reader's rate",
       "consumers": [
         {
-          "id": "matter_bias_statement",
+          "id": "frame_order_statement",
           "kind": "target",
           "stated": {
             "path": "STANCE.md",
-            "quote": "the bias between matter and antimatter is the frame rate itself, with no CP phase put in by hand"
+            "quote": "At a finite frame rate the two orders of the walk, read then evolve and evolve then read, differ by `c / n`, with `n` the frames per Hubble time."
           },
           "budget": {
-            "quantity": "the least maximum of the order coefficient c at which the frame's matter-bias arithmetic keeps the range of frames per Hubble time it states (n is proportional to c); the value is this declaration's own and owed ratification",
+            "quantity": "the least maximum of the order coefficient c at which the root documents' statement of c at its maximum is read; the value is this declaration's own and owed ratification",
             "bound": 0.29,
             "unit": "coefficient"
           }
@@ -93,7 +93,7 @@
     "kind": "floor",
     "for": {
       "view": "order_difference",
-      "consumer": "matter_bias_statement"
+      "consumer": "frame_order_statement"
     },
     "bound": {
       "value": 0.294581,
@@ -113,7 +113,7 @@
       },
       {
         "path": "engine/crates/holon-baryo/src/lib.rs",
-        "sha256": "c83a192356d6d9f993aca023fbb1782409cff977cf5325398408e90269f32f58",
+        "sha256": "1cebd121e7ac396944a13c21bdcc10a1567456597f907fd9aac7805790fe2652",
         "quote": "This crate is the referee's second instrument for `conformance/baryo/BARYO_REPRO0_PREREG_DRAFT.md`"
       },
       {
@@ -426,7 +426,7 @@
   "owed": [
     "Digests of the sources: the schema's reference has no sha256 member, so the declaration's own `source` paths (OBJECT.md, STANCE.md, TIERS.md, DERIVE_N_NOTE.md) are not digested here, and the compiler digests only the certificate's evidence paths. They are owed before any row is signed (HOLON-DECL.md section 9). The certificate's six files and the gate's ci-gates.sh are digested.",
     "The check the floor claim has run is the compiler's: each evidence file exists and hashes as stated, the quoted line occurs in it, and the gate line occurs in engine/ci-gates.sh. The gate runs the holon-baryo test suite, including tests/frame_coeff.rs, whose test f_table_4_lowest_maximum_is_reproduced reproduces table 4's lowest maximum (order_coefficient_lowest_maximum, within 1e-5) with defect_coefficient_scan.",
-    "The consumer's budget (the declared bound of the consumer matter_bias_statement) is this declaration's own and owed ratification. The root documents' range for c is the table's maxima rounded to two figures: the lowest maximum is order_coefficient_lowest_maximum, so a floor stated as 0.295 would be false.",
+    "The consumer's budget (the declared bound of the consumer frame_order_statement) is this declaration's own and owed ratification. The root documents' range for c is the table's maxima rounded to two figures: the lowest maximum is order_coefficient_lowest_maximum, so a floor stated as 0.295 would be false.",
     "Still owed to the root documents: age_frames, age_years, the six remaining-life parameters and the tanh form n/N = tanh(3t / 2N) are the project lead's statement of 2026-11-29 and are in no root document; the root documents state only three_age_over_two_n. Also not written in a root document: horizon_final_area and record_unwritten_fraction. Every derived parameter was computed with awk (printf %.6e) from the inputs above it; nothing here checks that.",
     "Owed: when the engine's frame module lands (branch frame/engine-module, conformance/omega/FRAME_SUMMARY.txt), its output becomes the source of these digits.",
     "The kill member is held because the standard requires a dated kill of every wager (kill_missing). It states no physics: the frame's kill conditions are not in the root documents and none is written here."

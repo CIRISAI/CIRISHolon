@@ -60,3 +60,7 @@ Each plant must fire for the instrument to be trusted; a silent plant voids the 
 SU(2) at `m/g = 1.6` close to `3.5 ± 0.2` and below the nonrelativistic `3.65`; the SU(3) string slope `/C_F` and SU(2) slope `/C_F` both `1.000` to four digits at `μ = 40`; the lightest SU(2) singlet at `m/g = 0.8` the hardest arm (largest finite-size term).
 
 Voice: the lattice literature's results are convergent findings where the value is theirs (Bañuls et al. for the SU(2) meson masses; Kogut–Susskind for the Hamiltonian; 't Hooft for the large-N spectrum; Casimir scaling of the 1+1D string is the textbook statement the runs are tested against).
+
+## CORRECTION 2026-11-30 (before any campaign run)
+
+S5 typed the SU(3) nonrelativistic number as `3.8596`; the formula `M = 2m + 1.0188 (σ²/m)^{1/3}` at `m/g = 1.6`, `σ = 2/3` gives `3.2 + 1.0188 × 0.65250 = 3.8648` (an arithmetic slip in the stake; the SU(2) value `3.6529` and its ratio to the paper's `3.5196`, `0.96351`, stand). The corrected centre is `3.8648 × 0.96351 = 3.7238`. The staked edges `3.462 – 3.982` are NOT moved (they were frozen; the centre shifts by `0.0018`, `0.05 %` of the centre, inside the `7 %` bar). The code's unit test pins the formula, not the typed number.

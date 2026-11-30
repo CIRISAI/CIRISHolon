@@ -171,3 +171,7 @@ fn h_washout_50_to_60_plant_and_convergence() {
         }
     }
 }
+
+// NORMALISATION NOTE (added with the K > 46 rows): every A quoted beside these tests (the stake's 3.02e-3 at the joining relation's n* = 4.76e4,
+// and the table's A_max column) is in the BANKED normalisation, which is twice the per-decay value (one decay feeds one sector, see
+// CONST_TAU_WALK.md): the stake's target 3.02e-3 is 1.51e-3 per decay. The tests above compare ratios and orders and quote no A; no number changed.

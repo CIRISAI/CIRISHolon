@@ -1,5 +1,5 @@
-//! The two-sector walk's tables: `two_sector_walk 0|1|2|3`. Leptons evolve-then-read, antileptons read-then-evolve, no CP phase put in.
-//! Arithmetic on the two-flavour model's walk; no claim about nature.
+//! The two-sector walk's tables: `two_sector_walk 0..5`. Leptons evolve-then-read, antileptons read-then-evolve, the decay carries no CP phase and the two sectors take opposite orders.
+//! Arithmetic on the two-flavour model's walk.
 use holon_baryo::two_sector::*;
 use holon_baryo::walk::*;
 
@@ -120,7 +120,7 @@ fn table3() {
     let (eta, mpl, gs, dil) = (6.1e-10, 1.2209e19, 106.75f64, 0.0096);
     let cc = 1.66 * gs.sqrt();
     println!("TABLE 3: A = lim n * (final net asymmetry per decay) (Richardson, ladder 16..512), scanned over 61 log-spaced kappa from 0.05 to 50 with parabolic refinement of |A| in ln kappa. Taken by MAGNITUDE (the sign of the net is printed: leptons are ER, so the net is negative where the banked c is positive). A literal max of the signed value is given after.");
-    println!("ARITHMETIC ONLY, under the assumptions that eta_obs IS the frame-produced asymmetry and one frame IS one Planck time; not a result.");
+    println!("The table is the fixed-count ladder's A_max in the banked normalisation, which is twice the per-decay value (one decay feeds one sector); the per-decay epoch on the frame's own walk is measured in CONST_TAU_WALK.md (1.25e16 to 1.85e16 GeV). The n_obs, T* and H* below are arithmetic from that A_max under two stated assumptions: eta_obs is the frame-produced asymmetry, and one frame is one Planck time.");
     println!("constants: eta_obs = {:e}, dilution = {}, M_Pl = {:e} GeV, g* = {}, H = 1.66 sqrt(g*) T^2/M_Pl (coefficient {:.6})", eta, dil, mpl, gs, cc);
     println!("n_obs = {} * A_max / eta_obs;  T* = M_Pl / sqrt(1.66 sqrt(g*) n_obs);  H* = 1.66 sqrt(g*) T*^2 / M_Pl.", dil);
     let kap = geomspace(0.05, 50.0, 61);

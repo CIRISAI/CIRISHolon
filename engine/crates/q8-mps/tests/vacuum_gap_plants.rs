@@ -4,7 +4,7 @@
 //! The fire rules are the ones typed in `conformance/crystal/vacuum_gap1/rust_runs/PLANTS_SPEC.md`
 //! and the draft's section 5; the synthetic gaps below are built from the box law with the continuum
 //! formula's masses, so a plant must fire on the right data and stay silent on each wrong one.
-use q8_mps::campaign::{formula_mass, plants_p12, plant_p3, staked_run_allowed};
+use q8_mps::campaign::{formula_mass, plants_p12, plant_p3, staked_run_allowed, Run};
 use q8_mps::schwinger::free_gap_exact;
 
 const SIZES: [usize; 3] = [98, 120, 140];
@@ -65,19 +65,24 @@ fn p3_fires_on_the_closed_form_and_is_silent_on_a_one_percent_offset() {
     assert!(!plant_p3(49.0, 4.0, &sizes, &bad).fires);
 }
 
+fn run(mode: &'static str, n: usize, x: f64, mu: f64, alpha: f64, chi: usize, coulomb: f64, sweeps: usize) -> Run<'static> {
+    Run { mode, n, x, mu, alpha, chi, coulomb, sweeps }
+}
+
 #[test]
 fn only_the_listed_staked_runs_are_allowed() {
-    // (mode, N, x, mu, alpha, chi, coulomb)
-    assert!(staked_run_allowed("gap", 54, 7.0, 0.0, 0.0, 32, 1.0));
-    assert!(staked_run_allowed("gap", 96, 7.0, -0.25, 0.0, 48, 1.0));
-    assert!(staked_run_allowed("gap", 126, 12.25, -0.25, 0.0, 32, 1.0));
-    // everything else inside the reserve is refused: other N, chi, alpha, mu, x, mode, coulomb
-    assert!(!staked_run_allowed("gap", 60, 7.0, 0.0, 0.0, 32, 1.0));
-    assert!(!staked_run_allowed("gap", 54, 7.0, 0.0, 0.0, 64, 1.0));
-    assert!(!staked_run_allowed("gap", 54, 7.0, 0.0, 0.01, 32, 1.0));
-    assert!(!staked_run_allowed("gap", 54, 7.0, 0.1, 0.0, 32, 1.0));
-    assert!(!staked_run_allowed("gap", 70, 12.25, 0.0, 0.0, 32, 1.0), "mu = 0 at 12.25 is not staked");
-    assert!(!staked_run_allowed("gap", 54, 7.5, 0.0, 0.0, 32, 1.0));
-    assert!(!staked_run_allowed("response", 54, 7.0, 0.0, 0.0, 32, 1.0), "S3 is deferred");
-    assert!(!staked_run_allowed("gap", 54, 7.0, 0.0, 0.0, 32, 0.0));
+    assert!(staked_run_allowed(&run("gap", 54, 7.0, 0.0, 0.0, 32, 1.0, 14)));
+    assert!(staked_run_allowed(&run("gap", 96, 7.0, -0.25, 0.0, 48, 1.0, 14)));
+    assert!(staked_run_allowed(&run("gap", 126, 12.25, -0.25, 0.0, 32, 1.0, 14)));
+    // everything else inside the reserve is refused: other N, chi, alpha, mu, x, mode, coulomb, SWEEPS
+    assert!(!staked_run_allowed(&run("gap", 60, 7.0, 0.0, 0.0, 32, 1.0, 14)));
+    assert!(!staked_run_allowed(&run("gap", 54, 7.0, 0.0, 0.0, 64, 1.0, 14)));
+    assert!(!staked_run_allowed(&run("gap", 54, 7.0, 0.0, 0.01, 32, 1.0, 14)));
+    assert!(!staked_run_allowed(&run("gap", 54, 7.0, 0.1, 0.0, 32, 1.0, 14)));
+    assert!(!staked_run_allowed(&run("gap", 70, 12.25, 0.0, 0.0, 32, 1.0, 14)), "mu = 0 at 12.25 is not staked");
+    assert!(!staked_run_allowed(&run("gap", 54, 7.5, 0.0, 0.0, 32, 1.0, 14)));
+    assert!(!staked_run_allowed(&run("response", 54, 7.0, 0.0, 0.0, 32, 1.0, 14)), "S3 is deferred");
+    assert!(!staked_run_allowed(&run("gap", 54, 7.0, 0.0, 0.0, 32, 0.0, 14)));
+    assert!(!staked_run_allowed(&run("gap", 54, 7.0, 0.0, 0.0, 32, 1.0, 3)), "sweeps are pinned to 14");
+    assert!(!staked_run_allowed(&run("gap", 54, 7.0, 0.0, 0.0, 32, 1.0, 30)));
 }

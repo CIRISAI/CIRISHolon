@@ -103,10 +103,10 @@ fn gates() -> bool {
     vd.line("G1.count", counts == vec![510, 21_420, 91_800, 36_720] && total == 150_450, format!("projectors by rank 2^3..2^0 = {:?} total {}", counts, total));
     let mut states: Vec<(String, Vec<Zi>)> = vec![];
     for k in 1..=64u64 {
-        states.push((format!("haar{}", 900_000 + k), round_zi(&haar_state(900_000 + k, 16), 20)));
+        states.push((format!("haar{}", 900_000 + k), round_zi(&haar_state(900_000 + k, 16), 10)));
     }
     for (i, &(s, aa)) in rb1_params().iter().enumerate() {
-        states.push((format!("rb1(s={s},a={aa})"), round_zi(&rb1_state(s, aa), 20)));
+        states.push((format!("rb1(s={s},a={aa})"), round_zi(&rb1_state(s, aa), 10)));
         let _ = i;
     }
     let (mut all11, mut allfloor, mut agree_ab, mut agree_proj, mut all_visited) = (true, true, true, true, true);

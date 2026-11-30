@@ -130,7 +130,7 @@ fn g4_known_answer_states_are_not_below_a_quarter_at_n4() {
 fn alignment_lemma11_holds_at_n3_and_the_projector_route_gives_the_same_f0() {
     let t = enumerate_a(3);
     for seed in 1..=16u64 {
-        let v = round_zi(&haar_state(900_000 + seed, 8), 20);
+        let v = round_zi(&haar_state(900_000 + seed, 8), 10);
         let al = check_complex(3, &v, &exhaustive());
         assert_eq!((1..=3).map(|r| (al.nodes[r] as usize) << r).sum::<usize>(), 2_466);
         assert!(al.aligned, "every state on at most 3 qubits is aligned (Corollary 3), seed {seed}");
@@ -147,7 +147,7 @@ fn holon_reduce(a: u128, b: u128) -> (u128, u128) {
 fn alignment_g1_at_n4_on_64_seeded_states() {
     let t = enumerate_a(4);
     for seed in 1..=64u64 {
-        let v = round_zi(&haar_state(900_000 + seed, 16), 20);
+        let v = round_zi(&haar_state(900_000 + seed, 16), 10);
         let al = check_complex(4, &v, &exhaustive());
         assert_eq!((1..=4).map(|r| (al.nodes[r] as usize) << r).sum::<usize>(), 150_450);
         assert!(!al.violated.iter().any(|r| (1..=3).contains(r)), "seed {seed}: Lemma 11 violated");

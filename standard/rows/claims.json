@@ -11,7 +11,6 @@
   "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6": "conformance/replace1/REPLACE1_RESULTS.md",
   "1cebd121e7ac396944a13c21bdcc10a1567456597f907fd9aac7805790fe2652": "engine/crates/holon-baryo/src/lib.rs",
   "1da651d828217426858b2410c16fbc9e89f01e6102fabd108131a0db60f03788": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
-  "218e37d2f34c95872a2278912cb40ff4a75ad4286cd678b52d564fba6c240f28": "standard/registry/cosmos.frame.json",
   "26fc56e3f9f09f2a3ad585ca5335ed2833cb5631ddbaf3fb42d133cd94d813c0": "standard/vocabulary.json",
   "2c318ee269100e5857f258815a043fd863b594c7b3270de86db4a944ae494366": "standard/registry/sandbox.gauge.json",
   "3a293fe768f05d09fe4f45d193a321d44c14020da09497e13b2bcf1f98d47e0e": "standard/registry/ladder.sea.json",
@@ -73,6 +72,7 @@
   "f2feaecd456b7d782f8225c389253daf10284b46b8cb5289766b06d99024dae0": "conformance/water_observatory/RESPONSE1_RESULTS.md",
   "f6aef8612d6f8ec57a00a7adfa8a2868af5895983a059196e1dc59a30c1f2ebd": "conformance/water_observatory/TSCAN_HBOND_SEARCH_RESULTS.md",
   "f9b578f093fc4e8de0c57e5e00d3a093d056227786891a68d2542c51240f0668": "engine/crates/holon-baryo/examples/frame_coeff.rs",
+  "fc7071c52b6fe06e37ff830ff829a80ea4497432a369067281e3629224922028": "standard/registry/cosmos.frame.json",
   "fdf3cb700e476d6d24c4cc35d3782388c2d43d39670f30c3ee8af482ac6ebd16": "standard/registry/sandbox.galactic.json",
   "ff29152b47eeb59eb0ae82bc07281230881708e4b3d65d94a5e53771b31f1d78": "engine/crates/holon-baryo/tests/const_tau.rs"
  },
@@ -85,9 +85,9 @@
    "consumer": "frame_order_statement_fixed_count",
    "kind": "floor",
    "score": 1000000,
-   "declaration": "218e37d2f34c95872a2278912cb40ff4a75ad4286cd678b52d564fba6c240f28",
+   "declaration": "fc7071c52b6fe06e37ff830ff829a80ea4497432a369067281e3629224922028",
    "evidence_refs": [
-    "218e37d2f34c95872a2278912cb40ff4a75ad4286cd678b52d564fba6c240f28",
+    "fc7071c52b6fe06e37ff830ff829a80ea4497432a369067281e3629224922028",
     "1cebd121e7ac396944a13c21bdcc10a1567456597f907fd9aac7805790fe2652",
     "26fc56e3f9f09f2a3ad585ca5335ed2833cb5631ddbaf3fb42d133cd94d813c0",
     "5de8fce77c3074455f559b335dca8e4d305498e5af3a5787a6de751473ed0fe5",

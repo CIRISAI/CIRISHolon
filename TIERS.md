@@ -264,10 +264,12 @@ the two portions are these: the static portion is the fixed number `N`, and the 
 portion is how much of the Record's capacity, `π N² = 3.307e122` (a convergent finding with
 Gibbons and Hawking), is written. `N` follows from the flat Friedmann equation and the matter
 the frame counts: `1.024e61` and a dark-energy fraction of `0.6876`, beside `1.026e61` and
-`0.685`. The epoch the two-sector walk gives from the matter excess at the atmospheric
-neutrino mass scale, `5.8e4` frames per Hubble time and `1.22e16` GeV, stands beside the one
-the seesaw relation with this constant gives, `4.76e4` frames and `1.35e16` GeV. What remains to calculate is one number, where the present frame sits against the
-end, `3 t0 / 2N = 1.180` (`OBJECT.md`, "The frame"; `conformance/omega/DERIVE_N_NOTE.md`).
+`0.685`. The age is `8.075669e60` frames and `n / N = tanh(3t / 2N)`, with `3 t0 / 2N = 1.180`;
+from now the horizon reaches `0.90` of its final size in `1.9946e60` frames (`3.41` Gyr) and
+`0.99` in `1.0028e61` frames (`17.13` Gyr) (`conformance/omega/FRAME_SUMMARY.txt`). The epoch
+that an earlier version of this paragraph took from the matter excess and the seesaw relation
+is withdrawn (`OBJECT.md`, CORRECTION 2026-11-29 (the frame)); where the present frame sits
+against the end is an input (`OBJECT.md`, "The frame"; `conformance/omega/DERIVE_N_NOTE.md`).
 
 **Status.** WAGER, with no instrument. There is no live test on the background expansion.
 The perturbation channel (a portion that clumps with galaxies or avoids them changes the
@@ -312,3 +314,5 @@ sibling repository: a transcription error in the microwave background's entropy 
 | the selection rule | a blind pass on an unread carrier. What exists: the rule in compression form separates planted coupled summaries from planted decoupled ones `20/20` (`conformance/scene/SELECT1_RESULTS.md`); as an allocator against a geometric box it lost on a uniform lattice and beat the box at `6/6` budgets (`2.0 ×` lower mean error) on a heterogeneous one while missing its staked bars (`conformance/scene/SELECT1_HETERO_RESULTS.md`) | a frozen stake on an unread carrier; a sweep over several consumers on the reasoning traces |
 | every "carried" above | a realised cost beside the price, where an intervention exists | the renderer's frame first: remove the summary, read the frame |
 | the generated scene | a certificate end to end: section law, a frozen reference, the joint a named consumer reads | `OBJECT.md` "The scene certificate"; none exists |
+
+**CORRECTION 2026-11-29 (the frame):** the epoch the lambda-function paragraph once took from the matter excess is withdrawn; see the block at the end of `OBJECT.md`.

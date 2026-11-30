@@ -365,52 +365,52 @@ cites, and a result that lives on a branch or in a note is marked where it is us
    history; predicted not, because latent heat writes the phase into the energy) and the
    collapse stake of statement 5. *Both STAKED, UNREAD.*
 
-10. **The frame.** The universe runs at a frame rate, and the frame rate forces what is
-    seen. At a finite frame rate the two orders of the walk, read then evolve and evolve
-    then read, differ by `c / n`, with `n` the frames per Hubble time. *MEASURED in the
-    engine's leptogenesis walk* (`conformance/baryo/overshoot1/FRAME_COEFF.md`): `c = 0.30`
-    to `0.35` at its maximum across washout strengths 8 to 46, with measured order `1.0000`;
-    zero with the read off or the washout off; unchanged under a flip of the CP source.
-    *MEASURED in the engine's two-sector walk* (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`):
-    with leptons and antileptons as two sectors that decay at the same rate, with no CP
-    phase in the decay, the same washout and the same reader, and the two sectors taking
-    each frame in opposite orders, a net excess of one over the other appears. It is zero
-    with the same order in both, with no reader or with no washout; it flips sign exactly
-    when the orders are swapped; it is first order in one over the frames per Hubble time
-    (measured orders `1.0005`, `0.9992`, `1.0002`); and per decay it equals the order
-    difference to `1e-10`. The two sectors receive the same from the decay and from the
-    reader, and the washout acts on them differently. With the largest net excess per decay
-    times the frame count, `2.529e-2` at washout strength 8 falling to `3.68e-3` at 46, the
-    observed `6.1e-10 = 0.0096 × A_max / n` gives `4.0e5` down to `5.8e4` frames per Hubble
-    time; with the frame as the Planck time the epoch is `4.7e15` to `1.22e16` GeV, the
-    grand-unification scale. At washout strength 46, the atmospheric neutrino mass scale,
-    the walk gives `5.8e4` frames and `1.22e16` GeV; the relation with the cosmological
-    constant gives `4.76e4` frames and `1.35e16` GeV. The matter excess, the Planck time
-    and one walk measured in this engine place the origin of matter where the forces unify.
+10. **The frame.** The universe runs at a frame rate, and the frame rate forces what is seen. What stands is
+    the grid's arithmetic and one measured effect of the order of a read. In frame units the cosmological
+    constant is `3 / N²` with `N = 1.026e61` the horizon's final size in cells; `n / N = tanh(3t / 2N)`, and
+    the dark-energy fraction is `(n / N)² = 0.8276² = 0.685` with `n = 8.492e60` the horizon in cells; the
+    age is `8.075669e60` frames, and the Record's capacity is `π N² = 3.307e122` nats, the horizon's entropy
+    (Gibbons and Hawking). It is standard cosmology written in cells and frames; the counts take the cell as
+    exactly one Planck length, which is put in, and the ratios, the tanh form and the entropy do not depend
+    on it. `N` follows from the flat Friedmann equation and the matter the frame counts, `1.024e61`
+    (`conformance/omega/DERIVE_N_NOTE.md`).
 
-    The same count of frames gives: mass as a wall's reversal rate (a proton once in
-    `1.3e19` frames; Feynman's checkerboard); gravity's strength as the frame rate in other
-    units, `G = c⁵ τ² / ħ`; the seesaw at that epoch, `0.003` eV beside measured `0.009` and
-    `0.05` eV; the cosmological constant, `3 / N² = 2.850e-122` in Planck units with
-    `N = 1.026e61` the horizon's final size in cells, and the dark-energy fraction,
-    `(n / N)² = 0.8276² = 0.685` with `n = 8.492e60` the horizon in cells; the Record's
-    capacity, `π N² = 3.307e122` (Gibbons and Hawking); `N` itself, `1.024e61` from the flat
-    Friedmann equation and the matter the frame counts, and `N × n* = 0.0201 (M_Planck / v)⁴
-    = 4.883e65` from the seesaw mass at the epoch, `2.24` meV, with `N = 1.026e61` at
-    `n* = 4.76e4` (`conformance/omega/DERIVE_N_NOTE.md`; the scale coincidence is Fardon,
-    Nelson and Weiner's); `N` in atomic units, `N (m_p / M_Planck)² (m_e / M_Planck) = 2.54`
-    (Dicke; Carr and Rees); the photons in the Hubble sphere, `4.448e87`; the ratio of gravity to
-    electromagnetism between two protons, `(7.7e-20)² × 137 = 8.1e-37` (Dirac's large
-    numbers); horizon entropy (Bekenstein and Hawking); and time dilation (special
-    relativity). Each named result is a convergent finding. On this record it gives: why
-    the conserved fields with a short record close (the water cube's slope, about `0.19` m
-    to `0.026` m); why resting values come out and transient sizes follow rates; why shot
-    noise is the Record leaking back
-    (`conformance/water_observatory/FLUID_ELEMENT_RESPONSE.md`); why the viewer's frame
-    sets budgets (`conformance/water_observatory/ACUITY_B_RESULTS.md`); and why a fermion
-    is a wall between cells (`conformance/crystal/FERMION0_RESULTS.md`,
-    `conformance/crystal/KINK0_RESULTS.md`). The items, with their arithmetic, are
-    `OBJECT.md`, "The frame".
+    *MEASURED in a leptogenesis model on the ladder with a fixed number of frames per Hubble time*
+    (`conformance/baryo/overshoot1/FRAME_COEFF.md`): the two orders of the walk, read then evolve and evolve
+    then read, differ by `c / n` with `n` the frames per Hubble time; `c = 0.2946` to `0.3490` at the reader
+    rate that maximises it, across washout strengths 8 to 46, with measured order `1.0000`; zero with the
+    read off or the washout off; unchanged under a flip of the CP source. `c` equals the logarithmic slope
+    of the symmetric yield in the reader's rate: the order difference is the change in the read's strength
+    per frame times that slope, zero when nothing changes between frames and at the yield's optimum (checked
+    by hand against the banked table; the engine check is staked and running).
+
+    *MEASURED in the two-sector walk* (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`): with leptons and
+    antileptons as two sectors that decay at the same rate, with no CP phase in the decay, the same washout
+    and the same reader, opposite orders give a net excess of one over the other in the model; the same
+    order gives zero; swapping the orders flips the sign exactly; it is first order in one over the frames
+    per Hubble time (measured orders `1.0005`, `0.9992`, `1.0002`). Opposite orders is the CPT-consistent
+    pairing. Which sector takes which order is put in, and no CP phase is put in: the assignment is itself
+    the CP-odd input.
+
+    Exact results of the walk, each a convergent finding: in one space dimension the Dirac equation as its
+    long-wavelength limit with an exact light cone (Feynman's checkerboard and successors), mass as a wall's
+    reversal rate (a proton once in `1.3e19` frames, put in); a U(1) connection and whole-number charges
+    forced on the grid's edges by a walker's unread phase (kinematics only); `N` from the flat Friedmann
+    equation; `N` in atomic units, `N (m_p / M_Planck)² (m_e / M_Planck) = 2.54` (Dicke; Carr and Rees); the
+    photons in the Hubble sphere, `4.448e87`; the ratio of gravity to electromagnetism between two protons,
+    `(7.7e-20)² × 137 = 8.1e-37` (Dirac's large numbers); horizon entropy (Bekenstein and Hawking); time
+    dilation (special relativity). On this record it gives the water cube's slope (about `0.19` m to `0.026`
+    m), resting values against transient sizes, shot noise as the Record leaking back, the viewer's frame as
+    the budget, and the fermion as a wall between cells (`OBJECT.md`, "What the frame explains").
+
+    *Withdrawn 2026-11-29* (`OBJECT.md`, CORRECTION 2026-11-29 (the frame)): the account of the observed
+    matter excess, the epoch and its frame counts, the joining relation and the neutrino line. *Open, and
+    what decides it:* the order difference on frames of fixed duration; the per-decay factor of two; the
+    cell's size from the horizon entropy per cell; Lorentz covariance in three dimensions with interactions;
+    gravity's strength (Newton's constant is the choice of cell); the gauge groups, couplings and masses;
+    the unification check (the three couplings cross only with superpartners, at `9.8e15`, `1.45e16` and
+    `2.5e16` GeV, the textbook result). The items, with their arithmetic, are `OBJECT.md`, "The frame".
+
 
 ## What the project has earned: the convergent-findings ledger
 
@@ -668,3 +668,5 @@ What would add a NEW entry is one of: the selection rule passing blind on an unr
 a nontrivial quantitative bound or prediction forced before the data is read
 (`CAMPAIGNS.md`); or a size of the organised portion predicted before it is read. No
 credence is staked on it here; the kills decide.
+
+**CORRECTION 2026-11-29 (the frame):** the account of the matter excess, the epoch and the neutrino line are withdrawn from the text above; see the block at the end of `OBJECT.md`.

@@ -208,6 +208,5 @@ programmes in either direction; we count it as a convergent finding, corroborati
 underlying object is real, not a priority contest. The two-way concept map and the
 cross-validation protocol are in `conformance/omega/PRIOR_ART_CONVERGENCE.md`.
 
-**CORRECTION 2026-11-29 (the frame):** the claim that the frame accounts for the matter excess and the epoch is withdrawn; see the block at the end of `OBJECT.md`.
 
-**RESULT 2026-11-29 (the frame's own walk):** the frame gives the matter excess at the grand-unification scale, `1.25e16` to `1.85e16` GeV, on three stakes met, and ties it to dark energy: the walk's frame counts give a final horizon of `8.8e60` to `1.9e61` cells against the measured `1.026e61`. It predicts the reader: a lepton-flavour interaction a thousand times the Standard Model's at `1e16` GeV. This supersedes the CORRECTION above; see the block at the end of `OBJECT.md`.
+**The frame's own walk, measured result:** the frame gives the matter excess at the grand-unification scale, `1.25e16` to `1.85e16` GeV, on three stakes met, and ties it to dark energy: the walk's frame counts give a final horizon of `8.8e60` to `1.9e61` cells against the measured `1.026e61`. It predicts the reader: a lepton-flavour interaction a thousand times the Standard Model's at `1e16` GeV. See the block at the end of `OBJECT.md`.

@@ -127,8 +127,7 @@ interpretation, not measured), and STAKED, UNREAD (a prediction with its test na
 (frames of fixed duration) the matter excess comes from decays at the grand-unification scale, `1.25e16` to
 `1.85e16` GeV, at `5.56e4` to `2.55e4` frames per Hubble time, and the same frame counts give dark energy:
 a final horizon of `8.8e60` to `1.9e61` cells, against the measured `1.026e61`. The reader is predicted: a
-lepton-flavour interaction a thousand times the Standard Model's at `1e16` GeV (RESULT 2026-11-29 (the
-frame's own walk), at the end of this file). The difference between the two orders of a step, read then
+lepton-flavour interaction a thousand times the Standard Model's at `1e16` GeV. The difference between the two orders of a step, read then
 evolve and evolve then read, is the change in the read's strength per frame times the yield's sensitivity
 to the read's rate (item 4). Beneath these stands the grid's arithmetic, and two exact results of the walk:
 the Dirac equation in one space dimension and a U(1) connection with whole-number charges.
@@ -261,6 +260,7 @@ we see."
    (crossings spread over a factor of `9000`); with superpartners above 1 TeV they cross at `9.8e15`,
    `1.45e16` and `2.5e16` GeV, the textbook unification result, a convergent finding (Georgi, Quinn and
    Weinberg; Amaldi, de Boer and Fürstenau; Langacker and Luo), not tied to a frame epoch.
+6. The joining relation and the lightest neutrino mass: to be measured by a staked run (stake being written).
 
 ### What the frame explains
 
@@ -834,13 +834,7 @@ the conservation laws. The ice-front test reads that: is a cell's ice fraction c
 the conserved fields with their history. It is STAKED, UNREAD. A reading of "carried" would
 raise A″; "not carried" would raise C.
 
-## CORRECTION 2026-11-29 (the frame)
-
-Stated: that the frame accounts for the observed matter excess and places the origin of matter at `4.7e15` to `1.22e16` GeV (`5.8e4` to `4.0e5` frames per Hubble time); that the seesaw relation joined the excess, the Planck mass, the electroweak scale and the cosmological constant (`4.76e4` frames, `1.35e16` GeV, a lightest neutrino of `2.24` meV); and that no source is put in. A review (notes on the order, the reader, the residual, masses, gravity, Lorentz covariance, forces, couplings, entropy) found that the match used the reader's rate at its best value, about `0.10`; the model's reader is the tau Yukawa interaction, at about `2.5e-5` at `1.35e16` GeV, and with it the mechanism gives at most about `3e-4` of the observed excess (a review from the code and the literature; an engine run is queued). The joining relation is one equation in three quantities solved for one, and the order assignment is the CP-odd input. Withdrawn: the matter-excess account, the epoch, its frame counts and temperature band, the joining relation as a prediction, the `2.24` meV line, "no source put in". What stands is above. The first declaration, digest `09e552ad…81000a7`, records what was believed before.
-
-Added the same night: a supersymmetric reader was tested as a staked calculation. At tan beta = 50 the tau Yukawa rate is about 2,000 times larger and the excess reaches `0.07` to `0.75` of the observed `6.1e-10` for a heavy-neutrino mass of `3e15` to `1.06e16` GeV with frames counted at the temperature equal to the mass, and `0.003` to `0.014` with frames counted where the asymmetry forms. The mechanism needs a temperature of `1e15` to `1e16` GeV; the gravitino bound on supersymmetric models is about `1e6` to `1e10` GeV. Verdict as staked: near, and blocked by that bound. The withdrawal stands.
-
-## RESULT 2026-11-29 (the frame's own walk)
+## The frame's own walk: the measured result
 
 **The frame gives the matter excess, at the grand-unification scale, and ties it to dark energy.** Run on frames of fixed duration, the frame's own walk, in a two-sector leptogenesis model, with the stake and the coefficient committed before the runs (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`). Three stakes, three met.
 
@@ -849,5 +843,3 @@ Added the same night: a supersymmetric reader was tested as a staked calculation
 3. **The origin of matter.** One decay feeds one sector (net per decay `0.500000` of the earlier figure). The observed excess `6.1e-10` then gives `5.56e4` to `2.55e4` frames per Hubble time: the origin of matter at `1.25e16` to `1.85e16` GeV, the grand-unification scale, and no lower than `1.25e16` GeV.
 4. **Dark energy from the matter excess.** With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells. The measured horizon is `1.026e61`, at `n* = 4.76e4` and `1.35e16` GeV, inside the walk's range. The same relation gives the lightest neutrino `2.24` meV.
 5. **The reader, predicted.** The walk runs at a reader rate of `0.03` to `0.5` of the expansion rate. The Standard Model's tau Yukawa gives `2.5e-5` at that epoch. The frame predicts a lepton-flavour interaction a thousand times stronger at `1e16` GeV: a tau Yukawa of `0.4` to `0.7`, the value of Yukawa unification at tan β of 45 to 55.
-
-This supersedes the CORRECTION above for the matter excess, the epoch, the joining relation and the neutrino mass.

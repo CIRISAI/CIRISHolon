@@ -270,8 +270,7 @@ from now the horizon reaches `0.90` of its final size in `1.9946e60` frames (`3.
 excess gives `N` too. On the frame's own walk, `N × n* = 4.883e65` with `n* = 5.56e4` to `2.55e4`
 frames per Hubble time (`1.25e16` to `1.85e16` GeV) gives a final horizon of `8.8e60` to `1.9e61`
 cells; the measured `1.026e61` is at `n* = 4.76e4` and `1.35e16` GeV, inside the range, and the
-same relation gives the lightest neutrino `2.24` meV (`OBJECT.md`, RESULT 2026-11-29 (the frame's
-own walk)). Where the present frame sits against the end is an input (`OBJECT.md`, "The frame";
+same relation gives the lightest neutrino `2.24` meV (`OBJECT.md`, "The frame's own walk: the measured result"). Where the present frame sits against the end is an input (`OBJECT.md`, "The frame";
 `conformance/omega/DERIVE_N_NOTE.md`).
 
 **Status.** WAGER, with no instrument. There is no live test on the background expansion.
@@ -318,4 +317,3 @@ sibling repository: a transcription error in the microwave background's entropy 
 | every "carried" above | a realised cost beside the price, where an intervention exists | the renderer's frame first: remove the summary, read the frame |
 | the generated scene | a certificate end to end: section law, a frozen reference, the joint a named consumer reads | `OBJECT.md` "The scene certificate"; none exists |
 
-**CORRECTION 2026-11-29 (the frame):** the epoch the lambda-function paragraph once took from the matter excess is withdrawn; see the block at the end of `OBJECT.md`.

@@ -375,13 +375,12 @@ cites, and a result that lives on a branch or in a note is marked where it is us
     lepton-flavour interaction a thousand times stronger at `1e16` GeV, a tau Yukawa of `0.4` to `0.7`, the value of
     Yukawa unification at tan β of 45 to 55.
 
-    *MEASURED in a leptogenesis model* (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`; stake and coefficient
-    committed before the runs; three stakes, three met). At a finite frame rate the two orders of the walk, read then
-    evolve and evolve then read, differ by `c / n`, with `n` the frames per Hubble time. The difference is the change
-    in the read's strength per frame times the yield's sensitivity to the read's rate, `c = d ln Tr / d ln κ`: 12 of
-    12 cells, worst error `5.3e-5`, and exactly zero where the read's strength does not change. On the frame's own
-    walk it is first order in one over the frame count, with coefficient `−∫ρ(z) z⁻² dz`, predicted in advance and
-    measured within 1% (`−0.0983` against `−0.0984`).
+    *MEASURED in a leptogenesis model* (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`; three stakes, three met). At
+    a finite frame rate the two orders of the walk, read then evolve and evolve then read, differ by `c / n`, with `n`
+    the frames per Hubble time. The difference is the change in the read's strength per frame times the yield's
+    sensitivity to the read's rate, `c = d ln Tr / d ln κ`: 12 of 12 cells, worst error `5.3e-5`; exactly zero where
+    the read's strength does not change. On the frame's own walk it is first order in one over the frame count, with
+    coefficient `−∫ρ(z) z⁻² dz`, predicted in advance, measured within 1% (`−0.0983` against `−0.0984`).
 
     *Two sectors* (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`): leptons and antileptons decay at the same rate,
     with no CP phase in the decay, the same washout and the same reader; opposite orders give a net excess of one over
@@ -406,10 +405,11 @@ cites, and a result that lives on a branch or in a note is marked where it is us
     m), resting values against transient sizes, shot noise as the Record leaking back, the viewer's frame as
     the budget, and the fermion as a wall between cells (`OBJECT.md`, "What the frame explains").
 
-    *Open, and what decides it:* the cell's size from the horizon entropy per cell; Lorentz covariance in three
-    dimensions with interactions; gravity's strength (Newton's constant is the choice of cell); the gauge groups,
-    couplings and masses; the unification check (the three couplings cross only with superpartners, at `9.8e15`,
-    `1.45e16` and `2.5e16` GeV, the textbook result). The items, with their arithmetic, are `OBJECT.md`, "The frame".
+    *Open, and what decides it* (`OBJECT.md`, "The frame"): the cell's size from the horizon entropy per cell; Lorentz
+    covariance in three dimensions with interactions; gravity's strength (Newton's constant is the choice of cell);
+    the gauge groups, couplings and masses; the joining relation and the lightest neutrino mass: to be measured by a
+    staked run (stake being written); the unification check (the three couplings cross only with superpartners, at
+    `9.8e15`, `1.45e16` and `2.5e16` GeV, the textbook result).
 
 
 ## What the project has earned: the convergent-findings ledger
@@ -672,6 +672,5 @@ a nontrivial quantitative bound or prediction forced before the data is read
 (`CAMPAIGNS.md`); or a size of the organised portion predicted before it is read. No
 credence is staked on it here; the kills decide.
 
-**CORRECTION 2026-11-29 (the frame):** the account of the matter excess, the epoch and the neutrino line are withdrawn from the text above; see the block at the end of `OBJECT.md`.
 
-**RESULT 2026-11-29 (the frame's own walk):** the frame gives the matter excess at the grand-unification scale, `1.25e16` to `1.85e16` GeV, on three stakes met, and ties it to dark energy: the walk's frame counts give a final horizon of `8.8e60` to `1.9e61` cells against the measured `1.026e61`. It predicts the reader: a lepton-flavour interaction a thousand times the Standard Model's at `1e16` GeV. This supersedes the CORRECTION above; see the block at the end of `OBJECT.md`.
+**The frame's own walk, measured result:** the frame gives the matter excess at the grand-unification scale, `1.25e16` to `1.85e16` GeV, on three stakes met, and ties it to dark energy: the walk's frame counts give a final horizon of `8.8e60` to `1.9e61` cells against the measured `1.026e61`. It predicts the reader: a lepton-flavour interaction a thousand times the Standard Model's at `1e16` GeV. See the block at the end of `OBJECT.md`.

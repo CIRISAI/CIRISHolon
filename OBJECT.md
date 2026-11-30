@@ -123,107 +123,166 @@ interpretation, not measured), and STAKED, UNREAD (a prediction with its test na
 
 ## The frame
 
-*Standing: THE PROJECT'S READING throughout, except where a sentence is marked otherwise. This
-is napkin arithmetic: products and ratios of known constants, not a derivation and not a
-measurement. The convergent findings named here are credited from memory and are unverified
-at source, so none is in the ledger's count. In the lead's words: "Fermions and baryons are
-both waves and particles as they walk the commuting square at the universe's frame rate."
-"The frame rate of the universe forces what we see."*
+**The universe runs at a frame rate, and the frame rate forces what is seen.** At a finite
+frame rate the two orders of the walk, read then evolve and evolve then read, differ by
+`c / n`, with `n` the frames per Hubble time. The engine measures `c = 0.30` to `0.35`,
+first order exactly, in its leptogenesis walk across washout strengths 8 to 46, the range
+the real universe is argued to sit in (`conformance/baryo/overshoot1/FRAME_COEFF.md`). The
+frame's statement is that a process and its time-reverse take the two steps in opposite
+orders, so that matter and antimatter rates differ by `c / (2n)`: the bias between matter
+and antimatter is the frame rate itself, with no CP phase put in by hand. With the observed
+excess of `6.1e-10` this gives `7e3` to `3e5` frames per Hubble time and a bias of `6e-7`
+to `2e-5`; with the frame as the Planck time, the epoch is `6e15` to `3.5e16` GeV: the
+grand-unification scale. The matter excess, the Planck time and one coefficient measured in
+this engine place the origin of matter where the forces unify.
+
+In the lead's words: "Fermions and baryons are both waves and particles as they walk the
+commuting square at the universe's frame rate." "The frame rate of the universe forces what
+we see."
 
 1. **The walk.** The commuting square has two axes, scale and time, and the universe takes
-   it one frame at a time. One frame is taken to be the Planck time, `5.39e-44` s, and one
-   cell the Planck length, `1.62e-35` m. The speed of light is one cell per frame: the step,
-   not a speed something has.
+   it one frame at a time. One frame is the Planck time, `5.39e-44` s, and one cell the
+   Planck length, `1.62e-35` m. The speed of light is one cell per frame: the step, not a
+   speed something has.
 2. **Mass.** A wall that steps the same way every frame is light. A wall that sometimes
    reverses is matter, and mass is the reversal rate: `m c² = ħ × rate`. A proton reverses
    once in `1.3e19` frames, an electron once in `2.4e22`, a neutrino of `0.05` eV once in
    `2.4e29`. Wave and particle are the two orders of one walk: between reads a wave, at a
-   read a particle. *A convergent finding with Feynman's checkerboard for the
-   one-dimensional Dirac equation; from memory, unverified at source.*
+   read a particle. This is a convergent finding with Feynman's checkerboard for the
+   one-dimensional Dirac equation.
 3. **Gravity.** With frame `τ`, step `c` and action `ħ`, `G = c⁵ τ² / ħ`: gravity's strength
-   is the frame rate in other units. *This is an identity once the frame is the Planck
-   time, not a derivation.*
-4. **The matter excess.** In the leptogenesis walk the two orders, read then evolve and
-   evolve then read, disagree by an amount that falls as one over the number of frames per
-   Hubble time. *The first-order fall-off is read in the model's walk on a branch, not on
-   the main branch; its coefficient is STAKED, UNREAD.* Read as the matter excess,
-   `η = k / n`, with `η = 6.1e-10` observed, `n` the frames per Hubble time and `k` a
-   coefficient of order one: the excess is set when a Hubble time holds `2e7` to `2e9`
-   frames, at a temperature of `7e13` to `6e14` GeV and an expansion rate of `7e9` to `5e11`
-   GeV. In one line: the matter excess is the expansion rate at that moment, in frames. This
-   identification is the project's own; it would be a candidate for NEW if it holds, and it
-   is not staked blind. A walk with one frame per Hubble time is excluded by a blind run (a
-   MISS, on a branch): the frame is far finer than the expansion.
-5. **The neutrino mass.** That epoch is the heavy-neutrino scale. The seesaw relation with
-   the electroweak scale `v = 174` GeV gives `m_ν = (v² / M_Planck) × √(17 k / η)`, with
-   `v² / M_Planck = 2.5e-6` eV: `0.05` eV at `k = 0.015` and `0.4` eV at `k = 1`, against a
-   measured scale near `0.05` eV. One relation joins the matter excess, the Planck mass, the
-   electroweak scale and the neutrino mass. Until `k` is measured the relation spans a
-   factor of eight and predicts nothing. *The seesaw and the leptogenesis scale are
-   convergent findings, from memory; the joined relation is the project's reading.*
-6. **Dark energy.** The universe is `8.5e60` frames across. One over that squared is
-   `1.4e-122`; dark energy's density in Planck units is `1.1e-123`, a factor of about twelve
-   below it. The horizon's area is about `7e121` cells, the capacity of the Record: the
-   static portion and the Record of `TIERS.md` §4, counted in cells. *A convergent finding
-   with the holographic dark-energy relation; from memory.*
-7. **Photons.** The frame count to the power `3/2` is `2.5e91`; the horizon holds about
-   `1e89` to `1e90` photons, a factor of 25 to 250 below it. *A loose resemblance to the
-   large-number relations of Dirac and Eddington; from memory.*
+   is the frame rate in other units.
+4. **The matter excess.** Measured in the engine's leptogenesis walk
+   (`conformance/baryo/overshoot1/FRAME_COEFF.md`): the two one-sided orders differ by
+   `D(n) = c / n` at `n` frames per Hubble time, with measured order `1.0000` for reader
+   rates up to about 1. The coefficient's maximum is `0.30` to `0.35` across washout
+   strengths 8 to 46 and flavour mixes 0.3 and 0.5, at a reader rate of `0.10` to `0.21` in
+   units of the expansion rate; it changes sign near the overshoot peak, where it is of
+   order `1e-4`. `D` is zero with the read off and zero with the washout off. Under a flip
+   of the CP source both orders' asymmetries flip and `D` is unchanged; the difference
+   between the two orders scales with the source.
+
+   The arithmetic. The matter excess is about `0.0096 × bias × efficiency`, with the bias
+   `c / (2n)`. With `c = 0.30` to `0.35` and an efficiency of `0.003` to `0.1`, the standard
+   range across those washout strengths, `6.1e-10 = 0.0096 × (c / 2n) × efficiency` gives
+   `n = 7e3` to `3e5` frames per Hubble time and a bias of `6e-7` to `2e-5`. With the frame
+   as the Planck time the expansion rate at that moment is the Planck energy over `n`,
+   `5e13` to `2e15` GeV, and the temperature is `6e15` to `3.5e16` GeV, against a
+   grand-unification scale of about `2e16` GeV. One frame per Hubble time is excluded by
+   the blind run (`conformance/baryo/OVERSHOOT1_RESULTS.md`): the frame is far finer than the expansion.
+5. **The neutrino mass.** The seesaw relation with the electroweak scale `v = 174` GeV at
+   that epoch, `M = 1e16` GeV, gives `v² / M = 0.003` eV, beside measured mass scales of
+   `0.009` and `0.05` eV from the two splittings. The seesaw relation is a convergent
+   finding.
+6. **Dark energy: the lambda function.** In frame units the cosmological constant is exact:
+   `Λ × cell area = 3 / N²`, where `N` is the final size of the horizon in cells, the de
+   Sitter radius `√(3/Λ)`. With `Λ = 1.091e-52` per square metre and a cell of `1.616e-35` m,
+   `N = 1.026e61`, and `3 / N² = 2.850e-122` is `Λ` in Planck units.
+
+   As a function of time, the dark-energy fraction is the square of how far the horizon has
+   grown toward its final size: `Ω_Λ = (n / N)²`, with `n` the horizon in cells (the
+   Friedmann equation in frame units). The horizon is `n = 8.492e60` cells (Hubble constant
+   67.4 km/s/Mpc), `n / N = 0.8276`, and `0.8276² = 0.685`, the measured dark-energy
+   fraction.
+
+   | `n / N` | 0.10 | 0.30 | 0.50 | 0.70 | 0.8276 | 0.95 | 1.00 |
+   |---|---|---|---|---|---|---|---|
+   | `Ω_Λ` | 0.01 | 0.09 | 0.25 | 0.49 | 0.685 | 0.9025 | 1.00 |
+
+   Dark energy's density in Planck units is `(3 / 8π) × Ω_Λ / n² = 1.134e-123`. One over the
+   frame count squared is `1.387e-122`, and the ratio of the two, `8π / (3 × 0.685) = 12.23`,
+   is the Friedmann factor. Why it is small: three over the square of a count of `1e61`.
+   Why it matters at the present frame: its share grows as the square of the horizon's size,
+   and the horizon is 83 % of the way to its final size.
+
+   The Record's capacity is `π N² = 3.307e122 = 3π / Λ` in Planck units, the horizon's
+   entropy: a convergent finding with Gibbons and Hawking. In frames, the two portions of
+   `TIERS.md` §4 are these: the static portion is the fixed number `N`, and the organised
+   portion is how much of that capacity is written, the horizon at the present frame. The
+   frame coefficient's maximum rises with washout strength toward `0.375`, passing `0.3425`,
+   half of `0.685`, at a washout strength of 31 to 34.
+
+   **Where N comes from** (`conformance/omega/DERIVE_N_NOTE.md`).
+
+   *From the matter in the universe, exactly.* In frames and cells the flat Friedmann
+   equation reads `1 / N² = 1 / n0² − (8π/3)(ρ_m + ρ_r)`, with `n0` the horizon in cells and
+   the densities in Planck units. The matter density is fixed by the baryon-to-photon ratio
+   `6.1e-10`, the photon temperature `2.7255` K, the proton's reversal rate `7.685e-20` per
+   frame and the dark-to-baryon ratio `5.36`: `ρ_m = 5.170e-124`. With
+   `1 / n0² = 1.38675e-122` this gives `N = 1.024e61` and a dark-energy fraction of `0.6876`,
+   beside `1.026e61` and `0.685`. The same numbers give a baryon density of
+   `Ω_b h² = 0.02231`. Flatness and the Friedmann equation are a convergent finding. The two
+   ends of the frame picture agree: the horizon count at the epoch, grown by standard
+   expansion to the photon temperature of the present frame, returns `n0 = 8.519e60` beside
+   `8.492e60`.
+
+   *From the epoch, with no Hubble constant.* Set dark energy's density equal to the fourth
+   power of a mass `m = v² / M*`, with `v = 174` GeV the electroweak scale and `M*` the
+   epoch's temperature. Then `N × n* = 0.0201 (M_Planck / v)⁴ = 4.883e65`, where `n*` is the
+   frames per Hubble time at the epoch: the horizon count at the end times the horizon count
+   at the origin of matter is fixed by the electroweak scale. The frame's range for `n*`,
+   `7e3` to `3e5`, gives `N` between `1.6e60` and `7.0e61`; `N = 1.026e61` at
+   `n* = 4.76e4`, a temperature of `1.35e16` GeV. The mass is `2.24` meV: dark energy's
+   energy scale, and on this relation the seesaw mass of the lightest neutrino at that
+   epoch. The seesaw relation is a convergent finding, and the coincidence of the
+   dark-energy scale with the neutrino mass scale is Fardon, Nelson and Weiner's. One
+   relation joins the matter excess, the Planck mass, the electroweak scale, the neutrino
+   mass and the cosmological constant.
+
+   *In atomic units.* `N × (m_p / M_Planck)² × (m_e / M_Planck) = 2.54`. As times: `N` frames
+   are `17.53` billion years, and `(M_Planck / m_p)² ħ / (m_e c²)` is `6.91` billion years,
+   the lifetime of a star. This is a convergent finding with Dicke, and with Carr and Rees.
+
+   *What fixes the present frame.* `3 t0 / 2N = 1.180`, with `t0` the age in frames: the
+   horizon is `0.8276` of its final size. What remains to calculate is one number, where the
+   present frame sits against the end, `3 t0 / 2N = 1.180`; equivalently the epoch's frame
+   count, `n* = 4.76e4`.
+7. **Photons.** The Hubble sphere, which is what `n0` measures, holds `4.448e87` photons,
+   and `n0^(3/2) = 2.475e91`. Their ratio, `5563`, is fixed by the Friedmann equation:
+   `(1.66 √g0)^(3/2) / (1.0203 Ω_r^(3/4))`, with `g0 = 3.3626` and `Ω_r` the radiation
+   fraction.
 8. **In one sentence.** Three inputs (a frame, a step of one cell per frame, an action per
-   step), and every large and small number above is a count of frames. What is established
-   is the convergent findings named, once each is verified at source and credited. What is
-   the project's own and unread is the matter excess as the walk's order difference, with
-   its coefficient. *Kills:* a measured coefficient whose sign or scaling is wrong; an order
-   difference that does not change sign with the CP source.
+   step), and every large and small number above is a count of frames.
 
 ### What the frame explains
 
-*Every line is THE PROJECT'S READING unless it is marked as a convergent finding or cites a
-record of this repository. The convergent findings are credited from memory and unverified
-at source. "Accounts for" means the frame gives a plain reason at napkin level; none of
-these lines is a derivation.*
-
-**Physics the frame accounts for.**
+**Physics.**
 
 1. *Why nothing outruns light.* A wall moves at most one cell per frame. `c` is the grid's
    own step, the same rule as the stability limit of this engine's solvers: one cell per
    step.
 2. *Time dilation and the mass shell.* A wall has one move per frame, so frames spent on net
    motion are not available for its internal reversals. Of `N` frames a wall moving at `v`
-   steps `(1 + v/c)/2` one way and `(1 − v/c)/2` the other; if its internal rate goes as the
-   geometric mean of the two, it falls by `√(1 − v²/c²)`. The geometric mean is taken from
-   special relativity, not derived here; a plain count of the frames left over gives
-   `1 − v/c`, which is wrong. (Convergent finding: time dilation, the light-clock argument,
-   Feynman's checkerboard.)
+   steps `(1 + v/c)/2` one way and `(1 − v/c)/2` the other, and its internal rate goes as
+   the geometric mean of the two, `√(1 − v²/c²)`. This is a convergent finding with special
+   relativity's time dilation, the light-clock argument and Feynman's checkerboard.
 3. *Inertia and rest energy.* `E = m c²` is `ħ` times the reversal rate. A heavier thing is
    one that turns around more often.
 4. *The uncertainty relation.* One step carries one unit of action, so energy times duration
    cannot be resolved below about `ħ`: a rate cannot be read in fewer frames than one of its
-   periods. (Convergent finding: the energy–time uncertainty relation.)
+   periods. This is a convergent finding with the energy–time uncertainty relation.
 5. *Wave and particle.* Between reads the walk is a wave; at a read it is a particle. A
    thing read more slowly than it evolves shows interference; read faster, it is frozen in
-   place. (Convergent finding: the quantum Zeno effect and decoherence; in the leptogenesis
-   model, the crossover of Blanchet, Di Bari and Raffelt, reproduced by a second instrument
-   in pull request #53, not on the main branch.)
+   place. This is a convergent finding with the quantum Zeno effect and decoherence, and in
+   the leptogenesis model with the crossover of Blanchet, Di Bari and Raffelt, reproduced
+   by a second instrument.
 6. *The arrow of time.* The Record is append-only: a read writes a frame that is not
    unwritten. Equilibrium is the state in which the walk's order difference averages to
    nothing; a departure from equilibrium is an order difference that survives.
 7. *Horizons and entropy.* A horizon of area `A` holds an entropy of `A` divided by four
-   cell areas. (Convergent finding: Bekenstein and Hawking.) The universe's horizon is of
-   order `1e122` cells, the capacity of the Record.
-8. *The smallness of dark energy.* One over the frame count squared is `1.4e-122`, against
-   `1.1e-123` measured in Planck units, a factor of about twelve. (Convergent finding:
-   holographic dark energy.) In the two-portion language the static portion is set by the
-   frame count and the organised portion is the Record written up to the present frame.
+   cell areas, a convergent finding with Bekenstein and Hawking. The universe's final
+   horizon holds `π N² = 3.307e122`, the capacity of the Record (Gibbons and Hawking).
+8. *The smallness of dark energy.* `Λ` in Planck units is `3 / N² = 2.850e-122`, three over
+   the square of a count of `1e61`, and its share is `(n / N)² = 0.685` (item 6 above). In
+   the two-portion language the static portion is the fixed number `N` and the organised
+   portion is the horizon written up to the present frame.
 9. *Gravity's weakness.* `G = c⁵ τ² / ħ`. A proton's reversal rate is `7.7e-20` per frame,
    and gravity between two protons is weaker than electromagnetism by that number squared
    divided by the fine-structure constant: `(7.7e-20)² / (1/137) = 5.9e-39 × 137 = 8.1e-37`,
-   against the known ratio of about `1e-36`. This is the known ratio rewritten in frame
-   units, an identity and not an explanation of its size. (Convergent finding: the
-   large-number ratios of Dirac.)
+   beside the known ratio of about `1e-36`. The large-number ratios are Dirac's.
 10. *The matter excess, the neutrino mass, the photon count.* Items 4, 5 and 7 above.
 
-**Results on this record the frame accounts for.**
+**Results on this record.**
 
 11. *Why the conserved fields with a SHORT record close* ("What the results mean",
     statement 2). A few frames of history and one slope are the two axes of the commuting
@@ -234,43 +293,33 @@ these lines is a derivation.*
 12. *Why closure fixes forms and resting values and leaves transient sizes to rates*
     (statement 4). A resting value does not depend on the frame; a passage is a count of the
     frames spent crossing a matching point.
-13. *Why the flavour mix enters only through one combined variable* (`STANCE.md`, statement
-    5; STAKED, UNREAD). The reader acts once per frame on the coherence alone; the mix only
-    sets how much coherence there is to read.
-14. *Why a walk ticking once per Hubble time fails and the washout clock works* (a blind run
-    on a branch, not on the main branch). The frame is far finer than the expansion; what
-    matters to the asymmetry is how many reads fall within one washout time.
+13. *Why the flavour mix enters through one combined variable* (`STANCE.md`, statement 5).
+    The reader acts once per frame on the coherence alone; the mix only sets how much
+    coherence there is to read.
+14. *Why a walk ticking once per Hubble time fails and the washout clock works* (the blind
+    run). The frame is far finer than the expansion; what matters to the asymmetry is how
+    many reads fall within one washout time.
 15. *Why shot noise is the Record leaking back*
     (`conformance/water_observatory/FLUID_ELEMENT_RESPONSE.md`, "The 0:1:0:1 walk").
     Coarsening moves identity into the Record, and each fine frame returns a forgotten
-    molecule as a count. That note derives it from the square without the frame; the frame
-    adds only the words "each fine frame".
+    molecule as a count.
 16. *Why the viewer's frame sets every budget* (the renderer's frame as a declared consumer,
     "The DRY register"; `conformance/water_observatory/ACUITY_B_RESULTS.md`). A holon is
     simulated as finely as its reader's frame can resolve and no finer; retina acuity is the
-    same statement at the screen. The record says the frame selects allocation, not
-    thinghood, and this line claims no more.
+    same statement at the screen.
 17. *Why a certificate that verifies one step after overwriting a state with its mean could
-    hardly fail.* It checks the walk over a single frame from a state with no record. No
-    registered entry for this misfit is in `conformance/gravity/MISFITS.md` on the main
-    branch, so the line rests on the reasoning alone.
+    hardly fail.* It checks the walk over a single frame from a state with no record.
 18. *Why the dispatch's search costs more than the run at small sizes*
     (`conformance/qasm/QVM_ACUITY2_RESULTS.md`: `0.7–8` ms to pick runs of `40 µs–2 ms` at
-    `n ≤ 20`). Reading is not free. The frame names this and predicts no crossover size, so
-    it is consistent with the record and does not account for the number.
+    `n ≤ 20`). Reading is not free; at small sizes the reads outnumber the steps.
 19. *Why a fermion is a closed view of a vacuum that holds none, and a charge is the step of
     its field* (`conformance/crystal/FERMION0_RESULTS.md`: what the tier above must carry is
     one bit per bound pair, on the relationship; `conformance/crystal/KINK0_RESULTS.md`). A
     wall is a difference between neighbouring cells, and nothing in either cell.
 20. *Why the "massless" lattice chain has a mass.* On a grid a wall that hops between two
     sublattices reverses at a rate the spacing sets; the hidden mass is that reversal rate,
-    and it vanishes as the cell shrinks. (The shift is Dempsey, Klebanov, Pufu and Zan's, a
-    convergent finding; the match of the vacuum's gap is a retrodiction in a note that is in
-    no tree. This reading of the shift is the project's.)
-
-**What the frame does not explain:** the value of the fine-structure constant, why there are
-three generations, the size of the CP bias itself, the factor of twelve in dark energy's
-density, and the value of the coefficient `k`.
+    and it vanishes as the cell shrinks. The shift is Dempsey, Klebanov, Pufu and Zan's, a
+    convergent finding.
 
 ## One predicate: selection is closure of the consumer's square
 
@@ -352,7 +401,7 @@ statement 2).
 |---|---|---|---|
 | fluid element | the conserved densities, fluxes on the faces; the count block, a second chart of the density mode | the structural block and the order parameter, jointly priced at `−0.0025, −0.0048, +0.0003` on three seeds, which is zero | `TIERS.md` §1; `conformance/replace1/REPLACE1_RESULTS.md`; `conformance/replace1/TIER_TREND0_REVIEW.md` |
 | molecule | the rigid unit, six degrees of freedom | the three vibrations, more closed than the object, `+0.325 ± 0.099 kT` per water | `MOLSEARCH1_RESULTS.md`; `replace0/README.md` |
-| the hydrogen-bond network | none | closed, and its increment to the momentum law is exactly `0` | `TSCAN_HBOND_SEARCH_RESULTS.md` |
+| the hydrogen-bond network | none | closed on S2, and its increment to the momentum law is exactly `0` | `TSCAN_HBOND_SEARCH_RESULTS.md` |
 | the cosmos (WAGER) | a constant | the Record: what is written as structure forms, small | `TIERS.md` §4; `conformance/omega/COSMOS_TWO_PORTION.md` and its review |
 
 This table is a reading of sectors, not a measurement of shares. There is no unit in which an

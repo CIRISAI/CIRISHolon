@@ -63,4 +63,4 @@ The Yukawa terms (top, bottom, tau at tan beta 50) lower `M_U` by `5.4 %` and mo
 
 ## What the run is and is not
 
-The run fixes tree-level Yukawa matching (no `Delta_b`), one common `m_S` with a step threshold, and no high-scale threshold. The first and the last are where the reported `D` and `M_U` can move: `Delta_b` changes `y_b` and with it the `D` shifts listed (the bottom term at tan beta 50 is a visible part of the `-0.115`); a GUT-scale threshold adds directly to `D`. The staked scale `3 TeV` sits `0.53` e-folds above the `1.724` TeV at which `M_U` leaves the epoch from above.
+The run fixes tree-level Yukawa matching (no `Delta_b`), one common `m_S` with a step threshold, and no high-scale threshold. The first and the last are where the reported `D` and `M_U` can move: `Delta_b` changes `y_b` and with it the `D` shifts listed (the bottom term at tan beta 50 is a visible part of the `-0.115`); a GUT-scale threshold adds directly to `D`. The staked scale `3 TeV` sits `0.55` e-folds above the `1.724` TeV at which `M_U` leaves the epoch from above.

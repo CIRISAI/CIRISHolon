@@ -55,16 +55,76 @@
       "external": "the project lead's statement of the frame, 2026-11-29: the closed form t = (2N/3) atanh(n/N) in frames, from H0 = 67.4 km/s/Mpc, a dark-energy fraction of 0.685 and the Planck length and time. It is not in a root document; the figures under parameters were recomputed from it for this declaration and agree to the digits shown."
     }
   ],
-  "views": [],
+  "views": [
+    {
+      "id": "order_difference",
+      "reads": "the walk's order difference D(n) = (Tr_RE - Tr_ER) / Tr_sym at n frames per Hubble time, as its first-order coefficient c = lim n D(n), maximised over the reader's rate",
+      "consumers": [
+        {
+          "id": "matter_bias_statement",
+          "kind": "target",
+          "stated": {
+            "path": "STANCE.md",
+            "quote": "the bias between matter and antimatter is the frame rate itself, with no CP phase put in by hand"
+          },
+          "budget": {
+            "quantity": "the least maximum of the coefficient c the frame's matter-bias arithmetic can be read at: n is proportional to c, so a floor of 0.29 keeps the statement's range of frames per Hubble time within about 3.5 percent of the one that c = 0.30 gives",
+            "bound": 0.29,
+            "unit": "coefficient"
+          }
+        }
+      ]
+    }
+  ],
+  "regime": "the two-flavour pure-reader toy walk of the holon-baryo crate, washout strengths K = 8 to 46 at flavour mixes p = 0.3 and 0.5, the reader's rate scanned over 1e-2 to 1e4 in units of the expansion rate, n = 16 to 512 frames per e-fold by Richardson; the size of the order defect belongs to the toy and is not transferable (FRAME_COEFF.md)",
   "certificate": {
-    "kind": "none"
+    "kind": "floor",
+    "for": {
+      "view": "order_difference",
+      "consumer": "matter_bias_statement"
+    },
+    "bound": {
+      "value": 0.2945,
+      "unit": "coefficient"
+    },
+    "basis": "realised",
+    "evidence": [
+      {
+        "path": "conformance/baryo/overshoot1/FRAME_COEFF.md",
+        "sha256": "b708994ac9dc5a8d9bfdc61900be84f68d7e713bccf1fdf21ad5d748e3959404",
+        "quote": "8   0.3     3.6912   -1.23818e-4    2.7e-5    1.19011e-1    5.9e-6      0.2112    2.94581e-1      true"
+      },
+      {
+        "path": "engine/crates/holon-baryo/src/walk.rs",
+        "sha256": "9ae7f46aa85b9912b1c5b8d1dc28c8e5cb44aecc1f8b5b90d637f728a42b0013",
+        "quote": "pub fn order_defect(k: f64, p: f64, kappa: f64, n: f64) -> (f64, f64, f64, f64) {"
+      },
+      {
+        "path": "engine/crates/holon-baryo/src/lib.rs",
+        "sha256": "c83a192356d6d9f993aca023fbb1782409cff977cf5325398408e90269f32f58",
+        "quote": "This crate is the referee's second instrument for `conformance/baryo/BARYO_REPRO0_PREREG_DRAFT.md`"
+      },
+      {
+        "path": "engine/crates/holon-baryo/tests/frame_coeff.rs",
+        "sha256": "7e43435fd6331d807d97e882bf62836de026f2fecb9d79130fa3e5e8aeae3b12",
+        "quote": "fn e_c_is_stable_when_the_top_rung_doubles() {"
+      },
+      {
+        "path": "engine/crates/holon-baryo/examples/frame_coeff.rs",
+        "sha256": "f9b578f093fc4e8de0c57e5e00d3a093d056227786891a68d2542c51240f0668",
+        "quote": "Arithmetic on the two-flavour model's walk; no claim about nature."
+      },
+      {
+        "gate": "holon-baryo: the instrument suite passes (staked reproduction tests are ignored by design)"
+      }
+    ]
   },
   "row": {
     "path": "TIERS.md",
     "quote": "Counted in frames of the Planck time the universe is `8.5e60` frames across; one over that squared is `1.4e-122`"
   },
   "kill": {
-    "text": "A fuller leptogenesis calculation (the published one shows about a 4 % effect where this engine's toy shows c = 0.30 to 0.35) that puts the order coefficient where the observed excess of 6.1e-10 no longer gives 7e3 to 3e5 frames per Hubble time and the unification-scale epoch kills the matter-bias statement; the grid, age and remaining-life figures are arithmetic on H0, the dark-energy fraction and the Planck units and stand or fall with those inputs.",
+    "text": "A fuller leptogenesis calculation (the published one shows about a 4 % effect where this engine's toy shows c = 0.30 to 0.35) that puts the order coefficient where the observed excess of 6.1e-10 no longer gives 7e3 to 3e5 frames per Hubble time and the unification-scale epoch kills the matter-bias statement; the grid, age and remaining-life figures are arithmetic on H0, the dark-energy fraction and the Planck units and stand or fall with those inputs. The floor claim on the coefficient (certificate, kind floor) is recanted if a re-run of the crate's frame_coeff table 4 reads a maximum below 0.2945, or if the holon-baryo gate fails; a longer run that raises the floor is a supersedes, not a recant.",
     "stated_at": "2026-11-29"
   },
   "parameters": {
@@ -269,9 +329,16 @@
     "Not measured as a whole. Only the order coefficient c is measured, in a two-flavour pure-reader toy whose size is not transferable (FRAME_COEFF.md); STANCE.md reads 'the frame rate forces what is seen' as THE PROJECT'S READING, and TIERS.md section 4 gives the cosmological rung's status as WAGER, with no instrument.",
     "The grid, age and remaining-life figures are arithmetic on the inputs named under parameters. H0, the dark-energy fraction and the Planck units are published values used at their published size; the dark-energy fraction here is the measured density fraction, which the frame reads as the written share of the Record: that reading is the wager.",
     "Two sentences that the frame makes true are convergent findings, not new: mass as a reversal rate with Feynman's checkerboard, and the horizon's capacity with holographic dark energy (OBJECT.md, The frame).",
-    "The horizon does not stop growing at N in finite time: it approaches N and never passes it, so 'remaining life' means the time to reach a stated fraction of N, not a date of ending."
+    "The horizon does not stop growing at N in finite time: it approaches N and never passes it, so 'remaining life' means the time to reach a stated fraction of N, not a date of ending.",
+    "Governance, what is claimed as a row: one claim only, the floor on the order coefficient's maximum (certificate kind floor, 0.2945 against the record's lowest maximum of 0.294581). The grid, the age, the remaining life and the six rules are stated values and statements held in this blob (HOLON-DECL.md section 9: a blob, named by the SHA-256 of its stored bytes); none is a row, and no row says this is a reading.",
+    "Governance, what a row never says: that the evidence supports the claim, or that the reading is true. 'The project's reading', 'wager' and 'measured' are this blob's own words. The floor row says only that the checks of ciris/holon-decl/0 held for it over the digests it cites.",
+    "Governance, the name and its corrections (CC 3.1.11 at v1.0-rc22): the holon's governed name is the pair (signer, cosmos.frame); another signer's declaration with the same id is a different holon and cannot void this one. A correction is a recants on the old row and a new row; a tighter floor from a longer run is a supersedes; a claim no longer maintained is a withdraws; each names the row it acts on in refs.target, and a later row of the same (signer, holon, view, consumer, kind) names the one it follows in refs.prev. Another signer never voids the claim: a rival's -1 row is that party's own. The registration is provisional and the format is version 0 and not frozen.",
+    "Governance, placement: federation. A signer must hold, and be able to serve, every blob it cites by digest (this declaration, FRAME_COEFF.md, the five holon-baryo files, engine/ci-gates.sh, the compiler and the vocabulary); a reader that cannot fetch one has no evidence, which is no refusal of the row. Nothing is signed and no signer exists."
   ],
   "owed": [
+    "Digests of the sources: the schema's reference has no sha256 member, so the declaration's own `source` paths (OBJECT.md, STANCE.md, TIERS.md) are not digested here, and the compiler digests only the certificate's evidence paths. They are owed before any row is signed (HOLON-DECL.md section 9). The certificate's five files and the gate's ci-gates.sh are digested.",
+    "The check the floor claim has run is the compiler's: each evidence file exists and hashes as stated, the quoted line occurs in it, and the gate line occurs in engine/ci-gates.sh. The gate runs the holon-baryo test suite, whose tests/frame_coeff.rs checks the walk's order defect (sign, read off, washout off, order one, stability of the ladder) but does not reproduce table 4's maximum; a test that reproduces 0.294581 is owed, and until it exists the floor rests on the record's printed table.",
+    "The record's maximum is 0.294581 at K = 8, p = 0.3; the root documents' 'c = 0.30 to 0.35' is that range rounded up at its low end. A floor of 0.295 would be false; this declaration states 0.2945. The consumer's budget of 0.29 is this declaration's own and owed ratification.",
     "The closed form t = (2N/3) atanh(n/N), n/N = tanh(3t / 2N), and the figures that follow from it are the project lead's statement of 2026-11-29 and are in no root document; they were recomputed (awk) to the digits given and agree. Until the form is written in OBJECT.md the figures under parameters cite the lead's statement, which nothing here checks.",
     "The root documents state the horizon's area as about 7e121 cells (OBJECT.md, The frame, item 6; TIERS.md section 4): that is n squared, the radius squared, with no factor of pi. This declaration states the final horizon's area as 4 pi N^2 and the Record's capacity as pi N^2 (one quarter of the area, in cell areas, after Bekenstein and Hawking), 3.3e122 at N and 2.3e122 at n today. The two counts differ by a factor of about 3 today; which one the Record's capacity is, is for the root documents to say.",
     "The kill above is this declaration's own, stated on 2026-11-29: the root documents carry no dated kill for the frame, only the blind run's exclusion of one frame per Hubble time (STANCE.md, item 21 of the MISS list)."

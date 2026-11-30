@@ -148,3 +148,26 @@ fn g_each_sector_is_the_single_matrix_walk_on_its_excess() {
         assert!(net.lepton.read_trace.abs() < 1e-12 && net.antilepton.read_trace.abs() < 1e-12);
     }
 }
+
+/// The K > 46 rows of `conformance/baryo/overshoot1/TWO_SECTOR_K60_STAKE.md`: the plant (same order gives zero at every new K) and the
+/// convergence check (order within 0.05 of 1 at a kappa where the net is not at its sign change), written before the K > 46 runs.
+#[test]
+fn h_washout_50_to_60_plant_and_convergence() {
+    for &k in [50.0, 55.0, 55.2, 60.0].iter() {
+        let s = source(k);
+        for &p in [0.3, 0.5].iter() {
+            for &kap in [0.1, 0.2, 0.3, 1.0].iter() {
+                for &n in FRAME_LADDER.iter() {
+                    let e = edges_geo(n, 0.0);
+                    for ord in [Order::ER, Order::RE, Order::Sym] {
+                        let r = two_sector(&s, p, kap, &e, ord, ord, true, true);
+                        assert!(r.net_per_decay.abs() <= 1e-12 * r.total_per_decay.abs(), "K={} p={} kappa={} n={} {:?}", k, p, kap, n, ord);
+                    }
+                }
+            }
+            let b = bias_scan(&s, p, &[0.2], &FRAME_LADDER)[0].clone();
+            assert!((b.order - 1.0).abs() < 0.05, "K={} p={}: order {}", k, p, b.order);
+            assert!(b.a_lim < 0.0, "K={} p={}: the net is negative at kappa 0.2", k, p);
+        }
+    }
+}

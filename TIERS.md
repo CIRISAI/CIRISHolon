@@ -262,8 +262,10 @@ with `N = 1.026e61` the horizon's final size in cells, and the dark-energy fract
 square of how far the horizon has grown toward it, `(n / N)² = 0.8276² = 0.685`. In frames
 the two portions are these: the static portion is the fixed number `N`, and the organised
 portion is how much of the Record's capacity, `π N² = 3.307e122` (a convergent finding with
-Gibbons and Hawking), is written. What remains to calculate is `N` itself (`OBJECT.md`, "The
-frame").
+Gibbons and Hawking), is written. `N` follows from the flat Friedmann equation and the matter
+the frame counts: `1.024e61` and a dark-energy fraction of `0.6876`, beside `1.026e61` and
+`0.685`. What remains to calculate is one number, where the present frame sits against the
+end, `3 t0 / 2N = 1.180` (`OBJECT.md`, "The frame"; `conformance/omega/DERIVE_N_NOTE.md`).
 
 **Status.** WAGER, with no instrument. There is no live test on the background expansion.
 The perturbation channel (a portion that clumps with galaxies or avoids them changes the

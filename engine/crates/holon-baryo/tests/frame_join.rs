@@ -71,12 +71,15 @@ fn kappa_of_n_is_the_stakes_coefficient() {
     assert!((k / 2.76e-2 - 1.0).abs() < 5e-3, "{k}");
 }
 
+/// The Hermite spline with three-point derivatives is fourth-order, not exact on cubics (the first draft of this test asked for exactness and was wrong:
+/// the central difference carries an `h^2 y'''/6` term). At the walk's kappa-grid spacing (150 points over 1e-8 to 2) it must match a smooth curve to 1e-4.
 #[test]
-fn the_cubic_interpolation_is_exact_on_a_cubic_and_close_on_the_walk() {
-    let x: Vec<f64> = (0..20).map(|i| -3.0 + 0.3 * i as f64).collect();
-    let y: Vec<f64> = x.iter().map(|v| 1.0 + 2.0 * v - 0.5 * v * v + 0.1 * v * v * v).collect();
-    for t in [-2.3, 0.07, 1.9, 2.4] {
-        let want = 1.0 + 2.0 * t - 0.5 * t * t + 0.1 * t * t * t;
-        assert!((interp_cubic(&x, &y, t) - want).abs() < 1e-9);
+fn the_cubic_interpolation_is_fourth_order_at_the_walk_spacing() {
+    let dx = (2.0f64.ln() - 1e-8f64.ln()) / 149.0;
+    let x: Vec<f64> = (0..150).map(|i| 1e-8f64.ln() + dx * i as f64).collect();
+    let f = |t: f64| (0.3 * t).sin() + 0.1 * t;
+    let y: Vec<f64> = x.iter().map(|&t| f(t)).collect();
+    for t in [-17.3, -9.11, -2.0, 0.3, 0.6] {
+        assert!((interp_cubic(&x, &y, t) - f(t)).abs() < 1e-4, "{t}");
     }
 }

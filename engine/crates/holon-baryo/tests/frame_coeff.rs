@@ -111,3 +111,20 @@ fn the_scan_equals_the_single_point_function() {
         assert!((sc[i].0 - c).abs() <= 1e-12 * c.abs() && (sc[i].1 - e).abs() <= 1e-9 * e.abs().max(1e-30) && (sc[i].2 - o).abs() < 1e-9);
     }
 }
+
+/// (f) The lowest maximum of c in FRAME_COEFF.md's table 4 (washout strength 8, flavour mix 0.3) is reproduced: the largest |c| over the
+/// 121-point kappa grid, refined by a parabola in ln kappa and read by the ladder, is 0.294581 to within 1e-5, at kappa near 0.2112.
+/// The floor claim of `standard/registry/cosmos.frame.json` rests on this test.
+#[test]
+fn f_table_4_lowest_maximum_is_reproduced() {
+    let s = source(8.0);
+    let kg = kgrid();
+    let lk: Vec<f64> = kg.iter().map(|x| x.ln()).collect();
+    let sc = defect_coefficient_scan(&s, 0.3, &kg, &FRAME_LADDER);
+    let a: Vec<f64> = sc.iter().map(|t| t.0.abs()).collect();
+    let (km, _, interior) = peak(&lk, &a);
+    assert!(interior, "the maximum sits on the grid edge");
+    assert!((km - 0.2112).abs() < 5e-4, "kappa at the maximum: {}", km);
+    let (cm, _, _) = defect_coefficient_ladder(&s, 0.3, km, &FRAME_LADDER);
+    assert!((cm - 0.294581).abs() < 1e-5, "c at the maximum: {}", cm);
+}

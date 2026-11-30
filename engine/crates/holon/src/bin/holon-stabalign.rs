@@ -41,6 +41,39 @@ fn json_line(label: &str, n: usize, a: &Alignment, secs: f64, shard: Option<(usi
     s
 }
 
+struct LedgerLine {
+    i: usize,
+    k: usize,
+    secs: f64,
+    a: Vec<i64>,
+    w: Vec<(Vec<u32>, u32)>,
+}
+
+fn read_ledger(path: &str, packed: u64) -> Vec<LedgerLine> {
+    let Ok(txt) = std::fs::read_to_string(path) else { return vec![] };
+    let mut out = vec![];
+    for line in txt.lines() {
+        let f: Vec<&str> = line.split('\t').collect();
+        if f.len() != 6 || f[0].parse::<u64>().ok() != Some(packed) {
+            continue;
+        }
+        let w = f[5]
+            .split(';')
+            .map(|s| {
+                if s == "-" {
+                    (vec![], 0)
+                } else {
+                    let (g, sg) = s.rsplit_once(':').unwrap();
+                    let g = g.trim_matches(|c| c == '[' || c == ']');
+                    (g.split(',').filter(|x| !x.is_empty()).map(|x| x.parse().unwrap()).collect(), sg.parse().unwrap())
+                }
+            })
+            .collect();
+        out.push(LedgerLine { i: f[1].parse().unwrap(), k: f[2].parse().unwrap(), secs: f[3].parse().unwrap(), a: f[4].split(',').map(|x| x.parse().unwrap()).collect(), w });
+    }
+    out
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let cmd = args.get(1).map(|s| s.as_str()).unwrap_or("");
@@ -167,6 +200,99 @@ fn main() {
                 }
             }
             println!("plants n={} evals={} best_score={:.4} found={} secs={:.1}", n, evals, best_s, found, t0.elapsed().as_secs_f64());
+        }
+        "n7shard" => {
+            // n7shard LEDGER PACKED K : run the lowest unfinished shard of orbit PACKED at K shards, seeded by the
+            // maxima already in the ledger for that orbit, and append one tab-separated line to the ledger.
+            let ledger = &args[2];
+            let packed: u64 = args[3].parse().unwrap();
+            let k: usize = args[4].parse().unwrap();
+            let n = 7usize;
+            let done = read_ledger(ledger, packed);
+            let mut finished = vec![false; k];
+            for l in &done {
+                // a line of shard (i, kk) covers every (j, k) with j % kk == i when kk divides k
+                if k % l.k == 0 {
+                    for j in 0..k {
+                        if j % l.k == l.i {
+                            finished[j] = true;
+                        }
+                    }
+                }
+            }
+            let Some(i) = (0..k).find(|&j| !finished[j]) else {
+                println!("orbit {} k {}: all shards finished", packed, k);
+                return;
+            };
+            let mut seed = vec![0i64; n + 1];
+            for l in &done {
+                for r in 0..=n {
+                    seed[r] = seed[r].max(l.a[r]);
+                }
+            }
+            let tm = trivector_monos(n);
+            let monos: Vec<u32> = (0..tm.len()).filter(|&b| (packed >> b) & 1 == 1).map(|b| tm[b]).collect();
+            let t0 = Instant::now();
+            let raw = max_overlaps(n, &phase_vector(&tt_from_monomials(n, &monos)), &Opts { shard: Some((i, k)), seed: Some(seed.clone()), ..Opts::default() });
+            let secs = t0.elapsed().as_secs_f64();
+            let a: Vec<String> = raw.ranks.iter().map(|r| r.a.to_string()).collect();
+            let w: Vec<String> = raw.ranks.iter().map(|r| if r.gens.is_empty() { "-".to_string() } else { format!("{:?}:{}", r.gens, r.s).replace(' ', "") }).collect();
+            let line = format!("{}\t{}\t{}\t{:.2}\t{}\t{}\n", packed, i, k, secs, a.join(","), w.join(";"));
+            use std::io::Write;
+            std::fs::OpenOptions::new().create(true).append(true).open(ledger).unwrap().write_all(line.as_bytes()).unwrap();
+            print!("{}", line);
+        }
+        "n7merge" => {
+            // n7merge LEDGER PACKED K : coverage of the orbit's K shards and, when complete, the exact verdict
+            let ledger = &args[2];
+            let packed: u64 = args[3].parse().unwrap();
+            let k: usize = args[4].parse().unwrap();
+            let n = 7usize;
+            let done = read_ledger(ledger, packed);
+            let mut cov = vec![false; k];
+            for l in &done {
+                if k % l.k == 0 {
+                    for j in 0..k {
+                        if j % l.k == l.i {
+                            cov[j] = true;
+                        }
+                    }
+                }
+            }
+            let ndone = cov.iter().filter(|&&c| c).count();
+            let mut best = vec![0i64; n + 1];
+            let mut wit: Vec<(Vec<u32>, u32)> = vec![(vec![], 0); n + 1];
+            for l in &done {
+                for r in 0..=n {
+                    if l.a[r] > best[r] {
+                        best[r] = l.a[r];
+                        wit[r] = l.w[r].clone();
+                    }
+                }
+            }
+            let secs: f64 = done.iter().map(|l| l.secs).sum();
+            let raw = Raw {
+                n,
+                norm: 128,
+                ranks: (0..=n).map(|r| RankMax { r, a: best[r], gens: wit[r].0.clone(), s: wit[r].1 }).collect(),
+                nodes: vec![0; n + 1],
+            };
+            let a = verdict(&raw);
+            let neg = verdict_with(&raw, Bound::NoRankFactor);
+            println!("plant P-NEG at n = 7 on orbit {}: {} (flagged ranks {:?})", packed, if neg.aligned { "BLIND" } else { "fires" }, neg.violated);
+            println!(
+                "orbit {} shards {}/{} compute_secs {:.1} F {}/{} {} violated {:?} A {:?} margin2 {:?}",
+                packed,
+                ndone,
+                k,
+                secs,
+                a.p,
+                a.q,
+                if ndone < k { "PARTIAL(no verdict)" } else if a.aligned { "ALIGNED" } else { "VIOLATED" },
+                a.violated,
+                best,
+                a.margin2.iter().map(|&m| fr(m)).collect::<Vec<_>>()
+            );
         }
         "plantsearch" => {
             let n: usize = args[2].parse().unwrap();

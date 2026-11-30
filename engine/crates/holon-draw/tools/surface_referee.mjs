@@ -15,22 +15,17 @@
 //   5. no GL error, no uncaptured GPU error.
 // The two backends' own largest difference on any channel is reported. `--plant absorb` declares every surface
 // with its red and blue absorption swapped; the referee must then FAIL (exit 1), and does.
-// No dependency: Chrome is driven over its DevTools pipe.
-import { spawn } from 'node:child_process';
-import { createServer } from 'node:http';
+// No dependency: Chrome is driven over its DevTools pipe (tools/cdp.mjs).
 import { createHash } from 'node:crypto';
-import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
-import { dirname, join, extname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { launch, WEB } from './cdp.mjs';
 
-const WEB = join(dirname(fileURLToPath(import.meta.url)), '..', 'web');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i < 0 ? d : process.argv[i + 1]; };
 const plant = arg('--plant', null);
 const backends = arg('--backends', 'webgl,webgpu').split(',');
 const outDir = arg('--out', null);
 const TOL = 2;
-const CHROME = '/usr/bin/google-chrome';
-const FLAGS = ['--enable-unsafe-webgpu', '--enable-features=Vulkan', '--use-vulkan=swiftshader', '--use-webgpu-adapter=swiftshader', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 const PAGES = { webgl: 'test-surface.html', webgpu: 'test-surface-webgpu.html' };
 
 const fx = JSON.parse(readFileSync(join(WEB, 'surface_ref.json'), 'utf8'));
@@ -42,48 +37,11 @@ const say = (ok, s) => { console.log((ok ? 'ok   ' : 'FAIL ') + s); if (!ok) fai
 
 say(refDigest === fx.digest, `fixture digest ${fx.digest.slice(0, 16)}... recomputed from its points ${refDigest.slice(0, 16)}...`);
 
-// a static server for web/ (modules do not load from file:)
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
-const server = createServer((req, res) => {
-  const p = join(WEB, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-  if (!p.startsWith(WEB) || !existsSync(p)) { res.writeHead(404); res.end(); return; }
-  res.writeHead(200, { 'content-type': MIME[extname(p)] || 'application/octet-stream' });
-  res.end(readFileSync(p));
-});
-await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const base = `http://127.0.0.1:${server.address().port}/`;
-
-// Chrome over --remote-debugging-pipe: NUL-terminated JSON on fd 3 (to it) and fd 4 (from it)
-const chrome = spawn(CHROME, ['--headless=new', '--no-sandbox', '--remote-debugging-pipe', '--window-size=400,400', '--user-data-dir=' + join(process.env.TMPDIR || '/tmp', 'surface-referee-' + process.pid), ...FLAGS, 'about:blank'], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
-let nextId = 1, buf = '';
-const waiting = new Map();
-chrome.stdio[4].on('data', (d) => {
-  buf += d.toString('utf8');
-  let i;
-  while ((i = buf.indexOf('\0')) >= 0) {
-    const m = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1);
-    if (m.id && waiting.has(m.id)) { const [ok, bad] = waiting.get(m.id); waiting.delete(m.id); m.error ? bad(new Error(JSON.stringify(m.error))) : ok(m.result); }
-  }
-});
-const send = (method, params = {}, sessionId) => new Promise((ok, bad) => {
-  const id = nextId++; waiting.set(id, [ok, bad]);
-  chrome.stdio[3].write(JSON.stringify({ id, method, params, sessionId }) + '\0');
-});
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function shutdown() { try { await send('Browser.close'); } catch {} chrome.kill('SIGKILL'); server.close(); }
-
+const browser = await launch();
 async function runPage(name) {
-  const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
-  const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
-  await send('Page.enable', {}, sessionId);
-  await send('Page.navigate', { url: base + PAGES[name] + (plant ? '?plant=' + plant : '') }, sessionId);
-  let state = null;
-  for (let k = 0; k < 300 && !(state && state.ready); k++) {
-    await sleep(200);
-    const r = await send('Runtime.evaluate', { expression: 'JSON.stringify({ready: document.body && document.body.dataset.ready, error: document.body && document.body.dataset.error, surface: document.body && document.body.dataset.surface})', returnByValue: true }, sessionId);
-    state = JSON.parse(r.result.value);
-  }
-  await send('Target.closeTarget', { targetId });
+  const pg = await browser.open(PAGES[name] + (plant ? '?plant=' + plant : ''));
+  const state = { ready: pg.ready, error: await pg.dataset('error'), surface: await pg.dataset('surface') };
+  await pg.close();
   return state;
 }
 
@@ -123,7 +81,7 @@ try {
   }
   if (outDir) { mkdirSync(outDir, { recursive: true }); writeFileSync(join(outDir, 'surface_referee.json'), JSON.stringify(results, null, 1)); }
 } finally {
-  await shutdown();
+  await browser.close();
 }
 console.log(failed ? `surface referee: FAILED (${failed})${plant ? ' with --plant ' + plant : ''}` : 'surface referee: PASS');
 process.exit(failed ? 1 : 0);

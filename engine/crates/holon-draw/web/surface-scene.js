@@ -46,11 +46,11 @@ export function refusalCases(fx) {
     const b = { ...surf, surface: s }; if (batchMut) batchMut(b);
     return { batches: [good[0], b], vp, opts: opts || {} };
   };
-  const line = (rgbaOf) => packRecords([{ pos: [0, 0, 0], size: [0.1, 0, 0], aux: [1, 1, 0], angle: 0, rgba: [200, 200, 200, 255] }], 2, 0);
+  const line = () => packRecords([{ pos: [0, 0, 0], size: [0.1, 0, 0], aux: [1, 1, 0], angle: 0, rgba: [200, 200, 200, 255] }], 2, 0);
   return [
     ['shadow', 'surface', withSurface(null, null, { shadow: { center: [0, 0, 0], radius: 5 } })],
     ['globe', 'surface', withSurface(null, (b) => { b.globe = { sun: [0, 0, 1] }; })],
-    ['screen', 'surface', withSurface(null, (b) => { b.screen = true; })],
+    ['screen', 'surface', withSurface(null, (b) => { b.screen = true; b.kind = 4; b.count = 1; b.bytes = packRecords([{ pos: [20, 20, 0], size: [5, 0, 0], aux: [0, 0, 0], angle: 0, rgba: [200, 200, 200, 255] }], 4, 0); })],
     ['kind-line', 'surface', withSurface(null, (b) => { b.kind = 2; b.bytes = line(); b.count = 1; })],
     ['blend-add', 'surface', withSurface(null, (b) => { b.blend = 'add'; })],
     ['blend-multiply', 'surface', withSurface(null, (b) => { b.blend = 'multiply'; })],

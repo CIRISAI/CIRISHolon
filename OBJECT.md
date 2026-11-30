@@ -174,11 +174,33 @@ we see."
    that epoch, `M = 1e16` GeV, gives `v² / M = 0.003` eV, beside measured mass scales of
    `0.009` and `0.05` eV from the two splittings. The seesaw relation is a convergent
    finding.
-6. **Dark energy.** The universe is `8.5e60` frames across. One over that squared is
-   `1.4e-122`; dark energy's density in Planck units is `1.1e-123`. The horizon's area is
-   about `7e121` cells, the capacity of the Record: the static portion and the Record of
-   `TIERS.md` §4, counted in cells. This is a convergent finding with the holographic
-   dark-energy relation.
+6. **Dark energy: the lambda function.** In frame units the cosmological constant is exact:
+   `Λ × cell area = 3 / N²`, where `N` is the final size of the horizon in cells, the de
+   Sitter radius `√(3/Λ)`. With `Λ = 1.091e-52` per square metre and a cell of `1.616e-35` m,
+   `N = 1.026e61`, and `3 / N² = 2.850e-122` is `Λ` in Planck units.
+
+   As a function of time, the dark-energy fraction is the square of how far the horizon has
+   grown toward its final size: `Ω_Λ = (n / N)²`, with `n` the horizon in cells (the
+   Friedmann equation in frame units). The horizon is `n = 8.492e60` cells (Hubble constant
+   67.4 km/s/Mpc), `n / N = 0.8276`, and `0.8276² = 0.685`, the measured dark-energy
+   fraction.
+
+   | `n / N` | 0.10 | 0.30 | 0.50 | 0.70 | 0.8276 | 0.95 | 1.00 |
+   |---|---|---|---|---|---|---|---|
+   | `Ω_Λ` | 0.01 | 0.09 | 0.25 | 0.49 | 0.685 | 0.9025 | 1.00 |
+
+   Dark energy's density in Planck units is `(3 / 8π) × Ω_Λ / n² = 1.134e-123`. One over the
+   frame count squared is `1.387e-122`, and the ratio of the two, `8π / (3 × 0.685) = 12.23`,
+   is the Friedmann factor. Why it is small: three over the square of a count of `1e61`.
+   Why it matters at the present frame: its share grows as the square of the horizon's size,
+   and the horizon is 83 % of the way to its final size.
+
+   The Record's capacity is `π N² = 3.307e122 = 3π / Λ` in Planck units, the horizon's
+   entropy: a convergent finding with Gibbons and Hawking. In frames, the two portions of
+   `TIERS.md` §4 are these: the static portion is the fixed number `N`, and the organised
+   portion is how much of that capacity is written, the horizon at the present frame. Twice
+   the measured frame coefficient is `0.59` to `0.70`; the dark-energy fraction is `0.685`.
+   What remains to calculate is `N` itself.
 7. **Photons.** The frame count to the power `3/2` is `2.5e91`; the horizon holds about
    `1e89` to `1e90` photons. The large-number relations are Dirac's and Eddington's.
 8. **In one sentence.** Three inputs (a frame, a step of one cell per frame, an action per
@@ -210,12 +232,12 @@ we see."
    unwritten. Equilibrium is the state in which the walk's order difference averages to
    nothing; a departure from equilibrium is an order difference that survives.
 7. *Horizons and entropy.* A horizon of area `A` holds an entropy of `A` divided by four
-   cell areas, a convergent finding with Bekenstein and Hawking. The universe's horizon is
-   of order `1e122` cells, the capacity of the Record.
-8. *The smallness of dark energy.* One over the frame count squared is `1.4e-122`, beside
-   `1.1e-123` measured in Planck units: a convergent finding with holographic dark energy.
-   In the two-portion language the static portion is set by the frame count and the
-   organised portion is the Record written up to the present frame.
+   cell areas, a convergent finding with Bekenstein and Hawking. The universe's final
+   horizon holds `π N² = 3.307e122`, the capacity of the Record (Gibbons and Hawking).
+8. *The smallness of dark energy.* `Λ` in Planck units is `3 / N² = 2.850e-122`, three over
+   the square of a count of `1e61`, and its share is `(n / N)² = 0.685` (item 6 above). In
+   the two-portion language the static portion is the fixed number `N` and the organised
+   portion is the horizon written up to the present frame.
 9. *Gravity's weakness.* `G = c⁵ τ² / ħ`. A proton's reversal rate is `7.7e-20` per frame,
    and gravity between two protons is weaker than electromagnetism by that number squared
    divided by the fine-structure constant: `(7.7e-20)² / (1/137) = 5.9e-39 × 137 = 8.1e-37`,

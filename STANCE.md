@@ -383,8 +383,10 @@ cites, and a result that lives on a branch or in a note is marked where it is us
     The same count of frames gives: mass as a wall's reversal rate (a proton once in
     `1.3e19` frames; Feynman's checkerboard); gravity's strength as the frame rate in other
     units, `G = c⁵ τ² / ħ`; the seesaw at that epoch, `0.003` eV beside measured `0.009` and
-    `0.05` eV; dark energy, one over the square of the universe's `8.5e60` frames,
-    `1.4e-122` beside `1.1e-123` (holographic dark energy); the ratio of gravity to
+    `0.05` eV; the cosmological constant, `3 / N² = 2.850e-122` in Planck units with
+    `N = 1.026e61` the horizon's final size in cells, and the dark-energy fraction,
+    `(n / N)² = 0.8276² = 0.685` with `n = 8.492e60` the horizon in cells; the Record's
+    capacity, `π N² = 3.307e122` (Gibbons and Hawking); the ratio of gravity to
     electromagnetism between two protons, `(7.7e-20)² × 137 = 8.1e-37` (Dirac's large
     numbers); horizon entropy (Bekenstein and Hawking); and time dilation (special
     relativity). Each named result is a convergent finding. On this record it gives: why

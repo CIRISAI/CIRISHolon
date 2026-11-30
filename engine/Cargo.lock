@@ -1033,6 +1033,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "holon-unify"
+version = "0.1.0"
+
+[[package]]
 name = "holon-zx"
 version = "0.1.0"
 dependencies = [

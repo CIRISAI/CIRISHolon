@@ -409,12 +409,12 @@ fn p_moved_fires_exactly_where_the_margin_exceeds() {
         // the moved threshold: 999/1000 of the top margin, as an exact fraction
         let th = (m.0 * 999, m.1 * 1000);
         let moved = verdict_with(&raw, Bound::Scaled(th.0, th.1));
-        let expect: Vec<usize> = (0..=n).filter(|&r| a.margin2[r].0 * th.1 > th.0 * a.margin2[r].1).collect();
+        let expect: Vec<usize> = (0..n).filter(|&r| a.margin2[r].0 * th.1 > th.0 * a.margin2[r].1).collect();
         assert_eq!(moved.violated, expect, "{name}: P-MOVED flagged the wrong ranks");
         assert!(moved.violated.contains(&rstar) && !moved.aligned, "P-MOVED blind at {name}");
         // on the cell edge itself (threshold = the top margin) nothing at r < n may flag
         let edge = verdict_with(&raw, Bound::Scaled(m.0, m.1));
-        assert!(edge.violated.iter().all(|&r| r == n || a.margin2[r] != m && false), "{name}: edge flagged {:?}", edge.violated);
+        assert!(edge.violated.is_empty(), "{name}: edge flagged {:?}", edge.violated);
     }
 }
 

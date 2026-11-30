@@ -488,6 +488,45 @@ pub fn verdict(raw: &Raw) -> Alignment {
     }
 }
 
+/// Which inequality is applied (the plants mutate it; `Frozen` is the prereg's).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Bound {
+    /// `⟨Π⟩ ≤ 2^{k/2} F`
+    Frozen,
+    /// `⟨Π⟩ ≤ F` (the rank factor removed: the C++ SA-NEG)
+    NoRankFactor,
+    /// the frozen bound with `ρ_r² ≤ a/b` required instead of `ρ_r² ≤ 1`, for `r < n` (a moved margin)
+    Scaled(u128, u128),
+}
+
+/// Decide with a chosen (possibly mutated) bound. `Frozen` is [`verdict`].
+pub fn verdict_with(raw: &Raw, bound: Bound) -> Alignment {
+    let mut a = verdict(raw);
+    let n = raw.n;
+    let norm = raw.norm as u128;
+    let (p, q) = (a.p, a.q);
+    match bound {
+        Bound::Frozen => return a,
+        Bound::NoRankFactor => {
+            a.violated.clear();
+            for r in 0..=n {
+                let x = raw.ranks[r].a as u128;
+                let lhs = (x * q).checked_mul(x * q).expect("envelope");
+                let rhs = ((1u128 << (2 * r)) * (norm * p)).checked_mul(norm * p).expect("envelope");
+                if lhs > rhs {
+                    a.violated.push(r);
+                }
+                a.margin2[r] = red(lhs, rhs);
+            }
+        }
+        Bound::Scaled(sa, sb) => {
+            a.violated = (0..n).filter(|&r| a.margin2[r].0 * sb > sa * a.margin2[r].1).collect();
+        }
+    }
+    a.aligned = a.violated.is_empty();
+    a
+}
+
 pub fn check_vector(n: usize, v: &[i64], opts: &Opts) -> Alignment {
     verdict(&max_overlaps(n, v, opts))
 }

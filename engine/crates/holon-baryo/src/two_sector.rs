@@ -195,6 +195,8 @@ pub struct Bias {
     pub order: f64,
     /// `lim n net` (net per decay times n), Richardson as `b`.
     pub a_lim: f64,
+    /// `|R(n_last) - R(n_last/2)|` of the same Richardson for `a_lim`.
+    pub a_err: f64,
     /// Symmetric single-sector yield per decay at the top rung.
     pub eff: f64,
     /// Final net per decay at the top rung.
@@ -230,8 +232,8 @@ pub fn bias_scan(s: &Source, p: f64, kappas: &[f64], ladder: &[f64]) -> Vec<Bias
             let y: Vec<f64> = (0..3).map(|j| nets[j][i].abs().ln()).collect();
             let my = y.iter().sum::<f64>() / 3.0;
             let sl = (0..3).map(|j| (x[j] - mx) * (y[j] - my)).sum::<f64>() / (0..3).map(|j| (x[j] - mx) * (x[j] - mx)).sum::<f64>();
-            let _ = q1;
-            Bias { b: r2, b_err: (r2 - r1).abs(), order: -sl, a_lim: q2, eff: eff_top[i], net_top: nets[2][i] }
+            let a_err = (q2 - q1).abs();
+            Bias { b: r2, b_err: (r2 - r1).abs(), order: -sl, a_lim: q2, a_err, eff: eff_top[i], net_top: nets[2][i] }
         })
         .collect()
 }

@@ -159,12 +159,81 @@ fn table3() {
     }
 }
 
+const KS60: [f64; 4] = [50.0, 55.0, 55.2, 60.0];
+const TARGET_A: f64 = 6.1e-10 * 4.76e4 / 0.0096;
+
+/// TABLE 4: the K > 46 rows of TWO_SECTOR_K60_STAKE.md, A_max by magnitude as in table 3, plus the convergence at the peak and the crossing of TARGET_A.
+fn table4() {
+    let (eta, mpl, gs, dil) = (6.1e-10, 1.2209e19, 106.75f64, 0.0096);
+    let cc = 1.66 * gs.sqrt();
+    println!("TABLE 4: the washout rows K = 50, 55, 55.2, 60, same method as table 3 (61 log-spaced kappa 0.05..50, parabolic refinement of |A| in ln kappa, ladder 16..512, Richardson). A_target = 6.1e-10 x 4.76e4 / 0.0096 = {:.5e}. Stake: crossing inside 54.8 to 55.5 for both p (TWO_SECTOR_K60_STAKE.md).", TARGET_A);
+    println!("order and a_err are read at the grid kappa nearest the peak: order = slope of -ln|net| on ln n, a_err = |R(512) - R(256)| / |A|.");
+    let kap = geomspace(0.05, 50.0, 61);
+    let lk: Vec<f64> = kap.iter().map(|x| x.ln()).collect();
+    println!("{:>5} {:>5} {:>10} {:>9} {:>5} {:>13} {:>13} {:>13} {:>13} {:>8} {:>10}", "K", "p", "kappa*", "interior", "sign", "A_max", "n_obs", "T* (GeV)", "H* (GeV)", "order", "a_err/A");
+    let mut rows: Vec<(f64, f64, f64)> = Vec::new(); // (p, K, A)
+    for &k in KS60.iter() {
+        let s = source(k);
+        for &p in PS.iter() {
+            let sc = bias_scan(&s, p, &kap, &FRAME_LADDER);
+            let a: Vec<f64> = sc.iter().map(|b| b.a_lim).collect();
+            let ab: Vec<f64> = a.iter().map(|v| v.abs()).collect();
+            let (kp, av, inter) = peak(&lk, &ab);
+            let i = (0..kap.len()).min_by(|&x, &y| (lk[x] - kp.ln()).abs().partial_cmp(&(lk[y] - kp.ln()).abs()).unwrap()).unwrap();
+            let n_obs = dil * av / eta;
+            let t = mpl / (cc * n_obs).sqrt();
+            let h = cc * t * t / mpl;
+            println!("{:>5} {:>5} {:>10.4} {:>9} {:>5} {:>13.5e} {:>13.5e} {:>13.5e} {:>13.5e} {:>8.4} {:>10.2e}", k, p, kp, inter, sgn(a[i]), av, n_obs, t, h, sc[i].order, sc[i].a_err / sc[i].a_lim.abs());
+            rows.push((p, k, av));
+        }
+    }
+    println!("\nCrossing of A_max = {:.5e} (linear interpolation of ln A on ln K through the rows above):", TARGET_A);
+    let mut inside_all = true;
+    for &p in PS.iter() {
+        let r: Vec<(f64, f64)> = rows.iter().filter(|x| x.0 == p).map(|x| (x.1.ln(), x.2.ln())).collect();
+        let t = TARGET_A.ln();
+        let mut cross = f64::NAN;
+        for w in r.windows(2) {
+            if (w[0].1 - t) * (w[1].1 - t) <= 0.0 {
+                cross = (w[0].0 + (t - w[0].1) / (w[1].1 - w[0].1) * (w[1].0 - w[0].0)).exp();
+            }
+        }
+        let inside = cross >= 54.8 && cross <= 55.5;
+        inside_all &= inside;
+        println!("p = {}: K_cross = {:.4}  ({})", p, cross, if inside { "inside 54.8 to 55.5" } else { "OUTSIDE 54.8 to 55.5" });
+    }
+    println!("VERDICT: {}", if inside_all { "MET" } else { "MISS" });
+}
+
+/// TABLE 5: the plant at the new K.
+fn table5() {
+    println!("TABLE 5: the plant. Both sectors in the same order (ER-ER, RE-RE, Sym-Sym): worst |net|/|total| over n = 16..512, kappa = 0.1, 0.2, 0.3, 1 and p = 0.3, 0.5, at each new K. Stake: <= 1e-12.");
+    for &k in KS60.iter() {
+        let s = source(k);
+        let mut worst: f64 = 0.0;
+        for &p in PS.iter() {
+            for &kap in [0.1, 0.2, 0.3, 1.0].iter() {
+                for &n in FRAME_LADDER.iter() {
+                    let e = edges_geo(n, 0.0);
+                    for ord in [Order::ER, Order::RE, Order::Sym] {
+                        let r = two_sector(&s, p, kap, &e, ord, ord, true, true);
+                        worst = worst.max(r.net_per_decay.abs() / r.total_per_decay.abs());
+                    }
+                }
+            }
+        }
+        println!("K = {:>5}: worst |net|/|total| = {:e}  ({})", k, worst, if worst <= 1e-12 { "plant holds" } else { "PLANT FAILS" });
+    }
+}
+
 fn main() {
     match std::env::args().nth(1).as_deref() {
         Some("0") => table0(),
         Some("1") => table1(),
         Some("2") => table2(),
         Some("3") => table3(),
-        _ => eprintln!("usage: two_sector_walk 0|1|2|3"),
+        Some("4") => table4(),
+        Some("5") => table5(),
+        _ => eprintln!("usage: two_sector_walk 0|1|2|3|4|5"),
     }
 }

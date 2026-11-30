@@ -77,6 +77,7 @@
 
 pub mod closure;
 pub mod edge;
+pub mod frame;
 pub mod grammar;
 pub mod phase;
 pub mod removable;

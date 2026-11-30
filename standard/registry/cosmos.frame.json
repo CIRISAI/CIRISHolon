@@ -37,7 +37,15 @@
     },
     {
       "path": "OBJECT.md",
-      "quote": "The universe is `8.5e60` frames across."
+      "quote": "In frame units the cosmological constant is exact: `Λ × cell area = 3 / N²`"
+    },
+    {
+      "path": "OBJECT.md",
+      "quote": "the dark-energy fraction is the square of how far the horizon has grown toward its final size: `Ω_Λ = (n / N)²`"
+    },
+    {
+      "path": "OBJECT.md",
+      "quote": "The Record's capacity is `π N² = 3.307e122 = 3π / Λ` in Planck units, the horizon's entropy"
     },
     {
       "path": "STANCE.md",
@@ -45,14 +53,18 @@
     },
     {
       "path": "TIERS.md",
-      "quote": "The horizon's area, about `7e121` cells, is the capacity of the Record."
+      "quote": "In frame units the cosmological constant is `3 / N² = 2.850e-122`, with `N = 1.026e61` the horizon's final size in cells"
+    },
+    {
+      "path": "conformance/omega/DERIVE_N_NOTE.md",
+      "note": "where N comes from: the flat Friedmann equation and the matter the frame counts (OBJECT.md, The frame)"
     },
     {
       "path": "conformance/baryo/overshoot1/FRAME_COEFF.md",
       "quote": "c at kappa_peak of the symmetric walk is about 1e-4, three orders below its maximum of about 0.3"
     },
     {
-      "external": "the project lead's statement of the frame, 2026-11-29: the closed form t = (2N/3) atanh(n/N) in frames, from H0 = 67.4 km/s/Mpc, a dark-energy fraction of 0.685 and the Planck length and time. It is not in a root document; the figures under parameters were recomputed from it for this declaration and agree to the digits shown."
+      "external": "the project lead's statement of the frame, 2026-11-29: the tanh form n/N = tanh(3t / 2N), and with it the age in frames and the remaining-life figures; the root documents state only 3 t0 / 2N = 1.180"
     }
   ],
   "views": [
@@ -121,10 +133,10 @@
   },
   "row": {
     "path": "TIERS.md",
-    "quote": "Counted in frames of the Planck time the universe is `8.5e60` frames across; one over that squared is `1.4e-122`"
+    "quote": "In frame units the cosmological constant is `3 / N² = 2.850e-122`, with `N = 1.026e61` the horizon's final size in cells"
   },
   "kill": {
-    "text": "A fuller leptogenesis calculation (the published one shows about a 4 % effect where this engine's toy shows c = 0.30 to 0.35) that puts the order coefficient where the observed excess of 6.1e-10 no longer gives 7e3 to 3e5 frames per Hubble time and the unification-scale epoch kills the matter-bias statement; the grid, age and remaining-life figures are arithmetic on H0, the dark-energy fraction and the Planck units and stand or fall with those inputs. The floor claim on the coefficient (certificate, kind floor) is recanted if a re-run of the crate's frame_coeff table 4 reads a maximum below 0.2945, or if the holon-baryo gate fails; a longer run that raises the floor is a supersedes, not a recant.",
+    "text": "The signer's own recants, when a check that held for the floor claim is found not to hold (CC 3.1.11). The root documents state no kill for the frame, and none is written here.",
     "stated_at": "2026-11-29"
   },
   "parameters": {
@@ -132,35 +144,38 @@
       "value": 1.616255e-35,
       "unit": "metres",
       "source": {
-        "external": "the Planck length, CODATA"
+        "external": "the Planck length, CODATA (the root documents state it to three figures, 1.616e-35 m)"
       }
     },
     "frame": {
       "value": 5.391247e-44,
       "unit": "seconds",
       "source": {
-        "external": "the Planck time, CODATA"
+        "external": "the Planck time, CODATA (the root documents state it to three figures, 5.39e-44 s)"
       }
     },
     "hubble_constant": {
       "value": 67.4,
       "unit": "km/s/Mpc",
       "source": {
-        "external": "Planck 2018 results VI (cosmological parameters)"
+        "path": "OBJECT.md",
+        "quote": "The horizon is `n = 8.492e60` cells (Hubble constant 67.4 km/s/Mpc), `n / N = 0.8276`, and `0.8276² = 0.685`, the measured dark-energy fraction."
       }
     },
     "dark_energy_fraction": {
       "value": 0.685,
       "unit": "relative",
       "source": {
-        "external": "Planck 2018 results VI (cosmological parameters)"
+        "path": "OBJECT.md",
+        "quote": "The horizon is `n = 8.492e60` cells (Hubble constant 67.4 km/s/Mpc), `n / N = 0.8276`, and `0.8276² = 0.685`, the measured dark-energy fraction."
       }
     },
     "horizon_final_radius": {
       "value": 1.026e61,
       "unit": "cells (N)",
       "source": {
-        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+        "path": "OBJECT.md",
+        "quote": "With `Λ = 1.091e-52` per square metre and a cell of `1.616e-35` m, `N = 1.026e61`, and `3 / N² = 2.850e-122` is `Λ` in Planck units."
       }
     },
     "horizon_today_radius": {
@@ -168,119 +183,129 @@
       "unit": "cells (n)",
       "source": {
         "path": "OBJECT.md",
-        "quote": "The universe is `8.5e60` frames across."
+        "quote": "The horizon is `n = 8.492e60` cells (Hubble constant 67.4 km/s/Mpc), `n / N = 0.8276`, and `0.8276² = 0.685`, the measured dark-energy fraction."
       }
     },
     "horizon_today_fraction": {
       "value": 0.8276,
       "unit": "n / N",
       "source": {
-        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+        "path": "OBJECT.md",
+        "quote": "The horizon is `n = 8.492e60` cells (Hubble constant 67.4 km/s/Mpc), `n / N = 0.8276`, and `0.8276² = 0.685`, the measured dark-energy fraction."
       }
     },
     "horizon_final_area": {
       "value": 1.323e123,
       "unit": "cell areas (4 pi N^2)",
       "source": {
-        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+        "path": "OBJECT.md",
+        "note": "four times the Record capacity quoted below (a horizon holds an entropy of its area over four cell areas); 4 pi N^2 is not itself written in a root document",
+        "quote": "A horizon of area `A` holds an entropy of `A` divided by four cell areas"
       }
     },
     "record_capacity": {
       "value": 3.307e122,
-      "unit": "cell areas (pi N^2, the final horizon's area over four)",
+      "unit": "cell areas (pi N^2)",
       "source": {
-        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+        "path": "OBJECT.md",
+        "quote": "The Record's capacity is `π N² = 3.307e122 = 3π / Λ` in Planck units, the horizon's entropy"
       }
     },
     "age_frames": {
       "value": 8.076e60,
       "unit": "frames",
       "source": {
-        "external": "the lead's statement of the frame, 2026-11-29 (see source): t = (2N/3) atanh(n/N)"
+        "external": "the project lead's statement of the frame, 2026-11-29: the form n/N = tanh(3t / 2N), t = (2N/3) atanh(n/N), not in a root document; recomputed here (awk) to the digits shown"
       }
     },
     "age_years": {
       "value": 1.380e10,
       "unit": "years",
       "source": {
-        "external": "the lead's statement of the frame, 2026-11-29 (see source): age_frames times the Planck time"
+        "external": "the project lead's statement of the frame, 2026-11-29: the form n/N = tanh(3t / 2N), t = (2N/3) atanh(n/N), not in a root document; recomputed here (awk) to the digits shown"
       }
     },
     "to_90_percent_frames": {
       "value": 1.995e60,
       "unit": "further frames until the horizon reaches 0.90 of N",
       "source": {
-        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+        "external": "the project lead's statement of the frame, 2026-11-29: the form n/N = tanh(3t / 2N), t = (2N/3) atanh(n/N), not in a root document; recomputed here (awk) to the digits shown"
       }
     },
     "to_90_percent_years": {
       "value": 3.4e9,
       "unit": "further years until the horizon reaches 0.90 of N",
       "source": {
-        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+        "external": "the project lead's statement of the frame, 2026-11-29: the form n/N = tanh(3t / 2N), t = (2N/3) atanh(n/N), not in a root document; recomputed here (awk) to the digits shown"
       }
     },
     "to_99_percent_frames": {
       "value": 1.003e61,
       "unit": "further frames until the horizon reaches 0.99 of N",
       "source": {
-        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+        "external": "the project lead's statement of the frame, 2026-11-29: the form n/N = tanh(3t / 2N), t = (2N/3) atanh(n/N), not in a root document; recomputed here (awk) to the digits shown"
       }
     },
     "to_99_percent_years": {
       "value": 1.71e10,
       "unit": "further years until the horizon reaches 0.99 of N",
       "source": {
-        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+        "external": "the project lead's statement of the frame, 2026-11-29: the form n/N = tanh(3t / 2N), t = (2N/3) atanh(n/N), not in a root document; recomputed here (awk) to the digits shown"
       }
     },
     "to_999_percent_frames": {
       "value": 1.792e61,
       "unit": "further frames until the horizon reaches 0.999 of N",
       "source": {
-        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+        "external": "the project lead's statement of the frame, 2026-11-29: the form n/N = tanh(3t / 2N), t = (2N/3) atanh(n/N), not in a root document; recomputed here (awk) to the digits shown"
       }
     },
     "to_999_percent_years": {
       "value": 3.06e10,
       "unit": "further years until the horizon reaches 0.999 of N",
       "source": {
-        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+        "external": "the project lead's statement of the frame, 2026-11-29: the form n/N = tanh(3t / 2N), t = (2N/3) atanh(n/N), not in a root document; recomputed here (awk) to the digits shown"
       }
     },
     "characteristic_time_frames": {
       "value": 1.026e61,
       "unit": "frames (N)",
       "source": {
-        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+        "path": "OBJECT.md",
+        "quote": "With `Λ = 1.091e-52` per square metre and a cell of `1.616e-35` m, `N = 1.026e61`, and `3 / N² = 2.850e-122` is `Λ` in Planck units."
       }
     },
     "characteristic_time_years": {
       "value": 1.753e10,
       "unit": "years",
       "source": {
-        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+        "path": "OBJECT.md",
+        "quote": "As times: `N` frames are `17.53` billion years"
       }
     },
     "record_written_fraction": {
       "value": 0.685,
-      "unit": "relative ((n/N)^2, the dark-energy fraction)",
+      "unit": "relative ((n/N)^2)",
       "source": {
-        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+        "path": "OBJECT.md",
+        "quote": "The horizon is `n = 8.492e60` cells (Hubble constant 67.4 km/s/Mpc), `n / N = 0.8276`, and `0.8276² = 0.685`, the measured dark-energy fraction."
       }
     },
     "record_unwritten_fraction": {
       "value": 0.315,
       "unit": "relative",
       "source": {
-        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+        "path": "OBJECT.md",
+        "note": "one minus the written fraction quoted; the 0.315 is not itself written in a root document",
+        "quote": "The horizon is `n = 8.492e60` cells (Hubble constant 67.4 km/s/Mpc), `n / N = 0.8276`, and `0.8276² = 0.685`, the measured dark-energy fraction."
       }
     },
     "cosmological_constant": {
-      "value": 2.85e-122,
+      "value": 2.850e-122,
       "unit": "per cell squared (3 / N^2)",
       "source": {
-        "external": "the lead's statement of the frame, 2026-11-29 (see source); the value is 3 / N^2 evaluated at the N above"
+        "path": "OBJECT.md",
+        "quote": "With `Λ = 1.091e-52` per square metre and a cell of `1.616e-35` m, `N = 1.026e61`, and `3 / N² = 2.850e-122` is `Λ` in Planck units."
       }
     },
     "proton_reversal_frames": {
@@ -288,6 +313,7 @@
       "unit": "frames per reversal",
       "source": {
         "path": "OBJECT.md",
+        "note": "the root document gives 1.3e19; the third figure is the lead's",
         "quote": "A proton reverses once in `1.3e19` frames, an electron once in `2.4e22`"
       }
     },
@@ -296,6 +322,7 @@
       "unit": "frames per reversal",
       "source": {
         "path": "OBJECT.md",
+        "note": "the root document gives 2.4e22; the third figure is the lead's",
         "quote": "A proton reverses once in `1.3e19` frames, an electron once in `2.4e22`"
       }
     },
@@ -339,8 +366,7 @@
     "Digests of the sources: the schema's reference has no sha256 member, so the declaration's own `source` paths (OBJECT.md, STANCE.md, TIERS.md) are not digested here, and the compiler digests only the certificate's evidence paths. They are owed before any row is signed (HOLON-DECL.md section 9). The certificate's five files and the gate's ci-gates.sh are digested.",
     "The check the floor claim has run is the compiler's: each evidence file exists and hashes as stated, the quoted line occurs in it, and the gate line occurs in engine/ci-gates.sh. The gate runs the holon-baryo test suite, whose tests/frame_coeff.rs checks the walk's order defect (sign, read off, washout off, order one, stability of the ladder) but does not reproduce table 4's maximum; a test that reproduces 0.294581 is owed, and until it exists the floor rests on the record's printed table.",
     "The record's maximum is 0.294581 at K = 8, p = 0.3; the root documents' 'c = 0.30 to 0.35' is that range rounded up at its low end. A floor of 0.295 would be false; this declaration states 0.2945. The consumer's budget of 0.29 is this declaration's own and owed ratification.",
-    "The closed form t = (2N/3) atanh(n/N), n/N = tanh(3t / 2N), and the figures that follow from it are the project lead's statement of 2026-11-29 and are in no root document; they were recomputed (awk) to the digits given and agree. Until the form is written in OBJECT.md the figures under parameters cite the lead's statement, which nothing here checks.",
-    "The root documents state the horizon's area as about 7e121 cells (OBJECT.md, The frame, item 6; TIERS.md section 4): that is n squared, the radius squared, with no factor of pi. This declaration states the final horizon's area as 4 pi N^2 and the Record's capacity as pi N^2 (one quarter of the area, in cell areas, after Bekenstein and Hawking), 3.3e122 at N and 2.3e122 at n today. The two counts differ by a factor of about 3 today; which one the Record's capacity is, is for the root documents to say.",
-    "The kill above is this declaration's own, stated on 2026-11-29: the root documents carry no dated kill for the frame, only the blind run's exclusion of one frame per Hubble time (STANCE.md, item 21 of the MISS list)."
+    "Still owed to the root documents: the age in frames (8.076e60) and in years (13.80 billion), the remaining-life figures (the time to 0.90, 0.99 and 0.999 of N) and the tanh form n/N = tanh(3t / 2N) are the project lead's statement of 2026-11-29 and are in no root document. They were recomputed (awk) from N = 1.026e61 and agree to the digits given; the root documents state only 3 t0 / 2N = 1.180, from which the age follows. Their parameters cite the lead's statement, which nothing here checks. Also not written in a root document: the final horizon's area 4 pi N^2 (four times the stated capacity) and the unwritten fraction 0.315.",
+    "The kill member is held because the standard requires a dated kill of every wager (kill_missing). It states no physics: the frame's kill conditions are not in the root documents and none is written here. The one condition it gives is the signer's own recants of the floor claim when a check that held is found not to hold (CC 3.1.11)."
   ]
 }

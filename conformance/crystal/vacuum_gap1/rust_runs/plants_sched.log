@@ -1,0 +1,28 @@
+# plants at x = 49, chi = 32, through grace-sched + cargo_guard + cargo run, one at a time (see PLANTS_SPEC.md)
+vacuum_gap1 mode=gap N=98 x=49 mu=-0.25 alpha=0 coulomb=1 chi=32 gap_W=8.4886892442 M_over_g=0.60633495 e0=-3006.58565875 e1=-2998.09696951 overlap=-3.87e-8 sweeps0=6 sweeps1=11 conv0=true conv1=true last_dE1=1.77e-11 resid_all=1.0e-5 resid1_last=1.0e-10 lanczos_its=26.7 disc0=5.66e-9 disc1=5.21e-7 maxbond=32 seconds=151.0
+grace-sched: 174012-5fb50f done: rc 0, 194 s, need 0 GB (memory.peak 0, estimate 2)
+vacuum_gap1 mode=gap N=120 x=49 mu=-0.25 alpha=0 coulomb=1 chi=32 gap_W=8.3012884037 M_over_g=0.59294917 e0=-3685.46072120 e1=-3677.15943279 overlap=-4.97e-7 sweeps0=7 sweeps1=11 conv0=true conv1=true last_dE1=1.15e-10 resid_all=1.0e-5 resid1_last=1.0e-10 lanczos_its=27.6 disc0=5.66e-9 disc1=6.00e-7 maxbond=32 seconds=122.1
+grace-sched: 175901-c2c7a6 done: rc 0, 122 s, need 0.02 GB (memory.peak 0.02, estimate 2)
+vacuum_gap1 mode=gap N=140 x=49 mu=-0.25 alpha=0 coulomb=1 chi=32 gap_W=8.2004484877 M_over_g=0.58574632 e0=-4302.62052413 e1=-4294.42007564 overlap=-8.80e-7 sweeps0=7 sweeps1=11 conv0=true conv1=true last_dE1=2.64e-11 resid_all=1.0e-5 resid1_last=1.0e-10 lanczos_its=28.5 disc0=5.66e-9 disc1=6.59e-7 maxbond=32 seconds=144.8
+grace-sched: 180537-d9bc82 done: rc 0, 156 s, need 0 GB (memory.peak 0, estimate 2)
+vacuum_gap1 mode=gap N=98 x=49 mu=0 alpha=0 coulomb=1 chi=32 gap_W=8.9016588296 M_over_g=0.63583277 e0=-3007.16905783 e1=-2998.26739900 overlap=-1.31e-7 sweeps0=6 sweeps1=12 conv0=true conv1=true last_dE1=5.64e-11 resid_all=1.0e-5 resid1_last=9.9e-11 lanczos_its=27.1 disc0=4.88e-9 disc1=5.22e-7 maxbond=32 seconds=93.4
+grace-sched: 181511-d03d3b done: rc 0, 94 s, need 0.02 GB (memory.peak 0.02, estimate 2)
+vacuum_gap1 mode=gap N=120 x=49 mu=0 alpha=0 coulomb=1 chi=32 gap_W=8.7247724519 M_over_g=0.62319803 e0=-3686.17875222 e1=-3677.45397977 overlap=-5.76e-7 sweeps0=6 sweeps1=11 conv0=true conv1=true last_dE1=5.87e-11 resid_all=1.0e-5 resid1_last=9.9e-11 lanczos_its=27.8 disc0=4.87e-9 disc1=5.94e-7 maxbond=32 seconds=114.1
+grace-sched: 181645-c203b1 done: rc 0, 129 s, need 0 GB (memory.peak 0, estimate 2)
+vacuum_gap1 mode=gap N=140 x=49 mu=0 alpha=0 coulomb=1 chi=32 gap_W=8.6296093193 M_over_g=0.61640067 e0=-4303.46073800 e1=-4294.83112868 overlap=-7.27e-7 sweeps0=7 sweeps1=9 conv0=true conv1=true last_dE1=1.26e-10 resid_all=1.0e-5 resid1_last=1.0e-10 lanczos_its=27.4 disc0=4.87e-9 disc1=6.48e-7 maxbond=32 seconds=116.6
+grace-sched: 181854-fdd632 done: rc 0, 119 s, need 0 GB (memory.peak 0, estimate 2)
+vacuum_gap1 mode=gap N=98 x=49 mu=0.25 alpha=0 coulomb=1 chi=32 gap_W=9.3196733422 M_over_g=0.66569095 e0=-3007.83084662 e1=-2998.51117327 overlap=-1.14e-6 sweeps0=6 sweeps1=11 conv0=true conv1=true last_dE1=3.41e-11 resid_all=9.8e-6 resid1_last=1.0e-10 lanczos_its=26.7 disc0=4.21e-9 disc1=5.21e-7 maxbond=32 seconds=86.4
+grace-sched: 182321-cb70e2 done: rc 0, 291 s, need 0 GB (memory.peak 0, estimate 2)
+vacuum_gap1 mode=gap N=120 x=49 mu=0.25 alpha=0 coulomb=1 chi=32 gap_W=9.1521318650 M_over_g=0.65372370 e0=-3686.99220049 e1=-3677.84006863 overlap=-2.02e-6 sweeps0=6 sweeps1=11 conv0=true conv1=true last_dE1=1.86e-11 resid_all=1.0e-5 resid1_last=1.0e-10 lanczos_its=27.8 disc0=4.20e-9 disc1=5.98e-7 maxbond=32 seconds=108.8
+grace-sched: 183857-0debf6 done: rc 0, 228 s, need 0 GB (memory.peak 0, estimate 2)
+grace-sched: 184249-a8d0bc done: rc -9, 600 s, need 0 GB (memory.peak 0, estimate 2)
+vacuum_gap1 mode=gap N=140 x=49 mu=0.25 alpha=0 coulomb=1 chi=32 gap_W=9.0620330860 M_over_g=0.64728808 e0=-4304.41191362 e1=-4295.34988053 overlap=1.14e-6 sweeps0=6 sweeps1=11 conv0=true conv1=true last_dE1=7.09e-11 resid_all=1.0e-5 resid1_last=1.0e-10 lanczos_its=29.1 disc0=4.20e-9 disc1=6.48e-7 maxbond=32 seconds=146.3
+grace-sched: 185838-06be8a done: rc 0, 165 s, need 0 GB (memory.peak 0, estimate 2)
+vacuum_gap1 mode=gap N=56 x=49 mu=4 alpha=0 coulomb=0 chi=48 gap_W=9.6524581677 M_over_g=0.68946130 e0=-1736.57604148 e1=-1726.92358331 overlap=3.72e-7 sweeps0=6 sweeps1=8 conv0=true conv1=true last_dE1=2.05e-12 resid_all=1.0e-5 resid1_last=9.7e-11 lanczos_its=19.7 disc0=6.03e-10 disc1=5.07e-8 maxbond=48 seconds=73.7
+grace-sched: 104240-55bc53 done: rc 0, 450 s, need 0 GB (memory.peak 0, estimate 0.2)
+vacuum_gap1 mode=gap N=72 x=49 mu=4 alpha=0 coulomb=0 chi=48 gap_W=9.0440139678 M_over_g=0.64600100 e0=-2237.79390474 e1=-2228.74989077 overlap=1.09e-6 sweeps0=7 sweeps1=8 conv0=true conv1=true last_dE1=3.64e-12 resid_all=1.0e-5 resid1_last=9.8e-11 lanczos_its=22.8 disc0=1.02e-9 disc1=1.27e-7 maxbond=48 seconds=126.8
+grace-sched: 105021-098f12 done: rc 0, 127 s, need 0.03 GB (memory.peak 0.03, estimate 0.2)
+vacuum_gap1 mode=gap N=90 x=49 mu=4 alpha=0 coulomb=0 chi=48 gap_W=8.6873889950 M_over_g=0.62052779 e0=-2801.66908295 e1=-2792.98169395 overlap=3.35e-6 sweeps0=7 sweeps1=14 conv0=true conv1=false last_dE1=4.36e-9 resid_all=1.0e-5 resid1_last=1.0e-10 lanczos_its=29.1 disc0=1.34e-9 disc1=2.46e-7 maxbond=48 seconds=281.4
+grace-sched: 105230-12c5e2 done: rc 0, 661 s, need 0 GB (memory.peak 0, estimate 0.2)
+vacuum_gap1 mode=gap N=44 x=49 mu=4 alpha=0 coulomb=0 chi=48 gap_W=10.5257078475 M_over_g=0.75183627 e0=-1360.67371444 e1=-1350.14800659 overlap=-6.50e-8 sweeps0=6 sweeps1=7 conv0=true conv1=true last_dE1=2.27e-13 resid_all=9.8e-6 resid1_last=9.7e-11 lanczos_its=16.7 disc0=2.70e-10 disc1=1.81e-8 maxbond=48 seconds=42.2
+grace-sched: 110339-78e062 done: rc 0, 315 s, need 0 GB (memory.peak 0, estimate 0.2)

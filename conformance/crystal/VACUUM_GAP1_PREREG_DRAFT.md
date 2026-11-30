@@ -1,90 +1,92 @@
-# VACUUM-GAP-1 — the "massless" lattice vacuum's gap excess is its hidden mass, and the chain at `μ = −¼` is the truly massless one. PREREGISTRATION (DRAFT, Rust instrument)
+# VACUUM-GAP-1 — the "massless" lattice vacuum's gap excess is its hidden mass, and the chain at `μ = −¼` is the truly massless one. PREREGISTRATION (DRAFT 2, Rust instrument, after the adversarial review)
 
-*DRAFT of 2026-11-29. NOT FROZEN, and not to be frozen before an adversarial reader has attacked it
-(`Audit/PREREVIEW.md`, gate 2). It is written around the engine's own Rust instrument (`engine/crates/q8-mps`, example
-`vacuum_gap1`); the earlier Python instrument is abandoned and is not evidence
-(`conformance/crystal/vacuum_gap1/python_abandoned/README.md`). Its pilot, gate and plants are all outside the reserved
-region and are committed under `conformance/crystal/vacuum_gap1/rust_runs/`. **No gap, field or response of this model at
-`1.5 ≤ x ≤ 25` has been computed for it, except the three banked points of the instrument gate (`x = 4, 9, 16`, `μ = 0`).**
-No Python was run in producing this draft, so the two audit tools (`Audit/prereview_check.py`, `Audit/prereg_audit.py`) are
-OWED and have not been run on it (§9).*
+*DRAFT 2 of 2026-11-30. NOT FROZEN. Draft 1 (`cc5e5bb`) was attacked by an independent reader
+(`conformance/crystal/VACUUM_GAP1_REVIEW.md`: FREEZE AFTER its changes; its items and what became of each are in §11). This
+draft is written around the engine's own Rust instrument (`engine/crates/q8-mps`, example `vacuum_gap1`); the earlier Python
+instrument is abandoned and is not evidence (`conformance/crystal/vacuum_gap1/python_abandoned/README.md`). Its gate and plants are outside the reserved region
+and are committed under `conformance/crystal/vacuum_gap1/rust_runs/`. **No gap or field of this model at `1.5 ≤ x ≤ 25` has been
+computed for it, except the three banked points of the instrument gate (`x = 4, 9, 16`, `μ = 0`).** Audit: the two house audit tools
+(`Audit/prereview_check.py`, `Audit/prereg_audit.py`) are Python; they were run on the text of this draft, as the lead instructed, in a scratch
+extract of `origin/main`, and their output is in §9. No analysis code of this campaign is Python: every number below is an engine line.*
 
 ## 1. The claim, and what it is not
 
-**The claim, in two sentences.** The lattice Schwinger chain at `μ = 0`, which the record calls massless, carries a hidden
-staggered mass `m_h/g = 1/(8√x)`, and the whole excess of its vector-meson gap over `1/√π` at finite coupling is the
-mass-perturbation-theory response to that mass, with no free parameter. So a blind chain at `μ = −¼`, where the hidden term is
-cancelled, has `M/g = 1/√π` and a background screened to within `15 %` of the unshifted chain's response (S3; not "completely": the stake is a ratio bar at `N = 96`), and the chain at `μ = 0` has the formula's gap, at couplings
-nobody has read.
+**The claim, in two sentences.** The lattice Schwinger chain at `μ = 0`, which the record calls massless, carries a hidden staggered mass
+`m_h/g = 1/(8√x)`, and the excess of its lowest charge-zero level over `1/√π` at finite coupling is the mass-perturbation-theory response to that mass,
+with no fitted parameter in the formula. So the chain at `μ = −¼`, where the hidden term is cancelled, has `M/g = 1/√π`, and the DIFFERENCE between the two
+chains at one `x` is the formula's first-order shift `e^γ m_h` plus its second-order term, at couplings nobody here has read.
 
-**What it is not.** Not a discovery, and not a statement about three dimensions, baryons or the real universe; the model is
-vector-like (no chirality). **Credit (§2):** the mass shift is Dempsey, Klebanov, Pufu and Zan's (arXiv 2206.05308,
-`m_lat = m − e²a/8`), already on the record (`ANOMALY1_REVIEW.md`); the first-order mass-perturbation formula is textbook
-(Coleman, Jackiw and Susskind 1975); the second-order coefficient is attributed to C. Adam (1997; the lead's memory, UNVERIFIED
-here: no network was used for this draft). A pass is a HIT on both, credited, plus BLIND lattice numbers at fresh couplings
-(`x = 7, 12.25`) and the reading that the excess is ALL of it. Searched: this tree and the review; not searched beyond that.
+**The object.** The lowest `Q = 0` level above the ground state of an OPEN chain, extrapolated by the box law `M_∞ + c/N²` (§3). Not "the lattice mass gap".
+
+**What it is not.** Not a discovery, and not a statement about three dimensions, baryons or the real universe; the model is vector-like (no chirality).
+**Credit.** The mass shift `m_lat = m − g²a/8` is Dempsey, Klebanov, Pufu and Zan's (arXiv 2206.05308, derived for PERIODIC chains from the discrete chiral
+symmetry; §2 says what supports the open chain). The same authors' 2305.04437 runs OPEN-chain DMRG (`N` up to 216) with the shift included, so "shift plus open-chain MPS"
+is the published method. Angelides, Funcke, Jansen and Kühn (2211.12169, 2303.11016) determine the staggered shift by MPS. The mass-perturbation formula is textbook
+(Coleman, Jackiw and Susskind 1975; its second-order coefficient is Adam's, quoted as Dempsey et al. eq. (6)). The box-length rule `N ≳ 20√x` is Bañuls et al.'s
+(JHEP 2013 MPS spectrum of the Schwinger model). Byrnes, Sriganesh, Bursill and Hamer (2002, DMRG massive Schwinger) and Banks, Susskind and Kogut (1976) and Hamer et al.
+(strong-coupling series) have the unshifted gap at finite `x` in print, which this draft did NOT search, so the numbers are "blind to us", not unpublished. A pass is therefore a
+HIT on the credited shift and formula, plus a reproduction on this instrument with one new arm (`μ = −¼`) and the pairing of the cancelling chain with the gap at these `x`;
+whether that pairing is published, nobody here has certified. Searched: this tree, the ANOMALY-1 review, and the two Dempsey et al. papers (read by the independent reviewer).
 
 ## 2. What is on the record, and is SPENT as support
 
-**The carrier.** `W = x Σ (σ⁺_n σ⁻_{n+1} + h.c.) + (μ/2) Σ (−1)ⁿ σᶻ_n + Σ_{n<N−1} (L_n + α)²`, `μ = 2 (m/g)√x`, open chain, `N`
-even, charge sector `Q = 0` (sector penalty `λQ²`), `M/g = (E₁ − E₀)/(2√x)` with `E₁` the lowest state orthogonal to the ground
-state in the same penalised problem. The engine builds the MPO (`Schwinger::with_mu`, `with_alpha`), tested entry by entry
-against an independent dense build (`engine/crates/q8-mps/tests/vacuum_gap_identity.rs`, commit `f41fd30`).
+**The carrier.** `W = x Σ (σ⁺_n σ⁻_{n+1} + h.c.) + (μ/2) Σ (−1)ⁿ σᶻ_n + Σ_{n<N−1} (L_n + α)²`, open chain, `N` even, `Q = 0` (sector penalty `λQ²`),
+`M/g = (E₁ − E₀)/(2√x)` with `E₁` the lowest state orthogonal to the ground state in the same penalised problem. The engine builds the MPO (`Schwinger::with_mu`, `with_alpha`),
+tested entry by entry against an independent dense build (`engine/crates/q8-mps/tests/vacuum_gap_identity.rs`, commit `f41fd30`).
 
-**The identity** (a test, as matrices, commit `f41fd30`): `W(μ = 0) = naive form + (1/8) Σ(−1)ⁿ σᶻ_n` at `N = 6, 8`, `x = 0.7, 49`,
-worst residual `1.8 × 10⁻¹²` (bar: eight machine epsilons of the largest entry, which is `~10⁴` from the penalty at `x = 49`). The
-hidden term is `(μ_h/2) Σ(−1)ⁿ σᶻ` with `μ_h = +¼`, so `m_h/g = 1/(8√x)` and the cancelling chain is `μ = −¼`. The wrong sign
-`μ = +¼` doubles the term instead of cancelling it.
+**The convention, in three lines.** `H = (g²a/2) W` with `x = 1/(g a)²` gives hop `x` and field term `Σ L²`. A lattice mass term `m_lat Σ (−1)ⁿ χ†χ` is `(m_lat/2) Σ (−1)ⁿ σᶻ`
+in the same units, so `μ = 2 m_lat/(g²a)`. With `m_lat = m − g²a/8`: `μ = 2 (m/g)√x − ¼`, so the continuum mass `m = 0` is `μ = −¼`, and `μ = 0` is `m/g = 1/(8√x) = m_h/g`
+(the sign is the paper's: a positive `m_h` RAISES the gap, which the plants check, §5).
 
-**The formula (continuum theory, not a lattice reading).** `M/g = 1/√π + e^γ (m/g) + 0.1907 (m/g)²`, `e^γ = 1.781072`, at
-`m/g = 1/(8√x) + μ/(2√x)`. The example's `formula` mode prints it. The `0.1907` is UNVERIFIED at a primary source (the lead's memory;
-an earlier session's derivation of `0.1906` from a squared formula is in the abandoned draft's history and is not relied on).
-Its effect is small: at `x = 7` it contributes `0.00043` of `0.64876`, so a wrong second-order coefficient by a factor two moves S1 by
-`0.07 %`.
+**The identity** (a test, as matrices): `W(μ = 0) = naive form + (1/8) Σ(−1)ⁿ σᶻ_n` at `N = 6, 8`, `x = 0.7, 49`, worst residual `1.8 × 10⁻¹²` (bar: eight machine epsilons of the largest
+entry, `~10⁴` from the penalty at `x = 49`). It holds exactly for the engine's OPEN chain, in the `Q = 0` sector (a `(1/8)σᶻ` boundary-sum term equals `Q/4` and vanishes there for even `N`).
+What it does NOT show is that this hidden term is the SAME physics as the continuum mass of the periodic derivation: for the open chain that rests on the paper's own open-chain
+check (Sec. IV.E, `N = 10, 16`, no coefficient; its text says open boundaries "violate the lattice translation symmetry") and on 2305.04437, and here on the plants and the
+stakes. An open-chain boundary term of order `a` would show as a residual in S2.
 
-**Retrodiction (labelled one; the banked numbers are SPENT: they may bound the claim and may never support it).** Formula at
-`m_h` against the banked box-law gaps (`ANOMALY1_REVIEW.md`) and against this draft's own gate values (§4), by hand:
+**The formula (continuum theory, not a lattice reading).** `M² = M_S² + 2 e^γ m M_S + e^{2γ} m² (A + B) + O(m³)`, `M_S = g/√π`, `A = 1.7277`, `B = −0.6599`
+(Dempsey et al. eq. (6) at `θ = 0`, quoting Adam). Expanding the square root: `M/g = 1/√π + e^γ (m/g) + c₂ (m/g)²`, `e^γ = 1.781072`,
+`c₂ = e^{2γ}(A + B − 1)/(2 M_S/g) = 0.19061` (recomputed by the independent reader from the printed `A, B`; uncertainty about `3 × 10⁻⁴`); the draft uses `0.1907`.
+**Truncation, stated.** The series truncated is in `M²` (in `M` the two differ by `5.6 × 10⁻⁵` at `x = 7`); the omitted term is `O(m³)`. With `u = e^γ m/M_S = 0.149` at `x = 7`, a cubic coefficient of order
+one in the `u`-series moves `M` by `M_S u³/2 = 9 × 10⁻⁴` (`0.14 %`). That, the `O(a²)` lattice artefact and the fit-form bias (below) are the budget of the predictions in §6. The example's `formula` mode prints the
+formula (`q8_mps::campaign::formula_mass`).
 
-| `x` | `m_h/g` | formula first order | formula with `0.1907 m_h²` | banked gap | residual (formula over banked) | gate gap (§4) | residual (over gate) |
+**Retrodiction (labelled one; the banked numbers are SPENT: they may bound the claim and may never support it).** Formula at `m_h` against the banked box-law gaps (`ANOMALY1_REVIEW.md`) and
+against this draft's own gate values (§4), by hand (recomputed by the independent reader):
+
+| `x` | `m_h/g` | formula, first order | formula, with `0.1907 m_h²` | banked gap | residual (formula over banked) | gate gap (§4) | residual (over gate) |
 |---|---|---|---|---|---|---|---|
 | 4 | 0.062500 | 0.675507 | 0.676252 | 0.67305 | +0.476 % | 0.673505 | +0.408 % |
 | 9 | 0.041667 | 0.638401 | 0.638732 | 0.63726 | +0.231 % | 0.637595 | +0.178 % |
 | 16 | 0.031250 | 0.619847 | 0.620034 | 0.61921 | +0.133 % | 0.619549 | +0.078 % |
 
-The gate values sit `0.05 – 0.07 %` above the banked ones (§4). With `1/√π = 0.564190` subtracted, the excess times `√x` is
-`0.2186, 0.2202, 0.2214` at `x = 4, 9, 16` (gate values): nearly constant, as a `1/√x` shift requires, and rising slowly (a lattice
-artefact falling like `1/x` would do that).
+With `1/√π = 0.564190` subtracted, the excess times `√x` is `0.2186, 0.2202, 0.2214` at `x = 4, 9, 16` (gate values; `e^γ/8 = 0.2226`). The residuals times `x` are `1.63, 1.61, 1.25` (percent): a relative
+lattice-plus-truncation offset of about `−1.6 %/x` of `M(μ = 0)`, the scale used in §6. The gate values sit `0.05 – 0.07 %` above the banked ones, as the fit-form bias predicts: the box law is `1/N²`
+and the free chain is exactly `1/(N+1)²` (`free_gap_exact`); pure algebra on the closed form gives a three-size `1/N²` fit bias of `+0.053 %` at `x = 7` (sizes `54, 76, 96`, `M = 0.564`),
+`+0.049 %` at `x = 12.25`, `+0.036 %` and `+0.032 %` for `M = 0.65`.
 
 ## 3. The instrument and the extrapolation, fixed in advance
 
-**Instrument.** `q8-mps`, repository commits `f41fd30` (mass and background), `d8fcd93` (the gap by an orthogonality-penalised
-second sweep, the centre field and its response, `free_gap_exact`, the `M_∞ + c/N²` fit with leave-one-out error, the example) and
-`57b9bed` (a Lanczos with a sweep-scheduled tolerance, same gap to ten digits at `x = 4`, `N = 40`: `2.7576205687`, in 10.7 s against
-17.4 s); the example's `fit`, `formula` and `freefit` modes are the next commit. Gap against exact diagonalisation in the `Q = 0`
-sector at `N = 8, 10` over 48 configurations: worst difference `4 × 10⁻¹³`. Every run goes through `grace-sched` and `cargo run
---release -p q8-mps --example vacuum_gap1 --`, one thread, `nice 19`.
+**Instrument.** `q8-mps`: `f41fd30` (mass and background), `d8fcd93` (the gap by an orthogonality-penalised second sweep, `free_gap_exact`, the `M_∞ + c/N²` fit with leave-one-out error, the example),
+`57b9bed` (a Lanczos with a sweep-scheduled tolerance; the same gap to ten digits at `x = 4, N = 40`), `978d9e1` (the example's `fit`, `formula`, `freefit`), and the commit that adds `q8_mps::campaign`
+(the plant verdicts and the staked-run whitelist, tested first in `engine/crates/q8-mps/tests/vacuum_gap_plants.rs`). The campaign runs only from the frozen commit; the executor records `git rev-parse HEAD` and the tree's cleanliness at the head of each log
+(the instrument's lines do not print a commit). Gap against exact diagonalisation in the `Q = 0` sector at `N = 8, 10`, 48 configurations: worst `4 × 10⁻¹³`. Every run goes through `grace-sched` and `cargo run --release -p q8-mps --example vacuum_gap1 --`.
 
 **The fixed procedure.**
 
-- **Sizes:** `N_k` = the smallest even integer `≥ k√x`, `k = 20, 28, 36` (the gate used these exactly: `40, 56, 72` at `x = 4`; `60, 84, 108`
-  at `x = 9`; `80, 112, 144` at `x = 16`). At `x = 7`: `54, 76, 96`. At `x = 12.25`: `70, 98, 126`.
-- **Bond dimension** `χ = 32`, `sweeps = 14` maximum, stagnation exit `tol = 1e-9`; the gate's `χ = 48` checks at the smallest size agree to
-  `10⁻⁷` (`x = 4`), `1.6 × 10⁻⁶` (`x = 9`) and `1.8 × 10⁻⁵` at `N = 80` (`x = 16`, `0.63806167` against `0.63804358`).
-- **The law:** `gap(N) = M_∞ + c/N²` (the open-box law), least squares on the three sizes (`fit` mode). **Error = leave-one-out**: refit on
-  each pair of the three sizes, take the largest `|M_∞(pair) − M_∞(all)|`. A reading with leave-one-out error above `0.002` is VOID.
-- **Which state:** the lowest `Q = 0` excitation. A boundary-bound state would converge exponentially with `c ≈ 0`; each reading prints
-  `c/c_box`, `c_box = π² x/(2 M_∞)` (a one-particle box of length `N/√x`), and a reading with `c/c_box` outside `[0.6, 1.2]` is VOID
-  (the gate reads `0.869, 0.913, 0.930`; see §10, point 4, for what the pilot's `0.486` and `0.586` at `x = 0.5` do to this rule).
+- **Sizes:** `N_k` = the smallest even integer `≥ k√x`, `k = 20, 28, 36` (the gate used these exactly). At `x = 7`: `54, 76, 96`. At `x = 12.25`: `70, 98, 126`.
+- **Bond dimension** `χ = 32`, 14 sweeps at most, stagnation exit `tol = 1e-9`. **The χ check is at the LARGEST size of each stake** (`N = 96` and `126`), where truncation is largest: `χ = 48` must agree with `χ = 32` on `M/g` to `1 × 10⁻⁴`. Source of the bar: the gate's
+  `χ` differences at its smallest sizes were `2 × 10⁻⁸, 1.6 × 10⁻⁶, 1.8 × 10⁻⁵` at `x = 4, 9, 16` (growing about tenfold per step) and the `x = 49` plant chain at `N = 98` differs by `3.3 × 10⁻⁴` (`0.63583` against `0.63550`); `10⁻⁴` is five times the `x = 16` value,
+  and the `x = 49` figure shows where it would be exceeded; the executor reads the bar as typed.
+- **The law:** `gap(N) = M_∞ + c/N²` by least squares on the three sizes (`fit`). **Error = leave-one-out**: the largest `|M_∞(pair) − M_∞(all)|`.
+- **Validity of a point** (typed from the fields the instrument already prints): `conv0` and `conv1` both true, `|overlap| < 1 × 10⁻⁵`, `disc1 < 1 × 10⁻⁶`, `last_dE1 < 1 × 10⁻⁹`. Source: the gate and plant lines read `overlap ≤ 2.1 × 10⁻⁶`, `disc1 ≤ 6.5 × 10⁻⁷`, `last_dE1 ≤ 2.5 × 10⁻¹¹`; the pilot's `χ = 16` line at `x = 49` (`conv1 = false`, `overlap = 1.25 × 10⁻⁴`) is the example of a point that must be void.
+- **VOID reading.** A reading is VOID if any of its three points is invalid, or its leave-one-out error exceeds `0.002` (the largest stake margin), or the `χ` check fails, or `c/c_box ∉ [0.6, 1.2]`, `c_box = π² x/(2 M_∞)` (a one-particle box of length `N/√x`; a DIAGNOSTIC, not a physics bound: a boundary state converges exponentially with `c ≈ 0`; the gate reads `0.87 – 0.93`, the plants `0.90`).
+  A VOID reading is re-run ONCE at `χ = 48` at all three sizes, and the re-run is the reading. If that is VOID too the outcome is VOID (§8): no reading.
+- **A BETWEEN reading that contradicts another MET reading** (S2b BETWEEN after S2a MET) is likewise re-run once at `χ = 48`, all three sizes, before any sentence about physics; the re-run is the reading.
 
-## 4. The pilot and the instrument gate
+## 4. The instrument gate (on the three banked points; breaks no blindness)
 
-**Pilot** (`rust_runs/pilot.log`; `x = 0.5` and `x = 49` are outside the reserve). `x = 0.5`, `χ = 32`, `N = 16, 20, 26`:
-`μ = 0`: `M_∞ = 0.895827`, leave-one-out `1.5 × 10⁻⁴`, `c/c_box = 0.486`; `μ = −¼`: `M_∞ = 0.584018`, leave-one-out `2.2 × 10⁻⁴`,
-`c/c_box = 0.586`. (These are `1.2 %` above the formula's `0.8851` at `μ = 0` and `3.5 %` above `1/√π` at `μ = −¼`: a lattice artefact
-at `x = 0.5`, the reason for the reserve's `x ≥ 1.5` sizes.) Cost at `x = 49`, `N = 98`, `χ = 16, 32, 48`: `37 s` (not converged), `133 s`,
-`200 s`, `M/g = 0.66197, 0.63583, 0.63550`.
-
-**Gate** (`rust_runs/gate.log`, three banked points, `μ = 0`, `α = 0`, `χ = 32`, the fixed procedure; the three fit lines verbatim):
+`conformance/crystal/vacuum_gap1/rust_runs/gate.log`, `μ = 0`, `α = 0`, `χ = 32`, the fixed procedure; the three fit lines verbatim:
 
 ```
 vacuum_gap1 mode=fit x=4 sizes=[40, 56, 72] M_inf=0.673505 c=25.4603 c_over_cbox=0.869 loo=0.000145
@@ -92,115 +94,107 @@ vacuum_gap1 mode=fit x=9 sizes=[60, 84, 108] M_inf=0.637595 c=63.6158 c_over_cbo
 vacuum_gap1 mode=fit x=16 sizes=[80, 112, 144] M_inf=0.619549 c=118.5406 c_over_cbox=0.930 loo=0.000103
 ```
 
-| `x` | target (banked) | procedure | deviation | leave-one-out | longest run |
-|---|---|---|---|---|---|
-| 4 | 0.67305 | 0.673505 | +0.068 % | 0.000145 | 24 s |
-| 9 | 0.63726 | 0.637595 | +0.053 % | 0.000126 | 60 s |
-| 16 | 0.61921 | 0.619549 | +0.055 % | 0.000103 | 107 s |
-
-**GATE G0: MET** (bar `0.3 %`, worst `0.068 %`). The gate is calibrated on banked points: it says the procedure is not biased where it was
-tuned, not that it is unbiased at `x = 7`; `χ`, `k` and `N_k` were chosen with the gate points in view.
+Targets `0.67305, 0.63726, 0.61921`; deviations `+0.068 %, +0.053 %, +0.055 %`; bar `0.3 %`. **GATE G0: MET.** It is calibrated on banked points and says the procedure is not biased where it was tuned, not at `x = 7`;
+`χ`, `k` and `N_k` were chosen with the gate points in view. The banked values are themselves a box-law fit of an older instrument, so the gate checks the agreement of two fits, not truth.
+(The pilot, `conformance/crystal/vacuum_gap1/rust_runs/pilot.log`: `x = 0.5`, `χ = 32`, `N = 16, 20, 26`: `M_∞ = 0.895827` at `μ = 0` and `0.584018` at `μ = −¼`, `c/c_box = 0.486, 0.586`; a different regime: the unshifted chain sits ABOVE the formula there, `+1.2 %`, and below it at `x ≥ 4`, so `x = 0.5` fixes no amplitude of the `1/x` artefact.)
 
 ## 5. The plants at `x = 49` (outside the reserve), run before the stakes are read
 
-Specification and tolerances were typed and committed BEFORE the scheduled re-runs (`rust_runs/PLANTS_SPEC.md`, commit `840501b`).
-Readings: `rust_runs/plants_sched.log`, every line through `grace-sched` and cargo, one at a time. The predecessor's `rust_runs/plants.log`
-is NOT read (part of it was launched outside the scheduler). Sizes `N = 98, 120, 140` (`k = 14, 17, 20`), `χ = 32`: below the campaign's
-`k = 20, 28, 36` for cost (three sizes to `k = 36` at `x = 49` exceed the 600 s run limit on this loaded box), the SAME sizes for every plant, so
-a common finite-size bias cancels in the differences P1 and P2 test, but the absolute readings carry the bias of a shorter box.
+Specification and tolerances were typed and committed BEFORE the scheduled re-runs (`conformance/crystal/vacuum_gap1/rust_runs/PLANTS_SPEC.md`, commit `840501b`; P3 re-specified below, before its runs). Readings: `conformance/crystal/vacuum_gap1/rust_runs/plants_sched.log`
+(every line through the scheduler, one at a time; one killed run at the 600 s limit is recorded there and re-run, `conformance/crystal/vacuum_gap1/rust_runs/README.md`). The predecessor's `plants.log` is not read. The verdicts are printed by the engine
+(`vacuum_gap1 plants`, `vacuum_gap1 p3`, `q8_mps::campaign`, tested first) into `conformance/crystal/vacuum_gap1/rust_runs/plants_verdict.log`, which the example's guard reads before it opens any staked run.
 
-**Carrier-sector statement.** The sector each plant acts on is nonzero in its carrier: the staggered term is `μ/2 = ±0.125` per site against a hop
-`x = 49` (the hidden term is `0.17 %` of the bandwidth `4x` and moves the gap by `0.032`, about seventy times the leave-one-out error);
-P3's staggered term is `μ = 4` per site; all at `Q = 0`.
+**Scope, said plainly.** `x = 49`, sizes `N = 98, 120, 140` (`k = 14, 17, 20`), `χ = 32`: the plants test the SIGN, the identity and the slope `e^γ` of the hidden mass, and the machinery; they do NOT test the `1.5 %` bar of S2 (the hidden mass at `x = 7` is `2.6` times larger and the artefact is a different term), and their absolute readings carry a `+0.19 %` fit-form bias the stakes will not
+(the differences cancel it, which is why the stake `SD` is a difference). Tolerances were typed after the predecessor's `N = 98, 120` readings at `x = 49` had been seen (disclosed in `PLANTS_SPEC.md`).
 
-<<PLANTS>>
+**Carrier-sector statement.** The staggered term is `μ/2 = ±0.125` per site against a hop `x = 49` (`0.17 %` of the bandwidth `4x`; the gap moves by `0.032`, about 150 times the leave-one-out error); P3's is `μ = 4` per site; all at `Q = 0`.
+
+- **P1 (the wrong sign moves the gap UP).** Fires iff `M_∞(+¼) − M_∞(−¼)` is within `0.0040` of the paper value `0.063853` AND `M_∞(+¼) > M_∞(0) > M_∞(−¼)`. Silent on a reversed sign or a difference near zero (the `engine/crates/q8-mps/tests/vacuum_gap_plants.rs` tests plant exactly these).
+- **P2 (the cancelling mass is the hidden one's negative).** Fires iff `M_∞(0) − M_∞(−¼)` is within `0.0020` of `0.031865` AND `M_∞(−¼)` is within `1.5 %` of `1/√π`. Derivation of `0.0020`: leave-one-out `≤ 2.2 × 10⁻⁴` per fit (two fits: `3.1 × 10⁻⁴`), the `χ` change `3.3 × 10⁻⁴` once per chain (`4.7 × 10⁻⁴` in quadrature), artefact scaled from `x = 0.5` `≈ 10⁻⁴`: `0.9 × 10⁻³` summed, doubled.
+- **P2c (S2b's plant):** the same relation, the same readings; it is the statement that the `μ = −¼` chain at `x = 49` sits at `1/√π` within the `S2` bar, the observable `S2b` reads.
+- **P3 (the extrapolation recovers a closed form), RE-SPECIFIED twice, both before any reading it governs.** The Coulomb-off chain, `x = 49`, `μ = 4`, closed form `M/g = sqrt(μ² + 4x² sin²(π/(2(N+1))))/√x` (`free_gap_exact`), `χ = 48`, named in advance (the predecessor's `χ = 32` free-chain readings at `N = 98, 120` were `+0.29 %, +0.52 %` off, so `χ = 32` is known to be too small for this chain). First re-specification: sizes `N = 56, 72, 90`. The `N = 56` and `72` readings came back within `0.01 %` of the closed form; the `N = 90` point ran `661 s`, past the 600 s limit, with `conv1 = false` (`last_dE1 = 4.4 × 10⁻⁹`), so by §3's validity rule it is INVALID and is not used. Second re-specification, typed after seeing those three readings (disclosed; the two valid ones were within the bar, so nothing was loosened): sizes `N = 44, 56, 72`, the `N = 44` point fresh. Fires iff each lattice `M/g` is within `0.3 %` of its closed form AND the box-law fit of the lattice values is within `0.3 %` of the box-law fit of the closed-form values at the same sizes (the fit-form bias cancels: the closed-form fit is itself `+2 %` from `|μ|/√x` at these sizes, heavy mass, and that is the point). Why `μ = 4`: the free `M/g ≈ 0.57` is the size of the Schwinger gaps being fitted, so the same machinery applies, and the staggered term is nonzero in the sector. A silent P3 lands in branch `e3` (§8): nothing is read; the remedy is a named larger `χ`, never a looser bar.
+
+**Readings (all `χ = 32`, `N = 98, 120, 140` unless stated; `conformance/crystal/vacuum_gap1/rust_runs/plants_sched.log`, engine lines `mode=gap`).** `M/g` at `μ = −¼`: `0.60633495, 0.59294917, 0.58574632`; at `μ = 0`: `0.63583277, 0.62319803, 0.61640067`; at `μ = +¼`: `0.66569095, 0.65372370, 0.64728808`. The fit and the verdicts, printed by the engine (`conformance/crystal/vacuum_gap1/rust_runs/plants_fits.log`, `conformance/crystal/vacuum_gap1/rust_runs/plants_verdict.log`):
+
+```
+vacuum_gap1 mode=plants x=49 sizes=[98, 120, 140] M_inf(-1/4)=0.566002 loo=0.000202 M_inf(0)=0.597765 loo=0.000187 M_inf(+1/4)=0.629638 loo=0.000172
+vacuum_gap1 mode=plants P2: M(0)-M(-1/4)=0.031763 paper=0.031866 window=+-0.002 massless_over_inv_sqrt_pi=1.00321 bar=+-0.015 -> FIRES
+vacuum_gap1 mode=plants P1: M(+1/4)-M(-1/4)=0.063636 paper=0.063853 window=+-0.004 ordering=true -> FIRES
+vacuum_gap1 mode=p3 x=49 mu=4 sizes=[44, 56, 72] exact=[0.75183355, 0.68945051, 0.64596233] worst_size_deviation=0.00006 fit_lattice=0.584019 fit_exact=0.583966 fit_deviation=0.00009 bar=0.003 -> FIRES
+```
+
+The P3 lattice values at `χ = 48` were `0.75183627, 0.68946130, 0.64600100` at `N = 44, 56, 72` (`conformance/crystal/vacuum_gap1/rust_runs/plants_sched.log`). **P1 FIRES, P2 FIRES, P2c FIRES (the `μ = −¼` chain at `x = 49` is `+0.32 %` over `1/√π`, inside `1.5 %`, with the `+0.19 %` fit-form bias of the short sizes in it), P3 FIRES.** The difference `M(0) − M(−¼)` is `0.031763` against `0.031866` (`0.3 %`): the cancellation of the shared bias that SD relies on. Longest run of the plants: `661 s` (the invalid `N = 90` P3 point, above); longest valid: `450 s` (`N = 56`, `χ = 48`, a loaded box); longest scheduler wait: about `6 h`, and one job was dropped by the scheduler at that point (rc 75) and not re-run (its fits are now an engine mode).
 
 ## 6. Stakes (numbers typed before anything in the reserve is read)
 
-Every reading uses §3's fixed procedure at `α = 0`, `Q = 0`, `μ = 0` (arm A) or `μ = −¼` (arm B). Bars are never on a table cell edge (the
-`prereview` block checks it).
+Every reading uses §3's fixed procedure at `α = 0`, `Q = 0`, `μ = 0` (arm A) or `μ = −¼` (arm B). Bars are never on a table cell edge (checked in the block, §9).
 
 - **G0 (gate): MET** (§4).
-- **S1 (the unshifted chain at a fresh coupling).** `x = 7`, `μ = 0`: the formula at `m_h = 1/(8√7) = 0.0472456`:
-  `1/√π + e^γ m_h + 0.1907 m_h² = 0.5641896 + 0.0841477 + 0.0004257 = 0.648763`. Stake: `M_∞/g` within `1.0 %` of `0.64876`, i.e.
-  `0.64227 ≤ M_∞/g ≤ 0.65525` (`0.64876 × 0.99 = 0.642272`, `× 1.01 = 0.655248`). *Unstaked expectation* (the three residuals above fall
-  roughly as `1/x`; `0.41, 0.18, 0.08 %` against the gate values interpolate to `0.2 – 0.3 %` at `x = 7`, `0.2 – 0.5 %` allowing for the
-  banked-target spread): the lattice value sits BELOW the formula by `0.2 – 0.5 %`, `0.6455 – 0.6475`. NOT graded.
-- **S2 (arm B, the truly massless chain; never computed on this record).** `x = 7` (S2a) and `x = 12.25` (S2b), `μ = −¼`: `M_∞/g = 0.564190`
-  (`1/√π`) within `1.5 %`: `0.55573 ≤ M_∞/g ≤ 0.57265`, at each (`× 0.985 = 0.555727`, `× 1.015 = 0.572652`). The rival (the shift is not the whole
-  story, so cancelling it removes only part of the excess) leaves it near `0.649` (S2a) and `0.628` (S2b), where the unshifted chain sits.
-- **S3 (screening, the anomaly's own quantity).** `x = 7`. The centre-field response `w₀ = [E_c(+δ) − E_c(−δ)]/(2δ)`, `δ = 0.02`,
-  where `E_c = ½(⟨L_c⟩ + ⟨L_{c+1}⟩) + α` is the two-link mean of the electric field at the centre links `c = N/2 − 1, c + 1`, computed by the engine's
-  `Schwinger::field_response` (`w0_centre` in the example's `response` mode; the odd part at `±δ`, so the open chain's `α = 0` offset drops out). It is
-  the centre-link version of `conformance/crystal/ANOMALY1_PREREG_DRAFT.md` §4's `w₀` (there the mean over all links; the all-links mean carries an `O(1/(ML))`
-  boundary layer, and the engine returns both, `w0_mean`). Clause (i): `w₀(μ = −¼) ≤ 0.15 × w₀(μ = 0)` at `N = 96`. Clause (ii): `w₀(μ = −¼)` is
-  non-increasing across `N = 54, 76, 96` to a resolution floor `0.003` (so the clause cannot fire on arithmetic once the value has converged).
-- **KILLS.** A reading in no `MET` region is `BETWEEN`, and `BETWEEN` is the kill; a VOID reading (§3) is no reading and is re-run only at a
-  different `χ` named in advance (`χ = 48`), once.
+- **S1 (the unshifted chain at a fresh coupling; bookkeeping, NOT the sharp stake).** `x = 7`, `μ = 0`: formula at `m_h = 1/(8√7) = 0.0472456`:
+  `1/√π + e^γ m_h + 0.1907 m_h² = 0.5641896 + 0.0841477 + 0.0004257 = 0.648763`. Stake: `M_∞/g` within `1.0 %`: `0.64227 ≤ M_∞/g ≤ 0.65525`. **Said plainly: a smooth interpolation of the three spent gate points already reads `0.64723` at `x = 7` and would pass S1.**
+  S1 excludes the record's retired linear-fit values (`0.6372`) and a factor-two normalisation error, nothing else. *Unstaked expectation* (gate residuals scaled `−1.6 %/x`): the lattice value sits `0.2 – 0.5 %` BELOW the formula, `0.6455 – 0.6475`. NOT graded.
+- **S2 (arm B, the truly massless chain; never computed on this record).** `x = 7` (S2a) and `x = 12.25` (S2b), `μ = −¼`: `M_∞/g = 0.564190` within `1.5 %`: `0.55573 ≤ M_∞/g ≤ 0.57265`. **Where the bar comes from:** it is deliberately WIDE and uninformative about artefacts: the rival (the shift is not the whole story) sits at `0.649` and `0.628`, `13 %` and `11 %` away, and `1.5 %` is the part of that distance not credited to the instrument. The gate scaling predicts the chain `≈ 0.23 %` below `1/√π` at `x = 7` (`0.13 %` at `12.25`): unstaked. The `x = 0.5` pilot (`+3.5 %`) is a different regime (§4) and fixes nothing here. A `1.5 %` bar is `10 %` of the excess `M − 1/√π = 0.0846` at `x = 7`.
+- **SD (the sharp stake: the arm difference).** `x = 7`: `D = M_∞(μ = 0) − M_∞(μ = −¼)`, read from the S1 and S2a fits. Prediction `D = e^γ m_h + 0.1907 m_h² = 0.0841477 + 0.0004257 = 0.0845734`. The box-law bias, the `χ` error and the `O(a²)` artefact are shared by the two arms and largely cancel (the `x = 49` plants show it: §5). **Bar `±0.0025`, from a stated budget:** two leave-one-out errors `4 × 10⁻⁴` (`≤ 2 × 10⁻⁴` each), two `χ` errors `6 × 10⁻⁴` (`3 × 10⁻⁴` each, the `x = 49` value, an upper bound at `x = 7`), and the gate-scaled lattice-plus-truncation allowance `1.5 × 10⁻³` (`0.23 % × 0.649`, which already contains the `O(m³)` term, the artefact and the fit-form bias): sum `2.5 × 10⁻³`, `3.0 %` of `D`. `0.082073 ≤ D ≤ 0.087073`. About `2.5` times tighter than S1 (`1 %` of `M` is `7.7 %` of the excess) and immune to a common bias. SD is also the only place the first-order slope `e^γ` is tested at `x = 7`; the second-order term (`0.5 %` of `D`) is NOT separated from it.
+- **S3 (screening by the centre-field response): DEFERRED to a later amendment, not in this freeze.** Why: no Rust response pilot exists, no S3 plant has been run (a plant would need `response` runs at `x = 49`, `χ` checks and a denominator guard), and the independent review found S3 as drafted equals S2 restated at first order
+  (the response of the massive chain is `w₀ = 2√π e^γ (m/g)`, `0.298` at `x = 7`, so the ratio is `[M(−¼) − 1/√π]/[M(0) − 1/√π]`; it adds information only if the response and the gap disagree), with an assumed bar `0.15`, a table cell from the abandoned Python instrument (deleted here), and a floor with no source. `field_response` stays in the engine, tested, unread. This freeze therefore licenses nothing about screening.
+- **KILLS.** A reading in no `MET` region is `BETWEEN`, and `BETWEEN` is the kill of that stake (after the re-run rules of §3).
 
-**Tables** (what each reading reads under each hypothesis; margins are the distance a bar must keep from every cell; checked in the block in §9):
+**Tables** (what each reading reads under each hypothesis; margins are the distance a bar must keep from every cell; checked in the block, §9):
 
 | stake | hypothesis | reads | lands |
 |---|---|---|---|
 | S1 | the shift is the whole story, lattice `0 – 0.5 %` below the formula | `0.6455 – 0.6488` | MET |
-| S1 | smooth quadratic interpolation (in `1/√x`) of the three gate values: `0.64725` | `0.6465 – 0.6480` | MET (not separated from the first: §10, point 1) |
-| S1 | the record's old linear-in-`1/N` values, interpolated (`0.6372`) | `0.634 – 0.640` | BETWEEN (kill) |
+| S1 | smooth quadratic interpolation (in `1/√x`) of the three gate values: `0.64723` | `0.6465 – 0.6480` | MET (not separated: stated above) |
+| S1 | the record's old linear-in-`1/N` values interpolated (`0.6372`): a retired number kept as a bookkeeping row, not a rival | `0.634 – 0.640` | BETWEEN |
 | S2a/b | the shift is the whole story | `0.5600 – 0.5680` | MET |
-| S2a | not the whole story: `μ = −¼` stays near the unshifted chain | `0.640 – 0.652` | BETWEEN (kill) |
-| S2b | same at `x = 12.25` | `0.620 – 0.634` | BETWEEN (kill) |
-| S3 | screened (continuum massless) | ratio `0.00 – 0.10` | MET |
-| S3 | a residual lattice response (the abandoned instrument's `x = 0.5` ratio, `0.215`, is NOT evidence; kept as the number to beat) | `0.20 – 0.30` | BETWEEN (kill) |
-| S3 | the shift does not cancel the background response | `0.8 – 1.1` | BETWEEN (kill) |
+| S2a | not the whole story: `μ = −¼` stays near the unshifted chain | `0.640 – 0.652` | BETWEEN |
+| S2b | same at `x = 12.25` | `0.620 – 0.634` | BETWEEN |
+| SD | the shift is the whole story | `0.0833 – 0.0859` | MET |
+| SD | the shift is half as large (a normalisation slip) | `0.040 – 0.046` | BETWEEN |
+| SD | the shift is twice as large | `0.165 – 0.173` | BETWEEN |
+| SD | no hidden shift: the two arms agree | `0.000 – 0.010` | BETWEEN |
 
-## 7. Run specification for S1 to S3 (someone else executes it without choices)
+## 7. Run specification for S1, S2, SD (someone else executes it without choices)
 
-Environment `VG1_STAKED_RUN=1` lifts the example's reserve guard; only the executor sets it, and only after the plants have fired. Each line is one
-`grace-sched run ... cargo run --release -p q8-mps --example vacuum_gap1 -- <args>` (the form in `rust_runs/README.md`), one at a time. `gap`
-arguments: `N x mu alpha chi coulomb` (default `sweeps = 14`); `response`: `N x mu alpha chi coulomb sweeps delta`.
+The executor sets `VG1_STAKED_RUN=1` and `VG1_PLANTS_VERDICT=<rust_runs/plants_verdict.log>`; the example then admits ONLY the runs below (`q8_mps::campaign::staked_run_allowed`, tested) and only if that file holds `P12 FIRE` and `P3 FIRE`. Each line is one
+`grace-sched run ... cargo run --release -p q8-mps --example vacuum_gap1 -- <args>` (the form in `conformance/crystal/vacuum_gap1/rust_runs/README.md`), one at a time. `gap` arguments: `N x mu alpha chi coulomb` (14 sweeps).
 
-| id | mode | arguments | purpose |
-|---|---|---|---|
-| S1.1 – S1.3 | gap | `54 7 0 0 32 1`, `76 7 0 0 32 1`, `96 7 0 0 32 1` | S1: then `fit 7 54:<M> 76:<M> 96:<M>` |
-| S1.chi | gap | `54 7 0 0 48 1` | `χ` check: agrees to `10⁻⁴` or the S1 reading is VOID |
-| S2a.1 – S2a.3 | gap | `54 7 -0.25 0 32 1`, `76 7 -0.25 0 32 1`, `96 7 -0.25 0 32 1` | S2a: then `fit 7 ...` |
-| S2a.chi | gap | `54 7 -0.25 0 48 1` | `χ` check |
-| S2b.1 – S2b.3 | gap | `70 12.25 -0.25 0 32 1`, `98 12.25 -0.25 0 32 1`, `126 12.25 -0.25 0 32 1` | S2b: then `fit 12.25 ...` |
-| S2b.chi | gap | `70 12.25 -0.25 0 48 1` | `χ` check |
-| S3.A1 – A3 | response | `54 7 0 0 32 1 14 0.02`, `76 7 0 0 32 1 14 0.02`, `96 7 0 0 32 1 14 0.02` | `w0_centre` at `μ = 0` |
-| S3.B1 – B3 | response | `54 7 -0.25 0 32 1 14 0.02`, `76 7 -0.25 0 32 1 14 0.02`, `96 7 -0.25 0 32 1 14 0.02` | `w0_centre` at `μ = −¼` |
+| id | arguments | purpose |
+|---|---|---|
+| S1.1 – S1.3 | `gap 54 7 0 0 32 1`, `gap 76 7 0 0 32 1`, `gap 96 7 0 0 32 1` | S1; then `fit 7 54:<M> 76:<M> 96:<M>` |
+| S1.chi | `gap 96 7 0 0 48 1` | `χ` check at the largest size |
+| S2a.1 – S2a.3 | `gap 54 7 -0.25 0 32 1`, `gap 76 7 -0.25 0 32 1`, `gap 96 7 -0.25 0 32 1` | S2a; then `fit 7 ...` |
+| S2a.chi | `gap 96 7 -0.25 0 48 1` | `χ` check |
+| S2b.1 – S2b.3 | `gap 70 12.25 -0.25 0 32 1`, `gap 98 12.25 -0.25 0 32 1`, `gap 126 12.25 -0.25 0 32 1` | S2b; then `fit 12.25 ...` |
+| S2b.chi | `gap 126 12.25 -0.25 0 48 1` | `χ` check |
+| re-runs | the same arguments with `chi = 48`, all three sizes | only under §3's VOID and contradiction rules, once per stake |
 
-Fifteen runs plus three `χ` checks. The gate's longest run at `N = 144` was `107 s` on one core; the largest campaign size is `N = 126`.
-No run at `x = 12.25, μ = 0`, no other point, no other `χ` is read.
+`SD = M_∞(S1) − M_∞(S2a)`, by hand from the two `fit` lines. Nine runs, three `χ` checks, and the re-runs only when a rule calls them. No run at `x = 12.25, μ = 0`, no other point, no other `χ`, no `response` is made.
 
 ## 8. Branches, and what each licenses
 
-Outcomes: G0 (pass, fail); plants (all fire, any silent or not run); S1, S2a, S2b, S3 (MET, BETWEEN). First match in this order, one
-branch per outcome:
+Outcomes: G0 (pass, fail); P12 (fire, silent); P3 (fire, silent); S1, S2a, S2b, SD (MET, BETWEEN, VOID). First match in this order, one branch per outcome:
 
 - **(e1)** G0 fails: nothing is read; do NOT loosen the stakes: propose a better procedure and a new gate.
-- **(e2)** any plant silent or not run: the instrument is void for the stake that plant guards; nothing is read. (S2 met while a plant is silent lands here.)
-- **(r7)** S2a BETWEEN, or **(r12)** S2b BETWEEN: the shift is not the whole story, or the `μ = −¼` chain has a lattice artefact beyond `1.5 %` at that
-  coupling (the `x = 0.5` pilot shows `3.5 %` there); the retrodiction does not extend. Licenses: the retrodiction was a fit. Nothing about screening.
-- **(s)** S1 BETWEEN with S2a, S2b MET: the massless chain is `1/√π` but the formula at `m_h` misses the unshifted chain by more than `1 %`: the
-  second-order term (or the lattice dressing of the hidden mass) is wrong. Licenses: the `μ = −¼` identity, not the formula.
-- **(m)** S3 BETWEEN with S1, S2a, S2b MET: the gap is the massless gap but the vacuum is not completely screened on the lattice. Licenses: the gap
-  statement; the screening sentence is withdrawn.
-- **(a)** S1, S2a, S2b, S3 MET. Licenses, in one sentence: on this lattice at `x = 7` and `12.25` the "massless" chain's gap excess over `1/√π` is, to `1 %`,
-  its hidden mass `1/(8√x)` through the mass-perturbation formula, the chain at `μ = −¼` has the continuum massless gap to `1.5 %` and screens a small
-  background to `15 %`. **What a pass does NOT license:** nothing in three dimensions, nothing about baryons or the real universe, nothing about chirality
-  (vector-like), no claim that the second-order term was tested separately from the first (`0.07 %` of S1), and no discovery (the shift is the published one).
+- **(e2)** P12 silent (P1 or P2): the identity, sign or slope is not reproduced by the instrument at `x = 49`; nothing is read.
+- **(e3)** P3 silent: the extrapolation is not validated against a closed form at the named `χ`; nothing is read; the remedy is a named larger `χ`, never a looser bar.
+- **(v1 – v4)** S2a VOID (v1), S2b VOID (v2), SD VOID (v3), S1 VOID (v4), after the `χ = 48` re-run: no reading for that stake; it licenses nothing and is not counted as a miss.
+- **(r7)** S2a BETWEEN: the shift is not the whole excess at `x = 7`, or the open-chain boundary or lattice artefact of the `μ = −¼` chain exceeds `1.5 %` there. Licenses: nothing about the formula.
+- **(r12)** S2a MET and S2b BETWEEN, after the `χ = 48` re-run of §3: only then a physics sentence: the statement holds at `x = 7` and not at `12.25`; the larger chain is more likely an instrument limit than a larger artefact, and the reading is not repeated without a new draft.
+- **(d)** S2a, S2b MET and SD BETWEEN: the massless chain is `1/√π` but the shift is not the formula's size at `x = 7` within `3 %`: the first-order slope or the second-order term is wrong. Licenses: the `μ = −¼` identity, not the formula.
+- **(s)** S2a, S2b, SD MET and S1 BETWEEN: the difference is as predicted but the unshifted chain's absolute value misses the formula by more than `1 %`: the artefact is common to both arms and large. Licenses: the difference, not the absolute value.
+- **(a)** S1, S2a, S2b, SD all MET. Licenses, in one sentence: on this open chain at `x = 7` and `12.25` the `μ = 0` chain's excess over the `μ = −¼` chain's is, to `3 %` of the excess, the mass-perturbation response to the hidden mass `1/(8√x)`, and the `μ = −¼` chain sits at `1/√π` to `1.5 %` (`10 %` of the excess).
+  **What a pass does NOT license:** nothing in three dimensions, nothing about baryons or the real universe, nothing about chirality (vector-like), nothing about screening (S3 is deferred), no claim that the second-order term was tested separately from the first (`0.5 %` of `D`), and no discovery (the shift is the published one).
 
-## 9. The `prereview` block, and the audit tools owed
+## 9. The audit output and the `prereview` block
 
-The two audit tools are Python (`Audit/prereview_check.py`, `Audit/prereg_audit.py`) and were NOT run: OWED, to be run by the lead before any freeze.
-The block follows `Audit/PREREVIEW.md`; its plants carry the paper values of §5. The S3 plants (P4) are NOT YET RUN and are typed here so the
-check has a plant for the stake; until they are run S3 is not licensed (branch e2).
+Both house tools (Python; run on the lead's instruction, as they are, on this text placed at its real path in a scratch extract of `origin/main`, with `VACUUM_GAP1_REVIEW.md` and the ANOMALY-1 files beside it): `python3 -I Audit/prereview_check.py` prints `PASSED` and `python3 -I Audit/prereg_audit.py` prints `ADMITTED` on the text as committed. Neither tool is a review. No analysis code of the campaign is Python.
 
 ```prereview
 [
  {"kind": "reserve", "id": "vacuum-gap-1", "region": {"x": {"lo": 1.5, "hi": 25, "except": [4.0, 9.0, 16.0, 7.0, 12.25]}},
-  "meaning": {"x": "bare"}, "shifts": {}, "no_shift_reason": "x is the coupling 1/(g a)^2; the identity shifts the mass, not x. The mass is not reserved separately: every mass at these x is reserved except the gate's mu = 0 at x = 4, 9, 16 and the staked mu = 0 and mu = -1/4 at x = 7, 12.25.",
-  "known_inside": "mass perturbation theory fixes the vector mass to second order in m/g, and the identity fixes the hidden mass; the blind content is the lattice value of the three stakes at fresh x, not the formula."},
+  "meaning": {"x": "bare"}, "shifts": {}, "no_shift_reason": "x is the coupling 1/(g a)^2; the identity shifts the mass, not x. The staked points x = 7 and 12.25 are declared campaign points (not reserved against this campaign); the mass is not reserved separately: every mass at these x is reserved except the gate's mu = 0 at x = 4, 9, 16 and the staked runs of section 7.",
+  "known_inside": "mass perturbation theory fixes the vector mass to second order in m/g, and the identity fixes the hidden mass; the blind content is the lattice value of the stakes at fresh x, not the formula."},
  {"kind": "points", "of": "gate", "label": "banked, mu = 0 only", "points": [{"x": 4.0}, {"x": 9.0}, {"x": 16.0}]},
  {"kind": "points", "of": "campaign", "label": "staked, NOT RUN in this draft", "points": [{"x": 7.0}, {"x": 12.25}]},
  {"kind": "points", "of": "pilots and plants", "label": "outside the reserve", "points": [{"x": 0.5}, {"x": 49.0}]},
@@ -212,7 +206,7 @@ check has a plant for the stake; until they are run S3 is not licensed (branch e
             {"hypothesis": "interpolation", "label": "quadratic interpolation of the gate points", "reads": [0.6465, 0.6480], "expect": "MET"},
             {"hypothesis": "old_linear_fit", "label": "the record's linear-in-1/N values interpolated", "reads": [0.634, 0.640], "expect": "BETWEEN"}]},
  {"kind": "stake", "id": "S2a", "quantity": "M_inf/g at x = 7, mu = -1/4", "margin": 0.003,
-  "margin_reason": "about six times the gate's worst deviation, for a lighter meson whose box law is less tested",
+  "margin_reason": "about six times the gate's worst deviation; the bar is deliberately wide (the rival sits 0.08 away)",
   "regions": [{"name": "MET", "lo": 0.55573, "hi": 0.57265}],
   "separates": [["shift_whole", "not_whole_story"]],
   "table": [{"hypothesis": "shift_whole", "label": "1/sqrt(pi) plus a lattice residual", "reads": [0.5600, 0.5680], "expect": "MET"},
@@ -223,29 +217,33 @@ check has a plant for the stake; until they are run S3 is not licensed (branch e
   "separates": [["shift_whole", "not_whole_story"]],
   "table": [{"hypothesis": "shift_whole", "label": "1/sqrt(pi) plus a lattice residual", "reads": [0.5600, 0.5680], "expect": "MET"},
             {"hypothesis": "not_whole_story", "label": "mu = -1/4 chain stays near the unshifted gap", "reads": [0.620, 0.634], "expect": "BETWEEN"}]},
- {"kind": "stake", "id": "S3", "quantity": "w0(mu = -1/4) / w0(mu = 0) at x = 7, N = 96", "margin": 0.03,
-  "margin_reason": "an assumed three percent of the ratio; NO Rust response pilot exists, so this margin is unmeasured (section 10, point 3)",
-  "regions": [{"name": "MET", "hi": 0.15}],
-  "separates": [["screened", "unscreened"], ["screened", "artefact"]],
-  "table": [{"hypothesis": "screened", "label": "continuum massless sentence", "reads": [0.0, 0.10], "expect": "MET"},
-            {"hypothesis": "artefact", "label": "residual lattice response", "reads": [0.20, 0.30], "expect": "BETWEEN"},
-            {"hypothesis": "unscreened", "label": "the shift does not cancel the response", "reads": [0.8, 1.1], "expect": "BETWEEN"}]},
+ {"kind": "stake", "id": "SD", "quantity": "M_inf(mu = 0) - M_inf(mu = -1/4) at x = 7", "margin": 0.001,
+  "margin_reason": "the budget's two leave-one-out errors and two chi errors (1e-3), the allowance of 1.5e-3 sits within the bar",
+  "regions": [{"name": "MET", "lo": 0.082073, "hi": 0.087073}],
+  "separates": [["shift_whole", "half_shift"], ["shift_whole", "double_shift"], ["shift_whole", "no_shift"]],
+  "table": [{"hypothesis": "shift_whole", "label": "formula e^gamma m_h + 0.1907 m_h^2 = 0.08457", "reads": [0.0833, 0.0859], "expect": "MET"},
+            {"hypothesis": "half_shift", "label": "a normalisation slip of two", "reads": [0.040, 0.046], "expect": "BETWEEN"},
+            {"hypothesis": "double_shift", "label": "twice the shift", "reads": [0.165, 0.173], "expect": "BETWEEN"},
+            {"hypothesis": "no_shift", "label": "the two arms agree", "reads": [0.000, 0.010], "expect": "BETWEEN"}]},
  {"kind": "plant", "id": "P1", "stake": "S2a", "lands": 0.628043, "must": {"lo": 0.60, "hi": 0.66}},
- {"kind": "plant", "id": "P2", "stake": "S2a", "lands": 0.564190, "must": "MET"},
-{"kind": "plant", "id": "P2c", "stake": "S2b", "lands": 0.564190, "must": "MET"},
- {"kind": "plant", "id": "P2b", "stake": "S1", "lands": 0.596055, "must": {"lo": 0.5900, "hi": 0.6020}},
- {"kind": "plant", "id": "P3", "stake": "S1", "lands": 0.572455, "must": {"lo": 0.57074, "hi": 0.57417}},
- {"kind": "plant", "id": "P4-heavy", "stake": "S3", "lands": 0.95, "must": {"lo": 0.85, "hi": 1.05}},
- {"kind": "plant", "id": "P4-screened", "stake": "S3", "lands": 0.095, "must": "MET"},
+ {"kind": "plant", "id": "P2m", "stake": "S2a", "lands": 0.564190, "must": "MET"},
+ {"kind": "plant", "id": "P2c", "stake": "S2b", "lands": 0.564190, "must": "MET"},
+ {"kind": "plant", "id": "P2d", "stake": "SD", "lands": 0.031865, "must": {"lo": 0.02987, "hi": 0.03387}},
+ {"kind": "plant", "id": "P3", "stake": "S1", "lands": 0.583966, "must": {"lo": 0.58222, "hi": 0.58572}},
  {"kind": "branches", "first_match": true,
-  "outcomes": {"G0": ["pass", "fail"], "plants": ["fire", "silent"], "S1": ["MET", "BETWEEN"], "S2a": ["MET", "BETWEEN"], "S2b": ["MET", "BETWEEN"], "S3": ["MET", "BETWEEN"]},
+  "outcomes": {"G0": ["pass", "fail"], "P12": ["fire", "silent"], "P3": ["fire", "silent"], "S1": ["MET", "BETWEEN", "VOID"], "S2a": ["MET", "BETWEEN", "VOID"], "S2b": ["MET", "BETWEEN", "VOID"], "SD": ["MET", "BETWEEN", "VOID"]},
   "branches": [{"id": "e1", "when": {"G0": ["fail"]}},
-               {"id": "e2", "when": {"G0": ["pass"], "plants": ["silent"]}},
-               {"id": "r7", "when": {"G0": ["pass"], "plants": ["fire"], "S2a": ["BETWEEN"]}},
-               {"id": "r12", "when": {"G0": ["pass"], "plants": ["fire"], "S2a": ["MET"], "S2b": ["BETWEEN"]}},
-               {"id": "s", "when": {"G0": ["pass"], "plants": ["fire"], "S2a": ["MET"], "S2b": ["MET"], "S1": ["BETWEEN"]}},
-               {"id": "m", "when": {"G0": ["pass"], "plants": ["fire"], "S2a": ["MET"], "S2b": ["MET"], "S1": ["MET"], "S3": ["BETWEEN"]}},
-               {"id": "a", "when": {"G0": ["pass"], "plants": ["fire"], "S2a": ["MET"], "S2b": ["MET"], "S1": ["MET"], "S3": ["MET"]}}]},
+               {"id": "e2", "when": {"P12": ["silent"]}},
+               {"id": "e3", "when": {"P3": ["silent"]}},
+               {"id": "v1", "when": {"S2a": ["VOID"]}},
+               {"id": "v2", "when": {"S2b": ["VOID"]}},
+               {"id": "v3", "when": {"SD": ["VOID"]}},
+               {"id": "v4", "when": {"S1": ["VOID"]}},
+               {"id": "r7", "when": {"S2a": ["BETWEEN"]}},
+               {"id": "r12", "when": {"S2b": ["BETWEEN"]}},
+               {"id": "d", "when": {"SD": ["BETWEEN"]}},
+               {"id": "s", "when": {"S1": ["BETWEEN"]}},
+               {"id": "a", "when": {"S1": ["MET"], "S2a": ["MET"], "S2b": ["MET"], "SD": ["MET"]}}]},
  {"kind": "numbers", "cited": [
    {"value": "0.67305", "source": "conformance/crystal/ANOMALY1_REVIEW.md"},
    {"value": "0.63726", "source": "conformance/crystal/ANOMALY1_REVIEW.md"},
@@ -254,37 +252,55 @@ check has a plant for the stake; until they are run S3 is not licensed (branch e
    {"value": "0.637595", "source": "conformance/crystal/vacuum_gap1/rust_runs/gate.log"},
    {"value": "0.619549", "source": "conformance/crystal/vacuum_gap1/rust_runs/gate.log"}]},
  {"kind": "new_files", "paths": [
-   "conformance/crystal/vacuum_gap1/python_abandoned/README.md", "engine/crates/q8-mps/tests/vacuum_gap_identity.rs", "conformance/crystal/vacuum_gap1/rust_runs/README.md", "conformance/crystal/vacuum_gap1/rust_runs/PLANTS_SPEC.md",
-   "conformance/crystal/vacuum_gap1/rust_runs/plants_sched.log", "conformance/crystal/vacuum_gap1/rust_runs/sched_cargo_test.log"]}
+   "conformance/crystal/VACUUM_GAP1_REVIEW.md",
+   "conformance/crystal/vacuum_gap1/python_abandoned/README.md", "engine/crates/q8-mps/tests/vacuum_gap_identity.rs", "engine/crates/q8-mps/tests/vacuum_gap_plants.rs",
+   "conformance/crystal/vacuum_gap1/rust_runs/README.md", "conformance/crystal/vacuum_gap1/rust_runs/PLANTS_SPEC.md",
+   "conformance/crystal/vacuum_gap1/rust_runs/plants_sched.log", "conformance/crystal/vacuum_gap1/rust_runs/plants_verdict.log", "conformance/crystal/vacuum_gap1/rust_runs/plants_fits.log", "conformance/crystal/vacuum_gap1/rust_runs/sched_cargo_test_campaign.log", "conformance/crystal/vacuum_gap1/rust_runs/sched_cargo_test.log"]}
 ]
 ```
 
-## 10. Open to the reviewer (the three weakest points)
+## 10. Open to the reviewer (the three weakest points, after the first review)
 
-1. **S1 is nearly vacuous.** Its bar (`1.0 %`) is ten times the gate's worst deviation (`0.068 %`), and a smooth interpolation of the three gate
-   values already reads `0.64725` at `x = 7`, within the bar. S1 separates the shift from the record's OLD linear-fit values (`0.6372`) and from
-   nothing else. The sharp content is the unstaked `0.2 – 0.5 %` expectation, which the reviewer may want staked at `0.4 %`; and S2 (a `1.5 %` bar
-   on a value `13 %` below the unshifted chain) is the stake that actually separates the hypotheses.
-2. **S2's lattice artefact is unmeasured where it matters.** The only truly-massless chains read are `x = 0.5` (`0.5840`, `3.5 %` above `1/√π`, which
-   would FAIL S2's `1.5 %`) and `x = 49` (plants, at short sizes). Whether the artefact has fallen below `1.5 %` by `x = 7` is the stake, not
-   something a plant shows; the artefact scales like `1/x`, which predicts about `0.5 %` at `x = 7` from the `x = 0.5` figure, and the plants' absolute
-   residual at `x = 49` (§5) is the one check. The leave-one-out error of a three-point fit is the only error bar.
-3. **S3 has no plant that has been run, no pilot on the Rust instrument, and an assumed margin.** The abandoned instrument's response pilots are
-   not evidence; the engine's `field_response` passes its tests (the sum rule `E₀″ = 2(N−1) w₀_mean`) but has not been read at any `x`. The bar `0.15`
-   assumes the artefact has fallen by `x = 7`; the `0.20 – 0.30` cell is the abandoned instrument's `x = 0.5` ratio and is a guess at `x = 7`. Plants P4
-   (a heavy-mass chain at `x = 49` whose field should follow the background, `w₀ ≈ 1`, and the `μ = −¼` chain at `x = 49`, where the ratio should be
-   small) are typed in the block and OWED; the S3 clause (ii) is a floor test, not a trend.
+1. **SD's budget leans on one scaling.** The `1.5 × 10⁻³` allowance is the gate residuals scaled as `1/x` (`−1.6 %/x`), from three points at `x = 4, 9, 16` that were themselves used to choose `χ`, `k` and `N_k`. If the artefact of the two arms does not cancel at `x = 7` the bar is too tight and SD reads BETWEEN for a reason that is the allowance, not the hypothesis.
+2. **The open-chain identity is shown, the open-chain physics is not.** The identity is exact for the engine's chain in `Q = 0`; that the hidden term is the same physics as the periodic derivation's rests on one paper's `N = 10, 16` check and on the plants at `x = 49`, which test sign and slope, not the artefact at `x = 7`. S2 is the stake that would show a boundary term, and its bar is wide on purpose.
+3. **S3 is not in this freeze,** so the screening content of the original claim is absent: the claim is now the gap and its shift. The first-order response `w₀ = 2√π e^γ m/g` and the "S3 is S2 restated" point are the amendment's starting material and have no reading.
 
-Also: (i) the plants use `k = 14, 17, 20`, below the campaign's `k = 20, 28, 36`, so P1 and P2 test the shift relation, not the campaign's exact
-sizes; (ii) `χ = 32`, `k` and `N_k` were chosen with the gate points in view; (iii) the plants' tolerances were typed after the predecessor's `N = 98`
-and `120` readings at `x = 49` (and the fact of the abandoned instrument's `x = 49` files) were seen, which `PLANTS_SPEC.md` states; (iv) the VOID rule
-`c/c_box ∈ [0.6, 1.2]` is violated by the `x = 0.5` pilot (`0.486`, `0.586`): a chain with a smaller `c` at `x = 7` than the rule allows would be VOID
-for a reason that may be a lattice artefact and not a boundary state, and the reviewer should decide whether the window is right; (v) the gate
-values sit `0.05 – 0.07 %` above the review's three numbers, probably the review's own three-size refit (a transcription slip is suspected at `x = 4`:
-the misfit record `M-REFEREE-FIT-FORM` has `0.673505`); the gate passes against `0.67305` either way; (vi) the second-order coefficient is
-unverified at a source (§2); (vii) every number here is for this lattice at these sizes, not a continuum statement beyond the `N → ∞` of the box law;
-(viii) timings are on a loaded shared box and are not staked.
+Also: (i) the plants' sizes and `χ` differ from the stakes'; (ii) `χ = 32`, `k` and `N_k` were chosen with the gate points in view; (iii) tolerances were typed after the predecessor's `N = 98, 120` plant readings; (iv) the `c/c_box` window is violated by the `x = 0.5` pilot (`0.486, 0.586`) and is a diagnostic only; (v) the second-order coefficient is from eq. (6) of one paper, recomputed by the reviewer, not read at Adam's own text; (vi) timings are on a loaded shared box and are not staked.
+
+## 11. The review's items and what became of them
+
+Review: `conformance/crystal/VACUUM_GAP1_REVIEW.md`. D = done as asked; C = changed differently (why).
+
+| item | status |
+|---|---|
+| B1 (i) the `<<PLANTS>>` token | D: §5 holds the plant definitions and the engine's readings |
+| B1 (ii) a Rust `plants` mode with fits, differences, ordering, verdicts | D: `vacuum_gap1 plants` and `p3` (`q8_mps::campaign`, tests first in `engine/crates/q8-mps/tests/vacuum_gap_plants.rs`); verdicts in `conformance/crystal/vacuum_gap1/rust_runs/plants_verdict.log` |
+| B1 (iii) P3 re-specified, silent case branched | D: `χ = 48`, sizes `56, 72, 90`, fire rule typed before its runs; silent lands in branch `e3` |
+| B1 (iv) P2b, P2c, P4-* defined or removed | C: P2b removed (it graded nothing S1 grades); P2c, P2d defined (§5, block); P4-* removed with S3 |
+| B1 (v) S3 plants run, or S3 deferred | C: S3 DEFERRED to a later amendment (§6): no Rust response pilot, no plants, assumed bar; this was cheaper than running response plants and keeps the freeze to what is planted |
+| B2 VOID outcome and validity rule | D: §3 validity of a point, VOID reading, one `χ = 48` re-run; branches `v1 – v4` |
+| B3 audit statement and commit message agree | D: the audit tools were run on the final text; output in §9; the commit message says the same |
+| M1 licence in units of the excess; name the object | D: §1 "the object", §6 (`10 %`, `7.7 %`), branch (a) in `3 %` of the excess |
+| M2 the arm difference stake | D: SD, §6, with its budget; S1 stated plainly as passable by interpolation |
+| M3 truncation and the verifiable coefficient | D: §2 (eq. (6) derivation, series in `M²`, `O(m³)` of `9 × 10⁻⁴`) |
+| M4 periodic derivation, open-chain evidence | D: §1 credit and §2 paragraph; §10 point 2 |
+| M5 the convention's derivation | D: §2 three lines |
+| M6 S2's bar source | D: §6: kept at `1.5 %` and said to be wide and uninformative, rival `13 %` away; the wrong `0.5 %` claim removed; the `x = 0.5` pilot named a different regime |
+| M7 S3's prediction, guard, bar, floor, Python cell | C: S3 deferred; the prediction `w₀ = 2√π e^γ m/g` and "S3 is S2 restated" kept as the amendment's starting material; the Python cell deleted |
+| M8 `χ` check at the largest size; sources for bars | D: §3 and §7 (`N = 96, 126`), source of `10⁻⁴` given; the void window's source given |
+| M9 whitelisting guard, verdict file | D: `staked_run_allowed` (tested) and `VG1_PLANTS_VERDICT` in the example |
+| M10 branch wording | D: r7 no longer says "a fit"; r12 routes to the `χ = 48` re-run first; (a) per M1 |
+| M11 credits | D: §1 |
+| N1 fit-form bias budget | D: §2 |
+| N2 plants' scope | D: §5 "scope, said plainly" |
+| N3 killed run disclosed | D: `conformance/crystal/vacuum_gap1/rust_runs/README.md` |
+| N4 provenance | C: the instrument's lines still print no commit; the executor records `git rev-parse HEAD` and a clean-tree flag at the head of each log, and the campaign runs from the frozen commit (§3). The "[typed]" lines of `pilot.log` are disclosed in the README and are not read by any stake |
+| N5 `response-ratio`, S1/S2 band tests as engine lines | C: `response-ratio` goes with S3 (deferred); the band tests are by hand from `fit` lines, a residual non-Rust step, named in §7 |
+| N6 the `c/c_box` window as a diagnostic | D: §3 |
+| N7 the retired row | D: §6 table |
+| N8 "no fitted parameter in the formula" | D: §1 |
+| N9 the staked points in the reserve block | D: stated in the block's `no_shift_reason` |
 
 ---
 witness: none (every stake and plant here is measured; the identity is checked as matrices, not proved in Lean)
-**misfits:** M-NAMED-POINT-SHIFTED, M-RESERVE-BREACHED, M-RETRODICTION-AS-PREDICTION, M-REFEREE-FIT-FORM, M-VOLUME-SCALE, M-PLANT-OBS, M-PLANT-SECTOR, M-FLOOR-UNSTAKED, M-EXIT-DISCRIMINATOR, M-SCREEN-SCOPE-UNSTATED, M-STALE-INSTRUMENT, M-TRUNCATION-AS-ERRORBAR, M-IDLE-CALIBRATED-TIMEOUT, M-PLACEMENT-LOTTERY. These are the registered ids this text contacts.
+**misfits:** M-NAMED-POINT-SHIFTED, M-RESERVE-BREACHED, M-RETRODICTION-AS-PREDICTION, M-REFEREE-FIT-FORM, M-VOLUME-SCALE, M-PLANT-OBS, M-PLANT-SECTOR, M-EXIT-DISCRIMINATOR, M-SCREEN-SCOPE-UNSTATED, M-STALE-INSTRUMENT, M-TRUNCATION-AS-ERRORBAR, M-IDLE-CALIBRATED-TIMEOUT, M-PLACEMENT-LOTTERY, M-WORD-NAMES-THE-WRONG-QUANTITY, M-NORMALISATION-OPEN, M-INSTRUMENT-NOT-THE-STATEMENT, M-ABSENCE-CLAIMED-OF-A-STRUCTURE, M-REVIEW-AFTER-THE-MERGE, M-SOLVED-THEN-PREDICTED. These are the registered ids this text contacts.

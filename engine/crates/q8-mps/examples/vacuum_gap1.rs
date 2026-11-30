@@ -2,6 +2,8 @@
 //!
 //! ```text
 //! cargo run --release -p q8-mps --example vacuum_gap1 -- gap      N x mu alpha chi [coulomb=1] [sweeps=14]
+//! cargo run --release -p q8-mps --example vacuum_gap1 -- plants x N1,N2,N3 Mm1,.. M01,.. Mp1,.. [verdict_file]   (P1, P2)
+//! cargo run --release -p q8-mps --example vacuum_gap1 -- p3 x mu N1,N2,N3 M1,M2,M3 [verdict_file]   (P3)
 //! cargo run --release -p q8-mps --example vacuum_gap1 -- fit x N1:M1 N2:M2 N3:M3 [...]   (box law M_inf + c/N^2, leave-one-out)
 //! cargo run --release -p q8-mps --example vacuum_gap1 -- response N x mu alpha chi [coulomb=1] [sweeps=14] [delta=0.02]
 //! ```
@@ -13,8 +15,8 @@
 //! check.
 //!
 //! RESERVE GUARD: the campaign reserves `1.5 <= x <= 25`. This example REFUSES any point inside it
-//! except the three banked gate points (`x = 4, 9, 16` at `mu = 0, alpha = 0`), unless the
-//! environment variable `VG1_STAKED_RUN=1` is set, which only the lead sets, after the plants.
+//! except the three banked gate points (`x = 4, 9, 16` at `mu = 0, alpha = 0`) and the staked run list:
+//! see `q8_mps::campaign::staked_run_allowed`, which opens only with `VG1_STAKED_RUN=1` and a `VG1_PLANTS_VERDICT` file holding `P12 FIRE` and `P3 FIRE`.
 
 use q8_mps::gap::GapOptions;
 use q8_mps::schwinger::{Mutation, Schwinger};
@@ -57,6 +59,40 @@ fn main() {
         println!("vacuum_gap1 mode=freefit x={x} mu={mu} sizes={sizes:?} exact_M_over_g={gaps:.8?} fit_M_inf={:.6} continuum={:.6} fit_over_continuum={:.5} loo={:.6}", f.m_inf, mu.abs() / x.sqrt(), f.m_inf / (mu.abs() / x.sqrt()), f.loo);
         return;
     }
+    if a.first().map(String::as_str) == Some("plants") {
+        // vacuum_gap1 plants x N1,N2,N3 Mm1,Mm2,Mm3 M01,M02,M03 Mp1,Mp2,Mp3 [verdict_file]
+        // P1 and P2 at x = 49 from the lattice M/g at mu = -1/4, 0, +1/4; appends "P12 FIRE" or "P12 SILENT" to the file.
+        let x: f64 = a[1].parse().expect("x");
+        let list = |s: &str| -> Vec<f64> { s.split(',').map(|v| v.parse().expect("number")).collect() };
+        let sizes: Vec<usize> = list(&a[2]).iter().map(|&v| v as usize).collect();
+        let r = q8_mps::campaign::plants_p12(x, &sizes, &list(&a[3]), &list(&a[4]), &list(&a[5]));
+        println!("vacuum_gap1 mode=plants x={x} sizes={sizes:?} M_inf(-1/4)={:.6} loo={:.6} M_inf(0)={:.6} loo={:.6} M_inf(+1/4)={:.6} loo={:.6}", r.fit_massless.m_inf, r.fit_massless.loo, r.fit_zero.m_inf, r.fit_zero.loo, r.fit_plus.m_inf, r.fit_plus.loo);
+        println!("vacuum_gap1 mode=plants P2: M(0)-M(-1/4)={:.6} paper={:.6} window=+-{} massless_over_inv_sqrt_pi={:.5} bar=+-{} -> {}", r.d_zero_minus_massless, r.paper_zero_minus_massless, q8_mps::campaign::P2_TOL, r.massless_over_inv_sqrt_pi, q8_mps::campaign::P2_MASSLESS_BAR, if r.p2_fires { "FIRES" } else { "SILENT" });
+        println!("vacuum_gap1 mode=plants P1: M(+1/4)-M(-1/4)={:.6} paper={:.6} window=+-{} ordering={} -> {}", r.d_plus_minus_massless, r.paper_plus_minus_massless, q8_mps::campaign::P1_TOL, r.ordering_holds, if r.p1_fires { "FIRES" } else { "SILENT" });
+        let line = if r.p1_fires && r.p2_fires { "P12 FIRE" } else { "P12 SILENT" };
+        println!("{line}");
+        if let Some(f) = a.get(6) {
+            use std::io::Write;
+            writeln!(std::fs::OpenOptions::new().create(true).append(true).open(f).expect("verdict file"), "{line}").expect("write");
+        }
+        return;
+    }
+    if a.first().map(String::as_str) == Some("p3") {
+        // vacuum_gap1 p3 x mu N1,N2,N3 M1,M2,M3 [verdict_file]: the Coulomb-off chain against the closed form
+        let x: f64 = a[1].parse().expect("x");
+        let mu: f64 = a[2].parse().expect("mu");
+        let list = |s: &str| -> Vec<f64> { s.split(',').map(|v| v.parse().expect("number")).collect() };
+        let sizes: Vec<usize> = list(&a[3]).iter().map(|&v| v as usize).collect();
+        let r = q8_mps::campaign::plant_p3(x, mu, &sizes, &list(&a[4]));
+        println!("vacuum_gap1 mode=p3 x={x} mu={mu} sizes={sizes:?} exact={:.8?} worst_size_deviation={:.5} fit_lattice={:.6} fit_exact={:.6} fit_deviation={:.5} bar={} -> {}", r.exact, r.worst_size_deviation, r.fit_lattice, r.fit_exact, r.fit_deviation, q8_mps::campaign::P3_BAR, if r.fires { "FIRES" } else { "SILENT" });
+        let line = if r.fires { "P3 FIRE" } else { "P3 SILENT" };
+        println!("{line}");
+        if let Some(f) = a.get(5) {
+            use std::io::Write;
+            writeln!(std::fs::OpenOptions::new().create(true).append(true).open(f).expect("verdict file"), "{line}").expect("write");
+        }
+        return;
+    }
     if a.len() < 6 {
         eprintln!("usage: vacuum_gap1 gap|response N x mu alpha chi [coulomb=1] [sweeps=14] [delta=0.02]");
         std::process::exit(2);
@@ -72,9 +108,16 @@ fn main() {
     let delta: f64 = a.get(8).map(|v| v.parse().expect("delta")).unwrap_or(0.02);
 
     let banked = [4.0, 9.0, 16.0].contains(&x) && mu == 0.0 && alpha == 0.0 && coulomb == 1.0 && mode == "gap";
-    if (1.5..=25.0).contains(&x) && !banked && std::env::var("VG1_STAKED_RUN").as_deref() != Ok("1") {
-        eprintln!("REFUSED: x = {x} is inside the reserved region 1.5 <= x <= 25 and this is not a banked gate point");
-        std::process::exit(3);
+    if (1.5..=25.0).contains(&x) && !banked {
+        // Staked runs: only the draft's run list (q8_mps::campaign::staked_run_allowed), and only when
+        // VG1_STAKED_RUN=1 AND the file named by VG1_PLANTS_VERDICT holds both "P12 FIRE" and "P3 FIRE".
+        let verdicts = std::env::var("VG1_PLANTS_VERDICT").ok().and_then(|f| std::fs::read_to_string(f).ok()).unwrap_or_default();
+        let fired = verdicts.lines().any(|l| l.trim() == "P12 FIRE") && verdicts.lines().any(|l| l.trim() == "P3 FIRE");
+        let listed = q8_mps::campaign::staked_run_allowed(mode, n, x, mu, alpha, chi, coulomb);
+        if std::env::var("VG1_STAKED_RUN").as_deref() != Ok("1") || !fired || !listed {
+            eprintln!("REFUSED: x = {x} is inside the reserved region 1.5 <= x <= 25; it is not a banked gate point, and it is not on the staked run list with both plants fired (VG1_STAKED_RUN=1, VG1_PLANTS_VERDICT file with P12 FIRE and P3 FIRE)");
+            std::process::exit(3);
+        }
     }
 
     let mut s = Schwinger::new(n, x, vec![]).with_mu(mu).with_alpha(alpha);

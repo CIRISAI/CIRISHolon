@@ -14,3 +14,10 @@ not a lattice reading), `freefit` (closed-form free-chain gaps and their fit).
 
 The plants' tolerances were typed after the predecessor's N = 98 and 120 readings at x = 49 had been seen (and, in
 `../python_abandoned/plant_runs/`, the Python instrument's). The draft states this.
+
+## Added after the adversarial review (2026-11-30)
+
+- `plants_sched.log` also holds, in order: one `rc -9, 600 s` entry (the `mu = +1/4`, `N = 140` run killed at the scheduler's 600 s limit; re-run, 165 s) and the Coulomb-off P3 runs at `chi = 48`: `N = 56, 72, 90, 44`. The `N = 90` line has `conv1 = false` and ran 661 s, so it is INVALID under the draft's validity rule and unused; the P3 sizes became `44, 56, 72` (PLANTS_SPEC.md is amended in the draft, section 5).
+- `plants_fits.log` and `plants_verdict.log` are the engine's own fit and verdict lines (`vacuum_gap1 plants`, `vacuum_gap1 p3`); the verdict file is what the example's guard reads before it opens any staked run.
+- The first fit chain (`fit` and P3 at `chi = 32`, sizes 98, 120, 140) was queued, one job was dropped by the scheduler after about 6 h (rc 75) and the rest were cancelled by me, superseded by the `plants` mode and the re-specified P3. Nothing from them is read.
+- Every plant gap line was produced through `grace-sched` and `cargo run --release`. The campaign's own runs must record `git rev-parse HEAD` and a clean-tree flag at the head of their log (the instrument's lines print no commit).

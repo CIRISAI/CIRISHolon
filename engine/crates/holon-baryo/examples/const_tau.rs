@@ -170,6 +170,45 @@ fn table() {
     }
 }
 
+/// The excess `eta = 0.0096 * A_phys / n` as a fraction of 6.1e-10 at the n of given heavy-neutrino masses: `n_M = M_Pl^2 / (17.1511 M^2)` is the frames per
+/// Hubble time at z = 1 (T = M) for one frame = 1/M_Pl, H = 1.66 sqrt(g*) T^2/M_Pl, g* = 106.75. `A_phys = A_banked/2`. The maxima over kappa are the
+/// `epoch` run's printed A_max (banked normalisation, halved here).
+fn excess() {
+    let (eta, mpl, gs, dil) = (6.1e-10, 1.2209e19, 106.75f64, 0.0096);
+    let cc = 1.66 * gs.sqrt();
+    let masses = [1e13, 1e15, 7.7e15, 1.06e16];
+    print!("n at M =");
+    for &m in masses.iter() {
+        print!("  {:e} GeV: {:.4e}", m, mpl * mpl / (cc * m * m));
+    }
+    println!();
+    println!("excess/6.1e-10 = 0.0096 A_phys / (n 6.1e-10); A_phys = lim n * net per decay, source split g/2. tau ladder n = n_M(z=1) by Richardson on 32, 64, 128; banked ladder n = frames per Hubble time, Richardson on 128, 256, 512.");
+    println!("{:>5} {:>8} {:>7} {:>13} | {:>11} {:>11} {:>11} {:>11}", "K", "kappa", "ladder", "A_phys", "M=1e13", "M=1e15", "M=7.7e15", "M=1.06e16");
+    let kaps = [2.5e-5, 0.03, 0.06, 0.1, 0.2];
+    for &k in [10.0, 46.0].iter() {
+        let s = source(k);
+        let maxima: [(f64, f64); 2] = if k == 10.0 { [(0.3576, 0.5 * 7.06756e-3), (0.2518, -0.5 * 1.97796e-2)] } else { [(0.2417, 0.5 * 3.24577e-3), (0.1509, -0.5 * 3.68307e-3)] };
+        for (li, name) in ["tau", "geo"].iter().enumerate() {
+            let ladder = if li == 0 { [32.0, 64.0, 128.0] } else { [128.0, 256.0, 512.0] };
+            let a: Vec<Vec<f64>> = ladder.iter().map(|&n| {
+                let e = if li == 0 { edges_tau(n, Z0, Z1) } else { edges_geo(n, 0.0) };
+                let t = Ticks::new(&s, &e);
+                kaps.iter().map(|&x| 0.5 * n * two_sector_ticks(&t, 0.5, x, Order::ER, Order::RE, true, true).net_per_decay).collect()
+            }).collect();
+            let mut rows: Vec<(String, f64)> = (0..kaps.len()).map(|i| (format!("{:.1e}", kaps[i]), 2.0 * a[2][i] - a[1][i])).collect();
+            rows.push((format!("max {:.3}", maxima[li].0), maxima[li].1));
+            for (lab, av) in rows {
+                print!("{:>5} {:>8} {:>7} {:>13.5e} |", k, lab, name, av);
+                for &m in masses.iter() {
+                    let n = mpl * mpl / (cc * m * m);
+                    print!(" {:>11.4e}", dil * av / (n * eta));
+                }
+                println!();
+            }
+        }
+    }
+}
+
 fn main() {
     match std::env::args().nth(1).as_deref() {
         Some("pred") => pred(),
@@ -177,6 +216,7 @@ fn main() {
         Some("epoch") => epoch(),
         Some("split") => split(),
         Some("table") => table(),
+        Some("excess") => excess(),
         _ => eprintln!("usage: const_tau pred|tau|epoch"),
     }
 }

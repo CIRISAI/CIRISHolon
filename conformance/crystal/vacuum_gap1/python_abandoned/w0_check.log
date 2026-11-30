@@ -1,0 +1,5 @@
+x=1.0 N=14 mu=-0.25: DMRG w0_centre 0.06770696  ED 0.06770696  diff 9.6e-14
+x=1.0 N=14 mu=0.0: DMRG w0_centre 0.52797122  ED 0.52797122  diff 2.5e-13
+x=0.5 N=14 mu=-0.25: DMRG w0_centre 0.14848342  ED 0.14848342  diff 5.2e-14
+x=1.0 N=14 mu=40.0: DMRG w0_centre 0.99999248  ED 0.99999248  diff 1.4e-15
+worst 2.504663143554353e-13 MET

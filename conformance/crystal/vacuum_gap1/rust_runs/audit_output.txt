@@ -1,0 +1,8 @@
+# raw output of the two house audit tools (Python), run on the committed text of conformance/crystal/VACUUM_GAP1_PREREG_DRAFT.md in a scratch extract of origin/main (Audit/ from origin/main; the draft, the review and the ANOMALY-1 files placed beside it); the lines of misfit ids that the audit lists as uncatchable are omitted
+$ python3 -I Audit/prereview_check.py conformance/crystal/VACUUM_GAP1_PREREG_DRAFT.md
+PASSED   VACUUM_GAP1_PREREG_DRAFT.md  (its own arithmetic is consistent; this is not a review)
+    note: branches: 648 outcomes enumerated over 7 readings; the outcome space is the draft's own declaration and was not checked against its prose
+    note: 48 number(s) with a unit sit in a paragraph that names no existing file and are not in a numbers block: 0.14 %, 0.476 %, 0.408 %, 0.231 %, 0.178 %, 0.133 % ... (reported; refused only under --strict-numbers)
+$ python3 -I Audit/prereg_audit.py conformance/crystal/VACUUM_GAP1_PREREG_DRAFT.md
+note: 53 of 84 registered misfits have NO contact keyword and cannot be caught by this audit:
+ADMITTED VACUUM_GAP1_PREREG_DRAFT.md

@@ -1,0 +1,28 @@
+vacuum_gap1 mode=gap N=40 x=4 mu=0 alpha=0 coulomb=1 chi=32 gap_W=2.7576205687 M_over_g=0.68940514 e0=-90.46152944 e1=-87.70390888 overlap=-1.13e-12 sweeps0=4 sweeps1=6 conv0=true conv1=true last_dE1=1.42e-14 resid_all=1.0e-5 resid1_last=9.9e-11 lanczos_its=13.4 disc0=5.65e-14 disc1=2.51e-10 maxbond=32 seconds=9.8
+TIME wall=9.90s user=9.33s cpu=99% maxrss=44336KB
+vacuum_gap1 mode=gap N=56 x=4 mu=0 alpha=0 coulomb=1 chi=32 gap_W=2.7266696652 M_over_g=0.68166742 e0=-127.20367259 e1=-124.47700292 overlap=-9.95e-12 sweeps0=4 sweeps1=6 conv0=true conv1=true last_dE1=3.98e-13 resid_all=9.4e-6 resid1_last=1.0e-10 lanczos_its=15.3 disc0=5.65e-14 disc1=3.74e-10 maxbond=32 seconds=16.2
+TIME wall=16.38s user=15.45s cpu=99% maxrss=44328KB
+vacuum_gap1 mode=gap N=72 x=4 mu=0 alpha=0 coulomb=1 chi=32 gap_W=2.7135425026 M_over_g=0.67838563 e0=-163.94581655 e1=-161.23227405 overlap=1.23e-11 sweeps0=4 sweeps1=6 conv0=true conv1=true last_dE1=3.69e-13 resid_all=9.6e-6 resid1_last=9.8e-11 lanczos_its=16.5 disc0=5.65e-14 disc1=4.37e-10 maxbond=32 seconds=23.8
+TIME wall=24.03s user=22.73s cpu=99% maxrss=42940KB
+vacuum_gap1 mode=gap N=60 x=9 mu=0 alpha=0 coulomb=1 chi=32 gap_W=3.9315293293 M_over_g=0.65525489 e0=-323.88137737 e1=-319.94984804 overlap=4.84e-10 sweeps0=4 sweeps1=6 conv0=true conv1=true last_dE1=2.27e-12 resid_all=1.0e-5 resid1_last=9.9e-11 lanczos_its=17.1 disc0=1.18e-11 disc1=8.89e-9 maxbond=32 seconds=20.1
+TIME wall=20.25s user=19.12s cpu=99% maxrss=43664KB
+vacuum_gap1 mode=gap N=84 x=9 mu=0 alpha=0 coulomb=1 chi=32 gap_W=3.8798908279 M_over_g=0.64664847 e0=-454.70348053 e1=-450.82358970 overlap=-1.10e-9 sweeps0=4 sweeps1=7 conv0=true conv1=true last_dE1=3.87e-12 resid_all=9.9e-6 resid1_last=1.0e-10 lanczos_its=19.4 disc0=1.18e-11 disc1=1.15e-8 maxbond=32 seconds=36.1
+TIME wall=36.24s user=34.31s cpu=99% maxrss=42336KB
+vacuum_gap1 mode=gap N=108 x=9 mu=0 alpha=0 coulomb=1 chi=32 gap_W=3.8581327039 M_over_g=0.64302212 e0=-585.52558675 e1=-581.66745405 overlap=3.12e-10 sweeps0=5 sweeps1=7 conv0=true conv1=true last_dE1=1.02e-12 resid_all=9.9e-6 resid1_last=1.0e-10 lanczos_its=19.4 disc0=1.18e-11 disc1=1.28e-8 maxbond=32 seconds=59.9
+TIME wall=59.99s user=56.49s cpu=99% maxrss=43232KB
+vacuum_gap1 mode=gap N=80 x=16 mu=0 alpha=0 coulomb=1 chi=32 gap_W=5.1044933886 M_over_g=0.63806167 e0=-785.43195631 e1=-780.32746293 overlap=-2.08e-8 sweeps0=5 sweeps1=8 conv0=true conv1=true last_dE1=5.00e-12 resid_all=9.9e-6 resid1_last=9.9e-11 lanczos_its=21.0 disc0=1.57e-10 disc1=5.56e-8 maxbond=32 seconds=59.2
+TIME wall=59.38s user=56.16s cpu=99% maxrss=44388KB
+vacuum_gap1 mode=gap N=112 x=16 mu=0 alpha=0 coulomb=1 chi=32 gap_W=5.0322361491 M_over_g=0.62902952 e0=-1101.87403205 e1=-1096.84179590 overlap=-1.82e-8 sweeps0=5 sweeps1=8 conv0=true conv1=true last_dE1=2.73e-12 resid_all=1.0e-5 resid1_last=9.9e-11 lanczos_its=22.9 disc0=1.57e-10 disc1=6.89e-8 maxbond=32 seconds=72.4
+TIME wall=72.62s user=69.16s cpu=99% maxrss=44352KB
+vacuum_gap1 mode=gap N=144 x=16 mu=0 alpha=0 coulomb=1 chi=32 gap_W=5.0019479638 M_over_g=0.62524350 e0=-1418.31611409 e1=-1413.31416613 overlap=-6.66e-9 sweeps0=5 sweeps1=8 conv0=true conv1=true last_dE1=5.68e-12 resid_all=9.8e-6 resid1_last=9.9e-11 lanczos_its=23.3 disc0=1.57e-10 disc1=7.62e-8 maxbond=32 seconds=106.7
+TIME wall=106.76s user=100.82s cpu=99% maxrss=45664KB
+vacuum_gap1 mode=gap N=40 x=4 mu=0 alpha=0 coulomb=1 chi=48 gap_W=2.7576204776 M_over_g=0.68940512 e0=-90.46152944 e1=-87.70390897 overlap=1.22e-13 sweeps0=4 sweeps1=6 conv0=true conv1=true last_dE1=1.99e-13 resid_all=1.0e-5 resid1_last=9.2e-11 lanczos_its=12.1 disc0=1.97e-16 disc1=1.44e-12 maxbond=48 seconds=17.8
+TIME wall=17.90s user=17.04s cpu=99% maxrss=45360KB
+vacuum_gap1 mode=gap N=60 x=9 mu=0 alpha=0 coulomb=1 chi=48 gap_W=3.9315195204 M_over_g=0.65525325 e0=-323.88137739 e1=-319.94985787 overlap=-1.31e-11 sweeps0=4 sweeps1=6 conv0=true conv1=true last_dE1=3.98e-13 resid_all=1.0e-5 resid1_last=9.4e-11 lanczos_its=13.9 disc0=5.34e-14 disc1=1.47e-10 maxbond=48 seconds=44.3
+TIME wall=44.46s user=42.12s cpu=99% maxrss=45132KB
+vacuum_gap1 mode=gap N=80 x=16 mu=0 alpha=0 coulomb=1 chi=48 gap_W=5.1043486312 M_over_g=0.63804358 e0=-785.43195706 e1=-780.32760843 overlap=-2.72e-11 sweeps0=5 sweeps1=7 conv0=true conv1=true last_dE1=2.46e-11 resid_all=9.9e-6 resid1_last=1.0e-10 lanczos_its=14.9 disc0=1.19e-12 disc1=1.18e-9 maxbond=48 seconds=92.5
+TIME wall=92.63s user=87.46s cpu=99% maxrss=45036KB
+# GATE fits (M_over_g from the lines above)
+vacuum_gap1 mode=fit x=4 sizes=[40, 56, 72] M_inf=0.673505 c=25.4603 c_over_cbox=0.869 loo=0.000145
+vacuum_gap1 mode=fit x=9 sizes=[60, 84, 108] M_inf=0.637595 c=63.6158 c_over_cbox=0.913 loo=0.000126
+vacuum_gap1 mode=fit x=16 sizes=[80, 112, 144] M_inf=0.619549 c=118.5406 c_over_cbox=0.930 loo=0.000103

@@ -1,0 +1,5 @@
+# smoke test of the verdict mode's argument parsing ONLY: the x = 49 plant readings fed as arms at the stakes' x (7, 7, 12.25), so c/c_box is out of range and every stake is VOID by design. Not a reading of anything.
+vacuum_gap1 mode=verdict arm=S1 M_inf=0.597765 loo=0.000187 c_over_cbox=6.329 chi_diff=1.0e-5 void=[c/c_box outside [0.6, 1.2]]
+vacuum_gap1 mode=verdict arm=S2a M_inf=0.566002 loo=0.000202 c_over_cbox=6.349 chi_diff=1.0e-5 void=[c/c_box outside [0.6, 1.2]]
+vacuum_gap1 mode=verdict arm=S2b M_inf=0.566002 loo=0.000202 c_over_cbox=3.628 chi_diff=1.0e-5 void=[c/c_box outside [0.6, 1.2]]
+vacuum_gap1 mode=verdict S1=Void S2a=Void S2b=Void SD=Void D=0.031763 rerun=[] branch=v1

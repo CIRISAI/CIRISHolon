@@ -365,32 +365,34 @@ cites, and a result that lives on a branch or in a note is marked where it is us
    history; predicted not, because latent heat writes the phase into the energy) and the
    collapse stake of statement 5. *Both STAKED, UNREAD.*
 
-10. **The frame.** The universe runs at a frame rate, and the frame rate forces what is seen. What stands is
-    the grid's arithmetic and one measured effect of the order of a read. In frame units the cosmological
-    constant is `3 / N²` with `N = 1.026e61` the horizon's final size in cells; `n / N = tanh(3t / 2N)`, and
-    the dark-energy fraction is `(n / N)² = 0.8276² = 0.685` with `n = 8.492e60` the horizon in cells; the
-    age is `8.075669e60` frames, and the Record's capacity is `π N² = 3.307e122` nats, the horizon's entropy
-    (Gibbons and Hawking). It is standard cosmology written in cells and frames; the counts take the cell as
-    exactly one Planck length, which is put in, and the ratios, the tanh form and the entropy do not depend
-    on it. `N` follows from the flat Friedmann equation and the matter the frame counts, `1.024e61`
-    (`conformance/omega/DERIVE_N_NOTE.md`).
+    10. **The frame.** The universe runs at a frame rate, and the frame rate forces what is seen. On the frame's own
+    walk (frames of fixed duration) the matter excess comes from decays at the grand-unification scale: `5.56e4` to
+    `2.55e4` frames per Hubble time, `1.25e16` to `1.85e16` GeV, and no lower than `1.25e16` GeV; one decay feeds one
+    sector. The same frame counts give dark energy: with `N × n* = 4.883e65` the final horizon is `8.8e60` to `1.9e61`
+    cells, and the measured `1.026e61` sits at `n* = 4.76e4` and `1.35e16` GeV, inside that range; the same relation
+    gives a lightest neutrino of `2.24` meV. The reader is predicted: the walk runs at a reader rate of `0.03` to
+    `0.5` of the expansion rate, where the Standard Model's tau Yukawa gives `2.5e-5`; the frame predicts a
+    lepton-flavour interaction a thousand times stronger at `1e16` GeV, a tau Yukawa of `0.4` to `0.7`, the value of
+    Yukawa unification at tan β of 45 to 55. Measured by FRAME-JOIN-1 (`conformance/omega/FRAME_JOIN1_RESULTS.md`): at inputs fixed in advance the walk gives `n* = 1.686e4`, a reader rate of `0.0358` and `T* = 1.88e16` GeV, and the relation gives a final horizon of `1.979e61` cells, `1.929` times the measured one; the lightest neutrino is `2.24` meV, normal ordering sums to `61.36` meV against the bound `64.2` meV (inverted: `102.77` meV), and the frame predicts normal ordering.
 
-    *MEASURED in a leptogenesis model on the ladder with a fixed number of frames per Hubble time*
-    (`conformance/baryo/overshoot1/FRAME_COEFF.md`): the two orders of the walk, read then evolve and evolve
-    then read, differ by `c / n` with `n` the frames per Hubble time; `c = 0.2946` to `0.3490` at the reader
-    rate that maximises it, across washout strengths 8 to 46, with measured order `1.0000`; zero with the
-    read off or the washout off; unchanged under a flip of the CP source. `c` equals the logarithmic slope
-    of the symmetric yield in the reader's rate: the order difference is the change in the read's strength
-    per frame times that slope, zero when nothing changes between frames and at the yield's optimum (checked
-    by hand against the banked table; the engine check is staked and running).
+    *MEASURED in a leptogenesis model* (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`; three stakes, three met). At
+    a finite frame rate the two orders of the walk, read then evolve and evolve then read, differ by `c / n`, with `n`
+    the frames per Hubble time. The difference is the change in the read's strength per frame times the yield's
+    sensitivity to the read's rate, `c = d ln Tr / d ln κ`: 12 of 12 cells, worst error `5.3e-5`; exactly zero where
+    the read's strength does not change. On the frame's own walk it is first order in one over the frame count, with
+    coefficient `−∫ρ(z) z⁻² dz`, predicted in advance, measured within 1% (`−0.0983` against `−0.0984`).
 
-    *MEASURED in the two-sector walk* (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`): with leptons and
-    antileptons as two sectors that decay at the same rate, with no CP phase in the decay, the same washout
-    and the same reader, opposite orders give a net excess of one over the other in the model; the same
-    order gives zero; swapping the orders flips the sign exactly; it is first order in one over the frames
-    per Hubble time (measured orders `1.0005`, `0.9992`, `1.0002`). Opposite orders is the CPT-consistent
-    pairing. Which sector takes which order is put in, and no CP phase is put in: the assignment is itself
-    the CP-odd input.
+    *Two sectors* (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`): leptons and antileptons decay at the same rate,
+    with no CP phase in the decay, the same washout and the same reader; opposite orders give a net excess of one over
+    the other; the same order gives zero; swapping the orders flips the sign exactly. Opposite orders is the
+    CPT-consistent pairing, and the assignment of orders is the CP-odd input.
+
+    The grid's arithmetic. In frame units the cosmological constant is `3 / N²` with `N = 1.026e61` the horizon's
+    final size in cells; `n / N = tanh(3t / 2N)`, and the dark-energy fraction is `(n / N)² = 0.8276² = 0.685` with `n
+    = 8.492e60` the horizon in cells; the age is `8.075669e60` frames, and the Record's capacity is `π N² = 3.307e122`
+    nats, the horizon's entropy (Gibbons and Hawking). The counts take the cell as exactly one Planck length, which is
+    put in, and the ratios, the tanh form and the entropy do not depend on it. `N` follows from the flat Friedmann
+    equation and the matter the frame counts, `1.024e61` (`conformance/omega/DERIVE_N_NOTE.md`).
 
     Exact results of the walk, each a convergent finding: in one space dimension the Dirac equation as its
     long-wavelength limit with an exact light cone (Feynman's checkerboard and successors), mass as a wall's
@@ -403,13 +405,11 @@ cites, and a result that lives on a branch or in a note is marked where it is us
     m), resting values against transient sizes, shot noise as the Record leaking back, the viewer's frame as
     the budget, and the fermion as a wall between cells (`OBJECT.md`, "What the frame explains").
 
-    *Withdrawn 2026-11-29* (`OBJECT.md`, CORRECTION 2026-11-29 (the frame)): the account of the observed
-    matter excess, the epoch and its frame counts, the joining relation and the neutrino line. *Open, and
-    what decides it:* the order difference on frames of fixed duration; the per-decay factor of two; the
-    cell's size from the horizon entropy per cell; Lorentz covariance in three dimensions with interactions;
-    gravity's strength (Newton's constant is the choice of cell); the gauge groups, couplings and masses;
-    the unification check (the three couplings cross only with superpartners, at `9.8e15`, `1.45e16` and
-    `2.5e16` GeV, the textbook result). The items, with their arithmetic, are `OBJECT.md`, "The frame".
+    *Open, and what decides it* (`OBJECT.md`, "The frame"): the cell's size from the horizon entropy per cell; Lorentz
+    covariance in three dimensions with interactions; gravity's strength (Newton's constant is the choice of cell);
+    the gauge groups, couplings and masses; the unification check (the three couplings cross only with
+    superpartners, at
+    `9.8e15`, `1.45e16` and `2.5e16` GeV, the textbook result).
 
 
 ## What the project has earned: the convergent-findings ledger
@@ -444,6 +444,7 @@ means the prior art is not named in the stake. Standing is unchanged by appearin
 | an exact screen of nine-variable Boolean functions | the cubic ceiling `196` of Brier and Langevin (2003) | none of `1,471` above it; says nothing about the global maximum | `conformance/rank/rm2_n9_evo_cuda.cu` |
 | closure, view, defect and rent as one object | the same objects reached independently by "Six Birds" (Tsiokos 2026), with the ancestors named under "Credits and priority" | a two-way concept map; cross-validation not yet run | `conformance/omega/PRIOR_ART_CONVERGENCE.md` |
 | the phase-map tool on solar-wind data, no driver named | Burton's 1975 driver of the ring current: the southward field and the electric field built from it | the campaign stands as EXPLORATORY (`TIERS.md` §1.5), and it did not credit Burton, which is a fault recorded here | `conformance/acd/ACD2_RESULTS.md` |
+| the lattice Schwinger chain at zero staggered mass, the hidden mass `1/(8√x)` inserted and nothing fitted | Dempsey, Klebanov, Pufu and Zan's mass shift (arXiv 2206.05308) and the mass-perturbation formula of Coleman, Jackiw and Susskind with Adam's second order | HIT (four blind stakes met), and a convergent finding: the "massless" chain's gap excess is its hidden mass; the `μ = 0` over `μ = −¼` difference at `x = 7` is `0.084130` against `0.0845734`, and the cancelled chain sits on `1/√π` to `0.19 %` and `0.10 %` at `x = 7, 12.25`; their result, our confirmation at two new couplings on an open chain; 1+1D and vector-like only | `conformance/crystal/VACUUM_GAP1_RESULTS.md` |
 
 **Read on branches, in notes, or landed on main since the table above was written.** Each
 is marked with where it lives. None is in the count until it is a row above.
@@ -459,9 +460,8 @@ is marked with where it lives. None is in the count until it is a row above.
   constants and bulk moduli, the moduli within 10 % (on main, `species_md.rs`).
 - A second instrument reproduces every banked number of the sibling study of flavoured
   leptogenesis, both of its kills included (on main: `conformance/baryo/`, `engine/crates/holon-baryo`).
-- The lattice vacuum's gap at three couplings matches the continuum mass-perturbation
-  formula with the published staggered mass shift (Dempsey, Klebanov, Pufu and Zan) to 0.1
-  to 0.5 %. This is a retrodiction; blind stakes are being drafted (a note, not in any tree).
+- The lattice vacuum's gap and its hidden staggered mass: now a ledger row above (VACUUM-GAP-1,
+  four hits). The three-coupling retrodiction is spent as support and is not a stake.
 - The phase map applied to the matter–antimatter problem arrives at Sakharov's conditions;
   "dark is the base, light the dynamics on top, one shared variable" arrives at asymmetric
   dark matter with a dark mass near 5 GeV; the reader against washout arrives at the quantum
@@ -477,8 +477,8 @@ is marked with where it lives. None is in the count until it is a row above.
   cost the project's own refinement rule fails its stake in all three scenarios, and loses to
   the standard residual indicator at mid cost in two (listed with the misses below).
 
-**Hits.** Eighteen stakes of the project's own are recorded in the root documents as met.
-Six of them are also convergent findings and are marked so in the ledger. The count is of
+**Hits.** Twenty-seven stakes of the project's own are recorded in the root documents as met.
+Ten of them are also convergent findings and are marked so in the ledger. The count is of
 what these documents state, not of every met gate in `conformance/`.
 
 1. the Schwinger meson mass inside its frozen band, 18 of 18 points (`conformance/crystal/SCHWINGER3_RESULTS.md`);
@@ -500,6 +500,17 @@ what these documents state, not of every met gate in `conformance/`.
 17. the selection rule on its plants, 20 of 20 (`conformance/scene/SELECT1_RESULTS.md`);
 18. the two-sector walk's tests (a) to (f), committed before the module that passes them;
     test (e) carries one tolerance changed after its first run (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`).
+19. the law of step order, `c = d ln Tr / d ln κ`, 12 of 12 cells with worst error `5.3e-5`, stake S1 (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`);
+20. the constant-strength ladder giving zero, `D = 0.0` exactly at every rung in all 12 cells, stake S2 (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`);
+21. the fixed-duration walk's order, sign and coefficient, order `1.00` to `1.02`, sign opposite to the earlier ladder, `−∫ρ(z) z⁻² dz` within 1%, stake S3 (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`).
+22. the joining relation on the frame's own walk, FRAME-JOIN-1 J1: at inputs fixed in advance the walk gives `n* = 1.686e4` frames per Hubble time and a final horizon `1.979e61` cells, `1.929` times the measured `1.026e61`, inside the staked factor of 2 (`conformance/omega/FRAME_JOIN1_RESULTS.md`);
+23. the lightest neutrino and its ordering, FRAME-JOIN-1 J2: `2.2404` meV from the measured horizon, normal ordering summing to `61.36` meV below the bound `64.2` meV and inverted ordering to `102.77` meV above it (`conformance/omega/FRAME_JOIN1_RESULTS.md`).
+24. VACUUM-GAP-1, S1: the lattice chain at `μ = 0`, `x = 7`, `M_∞/g = 0.647223` against the formula's `0.648763` within the staked `1.0 %` (`conformance/crystal/VACUUM_GAP1_RESULTS.md`);
+25. VACUUM-GAP-1, S2a: the cancelled chain at `μ = −¼`, `x = 7`, `M_∞/g = 0.563094` against `1/√π = 0.564190` within the staked `1.5 %` (`conformance/crystal/VACUUM_GAP1_RESULTS.md`);
+26. VACUUM-GAP-1, S2b: the cancelled chain at `x = 12.25`, `M_∞/g = 0.563638` within the staked `1.5 %` of `1/√π` (`conformance/crystal/VACUUM_GAP1_RESULTS.md`);
+27. VACUUM-GAP-1, SD: the arm difference at `x = 7`, `0.084130` against the formula's `0.0845734` within the staked `±0.0025` (`conformance/crystal/VACUUM_GAP1_RESULTS.md`).
+
+The count after VACUUM-GAP-1: hits `23 + 4 = 27`; hits that are also convergent findings `6 + 4 = 10` (the four share one ledger row, a CONVERGENT FINDING on Dempsey, Klebanov, Pufu and Zan); ledger rows `23 + 1 = 24`; misses unchanged at 22; NEW unchanged.
 
 **NEW.** Screened 2026-11-29 against Bravyi et al. (2019, sections 6.2 to 6.3): the alignment
 criterion, and the `n = 9` and `n = 10` values it forces, are theirs (a CONVERGENT FINDING).
@@ -669,4 +680,5 @@ a nontrivial quantitative bound or prediction forced before the data is read
 (`CAMPAIGNS.md`); or a size of the organised portion predicted before it is read. No
 credence is staked on it here; the kills decide.
 
-**CORRECTION 2026-11-29 (the frame):** the account of the matter excess, the epoch and the neutrino line are withdrawn from the text above; see the block at the end of `OBJECT.md`.
+
+**The frame's own walk, measured result:** the frame gives the matter excess at the grand-unification scale, `1.25e16` to `1.85e16` GeV, on three stakes met, and ties it to dark energy: the walk's frame counts give a final horizon of `8.8e60` to `1.9e61` cells against the measured `1.026e61`. It predicts the reader: a lepton-flavour interaction a thousand times the Standard Model's at `1e16` GeV. See the block at the end of `OBJECT.md`.

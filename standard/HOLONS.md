@@ -5,8 +5,9 @@
 | id | name | status | standing | step | stands on | views: consumer (budget) | certificate | answer | declaration sha256 |
 |---|---|---|---|---|---|---|---|---|---|
 | `air` | the air | catalogue | medium | static | nothing | transmittance: holon_draw (1 level); inscatter: holon_draw (1 level) | none | holds | `d37a21633b72e6d1…` |
-| `cosmos.frame` | the universe as a grid of frames | wager | recorded | declared | ladder.cosmic_web (context) | order_difference_fixed_count_ladder: frame_order_statement_fixed_count (0.29 coefficient) | floor, realised, 0.294581 coefficient for frame_order_statement_fixed_count | holds | `470b1afc998572be…` |
-| `cosmos.frame_walk` | the frame's own walk: two step orders on frames of fixed duration | measured | rung | measured | cosmos.frame (context) | order_difference_fixed_duration_walk: predicted_coefficient (0.1 relative) | bound, realised, 0.00478934 relative for predicted_coefficient | holds | `970b42f558a28931…` |
+| `cosmos.frame` | the universe as a grid of frames | wager | recorded | declared | ladder.cosmic_web (context) | order_difference_fixed_count_ladder: frame_order_statement_fixed_count (0.29 coefficient) | floor, realised, 0.294581 coefficient for frame_order_statement_fixed_count | holds | `218e37d2f34c9587…` |
+| `cosmos.frame_join` | the frame's walk joined to dark energy and the neutrino masses | measured | rung | measured | cosmos.frame_walk (context) | joining_ratio_at_fixed_inputs: staked_band (2 relative) | bound, realised, 1.92861 relative for staked_band | holds | `9a2b6beb01e68989…` |
+| `cosmos.frame_walk` | the frame's own walk: two step orders on frames of fixed duration | measured | rung | measured | cosmos.frame (context) | order_difference_fixed_duration_walk: predicted_coefficient (0.1 relative) | bound, realised, 0.00478934 relative for predicted_coefficient | holds | `8b1f07f6047152c3…` |
 | `cosmos.ledger_wager` | the cosmological rung | wager | recorded | declared | nothing | none | none | holds | `f2e84a497aa628ee…` |
 | `ladder.atoms` | hydrogen, atom by atom | simulated | rung | computed | ladder.nucleus (shared_edge) | picture: holon_draw (1 px) | none | holds | `da05498a1b8de9c6…` |
 | `ladder.baryon` | below the nucleus: a baryon on a chain | simulated | rung | computed | ladder.sea (shared_edge) | picture: holon_draw (1 px) | none | holds | `d5713843271c6fc7…` |
@@ -67,7 +68,7 @@
 | `twin.wm_presence` | the twin's layer wm-presence | catalogue | rung | static | nothing | picture: twin_page | none | holds | `4c8e95834171724c…` |
 | `twin.wm_uneven` | the twin's layer wm-uneven | catalogue | rung | static | nothing | picture: twin_page | none | holds | `1baa524a40fb95e7…` |
 
-62 declarations: 9 catalogue, 4 declared, 7 illustration, 16 measured, 24 simulated, 2 wager.
+63 declarations: 9 catalogue, 4 declared, 7 illustration, 17 measured, 24 simulated, 2 wager.
 
 ## Owed
 
@@ -83,11 +84,12 @@
 - `cosmos.frame`: Note 2026-11-29: the first freeze of this declaration (digest 09e552adc735518f505d3a5a14f6c173782dfc58d95df499ffafc579381000a7) labelled the Record's capacity in cells and worded the reversal figures as a rate; they are nats and an amplitude per frame with its coherent period; the measured claim now names its fixed-count ladder. No value changed.
 - `cosmos.frame`: Owed: the net excess at the reader's physical rate, on the fixed-duration walk.
 - `cosmos.frame`: Owed: the cell's size from the horizon entropy per cell of the walk.
-- `cosmos.frame`: To be measured: the joining relation N x n* = 4.883e65 and the lightest neutrino at 2.24 meV, by a staked run named FRAME-JOIN-1 (stake being written); until it is read they are the declared parameters join_relation_product, frames_at_the_epoch, final_horizon_from_walk_low, final_horizon_from_walk_high and lightest_neutrino_mass.
+- `cosmos.frame_join`: Digests of the sources: the schema's reference has no sha256 member, so the declaration's own source paths are not digested here except where the certificate's evidence names them.
+- `cosmos.frame_join`: The consumer's budget of 2 is the stake's own band edge; the realised 1.92861 is the run file's printed digits.
+- `cosmos.frame_join`: The supersymmetric coefficient of the reader (the run uses the Standard Model coefficient 4.83e-3; twice that gives a ratio of 0.745) and the neutrino splittings, read from secondary quotations of NuFIT 6.0.
 - `cosmos.frame_walk`: The washout 50 to 60 stake (running).
 - `cosmos.frame_walk`: Frame counts above 128 at the reference epoch: the walk at n_M = 256 (460800 frames) did not fit the scheduler limit.
 - `cosmos.frame_walk`: A derivation of the reader: a rate of 0.03 to 0.5 of the expansion rate, about a thousand times the Standard Model tau Yukawa at 1e16 GeV.
-- `cosmos.frame_walk`: To be measured: the joining relation and the lightest neutrino, by a staked run named FRAME-JOIN-1 (stake being written).
 - `cosmos.frame_walk`: Digests of the sources: the schema's reference has no sha256 member, so the declaration's own source paths are not digested here except where the certificate's evidence names them.
 - `cosmos.frame_walk`: The consumer's budget of 0.1 is the stake's own S3b tolerance; the realised 0.004789342 is computed from the printed table digits, not printed by the record, which reports 0.1 to 0.5 percent at washout 10 and 0.5 to 1.0 percent at washout 46 (the printed digits give 0.08 percent and 0.48 percent).
 - `cosmos.ledger_wager`: What 'DESI DR3 fires' means: the threshold is not stated anywhere in this repository. Until it is, this kill points at a condition held elsewhere.

@@ -59,6 +59,31 @@ fn main() {
         println!("vacuum_gap1 mode=freefit x={x} mu={mu} sizes={sizes:?} exact_M_over_g={gaps:.8?} fit_M_inf={:.6} continuum={:.6} fit_over_continuum={:.5} loo={:.6}", f.m_inf, mu.abs() / x.sqrt(), f.m_inf / (mu.abs() / x.sqrt()), f.loo);
         return;
     }
+    if a.first().map(String::as_str) == Some("verdict") {
+        // vacuum_gap1 verdict <verdict_file> <rerun_done 0|1> <S1 arm> <S2a arm> <S2b arm>
+        // arm = N:M:conv:overlap:disc1:last_dE1,N:M:conv:overlap:disc1:last_dE1,N:M:conv:overlap:disc1:last_dE1@chi_diff   (conv 1 or 0; M = M/g)
+        // The gate is MET (committed); the plants come from the verdict file. Prints S1, S2a, S2b, SD, the re-run demanded and the branch.
+        use q8_mps::campaign::{arm_check, verdict, Arm, Point};
+        let text = std::fs::read_to_string(&a[1]).expect("verdict file");
+        let fired = |s: &str| text.lines().any(|l| l.trim() == s);
+        let rerun_done = a[2] == "1";
+        let arm = |s: &str, x: f64| -> Arm {
+            let (pts, chi) = s.split_once('@').expect("arm@chi_diff");
+            let points = pts.split(',').map(|p| {
+                let f: Vec<&str> = p.split(':').collect();
+                Point { n: f[0].parse().expect("N"), m: f[1].parse().expect("M"), conv: f[2] == "1", overlap: f[3].parse().expect("overlap"), disc1: f[4].parse().expect("disc1"), last_de1: f[5].parse().expect("last_dE1") }
+            }).collect();
+            Arm { x, points, chi_diff: chi.parse().expect("chi_diff") }
+        };
+        let (s1, s2a, s2b) = (arm(&a[3], 7.0), arm(&a[4], 7.0), arm(&a[5], 12.25));
+        for (name, ar) in [("S1", &s1), ("S2a", &s2a), ("S2b", &s2b)] {
+            let c = arm_check(ar);
+            println!("vacuum_gap1 mode=verdict arm={name} M_inf={:.6} loo={:.6} c_over_cbox={:.3} chi_diff={:.1e} void=[{}]", c.fit.m_inf, c.fit.loo, c.c_over_cbox, ar.chi_diff, c.void_reason);
+        }
+        let v = verdict(true, fired("P12 FIRE"), fired("P3 FIRE"), &s1, &s2a, &s2b, rerun_done);
+        println!("vacuum_gap1 mode=verdict S1={:?} S2a={:?} S2b={:?} SD={:?} D={:.6} rerun={:?} branch={}", v.s1, v.s2a, v.s2b, v.sd, v.d, v.rerun, v.branch);
+        return;
+    }
     if a.first().map(String::as_str) == Some("plants") {
         // vacuum_gap1 plants x N1,N2,N3 Mm1,Mm2,Mm3 M01,M02,M03 Mp1,Mp2,Mp3 [verdict_file]
         // P1 and P2 at x = 49 from the lattice M/g at mu = -1/4, 0, +1/4; appends "P12 FIRE" or "P12 SILENT" to the file.
@@ -107,17 +132,12 @@ fn main() {
     let sweeps: usize = a.get(7).map(|v| v.parse().expect("sweeps")).unwrap_or(14);
     let delta: f64 = a.get(8).map(|v| v.parse().expect("delta")).unwrap_or(0.02);
 
-    let banked = [4.0, 9.0, 16.0].contains(&x) && mu == 0.0 && alpha == 0.0 && coulomb == 1.0 && mode == "gap";
-    if (1.5..=25.0).contains(&x) && !banked {
-        // Staked runs: only the draft's run list (q8_mps::campaign::staked_run_allowed), and only when
-        // VG1_STAKED_RUN=1 AND the file named by VG1_PLANTS_VERDICT holds both "P12 FIRE" and "P3 FIRE".
-        let verdicts = std::env::var("VG1_PLANTS_VERDICT").ok().and_then(|f| std::fs::read_to_string(f).ok()).unwrap_or_default();
-        let fired = verdicts.lines().any(|l| l.trim() == "P12 FIRE") && verdicts.lines().any(|l| l.trim() == "P3 FIRE");
-        let listed = q8_mps::campaign::staked_run_allowed(mode, n, x, mu, alpha, chi, coulomb);
-        if std::env::var("VG1_STAKED_RUN").as_deref() != Ok("1") || !fired || !listed {
-            eprintln!("REFUSED: x = {x} is inside the reserved region 1.5 <= x <= 25; it is not a banked gate point, and it is not on the staked run list with both plants fired (VG1_STAKED_RUN=1, VG1_PLANTS_VERDICT file with P12 FIRE and P3 FIRE)");
-            std::process::exit(3);
-        }
+    // The reserve guard (q8_mps::campaign::guard_admits, unit-tested for every combination): before anything is built.
+    let run = q8_mps::campaign::Run { mode, n, x, mu, alpha, chi, coulomb, sweeps };
+    let verdict_text = std::env::var("VG1_PLANTS_VERDICT").ok().and_then(|f| std::fs::read_to_string(f).ok()).unwrap_or_default();
+    if !q8_mps::campaign::guard_admits(std::env::var("VG1_STAKED_RUN").ok().as_deref(), &verdict_text, &run) {
+        eprintln!("REFUSED: x = {x} is inside the reserved region 1.5 <= x <= 25; it is not a banked gate point, and it is not on the staked run list with both plants fired (VG1_STAKED_RUN=1, VG1_PLANTS_VERDICT file with P12 FIRE and P3 FIRE)");
+        std::process::exit(3);
     }
 
     let mut s = Schwinger::new(n, x, vec![]).with_mu(mu).with_alpha(alpha);

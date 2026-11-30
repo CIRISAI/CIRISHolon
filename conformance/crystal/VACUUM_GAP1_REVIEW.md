@@ -229,3 +229,164 @@ audit tools, reconcile the text), M1 (licence in units of the excess), M2 (stake
 the O(m^3) and artefact budget and the series truncated; replace "UNVERIFIED" with the eq. (6) derivation), M4 (PBC derivation,
 OBC evidence), M6 (bar source), M7 (S3 prediction, guard, bar and floor sources, drop the python_abandoned cell), M8 (chi check
 at the largest size), M9 (whitelisting guard), M10 (branch wording), M11 (credits), and the reviewed text committed before the freeze.
+
+---
+
+# Second pass, 2026-11-30: draft 2 (`22d49c7`, head `430b875`)
+
+Same reader, same blinding: nothing at 1.5 <= x <= 25 read except the three banked gate points; x = 7 and 12.25 unread. Read
+this pass: the draft, `rust_runs/{plants_verdict,plants_fits,plants_sched}.log` (x = 49 only), `README.md`,
+`engine/crates/q8-mps/src/campaign.rs`, `examples/vacuum_gap1.rs`, `tests/vacuum_gap_plants.rs`. Nothing built or run. My own
+arithmetic below uses only closed forms and the x = 49 plant readings.
+
+## A. First-pass items
+
+| item | status | note |
+|---|---|---|
+| B1 token, plant definitions, engine verdicts | FIXED | `<<PLANTS>>` gone; my own box-law fits of the x = 49 chains reproduce the engine lines to six digits (0.566002, 0.597765, 0.629638; P2 0.031763; P1 0.063636) |
+| B1 P3 re-specified, silent case branched | FIXED, with a wording error | see C |
+| B1 P2b / P2c / P4 | FIXED | P2b and P4 removed; P2c, P2d defined |
+| B1 S3 plants | FIXED by deferral | see E |
+| B2 VOID outcome and validity rule | FIXED WRONGLY (branches) | the rule is good; branches v3 and v4 are mis-ordered, see D |
+| B3 audit tools | FIXED as text; output not in the file | §9 asserts PASSED and ADMITTED; the raw output is not committed. Commit it beside the draft (a one-line file in `rust_runs/`) |
+| M1 licence in units of the excess | FIXED | 7.7 %, 10 %, 3 % all recompute |
+| M2 arm difference | FIXED | SD staked, see B |
+| M3 truncation, coefficient | FIXED | one wording error: "`9 x 10^-4` at most" (SD provenance, §6) is an order-one estimate (cubic coefficient of order one), not a bound; say "of order" |
+| M4 periodic derivation, open-chain evidence | FIXED | |
+| M5 convention | FIXED | matches my derivation |
+| M6 S2 bar | FIXED | kept wide on purpose and said so |
+| M7 S3 | FIXED by deferral | |
+| M8 chi check at the largest size | FIXED | bar's source given; the x = 49 comparison is only 0.00033 at N = 98 |
+| M9 guard | FIXED, partly | whitelist, tested as a pure function; see F |
+| M10 branch wording | FIXED | r7, r12, (a) read correctly |
+| M11 credits | FIXED | |
+| N1, N2, N3, N6, N7, N8, N9 | FIXED | |
+| N4 provenance | PARTLY, acceptable with one added sentence | see G |
+| N5 engine band tests | PARTLY, REQUIRED | see G |
+
+## B. SD (the arm difference)
+
+**Prediction, recomputed.** At mu = -1/4 the shifted mass is zero, so the formula gives exactly 1/sqrt(pi) and
+D = e^gamma m_h + 0.1907 m_h^2 with m_h = 1/(8 sqrt 7) = 0.0472456: 0.0841478 + 0.0004257 = 0.0845734 (the draft's value).
+From eq. (6) kept as the square root (M^2 series, no re-expansion): 0.0845179, 5.5e-5 lower, inside the budget. The two-term
+form is what the draft states and it states the difference. Correct.
+
+**Bar, term by term.** +-0.0025 = 4e-4 (two leave-one-out errors, 2e-4 each) + 6e-4 (two chi errors, 3e-4 each) + 1.5e-3 (0.23 %
+of 0.649). Provenance: the first two are the largest values measured at the x = 49 plants (loo 2.0e-4, 1.9e-4, 1.7e-4 reproduce
+from the logs; chi 3.3e-4 at N = 98, 0.63583 against 0.63550) and the gate (loo <= 1.5e-4), taken as upper bounds at x = 7; the third
+is the gate's formula-over-lattice residual times x (1.63, 1.61, 1.25 percent: reproduces) divided by 7. Nothing in it is read at
+x = 7; all of it is read on the carrier at x = 4, 9, 16, 49. The sum 2.5e-3 is 2.96 % of D. Not on a cell edge: the
+nearest table cell (0.0833 to 0.0859) is 1.23e-3 and 1.17e-3 inside the bar, margin stated 1e-3. Separation is real: half, double
+and no-shift rivals sit at 0.040 to 0.046, 0.165 to 0.173, 0.000 to 0.010; a 10 % error in the slope (0.0761 or 0.0930) falls outside.
+
+**What I would still change.**
+- *The budget's assumptions are not validity conditions.* The budget takes loo <= 2e-4 and chi error <= 3e-4 per arm, but the
+  VOID rule lets a reading with loo up to 0.002 stand (it is "the largest stake margin", set for S2) and the chi check passes at
+  1e-4. A reading with loo 1.5e-3 on each arm is valid by section 3 and breaks SD's own budget. Required: SD (and S1, S2) are VOID
+  also if either arm's loo exceeds 4e-4 (twice the budget term), so that the bar holds on every reading that is graded.
+- *Both arms at one chi.* The re-run rules are "once per stake". If S1 is re-run at chi = 48 and S2a is not, D mixes chi and the
+  shared-bias cancellation the bar relies on is lost. Required: any re-run of one arm re-runs both, and SD is read from the two
+  fits at the same chi.
+- *The bar looks conservative, not tight, against its own calibration.* At x = 49 the same difference missed the formula by
+  1.0e-4 (0.3 %); the same budget formula at x = 49 (loo 3.9e-4 observed against 4e-4 budgeted, chi 3.3e-4 once, allowance
+  1.6 %/49 of 0.596 = 1.9e-4) gives about 1.2e-3, twelve times the observed miss. So SD's 3 % is a safe bar, not a sharp one; that is
+  acceptable (it still separates a 10 % slope error), and section 10.1's worry that the bar is too tight is, on the plants, the
+  wrong way round. Say so.
+- *P2d is a calibration, not a plant of SD's rule.* Its window is P2's (+-0.002 at x = 49), not SD's budget scaled to x = 49. The
+  draft now calls P1 and P2 "SD's calibration", which is accurate; make the block's "P2d" plant say the same.
+
+## C. P3 and its changed sizes
+
+Verdict lines: `mode=p3 x=49 mu=4 sizes=[44, 56, 72] ... worst_size_deviation=0.00006 fit_deviation=0.00009 bar=0.003 -> FIRES`. My
+recomputation from `plants_sched.log` (chi = 48 values 0.75183627, 0.68946130, 0.64600100) against the closed form
+0.7518335, 0.6894505, 0.6459623: relative deviations 3.6e-6, 1.6e-5, 6.0e-5; fits 0.584019 against 0.583966, 9.1e-5. Reproduces.
+
+**Is the change of sizes a bar set from the read? No, on the numbers; the text is wrong about its own timing.** The N = 90 reading
+(conv1 = false, 661 s) was dropped by the draft's validity rule, and N = 44 added fresh. Even if the unconverged N = 90 point is
+kept, with the original sizes 56, 72, 90: worst size deviation 1.7e-4 (at N = 90, 0.62053 against 0.62042), fit deviation 2.5e-4
+(0.577503 against 0.577357); both are well inside 0.3 %. So P3 fires under either specification and under any choice of
+three of the four sizes; the bar (0.3 %) was not touched. Harmless as a verdict. But section 5 says "RE-SPECIFIED twice, both
+before any reading it governs" and, two sentences on, that the second was "typed after seeing those three readings (disclosed)":
+the two statements contradict. Delete "both before any reading it governs" and add the sentence above (the verdict is the same on
+every three-size choice including the invalid point).
+
+**What P3 does not do.** Its bar (0.3 %) is the gate's and is 50 times looser than what it read (6e-5, 9e-5); the stakes' own budget
+carries chi errors of 3e-4. It runs at chi = 48, sizes 44 to 72 (k = 6.3 to 10.3 at x = 49), Coulomb off, so it validates the
+extrapolation arithmetic on a closed form and says nothing about chi = 32 at the stakes' sizes; that is the job of the chi checks at
+the largest size. In the block P3 is attached to S1, which it does not exercise; label it "extrapolation plant, all stakes". Say
+in section 5 that it tests the fit and the pipeline, not the stakes' chi.
+
+## D. Branches
+
+Enumeration with the declared outcome space G0 (2) x P12 (2) x P3 (2) x S1, S2a, S2b, SD (3 each = 81): first match e1, e2, e3
+cover every G0-fail, P12-silent or P3-silent outcome; v1 to v4 every remaining outcome with a VOID; r7, r12, d, s the BETWEEN
+combinations of the rest; (a) the all-MET point. First-match covers all 3^4 x 8 outcomes exactly once: the table is exhaustive
+and the branches are disjoint under first-match.
+
+Two defects, one of them real.
+- **v3 and v4 are mis-ordered, and one is dead.** SD is "read from the S1 and S2a fits", so SD is VOID whenever S1 or S2a is.
+  First-match lists v1 (S2a VOID), v2, v3 (SD VOID) before v4 (S1 VOID). An S1 VOID reading therefore always also has SD VOID and
+  lands in v3, never v4; v4 is unreachable as written, and v3 means "S1 or S2a is void" while its text says SD. Fix: either give SD
+  its own VOID condition (the B bullets above) and list the branches by cause, or merge into "v-arm: S1 or S2a VOID, therefore SD
+  VOID", keeping v2 separate.
+- **A VOID swallows a miss elsewhere.** S2a VOID with S2b BETWEEN reports v1 only; the BETWEEN at x = 12.25 appears in no
+  sentence. Add to every v branch: "the other stakes are reported as read, individually".
+
+## E. S3 deferred: does anything depend on it?
+
+Searched the text. S3 appears in section 6 (the deferral and its reasons), section 8's "does not license screening", section 10
+point 3 and the section 11 table. The claim, the branches, the block (no S3 stake, no P4), the run list (no `response`) and the whitelist
+(`response` refused, tested) carry nothing of it. Nothing else depends on it. The title and the first sentence of section 1 do not
+mention screening. Clean.
+
+## F. The guard
+
+`campaign::staked_run_allowed` is correct for what it checks (mode gap, alpha = 0, Coulomb on, chi 32 or 48, x and mu and N exactly on
+the three listed rows; x = 12.25 at mu = 0 refused; response refused; the unit tests cover each refusal listed). It is not what the
+draft says in four respects.
+1. **Sweeps are not pinned.** The run list says 14 sweeps; the whitelist ignores argument 7, so `... 32 1 3` is admitted and
+   gives a worse reading. Pin `sweeps == 14` (and alpha and delta are fine).
+2. **The verdict file is honour-based.** The guard reads two strings, `P12 FIRE` and `P3 FIRE`, from any file named by the
+   environment; `echo` writes them. The committed `plants_verdict.log` already holds both. That protects the executor from an
+   accident, not from a shortcut, and the draft should say so. Cheap hardening: have the `plants` and `p3` modes write the verdict
+   with the commit and the sizes and readings' fit lines; the guard then requires them to be present. Not required.
+3. **The refusal path is never exercised by a test.** The unit tests cover the pure function; the process-level conditions
+   (`VG1_STAKED_RUN` unset, verdict file missing, only one of the two strings, listed run) live in `main` and run only on a real
+   call, and a real admitted call is a staked read. Required before the freeze, and free of any unblinding: (i) move the condition into
+   `campaign` as `guard_admits(env_flag, verdict_text, run)` and unit-test every combination, including "listed run, flag set, one
+   plant string missing: refuse"; (ii) one integration test that executes the built example on a REFUSED point (x = 7, no flag),
+   asserts exit code 3 and the stderr text, and that the process computes nothing (the refusal precedes the Schwinger build, as it
+   does). Admission is tested only through the pure function, never by running a point. The gate points at x = 4, 9, 16 bypass the
+   guard for any N, chi and sweeps; that is the intended calibration allowance and should be a stated sentence.
+4. **A run killed at the scheduler limit has no rule.** The plants had one (rc -9 at 600 s) and one point ran 661 s unconverged; the
+   stakes at chi = 48, N = 126 (x = 12.25) cost about 4 times the x = 16, N = 80 gate check (92 s), near the limit on a loaded box.
+   Add: a run with no result line is not a reading; it is re-run once with a longer declared limit; the same arguments, the same chi.
+
+## G. N4 and N5
+
+- **N4, commit at the head of each log: acceptable, with one added sentence.** I checked that the numerical code did not move
+  between the commit that carries the gate and plant readings and the frozen head: `git diff --stat 978d9e1 HEAD -- engine/` shows only
+  the example, `campaign.rs`, `lib.rs` and the plants test; `gap.rs`, `schwinger.rs`, `extrapolate.rs`, `dmrg.rs` and the other
+  numerical sources are byte-identical. Say that in section 3 (it is what makes the gate and plant lines evidence for the frozen
+  instrument). The `[typed]` pilot lines are disclosed and graded by nothing.
+- **N5, band tests by hand: required, for the three stakes and the branch.** The reasons are the branch table's own: the verdict
+  now involves a difference, three band tests, the re-run conditions (loo, chi check, c/c_box, the contradiction rule) and a
+  first-match over 3^4 outcomes; that is where a hand error enters, and the Rust-only rule applies to the analysis. Add a `verdict`
+  mode that takes the fit lines (or the 12 gap lines) and prints S1, S2a, S2b, SD, each VOID, MET or BETWEEN, the re-run it demands,
+  and the branch id; test it against every cell of the section 6 table and against the plants' readings. It is about forty lines
+  on `campaign.rs`. Without it the one non-Rust step is the one that decides.
+
+## H. Minor
+
+- Block plants map to stakes loosely: block P1 is a level (0.628043, window 0.60 to 0.66) where the prose P1 is a difference; P3 is
+  tied to S1. The audit tool passes them. Relabel, or state in section 9 that the block's plants are the audit's paper values for
+  the nearest stake, and the prose rules govern.
+- Paper value of P2: the spec and the prose say 0.031865, the engine prints 0.031866 (`formula_mass`). Cosmetic; make one number.
+
+## Verdict
+
+**FREEZE AFTER**: (1) the guard: pin sweeps, move the condition into a tested pure function, add the process-level refusal test, say the
+verdict file is honour-based, add the killed-run rule (F1 to F4); (2) SD: loo and chi assumptions as validity conditions, both arms at one
+chi on any re-run, "of order" for the O(m^3) estimate (B); (3) branches: repair v3 and v4, add "others reported as read" (D); (4) P3
+section: remove the contradictory sentence, add the either-specification fact and what P3 does not test, relabel its block plant (C, H); (5) a
+`verdict` engine mode with tests (G); (6) commit the audit tools' raw output and add the byte-identity sentence (A, G).

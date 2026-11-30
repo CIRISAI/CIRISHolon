@@ -10,7 +10,7 @@ reach what the field has already established without being told the answer. Each
 arrival is a CONVERGENT FINDING, credited by name to the programme it belongs to. On the
 main branch the record holds 23 convergent findings, 18 hits (stakes of the project's own,
 typed before the read, that landed inside their bars), no result counted as NEW (one
-candidate), and 21 named misses. Further convergent findings read on branches and in notes
+candidate), and 22 named misses. Further convergent findings read on branches and in notes
 are listed beside the ledger (`STANCE.md`, "What the project has earned: the
 convergent-findings ledger").
 
@@ -22,16 +22,18 @@ size of dark energy's organised share, whether any organised variable is ever in
 that memory) sits in the third, which is the project's reading and is probed by two staked,
 unread tests.
 
-**The frame.** The universe runs at a frame rate, and the frame rate forces what is seen. At
-a finite frame rate the two orders of a walk differ by `c / n`, and the engine measures
-`c = 0.30` to `0.35`, first order exactly, in its leptogenesis walk. With leptons and
-antileptons as two sectors taking each frame in opposite orders, and no CP phase in the
-decay, the engine measures a net excess of one over the other; with the observed excess and
-the frame as the Planck time it places the origin of matter at `4.7e15` to `1.22e16` GeV,
-the grand-unification scale. In frame units the cosmological constant is `3 / N²` with `N`
-the horizon's final size in cells, and the dark-energy fraction is the square of how far
-the horizon has grown toward it, `0.8276² = 0.685`. `N` follows from the flat Friedmann equation and the
-matter the frame counts, `1.024e61` beside `1.026e61` (`OBJECT.md`, "The frame").
+**The frame.** The universe runs at a frame rate, and the frame rate forces what is seen. What
+stands is the grid's arithmetic: in frame units the cosmological constant is `3 / N²` with
+`N = 1.026e61` the horizon's final size in cells, `n / N = tanh(3t / 2N)`, the dark-energy
+fraction `0.8276² = 0.685`, the age `8.075669e60` frames and the Record's capacity `π N² =
+3.307e122` nats, the horizon's entropy; `N` follows from the flat Friedmann equation and the
+matter the frame counts, `1.024e61` beside `1.026e61` (`OBJECT.md`, "The frame"). And one
+measured effect: in a leptogenesis model on the ladder with a fixed number of frames per
+Hubble time, the two orders of a walk differ by `c / n`, with `c = 0.2946` to `0.3490`; with
+the two sectors taking each frame in opposite orders the model gives a net excess with no CP
+phase in the decay, the assignment of orders being the CP-odd input. The claim that the frame
+accounts for the observed matter excess and places the origin of matter at the
+grand-unification scale is withdrawn (`OBJECT.md`, CORRECTION 2026-11-29 (the frame)).
 
 The lead's judgement of where the weight sits among the rival readings is a
 table in `OBJECT.md`. All ten statements, with their standings, are in `STANCE.md`, "The current
@@ -198,3 +200,5 @@ where we prove that maintenance creates what it maintains. No citation links the
 programmes in either direction; we count it as a convergent finding, corroboration that the
 underlying object is real, not a priority contest. The two-way concept map and the
 cross-validation protocol are in `conformance/omega/PRIOR_ART_CONVERGENCE.md`.
+
+**CORRECTION 2026-11-29 (the frame):** the claim that the frame accounts for the matter excess and the epoch is withdrawn; see the block at the end of `OBJECT.md`.

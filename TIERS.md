@@ -174,7 +174,7 @@ engine's quantum virtual machine; MPS is a matrix-product state; `n` is the qubi
 | **cross-view check, `n > 20`** | independent sum, MPS and Pauli-propagation runs where no dense referee exists | `\|a_A − a_B\| ≤ ε_A + ε_B + 10⁻¹²`. It certifies single-view kernels and certificates, not a shared front end: a planted shared-parser fault was caught `0/20` by the cross-check and `3/20` by the dense referee | MEASURED (`QVM_XCHECK1_RESULTS.md`: `60/60` closed, `41/60` with real truncation, `0/60` violations, planted single-view faults caught `20/20`; three-way in `QVM_XCHECK2_RESULTS.md`) |
 | **exact stabilizer fidelity** | exact integer transforms over all stabilizer states, no floating point | an exact rational `F_stab(ψ)` | MEASURED (`STABFID1_RESULTS.md`, `STABFID2_RESULTS.md`: CPU `n = 1..5` in `0.19 s`; one RTX 4090 `n = 6` in `3.0 ms`, `n = 7` in `0.957 s`, exact `81/256`, a planted GPU fault convicted). For REAL flat-amplitude states the exact reduction reaches `n = 8` (`81/256`), `n = 9` (`729/4096`) and `n = 10` (`1/4`) (`STABFID3_RESULTS.md` for `n = 8`; `n = 9`, `|CCZ>^{⊗3}`, `F = 729/4096 = (9/16)^3`, certified witness, branch B9-2, and `n = 10`, `|K_5^(3)>^{⊗2}`, `F = 1/4 = (1/2)^2`, multiplicative, certified `k = 8` witness, branch B10-3, are banked in `STABFID45_PREREG.md` + `STABFID45_AMENDMENT_1.md` + `STABFID45_AMENDMENT_2.md`, `STABFID45_RESULTS.md` and the Rust verifier of record `STABFID45_RUST_RESULTS.md` (`engine/crates/holon/src/stabfid.rs`, agreeing with the first Python run on every gate); the single copy is `F(K_5^(3)) = 1/2` by two exhaustive methods, `25/64` being only its full-support `k = 5` sector value; the planted GPU fault is convicted at `n = 6, 9, 10`; at `n = 10` the quotient check and the `k = 7` Cauchy-Schwarz check are sampled, not exhaustive, the upper bound resting also on the alignment route (`K_5^(3)` ALIGNED)) |
 | **stabilizer alignment** | exact 128-bit integer arithmetic over all stabilizer projectors (`conformance/rank/stab_align_exact.cpp`, `STAB_ALIGN_PREREG.md`) | none: a computer-assisted proof | PROVED BY EXACT COMPUTATION: every real 4-qubit Boolean phase state, and every real cubic (CCZ-type) phase state on at most 6 qubits, is stabilizer-aligned; by the theorem of Bravyi et al. (arXiv:1808.00128) stabilizer fidelity is then multiplicative over tensor products of these states. Checked independently by dense matrices at `n ≤ 4` and by a second verifier at `n = 4, 5`. The 7-qubit cubic orbits are not done |
-| the stabilizer rank of `\|H⟩^⊗7` | none | an open cell, `6 ≤ χ ≤ 9` (`χ` the rank): no six-term witness in 30.4 h; no 3+3 or 2+4 split; a second class of six-copy decompositions found | OPEN (`QVM_RANK1_RESULTS.md`) |
+| the stabilizer rank of `\|H⟩^⊗7` | none | an open cell, `8 ≤ χ ≤ 9` (`χ` the rank) since the lower bound `χ ≥ 8` in `unitaryfoundation/stabrank` (merged 2026-11-26), which implies this programme's own exclusions (no six-term witness in 30.4 h; no 3+3 or 2+4 split): a CONVERGENT FINDING; further rank-6 decompositions of six copies found, their equivalence to the known witness not yet tested | OPEN (`QVM_RANK1_RESULTS.md`, which read `6 ≤ χ ≤ 9` in September) |
 
 Three smaller readings sit beside this table at their own strength. Multiplicativity sweeps
 on pairs of states of at most three qubits each (`conformance/rank/stabfid_mult_weighted.py`,
@@ -264,10 +264,12 @@ the two portions are these: the static portion is the fixed number `N`, and the 
 portion is how much of the Record's capacity, `π N² = 3.307e122` (a convergent finding with
 Gibbons and Hawking), is written. `N` follows from the flat Friedmann equation and the matter
 the frame counts: `1.024e61` and a dark-energy fraction of `0.6876`, beside `1.026e61` and
-`0.685`. The epoch the two-sector walk gives from the matter excess at the atmospheric
-neutrino mass scale, `5.8e4` frames per Hubble time and `1.22e16` GeV, stands beside the one
-the seesaw relation with this constant gives, `4.76e4` frames and `1.35e16` GeV. What remains to calculate is one number, where the present frame sits against the
-end, `3 t0 / 2N = 1.180` (`OBJECT.md`, "The frame"; `conformance/omega/DERIVE_N_NOTE.md`).
+`0.685`. The age is `8.075669e60` frames and `n / N = tanh(3t / 2N)`, with `3 t0 / 2N = 1.180`;
+from now the horizon reaches `0.90` of its final size in `1.9946e60` frames (`3.41` Gyr) and
+`0.99` in `1.0028e61` frames (`17.13` Gyr) (`conformance/omega/FRAME_SUMMARY.txt`). The epoch
+that an earlier version of this paragraph took from the matter excess and the seesaw relation
+is withdrawn (`OBJECT.md`, CORRECTION 2026-11-29 (the frame)); where the present frame sits
+against the end is an input (`OBJECT.md`, "The frame"; `conformance/omega/DERIVE_N_NOTE.md`).
 
 **Status.** WAGER, with no instrument. There is no live test on the background expansion.
 The perturbation channel (a portion that clumps with galaxies or avoids them changes the
@@ -312,3 +314,5 @@ sibling repository: a transcription error in the microwave background's entropy 
 | the selection rule | a blind pass on an unread carrier. What exists: the rule in compression form separates planted coupled summaries from planted decoupled ones `20/20` (`conformance/scene/SELECT1_RESULTS.md`); as an allocator against a geometric box it lost on a uniform lattice and beat the box at `6/6` budgets (`2.0 ×` lower mean error) on a heterogeneous one while missing its staked bars (`conformance/scene/SELECT1_HETERO_RESULTS.md`) | a frozen stake on an unread carrier; a sweep over several consumers on the reasoning traces |
 | every "carried" above | a realised cost beside the price, where an intervention exists | the renderer's frame first: remove the summary, read the frame |
 | the generated scene | a certificate end to end: section law, a frozen reference, the joint a named consumer reads | `OBJECT.md` "The scene certificate"; none exists |
+
+**CORRECTION 2026-11-29 (the frame):** the epoch the lambda-function paragraph once took from the matter excess is withdrawn; see the block at the end of `OBJECT.md`.

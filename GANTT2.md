@@ -1953,6 +1953,55 @@ one pricing note. Records cited.*
   (approved); the QVM's corrections after the lead's read.
 
 
+## CORRECTION 2026-11-29: three labels of `cosmos.frame`, no value changed
+
+The first freeze of `standard/registry/cosmos.frame.json` (declaration digest
+`09e552adc735518f505d3a5a14f6c173782dfc58d95df499ffafc579381000a7`) carried three wrong labels.
+(1) The Record's capacity `π N² = 3.307262e122` was labelled in cells; it is in nats, the
+horizon's entropy, a quarter of the horizon's area `4 π N²` in cell areas (the engine's
+`frame_summary` printed the unit, and `Summary.capacity_cells` named it). (2) The reversal
+figures were worded as a rate; they are the reversal amplitude per frame, `m / M_Planck`, and
+its coherent period in frames, not a probability or a rate of events. (3) The measured claim,
+the coefficient's maximum `0.294581`, was measured on the walk with a fixed count of frames per
+Hubble time (`edges_geo(n, 0)`: the frame width proportional to the age), not on a frame of one
+Planck time; its view and consumer now say so, which makes it a different claim key. The
+fixed-duration walk is owed (branch `baryo/const-tau-walk`), with no value predicted here.
+The plain text also now says what is put in: no CP phase; the two sectors are assigned opposite
+step orders (the CPT-consistent pairing), and which sector takes which order.
+
+## 2026-11-29 (docs truth pass): results on main that no root document named
+
+Each line is a results file on the main branch that `README.md`, `TIERS.md`, `STANCE.md`, `OBJECT.md`, `PRIOR_ART.md`, `GANTT.md`, `GANTT3.md` and `GANTT4`-`GANTT7` named nowhere (the caveat audit of 2026-11-29). The verdict quoted is the record's own; nothing here is a new reading.
+
+- `conformance/rank/STABFID45_RESULTS.md` (banking campaign, both values seen before; preregistered, planted): `n = 9` exact `729/4096`, branch B9-2, a confirmation of a value the multiplicativity theorem already proves; `n = 10` exact `1/4`, branch B10-3, multiplicative, witnessed from below and supported from above by the exhaustive search and the alignment route; the `n = 10` quotient and the `k = 7` Cauchy-Schwarz test are sampled.
+- `conformance/rank/STABFID45_RUST_RESULTS.md`: the Rust verifier of record (`engine/crates/holon/src/stabfid.rs`) agrees with run 1 on every gate, no disagreement; the single-copy check is one method (A), method B stays Python run 1.
+- `conformance/baryo/BARYO_REPRO0_RESULTS.md`: run 1 outcome (U) UNDETERMINED (verdict-determining numbers VOID); run 2 under Amendment 1 outcome (V) REPRODUCED, 0 mismatches, 0 VOID; T5's own verdict is unchanged ("adds nothing to its size").
+- `conformance/scene/DEVICEGEN1_RESULTS.md` (2026-11-12): branch (a), the generator ships with its cells; stake S7 MET (a rival drawing each kind alone reaches a clustering of 1.38 where the survey has 2.85).
+- `conformance/scene/DEVICES0_RESULTS.md` (2026-11-11): branch (a); one smartphone per adult, not per person; a device table fitted in 2020 fails in 2024; one twin census refused, two certified for the US.
+- `conformance/scene/HOUSEGEN1_RESULTS.md` (2026-11-11): neither branch of the freeze; the generator ships with one certified verdict and the rest unresolved; it beats the rule it replaces at every grain, and real tiles vary two to twelve times more than its draws; S1 on unseen tiles neither met nor killed.
+- `conformance/scene/HOUSEHOLD0_RESULTS.md` (2026-11-11): branch (a); the first scene certificate verdicts: the twin's household rule is certified on households per leaf and refused on composition.
+- `conformance/scene/HOUSEHOLD0_DE_RESULTS.md` (2026-11-11): branch (a); the twin's household rule is refused on both consumers and refitting its two numbers does not rescue it.
+- `conformance/scene/PRESENCE0_RESULTS.md` (2026-11-11): branch (a); people are awake 15 hours a day, not 20; the two transfer stakes are untestable at this budget.
+- `conformance/scene/PRESENCEGEN1_RESULTS.md` (2026-11-12): branch (e), the gate failed and nothing ships; the stakes were not read and 2024 was not opened.
+- `conformance/scene/PRESENCEGEN2_RESULTS.md` (2026-11-12): the gate passed and 2024 is scored; the chain with one bit is within budget and the frame earns nothing over it; both generators ship with their verdicts; the frozen branches named two different things to ship, recorded as a fault.
+- `conformance/scene/TIES0_RESULTS.md` (2026-11-11): branch (a); a law fitted between areas does NOT predict ties within one (KILLED), so the share within a kilometre has no licence.
+- `conformance/scene/TIES1_RESULTS.md` (2026-11-11): branch (a); a quarter of a person's closest ties live in the same house and three quarters within 50 miles; near ties are seven times more concentrated than a distance law on even ground allows.
+- `conformance/scene/UNEVEN0_RESULTS.md` (2026-11-11): branch (a); a reading of the reference's own structure within a cell, not a certificate; both stakes met by a wide margin.
+- `conformance/scene/APPEARANCE0_RESULTS.md` (2026-11-12): branch (a); three grids written, 6 of 6 plants pass.
+- `conformance/scene/CONNECT0_RESULTS.md` (2026-11-12): one table of six written (ACS 2024, B28002 by state, branch (a)); the record lists the rest by branch.
+- `conformance/scene/GRID1_RESULTS.md` (2026-11-12): branch (a), merged as version 3; R1 met (20 of 21 rows within 2 % or 1 g); S2 killed (life-cycle is not reliably the higher figure across sources).
+- `conformance/scene/GRID1A_RESULTS.md` (2026-11-12): branch (a); version 4 written, 8 of 8 plants pass, R2 met (700 of 700 rows equal).
+- `conformance/scene/MESH0_RESULTS.md` (2026-11-12): branch (a1); two phones deliver 0.86 of messages at once and 0.98 within 12 hours; every count is unresolved and no reading says a mesh works.
+- `conformance/scene/REGION0_RESULTS.md` (2026-11-12): branch (a); three grids written, 8 of 8 plants pass.
+- `conformance/atomworld/MIXTURES1_RESULTS.md` (2026-09-01): B1, C1 HOLD, all four plants CAUGHT; E2 and P1 branch (b) (HCl modal in 0 of 8 seeds, both controls pass); D1 NOT ADMITTED (the sweeps do not converge); R2 OWED.
+- `conformance/atomworld/CARRIER_V2_RESULTS.md` (2026-09-02): G1 to G7 PASS, G7 (nine of nine plants fire) at the cost of two defects found in the reader.
+- `conformance/atomworld/CRYO_HO_RESULTS.md` (2026-09-02): the model's H2-H2 interaction has no well deeper than the staked `1.0e-5` Ha (no liquid hydrogen); one O12 aggregate at every rung (not liquid oxygen); the fragment-local expansion never converges on the metallic-hydrogen scene; two of four plants did not fire and both voids stand.
+- `conformance/qasm/upstream/QASM1_RESULTS.md` (2026-09-01): CONFIDENCE, seven of seven, against external exact ground truth.
+- `conformance/qasm/upstream/QASM2_RESULTS.md` (2026-09-01): CONFIDENCE, five of five; magic is priced by T-count (1.005 log2-seconds per T-gate at n = 10).
+- `conformance/water_observatory/C1_GATE_RESULTS.md` (2026-09-01): seven of eight gates pass; G6, the freeze's own discriminating-power condition, FAILED and G4's second clause fired, both the freeze's errors; zero-point energy of the H-H curve to `-0.0805 % +- 0.0552 %` at 256 beads.
+- `conformance/water_observatory/C2_TDVP_RESULTS.md` (2026-09-01): the real-time MPS carrier is materialised and gated, its gates G-C2-0 to G-C2-2a pass; the staked order claim was weaker than the truth (the integrator is exact at the cap), so the trajectory gate was split.
+- `conformance/water_observatory/RUNG2_RESULTS_A2.md` (2026-09-02): branch A2-(i) and A2-(iii): the lattice-gas chart fails admissibility on the same 75 of 75 cells and its defect is 3.4 to 9.2 times worse; the banked verdict stands.
+
 ### 2026-11-29, later — STABFID-45: the exact stabilizer fidelity at n = 9 and n = 10 banked
 
 - **Preregistered and amended before any run** (`conformance/rank/STABFID45_PREREG.md`, `STABFID45_AMENDMENT_1.md`; `STABFID45_AMENDMENT_2.md` made the Rust verifier the verifier of record).

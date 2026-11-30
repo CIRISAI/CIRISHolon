@@ -1,0 +1,144 @@
+2026-11-29T19:45:13Z
+d923c043d3d09ea74174e3609c6f2d42497cb13a
+cargo_guard: lock held, 11 GB available, cap 3 GB, jobs 2, threads 4: cargo test --release -p holon-baryo --no-fail-fast -- --ignored --nocapture --test-threads=1
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.12s
+     Running unittests src/lib.rs (target/release/deps/holon_baryo-74a7c6f82d9e36d9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/eq0.rs (target/release/deps/eq0-2bfcbaf43ca1fe87)
+
+running 1 test
+test eq0c_unflavoured_efficiency_against_the_published_fit ... EQ0(c): K = 10: ours 3.16120425e-2 (estimate 5.551115123125783e-17); BDP Eq. (63) 3.82728530e-2; ours/BDP = 0.8260
+EQ0(c): K = 30: ours 8.22139171e-3 (estimate 2.2551405187698492e-17); BDP Eq. (63) 9.49899491e-3; ours/BDP = 0.8655
+EQ0(c): K = 100: ours 2.04029058e-3 (estimate 2.168404344971009e-18); BDP Eq. (63) 2.26981047e-3; ours/BDP = 0.8989
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.70s
+
+     Running tests/instrument.rs (target/release/deps/instrument-a0e8206798b08328)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.00s
+
+     Running tests/plants2.rs (target/release/deps/plants2-0e0cdf1a3c8b3cb7)
+
+running 1 test
+test staked_comparison_plants_are_seen ... baseline p=0.3 K=30: 0 mismatches of 63 compared; worst estimate 4.0934231847877304e-14
+P-E01: 63 mismatches of 63
+P-WUP: 30 mismatches of 63
+P-COARSE: 1 mismatches of 63; worst estimate 1.0722727637716998e-6 against 1e-9
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 1.69s
+
+     Running tests/repro.rs (target/release/deps/repro-e69dee0568364faf)
+
+running 11 tests
+test bessel_against_the_records_fifteen_edges ... ok
+test kappa_grid_holds_the_records_peaks ... ok
+test monotone_checker_matches_the_records_numbers ... ok
+test plant_pnp_shift_is_near_the_records ... ok
+test staked_a1_first_order_slope ... ==== A1, twelve rows ====
+checked 36 numbers; 8 mismatches; 4 not converged
+  note: prediction P1: largest |slope/S1 - 1| over the twelve rows = 6.217157058798932e-1; P1 FAILED (bar 5e-8)
+  VOID: A1 K=100 p=0.5 deps=0 S1: our estimate 1.5223089083919985e-6 relative to 3.281631364716746e-2 exceeds 1e-9
+  VOID: A1 K=100 p=0.5 deps=0.3 S1: our estimate 1.522308928690538e-6 relative to 3.281631364717441e-2 exceeds 1e-9
+  VOID: A1 K=100 p=0.15 deps=0 S1: our estimate 1.5223081899215966e-6 relative to 1.673631996005705e-2 exceeds 1e-9
+  VOID: A1 K=100 p=0.15 deps=0.3 S1: our estimate 3.4242870007834032e-6 relative to -2.227378192278709e-3 exceeds 1e-9
+  MISMATCH: A1 K=1000 p=0.5 deps=0 S1: ours 7.962817747139118e-3 record 4.261333814783001e-3 relative difference 8.686209748495397e-1 > 5e-7
+  MISMATCH: A1 K=1000 p=0.5 deps=0 ratio 0.5351539946039536 within [0.995, 1.005]: does not hold
+  MISMATCH: A1 K=1000 p=0.5 deps=0.3 S1: ours 7.962817747119093e-3 record 4.2613338147825305e-3 relative difference 8.686209748450465e-1 > 5e-7
+  MISMATCH: A1 K=1000 p=0.5 deps=0.3 ratio 0.5351539946048677 within [0.995, 1.005]: does not hold
+  MISMATCH: A1 K=1000 p=0.15 deps=0 S1: ours 4.061037051026468e-3 record 2.1732802455393654e-3 relative difference 8.686209748428456e-1 > 5e-7
+  MISMATCH: A1 K=1000 p=0.15 deps=0 ratio 0.5351539946048689 within [0.995, 1.005]: does not hold
+  MISMATCH: A1 K=1000 p=0.15 deps=0.3 S1: ours -7.902838734086334e-4 record -2.9895198612949717e-4 relative difference 1.643514377142508e0 > 5e-7
+  MISMATCH: A1 K=1000 p=0.15 deps=0.3 ratio 0.37828429412010683 within [0.995, 1.005]: does not hold
+  branch for this block: NOT YET REPRODUCED: each line above is a named exception for the third integration
+
+thread 'staked_a1_first_order_slope' (3310084) panicked at crates/holon-baryo/tests/repro.rs:153:9:
+A1, twelve rows: see the lines above
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test staked_curves_and_arms ... ==== fifteen curves; arms A2, A2s, A3, A4; the overshoot table ====
+checked 1138 numbers; 0 mismatches; 0 not converged
+  note: A3 rows out of band: ["p=0.15 K=10 (ratio 1.9672, kappa90 2.1258 against edge/3 1.8710)"]
+  note: A4 curves the checker passes: ["p=0.15 K=10"]
+  branch for this block: REPRODUCED
+ok
+test staked_gauges ... ==== gauges G1, G2, G4, G6, G7 ====
+checked 21 numbers; 0 mismatches; 0 not converged
+  branch for this block: REPRODUCED
+ok
+test staked_phantom_curves ... ==== four phantom curves ====
+checked 268 numbers; 0 mismatches; 0 not converged
+  branch for this block: REPRODUCED
+ok
+test staked_predictions ... ==== predictions, fifteen rows and three slopes ====
+checked 123 numbers; 27 mismatches; 6 not converged
+  VOID: p=0.5 K=100 S1: our estimate 1.5223089083919985e-6 relative to 3.281631364716746e-2 exceeds 1e-9
+  VOID: p=0.5 K=300 S1: our estimate 2.568781449471963e-3 relative to 1.250881677543166e-2 exceeds 1e-9
+  VOID: p=0.3 K=100 S1: our estimate 1.522308347988442e-6 relative to 2.756570346361905e-2 exceeds 1e-9
+  VOID: p=0.3 K=300 S1: our estimate 2.5687814467718023e-3 relative to 1.0507406091346146e-2 exceeds 1e-9
+  VOID: p=0.15 K=100 S1: our estimate 1.5223081899215966e-6 relative to 1.673631996005705e-2 exceeds 1e-9
+  VOID: p=0.15 K=300 S1: our estimate 2.5687814519215254e-3 relative to 6.379496555470237e-3 exceeds 1e-9
+  MISMATCH: p=0.5 K=300 S1: ours 1.250881677543166e-2 record 1.2509311058661491e-2 relative difference 3.951322558952273e-5 > 5e-7
+  MISMATCH: p=0.5 K=300 kappa0: ours 5.562145570783553e-2 record 5.5619257924728535e-2 relative difference 3.951478658655683e-5 > 6e-7
+  MISMATCH: p=0.5 K=300 kappa_half_pred: ours 3.855385520252608e-2 record 3.8552331815361975e-2 relative difference 3.95147865866738e-5 > 6e-7
+  MISMATCH: p=0.5 K=300 kappa90_pred: ours 1.280731347634907e-1 record 1.2806807418087088e-1 relative difference 3.951478658660554e-5 > 6e-7
+  MISMATCH: p=0.5 K=1000 S1: ours 7.962817747139118e-3 record 4.261333814783001e-3 relative difference 8.686209748495397e-1 > 5e-7
+  MISMATCH: p=0.5 K=1000 kappa0: ours 2.2545585167349374e-2 record 4.2129153333990234e-2 relative difference 4.6484599420707173e-1 > 6e-7
+  MISMATCH: p=0.5 K=1000 kappa_half_pred: ours 1.562740879282234e-2 record 2.920170385283295e-2 relative difference 4.648459942070717e-1 > 6e-7
+  MISMATCH: p=0.5 K=1000 kappa90_pred: ours 5.191312831916634e-2 record 9.700596044730632e-2 relative difference 4.648459942070717e-1 > 6e-7
+  MISMATCH: p=0.3 K=300 S1: ours 1.0507406091346146e-2 record 1.0507821289275727e-2 relative difference 3.951322716199975e-5 > 5e-7
+  MISMATCH: p=0.3 K=300 kappa0: ours 6.802109757824226e-2 record 6.801840984517986e-2 relative difference 3.95147882539646e-5 > 6e-7
+  MISMATCH: p=0.3 K=300 kappa_half_pred: ours 4.714863200495155e-2 record 4.714676901035724e-2 relative difference 3.951478825407387e-5 > 6e-7
+  MISMATCH: p=0.3 K=300 kappa90_pred: ours 1.5662436529275403e-1 record 1.5661817655867058e-1 relative difference 3.951478825404816e-5 > 6e-7
+  MISMATCH: p=0.3 K=1000 S1: ours 6.688766907578084e-3 record 3.5795204044178604e-3 relative difference 8.686209748442215e-1 > 5e-7
+  MISMATCH: p=0.3 K=1000 kappa0: ours 2.742812011124926e-2 record 5.125276054044321e-2 relative difference 4.648459942054065e-1 > 6e-7
+  MISMATCH: p=0.3 K=1000 kappa_half_pred: ours 1.9011724123171956e-2 record 3.552570646452223e-2 relative difference 4.6484599420540657e-1 > 6e-7
+  MISMATCH: p=0.3 K=1000 kappa90_pred: ours 6.315558049701274e-2 record 1.18013842395218e-1 relative difference 4.648459942054065e-1 > 6e-7
+  MISMATCH: p=0.15 K=300 S1: ours 6.379496555470237e-3 record 6.379748639917469e-3 relative difference 3.951322559246141e-5 > 5e-7
+  MISMATCH: p=0.15 K=300 kappa0: ours 1.2159265436218937e-1 record 1.2158784984422562e-1 relative difference 3.951478679742882e-5 > 6e-7
+  MISMATCH: p=0.15 K=300 kappa_half_pred: ours 8.42816055479515e-2 record 8.427827530987098e-2 relative difference 3.951478679741447e-5 > 6e-7
+  MISMATCH: p=0.15 K=300 kappa90_pred: ours 2.799774333519547e-1 record 2.799663705405123e-1 relative difference 3.951478679744872e-5 > 6e-7
+  MISMATCH: p=0.15 K=1000 S1: ours 4.061037051026468e-3 record 2.1732802455393654e-3 relative difference 8.686209748428456e-1 > 5e-7
+  MISMATCH: p=0.15 K=1000 kappa0: ours 4.820427017490551e-2 record 9.007551032582914e-2 relative difference 4.648459942048983e-1 > 6e-7
+  MISMATCH: p=0.15 K=1000 kappa_half_pred: ours 3.341265396268561e-2 record 6.243558601984671e-2 relative difference 4.6484599420489836e-1 > 6e-7
+  MISMATCH: p=0.15 K=1000 kappa90_pred: ours 1.109944339233949e-1 record 2.0740652732008544e-1 relative difference 4.6484599420489836e-1 > 6e-7
+  MISMATCH: predicted slope at p=0.5: ours -4.5243114285117864e-1 record -3.428595863443216e-1 absolute difference 1.0957155650685702e-1 > 4e-7
+  MISMATCH: predicted slope at p=0.3: ours -4.648415004253135e-1 record -3.552699439191352e-1 absolute difference 1.0957155650617834e-1 > 4e-7
+  MISMATCH: predicted slope at p=0.15: ours -4.7269158806543193e-1 record -3.6312003155928946e-1 absolute difference 1.0957155650614248e-1 > 4e-7
+  branch for this block: NOT YET REPRODUCED: each line above is a named exception for the third integration
+
+thread 'staked_predictions' (3310504) panicked at crates/holon-baryo/tests/repro.rs:153:9:
+predictions, fifteen rows and three slopes: see the lines above
+FAILED
+test staked_record_plants_fire ... ==== the record's W-scaled and K-scaled plants ====
+checked 8 numbers; 0 mismatches; 0 not converged
+  branch for this block: REPRODUCED
+ok
+test tangent_is_near_the_records_slope ... ok
+
+failures:
+
+failures:
+    staked_a1_first_order_slope
+    staked_predictions
+
+test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 16 filtered out; finished in 16.27s
+
+error: test failed, to rerun pass `-p holon-baryo --test repro`
+   Doc-tests holon_baryo
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p holon-baryo --test repro`
+exit 101
+2026-11-29T19:45:32Z

@@ -24,8 +24,8 @@ head-to-head it re-finds and has not discovered (`TIERS.md` §5).
 
 Two portions, not one or the other (`OBJECT.md`, CORRECTION 2026-11-23, the lead's): every
 tier has a static core carried by conservation and an organised portion that is closed,
-priced and small. The table's two rivals are merged (A″ `0.63`, conservation alone `0.20`,
-rent alone `0.05`, observer-indexed `0.06`, books as metaphor `0.06`). The cosmological
+priced and small. The table's two rivals are merged (table at 2026-11-23: A″ `0.63`, conservation alone `0.20`,
+rent alone `0.05`, observer-indexed `0.06`, books as metaphor `0.06`; the lead's current table, `OBJECT.md` "Where the weight sits": `0.74 / 0.11 / 0.03 / 0.08 / 0.04`). The cosmological
 legs died as one portion asked to be the whole; the wager stands as a split, right about the
 shape, unpaid at the share the shape wants, with the perturbation channel open and being
 priced. Owed by the reading: a size of the organised portion forced before it is read.
@@ -38,7 +38,7 @@ with what it needs to resume, so nothing is lost:
 
 | parked | state | resumes with |
 |---|---|---|
-| `holon-baryo` and the T5 reproduction (branch `baryo-vendor-2026-11-23`, NOT pushed: the crate has never compiled) | vendored record, reproduction draft, unbuilt crate | a free box: `cargo test -p holon-baryo`, then the draft's review |
+| `holon-baryo` and BARYO-REPRO-0 (on main since 2026-11-29, gated in `engine/ci-gates.sh`) | run 2 under Amendment 1 reproduced T5's record (`conformance/baryo/BARYO_REPRO0_RESULTS.md`); the reproduction changes none of T5's verdicts | none owed here |
 | READER-PLANT-0 (a gate, not a prediction) | draft, frozen port prediction, unbuilt harness | a free box; then the corrected fluid stake (kick response = the derivative of the equilibrium correlation), which needs the walks |
 | ANOMALY-1 and the matter sweep | rung I sent back; arm B approved by the lead | a redesign with both arms; the reserve rewritten |
 | TIER-TREND-0 | sent back: the share is not a unit | the lead's word on unread scrubbed chains and on the trace directories |
@@ -95,7 +95,7 @@ closed, at what price, with plants that fire, is not what any of these results i
 5. The mesh re-aim's citable table (waiter → lead).
 6. The QVM's owed CORRECTIONs from the 2026-11-23 screen (lead reads the screen first), then BENCH-2's review.
 6. PR #8: the lead's read, then the freeze.
-7. `TIERS.md` §6's fluid-element row still says its date "has passed and this row was not re-read"; it is re-read by item 1.
+7. (Closed 2026-11-29.) `TIERS.md` §6's fluid-element row no longer carries that phrase; it reads "the fine-model seeds, not yet read", which is still true, and item 1 still owes the read.
 
 ## 4. Standing corrections, so they are not repeated
 
@@ -117,10 +117,10 @@ closed, at what price, with plants that fire, is not what any of these results i
 - **Exact GPU Stabilizer Fidelity (`STABFID-1/2`, PR #19):** Exact integer Gaussian-FWHT (zero floats) on CPU (`n = 1..5`, `0.19 s`) and RTX 4090 (`sm_89`): `n = 6` (`315M` states) in **`3.0 ms`** (`473×` CPU), `n = 7` (`81.3B` states) in **`0.957 s`** (`8.5×10¹⁰` states/s, exact `81/256`), `P-GPU-FAULT` convicted.
 - **DRY collapse & record sync (PR #14):** Collapsed selection (`Carried w s q`) and all 2026-11-28 operational moves into a single Lean-verified predicate `Factors v q` / `NonFactoring` in `lean/CIRISHolon/Object.lean` (`closed_iff_factors`, `nonfactoring_iff_not_factors`, `carried_separates_witness`); updated `PRIOR_ART.md`, `TIERS.md` §2, `OBJECT.md`, `STANCE.md`, and `GANTT3.md` with dated `2026-11-28` corrections (crediting García `2607.27075` and de Colnet `2605.29944` for circuit dispatch while noting `CIRISOntology`'s `2026-07-22` precedence).
 - **Cross-repo fold transfer:** Opened **`CIRISAI/CEWP#28`**, **`CIRISAI/CEWPOS#23`**, and **`CIRISAI/CIRISKernel#60`** porting the recursive factoring normal form.
-- **`ACD-1` + `ACD-2` (PR #20 — MERGED):** 2D Gray–Scott driven dissipative bulk (`4/4` MET, `Phase II`) + NASA OMNI-2 2023 & blind 2024 Solar Wind → Earth (`4/4` core `['Bz_gsm', 'E_y', 'abs(Bz_gsm)']`, `Phase III` cross-system symmetry wall); `factors_tool.py` `6/6` plants.
+- **`ACD-1` + `ACD-2` (PR #20 — MERGED), EXPLORATORY (`TIERS.md` §1.5):** `ACD2_RESULTS.md` reads S3 as partial overlap (mean Jaccard `0.4667`, below `0.50`) and S4 as a kill; the 2024 amendment has results only as `acd2_a1_results.json`. The 2D Gray–Scott bulk and the solar-wind runs found `['Bz_gsm', 'E_y']` as the exact `4/4` core; `factors_tool.py` `6/6` plants.
 - **`256q` `PauliProp` + Phase-Aware QVM Dispatch (PR #21 — MERGED) & `holon-draw-ladder` `CoordinationPhase` (PR #22 — MERGED):** `pauli_prop` upgraded to `n ≤ 256` (`[u64; 4]`) + arbitrary `Rx/Ry/Rz/Cz` (`127q` Ising `0.75 ms`, `256q` QAOA `2.04 ms`).
-- **`FREEZE-1` Water Freezing Phase Transition (PR #24 — MERGED):** `N = 1,000` mW tetrahedral water holons on RTX 4090: `300 K` liquid (`Phase I`) → `205 K` freezing (`q_tet: 0.707 → 0.834`, `f_ice: 0.455 → 0.830`, `dE_pot` jumps `4.0×` to `+8.30%`, core `['e3_frac', 'n_hb']` → `Phase II`); closes `TIERS.md §6` network/freezing gate.
-- **`STABFID-3` + `STABFID-4` Exact Zero-Float Stabilizer Fidelity (`n = 8` & `n = 9`, PRs #23 & #26 — MERGED):** Exact Real-Stabilizer Reduction + Exact Half-Split FWHT Theorem + `int16x2` packed warp-shuffle FWHT on 1× RTX 4090: **`n = 8`** (`41.78T` states, `|K_4^(3)⟩²`) dropped from `1,202.48 s` → **`0.008 s`** (**`150,310×` speedup**, exact `81/256`); **`n = 9`** (`42.87Q` states, `|CCZ⟩³`) solved exact in **`1.154 s`** (`3.72 × 10¹⁶` states/s, exact `729/4096`).
+- **`FREEZE-1` Water Freezing Phase Transition (PR #24 — MERGED):** `N = 1,000` mW tetrahedral water holons on RTX 4090: `300 K` liquid (`Phase I`) → `205 K` freezing (`q_tet: 0.707 → 0.834`, `f_ice: 0.455 → 0.830`, `dE_pot` jumps `4.0×` to `+8.30%`, core `['e3_frac', 'n_hb']` → `Phase II`); S1 failed on its own precondition (the `300 K` cutoff flagged `mean(f_ice) = 0.434` against a bar of `< 0.20`), the quench was `300` ps, and it does NOT close the network row (`TIERS.md` §6; `FREEZE1_RESULTS.md`).
+- **`STABFID-3` + `STABFID-4` Exact Zero-Float Stabilizer Fidelity (`n = 8` & `n = 9`, PRs #23 & #26 — MERGED):** Exact Real-Stabilizer Reduction + Exact Half-Split FWHT Theorem + `int16x2` packed warp-shuffle FWHT on 1× RTX 4090: **`n = 8`** (`41.78T` states, `|K_4^(3)⟩²`) dropped from `1,202.48 s` → **`0.008 s`** (**`150,310×` speedup**, exact `81/256`); **`n = 9`** (`42.87Q` states, `|CCZ⟩³`) solved exact in **`1.154 s`** (`3.72 × 10¹⁶` states/s, exact `729/4096`). **Banked 2026-11-29 as `STABFID-45` (`conformance/rank/STABFID45_RESULTS.md`):** `n = 9` now carries a certified witness (branch B9-2), and `n = 10`, `|K_5^(3)⟩^{⊗2}`, is `F = 1/4 = (1/2)^2`, multiplicative (single copy `1/2`; `25/64` is only its `k = 5` sector); the Rust verifier of record is `STABFID45_RUST_RESULTS.md`. The `0.008 s` and `n = 9` timings are banked in `conformance/rank/STABFID4_TIMING.md` (three runs, 2026-11-29: `n = 8` in `0.007` to `0.008 s`, `n = 9` in `1.198` to `1.276 s`; the earlier `1.154 s` had no log); that instrument's header counts and `25/64` are corrected at the end of its source.
 - **Retina `256 × 256` `1 km³` Water Cube on `holon-draw` WebGL2 (PRs #25, #27–#30 — MERGED):** Un-fenced `WB-5.5` & `WB-1.2`, linked real `holon-draw` crate (`46/46` tests, zero-copy `Instance::pack` with real holon tags + GPU shadows), conservative Rusanov FVM (`500.000 Mt` exact mass), seeded dendritic Stefan ice front, diamond-cubic Ice Ic zoom (`q_tet = 0.999`), `6.69 ms/frame` total, **`583/583` smoke checks PASS**, live at `docs/water-cube/`.
 
 ### 5.2 New Convergent Findings Referenced (2025 – Nov 2026 Screen, `PRIOR_ART.md` §"November 2026 update")

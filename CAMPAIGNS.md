@@ -169,3 +169,335 @@ circuit claims), and **closure-defect measurement as a portable method**
 — the same v∘T vs T_cl∘v defect, posed on the crystal tier's gauge
 dynamics (SCHWINGER's instrument) and on stabilizer dynamics, connecting
 the bridge programme back to the Ω campaigns that started it.
+
+
+## Status and new campaigns, 2026-11-29
+
+*Appended; nothing above this heading was edited. Part A gives the status of each
+campaign above in the record's own words. Part B opens campaigns 8 to 16, each with its
+referee and its kill. Part C lists what has been withdrawn since August so that it is not
+proposed again. Effort is sized by compute and scope; no calendar is given. Records named
+as "survey" or "note" are read-only notes from 2026-11-29 that are not in the tree.*
+
+### A. Status of the campaigns above
+
+**#1 Beat α = 0.3963 (χ(cat₈) ≤ 5): not run.** No search over [8,3] to [12,5] codes and no
+record of χ(cat₈) exists. What was run is next to it. The port of the Kissinger–van de
+Wetering–Vilmart rule realises exponent 0.4111 at t = 28 and 0.4027 at t = 64, approaching
+0.3963 from above (`conformance/srank/MAGIC5.md`); the branch-count exponent fitted over
+t = 8 to 28 is 0.3962 against the published 0.3963 (`conformance/qasm/QVM_ACUITY1_RESULTS.md`),
+a CONVERGENT FINDING on QPG and Bravyi–Gosset: it confirms the port and moves nothing. The
+nearest search is QVM-RANK-1 on |H⟩^⊗7 (`conformance/rank/QVM_RANK1_RESULTS.md`): G1 NOT MET
+(no six-term witness in 30.4 h on seven cores), G2 MET, G3 MET as a partial exclusion (no
+3+3 or 2+4 split; both known six-copy classes lift in 0 ways), G4 MET (64 batches, 4,260
+folds struct-equal); it says "the exponent question is untouched". Upstream has moved:
+`unitaryfoundation/stabrank` holds χ(|H⟩^⊗7) ≥ 8 (`bounds/qubit_H-m7-lower-8.json`, merged
+2026-11-26), which excludes every decomposition with six or seven terms. That implies the
+programme's seven-copy exclusions: a CONVERGENT FINDING, ours credited as arriving second.
+`TIERS.md`'s row reading `6 ≤ χ ≤ 9` predates it; with the upstream bound the cell is
+`8 ≤ χ ≤ 9`. For the face-state orbit Bevins (arXiv:2610.17500) claims γ ≤ 3/8 = 0.375,
+unverified here; for the H-type orbit the record is unchanged
+(`conformance/prior_art/QVM_FIELD_2026-11.md`). Status: open, and the H^⊗7 branch is superseded
+by upstream.
+
+**#2 The IBM tracker's fstate instance: pilot run, retracted once and narrowed; submission
+not run and superseded.** The pilot's first reproduction (a flat ~10³ s curve) was RETRACTED
+the day it was made: it put the face rotations terminally before measurement, and a diagonal
+layer before computational-basis measurement leaves the output distribution unchanged, so
+that family was magic-free. What stands as measured (`conformance/fstate_pilot/PILOT_RESULTS.md`):
+Aer 0.17.2's extended_stabilizer rejects `rz` at any angle; the accepted `p(θ)` form costs a
+size-independent ~31 s (31.1 s at one qubit, 31.8 s at sixteen). On the corrected family
+(`tdg; h; p(θf); h`) the time is 31.4 s through N ≈ 18, then 33.4, 40.9 and 66.1 s at N = 20,
+22 and 24. The slope claim is the bracket 0.25 to 0.35 decades per qubit on floor-subtracted
+excess at those three points, anchored only to N = 24; N = 42 is not reachable under current
+defaults. The record also withdraws its own "reproducible from this repository" line: no
+generator is committed, the tracker's circuits are not vendored, Aer is not installed. The
+numbers stand as measured, and the rebuild (vendor with a pinned hash, commit the generator
+and harness, pin Aer, reproduce N = 2 to 24) is owed before any claim cites them as evidence.
+The submission: the 2026-11-29 survey of the tracker found instances of 49 to 98 qubits, each
+already carrying classical entries, including exact sampling of the 70-qubit doped instance
+(#261 on 8 H200, #262 on one CPU). Not run; superseded. Side audit of issue #242: not run.
+
+**#3 Stabilizer-fidelity multiplicativity: run; no counterexample; the question is
+unanswered.** Every stake MET at each rung, exact and without floating point
+(`conformance/rank/STABFID1_RESULTS.md` to `STABFID45_RESULTS.md`). |S_n| = 2,423,520 at
+n = 5 (0.19 s all of n = 1 to 5); 315,057,600 at n = 6; 81,284,860,800 at n = 7. Exact F:
+|CCZ⟩⊗|CCZ⟩ = 81/256 (n = 6); |CCZ⟩⊗|K₄⁽³⁾⟩ = 81/256 (n = 7, 0.957 s, a planted GPU fault
+convicted); |K₄⁽³⁾⟩⊗|K₄⁽³⁾⟩ = 81/256 over all 41,780,418,451,200 states (n = 8): exact
+certification, 1,202.48 s against a 1,200 s cap (branch (b)), 257.89 s with the optimised
+kernel (`STABFID3_RESULTS.md`); |CCZ⟩^⊗3 = 729/4096 (n = 9, branch B9-2); |K₅⁽³⁾⟩^⊗2 = 1/4
+(n = 10, branch B10-3; the single-copy F is 1/2, and the 25/64 in one program header is the
+full-support sector). Both n = 9 and n = 10 were seen before they were run, so
+`STABFID45_RESULTS.md` is a banking campaign and not a blind one; the n = 10 quotient and one
+Cauchy-Schwarz sector are sampled; the Rust verifier of record
+(`STABFID45_RUST_RESULTS.md`) agrees with the Python on every gate. `STAB_ALIGN_PREREG.md`
+with Amendment 1: every real 4-qubit Boolean phase state and every real cubic phase state on
+at most 6 qubits is stabilizer-aligned, so F is multiplicative over their products. The
+prior-art screen (2026-11-29) reads the criterion as Bravyi et al.'s own (Definition 9,
+Theorem 5, Corollary 4: F ≥ 1/4 implies aligned); the enumeration class by class is new as
+a computation and is a check of their definition, not a new criterion. Prior art on the
+values: n = 9 (729/4096) and n = 10 (1/4) are forced by Bravyi et al. 2019 (Theorem 5 with
+Corollaries 3 and 4) given the single-copy values, so they are a CONVERGENT FINDING; the
+single-copy F(K₅⁽³⁾) = 1/2 is NEW (not found in print; the tables of two hypergraph-state
+papers were not opened); the reach and the real-state reduction are a CONVERGENT FINDING
+with Hamaguchi et al. (arXiv:2406.16673, 2311.01362); the integer-only arithmetic with a
+certified argmax, the sector prune, the half-split step and the GPU kernel are NEW within
+the screen's limits (Heinrich–Gross, arXiv:1807.10296, was not opened, so the symmetry
+quotient is not cleared). Its recorded weaknesses: the violation detector is fired by a plant only
+at n = 3 (SA-NEG, added after the freeze); the n = 7 rung of the frozen scope is not run.
+Sweeps on states of at most three qubits are a CONVERGENT FINDING on Bravyi et al.'s
+theorem. Open: all Clifford magic states, the complex 4 + 4 pairs, the 7-qubit cubic orbits.
+The CCZ-hypergraph bound F ≥ 2^(−τ(H)) had 0 violations in 13 hypergraphs at n = 3 to 5
+and 0 in 5 at n = 6 and 7; the transversal-number conjecture itself was not tested beyond
+that. Status: open, with next steps in campaigns 8 and 15.
+
+**#4 The 3-qubit T-count frontier: not run.** No coset meet-in-the-middle exists in the tree.
+`FENCES.md` P18 records that `zx.rs` has no extraction back to a circuit, which a T-count
+result would need. The overlapping-Toffoli question and the AlphaTensor-Quantum audit: not run.
+
+**#5 The streaming LRAT checker (Lean 4): not run.** No LRAT file exists under `lean/`.
+
+**Side-bets.** Clifford obfuscation (arXiv:2608.15963): not run; no record. MQT Bench #924:
+not answered; the survey read it open with 8 comments; `amplitude_tuned` and Born sampling
+exist in `engine/crates/holon/src/run.rs`, and no benchmark number for the oracle is on the
+record. QED-C #692: superseded; the issue is closed ("fixed with PR #762", 2025-09-15, per the
+survey). DARPA QBI IV&V (deadline 2026-10-15): no submission is on the record.
+
+**Closed doors.** Unchanged. Labib–Russo is still a match on the face-state orbit, not an
+H-type block (`conformance/srank/verify.py`: fidelity 1.0 on the face state, 0.8249 on the
+π/8 state).
+
+**#6 The ω-curve as a laboratory observable: the instrument ran; the campaign did not.** The
+curve ω = 0, 1, 0, 1 stands, two-route verified on two triangulations: BRIDGE-2 "five rungs
+pass frozen on both graphs; one fires by theorem" and BRIDGE-3 "ALL GATES PASS, BOTH PLANTS
+FIRE" (`conformance/gravity/BRIDGE2_RESULTS.md`, `BRIDGE3_RESULTS.md`), on a finite D4 toy.
+BRIDGE-5 and BRIDGE-6 are VOID (kept, no rescue); BRIDGE-7's posable half fired: the charged
+channel's difference does not reach the distant loop-class reading (`BRIDGE7_RESULTS.md`,
+M-LOOP-BLIND). No preregistration of the three shape families (unitary with revival,
+monotone collapse, Floquet aliasing) and no template curves are on the record. Not run; open.
+
+**#7 The exact gauge-dynamics harness: run as an instrument; both niches only in part.**
+Records: WILSON-1 VOID; WILSON-2 VOID on a misstaked null with the substantive gates passing;
+CLOSURE-2 VOID by plant; CLOSURE-3 ALL GATES PASS ("the missing memory is second-order");
+CLOSURE-4, then 4B, branch (a) on a validated instrument (all in `conformance/gravity/`).
+Anyons: FERMION-0 on the toric code, 12 × 12 torus, engine against stim on 6,061 of 6,061
+circuits, braid signs 100 of 100 each; verdict "branch (a) as amended ... a re-finding, as
+staked" of Kitaev and of Levin–Wen (`conformance/crystal/FERMION0_RESULTS.md`); it is on the
+tableau tier, not on the Floquet harness, and no TQC hardware claim has been refereed.
+Closure defect off the bridge: SCHWINGER-4 reads the defect between two screened pairs
+decaying at the banked meson mass, ratio 0.9945 and 1.0062 on the two columns against a
+band of 0.8 to 1.2 (`conformance/crystal/SCHWINGER4_RESULTS.md`; the Python arm's cross-check is
+CONFIRMED on both columns), and the mesh node LG passed every gate
+(`conformance/mesh/LG_RESULTS.md`). On stabilizer dynamics: not run. Status: open.
+
+### B. New campaigns
+
+### 8. STABFID-6: exact stabilizer fidelity at n = 11, and the 4-qubit inequality
+
+**Arm A, n = 11.** The value for |CCZ⟩⊗|CCZ⟩⊗|K₅⁽³⁾⟩ is 81/512 ((9/16)²·(1/2)), forced by
+Bravyi et al.'s Theorem 5 because every factor is aligned. The run cannot show a violation;
+it is an instrument run at a size beyond the published n = 9 (floating point) and n = 10
+(real-state extent). |S₁₁| = 360,118,938,418,219,918,080,000, 4,098 times |S₁₀|, so the
+quotient and sector reductions of n = 9 and 10 carry the load. It is a banking campaign and
+says so in its header. **Referee:** an independent verifier sharing no code with the search,
+applied to every witness (the STABFID-45 form); plants as in STABFID-45 (a planted GPU fault
+and a corrupted target convicted). **Kill:** a value other than 81/512 is a bug until two
+verifiers say otherwise.
+
+**Arm B, blind.** The open question reduces, at 4 qubits, to one inequality: the only
+stabilizer projector of rank 2⁴ on 4 qubits is the identity, so F₄ = 1/4 for every 4-qubit
+state, and by Lemma 11 a 4-qubit state is aligned exactly when F ≥ 1/4. By Theorem 5, a
+4-qubit pure state φ with F(φ) < 1/4 gives F(φ ⊗ φ*) > F(φ)² at 8 qubits. So: does any
+4-qubit pure state have stabilizer fidelity below 1/4? That reduction is the screener's own
+derivation, not found stated in print, and the preregistration draft must check it before
+it is used. If no such state exists, every 4-qubit state is aligned and the 4 + 4 case is
+closed; the same question at n = 5 and 6 involves F₄, F₅, F₆ against F₀. **Why us:** the
+36,720 four-qubit stabilizer states are enumerated exactly in milliseconds, and the n = 8
+exhaustive kernel checks any state found. **Win:** one explicit 4-qubit state with
+F < 1/4, certified exactly and confirmed by F(φ ⊗ φ*) at n = 8, which is the first explicit
+small counterexample to multiplicativity; or a certified minimum of F over 4-qubit states at
+or above 1/4. **Plants:** a state with F ≥ 1/4 must return aligned; a mutated criterion
+(the 2^(k/2) factor removed) must flag a known-aligned state, which closes the gap
+`STAB_ALIGN_AMENDMENT_1.md` records. **Kill / honest negative:** the search over the staked
+family finds no state below 1/4 and is reported as covering that family, not as an answer
+over all 4-qubit states, unless the minimisation is certified. Places to look, none opened:
+the 4-qubit Clifford-orbit states, and states tied to the Barnes–Wall lattice
+(arXiv:2503.04101). **Compute:** the minimisation over 4-qubit states costs far less than
+n = 8; each candidate costs one n = 8 exhaustion. The preregistration is in draft and is
+not frozen.
+
+### 9. The witness-equivalence test for the six-copy rank-6 decompositions
+
+**The question.** Is either of the programme's two verified rank-6 decompositions of
+|H⟩^⊗6 (term dimensions 2,3,5,5,6,6 and 1,4,4,5,5,6) in a class distinct from the board's
+witness (1,2,5,5,6,6) under copy permutations and the symmetry of |H⟩? The term-dimension
+pattern does not decide it: |H⟩ is fixed by the Hadamard gate, so a Hadamard on one copy
+maps a decomposition to another with different supports. The record is also unreconciled
+on the count: `QVM_RANK1_RESULTS.md` reads "two known classes", while
+`conformance/rank/shot/classes6.txt` holds four decompositions and `lifted7.txt` lifts
+"4 of 4 entries"; the first task is to say which of the four fall in one class.
+**Why us:** the symmetry reduction exists (`holon::stabrank`, orbit counts equal to
+Burnside's at m = 3, 4). **Win:** a class upstream does not have, which gates the
+submission to stabrank (a pull request adding two witnesses, drafted without claiming
+inequivalence). **Referee:** stabrank's own verifier on every file, and an exact canonical
+form for a decomposition under the group. **Plants:** the board witness after a random copy
+permutation and random Hadamards must be called equivalent to itself; two decompositions
+known to differ in some invariant must be called distinct. **Kill / honest negative:** all
+equivalent to the board's class means the PR adds witnesses, not a class, and the finding
+"a second class" in `QVM_RANK1_RESULTS.md` section 5 is corrected by a dated amendment.
+**Compute:** four decompositions, exact in the ring; small.
+
+### 10. The order-difference formula as a general instrument
+
+**The question.** For one frame made of an evolve step and a read step that do not
+commute, the difference between "read then evolve" and "evolve then read" equals the change
+in the read's strength per frame, δ, times the logarithmic slope of the yield in the read's
+rate: D = (Y_RE − Y_ER)/Y_sym = δ · d ln Y_sym / d ln κ. The running campaign reports that
+the engine confirms it in 12 of 12 cells on the fixed-count ladder and finds exactly zero on a
+ladder whose read strength does not change (δ = 0). Those numbers were reported to the lead
+and the results file is not yet on main; this entry waits on it and cites it when it lands.
+Is the formula a property of leptogenesis, or of any two-step frame? **Why us:** the engine
+already holds three carriers with a non-commuting evolve and read: the shallow-water
+coarse-graining in `engine/crates/holon-render/src/km_world.rs` (read = the coarse block
+projection), the water observatory's driven response (`RESPONSE1_RESULTS.md`), and the
+Clifford+T mesh's merge order (`conformance/bigqvm/MESH_CLIFFORD_RESULTS.md`). **Win:** the
+formula holds on a carrier outside leptogenesis with its own δ and slope measured
+independently. **Referee:** the prediction is computed from δ and the symmetric yield alone
+before the two orders are run; the two orders are the measurement. **Plants:** δ = 0 must give
+exactly zero; reversing the sign of δ must reverse the sign of D. **Kill / honest negative:**
+a cell where the plants hold and the formula misses by more than the staked tolerance, on a
+carrier where the commutator is nonzero, confines the formula to the toy; that is reported
+as such. The tolerance, cell count and carrier are staked in the preregistration.
+**Compute:** two orders times the cells on the chosen carrier; the water and mesh carriers
+are the larger.
+
+### 11. The fixed-duration walk and the per-decay normalisation
+
+**The question.** The banked coefficient c = 0.30 to 0.35 was measured on a ladder with a
+fixed number of frames per Hubble time, n. The frame's own walk has a fixed duration, one
+Planck time, so n = 1/(Hτ) grows as z² through the run, and on that walk the first-order
+bias has the opposite sign and a different weighting (the order note's section 3.4). Does
+c/n carry to it, with the engine's c = d ln Tr_sym / d ln κ and the net per decay
+−∫ρ(z)/n(z) dz? Second, is the per-decay normalisation c/n or c/2n: one decay gives one
+lepton or one antilepton, so the sector sources are g/2 each, a factor of two in every frame
+count (at K = 46 the walk needs n = 5.80 × 10⁴ in one convention and 2.90 × 10⁴ in the
+other). **Status:** running, staked at `a087e64` on branch `baryo/const-tau-walk`, results
+unread; its sibling, the washout range 50 to 60 on the banked ladder, is running and staked
+on `baryo/two-sector-k60`, also unread. **Referee:** the formula's prediction written
+before the run; plant: the ladder uniform in z, which gives zero. **Kill:** the sign or
+weighting of the constant-τ walk differing from the prediction, or the two normalisations
+not separated by the run. **Compute:** the two-sector walk at the staked grid.
+
+### 12. The cell's size from the horizon entropy of the walk
+
+**The question.** The ground-state entanglement entropy per boundary cell, k, fixes the
+cell's length as l = 2√k Planck lengths. The note's verdict is "not determined": one
+2-component naive-lattice Weyl field gives k = 0.0944 nat per cell (0.0118 per cone, the
+mapping to chains not yet checked); the Standard Model's content gives about 0.75 to 1.4 if
+each Weyl field is one cone and near 5 with doublers. Hypotheses, staked before the
+function is written: k = 1/4 (l = 1, the Planck cell); k = 1 nat (l = 2, a cell of two
+Planck lengths); k = ln 2 (l = 1.665, one bit per cell). **Instrument:** the quadrature of
+`ENTROPY.md` section 3.2 as a Rust function in the engine: midpoint grid over (k_y, k_z),
+m = √(sin²k_y + sin²k_z), λ = e^(−2 asinh m), ε = πK(k′)/K(k), the corner-transfer sum with
+the AGM for K. **Referee:** the half-line correlation-matrix route (2L × 2L, L = 12 ξ),
+compared at m = 0.1, 0.5 and 1.0; until that agrees the 0.0944 is not banked. **Plant:** the
+referee must convict a mapping with ε off by a factor of two. **Win:** k fixed to within
+30 % of a lattice and field content the frame itself names; k = 1 and k = ln 2 differ by
+44 %, so separating them needs about 20 %. **Kill / honest negative:** k moving by more than
+a factor of two under a choice the frame has not made (the doubler count, the gauge and
+Higgs walkers, bare against renormalised entropy), which is the note's verdict now. The
+result is then stated as the species problem, arrived at from the frame's side. **Compute:**
+the quadrature is small; the referee scales as the segment length and is the larger part.
+
+### 13. The one-loop limiting speeds of an interacting walk
+
+**The question.** Does a fixed cubic Planck grid with interactions meet the Lorentz bounds?
+The note's estimate says no: the electron–photon speed difference D_e = v_e − v_γ is about
++4 × 10⁻⁴ to +1 × 10⁻³ against bounds of 10⁻¹⁵ (collider), 6 × 10⁻²⁰ (best electron
+combination) and 10⁻²⁷ (nucleons), a miss by 12 to 24 orders; the exact lattice symmetry
+group contains no boost, the infrared flow removes a factor of 1.3 to 10, and the frame's
+equal bare speeds leave no tuning to cancel it. Only the electric half of the photon side
+is evaluated (checked against the QED beta function). **The campaign:** evaluate K_B and
+K_Σ of `LOOP.md` section 5, the 4D subtracted integrals over (q₁, q₂, q₃, Ω), as a Rust
+quadrature. **Referee:** its four gates (the log coefficient 8e²/(12π²) in each of Z_E and
+Z_B; δ_f and δ_γ ≥ 0; a − b independent of the photon gauge parameter; the same code with a
+Euclidean hypercubic regulator returning D = 0 to machine precision). **Kill:** the integral
+confirming D_e in the estimated band, which closes the fixed cubic grid as a Planck grid;
+that is the expected outcome and is recorded as a result. **The alternative to test** if it
+does: a grid that is not fixed. The note's ways out are a Lorentz-invariant discreteness
+(a sprinkling, at the price that no finite-valency graph attaches to one), exact
+supersymmetry (not known on a lattice), or a bare speed per species (18 tunings). Which of
+these a walk can take is the next question. **Compute:** a 4D quadrature with a
+subtraction; modest.
+
+### 14. The supersymmetric reader: CLOSED
+
+Read 2026-11-29 (`SUSY.md`): at tan β = 50 and K = 46 the order mechanism reaches 0.4 to 1.0
+of the observed 6.1 × 10⁻¹⁰ (c/n; 0.2 to 0.5 with c/2n), only with frames counted at T = M
+and at M = 6 × 10¹⁵ to 1.06 × 10¹⁶ GeV; counted where the asymmetry forms it is 1.1 × 10⁻²,
+about 90 short. Verdict as staked: NEAR, blocked by the gravitino bound. The mechanism needs
+T of 10¹⁵ to 10¹⁶ GeV; thermal gravitino production limits supersymmetric cosmology to
+about 10⁶ to 10¹⁰ GeV, 5 to 10 orders short, and the excess scales as T². The note names no
+open calculation that would decide it; its "not done" list (thresholds at the soft scale,
+K below 8, the SO(10) value K ≈ 1) does not touch the gravitino bound. Not a campaign to run.
+
+### 15. Benchmark entries and a methods note
+
+**ABSTRACTS** (arXiv:2608.24370; a pull request is invited by the venue). A benchmark entry,
+not an open problem: the wrapper (a QASM string in, the amplitude ⟨0…0|C|0…0⟩ out) and one
+local run under their stated limits (2 vCPU, 2 GiB, 5 min a circuit) come before any
+submission, because a submission triggers their run and they ask not to resubmit
+incrementally. Prepared in part and stopped for a scheduler breach. The certified-ε mode is
+acceptable to the suite ("approximate simulators are not marked as failed"). Referee: their
+own reference outputs; kill: a circuit under the limits on which the exact tier exceeds
+them is reported as such. `conformance/qasm/QVM_BENCH2_PREREG_DRAFT.md` plans this arm.
+**Methods note on exact stabilizer fidelity** (the STABFID-1 to 45 instrument). The screen
+is done (Part A, #3): it credits Hamaguchi et al. and Bravyi et al., and what is left to
+claim is the single-copy F(K₅⁽³⁾) = 1/2, the integer-only certified argmax, the sector prune,
+the half-split step and the GPU kernel. Still owed before it is written: the two
+hypergraph-state papers' tables, Heinrich–Gross, and the rest of 2406.16673. Compute: none.
+
+### 16. Melting by direct coexistence, for the mW model
+
+**The question.** The documents once stated a melting bracket of 265 to 280 K by direct
+coexistence against the published 274.6 K (Molinero and Moore 2009). No record holds it: on
+main, melting in `km_world.rs` is a one-point calibration to 274.6 K, not a coexistence
+measurement (`STANCE.md`; the audit of 2026-11-29). **Why us:** the mW core exists and
+reproduces the model's density, 0.9985 against 0.997 g/cm³, and its cohesive energy,
+10.05 kcal/mol. **Win:** a coexistence run of the engine's mW water with the melting
+temperature read from the interface's motion, bracketing the published 274.6 K. **Referee:**
+274.6 K; the bracket and its width are staked before the run. **Plants:** a coexistence
+cell started all liquid and one started all solid must each move to its own phase at a
+temperature clearly above and below the bracket. **Kill / honest negative:** a bracket that
+excludes 274.6 K is a MISS, named as one; an interface that does not move at any
+temperature in the window means the cell is too small or too short, and no melting
+temperature is claimed. **Compute:** a two-phase cell at each temperature of the bracket;
+the cell and run lengths are staked in the preregistration.
+
+### C. Withdrawn or retracted since August, so they are not re-proposed
+
+- The fstate pilot's first reproduction, and its "artifacts are reproducible from this
+  repository" line: `conformance/fstate_pilot/PILOT_RESULTS.md` (findings 3 and the dated block).
+  Its slope bracket stands only as narrowed, and is not cited as evidence.
+- The frame's matter-excess account, its epoch, frame counts and temperature band, the
+  joining relation as a prediction, the 2.24 meV line and "no source put in":
+  `OBJECT.md`, "CORRECTION 2026-11-29 (the frame)". The reader there is the tau Yukawa
+  interaction, about 2.5 × 10⁻⁵ at 1.35 × 10¹⁶ GeV against the 0.10 the match used, and the
+  mechanism gives at most about 3 × 10⁻⁴ of the observed excess (a review; the READER note
+  is not in the tree).
+- `FREEZE-1` as closing the network row: S1 failed on its own precondition (mean f_ice 0.434
+  against a bar below 0.20), a 300 ps quench at 205 K:
+  `conformance/water_observatory/FREEZE1_RESULTS.md`, `TIERS.md` section 6.
+- `BARYO-3` (the 9.0 σ domain-wall result): `GANTT5.md`. `NUC-0` (16O 132.38 against
+  127.62 MeV, 7.6 times worse): `GANTT4.md`; `PERIODIC-CUBE` inherits it. `CARRIED-UNIV`:
+  `GANTT4.md`. `GAUGE-2D-MATTER`: `GANTT6.md`.
+- `ACD-1` and `ACD-2` as "4 of 4 met": EXPLORATORY (`TIERS.md` section 1.5); S3 partial
+  overlap, S4 kill in `conformance/acd/ACD2_RESULTS.md`. The Lorenz-96 plant's bar:
+  `conformance/acd/acd3_lorenz96_blind.py`, named in the misses of `STANCE.md`.
+- The reading of 25/64 as F for |K₅⁽³⁾⟩: it is the k = 5 sector; F = 1/2
+  (`conformance/rank/STABFID45_RESULTS.md`).
+- `STANCE.md`'s NEW paragraph on stabilizer alignment claims more than the screen
+  supports: the criterion is Bravyi et al.'s, and only the class-by-class enumeration and the
+  single-copy value 1/2 are new. The narrowing is owed there; this file does not edit it.
+- The melting bracket 265 to 280 K as a measurement: campaign 16.
+- The IBM tracker target of #2 and the QED-C side-bet: answered by others; see Part A.

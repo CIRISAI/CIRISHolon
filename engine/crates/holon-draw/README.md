@@ -19,6 +19,129 @@ graphics backend of its own yet.
   uniforms and draw order are untouched.
 - `abi.rs`: the wasm boundary, plain `extern "C"`.
 
+## Screen shapes, round caps, dashes, strokes and radial gradients: what was built and checked, 2026-11-23
+
+Four marks Holon's own pages built out of others in `docs/holon-draw/screen.js`, now drawn by both
+browser backends' screen program, each one mark cut from a signed distance, each by a bit of a
+screen record's `variant` (`web/draw.js`'s header, SCREEN SHAPES; `INTERFACE.md` §17 item 3; the
+core does not emit them, and what its report, pick and contrast would get wrong for them is
+listed there). No new varying, attribute or uniform: the pixel coordinates are recovered in the
+fragment stage from the two edge distances it already had, and the new numbers ride in the
+varyings a FLOW line uses.
+- **Round caps** on a screen line or arc (`VARIANT_ROUND`): the line's rectangle grown by its half
+  width at each end, its corners that round: a capsule, blended once.
+- **A static dash** (`VARIANT_DASH`, 0x08, on a screen line or arc): `size[1]` on, `size[2]` off,
+  `aux[2]` the pattern's place at `pos`; flat or round dashes as the line's ends are.
+- **A stroke** (`VARIANT_STROKE`, the same 0x08, on a screen disc, quad or patch): the outline, a
+  band centred on it, `size[1]` px wide on a disc (§1's "ring width"), `aux[1]` on a rectangle.
+- **A radial gradient** (`VARIANT_GRADIENT`, 0x10, on a screen disc): from an inner colour (`aux`,
+  alpha `pos[2]`) on an inner circle (centre `size[1]`, `size[2]` px from the disc's; radius
+  `angle` px) to the record's colour on the rim, Canvas's two-circle `createRadialGradient` with two
+  stops, per pixel, mixed premultiplied.
+
+**Checked**, with `tools/webgpu_parity.py --modes shapes` (SwiftShader, headless Chrome 152, 960 x
+600), the new mode `shapes`, on WebGL 2, WebGPU, WebGL 1, mediump, both, nohigh and bare WebGL 1,
+the same numbers on every page:
+- 7 measures of summed coverage: a flat line 200 x 6 px, 1200.611 (want 1200); round-capped,
+  1228.556 (1228.536); dashed 10 on 10 off, 608.690 and with a phase of 5 px 607.139 (want 600: the
+  corners of each dash, where two one-pixel ramps meet, take the larger coverage, about 0.8 px^2 a
+  dash); round dashes 10 on 14 off, 708.444 (708.289); a ring of radius 40 stroked 4 px, 1004.722
+  (2 pi r w = 1005.310); a rounded rectangle 120 x 60 (radius 12) stroked 3 px, 1018.204
+  (1018.195). The largest miss is 0.72 of its tolerance.
+- 36 points within 1 level of the arithmetic (tolerance 2): a dash and a gap of each pattern, the
+  hollow insides of the two strokes, and 27 pixels of three gradients (centred, along a radius at
+  12 places; a focal point moved and the rim transparent; a shaded ball with an inner circle, as
+  the atoms and unified pages draw one).
+- WebGL 2 against WebGPU identical (max 0). Resident batches draw what `bytes` batches draw
+  (max 0), panels on and off.
+- Planted faults, `--plant`: `sround` (the round line drawn flat) fails its area (1200.611 against
+  1228.536); `sdash` (the phase left out) fails the phase's gap point; `sstroke` (strokes 1.25 x
+  the width measured) fails both stroke areas; `sgrad` (the focal point left out) fails the moved
+  gradient's points. Each run exits 1.
+- The other modes: the whole gate (`tools/webgpu_parity.py`, all 15 modes) passes, and its 171
+  pictures of the 14 modes that were there before are byte for byte the pictures taken at
+  `ed267f0`, before the screen shapes.
+
+These numbers are from runs made after the gate was committed (`83be8a4`). The gate was first
+written and run in a session that was lost with nothing committed; of those runs only a draft of
+this section survived, and its numbers are the same as these.
+
+**Not checked here:** a real GPU (the gate runs on SwiftShader, as all its modes do); and
+`docs/holon-draw/screen.js` still builds these marks page-side: no page uses the engine's yet.
+
+## Ribbons and dots, a width in pixels: what was built and checked, 2026-11-23
+
+For the CEWP twin's globe lines (CIRISAI/CEWP#27: about 160 to 210 thousand segments drawn as
+8-sided capped tubes cost 1.26 to 2.57 x the twin's own frame, whose line is one quad a segment)
+and for any host that wants a line or a dot sized in pixels. The contract is `web/draw.js`'s
+header (RIBBON) and `INTERFACE.md` §17. `lib.rs` is unchanged.
+
+- **`ribbon: true` on a world batch of lines or arcs.** Each record is drawn on a new mesh
+  (`pixelRibbonMesh`: 4 vertices and 2 triangles a line, 38 and 36 an arc; copied into
+  `draw-webgpu.js` and checked for drift with the other builders) as a camera-facing ribbon of
+  `size[0]` device pixels (FLOOR raising it as a least half width): the centre line is projected
+  and each vertex moved in pixels across the line's direction on screen, which is the
+  derivative of the projection along the line. Coverage `clamp(hw + 0.5 - d, 0, 1)`, the twin's
+  own line's; flush ends half a pixel past each end (the twin's), round caps with
+  `VARIANT_ROUND`. Vertex modes 5 and 6, slots 17 and 18. Unlit, casts and receives no shadow.
+  No new varying: the pixel distances ride in `v_n` (a ribbon has no normal to light) and the
+  half width in `v_fp.y` (a line has no field).
+- **The distances are linear on the screen.** The first version handed over the distances
+  themselves, which a perspective-correct interpolation bends: in the gate's perspective view a
+  line across the view measured 1.81 px for 3 and a line running away from the eye 4.44 to 5.27
+  px for 5. The vertex stage now hands over the distances times w / w0 and w / w0 (w0 the clip w
+  at the line's middle, to keep the numbers small in mediump), and the fragment stage divides:
+  3.000 and 5.000 after. Found by the gate before any commit.
+- **A line is 4 vertices (revised the same day, after `c02347c`).** The first commit drew a line
+  on 8 (a cross-section at each end and one past it). On the twin's globe that cost about twice
+  the twin's own lines (a probe at its four views: 3.0 ms against 1.3 at the planet, 4.4 against
+  2.2 at 4000 m a pixel), and its gate's frame stake failed (CEWP `hd_globe` run 3, 1.08 to 1.22 x).
+  A line's mesh is now its two ends alone, each half a pixel (flush) or a cap's reach (round) past
+  the end; its direction and length on screen come from its two projected ends (two products with
+  `vp` where there were five), and the fragment stage takes a round cap's distance from the pixels
+  along the line from its middle and the line's half length on screen (`v_fp.z`). The same probe
+  then put holon-draw's lines at the twin's own cost (8.5 against 8.5 ms, 14.5 against 14.3). An
+  arc keeps its 38. The measures below are the same to the third decimal, but for the line cut at
+  the near plane (3.078 before, 3.039 after, against 3.057).
+- **A line cut at the near plane.** A ribbon line crossing the near plane (clip z + w = 0) is cut
+  there before it is laid out, so its end there projects. An arc is not cut.
+- **Dots.** A ribbon record of no length with round ends is a camera-facing dot of a diameter in
+  pixels. The DISC glyph and D4 disc are world-sized and flat, so no existing mark did this.
+- **Depth.** A ribbon's depth is its centre line's at every pixel. Laid on a ground seen at a
+  slant, the ground's nearer half hid half the ribbon in the gate's first perspective scene (the
+  measured 1.81 px); the scene's ground now lies a unit below its lines, and the header says a
+  host lifts a ribbon off a surface or draws it without the depth test.
+
+**Checked**, with `tools/webgpu_parity.py --modes ribbon` (SwiftShader, headless Chrome 152, 960 x
+600), the new mode `ribbon`, on WebGL 2, WebGPU, WebGL 1, mediump, both, nohigh and bare WebGL 1,
+all the same numbers:
+- 26 measures of summed coverage. Across and down ribbon lines of 1, 2, 3.5, 6 and 11 px: the
+  width to 0.005 px. At 30 degrees (4 px): 4.681 against 4 / cos 30 = 4.619. An arc's apex (3 px),
+  a FLOOR of 2.5 px on a line of no width (5 px), three lines across a perspective view at three
+  depths (3 px) and one running away from the eye (5 px) at three depths: exact. A line from
+  behind the eye, cut at the near plane: 3.039 against 3.057. Dots of 3, 6 and 12 px: 7.333,
+  28.259 and 112.833 against pi (hw^2 + 1/12) = 7.330, 28.536, 113.359. A round-ended line,
+  100 x 8 px: 850.667 against 850.527; a flush one: 808 against (100 + 1) x 8. The largest miss
+  is 0.38 of its tolerance (0.15 px + 2 % of the want).
+- 7 points exact (difference 0, tolerance 2): an additive ribbon, a GLOBE-lit ribbon near its
+  terminator, a TRIANGLE wall in front of a ribbon (the depth test), and three grounds.
+- Resident batches draw what `bytes` batches draw (max 0), panels on and off; the resident scene
+  uploads 0 bytes. The GL blend state after `draw()` is GL STATE's.
+- WebGL 2 against WebGPU: mean_abs 0.0025, max 54 on 0.0023 % of pixels (antialiased edges).
+- Planted faults, `--plant`: `ribwidth` (every ribbon 1.25 x the width measured) fails every
+  width and area measure; `ribtube` (the perspective lines as tubes of the world width that is 3 px
+  at the middle depth) fails 7 of the 8 perspective measures (4.25 and 2.00 px for 3 at the near
+  and far depths); `ribflush` (the dots and the round line without round ends) fails all four
+  areas. Each run exits 1.
+- Every mode that existed before passes, and all 156 of its screenshots (and diff pictures) are
+  byte-identical to a run of the same tool at `ec971bc` (before this change) on the same machine,
+  at `c02347c` and again with the 4-vertex line. The ribbon mode's own pictures moved by at most 7
+  levels on about 1,000 pixels between the two (the projections now taken differently); the
+  plants were run again on the 4-vertex line and fail the same measures (26, 7 and 4).
+
+**Not checked here:** any frame time, and any picture of the twin's. Whether ribbons make the
+twin's globe lines pass their frame stake is the twin's gate (`tools/page/hd_globe/run.py`).
+
 ## CORRECTION 2026-11-23: the eye derived from `vp`
 
 Both backends derived the eye (specular's and rim's view vector, and now the GLOBE limb's) from the third ROW of

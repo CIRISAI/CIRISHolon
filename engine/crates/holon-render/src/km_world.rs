@@ -457,6 +457,61 @@ impl<'a> BlockView for KmBlockView<'a> {
     }
 }
 
+/// Which test decides whether a 32x32 shard may be stepped as one coarse block.
+/// All three share the same guards (Gauss flux, ice, cloud, vapour, temperature) and the same
+/// verification schedule; only the shard-level mechanical test differs.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CoarseCriterion {
+    /// The project's criterion: energy the mean-plus-slope projection drops per unit area,
+    /// `e_drop = mean_cells 0.5 rho (g (h-h_p)^2 + ((hu-hu_p)^2 + (hv-hv_p)^2)/h)`, must be
+    /// `<= CLOSURE_ENERGY_BUDGET_J_M2 * coarse_energy_budget_scale`.
+    DroppedEnergy,
+    /// Prior art (a), the gradient / jump indicator. With `c = sqrt(g h)` and `n` the face normal,
+    /// `eta = max over every adjacent cell pair (a,b) with a in the shard (pairs inside the shard
+    /// and pairs across its four faces into neighbouring shards, domain walls excluded) of
+    /// |h_a - h_b| + |(hu_n)_a - (hu_n)_b| / c`  (metres). Certify when `eta <= coarse_threshold`.
+    GradientJump,
+    /// Prior art (b), the residual indicator. Let `L(U)` be the first-order Rusanov flux divergence
+    /// (the world's own scheme, walls reflecting) of the actual state, and `L(Pi U)` that of the
+    /// state whose shard is replaced by its mean-plus-slope projection (neighbours unchanged).
+    /// `eta = K dt sqrt(mean_cells[ dh^2 + (dhu^2 + dhv^2)/c^2 ])` with `d = L(U) - L(Pi U)`
+    /// and `K = 8`, the number of steps a coarse block lives before it is re-verified (metres of
+    /// error the coarse block would accumulate before its next check). Certify when `eta <= coarse_threshold`.
+    Residual,
+}
+
+/// Verification interval used by the residual indicator's time scale (see `step`).
+const VERIFY_INTERVAL_STEPS: f64 = 8.0;
+
+/// First-order Rusanov flux in x for state `(h, hu, hv)` pairs (left, right).
+#[inline]
+fn rusanov_x(l: [f64; 3], r: [f64; 3], g: f64) -> [f64; 3] {
+    let f = |u: [f64; 3]| {
+        let h = u[0].max(1.0);
+        let ux = u[1] / h;
+        [u[1], u[1] * ux + 0.5 * g * u[0] * u[0], u[2] * ux]
+    };
+    let a = |u: [f64; 3]| {
+        let h = u[0].max(1.0);
+        (u[1] / h).abs() + (g * h).sqrt()
+    };
+    let amax = a(l).max(a(r));
+    let (fl, fr) = (f(l), f(r));
+    [
+        0.5 * (fl[0] + fr[0]) - 0.5 * amax * (r[0] - l[0]),
+        0.5 * (fl[1] + fr[1]) - 0.5 * amax * (r[1] - l[1]),
+        0.5 * (fl[2] + fr[2]) - 0.5 * amax * (r[2] - l[2]),
+    ]
+}
+
+/// First-order Rusanov flux in z (mirror of `rusanov_x`).
+#[inline]
+fn rusanov_z(l: [f64; 3], r: [f64; 3], g: f64) -> [f64; 3] {
+    let sw = |u: [f64; 3]| [u[0], u[2], u[1]];
+    let f = rusanov_x(sw(l), sw(r), g);
+    [f[0], f[2], f[1]]
+}
+
 pub struct KmWorld {
     /// Total fluid+condensed equivalent column depth `h` (m), conserved with vapor+cloud.
     pub h: Vec<f32>,
@@ -514,6 +569,14 @@ pub struct KmWorld {
     /// `false` turns the coarse path OFF: no shard is ever certified, projected to its mean, or
     /// stepped as one holon. The fine-only reference for the coarse-versus-fine wave test.
     pub coarse_enabled: bool,
+    /// Which test certifies a shard for the coarse path (default `DroppedEnergy`).
+    pub coarse_criterion: CoarseCriterion,
+    /// Threshold (metres) used by `GradientJump` and `Residual`.
+    pub coarse_threshold: f64,
+    /// Multiplier on `CLOSURE_ENERGY_BUDGET_J_M2` used by `DroppedEnergy` (default 1.0).
+    pub coarse_energy_budget_scale: f64,
+    /// Running cost: total over all sub-steps of the number of shards stepped FINE (not coarse).
+    pub fine_shard_steps: u64,
     /// When `true`, disables external thermostat relaxation and bottom drag so `E_resolved + E_foam + E_heat`
     /// is an isolated closed system for the exact energy ledger test.
     pub adiabatic_zero_drag: bool,
@@ -704,6 +767,10 @@ impl KmWorld {
             shard_dropped_energy_j_m2: [0.0; NUM_SHARDS],
             certified_coarse_shards: 0,
             coarse_enabled: true,
+            coarse_criterion: CoarseCriterion::DroppedEnergy,
+            coarse_threshold: 0.0,
+            coarse_energy_budget_scale: 1.0,
+            fine_shard_steps: 0,
             adiabatic_zero_drag: false,
             foam_energy_mj: 0.0,
             heat_from_foam_mj: 0.0,
@@ -1039,6 +1106,8 @@ impl KmWorld {
                     run_coarse[s] = self.shard_certified[s];
                 }
             }
+
+            self.fine_shard_steps += run_coarse.iter().filter(|&&c| !c).count() as u64;
 
             // Record per-shard pre-step total mass (for two-sided Gauss-law flux check).
             let mut shard_mass_before = [0.0f64; NUM_SHARDS];
@@ -2069,6 +2138,14 @@ impl KmWorld {
             let mut max_gauss_mt = 0.0f64;
             let mut max_def_m = 0.0f64;
             let mut cert_cnt = 0usize;
+            // Prior-art indicators are evaluated for every shard on the SAME post-step state,
+            // before any shard is projected (so shard order cannot matter).
+            let mut crit_eta = [0.0f64; NUM_SHARDS];
+            if verify_closure && self.coarse_enabled && self.coarse_criterion != CoarseCriterion::DroppedEnergy {
+                for s in 0..NUM_SHARDS {
+                    crit_eta[s] = self.prior_art_eta(s, g_eff as f64, dt as f64);
+                }
+            }
             for sz in 0..SHARDS_N {
                 let z0 = sz * SHARD_B;
                 for sx in 0..SHARDS_N {
@@ -2148,7 +2225,12 @@ impl KmWorld {
                         // active phase/scalar fronts (ice, clouds, vapor, temperature gradients) stay fine.
                         let cert = self.coarse_enabled
                             && g_err_mt < GAUSS_FLUX_BUDGET_MT
-                            && e_drop_j_m2 <= CLOSURE_ENERGY_BUDGET_J_M2
+                            && match self.coarse_criterion {
+                                CoarseCriterion::DroppedEnergy => {
+                                    e_drop_j_m2 <= CLOSURE_ENERGY_BUDGET_J_M2 * self.coarse_energy_budget_scale
+                                }
+                                _ => crit_eta[s] <= self.coarse_threshold,
+                            }
                             && max_ice_s < 1e-6
                             && max_cl_s < 1e-6
                             && max_vap_dev < 1e-3
@@ -2247,6 +2329,96 @@ impl KmWorld {
             self.steps += 1;
         }
         self.update_telemetry();
+    }
+
+    /// Prior-art error indicator (see `CoarseCriterion::GradientJump` / `Residual`) for shard `s`.
+    fn prior_art_eta(&self, s: usize, g: f64, dt: f64) -> f64 {
+        let n = GRID_N;
+        let (sx, sz) = (s % SHARDS_N, s / SHARDS_N);
+        let (x0, z0) = (sx * SHARD_B, sz * SHARD_B);
+        let st = |k: usize| [self.h[k] as f64, self.hu[k] as f64, self.hv[k] as f64];
+        match self.coarse_criterion {
+            CoarseCriterion::DroppedEnergy => 0.0,
+            CoarseCriterion::GradientJump => {
+                let mut eta = 0.0f64;
+                for iz in z0..(z0 + SHARD_B) {
+                    for ix in x0..(x0 + SHARD_B) {
+                        let a = st(iz * n + ix);
+                        let c = (g * a[0].max(1.0)).sqrt();
+                        // pair to the right (x normal) and above (z normal); also to the left/below at the shard's low faces
+                        if ix + 1 < n {
+                            let b = st(iz * n + ix + 1);
+                            eta = eta.max((a[0] - b[0]).abs() + (a[1] - b[1]).abs() / c);
+                        }
+                        if iz + 1 < n {
+                            let b = st(iz * n + ix + n);
+                            eta = eta.max((a[0] - b[0]).abs() + (a[2] - b[2]).abs() / c);
+                        }
+                        if ix == x0 && ix > 0 {
+                            let b = st(iz * n + ix - 1);
+                            eta = eta.max((a[0] - b[0]).abs() + (a[1] - b[1]).abs() / c);
+                        }
+                        if iz == z0 && iz > 0 {
+                            let b = st(iz * n + ix - n);
+                            eta = eta.max((a[0] - b[0]).abs() + (a[2] - b[2]).abs() / c);
+                        }
+                    }
+                }
+                eta
+            }
+            CoarseCriterion::Residual => {
+                const P: usize = SHARD_B + 2;
+                // two patches with a one-cell halo: actual and projected
+                let (mh, mhu, mhv, _) = project_block_p1(&self.h, &self.hu, &self.hv, x0, z0, SHARD_B, g);
+                let mut act = vec![[0.0f64; 3]; P * P];
+                let mut prj = vec![[0.0f64; 3]; P * P];
+                for pz in 0..P {
+                    for px in 0..P {
+                        let gx = x0 as isize + px as isize - 1;
+                        let gz = z0 as isize + pz as isize - 1;
+                        let inside = px >= 1 && px <= SHARD_B && pz >= 1 && pz <= SHARD_B;
+                        // reflecting wall halo outside the domain
+                        let (cx, cz) = (gx.clamp(0, n as isize - 1) as usize, gz.clamp(0, n as isize - 1) as usize);
+                        let mut u = st(cz * n + cx);
+                        if gx < 0 || gx >= n as isize { u[1] = -u[1]; }
+                        if gz < 0 || gz >= n as isize { u[2] = -u[2]; }
+                        act[pz * P + px] = u;
+                        if inside {
+                            let xi = ((px - 1) as f64 + 0.5) / SHARD_B as f64 - 0.5;
+                            let zi = ((pz - 1) as f64 + 0.5) / SHARD_B as f64 - 0.5;
+                            prj[pz * P + px] = [mh.eval(xi, zi).max(5.0), mhu.eval(xi, zi), mhv.eval(xi, zi)];
+                        } else {
+                            prj[pz * P + px] = u;
+                        }
+                    }
+                }
+                let dx = DX_M as f64;
+                let div = |patch: &Vec<[f64; 3]>, px: usize, pz: usize| -> [f64; 3] {
+                    let c = patch[pz * P + px];
+                    let fxr = rusanov_x(c, patch[pz * P + px + 1], g);
+                    let fxl = rusanov_x(patch[pz * P + px - 1], c, g);
+                    let fzr = rusanov_z(c, patch[(pz + 1) * P + px], g);
+                    let fzl = rusanov_z(patch[(pz - 1) * P + px], c, g);
+                    [
+                        (fxr[0] - fxl[0] + fzr[0] - fzl[0]) / dx,
+                        (fxr[1] - fxl[1] + fzr[1] - fzl[1]) / dx,
+                        (fxr[2] - fxl[2] + fzr[2] - fzl[2]) / dx,
+                    ]
+                };
+                let mut acc = 0.0f64;
+                for pz in 1..=SHARD_B {
+                    for px in 1..=SHARD_B {
+                        let (da, dp) = (div(&act, px, pz), div(&prj, px, pz));
+                        let c2 = g * mh.bar.max(1.0);
+                        let d0 = da[0] - dp[0];
+                        let d1 = da[1] - dp[1];
+                        let d2 = da[2] - dp[2];
+                        acc += d0 * d0 + (d1 * d1 + d2 * d2) / c2;
+                    }
+                }
+                VERIFY_INTERVAL_STEPS * dt * (acc / (SHARD_B * SHARD_B) as f64).sqrt()
+            }
+        }
     }
 
     /// Run `holon_closure::edge::Edge::sweep` across `b in {32, 16, 8, 4, 2}` to dynamically

@@ -1,4 +1,4 @@
-//! The frame: the universe as a grid of cells and frames, as arithmetic the engine computes.
+//! The frame: the universe as a grid of cells and frames, as arithmetic the engine computes. The walk that measures it is in `holon-baryo` (`cosmos.frame_walk`, `cosmos.frame_join`); the functions below are arithmetic on its results.
 //!
 //! # What this is
 //!
@@ -210,8 +210,8 @@ pub fn record_written_fraction(n: f64, n_final: f64) -> R {
     dark_energy_fraction(n, n_final)
 }
 
-/// The bias between matter and antimatter rates forced by the frame, `c / (2 n)`, with
-/// `n` the frames per Hubble time and `c` the order coefficient (`0.30` to `0.35`).
+/// The bias between matter and antimatter rates forced by the frame, `c / (2 n)` (one decay feeds one sector, so the net per decay is half the figure of one sector), with
+/// `n` the frames per Hubble time and `c` the order coefficient (`0.30` to `0.35` at its maximum on the fixed-count ladder; on frames of fixed duration `c` is `-Int rho(z) z^-2 dz`, `conformance/baryo/overshoot1/CONST_TAU_WALK.md`).
 pub fn order_bias(c: f64, n_frames_per_hubble_time: f64) -> R {
     let c = nonneg(c, "c")?;
     out(c / (2.0 * positive(n_frames_per_hubble_time, "n_frames_per_hubble_time")?), "order_bias")

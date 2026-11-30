@@ -967,14 +967,17 @@ mod tests {
 
 // ================================================================== STABFID-6B extension ====
 //
-// STUB (signatures for `tests/stabfid6b.rs`): the exact `Z[i]`-vector certifier of G3, the two
-// enumerations of G2 and the canonicalisation modulo global phase.
+// `conformance/rank/STABFID6B_PREREG.md` G2, G3: the exact `Z[i]`-vector certifier, the two
+// independent enumerations of the `n`-qubit stabilizer states, and the canonicalisation modulo
+// global phase. Integer arithmetic only; nothing here is floating point.
 
 pub use crate::stabalign::Zi;
 
-/// The stabilizer states of `n` qubits as canonical phase vectors: state `s` has amplitudes
+
+/// The stabilizer states of `n` qubits as canonical phase vectors: state `s` has amplitude
 /// `2^{-k_s/2} i^{ph[s*dim + x]}` at `x` where `ph != 4`, and `0` where `ph == 4`; the first
-/// present amplitude has exponent `0` (canonical modulo global phase).
+/// present amplitude has exponent `0` (canonical modulo global phase, by the unit of `Z[i]`
+/// that makes it `+1`).
 #[derive(Clone, Debug)]
 pub struct StabTable {
     pub n: usize,
@@ -984,58 +987,275 @@ pub struct StabTable {
 
 impl StabTable {
     pub fn dim(&self) -> usize {
-        todo!()
+        1usize << self.n
     }
     pub fn len(&self) -> usize {
-        todo!()
+        self.k.len()
     }
     pub fn is_empty(&self) -> bool {
-        todo!()
+        self.k.is_empty()
     }
     pub fn row(&self, s: usize) -> &[u8] {
-        todo!()
+        let d = self.dim();
+        &self.ph[s * d..(s + 1) * d]
     }
     pub fn from_rows(n: usize, rows: Vec<Vec<u8>>) -> StabTable {
-        todo!()
+        let dim = 1usize << n;
+        let mut k = Vec::with_capacity(rows.len());
+        let mut ph = Vec::with_capacity(rows.len() * dim);
+        for r in rows {
+            assert_eq!(r.len(), dim);
+            let cnt = r.iter().filter(|&&e| e != 4).count();
+            assert!(cnt.is_power_of_two(), "support of a stabilizer state is a power of two");
+            k.push(cnt.trailing_zeros() as u8);
+            ph.extend_from_slice(&r);
+        }
+        StabTable { n, k, ph }
     }
     pub fn sorted_keys(&self) -> Vec<Vec<u8>> {
-        todo!()
+        let mut v: Vec<Vec<u8>> = (0..self.len()).map(|s| self.row(s).to_vec()).collect();
+        v.sort();
+        v
     }
+    /// The sub-table of the states with `keep[s]`.
     pub fn filter(&self, keep: &[bool]) -> StabTable {
-        todo!()
+        assert_eq!(keep.len(), self.len());
+        let dim = self.dim();
+        let mut k = vec![];
+        let mut ph = vec![];
+        for s in 0..self.len() {
+            if keep[s] {
+                k.push(self.k[s]);
+                ph.extend_from_slice(&self.ph[s * dim..(s + 1) * dim]);
+            }
+        }
+        StabTable { n: self.n, k, ph }
     }
 }
 
+/// Multiply a phase vector by the unit that makes its first present amplitude `+1`.
 pub fn canonical_phases(ph: &[u8]) -> Vec<u8> {
-    todo!()
+    let e0 = ph.iter().copied().find(|&e| e != 4).expect("a state has a nonzero amplitude");
+    ph.iter().map(|&e| if e == 4 { 4 } else { (e + 4 - e0) & 3 }).collect()
 }
+
+/// Enumeration A of G2: the engine's own enumeration (flat `x` `(l, Q)`), `stabrank::enumerate_all`.
 pub fn enumerate_a(n: usize) -> StabTable {
-    todo!()
+    let rows: Vec<Vec<u8>> = crate::stabrank::enumerate_all(n).iter().map(|s| canonical_phases(&s.phases())).collect();
+    StabTable::from_rows(n, rows)
 }
+
+/// Apply `ε P_v` to a `Z[i]` vector: `P_v = i^{|a&u|} X^a Z^u`, `X^a Z^u |x> = (-1)^{u·x} |x ⊕ a>`.
+fn apply_pauli_signed(vec: &[Gi], n: usize, v: u32, eps: i32) -> Vec<Gi> {
+    let m = (1u32 << n) - 1;
+    let (a, u) = (v & m, v >> n);
+    let ph = ((a & u).count_ones() & 3) as u8;
+    let mut out = vec![Gi::ZERO; vec.len()];
+    for x in 0..vec.len() as u32 {
+        let mut g = vec[x as usize];
+        if g.is_zero() {
+            continue;
+        }
+        if (u & x).count_ones() & 1 == 1 {
+            g = g.neg();
+        }
+        g = g.mul_unit(ph);
+        if eps < 0 {
+            g = g.neg();
+        }
+        out[(x ^ a) as usize] = g;
+    }
+    out
+}
+
+/// Enumeration B of G2, independent of A: every Lagrangian subspace of `F_2^{2n}` (isotropic of
+/// dimension `n`) times every sign choice `ε ∈ {±1}^n` on its basis; the state is
+/// `∏_j (1 + ε_j P_{g_j}) |x>` for the first computational `x` it does not annihilate, divided
+/// by its first nonzero entry (an exact unit of `Z[i]`).
 pub fn enumerate_b(n: usize) -> StabTable {
-    todo!()
+    let mut rows: Vec<Vec<u8>> = vec![];
+    let dim = 1usize << n;
+    for basis in isotropic_subspaces(n, n) {
+        for eps in 0..(1u32 << n) {
+            let mut found = None;
+            for x in 0..dim {
+                let mut v = vec![Gi::ZERO; dim];
+                v[x] = Gi::ONE;
+                for (j, &g) in basis.iter().enumerate() {
+                    let e = if (eps >> j) & 1 == 1 { -1 } else { 1 };
+                    let pv = apply_pauli_signed(&v, n, g, e);
+                    v = v.iter().zip(&pv).map(|(a, b)| a.add(*b)).collect();
+                }
+                if v.iter().any(|g| !g.is_zero()) {
+                    found = Some(v);
+                    break;
+                }
+            }
+            let v = found.expect("a rank-one stabilizer projector does not annihilate every basis vector");
+            let first = *v.iter().find(|g| !g.is_zero()).unwrap();
+            let row: Vec<u8> = v
+                .iter()
+                .map(|&g| {
+                    if g.is_zero() {
+                        return 4u8;
+                    }
+                    let r = g.div_exact(first).expect("entries of a stabilizer state differ by units of Z[i]");
+                    match (r.re, r.im) {
+                        (1, 0) => 0,
+                        (0, 1) => 1,
+                        (-1, 0) => 2,
+                        (0, -1) => 3,
+                        other => panic!("not a unit: {other:?}"),
+                    }
+                })
+                .collect();
+            rows.push(row);
+        }
+    }
+    StabTable::from_rows(n, rows)
 }
+
+/// The two tables hold the same set of canonical states (equal as multisets of canonical rows).
 pub fn tables_equal_mod_phase(a: &StabTable, b: &StabTable) -> bool {
-    todo!()
+    a.n == b.n && a.len() == b.len() && a.sorted_keys() == b.sorted_keys()
 }
+
+/// `Σ |v_x|²`.
 pub fn zi_norm(v: &[Zi]) -> i128 {
-    todo!()
+    v.iter().map(|&(r, i)| (r as i128) * (r as i128) + (i as i128) * (i as i128)).sum()
 }
+
+/// `z_s = Σ_x conj(u_x) v_x` for state `s` of the table, `u_x = i^{ph}` (exact).
 pub fn overlap_z(v: &[Zi], t: &StabTable, s: usize) -> (i64, i64) {
-    todo!()
+    let row = t.row(s);
+    let (mut zr, mut zi) = (0i64, 0i64);
+    for (x, &e) in row.iter().enumerate() {
+        let (r, i) = v[x];
+        match e {
+            0 => {
+                zr += r;
+                zi += i;
+            }
+            1 => {
+                // conj(i) = -i : (r + i i)(-i) = i - r i ... = (i, -r)
+                zr += i;
+                zi -= r;
+            }
+            2 => {
+                zr -= r;
+                zi -= i;
+            }
+            3 => {
+                zr -= i;
+                zi += r;
+            }
+            _ => {}
+        }
+    }
+    (zr, zi)
 }
-/// `(F as (num, den) reduced, index of an argmax state)`.
+
+#[inline]
+fn zsq(z: (i64, i64)) -> u128 {
+    ((z.0 as i128) * (z.0 as i128) + (z.1 as i128) * (z.1 as i128)) as u128
+}
+
+/// `(F, argmax)`: `F = max_s |z_s|² / (2^{k_s} V)` as a reduced fraction. Exact.
 pub fn max_fidelity(v: &[Zi], t: &StabTable) -> ((u128, u128), usize) {
-    todo!()
+    let norm = zi_norm(v) as u128;
+    let mut best: (u128, u128) = (0, 1); // |z|^2 / 2^k
+    let mut arg = 0usize;
+    for s in 0..t.len() {
+        let num = zsq(overlap_z(v, t, s));
+        let den = 1u128 << t.k[s];
+        if num * best.1 > best.0 * den {
+            best = (num, den);
+            arg = s;
+        }
+    }
+    (reduce(best.0, best.1 * norm), arg)
 }
-/// Every state has `p_s < tn/td`, exactly.
+
+/// Every state has `p_s < tn/td`, exactly: `td |z_s|² < tn 2^{k_s} V` for all `s`.
 pub fn certified_below(v: &[Zi], t: &StabTable, tn: u128, td: u128) -> bool {
-    todo!()
+    let norm = zi_norm(v) as u128;
+    (0..t.len()).all(|s| td * zsq(overlap_z(v, t, s)) < tn * (1u128 << t.k[s]) * norm)
 }
+
+/// G3: certified below `1/4`.
 pub fn certified_below_quarter(v: &[Zi], t: &StabTable) -> bool {
-    todo!()
+    certified_below(v, t, 1, 4)
 }
-/// The states `s` with `p_s >= tn/td` against `v`, as a keep-mask (`true` = not removed).
+
+/// The keep-mask of the planted reduction (G7): `false` for the states with `p_s >= tn/td`.
 pub fn keep_mask_below(v: &[Zi], t: &StabTable, tn: u128, td: u128) -> Vec<bool> {
-    todo!()
+    let norm = zi_norm(v) as u128;
+    (0..t.len()).map(|s| td * zsq(overlap_z(v, t, s)) < tn * (1u128 << t.k[s]) * norm).collect()
+}
+
+// ---- enumeration B's own isotropic-subspace generator (independent of stabalign.rs and stabrank.rs)
+
+fn sp_form(n: usize, v1: u32, v2: u32) -> u32 {
+    let m = (1u32 << n) - 1;
+    (((v1 & m) & (v2 >> n)).count_ones() + ((v1 >> n) & (v2 & m)).count_ones()) & 1
+}
+
+/// Reduced row echelon form over `F_2` (pivot = highest set bit), rows sorted descending.
+pub fn rref_hi(basis: &[u32]) -> Vec<u32> {
+    let mut rows: Vec<u32> = vec![];
+    for &b in basis {
+        let mut v = b;
+        for &r in &rows {
+            if v & (1 << (31 - r.leading_zeros())) != 0 {
+                v ^= r;
+            }
+        }
+        if v == 0 {
+            continue;
+        }
+        let p = 31 - v.leading_zeros();
+        for r in rows.iter_mut() {
+            if *r & (1 << p) != 0 {
+                *r ^= v;
+            }
+        }
+        rows.push(v);
+    }
+    rows.sort_by(|a, b| b.cmp(a));
+    rows
+}
+
+/// Every isotropic subspace of dimension `r` of the symplectic space `F_2^{2n}` (vector `a | u << n`),
+/// each as its canonical RREF basis, sorted.
+pub fn isotropic_subspaces(n: usize, r: usize) -> Vec<Vec<u32>> {
+    let top = 1u32 << (2 * n);
+    let mut cur: Vec<Vec<u32>> = vec![vec![]];
+    for _ in 0..r {
+        let mut seen: std::collections::HashSet<Vec<u32>> = Default::default();
+        let mut next: Vec<Vec<u32>> = vec![];
+        for b in &cur {
+            let mut span = vec![0u32];
+            for &g in b {
+                let l = span.len();
+                for i in 0..l {
+                    span.push(span[i] ^ g);
+                }
+            }
+            let inspan: std::collections::HashSet<u32> = span.into_iter().collect();
+            for v in 1..top {
+                if inspan.contains(&v) || b.iter().any(|&g| sp_form(n, g, v) == 1) {
+                    continue;
+                }
+                let mut nb = b.clone();
+                nb.push(v);
+                let key = rref_hi(&nb);
+                if seen.insert(key.clone()) {
+                    next.push(key);
+                }
+            }
+        }
+        next.sort();
+        cur = next;
+    }
+    cur
 }

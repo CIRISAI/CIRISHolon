@@ -1,7 +1,7 @@
 //! STABFID-6B instrument tests (`conformance/rank/STABFID6B_PREREG.md`). Development uses
 //! n = 1, 2, 3 (where theorems decide everything) and PLANTED objectives only: no test runs the
 //! minimiser on the real 4-qubit objective.
-use holon::stabalign::*;
+use holon::stabalign::{check_complex, pauli_mul_sign, Opts};
 use holon::stabfid::*;
 use holon::stabfid_min::*;
 
@@ -35,31 +35,29 @@ fn face_power(n: usize) -> Vec<f64> {
     v
 }
 
+fn exhaustive() -> Opts {
+    Opts { prune: false, ..Default::default() }
+}
+
 #[test]
 fn isotropic_counts_match_the_closed_forms() {
-    // n = 3: 63*2 + 315*4 + 135*8 = 2,466 projectors of rank < 8
-    let c3 = projector_counts(3);
-    assert_eq!(c3.iter().map(|&(_, s, _)| s).collect::<Vec<_>>(), vec![63, 315, 135]);
-    assert_eq!(c3.iter().map(|&(_, _, p)| p).sum::<usize>(), 2_466);
-    // n = 4: 255, 5,355, 11,475, 2,295 subspaces; 510 + 21,420 + 91,800 + 36,720 = 150,450
-    let c4 = projector_counts(4);
-    assert_eq!(c4.iter().map(|&(_, s, _)| s).collect::<Vec<_>>(), vec![255, 5_355, 11_475, 2_295]);
-    assert_eq!(c4.iter().map(|&(_, _, p)| p).collect::<Vec<_>>(), vec![510, 21_420, 91_800, 36_720]);
-    assert_eq!(c4.iter().map(|&(_, _, p)| p).sum::<usize>(), 150_450);
+    let c = |n: usize| (1..=n).map(|r| isotropic_subspaces(n, r).len()).collect::<Vec<_>>();
+    assert_eq!(c(3), vec![63, 315, 135]);
+    assert_eq!((1..=3).map(|r| isotropic_subspaces(3, r).len() << r).sum::<usize>(), 2_466);
+    assert_eq!(c(4), vec![255, 5_355, 11_475, 2_295]);
+    let p4: Vec<usize> = (1..=4).map(|r| isotropic_subspaces(4, r).len() << r).collect();
+    assert_eq!(p4, vec![510, 21_420, 91_800, 36_720]);
+    assert_eq!(p4.iter().sum::<usize>(), 150_450);
 }
 
 #[test]
 fn product_of_commuting_paulis_has_the_stated_sign() {
-    // Z (v = 1<<n) and Z: Z*Z = I = P_0 -> sign +; X*Z anticommute (panics elsewhere); on 2 qubits XX * ZZ = -YY
-    // P_{XX} = X0X1: a = 0b11, u = 0 -> v = 0b11 ; P_{ZZ}: a = 0, u = 0b11 -> v = 0b11 << 2 ; P_{YY} = (i XZ)(i XZ): a = u = 0b11
+    // on 2 qubits XX * ZZ = -YY (stab-align's sign function, which enumeration B and the alignment search share)
     let n = 2;
     let xx = 0b11u32;
     let zz = 0b11u32 << n;
-    let yy = 0b11u32 | (0b11u32 << n);
-    assert_eq!(sp(n, xx, zz), 0);
-    assert_eq!(mul_sign(n, xx, zz), 1, "XX * ZZ = -YY");
-    assert_eq!(xx ^ zz, yy);
-    assert_eq!(mul_sign(n, zz, xx), 1, "ZZ * XX = -YY as well (they commute)");
+    assert_eq!(pauli_mul_sign(xx, zz, n), -1);
+    assert_eq!(pauli_mul_sign(zz, xx, n), -1);
 }
 
 #[test]
@@ -130,43 +128,45 @@ fn g4_known_answer_states_are_not_below_a_quarter_at_n4() {
 
 #[test]
 fn alignment_lemma11_holds_at_n3_and_the_projector_route_gives_the_same_f0() {
-    let p = Projectors::new(3);
-    assert_eq!(p.total(), 2_466);
     let t = enumerate_a(3);
     for seed in 1..=16u64 {
         let v = round_zi(&haar_state(900_000 + seed, 8), 20);
-        let al = p.alignment(&v);
-        assert!(al.lemma11_holds(), "seed {seed}: F_m > F_0 at n = 3, violates Lemma 11");
-        assert!(al.aligned(), "every state on at most 3 qubits is aligned (Corollary 3)");
+        let al = check_complex(3, &v, &exhaustive());
+        assert_eq!((1..=3).map(|r| (al.nodes[r] as usize) << r).sum::<usize>(), 2_466);
+        assert!(al.aligned, "every state on at most 3 qubits is aligned (Corollary 3), seed {seed}");
         let ((num, den), _) = max_fidelity(&v, &t);
-        let (a, b) = al.f0();
-        assert_eq!(a * den, num * b, "F_0 by projectors vs by the stabilizer list");
+        assert_eq!(holon_reduce(al.p, al.q), (num, den), "F_0 by projectors vs by the stabilizer list");
     }
+}
+
+fn holon_reduce(a: u128, b: u128) -> (u128, u128) {
+    reduce(a, b)
 }
 
 #[test]
 fn alignment_g1_at_n4_on_64_seeded_states() {
-    let p = Projectors::new(4);
-    assert_eq!(p.total(), 150_450);
     let t = enumerate_a(4);
     for seed in 1..=64u64 {
         let v = round_zi(&haar_state(900_000 + seed, 16), 20);
-        let al = p.alignment(&v);
-        assert_eq!(al.count[1..].iter().sum::<usize>(), 150_450);
-        assert!(al.lemma11_holds(), "seed {seed}");
-        assert!(al.f0_at_least(23_636, 100_000), "seed {seed}");
+        let al = check_complex(4, &v, &exhaustive());
+        assert_eq!((1..=4).map(|r| (al.nodes[r] as usize) << r).sum::<usize>(), 150_450);
+        assert!(!al.violated.iter().any(|r| (1..=3).contains(r)), "seed {seed}: Lemma 11 violated");
+        assert!(al.p * 100_000 >= 23_636 * al.q, "seed {seed}: below the chain floor");
         let ((num, den), _) = max_fidelity(&v, &t);
-        let (a, b) = al.f0();
-        assert_eq!(a * den, num * b);
+        assert_eq!(reduce(al.p, al.q), (num, den));
     }
 }
 
 #[test]
 fn alignment_check_fires_on_a_synthetic_violation() {
-    // a control that can fail: F_1 > F_0 is flagged
-    let al = Alignment { n: 4, norm: 1, nmax: vec![0, 16, 16, 16, 4], count: vec![0; 5] };
-    assert!(!al.lemma11_holds());
-    assert_eq!(al.violated_ms(), vec![1, 2, 3]);
+    // a control that can fail: a state whose F_0 is below 1/4 would flag rank 0 (F_4 = 1/4 > F_0) -
+    // here the verdict function is fed a Raw with F_1 > F_0 at n = 4 and must name the ranks
+    use holon::stabalign::{verdict, Raw, RankMax};
+    let rm = |r: usize, a: i64| RankMax { r, a, gens: vec![], s: 0 };
+    let raw = Raw { n: 4, norm: 1, ranks: vec![rm(0, 1), rm(1, 16), rm(2, 16), rm(3, 16), rm(4, 4)], nodes: vec![0; 5] };
+    let al = verdict(&raw);
+    assert!(!al.aligned);
+    assert!(al.violated.contains(&1) && al.violated.contains(&2) && al.violated.contains(&3));
 }
 
 #[test]

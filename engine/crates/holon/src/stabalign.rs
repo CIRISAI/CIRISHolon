@@ -1045,3 +1045,73 @@ pub fn trivector_invariant(n: usize, t: u64) -> Vec<u32> {
     out.push(basis.len() as u32);
     out
 }
+
+// ------------------------------------------------------------------ STABFID-6B: complex Z[i] targets
+//
+// STABFID-6B (`conformance/rank/STABFID6B_PREREG.md` G1) needs the same exact alignment test for
+// complex targets. The search above uses the target only through the table `e(P) = <v|P|v>`, an
+// integer for every Hermitian Pauli whether or not `v` is real, so the same `Search` and
+// `verdict` apply unchanged; only the table is new. Appended, nothing above is touched.
+
+/// A Gaussian-integer amplitude `(re, im)`.
+pub type Zi = (i64, i64);
+
+/// `e[(z<<n)|x] = <v|P(x,z)|v>` for `v` in `Z[i]^{2^n}`, `P = i^{|x&z|} X^x Z^z`, with
+/// `X^x Z^z |u> = (-1)^{z.u} |u ^ x>`. Every entry is an exact integer (panics if an imaginary
+/// part survives: `P` is Hermitian).
+pub fn pauli_table_complex(n: usize, v: &[Zi]) -> Vec<i64> {
+    let dim = 1usize << n;
+    assert_eq!(v.len(), dim);
+    let mut table = vec![0i64; 1usize << (2 * n)];
+    for z in 0..dim {
+        for x in 0..dim {
+            let ph = ((x & z).count_ones() & 3) as u8;
+            let (mut sre, mut sim) = (0i128, 0i128);
+            for u in 0..dim {
+                let (r, i) = (v[u].0 as i128, v[u].1 as i128);
+                let (r, i) = if (z & u).count_ones() & 1 == 1 { (-r, -i) } else { (r, i) };
+                let (pr, pi) = match ph {
+                    0 => (r, i),
+                    1 => (-i, r),
+                    2 => (-r, -i),
+                    _ => (i, -r),
+                };
+                let w = u ^ x;
+                let (qr, qi) = (v[w].0 as i128, -(v[w].1 as i128));
+                sre += qr * pr - qi * pi;
+                sim += qr * pi + qi * pr;
+            }
+            assert_eq!(sim, 0, "expectation of a Hermitian Pauli must be real");
+            table[(z << n) | x] = i64::try_from(sre).expect("Pauli expectation fits i64");
+        }
+    }
+    table
+}
+
+/// The per-rank maxima `A_r` of a `Z[i]` vector (as [`max_overlaps`] for real ones).
+pub fn max_overlaps_complex(n: usize, v: &[Zi], opts: &Opts) -> Raw {
+    let e = pauli_table_complex(n, v);
+    let norm: i64 = v.iter().map(|&(r, i)| r * r + i * i).sum();
+    let mut best = vec![0i64; n + 1];
+    if let Some(sd) = &opts.seed {
+        assert_eq!(sd.len(), n + 1);
+        best = sd.clone();
+    }
+    best[0] = best[0].max(norm);
+    let mut s = Search { n, e: &e, opts, best, wit: vec![None; n + 1], nodes: vec![0; n + 1] };
+    s.nodes[0] = 1;
+    let mut gens = vec![];
+    s.dfs(&mut gens, &[0u32], &[1i8], &[norm], opts.shard);
+    let ranks = (0..=n)
+        .map(|r| {
+            let (g, sg) = s.wit[r].clone().unwrap_or((vec![], 0));
+            RankMax { r, a: s.best[r], gens: g, s: sg }
+        })
+        .collect();
+    Raw { n, norm, ranks, nodes: s.nodes }
+}
+
+/// The exact alignment verdict of a `Z[i]` vector.
+pub fn check_complex(n: usize, v: &[Zi], opts: &Opts) -> Alignment {
+    verdict(&max_overlaps_complex(n, v, opts))
+}

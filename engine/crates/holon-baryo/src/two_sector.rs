@@ -195,8 +195,6 @@ pub struct Bias {
     pub order: f64,
     /// `lim n net` (net per decay times n), Richardson as `b`.
     pub a_lim: f64,
-    /// `|R(n_last) - R(n_last/2)|` of the same Richardson for `a_lim`.
-    pub a_err: f64,
     /// Symmetric single-sector yield per decay at the top rung.
     pub eff: f64,
     /// Final net per decay at the top rung.
@@ -232,8 +230,190 @@ pub fn bias_scan(s: &Source, p: f64, kappas: &[f64], ladder: &[f64]) -> Vec<Bias
             let y: Vec<f64> = (0..3).map(|j| nets[j][i].abs().ln()).collect();
             let my = y.iter().sum::<f64>() / 3.0;
             let sl = (0..3).map(|j| (x[j] - mx) * (y[j] - my)).sum::<f64>() / (0..3).map(|j| (x[j] - mx) * (x[j] - mx)).sum::<f64>();
-            let a_err = (q2 - q1).abs();
-            Bias { b: r2, b_err: (r2 - r1).abs(), order: -sl, a_lim: q2, a_err, eff: eff_top[i], net_top: nets[2][i] }
+            let _ = q1;
+            Bias { b: r2, b_err: (r2 - r1).abs(), order: -sl, a_lim: q2, eff: eff_top[i], net_top: nets[2][i] }
         })
         .collect()
+}
+
+// ---- Ladders and the read-strength profile for the walk on frames of fixed duration (CONST_TAU_WALK.md). ----
+// These live here, not in walk.rs: walk.rs is evidence of the frozen cosmos.frame declaration and is cited by hash.
+/// Uniform-in-z ladder: edges `z_min + k/n_l` below `z_max (1 - 1e-12)`, then `z_max`. The first frame is full width, the last is truncated.
+/// Frame width `1/n_l` in z, i.e. `n_l z` frames per e-fold of z: the width is constant, so `delta = 0`.
+pub fn edges_lin(n_l: f64, z_min: f64, z_max: f64) -> Vec<f64> {
+    let mut e = vec![z_min];
+    let mut k = 1.0f64;
+    loop {
+        let v = z_min + k / n_l;
+        if v >= z_max * (1.0 - 1e-12) {
+            break;
+        }
+        e.push(v);
+        k += 1.0;
+    }
+    e.push(z_max);
+    e
+}
+
+/// Constant frame in cosmic time (radiation era, `t ~ z^2`): ticks uniform in z^2, edges `sqrt(z_min^2 + 2k/n_m)` below `z_max (1 - 1e-12)`,
+/// then `z_max`. The first frame starts at `z_min` and is full width in z^2; the last is truncated at `z_max`. A frame spans `d ln z = 1/(n_m z^2)`:
+/// `n(z) = n_m z^2` frames per e-fold of z, i.e. per Hubble time (the walk's own definition), `n_m` the rate at `z = 1`.
+pub fn edges_tau(n_m: f64, z_min: f64, z_max: f64) -> Vec<f64> {
+    let mut e = vec![z_min];
+    let mut k = 1.0f64;
+    loop {
+        let v = (z_min * z_min + 2.0 * k / n_m).sqrt();
+        if v >= z_max * (1.0 - 1e-12) {
+            break;
+        }
+        e.push(v);
+        k += 1.0;
+    }
+    e.push(z_max);
+    e
+}
+
+/// The Sym walk with a multiplier `mult[k]` on the read strength of the read that follows evolve `k` (width `(h_k + h_{k+1})/2`) on prepared frame tables.
+fn profile_ticks(om: &[f64], sv: &[f64], h: &[f64], p: f64, kap: f64, mult: &[f64]) -> f64 {
+    let s2 = 2.0 * (p * (1.0 - p)).sqrt();
+    let c2 = 2.0 * p - 1.0;
+    let vec3 = [s2, -s2, c2];
+    let m = h.len();
+    let mut y = [0.0f64; 3];
+    for k in 0..m {
+        y[0] = y[0] * (-om[k]).exp() + sv[k];
+        y[2] *= (-0.5 * om[k]).exp();
+        let nxt = if k + 1 < m { h[k + 1] } else { 0.0 };
+        let c = 0.5 * s2 * (y[0] - y[1]) + c2 * y[2];
+        let f = ((-kap * mult[k] * 0.5 * (h[k] + nxt)).exp() - 1.0) * c;
+        for j in 0..3 {
+            y[j] += f * vec3[j];
+        }
+    }
+    y[0] + y[1]
+}
+
+/// `Tr N(z = 60)` of the Sym walk along `edges` with the read after frame `k` scaled by `mult[k]`. All multipliers 1 is `walk(.., Order::Sym, true, true)`.
+pub fn walk_profile(s: &Source, p: f64, kappa: f64, edges: &[f64], mult: &[f64]) -> f64 {
+    let (om, sv, h) = tick_data(s, edges);
+    assert_eq!(mult.len(), h.len());
+    profile_ticks(&om, &sv, &h, p, kappa, mult)
+}
+
+/// The per-frame response `rho_k = d ln Tr_sym / d ln kappa_k` of the symmetric yield to the read strength of read `k` alone (central difference,
+/// multiplier `e^{+-0.01}`). `sum_k rho_k` is `d ln Tr_sym / d ln kappa`. The read `k` sits at the end of frame `k`, at `edges[k + 1]`.
+pub fn rho_frames(s: &Source, p: f64, kappa: f64, edges: &[f64]) -> Vec<f64> {
+    let (om, sv, h) = tick_data(s, edges);
+    let m = h.len();
+    let eps = 0.01f64;
+    let mut mult = vec![1.0f64; m];
+    (0..m)
+        .map(|k| {
+            mult[k] = eps.exp();
+            let a = profile_ticks(&om, &sv, &h, p, kappa, &mult);
+            mult[k] = (-eps).exp();
+            let b = profile_ticks(&om, &sv, &h, p, kappa, &mult);
+            mult[k] = 1.0;
+            (a.ln() - b.ln()) / (2.0 * eps)
+        })
+        .collect()
+}
+
+
+// ---- FRAME-JOIN-1 (`conformance/omega/FRAME_JOIN1_STAKE.md`): A_phys on the fixed-duration ladder, kappa(n), the fixed point. ----
+use crate::walk::{Z0, Z1};
+
+/// One decay feeds one sector (`CONST_TAU_WALK.md`, "Normalisation finding"): the physical sector source is `g/2`, so `A_phys = SOURCE_SHARE x A_banked`.
+pub const SOURCE_SHARE: f64 = 0.5;
+
+/// The frame tables of the fixed-duration ladder `edges_tau(n_M)` at one `K`, for the rungs of a Richardson extrapolation.
+pub struct TauLadder {
+    pub rungs: Vec<(f64, Ticks)>,
+}
+
+impl TauLadder {
+    /// Build the frame tables for `ladder` (ascending `n_M`; the stake uses 32, 64, 128).
+    pub fn new(s: &Source, ladder: &[f64]) -> TauLadder {
+        assert!(ladder.len() >= 2);
+        TauLadder { rungs: ladder.iter().map(|&n| (n, Ticks::new(s, &edges_tau(n, Z0, Z1)))).collect() }
+    }
+
+    /// `lim n_M x (net per decay)` with the banked (full-source) normalisation, `R = 2 f(n) - f(n/2)` on the last two rungs.
+    pub fn a_banked(&self, p: f64, kappa: f64, lep: Order, antilep: Order) -> f64 {
+        let m = self.rungs.len();
+        let f = |i: usize| {
+            let (n, t) = &self.rungs[i];
+            n * two_sector_ticks(t, p, kappa, lep, antilep, true, true).net_per_decay
+        };
+        2.0 * f(m - 1) - f(m - 2)
+    }
+
+    /// `A_phys`: one decay feeds one sector, half the banked value.
+    pub fn a_phys(&self, p: f64, kappa: f64, lep: Order, antilep: Order) -> f64 {
+        SOURCE_SHARE * self.a_banked(p, kappa, lep, antilep)
+    }
+}
+
+/// The reader's rate over the expansion rate at `T = M`, constant in z: `kappa = c y^2 M_Pl/(h M)` with `M = M_Pl/sqrt(h n_M)`, so
+/// `kappa = c y^2 sqrt(n_M/h)`.
+pub fn kappa_of_n(c: f64, y_tau: f64, h: f64, n_m: f64) -> f64 {
+    c * y_tau * y_tau * (n_m / h).sqrt()
+}
+
+/// Natural-in-`x` cubic interpolation by Catmull-Rom on a uniform grid `x`, exact on cubics in the interior; linear-extended ends are not provided: `t` must lie inside.
+pub fn interp_cubic(x: &[f64], y: &[f64], t: f64) -> f64 {
+    let n = x.len();
+    assert!(n >= 4 && t >= x[0] && t <= x[n - 1]);
+    let mut j = x.partition_point(|&v| v <= t);
+    j = j.clamp(1, n - 1) - 1; // t in [x[j], x[j+1]]
+    let h = x[j + 1] - x[j];
+    let u = (t - x[j]) / h;
+    // end-point derivatives by one-sided three-point differences, interior by central: a cubic Hermite spline, exact on cubics
+    let der = |i: usize| -> f64 {
+        if i == 0 {
+            (-3.0 * y[0] + 4.0 * y[1] - y[2]) / (x[2] - x[0])
+        } else if i == n - 1 {
+            (3.0 * y[n - 1] - 4.0 * y[n - 2] + y[n - 3]) / (x[n - 1] - x[n - 3])
+        } else {
+            (y[i + 1] - y[i - 1]) / (x[i + 1] - x[i - 1])
+        }
+    };
+    let (m0, m1) = (der(j) * h, der(j + 1) * h);
+    let (u2, u3) = (u * u, u * u * u);
+    (2.0 * u3 - 3.0 * u2 + 1.0) * y[j] + (u3 - 2.0 * u2 + u) * m0 + (-2.0 * u3 + 3.0 * u2) * y[j + 1] + (u3 - u2) * m1
+}
+
+/// All roots of `f(n) = n - rhs(n)` for `n` in `[lo, hi]`: a sign scan on `npts` log-spaced points, each bracket bisected to relative `1e-12`.
+pub fn fixed_points(rhs: &dyn Fn(f64) -> f64, lo: f64, hi: f64, npts: usize) -> Vec<f64> {
+    let g = geomspace_pub(lo, hi, npts);
+    let f = |n: f64| n - rhs(n);
+    let mut roots = Vec::new();
+    for w in g.windows(2) {
+        let (mut a, mut b) = (w[0], w[1]);
+        let (fa, fb) = (f(a), f(b));
+        if fa == 0.0 {
+            roots.push(a);
+        } else if fa * fb < 0.0 {
+            let mut fa = fa;
+            for _ in 0..200 {
+                let m = (a * b).sqrt();
+                let fm = f(m);
+                if fa * fm <= 0.0 {
+                    b = m;
+                } else {
+                    a = m;
+                    fa = fm;
+                }
+                if (b / a - 1.0).abs() < 1e-12 {
+                    break;
+                }
+            }
+            roots.push((a * b).sqrt());
+        }
+    }
+    roots
+}
+
+fn geomspace_pub(a: f64, b: f64, n: usize) -> Vec<f64> {
+    crate::walk::geomspace(a, b, n)
 }

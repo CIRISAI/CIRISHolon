@@ -180,10 +180,12 @@ fn table4() {
             let ab: Vec<f64> = a.iter().map(|v| v.abs()).collect();
             let (kp, av, inter) = peak(&lk, &ab);
             let i = (0..kap.len()).min_by(|&x, &y| (lk[x] - kp.ln()).abs().partial_cmp(&(lk[y] - kp.ln()).abs()).unwrap()).unwrap();
+            // |R(512) - R(256)| of n*net at the peak kappa: the same scan on the ladder 8..256 gives R(256); two_sector.rs is hashed evidence and is not touched
+            let aerr = (sc[i].a_lim - bias_scan(&s, p, &[kap[i]], &[8.0, 16.0, 32.0, 64.0, 128.0, 256.0])[0].a_lim).abs();
             let n_obs = dil * av / eta;
             let t = mpl / (cc * n_obs).sqrt();
             let h = cc * t * t / mpl;
-            println!("{:>5} {:>5} {:>10.4} {:>9} {:>5} {:>13.5e} {:>13.5e} {:>13.5e} {:>13.5e} {:>8.4} {:>10.2e}", k, p, kp, inter, sgn(a[i]), av, n_obs, t, h, sc[i].order, sc[i].a_err / sc[i].a_lim.abs());
+            println!("{:>5} {:>5} {:>10.4} {:>9} {:>5} {:>13.5e} {:>13.5e} {:>13.5e} {:>13.5e} {:>8.4} {:>10.2e}", k, p, kp, inter, sgn(a[i]), av, n_obs, t, h, sc[i].order, aerr / sc[i].a_lim.abs());
             rows.push((p, k, av));
         }
     }

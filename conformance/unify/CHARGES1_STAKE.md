@@ -135,3 +135,8 @@ S1 is therefore recorded as: **miss on size (a named 14-state family exists), hi
   of the generation, and there is none below 15. Plants P0 to P3 are unchanged and run on R2 as before.
 - A cross-check added to the tests: the colour-sector-split search is compared with a naive enumeration of
   every chiral multiset on a small alphabet (bound 2, up to 8 states).
+
+**Second correction, same date, from the same run.** P3 as staked (on R2, bound 5, nothing at 15 or fewer)
+also fails, for the same reason: the 14-state family needs no hypercharge above `|y6| = 5` for its
+`y6 = 1..5` members (ten sets at bound 5). P3 is therefore recorded as a miss on R2. P3 read on R4 (post-run
+reading, as the R4 amendment above) is: no R4 solution at 16 states or fewer at bound 5.

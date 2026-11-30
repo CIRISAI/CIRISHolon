@@ -202,3 +202,5 @@ underlying object is real, not a priority contest. The two-way concept map and t
 cross-validation protocol are in `conformance/omega/PRIOR_ART_CONVERGENCE.md`.
 
 **CORRECTION 2026-11-29 (the frame):** the claim that the frame accounts for the matter excess and the epoch is withdrawn; see the block at the end of `OBJECT.md`.
+
+**RESULT 2026-11-29 (the frame's own walk):** on frames of fixed duration, three stakes met, the matter excess puts the origin of matter at `1.25e16` to `1.85e16` GeV, with the dark-energy relation's `4.76e4` frames inside the walk's range; the reader's rate is the prediction. See the block at the end of `OBJECT.md`.

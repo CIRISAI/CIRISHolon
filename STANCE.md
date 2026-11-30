@@ -670,3 +670,5 @@ a nontrivial quantitative bound or prediction forced before the data is read
 credence is staked on it here; the kills decide.
 
 **CORRECTION 2026-11-29 (the frame):** the account of the matter excess, the epoch and the neutrino line are withdrawn from the text above; see the block at the end of `OBJECT.md`.
+
+**RESULT 2026-11-29 (the frame's own walk):** on frames of fixed duration, three stakes met, the matter excess puts the origin of matter at `1.25e16` to `1.85e16` GeV, with the dark-energy relation's `4.76e4` frames inside the walk's range; the reader's rate is the prediction. See the block at the end of `OBJECT.md`.

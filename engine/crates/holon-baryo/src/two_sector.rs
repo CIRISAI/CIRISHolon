@@ -236,7 +236,8 @@ pub fn bias_scan(s: &Source, p: f64, kappas: &[f64], ladder: &[f64]) -> Vec<Bias
         .collect()
 }
 
-// The ladders and the per-frame response of the fixed-duration walk (CONST_TAU_STAKE.md), moved here from walk.rs so that walk.rs stays the bytes standard/registry/cosmos.frame.json cites.
+// ---- Ladders and the read-strength profile for the walk on frames of fixed duration (CONST_TAU_WALK.md). ----
+// These live here, not in walk.rs: walk.rs is evidence of the frozen cosmos.frame declaration and is cited by hash.
 /// Uniform-in-z ladder: edges `z_min + k/n_l` below `z_max (1 - 1e-12)`, then `z_max`. The first frame is full width, the last is truncated.
 /// Frame width `1/n_l` in z, i.e. `n_l z` frames per e-fold of z: the width is constant, so `delta = 0`.
 pub fn edges_lin(n_l: f64, z_min: f64, z_max: f64) -> Vec<f64> {
@@ -317,3 +318,4 @@ pub fn rho_frames(s: &Source, p: f64, kappa: f64, edges: &[f64]) -> Vec<f64> {
         })
         .collect()
 }
+

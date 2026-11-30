@@ -40,7 +40,7 @@ S3 MET means the mechanism stands: on fixed frames the net is first order in 1/n
 
 Largest n_M that fit: 128 (230400 frames, 18 s). The doubling shows `n_M D` converging with Richardson error under 1.1 % of a_tau. The same-sign cells (K = 10 kappa 5; K = 46 kappa 1) are cells where the prediction already has the banked sign; no sign was missed. At K = 46 and kappa up to 0.5, q = 1.02 and Richardson errors of 1.0 to 1.1 % are visible, so the 0.5 to 1 % coefficient differences there are of the size of the extrapolation error.
 
-## Per-decay normalisation (answer from the code; not a stake)
+## Normalisation finding: the banked two-sector A is twice the per-decay value (answer from the code; not a stake)
 
 In `src/two_sector.rs`, `sector_walk` adds `t.sv[k]` to each sector (lines 115 to 118): each sector is driven by the FULL source `g` (modelling choice 1, lines 35 to 36). `net_per_decay` (line 168) divides `Tr n_L - Tr n_Lbar` by `t.decays`, the total `Sum g` with the washout off (lines 68 to 70, built at line 64). One heavy-neutrino decay feeds the lepton OR the antilepton sector, with weight 1/2 each at epsilon = 0, so the physical sector source is `g/2` and the denominator stays `Sum g`. The comment at lines 35 to 36 ("the factor would cancel in every ratio") is wrong for the net: it cancels for ratios to a sector's own yield, not for the net divided by total decays.
 
@@ -57,6 +57,18 @@ Run (`const_tau split`, source explicitly split g/2 to each sector, same denomin
 ```
 
 Result: the banked A_max (TWO_SECTOR_WALK table 3, and the n_obs and T* derived from it) is TWICE the per-decay value as it stands; the physical net per decay is `c/(2n)` times the efficiency. The banked record is unchanged; everything below uses the halved (physical) normalisation, `A_phys = A_banked/2`.
+
+Affected banked figures, as banked and per decay (A and n scale as 2:1; T = M_Pl/sqrt(17.1511 n) so T scales by sqrt 2). The banked records (`TWO_SECTOR_WALK.md`, its table 3, `tests/two_sector.rs`, `src/two_sector.rs`) are NOT edited, nothing is registered, no root doc touched.
+
+| banked figure (TWO_SECTOR_WALK table 3) | as banked | per decay (halved) |
+|---|---|---|
+| A_max, range over the 9 (K, p) rows | 0.004 to 0.025 | 0.002 to 0.0125 |
+| n_obs | 5.8e4 to 4.0e5 | 2.9e4 to 2.0e5 |
+| T* | 4.7e15 to 1.22e16 GeV | 6.6e15 to 1.73e16 GeV (scaled, not rerun) |
+| re-run here, K = 46, p = 0.5, banked ladder | A 3.68e-3, n 5.80e4, T 1.22e16 | A 1.84e-3, n 2.90e4, T 1.73e16 |
+| re-run here, K = 10, p = 0.5, banked ladder | A 1.98e-2, n 3.11e5, T 5.28e15 | A 9.89e-3, n 1.56e5, T 7.47e15 |
+
+Not affected: the coefficient `c`, `D`, `b` (ratios of a sector's own yield or of the net to the symmetric yield per decay of one sector; `FRAME_COEFF.md` table 5 uses `c` alone, with no efficiency, and is a different unit conversion). The two-sector FIGURES that carry the efficiency, the net per decay, A, n_obs and T*, are the ones that double.
 
 ## Epoch on the fixed-duration walk
 
@@ -108,3 +120,37 @@ With lepton = ER and antilepton = RE, the net is negative on the banked ladder a
 ## What I could not verify
 
 Whether the one-Planck-time frame really has `n(z) = n_M z^2` (radiation era only; the walk's z range 0.01 to 60 is run entirely with it); K >= 50 (blind, not run); n_M above 128 (the largest rung that fit under ten minutes at 3 GB; doubling to 256 would give 460800 frames); a fuller flavoured calculation, in which the coefficient shrinks (the toy shows a factor of about 2.7 against a published calculation).
+
+## The excess at given heavy-neutrino masses (`const_tau excess`)
+
+Conversion: one frame = 1/M_Pl, H = 1.66 sqrt(g*) T^2/M_Pl with g* = 106.75 (coefficient 17.1511), so frames per Hubble time at T = M (z = 1) is `n_M = M_Pl^2/(17.1511 M^2)`: **8.691e10 (M = 1e13 GeV), 8.691e6 (1e15), 1.466e5 (7.7e15), 7.735e4 (1.06e16)**. Excess `eta = 0.0096 A_phys / n`, shown as a fraction of 6.1e-10 (1.0 = the observed excess; the sign is the sign of the net with lepton = ER; the fixed-duration walk uses n = n_M(z=1), the banked ladder uses n at every T). A_phys is the per-decay value (half the banked normalisation). Maxima over kappa from the `epoch` run (kappa* in the row). The review's own estimates are not mine and are not used here.
+
+```
+    K    kappa  ladder        A_phys |      M=1e13      M=1e15    M=7.7e15   M=1.06e16
+   10   2.5e-5     tau    7.60040e-7 |  1.3763e-10   1.3763e-6   8.1600e-5   1.5464e-4
+   10   3.0e-2     tau    8.20689e-4 |   1.4861e-7   1.4861e-3   8.8112e-2   1.6698e-1
+   10   6.0e-2     tau    1.48043e-3 |   2.6808e-7   2.6808e-3   1.5894e-1   3.0121e-1
+   10   1.0e-1     tau    2.15787e-3 |   3.9075e-7   3.9075e-3   2.3168e-1   4.3905e-1
+   10   2.0e-1     tau    3.13740e-3 |   5.6812e-7   5.6812e-3   3.3684e-1   6.3834e-1
+   10 max 0.358     tau    3.53378e-3 |   6.3990e-7   6.3990e-3   3.7940e-1   7.1899e-1
+   10   2.5e-5     geo   -2.83842e-6 | -5.1398e-10  -5.1398e-6  -3.0474e-4  -5.7751e-4
+   10   3.0e-2     geo   -2.97738e-3 |  -5.3915e-7  -5.3915e-3  -3.1966e-1  -6.0579e-1
+   10   6.0e-2     geo   -5.21818e-3 |  -9.4491e-7  -9.4491e-3  -5.6024e-1   -1.0617e0
+   10   1.0e-1     geo   -7.32005e-3 |  -1.3255e-6  -1.3255e-2  -7.8590e-1   -1.4894e0
+   10   2.0e-1     geo   -9.66726e-3 |  -1.7506e-6  -1.7506e-2   -1.0379e0   -1.9669e0
+   10 max 0.252     geo   -9.88980e-3 |  -1.7909e-6  -1.7909e-2   -1.0618e0   -2.0122e0
+   46   2.5e-5     tau    4.78653e-7 |  8.6675e-11   8.6675e-7   5.1390e-5   9.7388e-5
+   46   3.0e-2     tau    5.01335e-4 |   9.0782e-8   9.0782e-4   5.3825e-2   1.0200e-1
+   46   6.0e-2     tau    8.76726e-4 |   1.5876e-7   1.5876e-3   9.4128e-2   1.7838e-1
+   46   1.0e-1     tau    1.22518e-3 |   2.2186e-7   2.2186e-3   1.3154e-1   2.4928e-1
+   46   2.0e-1     tau    1.59743e-3 |   2.8926e-7   2.8926e-3   1.7150e-1   3.2502e-1
+   46 max 0.242     tau    1.62288e-3 |   2.9387e-7   2.9387e-3   1.7424e-1   3.3020e-1
+   46   2.5e-5     geo   -8.00498e-7 | -1.4496e-10  -1.4496e-6  -8.5944e-5  -1.6287e-4
+   46   3.0e-2     geo   -7.95653e-4 | -1.4408e-7  -1.4408e-3  -8.5424e-2  -1.6189e-1
+   46   6.0e-2     geo   -1.31661e-3 | -2.3841e-7  -2.3841e-3  -1.4135e-1  -2.6788e-1
+   46   1.0e-1     geo   -1.70005e-3 | -3.0785e-7  -3.0785e-3  -1.8252e-1  -3.4590e-1
+   46   2.0e-1     geo   -1.75224e-3 | -3.1730e-7  -3.1730e-3  -1.8813e-1  -3.5652e-1
+   46 max 0.151     geo   -1.84154e-3 | -3.3347e-7  -3.3347e-3  -1.9771e-1  -3.7468e-1
+```
+
+Reading: at M = 1e13 and 1e15 GeV the excess is 1e-7 and 1e-3 of the observed or less on either ladder, at every rate, so low masses do not reach it. At 7.7e15 and 1.06e16 GeV the banked ladder reaches 0.2 to 2.0 of 6.1e-10 (K = 10 reaches or passes 1 at kappa >= 0.2 and M = 7.7e15, K = 46 reaches 0.35 at most), and the fixed-duration walk reaches 0.05 to 0.72 (K = 10) and 0.05 to 0.33 (K = 46), never 1. The two ladders give opposite signs of the net for the same assignment. At kappa = 2.5e-5 the excess is below 1e-3 at every M listed. The maxima are upper bounds over a free reader rate.

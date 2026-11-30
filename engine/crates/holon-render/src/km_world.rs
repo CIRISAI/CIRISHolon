@@ -628,6 +628,8 @@ pub struct KmWorld {
     pub slosh_az: f32,
     pub sim_time_s: f64,
     pub steps: u64,
+    /// Substance id last set (0 = water); the critical constants are water's.
+    pub substance_id: u32,
     // Pre-allocated scratch buffers (zero per-step heap allocations)
     u_buf: Vec<f32>,
     v_buf: Vec<f32>,
@@ -812,6 +814,7 @@ impl KmWorld {
             slosh_az: 0.0,
             sim_time_s: 0.0,
             steps: 0,
+            substance_id: 0,
             u_buf: vec![0.0; GRID_CELLS],
             v_buf: vec![0.0; GRID_CELLS],
             c_buf: vec![0.0; GRID_CELLS],
@@ -875,6 +878,7 @@ impl KmWorld {
     /// Switch the live microscopic `SubstanceProbe` species (`0=H2O, 1=Si, 2=Ar, 3=CO2`)
     /// and pre-equilibrate 24 NPT steps for noise-free EOS (zero hardcoded phase curves!).
     pub fn set_substance(&mut self, id: u32) {
+        self.substance_id = id;
         self.micro_probe.set_species(id);
         self.micro_probe_b.set_species(id);
         let t_init = match id {
@@ -960,11 +964,16 @@ impl KmWorld {
         }
     }
 
-    /// Measured effective boiling temperature proxy derived purely from the live microscopic
-    /// cohesive potential `|E_pot|/N` (averaged across both independent probes) and `live_pressure_atm`.
+    /// Boiling temperature proxy at the CONTROLLED pressure `live_pressure_atm` (the pressure the
+    /// HUD shows and the evaporation rule uses), from the species-scaled reference cohesive
+    /// energy `E_COH_REF_MW_300K` that `T_BOIL_FACTOR` is calibrated on. It deliberately does NOT
+    /// read the probes' live cohesive energy: that is a state variable which falls as the fluid
+    /// heats, and read live it gave 478 K at 69 atm in a 686 K world (real water: about 558 K,
+    /// from memory, unverified). A boiling point belongs to the substance and the pressure. A
+    /// later stage reads it from the molecular level at its reference state.
     #[inline]
     pub fn t_boil_k(&self) -> f64 {
-        let eps_coh = self.consensus_eps_coh();
+        let eps_coh = E_COH_REF_MW_300K * (self.micro_probe.species.eps / 6.189);
         let p = self.live_pressure_atm.clamp(0.0005, 100_000.0);
         // Trouton-Clausius-Clapeyron form, one-point calibrated (see `T_BOIL_FACTOR`).
         let inv_t = (0.001_987_204 * (12.8 - p.ln()).max(1.5)) / (eps_coh * T_BOIL_FACTOR);
@@ -1043,6 +1052,9 @@ impl KmWorld {
     /// Advance using strictly mass-conserving 2D Rusanov FVM + live microscopic `SubstanceProbe`
     /// EOS + DRY condensed layers + `holon-closure` dynamic coarse-graining & cluster tracking.
     pub fn step(&mut self, wall_dt_s: f64) {
+        // Pressure-controlled box: the pressure is the control, read once here for the probes,
+        // the boiling point and the evaporation rule alike.
+        self.live_pressure_atm = self.pressure_atm.clamp(0.0005, 100_000.0);
         let g_mag = G_ACCEL * self.gravity_g.clamp(0.0, 3.0) as f32;
         let g_eff = g_mag * (self.tilt_x.cos() * self.tilt_z.cos()) as f32;
         let c_max = (g_eff * 650.0).sqrt().max(15.0) + 25.0;
@@ -1105,7 +1117,7 @@ impl KmWorld {
         // Triple-point / sublimation regime emerges naturally when t_boil <= t_melt + 2 K!
         let near_tp = t_boil <= t_melt + 4.0;
         let below_tp = t_boil <= t_melt + 0.5;
-        let supercrit = self.eos.cohesive_ratio < 0.85 && self.live_pressure_atm > 180.0;
+        let supercrit = self.is_dense_supercritical();
         let cell_area = (DX_M as f64) * (DX_M as f64);
         let inv_shard_cells = 1.0f64 / ((SHARD_B * SHARD_B) as f64);
         let mut step_max_gauss_mt = 0.0f64;
@@ -1653,14 +1665,14 @@ impl KmWorld {
                         let mut nh = nh_bar as f32;
                         let mut nvap = self.vapor[k0];
                         let n_ih = (self.ice_layer.mass_m[k0] as f64 + coarse_dice[s] * inv_shard_cells).clamp(0.0, nh as f64) as f32;
-                        let mut n_cl = (self.cloud_layer.mass_m[k0] as f64 + coarse_dcl[s] * inv_shard_cells).clamp(0.0, 480.0) as f32;
+                        let mut n_cl = (self.cloud_layer.mass_m[k0] as f64 + coarse_dcl[s] * inv_shard_cells).clamp(0.0, COLUMN_CAP_M as f64) as f32;
                         let mut n_cl_dmg = self.cloud_layer.damage[k0];
                         let t_sky = (nt - 12.0).max(145.0);
 
                         if !self.adiabatic_zero_drag {
-                            if !supercrit && nt > t_boil && nh > 40.0 {
+                            if !supercrit && nt > t_boil && nh > DRY_FILM_M {
                                 let superheat = ((nt - t_boil) * (1.0 / 65.0)).max(if near_tp { 0.12 } else { 0.0 });
-                                let evap = (dt * superheat * 2.5).min(nh - 40.0);
+                                let evap = (dt * superheat * 2.5).min(nh - DRY_FILM_M);
                                 let nh_new = nh - evap;
                                 let actual = nh - nh_new;
                                 nh = nh_new;
@@ -1668,9 +1680,9 @@ impl KmWorld {
                                 if near_tp {
                                     nt = (nt - actual * 8.5).max(t_melt - 4.0);
                                 }
-                            } else if !supercrit && nt > t_melt + 16.0 && nh > 40.0 {
+                            } else if !supercrit && nt > t_melt + 16.0 && nh > DRY_FILM_M {
                                 let warm_ev = ((nt - (t_melt + 16.0)) * (1.0 / 160.0)).min(0.6);
-                                let evap = (dt * warm_ev * 0.08).min(nh - 40.0);
+                                let evap = (dt * warm_ev * 0.08).min(nh - DRY_FILM_M);
                                 let nh_new = nh - evap;
                                 let actual = nh - nh_new;
                                 nh = nh_new;
@@ -1678,7 +1690,7 @@ impl KmWorld {
                             }
 
                             let sat_vap = (0.18 + ((t_sky - (t_melt - 18.0)) * 0.008).max(0.0)).min(2.2);
-                            if !supercrit && nvap > sat_vap {
+                            if !supercrit && nt < t_boil && nvap > sat_vap {
                                 let excess = nvap - sat_vap;
                                 let cond = (dt * 0.65 * 0.45 * excess).min(excess);
                                 let nvap_new = nvap - cond;
@@ -1690,7 +1702,7 @@ impl KmWorld {
                                     n_cl_dmg = (n_cl * n_cl_dmg + actual * new_dmg) / tot_cl;
                                 }
                                 n_cl = tot_cl;
-                            } else if n_cl > 0.0 && (supercrit || t_sky > t_boil + 45.0) {
+                            } else if n_cl > 0.0 && (supercrit || nt >= t_boil || t_sky > t_boil + 45.0) {
                                 let reev = (dt * 0.35 * n_cl).min(n_cl);
                                 let ncl_new = n_cl - reev;
                                 let actual = n_cl - ncl_new;
@@ -1708,17 +1720,26 @@ impl KmWorld {
                         }
                         nh_bar = nh as f64;
 
-                        let mh_new = P1Moments { bar: nh_bar, sx: sxh_new, sz: szh_new };
-                        let mhu_new = P1Moments { bar: hu_bar_new, sx: sxhu_new, sz: szhu_new };
-                        let mhv_new = P1Moments { bar: hv_bar_new, sx: sxhv_new, sz: szhv_new };
+                        // A dry block (only the numerical film left) carries no flow and no slope: a slope
+                        // or a velocity on a film would push `h` under `DRY_FILM_M`, where the floor creates mass.
+                        let dry_blk = nh_bar <= (DRY_FILM_M as f64) + 1e-3;
+                        let z0f = |m: f64| if dry_blk { 0.0 } else { m };
+                        // Positivity limiter: scale the h slopes so the block's lowest point stays at or above
+                        // the film (the mean, hence the mass, is untouched); otherwise `.max(DRY_FILM)` creates mass.
+                        let slope_room = (nh_bar - DRY_FILM_M as f64).max(0.0);
+                        let slope_span = 0.5 * (sxh_new.abs() + szh_new.abs());
+                        let slope_k = if slope_span > slope_room { slope_room / slope_span } else { 1.0 };
+                        let mh_new = P1Moments { bar: nh_bar, sx: sxh_new * slope_k, sz: szh_new * slope_k };
+                        let mhu_new = P1Moments { bar: z0f(hu_bar_new), sx: z0f(sxhu_new), sz: z0f(szhu_new) };
+                        let mhv_new = P1Moments { bar: z0f(hv_bar_new), sx: z0f(sxhv_new), sz: z0f(szhv_new) };
                         self.shard_p1_h[s] = mh_new;
                         self.shard_p1_hu[s] = mhu_new;
                         self.shard_p1_hv[s] = mhv_new;
 
                         let nt_c = nt.clamp(150.0, 700.0);
-                        let ncl_c = n_cl.clamp(0.0, 480.0);
+                        let ncl_c = n_cl.clamp(0.0, COLUMN_CAP_M);
                         let ncl_d = n_cl_dmg.clamp(0.0, 1.0);
-                        let nvap_c = nvap.clamp(0.0, 480.0);
+                        let nvap_c = nvap.clamp(0.0, COLUMN_CAP_M);
                         for iz_loc in 0..SHARD_B {
                             let zi = (iz_loc as f64 + 0.5) * inv_sb - 0.5;
                             let r = (z0 + iz_loc) * GRID_N + x0;
@@ -1755,13 +1776,16 @@ impl KmWorld {
                             let ku = row_p + ix;
 
                             let mut nh = self.h_next[k].max(5.0);
+                            // Mass the floor adds to a column the flux left under the film is taken back out
+                            // of that column's vapour (a boiled-dry box), so the ledger stays exact.
+                            let floor_added = nh - self.h_next[k];
                             let mut n_ih = self.ice_layer.mass_next[k].clamp(0.0, nh);
                             let mut n_dmg = if n_ih > 1e-3 {
                                 (self.ice_layer.dmg_next[k] / n_ih).clamp(0.0, 1.0)
                             } else {
                                 0.0
                             };
-                            let mut n_cl = self.cloud_layer.mass_next[k].clamp(0.0, 480.0);
+                            let mut n_cl = self.cloud_layer.mass_next[k].clamp(0.0, COLUMN_CAP_M);
                             let mut n_cl_dmg = if n_cl > 1e-3 {
                                 (self.cloud_layer.dmg_next[k] / n_cl).clamp(0.0, 1.0)
                             } else {
@@ -1878,20 +1902,20 @@ impl KmWorld {
                             );
 
                             // Strictly conservative exact-delta f32 evaporation / sublimation
-                            let mut nvap = self.vapor[k];
+                            let mut nvap = (self.vapor[k] - floor_added).max(0.0);
                             if !self.adiabatic_zero_drag {
                             if !supercrit && below_tp && n_ih > 0.05 && nt > t_boil {
                                 let sub_drive = ((nt - t_boil) * (1.0 / 35.0)).max(0.05);
-                                let sub = (dt * sub_drive * 1.4).min(n_ih).min(nh - 40.0).max(0.0);
+                                let sub = (dt * sub_drive * 1.4).min(n_ih).min(nh - DRY_FILM_M).max(0.0);
                                 let nh_new = nh - sub;
                                 let actual = nh - nh_new;
                                 n_ih = (n_ih - actual).max(0.0);
                                 nh = nh_new;
                                 nvap += actual;
                                 nt = (nt - actual * 2.5).max(150.0);
-                            } else if !supercrit && nt > t_boil && nh > 40.0 && (n_ih < 0.1 || near_tp) {
+                            } else if !supercrit && nt > t_boil && nh > DRY_FILM_M && (n_ih < 0.1 || near_tp) {
                                 let superheat = ((nt - t_boil) * (1.0 / 65.0)).max(if near_tp { 0.12 } else { 0.0 });
-                                let evap = (dt * superheat * 2.5).min(nh - 40.0);
+                                let evap = (dt * superheat * 2.5).min(nh - DRY_FILM_M);
                                 let nh_new = nh - evap;
                                 let actual = nh - nh_new;
                                 nh = nh_new;
@@ -1904,9 +1928,9 @@ impl KmWorld {
                                 }
                                 let hash = ((ix * 73 + iz * 151 + step_salt) & 255) as f32 * (1.0 / 255.0) - 0.5;
                                 self.hu_next[k] += hash * nh * superheat * 1.5;
-                            } else if !supercrit && nt > t_melt + 16.0 && nh > 40.0 && n_ih < 0.1 {
+                            } else if !supercrit && nt > t_melt + 16.0 && nh > DRY_FILM_M && n_ih < 0.1 {
                                 let warm_ev = ((nt - (t_melt + 16.0)) * (1.0 / 160.0)).min(0.6);
-                                let evap = (dt * warm_ev * 0.08).min(nh - 40.0);
+                                let evap = (dt * warm_ev * 0.08).min(nh - DRY_FILM_M);
                                 let nh_new = nh - evap;
                                 let actual = nh - nh_new;
                                 nh = nh_new;
@@ -1915,7 +1939,7 @@ impl KmWorld {
 
                             // Exact-delta f32 Vapor <-> Cloud/Cirrus condensation
                             let sat_vap = (0.18 + ((t_sky - (t_melt - 18.0)) * 0.008).max(0.0)).min(2.2);
-                            if !supercrit && nvap > sat_vap {
+                            if !supercrit && nt < t_boil && nvap > sat_vap {
                                 let excess = nvap - sat_vap;
                                 let max_n_cl = self.cloud_layer.mass_m[kl]
                                     .max(self.cloud_layer.mass_m[kr])
@@ -1932,7 +1956,7 @@ impl KmWorld {
                                     n_cl_dmg = (n_cl * n_cl_dmg + actual * new_dmg) / tot_cl;
                                 }
                                 n_cl = tot_cl;
-                            } else if n_cl > 0.0 && (supercrit || t_sky > t_boil + 45.0) {
+                            } else if n_cl > 0.0 && (supercrit || nt >= t_boil || t_sky > t_boil + 45.0) {
                                 let reev = (dt * 0.35 * n_cl).min(n_cl);
                                 let ncl_new = n_cl - reev;
                                 let actual = n_cl - ncl_new;
@@ -1954,13 +1978,18 @@ impl KmWorld {
                             }
                             } // end !adiabatic_zero_drag
 
+                            // A dry cell (film only) carries no flow, so nothing is pushed under the film.
+                            if nh <= DRY_FILM_M + 1e-3 {
+                                self.hu_next[k] = 0.0;
+                                self.hv_next[k] = 0.0;
+                            }
                             self.h_next[k] = nh;
                             self.t_next[k] = nt.clamp(150.0, 700.0);
                             self.ice_layer.mass_next[k] = n_ih.clamp(0.0, nh);
                             self.ice_layer.dmg_next[k] = n_dmg;
-                            self.cloud_layer.mass_next[k] = n_cl.clamp(0.0, 480.0);
+                            self.cloud_layer.mass_next[k] = n_cl.clamp(0.0, COLUMN_CAP_M);
                             self.cloud_layer.dmg_next[k] = n_cl_dmg.clamp(0.0, 1.0);
-                            self.vap_next[k] = nvap.clamp(0.0, 480.0);
+                            self.vap_next[k] = nvap.clamp(0.0, COLUMN_CAP_M);
                         }
                     }
                 }
@@ -2050,7 +2079,7 @@ impl KmWorld {
                     let s = sz * SHARDS_N + sx;
                     if run_coarse[s] && coarse_dvap[s] != 0.0 {
                         let x0 = sx * SHARD_B;
-                        let nv = (self.vap_next[z0 * GRID_N + x0] as f64 + coarse_dvap[s] * inv_shard_cells).clamp(0.0, 480.0) as f32;
+                        let nv = (self.vap_next[z0 * GRID_N + x0] as f64 + coarse_dvap[s] * inv_shard_cells).clamp(0.0, COLUMN_CAP_M as f64) as f32;
                         for iz in z0..(z0 + SHARD_B) {
                             let r = iz * GRID_N + x0;
                             self.vap_next[r..(r + SHARD_B)].fill(nv);
@@ -2582,19 +2611,68 @@ impl KmWorld {
     /// over the grid and divided by all water (`h` + vapour + cloud). Vapour and cloud are not
     /// liquid here; the film is excluded because a dry cell carries no surface (see `DRY_FILM_M`).
     pub fn liquid_fraction(&self) -> f64 {
+        self.water_fractions().0
+    }
+
+    /// Mean liquid depth over the grid, as a fraction of the initial fill `EQ_DEPTH_M - DRY_FILM_M`
+    /// (1 = as constructed, 0 = dry): the level at which the page draws the liquid surface.
+    pub fn liquid_level(&self) -> f64 {
         let mut liquid = 0.0f64;
+        for k in 0..GRID_CELLS {
+            let hk = self.h[k] as f64;
+            let ice = (self.ice_layer.mass_m[k] as f64).min(hk);
+            liquid += (hk - ice - DRY_FILM_M as f64).max(0.0);
+        }
+        liquid / (GRID_CELLS as f64 * (EQ_DEPTH_M - DRY_FILM_M) as f64)
+    }
+
+    /// Mass density of the gas in the air space as a fraction of liquid density: the vapour and
+    /// cloud water (m of liquid equivalent, grid mean) over the height the condensed water leaves
+    /// free. The page draws steam haze from this.
+    pub fn steam_density(&self) -> f64 {
+        let mean_h = self.h.iter().map(|&x| x as f64).sum::<f64>() / GRID_CELLS as f64;
+        let free = (DOMAIN_M - mean_h).max(DOMAIN_M * 0.05);
+        ((self.mean_vapor + self.mean_cloud_m) / free).max(0.0)
+    }
+
+    /// `(liquid, condensed)` fractions of all water; condensed = liquid + ice above the film.
+    fn water_fractions(&self) -> (f64, f64) {
+        let mut liquid = 0.0f64;
+        let mut cond = 0.0f64;
         let mut total = 0.0f64;
         for k in 0..GRID_CELLS {
             let hk = self.h[k] as f64;
-            liquid += (hk - self.ice_layer.mass_m[k] as f64 - DRY_FILM_M as f64).max(0.0);
+            let ice = (self.ice_layer.mass_m[k] as f64).min(hk);
+            liquid += (hk - ice - DRY_FILM_M as f64).max(0.0);
+            cond += (hk - DRY_FILM_M as f64).max(0.0);
             total += hk + self.vapor[k] as f64 + self.cloud_layer.mass_m[k] as f64;
         }
-        if total > 0.0 { liquid / total } else { 0.0 }
+        if total > 0.0 { (liquid / total, cond / total) } else { (0.0, 0.0) }
     }
 
-    /// The phase the world reports (HUD label and renderer): one of `PHASE_*`.
+    /// Water only: the critical point is a constant of water (`T_CRIT_WATER_K`), and no other
+    /// substance's is known here, so other substances never report a single fluid.
+    fn above_critical_temperature(&self) -> bool {
+        self.substance_id == 0 && self.mean_temp_k >= T_CRIT_WATER_K
+    }
+
+    /// Dense supercritical fluid: above the critical temperature AND the critical pressure. Phase
+    /// change is switched off there (no meniscus). Above the critical temperature at a lower
+    /// pressure the fluid is a gas, and the evaporation rule still empties the box into it.
+    pub fn is_dense_supercritical(&self) -> bool {
+        self.above_critical_temperature() && self.live_pressure_atm >= P_CRIT_WATER_ATM
+    }
+
+    /// The phase the world reports (HUD label and renderer): one of `PHASE_*`. A drawn surface
+    /// exists only for `PHASE_LIQUID_SURFACE`.
     pub fn phase_code(&self) -> u32 {
-        PHASE_LIQUID_SURFACE
+        if self.above_critical_temperature() {
+            PHASE_SINGLE_FLUID
+        } else if self.water_fractions().1 < 0.01 {
+            PHASE_VAPOUR_DRY
+        } else {
+            PHASE_LIQUID_SURFACE
+        }
     }
 
     pub fn update_telemetry(&mut self) {
@@ -2638,15 +2716,13 @@ impl KmWorld {
         self.mean_cloud_m = cloud_sum * inv;
         self.mean_vapor = vap_sum * inv;
 
-        // Universal Ideal Gas Law using LIVE species molar mass `eos.molar_mass_kg`!
-        let mean_h = (vol_sum / (cell_area * GRID_CELLS as f64) - self.mean_vapor - self.mean_cloud_m).clamp(40.0, 950.0);
-        let h_air = (DOMAIN_M - mean_h).max(50.0);
-        let t_sky = (self.mean_temp_k - 12.0).max(145.0);
-        let p_dry = self.pressure_atm.clamp(0.0005, 100_000.0) * (t_sky / 293.15);
-        let rho_fluid_kg_m3 = (self.eos.rho_g_cm3 * 1000.0).clamp(100.0, 20_000.0);
-        let gas_coeff = (rho_fluid_kg_m3 * R_GAS_SI) / (self.eos.molar_mass_kg.max(1e-4) * P_ATM_PA);
-        let p_vap = gas_coeff * (self.mean_vapor / h_air) * t_sky;
-        self.live_pressure_atm = (p_dry + p_vap).clamp(0.0005, 100_000.0);
+        // PRESSURE-CONTROLLED BOX: the pressure the world reports is the control (`pressure_atm`).
+        // It used to be the ideal-gas sum of the control scaled by t_sky/293 and the vapour's own
+        // pressure in a headspace of the page's making, which read 69 atm against a 1 atm control
+        // and fed that figure back into the boiling point. The vapour's mass stays in the ledger
+        // (nothing leaves through the top); its density in the drawn cube is therefore not the gas
+        // density at the controlled pressure. That mismatch needs the energy-conserving rebuild.
+        self.live_pressure_atm = self.pressure_atm.clamp(0.0005, 100_000.0);
         self.wave_energy_mj = e_wave * 1e-6;
         self.foam_energy_mj = e_foam * 1e-6;
         self.total_mech_energy_mj = self.wave_energy_mj + self.foam_energy_mj + self.heat_from_foam_mj + self.drag_work_mj;

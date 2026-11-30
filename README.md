@@ -8,7 +8,7 @@ deterministic, auditable results at every scale.
 that is whether its primitives (closure, the commuting square, carriage, the two portions)
 reach what the field has already established without being told the answer. Each such
 arrival is a CONVERGENT FINDING, credited by name to the programme it belongs to. On the
-main branch the record holds 23 convergent findings, 21 hits (stakes of the project's own,
+main branch the record holds 23 convergent findings, 23 hits (stakes of the project's own,
 typed before the read, that landed inside their bars), no result counted as NEW (one
 candidate), and 22 named misses. Further convergent findings read on branches and in notes
 are listed beside the ledger (`STANCE.md`, "What the project has earned: the
@@ -31,7 +31,7 @@ GeV, and no lower than `1.25e16` GeV. The same frame counts give dark energy: wi
 predicted: a reader rate of `0.03` to `0.5` of the expansion rate, where the Standard Model's
 tau Yukawa gives `2.5e-5`; the frame predicts a lepton-flavour interaction a thousand times
 stronger at `1e16` GeV, a tau Yukawa of `0.4` to `0.7`, Yukawa unification at tan β of 45 to
-55. Measured in a leptogenesis model, on three stakes committed before the runs and met
+55. Measured in a leptogenesis model, on three stakes committed before the runs and met, and on two more, FRAME-JOIN-1 (a final horizon `1.929` times the measured one, inside the staked factor of 2; normal neutrino ordering, summing to `61.36` meV)
 (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`). The difference between the two orders of a
 step is the change in the read's strength per frame times the yield's sensitivity, `c = d ln Tr
 / d ln κ`: 12 of 12 cells, worst error `5.3e-5`; on the walk it is first order in one over the

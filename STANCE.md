@@ -373,7 +373,7 @@ cites, and a result that lives on a branch or in a note is marked where it is us
     gives a lightest neutrino of `2.24` meV. The reader is predicted: the walk runs at a reader rate of `0.03` to
     `0.5` of the expansion rate, where the Standard Model's tau Yukawa gives `2.5e-5`; the frame predicts a
     lepton-flavour interaction a thousand times stronger at `1e16` GeV, a tau Yukawa of `0.4` to `0.7`, the value of
-    Yukawa unification at tan β of 45 to 55.
+    Yukawa unification at tan β of 45 to 55. Measured by FRAME-JOIN-1 (`conformance/omega/FRAME_JOIN1_RESULTS.md`): at inputs fixed in advance the walk gives `n* = 1.686e4`, a reader rate of `0.0358` and `T* = 1.88e16` GeV, and the relation gives a final horizon of `1.979e61` cells, `1.929` times the measured one; the lightest neutrino is `2.24` meV, normal ordering sums to `61.36` meV against the bound `64.2` meV (inverted: `102.77` meV), and the frame predicts normal ordering.
 
     *MEASURED in a leptogenesis model* (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`; three stakes, three met). At
     a finite frame rate the two orders of the walk, read then evolve and evolve then read, differ by `c / n`, with `n`
@@ -407,8 +407,8 @@ cites, and a result that lives on a branch or in a note is marked where it is us
 
     *Open, and what decides it* (`OBJECT.md`, "The frame"): the cell's size from the horizon entropy per cell; Lorentz
     covariance in three dimensions with interactions; gravity's strength (Newton's constant is the choice of cell);
-    the gauge groups, couplings and masses; the joining relation and the lightest neutrino mass: to be measured by a
-    staked run (stake being written); the unification check (the three couplings cross only with superpartners, at
+    the gauge groups, couplings and masses; the unification check (the three couplings cross only with
+    superpartners, at
     `9.8e15`, `1.45e16` and `2.5e16` GeV, the textbook result).
 
 
@@ -477,7 +477,7 @@ is marked with where it lives. None is in the count until it is a row above.
   cost the project's own refinement rule fails its stake in all three scenarios, and loses to
   the standard residual indicator at mid cost in two (listed with the misses below).
 
-**Hits.** Twenty-one stakes of the project's own are recorded in the root documents as met.
+**Hits.** Twenty-three stakes of the project's own are recorded in the root documents as met.
 Six of them are also convergent findings and are marked so in the ledger. The count is of
 what these documents state, not of every met gate in `conformance/`.
 
@@ -503,6 +503,8 @@ what these documents state, not of every met gate in `conformance/`.
 19. the law of step order, `c = d ln Tr / d ln κ`, 12 of 12 cells with worst error `5.3e-5`, stake S1 (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`);
 20. the constant-strength ladder giving zero, `D = 0.0` exactly at every rung in all 12 cells, stake S2 (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`);
 21. the fixed-duration walk's order, sign and coefficient, order `1.00` to `1.02`, sign opposite to the earlier ladder, `−∫ρ(z) z⁻² dz` within 1%, stake S3 (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`).
+22. the joining relation on the frame's own walk, FRAME-JOIN-1 J1: at inputs fixed in advance the walk gives `n* = 1.686e4` frames per Hubble time and a final horizon `1.979e61` cells, `1.929` times the measured `1.026e61`, inside the staked factor of 2 (`conformance/omega/FRAME_JOIN1_RESULTS.md`);
+23. the lightest neutrino and its ordering, FRAME-JOIN-1 J2: `2.2404` meV from the measured horizon, normal ordering summing to `61.36` meV below the bound `64.2` meV and inverted ordering to `102.77` meV above it (`conformance/omega/FRAME_JOIN1_RESULTS.md`).
 
 **NEW.** Screened 2026-11-29 against Bravyi et al. (2019, sections 6.2 to 6.3): the alignment
 criterion, and the `n = 9` and `n = 10` values it forces, are theirs (a CONVERGENT FINDING).

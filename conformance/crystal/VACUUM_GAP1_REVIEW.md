@@ -193,8 +193,8 @@ as unpublished.
 - **N6. The VOID window c/c_box in [0.6, 1.2]** is violated at x = 0.5 and satisfied at every other reading (0.86 to 0.93
   gate, 0.90 plants). State it as a diagnostic, not a physics bound, and give its source.
 - **N7. §6 table row "old linear-fit values" is a retired number, not a rival**; keep it only as a bookkeeping row.
-- **N8. "no free parameter".** True of the formula; the sizes, chi, bars and sector penalty are chosen inputs (M-ABSENCE-
-  CLAIMED-OF-A-STRUCTURE contact). Write "no fitted parameter in the formula".
+- **N8. "no free parameter".** True of the formula; the sizes, chi, bars and sector penalty are chosen inputs (
+  M-ABSENCE-CLAIMED-OF-A-STRUCTURE contact). Write "no fitted parameter in the formula".
 - **N9. The prereview block's reserve** carves the two staked points out of the reserve with `except`, which is correct for
   the audit but reads oddly; one sentence in §9 saying the staked points are declared campaign points would help.
 
@@ -214,7 +214,7 @@ as unpublished.
 - Rust-only: the instrument and `fit`, `formula`, `freefit` are Rust; nothing in the draft is derived from `python_abandoned/`
   except that S3 cell; the audit tools are Python house tools (B3).
 - The seven misfits of 2026-11-29: the draft is exposed to M-WORD-NAMES-THE-WRONG-QUANTITY (M1) and, mildly, to
-  M-INSTRUMENT-NOT-THE-STATEMENT (an open-chain box extrapolation named as "the lattice gap"), M-ABSENCE-CLAIMED (N8) and
+  M-INSTRUMENT-NOT-THE-STATEMENT (an open-chain box extrapolation named as "the lattice gap"), M-ABSENCE-CLAIMED-OF-A-STRUCTURE (N8) and
   M-NORMALISATION-OPEN (M5, resolved by derivation). Not exposed: M-OPTIMUM-AS-VALUE, M-SOLVED-THEN-PREDICTED (the formula
   is not solved from the gate; keep the "unstaked" expectation unstaked), M-REVIEW-AFTER-THE-MERGE (this review precedes the
   freeze; commit it before the freeze commit). Older ids exposed: M-PLANT-OBS (B1), M-PLANT-SECTOR (stated and met for

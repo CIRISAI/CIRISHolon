@@ -1,0 +1,18 @@
+x=0.5 mu=0.0
+  N=14 x=0.5 mu=+0.0000 coulomb=1.0: gap/2sqrt(x) = 0.902485  (0.1s, resid 2.7e-14)
+  N=16 x=0.5 mu=+0.0000 coulomb=1.0: gap/2sqrt(x) = 0.901041  (0.2s, resid 4.9e-14)
+  N=18 x=0.5 mu=+0.0000 coulomb=1.0: gap/2sqrt(x) = 0.899997  (3.6s, resid 1.0e-13)
+  N=20 x=0.5 mu=+0.0000 coulomb=1.0: gap/2sqrt(x) = 0.899219  (16.6s, resid 7.0e-14)
+  N=22 x=0.5 mu=+0.0000 coulomb=1.0: gap/2sqrt(x) = 0.898622  (101.0s, resid 1.0e-13)
+  fit on last three (18,20,22): M = 0.89585  c = 1.346  leave-one-out error 0.00006  total time 122s
+  fit on (14, 16, 18): M=0.89621
+  fit on (16, 18, 20): M=0.89599
+x=0.5 mu=-0.25
+  N=14 x=0.5 mu=-0.2500 coulomb=1.0: gap/2sqrt(x) = 0.596383  (0.0s, resid 4.3e-14)
+  N=16 x=0.5 mu=-0.2500 coulomb=1.0: gap/2sqrt(x) = 0.593658  (0.3s, resid 4.0e-14)
+  N=18 x=0.5 mu=-0.2500 coulomb=1.0: gap/2sqrt(x) = 0.591709  (2.1s, resid 5.4e-14)
+  N=20 x=0.5 mu=-0.2500 coulomb=1.0: gap/2sqrt(x) = 0.590267  (10.8s, resid 7.2e-14)
+  N=22 x=0.5 mu=-0.2500 coulomb=1.0: gap/2sqrt(x) = 0.589171  (60.7s, resid 1.6e-13)
+  fit on last three (18,20,22): M = 0.58404  c = 2.486  leave-one-out error 0.00009  total time 74s
+  fit on (14, 16, 18): M=0.58458
+  fit on (16, 18, 20): M=0.58425

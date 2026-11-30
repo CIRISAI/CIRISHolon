@@ -888,6 +888,9 @@ dependencies = [
 [[package]]
 name = "holon-baryo"
 version = "0.1.0"
+dependencies = [
+ "holon-closure",
+]
 
 [[package]]
 name = "holon-campaign"

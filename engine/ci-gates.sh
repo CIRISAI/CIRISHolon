@@ -278,6 +278,19 @@ else
 fi
 rm -f "$holon_log"
 
+# holon stabfid: the exact stabilizer-fidelity verifier of record for STABFID-45
+# (conformance/rank/STABFID45_RUST_RESULTS.md): exact Z[i] witness certification, the n-qubit
+# brute force by flats, the planted-corruption rejections, the |S_n| identity. The two
+# n = 5 / n = 6 exhaustive tests are #[ignore]d (release-only); this runs the unit suite and
+# refuses a run that reaches no test.
+n_stabfid=$(cargo test -q -p holon --lib stabfid -- --list 2>/dev/null | grep -c ': test$')
+[ "${n_stabfid:-0}" -gt 0 ] \
+  && ok "holon stabfid reaches $n_stabfid tests" \
+  || no "holon stabfid reaches 0 tests (gate 9's disease: passing without covering anything)"
+cargo test -q -p holon --lib stabfid 2>/dev/null >/dev/null \
+  && ok "holon stabfid: exact witness certification, plants rejected, |S_n| identity" \
+  || no "holon stabfid: exact witness certification, plants rejected, |S_n| identity"
+
 # holon-qasm: the stratified QASM simulator. The in-crate three-way tier
 # conformance (each cheap tier vs the statevector carrier, exact) plus
 # planted-mutation detection is the CI backbone of the QASM suite; the

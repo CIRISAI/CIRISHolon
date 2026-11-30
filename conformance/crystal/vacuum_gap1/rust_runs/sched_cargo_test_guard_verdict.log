@@ -1,0 +1,59 @@
+     Running tests/vacuum_gap_guard.rs (target/release/deps/vacuum_gap_guard-434b3ee79f4a9576)
+test a_listed_run_is_admitted_only_with_the_flag_and_both_plant_lines ... ok
+test an_unlisted_run_inside_the_reserve_is_refused_whatever_the_flag_and_file ... ok
+test points_outside_the_reserve_and_the_banked_gate_points_pass_without_a_flag ... ok
+test the_built_example_refuses_a_reserved_point_and_computes_nothing ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/vacuum_gap_plants.rs (target/release/deps/vacuum_gap_plants-e7bb16ba6c38ea16)
+test only_the_listed_staked_runs_are_allowed ... ok
+test p1_and_p2_fire_on_data_that_follows_the_formula ... ok
+test p1_is_silent_when_the_wrong_sign_is_swapped_in_and_p2_when_there_is_no_shift ... ok
+test p3_fires_on_the_closed_form_and_is_silent_on_a_one_percent_offset ... ok
+test the_formula_gives_the_papers_values_at_x_49 ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/vacuum_gap_verdict.rs (target/release/deps/vacuum_gap_verdict-4d4d346d02557c56)
+test each_branch_is_reached_by_its_own_outcome_and_the_first_match_order_holds ... ok
+test a_between_that_contradicts_a_met_demands_the_chi48_rerun_of_that_stake_only ... ok
+test the_plants_own_readings_pass_the_validity_rules_and_the_rules_see_the_boxes ... ok
+test every_cell_of_the_stake_tables ... ok
+test validity_rules_make_a_reading_void_and_demand_a_rerun_of_both_arms_of_sd ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/apply_bench.rs (target/release/examples/apply_bench-504b8b47a85ec626)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/canon_probe.rs (target/release/examples/canon_probe-fa52e2d038a63c6e)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/diag_failing_config.rs (target/release/examples/diag_failing_config-939e15d9f28a1b3c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/g4_certificate.rs (target/release/examples/g4_certificate-cb565cb7deae1d9b)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/gf1_read.rs (target/release/examples/gf1_read-342bc19550697fbf)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/gf1_saddle.rs (target/release/examples/gf1_saddle-036596792b9c1ea1)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/probe_n12.rs (target/release/examples/probe_n12-b32a4d95cd5f6e83)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/probe_warmstart.rs (target/release/examples/probe_warmstart-20e7be9302414565)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/q10_discriminator.rs (target/release/examples/q10_discriminator-6cb1056f7cd31646)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/q10_probe.rs (target/release/examples/q10_probe-80a0947dd25350a1)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/qcd2_dmrg.rs (target/release/examples/qcd2_dmrg-1a239a9334b72945)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/schwinger4.rs (target/release/examples/schwinger4-f88f96b2b6e915b8)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/sym_sparsity.rs (target/release/examples/sym_sparsity-820db7cbce29b7ae)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/transition_metal_benchmark.rs (target/release/examples/transition_metal_benchmark-293b7d561d618152)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/vacuum_gap1.rs (target/release/examples/vacuum_gap1-bec5c9e859673994)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/var_isolate.rs (target/release/examples/var_isolate-6abdd89184e2cd54)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/var_nn.rs (target/release/examples/var_nn-89db51c7cfc9e77b)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/var_probe.rs (target/release/examples/var_probe-5a2f9e3f66b2ffc2)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/variance_calib.rs (target/release/examples/variance_calib-0c7041ace6434e65)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+grace-sched: 111638-0efedd done: rc 0, 6 s, need 0.37 GB (memory.peak 0.37, estimate 2)

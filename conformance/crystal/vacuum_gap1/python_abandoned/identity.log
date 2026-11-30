@@ -1,0 +1,6 @@
+identity N=8 x=0.7: worst residual over Q in -1,0,1, alpha in 0,0.3,-0.4, mu in (-1/4 vs no-offset form; 0 vs form + (1/8) stag sz): 7.11e-15
+identity N=10 x=49.0: worst residual over Q in -1,0,1, alpha in 0,0.3,-0.4, mu in (-1/4 vs no-offset form; 0 vs form + (1/8) stag sz): 7.11e-15
+wrong sign mu=+1/4: diagonal minus the no-offset form has spread 4.000 (must be far from 0)
+cross-check against kink0.build (spectra; the state orders differ), N=8 x=0.8 mu=1.7 alpha=0.4 Q=-1: max |dE| = 2.5e-14
+cross-check against kink0.build (spectra; the state orders differ), N=8 x=0.8 mu=1.7 alpha=0.4 Q=0: max |dE| = 7.5e-14
+cross-check against kink0.build (spectra; the state orders differ), N=8 x=0.8 mu=1.7 alpha=0.4 Q=1: max |dE| = 4.3e-14

@@ -645,3 +645,13 @@ int main() {
            dt_tot, (double)s10 / dt_tot);
     return 0;
 }
+
+// CORRECTION 2026-11-29: the header above prints a wrong state count and a wrong single-copy
+// fidelity. The number of stabilizer states on n qubits is |S_n| = 2^n * prod_{i=1..n} (2^i + 1),
+// so |S_10| = 87,876,754,128,408,960,000 (not 87,880,687,546,967,982,080). The "single-copy exact
+// F_stab(|K_5^(3)>) = 25/64" is wrong: 25/64 is the value of the full-support (k = 5) sector of
+// the single copy only; F_stab(|K_5^(3)>) = 1/2. The product value is therefore (1/2)^2 = 1/4,
+// not 625/4096 (625/4096 = (25/64)^2 is the k = 10 sector of the square), and F_stab(|K_5^(3)>^{(x)2})
+// = 1/4: multiplicative, certified k = 8 witness, branch B10-3. The record is
+// conformance/rank/STABFID45_RESULTS.md (verifier of record: STABFID45_RUST_RESULTS.md). The code
+// above this block is unchanged.

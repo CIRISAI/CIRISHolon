@@ -80,3 +80,9 @@ Findings, stated plainly:
 2. The frozen scope names n = 4 to 7, while the program stops at n = 6 and no n = 7 run is on record.
 
 Standing: the results at n <= 6 stand as computed; the campaign's plant coverage above n = 3 is absent and is owed.
+
+## CORRECTION 2026-11-29 (appended; the lines above are unchanged)
+
+- Line 54 cites "BBCCGH Theorem 3". The alignment theorem of Bravyi et al. (arXiv:1808.00128) is **Theorem 5** (in both arXiv v1 and v2); Theorem 3 there is the lower bound on the stabilizer rank of `|H>`. Theorem 5: stabilizer-aligned states are multiplicative, and a non-aligned phi gives `F(phi (x) phi*) > F(phi) F(phi*)`.
+- Line 54 gives the projector count `150,400` for `n = 4`; the count is **`150,450`**, the figure the table at line 42 of this file already gives. Verified from the closed form: the isotropic subgroups of rank `r` in `n = 4` number `[4,r]_2 prod_{i=0}^{r-1}(2^{4-i}+1)` = `255, 5,355, 11,475, 2,295` for `r = 1..4` (sum `19,380`, as the table), and each carries `2^r` signs: `510 + 21,420 + 91,800 + 36,720 = 150,450`.
+- No number, gate or verdict in this file or in its results changes: the instrument ran over the true projector set and its recorded verdicts are unaffected by the citation or by the typo in the prose.

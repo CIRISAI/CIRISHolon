@@ -1,0 +1,6 @@
+N=12 x=4.0 mu=+0.0 coulomb=1.0: ED 0.81445261 DMRG 0.81445261 diff 1.9e-14
+N=12 x=0.5 mu=-0.25 coulomb=1.0: ED 0.60035343 DMRG 0.60035343 diff 3.8e-15
+N=12 x=49.0 mu=+0.25 coulomb=1.0: ED 1.78600497 DMRG 1.78600497 diff 5.3e-14
+N=12 x=0.5 mu=+0.8 coulomb=0.0: ED 1.14414081 DMRG 1.14414081 diff 6.9e-15
+N=14 x=49.0 mu=-0.25 coulomb=0.0: ED 1.46383423 DMRG 1.46383423 diff 1.8e-12
+worst 1.7825740883381513e-12 MET

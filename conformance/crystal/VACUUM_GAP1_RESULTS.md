@@ -1,6 +1,8 @@
-# VACUUM-GAP-1 results: all four stakes MET, branch (a)
+# VACUUM-GAP-1 results: the lattice chain's "massless" gap excess is its hidden mass, and the chain at μ = −¼ is massless: its gap converges on 1/√π
 
+All four stakes MET, branch (a). **Convergent finding:** the mass shift (`m_lat = m − g²a/8`, arXiv 2206.05308) and the mass-perturbation formula belong to Dempsey, Klebanov, Pufu and Zan (the formula to Coleman, Jackiw and Susskind with Adam's second order); this is their result, blind-confirmed here at two new couplings (`x = 7`, `12.25`) on an open chain, with one new arm (`μ = −¼`). Instrument commit `e5c5177`, clean tree.
 Engine line (`vacuum_gap1 verdict`, instrument commit `e5c5177`, clean tree; `vacuum_gap1/rust_runs/staked_verdict.log`):
+
 
 ```
 vacuum_gap1 mode=verdict S1=Met S2a=Met S2b=Met SD=Met D=0.084130 rerun=[] branch=a

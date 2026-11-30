@@ -444,6 +444,7 @@ means the prior art is not named in the stake. Standing is unchanged by appearin
 | an exact screen of nine-variable Boolean functions | the cubic ceiling `196` of Brier and Langevin (2003) | none of `1,471` above it; says nothing about the global maximum | `conformance/rank/rm2_n9_evo_cuda.cu` |
 | closure, view, defect and rent as one object | the same objects reached independently by "Six Birds" (Tsiokos 2026), with the ancestors named under "Credits and priority" | a two-way concept map; cross-validation not yet run | `conformance/omega/PRIOR_ART_CONVERGENCE.md` |
 | the phase-map tool on solar-wind data, no driver named | Burton's 1975 driver of the ring current: the southward field and the electric field built from it | the campaign stands as EXPLORATORY (`TIERS.md` §1.5), and it did not credit Burton, which is a fault recorded here | `conformance/acd/ACD2_RESULTS.md` |
+| the lattice Schwinger chain at zero staggered mass, the hidden mass `1/(8√x)` inserted and nothing fitted | Dempsey, Klebanov, Pufu and Zan's mass shift (arXiv 2206.05308) and the mass-perturbation formula of Coleman, Jackiw and Susskind with Adam's second order | HIT (four blind stakes met), and a convergent finding: the "massless" chain's gap excess is its hidden mass; the `μ = 0` over `μ = −¼` difference at `x = 7` is `0.084130` against `0.0845734`, and the cancelled chain sits on `1/√π` to `0.19 %` and `0.10 %` at `x = 7, 12.25`; their result, our confirmation at two new couplings on an open chain; 1+1D and vector-like only | `conformance/crystal/VACUUM_GAP1_RESULTS.md` |
 
 **Read on branches, in notes, or landed on main since the table above was written.** Each
 is marked with where it lives. None is in the count until it is a row above.
@@ -459,9 +460,8 @@ is marked with where it lives. None is in the count until it is a row above.
   constants and bulk moduli, the moduli within 10 % (on main, `species_md.rs`).
 - A second instrument reproduces every banked number of the sibling study of flavoured
   leptogenesis, both of its kills included (on main: `conformance/baryo/`, `engine/crates/holon-baryo`).
-- The lattice vacuum's gap at three couplings matches the continuum mass-perturbation
-  formula with the published staggered mass shift (Dempsey, Klebanov, Pufu and Zan) to 0.1
-  to 0.5 %. This is a retrodiction; blind stakes are being drafted (a note, not in any tree).
+- The lattice vacuum's gap and its hidden staggered mass: now a ledger row above (VACUUM-GAP-1,
+  four hits). The three-coupling retrodiction is spent as support and is not a stake.
 - The phase map applied to the matter–antimatter problem arrives at Sakharov's conditions;
   "dark is the base, light the dynamics on top, one shared variable" arrives at asymmetric
   dark matter with a dark mass near 5 GeV; the reader against washout arrives at the quantum
@@ -477,8 +477,8 @@ is marked with where it lives. None is in the count until it is a row above.
   cost the project's own refinement rule fails its stake in all three scenarios, and loses to
   the standard residual indicator at mid cost in two (listed with the misses below).
 
-**Hits.** Twenty-three stakes of the project's own are recorded in the root documents as met.
-Six of them are also convergent findings and are marked so in the ledger. The count is of
+**Hits.** Twenty-seven stakes of the project's own are recorded in the root documents as met.
+Ten of them are also convergent findings and are marked so in the ledger. The count is of
 what these documents state, not of every met gate in `conformance/`.
 
 1. the Schwinger meson mass inside its frozen band, 18 of 18 points (`conformance/crystal/SCHWINGER3_RESULTS.md`);
@@ -505,6 +505,12 @@ what these documents state, not of every met gate in `conformance/`.
 21. the fixed-duration walk's order, sign and coefficient, order `1.00` to `1.02`, sign opposite to the earlier ladder, `−∫ρ(z) z⁻² dz` within 1%, stake S3 (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`).
 22. the joining relation on the frame's own walk, FRAME-JOIN-1 J1: at inputs fixed in advance the walk gives `n* = 1.686e4` frames per Hubble time and a final horizon `1.979e61` cells, `1.929` times the measured `1.026e61`, inside the staked factor of 2 (`conformance/omega/FRAME_JOIN1_RESULTS.md`);
 23. the lightest neutrino and its ordering, FRAME-JOIN-1 J2: `2.2404` meV from the measured horizon, normal ordering summing to `61.36` meV below the bound `64.2` meV and inverted ordering to `102.77` meV above it (`conformance/omega/FRAME_JOIN1_RESULTS.md`).
+24. VACUUM-GAP-1, S1: the lattice chain at `μ = 0`, `x = 7`, `M_∞/g = 0.647223` against the formula's `0.648763` within the staked `1.0 %` (`conformance/crystal/VACUUM_GAP1_RESULTS.md`);
+25. VACUUM-GAP-1, S2a: the cancelled chain at `μ = −¼`, `x = 7`, `M_∞/g = 0.563094` against `1/√π = 0.564190` within the staked `1.5 %` (`conformance/crystal/VACUUM_GAP1_RESULTS.md`);
+26. VACUUM-GAP-1, S2b: the cancelled chain at `x = 12.25`, `M_∞/g = 0.563638` within the staked `1.5 %` of `1/√π` (`conformance/crystal/VACUUM_GAP1_RESULTS.md`);
+27. VACUUM-GAP-1, SD: the arm difference at `x = 7`, `0.084130` against the formula's `0.0845734` within the staked `±0.0025` (`conformance/crystal/VACUUM_GAP1_RESULTS.md`).
+
+The count after VACUUM-GAP-1: hits `23 + 4 = 27`; hits that are also convergent findings `6 + 4 = 10` (the four share one ledger row, a CONVERGENT FINDING on Dempsey, Klebanov, Pufu and Zan); ledger rows `23 + 1 = 24`; misses unchanged at 22; NEW unchanged.
 
 **NEW.** Screened 2026-11-29 against Bravyi et al. (2019, sections 6.2 to 6.3): the alignment
 criterion, and the `n = 9` and `n = 10` values it forces, are theirs (a CONVERGENT FINDING).

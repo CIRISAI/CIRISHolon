@@ -61,6 +61,8 @@
     "level",
     "relative",
     "coefficient",
+    "cells",
+    "frames",
     "absolute",
     "bits",
     "seconds",

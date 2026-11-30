@@ -123,144 +123,144 @@ interpretation, not measured), and STAKED, UNREAD (a prediction with its test na
 
 ## The frame
 
-**The universe runs at a frame rate, and the frame rate forces what is seen.** At a finite
-frame rate the two orders of the walk, read then evolve and evolve then read, differ by
-`c / n`, with `n` the frames per Hubble time. The engine measures `c = 0.30` to `0.35`,
-first order exactly, in its leptogenesis walk across washout strengths 8 to 46
-(`conformance/baryo/overshoot1/FRAME_COEFF.md`). With leptons and antileptons carried as
-two sectors that decay at the same rate, with no CP phase in the decay, the same washout
-and the same reader, and the two sectors taking each frame in opposite orders, the engine
-measures a net excess of one over the other (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`). With the
-observed excess of `6.1e-10` this gives `5.8e4` to `4.0e5` frames per Hubble time; with the
-frame as the Planck time, the epoch is `4.7e15` to `1.22e16` GeV: the grand-unification
-scale. The matter excess, the Planck time and one walk measured in this engine place the
-origin of matter where the forces unify.
+**The universe runs at a frame rate, and the frame rate forces what is seen.** What stands is the grid's
+arithmetic, one measured effect of the order of a read, and two exact results of the walk: the Dirac
+equation in one space dimension and a U(1) connection with whole-number charges. The claim that the
+frame accounts for the observed matter excess, and the epoch built on it, is withdrawn (CORRECTION
+2026-11-29 (the frame), at the end of this file). The two orders of the walk, read then evolve and
+evolve then read, differ at first order, by `c / n` with `n` the frames per Hubble time, measured in a
+leptogenesis model on the ladder with a fixed number of frames per Hubble time.
 
 In the lead's words: "Fermions and baryons are both waves and particles as they walk the
 commuting square at the universe's frame rate." "The frame rate of the universe forces what
 we see."
 
-1. **The walk.** The commuting square has two axes, scale and time, and the universe takes
-   it one frame at a time. One frame is the Planck time, `5.39e-44` s, and one cell the
-   Planck length, `1.62e-35` m. The speed of light is one cell per frame: the step, not a
-   speed something has.
-2. **Mass.** A wall that steps the same way every frame is light. A wall that sometimes
-   reverses is matter, and mass is the reversal rate: `m c² = ħ × rate`. A proton reverses
-   once in `1.3e19` frames, an electron once in `2.4e22`, a neutrino of `0.05` eV once in
-   `2.4e29`. Wave and particle are the two orders of one walk: between reads a wave, at a
-   read a particle. This is a convergent finding with Feynman's checkerboard for the
-   one-dimensional Dirac equation.
-3. **Gravity.** With frame `τ`, step `c` and action `ħ`, `G = c⁵ τ² / ħ`: gravity's strength
-   is the frame rate in other units.
-4. **The matter excess.** Measured in the engine's leptogenesis walk
-   (`conformance/baryo/overshoot1/FRAME_COEFF.md`): the two one-sided orders differ by
-   `D(n) = c / n` at `n` frames per Hubble time, with measured order `1.0000` for reader
-   rates up to about 1. The coefficient's maximum is `0.30` to `0.35` across washout
-   strengths 8 to 46 and flavour mixes 0.3 and 0.5, at a reader rate of `0.10` to `0.21` in
-   units of the expansion rate; it changes sign near the overshoot peak, where it is of
-   order `1e-4`. `D` is zero with the read off and zero with the washout off. Under a flip
-   of the CP source both orders' asymmetries flip and `D` is unchanged.
-
-   Measured in the engine's two-sector walk (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`): leptons
-   and antileptons are carried as two sectors that decay at the same rate, with NO CP phase
-   in the decay, the same washout and the same reader, and the two sectors take each frame
-   in opposite orders (leptons evolve then read, antileptons read then evolve). A net excess
-   of one over the other appears. It is zero when both sectors take the same order, zero
-   with no reader and zero with no washout. It flips sign exactly when the orders are
-   swapped. It is first order in one over the frames per Hubble time (measured orders
-   `1.0005`, `0.9992`, `1.0002`) and vanishes at an infinite frame rate. The excess per
-   decay equals the order difference above to `1e-10`. It arises because the two sectors
-   receive the same from the decay and from the reader, and the washout acts on them
-   differently.
-
-   The arithmetic. The largest net excess per decay times the frame count, `A_max`, at
-   flavour mix 0.5:
+1. **The walk.** The commuting square has two axes, scale and time, and the universe takes it one frame
+   at a time. One frame is the Planck time, `5.39e-44` s, and one cell the Planck length, `1.62e-35` m.
+   The speed of light is one cell per frame: the step, not a speed something has. In one space dimension
+   the walk gives the Dirac equation exactly as its long-wavelength limit, with an exact light cone: a
+   convergent finding with Feynman's checkerboard and its successors. The counts here take the cell as
+   exactly one Planck length, which is put in.
+2. **Mass.** A wall that steps the same way every frame is light. A wall that sometimes reverses is
+   massive, and in frame units mass is the reversal rate: `m c² = ħ × rate`. A proton reverses once in
+   `1.3e19` frames, an electron once in `2.4e22`, a neutrino of `0.05` eV once in `2.4e29`. These are
+   known masses written as counts: the walk fixes no mass. Wave and particle are the two orders of one
+   walk: between reads a wave, at a read a particle, a convergent finding with Feynman's checkerboard.
+3. **Gravity.** `G = c⁵ τ² / ħ` is the definition of the Planck time, so gravity's strength is the
+   choice of the cell, not an output. Jacobson's route (the Clausius relation on every local horizon,
+   the Unruh temperature, an area-law entropy of one quarter nat per cell) reproduces the frame's
+   Friedmann relation and `n / N = tanh(3t / 2N)` in frame units; the quarter nat per cell is the
+   statement that the cell is the Planck length (open: the cell's size, below).
+4. **The order of a read.** Measured in a leptogenesis model on the ladder with a fixed number of frames
+   per Hubble time (`conformance/baryo/overshoot1/FRAME_COEFF.md`): the two one-sided orders differ by
+   `D(n) = c / n` at `n` frames per Hubble time, with measured order `1.0000` for reader rates up to
+   about 1. At the reader rate that maximises it, `0.10` to `0.21` in units of the expansion rate, `c =
+   0.2946` to `0.3490` across washout strengths 8 to 46 and flavour mixes 0.3 and 0.5; it changes sign
+   near the overshoot peak, where it is of order `1e-4`. `D` is zero with the read off and zero with the
+   washout off. Under a flip of the CP source `D` is unchanged.
+   The formula: `c` equals the logarithmic slope of the symmetric yield in the reader's rate `κ`, `c = d
+   ln Tr_sym / d ln κ`. The order difference is the change in the read's strength per frame times that
+   slope, so it is zero when nothing changes between frames and zero at the yield's optimum. Checked by
+   hand against the banked table (washout 10, mix 0.5; slope against banked `c`): at `κ = 0.1581`,
+   `0.305` against `0.315`; at `κ = 0.5`, `0.188` against `0.192`; at `κ = 2.812`, `−0.037` against
+   `−0.043`, through the sign change near `κ = 1.3`. The engine check is staked and running.
+   Two sectors (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`): leptons and antileptons as two
+   sectors that decay at the same rate, with no CP phase in the decay, the same washout and the same
+   reader. With the two sectors taking each frame in opposite orders (leptons evolve then read,
+   antileptons read then evolve) the model gives a net excess of one over the other; with the same order
+   in both it gives zero, and swapping the orders flips the sign exactly. It is zero with no reader and
+   with no washout, first order in one over the frames per Hubble time (measured orders `1.0005`,
+   `0.9992`, `1.0002`), and per decay equal to the order difference above to `1e-10`. Opposite orders is
+   the CPT-consistent pairing: the CPT image of one order is the other. Which sector takes which order
+   is put in, and no CP phase is put in; the assignment is itself the CP-odd input.
+   The largest net excess per decay times the frame count, `A_max`, at flavour mix 0.5, maximised over
+   the reader's rate (not the universe's value; see the correction):
 
    | washout strength | 8 | 12 | 20 | 30 | 46 |
    |---|---|---|---|---|---|
    | `A_max` | `2.529e-2` | `1.614e-2` | `9.14e-3` | `5.85e-3` | `3.68e-3` |
 
-   With `6.1e-10 = 0.0096 × A_max / n` this gives `n = 4.0e5` down to `5.8e4` frames per
-   Hubble time, and with the frame as the Planck time an epoch of `4.7e15` to `1.22e16` GeV:
-   the grand-unification scale. Washout strength 46 is the atmospheric neutrino mass scale
-   (`0.050` eV over the equilibrium mass `1.08e-3` eV). There the walk gives `5.8e4` frames
-   per Hubble time and `1.22e16` GeV; the relation with the cosmological constant ("Where N
-   comes from", below) gives `4.76e4` frames and `1.35e16` GeV. One frame per Hubble time is
-   excluded by the blind run (`conformance/baryo/OVERSHOOT1_RESULTS.md`): the frame is far
-   finer than the expansion.
-5. **The neutrino mass.** The seesaw relation with the electroweak scale `v = 174` GeV at
-   that epoch, `M = 1e16` GeV, gives `v² / M = 0.003` eV, beside measured mass scales of
-   `0.009` and `0.05` eV from the two splittings. The seesaw relation is a convergent
-   finding.
-6. **Dark energy: the lambda function.** In frame units the cosmological constant is exact:
-   `Λ × cell area = 3 / N²`, where `N` is the final size of the horizon in cells, the de
-   Sitter radius `√(3/Λ)`. With `Λ = 1.091e-52` per square metre and a cell of `1.616e-35` m,
-   `N = 1.026e61`, and `3 / N² = 2.850e-122` is `Λ` in Planck units.
+5. **The U(1) connection.** A walker's unread phase forces a U(1) connection on the grid's edges and
+   whole-number charges: kinematics only. The walk does not force a gauge group beyond U(1), any
+   dynamics for the connection beyond the lowest local term, any coupling, a left-only weak sector or
+   the Standard Model's hypercharges.
+6. **Dark energy: the lambda function.** In frame units the cosmological constant is exact: `Λ × cell
+   area = 3 / N²`, where `N` is the final size of the horizon in cells, the de Sitter radius `√(3/Λ)`.
+   With `Λ = 1.091e-52` per square metre and a cell of `1.616e-35` m, `N = 1.026e61`, and `3 / N² =
+   2.850e-122` is `Λ` in Planck units.
 
-   As a function of time, the dark-energy fraction is the square of how far the horizon has
-   grown toward its final size: `Ω_Λ = (n / N)²`, with `n` the horizon in cells (the
-   Friedmann equation in frame units). The horizon is `n = 8.492e60` cells (Hubble constant
-   67.4 km/s/Mpc), `n / N = 0.8276`, and `0.8276² = 0.685`, the measured dark-energy
-   fraction.
+   As a function of time, `n / N = tanh(3t / 2N)` with `t` in frames, and the dark-energy fraction is
+   the square of how far the horizon has grown toward its final size: `Ω_Λ = (n / N)²`, with `n` the
+   horizon in cells (the Friedmann equation in frame units). The horizon is `n = 8.492e60` cells (Hubble
+   constant 67.4 km/s/Mpc), `n / N = 0.8276`, and `0.8276² = 0.685`, the measured dark-energy fraction.
 
    | `n / N` | 0.10 | 0.30 | 0.50 | 0.70 | 0.8276 | 0.95 | 1.00 |
    |---|---|---|---|---|---|---|---|
    | `Ω_Λ` | 0.01 | 0.09 | 0.25 | 0.49 | 0.685 | 0.9025 | 1.00 |
 
-   Dark energy's density in Planck units is `(3 / 8π) × Ω_Λ / n² = 1.134e-123`. One over the
-   frame count squared is `1.387e-122`, and the ratio of the two, `8π / (3 × 0.685) = 12.23`,
-   is the Friedmann factor. Why it is small: three over the square of a count of `1e61`.
-   Why it matters at the present frame: its share grows as the square of the horizon's size,
-   and the horizon is 83 % of the way to its final size.
+   Dark energy's density in Planck units is `(3 / 8π) × Ω_Λ / n² = 1.134e-123`. One over the frame count
+   squared is `1.387e-122`, and the ratio of the two, `8π / (3 × 0.685) = 12.23`, is the Friedmann
+   factor. Why it is small: three over the square of a count of `1e61`. Why it matters at the present
+   frame: its share grows as the square of the horizon's size, and the horizon is 83 % of the way to its
+   final size.
 
-   The Record's capacity is `π N² = 3.307e122 = 3π / Λ` in Planck units, the horizon's
-   entropy: a convergent finding with Gibbons and Hawking. In frames, the two portions of
-   `TIERS.md` §4 are these: the static portion is the fixed number `N`, and the organised
-   portion is how much of that capacity is written, the horizon at the present frame. The
-   frame coefficient's maximum rises with washout strength toward `0.375`, passing `0.3425`,
-   half of `0.685`, at a washout strength of 31 to 34.
+   The Record's capacity is `π N² = 3.307e122` nats, the horizon's entropy: a quarter of its area in
+   Planck cells (equivalently its area in cells of two Planck lengths, an exact fact of arithmetic), a
+   convergent finding with Gibbons and Hawking. In frames, the two portions of `TIERS.md` §4 are these:
+   the static portion is the fixed number `N`, and the organised portion is how much of that capacity is
+   written, the horizon at the present frame. The ratios, the tanh form and the capacity as an entropy
+   do not depend on the cell's size; the counts do.
 
-   **Where N comes from** (`conformance/omega/DERIVE_N_NOTE.md`).
+   The present frame and the remaining life (`conformance/omega/FRAME_SUMMARY.txt`): the age is `t0 =
+   8.075669e60` frames (`13.80` Gyr), `3 t0 / 2N = 1.180` and `n / N = tanh(1.180) = 0.8276`. From now
+   the horizon reaches `0.90` of its final size in `1.9946e60` frames (`3.41` Gyr), `0.99` in
+   `1.0028e61` frames (`17.13` Gyr) and `0.999` in `1.7918e61` frames (`30.61` Gyr); `N` frames are
+   `17.53` Gyr. This is standard flat-Lambda cosmology written in cells and frames, from `H0 = 67.4`
+   km/s/Mpc and `Ω_Λ = 0.685`; where the present frame sits against the end is an input.
 
-   *From the matter in the universe, exactly.* In frames and cells the flat Friedmann
-   equation reads `1 / N² = 1 / n0² − (8π/3)(ρ_m + ρ_r)`, with `n0` the horizon in cells and
-   the densities in Planck units. The matter density is fixed by the baryon-to-photon ratio
-   `6.1e-10`, the photon temperature `2.7255` K, the proton's reversal rate `7.685e-20` per
-   frame and the dark-to-baryon ratio `5.36`: `ρ_m = 5.170e-124`. With
-   `1 / n0² = 1.38675e-122` this gives `N = 1.024e61` and a dark-energy fraction of `0.6876`,
-   beside `1.026e61` and `0.685`. The same numbers give a baryon density of
-   `Ω_b h² = 0.02231`. Flatness and the Friedmann equation are a convergent finding. The two
-   ends of the frame picture agree: the horizon count at the epoch, grown by standard
-   expansion to the photon temperature of the present frame, returns `n0 = 8.519e60` beside
-   `8.492e60`.
+   **Where N comes from** (`conformance/omega/DERIVE_N_NOTE.md`). *From the matter in the universe,
+   exactly.* In frames and cells the flat Friedmann equation reads `1 / N² = 1 / n0² − (8π/3)(ρ_m +
+   ρ_r)`, with `n0` the horizon in cells and the densities in Planck units. The matter density is fixed
+   by the baryon-to-photon ratio `6.1e-10`, the photon temperature `2.7255` K, the proton's reversal
+   rate `7.685e-20` per frame and the dark-to-baryon ratio `5.36`: `ρ_m = 5.170e-124`. With `1 / n0² =
+   1.38675e-122` this gives `N = 1.024e61` and a dark-energy fraction of `0.6876`, beside `1.026e61` and
+   `0.685`. The same numbers give a baryon density of `Ω_b h² = 0.02231`. Flatness and the Friedmann
+   equation are a convergent finding.
 
-   *From the epoch, with no Hubble constant.* Set dark energy's density equal to the fourth
-   power of a mass `m = v² / M*`, with `v = 174` GeV the electroweak scale and `M*` the
-   epoch's temperature. Then `N × n* = 0.0201 (M_Planck / v)⁴ = 4.883e65`, where `n*` is the
-   frames per Hubble time at the epoch: the horizon count at the end times the horizon count
-   at the origin of matter is fixed by the electroweak scale. The walk's range for `n*`,
-   `5.8e4` to `4.0e5`, gives `N` between `1.2e60` and `8.4e60`; `N = 1.026e61` at
-   `n* = 4.76e4`, a temperature of `1.35e16` GeV. The mass is `2.24` meV: dark energy's
-   energy scale, and on this relation the seesaw mass of the lightest neutrino at that
-   epoch. The seesaw relation is a convergent finding, and the coincidence of the
-   dark-energy scale with the neutrino mass scale is Fardon, Nelson and Weiner's. One
-   relation joins the matter excess, the Planck mass, the electroweak scale, the neutrino
-   mass and the cosmological constant.
+   *In atomic units.* `N × (m_p / M_Planck)² × (m_e / M_Planck) = 2.54`. As times: `N` frames are
+   `17.53` billion years, and `(M_Planck / m_p)² ħ / (m_e c²)` is `6.91` billion years, the lifetime of
+   a star. This is a convergent finding with Dicke, and with Carr and Rees.
+7. **Photons.** The Hubble sphere, which is what `n0` measures, holds `4.448e87` photons, and `n0^(3/2)
+   = 2.475e91`. Their ratio, `5563`, is fixed by the Friedmann equation: `(1.66 √g0)^(3/2) / (1.0203
+   Ω_r^(3/4))`, with `g0 = 3.3626` and `Ω_r` the radiation fraction.
+8. **In one sentence.** Three inputs (a frame, a step of one cell per frame, an action per step), and
+   the cosmological numbers above are counts of frames.
 
-   *In atomic units.* `N × (m_p / M_Planck)² × (m_e / M_Planck) = 2.54`. As times: `N` frames
-   are `17.53` billion years, and `(M_Planck / m_p)² ħ / (m_e c²)` is `6.91` billion years,
-   the lifetime of a star. This is a convergent finding with Dicke, and with Carr and Rees.
+**Open, and what decides it.**
 
-   *What fixes the present frame.* `3 t0 / 2N = 1.180`, with `t0` the age in frames: the
-   horizon is `0.8276` of its final size. What remains to calculate is one number, where the
-   present frame sits against the end, `3 t0 / 2N = 1.180`; equivalently the epoch's frame
-   count, `n* = 4.76e4`.
-7. **Photons.** The Hubble sphere, which is what `n0` measures, holds `4.448e87` photons,
-   and `n0^(3/2) = 2.475e91`. Their ratio, `5563`, is fixed by the Friedmann equation:
-   `(1.66 √g0)^(3/2) / (1.0203 Ω_r^(3/4))`, with `g0 = 3.3626` and `Ω_r` the radiation
-   fraction.
-8. **In one sentence.** Three inputs (a frame, a step of one cell per frame, an action per
-   step), and every large and small number above is a count of frames.
+1. The order difference on frames of fixed duration: a Planck-time frame has a fixed duration, so `n`
+   grows as the square of the mass over the temperature along the walk, and the sign and weighting of
+   the net change. Decided by: the two-sector walk on a ladder of equal frame durations, with the engine
+   check of `c = d ln Tr_sym / d ln κ` (staked, running).
+2. The per-decay factor of two: `c / n` or `c / 2n` per decay (one decay gives one lepton or one
+   antilepton). Decided by: settling the normalisation in code, with the item above.
+3. The cell's size, from the horizon entropy per cell: one naive two-component Weyl field gives `0.094`
+   nat per cell and the Standard Model's content `0.75` to `1.4`, or about `5` with doublers, against
+   the Planck cell's `1/4`. Decided by: the ground-state entanglement entropy of the walk across a
+   plane, per cell of boundary.
+4. Lorentz covariance in three dimensions with interactions: a first-order chiral grid violates it by up
+   to `0.39` of the Planck energy, a time-symmetric split walk at second order, which passes the
+   free-particle bounds; with interactions the Collins et al. argument gives percent-level violation
+   against bounds of `1e-15` to `1e-27`. Decided by: the one-loop low-energy speeds of fermion and
+   photon in an interacting walk on the time-symmetric grid.
+5. Gravity's strength: Jacobson's route reproduces the frame's equations, and Newton's constant is the
+   choice of cell. Decided by: the cell's size.
+6. The gauge groups, the couplings and the masses: the walk does not fix them. Decided by: dynamic gauge
+   links on the walk, and a single Weyl walk in three space dimensions with finite range.
+7. The coupling check: in the Standard Model alone the three one-loop couplings do not meet at any scale
+   (crossings spread over a factor of `9000`); with superpartners above 1 TeV they cross at `9.8e15`,
+   `1.45e16` and `2.5e16` GeV, the textbook unification result, a convergent finding (Georgi, Quinn and
+   Weinberg; Amaldi, de Boer and Fürstenau; Langacker and Luo), not tied to a frame epoch.
 
 ### What the frame explains
 
@@ -294,11 +294,11 @@ we see."
    the square of a count of `1e61`, and its share is `(n / N)² = 0.685` (item 6 above). In
    the two-portion language the static portion is the fixed number `N` and the organised
    portion is the horizon written up to the present frame.
-9. *Gravity's weakness.* `G = c⁵ τ² / ħ`. A proton's reversal rate is `7.7e-20` per frame,
-   and gravity between two protons is weaker than electromagnetism by that number squared
-   divided by the fine-structure constant: `(7.7e-20)² / (1/137) = 5.9e-39 × 137 = 8.1e-37`,
-   beside the known ratio of about `1e-36`. The large-number ratios are Dirac's.
-10. *The matter excess, the neutrino mass, the photon count.* Items 4, 5 and 7 above.
+9. *Gravity's weakness, as a count.* `G = c⁵ τ² / ħ` defines the Planck time. A proton's
+   reversal rate is `7.7e-20` per frame (put in), and gravity between two protons is weaker
+   than electromagnetism by that number squared divided by the fine-structure constant:
+   `(7.7e-20)² × 137 = 8.1e-37`, beside the known `1e-36`. The large-number ratios are Dirac's.
+10. *The photon count.* Item 7 above.
 
 **Results on this record.**
 
@@ -833,3 +833,7 @@ What separates A″ from C is whether the record's price is its own or only a re
 the conservation laws. The ice-front test reads that: is a cell's ice fraction carried over
 the conserved fields with their history. It is STAKED, UNREAD. A reading of "carried" would
 raise A″; "not carried" would raise C.
+
+## CORRECTION 2026-11-29 (the frame)
+
+Stated: that the frame accounts for the observed matter excess and places the origin of matter at `4.7e15` to `1.22e16` GeV (`5.8e4` to `4.0e5` frames per Hubble time); that the seesaw relation joined the excess, the Planck mass, the electroweak scale and the cosmological constant (`4.76e4` frames, `1.35e16` GeV, a lightest neutrino of `2.24` meV); and that no source is put in. A review (notes on the order, the reader, the residual, masses, gravity, Lorentz covariance, forces, couplings, entropy) found that the match used the reader's rate at its best value, about `0.10`; the model's reader is the tau Yukawa interaction, at about `2.5e-5` at `1.35e16` GeV, and with it the mechanism gives at most about `3e-4` of the observed excess (a review from the code and the literature; an engine run is queued). The joining relation is one equation in three quantities solved for one, and the order assignment is the CP-odd input. Withdrawn: the matter-excess account, the epoch, its frame counts and temperature band, the joining relation as a prediction, the `2.24` meV line, "no source put in". What stands is above. The first declaration, digest `09e552ad…81000a7`, records what was believed before.

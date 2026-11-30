@@ -401,7 +401,7 @@ statement 2).
 |---|---|---|---|
 | fluid element | the conserved densities, fluxes on the faces; the count block, a second chart of the density mode | the structural block and the order parameter, jointly priced at `−0.0025, −0.0048, +0.0003` on three seeds, which is zero | `TIERS.md` §1; `conformance/replace1/REPLACE1_RESULTS.md`; `conformance/replace1/TIER_TREND0_REVIEW.md` |
 | molecule | the rigid unit, six degrees of freedom | the three vibrations, more closed than the object, `+0.325 ± 0.099 kT` per water | `MOLSEARCH1_RESULTS.md`; `replace0/README.md` |
-| the hydrogen-bond network | none | closed, and its increment to the momentum law is exactly `0` | `TSCAN_HBOND_SEARCH_RESULTS.md` |
+| the hydrogen-bond network | none | closed on S2, and its increment to the momentum law is exactly `0` | `TSCAN_HBOND_SEARCH_RESULTS.md` |
 | the cosmos (WAGER) | a constant | the Record: what is written as structure forms, small | `TIERS.md` §4; `conformance/omega/COSMOS_TWO_PORTION.md` and its review |
 
 This table is a reading of sectors, not a measurement of shares. There is no unit in which an

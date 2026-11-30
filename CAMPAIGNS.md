@@ -232,9 +232,18 @@ full-support sector). Both n = 9 and n = 10 were seen before they were run, so
 Cauchy-Schwarz sector are sampled; the Rust verifier of record
 (`STABFID45_RUST_RESULTS.md`) agrees with the Python on every gate. `STAB_ALIGN_PREREG.md`
 with Amendment 1: every real 4-qubit Boolean phase state and every real cubic phase state on
-at most 6 qubits is stabilizer-aligned, so F is multiplicative over their products; that is
-the NEW candidate in `STANCE.md`, not counted as new until a prior-art screen of the
-extension is done. Its recorded weaknesses: the violation detector is fired by a plant only
+at most 6 qubits is stabilizer-aligned, so F is multiplicative over their products. The
+prior-art screen (2026-11-29) reads the criterion as Bravyi et al.'s own (Definition 9,
+Theorem 5, Corollary 4: F ≥ 1/4 implies aligned); the enumeration class by class is new as
+a computation and is a check of their definition, not a new criterion. Prior art on the
+values: n = 9 (729/4096) and n = 10 (1/4) are forced by Bravyi et al. 2019 (Theorem 5 with
+Corollaries 3 and 4) given the single-copy values, so they are a CONVERGENT FINDING; the
+single-copy F(K₅⁽³⁾) = 1/2 is NEW (not found in print; the tables of two hypergraph-state
+papers were not opened); the reach and the real-state reduction are a CONVERGENT FINDING
+with Hamaguchi et al. (arXiv:2406.16673, 2311.01362); the integer-only arithmetic with a
+certified argmax, the sector prune, the half-split step and the GPU kernel are NEW within
+the screen's limits (Heinrich–Gross, arXiv:1807.10296, was not opened, so the symmetry
+quotient is not cleared). Its recorded weaknesses: the violation detector is fired by a plant only
 at n = 3 (SA-NEG, added after the freeze); the n = 7 rung of the frozen scope is not run.
 Sweeps on states of at most three qubits are a CONVERGENT FINDING on Bravyi et al.'s
 theorem. Open: all Clifford magic states, the complex 4 + 4 pairs, the 7-qubit cubic orbits.
@@ -283,28 +292,39 @@ CONFIRMED on both columns), and the mesh node LG passed every gate
 
 ### B. New campaigns
 
-### 8. STABFID-6: exact stabilizer fidelity at n = 11, and complex 4 + 4 pairs
+### 8. STABFID-6: exact stabilizer fidelity at n = 11, and the 4-qubit inequality
 
-**The question.** (a) The value for |CCZ⟩⊗|CCZ⟩⊗|K₅⁽³⁾⟩ at n = 11 is 81/512 by
-multiplicativity ((9/16)²·(1/2)), known before the run; the run confirms it at a new size and
-tests the instrument beyond n = 10 (|S₁₁| = 360,118,938,418,219,918,080,000, 4,098 times
-|S₁₀|, so the quotient and sector reductions of n = 9 and 10 carry the load). It is a
-banking campaign, as STABFID-45 was, and says so in its header. (b) The open part, blind:
-BBCCGH's question for complex states begins at 4 + 4 qubits, where the alignment theorem no
-longer covers the pair. Is F multiplicative for complex 4-qubit Clifford magic states
-and their pairs? **Why us:** the exact kernels reach n = 8 exhaustively and the verifier of
-record is in Rust (`engine/crates/holon/src/stabfid.rs`). **Win:** a certified
-multiplicativity for a family of complex 4 + 4 pairs, or the first explicit finite
-counterexample, which is the open question itself. **Referee:** an independent verifier
-sharing no code with the search, applied to every witness (the STABFID-45 form), plus the
-exhaustive n = 8 kernel on every pair; plants: a planted GPU fault convicted, a corrupted
-target convicted, and (owed by `STAB_ALIGN_AMENDMENT_1.md`) a plant that lives in the
-violation sector. **Kill / honest negative:** (a) a value other than 81/512 is a bug until
-two verifiers say otherwise; (b) no violation across the staked family is a confirmation
-that says which pairs were covered, not an answer. **Compute:** (a) the n = 10 job scaled by
-the quotient; (b) |S₈| per pair, 41.78 trillion states at the optimised kernel's rate, for
-each pair in the staked family. The preregistration is in draft and is not frozen; the
-complex family and the number of pairs are its first decision.
+**Arm A, n = 11.** The value for |CCZ⟩⊗|CCZ⟩⊗|K₅⁽³⁾⟩ is 81/512 ((9/16)²·(1/2)), forced by
+Bravyi et al.'s Theorem 5 because every factor is aligned. The run cannot show a violation;
+it is an instrument run at a size beyond the published n = 9 (floating point) and n = 10
+(real-state extent). |S₁₁| = 360,118,938,418,219,918,080,000, 4,098 times |S₁₀|, so the
+quotient and sector reductions of n = 9 and 10 carry the load. It is a banking campaign and
+says so in its header. **Referee:** an independent verifier sharing no code with the search,
+applied to every witness (the STABFID-45 form); plants as in STABFID-45 (a planted GPU fault
+and a corrupted target convicted). **Kill:** a value other than 81/512 is a bug until two
+verifiers say otherwise.
+
+**Arm B, blind.** The open question reduces, at 4 qubits, to one inequality: the only
+stabilizer projector of rank 2⁴ on 4 qubits is the identity, so F₄ = 1/4 for every 4-qubit
+state, and by Lemma 11 a 4-qubit state is aligned exactly when F ≥ 1/4. By Theorem 5, a
+4-qubit pure state φ with F(φ) < 1/4 gives F(φ ⊗ φ*) > F(φ)² at 8 qubits. So: does any
+4-qubit pure state have stabilizer fidelity below 1/4? That reduction is the screener's own
+derivation, not found stated in print, and the preregistration draft must check it before
+it is used. If no such state exists, every 4-qubit state is aligned and the 4 + 4 case is
+closed; the same question at n = 5 and 6 involves F₄, F₅, F₆ against F₀. **Why us:** the
+36,720 four-qubit stabilizer states are enumerated exactly in milliseconds, and the n = 8
+exhaustive kernel checks any state found. **Win:** one explicit 4-qubit state with
+F < 1/4, certified exactly and confirmed by F(φ ⊗ φ*) at n = 8, which is the first explicit
+small counterexample to multiplicativity; or a certified minimum of F over 4-qubit states at
+or above 1/4. **Plants:** a state with F ≥ 1/4 must return aligned; a mutated criterion
+(the 2^(k/2) factor removed) must flag a known-aligned state, which closes the gap
+`STAB_ALIGN_AMENDMENT_1.md` records. **Kill / honest negative:** the search over the staked
+family finds no state below 1/4 and is reported as covering that family, not as an answer
+over all 4-qubit states, unless the minimisation is certified. Places to look, none opened:
+the 4-qubit Clifford-orbit states, and states tied to the Barnes–Wall lattice
+(arXiv:2503.04101). **Compute:** the minimisation over 4-qubit states costs far less than
+n = 8; each candidate costs one n = 8 exhaustion. The preregistration is in draft and is
+not frozen.
 
 ### 9. The witness-equivalence test for the six-copy rank-6 decompositions
 
@@ -431,10 +451,11 @@ incrementally. Prepared in part and stopped for a scheduler breach. The certifie
 acceptable to the suite ("approximate simulators are not marked as failed"). Referee: their
 own reference outputs; kill: a circuit under the limits on which the exact tier exceeds
 them is reported as such. `conformance/qasm/QVM_BENCH2_PREREG_DRAFT.md` plans this arm.
-**Methods note on exact stabilizer fidelity** (the STABFID-1 to 45 instrument and the
-alignment extension). Gated on a prior-art screen of the extension, including arXiv:2512.19657
-and 2307.08258 and their citing papers; if either contains it, the note credits it and
-shrinks to a reproduction. Compute: none beyond the screen.
+**Methods note on exact stabilizer fidelity** (the STABFID-1 to 45 instrument). The screen
+is done (Part A, #3): it credits Hamaguchi et al. and Bravyi et al., and what is left to
+claim is the single-copy F(K₅⁽³⁾) = 1/2, the integer-only certified argmax, the sector prune,
+the half-split step and the GPU kernel. Still owed before it is written: the two
+hypergraph-state papers' tables, Heinrich–Gross, and the rest of 2406.16673. Compute: none.
 
 ### 16. Melting by direct coexistence, for the mW model
 
@@ -475,5 +496,8 @@ the cell and run lengths are staked in the preregistration.
   `conformance/acd/acd3_lorenz96_blind.py`, named in the misses of `STANCE.md`.
 - The reading of 25/64 as F for |K₅⁽³⁾⟩: it is the k = 5 sector; F = 1/2
   (`conformance/rank/STABFID45_RESULTS.md`).
+- `STANCE.md`'s NEW paragraph on stabilizer alignment claims more than the screen
+  supports: the criterion is Bravyi et al.'s, and only the class-by-class enumeration and the
+  single-copy value 1/2 are new. The narrowing is owed there; this file does not edit it.
 - The melting bracket 265 to 280 K as a measurement: campaign 16.
 - The IBM tracker target of #2 and the QED-C side-bet: answered by others; see Part A.

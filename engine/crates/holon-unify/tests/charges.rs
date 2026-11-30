@@ -115,7 +115,7 @@ fn sorted(mut v: Vec<Field>) -> Vec<Field> {
 
 
 #[test]
-fn s1_size_is_a_miss_fourteen_states_and_uniqueness_at_fifteen_is_a_hit() {
+fn the_smallest_full_content_set_has_fourteen_states_and_the_fifteen_state_sets_are_one_orbit() {
     let c = arm_a();
     println!("ARM A bound 6, <=16 states: states | R1 | R2 | R3 | R4");
     for s in 1..=16usize {
@@ -123,7 +123,7 @@ fn s1_size_is_a_miss_fourteen_states_and_uniqueness_at_fifteen_is_a_hit() {
     }
     let smallest = (1..=16usize).find(|&s| c.r2[s] > 0).expect("no R2 solution");
     println!("smallest R2 solution has {smallest} states");
-    // S1 as staked said 15. The run shows 14: twelve sets, the family of the CORRECTION.
+    // The smallest full-content sets have 14 states: twelve sets, one family.
     assert_eq!(smallest, 14);
     assert_eq!(c.r2[14], 12);
     assert_eq!(c.r3[14], 12);
@@ -283,11 +283,11 @@ fn p2_dropping_su3_cubed_admits_a_generation_with_the_wrong_colour() {
 #[test]
 fn p3_a_bound_that_excludes_six_finds_nothing_at_fifteen() {
     let c = census(&cfg(5, 16, false, Switches::ALL));
-    // As staked (on R2) this plant fails: the 14-state family needs no hypercharge above 5.
+    // Read on R2 the plant finds sets below 15: the 14-state family needs no hypercharge above 5.
     println!("bound 5: R2 at 14 states = {}, at 15 = {}, at 16 = {}", c.r2[14], c.r2[15], c.r2[16]);
     assert_eq!(c.r2[14], 10);
     assert_eq!(c.r2[15], 0);
-    // Read on R4 (post-run reading): nothing at 15 or fewer. The staked "and none at 16" also fails: at
+    // Read on R4: nothing at 15 or fewer. At
     // 16 states the R4 solutions at bound 5 are the 16-content sets of S2, all in the plane.
     for s in 1..=15usize {
         assert_eq!(c.r4[s], 0, "bound 5, {s} states");

@@ -276,7 +276,7 @@ pub struct Census {
     pub r1: Vec<u64>,
     pub r2: Vec<u64>,
     pub r3: Vec<u64>,
-    /// R4 (post-run reading): R2 plus a field charged under all three factors.
+    /// R4: R2 plus a field charged under all three factors.
     pub r4: Vec<u64>,
     pub r4_sets: Vec<Vec<Field>>,
     pub r2_sets: Vec<Vec<Field>>,

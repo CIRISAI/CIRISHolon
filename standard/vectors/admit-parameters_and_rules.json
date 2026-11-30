@@ -1,0 +1,47 @@
+{
+  "expect": "holds",
+  "declarations": [
+    {
+      "spec": "ciris/holon-decl/0",
+      "id": "v.parameters",
+      "name": "a vector",
+      "plain": "A declaration made to be checked.",
+      "status": "declared",
+      "standing": "rung",
+      "carrier": {
+        "state": "one number"
+      },
+      "step": {
+        "kind": "static"
+      },
+      "below": [],
+      "source": [
+        {
+          "path": "standard/vectors/fixture/record.txt"
+        }
+      ],
+      "views": [],
+      "certificate": {
+        "kind": "none"
+      },
+      "parameters": {
+        "cell": {
+          "value": 1.616255e-35,
+          "unit": "metres",
+          "source": {
+            "path": "standard/vectors/fixture/record.txt",
+            "quote": "A fixture for the known-answer vectors of the holon declaration"
+          }
+        },
+        "frame": {
+          "value": 5.391247e-44,
+          "unit": "seconds",
+          "source": {
+            "external": "a published constant"
+          }
+        }
+      },
+      "rules": ["One frame at a time; light moves one cell per frame."]
+    }
+  ]
+}

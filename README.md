@@ -10,7 +10,7 @@ reach what the field has already established without being told the answer. Each
 arrival is a CONVERGENT FINDING, credited by name to the programme it belongs to. On the
 main branch the record holds 23 convergent findings, 18 hits (stakes of the project's own,
 typed before the read, that landed inside their bars), no result counted as NEW (one
-candidate), and 21 named misses. Further convergent findings read on branches and in notes
+candidate), and 22 named misses. Further convergent findings read on branches and in notes
 are listed beside the ledger (`STANCE.md`, "What the project has earned: the
 convergent-findings ledger").
 

@@ -174,8 +174,8 @@ pub struct Opts {
     /// incumbents `A_r^*` (index = rank, length `n+1`) carried from other shards; used for
     /// pruning, and a rank is only recorded when it strictly exceeds its seed
     pub seed: Option<Vec<i64>>,
-    /// `(i, k)`: only the root children (single Paulis, in ascending index order) whose
-    /// position is `≡ i (mod k)`
+    /// `(i, k)`: only the depth-2 nodes `{g1, g2}` (first and second row of the chain) with
+    /// `shard_of(g1, g2, k) == i`; the depth-1 nodes are evaluated by every shard
     pub shard: Option<(usize, usize)>,
 }
 
@@ -212,6 +212,13 @@ struct Search<'a> {
     best: Vec<i64>,
     wit: Vec<Option<(Vec<u32>, u32)>>,
     nodes: Vec<u64>,
+}
+
+/// The shard of the depth-2 node reached by rows `g1` then `g2` (a fixed integer hash).
+pub fn shard_of(g1: u32, g2: u32, k: usize) -> usize {
+    let h = (g1 as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ (g2 as u64).wrapping_mul(0xC2B2_AE3D_27D4_EB4F);
+    let h = (h ^ (h >> 29)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    ((h >> 32) as usize) % k
 }
 
 fn lowbit(x: u32) -> usize {
@@ -348,9 +355,9 @@ impl<'a> Search<'a> {
         let m = gens.len();
         let half = pv.len();
         let mut kids = self.children(gens);
-        if let Some((i, k)) = root_shard {
-            kids.sort_unstable();
-            kids = kids.into_iter().enumerate().filter(|(j, _)| j % k == i).map(|(_, g)| g).collect();
+        if let (Some((i, k)), 1) = (root_shard, m) {
+            let g1 = gens[0];
+            kids.retain(|&g| shard_of(g1, g, k) == i);
         }
         // evaluate every child once: record its rank, keep (u, g) for the descent order
         let mut b = vec![0i64; half];
@@ -390,7 +397,7 @@ impl<'a> Search<'a> {
                 nval[s + half] = aval[s] - b[s];
             }
             gens.push(g);
-            self.dfs(gens, &npv, &nphi, &nval, None);
+            self.dfs(gens, &npv, &nphi, &nval, root_shard);
             gens.pop();
         }
     }

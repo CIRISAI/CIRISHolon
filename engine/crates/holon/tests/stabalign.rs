@@ -318,3 +318,35 @@ fn a_corrupted_target_changes_the_per_rank_maxima() {
         assert!(changed, "flipping x={flip} of {monos:?} at n={n} left every per-rank maximum unchanged");
     }
 }
+
+// ---------------------------------------------------------------- shards compose to the whole
+
+#[test]
+fn shards_compose_to_the_unsharded_maxima() {
+    for (n, monos) in [(4usize, vec![0b1111u32]), (5, vec![19, 13]), (5, vec![7])] {
+        let tt = tt_from_monomials(n, &monos);
+        let whole = check_phase(n, &tt, &Opts::default());
+        let k = 5;
+        let mut best = vec![0i64; n + 1];
+        for i in 0..k {
+            let part = max_overlaps(n, &phase_vector(&tt), &Opts { shard: Some((i, k)), ..Opts::default() });
+            for r in 0..=n {
+                best[r] = best[r].max(part.ranks[r].a);
+            }
+        }
+        for r in 0..=n {
+            assert_eq!(best[r], whole.ranks[r].a, "n={n} {monos:?} r={r}");
+        }
+        // and with the shards seeded by the earlier ones (the ledger's resumable form)
+        let mut seed = vec![0i64; n + 1];
+        for i in 0..k {
+            let part = max_overlaps(n, &phase_vector(&tt), &Opts { shard: Some((i, k)), seed: Some(seed.clone()), ..Opts::default() });
+            for r in 0..=n {
+                seed[r] = seed[r].max(part.ranks[r].a);
+            }
+        }
+        for r in 0..=n {
+            assert_eq!(seed[r], whole.ranks[r].a, "seeded n={n} {monos:?} r={r}");
+        }
+    }
+}

@@ -4,6 +4,7 @@
  "names": {
   "00766a70555d09a5a6717cd5f5aacd40ce4de2557e02100ccf23bd1bcb4cb24e": "standard/registry/sandbox.grain.json",
   "074677e0fb3e312b2192f58d11a1d0c4d0af705ebb12a602e131a958fbb2abaf": "standard/registry/reasoning.chains.json",
+  "09e552adc735518f505d3a5a14f6c173782dfc58d95df499ffafc579381000a7": "standard/registry/cosmos.frame.json",
   "0c8b65e9b600748b6363bf7296723236fa6817daccc7c9eee73ed828cec2db18": "conformance/replace1/OBJECTIVE1_RESULTS.md",
   "15bf5e92676260b27a8ece683555e77a3dd65672e844589d949a8dde299dd1e9": "conformance/water_observatory/SLOW2_RESULTS.md",
   "1baa524a40fb95e787ebc32112d53d9362f526e810f0be7f19e1b5d205b6f50e": "standard/registry/twin.wm_uneven.json",
@@ -32,7 +33,6 @@
   "9ae7f46aa85b9912b1c5b8d1dc28c8e5cb44aecc1f8b5b90d637f728a42b0013": "engine/crates/holon-baryo/src/walk.rs",
   "9c40d2533122354dd00575d6eb81c151073ff3d2b8de7c406a2b41433148e674": "standard/registry/qvm.mps.json",
   "9c42bdea8024e8906acddd740f0d3377aff18ae5756743c97a94aeebfedeff89": "standard/registry/ladder.milky_way.json",
-  "9dfa5640d69fdcb2e91302adc6a5b79a8934151facf9a61f57078cbb6874251e": "standard/registry/cosmos.frame.json",
   "a273abb52ca533b6d1898f551176eb60dd424b14bdbae6a246b6e30e61dd6f00": "standard/registry/ladder.drop.json",
   "a570268e1f2f7c55d09955ffc5f912e30debabf309e23d51dbee67516ef7db9f": "standard/registry/reasoning.eleven_plus_one.json",
   "a71c2f570c5b5fbe7bb709551fbf078e10ae0231c49bf8badc7cdfd7a671dc1e": "standard/registry/sandbox.sandbox.json",
@@ -72,9 +72,9 @@
    "consumer": "frame_order_statement",
    "kind": "floor",
    "score": 1000000,
-   "declaration": "9dfa5640d69fdcb2e91302adc6a5b79a8934151facf9a61f57078cbb6874251e",
+   "declaration": "09e552adc735518f505d3a5a14f6c173782dfc58d95df499ffafc579381000a7",
    "evidence_refs": [
-    "9dfa5640d69fdcb2e91302adc6a5b79a8934151facf9a61f57078cbb6874251e",
+    "09e552adc735518f505d3a5a14f6c173782dfc58d95df499ffafc579381000a7",
     "1cebd121e7ac396944a13c21bdcc10a1567456597f907fd9aac7805790fe2652",
     "26fc56e3f9f09f2a3ad585ca5335ed2833cb5631ddbaf3fb42d133cd94d813c0",
     "5de8fce77c3074455f559b335dca8e4d305498e5af3a5787a6de751473ed0fe5",

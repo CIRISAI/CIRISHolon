@@ -143,24 +143,39 @@ both waves and particles as they walk the commuting square at the universe's fra
 3. **Gravity.** With frame `τ`, step `c` and action `ħ`, `G = c⁵ τ² / ħ`: gravity's strength
    is the frame rate in other units. *This is an identity once the frame is the Planck
    time, not a derivation.*
-4. **The matter excess.** In the leptogenesis walk the two orders, read then evolve and
-   evolve then read, disagree by an amount that falls as one over the number of frames per
-   Hubble time. *The first-order fall-off is read in the model's walk on a branch, not on
-   the main branch; its coefficient is STAKED, UNREAD.* Read as the matter excess,
-   `η = k / n`, with `η = 6.1e-10` observed, `n` the frames per Hubble time and `k` a
-   coefficient of order one: the excess is set when a Hubble time holds `2e7` to `2e9`
-   frames, at a temperature of `7e13` to `6e14` GeV and an expansion rate of `7e9` to `5e11`
-   GeV. In one line: the matter excess is the expansion rate at that moment, in frames. This
-   identification is the project's own; it would be a candidate for NEW if it holds, and it
-   is not staked blind. A walk with one frame per Hubble time is excluded by a blind run (a
-   MISS, on a branch): the frame is far finer than the expansion.
-5. **The neutrino mass.** That epoch is the heavy-neutrino scale. The seesaw relation with
-   the electroweak scale `v = 174` GeV gives `m_ν = (v² / M_Planck) × √(17 k / η)`, with
-   `v² / M_Planck = 2.5e-6` eV: `0.05` eV at `k = 0.015` and `0.4` eV at `k = 1`, against a
-   measured scale near `0.05` eV. One relation joins the matter excess, the Planck mass, the
-   electroweak scale and the neutrino mass. Until `k` is measured the relation spans a
-   factor of eight and predicts nothing. *The seesaw and the leptogenesis scale are
-   convergent findings, from memory; the joined relation is the project's reading.*
+4. **The matter excess.** In the leptogenesis walk the two one-sided orders, read then
+   evolve and evolve then read, differ by `D(n) = c / n` at `n` frames per Hubble time.
+   *MEASURED in the model's walk (`conformance/baryo/overshoot1/FRAME_COEFF.md`): the order
+   is `1.0000` for reader rates up to about 1; the coefficient's maximum is `0.30` to `0.35`
+   across washout strengths 8 to 46 and flavour mixes 0.3 and 0.5, at a reader rate of
+   `0.10` to `0.21` in units of the expansion rate; it changes sign near the overshoot peak,
+   where it is of order `1e-4`; `D` is zero with the read off and zero with the washout off.
+   The model is a two-flavour pure-reader model, and a fuller published calculation shows
+   about a 4 % overshoot, so the coefficient's size does not transfer.* Under a flip of the
+   CP source both orders' asymmetries flip and `D` is unchanged: the order difference is
+   even under the imposed source, so it is not itself an asymmetry. The absolute difference
+   is proportional to the source and is zero without one; the record's own statement is that
+   a defect which is a fixed fraction of the asymmetry is not an independent source of it.
+
+   *The reading that follows is THE PROJECT'S READING and napkin arithmetic; the model does
+   not show it.* The order difference is intrinsic to the walk, the same whichever way the
+   imposed source points. If a process and its time-reverse take the two steps in opposite
+   orders, then at a finite frame rate a process and its conjugate differ by `D`, and the
+   order difference is a BIAS between matter and antimatter rates of about `c / (2n)` that
+   would need no CP phase put in by hand. The standard relation then gives the matter
+   excess as about `0.0096 × bias × efficiency`. Taking `c` at its maximum, `0.30` to `0.35`,
+   and an efficiency of `0.003` to `0.1` (the standard literature's order of magnitude, from
+   memory), the observed `6.1e-10` gives `n = 7e3` to `3e5` frames per Hubble time, a bias
+   of `6e-7` to `2e-5`, and, with the frame as the Planck time, a temperature of `6e15` to
+   `3.5e16` GeV with an expansion rate of `5e13` to `2e15` GeV. That is the
+   grand-unification scale, about `2e16` GeV: a convergent finding if it holds, credited
+   from memory and unverified at source. A walk with one frame per Hubble time is excluded
+   by a blind run (a MISS, on a branch): the frame is far finer than the expansion.
+5. **The neutrino mass.** With that epoch as the heavy-neutrino scale, the seesaw relation
+   with the electroweak scale `v = 174` GeV and `M` of order `1e16` GeV gives
+   `v² / M ≈ 0.003` eV, against measured mass scales of `0.009` and `0.05` eV from the two
+   splittings: low by a factor of 3 to 17. *The seesaw is a convergent finding, from
+   memory; the joined relation is the project's reading, and it misses by that factor.*
 6. **Dark energy.** The universe is `8.5e60` frames across. One over that squared is
    `1.4e-122`; dark energy's density in Planck units is `1.1e-123`, a factor of about twelve
    below it. The horizon's area is about `7e121` cells, the capacity of the Record: the
@@ -172,9 +187,13 @@ both waves and particles as they walk the commuting square at the universe's fra
 8. **In one sentence.** Three inputs (a frame, a step of one cell per frame, an action per
    step), and every large and small number above is a count of frames. What is established
    is the convergent findings named, once each is verified at source and credited. What is
-   the project's own and unread is the matter excess as the walk's order difference, with
-   its coefficient. *Kills:* a measured coefficient whose sign or scaling is wrong; an order
-   difference that does not change sign with the CP source.
+   measured is the order difference of the model's walk and its coefficient. What is the
+   project's own and unread is that the order difference is the bias between matter and
+   antimatter. *Kills of the bias reading:* (a) the time-reverse of the model's process does
+   not correspond to swapping the two orders (to be checked on the model's equations;
+   STAKED, UNREAD); (b) a fuller model's order difference is not first order in `1/n`; (c)
+   the coefficient at the reader rates the real epoch implies is of the wrong size by
+   orders of magnitude.
 
 ### What the frame explains
 
@@ -269,8 +288,8 @@ these lines is a derivation.*
     no tree. This reading of the shift is the project's.)
 
 **What the frame does not explain:** the value of the fine-structure constant, why there are
-three generations, the size of the CP bias itself, the factor of twelve in dark energy's
-density, and the value of the coefficient `k`.
+three generations, the size of the CP bias itself, and the factor of twelve in dark
+energy's density. The open question is whether the order difference is the CP bias.
 
 ## One predicate: selection is closure of the consumer's square
 

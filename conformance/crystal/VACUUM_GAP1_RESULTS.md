@@ -23,8 +23,7 @@ Validity (the engine's arm lines): leave-one-out `1.26 × 10⁻⁴`, `1.45 × 10
 `|overlap| ≤ 2 × 10⁻⁸`, `disc1 ≤ 4.4 × 10⁻⁸`, `last_dE1 ≤ 2 × 10⁻¹¹`.
 
 The unstaked expectations typed in §6 also held: the unshifted chain `0.2 %` below the formula (expected `0.2 – 0.5 %`, `0.6455 – 0.6475`), the
-massless chain `0.19 %` below `1/√π` (expected about `0.23 %` at `x = 7`, `0.13 %` at `12.25`). SD missed by a quarter of the plants' `x = 49` miss
-(`1 × 10⁻⁴`) times four, well inside the budget.
+massless chain `0.19 %` below `1/√π` (expected about `0.23 %` at `x = 7`, `0.13 %` at `12.25`). SD missed by `4.4 × 10⁻⁴`, against `1 × 10⁻⁴` at the `x = 49` plants and a bar of `2.5 × 10⁻³`.
 
 Raw gap lines: `vacuum_gap1/rust_runs/staked_runs.log` (every line through the guard, `grace-sched` at normal priority, and cargo, one at a time; longest run
 `121 s`, the `χ = 48`, `N = 126` check; no waits beyond a few minutes). The arms handed to `verdict` are the three points per stake with their

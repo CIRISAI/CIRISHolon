@@ -524,19 +524,19 @@ pub extern "C" fn hl_frame_fraction_at(t_frames: f64) -> f64 {
 /// How many rows the registry's summary has.
 #[no_mangle]
 pub extern "C" fn hl_frame_summary_len() -> u32 {
-    universe().summary().rows().len() as u32
+    story::summary_rows(&universe().summary()).len() as u32
 }
 
 /// The `slot`th value of the registry's summary (`Summary::rows`, the order of `FRAME_SUMMARY.txt`).
 #[no_mangle]
 pub extern "C" fn hl_frame_summary(slot: u32) -> f64 {
-    universe().summary().rows().get(slot as usize).map_or(f64::NAN, |r| r.1)
+    story::summary_rows(&universe().summary()).get(slot as usize).map_or(f64::NAN, |r| r.1)
 }
 
 /// A string of the `slot`th summary row: `which` 0 its name, 1 its exact figure, 2 its unit.
 #[no_mangle]
 pub extern "C" fn hl_frame_summary_text(slot: u32, which: u32) -> u32 {
-    let rows = universe().summary().rows();
+    let rows = story::summary_rows(&universe().summary());
     let t = rows.get(slot as usize).map_or(String::new(), |r| match which {
         0 => r.0.to_string(),
         1 => story::exact(r.1),
@@ -546,16 +546,20 @@ pub extern "C" fn hl_frame_summary_text(slot: u32, which: u32) -> u32 {
 }
 
 /// The two ends, from `frame`: 0 one cell across (`frame::cells` of the Planck length), 1 the
-/// horizon now in cells, 2 the final horizon in cells, 3 the age now in frames.
+/// horizon now in cells, 2 the measured final horizon in cells, 3 the age now in frames, 4 the
+/// final horizon the walk gives (`frame::final_horizon_from_epoch`), 5 the joining constant.
 #[no_mangle]
 pub extern "C" fn hl_frame_ends(slot: u32) -> f64 {
-    use holon_closure::frame::{age_frames, cells, PLANCK_LENGTH_M};
+    use crate::scenes::horizon::{ELECTROWEAK_V_GEV as V, WALK_G_STAR as G, WALK_N_STAR as NS};
+    use holon_closure::frame::{age_frames, cells, final_horizon_from_epoch, joining_constant, PLANCK_LENGTH_M};
     let u = universe();
     match slot {
         0 => cells(PLANCK_LENGTH_M).unwrap_or(f64::NAN),
         1 => u.n(),
         2 => u.n_final(),
         3 => age_frames(u.n(), u.n_final()).unwrap_or(f64::NAN),
+        4 => final_horizon_from_epoch(NS, G, V).unwrap_or(f64::NAN),
+        5 => joining_constant(G, V).unwrap_or(f64::NAN),
         _ => f64::NAN,
     }
 }

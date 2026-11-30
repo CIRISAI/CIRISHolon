@@ -17,7 +17,7 @@
 //!
 //! The smallest and the biggest, side by side: a line whose length is the logarithm of the count of
 //! cells, from one cell to the final horizon `N`, with a tick at every factor of ten and marks at
-//! one cell, the horizon now and the final horizon. It draws the two counts and nothing links them.
+//! one cell, the horizon now and the final horizon. The caption carries the walk's link between the two ends, measured in the engine (`frame::joining_constant`, `final_horizon_from_epoch`); the drawing is only the line.
 //!
 //! # The look
 //!
@@ -28,6 +28,15 @@ use crate::{CoordinationPhase, Scene};
 use holon_closure::frame::{self, Universe, PLANCK_LENGTH_M};
 use holon_draw::ladder::Status;
 use holon_draw::{Instance, Kind, Tile, MATERIAL_GLOW};
+
+/// The walk's frame count per Hubble time at the origin of matter, READ from the record
+/// (`conformance/omega/FRAME_JOIN1_RESULTS.md`: the frame's own walk at inputs fixed in advance,
+/// supersymmetric reader, tan beta 50): the engine's measured result, banked, not computed here.
+pub const WALK_N_STAR: f64 = 1.686e4;
+/// The relativistic degrees of freedom the walk's joining used (the supersymmetric spectrum, as
+/// `frame::joining_constant`'s own doc gives `3.336e65` for) and the electroweak scale, GeV.
+pub const WALK_G_STAR: f64 = 228.75;
+pub const ELECTROWEAK_V_GEV: f64 = 174.0;
 
 /// The registry's inputs (`conformance/omega/FRAME_SUMMARY.txt`).
 pub const H0_KM_S_MPC: f64 = 67.4;
@@ -158,7 +167,11 @@ impl Scene for Horizon {
         if z >= SPLIT_Z {
             r.push(Readout { label: "the smallest: one cell across", value: ok(frame::cells(PLANCK_LENGTH_M)), unit: "cells", engine_fn: "frame::cells" });
             r.push(Readout { label: "the horizon now, n", value: self.u.n(), unit: "cells", engine_fn: "frame::horizon_cells" });
-            r.push(Readout { label: "the biggest: the final horizon, N", value: nf, unit: "cells", engine_fn: "frame::final_horizon_cells" });
+            r.push(Readout { label: "the biggest, measured: the final horizon, N", value: nf, unit: "cells", engine_fn: "frame::final_horizon_cells" });
+            r.push(Readout { label: "the joining constant, N times n-star", value: ok(frame::joining_constant(WALK_G_STAR, ELECTROWEAK_V_GEV)), unit: "", engine_fn: "frame::joining_constant" });
+            r.push(Readout { label: "the walk's frame count at the origin of matter, from the record", value: WALK_N_STAR, unit: "frames per Hubble time", engine_fn: "FRAME_JOIN1_RESULTS" });
+            r.push(Readout { label: "the biggest, from the walk: the engine's final horizon", value: ok(frame::final_horizon_from_epoch(WALK_N_STAR, WALK_G_STAR, ELECTROWEAK_V_GEV)), unit: "cells", engine_fn: "frame::final_horizon_from_epoch" });
+            r.push(Readout { label: "the lightest neutrino the measured horizon implies", value: ok(frame::lightest_mass_mev(nf)), unit: "meV", engine_fn: "frame::lightest_mass_mev" });
             r.push(Readout { label: "the age now", value: ok(frame::age_frames(self.u.n(), nf)), unit: "frames", engine_fn: "frame::age_frames" });
         } else {
             r.push(Readout { label: "the horizon's final size, N", value: nf, unit: "cells", engine_fn: "frame::final_horizon_cells" });

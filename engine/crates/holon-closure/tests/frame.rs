@@ -207,16 +207,3 @@ fn refusals() {
     assert!(frames_per_hubble_time_at(0.0, 106.75).is_err());
     assert!(order_bias(0.3, 0.0).is_err());
 }
-
-#[test]
-fn the_summary_rows_are_the_registrys_twenty_one_in_order() {
-    let rows = uni().summary().rows();
-    let names: Vec<&str> = rows.iter().map(|r| r.0).collect();
-    assert_eq!(names.len(), 21);
-    assert_eq!(&names[..4], ["h0", "omega_lambda", "cell", "frame"]);
-    assert_eq!(names[20], "dark_energy_density_planck");
-    let get = |n: &str| rows.iter().find(|r| r.0 == n).unwrap().1;
-    close(get("n_final"), 1.026028e61, 1e-6, "n_final row");
-    close(get("record_written_fraction"), 0.685, 1e-3, "written fraction row");
-    close(get("age_gyr"), 13.796, 1e-3, "age row");
-}

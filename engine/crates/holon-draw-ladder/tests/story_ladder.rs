@@ -288,9 +288,18 @@ fn the_two_ends_are_one_cell_and_the_final_horizon_on_one_line_of_decades() {
     let by = |label: &str| r.iter().find(|x| x.label.starts_with(label)).unwrap_or_else(|| panic!("no readout {label}")).clone();
     let one = by("the smallest");
     assert_eq!((one.engine_fn, one.value, one.unit), ("frame::cells", 1.0, "cells"));
-    let big = by("the biggest");
+    let big = by("the biggest, measured");
     assert_eq!(big.engine_fn, "frame::final_horizon_cells");
     close(big.value, 1.026028e61, 1e-6, "N");
+    // the link, as the walk measured it: the engine's final horizon is 1.979e61 cells, 1.93 times the measured
+    let walk = by("the biggest, from the walk");
+    assert_eq!(walk.engine_fn, "frame::final_horizon_from_epoch");
+    close(walk.value, 1.979e61, 2e-3, "the walk's final horizon");
+    let ratio = walk.value / big.value;
+    assert!(ratio > 0.5 && ratio < 2.0, "inside the staked factor of two: {ratio}");
+    close(ratio, 1.929, 2e-3, "the ratio to the measured horizon");
+    close(by("the joining constant").value, 3.336e65, 1e-3, "N times n-star");
+    close(by("the lightest neutrino").value, 2.2404, 2e-3, "the lightest neutrino in meV");
     close(by("the horizon now").value, 8.491895e60, 1e-6, "n");
     close(by("the age now").value, 8.075669e60, 1e-6, "age in frames");
     // the line is drawn in decades: its length is the log of N, the mark for now at the log of n
@@ -320,4 +329,18 @@ fn the_horizon_sphere_is_the_final_horizons_size_in_metres() {
     let hz = l.rungs.iter().find(|r| r.name == "the horizon").unwrap();
     assert_eq!(hz.z_lo, web.z_hi);
     let _ = visible(&l.rungs, 23.3);
+}
+
+#[test]
+fn the_summary_rows_are_the_registrys_twenty_one_in_order() {
+    let u = uni();
+    let rows = story::summary_rows(&u.summary());
+    let names: Vec<&str> = rows.iter().map(|r| r.0).collect();
+    assert_eq!(names.len(), 21);
+    assert_eq!(&names[..4], ["h0", "omega_lambda", "cell", "frame"]);
+    assert_eq!(names[20], "dark_energy_density_planck");
+    let get = |n: &str| rows.iter().find(|r| r.0 == n).unwrap().1;
+    close(get("n_final"), 1.026028e61, 1e-6, "n_final row");
+    close(get("record_written_fraction"), 0.685, 1e-3, "written fraction row");
+    close(get("age_gyr"), 13.796, 1e-3, "age row");
 }

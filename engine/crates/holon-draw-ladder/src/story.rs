@@ -181,17 +181,17 @@ pub static SCENES: [StoryScene; 11] = [
         sentences: &[
             "Each frame has two parts.",
             "Things change, and things get looked at.",
-            "Matter is what we are made of.",
-            "Antimatter is its mirror twin.",
-            "Try the two parts in one order, then in the other.",
-            "The engine measures a small difference between the two orders.",
-            "It does not say why there is matter.",
+            "Matter does them in one order.",
+            "Antimatter, its mirror twin, does them in the other.",
+            "A little more matter is left over.",
+            "That is us.",
         ],
-        chips: &[Chip::Measured],
+        chips: &[Chip::Measured, Chip::OurClaim],
         credit: "",
         control: Some("Frames in one beat of the young universe"),
         fine: &[
-            "The engine measures a small difference between the two orders. It appears only when things change between frames. The scene claims nothing about why matter exists: no epoch, no temperature, no cause.",
+            "The engine ran the frame's own walk in a two-sector leptogenesis model (conformance/baryo/overshoot1/CONST_TAU_WALK.md). The two step orders are the setup. The matter left over is the engine's measured result: it appears only when things change between frames.",
+            "That matter and antimatter take opposite orders is the project's reading.",
         ],
         home: (-33.0, -FLAT, 1.2),
     },
@@ -314,17 +314,17 @@ pub static SCENES: [StoryScene; 11] = [
         built: true,
         sentences: &[
             "Here are the smallest and the biggest, side by side.",
-            "The smallest is one cell across.",
-            "The biggest is the edge that space grows toward and never passes.",
-            "Each long step along the line is ten times more cells.",
-            "The count of cells says how big. The count of frames says how old.",
+            "Long ago, a little more matter than antimatter was left over.",
+            "That small left-over sets how big the edge grows to.",
+            "The engine's edge is less than twice the size we measure.",
+            "So the smallest and the biggest are tied together.",
         ],
-        chips: &[Chip::Given],
+        chips: &[Chip::Measured, Chip::OurClaim],
         credit: "",
         control: Some("Go back to one cell"),
         fine: &[
-            "The smallest is one cell, exactly one Planck length by the frame module's definition: given, not worked out. The biggest is N, the horizon the flat matter-plus-constant solution approaches and never reaches.",
-            "The line is a logarithm: one step is a factor of ten in cells, so the two ends fit on one screen. The marks on it are one cell, the horizon now (n), and the final horizon (N). Nothing links the two ends beyond this picture.",
+            "Measured in the frame's own walk (OBJECT.md, the measured result; conformance/omega/FRAME_JOIN1_RESULTS.md): the matter left over at the origin of matter sets the final horizon through N times n-star equal to a constant fixed by the electroweak scale and the Planck mass. At the walk's frame count per Hubble time the engine gives a final horizon of 1.979e61 cells, against the measured 1.026e61: inside the staked factor of two. Across the walk's range the ratio brackets one.",
+            "The line is a logarithm: one step is a factor of ten in cells, so the two ends fit on one screen. The marks on it are one cell, the horizon now (n), and the final horizon (N). The seesaw coincidence of dark energy's scale with the neutrino mass scale is Fardon, Nelson and Weiner's.",
         ],
         home: (24.4, 0.8, 0.42),
     },
@@ -661,4 +661,33 @@ pub fn tile(text: &mut dyn Text, v: &View, width: f32, height: f32, dpr: f32) ->
         s[2] += top;
     }
     (Tile { id: 9999, origin: [0.0; 3], version: 1, layer: 250, screen: true, params: PARAMS_NEUTRAL, marks: std::mem::take(&mut ui.marks) }, geo)
+}
+
+/// The registry's twenty-one rows in the order of `conformance/omega/FRAME_SUMMARY.txt`: name,
+/// value, unit, read from the frame module's `Summary`. Kept here, not in `frame.rs`, because the
+/// registry digests that file.
+pub fn summary_rows(s: &holon_closure::frame::Summary) -> [(&'static str, f64, &'static str); 21] {
+    [
+        ("h0", s.h0_km_s_mpc, "km/s/Mpc"),
+        ("omega_lambda", s.omega_lambda, ""),
+        ("cell", s.cell_m, "m"),
+        ("frame", s.frame_s, "s"),
+        ("n", s.n, "cells"),
+        ("n_final", s.n_final, "cells"),
+        ("n_over_n_final", s.n_over_n_final, ""),
+        ("age", s.age_frames, "frames"),
+        ("age_gyr", s.age_gyr, "Gyr"),
+        ("to_090", s.to_090_frames, "frames"),
+        ("to_090_gyr", s.to_090_gyr, "Gyr"),
+        ("to_099", s.to_099_frames, "frames"),
+        ("to_099_gyr", s.to_099_gyr, "Gyr"),
+        ("to_0999", s.to_0999_frames, "frames"),
+        ("to_0999_gyr", s.to_0999_gyr, "Gyr"),
+        ("n_frames_gyr", s.n_frames_gyr, "Gyr"),
+        ("record_capacity", s.capacity_nats, "nats"),
+        ("record_written_fraction", s.written_fraction, ""),
+        ("lambda_cell_units", s.lambda_cell_units, "cell^-2"),
+        ("lambda_per_m2", s.lambda_per_m2, "m^-2"),
+        ("dark_energy_density_planck", s.dark_energy_density_planck, "Planck units"),
+    ]
 }

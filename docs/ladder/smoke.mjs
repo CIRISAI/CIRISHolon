@@ -25,7 +25,7 @@
 //      the export to the figures it prints, and the engine function that made it is named.
 //   6. THE HORIZON MOVES. Setting the control to another time changes the share drawn to
 //      `hl_frame_fraction_at(t)` squared: a figure typed into the scene would not move.
-//   7. THE TWO ENDS. Scene 11's smallest and biggest counts equal `hl_frame_ends`; nothing multiplies them.
+//   7. THE TWO ENDS. Scene 11's counts, and the final horizon the walk gives, equal `hl_frame_ends`.
 //   8. THE TABLE. The page's table of the registry's rows is the engine's, row for row.
 //
 // Exit 0 on success, 1 with a named failure, 2 when there is no wasm to run. Node only.
@@ -158,9 +158,11 @@ for (let i = 0; i < told.length; i++) {
   const by = (p) => rs.find((x) => x.label.startsWith(p));
   check("scene 11: the smallest is one cell, from frame::cells", by("the smallest").fn === "frame::cells" && by("the smallest").value === w.hl_frame_ends(0));
   check("scene 11: the horizon now is the engine's", near(by("the horizon now").value, w.hl_frame_ends(1), 1e-12));
-  check("scene 11: the biggest is the final horizon, 1.026e61 cells", near(by("the biggest").value, w.hl_frame_ends(2), 1e-12) && by("the biggest").exact === "1.026e61", by("the biggest").exact);
+  check("scene 11: the measured biggest is the final horizon, 1.026e61 cells", near(by("the biggest, measured").value, w.hl_frame_ends(2), 1e-12) && by("the biggest, measured").exact === "1.026e61", by("the biggest, measured").exact);
+  check("scene 11: the walk's final horizon is the engine's, 1.979e61, inside a factor of two of the measured", near(by("the biggest, from the walk").value, w.hl_frame_ends(4), 1e-12) && by("the biggest, from the walk").exact === "1.979e61" && by("the biggest, from the walk").value / w.hl_frame_ends(2) < 2);
+  check("scene 11: the joining constant is the engine's", near(by("the joining constant").value, w.hl_frame_ends(5), 1e-12));
   check("scene 11: the age now is the engine's", near(by("the age now").value, w.hl_frame_ends(3), 1e-12));
-  check("scene 11: no sentence says the ends are multiplied or tied", sentences().every((s) => !/multiply|same number|tied|began/i.test(s)));
+  check("scene 11: no sentence or fine print says withdrawn or corrected", sentences().every((s) => !/withdrawn|corrected|not claimed/i.test(s)));
   check("scene 11: its control is a button that flies back to one cell", str(w.hl_control_label()) === "Go back to one cell" && w.hl_story_act(0x51000003) === w.hl_story_home(0, 0));
 }
 

@@ -268,18 +268,18 @@ These are in the repository and are not evidence for any claim above.
   The workbench smoke check (`docs/workbench/smoke.mjs`) holds its mass accounting to strict
   bounds. Its molecular level (`engine/crates/holon-render/src/mw_water.rs`) simulates
   water (the mW model), refereed against the model's published values: density `0.9985`
-  g/cm³ against `0.997`; cohesive energy `10.05` kcal/mol; melting bracketed between 265 and
-  280 K by direct coexistence against the published 274.6 K. Other materials (silicon,
-  silver, gold, copper) are in progress. The melting and boiling
-  points the cube uses are one-point calibrations to the mW model, not measurements. The
+  g/cm³ against `0.997`; cohesive energy `10.05` kcal/mol. The new molecular core (`species_md.rs`,
+  on main) carries silicon and three metals, refereed against published values. Melting is
+  a one-point calibration to the published 274.6 K, not a coexistence measurement; no coexistence
+  record is on main or on any pushed branch. The melting and boiling points the cube uses are one-point calibrations to the mW model, not measurements. The
   nuclear binding number it displays is a proxy (`TIERS.md` §1, the nucleus row).
 - **The cube's coarse path** (on the main branch): with mean-plus-slope coarse blocks a 1 m
   standing wave stays within `0.026` m of the fine solver against a `0.25` m budget
   (`coarse_path_tracks_fine_path_on_a_standing_wave`, `engine/crates/holon-render/src/km_world.rs`).
-- **The cube's fine solver, on a branch not yet merged.** The fine shallow-water solver
-  passes three outside referees (standing-wave period to `0.0014 %`, the Stoker dam-break
-  plateau and shock position, a lake at rest); its shock is smeared over about 14 cells and
-  a standing wave loses `1.6 %` of its amplitude in half a period.
+- **The cube's fine solver, on the main branch.** The fine shallow-water solver passes three
+  outside referees, all held, stakes committed before the first run (`engine/crates/holon-render/tests/km_referees.rs`):
+  standing-wave period to `0.0014 %`, the Stoker dam-break plateau (depth error `0.028` m, velocity `0.24 %`)
+  and shock, a lake at rest; its shock is smeared over about 14 cells and a standing wave loses `1.6 %` of its amplitude in half a period.
 
 ## The current understanding
 
@@ -315,7 +315,7 @@ cites, and a result that lives on a branch or in a note is marked where it is us
    is largest there. The clock that matters is the reader's rate against the washout, not
    the cosmic expansion. *The crossover: ESTABLISHED BY CONVERGENCE with the quantum Zeno
    crossover of Blanchet, Di Bari and Raffelt, on a model reproduced by a second instrument
-   (pull request #53, not on the main branch). "The frame rate forces what is seen", the
+   (on the main branch: `conformance/baryo/`, `engine/crates/holon-baryo`). "The frame rate forces what is seen", the
    frame being the reader's rate: THE PROJECT'S READING.* The overshoot's size belongs to a
    two-flavour toy; a fuller published calculation shows about a 4 % effect.
 4. **Closure fixes forms and resting values, and leaves the sizes of transient passages to
@@ -445,20 +445,20 @@ means the prior art is not named in the stake. Standing is unchanged by appearin
 | closure, view, defect and rent as one object | the same objects reached independently by "Six Birds" (Tsiokos 2026), with the ancestors named under "Credits and priority" | a two-way concept map; cross-validation not yet run | `conformance/omega/PRIOR_ART_CONVERGENCE.md` |
 | the phase-map tool on solar-wind data, no driver named | Burton's 1975 driver of the ring current: the southward field and the electric field built from it | the campaign stands as EXPLORATORY (`TIERS.md` §1.5), and it did not credit Burton, which is a fault recorded here | `conformance/acd/ACD2_RESULTS.md` |
 
-**Read on branches or in notes not yet on the main branch.** Each is marked with where it
-lives. None is in the count for the main branch until it lands.
+**Read on branches, in notes, or landed on main since the table above was written.** Each
+is marked with where it lives. None is in the count until it is a row above.
 
 - The molecular probe arrives at the published mW water model (Molinero and Moore 2009):
   density `0.9985` against `0.997` g/cm³ and the cohesive energy (on main, pull request
-  #51), and the melting point by direct ice–liquid coexistence, 265 to 280 K against 274.6 K
-  (on a branch).
+  #51). Melting is a one-point calibration on main; a direct-coexistence bracket (265 to
+  280 K) has no record on main or on any pushed branch.
 - The shallow-water solver arrives at the linear standing-wave period, to `0.0014 %`, and at
-  Stoker's 1957 dam-break plateau and shock position (branch).
+  Stoker's 1957 dam-break plateau and shock position (on main, `km_referees.rs`).
 - The new molecular core arrives at Stillinger–Weber silicon's cohesive energy and lattice
   constant, and at Sutton–Chen silver, gold and copper's cohesive energies, lattice
-  constants and bulk moduli (branch `feat/species-md`).
+  constants and bulk moduli, the moduli within 10 % (on main, `species_md.rs`).
 - A second instrument reproduces every banked number of the sibling study of flavoured
-  leptogenesis, both of its kills included (pull request #53).
+  leptogenesis, both of its kills included (on main: `conformance/baryo/`, `engine/crates/holon-baryo`).
 - The lattice vacuum's gap at three couplings matches the continuum mass-perturbation
   formula with the published staggered mass shift (Dempsey, Klebanov, Pufu and Zan) to 0.1
   to 0.5 %. This is a retrodiction; blind stakes are being drafted (a note, not in any tree).
@@ -473,9 +473,9 @@ lives. None is in the count for the main branch until it lands.
 - A review of sixty failed results arrives at "the conserved fields with a short record of
   themselves are a closed view", which is the Mori–Zwanzig projection picture (a note; the
   reviewer credits it from memory).
-- MISS, on a branch: at equal cost the standard residual indicator beats the project's own
-  refinement rule on two of three scenarios. The rule lost; the head-to-head that ranked the
-  established method first is what earned the reading.
+- MISS 22, on main (`engine/crates/holon-render/tests/km_criterion_head_to_head.rs`): at equal
+  cost the project's own refinement rule fails its stake in all three scenarios, and loses to
+  the standard residual indicator at mid cost in two (listed with the misses below).
 
 **Hits.** Eighteen stakes of the project's own are recorded in the root documents as met.
 Six of them are also convergent findings and are marked so in the ledger. The count is of
@@ -503,12 +503,13 @@ what these documents state, not of every met gate in `conformance/`.
 
 **NEW.** One candidate, and no more: the stabilizer-alignment proof (`TIERS.md` §2), run
 under a frozen protocol (`conformance/rank/STAB_ALIGN_PREREG.md`) and extending the theorem
-of Bravyi et al. No literature screen is recorded for it, so it is a candidate and not yet
-counted as new. The exact laws on the project's own finite models (the cross-face rent law,
+of Bravyi et al. A screen of the neighbourhood is in `PRIOR_ART.md` (2026-11-29); no entry
+screens the specific extension (real 4-qubit and cubic at most 6-qubit alignment), so it is
+a candidate and not yet counted as new. The exact laws on the project's own finite models (the cross-face rent law,
 the lattice boundary fraction, the deficit ladder) were staked in advance, but nothing was
 screened against them, so they are not counted either.
 
-**MISS.** Twenty-one stakes or claims that failed are named in the three root documents:
+**MISS.** Twenty-two stakes or claims that failed are named in the three root documents:
 
 1. the rent-record rider (`conformance/omega/SELECTOR3_RESULTS.md`);
 2. the selection funnel, dead on its base rate (`conformance/selector/SELECTOR5_REFUTATION.md`);
@@ -532,7 +533,12 @@ screened against them, so they are not counted either.
 19. the freezing run's own precondition (`FREEZE1_RESULTS.md`);
 20. the stated bar of the Lorenz-96 plant (`conformance/acd/acd3_lorenz96_blind.py`);
 21. a walk with one frame per Hubble time, excluded by the blind run: the frame is far
-    finer than the expansion (`conformance/baryo/OVERSHOOT1_RESULTS.md`).
+    finer than the expansion (`conformance/baryo/OVERSHOOT1_RESULTS.md`);
+22. the project's own refinement criterion against the standard residual indicator at equal
+    cost: the stake fails in all three scenarios (in the first only on the energy metric, at
+    costs the record calls interpolation across a gap); at mid cost the rule loses to the
+    residual indicator in the Gaussian hump and to both prior-art indicators in the dam break
+    (`engine/crates/holon-render/tests/km_criterion_head_to_head.rs`, read 2026-11-29, run 2).
 
 ## Wagers
 

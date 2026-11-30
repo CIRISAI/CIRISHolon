@@ -21,7 +21,7 @@
   "source": [
     {
       "path": "TIERS.md",
-      "quote": "| **nucleus** | `Z`, mass, spin, charge radius | — | none measured; the fold's interior is the owed item | — | DECLARED input |"
+      "quote": "| **nucleus** | `Z`, `N` (proton and neutron number), mass, spin, charge radius, all declared inputs | none | none | none | DECLARED."
     }
   ],
   "views": [],
@@ -30,10 +30,11 @@
   },
   "row": {
     "path": "TIERS.md",
-    "quote": "| **nucleus** | `Z`, mass, spin, charge radius | — | none measured; the fold's interior is the owed item | — | DECLARED input |"
+    "quote": "| **nucleus** | `Z`, `N` (proton and neutron number), mass, spin, charge radius, all declared inputs | none | none | none | DECLARED."
   },
-  "remainder": "none measured; the fold's interior is the owed item",
+  "remainder": "none",
   "not_claimed": [
-    "Nothing here is derived from the fold below it."
+    "Nothing here is derived from the fold below it.",
+    "The engine's nuclear binding readout is a semi-empirical mass formula with an ad hoc shell term: a proxy, not a measurement, and no shell structure is derived (TIERS.md)."
   ]
 }

@@ -100,7 +100,7 @@
     "evidence": [
       {
         "path": "conformance/water_observatory/RESPONSE1_RESULTS.md",
-        "sha256": "51f4a18f40530ee319bfdf24fc9f3a4dafe04a99c80f6f549de7b535acdb1ccd",
+        "sha256": "f2feaecd456b7d782f8225c389253daf10284b46b8cb5289766b06d99024dae0",
         "quote": "on the graded 36-cycle aligned average: **`D = 0.180`, SE `0.058`**"
       },
       {
@@ -128,7 +128,7 @@
   "remainder": "the leak the cell chart cannot carry at one molecular diameter, carried by the faces: `D = 0.180 ± 0.058` on the graded 36-cycle average against the cell chart's `0.31`",
   "row": {
     "path": "TIERS.md",
-    "quote": "IN THE ENGINE (REPLACE-1: `holon-lens::staggered`, the gate reproducing every banked number)"
+    "quote": "IN THE ENGINE (`REPLACE1_RESULTS.md`: `holon-lens::staggered`, the gate reproducing every banked number)"
   },
   "not_claimed": [
     "The closure and the price are read on DIFFERENT carriers and of different views: the staggered chart's continuity on the driven arms, and the hydrodynamic block's removal price on the equilibrium walks. TIERS.md's row joins them as one tier; nothing here shows the closed chart and the carried block are one object.",

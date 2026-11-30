@@ -28,7 +28,7 @@
   },
   "row": {
     "path": "TIERS.md",
-    "quote": "MEASURED (`RECORD1_RESULTS.md`, branch (b)); the transition map's succession rules ABSENT"
+    "quote": "MEASURED (`conformance/record/RECORD1_RESULTS.md`); the transition map's succession rules ABSENT"
   },
   "not_claimed": [
     "The transition map's succession rules are ABSENT (the row).",

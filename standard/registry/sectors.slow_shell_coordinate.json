@@ -52,7 +52,7 @@
   "regime": "SLOW-1's walks: the rigid operator, 250 waters, 50 ps at 20 fs; trained on 293 K seeds 0 and 1, read on held-out seed 2",
   "row": {
     "path": "TIERS.md",
-    "quote": "| the VAMPnet's slow shell-geometry coordinate | yes, slower than q (`0.50` vs `0.33`) | a sliver, `+0.013` beyond q, under the bar | an uncarried sector |"
+    "quote": "| the learned slow shell-geometry coordinate (a VAMPnet's) | yes, slower than tetrahedral order (`0.50` against `0.33`) | a sliver, `+0.013` beyond tetrahedral order, under the bar | an uncarried sector |"
   },
   "not_claimed": [
     "NOT declared a sector. A sector owes a closure certificate, and SLOW-2 staked none for this coordinate: 'slower than q' is its own `σ₁` of `0.498` against `0.331` at 1 ps, with no bar. TIERS.md rounds these to `0.50` and `0.33`.",

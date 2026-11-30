@@ -42,7 +42,7 @@
   },
   "row": {
     "path": "TIERS.md",
-    "quote": "MEASURED on three all-atom walks (`MOLSEARCH1_RESULTS.md`); CERTIFIED-STRICT on the 12-atom scene (893.8 fs against 834, 0/111 controls; `CENSUS_RESULTS.md`)"
+    "quote": "MEASURED on three all-atom walks (`MOLSEARCH1_RESULTS.md`); certified strict on the 12-atom scene (893.8 fs against 834, 0/111 controls; `CENSUS_RESULTS.md`)"
   },
   "budget_window": "not_measured",
   "drops": [

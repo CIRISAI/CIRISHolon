@@ -19,7 +19,7 @@
   "source": [
     {
       "path": "TIERS.md",
-      "quote": "the shape survives (DESI DR2 `Δχ² = −2.13` against ΛCDM), DESI DR3 the standing kill."
+      "quote": "5. **The kills.** DESI DR3 can neither kill nor support the wager at the Landauer size, and"
     },
     {
       "path": "TIERS_ARCHIVE_2026-09-26.md",
@@ -31,7 +31,7 @@
   ],
   "row": {
     "path": "TIERS.md",
-    "quote": "## 4. The cosmological rung — a wager, and the final remainder unmeasured"
+    "quote": "## 4. The cosmological rung: a wager, and the final remainder unmeasured"
   },
   "kill": {
     "text": "If DESI DR3 (or the lepton-phase and companion kills on adjacent claims) fires, the top rung's wager rows die in the stance and this rung inherits the death; nothing here outlives its source claims.",
@@ -44,6 +44,7 @@
     "The kill's date is the day its sentence first entered this repository (commit 3b4cfd9, 2026-09-01, by `git log -S`). The wager and its kills are staked in the CIRISOntology stance, which is not held here and is cited as an external source: nothing checks it."
   ],
   "owed": [
-    "What 'DESI DR3 fires' means: the threshold is not stated anywhere in this repository. Until it is, this kill points at a condition held elsewhere."
+    "What 'DESI DR3 fires' means: the threshold is not stated anywhere in this repository. Until it is, this kill points at a condition held elsewhere.",
+    "TIERS.md section 4, as merged 2026-11-29, now says DESI DR3 can neither kill nor support the wager at the Landauer size and that the one-portion ledger's sharpest kill does not apply to two portions; its live kill is the STAKED, UNREAD bound on the equation of state's departure from a constant (about 0.03). The kill text above predates that and is kept as dated; reconciling it is the owner's."
   ]
 }

@@ -28,7 +28,7 @@
   },
   "row": {
     "path": "TIERS.md",
-    "quote": "IN THE ENGINE (ACUITY-1 (a)); on the GPU bit-identical at `0.022–0.025 ×` the CPU mesh (GPUFOLD-1 (a))"
+    "quote": "IN THE ENGINE (`QVM_ACUITY1_RESULTS.md`); on the GPU bit-identical at `0.022–0.025 ×` the CPU mesh (`QVM_GPUFOLD1_RESULTS.md`)"
   },
   "remainder": "a certified remainder `R_k ≤ ε`; 450 of 450 runs",
   "not_claimed": [

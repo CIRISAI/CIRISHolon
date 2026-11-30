@@ -24,7 +24,7 @@
   },
   "row": {
     "path": "TIERS.md",
-    "quote": "BANKED; parity with stim on one core at `d = 221`"
+    "quote": "BANKED. Parity with single-threaded stim on one core for SINGLE-SHOT tableau simulation at `d = 221`"
   },
   "remainder": "the T-gates in the light cone, `expected_branches(t_eff)`: exact, printed before the run",
   "not_claimed": [

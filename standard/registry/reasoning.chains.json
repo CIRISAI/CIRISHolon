@@ -32,7 +32,7 @@
   },
   "row": {
     "path": "TIERS.md",
-    "quote": "MEASURED (`REASON_SEARCH0_RESULTS.md` under Amendment 1; REPLACE-1; OBJECTIVE-1 Q3)"
+    "quote": "MEASURED (`conformance/reasoning/REASON_SEARCH0_RESULTS.md`; `REPLACE1_RESULTS.md`; `OBJECTIVE1_RESULTS.md` Q3)"
   },
   "remainder": "not stated in the row",
   "not_claimed": [

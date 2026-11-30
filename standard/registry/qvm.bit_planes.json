@@ -15,7 +15,7 @@
   "source": [
     {
       "path": "TIERS.md",
-      "quote": "| classical bit-planes | permutation / diagonal circuits | everything else, refused by name | BANKED |"
+      "quote": "| classical bit-planes | permutation and diagonal circuits | everything else, refused by name | BANKED |"
     }
   ],
   "views": [],
@@ -24,7 +24,7 @@
   },
   "row": {
     "path": "TIERS.md",
-    "quote": "| classical bit-planes | permutation / diagonal circuits | everything else, refused by name | BANKED |"
+    "quote": "| classical bit-planes | permutation and diagonal circuits | everything else, refused by name | BANKED |"
   },
   "remainder": "everything else, refused by name",
   "not_claimed": [

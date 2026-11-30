@@ -181,19 +181,17 @@ pub static SCENES: [StoryScene; 11] = [
         sentences: &[
             "Each frame has two parts.",
             "Things change, and things get looked at.",
-            "Matter does them in one order.",
-            "Antimatter, its mirror twin, does them in the other.",
-            "A little more matter is left over.",
-            "That is us.",
+            "Matter is what we are made of.",
+            "Antimatter is its mirror twin.",
+            "Try the two parts in one order, then in the other.",
+            "The engine measures a small difference between the two orders.",
+            "It does not say why there is matter.",
         ],
-        chips: &[Chip::Measured, Chip::OurClaim],
+        chips: &[Chip::Measured],
         credit: "",
         control: Some("Frames in one beat of the young universe"),
         fine: &[
-            "The engine ran a small model of how matter began. We set the two orders opposite. We did not prove nature does.",
-            "Engine run: a two-flavour leptogenesis model. No CP phase in the decay; the opposite orders are the setup, not a result.",
-            "The excess comes from the washout acting on the two sectors at different moments. It is not a source. Size: a two-flavour toy's.",
-            "That matter and antimatter take opposite orders, and the epoch this gives, are the project's reading.",
+            "The engine measures a small difference between the two orders. It appears only when things change between frames. The scene claims nothing about why matter exists: no epoch, no temperature, no cause.",
         ],
         home: (-33.0, -FLAT, 1.2),
     },
@@ -212,7 +210,7 @@ pub static SCENES: [StoryScene; 11] = [
         n: 4,
         name: "a wall that reverses",
         built: false,
-        sentences: &["Light never turns around.", "Matter does.", "The more often a thing turns around, the heavier it is."],
+        sentences: &["Light never turns around.", "Matter does.", "The heavier a thing is, the more it turns around."],
         chips: &[Chip::OthersFirst],
         credit: "Feynman",
         control: Some("Which one: proton, electron, neutrino"),
@@ -301,12 +299,12 @@ pub static SCENES: [StoryScene; 11] = [
             "Dark energy's share is the same amount.",
         ],
         chips: &[Chip::OthersFirst, Chip::OurClaim],
-        credit: "Friedmann; Gibbons and Hawking",
+        credit: "Friedmann; Bekenstein, Gibbons and Hawking",
         control: Some("Time: the start, now, or far ahead"),
         fine: &[
             "The horizon is the Hubble radius. The curve is the flat matter-plus-constant solution. Reading the filled share as the Record written is the project's.",
             "The cosmological rung remains a wager (TIERS.md section 4).",
-            "The sphere is drawn at the final horizon's size, N cells; its surface is cut into equal patches and the lit patches are the share (n over N) squared. The inner glow sphere is the horizon now. The curve is `holon_closure::frame::horizon_fraction_at`; radiation is neglected.",
+            "The sphere is drawn at the final horizon's size, N cells across. Its surface is cut into equal patches that stand for the horizon's entropy, pi N squared nats, a quarter of its area in cell areas (Bekenstein and Hawking). The lit patches are the share written, (n over N) squared, in nats. The inner glow sphere is the horizon now. The curve is `holon_closure::frame::horizon_fraction_at`; radiation is neglected.",
         ],
         home: (23.9, 0.8, 0.42),
     },
@@ -315,19 +313,18 @@ pub static SCENES: [StoryScene; 11] = [
         name: "the two ends",
         built: true,
         sentences: &[
-            "Take the edge when matter began.",
-            "Take the edge at the very end.",
-            "Multiply them.",
-            "You always get the same number.",
-            "The smallest and the biggest are tied together.",
+            "Here are the smallest and the biggest, side by side.",
+            "The smallest is one cell across.",
+            "The biggest is the edge that space grows toward and never passes.",
+            "Each long step along the line is ten times more cells.",
+            "The count of cells says how big. The count of frames says how old.",
         ],
-        chips: &[Chip::OurClaim],
+        chips: &[Chip::Given],
         credit: "",
         control: Some("Go back to one cell"),
         fine: &[
-            "The count at the origin is solved from this relation, so it is not yet a prediction. The walk alone gives 5.8e4, not 4.76e4.",
-            "Dark energy's scale beside the neutrino's: Fardon, Nelson and Weiner. The seesaw relation is a convergent finding.",
-            "The bars are the logarithms of the two counts, end to end: their total length is the logarithm of the product, `holon_closure::frame::joining_product`.",
+            "The smallest is one cell, exactly one Planck length by the frame module's definition: given, not worked out. The biggest is N, the horizon the flat matter-plus-constant solution approaches and never reaches.",
+            "The line is a logarithm: one step is a factor of ten in cells, so the two ends fit on one screen. The marks on it are one cell, the horizon now (n), and the final horizon (N). Nothing links the two ends beyond this picture.",
         ],
         home: (24.4, 0.8, 0.42),
     },
@@ -626,7 +623,8 @@ pub fn tile(text: &mut dyn Text, v: &View, width: f32, height: f32, dpr: f32) ->
         }
         cy += ui.px(4.0);
         for r in v.readouts {
-            cy += ui.flow(&format!("{}: {} {}  [{}]", r.label, exact(r.value), r.unit, r.engine_fn), 4, PAPER, x + pad, cy, inner, false);
+            let given = if r.unit == "cells" || r.unit == "frames" { format!("  · {}", Chip::Given.label()) } else { String::new() };
+            cy += ui.flow(&format!("{}: {} {}  [{}]{}", r.label, exact(r.value), r.unit, r.engine_fn, given), 4, PAPER, x + pad, cy, inner, false);
         }
         cy += ui.px(6.0);
         ui.run(v.name, 1, GREEN, x + pad, cy);

@@ -545,18 +545,17 @@ pub extern "C" fn hl_frame_summary_text(slot: u32, which: u32) -> u32 {
     put(t)
 }
 
-/// The two ends joined, from `frame`: 0 `N x n*`, 1 `n*`, 2 the epoch temperature in GeV, 3 the
-/// seesaw mass in eV.
+/// The two ends, from `frame`: 0 one cell across (`frame::cells` of the Planck length), 1 the
+/// horizon now in cells, 2 the final horizon in cells, 3 the age now in frames.
 #[no_mangle]
-pub extern "C" fn hl_frame_joining(slot: u32) -> f64 {
-    use holon_closure::frame::{epoch_temperature_gev, joining_product, n_star_for, seesaw_mass_ev, ELECTROWEAK_V_GEV as V, G_STAR_SM as G};
-    let nf = universe().n_final();
-    let ns = n_star_for(nf, V, G);
+pub extern "C" fn hl_frame_ends(slot: u32) -> f64 {
+    use holon_closure::frame::{age_frames, cells, PLANCK_LENGTH_M};
+    let u = universe();
     match slot {
-        0 => joining_product(V, G).unwrap_or(f64::NAN),
-        1 => ns.clone().unwrap_or(f64::NAN),
-        2 => ns.and_then(|n| epoch_temperature_gev(n, G)).unwrap_or(f64::NAN),
-        3 => ns.and_then(|n| seesaw_mass_ev(n, V, G)).unwrap_or(f64::NAN),
+        0 => cells(PLANCK_LENGTH_M).unwrap_or(f64::NAN),
+        1 => u.n(),
+        2 => u.n_final(),
+        3 => age_frames(u.n(), u.n_final()).unwrap_or(f64::NAN),
         _ => f64::NAN,
     }
 }

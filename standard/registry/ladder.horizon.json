@@ -2,11 +2,11 @@
   "spec": "ciris/holon-decl/0",
   "id": "ladder.horizon",
   "name": "the horizon",
-  "plain": "The edge of what can ever be seen, drawn from the frame's own arithmetic (holon-closure, frame.rs): the Hubble horizon is n cells across now and approaches N = 1.026e61 cells, from H0 = 67.4 km/s/Mpc and a dark-energy share of 0.685 taken as the registry's inputs (conformance/omega/FRAME_SUMMARY.txt). The sphere is the final horizon's size; its surface, cut into equal patches, is the Record's capacity, and the lit patches are the share written, (n over N) squared, which is also dark energy's share of the density. The curve is the flat matter-plus-constant solution with radiation neglected: Friedmann's, with the horizon-entropy reading of Gibbons and Hawking. Reading the lit share as the Record written is the project's. This repository does not test the cosmology; its cosmological rung is a wager (TIERS.md section 4).",
+  "plain": "The edge of what can ever be seen, drawn from the frame's own arithmetic (holon-closure, frame.rs): the Hubble horizon is n cells across now and approaches N = 1.026e61 cells, from H0 = 67.4 km/s/Mpc and a dark-energy share of 0.685 taken as the registry's inputs (conformance/omega/FRAME_SUMMARY.txt). The sphere is the final horizon's size; its surface, cut into equal patches, stands for the horizon's entropy, the Record's capacity in nats (a quarter of its area in cell areas), and the lit patches are the share of it written, (n over N) squared, which is also dark energy's share of the density The curve is the flat matter-plus-constant solution with radiation neglected: Friedmann's, with the horizon-entropy reading of Gibbons and Hawking. Reading the lit share as the Record written is the project's. This repository does not test the cosmology; its cosmological rung is a wager (TIERS.md section 4).",
   "status": "simulated",
   "standing": "rung",
   "carrier": {
-    "state": "the final horizon as a sphere cut into equal patches, the share written lit, and the horizon now inside it; the flat matter-plus-constant curve in frames, radiation neglected",
+    "state": "the final horizon as a sphere cut into equal patches standing for its entropy in nats, the share written lit, and the horizon now inside it; beneath it a line of decades from one cell to the final horizon; the flat matter-plus-constant curve in frames, radiation neglected",
     "unit_log10_m": 26
   },
   "step": {
@@ -46,6 +46,7 @@
   "draw": {
     "rung": "the horizon",
     "marks": [
+      "line",
       "quad",
       "sphere"
     ],

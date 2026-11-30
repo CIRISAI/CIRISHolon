@@ -25,7 +25,7 @@
 //      the export to the figures it prints, and the engine function that made it is named.
 //   6. THE HORIZON MOVES. Setting the control to another time changes the share drawn to
 //      `hl_frame_fraction_at(t)` squared: a figure typed into the scene would not move.
-//   7. THE TWO ENDS. Scene 11's three numbers equal `hl_frame_joining`.
+//   7. THE TWO ENDS. Scene 11's smallest and biggest counts equal `hl_frame_ends`; nothing multiplies them.
 //   8. THE TABLE. The page's table of the registry's rows is the engine's, row for row.
 //
 // Exit 0 on success, 1 with a named failure, 2 when there is no wasm to run. Node only.
@@ -127,6 +127,8 @@ for (let i = 0; i < told.length; i++) {
   const share = rs.find((x) => x.fn === "frame::dark_energy_fraction");
   check("the horizon opens at now: dark energy's share is 0.685", share && near(share.value, 0.685, 1e-3) && share.exact === "0.6850", share && share.exact);
   const nfin = rs.find((x) => x.fn === "frame::final_horizon_cells");
+  const cap = rs.find((x) => x.fn === "frame::record_capacity");
+  check("the Record's capacity is in nats", cap && cap.label.includes("entropy") && (/nats/).test(str(w.hl_readout_text(rs.indexOf(cap), 1))), cap && cap.label);
   check("the final horizon is 1.026e61 cells", nfin && nfin.exact === "1.026e61", nfin && nfin.exact);
   const age = rs.find((x) => x.fn === "Universe::frames_to_gyr");
   check("the age is 13.80 billion years", age && age.exact === "13.80", age && age.exact);
@@ -153,12 +155,12 @@ for (let i = 0; i < told.length; i++) {
   const z = w.hl_story_home(i, 0);
   view(z);
   const rs = readouts();
-  const get = (fn) => rs.find((x) => x.fn === fn);
-  check("scene 11: N times n* is the engine's joining product", near(get("frame::joining_product").value, w.hl_frame_joining(0), 1e-12));
-  check("scene 11: n* is the engine's", near(get("frame::n_star_for").value, w.hl_frame_joining(1), 1e-12));
-  check("scene 11: the temperature is the engine's", near(get("frame::epoch_temperature_gev").value, w.hl_frame_joining(2), 1e-12));
-  check("scene 11: the seesaw mass is the engine's", near(get("frame::seesaw_mass_ev").value, w.hl_frame_joining(3), 1e-12));
-  check("scene 11: the product is 4.883e65", get("frame::joining_product").exact === "4.883e65", get("frame::joining_product").exact);
+  const by = (p) => rs.find((x) => x.label.startsWith(p));
+  check("scene 11: the smallest is one cell, from frame::cells", by("the smallest").fn === "frame::cells" && by("the smallest").value === w.hl_frame_ends(0));
+  check("scene 11: the horizon now is the engine's", near(by("the horizon now").value, w.hl_frame_ends(1), 1e-12));
+  check("scene 11: the biggest is the final horizon, 1.026e61 cells", near(by("the biggest").value, w.hl_frame_ends(2), 1e-12) && by("the biggest").exact === "1.026e61", by("the biggest").exact);
+  check("scene 11: the age now is the engine's", near(by("the age now").value, w.hl_frame_ends(3), 1e-12));
+  check("scene 11: no sentence says the ends are multiplied or tied", sentences().every((s) => !/multiply|same number|tied|began/i.test(s)));
   check("scene 11: its control is a button that flies back to one cell", str(w.hl_control_label()) === "Go back to one cell" && w.hl_story_act(0x51000003) === w.hl_story_home(0, 0));
 }
 
@@ -166,7 +168,7 @@ for (let i = 0; i < told.length; i++) {
 {
   view(w.hl_story_home(told.indexOf(10), 0));
   const chips = str(w.hl_chips()).split("\t");
-  check("scene 10 wears two chips, the first crediting whose result it is", chips.length === 2 && chips[0] === "others found this first: Friedmann; Gibbons and Hawking" && chips[1] === "this is our claim", JSON.stringify(chips));
+  check("scene 10 wears two chips, the first crediting whose result it is", chips.length === 2 && chips[0] === "others found this first: Friedmann; Bekenstein, Gibbons and Hawking" && chips[1] === "this is our claim", JSON.stringify(chips));
 }
 
 // ---- 8. the table -----------------------------------------------------------------------

@@ -54,7 +54,7 @@ const SUPPLEMENT: &[(&str, &str)] = &[
 
 /// Names a chip may credit (the people whose result it is). Proper nouns, not words.
 const NAMES: &[&str] = &[
-    "Friedmann", "Gibbons", "Hawking", "Feynman", "Coleman", "Mandelstam", "Mori", "Zwanzig", "Fardon", "Nelson", "Weiner", "Zeno effect", "Jacobson", "Schulman", "D'Ariano", "Perinotti",
+    "Friedmann", "Bekenstein", "Gibbons", "Hawking", "Feynman", "Coleman", "Mandelstam", "Mori", "Zwanzig", "Zeno effect", "Jacobson", "Schulman", "D'Ariano", "Perinotti",
 ];
 
 fn list() -> HashSet<String> {

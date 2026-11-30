@@ -6,7 +6,7 @@
 use holon_closure::frame::{self, Universe};
 use holon_draw::ladder::{visible, Band, Z_MAX, Z_MIN};
 use holon_draw_ladder::scenes::frame::{Grid, CELL_TAG, GRID_UNIT, WALL_TAG};
-use holon_draw_ladder::scenes::horizon::{Horizon, DARK_TAG, LIT_TAG, PATCHES};
+use holon_draw_ladder::scenes::horizon::{Horizon, DARK_TAG, LINE_TAG, LIT_TAG, MARK_END_TAG, MARK_NOW_TAG, PATCHES};
 use holon_draw_ladder::story;
 use holon_draw_ladder::{Ladder, Scene};
 
@@ -265,7 +265,7 @@ fn horizon_numbers_are_the_registrys() {
     let get = |f: &str| r.iter().find(|x| x.engine_fn == f).unwrap_or_else(|| panic!("no readout from {f}")).value;
     close(get("frame::final_horizon_cells"), 1.026028e61, 1e-6, "N");
     close(get("frame::dark_energy_fraction"), 0.685, 1e-3, "dark energy's share now");
-    close(get("frame::record_capacity"), 3.307262e122, 1e-6, "the Record's capacity");
+    close(get("frame::record_capacity"), 3.307262e122, 1e-6, "the Record's capacity in nats");
     let s = uni().summary();
     close(get("frame::horizon_fraction_at"), s.n_over_n_final, 1e-6, "n / N now");
     // the far end of the slider moves them: a literal in the scene would not
@@ -277,23 +277,35 @@ fn horizon_numbers_are_the_registrys() {
 }
 
 #[test]
-fn the_two_ends_multiply_to_the_electroweak_number() {
+fn the_two_ends_are_one_cell_and_the_final_horizon_on_one_line_of_decades() {
     let l = standard();
-    let (n, z) = {
+    let z = {
         let i = (0..l.story_len()).find(|&i| l.story_home(i).0 == 11).expect("scene 11 is told");
-        l.story_home(i)
+        l.story_home(i).1
     };
-    assert_eq!(n, 11);
-    let mut l = l;
+    assert_eq!(l.story_at(z), Some(11));
     let r = l.readouts(z, 1000.0);
-    let get = |f: &str| r.iter().find(|x| x.engine_fn == f).unwrap_or_else(|| panic!("no readout from {f}")).value;
-    close(get("frame::joining_product"), 4.883e65, 1e-3, "N x n*");
-    close(get("frame::n_star_for"), 4.76e4, 2e-3, "n*");
-    close(get("frame::seesaw_mass_ev") * 1.0e3, 2.24, 3e-3, "the seesaw mass in meV");
-    // the drawn lengths add: the log of N and the log of n* end to end are the log of their product
-    let bars = Horizon::two_ends_bars();
-    close(bars.0 + bars.1, bars.2, 1e-9, "log N + log n* = log (N n*)");
-    close(bars.2, 4.883e65f64.log10(), 1e-3, "the joining product, in decades");
+    let by = |label: &str| r.iter().find(|x| x.label.starts_with(label)).unwrap_or_else(|| panic!("no readout {label}")).clone();
+    let one = by("the smallest");
+    assert_eq!((one.engine_fn, one.value, one.unit), ("frame::cells", 1.0, "cells"));
+    let big = by("the biggest");
+    assert_eq!(big.engine_fn, "frame::final_horizon_cells");
+    close(big.value, 1.026028e61, 1e-6, "N");
+    close(by("the horizon now").value, 8.491895e60, 1e-6, "n");
+    close(by("the age now").value, 8.075669e60, 1e-6, "age in frames");
+    // the line is drawn in decades: its length is the log of N, the mark for now at the log of n
+    let (lo, now, hi) = Horizon::ends_in_decades();
+    assert_eq!(lo, 0.0);
+    close(hi, 61.0111, 1e-4, "log N");
+    close(now, 60.929, 1e-4, "log n");
+    let mut h = Horizon::new();
+    let t = h.tiles(24.4, 0.0, 1.0);
+    let m: Vec<_> = t.iter().flat_map(|t| t.marks.iter()).collect();
+    let line = m.iter().find(|x| x.tag == LINE_TAG).expect("the line");
+    close(line.size[0] as f64, hi * 0.22, 1e-5, "the line is log N decades long");
+    let end = m.iter().find(|x| x.tag == MARK_END_TAG).unwrap().pos[0] as f64;
+    let nowm = m.iter().find(|x| x.tag == MARK_NOW_TAG).unwrap().pos[0] as f64;
+    close((end - nowm) / 0.22, hi - now, 1e-3, "the gap between now and the end, in decades");
 }
 
 #[test]

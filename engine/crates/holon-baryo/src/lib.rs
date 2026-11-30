@@ -56,6 +56,7 @@
 
 /// OVERSHOOT-1: a minimal JSON reader, the walk predictor and the scorer (the Rust of record for that campaign).
 pub mod json;
+pub mod two_sector;
 pub mod walk;
 pub mod walk_score;
 

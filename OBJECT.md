@@ -126,15 +126,15 @@ interpretation, not measured), and STAKED, UNREAD (a prediction with its test na
 **The universe runs at a frame rate, and the frame rate forces what is seen.** At a finite
 frame rate the two orders of the walk, read then evolve and evolve then read, differ by
 `c / n`, with `n` the frames per Hubble time. The engine measures `c = 0.30` to `0.35`,
-first order exactly, in its leptogenesis walk across washout strengths 8 to 46, the range
-the real universe is argued to sit in (`conformance/baryo/overshoot1/FRAME_COEFF.md`). The
-frame's statement is that a process and its time-reverse take the two steps in opposite
-orders, so that matter and antimatter rates differ by `c / (2n)`: the bias between matter
-and antimatter is the frame rate itself, with no CP phase put in by hand. With the observed
-excess of `6.1e-10` this gives `7e3` to `3e5` frames per Hubble time and a bias of `6e-7`
-to `2e-5`; with the frame as the Planck time, the epoch is `6e15` to `3.5e16` GeV: the
-grand-unification scale. The matter excess, the Planck time and one coefficient measured in
-this engine place the origin of matter where the forces unify.
+first order exactly, in its leptogenesis walk across washout strengths 8 to 46
+(`conformance/baryo/overshoot1/FRAME_COEFF.md`). With leptons and antileptons carried as
+two sectors that decay at the same rate, with no CP phase in the decay, the same washout
+and the same reader, and the two sectors taking each frame in opposite orders, the engine
+measures a net excess of one over the other (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`). With the
+observed excess of `6.1e-10` this gives `5.8e4` to `4.0e5` frames per Hubble time; with the
+frame as the Planck time, the epoch is `4.7e15` to `1.22e16` GeV: the grand-unification
+scale. The matter excess, the Planck time and one walk measured in this engine place the
+origin of matter where the forces unify.
 
 In the lead's words: "Fermions and baryons are both waves and particles as they walk the
 commuting square at the universe's frame rate." "The frame rate of the universe forces what
@@ -159,17 +159,35 @@ we see."
    strengths 8 to 46 and flavour mixes 0.3 and 0.5, at a reader rate of `0.10` to `0.21` in
    units of the expansion rate; it changes sign near the overshoot peak, where it is of
    order `1e-4`. `D` is zero with the read off and zero with the washout off. Under a flip
-   of the CP source both orders' asymmetries flip and `D` is unchanged; the difference
-   between the two orders scales with the source.
+   of the CP source both orders' asymmetries flip and `D` is unchanged.
 
-   The arithmetic. The matter excess is about `0.0096 × bias × efficiency`, with the bias
-   `c / (2n)`. With `c = 0.30` to `0.35` and an efficiency of `0.003` to `0.1`, the standard
-   range across those washout strengths, `6.1e-10 = 0.0096 × (c / 2n) × efficiency` gives
-   `n = 7e3` to `3e5` frames per Hubble time and a bias of `6e-7` to `2e-5`. With the frame
-   as the Planck time the expansion rate at that moment is the Planck energy over `n`,
-   `5e13` to `2e15` GeV, and the temperature is `6e15` to `3.5e16` GeV, against a
-   grand-unification scale of about `2e16` GeV. One frame per Hubble time is excluded by
-   the blind run (`conformance/baryo/OVERSHOOT1_RESULTS.md`): the frame is far finer than the expansion.
+   Measured in the engine's two-sector walk (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`): leptons
+   and antileptons are carried as two sectors that decay at the same rate, with NO CP phase
+   in the decay, the same washout and the same reader, and the two sectors take each frame
+   in opposite orders (leptons evolve then read, antileptons read then evolve). A net excess
+   of one over the other appears. It is zero when both sectors take the same order, zero
+   with no reader and zero with no washout. It flips sign exactly when the orders are
+   swapped. It is first order in one over the frames per Hubble time (measured orders
+   `1.0005`, `0.9992`, `1.0002`) and vanishes at an infinite frame rate. The excess per
+   decay equals the order difference above to `1e-10`. It arises because the two sectors
+   receive the same from the decay and from the reader, and the washout acts on them
+   differently.
+
+   The arithmetic. The largest net excess per decay times the frame count, `A_max`, at
+   flavour mix 0.5:
+
+   | washout strength | 8 | 12 | 20 | 30 | 46 |
+   |---|---|---|---|---|---|
+   | `A_max` | `2.529e-2` | `1.614e-2` | `9.14e-3` | `5.85e-3` | `3.68e-3` |
+
+   With `6.1e-10 = 0.0096 × A_max / n` this gives `n = 4.0e5` down to `5.8e4` frames per
+   Hubble time, and with the frame as the Planck time an epoch of `4.7e15` to `1.22e16` GeV:
+   the grand-unification scale. Washout strength 46 is the atmospheric neutrino mass scale
+   (`0.050` eV over the equilibrium mass `1.08e-3` eV). There the walk gives `5.8e4` frames
+   per Hubble time and `1.22e16` GeV; the relation with the cosmological constant ("Where N
+   comes from", below) gives `4.76e4` frames and `1.35e16` GeV. One frame per Hubble time is
+   excluded by the blind run (`conformance/baryo/OVERSHOOT1_RESULTS.md`): the frame is far
+   finer than the expansion.
 5. **The neutrino mass.** The seesaw relation with the electroweak scale `v = 174` GeV at
    that epoch, `M = 1e16` GeV, gives `v² / M = 0.003` eV, beside measured mass scales of
    `0.009` and `0.05` eV from the two splittings. The seesaw relation is a convergent
@@ -220,8 +238,8 @@ we see."
    power of a mass `m = v² / M*`, with `v = 174` GeV the electroweak scale and `M*` the
    epoch's temperature. Then `N × n* = 0.0201 (M_Planck / v)⁴ = 4.883e65`, where `n*` is the
    frames per Hubble time at the epoch: the horizon count at the end times the horizon count
-   at the origin of matter is fixed by the electroweak scale. The frame's range for `n*`,
-   `7e3` to `3e5`, gives `N` between `1.6e60` and `7.0e61`; `N = 1.026e61` at
+   at the origin of matter is fixed by the electroweak scale. The walk's range for `n*`,
+   `5.8e4` to `4.0e5`, gives `N` between `1.2e60` and `8.4e60`; `N = 1.026e61` at
    `n* = 4.76e4`, a temperature of `1.35e16` GeV. The mass is `2.24` meV: dark energy's
    energy scale, and on this relation the seesaw mass of the lightest neutrino at that
    epoch. The seesaw relation is a convergent finding, and the coincidence of the

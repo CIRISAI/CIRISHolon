@@ -264,7 +264,9 @@ the two portions are these: the static portion is the fixed number `N`, and the 
 portion is how much of the Record's capacity, `π N² = 3.307e122` (a convergent finding with
 Gibbons and Hawking), is written. `N` follows from the flat Friedmann equation and the matter
 the frame counts: `1.024e61` and a dark-energy fraction of `0.6876`, beside `1.026e61` and
-`0.685`. What remains to calculate is one number, where the present frame sits against the
+`0.685`. The epoch the two-sector walk gives from the matter excess at the atmospheric
+neutrino mass scale, `5.8e4` frames per Hubble time and `1.22e16` GeV, stands beside the one
+the seesaw relation with this constant gives, `4.76e4` frames and `1.35e16` GeV. What remains to calculate is one number, where the present frame sits against the
 end, `3 t0 / 2N = 1.180` (`OBJECT.md`, "The frame"; `conformance/omega/DERIVE_N_NOTE.md`).
 
 **Status.** WAGER, with no instrument. There is no live test on the background expansion.

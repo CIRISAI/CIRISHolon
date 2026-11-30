@@ -198,11 +198,49 @@ we see."
    The Record's capacity is `π N² = 3.307e122 = 3π / Λ` in Planck units, the horizon's
    entropy: a convergent finding with Gibbons and Hawking. In frames, the two portions of
    `TIERS.md` §4 are these: the static portion is the fixed number `N`, and the organised
-   portion is how much of that capacity is written, the horizon at the present frame. Twice
-   the measured frame coefficient is `0.59` to `0.70`; the dark-energy fraction is `0.685`.
-   What remains to calculate is `N` itself.
-7. **Photons.** The frame count to the power `3/2` is `2.5e91`; the horizon holds about
-   `1e89` to `1e90` photons. The large-number relations are Dirac's and Eddington's.
+   portion is how much of that capacity is written, the horizon at the present frame. The
+   frame coefficient's maximum rises with washout strength toward `0.375`, passing `0.3425`,
+   half of `0.685`, at a washout strength of 31 to 34.
+
+   **Where N comes from** (`conformance/omega/DERIVE_N_NOTE.md`).
+
+   *From the matter in the universe, exactly.* In frames and cells the flat Friedmann
+   equation reads `1 / N² = 1 / n0² − (8π/3)(ρ_m + ρ_r)`, with `n0` the horizon in cells and
+   the densities in Planck units. The matter density is fixed by the baryon-to-photon ratio
+   `6.1e-10`, the photon temperature `2.7255` K, the proton's reversal rate `7.685e-20` per
+   frame and the dark-to-baryon ratio `5.36`: `ρ_m = 5.170e-124`. With
+   `1 / n0² = 1.38675e-122` this gives `N = 1.024e61` and a dark-energy fraction of `0.6876`,
+   beside `1.026e61` and `0.685`. The same numbers give a baryon density of
+   `Ω_b h² = 0.02231`. Flatness and the Friedmann equation are a convergent finding. The two
+   ends of the frame picture agree: the horizon count at the epoch, grown by standard
+   expansion to the photon temperature of the present frame, returns `n0 = 8.519e60` beside
+   `8.492e60`.
+
+   *From the epoch, with no Hubble constant.* Set dark energy's density equal to the fourth
+   power of a mass `m = v² / M*`, with `v = 174` GeV the electroweak scale and `M*` the
+   epoch's temperature. Then `N × n* = 0.0201 (M_Planck / v)⁴ = 4.883e65`, where `n*` is the
+   frames per Hubble time at the epoch: the horizon count at the end times the horizon count
+   at the origin of matter is fixed by the electroweak scale. The frame's range for `n*`,
+   `7e3` to `3e5`, gives `N` between `1.6e60` and `7.0e61`; `N = 1.026e61` at
+   `n* = 4.76e4`, a temperature of `1.35e16` GeV. The mass is `2.24` meV: dark energy's
+   energy scale, and on this relation the seesaw mass of the lightest neutrino at that
+   epoch. The seesaw relation is a convergent finding, and the coincidence of the
+   dark-energy scale with the neutrino mass scale is Fardon, Nelson and Weiner's. One
+   relation joins the matter excess, the Planck mass, the electroweak scale, the neutrino
+   mass and the cosmological constant.
+
+   *In atomic units.* `N × (m_p / M_Planck)² × (m_e / M_Planck) = 2.54`. As times: `N` frames
+   are `17.53` billion years, and `(M_Planck / m_p)² ħ / (m_e c²)` is `6.91` billion years,
+   the lifetime of a star. This is a convergent finding with Dicke, and with Carr and Rees.
+
+   *What fixes the present frame.* `3 t0 / 2N = 1.180`, with `t0` the age in frames: the
+   horizon is `0.8276` of its final size. What remains to calculate is one number, where the
+   present frame sits against the end, `3 t0 / 2N = 1.180`; equivalently the epoch's frame
+   count, `n* = 4.76e4`.
+7. **Photons.** The Hubble sphere, which is what `n0` measures, holds `4.448e87` photons,
+   and `n0^(3/2) = 2.475e91`. Their ratio, `5563`, is fixed by the Friedmann equation:
+   `(1.66 √g0)^(3/2) / (1.0203 Ω_r^(3/4))`, with `g0 = 3.3626` and `Ω_r` the radiation
+   fraction.
 8. **In one sentence.** Three inputs (a frame, a step of one cell per frame, an action per
    step), and every large and small number above is a count of frames.
 

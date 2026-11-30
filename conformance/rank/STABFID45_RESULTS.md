@@ -113,3 +113,8 @@ Every gate and plant is in its stated verdict region. One deviation was frozen i
 
 **Housekeeping for the lead (not done here, originals untouched):** the headers of `stabfid4_n9_cuda.cu` and `stabfid5_n10_cuda.cu` print wrong `|S_9|`, `|S_10|`, and `25/64`;
 `STANCE.md`'s "`n = 10` (`|K_5^(3)>^2`, `1/4`)" can now cite this file; the `partial-sector` `prune` lines in the raw log (e.g. in the single-sector G3 and plant runs) compare a sector to a bound it was not meant to meet and are not gate quantities.
+
+## CORRECTION 2026-11-29 (appended; the lines above are unchanged)
+
+- Line 109 ("BBCCGH Theorem 3 as the repo quotes it") cites the alignment theorem of Bravyi et al. (arXiv:1808.00128) by the wrong number. It is **Theorem 5** (in both arXiv v1 and v2); Theorem 3 there is the lower bound on the stabilizer rank of `|H>`. Theorem 5: stabilizer-aligned states are multiplicative, and a non-aligned phi gives `F(phi (x) phi*) > F(phi) F(phi*)`.
+- No number, gate, branch or verdict in this file changes. (The same correction is appended to `STABFID45_PREREG.md` and `STAB_ALIGN_PREREG.md`.)

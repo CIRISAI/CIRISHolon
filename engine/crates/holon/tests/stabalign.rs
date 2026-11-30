@@ -350,3 +350,115 @@ fn shards_compose_to_the_unsharded_maxima() {
         }
     }
 }
+
+// ---------------------------------------------------------------- the plants (STAB_ALIGN_AMENDMENT_2)
+//
+// A bounded search found no real state that is NOT aligned at n = 4, 5 or 6 (the record is in the
+// amendment and the results file). The violation sector is therefore carried by INSTRUMENT plants:
+//   P-NEG    the frozen bound with its 2^{k/2} rank factor removed (the C++ SA-NEG, here at every n);
+//   P-MOVED  the frozen bound with its margin moved to 999/1000 of the largest true margin^2 over r < n;
+//   P-SKIP   a rank class never evaluated (Fault::SkipRank);
+//   P-PLUS   only the all-plus sign vector (Fault::PlusSignOnly);
+//   P-TRUNC  a truncated projector list (Fault::Truncate);
+//   P-CORR   a corrupted target (one sign of an orbit representative flipped).
+// FAILING outcome of each: the assert message of its test; in every case a silent pass of the
+// faulted instrument means the detector is blind at that n and the n-qubit verdicts are void.
+
+fn plant_states() -> Vec<(usize, Vec<u32>, &'static str)> {
+    vec![
+        (4, vec![0b1111], "n4 CCCCZ"),
+        (4, vec![0b0111], "n4 CCZ x +"),
+        (5, vec![19, 13], "n5 C5-2"),
+        (5, vec![31], "n5 CCCCCZ"),
+        (6, vec![19, 13], "n6 C6-2"),
+        (6, vec![21, 37, 41, 38, 26], "n6 C6-3"),
+        (6, vec![35, 21, 14], "n6 C6-5"),
+    ]
+}
+
+/// largest margin^2 over r < n, as an exact fraction, and its rank
+fn top_margin(a: &Alignment) -> ((u128, u128), usize) {
+    let mut best = (a.margin2[0], 0);
+    for r in 1..a.n {
+        let (x, y) = a.margin2[r];
+        if x * best.0 .1 > best.0 .0 * y {
+            best = ((x, y), r);
+        }
+    }
+    best
+}
+
+#[test]
+fn p_neg_fires_at_every_n() {
+    for (n, monos, name) in plant_states() {
+        let raw = max_overlaps(n, &phase_vector(&tt_from_monomials(n, &monos)), &Opts::default());
+        let frozen = verdict(&raw);
+        assert!(frozen.aligned, "{name}: the frozen bound must pass");
+        let neg = verdict_with(&raw, Bound::NoRankFactor);
+        assert!(!neg.aligned, "P-NEG blind at {name}: removing the rank factor did not flag");
+        assert!(neg.violated.contains(&0), "{name}: r = 0 (1 <= F is false for F < 1) must be among the flags");
+    }
+}
+
+#[test]
+fn p_moved_fires_exactly_where_the_margin_exceeds() {
+    for (n, monos, name) in plant_states() {
+        let raw = max_overlaps(n, &phase_vector(&tt_from_monomials(n, &monos)), &Opts::default());
+        let a = verdict(&raw);
+        let (m, rstar) = top_margin(&a);
+        // the moved threshold: 999/1000 of the top margin, as an exact fraction
+        let th = (m.0 * 999, m.1 * 1000);
+        let moved = verdict_with(&raw, Bound::Scaled(th.0, th.1));
+        let expect: Vec<usize> = (0..=n).filter(|&r| a.margin2[r].0 * th.1 > th.0 * a.margin2[r].1).collect();
+        assert_eq!(moved.violated, expect, "{name}: P-MOVED flagged the wrong ranks");
+        assert!(moved.violated.contains(&rstar) && !moved.aligned, "P-MOVED blind at {name}");
+        // on the cell edge itself (threshold = the top margin) nothing at r < n may flag
+        let edge = verdict_with(&raw, Bound::Scaled(m.0, m.1));
+        assert!(edge.violated.iter().all(|&r| r == n || a.margin2[r] != m && false), "{name}: edge flagged {:?}", edge.violated);
+    }
+}
+
+#[test]
+fn p_skip_removes_the_rank_and_flips_the_moved_verdict() {
+    for (n, monos, name) in plant_states() {
+        let v = phase_vector(&tt_from_monomials(n, &monos));
+        let raw = max_overlaps(n, &v, &Opts::default());
+        let a = verdict(&raw);
+        let (m, rstar) = top_margin(&a);
+        let th = (m.0 * 999, m.1 * 1000);
+        let skipped = max_overlaps(n, &v, &Opts { fault: Fault::SkipRank(rstar), ..Opts::default() });
+        assert_eq!(skipped.ranks[rstar].a, 0, "P-SKIP did not skip at {name}");
+        assert_ne!(skipped.ranks[rstar].a, raw.ranks[rstar].a);
+        let moved_true = verdict_with(&raw, Bound::Scaled(th.0, th.1));
+        let moved_skip = verdict_with(&skipped, Bound::Scaled(th.0, th.1));
+        assert!(moved_true.violated.contains(&rstar), "{name}: the true instrument must flag r*={rstar}");
+        assert!(!moved_skip.violated.contains(&rstar), "P-SKIP blind at {name}: r*={rstar} still flagged");
+    }
+}
+
+#[test]
+fn p_plus_and_p_trunc_change_a_reported_maximum() {
+    for (n, monos, name) in plant_states() {
+        let v = phase_vector(&tt_from_monomials(n, &monos));
+        let raw = max_overlaps(n, &v, &Opts::default());
+        let plus = max_overlaps(n, &v, &Opts { fault: Fault::PlusSignOnly, ..Opts::default() });
+        assert!((1..=n).any(|r| plus.ranks[r].a != raw.ranks[r].a), "P-PLUS blind at {name}: every maximum unchanged");
+        if n <= 5 {
+            let tr = max_overlaps(n, &v, &Opts { fault: Fault::Truncate(40), ..Opts::default() });
+            assert!((1..=n).any(|r| tr.ranks[r].a != raw.ranks[r].a), "P-TRUNC blind at {name}: every maximum unchanged");
+        }
+    }
+}
+
+#[test]
+fn p_corr_changes_the_maxima_at_n6_too() {
+    let n = 6;
+    let tt = tt_from_monomials(n, &[21, 37, 41, 38, 26]);
+    let good = check_phase(n, &tt, &Opts::default());
+    for flip in [9usize, 40] {
+        let mut bad = tt.clone();
+        bad[flip] ^= 1;
+        let bad = check_phase(n, &bad, &Opts::default());
+        assert!((0..=n).any(|r| good.ranks[r].a != bad.ranks[r].a) || (good.p, good.q) != (bad.p, bad.q), "P-CORR blind: flip {flip} changed nothing");
+    }
+}

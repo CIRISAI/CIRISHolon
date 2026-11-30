@@ -1,6 +1,6 @@
 {
- "says": "PROTOTYPE of holon:claim payloads (wire leaf holon:claim:v1). Unsigned, unencoded, no signer. Each entry is what a signer would say in one scores row: 'the checks of the declaration's spec held for this claim over these digests'. It does not say the evidence supports the claim. For a price, score 1 says the reading the declaration states (carried or dropped) is what the numbers give. bound and realised are [exponent, mantissa]. A price's standard error and null, the budget, and all prose stay in the declaration. An exact-agreement claim carries no body.",
- "realised": "bound is the bound the claim certifies, the number a reader compares with the consumer's budget; realised is the cost measured on the run cited. In this format a realised certificate has one number, so both carry it (the Constitution session's reading, CIRISAI/CIRISConstitution#215). The budget is never in a row.",
+ "says": "PROTOTYPE of holon:claim payloads (wire leaf holon:claim:v1). Unsigned, unencoded, no signer. Each entry is what a signer would say in one scores row: 'the checks of the declaration's spec held for this claim over these digests'. It does not say the evidence supports the claim. score is fixed6, +1000000 where the checks held (CC 2.6.1); dimension is the leaf holon:claim:v1; author, asserted_at and the CWT sub are not emitted. For a price, a held check says the reading the declaration states (carried or dropped) is what the numbers give. bound and realised are [exponent, mantissa]. A price's standard error and null, the budget of a price, and all prose stay in the declaration. An exact-agreement claim carries no body.",
+ "realised": "For a realised certificate, bound is the consumer's budget, the bound the check tests, and realised is the exact value measured on the run cited, so the margin shows; for a floor the claim is that the realised value is at least the bound, for the other kinds at most. For a price, bound is the price. The budget is never a claim about the budget: it is the bound the check tests (the Constitution session, CC 2.6.1).",
  "names": {
   "00766a70555d09a5a6717cd5f5aacd40ce4de2557e02100ccf23bd1bcb4cb24e": "standard/registry/sandbox.grain.json",
   "074677e0fb3e312b2192f58d11a1d0c4d0af705ebb12a602e131a958fbb2abaf": "standard/registry/reasoning.chains.json",
@@ -11,7 +11,6 @@
   "26fc56e3f9f09f2a3ad585ca5335ed2833cb5631ddbaf3fb42d133cd94d813c0": "standard/vocabulary.json",
   "2c318ee269100e5857f258815a043fd863b594c7b3270de86db4a944ae494366": "standard/registry/sandbox.gauge.json",
   "3a293fe768f05d09fe4f45d193a321d44c14020da09497e13b2bcf1f98d47e0e": "standard/registry/ladder.sea.json",
-  "3e3912704c6e6c82c5912f1be8bb1cb25e6aae168515070cedfaf7b31074a3ce": "standard/registry/cosmos.frame.json",
   "3ff919de07e664ae6ab0421cbbef5d874b20afc95e5683ef66d211eda6695ebf": "standard/registry/ladder.solar_system.json",
   "406ddf2df4998ee106aa2126ab179e9ba2e0e368219b5b282435ea07b0eeb184": "standard/registry/sandbox.cosmic.json",
   "41d422eead812489fa98fa2fc12de8640ac3ee27230b8e3f54116e3551fa14a3": "standard/registry/qvm.rank_sum.json",
@@ -25,24 +24,25 @@
   "6681644f8914e5ac6cf4d0fd713e5a4cc1e837b9e714d53e7be0aafe63c7da95": "standard/registry/sandbox.landscape.json",
   "6b99434088892dc91b9bd66407dedcb014c0b8aa5c5f8667da2cf30c6acd43a6": "standard/registry/ladder.local_group.json",
   "73fa3a5e627923172a73987b4062cdd3f25ee90925b91c06e453f6b947c55eee": "standard/registry/twin.wm_power.json",
-  "7e43435fd6331d807d97e882bf62836de026f2fecb9d79130fa3e5e8aeae3b12": "engine/crates/holon-baryo/tests/frame_coeff.rs",
   "7f75858157308630a5de1f5b7326b854d20ec49975090515dc50595bda8b2a28": "standard/registry/qvm.dispatch.json",
   "882391f5d4eaa462b8547dde815832e556502ea970e32873c79d226e6e1a45bb": "standard/registry/ladder.water.json",
+  "9040c9974ede9bf1ee6238093ef28928e7cfa8cf7726eb204f8c352c28fde22e": "standard/registry/cosmos.frame.json",
   "99d52cb728c3d794b1934d6739a1feffeb8ffc2ad35970ccd5adebd87cf06075": "standard/registry/tiers.chemistry.json",
   "9ae7f46aa85b9912b1c5b8d1dc28c8e5cb44aecc1f8b5b90d637f728a42b0013": "engine/crates/holon-baryo/src/walk.rs",
   "9c40d2533122354dd00575d6eb81c151073ff3d2b8de7c406a2b41433148e674": "standard/registry/qvm.mps.json",
   "9c42bdea8024e8906acddd740f0d3377aff18ae5756743c97a94aeebfedeff89": "standard/registry/ladder.milky_way.json",
+  "9e7b08ae9ef6b77f46bb4e8071fa28cc6f5873c46ad21f66b366eb57d178ccdf": "standard/tools/holonc.py",
   "a273abb52ca533b6d1898f551176eb60dd424b14bdbae6a246b6e30e61dd6f00": "standard/registry/ladder.drop.json",
   "a570268e1f2f7c55d09955ffc5f912e30debabf309e23d51dbee67516ef7db9f": "standard/registry/reasoning.eleven_plus_one.json",
   "a71c2f570c5b5fbe7bb709551fbf078e10ae0231c49bf8badc7cdfd7a671dc1e": "standard/registry/sandbox.sandbox.json",
   "aebf5bb55d1fcae74d0962078d8fa2757b4e7cb07a2992f59e33d99c4e08186c": "standard/registry/ladder.nucleus.json",
   "b2fee00b94e34a6828efe903f585a1bf541f27a10dcb96057fa6cf4e2dc749b6": "standard/registry/sectors.slow_shell_coordinate.json",
   "b708994ac9dc5a8d9bfdc61900be84f68d7e713bccf1fdf21ad5d748e3959404": "conformance/baryo/overshoot1/FRAME_COEFF.md",
-  "b7226d9af7b2d7ace6f9176d9d5359d3cba4ed2753b174578e7b750877d9124a": "standard/tools/holonc.py",
   "bd56306bfc8675069e6e91b0eaad6f95fe7cb3999fbfc465f548a9cd7c033263": "standard/registry/qvm.bit_planes.json",
   "c5c4d3628958f81f5ba9b0ff6747caabc99be02daa8043ed47c1e32e0363caff": "standard/registry/ladder.ground.json",
   "c83a192356d6d9f993aca023fbb1782409cff977cf5325398408e90269f32f58": "engine/crates/holon-baryo/src/lib.rs",
   "c8e4aed98d8b4fc393f06062045a08d842b74e4027a5b6f5514d43c8d44cce49": "standard/registry/tiers.continuum.json",
+  "c9904a6bbd115641d01b2538a6994ceb2859fd56d0f509e33f4f0e2aeafb64f0": "engine/crates/holon-baryo/tests/frame_coeff.rs",
   "d37a21633b72e6d1cc4073b98cea037e11073b2b75153f7d8988d1eb9d401ba5": "standard/registry/air.json",
   "d5713843271c6fc7674d8b9a7999676ab0e8ce809157832a05defba0ebf15902": "standard/registry/ladder.baryon.json",
   "d8d25abb628558c52596de2bdac38e33bd35a28dc82c1cd0f15b82d8add9a3f4": "standard/registry/tiers.fold.json",
@@ -65,57 +65,57 @@
  },
  "claims": [
   {
-   "family": "holon:claim",
+   "dimension": "holon:claim:v1",
    "spec": "ciris/holon-decl/0",
    "holon": "cosmos.frame",
    "view": "order_difference",
    "consumer": "matter_bias_statement",
    "kind": "floor",
-   "score": 1,
-   "declaration": "3e3912704c6e6c82c5912f1be8bb1cb25e6aae168515070cedfaf7b31074a3ce",
+   "score": 1000000,
+   "declaration": "9040c9974ede9bf1ee6238093ef28928e7cfa8cf7726eb204f8c352c28fde22e",
    "evidence_refs": [
     "26fc56e3f9f09f2a3ad585ca5335ed2833cb5631ddbaf3fb42d133cd94d813c0",
-    "3e3912704c6e6c82c5912f1be8bb1cb25e6aae168515070cedfaf7b31074a3ce",
-    "7e43435fd6331d807d97e882bf62836de026f2fecb9d79130fa3e5e8aeae3b12",
+    "9040c9974ede9bf1ee6238093ef28928e7cfa8cf7726eb204f8c352c28fde22e",
     "9ae7f46aa85b9912b1c5b8d1dc28c8e5cb44aecc1f8b5b90d637f728a42b0013",
+    "9e7b08ae9ef6b77f46bb4e8071fa28cc6f5873c46ad21f66b366eb57d178ccdf",
     "b708994ac9dc5a8d9bfdc61900be84f68d7e713bccf1fdf21ad5d748e3959404",
-    "b7226d9af7b2d7ace6f9176d9d5359d3cba4ed2753b174578e7b750877d9124a",
     "c83a192356d6d9f993aca023fbb1782409cff977cf5325398408e90269f32f58",
+    "c9904a6bbd115641d01b2538a6994ceb2859fd56d0f509e33f4f0e2aeafb64f0",
     "eba5bef8d7eb9a96f8381c05cd38a8d7d9a0fe29ad7c3ba2aa0faee001913f6a",
     "f9b578f093fc4e8de0c57e5e00d3a093d056227786891a68d2542c51240f0668"
    ],
    "body": {
     "bound": [
-     -4,
-     2945
+     -2,
+     29
     ],
     "unit": "coefficient",
     "basis": "realised",
     "realised": [
-     -4,
-     2945
+     -6,
+     294581
     ]
    }
   },
   {
-   "family": "holon:claim",
+   "dimension": "holon:claim:v1",
    "spec": "ciris/holon-decl/0",
    "holon": "sectors.hbond_network",
    "view": "bond_counts",
    "consumer": "own_block",
    "kind": "closure",
-   "score": 1,
+   "score": 1000000,
    "declaration": "f0279a1d4e380622b1620bb759dc174400b50ebe6ed4b5e8c39f4775c202795f",
    "evidence_refs": [
     "26fc56e3f9f09f2a3ad585ca5335ed2833cb5631ddbaf3fb42d133cd94d813c0",
-    "b7226d9af7b2d7ace6f9176d9d5359d3cba4ed2753b174578e7b750877d9124a",
+    "9e7b08ae9ef6b77f46bb4e8071fa28cc6f5873c46ad21f66b366eb57d178ccdf",
     "f0279a1d4e380622b1620bb759dc174400b50ebe6ed4b5e8c39f4775c202795f",
     "f6aef8612d6f8ec57a00a7adfa8a2868af5895983a059196e1dc59a30c1f2ebd"
    ],
    "body": {
     "bound": [
-     -3,
-     7
+     -1,
+     2
     ],
     "unit": "relative",
     "basis": "realised",
@@ -126,18 +126,18 @@
    }
   },
   {
-   "family": "holon:claim",
+   "dimension": "holon:claim:v1",
    "spec": "ciris/holon-decl/0",
    "holon": "sectors.hbond_network",
    "view": "bond_counts",
    "consumer": "momentum_law_50fs",
    "kind": "price",
-   "score": 1,
+   "score": 1000000,
    "declaration": "f0279a1d4e380622b1620bb759dc174400b50ebe6ed4b5e8c39f4775c202795f",
    "evidence_refs": [
     "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6",
     "26fc56e3f9f09f2a3ad585ca5335ed2833cb5631ddbaf3fb42d133cd94d813c0",
-    "b7226d9af7b2d7ace6f9176d9d5359d3cba4ed2753b174578e7b750877d9124a",
+    "9e7b08ae9ef6b77f46bb4e8071fa28cc6f5873c46ad21f66b366eb57d178ccdf",
     "f0279a1d4e380622b1620bb759dc174400b50ebe6ed4b5e8c39f4775c202795f",
     "f6aef8612d6f8ec57a00a7adfa8a2868af5895983a059196e1dc59a30c1f2ebd"
    ],
@@ -151,19 +151,19 @@
    }
   },
   {
-   "family": "holon:claim",
+   "dimension": "holon:claim:v1",
    "spec": "ciris/holon-decl/0",
    "holon": "sectors.order_parameter",
    "view": "order_field",
    "consumer": "density_and_current",
    "kind": "price",
-   "score": 1,
+   "score": 1000000,
    "declaration": "566298919556991083fd98fa28de36b30472febf01b7c2ae735f1eb3cd585ad1",
    "evidence_refs": [
     "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6",
     "26fc56e3f9f09f2a3ad585ca5335ed2833cb5631ddbaf3fb42d133cd94d813c0",
     "566298919556991083fd98fa28de36b30472febf01b7c2ae735f1eb3cd585ad1",
-    "b7226d9af7b2d7ace6f9176d9d5359d3cba4ed2753b174578e7b750877d9124a"
+    "9e7b08ae9ef6b77f46bb4e8071fa28cc6f5873c46ad21f66b366eb57d178ccdf"
    ],
    "body": {
     "bound": [
@@ -175,19 +175,19 @@
    }
   },
   {
-   "family": "holon:claim",
+   "dimension": "holon:claim:v1",
    "spec": "ciris/holon-decl/0",
    "holon": "sectors.slow_shell_coordinate",
    "view": "learned_coordinate",
    "consumer": "beyond_velocity_and_q",
    "kind": "price",
-   "score": 1,
+   "score": 1000000,
    "declaration": "b2fee00b94e34a6828efe903f585a1bf541f27a10dcb96057fa6cf4e2dc749b6",
    "evidence_refs": [
     "15bf5e92676260b27a8ece683555e77a3dd65672e844589d949a8dde299dd1e9",
     "26fc56e3f9f09f2a3ad585ca5335ed2833cb5631ddbaf3fb42d133cd94d813c0",
-    "b2fee00b94e34a6828efe903f585a1bf541f27a10dcb96057fa6cf4e2dc749b6",
-    "b7226d9af7b2d7ace6f9176d9d5359d3cba4ed2753b174578e7b750877d9124a"
+    "9e7b08ae9ef6b77f46bb4e8071fa28cc6f5873c46ad21f66b366eb57d178ccdf",
+    "b2fee00b94e34a6828efe903f585a1bf541f27a10dcb96057fa6cf4e2dc749b6"
    ],
    "body": {
     "bound": [
@@ -199,25 +199,25 @@
    }
   },
   {
-   "family": "holon:claim",
+   "dimension": "holon:claim:v1",
    "spec": "ciris/holon-decl/0",
    "holon": "tiers.fluid_element",
    "view": "staggered_chart",
    "consumer": "continuity",
    "kind": "closure",
-   "score": 1,
+   "score": 1000000,
    "declaration": "663677660f1addb0c743373eb8e60fa23cd2ff65a95c075f2ffe89cdac80693e",
    "evidence_refs": [
     "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6",
     "26fc56e3f9f09f2a3ad585ca5335ed2833cb5631ddbaf3fb42d133cd94d813c0",
     "663677660f1addb0c743373eb8e60fa23cd2ff65a95c075f2ffe89cdac80693e",
-    "b7226d9af7b2d7ace6f9176d9d5359d3cba4ed2753b174578e7b750877d9124a",
+    "9e7b08ae9ef6b77f46bb4e8071fa28cc6f5873c46ad21f66b366eb57d178ccdf",
     "f2feaecd456b7d782f8225c389253daf10284b46b8cb5289766b06d99024dae0"
    ],
    "body": {
     "bound": [
-     -2,
-     18
+     -1,
+     2
     ],
     "unit": "relative",
     "basis": "realised",
@@ -228,20 +228,20 @@
    }
   },
   {
-   "family": "holon:claim",
+   "dimension": "holon:claim:v1",
    "spec": "ciris/holon-decl/0",
    "holon": "tiers.fluid_element",
    "view": "hydrodynamic_block",
    "consumer": "own_next_state",
    "kind": "price",
-   "score": 1,
+   "score": 1000000,
    "declaration": "663677660f1addb0c743373eb8e60fa23cd2ff65a95c075f2ffe89cdac80693e",
    "evidence_refs": [
     "0c8b65e9b600748b6363bf7296723236fa6817daccc7c9eee73ed828cec2db18",
     "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6",
     "26fc56e3f9f09f2a3ad585ca5335ed2833cb5631ddbaf3fb42d133cd94d813c0",
     "663677660f1addb0c743373eb8e60fa23cd2ff65a95c075f2ffe89cdac80693e",
-    "b7226d9af7b2d7ace6f9176d9d5359d3cba4ed2753b174578e7b750877d9124a"
+    "9e7b08ae9ef6b77f46bb4e8071fa28cc6f5873c46ad21f66b366eb57d178ccdf"
    ],
    "body": {
     "bound": [

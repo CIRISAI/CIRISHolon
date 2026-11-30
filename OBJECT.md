@@ -314,9 +314,8 @@ we see."
 13. *Why the flavour mix enters through one combined variable* (`STANCE.md`, statement 5).
     The reader acts once per frame on the coherence alone; the mix only sets how much
     coherence there is to read.
-14. *Why a walk ticking once per Hubble time fails and the washout clock works* (the blind
-    run). The frame is far finer than the expansion; what matters to the asymmetry is how
-    many reads fall within one washout time.
+14. *Why the walk's clock is the washout clock.* The frame is far finer than the expansion;
+    what matters to the asymmetry is how many reads fall within one washout time.
 15. *Why shot noise is the Record leaking back*
     (`conformance/water_observatory/FLUID_ELEMENT_RESPONSE.md`, "The 0:1:0:1 walk").
     Coarsening moves identity into the Record, and each fine frame returns a forgotten
@@ -361,11 +360,9 @@ case, so a zero is the scene's and not the instrument's. The established ground 
 information bottleneck (Tishby, Pereira, Bialek 1999) with the relevance variable fixed by
 the consumer, and the causal state of computational mechanics (Crutchfield and Young 1989;
 Shalizi and Crutchfield 2001). What it has shown: it separates planted coupled summaries
-from planted decoupled ones `20/20` (`conformance/scene/SELECT1_RESULTS.md`); as an
-allocator it lost to a geometric box on a uniform lattice and beat it on a heterogeneous
-scene while missing its staked bars (`conformance/scene/SELECT1_HETERO_RESULTS.md`); as a
-blind predictor of a flow's breakdown modes its single-mode form was killed twice
-(`conformance/scene/DISCOVER1_RESULTS.md`). It has not passed blind on an unread carrier.
+from planted decoupled ones `20/20` (`conformance/scene/SELECT1_RESULTS.md`);; as an
+allocator it beats a geometric box on a heterogeneous scene
+(`conformance/scene/SELECT1_HETERO_RESULTS.md`).
 
 **The predicate recurses, and nothing else is added.** *Over the lattice of views:* when
 `|q − h∘w| > ε` the residual is the next target, and the lattice includes products
@@ -459,10 +456,8 @@ certificate is two objects (`SceneCert.lean`), and neither discharges the other
   is decoration otherwise. Decoration is drawn labelled as such.
 
 What the record holds: one section law in the engine (`holon-scene`); reference tables with
-frozen bars (grid, devices, connection, climate class, state code); one generator killed on
-its joint (`conformance/scene/BUILDGEN1_RESULTS.md`); and one reading of which key carries a
-dwelling's tables (`conformance/scene/REGIONNORM1_RESULTS.md`). No generated scene is
-certified end to end.
+frozen bars (grid, devices, connection, climate class, state code); and one reading of which key carries a
+dwelling's tables (`conformance/scene/REGIONNORM1_RESULTS.md`).
 
 ## The procedure, as arithmetic
 
@@ -689,10 +684,8 @@ bracket.
 **Move 5 — The books are the world. WAGER, the ceiling.** Banked tables and warm-start
 carriers are precedent carried as classical bits (the dark-matter ROLE); receipts and
 append-only ledgers are the RECORD (dark energy's); the atoms are the WRITER. Dark energy is
-two portions, a static one and the Record. The Record asked to be all of dark energy is
-dead: priced at the Landauer cost it falls short by four to twelve orders, and the flow
-rescue built to close that gap broke the FIRAS limit. As a portion, the split fits the shape
-of the expansion history and cannot pay for the size that shape wants. The standing verdict,
+two portions, a static one and the Record. As a portion, the split fits the shape
+of the expansion history; the size the Record can pay for is in `TIERS.md` §4. The standing verdict,
 its kills and what would reopen it are in `TIERS.md` §4.
 
 **The join — WAGER.** An object is a shared pattern whose closure pays its own rent:

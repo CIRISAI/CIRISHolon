@@ -68,7 +68,7 @@ configuration interaction.
 
 | tier | carried (the object) | dropped sectors, at a measured price | the remainder owed upward | window | status |
 |---|---|---|---|---|---|
-| **the fold below the atom** (gauge vacuum, hadron) | colour-singlet closure on Gauss's law; the vacuum's conserved charges | none priced | the magic density `c(x)·N`, extensive at every coupling; a ten-site box's price `2^{M₂} ≤ 16` (`GF1_RESULTS.md`; a CONVERGENT FINDING on PRB 111 L081102, credited after the read) | not measured | MEASURED on 1+1D only; SCHWINGER-3 `M_V/g = 0.553116`, `2.0 %` from the continuum; GF0 SCHWINGER-4: the residual between screened static pairs decays at the banked meson mass to 0.6% (`SCHWINGER4_RESULTS.md`), Fold II's first measurement below the atom, 1+1D only; GF2 (the hadron box) GATED. STAKED, UNREAD: with the lattice chain's hidden mass included (Dempsey, Klebanov, Pufu and Zan) the vacuum's gap at the three banked couplings matches the continuum mass-perturbation formula with no free parameter; this is a retrodiction in a note that is in no tree, with blind stakes in draft, and is not a convergent finding |
+| **the fold below the atom** (gauge vacuum, hadron) | colour-singlet closure on Gauss's law; the vacuum's conserved charges | none priced | the magic density `c(x)·N`, extensive at every coupling; a ten-site box's price `2^{M₂} ≤ 16` (`GF1_RESULTS.md`; a CONVERGENT FINDING on PRB 111 L081102, credited after the read) | not measured | MEASURED on 1+1D only; SCHWINGER-3 `M_V/g = 0.553116`, `2.0 %` from the continuum; GF0 SCHWINGER-4: the residual between screened static pairs decays at the banked meson mass to 0.6% (`SCHWINGER4_RESULTS.md`), Fold II's first measurement below the atom, 1+1D only; GF2 (the hadron box) GATED. MEASURED, blind (VACUUM-GAP-1, frozen then read once): with the lattice chain's hidden mass `1/(8√x)` included (Dempsey, Klebanov, Pufu and Zan) the "massless" chain's gap excess over `1/√π` is the mass-perturbation response to it, no fitted parameter: at `x = 7` the `μ = 0` chain sits above the `μ = −¼` chain by `0.084130` against `0.0845734` (bar `±0.0025`), and the `μ = −¼` chain's gap sits on `1/√π` to `0.19 %` (`x = 7`) and `0.10 %` (`x = 12.25`); four stakes met, a HIT and a convergent finding on their shift and formula (`conformance/crystal/VACUUM_GAP1_RESULTS.md`), 1+1D open chain only |
 | **nucleus** | `Z`, `N` (proton and neutron number), mass, spin, charge radius, all declared inputs | none | none | none | DECLARED. The engine's nuclear binding readout (`conformance/nuclear/nuc0.py`, `engine/crates/holon-render/src/nucleus.rs`) is a semi-empirical mass formula with an ad hoc shell term: a proxy, not a measurement, and no shell structure is derived |
 | **atom → chemistry** | exact FCI cores; the derived force law (charges, walls, contacts, charge transfer as a table) | the higher many-body terms, priced at the seam | the seam: three-body dispersion harvested to `10⁻¹²` (`EMBED2_RESULTS.md`); charge transfer, the sixth channel (`CT1_RESULTS.md` to `CT3_RESULTS.md`); the bare many-body ladder does NOT terminate (24/24 over bound) | not measured | MEASURED; derived, not fitted; `2.10` mHa RMS against the exact answer of its own minimal-basis Hamiltonian, in sample on the sixty-five geometries it was built from, which is not an accuracy claim; MB-pol stands `7.06` mHa from that same answer (`COMPARE0_RESULTS.md`); behind the fitted state of the art, by design |
 | **molecule** | the rigid unit: six degrees of freedom (mass, momentum, orientation) | the three vibrations: MORE closed than the object (purity `1.00`, cross-block `0.009`) and dropped, `+0.325 ± 0.099 kT` per water at the handoff (`replace0/README.md`) | none the fluid needs at these cadences | not measured | MEASURED on three all-atom walks (`MOLSEARCH1_RESULTS.md`); certified strict on the 12-atom scene (893.8 fs against 834, 0/111 controls; `CENSUS_RESULTS.md`) |
@@ -266,10 +266,12 @@ Gibbons and Hawking), is written. `N` follows from the flat Friedmann equation a
 the frame counts: `1.024e61` and a dark-energy fraction of `0.6876`, beside `1.026e61` and
 `0.685`. The age is `8.075669e60` frames and `n / N = tanh(3t / 2N)`, with `3 t0 / 2N = 1.180`;
 from now the horizon reaches `0.90` of its final size in `1.9946e60` frames (`3.41` Gyr) and
-`0.99` in `1.0028e61` frames (`17.13` Gyr) (`conformance/omega/FRAME_SUMMARY.txt`). The epoch
-that an earlier version of this paragraph took from the matter excess and the seesaw relation
-is withdrawn (`OBJECT.md`, CORRECTION 2026-11-29 (the frame)); where the present frame sits
-against the end is an input (`OBJECT.md`, "The frame"; `conformance/omega/DERIVE_N_NOTE.md`).
+`0.99` in `1.0028e61` frames (`17.13` Gyr) (`conformance/omega/FRAME_SUMMARY.txt`). The matter
+excess gives `N` too. On the frame's own walk, `N × n* = 4.883e65` with `n* = 5.56e4` to `2.55e4`
+frames per Hubble time (`1.25e16` to `1.85e16` GeV) gives a final horizon of `8.8e60` to `1.9e61`
+cells; the measured `1.026e61` is at `n* = 4.76e4` and `1.35e16` GeV, inside the range, and the
+same relation gives the lightest neutrino `2.24` meV (`OBJECT.md`, "The frame's own walk: the measured result"). Where the present frame sits against the end is an input (`OBJECT.md`, "The frame";
+`conformance/omega/DERIVE_N_NOTE.md`).
 
 **Status.** WAGER, with no instrument. There is no live test on the background expansion.
 The perturbation channel (a portion that clumps with galaxies or avoids them changes the
@@ -315,4 +317,3 @@ sibling repository: a transcription error in the microwave background's entropy 
 | every "carried" above | a realised cost beside the price, where an intervention exists | the renderer's frame first: remove the summary, read the frame |
 | the generated scene | a certificate end to end: section law, a frozen reference, the joint a named consumer reads | `OBJECT.md` "The scene certificate"; none exists |
 
-**CORRECTION 2026-11-29 (the frame):** the epoch the lambda-function paragraph once took from the matter excess is withdrawn; see the block at the end of `OBJECT.md`.

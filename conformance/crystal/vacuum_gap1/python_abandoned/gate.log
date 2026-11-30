@@ -1,0 +1,23 @@
+MPO check: largest tensor difference against the banked mpo(), mu = 0, alpha = 0: 0.0e+00  MET
+
+banked raw gaps refit by the same law (c/N^2, three sizes):
+  x=   4: M = 0.67351 (target 0.67305), c = 25.46, loo = 0.00014
+  x=   9: M = 0.63759 (target 0.63726), c = 63.63, loo = 0.00013
+  x=  16: M = 0.61949 (target 0.61921), c = 118.82, loo = 0.00012
+
+the fixed procedure, recomputed (DMRG chi = 32):
+  x=   4 N= 40: M/g = 0.689405  (78s)
+  x=   4 N= 56: M/g = 0.681667  (91s)
+  x=   4 N= 72: M/g = 0.678386  (146s)
+  x=   4: M_inf = 0.67351  (target 0.67305, +0.068 %)  c = 25.46  leave-one-out 0.00014  chi 48 vs 32 at N=40: 2.3e-08   MET
+  x=   9 N= 60: M/g = 0.655255  (117s)
+  x=   9 N= 84: M/g = 0.646648  (208s)
+  x=   9 N=108: M/g = 0.643022  (335s)
+  x=   9: M_inf = 0.63759  (target 0.63726, +0.053 %)  c = 63.62  leave-one-out 0.00013  chi 48 vs 32 at N=60: 1.6e-06   MET
+  x=  16 N= 80: M/g = 0.638062  (160s)
+  x=  16 N=112: M/g = 0.629030  (277s)
+  x=  16 N=144: M/g = 0.625243  (443s)
+  x=  16: M_inf = 0.61955  (target 0.61921, +0.055 %)  c = 118.54  leave-one-out 0.00010  chi 48 vs 32 at N=80: 1.8e-05   MET
+
+GATE: MET
+tensordot instrument vs einsum reference, N=24 x=4 chi=16: |diff| = 1.4e-14  MET

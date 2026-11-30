@@ -1,0 +1,25 @@
+# VACUUM-GAP-1 pilot, Rust instrument (q8-mps example vacuum_gap1), single thread, nice 19, shared box (load average 13-19).
+# Lines marked [typed] were printed in the session with the e0/e1 columns trimmed by the viewer; their other fields are exact.
+vacuum_gap1 mode=gap N=16 x=0.5 mu=0 alpha=0 coulomb=1 chi=16 gap_W=1.2742641249 M_over_g=0.90104080 overlap=-1.18e-13 sweeps0=3 sweeps1=5 seconds=8.6 [typed, first solver]
+vacuum_gap1 mode=gap N=16 x=0.5 mu=0 alpha=0 coulomb=1 chi=48 gap_W=1.2742641248 M_over_g=0.90104080 overlap=-1.94e-16 sweeps0=3 sweeps1=6 seconds=38.6 [typed, first solver]
+vacuum_gap1 mode=gap N=40 x=0.5 mu=0 alpha=0 coulomb=1 chi=32 gap_W=1.2678042002 M_over_g=0.89647295 overlap=-5.23e-14 sweeps0=3 sweeps1=8 seconds=144.6 [typed, first solver]
+vacuum_gap1 mode=gap N=40 x=4 mu=0 alpha=0 coulomb=1 chi=32 gap_W=2.7576205687 M_over_g=0.68940514 overlap=-1.13e-12 sweeps0=4 sweeps1=6 seconds=10.7 [typed, scheduled solver; first solver 17.4 s, same gap_W]
+vacuum_gap1 mode=gap N=98 x=49 mu=0 alpha=0 coulomb=1 chi=16 gap_W=9.2675738706 M_over_g=0.66196956 overlap=-1.25e-4 sweeps0=8 sweeps1=14 conv1=false last_dE1=5.79e-7 disc1=3.91e-5 seconds=37.0 [typed]
+vacuum_gap1 mode=gap N=98 x=49 mu=0 alpha=0 coulomb=1 chi=32 gap_W=8.9016588296 M_over_g=0.63583277 overlap=-1.31e-7 sweeps0=6 sweeps1=12 conv1=true disc1=5.22e-7 seconds=133.3 [typed]
+vacuum_gap1 mode=gap N=98 x=49 mu=0 alpha=0 coulomb=1 chi=48 gap_W=8.8970559675 M_over_g=0.63550400 overlap=-9.09e-9 sweeps0=6 sweeps1=8 conv1=true disc1=1.86e-8 seconds=200.4 [typed]
+vacuum_gap1 mode=gap N=16 x=0.5 mu=0 alpha=0 coulomb=1 chi=32 gap_W=1.2742641248 M_over_g=0.90104080 e0=-2.56053391 e1=-1.28626978 overlap=-1.81e-13 sweeps0=3 sweeps1=6 conv0=true conv1=true last_dE1=9.77e-15 resid_all=6.5e-3 resid1_last=9.5e-11 lanczos_its=44.3 disc0=1.56e-25 disc1=1.14e-18 maxbond=32 seconds=28.9
+TIME wall=29.10s user=28.62s cpu=99% maxrss=44384KB
+vacuum_gap1 mode=gap N=20 x=0.5 mu=0 alpha=0 coulomb=1 chi=32 gap_W=1.2716873126 M_over_g=0.89921872 e0=-3.23513546 e1=-1.96344815 overlap=-5.48e-13 sweeps0=3 sweeps1=6 conv0=true conv1=true last_dE1=7.55e-15 resid_all=5.8e-3 resid1_last=1.0e-10 lanczos_its=52.0 disc0=8.37e-26 disc1=2.14e-18 maxbond=32 seconds=47.6
+TIME wall=47.80s user=46.94s cpu=99% maxrss=44296KB
+vacuum_gap1 mode=gap N=26 x=0.5 mu=0 alpha=0 coulomb=1 chi=32 gap_W=1.2696574346 M_over_g=0.89778338 e0=-4.24703779 e1=-2.97738035 overlap=5.43e-13 sweeps0=3 sweeps1=6 conv0=true conv1=true last_dE1=1.42e-14 resid_all=2.9e-3 resid1_last=9.7e-11 lanczos_its=61.2 disc0=9.78e-26 disc1=3.29e-18 maxbond=32 seconds=73.1
+TIME wall=73.35s user=72.06s cpu=99% maxrss=44088KB
+vacuum_gap1 mode=fit x=0.5 sizes=[16, 20, 26] M_inf=0.895827 c=1.3394 c_over_cbox=0.486 loo=0.000152
+TIME wall=60.94s user=0.42s cpu=1% maxrss=115748KB
+vacuum_gap1 mode=gap N=16 x=0.5 mu=-0.25 alpha=0 coulomb=1 chi=32 gap_W=0.8395595226 M_over_g=0.59365823 e0=-1.40874248 e1=-0.56918296 overlap=2.91e-14 sweeps0=3 sweeps1=6 conv0=true conv1=true last_dE1=8.77e-15 resid_all=5.0e-3 resid1_last=1.0e-10 lanczos_its=41.7 disc0=1.67e-22 disc1=8.15e-17 maxbond=32 seconds=26.3
+TIME wall=26.49s user=25.73s cpu=98% maxrss=44644KB
+vacuum_gap1 mode=gap N=20 x=0.5 mu=-0.25 alpha=0 coulomb=1 chi=32 gap_W=0.8347636377 M_over_g=0.59026703 e0=-1.80074057 e1=-0.96597693 overlap=2.58e-14 sweeps0=3 sweeps1=6 conv0=true conv1=true last_dE1=2.89e-15 resid_all=7.5e-3 resid1_last=9.9e-11 lanczos_its=50.3 disc0=1.96e-22 disc1=2.58e-16 maxbond=32 seconds=40.7
+TIME wall=40.84s user=40.13s cpu=99% maxrss=44412KB
+vacuum_gap1 mode=gap N=26 x=0.5 mu=-0.25 alpha=0 coulomb=1 chi=32 gap_W=0.8310519885 M_over_g=0.58764250 e0=-2.38873784 e1=-1.55768586 overlap=4.01e-14 sweeps0=3 sweeps1=6 conv0=true conv1=true last_dE1=4.31e-14 resid_all=6.3e-3 resid1_last=9.7e-11 lanczos_its=57.7 disc0=1.98e-22 disc1=5.90e-16 maxbond=32 seconds=69.5
+TIME wall=69.69s user=68.22s cpu=99% maxrss=43660KB
+vacuum_gap1 mode=fit x=0.5 sizes=[16, 20, 26] M_inf=0.584018 c=2.4746 c_over_cbox=0.586 loo=0.000220
+TIME wall=0.22s user=0.07s cpu=61% maxrss=43312KB

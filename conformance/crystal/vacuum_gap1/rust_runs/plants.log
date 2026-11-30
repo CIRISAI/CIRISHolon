@@ -1,0 +1,8 @@
+# P3 closed form (free chain, Coulomb off, x=49, mu=4), from the example's freefit mode
+vacuum_gap1 mode=freefit x=49 mu=4 sizes=[98, 120, 140] exact_M_over_g=[0.61308193, 0.59963323, 0.59233004] fit_M_inf=0.572455 continuum=0.571429 fit_over_continuum=1.00180 loo=0.000349
+# plants at x = 49, chi = 32, sizes 98 120 140; P3 is the Coulomb-off chain at mu = 4 (last arg 0)
+vacuum_gap1 mode=gap N=98 x=49 mu=4 alpha=0 coulomb=0 chi=32 gap_W=8.6083669882 M_over_g=0.61488336 e0=-3052.28042307 e1=-3043.67205608 overlap=8.20e-5 sweeps0=9 sweeps1=11 conv0=true conv1=true last_dE1=3.91e-11 resid_all=9.8e-6 resid1_last=9.9e-11 lanczos_its=32.4 disc0=2.16e-8 disc1=2.83e-6 maxbond=32 seconds=161.5
+TIME wall=161.64s user=152.61s cpu=99% maxrss=45744KB
+vacuum_gap1 mode=gap N=120 x=49 mu=4 alpha=0 coulomb=0 chi=32 gap_W=8.4384274855 M_over_g=0.60274482 e0=-3741.46266376 e1=-3733.02423627 overlap=1.05e-4 sweeps0=11 sweeps1=13 conv0=true conv1=true last_dE1=3.55e-11 resid_all=1.0e-5 resid1_last=1.0e-10 lanczos_its=35.3 disc0=2.16e-8 disc1=3.36e-6 maxbond=32 seconds=266.1
+TIME wall=266.36s user=248.83s cpu=99% maxrss=43740KB
+TIME wall=228.99s user=215.68s cpu=99% maxrss=44276KB

@@ -1,0 +1,12 @@
+[package]
+name = "holon-unify"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+description = "The forces on the walk: running couplings to the frame's epoch, charges from the conserved count, gauge links, the weak sector, the cell and the proton"
+
+# ZERO dependencies, std only (the isolation profile of q-seam and holon-closure). Each campaign
+# of CAMPAIGNS.md owns ONE module file here and its own test file under tests/, so lanes add
+# code without editing a shared file: lib.rs already declares every module.
+[dependencies]

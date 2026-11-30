@@ -446,6 +446,12 @@ fn p_plus_and_p_trunc_change_a_reported_maximum() {
         let mut vecs: Vec<(String, Vec<i64>)> = plant_states().into_iter().filter(|s| s.0 == n).map(|(n, m, name)| (name.to_string(), phase_vector(&tt_from_monomials(n, &m)))).collect();
         if n == 4 {
             vecs.push(("non-phase".into(), nonphase.clone()));
+        } else {
+            // REVISED a second time: at n = 5 no phase state has a maximum off the plus sign, so a fixed
+            // pseudo-random real vector with amplitudes in -2..=2 is added at every n above 4
+            let mut seed = 0x5EED_0000u64 + n as u64;
+            let v: Vec<i64> = (0..1usize << n).map(|_| { seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407); ((seed >> 33) % 5) as i64 - 2 }).collect();
+            vecs.push(("random real".into(), v));
         }
         let (mut plus_moved, mut trunc_moved) = (false, false);
         for (_name, v) in &vecs {

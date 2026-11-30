@@ -29,7 +29,8 @@ is that this difference is the bias between matter and antimatter; with the obse
 and the frame as the Planck time it places the origin of matter at `6e15` to `3.5e16` GeV,
 the grand-unification scale. In frame units the cosmological constant is `3 / N²` with `N`
 the horizon's final size in cells, and the dark-energy fraction is the square of how far
-the horizon has grown toward it, `0.8276² = 0.685` (`OBJECT.md`, "The frame").
+the horizon has grown toward it, `0.8276² = 0.685`. `N` follows from the flat Friedmann equation and the
+matter the frame counts, `1.024e61` beside `1.026e61` (`OBJECT.md`, "The frame").
 
 The lead's judgement of where the weight sits among the rival readings is a
 table in `OBJECT.md`. All ten statements, with their standings, are in `STANCE.md`, "The current

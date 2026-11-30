@@ -1,0 +1,279 @@
+{
+  "spec": "ciris/holon-decl/0",
+  "id": "cosmos.frame",
+  "name": "the universe as a grid of frames",
+  "plain": "The universe taken as one holon that runs on a grid: a cell of one Planck length, a frame of one Planck time, light moving one cell per frame. On that grid the horizon is 8.5e60 cells across today and approaches a final 1.03e61 and never passes it: the universe is 13.8 billion years old, is 83 percent of the way to its final horizon, and has 68.5 percent of its Record written. A wager with no instrument, not a measurement: only the order coefficient of the walk is measured, and only in a toy.",
+  "status": "wager",
+  "standing": "recorded",
+  "carrier": {
+    "state": "a grid of cells and frames: the universe's horizon in cells, the frames elapsed, and the Record the frames have written (OBJECT.md, The frame)",
+    "unit_log10_m": 26
+  },
+  "step": {
+    "kind": "declared"
+  },
+  "below": [
+    {
+      "id": "ladder.cosmic_web",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "OBJECT.md",
+      "quote": "The universe runs at a frame rate, and the frame rate forces what is seen."
+    },
+    {
+      "path": "OBJECT.md",
+      "quote": "One frame is the Planck time, `5.39e-44` s, and one cell the Planck length, `1.62e-35` m."
+    },
+    {
+      "path": "OBJECT.md",
+      "quote": "A wall that sometimes reverses is matter, and mass is the reversal rate"
+    },
+    {
+      "path": "OBJECT.md",
+      "quote": "Wave and particle are the two orders of one walk: between reads a wave, at a read a particle."
+    },
+    {
+      "path": "OBJECT.md",
+      "quote": "The universe is `8.5e60` frames across."
+    },
+    {
+      "path": "STANCE.md",
+      "quote": "At a finite frame rate the two orders of the walk, read then evolve and evolve then read, differ by `c / n`, with `n` the frames per Hubble time."
+    },
+    {
+      "path": "TIERS.md",
+      "quote": "The horizon's area, about `7e121` cells, is the capacity of the Record."
+    },
+    {
+      "path": "conformance/baryo/overshoot1/FRAME_COEFF.md",
+      "quote": "c at kappa_peak of the symmetric walk is about 1e-4, three orders below its maximum of about 0.3"
+    },
+    {
+      "external": "the project lead's statement of the frame, 2026-11-29: the closed form t = (2N/3) atanh(n/N) in frames, from H0 = 67.4 km/s/Mpc, a dark-energy fraction of 0.685 and the Planck length and time. It is not in a root document; the figures under parameters were recomputed from it for this declaration and agree to the digits shown."
+    }
+  ],
+  "views": [],
+  "certificate": {
+    "kind": "none"
+  },
+  "row": {
+    "path": "TIERS.md",
+    "quote": "Counted in frames of the Planck time the universe is `8.5e60` frames across; one over that squared is `1.4e-122`"
+  },
+  "kill": {
+    "text": "A fuller leptogenesis calculation (the published one shows about a 4 % effect where this engine's toy shows c = 0.30 to 0.35) that puts the order coefficient where the observed excess of 6.1e-10 no longer gives 7e3 to 3e5 frames per Hubble time and the unification-scale epoch kills the matter-bias statement; the grid, age and remaining-life figures are arithmetic on H0, the dark-energy fraction and the Planck units and stand or fall with those inputs.",
+    "stated_at": "2026-11-29"
+  },
+  "parameters": {
+    "cell": {
+      "value": 1.616255e-35,
+      "unit": "metres",
+      "source": {
+        "external": "the Planck length, CODATA"
+      }
+    },
+    "frame": {
+      "value": 5.391247e-44,
+      "unit": "seconds",
+      "source": {
+        "external": "the Planck time, CODATA"
+      }
+    },
+    "hubble_constant": {
+      "value": 67.4,
+      "unit": "km/s/Mpc",
+      "source": {
+        "external": "Planck 2018 results VI (cosmological parameters)"
+      }
+    },
+    "dark_energy_fraction": {
+      "value": 0.685,
+      "unit": "relative",
+      "source": {
+        "external": "Planck 2018 results VI (cosmological parameters)"
+      }
+    },
+    "horizon_final_radius": {
+      "value": 1.026e61,
+      "unit": "cells (N)",
+      "source": {
+        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+      }
+    },
+    "horizon_today_radius": {
+      "value": 8.492e60,
+      "unit": "cells (n)",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "The universe is `8.5e60` frames across."
+      }
+    },
+    "horizon_today_fraction": {
+      "value": 0.8276,
+      "unit": "n / N",
+      "source": {
+        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+      }
+    },
+    "horizon_final_area": {
+      "value": 1.323e123,
+      "unit": "cell areas (4 pi N^2)",
+      "source": {
+        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+      }
+    },
+    "record_capacity": {
+      "value": 3.307e122,
+      "unit": "cell areas (pi N^2, the final horizon's area over four)",
+      "source": {
+        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+      }
+    },
+    "age_frames": {
+      "value": 8.076e60,
+      "unit": "frames",
+      "source": {
+        "external": "the lead's statement of the frame, 2026-11-29 (see source): t = (2N/3) atanh(n/N)"
+      }
+    },
+    "age_years": {
+      "value": 1.380e10,
+      "unit": "years",
+      "source": {
+        "external": "the lead's statement of the frame, 2026-11-29 (see source): age_frames times the Planck time"
+      }
+    },
+    "to_90_percent_frames": {
+      "value": 1.995e60,
+      "unit": "further frames until the horizon reaches 0.90 of N",
+      "source": {
+        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+      }
+    },
+    "to_90_percent_years": {
+      "value": 3.4e9,
+      "unit": "further years until the horizon reaches 0.90 of N",
+      "source": {
+        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+      }
+    },
+    "to_99_percent_frames": {
+      "value": 1.003e61,
+      "unit": "further frames until the horizon reaches 0.99 of N",
+      "source": {
+        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+      }
+    },
+    "to_99_percent_years": {
+      "value": 1.71e10,
+      "unit": "further years until the horizon reaches 0.99 of N",
+      "source": {
+        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+      }
+    },
+    "to_999_percent_frames": {
+      "value": 1.792e61,
+      "unit": "further frames until the horizon reaches 0.999 of N",
+      "source": {
+        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+      }
+    },
+    "to_999_percent_years": {
+      "value": 3.06e10,
+      "unit": "further years until the horizon reaches 0.999 of N",
+      "source": {
+        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+      }
+    },
+    "characteristic_time_frames": {
+      "value": 1.026e61,
+      "unit": "frames (N)",
+      "source": {
+        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+      }
+    },
+    "characteristic_time_years": {
+      "value": 1.753e10,
+      "unit": "years",
+      "source": {
+        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+      }
+    },
+    "record_written_fraction": {
+      "value": 0.685,
+      "unit": "relative ((n/N)^2, the dark-energy fraction)",
+      "source": {
+        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+      }
+    },
+    "record_unwritten_fraction": {
+      "value": 0.315,
+      "unit": "relative",
+      "source": {
+        "external": "the lead's statement of the frame, 2026-11-29 (see source)"
+      }
+    },
+    "cosmological_constant": {
+      "value": 2.85e-122,
+      "unit": "per cell squared (3 / N^2)",
+      "source": {
+        "external": "the lead's statement of the frame, 2026-11-29 (see source); the value is 3 / N^2 evaluated at the N above"
+      }
+    },
+    "proton_reversal_frames": {
+      "value": 1.30e19,
+      "unit": "frames per reversal",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "A proton reverses once in `1.3e19` frames, an electron once in `2.4e22`"
+      }
+    },
+    "electron_reversal_frames": {
+      "value": 2.39e22,
+      "unit": "frames per reversal",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "A proton reverses once in `1.3e19` frames, an electron once in `2.4e22`"
+      }
+    },
+    "order_coefficient_low": {
+      "value": 0.30,
+      "unit": "c in D(n) = c / n",
+      "source": {
+        "path": "conformance/baryo/overshoot1/FRAME_COEFF.md",
+        "quote": "c at kappa_peak of the symmetric walk is about 1e-4, three orders below its maximum of about 0.3"
+      }
+    },
+    "order_coefficient_high": {
+      "value": 0.35,
+      "unit": "c in D(n) = c / n",
+      "source": {
+        "path": "STANCE.md",
+        "quote": "`c = 0.30` to `0.35` at its maximum across washout strengths 8 to 46"
+      }
+    }
+  },
+  "rules": [
+    "One frame at a time; light moves one cell per frame.",
+    "A wall that steps the same way every frame is light; a wall that reverses is matter; mass is the reversal rate (a proton reverses once in 1.30e19 frames, an electron once in 2.39e22).",
+    "Between reads a thing is a wave; at a read it is a particle.",
+    "The two orders of a step (read then evolve, evolve then read) differ by c / n at n frames per Hubble time, with c = 0.30 to 0.35 measured in the engine (conformance/baryo/overshoot1/FRAME_COEFF.md).",
+    "The cosmological constant is 3 / N^2 in cell units; the dark-energy fraction is (n/N)^2.",
+    "What is carried at any level is the conserved quantities and a short record of them; the Record is append-only."
+  ],
+  "remainder": "the Record itself, written to 68.5 percent today and never fully: what no closed view carries and no instrument on this record measures (TIERS.md section 4)",
+  "not_claimed": [
+    "Not measured as a whole. Only the order coefficient c is measured, in a two-flavour pure-reader toy whose size is not transferable (FRAME_COEFF.md); STANCE.md reads 'the frame rate forces what is seen' as THE PROJECT'S READING, and TIERS.md section 4 gives the cosmological rung's status as WAGER, with no instrument.",
+    "The grid, age and remaining-life figures are arithmetic on the inputs named under parameters. H0, the dark-energy fraction and the Planck units are published values used at their published size; the dark-energy fraction here is the measured density fraction, which the frame reads as the written share of the Record: that reading is the wager.",
+    "Two sentences that the frame makes true are convergent findings, not new: mass as a reversal rate with Feynman's checkerboard, and the horizon's capacity with holographic dark energy (OBJECT.md, The frame).",
+    "The horizon does not stop growing at N in finite time: it approaches N and never passes it, so 'remaining life' means the time to reach a stated fraction of N, not a date of ending."
+  ],
+  "owed": [
+    "The closed form t = (2N/3) atanh(n/N), n/N = tanh(3t / 2N), and the figures that follow from it are the project lead's statement of 2026-11-29 and are in no root document; they were recomputed (awk) to the digits given and agree. Until the form is written in OBJECT.md the figures under parameters cite the lead's statement, which nothing here checks.",
+    "The root documents state the horizon's area as about 7e121 cells (OBJECT.md, The frame, item 6; TIERS.md section 4): that is n squared, the radius squared, with no factor of pi. This declaration states the final horizon's area as 4 pi N^2 and the Record's capacity as pi N^2 (one quarter of the area, in cell areas, after Bekenstein and Hawking), 3.3e122 at N and 2.3e122 at n today. The two counts differ by a factor of about 3 today; which one the Record's capacity is, is for the root documents to say.",
+    "The kill above is this declaration's own, stated on 2026-11-29: the root documents carry no dated kill for the frame, only the blind run's exclusion of one frame per Hubble time (STANCE.md, item 21 of the MISS list)."
+  ]
+}

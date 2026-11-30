@@ -5,7 +5,7 @@
 | id | name | status | standing | step | stands on | views: consumer (budget) | certificate | answer | declaration sha256 |
 |---|---|---|---|---|---|---|---|---|---|
 | `air` | the air | catalogue | medium | static | nothing | transmittance: holon_draw (1 level); inscatter: holon_draw (1 level) | none | holds | `d37a21633b72e6d1…` |
-| `cosmos.frame` | the universe as a grid of frames | wager | recorded | declared | ladder.cosmic_web (context) | order_difference_fixed_count_ladder: frame_order_statement_fixed_count (0.29 coefficient) | floor, realised, 0.294581 coefficient for frame_order_statement_fixed_count | holds | `1079ce9a79ef3eb4…` |
+| `cosmos.frame` | the universe as a grid of frames | wager | recorded | declared | ladder.cosmic_web (context) | order_difference_fixed_count_ladder: frame_order_statement_fixed_count (0.29 coefficient) | floor, realised, 0.294581 coefficient for frame_order_statement_fixed_count | holds | `0eb8a8697ecea32c…` |
 | `cosmos.ledger_wager` | the cosmological rung | wager | recorded | declared | nothing | none | none | holds | `f2e84a497aa628ee…` |
 | `ladder.atoms` | hydrogen, atom by atom | simulated | rung | computed | ladder.nucleus (shared_edge) | picture: holon_draw (1 px) | none | holds | `da05498a1b8de9c6…` |
 | `ladder.baryon` | below the nucleus: a baryon on a chain | simulated | rung | computed | ladder.sea (shared_edge) | picture: holon_draw (1 px) | none | holds | `d5713843271c6fc7…` |

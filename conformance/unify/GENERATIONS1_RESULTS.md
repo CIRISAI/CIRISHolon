@@ -1,6 +1,6 @@
 # GENERATIONS1 results: the doublers of the walk, and whether they come in threes
 
-Stake: `GENERATIONS1_STAKE.md` (with its CORRECTION of 2026-11-30, committed before any code ran). Module
+Stake: `GENERATIONS1_STAKE.md` (with its amendment of 2026-11-30, committed before any code ran). Module
 `engine/crates/holon-unify/src/generations.rs`, tests `engine/crates/holon-unify/tests/generations.rs` (16 tests,
 all pass; the rest of `holon-unify` still passes). Everything is exact: integers at the zone corners, rationals
 elsewhere, dual numbers for the Jacobian. Reproduce: `cargo test --release -p holon-unify --test generations -- --nocapture`.
@@ -15,7 +15,7 @@ A triple of size 3 appears only when the three axes enter symmetrically; that st
 the walk is what removes it.
 
 N1 met. N2 met (2 orbits of 4 under `G_chi`, and every other count as staked). N3 met (no family of size 3; the
-symmetric step does group in threes). The CORRECTION to the stake was found on paper before the first run; no number
+symmetric step does group in threes). The amendment to the stake was found on paper before the first run; no number
 here was changed to fit.
 
 ## N1: the nodes (walk of the record, order 1, 2, 3)

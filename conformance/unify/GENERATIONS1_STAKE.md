@@ -143,7 +143,7 @@ and the results say which. N3 is met (as "no family") if no exact orbit has size
 plant has orbits 1, 3, 3, 1; if the plant does not group in threes the instrument is wrong. The stake is not edited
 after its run.
 
-## CORRECTION 2026-11-30, before any code was written or run: the group `G_uni` of N2 is wrong as defined
+## Amendment, before any code ran: 2026-11-30, before any code was written or run: the group `G_uni` of N2 is wrong as defined
 
 Working the composition rules on paper after the commit, I found that `G_uni` as defined above (all exact maps with
 `tau = +1`) is NOT chirality-preserving and has ONE orbit, not two. Derivation. If `U(Pq + pi n) = eta V U(q)^tau V^{-1}`,

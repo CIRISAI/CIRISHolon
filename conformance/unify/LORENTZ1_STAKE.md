@@ -1,0 +1,76 @@
+# LORENTZ1 stake: do the walker and the link keep one limiting speed at one loop?
+
+Written before any integral of this campaign is run. Never edited after its run; a change is a dated CORRECTION appended at the end.
+Module `engine/crates/holon-unify/src/lorentz.rs`, tests `engine/crates/holon-unify/tests/lorentz.rs`, results `conformance/unify/LORENTZ1_RESULTS.md`.
+Specification read in full: `LOOP.md` (4.1 propagator and vertices, 5.1 electric polarisability, 5.2 magnetic response and self-energy, 5.3 estimate), `LORENTZ.md`, `SUSY.md` (Lorentz section), `UNREAD_CLOSED.md` part 6 (bounds).
+
+Units: cell = 1, frame = 1, hbar = 1, bare speed 1. Everything is computed per `e^2`; the coupling enters only as `kappa`, defined by
+`c_e - c_gamma = kappa alpha/pi` with `e^2 = 4 pi alpha` (Heaviside-Lorentz), so `kappa = 4 pi^2 (c_e - c_gamma)/e^2`.
+
+## 1. The walk
+
+One frame is `U(k) = A B C B A`, `A = exp(-i k1 s1/2)`, `B = exp(-i k2 s2/2)`, `C = exp(-i k3 s3)`, `s_j` the Pauli matrices. Exact: `U = s - i v.sigma`,
+`cos(omega) = c1 c2 c3`, `v = (s1 c2 c3, s2 c3, s3)`. Eigenvalues `e^{-i omega}` (upper band, the particle) and `e^{+i omega}` (lower band, filled).
+Nodes: `omega = 0` at the four points of `{0,pi}^3` with an even number of `pi`; `omega = pi` at the four with an odd number.
+The orderings of the three axis steps that keep the grid (one whole step on one axis, two half steps on each of the others, palindromic) are the six words `X Y Z Y X`; they are carried into each other by relabelling the axes, so they give one physics (checked in `tests/lorentz.rs` by the dispersion and by `kappa` along relabelled axes). Non-palindromic words (`ABCABC`) break `U(-k) = U(k)^{-1}` and are outside the family.
+
+## 2. The coupling (PUT IN, as LOOP.md 4.1)
+
+Minimal coupling at the level of the sub-step. A sub-step `X_s = exp(-i alpha_s k_a s_a)` is a spin-conditioned hop of `+-alpha_s` along axis `a`; with a link field `A_a`, held constant over a frame, the hop acquires the Peierls phase `exp(-i e (+-alpha_s) A_a(midpoint))`.
+In momentum space, for a field mode of momentum transfer `q`:
+
+- vertex at sub-step `s` (axis `a`): `V_s = -e A_a [ prod_{t<s} X_t(k+q) ] d_a X_s(k_a + q_a/2) [ prod_{t>s} X_t(k) ]` (the factors applied after the insertion carry `k+q`; the product `A B C B A` is applied right to left; the derivative is taken at the midpoint momentum of the hop). The first-order vertex of the frame is the sum over the sub-steps of the same axis.
+- contact (second order in the same field, net transfer 0): same sub-step: `e^2 |A_a|^2 d_a^2 X_s(k)` in place; two sub-steps `s < s'` of the same axis: `e^2 |A_a|^2` times the chain with `X_t(k+-q)` between them and midpoint derivatives at each of the two hops.
+- scalar potential: the on-site phase after the frame, `M = exp(-i e phi(x)) U[A]`: vertex `-i e phi U(k)` (the incoming momentum), contact `-e^2 |phi|^2 U(k)`.
+
+Not exact, and said once: the gauge field is band-limited (the mode `l` is taken in `[-pi, pi]^3` and extended to the half-cell hop midpoints by the same plane wave), so the Ward identity holds to `O(q^3)` at small transfer and is violated at lattice-scale loop momentum. Gate G4 tests it where the claim is made (small `q`); the size of the violation at large `l` is measured and reported, not assumed zero.
+
+## 3. The photon walk (PUT IN)
+
+LOOP.md 4.1 (i): the spin-1 half-angle element, dispersion `cos(omega_g/2) = prod_j cos(l_j/2)`, equivalently `sin^2(omega_g/2) = S1 - S2 + S3` with `S1 = sum s_j`, `S2 = sum_{i<j} s_i s_j`, `S3 = s1 s2 s3`, `s_j = sin^2(l_j/2)`. Speed 1 on the axes, one node in the zone. Feynman gauge: four components, `<A_i A_j> = delta_ij D`, `<phi phi> = -D`, `D(tau, l) = e^{-i omega_g |tau|}/(2 sin omega_g)`, whose frame transform is `D~(zeta) = i/(2 cos omega_g - zeta - 1/zeta)`.
+The family for the scan (L2) is the one-parameter photon walk `P(rho)`: `sin^2(omega_g/2) = S1 - rho S2 + rho^2 S3`; `rho = 1` is the walk above, `rho = 0` is the leapfrog (unstable where `S1 > 1`, so the scan is restricted to the values of `rho` with `sin^2 <= 1` on the whole zone). The fermion walk and the vertices are not changed by `rho`; `rho` changes only the photon propagator, hence only the fermion's side `delta_f`. The scan states what a free parameter of the photon half of the split can and cannot do; it does not move the fermion's own dispersion, which is fixed by the one admissible word.
+
+## 4. The integrals, written exactly
+
+**Vacuum (Feynman): lower band filled, upper band empty, at every `k` of the zone.** Particle poles `e^{-i omega}` lie inside the frame-frequency contour, hole poles `e^{+i omega}` outside. At the `omega = pi` nodes the two bands coincide in `lambda`, so those four nodes are inverted relative to the origin; this is a consequence of the walk, not a choice, and is tested (G2).
+
+**Static polarisation.** For a static field of one momentum `q` (real field `X = a e^{iqx} + c.c.`), the eigenvalue of the unitary `M = U + d1 + d2` of the band `n` at `k` is, to second order, `lambda^(2) = <n|d2|n> + sum_{m,+-} <n,k|d1(-+q)|m,k+-q><m,k+-q|d1(+-q)|n,k> / (lambda_n(k) - lambda_m(k+-q))`; the vacuum energy per cell is `E^(2) = i sum_{k, n lower} lambda^(2)_n / lambda_n`, real. The filled-filled pairs are combined analytically (their sum is `-i V V' / (lambda lambda')`) so that no integrand has a pole on the surface `omega(k) = omega(k+q)`. Then
+`Z_E^(j) = -E^(2)[phi, q = q e_j] / (e^2 q^2 |phi|^2)` and `Z_B^(c) = +E^(2)[A_a, q = q e_j] / (e^2 q^2 |A_a|^2)`, `{a,j,c} = {1,2,3}`,
+with `eps_j = 1 + Z_E^(j)` and `1/mu_c = 1 + Z_B^(c)` as induced. Photon speed along `j`, polarisation `a`, field `B` along `c`: `v^2 = (1 + Z_B^(c))/(1 + Z_E^(a))`, so `delta_gamma(j;a) = (Z_E^(a) - Z_B^(c))/2` to first order. Both `Z` carry the same infrared logarithm cut at `q`; their difference is finite as `q -> 0`. Each `Z(q)` is computed at `q in {0.4, 0.2, 0.1, 0.05}` and `Delta(q) = Z_E - Z_B` is extrapolated to `q -> 0` by the fit `D0 + D2 q^2 + D2l q^2 ln q`.
+
+**Fermion self-energy at the origin node.** `F(z,p) = z - U(p) - Sigma(z,p) = (z - 1)(1 + A)` at `p = 0`, and `1 - U(p) - Sigma(1,p) = i v_j(p)(1 + B_j)` along axis `j`. With `z = e^{-mu}` (Euclidean frame frequency, off the unit circle) and `p = mu e_j` the loop is below threshold and real:
+`Sigma(z,p) = e^2 int_zone d^3l/(2pi)^3 sum_{mu=0..3} eps_mu [T1_mu + T2_mu] + Sigma_contact`, `k = p - l`,
+`T1 = -i z G_mu^out P_u(k) G_mu^in / ((lambda_u - z e^{i w})(lambda_u - z e^{-i w}))`, `T2 = G_mu^out (z e^{-i w} - U(k))^{-1} G_mu^in / (2 sin w)`, `w = omega_g(l)`, `lambda_u = e^{-i omega(k)}`, `P_u` the upper-band projector, `eps_0 = -1`, `eps_i = +1`, `G^in = V(-l; p)`, `G^out = V(+l; k)`; the frame-frequency integral has been done by residues (poles inside: the upper-band fermion pole and the photon pole `z e^{-iw}`); closing outside (lower-band pole and `z e^{+iw}`) is the test that the residues are right. `Sigma_contact` is `e^2 int d^3l/(2pi)^3 D(0,l)` times the second-order terms of section 2 and the scalar term `+ (1/2) U(p)`.
+`A(mu) = -[ (1/2) tr Sigma(z_mu,0) - (1/2) tr Sigma(1,0) ]/(z_mu - 1)`, `B_j(mu) = -(1/2) tr(s_j Sigma(1, mu e_j)) / (i v_j(mu e_j))`, `delta_f,j = A - B_j`, extrapolated `mu -> 0` by the same fit. Fermion speed along `j`: `(1+B_j)/(1+A)`.
+Speed difference along `j`, averaged over the polarisations and axes: `D = (1/3) sum_j delta_gamma(j) - (1/3) sum_j delta_f,j`, in units of `e^2`, then `kappa = 4 pi^2 D / e^2`. The sign is `D = delta_gamma - delta_f = c_e - c_gamma` as in LOOP.md section 5 (the shift is a deficit from 1, so the species with the smaller deficit is faster).
+
+## 5. Quadrature
+
+Adaptive tensor Gauss-Legendre cubature on boxes of the zone `[-pi,pi]^3`: 4 points per axis (64 per box); a box is accepted when `|I_8 children - I_parent| <= tol_abs * vol/vol_zone` (with the children as 4-point rules), else split in eight; refinement stops at depth 18 (and the run reports the number of boxes that hit the depth). Convergence criterion: the integral at `tol_abs = 1e-8` and at `tol_abs = 1e-10` agree to `1e-7` of `|Z|` for every `q` and `mu` used. The extrapolation in `q` (or `mu`) is accepted when the fit with four points and the fit with the three smallest agree to `1e-4` in `D0`. Singular points (the nodes and `l = 0`, `l = p`) are resolved by the refinement, not by a regulator.
+
+## 6. Gates, as tests (all run in `tests/lorentz.rs`)
+
+- **G1 strict cone.** `delta_gamma(j;a) >= 0` for all six `(j,a)` and `delta_f,j >= 0` for all three `j`, at the extrapolated values. A negative value is reported as a gate failure, not repaired.
+- **G2 continuum subtraction.** The coefficient of `ln(1/q)` in `Z_E` and in `Z_B` (fit of `Z(q)` over `q in [0.05, 0.2]`) is staked as `N_eff e^2/(12 pi^2)` with `N_eff = 0` (four Weyl nodes at `omega = 0` give `+4`, four at `omega = pi` give `-4`, because of the inversion in section 4); `Z_E` and `Z_B` must have the same coefficient to `5%` of the single-node value `1/(12 pi^2)`. The LOOP.md 5.1 statement `N = 8` (all eight nodes screening) and the intermediate `N_eff = 4` (Hamiltonian denominators, gap `2 omega`) are named as the alternatives; the measured value is reported. The same fit for `A` and `B_j`: equal coefficients (Lorentz-invariant infrared).
+- **G3 self-energy.** (i) closing the frame-frequency contour inside and outside gives the same `Sigma` to `1e-10`; (ii) `Sigma(1,0)` is proportional to the identity (no `sigma` part: the node does not move off the origin along a spin direction); (iii) `A` and `B_j` have equal `ln(mu)` coefficients, so `A - B_j` is finite.
+- **G4 transversality.** The response to `A_a` with `q || e_a` (longitudinal) is `O(q^4)`: `|Pi_L(q)|/q^2 <= 1e-3 Z_B` at `q <= 0.1` and falling as `q^2` between `q = 0.2` and `0.1`; `Pi(q -> 0) = 0` (uniform shift is pure gauge) to the quadrature tolerance; the two pairs `(j,a)` and `(a,j)` that give the same `B_c` agree to `1e-3` relative.
+
+## 7. Stakes
+
+**L1.** `kappa` is a number to be measured. Staked only as the band of LOOP.md 5.3: `kappa` between `0.11` and `0.30` (the estimate `3.5e-4` to `9e-4` at `alpha = 1/105`), sign positive (electron faster than photon). HIT if the measured `kappa` is inside; a miss is reported as a miss with the number. Reported also: `kappa_gamma` and `kappa_f` separately, the anisotropy among axes, and `c_e - c_gamma` at `alpha = 1/105` against `5e-21` (electron-photon, Kostelecky-Russell Table D20), `5e-15` (collider), `7e-8` (Crab, one-sided).
+
+**L2.** The family is the photon walk `P(rho)` of section 3, `rho` over the values for which `sin^2(omega_g/2) <= 1` on the whole zone, scanned on a grid of 0.1 in `rho` from the lower stability limit to `rho = 1`, then refined by bisection where `kappa(rho)` changes sign. The result is the `rho` at which `kappa = 0` if the sign changes inside the stable interval, else the smallest `|kappa|` on the interval and its `rho`, with the statement that no member of this family cancels the difference at one loop. The orderings of the axes are one physics (section 1), so they carry no parameter.
+
+## 8. Plants
+
+- **P1.** A deliberately broken gauge vertex (the contact term halved) must fail G4 (the longitudinal response of order `q^2` instead of `q^4`). The same code with the correct contact passes.
+- **P2.** The free walk (`e = 0`) gives `kappa = 0` exactly (every output is `e^2` times an integral; the test multiplies by zero and asserts `== 0.0`).
+- **P3.** The inverted-sea check: with the lower band's sign deliberately flipped at the `omega = pi` nodes (a test-only switch), `N_eff` of G2 changes from the measured value to the `+8` of LOOP.md, which shows G2 resolves the nodes.
+
+## 9. What would change the reading
+
+A negative `delta` at G1 means the vertices or the residue signs are wrong, not the walk; it is fixed in the code and the fix recorded as a CORRECTION to this file only if a number in sections 4 to 6 changes. A `Z_E`, `Z_B` coefficient at G2 different from the staked `N_eff = 0` is a finding about the walk's vacuum and is reported with the node-resolved structure; it does not stop the run.
+
+## Run: pieces and scheduling
+
+Heavy runs are `#[ignore]`d tests that write one file per piece (`conformance/unify/lorentz1_runs/<piece>.txt`), each under 600 s, each skipped if its file exists (resumable). Scheduler only, one job at a time, low priority.

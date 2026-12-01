@@ -59,3 +59,7 @@ Each plant must fire for the instrument to be trusted; a silent plant voids the 
 ## 5. Expectations typed before the data (not stakes)
 
 `b = Delta_V/(g v/2)` a few percent above 1 at `L = 6` (the lowest open-chain mode carries `c^2 k^2 / 2 m^2`, `~ 3 %`); `a` within `3 %` at `v = 6`, the widest at `v = 3`. The photon step flat at `0.25` to a few percent, the Z-probe energy saturating by `r = 3`. `Delta_f / y0` in `0.97 - 1.00`. The `R^3 = +-1` charged readings at `g' = 1` above `Delta_V` by the flux energy `e^2/2 ~ 0.25` per link of wall distance.
+
+## Amendment, before any run (2026-11-30)
+
+Sign convention of the right generator, fixed before any arm ran. In the basis `|j m m'>` the state concentrated at `Phi = 1` carries `L^3 = m` and the same `m' = m`, so the generator of right multiplication `Phi -> Phi V^dagger` is `-m'`, not `+m'`. In section 1, `R^3_m` therefore means `-m'/2`: the hypercharge of the doublet's component `Phi_{ab}` is `-b`, so the vacuum components `Phi_{aa}` are neutral under `Q = T^3 + Y` (the unbroken U(1)_em), `L^3 ~ p`, `R^3 ~ -p` in the harmonic limit, as section 2 states. The fermion's hypercharge follows from invariance of `H_Y`: `T = +Sum_b b n_{R,b}` (the stake's `T = -Sum_b b n_{R,b}` was written for `R^3 = +m'`). Nothing else changes: the Hamiltonian, sectors (`q = +-1` is the same pair), probes, stakes, bars and plants are as written above; `Phi` is unchanged.

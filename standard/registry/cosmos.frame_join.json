@@ -2,7 +2,7 @@
   "spec": "ciris/holon-decl/0",
   "id": "cosmos.frame_join",
   "name": "the frame's walk joined to dark energy and the neutrino masses",
-  "plain": "The frame's walk, at inputs fixed in advance, gives dark energy's horizon within a factor of two of the measured one, and the frame predicts normal neutrino ordering with a sum of 61.36 meV. At washout strength 2.864 (from the frame's own lightest neutrino, 2.24 meV), the supersymmetric reader at tan beta 50 solved self-consistently and one decay per sector, the walk gives n* = 1.686e4 frames per Hubble time, a reader rate of 0.0358 and T* = 1.88e16 GeV; the joining relation then gives a final horizon of 1.979e61 cells, 1.929 times the measured 1.026e61, inside the staked band of one half to two. Across the reader's range, tan beta 45 to 55, the ratio runs from 4.45 to 0.80, bracketing 1. The lightest neutrino from the measured horizon is 2.2404 meV; with the measured splittings normal ordering sums to 61.36 meV, below the bound 64.2 meV, and inverted ordering to 102.77 meV, above it. Measured in a two-sector leptogenesis model with the predicted reader. The cell is exactly one Planck length.",
+  "plain": "The frame's walk, at inputs fixed in advance, gives dark energy's horizon within a factor of two of the measured one, and the frame predicts normal neutrino ordering with a sum of 61.36 meV. At washout strength 2.864 (from the frame's own lightest neutrino, 2.24 meV), the supersymmetric reader at tan beta 50 solved self-consistently and one decay per sector, the walk gives n* = 1.686e4 frames per Hubble time, a reader rate of 0.0358 and T* = 1.88e16 GeV; the joining relation then gives a final horizon of 1.979e61 cells, 1.929 times the measured 1.026e61, inside the staked band of one half to two. Across the reader's range, tan beta 45 to 55, the ratio runs from 4.45 to 0.80, bracketing 1. The lightest neutrino from the measured horizon is 2.2404 meV; with the measured splittings normal ordering sums to 61.36 meV, below the bound 64.2 meV, and inverted ordering to 101.26 meV, above it. Measured in a two-sector leptogenesis model with the predicted reader. The cell is exactly one Planck length.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -72,7 +72,7 @@
       },
       {
         "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
-        "sha256": "4d71ec7762699a4cda59b42d26b67c174b561eae78062a40d1759ee79e12cd25",
+        "sha256": "1e41bc02dcfed7842de6361b267a9b2405df3b729c920b3a52c8d09a2de79836",
         "quote": "the relation turns that into `N_pred = 1.979e61`, and `N_pred / N_meas = 1.929`"
       },
       {
@@ -82,7 +82,7 @@
       },
       {
         "path": "engine/crates/holon-closure/src/frame.rs",
-        "sha256": "ec0c3275130d3813602d19af529a38f3a46fd929b546e22b05930d485a4eb2b3",
+        "sha256": "88ca23894fcd8faa2e24bc48bfcbc1d7097599e34a5c8bbdcfc6f14f255f7a9c",
         "quote": "pub fn final_horizon_from_epoch(n_star: f64, g_star: f64, v_gev: f64) -> R {"
       },
       {
@@ -246,11 +246,11 @@
       }
     },
     "mass_sum_inverted_ordering": {
-      "value": 102.77,
+      "value": 101.26,
       "unit": "meV",
       "source": {
         "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
-        "quote": "while the inverted-ordering sum is `102.77` meV, above it",
+        "quote": "while the inverted-ordering sum is `101.26` meV, above it",
         "note": "above the bound 64.2 meV"
       }
     },

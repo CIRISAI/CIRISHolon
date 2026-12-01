@@ -17,7 +17,7 @@ billion years and `0.98` in `17.13` billion years. The Hubble rate falls toward
 Record: `conformance/omega/FRAME_SUMMARY.txt`.
 
 **3. Neutrinos are in the normal order, and light.** The three masses are `2.24`, `8.94`
-and `50.18` meV. They add up to `61.36` meV. The inverted order would add up to `102.77`
+and `50.18` meV. They add up to `61.36` meV. The inverted order would add up to `101.26`
 meV, and the frame rules it out. JUNO measures the order. DESI, Euclid and CMB-S4 measure
 the sum.
 Record: `conformance/omega/FRAME_JOIN1_RESULTS.md`.

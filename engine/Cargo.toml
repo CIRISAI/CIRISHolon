@@ -112,6 +112,10 @@ members = [
   # own existing readout BIT FOR BIT. A dependency added here would make that graph a cycle
   # and would also land in holon-render's browser artifact.
   "crates/holon-closure",
+  # holon-unify: the forces on the walk (running couplings, charges, links, the weak sector,
+  # the cell, the proton). ZERO dependencies, std only, the isolation profile of q-seam; each
+  # campaign owns one module file, so lanes do not collide on a shared file.
+  "crates/holon-unify",
   # holon-scene: the generated world as engine types -- exact apportionment, seeded random
   # access, the population and edge section laws, the ladder, the verdict, and the checker
   # for sums a consumer emits (issue #3; lean/CIRISHolon/{SceneCert,ScenePopulation,Ladder}).

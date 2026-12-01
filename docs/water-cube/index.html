@@ -147,13 +147,8 @@
         <button id="b-zerog" title="Toggle 0 G Microgravity (ISS): surface tension coalesces water into a floating 3D sphere!">🪐 0 G</button>
         <button id="b-droptest" title="Rule 18 Frame-as-Consumer Test: drop ice & cloud sectors offscreen and measure realised RMS pixel delta (Δpx)">👁 Drop Test</button>
         <button id="b-pause">⏸</button>
-        <select id="sel-sub" title="Live Periodic Table SubstanceProbe (zero hardcoded EOS!)">
+        <select id="sel-sub" title="The cube simulates water. Other materials join this menu when the cube simulates them.">
           <option value="0" selected>💧 H₂O (Water · ¹⁶O)</option>
-          <option value="1">🪨 Si (Silicon · ²⁸Si)</option>
-          <option value="2">❄️ Ar (Argon · ⁴⁰Ar)</option>
-          <option value="3">☁️ CO₂ (Dry Ice · ¹²C)</option>
-          <option value="4">🔥 Fe (Molten Iron · ⁵⁶Fe)</option>
-          <option value="5">✨ Au (Molten Gold · ¹⁹⁷Au)</option>
         </select>
         <select id="sel-n" title="Molecules when zoomed in">
           <option value="512">512 H₂O (1.5k atoms)</option>
@@ -521,7 +516,7 @@
       const rhoRel = w.holon_km_rho_rel();
       const tBoil = w.holon_km_t_boil();
       const livePNow = w.holon_km_live_pressure_atm();
-      const isSupercrit = (livePNow >= 180 && state.tempK >= 640);
+      const isSupercrit = w.holon_km_dense_fluid() === 1; // the Rust world decides (T and p above water's critical point)
       const rParams = { rhoIce: rhoRel, boilT: tBoil, supercrit: isSupercrit, subId: state.subId };
       const { ice: cIce, cloud: cCld } = fluid3d.measureAllDropCosts(invVP, camPos, rParams);
       state.dropIceRms = cIce.rmsPx;
@@ -555,6 +550,9 @@
       if (state.inMolecules) w.holon_km_zoom_to_mw(state.molN);
     });
 
+    // Display gain only: Rust gas density (fraction of liquid density, 0.5 = the whole 500 Mt as gas)
+    // to the GPU vapour units the haze shader reads (3.0 = opaque).
+    const STEAM_VIS_GAIN = 6.0;
     const PHASE_NAMES = ["UNRESOLVED", "VAPOR / GAS", "LIQUID", "SUPERCOOLED", "ICE CRYSTAL"];
     const viewport = [0, 0, 0, 0];
     const drawOpts = {
@@ -574,7 +572,7 @@
       const rhoRel = w.holon_km_rho_rel();
       const solidOrder = w.holon_km_solid_order();
       const livePNow = w.holon_km_live_pressure_atm();
-      const isSupercrit = (livePNow >= 180 && state.tempK >= 640);
+      const isSupercrit = w.holon_km_dense_fluid() === 1; // the Rust world decides (T and p above water's critical point)
 
       if (!state.paused) {
         // Step certified WASM mW NPT EOS + holon-closure ledger every 2nd frame (zero CPU stall!)
@@ -594,6 +592,9 @@
             solidOrder,
             supercrit: isSupercrit,
             subId: state.subId,
+            // What is drawn follows the Rust world: its liquid level and its gas density.
+            liquidLevel: w.holon_km_liquid_level(),
+            steam: Math.min(3.0, STEAM_VIS_GAIN * w.holon_km_steam_density()),
           });
         }
         if (state.inMolecules) {
@@ -647,7 +648,12 @@
         const isZeroG = state.gravG < 0.05;
         const isBoiling = !isSupercrit && state.tempK > tBoil && (state.subId === 0 || state.subId === 2);
         const isMolten = (state.subId === 4 || state.subId === 5 || state.subId === 1) && state.tempK > tMelt;
+        const phase = w.holon_km_phase();   // 0 liquid with a surface, 1 single fluid, 2 vapour only
+        const liqFrac = w.holon_km_liquid_fraction();
         const phaseTxt = isSupercrit ? "SUPERCRITICAL FLUID"
+          : (phase === 1 && liqFrac < 0.01) ? "SINGLE FLUID, STEAM (NO SURFACE)"
+          : (phase === 2) ? "STEAM, NO SURFACE"
+          : (phase === 1) ? "ABOVE CRITICAL T, BOILING OFF"
           : (livePNow <= 0.02 && icePct > 3 && (vapM + cloudM) > 0.02) ? "TRIPLE PT COEXISTENCE"
           : (sinks && icePct > 5) ? `DENSE SOLID (ρ=${rhoRel.toFixed(2)}, SINKS)`
           : icePct > 55 ? (dmgPct > 35 ? "SLURRY / CRACKED ICE" : "FLOATING ICE SHEET")
@@ -712,7 +718,7 @@
         $("s-cert").innerHTML = `Zoom² |ΔT| <b>${Number.isFinite(dTZoom) ? dTZoom.toFixed(1) : "—"} K</b> · |Δf_ice| <b>${dFZoom.toFixed(2)}</b> · Redund(WASM) Gauss <b>${gaussErr.toExponential(1)} Mt</b>`;
       }
 
-      $("s-press").textContent = livePNow < 10 ? `${livePNow.toFixed(2)} atm` : `${livePNow.toFixed(1)} atm`;
+      $("s-press").textContent = (livePNow < 10 ? `${livePNow.toFixed(2)} atm` : `${livePNow.toFixed(1)} atm`) + " (set)"; // the box is pressure-controlled: this IS the control
       $("s-tboil").textContent = `(boil ${Math.round(tBoil)} K)`;
       $("s-grav").textContent = `${state.gravG.toFixed(2)} G`;
       $("s-fps").textContent = `${Math.round(state.fpsSmooth)}`;

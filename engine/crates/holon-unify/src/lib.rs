@@ -41,3 +41,6 @@ pub type R<T> = Result<T, Refuse>;
 pub(crate) fn finite(x: f64, what: &'static str) -> R<f64> {
     if x.is_finite() { Ok(x) } else { Err(Refuse::NotFinite(what)) }
 }
+pub mod masses;
+pub mod generations;
+pub mod group;

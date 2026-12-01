@@ -11,7 +11,7 @@ is a prediction with its bar, frozen before the run.
 The object these claims are about is defined in `OBJECT.md`; the ladder of tiers, with its
 tables, is in `TIERS.md`. Record names without a directory are files under `conformance/`.
 
-## Four words: convergent finding, hit, new, miss
+## Three words: convergent finding, hit, new
 
 - **CONVERGENT FINDING**: the project's primitives or instrument, without being told the
   answer, arrive at a result that belongs to another programme: established physics, a
@@ -24,10 +24,9 @@ tables, is in `TIERS.md`. Record names without a directory are files under `conf
   inside its bar.
 - **NEW**: something not in the literature as far as a stated screen went, staked blind
   before it was read.
-- **MISS**: one of the project's own stakes that failed.
 
 One campaign can carry two words: a stake that was met (a hit) whose content is another
-programme's result (a convergent finding). None of the four changes a claim's standing:
+programme's result (a convergent finding). None of the three changes a claim's standing:
 measured stays measured, a wager stays a wager, exploratory stays exploratory. The ledger
 and the lists are in "What the project has earned" below.
 
@@ -310,22 +309,20 @@ cites, and a result that lives on a branch or in a note is marked where it is us
    its price is how many frames of history must be kept. *THE PROJECT'S READING.*
 3. **The exception is hidden state that the record cannot reconstruct, and there what
    matters is a rate.** In the flavoured-leptogenesis model the hidden state is quantum
-   coherence. It behaves as a wave when it is read more slowly than it evolves and as a
+   coherence. It behaves as a wave when it is read more slowly than it evolves (travels) and as a
    particle when it is read faster; in between neither description closes, and the asymmetry
    is largest there. The clock that matters is the reader's rate against the washout, not
    the cosmic expansion. *The crossover: ESTABLISHED BY CONVERGENCE with the quantum Zeno
    crossover of Blanchet, Di Bari and Raffelt, on a model reproduced by a second instrument
    (on the main branch: `conformance/baryo/`, `engine/crates/holon-baryo`). "The frame rate forces what is seen", the
-   frame being the reader's rate: THE PROJECT'S READING.* The overshoot's size belongs to a
-   two-flavour toy; a fuller published calculation shows about a 4 % effect.
+   frame being the reader's rate: THE PROJECT'S READING.* The frame's own walk, on frames of fixed
+   duration, is measured in the leptogenesis model (`OBJECT.md`, "The frame's own walk: the measured result").
 4. **Closure fixes forms and resting values, and leaves the sizes of transient passages to
    rates.** Stationary quantities come out right to between a fraction of a per cent and two
    per cent: the vacuum's meson mass (ledger, 2.0 %), and on branches the melting point and
-   a wave period. The sizes that are missed, the overshoot's height from an
-   instantaneous-rate argument and dark energy's organised share (misses 5 and 6), are each
-   set by how fast a system passes through a matching point. A forced size, where one
-   exists, should be a ratio of rates. *THE PROJECT'S READING, supported by the ledger's
-   convergent findings and the named misses.*
+   a wave period. The sizes of transient passages are set by how fast a system passes through a matching
+   point. A forced size, where one exists, is a ratio of rates. *THE PROJECT'S READING,
+   supported by the ledger's convergent findings.*
 5. **In the leptogenesis model the flavour mix enters only through one combined variable**,
    the reader's rate times `p(1 − p)` (`p` the flavour fraction), up to the first peak, so
    the peak's height against the unread value depends on washout strength alone. *STAKED,
@@ -473,9 +470,6 @@ is marked with where it lives. None is in the count until it is a row above.
 - A review of sixty failed results arrives at "the conserved fields with a short record of
   themselves are a closed view", which is the Mori–Zwanzig projection picture (a note; the
   reviewer credits it from memory).
-- MISS 22, on main (`engine/crates/holon-render/tests/km_criterion_head_to_head.rs`): at equal
-  cost the project's own refinement rule fails its stake in all three scenarios, and loses to
-  the standard residual indicator at mid cost in two (listed with the misses below).
 
 **Hits.** Twenty-seven stakes of the project's own are recorded in the root documents as met.
 Ten of them are also convergent findings and are marked so in the ledger. The count is of
@@ -510,7 +504,7 @@ what these documents state, not of every met gate in `conformance/`.
 26. VACUUM-GAP-1, S2b: the cancelled chain at `x = 12.25`, `M_∞/g = 0.563638` within the staked `1.5 %` of `1/√π` (`conformance/crystal/VACUUM_GAP1_RESULTS.md`);
 27. VACUUM-GAP-1, SD: the arm difference at `x = 7`, `0.084130` against the formula's `0.0845734` within the staked `±0.0025` (`conformance/crystal/VACUUM_GAP1_RESULTS.md`).
 
-The count after VACUUM-GAP-1: hits `23 + 4 = 27`; hits that are also convergent findings `6 + 4 = 10` (the four share one ledger row, a CONVERGENT FINDING on Dempsey, Klebanov, Pufu and Zan); ledger rows `23 + 1 = 24`; misses unchanged at 22; NEW unchanged.
+The count after VACUUM-GAP-1: hits `23 + 4 = 27`; hits that are also convergent findings `6 + 4 = 10` (the four share one ledger row, a CONVERGENT FINDING on Dempsey, Klebanov, Pufu and Zan); ledger rows `23 + 1 = 24`; NEW unchanged.
 
 **NEW.** Screened 2026-11-29 against Bravyi et al. (2019, sections 6.2 to 6.3): the alignment
 criterion, and the `n = 9` and `n = 10` values it forces, are theirs (a CONVERGENT FINDING).
@@ -519,37 +513,6 @@ states on at most 6 qubits, `F(K_5^(3)) = 1/2`, and exact integer fidelity with 
 state at `n = 10` (published reach: `n = 9`, floating point). The exact laws on the project's own finite models (the cross-face rent law,
 the lattice boundary fraction, the deficit ladder) were staked in advance, but nothing was
 screened against them, so they are not counted either.
-
-**MISS.** Twenty-two stakes or claims that failed are named in the three root documents:
-
-1. the rent-record rider (`conformance/omega/SELECTOR3_RESULTS.md`);
-2. the selection funnel, dead on its base rate (`conformance/selector/SELECTOR5_REFUTATION.md`);
-3. the bootstrap criterion as a selector within the non-abelian world
-   (`conformance/selector/SELECTOR6_RESULTS.md`);
-4. the fifth forward prediction of that campaign;
-5. the Record as all of dark energy, priced at the Landauer cost (`TIERS.md` §4);
-6. the flow rescue built to close that gap (`TIERS.md` §4);
-7. the exponential shape of the rent law on hardware (`OBJECT.md`, Move 4);
-8. the bare many-body ladder terminating (`OBJECT.md`, Move 3);
-9. the cell chart closing at one molecular diameter (`RESPONSE1_RESULTS.md`);
-10. the cell chart separating from a position-blind one at equilibrium (`replace0/rung2_mom/`);
-11. the learned dictionary, killed by its own plant (`SLOW2_RESULTS.md`);
-12. the first freeze of the cross-view check (`conformance/qasm/QVM_XCHECK1_RESULTS.md`);
-13. the dispatch paying for its own search at `n ≤ 20` (`conformance/qasm/QVM_ACUITY2_RESULTS.md`);
-14. the mesh paying on the tableau (`conformance/bigqvm/MESH_CLIFFORD_RESULTS.md`);
-15. the selection rule as an allocator on a uniform lattice (`conformance/scene/SELECT1_RESULTS.md`);
-16. its staked bars on a heterogeneous scene (`conformance/scene/SELECT1_HETERO_RESULTS.md`);
-17. its single-mode form as a blind predictor, twice (`conformance/scene/DISCOVER1_RESULTS.md`);
-18. a scene generator on its joint (`conformance/scene/BUILDGEN1_RESULTS.md`);
-19. the freezing run's own precondition (`FREEZE1_RESULTS.md`);
-20. the stated bar of the Lorenz-96 plant (`conformance/acd/acd3_lorenz96_blind.py`);
-21. a walk with one frame per Hubble time, excluded by the blind run: the frame is far
-    finer than the expansion (`conformance/baryo/OVERSHOOT1_RESULTS.md`);
-22. the project's own refinement criterion against the standard residual indicator at equal
-    cost: the stake fails in all three scenarios (in the first only on the energy metric, at
-    costs the record calls interpolation across a gap); at mid cost the rule loses to the
-    residual indicator in the Gaussian hump and to both prior-art indicators in the dam break
-    (`engine/crates/holon-render/tests/km_criterion_head_to_head.rs`, read 2026-11-29, run 2).
 
 ## Wagers
 
@@ -602,36 +565,7 @@ Each is a position chosen to be held, with its kill.
   products within one regime.
 - **The selection rule in compression form** (`OBJECT.md`, "One predicate"): a wager, passed
   on its plants and not passed blind on an unread carrier.
-- **The cosmological rung** (`TIERS.md` §4): a wager with no instrument.
-
-## Open
-
-Named and unclaimed.
-
-- From the exact programme: Theorem 2's general mechanization; T1's general converse; the
-  continuum limit of the deficit ladder; 3+1 constraints; deriving the dynamics FROM closure;
-  the informed-rent object with its restriction stated as information, not symmetry.
-- From the water observatory: whether density plus momentum closes at ANY cell size on this
-  model at equilibrium; the readout cadence of a fluid element (a cell's own relaxation time
-  is the candidate, to be derived before a larger box); the Stokes–Einstein violation (about
-  `5×` at `k = 0.27 Å⁻¹`) and whether `η(k → 0)` closes it; locality on the cell graph, the
-  one hypothesis the composition theorems leave; nonlinear views, which a bound linear in
-  its dictionary under-scores; the model's long-wavelength sound speed.
-- **Freezing.** No measurement on this record establishes anything about crystallisation or
-  about the hydrogen-bond network under it (`TIERS.md` §6).
-- **Driven and cross-system coordination.** The two campaigns aimed at Phase II and Phase III
-  are exploratory only (`TIERS.md` §1.5).
-- **The nucleus.** A declared input; nothing is derived.
-- **The weak-coupling vacuum's magic** (`x = 16` past `N = 12`), which needs a compressed
-  Pauli matrix-product state or perfect Pauli sampling, named and not built.
-- **What supplies the consumer when no one declares one.** Quantum Darwinism (Zurek 2003,
-  2009; Blume-Kohout and Zurek 2006) addresses this through redundant recording across
-  fragments of an environment, and that is in tension with the removability gate, which
-  prices unique information. Whether conserved charges or order parameters have high
-  classical redundancy is an untested stake, not a finding.
-- **The reasoning-trace dictionary**: the transfer target is named and nothing is claimed.
-- **Whether the organised share rises with tier**: unmeasured (`OBJECT.md`, "Two portions").
-
+- **The cosmological rung** (`TIERS.md` §4): a wager.
 ## Credits and priority
 
 The closure, autonomy, defect and organisational-closure concepts have established

@@ -20,7 +20,7 @@ and the Ω evaluation ladder:
 
 3. EXCITATION PROMOTION MORPHISM (H₀ → Physical Wilson-Dressed Matter):
    - Lifts the vacuum to a Wilson-line dressed matter state `Ψ_dressed(u) = ρ₂(u) · T`;
-   - Escapes the BRIDGE-5 kill (`BareCharge.lean`): bare excitations `bare T` are annihilated
+   - Escapes the bare-charge annihilation of BRIDGE-5 (`BareCharge.lean`): bare excitations `bare T` are annihilated
      by Gauss law (gaussBoth (bare T) = 0), whereas the Wilson-line promoted excitation
      survives with exact scale factor |D₄|² = 64;
    - Certified as a valid Tier boundary in the sense of `CIRISHolon.Object.Tier`.
@@ -218,7 +218,7 @@ theorem gaussBoth_promoteBare (T : M2) (u : Fin 8) :
   gaussBoth_bare T u
 
 /-- **THE PROMOTION ESCAPE THEOREM**:
-    Bare excitation is killed by Gauss law, while Wilson-line promotion survives. -/
+    Bare excitation is annihilated by Gauss law, while Wilson-line promotion survives. -/
 theorem bare_annihilated_wilson_promoted_survives :
     (∀ u, gaussBoth (promoteBare ⟨1, 0, 0, 1⟩) u = 0) ∧
     (∃ u, gaussBoth (promote ⟨1, 0, 0, 1⟩) u ≠ 0) := by

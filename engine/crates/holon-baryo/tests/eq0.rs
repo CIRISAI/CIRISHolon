@@ -90,9 +90,9 @@ fn bdp_kappa_f(k: f64) -> f64 {
 /// any reading of this instrument. What it can show: the equations as coded are not out by a
 /// factor of order two in D, W or N_eq (the plant P-HALF moves the K = 10 trace by about
 /// 100 percent). What it cannot show: agreement to a few percent, which would need a number
-/// read off the paper's Fig. 6 or a table; that is owed. Staked: not to be run before the freeze.
+/// read off the paper's Fig. 6 or a table; that is owed. Staked before the run; read at run 2: REPRODUCED.
 #[test]
-#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
+#[ignore = "staked reproduction: read at BARYO-REPRO-0 run 2, REPRODUCED (conformance/baryo/BARYO_REPRO0_RESULTS.md); run by name with --ignored in a release build"]
 fn eq0c_unflavoured_efficiency_against_the_published_fit() {
     let mut misses: Vec<String> = Vec::new();
     let mut count: u32 = 0;

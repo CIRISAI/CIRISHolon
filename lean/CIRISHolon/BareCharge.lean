@@ -1,12 +1,12 @@
 /-
-CIRISHolon.BareCharge — BRIDGE-5's kill, mechanized at minimal scale.
+CIRISHolon.BareCharge — BRIDGE-5's bare-charge result, mechanized at minimal scale.
 
 BRIDGE-5 (`conformance/gravity/BRIDGE5_RESULTS.md`) was VOIDed by one fact:
 **Gauss acts INDEPENDENTLY at each vertex**, and `Σ_g ρ₂(g) = 0` by irrep
 orthogonality, so the per-vertex projector annihilates every tensor component
 that is not invariant under the SINGLE-vertex action.  The bare pair singlet
 `|00⟩+|11⟩` is invariant under the DIAGONAL action `ρ₂(g) ⊗ ρ₂(g)` — which is
-what made it look like a gauge-invariant channel — and is nevertheless killed,
+what made it look like a gauge-invariant channel — and is nevertheless annihilated by Gauss,
 because Gauss never applies the diagonal action.  The successor's correction
 (M14, `M-BARE-CHARGE`) is that a charged pair is gauge-invariant only when
 DRESSED BY A WILSON LINE: the physical state is `Σ_ij ρ₂(U_γ)_ij |ij⟩`, and the
@@ -16,7 +16,7 @@ SCOPE, honestly.  This is the MINIMAL model that carries the argument: two
 matter sites joined by ONE edge, gauge group D₄, matter in the 2-dimensional
 irrep `ρ₂`, amplitudes exact integers.  It is NOT BRIDGE-5's lattice, NOT its
 Floquet dynamics, and NOT a statement about the physical instrument's other
-gates.  What is machine-checked here is exactly the mechanism that killed
+gates.  What is machine-checked here is exactly the mechanism that annihilates the bare pair of
 BRIDGE-5 and exactly the mechanism by which M14's dressing escapes it:
 
 * `sum_rho2`               — `Σ_{g ∈ D₄} ρ₂(g) = 0` (irrep orthogonality, by
@@ -24,7 +24,7 @@ BRIDGE-5 and exactly the mechanism by which M14's dressing escapes it:
 * `bare_singlet_diagonally_invariant`
                            — the trap: the bare singlet IS fixed by the
                              diagonal action, at every group element
-* `gauss1_bare`            — the kill, and it is universal in the tensor: the
+* `gauss1_bare`            — the annihilation, and it is universal in the tensor: the
                              one-vertex Gauss average annihilates EVERY bare
                              (configuration-independent) matter tensor, the
                              singlet among them
@@ -135,7 +135,7 @@ theorem rho2_hom (g h : Fin 8) : rho2 (dmul g h) = rho2 g * rho2 h := by
   revert g h; decide
 
 /-- **Irrep orthogonality at minimal scale**: the group sum of a nontrivial
-    irrep vanishes.  This single line is what killed BRIDGE-5. -/
+    irrep vanishes.  This single line is why a bare charged pair has no gauge-invariant part. -/
 theorem sum_rho2 : sum8 rho2 = 0 := by decide
 
 /-! ### States, the per-vertex Gauss projectors, and the two carriers -/
@@ -162,7 +162,7 @@ def bare (T : M2) : State := fun _ => T
     `ρ₂(u)` itself, so the gauge field carries the invariance. -/
 def dressed : State := rho2
 
-/-! ### The trap, the kill, and the escape -/
+/-! ### The trap, the annihilation, and the escape -/
 
 /-- **The trap.**  The bare singlet is invariant under the DIAGONAL action
     `T ↦ ρ₂(g) T ρ₂(g)⁻¹` at every group element — which is exactly why it
@@ -171,7 +171,7 @@ theorem bare_singlet_diagonally_invariant (g : Fin 8) :
     rho2 g * ⟨1, 0, 0, 1⟩ * rho2 (dinv g) = (⟨1, 0, 0, 1⟩ : M2) := by
   revert g; decide
 
-/-- **The kill, in its general form.**  Gauss acts at ONE vertex at a time, and
+/-- **The annihilation, in its general form.**  Gauss acts at ONE vertex at a time, and
     the one-vertex average annihilates every bare tensor whatsoever — no choice
     of matter matrix escapes, the diagonal-invariant singlet included. -/
 theorem gauss1_bare (T : M2) : ∀ u, gauss1 (bare T) u = 0 := by

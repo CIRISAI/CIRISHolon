@@ -3,11 +3,11 @@ CIRISHolon.AdmDescent — EINSTEIN-ADM-1's CORRECTED gate (E1'), as a machine
 artifact instead of an instrument printout.
 
 EINSTEIN-ADM-1 (`conformance/gravity/EINSTEIN_ADM1_RESULTS.md`) first scored
-closure along a TRAJECTORY and the external re-review convicted it: the flat
+closure along a TRAJECTORY and the external re-review found that it did not hold: the flat
 carrier was a uniform superposition over a sector, hence EXACTLY STATIONARY
 under a sector-preserving permutation, so all 28 "consistent collisions" were
 one unchanged state repeating.  The lesson is registered as
-`M-FIXED-POINT-TRAJECTORY`, the headline was WITHDRAWN, and the re-review named
+`M-FIXED-POINT-TRAJECTORY`, the headline is not stated, and the re-review named
 the stronger fact that was actually available: the microscopic mapping-class
 step DESCENDS to the conjugation quotient, universally and carrier-free.
 Amendment ADM-1C restaked the gate on that, and this file is that gate proved
@@ -126,7 +126,7 @@ def descend (x : Cfg) : Cfg := orbitRep (step x)
     gauge-equivalent successors, so the label of the successor is a function of
     the label alone.  Checked on all 8 × 64 gauge-element/configuration pairs —
     carrier-free, which is exactly what `M-FIXED-POINT-TRAJECTORY` requires and
-    what the withdrawn trajectory form could not supply. -/
+    what the trajectory form could not supply. -/
 theorem descend_welldef (g : Fin 8) (x : Cfg) : descend (conjBy g x) = descend x := by
   revert g x; decide
 

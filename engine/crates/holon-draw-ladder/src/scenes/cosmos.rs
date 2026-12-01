@@ -11,7 +11,7 @@
 //! | the solar neighbourhood | 11 .. 15.5   | 14 .. 18.5  | 1e16 m  | catalogue    |
 //! | the Milky Way           | 15.5 .. 18.5 | 18.5 .. 21.5| 1e18 m  | illustration |
 //! | the Local Group         | 18.5 .. 21   | 21.5 .. 24  | 1e21 m  | illustration |
-//! | the cosmic web          | 21 .. 24.5   | 24 .. 27.5  | 1e24 m  | illustration |
+//! | the cosmic web          | 21 .. 23.3   | 24 .. 26.3  | 1e24 m  | illustration |
 //!
 //! # How the rungs meet
 //!
@@ -34,9 +34,13 @@
 //! Nothing here was fetched: every catalogue number is entered by hand from the standard
 //! published values named in each scene's `source()`, rounded as written.
 use crate::Scene;
-use holon_draw::ladder::{Status, REF_PX, Z_MAX};
+use holon_draw::ladder::{Status, REF_PX};
 use holon_draw::{Instance, Kind, Tile, PARAMS_NEUTRAL, PARAM_FLOOR};
 use std::f64::consts::PI;
+
+/// Where the cosmic web hands over to the horizon (`scenes::horizon`). The web's span used to run
+/// to the top of the range (`Z_MAX`); it now ends here and the horizon takes the rest.
+pub const WEB_TOP: f64 = 23.3;
 
 /// Every outward scene.
 pub fn outward() -> Vec<Box<dyn Scene>> {
@@ -671,6 +675,10 @@ fn sea(c: f64, lift: f64) -> [u8; 4] {
 }
 
 impl Scene for EarthMoon {
+    /// Story scene 10, the tiers between: the engine only counts here.
+    fn story(&self) -> &'static [u8] {
+        &[10]
+    }
     fn name(&self) -> &'static str {
         "the Earth and the Moon"
     }
@@ -850,6 +858,10 @@ impl Default for SolarSystem {
 }
 
 impl Scene for SolarSystem {
+    /// Story scene 10, the tiers between: the engine only counts here.
+    fn story(&self) -> &'static [u8] {
+        &[10]
+    }
     fn name(&self) -> &'static str {
         "the solar system"
     }
@@ -1043,6 +1055,10 @@ impl Default for Neighbourhood {
 }
 
 impl Scene for Neighbourhood {
+    /// Story scene 10, the tiers between: the engine only counts here.
+    fn story(&self) -> &'static [u8] {
+        &[10]
+    }
     fn name(&self) -> &'static str {
         "the solar neighbourhood"
     }
@@ -1157,6 +1173,10 @@ impl Default for MilkyWay {
 }
 
 impl Scene for MilkyWay {
+    /// Story scene 10, the tiers between: the engine only counts here.
+    fn story(&self) -> &'static [u8] {
+        &[10]
+    }
     fn name(&self) -> &'static str {
         "the Milky Way"
     }
@@ -1299,6 +1319,10 @@ impl Default for LocalGroup {
 }
 
 impl Scene for LocalGroup {
+    /// Story scene 10, the tiers between: the engine only counts here.
+    fn story(&self) -> &'static [u8] {
+        &[10]
+    }
     fn name(&self) -> &'static str {
         "the Local Group"
     }
@@ -1380,6 +1404,10 @@ impl Default for CosmicWeb {
 }
 
 impl Scene for CosmicWeb {
+    /// Story scene 10, the tiers between: the engine only counts here.
+    fn story(&self) -> &'static [u8] {
+        &[10]
+    }
     fn name(&self) -> &'static str {
         "the cosmic web"
     }
@@ -1396,7 +1424,7 @@ impl Scene for CosmicWeb {
         "A drawing, not a survey: threads and knots of galaxies made by rule, inside a sphere at the edge of the observable universe (4.4e26 m, 46 billion light years, from the standard cosmology). The cells are true to size (about 100 million light years) only near the middle; farther out they are enlarged ten and a hundred times so that a web can be seen at all. Only the ring about the Local Group and the Virgo cluster beside it are placed by measurement. This repository computes nothing at this scale: its cosmological rung is a wager (TIERS.md section 4)."
     }
     fn span(&self) -> (f64, f64) {
-        (21.0, Z_MAX)
+        (21.0, WEB_TOP)
     }
     fn tiles(&mut self, z: f64, _clock: f64, _alpha: f64) -> Vec<Tile> {
         let (p, z) = (px(z, 24), z + VIEW_DECADES);
@@ -1452,7 +1480,7 @@ mod tests {
         s.sort_by(|a, b| a.span().0.total_cmp(&b.span().0));
         assert_eq!(s.len(), 6);
         assert_eq!(s[0].span().0, 4.0);
-        assert_eq!(s[5].span().1, Z_MAX);
+        assert_eq!(s[5].span().1, WEB_TOP);
         for w in s.windows(2) {
             assert_eq!(w[0].span().1, w[1].span().0, "{} meets {}", w[0].name(), w[1].name());
         }

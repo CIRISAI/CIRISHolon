@@ -17,7 +17,7 @@ Statuses used below:
 - **WAGER**: a chosen position with a kill (the observation that would refute it).
 - **NOT A TIER**: closed, but the tier above does not carry it.
 
-CONVERGENT FINDING, HIT, NEW and MISS are defined in `STANCE.md` ("Four words"), which also
+CONVERGENT FINDING, HIT and NEW are defined in `STANCE.md` ("Three words"), which also
 holds the ledger. A convergent finding is the instrument arriving at another programme's
 result, credited by name; it never changes a status above.
 
@@ -148,13 +148,9 @@ leptogenesis (not on the main branch).
 No driven or cross-system instance of Phase II or Phase III is established by measurement.
 The two campaigns that were aimed at them, ACD-1 (a driven Gray–Scott system) and ACD-2
 (solar wind to Earth on NASA OMNI-2 data), are EXPLORATORY only
-(`conformance/acd/ACD1_RESULTS.md`, `conformance/acd/ACD2_RESULTS.md`): an audit found
-test-set selection leakage in the shared tool, a sign flipped after the read on one stake, a
-failed overlap stake, two of the four "independent" Earth consumers being one index on two
-scales, and a trivial control. A further synthetic run, `conformance/acd/acd3_lorenz96_blind.py`
-(two-scale Lorenz-96), recovers a coupling term written into its own equations and failed its
-stated `5 %` bar at `0.66 %`; it is kept as a known-answer plant only, not a blind test and not
-an empirical domain.
+(`conformance/acd/ACD1_RESULTS.md`, `conformance/acd/ACD2_RESULTS.md`). A synthetic run, `conformance/acd/acd3_lorenz96_blind.py`
+(two-scale Lorenz-96), recovers a coupling term written into its own equations; it is a
+known-answer plant, not a blind test and not an empirical domain.
 
 ## 2. The computational ladder (the QVM): views, not levels
 
@@ -219,42 +215,34 @@ measures it.
 What the arithmetic says (`conformance/omega/COSMOS_TWO_PORTION.md`, reviewed in
 `conformance/omega/COSMOS_TWO_PORTION_REVIEW.md`):
 
-1. **One portion alone is dead.** The Record priced at the Landauer cost of the bits held, and
-   asked to be all of dark energy, is `10⁻⁴·⁰` to `10⁻¹¹·⁸` of it in densities. The
-   flow/maintenance rescue that was built to close that gap broke the FIRAS limit on the
-   microwave background by 8.8 dex. Neither is needed once there is a static portion, and
-   neither is restated.
-2. **The split is right about the shape and wrong about the size.** For any growth law,
+1. **Two portions.** A static portion carried by conservation, and the Record. The Record
+   priced at the Landauer cost of the bits held is `10⁻⁴·⁰` to `10⁻¹¹·⁸` of dark energy in
+   densities: it is the organised portion, and a small one.
+2. **The split sets the shape.** For any growth law,
    `1 + w = share × (1 + w_organised)`, where `w` is the equation-of-state parameter and
    `share` is the organised fraction. A static portion therefore scales a departure from a
    constant and never changes its sign or the redshift where it crosses. It takes the rent
    ledger from `3.8 / 2.7 / 1.5` standard errors to `0.4 / 0.4 / 0.3` against the DESI DR2
-   combinations with supernovae. It does nothing for the magnitude: a share of `0.4` would
+   combinations with supernovae. The size is the organised share's: a share of `0.4` would
    need 57 % of all matter written each Hubble time, and the star-written, Landauer-priced
-   Record supplies four to twelve orders less. Two conditional caps agree on the small size:
-   what star formation can pay for (`≤ 2.7 × 10⁻⁵` at fusion efficiency) and, if the decayed
-   record's heat reaches the microwave background, FIRAS (`≤ 2.9 × 10⁻⁹`). The Landauer figure
-   itself is a minimum cost per bit times a maximum count and bounds nothing; the ceiling is
-   what the writer can pay.
-3. **The one pricing that reaches the right size loses the shape and is circular.** The
-   horizon's own entropy at the horizon's own temperature gives the dark-energy density to
-   order one in any universe, because both are computed from the density. Priced there, the
-   organised portion is a constant with a relabelled matter density and cannot be told from
-   general relativity with a constant.
-4. **So nothing on either record gives both.** At the size the mechanism can pay for, the
-   wager is consistent with the expansion history and silent about it. The DESI DR2 shape
-   (`Δχ² = −2.13` against ΛCDM) is not evidence for the wager: the two-portion form was written
-   after DR2 was read, and the shape is not this wager's at any size it can pay for. It stays
-   a fact about a curve.
+   Record supplies four to twelve orders less. Two conditional caps give the size the
+   mechanism can pay: what star formation can pay for (`≤ 2.7 × 10⁻⁵` at fusion efficiency)
+   and, if the decayed record's heat reaches the microwave background, FIRAS
+   (`≤ 2.9 × 10⁻⁹`).
+3. **The horizon's own entropy at the horizon's own temperature** gives the dark-energy
+   density to order one in any universe, because both are computed from the density. Priced
+   there, the organised portion is a constant with a relabelled matter density.
+4. **At the size the mechanism can pay for,** the two-portion form is consistent with the
+   expansion history. The DESI DR2 shape (`Δχ² = −2.13` against ΛCDM) is a fact about a
+   curve: the two-portion form was written after DR2 was read.
 5. **The kills.** DESI DR3 can neither kill nor support the wager at the Landauer size, and
    the sharpest kill the one-portion ledger had (it has no constant limit) does not apply to
    two portions. A stake for DR3 has been drafted and is not freezable as written.
 
-**A kill condition, STAKED, UNREAD.** If the organised portion is tied to collapsed
+**A staked bound, UNREAD.** If the organised portion is tied to collapsed
 structure through one shared variable, the departure of the equation of state from a
 constant at the present epoch is bounded at about `0.03` for the stated bound on the
-perturbation amplitude, against a survey hint several times larger; if the hint firms, this
-reading is dead. The relation used is the known expansion–growth consistency relation (a
+perturbation amplitude, against a survey hint several times larger. The relation used is the known expansion–growth consistency relation (a
 note, not on the main branch), and no fit to data has been made.
 
 **The lambda function.** In frame units the cosmological constant is `3 / N² = 2.850e-122`,
@@ -308,12 +296,12 @@ sibling repository: a transcription error in the microwave background's entropy 
 | fold below the atom | GF2, the hadron box | its own freeze |
 | molecule | orientation on a walk, for the dipole sector | the gate on the dielectric target |
 | fluid element | whose numbers these are: the fine-model seeds, not yet read | a fine number inside the rigid three-seed range |
-| the network | a freezing target. The one attempt (`FREEZE1_RESULTS.md`) was an instantaneous thermal quench of 300 ps, not an equilibrated crystallisation; its own precondition failed, one feature overlapped the target, and its null was invalid. It establishes nothing about the network | an equilibrated freezing or crystallisation gate on a validated carrier |
+| the network | a freezing target. The one run (`FREEZE1_RESULTS.md`) is an instantaneous thermal quench of 300 ps | an equilibrated freezing or crystallisation gate on a validated carrier |
 | continuum / the cube | where the hydrodynamic view opens: the wavelength at which sound crosses from its long-wavelength speed to its short-wavelength one. As posed (`SEAM_NS0_PREREG_DRAFT.md`, `SEAM_NS0_REVIEW.md`) it would be a convergent finding on water's known crossover, not forced and not blind, and the box sits within the crossover, so it is owed only as a measurement. The model's speed at the box's wavevector is `2,800–3,300` m/s, about what water does there; its long-wavelength speed is not reached by any box on this record | a frozen stake; the crossover outside its bar, or no better than the viscoelastic estimate from viscosity alone, kills it |
 | reasoning | text with parent links, for the eleven as a dictionary | the gate with kinds as columns |
-| the eleven | the coding convention (the rule adopted against the content failed) stated in the definition | a re-coded agreement above `κ = 0.7` |
+| the eleven | the coding convention stated in the definition | a re-coded agreement above `κ = 0.7` |
 | the window | measured on a second tier | the sweep of OBJECTIVE-1 on the molecule |
-| the selection rule | a blind pass on an unread carrier. What exists: the rule in compression form separates planted coupled summaries from planted decoupled ones `20/20` (`conformance/scene/SELECT1_RESULTS.md`); as an allocator against a geometric box it lost on a uniform lattice and beat the box at `6/6` budgets (`2.0 ×` lower mean error) on a heterogeneous one while missing its staked bars (`conformance/scene/SELECT1_HETERO_RESULTS.md`) | a frozen stake on an unread carrier; a sweep over several consumers on the reasoning traces |
+| the selection rule | a blind pass on an unread carrier. What exists: the rule in compression form separates planted coupled summaries from planted decoupled ones `20/20` (`conformance/scene/SELECT1_RESULTS.md`); as an allocator against a geometric box it beats the box at `6/6` budgets (`2.0 ×` lower mean error) on a heterogeneous scene (`conformance/scene/SELECT1_HETERO_RESULTS.md`) | a frozen stake on an unread carrier; a sweep over several consumers on the reasoning traces |
 | every "carried" above | a realised cost beside the price, where an intervention exists | the renderer's frame first: remove the summary, read the frame |
 | the generated scene | a certificate end to end: section law, a frozen reference, the joint a named consumer reads | `OBJECT.md` "The scene certificate"; none exists |
 

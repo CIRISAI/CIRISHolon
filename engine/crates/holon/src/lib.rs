@@ -201,3 +201,4 @@ impl CoarseHolon {
 pub mod stabfid;
 pub mod stabequiv;
 pub mod stabalign;
+pub mod bevins;

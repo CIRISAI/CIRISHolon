@@ -363,6 +363,8 @@ uniform float uSolidOrder;
 uniform float uSupercrit;
 uniform float uSubId;
 uniform float uTime;
+// Liquid level the Rust world reports (1 = as constructed, 0 = dry): no liquid is drawn above it.
+uniform float uLiquidLevel;
 out vec4 fragColor;
 
 // Strictly antisymmetric face flux F(a -> b) = -F(b -> a) for exact 3D mass conservation!
@@ -520,6 +522,13 @@ void main() {
     phiW += max(0.0, rain);
   }
 
+  // The surface is drawn only where the Rust world still holds liquid: liquid above its reported
+  // level is removed (it reappears as steam through uSteam in the air pass). No physics here.
+  if (p.z + 0.5 > uLiquidLevel * 34.0 && phiW > 0.0) {
+    phiW -= phiW * min(1.0, uDt * 3.0);
+    if (phiW < 0.004) phiW = 0.0;
+  }
+
   fragColor = vec4(clamp(phiW, 0.0, 1.0), clamp(phiI, 0.0, 1.0), dmg, clamp(T, 20.0, 3500.0));
 }`;
 
@@ -535,6 +544,8 @@ uniform float uMeltT;
 uniform float uBoilT;
 uniform float uSupercrit;
 uniform float uTime;
+// Steam haze in the voxel vapour units, from the Rust world's gas density (0 = none).
+uniform float uSteam;
 out vec4 fragColor;
 
 void main() {
@@ -564,6 +575,8 @@ void main() {
     fetch3D(uAir, p + vec3(0,0,1)).x + fetch3D(uAir, p - vec3(0,0,1)).x
   ) / 6.0;
   vap = mix(vap, vAvg * phiAir, 0.08);
+  // A box whose world holds steam: the air relaxes to the Rust world's gas density.
+  if (uSteam > 0.3 && phiAir > 0.2) vap = mix(vap, uSteam, min(1.0, uDt * 1.5));
 
   // Inject vapor directly from warm/boiling water surface right below this air voxel!
   if (uSupercrit < 0.5 && phiAir > 0.35 && phBelow.x > 0.25) {
@@ -580,7 +593,7 @@ void main() {
   // As warm moist air rises & cools adiabatically in the upper cube, vap > q_sat -> CONDENSES!
   float qSat = 0.055 * exp(clamp((T - uMeltT) * 0.028, -2.5, 3.0));
   if (uSupercrit < 0.5 && phiAir > 0.2) {
-    if (vap > qSat) {
+    if (vap > qSat && T < uBoilT) {
       float excess = vap - qSat;
       float cond = min(excess, uDt * 1.15 * excess);
       vap -= cond;
@@ -592,7 +605,8 @@ void main() {
       }
     } else {
       // Sub-saturated dry air gently re-evaporates cloud edges
-      float deficit = qSat - vap;
+      // At or above the boiling point nothing is saturated: droplets all re-evaporate.
+      float deficit = (T >= uBoilT) ? 1.0 : max(qSat - vap, 0.0);
       float ev = min(cld + cir, uDt * 0.35 * deficit);
       float tot = max(cld + cir, 1e-5);
       cld -= ev * (cld / tot);
@@ -1104,6 +1118,8 @@ export function createFluid3D(gl) {
     const solidOrder = params.solidOrder ?? 0.6;
     const supercrit = params.supercrit ? 1.0 : 0.0;
     const subId = params.subId ?? 0.0;
+    const liquidLevel = params.liquidLevel ?? 1.0;
+    const steam = params.steam ?? 0.0;
 
     gl.disable(gl.DEPTH_TEST);
     gl.disable(gl.BLEND);
@@ -1155,6 +1171,7 @@ export function createFluid3D(gl) {
       gl.uniform1f(gl.getUniformLocation(p, "uSupercrit"), supercrit);
       gl.uniform1f(gl.getUniformLocation(p, "uSubId"), subId);
       gl.uniform1f(gl.getUniformLocation(p, "uTime"), simTime);
+      gl.uniform1f(gl.getUniformLocation(p, "uLiquidLevel"), liquidLevel);
     });
     phase.swap();
 
@@ -1168,6 +1185,7 @@ export function createFluid3D(gl) {
       gl.uniform1f(gl.getUniformLocation(p, "uBoilT"), boilT);
       gl.uniform1f(gl.getUniformLocation(p, "uSupercrit"), supercrit);
       gl.uniform1f(gl.getUniformLocation(p, "uTime"), simTime);
+      gl.uniform1f(gl.getUniformLocation(p, "uSteam"), steam);
     });
     air.swap();
 

@@ -5,8 +5,8 @@
 
 use holon_closure::frame::{self, Universe};
 use holon_draw::ladder::{visible, Band, Z_MAX, Z_MIN};
-use holon_draw_ladder::scenes::frame::{Gap, Grid, CELL_TAG, GRID_UNIT, WALL_TAG};
-use holon_draw_ladder::scenes::horizon::{Horizon, DARK_TAG, LINE_TAG, LIT_TAG, MARK_END_TAG, MARK_NOW_TAG, PATCHES};
+use holon_draw_ladder::scenes::frame::{decade_levels, Gap, Grid, CELL_TAG, GAP_RUN_S, GAP_UNIT, GRID_UNIT, WALL_TAG};
+use holon_draw_ladder::scenes::horizon::{Horizon, ENGINE_TAG, FINAL_TAG, HORIZON_TAG};
 use holon_draw_ladder::story;
 use holon_draw_ladder::{Ladder, Scene};
 
@@ -245,65 +245,122 @@ fn the_cone_edge_is_drawn_at_one_cell_per_frame() {
 }
 
 #[test]
-fn the_counted_gap_climbs_every_half_second_and_only_while_seen() {
-    use std::collections::HashSet;
-    let mut g = Gap::new();
-    let z = -27.0;
-    // not looked at: no frames
-    for _ in 0..120 {
-        g.advance(1.0 / 60.0);
-    }
-    assert_eq!(g.frames(), 0, "the count runs only while the scene is on screen");
-    let mut seen = HashSet::new();
-    let mut counts = Vec::new();
-    for step in 0..34 {
-        for _ in 0..30 {
-            g.tiles(z, 0.0, 1.0);
-            g.advance(1.0 / 60.0);
+fn the_counted_gap_is_a_zoom_whose_count_of_cells_climbs() {
+    let mut l = standard();
+    let i = (0..l.story_len()).find(|&i| l.story_home(i).0 == 2).expect("scene 2 is told");
+    let hold = l.story_hold(i);
+    assert_eq!(hold, GAP_RUN_S, "the gap is held for as long as its journey takes");
+    let (z0, z1, _) = l.story_travel(i).expect("scene 2 is a journey");
+    assert_eq!(z0, holon_draw_ladder::scenes::frame::GRID_TOP, "it starts where scene 1 hands over");
+    assert!(z1 - z0 > 14.0 && z1 < holon_draw_ladder::scenes::frame::GAP_TOP, "and ends short of the first computed rung: {z0} to {z1}");
+    assert_eq!((l.story_zoom(i, 0.0), l.story_zoom(i, hold), l.story_zoom(i, 2.0 * hold)), (z0, z1, z1));
+    let home = story::scene(2).home;
+    let mut last: Option<(f64, f64, String)> = None;
+    let mut t = 0.25;
+    while t <= hold {
+        let z = l.story_zoom(i, t);
+        assert_eq!(l.story_at(z), Some(2), "the gap is the story all the way: z = {z}");
+        let cells = frame::cells(10f64.powf(z) * 1000.0).unwrap();
+        let line = l.story_status(z, 1000.0);
+        assert_eq!(line, format!("Cells across this view: {}", story::plain_number(cells)));
+        if let Some((pz, pc, pl)) = &last {
+            assert!(z > *pz, "the zoom moves: {pz} then {z}");
+            assert!(cells > *pc, "the count climbs: {pc} then {cells}");
+            assert_ne!(&line, pl, "the line changes every quarter second: {line}");
         }
-        let sig: Vec<u32> = g.tiles(z, 0.0, 1.0)[0].marks.iter().flat_map(|m| [m.pos[0].to_bits(), m.pos[1].to_bits(), u32::from_le_bytes(m.rgba)]).collect();
-        assert!(seen.insert(sig), "step {step} repeats an earlier picture");
-        counts.push(g.frames());
+        // and the view is never empty on the way
+        let drawn: usize = l.passes(z, home.1, home.2, 1081.0, 2402.0, 2.625, 0.0).iter().map(|p| p.frame.batches.len()).sum();
+        assert!(drawn > 0, "nothing drawn at z = {z}");
+        last = Some((z, cells, line));
+        t += 0.25;
     }
-    assert!(counts.windows(2).all(|w| w[1] > w[0]), "the count climbs through every half second: {counts:?}");
-    // the walk under the picture is the walk of scene 1: one cell a frame, norm one
-    assert!(g.frames() < holon_closure::walk::HALF_WIDTH as u64);
-}
-
-// ---- scenes 10 and 11: the horizon ----
-
-fn lit_share(h: &mut Horizon) -> (usize, usize) {
-    let t = h.tiles(23.9, 0.0, 1.0);
-    let m: Vec<_> = t.iter().flat_map(|t| t.marks.iter()).collect();
-    (m.iter().filter(|x| x.tag == LIT_TAG).count(), m.iter().filter(|x| x.tag == DARK_TAG).count())
+    // every other scene told is held at its home
+    for j in (0..l.story_len()).filter(|&j| j != i) {
+        assert_eq!((l.story_travel(j), l.story_zoom(j, 3.0)), (None, l.story_home(j).1));
+    }
 }
 
 #[test]
-fn horizon_lit_area_is_the_written_fraction() {
+fn the_gaps_lines_are_the_grid_in_powers_of_ten_and_the_walk_below_shrinks_to_a_point() {
+    let mut g = Grid::new();
+    g.step_frames(40);
+    let mut gap = Gap::above(&g);
+    assert_eq!(gap.frames(), 40, "the gap draws the walk of scene 1");
+    let cell = frame::PLANCK_LENGTH_M / 10f64.powi(GAP_UNIT);
+    let mut widths = Vec::new();
+    for z in [-34.4, -33.0, -30.0, -25.0, -20.0] {
+        let mpp = 10f64.powf(z - GAP_UNIT as f64);
+        let levels = decade_levels(z);
+        assert!(!levels.is_empty(), "no lattice at z = {z}");
+        for (e, w) in &levels {
+            let px = cell * 10f64.powi(*e) / mpp;
+            assert!((14.0..=30000.0).contains(&px) && *w > 0.0 && *w <= 1.0, "z = {z}: squares of 10^{e} cells are {px} px wide");
+        }
+        let t = gap.tiles(z, 0.0, 1.0);
+        let lines: Vec<_> = t[0].marks.iter().filter(|m| m.kind == holon_draw::Kind::Line && m.tag == 0 && m.pos[0] == m.aux[0] && m.pos[0] != 0.0).collect();
+        assert!(lines.len() >= 4, "z = {z}: {} upright lines", lines.len());
+        for m in &lines {
+            // an upright line stands on the edge of a cell whose number is a whole power of ten
+            let cells = (m.pos[0] as f64 - 0.5 * cell) / cell;
+            let ok = levels.iter().any(|(e, _)| {
+                let k = cells / 10f64.powi(*e);
+                (k - k.round()).abs() < 1e-3
+            });
+            assert!(ok, "z = {z}: a line at {cells} cells is on no power of ten");
+        }
+        // the front of the walk's light: forty cells out, and how wide that is on the screen
+        let front = find(&t, WALL_TAG).pos[0] as f64;
+        close(front, 40.0 * cell, 1e-5, "the light is forty cells out");
+        widths.push(2.0 * front / mpp);
+    }
+    assert!(widths[0] > 20.0 && widths.windows(2).all(|w| w[1] < w[0]) && *widths.last().unwrap() < 1e-10, "the walk shrinks to a point as the view pulls back: {widths:?}");
+    // it is still running under the gap
+    g.step_frames(5);
+    assert_eq!(gap.frames(), 45);
+    let before = gap.frames();
+    for _ in 0..60 {
+        g.advance(1.0 / 60.0);
+    }
+    assert!(gap.frames() > before);
+}
+
+// ---- scenes 11 and 12: the horizon ----
+
+/// The horizon's disc and the dashed circle of its final size, as drawn: their radii.
+fn radii(h: &mut Horizon) -> (f64, f64) {
+    let t = h.tiles(23.7, 0.0, 1.0);
+    let disc = find(&t, HORIZON_TAG).size[0] as f64;
+    let dash = find(&t, FINAL_TAG);
+    (disc, (dash.pos[0] as f64).hypot(dash.pos[1] as f64))
+}
+
+#[test]
+fn horizon_filled_area_is_the_written_fraction() {
     let u = uni();
     let mut h = Horizon::new();
-    assert!(PATCHES >= 1000);
+    h.tiles(23.7, 0.0, 1.0); // on screen: the clock is started
     for f in [0.10, 0.30, 0.50, 0.70, 0.8276, 0.95, 0.99] {
         let n = f * u.n_final();
         h.set_control(frame::age_frames(n, u.n_final()).unwrap());
-        let (lit, dark) = lit_share(&mut h);
-        assert_eq!(lit + dark, PATCHES, "every patch is lit or dark");
+        let (disc, last) = radii(&mut h);
         let want = frame::record_written_fraction(n, u.n_final()).unwrap();
-        // equal patches of equal area: the lit area over the total is the lit count over the count
-        assert!((lit as f64 / PATCHES as f64 - want).abs() <= 1.0 / PATCHES as f64, "n/N = {f}: lit {lit} of {PATCHES}, want share {want}");
+        // the filled disc's share of the dashed circle's area
+        let area = (disc / last).powi(2);
+        assert!((area - want).abs() <= 1e-5, "n/N = {f}: filled share {area}, want {want}");
         // and it is the SQUARE of the horizon's share of its final size, not the share itself
-        assert!((lit as f64 / PATCHES as f64 - f).abs() > 0.01 || (f - f * f).abs() < 0.01, "n/N = {f}");
+        assert!((area - f).abs() > 0.009, "n/N = {f}");
+        assert!(disc < last, "the horizon is inside its final size");
     }
 }
 
 #[test]
-fn plant_a_linear_share_fails_the_lit_area_test() {
-    // the same count of patches lit by n/N in place of (n/N)^2: the area test must catch it
+fn plant_a_linear_share_fails_the_filled_area_test() {
+    // a disc whose AREA grew as n/N in place of (n/N)^2: the area test must catch it
     let u = uni();
-    let f = 0.50;
+    let f: f64 = 0.50;
     let want = frame::record_written_fraction(f * u.n_final(), u.n_final()).unwrap();
-    let lit_linear = (f * PATCHES as f64).round() as usize;
-    assert!((lit_linear as f64 / PATCHES as f64 - want).abs() > 1.0 / PATCHES as f64, "the linear curve would pass the area test");
+    let planted_radius = f.sqrt();
+    assert!((planted_radius.powi(2) - want).abs() > 1e-5, "the linear curve would pass the area test");
 }
 
 #[test]
@@ -321,7 +378,7 @@ fn horizon_now_is_13_80_gyr() {
     assert_eq!(c.value, now, "the horizon opens at now");
     close(Universe::frames_to_gyr(now), 13.80, 5e-3, "now, in billions of years");
     // and the readout beside it says so, from the engine
-    let r = h.readouts(23.9, 1000.0);
+    let r = h.readouts(23.7, 1000.0);
     let age = r.iter().find(|x| x.engine_fn == "frame::age_frames").unwrap();
     close(age.value, now, 1e-12, "the age at now");
     h.set_control(c.stops[2].1);
@@ -331,7 +388,7 @@ fn horizon_now_is_13_80_gyr() {
 #[test]
 fn horizon_numbers_are_the_registrys() {
     let mut h = Horizon::new();
-    let r = h.readouts(23.9, 1000.0);
+    let r = h.readouts(23.7, 1000.0);
     let get = |f: &str| r.iter().find(|x| x.engine_fn == f).unwrap_or_else(|| panic!("no readout from {f}")).value;
     close(get("frame::final_horizon_cells"), 1.026028e61, 1e-6, "N");
     close(get("frame::dark_energy_fraction"), 0.685, 1e-3, "dark energy's share now");
@@ -340,14 +397,14 @@ fn horizon_numbers_are_the_registrys() {
     close(get("Horizon::advance"), s.n_over_n_final, 1e-6, "n / N now");
     // the far end of the slider moves them: a literal in the scene would not
     h.set_control(h.control().unwrap().stops[2].1);
-    let r2 = h.readouts(23.9, 1000.0);
+    let r2 = h.readouts(23.7, 1000.0);
     let share2 = r2.iter().find(|x| x.engine_fn == "frame::dark_energy_fraction").unwrap().value;
     assert!(share2 > 0.95, "far ahead the share is nearly all: {share2}");
     assert!((share2 - get("frame::dark_energy_fraction")).abs() > 0.2);
 }
 
 #[test]
-fn the_two_ends_are_one_cell_and_the_final_horizon_on_one_line_of_decades() {
+fn the_two_ends_are_one_cell_and_the_final_horizon_and_the_walks_circle_is_under_twice_the_skys() {
     let l = standard();
     let z = {
         let i = (0..l.story_len()).find(|&i| l.story_home(i).0 == 12).expect("scene 12 is told");
@@ -372,23 +429,19 @@ fn the_two_ends_are_one_cell_and_the_final_horizon_on_one_line_of_decades() {
     close(by("the lightest neutrino").value, 2.2404, 2e-3, "the lightest neutrino in meV");
     close(by("the horizon now").value, 8.491895e60, 1e-6, "n");
     close(by("the age now").value, 8.075669e60, 1e-6, "age in frames");
-    // the line is drawn in decades: its length is the log of N, the mark for now at the log of n
-    let (lo, now, hi) = Horizon::ends_in_decades();
-    assert_eq!(lo, 0.0);
-    close(hi, 61.0111, 1e-4, "log N");
-    close(now, 60.929, 1e-4, "log n");
+    // the picture: two dashed circles about one centre, the walk's 1.93 times the measured
     let mut h = Horizon::new();
-    let t = h.tiles(24.4, 0.0, 1.0);
-    let m: Vec<_> = t.iter().flat_map(|t| t.marks.iter()).collect();
-    let line = m.iter().find(|x| x.tag == LINE_TAG).expect("the line");
-    close(line.size[0] as f64, hi * 0.22, 1e-5, "the line is log N decades long");
-    let end = m.iter().find(|x| x.tag == MARK_END_TAG).unwrap().pos[0] as f64;
-    let nowm = m.iter().find(|x| x.tag == MARK_NOW_TAG).unwrap().pos[0] as f64;
-    close((end - nowm) / 0.22, hi - now, 1e-3, "the gap between now and the end, in decades");
+    let t = h.tiles(z, 0.0, 1.0);
+    let r = |tag: u32| {
+        let m = find(&t, tag);
+        (m.pos[0] as f64).hypot(m.pos[1] as f64)
+    };
+    close(r(ENGINE_TAG) / r(FINAL_TAG), ratio, 1e-5, "the two circles' radii are in the engine's ratio");
+    close(r(FINAL_TAG) * 1e26, h.final_radius_m(), 1e-5, "the white circle is N cells in radius, in metres");
 }
 
 #[test]
-fn the_horizon_sphere_is_the_final_horizons_size_in_metres() {
+fn the_horizon_circle_is_the_final_horizons_size_in_metres() {
     let h = Horizon::new();
     let r_m = h.final_radius_m();
     close(r_m, uni().n_final() * frame::PLANCK_LENGTH_M, 1e-9, "N cells in metres");
@@ -419,10 +472,9 @@ fn the_summary_rows_are_the_registrys_twenty_one_in_order() {
 #[ignore = "timing: run with --release -- --ignored --nocapture"]
 fn walk_scenes_frame_cost() {
     let mut g = Grid::new();
-    let mut gap = Gap::new();
     let z = story::scene(1).home.0;
     g.step_frames(150);
-    gap.step_frames(150);
+    let mut gap = Gap::above(&g);
     let n = 200;
     let t0 = std::time::Instant::now();
     for _ in 0..n {
@@ -432,7 +484,6 @@ fn walk_scenes_frame_cost() {
     let a = t0.elapsed().as_secs_f64() * 1e3 / n as f64;
     let t0 = std::time::Instant::now();
     for _ in 0..n {
-        gap.advance(1.0 / 60.0);
         std::hint::black_box(gap.tiles(-27.0, 0.0, 1.0));
     }
     let b = t0.elapsed().as_secs_f64() * 1e3 / n as f64;

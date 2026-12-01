@@ -30,6 +30,8 @@ pub const SWITCH: u32 = NAV + 13;
 pub struct Geometry {
     pub ring: [f32; 3],
     pub slider: [f32; 3],
+    /// The whole control's panel: left, top, right, bottom.
+    pub panel: [f32; 4],
 }
 
 impl Geometry {
@@ -152,7 +154,7 @@ pub fn build(text: &mut dyn Text, width: f32, height: f32, dpr: f32, z: f64, yaw
     key(&mut ui, kx, y, k, "+", ZOOM_IN, false);
     let tile = Tile { id: 9998, origin: [0.0; 3], version: 1, layer: 251, screen: true, params: PARAMS_NEUTRAL, marks: std::mem::take(&mut ui.marks) };
     let needle = Tile { id: 9997, origin: [0.0; 3], version: 1, layer: 252, screen: true, params: PARAMS_NEUTRAL, marks: over };
-    (vec![tile, needle], Geometry { ring: [ring_c[0], ring_c[1], rr], slider: [sx, top, bottom] })
+    (vec![tile, needle], Geometry { ring: [ring_c[0], ring_c[1], rr], slider: [sx, top, bottom], panel: [x0, y0, x0 + w, y0 + h] })
 }
 
 #[cfg(test)]

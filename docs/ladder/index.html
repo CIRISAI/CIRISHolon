@@ -204,7 +204,7 @@
       const railEl = document.getElementById("rail"), railBody = document.getElementById("rail-body"), railFill = document.getElementById("rail-fill");
       const sceneName = (i) => { const t = str(w.hl_story_name(i)); return t.charAt(0).toUpperCase() + t.slice(1); };
       const sentence = (i, t) => str(w.hl_story_sentence(i, w.hl_story_beat(i, t)));
-      const railGo = (i) => { rail.i = Math.max(0, Math.min(N - 1, i)); rail.t = 0; rail.arrived = false; const h = home(rail.i); target = w.hl_clamp_z(w.hl_story_zoom(rail.i, 0)); rail.aim = h; w.hl_pan_reset(); railDraw(); };
+      const railGo = (i) => { rail.i = Math.max(0, Math.min(N - 1, i)); rail.t = 0; rail.arrived = false; w.hl_story_begin(rail.i); const h = home(rail.i); target = w.hl_clamp_z(w.hl_story_zoom(rail.i, 0)); rail.aim = h; w.hl_pan_reset(); railDraw(); };
       const railDraw = () => {
         railEl.className = !rail.on ? "free" : rail.done ? "told" : rail.paused ? "paused" : "";
         // the engine's own overlay: never its caption panel on this page, and its navigation

@@ -142,7 +142,11 @@ fn the_ground_and_the_drop_are_at_true_size_and_show_one_drop() {
     let um = all.iter().filter(|m| m.kind == Kind::Disc && m.pos[2] < -1500.0).count();
     assert_eq!(cm, um);
     // far out the blades and grit are not built
-    assert!(marks(&mut g, 1.9, 0.0).len() < 600);
+    assert!(!marks(&mut g, 1.9, 0.0).iter().any(|m| matches!(m.kind, Kind::Line | Kind::Disc)));
+    // the paving has no edge: 80 m of view is slabs gathered four by four, and no slab is drawn finer than a pixel can show
+    let far = marks(&mut g, 1.9, 0.0);
+    assert!(far.iter().any(|m| m.kind == Kind::Box && (m.size[0] - 4.0 * ground::SLAB_PITCH).abs() < 1e-3), "16 slabs as one square");
+    assert!(far.len() < 2 * 20_000 + 2_200, "{} marks", far.len());
     // a slab is 40 cm and a blade under 11 cm tall
     assert!(marks(&mut g, 0.5, 0.0).iter().any(|m| m.kind == Kind::Box && (m.size[0] - (ground::SLAB_PITCH - ground::JOINT)).abs() < 1e-4));
     assert!(marks(&mut g, 0.5, 0.0).iter().filter(|m| m.kind == Kind::Line).all(|m| (m.aux[2] - m.pos[2]).abs() < 11.0));
@@ -181,9 +185,13 @@ fn water_is_rigid_molecules_at_the_liquids_density() {
     assert!(!marks(&mut w, -7.6, NOW).iter().any(stick), "none when far");
     // nothing above the surface but that hydrogen's neighbours' atoms: the vapour is empty
     assert!(all.iter().filter(|m| m.kind == Kind::Sphere).all(|m| m.pos[2] < 2.5));
-    // close in, only the near molecules are drawn; further out, all of them
-    assert_eq!(marks(&mut w, -8.95, NOW).iter().filter(|m| m.kind == Kind::Sphere).count(), 900);
-    assert_eq!(marks(&mut w, -8.0, NOW).iter().filter(|m| m.kind == Kind::Sphere && m.size[0] == water::R_O).count(), w.molecules());
+    // the patch's own tiles hold each of its molecules at most once (those of it the view shows), the
+    // nearest 300 always; and the liquid goes on beyond the patch, in tiles of their own
+    let own = |w: &mut Water, zv: f64| w.tiles(zv - VIEW_DECADES, NOW, 1.0).into_iter().filter(|t| t.id < 1000).flat_map(|t| t.marks).filter(|m| m.kind == Kind::Sphere && m.size[0] == water::R_O).count();
+    assert!(own(&mut w, -8.95) >= 300 && own(&mut w, -8.95) <= w.molecules());
+    assert_eq!(own(&mut w, -8.0), w.molecules());
+    let beyond = |w: &mut Water, zv: f64| w.tiles(zv - VIEW_DECADES, NOW, 1.0).into_iter().filter(|t| t.id >= 1000).map(|t| t.marks.len()).sum::<usize>();
+    assert!(beyond(&mut w, -8.0) > 0 && beyond(&mut w, -8.0) <= 60_000, "{}", beyond(&mut w, -8.0));
 }
 
 #[test]
@@ -417,7 +425,10 @@ fn building_every_rung_and_drawing_a_frame_of_each_is_fast() {
 #[test]
 fn what_a_rung_draws_at_a_zoom_does_not_depend_on_the_windows_size() {
     // z is metres per device pixel: a phone and a large screen at one z are handed the same
-    // marks (a scene is never told the window's size), and only the camera differs
+    // marks, and only the camera differs. The exception is a CONTINUOUS MEDIUM (liquid water, the
+    // ground): it has no edge, so it is told the window and draws what the window shows
+    // (`crate::view`; `tests/tiling.rs` measures that it fills both windows).
+    let media = ["liquid water, molecule by molecule", "the ground underfoot"];
     let band = Band { z_lo: -1.0, z_hi: 4.2, clamp: false };
     let (mut small, mut large) = (Ladder::new(inward(), band), Ladder::new(inward(), band));
     for k in 0..=37 {
@@ -428,7 +439,11 @@ fn what_a_rung_draws_at_a_zoom_does_not_depend_on_the_windows_size() {
         for (p, q) in a.iter().zip(&b) {
             assert_eq!((p.rung, p.weight), (q.rung, q.weight));
             let world = |f: &holon_draw::Frame| f.batches.iter().filter(|b| !b.screen).map(|b| (b.tile, b.kind, b.coarse, b.bytes.clone(), b.params)).collect::<Vec<_>>();
-            assert!(world(&p.frame) == world(&q.frame), "z = {z}, rung {}", small.rungs[p.rung].name);
+            if media.contains(&small.rungs[p.rung].name) {
+                assert!(!world(&p.frame).is_empty() && !world(&q.frame).is_empty(), "z = {z}, rung {}", small.rungs[p.rung].name);
+            } else {
+                assert!(world(&p.frame) == world(&q.frame), "z = {z}, rung {}", small.rungs[p.rung].name);
+            }
         }
     }
 }
@@ -485,25 +500,26 @@ fn water_far_from_the_eye_is_drawn_on_the_cheap_mesh_and_near_it_on_the_full_one
         // what is left coarse is within the pixel the allocator was given
         assert!(p.frame.remainder_px <= 1.0);
         assert!(drawn <= fine);
-        // nothing is dropped but the probes: every ball is in the frame
+        // the nearest 300 molecules are in the frame as balls while a ball is 6 pixels and more (a spacing of 20: z under -10.8)
         let balls: u32 = p.frame.batches.iter().filter(|b| b.kind == Kind::Sphere).map(|b| b.count).sum();
-        assert!(balls == 900 || balls == 3 * 1083, "{balls}");
-        seen.push((z, drawn, fine, p.frame.fine, p.frame.coarse));
+        assert!(balls >= 900 || z > -10.85, "{balls}");
+        // the moving tiles' balls (the nearest), and every ball of the frame: any on the cheap mesh?
+        let near_coarse = p.frame.batches.iter().any(|b| b.kind == Kind::Sphere && (10..20).contains(&b.tile) && b.coarse);
+        let all_coarse = p.frame.batches.iter().filter(|b| b.kind == Kind::Sphere).all(|b| b.coarse);
+        seen.push((z, drawn, fine, near_coarse, all_coarse));
     }
-    // closest in, everything drawn is near and on the full mesh
-    assert_eq!(seen[0].4, 0);
-    // by the time the whole patch is in view every molecule tile is coarse (the one fine
-    // tile is the floor, which has no detail) and the frame is a seventh of the triangles
+    // closest in, the near molecules are on the full mesh
+    assert!(!seen[0].3);
+    // by the time the whole patch is in view every ball is on the cheap one
     let wide = seen.last().unwrap();
-    assert_eq!(wide.3, 1);
-    assert!(wide.1 * 6 < wide.2, "{wide:?}");
-    // never more than 0.9 million triangles
-    assert!(seen.iter().all(|s| s.1 < 900_000), "{seen:?}");
-    // on a phone the choices are the same: the camera's distance is set by z alone
+    assert!(wide.4, "{wide:?}");
+    // never more than 4 million triangles, with the liquid drawn to the window's edge
+    assert!(seen.iter().all(|s| s.1 < 4_000_000), "{seen:?}");
+    // on a phone what is left coarse is within the pixel too
     let mut phone = Ladder::new(inward(), band);
-    for (z, _, _, fine, coarse) in &seen {
+    for (z, ..) in &seen {
         let passes = phone.passes(*z, 0.8, 0.42, 390.0, 844.0, 3.0, NOW);
         let p = passes.iter().find(|p| p.rung == water).unwrap();
-        assert_eq!((p.frame.fine, p.frame.coarse), (*fine, *coarse), "z = {z}");
+        assert!(p.frame.remainder_px <= 1.0, "z = {z}");
     }
 }

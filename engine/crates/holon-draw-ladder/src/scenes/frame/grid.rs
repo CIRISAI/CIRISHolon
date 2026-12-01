@@ -22,6 +22,7 @@
 //! be seen, and the sentence says so.
 use crate::scenes::micro::{faded, tile};
 use crate::story::{self, Chip, Control};
+use crate::view::View;
 use crate::{CoordinationPhase, Scene};
 use holon_closure::frame::PLANCK_LENGTH_M;
 use holon_draw::ladder::Status;
@@ -101,7 +102,7 @@ impl Scene for Grid {
         CoordinationPhase::PhaseI
     }
     fn source(&self) -> &'static str {
-        "A diagram, not a photograph: nothing this small can be seen. The grid is the frame's own arithmetic (holon-closure, frame.rs): one cell is the Planck length, 1.6e-35 m, and one frame is the Planck time, 5.4e-44 s; light moves one cell per frame, so a wall that never turns steps one cell every frame and its world line is a straight diagonal. The rows below the wall are the frames already taken, stacked and never edited. The constants are CODATA 2018 values typed from memory of the tables and held only by the module's own consistency tests. That space is a grid of cells and time a count of frames is the project's reading (STANCE.md statement 10), not a measurement; Feynman, Jacobson and Schulman, and D'Ariano and Perinotti walked on such grids first."
+        "A diagram, not a photograph: nothing this small can be seen. The grid is the frame's own arithmetic (holon-closure, frame.rs): one cell is the Planck length, 1.6e-35 m, and one frame is the Planck time, 5.4e-44 s; light moves one cell per frame, so a wall that never turns steps one cell every frame and its world line is a straight diagonal. The rows below the wall are the frames already taken, stacked and never edited; the fainter rows above it are frames not yet taken, and the cells run on to the edge of the view every way. The constants are CODATA 2018 values typed from memory of the tables and held only by the module's own consistency tests. That space is a grid of cells and time a count of frames is the project's reading (STANCE.md statement 10), not a measurement; Feynman, Jacobson and Schulman, and D'Ariano and Perinotti walked on such grids first."
     }
     fn span(&self) -> (f64, f64) {
         (-38.0, super::GRID_TOP)
@@ -131,36 +132,59 @@ impl Scene for Grid {
             self.owed = (self.owed - 1.0).min(0.99);
         }
     }
-    fn tiles(&mut self, z: f64, _clock: f64, alpha: f64) -> Vec<Tile> {
+    fn tiles(&mut self, z: f64, clock: f64, alpha: f64) -> Vec<Tile> {
+        // seen flat on, as scene 1 opens
+        let home = story::scene(1).home;
+        self.tiles_in(z, clock, alpha, &View::posed(z, GRID_UNIT, home.1, home.2))
+    }
+    fn tiles_in(&mut self, z: f64, _clock: f64, alpha: f64, view: &View) -> Vec<Tile> {
         let mpp = 10f64.powf(z - GRID_UNIT as f64); // units per device pixel
         let cell = cell_units();
         let ppc = cell / mpp; // device pixels per cell
         let k = self.k as f64;
         let c = cell as f32;
         let dz = |layer: f64| (layer * 0.3 * mpp) as f32;
-        // how far the view reaches, in cells, capped so a coarse zoom draws a bounded picture
-        let hw = ((1500.0 * mpp / cell).ceil()).clamp(2.0, 110.0) as i64;
-        let rows_visible = ((900.0 * mpp / cell).ceil()).clamp(1.0, 90.0) as u64;
-        let rows = self.k.min(rows_visible); // the record below the present row
+        // how far the window reaches over the sheet (four thousand pixels of it at the most): the
+        // record is drawn as deep as that, or as deep as it is
+        let seen = view.region(0.0, 8.0, 4000.0 * mpp);
+        let rows_visible = if seen.empty { (900.0 * mpp / cell).ceil().clamp(1.0, 90.0) } else { (-seen.lo[1] / cell).ceil().clamp(1.0, 1.0e7) };
+        let rows = self.k.min(rows_visible as u64); // the record below the present row
         let mut m: Vec<Instance> = Vec::new();
 
-        // the grid, once a cell is wide enough to see; it fades in over a decade of width
+        // THE GRID, over all the window shows, once a cell is wide enough to see; it fades in over
+        // a decade of width. Space has no edge and neither has the count of frames: the cells run
+        // on to the window's edge every way. The present row and the rows below it (the frames
+        // taken) are drawn in full; the rows above it, frames not yet taken, at half that.
         let fade = ((ppc - 2.5) / 3.5).clamp(0.0, 1.0);
-        if fade > 0.0 {
+        let lines = view.region(0.0, 8.0, view.reach(0.0, cell, 1.0).min(4000.0 * mpp));
+        if fade > 0.0 && !lines.empty {
             let col = [GREEN[0], GREEN[1], GREEN[2], (70.0 * fade) as u8];
-            let (top, bottom) = (0.5 * c, -((rows as f32) + 0.5) * c);
-            for j in -hw..=hw {
-                let x = (j as f32 + 0.5) * c;
-                m.push(line([x, top, 0.0], [x, bottom, 0.0], 0.04 * c, col));
+            let dim = [GREEN[0], GREEN[1], GREEN[2], (35.0 * fade) as u8];
+            let now = 0.5 * cell; // the top of the present row
+            // at most 1600 lines each way, about the point looked at
+            let span = |lo: f64, hi: f64, mid: f64| ((lo / cell - 0.5).floor().max(mid - 800.0) as i64, (hi / cell - 0.5).ceil().min(mid + 800.0) as i64);
+            let (j0, j1) = span(lines.lo[0], lines.hi[0], (view.focus[0] / cell).round());
+            let (bottom, top) = (lines.lo[1] as f32, lines.hi[1] as f32);
+            for j in j0..=j1 {
+                let x = ((j as f64 + 0.5) * cell) as f32;
+                if (bottom as f64) < now {
+                    m.push(line([x, top.min(now as f32), 0.0], [x, bottom, 0.0], 0.04 * c, col));
+                }
+                if (top as f64) > now {
+                    m.push(line([x, top, 0.0], [x, bottom.max(now as f32), 0.0], 0.04 * c, dim));
+                }
             }
-            for r in 0..=(rows + 1) {
-                let y = (0.5 - r as f32) * c;
-                m.push(line([-(hw as f32 + 0.5) * c, y, 0.0], [(hw as f32 + 0.5) * c, y, 0.0], 0.04 * c, col));
+            // the line at y = (0.5 - r) cells is the top of row r: row 0 is now, rows above it are r < 0
+            let (r0, r1) = span(-lines.hi[1], -lines.lo[1], -(view.focus[1] / cell).round());
+            let (left, right) = (lines.lo[0] as f32, lines.hi[0] as f32);
+            for r in r0..=r1 + 1 {
+                let y = ((0.5 - r as f64) * cell) as f32;
+                m.push(line([left, y, 0.0], [right, y, 0.0], 0.04 * c, if r >= 0 { col } else { dim }));
             }
         }
         // the frames already taken: where the wall was, one cell and one row back each time
         if ppc >= 1.0 {
-            for r in 1..=rows {
+            for r in 1..=rows.min(1500) {
                 let p = [-(r as f32) * c, -(r as f32) * c, dz(1.0)];
                 m.push(Instance::new(Kind::Quad, p, [c, c, 0.0]).colour([AMBER[0], AMBER[1], AMBER[2], 110]));
             }

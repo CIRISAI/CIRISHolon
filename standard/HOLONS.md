@@ -13,18 +13,18 @@
 | `ladder.baryon` | below the nucleus: a baryon on a chain | simulated | rung | computed | ladder.sea (shared_edge) | picture: holon_draw (1 px) | none | holds | `d5713843271c6fc7…` |
 | `ladder.cosmic_web` | the cosmic web | illustration | rung | generated | ladder.local_group (shared_edge) | picture: holon_draw (1 px) | none | holds | `f0c465f9a15d8dc1…` |
 | `ladder.counted_gap` | the counted gap | illustration | rung | static | ladder.one_cell (shared_edge) | picture: holon_draw (1 px) | none | holds | `03eb288ea09542b1…` |
-| `ladder.drop` | a drop of water | illustration | rung | generated | ladder.water (shared_edge) | picture: holon_draw (1 px) | none | holds | `a273abb52ca533b6…` |
-| `ladder.earth_moon` | the Earth and the Moon | catalogue | input | computed | ladder.ground (context) | picture: holon_draw (1 px) | none | holds | `d982fbd834890b4b…` |
-| `ladder.ground` | the ground underfoot | illustration | rung | generated | ladder.drop (shared_edge) | picture: holon_draw (1 px) | none | holds | `c5c4d3628958f81f…` |
+| `ladder.drop` | a drop of water | illustration | rung | generated | ladder.water (shared_edge) | picture: holon_draw (1 px) | none | holds | `766b56ba7170e94f…` |
+| `ladder.earth_moon` | the Earth and the Moon | catalogue | input | computed | ladder.ground (context) | picture: holon_draw (1 px) | none | holds | `a779a3793a4f004d…` |
+| `ladder.ground` | the ground underfoot | illustration | rung | generated | ladder.drop (shared_edge) | picture: holon_draw (1 px) | none | holds | `f78745bd8133b37b…` |
 | `ladder.horizon` | the horizon | simulated | rung | computed | ladder.cosmic_web (shared_edge) | picture: holon_draw (1 px) | none | holds | `409728afe91186a1…` |
 | `ladder.local_group` | the Local Group | illustration; parts: places catalogue | rung | generated | ladder.milky_way (shared_edge) | picture: holon_draw (1 px) | none | holds | `6b99434088892dc9…` |
 | `ladder.milky_way` | the Milky Way | illustration | rung | generated | ladder.neighbourhood (shared_edge) | picture: holon_draw (1 px) | none | holds | `9c42bdea8024e890…` |
 | `ladder.neighbourhood` | the solar neighbourhood | catalogue; parts: oort_cloud illustration | input | static | ladder.solar_system (shared_edge) | picture: holon_draw (1 px) | none | holds | `e4e6164563602180…` |
 | `ladder.nucleus` | inside the atom: the nucleus | declared; parts: cloud catalogue | input | declared | ladder.baryon (context); depicts tiers.nucleus | picture: holon_draw (1 px) | none | holds | `aebf5bb55d1fcae7…` |
-| `ladder.one_cell` | one cell, one frame | declared | rung | computed | nothing | picture: holon_draw (1 px) | none | holds | `678defd56928c904…` |
+| `ladder.one_cell` | one cell, one frame | declared | rung | computed | nothing | picture: holon_draw (1 px) | none | holds | `4864d9bb12f21e08…` |
 | `ladder.sea` | the gauge vacuum: the sea | simulated | rung | computed | ladder.counted_gap (theory_change) | picture: holon_draw (1 px) | none | holds | `7a1e782473026ad2…` |
 | `ladder.solar_system` | the solar system | catalogue; parts: kuiper_belt illustration | input | computed | ladder.earth_moon (shared_edge) | picture: holon_draw (1 px) | none | holds | `3ff919de07e664ae…` |
-| `ladder.water` | liquid water, molecule by molecule | illustration | rung | generated | ladder.atoms (context); depicts tiers.molecule | picture: holon_draw (1 px) | none | holds | `882391f5d4eaa462…` |
+| `ladder.water` | liquid water, molecule by molecule | illustration | rung | generated | ladder.atoms (context); depicts tiers.molecule | picture: holon_draw (1 px) | none | holds | `25a7634a707d8743…` |
 | `qvm.bit_planes` | classical bit-planes | declared | recorded | declared | nothing | none | none | holds | `bd56306bfc867506…` |
 | `qvm.dense` | the dense statevector | declared | recorded | declared | nothing | none | none | holds | `eb96444885ba8321…` |
 | `qvm.dispatch` | the dispatch | measured | recorded | measured | qvm.bit_planes (context), qvm.tableau (context), qvm.rank_sum (context), qvm.mps (context), qvm.dense (context) | none | none | holds | `7f75858157308630…` |

@@ -15,8 +15,10 @@ pub mod abi;
 pub mod nav;
 pub mod scenes;
 pub mod story;
+pub mod view;
 
 pub use story::{Chip, Control, Readout};
+pub use view::View;
 
 /// The three proved coordination phases of `lean/CIRISHolon/Object.lean` (`Factors` / `Carried`),
 /// plus the open cosmological wager at the top of the ladder.
@@ -87,6 +89,15 @@ pub trait Scene {
     /// the host's time in seconds; `alpha` is the cross-fade weight, already applied by the
     /// ladder through each tile's settings, given in case a scene wants to skip detail.
     fn tiles(&mut self, z: f64, clock: f64, alpha: f64) -> Vec<Tile>;
+    /// The scene's tiles as seen through `view` (the eye, the screen's axes and the window, in
+    /// the scene's unit). A scene that is a CONTINUOUS MEDIUM (a grid, a liquid, paving, the sea)
+    /// repeats at its true spacing over all the view shows and so builds from this; a scene that
+    /// is a body or a diagram about its own origin needs only `z`, and this is its `tiles`.
+    /// The ladder always draws through here.
+    fn tiles_in(&mut self, z: f64, clock: f64, alpha: f64, view: &View) -> Vec<Tile> {
+        let _ = view;
+        self.tiles(z, clock, alpha)
+    }
 
     // ---- the story of the frame (stage 1; `story.rs`) ----
 
@@ -319,11 +330,14 @@ impl Ladder {
                 Some(_) => hosted_camera(&r, z, pan, yaw, pitch, std::f64::consts::FRAC_PI_4, width, height, self.eye_factor(i, z)),
                 None => rung_camera(&r, z, pan, yaw, pitch, std::f64::consts::FRAC_PI_4, width, height),
             };
-            let mut tiles = self.scenes[i].tiles(z, clock, weight);
+            // the scene is told what it is seen through, so a medium can fill the window
+            let far = if self.host.is_some() { self.eye_factor(i, z) } else { 1.0 };
+            let mut view = View::new(pan, yaw, pitch, width, height, 10f64.powf(z - r.unit as f64), dpr, far);
+            view.hosted = self.host.is_some() || self.band.z_hi > self.band.z_lo;
+            let mut tiles = self.scenes[i].tiles_in(z, clock, weight, &view);
             for t in tiles.iter_mut() {
                 t.params[PARAM_DIM + 3] *= weight as f32;
             }
-            let _ = dpr;
             // the pixel is the acuity: a tile whose detail spans under a pixel is drawn coarse
             let frame = DrawScene { tiles, modal: None }.frame(&cam, 1, &Acuity { eps_px: 1.0 }, u64::MAX).unwrap_or(Frame::default());
             out.push(Pass { rung: i, weight, camera: cam, frame });

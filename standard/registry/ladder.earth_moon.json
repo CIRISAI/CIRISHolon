@@ -2,7 +2,7 @@
   "spec": "ciris/holon-decl/0",
   "id": "ladder.earth_moon",
   "name": "the Earth and the Moon",
-  "plain": "The Earth at its mean radius (6371 km) with day and night from the Sun's place now (the Astronomical Almanac's low-precision formula, good to 0.01 degrees); the Moon at its mean radius (1737 km) and mean distance (384,400 km) on an orbit tilted 5.1 degrees, placed to about 0.3 degrees and never drawn under 3 pixels, its night side at three tenths of full light so that it can be found; a ring marks the Earth once it is a speck. No land, cloud or ice is drawn.",
+  "plain": "The Earth at its mean radius (6371 km) with day and night from the Sun's place now (the Astronomical Almanac's low-precision formula, good to 0.01 degrees); the Moon at its mean radius (1737 km) and mean distance (384,400 km) on an orbit tilted 5.1 degrees, placed to about 0.3 degrees and never drawn under 3 pixels, its night side at three tenths of full light so that it can be found; a ring marks the Earth once it is a speck. No land, cloud or ice is drawn. Closer than 10 km to the pixel the view comes down onto the sea under its middle, ruled with parallels and meridians from ten degrees to one second of arc (31 m).",
   "status": "catalogue",
   "standing": "input",
   "carrier": {

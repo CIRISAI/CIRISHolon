@@ -1153,18 +1153,28 @@ impl SpeciesSim {
                 Ensemble::Nvt { target_k, tau_fs } => self.berendsen_t(dt_fs, target_k, tau_fs),
                 Ensemble::Npt { target_k, tau_fs, target_atm, tau_p_fs, beta_per_gpa } => {
                     self.berendsen_t(dt_fs, target_k, tau_fs);
-                    let dp_gpa = (target_atm - self.pressure_atm()) * 101_325.0 * 1e-9;
-                    let mu = (1.0 - dt_fs / tau_p_fs * beta_per_gpa * dp_gpa).clamp(0.99, 1.01).cbrt();
-                    self.box_ang *= mu;
-                    for i in 0..self.n {
-                        self.x[i] *= mu;
-                        self.y[i] *= mu;
-                        self.z[i] *= mu;
-                    }
-                    self.try_compute_forces()?;
+                    self.berendsen_p(dt_fs, target_atm, tau_p_fs, beta_per_gpa)?;
+                }
+                Ensemble::Nph { target_atm, tau_p_fs, beta_per_gpa } => {
+                    self.berendsen_p(dt_fs, target_atm, tau_p_fs, beta_per_gpa)?;
                 }
             }
         }
+        Ok(())
+    }
+
+    /// The Berendsen barostat step shared by `Npt` and `Nph`: scale the box and every
+    /// coordinate by mu from the virial pressure, then recompute forces.
+    fn berendsen_p(&mut self, dt_fs: f64, target_atm: f64, tau_p_fs: f64, beta_per_gpa: f64) -> Result<(), Refusal> {
+        let dp_gpa = (target_atm - self.pressure_atm()) * 101_325.0 * 1e-9;
+        let mu = (1.0 - dt_fs / tau_p_fs * beta_per_gpa * dp_gpa).clamp(0.99, 1.01).cbrt();
+        self.box_ang *= mu;
+        for i in 0..self.n {
+            self.x[i] *= mu;
+            self.y[i] *= mu;
+            self.z[i] *= mu;
+        }
+        self.try_compute_forces()?;
         Ok(())
     }
 
@@ -1187,6 +1197,9 @@ pub enum Ensemble {
     /// Berendsen thermostat (`target_k`, `tau_fs`) and barostat (`target_atm`, `tau_p_fs`,
     /// `beta_per_gpa`).
     Npt { target_k: f64, tau_fs: f64, target_atm: f64, tau_p_fs: f64, beta_per_gpa: f64 },
+    /// The barostat of `Npt` without the thermostat: constant enthalpy and pressure. Direct
+    /// melting coexistence relaxes to the melting temperature in this ensemble.
+    Nph { target_atm: f64, tau_p_fs: f64, beta_per_gpa: f64 },
 }
 
 #[cfg(test)]

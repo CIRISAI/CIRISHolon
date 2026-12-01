@@ -12,7 +12,7 @@ use holon_matter::md::{Ensemble, Potential, SpeciesSim};
 const AG: f64 = 107.8682;
 
 fn silver(seed: u64) -> SpeciesSim {
-    let mut s = SpeciesSim::fcc(Potential::sc_silver(), AG, 4, 4.09, 300.0, seed).unwrap();
+    let mut s = SpeciesSim::fcc(Potential::sc_silver(), AG, 5, 4.09, 300.0, seed).unwrap();
     s.step(5.0, 600, Ensemble::Npt { target_k: 300.0, tau_fs: 100.0, target_atm: 1.0, tau_p_fs: 1000.0, beta_per_gpa: 0.01 }).unwrap();
     s
 }
@@ -32,7 +32,7 @@ fn nph_with_an_enormous_barostat_time_is_nve() {
 /// A real barostat holds the mean pressure at its target and the enthalpy E + P0 V of the
 /// system constant to well under kT per atom (the barostat does work (P - P0) dV, second
 /// order). Stakes fixed before the first run: |mean P - 1 atm| < 2000 atm over 2000 steps of
-/// a 256-atom crystal, and max |H - H0| / N < 1e-3 eV (kT at 300 K is 0.026 eV).
+/// a 500-atom crystal, and max |H - H0| / N < 1e-3 eV (kT at 300 K is 0.026 eV).
 #[test]
 fn nph_holds_the_pressure_and_the_enthalpy() {
     let mut s = silver(6);

@@ -4,7 +4,7 @@
 //!
 //! Space runs across, frames run up, and the frames already taken stack below the present one
 //! (the Record: appended, never edited). A thing sits in cell zero and the engine's own walk
-//! ([`super::walk::Walk`]) runs on the grid: in each frame the thing travels one cell, right or
+//! ([`holon_closure::walk::Walk`]) runs on the grid: in each frame the thing travels one cell, right or
 //! left, and is then read by the coin, so its amplitude spreads through the light cone, never
 //! one cell past it, and the interference builds. Every cell of every row is drawn at the density
 //! the walk computed there, amber for the share that is moving right and green for the share
@@ -26,7 +26,7 @@
 //!
 //! A DIAGRAM of a computed walk: flat marks in their exact colour, a glow made of two lines.
 //! Nothing this small can be seen, and the sentence says so.
-use super::walk::{CountedWalk, Walk, BINS, COIN_A, HALF_WIDTH};
+use holon_closure::walk::{CountedWalk, Walk, BINS, COIN_A, HALF_WIDTH};
 use crate::scenes::micro::{faded, tile};
 use crate::story::{self, Chip, Control};
 use crate::view::View;
@@ -131,7 +131,7 @@ impl Scene for Grid {
         CoordinationPhase::PhaseI
     }
     fn source(&self) -> &'static str {
-        "Computed live, drawn as a diagram: nothing this small can be seen. The grid is the frame's own arithmetic (holon-closure, frame.rs): one cell is the Planck length, 1.6e-35 m, and one frame is the Planck time, 5.4e-44 s. A thing in cell zero walks the grid: each frame it travels one cell, right or left, and is then read by a fixed coin (the discrete-time Dirac walk of D'Ariano and Perinotti; the Hadamard walk of Aharonov, Davidovich and Zagury; Feynman, and Jacobson and Schulman, walked such grids first). The engine computes every cell's amplitude at every frame, in this crate (scenes/frame/walk.rs), and holds its total at one and its spread to Konno's law in its tests; the amber and green are the density moving right and left, and the straight edges are light, one cell per frame. The rows below the present are the frames already taken, stacked and never edited; the fainter rows above are frames not yet taken. The constants are CODATA 2018 values typed from memory of the tables and held only by the module's own consistency tests. That space is a grid of cells and time a count of frames is the project's reading (STANCE.md statement 10), not a measurement."
+        "Computed live, drawn as a diagram: nothing this small can be seen. The grid is the frame's own arithmetic (holon-closure, frame.rs): one cell is the Planck length, 1.6e-35 m, and one frame is the Planck time, 5.4e-44 s. A thing in cell zero walks the grid: each frame it travels one cell, right or left, and is then read by a fixed coin (the discrete-time Dirac walk of D'Ariano and Perinotti; the Hadamard walk of Aharonov, Davidovich and Zagury; Feynman, and Jacobson and Schulman, walked such grids first). The engine computes every cell's amplitude at every frame, in holon-closure (walk.rs), and holds its total at one and its spread to Konno's law in its tests; the amber and green are the density moving right and left, and the straight edges are light, one cell per frame. The rows below the present are the frames already taken, stacked and never edited; the fainter rows above are frames not yet taken. The constants are CODATA 2018 values typed from memory of the tables and held only by the module's own consistency tests. That space is a grid of cells and time a count of frames is the project's reading (STANCE.md statement 10), not a measurement."
     }
     fn span(&self) -> (f64, f64) {
         (-38.0, super::GRID_TOP)
@@ -343,7 +343,7 @@ impl Scene for Gap {
         Status::Simulated
     }
     fn source(&self) -> &'static str {
-        "Computed live, drawn as a diagram: nothing on this record is worked out between one cell and the first rung that is (the one-space-dimension chain, at about 1e-18 m) except the walk of the rung below, which keeps running here and is counted in powers of ten of frames. Each row is the walk's density at the frame count the row stands for, across the fraction of the way to the edge of the light cone (the edge is the same at every count, one cell per frame), in amber for the share moving right and green for the share moving left; the tick on each power of ten is at that count, and the bright line is the count now, 12 frames a second of the visitor's time. The engine computes every row in this crate (scenes/frame/walk.rs) and the counts in cells and in frames (holon-closure, frame::cells and frame::frames). Nothing is drawn of the vacuum between that the record does not have. Where the first horizon's scene lands it will take part of this stretch."
+        "Computed live, drawn as a diagram: nothing on this record is worked out between one cell and the first rung that is (the one-space-dimension chain, at about 1e-18 m) except the walk of the rung below, which keeps running here and is counted in powers of ten of frames. Each row is the walk's density at the frame count the row stands for, across the fraction of the way to the edge of the light cone (the edge is the same at every count, one cell per frame), in amber for the share moving right and green for the share moving left; the tick on each power of ten is at that count, and the bright line is the count now, 12 frames a second of the visitor's time. The engine computes every row in holon-closure (walk.rs) and the counts in cells and in frames (holon-closure, frame::cells and frame::frames). Nothing is drawn of the vacuum between that the record does not have. Where the first horizon's scene lands it will take part of this stretch."
     }
     fn span(&self) -> (f64, f64) {
         (super::GRID_TOP, super::GAP_TOP)

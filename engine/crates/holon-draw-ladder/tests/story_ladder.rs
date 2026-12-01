@@ -184,7 +184,7 @@ fn grid_cells_are_drawn_at_the_densities_the_walk_computed() {
     let row: Vec<_> = t[0].marks.iter().filter(|m| m.kind == holon_draw::Kind::Quad && m.pos[1] == 0.0 && m.tag == 0 && (m.size[0] as f64) < cell).collect();
     assert!(row.len() > 10, "{} cells lit in the present row", row.len());
     // the present row is the frame before the one arriving: the walk's second newest row
-    let half = holon_draw_ladder::scenes::frame::walk::HALF_WIDTH as i64;
+    let half = holon_closure::walk::HALF_WIDTH as i64;
     let now = g.walk().row(1).expect("the frame on the screen");
     let mut by_j: Vec<(i64, u8)> = row.iter().map(|m| ((m.pos[0] as f64 / cell).round() as i64, m.rgba[3])).collect();
     by_j.sort();
@@ -267,7 +267,7 @@ fn the_counted_gap_climbs_every_half_second_and_only_while_seen() {
     }
     assert!(counts.windows(2).all(|w| w[1] > w[0]), "the count climbs through every half second: {counts:?}");
     // the walk under the picture is the walk of scene 1: one cell a frame, norm one
-    assert!(g.frames() < holon_draw_ladder::scenes::frame::walk::HALF_WIDTH as u64);
+    assert!(g.frames() < holon_closure::walk::HALF_WIDTH as u64);
 }
 
 // ---- scenes 10 and 11: the horizon ----

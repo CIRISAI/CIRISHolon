@@ -172,7 +172,7 @@ pub static SCENES: [StoryScene; 12] = [
         control: Some("Slower or faster"),
         fine: &[
             "THE PROJECT'S READING. One frame is the Planck time and one cell the Planck length. Walks on such a grid: Feynman; Jacobson and Schulman; D'Ariano and Perinotti.",
-            "COMPUTED AS YOU WATCH. A thing in cell zero walks the grid: each frame it travels one cell, right or left, then a fixed coin reads it (the discrete-time Dirac walk, `scenes/frame/walk.rs`). Every cell's density on the page is the engine's, its total stays one, and none of it is ever more than one cell per frame from where it began. Amber is the share moving right, green the share moving left.",
+            "COMPUTED AS YOU WATCH. A thing in cell zero walks the grid: each frame it travels one cell, right or left, then a fixed coin reads it (the discrete-time Dirac walk, `holon_closure::walk`). Every cell's density on the page is the engine's, its total stays one, and none of it is ever more than one cell per frame from where it began. Amber is the share moving right, green the share moving left.",
             "The cell and the frame are `holon_closure::frame::PLANCK_LENGTH_M` and `PLANCK_TIME_S` (CODATA 2018, typed from memory of the tables and checked by the module's consistency tests). The control sets engine frames per second of the visitor's time, at most one engine frame per drawn frame.",
         ],
         home: (-35.9, -FLAT, 1.2),
@@ -185,7 +185,7 @@ pub static SCENES: [StoryScene; 12] = [
         chips: &[Chip::Measured],
         credit: "",
         control: None,
-        fine: &["No rung lives between these scales. What is drawn is the walk of the scene before, counted in powers of ten of frames, computed as you watch (`scenes/frame/walk.rs`); the counts of cells and frames are arithmetic (`holon_closure::frame::cells`, `frames`)."],
+        fine: &["No rung lives between these scales. What is drawn is the walk of the scene before, counted in powers of ten of frames, computed as you watch (`holon_closure::walk`); the counts of cells and frames are arithmetic (`holon_closure::frame::cells`, `frames`)."],
         home: (-27.0, -FLAT, 1.2),
     },
     StoryScene {

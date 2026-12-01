@@ -803,7 +803,7 @@ pub fn ward_residual_full(q: [f64; 3], om: f64, k: [f64; 3]) -> f64 {
 /// Pure-gauge photon propagator `n_mu n_nu* F` (F the scalar Feynman function): contracted with the vertices it factorises as
 /// `L_out T L_in`. `variant` selects the sign `s` and the orientation of the frame variable in the temporal gauge vector
 /// (`bit 0`: sign, `bit 1`: `zeta -> 1/zeta`); exactly one variant is the gauge vector of this walk, found by the gate.
-fn gauge_l(variant: u8, zeta: C, l: [f64; 3], k: [f64; 3], p: [f64; 3]) -> (M2, M2) {
+pub fn gauge_l(variant: u8, zeta: C, l: [f64; 3], k: [f64; 3], p: [f64; 3]) -> (M2, M2) {
     let s = if variant & 1 == 0 { 1.0 } else { -1.0 };
     let zt = if variant & 2 == 0 { zeta } else { zeta.inv() };
     let n_out = (C::ONE - zt.inv()).scale(s); // field mode +l at the outgoing vertex
@@ -813,7 +813,7 @@ fn gauge_l(variant: u8, zeta: C, l: [f64; 3], k: [f64; 3], p: [f64; 3]) -> (M2, 
     for a in 0..3 {
         let u = qhat(a, l[a]);
         lo = lo.add(vertex_spatial(a, l, k).sc(C::new(0.0, u)));
-        li = li.add(vertex_spatial(a, neg3(l), p).sc(C::new(0.0, u)));
+        li = li.add(vertex_spatial(a, neg3(l), p).sc(C::new(0.0, -u)));
     }
     (lo, li)
 }
@@ -836,7 +836,59 @@ fn sigma_gauge_loop(z: f64, p: [f64; 3], rho: f64, variant: u8, l: [f64; 3]) -> 
     let a = zc * emw;
     let gm = bk.pu.sc((a - bk.lu).inv()).add(bk.pl.sc((a - bk.ll).inv()));
     let t2 = lo2.mul(gm).mul(li2).sc(C::new(0.25 / sh, 0.0));
-    t1.add(t2)
+    // the weight zeta^{+1} of the right gauge vector (variant 2) puts a simple pole of the frame-frequency integrand at w = 0,
+    // inside the contour: residue +i g U(k)
+    let t0 = if variant == 2 { frame(k).sc(C::new(0.0, g)) } else { M2::ZERO };
+    t1.add(t2).add(t0)
+}
+
+
+
+/// Spatial second-order terms of a pure-gauge link `A_a = i qhat_a chi` for the mode pair `(+l, -l)` at unit correlator:
+/// same-slot and cross-slot chains. The gauge variation `e^{i chi} U e^{-i chi}` fixes it: `U(p+l) - U(p)` (checked in the tests).
+pub fn gauge_contact_spatial(p: [f64; 3], l: [f64; 3]) -> M2 {
+    let u = [qhat(0, l[0]), qhat(1, l[1]), qhat(2, l[2])];
+    let pl = add3(p, l);
+    let mut tot = M2::ZERO;
+    for s in 0..5 {
+        let mut ord = [0u8; 5];
+        ord[s] = 2;
+        tot = tot.add(prod(comps(p), ord).sc(C::new(0.5 * u[AX[s]] * u[AX[s]], 0.0)));
+    }
+    for s in 0..5 {
+        for sp in s + 1..5 {
+            let mut c = [0.0; 5];
+            let mut ord = [0u8; 5];
+            for t in 0..5 {
+                c[t] = if t < s || t > sp { p[AX[t]] } else { pl[AX[t]] };
+            }
+            c[s] = p[AX[s]] + 0.5 * l[AX[s]];
+            c[sp] = p[AX[sp]] + 0.5 * l[AX[sp]];
+            ord[s] = 1;
+            ord[sp] = 1;
+            tot = tot.add(prod(c, ord).sc(C::new(u[AX[s]] * u[AX[sp]], 0.0)));
+        }
+    }
+    tot
+}
+
+/// Second-order (contact) part of the pure-gauge photon: same-slot, cross-slot, scalar-scalar and scalar-link terms, all at
+/// equal frame with the frame correlators `F(0) = 1/(4 sin(w/2))`, `F(+-1) = e^{-iw} F(0)`.
+fn sigma_gauge_contact(p: [f64; 3], rho: f64, l: [f64; 3]) -> M2 {
+    let w = photon_omega(rho, l);
+    let f0 = 0.25 / (w / 2.0).sin();
+    let u = [qhat(0, l[0]), qhat(1, l[1]), qhat(2, l[2])];
+    let emw = C::exp_i(-w);
+    let pl = add3(p, l);
+    // scalar-scalar: -(1/2) <phi phi> U, <phi phi> = F0 (2 - 2 e^{-iw})
+    let mut tot = frame(p).sc((C::new(2.0, 0.0) - emw.scale(2.0)).scale(-0.5 * f0));
+    tot = tot.add(gauge_contact_spatial(p, l).sc(C::new(f0, 0.0)));
+    // scalar-link: (-i) V_a(+l; p) <phi(-l) A_a(+l)>, <phi A_a> = i u_a F0 (1 - e^{-iw})
+    for a in 0..3 {
+        let cf = (C::ONE - emw).scale(u[a] * f0);
+        tot = tot.add(vertex_spatial(a, l, p).sc(cf));
+    }
+    tot
 }
 
 /// `(A_L, B_L,j)` of the pure-gauge part (unit weight) at scale `mu`, same footing as `big_a` and `big_b`: the gauge-parameter
@@ -856,7 +908,7 @@ pub fn gauge_part(variant: u8, mu: f64, rho: f64, tol: f64) -> (f64, [f64; 3]) {
         p[j] = 0.8 * mu;
         let zb = (-0.6 * mu).exp();
         let fb = |l: [f64; 3]| {
-            let c = M2::sigma(j).mul(sigma_gauge_loop(zb, p, rho, variant, l)).tr() * C::new(0.5, 0.0);
+            let c = M2::sigma(j).mul(sigma_gauge_loop(zb, p, rho, variant, l).add(sigma_gauge_contact(p, rho, l))).tr() * C::new(0.5, 0.0);
             [c.re, c.im]
         };
         let cb = integrate_with_balls(&fb, &sing_centers(p), ball_radius(p, zb), tol * (2.0 * PI).powi(3), 20);
@@ -865,4 +917,57 @@ pub fn gauge_part(variant: u8, mu: f64, rho: f64, tol: f64) -> (f64, [f64; 3]) {
         b[j] = (C::I * s * C::new(1.0 / v[j], 0.0)).re;
     }
     (a, b)
+}
+
+/// Integrand-level check of the gauge identity: at each photon momentum the pure-gauge loop plus contact (symmetrised in `l`)
+/// equals `-F0 S + S H S` with `S = z - U(p)` and `H = oint F zeta^{-1} G(w,k)` (by residues), up to terms odd in `l` that
+/// integrate to zero. Returns the max-norm residual of the `l`-symmetrised combination.
+pub fn gauge_loop_residual(variant: u8, z: f64, p: [f64; 3], rho: f64, l: [f64; 3]) -> f64 {
+    let w = photon_omega(rho, l);
+    let k = [p[0] - l[0], p[1] - l[1], p[2] - l[2]];
+    let bk = band(k);
+    let sh = (w / 2.0).sin();
+    let g = (w / 2.0).cos();
+    let (eiw, emw) = (C::exp_i(w), C::exp_i(-w));
+    let zc = C::new(z, 0.0);
+    let z1 = zc * bk.lu.inv();
+    let c1 = (C::new(0.0, -g) * zc) * ((bk.lu - zc * eiw) * (bk.lu - zc * emw)).inv() * z1.inv();
+    let a = zc * emw;
+    let gm = bk.pu.sc((a - bk.lu).inv()).add(bk.pl.sc((a - bk.ll).inv()));
+    let h = bk.pu.sc(c1).add(gm.sc(emw.scale(0.25 / sh)));
+    let s = M2::id().sc(C::new(z, 0.0)).sub(frame(p));
+    let f0 = 0.25 / sh;
+    let pred = M2::id().sc(C::new(z * f0, 0.0)).sub(frame(k).sc(emw.scale(f0))).sub(s.sc(C::new(2.0 * f0, 0.0))).add(s.mul(h).mul(s));
+    let r = sigma_gauge_loop(z, p, rho, variant, l).sub(pred);
+    (0..2).flat_map(|i| (0..2).map(move |j| r.m[i][j].norm2().sqrt())).fold(0.0, f64::max)
+}
+
+pub fn gauge_identity_residual(variant: u8, z: f64, p: [f64; 3], rho: f64, l: [f64; 3]) -> f64 {
+    let sym = |f: &dyn Fn([f64; 3]) -> M2| f(l).add(f(neg3(l))).sc(C::new(0.5, 0.0));
+    let tot = sym(&|ll| sigma_gauge_loop(z, p, rho, variant, ll).add(sigma_gauge_contact(p, rho, ll)));
+    let h = sym(&|ll| {
+        let w = photon_omega(rho, ll);
+        let k = [p[0] - ll[0], p[1] - ll[1], p[2] - ll[2]];
+        let bk = band(k);
+        let sh = (w / 2.0).sin();
+        let g = (w / 2.0).cos();
+        let (eiw, emw) = (C::exp_i(w), C::exp_i(-w));
+        let zc = C::new(z, 0.0);
+        let z1 = zc * bk.lu.inv();
+        // F(zeta) zeta^{-1} G: fermion pole weight zeta1^{-1}, photon pole weight e^{-iw}
+        let c1 = (C::new(0.0, -g) * zc) * ((bk.lu - zc * eiw) * (bk.lu - zc * emw)).inv() * z1.inv();
+        let t1 = bk.pu.sc(c1);
+        let a = zc * emw;
+        let gm = bk.pu.sc((a - bk.lu).inv()).add(bk.pl.sc((a - bk.ll).inv()));
+        let t2 = gm.sc(emw.scale(0.25 / sh));
+        t1.add(t2)
+    });
+    let s = M2::id().sc(C::new(z, 0.0)).sub(frame(p));
+    let f0 = {
+        let w = photon_omega(rho, l);
+        0.25 / (w / 2.0).sin()
+    };
+    let pred = s.sc(C::new(-f0, 0.0)).add(s.mul(h).mul(s));
+    let r = tot.sub(pred);
+    (0..2).flat_map(|i| (0..2).map(move |j| r.m[i][j].norm2().sqrt())).fold(0.0, f64::max)
 }

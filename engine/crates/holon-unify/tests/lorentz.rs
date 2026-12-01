@@ -137,18 +137,64 @@ fn plant_the_band_limited_reading_and_a_dropped_insertion_fail_the_ward_identity
 }
 
 #[test]
-fn the_pure_gauge_photon_part_does_not_change_the_speed() {
-    // exactly one gauge vector of the four is the walk's; with it (A_L - B_L,j) = 0 at equal footing, with the others it is not
-    let mut good = vec![];
-    for v in 0..4u8 {
-        let (a, b) = gauge_part(v, 0.2, 1.0, 1e-5);
-        let spread = (0..3).map(|j| (a - b[j]).abs()).fold(0.0, f64::max);
-        eprintln!("variant {v}: A_L {a:.3e} B_L {b:?} spread {spread:.3e}");
-        if spread < 1e-6 {
-            good.push(v);
+fn the_pure_gauge_photon_part_obeys_the_ward_reduction_exactly() {
+    // Loop + contact of the pure-gauge photon part n n* F (right gauge vector: variant 2) equals -F0 S + S H S at every photon
+    // momentum, S = z - U(p): the whole gauge-parameter dependence is the second-order term S H S, which vanishes faster than S
+    // as the external scale goes to zero. The other three sign/orientation variants of the temporal gauge vector are the plants.
+    let p = [0.05, 0.02, -0.03];
+    for l in [[0.4, -0.7, 1.2], [1.9, 0.3, -2.0], [-2.8, 2.5, 0.1]] {
+        assert!(gauge_identity_residual(2, 0.9, p, 1.0, l) < 1e-13);
+        assert!(gauge_loop_residual(2, 0.9, p, 1.0, l) < 1e-13);
+        for v in [0u8, 1, 3] {
+            assert!(gauge_identity_residual(v, 0.9, p, 1.0, l) > 1e-2, "variant {v} must fail");
         }
+        let (lo, li) = gauge_l(2, C::new(0.8, 0.3), l, [p[0] - l[0], p[1] - l[1], p[2] - l[2]], p);
+        assert!(lo.tr().norm2().is_finite() && li.tr().norm2().is_finite());
     }
-    assert_eq!(good.len(), 1, "exactly one gauge vector satisfies the Ward identity: {good:?}");
+}
+
+fn straight_line_vertex(a: usize, q: [f64; 3], k: [f64; 3]) -> M2 {
+    // frame-level minimal coupling U(k - eA): Gamma_a = int_0^1 dU/dk_a (k + t q) dt (so that q . Gamma = U(k+q) - U(k) exactly)
+    let (x, w) = gauss_legendre(10);
+    let mut tot = M2::ZERO;
+    for i in 0..x.len() {
+        let t = 0.5 * (x[i] + 1.0);
+        let kt = [k[0] + t * q[0], k[1] + t * q[1], k[2] + t * q[2]];
+        tot = tot.add(vertex_spatial(a, [0.0; 3], kt).sc(C::new(-0.5 * w[i], 0.0)));
+    }
+    tot
+}
+
+#[test]
+fn the_frame_level_straight_line_vertex_differs_from_the_sub_step_vertex_by_a_transverse_term_of_first_order_in_q() {
+    // D = Gamma^{straight} - (-V^{sub-step}); q . D = O(q^3) (both obey the Ward identity) while D itself is O(q): a coupling
+    // to the field strength (a dimension-5 Pauli-type term), which does not enter the static limit of the speeds.
+    let k = [0.3, -1.1, 2.0];
+    let norm = |m: M2| (0..2).flat_map(|i| (0..2).map(move |j| m.m[i][j].norm2())).sum::<f64>().sqrt();
+    let mut prev: Option<(f64, f64)> = None;
+    for q0 in [0.08, 0.04, 0.02] {
+        let q = [q0, 0.7 * q0, -0.5 * q0];
+        let (mut qd, mut dn) = (M2::ZERO, 0.0);
+        for a in 0..3 {
+            let d = straight_line_vertex(a, q, k).add(vertex_spatial(a, q, k));
+            dn += norm(d).powi(2);
+            qd = qd.add(d.sc(C::new(q[a], 0.0)));
+        }
+        let (dn, qdn) = (dn.sqrt(), norm(qd));
+        // q . Gamma^{straight} is exact
+        let mut ward = M2::ZERO;
+        for a in 0..3 {
+            ward = ward.add(straight_line_vertex(a, q, k).sc(C::new(q[a], 0.0)));
+        }
+        let kq = [k[0] + q[0], k[1] + q[1], k[2] + q[2]];
+        assert!(norm(ward.sub(frame(kq).sub(frame(k)))) < 1e-13);
+        eprintln!("q0 {q0}: |D| {dn:.3e}  |q.D| {qdn:.3e}");
+        if let Some((pd, pq)) = prev {
+            assert!((dn / pd - 0.5).abs() < 0.1, "D is first order in q: ratio {}", dn / pd);
+            assert!(qdn / pq < 0.2, "q.D is third order: ratio {}", qdn / pq);
+        }
+        prev = Some((dn, qdn));
+    }
 }
 
 #[test]
@@ -300,6 +346,16 @@ fn run_piece(spec: &str) {
             piece(&format!("{}{}_mu{mu}_rho{rho}_t{te}", parts[0], if off == 1 { j.to_string() } else { String::new() }), || {
                 let r = if off == 1 { big_b(j, mu, rho, &o, tol) } else { big_a(mu, rho, &o, tol) };
                 format!("{} j={j} mu={mu} rho={rho} tol=1e-{te} value={:.12e} imag={:.3e}", parts[0], r.0, r.1)
+            });
+        }
+        "G" => {
+            // G:<mu>:<rho>:<te>: the pure-gauge (A_L, B_L,j) at equal footing
+            let mu: f64 = parts[1].parse().unwrap();
+            let rho: f64 = parts[2].parse().unwrap();
+            let te: i32 = parts[3].parse().unwrap();
+            piece(&format!("G_mu{mu}_rho{rho}_t{te}"), || {
+                let (a, b) = gauge_part(2, mu, rho, 10f64.powi(-te));
+                format!("G mu={mu} rho={rho} tol=1e-{te} A_L={a:.9e} B_L={:.9e} {:.9e} {:.9e}", b[0], b[1], b[2])
             });
         }
         "one" => {

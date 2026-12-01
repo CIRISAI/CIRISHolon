@@ -305,3 +305,42 @@ sibling repository: a transcription error in the microwave background's entropy 
 | every "carried" above | a realised cost beside the price, where an intervention exists | the renderer's frame first: remove the summary, read the frame |
 | the generated scene | a certificate end to end: section law, a frozen reference, the joint a named consumer reads | `OBJECT.md` "The scene certificate"; none exists |
 
+
+## 7. The unification rung: the frame's epoch, measured from above the fold (2026-12-01)
+
+*Appended; the sections above keep their lines. This rung sits between the fold below the atom
+and the cosmological rung. Its scale is the frame's epoch, `1.25e16` to `1.85e16` GeV, where the
+frame's own walk puts the origin of matter (`OBJECT.md`, "The frame's own walk: the measured
+result"). Every row is MEASURED in `engine/crates/holon-unify`, staked before its code; records
+in `conformance/unify/` unless named.*
+
+**What the rung carries.** One generation of matter in one representation of one group, the
+three couplings meeting inside the frame's epoch, and the third family's masses from one
+coupling. The engine reaches each from the frame's counting rules and the measured couplings,
+with nothing fitted at the rung.
+
+| reading | carried | the numbers | status | record |
+|---|---|---|---|---|
+| the group | SO(10), the smallest compact simple group holding one generation in one representation (the 16); E6's 27 the only other | 4 hits among 132 representations of 30 groups; `sin²θ_W = 3/8` at unification | MEASURED; 3 HITs, CONVERGENT FINDING (Georgi–Glashow, Fritzsch–Minkowski, Georgi, Gürsey–Ramond–Sikivie) | `GROUP1_RESULTS.md` |
+| the charges | the generation's hypercharges, unique at 15 states; the 16 lies in the plane of `Y` and `B − L` | exhaustive to 16 states, `6Y` up to 6 | MEASURED; CONVERGENT FINDING (Geng–Marshak, Minahan–Ramond–Warner, Babu–Mohapatra, Lohitsiri–Tong) | `CHARGES1_RESULTS.md` |
+| the couplings | the three gauge couplings meet at two loops | `M_U = 1.044e16` GeV, `1/α_U = 26.03`, `D = −0.127` (bar `0.69`) at 3 TeV; inside the epoch for superpartners at 522 to 1724 GeV | MEASURED; HIT | `RUNNING1_RESULTS.md` |
+| the third family and the strong scale | top, `tan β`, `α_s`, the proton mass from one Yukawa coupling and `α_U` | `m_t = 174.8` GeV (`172.57`); `tan β = 48.9` (reader `45` to `55`); `α_s(M_Z) = 0.1196` (`0.1179`); `Λ⁽³⁾ = 352` MeV (`338`); `m_p = 0.977` GeV (`0.938`) | MEASURED; 4 HITs, CONVERGENT FINDING (Ananthanarayan–Lazarides–Shafi, Hall–Rattazzi–Sarid) | `MASSES1_RESULTS.md` |
+| the superpartners | the spectrum the point admits: heavy, `μ > 0`, a bino or stau lightest at 1 to 1.9 TeV | 3,851 survivors of 23,520; 3,440 pass the LHC limits; gauginos `1 : 1.9 : 5.3`; `p → K⁺ ν̄` median `4.7e27` yr | MEASURED; 5 HITs, CONVERGENT FINDING (Baer–Ferrandis, Blažek–Dermíšek–Raby) | `SPECTRUM1_RESULTS.md` |
+| the families on the walk | 8 Weyl nodes, 4 of each chirality, at one cell per frame; orbits of 1, 2, 4, 8 under an exact 2-group of order 64 | the three axes enter as `2³`; a symmetric step gives `1 + 3 + 3 + 1` | MEASURED; 3 HITs, CONVERGENT FINDING on the node count (Karsten–Smit, Nielsen–Ninomiya) | `GENERATIONS1_RESULTS.md` |
+| the strong link on the walk's chain | SU(2) and SU(3) confinement with Casimir scaling; exact colour singlets | slopes `0.749997` (`3/4`) and `1.333328` (`4/3`), ratio `1.77778` (`16/9`) | MEASURED, 1+1D; 3 HITs, CONVERGENT FINDING (the textbook string tension) | `LINKS1_RESULTS.md` |
+| the cell | the entanglement per boundary cell of the walk's filled band, and the cell's length from it | `k₁ = 0.4343` nat; `l = 3.25` to `3.71` Planck lengths, central `3.53` | MEASURED | `CELL1_RESULTS.md` |
+| the order coefficient's limit | `c_∞ = 1` in strong washout, for every flavour mix; `3/8` is passed at `K = 261` | forecast `0.3508, 0.3523, 0.3537` at `K = 50, 55, 60`, measured `0.3504, 0.3520, 0.3534` | MEASURED | `ORDER_LIMIT1_RESULTS.md`; `conformance/baryo/overshoot1/TWO_SECTOR_WALK.md` |
+| washout above 46 | the crossing of the target asymmetry, staked blind at `K* = 55.2` | `55.25` and `55.24` | MEASURED; HIT | `conformance/baryo/overshoot1/TWO_SECTOR_WALK.md` |
+
+**What it licenses.** The frame's epoch is where the couplings meet, where SO(10)'s one
+representation holds the generation, and where one Yukawa coupling gives the top mass and the
+strong scale; the frame did not have to land there, and it does. With FRAME-JOIN-1 (`§4`, two
+HITs) and VACUUM-GAP-1 (`§1`, four HITs) this rung carries stakes of the project's own that
+were typed before the read and met; the counts stand in `STANCE.md`. §5's instrument statement
+is about the slow-mode search on the thermal carriers and is unchanged.
+
+**Owed, by reading** (each a campaign in `CAMPAIGNS.md`, H): the light quarks' thresholds (34); the
+seesaw neutrino at `M*` (35); why three families (36); the meson masses on the links (37); the
+cell's cut dependence (38); the order coefficient at `K = 261` (39); the interacting walk's
+limiting speeds, LORENTZ1 (40, running); the colour-triplet Higgs and the proton, TRIPLET1 (41,
+running).

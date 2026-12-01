@@ -471,8 +471,8 @@ is marked with where it lives. None is in the count until it is a row above.
   themselves are a closed view", which is the Mori–Zwanzig projection picture (a note; the
   reviewer credits it from memory).
 
-**Hits.** Twenty-seven stakes of the project's own are recorded in the root documents as met.
-Ten of them are also convergent findings and are marked so in the ledger. The count is of
+**Hits.** Forty-seven stakes of the project's own are recorded in the root documents as met
+(28 to 47 at the end of this file). Nineteen of them are also convergent findings and are marked so in the ledger. The count is of
 what these documents state, not of every met gate in `conformance/`.
 
 1. the Schwinger meson mass inside its frozen band, 18 of 18 points (`conformance/crystal/SCHWINGER3_RESULTS.md`);
@@ -616,3 +616,44 @@ credence is staked on it here; the kills decide.
 
 
 **The frame's own walk, measured result:** the frame gives the matter excess at the grand-unification scale, `1.25e16` to `1.85e16` GeV, on three stakes met, and ties it to dark energy: the walk's frame counts give a final horizon of `8.8e60` to `1.9e61` cells against the measured `1.026e61`. It predicts the reader: a lepton-flavour interaction a thousand times the Standard Model's at `1e16` GeV. See the block at the end of `OBJECT.md`.
+
+
+## Banked 2026-12-01: the unification lane and the washout stake
+
+*Appended so no line above moves. The ledger and the hits list above continue here.*
+
+**Ledger rows 25 to 30** (convergent findings, credited by name):
+
+| started from | arrived at, and whose it is | closeness and caveats | record |
+|---|---|---|---|
+| a conserved count with whole charges, a chiral spectrum, one irreducible representation of a compact simple group | SO(10)'s 16 as the smallest home of one generation, SU(5)'s `5bar + 10`, E6's 27, and `sin²θ_W = 3/8`: Georgi and Glashow; Fritzsch and Minkowski; Georgi; Gürsey, Ramond and Sikivie | HIT on G1, G2, G3; exhaustive over rank ≤ 8, dimension ≤ 32, regular embeddings | `conformance/unify/GROUP1_RESULTS.md` |
+| the six anomaly conditions over every chiral set to 16 states | the generation's hypercharges unique given its multiplets: Geng and Marshak; Minahan, Ramond and Warner; Babu and Mohapatra; Lohitsiri and Tong | exhaustive on the bounded alphabet (`|6Y| ≤ 6`); the counts by size and the 14-state family are this search's | `conformance/unify/CHARGES1_RESULTS.md` |
+| one Yukawa coupling at the engine's `M_U`, fixed by the tau mass | top–bottom–tau unification at large `tan β`: Ananthanarayan, Lazarides and Shafi; Hall, Rattazzi and Sarid; `α_s(M_Z)` and the proton scale from `α_U` | HIT on `m_t` (`174.8` against `172.57` GeV), `α_s` (`0.1196` against `0.1179`) and `m_p` (`0.977` against `0.938` GeV) | `conformance/unify/MASSES1_RESULTS.md` |
+| the engine's `M_U`, `α_U`, `y_U` and coupling window | Yukawa-unified SO(10) wants a heavy spectrum with a bino or stau lightest: Baer and Ferrandis; Blažek, Dermíšek and Raby | HIT on S3 (3,851 survivors); one-loop soft terms, tree-level masses | `conformance/unify/SPECTRUM1_RESULTS.md` |
+| the node finder on the three-axis walk | `2³` doublers with zero net chirality: Karsten and Smit; Nielsen and Ninomiya | HIT on N1; exact at the zone corners | `conformance/unify/GENERATIONS1_RESULTS.md` |
+| SU(2) and SU(3) links on the walk's chain, no `C_F` put in | the 1+1D string tension `(g²/2) C_F`: Casimir scaling, the textbook result | HIT on S3: slope/`C_F` = `0.999996` for both groups; 1+1D | `conformance/unify/LINKS1_RESULTS.md` |
+
+**Hits 28 to 47:**
+
+28. GROUP1 G1: the chiral anomaly-free single representations of dimension ≤ 32 are exactly SO(10)'s 16, 16bar and E6's 27, 27bar (`conformance/unify/GROUP1_RESULTS.md`);
+29. GROUP1 G2: SU(5) holds a generation only as `5bar + 10` (`GROUP1_RESULTS.md`);
+30. GROUP1 G3: `sin²θ_W = 3/8` for SU(5), SO(10) and E6 (`GROUP1_RESULTS.md`);
+31. RUNNING1: the strong coupling at the two-loop meeting point, `D = −0.127` inside `|D| ≤ 0.69` (`conformance/unify/RUNNING1_RESULTS.md`);
+32. MASSES1: `m_t = 174.79` GeV inside `[158.0, 189.9]` (`conformance/unify/MASSES1_RESULTS.md`);
+33. MASSES1: `α_s(M_Z) = 0.1196` inside `[0.1136, 0.1256]` with no measured `α_s` used (`MASSES1_RESULTS.md`);
+34. MASSES1: `Λ⁽³⁾ = 351.8` MeV inside `[268.8, 445.5]` (`MASSES1_RESULTS.md`);
+35. MASSES1: the proton mass `0.977` GeV inside `[0.746, 1.237]` (`MASSES1_RESULTS.md`);
+36. SPECTRUM1 S1: gaugino ratio `1 : 1.900 : 5.265` inside the staked bands (`conformance/unify/SPECTRUM1_RESULTS.md`);
+37. SPECTRUM1 S3: survivors exist, 3,851 (`SPECTRUM1_RESULTS.md`);
+38. SPECTRUM1 S4: the coupling window holds `0.365` of the symmetry-breaking points, inside `(0, 0.5)` (`SPECTRUM1_RESULTS.md`);
+39. SPECTRUM1 S6: 3,440 of 3,851 survivors pass the LHC limits, and some fall below them (`SPECTRUM1_RESULTS.md`);
+40. SPECTRUM1 S7: `p → K⁺ ν̄` median `4.71e27` yr, inside `[1e24, 1e31]` (`SPECTRUM1_RESULTS.md`);
+41. GENERATIONS1 N1: 8 Weyl nodes, 4 of each chirality, speed one cell per frame (`conformance/unify/GENERATIONS1_RESULTS.md`);
+42. GENERATIONS1 N2: 2 orbits of 4 under the chirality-keeping symmetries (`GENERATIONS1_RESULTS.md`);
+43. GENERATIONS1 N3: no family of three under the walk's exact group; the symmetric step gives `1 + 3 + 3 + 1` (`GENERATIONS1_RESULTS.md`);
+44. LINKS-1 S1: the U(1) chain against the dense reference to `2.74e-13` (`conformance/unify/LINKS1_RESULTS.md`);
+45. LINKS-1 S2: exact colour singlets in 20 of 20 cells (`LINKS1_RESULTS.md`);
+46. LINKS-1 S3: Casimir scaling of the string, slope/`C_F` = `0.999996` for SU(2) and SU(3) (`LINKS1_RESULTS.md`);
+47. the washout stake above 46: the crossing at `K = 55.25` and `55.24` inside the blind window `54.8` to `55.5` (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`, "K = 50 to 60").
+
+The count after this section: hits `27 + 20 = 47`; hits that are also convergent findings `10 + 9 = 19` (GROUP1 three, MASSES1 three, SPECTRUM1 one, GENERATIONS1 one, LINKS-1 one); ledger rows `24 + 6 = 30`; NEW unchanged. Two more measured results stand beside the count without a stake of their own: the cell's length, `3.25` to `3.71` Planck lengths (`conformance/unify/CELL1_RESULTS.md`), and the order coefficient's limit `c_∞ = 1`, whose forecast at `K = 50` to `60` landed within `0.0004` at `p = 0.5` (`conformance/unify/ORDER_LIMIT1_RESULTS.md`).

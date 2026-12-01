@@ -2,11 +2,11 @@
   "spec": "ciris/holon-decl/0",
   "id": "ladder.counted_gap",
   "name": "the counted gap",
-  "plain": "Computed live, drawn as a diagram: nothing on this record is worked out between one cell and the first rung that is (the one-space-dimension chain, at about 1e-18 m) except the walk of the rung below, which keeps running here and is counted in powers of ten of frames. Each row is the walk's density at the frame count the row stands for, across the fraction of the way to the edge of the light cone (the edge is the same at every count, one cell per frame), in amber for the share moving right and green for the share moving left; the tick on each power of ten is at that count, and the bright line is the count now, 12 frames a second of the visitor's time. The engine computes every row in holon-closure (walk.rs) and the counts in cells and in frames (holon-closure, frame::cells and frame::frames). Nothing is drawn of the vacuum between that the record does not have. Where the first horizon's scene lands it will take part of this stretch.",
+  "plain": "Computed live, drawn as a diagram: nothing on this record is worked out between one cell and the first rung that is (the one-space-dimension chain, at about 1e-18 m), so this rung only counts. The lines are the grid of cells counted in powers of ten: a line every ten, hundred, thousand cells across and every ten, hundred, thousand frames up, numbered from cell zero and frame zero, each lattice drawn while its squares are wide enough to see. The point of light at the centre is the walk of the rung below, still running: its light cone, one cell per frame, seen from further and further away. The counts of cells and of frames across the view are the engine's (holon-closure, frame::cells and frame::frames). Nothing is drawn of the vacuum between that the record does not have. Where the first horizon's scene lands it will take part of this stretch.",
   "status": "simulated",
   "standing": "rung",
   "carrier": {
-    "state": "the walk of one cell, one frame, counted in powers of ten of frames (one row of density per twentieth of a decade), a tick at every power of ten, and a count of cells and frames",
+    "state": "the grid of cells counted in powers of ten (a line every ten, hundred, thousand cells across and frames up, numbered from cell zero and frame zero), the light cone of the walk of one cell, one frame, still running, seen as a point, and a count of cells and frames",
     "unit_log10_m": -27
   },
   "step": {
@@ -46,8 +46,8 @@
   "draw": {
     "rung": "the counted gap",
     "marks": [
-      "line",
-      "quad"
+      "disc",
+      "line"
     ],
     "span_z": [
       -34.5,

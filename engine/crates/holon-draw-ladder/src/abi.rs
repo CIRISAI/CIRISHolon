@@ -46,10 +46,12 @@ pub extern "C" fn hl_band(z_lo: f64, z_hi: f64, clamp: u32) {
         match s.as_mut() {
             Some(st) => {
                 st.ladder.band = band;
-                let (scenes, pan, host) = (std::mem::take(&mut st.ladder.scenes), st.ladder.pan, st.ladder.host);
+                let (scenes, pan, host, inset, inset_right) = (std::mem::take(&mut st.ladder.scenes), st.ladder.pan, st.ladder.host, st.ladder.inset, st.ladder.inset_right);
                 st.ladder = Ladder::new(scenes, band);
                 st.ladder.pan = pan;
                 st.ladder.host = host;
+                st.ladder.inset = inset;
+                st.ladder.inset_right = inset_right;
             }
             None => *s = Some(State { ladder: Ladder::standard(band), nav: Default::default(), passes: Vec::new(), vp: Vec::new(), text: HostText::new(1.0), caption_key: String::new(), overlay: (true, true), fine: false, geo: Default::default(), last: (0.0, 1000.0), readouts: Vec::new(), sentences: Vec::new() }),
         }
@@ -81,6 +83,14 @@ pub extern "C" fn hl_sun(lat_deg: f64, lon_deg: f64) {
 #[no_mangle]
 pub extern "C" fn hl_overlay(caption: u32, nav: u32) {
     with((), |s| s.overlay = (caption != 0, nav != 0))
+}
+
+/// Device pixels at the bottom of the window that the host's own card covers (the story's dock).
+/// The engine then draws the point looked at in the middle of what is left above it, fits a
+/// scene that fits itself to that, and stands the navigation control above it.
+#[no_mangle]
+pub extern "C" fn hl_inset(bottom_px: f64) {
+    with((), |s| s.ladder.inset = if bottom_px.is_finite() { bottom_px.max(0.0) } else { 0.0 })
 }
 
 /// The zoom a host may reach under its switch.
@@ -170,6 +180,9 @@ pub extern "C" fn hl_text_ptr() -> *const u8 {
 #[allow(clippy::too_many_arguments)]
 pub extern "C" fn hl_view(z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64, clock: f64) -> u32 {
     with(0, |s| {
+        // with the story's card at the foot (`hl_inset`) and the navigation control drawn, the
+        // scene keeps clear of the control too: it stands in the middle of what both leave
+        s.ladder.inset_right = if s.overlay.1 && s.ladder.inset > 0.0 { crate::nav::reserved_width(dpr as f32) as f64 } else { 0.0 };
         s.passes = s.ladder.passes(z, yaw, pitch, width, height, dpr, clock);
         if s.text.dpr != dpr as f32 {
             s.text = HostText::new(dpr as f32);
@@ -200,7 +213,9 @@ pub extern "C" fn hl_view(z: f64, yaw: f64, pitch: f64, width: f64, height: f64,
             tiles.push(t);
         }
         if s.overlay.1 {
-            let (nav, g) = crate::nav::build(&mut s.text, width as f32, height as f32, dpr as f32, z, yaw, pitch, s.ladder.band.clamp);
+            // the control stands above whatever the host's own card covers
+            let free = (height - s.ladder.inset).max(0.25 * height);
+            let (nav, g) = crate::nav::build(&mut s.text, width as f32, free as f32, dpr as f32, z, yaw, pitch, s.ladder.band.clamp);
             s.nav = g;
             tiles.extend(nav);
         }
@@ -220,7 +235,8 @@ pub extern "C" fn hl_pick(x: f64, y: f64) -> u32 {
 }
 
 /// The navigation control's continuous parts, for dragging: `which` 0..2 the compass ring's
-/// centre x, y and radius; 3..5 the slider's x, top and bottom (device pixels).
+/// centre x, y and radius; 3..5 the slider's x, top and bottom; 6..9 the whole control's left,
+/// top, right and bottom (device pixels).
 #[no_mangle]
 pub extern "C" fn hl_nav(which: u32) -> f32 {
     with(0.0, |s| {
@@ -228,6 +244,7 @@ pub extern "C" fn hl_nav(which: u32) -> f32 {
         match which {
             0..=2 => g.ring[which as usize],
             3..=5 => g.slider[which as usize - 3],
+            6..=9 => g.panel[which as usize - 6],
             _ => 0.0,
         }
     })
@@ -587,4 +604,57 @@ pub extern "C" fn hl_end_sentence() -> u32 {
 #[no_mangle]
 pub extern "C" fn hl_end_label(k: u32) -> u32 {
     put(story::END_LABELS.get(k as usize).map_or(String::new(), |s| s.to_string()))
+}
+
+// ---------------------------------------------------------------------------------------
+// the story's one card (the dock): the host draws it; every word on it is asked for here
+// ---------------------------------------------------------------------------------------
+
+/// The LIVE LINE of the last view: what the scene on screen is doing now, in plain words and
+/// plain digits, made from its live state (`Scene::action_line`; where a rung has nothing of its
+/// own to say, the count of cells across the view). Length; text at `hl_text_ptr`. A host asks
+/// a few times a second and shows it when it changes.
+#[no_mangle]
+pub extern "C" fn hl_story_status() -> u32 {
+    let t = with(String::new(), |s| s.ladder.story_status(s.last.0, s.last.1));
+    put(t)
+}
+
+/// The zoom the story on rails shows the `i`th scene told at, `t` seconds into its hold: its home,
+/// or for a scene that is a journey (`Scene::travel`) the place along it.
+#[no_mangle]
+pub extern "C" fn hl_story_zoom(i: u32, t: f64) -> f64 {
+    with(f64::NAN, |s| s.ladder.story_zoom(i as usize, t))
+}
+
+/// How many sentences the `i`th scene told has.
+#[no_mangle]
+pub extern "C" fn hl_story_sentences(i: u32) -> u32 {
+    with(0, |s| story::scene(s.ladder.story_home(i as usize).0).sentences.len() as u32)
+}
+
+/// The `k`th sentence of the `i`th scene told (length; text at `hl_text_ptr`).
+#[no_mangle]
+pub extern "C" fn hl_story_sentence(i: u32, k: u32) -> u32 {
+    let t = with(String::new(), |s| story::scene(s.ladder.story_home(i as usize).0).sentences.get(k as usize).map_or(String::new(), |x| x.to_string()));
+    put(t)
+}
+
+/// Which sentence of the `i`th scene told is on the card `t` seconds into its hold: the
+/// sentences are beats, shown one at a time (`Ladder::story_beat`).
+#[no_mangle]
+pub extern "C" fn hl_story_beat(i: u32, t: f64) -> u32 {
+    with(0, |s| s.ladder.story_beat(i as usize, t) as u32)
+}
+
+/// The name of the rung the last view was on, with its first letter a capital, for the card of a
+/// reader exploring freely (length; text at `hl_text_ptr`).
+#[no_mangle]
+pub extern "C" fn hl_rung_name() -> u32 {
+    let t = with(String::new(), |s| {
+        let name = s.ladder.dominant(s.last.0).map_or("", |i| s.ladder.scenes[i].name());
+        let mut c = name.chars();
+        c.next().map_or(String::new(), |f| f.to_uppercase().chain(c).collect())
+    });
+    put(t)
 }

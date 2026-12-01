@@ -8,65 +8,53 @@
     <style>
       html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #0b0f0e; }
       canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-      #numbers { position: fixed; left: 0; right: 0; bottom: 0; color: #ede9df; font: 12px/1.4 sans-serif; pointer-events: none; }
-      #numbers summary { pointer-events: auto; cursor: pointer; width: max-content; margin: 0 0 6px 50%; transform: translateX(-50%); padding: 3px 10px; background: rgba(23,32,29,.85); border-radius: 10px; }
-      #numbers[open] { pointer-events: auto; background: rgba(11,15,14,.94); max-height: 60vh; overflow: auto; }
-      #numbers table { border-collapse: collapse; margin: 6px auto 12px; font: 12px monospace; }
-      #numbers td { padding: 2px 10px; border-bottom: 1px solid rgba(112,166,142,.2); }
-      #numbers td:first-child { color: #70a68e; }
-      #end { position: fixed; left: 50%; top: max(12px, env(safe-area-inset-top)); transform: translateX(-50%); width: min(560px, calc(100% - 32px)); box-sizing: border-box; padding: 14px 16px; background: rgba(23,32,29,.94); border: 1px solid rgba(112,166,142,.45); border-radius: 10px; color: #ede9df; font: 16px/1.45 sans-serif; text-align: center; display: none; }
-      #end.on { display: block; }
-      #end p { margin: 0 0 12px; }
-      #end .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-      #end a, #end button { font: 600 15px sans-serif; color: #ede9df; background: #236957; border: 0; border-radius: 8px; padding: 10px 16px; min-height: 44px; box-sizing: border-box; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; }
-      #end button { background: #2c3833; }
-      #end a:focus-visible, #end button:focus-visible { outline: 3px solid #d49a36; outline-offset: 2px; }
-      #rail { position: fixed; left: 50%; top: max(12px, env(safe-area-inset-top)); transform: translateX(-50%); width: min(640px, calc(100% - 32px)); z-index: 6; color: #ede9df; font: 14px/1.4 sans-serif; }
-      #rail[hidden] { display: none; }
-      #rail .card { background: rgba(17,24,22,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(112,166,142,.45); border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.45); overflow: hidden; }
+      /* THE ONE TEXT BOX (after CEWPOS's rail card): a dock at the bottom centre. Nothing else on
+         the page carries words; every word in it but its own buttons is asked of the engine. */
+      #rail { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(720px, 94vw); z-index: 6; color: #ede9df; font: 15px/1.45 system-ui, sans-serif; }
+      #rail .card { background: rgba(17,24,22,.84); backdrop-filter: blur(18px) saturate(130%); -webkit-backdrop-filter: blur(18px) saturate(130%); border: 1.5px solid rgba(112,166,142,.42); border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.5); overflow: hidden; }
       #rail .track { height: 4px; background: rgba(237,233,223,.08); }
       #rail .fill { height: 100%; width: 0; background: linear-gradient(90deg, #70a68e, #d49a36); }
-      #rail .body { padding: 10px 14px 10px; }
-      #rail .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
-      #rail .badges { display: flex; align-items: center; gap: 8px; }
-      #rail .live { display: inline-flex; align-items: center; gap: 6px; font: 700 11px monospace; letter-spacing: .04em; color: #70a68e; background: rgba(112,166,142,.14); padding: 2px 8px; border-radius: 999px; }
+      #rail .body { padding: 12px 16px 13px; }
+      #rail .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+      #rail .badges { display: flex; align-items: center; gap: 8px; min-width: 0; }
+      #rail .live { display: inline-flex; align-items: center; gap: 6px; font: 700 11px ui-monospace, monospace; letter-spacing: .04em; color: #70a68e; background: rgba(112,166,142,.14); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
       #rail .dot { width: 7px; height: 7px; border-radius: 50%; background: #70a68e; animation: railPulse 1.4s ease-in-out infinite; }
-      #rail.paused .dot { animation: none; background: #d49a36; }
+      #rail.paused .dot, #rail.free .dot { animation: none; background: #d49a36; }
       @keyframes railPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.85); } }
-      #rail .pill { font: 600 11px monospace; color: #d49a36; background: rgba(212,154,54,.12); padding: 2px 8px; border-radius: 999px; }
-      #rail .ctl { display: flex; gap: 6px; }
-      #rail button, #rail a.btn { font: 600 13px sans-serif; color: #ede9df; background: #2c3833; border: 1px solid rgba(112,166,142,.35); border-radius: 8px; padding: 0 10px; min-height: 36px; min-width: 40px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+      #rail .pill { font: 600 11px ui-monospace, monospace; color: #d49a36; background: rgba(212,154,54,.12); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+      #rail .ctl { display: flex; gap: 6px; flex: none; }
+      #rail button, #rail a.btn { font: 600 14px system-ui, sans-serif; color: #ede9df; background: #2c3833; border: 1px solid rgba(112,166,142,.35); border-radius: 9px; padding: 0 11px; min-height: 40px; min-width: 40px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; }
       #rail button:hover, #rail a.btn:hover { border-color: #70a68e; }
       #rail button.go, #rail a.btn.go { background: #236957; }
       #rail button:disabled { opacity: .4; cursor: default; }
-      #rail button:focus-visible, #rail a.btn:focus-visible, #rail-open:focus-visible { outline: 3px solid #d49a36; outline-offset: 2px; }
-      #rail .title { font-weight: 700; font-size: 16px; margin: 2px 0 6px; }
-      #rail .status { display: flex; justify-content: space-between; gap: 10px; font: 12px monospace; color: #70a68e; background: rgba(237,233,223,.05); border: 1px solid rgba(112,166,142,.2); border-radius: 8px; padding: 5px 10px; }
-      #rail .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-      #rail-open { position: fixed; left: 16px; top: max(12px, env(safe-area-inset-top)); z-index: 6; font: 600 13px sans-serif; color: #ede9df; background: #236957; border: 0; border-radius: 999px; padding: 0 14px; min-height: 40px; cursor: pointer; }
-      #rail-open[hidden] { display: none; }
+      #rail button:focus-visible, #rail a.btn:focus-visible { outline: 3px solid #d49a36; outline-offset: 2px; }
+      #rail .title { font-weight: 700; font-size: 17px; line-height: 1.3; margin: 2px 0 4px; }
+      #rail .desc { font-size: 16px; margin: 0 0 9px; min-height: 2.9em; }
+      #rail .status { font: 12.5px/1.45 ui-monospace, monospace; color: #8fc3ab; background: rgba(237,233,223,.05); border: 1px solid rgba(112,166,142,.22); border-radius: 9px; padding: 6px 10px; min-height: 1.45em; }
+      #rail .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      #rail.free .top { margin-bottom: 4px; }
+      #rail.free .title { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #rail.free .status { background: none; border: 0; padding: 0; }
+      #rail.told .desc { min-height: 0; }
+      @media (max-width: 520px) {
+        #rail .body { padding: 10px 13px 12px; }
+        #rail .live .t, #rail button .t { display: none; }
+        #rail .desc { min-height: 4.35em; }
+        #rail .status { min-height: 2.9em; }
+        #rail.told .row > * { flex: 1 1 40%; min-height: 44px; }
+      }
       #err { position: fixed; inset: 0; display: none; place-items: center; padding: 24px; color: #ede9df; font: 14px sans-serif; text-align: center; }
     </style>
   </head>
   <body data-engine="loading">
-    <canvas id="c" aria-label="The story of the frame: one zoom from one cell to the horizon of the universe. Wheel or pinch to zoom, W and S to fly in and out, drag to turn, B switches between the host band and the whole range."></canvas>
+    <canvas id="c" aria-label="The story of the frame: one zoom from one cell to the horizon of the universe. The story plays itself; the card at the bottom of the page tells it and holds its buttons. Exit the story to zoom and turn freely: wheel or pinch to zoom, drag to turn."></canvas>
     <div id="err"></div>
-    <section id="end" aria-label="The end of the story">
-      <p id="end-sentence"></p>
-      <div class="row">
-        <a id="end-predictions" href="predictions.html"></a>
-        <a id="end-scientists" href="scientists.html"></a>
-        <button id="end-again" type="button"></button>
-      </div>
-    </section>
-    <button id="rail-open" type="button" hidden>🎬 Play the story</button>
-    <section id="rail" aria-label="The story, on rails" aria-live="polite">
+    <section id="rail" aria-label="The story">
       <div class="card">
         <div class="track"><div class="fill" id="rail-fill"></div></div>
         <div class="body" id="rail-body"></div>
       </div>
     </section>
-    <details id="numbers"><summary>the numbers, in full</summary><table id="numbers-table"></table></details>
     <script type="module">
       import { createDrawer } from "./draw.js";
       import { createTextProvider } from "./text.js";
@@ -78,7 +66,7 @@
       const DPR = q.get("dpr") ? Number(q.get("dpr")) : devicePixelRatio;
       const text = createTextProvider(gl, { dpr: DPR });
       let w = null;
-      const enc = new TextEncoder(), dec = new TextDecoder();
+      const dec = new TextDecoder();
       const env = {
         host_text(ptr, len, style, out) {
           const s = dec.decode(new Uint8Array(w.memory.buffer, ptr, len));
@@ -91,6 +79,7 @@
       const { instance } = await WebAssembly.instantiate(await (await fetch("holon_draw_ladder.wasm")).arrayBuffer(), { env });
       w = instance.exports;
       window.holonLadder = w;
+      const str = (len) => dec.decode(new Uint8Array(w.memory.buffer, w.hl_text_ptr(), len));
       const drawer = createDrawer(gl, { text });
       // the host's band: on this page there is no host, so with the switch OFF the ladder draws the
       // whole range itself (an empty band); with it ON the zoom is held to the twin's street-to-globe
@@ -98,7 +87,7 @@
       const BAND = [Number(q.get("lo") || -1.0), Number(q.get("hi") || 4.2)];
       const hosted = q.has("lo") || q.has("hi");
       let clamp = q.get("switch") === "on";
-      const setBand = () => { clamp ? w.hl_band(BAND[0], BAND[1], 1) : hosted ? w.hl_band(BAND[0], BAND[1], 0) : w.hl_band(0, 0, 0); setLine(); };
+      const setBand = () => { clamp ? w.hl_band(BAND[0], BAND[1], 1) : hosted ? w.hl_band(BAND[0], BAND[1], 0) : w.hl_band(0, 0, 0); };
       // the zoom (log10 metres per device pixel) eases toward a target, so a wheel notch or a key is
       // a smooth move; it opens on the story's first scene, one cell and one frame, unless ?z= or
       // ?scene= says otherwise. The engine says where each scene is best seen.
@@ -108,12 +97,8 @@
       const start = home(Math.max(0, sceneAt(Number(q.get("scene") || 1))));
       const view = { z: q.get("z") ? Number(q.get("z")) : start.z, yaw: q.get("z") ? 0.8 : start.yaw, pitch: q.get("z") ? 0.42 : start.pitch };
       let target = view.z;
-      const NAV = 0x50000000, STORY = 0x51000000, STORY_SLIDER = STORY + 2;
+      const NAV = 0x50000000;
       const zoomBy = (d) => { target = w.hl_clamp_z(target + d); };
-      const setLine = () => {
-        const s = (clamp ? "switch ON: street to globe" : "switch OFF: one cell to the horizon") + "  ·  fly: W/S in and out, A/D, R/F, Q/E, arrows; drag to turn, right-drag to pan";
-        const b = enc.encode(s); const p = w.hl_scratch(b.length); new Uint8Array(w.memory.buffer, p, b.length).set(b); w.hl_caption_line(p, b.length);
-      };
       setBand();
       // FLIGHT: keys held move continuously. W and S fly in and out (the zoom, two decades a
       // second), A and D slide left and right, R and F up and down (a fifth of the view a second),
@@ -137,6 +122,7 @@
         if (held.has("ArrowDown")) view.pitch = Math.max(-1.45, view.pitch - 0.8 * f);
       };
       addEventListener("keydown", (e) => {
+        if (guided()) return; // on rails the story holds the view; only the dock's buttons act
         const k = e.key;
         const kk = k.length === 1 ? k.toLowerCase() : k;
         if (FLY.has(kk) || k === "Shift") { held.add(kk); if (k.startsWith("Arrow")) e.preventDefault(); return; }
@@ -149,15 +135,14 @@
       });
       // a wheel notch (or a trackpad's equivalent, or a pinch, which browsers send as a wheel with
       // ctrl held) is a third of a decade; lines and pages are converted to pixels first
-      // a wheel notch (or a trackpad's equivalent, or a pinch, which browsers send as a wheel with
-      // ctrl held) is a third of a decade; lines and pages are converted to pixels first
       canvas.addEventListener("wheel", (e) => {
         e.preventDefault();
+        if (guided()) return;
         const px = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 800 : 1);
         zoomBy(px * (e.ctrlKey ? 0.01 : 0.0033));
       }, { passive: false });
       canvas.addEventListener("contextmenu", (e) => e.preventDefault());
-      canvas.addEventListener("dblclick", (e) => { if (!w.hl_pick(...dev(e))) zoomBy(-1); });
+      canvas.addEventListener("dblclick", (e) => { if (!guided() && !w.hl_pick(...dev(e))) zoomBy(-1); });
       // the engine's navigation control, and the usual mouse: left-drag orbits, right- or
       // shift-drag pans, wheel or pinch zooms, double-click zooms in
       const dev = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) * canvas.width / r.width, (e.clientY - r.top) * canvas.height / r.height]; };
@@ -180,10 +165,11 @@
       };
       let drag = null; const touches = new Map(); let pinch = null;
       canvas.addEventListener("pointerdown", (e) => {
+        // A TOUCH NEVER PAUSES THE STORY. On rails the canvas takes no gesture at all: the story
+        // keeps the view, and only the dock's Pause and Exit buttons change that.
+        if (guided()) return;
         canvas.setPointerCapture(e.pointerId); touches.set(e.pointerId, [e.clientX, e.clientY]);
         const [x, y] = dev(e), tag = w.hl_pick(x, y);
-        if (tag === STORY_SLIDER) { drag = { mode: "story-slider" }; w.hl_story_slide(x); return; }
-        if (tag >= STORY && tag < STORY + 0x1000000) { const to = w.hl_story_act(tag); if (!Number.isNaN(to)) target = w.hl_clamp_z(to); drag = null; return; }
         if (tag === NAV + 1) drag = { mode: "ring", x: e.clientX, y: e.clientY, a: Math.atan2(y - w.hl_nav(1), x - w.hl_nav(0)) };
         else if (tag === NAV + 11) { drag = { mode: "slider" }; target = w.hl_clamp_z(w.hl_nav_z(y)); }
         else if (tag) { act(tag); drag = null; }
@@ -196,80 +182,81 @@
         const [x, y] = dev(e);
         if (drag.mode === "ring") { const a = Math.atan2(y - w.hl_nav(1), x - w.hl_nav(0)); view.yaw += a - drag.a; drag.a = a; }
         else if (drag.mode === "slider") target = w.hl_clamp_z(w.hl_nav_z(y));
-        else if (drag.mode === "story-slider") w.hl_story_slide(x);
         else if (drag.mode === "pan") { const s = canvas.width / canvas.getBoundingClientRect().width; panBy(-(e.clientX - drag.x) * s, (e.clientY - drag.y) * s); }
         else { view.yaw -= (e.clientX - drag.x) * 0.006; view.pitch = Math.max(-1.45, Math.min(1.45, view.pitch + (e.clientY - drag.y) * 0.006)); }
         drag.x = e.clientX; drag.y = e.clientY;
       });
       const up = (e) => { touches.delete(e.pointerId); pinch = null; drag = null; };
       canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
-      const str = (len) => dec.decode(new Uint8Array(w.memory.buffer, w.hl_text_ptr(), len));
-      { const t = document.getElementById("numbers-table");
-        for (let i = 0; i < w.hl_frame_summary_len(); i++) {
-          const tr = document.createElement("tr");
-          for (const which of [0, 1, 2]) { const td = document.createElement("td"); td.textContent = str(w.hl_frame_summary_text(i, which)); tr.appendChild(td); }
-          t.appendChild(tr);
-        } }
-      { // the end panel: its words are the engine's; it shows when the last scene is on screen
-        const endEl = document.getElementById("end");
-        document.getElementById("end-sentence").textContent = str(w.hl_end_sentence());
-        document.getElementById("end-predictions").textContent = str(w.hl_end_label(0));
-        document.getElementById("end-scientists").textContent = str(w.hl_end_label(1));
-        const again = document.getElementById("end-again");
-        again.textContent = str(w.hl_end_label(2));
-        again.addEventListener("click", () => { const h = home(0); target = w.hl_clamp_z(h.z); view.yaw = h.yaw; view.pitch = h.pitch; w.hl_pan_reset(); });
-        window.holonEndUpdate = () => { const on = !window.holonRailOn && w.hl_story_at() === 12 && view.z >= 24.3; endEl.classList.toggle("on", on); };
-      }
-      // THE STORY ON RAILS (after CEWPOS's tour): it plays itself from the engine's homes, a scene at
-      // a time, each held for its own reading time, then the view travels to the next. Pause, back,
-      // forward and exit sit on the dock; any wheel, drag or key of the reader's own pauses it.
-      // When it ends, or on exit, the whole zoom is the reader's: one cell to the horizon, which
-      // the engine draws anyway. The dock comes back from the button at the top left.
-      const N = w.hl_story_len(), HOLD = (i) => w.hl_story_hold(i); // each scene held for its own reading time, the engine's
-      const rail = { on: !q.get("z"), paused: false, done: false, i: Math.max(0, sceneAt(Number(q.get("scene") || 1))), t: 0, aim: null };
-      const railEl = document.getElementById("rail"), railBody = document.getElementById("rail-body"), railFill = document.getElementById("rail-fill"), railOpen = document.getElementById("rail-open");
-      const sceneName = (i) => str(w.hl_story_name(i));
-      const railGo = (i) => { rail.i = Math.max(0, Math.min(N - 1, i)); rail.t = 0; const h = home(rail.i); target = w.hl_clamp_z(h.z); rail.aim = h; w.hl_pan_reset(); railDraw(); };
-      const railStatus = () => {
-        if (rail.paused) return "Paused · zoom and turn freely";
-        if (Math.abs(target - view.z) >= 1e-2) return "Travelling to " + sceneName(rail.i);
-        return "Holding · next scene in " + Math.max(0, Math.ceil(HOLD(rail.i) - rail.t)) + " s";
-      };
+      // THE STORY ON RAILS (after CEWPOS's tour), told in ONE card at the bottom of the page. It
+      // plays itself from the engine's homes, a scene at a time; each scene's sentences are beats
+      // shown one at a time, and under them a live line says what the scene is doing now. Every
+      // one of those words is the engine's (hl_story_name, hl_story_sentence, hl_story_status).
+      // Pause, back, forward and exit are the card's buttons and NOTHING ELSE pauses: no touch,
+      // wheel or key on the canvas. While the story holds the view the engine draws no control
+      // over the scene; on exit, or at the end, the whole zoom is the reader's, the engine's
+      // navigation control comes back, and the card folds to the rung's name and its line.
+      const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const N = w.hl_story_len(), HOLD = (i) => w.hl_story_hold(i); // each scene held for its own time, the engine's
+      const rail = { on: !q.get("z"), paused: false, done: false, i: Math.max(0, sceneAt(Number(q.get("scene") || 1))), t: 0, arrived: false, aim: null };
+      const guided = () => rail.on && !rail.done && !rail.paused;
+      window.holonRail = rail;
+      const railEl = document.getElementById("rail"), railBody = document.getElementById("rail-body"), railFill = document.getElementById("rail-fill");
+      const sceneName = (i) => { const t = str(w.hl_story_name(i)); return t.charAt(0).toUpperCase() + t.slice(1); };
+      const sentence = (i, t) => str(w.hl_story_sentence(i, w.hl_story_beat(i, t)));
+      const railGo = (i) => { rail.i = Math.max(0, Math.min(N - 1, i)); rail.t = 0; rail.arrived = false; const h = home(rail.i); target = w.hl_clamp_z(w.hl_story_zoom(rail.i, 0)); rail.aim = h; w.hl_pan_reset(); railDraw(); };
       const railDraw = () => {
-        railEl.hidden = !rail.on; railOpen.hidden = rail.on; window.holonRailOn = rail.on;
-        railEl.classList.toggle("paused", rail.paused);
-        if (!rail.on) return;
-        if (rail.done) {
-          railBody.innerHTML = `<div class="top"><div class="badges"><span class="live"><span class="dot"></span>THE STORY IS TOLD</span></div><div class="ctl"><button type="button" data-r="close">✕ Close</button></div></div>
-            <div class="title">Now the whole zoom is yours</div>
-            <div class="status"><span>Scroll or pinch to go from one cell to the edge of the universe</span><span>${N}/${N}</span></div>
-            <div class="row"><button type="button" class="go" data-r="replay">Replay the story</button><button type="button" data-r="close">Explore freely</button><a class="btn" href="predictions.html">${str(w.hl_end_label(0))}</a><a class="btn" href="scientists.html">${str(w.hl_end_label(1))}</a></div>`;
+        railEl.className = !rail.on ? "free" : rail.done ? "told" : rail.paused ? "paused" : "";
+        // the engine's own overlay: never its caption panel on this page, and its navigation
+        // control only when the view is the reader's
+        w.hl_overlay(0, rail.on && !rail.done ? 0 : 1);
+        if (!rail.on) {
+          railBody.innerHTML = `<div class="top"><div class="title" id="rail-title"></div><div class="ctl"><button type="button" class="go" data-r="play" aria-label="Play the story">▶<span class="t">Play the story</span></button></div></div>
+            <div class="status" id="rail-status"></div>`;
+          railFill.style.width = "0";
+        } else if (rail.done) {
+          railBody.innerHTML = `<div class="top"><div class="badges"><span class="live"><span class="dot"></span>THE STORY IS TOLD</span></div></div>
+            <div class="desc" id="rail-desc">${esc(str(w.hl_end_sentence()))}</div>
+            <div class="row"><a class="btn" id="end-predictions" href="predictions.html">${esc(str(w.hl_end_label(0)))}</a><a class="btn" id="end-scientists" href="scientists.html">${esc(str(w.hl_end_label(1)))}</a><button type="button" class="go" data-r="replay">${esc(str(w.hl_end_label(2)))}</button><button type="button" data-r="close">Explore freely</button></div>`;
           railFill.style.width = "100%";
-          return;
+        } else {
+          railBody.innerHTML = `<div class="top"><div class="badges"><span class="live"><span class="dot"></span><span class="t">${rail.paused ? "PAUSED" : "ON RAILS"}</span></span><span class="pill">SCENE ${rail.i + 1} OF ${N}</span></div>
+            <div class="ctl"><button type="button" data-r="pause" aria-label="${rail.paused ? "Resume the story" : "Pause the story"}">${rail.paused ? "▶" : "⏸"}<span class="t">${rail.paused ? "Resume" : "Pause"}</span></button><button type="button" data-r="prev" aria-label="Previous scene" ${rail.i === 0 ? "disabled" : ""}>⏮</button><button type="button" data-r="next" aria-label="Next scene">⏭</button><button type="button" data-r="close" aria-label="Exit the story">✕<span class="t">Exit</span></button></div></div>
+            <div class="title">${esc(sceneName(rail.i))}</div>
+            <div class="desc" id="rail-desc" aria-live="polite">${esc(sentence(rail.i, rail.t))}</div>
+            <div class="status" id="rail-status"></div>`;
         }
-        railBody.innerHTML = `<div class="top"><div class="badges"><span class="live"><span class="dot"></span>ON RAILS</span><span class="pill">SCENE ${rail.i + 1} OF ${N}</span></div>
-          <div class="ctl"><button type="button" data-r="pause" aria-label="${rail.paused ? "Resume the story" : "Pause the story"}">${rail.paused ? "▶ Resume" : "⏸ Pause"}</button><button type="button" data-r="prev" aria-label="Previous scene" ${rail.i === 0 ? "disabled" : ""}>⏮</button><button type="button" data-r="next" aria-label="Next scene">⏭</button><button type="button" data-r="close" aria-label="Exit the story">✕ Exit</button></div></div>
-          <div class="title">${sceneName(rail.i)}</div>
-          <div class="status"><span id="rail-status">${railStatus()}</span><span>${rail.i + 1}/${N}</span></div>`;
+        railShown.desc = railShown.status = railShown.title = null;
+        railInset();
       };
-      const railPause = () => { if (rail.on && !rail.done && !rail.paused) { rail.paused = true; rail.aim = null; railDraw(); } };
-      const railFinish = () => { rail.done = true; rail.paused = false; railDraw(); };
+      // the engine is told how much of the window's foot the card covers: it draws the scene in
+      // the middle of what is left and stands its navigation control above the card
+      const railInset = () => w.hl_inset(Math.max(0, innerHeight - railEl.getBoundingClientRect().top) * DPR);
+      new ResizeObserver(railInset).observe(railEl);
+      addEventListener("resize", railInset);
+      const railFinish = () => { rail.done = true; rail.paused = false; rail.aim = null; railDraw(); };
       const railStart = (i) => { rail.on = true; rail.done = false; rail.paused = false; railGo(i); };
       railEl.addEventListener("click", (e) => {
         const r = e.target.closest("[data-r]"); if (!r) return;
-        const k = r.dataset.r;
-        if (k === "pause") { rail.paused = !rail.paused; if (!rail.paused) { const at = sceneAt(w.hl_story_at()); railGo(at >= 0 ? at : rail.i); } else rail.aim = null; railDraw(); }
+        const k = r.dataset.r, here = () => { const at = sceneAt(w.hl_story_at()); return at >= 0 ? at : rail.i; };
+        if (k === "pause") { rail.paused = !rail.paused; if (!rail.paused) railGo(here()); else { rail.aim = null; railDraw(); } }
         else if (k === "prev") { rail.paused = false; railGo(rail.i - 1); }
         else if (k === "next") { rail.paused = false; if (rail.i < N - 1) railGo(rail.i + 1); else railFinish(); }
-        else if (k === "close") { rail.on = false; rail.aim = null; railDraw(); }
+        else if (k === "close") { rail.on = false; rail.done = false; rail.paused = false; rail.aim = null; railDraw(); }
         else if (k === "replay") railStart(0);
+        else if (k === "play") railStart(here());
       });
-      railOpen.addEventListener("click", () => { const at = sceneAt(w.hl_story_at()); railStart(at >= 0 ? at : 0); });
-      canvas.addEventListener("wheel", railPause, { passive: true });
-      canvas.addEventListener("pointerdown", (e) => { const tag = w.hl_pick(...dev(e)); if (!(tag >= STORY && tag < STORY + 0x1000000)) railPause(); });
-      addEventListener("keydown", (e) => { if (!["Tab", "Enter", " ", "Escape"].includes(e.key)) railPause(); });
-      document.getElementById("end-again").addEventListener("click", () => railStart(0));
-      let railShown = "";
+      // the card's words that change while it stands: the sentence on show, the live line, and
+      // (exploring freely) the rung's name; asked of the engine five times a second
+      const railShown = { desc: null, status: null, title: null, at: 0 };
+      const put = (id, key, text) => { if (railShown[key] === text) return; const el = document.getElementById(id); if (el) { el.textContent = text; railShown[key] = text; } };
+      const railWords = (now) => {
+        if (now - railShown.at < 200 && railShown.status !== null) return;
+        railShown.at = now;
+        if (!rail.done) put("rail-status", "status", str(w.hl_story_status()));
+        if (!rail.on) put("rail-title", "title", str(w.hl_rung_name()));
+        else if (!rail.done) put("rail-desc", "desc", sentence(rail.i, rail.t));
+      };
       const railStep = (dt) => {
         if (rail.aim) { // turn toward the scene's own angle while the zoom travels
           const k = Math.min(1, dt * 2);
@@ -278,13 +265,18 @@
         }
         if (!rail.on || rail.done) return;
         if (!rail.paused) {
-          if (Math.abs(target - view.z) < 1e-2) rail.t += dt; // the hold starts when the view arrives
+          if (!rail.arrived && Math.abs(target - view.z) < 1e-2) rail.arrived = true; // the hold starts when the view arrives
+          if (rail.arrived) {
+            rail.t += dt;
+            // a scene that is a journey moves the view itself, along the engine's own path
+            const z = w.hl_clamp_z(w.hl_story_zoom(rail.i, rail.t));
+            if (z !== target) { target = z; view.z = z; }
+          }
           if (rail.t >= HOLD(rail.i)) { if (rail.i < N - 1) railGo(rail.i + 1); else railFinish(); return; }
         }
-        railFill.style.width = (rail.paused ? 0 : Math.min(1, rail.t / HOLD(rail.i)) * 100) + "%";
-        const s = railStatus(); if (s !== railShown) { railShown = s; const el = document.getElementById("rail-status"); if (el) el.textContent = s; }
+        railFill.style.width = Math.min(1, rail.t / HOLD(rail.i)) * 100 + "%";
       };
-      railDraw();
+      if (rail.on) railGo(rail.i); else railDraw();
       const batches = []; const pool = [];
       let last = performance.now(), first = true;
       function frame(now) {
@@ -301,7 +293,7 @@
         const epoch = text.epoch;
         let n = w.hl_view(view.z, view.yaw, view.pitch, W, H, DPR, Date.now() / 1000);
         if (text.epoch !== epoch) { w.hl_text_stale(); n = w.hl_view(view.z, view.yaw, view.pitch, W, H, DPR, Date.now() / 1000); }
-        window.holonEndUpdate();
+        railWords(now);
         for (let p = 0; p < n; p++) {
           const m = w.hl_pass_batches(p); batches.length = 0;
           for (let i = 0; i < m; i++) {

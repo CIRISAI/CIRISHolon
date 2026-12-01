@@ -1,4 +1,4 @@
-//! Scene 1, one cell and one frame, and scene 3, the counted gap.
+//! Scene 1, one cell and one frame, and scene 2, the counted gap.
 //!
 //! # Scene 1
 //!
@@ -15,18 +15,23 @@
 //! stronger line. At zoom `z` a cell is `frame::cells(10^z)^-1` device pixels wide
 //! ([`Grid::tiles`] draws it at exactly that width; a test holds it).
 //!
-//! # Scene 3
+//! # Scene 2
 //!
-//! The same walk, counted in powers of ten of frames: each row is the walk's density over the
-//! fraction of the way to the edge of the cone, at the frame count the row stands for, and the
-//! rows climb as the count does. Nothing is computed between one cell and the first computed
-//! rung but this walk and the count (`frame::cells`, `frame::frames`).
+//! Nothing on the record lives between one cell and the first computed rung, so the scene is the
+//! ZOOM itself: the story pulls the view back from scene 1's cells toward the size of an atom
+//! ([`Gap::travel`]), and the live line counts the cells across the view (`frame::cells`). What is
+//! drawn is the grid of cells counted in powers of ten (a line every ten, hundred, thousand
+//! cells, each lattice fading in as its squares grow wide enough to see and running off the
+//! window as they outgrow it), and the walk of scene 1, still running, which shrinks to a point
+//! of light as the view pulls back.
 //!
 //! # The look
 //!
 //! A DIAGRAM of a computed walk: flat marks in their exact colour, a glow made of two lines.
 //! Nothing this small can be seen, and the sentence says so.
-use holon_closure::walk::{CountedWalk, Walk, BINS, COIN_A, HALF_WIDTH};
+use holon_closure::walk::{Walk, COIN_A, HALF_WIDTH};
+use std::cell::Cell;
+use std::rc::Rc;
 use crate::scenes::micro::{faded, tile};
 use crate::story::{self, Chip, Control};
 use crate::view::View;
@@ -85,6 +90,8 @@ pub struct Grid {
     owed: f64,
     /// Engine frames per second of the visitor's time.
     rate: f64,
+    /// The frames taken and the owed part of the next, for the scene above to draw the same walk.
+    beat: Rc<Cell<(u64, f64)>>,
 }
 
 impl Default for Grid {
@@ -99,7 +106,12 @@ impl Grid {
         // from above as the owed part of it grows, so the picture glides instead of jumping
         let mut walk = Walk::new(COIN_A, KEEP);
         walk.step();
-        Grid { walk, owed: 0.0, rate: 3.0 }
+        Grid { walk, owed: 0.0, rate: 3.0, beat: Rc::new(Cell::new((0, 0.0))) }
+    }
+    /// The frames this walk has taken and the owed part of its next, kept up to date: what the
+    /// counted gap draws its point of light from.
+    pub fn beat(&self) -> Rc<Cell<(u64, f64)>> {
+        self.beat.clone()
     }
     /// Frames taken: how many rows below the present one the picture has to show.
     pub fn wall_cell(&self) -> u64 {
@@ -114,6 +126,7 @@ impl Grid {
         for _ in 0..n {
             self.walk.step();
         }
+        self.beat.set((self.wall_cell(), self.owed.clamp(0.0, 1.0)));
     }
 }
 
@@ -160,6 +173,12 @@ impl Scene for Grid {
             self.walk.step();
             self.owed = (self.owed - 1.0).min(0.99);
         }
+        self.beat.set((self.wall_cell(), self.owed.clamp(0.0, 1.0)));
+    }
+    /// The frame the walk is on and how far its light has gone: one cell every frame.
+    fn action_line(&self, _z: f64, _width_px: f64) -> Option<String> {
+        let k = self.wall_cell();
+        Some(format!("Frame {k} · the light is {k} cell{} out", if k == 1 { "" } else { "s" }))
     }
     fn tiles(&mut self, z: f64, clock: f64, alpha: f64) -> Vec<Tile> {
         // seen flat on, as scene 1 opens
@@ -169,6 +188,9 @@ impl Scene for Grid {
     fn tiles_in(&mut self, z: f64, _clock: f64, alpha: f64, view: &View) -> Vec<Tile> {
         let mpp = 10f64.powf(z - GRID_UNIT as f64); // units per device pixel
         let cell = cell_units();
+        // the walk is kept in the window: see `walk_lift`
+        let lift = walk_lift(view, (self.wall_cell(), self.owed.clamp(0.0, 1.0)), cell);
+        let view = &lifted(view, lift);
         let ppc = cell / mpp; // device pixels per cell
         let k = self.wall_cell();
         let kf = k as f64;
@@ -231,6 +253,11 @@ impl Scene for Grid {
             }
         }
 
+        // once single cells are too fine to see, the same grid counted in tens, hundreds, thousands
+        if fade < 1.0 {
+            decade_lattice(&mut m, view, GRID_UNIT, z, (k, s), 1.0 - fade, 1);
+        }
+
         // THE WALK: every cell of every row at the density the engine computed there, the present
         // row and the frames already taken below it
         if ppc >= 1.0 && cols.1 >= cols.0 {
@@ -289,16 +316,90 @@ impl Scene for Grid {
             m.push(Instance::new(Kind::Disc, [edge, now_y, dz(3.0)], [(2.5 * mpp) as f32, 0.0, 0.0]).colour(AMBER).tagged(WALL_TAG));
             m.push(Instance::new(Kind::Disc, [-edge, now_y, dz(3.0)], [(2.5 * mpp) as f32, 0.0, 0.0]).colour(GREEN));
         }
-        vec![thin_tile(0x5200_0100, 10, m, alpha)]
+        let mut t = thin_tile(0x5200_0100, 10, m, alpha);
+        t.origin[1] += lift;
+        vec![t]
     }
 }
 
-/// Scene 3: the counted gap.
+/// How far up its own plane the walk's picture is moved so that it stays in the window: the
+/// present row is drawn at the scene's origin and the frames taken stack below it, so the walk's
+/// middle is half its depth below the focus. The picture is raised by that half depth, and by no
+/// more than two fifths of the free window's height (as it lies on the tilted plane), where the
+/// present row stops just under the top and the oldest frames run off the foot.
+fn walk_lift(view: &View, walk: (u64, f64), cell: f64) -> f64 {
+    let depth = (walk.0 as f64 + walk.1) * cell;
+    let free = (view.height - view.inset_bottom).max(1.0) * view.px / view.pitch.sin().abs().max(0.2);
+    (0.5 * depth).min(0.4 * free)
+}
+
+/// `view` as the picture sees it once the picture is moved `lift` up its plane: the same window
+/// looking at a point `lift` lower.
+fn lifted(view: &View, lift: f64) -> View {
+    let mut v = *view;
+    v.focus[1] -= lift;
+    v.eye[1] -= lift;
+    v
+}
+
+/// The squares of the grid counted in powers of ten that a view at zoom `z` shows: for each, the
+/// power (a square is `10^e` cells on a side) and its weight, from 0 where a square is fourteen
+/// device pixels wide to 1 at ninety. A square wider than thirty thousand pixels is not drawn.
+pub fn decade_levels(z: f64) -> Vec<(i32, f64)> {
+    let ppc = PLANCK_LENGTH_M / 10f64.powf(z); // device pixels per cell
+    let lo = (14.0 / ppc).log10().ceil().max(0.0) as i32;
+    let hi = (30000.0 / ppc).log10().floor() as i32;
+    (lo..=hi)
+        .map(|e| {
+            let t = ((ppc * 10f64.powi(e) - 14.0) / 76.0).clamp(0.0, 1.0);
+            (e, t * t * (3.0 - 2.0 * t))
+        })
+        .filter(|l| l.1 > 0.0)
+        .collect()
+}
+
+/// The most lines one lattice draws each way.
+const LATTICE_LINES: i64 = 400;
+
+/// THE GRID COUNTED IN POWERS OF TEN, over all the window shows: for each power from
+/// `min_level` that [`decade_levels`] gives, a line every `10^e` cells across and every `10^e`
+/// frames up. Columns are numbered from cell zero and rows from frame zero (`walk` is the frames
+/// taken and the owed part of the next), exactly as scene 1 numbers its tenth lines, so the lines
+/// of the two scenes are the same lines.
+fn decade_lattice(m: &mut Vec<Instance>, view: &View, unit: i32, z: f64, walk: (u64, f64), weight: f64, min_level: i32) {
+    let mpp = 10f64.powf(z - unit as f64);
+    let cell = PLANCK_LENGTH_M / 10f64.powi(unit);
+    let seen = view.region(0.0, 8.0, 4000.0 * mpp);
+    let (lo, hi) = if seen.empty { ([-600.0 * mpp; 2], [600.0 * mpp; 2]) } else { (seen.lo, seen.hi) };
+    let apex = -(walk.0 as f64 + walk.1) * cell; // frame zero, in the row of cell zero
+    for (e, w) in decade_levels(z).into_iter().filter(|l| l.0 >= min_level) {
+        let s = cell * 10f64.powi(e);
+        let s_px = s / mpp;
+        let col = [GREEN[0], GREEN[1], GREEN[2], (150.0 * w * weight.clamp(0.0, 1.0)) as u8];
+        let width = ((1.0 + (s_px / 900.0).min(1.0)) * mpp) as f32;
+        let span = |a: f64, b: f64, off: f64| {
+            let (j0, j1) = (((a - off) / s).floor() as i64, ((b - off) / s).ceil() as i64);
+            let mid = (j0 + j1) / 2;
+            (j0.max(mid - LATTICE_LINES / 2), j1.min(mid + LATTICE_LINES / 2))
+        };
+        let (j0, j1) = span(lo[0], hi[0], 0.5 * cell);
+        for j in j0..=j1 {
+            let x = (j as f64 * s + 0.5 * cell) as f32;
+            m.push(line([x, hi[1] as f32, 0.0], [x, lo[1] as f32, 0.0], width, col));
+        }
+        let (r0, r1) = span(lo[1], hi[1], apex + 0.5 * cell);
+        for r in r0..=r1 {
+            let y = (r as f64 * s + apex + 0.5 * cell) as f32;
+            m.push(line([lo[0] as f32, y, 0.0], [hi[0] as f32, y, 0.0], width, col));
+        }
+    }
+}
+
+/// Scene 2: the counted gap.
 pub struct Gap {
-    walk: CountedWalk,
-    owed: f64,
-    /// Whether the last drawn frame showed this scene: the count runs only while it is looked at.
-    seen: bool,
+    /// The frames the walk of scene 1 has taken and the owed part of its next, as that scene
+    /// keeps them ([`Grid::beat`]).
+    walk: Rc<Cell<(u64, f64)>>,
 }
 
 impl Default for Gap {
@@ -307,29 +408,25 @@ impl Default for Gap {
     }
 }
 
-/// Engine frames per second of the visitor's time on scene 2.
-const GAP_RATE: f64 = 12.0;
-/// Device pixels per decade of frames, and half the width of the cone, on scene 2.
-const DECADE_PX: f64 = 260.0;
-const HALF_PX: f64 = 330.0;
+/// The seconds the story takes to pull the view back across the gap.
+pub const GAP_RUN_S: f64 = 10.0;
 
 impl Gap {
+    /// A gap with no walk below it: the point of light stays one cell.
     pub fn new() -> Gap {
-        Gap { walk: CountedWalk::new(), owed: 0.0, seen: false }
+        Gap { walk: Rc::new(Cell::new((0, 0.0))) }
     }
-    /// Frames the counted walk has taken.
+    /// The gap above `grid`: it draws that scene's walk, still running.
+    pub fn above(grid: &Grid) -> Gap {
+        Gap { walk: grid.beat() }
+    }
+    /// Frames the walk below has taken.
     pub fn frames(&self) -> u64 {
-        self.walk.frames()
-    }
-    /// Take `n` frames.
-    pub fn step_frames(&mut self, n: u64) {
-        for _ in 0..n {
-            self.walk.step();
-        }
+        self.walk.get().0
     }
 }
 
-/// log10 of scene 3's unit in metres.
+/// log10 of scene 2's unit in metres.
 pub const GAP_UNIT: i32 = -27;
 
 impl Scene for Gap {
@@ -343,7 +440,7 @@ impl Scene for Gap {
         Status::Simulated
     }
     fn source(&self) -> &'static str {
-        "Computed live, drawn as a diagram: nothing on this record is worked out between one cell and the first rung that is (the one-space-dimension chain, at about 1e-18 m) except the walk of the rung below, which keeps running here and is counted in powers of ten of frames. Each row is the walk's density at the frame count the row stands for, across the fraction of the way to the edge of the light cone (the edge is the same at every count, one cell per frame), in amber for the share moving right and green for the share moving left; the tick on each power of ten is at that count, and the bright line is the count now, 12 frames a second of the visitor's time. The engine computes every row in holon-closure (walk.rs) and the counts in cells and in frames (holon-closure, frame::cells and frame::frames). Nothing is drawn of the vacuum between that the record does not have. Where the first horizon's scene lands it will take part of this stretch."
+        "Computed live, drawn as a diagram: nothing on this record is worked out between one cell and the first rung that is (the one-space-dimension chain, at about 1e-18 m), so this rung only counts. The lines are the grid of cells counted in powers of ten: a line every ten, hundred, thousand cells across and every ten, hundred, thousand frames up, numbered from cell zero and frame zero, each lattice drawn while its squares are wide enough to see. The point of light at the centre is the walk of the rung below, still running: its light cone, one cell per frame, seen from further and further away. The counts of cells and of frames across the view are the engine's (holon-closure, frame::cells and frame::frames). Nothing is drawn of the vacuum between that the record does not have. Where the first horizon's scene lands it will take part of this stretch."
     }
     fn span(&self) -> (f64, f64) {
         (super::GRID_TOP, super::GAP_TOP)
@@ -359,66 +456,41 @@ impl Scene for Gap {
     fn chips(&self, _z: f64) -> Vec<Chip> {
         story::scene(2).chips.to_vec()
     }
-    /// The count climbs only while the scene is on the screen; at most one frame per drawn frame.
-    fn advance(&mut self, dt: f64) {
-        if !(dt.is_finite() && dt > 0.0) || !self.seen {
-            self.seen = false;
-            return;
-        }
-        self.seen = false;
-        self.owed += GAP_RATE * dt;
-        if self.owed >= 1.0 {
-            self.walk.step();
-            self.owed = (self.owed - 1.0).min(0.99);
-        }
+    /// The count of cells across the view, live: it climbs as the view pulls back.
+    fn action_line(&self, z: f64, width_px: f64) -> Option<String> {
+        Some(story::cells_line(z, width_px))
     }
-    fn tiles(&mut self, z: f64, _clock: f64, alpha: f64) -> Vec<Tile> {
-        self.seen = true;
-        let mpp = 10f64.powf(z - GAP_UNIT as f64);
-        let px = |v: f64| (v * mpp) as f32;
-        let (d, half) = (DECADE_PX, HALF_PX);
-        let k = self.walk.frames().max(1);
-        let lk = (k as f64).log10();
-        // the count now is the top; a decade is `d` pixels; the diagram slides down as the count climbs
-        let y_of = |t: f64| 100.0 - (lk - t.max(1.0).log10()) * d;
+    /// The scene is the zoom: from where scene 1 hands over to just short of the first computed rung.
+    fn travel(&self) -> Option<(f64, f64, f64)> {
+        Some((super::GRID_TOP, super::GAP_TOP - 0.1, GAP_RUN_S))
+    }
+    fn tiles(&mut self, z: f64, clock: f64, alpha: f64) -> Vec<Tile> {
+        let home = story::scene(2).home;
+        self.tiles_in(z, clock, alpha, &View::posed(z, GAP_UNIT, home.1, home.2))
+    }
+    fn tiles_in(&mut self, z: f64, _clock: f64, alpha: f64, view: &View) -> Vec<Tile> {
+        let mpp = 10f64.powf(z - GAP_UNIT as f64); // units per device pixel
+        let cell = PLANCK_LENGTH_M / 10f64.powi(GAP_UNIT);
+        let walk = self.walk.get();
+        // moved with the walk as scene 1 moves it, so the two scenes' cones lie on each other
+        let lift = walk_lift(view, walk, cell);
+        let view = &lifted(view, lift);
         let mut m: Vec<Instance> = Vec::new();
-        // a rule at every power of ten frames, from 1 up to the count
-        let mut e = 0i32;
-        while 10f64.powi(e) <= k as f64 {
-            let y = y_of(10f64.powi(e));
-            m.push(line([px(-half - 26.0), px(y), 0.0], [px(half), px(y), 0.0], px(1.0), [PAPER[0], PAPER[1], PAPER[2], if e == 0 { 120 } else { 70 }]));
-            m.push(line([px(-half - 26.0), px(y), 0.0], [px(-half - 6.0), px(y), 0.0], px(3.0), [PAPER[0], PAPER[1], PAPER[2], 220]));
-            e += 1;
-        }
-        // the walk's rows: the ones kept, and the one it is on
-        let live = self.walk.profile();
-        let mut rows: Vec<(u64, &[[f32; 2]])> = self.walk.rows().iter().filter(|r| r.0 >= 1).map(|r| (r.0, r.1.as_slice())).collect();
-        if rows.last().map_or(true, |r| r.0 != self.walk.frames()) {
-            rows.push((self.walk.frames().max(1), live.as_slice()));
-        }
-        let bin_w = 2.0 * half / BINS as f64;
-        for i in 0..rows.len() {
-            let (t, prof) = rows[i];
-            let y1 = y_of(t as f64);
-            let y0 = if i == 0 { y1 - 0.05 * d } else { y_of(rows[i - 1].0 as f64) };
-            let h = (y1 - y0).max(1.5);
-            let peak = prof.iter().map(|b| b[0]).fold(0.0f32, f32::max);
-            if peak <= 0.0 {
-                continue;
-            }
-            for (b, bin) in prof.iter().enumerate() {
-                let v = bin[0] / peak;
-                if v < 0.01 {
-                    continue;
-                }
-                let x = -half + (b as f64 + 0.5) * bin_w;
-                m.push(Instance::new(Kind::Quad, [px(x), px(0.5 * (y0 + y1)), 0.0], [px(bin_w * 0.96), px(h * 0.96), 0.0]).colour(mix(bin[1], v)));
-            }
-        }
-        // the edge of the cone, the same at every count, and the count now
-        m.push(line([px(-half), px(y_of(1.0)), 0.0], [px(-half), px(y_of(k as f64)), 0.0], px(2.0), [GREEN[0], GREEN[1], GREEN[2], 200]));
-        m.push(line([px(half), px(y_of(1.0)), 0.0], [px(half), px(y_of(k as f64)), 0.0], px(2.0), [AMBER[0], AMBER[1], AMBER[2], 200]));
-        m.push(line([px(-half - 26.0), px(y_of(k as f64)), 0.0], [px(half + 26.0), px(y_of(k as f64)), 0.0], px(3.0), AMBER).tagged(WALL_TAG));
-        vec![thin_tile(0x5200_0200, 10, m, alpha)]
+        decade_lattice(&mut m, view, GAP_UNIT, z, walk, 1.0, 0);
+        // the walk of scene 1, as that scene draws it from afar: the edges of its light cone from
+        // the cell it began in to the front now, one cell per frame; smaller than a pixel, a point
+        let c = cell as f32;
+        let dz = |layer: f64| (layer * 0.3 * mpp) as f32;
+        let reach = ((walk.0 as f64 + walk.1) * cell) as f32;
+        m.push(line([0.0, -reach, dz(1.0)], [reach, 0.0, dz(1.0)], 0.12 * c, AMBER).tagged(WORLD_LINE_TAG));
+        m.push(line([0.0, -reach, dz(1.0)], [-reach, 0.0, dz(1.0)], 0.12 * c, GREEN));
+        let px = |n: f64| (n * mpp) as f32;
+        m.push(Instance::new(Kind::Disc, [0.0, -0.5 * reach, dz(2.0)], [px(14.0) + 0.5 * reach, 0.0, 0.0]).colour([AMBER[0], AMBER[1], AMBER[2], 70]));
+        m.push(Instance::new(Kind::Disc, [-reach, 0.0, dz(3.0)], [px(3.0), 0.0, 0.0]).colour(GREEN));
+        m.push(Instance::new(Kind::Disc, [reach, 0.0, dz(3.0)], [px(3.0), 0.0, 0.0]).colour(AMBER).tagged(WALL_TAG));
+        m.push(Instance::new(Kind::Disc, [0.0, -reach, dz(3.5)], [px(2.0), 0.0, 0.0]).colour(PAPER).tagged(CELL_TAG));
+        let mut t = thin_tile(0x5200_0200, 10, m, alpha);
+        t.origin[1] += lift;
+        vec![t]
     }
 }

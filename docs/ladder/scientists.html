@@ -194,6 +194,16 @@ cargo test -p holon-unify
 cargo run --release -p q8-mps --example vacuum_gap1 -- &lt;args&gt;</code></pre>
 <p>The arguments of the <code>vacuum_gap1</code> runs are in <a href="https://github.com/CIRISAI/CIRISHolon/blob/main/conformance/crystal/vacuum_gap1/rust_runs/README.md">conformance/crystal/vacuum_gap1/rust_runs/README.md</a>.</p>
 
+<h2 id="story">What the story page draws</h2>
+<p>The story page shows one card of plain sentences and a live line. What stands behind each picture:</p>
+<ul>
+<li>One cell, one frame. The cell is the Planck length and the frame the Planck time, CODATA 2018 values held by the module's own consistency tests (<a href="https://github.com/CIRISAI/CIRISHolon/blob/main/engine/crates/holon-closure/src/frame.rs">frame.rs</a>). The walk is the discrete-time Dirac walk of D'Ariano and Perinotti: each frame a thing travels one cell, right or left, and a fixed coin reads it. With an even coin it is the Hadamard walk of Aharonov, Davidovich and Zagury. The engine computes every cell's amplitude at every frame, holds the total at one and the spread to Konno's limit law (<a href="https://github.com/CIRISAI/CIRISHolon/blob/main/engine/crates/holon-closure/src/walk.rs">walk.rs</a>). That space is a grid of cells and time a count of frames is the project's reading, not a measurement.</li>
+<li>The counted gap. No rung on this record lives between one cell and the first computed rung, so the page only counts cells and frames there (<a href="https://github.com/CIRISAI/CIRISHolon/blob/main/engine/crates/holon-draw-ladder/src/scenes/frame/grid.rs">grid.rs</a>).</li>
+<li>The record. The circle is the Hubble radius, not the edge of the observable universe. It grows on the flat matter-plus-constant solution, Friedmann's, with radiation neglected. The horizon's entropy as a quarter of its area in cell areas is Bekenstein and Hawking's, and the final horizon's capacity is Gibbons and Hawking's. Reading the filled share as the Record written is the project's (<a href="https://github.com/CIRISAI/CIRISHolon/blob/main/engine/crates/holon-draw-ladder/src/scenes/horizon.rs">horizon.rs</a>).</li>
+<li>The two ends. The second dashed circle is the final horizon the walk gives (<a href="https://github.com/CIRISAI/CIRISHolon/blob/main/conformance/omega/FRAME_JOIN1_RESULTS.md">FRAME_JOIN1_RESULTS.md</a>). The seesaw coincidence of dark energy's scale with the neutrino mass scale is Fardon, Nelson and Weiner's.</li>
+<li>Where each rung stands, as the registry declares it (<a href="https://github.com/CIRISAI/CIRISHolon/blob/main/standard/HOLONS.md">standard/HOLONS.md</a>). Simulated live: one cell, one frame; the counted gap; the gauge vacuum: the sea; below the nucleus: a baryon on a chain; hydrogen, atom by atom; liquid water, molecule by molecule; a drop of water; the ground underfoot; the horizon. A declared input: inside the atom: the nucleus. Catalogue values: the Earth and the Moon; the solar system; the solar neighbourhood. Illustrations, not computed: the Milky Way; the Local Group; the cosmic web.</li>
+</ul>
+
 <h2 id="credits">Credits</h2>
 <p>Convergent findings, credited where the records make them:</p>
 <ul>

@@ -94,48 +94,117 @@ fn the_grid_scene_is_never_periodic_static() {
     }
 }
 
-/// The horizon sphere's patches as the camera projects them: the box they fill on the screen.
-fn sphere_box(l: &mut Ladder, n: u8, w: f64, h: f64, dpr: f64) -> [f64; 4] {
-    use holon_draw_ladder::scenes::horizon::{DARK_TAG, LIT_TAG};
-    use holon_draw_ladder::view::View;
+/// The horizon's circles as the camera projects them: the box their dashes fill on the screen.
+fn circle_box(l: &mut Ladder, n: u8, w: f64, h: f64, dpr: f64) -> [f64; 4] {
+    use holon_draw_ladder::scenes::horizon::{ENGINE_TAG, FINAL_TAG};
     let i = (0..l.story_len()).find(|&i| l.story_home(i).0 == n).unwrap();
     let z = l.story_home(i).1;
     let home = story::scene(n).home;
     let pass = l.passes(z, home.1, home.2, w, h, dpr, 0.0).into_iter().find(|p| l.rungs[p.rung].name == "the horizon").expect("the horizon is drawn");
+    // the scene's marks as the ladder asked for them: through the same view, inset and all
     let unit = l.rungs[pass.rung].unit;
-    let view = View::new([0.0; 3], home.1, home.2, w, h, 10f64.powf(z - unit as f64), dpr, 1.0);
+    let mut view = holon_draw_ladder::view::View::new(pass.camera.focus, home.1, home.2, w, h, 10f64.powf(z - unit as f64), dpr, 1.0);
+    view.inset_bottom = l.inset;
     let tiles = l.scenes[pass.rung].tiles_in(z, 0.0, 1.0, &view);
     let mut b = [f64::MAX, f64::MAX, f64::MIN, f64::MIN];
     for t in &tiles {
-        for m in t.marks.iter().filter(|m| m.tag == LIT_TAG || m.tag == DARK_TAG) {
-            let p = [0, 1, 2].map(|k| t.origin[k] + m.pos[k] as f64);
-            let s = pass.camera.project(p).expect("in front of the eye");
-            // a patch's own radius on the screen
-            let rp = 0.5 * pass.camera.pixels(p, m.size[0] as f64);
-            b = [b[0].min(s[0] - rp), b[1].min(s[1] - rp), b[2].max(s[0] + rp), b[3].max(s[1] + rp)];
+        for m in t.marks.iter().filter(|m| m.tag == FINAL_TAG || m.tag == ENGINE_TAG) {
+            for end in [m.pos, m.aux] {
+                let s = pass.camera.project([0, 1, 2].map(|k| t.origin[k] + end[k] as f64)).expect("in front of the eye");
+                b = [b[0].min(s[0]), b[1].min(s[1]), b[2].max(s[0]), b[3].max(s[1])];
+            }
         }
     }
     b
 }
 
+/// The story's dock on a 412 by 915 phone at 2.625: the bottom 250 CSS pixels at the most.
+const PHONE: (f64, f64, f64) = (412.0 * 2.625, 915.0 * 2.625, 2.625);
+const PHONE_DOCK: f64 = 250.0 * 2.625;
+
 #[test]
-fn the_horizon_sphere_fits_above_the_caption_on_a_phone() {
-    let mut l = standard();
-    let (w, h, dpr) = (412.0f32 * 2.625, 915.0f32 * 2.625, 2.625f32);
+fn the_horizon_circles_fit_above_the_dock_on_a_phone() {
+    let (w, h, dpr) = PHONE;
     for n in [11u8, 12] {
-        let z = l.story_home((0..l.story_len()).find(|&i| l.story_home(i).0 == n).unwrap()).1;
-        let (cap, _) = caption_and_nav(z, false, w, h, dpr);
-        let b = sphere_box(&mut l, n, w as f64, h as f64, dpr as f64);
-        assert!(b[0] >= 0.0 && b[2] <= w as f64, "scene {n}: sphere {b:?} inside the width {w}");
-        assert!(b[1] >= 0.17 * h as f64, "scene {n}: sphere {b:?} sits under the story dock at the top");
-        assert!(b[3] <= cap[1] as f64, "scene {n}: sphere {b:?} sits above the caption {cap:?}");
+        let mut l = standard();
+        l.inset = PHONE_DOCK;
+        let b = circle_box(&mut l, n, w, h, dpr);
+        assert!(b[0] >= 0.02 * w && b[2] <= 0.98 * w, "scene {n}: circles {b:?} inside the width {w}");
+        assert!(b[1] >= 0.0 && b[3] <= h - PHONE_DOCK, "scene {n}: circles {b:?} above the dock at {}", h - PHONE_DOCK);
+        // and they stand in the middle of what the dock leaves
+        let c = [0.5 * (b[0] + b[2]), 0.5 * (b[1] + b[3])];
+        assert!((c[0] - 0.5 * w).abs() < 4.0 && (c[1] - 0.5 * (h - PHONE_DOCK)).abs() < 0.02 * h, "scene {n}: centred at {c:?}");
+        // large enough to read: over a third of the width
+        assert!(b[2] - b[0] > 0.34 * w, "scene {n}: {} px wide of {w}", b[2] - b[0]);
     }
 }
 
 #[test]
-fn the_horizon_sphere_on_the_desktop_is_as_it_was() {
-    let mut l = standard();
-    let b = sphere_box(&mut l, 11, 1280.0, 800.0, 1.0);
-    let c = [0.5 * (b[0] + b[2]), 0.5 * (b[1] + b[3])];
-    assert!((c[0] - 640.0).abs() < 2.0 && (c[1] - 400.0).abs() < 2.0, "centred: {c:?}");
+fn exploring_freely_on_a_phone_the_horizon_circles_keep_clear_of_the_navigation_control() {
+    let (w, h, dpr) = PHONE;
+    let dock = 110.0 * 2.625; // the folded card
+    let mut t = FakeText { dpr: dpr as f32, placed: 0 };
+    let (_, g) = nav::build(&mut t, w as f32, (h - dock) as f32, dpr as f32, 23.7, 0.0, 1.5, false);
+    for n in [11u8, 12] {
+        let mut l = standard();
+        l.inset = dock;
+        l.inset_right = nav::reserved_width(dpr as f32) as f64; // as `abi::hl_view` sets it when the control is drawn
+        let b = circle_box(&mut l, n, w, h, dpr);
+        assert!(b[0] >= 0.0 && b[2] <= g.panel[0] as f64, "scene {n}: circles {b:?} run under the control at x = {}", g.panel[0]);
+        assert!(b[2] - b[0] > 0.34 * w, "scene {n}: {} px wide of {w}", b[2] - b[0]);
+    }
+}
+
+/// The walk of scene 1 after its whole hold: where its present row and its first cell are drawn.
+#[test]
+fn the_walk_of_scene_one_stays_above_the_dock_through_its_hold() {
+    use holon_draw_ladder::scenes::frame::{CELL_TAG, WALL_TAG};
+    for (w, h, dpr, dock) in [(1280.0, 800.0, 1.0, 170.0), (PHONE.0, PHONE.1, PHONE.2, PHONE_DOCK)] {
+        let mut l = standard();
+        l.inset = dock;
+        let home = story::scene(1).home;
+        let hold = l.story_hold(0);
+        let mut t = 0.0;
+        while t <= hold {
+            l.advance(1.0 / 60.0);
+            let pass = l.passes(home.0, home.1, home.2, w, h, dpr, t).into_iter().next().expect("scene 1 is drawn");
+            let unit = l.rungs[pass.rung].unit;
+            let mut view = holon_draw_ladder::view::View::new(pass.camera.focus, home.1, home.2, w, h, 10f64.powf(home.0 - unit as f64), dpr, 1.0);
+            view.inset_bottom = dock;
+            for tile in l.scenes[pass.rung].tiles_in(home.0, t, 1.0, &view) {
+                for m in tile.marks.iter().filter(|m| m.tag == CELL_TAG || m.tag == WALL_TAG) {
+                    let s = pass.camera.project([0, 1, 2].map(|k| tile.origin[k] + m.pos[k] as f64)).expect("in front of the eye");
+                    assert!(s[1] >= 0.0 && s[1] <= h - dock, "{w}x{h} at {t:.1} s: a mark of the walk at y = {} is off the window above the dock ({})", s[1], h - dock);
+                }
+            }
+            t += 1.0 / 60.0;
+        }
+    }
+}
+
+#[test]
+fn the_horizon_circles_on_the_desktop_are_centred_above_the_dock() {
+    for (n, inset) in [(11u8, 0.0), (11, 190.0), (12, 190.0)] {
+        let mut l = standard();
+        l.inset = inset;
+        let b = circle_box(&mut l, n, 1280.0, 800.0, 1.0);
+        let c = [0.5 * (b[0] + b[2]), 0.5 * (b[1] + b[3])];
+        assert!((c[0] - 640.0).abs() < 2.0 && (c[1] - 0.5 * (800.0 - inset)).abs() < 8.0, "scene {n}, inset {inset}: centred at {c:?}");
+        assert!(b[1] >= 0.0 && b[3] <= 800.0 - inset, "scene {n}, inset {inset}: {b:?}");
+    }
+}
+
+#[test]
+fn the_navigation_control_stands_above_the_dock_on_a_phone() {
+    // as `abi::hl_view` builds it: in the window the dock leaves
+    let (w, h, dpr) = PHONE;
+    let mut t = FakeText { dpr: dpr as f32, placed: 0 };
+    for dock in [PHONE_DOCK, 96.0 * 2.625, 0.0] {
+        let (tiles, g) = nav::build(&mut t, w as f32, (h - dock) as f32, dpr as f32, -12.7, 0.8, 0.42, false);
+        assert_eq!(panel(&tiles[0]), [g.panel[0] - 1.0, g.panel[1] - 1.0, g.panel[2] + 1.0, g.panel[3] + 1.0], "the geometry's panel is the drawn one, inside its rim");
+        assert!(g.panel[3] as f64 <= h - dock && g.panel[1] >= 0.0, "dock {dock}: the control {:?} runs under the dock at {}", g.panel, h - dock);
+        for m in tiles.iter().flat_map(|t| t.marks.iter()) {
+            assert!((m.pos[1] + 0.5 * m.size[1]) as f64 <= h - dock + 1.0, "dock {dock}: a mark of the control at y = {} is under the dock", m.pos[1]);
+        }
+    }
 }

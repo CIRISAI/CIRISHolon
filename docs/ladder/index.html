@@ -71,6 +71,7 @@
       // the zoom (log10 metres per device pixel) eases toward a target, so a wheel notch or a key is
       // a smooth move; it opens on the story's first scene, one cell and one frame, unless ?z= or
       // ?scene= says otherwise. The engine says where each scene is best seen.
+      w.hl_band(0, 0, 0); // the ladder is built by hl_band; the story's homes read nothing before it (setBand below sets the real band)
       const sceneAt = (n) => { for (let i = 0; i < w.hl_story_len(); i++) if (w.hl_story_scene(i) === n) return i; return -1; };
       const home = (i) => ({ z: w.hl_story_home(i, 0), yaw: w.hl_story_home(i, 1), pitch: w.hl_story_home(i, 2) });
       const start = home(Math.max(0, sceneAt(Number(q.get("scene") || 1))));

@@ -49,6 +49,7 @@ const check = (name, ok, detail = "") => {
 const called = [...new Set([...html.matchAll(/\bw\.(hl_[a-z0-9_]+)/g)].map((m) => m[1]))];
 const ids = [...new Set([...html.matchAll(/getElementById\("([^"]+)"\)/g)].map((m) => m[1]))];
 check("the page formats no number", !/toFixed|toPrecision|toExponential/.test(html));
+check("the page builds the ladder (hl_band) before it reads the story's homes", html.indexOf("w.hl_band(") >= 0 && html.indexOf("w.hl_band(") < html.indexOf("hl_story_len()"));
 for (const id of ids) check(`the page's element #${id} exists in its markup`, new RegExp(`id="${id}"`).test(html));
 
 // ---- the engine, with a recording text provider -----------------------------------------

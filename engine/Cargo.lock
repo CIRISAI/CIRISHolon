@@ -935,6 +935,7 @@ dependencies = [
 name = "holon-draw-ladder"
 version = "0.1.0"
 dependencies = [
+ "ciris-sim-core",
  "holon-closure",
  "holon-draw",
  "holon-draw-atoms",

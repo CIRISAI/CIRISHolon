@@ -1917,6 +1917,11 @@ mod tests {
             assert!(!a.is_empty() || z < 4.5, "z = {z}");
             for (p, q) in a.iter().zip(&b) {
                 assert_eq!((p.rung, p.weight), (q.rung, q.weight));
+                // the horizon is a diagram that fits a tall narrow window above its caption
+                // (`Horizon::fit`), so its marks follow the window
+                if small.rungs[p.rung].name == "the horizon" {
+                    continue;
+                }
                 let world = |f: &holon_draw::Frame| f.batches.iter().filter(|b| !b.screen).map(|b| (b.tile, b.kind, b.coarse, b.bytes.clone(), b.params)).collect::<Vec<_>>();
                 assert!(world(&p.frame) == world(&q.frame), "z = {z}, rung {}", small.rungs[p.rung].name);
             }

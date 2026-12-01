@@ -251,7 +251,41 @@ impl Scene for Horizon {
         r
     }
     fn tiles(&mut self, z: f64, clock: f64, alpha: f64) -> Vec<Tile> {
+        self.build(z, clock, alpha, None)
+    }
+    fn tiles_in(&mut self, z: f64, clock: f64, alpha: f64, view: &crate::view::View) -> Vec<Tile> {
+        self.build(z, clock, alpha, Some(view))
+    }
+}
+
+/// The share of the width and of the height a narrow portrait screen gives the picture's radius,
+/// and where its centre stands, as a share of the height from the top: the picture sits below
+/// the story's dock (the top fifth) and above the caption, which takes the lower part.
+const PORTRAIT_R_WIDTH: f64 = 0.44;
+const PORTRAIT_R_HEIGHT: f64 = 0.185;
+const PORTRAIT_CENTRE: f64 = 0.375;
+
+impl Horizon {
+    /// How much smaller the whole picture is drawn on this window, and how far up the screen
+    /// (world units along the screen's up axis) its centre moves: on a window that is taller than
+    /// it is wide the sphere is drawn to fit the width and the room above the caption; on any
+    /// other it is drawn at its own size about the centre.
+    pub fn fit(&self, view: &crate::view::View) -> (f64, f64) {
+        if view.width >= 0.8 * view.height {
+            return (1.0, 0.0);
+        }
+        let r_units = self.final_radius_m() / 10f64.powi(HORIZON_UNIT);
+        // the silhouette of a sphere seen in perspective from `dist`
+        let sil = 1.0 / (1.0 - (r_units / view.dist).powi(2)).max(1e-6).sqrt();
+        let drawn_px = sil * r_units / view.px;
+        let target = (PORTRAIT_R_WIDTH * view.width).min(PORTRAIT_R_HEIGHT * view.height);
+        let k = (target / drawn_px).min(1.0);
+        (k, (0.5 - PORTRAIT_CENTRE) * view.height * view.px)
+    }
+
+    fn build(&mut self, z: f64, clock: f64, alpha: f64, view: Option<&crate::view::View>) -> Vec<Tile> {
         let _ = alpha;
+        let (k_fit, lift) = view.map_or((1.0, 0.0), |v| self.fit(v));
         let m = if z >= SPLIT_Z { 12 } else { 11 };
         let _ = clock;
         if m != self.mode || self.away {
@@ -259,7 +293,7 @@ impl Scene for Horizon {
             self.away = false;
         }
         self.shown = true;
-        let r = (self.final_radius_m() / 10f64.powi(HORIZON_UNIT)) as f32;
+        let r = (self.final_radius_m() / 10f64.powi(HORIZON_UNIT) * k_fit) as f32;
         let (n, nf) = (self.n_at(), self.n_final);
         let lit = self.lit_count();
         // equal patches on a Fibonacci spiral from the north pole: the first `lit` are the cap
@@ -291,10 +325,10 @@ impl Scene for Horizon {
         let k = ((z - (SPLIT_Z - 0.3)) / 0.3).clamp(0.0, 1.0);
         if k > 0.0 {
             let (lo, now_dec, hi) = Horizon::ends_in_decades();
-            let d = DECADE as f32;
+            let d = (DECADE * k_fit) as f32;
             let x0 = -0.5 * (hi - lo) as f32 * d;
             let fade = |c: [u8; 4]| [c[0], c[1], c[2], (c[3] as f64 * k) as u8];
-            let y = -(r + 3.0);
+            let y = -(r + 3.0 * k_fit as f32);
             marks.push(Instance::new(Kind::Quad, [x0 + 0.5 * (hi - lo) as f32 * d, y, 0.0], [(hi - lo) as f32 * d, 0.12, 0.0]).colour(fade([GREEN[0], GREEN[1], GREEN[2], 220])).tagged(LINE_TAG));
             for step in 0..=(hi.floor() as i32) {
                 let x = x0 + (step as f64 - lo) as f32 * d;
@@ -316,6 +350,14 @@ impl Scene for Horizon {
         }
         let t = faded(tile(0x5300_0200, 11, marks), 1.0);
         out.push(t);
+        // a narrow portrait window lifts the picture above the caption along the screen's up axis
+        if let Some(v) = view {
+            for t in out.iter_mut() {
+                for i in 0..3 {
+                    t.origin[i] += v.up[i] * lift;
+                }
+            }
+        }
         out
     }
 }

@@ -340,7 +340,7 @@ pub static SCENES: [StoryScene; 12] = [
         control: Some("Time: the start, now, or far ahead"),
         fine: &[
             "The horizon is the Hubble radius. The curve is the flat matter-plus-constant solution. Reading the filled share as the Record written is the project's.",
-            "The sphere is drawn at the final horizon's size, N cells across. Its surface is cut into equal patches that stand for the horizon's entropy, pi N squared nats, a quarter of its area in cell areas (Bekenstein and Hawking). The lit patches are the share written, (n over N) squared, in nats. The inner glow sphere is the horizon now. The curve is `holon_closure::frame::horizon_fraction_at`; radiation is neglected.",
+            "The sphere is drawn at the final horizon's size, N cells across. Its surface is cut into equal patches that stand for the horizon's entropy, pi N squared nats, a quarter of its area in cell areas (Bekenstein and Hawking). The lit patches are the share written, (n over N) squared, in nats. On a tall narrow screen the whole picture is drawn smaller and higher so that it fits above this panel. The inner glow sphere is the horizon now. The clock runs while you read: the engine steps the horizon forward each frame from the flat matter-plus-constant equation, and it agrees with `holon_closure::frame::horizon_fraction_at`; radiation is neglected.",
         ],
         home: (23.9, 0.8, 0.42),
     },
@@ -358,7 +358,7 @@ pub static SCENES: [StoryScene; 12] = [
         control: Some("Go back to one cell"),
         fine: &[
             "Measured in the frame's own walk (OBJECT.md, the measured result; conformance/omega/FRAME_JOIN1_RESULTS.md): the matter left over at the origin of matter sets the final horizon through N times n-star equal to a constant fixed by the electroweak scale and the Planck mass. At the walk's frame count per Hubble time the engine gives a final horizon of 1.979e61 cells, against the measured 1.026e61: inside the staked factor of two. Across the walk's range the ratio brackets one.",
-            "The line is a logarithm: one step is a factor of ten in cells, so the two ends fit on one screen. The marks on it are one cell, the horizon now (n), and the final horizon (N). The seesaw coincidence of dark energy's scale with the neutrino mass scale is Fardon, Nelson and Weiner's.",
+            "The line is a logarithm: one step is a factor of ten in cells, so the two ends fit on one screen. The marks on it are one cell, the horizon now (n), and the final horizon (N). The white mark is the horizon growing on the engine's clock, sped up, from one cell toward N; the faint outer sphere is the walk's own final horizon. The seesaw coincidence of dark energy's scale with the neutrino mass scale is Fardon, Nelson and Weiner's.",
         ],
         home: (24.4, 0.8, 0.42),
     },

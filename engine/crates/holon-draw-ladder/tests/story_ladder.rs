@@ -337,7 +337,7 @@ fn horizon_numbers_are_the_registrys() {
     close(get("frame::dark_energy_fraction"), 0.685, 1e-3, "dark energy's share now");
     close(get("frame::record_capacity"), 3.307262e122, 1e-6, "the Record's capacity in nats");
     let s = uni().summary();
-    close(get("frame::horizon_fraction_at"), s.n_over_n_final, 1e-6, "n / N now");
+    close(get("Horizon::advance"), s.n_over_n_final, 1e-6, "n / N now");
     // the far end of the slider moves them: a literal in the scene would not
     h.set_control(h.control().unwrap().stops[2].1);
     let r2 = h.readouts(23.9, 1000.0);

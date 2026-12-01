@@ -118,6 +118,11 @@ for (let i = 0; i < told.length; i++) {
   const was = w.hl_story_fine_open();
   const r = w.hl_story_act(0x51000001);
   check("a tap on a chip opens the fine print and asks the host to fly nowhere", Number.isNaN(r) && w.hl_story_fine_open() === 1 && was === 0);
+  // the scene's clock starts at the start when the scene is entered; the control sets it to now
+  view(w.hl_story_home(told.indexOf(12), 0)); // scene 12 reports the age now, frames
+  const nowT = readouts().find((x) => x.fn === "frame::age_frames").value;
+  view(z); // entering scene 11 starts its clock at the start
+  w.hl_control_set(nowT);
   view(z);
   const words = new Set(captured.flatMap((s) => s.split(/\s+/)));
   const rs = readouts();
@@ -131,7 +136,7 @@ for (let i = 0; i < told.length; i++) {
   const cap = rs.find((x) => x.fn === "frame::record_capacity");
   check("the Record's capacity is in nats", cap && cap.label.includes("entropy") && (/nats/).test(str(w.hl_readout_text(rs.indexOf(cap), 1))), cap && cap.label);
   check("the final horizon is 1.026e61 cells", nfin && nfin.exact === "1.026e61", nfin && nfin.exact);
-  const age = rs.find((x) => x.fn === "Universe::frames_to_gyr");
+  const age = rs.find((x) => x.fn === "Universe::frames_to_gyr" && x.label.includes("billions"));
   check("the age is 13.80 billion years", age && age.exact === "13.80", age && age.exact);
 
   // ---- 6. the horizon moves ----

@@ -7,7 +7,6 @@
   "074677e0fb3e312b2192f58d11a1d0c4d0af705ebb12a602e131a958fbb2abaf": "standard/registry/reasoning.chains.json",
   "0c8b65e9b600748b6363bf7296723236fa6817daccc7c9eee73ed828cec2db18": "conformance/replace1/OBJECTIVE1_RESULTS.md",
   "15bf5e92676260b27a8ece683555e77a3dd65672e844589d949a8dde299dd1e9": "conformance/water_observatory/SLOW2_RESULTS.md",
-  "1710fcc59ed456cea71ed0cd6c9cc68801ec82b743cb55af50879942c0f08fdb": "standard/registry/cosmos.frame_join.json",
   "1baa524a40fb95e787ebc32112d53d9362f526e810f0be7f19e1b5d205b6f50e": "standard/registry/twin.wm_uneven.json",
   "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6": "conformance/replace1/REPLACE1_RESULTS.md",
   "1da651d828217426858b2410c16fbc9e89f01e6102fabd108131a0db60f03788": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
@@ -43,8 +42,8 @@
   "766b56ba7170e94f67baabcfd23b80f0593b0016e005dbb210d78d3899bc18fc": "standard/registry/ladder.drop.json",
   "7a1e782473026ad2045449a7bd312f910fbaa17426369e47e7c5bc86f4e7f033": "standard/registry/ladder.sea.json",
   "7f75858157308630a5de1f5b7326b854d20ec49975090515dc50595bda8b2a28": "standard/registry/qvm.dispatch.json",
+  "837f48bb2792f82eac1264e68e512adb0a0a009f55b7141fc1adfea61deba3ab": "standard/registry/cosmos.frame_join.json",
   "83ab36c763a33e56cd70656c76ecffb36dd4b5bcf74bceb2e98ee6c924d6d63f": "engine/ci-gates.sh",
-  "88ca23894fcd8faa2e24bc48bfcbc1d7097599e34a5c8bbdcfc6f14f255f7a9c": "engine/crates/holon-closure/src/frame.rs",
   "99d52cb728c3d794b1934d6739a1feffeb8ffc2ad35970ccd5adebd87cf06075": "standard/registry/tiers.chemistry.json",
   "9ae7f46aa85b9912b1c5b8d1dc28c8e5cb44aecc1f8b5b90d637f728a42b0013": "engine/crates/holon-baryo/src/walk.rs",
   "9b64c1a841e56c689b2f037224f5baa4fba5737559d197f9606094b5d66998c4": "engine/crates/holon-baryo/examples/const_tau.rs",
@@ -64,6 +63,7 @@
   "d37a21633b72e6d1cc4073b98cea037e11073b2b75153f7d8988d1eb9d401ba5": "standard/registry/air.json",
   "d5713843271c6fc7674d8b9a7999676ab0e8ce809157832a05defba0ebf15902": "standard/registry/ladder.baryon.json",
   "d8d25abb628558c52596de2bdac38e33bd35a28dc82c1cd0f15b82d8add9a3f4": "standard/registry/tiers.fold.json",
+  "d9f3c8765aef77403b1c2625e2bbe380080a0f0de799d2f8c6e8816b6435ffce": "engine/crates/holon-closure/src/frame.rs",
   "da05498a1b8de9c6316ce2948ce0e8c9f087b4f97a6103d536b950b9f9f864b1": "standard/registry/ladder.atoms.json",
   "e4e6164563602180a420b76b55c2024491c42ccc568462e338e1394e527e6205": "standard/registry/ladder.neighbourhood.json",
   "eb96444885ba83218108f34b997973641a207f4ab1a16bbcd23a09ec84eb8692": "standard/registry/qvm.dense.json",
@@ -121,9 +121,9 @@
    "consumer": "staked_band",
    "kind": "bound",
    "score": 1000000,
-   "declaration": "1710fcc59ed456cea71ed0cd6c9cc68801ec82b743cb55af50879942c0f08fdb",
+   "declaration": "837f48bb2792f82eac1264e68e512adb0a0a009f55b7141fc1adfea61deba3ab",
    "evidence_refs": [
-    "1710fcc59ed456cea71ed0cd6c9cc68801ec82b743cb55af50879942c0f08fdb",
+    "837f48bb2792f82eac1264e68e512adb0a0a009f55b7141fc1adfea61deba3ab",
     "1e41bc02dcfed7842de6361b267a9b2405df3b729c920b3a52c8d09a2de79836",
     "26fc56e3f9f09f2a3ad585ca5335ed2833cb5631ddbaf3fb42d133cd94d813c0",
     "51a785401839813ef987b2e2b31be2fd4e7c9b721d7abc889a0442664fea855f",
@@ -131,8 +131,8 @@
     "62b23b26cba8121ba0af69b52c712b75bc56cec1bd58c7f9f1b9337fad1a327d",
     "6dde0e85d5ab58a16615f963fdf9f3f9026260f7318ac326ceb20aa03d13cf51",
     "83ab36c763a33e56cd70656c76ecffb36dd4b5bcf74bceb2e98ee6c924d6d63f",
-    "88ca23894fcd8faa2e24bc48bfcbc1d7097599e34a5c8bbdcfc6f14f255f7a9c",
-    "c599f2a613868f08f8959db72cf4d84b3100e113d794161353021bc4fa68e6b6"
+    "c599f2a613868f08f8959db72cf4d84b3100e113d794161353021bc4fa68e6b6",
+    "d9f3c8765aef77403b1c2625e2bbe380080a0f0de799d2f8c6e8816b6435ffce"
    ],
    "body": {
     "bound": [

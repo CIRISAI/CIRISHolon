@@ -62,6 +62,27 @@ referee's own operation order and checked by equality.
 - Wasm 3.0's tail calls and multiple memories are allowed. Memory64 is not used; a rung's
   state is relative to its own origin, so 32-bit offsets are enough.
 
+**Two device classes** (`holon-device`: the class is part of the artifact):
+
+- **The kernel, WebAssembly.** It owns every certified value, the ledger and the allocator.
+  WebAssembly is chosen because its specification fixes `f64` results bit for bit on a phone,
+  a browser and a native runtime. It is slower than native code, its SIMD stops at 128 bits,
+  and the browser's compiler still picks the machine instructions; hand-writing controls
+  layout, operation order and size, and makes the shipped artifact its own source.
+- **The GPU, WebGPU compute.** Bulk stepping and drawing. Shader floats are not bit-exact
+  across drivers (measured here: `3.033e-15` agreement with 91.0 % of entries differing
+  bitwise), so the GPU produces a certified value only from INTEGER arithmetic, where it is
+  bit-identical by construction.
+
+**The exact rung.** The cell tier has a second carrier with no floats in it: the Hadamard
+coin, amplitudes as integers `m` with the true amplitude `m / √2^(t+1)`. It is the same on
+the kernel and the GPU in every bit, and its norm is a power of two checked by equality. It
+covers coins whose entries lie in that ring; the float carrier covers the rest.
+
+**Acuity in time.** A holon at human scale spans about `1e42` frames per drawn frame. What
+runs in real time is each tier's coarse law, jumped in closed form over any number of frames;
+cells are stepped only while a pixel resolves them. `frame(n)` takes `n` frames at once.
+
 ## 3. The kernel
 
 **Linear memory, fixed regions:**
@@ -128,37 +149,42 @@ without a browser (`wasmtime` and `node`):
 ## 7. S0: the stake, cells and photons
 
 **Scope.** The scaffold is built from the bottom rung up, and the bottom rung is the frame's
-own walk: space as cells, time as frames, each frame a travel half and a read half
+own walk: space as cells, time as frames, each frame a read half and a travel half
 (`holon_closure::walk`, the referee). S0 is the kernel skeleton of §3, the contract of §4, the
-allocator of §5, and this one tier with its one transition.
+allocator of §5, and this one tier with its one transition. The binding contract, to the
+byte, is `engine/kernel/SPEC.md`.
 
-- **The cell tier, fine.** Two amplitudes per cell, a right-mover and a left-mover. Travel
-  moves each one cell; the read mixes them by the coin (`a = cos θ`, `b = sin θ`).
-- **A photon** is the walk at `a = 1`: travel only. The step is a shift, with no arithmetic,
-  so it is exact on every target. Light moves one cell every frame.
+- **The cell tier, fine.** Two amplitudes per cell, a right-mover and a left-mover. The read
+  mixes them by the coin (`a = cos θ`, `b = sin θ`); travel moves each one cell.
+- **A photon** is the walk at `a = 1`: the read changes a sign and nothing else, so no
+  rounding ever occurs. Light moves one cell every frame.
 - **A massive particle** is the walk at `a < 1` (the referee's `COIN_A = 0.9`): the read turns
   movers into each other, and the packet spreads slower than light.
 - **The transition, cells to a packet.** When a cell is smaller than a pixel the frame cannot
-  read amplitudes. The holon is carried coarse on its totals: the norm, the mean position, the
-  second moment and the reach. Its law is the limit law of the walk itself, `<x²>/t² → 1 −
-  sqrt(1 − a²)` (Konno), and its mark is the density per pixel. The amplitudes go to the bank;
-  `refine` restores them.
+  read amplitudes. The holon is carried coarse on its totals, and its density per pixel is the
+  limit law of the walk itself (Konno), whose cumulative is closed:
+  `1/2 + (1/π) atan(b x / sqrt(a² − x²))` in `x = j/t`, with second moment `(1 − b) t²`. A
+  coarse frame costs one evaluation per pixel and advances any number of frames at once. The
+  amplitudes go to the bank; `refine` replays them to the present.
+- **The exact carrier** of §2, 60 frames on 121 cells, on the kernel and on the GPU.
 
-The scene: 601 cells, one particle at the centre, 300 frames (the referee's lattice, so the
-packet's reach meets the edge on the last frame and not before), run once as a photon and once
-at `a = 0.9`, with the view zoomed from one cell per pixel out to eight cells per pixel and
-back.
+The scenes: 601 cells, one particle at the centre, 300 frames, once as a photon and once at
+`a = 0.9`; and the zoom script (100 frames at one cell per pixel, 50 at two, 50 at eight, 100
+at one).
 
 | gate | passes when |
 |---|---|
-| K1 bits | every amplitude equals the referee's bits at every frame, for both coins |
-| K2 light | the photon's reach is exactly `t` cells at every frame and its norm is exactly 1; at `a = 0.9` the reach never passes `t` |
-| K3 the coarse law | the packet's second moment over `t²` at frame 300 equals the fine walk's to the referee's bits, and both sit on `1 − sqrt(1 − a²)` inside the referee test's own bound |
-| K4 the ledger | each coarsen and refine is posted; after zooming out and back the amplitudes equal the never-coarsened run's bits |
-| K5 marks | mark-region digest equals `Frame::digest` from the referee at one cell per pixel and at eight; no tagged mark dropped |
-| K6 nothing from the host | `wasm-tools` reports zero imports; `wasm_step_cost.mjs` reports zero memory growth |
-| K7 the regime | the module validates with relaxed SIMD disabled; no certified value is a NaN |
-| K8 cost, measured both ways | step time and byte size of the hand-written kernel beside the same routine compiled from the referee by `rustc` and optimised; both recorded |
+| K1 bits | every amplitude equals the referee's bits at frames 1, 2, 3, 150 and 300, and the norm, second moment and reach at every frame, for both coins |
+| K2 light | the photon's reach is exactly `t` at every frame and its norm keeps its frame-0 bits; at `a = 0.9` the reach never passes `t` |
+| K3 the coarse law | at `a = 0.9`, frame 300, the fine walk's second moment over `t²` is within 2 % of `1 − b` (the referee test's own bound); the kernel's `atan`, cumulative and bin masses equal the Rust mirror's bits |
+| K4 the ledger | the zoom script posts two rows, one coarsen and one refine; at its end the amplitudes equal the never-coarsened run's bits |
+| K5 marks | the mark bytes equal the referee's (`Instance::pack_as`) after every frame of both scripts; the tagged holon mark is in every frame |
+| K6 nothing from the host | `wasm-tools` reports zero imports; memory is 4 pages before and after |
+| K7 the regime | the module validates with relaxed SIMD and SIMD disabled; no pinned value is a NaN |
+| K8 cost, measured both ways | step time and byte size of the hand-written kernel beside the same routines compiled from the referee by `rustc` and optimised; both recorded |
+| X1 the exact norm | the integer norm equals `2^(t+1)` at each of the 60 frames |
+| X2 exact bits | the kernel's 484 integers equal the Rust mirror's at every frame |
+| X3 the second device class | the GPU's 484 integers at frame 60 equal the kernel's |
 
 **Plants, each must turn its gate red:**
 
@@ -170,7 +196,9 @@ back.
 | one transition not posted; the bank not restored | K4 |
 | one tagged mark skipped | K5 |
 | one `Math` import added | K6 |
-| the coin's multiply-add replaced by the relaxed fused form | K7 |
+| one `v128` instruction added | K7 |
+| the exact read written as `r' = r + l`, `l' = l − r` | X1 stays green, X2 red |
+| one exact product not widened before the sum | X1 |
 
 **Branches, one per outcome:**
 
@@ -202,7 +230,7 @@ engine has not derived enters on a DECLARED table and is drawn from it.
 
 **Three items the scaffold closes on the way:**
 
-- `Ring` against `Bits` on a consumer's scene at equal work (S0's allocator runs both).
+- `Ring` against `Bits` on a consumer's scene at equal work (at S4, the first rung with many holons).
 - The transition energy of all-coarse triples and quadruples, posted (before S5's water).
 - A measured frame time on a phone at each rung (S8).
 

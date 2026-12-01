@@ -137,17 +137,17 @@ impl Scene for Horizon {
         (HORIZON_BOTTOM, holon_draw::ladder::Z_MAX)
     }
     fn story(&self) -> &'static [u8] {
-        &[10, 11]
+        &[11, 12]
     }
     fn story_at(&self, z: f64) -> Option<u8> {
-        Some(if z >= SPLIT_Z { 11 } else { 10 })
+        Some(if z >= SPLIT_Z { 12 } else { 11 })
     }
     fn chips(&self, z: f64) -> Vec<Chip> {
-        story::scene(if z >= SPLIT_Z { 11 } else { 10 }).chips.to_vec()
+        story::scene(if z >= SPLIT_Z { 12 } else { 11 }).chips.to_vec()
     }
     fn control(&self) -> Option<Control> {
         Some(Control {
-            label: story::scene(10).control.unwrap_or(""),
+            label: story::scene(11).control.unwrap_or(""),
             lo: 0.0,
             hi: self.far,
             value: self.t,

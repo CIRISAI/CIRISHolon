@@ -25,7 +25,7 @@
 //      the export to the figures it prints, and the engine function that made it is named.
 //   6. THE HORIZON MOVES. Setting the control to another time changes the share drawn to
 //      `hl_frame_fraction_at(t)` squared: a figure typed into the scene would not move.
-//   7. THE TWO ENDS. Scene 11's counts, and the final horizon the walk gives, equal `hl_frame_ends`.
+//   7. THE TWO ENDS. Scene 12's counts, and the final horizon the walk gives, equal `hl_frame_ends`.
 //   8. THE TABLE. The page's table of the registry's rows is the engine's, row for row.
 //
 // Exit 0 on success, 1 with a named failure, 2 when there is no wasm to run. Node only.
@@ -86,7 +86,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
 // ---- 3 and 4. every scene told: its sentences, its counts ---------------------------------
 const told = [];
 for (let i = 0; i < w.hl_story_len(); i++) told.push(w.hl_story_scene(i));
-check("the story tells scenes 1, 3, 7, 9, 10 and 11", JSON.stringify(told) === "[1,3,7,9,10,11]", JSON.stringify(told));
+check("the story tells scenes 1, 2, 9, 10, 11 and 12", JSON.stringify(told) === "[1,2,9,10,11,12]", JSON.stringify(told));
 for (let i = 0; i < told.length; i++) {
   const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
   view(z, yaw, pitch);
@@ -110,7 +110,7 @@ for (let i = 0; i < told.length; i++) {
 
 // ---- 5. the fine print ------------------------------------------------------------------
 {
-  const z = w.hl_story_home(told.indexOf(10), 0);
+  const z = w.hl_story_home(told.indexOf(11), 0);
   view(z);
   const closed = captured.flatMap((s) => s.split(/\s+/));
   check("the fine print is closed until a chip is tapped", !closed.includes("[frame::dark_energy_fraction]"));
@@ -134,7 +134,7 @@ for (let i = 0; i < told.length; i++) {
   check("the age is 13.80 billion years", age && age.exact === "13.80", age && age.exact);
 
   // ---- 6. the horizon moves ----
-  check("scene 10 has a control with a label", str(w.hl_control_label()).length > 0);
+  check("scene 11 has a control with a label", str(w.hl_control_label()).length > 0);
   const now = w.hl_control_value(), far = w.hl_control_range(1);
   for (const t of [0.25 * now, 2 * now, far]) {
     w.hl_control_set(t);
@@ -151,26 +151,26 @@ for (let i = 0; i < told.length; i++) {
 
 // ---- 7. the two ends --------------------------------------------------------------------
 {
-  const i = told.indexOf(11);
+  const i = told.indexOf(12);
   const z = w.hl_story_home(i, 0);
   view(z);
   const rs = readouts();
   const by = (p) => rs.find((x) => x.label.startsWith(p));
-  check("scene 11: the smallest is one cell, from frame::cells", by("the smallest").fn === "frame::cells" && by("the smallest").value === w.hl_frame_ends(0));
-  check("scene 11: the horizon now is the engine's", near(by("the horizon now").value, w.hl_frame_ends(1), 1e-12));
-  check("scene 11: the measured biggest is the final horizon, 1.026e61 cells", near(by("the biggest, measured").value, w.hl_frame_ends(2), 1e-12) && by("the biggest, measured").exact === "1.026e61", by("the biggest, measured").exact);
-  check("scene 11: the walk's final horizon is the engine's, 1.979e61, inside a factor of two of the measured", near(by("the biggest, from the walk").value, w.hl_frame_ends(4), 1e-12) && by("the biggest, from the walk").exact === "1.979e61" && by("the biggest, from the walk").value / w.hl_frame_ends(2) < 2);
-  check("scene 11: the joining constant is the engine's", near(by("the joining constant").value, w.hl_frame_ends(5), 1e-12));
-  check("scene 11: the age now is the engine's", near(by("the age now").value, w.hl_frame_ends(3), 1e-12));
-  check("scene 11: no sentence or fine print says withdrawn or corrected", sentences().every((s) => !/withdrawn|corrected|not claimed/i.test(s)));
-  check("scene 11: its control is a button that flies back to one cell", str(w.hl_control_label()) === "Go back to one cell" && w.hl_story_act(0x51000003) === w.hl_story_home(0, 0));
+  check("scene 12: the smallest is one cell, from frame::cells", by("the smallest").fn === "frame::cells" && by("the smallest").value === w.hl_frame_ends(0));
+  check("scene 12: the horizon now is the engine's", near(by("the horizon now").value, w.hl_frame_ends(1), 1e-12));
+  check("scene 12: the measured biggest is the final horizon, 1.026e61 cells", near(by("the biggest, measured").value, w.hl_frame_ends(2), 1e-12) && by("the biggest, measured").exact === "1.026e61", by("the biggest, measured").exact);
+  check("scene 12: the walk's final horizon is the engine's, 1.979e61, inside a factor of two of the measured", near(by("the biggest, from the walk").value, w.hl_frame_ends(4), 1e-12) && by("the biggest, from the walk").exact === "1.979e61" && by("the biggest, from the walk").value / w.hl_frame_ends(2) < 2);
+  check("scene 12: the joining constant is the engine's", near(by("the joining constant").value, w.hl_frame_ends(5), 1e-12));
+  check("scene 12: the age now is the engine's", near(by("the age now").value, w.hl_frame_ends(3), 1e-12));
+  check("scene 12: no sentence or fine print says withdrawn or corrected", sentences().every((s) => !/withdrawn|corrected|not claimed/i.test(s)));
+  check("scene 12: its control is a button that flies back to one cell", str(w.hl_control_label()) === "Go back to one cell" && w.hl_story_act(0x51000003) === w.hl_story_home(0, 0));
 }
 
 // ---- chips ------------------------------------------------------------------------------
 {
-  view(w.hl_story_home(told.indexOf(10), 0));
+  view(w.hl_story_home(told.indexOf(11), 0));
   const chips = str(w.hl_chips()).split("\t");
-  check("scene 10 wears two chips, the first crediting whose result it is", chips.length === 2 && chips[0] === "others found this first: Friedmann; Bekenstein, Gibbons and Hawking" && chips[1] === "this is our claim", JSON.stringify(chips));
+  check("scene 11 wears two chips, the first crediting whose result it is", chips.length === 2 && chips[0] === "others found this first: Friedmann; Bekenstein, Gibbons and Hawking" && chips[1] === "this is our claim", JSON.stringify(chips));
 }
 
 // ---- 8. the table -----------------------------------------------------------------------
@@ -182,6 +182,29 @@ for (let i = 0; i < told.length; i++) {
   const nfin = rows.find((r) => r[0] === "n_final");
   check("the table's n_final is 1.026e61, the registry's", nfin && nfin[1] === "1.026e61" && near(nfin[2], 1.026028e61, 1e-6));
   check("the table's written fraction is the registry's 0.685", near(rows.find((r) => r[0] === "record_written_fraction")[2], 0.685, 1e-3));
+}
+
+
+// ---- 9. the end panel -------------------------------------------------------------------
+{
+  const endSentence = str(w.hl_end_sentence());
+  const frameMd = readFileSync(join(here, "..", "..", "FRAME.md"), "utf8").split(/\s+/).join(" ");
+  check("the end sentence is FRAME.md's last, word for word", endSentence.length > 0 && frameMd.includes(endSentence), endSentence);
+  check("the end sentence has no digit", !/[0-9]/.test(endSentence));
+  const labels = [0, 1, 2].map((k) => str(w.hl_end_label(k)));
+  check("the end panel's three controls are Predictions, For scientists and Start again", JSON.stringify(labels) === '["Predictions","For scientists","Start again"]', JSON.stringify(labels));
+  for (const [id, file] of [["end-predictions", "predictions.html"], ["end-scientists", "scientists.html"]]) {
+    check(`the end panel's #${id} links to ${file} as a plain link`, new RegExp(`<a id="${id}" href="${file}">`).test(html));
+    check(`${file} resolves to a file in the tree`, existsSync(join(here, file)));
+  }
+  check("the end panel has a Start again button, keyboard reachable", /<button id="end-again" type="button">/.test(html));
+  check("the panel is wrapped for a phone: a width cap with a gutter, and 44px controls", /width: min\(560px, calc\(100% - 32px\)\)/.test(html) && /min-height: 44px/.test(html));
+  // it shows at the top of the range on the last scene and nowhere else
+  const last = told[told.length - 1];
+  view(w.hl_story_home(told.indexOf(12), 0));
+  check("the last scene is the end scene", w.hl_story_at() === 12 && last === 12);
+  view(w.hl_story_home(told.indexOf(11), 0));
+  check("the record scene is not the end", w.hl_story_at() === 11);
 }
 
 if (failures) { console.error(`${failures} check(s) failed`); process.exit(1); }

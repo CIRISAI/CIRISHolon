@@ -33,9 +33,9 @@ pub const BUTTON: u32 = STORY + 3;
 /// What the page says on the fine-print tap, and after it was tapped.
 pub const UI_LABELS: [&str; 2] = ["the fine print", "hide the fine print"];
 
-/// The seven words the story teaches, and the scene that teaches each. A taught word is used
+/// The words the story teaches, and the scene that teaches each. A taught word is used
 /// only from its scene on, and its scene is the first to use it (`tests/story_reading.rs`).
-pub const TAUGHT: [(&str, u8); 7] = [("cell", 1), ("frame", 1), ("matter", 2), ("antimatter", 2), ("atom", 7), ("molecule", 7), ("dark energy", 10)];
+pub const TAUGHT: [(&str, u8); 13] = [("cell", 1), ("frame", 1), ("travel", 3), ("read", 3), ("matter", 4), ("antimatter", 5), ("handover", 7), ("holon", 8), ("atom", 8), ("molecule", 9), ("record", 11), ("horizon", 11), ("dark energy", 11)];
 
 // ---------------------------------------------------------------------------------------
 // chips
@@ -151,17 +151,24 @@ pub struct StoryScene {
 
 const FLAT: f64 = std::f64::consts::FRAC_PI_2;
 
-pub static SCENES: [StoryScene; 11] = [
+/// The beats of `FRAME.md`, in its order and its words (cut where a caption must be shorter, never
+/// rephrased into a new claim), then the rungs that keep their places on the zoom. Beat 7 of
+/// `FRAME.md` (the record) and 8 (the smallest and the biggest) are scenes 11 and 12; the rungs
+/// between them (atoms and molecules, the tiers) are scenes 9 and 10; the counted gap, which
+/// `FRAME.md` has no section for, is scene 2.
+pub static SCENES: [StoryScene; 12] = [
     StoryScene {
         n: 1,
-        name: "one cell, one frame",
+        name: "space and time come in pieces",
         built: true,
         sentences: &[
-            "This is the smallest piece of space.",
-            "We call it a cell.",
-            "Time moves in tiny ticks.",
-            "We call each tick a frame.",
+            "Space is made of tiny cells.",
+            "A cell is the smallest piece of space there is.",
+            "Time moves in tiny steps.",
+            "One step is called a frame.",
+            "A frame is one view of the world, held for one step.",
             "Light moves one cell every frame.",
+            "That is why light has one speed, and why nothing goes faster.",
             "Nothing this small can be seen.",
             "So this is a diagram.",
         ],
@@ -176,76 +183,126 @@ pub static SCENES: [StoryScene; 11] = [
     },
     StoryScene {
         n: 2,
-        name: "the first horizon: two orders",
-        built: false,
-        sentences: &[
-            "Each frame has two parts.",
-            "Things change, and things get looked at.",
-            "Matter does them in one order.",
-            "Antimatter, its mirror twin, does them in the other.",
-            "A little more matter is left over.",
-            "That is us.",
-        ],
-        chips: &[Chip::Measured, Chip::OurClaim],
-        credit: "",
-        control: Some("Frames in one beat of the young universe"),
-        fine: &[
-            "The engine ran the frame's own walk in a two-sector leptogenesis model (conformance/baryo/overshoot1/CONST_TAU_WALK.md). The two step orders are the setup. The matter left over is the engine's measured result: it appears only when things change between frames.",
-            "That matter and antimatter take opposite orders is the project's reading.",
-        ],
-        home: (-33.0, -FLAT, 1.2),
-    },
-    StoryScene {
-        n: 3,
         name: "the counted gap",
         built: true,
         sentences: &["Nothing we have worked out lives at these sizes.", "So we just count cells."],
         chips: &[],
         credit: "",
         control: None,
-        fine: &["No rung: nothing on this record is computed between these scales. The counter is arithmetic (`holon_closure::frame::cells`, `frames`). Until the first horizon's scene lands, the stretch from `z = -34.5` to the first computed rung is all gap."],
+        fine: &["No rung: nothing on this record is computed between these scales. The counter is arithmetic (`holon_closure::frame::cells`, `frames`)."],
         home: (-27.0, -FLAT, 1.2),
     },
     StoryScene {
-        n: 4,
-        name: "a wall that reverses",
+        n: 3,
+        name: "every frame has two halves",
         built: false,
-        sentences: &["Light never turns around.", "Matter does.", "The heavier a thing is, the more it turns around."],
+        sentences: &[
+            "In the first half, things travel.",
+            "A thing that is traveling spreads out like a wave.",
+            "In the second half, things are read.",
+            "A read gathers a thing into one place.",
+            "Between reads, a thing is a wave.",
+            "At a read, it is a particle.",
+        ],
         chips: &[Chip::OthersFirst],
-        credit: "Feynman",
-        control: Some("Which one: proton, electron, neutrino"),
-        fine: &["Mass as a reversal rate, in one space dimension. The walk shown is this engine's, at a step far coarser than a cell."],
+        credit: "the quantum Zeno effect",
+        control: Some("How often it is read"),
+        fine: &["The walk with a reader added. Each dot is one seeded draw at a read; the spread is over all draws."],
         home: (-19.0, -FLAT, 1.2),
     },
     StoryScene {
-        n: 5,
-        name: "four waveforms",
+        n: 4,
+        name: "what mass is",
         built: false,
         sentences: &[
-            "Flat is empty space.",
-            "One step up is a wall that can travel.",
-            "Two bumps are a pair that stays together.",
-            "One step down is the wall's mirror twin.",
+            "Light always keeps going the same way.",
+            "It never turns around.",
+            "Matter turns around.",
+            "The more often a thing turns around, the heavier it is.",
+            "That is what mass is.",
         ],
         chips: &[Chip::OthersFirst],
-        credit: "Coleman and Mandelstam",
-        control: Some("Push from outside: off or half"),
-        fine: &["The massive Schwinger model, one dimension, twelve sites, ground states only. Measured here as a confirmation (KINK-0). The two-bit names are the project's reading."],
-        home: (-17.5, -FLAT, 1.2),
+        credit: "Feynman",
+        control: Some("Which one: proton, electron, neutrino"),
+        fine: &["Mass as a reversal amplitude, in one space dimension. The walk shown is this engine's, at a step far coarser than a cell."],
+        home: (-18.5, -FLAT, 1.2),
+    },
+    StoryScene {
+        n: 5,
+        name: "why there is something and not nothing",
+        built: false,
+        sentences: &[
+            "Matter does the two halves in one order.",
+            "Antimatter, its mirror twin, does them in the other order.",
+            "Most of the time the order makes no difference at all.",
+            "The order matters only when the reads are changing from one frame to the next.",
+            "When the universe was very young, every read was different from the last.",
+            "So a little more matter was left over.",
+            "That left-over matter is everything: the stars, the planets, and us.",
+        ],
+        chips: &[Chip::Measured, Chip::OurClaim],
+        credit: "",
+        control: Some("Frames in one beat of the young universe"),
+        fine: &[
+            "The engine ran the frame's own walk in a two-sector leptogenesis model (conformance/baryo/overshoot1/CONST_TAU_WALK.md). The two step orders are the setup. The matter left over is the engine's measured result: where the read's strength does not change, the two orders agree exactly.",
+            "That matter and antimatter take opposite orders is the project's reading.",
+        ],
+        home: (-33.0, -FLAT, 1.2),
     },
     StoryScene {
         n: 6,
-        name: "wave and particle",
+        name: "the three forces were one",
         built: false,
-        sentences: &["When nobody looks, it spreads out like a wave.", "When it is looked at, it is in one place.", "How often you look changes what you see."],
-        chips: &[Chip::OthersFirst],
-        credit: "the quantum Zeno effect",
-        control: Some("How often it is looked at"),
-        fine: &["The walk of scene 4 with a reader added. Each dot is one seeded draw at a read; the spread is over all draws."],
-        home: (-15.0, -FLAT, 1.2),
+        sentences: &[
+            "At that same heat, three of nature's forces have the same strength.",
+            "The engine ran all three back to that moment, and they meet.",
+            "The pieces of matter also fit.",
+            "The pattern nature uses is the smallest one that keeps the count steady.",
+        ],
+        chips: &[Chip::Measured],
+        credit: "",
+        control: None,
+        fine: &["The three couplings, run back by the engine, meet at the grand-unification scale (conformance/unify/RUNNING1_RESULTS.md). The charges of matter are one pattern (conformance/unify/CHARGES1_RESULTS.md)."],
+        home: (-31.0, -FLAT, 1.2),
     },
     StoryScene {
         n: 7,
+        name: "why forces exist",
+        built: false,
+        sentences: &[
+            "Between reads, a thing has a hidden beat that nobody sees.",
+            "Each cell can set that beat its own way.",
+            "For neighbouring cells to agree, something must carry the beat between them.",
+            "That something is called a handover.",
+            "The handover is light.",
+            "This is where electricity and magnetism come from.",
+            "It is also why electric charge comes in whole steps.",
+        ],
+        chips: &[Chip::OthersFirst],
+        credit: "Weyl; Yang and Mills",
+        control: None,
+        fine: &["The hidden beat is a local phase; the handover is the gauge field that keeps neighbouring phases in step. The step in electric charge follows."],
+        home: (-17.5, -FLAT, 1.2),
+    },
+    StoryScene {
+        n: 8,
+        name: "what a thing is",
+        built: false,
+        sentences: &[
+            "A holon is a whole thing: a view of the world that traveling never splits.",
+            "An atom is one.",
+            "A drop of water is one.",
+            "You are one.",
+            "The universe, taken all at once, is one too.",
+        ],
+        chips: &[Chip::OurClaim],
+        credit: "",
+        control: None,
+        fine: &["A holon is a view that the dynamics never splits, with its ledger, its edge and its price (OBJECT.md; standard/HOLON-DECL.md). The universe's own record is the horizon, scene 11."],
+        home: (-14.0, 0.8, 0.42),
+    },
+    StoryScene {
+        n: 9,
         name: "atoms and molecules",
         built: true,
         sentences: &[
@@ -261,24 +318,7 @@ pub static SCENES: [StoryScene; 11] = [
         home: (-12.7, 0.8, 0.42),
     },
     StoryScene {
-        n: 8,
-        name: "the water cube",
-        built: false,
-        sentences: &[
-            "To know this water, keep what cannot be lost.",
-            "That is how much there is and how it moves.",
-            "Add a short memory: each block's level and its tilt.",
-            "That is enough.",
-            "From here up, it is drawn the way it would really look.",
-        ],
-        chips: &[Chip::Measured, Chip::OthersFirst],
-        credit: "Mori and Zwanzig",
-        control: Some("Tilt the cube"),
-        fine: &["One case: the record tightens closure. The mean alone also stays inside the budget here.", "Temperature is relaxed by a thermostat, not conserved. Constants marked unexplained are unexplained."],
-        home: (-5.0, 0.8, 0.42),
-    },
-    StoryScene {
-        n: 9,
+        n: 10,
         name: "the tiers between",
         built: true,
         sentences: &["From here to the edge, our engine only counts.", "Every distance is a number of cells."],
@@ -289,14 +329,21 @@ pub static SCENES: [StoryScene; 11] = [
         home: (10.0, 0.8, 0.42),
     },
     StoryScene {
-        n: 10,
-        name: "the horizon",
+        n: 11,
+        name: "the record",
         built: true,
         sentences: &[
-            "This is the edge of what we can ever see.",
-            "Dark energy is the thing making space grow faster.",
-            "The lit part shows how much of the story is written.",
-            "Dark energy's share is the same amount.",
+            "Everything that is read gets written down.",
+            "The place it is written is the edge of what we can ever see.",
+            "That edge is called the horizon.",
+            "The horizon has room for a fixed amount of writing.",
+            "The written part is what scientists call dark energy.",
+            "It is not a mystery fluid.",
+            "It is the record.",
+            "The horizon is still growing.",
+            "It grows toward a final size and never passes it.",
+            "The record is never erased.",
+            "Gravity comes from the same counting.",
         ],
         chips: &[Chip::OthersFirst, Chip::OurClaim],
         credit: "Friedmann; Bekenstein, Gibbons and Hawking",
@@ -309,15 +356,13 @@ pub static SCENES: [StoryScene; 11] = [
         home: (23.9, 0.8, 0.42),
     },
     StoryScene {
-        n: 11,
-        name: "the two ends",
+        n: 12,
+        name: "the smallest and the biggest are tied together",
         built: true,
         sentences: &[
-            "Here are the smallest and the biggest, side by side.",
-            "Long ago, a little more matter than antimatter was left over.",
-            "That small left-over sets how big the edge grows to.",
-            "The engine's edge is less than twice the size we measure.",
-            "So the smallest and the biggest are tied together.",
+            "The little bit of left-over matter sets how big the horizon grows.",
+            "The engine worked out the final size of the horizon from left-over matter alone.",
+            "Its answer is less than twice the size we measure in the sky.",
         ],
         chips: &[Chip::Measured, Chip::OurClaim],
         credit: "",
@@ -330,9 +375,16 @@ pub static SCENES: [StoryScene; 11] = [
     },
 ];
 
-/// The scene numbered `n` (1 to 11).
+/// The sentence the story ends on, above the end panel's buttons (`FRAME.md`, the last section's
+/// last sentence, word for word). It is the one sentence longer than fifteen words, which the
+/// reading-level gate allows by name and checks for digits, symbols and words like any other.
+pub const END_SENTENCE: &str = "So the smallest thing, one frame, and the biggest thing, the edge of the universe, are parts of one story.";
+/// The end panel's three controls, in words: two links to pages and one to start again.
+pub const END_LABELS: [&str; 3] = ["Predictions", "For scientists", "Start again"];
+
+/// The scene numbered `n` (1 to 12).
 pub fn scene(n: u8) -> &'static StoryScene {
-    &SCENES[(n as usize).clamp(1, 11) - 1]
+    &SCENES[(n as usize).clamp(1, 12) - 1]
 }
 
 // ---------------------------------------------------------------------------------------
@@ -495,6 +547,12 @@ pub fn count_sentences(cells: f64, frames: f64) -> [String; 2] {
 /// then the two count sentences made from the first two readouts (cells, frames).
 pub fn view_sentences(sc: Option<&StoryScene>, readouts: &[Readout]) -> Vec<String> {
     let mut v: Vec<String> = sc.map(|s| s.sentences.iter().map(|x| x.to_string()).collect()).unwrap_or_default();
+    // the record scene says how full the record is, in words made from the engine's own share
+    if sc.map_or(false, |s| s.n == 11) {
+        if let Some(r) = readouts.iter().find(|r| r.engine_fn == "frame::record_written_fraction") {
+            v.insert(4, format!("The share written so far is {}.", plain_number(r.value)));
+        }
+    }
     if let (Some(c), Some(f)) = (readouts.first(), readouts.get(1)) {
         v.extend(count_sentences(c.value, f.value));
     }

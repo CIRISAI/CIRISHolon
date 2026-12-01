@@ -675,9 +675,9 @@ fn sea(c: f64, lift: f64) -> [u8; 4] {
 }
 
 impl Scene for EarthMoon {
-    /// Story scene 9, the tiers between: the engine only counts here.
+    /// Story scene 10, the tiers between: the engine only counts here.
     fn story(&self) -> &'static [u8] {
-        &[9]
+        &[10]
     }
     fn name(&self) -> &'static str {
         "the Earth and the Moon"
@@ -858,9 +858,9 @@ impl Default for SolarSystem {
 }
 
 impl Scene for SolarSystem {
-    /// Story scene 9, the tiers between: the engine only counts here.
+    /// Story scene 10, the tiers between: the engine only counts here.
     fn story(&self) -> &'static [u8] {
-        &[9]
+        &[10]
     }
     fn name(&self) -> &'static str {
         "the solar system"
@@ -1055,9 +1055,9 @@ impl Default for Neighbourhood {
 }
 
 impl Scene for Neighbourhood {
-    /// Story scene 9, the tiers between: the engine only counts here.
+    /// Story scene 10, the tiers between: the engine only counts here.
     fn story(&self) -> &'static [u8] {
-        &[9]
+        &[10]
     }
     fn name(&self) -> &'static str {
         "the solar neighbourhood"
@@ -1173,9 +1173,9 @@ impl Default for MilkyWay {
 }
 
 impl Scene for MilkyWay {
-    /// Story scene 9, the tiers between: the engine only counts here.
+    /// Story scene 10, the tiers between: the engine only counts here.
     fn story(&self) -> &'static [u8] {
-        &[9]
+        &[10]
     }
     fn name(&self) -> &'static str {
         "the Milky Way"
@@ -1319,9 +1319,9 @@ impl Default for LocalGroup {
 }
 
 impl Scene for LocalGroup {
-    /// Story scene 9, the tiers between: the engine only counts here.
+    /// Story scene 10, the tiers between: the engine only counts here.
     fn story(&self) -> &'static [u8] {
-        &[9]
+        &[10]
     }
     fn name(&self) -> &'static str {
         "the Local Group"
@@ -1404,9 +1404,9 @@ impl Default for CosmicWeb {
 }
 
 impl Scene for CosmicWeb {
-    /// Story scene 9, the tiers between: the engine only counts here.
+    /// Story scene 10, the tiers between: the engine only counts here.
     fn story(&self) -> &'static [u8] {
-        &[9]
+        &[10]
     }
     fn name(&self) -> &'static str {
         "the cosmic web"

@@ -222,10 +222,10 @@ impl Scene for Gap {
         true
     }
     fn story(&self) -> &'static [u8] {
-        &[3]
+        &[2]
     }
     fn chips(&self, _z: f64) -> Vec<Chip> {
-        story::scene(3).chips.to_vec()
+        story::scene(2).chips.to_vec()
     }
     fn tiles(&mut self, z: f64, _clock: f64, alpha: f64) -> Vec<Tile> {
         let mpp = 10f64.powf(z - GAP_UNIT as f64);

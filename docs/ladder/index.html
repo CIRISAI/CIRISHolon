@@ -14,12 +14,27 @@
       #numbers table { border-collapse: collapse; margin: 6px auto 12px; font: 12px monospace; }
       #numbers td { padding: 2px 10px; border-bottom: 1px solid rgba(112,166,142,.2); }
       #numbers td:first-child { color: #70a68e; }
+      #end { position: fixed; left: 50%; top: max(12px, env(safe-area-inset-top)); transform: translateX(-50%); width: min(560px, calc(100% - 32px)); box-sizing: border-box; padding: 14px 16px; background: rgba(23,32,29,.94); border: 1px solid rgba(112,166,142,.45); border-radius: 10px; color: #ede9df; font: 16px/1.45 sans-serif; text-align: center; display: none; }
+      #end.on { display: block; }
+      #end p { margin: 0 0 12px; }
+      #end .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+      #end a, #end button { font: 600 15px sans-serif; color: #ede9df; background: #236957; border: 0; border-radius: 8px; padding: 10px 16px; min-height: 44px; box-sizing: border-box; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; }
+      #end button { background: #2c3833; }
+      #end a:focus-visible, #end button:focus-visible { outline: 3px solid #d49a36; outline-offset: 2px; }
       #err { position: fixed; inset: 0; display: none; place-items: center; padding: 24px; color: #ede9df; font: 14px sans-serif; text-align: center; }
     </style>
   </head>
   <body data-engine="loading">
     <canvas id="c" aria-label="The story of the frame: one zoom from one cell to the horizon of the universe. Wheel or pinch to zoom, W and S to fly in and out, drag to turn, B switches between the host band and the whole range."></canvas>
     <div id="err"></div>
+    <section id="end" aria-label="The end of the story">
+      <p id="end-sentence"></p>
+      <div class="row">
+        <a id="end-predictions" href="predictions.html"></a>
+        <a id="end-scientists" href="scientists.html"></a>
+        <button id="end-again" type="button"></button>
+      </div>
+    </section>
     <details id="numbers"><summary>the numbers, in full</summary><table id="numbers-table"></table></details>
     <script type="module">
       import { createDrawer } from "./draw.js";
@@ -163,6 +178,16 @@
           for (const which of [0, 1, 2]) { const td = document.createElement("td"); td.textContent = str(w.hl_frame_summary_text(i, which)); tr.appendChild(td); }
           t.appendChild(tr);
         } }
+      { // the end panel: its words are the engine's; it shows when the last scene is on screen
+        const endEl = document.getElementById("end");
+        document.getElementById("end-sentence").textContent = str(w.hl_end_sentence());
+        document.getElementById("end-predictions").textContent = str(w.hl_end_label(0));
+        document.getElementById("end-scientists").textContent = str(w.hl_end_label(1));
+        const again = document.getElementById("end-again");
+        again.textContent = str(w.hl_end_label(2));
+        again.addEventListener("click", () => { const h = home(0); target = w.hl_clamp_z(h.z); view.yaw = h.yaw; view.pitch = h.pitch; w.hl_pan_reset(); });
+        window.holonEndUpdate = () => { const on = w.hl_story_at() === 12 && view.z >= 24.3; endEl.classList.toggle("on", on); };
+      }
       const batches = []; const pool = [];
       let last = performance.now(), first = true;
       function frame(now) {
@@ -179,6 +204,7 @@
         const epoch = text.epoch;
         let n = w.hl_view(view.z, view.yaw, view.pitch, W, H, DPR, Date.now() / 1000);
         if (text.epoch !== epoch) { w.hl_text_stale(); n = w.hl_view(view.z, view.yaw, view.pitch, W, H, DPR, Date.now() / 1000); }
+        window.holonEndUpdate();
         for (let p = 0; p < n; p++) {
           const m = w.hl_pass_batches(p); batches.length = 0;
           for (let i = 0; i < m; i++) {

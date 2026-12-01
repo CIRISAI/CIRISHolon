@@ -108,14 +108,14 @@ fn every_scene_has_a_sentence_a_standing_and_named_readouts() {
         let sc = story::scene(n);
         assert!(sc.built && !sc.sentences.is_empty(), "scene {n}");
         // a scene that owns its picture wears its own chips; the rungs of 7 and 9 and the gap say their own status or none
-        assert_eq!(sc.chips.is_empty(), [3, 7, 9].contains(&n), "scene {n}");
+        assert_eq!(sc.chips.is_empty(), [2, 9, 10].contains(&n), "scene {n}");
         for s in sc.sentences {
             assert!(s.split_whitespace().count() <= 15, "{s}");
         }
         seen.push(n);
     }
-    // stage 1 tells these: one cell, the gap, atoms and molecules, the tiers between, the horizon, the two ends
-    assert_eq!(seen, [1, 3, 7, 9, 10, 11]);
+    // stage 1 tells these: one cell (1), the gap (2), atoms and molecules (9), the tiers between (10), the record (11), the smallest and the biggest (12)
+    assert_eq!(seen, [1, 2, 9, 10, 11, 12]);
     for r in l.rungs.clone() {
         let z = 0.5 * (r.z_lo + r.z_hi);
         let got = l.readouts(z, 1000.0);
@@ -280,10 +280,10 @@ fn horizon_numbers_are_the_registrys() {
 fn the_two_ends_are_one_cell_and_the_final_horizon_on_one_line_of_decades() {
     let l = standard();
     let z = {
-        let i = (0..l.story_len()).find(|&i| l.story_home(i).0 == 11).expect("scene 11 is told");
+        let i = (0..l.story_len()).find(|&i| l.story_home(i).0 == 12).expect("scene 12 is told");
         l.story_home(i).1
     };
-    assert_eq!(l.story_at(z), Some(11));
+    assert_eq!(l.story_at(z), Some(12));
     let r = l.readouts(z, 1000.0);
     let by = |label: &str| r.iter().find(|x| x.label.starts_with(label)).unwrap_or_else(|| panic!("no readout {label}")).clone();
     let one = by("the smallest");

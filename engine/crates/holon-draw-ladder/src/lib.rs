@@ -390,8 +390,8 @@ impl Ladder {
 
     /// The control at `z`: scene 11's button, else the dominant rung's own.
     pub fn control_at(&self, z: f64) -> Option<Control> {
-        if self.story_at(z) == Some(11) {
-            return story::scene(11).control.map(Control::button);
+        if self.story_at(z) == Some(12) {
+            return story::scene(12).control.map(Control::button);
         }
         self.dominant(z).and_then(|i| self.scenes[i].control())
     }

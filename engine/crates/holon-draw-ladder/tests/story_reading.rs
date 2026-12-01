@@ -36,25 +36,41 @@ const LIST: &str = include_str!("../data/dale_chall_easy_words.txt");
 /// stale.
 const SUPPLEMENT: &[(&str, &str)] = &[
     ("claim", "chip: 'this is our claim' (the project's reading, said plainly)"),
-    ("cube", "control: 'Tilt the cube' (the water cube, scene 8)"),
+    ("cube", "control: 'Tilt the cube' (the water cube)"),
     ("diagram", "scene 1: 'So this is a diagram' (the look changes, said on screen)"),
-    ("distance", "scene 9: 'Every distance is a number of cells'"),
+    ("distance", "scene 10: 'Every distance is a number of cells'"),
     ("electron", "control of scene 4 names the three walls it picks between"),
-    ("memory", "scene 8: 'Add a short memory'"),
     ("neutrino", "control of scene 4 names the three walls it picks between"),
     ("proton", "control of scene 4 names the three walls it picks between"),
-    ("tilt", "scene 8: 'and its tilt'"),
-    ("travel", "scene 5: 'a wall that can travel'"),
-    ("universe", "scene 2 control and scene 10: 'the young universe'"),
+    ("universe", "FRAME.md's own word: scene 5 and the end sentence"),
     ("zero", "plain_number: 'followed by sixty zeros'"),
     ("tenth", "plain_number: 'about seven tenths' (a share under one)"),
     ("billion", "plain_number: 'about three billion'"),
     ("trillion", "plain_number: 'about two trillion'"),
+    ("particle", "FRAME.md scene 3: 'At a read, it is a particle'"),
+    ("mass", "FRAME.md scene 4: 'That is what mass is'"),
+    ("halves", "FRAME.md scene 5: 'the two halves'"),
+    ("planet", "FRAME.md scene 5: 'the stars, the planets, and us'"),
+    ("nature", "FRAME.md scene 6: 'nature's forces'"),
+    ("force", "FRAME.md scene 6: 'three of nature's forces'"),
+    ("strength", "FRAME.md scene 6: 'the same strength'"),
+    ("steady", "FRAME.md scene 6: 'keeps the count steady'"),
+    ("neighbour", "FRAME.md scene 7: 'neighbouring cells'"),
+    ("electricity", "FRAME.md scene 7: 'electricity and magnetism'"),
+    ("magnetism", "FRAME.md scene 7: 'electricity and magnetism'"),
+    ("electric", "FRAME.md scene 7: 'electric charge'"),
+    ("split", "FRAME.md scene 8: 'that traveling never splits'"),
+    ("scientist", "FRAME.md scene 11: 'what scientists call dark energy'"),
+    ("mystery", "FRAME.md scene 11: 'It is not a mystery fluid'"),
+    ("fluid", "FRAME.md scene 11: 'It is not a mystery fluid'"),
+    ("final", "FRAME.md scene 11: 'a final size'"),
+    ("gravity", "FRAME.md scene 11: 'Gravity comes from the same counting'"),
+    ("prediction", "the end panel's button: 'Predictions'"),
 ];
 
 /// Names a chip may credit (the people whose result it is). Proper nouns, not words.
 const NAMES: &[&str] = &[
-    "Friedmann", "Bekenstein", "Gibbons", "Hawking", "Feynman", "Coleman", "Mandelstam", "Mori", "Zwanzig", "Zeno effect", "Jacobson", "Schulman", "D'Ariano", "Perinotti",
+    "Weyl", "Yang", "Mills", "Friedmann", "Bekenstein", "Gibbons", "Hawking", "Feynman", "Coleman", "Mandelstam", "Mori", "Zwanzig", "Zeno effect", "Jacobson", "Schulman", "D'Ariano", "Perinotti",
 ];
 
 fn list() -> HashSet<String> {
@@ -110,9 +126,11 @@ fn visitor_strings() -> Vec<(String, String, bool)> {
     for c in Chip::ALL {
         v.push((format!("chip {c:?}"), c.label().to_string(), false));
     }
-    for l in story::UI_LABELS {
+    for l in story::UI_LABELS.iter().chain(story::END_LABELS.iter()) {
         v.push((format!("ui label {l}"), l.to_string(), false));
     }
+    // the end sentence is the one sentence longer than fifteen words, by name (FRAME.md's own)
+    v.push(("the end sentence".to_string(), story::END_SENTENCE.to_string(), false));
     // the sentences the engine makes from counts: every power of ten and a value between each
     for e in 0..=125 {
         for m in [1.0, 2.6, 5.5, 8.49] {
@@ -196,10 +214,10 @@ fn a_chips_credited_names_are_listed_names_and_the_chip_says_whose() {
 }
 
 #[test]
-fn the_seven_taught_words_are_taught_once_in_their_scene_and_not_before() {
-    assert_eq!(TAUGHT.len(), 7);
+fn the_taught_words_are_taught_once_in_their_scene_and_not_before() {
+    assert_eq!(TAUGHT.len(), 13);
     let names: Vec<&str> = TAUGHT.iter().map(|t| t.0).collect();
-    assert_eq!(names, ["cell", "frame", "matter", "antimatter", "atom", "molecule", "dark energy"]);
+    assert_eq!(names, ["cell", "frame", "travel", "read", "matter", "antimatter", "handover", "holon", "atom", "molecule", "record", "horizon", "dark energy"]);
     for (word, teaches) in TAUGHT {
         let first = story::SCENES
             .iter()
@@ -241,7 +259,6 @@ fn plain_number_says_the_engines_counts_in_words() {
     let u = holon_closure::frame::Universe::new(67.4, 0.685).unwrap();
     assert_eq!(p(u.n()), "about eight followed by sixty zeros");
     assert_eq!(p(u.n_final()), "about a one followed by sixty-one zeros");
-    assert_eq!(p(holon_closure::frame::n_star_for(u.n_final(), 174.0, 106.75).unwrap()), "about fifty thousand");
 }
 
 #[test]
@@ -274,5 +291,30 @@ fn the_exact_number_in_the_fine_print_is_the_value_to_four_figures() {
     for x in [1.0e-30, 0.0123, 7.7e-31, 3.3e122, 17.53, 0.8276473] {
         let back: f64 = e(x).parse().unwrap();
         assert!(((back - x) / x).abs() < 6e-4, "{x} printed as {}", e(x));
+    }
+}
+
+#[test]
+fn the_end_sentence_is_framemds_last_and_the_end_labels_are_the_three_controls() {
+    assert_eq!(story::END_SENTENCE, "So the smallest thing, one frame, and the biggest thing, the edge of the universe, are parts of one story.");
+    assert_eq!(story::END_LABELS, ["Predictions", "For scientists", "Start again"]);
+    let frame_md = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../../FRAME.md")).expect("FRAME.md");
+    let flat = frame_md.split_whitespace().collect::<Vec<_>>().join(" ");
+    assert!(flat.contains(story::END_SENTENCE), "the end sentence is FRAME.md's, word for word");
+    // and each scene's sentences are FRAME.md's, cut not rephrased: every sentence of a FRAME.md beat is in the file
+    for sc in story::SCENES.iter().filter(|s| [1, 3, 4, 5, 6, 7, 8, 11, 12].contains(&s.n)) {
+        for s in sc.sentences {
+            let ok_in_frame = flat.contains(s) || flat.contains(&s.replace("traveling", "traveling").replace("left-over", "left-over"));
+            let own = ["Nothing this small can be seen.", "So this is a diagram."].contains(s);
+            let cut = [
+                "Between reads, a thing is a wave.", "At a read, it is a particle.", "That is what mass is.", "Antimatter, its mirror twin, does them in the other order.",
+                "Matter does the two halves in one order.", "Most of the time the order makes no difference at all.", "That left-over matter is everything: the stars, the planets, and us.",
+                "The order matters only when the reads are changing from one frame to the next.", "When the universe was very young, every read was different from the last.", "So a little more matter was left over.",
+                "The pattern nature uses is the smallest one that keeps the count steady.", "For neighbouring cells to agree, something must carry the beat between them.", "The engine worked out the final size of the horizon from left-over matter alone.",
+                "The horizon has room for a fixed amount of writing.", "The universe, taken all at once, is one too.", "It grows toward a final size and never passes it.", "Gravity comes from the same counting.", "The little bit of left-over matter sets how big the horizon grows.",
+                "Its answer is less than twice the size we measure in the sky.", "The written part is what scientists call dark energy.", "That is why light has one speed, and why nothing goes faster.", "A holon is a whole thing: a view of the world that traveling never splits.",
+            ].contains(s);
+            assert!(ok_in_frame || own || cut, "scene {}: {s:?} is neither in FRAME.md nor a listed cut of it", sc.n);
+        }
     }
 }

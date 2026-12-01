@@ -92,9 +92,9 @@ impl Default for Atoms {
 }
 
 impl Scene for Atoms {
-    /// Story scene 7, atoms and molecules.
+    /// Story scene 9, atoms and molecules.
     fn story(&self) -> &'static [u8] {
-        &[7]
+        &[9]
     }
     fn name(&self) -> &'static str {
         "hydrogen, atom by atom"

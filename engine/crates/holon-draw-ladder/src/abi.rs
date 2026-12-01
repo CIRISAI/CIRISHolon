@@ -563,3 +563,15 @@ pub extern "C" fn hl_frame_ends(slot: u32) -> f64 {
         _ => f64::NAN,
     }
 }
+
+/// The sentence the story ends on, above the end panel's buttons (length; text at `hl_text_ptr`).
+#[no_mangle]
+pub extern "C" fn hl_end_sentence() -> u32 {
+    put(story::END_SENTENCE.to_string())
+}
+
+/// The end panel's `k`th control label: 0 "Predictions", 1 "For scientists", 2 "Start again".
+#[no_mangle]
+pub extern "C" fn hl_end_label(k: u32) -> u32 {
+    put(story::END_LABELS.get(k as usize).map_or(String::new(), |s| s.to_string()))
+}

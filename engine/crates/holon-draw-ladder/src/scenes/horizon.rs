@@ -31,8 +31,10 @@ use holon_draw::{Instance, Kind, Tile, MATERIAL_GLOW};
 
 /// The walk's frame count per Hubble time at the origin of matter, READ from the record
 /// (`conformance/omega/FRAME_JOIN1_RESULTS.md`, the table row "primary, tan beta 50" (line 15) and
-/// line 7: n* = 1.686e4, N_pred = 1.979e61): the engine's measured result, banked, not computed here.
-pub const WALK_N_STAR: f64 = 1.686e4;
+/// line 7: n* = 1.686e4, N_pred = 1.979e61), at the run's printed precision
+/// (`FRAME_JOIN1_RUN.txt` line 11: n* = 1.68561e4, N_pred = 1.97881e61): the engine's measured
+/// result, banked, not computed here.
+pub const WALK_N_STAR: f64 = 1.68561e4;
 /// The relativistic degrees of freedom the walk staked and ran with: supersymmetric content,
 /// `g*` 228.75, joining constant 3.336e65 (`FRAME_JOIN1_RESULTS.md` line 11; `FRAME_JOIN1_STAKE.md`),
 /// and the electroweak scale, GeV.

@@ -77,6 +77,12 @@ const IMAGE_TRIANGLES: usize = 1_600_000;
 /// Squares a side the box is cut into for its copies.
 const BLOCKS: i64 = 4;
 
+/// `c` a fraction `k` of the way to the liquid's sheet.
+fn tint(c: [u8; 4], k: f32) -> [u8; 4] {
+    let w = shade(WATER, 1.05);
+    let m = |a: u8, b: u8| (a as f32 + (b as f32 - a as f32) * k) as u8;
+    [m(c[0], w[0]), m(c[1], w[1]), m(c[2], w[2]), c[3]]
+}
 fn add(a: [f32; 3], b: [f32; 3]) -> [f32; 3] {
     [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
 }
@@ -271,10 +277,13 @@ impl Water {
                     let balls = if c.long / sites / view.dpr >= 60.0 { &mut near } else { &mut far };
                     molecule(balls, if t == 0 { &mut sticks } else { &mut none }, o, h1, h2);
                 } else {
-                    flats[t - 2].push(flat(o, R_O, alpha(C_O, seen)));
-                    if t == 2 || (t == 3 && m.layer == 0) {
-                        flats[t - 2].push(flat(h1, R_H, alpha(C_H, seen)));
-                        flats[t - 2].push(flat(h2, R_H, alpha(C_H, seen)));
+                    // the far liquid is drawn in the sheet's own blue, more of it the farther the
+                    // copy, so that it reads as one liquid and not as a scatter of squares
+                    let k = [0.45, 0.6, 0.75, 0.85][t - 2];
+                    flats[t - 2].push(flat(o, R_O, alpha(tint(C_O, k), seen)));
+                    if t == 2 {
+                        flats[t - 2].push(flat(h1, R_H, alpha(tint(C_H, k), seen)));
+                        flats[t - 2].push(flat(h2, R_H, alpha(tint(C_H, k), seen)));
                     }
                 }
             }

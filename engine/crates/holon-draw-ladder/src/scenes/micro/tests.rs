@@ -632,3 +632,24 @@ fn the_grass_moves_in_every_half_second_of_a_twenty_second_hold() {
         last = now;
     }
 }
+
+#[test]
+fn the_live_lines_change_across_a_twelve_second_hold() {
+    // the line each scene tells, asked once a second for twelve: computed from the sim, so it moves
+    let cases: [(Box<dyn Scene>, f64); 3] = [(Box::new(Water::new()), -11.6), (Box::new(Drop::new()), -7.7), (Box::new(Ground::new()), -2.7)];
+    for (mut s, z) in cases {
+        let mut lines = std::collections::BTreeSet::new();
+        for _ in 0..12 {
+            for _ in 0..30 {
+                s.tiles(z, NOW, 1.0);
+                s.advance(1.0 / 30.0);
+            }
+            let line = s.action_line(z, 1000.0).expect("a live line");
+            assert!(line.len() < 100 && line.chars().any(|c| c.is_ascii_digit()), "{line}");
+            lines.insert(line);
+        }
+        assert!(lines.len() >= 8, "{}: only {} different lines in 12 s: {lines:?}", s.name(), lines.len());
+    }
+    let w = Water::new();
+    assert!(w.action_line(-11.6, 1000.0).unwrap().starts_with("144 water molecules"));
+}

@@ -68,7 +68,7 @@ in each (the residual span is fixed by the five fields), and every field in each
   gate, as are all 48 SU(N) representations in the census. Groups with no cubic invariant (D5, E6, B, C, F4, G2,
   SU(2)) give index 0 for every representation of dimension at most 32.
 - **P3, the adjoint** never branches to a generation for SU(5) (24) or SO(10) (45): none of the embeddings
-  gives the fields `Q, u^c, d^c, L, e^c`. **CORRECTION recorded in the stake**: the E6 adjoint 78 = 45 + 1 + 16 +
+  gives the fields `Q, u^c, d^c, L, e^c`. **Amendment recorded in the stake, after the first test run**: the E6 adjoint 78 = 45 + 1 + 16 +
   16bar does hold the 16 and so one generation by content (in all 720 embeddings, with 18 extra fields); it is
   rejected by the chirality gate (it is real), not by the content test. The stake had said it never branches to
   a generation; for E6 it does.

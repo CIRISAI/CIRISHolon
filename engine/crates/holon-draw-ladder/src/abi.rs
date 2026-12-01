@@ -212,6 +212,20 @@ pub extern "C" fn hl_view(z: f64, yaw: f64, pitch: f64, width: f64, height: f64,
             }
             tiles.push(t);
         }
+        // what the scenes draw ON their pictures (labels beside their rings, the timeline): part
+        // of the picture, so drawn whatever the caption and the control are set to
+        for (k, (weight, o)) in s.ladder.overlays(z, yaw, pitch, width, height, dpr).into_iter().enumerate() {
+            let mut ui = holon_draw::ui::Ui::new(&mut s.text, dpr as f32);
+            ui.marks = o.marks;
+            for l in &o.labels {
+                let w = if l.align < 0 { 0.0 } else { ui.measure(&l.text, l.style) };
+                let x = (l.x - if l.align == 0 { 0.5 * w } else if l.align > 0 { w } else { 0.0 }).clamp(ui.px(4.0), (width as f32 - w - ui.px(4.0)).max(ui.px(4.0)));
+                ui.run(&l.text, l.style, l.colour, x, l.y);
+            }
+            let mut params = holon_draw::PARAMS_NEUTRAL;
+            params[holon_draw::PARAM_DIM + 3] = (weight * share) as f32;
+            tiles.push(holon_draw::Tile { id: 9990 + k as u64, origin: [0.0; 3], version: 1, layer: 240, screen: true, params, marks: std::mem::take(&mut ui.marks) });
+        }
         if s.overlay.1 {
             // the control stands above whatever the host's own card covers
             let free = (height - s.ladder.inset).max(0.25 * height);
@@ -221,7 +235,7 @@ pub extern "C" fn hl_view(z: f64, yaw: f64, pitch: f64, width: f64, height: f64,
         }
         let cam = holon_draw::Camera::map([0.0; 3], 1.0, width, height);
         if let Ok(frame) = (holon_draw::Scene { tiles, modal: None }).frame(&cam, 1, &holon_draw::Ring, u64::MAX) {
-            s.passes.push(Pass { rung: usize::MAX, weight: 1.0, camera: cam, frame });
+            s.passes.push(Pass { rung: usize::MAX, weight: 1.0, camera: cam, frame, under: false });
         }
         s.vp = s.passes.iter().map(|p| p.camera.relative()).collect();
         s.passes.len() as u32
@@ -625,6 +639,12 @@ pub extern "C" fn hl_story_status() -> u32 {
 #[no_mangle]
 pub extern "C" fn hl_story_zoom(i: u32, t: f64) -> f64 {
     with(f64::NAN, |s| s.ladder.story_zoom(i as usize, t))
+}
+
+/// The story on rails begins (or begins again) the `i`th scene told: its clock starts from the start.
+#[no_mangle]
+pub extern "C" fn hl_story_begin(i: u32) {
+    with((), |s| s.ladder.story_begin(i as usize))
 }
 
 /// How many sentences the `i`th scene told has.

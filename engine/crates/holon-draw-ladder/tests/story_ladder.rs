@@ -6,7 +6,7 @@
 use holon_closure::frame::{self, Universe};
 use holon_draw::ladder::{visible, Band, Z_MAX, Z_MIN};
 use holon_draw_ladder::scenes::frame::{decade_levels, Gap, Grid, CELL_TAG, GAP_RUN_S, GAP_UNIT, GRID_UNIT, WALL_TAG};
-use holon_draw_ladder::scenes::horizon::{Horizon, ENGINE_TAG, FINAL_TAG, HORIZON_TAG};
+use holon_draw_ladder::scenes::horizon::{Horizon, EDGE_TAG, ENGINE_TAG, FINAL_TAG};
 use holon_draw_ladder::story;
 use holon_draw_ladder::{Ladder, Scene};
 
@@ -61,7 +61,7 @@ fn the_zoom_is_continuous_from_one_cell_to_the_horizon() {
     while z < Z_MAX - 0.3 {
         let p = l.passes(z, 0.4, 0.5, 1000.0, 800.0, 1.0, 0.0);
         assert!(!p.is_empty(), "nothing is drawn at z = {z:.2}");
-        let sum: f64 = p.iter().map(|x| x.weight).sum();
+        let sum: f64 = p.iter().filter(|x| !x.under).map(|x| x.weight).sum();
         assert!((sum - 1.0).abs() < 1e-9, "weights sum to {sum} at z = {z:.2}");
         // the count of cells across the view moves by exactly the step, in decades: no jump
         let r = l.readouts(z, 1000.0);
@@ -329,7 +329,8 @@ fn the_gaps_lines_are_the_grid_in_powers_of_ten_and_the_walk_below_shrinks_to_a_
 /// The horizon's disc and the dashed circle of its final size, as drawn: their radii.
 fn radii(h: &mut Horizon) -> (f64, f64) {
     let t = h.tiles(23.7, 0.0, 1.0);
-    let disc = find(&t, HORIZON_TAG).size[0] as f64;
+    let edge = find(&t, EDGE_TAG);
+    let disc = (edge.pos[0] as f64).hypot(edge.pos[1] as f64);
     let dash = find(&t, FINAL_TAG);
     (disc, (dash.pos[0] as f64).hypot(dash.pos[1] as f64))
 }

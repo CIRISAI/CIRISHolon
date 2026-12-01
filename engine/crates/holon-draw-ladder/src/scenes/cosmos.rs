@@ -1919,7 +1919,8 @@ mod tests {
                 assert_eq!((p.rung, p.weight), (q.rung, q.weight));
                 // the horizon is a diagram that fits a tall narrow window above its caption
                 // (`Horizon::fit`), so its marks follow the window
-                if small.rungs[p.rung].name == "the horizon" {
+                // (and so does the ring it keeps the web inside: `Scene::underlay`)
+                if small.rungs[p.rung].name == "the horizon" || p.under {
                     continue;
                 }
                 let world = |f: &holon_draw::Frame| f.batches.iter().filter(|b| !b.screen).map(|b| (b.tile, b.kind, b.coarse, b.bytes.clone(), b.params)).collect::<Vec<_>>();

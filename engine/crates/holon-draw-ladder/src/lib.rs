@@ -139,6 +139,19 @@ pub trait Scene {
     fn travel(&self) -> Option<(f64, f64, f64)> {
         None
     }
+    /// The story on rails begins (or begins again) story scene `n` on this rung: a scene whose
+    /// picture runs on a clock starts it from the start.
+    fn begin(&mut self, _n: u8) {}
+    /// What the scene draws ON its picture in screen pixels, seen through `view`: labels beside
+    /// its marks, a timeline. The picture has to say what it shows without a caption.
+    fn overlay(&self, _z: f64, _view: &View) -> Overlay {
+        Overlay::default()
+    }
+    /// The next finer rung, kept on the screen under this one ([`Underlay`]): so a zoom out of
+    /// one rung into the next does not lose what was being looked at.
+    fn underlay(&self, _z: f64, _view: &View) -> Vec<Underlay> {
+        Vec::new()
+    }
 }
 
 /// One pass: the frame of one visible rung, with the camera it was built for.
@@ -147,6 +160,40 @@ pub struct Pass {
     pub weight: f64,
     pub camera: Camera,
     pub frame: Frame,
+    /// A pass of the rung BELOW the one on screen, kept under it at that scene's asking
+    /// ([`Scene::underlay`]); its weight is over and above the rungs' own, which sum to one.
+    pub under: bool,
+}
+
+/// What a scene draws ON its picture in screen pixels: marks (device pixels from the window's
+/// top left) and words beside them. The words are drawn by the host's text provider, the same
+/// path as the engine's caption; a scene holds no font.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Overlay {
+    pub marks: Vec<holon_draw::Instance>,
+    pub labels: Vec<Label>,
+}
+
+/// One run of words on the picture.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Label {
+    pub text: String,
+    /// Device pixels: where the run is anchored across, and the top of its line.
+    pub x: f32,
+    pub y: f32,
+    /// -1: `x` is the run's left edge; 0: its middle; 1: its right edge.
+    pub align: i8,
+    /// A `holon_draw::ui` text style (2 is the largest).
+    pub style: u8,
+    pub colour: [u8; 4],
+}
+
+/// The rung below kept under a scene: at `weight` of the scene's own, and only inside `ring`
+/// (centre x, y and radius in device pixels; the picture fades out over the ring's last seventh).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Underlay {
+    pub weight: f64,
+    pub ring: [f32; 3],
 }
 
 pub struct Ladder {
@@ -323,6 +370,47 @@ impl Ladder {
         }
     }
 
+    /// The camera rung `i` is drawn with at this view, and the view its scene is told.
+    #[allow(clippy::too_many_arguments)]
+    fn seen(&self, i: usize, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64) -> (Camera, View) {
+        let r = &self.rungs[i];
+        let (rt, up) = screen_axes(yaw, pitch);
+        let k = 10f64.powi(-r.unit); // metres to the rung's units
+        // the point looked at stands half the inset below the scene's focus, so the focus
+        // is drawn at the middle of the window above the inset
+        let lift = -0.5 * self.inset.max(0.0) * 10f64.powf(z);
+        let aside = 0.5 * self.inset_right.max(0.0) * 10f64.powf(z);
+        let pan = [0, 1, 2].map(|i| ((self.pan[0] + aside) * rt[i] + (self.pan[1] + lift) * up[i]) * k);
+        let cam = match self.host {
+            Some(_) => hosted_camera(r, z, pan, yaw, pitch, std::f64::consts::FRAC_PI_4, width, height, self.eye_factor(i, z)),
+            None => rung_camera(r, z, pan, yaw, pitch, std::f64::consts::FRAC_PI_4, width, height),
+        };
+        // the scene is told what it is seen through, so a medium can fill the window
+        let far = if self.host.is_some() { self.eye_factor(i, z) } else { 1.0 };
+        let mut view = View::new(pan, yaw, pitch, width, height, 10f64.powf(z - r.unit as f64), dpr, far);
+        view.hosted = self.host.is_some() || self.band.z_hi > self.band.z_lo;
+        view.inset_bottom = self.inset.max(0.0);
+        view.inset_right = self.inset_right.max(0.0);
+        (cam, view)
+    }
+
+    /// What the rungs on screen at this view draw ON the picture in screen pixels (labels beside
+    /// their marks, a timeline): each rung's weight and its [`Overlay`]. A host draws them over
+    /// the passes, through its text provider.
+    #[allow(clippy::too_many_arguments)]
+    pub fn overlays(&self, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64) -> Vec<(f64, Overlay)> {
+        let host = self.host_share(z);
+        if host >= 1.0 {
+            return Vec::new();
+        }
+        let live: Vec<(usize, f64)> = visible(&self.rungs, z).into_iter().filter(|(i, _)| self.rungs[*i].z_hi > self.rungs[*i].z_lo).collect();
+        let total: f64 = live.iter().map(|x| x.1).sum::<f64>().max(1e-12);
+        live.into_iter()
+            .map(|(i, w)| ((1.0 - host) * w / total, self.scenes[i].overlay(z, &self.seen(i, z, yaw, pitch, width, height, dpr).1)))
+            .filter(|(_, o)| !o.marks.is_empty() || !o.labels.is_empty())
+            .collect()
+    }
+
     /// The passes to draw at `z`, coarsest scale first is irrelevant: each pass clears depth.
     #[allow(clippy::too_many_arguments)]
     pub fn passes(&mut self, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64, clock: f64) -> Vec<Pass> {
@@ -343,31 +431,28 @@ impl Ladder {
         for (i, w) in live {
             // the ladder's share is (1 - host), split between its visible rungs
             let weight = (1.0 - host) * w / total;
-            let r = self.rungs[i].clone();
-            let (rt, up) = screen_axes(yaw, pitch);
-            let k = 10f64.powi(-r.unit); // metres to the rung's units
-            // the point looked at stands half the inset below the scene's focus, so the focus
-            // is drawn at the middle of the window above the inset
-            let lift = -0.5 * self.inset.max(0.0) * 10f64.powf(z);
-            let aside = 0.5 * self.inset_right.max(0.0) * 10f64.powf(z);
-            let pan = [0, 1, 2].map(|i| ((self.pan[0] + aside) * rt[i] + (self.pan[1] + lift) * up[i]) * k);
-            let cam = match self.host {
-                Some(_) => hosted_camera(&r, z, pan, yaw, pitch, std::f64::consts::FRAC_PI_4, width, height, self.eye_factor(i, z)),
-                None => rung_camera(&r, z, pan, yaw, pitch, std::f64::consts::FRAC_PI_4, width, height),
-            };
-            // the scene is told what it is seen through, so a medium can fill the window
-            let far = if self.host.is_some() { self.eye_factor(i, z) } else { 1.0 };
-            let mut view = View::new(pan, yaw, pitch, width, height, 10f64.powf(z - r.unit as f64), dpr, far);
-            view.hosted = self.host.is_some() || self.band.z_hi > self.band.z_lo;
-            view.inset_bottom = self.inset.max(0.0);
-            view.inset_right = self.inset_right.max(0.0);
+            let (cam, view) = self.seen(i, z, yaw, pitch, width, height, dpr);
+            // THE RUNG BELOW, KEPT: a scene may ask that the next finer rung stay on the screen
+            // under it (the web inside the horizon), each time inside a ring it names
+            if i > 0 {
+                for u in self.scenes[i].underlay(z, &view) {
+                    let (ucam, uview) = self.seen(i - 1, z, yaw, pitch, width, height, dpr);
+                    let mut tiles = self.scenes[i - 1].tiles_in(z, clock, weight * u.weight, &uview);
+                    for t in tiles.iter_mut() {
+                        t.params[PARAM_DIM + 3] *= (weight * u.weight) as f32;
+                        t.params[holon_draw::PARAM_RING..holon_draw::PARAM_RING + 3].copy_from_slice(&u.ring);
+                    }
+                    let frame = DrawScene { tiles, modal: None }.frame(&ucam, 1, &Acuity { eps_px: 1.0 }, u64::MAX).unwrap_or(Frame::default());
+                    out.push(Pass { rung: i - 1, weight: weight * u.weight, camera: ucam, frame, under: true });
+                }
+            }
             let mut tiles = self.scenes[i].tiles_in(z, clock, weight, &view);
             for t in tiles.iter_mut() {
                 t.params[PARAM_DIM + 3] *= weight as f32;
             }
             // the pixel is the acuity: a tile whose detail spans under a pixel is drawn coarse
             let frame = DrawScene { tiles, modal: None }.frame(&cam, 1, &Acuity { eps_px: 1.0 }, u64::MAX).unwrap_or(Frame::default());
-            out.push(Pass { rung: i, weight, camera: cam, frame });
+            out.push(Pass { rung: i, weight, camera: cam, frame, under: false });
         }
         out
     }
@@ -459,6 +544,14 @@ impl Ladder {
         let read = (3.0 + 0.25 * words as f64).max(6.0);
         // a scene that is a journey is held for as long as the journey takes
         self.story_travel(i).map_or(read, |t| read.max(t.2))
+    }
+
+    /// The story on rails begins the `i`th scene told: every rung that tells it is told so.
+    pub fn story_begin(&mut self, i: usize) {
+        let (n, _) = self.story_home(i);
+        for s in self.scenes.iter_mut().filter(|s| s.story().contains(&n)) {
+            s.begin(n);
+        }
     }
 
     /// The journey of the `i`th scene told, if it is one ([`Scene::travel`]).

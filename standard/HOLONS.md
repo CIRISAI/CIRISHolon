@@ -16,7 +16,7 @@
 | `ladder.drop` | a drop of water | simulated | rung | computed | ladder.water (shared_edge) | picture: holon_draw (1 px) | none | holds | `fdd58fe42bb39277…` |
 | `ladder.earth_moon` | the Earth and the Moon | catalogue | input | computed | ladder.ground (context) | picture: holon_draw (1 px) | none | holds | `a779a3793a4f004d…` |
 | `ladder.ground` | the ground underfoot | simulated | rung | computed | ladder.drop (shared_edge) | picture: holon_draw (1 px) | none | holds | `88c7a16b94989f4a…` |
-| `ladder.horizon` | the horizon | simulated | rung | computed | ladder.cosmic_web (shared_edge) | picture: holon_draw (1 px) | none | holds | `8e6d4517d0ccdcae…` |
+| `ladder.horizon` | the horizon | simulated | rung | computed | ladder.cosmic_web (shared_edge) | picture: holon_draw (1 px) | none | holds | `c7b2919529fdeb7b…` |
 | `ladder.local_group` | the Local Group | illustration; parts: places catalogue | rung | generated | ladder.milky_way (shared_edge) | picture: holon_draw (1 px) | none | holds | `6b99434088892dc9…` |
 | `ladder.milky_way` | the Milky Way | illustration | rung | generated | ladder.neighbourhood (shared_edge) | picture: holon_draw (1 px) | none | holds | `9c42bdea8024e890…` |
 | `ladder.neighbourhood` | the solar neighbourhood | catalogue; parts: oort_cloud illustration | input | static | ladder.solar_system (shared_edge) | picture: holon_draw (1 px) | none | holds | `e4e6164563602180…` |

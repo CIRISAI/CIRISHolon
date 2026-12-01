@@ -11,15 +11,18 @@
 | `cosmos.ledger_wager` | the cosmological rung | wager | recorded | declared | nothing | none | none | holds | `2772cd6731755f42…` |
 | `ladder.atoms` | hydrogen, atom by atom | simulated | rung | computed | ladder.nucleus (shared_edge) | picture: holon_draw (1 px) | none | holds | `da05498a1b8de9c6…` |
 | `ladder.baryon` | below the nucleus: a baryon on a chain | simulated | rung | computed | ladder.sea (shared_edge) | picture: holon_draw (1 px) | none | holds | `d5713843271c6fc7…` |
-| `ladder.cosmic_web` | the cosmic web | illustration | rung | generated | ladder.local_group (shared_edge) | picture: holon_draw (1 px) | none | holds | `e0b3980b8637cffa…` |
+| `ladder.cosmic_web` | the cosmic web | illustration | rung | generated | ladder.local_group (shared_edge) | picture: holon_draw (1 px) | none | holds | `f0c465f9a15d8dc1…` |
+| `ladder.counted_gap` | the counted gap | illustration | rung | static | ladder.one_cell (shared_edge) | picture: holon_draw (1 px) | none | holds | `03eb288ea09542b1…` |
 | `ladder.drop` | a drop of water | illustration | rung | generated | ladder.water (shared_edge) | picture: holon_draw (1 px) | none | holds | `a273abb52ca533b6…` |
 | `ladder.earth_moon` | the Earth and the Moon | catalogue | input | computed | ladder.ground (context) | picture: holon_draw (1 px) | none | holds | `d982fbd834890b4b…` |
 | `ladder.ground` | the ground underfoot | illustration | rung | generated | ladder.drop (shared_edge) | picture: holon_draw (1 px) | none | holds | `c5c4d3628958f81f…` |
+| `ladder.horizon` | the horizon | simulated | rung | computed | ladder.cosmic_web (shared_edge) | picture: holon_draw (1 px) | none | holds | `409728afe91186a1…` |
 | `ladder.local_group` | the Local Group | illustration; parts: places catalogue | rung | generated | ladder.milky_way (shared_edge) | picture: holon_draw (1 px) | none | holds | `6b99434088892dc9…` |
 | `ladder.milky_way` | the Milky Way | illustration | rung | generated | ladder.neighbourhood (shared_edge) | picture: holon_draw (1 px) | none | holds | `9c42bdea8024e890…` |
 | `ladder.neighbourhood` | the solar neighbourhood | catalogue; parts: oort_cloud illustration | input | static | ladder.solar_system (shared_edge) | picture: holon_draw (1 px) | none | holds | `e4e6164563602180…` |
 | `ladder.nucleus` | inside the atom: the nucleus | declared; parts: cloud catalogue | input | declared | ladder.baryon (context); depicts tiers.nucleus | picture: holon_draw (1 px) | none | holds | `aebf5bb55d1fcae7…` |
-| `ladder.sea` | the gauge vacuum: the sea | simulated | rung | computed | nothing | picture: holon_draw (1 px) | none | holds | `3a293fe768f05d09…` |
+| `ladder.one_cell` | one cell, one frame | declared | rung | computed | nothing | picture: holon_draw (1 px) | none | holds | `678defd56928c904…` |
+| `ladder.sea` | the gauge vacuum: the sea | simulated | rung | computed | ladder.counted_gap (theory_change) | picture: holon_draw (1 px) | none | holds | `7a1e782473026ad2…` |
 | `ladder.solar_system` | the solar system | catalogue; parts: kuiper_belt illustration | input | computed | ladder.earth_moon (shared_edge) | picture: holon_draw (1 px) | none | holds | `3ff919de07e664ae…` |
 | `ladder.water` | liquid water, molecule by molecule | illustration | rung | generated | ladder.atoms (context); depicts tiers.molecule | picture: holon_draw (1 px) | none | holds | `882391f5d4eaa462…` |
 | `qvm.bit_planes` | classical bit-planes | declared | recorded | declared | nothing | none | none | holds | `bd56306bfc867506…` |
@@ -68,7 +71,7 @@
 | `twin.wm_presence` | the twin's layer wm-presence | catalogue | rung | static | nothing | picture: twin_page | none | holds | `4c8e95834171724c…` |
 | `twin.wm_uneven` | the twin's layer wm-uneven | catalogue | rung | static | nothing | picture: twin_page | none | holds | `1baa524a40fb95e7…` |
 
-63 declarations: 9 catalogue, 4 declared, 7 illustration, 18 measured, 24 simulated, 1 wager.
+66 declarations: 9 catalogue, 5 declared, 8 illustration, 18 measured, 25 simulated, 1 wager.
 
 ## Owed
 
@@ -81,6 +84,5 @@
 - `cosmos.ledger_wager`: TIERS.md section 4, as merged 2026-11-29, now says DESI DR3 can neither kill nor support the wager at the Landauer size and that the one-portion ledger's sharpest kill does not apply to two portions; its live kill is the STAKED, UNREAD bound on the equation of state's departure from a constant (about 0.03). The kill text above predates that and is kept as dated; reconciling it is the owner's.
 - `ladder.earth_moon`: The ground rung is of no particular place and the Earth rung is the Earth. They meet only when no host draws the band between them; with a host (the CEWP twin) the host's globe stands there, and its sun replaces the almanac's. Only the unhosted ladder is declared and checked.
 - `ladder.nucleus`: The proton drawn here is a declared input and the chain below it is a different theory (one space dimension, one flavour). The engine fades between them. Whether that boundary is a theory_change, and so a cut, is a question for the CIRISOntology session.
-- `ladder.sea`: The engine joins this rung below by a cut, and nothing is declared below it: the rung the cut leads to (the 3+1D gauge field) is not on main.
 - `ladder.water`: The rung below simulates H2, not water: 'the hydrogen rung is the exception it has to be' (micro/mod.rs). Nothing ties a water molecule drawn here to the hydrogen molecule simulated there.
 - `ladder.water`: A `depicts` link to the measured molecule tier (TIERS.md, the molecule row), once that tier is declared in this registry.

@@ -210,3 +210,5 @@ cross-validation protocol are in `conformance/omega/PRIOR_ART_CONVERGENCE.md`.
 
 
 **The frame's own walk, measured result:** the frame gives the matter excess at the grand-unification scale, `1.25e16` to `1.85e16` GeV, on three stakes met, and ties it to dark energy: the walk's frame counts give a final horizon of `8.8e60` to `1.9e61` cells against the measured `1.026e61`. It predicts the reader: a lepton-flavour interaction a thousand times the Standard Model's at `1e16` GeV. See the block at the end of `OBJECT.md`.
+
+**The discovery on one page:** `DISCOVERY.md` (plain) and `DISCOVERY_FOR_SCIENTISTS.md` (the law of step order, its null tests with the commands that reproduce them, and the joining relation stated whole).

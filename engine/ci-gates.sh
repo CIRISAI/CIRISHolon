@@ -417,6 +417,15 @@ cargo test -q --release -p holon-baryo 2>/dev/null >/dev/null \
   && ok "holon-baryo: the instrument suite passes (staked reproduction tests are ignored by design)" \
   || no "holon-baryo: the instrument suite passes"
 
+# holon-unify: the forces on the walk. Zero dependencies; each campaign owns one module file.
+n_unify=$(cargo test -q -p holon-unify -- --list 2>/dev/null | grep -c ': test$')
+[ "${n_unify:-0}" -gt 0 ] \
+  && ok "holon-unify reaches $n_unify tests" \
+  || no "holon-unify reaches 0 tests (gate 9's disease: passing without covering anything)"
+cargo test -q -p holon-unify 2>/dev/null >/dev/null \
+  && ok "holon-unify: couplings run to the epoch, one generation conserves the count, the proton clears the bound" \
+  || no "holon-unify: couplings run to the epoch, one generation conserves the count, the proton clears the bound"
+
 n_closure=$(cargo test -q -p holon-closure -- --list 2>/dev/null | grep -c ': test$')
 [ "${n_closure:-0}" -gt 0 ] \
   && ok "holon-closure reaches $n_closure tests" \

@@ -111,12 +111,15 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
     // on rails, as the page sets it
     w.hl_overlay(0, 0);
     view(z, yaw, pitch);
-    check(`scene ${n} on rails: the engine draws no text over the scene (no caption, chip, fine print or control)`, captured.length === 0, JSON.stringify(captured.slice(0, 3)));
+    // the horizon names its own rings and its timeline ON the picture; nothing else is drawn in words
+    const own = n === 11 ? ["the edge we can see", "the biggest it will ever get", "now", "now · 13.8 billion years", "start", "far ahead"] : n === 12 ? ["the edge we can see", "measured in the sky", "worked out by the engine", "less than 2×", "now", "now · 13.8 billion years", "start", "far ahead"] : [];
+    check(`scene ${n} on rails: the engine draws no caption, chip, fine print or control over the scene`, captured.every((x) => own.includes(x)), JSON.stringify(captured.filter((x) => !own.includes(x)).slice(0, 3)));
+    if (n >= 11) check(`scene ${n}: its rings and its timeline are named on the picture, with NOW`, ["the edge we can see", n === 11 ? "the biggest it will ever get" : "measured in the sky", "now · 13.8 billion years", "start", "far ahead"].concat(n === 12 ? ["worked out by the engine", "less than 2×"] : []).every((x) => captured.includes(x)), JSON.stringify(captured));
     check(`scene ${n} on rails: nothing on the canvas can be picked`, [[100, 700], [500, 400], [950, 700], [950, 300]].every(([x, y]) => w.hl_pick(x, y) === 0));
     // exploring freely: the navigation control and nothing else
     w.hl_overlay(0, 1);
     view(z, yaw, pitch);
-    check(`scene ${n} exploring freely: the only text drawn is the navigation control's`, captured.length > 0 && captured.every(navWords), JSON.stringify(captured.filter((s) => !navWords(s)).slice(0, 3)));
+    check(`scene ${n} exploring freely: the only text drawn is the navigation control's and the picture's own labels`, captured.length > 0 && captured.every((x) => navWords(x) || own.includes(x)), JSON.stringify(captured.filter((s) => !navWords(s) && !own.includes(s)).slice(0, 3)));
     // the sentences, as beats
     const count = w.hl_story_sentences(i), ss = [];
     for (let k = 0; k < count; k++) ss.push(str(w.hl_story_sentence(i, k)));
@@ -147,7 +150,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
       const ages = lines.map((x) => Number(x.split(" ")[0]));
       check("scene 11: time does not stop: the age climbs from the start past now and far beyond", ages.every((a, k) => k === 0 || a >= ages[k - 1]) && ages[0] < 2 && ages[ages.length - 1] > 30 && /after now · [0-9.]+% written, still growing$/.test(lines[lines.length - 1]), lines[lines.length - 1]);
     }
-    if (n === 12) check("scene 12: the line names the two rings and gives the engine's ratio, less than twice", lines.some((x) => x.startsWith("White ring: the final size we measure in the sky")) && lines.some((x) => x.startsWith("Green ring: the engine's answer, 1.9 times as big: less than twice")) && w.hl_frame_ends(4) / w.hl_frame_ends(2) < 2, lines[lines.length - 1]);
+    if (n === 12) check("scene 12: the line gives the engine's ratio, less than twice, and is no colour legend", lines.every((x) => /billion years · the engine's size is 1\.9 times the measured size: less than twice$/.test(x) && !/ring/i.test(x)) && w.hl_frame_ends(4) / w.hl_frame_ends(2) < 2, lines[lines.length - 1]);
   }
   // the navigation control stands above the dock: a phone, the dock's 250 CSS pixels at the foot
   {

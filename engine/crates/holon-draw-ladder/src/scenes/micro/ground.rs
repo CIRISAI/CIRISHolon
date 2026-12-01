@@ -196,6 +196,12 @@ impl Scene for Ground {
     fn tiles(&mut self, z: f64, clock: f64, alpha: f64) -> Vec<Tile> {
         self.tiles_in(z, clock, alpha, &View::standard(z, UNIT))
     }
+    /// The live line: the wind here, and how many blades are swaying in view.
+    fn action_line(&self, _z: f64, _width_px: f64) -> Option<String> {
+        let u = self.wind.at(0.0, 0.0, self.time);
+        let blades: usize = self.grass.values().map(|p| p.blades.len()).sum();
+        Some(format!("the wind is {:.1} metres a second here · {blades} blades of grass swaying in view", u[0].hypot(u[1])))
+    }
     fn advance(&mut self, dt: f64) {
         if self.seen && dt.is_finite() && dt > 0.0 {
             self.step(dt.min(SUBSTEP * MAX_SUBSTEPS as f64));

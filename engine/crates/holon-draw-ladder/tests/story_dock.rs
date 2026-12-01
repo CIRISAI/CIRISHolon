@@ -84,8 +84,8 @@ fn the_live_lines_say_what_the_engine_computed() {
     // scene 12: the two rings, by name, and the ratio the engine gives
     let i = at(&l, 12);
     let lines = lines_over_the_hold(&mut l, i);
-    assert!(lines.iter().any(|s| s.starts_with("White ring: the final size we measure in the sky")));
-    assert!(lines.iter().any(|s| s.starts_with("Green ring: the engine's answer, 1.9 times as big: less than twice")), "{lines:?}");
+    assert!(lines.iter().all(|s| s.ends_with("billion years · the engine's size is 1.9 times the measured size: less than twice")), "{lines:?}");
+    assert!(lines.iter().all(|s| !s.contains("ring")), "the line is not a colour legend: the rings are named on the picture");
 }
 
 #[test]

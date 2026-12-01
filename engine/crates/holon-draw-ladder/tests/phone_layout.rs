@@ -105,6 +105,7 @@ fn circle_box(l: &mut Ladder, n: u8, w: f64, h: f64, dpr: f64) -> [f64; 4] {
     let unit = l.rungs[pass.rung].unit;
     let mut view = holon_draw_ladder::view::View::new(pass.camera.focus, home.1, home.2, w, h, 10f64.powf(z - unit as f64), dpr, 1.0);
     view.inset_bottom = l.inset;
+    view.inset_right = l.inset_right;
     let tiles = l.scenes[pass.rung].tiles_in(z, 0.0, 1.0, &view);
     let mut b = [f64::MAX, f64::MAX, f64::MIN, f64::MIN];
     for t in &tiles {
@@ -122,36 +123,63 @@ fn circle_box(l: &mut Ladder, n: u8, w: f64, h: f64, dpr: f64) -> [f64; 4] {
 const PHONE: (f64, f64, f64) = (412.0 * 2.625, 915.0 * 2.625, 2.625);
 const PHONE_DOCK: f64 = 250.0 * 2.625;
 
-#[test]
-fn the_horizon_circles_fit_above_the_dock_on_a_phone() {
-    let (w, h, dpr) = PHONE;
-    for n in [11u8, 12] {
-        let mut l = standard();
-        l.inset = PHONE_DOCK;
-        let b = circle_box(&mut l, n, w, h, dpr);
-        assert!(b[0] >= 0.02 * w && b[2] <= 0.98 * w, "scene {n}: circles {b:?} inside the width {w}");
-        assert!(b[1] >= 0.0 && b[3] <= h - PHONE_DOCK, "scene {n}: circles {b:?} above the dock at {}", h - PHONE_DOCK);
-        // and they stand in the middle of what the dock leaves
-        let c = [0.5 * (b[0] + b[2]), 0.5 * (b[1] + b[3])];
-        assert!((c[0] - 0.5 * w).abs() < 4.0 && (c[1] - 0.5 * (h - PHONE_DOCK)).abs() < 0.02 * h, "scene {n}: centred at {c:?}");
-        // large enough to read: over a third of the width
-        assert!(b[2] - b[0] > 0.34 * w, "scene {n}: {} px wide of {w}", b[2] - b[0]);
+/// The horizon's words and timeline as the engine lays them out in a window (`Scene::overlay`),
+/// with the widths a fake text provider gives: each label's box, by its text.
+fn horizon_words(l: &mut Ladder, n: u8, w: f64, h: f64, dpr: f64) -> (Vec<(String, [f64; 4])>, [f64; 4]) {
+    let i = (0..l.story_len()).find(|&i| l.story_home(i).0 == n).unwrap();
+    let z = l.story_home(i).1;
+    let home = story::scene(n).home;
+    let mut t = FakeText { dpr: dpr as f32, placed: 0 };
+    let mut ui = holon_draw::ui::Ui::new(&mut t, dpr as f32);
+    let mut out = Vec::new();
+    let mut marks = [f64::MAX, f64::MAX, f64::MIN, f64::MIN];
+    for (_, o) in l.overlays(z, home.1, home.2, w, h, dpr) {
+        for lab in &o.labels {
+            let tw = ui.measure(&lab.text, lab.style) as f64;
+            let x = lab.x as f64 - if lab.align == 0 { 0.5 * tw } else if lab.align > 0 { tw } else { 0.0 };
+            out.push((lab.text.clone(), [x, lab.y as f64, x + tw, lab.y as f64 + ui.line(lab.style) as f64]));
+        }
+        // the timeline's marks: the ones on or about the bar (the bracket between the rings is not)
+        let bar_y = o.marks.iter().map(|m| m.pos[1]).fold(f32::MIN, f32::max);
+        for m in o.marks.iter().filter(|m| (m.pos[1] - bar_y).abs() < 40.0 * dpr as f32) {
+            for p in [m.pos, if m.kind == Kind::Line { m.aux } else { m.pos }] {
+                marks = [marks[0].min(p[0] as f64), marks[1].min(p[1] as f64), marks[2].max(p[0] as f64), marks[3].max(p[1] as f64)];
+            }
+        }
     }
+    (out, marks)
+}
+
+fn meets(a: [f64; 4], b: [f64; 4]) -> bool {
+    a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]
 }
 
 #[test]
-fn exploring_freely_on_a_phone_the_horizon_circles_keep_clear_of_the_navigation_control() {
-    let (w, h, dpr) = PHONE;
-    let dock = 110.0 * 2.625; // the folded card
-    let mut t = FakeText { dpr: dpr as f32, placed: 0 };
-    let (_, g) = nav::build(&mut t, w as f32, (h - dock) as f32, dpr as f32, 23.7, 0.0, 1.5, false);
-    for n in [11u8, 12] {
-        let mut l = standard();
-        l.inset = dock;
-        l.inset_right = nav::reserved_width(dpr as f32) as f64; // as `abi::hl_view` sets it when the control is drawn
-        let b = circle_box(&mut l, n, w, h, dpr);
-        assert!(b[0] >= 0.0 && b[2] <= g.panel[0] as f64, "scene {n}: circles {b:?} run under the control at x = {}", g.panel[0]);
-        assert!(b[2] - b[0] > 0.34 * w, "scene {n}: {} px wide of {w}", b[2] - b[0]);
+fn the_horizon_its_words_and_its_timeline_fit_above_the_dock_and_keep_clear_of_each_other() {
+    for (w, h, dpr, dock, right) in [(PHONE.0, PHONE.1, PHONE.2, PHONE_DOCK, 0.0), (1280.0, 800.0, 1.0, 170.0, 0.0), (PHONE.0, PHONE.1, PHONE.2, 110.0 * 2.625, nav::reserved_width(2.625) as f64)] {
+        for n in [11u8, 12] {
+            let mut l = standard();
+            l.inset = dock;
+            l.inset_right = right;
+            l.advance(1.0 / 60.0); // the frame before the scene is on screen: its clock then starts at the start
+            let b = circle_box(&mut l, n, w, h, dpr);
+            let (labels, bar) = horizon_words(&mut l, n, w, h, dpr);
+            let free = [0.0, 0.0, w - right, h - dock];
+            assert!(b[0] >= 0.0 && b[2] <= free[2] && b[1] >= 0.0 && b[3] <= free[3], "{w}x{h} scene {n}: circles {b:?} outside the free window {free:?}");
+            assert!(b[2] - b[0] > 0.5 * (w - right).min(h - dock - 170.0 * dpr), "{w}x{h} scene {n}: the circles are {} px wide", b[2] - b[0]);
+            assert!((0.5 * (b[0] + b[2]) - 0.5 * free[2]).abs() < 4.0, "{w}x{h} scene {n}: centred across");
+            // the timeline lies under the circles, inside the window
+            assert!(bar[1] > b[3] && bar[3] <= free[3] && bar[0] >= 0.0 && bar[2] <= free[2], "{w}x{h} scene {n}: timeline {bar:?} under circles {b:?}");
+            let names: Vec<&str> = labels.iter().map(|x| x.0.as_str()).collect();
+            let want: &[&str] = if n == 11 { &["the edge we can see", "the biggest it will ever get", "now · 13.8 billion years", "start", "far ahead"] } else { &["the edge we can see", "measured in the sky", "worked out by the engine", "less than 2×", "now · 13.8 billion years", "start", "far ahead"] };
+            assert_eq!(names, want, "{w}x{h} scene {n}");
+            for (k, (name, r)) in labels.iter().enumerate() {
+                assert!(r[0] >= 0.0 && r[2] <= free[2] && r[1] >= 0.0 && r[3] <= free[3], "{w}x{h} scene {n}: {name:?} at {r:?} outside {free:?}");
+                for (other, q) in &labels[k + 1..] {
+                    assert!(!meets(*r, *q), "{w}x{h} scene {n}: {name:?} {r:?} runs into {other:?} {q:?}");
+                }
+            }
+        }
     }
 }
 
@@ -179,18 +207,6 @@ fn the_walk_of_scene_one_stays_above_the_dock_through_its_hold() {
             }
             t += 1.0 / 60.0;
         }
-    }
-}
-
-#[test]
-fn the_horizon_circles_on_the_desktop_are_centred_above_the_dock() {
-    for (n, inset) in [(11u8, 0.0), (11, 190.0), (12, 190.0)] {
-        let mut l = standard();
-        l.inset = inset;
-        let b = circle_box(&mut l, n, 1280.0, 800.0, 1.0);
-        let c = [0.5 * (b[0] + b[2]), 0.5 * (b[1] + b[3])];
-        assert!((c[0] - 640.0).abs() < 2.0 && (c[1] - 0.5 * (800.0 - inset)).abs() < 8.0, "scene {n}, inset {inset}: centred at {c:?}");
-        assert!(b[1] >= 0.0 && b[3] <= 800.0 - inset, "scene {n}, inset {inset}: {b:?}");
     }
 }
 

@@ -340,7 +340,7 @@ pub static SCENES: [StoryScene; 12] = [
         control: Some("Time: the start, now, or far ahead"),
         fine: &[
             "The horizon is the Hubble radius. The curve is the flat matter-plus-constant solution. Reading the filled share as the Record written is the project's.",
-            "The solid circle is the horizon, seen from above; the dashed circle is its final size, N cells in radius. The filled disc's share of the dashed circle's area is the share of the Record written, (n over N) squared: the horizon's entropy is pi N squared nats, a quarter of its area in cell areas (Bekenstein and Hawking). The clock runs while you read and does not stop at now: the engine steps the horizon forward each frame from the flat matter-plus-constant equation, and it agrees with `holon_closure::frame::horizon_fraction_at`; radiation is neglected.",
+            "The solid circle is the edge we can see, the horizon, seen from above; the dashed circle is its final size, N cells in radius. Each is named on the picture. The cosmic web of the rung below is kept inside the circles: faint inside the dashed one, bright inside the edge. The share of the dashed circle's area inside the edge is the share of the Record written, (n over N) squared: the horizon's entropy is pi N squared nats, a quarter of its area in cell areas (Bekenstein and Hawking). The bar under the circles is time from the start to far ahead, even in years, with now marked on it; the clock rests at now, leaves an outline of the edge as it stood then, runs on and stops at the far end (0.999 of the final size). The engine steps the horizon forward each frame from the flat matter-plus-constant equation, and it agrees with `holon_closure::frame::horizon_fraction_at`; radiation is neglected.",
         ],
         home: (23.7, -FLAT, 1.5),
     },
@@ -358,7 +358,7 @@ pub static SCENES: [StoryScene; 12] = [
         control: Some("Go back to one cell"),
         fine: &[
             "Measured in the frame's own walk (OBJECT.md, the measured result; conformance/omega/FRAME_JOIN1_RESULTS.md): the matter left over at the origin of matter sets the final horizon through N times n-star equal to a constant fixed by the electroweak scale and the Planck mass. At the walk's frame count per Hubble time the engine gives a final horizon of 1.979e61 cells, against the measured 1.026e61: inside the staked factor of two. Across the walk's range the ratio brackets one.",
-            "Two dashed circles, seen from above: the white one is the final horizon measured in the sky (N), the green one the final horizon the walk gives. The solid circle is the horizon growing on the engine's clock toward the white one. The seesaw coincidence of dark energy's scale with the neutrino mass scale is Fardon, Nelson and Weiner's.",
+            "Two dashed circles, seen from above and named on the picture: the final horizon measured in the sky (N), and the final horizon the walk gives. The bracket between them is their ratio, under two. The solid circle is the horizon growing on the engine's clock toward the measured one. The seesaw coincidence of dark energy's scale with the neutrino mass scale is Fardon, Nelson and Weiner's.",
         ],
         home: (24.0, -FLAT, 1.5),
     },

@@ -71,7 +71,7 @@ impl Chip {
             Chip::OthersFirst => "others found this first",
             Chip::OurClaim => "this is our claim",
             Chip::Given => "given, not worked out",
-            Chip::OtherMeasure => "other people's measurements",
+            Chip::OtherMeasure => "what other people measured",
             Chip::Drawing => "a drawing, not worked out",
             Chip::Bet => "a bet",
         }
@@ -540,7 +540,7 @@ pub fn exact(x: f64) -> String {
 
 /// The two sentences the engine makes from a view's counts, in words.
 pub fn count_sentences(cells: f64, frames: f64) -> [String; 2] {
-    [format!("Cells across this view: {}.", plain_number(cells)), format!("Frames for light to cross it: {}.", plain_number(frames))]
+    [format!("Cells across this view: {}.", plain_number(cells)), format!("Frames for light to cross: {}.", plain_number(frames))]
 }
 
 /// What the visitor reads for a scene's view: the scene's sentences (if the view is in one),

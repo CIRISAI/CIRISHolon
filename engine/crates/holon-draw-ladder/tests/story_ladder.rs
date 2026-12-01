@@ -133,7 +133,7 @@ fn a_rung_whose_chip_was_a_status_keeps_it_in_plain_words() {
         (Simulated, "the engine measured this"),
         (Measured, "the engine measured this"),
         (Declared, "given, not worked out"),
-        (Catalogue, "other people's measurements"),
+        (Catalogue, "what other people measured"),
         (Wager, "a bet"),
         (Illustration, "a drawing, not worked out"),
     ] {

@@ -36,7 +36,6 @@ const LIST: &str = include_str!("../data/dale_chall_easy_words.txt");
 /// stale.
 const SUPPLEMENT: &[(&str, &str)] = &[
     ("claim", "chip: 'this is our claim' (the project's reading, said plainly)"),
-    ("cube", "control: 'Tilt the cube' (the water cube)"),
     ("diagram", "scene 1: 'So this is a diagram' (the look changes, said on screen)"),
     ("distance", "scene 10: 'Every distance is a number of cells'"),
     ("electron", "control of scene 4 names the three walls it picks between"),
@@ -56,9 +55,7 @@ const SUPPLEMENT: &[(&str, &str)] = &[
     ("strength", "FRAME.md scene 6: 'the same strength'"),
     ("steady", "FRAME.md scene 6: 'keeps the count steady'"),
     ("neighbour", "FRAME.md scene 7: 'neighbouring cells'"),
-    ("electricity", "FRAME.md scene 7: 'electricity and magnetism'"),
     ("magnetism", "FRAME.md scene 7: 'electricity and magnetism'"),
-    ("electric", "FRAME.md scene 7: 'electric charge'"),
     ("split", "FRAME.md scene 8: 'that traveling never splits'"),
     ("scientist", "FRAME.md scene 11: 'what scientists call dark energy'"),
     ("mystery", "FRAME.md scene 11: 'It is not a mystery fluid'"),
@@ -160,7 +157,7 @@ fn visitor_strings() -> Vec<(String, String, bool)> {
 #[test]
 fn every_visitor_string_reads_at_middle_school() {
     let list = list();
-    assert_eq!(list.len(), 2940, "the committed list is the file as fetched");
+    assert_eq!(list.len(), 2941, "the committed list is the file as fetched");
     let supplement: HashSet<&str> = SUPPLEMENT.iter().map(|s| s.0).collect();
     let taught: HashSet<String> = TAUGHT.iter().flat_map(|t| words(t.0)).collect();
     let mut used_supplement: HashSet<String> = HashSet::new();
@@ -193,9 +190,8 @@ fn every_visitor_string_reads_at_middle_school() {
     bad.sort();
     bad.dedup();
     assert!(bad.is_empty(), "{} reading-level failures:\n{}", bad.len(), bad.join("\n"));
-    for (word, why) in SUPPLEMENT {
-        assert!(used_supplement.contains(*word), "supplement word {word:?} ({why}) is used by no string: remove it");
-    }
+    let unused: Vec<String> = SUPPLEMENT.iter().filter(|(w, _)| !used_supplement.contains(*w)).map(|(w, why)| format!("{w:?} ({why})")).collect();
+    assert!(unused.is_empty(), "supplement words used by no string, remove them:\n{}", unused.join("\n"));
 }
 
 #[test]
@@ -223,7 +219,7 @@ fn the_taught_words_are_taught_once_in_their_scene_and_not_before() {
             .iter()
             .find(|sc| sc.sentences.iter().any(|s| uses(s, word)))
             .unwrap_or_else(|| panic!("no scene uses {word:?}"));
-        assert_eq!(first.n, *teaches, "{word:?} is first used in scene {} but taught in scene {teaches}", first.n);
+        assert_eq!(first.n, teaches, "{word:?} is first used in scene {} but taught in scene {teaches}", first.n);
     }
 }
 
@@ -312,7 +308,7 @@ fn the_end_sentence_is_framemds_last_and_the_end_labels_are_the_three_controls()
                 "The order matters only when the reads are changing from one frame to the next.", "When the universe was very young, every read was different from the last.", "So a little more matter was left over.",
                 "The pattern nature uses is the smallest one that keeps the count steady.", "For neighbouring cells to agree, something must carry the beat between them.", "The engine worked out the final size of the horizon from left-over matter alone.",
                 "The horizon has room for a fixed amount of writing.", "The universe, taken all at once, is one too.", "It grows toward a final size and never passes it.", "Gravity comes from the same counting.", "The little bit of left-over matter sets how big the horizon grows.",
-                "Its answer is less than twice the size we measure in the sky.", "The written part is what scientists call dark energy.", "That is why light has one speed, and why nothing goes faster.", "A holon is a whole thing: a view of the world that traveling never splits.",
+                "Its answer is less than twice the size we measure in the sky.", "The written part is what scientists call dark energy.", "That is why light has one speed, and why nothing goes faster.", "A holon is a whole thing: a view of the world that traveling never splits.", "It is also why electric charge comes in whole steps.",
             ].contains(s);
             assert!(ok_in_frame || own || cut, "scene {}: {s:?} is neither in FRAME.md nor a listed cut of it", sc.n);
         }

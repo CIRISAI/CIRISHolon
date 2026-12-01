@@ -166,6 +166,10 @@ pub struct Ladder {
     /// The point looked at is drawn at the middle of what is left above it, a scene that fits
     /// itself to the window fits to that, and the navigation control stands above it.
     pub inset: f64,
+    /// Device pixels at the RIGHT of the window that a control covers (the engine's own
+    /// navigation control, when it is drawn): the point looked at is drawn at the middle of
+    /// what is left beside it.
+    pub inset_right: f64,
 }
 
 /// A host on whose canvas the ladder draws (the CEWP twin).
@@ -276,7 +280,7 @@ impl Ladder {
             }
         }
         let cuts = (1..rungs.len()).filter(|&i| scenes[i].cut_below() || scenes[i - 1].cut_above()).map(|i| rungs[i].z_lo).collect();
-        Ladder { scenes, rungs, band, pan: [0.0; 2], host: None, cuts, inset: 0.0 }
+        Ladder { scenes, rungs, band, pan: [0.0; 2], host: None, cuts, inset: 0.0, inset_right: 0.0 }
     }
 
     /// The standard ladder: every scene of `scenes::micro` and `scenes::cosmos`, around a
@@ -345,7 +349,8 @@ impl Ladder {
             // the point looked at stands half the inset below the scene's focus, so the focus
             // is drawn at the middle of the window above the inset
             let lift = -0.5 * self.inset.max(0.0) * 10f64.powf(z);
-            let pan = [0, 1, 2].map(|i| (self.pan[0] * rt[i] + (self.pan[1] + lift) * up[i]) * k);
+            let aside = 0.5 * self.inset_right.max(0.0) * 10f64.powf(z);
+            let pan = [0, 1, 2].map(|i| ((self.pan[0] + aside) * rt[i] + (self.pan[1] + lift) * up[i]) * k);
             let cam = match self.host {
                 Some(_) => hosted_camera(&r, z, pan, yaw, pitch, std::f64::consts::FRAC_PI_4, width, height, self.eye_factor(i, z)),
                 None => rung_camera(&r, z, pan, yaw, pitch, std::f64::consts::FRAC_PI_4, width, height),
@@ -355,6 +360,7 @@ impl Ladder {
             let mut view = View::new(pan, yaw, pitch, width, height, 10f64.powf(z - r.unit as f64), dpr, far);
             view.hosted = self.host.is_some() || self.band.z_hi > self.band.z_lo;
             view.inset_bottom = self.inset.max(0.0);
+            view.inset_right = self.inset_right.max(0.0);
             let mut tiles = self.scenes[i].tiles_in(z, clock, weight, &view);
             for t in tiles.iter_mut() {
                 t.params[PARAM_DIM + 3] *= weight as f32;

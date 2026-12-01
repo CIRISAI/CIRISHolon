@@ -188,6 +188,9 @@ impl Scene for Grid {
     fn tiles_in(&mut self, z: f64, _clock: f64, alpha: f64, view: &View) -> Vec<Tile> {
         let mpp = 10f64.powf(z - GRID_UNIT as f64); // units per device pixel
         let cell = cell_units();
+        // the walk is kept in the window: see `walk_lift`
+        let lift = walk_lift(view, (self.wall_cell(), self.owed.clamp(0.0, 1.0)), cell);
+        let view = &lifted(view, lift);
         let ppc = cell / mpp; // device pixels per cell
         let k = self.wall_cell();
         let kf = k as f64;
@@ -313,8 +316,30 @@ impl Scene for Grid {
             m.push(Instance::new(Kind::Disc, [edge, now_y, dz(3.0)], [(2.5 * mpp) as f32, 0.0, 0.0]).colour(AMBER).tagged(WALL_TAG));
             m.push(Instance::new(Kind::Disc, [-edge, now_y, dz(3.0)], [(2.5 * mpp) as f32, 0.0, 0.0]).colour(GREEN));
         }
-        vec![thin_tile(0x5200_0100, 10, m, alpha)]
+        let mut t = thin_tile(0x5200_0100, 10, m, alpha);
+        t.origin[1] += lift;
+        vec![t]
     }
+}
+
+/// How far up its own plane the walk's picture is moved so that it stays in the window: the
+/// present row is drawn at the scene's origin and the frames taken stack below it, so the walk's
+/// middle is half its depth below the focus. The picture is raised by that half depth, and by no
+/// more than two fifths of the free window's height (as it lies on the tilted plane), where the
+/// present row stops just under the top and the oldest frames run off the foot.
+fn walk_lift(view: &View, walk: (u64, f64), cell: f64) -> f64 {
+    let depth = (walk.0 as f64 + walk.1) * cell;
+    let free = (view.height - view.inset_bottom).max(1.0) * view.px / view.pitch.sin().abs().max(0.2);
+    (0.5 * depth).min(0.4 * free)
+}
+
+/// `view` as the picture sees it once the picture is moved `lift` up its plane: the same window
+/// looking at a point `lift` lower.
+fn lifted(view: &View, lift: f64) -> View {
+    let mut v = *view;
+    v.focus[1] -= lift;
+    v.eye[1] -= lift;
+    v
 }
 
 /// The squares of the grid counted in powers of ten that a view at zoom `z` shows: for each, the
@@ -447,6 +472,9 @@ impl Scene for Gap {
         let mpp = 10f64.powf(z - GAP_UNIT as f64); // units per device pixel
         let cell = PLANCK_LENGTH_M / 10f64.powi(GAP_UNIT);
         let walk = self.walk.get();
+        // moved with the walk as scene 1 moves it, so the two scenes' cones lie on each other
+        let lift = walk_lift(view, walk, cell);
+        let view = &lifted(view, lift);
         let mut m: Vec<Instance> = Vec::new();
         decade_lattice(&mut m, view, GAP_UNIT, z, walk, 1.0, 0);
         // the walk of scene 1, as that scene draws it from afar: the edges of its light cone from
@@ -461,6 +489,8 @@ impl Scene for Gap {
         m.push(Instance::new(Kind::Disc, [-reach, 0.0, dz(3.0)], [px(3.0), 0.0, 0.0]).colour(GREEN));
         m.push(Instance::new(Kind::Disc, [reach, 0.0, dz(3.0)], [px(3.0), 0.0, 0.0]).colour(AMBER).tagged(WALL_TAG));
         m.push(Instance::new(Kind::Disc, [0.0, -reach, dz(3.5)], [px(2.0), 0.0, 0.0]).colour(PAPER).tagged(CELL_TAG));
-        vec![thin_tile(0x5200_0200, 10, m, alpha)]
+        let mut t = thin_tile(0x5200_0200, 10, m, alpha);
+        t.origin[1] += lift;
+        vec![t]
     }
 }

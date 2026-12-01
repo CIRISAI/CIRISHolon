@@ -63,6 +63,8 @@ pub struct View {
     /// Device pixels at the bottom of the window covered by a host's own card (`Ladder::inset`);
     /// the ladder has already put the focus at the middle of what is left.
     pub inset_bottom: f64,
+    /// Device pixels at the right of the window covered by a control (`Ladder::inset_right`).
+    pub inset_right: f64,
 }
 
 impl View {
@@ -90,6 +92,7 @@ impl View {
             forward: mul(e, -1.0),
             hosted: false,
             inset_bottom: 0.0,
+            inset_right: 0.0,
         }
     }
 

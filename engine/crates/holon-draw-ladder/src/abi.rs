@@ -46,11 +46,12 @@ pub extern "C" fn hl_band(z_lo: f64, z_hi: f64, clamp: u32) {
         match s.as_mut() {
             Some(st) => {
                 st.ladder.band = band;
-                let (scenes, pan, host, inset) = (std::mem::take(&mut st.ladder.scenes), st.ladder.pan, st.ladder.host, st.ladder.inset);
+                let (scenes, pan, host, inset, inset_right) = (std::mem::take(&mut st.ladder.scenes), st.ladder.pan, st.ladder.host, st.ladder.inset, st.ladder.inset_right);
                 st.ladder = Ladder::new(scenes, band);
                 st.ladder.pan = pan;
                 st.ladder.host = host;
                 st.ladder.inset = inset;
+                st.ladder.inset_right = inset_right;
             }
             None => *s = Some(State { ladder: Ladder::standard(band), nav: Default::default(), passes: Vec::new(), vp: Vec::new(), text: HostText::new(1.0), caption_key: String::new(), overlay: (true, true), fine: false, geo: Default::default(), last: (0.0, 1000.0), readouts: Vec::new(), sentences: Vec::new() }),
         }
@@ -179,6 +180,9 @@ pub extern "C" fn hl_text_ptr() -> *const u8 {
 #[allow(clippy::too_many_arguments)]
 pub extern "C" fn hl_view(z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64, clock: f64) -> u32 {
     with(0, |s| {
+        // with the story's card at the foot (`hl_inset`) and the navigation control drawn, the
+        // scene keeps clear of the control too: it stands in the middle of what both leave
+        s.ladder.inset_right = if s.overlay.1 && s.ladder.inset > 0.0 { crate::nav::reserved_width(dpr as f32) as f64 } else { 0.0 };
         s.passes = s.ladder.passes(z, yaw, pitch, width, height, dpr, clock);
         if s.text.dpr != dpr as f32 {
             s.text = HostText::new(dpr as f32);

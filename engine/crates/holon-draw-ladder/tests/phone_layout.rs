@@ -140,6 +140,49 @@ fn the_horizon_circles_fit_above_the_dock_on_a_phone() {
 }
 
 #[test]
+fn exploring_freely_on_a_phone_the_horizon_circles_keep_clear_of_the_navigation_control() {
+    let (w, h, dpr) = PHONE;
+    let dock = 110.0 * 2.625; // the folded card
+    let mut t = FakeText { dpr: dpr as f32, placed: 0 };
+    let (_, g) = nav::build(&mut t, w as f32, (h - dock) as f32, dpr as f32, 23.7, 0.0, 1.5, false);
+    for n in [11u8, 12] {
+        let mut l = standard();
+        l.inset = dock;
+        l.inset_right = nav::reserved_width(dpr as f32) as f64; // as `abi::hl_view` sets it when the control is drawn
+        let b = circle_box(&mut l, n, w, h, dpr);
+        assert!(b[0] >= 0.0 && b[2] <= g.panel[0] as f64, "scene {n}: circles {b:?} run under the control at x = {}", g.panel[0]);
+        assert!(b[2] - b[0] > 0.34 * w, "scene {n}: {} px wide of {w}", b[2] - b[0]);
+    }
+}
+
+/// The walk of scene 1 after its whole hold: where its present row and its first cell are drawn.
+#[test]
+fn the_walk_of_scene_one_stays_above_the_dock_through_its_hold() {
+    use holon_draw_ladder::scenes::frame::{CELL_TAG, WALL_TAG};
+    for (w, h, dpr, dock) in [(1280.0, 800.0, 1.0, 170.0), (PHONE.0, PHONE.1, PHONE.2, PHONE_DOCK)] {
+        let mut l = standard();
+        l.inset = dock;
+        let home = story::scene(1).home;
+        let hold = l.story_hold(0);
+        let mut t = 0.0;
+        while t <= hold {
+            l.advance(1.0 / 60.0);
+            let pass = l.passes(home.0, home.1, home.2, w, h, dpr, t).into_iter().next().expect("scene 1 is drawn");
+            let unit = l.rungs[pass.rung].unit;
+            let mut view = holon_draw_ladder::view::View::new(pass.camera.focus, home.1, home.2, w, h, 10f64.powf(home.0 - unit as f64), dpr, 1.0);
+            view.inset_bottom = dock;
+            for tile in l.scenes[pass.rung].tiles_in(home.0, t, 1.0, &view) {
+                for m in tile.marks.iter().filter(|m| m.tag == CELL_TAG || m.tag == WALL_TAG) {
+                    let s = pass.camera.project([0, 1, 2].map(|k| tile.origin[k] + m.pos[k] as f64)).expect("in front of the eye");
+                    assert!(s[1] >= 0.0 && s[1] <= h - dock, "{w}x{h} at {t:.1} s: a mark of the walk at y = {} is off the window above the dock ({})", s[1], h - dock);
+                }
+            }
+            t += 1.0 / 60.0;
+        }
+    }
+}
+
+#[test]
 fn the_horizon_circles_on_the_desktop_are_centred_above_the_dock() {
     for (n, inset) in [(11u8, 0.0), (11, 190.0), (12, 190.0)] {
         let mut l = standard();

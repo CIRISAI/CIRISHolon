@@ -353,7 +353,7 @@ impl Horizon {
     pub fn fit(&self, view: &crate::view::View) -> f64 {
         let z = view.px.log10() + HORIZON_UNIT as f64;
         let drawn_px = self.outer(z) * self.final_radius_m() / 10f64.powi(HORIZON_UNIT) / view.px;
-        let free = view.width.min(view.height - view.inset_bottom).max(1.0);
+        let free = (view.width - view.inset_right).min(view.height - view.inset_bottom).max(1.0);
         (FIT * free / drawn_px).min(1.0)
     }
 

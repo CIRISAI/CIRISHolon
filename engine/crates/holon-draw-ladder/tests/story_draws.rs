@@ -42,7 +42,7 @@ fn each_scene_is_held_for_its_reading_time() {
     let n = l.story_len();
     let holds: Vec<f64> = (0..n).map(|i| l.story_hold(i)).collect();
     for (i, h) in holds.iter().enumerate() {
-        assert!((8.0..=30.0).contains(h), "scene {} held {h:.1} s", l.story_home(i).0);
+        assert!((6.0..=18.0).contains(h), "scene {} held {h:.1} s", l.story_home(i).0);
     }
     let at = |sc: u8| holds[(0..n).find(|&i| l.story_home(i).0 == sc).unwrap()];
     assert!(at(2) < at(1) && at(2) < at(11), "the counted gap, two sentences, is held shorter than the cells and the record: {holds:?}");

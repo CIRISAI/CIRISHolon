@@ -423,12 +423,13 @@ impl Ladder {
     }
 
     /// How long the story on rails holds the `i`th scene told, in seconds: long enough to read
-    /// what the visitor sees there (four seconds to look, then 0.3 s a word, about 200 words a
-    /// minute), and never under eight.
+    /// its caption (three seconds to look, then a quarter of a second a word, about 240 words a
+    /// minute), and never under six. The numbers under the caption are not counted: they are
+    /// there to look up, not to wait for.
     pub fn story_hold(&self, i: usize) -> f64 {
-        let (_, z) = self.story_home(i);
-        let words: usize = self.visitor_sentences(z, 1000.0).iter().map(|s| s.split_whitespace().count()).sum();
-        (4.0 + 0.3 * words as f64).max(8.0)
+        let (n, _) = self.story_home(i);
+        let words: usize = story::scene(n).sentences.iter().map(|s| s.split_whitespace().count()).sum();
+        (3.0 + 0.25 * words as f64).max(6.0)
     }
 }
 

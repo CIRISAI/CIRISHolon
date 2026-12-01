@@ -2,7 +2,7 @@
   "spec": "ciris/holon-decl/0",
   "id": "ladder.water",
   "name": "liquid water, molecule by molecule",
-  "plain": "A picture of the model this repository MEASURED its water on (TIERS.md, the molecule and fluid rows; MOLSEARCH1_RESULTS.md): rigid molecules, O-H 0.9572 Å, H-O-H 104.52°, at the liquid's 33.4 molecules per nm³, at the drop's surface. The positions, orientations and slow motion are drawn from a seed, NOT read from the measured trajectories; atoms are drawn as balls of 0.5 and 0.3 Å (on a coarser mesh where a pixel cannot tell), and the surface beyond the 6 nm patch as the drop rung draws it.",
+  "plain": "A picture of the model this repository MEASURED its water on (TIERS.md, the molecule and fluid rows; MOLSEARCH1_RESULTS.md): rigid molecules, O-H 0.9572 Å, H-O-H 104.52°, at the liquid's 33.4 molecules per nm³, at the drop's surface. The positions, orientations and slow motion are drawn from a seed, NOT read from the measured trajectories; atoms are drawn as balls of 0.5 and 0.3 Å (on a coarser mesh where a pixel cannot tell), and the 6 nm patch of them is repeated over all the view shows, as flat squares where a ball is a few pixels and as the smooth liquid where an oxygen is under a pixel and a half.",
   "status": "illustration",
   "standing": "rung",
   "carrier": {
@@ -45,6 +45,7 @@
     "rung": "liquid water, molecule by molecule",
     "marks": [
       "disc",
+      "quad",
       "rod",
       "sphere"
     ],

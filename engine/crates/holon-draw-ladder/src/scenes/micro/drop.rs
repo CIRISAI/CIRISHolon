@@ -52,6 +52,23 @@ impl Drop {
             }
             d *= 1.6;
         }
+        // And finer still, from 3 nm out to where those begin, four to a ring, on a stream of
+        // their own (so the specks above are where they always were): things of 1 to 60 nm, a
+        // large molecule, a protein, a virus, a grain of soot. Liquid water is smooth from its
+        // molecules up, so between the molecules' rung and the first speck above there would
+        // otherwise be nothing in view to give the scale.
+        let mut r = Rng::new(0x66_696e_6572);
+        let mut d = 0.003f64;
+        while d < 0.4 {
+            for _ in 0..4 {
+                let rho = d * (1.0 + 0.45 * r.f() as f64);
+                let a = r.f() as f64 * std::f64::consts::TAU;
+                let size = (rho * (0.03 + 0.05 * r.f() as f64)).max(0.0005 + 0.0005 * r.f() as f64);
+                let c = colours[(r.u64() % colours.len() as u64) as usize];
+                specks.push(sphere([(rho * a.cos()) as f32, (rho * a.sin()) as f32, (-sag(rho) + 0.4 * size) as f32], size as f32, c));
+            }
+            d *= 1.45;
+        }
         Drop { tiles: vec![tile(1, 0, base), tile(3, 2, specks)] }
     }
 }
@@ -76,7 +93,7 @@ impl Scene for Drop {
         crate::CoordinationPhase::PhaseII
     }
     fn source(&self) -> &'static str {
-        "A picture at true size: a dew drop 2 mm across on the paving, then its surface, which is smooth at every scale down to the molecules. The specks afloat on it (25 nm to 24 µm across, soot to a pollen grain) are drawn from a seed so that something of known size is always in view. Nothing is measured or computed."
+        "A picture at true size: a dew drop 2 mm across on the paving, then its surface, which is smooth at every scale down to the molecules. The specks afloat on it (1 nm to 24 µm across, a large molecule to a pollen grain) are drawn from a seed so that something of known size is always in view. Nothing is measured or computed."
     }
     fn span(&self) -> (f64, f64) {
         (-7.5 - VIEW_DECADES, -2.0 - VIEW_DECADES)

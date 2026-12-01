@@ -2,7 +2,7 @@
   "spec": "ciris/holon-decl/0",
   "id": "ladder.ground",
   "name": "the ground underfoot",
-  "plain": "A picture at true size, of no particular place: 40 cm paving slabs with 8 mm joints, a 10 cm kerb, soil crumbs of 1 to 7 mm, grass blades 4 to 10 cm tall, grit, and a dew drop 2 mm across on the slab. Every position is drawn from a seed; nothing is measured or computed.",
+  "plain": "A picture at true size, of no particular place: 40 cm paving slabs with 8 mm joints, a 10 cm kerb, soil crumbs of 1 to 7 mm, grass blades 4 to 10 cm tall, grit, and a dew drop 2 mm across on the slab. The paving and the lawn go on as far as the view shows: where a 40 cm square is too fine for a pixel the squares are gathered four by four into larger ones, each drawn in the mean shade of what it holds. Every position and shade is drawn from a seed; nothing is measured or computed.",
   "status": "illustration",
   "standing": "rung",
   "carrier": {

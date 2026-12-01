@@ -2,7 +2,7 @@
   "spec": "ciris/holon-decl/0",
   "id": "ladder.drop",
   "name": "a drop of water",
-  "plain": "A picture at true size: a dew drop 2 mm across on the paving, then its surface, which is smooth at every scale down to the molecules. The specks afloat on it (25 nm to 24 µm across, soot to a pollen grain) are drawn from a seed so that something of known size is always in view. Nothing is measured or computed.",
+  "plain": "A picture at true size: a dew drop 2 mm across on the paving, then its surface, which is smooth at every scale down to the molecules. The specks afloat on it (1 nm to 24 µm across, a large molecule to a pollen grain) are drawn from a seed so that something of known size is always in view. Nothing is measured or computed.",
   "status": "illustration",
   "standing": "rung",
   "carrier": {

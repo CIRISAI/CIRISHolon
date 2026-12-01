@@ -58,6 +58,22 @@ jobs:
         working-directory: engine
     steps:
       - uses: actions/checkout@v5
+        with:
+          # the PR's base must be present for ci-affected.sh's diff
+          fetch-depth: 0
+      # PR SCOPE (2026-12-01): on a pull request only the gates of the crates the change
+      # touches (and the crates that depend on them) run; every gate that is not a cargo
+      # call runs always; main runs everything after each merge. See ci-gates.sh's head.
+      - name: Scope (pull requests only)
+        if: github.event_name == 'pull_request'
+        run: |
+          scope=$(./ci-affected.sh "${{ github.event.pull_request.base.sha }}")
+          echo "scope: $scope"
+          [ "$scope" = "ALL" ] || echo "CI_AFFECTED=$scope" >> "$GITHUB_ENV"
+      # The declarations against the root documents and the records, without the engine's
+      # ladder (the ladder half runs inside ci-gates.sh when its crate is in scope).
+      - name: Declarations (registry, vectors)
+        run: python3 ../standard/tools/holonc.py --check --vectors
       - name: Install WebAssembly targets
         run: rustup target add wasm32-unknown-unknown wasm32-wasip1
       # The gravity instruments (gate 10c) are numpy programs; the bare runner has

@@ -1,4 +1,4 @@
-//! The two-sector walk's tables: `two_sector_walk 0..5`. Leptons evolve-then-read, antileptons read-then-evolve, the decay carries no CP phase and the two sectors take opposite orders.
+//! The two-sector walk's tables: `two_sector_walk 0..6`. Leptons evolve-then-read, antileptons read-then-evolve, the decay carries no CP phase and the two sectors take opposite orders.
 //! Arithmetic on the two-flavour model's walk.
 use holon_baryo::two_sector::*;
 use holon_baryo::walk::*;
@@ -228,6 +228,24 @@ fn table5() {
     }
 }
 
+/// TABLE 6: the order coefficient c_max = max over kappa of c (the one-sector defect, c = -b of the two-sector walk), 121-point kappa grid 1e-2..1e4,
+/// parabolic refinement in ln kappa, ladder 16..512 as FRAME_COEFF.md table 4, at K = 50, 55, 60, beside the closed form's forward values of ORDER_LIMIT1_RESULTS.md.
+fn table6() {
+    println!("TABLE 6: c_max(K) = max over the 121-point kappa grid (1e-2..1e4, parabolic refinement in ln kappa) of c = lim n D(n), ladder 16..512 (the method of FRAME_COEFF.md table 4). Closed-form forward values (ORDER_LIMIT1_RESULTS.md, p = 0.5, written before this table): 0.3508, 0.3523, 0.3537 at K = 50, 55, 60.");
+    let kg = kgrid();
+    let lk: Vec<f64> = kg.iter().map(|x| x.ln()).collect();
+    println!("{:>5} {:>5} {:>10} {:>10} {:>10} {:>12} {:>10}", "K", "p", "kappa@max", "c_max", "forward", "c - forward", "interior");
+    for (&k, &fw) in [50.0, 55.0, 60.0].iter().zip([0.3508, 0.3523, 0.3537].iter()) {
+        let s = source(k);
+        for &p in PS.iter() {
+            let sc = defect_coefficient_scan(&s, p, &kg, &FRAME_LADDER);
+            let c: Vec<f64> = sc.iter().map(|t| t.0).collect();
+            let (km, cm, inter) = peak(&lk, &c);
+            println!("{:>5} {:>5} {:>10.4} {:>10.5} {:>10.4} {:>12.5} {:>10}", k, p, km, cm, fw, cm - fw, inter);
+        }
+    }
+}
+
 fn main() {
     match std::env::args().nth(1).as_deref() {
         Some("0") => table0(),
@@ -236,6 +254,7 @@ fn main() {
         Some("3") => table3(),
         Some("4") => table4(),
         Some("5") => table5(),
+        Some("6") => table6(),
         _ => eprintln!("usage: two_sector_walk 0|1|2|3|4|5"),
     }
 }

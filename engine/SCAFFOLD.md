@@ -1,0 +1,186 @@
+# SCAFFOLD: the physics is the graphics
+
+*S0, drafted 2026-12-01 for the lead's review. No code moves until this is read. The lead's
+direction, the same day: "goal is to make the physics the graphics", "build and certify", an
+engineering approach to the values, "target is pure WASM", written directly in the assembler
+"since we have the actual dynamics".*
+
+## 0. The one rule
+
+There is no renderer beside the simulation. A frame is a consumer with a budget. One allocator
+spends that budget on which holons run fine and which are carried coarse. Each tier advances
+its carried state and writes that state out as draw records. What is on the screen is the
+carried state, and every change of detail is a transition with a posted price.
+
+## 1. What we already have
+
+| piece | where | what it gives the scaffold |
+|---|---|---|
+| The rule | `OBJECT.md` ("Why the viewer's frame sets every budget") | A holon is simulated as finely as its reader's frame resolves and no finer |
+| The allocation law, measured | `crates/holon-render/src/acuity.rs`; `conformance/water_observatory/ACUITY_B_RESULTS.md` | Unobserved atoms move as one composite on conserved totals. On the staked 64-atom lattice: 3,153,920 of 4,128,768 pairs skipped (76.4 %), observed atoms off by 0.0176 bohr, momentum residual 2.242e-13, 56 ledgered transitions, `work.acuity` +8.048e-3 Ha |
+| The executable holon | `crates/holon-runtime` (`Operator`: `project`, `reconstruct`, `advance`, `clock`, `totals`) | The tier contract, already exercised by rigid water |
+| The pixel as acuity | `crates/holon-draw/src/ladder.rs` | Zoom `z` is log10 of metres per device pixel, from -38 to 24; each rung has its own unit and origin, so precision is relative at every scale |
+| The draw record | `crates/holon-draw` (`Instance`, 52 bytes; `Tile`; thirteen kinds on two browser backends) | One fixed record a tier can write directly; `Frame::digest` compares two renderers before a pixel is drawn; a tagged mark is never dropped |
+| A draw allocator behind one interface | `crates/holon-draw/src/alloc.rs` (`Ring`, `Bits`) | Nearest first against most read per unit of work |
+| Zoom arithmetic | `crates/holon-sandbox/src/tier.rs` | One arena spans 9.63 decades at most (6.42 for a dense 3D scene) |
+| Bit identity, native against wasm | `crates/holon-render/tests/wasm_law.rs`, `docs/workbench/law_probe.json`, `tools/portability_check.mjs` | The page's value is pinned equal to the bit against the native referee |
+| The reduction law | `crates/holon-chem/src/vecspace.rs` | A fixed order of summation, so host and device agree in every bit |
+| Device class | `crates/holon-device` | The class is part of the artifact; mixed classes are refused |
+| Step cost on the wasm target | `tools/wasm_step_cost.mjs` | Step time, and whether linear memory ever grows |
+| Integer scene generation | `crates/holon-scene` | Integers only, bit-identical by construction |
+| Dynamics with tests | `holon_closure::walk`, `holon_closure::frame`, `holon_render::tip3p`, `ciris_sim_core::ambient`, `ciris_sim_core::gravity` (on `sim/cosmos`), `holon-lattice`, `holon-chem` | The laws the kernel will carry |
+| Tooling on this box | `wasm-tools`, `wasmtime`, `node` | Assemble, validate and run a text module with no compiler in the path |
+
+Four mechanisms answer the acuity question today and share no code: the atom law in
+`holon-render`, the mark allocator in `holon-draw`, the branch budget in `holon::acuity`, and
+the ladder arithmetic in `holon-sandbox`. The Rust build of the ladder page is 1,391,182 bytes
+and of the workbench 661,454 bytes.
+
+## 2. The target: one hand-written WebAssembly kernel
+
+The engine that ships is one module written in the WebAssembly text format and assembled by
+`wasm-tools parse`. It is edited directly. The Rust crates stay as the REFEREE: they are where
+each law was derived, staked and tested, and every kernel routine is pinned to its referee bit
+for bit.
+
+This works because the dynamics are known. A compiler is needed when the program is still
+being discovered; a kernel whose every routine has a tested referee can be written to the
+referee's own operation order and checked by equality.
+
+**The arithmetic regime** (part of the artifact, as the device class is):
+
+- Core `f64` and `i64` instructions and fixed-width `v128` SIMD. These are deterministic on
+  every engine.
+- No relaxed SIMD. Its results depend on the hardware by design, fused multiply-add above all.
+- No NaN reaches a certified value. NaN bit patterns are the one nondeterminism in the core
+  instruction set; the kernel refuses (returns a sentinel) before it produces one.
+- No imports. The module takes nothing from the host: no `Math.sin`, no clock, no allocator.
+  A transcendental function is one kernel routine with one Rust mirror.
+- Memory is a fixed layout declared in the module. It never grows.
+- The reduction law holds: block partials in order, then the partials in order. A `v128` lane
+  is a fixed position in that order.
+- Wasm 3.0's tail calls and multiple memories are allowed. Memory64 is not used; a rung's
+  state is relative to its own origin, so 32-bit offsets are enough.
+
+## 3. The kernel
+
+**Linear memory, fixed regions:**
+
+| region | holds |
+|---|---|
+| header | the regime word, the frame counter, the budget, the camera (`z`, focus, rung) |
+| tier table | per tier: its unit, its origin, offsets of its state, and four function indices |
+| state | per tier, structure of arrays, `f64` in the tier's own unit |
+| bank | what a coarsened holon set aside (internal relative velocities, the dropped sector) |
+| ledger | one row per transition: tier, holon, direction, the quantity moved, the price |
+| marks | 52-byte `Instance` records, per tile and kind, ready for one upload each |
+| tables | declared and derived inputs as data segments, each with its digest |
+
+**Exports, the whole surface:**
+
+| export | does |
+|---|---|
+| `frame(dt)` | allocate, step every live tier, write marks; returns the mark count |
+| `set_view(z, x, y, w, h)` | the consumer declares its frame in device pixels |
+| `set_budget(marks, work)` | the consumer declares what it can spend |
+| `pick(x, y)` | which tagged holon is under a point: exactly one or none |
+| `digest()` | folds the mark bytes and the ledger |
+| `memory` | the host reads marks and ledger in place |
+
+The host is a loop that calls `frame`, uploads the mark region and issues one instanced draw
+per tile and kind. It holds no state and computes nothing.
+
+## 4. The tier contract
+
+Each tier is four routines reached through the function table, and a price:
+
+| routine | does | the `Operator` method it replaces |
+|---|---|---|
+| `step(dt)` | advances the carried state | `advance` |
+| `coarsen(h)` | hands the holon's conserved totals to the tier above, banks the rest, posts the transition | `project` |
+| `refine(h)` | re-enters from above, restores the bank, posts the transition | `reconstruct` |
+| `marks(h)` | writes the carried state as `Instance` records about the rung's origin | none; this is the new one |
+| `price(h)` | what the frame loses if this holon is coarse, in the allocator's unit | `clock` and `Cost` |
+
+`marks` is one pass from `f64` in the tier's unit to `f32` about the rung's origin. No tier
+keeps a second copy of its state for drawing.
+
+## 5. One allocator
+
+The allocator is given, per holon, its price and its work, and the frame's budget. It returns
+the fine set. It replaces the four mechanisms of §1. The pixel is its measure: a holon smaller
+than a pixel has nothing a frame can read, so its price is zero and it is carried coarse.
+Every membership change goes through `coarsen` or `refine` and lands in the ledger, so the
+energy the frame cost is a column that balances.
+
+## 6. Certification
+
+A value is certified when four things hold, and all four are checked by a gate that runs
+without a browser (`wasmtime` and `node`):
+
+1. **Bits.** The kernel routine's output equals the Rust referee's, bit for bit, on the
+   staked scene at every frame. The pin is a file both sides read, as `law_probe.json` is.
+2. **Ledger.** Every transition is posted and the columns balance.
+3. **Marks.** The digest of the mark region equals `holon-draw`'s `Frame::digest` of the same
+   scene packed by the referee.
+4. **Cost.** Step time and module size are measured and recorded beside the value.
+
+## 7. S0: the stake
+
+**Scope.** The kernel skeleton of §3, the contract of §4, the allocator of §5, and ONE
+transition: atoms to composite, on ACUITY-B's staked scene (64-atom periodic hydrogen lattice,
+10 bohr spacing, 2,048 steps in 32 grain frames, a 20-bohr frame at the centre). That scene
+is pair-only, so its ledger is exact.
+
+| gate | passes when |
+|---|---|
+| K1 bits | positions, velocities and the energy columns equal the referee's bits at each of the 32 grain frames |
+| K2 the banked numbers | pairs skipped 3,153,920 of 4,128,768; transitions 56; momentum residual and `work.acuity` equal to the referee's bits |
+| K3 marks | mark-region digest equals `Frame::digest` from the referee, fine and coarse holons both drawn, no tagged mark dropped |
+| K4 nothing from the host | `wasm-tools` reports zero imports; `wasm_step_cost.mjs` reports zero memory growth over the run |
+| K5 the regime | the module validates with relaxed SIMD disabled; no certified value is a NaN |
+| K6 cost, measured both ways | step time and byte size of the hand-written kernel beside the same routine compiled from the referee by `rustc` and optimised; both recorded |
+
+**Plants, each must turn its gate red:**
+
+| plant | gate |
+|---|---|
+| two operands of one sum swapped | K1 |
+| one transition not posted | K2 |
+| one tagged mark skipped | K3 |
+| one `Math` import added | K4 |
+| one multiply-add replaced by the relaxed fused form | K5 |
+
+**Branches, one per outcome:**
+
+- (a) K1 to K5 green and the hand-written kernel is no slower than the compiled one: the
+  kernel is the engine, and S1 builds on it.
+- (b) K1 to K5 green and the compiled routine is faster: the kernel keeps the hand-written
+  layout and surface, and that routine's body is taken from the compiled output, pinned the
+  same way.
+- (c) K1 cannot be held by hand on the staked scene: routine bodies are generated from the
+  referee, and the hand-written part is the layout, the tier table and the frame loop.
+
+## 8. The scaffold after S0
+
+Each step adds one thing and certifies it by §6 before the next begins.
+
+| step | adds |
+|---|---|
+| S1 | molecule to fluid element, on the measured handoff (`replace0`); `tip3p` as the fine law |
+| S2 | the tiers above as declared tables (ground, ocean, planet, orbit, galaxy, web, horizon) and the nucleus below, so the whole ladder runs end to end in the kernel |
+| S3 | nested arenas, so one zoom crosses the 9.63-decade limit of a single arena |
+| S4 | the ladder page and the workbench served by the kernel; the Rust wasm builds retire |
+| then | one declared table at a time is replaced by a derived one, each swap certified against the input it replaces |
+
+**Three items the scaffold closes on the way:**
+
+- `Ring` against `Bits` on a consumer's scene at equal work (S0's allocator runs both).
+- The transition energy of all-coarse triples and quadruples, posted (before S1's water).
+- A measured frame time on a phone at each tier (S4).
+
+## 9. What stays in Rust
+
+The referee crates, the stakes and their tests, the offline table generators (the exact
+solves), `holonc`, and the gates of §6. The kernel is assembled by a tool, not compiled by
+one.

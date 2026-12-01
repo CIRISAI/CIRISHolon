@@ -1,18 +1,58 @@
-//! A drop of water on the paving, then its surface.
+//! A drop of water on the paving, then its surface: the specks afloat on it diffuse by
+//! Brownian motion while it is on screen.
 use super::*;
 use holon_draw::ladder::Status;
 
 /// Micrometres.
 pub const UNIT: i32 = -6;
+/// The water's temperature (K) and viscosity (Pa s) at 20 degrees: what a speck swims in.
+pub const KELVIN: f64 = 293.15;
+pub const VISCOSITY: f64 = 1.002e-3;
+const K_B: f64 = 1.380_649e-23;
+/// The most one step of the dynamics may be (s); a longer frame is taken as this.
+const MAX_STEP: f64 = 0.1;
 
 pub struct Drop {
     tiles: Vec<Tile>,
+    specks: Vec<Speck>,
+    rng: Rng,
+    /// Set by `tiles`, cleared by `advance`: the specks move only while they are on screen.
+    seen: bool,
+}
+
+/// A speck afloat on the surface: a sphere of `radius` (µm) at (`x`, `y`) (µm), free to wander
+/// in the ring of the surface between `lo` and `hi` µm from the point the zoom goes into.
+struct Speck {
+    x: f64,
+    y: f64,
+    radius: f64,
+    lo: f64,
+    hi: f64,
+    colour: [u8; 4],
+}
+
+impl Speck {
+    /// Its diffusion coefficient in a liquid of viscosity `eta` (Stokes and Einstein): µm² per second.
+    fn diffusion(&self) -> f64 {
+        K_B * KELVIN / (6.0 * std::f64::consts::PI * VISCOSITY * self.radius * 1e-6) * 1e12
+    }
+    fn mark(&self) -> Instance {
+        let rho = self.x.hypot(self.y);
+        sphere([self.x as f32, self.y as f32, (-sag(rho) + 0.4 * self.radius) as f32], self.radius as f32, self.colour)
+    }
 }
 
 /// How far the drop's surface lies below its top at a distance `rho` from the axis (µm).
 fn sag(rho: f64) -> f64 {
     let r = DROP_RADIUS_M * 1e6;
     r - (r * r - rho * rho).max(0.0).sqrt()
+}
+
+/// `x` folded into [lo, hi] as a wall at each end reflects it, however far it has run.
+fn fold(x: f64, lo: f64, hi: f64) -> f64 {
+    let w = hi - lo;
+    let u = (x - lo).rem_euclid(2.0 * w);
+    lo + if u > w { 2.0 * w - u } else { u }
 }
 
 impl Drop {
@@ -24,6 +64,24 @@ impl Drop {
         let view = 10f64.powf(zv + 6.0);
         let a = ramp(view.log10(), 150f64.log10(), 60f64.log10());
         (a > 0.0).then(|| ((DROP_RADIUS_M * 1e6 * view).sqrt().min(300.0) as f32, a))
+    }
+
+    /// The specks, in the order and places the rung has always had them.
+    pub fn specks(&self) -> usize {
+        self.specks.len()
+    }
+    /// Speck `i`'s distance from the axis, its ring and its radius (µm).
+    pub fn speck(&self, i: usize) -> (f64, (f64, f64), f64) {
+        let s = &self.specks[i];
+        (s.x.hypot(s.y), (s.lo, s.hi), s.radius)
+    }
+    /// Speck `i`'s diffusion coefficient (µm² per second).
+    pub fn diffusion(&self, i: usize) -> f64 {
+        self.specks[i].diffusion()
+    }
+    /// Speck `i`'s position (µm).
+    pub fn at(&self, i: usize) -> (f64, f64) {
+        (self.specks[i].x, self.specks[i].y)
     }
 
     pub fn new() -> Drop {
@@ -48,7 +106,7 @@ impl Drop {
                 let a = r.f() as f64 * std::f64::consts::TAU;
                 let size = (rho * (0.03 + 0.05 * r.f() as f64)).min(12.0);
                 let c = colours[(r.u64() % colours.len() as u64) as usize];
-                specks.push(sphere([(rho * a.cos()) as f32, (rho * a.sin()) as f32, (-sag(rho) + 0.4 * size) as f32], size as f32, c));
+                specks.push(Speck { x: rho * a.cos(), y: rho * a.sin(), radius: size, lo: d, hi: 1.6 * d, colour: c });
             }
             d *= 1.6;
         }
@@ -65,11 +123,31 @@ impl Drop {
                 let a = r.f() as f64 * std::f64::consts::TAU;
                 let size = (rho * (0.03 + 0.05 * r.f() as f64)).max(0.0005 + 0.0005 * r.f() as f64);
                 let c = colours[(r.u64() % colours.len() as u64) as usize];
-                specks.push(sphere([(rho * a.cos()) as f32, (rho * a.sin()) as f32, (-sag(rho) + 0.4 * size) as f32], size as f32, c));
+                specks.push(Speck { x: rho * a.cos(), y: rho * a.sin(), radius: size, lo: d, hi: 1.45 * d, colour: c });
             }
             d *= 1.45;
         }
-        Drop { tiles: vec![tile(1, 0, base), tile(3, 2, specks)] }
+        Drop { tiles: vec![tile(1, 0, base)], specks, rng: Rng::new(0x62_726f_776e), seen: false }
+    }
+
+    /// A standard normal from the drop's own stream (Box-Muller).
+    fn normal(&mut self) -> f64 {
+        let (a, b) = ((self.rng.f() as f64).max(1e-12), self.rng.f() as f64);
+        (-2.0 * a.ln()).sqrt() * (std::f64::consts::TAU * b).cos()
+    }
+
+    /// Diffuse every speck for `dt` seconds: each coordinate takes a normal step of variance
+    /// 2 D dt, and a speck that leaves its ring is reflected back into it.
+    pub fn diffuse(&mut self, dt: f64) {
+        for i in 0..self.specks.len() {
+            let sigma = (2.0 * self.specks[i].diffusion() * dt).sqrt();
+            let (gx, gy) = (self.normal(), self.normal());
+            let s = &mut self.specks[i];
+            let (x, y) = (s.x + sigma * gx, s.y + sigma * gy);
+            let rho = x.hypot(y).max(1e-12);
+            let folded = fold(rho, s.lo, s.hi);
+            (s.x, s.y) = (x * folded / rho, y * folded / rho);
+        }
     }
 }
 
@@ -87,22 +165,30 @@ impl Scene for Drop {
         UNIT
     }
     fn status(&self) -> Status {
-        Status::Illustration
+        Status::Simulated
     }
     fn phase(&self) -> crate::CoordinationPhase {
         crate::CoordinationPhase::PhaseII
     }
     fn source(&self) -> &'static str {
-        "A picture at true size: a dew drop 2 mm across on the paving, then its surface, which is smooth at every scale down to the molecules. The specks afloat on it (1 nm to 24 µm across, a large molecule to a pollen grain) are drawn from a seed so that something of known size is always in view. Nothing is measured or computed."
+        "The specks afloat on the drop (1 nm to 24 µm across, a large molecule to a pollen grain) are computed as you watch: each takes the random steps of Brownian motion, with the diffusion coefficient Stokes and Einstein give for its size in water at 20 °C (kT over 6 pi, viscosity 1.002 mPa s, radius), kept in its own ring of the surface so that something of known size is always in view; those under about 0.3 µm cross their ring within a frame, and so flicker, and those over 5 µm move about a pixel in a second. Their sizes, rings and starting places are drawn from a seed. The rest is a picture at true size: a dew drop 2 mm across on the paving, whose surface is smooth at every scale down to the molecules, and the grit. A drop that size takes about an hour to dry in still air, so nothing about it moves in a few seconds."
     }
     fn span(&self) -> (f64, f64) {
         (-7.5 - VIEW_DECADES, -2.0 - VIEW_DECADES)
     }
+    fn advance(&mut self, dt: f64) {
+        if self.seen && dt.is_finite() && dt > 0.0 {
+            self.diffuse(dt.min(MAX_STEP));
+        }
+        self.seen = false;
+    }
     fn tiles(&mut self, z: f64, _clock: f64, _alpha: f64) -> Vec<Tile> {
+        self.seen = true;
         let mut out = self.tiles.clone();
         if let Some((radius, a)) = Self::top(z + VIEW_DECADES) {
             out.insert(1, faded(tile(2, 1, vec![disc([0.0; 3], radius, shade(WATER, 1.05))]), a));
         }
+        out.push(tile(3, 2, self.specks.iter().map(Speck::mark).collect()));
         out
     }
 }

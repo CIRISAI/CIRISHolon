@@ -2,15 +2,16 @@
   "spec": "ciris/holon-decl/0",
   "id": "ladder.water",
   "name": "liquid water, molecule by molecule",
-  "plain": "A picture of the model this repository MEASURED its water on (TIERS.md, the molecule and fluid rows; MOLSEARCH1_RESULTS.md): rigid molecules, O-H 0.9572 Å, H-O-H 104.52°, at the liquid's 33.4 molecules per nm³, at the drop's surface. The positions, orientations and slow motion are drawn from a seed, NOT read from the measured trajectories; atoms are drawn as balls of 0.5 and 0.3 Å (on a coarser mesh where a pixel cannot tell), and the 6 nm patch of them is repeated over all the view shows, as flat squares where a ball is a few pixels and as the smooth liquid where an oxygen is under a pixel and a half.",
-  "status": "illustration",
+  "plain": "Computed as you watch by this crate's own molecular dynamics (micro/md.rs): 144 rigid TIP3P molecules (Jorgensen and others, 1983: O-H 0.9572 Å, H-O-H 104.52°, charges -0.834 and +0.417, a Lennard-Jones centre on the oxygen), stepped at 2.5 fs by leapfrog with SHAKE holding the bonds, every pair force shifted to zero at 6 Å, a Berendsen bath at 300 K, in a box 1.86 nm across, periodic across and walled below and above. It starts from the slab this same code equilibrated for 25 ps (data/water_slab.txt, written by examples/export_water.rs) and runs 0.1 ps for every second watched. The box starts at the liquid's 33.4 molecules per nm³ across (3.1 Å a molecule) and settles in depth; it is repeated over all the view shows, so its copies move together. Pale lines are hydrogen bonds (hydrogen within 2.4 Å of an oxygen, angle over 140°), found every frame. Atoms are drawn as balls of 0.5 and 0.3 Å. Exact in that model, not a prediction of experiment.",
+  "status": "simulated",
   "standing": "rung",
   "carrier": {
-    "state": "rigid water molecules placed by rule at the liquid's density, turning on the host's clock",
+    "state": "196 rigid TIP3P water molecules in a slab, stepped by molecular dynamics (leapfrog, SHAKE, shifted-force pair forces, a 300 K bath)",
     "unit_log10_m": -10
   },
   "step": {
-    "kind": "generated"
+    "kind": "computed",
+    "engine": "engine/crates/holon-draw-ladder/src/scenes/micro/md.rs"
   },
   "below": [
     {
@@ -18,9 +19,6 @@
       "relation": "context"
     }
   ],
-  "depicts": {
-    "id": "tiers.molecule"
-  },
   "views": [
     {
       "id": "picture",
@@ -45,6 +43,7 @@
     "rung": "liquid water, molecule by molecule",
     "marks": [
       "disc",
+      "line",
       "quad",
       "rod",
       "sphere"
@@ -55,13 +54,7 @@
     ],
     "join_below": "fade",
     "join_above": "fade",
-    "label": "illustration, not computed",
-    "fade_owed": "The rung below simulates H2, not water: 'the hydrogen rung is the exception it has to be' (micro/mod.rs). Nothing ties a water molecule drawn here to the hydrogen molecule simulated there."
-  },
-  "not_claimed": [
-    "Nothing here is computed. It pictures the model the repository measured its water on."
-  ],
-  "owed": [
-    "A `depicts` link to the measured molecule tier (TIERS.md, the molecule row), once that tier is declared in this registry."
-  ]
+    "label": "simulated live",
+    "fade_owed": "The rung below simulates H2, not water: 'the hydrogen rung is the exception it has to be' (micro/mod.rs). The water here is TIP3P molecular dynamics and the atom below is H2 on the engine's full-CI curve; nothing ties a water molecule drawn here to the hydrogen molecule simulated there."
+  }
 }

@@ -13,10 +13,10 @@
   "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6": "conformance/replace1/REPLACE1_RESULTS.md",
   "1da651d828217426858b2410c16fbc9e89f01e6102fabd108131a0db60f03788": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
   "1e41bc02dcfed7842de6361b267a9b2405df3b729c920b3a52c8d09a2de79836": "conformance/omega/FRAME_JOIN1_RESULTS.md",
-  "25a7634a707d87437cadf72074fd33a589bf83f17a2ed327a2dc62927fa0edc2": "standard/registry/ladder.water.json",
   "26fc56e3f9f09f2a3ad585ca5335ed2833cb5631ddbaf3fb42d133cd94d813c0": "standard/vocabulary.json",
   "2772cd6731755f42fabfc4a26bb7522c71af34c7bcabe56a71b95941b85aabf1": "standard/registry/cosmos.ledger_wager.json",
   "2c318ee269100e5857f258815a043fd863b594c7b3270de86db4a944ae494366": "standard/registry/sandbox.gauge.json",
+  "33974efe100b39e264d503027bdc303ce8d3c9f95aae16585f29fa8acdd8d70e": "standard/registry/ladder.water.json",
   "3ec1563364f954b425ba969c46352803e5abb424736c1459010b160997d16305": "engine/crates/holon-baryo/tests/frame_coeff.rs",
   "3ff919de07e664ae6ab0421cbbef5d874b20afc95e5683ef66d211eda6695ebf": "standard/registry/ladder.solar_system.json",
   "406ddf2df4998ee106aa2126ab179e9ba2e0e368219b5b282435ea07b0eeb184": "standard/registry/sandbox.cosmic.json",
@@ -32,6 +32,7 @@
   "5ab7fc2d2c463585599af389f918db9a72588d28b61c40ead8c2c491b48d2073": "conformance/baryo/overshoot1/CONST_TAU_PRED.md",
   "5de8fce77c3074455f559b335dca8e4d305498e5af3a5787a6de751473ed0fe5": "standard/tools/holonc.py",
   "5e935f8800d7034b8c08932cfafeeb9afba4e806000f2ae8d9043d4129c6eb56": "standard/registry/qvm.tableau.json",
+  "61350b724682431deec3fe22c4505386f555b66c1f588e447caea97ff73337de": "standard/registry/ladder.drop.json",
   "62b23b26cba8121ba0af69b52c712b75bc56cec1bd58c7f9f1b9337fad1a327d": "conformance/omega/FRAME_JOIN1_RUN.txt",
   "63b8bceeb04d0b5b74da6d0f4abd085e57927e34ee005e6bc4eeb573475f85d9": "standard/registry/twin.ocean_and_atmosphere.json",
   "663677660f1addb0c743373eb8e60fa23cd2ff65a95c075f2ffe89cdac80693e": "standard/registry/tiers.fluid_element.json",
@@ -40,7 +41,6 @@
   "6dde0e85d5ab58a16615f963fdf9f3f9026260f7318ac326ceb20aa03d13cf51": "engine/crates/holon-baryo/examples/frame_join.rs",
   "73f4bc99f9953dfd53ad6b48607006592d97b7b03ea2e798a4eac1e0b3c61c86": "engine/crates/holon-baryo/src/lib.rs",
   "73fa3a5e627923172a73987b4062cdd3f25ee90925b91c06e453f6b947c55eee": "standard/registry/twin.wm_power.json",
-  "766b56ba7170e94f67baabcfd23b80f0593b0016e005dbb210d78d3899bc18fc": "standard/registry/ladder.drop.json",
   "7a1e782473026ad2045449a7bd312f910fbaa17426369e47e7c5bc86f4e7f033": "standard/registry/ladder.sea.json",
   "7f75858157308630a5de1f5b7326b854d20ec49975090515dc50595bda8b2a28": "standard/registry/qvm.dispatch.json",
   "83ab36c763a33e56cd70656c76ecffb36dd4b5bcf74bceb2e98ee6c924d6d63f": "engine/ci-gates.sh",
@@ -76,8 +76,8 @@
   "f275f72e73d4692ecc15c840307fa8e98371b28fb9c4f7ea40d1f9563404c435": "standard/registry/twin.wm_household.json",
   "f2feaecd456b7d782f8225c389253daf10284b46b8cb5289766b06d99024dae0": "conformance/water_observatory/RESPONSE1_RESULTS.md",
   "f6aef8612d6f8ec57a00a7adfa8a2868af5895983a059196e1dc59a30c1f2ebd": "conformance/water_observatory/TSCAN_HBOND_SEARCH_RESULTS.md",
-  "f78745bd8133b37bfbc10bfc4516dcfea267b377eb540fcb47d2816fe21b1170": "standard/registry/ladder.ground.json",
-  "fdf3cb700e476d6d24c4cc35d3782388c2d43d39670f30c3ee8af482ac6ebd16": "standard/registry/sandbox.galactic.json"
+  "fdf3cb700e476d6d24c4cc35d3782388c2d43d39670f30c3ee8af482ac6ebd16": "standard/registry/sandbox.galactic.json",
+  "fdfdc3cdfbd201e7e1c66c74e4c43acddec3c502ff77cee97248e3f2161f649b": "standard/registry/ladder.ground.json"
  },
  "claims": [
   {

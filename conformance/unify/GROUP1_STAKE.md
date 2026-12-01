@@ -92,7 +92,7 @@ at them from the conserved count is a convergent finding. Not claimed: that the 
 itself (`FORCES.md`: the walk forces a U(1) connection; a non-abelian group needs N degenerate copies of the
 walker); what is derived is the smallest group that the count's requirements leave.
 
-## CORRECTION 2026-11-30 (appended after the first test run; the stakes and the search above are unchanged)
+## Amendment, before the final run: 2026-11-30 (appended after the first test run; the stakes and the search above are unchanged)
 
 Two sentences of the plants were wrong and the first run showed it. P2 gave the SU(5) 15 an index of +7; the
 anomaly of the symmetric two-index representation of SU(N) is N + 4, so the 15 of SU(5) has index 9 (the 10 and

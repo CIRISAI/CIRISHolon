@@ -1,6 +1,6 @@
 # GROUP1 results: which gauge group does the walk select?
 
-Stake: `GROUP1_STAKE.md` (with its dated CORRECTION of two plants, committed before the final run). Code:
+Stake: `GROUP1_STAKE.md` (with its dated amendment of two plants, committed before the final run). Code:
 `engine/crates/holon-unify/src/group.rs`. Tests: `engine/crates/holon-unify/tests/group.rs`, 24 tests, all
 passing (about 80 s in release; the tables print with `-- --nocapture`). Exact integers, zero dependencies.
 

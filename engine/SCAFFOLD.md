@@ -125,59 +125,86 @@ without a browser (`wasmtime` and `node`):
    scene packed by the referee.
 4. **Cost.** Step time and module size are measured and recorded beside the value.
 
-## 7. S0: the stake
+## 7. S0: the stake, cells and photons
 
-**Scope.** The kernel skeleton of §3, the contract of §4, the allocator of §5, and ONE
-transition: atoms to composite, on ACUITY-B's staked scene (64-atom periodic hydrogen lattice,
-10 bohr spacing, 2,048 steps in 32 grain frames, a 20-bohr frame at the centre). That scene
-is pair-only, so its ledger is exact.
+**Scope.** The scaffold is built from the bottom rung up, and the bottom rung is the frame's
+own walk: space as cells, time as frames, each frame a travel half and a read half
+(`holon_closure::walk`, the referee). S0 is the kernel skeleton of §3, the contract of §4, the
+allocator of §5, and this one tier with its one transition.
+
+- **The cell tier, fine.** Two amplitudes per cell, a right-mover and a left-mover. Travel
+  moves each one cell; the read mixes them by the coin (`a = cos θ`, `b = sin θ`).
+- **A photon** is the walk at `a = 1`: travel only. The step is a shift, with no arithmetic,
+  so it is exact on every target. Light moves one cell every frame.
+- **A massive particle** is the walk at `a < 1` (the referee's `COIN_A = 0.9`): the read turns
+  movers into each other, and the packet spreads slower than light.
+- **The transition, cells to a packet.** When a cell is smaller than a pixel the frame cannot
+  read amplitudes. The holon is carried coarse on its totals: the norm, the mean position, the
+  second moment and the reach. Its law is the limit law of the walk itself, `<x²>/t² → 1 −
+  sqrt(1 − a²)` (Konno), and its mark is the density per pixel. The amplitudes go to the bank;
+  `refine` restores them.
+
+The scene: 601 cells, one particle at the centre, 300 frames (the referee's lattice, so the
+packet's reach meets the edge on the last frame and not before), run once as a photon and once
+at `a = 0.9`, with the view zoomed from one cell per pixel out to eight cells per pixel and
+back.
 
 | gate | passes when |
 |---|---|
-| K1 bits | positions, velocities and the energy columns equal the referee's bits at each of the 32 grain frames |
-| K2 the banked numbers | pairs skipped 3,153,920 of 4,128,768; transitions 56; momentum residual and `work.acuity` equal to the referee's bits |
-| K3 marks | mark-region digest equals `Frame::digest` from the referee, fine and coarse holons both drawn, no tagged mark dropped |
-| K4 nothing from the host | `wasm-tools` reports zero imports; `wasm_step_cost.mjs` reports zero memory growth over the run |
-| K5 the regime | the module validates with relaxed SIMD disabled; no certified value is a NaN |
-| K6 cost, measured both ways | step time and byte size of the hand-written kernel beside the same routine compiled from the referee by `rustc` and optimised; both recorded |
+| K1 bits | every amplitude equals the referee's bits at every frame, for both coins |
+| K2 light | the photon's reach is exactly `t` cells at every frame and its norm is exactly 1; at `a = 0.9` the reach never passes `t` |
+| K3 the coarse law | the packet's second moment over `t²` at frame 300 equals the fine walk's to the referee's bits, and both sit on `1 − sqrt(1 − a²)` inside the referee test's own bound |
+| K4 the ledger | each coarsen and refine is posted; after zooming out and back the amplitudes equal the never-coarsened run's bits |
+| K5 marks | mark-region digest equals `Frame::digest` from the referee at one cell per pixel and at eight; no tagged mark dropped |
+| K6 nothing from the host | `wasm-tools` reports zero imports; `wasm_step_cost.mjs` reports zero memory growth |
+| K7 the regime | the module validates with relaxed SIMD disabled; no certified value is a NaN |
+| K8 cost, measured both ways | step time and byte size of the hand-written kernel beside the same routine compiled from the referee by `rustc` and optimised; both recorded |
 
 **Plants, each must turn its gate red:**
 
 | plant | gate |
 |---|---|
-| two operands of one sum swapped | K1 |
-| one transition not posted | K2 |
-| one tagged mark skipped | K3 |
-| one `Math` import added | K4 |
-| one multiply-add replaced by the relaxed fused form | K5 |
+| the two operands of the coin's sum swapped | K1 |
+| the travel half moves a mover two cells | K2 |
+| the coarse law given the wrong coin | K3 |
+| one transition not posted; the bank not restored | K4 |
+| one tagged mark skipped | K5 |
+| one `Math` import added | K6 |
+| the coin's multiply-add replaced by the relaxed fused form | K7 |
 
 **Branches, one per outcome:**
 
-- (a) K1 to K5 green and the hand-written kernel is no slower than the compiled one: the
+- (a) K1 to K7 green and the hand-written kernel is no slower than the compiled one: the
   kernel is the engine, and S1 builds on it.
-- (b) K1 to K5 green and the compiled routine is faster: the kernel keeps the hand-written
+- (b) K1 to K7 green and the compiled routine is faster: the kernel keeps the hand-written
   layout and surface, and that routine's body is taken from the compiled output, pinned the
   same way.
-- (c) K1 cannot be held by hand on the staked scene: routine bodies are generated from the
-  referee, and the hand-written part is the layout, the tier table and the frame loop.
+- (c) K1 cannot be held by hand: routine bodies are generated from the referee, and the
+  hand-written part is the layout, the tier table and the frame loop.
 
-## 8. The scaffold after S0
+## 8. The scaffold after S0, rung by rung upward
 
-Each step adds one thing and certifies it by §6 before the next begins.
+Each step adds one rung and certifies it by §6 before the next begins. A rung whose law the
+engine has not derived enters on a DECLARED table and is drawn from it.
 
-| step | adds |
-|---|---|
-| S1 | molecule to fluid element, on the measured handoff (`replace0`); `tip3p` as the fine law |
-| S2 | the tiers above as declared tables (ground, ocean, planet, orbit, galaxy, web, horizon) and the nucleus below, so the whole ladder runs end to end in the kernel |
-| S3 | nested arenas, so one zoom crosses the 9.63-decade limit of a single arena |
-| S4 | the ladder page and the workbench served by the kernel; the Rust wasm builds retire |
-| then | one declared table at a time is replaced by a derived one, each swap certified against the input it replaces |
+| step | rung | fine law | enters as |
+|---|---|---|---|
+| S0 | cells and photons | the walk, one axis | derived |
+| S1 | cells in three axes | the three-axis walk (`holon-unify`, LORENTZ1's referee) | derived |
+| S2 | charge and the links | the gauge links on the walk (`holon_unify::links`, LINKS-1: confinement, exact singlets) | derived on a chain |
+| S3 | hadron, nucleus | proton, neutron, the nuclei: mass, charge, spin, radius | DECLARED |
+| S4 | atom | exact cores and the derived force law (`holon-chem`); the atoms-to-composite transition of ACUITY-B, its numbers held to the bit (3,153,920 of 4,128,768 pairs skipped, 56 transitions) | derived |
+| S5 | molecule, fluid element | `tip3p`, the measured handoff (`replace0`), the staggered chart | derived |
+| S6 | ground, ocean, planet, orbit, galaxy, web, horizon | `ciris_sim_core::ambient` and `gravity`, `holon_closure::frame` | derived laws on DECLARED initial conditions |
+| S7 | one zoom, cell to horizon | nested arenas, across the 9.63-decade limit of a single arena | |
+| S8 | the pages | the ladder and the workbench served by the kernel; the Rust wasm builds retire | |
+| then | | one declared table at a time replaced by a derived one, each swap certified against the input it replaces; the hadron and nucleus tables first | |
 
 **Three items the scaffold closes on the way:**
 
 - `Ring` against `Bits` on a consumer's scene at equal work (S0's allocator runs both).
-- The transition energy of all-coarse triples and quadruples, posted (before S1's water).
-- A measured frame time on a phone at each tier (S4).
+- The transition energy of all-coarse triples and quadruples, posted (before S5's water).
+- A measured frame time on a phone at each rung (S8).
 
 ## 9. What stays in Rust
 

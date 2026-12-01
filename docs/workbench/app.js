@@ -985,7 +985,7 @@ const LADDER = [
       { what: "refusal (exchange) — the wall", value: "46 of 48",
         note: "the exponential wall on atom pairs TRANSFERS from the exact dimer to the "
           + "dynamics' own range, three classes, fitted where the dynamics go (FIELD-9 "
-          + "S1 branch (b)); the two misses are both in the twist family",
+          + "S1 branch (b)); the two outside the bar are both in the twist family",
         record: "conformance/water_observatory/FIELD9_RESULTS.md:54" },
       { what: "the closure identity's boundary", value: "H···O 1.95 bohr",
         note: "inside it a hydrogen changes hands and the two units are no longer two — "
@@ -1013,13 +1013,13 @@ const LADDER = [
           + "term: the outer line's residue does not decay as a −C₆/r⁶ tail. The channel "
           + "has a rate and this seam has no number for it",
         record: "conformance/water_observatory/CT2_RESULTS.md:66" },
-      { what: "forward prediction 1 — CT-1's twisted-and-bent bond", value: "10.9% miss",
-        note: "filed before the solve at −3.675 mHa, solved at −3.314 mHa, against a "
+      { what: "forward prediction 1 — CT-1's twisted-and-bent bond", value: "10.9 %",
+        note: "the distance from the filed value, inside its bar: filed before the solve at −3.675 mHa, solved at −3.314 mHa, against a "
           + "tolerance of 0.829 mHa. Branch (a): the programme's FIRST seam prediction to "
           + "land, and the charge-transfer term landed inside its own bar too",
         record: "conformance/water_observatory/CT1_RESULTS.md:67" },
-      { what: "forward prediction 2 — CT-2's twisted, tilted and bent bond", value: "22.9% miss",
-        note: "filed at −3.725 mHa, solved at −3.031 mHa, against a 25% tolerance. Branch "
+      { what: "forward prediction 2 — CT-2's twisted, tilted and bent bond", value: "22.9 %",
+        note: "the distance from the filed value, inside its bar: filed at −3.725 mHa, solved at −3.031 mHa, against a 25% tolerance. Branch "
           + "(a) again, at the edge: two of two forward predictions have landed, and this "
           + "one says the law is right to a quarter, not better",
         record: "conformance/water_observatory/CT2_RESULTS.md:72" },

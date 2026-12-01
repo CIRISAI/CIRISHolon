@@ -36,7 +36,7 @@ fn world(h_of_x: impl Fn(f64) -> f64) -> KmWorld {
 /// Stake: measured T/4 (linear interpolation between frames) within 1 % of exact.
 /// Unstaked: |a(T/2)| / A (1.0 for the exact solution; less is the scheme's damping).
 ///
-/// NOT YET RUN.
+/// The stake and the exact-solution code were committed before the first run.
 ///
 /// READ 2026-11-29: measured T/4 = 7.1391 s against exact 7.1392 s (rel err 0.0014 %, stake 1 %: held). Unstaked: |a(T/2)|/A = 0.98377 (a(T/2) = -0.491883 m), i.e. 1.6 % amplitude loss by half a period.
 #[test]
@@ -118,7 +118,7 @@ fn stoker(hl: f64, hr: f64) -> (f64, f64, f64, f64) {
 /// shock position (x where h crosses (h_m + h_R)/2) within 2 cells (7.8 m) of 500 + s t.
 /// Unstaked: shock width in cells between the 10 % and 90 % points of the jump.
 ///
-/// NOT YET RUN.
+/// The stake and the exact-solution code were committed before the first run.
 ///
 /// READ 2026-11-29: plateau window 465.68..605.58 m (36 cells), t = 2.0000 s. Plateau depth 499.92174 vs exact 499.94981, err 0.028 m (stake 0.05: held). Plateau velocity 1.39745 vs 1.40081 m/s, rel err 0.24 % (stake 2 %: held). Shock position 640.439 vs 640.774 m, 0.086 cells off (stake 2 cells: held). Unstaked: 10-90 % shock width 13.76 cells (exact 1).
 #[test]
@@ -186,7 +186,7 @@ fn r2_dam_break_stoker() {
 /// conserved. Stakes: every cell's h within 1e-3 m of 500; max |hu/h| below 1e-4 m/s;
 /// total of h over all cells changes by less than 1e-6 relative.
 ///
-/// NOT YET RUN.
+/// The stake and the exact-solution code were committed before the first run.
 ///
 /// READ 2026-11-29: max |h-500| = 0 m, max |u| = 0, relative mass change 0 after 448 frames (7.168 s) (all three stakes held; the result is exact zero, so the test is a necessary check only).
 #[test]

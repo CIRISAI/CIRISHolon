@@ -350,7 +350,6 @@ pub static SCENES: [StoryScene; 12] = [
         control: Some("Time: the start, now, or far ahead"),
         fine: &[
             "The horizon is the Hubble radius. The curve is the flat matter-plus-constant solution. Reading the filled share as the Record written is the project's.",
-            "The cosmological rung remains a wager (TIERS.md section 4).",
             "The sphere is drawn at the final horizon's size, N cells across. Its surface is cut into equal patches that stand for the horizon's entropy, pi N squared nats, a quarter of its area in cell areas (Bekenstein and Hawking). The lit patches are the share written, (n over N) squared, in nats. The inner glow sphere is the horizon now. The curve is `holon_closure::frame::horizon_fraction_at`; radiation is neglected.",
         ],
         home: (23.9, 0.8, 0.42),

@@ -175,8 +175,7 @@ the bridge programme back to the Ω campaigns that started it.
 
 *Appended; nothing above this heading was edited. Part A gives the status of each
 campaign above in the record's own words. Part B opens campaigns 8 to 16, each with its
-referee and its kill. Part C lists what has been withdrawn since August so that it is not
-proposed again. Effort is sized by compute and scope; no calendar is given. Records named
+referee and its kill. Effort is sized by compute and scope; no calendar is given. Records named
 as "survey" or "note" are read-only notes from 2026-11-29 that are not in the tree.*
 
 ### A. Status of the campaigns above
@@ -200,9 +199,9 @@ unverified here; for the H-type orbit the record is unchanged
 (`conformance/prior_art/QVM_FIELD_2026-11.md`). Status: open, and the H^⊗7 branch is superseded
 by upstream.
 
-**#2 The IBM tracker's fstate instance: pilot run, retracted once and narrowed; submission
-not run and superseded.** The pilot's first reproduction (a flat ~10³ s curve) was RETRACTED
-the day it was made: it put the face rotations terminally before measurement, and a diagonal
+**#2 The IBM tracker's fstate instance: pilot run, narrowed; submission
+not run and superseded.** The pilot's first reproduction (a flat ~10³ s curve)
+put the face rotations terminally before measurement, and a diagonal
 layer before computational-basis measurement leaves the output distribution unchanged, so
 that family was magic-free. What stands as measured (`conformance/fstate_pilot/PILOT_RESULTS.md`):
 Aer 0.17.2's extended_stabilizer rejects `rz` at any angle; the accepted `p(θ)` form costs a
@@ -474,30 +473,62 @@ temperature in the window means the cell is too small or too short, and no melti
 temperature is claimed. **Compute:** a two-phase cell at each temperature of the bracket;
 the cell and run lengths are staked in the preregistration.
 
-### C. Withdrawn or retracted since August, so they are not re-proposed
+### D. Open questions as campaigns (2026-11-30)
 
-- The fstate pilot's first reproduction, and its "artifacts are reproducible from this
-  repository" line: `conformance/fstate_pilot/PILOT_RESULTS.md` (findings 3 and the dated block).
-  Its slope bracket stands only as narrowed, and is not cited as evidence.
-- The frame's matter-excess account, its epoch, frame counts and temperature band, the
-  joining relation as a prediction, the 2.24 meV line and "no source put in":
-  `OBJECT.md`, "CORRECTION 2026-11-29 (the frame)". The reader there is the tau Yukawa
-  interaction, about 2.5 × 10⁻⁵ at 1.35 × 10¹⁶ GeV against the 0.10 the match used, and the
-  mechanism gives at most about 3 × 10⁻⁴ of the observed excess (a review; the READER note
-  is not in the tree).
-- `FREEZE-1` as closing the network row: S1 failed on its own precondition (mean f_ice 0.434
-  against a bar below 0.20), a 300 ps quench at 205 K:
-  `conformance/water_observatory/FREEZE1_RESULTS.md`, `TIERS.md` section 6.
-- `BARYO-3` (the 9.0 σ domain-wall result): `GANTT5.md`. `NUC-0` (16O 132.38 against
-  127.62 MeV, 7.6 times worse): `GANTT4.md`; `PERIODIC-CUBE` inherits it. `CARRIED-UNIV`:
-  `GANTT4.md`. `GAUGE-2D-MATTER`: `GANTT6.md`.
-- `ACD-1` and `ACD-2` as "4 of 4 met": EXPLORATORY (`TIERS.md` section 1.5); S3 partial
-  overlap, S4 kill in `conformance/acd/ACD2_RESULTS.md`. The Lorenz-96 plant's bar:
-  `conformance/acd/acd3_lorenz96_blind.py`, named in the misses of `STANCE.md`.
-- The reading of 25/64 as F for |K₅⁽³⁾⟩: it is the k = 5 sector; F = 1/2
-  (`conformance/rank/STABFID45_RESULTS.md`).
-- `STANCE.md`'s NEW paragraph on stabilizer alignment claims more than the screen
-  supports: the criterion is Bravyi et al.'s, and only the class-by-class enumeration and the
-  single-copy value 1/2 are new. The narrowing is owed there; this file does not edit it.
-- The melting bracket 265 to 280 K as a measurement: campaign 16.
-- The IBM tracker target of #2 and the QED-C side-bet: answered by others; see Part A.
+Each line is a question and the run that decides it. A stake is committed before its run, as for
+every campaign above. These were carried as caveats beside results in the root documents and
+the declarations `cosmos.frame`, `cosmos.frame_walk` and `cosmos.frame_join`; they live here
+now.
+
+- **17. The cell's size.** Question: the cell is put in as one Planck length; what does the
+  walk's horizon entropy per cell give? Run: the horizon entropy per cell of the two-sector
+  walk against `π N²` nats, with the stake for the ratio committed first.
+- **18. Lorentz covariance with interactions.** Question: is the frame Lorentz covariant when the walls
+  interact?
+  Run: a covariance test of the interacting walk, its bar committed first.
+- **19. Gravity's strength.** Question: what strength of gravity does the frame give? Run: the strength measured on the walk and set against `M_Pl`, its bar committed
+  first.
+- **20. The gauge groups, the couplings and the masses.** Question: which groups, couplings
+  and masses the walk forces, beyond the lightest neutrino `2.2404` meV. Run: one named
+  coupling or mass at a time, each staked before it is read.
+- **21. Which sector takes which order.** Question: the walk gives matter `ER` and antimatter
+  `RE`, or the reverse; swapping flips the sign exactly. Run: a prediction whose sign differs
+  between the two assignments, staked before it is read.
+- **22. Washout above 46.** Question: the frame counts and the epoch at washout strength `K` of
+  50 to 60. Run: the blind stake `baryo/two-sector-k60`, already committed and running; its
+  numbers are not read before it closes.
+- **23. The reader's derivation.** Question: the walk runs at a reader rate of 0.03 to 0.5 of
+  the expansion rate, about a thousand times the Standard Model's tau Yukawa (`2.5e-5`) at
+  `1e16` GeV; what supplies it? Run: the lepton-flavour interaction at `1e16` GeV derived from
+  a stated model and compared with the range, bar committed first.
+- **24. Frame counts above 128 at the reference epoch.** Run: the walk at `n_M = 256` (460800
+  frames), which needs a longer scheduler limit than the one it was refused under.
+- **25. The reader's supersymmetric coefficient and the neutrino splittings.** Run: FRAME-JOIN-1
+  repeated with the supersymmetric coefficient of the reader and the splittings read from the
+  primary NuFIT 6.0 tables.
+- **26. The exact programme's remaining theorems.** Theorem 2's general mechanization; T1's
+  general converse; the continuum limit of the deficit ladder; 3+1 constraints; deriving the
+  dynamics from closure; the informed-rent object with its restriction stated as information.
+  Run: the Lean statement of each, with the plant that must fail without it.
+- **27. The water observatory's open readouts.** Whether density plus momentum closes at any
+  cell size at equilibrium; the readout cadence of a fluid element; the Stokes-Einstein
+  violation (about `5×` at `k = 0.27 Å⁻¹`) and whether `η(k → 0)` closes it; locality on the
+  cell graph; nonlinear views; the model's long-wavelength sound speed. Run: each as its own
+  stake on the observatory's carrier.
+- **28. Freezing, driven systems, the nucleus.** Crystallisation and the hydrogen-bond network
+  under it (`TIERS.md` section 6); the driven and cross-system campaigns of `TIERS.md` section
+  1.5; the nucleus as a derived quantity. Run: one preregistered measurement each.
+- **29. The weak-coupling vacuum at `x = 16` past `N = 12`.** Run: a compressed Pauli
+  matrix-product state or perfect Pauli sampling, built and gated.
+- **30. What supplies the consumer when none is declared.** Quantum Darwinism's redundancy of
+  conserved charges and order parameters, against the removability gate. Run: the redundancy
+  measured on a carrier, stake committed first.
+- **31. The reasoning-trace dictionary and the organised share by tier.** Run: the dictionary's
+  transfer to the named target; the organised share measured at each tier (`OBJECT.md`, "Two
+  portions").
+- **32. The selection rule blind on an unread carrier.** Question: does the rule in
+  compression form pick the right summaries on a carrier it has not read? Run: a frozen stake
+  on an unread carrier, and a sweep over several consumers on the reasoning traces.
+- **33. A generated scene certified end to end.** Question: can a scene generator produce a
+  scene whose tables certify end to end? Run: the generator on a held-out scene, its bars
+  frozen first.

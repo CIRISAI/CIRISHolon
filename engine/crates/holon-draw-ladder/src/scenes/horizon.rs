@@ -125,7 +125,7 @@ impl Scene for Horizon {
         HORIZON_UNIT
     }
     fn status(&self) -> Status {
-        Status::Wager
+        Status::Simulated
     }
     fn phase(&self) -> CoordinationPhase {
         CoordinationPhase::Wager

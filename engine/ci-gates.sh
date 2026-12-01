@@ -988,4 +988,16 @@ if command -v node >/dev/null 2>&1 && [ -f ../docs/ladder/holon_draw_ladder.wasm
          no "ladder artifact runs (story sentences, counts and fine print agree with the engine)"; }
 fi
 
+# The end pages under docs/ladder/ cite the SHA-256 of the frame
+# declarations, their numbers and their links; end_smoke.mjs reads them against the registry and
+# the tree, so a page cannot drift from a declaration without this gate failing.
+if command -v node >/dev/null 2>&1; then
+  node ../docs/ladder/end_smoke.mjs >/dev/null 2>&1 \
+    && ok "end pages: every declaration digest, number and link on them resolves" \
+    || { node ../docs/ladder/end_smoke.mjs 2>&1 | sed 's/^/    /'; \
+         no "end pages: every declaration digest, number and link on them resolves"; }
+else
+  no "end pages gate needs node, which is not on PATH (NOT skipped)"
+fi
+
 exit $fail

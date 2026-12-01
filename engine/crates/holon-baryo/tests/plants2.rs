@@ -100,9 +100,9 @@ fn t5_curve(p: f64, k: f64) -> &'static t5::CurveRow {
 /// The three plants against T5's numbers at its curve p = 0.3, K = 30 (carrier; sectors as
 /// above). Each must make the comparison FAIL (P-E01, P-WUP) or come out VOID (P-COARSE), and
 /// the comparison is the one the staked group makes: Tr(0), Tr(1e7) to T-TRACE and 61 values
-/// of f to T-F. Counts printed. Staked: not to be run before the freeze.
+/// of f to T-F. Counts printed. Staked before the run; read at run 2: REPRODUCED.
 #[test]
-#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
+#[ignore = "staked reproduction: read at BARYO-REPRO-0 run 2, REPRODUCED (conformance/baryo/BARYO_REPRO0_RESULTS.md); run by name with --ignored in a release build"]
 fn staked_comparison_plants_are_seen() {
     let c: &t5::CurveRow = t5_curve(0.3, 30.0);
     let mut base: Model = density(c.k, c.p, 0.0);

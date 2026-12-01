@@ -211,11 +211,9 @@ impl Scene for Horizon {
             }
             patches.push(m);
         }
-        let mut out = vec![{
-            let mut t = tile(0x5300_0100, 10, patches);
-            t.version = 1 + lit as u64;
-            t
-        }];
+        // every tile carries version 1, the version the ladder draws: the renderer skips any other
+        // as stale, so a counter here hid the whole horizon
+        let mut out = vec![tile(0x5300_0100, 10, patches)];
         // the horizon now, inside the final one
         let mut inner = Instance::new(Kind::Sphere, [0.0; 3], [r * (n / nf) as f32, 0.0, 0.0]).colour([AMBER[0], AMBER[1], AMBER[2], 80]).tagged(INNER_TAG);
         inner.variant = MATERIAL_GLOW;
@@ -239,8 +237,7 @@ impl Scene for Horizon {
             marks.push(Instance::new(Kind::Quad, [x0 + now_dec as f32 * d, y, 0.0], [0.1, 1.1, 0.0]).colour(fade(AMBER)).tagged(MARK_NOW_TAG));
             marks.push(Instance::new(Kind::Quad, [x0 + (hi - lo) as f32 * d, y, 0.0], [0.1, 1.1, 0.0]).colour(fade(PAPER)).tagged(MARK_END_TAG));
         }
-        let mut t = faded(tile(0x5300_0200, 11, marks), 1.0);
-        t.version = 1 + (self.t / self.far * 1.0e6) as u64 + (k * 1.0e3) as u64 * 2_000_000;
+        let t = faded(tile(0x5300_0200, 11, marks), 1.0);
         out.push(t);
         out
     }

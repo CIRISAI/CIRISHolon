@@ -21,6 +21,11 @@
       #end a, #end button { font: 600 15px sans-serif; color: #ede9df; background: #236957; border: 0; border-radius: 8px; padding: 10px 16px; min-height: 44px; box-sizing: border-box; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; }
       #end button { background: #2c3833; }
       #end a:focus-visible, #end button:focus-visible { outline: 3px solid #d49a36; outline-offset: 2px; }
+      #tour { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: rgba(23,32,29,.9); border: 1px solid rgba(112,166,142,.45); border-radius: 999px; color: #ede9df; font: 13px sans-serif; z-index: 5; overflow: hidden; }
+      #tour button { font: 600 15px sans-serif; color: #ede9df; background: #2c3833; border: 0; border-radius: 999px; min-width: 44px; min-height: 44px; cursor: pointer; }
+      #tour button:focus-visible { outline: 3px solid #d49a36; outline-offset: 2px; }
+      #tour-badge { color: #70a68e; font-weight: 700; padding: 0 6px; white-space: nowrap; }
+      #tour-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: #d49a36; }
       #err { position: fixed; inset: 0; display: none; place-items: center; padding: 24px; color: #ede9df; font: 14px sans-serif; text-align: center; }
     </style>
   </head>
@@ -35,6 +40,13 @@
         <button id="end-again" type="button"></button>
       </div>
     </section>
+    <nav id="tour" aria-label="The story, scene by scene">
+      <button id="tour-prev" type="button" aria-label="Previous scene">‹</button>
+      <span id="tour-badge" aria-live="polite"></span>
+      <button id="tour-play" type="button" aria-label="Pause the story">❚❚</button>
+      <button id="tour-next" type="button" aria-label="Next scene">›</button>
+      <div id="tour-bar"></div>
+    </nav>
     <details id="numbers"><summary>the numbers, in full</summary><table id="numbers-table"></table></details>
     <script type="module">
       import { createDrawer } from "./draw.js";
@@ -189,11 +201,51 @@
         again.addEventListener("click", () => { const h = home(0); target = w.hl_clamp_z(h.z); view.yaw = h.yaw; view.pitch = h.pitch; w.hl_pan_reset(); });
         window.holonEndUpdate = () => { const on = w.hl_story_at() === 12 && view.z >= 24.3; endEl.classList.toggle("on", on); };
       }
+      // THE TOUR: the story plays itself, a scene at a time, from the engine's homes. Each scene is
+      // held long enough to read, then the view travels to the next one. Prev and next step; any
+      // wheel, drag or key of the reader's own pauses it, and play resumes from the scene on screen.
+      const tour = { i: Math.max(0, sceneAt(Number(q.get("scene") || 1))), t: 0, playing: !q.get("z"), aim: null };
+      const HOLD = 22; // seconds a scene is held
+      const tourEl = { badge: document.getElementById("tour-badge"), play: document.getElementById("tour-play"), bar: document.getElementById("tour-bar") };
+      const tourGo = (i) => {
+        tour.i = Math.max(0, Math.min(w.hl_story_len() - 1, i)); tour.t = 0;
+        const h = home(tour.i); target = w.hl_clamp_z(h.z); tour.aim = h; w.hl_pan_reset();
+      };
+      const tourShow = () => {
+        tourEl.badge.textContent = (tour.i + 1) + " / " + w.hl_story_len();
+        tourEl.play.textContent = tour.playing ? "❚❚" : "▶";
+        tourEl.play.setAttribute("aria-label", tour.playing ? "Pause the story" : "Play the story");
+        tourEl.bar.style.width = (tour.playing ? Math.min(1, tour.t / HOLD) * 100 : 0) + "%";
+      };
+      const tourPause = () => { if (tour.playing) { tour.playing = false; tour.aim = null; tourShow(); } };
+      document.getElementById("tour-prev").addEventListener("click", () => { tourGo(tour.i - 1); tourShow(); });
+      document.getElementById("tour-next").addEventListener("click", () => { tourGo(tour.i + 1); tourShow(); });
+      tourEl.play.addEventListener("click", () => {
+        tour.playing = !tour.playing;
+        if (tour.playing) { const at = sceneAt(w.hl_story_at()); tourGo(at >= 0 ? at : tour.i); } else tour.aim = null;
+        tourShow();
+      });
+      canvas.addEventListener("wheel", tourPause, { passive: true });
+      canvas.addEventListener("pointerdown", (e) => { const tag = w.hl_pick(...dev(e)); if (!(tag >= STORY && tag < STORY + 0x1000000)) tourPause(); });
+      addEventListener("keydown", (e) => { if (!["Tab", "Enter", " "].includes(e.key)) tourPause(); });
+      document.getElementById("end-again").addEventListener("click", () => { tour.playing = true; tourGo(0); tourShow(); });
+      const tourStep = (dt) => {
+        if (tour.aim) { // turn toward the scene's own angle while the zoom travels
+          const k = Math.min(1, dt * 2);
+          view.yaw += (tour.aim.yaw - view.yaw) * k; view.pitch += (tour.aim.pitch - view.pitch) * k;
+          if (Math.abs(tour.aim.yaw - view.yaw) < 1e-3 && Math.abs(tour.aim.pitch - view.pitch) < 1e-3 && Math.abs(target - view.z) < 1e-3) tour.aim = null;
+        }
+        if (!tour.playing) return;
+        if (Math.abs(target - view.z) < 1e-2) tour.t += dt; // the hold starts when the view arrives
+        if (tour.t >= HOLD) { if (tour.i < w.hl_story_len() - 1) tourGo(tour.i + 1); else tour.playing = false; }
+        tourShow();
+      };
+      tourShow();
       const batches = []; const pool = [];
       let last = performance.now(), first = true;
       function frame(now) {
         const dt = Math.min(0.1, (now - last) / 1000); last = now;
-        fly(dt);
+        fly(dt); tourStep(dt);
         { const d = (target - view.z) * Math.min(1, dt * 10); view.z += Math.sign(d) * Math.min(Math.abs(d), 12 * dt); } // ease toward the target, at most a dozen decades a second
         if (Math.abs(target - view.z) < 1e-4) view.z = target;
         const W = canvas.clientWidth * DPR | 0, H = canvas.clientHeight * DPR | 0;

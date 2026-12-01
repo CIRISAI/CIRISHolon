@@ -11,8 +11,11 @@
 //! shifted-force form (the energy and the force both go to zero at the cut), and a pair of
 //! molecules is taken whole or not at all by the distance between their oxygens.
 //!
-//! The state starts from the equilibrated slab in `data/water_slab.txt`, written by
-//! `examples/export_water.rs` with this same code; stepping from it needs no relaxation.
+//! The state starts from the equilibrated slab in `data/water_slab.txt` ([`WaterMd::slab`]),
+//! written by `examples/export_water_slab.rs` with this same code; stepping from it needs no
+//! relaxation. It is a small, cheap slab for a phone (144 molecules, 0.5 ms a step), where the
+//! engine's other waters ([`crate::mw_water`], the full [`crate::sim::Sim`]) are for campaigns.
+//! No `std::thread`: it builds for `wasm32-unknown-unknown`.
 
 /// Atomic masses (amu): oxygen, hydrogen, hydrogen.
 pub const MASS: [f64; 3] = [15.9994, 1.008, 1.008];
@@ -37,6 +40,8 @@ const R_MOL: f64 = RC + 2.0 * OH;
 /// A neighbour list holds every pair inside `R_MOL + SKIN`, and is rebuilt when an oxygen has
 /// moved half of `SKIN`.
 const SKIN: f64 = 1.6;
+/// A hydrogen bond: the hydrogen within this of the acceptor's oxygen (Å).
+pub const HBOND_REACH: f64 = 2.4;
 /// The time step (ps).
 pub const DT: f64 = 0.0025;
 /// Molecules a side across the slab and layers deep: 6 by 6 by 4 is 144 molecules in a box 18.6 Å
@@ -48,6 +53,9 @@ pub const DENSITY: f64 = 0.0334;
 pub fn spacing() -> f64 {
     (1.0 / DENSITY).cbrt()
 }
+
+/// The equilibrated slab this module starts the live water from.
+pub const SLAB: &str = include_str!("../data/water_slab.txt");
 
 /// A rigid-water slab: `n` molecules, three sites each (O, H, H, consecutive).
 #[derive(Clone)]
@@ -96,6 +104,11 @@ pub fn rotation(q: [f64; 4]) -> [[f64; 3]; 3] {
 }
 
 impl WaterMd {
+    /// The shipped equilibrated slab, ready to step.
+    pub fn slab() -> WaterMd {
+        WaterMd::from_text(SLAB).expect("data/water_slab.txt parses")
+    }
+
     /// A slab from sites and site velocities (each molecule's three consecutive), the sites
     /// projected back onto the rigid geometry.
     pub fn from_sites(side: f64, r: Vec<[f64; 3]>, v: Vec<[f64; 3]>, floor: f64, ceiling: f64) -> WaterMd {
@@ -247,6 +260,38 @@ impl WaterMd {
     /// The pairs of molecules the dynamics is looking at: oxygens within about 10 Å.
     pub fn pair_list(&self) -> &[(u32, u32)] {
         &self.pairs
+    }
+
+    /// The hydrogen bonds now: (donor molecule, its hydrogen 0 or 1, acceptor molecule), where
+    /// the hydrogen is within [`HBOND_REACH`] of the acceptor's oxygen and the O-H...O angle
+    /// is over 140 degrees (the common geometric criterion).
+    pub fn hydrogen_bonds(&self) -> Vec<(u32, u8, u32)> {
+        let mut out = Vec::new();
+        let cos_limit = (140.0f64).to_radians().cos();
+        for &(i, j) in &self.pairs {
+            let (i, j) = (i as usize, j as usize);
+            let o = self.min_image(sub(self.r[3 * j], self.r[3 * i]));
+            if dot(o, o) > 3.6 * 3.6 {
+                continue;
+            }
+            for (donor, acceptor, sign) in [(i, j, 1.0), (j, i, -1.0)] {
+                let v = [sign * o[0], sign * o[1], sign * o[2]];
+                for h in 0..2 {
+                    let hs = sub(self.r[3 * donor + 1 + h], self.r[3 * donor]);
+                    let to = sub(v, hs);
+                    let r2 = dot(to, to);
+                    if r2 >= HBOND_REACH * HBOND_REACH || r2 < 1.0 {
+                        continue;
+                    }
+                    // the angle at the hydrogen, between its own oxygen and the acceptor's
+                    let cos = -dot(hs, to) / (OH * r2.sqrt());
+                    if cos < cos_limit {
+                        out.push((donor as u32, h as u8, acceptor as u32));
+                    }
+                }
+            }
+        }
+        out
     }
 
     /// Forces and potential energy at the present sites.

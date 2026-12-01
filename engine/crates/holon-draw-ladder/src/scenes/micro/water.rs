@@ -1,6 +1,6 @@
 //! Liquid water as molecules, computed: the surface of the drop, a slab of rigid TIP3P molecules
-//! stepped by molecular dynamics ([`super::md`]) while it is on screen.
-use super::md::{self, WaterMd};
+//! stepped by molecular dynamics ([`holon_render::tip3p`]) while it is on screen.
+use holon_render::tip3p::{self as md, WaterMd};
 use super::*;
 use crate::view::{cells, View};
 use holon_draw::ladder::Status;
@@ -18,16 +18,10 @@ pub const R_H: f32 = 0.30;
 const R_BOND: f32 = 0.11;
 const SIDE: i32 = md::SIDE as i32;
 const LAYERS: i32 = md::LAYERS as i32;
-/// The slab the dynamics starts from: equilibrated by `examples/export_water.rs`.
-const START: &str = include_str!("../../../data/water_slab.txt");
 /// Dynamics time run for each second the scene is watched (ps), as steps of [`md::DT`], and the
 /// most steps taken in one drawn frame.
 pub const PS_PER_SECOND: f64 = 0.1;
 const MAX_STEPS: usize = 8;
-/// A hydrogen bond: the hydrogen is within this of the next oxygen (Å) and the O-H...O angle is
-/// over 140 degrees.
-pub const HBOND_REACH: f64 = 2.4;
-const HBOND_COS: f64 = -0.766_044_443_118_978;
 /// Molecules are dealt into tiles by distance from the point the zoom goes into, so that the
 /// allocator can draw each tile's balls on the backend's full mesh or its cheap one by what a
 /// pixel resolves THERE (the core prices a ball on the cheap mesh at its outline's shortfall,
@@ -110,7 +104,7 @@ impl Water {
     }
 
     pub fn new() -> Water {
-        let md = WaterMd::from_text(START).expect("data/water_slab.txt parses");
+        let md = WaterMd::slab();
         let side = md.side;
         let floor = tile(3, 0, vec![disc([0.0, 0.0, -20.0], 6000.0, shade(WATER, 1.05))]);
         let mut w = Water { mols: Vec::new(), bonds: Vec::new(), order: Vec::new(), floor, corner: [-0.5 * side; 2], blocks: vec![Vec::new(); (BLOCKS * BLOCKS) as usize], block_bonds: vec![Vec::new(); (BLOCKS * BLOCKS) as usize], seen: false, owed: 0.0, md };
@@ -155,35 +149,16 @@ impl Water {
         let near = |m: &Mol| dot(m.o, m.o);
         let mols = &self.mols;
         self.order.sort_by(|&x, &y| near(&mols[x]).total_cmp(&near(&mols[y])));
-        // hydrogen bonds, among the pairs the dynamics already lists
+        // hydrogen bonds, from the dynamics' own geometry, drawn from the donor's hydrogen to the
+        // acceptor's oxygen at its nearest image
         self.bonds.clear();
-        for &(i, j) in md.pair_list() {
-            let (i, j) = (i as usize, j as usize);
-            let d = mols[i].o;
-            let e = mols[j].o;
-            let mut v = [e[0] - d[0], e[1] - d[1], e[2] - d[2]];
-            v[0] -= l as f32 * (v[0] / l as f32).round();
-            v[1] -= l as f32 * (v[1] / l as f32).round();
-            if dot(v, v) > 3.6 * 3.6 {
-                continue;
-            }
-            for (donor, acceptor, sign) in [(i, j, 1.0f32), (j, i, -1.0)] {
-                let v = [sign * v[0], sign * v[1], sign * v[2]];
-                for (h, rel) in [mols[donor].h1, mols[donor].h2].into_iter().enumerate() {
-                    // from the hydrogen to the acceptor's oxygen; from the hydrogen to its own oxygen is -rel
-                    let to = [v[0] - rel[0], v[1] - rel[1], v[2] - rel[2]];
-                    let r2 = dot(to, to) as f64;
-                    if r2 >= HBOND_REACH * HBOND_REACH || r2 < 1.0 {
-                        continue;
-                    }
-                    let back = [-rel[0], -rel[1], -rel[2]];
-                    let cos = dot(back, to) as f64 / (OH as f64 * r2.sqrt());
-                    if cos < HBOND_COS {
-                        self.bonds.push(Bond { mol: donor as u32, h: h as u8, to });
-                    }
-                }
-                let _ = acceptor;
-            }
+        for (donor, h, acceptor) in md.hydrogen_bonds() {
+            let (d, a) = (&mols[donor as usize], &mols[acceptor as usize]);
+            let hs = if h == 0 { d.h1 } else { d.h2 };
+            let mut to = [a.o[0] - d.o[0] - hs[0], a.o[1] - d.o[1] - hs[1], a.o[2] - d.o[2] - hs[2]];
+            to[0] -= l as f32 * (to[0] / l as f32).round();
+            to[1] -= l as f32 * (to[1] / l as f32).round();
+            self.bonds.push(Bond { mol: donor, h, to });
         }
         // the box in blocks
         let side = l;
@@ -336,7 +311,7 @@ impl Scene for Water {
         Status::Simulated
     }
     fn source(&self) -> &'static str {
-        "Computed as you watch by this crate's own molecular dynamics (micro/md.rs): 144 rigid TIP3P molecules (Jorgensen and others, 1983: O-H 0.9572 Å, H-O-H 104.52°, charges -0.834 and +0.417, a Lennard-Jones centre on the oxygen), stepped at 2.5 fs by leapfrog with SHAKE holding the bonds, every pair force shifted to zero at 6 Å, a Berendsen bath at 300 K, in a box 1.86 nm across, periodic across and walled below and above. It starts from the slab this same code equilibrated for 25 ps (data/water_slab.txt, written by examples/export_water.rs) and runs 0.1 ps for every second watched. The box starts at the liquid's 33.4 molecules per nm³ across (3.1 Å a molecule) and settles in depth; it is repeated over all the view shows, so its copies move together. Pale lines are hydrogen bonds (hydrogen within 2.4 Å of an oxygen, angle over 140°), found every frame. Atoms are drawn as balls of 0.5 and 0.3 Å. Exact in that model, not a prediction of experiment."
+        "Computed as you watch by the engine's own molecular dynamics (holon-render's tip3p module): 144 rigid TIP3P molecules (Jorgensen and others, 1983: O-H 0.9572 Å, H-O-H 104.52°, charges -0.834 and +0.417, a Lennard-Jones centre on the oxygen), stepped at 2.5 fs by leapfrog with SHAKE holding the bonds, every pair force shifted to zero at 6 Å, a Berendsen bath at 300 K, in a box 1.86 nm across, periodic across and walled below and above. It starts from the slab this same code equilibrated for 25 ps (holon-render/data/water_slab.txt, written by holon-render's examples/export_water_slab.rs) and runs 0.1 ps for every second watched. The box starts at the liquid's 33.4 molecules per nm³ across (3.1 Å a molecule) and settles in depth; it is repeated over all the view shows, so its copies move together. Pale lines are hydrogen bonds (hydrogen within 2.4 Å of an oxygen, angle over 140°), found every frame. Atoms are drawn as balls of 0.5 and 0.3 Å. Exact in that model, not a prediction of experiment."
     }
     fn span(&self) -> (f64, f64) {
         (-9.0 - VIEW_DECADES, -7.5 - VIEW_DECADES)

@@ -24,7 +24,6 @@
 use crate::Scene;
 use holon_draw::{Instance, Kind, Tile, PARAMS_NEUTRAL};
 
-pub mod md;
 mod atoms;
 mod drop;
 mod ground;

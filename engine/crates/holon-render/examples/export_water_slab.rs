@@ -3,8 +3,8 @@
 //! quenched under a strong bath, then 20 ps at 2.5 fs under a 0.5 ps bath at 300 K, with the
 //! molecule whose hydrogen stands highest put first and that hydrogen put first in it.
 //!
-//! `cargo run --release -p holon-draw-ladder --example export_water`
-use holon_draw_ladder::scenes::micro::md::{WaterMd, ACCEL, MASS};
+//! `cargo run --release -p holon-render --example export_water_slab`
+use holon_render::tip3p::{WaterMd, ACCEL, MASS};
 
 fn main() {
     let mut w = WaterMd::lattice(0x7761_7465_7231);
@@ -29,7 +29,7 @@ fn main() {
         w.v.swap(k, 3 * top.0 + k);
     }
     let _ = (ACCEL, MASS);
-    let header = format!("TIP3P slab, {} molecules, box {:.4} A across, rigid (SHAKE), 2.5 fs, shifted force at 6 A, 300 K bath tau 0.5 ps; 6 ps of quench and 25 ps of equilibration from a seeded lattice (examples/export_water.rs); T {:.1} K", w.n, w.side, w.temperature());
+    let header = format!("TIP3P slab, {} molecules, box {:.4} A across, rigid (SHAKE), 2.5 fs, shifted force at 6 A, 300 K bath tau 0.5 ps; 6 ps of quench and 25 ps of equilibration from a seeded lattice (examples/export_water_slab.rs); T {:.1} K", w.n, w.side, w.temperature());
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/data/water_slab.txt");
     std::fs::write(path, w.to_text(&header)).unwrap();
     eprintln!("wrote {path}: T {:.1} K", w.temperature());

@@ -1,6 +1,7 @@
 //! A drop of water on the paving, then its surface: the specks afloat on it diffuse by
 //! Brownian motion while it is on screen.
 use super::*;
+use ciris_sim_core::ambient::{brownian_step, fold, stokes_einstein, Stream};
 use holon_draw::ladder::Status;
 
 /// Micrometres.
@@ -8,14 +9,13 @@ pub const UNIT: i32 = -6;
 /// The water's temperature (K) and viscosity (Pa s) at 20 degrees: what a speck swims in.
 pub const KELVIN: f64 = 293.15;
 pub const VISCOSITY: f64 = 1.002e-3;
-const K_B: f64 = 1.380_649e-23;
 /// The most one step of the dynamics may be (s); a longer frame is taken as this.
 const MAX_STEP: f64 = 0.1;
 
 pub struct Drop {
     tiles: Vec<Tile>,
     specks: Vec<Speck>,
-    rng: Rng,
+    rng: Stream,
     /// Set by `tiles`, cleared by `advance`: the specks move only while they are on screen.
     seen: bool,
 }
@@ -34,7 +34,7 @@ struct Speck {
 impl Speck {
     /// Its diffusion coefficient in a liquid of viscosity `eta` (Stokes and Einstein): µm² per second.
     fn diffusion(&self) -> f64 {
-        K_B * KELVIN / (6.0 * std::f64::consts::PI * VISCOSITY * self.radius * 1e-6) * 1e12
+        stokes_einstein(KELVIN, VISCOSITY, self.radius * 1e-6) * 1e12
     }
     fn mark(&self) -> Instance {
         let rho = self.x.hypot(self.y);
@@ -46,13 +46,6 @@ impl Speck {
 fn sag(rho: f64) -> f64 {
     let r = DROP_RADIUS_M * 1e6;
     r - (r * r - rho * rho).max(0.0).sqrt()
-}
-
-/// `x` folded into [lo, hi] as a wall at each end reflects it, however far it has run.
-fn fold(x: f64, lo: f64, hi: f64) -> f64 {
-    let w = hi - lo;
-    let u = (x - lo).rem_euclid(2.0 * w);
-    lo + if u > w { 2.0 * w - u } else { u }
 }
 
 impl Drop {
@@ -127,23 +120,17 @@ impl Drop {
             }
             d *= 1.45;
         }
-        Drop { tiles: vec![tile(1, 0, base)], specks, rng: Rng::new(0x62_726f_776e), seen: false }
-    }
-
-    /// A standard normal from the drop's own stream (Box-Muller).
-    fn normal(&mut self) -> f64 {
-        let (a, b) = ((self.rng.f() as f64).max(1e-12), self.rng.f() as f64);
-        (-2.0 * a.ln()).sqrt() * (std::f64::consts::TAU * b).cos()
+        Drop { tiles: vec![tile(1, 0, base)], specks, rng: Stream(0x62_726f_776e), seen: false }
     }
 
     /// Diffuse every speck for `dt` seconds: each coordinate takes a normal step of variance
     /// 2 D dt, and a speck that leaves its ring is reflected back into it.
     pub fn diffuse(&mut self, dt: f64) {
         for i in 0..self.specks.len() {
-            let sigma = (2.0 * self.specks[i].diffusion() * dt).sqrt();
-            let (gx, gy) = (self.normal(), self.normal());
+            let d = self.specks[i].diffusion();
+            let step = brownian_step(d, dt, &mut self.rng);
             let s = &mut self.specks[i];
-            let (x, y) = (s.x + sigma * gx, s.y + sigma * gy);
+            let (x, y) = (s.x + step[0], s.y + step[1]);
             let rho = x.hypot(y).max(1e-12);
             let folded = fold(rho, s.lo, s.hi);
             (s.x, s.y) = (x * folded / rho, y * folded / rho);
@@ -171,7 +158,7 @@ impl Scene for Drop {
         crate::CoordinationPhase::PhaseII
     }
     fn source(&self) -> &'static str {
-        "The specks afloat on the drop (1 nm to 24 µm across, a large molecule to a pollen grain) are computed as you watch: each takes the random steps of Brownian motion, with the diffusion coefficient Stokes and Einstein give for its size in water at 20 °C (kT over 6 pi, viscosity 1.002 mPa s, radius), kept in its own ring of the surface so that something of known size is always in view; those under about 0.3 µm cross their ring within a frame, and so flicker, and those over 5 µm move about a pixel in a second. Their sizes, rings and starting places are drawn from a seed. The rest is a picture at true size: a dew drop 2 mm across on the paving, whose surface is smooth at every scale down to the molecules, and the grit. A drop that size takes about an hour to dry in still air, so nothing about it moves in a few seconds."
+        "The specks afloat on the drop (1 nm to 24 µm across, a large molecule to a pollen grain) are computed as you watch: each takes the random steps of Brownian motion, by the engine's ambient module (ciris-sim-core), with the diffusion coefficient Stokes and Einstein give for its size in water at 20 °C (kT over 6 pi, viscosity 1.002 mPa s, radius), kept in its own ring of the surface so that something of known size is always in view; those under about 0.3 µm cross their ring within a frame, and so flicker, and those over 5 µm move about a pixel in a second. Their sizes, rings and starting places are drawn from a seed. The rest is a picture at true size: a dew drop 2 mm across on the paving, whose surface is smooth at every scale down to the molecules, and the grit. A drop that size takes about an hour to dry in still air, so nothing about it moves in a few seconds."
     }
     fn span(&self) -> (f64, f64) {
         (-7.5 - VIEW_DECADES, -2.0 - VIEW_DECADES)

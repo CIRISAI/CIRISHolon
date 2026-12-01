@@ -13,9 +13,9 @@
 | `ladder.baryon` | below the nucleus: a baryon on a chain | simulated | rung | computed | ladder.sea (shared_edge) | picture: holon_draw (1 px) | none | holds | `d5713843271c6fc7…` |
 | `ladder.cosmic_web` | the cosmic web | illustration | rung | generated | ladder.local_group (shared_edge) | picture: holon_draw (1 px) | none | holds | `f0c465f9a15d8dc1…` |
 | `ladder.counted_gap` | the counted gap | simulated | rung | computed | ladder.one_cell (shared_edge) | picture: holon_draw (1 px) | none | holds | `340286ea4f4f65bd…` |
-| `ladder.drop` | a drop of water | simulated | rung | computed | ladder.water (shared_edge) | picture: holon_draw (1 px) | none | holds | `61350b724682431d…` |
+| `ladder.drop` | a drop of water | simulated | rung | computed | ladder.water (shared_edge) | picture: holon_draw (1 px) | none | holds | `fdd58fe42bb39277…` |
 | `ladder.earth_moon` | the Earth and the Moon | catalogue | input | computed | ladder.ground (context) | picture: holon_draw (1 px) | none | holds | `a779a3793a4f004d…` |
-| `ladder.ground` | the ground underfoot | simulated | rung | computed | ladder.drop (shared_edge) | picture: holon_draw (1 px) | none | holds | `fdfdc3cdfbd201e7…` |
+| `ladder.ground` | the ground underfoot | simulated | rung | computed | ladder.drop (shared_edge) | picture: holon_draw (1 px) | none | holds | `88c7a16b94989f4a…` |
 | `ladder.horizon` | the horizon | simulated | rung | computed | ladder.cosmic_web (shared_edge) | picture: holon_draw (1 px) | none | holds | `409728afe91186a1…` |
 | `ladder.local_group` | the Local Group | illustration; parts: places catalogue | rung | generated | ladder.milky_way (shared_edge) | picture: holon_draw (1 px) | none | holds | `6b99434088892dc9…` |
 | `ladder.milky_way` | the Milky Way | illustration | rung | generated | ladder.neighbourhood (shared_edge) | picture: holon_draw (1 px) | none | holds | `9c42bdea8024e890…` |
@@ -24,7 +24,7 @@
 | `ladder.one_cell` | one cell, one frame | simulated | rung | computed | nothing | picture: holon_draw (1 px) | none | holds | `4c68f33227248508…` |
 | `ladder.sea` | the gauge vacuum: the sea | simulated | rung | computed | ladder.counted_gap (theory_change) | picture: holon_draw (1 px) | none | holds | `7a1e782473026ad2…` |
 | `ladder.solar_system` | the solar system | catalogue; parts: kuiper_belt illustration | input | computed | ladder.earth_moon (shared_edge) | picture: holon_draw (1 px) | none | holds | `3ff919de07e664ae…` |
-| `ladder.water` | liquid water, molecule by molecule | simulated | rung | computed | ladder.atoms (context) | picture: holon_draw (1 px) | none | holds | `33974efe100b39e2…` |
+| `ladder.water` | liquid water, molecule by molecule | simulated | rung | computed | ladder.atoms (context) | picture: holon_draw (1 px) | none | holds | `072c47fbec2908ea…` |
 | `qvm.bit_planes` | classical bit-planes | declared | recorded | declared | nothing | none | none | holds | `bd56306bfc867506…` |
 | `qvm.dense` | the dense statevector | declared | recorded | declared | nothing | none | none | holds | `eb96444885ba8321…` |
 | `qvm.dispatch` | the dispatch | measured | recorded | measured | qvm.bit_planes (context), qvm.tableau (context), qvm.rank_sum (context), qvm.mps (context), qvm.dense (context) | none | none | holds | `7f75858157308630…` |

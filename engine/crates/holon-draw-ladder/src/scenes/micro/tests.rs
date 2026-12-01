@@ -212,84 +212,6 @@ fn water_is_rigid_molecules_at_the_liquids_density() {
 }
 
 #[test]
-fn water_is_a_liquid_that_the_dynamics_holds_to_its_model() {
-    use md::{WaterMd, ACCEL, DT, K_B};
-    let text = include_str!("../../../data/water_slab.txt");
-    // constant energy: the potential at a step plus the kinetic energy of the velocity averaged
-    // over the half steps either side of it. It stays within 5% of the kinetic energy over 5 ps
-    // (2500 steps; the wander is the 2.5 fs step's noise), and its mean over the last half ps is within 0.3% of its mean over the first
-    let mut w = WaterMd::from_text(text).unwrap();
-    w.bath = None;
-    let kinetic = |a: &[[f64; 3]], b: &[[f64; 3]]| -> f64 {
-        a.iter().zip(b).enumerate().map(|(s, (p, q))| 0.5 * md::MASS[s % 3] * (((p[0] + q[0]) / 2.0).powi(2) + ((p[1] + q[1]) / 2.0).powi(2) + ((p[2] + q[2]) / 2.0).powi(2)) / ACCEL).sum()
-    };
-    let mut trace = Vec::new();
-    for _ in 0..2500 {
-        let before = w.v.clone();
-        w.step(DT);
-        trace.push(w.epot + kinetic(&before, &w.v));
-    }
-    let ke = w.ekin();
-    let (first, last) = (trace[..250].iter().sum::<f64>() / 250.0, trace[2250..].iter().sum::<f64>() / 250.0);
-    let wander = trace.iter().map(|e| (e - first).abs()).fold(0.0, f64::max);
-    assert!(wander < 0.05 * ke, "energy moved {wander} kJ/mol against {ke} of kinetic energy");
-    assert!((last - first).abs() < 0.003 * ke, "energy drifted {} kJ/mol against {ke} of kinetic energy", last - first);
-    // and every bond held: the sites are the rigid molecule to 1e-6 relative
-    for m in 0..w.n {
-        let d = |a: usize, b: usize| {
-            let (p, q) = (w.r[3 * m + a], w.r[3 * m + b]);
-            ((p[0] - q[0]).powi(2) + (p[1] - q[1]).powi(2) + (p[2] - q[2]).powi(2)).sqrt()
-        };
-        assert!((d(0, 1) - md::OH).abs() < 1e-6 && (d(0, 2) - md::OH).abs() < 1e-6, "{m}");
-    }
-    // the bath holds 300 K: the mean over 5 ps at 2.5 fs, from the slab as shipped
-    let mut w = WaterMd::from_text(text).unwrap();
-    let (mut t, mut oo_peak, mut hb) = (0.0, vec![0u32; 80], 0.0);
-    for k in 0..2000 {
-        w.step(DT);
-        t += w.temperature() / 2000.0;
-        if k % 20 == 19 {
-            // the oxygen-oxygen distances inside the slab's bulk (3.5 Å below the top and deeper by 6 Å)
-            let top = (0..w.n).map(|m| w.r[3 * m][2]).fold(f64::MIN, f64::max);
-            let bulk: Vec<usize> = (0..w.n).filter(|&m| w.r[3 * m][2] < top - 4.0 && w.r[3 * m][2] > top - 9.0).collect();
-            for &i in &bulk {
-                for j in 0..w.n {
-                    if i == j {
-                        continue;
-                    }
-                    let mut d = [w.r[3 * i][0] - w.r[3 * j][0], w.r[3 * i][1] - w.r[3 * j][1], w.r[3 * i][2] - w.r[3 * j][2]];
-                    d[0] -= w.side * (d[0] / w.side).round();
-                    d[1] -= w.side * (d[1] / w.side).round();
-                    let r = (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]).sqrt();
-                    if r < 4.0 {
-                        oo_peak[(r / 0.05) as usize] += 1;
-                    }
-                    // a hydrogen bond from i's hydrogens to j's oxygen
-                    for h in 1..3 {
-                        let mut v = [w.r[3 * j][0] - w.r[3 * i + h][0], w.r[3 * j][1] - w.r[3 * i + h][1], w.r[3 * j][2] - w.r[3 * i + h][2]];
-                        v[0] -= w.side * (v[0] / w.side).round();
-                        v[1] -= w.side * (v[1] / w.side).round();
-                        let rv = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
-                        let b = [w.r[3 * i][0] - w.r[3 * i + h][0], w.r[3 * i][1] - w.r[3 * i + h][1], w.r[3 * i][2] - w.r[3 * i + h][2]];
-                        let cos = (v[0] * b[0] + v[1] * b[1] + v[2] * b[2]) / (rv * md::OH);
-                        if rv < 2.4 && cos < -0.766 {
-                            hb += 1.0 / (bulk.len() as f64 * 100.0);
-                        }
-                    }
-                }
-            }
-        }
-    }
-    assert!((t - 300.0).abs() < 8.0, "mean temperature {t}");
-    // the first peak of the oxygen-oxygen distribution is at 2.6 to 2.95 Å (TIP3P: 2.77), and
-    // the molecules in the bulk each give about 3 hydrogen bonds, one on each side of a pair (1.5 donated)
-    let peak = oo_peak.iter().enumerate().max_by_key(|(_, &c)| c).unwrap().0 as f64 * 0.05 + 0.025;
-    assert!((2.6..2.95).contains(&peak), "first peak at {peak} Å");
-    assert!((1.2..2.2).contains(&hb), "{hb} hydrogen bonds donated per molecule");
-    let _ = (ACCEL, K_B);
-}
-
-#[test]
 fn water_changes_at_every_half_second_of_a_twenty_second_hold() {
     // the picture at three views (the balls, the near copies, the far copies), every half second
     // of twenty: each differs from the one before it, in positions and in the bonds drawn
@@ -689,47 +611,6 @@ fn the_drop_changes_at_every_half_second_of_a_twenty_second_hold() {
         assert!(moved >= 6, "{moved} marks moved two pixels in the half second to {}", 0.5 * k as f64);
         last = now;
     }
-}
-
-#[test]
-fn a_blade_is_a_cantilever_spring_and_the_wind_is_a_turbulent_field() {
-    // a 7 cm blade of this leaf rings at 5 Hz (grass blades are 2 to 15 Hz)
-    let f = ground::blade_hz(7.0);
-    assert!((f - 5.04).abs() < 0.1, "{f} Hz");
-    assert!(ground::blade_hz(4.0) > 14.0 && ground::blade_hz(10.0) < 2.6);
-    // a step of the target: the spring overshoots by exp(-pi zeta / sqrt(1 - zeta^2)) = 62% for zeta 0.15,
-    // rings at its damped frequency, and settles on the target
-    let omega = 2.0 * std::f32::consts::PI * 5.0;
-    let (mut s, mut peak, mut peak_at) = ([0.0f32; 4], 0.0f32, 0.0f32);
-    for k in 1..=4800 {
-        ground::spring(omega, &mut s, [1.0, 0.0], 1.0 / 240.0);
-        if s[0] > peak {
-            (peak, peak_at) = (s[0], k as f32 / 240.0);
-        }
-    }
-    assert!((peak - 1.0 - 0.621).abs() < 0.03, "peak {peak}");
-    let damped = omega * (1.0f32 - 0.15 * 0.15).sqrt();
-    assert!((peak_at - std::f32::consts::PI / damped).abs() < 0.01, "peak at {peak_at} s");
-    assert!((s[0] - 1.0).abs() < 1e-3 && s[1].abs() < 1e-6, "settles at {:?}", s);
-    // the wind: along the mean it averages 1.5 m/s and has a turbulence intensity of 45% (the gusts' standard deviation)
-    let w = ground::Wind::new();
-    let n = 16000;
-    let along: Vec<f64> = (0..n)
-        .map(|k| {
-            let u = w.at(100.0, -40.0, 0.5 * k as f64);
-            let (c, s) = (20f64.to_radians().cos(), 20f64.to_radians().sin());
-            u[0] * c + u[1] * s
-        })
-        .collect();
-    let mean = along.iter().sum::<f64>() / n as f64;
-    let sd = (along.iter().map(|u| (u - mean).powi(2)).sum::<f64>() / n as f64).sqrt();
-    assert!((mean - 1.5).abs() < 0.12, "mean {mean}");
-    assert!((sd / 1.5 - 0.45).abs() < 0.08, "intensity {}", sd / 1.5);
-    // and it is a FIELD: the gusts are carried downwind at the mean speed (the same at x + U t at t as at x at 0) ...
-    let (a, b) = (w.at(0.0, 0.0, 0.0), w.at(150.0 * 20f64.to_radians().cos(), 150.0 * 20f64.to_radians().sin(), 1.0));
-    assert!((a[0] - b[0]).abs() < 1e-9 && (a[1] - b[1]).abs() < 1e-9, "{a:?} {b:?}");
-    // ... and differs between places a metre apart
-    assert_ne!(w.at(0.0, 0.0, 3.0), w.at(100.0, 0.0, 3.0));
 }
 
 #[test]

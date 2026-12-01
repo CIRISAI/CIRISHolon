@@ -2,7 +2,7 @@
   "spec": "ciris/holon-decl/0",
   "id": "ladder.ground",
   "name": "the ground underfoot",
-  "plain": "The grass is computed as you watch: each blade is a damped spring, a cantilever of 0.3 GPa leaf 3 mm wide and a quarter of a millimetre thick, 4 to 10 cm tall, with the natural frequency its length gives (3.516 t over L squared times the root of E over 12 rho: 2 to 15 Hz), driven by the drag of a wind computed at its place and time (a mean of 1.5 m/s at the blades, and gusts in the power law of turbulence from 0.8 to 33 m, carried along on it). Each blade's tip is stepped at 240 steps a second. The rest is a picture at true size, of no particular place: 40 cm paving slabs with 8 mm joints, a 10 cm kerb, soil crumbs of 1 to 7 mm, grit, and a dew drop 2 mm across on the slab. The paving and the lawn go on as far as the view shows: where a 40 cm square is too fine for a pixel the squares are gathered four by four into larger ones, each drawn in the mean shade of what it holds. Their positions and shades, and the blades' places, heights and shades, are drawn from a seed.",
+  "plain": "The grass is computed as you watch: each blade is a damped spring, a cantilever of 0.3 GPa leaf 3 mm wide and a quarter of a millimetre thick, 4 to 10 cm tall, with the natural frequency its length gives (3.516 t over L squared times the root of E over 12 rho: 2 to 15 Hz), driven by the drag of a wind computed at its place and time (a mean of 1.5 m/s at the blades, and gusts in the power law of turbulence from 0.8 to 33 m, carried along on it). Each blade's tip is stepped at 240 steps a second, by the engine's own spring, wind and leaf (ciris-sim-core's ambient module). The rest is a picture at true size, of no particular place: 40 cm paving slabs with 8 mm joints, a 10 cm kerb, soil crumbs of 1 to 7 mm, grit, and a dew drop 2 mm across on the slab. The paving and the lawn go on as far as the view shows: where a 40 cm square is too fine for a pixel the squares are gathered four by four into larger ones, each drawn in the mean shade of what it holds. Their positions and shades, and the blades' places, heights and shades, are drawn from a seed.",
   "status": "simulated",
   "standing": "rung",
   "carrier": {
@@ -11,7 +11,7 @@
   },
   "step": {
     "kind": "computed",
-    "engine": "engine/crates/holon-draw-ladder/src/scenes/micro/ground.rs"
+    "engine": "engine/crates/ciris-sim-core/src/ambient.rs"
   },
   "below": [
     {

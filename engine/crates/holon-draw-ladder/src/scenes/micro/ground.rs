@@ -11,6 +11,7 @@
 //! frequency follows from its stiffness and mass), driven by the drag of a wind that is computed
 //! at its place and time ([`Wind`]: a mean wind and gusts carried along on it).
 use super::*;
+use ciris_sim_core::ambient::{bend_per_wind_squared, cantilever_hz, spring_step, tip_bend, Wind, GRASS};
 use std::collections::HashMap;
 use crate::view::{cell_hash, cells, levels, View};
 use holon_draw::ladder::Status;
@@ -88,103 +89,17 @@ struct Patch {
     idle: u8,
 }
 
-// A grass blade as a cantilever: a leaf 3 mm wide and a quarter of a millimetre thick, of
-// Young's modulus 0.3 GPa and density 800 kg/m^3, in air of density 1.2 kg/m^3 whose drag
-// coefficient on it is 1.2, damped at 0.15 of critical.
-const BLADE_W: f64 = 3.0e-3;
-const BLADE_T: f64 = 2.5e-4;
-const BLADE_E: f64 = 3.0e8;
-const BLADE_RHO: f64 = 800.0;
-const AIR_RHO: f64 = 1.2;
-const DRAG_CD: f64 = 1.2;
-const DAMPING: f32 = 0.15;
-/// The spring is stepped at this rate (per second), at most `MAX_SUBSTEPS` to a frame.
+/// The springs are stepped at this rate (per second), at most `MAX_SUBSTEPS` to a frame. The
+/// leaf, its spring and the wind are the engine's: `ciris_sim_core::ambient`.
 const SUBSTEP: f64 = 1.0 / 240.0;
 const MAX_SUBSTEPS: usize = 12;
-
-/// The wind at the blades: a mean wind of 1.5 m/s at 20 degrees to the lawn's x axis, and
-/// gusts: eight plane waves from 0.8 m to 33 m long, in the power law of turbulence (amplitude
-/// as wavelength to the one third), turning 35 degrees either side of the mean's direction, with a
-/// turbulence intensity of 45%, and carried along by the mean wind (Taylor's frozen turbulence).
-pub struct Wind {
-    mean: [f64; 2],
-    modes: Vec<([f64; 2], f64, f64)>,
-}
-
-impl Wind {
-    pub fn new() -> Wind {
-        let mean_speed = 1.5;
-        let theta = 20f64.to_radians();
-        let mean = [mean_speed * theta.cos(), mean_speed * theta.sin()];
-        let mut r = Rng::new(0x77_696e_64);
-        let waves: Vec<f64> = (0..8).map(|k| 0.8 * 1.7f64.powi(k)).collect();
-        let norm: f64 = waves.iter().map(|l| l.powf(2.0 / 3.0)).sum::<f64>();
-        let sigma = 0.45 * mean_speed;
-        let modes = waves
-            .iter()
-            .map(|&l| {
-                let a = theta + 35f64.to_radians() * r.s() as f64;
-                let k = std::f64::consts::TAU / l;
-                // amplitude: variance sigma^2 shared over the modes as l^(2/3), half of it each in cos^2
-                let amp = sigma * (2.0 * l.powf(2.0 / 3.0) / norm).sqrt();
-                ([k * a.cos(), k * a.sin()], amp, r.f() as f64 * std::f64::consts::TAU)
-            })
-            .collect();
-        Wind { mean, modes }
-    }
-    /// The wind (m/s) at (`x`, `y`) cm at time `t` seconds: the gusts are the same at the point
-    /// `mean * t` upwind of it at time 0.
-    pub fn at(&self, x: f64, y: f64, t: f64) -> [f64; 2] {
-        let (xm, ym) = (0.01 * x - self.mean[0] * t, 0.01 * y - self.mean[1] * t);
-        let mut u = self.mean;
-        for (k, amp, phase) in &self.modes {
-            let ph = k[0] * xm + k[1] * ym + phase;
-            // along the mean, and across it a little out of step
-            let (c, s) = (amp * ph.cos(), 0.5 * amp * (ph + 1.7).cos());
-            let n = (self.mean[0].hypot(self.mean[1])).max(1e-9);
-            u[0] += (c * self.mean[0] - s * self.mean[1]) / n;
-            u[1] += (c * self.mean[1] + s * self.mean[0]) / n;
-        }
-        u
-    }
-}
-
-impl Default for Wind {
-    fn default() -> Self {
-        Self::new()
-    }
-}
+/// The wind: 1.5 m/s at the blades toward 20 degrees to the lawn's x axis, 45% turbulence.
+const WIND: (f64, f64, f64, u64) = (1.5, 0.349_065_850_398_866, 0.45, 0x77_696e_64);
 
 impl Blade {
-    /// Where drag at wind `u` (m/s) would hold the tip at rest: a cantilever under a uniform
-    /// load q = rho_air Cd w u|u| / 2 deflects L^4 q / (8 E I) at its tip, with I = w t^3 / 12;
-    /// stiffening where it bends far.
+    /// Where the wind `u` (m/s) holds the tip at rest (cm).
     fn target(&self, u: [f64; 2]) -> [f32; 2] {
-        let speed = u[0].hypot(u[1]);
-        let g = self.gain as f64 * speed;
-        let (dx, dy) = (g * u[0], g * u[1]);
-        let d = dx.hypot(dy).max(1e-12);
-        let cap = 0.8 * self.h as f64;
-        let k = cap * (d / cap).tanh() / d;
-        [(dx * k) as f32, (dy * k) as f32]
-    }
-}
-
-/// The natural frequency (Hz) of a blade `h` cm tall: the first mode of a cantilever,
-/// omega = 3.516 / L^2 sqrt(E I / (rho A)) = 3.516 t / L^2 sqrt(E / 12 rho).
-pub fn blade_hz(h: f64) -> f64 {
-    let l = h * 0.01;
-    3.516 * BLADE_T / (l * l) * (BLADE_E / (12.0 * BLADE_RHO)).sqrt() / std::f64::consts::TAU
-}
-
-/// One step `h` seconds of a blade's tip, `s` its displacement and velocity (cm, cm/s; x, y):
-/// x'' = -2 zeta omega x' - omega^2 (x - target), semi-implicit Euler.
-pub fn spring(omega: f32, s: &mut [f32; 4], target: [f32; 2], h: f32) {
-    let w2 = omega * omega;
-    for c in 0..2 {
-        let a = -2.0 * DAMPING * omega * s[2 + c] - w2 * (s[c] - target[c]);
-        s[2 + c] += a * h;
-        s[c] += s[2 + c] * h;
+        tip_bend(self.gain as f64, 0.8 * self.h as f64, u)
     }
 }
 
@@ -199,10 +114,8 @@ fn blades(kind: u8, i: i64, j: i64, cx: f32, cy: f32, n: usize) -> Vec<Blade> {
             let lean = [r.s() * 0.35 * h, r.s() * 0.35 * h];
             let shade = r.range(0.75, 1.3);
             let l = h as f64 * 0.01;
-            let omega = blade_hz(h as f64) * std::f64::consts::TAU;
-            let i2 = BLADE_W * BLADE_T.powi(3) / 12.0;
-            // cm of tip displacement per (m/s)^2 of wind
-            let gain = 100.0 * (0.5 * AIR_RHO * DRAG_CD * BLADE_W) * l.powi(4) / (8.0 * BLADE_E * i2);
+            let omega = cantilever_hz(&GRASS, l) * std::f64::consts::TAU;
+            let gain = bend_per_wind_squared(&GRASS, l);
             Blade { x, y, h, lean, shade, omega: omega as f32, gain: gain as f32 }
         })
         .collect()
@@ -251,7 +164,7 @@ impl Ground {
         }
         let rd = (DROP_RADIUS_M * 100.0) as f32;
         fine.push(sphere([0.0, 0.0, -rd], rd, WATER));
-        Ground { fine: tile(3, 2, fine), last: None, grass: HashMap::new(), wind: Wind::new(), time: 0.0, seen: false }
+        Ground { fine: tile(3, 2, fine), last: None, grass: HashMap::new(), wind: Wind::new(WIND.0, WIND.1, WIND.2, WIND.3), time: 0.0, seen: false }
     }
 }
 
@@ -275,7 +188,7 @@ impl Scene for Ground {
         crate::CoordinationPhase::PhaseII
     }
     fn source(&self) -> &'static str {
-        "The grass is computed as you watch: each blade is a damped spring, a cantilever of 0.3 GPa leaf 3 mm wide and a quarter of a millimetre thick, 4 to 10 cm tall, with the natural frequency its length gives (3.516 t over L squared times the root of E over 12 rho: 2 to 15 Hz), driven by the drag of a wind computed at its place and time (a mean of 1.5 m/s at the blades, and gusts in the power law of turbulence from 0.8 to 33 m, carried along on it). Each blade's tip is stepped at 240 steps a second. The rest is a picture at true size, of no particular place: 40 cm paving slabs with 8 mm joints, a 10 cm kerb, soil crumbs of 1 to 7 mm, grit, and a dew drop 2 mm across on the slab. The paving and the lawn go on as far as the view shows: where a 40 cm square is too fine for a pixel the squares are gathered four by four into larger ones, each drawn in the mean shade of what it holds. Their positions and shades, and the blades' places, heights and shades, are drawn from a seed."
+        "The grass is computed as you watch: each blade is a damped spring, a cantilever of 0.3 GPa leaf 3 mm wide and a quarter of a millimetre thick, 4 to 10 cm tall, with the natural frequency its length gives (3.516 t over L squared times the root of E over 12 rho: 2 to 15 Hz), driven by the drag of a wind computed at its place and time (a mean of 1.5 m/s at the blades, and gusts in the power law of turbulence from 0.8 to 33 m, carried along on it). Each blade's tip is stepped at 240 steps a second, by the engine's own spring, wind and leaf (ciris-sim-core's ambient module). The rest is a picture at true size, of no particular place: 40 cm paving slabs with 8 mm joints, a 10 cm kerb, soil crumbs of 1 to 7 mm, grit, and a dew drop 2 mm across on the slab. The paving and the lawn go on as far as the view shows: where a 40 cm square is too fine for a pixel the squares are gathered four by four into larger ones, each drawn in the mean shade of what it holds. Their positions and shades, and the blades' places, heights and shades, are drawn from a seed."
     }
     fn span(&self) -> (f64, f64) {
         (-2.0 - VIEW_DECADES, 2.0 - VIEW_DECADES)
@@ -337,7 +250,7 @@ impl Ground {
             for patch in self.grass.values_mut().filter(|p| p.touched) {
                 let u = self.wind.at(patch.centre[0], patch.centre[1], self.time);
                 for (b, s) in patch.blades.iter().zip(patch.state.iter_mut()) {
-                    spring(b.omega, s, b.target(u), h);
+                    spring_step(b.omega, GRASS.zeta as f32, s, b.target(u), h);
                 }
             }
         }

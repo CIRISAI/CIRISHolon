@@ -2,7 +2,7 @@
   "spec": "ciris/holon-decl/0",
   "id": "ladder.water",
   "name": "liquid water, molecule by molecule",
-  "plain": "Computed as you watch by this crate's own molecular dynamics (micro/md.rs): 144 rigid TIP3P molecules (Jorgensen and others, 1983: O-H 0.9572 Å, H-O-H 104.52°, charges -0.834 and +0.417, a Lennard-Jones centre on the oxygen), stepped at 2.5 fs by leapfrog with SHAKE holding the bonds, every pair force shifted to zero at 6 Å, a Berendsen bath at 300 K, in a box 1.86 nm across, periodic across and walled below and above. It starts from the slab this same code equilibrated for 25 ps (data/water_slab.txt, written by examples/export_water.rs) and runs 0.1 ps for every second watched. The box starts at the liquid's 33.4 molecules per nm³ across (3.1 Å a molecule) and settles in depth; it is repeated over all the view shows, so its copies move together. Pale lines are hydrogen bonds (hydrogen within 2.4 Å of an oxygen, angle over 140°), found every frame. Atoms are drawn as balls of 0.5 and 0.3 Å. Exact in that model, not a prediction of experiment.",
+  "plain": "Computed as you watch by the engine's own molecular dynamics (holon-render's tip3p module): 144 rigid TIP3P molecules (Jorgensen and others, 1983: O-H 0.9572 Å, H-O-H 104.52°, charges -0.834 and +0.417, a Lennard-Jones centre on the oxygen), stepped at 2.5 fs by leapfrog with SHAKE holding the bonds, every pair force shifted to zero at 6 Å, a Berendsen bath at 300 K, in a box 1.86 nm across, periodic across and walled below and above. It starts from the slab this same code equilibrated for 25 ps (holon-render/data/water_slab.txt, written by holon-render's examples/export_water_slab.rs) and runs 0.1 ps for every second watched. The box starts at the liquid's 33.4 molecules per nm³ across (3.1 Å a molecule) and settles in depth; it is repeated over all the view shows, so its copies move together. Pale lines are hydrogen bonds (hydrogen within 2.4 Å of an oxygen, angle over 140°), found every frame. Atoms are drawn as balls of 0.5 and 0.3 Å. Exact in that model, not a prediction of experiment.",
   "status": "simulated",
   "standing": "rung",
   "carrier": {
@@ -11,7 +11,7 @@
   },
   "step": {
     "kind": "computed",
-    "engine": "engine/crates/holon-draw-ladder/src/scenes/micro/md.rs"
+    "engine": "engine/crates/holon-render/src/tip3p.rs"
   },
   "below": [
     {

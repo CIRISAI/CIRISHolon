@@ -1,0 +1,14 @@
+grace-sched: 174814-30194d queued: holon:holon unify links s4_su2_L12_x9_mg0.4, peak 1 GB (declared), cap 2.5 GB, low
+grace-sched: 174814-30194d running (cap 2.5 GB, KSM merge on): env RAYON_NUM_THREADS=1 CARGO_GUARD_LOCK=/tmp/cargo_guard.holon.lock CARGO_GUARD_MAX_GB=2 CARGO_GUARD_FLOOR_GB=8 CARGO_INCREMENTAL=0 CARGO_BUILD_JOBS=2 LINKS_N=2 LINKS_L=12 LINKS_X=9 LINKS_MG=0.4 LINK
+cargo_guard: lock held, 20 GB available, cap 2 GB, jobs 2, threads 2: cargo test --release -p holon-unify --test links -- --ignored --nocapture --exact run_gap
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.04s
+     Running tests/links.rs (target/release/deps/links-f47701fe6f824831)
+
+running 1 test
+test run_gap has been running for over 60 seconds
+GAP N=2 L=12 x=9 m/g=0.4 mu=2.400000 lambda=50 dim=853776 E0=-133.3283896898 E1=-125.6969658323 E2=-122.7361123677 iters=272 converged=true gap_W=7.63142386 M/g=1.27190398
+test run_gap ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 198.68s
+
+grace-sched: 174814-30194d done: rc 0, 199 s, need 0.06 GB (memory.peak 0.06, estimate 1)

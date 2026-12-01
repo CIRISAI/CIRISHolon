@@ -79,3 +79,7 @@ No relic density, no `m_h` beyond the tree-level value (the stops are multi-TeV 
 ## Sources not opened (disclosed)
 
 The CKM entries, `A_S = 1.25`, the Martin primer soft equations (they are gated by P-Y0, P-SPA and the fault plants), the Hall-Rattazzi-Sarid and COPW papers, Goto-Nihei and the PDG are recalled, not read. Read in this campaign: `hep-ph/0511344` (SPA: Eq. 27, Tables 3, 5, 8), `hep-ph/9303202` (CPW Eq. 16), `arXiv:1705.01338` (Table 4), `hep-ph/0108104` (the `6.7e32` yr bound and `M_HC >= 7.6e16` GeV, the `RRRR` statement; its amplitude formulas did not extract cleanly, hence the reconstruction), and the abstracts of `arXiv:1408.1195`, `2010.14293`, `1908.04722`, `2004.14060`.
+
+## Amendment, before the run
+
+Written before `spectrum.rs` and before any run; no code or run output exists. The arithmetic quoted for P-MP (`9.5e32` yr) was done with the matrix element `0.139` GeV^2, not the staked `0.049`. Redone with a hand calculator on the staked formula (Murayama-Pierce's point, `y_s = 7.285e-4`, `f = 3.586e-4` GeV^-1, `C = 5.68e-31` GeV^-2): `tau = 5.5e33` yr with `W = 0.049` GeV^2 (ratio `8.2` to their `6.7e32`), `tau = 6.8e32` yr with `W = 0.139` GeV^2 (ratio `1.0`). The staked agreement, a factor of ten, is unchanged and is met on the staked `W` by a margin of `1.2`; the second figure is reported beside it. Nothing else in the stake changes.

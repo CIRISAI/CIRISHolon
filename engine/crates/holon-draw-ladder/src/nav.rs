@@ -65,6 +65,13 @@ fn key(ui: &mut Ui, x: f32, y: f32, s: f32, label: &str, tag: u32, on: bool) {
     ui.run(label, 3, INK, x + 0.5 * (s - w), y + 0.5 * (s - line_h));
 }
 
+/// The width the control takes from the right edge of the viewport, with its margin and a gap
+/// to whatever is left of it, in device pixels. The caption keeps to the space left of this.
+pub fn reserved_width(dpr: f32) -> f32 {
+    let px = |c: f32| (c * dpr.max(0.1)).round();
+    3.0 * px(26.0) + 2.0 * px(4.0) + 2.0 * px(8.0) + px(16.0) + px(8.0)
+}
+
 /// The control as one screen tile, at the bottom right of a `width` by `height` viewport.
 #[allow(clippy::too_many_arguments)]
 pub fn build(text: &mut dyn Text, width: f32, height: f32, dpr: f32, z: f64, yaw: f64, pitch: f64, switch_on: bool) -> (Vec<Tile>, Geometry) {

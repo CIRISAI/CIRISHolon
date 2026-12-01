@@ -595,7 +595,9 @@ const AMBER: [u8; 4] = [212, 154, 54, 255];
 pub fn tile(text: &mut dyn Text, v: &View, width: f32, height: f32, dpr: f32) -> (Tile, Geometry) {
     let mut ui = Ui::new(text, dpr);
     let pad = ui.px(12.0);
-    let w = (ui.px(if v.fine_open { 500.0 } else { 380.0 })).min(width - 2.0 * ui.px(16.0));
+    // the caption stops short of the navigation control, which owns the right-hand edge
+    let room = width - ui.px(16.0) - crate::nav::reserved_width(dpr);
+    let w = (ui.px(if v.fine_open { 500.0 } else { 380.0 })).min(room).max(ui.px(120.0));
     let x = ui.px(16.0);
     let inner = w - 2.0 * pad;
     let mut geo = Geometry::default();
@@ -618,6 +620,18 @@ pub fn tile(text: &mut dyn Text, v: &View, width: f32, height: f32, dpr: f32) ->
             cy += chip_h + ui.px(4.0);
         }
         let colour = if k < n_chips { v.chips[k].colour() } else { [44, 58, 52, 255] };
+        if bw > inner {
+            // a label wider than the caption wraps inside its chip, on a row of its own
+            let at = ui.marks.len();
+            ui.quad(x + pad, cy, inner, chip_h, ui.px(10.0), colour, FINE);
+            let lh = ui.flow(label, 4, PAPER, x + pad + ui.px(7.0), cy + ui.px(3.0), inner - ui.px(14.0), false);
+            let h = lh + ui.px(6.0);
+            ui.marks[at].size[1] = h;
+            ui.marks[at].pos[1] = cy + 0.5 * h;
+            cy += h - chip_h;
+            cx = inner;
+            continue;
+        }
         ui.quad(x + pad + cx, cy, bw, chip_h, chip_h * 0.5, colour, FINE);
         ui.run(label, 4, PAPER, x + pad + cx + ui.px(7.0), cy + ui.px(3.0));
         cx += bw + ui.px(6.0);

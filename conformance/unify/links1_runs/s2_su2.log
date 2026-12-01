@@ -1,0 +1,112 @@
+grace-sched: 144606-60e2ed queued: holon:holon unify links s2_su2, peak 1 GB (declared), cap 2.5 GB, low
+grace-sched: 144606-60e2ed waits: memory: needs 2.5 GB for its cap and 1.0 GB plus the 6 GB floor for its expected peak, 1.9 GB projected free once running jobs reach their peaks
+grace-sched: 144606-60e2ed waits: the last slot is kept for the critical edge:edge 47 lead: gate on persist d5c98b11 (re-pin build), which is waiting
+grace-sched: 144606-60e2ed running (cap 2.5 GB, KSM merge on): env RAYON_NUM_THREADS=1 CARGO_GUARD_LOCK=/tmp/cargo_guard.holon.lock CARGO_GUARD_MAX_GB=2 CARGO_GUARD_FLOOR_GB=8 CARGO_INCREMENTAL=0 CARGO_BUILD_JOBS=2 LINKS_N=2 LINKS_LS=6,8,10 nice -n 19 cargo_guard
+cargo_guard: lock held, 11 GB available, cap 2 GB, jobs 2, threads 2: cargo test --release -p holon-unify --test links -- --ignored --nocapture --exact run_s2_grid
+   Compiling holon-unify v0.1.0 (/tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-unify-links/engine/crates/holon-unify)
+    Finished `release` profile [optimized + debuginfo] target(s) in 1.34s
+     Running tests/links.rs (target/release/deps/links-f47701fe6f824831)
+
+running 1 test
+S2 N=2 L=6 x=1 mu=0 k=0 E=-5.7516728625 Casimir=-4.84e-18 dE(lambda 10 vs 20)=9.77e-15 residual=6.14e-14
+S2 N=2 L=6 x=1 mu=0 k=1 E=-4.9804856759 Casimir=-3.37e-19 dE(lambda 10 vs 20)=7.11e-15 residual=6.47e-14
+S2 N=2 L=6 x=1 mu=0 k=2 E=-4.2628986716 Casimir=1.54e-18 dE(lambda 10 vs 20)=3.91e-14 residual=5.78e-11
+S2 N=2 L=6 x=1 mu=0 k=3 E=-4.1514205681 Casimir=-2.74e-18 dE(lambda 10 vs 20)=1.95e-14 residual=2.52e-9
+S2 N=2 L=6 x=1 mu=0 commutator=5.61e-15
+P12 N=2 L=6 x=1 mu=0 plant=Abelian commutator=1.88e0 verdict=FIRE
+P12 N=2 L=6 x=1 mu=0 plant=FlippedExchange commutator=3.76e0 verdict=FIRE
+S2 N=2 L=6 x=1 mu=0 cell=PASS
+S2 N=2 L=6 x=1 mu=1 k=0 E=-8.9315965219 Casimir=-1.84e-18 dE(lambda 10 vs 20)=5.15e-14 residual=8.39e-14
+S2 N=2 L=6 x=1 mu=1 k=1 E=-6.0220297995 Casimir=8.56e-18 dE(lambda 10 vs 20)=1.95e-14 residual=9.64e-13
+S2 N=2 L=6 x=1 mu=1 k=2 E=-5.8163541956 Casimir=6.85e-18 dE(lambda 10 vs 20)=4.17e-14 residual=2.75e-10
+S2 N=2 L=6 x=1 mu=1 k=3 E=-5.4914022921 Casimir=-7.28e-18 dE(lambda 10 vs 20)=1.60e-14 residual=5.09e-10
+S2 N=2 L=6 x=1 mu=1 commutator=5.87e-15
+P12 N=2 L=6 x=1 mu=1 plant=Abelian commutator=1.88e0 verdict=FIRE
+P12 N=2 L=6 x=1 mu=1 plant=FlippedExchange commutator=3.76e0 verdict=FIRE
+S2 N=2 L=6 x=1 mu=1 cell=PASS
+S2 N=2 L=6 x=4 mu=0 k=0 E=-26.5444559225 Casimir=-3.86e-19 dE(lambda 10 vs 20)=1.07e-14 residual=9.20e-14
+S2 N=2 L=6 x=4 mu=0 k=1 E=-23.0964457058 Casimir=7.95e-19 dE(lambda 10 vs 20)=3.55e-14 residual=6.92e-14
+S2 N=2 L=6 x=4 mu=0 k=2 E=-19.9676650930 Casimir=-4.66e-18 dE(lambda 10 vs 20)=1.07e-14 residual=1.10e-10
+S2 N=2 L=6 x=4 mu=0 k=3 E=-19.7362838037 Casimir=-4.25e-18 dE(lambda 10 vs 20)=3.20e-14 residual=1.16e-9
+S2 N=2 L=6 x=4 mu=0 commutator=6.41e-15
+P12 N=2 L=6 x=4 mu=0 plant=Abelian commutator=1.88e0 verdict=FIRE
+P12 N=2 L=6 x=4 mu=0 plant=FlippedExchange commutator=3.76e0 verdict=FIRE
+S2 N=2 L=6 x=4 mu=0 cell=PASS
+S2 N=2 L=6 x=4 mu=1 k=0 E=-27.5686602225 Casimir=-1.67e-18 dE(lambda 10 vs 20)=1.07e-14 residual=9.12e-14
+S2 N=2 L=6 x=4 mu=1 k=1 E=-23.2321945098 Casimir=-1.10e-18 dE(lambda 10 vs 20)=3.55e-14 residual=7.81e-14
+S2 N=2 L=6 x=4 mu=1 k=2 E=-20.4555149901 Casimir=1.53e-18 dE(lambda 10 vs 20)=3.20e-14 residual=3.51e-11
+S2 N=2 L=6 x=4 mu=1 k=3 E=-19.9341907257 Casimir=-3.22e-18 dE(lambda 10 vs 20)=1.07e-14 residual=4.84e-10
+S2 N=2 L=6 x=4 mu=1 commutator=6.75e-15
+P12 N=2 L=6 x=4 mu=1 plant=Abelian commutator=1.88e0 verdict=FIRE
+P12 N=2 L=6 x=4 mu=1 plant=FlippedExchange commutator=3.76e0 verdict=FIRE
+S2 N=2 L=6 x=4 mu=1 cell=PASS
+S2 N=2 L=8 x=1 mu=0 k=0 E=-7.8154151443 Casimir=9.98e-19 dE(lambda 10 vs 20)=3.55e-14 residual=2.24e-13
+S2 N=2 L=8 x=1 mu=0 k=1 E=-7.2115785130 Casimir=-4.46e-19 dE(lambda 10 vs 20)=2.66e-14 residual=2.64e-13
+S2 N=2 L=8 x=1 mu=0 k=2 E=-6.6172298534 Casimir=1.62e-18 dE(lambda 10 vs 20)=1.72e-13 residual=6.33e-8
+S2 N=2 L=8 x=1 mu=0 k=3 E=-6.5482664450 Casimir=-3.57e-18 dE(lambda 10 vs 20)=4.71e-14 residual=1.23e-8
+S2 N=2 L=8 x=1 mu=0 commutator=1.34e-14
+P12 N=2 L=8 x=1 mu=0 plant=Abelian commutator=4.33e0 verdict=FIRE
+P12 N=2 L=8 x=1 mu=0 plant=FlippedExchange commutator=8.67e0 verdict=FIRE
+S2 N=2 L=8 x=1 mu=0 cell=PASS
+S2 N=2 L=8 x=1 mu=1 k=0 E=-12.0716692622 Casimir=1.91e-18 dE(lambda 10 vs 20)=3.91e-14 residual=2.42e-13
+S2 N=2 L=8 x=1 mu=1 k=1 E=-9.1803787486 Casimir=-1.02e-17 dE(lambda 10 vs 20)=1.63e-13 residual=1.24e-9
+S2 N=2 L=8 x=1 mu=1 k=2 E=-9.0493640649 Casimir=1.87e-18 dE(lambda 10 vs 20)=5.15e-14 residual=7.10e-8
+S2 N=2 L=8 x=1 mu=1 k=3 E=-8.8373537103 Casimir=1.34e-16 dE(lambda 10 vs 20)=8.17e-14 residual=4.40e-7
+S2 N=2 L=8 x=1 mu=1 commutator=1.38e-14
+P12 N=2 L=8 x=1 mu=1 plant=Abelian commutator=4.33e0 verdict=FIRE
+P12 N=2 L=8 x=1 mu=1 plant=FlippedExchange commutator=8.67e0 verdict=FIRE
+S2 N=2 L=8 x=1 mu=1 cell=PASS
+S2 N=2 L=8 x=4 mu=0 k=0 E=-36.0986924259 Casimir=7.07e-18 dE(lambda 10 vs 20)=5.68e-14 residual=1.89e-13
+S2 N=2 L=8 x=4 mu=0 k=1 E=-33.4049604551 Casimir=-4.80e-18 dE(lambda 10 vs 20)=2.06e-13 residual=2.09e-13
+S2 N=2 L=8 x=4 mu=0 k=2 E=-30.8449321401 Casimir=4.01e-18 dE(lambda 10 vs 20)=2.49e-14 residual=2.31e-8
+S2 N=2 L=8 x=4 mu=0 k=3 E=-30.7152623629 Casimir=8.03e-18 dE(lambda 10 vs 20)=1.35e-13 residual=1.07e-7
+S2 N=2 L=8 x=4 mu=0 commutator=1.62e-14
+P12 N=2 L=8 x=4 mu=0 plant=Abelian commutator=4.33e0 verdict=FIRE
+P12 N=2 L=8 x=4 mu=0 plant=FlippedExchange commutator=8.67e0 verdict=FIRE
+S2 N=2 L=8 x=4 mu=0 cell=PASS
+S2 N=2 L=8 x=4 mu=1 k=0 E=-37.5564298128 Casimir=-6.89e-18 dE(lambda 10 vs 20)=1.49e-13 residual=2.50e-13
+S2 N=2 L=8 x=4 mu=1 k=1 E=-33.6611498625 Casimir=-7.71e-19 dE(lambda 10 vs 20)=1.42e-13 residual=2.90e-13
+S2 N=2 L=8 x=4 mu=1 k=2 E=-31.5809243731 Casimir=4.60e-18 dE(lambda 10 vs 20)=4.26e-14 residual=1.11e-8
+S2 N=2 L=8 x=4 mu=1 k=3 E=-30.9994182696 Casimir=2.99e-18 dE(lambda 10 vs 20)=3.55e-14 residual=8.57e-8
+S2 N=2 L=8 x=4 mu=1 commutator=1.65e-14
+P12 N=2 L=8 x=4 mu=1 plant=Abelian commutator=4.33e0 verdict=FIRE
+P12 N=2 L=8 x=4 mu=1 plant=FlippedExchange commutator=8.67e0 verdict=FIRE
+S2 N=2 L=8 x=4 mu=1 cell=PASS
+test run_s2_grid has been running for over 60 seconds
+S2 N=2 L=10 x=1 mu=0 k=0 E=-9.8820284630 Casimir=-5.98e-19 dE(lambda 10 vs 20)=3.53e-13 residual=3.79e-10
+S2 N=2 L=10 x=1 mu=0 k=1 E=-9.3863112422 Casimir=-1.23e-18 dE(lambda 10 vs 20)=1.99e-12 residual=3.96e-13
+S2 N=2 L=10 x=1 mu=0 k=2 E=-8.8852886598 Casimir=-1.23e-18 dE(lambda 10 vs 20)=3.56e-12 residual=7.36e-9
+S2 N=2 L=10 x=1 mu=0 k=3 E=-8.8364877899 Casimir=-8.50e-19 dE(lambda 10 vs 20)=2.02e-12 residual=1.42e-8
+S2 N=2 L=10 x=1 mu=0 commutator=2.85e-14
+P12 N=2 L=10 x=1 mu=0 plant=Abelian commutator=7.85e0 verdict=FIRE
+P12 N=2 L=10 x=1 mu=0 plant=FlippedExchange commutator=1.57e1 verdict=FIRE
+S2 N=2 L=10 x=1 mu=0 cell=PASS
+S2 N=2 L=10 x=1 mu=1 k=0 E=-15.2117927263 Casimir=-2.12e-18 dE(lambda 10 vs 20)=5.77e-12 residual=3.79e-12
+S2 N=2 L=10 x=1 mu=1 k=1 E=-12.3316788722 Casimir=2.67e-18 dE(lambda 10 vs 20)=2.58e-12 residual=3.33e-9
+S2 N=2 L=10 x=1 mu=1 k=2 E=-12.2401798361 Casimir=-3.83e-18 dE(lambda 10 vs 20)=2.33e-12 residual=2.18e-8
+S2 N=2 L=10 x=1 mu=1 k=3 E=-12.0886184518 Casimir=2.02e-15 dE(lambda 10 vs 20)=1.38e-12 residual=2.43e-6
+S2 N=2 L=10 x=1 mu=1 commutator=2.87e-14
+P12 N=2 L=10 x=1 mu=1 plant=Abelian commutator=7.85e0 verdict=FIRE
+P12 N=2 L=10 x=1 mu=1 plant=FlippedExchange commutator=1.57e1 verdict=FIRE
+S2 N=2 L=10 x=1 mu=1 cell=PASS
+S2 N=2 L=10 x=4 mu=0 k=0 E=-45.6663651526 Casimir=3.84e-17 dE(lambda 10 vs 20)=4.90e-13 residual=4.75e-7
+S2 N=2 L=10 x=4 mu=0 k=1 E=-43.4576404954 Casimir=4.14e-19 dE(lambda 10 vs 20)=8.17e-13 residual=1.34e-12
+S2 N=2 L=10 x=4 mu=0 k=2 E=-41.3109945116 Casimir=3.13e-18 dE(lambda 10 vs 20)=3.98e-13 residual=7.11e-8
+S2 N=2 L=10 x=4 mu=0 k=3 E=-41.2278670491 Casimir=-2.15e-18 dE(lambda 10 vs 20)=3.62e-13 residual=5.41e-8
+S2 N=2 L=10 x=4 mu=0 commutator=3.10e-14
+P12 N=2 L=10 x=4 mu=0 plant=Abelian commutator=7.85e0 verdict=FIRE
+P12 N=2 L=10 x=4 mu=0 plant=FlippedExchange commutator=1.57e1 verdict=FIRE
+S2 N=2 L=10 x=4 mu=0 cell=PASS
+S2 N=2 L=10 x=4 mu=1 k=0 E=-47.5725433764 Casimir=-4.28e-18 dE(lambda 10 vs 20)=4.25e-12 residual=6.97e-8
+S2 N=2 L=10 x=4 mu=1 k=1 E=-43.8807227470 Casimir=1.15e-18 dE(lambda 10 vs 20)=1.85e-13 residual=1.34e-12
+S2 N=2 L=10 x=4 mu=1 k=2 E=-42.3147658153 Casimir=1.59e-18 dE(lambda 10 vs 20)=1.35e-13 residual=2.36e-9
+S2 N=2 L=10 x=4 mu=1 k=3 E=-41.6138219951 Casimir=3.00e-17 dE(lambda 10 vs 20)=1.11e-12 residual=3.83e-7
+S2 N=2 L=10 x=4 mu=1 commutator=3.12e-14
+P12 N=2 L=10 x=4 mu=1 plant=Abelian commutator=7.85e0 verdict=FIRE
+P12 N=2 L=10 x=4 mu=1 plant=FlippedExchange commutator=1.57e1 verdict=FIRE
+S2 N=2 L=10 x=4 mu=1 cell=PASS
+test run_s2_grid ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 175.02s
+
+grace-sched: 144606-60e2ed done: rc 0, 181 s, need 0 GB (memory.peak 0, estimate 1)

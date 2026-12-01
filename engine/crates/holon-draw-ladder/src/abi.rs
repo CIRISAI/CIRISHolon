@@ -366,6 +366,12 @@ pub extern "C" fn hl_story_home(i: u32, which: u32) -> f64 {
     })
 }
 
+/// How long the story on rails holds the `i`th scene told, in seconds: its reading time.
+#[no_mangle]
+pub extern "C" fn hl_story_hold(i: u32) -> f64 {
+    with(22.0, |s| s.ladder.story_hold(i as usize))
+}
+
 /// The story scene the last view told: its number, or 0 where a rung only counts.
 #[no_mangle]
 pub extern "C" fn hl_story_at() -> u32 {

@@ -221,11 +221,11 @@
         window.holonEndUpdate = () => { const on = !window.holonRailOn && w.hl_story_at() === 12 && view.z >= 24.3; endEl.classList.toggle("on", on); };
       }
       // THE STORY ON RAILS (after CEWPOS's tour): it plays itself from the engine's homes, a scene at
-      // a time, each held long enough to read, then the view travels to the next. Pause, back,
+      // a time, each held for its own reading time, then the view travels to the next. Pause, back,
       // forward and exit sit on the dock; any wheel, drag or key of the reader's own pauses it.
       // When it ends, or on exit, the whole zoom is the reader's: one cell to the horizon, which
       // the engine draws anyway. The dock comes back from the button at the top left.
-      const N = w.hl_story_len(), HOLD = 22;
+      const N = w.hl_story_len(), HOLD = (i) => w.hl_story_hold(i); // each scene held for its own reading time, the engine's
       const rail = { on: !q.get("z"), paused: false, done: false, i: Math.max(0, sceneAt(Number(q.get("scene") || 1))), t: 0, aim: null };
       const railEl = document.getElementById("rail"), railBody = document.getElementById("rail-body"), railFill = document.getElementById("rail-fill"), railOpen = document.getElementById("rail-open");
       const sceneName = (i) => str(w.hl_story_name(i));
@@ -233,7 +233,7 @@
       const railStatus = () => {
         if (rail.paused) return "Paused · zoom and turn freely";
         if (Math.abs(target - view.z) >= 1e-2) return "Travelling to " + sceneName(rail.i);
-        return "Holding · next scene in " + Math.max(0, Math.ceil(HOLD - rail.t)) + " s";
+        return "Holding · next scene in " + Math.max(0, Math.ceil(HOLD(rail.i) - rail.t)) + " s";
       };
       const railDraw = () => {
         railEl.hidden = !rail.on; railOpen.hidden = rail.on; window.holonRailOn = rail.on;
@@ -279,9 +279,9 @@
         if (!rail.on || rail.done) return;
         if (!rail.paused) {
           if (Math.abs(target - view.z) < 1e-2) rail.t += dt; // the hold starts when the view arrives
-          if (rail.t >= HOLD) { if (rail.i < N - 1) railGo(rail.i + 1); else railFinish(); return; }
+          if (rail.t >= HOLD(rail.i)) { if (rail.i < N - 1) railGo(rail.i + 1); else railFinish(); return; }
         }
-        railFill.style.width = (rail.paused ? 0 : Math.min(1, rail.t / HOLD) * 100) + "%";
+        railFill.style.width = (rail.paused ? 0 : Math.min(1, rail.t / HOLD(rail.i)) * 100) + "%";
         const s = railStatus(); if (s !== railShown) { railShown = s; const el = document.getElementById("rail-status"); if (el) el.textContent = s; }
       };
       railDraw();

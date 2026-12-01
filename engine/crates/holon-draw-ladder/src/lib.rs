@@ -421,6 +421,15 @@ impl Ladder {
     pub fn visitor_sentences(&self, z: f64, width_px: f64) -> Vec<String> {
         story::view_sentences(self.story_at(z).map(story::scene), &self.readouts(z, width_px))
     }
+
+    /// How long the story on rails holds the `i`th scene told, in seconds: long enough to read
+    /// what the visitor sees there (four seconds to look, then 0.3 s a word, about 200 words a
+    /// minute), and never under eight.
+    pub fn story_hold(&self, i: usize) -> f64 {
+        let (_, z) = self.story_home(i);
+        let words: usize = self.visitor_sentences(z, 1000.0).iter().map(|s| s.split_whitespace().count()).sum();
+        (4.0 + 0.3 * words as f64).max(8.0)
+    }
 }
 
 /// A scale bar at `z` (log10 metres per device pixel) on a viewport `height` pixels high: the

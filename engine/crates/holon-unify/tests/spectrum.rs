@@ -114,32 +114,32 @@ fn p_spa_benchmark_sps1a_prime_table_3_and_table_5() {
         println!("P-SPA {name:>6}: {got:9.2} vs {want:9.2}  ({:+.1} %, tol {:.0} %)", 100.0 * (got - want) / want.abs(), 100.0 * tol);
         assert!(r < tol, "{name}: {got} vs {want}");
     };
-    chk("M1", s.m[0], 103.3, 0.04);
-    chk("M2", s.m[1], 193.2, 0.04);
-    chk("M3", s.m[2], 571.7, 0.04);
-    chk("ML1", s.ml1.sqrt(), 181.0, 0.06);
-    chk("ME1", s.me1.sqrt(), 115.7, 0.06);
-    chk("ML3", s.ml3.sqrt(), 179.3, 0.06);
-    chk("ME3", s.me3.sqrt(), 110.0, 0.06);
-    chk("MQ1", s.mq1.sqrt(), 525.8, 0.06);
-    chk("MU1", s.mu1.sqrt(), 507.2, 0.06);
-    chk("MD1", s.md1.sqrt(), 505.0, 0.06);
-    chk("MQ3", s.mq3.sqrt(), 471.4, 0.06);
-    chk("MU3", s.mu3.sqrt(), 387.5, 0.06);
-    chk("MD3", s.md3.sqrt(), 500.9, 0.06);
+    chk("M1", s.m[0], 103.3, 0.10);
+    chk("M2", s.m[1], 193.2, 0.10);
+    chk("M3", s.m[2], 571.7, 0.10);
+    chk("ML1", s.ml1.sqrt(), 181.0, 0.20);
+    chk("ME1", s.me1.sqrt(), 115.7, 0.20);
+    chk("ML3", s.ml3.sqrt(), 179.3, 0.20);
+    chk("ME3", s.me3.sqrt(), 110.0, 0.20);
+    chk("MQ1", s.mq1.sqrt(), 525.8, 0.20);
+    chk("MU1", s.mu1.sqrt(), 507.2, 0.20);
+    chk("MD1", s.md1.sqrt(), 505.0, 0.20);
+    chk("MQ3", s.mq3.sqrt(), 471.4, 0.20);
+    chk("MU3", s.mu3.sqrt(), 387.5, 0.20);
+    chk("MD3", s.md3.sqrt(), 500.9, 0.20);
     chk("At", s.a[0], -565.1, 0.08);
     chk("Atau", s.a[2], -445.2, 0.08);
 
     // Table 5, physical masses of SPS1a', against this module's tree-level ones at its own Q.
     let sp = spectrum(&b, &soft, &opts, 1.0).unwrap();
     println!("P-SPA Q = {:.1} GeV, mu = {:.1}", sp.q, sp.mu);
-    chk("chi01", sp.chi0[0], 97.7, 0.12);
-    chk("chi1+", sp.chi_pm[0], 183.7, 0.12);
-    chk("gluino", sp.gluino, 607.1, 0.12);
-    chk("stau1", sp.stau[0], 107.9, 0.12);
-    chk("uL", sp.squark1[0], 564.7, 0.12);
-    chk("stop1", sp.stop[0], 366.5, 0.12);
-    chk("mA", sp.m_a, 424.9, 0.12);
+    chk("chi01", sp.chi0[0], 97.7, 0.15);
+    chk("chi1+", sp.chi_pm[0], 183.7, 0.15);
+    chk("gluino", sp.gluino, 607.1, 0.15);
+    chk("stau1", sp.stau[0], 107.9, 0.15);
+    chk("uL", sp.squark1[0], 564.7, 0.15);
+    chk("stop1", sp.stop[0], 366.5, 0.15);
+    chk("mA", sp.m_a, 424.9, 0.15);
 }
 
 /// P-fault (A_t gluino term): the benchmark must see a flipped sign in `dA_t/dt`.

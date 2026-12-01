@@ -21,11 +21,30 @@
       #end a, #end button { font: 600 15px sans-serif; color: #ede9df; background: #236957; border: 0; border-radius: 8px; padding: 10px 16px; min-height: 44px; box-sizing: border-box; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; }
       #end button { background: #2c3833; }
       #end a:focus-visible, #end button:focus-visible { outline: 3px solid #d49a36; outline-offset: 2px; }
-      #tour { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: rgba(23,32,29,.9); border: 1px solid rgba(112,166,142,.45); border-radius: 999px; color: #ede9df; font: 13px sans-serif; z-index: 5; overflow: hidden; }
-      #tour button { font: 600 15px sans-serif; color: #ede9df; background: #2c3833; border: 0; border-radius: 999px; min-width: 44px; min-height: 44px; cursor: pointer; }
-      #tour button:focus-visible { outline: 3px solid #d49a36; outline-offset: 2px; }
-      #tour-badge { color: #70a68e; font-weight: 700; padding: 0 6px; white-space: nowrap; }
-      #tour-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: #d49a36; }
+      #rail { position: fixed; left: 50%; top: max(12px, env(safe-area-inset-top)); transform: translateX(-50%); width: min(640px, calc(100% - 32px)); z-index: 6; color: #ede9df; font: 14px/1.4 sans-serif; }
+      #rail[hidden] { display: none; }
+      #rail .card { background: rgba(17,24,22,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(112,166,142,.45); border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.45); overflow: hidden; }
+      #rail .track { height: 4px; background: rgba(237,233,223,.08); }
+      #rail .fill { height: 100%; width: 0; background: linear-gradient(90deg, #70a68e, #d49a36); }
+      #rail .body { padding: 10px 14px 10px; }
+      #rail .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+      #rail .badges { display: flex; align-items: center; gap: 8px; }
+      #rail .live { display: inline-flex; align-items: center; gap: 6px; font: 700 11px monospace; letter-spacing: .04em; color: #70a68e; background: rgba(112,166,142,.14); padding: 2px 8px; border-radius: 999px; }
+      #rail .dot { width: 7px; height: 7px; border-radius: 50%; background: #70a68e; animation: railPulse 1.4s ease-in-out infinite; }
+      #rail.paused .dot { animation: none; background: #d49a36; }
+      @keyframes railPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.85); } }
+      #rail .pill { font: 600 11px monospace; color: #d49a36; background: rgba(212,154,54,.12); padding: 2px 8px; border-radius: 999px; }
+      #rail .ctl { display: flex; gap: 6px; }
+      #rail button, #rail a.btn { font: 600 13px sans-serif; color: #ede9df; background: #2c3833; border: 1px solid rgba(112,166,142,.35); border-radius: 8px; padding: 0 10px; min-height: 36px; min-width: 40px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+      #rail button:hover, #rail a.btn:hover { border-color: #70a68e; }
+      #rail button.go, #rail a.btn.go { background: #236957; }
+      #rail button:disabled { opacity: .4; cursor: default; }
+      #rail button:focus-visible, #rail a.btn:focus-visible, #rail-open:focus-visible { outline: 3px solid #d49a36; outline-offset: 2px; }
+      #rail .title { font-weight: 700; font-size: 16px; margin: 2px 0 6px; }
+      #rail .status { display: flex; justify-content: space-between; gap: 10px; font: 12px monospace; color: #70a68e; background: rgba(237,233,223,.05); border: 1px solid rgba(112,166,142,.2); border-radius: 8px; padding: 5px 10px; }
+      #rail .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+      #rail-open { position: fixed; left: 16px; top: max(12px, env(safe-area-inset-top)); z-index: 6; font: 600 13px sans-serif; color: #ede9df; background: #236957; border: 0; border-radius: 999px; padding: 0 14px; min-height: 40px; cursor: pointer; }
+      #rail-open[hidden] { display: none; }
       #err { position: fixed; inset: 0; display: none; place-items: center; padding: 24px; color: #ede9df; font: 14px sans-serif; text-align: center; }
     </style>
   </head>
@@ -40,13 +59,13 @@
         <button id="end-again" type="button"></button>
       </div>
     </section>
-    <nav id="tour" aria-label="The story, scene by scene">
-      <button id="tour-prev" type="button" aria-label="Previous scene">‹</button>
-      <span id="tour-badge" aria-live="polite"></span>
-      <button id="tour-play" type="button" aria-label="Pause the story">❚❚</button>
-      <button id="tour-next" type="button" aria-label="Next scene">›</button>
-      <div id="tour-bar"></div>
-    </nav>
+    <button id="rail-open" type="button" hidden>🎬 Play the story</button>
+    <section id="rail" aria-label="The story, on rails" aria-live="polite">
+      <div class="card">
+        <div class="track"><div class="fill" id="rail-fill"></div></div>
+        <div class="body" id="rail-body"></div>
+      </div>
+    </section>
     <details id="numbers"><summary>the numbers, in full</summary><table id="numbers-table"></table></details>
     <script type="module">
       import { createDrawer } from "./draw.js";
@@ -199,53 +218,78 @@
         const again = document.getElementById("end-again");
         again.textContent = str(w.hl_end_label(2));
         again.addEventListener("click", () => { const h = home(0); target = w.hl_clamp_z(h.z); view.yaw = h.yaw; view.pitch = h.pitch; w.hl_pan_reset(); });
-        window.holonEndUpdate = () => { const on = w.hl_story_at() === 12 && view.z >= 24.3; endEl.classList.toggle("on", on); };
+        window.holonEndUpdate = () => { const on = !window.holonRailOn && w.hl_story_at() === 12 && view.z >= 24.3; endEl.classList.toggle("on", on); };
       }
-      // THE TOUR: the story plays itself, a scene at a time, from the engine's homes. Each scene is
-      // held long enough to read, then the view travels to the next one. Prev and next step; any
-      // wheel, drag or key of the reader's own pauses it, and play resumes from the scene on screen.
-      const tour = { i: Math.max(0, sceneAt(Number(q.get("scene") || 1))), t: 0, playing: !q.get("z"), aim: null };
-      const HOLD = 22; // seconds a scene is held
-      const tourEl = { badge: document.getElementById("tour-badge"), play: document.getElementById("tour-play"), bar: document.getElementById("tour-bar") };
-      const tourGo = (i) => {
-        tour.i = Math.max(0, Math.min(w.hl_story_len() - 1, i)); tour.t = 0;
-        const h = home(tour.i); target = w.hl_clamp_z(h.z); tour.aim = h; w.hl_pan_reset();
+      // THE STORY ON RAILS (after CEWPOS's tour): it plays itself from the engine's homes, a scene at
+      // a time, each held long enough to read, then the view travels to the next. Pause, back,
+      // forward and exit sit on the dock; any wheel, drag or key of the reader's own pauses it.
+      // When it ends, or on exit, the whole zoom is the reader's: one cell to the horizon, which
+      // the engine draws anyway. The dock comes back from the button at the top left.
+      const N = w.hl_story_len(), HOLD = 22;
+      const rail = { on: !q.get("z"), paused: false, done: false, i: Math.max(0, sceneAt(Number(q.get("scene") || 1))), t: 0, aim: null };
+      const railEl = document.getElementById("rail"), railBody = document.getElementById("rail-body"), railFill = document.getElementById("rail-fill"), railOpen = document.getElementById("rail-open");
+      const sceneName = (i) => str(w.hl_story_name(i));
+      const railGo = (i) => { rail.i = Math.max(0, Math.min(N - 1, i)); rail.t = 0; const h = home(rail.i); target = w.hl_clamp_z(h.z); rail.aim = h; w.hl_pan_reset(); railDraw(); };
+      const railStatus = () => {
+        if (rail.paused) return "Paused · zoom and turn freely";
+        if (Math.abs(target - view.z) >= 1e-2) return "Travelling to " + sceneName(rail.i);
+        return "Holding · next scene in " + Math.max(0, Math.ceil(HOLD - rail.t)) + " s";
       };
-      const tourShow = () => {
-        tourEl.badge.textContent = (tour.i + 1) + " / " + w.hl_story_len();
-        tourEl.play.textContent = tour.playing ? "❚❚" : "▶";
-        tourEl.play.setAttribute("aria-label", tour.playing ? "Pause the story" : "Play the story");
-        tourEl.bar.style.width = (tour.playing ? Math.min(1, tour.t / HOLD) * 100 : 0) + "%";
-      };
-      const tourPause = () => { if (tour.playing) { tour.playing = false; tour.aim = null; tourShow(); } };
-      document.getElementById("tour-prev").addEventListener("click", () => { tourGo(tour.i - 1); tourShow(); });
-      document.getElementById("tour-next").addEventListener("click", () => { tourGo(tour.i + 1); tourShow(); });
-      tourEl.play.addEventListener("click", () => {
-        tour.playing = !tour.playing;
-        if (tour.playing) { const at = sceneAt(w.hl_story_at()); tourGo(at >= 0 ? at : tour.i); } else tour.aim = null;
-        tourShow();
-      });
-      canvas.addEventListener("wheel", tourPause, { passive: true });
-      canvas.addEventListener("pointerdown", (e) => { const tag = w.hl_pick(...dev(e)); if (!(tag >= STORY && tag < STORY + 0x1000000)) tourPause(); });
-      addEventListener("keydown", (e) => { if (!["Tab", "Enter", " "].includes(e.key)) tourPause(); });
-      document.getElementById("end-again").addEventListener("click", () => { tour.playing = true; tourGo(0); tourShow(); });
-      const tourStep = (dt) => {
-        if (tour.aim) { // turn toward the scene's own angle while the zoom travels
-          const k = Math.min(1, dt * 2);
-          view.yaw += (tour.aim.yaw - view.yaw) * k; view.pitch += (tour.aim.pitch - view.pitch) * k;
-          if (Math.abs(tour.aim.yaw - view.yaw) < 1e-3 && Math.abs(tour.aim.pitch - view.pitch) < 1e-3 && Math.abs(target - view.z) < 1e-3) tour.aim = null;
+      const railDraw = () => {
+        railEl.hidden = !rail.on; railOpen.hidden = rail.on; window.holonRailOn = rail.on;
+        railEl.classList.toggle("paused", rail.paused);
+        if (!rail.on) return;
+        if (rail.done) {
+          railBody.innerHTML = `<div class="top"><div class="badges"><span class="live"><span class="dot"></span>THE STORY IS TOLD</span></div><div class="ctl"><button type="button" data-r="close">✕ Close</button></div></div>
+            <div class="title">Now the whole zoom is yours</div>
+            <div class="status"><span>Scroll or pinch to go from one cell to the edge of the universe</span><span>${N}/${N}</span></div>
+            <div class="row"><button type="button" class="go" data-r="replay">Replay the story</button><button type="button" data-r="close">Explore freely</button><a class="btn" href="predictions.html">${str(w.hl_end_label(0))}</a><a class="btn" href="scientists.html">${str(w.hl_end_label(1))}</a></div>`;
+          railFill.style.width = "100%";
+          return;
         }
-        if (!tour.playing) return;
-        if (Math.abs(target - view.z) < 1e-2) tour.t += dt; // the hold starts when the view arrives
-        if (tour.t >= HOLD) { if (tour.i < w.hl_story_len() - 1) tourGo(tour.i + 1); else tour.playing = false; }
-        tourShow();
+        railBody.innerHTML = `<div class="top"><div class="badges"><span class="live"><span class="dot"></span>ON RAILS</span><span class="pill">SCENE ${rail.i + 1} OF ${N}</span></div>
+          <div class="ctl"><button type="button" data-r="pause" aria-label="${rail.paused ? "Resume the story" : "Pause the story"}">${rail.paused ? "▶ Resume" : "⏸ Pause"}</button><button type="button" data-r="prev" aria-label="Previous scene" ${rail.i === 0 ? "disabled" : ""}>⏮</button><button type="button" data-r="next" aria-label="Next scene">⏭</button><button type="button" data-r="close" aria-label="Exit the story">✕ Exit</button></div></div>
+          <div class="title">${sceneName(rail.i)}</div>
+          <div class="status"><span id="rail-status">${railStatus()}</span><span>${rail.i + 1}/${N}</span></div>`;
       };
-      tourShow();
+      const railPause = () => { if (rail.on && !rail.done && !rail.paused) { rail.paused = true; rail.aim = null; railDraw(); } };
+      const railFinish = () => { rail.done = true; rail.paused = false; railDraw(); };
+      const railStart = (i) => { rail.on = true; rail.done = false; rail.paused = false; railGo(i); };
+      railEl.addEventListener("click", (e) => {
+        const r = e.target.closest("[data-r]"); if (!r) return;
+        const k = r.dataset.r;
+        if (k === "pause") { rail.paused = !rail.paused; if (!rail.paused) { const at = sceneAt(w.hl_story_at()); railGo(at >= 0 ? at : rail.i); } else rail.aim = null; railDraw(); }
+        else if (k === "prev") { rail.paused = false; railGo(rail.i - 1); }
+        else if (k === "next") { rail.paused = false; if (rail.i < N - 1) railGo(rail.i + 1); else railFinish(); }
+        else if (k === "close") { rail.on = false; rail.aim = null; railDraw(); }
+        else if (k === "replay") railStart(0);
+      });
+      railOpen.addEventListener("click", () => { const at = sceneAt(w.hl_story_at()); railStart(at >= 0 ? at : 0); });
+      canvas.addEventListener("wheel", railPause, { passive: true });
+      canvas.addEventListener("pointerdown", (e) => { const tag = w.hl_pick(...dev(e)); if (!(tag >= STORY && tag < STORY + 0x1000000)) railPause(); });
+      addEventListener("keydown", (e) => { if (!["Tab", "Enter", " ", "Escape"].includes(e.key)) railPause(); });
+      document.getElementById("end-again").addEventListener("click", () => railStart(0));
+      let railShown = "";
+      const railStep = (dt) => {
+        if (rail.aim) { // turn toward the scene's own angle while the zoom travels
+          const k = Math.min(1, dt * 2);
+          view.yaw += (rail.aim.yaw - view.yaw) * k; view.pitch += (rail.aim.pitch - view.pitch) * k;
+          if (Math.abs(rail.aim.yaw - view.yaw) < 1e-3 && Math.abs(rail.aim.pitch - view.pitch) < 1e-3 && Math.abs(target - view.z) < 1e-3) rail.aim = null;
+        }
+        if (!rail.on || rail.done) return;
+        if (!rail.paused) {
+          if (Math.abs(target - view.z) < 1e-2) rail.t += dt; // the hold starts when the view arrives
+          if (rail.t >= HOLD) { if (rail.i < N - 1) railGo(rail.i + 1); else railFinish(); return; }
+        }
+        railFill.style.width = (rail.paused ? 0 : Math.min(1, rail.t / HOLD) * 100) + "%";
+        const s = railStatus(); if (s !== railShown) { railShown = s; const el = document.getElementById("rail-status"); if (el) el.textContent = s; }
+      };
+      railDraw();
       const batches = []; const pool = [];
       let last = performance.now(), first = true;
       function frame(now) {
         const dt = Math.min(0.1, (now - last) / 1000); last = now;
-        fly(dt); tourStep(dt);
+        fly(dt); railStep(dt);
         { const d = (target - view.z) * Math.min(1, dt * 10); view.z += Math.sign(d) * Math.min(Math.abs(d), 12 * dt); } // ease toward the target, at most a dozen decades a second
         if (Math.abs(target - view.z) < 1e-4) view.z = target;
         const W = canvas.clientWidth * DPR | 0, H = canvas.clientHeight * DPR | 0;

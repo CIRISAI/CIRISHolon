@@ -333,6 +333,10 @@ Literal maximum of the SIGNED n*net over kappa (the positive branch; where the g
    46   0.5     1.1419      true    2.03636e-3     3.20476e4    1.64678e16    3.80964e14
 ```
 
+## Measured on the frame's own walk: see `CONST_TAU_WALK.md`
+
+On frames of fixed duration the tables above are recomputed in `conformance/baryo/overshoot1/CONST_TAU_WALK.md`. One decay feeds one sector, so the net per decay is half the figure printed here (ratio `0.500000`). With that normalisation, on the frame's own walk, the observed excess `6.1e-10` gives `5.56e4` to `2.55e4` frames per Hubble time and the origin of matter at `1.25e16` to `1.85e16` GeV, no lower than `1.25e16` GeV. The claim and its evidence are the declaration `cosmos.frame_walk`.
+
 ## K = 50 to 60: the stake's verdict (TWO_SECTOR_K60_STAKE.md, commit 0b4074c, written before any run at K > 46)
 
 Tables 4, 5 and 6 of `two_sector_walk` (`two_sector_walk 4|5|6`, each a scheduler job: 5 s and 2 s of compute for tables 4 and 6, 153 s for table 5; the K = 50 to 60 tests, 8 of 8 passing, ran in 11 s after a queue wait of about 3 hours; the first submission was dropped at 6 h with exit 75 and resubmitted at normal priority with a 24 h wait). All A values below are in the BANKED normalisation, which is twice the per-decay value (one decay feeds one sector, `CONST_TAU_WALK.md`): the stake's target A = 3.02458e-3 is 1.5123e-3 per decay, and each A_max row below halves to its per-decay value. The statement is about the banked ladder's trend only.

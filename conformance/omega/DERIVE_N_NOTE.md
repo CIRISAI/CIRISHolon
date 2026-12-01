@@ -257,3 +257,7 @@ neutrino is `2.24 meV`.
 *Web check: Egan and Lineweaver, ApJ 710, 1825 (2010), arXiv 0909.3983: `3.1e104` total,
 `2.6e122` event horizon. Everything else is from constants or memory; the Dicke, Carr and
 Rees, Weinberg and Fardon, Nelson and Weiner attributions are from memory.*
+
+## Measured on the frame's own walk: see `CONST_TAU_WALK.md`
+
+On frames of fixed duration the tables above are recomputed in `conformance/baryo/overshoot1/CONST_TAU_WALK.md`. One decay feeds one sector, so the net per decay is half the figure printed here (ratio `0.500000`). With that normalisation, on the frame's own walk, the observed excess `6.1e-10` gives `5.56e4` to `2.55e4` frames per Hubble time and the origin of matter at `1.25e16` to `1.85e16` GeV, no lower than `1.25e16` GeV. The claim and its evidence are the declaration `cosmos.frame_walk`.

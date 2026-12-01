@@ -249,7 +249,7 @@ The table of views, with each one's price and status, is `TIERS.md` §2. What it
   numbers. The alignment result is a computer-assisted proof for real 4-qubit Boolean phase
   states and real cubic phase states on at most 6 qubits; sweeps on states of at most three
   qubits are a CONVERGENT FINDING on the theorem of Bravyi et al. (2019): confirmation, with no open
-  territory tested.
+  territory tested. The exact search at `n = 9` (`|CCZ>^{⊗3}`, `729/4096`) and `n = 10` (`|K_5^(3)>^{⊗2}`, `1/4`, multiplicative) is banked in `conformance/rank/STABFID45_RESULTS.md`, Rust-verified in `STABFID45_RUST_RESULTS.md`.
 
 ## Toy checks and engineering artifacts
 
@@ -268,18 +268,18 @@ These are in the repository and are not evidence for any claim above.
   The workbench smoke check (`docs/workbench/smoke.mjs`) holds its mass accounting to strict
   bounds. Its molecular level (`engine/crates/holon-render/src/mw_water.rs`) simulates
   water (the mW model), refereed against the model's published values: density `0.9985`
-  g/cm³ against `0.997`; cohesive energy `10.05` kcal/mol; melting bracketed between 265 and
-  280 K by direct coexistence against the published 274.6 K. Other materials (silicon,
-  silver, gold, copper) are in progress. The melting and boiling
-  points the cube uses are one-point calibrations to the mW model, not measurements. The
+  g/cm³ against `0.997`; cohesive energy `10.05` kcal/mol. The new molecular core (`species_md.rs`,
+  on main) carries silicon and three metals, refereed against published values. Melting is
+  a one-point calibration to the published 274.6 K, not a coexistence measurement; no coexistence
+  record is on main or on any pushed branch. The melting and boiling points the cube uses are one-point calibrations to the mW model, not measurements. The
   nuclear binding number it displays is a proxy (`TIERS.md` §1, the nucleus row).
 - **The cube's coarse path** (on the main branch): with mean-plus-slope coarse blocks a 1 m
   standing wave stays within `0.026` m of the fine solver against a `0.25` m budget
   (`coarse_path_tracks_fine_path_on_a_standing_wave`, `engine/crates/holon-render/src/km_world.rs`).
-- **The cube's fine solver, on a branch not yet merged.** The fine shallow-water solver
-  passes three outside referees (standing-wave period to `0.0014 %`, the Stoker dam-break
-  plateau and shock position, a lake at rest); its shock is smeared over about 14 cells and
-  a standing wave loses `1.6 %` of its amplitude in half a period.
+- **The cube's fine solver, on the main branch.** The fine shallow-water solver passes three
+  outside referees, all held, stakes committed before the first run (`engine/crates/holon-render/tests/km_referees.rs`):
+  standing-wave period to `0.0014 %`, the Stoker dam-break plateau (depth error `0.028` m, velocity `0.24 %`)
+  and shock, a lake at rest; its shock is smeared over about 14 cells and a standing wave loses `1.6 %` of its amplitude in half a period.
 
 ## The current understanding
 
@@ -315,7 +315,7 @@ cites, and a result that lives on a branch or in a note is marked where it is us
    is largest there. The clock that matters is the reader's rate against the washout, not
    the cosmic expansion. *The crossover: ESTABLISHED BY CONVERGENCE with the quantum Zeno
    crossover of Blanchet, Di Bari and Raffelt, on a model reproduced by a second instrument
-   (pull request #53, not on the main branch). "The frame rate forces what is seen", the
+   (on the main branch: `conformance/baryo/`, `engine/crates/holon-baryo`). "The frame rate forces what is seen", the
    frame being the reader's rate: THE PROJECT'S READING.* The overshoot's size belongs to a
    two-flavour toy; a fuller published calculation shows about a 4 % effect.
 4. **Closure fixes forms and resting values, and leaves the sizes of transient passages to
@@ -365,52 +365,52 @@ cites, and a result that lives on a branch or in a note is marked where it is us
    history; predicted not, because latent heat writes the phase into the energy) and the
    collapse stake of statement 5. *Both STAKED, UNREAD.*
 
-10. **The frame.** The universe runs at a frame rate, and the frame rate forces what is
-    seen. At a finite frame rate the two orders of the walk, read then evolve and evolve
-    then read, differ by `c / n`, with `n` the frames per Hubble time. *MEASURED in the
-    engine's leptogenesis walk* (`conformance/baryo/overshoot1/FRAME_COEFF.md`): `c = 0.30`
-    to `0.35` at its maximum across washout strengths 8 to 46, with measured order `1.0000`;
-    zero with the read off or the washout off; unchanged under a flip of the CP source.
-    *MEASURED in the engine's two-sector walk* (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`):
-    with leptons and antileptons as two sectors that decay at the same rate, with no CP
-    phase in the decay, the same washout and the same reader, and the two sectors taking
-    each frame in opposite orders, a net excess of one over the other appears. It is zero
-    with the same order in both, with no reader or with no washout; it flips sign exactly
-    when the orders are swapped; it is first order in one over the frames per Hubble time
-    (measured orders `1.0005`, `0.9992`, `1.0002`); and per decay it equals the order
-    difference to `1e-10`. The two sectors receive the same from the decay and from the
-    reader, and the washout acts on them differently. With the largest net excess per decay
-    times the frame count, `2.529e-2` at washout strength 8 falling to `3.68e-3` at 46, the
-    observed `6.1e-10 = 0.0096 × A_max / n` gives `4.0e5` down to `5.8e4` frames per Hubble
-    time; with the frame as the Planck time the epoch is `4.7e15` to `1.22e16` GeV, the
-    grand-unification scale. At washout strength 46, the atmospheric neutrino mass scale,
-    the walk gives `5.8e4` frames and `1.22e16` GeV; the relation with the cosmological
-    constant gives `4.76e4` frames and `1.35e16` GeV. The matter excess, the Planck time
-    and one walk measured in this engine place the origin of matter where the forces unify.
+    10. **The frame.** The universe runs at a frame rate, and the frame rate forces what is seen. On the frame's own
+    walk (frames of fixed duration) the matter excess comes from decays at the grand-unification scale: `5.56e4` to
+    `2.55e4` frames per Hubble time, `1.25e16` to `1.85e16` GeV, and no lower than `1.25e16` GeV; one decay feeds one
+    sector. The same frame counts give dark energy: with `N × n* = 4.883e65` the final horizon is `8.8e60` to `1.9e61`
+    cells, and the measured `1.026e61` sits at `n* = 4.76e4` and `1.35e16` GeV, inside that range; the same relation
+    gives a lightest neutrino of `2.24` meV. The reader is predicted: the walk runs at a reader rate of `0.03` to
+    `0.5` of the expansion rate, where the Standard Model's tau Yukawa gives `2.5e-5`; the frame predicts a
+    lepton-flavour interaction a thousand times stronger at `1e16` GeV, a tau Yukawa of `0.4` to `0.7`, the value of
+    Yukawa unification at tan β of 45 to 55. Measured by FRAME-JOIN-1 (`conformance/omega/FRAME_JOIN1_RESULTS.md`): at inputs fixed in advance the walk gives `n* = 1.686e4`, a reader rate of `0.0358` and `T* = 1.88e16` GeV, and the relation gives a final horizon of `1.979e61` cells, `1.929` times the measured one; the lightest neutrino is `2.24` meV, normal ordering sums to `61.36` meV against the bound `64.2` meV (inverted: `102.77` meV), and the frame predicts normal ordering.
 
-    The same count of frames gives: mass as a wall's reversal rate (a proton once in
-    `1.3e19` frames; Feynman's checkerboard); gravity's strength as the frame rate in other
-    units, `G = c⁵ τ² / ħ`; the seesaw at that epoch, `0.003` eV beside measured `0.009` and
-    `0.05` eV; the cosmological constant, `3 / N² = 2.850e-122` in Planck units with
-    `N = 1.026e61` the horizon's final size in cells, and the dark-energy fraction,
-    `(n / N)² = 0.8276² = 0.685` with `n = 8.492e60` the horizon in cells; the Record's
-    capacity, `π N² = 3.307e122` (Gibbons and Hawking); `N` itself, `1.024e61` from the flat
-    Friedmann equation and the matter the frame counts, and `N × n* = 0.0201 (M_Planck / v)⁴
-    = 4.883e65` from the seesaw mass at the epoch, `2.24` meV, with `N = 1.026e61` at
-    `n* = 4.76e4` (`conformance/omega/DERIVE_N_NOTE.md`; the scale coincidence is Fardon,
-    Nelson and Weiner's); `N` in atomic units, `N (m_p / M_Planck)² (m_e / M_Planck) = 2.54`
-    (Dicke; Carr and Rees); the photons in the Hubble sphere, `4.448e87`; the ratio of gravity to
-    electromagnetism between two protons, `(7.7e-20)² × 137 = 8.1e-37` (Dirac's large
-    numbers); horizon entropy (Bekenstein and Hawking); and time dilation (special
-    relativity). Each named result is a convergent finding. On this record it gives: why
-    the conserved fields with a short record close (the water cube's slope, about `0.19` m
-    to `0.026` m); why resting values come out and transient sizes follow rates; why shot
-    noise is the Record leaking back
-    (`conformance/water_observatory/FLUID_ELEMENT_RESPONSE.md`); why the viewer's frame
-    sets budgets (`conformance/water_observatory/ACUITY_B_RESULTS.md`); and why a fermion
-    is a wall between cells (`conformance/crystal/FERMION0_RESULTS.md`,
-    `conformance/crystal/KINK0_RESULTS.md`). The items, with their arithmetic, are
-    `OBJECT.md`, "The frame".
+    *MEASURED in a leptogenesis model* (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`; three stakes, three met). At
+    a finite frame rate the two orders of the walk, read then evolve and evolve then read, differ by `c / n`, with `n`
+    the frames per Hubble time. The difference is the change in the read's strength per frame times the yield's
+    sensitivity to the read's rate, `c = d ln Tr / d ln κ`: 12 of 12 cells, worst error `5.3e-5`; exactly zero where
+    the read's strength does not change. On the frame's own walk it is first order in one over the frame count, with
+    coefficient `−∫ρ(z) z⁻² dz`, predicted in advance, measured within 1% (`−0.0983` against `−0.0984`).
+
+    *Two sectors* (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`): leptons and antileptons decay at the same rate,
+    with no CP phase in the decay, the same washout and the same reader; opposite orders give a net excess of one over
+    the other; the same order gives zero; swapping the orders flips the sign exactly. Opposite orders is the
+    CPT-consistent pairing, and the assignment of orders is the CP-odd input.
+
+    The grid's arithmetic. In frame units the cosmological constant is `3 / N²` with `N = 1.026e61` the horizon's
+    final size in cells; `n / N = tanh(3t / 2N)`, and the dark-energy fraction is `(n / N)² = 0.8276² = 0.685` with `n
+    = 8.492e60` the horizon in cells; the age is `8.075669e60` frames, and the Record's capacity is `π N² = 3.307e122`
+    nats, the horizon's entropy (Gibbons and Hawking). The counts take the cell as exactly one Planck length, which is
+    put in, and the ratios, the tanh form and the entropy do not depend on it. `N` follows from the flat Friedmann
+    equation and the matter the frame counts, `1.024e61` (`conformance/omega/DERIVE_N_NOTE.md`).
+
+    Exact results of the walk, each a convergent finding: in one space dimension the Dirac equation as its
+    long-wavelength limit with an exact light cone (Feynman's checkerboard and successors), mass as a wall's
+    reversal rate (a proton once in `1.3e19` frames, put in); a U(1) connection and whole-number charges
+    forced on the grid's edges by a walker's unread phase (kinematics only); `N` from the flat Friedmann
+    equation; `N` in atomic units, `N (m_p / M_Planck)² (m_e / M_Planck) = 2.54` (Dicke; Carr and Rees); the
+    photons in the Hubble sphere, `4.448e87`; the ratio of gravity to electromagnetism between two protons,
+    `(7.7e-20)² × 137 = 8.1e-37` (Dirac's large numbers); horizon entropy (Bekenstein and Hawking); time
+    dilation (special relativity). On this record it gives the water cube's slope (about `0.19` m to `0.026`
+    m), resting values against transient sizes, shot noise as the Record leaking back, the viewer's frame as
+    the budget, and the fermion as a wall between cells (`OBJECT.md`, "What the frame explains").
+
+    *Open, and what decides it* (`OBJECT.md`, "The frame"): the cell's size from the horizon entropy per cell; Lorentz
+    covariance in three dimensions with interactions; gravity's strength (Newton's constant is the choice of cell);
+    the gauge groups, couplings and masses; the unification check (the three couplings cross only with
+    superpartners, at
+    `9.8e15`, `1.45e16` and `2.5e16` GeV, the textbook result).
+
 
 ## What the project has earned: the convergent-findings ledger
 
@@ -444,24 +444,24 @@ means the prior art is not named in the stake. Standing is unchanged by appearin
 | an exact screen of nine-variable Boolean functions | the cubic ceiling `196` of Brier and Langevin (2003) | none of `1,471` above it; says nothing about the global maximum | `conformance/rank/rm2_n9_evo_cuda.cu` |
 | closure, view, defect and rent as one object | the same objects reached independently by "Six Birds" (Tsiokos 2026), with the ancestors named under "Credits and priority" | a two-way concept map; cross-validation not yet run | `conformance/omega/PRIOR_ART_CONVERGENCE.md` |
 | the phase-map tool on solar-wind data, no driver named | Burton's 1975 driver of the ring current: the southward field and the electric field built from it | the campaign stands as EXPLORATORY (`TIERS.md` §1.5), and it did not credit Burton, which is a fault recorded here | `conformance/acd/ACD2_RESULTS.md` |
+| the lattice Schwinger chain at zero staggered mass, the hidden mass `1/(8√x)` inserted and nothing fitted | Dempsey, Klebanov, Pufu and Zan's mass shift (arXiv 2206.05308) and the mass-perturbation formula of Coleman, Jackiw and Susskind with Adam's second order | HIT (four blind stakes met), and a convergent finding: the "massless" chain's gap excess is its hidden mass; the `μ = 0` over `μ = −¼` difference at `x = 7` is `0.084130` against `0.0845734`, and the cancelled chain sits on `1/√π` to `0.19 %` and `0.10 %` at `x = 7, 12.25`; their result, our confirmation at two new couplings on an open chain; 1+1D and vector-like only | `conformance/crystal/VACUUM_GAP1_RESULTS.md` |
 
-**Read on branches or in notes not yet on the main branch.** Each is marked with where it
-lives. None is in the count for the main branch until it lands.
+**Read on branches, in notes, or landed on main since the table above was written.** Each
+is marked with where it lives. None is in the count until it is a row above.
 
 - The molecular probe arrives at the published mW water model (Molinero and Moore 2009):
   density `0.9985` against `0.997` g/cm³ and the cohesive energy (on main, pull request
-  #51), and the melting point by direct ice–liquid coexistence, 265 to 280 K against 274.6 K
-  (on a branch).
+  #51). Melting is a one-point calibration on main; a direct-coexistence bracket (265 to
+  280 K) has no record on main or on any pushed branch.
 - The shallow-water solver arrives at the linear standing-wave period, to `0.0014 %`, and at
-  Stoker's 1957 dam-break plateau and shock position (branch).
+  Stoker's 1957 dam-break plateau and shock position (on main, `km_referees.rs`).
 - The new molecular core arrives at Stillinger–Weber silicon's cohesive energy and lattice
   constant, and at Sutton–Chen silver, gold and copper's cohesive energies, lattice
-  constants and bulk moduli (branch `feat/species-md`).
+  constants and bulk moduli, the moduli within 10 % (on main, `species_md.rs`).
 - A second instrument reproduces every banked number of the sibling study of flavoured
-  leptogenesis, both of its kills included (pull request #53).
-- The lattice vacuum's gap at three couplings matches the continuum mass-perturbation
-  formula with the published staggered mass shift (Dempsey, Klebanov, Pufu and Zan) to 0.1
-  to 0.5 %. This is a retrodiction; blind stakes are being drafted (a note, not in any tree).
+  leptogenesis, both of its kills included (on main: `conformance/baryo/`, `engine/crates/holon-baryo`).
+- The lattice vacuum's gap and its hidden staggered mass: now a ledger row above (VACUUM-GAP-1,
+  four hits). The three-coupling retrodiction is spent as support and is not a stake.
 - The phase map applied to the matter–antimatter problem arrives at Sakharov's conditions;
   "dark is the base, light the dynamics on top, one shared variable" arrives at asymmetric
   dark matter with a dark mass near 5 GeV; the reader against washout arrives at the quantum
@@ -473,12 +473,12 @@ lives. None is in the count for the main branch until it lands.
 - A review of sixty failed results arrives at "the conserved fields with a short record of
   themselves are a closed view", which is the Mori–Zwanzig projection picture (a note; the
   reviewer credits it from memory).
-- MISS, on a branch: at equal cost the standard residual indicator beats the project's own
-  refinement rule on two of three scenarios. The rule lost; the head-to-head that ranked the
-  established method first is what earned the reading.
+- MISS 22, on main (`engine/crates/holon-render/tests/km_criterion_head_to_head.rs`): at equal
+  cost the project's own refinement rule fails its stake in all three scenarios, and loses to
+  the standard residual indicator at mid cost in two (listed with the misses below).
 
-**Hits.** Eighteen stakes of the project's own are recorded in the root documents as met.
-Six of them are also convergent findings and are marked so in the ledger. The count is of
+**Hits.** Twenty-seven stakes of the project's own are recorded in the root documents as met.
+Ten of them are also convergent findings and are marked so in the ledger. The count is of
 what these documents state, not of every met gate in `conformance/`.
 
 1. the Schwinger meson mass inside its frozen band, 18 of 18 points (`conformance/crystal/SCHWINGER3_RESULTS.md`);
@@ -500,15 +500,27 @@ what these documents state, not of every met gate in `conformance/`.
 17. the selection rule on its plants, 20 of 20 (`conformance/scene/SELECT1_RESULTS.md`);
 18. the two-sector walk's tests (a) to (f), committed before the module that passes them;
     test (e) carries one tolerance changed after its first run (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`).
+19. the law of step order, `c = d ln Tr / d ln κ`, 12 of 12 cells with worst error `5.3e-5`, stake S1 (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`);
+20. the constant-strength ladder giving zero, `D = 0.0` exactly at every rung in all 12 cells, stake S2 (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`);
+21. the fixed-duration walk's order, sign and coefficient, order `1.00` to `1.02`, sign opposite to the earlier ladder, `−∫ρ(z) z⁻² dz` within 1%, stake S3 (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`).
+22. the joining relation on the frame's own walk, FRAME-JOIN-1 J1: at inputs fixed in advance the walk gives `n* = 1.686e4` frames per Hubble time and a final horizon `1.979e61` cells, `1.929` times the measured `1.026e61`, inside the staked factor of 2 (`conformance/omega/FRAME_JOIN1_RESULTS.md`);
+23. the lightest neutrino and its ordering, FRAME-JOIN-1 J2: `2.2404` meV from the measured horizon, normal ordering summing to `61.36` meV below the bound `64.2` meV and inverted ordering to `102.77` meV above it (`conformance/omega/FRAME_JOIN1_RESULTS.md`).
+24. VACUUM-GAP-1, S1: the lattice chain at `μ = 0`, `x = 7`, `M_∞/g = 0.647223` against the formula's `0.648763` within the staked `1.0 %` (`conformance/crystal/VACUUM_GAP1_RESULTS.md`);
+25. VACUUM-GAP-1, S2a: the cancelled chain at `μ = −¼`, `x = 7`, `M_∞/g = 0.563094` against `1/√π = 0.564190` within the staked `1.5 %` (`conformance/crystal/VACUUM_GAP1_RESULTS.md`);
+26. VACUUM-GAP-1, S2b: the cancelled chain at `x = 12.25`, `M_∞/g = 0.563638` within the staked `1.5 %` of `1/√π` (`conformance/crystal/VACUUM_GAP1_RESULTS.md`);
+27. VACUUM-GAP-1, SD: the arm difference at `x = 7`, `0.084130` against the formula's `0.0845734` within the staked `±0.0025` (`conformance/crystal/VACUUM_GAP1_RESULTS.md`).
 
-**NEW.** One candidate, and no more: the stabilizer-alignment proof (`TIERS.md` §2), run
-under a frozen protocol (`conformance/rank/STAB_ALIGN_PREREG.md`) and extending the theorem
-of Bravyi et al. No literature screen is recorded for it, so it is a candidate and not yet
-counted as new. The exact laws on the project's own finite models (the cross-face rent law,
+The count after VACUUM-GAP-1: hits `23 + 4 = 27`; hits that are also convergent findings `6 + 4 = 10` (the four share one ledger row, a CONVERGENT FINDING on Dempsey, Klebanov, Pufu and Zan); ledger rows `23 + 1 = 24`; misses unchanged at 22; NEW unchanged.
+
+**NEW.** Screened 2026-11-29 against Bravyi et al. (2019, sections 6.2 to 6.3): the alignment
+criterion, and the `n = 9` and `n = 10` values it forces, are theirs (a CONVERGENT FINDING).
+New, as far as the screen read: the enumeration of alignment over real 4-qubit Boolean and cubic
+states on at most 6 qubits, `F(K_5^(3)) = 1/2`, and exact integer fidelity with a certified best
+state at `n = 10` (published reach: `n = 9`, floating point). The exact laws on the project's own finite models (the cross-face rent law,
 the lattice boundary fraction, the deficit ladder) were staked in advance, but nothing was
 screened against them, so they are not counted either.
 
-**MISS.** Twenty-one stakes or claims that failed are named in the three root documents:
+**MISS.** Twenty-two stakes or claims that failed are named in the three root documents:
 
 1. the rent-record rider (`conformance/omega/SELECTOR3_RESULTS.md`);
 2. the selection funnel, dead on its base rate (`conformance/selector/SELECTOR5_REFUTATION.md`);
@@ -532,7 +544,12 @@ screened against them, so they are not counted either.
 19. the freezing run's own precondition (`FREEZE1_RESULTS.md`);
 20. the stated bar of the Lorenz-96 plant (`conformance/acd/acd3_lorenz96_blind.py`);
 21. a walk with one frame per Hubble time, excluded by the blind run: the frame is far
-    finer than the expansion (`conformance/baryo/OVERSHOOT1_RESULTS.md`).
+    finer than the expansion (`conformance/baryo/OVERSHOOT1_RESULTS.md`);
+22. the project's own refinement criterion against the standard residual indicator at equal
+    cost: the stake fails in all three scenarios (in the first only on the energy metric, at
+    costs the record calls interpolation across a gap); at mid cost the rule loses to the
+    residual indicator in the Gaussian hump and to both prior-art indicators in the dam break
+    (`engine/crates/holon-render/tests/km_criterion_head_to_head.rs`, read 2026-11-29, run 2).
 
 ## Wagers
 
@@ -662,3 +679,6 @@ What would add a NEW entry is one of: the selection rule passing blind on an unr
 a nontrivial quantitative bound or prediction forced before the data is read
 (`CAMPAIGNS.md`); or a size of the organised portion predicted before it is read. No
 credence is staked on it here; the kills decide.
+
+
+**The frame's own walk, measured result:** the frame gives the matter excess at the grand-unification scale, `1.25e16` to `1.85e16` GeV, on three stakes met, and ties it to dark energy: the walk's frame counts give a final horizon of `8.8e60` to `1.9e61` cells against the measured `1.026e61`. It predicts the reader: a lepton-flavour interaction a thousand times the Standard Model's at `1e16` GeV. See the block at the end of `OBJECT.md`.

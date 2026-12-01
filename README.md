@@ -8,9 +8,9 @@ deterministic, auditable results at every scale.
 that is whether its primitives (closure, the commuting square, carriage, the two portions)
 reach what the field has already established without being told the answer. Each such
 arrival is a CONVERGENT FINDING, credited by name to the programme it belongs to. On the
-main branch the record holds 23 convergent findings, 18 hits (stakes of the project's own,
+main branch the record holds 24 convergent findings, 27 hits (stakes of the project's own,
 typed before the read, that landed inside their bars), no result counted as NEW (one
-candidate), and 21 named misses. Further convergent findings read on branches and in notes
+candidate), and 22 named misses. Further convergent findings read on branches and in notes
 are listed beside the ledger (`STANCE.md`, "What the project has earned: the
 convergent-findings ledger").
 
@@ -22,16 +22,25 @@ size of dark energy's organised share, whether any organised variable is ever in
 that memory) sits in the third, which is the project's reading and is probed by two staked,
 unread tests.
 
-**The frame.** The universe runs at a frame rate, and the frame rate forces what is seen. At
-a finite frame rate the two orders of a walk differ by `c / n`, and the engine measures
-`c = 0.30` to `0.35`, first order exactly, in its leptogenesis walk. With leptons and
-antileptons as two sectors taking each frame in opposite orders, and no CP phase in the
-decay, the engine measures a net excess of one over the other; with the observed excess and
-the frame as the Planck time it places the origin of matter at `4.7e15` to `1.22e16` GeV,
-the grand-unification scale. In frame units the cosmological constant is `3 / N²` with `N`
-the horizon's final size in cells, and the dark-energy fraction is the square of how far
-the horizon has grown toward it, `0.8276² = 0.685`. `N` follows from the flat Friedmann equation and the
-matter the frame counts, `1.024e61` beside `1.026e61` (`OBJECT.md`, "The frame").
+**The frame.** The universe runs at a frame rate, and the frame rate forces what is seen. On
+the frame's own walk (frames of fixed duration) the matter excess comes from decays at the
+grand-unification scale: `5.56e4` to `2.55e4` frames per Hubble time, `1.25e16` to `1.85e16`
+GeV, and no lower than `1.25e16` GeV. The same frame counts give dark energy: with `N × n* =
+4.883e65` the final horizon is `8.8e60` to `1.9e61` cells, and the measured `1.026e61` sits at
+`n* = 4.76e4` and `1.35e16` GeV, with a lightest neutrino of `2.24` meV. The reader is
+predicted: a reader rate of `0.03` to `0.5` of the expansion rate, where the Standard Model's
+tau Yukawa gives `2.5e-5`; the frame predicts a lepton-flavour interaction a thousand times
+stronger at `1e16` GeV, a tau Yukawa of `0.4` to `0.7`, Yukawa unification at tan β of 45 to
+55. Measured in a leptogenesis model, on three stakes committed before the runs and met, and on two more, FRAME-JOIN-1 (a final horizon `1.929` times the measured one, inside the staked factor of 2; normal neutrino ordering, summing to `61.36` meV)
+(`conformance/baryo/overshoot1/CONST_TAU_WALK.md`). The difference between the two orders of a
+step is the change in the read's strength per frame times the yield's sensitivity, `c = d ln Tr
+/ d ln κ`: 12 of 12 cells, worst error `5.3e-5`; on the walk it is first order in one over the
+frame count, with coefficient `−∫ρ(z) z⁻² dz`, predicted and measured within 1%. Beneath these
+stands the grid's arithmetic: in frame units the cosmological constant is `3 / N²` with `N =
+1.026e61` the horizon's final size in cells, `n / N = tanh(3t / 2N)`, the dark-energy fraction
+`0.8276² = 0.685`, the age `8.075669e60` frames and the Record's capacity `π N² = 3.307e122`
+nats, the horizon's entropy; `N` follows from the flat Friedmann equation and the matter the
+frame counts, `1.024e61` beside `1.026e61` (`OBJECT.md`, "The frame").
 
 The lead's judgement of where the weight sits among the rival readings is a
 table in `OBJECT.md`. All ten statements, with their standings, are in `STANCE.md`, "The current
@@ -198,3 +207,6 @@ where we prove that maintenance creates what it maintains. No citation links the
 programmes in either direction; we count it as a convergent finding, corroboration that the
 underlying object is real, not a priority contest. The two-way concept map and the
 cross-validation protocol are in `conformance/omega/PRIOR_ART_CONVERGENCE.md`.
+
+
+**The frame's own walk, measured result:** the frame gives the matter excess at the grand-unification scale, `1.25e16` to `1.85e16` GeV, on three stakes met, and ties it to dark energy: the walk's frame counts give a final horizon of `8.8e60` to `1.9e61` cells against the measured `1.026e61`. It predicts the reader: a lepton-flavour interaction a thousand times the Standard Model's at `1e16` GeV. See the block at the end of `OBJECT.md`.

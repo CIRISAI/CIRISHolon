@@ -1,0 +1,31 @@
+grace-sched: 163201-4327d3 queued: holon:holon unify links s3_su3_r2, peak 1 GB (declared), cap 2.5 GB, low
+grace-sched: 163201-4327d3 waits: the last slot is kept for the critical persist:persist: lib check, which is waiting
+grace-sched: 163201-4327d3 waits: 4 jobs running, the most this box runs at once
+grace-sched: 163201-4327d3 waits: the last slot is kept for the critical persist:persist: lib check, which is waiting
+grace-sched: 163201-4327d3 waits: 4 jobs running, the most this box runs at once
+grace-sched: 163201-4327d3 waits: the last slot is kept for the critical persist:persist: present lane tests, one job, which is waiting
+grace-sched: 163201-4327d3 waits: 4 jobs running, the most this box runs at once
+grace-sched: 163201-4327d3 waits: the last slot is kept for the critical persist:persist: present lane tests, one job, which is waiting
+grace-sched: 163201-4327d3 waits: 4 jobs running, the most this box runs at once
+grace-sched: 163201-4327d3 waits: the last slot is kept for the critical persist:persist: present lane tests, one job, which is waiting
+grace-sched: 163201-4327d3 waits: 4 jobs running, the most this box runs at once
+grace-sched: 163201-4327d3 waits: the last slot is kept for the critical persist:persist: present lane tests, one job, which is waiting
+grace-sched: 163201-4327d3 waits: 4 jobs running, the most this box runs at once
+grace-sched: 163201-4327d3 waits: the last slot is kept for the critical edge:edge 47 shaping conformance, which is waiting
+grace-sched: 163201-4327d3 waits: memory: needs 2.5 GB for its cap and 1.0 GB plus the 6 GB floor for its expected peak, 6.6 GB projected free once running jobs reach their peaks
+grace-sched: 163201-4327d3 waits: 4 jobs running, the most this box runs at once
+grace-sched: 163201-4327d3 waits: the last slot is kept for the critical persist:persist: present lane tests, one job, which is waiting
+grace-sched: 163201-4327d3 waits: behind CIRISClient:gradle-test, which has waited 42 min; nothing passes it now
+grace-sched: 163201-4327d3 running (cap 2.5 GB, KSM merge on): env RAYON_NUM_THREADS=1 CARGO_GUARD_LOCK=/tmp/cargo_guard.holon.lock CARGO_GUARD_MAX_GB=2 CARGO_GUARD_FLOOR_GB=8 CARGO_INCREMENTAL=0 CARGO_BUILD_JOBS=2 LINKS_N=3 LINKS_L=8 LINKS_RMIN=2 LINKS_RMAX=2 LI
+cargo_guard: lock held, 19 GB available, cap 2 GB, jobs 2, threads 2: cargo test --release -p holon-unify --test links -- --ignored --nocapture --exact run_s3
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.09s
+     Running tests/links.rs (target/release/deps/links-f47701fe6f824831)
+
+running 1 test
+test run_s3 has been running for over 60 seconds
+S3 N=3 L=8 x=1 mu=40 mut=None r=2 dim=2346120 E=-477.5914349367 iters=56 converged=true
+test run_s3 ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 116.74s
+
+grace-sched: 163201-4327d3 done: rc 0, 117 s, need 0.1 GB (memory.peak 0.1, estimate 1)

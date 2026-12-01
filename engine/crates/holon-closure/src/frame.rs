@@ -4,7 +4,7 @@
 //!
 //! `OBJECT.md` "The frame" and `STANCE.md` statement 10 say the universe runs at a frame
 //! rate: one frame is the Planck time, one cell is the Planck length, light moves one cell
-//! per frame, a particle of mass `m` reverses once in `M_Planck / m` frames, and every large
+//! per frame, a particle of mass `m` has a reversal amplitude `m / M_Planck` per frame and so a coherent period of `M_Planck / m` frames, and every large
 //! number about the universe is a count of frames. This module is that arithmetic, so that
 //! no number the documents or the registry state about the grid is typed by hand: each is a
 //! function here with a test (`tests/frame.rs`) holding its expected value.
@@ -23,7 +23,7 @@
 //! matter-plus-constant expansion is `n(t) = N tanh(3 t / 2N)`, with `t` in frames. RADIATION
 //! IS NEGLECTED, which changes the earliest history and the age by a part in `1e4`, not the
 //! form. Dark energy's share of the density is `(n / N)^2`, `Lambda = 3 / N^2` in cell units,
-//! and the Record's capacity is `pi N^2` cells.
+//! and the Record's capacity is `pi N^2` nats: the horizon's entropy, a quarter of its area `4 pi N^2` in cell areas.
 //!
 //! # What it refuses
 //!
@@ -124,8 +124,8 @@ pub fn frames(time_s: f64) -> R {
     out(nonneg(time_s, "time_s")? / PLANCK_TIME_S, "frames")
 }
 
-/// Frames per reversal of a particle of mass `m`: `M_Planck / m` (mass is the reversal
-/// rate). Units: GeV, GeV to frames. Proton `1.30e19`, electron `2.39e22`.
+/// The coherent period, in frames, of the reversal amplitude of a particle of mass `m`: `M_Planck / m` (the amplitude per frame is `m / M_Planck`, not a
+/// probability or a rate of events). Units: GeV, GeV to frames. Proton `1.30e19`, electron `2.39e22`.
 pub fn reversal_period_frames(mass_gev: f64) -> R {
     out(PLANCK_MASS_GEV / positive(mass_gev, "mass_gev")?, "reversal_period_frames")
 }
@@ -198,8 +198,8 @@ pub fn frames_until_fraction(n: f64, n_final: f64, f: f64) -> R {
     out(2.0 * n_final / 3.0 * (f.atanh() - (n / n_final).atanh()), "frames_until_fraction")
 }
 
-/// The Record's capacity in cells, `pi N^2` (the horizon's area in cells, up to the usual
-/// factor). Refuses non-positive `N`.
+/// The Record's capacity in nats, `pi N^2`: the horizon's entropy, a quarter of its area `4 pi N^2` in cell
+/// areas (Bekenstein and Hawking). Refuses non-positive `N`.
 pub fn record_capacity(n_final: f64) -> R {
     let nf = positive(n_final, "n_final")?;
     out(std::f64::consts::PI * nf * nf, "record_capacity")
@@ -294,7 +294,8 @@ pub struct Summary {
     pub to_0999_gyr: f64,
     /// The characteristic time, `N` frames, in billions of years.
     pub n_frames_gyr: f64,
-    pub capacity_cells: f64,
+    /// The Record's capacity, nats: `pi N^2`, a quarter of the horizon's area in cell areas.
+    pub capacity_nats: f64,
     pub written_fraction: f64,
     pub lambda_cell_units: f64,
     pub lambda_per_m2: f64,
@@ -325,7 +326,7 @@ impl Universe {
     pub fn frames_until(&self, f: f64) -> R { frames_until_fraction(self.n, self.n_final, f) }
     /// Dark energy's share now, `(n / N)^2` (equals `Omega_Lambda` by construction).
     pub fn dark_energy_fraction(&self) -> f64 { (self.n / self.n_final).powi(2) }
-    /// The Record's capacity, cells.
+    /// The Record's capacity, nats: a quarter of the horizon's area in cell areas.
     pub fn record_capacity(&self) -> f64 { std::f64::consts::PI * self.n_final * self.n_final }
     /// `Lambda` in cell units.
     pub fn lambda_cell_units(&self) -> f64 { 3.0 / (self.n_final * self.n_final) }
@@ -358,11 +359,80 @@ impl Universe {
             to_0999_frames: c,
             to_0999_gyr: g(c),
             n_frames_gyr: g(self.n_final),
-            capacity_cells: self.record_capacity(),
+            capacity_nats: self.record_capacity(),
             written_fraction: self.dark_energy_fraction(),
             lambda_cell_units: self.lambda_cell_units(),
             lambda_per_m2: self.lambda_per_m2(),
             dark_energy_density_planck: 3.0 / (8.0 * std::f64::consts::PI) * self.omega_lambda / (self.n * self.n),
         }
     }
+}
+
+// ---- FRAME-JOIN-1 (`conformance/omega/FRAME_JOIN1_STAKE.md`): the joining relation, the lightest neutrino, the ordered sums, the washout strength. ----
+
+/// The joining constant `N n* = sqrt(3/8pi) (M_Pl/v)^4 / h`, `h = 1.66 sqrt(g*)`: from `rho_Lambda = m^4`, `m = v^2/M*`, `M* = T*`, `n* = M_Pl^2/(h T*^2)`.
+/// `4.883e65` at `g* = 106.75`, `v = 174` GeV (the printed `0.0201 (M_Pl/v)^4`); `3.336e65` at `g* = 228.75`.
+pub fn joining_constant(g_star: f64, v_gev: f64) -> R {
+    let g = positive(g_star, "g_star")?;
+    let v = positive(v_gev, "v_gev")?;
+    let h = HUBBLE_COEFF * g.sqrt();
+    out((3.0 / (8.0 * std::f64::consts::PI)).sqrt() * (PLANCK_MASS_GEV / v).powi(4) / h, "joining_constant")
+}
+
+/// The final horizon the relation predicts from the frame count per Hubble time at the origin of matter: `N_pred = joining_constant / n*`.
+/// Refuses `n* <= 0` (no excess, no epoch).
+pub fn final_horizon_from_epoch(n_star: f64, g_star: f64, v_gev: f64) -> R {
+    let n = positive(n_star, "n_star")?;
+    out(joining_constant(g_star, v_gev)? / n, "final_horizon_from_epoch")
+}
+
+/// The lightest neutrino mass in meV that the final horizon implies, `rho_Lambda^(1/4) = M_Pl (3/8pi)^(1/4) / sqrt(N)`. `2.24` meV at `N = 1.026e61`.
+pub fn lightest_mass_mev(n_final: f64) -> R {
+    let nf = positive(n_final, "n_final")?;
+    out(PLANCK_MASS_GEV * (3.0 / (8.0 * std::f64::consts::PI)).powf(0.25) / nf.sqrt() * 1.0e12, "lightest_mass_mev")
+}
+
+/// Mass ordering.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Ordering {
+    Normal,
+    Inverted,
+}
+
+/// The three masses in meV, as `[m1, m2, m3]` (light-neutrino labels, not sorted): the lightest `m_light` (meV), the solar splitting `dm21` and the
+/// atmospheric `|dm3l|` (eV^2). Normal: `m1 = m_light`, `m2^2 = m1^2 + dm21`, `m3^2 = m1^2 + dm3l` (`dm3l = Dm^2_31`). Inverted: `m3 = m_light`,
+/// `m1^2 = m3^2 + |dm3l|`, `m2^2 = m1^2 + dm21` (`|dm3l|` the size of `Dm^2_32`).
+pub fn neutrino_masses_mev(m_light_mev: f64, dm21_ev2: f64, dm3l_ev2: f64, ord: Ordering) -> Result<[f64; 3], FrameRefusal> {
+    let l = nonneg(m_light_mev, "m_light_mev")?;
+    let d21 = nonneg(dm21_ev2, "dm21_ev2")?;
+    let d3 = positive(dm3l_ev2, "dm3l_ev2")?;
+    let (d21, d3) = (d21 * 1.0e6, d3 * 1.0e6); // eV^2 -> meV^2
+    let r = match ord {
+        Ordering::Normal => [l, (l * l + d21).sqrt(), (l * l + d3).sqrt()],
+        Ordering::Inverted => {
+            let m1 = (l * l + d3).sqrt();
+            [m1, (m1 * m1 + d21).sqrt(), l]
+        }
+    };
+    for x in r {
+        finite(x, "mass")?;
+    }
+    Ok(r)
+}
+
+/// The sum of the three masses in meV.
+pub fn neutrino_sum_mev(m_light_mev: f64, dm21_ev2: f64, dm3l_ev2: f64, ord: Ordering) -> R {
+    Ok(neutrino_masses_mev(m_light_mev, dm21_ev2, dm3l_ev2, ord)?.iter().sum())
+}
+
+/// The washout strength `K = Gamma_D / H(M)` of a heavy neutrino with effective mass `m~` (meV): `Gamma_D = width_factor lambda^2 M / (8 pi)`,
+/// `lambda^2 = m~ M / (v^2 sin^2 beta)`, `H = h M^2 / M_Pl`: so `K = width_factor m~ M_Pl / (8 pi h v^2 sin^2 beta)`.
+/// `width_factor` is 1 (Standard Model, `m* = 1.069` meV at `g* = 106.75`) or 2 (lepton+Higgs and slepton+Higgsino, `m* = 0.7825` meV at `g* = 228.75`).
+pub fn washout_k(m_tilde_mev: f64, g_star: f64, sin2_beta: f64, width_factor: f64, v_gev: f64) -> R {
+    let m = positive(m_tilde_mev, "m_tilde_mev")? * 1.0e-12;
+    let g = positive(g_star, "g_star")?;
+    let s2 = positive(sin2_beta, "sin2_beta")?;
+    let w = positive(width_factor, "width_factor")?;
+    let v = positive(v_gev, "v_gev")?;
+    out(w * m * PLANCK_MASS_GEV / (8.0 * std::f64::consts::PI * HUBBLE_COEFF * g.sqrt() * v * v * s2), "washout_k")
 }

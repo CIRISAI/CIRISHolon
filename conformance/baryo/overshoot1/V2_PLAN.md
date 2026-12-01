@@ -40,7 +40,7 @@ basis, Delta-eps = 0 (E = eps1 P). dy/dz = g e_A - G y, G = A(z) + kappa R.
   (A, B, X) -> (A, B, X) + (e^{-kappa h} - 1) c (s2, -s2, c2), exact, and trace-preserving.
   So the damping constant is c = 1: the coherence falls as e^{-kappa Delta z}.
 
-**The walks** (over ticks k = 0 ... M-1, y_0 = 0): symmetric (Strang) R_{h/2} E_k R_{h/2};
+**The walks** (over ticks k = 0 ... M - 1, y_0 = 0): symmetric (Strang) R_{h/2} E_k R_{h/2};
 read-then-evolve E_k R_h; evolve-then-read R_h E_k. Tr = A + B at the end. The **defect** is
 Delta(kappa) = |Tr_RE - Tr_ER| / Tr0, the difference between the two one-sided walks.
 

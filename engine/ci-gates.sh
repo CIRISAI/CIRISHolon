@@ -978,6 +978,16 @@ else
   no "workbench artifact gate needs node, which is not on PATH (NOT skipped)"
 fi
 
+# 12. THE LADDER'S ARTIFACT, RUN (docs/ladder/smoke.mjs). The page's wasm is not committed, so this
+#     runs only where build-web.sh has built it (pages.yml always does, and runs the same file
+#     as a required step); with no wasm the gate is not run and says nothing.
+if command -v node >/dev/null 2>&1 && [ -f ../docs/ladder/holon_draw_ladder.wasm ]; then
+  node ../docs/ladder/smoke.mjs >/dev/null 2>&1 \
+    && ok "ladder artifact runs (story sentences, counts and fine print agree with the engine)" \
+    || { node ../docs/ladder/smoke.mjs 2>&1 | sed 's/^/    /'; \
+         no "ladder artifact runs (story sentences, counts and fine print agree with the engine)"; }
+fi
+
 # The end pages under docs/ladder/ cite the SHA-256 of the frame
 # declarations, their numbers and their links; end_smoke.mjs reads them against the registry and
 # the tree, so a page cannot drift from a declaration without this gate failing.

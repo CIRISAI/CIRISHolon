@@ -14,6 +14,9 @@ use holon_draw::{Acuity, Camera, Frame, Scene as DrawScene, Tile, PARAM_DIM};
 pub mod abi;
 pub mod nav;
 pub mod scenes;
+pub mod story;
+
+pub use story::{Chip, Control, Readout};
 
 /// The three proved coordination phases of `lean/CIRISHolon/Object.lean` (`Factors` / `Carried`),
 /// plus the open cosmological wager at the top of the ladder.
@@ -84,6 +87,34 @@ pub trait Scene {
     /// the host's time in seconds; `alpha` is the cross-fade weight, already applied by the
     /// ladder through each tile's settings, given in case a scene wants to skip detail.
     fn tiles(&mut self, z: f64, clock: f64, alpha: f64) -> Vec<Tile>;
+
+    // ---- the story of the frame (stage 1; `story.rs`) ----
+
+    /// The story scenes (1 to 11, `story::SCENES`) this rung tells; none for a rung that only
+    /// carries its count of cells and frames.
+    fn story(&self) -> &'static [u8] {
+        &[]
+    }
+    /// Which of the rung's story scenes is told at `z` (a rung that tells more than one decides).
+    fn story_at(&self, _z: f64) -> Option<u8> {
+        self.story().first().copied()
+    }
+    /// The chips this rung wears: by default its own status, in plain words.
+    fn chips(&self, _z: f64) -> Vec<Chip> {
+        vec![Chip::from_status(self.status())]
+    }
+    /// The numbers on the rung at `z` in a view `width_px` pixels wide. The FIRST TWO are always the
+    /// count of cells across the view and the frames light takes to cross it, from
+    /// `holon_closure::frame`; a rung with more adds them after.
+    fn readouts(&self, z: f64, width_px: f64) -> Vec<Readout> {
+        story::view_readouts(z, width_px)
+    }
+    /// The rung's one control, if it has one.
+    fn control(&self) -> Option<Control> {
+        None
+    }
+    /// Set the control to `v` (clamped to its range).
+    fn set_control(&mut self, _v: f64) {}
 }
 
 /// One pass: the frame of one visible rung, with the camera it was built for.
@@ -225,6 +256,9 @@ impl Ladder {
     pub fn standard(band: Band) -> Ladder {
         let mut s = scenes::micro::inward();
         s.extend(scenes::cosmos::outward());
+        // the story's two ends: one cell and the counted gap below the record, the horizon above
+        s.extend(scenes::frame::story());
+        s.extend(scenes::horizon::story());
         Ladder::new(s, band)
     }
 
@@ -311,6 +345,67 @@ impl Ladder {
     pub fn phase_at(&self, z: f64) -> Option<CoordinationPhase> {
         let best = visible(&self.rungs, z).into_iter().filter(|(i, _)| self.rungs[*i].z_hi > self.rungs[*i].z_lo).max_by(|a, b| a.1.total_cmp(&b.1))?;
         Some(self.scenes[best.0].phase())
+    }
+
+    /// The rung that carries most weight at `z`, if any is drawn there.
+    pub fn dominant(&self, z: f64) -> Option<usize> {
+        visible(&self.rungs, z).into_iter().filter(|(i, _)| self.rungs[*i].z_hi > self.rungs[*i].z_lo).max_by(|a, b| a.1.total_cmp(&b.1)).map(|b| b.0)
+    }
+
+    // ---- the story of the frame ----
+
+    /// The story scenes this ladder tells, in order, with no repeats.
+    fn story_scenes(&self) -> Vec<u8> {
+        let mut v: Vec<u8> = self.scenes.iter().flat_map(|s| s.story().iter().copied()).collect();
+        v.sort_unstable();
+        v.dedup();
+        v
+    }
+
+    /// How many scenes of the story this ladder tells.
+    pub fn story_len(&self) -> usize {
+        self.story_scenes().len()
+    }
+
+    /// The `i`th told scene's number and the zoom it is best seen at.
+    pub fn story_home(&self, i: usize) -> (u8, f64) {
+        let n = self.story_scenes().get(i).copied().unwrap_or(1);
+        (n, story::scene(n).home.0)
+    }
+
+    /// The story scene told at `z`: the dominant rung's.
+    pub fn story_at(&self, z: f64) -> Option<u8> {
+        self.dominant(z).and_then(|i| self.scenes[i].story_at(z))
+    }
+
+    /// The chips at `z`.
+    pub fn chips_at(&self, z: f64) -> Vec<Chip> {
+        self.dominant(z).map(|i| self.scenes[i].chips(z)).unwrap_or_default()
+    }
+
+    /// The numbers at `z` for a view `width_px` wide: the dominant rung's (cells, frames, then its own).
+    pub fn readouts(&self, z: f64, width_px: f64) -> Vec<Readout> {
+        self.dominant(z).map(|i| self.scenes[i].readouts(z, width_px)).unwrap_or_else(|| story::view_readouts(z, width_px))
+    }
+
+    /// The control at `z`: scene 11's button, else the dominant rung's own.
+    pub fn control_at(&self, z: f64) -> Option<Control> {
+        if self.story_at(z) == Some(12) {
+            return story::scene(12).control.map(Control::button);
+        }
+        self.dominant(z).and_then(|i| self.scenes[i].control())
+    }
+
+    /// Set the dominant rung's control at `z`.
+    pub fn set_control_at(&mut self, z: f64, v: f64) {
+        if let Some(i) = self.dominant(z) {
+            self.scenes[i].set_control(v);
+        }
+    }
+
+    /// Every sentence a visitor reads at `z`: the scene's, then the two counts in words.
+    pub fn visitor_sentences(&self, z: f64, width_px: f64) -> Vec<String> {
+        story::view_sentences(self.story_at(z).map(story::scene), &self.readouts(z, width_px))
     }
 }
 

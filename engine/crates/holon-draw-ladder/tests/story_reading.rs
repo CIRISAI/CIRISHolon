@@ -58,8 +58,6 @@ const SUPPLEMENT: &[(&str, &str)] = &[
     ("magnetism", "FRAME.md scene 7: 'electricity and magnetism'"),
     ("split", "FRAME.md scene 8: 'that traveling never splits'"),
     ("scientist", "FRAME.md scene 11: 'what scientists call dark energy'"),
-    ("mystery", "FRAME.md scene 11: 'It is not a mystery fluid'"),
-    ("fluid", "FRAME.md scene 11: 'It is not a mystery fluid'"),
     ("final", "FRAME.md scene 11: 'a final size'"),
     ("gravity", "FRAME.md scene 11: 'Gravity comes from the same counting'"),
     ("prediction", "the end panel's button: 'Predictions'"),
@@ -309,6 +307,9 @@ fn the_end_sentence_is_framemds_last_and_the_end_labels_are_the_three_controls()
                 "The pattern nature uses is the smallest one that keeps the count steady.", "For neighbouring cells to agree, something must carry the beat between them.", "The engine worked out the final size of the horizon from left-over matter alone.",
                 "The horizon has room for a fixed amount of writing.", "The universe, taken all at once, is one too.", "It grows toward a final size and never passes it.", "Gravity comes from the same counting.", "The little bit of left-over matter sets how big the horizon grows.",
                 "Its answer is less than twice the size we measure in the sky.", "The written part is what scientists call dark energy.", "That is why light has one speed, and why nothing goes faster.", "A holon is a whole thing: a view of the world that traveling never splits.", "It is also why electric charge comes in whole steps.",
+                "Time moves in tiny steps called frames.", "Light moves one cell every frame, and nothing goes faster.", "Nothing this small can be seen, so this is a diagram.",
+                "It is written at the horizon, the edge of what we can ever see.", "That writing is the record, and it is what scientists call dark energy.",
+                "The horizon still grows toward a final size, and the record is never erased.",
             ].contains(s);
             assert!(ok_in_frame || own || cut, "scene {}: {s:?} is neither in FRAME.md nor a listed cut of it", sc.n);
         }

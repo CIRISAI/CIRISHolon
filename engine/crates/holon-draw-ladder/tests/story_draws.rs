@@ -33,3 +33,18 @@ fn every_scene_told_draws_in_the_world_at_its_home() {
     assert!(empty.is_empty(), "scenes drawn empty:\n{}", empty.join("\n"));
 }
 
+
+/// The story on rails holds each scene for its own reading time: a short caption is not left
+/// on screen as long as a long one, and none is held past the time it takes to read.
+#[test]
+fn each_scene_is_held_for_its_reading_time() {
+    let l = Ladder::standard(Band { z_lo: 0.0, z_hi: 0.0, clamp: false });
+    let n = l.story_len();
+    let holds: Vec<f64> = (0..n).map(|i| l.story_hold(i)).collect();
+    for (i, h) in holds.iter().enumerate() {
+        assert!((6.0..=18.0).contains(h), "scene {} held {h:.1} s", l.story_home(i).0);
+    }
+    let at = |sc: u8| holds[(0..n).find(|&i| l.story_home(i).0 == sc).unwrap()];
+    assert!(at(2) < at(1) && at(2) < at(11), "the counted gap, two sentences, is held shorter than the cells and the record: {holds:?}");
+    eprintln!("holds: {holds:?}");
+}

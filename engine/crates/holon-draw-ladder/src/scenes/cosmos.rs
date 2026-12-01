@@ -787,7 +787,7 @@ pub const SEA_STEPS: [f64; 6] = [10.0, 1.0, 1.0 / 6.0, 1.0 / 60.0, 1.0 / 360.0, 
 
 impl EarthMoon {
     /// One short live line: the days run and the Moon's trips round the Earth.
-    pub fn action_line(&self, _z: f64, _width_px: f64) -> Option<String> {
+    fn line(&self) -> Option<String> {
         let l = self.sky.borrow();
         if !l.ready {
             return None;
@@ -919,6 +919,9 @@ impl Scene for EarthMoon {
             return "Computed live: the Moon goes round the Earth and the Earth round the Sun under Newton's gravity, in the engine's eleven-body integration of the solar system (started from the catalogue's mean orbital elements for today, then stepped as you watch, a few days of its time to each second of yours), and the Earth turns at its measured rate (360.9856 degrees a day) with day and night where the host draws its sun (the host's own model of the sun and its own clock). The Earth at its mean radius (6371 km), the Moon at its mean radius (1737 km), never drawn under 3 pixels, its night side at three tenths of full light so that it can be found; a ring marks the Earth once it is a speck. No land, cloud or ice is drawn. Closer than 10 km to the pixel the view comes down onto the sea under its middle, ruled with parallels and meridians from ten degrees to one second of arc (31 m).";
         }
         "Computed live: the Moon goes round the Earth and the Earth round the Sun under Newton's gravity, in the engine's eleven-body integration of the solar system (started from the catalogue's mean orbital elements for today, then stepped as you watch, a few days of its time to each second of yours), and the Earth turns at its measured rate (360.9856 degrees a day); day and night lie where the simulated Sun is. The Earth at its mean radius (6371 km), the Moon at its mean radius (1737 km), never drawn under 3 pixels, its night side at three tenths of full light so that it can be found; a ring marks the Earth once it is a speck. No land, cloud or ice is drawn. Closer than 10 km to the pixel the view comes down onto the sea under its middle, ruled with parallels and meridians from ten degrees to one second of arc (31 m)."
+    }
+    fn action_line(&self, _z: f64, _width_px: f64) -> Option<String> {
+        self.line()
     }
     fn advance(&mut self, dt: f64) {
         let mut l = self.sky.borrow_mut();
@@ -1074,7 +1077,7 @@ pub struct SolarSystem {
 
 impl SolarSystem {
     /// One short live line from the simulation: how long it has run and how far the Earth has gone round.
-    pub fn action_line(&self, _z: f64, _width_px: f64) -> Option<String> {
+    fn line(&self) -> Option<String> {
         let l = self.sky.borrow();
         if !l.ready {
             return None;
@@ -1139,6 +1142,9 @@ impl Scene for SolarSystem {
     }
     fn span(&self) -> (f64, f64) {
         (6.5, 11.0)
+    }
+    fn action_line(&self, _z: f64, _width_px: f64) -> Option<String> {
+        self.line()
     }
     fn advance(&mut self, dt: f64) {
         let mut l = self.sky.borrow_mut();
@@ -1422,6 +1428,9 @@ impl Scene for Neighbourhood {
     fn span(&self) -> (f64, f64) {
         (11.0, 15.5)
     }
+    fn action_line(&self, _z: f64, _width_px: f64) -> Option<String> {
+        Some(format!("{} years have gone by; the stars move", self.t_yr.floor() as i64))
+    }
     fn advance(&mut self, dt: f64) {
         if let Some(z) = self.drawn.take() {
             let years = rate_at(z, &STAR_RATE) * dt.min(MAX_DT);
@@ -1569,6 +1578,9 @@ impl Scene for MilkyWay {
     }
     fn span(&self) -> (f64, f64) {
         (15.5, 18.5)
+    }
+    fn action_line(&self, _z: f64, _width_px: f64) -> Option<String> {
+        Some(format!("{} million years have gone by", self.gal.borrow().sim.gal.t.floor() as i64))
     }
     fn advance(&mut self, dt: f64) {
         galaxy_advance(&self.gal, 1, dt);
@@ -1753,6 +1765,9 @@ impl Scene for LocalGroup {
     fn span(&self) -> (f64, f64) {
         (18.5, 21.0)
     }
+    fn action_line(&self, _z: f64, _width_px: f64) -> Option<String> {
+        Some(format!("{} million years have gone by", self.gal.borrow().sim.lg.sys.t.floor() as i64))
+    }
     fn advance(&mut self, dt: f64) {
         galaxy_advance(&self.gal, 2, dt);
     }
@@ -1919,6 +1934,9 @@ impl Scene for CosmicWeb {
     }
     fn span(&self) -> (f64, f64) {
         (21.0, WEB_TOP)
+    }
+    fn action_line(&self, _z: f64, _width_px: f64) -> Option<String> {
+        Some(format!("The universe is {:.1} billion years old", Universe::frames_to_gyr(self.t_frames)))
     }
     fn advance(&mut self, dt: f64) {
         if self.drawn {

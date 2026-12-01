@@ -344,6 +344,13 @@ pub extern "C" fn hl_story_scene(i: u32) -> u32 {
     with(0, |s| s.ladder.story_home(i as usize).0 as u32)
 }
 
+/// The `i`th scene told: its name, as the visitor reads it (length; text at `hl_text_ptr`).
+#[no_mangle]
+pub extern "C" fn hl_story_name(i: u32) -> u32 {
+    let n = with(0u8, |s| s.ladder.story_home(i as usize).0);
+    put(if n == 0 { String::new() } else { story::scene(n).name.to_string() })
+}
+
 /// Where the `i`th scene told is best seen: `which` 0 the zoom, 1 the yaw, 2 the pitch.
 #[no_mangle]
 pub extern "C" fn hl_story_home(i: u32, which: u32) -> f64 {

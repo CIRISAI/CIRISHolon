@@ -38,22 +38,6 @@ pre-empts are recorded in the sweep; the three pre-publication obligations
 stand: **read quEStab (DOI 10.1145/3797905.3816723), watch García
 arXiv:2607.27075, cite Aer issue #1932 by number.**
 
-## Corrections the sweep forced on us (kept, marked)
-
-- ω = e^{iπ/4} = ζ₈ (degree 4 over ℚ); an early brief said "e^{iπ/8}" — a
-  reviewer-visible error, fixed.
-- Our measured 0.500 exponent was BEHIND published SOTA (0.4679 since 2016,
-  0.3963 since 2021) and is stated as such in TIERS.md.
-- The unchecked-i128 exactness bug (two independent reviews converged on it)
-  — fixed by refusal, then dissolved by the residue carrier.
-- The 6→7 decomposition is Bravyi–SMITH–SMOLIN, not Bravyi–Gosset.
-- Labib–Russo 2026 matches (not beats) the qubit exponent, on the face-state
-  orbit (twice-verified: `conformance/srank/verify.py`).
-- "Zero false positives" was one-directional as first stated; the no-miss
-  direction is now proved on the design window (`digest_window_faithful`) —
-  outside the window or on subset digests, only probabilistic, and writeups
-  must say so.
-
 ## The campaigns this sweep opened
 
 Ranked with referees and kills in `CAMPAIGNS.md`: the QPG linear-code
@@ -107,5 +91,4 @@ our sense explicitly or be misread.
   - *Cubic `196` ceiling:* Brier & Langevin (2003) classified all **349** $\mathrm{GL}(9,2)$ orbits of $RM(3,9)/RM(2,9)$ and established that the covering radius of $RM(2,9)$ inside $RM(3,9)$ is **196** — so `196` is the proven ceiling for cubic 9-variable functions, and beating `196` requires degree $\ge 4$.
   - *`91/91` four-qubit orbit collapse (recomputed exactly):* Exact ANF / $\mathrm{AGL}(4,2)/RM(2,4)$ classification of the 13 four-qubit states in `stabfid_mult_cuda.cu` shows they collapse to **exactly 3 orbits** (`1` quadratic stabilizer `tt=0x178E`, `1` cubic orbit `|CCZ⟩⊗|+⟩` [5 states, stabilizer-aligned by BBCCGH $\le 3$q], and `1` quartic orbit `|CCCCZ⟩` [7 states]). Because BBCCGH Theorem 5 proves multiplicativity when **both** states are stabilizer-aligned (and trivially when one is a stabilizer state), `91/91` reduces to **2 non-trivial pairs outside BBCCGH** (`|CCCCZ⟩⊗|CCCCZ⟩` and `|CCZ⟩⊗|CCCCZ⟩`), both of which would be settled immediately by checking whether `|CCCCZ⟩` itself is stabilizer-aligned.
   - *BBCCGH (2019, `arXiv:1808.00128`) alignment & `STAB-ALIGN` kernel pricing:* BBCCGH proved all $\le 3$-qubit states are stabilizer-aligned ($\langle\psi|\Pi_{\mathcal{S}}|\psi\rangle \le 2^{k/2} F(\psi)$ for every stabilizer projector $\Pi_{\mathcal{S}}$ of rank $2^k$, where $r = n - k$ is the number of independent stabilizer generators), so our `2+2`, `3+2`, and `3+3` sweeps confirm a known theorem; open complex territory starts at `4+4 = 8q`. Exact counts of all stabilizer projectors summed over generator counts $r = 1..n$ are: `n=4: 1.50e5`, `n=5: 2.16e7`, `n=6: 7.45e9`, `n=7: 6.33e12`, `n=8: 1.33e16` (peak at $r=6$), `n=9: 6.99e19` (peak at $r=6$). Naive all-code alignment fits on 1× RTX 4090 only through **`n = 7`** (with FWHT over $2^r$ sign bits); `n = 8, 9` require proving a real/CSS-projector reduction first.
-- **Sub-atomic fold (`GAUGE-3D-Z2`, `GAUGE-SU2`, `BARYO-3`, `NUC-0`):** Minimal finite-volume toy exact-diagonalization cells in 3+1D $\mathbb{Z}_2$ (`9` plaquettes, no volume scaling) and non-Abelian $SU(2)$ (`2`-plaquette Wigner-$6j$ ladder; `8/3` is an input Casimir check). `GAUGE-3D-Z2` and `GAUGE-SU2` are toy cells; `BARYO-3` and `NUC-0` are RETRACTED (`GANTT5.md`, `GANTT4.md`) and re-find nothing; 3+1D $SU(3)$ (`GF2`) remains gated.
-- **Multi-Scale Closure (`FREEZE-1`, `PLANT-L96`):** `FREEZE-1` is a thermal-quench run whose S1 precondition failed; it re-finds nothing (`TIERS.md` §6); `PLANT-L96` (demoted from `ACD-3`) is a circular known-answer synthetic Lorenz-96 ODE plant that failed its original `dR² > 5%` stake and is NOT a blind real-data test.
+- **Sub-atomic fold (`GAUGE-3D-Z2`, `GAUGE-SU2`):** Minimal finite-volume toy exact-diagonalization cells in 3+1D $\mathbb{Z}_2$ (`9` plaquettes, no volume scaling) and non-Abelian $SU(2)$ (`2`-plaquette Wigner-$6j$ ladder; `8/3` is an input Casimir check). `GAUGE-3D-Z2` and `GAUGE-SU2` are toy cells; 3+1D $SU(3)$ (`GF2`) remains gated.

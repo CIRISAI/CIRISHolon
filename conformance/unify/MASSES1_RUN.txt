@@ -1,0 +1,95 @@
+grace-sched: 192511-f4d39e queued: holon:holon unify masses final print, peak 1 GB (declared), cap 2.5 GB, normal
+grace-sched: 192511-f4d39e waits: the last slot is kept for the critical edge:CIRISEdge-47n: bash /tmp/claude-1000/-home-emoore-CIRISEdge/5aada876-b698-4ddb-b67b-6f4aba443cf2/scratchpad/job4.sh , which is waiting
+grace-sched: 192511-f4d39e running (cap 2.5 GB, KSM merge on): env RAYON_NUM_THREADS=1 CARGO_GUARD_LOCK=/tmp/cargo_guard.holon.lock CARGO_GUARD_MAX_GB=2 CARGO_GUARD_FLOOR_GB=8 CARGO_INCREMENTAL=0 CARGO_BUILD_JOBS=2 nice -n 19 cargo_guard.sh cargo test --release -
+cargo_guard: lock held, 18 GB available, cap 2 GB, jobs 2, threads 2: cargo test --release -p holon-unify --test masses -- --nocapture --test-threads=1
+warning: variable does not need to be mutable
+   --> crates/holon-unify/src/masses.rs:181:9
+    |
+181 |     let mut seg = |a: &mut f64, lm: &mut f64, from: f64, to: f64, nf: f64| {
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `holon-unify` (lib) generated 1 warning (run `cargo fix --lib -p holon-unify` to apply 1 suggestion)
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.10s
+     Running tests/masses.rs (target/release/deps/masses-42ff9876a5508b10)
+
+running 7 tests
+test p_close_top_down_reproduces_alpha_1_and_alpha_2 ... top-down 1/alpha_1, 1/alpha_2 at M_Z: 59.022, 29.589 (inputs 58.97, 29.58)
+ok
+test p_eq_closed_forms_equal_the_explicit_contraction ... ok
+test p_lowtb_fails_at_low_tan_beta ... y_t/y_tau at M_U (bottom-up, tree matching), m_S 1 TeV: tan beta 10 -> 7.406; tan beta 50 -> 1.054
+ok
+test p_qed_qcd_conversions ... ok
+test p_sm_alone_fails_third_family_unification ... P-SM at 1.35e16 GeV: y_t/y_tau = 43.92, y_t/y_b = 73.43, y_b/y_tau = 0.60
+ok
+test p_y_yukawa_terms_move_alpha_s_by_the_running1_amount ... P-Y: change of predicted 1/alpha_s(M_Z) with the Yukawa terms off = -0.1262
+ok
+test the_table ... # grid (m_S, tan beta): M_U, 1/alpha_U, y_U, m_t pole, m_b(m_b), m_s, m_d, alpha_s, m_nu(M*=1.35e16)
+   522   45  M_U 1.8715e16  1/aU 24.636  yU 0.4700  m_t 164.83  m_b 5.069  m_s 145.72 MeV  m_d 6.218 MeV  as 0.1220  m_nu 0.498 meV  R_k 1.004
+   522   50  M_U 1.8501e16  1/aU 24.674  yU 0.6086  m_t 175.50  m_b 4.891  m_s 145.30 MeV  m_d 6.200 MeV  as 0.1218  m_nu 0.677 meV  R_k 0.814
+   522   55  M_U 1.8118e16  1/aU 24.741  yU 0.8311  m_t 184.33  m_b 4.687  m_s 144.15 MeV  m_d 6.151 MeV  as 0.1214  m_nu 0.944 meV  R_k 0.609
+  1000   45  M_U 1.5126e16  1/aU 25.140  yU 0.4670  m_t 163.80  m_b 5.031  m_s 139.75 MeV  m_d 5.963 MeV  as 0.1198  m_nu 0.493 meV  R_k 1.007
+  1000   50  M_U 1.4938e16  1/aU 25.179  yU 0.6006  m_t 174.79  m_b 4.867  m_s 139.26 MeV  m_d 5.942 MeV  as 0.1196  m_nu 0.667 meV  R_k 0.824
+  1000   55  M_U 1.4589e16  1/aU 25.251  yU 0.8105  m_t 183.94  m_b 4.673  m_s 137.97 MeV  m_d 5.887 MeV  as 0.1190  m_nu 0.923 meV  R_k 0.626
+  1724   45  M_U 1.2666e16  1/aU 25.559  yU 0.4650  m_t 162.93  m_b 4.999  m_s 135.33 MeV  m_d 5.775 MeV  as 0.1180  m_nu 0.489 meV  R_k 1.007
+  1724   50  M_U 1.2500e16  1/aU 25.600  yU 0.5949  m_t 174.15  m_b 4.846  m_s 134.80 MeV  m_d 5.752 MeV  as 0.1178  m_nu 0.659 meV  R_k 0.830
+  1724   55  M_U 1.2180e16  1/aU 25.676  yU 0.7958  m_t 183.55  m_b 4.661  m_s 133.43 MeV  m_d 5.694 MeV  as 0.1171  m_nu 0.907 meV  R_k 0.638
+
+# primary point m_S = 1000, tan beta = 50: M_U 1.4938e16, 1/alpha_U 25.179, y_U 0.6006, 1/alpha_1, 1/alpha_2 at M_Z 59.022, 29.589
+
+| quantity | predicted (primary) | band | PDG | primary - PDG | verdict |
+|---|---|---|---|---|---|
+| m_t pole | 174.7872 GeV | [158.0448, 189.8621] | 172.5700 +- 0.2900 | +2.2172 (+1.3 %) | HIT |
+| m_b(m_b), tree level | 4.8672 GeV | [4.5215, 5.2214] | 4.1830 +- 0.0040 | +0.6842 (+16.4 %) | MISS |
+| m_s(2 GeV), GJ | 139.2611 MeV | [129.4319, 150.0952] | 93.5000 +- 0.5000 | +45.7611 (+48.9 %) | MISS |
+| m_d(2 GeV), GJ | 5.9424 MeV | [5.5230, 6.4047] | 4.7000 +- 0.0400 | +1.2424 (+26.4 %) | MISS |
+| m_s / m_d | 23.4351  | [22.7320, 24.1381] | 19.8936 +- 0.2000 | +3.5415 (+17.8 %) | MISS |
+| alpha_s(M_Z), no measured alpha_s | 0.1196  | [0.1136, 0.1256] | 0.1179 +- 0.0009 | +0.0017 (+1.4 %) | HIT |
+| Lambda^(3) | 351.8 MeV | [268.8, 445.5] | 338.0 +- 10.0 (FLAG) | +13.8 MeV | HIT |
+| proton mass = 2.776 Lambda^(3) | 0.977 GeV | [0.746, 1.237] | 0.9383 | +0.038 GeV | HIT |
+| light neutrino from the seesaw (y_U, M* in the epoch) | 0.667 meV | [0.346, 1.050] | 2.2404 (frame, unit Dirac Yukawa) | -1.573 meV | MISS |
+
+Dirac Yukawa the frame's 2.2404 meV needs at M* = 1.35e16: 1.101 (with R_kappa 0.824); unified y_U at the primary point: 0.601
+Secondary (uses measured m_c, m_u, outside the one-mass rule): degenerate M*, up-type Dirac: m3, m2, m1 = 0.667, 3.815e-6, 1.502e-11 meV; m2/m3 = 5.72e-6 (measured 8.94/50.18 = 0.178); y_c/y_t at M_U = 2.39e-3
+
+# thresholds needed (Delta_req) at the primary point, and across the grid
+Delta_req: b +0.197, s +0.489, d +0.264; allowed |Delta| <= 0.60; |b - s| = 0.293 (S4d passes iff <= 0.10): FAIL
+  m_S   522 tan beta 45: Delta_req b +0.258 s +0.559 d +0.323  (allowed 0.54; b within: true)
+  m_S   522 tan beta 50: Delta_req b +0.205 s +0.554 d +0.319  (allowed 0.60; b within: true)
+  m_S   522 tan beta 55: Delta_req b +0.145 s +0.542 d +0.309  (allowed 0.66; b within: true)
+  m_S  1000 tan beta 45: Delta_req b +0.244 s +0.495 d +0.269  (allowed 0.54; b within: true)
+  m_S  1000 tan beta 50: Delta_req b +0.197 s +0.489 d +0.264  (allowed 0.60; b within: true)
+  m_S  1000 tan beta 55: Delta_req b +0.140 s +0.476 d +0.253  (allowed 0.66; b within: true)
+  m_S  1724 tan beta 45: Delta_req b +0.234 s +0.447 d +0.229  (allowed 0.54; b within: true)
+  m_S  1724 tan beta 50: Delta_req b +0.189 s +0.442 d +0.224  (allowed 0.60; b within: true)
+  m_S  1724 tan beta 55: Delta_req b +0.136 s +0.427 d +0.211  (allowed 0.66; b within: true)
+
+GJ with PDG masses run to M_U: (m_s m_d)/(m_mu m_e) = 0.5310 (GJ says 1; S4c band 1 +- 3 %: MISS); (m_mu/m_e)/(m_s/m_d) = 10.602 at low energy (GJ says 9)
+THRESHOLD-ALLOWED (|Delta_req| <= 0.60) at the primary point: b true, s true, d true
+m_s/m_d from GJ: (m_mu/m_e)/9 = 23.435
+
+# mode B (uses m_t = 172.57 as a second third-family input): tan beta at m_S = 1 TeV
+  tan beta 20: m_t - 172.57 = -85.61
+  tan beta 25: m_t - 172.57 = -67.67
+  tan beta 30: m_t - 172.57 = -50.92
+  tan beta 35: m_t - 172.57 = -35.45
+  tan beta 40: m_t - 172.57 = -21.37
+  tan beta 45: m_t - 172.57 = -8.77
+  tan beta 50: m_t - 172.57 = +2.22
+  tan beta 55: m_t - 172.57 = +11.37
+  mode B: tan beta = 48.93 (reader [45, 55]: inside); m_b(m_b) there = 4.904 GeV; y_U = 0.5673
+
+# plants
+P-Y (3 TeV, tan beta 50): change of predicted 1/alpha_s(M_Z), Yukawa terms off minus on = -0.1262 (band [0.086, 0.144])
+P-SM at 1.35e16: y_t/y_tau 43.92, y_t/y_b 73.43, y_b/y_tau 0.598 (stake: first two >= 10)
+P-lowtb (1 TeV): y_t/y_tau at M_U, bottom-up: tan beta 10 -> 7.406, 50 -> 1.054 (stake: tan beta 10 >= 3)
+bottom-up y(t,b,tau) at M_U (RUNNING1 machinery, 1 TeV, tan beta 50): 0.607, 0.601, 0.576; top-down unified y_U = 0.601
+
+ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.93s
+
+grace-sched: 192511-f4d39e done: rc 0, 3 s, need 0 GB (memory.peak 0, estimate 1)

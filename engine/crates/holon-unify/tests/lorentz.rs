@@ -1,0 +1,388 @@
+//! LORENTZ1: one-loop limiting speeds of the walker and the link. Stake: `conformance/unify/LORENTZ1_STAKE.md`.
+//! Written before `src/lorentz.rs`. The fast tests run in the default `cargo test`; the production pieces are `#[ignore]`d
+//! and write `conformance/unify/lorentz1_runs/<piece>.txt` (skipped when the file exists), each under 600 s.
+
+use holon_unify::lorentz::*;
+use std::f64::consts::PI;
+
+fn k_samples() -> Vec<[f64; 3]> {
+    vec![[0.3, -1.1, 2.0], [-2.7, 0.4, 0.9], [1.5, 1.5, -0.2], [3.0, -3.0, 1.0], [0.05, 0.02, -0.03]]
+}
+
+#[test]
+fn the_frame_is_unitary_and_cos_omega_is_the_product() {
+    for k in k_samples() {
+        let u = frame(k);
+        let uu = u.adj().mul(u);
+        assert!((uu.m[0][0].re - 1.0).abs() < 1e-13 && uu.m[0][1].norm2() < 1e-26 && (uu.m[1][1].re - 1.0).abs() < 1e-13);
+        let det = u.m[0][0].mul(u.m[1][1]).sub(u.m[0][1].mul(u.m[1][0]));
+        assert!((det.re - 1.0).abs() < 1e-13 && det.im.abs() < 1e-13, "det U = 1");
+        let s = k[0].cos() * k[1].cos() * k[2].cos();
+        assert!((0.5 * u.tr().re - s).abs() < 1e-13, "half the trace is c1 c2 c3");
+        assert!((omega(k).cos() - s).abs() < 1e-13);
+        // the six words X Y Z Y X are one physics: omega is symmetric under every relabelling of the axes
+        for p in [[k[1], k[0], k[2]], [k[2], k[1], k[0]], [k[0], k[2], k[1]]] {
+            assert!((omega(p) - omega(k)).abs() < 1e-13);
+        }
+    }
+}
+
+#[test]
+fn photon_walk_matches_the_half_angle_formula_and_the_stable_interval_is_one_to_two() {
+    for l in k_samples() {
+        let w = photon_omega(1.0, l);
+        let c = (l[0] / 2.0).cos() * (l[1] / 2.0).cos() * (l[2] / 2.0).cos();
+        assert!(((w / 2.0).cos() - c).abs() < 1e-13);
+    }
+    // sin^2(w/2) <= 1 on the whole zone only for rho in [1, 2]
+    assert!(photon_omega(0.9, [PI, PI, PI]).is_nan());
+    assert!(photon_omega(2.1, [PI, PI, PI]).is_nan() || photon_omega(2.1, [PI, PI, 0.0]).is_nan());
+    for &r in &[1.0, 1.5, 2.0] {
+        assert!(stable(r), "rho = {r}");
+    }
+    assert!(!stable(0.9) && !stable(2.1) && !stable(0.0));
+}
+
+#[test]
+fn cubature_with_a_ball_reproduces_the_watson_integral_with_its_node_singularity() {
+    let f = |k: [f64; 3]| [1.0 / (3.0 - k[0].cos() - k[1].cos() - k[2].cos())];
+    let norm = (2.0 * PI).powi(3);
+    let a = integrate_with_balls(&f, &[[0.0; 3]], 0.6, 1e-6, 20);
+    let b = integrate_with_balls(&f, &[[0.0; 3]], 0.6, 1e-8, 22);
+    let (va, vb) = (a.value[0] / norm, b.value[0] / norm);
+    assert!((va - vb).abs() < 1e-6, "{va} {vb}");
+    assert!((vb - 0.505462019717).abs() < 1e-6, "Watson integral {vb}");
+    assert_eq!(b.capped, 0);
+}
+
+#[test]
+fn the_sub_step_vertex_obeys_the_ward_identity_at_small_transfer() {
+    // q . V(q; k) = U(k + q) - U(k) to O(q^3) for the midpoint vertex of the whole frame
+    for k in k_samples() {
+        for dir in 0..3 {
+            let q = 0.02;
+            let mut qv = [0.0; 3];
+            qv[dir] = q;
+            let v = vertex_spatial(dir, qv, k);
+            let mut kq = k;
+            kq[dir] += q;
+            let d = frame(kq).sub(frame(k));
+            let lhs = v.sc(C::new(-q, 0.0)); // V carries the factor -e of the minimal substitution
+            let diff = lhs.sub(d);
+            let mut n = 0.0;
+            for i in 0..2 {
+                for j in 0..2 {
+                    n += diff.m[i][j].norm2();
+                }
+            }
+            assert!(n.sqrt() < 2e-6, "k {k:?} dir {dir}: {}", n.sqrt());
+        }
+    }
+}
+
+#[test]
+fn the_frame_is_antiperiodic_under_a_pi_shift_of_k3_and_so_is_every_polarisation_integrand() {
+    // U(k + pi e3) = -U(k): the omega = pi nodes are the omega = 0 nodes with the sea inverted; the integrand of every
+    // static response of the filled lower band is odd under the shift (Re part), so the whole response vanishes (theorem T1).
+    let o = Opts::default();
+    for k in k_samples() {
+        let k2 = [k[0], k[1], k[2] + PI];
+        let (u, u2) = (frame(k), frame(k2));
+        for i in 0..2 {
+            for j in 0..2 {
+                assert!((u.m[i][j].re + u2.m[i][j].re).abs() < 1e-13 && (u.m[i][j].im + u2.m[i][j].im).abs() < 1e-13);
+            }
+        }
+        for f in [Field::Phi, Field::A(0), Field::A(1), Field::A(2)] {
+            for dir in 0..3 {
+                let mut q = [0.0; 3];
+                q[dir] = 0.3;
+                let (a, b) = (pol_integrand(f, q, &o, k), pol_integrand(f, q, &o, k2));
+                assert!((a[0] + b[0]).abs() < 1e-12 * (1.0 + a[0].abs()), "{f:?} {dir}: {} {}", a[0], b[0]);
+            }
+        }
+    }
+}
+
+#[test]
+fn theorem_t1_the_filled_lower_band_has_no_static_response_to_phi_or_a() {
+    let o = Opts::default();
+    let q = 0.6;
+    let ze = z_e(0, q, &o, 1e-5);
+    let zb = z_b(0, 1, q, &o, 1e-5);
+    let zl = pi_long(2, q, &o, 1e-5);
+    assert!(ze.abs() < 1e-9 && zb.abs() < 1e-9 && zl.abs() < 1e-9, "{ze} {zb} {zl}");
+}
+
+#[test]
+fn the_vertices_obey_the_ward_identity_exactly_with_the_link_momentum() {
+    // q . Gamma(k, k+q) = S^-1(k+q) - S^-1(k): exact (machine precision) at every transfer, including lattice-scale ones
+    for k in k_samples() {
+        for q in [[0.3, -0.7, 1.1], [2.9, 0.4, -3.0], [-1.7, 2.2, 0.9], [1e-3, 0.0, 2e-3]] {
+            let r = ward_residual(q, k, true, None);
+            assert!(r < 1e-14, "link-momentum residual {r} at q {q:?}");
+            for om in [0.0, 0.7, -2.1] {
+                assert!(ward_residual_full(q, om, k) < 1e-14, "temporal+spatial residual at om {om}");
+            }
+        }
+    }
+}
+
+#[test]
+fn plant_the_band_limited_reading_and_a_dropped_insertion_fail_the_ward_identity() {
+    let (k, q) = ([0.3, -1.1, 2.0], [1.9, -1.4, 2.2]);
+    assert!(ward_residual(q, k, false, None) > 1e-2, "continuum momentum at a lattice-scale transfer");
+    assert!(ward_residual(q, k, true, Some(4)) > 1e-2, "dropped insertion");
+    assert!(ward_residual(q, k, true, None) < 1e-14);
+}
+
+#[test]
+fn the_pure_gauge_photon_part_does_not_change_the_speed() {
+    // exactly one gauge vector of the four is the walk's; with it (A_L - B_L,j) = 0 at equal footing, with the others it is not
+    let mut good = vec![];
+    for v in 0..4u8 {
+        let (a, b) = gauge_part(v, 0.2, 1.0, 1e-5);
+        let spread = (0..3).map(|j| (a - b[j]).abs()).fold(0.0, f64::max);
+        eprintln!("variant {v}: A_L {a:.3e} B_L {b:?} spread {spread:.3e}");
+        if spread < 1e-6 {
+            good.push(v);
+        }
+    }
+    assert_eq!(good.len(), 1, "exactly one gauge vector satisfies the Ward identity: {good:?}");
+}
+
+#[test]
+fn plant_a_broken_gauge_vertex_fails_the_ward_identity() {
+    // dropping one sub-step's insertion breaks q . V = U(k+q) - U(k); the correct vertex passes at the same q
+    let (k, q) = ([0.3, -1.1, 2.0], 0.02);
+    let mut qv = [0.0; 3];
+    qv[0] = q;
+    let mut kq = k;
+    kq[0] += q;
+    let d = frame(kq).sub(frame(k));
+    let resid = |v: M2| {
+        let diff = v.sc(C::new(-q, 0.0)).sub(d);
+        (0..2).flat_map(|i| (0..2).map(move |j| (i, j))).map(|(i, j)| diff.m[i][j].norm2()).sum::<f64>().sqrt()
+    };
+    assert!(resid(vertex_spatial_opt(0, qv, k, None)) < 2e-6);
+    assert!(resid(vertex_spatial_opt(0, qv, k, Some(4))) > 1e-3);
+}
+
+#[test]
+fn plant_the_free_walk_gives_exactly_zero() {
+    let o = Opts { e: 0.0, ..Opts::default() };
+    assert_eq!(z_e(0, 0.3, &o, 1e-6), 0.0);
+    assert_eq!(z_b(0, 1, 0.3, &o, 1e-6), 0.0);
+    assert_eq!(big_a(0.1, 1.0, &o, 1e-5), (0.0, 0.0));
+    assert_eq!(big_b(0, 0.1, 1.0, &o, 1e-5), (0.0, 0.0));
+    let s = sigma(1.0, [0.2, 0.0, 0.0], 1.0, Closing::Inside, &o, 1e-5);
+    assert!(s.comps.iter().all(|c| c.re == 0.0 && c.im == 0.0));
+}
+
+#[test]
+fn self_energy_closing_inside_and_outside_agree_and_the_origin_is_scalar() {
+    let o = Opts::default();
+    let a = sigma(0.9, [0.0; 3], 1.0, Closing::Inside, &o, 1e-6);
+    let b = sigma(0.9, [0.0; 3], 1.0, Closing::Outside, &o, 1e-6);
+    for i in 0..4 {
+        assert!((a.comps[i].re - b.comps[i].re).abs() < 1e-7 && (a.comps[i].im - b.comps[i].im).abs() < 1e-7);
+    }
+    for i in 1..4 {
+        assert!(a.comps[i].re.abs() < 1e-6 && a.comps[i].im.abs() < 1e-6, "sigma_{i} part {:?}", a.comps[i]);
+    }
+    assert!(a.comps[0].im.abs() < 1e-6, "Euclidean self-energy is real: {:?}", a.comps[0]);
+}
+
+#[test]
+fn the_cone_and_the_log_cancellation_at_one_scale() {
+    // G1 at mu = 0.2: delta_f,j = A - B_j >= 0 on all three axes; G3 (iii) is the production check (log slopes of A and B_j)
+    let o = Opts::default();
+    let a = big_a(0.2, 1.0, &o, 1e-4);
+    for j in 0..3 {
+        let b = big_b(j, 0.2, 1.0, &o, 1e-4);
+        assert!(a.0 - b.0 >= 0.0, "delta_f,{j} = {}", a.0 - b.0);
+        assert!(a.1.abs() < 1e-8 && b.1.abs() < 1e-8);
+    }
+}
+
+#[test]
+fn least_squares_fit_recovers_a_known_form() {
+    let xs = [0.4, 0.2, 0.1, 0.05, 0.025];
+    let ys: Vec<f64> = xs.iter().map(|&x: &f64| 0.7 + 2.0 * x * x - 0.5 * x * x * x.ln()).collect();
+    let basis: [fn(f64) -> f64; 3] = [|_| 1.0, |x| x * x, |x| x * x * x.ln()];
+    let c = fit(&xs, &ys, &basis);
+    assert!((c[0] - 0.7).abs() < 1e-10 && (c[1] - 2.0).abs() < 1e-9 && (c[2] + 0.5).abs() < 1e-9);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Production pieces (ignored in the default run). Each writes its own file and is skipped when the file exists.
+// ---------------------------------------------------------------------------------------------------------------------
+
+fn runs_dir() -> std::path::PathBuf {
+    let d = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../conformance/unify/lorentz1_runs");
+    std::fs::create_dir_all(&d).unwrap();
+    d
+}
+
+fn piece(name: &str, body: impl FnOnce() -> String) {
+    let p = runs_dir().join(format!("{name}.txt"));
+    if p.exists() {
+        eprintln!("skip {name}: file exists");
+        return;
+    }
+    let t = std::time::Instant::now();
+    let s = body();
+    std::fs::write(&p, format!("{s}\nseconds {:.1}\n", t.elapsed().as_secs_f64())).unwrap();
+}
+
+/// Env LORENTZ1_PIECE selects one piece: `pol:<q>:<tol-exponent>` or `se:<mu>:<rho>:<tol-exponent>`.
+#[test]
+#[ignore]
+fn production_piece() {
+    let Ok(specs) = std::env::var("LORENTZ1_PIECE") else { return };
+    let t0 = std::time::Instant::now();
+    for spec in specs.split(',') {
+        // a piece list shares one scheduler job: stop starting pieces after the budget (default 420 s); the rest resume next job
+        if t0.elapsed().as_secs_f64() > std::env::var("LORENTZ1_BUDGET").ok().and_then(|v| v.parse().ok()).unwrap_or(420.0) {
+            break;
+        }
+        run_piece(spec);
+    }
+}
+
+fn run_piece(spec: &str) {
+    let o = Opts::default();
+    let parts: Vec<&str> = spec.split(':').collect();
+    match parts[0] {
+        "pol" => {
+            let q: f64 = parts[1].parse().unwrap();
+            let tol = 10f64.powi(-parts[2].parse::<i32>().unwrap());
+            piece(&format!("pol_q{q}_t{}", parts[2]), || {
+                let mut s = String::new();
+                for j in 0..3 {
+                    s += &format!("ZE {j} {q} {:.12e}\n", z_e(j, q, &o, tol));
+                }
+                for j in 0..3 {
+                    for a in 0..3 {
+                        if a != j {
+                            s += &format!("ZB {j} {a} {q} {:.12e}\n", z_b(j, a, q, &o, tol));
+                        }
+                    }
+                }
+                for a in 0..3 {
+                    s += &format!("PL {a} {q} {:.12e}\n", pi_long(a, q, &o, tol));
+                }
+                s
+            });
+        }
+        "se" => {
+            let mu: f64 = parts[1].parse().unwrap();
+            let rho: f64 = parts[2].parse().unwrap();
+            let tol = 10f64.powi(-parts[3].parse::<i32>().unwrap());
+            piece(&format!("se_mu{mu}_rho{rho}_t{}", parts[3]), || {
+                let mut s = String::new();
+                let a = big_a(mu, rho, &o, tol);
+                s += &format!("A {mu} {rho} {:.12e} {:.3e}\n", a.0, a.1);
+                for j in 0..3 {
+                    let b = big_b(j, mu, rho, &o, tol);
+                    s += &format!("B {j} {mu} {rho} {:.12e} {:.3e}\n", b.0, b.1);
+                }
+                s
+            });
+        }
+        "A" | "B" => {
+            // A:<mu>:<rho>:<te>  or  B:<j>:<mu>:<rho>:<te>
+            let (j, off) = if parts[0] == "B" { (parts[1].parse::<usize>().unwrap(), 1) } else { (0, 0) };
+            let mu: f64 = parts[1 + off].parse().unwrap();
+            let rho: f64 = parts[2 + off].parse().unwrap();
+            let te: i32 = parts[3 + off].parse().unwrap();
+            let tol = 10f64.powi(-te);
+            piece(&format!("{}{}_mu{mu}_rho{rho}_t{te}", parts[0], if off == 1 { j.to_string() } else { String::new() }), || {
+                let r = if off == 1 { big_b(j, mu, rho, &o, tol) } else { big_a(mu, rho, &o, tol) };
+                format!("{} j={j} mu={mu} rho={rho} tol=1e-{te} value={:.12e} imag={:.3e}", parts[0], r.0, r.1)
+            });
+        }
+        "one" => {
+            // one:<E|B|L>:<j>:<a>:<q>:<tol exponent>
+            let kind = parts[1];
+            let j: usize = parts[2].parse().unwrap();
+            let a: usize = parts[3].parse().unwrap();
+            let q: f64 = parts[4].parse().unwrap();
+            let te: i32 = parts[5].parse().unwrap();
+            let tol = 10f64.powi(-te);
+            piece(&format!("one_{kind}{j}{a}_q{q}_t{te}"), || {
+                let field = if kind == "E" { Field::Phi } else { Field::A(a) };
+                let p = polarization(field, j, q, &o, tol);
+                let z = if kind == "E" { -p.e2 / (q * q) } else { p.e2 / (q * q) };
+                format!("{kind} j={j} a={a} q={q} tol=1e-{te} Z={z:.12e} imag={:.3e} boxes={} capped={}", p.imag / (q * q), p.boxes, p.capped)
+            });
+        }
+        _ => panic!("unknown piece"),
+    }
+}
+
+fn read_vals(rho: f64) -> std::collections::BTreeMap<(String, u32, u64), f64> {
+    // key: (kind, axis, mu in 1e-6) -> value
+    let mut m = std::collections::BTreeMap::new();
+    for e in std::fs::read_dir(runs_dir()).unwrap() {
+        let p = e.unwrap().path();
+        let Ok(t) = std::fs::read_to_string(&p) else { continue };
+        let l = t.lines().next().unwrap_or("");
+        let f: Vec<&str> = l.split_whitespace().collect();
+        if f.len() < 6 || (f[0] != "A" && f[0] != "B") {
+            continue;
+        }
+        let get = |k: &str| f.iter().find(|x| x.starts_with(k)).map(|x| x[k.len()..].to_string());
+        let (Some(j), Some(mu), Some(r), Some(v)) = (get("j="), get("mu="), get("rho="), get("value=")) else { continue };
+        if (r.parse::<f64>().unwrap() - rho).abs() > 1e-9 {
+            continue;
+        }
+        m.insert((f[0].to_string(), j.parse().unwrap(), (mu.parse::<f64>().unwrap() * 1e6).round() as u64), v.parse().unwrap());
+    }
+    m
+}
+
+/// Extrapolates delta_f,j = A - B_j to mu -> 0 for one rho from the piece files and writes SUMMARY_rho<rho>.txt.
+#[test]
+#[ignore]
+fn analyse_runs() {
+    let four_pi2 = 4.0 * PI * PI;
+    for rho in [1.0, 1.25, 1.5, 1.75, 2.0] {
+        let m = read_vals(rho);
+        let mus: Vec<u64> = m.keys().filter(|k| k.0 == "A").map(|k| k.2).collect();
+        if mus.len() < 2 {
+            continue;
+        }
+        let mut s = format!("rho = {rho}\nmu list = {mus:?} (1e-6)\n");
+        let mut avg0 = 0.0;
+        let mut avg0_3 = 0.0;
+        let mut n = 0;
+        for j in 0..3u32 {
+            let pts: Vec<(f64, f64)> = mus
+                .iter()
+                .filter_map(|&u| Some((u as f64 * 1e-6, m.get(&("A".into(), 0, u))? - m.get(&("B".into(), j, u))?)))
+                .collect();
+            if pts.len() < 3 {
+                continue;
+            }
+            let xs: Vec<f64> = pts.iter().map(|p| p.0).collect();
+            let ys: Vec<f64> = pts.iter().map(|p| p.1).collect();
+            s += &format!("delta_f,{j}(mu): {}\n", pts.iter().map(|p| format!("{:.5}:{:.7}", p.0, p.1)).collect::<Vec<_>>().join("  "));
+            let b4: [fn(f64) -> f64; 4] = [|_| 1.0, |x| x, |x| x * x.ln(), |x| x * x];
+            let b3: [fn(f64) -> f64; 3] = [|_| 1.0, |x| x, |x| x * x.ln()];
+            let c3 = fit(&xs, &ys, &b3);
+            let d4 = if pts.len() >= 4 { Some(fit(&xs, &ys, &b4)[0]) } else { None };
+            let d3 = c3[0];
+            s += &format!("  mu->0: 3-term {d3:.7}  4-term {}\n", d4.map(|v| format!("{v:.7}")).unwrap_or("-".into()));
+            avg0 += d4.unwrap_or(d3);
+            avg0_3 += d3;
+            n += 1;
+        }
+        if n == 3 {
+            let (a4, a3) = (avg0 / 3.0, avg0_3 / 3.0);
+            s += &format!("axis-averaged delta_f(0) = {a4:.7} (3-term {a3:.7}) per e^2\nkappa_f = 4 pi^2 delta_f = {:.4}; kappa = -kappa_f = {:.4}; c_e - c_gamma at alpha = 1/105: {:.3e}\n", four_pi2 * a4, -four_pi2 * a4, -four_pi2 * a4 / 105.0 / PI);
+        }
+        std::fs::write(runs_dir().join(format!("SUMMARY_rho{rho}.txt")), &s).unwrap();
+        println!("{s}");
+    }
+}

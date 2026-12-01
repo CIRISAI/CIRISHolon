@@ -1,0 +1,34 @@
+test delta_b_gluino_term_follows_the_sign_of_mu ... Delta_b at mu>0: +0.172, at mu<0: -0.172 (mu = 2258)
+test p_eig_jacobi_and_neutralino_matrix ... ok
+test p_ew_tree_level_mu_on_the_benchmark_numbers ... P-EW: mu = 375.0 against 396.0 (-5.3 %)
+test p_fault_at_gluino_sign_is_caught_by_the_benchmark ... P-fault AtGluino: A_t = 225.8 vs -565.1 (140 %)
+test p_fault_scalar_gaugino_sign_is_caught_by_y0 ... P-fault ScalarGaugino: P-Y0 deviation 1.43e0
+test p_i_threshold_function_limits_and_symmetry ... ok
+test p_mp_proton_formula_against_the_published_bound ... P-MP: tau = 5.508e33 yr (W = 0.049), 6.845e32 yr (W = 0.139), published 6.7e32
+test p_ratio_gaugino_masses_return_the_alpha_ratio ... P-ratio at 1 TeV: M1:M2:M3 = 1 : 1.901 : 5.334
+test p_spa_benchmark_sps1a_prime_table_3_and_table_5 ... P-SPA     M1:    107.18 vs    103.30  (+3.8 %, tol 10 %)
+P-SPA     M2:    208.35 vs    193.20  (+7.8 %, tol 10 %)
+P-SPA     M3:    599.86 vs    571.70  (+4.9 %, tol 10 %)
+P-SPA    ML1:    187.49 vs    181.00  (+3.6 %, tol 20 %)
+P-SPA    ME1:    124.81 vs    115.70  (+7.9 %, tol 20 %)
+P-SPA    ML3:    186.62 vs    179.30  (+4.1 %, tol 20 %)
+P-SPA    ME3:    122.15 vs    110.00  (+11.0 %, tol 20 %)
+P-SPA    MQ1:    546.19 vs    525.80  (+3.9 %, tol 20 %)
+P-SPA    MU1:    521.90 vs    507.20  (+2.9 %, tol 20 %)
+P-SPA    MD1:    520.28 vs    505.00  (+3.0 %, tol 20 %)
+P-SPA    MQ3:    515.41 vs    471.40  (+9.3 %, tol 20 %)
+P-SPA    MU3:    457.40 vs    387.50  (+18.0 %, tol 20 %)
+P-SPA    MD3:    518.18 vs    500.90  (+3.4 %, tol 20 %)
+P-SPA     At:   -586.18 vs   -565.10  (-3.7 %, tol 8 %)
+P-SPA   Atau:   -453.31 vs   -445.20  (-1.8 %, tol 8 %)
+P-SPA Q = 506.3 GeV, mu = 404.6
+P-SPA  chi01:    103.37 vs     97.70  (+5.8 %, tol 15 %)
+P-SPA  chi1+:    193.93 vs    183.70  (+5.6 %, tol 15 %)
+P-SPA gluino:    618.66 vs    607.10  (+1.9 %, tol 15 %)
+P-SPA  stau1:    118.75 vs    107.90  (+10.1 %, tol 15 %)
+P-SPA     uL:    562.46 vs    564.70  (-0.4 %, tol 15 %)
+P-SPA  stop1:    417.41 vs    366.50  (+13.9 %, tol 15 %)
+P-SPA     mA:    434.87 vs    424.90  (+2.3 %, tol 15 %)
+test p_y0_yukawas_off_restores_the_universal_sfermion_pattern ... P-Y0: worst relative deviation from the analytic solution 1.05e-13, family spread 0.00e0
+test p_yuk_reuse_matches_the_masses_module ... P-yuk: y(1 TeV) = [0.8513, 0.8111, 0.4988] vs [0.8513, 0.8111, 0.4988]
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.83s

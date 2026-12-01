@@ -44,3 +44,4 @@ pub(crate) fn finite(x: f64, what: &'static str) -> R<f64> {
 pub mod masses;
 pub mod generations;
 pub mod group;
+pub mod spectrum;

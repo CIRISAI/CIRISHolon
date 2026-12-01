@@ -11,7 +11,8 @@ holon-draw = { path = "../holon-draw" }
 holon-draw-atoms = { path = "../holon-draw-atoms" }
 # zero dependencies: the frame arithmetic (cells, frames, the horizon) every count on the story comes from
 holon-closure = { path = "../holon-closure" }
-# Newtonian gravity: the N-body step, Kepler orbits, a galaxy's field, the Friedmann clock and the Zel'dovich web
+# the physics the live rungs call: Newtonian gravity (ciris-sim-core::gravity: the N-body step, Kepler orbits, a galaxy's field, the Zel'dovich web), the grass spring, wind and Brownian motion (ciris-sim-core::ambient), and rigid TIP3P water (holon-render::tip3p)
+holon-render = { path = "../holon-render" }
 ciris-sim-core = { path = "../ciris-sim-core", features = ["alloc"] }
 
 [lib]

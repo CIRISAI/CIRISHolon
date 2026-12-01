@@ -60,6 +60,11 @@ pub struct View {
     /// A host draws its own band on this canvas: a rung beside the band keeps to its own span and
     /// meets the host's picture at the band's edge as the host has it.
     pub hosted: bool,
+    /// Device pixels at the bottom of the window covered by a host's own card (`Ladder::inset`);
+    /// the ladder has already put the focus at the middle of what is left.
+    pub inset_bottom: f64,
+    /// Device pixels at the right of the window covered by a control (`Ladder::inset_right`).
+    pub inset_right: f64,
 }
 
 impl View {
@@ -86,6 +91,8 @@ impl View {
             up: [-sp * cy, -sp * sy, cp],
             forward: mul(e, -1.0),
             hosted: false,
+            inset_bottom: 0.0,
+            inset_right: 0.0,
         }
     }
 

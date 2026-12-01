@@ -64,6 +64,8 @@ pub mod thermostat;
 pub mod trimer_bank;
 pub mod waterbox;
 pub mod mw_water;
+/// Rigid TIP3P water by leapfrog and SHAKE: a small slab a phone can step (the water rung's).
+pub mod tip3p;
 pub mod species_md;
 pub mod km_world;
 pub mod draw_pack;

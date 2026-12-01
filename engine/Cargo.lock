@@ -939,6 +939,7 @@ dependencies = [
  "holon-closure",
  "holon-draw",
  "holon-draw-atoms",
+ "holon-render",
 ]
 
 [[package]]

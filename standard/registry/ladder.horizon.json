@@ -2,11 +2,11 @@
   "spec": "ciris/holon-decl/0",
   "id": "ladder.horizon",
   "name": "the horizon",
-  "plain": "The edge of what can ever be seen, drawn from the frame's own arithmetic (holon-closure, frame.rs): the Hubble horizon is n cells across now and approaches N = 1.026e61 cells, from H0 = 67.4 km/s/Mpc and a dark-energy share of 0.685 taken as the registry's inputs (conformance/omega/FRAME_SUMMARY.txt). The sphere is the final horizon's size; its surface, cut into equal patches, stands for the horizon's entropy, the Record's capacity in nats (a quarter of its area in cell areas), and the lit patches are the share of it written, (n over N) squared, which is also dark energy's share of the density The curve is the flat matter-plus-constant solution with radiation neglected: Friedmann's, with the horizon-entropy reading of Gibbons and Hawking. Reading the lit share as the Record written is the project's. This repository does not test the cosmology; its cosmological rung is a wager (TIERS.md section 4).",
+  "plain": "The edge of what can ever be seen, drawn from the frame's own arithmetic (holon-closure, frame.rs): the Hubble horizon is n cells across now and approaches N = 1.026e61 cells, from H0 = 67.4 km/s/Mpc and a dark-energy share of 0.685 taken as the registry's inputs (conformance/omega/FRAME_SUMMARY.txt). The solid circle is the horizon, seen from above, growing on the engine's clock; the dashed circle is its final size. The horizon's entropy is the Record's capacity in nats (a quarter of its area in cell areas), and the filled share of the dashed circle's area is the share of it written, (n over N) squared, which is also dark energy's share of the density. The curve is the flat matter-plus-constant solution with radiation neglected: Friedmann's, with the horizon-entropy reading of Gibbons and Hawking. Reading the filled share as the Record written is the project's. Past the split a second dashed circle is the final size the frame's own walk gives (conformance/omega/FRAME_JOIN1_RESULTS.md). This repository does not test the cosmology; its cosmological rung is a wager (TIERS.md section 4).",
   "status": "simulated",
   "standing": "rung",
   "carrier": {
-    "state": "the final horizon as a sphere cut into equal patches standing for its entropy in nats, the share written lit, and the horizon now inside it; beneath it a line of decades from one cell to the final horizon; the flat matter-plus-constant curve in frames, radiation neglected",
+    "state": "the horizon as a filled circle seen from above, growing on the flat matter-plus-constant curve in frames (radiation neglected), inside a dashed circle of its final size, the filled share of whose area is the share of the Record written; past the split a second dashed circle of the final size the frame's own walk gives",
     "unit_log10_m": 26
   },
   "step": {
@@ -19,7 +19,7 @@
       "relation": "shared_edge",
       "basis": {
         "path": "engine/crates/holon-draw-ladder/src/scenes/horizon.rs",
-        "note": "the web hands over to the horizon at one zoom; the web draws a sphere at the edge of the observable universe and the horizon draws the Hubble sphere, and the caption says which"
+        "note": "the web hands over to the horizon at one zoom; the web draws a sphere at the edge of the observable universe and the horizon draws the Hubble horizon as a circle, and the rung's source line says which"
       }
     }
   ],
@@ -46,9 +46,8 @@
   "draw": {
     "rung": "the horizon",
     "marks": [
-      "line",
-      "quad",
-      "sphere"
+      "disc",
+      "line"
     ],
     "span_z": [
       23.3,

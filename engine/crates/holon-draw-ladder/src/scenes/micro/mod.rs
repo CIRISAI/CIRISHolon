@@ -4,9 +4,9 @@
 //!
 //! | view height, log10 m (z + 3) | scene | unit | status |
 //! |---|---|---|---|
-//! | -2 .. 2        | the ground            | 1 cm    | illustration |
-//! | -7.5 .. -2     | a drop of water       | 1 µm    | illustration |
-//! | -9 .. -7.5     | liquid water          | 1 Å     | illustration |
+//! | -2 .. 2        | the ground            | 1 cm    | simulated (the grass in a computed wind; the rest a picture) |
+//! | -7.5 .. -2     | a drop of water       | 1 µm    | simulated (the specks' Brownian motion; the rest a picture) |
+//! | -9 .. -7.5     | liquid water          | 1 Å     | simulated (TIP3P molecular dynamics) |
 //! | -10.3 .. -9    | hydrogen, live        | 1 Å     | simulated    |
 //! | -14.1 .. -10.3 | atom to nucleus       | 1 fm    | declared     |
 //! | -14.6 .. -14.1 | a baryon on a chain   | 0.1 fm  | simulated    |
@@ -16,7 +16,7 @@
 //! Every rung is centred on ONE point going in: the top of a dew drop on the paving, then a
 //! hydrogen atom of a water molecule at the drop's surface, then that atom's nucleus, then
 //! the middle of the chain this engine solves below the atom, and after a cut the 3+1D field. The hydrogen rung is the
-//! exception it has to be: this repository's live simulation is of H2, not of water, and the
+//! exception it has to be: this repository's live simulation of atoms is of H2, not of water, and the
 //! rung says so. The ladder ENDS where the record does.
 //!
 //! Nothing here is random at run time: every position comes from a seed, every motion from

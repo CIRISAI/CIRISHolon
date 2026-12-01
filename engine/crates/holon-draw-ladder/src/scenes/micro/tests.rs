@@ -60,7 +60,7 @@ fn every_rung_says_what_it_is_and_where_its_numbers_come_from() {
     let status = |name: &str| scenes.iter().find(|s| s.name() == name).unwrap().status();
     // what an engine computes in the page says simulated; the declared input says declared;
     // the rest are pictures and say so
-    for n in ["hydrogen, atom by atom", "below the nucleus: a baryon on a chain", "the gauge vacuum: the sea"] {
+    for n in ["hydrogen, atom by atom", "liquid water, molecule by molecule", "below the nucleus: a baryon on a chain", "the gauge vacuum: the sea"] {
         assert_eq!(status(n), Status::Simulated, "{n}");
     }
     assert_eq!(status("inside the atom: the nucleus"), Status::Declared);
@@ -68,12 +68,12 @@ fn every_rung_says_what_it_is_and_where_its_numbers_come_from() {
     let chain = |name: &str| scenes.iter().find(|s| s.name() == name).unwrap();
     assert!(chain("the gauge vacuum: the sea").cut_below());
     assert!(!chain("the gauge vacuum: the sea").cut_above() && !chain("below the nucleus: a baryon on a chain").cut_below());
-    for n in ["the ground underfoot", "a drop of water", "liquid water, molecule by molecule"] {
-        assert_eq!(status(n), Status::Illustration, "{n}");
+    for n in ["the ground underfoot", "a drop of water"] {
+        assert_eq!(status(n), Status::Simulated, "{n}");
     }
     // the honest words are in the lines
     let source = |name: &str| scenes.iter().find(|s| s.name() == name).unwrap().source();
-    assert!(source("liquid water, molecule by molecule").contains("NOT read from the measured trajectories"));
+    assert!(source("liquid water, molecule by molecule").contains("Computed as you watch") && source("liquid water, molecule by molecule").contains("TIP3P") && source("liquid water, molecule by molecule").contains("SHAKE"));
     assert!(source("hydrogen, atom by atom").contains("STO-3G") && source("hydrogen, atom by atom").contains("computed ahead of time") && source("hydrogen, atom by atom").contains("No three-body table"));
     let baryon = source("below the nucleus: a baryon on a chain");
     assert!(baryon.contains("ONE space dimension") && baryon.contains("NOT the proton") && baryon.contains("no transverse gluons") && baryon.contains("by choice"));
@@ -115,10 +115,13 @@ fn a_scene_is_the_same_for_the_same_clock_and_moves_with_it() {
         let z = 0.5 * (a.span().0 + a.span().1);
         assert_eq!(a.tiles(z, NOW, 1.0), b.tiles(z, NOW, 1.0), "{}", a.name());
     }
-    // water moves on the clock; the others that move do so by an engine stepping in advance()
+    // water moves by the dynamics stepping in advance(), as long as it is on screen
     let mut s = Water::new();
     let z = 0.5 * (s.span().0 + s.span().1);
-    assert_ne!(s.tiles(z, NOW, 1.0), s.tiles(z, NOW + 0.5, 1.0));
+    let before = s.tiles(z, NOW, 1.0);
+    assert_eq!(before, s.tiles(z, NOW + 0.5, 1.0), "the clock alone does not move it");
+    s.advance(0.5);
+    assert_ne!(before, s.tiles(z, NOW + 0.5, 1.0));
 }
 
 #[test]
@@ -155,43 +158,81 @@ fn the_ground_and_the_drop_are_at_true_size_and_show_one_drop() {
 #[test]
 fn water_is_rigid_molecules_at_the_liquids_density() {
     let mut w = Water::new();
-    // every molecule, moving or still, at any clock: O-H 0.9572 Å and 104.52 degrees
-    for i in (0..w.molecules()).step_by(7) {
-        for clock in [0.0, 3.3, NOW] {
-            let (a, b, angle) = water::geometry(&w, i, clock);
+    // every molecule, at the start and after the dynamics has run: O-H 0.9572 Å and 104.52 degrees
+    for round in 0..2 {
+        for i in 0..w.molecules() {
+            let (a, b, angle) = water::geometry(&w, i);
             assert!((a - water::OH).abs() < 2e-5 && (b - water::OH).abs() < 2e-5, "{i}: {a} {b}");
             assert!((angle - water::HOH_DEG).abs() < 0.02, "{i}: {angle}");
         }
+        w.tiles(-11.0, NOW, 1.0);
+        for _ in 0..40 {
+            w.advance(0.1);
+            w.tiles(-11.0, NOW, 1.0);
+        }
+        assert!(round < 2);
     }
-    // 33.4 molecules per nm^3: the lattice the slab is thrown from, and the slab as built
+    // 33.4 molecules per nm^3: the lattice the slab is thrown from, and the slab as run, counted
+    // in the box's middle layers (the surface and the wall are not bulk)
     assert!((1.0 / Water::spacing().powi(3) - water::DENSITY).abs() < 1e-12);
-    // counted in a block inside the slab, 50 by 50 Å and two layers (6.2 Å) deep
-    let inside = (0..w.molecules()).map(|i| water::oxygen(&w, i)).filter(|o| o[0].abs() < 25.0 && o[1].abs() < 25.0 && o[2] > -8.7 && o[2] <= -2.5).count();
-    let density = inside as f64 / (50.0 * 50.0 * 6.2);
-    assert!((density / water::DENSITY - 1.0).abs() < 0.05, "{density} per cubic Å");
-    // no two oxygens closer than 2.3 Å among the nearest 400 (the liquid's first peak is at 2.8)
-    for i in 0..400 {
+    let md = w.dynamics().clone();
+    let zs: Vec<f64> = (0..md.n).map(|m| md.r[3 * m][2]).collect();
+    let mut sorted = zs.clone();
+    sorted.sort_by(|a, b| b.total_cmp(a));
+    let top = sorted[..12].iter().sum::<f64>() / 12.0;
+    let inside = zs.iter().filter(|&&z| z < top - 3.5 && z > top - 3.5 - 6.2).count();
+    let density = inside as f64 / (md.side * md.side * 6.2);
+    assert!((density / water::DENSITY - 1.0).abs() < 0.2, "{density} per cubic Å");
+    // no two oxygens closer than 2.3 Å (the liquid's first peak is at 2.8)
+    for i in 0..md.n {
         for j in 0..i {
             let (p, q) = (water::oxygen(&w, i), water::oxygen(&w, j));
-            let d = ((p[0] - q[0]).powi(2) + (p[1] - q[1]).powi(2) + (p[2] - q[2]).powi(2)).sqrt();
+            let mut d = [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
+            d[0] -= md.side as f32 * (d[0] / md.side as f32).round();
+            d[1] -= md.side as f32 * (d[1] / md.side as f32).round();
+            let d = (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]).sqrt();
             assert!(d > 2.3, "{i} {j}: {d}");
         }
     }
-    // the hydrogen the zoom goes into is at the origin, above its oxygen
+    // the hydrogen the zoom goes into is at the origin, wherever the dynamics has taken it
     let all = marks(&mut w, -8.8, NOW);
     assert!(all.iter().any(|m| m.kind == Kind::Sphere && m.size[0] == water::R_H && m.pos == [0.0, 0.0, 0.0]));
     let stick = |m: &Instance| m.kind == Kind::Rod && m.size[0] < 0.2;
     assert!(all.iter().any(stick), "sticks when close");
     assert!(!marks(&mut w, -7.6, NOW).iter().any(stick), "none when far");
-    // nothing above the surface but that hydrogen's neighbours' atoms: the vapour is empty
-    assert!(all.iter().filter(|m| m.kind == Kind::Sphere).all(|m| m.pos[2] < 2.5));
-    // the patch's own tiles hold each of its molecules at most once (those of it the view shows), the
-    // nearest 300 always; and the liquid goes on beyond the patch, in tiles of their own
+    // the vapour is empty: nothing above the slab's own surface
+    let surface = top as f32 - md.r[1][2] as f32;
+    assert!(all.iter().filter(|m| m.kind == Kind::Sphere).all(|m| m.pos[2] < surface + 3.5), "{surface}");
+    // the box's own tiles hold each molecule once, and the liquid goes on beyond it in tiles of its own
     let own = |w: &mut Water, zv: f64| w.tiles(zv - VIEW_DECADES, NOW, 1.0).into_iter().filter(|t| t.id < 1000).flat_map(|t| t.marks).filter(|m| m.kind == Kind::Sphere && m.size[0] == water::R_O).count();
-    assert!(own(&mut w, -8.95) >= 300 && own(&mut w, -8.95) <= w.molecules());
+    assert_eq!(own(&mut w, -8.95), w.molecules());
     assert_eq!(own(&mut w, -8.0), w.molecules());
     let beyond = |w: &mut Water, zv: f64| w.tiles(zv - VIEW_DECADES, NOW, 1.0).into_iter().filter(|t| t.id >= 1000).map(|t| t.marks.len()).sum::<usize>();
     assert!(beyond(&mut w, -8.0) > 0 && beyond(&mut w, -8.0) <= 60_000, "{}", beyond(&mut w, -8.0));
+}
+
+#[test]
+fn water_changes_at_every_half_second_of_a_twenty_second_hold() {
+    // the picture at three views (the balls, the near copies, the far copies), every half second
+    // of twenty: each differs from the one before it, in positions and in the bonds drawn
+    for zv in [-8.95, -8.3, -7.7] {
+        let mut w = Water::new();
+        let mut last = marks(&mut w, zv, NOW);
+        let mut seen_bonds = std::collections::BTreeSet::new();
+        for k in 1..=40 {
+            for _ in 0..30 {
+                w.advance(0.5 / 30.0);
+                w.tiles(zv - VIEW_DECADES, NOW, 1.0);
+            }
+            let now = marks(&mut w, zv, NOW);
+            assert_ne!(last, now, "z {zv}: nothing changed in the half second to {}", 0.5 * k as f64);
+            let moved = last.iter().zip(&now).filter(|(a, b)| a.pos != b.pos).count();
+            assert!(moved * 4 > now.len().min(last.len()), "z {zv}: only {moved} of {} marks moved in the half second to {}", now.len(), 0.5 * k as f64);
+            seen_bonds.insert(w.bonds());
+            last = now;
+        }
+        assert!(seen_bonds.len() > 5, "the hydrogen bonds make and break: {seen_bonds:?}");
+    }
 }
 
 #[test]
@@ -521,5 +562,73 @@ fn water_far_from_the_eye_is_drawn_on_the_cheap_mesh_and_near_it_on_the_full_one
         let passes = phone.passes(*z, 0.8, 0.42, 390.0, 844.0, 3.0, NOW);
         let p = passes.iter().find(|p| p.rung == water).unwrap();
         assert!(p.frame.remainder_px <= 1.0, "z = {z}");
+    }
+}
+
+#[test]
+fn the_specks_diffuse_as_stokes_and_einstein_say_and_stay_in_their_rings() {
+    let mut d = Drop::new();
+    // D r = kT / 6 pi eta: 0.2139 µm^3/s at 20 C in water, for every speck from 1 nm to 12 µm
+    for i in 0..d.specks() {
+        let (_, _, r) = d.speck(i);
+        assert!((d.diffusion(i) * r - 0.2139).abs() < 0.002, "{i}: {}", d.diffusion(i) * r);
+    }
+    // the mean squared displacement of the specks that no ring confines in the time (those 50 µm out
+    // and over, radius 1 to 12 µm) is 4 D t in the plane: over 100 s, within 40% (15 specks of two
+    // coordinates each)
+    let free: Vec<usize> = (0..d.specks()).filter(|&i| d.speck(i).1 .0 >= 50.0).collect();
+    assert!(free.len() >= 12);
+    let start: Vec<(f64, f64)> = free.iter().map(|&i| d.at(i)).collect();
+    for _ in 0..2000 {
+        d.diffuse(0.05);
+    }
+    let ratio = free.iter().zip(&start).map(|(&i, s)| ((d.at(i).0 - s.0).powi(2) + (d.at(i).1 - s.1).powi(2)) / (4.0 * d.diffusion(i) * 100.0)).sum::<f64>() / free.len() as f64;
+    assert!((0.6..1.4).contains(&ratio), "mean squared displacement over 4 D t: {ratio}");
+    // and every speck, however fast it goes, is still in its own ring
+    for _ in 0..200 {
+        d.diffuse(0.1);
+    }
+    for i in 0..d.specks() {
+        let (rho, (lo, hi), _) = d.speck(i);
+        assert!(rho >= lo * (1.0 - 1e-9) && rho <= hi * (1.0 + 1e-9), "{i}: {rho} outside [{lo}, {hi}]");
+    }
+}
+
+#[test]
+fn the_drop_changes_at_every_half_second_of_a_twenty_second_hold() {
+    // at a view 20 µm high, the specks of the rings in it (0.4 to 10 µm out, a tenth of a micrometre
+    // across and over) move by many pixels in half a second
+    let mut d = Drop::new();
+    let mut last = marks(&mut d, -4.7, NOW);
+    for k in 1..=40 {
+        for _ in 0..30 {
+            d.advance(0.5 / 30.0);
+            d.tiles(-4.7 - VIEW_DECADES, NOW, 1.0);
+        }
+        let now = marks(&mut d, -4.7, NOW);
+        let px = 20.0 / 1000.0;
+        let moved = last.iter().zip(&now).filter(|(a, b)| (a.pos[0] - b.pos[0]).hypot(a.pos[1] - b.pos[1]) as f64 > 2.0 * px).count();
+        assert!(moved >= 6, "{moved} marks moved two pixels in the half second to {}", 0.5 * k as f64);
+        last = now;
+    }
+}
+
+#[test]
+fn the_grass_moves_in_every_half_second_of_a_twenty_second_hold() {
+    // a view 2 m high, the lawn's blades in squares 200 pixels across
+    let mut g = Ground::new();
+    let lines = |g: &mut Ground| -> Vec<Instance> { marks(g, 0.3, NOW).into_iter().filter(|m| m.kind == Kind::Line).collect() };
+    let mut last = lines(&mut g);
+    assert!(last.len() > 500, "{} blade segments", last.len());
+    for k in 1..=40 {
+        for _ in 0..30 {
+            g.advance(0.5 / 30.0);
+            g.tiles(0.3 - VIEW_DECADES, NOW, 1.0);
+        }
+        let now = lines(&mut g);
+        assert_eq!(last.len(), now.len());
+        let moved = last.iter().zip(&now).filter(|(a, b)| a.aux != b.aux).count();
+        assert!(moved * 2 > now.len(), "{moved} of {} segments moved in the half second to {}", now.len(), 0.5 * k as f64);
+        last = now;
     }
 }

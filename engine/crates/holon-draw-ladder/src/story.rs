@@ -167,24 +167,25 @@ pub static SCENES: [StoryScene; 12] = [
             "Light moves one cell every frame, and nothing goes faster.",
             "Nothing this small can be seen, so this is a diagram.",
         ],
-        chips: &[Chip::OurClaim],
+        chips: &[Chip::OurClaim, Chip::Measured],
         credit: "",
         control: Some("Slower or faster"),
         fine: &[
             "THE PROJECT'S READING. One frame is the Planck time and one cell the Planck length. Walks on such a grid: Feynman; Jacobson and Schulman; D'Ariano and Perinotti.",
-            "The cell and the frame are `holon_closure::frame::PLANCK_LENGTH_M` and `PLANCK_TIME_S` (CODATA 2018, typed from memory of the tables and checked by the module's consistency tests). The wall steps one cell per engine frame; the control sets engine frames per second of the visitor's time, at most one engine frame per drawn frame.",
+            "COMPUTED AS YOU WATCH. A thing in cell zero walks the grid: each frame it travels one cell, right or left, then a fixed coin reads it (the discrete-time Dirac walk, `holon_closure::walk`). Every cell's density on the page is the engine's, its total stays one, and none of it is ever more than one cell per frame from where it began. Amber is the share moving right, green the share moving left.",
+            "The cell and the frame are `holon_closure::frame::PLANCK_LENGTH_M` and `PLANCK_TIME_S` (CODATA 2018, typed from memory of the tables and checked by the module's consistency tests). The control sets engine frames per second of the visitor's time, at most one engine frame per drawn frame.",
         ],
-        home: (-37.0, -FLAT, 1.2),
+        home: (-35.9, -FLAT, 1.2),
     },
     StoryScene {
         n: 2,
         name: "the counted gap",
         built: true,
         sentences: &["Nothing we have worked out lives at these sizes.", "So we just count cells."],
-        chips: &[],
+        chips: &[Chip::Measured],
         credit: "",
         control: None,
-        fine: &["No rung: nothing on this record is computed between these scales. The counter is arithmetic (`holon_closure::frame::cells`, `frames`)."],
+        fine: &["No rung lives between these scales. The view pulls back from the cells of the scene before toward the size of an atom, and the walk of that scene, still running, shrinks to a point of light. The lines are the grid of cells counted in powers of ten: each square is ten, a hundred, a thousand cells on a side. The counts of cells and frames are arithmetic (`holon_closure::frame::cells`, `frames`)."],
         home: (-27.0, -FLAT, 1.2),
     },
     StoryScene {
@@ -309,8 +310,8 @@ pub static SCENES: [StoryScene; 12] = [
         chips: &[],
         credit: "",
         control: None,
-        fine: &["The chip is each rung's own status: the live hydrogen pair is simulated, the liquid is an illustration. A molecular sample is a sample of the cell above, not this cell's own molecules."],
-        home: (-12.7, 0.8, 0.42),
+        fine: &["The chip is each rung's own status: the live hydrogen pair and the liquid water are simulated, the water as 144 rigid TIP3P molecules by molecular dynamics, at 0.1 ps for every second watched. A molecular sample is a sample of the cell above, not this cell's own molecules."],
+        home: (-11.6, 0.8, 0.95),
     },
     StoryScene {
         n: 10,
@@ -339,9 +340,9 @@ pub static SCENES: [StoryScene; 12] = [
         control: Some("Time: the start, now, or far ahead"),
         fine: &[
             "The horizon is the Hubble radius. The curve is the flat matter-plus-constant solution. Reading the filled share as the Record written is the project's.",
-            "The sphere is drawn at the final horizon's size, N cells across. Its surface is cut into equal patches that stand for the horizon's entropy, pi N squared nats, a quarter of its area in cell areas (Bekenstein and Hawking). The lit patches are the share written, (n over N) squared, in nats. The inner glow sphere is the horizon now. The curve is `holon_closure::frame::horizon_fraction_at`; radiation is neglected.",
+            "The solid circle is the horizon, seen from above; the dashed circle is its final size, N cells in radius. The filled disc's share of the dashed circle's area is the share of the Record written, (n over N) squared: the horizon's entropy is pi N squared nats, a quarter of its area in cell areas (Bekenstein and Hawking). The clock runs while you read and does not stop at now: the engine steps the horizon forward each frame from the flat matter-plus-constant equation, and it agrees with `holon_closure::frame::horizon_fraction_at`; radiation is neglected.",
         ],
-        home: (23.9, 0.8, 0.42),
+        home: (23.7, -FLAT, 1.5),
     },
     StoryScene {
         n: 12,
@@ -357,9 +358,9 @@ pub static SCENES: [StoryScene; 12] = [
         control: Some("Go back to one cell"),
         fine: &[
             "Measured in the frame's own walk (OBJECT.md, the measured result; conformance/omega/FRAME_JOIN1_RESULTS.md): the matter left over at the origin of matter sets the final horizon through N times n-star equal to a constant fixed by the electroweak scale and the Planck mass. At the walk's frame count per Hubble time the engine gives a final horizon of 1.979e61 cells, against the measured 1.026e61: inside the staked factor of two. Across the walk's range the ratio brackets one.",
-            "The line is a logarithm: one step is a factor of ten in cells, so the two ends fit on one screen. The marks on it are one cell, the horizon now (n), and the final horizon (N). The seesaw coincidence of dark energy's scale with the neutrino mass scale is Fardon, Nelson and Weiner's.",
+            "Two dashed circles, seen from above: the white one is the final horizon measured in the sky (N), the green one the final horizon the walk gives. The solid circle is the horizon growing on the engine's clock toward the white one. The seesaw coincidence of dark energy's scale with the neutrino mass scale is Fardon, Nelson and Weiner's.",
         ],
-        home: (24.4, 0.8, 0.42),
+        home: (24.0, -FLAT, 1.5),
     },
 ];
 
@@ -750,4 +751,11 @@ pub fn summary_rows(s: &holon_closure::frame::Summary) -> [(&'static str, f64, &
         ("lambda_per_m2", s.lambda_per_m2, "m^-2"),
         ("dark_energy_density_planck", s.dark_energy_density_planck, "Planck units"),
     ]
+}
+
+/// The live line a rung with nothing of its own to say shows: the count of cells across a view
+/// `width_px` device pixels wide at zoom `z`, in words, from `holon_closure::frame::cells`.
+pub fn cells_line(z: f64, width_px: f64) -> String {
+    let cells = holon_closure::frame::cells(10f64.powf(z) * width_px).unwrap_or(f64::NAN);
+    format!("Cells across this view: {}", plain_number(cells))
 }

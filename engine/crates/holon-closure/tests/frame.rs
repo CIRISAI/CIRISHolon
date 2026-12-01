@@ -263,4 +263,18 @@ fn referee_the_growth_factor_against_the_growth_equation() {
     close(u.growth_factor(0.5), 0.61, 3e-2, "D(0.5) against the published ~0.61");
     // early on, D is proportional to a
     close(u.growth_factor(0.01) / u.growth_factor(0.02), 0.5, 3e-3, "D ~ a in the matter era");
+
+#[test]
+fn the_horizon_step_reproduces_the_closed_form() {
+    let nf = 1.026e61;
+    let (mut f, mut t) = (0.0, 0.0);
+    let h = nf / 100.0;
+    for _ in 0..400 {
+        f = horizon_fraction_step(f, h, nf).unwrap();
+        t += h;
+    }
+    assert!((f - horizon_fraction_at(t, nf).unwrap()).abs() < 1e-9);
+    assert!(horizon_fraction_step(1.0, 1.0, nf).is_err());
+    assert!(horizon_fraction_step(0.5, -1.0, nf).is_err());
+    assert!(horizon_fraction_step(0.5, 1.0, 0.0).is_err());
 }

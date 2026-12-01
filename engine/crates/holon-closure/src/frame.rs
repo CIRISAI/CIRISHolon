@@ -180,6 +180,23 @@ pub fn horizon_fraction_at(t_frames: f64, n_final: f64) -> R {
     Ok((1.5 * t / nf).tanh())
 }
 
+/// One fourth-order Runge-Kutta step of the horizon's share `f = n / N` over `h_frames`, from
+/// `df/dt = (3 / 2N)(1 - f^2)`, the equation whose solution is [`horizon_fraction_at`]. A host
+/// that runs cosmic time forward frame by frame calls this; the closed form is its check.
+/// Refuses `f` outside `[0, 1)`, a negative step and non-positive `N`.
+pub fn horizon_fraction_step(f: f64, h_frames: f64, n_final: f64) -> R {
+    finite(f, "f")?;
+    if !(0.0..1.0).contains(&f) { return Err(FrameRefusal::OutOfRange("f")); }
+    let h = nonneg(h_frames, "h_frames")?;
+    let k = 1.5 / positive(n_final, "n_final")?;
+    let d = |x: f64| k * (1.0 - x * x);
+    let k1 = d(f);
+    let k2 = d(f + 0.5 * h * k1);
+    let k3 = d(f + 0.5 * h * k2);
+    let k4 = d(f + h * k3);
+    out(f + h / 6.0 * (k1 + 2.0 * k2 + 2.0 * k3 + k4), "horizon_fraction_step")
+}
+
 /// The age in frames at which the horizon is `n` cells, the inverse of
 /// [`horizon_fraction_at`]: `(2N / 3) atanh(n / N)`. Refuses `n >= N` (reached only at
 /// infinite time). Flat matter-plus-constant, radiation neglected.

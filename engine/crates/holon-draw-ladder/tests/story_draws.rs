@@ -45,6 +45,7 @@ fn each_scene_is_held_for_its_reading_time() {
         assert!((6.0..=18.0).contains(h), "scene {} held {h:.1} s", l.story_home(i).0);
     }
     let at = |sc: u8| holds[(0..n).find(|&i| l.story_home(i).0 == sc).unwrap()];
-    assert!(at(2) < at(1) && at(2) < at(11), "the counted gap, two sentences, is held shorter than the cells and the record: {holds:?}");
+    assert!(at(12) < at(11), "the two ends, three sentences, are held shorter than the record's five: {holds:?}");
+    assert_eq!(at(2), holon_draw_ladder::scenes::frame::GAP_RUN_S, "the counted gap is a journey, held for as long as it takes: {holds:?}");
     eprintln!("holds: {holds:?}");
 }

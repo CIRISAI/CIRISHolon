@@ -1946,7 +1946,7 @@ one pricing note. Records cited.*
   pre-review check that refuses today's two reviewed drafts for their reviewers' reasons.
 - **Vendored, unbuilt** (branch `baryo-vendor-2026-11-23`): the sibling's T5 record with its
   hashes, a reproduction draft, and `holon-baryo`. Nothing compiled; the box is loaded.
-- **Surveyed** (`PREDICT.md`, under review): where a forced, blind, reachable prediction is
+- **Surveyed** (`PREDICTIONS.md`, which replaces `PREDICT.md`): where a forced, blind, reachable prediction is
   available. One now (the relaxation reader's plant), three after one named step.
 - **Owed:** the perturbation channel's arithmetic and its review; a forced size for the
   organised portion; the first build of `holon-baryo`; ANOMALY-1 redesigned with arm B

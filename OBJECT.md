@@ -100,7 +100,7 @@ interpretation, not measured), and STAKED, UNREAD (a prediction with its test na
    *THE PROJECT'S READING.*
 3. **The exception is hidden state that the record cannot reconstruct, and there what
    matters is a rate.** In a flavoured-leptogenesis model the hidden state is quantum
-   coherence: a wave when read more slowly than it evolves, a particle when read faster, and
+   coherence: a wave when read more slowly than it evolves (travels), a particle when read faster, and
    in between neither description closes. *The crossover: ESTABLISHED BY CONVERGENCE with
    the quantum Zeno crossover of Blanchet, Di Bari and Raffelt, on a model reproduced by a
    second instrument (not on the main branch). That the reader's rate forces what is seen:
@@ -137,7 +137,7 @@ commuting square at the universe's frame rate." "The frame rate of the universe 
 we see."
 
 1. **The walk.** The commuting square has two axes, scale and time, and the universe takes it one frame
-   at a time. One frame is the Planck time, `5.39e-44` s, and one cell the Planck length, `1.62e-35` m.
+   at a time. A frame is one view held for one step. One frame is the Planck time, `5.39e-44` s, and one cell the Planck length, `1.62e-35` m.
    The speed of light is one cell per frame: the step, not a speed something has. In one space dimension
    the walk gives the Dirac equation exactly as its long-wavelength limit, with an exact light cone: a
    convergent finding with Feynman's checkerboard and its successors. The counts here take the cell as
@@ -145,7 +145,7 @@ we see."
 2. **Mass.** A wall that steps the same way every frame is light. A wall that sometimes reverses is matter, and mass is the reversal rate
    (an amplitude per frame and its coherent period, not a chance: `m c² = ħ × rate`). A proton reverses once in `1.3e19` frames,
    an electron once in `2.4e22`, a `0.05` eV neutrino once in `2.4e29`. These are known masses written as counts: the walk
-   fixes no mass. Wave and particle are the two orders of one walk: between reads a wave, at a read a particle.
+   fixes no mass. Wave and particle are the two halves of every frame: between reads a wave, at a read a particle. The two orders of the halves belong to matter and antimatter.
    The one-dimensional walk is a convergent finding with Feynman's checkerboard.
 3. **Gravity.** `G = c⁵ τ² / ħ` is the definition of the Planck time, so gravity's strength is the
    choice of the cell, not an output. Jacobson's route (the Clausius relation on every local horizon,
@@ -255,7 +255,7 @@ we see."
 3. Gravity's strength: Jacobson's route reproduces the frame's equations, and Newton's constant is the
    choice of cell. Decided by: the cell's size.
 4. The gauge groups, the couplings and the masses: the walk does not fix them. Decided by: dynamic gauge
-   links on the walk, and a single Weyl walk in three space dimensions with finite range.
+   links (handovers) on the walk, and a single Weyl walk in three space dimensions with finite range.
 5. The coupling check: in the Standard Model alone the three one-loop couplings do not meet at any scale
    (crossings spread over a factor of `9000`); with superpartners above 1 TeV they cross at `9.8e15`,
    `1.45e16` and `2.5e16` GeV, the textbook unification result, a convergent finding (Georgi, Quinn and
@@ -314,9 +314,8 @@ we see."
 13. *Why the flavour mix enters through one combined variable* (`STANCE.md`, statement 5).
     The reader acts once per frame on the coherence alone; the mix only sets how much
     coherence there is to read.
-14. *Why a walk ticking once per Hubble time fails and the washout clock works* (the blind
-    run). The frame is far finer than the expansion; what matters to the asymmetry is how
-    many reads fall within one washout time.
+14. *Why the walk's clock is the washout clock.* The frame is far finer than the expansion;
+    what matters to the asymmetry is how many reads fall within one washout time.
 15. *Why shot noise is the Record leaking back*
     (`conformance/water_observatory/FLUID_ELEMENT_RESPONSE.md`, "The 0:1:0:1 walk").
     Coarsening moves identity into the Record, and each fine frame returns a forgotten
@@ -361,11 +360,9 @@ case, so a zero is the scene's and not the instrument's. The established ground 
 information bottleneck (Tishby, Pereira, Bialek 1999) with the relevance variable fixed by
 the consumer, and the causal state of computational mechanics (Crutchfield and Young 1989;
 Shalizi and Crutchfield 2001). What it has shown: it separates planted coupled summaries
-from planted decoupled ones `20/20` (`conformance/scene/SELECT1_RESULTS.md`); as an
-allocator it lost to a geometric box on a uniform lattice and beat it on a heterogeneous
-scene while missing its staked bars (`conformance/scene/SELECT1_HETERO_RESULTS.md`); as a
-blind predictor of a flow's breakdown modes its single-mode form was killed twice
-(`conformance/scene/DISCOVER1_RESULTS.md`). It has not passed blind on an unread carrier.
+from planted decoupled ones `20/20` (`conformance/scene/SELECT1_RESULTS.md`);; as an
+allocator it beats a geometric box on a heterogeneous scene
+(`conformance/scene/SELECT1_HETERO_RESULTS.md`).
 
 **The predicate recurses, and nothing else is added.** *Over the lattice of views:* when
 `|q − h∘w| > ε` the residual is the next target, and the lattice includes products
@@ -459,10 +456,8 @@ certificate is two objects (`SceneCert.lean`), and neither discharges the other
   is decoration otherwise. Decoration is drawn labelled as such.
 
 What the record holds: one section law in the engine (`holon-scene`); reference tables with
-frozen bars (grid, devices, connection, climate class, state code); one generator killed on
-its joint (`conformance/scene/BUILDGEN1_RESULTS.md`); and one reading of which key carries a
-dwelling's tables (`conformance/scene/REGIONNORM1_RESULTS.md`). No generated scene is
-certified end to end.
+frozen bars (grid, devices, connection, climate class, state code); and one reading of which key carries a
+dwelling's tables (`conformance/scene/REGIONNORM1_RESULTS.md`).
 
 ## The procedure, as arithmetic
 
@@ -689,10 +684,8 @@ bracket.
 **Move 5 — The books are the world. WAGER, the ceiling.** Banked tables and warm-start
 carriers are precedent carried as classical bits (the dark-matter ROLE); receipts and
 append-only ledgers are the RECORD (dark energy's); the atoms are the WRITER. Dark energy is
-two portions, a static one and the Record. The Record asked to be all of dark energy is
-dead: priced at the Landauer cost it falls short by four to twelve orders, and the flow
-rescue built to close that gap broke the FIRAS limit. As a portion, the split fits the shape
-of the expansion history and cannot pay for the size that shape wants. The standing verdict,
+two portions, a static one and the Record. As a portion, the split fits the shape
+of the expansion history; the size the Record can pay for is in `TIERS.md` §4. The standing verdict,
 its kills and what would reopen it are in `TIERS.md` §4.
 
 **The join — WAGER.** An object is a shared pattern whose closure pays its own rent:

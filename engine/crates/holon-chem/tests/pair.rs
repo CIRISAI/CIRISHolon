@@ -334,17 +334,16 @@ fn the_colour_rule_is_declared_monotone_and_distinguishable() {
 
 // ------------------------------------------------------------------ the referee gate
 //
-// IGNORED UNTIL THE REFEREE LANDS. The sibling lane (`elements-referee`) is building the
-// 50-digit mpmath implementation of this same model. When its output is committed to
-// `tests/data/elements1/`, DELETE the `#[ignore]` below and re-pin
-// ELEMENTS1_REFEREE_DIGEST from the failure message the digest check prints. Do not do one
-// without the other: a gate that grades against a file it does not identify can be
-// satisfied by editing the file, which is the whole reason the H2 gate pins its referee by
-// digest.
+// THE REFEREE HAS LANDED. The 50-digit mpmath implementation of this same model is committed
+// to `tests/data/elements1/`, and ELEMENTS1_REFEREE_DIGEST pins it; the test below runs in the
+// ordinary suite. When the referee delivers again, re-pin the digest from the failure message
+// the digest check prints, and read the residuals rather than only bumping the number: a gate
+// that grades against a file it does not identify can be satisfied by editing the file, which
+// is the whole reason the H2 gate pins its referee by digest.
 //
-// To exercise it against a drop that is not committed yet:
+// To exercise it against a drop that is not committed:
 //   ELEMENTS1_REFEREE_DIR=/path/to/drop cargo test -p holon-chem --release --test pair \
-//       -- --ignored --nocapture
+//       -- --nocapture
 // The digest is enforced only when reading the committed default path, because a preview
 // drop is not a thing to pin.
 //

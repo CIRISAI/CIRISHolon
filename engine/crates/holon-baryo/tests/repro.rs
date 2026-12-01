@@ -146,7 +146,7 @@ impl Report {
         let branch: &str = if self.failures.is_empty() && self.voids.is_empty() {
             "REPRODUCED"
         } else {
-            "NOT YET REPRODUCED: each line above is a named exception for the third integration"
+            "NOT REPRODUCED: each line above is a named exception for the third integration"
         };
         println!("  branch for this block: {}", branch);
         assert!(self.checked > 0, "{}: nothing was checked", self.title);
@@ -189,7 +189,7 @@ fn bessel_values_and_recurrence() {
 }
 
 #[test]
-#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
+#[ignore = "staked reproduction: read at BARYO-REPRO-0 run 2, REPRODUCED (conformance/baryo/BARYO_REPRO0_RESULTS.md); run by name with --ignored in a release build"]
 fn bessel_against_the_records_fifteen_edges() {
     // predictions.json's bdr_fully_flavoured_edge is 2 W(z_B(pK), K): a closed form whose
     // only numerical content is SciPy's K1 at fifteen values of z between about 3 and 9.
@@ -279,7 +279,7 @@ fn kappa_grid_is_log_uniform() {
 }
 
 #[test]
-#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
+#[ignore = "staked reproduction: read at BARYO-REPRO-0 run 2, REPRODUCED (conformance/baryo/BARYO_REPRO0_RESULTS.md); run by name with --ignored in a release build"]
 fn kappa_grid_holds_the_records_peaks() {
     let g: Vec<f64> = kappa_grid();
     // Every peak the record names (posthoc_overshoot.json, kappa_peak) is a point of this grid.
@@ -367,7 +367,7 @@ fn monotone_checker_verdicts_on_synthetic_curves() {
 /// STAKED (P-MONO): the checker's numbers on the bump against what the record's checker
 /// returned (gauge2.log, lines 7 and 8).
 #[test]
-#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
+#[ignore = "staked reproduction: read at BARYO-REPRO-0 run 2, REPRODUCED (conformance/baryo/BARYO_REPRO0_RESULTS.md); run by name with --ignored in a release build"]
 fn monotone_checker_matches_the_records_numbers() {
     let (good, bump) = synthetic_curves();
     let cg: MonotoneCheck = monotone_check(&good, 1e-6);
@@ -440,7 +440,7 @@ fn tangent_agrees_with_the_difference_quotient() {
 
 /// STAKED: the tangent's value at the record's point against the record's rough slope.
 #[test]
-#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
+#[ignore = "staked reproduction: read at BARYO-REPRO-0 run 2, REPRODUCED (conformance/baryo/BARYO_REPRO0_RESULTS.md); run by name with --ignored in a release build"]
 fn tangent_is_near_the_records_slope() {
     let grid: Grid = make_grid_gauss(4 * N0_QUICK);
     let mut mt: Model = density(10.0, 0.5, 0.0);
@@ -528,7 +528,7 @@ fn plant_pnp_moves_an_intermediate_trace() {
 
 /// STAKED: the PNP shift against the record's 13.06.
 #[test]
-#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
+#[ignore = "staked reproduction: read at BARYO-REPRO-0 run 2, REPRODUCED (conformance/baryo/BARYO_REPRO0_RESULTS.md); run by name with --ignored in a release build"]
 fn plant_pnp_shift_is_near_the_records() {
     let grid: Grid = make_grid_gauss(2 * N0_QUICK);
     let mut m: Model = density(30.0, 0.3, 3.0);
@@ -547,7 +547,7 @@ fn plant_pnp_shift_is_near_the_records() {
 
 /// The record's gauges G1, G2, G4, G6, G7 (gauge.log lines 1-27; gauge.py).
 #[test]
-#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
+#[ignore = "staked reproduction: read at BARYO-REPRO-0 run 2, REPRODUCED (conformance/baryo/BARYO_REPRO0_RESULTS.md); run by name with --ignored in a release build"]
 fn staked_gauges() {
     let grids: Grids = make_grids_gauss(N0);
     let mut rep: Report = Report::new("gauges G1, G2, G4, G6, G7");
@@ -627,7 +627,7 @@ fn staked_gauges() {
 
 /// A1: the first-order slope on twelve rows (arms.log lines 1-12).
 #[test]
-#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
+#[ignore = "staked reproduction: read at BARYO-REPRO-0 run 2, REPRODUCED (conformance/baryo/BARYO_REPRO0_RESULTS.md); run by name with --ignored in a release build"]
 fn staked_a1_first_order_slope() {
     let grids: Grids = make_grids_gauss(N0);
     let mut rep: Report = Report::new("A1, twelve rows");
@@ -664,7 +664,7 @@ fn staked_a1_first_order_slope() {
 /// The advance predictions (predict.log lines 1-18): the two limits, S1, kappa0, the
 /// predicted crossovers and the three predicted slopes in ln K.
 #[test]
-#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
+#[ignore = "staked reproduction: read at BARYO-REPRO-0 run 2, REPRODUCED (conformance/baryo/BARYO_REPRO0_RESULTS.md); run by name with --ignored in a release build"]
 fn staked_predictions() {
     let grids: Grids = make_grids_gauss(N0);
     let mut rep: Report = Report::new("predictions, fifteen rows and three slopes");
@@ -702,7 +702,7 @@ fn staked_predictions() {
 /// The fifteen curves and the four arms read from them: A2, A2s, A3, A4, and the record's
 /// post-hoc overshoot table (arms.log lines 13-27; analyze.log; posthoc_overshoot.json).
 #[test]
-#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
+#[ignore = "staked reproduction: read at BARYO-REPRO-0 run 2, REPRODUCED (conformance/baryo/BARYO_REPRO0_RESULTS.md); run by name with --ignored in a release build"]
 fn staked_curves_and_arms() {
     let grids: Grids = make_grids_gauss(N0);
     let kg: Vec<f64> = kappa_grid();
@@ -830,7 +830,7 @@ fn staked_curves_and_arms() {
 
 /// The four phantom curves (delta-epsilon = 0.3; unstaked in the record; arms.log lines 28-31).
 #[test]
-#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
+#[ignore = "staked reproduction: read at BARYO-REPRO-0 run 2, REPRODUCED (conformance/baryo/BARYO_REPRO0_RESULTS.md); run by name with --ignored in a release build"]
 fn staked_phantom_curves() {
     let grids: Grids = make_grids_gauss(N0);
     let kg: Vec<f64> = kappa_grid();
@@ -859,7 +859,7 @@ fn staked_phantom_curves() {
 /// The record's two posability plants (gauge2.log): each must fire the arm it guards, and
 /// each midpoint must be the record's.
 #[test]
-#[ignore = "staked reproduction: not to be run before BARYO-REPRO-0 is frozen"]
+#[ignore = "staked reproduction: read at BARYO-REPRO-0 run 2, REPRODUCED (conformance/baryo/BARYO_REPRO0_RESULTS.md); run by name with --ignored in a release build"]
 fn staked_record_plants_fire() {
     let grids: Grids = make_grids_gauss(N0);
     let kg: Vec<f64> = kappa_grid();

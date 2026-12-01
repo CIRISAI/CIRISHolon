@@ -1,11 +1,11 @@
 //! THE ZOOM LAW'S ENGINE HALF — which reading nests when the observer sharpens.
 //!
 //! SELECTOR-4's Z1 staked the lead's zoom principle as "the selected set is
-//! non-increasing as acuity refines" and the run killed it: for any criterion
+//! non-increasing as acuity refines" and the run read the opposite: for any criterion
 //! that DEMANDS separations, refining the view can only grow the passing set,
 //! and the quantity that actually nests is the IDENTITY set — what the
-//! observer cannot yet tell apart. `lean/CIRISHolon/Zoom.lean` mechanizes the
-//! direction (`ident_antitone`, `selected_monotone`, and a strict witness);
+//! observer cannot yet tell apart. Refining the view shrinks every identity set
+//! and grows every selected set;
 //! this file is the same law wearing atoms.
 //!
 //! The engine has two observers of one scene, one strictly sharper than the

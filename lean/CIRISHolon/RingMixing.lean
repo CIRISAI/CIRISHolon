@@ -1,5 +1,5 @@
 /-
-CIRISHolon.RingMixing — LOCAL-1C's kill (`M-RING-MIXING`), mechanized: a
+CIRISHolon.RingMixing — the ring-scale dichotomy behind `M-RING-MIXING` (LOCAL-1C), mechanized: a
 finite exhaustion plus a proof that the finite box is all there is.
 
 LOCAL-1 (`conformance/gravity/LOCAL1_RESULTS.md`) read `R ≡ 0` twice.  The

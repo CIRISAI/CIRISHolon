@@ -41,7 +41,7 @@ Theorem 4 (the perimeter law), Theorem 6 (the class algebra), and Theorem 1
 itself, whose `(≤)` half is a policy CONSTRUCTION that this file does not
 formalise — `rent` here is Theorem 1's right-hand side taken as the definition.
 
-WHAT THIS FILE RECORDS AS A FIRED KILL (R-B).  `OMEGA_RATCHET1_NOTE.md` §8
+WHAT THIS FILE PROVES FOR THE INFORMED-RENT STAKE (R-B).  `OMEGA_RATCHET1_NOTE.md` §8
 staked an "informed rent" dichotomy: that for a policy class equivariant under
 a group `Γ`, and a view `v` that is not `Γ`-invariant, no policy in the class
 holds `v` closed at any budget.  **That stake is false, and `staked_R_B_dichotomy_is_false`
@@ -71,7 +71,7 @@ actually rests on:
 SCOPE.  Everything is over `ℚ` on finite types, exact.  `rent` is a count of
 DISPLACED MASS per step; it is not an energy and not a bit count, and no
 Landauer normalisation is asserted anywhere — the predecessor programme's K4
-fired at 3–5 dex on exactly that step and is not repeated.  Nothing here is a
+was off by 3–5 dex on exactly that step and is not repeated.  Nothing here is a
 claim about any wild process.
 
 Companion: `OMEGA_RATCHET1_NOTE.md` and `verify.py` (exact-rational checks of
@@ -384,7 +384,7 @@ lemma fiberMotion_equivariant (gam p : ℚ) (g : Bool) (s t : Bool × Bool) :
   obtain ⟨a, b⟩ := s; obtain ⟨c, d⟩ := t
   cases g <;> cases b <;> cases d <;> simp [act, fiberMotion]
 
-/-- **THE COUNTEREXAMPLE, and therefore the fired kill.**  All four clauses of
+/-- **THE COUNTEREXAMPLE, the staked dichotomy is false.**  All four clauses of
     the staked dichotomy's hypothesis hold, and its conclusion fails. -/
 theorem staked_R_B_dichotomy_is_false (gam p : ℚ) :
     -- the motion is Γ-equivariant

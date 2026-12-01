@@ -80,7 +80,9 @@ These are predictions written down before their runs. The runs are in progress.
 **12. The order coefficient at stronger washout.** From the closed form alone:
 `0.3508`, `0.3523` and `0.3537` at washout 50, 55 and 60. It passes `3/8` at washout 261
 and keeps rising as the logarithm of the washout.
-Record: `conformance/unify/ORDER_LIMIT1_RESULTS.md`.
+Measured: `0.35040`, `0.35195` and `0.35335`, each within `0.0004` of the formula. The staked
+crossing at washout `55.2` reads `55.24`.
+Records: `conformance/unify/ORDER_LIMIT1_RESULTS.md`, `conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`.
 
 **13. The strong force on the chain.** With SU(3) links, the lightest meson has mass
 `3.722` in units of the coupling, and the string between two colour charges pulls with

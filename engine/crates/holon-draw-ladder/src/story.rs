@@ -639,7 +639,7 @@ pub fn tile(text: &mut dyn Text, v: &View, width: f32, height: f32, dpr: f32) ->
         }
         // the scale bar: a line of the stated length and its name
         let by = cy + ui.px(10.0);
-        let len = v.scale.1.round().min(inner - ui.px(90.0)).max(1.0) as f32;
+        let len = (v.scale.1 as f32).round().min(inner - ui.px(90.0)).max(1.0);
         let mut bar = Instance::new(Kind::Line, [x + pad, by, 0.0], [ui.px(2.0), 0.0, 0.0]).colour([237, 233, 223, 230]);
         bar.aux = [x + pad + len, by, 0.0];
         ui.marks.push(bar);

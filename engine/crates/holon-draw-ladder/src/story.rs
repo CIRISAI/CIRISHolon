@@ -311,7 +311,7 @@ pub static SCENES: [StoryScene; 12] = [
         credit: "",
         control: None,
         fine: &["The chip is each rung's own status: the live hydrogen pair is simulated, the liquid is an illustration. A molecular sample is a sample of the cell above, not this cell's own molecules."],
-        home: (-12.7, 0.8, 0.42),
+        home: (-11.6, 0.8, 0.95),
     },
     StoryScene {
         n: 10,

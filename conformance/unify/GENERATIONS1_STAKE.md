@@ -142,3 +142,41 @@ N1 is met if the count is 8, 4 + 4, with the `eps` split and the chirality rule 
 and the results say which. N3 is met (as "no family") if no exact orbit has size 3 for the walk, and the symmetric
 plant has orbits 1, 3, 3, 1; if the plant does not group in threes the instrument is wrong. The stake is not edited
 after its run.
+
+## CORRECTION 2026-11-30, before any code was written or run: the group `G_uni` of N2 is wrong as defined
+
+Working the composition rules on paper after the commit, I found that `G_uni` as defined above (all exact maps with
+`tau = +1`) is NOT chirality-preserving and has ONE orbit, not two. Derivation. If `U(Pq + pi n) = eta V U(q)^tau V^{-1}`,
+then near a node the effective vector `w(k)` obeys `w'(Pk) = tau R w(k)`, so the Jacobians satisfy `J' P = tau R J` and
+
+    chi' = chi * tau * det(P)                                  (tau^3 = tau, det R = +1)
+
+The shift along axis 2 has `tau = -1`, `P = 1`: it flips chirality (as the formula `chi = cos q_2` requires). But the
+product (sign flip of `q_1`: `tau = -1`, `det P = -1`) times (shift along axis 2) has `tau = +1`, `det P = -1`: it is a
+unitary exact symmetry (a reflection `x_1 -> -x_1` times `(-1)^{x_2}`, with a spin rotation) and it also flips chirality,
+through the reflection. So a group defined by `tau = +1` alone connects all 8 corners. The staked orbit counts for
+the reading "unitary" were therefore not the right ones for that group. Nothing has been run; the numbers below
+replace the `G_uni` and `G_T` definitions and the N2 numbers, and the paper count is redone.
+
+Groups, all exact by the same test (constant `V`, rational-point check):
+
+- `G0`: the elements with `n = 0`, `eta = +1` (they fix the walk; `tau = +-1` allowed). Orbits on the 8 corners.
+- `G_full`: every exact element (any `P`, `n`, `eta`, `tau`).
+- `G_chi`: the exact elements with `tau det(P) = +1`: the ones that carry a node to a node of the same chirality
+  (a spatial reflection must come with a time reversal, an orientation-preserving map with none).
+- `G_{chi,eps}`: `G_chi` with `eta = +1` as well: nodes of the same chirality AND the same quasi-energy.
+
+**N2, redone.** For the walk of the record the exact elements are the 64 maps `(sign flips) x (pi-shifts)` with
+`P` a diagonal sign matrix (no permutation), so `G_full` has order 64 and is a 2-group. Orbits on the 8 corners,
+by paper count: `G0`: **8**; `G_{chi,eps}`: **4** (four classes of 2: `{000, pi0pi}`, `{pi00, 00pi}`,
+`{pipi0, 0pipi}`, `{0pi0, pipipi}`); `G_chi`: **2** (the chirality classes, 4 + 4: `q_2 = 0` and `q_2 = pi`);
+`G_full`: **1**. Staked on the reading with the verdict: `G_chi`, **2 orbits of 4**, and all four counts as listed.
+The candidate counts 1, 2, 3, 4 are all met by a named group except 3: **no exact group has 3 orbits** on the 8 corners
+(the only way to get orbits of size 3 is a symmetry of order divisible by 3, and the exact group is a 2-group).
+
+**Plant 2 and N3 use `G0` orbit sizes.** Walk of the record: `G0` orbits are 8 of size 1 (no permutation is exact). The
+symmetric Cayley step: `G0` orbits are `1, 3, 3, 1` by the number of pi's. Under `G_chi` the Cayley plant also has 2
+orbits (4 + 4: even and odd weight), so N2 does not separate the two walks; N3 does, through `G0`. This was
+already the content of N3; only the group names change.
+
+Everything else in the stake stands.

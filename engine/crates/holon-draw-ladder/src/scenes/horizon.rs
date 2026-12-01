@@ -81,17 +81,17 @@ pub struct Horizon {
     t: f64,
     f: f64,
     /// Which story scene (11 or 12) the clock was last started for, whether the scene was drawn
-    /// since the last `advance`, and the host's clock at the last draw.
+    /// since the last `advance`, and whether a frame went by with it off screen.
     mode: u8,
     shown: bool,
-    last_clock: f64,
+    away: bool,
     /// Wall seconds not yet stepped.
     owed: f64,
 }
 
 /// The fixed step of the integration, wall seconds, and the most steps one drawn frame takes.
-const STEP_S: f64 = 1.0 / 120.0;
-const MAX_STEPS: usize = 8;
+const STEP_S: f64 = 1.0 / 60.0;
+const MAX_STEPS: usize = 16;
 /// Scene 11 runs from the start to the far end in this many seconds, linearly in time.
 const RUN_11_S: f64 = 16.0;
 /// Scene 12 starts one frame after the start and runs on a time-lapse: the clock gains a factor
@@ -114,7 +114,7 @@ impl Horizon {
         let n_final = frame::final_horizon_cells(n, OMEGA_LAMBDA).expect("in domain");
         let now = frame::age_frames(u.n(), n_final).expect("now is before the end");
         let far = now + u.frames_until(0.999).expect("0.999 of N is ahead");
-        Horizon { u, n_final, now, far, t: now, f: (1.5 * now / n_final).tanh(), mode: 11, shown: false, last_clock: 0.0, owed: 0.0 }
+        Horizon { u, n_final, now, far, t: now, f: (1.5 * now / n_final).tanh(), mode: 11, shown: false, away: false, owed: 0.0 }
     }
 
     /// The final horizon's radius in metres: `N` cells.
@@ -215,7 +215,11 @@ impl Scene for Horizon {
         }
     }
     fn advance(&mut self, dt: f64) {
-        if !self.shown || !dt.is_finite() {
+        if !self.shown {
+            self.away = true;
+            return;
+        }
+        if !dt.is_finite() {
             return;
         }
         self.shown = false;
@@ -260,10 +264,11 @@ impl Scene for Horizon {
     fn tiles(&mut self, z: f64, clock: f64, alpha: f64) -> Vec<Tile> {
         let _ = alpha;
         let m = if z >= SPLIT_Z { 12 } else { 11 };
-        if m != self.mode || clock - self.last_clock > 0.5 || clock < self.last_clock {
+        let _ = clock;
+        if m != self.mode || self.away {
             self.restart(m);
+            self.away = false;
         }
-        self.last_clock = clock;
         self.shown = true;
         let r = (self.final_radius_m() / 10f64.powi(HORIZON_UNIT)) as f32;
         let (n, nf) = (self.n_at(), self.n_final);
@@ -336,6 +341,7 @@ mod tests {
     use super::*;
 
     fn run(h: &mut Horizon, z: f64, secs: f64, mut each: impl FnMut(&mut Horizon, f64)) {
+        h.advance(0.0); // the host's first frame: the scene is not yet on screen
         let mut clock = 1.0;
         let mut next = 1.0;
         while clock < 1.0 + secs {
@@ -351,8 +357,7 @@ mod tests {
 
     fn sig(h: &mut Horizon, z: f64) -> Vec<(u32, [u32; 3], u8)> {
         let mut v = Vec::new();
-        let c = h.last_clock;
-        for t in h.tiles(z, c, 1.0) {
+        for t in h.tiles(z, 0.0, 1.0) {
             for i in t.marks.iter() {
                 if i.tag == INNER_TAG || i.tag == MARK_LIVE_TAG {
                     v.push((i.tag, [i.pos[0].to_bits(), i.size[0].to_bits(), 0], 0));

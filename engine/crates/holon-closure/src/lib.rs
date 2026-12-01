@@ -80,6 +80,7 @@ pub mod edge;
 pub mod frame;
 pub mod grammar;
 pub mod phase;
+pub mod walk;
 pub mod removable;
 
 pub use closure::{

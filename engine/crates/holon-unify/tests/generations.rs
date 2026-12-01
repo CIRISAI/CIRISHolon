@@ -335,6 +335,6 @@ fn kobayashi_maskawa_needs_three() {
     assert_eq!(rows, vec![(1, 0, 0), (2, 1, 0), (3, 3, 1), (4, 6, 3), (5, 10, 6), (6, 15, 10)]);
     assert_eq!(smallest_n_with_cp_phase(), 3);
     for n in 1..=10u64 {
-        assert_eq!(mixing_phases(n), (n - 1) * (n - 2) / 2);
+        assert_eq!(mixing_phases(n), (n - 1) * n.saturating_sub(2) / 2);
     }
 }

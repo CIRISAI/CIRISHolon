@@ -251,10 +251,25 @@ fn run_s1() {
 #[test]
 #[ignore]
 fn run_s2() {
+    s2_cell(env_u("LINKS_N", 2), env_u("LINKS_L", 6), env_f("LINKS_X", 1.0), env_f("LINKS_MU", 0.0));
+}
+
+/// The S2 grid for one group: LINKS_N and LINKS_LS (comma list), x in {1, 4}, mu in {0, 1}.
+#[test]
+#[ignore]
+fn run_s2_grid() {
     let n = env_u("LINKS_N", 2);
-    let l = env_u("LINKS_L", 6);
-    let x = env_f("LINKS_X", 1.0);
-    let mu = env_f("LINKS_MU", 0.0);
+    let ls: Vec<usize> = env_s("LINKS_LS", "6").split(',').map(|s| s.parse().unwrap()).collect();
+    for l in ls {
+        for x in [1.0, 4.0] {
+            for mu in [0.0, 1.0] {
+                s2_cell(n, l, x, mu);
+            }
+        }
+    }
+}
+
+fn s2_cell(n: usize, l: usize, x: f64, mu: f64) {
     let ch = Chain::su(n, l, x, mu).with_lambda(10.0);
     let a = ch.spectrum(4, 1e-11, 600, true);
     let b = Chain::su(n, l, x, mu).with_lambda(20.0).spectrum(4, 1e-11, 600, false);
@@ -285,6 +300,7 @@ fn run_s3() {
     let n = env_u("LINKS_N", 2);
     let l = env_u("LINKS_L", 12);
     let rmax = env_u("LINKS_RMAX", 6);
+    let rmin = env_u("LINKS_RMIN", 1);
     let x = env_f("LINKS_X", 1.0);
     let mu = env_f("LINKS_MU", 40.0);
     let mutation = match env_s("LINKS_MUT", "none").as_str() {
@@ -294,27 +310,49 @@ fn run_s3() {
     };
     let lambda = env_f("LINKS_LAMBDA", 10.0);
     let mut es = Vec::new();
-    for r in 1..=rmax {
+    for r in rmin..=rmax {
         let ch = Chain::su(n, l, x, mu).with_lambda(lambda).with_statics(1, 1 + r).with_mutation(mutation);
         let sp = ch.spectrum(1, 1e-10, 400, false);
         println!("S3 N={n} L={l} x={x} mu={mu} mut={mutation:?} r={r} dim={} E={:.10} iters={} converged={}", ch.dim(), sp.values[0], sp.iterations, sp.converged);
         es.push(sp.values[0]);
     }
-    let cf = Chain::su(n, l, x, mu).c_f();
+    if es.len() >= 2 {
+        s3_fit(n, mu, mutation, rmin, &es);
+    }
+}
+
+/// S3 fit from energies given in `LINKS_ES` (comma list from `LINKS_RMIN`), for runs split across jobs.
+#[test]
+#[ignore]
+fn run_s3_fit() {
+    let n = env_u("LINKS_N", 2);
+    let rmin = env_u("LINKS_RMIN", 1);
+    let mu = env_f("LINKS_MU", 40.0);
+    let mutation = match env_s("LINKS_MUT", "none").as_str() {
+        "abelian" => Mutation::Abelian,
+        "flip" => Mutation::FlippedExchange,
+        _ => Mutation::None,
+    };
+    let es: Vec<f64> = env_s("LINKS_ES", "").split(',').map(|s| s.parse().unwrap()).collect();
+    s3_fit(n, mu, mutation, rmin, &es);
+}
+
+fn s3_fit(n: usize, mu: f64, mutation: Mutation, rmin: usize, es: &[f64]) {
+    let cf = (n * n - 1) as f64 / (2 * n) as f64;
     let mut worst_step: f64 = 0.0;
     for k in 0..es.len() - 1 {
         let s = es[k + 1] - es[k];
         worst_step = worst_step.max((s / cf - 1.0).abs());
-        println!("S3 N={n} mut={mutation:?} step r={}->{} step/C_F={:.6}", k + 1, k + 2, s / cf);
+        println!("S3 N={n} mut={mutation:?} step r={}->{} step/C_F={:.6}", rmin + k, rmin + k + 1, s / cf);
     }
     // least squares slope
     let m = es.len() as f64;
-    let rs: Vec<f64> = (1..=es.len()).map(|r| r as f64).collect();
+    let rs: Vec<f64> = (rmin..rmin + es.len()).map(|r| r as f64).collect();
     let (sr, se) = (rs.iter().sum::<f64>(), es.iter().sum::<f64>());
     let srr: f64 = rs.iter().map(|r| r * r).sum();
-    let sre: f64 = rs.iter().zip(&es).map(|(r, e)| r * e).sum();
+    let sre: f64 = rs.iter().zip(es.iter()).map(|(r, e)| r * e).sum();
     let slope = (m * sre - sr * se) / (m * srr - sr * sr);
-    println!("S3 N={n} L={l} mu={mu} mut={mutation:?} slope={slope:.8} slope/C_F={:.6} C_F={cf:.6} worst_step_dev={worst_step:.2e}", slope / cf);
+    println!("S3 N={n} mu={mu} mut={mutation:?} slope={slope:.8} slope/C_F={:.6} C_F={cf:.6} worst_step_dev={worst_step:.2e}", slope / cf);
     if mutation == Mutation::None {
         let ok = worst_step <= 0.01 && (slope / cf - 1.0).abs() <= 0.005;
         println!("S3 N={n} verdict={}", if ok { "MET" } else { "MISS" });
@@ -333,7 +371,18 @@ fn run_gap() {
     let mu = mu_from(mg, x);
     let ch = Chain::su(n, l, x, mu).with_lambda(lambda);
     let vecs = env_u("LINKS_VEC", 0) == 1;
-    let sp = ch.spectrum(3, 1e-10, 700, vecs);
+    let ckpt = env_s("LINKS_CKPT", "");
+    let sp = if ckpt.is_empty() {
+        ch.spectrum(3, 1e-10, 700, vecs)
+    } else {
+        match ch.spectrum_resumable(3, 1e-10, 700, &ckpt, env_f("LINKS_BUDGET", 480.0)) {
+            Some(sp) => sp,
+            None => {
+                println!("GAP N={n} L={l} x={x} m/g={mg} RESUME (checkpoint {ckpt})");
+                return;
+            }
+        }
+    };
     let gap = sp.values[1] - sp.values[0];
     println!("GAP N={n} L={l} x={x} m/g={mg} mu={mu:.6} lambda={lambda} dim={} E0={:.10} E1={:.10} E2={:.10} iters={} converged={} gap_W={gap:.8} M/g={:.8}", ch.dim(), sp.values[0], sp.values[1], sp.values[2], sp.iterations, sp.converged, mass_in_g(gap, x));
     if vecs {

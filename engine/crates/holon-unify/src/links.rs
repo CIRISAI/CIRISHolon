@@ -580,6 +580,100 @@ impl Chain {
         Spectrum { values, iterations: m, converged, vectors }
     }
 
+    /// The same Lanczos, resumable: after `budget_secs` of wall time the state (iteration count, `α`, `β`, the two live vectors) is written to `path`
+    /// and `None` is returned; the next call with the same path continues from it. Values only (three vectors in memory, ghost copies merged).
+    pub fn spectrum_resumable(&self, nvals: usize, tol: f64, max_iter: usize, path: &str, budget_secs: f64) -> Option<Spectrum> {
+        use std::io::{Read, Write};
+        let t0 = std::time::Instant::now();
+        let co = self.coef_w();
+        let d = self.dim();
+        let mut alphas: Vec<f64> = Vec::new();
+        let mut betas: Vec<f64> = Vec::new();
+        let mut v_prev = vec![0.0; d];
+        let mut v = self.start_vector();
+        if let Ok(mut f) = std::fs::File::open(path) {
+            let mut buf = Vec::new();
+            f.read_to_end(&mut buf).unwrap();
+            let rd = |o: usize| f64::from_le_bytes(buf[o..o + 8].try_into().unwrap());
+            let m = u64::from_le_bytes(buf[0..8].try_into().unwrap()) as usize;
+            let dd = u64::from_le_bytes(buf[8..16].try_into().unwrap()) as usize;
+            assert_eq!(dd, d, "checkpoint is for another space");
+            let mut o = 16;
+            for _ in 0..m {
+                alphas.push(rd(o));
+                o += 8;
+            }
+            for _ in 0..m {
+                betas.push(rd(o));
+                o += 8;
+            }
+            for i in 0..d {
+                v_prev[i] = rd(o + 8 * i);
+            }
+            o += 8 * d;
+            for i in 0..d {
+                v[i] = rd(o + 8 * i);
+            }
+        }
+        let save = |alphas: &Vec<f64>, betas: &Vec<f64>, v_prev: &Vec<f64>, v: &Vec<f64>| {
+            let mut buf: Vec<u8> = Vec::with_capacity(16 + 8 * (2 * alphas.len() + 2 * d));
+            buf.extend_from_slice(&(alphas.len() as u64).to_le_bytes());
+            buf.extend_from_slice(&(d as u64).to_le_bytes());
+            for a in alphas.iter().chain(betas.iter()).chain(v_prev.iter()).chain(v.iter()) {
+                buf.extend_from_slice(&a.to_le_bytes());
+            }
+            let tmp = format!("{path}.tmp");
+            std::fs::File::create(&tmp).unwrap().write_all(&buf).unwrap();
+            std::fs::rename(&tmp, path).unwrap();
+        };
+        let mut w = vec![0.0; d];
+        let mut last: Vec<f64> = Vec::new();
+        let mut stable = 0;
+        let max_iter = max_iter.min(d);
+        while alphas.len() < max_iter {
+            let it = alphas.len();
+            w.iter_mut().for_each(|e| *e = 0.0);
+            self.apply_with(&co, &v, &mut w);
+            let al = dot(&v, &w);
+            let bprev = if it == 0 { 0.0 } else { betas[it - 1] };
+            for i in 0..d {
+                w[i] -= al * v[i] + bprev * v_prev[i];
+            }
+            let be = norm(&w);
+            alphas.push(al);
+            betas.push(be);
+            let m = alphas.len();
+            let finished = be < 1e-12 || m == max_iter;
+            if (m >= 12 && m % 8 == 0) || finished {
+                let mut dd = alphas.clone();
+                let mut sub = vec![0.0; m];
+                for i in 1..m {
+                    sub[i] = betas[i - 1];
+                }
+                tridiag_eigen(&mut dd, &mut sub, None);
+                dd.sort_by(|a, b| a.partial_cmp(b).unwrap());
+                let dist = distinct(&dd, nvals);
+                let ok = dist.len() >= nvals && last.len() == dist.len() && dist.iter().zip(&last).all(|(a, b)| (a - b).abs() < tol);
+                stable = if ok { stable + 1 } else { 0 };
+                last = dist.clone();
+                if (stable >= 2 && m >= 24) || finished {
+                    return Some(Spectrum { values: dist, iterations: m, converged: !(m == max_iter && be >= 1e-12 && stable < 2), vectors: Vec::new() });
+                }
+            }
+            for i in 0..d {
+                let t = w[i] / be;
+                v_prev[i] = v[i];
+                v[i] = t;
+            }
+            if t0.elapsed().as_secs_f64() > budget_secs {
+                save(&alphas, &betas, &v_prev, &v);
+                println!("CHECKPOINT m={} saved to {path}", alphas.len());
+                return None;
+            }
+        }
+        None
+    }
+
     /// `⟨ψ|C_tot|ψ⟩` for a normalised `ψ`.
     pub fn casimir_expectation(&self, psi: &[f64]) -> f64 {
         let mut o = vec![0.0; psi.len()];

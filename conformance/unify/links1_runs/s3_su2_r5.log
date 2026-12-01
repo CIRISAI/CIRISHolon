@@ -1,0 +1,18 @@
+grace-sched: 161341-592ff8 queued: holon:holon unify links s3_su2_r5, peak 1 GB (declared), cap 2.5 GB, low
+grace-sched: 161341-592ff8 waits: memory: needs 2.5 GB for its cap and 1.0 GB plus the 6 GB floor for its expected peak, 2.8 GB projected free once running jobs reach their peaks
+grace-sched: 161341-592ff8 waits: the last slot is kept for the critical edge:edge 47 lead: dotted app name, which is waiting
+grace-sched: 161341-592ff8 waits: memory: needs 2.5 GB for its cap and 1.0 GB plus the 6 GB floor for its expected peak, 2.9 GB projected free once running jobs reach their peaks
+grace-sched: 161341-592ff8 waits: the last slot is kept for the critical persist:persist: present lane tests, one job, which is waiting
+grace-sched: 161341-592ff8 running (cap 2.5 GB, KSM merge on): env RAYON_NUM_THREADS=1 CARGO_GUARD_LOCK=/tmp/cargo_guard.holon.lock CARGO_GUARD_MAX_GB=2 CARGO_GUARD_FLOOR_GB=8 CARGO_INCREMENTAL=0 CARGO_BUILD_JOBS=2 LINKS_N=2 LINKS_L=12 LINKS_RMIN=5 LINKS_RMAX=5 L
+cargo_guard: lock held, 17 GB available, cap 2 GB, jobs 2, threads 2: cargo test --release -p holon-unify --test links -- --ignored --nocapture --exact run_s3
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.14s
+     Running tests/links.rs (target/release/deps/links-f47701fe6f824831)
+
+running 1 test
+test run_s3 has been running for over 60 seconds
+S3 N=2 L=12 x=1 mu=40 mut=None r=5 dim=2962080 E=-476.5223429748 iters=64 converged=true
+test run_s3 ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 263.22s
+
+grace-sched: 161341-592ff8 done: rc 0, 264 s, need 0.11 GB (memory.peak 0.11, estimate 1)

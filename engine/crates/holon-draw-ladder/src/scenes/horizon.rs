@@ -136,17 +136,6 @@ impl Horizon {
         }
     }
 
-    /// One fourth-order Runge-Kutta step of `df/dt = (3 / 2N)(1 - f^2)` over `h` frames.
-    fn rk4(&self, f: f64, h: f64) -> f64 {
-        let k = 1.5 / self.n_final;
-        let d = |x: f64| k * (1.0 - x * x);
-        let k1 = d(f);
-        let k2 = d(f + 0.5 * h * k1);
-        let k3 = d(f + 0.5 * h * k2);
-        let k4 = d(f + h * k3);
-        f + h / 6.0 * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
-    }
-
     /// Start the clock for story scene `m`: 11 from the start, 12 one frame after it.
     fn restart(&mut self, m: u8) {
         self.mode = m;
@@ -226,7 +215,7 @@ impl Scene for Horizon {
         self.owed = (self.owed + dt.clamp(0.0, 0.25)).min(STEP_S * MAX_STEPS as f64);
         while self.owed >= STEP_S && self.t < self.far {
             let h = (self.rate(self.t) * STEP_S).min(self.far - self.t);
-            self.f = self.rk4(self.f, h);
+            self.f = frame::horizon_fraction_step(self.f, h, self.n_final).unwrap_or(self.f);
             self.t += h;
             self.owed -= STEP_S;
         }
@@ -412,7 +401,7 @@ mod tests {
         h.f = 0.0;
         let step = h.far / 780.0;
         for _ in 0..780 {
-            h.f = h.rk4(h.f, step);
+            h.f = frame::horizon_fraction_step(h.f, step, h.n_final).unwrap();
             h.t += step;
         }
         let exact = frame::horizon_fraction_at(h.t, h.n_final).unwrap();

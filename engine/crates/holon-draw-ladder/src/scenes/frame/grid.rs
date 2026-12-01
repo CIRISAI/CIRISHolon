@@ -6,7 +6,12 @@
 //! (the Record: appended, never edited). A WALL that never reverses steps one cell every frame,
 //! so its world line is a straight diagonal: the picture of "light moves one cell every frame".
 //! The wall is the view's centre; the grid moves under it, so the starting cell slides one cell
-//! to the left at each engine frame ([`CELL_TAG`]). At zoom `z` a cell is
+//! to the left at each engine frame ([`CELL_TAG`]). The frames go by smoothly: the lattice, the
+//! record and the starting cell are all moved by the owed part of the next frame, so they glide
+//! one cell left and one row down between engine frames instead of jumping. Every tenth column
+//! and every tenth row, counted in the world's own numbering (frame zero, cell zero), is a
+//! stronger line, so the lattice has a mark the eye can follow and the picture repeats at no
+//! moment of the hold. At zoom `z` a cell is
 //! `frame::cells(10^z)^-1` device pixels wide ([`Grid::tiles`] draws it at exactly that width;
 //! a test holds it).
 //!
@@ -142,6 +147,7 @@ impl Scene for Grid {
         let cell = cell_units();
         let ppc = cell / mpp; // device pixels per cell
         let k = self.k as f64;
+        let s = self.owed.clamp(0.0, 1.0); // the owed part of the next frame: how far the glide has gone
         let c = cell as f32;
         let dz = |layer: f64| (layer * 0.3 * mpp) as f32;
         // how far the window reaches over the sheet (four thousand pixels of it at the most): the
@@ -160,40 +166,55 @@ impl Scene for Grid {
         if fade > 0.0 && !lines.empty {
             let col = [GREEN[0], GREEN[1], GREEN[2], (70.0 * fade) as u8];
             let dim = [GREEN[0], GREEN[1], GREEN[2], (35.0 * fade) as u8];
+            let major = [GREEN[0], GREEN[1], GREEN[2], (150.0 * fade) as u8];
+            let major_dim = [GREEN[0], GREEN[1], GREEN[2], (75.0 * fade) as u8];
             let now = 0.5 * cell; // the top of the present row
             // at most 1600 lines each way, about the point looked at
             let span = |lo: f64, hi: f64, mid: f64| ((lo / cell - 0.5).floor().max(mid - 800.0) as i64, (hi / cell - 0.5).ceil().min(mid + 800.0) as i64);
             let (j0, j1) = span(lines.lo[0], lines.hi[0], (view.focus[0] / cell).round());
             let (bottom, top) = (lines.lo[1] as f32, lines.hi[1] as f32);
-            for j in j0..=j1 {
-                let x = ((j as f64 + 0.5) * cell) as f32;
+            // the lattice glides: a line's place is shifted by the owed part of a frame, and a
+            // line's number is the world's (the window slides over it as the frames go by)
+            let kk = self.k as i64;
+            for j in j0 - 1..=j1 + 1 {
+                let x = ((j as f64 + 0.5 - s) * cell) as f32;
+                let ten = (j + kk).rem_euclid(10) == 0;
+                let w = if ten { 0.1 * c } else { 0.04 * c };
                 if (bottom as f64) < now {
-                    m.push(line([x, top.min(now as f32), 0.0], [x, bottom, 0.0], 0.04 * c, col));
+                    m.push(line([x, top.min(now as f32), 0.0], [x, bottom, 0.0], w, if ten { major } else { col }));
                 }
                 if (top as f64) > now {
-                    m.push(line([x, top, 0.0], [x, bottom.max(now as f32), 0.0], 0.04 * c, dim));
+                    m.push(line([x, top, 0.0], [x, bottom.max(now as f32), 0.0], w, if ten { major_dim } else { dim }));
                 }
             }
             // the line at y = (0.5 - r) cells is the top of row r: row 0 is now, rows above it are r < 0
             let (r0, r1) = span(-lines.hi[1], -lines.lo[1], -(view.focus[1] / cell).round());
             let (left, right) = (lines.lo[0] as f32, lines.hi[0] as f32);
-            for r in r0..=r1 + 1 {
-                let y = ((0.5 - r as f64) * cell) as f32;
-                m.push(line([left, y, 0.0], [right, y, 0.0], 0.04 * c, if r >= 0 { col } else { dim }));
+            for r in r0 - 1..=r1 + 2 {
+                let y = ((0.5 - r as f64 - s) * cell) as f32;
+                // the frame this line begins: the present one is `k`, the row `r` below it `k - r`
+                let ten = (kk - r).rem_euclid(10) == 0;
+                let c4 = match (ten, r >= 0) {
+                    (true, true) => major,
+                    (true, false) => major_dim,
+                    (false, true) => col,
+                    (false, false) => dim,
+                };
+                m.push(line([left, y, 0.0], [right, y, 0.0], if ten { 0.1 * c } else { 0.04 * c }, c4));
             }
         }
         // the frames already taken: where the wall was, one cell and one row back each time
         if ppc >= 1.0 {
             for r in 1..=rows.min(1500) {
-                let p = [-(r as f32) * c, -(r as f32) * c, dz(1.0)];
+                let p = [-(r as f32 + s as f32) * c, -(r as f32 + s as f32) * c, dz(1.0)];
                 m.push(Instance::new(Kind::Quad, p, [c, c, 0.0]).colour([AMBER[0], AMBER[1], AMBER[2], 110]));
             }
         }
         // the cell the wall started in, in the present row: it slides one cell left each frame
-        m.push(Instance::new(Kind::Quad, [(-k * cell) as f32, 0.0, dz(2.0)], [c, c, 0.0]).colour([GREEN[0], GREEN[1], GREEN[2], 150]).tagged(CELL_TAG));
+        m.push(Instance::new(Kind::Quad, [(-(k + s) * cell) as f32, 0.0, dz(2.0)], [c, c, 0.0]).colour([GREEN[0], GREEN[1], GREEN[2], 150]).tagged(CELL_TAG));
         // the wall, and its world line: a glow of two lines, from the earliest row drawn to now
         if rows > 0 {
-            let far = -(rows as f32) * c;
+            let far = -(rows as f32 + s as f32) * c;
             m.push(line([far, far, dz(1.0)], [0.0, 0.0, dz(1.0)], 0.5 * c, [AMBER[0], AMBER[1], AMBER[2], 60]));
             m.push(line([far, far, dz(1.5)], [0.0, 0.0, dz(1.5)], 0.12 * c, AMBER).tagged(WORLD_LINE_TAG));
         }

@@ -325,6 +325,10 @@ impl Scene for Water {
     fn span(&self) -> (f64, f64) {
         (-9.0 - VIEW_DECADES, -7.5 - VIEW_DECADES)
     }
+    /// The live line: the molecules, their temperature and the hydrogen bonds there are right now.
+    fn action_line(&self, _z: f64, _width_px: f64) -> Option<String> {
+        Some(format!("{} water molecules · {:.0} degrees kelvin · {} hydrogen bonds right now", self.md.n, self.md.temperature(), self.bonds.len()))
+    }
     fn advance(&mut self, dt: f64) {
         if self.seen && dt.is_finite() && dt > 0.0 {
             self.owed += dt.min(0.1) * PS_PER_SECOND / md::DT;

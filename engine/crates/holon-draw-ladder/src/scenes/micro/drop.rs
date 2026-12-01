@@ -163,6 +163,12 @@ impl Scene for Drop {
     fn span(&self) -> (f64, f64) {
         (-7.5 - VIEW_DECADES, -2.0 - VIEW_DECADES)
     }
+    /// The live line: the specks, and where the one at the edge of the view is now.
+    fn action_line(&self, z: f64, _width_px: f64) -> Option<String> {
+        let edge = 10f64.powf(z + VIEW_DECADES + 6.0) / 3.0;
+        let at = self.specks.iter().map(|s| s.x.hypot(s.y)).min_by(|a, b| (a / edge).ln().abs().total_cmp(&(b / edge).ln().abs()))?;
+        Some(format!("{} specks jiggling in the water · one at the edge of the view is {at:.2} micrometres from the middle", self.specks.len()))
+    }
     fn advance(&mut self, dt: f64) {
         if self.seen && dt.is_finite() && dt > 0.0 {
             self.diffuse(dt.min(MAX_STEP));

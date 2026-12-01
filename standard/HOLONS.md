@@ -12,7 +12,7 @@
 | `ladder.atoms` | hydrogen, atom by atom | simulated | rung | computed | ladder.nucleus (shared_edge) | picture: holon_draw (1 px) | none | holds | `da05498a1b8de9c6…` |
 | `ladder.baryon` | below the nucleus: a baryon on a chain | simulated | rung | computed | ladder.sea (shared_edge) | picture: holon_draw (1 px) | none | holds | `d5713843271c6fc7…` |
 | `ladder.cosmic_web` | the cosmic web | illustration | rung | generated | ladder.local_group (shared_edge) | picture: holon_draw (1 px) | none | holds | `f0c465f9a15d8dc1…` |
-| `ladder.counted_gap` | the counted gap | illustration | rung | static | ladder.one_cell (shared_edge) | picture: holon_draw (1 px) | none | holds | `03eb288ea09542b1…` |
+| `ladder.counted_gap` | the counted gap | simulated | rung | computed | ladder.one_cell (shared_edge) | picture: holon_draw (1 px) | none | holds | `16fe9c884d425234…` |
 | `ladder.drop` | a drop of water | illustration | rung | generated | ladder.water (shared_edge) | picture: holon_draw (1 px) | none | holds | `766b56ba7170e94f…` |
 | `ladder.earth_moon` | the Earth and the Moon | catalogue | input | computed | ladder.ground (context) | picture: holon_draw (1 px) | none | holds | `a779a3793a4f004d…` |
 | `ladder.ground` | the ground underfoot | illustration | rung | generated | ladder.drop (shared_edge) | picture: holon_draw (1 px) | none | holds | `f78745bd8133b37b…` |
@@ -21,7 +21,7 @@
 | `ladder.milky_way` | the Milky Way | illustration | rung | generated | ladder.neighbourhood (shared_edge) | picture: holon_draw (1 px) | none | holds | `9c42bdea8024e890…` |
 | `ladder.neighbourhood` | the solar neighbourhood | catalogue; parts: oort_cloud illustration | input | static | ladder.solar_system (shared_edge) | picture: holon_draw (1 px) | none | holds | `e4e6164563602180…` |
 | `ladder.nucleus` | inside the atom: the nucleus | declared; parts: cloud catalogue | input | declared | ladder.baryon (context); depicts tiers.nucleus | picture: holon_draw (1 px) | none | holds | `aebf5bb55d1fcae7…` |
-| `ladder.one_cell` | one cell, one frame | declared | rung | computed | nothing | picture: holon_draw (1 px) | none | holds | `4864d9bb12f21e08…` |
+| `ladder.one_cell` | one cell, one frame | simulated | rung | computed | nothing | picture: holon_draw (1 px) | none | holds | `052a41dd5904f90e…` |
 | `ladder.sea` | the gauge vacuum: the sea | simulated | rung | computed | ladder.counted_gap (theory_change) | picture: holon_draw (1 px) | none | holds | `7a1e782473026ad2…` |
 | `ladder.solar_system` | the solar system | catalogue; parts: kuiper_belt illustration | input | computed | ladder.earth_moon (shared_edge) | picture: holon_draw (1 px) | none | holds | `3ff919de07e664ae…` |
 | `ladder.water` | liquid water, molecule by molecule | illustration | rung | generated | ladder.atoms (context); depicts tiers.molecule | picture: holon_draw (1 px) | none | holds | `25a7634a707d8743…` |
@@ -71,7 +71,7 @@
 | `twin.wm_presence` | the twin's layer wm-presence | catalogue | rung | static | nothing | picture: twin_page | none | holds | `4c8e95834171724c…` |
 | `twin.wm_uneven` | the twin's layer wm-uneven | catalogue | rung | static | nothing | picture: twin_page | none | holds | `1baa524a40fb95e7…` |
 
-66 declarations: 9 catalogue, 5 declared, 8 illustration, 18 measured, 25 simulated, 1 wager.
+66 declarations: 9 catalogue, 4 declared, 7 illustration, 18 measured, 27 simulated, 1 wager.
 
 ## Owed
 

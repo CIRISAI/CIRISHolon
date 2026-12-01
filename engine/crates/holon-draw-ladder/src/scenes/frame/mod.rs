@@ -1,9 +1,10 @@
-//! The two rungs below the record: scene 1, one cell and one frame, and scene 3, the counted gap.
+//! The two rungs below the record: scene 1, one cell and one frame, and scene 2, the counted gap.
 //!
 //! The grid is the frame's own (`holon_closure::frame`: a cell is the Planck length, a frame the
-//! Planck time, light moves one cell per frame). Nothing here is simulated beyond a counter and
-//! one stepping wall; the look is a DIAGRAM, flat marks in their exact colour, and the scene says so.
+//! Planck time, light moves one cell per frame). The engine runs its own walk on the grid (`walk.rs`);
+//! the look is a DIAGRAM of that computed walk, flat marks in their exact colour, and the scene says so.
 mod grid;
+pub mod walk;
 
 pub use grid::{Gap, Grid, CELL_TAG, GRID_UNIT, WALL_TAG, WORLD_LINE_TAG};
 

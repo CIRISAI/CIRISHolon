@@ -5,7 +5,7 @@
 
 use holon_closure::frame::{self, Universe};
 use holon_draw::ladder::{visible, Band, Z_MAX, Z_MIN};
-use holon_draw_ladder::scenes::frame::{Grid, CELL_TAG, GRID_UNIT, WALL_TAG};
+use holon_draw_ladder::scenes::frame::{Gap, Grid, CELL_TAG, GRID_UNIT, WALL_TAG};
 use holon_draw_ladder::scenes::horizon::{Horizon, DARK_TAG, LINE_TAG, LIT_TAG, MARK_END_TAG, MARK_NOW_TAG, PATCHES};
 use holon_draw_ladder::story;
 use holon_draw_ladder::{Ladder, Scene};
@@ -107,8 +107,8 @@ fn every_scene_has_a_sentence_a_standing_and_named_readouts() {
         assert_eq!(l.story_at(z), Some(n), "scene {n} is not the story at its own home zoom {z}");
         let sc = story::scene(n);
         assert!(sc.built && !sc.sentences.is_empty(), "scene {n}");
-        // a scene that owns its picture wears its own chips; the rungs of 7 and 9 and the gap say their own status or none
-        assert_eq!(sc.chips.is_empty(), [2, 9, 10].contains(&n), "scene {n}");
+        // a scene that owns its picture wears its own chips; the rungs of 9 and 10 say their own status or none
+        assert_eq!(sc.chips.is_empty(), [9, 10].contains(&n), "scene {n}");
         for s in sc.sentences {
             assert!(s.split_whitespace().count() <= 15, "{s}");
         }
@@ -148,22 +148,23 @@ fn find<'a>(tiles: &'a [holon_draw::Tile], tag: u32) -> &'a holon_draw::Instance
 }
 
 #[test]
-fn grid_wall_moves_one_cell_per_frame() {
+fn grid_light_moves_one_cell_per_frame() {
     let cell = frame::PLANCK_LENGTH_M / 10f64.powi(GRID_UNIT); // one cell in the scene's unit
     let mut g = Grid::new();
     let z = -36.0;
-    let mut prev = find(&g.tiles(z, 0.0, 1.0), CELL_TAG).pos[0] as f64;
-    assert_eq!(prev, 0.0, "before the first frame the starting cell is under the wall");
+    let mut prev = find(&g.tiles(z, 0.0, 1.0), CELL_TAG).pos[1] as f64;
+    assert_eq!(prev, 0.0, "before the first frame the starting cell is the present row");
     for k in 1..=40u64 {
         g.step_frames(1);
         assert_eq!(g.wall_cell(), k);
         let t = g.tiles(z, 0.0, 1.0);
-        let wall = find(&t, WALL_TAG).pos[0];
-        assert_eq!(wall, 0.0, "the wall is the view's centre; the grid moves under it");
-        let start = find(&t, CELL_TAG).pos[0] as f64;
-        close(start, -(k as f64) * cell, 1e-5, "the starting cell after k frames is exactly k cells behind");
-        close(prev - start, cell, 1e-4, "one cell in one frame, never two");
+        let front = find(&t, WALL_TAG).pos[0] as f64;
+        close(front, k as f64 * cell, 1e-5, "the front of the light is exactly k cells out after k frames");
+        let start = find(&t, CELL_TAG).pos[1] as f64;
+        close(start, -(k as f64) * cell, 1e-5, "the starting cell is k rows back");
+        close(prev - start, cell, 1e-4, "one row in one frame, never two");
         prev = start;
+        assert!(g.walk().reach() <= k as i64 + 1, "the computed amplitude is never past the light (the engine is one frame ahead of the picture)");
     }
     // a long display frame still advances the engine by exactly one frame
     let before = g.wall_cell();
@@ -171,6 +172,49 @@ fn grid_wall_moves_one_cell_per_frame() {
     assert_eq!(g.wall_cell(), before + 1);
     g.advance(0.0);
     assert_eq!(g.wall_cell(), before + 1, "no time passed, no frame");
+}
+
+#[test]
+fn grid_cells_are_drawn_at_the_densities_the_walk_computed() {
+    let mut g = Grid::new();
+    g.step_frames(25);
+    let cell = frame::PLANCK_LENGTH_M / 10f64.powi(GRID_UNIT);
+    let t = g.tiles(-36.0, 0.0, 1.0);
+    // the present row, at y = 0: every drawn quad sits on a cell and its alpha rises with the density
+    let row: Vec<_> = t[0].marks.iter().filter(|m| m.kind == holon_draw::Kind::Quad && m.pos[1] == 0.0 && m.tag == 0 && (m.size[0] as f64) < cell).collect();
+    assert!(row.len() > 10, "{} cells lit in the present row", row.len());
+    // the present row is the frame before the one arriving: the walk's second newest row
+    let half = holon_draw_ladder::scenes::frame::walk::HALF_WIDTH as i64;
+    let now = g.walk().row(1).expect("the frame on the screen");
+    let mut by_j: Vec<(i64, u8)> = row.iter().map(|m| ((m.pos[0] as f64 / cell).round() as i64, m.rgba[3])).collect();
+    by_j.sort();
+    let at = |j: i64| now[(j + half) as usize];
+    let peak = (-25i64..=25).map(|j| at(j)[0] + at(j)[1]).fold(0.0, f32::max);
+    for (j, a) in by_j {
+        let d = at(j);
+        let v = ((d[0] + d[1]) / peak).sqrt();
+        let want = if d[0] + d[1] > 0.0 { 55.0 + 200.0 * v } else { 18.0 };
+        assert!((a as f32 - want).abs() < 2.0, "cell {j}: alpha {a}, density says {want}");
+    }
+}
+
+#[test]
+fn grid_picture_changes_every_half_second_of_a_long_hold() {
+    use std::collections::HashSet;
+    let mut g = Grid::new();
+    let z = story::scene(1).home.0;
+    let mut seen = HashSet::new();
+    let mut last = Vec::new();
+    for step in 0..40 {
+        // twenty seconds, half a second at a time, in display frames of a sixtieth
+        for _ in 0..30 {
+            g.advance(1.0 / 60.0);
+        }
+        let sig: Vec<u32> = g.tiles(z, 0.0, 1.0)[0].marks.iter().flat_map(|m| [m.pos[0].to_bits(), m.pos[1].to_bits(), u32::from_le_bytes(m.rgba)]).collect();
+        assert_ne!(sig, last, "no change in the half second ending at step {step}");
+        assert!(seen.insert(sig.clone()), "step {step} repeats an earlier picture");
+        last = sig;
+    }
 }
 
 #[test]
@@ -187,17 +231,43 @@ fn grid_cell_px_matches_frame_cells() {
 }
 
 #[test]
-fn the_wall_is_drawn_stepping_in_its_world_line_at_one_cell_per_frame() {
+fn the_cone_edge_is_drawn_at_one_cell_per_frame() {
     let mut g = Grid::new();
     g.step_frames(12);
     let t = g.tiles(-36.0, 0.0, 1.0);
-    // the world line runs from the starting cell at the earliest frame to the wall now: twelve
-    // cells across for twelve frames up
+    // the right edge of the cone runs from the starting cell at frame zero to the front now:
+    // twelve cells across for twelve frames up
     let line = find(&t, holon_draw_ladder::scenes::frame::WORLD_LINE_TAG);
     let cell = frame::PLANCK_LENGTH_M / 10f64.powi(GRID_UNIT);
     let (dx, dy) = ((line.aux[0] - line.pos[0]) as f64, (line.aux[1] - line.pos[1]) as f64);
     close(dx.abs(), 12.0 * cell, 1e-5, "twelve cells across");
     close(dy.abs(), 12.0 * cell, 1e-5, "twelve frames up, each one cell tall");
+}
+
+#[test]
+fn the_counted_gap_climbs_every_half_second_and_only_while_seen() {
+    use std::collections::HashSet;
+    let mut g = Gap::new();
+    let z = -27.0;
+    // not looked at: no frames
+    for _ in 0..120 {
+        g.advance(1.0 / 60.0);
+    }
+    assert_eq!(g.frames(), 0, "the count runs only while the scene is on screen");
+    let mut seen = HashSet::new();
+    let mut counts = Vec::new();
+    for step in 0..34 {
+        for _ in 0..30 {
+            g.tiles(z, 0.0, 1.0);
+            g.advance(1.0 / 60.0);
+        }
+        let sig: Vec<u32> = g.tiles(z, 0.0, 1.0)[0].marks.iter().flat_map(|m| [m.pos[0].to_bits(), m.pos[1].to_bits(), u32::from_le_bytes(m.rgba)]).collect();
+        assert!(seen.insert(sig), "step {step} repeats an earlier picture");
+        counts.push(g.frames());
+    }
+    assert!(counts.windows(2).all(|w| w[1] > w[0]), "the count climbs through every half second: {counts:?}");
+    // the walk under the picture is the walk of scene 1: one cell a frame, norm one
+    assert!(g.frames() < holon_draw_ladder::scenes::frame::walk::HALF_WIDTH as u64);
 }
 
 // ---- scenes 10 and 11: the horizon ----
@@ -343,4 +413,28 @@ fn the_summary_rows_are_the_registrys_twenty_one_in_order() {
     close(get("n_final"), 1.026028e61, 1e-6, "n_final row");
     close(get("record_written_fraction"), 0.685, 1e-3, "written fraction row");
     close(get("age_gyr"), 13.796, 1e-3, "age row");
+}
+
+#[test]
+#[ignore = "timing: run with --release -- --ignored --nocapture"]
+fn walk_scenes_frame_cost() {
+    let mut g = Grid::new();
+    let mut gap = Gap::new();
+    let z = story::scene(1).home.0;
+    g.step_frames(150);
+    gap.step_frames(150);
+    let n = 200;
+    let t0 = std::time::Instant::now();
+    for _ in 0..n {
+        g.advance(1.0 / 60.0);
+        std::hint::black_box(g.tiles(z, 0.0, 1.0));
+    }
+    let a = t0.elapsed().as_secs_f64() * 1e3 / n as f64;
+    let t0 = std::time::Instant::now();
+    for _ in 0..n {
+        gap.advance(1.0 / 60.0);
+        std::hint::black_box(gap.tiles(-27.0, 0.0, 1.0));
+    }
+    let b = t0.elapsed().as_secs_f64() * 1e3 / n as f64;
+    println!("scene 1: {a:.3} ms per drawn frame; scene 2: {b:.3} ms per drawn frame");
 }

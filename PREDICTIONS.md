@@ -85,7 +85,10 @@ Record: `conformance/unify/ORDER_LIMIT1_RESULTS.md`.
 **13. The strong force on the chain.** With SU(3) links, the lightest meson has mass
 `3.722` in units of the coupling, and the string between two colour charges pulls with
 `4/3` of the unit force; with SU(2) links, `3/4`.
-Record: `conformance/unify/LINKS1_STAKE.md`.
+Measured: the string pulls with `0.749997` for SU(2) and `1.333328` for SU(3), and every state is
+a colour singlet. On the coarsest lattice the SU(3) meson reads `3.782`; the matrix-product
+instrument takes it to the continuum.
+Records: `conformance/unify/LINKS1_STAKE.md`, `conformance/unify/LINKS1_RESULTS.md`.
 
 **14. The size of a cell.** The horizon holds one natural unit of record per cell, which
 makes a cell two Planck lengths wide.

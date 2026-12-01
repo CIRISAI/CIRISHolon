@@ -1,0 +1,98 @@
+SPECTRUM1 run: tan beta 48.9, two-loop gauge and Yukawa, one-loop soft terms, tree-level EWSB
+boundary at m_S = 1 TeV (table): M_U = 1.4988e16 GeV, 1/alpha_U = 25.168, y_U = 0.5666
+boundary at m_S = 1 TeV (exact):  M_U = 1.4987e16 GeV, 1/alpha_U = 25.169, y_U = 0.5666
+
+S1 gaugino ratio at Q = 1 TeV: M1 : M2 : M3 = 1 : 1.900 : 5.265   (band M2/M1 in [1.80, 2.00], M3/M1 in [5.0, 5.8]); M3/M_1/2 = 2.330
+   at Q = 3 TeV: 1 : 1.872 : 4.925
+
+grid: 23520 boundary points (12 M_1/2 x 14 m_0 x 5 A_0/m_0 x 4 rho x 7 Delta)
+points 23520; no EWSB (mu^2 <= 0) 1788; tachyon 2873; RG pole 0; EWSB ok 18859
+EWSB and T_SUSY in [522, 1724]: 6892   (S4 fraction of EWSB points: 0.3654)
+EWSB and Delta_b in [0.14, 0.26]: mu>0 10614, mu<0 4
+all three: mu>0 3850, mu<0 1
+
+S2 survivors with mu<0: 1; with mu>0: 3850
+S3 survivors exist: true
+
+spectrum ranges over the 3851 survivors (GeV unless stated)
+  M_1/2 (input)         min      250.0  p10      881.6  median     3108.8  p90     4000.0  max     4000.0
+  m_0 (input)           min      250.0  p10      350.2  median     1889.2  p90     7275.4  max    20000.0
+  partner scale Q       min     2369.2  p10     4497.1  median     5988.6  p90     7439.1  max    13656.1
+  M_U                   min 1.27e16  p10 1.42e16  median 1.66e16  p90 1.81e16  max 1.86e16
+  T_SUSY                min      522.3  p10      553.5  median      721.1  p90     1184.1  max     1722.1
+  Delta_b               min      140.3  p10      158.2  median      174.8  p90      229.9  max      260.0
+  gluino                min      528.2  p10     1963.6  median     6925.9  p90     8731.2  max     8797.2
+  M1                    min      110.9  p10      406.1  median     1404.4  p90     1828.9  max     1876.8
+  M2                    min      210.3  p10      749.5  median     2628.7  p90     3393.6  max     3417.8
+  u_L (1st/2nd family)  min     3762.2  p10     5419.6  median     7408.7  p90     9122.3  max    20031.5
+  d_R (1st/2nd family)  min     3777.9  p10     5361.2  median     7340.2  p90     8783.4  max    20057.1
+  stop_1                min     2258.6  p10     4405.4  median     5873.7  p90     7268.0  max    13516.0
+  stop_2                min     2485.1  p10     4600.6  median     6108.5  p90     7639.2  max    13798.1
+  sbottom_1             min     2089.2  p10     4297.9  median     5705.5  p90     7159.5  max    13594.4
+  stau_1                min      963.3  p10     1134.4  median     1892.3  p90     6290.9  max    12531.0
+  stau_2                min     1782.3  p10     2138.8  median     2899.3  p90     6692.4  max    16470.7
+  e_L (1st/2nd family)  min     1896.9  p10     2173.4  median     3021.0  p90     7306.3  max    19922.1
+  nu_tau                min     1768.9  p10     2129.6  median     2892.3  p90     6684.7  max    16469.8
+  chi0_1                min      110.9  p10      406.0  median     1404.2  p90     1828.7  max     1876.8
+  chi0_2                min      210.2  p10      749.3  median     2626.2  p90     3391.7  max     3417.5
+  chi0_3                min     2597.4  p10     3516.1  median     4402.3  p90     6644.1  max    19252.9
+  chi0_4                min     2600.3  p10     3519.0  median     4404.9  p90     6644.3  max    19252.9
+  chi+_1                min      210.2  p10      749.3  median     2626.2  p90     3391.7  max     3417.5
+  chi+_2                min     2600.4  p10     3519.0  median     4404.9  p90     6644.6  max    19253.0
+  |mu|                  min     2596.4  p10     3515.4  median     4401.7  p90     6643.6  max    19252.6
+  m_A                   min      156.1  p10     1105.0  median     1610.6  p90     6324.2  max    17707.2
+  m_H (heavy CP-even)   min      156.1  p10     1105.0  median     1610.7  p90     6324.2  max    17707.2
+  m_H+                  min      175.3  p10     1107.9  median     1612.6  p90     6324.7  max    17707.4
+  m_h (tree level)      min       91.1  p10       91.1  median       91.1  p90       91.1  max       91.1
+  A_t(Q)                min   -19145.7  p10    -7314.9  median    -5464.2  p90    -2311.6  max     2943.3
+  (Delta_b row is x1000)
+
+grid edges: survivors at the upper M_1/2 = 4000: 1350; at the upper m_0 = 20000: 1; at the lower M_1/2 = 250: 17
+core (T_SUSY and Delta_b each 10 percent inside their edges): 2522 of 3851
+mu<0 survivor: M_1/2 250 m_0 20000 a -3 Delta_b +0.144 mu -19253 A_t -19146 gluino 528 stop1 10596 T 927
+
+S5 lightest partner: neutralino 2263, chargino 0, stau 1588, sneutrino 0, slepton 0, squark 0, stop 0, sbottom 0, gluino 0
+   lightest neutralino composition: bino fraction min 0.9995 (max 1.0000); wino max 0.0000; higgsino max 0.0005
+   survivors with bino fraction < 0.95: 0
+   stau lightest: 1588 of 3851 (41.2 %); among them M_1/2 min 2416, m_0 max 1889; stau mass range 963 to 1815, chi01 range 1083 to 1835
+   neutralino-lightest survivors (2263): chi0_1 min      110.9  p10      309.0  median     1106.2  p90     1835.7  max     1876.8
+     gluino min      528.2  p10     1473.6  median     5434.8  p90     8620.2  max     8797.2
+     stau_1 min     1092.6  p10     1691.3  median     3444.9  p90     6558.1  max    12531.0
+     LHC-allowed among them: 1852
+   stau-lightest survivors LHC-allowed: 1588
+   m_stau1 / m_chi01: min 0.753
+
+S6 LHC cut (gluino >= 2300, 1st/2nd squarks >= 1850, stop1 >= 1250): 3440 of 3851 survivors pass
+   gluino over survivors: min 528, max 8797; survivors with gluino < 2300: 411; gluino >= 2300: 3440
+   first/second squarks < 1850: 0; stop1 < 1250: 0
+   LHC-allowed survivors (3440):
+     gluino     min     2340.4  p10     4154.9  median     6937.5  p90     8732.3  max     8797.2
+     u_L        min     4267.3  p10     5972.3  median     7772.1  p90     9102.6  max    16013.3
+     stop_1     min     2962.6  p10     4804.8  median     6167.7  p90     7302.2  max    13516.0
+     stau_1     min      963.3  p10     1119.9  median     1704.5  p90     6199.8  max    12531.0
+     chi0_1     min      505.4  p10      854.1  median     1408.1  p90     1830.0  max     1876.8
+     chi+_1     min      954.7  p10     1590.2  median     2628.8  p90     3392.6  max     3417.5
+     |mu|       min     2596.4  p10     3506.9  median     4368.5  p90     6149.4  max    14372.6
+     m_A        min      325.7  p10     1100.4  median     1487.3  p90     5024.2  max    17707.2
+     T_SUSY     min      522.3  p10      553.1  median      719.1  p90     1165.9  max     1717.1
+     tau(K nu)  min 1.76e27  p10 3.18e27  median 4.66e27  p90 1.07e28  max 4.52e28
+
+S7 tau(p -> K+ nu-bar), M_HC = M_U, W = 0.049 GeV^2: min 1.43e27  p10 3.16e27  median 4.71e27  p90 1.09e28  max 4.52e28
+   with W = 0.139 GeV^2:                           min 1.78e26  p10 3.93e26  median 5.85e26  p90 1.35e27  max 5.61e27
+   survivors below 5.9e33 yr: W=0.049: 3851 of 3851; W=0.139: 3851; with y_t^2 y_tau y_s halved (x4): 3851
+   median 4.709e27 yr (band [1e24, 1e31])
+
+sample survivors (mu>0): M_1/2, m_0, a, rho, Delta | gluino, u_L, stop1, stau1, chi01, |mu|, m_A, Delta_b, T_SUSY, tau_p
+     250    3707 -3 0.80 1.50 |    579   3762   2259   2460    111   4971   2800 +0.236    529 1.43e27
+     882    5194 +0 0.80 1.00 |   1962   5498   4647   4622    398   4114   3444 +0.203    668 6.89e27
+    1459   10192 +1 0.80 0.25 |   3122  10568   8752   8868    671   6777    990 +0.173    897 2.49e28
+    2416    2647 -3 1.40 0.50 |   5414   5515   4123   1685   1088   4236   1069 +0.251    631 2.17e27
+    3109     250 -1 1.20 1.50 |   6943   6205   5384   1088   1401   3594   1114 +0.173    551 3.33e27
+    3109     491 +1 0.80 0.50 |   6947   6224   5422   1160   1401   3513   1078 +0.170    542 3.54e27
+    3109    1349 -3 1.20 0.00 |   6902   6304   5267   1300   1405   4210   1023 +0.198    626 3.01e27
+    3109    2647 -1 1.20 0.50 |   6864   6668   5602   2421   1409   3866   1479 +0.168    667 4.94e27
+    4000     250 -1 0.80 1.50 |   8736   7778   6751   1389   1822   4433   1373 +0.162    714 4.71e27
+    4000     491 +0 1.20 0.50 |   8737   7791   6768   1438   1821   4392   1357 +0.160    710 4.84e27
+    4000    1349 -3 0.80 0.00 |   8690   7844   6635   1585   1826   5119   1351 +0.185    804 4.24e27
+    4000    2647 -2 1.00 2.00 |   8584   8070   6748   2441   1837   5655   2981 +0.202   1032 4.63e27
+grace-sched: 210153-b845c9 done: rc 0, 20 s, need 0 GB (memory.peak 0, estimate 0.5)

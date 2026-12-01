@@ -82,7 +82,7 @@
       },
       {
         "path": "engine/crates/holon-closure/src/frame.rs",
-        "sha256": "88ca23894fcd8faa2e24bc48bfcbc1d7097599e34a5c8bbdcfc6f14f255f7a9c",
+        "sha256": "d9f3c8765aef77403b1c2625e2bbe380080a0f0de799d2f8c6e8816b6435ffce",
         "quote": "pub fn final_horizon_from_epoch(n_star: f64, g_star: f64, v_gev: f64) -> R {"
       },
       {

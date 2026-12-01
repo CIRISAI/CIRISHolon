@@ -6,13 +6,13 @@
 |---|---|---|---|---|---|---|---|---|---|
 | `air` | the air | catalogue | medium | static | nothing | transmittance: holon_draw (1 level); inscatter: holon_draw (1 level) | none | holds | `d37a21633b72e6d1…` |
 | `cosmos.frame` | the universe as a grid of frames | measured | recorded | declared | ladder.cosmic_web (context) | order_difference_fixed_count_ladder: frame_order_statement_fixed_count (0.29 coefficient) | floor, realised, 0.294581 coefficient for frame_order_statement_fixed_count | holds | `a7f130066133a580…` |
-| `cosmos.frame_join` | the frame's walk joined to dark energy and the neutrino masses | measured | rung | measured | cosmos.frame_walk (context) | joining_ratio_at_fixed_inputs: staked_band (2 relative) | bound, realised, 1.92861 relative for staked_band | holds | `1710fcc59ed456ce…` |
+| `cosmos.frame_join` | the frame's walk joined to dark energy and the neutrino masses | measured | rung | measured | cosmos.frame_walk (context) | joining_ratio_at_fixed_inputs: staked_band (2 relative) | bound, realised, 1.92861 relative for staked_band | holds | `837f48bb2792f82e…` |
 | `cosmos.frame_walk` | the frame's own walk: two step orders on frames of fixed duration | measured | rung | measured | cosmos.frame (context) | order_difference_fixed_duration_walk: predicted_coefficient (0.1 relative) | bound, realised, 0.00478934 relative for predicted_coefficient | holds | `040b29f3e98be590…` |
 | `cosmos.ledger_wager` | the cosmological rung | wager | recorded | declared | nothing | none | none | holds | `2772cd6731755f42…` |
 | `ladder.atoms` | hydrogen, atom by atom | simulated | rung | computed | ladder.nucleus (shared_edge) | picture: holon_draw (1 px) | none | holds | `da05498a1b8de9c6…` |
 | `ladder.baryon` | below the nucleus: a baryon on a chain | simulated | rung | computed | ladder.sea (shared_edge) | picture: holon_draw (1 px) | none | holds | `d5713843271c6fc7…` |
 | `ladder.cosmic_web` | the cosmic web | illustration | rung | generated | ladder.local_group (shared_edge) | picture: holon_draw (1 px) | none | holds | `f0c465f9a15d8dc1…` |
-| `ladder.counted_gap` | the counted gap | illustration | rung | static | ladder.one_cell (shared_edge) | picture: holon_draw (1 px) | none | holds | `03eb288ea09542b1…` |
+| `ladder.counted_gap` | the counted gap | simulated | rung | computed | ladder.one_cell (shared_edge) | picture: holon_draw (1 px) | none | holds | `340286ea4f4f65bd…` |
 | `ladder.drop` | a drop of water | simulated | rung | computed | ladder.water (shared_edge) | picture: holon_draw (1 px) | none | holds | `61350b724682431d…` |
 | `ladder.earth_moon` | the Earth and the Moon | catalogue | input | computed | ladder.ground (context) | picture: holon_draw (1 px) | none | holds | `a779a3793a4f004d…` |
 | `ladder.ground` | the ground underfoot | simulated | rung | computed | ladder.drop (shared_edge) | picture: holon_draw (1 px) | none | holds | `fdfdc3cdfbd201e7…` |
@@ -21,7 +21,7 @@
 | `ladder.milky_way` | the Milky Way | illustration | rung | generated | ladder.neighbourhood (shared_edge) | picture: holon_draw (1 px) | none | holds | `9c42bdea8024e890…` |
 | `ladder.neighbourhood` | the solar neighbourhood | catalogue; parts: oort_cloud illustration | input | static | ladder.solar_system (shared_edge) | picture: holon_draw (1 px) | none | holds | `e4e6164563602180…` |
 | `ladder.nucleus` | inside the atom: the nucleus | declared; parts: cloud catalogue | input | declared | ladder.baryon (context); depicts tiers.nucleus | picture: holon_draw (1 px) | none | holds | `aebf5bb55d1fcae7…` |
-| `ladder.one_cell` | one cell, one frame | declared | rung | computed | nothing | picture: holon_draw (1 px) | none | holds | `4864d9bb12f21e08…` |
+| `ladder.one_cell` | one cell, one frame | simulated | rung | computed | nothing | picture: holon_draw (1 px) | none | holds | `4c68f33227248508…` |
 | `ladder.sea` | the gauge vacuum: the sea | simulated | rung | computed | ladder.counted_gap (theory_change) | picture: holon_draw (1 px) | none | holds | `7a1e782473026ad2…` |
 | `ladder.solar_system` | the solar system | catalogue; parts: kuiper_belt illustration | input | computed | ladder.earth_moon (shared_edge) | picture: holon_draw (1 px) | none | holds | `3ff919de07e664ae…` |
 | `ladder.water` | liquid water, molecule by molecule | simulated | rung | computed | ladder.atoms (context) | picture: holon_draw (1 px) | none | holds | `33974efe100b39e2…` |
@@ -71,7 +71,7 @@
 | `twin.wm_presence` | the twin's layer wm-presence | catalogue | rung | static | nothing | picture: twin_page | none | holds | `4c8e95834171724c…` |
 | `twin.wm_uneven` | the twin's layer wm-uneven | catalogue | rung | static | nothing | picture: twin_page | none | holds | `1baa524a40fb95e7…` |
 
-66 declarations: 9 catalogue, 5 declared, 5 illustration, 18 measured, 28 simulated, 1 wager.
+66 declarations: 9 catalogue, 4 declared, 4 illustration, 18 measured, 30 simulated, 1 wager.
 
 ## Owed
 

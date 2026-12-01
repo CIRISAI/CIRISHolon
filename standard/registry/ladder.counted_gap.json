@@ -2,15 +2,16 @@
   "spec": "ciris/holon-decl/0",
   "id": "ladder.counted_gap",
   "name": "the counted gap",
-  "plain": "The counted gap: nothing on this record is computed between one cell and the first rung that is (the one-space-dimension chain, at about 1e-18 m). The picture is the same world line as the rung below, straight at one cell per frame, with a tick at every power of ten frames, and nothing else; the only thing the engine computes here is the count, in cells and in frames (holon-closure, frame::cells and frame::frames). An invented picture of the vacuum between would be a price in a regime the record does not have, so none is drawn. Where the first horizon's scene lands it will take part of this stretch.",
-  "status": "illustration",
+  "plain": "Computed live, drawn as a diagram: nothing on this record is worked out between one cell and the first rung that is (the one-space-dimension chain, at about 1e-18 m) except the walk of the rung below, which keeps running here and is counted in powers of ten of frames. Each row is the walk's density at the frame count the row stands for, across the fraction of the way to the edge of the light cone (the edge is the same at every count, one cell per frame), in amber for the share moving right and green for the share moving left; the tick on each power of ten is at that count, and the bright line is the count now, 12 frames a second of the visitor's time. The engine computes every row in holon-closure (walk.rs) and the counts in cells and in frames (holon-closure, frame::cells and frame::frames). Nothing is drawn of the vacuum between that the record does not have. Where the first horizon's scene lands it will take part of this stretch.",
+  "status": "simulated",
   "standing": "rung",
   "carrier": {
-    "state": "the same straight world line, a tick at every power of ten frames, and a count of cells and frames; nothing else is computed between one cell and the first computed rung",
+    "state": "the walk of one cell, one frame, counted in powers of ten of frames (one row of density per twentieth of a decade), a tick at every power of ten, and a count of cells and frames",
     "unit_log10_m": -27
   },
   "step": {
-    "kind": "static"
+    "kind": "computed",
+    "engine": "engine/crates/holon-closure/src/walk.rs"
   },
   "below": [
     {
@@ -18,7 +19,7 @@
       "relation": "shared_edge",
       "basis": {
         "path": "engine/crates/holon-draw-ladder/src/scenes/frame/grid.rs",
-        "note": "both rungs draw the one world line through the origin at one cell per frame, so the cross-fade between them shows the same line at two sizes"
+        "note": "both rungs draw the same walk, whose cone edges run at one cell per frame, so the cross-fade between them shows the same light at two sizes"
       }
     }
   ],
@@ -45,8 +46,8 @@
   "draw": {
     "rung": "the counted gap",
     "marks": [
-      "disc",
-      "line"
+      "line",
+      "quad"
     ],
     "span_z": [
       -34.5,
@@ -54,6 +55,6 @@
     ],
     "join_below": "fade",
     "join_above": "cut",
-    "label": "illustration, not computed"
+    "label": "simulated live"
   }
 }

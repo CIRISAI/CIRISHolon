@@ -94,8 +94,9 @@ pub struct Horizon {
 /// The fixed step of the integration, wall seconds, and the most steps one drawn frame takes.
 const STEP_S: f64 = 1.0 / 60.0;
 const MAX_STEPS: usize = 16;
-/// The clock runs from the start to the far end in this many seconds, evenly in time, and on
-/// past it at the same rate: sixteen seconds on scene 11, twelve on scene 12.
+/// The clock runs from the start to the far end in this many seconds, evenly in time, and stops
+/// there (the horizon then has 0.999 of its final size): sixteen seconds on scene 11, twelve on
+/// scene 12.
 const RUN_11_S: f64 = 16.0;
 const RUN_12_S: f64 = 12.0;
 /// On scene 11 the clock rests this long at now, so the visitor sees where we are.
@@ -227,8 +228,10 @@ impl Scene for Horizon {
             format!("{age} billion years · {} of the record is written", percent(self.share_written()))
         } else if self.t == self.now {
             format!("{age} billion years · now · {} of the record is written", percent(self.share_written()))
-        } else {
+        } else if self.t < self.far {
             format!("{age} billion years · after now · {} written, still growing", percent(self.share_written()))
+        } else {
+            format!("{age} billion years · far ahead · {} written · it nears its final size and never passes it", percent(self.share_written()))
         })
     }
     fn chips(&self, z: f64) -> Vec<Chip> {
@@ -268,7 +271,12 @@ impl Scene for Horizon {
                 self.rest -= STEP_S;
                 continue;
             }
-            let mut h = self.rate() * STEP_S;
+            if self.t >= self.far {
+                // the clock stops at the far end: the horizon is all but its final size
+                self.owed = 0.0;
+                break;
+            }
+            let mut h = (self.rate() * STEP_S).min(self.far - self.t);
             let mut lands = false;
             if self.mode == 11 && self.t < self.now && self.t + h >= self.now {
                 // the step that reaches now ends exactly there, and the clock rests
@@ -436,9 +444,9 @@ mod tests {
         // it grows visibly through the first sixteen seconds but for the rest at now
         let moving = seen.iter().take(32).zip(seen.iter().skip(1)).filter(|(a, b)| b.1 > a.1).count();
         assert!(moving >= 28, "the circle grew in {moving} of the first 31 half seconds");
-        // and time does not stop: forty seconds in, the clock is far past the far end and still running
+        // and it stops at the far end: forty seconds in, the clock rests there
         let last = seen.last().unwrap();
-        assert!(last.3 > 2.0 * h.far && last.3 > seen[seen.len() - 2].3, "the clock stopped at {}", last.3);
+        assert!(last.3 == h.far && seen[seen.len() - 2].3 == h.far, "the clock is at {}, not the far end {}", last.3, h.far);
     }
 
     #[test]
@@ -461,8 +469,9 @@ mod tests {
         assert!(!now.is_empty(), "no line said now: {lines:?}");
         assert!(now.iter().all(|l| l.as_str() == "13.8 billion years · now · 69% of the record is written"), "{now:?}");
         assert!(lines.first().unwrap().1.ends_with("of the record is written") && lines.first().unwrap().0 < h.now);
+        assert!(lines.iter().any(|l| l.0 > h.now && l.0 < h.far && l.1.contains("after now") && l.1.ends_with("still growing")), "no line ran on after now");
         let after = &lines.last().unwrap();
-        assert!(after.0 > h.far && after.1.contains("after now") && after.1.ends_with("still growing"), "{after:?}");
+        assert!(after.0 == h.far && after.1.contains("far ahead") && after.1.ends_with("never passes it"), "{after:?}");
     }
 
     #[test]
@@ -546,4 +555,27 @@ mod cost {
         eprintln!("horizon frame: {ms:.3} ms (native, debug)");
         assert!(ms < 3.0, "{ms} ms per frame");
     }
+
+    /// The clock stops at the far end: it never counts on past it, however long the scene stays
+    /// on screen.
+    #[test]
+    fn the_clock_stops_at_the_far_end() {
+        for z in [23.7, 24.0] {
+            let mut h = Horizon::new();
+            for _ in 0..(90 * 60) {
+                h.tiles(z, 0.0, 1.0);
+                h.advance(1.0 / 60.0);
+            }
+            assert_eq!(h.t, h.far, "z {z}: the clock rests at the far end");
+            let line = h.action_line(z, 1000.0);
+            for _ in 0..600 {
+                h.tiles(z, 0.0, 1.0);
+                h.advance(1.0 / 60.0);
+            }
+            assert_eq!(h.t, h.far);
+            assert_eq!(h.action_line(z, 1000.0), line, "z {z}: the line no longer counts");
+            assert!(h.age_gyr() < 80.0, "z {z}: far ahead is {} billion years", h.age_gyr());
+        }
+    }
+
 }

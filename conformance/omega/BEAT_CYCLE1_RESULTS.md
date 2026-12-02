@@ -28,14 +28,13 @@ different sets), so a point search cannot list them. P1, P2, S1 and R1 hold. P's
 | far corner | `(1,1,1)` | 1 | pi | `+` | `1/3, 1/3, 1/3` |
 | on the axes | `(2/3,0,0)`, `(4/3,0,0)` cycled | 6 | 0 | `+` | `1, 0.683013, 0.183013` |
 | on the axes | `(1/3,0,0)`, `(5/3,0,0)` cycled | 6 | pi | `+` | `1, 0.227671, 0.061004` |
-| half corners | `(1/2,1/2,1/2)` with an even number of `3/2` | 4 | 0, pi | `-`, `+` | `1/3, 1/3, 1/3` |
-| half corners | the other four | 4 | pi, 0 | `+`, `-` | `1/3, 1/3, 1/3` |
+| half corners | entries `1/2` or `3/2`, an even number of `3/2` | 4 | 0 | `-` | `1/3, 1/3, 1/3` |
+| half corners | entries `1/2` or `3/2`, an odd number of `3/2` | 4 | pi | `+` | `1/3, 1/3, 1/3` |
 | off-axis | `(0.212071, 0.212071, 1.787929)` and its like | 4 | pi | `-` | `0.684473, 0.110527, 0.110527` |
 | off-axis | `(0.787929, 0.787929, 1.212071)` and its like | 4 | pi | `-` | `0.543035, 0.543035, 0.236838` |
 
 Handedness sums to zero in each gap: gap 0 is `+1 - 3 + 6 - 4`, gap pi is `-3 + 1 + 6 + 4 - 8`.
-The half-corner rows are read from `BEAT_CYCLE1_RUN.txt`: four nodes in gap 0 with `-` and four in
-gap pi with `+`. The set is carried to itself by the cycle with gap and handedness kept.
+The set is carried to itself by the cycle with gap and handedness kept.
 
 ## The six-order beat (S)
 

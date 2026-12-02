@@ -63,21 +63,76 @@
   (i32.store offset=164 (i32.const 0) (i32.const 65536))
   (i32.store offset=168 (i32.const 0) (i32.const 262144)))
 
+;; helper: r = min(2 * t3 + extra, 32), the half-width of the box that can be non-zero. The packet after t
+;; frames lies within 2t half-cells of the centre 32 on each axis; callers take lo = 32 - r, hi = $w3_hi(r).
+(func $w3_box (param $extra i32) (result i32)
+  (local $r i32)
+  (local.set $r
+    (i32.add
+      (i32.shl (i32.wrap_i64 (i64.load offset=128 (i32.const 0))) (i32.const 1))
+      (local.get $extra)))
+  (select (local.get $r) (i32.const 32) (i32.lt_s (local.get $r) (i32.const 32))))
+
+;; helper: hi = min(63, 32 + r).
+(func $w3_hi (param $r i32) (result i32)
+  (local $h i32)
+  (local.set $h (i32.add (i32.const 32) (local.get $r)))
+  (select (local.get $h) (i32.const 63) (i32.lt_s (local.get $h) (i32.const 63))))
+
+;; helper: copy the 32-byte sites of the box lo..=hi on each axis from SCRATCH3 to CELLS3, in index order.
+(func $w3_copy_box (param $lo i32) (param $hi i32)
+  (local $x i32) (local $y i32) (local $z i32) (local $o i32)
+  (local.set $z (local.get $lo))
+  (loop $zl
+    (local.set $y (local.get $lo))
+    (loop $yl
+      (local.set $x (local.get $lo))
+      (loop $xl
+        (local.set $o
+          (i32.shl
+            (i32.or (i32.or (local.get $x) (i32.shl (local.get $y) (i32.const 6)))
+                    (i32.shl (local.get $z) (i32.const 12)))
+            (i32.const 5)))
+        (i64.store offset=0 (i32.add (global.get $CELLS3) (local.get $o))
+          (i64.load offset=0 (i32.add (global.get $SCRATCH3) (local.get $o))))
+        (i64.store offset=8 (i32.add (global.get $CELLS3) (local.get $o))
+          (i64.load offset=8 (i32.add (global.get $SCRATCH3) (local.get $o))))
+        (i64.store offset=16 (i32.add (global.get $CELLS3) (local.get $o))
+          (i64.load offset=16 (i32.add (global.get $SCRATCH3) (local.get $o))))
+        (i64.store offset=24 (i32.add (global.get $CELLS3) (local.get $o))
+          (i64.load offset=24 (i32.add (global.get $SCRATCH3) (local.get $o))))
+        (local.set $x (i32.add (local.get $x) (i32.const 1)))
+        (br_if $xl (i32.le_u (local.get $x) (local.get $hi))))
+      (local.set $y (i32.add (local.get $y) (i32.const 1)))
+      (br_if $yl (i32.le_u (local.get $y) (local.get $hi))))
+    (local.set $z (i32.add (local.get $z) (i32.const 1)))
+    (br_if $zl (i32.le_u (local.get $z) (local.get $hi)))))
+
 ;; SPEC_S1 section 1: one sub-step along `axis` (1, 2 or 3) by n half-cells. Reads CELLS3, writes
-;; SCRATCH3 for every site in index order, then copies SCRATCH3 to CELLS3.
+;; SCRATCH3 for the sites of the box (half-width min(2 t3 + 2, 32)) in index order, then copies those sites
+;; of SCRATCH3 to CELLS3. Sites outside the box are zero in CELLS3 and are never written; SCRATCH3 may hold
+;; stale values outside the current box (after a coarsen or refine), but they are never copied, so this is safe.
 (func $w3_sub (param $axis i32) (param $n i32)
   (local $i i32) (local $x i32) (local $y i32) (local $z i32)
   (local $dx i32) (local $dy i32) (local $dz i32)
   (local $m i32) (local $p i32) (local $o i32) (local $k i32)
-  (local $t1 f64) (local $t2 f64)
+  (local $t1 f64) (local $t2 f64) (local $lo i32) (local $hi i32) (local $r i32)
   (local $pre f64) (local $pim f64) (local $qre f64) (local $qim f64)
   (local.set $dx (select (local.get $n) (i32.const 0) (i32.eq (local.get $axis) (i32.const 1))))
   (local.set $dy (select (local.get $n) (i32.const 0) (i32.eq (local.get $axis) (i32.const 2))))
   (local.set $dz (select (local.get $n) (i32.const 0) (i32.eq (local.get $axis) (i32.const 3))))
-  (loop $site
-    (local.set $x (i32.and (local.get $i) (i32.const 63)))
-    (local.set $y (i32.and (i32.shr_u (local.get $i) (i32.const 6)) (i32.const 63)))
-    (local.set $z (i32.shr_u (local.get $i) (i32.const 12)))
+  (local.set $r (call $w3_box (i32.const 2)))
+  (local.set $lo (i32.sub (i32.const 32) (local.get $r)))
+  (local.set $hi (call $w3_hi (local.get $r)))
+  (local.set $z (local.get $lo))
+  (loop $zl
+   (local.set $y (local.get $lo))
+   (loop $yl
+    (local.set $x (local.get $lo))
+    (loop $site
+    (local.set $i
+      (i32.or (i32.or (local.get $x) (i32.shl (local.get $y) (i32.const 6)))
+              (i32.shl (local.get $z) (i32.const 12))))
     (local.set $m (call $w3_addr (global.get $CELLS3)
       (i32.sub (local.get $x) (local.get $dx)) (i32.sub (local.get $y) (local.get $dy)) (i32.sub (local.get $z) (local.get $dz))))
     (local.set $p (call $w3_addr (global.get $CELLS3)
@@ -123,9 +178,13 @@
         (i64.store offset=8 (local.get $o) (i64.load offset=8 (local.get $m)))
         (i64.store offset=16 (local.get $o) (i64.load offset=16 (local.get $p)))
         (i64.store offset=24 (local.get $o) (i64.load offset=24 (local.get $p)))))
-    (local.set $i (i32.add (local.get $i) (i32.const 1)))
-    (br_if $site (i32.lt_u (local.get $i) (i32.const 262144))))
-  (call $w3_copy (global.get $CELLS3) (global.get $SCRATCH3)))
+    (local.set $x (i32.add (local.get $x) (i32.const 1)))
+    (br_if $site (i32.le_u (local.get $x) (local.get $hi))))
+    (local.set $y (i32.add (local.get $y) (i32.const 1)))
+    (br_if $yl (i32.le_u (local.get $y) (local.get $hi))))
+   (local.set $z (i32.add (local.get $z) (i32.const 1)))
+   (br_if $zl (i32.le_u (local.get $z) (local.get $hi))))
+  (call $w3_copy_box (local.get $lo) (local.get $hi)))
 
 ;; SPEC_S1 section 4: one sub-step each, axis 1, 2, 3.
 (func $w3_sub1 (param $n i32) (call $w3_sub (i32.const 1) (local.get $n)))
@@ -144,23 +203,54 @@
 
 ;; SPEC_S1 section 1 totals: norm3 = sum rho, left to right over the site index from 0.0.
 (func $w3_norm_fine (result f64)
-  (local $sum f64) (local $p i32) (local $end i32)
+;; Visits only the box (half-width min(2 t3, 32)); the skipped sites add exact +0.0.
+  (local $sum f64) (local $x i32) (local $y i32) (local $z i32)
+  (local $lo i32) (local $hi i32) (local $r i32)
   (local.set $sum (f64.const 0))
-  (local.set $p (global.get $CELLS3))
-  (local.set $end (i32.add (global.get $CELLS3) (i32.const 8388608)))
-  (loop $again
-    (local.set $sum (f64.add (local.get $sum) (call $w3_rho (local.get $p))))
-    (local.set $p (i32.add (local.get $p) (i32.const 32)))
-    (br_if $again (i32.lt_u (local.get $p) (local.get $end))))
+  (local.set $r (call $w3_box (i32.const 0)))
+  (local.set $lo (i32.sub (i32.const 32) (local.get $r)))
+  (local.set $hi (call $w3_hi (local.get $r)))
+  (local.set $z (local.get $lo))
+  (loop $zl
+    (local.set $y (local.get $lo))
+    (loop $yl
+      (local.set $x (local.get $lo))
+      (loop $xl
+        (local.set $sum
+          (f64.add (local.get $sum)
+            (call $w3_rho
+              (i32.add (global.get $CELLS3)
+                (i32.shl
+                  (i32.or (i32.or (local.get $x) (i32.shl (local.get $y) (i32.const 6)))
+                          (i32.shl (local.get $z) (i32.const 12)))
+                  (i32.const 5))))))
+        (local.set $x (i32.add (local.get $x) (i32.const 1)))
+        (br_if $xl (i32.le_u (local.get $x) (local.get $hi))))
+      (local.set $y (i32.add (local.get $y) (i32.const 1)))
+      (br_if $yl (i32.le_u (local.get $y) (local.get $hi))))
+    (local.set $z (i32.add (local.get $z) (i32.const 1)))
+    (br_if $zl (i32.le_u (local.get $z) (local.get $hi))))
   (local.get $sum))
 
 ;; SPEC_S1 section 1 totals: m2_a = sum (f64(c_a - 32))^2 * rho; axis 0, 1, 2 for x, y, z.
 ;; (An axis outside 0..2 is read as 0.)
 (func $w3_m2_fine (param $axis i32) (result f64)
   (local $sum f64) (local $p i32) (local $i i32) (local $c i32) (local $f f64)
+  (local $x i32) (local $y i32) (local $z i32) (local $lo i32) (local $hi i32) (local $r i32)
   (local.set $sum (f64.const 0))
-  (local.set $p (global.get $CELLS3))
-  (loop $again
+  (local.set $r (call $w3_box (i32.const 0)))
+  (local.set $lo (i32.sub (i32.const 32) (local.get $r)))
+  (local.set $hi (call $w3_hi (local.get $r)))
+  (local.set $z (local.get $lo))
+  (loop $zl
+   (local.set $y (local.get $lo))
+   (loop $yl
+    (local.set $x (local.get $lo))
+    (loop $again
+    (local.set $i
+      (i32.or (i32.or (local.get $x) (i32.shl (local.get $y) (i32.const 6)))
+              (i32.shl (local.get $z) (i32.const 12))))
+    (local.set $p (i32.add (global.get $CELLS3) (i32.shl (local.get $i) (i32.const 5))))
     (local.set $c
       (i32.and
         (i32.shr_u (local.get $i) (i32.mul (i32.const 6) (local.get $axis)))
@@ -169,16 +259,31 @@
     (local.set $sum
       (f64.add (local.get $sum)
         (f64.mul (f64.mul (local.get $f) (local.get $f)) (call $w3_rho (local.get $p)))))
-    (local.set $i (i32.add (local.get $i) (i32.const 1)))
-    (local.set $p (i32.add (local.get $p) (i32.const 32)))
-    (br_if $again (i32.lt_u (local.get $i) (i32.const 262144))))
+    (local.set $x (i32.add (local.get $x) (i32.const 1)))
+    (br_if $again (i32.le_u (local.get $x) (local.get $hi))))
+    (local.set $y (i32.add (local.get $y) (i32.const 1)))
+    (br_if $yl (i32.le_u (local.get $y) (local.get $hi))))
+   (local.set $z (i32.add (local.get $z) (i32.const 1)))
+   (br_if $zl (i32.le_u (local.get $z) (local.get $hi))))
   (local.get $sum))
 
 ;; SPEC_S1 section 1 totals: reach3 = the largest |c_a - 32| over three axes and sites with any value != 0.0.
 (func $w3_reach_fine (result i32)
   (local $far i32) (local $p i32) (local $i i32) (local $a i32) (local $d i32)
-  (local.set $p (global.get $CELLS3))
-  (loop $again
+  (local $x i32) (local $y i32) (local $z i32) (local $lo i32) (local $hi i32) (local $r i32)
+  (local.set $r (call $w3_box (i32.const 0)))
+  (local.set $lo (i32.sub (i32.const 32) (local.get $r)))
+  (local.set $hi (call $w3_hi (local.get $r)))
+  (local.set $z (local.get $lo))
+  (loop $zl
+   (local.set $y (local.get $lo))
+   (loop $yl
+    (local.set $x (local.get $lo))
+    (loop $again
+    (local.set $i
+      (i32.or (i32.or (local.get $x) (i32.shl (local.get $y) (i32.const 6)))
+              (i32.shl (local.get $z) (i32.const 12))))
+    (local.set $p (i32.add (global.get $CELLS3) (i32.shl (local.get $i) (i32.const 5))))
     (if (i32.or
           (i32.or
             (f64.ne (f64.load offset=0 (local.get $p)) (f64.const 0))
@@ -201,9 +306,12 @@
             (then (local.set $far (local.get $d))))
           (local.set $a (i32.add (local.get $a) (i32.const 1)))
           (br_if $axes (i32.lt_u (local.get $a) (i32.const 3))))))
-    (local.set $i (i32.add (local.get $i) (i32.const 1)))
-    (local.set $p (i32.add (local.get $p) (i32.const 32)))
-    (br_if $again (i32.lt_u (local.get $i) (i32.const 262144))))
+    (local.set $x (i32.add (local.get $x) (i32.const 1)))
+    (br_if $again (i32.le_u (local.get $x) (local.get $hi))))
+    (local.set $y (i32.add (local.get $y) (i32.const 1)))
+    (br_if $yl (i32.le_u (local.get $y) (local.get $hi))))
+   (local.set $z (i32.add (local.get $z) (i32.const 1)))
+   (br_if $zl (i32.le_u (local.get $z) (local.get $hi))))
   (local.get $far))
 
 ;; SPEC_S1 section 4: FNV-1a 64 (SPEC section 7) over the 8 388 608 bytes of CELLS3.

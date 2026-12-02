@@ -111,11 +111,25 @@
 
 (func $w3_marks
   (local $i i32) (local $c i32) (local $rho f64)
+  (local $x i32) (local $y i32) (local $z i32) (local $lo i32) (local $hi i32) (local $r i32)
   (i32.store offset=160 (i32.const 0) (i32.const 0))
   (if (i32.eqz (i32.load offset=136 (i32.const 0)))
     (then
+      ;; the fine pass visits only the box (half-width min(2 t3, 32)) in index order; the sites outside it
+      ;; have rho == 0.0 and write no mark.
+      (local.set $r (call $w3_box (i32.const 0)))
+      (local.set $lo (i32.sub (i32.const 32) (local.get $r)))
+      (local.set $hi (call $w3_hi (local.get $r)))
+      (local.set $z (local.get $lo))
       (block $done
-        (loop $next
+       (loop $zl
+        (local.set $y (local.get $lo))
+        (loop $yl
+         (local.set $x (local.get $lo))
+         (loop $next
+          (local.set $i
+            (i32.or (i32.or (local.get $x) (i32.shl (local.get $y) (i32.const 6)))
+                    (i32.shl (local.get $z) (i32.const 12))))
           (br_if $done (i32.ge_u (local.get $i) (global.get $N3)))
           (br_if $done
             (i32.ge_s (i32.load offset=160 (i32.const 0))
@@ -142,8 +156,12 @@
                 (i32.trunc_f64_u
                   (f64.mul (f64.min (f64.sqrt (local.get $rho)) (f64.const 1.0)) (f64.const 255.0)))
                 (i32.const 0) (i32.const 5) (i32.const 0))))
-          (local.set $i (i32.add (local.get $i) (i32.const 1)))
-          (br $next)))))
+          (local.set $x (i32.add (local.get $x) (i32.const 1)))
+          (br_if $next (i32.le_u (local.get $x) (local.get $hi))))
+         (local.set $y (i32.add (local.get $y) (i32.const 1)))
+         (br_if $yl (i32.le_u (local.get $y) (local.get $hi))))
+        (local.set $z (i32.add (local.get $z) (i32.const 1)))
+        (br_if $zl (i32.le_u (local.get $z) (local.get $hi)))))))
   ;; the holon, always, last: kind 7 (Sphere), tag 1, flags = 1 | state3 << 1
   (call $w3_write_instance
     (f64.const 0.0) (f64.const 0.0) (f64.const 0.0)

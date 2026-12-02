@@ -27,7 +27,7 @@ const plants = [
   ['bank_not_restored', ['J5'], [['70_acuity3.wat', '  (call $w3_copy (global.get $CELLS3) (global.get $BANK3))\n', '']]],
   ['coarsen_unposted', ['J5'], [['70_acuity3.wat', '(call $w3_post (i32.const 1) (local.get $q))', '(drop (local.get $q))']]],
   ['holon_first', ['J6','J1','J5','J4'], [['70_acuity3.wat', '\n  ;; the holon, always, last: kind 7 (Sphere), tag 1, flags = 1 | state3 << 1\n'+HOLON+')', ')'],
-                                       ['70_acuity3.wat', '  (i32.store offset=160 (i32.const 0) (i32.const 0))\n  (if (i32.eqz (i32.load offset=136 (i32.const 0)))\n    (then\n      (block $done', '  (i32.store offset=160 (i32.const 0) (i32.const 0))\n'+HOLON+'\n  (if (i32.eqz (i32.load offset=136 (i32.const 0)))\n    (then\n      (block $done']]],
+                                       ['70_acuity3.wat', '  (i32.store offset=160 (i32.const 0) (i32.const 0))\n  (if (i32.eqz (i32.load offset=136 (i32.const 0)))\n    (then\n      ;; the fine pass', '  (i32.store offset=160 (i32.const 0) (i32.const 0))\n'+HOLON+'\n  (if (i32.eqz (i32.load offset=136 (i32.const 0)))\n    (then\n      ;; the fine pass']]],
   ['exact_unwidened', ['Y1'], [['80_exact3.wat', '(local.set $s (i64.add (local.get $s) (i64.mul (local.get $v) (local.get $v))))', '(local.set $s (i64.add (local.get $s) (i64.extend_i32_s (i32.mul (i32.wrap_i64 (local.get $v)) (i32.wrap_i64 (local.get $v))))))']]],
   ['exact_sigma2_sign', ['Y2','Y1'], [['80_exact3.wat', '(i32.store offset=8 (local.get $po) (i32.sub (local.get $bi) (local.get $ai)))', '(i32.store offset=8 (local.get $po) (i32.sub (local.get $ai) (local.get $bi)))']]],
 ];

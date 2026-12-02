@@ -34,3 +34,7 @@ Plants: 11 of 11 caught (`node plants3.mjs`), each turning its named gate red an
 ## What J8 says to do next
 
 12 ms a frame is the cost of sweeping all 262 144 sites five times and copying the lattice back each time, whatever the packet's size. Two cuts are owed before this tier is used at a frame rate, each a bit-identical change the pins already gate: swap the two buffers in place of the copy, and sweep only the box the packet has reached (`2t` half-cells from the centre).
+
+## The first cut, made (bit-identical)
+
+The sub-steps, the totals and the fine marks pass now visit only the box the packet can have reached (`2t` half-cells from the centre, `2t + 2` inside a frame), in the same site order. Same pins, no pin rewritten: gates 9 of 9, S0's 9 of 9, plants 11 of 11. A fine frame averaged over the 13-frame run falls from 12 ms to 2.1 ms; the kernel is 10 494 bytes. The buffer swap is still owed.

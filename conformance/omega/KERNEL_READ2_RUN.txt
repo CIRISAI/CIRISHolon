@@ -1,0 +1,26 @@
+=== beat C (S1 S2 S3) (Phi = 6): T x D(last), Richardson on (256, 512): -8.200599e-2; on (128, 256): -8.200367e-2
+  placement 1: fraction +0.333338 (earlier pair +0.333350); staked 0.333333; off by +0.0013 % (earlier +0.0050 %)
+  placement 2: fraction +0.666683 (earlier pair +0.666733); staked 0.666667; off by +0.0025 % (earlier +0.0100 %)
+  C1 is read here (|T x D(3)| > 0.05): holds
+=== beat C (S1 S2 S3) (Phi = 5): T x D(last), Richardson on (256, 512): -7.678311e-2; on (128, 256): -7.677937e-2
+  placement 1: fraction +0.333337 (earlier pair +0.333346); staked 0.333333; off by +0.0010 % (earlier +0.0039 %)
+  placement 2: fraction +0.666679 (earlier pair +0.666716); staked 0.666667; off by +0.0019 % (earlier +0.0075 %)
+=== beat C (S1 S2 S3) (Phi = 4): T x D(last), Richardson on (256, 512): -8.092726e-2; on (128, 256): -8.092458e-2
+  placement 1: fraction +0.333345 (earlier pair +0.333377); staked 0.333333; off by +0.0034 % (earlier +0.0132 %)
+  placement 2: fraction +0.666683 (earlier pair +0.666731); staked 0.666667; off by +0.0024 % (earlier +0.0096 %)
+=== beat K0 (kernel order, phase by step size) (Phi = 2): T x D(last), Richardson on (256, 512): -2.615496e-1; on (128, 256): -2.616110e-1
+  placement 1: fraction +0.166575 (earlier pair +0.166307); staked 0.166667; off by -0.0548 % (earlier -0.2157 %)
+  placement 2: fraction +0.333194 (earlier pair +0.332779); staked 0.333333; off by -0.0418 % (earlier -0.1663 %)
+  placement 3: fraction +0.666544 (earlier pair +0.666178); staked 0.666667; off by -0.0184 % (earlier -0.0733 %)
+  placement 4: fraction +0.833263 (earlier pair +0.833056); staked 0.833333; off by -0.0085 % (earlier -0.0333 %)
+  K0: holds
+=== beat K (kernel order and sizes, g = 1 - cos) (Phi = 6): T x D(last), Richardson on (256, 512): -5.382092e-2; on (128, 256): -5.375584e-2
+  placement 1: fraction +0.217343 (earlier pair +0.218233)
+  placement 2: fraction +0.434718 (earlier pair +0.436395)
+  placement 3: fraction +0.566283 (earlier pair +0.567411)
+  placement 4: fraction +0.783180 (earlier pair +0.783923)
+=== plant (i): beat C with the third weight doubled (Phi = 6): T x D(last), Richardson on (256, 512): -8.259569e-2; on (128, 256): -8.259943e-2
+  placement 1: fraction +0.280211 (earlier pair +0.280050); staked 0.333333; off by -15.9367 % (earlier -15.9849 %)
+  placement 2: fraction +0.560485 (earlier pair +0.560362); staked 0.666667; off by -15.9272 % (earlier -15.9458 %)
+  plant (i): off the thirds by more than 5 %: yes; j = 2 over j = 1 = 2.00022: convicted
+=== plant (ii): beat C with delta and h held still: T x D(3) = -8.882e-15  (pass)

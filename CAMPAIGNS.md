@@ -169,11 +169,6 @@ The sources are opened in
 - **92. Likelihoods against the baselines.** Deliverable: for each numerical prediction the likelihood of the measured
   value under the frame and under the Standard Model with the standard cosmology, with the parameter choices and the
   configurations rejected along the way counted.
-- **97. The double-beta mass as a prediction.** The angles and the experiments' reaches are opened
-  (`conformance/sources/SOURCES2.md`): the band is `0.065` to `5.32` meV, under every baseline reach and inside the most
-  favourable end of nEXO (`4.7` meV) and the larger CUPID (`4.4` meV). It is listed as prediction 16, derived from
-  prediction 1 and not counted as independent, when the engine's recompute on NuFIT 6.1 is in. Deliverable: that
-  recompute, staked first (DBETA-1), with the ender stated: a decay seen at a mass above the band's top.
 
 ### The speed of light
 
@@ -339,6 +334,7 @@ The sources are opened in
 | 95 | The sixteen from the word (FRAME-SIXTEEN-1) | `conformance/omega/FRAME_SIXTEEN1_RESULTS.md` |
 | 98 | The thirds on the kernel's axes | `conformance/omega/KERNEL_READ1_RESULTS.md`, `conformance/omega/KERNEL_READ2_RESULTS.md` |
 | 99 | The thirds on the walk's own axes (KERNEL-READ-2) | `conformance/omega/KERNEL_READ2_RESULTS.md` |
+| 97 | The double-beta mass, prediction 16: at most `5.87` meV (DBETA-1) | `conformance/omega/DBETA1_RESULTS.md` |
 | 102 | The patterns that return (MASS-PERIOD-1) | `conformance/omega/MASS_PERIOD1_RESULTS.md` |
 | QED-C | QED-C issue #692 | `archive/2026-12-02/CAMPAIGNS.md` |
 | DARPA | DARPA QBI IV&V (DARPA-PA-26-02-01) | `archive/2026-12-02/CAMPAIGNS.md` |

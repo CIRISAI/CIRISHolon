@@ -7,7 +7,7 @@
 //     cited records (the list SOURCES below); commit and digest tokens in `.hash` are checked apart;
 // (b) every GitHub link on the pages points at a path that exists in the tree, and the three
 //     declaration digests on the scientists page are the files' SHA-256 and the prefixes HOLONS.md lists;
-// (c) all fifteen predictions are on both pages;
+// (c) all sixteen predictions are on both pages;
 // (d) the plain page: no sentence over 15 words, no digit, symbol or unit outside the small number
 //     lines (class `num`) and experiment names (class `name`);
 // (e) both pages have the two foot buttons and they resolve to files.
@@ -27,7 +27,7 @@ const ok = (c, m) => { if (c) { passes++; } else { fails++; console.log("FAIL  "
 const say = m => console.log(m);
 
 const SOURCES = [
-  "FRAME.md", "PREDICTIONS.md", "README.md", "OBJECT.md", "STEELMAN.md", "STANCE.md", "conformance/sources/SOURCES1.md", "conformance/omega/NODES_READ1_RESULTS.md", "conformance/omega/COLOUR1_RESULTS.md", "conformance/omega/DIAL2_RESULTS.md", "conformance/omega/BEAT_CYCLE1_RESULTS.md", "conformance/sources/SOURCES2.md", "conformance/unify/ONE_CONTENT1_RESULTS.md", "conformance/ARITH1_RESULTS.md", "archive/2026-12-02/OBJECT.md", "archive/2026-12-02/CAMPAIGNS.md", "archive/2026-12-02/STANCE.md", "conformance/omega/CELL_WIDTH1_RESULTS.md", "conformance/omega/FRAME_CHECKS1_RESULTS.md", "conformance/omega/FRAME_WORDS1_RESULTS.md", "conformance/omega/FRAME_DERIVE1_RESULTS.md", "conformance/omega/FRAME_SIXTEEN1_RESULTS.md", "conformance/omega/FRAME_THIRDS1_RESULTS.md",
+  "FRAME.md", "PREDICTIONS.md", "README.md", "OBJECT.md", "STEELMAN.md", "STANCE.md", "conformance/sources/SOURCES1.md", "conformance/omega/DBETA1_RESULTS.md", "conformance/omega/NODES_READ1_RESULTS.md", "conformance/omega/COLOUR1_RESULTS.md", "conformance/omega/DIAL2_RESULTS.md", "conformance/omega/BEAT_CYCLE1_RESULTS.md", "conformance/sources/SOURCES2.md", "conformance/unify/ONE_CONTENT1_RESULTS.md", "conformance/ARITH1_RESULTS.md", "archive/2026-12-02/OBJECT.md", "archive/2026-12-02/CAMPAIGNS.md", "archive/2026-12-02/STANCE.md", "conformance/omega/CELL_WIDTH1_RESULTS.md", "conformance/omega/FRAME_CHECKS1_RESULTS.md", "conformance/omega/FRAME_WORDS1_RESULTS.md", "conformance/omega/FRAME_DERIVE1_RESULTS.md", "conformance/omega/FRAME_SIXTEEN1_RESULTS.md", "conformance/omega/FRAME_THIRDS1_RESULTS.md",
   "conformance/omega/FRAME_SUMMARY.txt", "conformance/omega/FRAME_JOIN1_RESULTS.md",
   "conformance/baryo/overshoot1/CONST_TAU_WALK.md", "conformance/unify/RUNNING1_RESULTS.md",
   "conformance/unify/CHARGES1_RESULTS.md", "conformance/unify/ORDER_LIMIT1_RESULTS.md",
@@ -93,15 +93,15 @@ for (const [k, h] of Object.entries(html)) {
   }
 }
 
-// (c) the fifteen
+// (c) the sixteen
 const plainCards = {}, sciRows = {};
 for (const m of html.plain.matchAll(/<article class="card" data-p="(\d+)">[\s\S]*?<h3>([\s\S]*?)<\/h3>[\s\S]*?<\/article>/g)) plainCards[m[1]] = decode(m[2]);
 for (const m of html.sci.matchAll(/<tr data-p="(\d+)">/g)) sciRows[m[1]] = true;
-for (let n = 1; n <= 15; n++) {
+for (let n = 1; n <= 16; n++) {
   ok(plainCards[n], `(c) plain page has prediction ${n}`);
   ok(sciRows[n], `(c) scientists page has prediction ${n}`);
 }
-ok(Object.keys(plainCards).length === 15 && Object.keys(sciRows).length === 15, "(c) exactly fifteen on each page");
+ok(Object.keys(plainCards).length === 16 && Object.keys(sciRows).length === 16, "(c) exactly sixteen on each page");
 say(`(c) ${Object.keys(plainCards).length} cards on the plain page, ${Object.keys(sciRows).length} rows on the scientists page`);
 { // the plain page's groups are PREDICTIONS.md's
   const groups = [...rd("PREDICTIONS.md").matchAll(/^## (In the sky|At colliders|Deep underground|In the laboratory|When matter began|Staked in the engine, reading now)$/gm)].map(m => m[1]);

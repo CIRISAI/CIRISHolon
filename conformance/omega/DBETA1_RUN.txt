@@ -1,0 +1,19 @@
+DBETA-1: m_bb band, normal ordering, both Majorana phases free (meV)
+C1    6.0: 0.0650 to 5.3200              bar: 0.065 +-1e-3 to 5.32 +-5e-3            holds
+      m1 1.6300: closed 0.43800 to 4.89479, scan 0.43800 to 4.89479
+      m1 2.2404: closed 0.06512 to 5.34781, scan 0.06512 to 5.34781
+      m1 2.8100: closed 0.00000 to 5.78131, scan 0.00448 to 5.78131
+D1    max err 0.00e0                     bar: <=1e-3 (min: 0.02 if closed)           holds
+      m2, m3 at the join (6.1): 8.9660, 50.1599
+      sum at the join on 6.0: 61.3600; 6.1 moves it by +0.0063
+D2    60.600 61.366 62.124               bar: 60.6, 61.36, 62.1 each +-0.05          holds
+W1    width 5.2827                       bar: > 5.2 (paper 5.2827)                   holds
+D3    top 4.799 to 5.868                 bar: 4 < top < 6 at every input             holds
+D4    floor at join 0.0651               bar: 0.060 < floor < 0.070 (paper 0.0651)   holds
+      D4 report: global floor 0.0000; zero at 4 of 16 corners at the join, 741 of 1904 scan cases
+      D4 report: at central inputs the floor reaches zero from m1 = 2.35
+D5    top 4.799 to 5.868                 bar: < 8.5 (implies < 9), > 4.7 (implies > 4.4) holds
+      D5 report: top max 5.868 vs 9 and 8.5; top min 4.799 vs 4.7 and 4.4
+P1    inverted 18.47 to 49.31            bar: D3 must FAIL (18 to 50 meV)            holds
+P2    phases zero: width 0.0000          bar: W1 must FAIL                           holds
+branch: B2 all hold, floor reaches zero over the m1 range and the corners: m_bb <= top

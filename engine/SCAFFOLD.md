@@ -307,3 +307,79 @@ Written and committed with `kernel/SPEC_S1.md` ALONE, before any S1 fragment, re
 **Branches.** (a) All green: the tier stands, and LORENTZ2 is staked on it. (b) J1 to J3 and Y1 to Y3 green, J4 red: the walk is right and the coarse law is wrong at this horizon; the measured ratio is reported, and the coarse law gains the `1/t` term before S2. (c) J1 or Y2 red: a kernel fault; fix and rerun, the fix recorded as an amendment after the run.
 
 **Amendment, before the freeze (adversarial review, an independent simulation of the walk).** J4 now compares the kernel's own coarse value, so its plant can fail; the plants carry their full red sets (three of the walk plants keep the norm and redden the pins, not J2); the fine marks' alpha is the amplitude's size, stated in `SPEC_S1.md`; `w3_init` clears the shared ledger. The review's numbers, for the record and not as pins: `V = 0.157947420952838` on all three axes, `4 V · 169 = 106.772`, fine second moments at frame 13 of `107.32, 107.94, 109.19` (ratios `1.005, 1.011, 1.023`), reach exactly `2t`, the float cells equal to the integer walk through frame 13, the i32 walk's largest value `5.6e7` at frame 7.
+
+## 12. S2 stake: charge and the links, and the closure rule
+
+Written and committed with `kernel/SPEC_S2.md` ALONE, before any S2 fragment, referee or pin exists. S1 closed on branch (a).
+
+**What is built.** The first rung with charge: LINKS-1's SU(2) chain (four sites, two colours, 36 states), carried by the kernel as a state the frame draws: four sites sized by their charge, three links sized by their flux, one holon. The fine law is the exact propagator of LINKS-1's banked operator, a table the referee derives from `links.rs`. And the fifth rule of the tier contract (§10) goes in with its gate: `coarsen` posts a record only if it is closed, a colour singlet, and refuses otherwise. A refused holon stays fine, keeps stepping, and costs the frame its full work: on this rung an open colour charge cannot be handed up.
+
+**Arithmetic before the run.** The propagator is unitary and commutes with the Casimir, so norm, energy and Casimir are each conserved to rounding: 64 products of 36 terms at `1e-16` on an operator of size about 20 is below `1e-11`. The vacuum and the string are singlets (Casimir 0). The open state is four single charges, two of each colour: `Σ Q_p² + 2 Σ_{p<q} Q_p·Q_q = 4·(3/4) + 2·(2·(1/4) − 4·(1/4)) = 2`. No integer copy is staked at this rung: the propagator's entries are not rational, so the device class is the kernel alone.
+
+| gate | HIT iff |
+|---|---|
+| G1 bits | `straight2(1)`: norm, energy, Casimir, state digest, marks digest and count equal the referee's pins at each of 64 frames; `straight2(0)` and `straight2(2)` likewise |
+| G2 conservation | at every frame of the three runs: `|norm − 1| ≤ 1e-11`, `|energy − energy at frame 0| ≤ 1e-10`, and the Casimir within `1e-9` of 0, 0 and 2 |
+| G3 the derived tables | referee: `U†U = 1` and `[U, C] = 0` to `1e-12`; `U^8` equals `exp(−i W)` computed by a Taylor series with scaling to `1e-10`; the lowest eigenvalue of the table's `W` equals `Chain::spectrum`'s to `1e-9`; `W` rebuilt from the hop, site and flux tables equals `links.rs`'s dense `coef_w0` operator to `1e-12`; the kernel's table bytes hash to the pin |
+| G4 fine meets coarse | `zoom2`: the two ledger quantities (energy at coarsen, energy at refine) agree to `1e-10`, and while coarse `g_energy` is the banked value by bits, `g_norm = 1.0`, `g_casimir = 0.0` |
+| G5 acuity | `zoom2`: marks digests and counts equal the pins after every call; the state digest at the end equals `straight2(1)`'s at frame 64; exactly two tier-2 rows (coarsen at 16, refine at 48); while coarse one mark and STATE2 all zero; `g_refusals = 0` |
+| G6 closure | `refuse2`: the ledger holds no row; `g_refusals = 8`; `g_state` is 0 after every call; the mark count is 8 after every call; the state and marks digests after every call equal the referee's pins, and the state digest equals `straight2(2)`'s pin at the same frame |
+| G7 one holon | the tagged mark is present, last and alone after every call of every script |
+| G8 regime | no imports; memory `482 482`; the validator flags pass; S0's and S1's gates still green on the joined kernel |
+| G9 cost, reported | bytes added (code and tables apart); µs per fine frame |
+
+**Plants** (`plants2.mjs`; each must turn its FIRST-named gate red, and no gate outside its list):
+
+| plant | red |
+|---|---|
+| the closure test removed (`coarsen` always posts) | G6 |
+| the closure test reads the energy slot in place of the Casimir (`|E| ≤ 1e-9`: never closed) | G5; also G4. G6 stays green |
+| the step's row sum taken from `j = 35` down | G1; also G5, G6 |
+| the pair term of the expectation without its factor 2 | G1; also G2, G4, G5, G6 (the string's Casimir reads 0.5, so `zoom2` is refused; G6 through its marks pins) |
+| the last bit of propagator entry `(0, 0)`'s real part flipped | G3 (the table's hash); also G1, G5, G6 through the state-digest pins. G2 stays green |
+| `coarsen` does not bank the energy | G4; also G5 |
+| `refine` without restoring the bank | G5; also G4 |
+| a refusal that also sets the state coarse | G6 |
+| the holon mark written first | G7; also G1, G5, G6 |
+
+Every digest in G1, G5 and G6 is compared with the referee's pin, never with another run of the same kernel.
+
+**Branches.** (a) All green: the closure rule stands in the kernel, and TRIPLET-C1 is staked on this carrier (the triplet's read as a record the boundary refuses). (b) G1 to G3 green and G6 red: the walk is right and the rule is wrong; fix and rerun, recorded as an amendment after the run. (c) G3 red: the table is not LINKS-1's operator; nothing above it is read until it is.
+
+**Amendment, before the freeze (adversarial review, an independent Jordan-Wigner construction of the chain).** The operator is `coef_w0` (`coef_w` carries LINKS-1's singlet penalty); the string's relative sign is the one that gives Casimir 0; the norm plant could not fail and is replaced by one that never closes; three red lists are corrected; G6 compares marks pins too. The review's numbers, for the record and not as pins: `W`'s lowest eigenvalues `−4.41164, −2.55950, −1.97430`, all singlets, spectral radius `7.8131`; Casimir `0, 0, 2` at the three starts; drift over 64 frames at most `7.6e-13` (norm), `3.5e-12` (energy), `1.5e-12` (Casimir); the string moves (site 0 from `1.00` to `1.22` to `0.94`, the middle link's flux from `0.75` to `0.40` to `0.67` at frames 0, 16, 64); off-diagonal pairs `W` 84, Casimir 24, fluxes 0, 4, 12.
+
+## 13. S3 stake: the nucleus, DECLARED
+
+Written and committed with `kernel/SPEC_S3.md` ALONE, before any S3 fragment, referee or pin exists. S2 closed on branch (a).
+
+**What is built.** The first rung the engine has not derived. It enters as §8 says: on a DECLARED table, drawn from it, and marked. The table is the one the repository already declares (`holon_chem::elements`: the most abundant isotope of `Z = 1` to `10`, with its atomic mass, spin and charge radius, sources named there), with the neutron mass and the atomic mass constant from CODATA 2018. The kernel gains the general mechanism every later declared table uses: a table segment with a pinned hash, a DECLARED bit on every mark drawn from it, and two refusals. A nucleus the table does not hold is not assembled, and a frame that asks for the inside of a nucleus is refused: this rung has no fine law until the hadron and nucleus tables are swapped for derived ones. What the table does determine is posted: the binding energy `Z·M_H + N·m_n − M`, to the ledger.
+
+**Arithmetic before the run.** Carbon-12's atomic mass is 12 exactly, so its binding energy is `(6·1.00782503207 + 6·1.00866491595 − 12)·931.49410242 = 0.09893968812 · 931.49410242 = 92.1617` MeV, `7.6801` per nucleon. Hydrogen's is `(1·M_H + 0·m_n) − M_H = 0.0` exactly. Helium-4 and oxygen-16 sit at the textbook `7.07` and `7.98` per nucleon.
+
+| gate | HIT iff |
+|---|---|
+| N1 bits | `all3n`: every getter, the marks digest and the count equal the referee's pins after each call |
+| N2 the declared table | referee: every row's `Z`, `A`, spin, radius and mass equal `holon_chem::elements`' own values by bits, in its order, each flagged declared; the kernel's table bytes hash to the pin |
+| N3 the sum rule | hydrogen's binding energy is `0.0` by bits; carbon-12's is within `1e-3` MeV of `92.1617`; binding per nucleon lies in `[7.07, 7.08]` for helium-4, `[7.67, 7.69]` for carbon-12, `[7.97, 7.98]` for oxygen-16; every row's is in `[0, 8.1]` MeV |
+| N4 the fence | `fence3n`: `(2, 3)`, `(92, 238)` and `(6, 13)` are refused (return 0, no ledger row, the carried nucleus unchanged; before any nucleus the getters return the sentinels and no mark is written); each of the six frames that ask for the inside (five, and the last one of the script) adds one refusal and the mark stays coarse; `n_refusals` ends at 9; pins equal after every call |
+| N5 the ledger | `all3n`: exactly ten tier-3 rows, in order, each quantity the REFEREE's pinned binding for that row by bits (and so equal to the kernel's `n_binding`) |
+| N6 declared, and one holon | every mark has tag 1 and flags 7 (pin, coarse, DECLARED), and there is exactly one while a nucleus is carried |
+| N7 regime | no imports; memory `483 483`; S0's, S1's and S2's gates green on the joined kernel |
+| N8 cost, reported | bytes added |
+
+**Plants** (`plants3n.mjs`; each must turn its FIRST-named gate red, and no gate outside its list):
+
+| plant | red |
+|---|---|
+| the DECLARED bit dropped from the mark's flags | N6; also N1, N4 (marks pins) |
+| `n_assemble` matches on `Z` alone | N4 |
+| the neutron count taken as `A` | N3; also N1, N5 |
+| a frame asking for the inside is honoured silently (no refusal) | N4 |
+| the inside test without the radius (`cpp3n < 1.0`) | N4 (the script's frames at `cpp = 1.0` stay unrefused either way, so this plant needs the added step below) |
+| the last bit of carbon's radius flipped in the table | N2; also N1 (the getter; the f32 mark does not move) |
+| `n_assemble` does not post | N5; also N1, N4 (ledger pins) |
+| the binding left in u (no `u_mev`) | N3; also N1, N5 |
+
+**Branches.** (a) All green: the declared mechanism stands and S4 (the atom, derived) is built on a nucleus the frame can draw and cannot enter. (b) N3 red with N2 green: the declared table and the constants disagree with the textbook; the row is reported and the table's source is reread before anything else is built on it.
+
+**Amendment, before the freeze (adversarial review).** The inside of a nucleus is asked for when its radius spans four pixels (`4·cpp ≤ radius`), not at a fixed 1 fm per pixel, which is one pixel of hydrogen. `fence3n` gains one step so that this can fail: after the five inside frames, `n_set_view(0.5)` and one `n_frame(1)` on carbon (radius 2.47 fm: `4·0.5 = 2 ≤ 2.47`, refused), then `n_assemble(1, 1)` and one `n_frame(1)` (hydrogen, 0.84 fm: `2 > 0.84`, not refused), then `n_set_view(0.01)`, `n_assemble(6, 13)` (refused, hydrogen stays) and `n_frame(1)` (refused). The count is: (2,3) 1; (92,238) 2; five frames 7; the frame at 0.5 on carbon 8; hydrogen at 0.5 none; (6,13) 9; the last frame 10. `n_refusals` ends at 10, and N4 reads "ends at 10". The review's values, for the record and not as pins: binding per nucleon `0, 7.07392, 5.60644, 6.46267, 6.92772, 7.68014, 7.47561, 7.97621, 7.77902, 8.03224` MeV for `Z = 1` to `10`; carbon-12 `92.16174` MeV.

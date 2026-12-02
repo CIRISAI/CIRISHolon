@@ -953,8 +953,10 @@ dependencies = [
 name = "holon-kernel-ref"
 version = "0.1.0"
 dependencies = [
+ "holon-chem",
  "holon-closure",
  "holon-draw",
+ "holon-unify",
 ]
 
 [[package]]

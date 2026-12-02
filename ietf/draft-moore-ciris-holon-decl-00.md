@@ -115,13 +115,12 @@ creation, in being perceived, in being held, or in being used, and the
 more exactly it is certified the more usable it is.  A declaration
 gives that hazard a handle.  Because a holon is declared as one blob
 with one digest, and each claim about it is one signed row that cites
-that digest ({{governed}}), a holon is an item like any other item the
-carrier holds.  It can be reported, reviewed, placed behind a consent
-gate, confined to a scope, gated by licence, and recanted or withdrawn
-on the record, by the same rules and the same duty-holders that
-moderate everything else, with no separate path for models.  This
-document defines none of those rules.  It makes holons addressable by
-them ({{hazard}}).
+that digest ({{governed}}), a carrier handles a holon with the same
+objects it handles everything else with: rows, digests, scopes and
+tombstones.  The aim is that a hazardous holon is moderated as any
+other hazardous content is.  This document defines none of the rules
+for that; the carrier defines them, and {{hazard}} states how far they
+reach today, which is not yet as far as they reach for other content.
 
 The charter also sets what this format is not.  It is not an authority
 over what a signed row means, over whom a reader trusts, or over
@@ -1119,33 +1118,57 @@ it cites and running the engine it names are distinct acts with
 distinct risks.
 
 This document adds no mechanism for hazardous holons, by design.  The
-design choices above are what let a carrier's existing mechanisms
-reach them:
+design choices below are what let a carrier's own mechanisms address
+them:
 
 * **One item, one digest.**  A declaration is a single blob named by
   its SHA-256.  A report, a review or a decision about a holon names
-  that digest, and so names exactly the declaration reported.
+  that digest, and so names exactly the declaration concerned.
 * **Evidence and engine by digest.**  The blobs that make a holon
-  usable are cited, not embedded.  A holder that declines to keep or
-  serve a cited blob removes the means without removing the record
-  that the claim was made; a reader that cannot fetch a blob has no
-  evidence ({{governed}}).
-* **No silent change.**  A declaration is not edited in place.  A
-  changed declaration is a new blob with a new digest, and a changed
-  claim is a new row that recants, supersedes or withdraws the old
-  one, attributable to its signer.
+  usable are cited, not embedded.  A blob is held or not, served or
+  not, and can be tombstoned by digest.  A holder that declines to
+  keep or serve a cited blob removes the means without removing the
+  record that the claim was made; a reader that cannot fetch a blob
+  has no evidence ({{governed}}).
+* **No silent change.**  A blob is never recanted, superseded or
+  withdrawn; rows are.  A changed declaration is a new blob with a new
+  digest, and a changed claim is a new row that recants, supersedes or
+  withdraws the old one, attributable to its signer.
 * **Refusal is an answer.**  A declarer that should not bring a holon
   into existence does not declare it; an engine that cannot certify a
   claim refuses it ({{purpose}}).
 * **No roster.**  Whether a signer's claims about a hazardous holon are
   believed is decided by each reader's trust set, as for any claim.
 
-What a carrier does with a reported holon (who holds the duty to
-review, what a consent gate says, how a decision is reversed) is
-defined by the carrier and not here.  Implementers SHOULD treat
-declarations, and the blobs they cite, as content subject to the same
-moderation as any other content they carry, and SHOULD NOT build a
-path by which a model reaches a reader without passing it.
+**How far this reaches today.**  Under the carrier cited in
+{{related}}, at the revision cited, a `holon:claim` row is placed at
+federation scope only, and its signer cites only blobs it holds for
+that scope ({{governed}}).  At that scope a claim and its blobs are
+answerable by: the signer's own recantation, supersession or
+withdrawal; another signer's contrary claim, which never voids the
+first, each reader's trust set deciding between them; a takedown by
+the subject of the content; and a cosigned purge, which is a tombstone
+by digest and the one act that reaches the bytes of something the
+purger did not author.  No rule of the carrier reads a declaration's
+content, so nothing in the carrier classes a declaration as hazardous
+or not.
+
+A community's own moderation (a report, its members' review, a consent
+gate in front of reported material, and the holders of its moderation
+duty) applies to content placed at that community's scope.  A claim at
+federation scope is no community's content.  Those rules therefore
+reach a declaration only where someone places it, or a row citing it,
+in a community, and then they reach that community's copy and nothing
+else.  A claim cannot today be confined to a narrower scope.  The path
+for a holon is thus narrower than the path for other content, not the
+same.  Closing that difference is a change to the carrier's placement
+rule for this family; it is not made by this document and is not made
+at the revision cited.
+
+Implementers SHOULD treat declarations, and the blobs they cite, as
+content subject to whatever moderation applies to the other content
+they carry, and SHOULD NOT build a path by which a model reaches a
+reader without passing it.
 
 The limit is the one stated throughout: the compiler does not judge
 what a holon is of.  `holds` says nothing about whether a holon is safe

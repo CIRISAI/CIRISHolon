@@ -116,12 +116,12 @@ Internet-Draft              Holon Declaration              December 2026
 
    14. Security Considerations . . . . . . . . . . . . . . . . . . .  33
      14.1.  Holons as Information Hazards  . . . . . . . . . . . . .  34
-   15. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  35
-   16. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  35
-   17. References  . . . . . . . . . . . . . . . . . . . . . . . . .  35
-     17.1.  Normative References . . . . . . . . . . . . . . . . . .  35
+   15. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  36
+   16. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  36
+   17. References  . . . . . . . . . . . . . . . . . . . . . . . . .  36
+     17.1.  Normative References . . . . . . . . . . . . . . . . . .  36
      17.2.  Informative References . . . . . . . . . . . . . . . . .  36
-   Appendix A.  The Schema in CDDL . . . . . . . . . . . . . . . . .  36
+   Appendix A.  The Schema in CDDL . . . . . . . . . . . . . . . . .  37
    Appendix B.  Change Notes . . . . . . . . . . . . . . . . . . . .  40
    Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  40
    Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  40
@@ -203,13 +203,13 @@ Internet-Draft              Holon Declaration              December 2026
    and the more exactly it is certified the more usable it is.  A
    declaration gives that hazard a handle.  Because a holon is declared
    as one blob with one digest, and each claim about it is one signed
-   row that cites that digest (Section 9), a holon is an item like any
-   other item the carrier holds.  It can be reported, reviewed, placed
-   behind a consent gate, confined to a scope, gated by licence, and
-   recanted or withdrawn on the record, by the same rules and the same
-   duty-holders that moderate everything else, with no separate path for
-   models.  This document defines none of those rules.  It makes holons
-   addressable by them (Section 14.1).
+   row that cites that digest (Section 9), a carrier handles a holon
+   with the same objects it handles everything else with: rows, digests,
+   scopes and tombstones.  The aim is that a hazardous holon is
+   moderated as any other hazardous content is.  This document defines
+   none of the rules for that; the carrier defines them, and
+   Section 14.1 states how far they reach today, which is not yet as far
+   as they reach for other content.
 
 
 
@@ -1888,16 +1888,16 @@ Internet-Draft              Holon Declaration              December 2026
    names are distinct acts with distinct risks.
 
    This document adds no mechanism for hazardous holons, by design.  The
-   design choices above are what let a carrier's existing mechanisms
-   reach them:
+   design choices below are what let a carrier's own mechanisms address
+   them:
 
    *  *One item, one digest.* A declaration is a single blob named by
       its SHA-256.  A report, a review or a decision about a holon names
-      that digest, and so names exactly the declaration reported.
+      that digest, and so names exactly the declaration concerned.
 
-
-
-
+   *  *Evidence and engine by digest.* The blobs that make a holon
+      usable are cited, not embedded.  A blob is held or not, served or
+      not, and can be tombstoned by digest.  A holder that declines to
 
 
 
@@ -1906,16 +1906,14 @@ Moore                      Expires 5 June 2027                 [Page 34]
 Internet-Draft              Holon Declaration              December 2026
 
 
-   *  *Evidence and engine by digest.* The blobs that make a holon
-      usable are cited, not embedded.  A holder that declines to keep or
-      serve a cited blob removes the means without removing the record
-      that the claim was made; a reader that cannot fetch a blob has no
-      evidence (Section 9).
+      keep or serve a cited blob removes the means without removing the
+      record that the claim was made; a reader that cannot fetch a blob
+      has no evidence (Section 9).
 
-   *  *No silent change.* A declaration is not edited in place.  A
-      changed declaration is a new blob with a new digest, and a changed
-      claim is a new row that recants, supersedes or withdraws the old
-      one, attributable to its signer.
+   *  *No silent change.* A blob is never recanted, superseded or
+      withdrawn; rows are.  A changed declaration is a new blob with a
+      new digest, and a changed claim is a new row that recants,
+      supersedes or withdraws the old one, attributable to its signer.
 
    *  *Refusal is an answer.* A declarer that should not bring a holon
       into existence does not declare it; an engine that cannot certify
@@ -1924,16 +1922,45 @@ Internet-Draft              Holon Declaration              December 2026
    *  *No roster.* Whether a signer's claims about a hazardous holon are
       believed is decided by each reader's trust set, as for any claim.
 
-   What a carrier does with a reported holon (who holds the duty to
-   review, what a consent gate says, how a decision is reversed) is
-   defined by the carrier and not here.  Implementers SHOULD treat
-   declarations, and the blobs they cite, as content subject to the same
-   moderation as any other content they carry, and SHOULD NOT build a
-   path by which a model reaches a reader without passing it.
+   *How far this reaches today.* Under the carrier cited in Section 11,
+   at the revision cited, a holon:claim row is placed at federation
+   scope only, and its signer cites only blobs it holds for that scope
+   (Section 9).  At that scope a claim and its blobs are answerable by:
+   the signer's own recantation, supersession or withdrawal; another
+   signer's contrary claim, which never voids the first, each reader's
+   trust set deciding between them; a takedown by the subject of the
+   content; and a cosigned purge, which is a tombstone by digest and the
+   one act that reaches the bytes of something the purger did not
+   author.  No rule of the carrier reads a declaration's content, so
+   nothing in the carrier classes a declaration as hazardous or not.
+
+   A community's own moderation (a report, its members' review, a
+   consent gate in front of reported material, and the holders of its
+   moderation duty) applies to content placed at that community's scope.
+   A claim at federation scope is no community's content.  Those rules
+   therefore reach a declaration only where someone places it, or a row
+   citing it, in a community, and then they reach that community's copy
+   and nothing else.  A claim cannot today be confined to a narrower
+   scope.  The path for a holon is thus narrower than the path for other
+   content, not the same.  Closing that difference is a change to the
+   carrier's placement rule for this family; it is not made by this
+   document and is not made at the revision cited.
+
+   Implementers SHOULD treat declarations, and the blobs they cite, as
+   content subject to whatever moderation applies to the other content
+   they carry, and SHOULD NOT build a path by which a model reaches a
+   reader without passing it.
 
    The limit is the one stated throughout: the compiler does not judge
    what a holon is of.  holds says nothing about whether a holon is safe
    to publish, and a hazardous holon can hold.
+
+
+
+Moore                      Expires 5 June 2027                 [Page 35]
+
+Internet-Draft              Holon Declaration              December 2026
+
 
 15.  Privacy Considerations
 
@@ -1953,14 +1980,6 @@ Internet-Draft              Holon Declaration              December 2026
 17.  References
 
 17.1.  Normative References
-
-
-
-
-Moore                      Expires 5 June 2027                 [Page 35]
-
-Internet-Draft              Holon Declaration              December 2026
-
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -1989,6 +2008,16 @@ Internet-Draft              Holon Declaration              December 2026
 
 17.2.  Informative References
 
+
+
+
+
+
+Moore                      Expires 5 June 2027                 [Page 36]
+
+Internet-Draft              Holon Declaration              December 2026
+
+
    [I-D.moore-scitt-ciris-ceg]
               Moore, E., "Signed Attestation Rows of the CIRIS Epistemic
               Grammar and Their Relationship to SCITT", Work in
@@ -2010,14 +2039,6 @@ Appendix A.  The Schema in CDDL
    and no CDDL tool has been run against either.  The closed
    vocabularies are restated for a reader; standard/vocabulary.json is
    the one copy.  The members added later (Section 4.8 and
-
-
-
-Moore                      Expires 5 June 2027                 [Page 36]
-
-Internet-Draft              Holon Declaration              December 2026
-
-
    Section 4.6.1) appear as comments, because the compiler's first phase
    holds their exact shape.
 
@@ -2045,6 +2066,14 @@ Internet-Draft              Holon Declaration              December 2026
      ? remainder: text1,
      certificate: certificate,
      ; a tier's: the id of a consumer of one of its views
+
+
+
+Moore                      Expires 5 June 2027                 [Page 37]
+
+Internet-Draft              Holon Declaration              December 2026
+
+
      ? carried_by: text1,
      ; a sector's: ids of consumers of its views
      ? tested_against: [+ text1],
@@ -2066,14 +2095,6 @@ Internet-Draft              Holon Declaration              December 2026
      "[a-z][a-z0-9]*(_[a-z0-9]+)*(\\.[a-z][a-z0-9]*(_[a-z0-9]+)*)*"
    date = tstr .regexp "[0-9]{4}-[0-9]{2}-[0-9]{2}"
    sha256 = tstr .regexp "[0-9a-f]{64}"
-
-
-
-Moore                      Expires 5 June 2027                 [Page 37]
-
-Internet-Draft              Holon Declaration              December 2026
-
-
    ; finite
    bound-number = (uint / float) .ge 0
 
@@ -2101,6 +2122,14 @@ Internet-Draft              Holon Declaration              December 2026
    view = { id: text1, reads: text1, consumers: [* consumer] }
    consumer = {
      id: text1,
+
+
+
+Moore                      Expires 5 June 2027                 [Page 38]
+
+Internet-Draft              Holon Declaration              December 2026
+
+
      kind: "renderer" / "tier_above" / "law" / "person" / "verifier",
      ? budget: { quantity: text1, bound: bound-number, unit: unit },
      ; a tier_above's: the declared holon that stands on this one
@@ -2122,14 +2151,6 @@ Internet-Draft              Holon Declaration              December 2026
                            ? reference: { path: text1,
                                           sha256: sha256,
                                           frozen_at: date } },
-
-
-
-Moore                      Expires 5 June 2027                 [Page 38]
-
-Internet-Draft              Holon Declaration              December 2026
-
-
      },
    }
 
@@ -2157,6 +2178,14 @@ Internet-Draft              Holon Declaration              December 2026
    ; consumer //= ( kind: "dependent", pin: text1 )
    ; budget   //= { quantity: text1, agrees_with: text1, over: text1 }
    ; evidence //= { digest: sha256, name: text1,
+
+
+
+Moore                      Expires 5 June 2027                 [Page 39]
+
+Internet-Draft              Holon Declaration              December 2026
+
+
    ;                ? repository: text1, ? commit: text1 }
    ;           / { run: text1,
    ;               inputs: [+ { digest: sha256, name: text1 }],
@@ -2178,14 +2207,6 @@ Internet-Draft              Holon Declaration              December 2026
    ; consumer   //= ( kind: "target", stated: reference )
    ; a quote is at least 30 characters (phase B: quote_fragment)
    ; view     //= ( ? specification: { status: "proved"
-
-
-
-Moore                      Expires 5 June 2027                 [Page 39]
-
-Internet-Draft              Holon Declaration              December 2026
-
-
    ;                                   / "model_checked",
    ;                                   states: text1,
    ;                                   evidence: [+ evidence] } )
@@ -2212,6 +2233,15 @@ Acknowledgments
 
 Author's Address
 
+
+
+
+
+Moore                      Expires 5 June 2027                 [Page 40]
+
+Internet-Draft              Holon Declaration              December 2026
+
+
    Eric Moore
    CIRIS L3C
    Email: eric@ciris.ai
@@ -2237,4 +2267,30 @@ Author's Address
 
 
 
-Moore                      Expires 5 June 2027                 [Page 40]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 5 June 2027                 [Page 41]

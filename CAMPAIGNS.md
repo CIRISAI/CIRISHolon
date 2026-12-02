@@ -6,6 +6,13 @@ The earlier text, with every result and status note, is in `archive/2026-12-02/C
 
 ## Open
 
+Arithmetic only, on instruments that exist (each still staked first): 105 (the constant drive at `T = 2048`),
+86 (the excess with the damping off), 39 and 24 (the walk at `K = 261` and at `n_M = 256`), 72 and 83 (the joining
+relation with `v` and the neutrino's coupling as inputs), 78 and 84 (the matter table on one content; the partner
+window with no input from the matter epoch), 56 and 93 (the horizon ratio and every prediction with inputs drawn
+from their uncertainties), 68 (the critics' arithmetic in one record). Sources to open, no run: 62, 64, 65, 69, 89,
+97, and the credits of 90 and 94.
+
 ### The kernel and the engine
 
 - **5. The streaming LRAT checker (Lean 4).** A verified constant-memory checker, named as the plan of record by
@@ -57,13 +64,8 @@ The earlier text, with every result and status note, is in `archive/2026-12-02/C
   (`engine/crates/holon-render/src/km_world.rs`, `RESPONSE1_RESULTS.md`, `conformance/bigqvm/MESH_CLIFFORD_RESULTS.md`),
   prediction written before the two orders run; plants delta = 0 gives exactly zero, sign of delta reversed reverses
   D. Ends it: a cell on a carrier with nonzero commutator where the plants hold and the formula is off by more than
-  the staked tolerance. Records so far: the leptogenesis ladder gives 12 of 12 cells and zero at delta = 0; its
-  results file is to be cited when it lands on main.
-- **11. The fixed-duration walk and the per-decay normalisation.** Does c/n carry to the walk with one Planck time
-  per frame (n = 1/(H tau) growing as z^2), and is the per-decay normalisation c/n or c/2n? Deliverable: the
-  two-sector walk at the staked grid (`baryo/const-tau-walk`, staked at `a087e64`; sibling `baryo/two-sector-k60`),
-  prediction written first; plant the ladder uniform in z gives zero. Ends it: sign or weighting differing from
-  the prediction, or the two normalisations not separated. Records so far: results unread.
+  the staked tolerance. Records so far: the leptogenesis ladder gives 12 of 12 cells and zero at delta = 0
+  (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`).
 - **21. Which sector takes which order.** Deliverable: a prediction whose sign differs between the two assignments
   (matter ER and antimatter RE, or the reverse), staked before it is read.
 - **24. Frame counts above 128 at the reference epoch.** Deliverable: the walk at `n_M = 256` (460800 frames), which
@@ -91,17 +93,6 @@ The earlier text, with every result and status note, is in `archive/2026-12-02/C
   ramped weak measurement), and a reason from the frame for any sector's offset. Records so far:
   `conformance/omega/FRAME_WORDS1_RESULTS.md` (`10|01` 1, `10|11` 1/2, `0001` against `1000` 2.99806, `1001`
   1.49902; a sector not read at all leaves `888` times the `10|01` excess per decay at 128 frames).
-- **82. The read among a frame's three axis steps.** The read after 0, 1, 2 or 3 axis steps leaves `0`, `0.33336`,
-  `0.66670`, `1.00000` of the full excess. Deliverable: the rule that puts each particle at its placement; the
-  hypercharges of one generation (multiples of one sixth) from that rule; the same thirds in the three-axis kernel
-  walk (S1); and why three axis steps is also three colours. Records so far:
-  `conformance/omega/FRAME_THIRDS1_RESULTS.md`, `KERNEL_READ1_RESULTS.md`, `KERNEL_READ2_RESULTS.md` (symmetric
-  beat puts placements at `0.333338` and `0.666683`; the kernel's present beat at `0.2173`, `0.4347`, `0.5663`,
-  `0.7832`).
-- **85. The offset between sectors against CPT.** Deliverable: the two sectors' steps written as one operator and its
-  conjugate with CPT applied explicitly; either the offset is the conjugate's own order or it is an added breaking
-  and is named as one. Records so far: `conformance/omega/FRAME_DERIVE1_RESULTS.md` (read-then-travel is the
-  adjoint of travel-then-read to `1e-19`).
 - **86. The excess with no absorptive part.** Deliverable: where the walk's excess gets its imaginary part (the read
   is a damping, so the step is not unitary), stated and checked by switching the damping off. The theorem of
   Nanopoulos and Weinberg requires an absorptive part.
@@ -116,12 +107,6 @@ The earlier text, with every result and status note, is in `archive/2026-12-02/C
   the kernel walk, and Padmanabhan's papers opened and credited. Records so far:
   `conformance/omega/FRAME_DERIVE1_RESULTS.md` (`E = T S` exactly for the final horizon; dark-energy share today
   `(R/l)^2 = 0.6849`).
-- **96. One symmetric step, three debts.** The node grouping `1 + 3 + 3 + 1`, the limiting-speed coefficient and the
-  read placements all point at one change to the kernel's beat. Deliverable: one stake for a step symmetric in the
-  three axes, with the three readings staked together. Records so far: `conformance/omega/BEAT_CYCLE1_RESULTS.md`
-  (threefold screw symmetry, 36 simple nodes in orbits `1 + 3 + 3 + 1` plus 28 more at five speeds, read at
-  `0.333129` and `0.666519`; the six-order beat has non-isolated zeros). The limiting-speed reading stays with
-  campaign 79.
 - **100. The three of colour in a local walk.** Deliverable: a staked search for a local beat with 8 nodes in orbits
   `1 + 3 + 3 + 1` (body-diagonal steps; a Cayley step truncated to a fixed reach, node count priced), or a proof none
   exists at a stated reach; and what in the walk makes one-of-each the only sets seen. Records so far:
@@ -134,8 +119,7 @@ The earlier text, with every result and status note, is in `archive/2026-12-02/C
   `coherence-ratchet` commit `0c4edfb`; a pumped state holds at `0.113705`, pays `7.87 %` per beat, decays as the
   held response predicted to `1.1e-12`, half in 41 beats, last rate `3.567e-3` per beat).
 - **105. DIAL-1 and DIAL-2, a slow handle on the read's placement.** Deliverable: stake E1 at `0.06` (the constant
-  drive at `T = 2048`, its turn derived); the constant drive's curve; the swinging drive's amplitude against strength
-  and cycle count; the bound on unevenness between axes that the neutrality of matter sets, source opened. Records so
+  drive at `T = 2048`, its turn derived); the bound on unevenness between axes that the neutrality of matter sets, source opened. Records so
   far: `conformance/omega/DIAL1_STAKE.md`, `DIAL1_RESULTS.md`, `DIAL2_RESULTS.md` (a one-axis drive moves its frame's
   share by `-2z` and the other two by `+z`, linear in strength `2.0000`; the constant drive turns near strength
   `0.025` and changes sign near `0.05`; a drive of many beats the same on every axis moves shares by `0.00004`).
@@ -186,9 +170,6 @@ The earlier text, with every result and status note, is in `archive/2026-12-02/C
 
 ### The speed of light
 
-- **18. Lorentz covariance with interactions.** Is the frame Lorentz covariant when the walls interact? Deliverable:
-  a covariance test of the interacting walk, bar committed first. Records so far: LORENTZ1 and LORENTZ2 (see
-  campaign 44).
 - **44. LORENTZ2: the term that sets `kappa = 0`.** No member of the photon family on its stable interval gives the
   electron and the photon one limiting speed at one loop; which term the frame's own rules allow does? Deliverable:
   a counterterm the frame allows, or a coupling of the fermion's hop to the record, staked with its `kappa` before
@@ -228,15 +209,6 @@ The earlier text, with every result and status note, is in `archive/2026-12-02/C
   together, and what does J1 read there? Deliverable: the threshold and the boundary at the same point, in one row.
   Records so far: at tan beta 48.9 the join gives `r = 1.6000` with the engine's tau Yukawa `0.5673` and `2.2898`
   with the first run's table.
-- **61. The horizon result is not independent of the horizon.** Deliverable: the lightest neutrino taken from the
-  run's own `N_pred` and iterated to a fixed point, and how far `N_pred` moves per unit of `K`. Records so far:
-  `conformance/omega/FRAME_CHECKS1_RESULTS.md` (`1.8899`, `1.4512`, `0.6367` at tan beta 48.9, 50, 55 with the
-  engine's Yukawa; `2.67516` at `0.535`; no fixed point at `0.467`).
-- **63. One cell, three widths.** Deliverable: one statement of which count is radial, which is area, and what one
-  unit of record occupies; the reading to check against CELL1's definition of the cut is that one Planck length is
-  the step light takes and `2` and `3.25` to `3.71` are sides of the area one unit of record, and one cell's record,
-  occupy. Records so far: `conformance/omega/CELL_WIDTH1_RESULTS.md` (at width `3.53` the horizon ratio is `0.2262`
-  from `1.9286`; no width meets both).
 - **72. The neutrino Yukawa and the Higgs value in the joining relation.** Deliverable: the joining ratio with the
   Yukawa free and with `v` = 174 and 246 GeV, and the band each choice leaves.
 - **74. Whether the heavy states were ever in the bath.** Deliverable: the production of the heavy states computed
@@ -351,12 +323,6 @@ The earlier text, with every result and status note, is in `archive/2026-12-02/C
   dimension 2 to 32; E7 none below 56, E8 none below 248), the cell length (`l = 2 sqrt(k)` with `k = 2.63` to
   `3.45` gives `3.25` to `3.71`; single band `0.4343`), `kappa alpha/pi` at `alpha = 1/105`, the joining constant
   over `n*`, `3 / N^2` in metres, the horizon in light-years and the Hubble radius.
-- **70. The critics' figures, each recomputed from the record.** Deliverable: each figure traced to its line in the
-  record with the convention that produces it, stated on the scientists page beside the number. Records so far: each
-  is a convention (tree-level tau Yukawa against the one run to the unification scale; Standard Model equilibrium
-  mass against the supersymmetric `2.0955` against `2.864`; the threshold through the running against the naive
-  ratio; an earlier solar-splitting fit; a kaon-channel lifetime at low tan beta; the first zero of the Airy
-  function against that of its derivative).
 
 ## Closed, with their records
 
@@ -403,3 +369,11 @@ The earlier text, with every result and status note, is in `archive/2026-12-02/C
 | SPLIT1 | Heavy scalars and the bottom mass | `conformance/unify/SPLIT1_RESULTS.md` |
 | S0 | The scaffold: cells and photons | `engine/kernel/S0_RESULTS.md` |
 | S1 | The scaffold: cells in three axes | `engine/kernel/S1_RESULTS.md` |
+| 11 | The fixed-duration walk and the per-decay normalisation | `conformance/baryo/overshoot1/CONST_TAU_WALK.md` |
+| 18 | Lorentz covariance with interactions | `conformance/unify/LORENTZ1_RESULTS.md`, `LORENTZ2_RESULTS.md`; carried on by campaigns 44 and 79 |
+| 61 | The horizon result closed on the lightest neutrino | `conformance/omega/FRAME_CHECKS1_RESULTS.md` |
+| 63 | One cell, three widths | `conformance/omega/CELL_WIDTH1_RESULTS.md`; `OBJECT.md`, "The frame", item 1 |
+| 70 | The critics' figures, each traced to its convention | `archive/2026-12-02/CAMPAIGNS.md`, section R |
+| 82 | The read among a frame's three axis steps | `conformance/omega/FRAME_THIRDS1_RESULTS.md`, `KERNEL_READ2_RESULTS.md`, `BEAT_CYCLE1_RESULTS.md`, `COLOUR1_RESULTS.md`; the placement rule is campaigns 90 and 107 |
+| 85 | The offset between sectors as the adjoint | `conformance/omega/FRAME_DERIVE1_RESULTS.md` |
+| 96 | One symmetric step, three debts | `conformance/omega/BEAT_CYCLE1_RESULTS.md`; the speed is campaign 79 |

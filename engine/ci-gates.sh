@@ -470,15 +470,17 @@ cargo test -q -p holon-closure --example admit_file --example edit_ledger --exam
 
 # THE KERNEL (engine/SCAFFOLD.md). The shipped engine is a hand-written WebAssembly kernel
 # (engine/kernel/kernel.wasm, committed); the Rust referee writes the pins and the committed
-# binary must meet them bit for bit: S0's gates (cells and photons) and S1's (three axes).
+# binary must meet them bit for bit: S0's gates (cells and photons), S1's (three axes) and
+# S2's (charge and the links, the closure rule).
 # No assembler is needed here: the gate is on the committed bytes. Y3/X3 are browser gates.
 cargo test -q --release -p holon-kernel-ref 2>/dev/null >/dev/null \
   && cargo run -q --release -p holon-kernel-ref --example pin 2>/dev/null >/dev/null \
   && cargo run -q --release -p holon-kernel-ref --example pin3 2>/dev/null >/dev/null \
+  && cargo run -q --release -p holon-kernel-ref --example pin2 2>/dev/null >/dev/null \
   && { _ci_skipped || ! command -v node >/dev/null 2>&1 \
-       || (cd kernel && sha256sum -c --quiet pins3.sha256 >/dev/null 2>&1 && node gate.mjs >/dev/null 2>&1 && node gate3.mjs >/dev/null 2>&1); } \
-  && ok "the kernel: the committed kernel.wasm meets the referee's pins (S0 9 gates, S1 9 gates)" \
-  || no "the kernel: the committed kernel.wasm meets the referee's pins (cd engine/kernel; node gate.mjs; node gate3.mjs)"
+       || (cd kernel && sha256sum -c --quiet pins3.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins2.sha256 >/dev/null 2>&1 && node gate.mjs >/dev/null 2>&1 && node gate3.mjs >/dev/null 2>&1 && node gate2.mjs >/dev/null 2>&1); } \
+  && ok "the kernel: the committed kernel.wasm meets the referee's pins (S0 9 gates, S1 9 gates, S2 8 gates)" \
+  || no "the kernel: the committed kernel.wasm meets the referee's pins (cd engine/kernel; node gate.mjs; node gate3.mjs; node gate2.mjs)"
 
 # holon-scene: the generated world as engine types (issue #3). Exact apportionment, seeded
 # random access, the population and edge section laws on random trees and graphs, the verdict

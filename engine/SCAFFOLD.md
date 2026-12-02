@@ -244,3 +244,22 @@ engine has not derived enters on a DECLARED table and is drawn from it.
 The referee crates, the stakes and their tests, the offline table generators (the exact
 solves), `holonc`, and the gates of §6. The kernel is assembled by a tool, not compiled by
 one.
+
+## 10. The closure rule, and the three residuals the model owes (added 2026-12-01)
+
+**A fifth rule of the tier contract (§4): a transition posts only a closed record.** `coarsen`
+and every read that writes to the ledger return either the record or a refusal
+(`holon-runtime`'s `Refusal`). A record is closed when the motion never splits it: on the
+gauge rungs that is Gauss's law, a colour singlet (`TIERS.md`, the fold row; LINKS-1's exact
+singlets). The kernel gains one gate and one plant at the rung that first has charge (S2): a
+non-closed record offered to the ledger is refused, and a kernel that posts it turns the gate
+red.
+
+**An engine built upward from the cells inherits what the bottom of the model leaves open.**
+Three residuals are open, and each is the stake of a scaffold step:
+
+| residual | measured | the kernel part it drives | step |
+|---|---|---|---|
+| Two limiting speeds on the interacting walk | `κ = −3.063` (split walk), `−4.690` (Cayley arm, no anisotropy); no zero for `ρ` in 1 to 2 (`LORENTZ1_RESULTS.md`) | the fine law in three axes: `step` | S1, staked as LORENTZ2 |
+| The proton decays through the colour triplet | `p → K⁺ ν̄` median `6.6e26` yr at every survivor, `1.4e5` under the bound; the charge rules allow the triplet's reads (`TRIPLET1_RESULTS.md`) | the read rule and the ledger: whether a coloured read leaves a record | S2, staked as TRIPLET-C1 |
+| The couplings do not close across scales without more | `ΔK = 3.06` owed by the heavy states | the table every rung reads its constants from: the running with thresholds | the first declared-to-derived swap |

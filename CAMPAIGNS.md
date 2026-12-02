@@ -731,7 +731,7 @@ charges, the couplings and the third family's masses.
 ### K. The board (2026-12-02)
 
 State: stabrank #207 and #210 merged upstream on 2026-12-01 (seven lower bounds by projection
-monotonicity); #212 open (the V-split class at `qubit_H` m = 6, with a checker upstream can run).
+monotonicity); #212 merged on 2026-12-02 (the V-split class at `qubit_H` m = 6, with its checker).
 Every bound that follows from the board's own cells by tensor products or projection is recorded;
 what remains is work. Each item that posts to the upstream repository goes out on Eric's word.
 

@@ -61,7 +61,8 @@
   (i32.store offset=160 (i32.const 0) (i32.const 0))
   (i32.store offset=60 (i32.const 0) (i32.const 0))
   (i32.store offset=164 (i32.const 0) (i32.const 65536))
-  (i32.store offset=168 (i32.const 0) (i32.const 262144)))
+  (i32.store offset=168 (i32.const 0) (i32.const 262144))
+  (i32.store offset=176 (i32.const 0) (i32.const 0)))
 
 ;; helper: r = min(2 * t3 + extra, 32), the half-width of the box that can be non-zero. The packet after t
 ;; frames lies within 2t half-cells of the centre 32 on each axis; callers take lo = 32 - r, hi = $w3_hi(r).
@@ -191,15 +192,49 @@
 (func $w3_sub2 (param $n i32) (call $w3_sub (i32.const 2) (local.get $n)))
 (func $w3_sub3 (param $n i32) (call $w3_sub (i32.const 3) (local.get $n)))
 
-;; SPEC_S1 section 1: one frame S_1(1) S_2(1) S_3(2) S_2(1) S_1(1), then t3 <- t3 + 1.
+;; SPEC_S1 section 1 (cycle3 = 0): one frame S_1(1) S_2(1) S_3(2) S_2(1) S_1(1), then t3 <- t3 + 1.
+;; SPEC_S1P section 1 (cycle3 = 1): the order of the axes by r = t3 mod 3, read before the frame:
+;; r = 0 as above; r = 1: S_2(1) S_3(1) S_1(2) S_3(1) S_2(1); r = 2: S_3(1) S_1(1) S_2(2) S_1(1) S_3(1).
 (func $w3_step
-  (call $w3_sub1 (i32.const 1))
-  (call $w3_sub2 (i32.const 1))
-  (call $w3_sub3 (i32.const 2))
-  (call $w3_sub2 (i32.const 1))
-  (call $w3_sub1 (i32.const 1))
+  (local $r i32)
+  (local.set $r (i32.const 0))
+  (if (i32.load offset=176 (i32.const 0))
+    (then (local.set $r (i32.wrap_i64 (i64.rem_u (i64.load offset=128 (i32.const 0)) (i64.const 3))))))
+  (if (i32.eq (local.get $r) (i32.const 0))
+    (then
+      (call $w3_sub1 (i32.const 1))
+      (call $w3_sub2 (i32.const 1))
+      (call $w3_sub3 (i32.const 2))
+      (call $w3_sub2 (i32.const 1))
+      (call $w3_sub1 (i32.const 1))))
+  (if (i32.eq (local.get $r) (i32.const 1))
+    (then
+      (call $w3_sub2 (i32.const 1))
+      (call $w3_sub3 (i32.const 1))
+      (call $w3_sub1 (i32.const 2))
+      (call $w3_sub3 (i32.const 1))
+      (call $w3_sub2 (i32.const 1))))
+  (if (i32.eq (local.get $r) (i32.const 2))
+    (then
+      (call $w3_sub3 (i32.const 1))
+      (call $w3_sub1 (i32.const 1))
+      (call $w3_sub2 (i32.const 2))
+      (call $w3_sub1 (i32.const 1))
+      (call $w3_sub3 (i32.const 1))))
   (i64.store offset=128 (i32.const 0)
     (i64.add (i64.load offset=128 (i32.const 0)) (i64.const 1))))
+
+;; SPEC_S1P section 1: cycle3 may be set only before the first frame: t3 = 0, state3 = 0, on in {0, 1}.
+(func $w3_cycle (export "w3_cycle") (param $on i32) (result i32)
+  (if (i32.and
+        (i32.and
+          (i64.eqz (i64.load offset=128 (i32.const 0)))
+          (i32.eqz (i32.load offset=136 (i32.const 0))))
+        (i32.lt_u (local.get $on) (i32.const 2)))
+    (then
+      (i32.store offset=176 (i32.const 0) (local.get $on))
+      (return (i32.const 1))))
+  (i32.const 0))
 
 ;; SPEC_S1 section 1 totals: norm3 = sum rho, left to right over the site index from 0.0.
 (func $w3_norm_fine (result f64)

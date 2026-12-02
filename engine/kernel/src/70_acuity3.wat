@@ -1,6 +1,6 @@
 ;; 70_acuity3.wat -- SPEC_S1 section 4: acuity for the 3-axis tier, and its marks.
 ;; Uses $L3 $N3 $C3 $CELLS3 $BANK3 $MARKS3 (00_memory), $w3_step $w3_norm_fine $w3_m2_fine
-;; $w3_reach_fine $w3_copy $w3_zero (60_walk3), $V3_BITS (61_table3), S0's $LEDGER and ledger_count.
+;; $w3_reach_fine $w3_copy $w3_zero (60_walk3), $V3_BITS (61_table3), $V3P_BITS (62_table3p), S0's $LEDGER and ledger_count.
 ;; Header: t3 i64 @128, state3 i32 @136, bank_t3 i64 @144, cpp3 f64 @152, mark_count3 i32 @160,
 ;; budget_marks3 i32 @164, budget_work3 i32 @168; ledger_count i32 @60.
 
@@ -60,7 +60,7 @@
     (then (call $w3_norm_fine))
     (else (f64.const 1))))
 
-;; coarse m2 = (4.0 * V) * (f64(t3) * f64(t3)), the same for every axis
+;; coarse m2 = (4.0 * V), or VP when cycle3 = 1 (SPEC_S1P section 2) * (f64(t3) * f64(t3)), the same for every axis
 (func $w3_m2 (export "w3_m2") (param $axis i32) (result f64)
   (local $tf f64)
   (if (result f64) (i32.eqz (i32.load offset=136 (i32.const 0)))
@@ -68,7 +68,10 @@
     (else
       (local.set $tf (f64.convert_i64_u (i64.load offset=128 (i32.const 0))))
       (f64.mul
-        (f64.mul (f64.const 4.0) (f64.reinterpret_i64 (global.get $V3_BITS)))
+        (f64.mul (f64.const 4.0)
+          (f64.reinterpret_i64
+            (select (global.get $V3P_BITS) (global.get $V3_BITS)
+              (i32.eq (i32.load offset=176 (i32.const 0)) (i32.const 1)))))
         (f64.mul (local.get $tf) (local.get $tf))))))
 
 (func $w3_reach (export "w3_reach") (result i32)

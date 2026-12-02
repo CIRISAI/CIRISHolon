@@ -415,7 +415,7 @@ Written and committed with `kernel/SPEC_S4.md` ALONE, before any S4 fragment, re
 
 | plant | red |
 |---|---|
-| `dt` never refined (the envelope skipped) | A3 (transitions past 56); also A1, A5; A4 may |
+| `dt` never refined (the envelope skipped) | A3 (transitions past 56); also A1, A5, A7; A4 may |
 | the minimum image rounded by `f64.nearest` (ties to even) | A1; A3 may move (the 1,184 tied pairs at frame 0 feel `U′(20) ≈ 2e-9`) |
 | `exp_k` without the `C5` term | A2; also A1; A3 may |
 | the slope written `(g00·e0)/h + (g01·e1)/h` | A1; A3 may |
@@ -436,3 +436,5 @@ Written and committed with `kernel/SPEC_S4.md` ALONE, before any S4 fragment, re
 **`Ring` against `Bits` (§8's open item) stays open, and S4 says why.** On this carrier the comparison cannot separate them: at the first step every holon is one atom, so every candidate has the same read and the same work, `Bits`' order falls through its equal products to the distance tie-break (`holon-draw/src/alloc.rs:125-130`) and selects `Ring`'s set at every budget. The two have already been read on this lattice in Rust (SELECT-1 SEL-3: box `0.3085` against bits `0.3251` mean rms) and on a heterogeneous one (SELECT-1 HETERO: bits `2.0×` lower rms at 6 of 6 budgets). The item moves to S5, whose composites (water of three atoms beside lone ions) differ in work.
 
 **Before the freeze (2026-12-02).** Two adversarial reviews, the second of the revision. The first found that `Sim` refines its timestep and the draft did not; the contract now carries the refinement. A0's referee half was run before the freeze, because the stake's premise rests on it: `acuity_b` at HEAD reprints the 10-bohr block of `acuity_b.log` digit for digit (`work.acuity +8.048375e-3 Ha`, pairs fine 974848 skipped 3153920, transitions 56, `T` full 6086.16 K framed 1415.01 K). Branch (b) is not needed. No kernel code, mirror or pin existed when this was written.
+
+**Amendment, after the plants' first run (2026-12-02).** What had been seen: 14 of 15 plants turned their named gate red with nothing outside their lists; `dt` never refined turned A3 red as named (fine pairs 994,578 against 974,848) and also A7, which its list did not hold. The cause is in the plant's dynamics, not in a gate: at the unrefined step a pair binds across the frame's face, and a row born at `$a_close` keeps its members' separate coarse flags until the next `$a_refresh` hands the composite up whole (frame 43, row of atoms 39 and 59, flags 1 and 0). A7 is added to that plant's list. No gate, tolerance or kernel line changed. The certified scripts never bind a pair across the face; a row born across it is S5's to stake, where molecules form.

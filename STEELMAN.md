@@ -99,8 +99,10 @@ walk's own is kept only by paying for it each beat.
 - **A fractional charge in the open.** A free particle of one colour, or a charge off a third
   while space is measured alike in its directions, ends the reading of charge and colour.
 - **The neutrino.** The two neutral words are one moment of the walk, so the neutrino is its own
-  antiparticle. An inverted ordering, a sum above `62.1` meV, or a neutrino shown to differ from
-  its antiparticle ends the join.
+  antiparticle. An inverted ordering, a measured sum outside `60.6` to `62.1` meV, an upper
+  bound below `60.6` meV in two independent combinations of data, or a neutrino shown to differ
+  from its antiparticle ends the join. Of three published bounds one, `59.2` meV, is below the
+  range today and two, `64.2` and `65.4` meV, are above it.
 - **Dark energy that changes.** The frame has `w = -1`. An evolving `w` established in two
   independent combinations ends it.
 - **The first heat.** The heavy states must be made from a late start below the temperature a

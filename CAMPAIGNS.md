@@ -171,8 +171,9 @@ The sources are opened in
   configurations rejected along the way counted.
 - **97. The double-beta mass as a prediction.** The angles and the experiments' reaches are opened
   (`conformance/sources/SOURCES2.md`): the band is `0.065` to `5.32` meV, under every baseline reach and inside the most
-  favourable end of nEXO (`4.7` meV) and the larger CUPID (`4.4` meV). Deliverable: the range recomputed in the engine
-  on NuFIT 6.1, and the lead's ruling on adding it to the predictions.
+  favourable end of nEXO (`4.7` meV) and the larger CUPID (`4.4` meV). It is listed as prediction 16, derived from
+  prediction 1 and not counted as independent, when the engine's recompute on NuFIT 6.1 is in. Deliverable: that
+  recompute, staked first (DBETA-1), with the ender stated: a decay seen at a mass above the band's top.
 
 ### The speed of light
 

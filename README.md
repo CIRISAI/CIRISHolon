@@ -58,7 +58,9 @@ convergent finding and credited by name (`PRIOR_ART.md`).
 `standard/` defines how a holon is declared: what it stands on, which views it offers, to
 which consumer, at what budget, on what certificate. The compiler `standard/tools/holonc.py`
 answers `holds`, `pending` or `fails` for each declaration, and the register is
-`standard/HOLONS.md`. The format is version 0 and is governed with the CIRIS Constitution.
+`standard/HOLONS.md`. The format is version 0 and not frozen. The CIRIS Constitution carries
+its claims provisionally as one family, `holon:claim`, and says nothing about what a
+declaration is about.
 
 ### 6. Exact instruments, contributed upstream
 

@@ -11,6 +11,13 @@ members of Section 4.8, and the changes made in answer to the third review itsel
 Section 9 records the first reading of the sessions
 that own the CEG and the kernel; nothing in it is agreed. Nothing should pin to this version.*
 
+*Updated 2026-12-02, after the project's public announcement (Section 12). The register is
+now 66 declarations; the frame has three of them and three of the nine generated claim
+payloads. The format has not changed since the Constitution last vendored it (`93dea913`): the
+schema, the vocabulary, the register, the vectors and the compiler are byte-identical, and
+only this document differs. Still version 0, still NOT
+FROZEN, still submitted nowhere; the changes of this date are not reviewed.*
+
 ## Abstract
 
 A holon is a thing that is a whole and a part: it has its own state, and it is read by
@@ -415,9 +422,9 @@ rung the engine draws that no declaration carries is itself a refusal.
 not written while any declaration is refused. It lists each declaration's sha256, so an
 edit to a declaration shows in the generated file.
 
-This version declares 60 holons, each of which already exists somewhere in the record:
+This version declares 66 holons, each of which already exists somewhere in the record:
 
-- **the 13 rungs of the scale ladder.** Name, unit, status label, band, cuts and marks are
+- **the 16 rungs of the scale ladder.** Name, unit, status label, band, cuts and marks are
   taken from the engine's own dump. The carrier, the step, the relation to the rung below,
   the sources and the parts were written by hand from the code, with the file each
   relation rests on cited as its basis. Two say what they picture (`depicts`), because the
@@ -468,8 +475,8 @@ This is a register of what the record says, checked for quotation. It is not a
 re-certification of any row, and a `recorded` row is not a weaker tier: it is a row this
 format cannot yet check.
 
-Of the ladder's 12 boundaries, as declared: none is a `function`, 9 are `shared_edge`, and
-3 are `context`, each with what is owed written beside it. One comes near a function: the
+Of the ladder's 15 boundaries, as declared: none is a `function`, 11 are `shared_edge`,
+3 are `context` and 1 is a `theory_change`, each with what is owed written beside it. One comes near a function: the
 Local Group's Milky Way is the first 1300 points of the generator the Milky Way rung draws
 3800 of, but the rest of that rung is its own, so the rung as a whole is not. No rung
 carries a certificate. The relations other than the engine's own dump are a reading of
@@ -562,7 +569,9 @@ one payload per certificate and per price of a declaration that holds, with the 
 the declaration, of each evidence file, of the engine where there is one, and of the
 compiler and vocabulary that ran. Numbers are decimal fractions as [exponent, mantissa].
 They are not rows: nothing is encoded or signed, and there is no signer. Today there are
-seven: the six of the first writing, and the order coefficient's floor from `cosmos.frame`.
+nine: the six of the first writing, and three from the frame: the order coefficient's floor
+(`cosmos.frame`), the walk's coefficient bound (`cosmos.frame_walk`) and the joining ratio's
+bound (`cosmos.frame_join`).
 
 **What the kernel does and does not do.** The kernel crate never sees bytes, hashes, files
 or a clock, and will not run this compiler. The `set` checks above are the part shaped like
@@ -571,6 +580,19 @@ its work (what a set of rows concludes); nothing is planned there.
 **Owed before any row is signed:** every `{ path }` source and basis by digest, not only
 certificate evidence; a registered family with its polarity, emitter rule, payload rule and
 a sample with breaks; one stable signing identity; and the `set` rule stated in a model.
+
+*Updated 2026-12-02.* The Constitution session's reading after the announcement, as relayed
+and not a ruling. Its mesh roll tag `v1.0-rc23-pre12` carries `holon:claim` as it stands: one
+family, registration provisional (CC 3.1.7 R2(a)), `spec` naming `ciris/holon-decl/0`, the
+declaration an unsigned blob named by its SHA-256. A frozen format is not required while the
+registration is provisional. It becomes required to make the registration full, and then
+three things are owed from here: the frozen `spec` string, the vocabulary at that version,
+and conformance rows that pass under it. No signer is needed from this repository for
+anything the Constitution does: a claim is signed by whoever asserts it, under their own
+key. The Constitution states nothing about what a declaration is about and makes no claim
+for or against any result declared here; a claim row says that a signer ran these checks
+over these digests, and no more. RATCHET holds no declaration and consumes none; it pins
+this repository by commit and will not cite version 0 as a standard while it is unfrozen.
 
 ## 10. What is not claimed, and what is weak
 
@@ -665,3 +687,28 @@ a sample with breaks; one stable signing identity; and the `set` rule stated in 
   `bound` and evidence that must be a file or a gate.
 - **OPM (ISO 19450)**: in-zooming, refining a thing into its parts while it stays one
   thing. The nearest existing modelling notion to whole-and-part. Referenced only.
+
+## 12. After the announcement (2026-12-02)
+
+On 2026-12-02 the project published the frame as a contribution to the search for a grand
+unified theory (`docs/frame/index.html`; `README.md`). Three declarations in the register
+are the frame's: `cosmos.frame`, `cosmos.frame_walk` and `cosmos.frame_join`. What their
+answers mean has not changed with publication, and is stated here because a reader now
+arrives from the public pages.
+
+- `holds` means the compiler's checks passed for that declaration: the vocabularies are
+  closed, the cited files exist with the cited content, the stated bound is the one in the
+  evidence. It does not mean the evidence supports the claim (Section 8), and it does not
+  mean the claim is true of the world.
+- The frame's three claim payloads carry a floor and two bounds from staked runs. The
+  joining ratio's bound is a factor of two, and the run's input uncertainty is wider than
+  that band; the declaration records the band, not its strength.
+- The open questions the public pages list (the speed of light on a fixed grid, the
+  temperature at the origin of matter, the horizon run's dependence on the measured
+  horizon, and the rest: `CAMPAIGNS.md`, campaigns 44 and 55 to 69) are not expressed in
+  version 0. A declaration has a regime and a list of what is not claimed; it has no member
+  for "a necessary test this holon currently fails". That is a gap in the format, named here
+  and not filled.
+- Nothing is signed. No row exists. Freezing the format, making the registration full and
+  submitting this document anywhere are decisions for Eric Moore.
+

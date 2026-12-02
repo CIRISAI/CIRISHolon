@@ -270,7 +270,12 @@ fn runs_dir() -> std::path::PathBuf {
     d
 }
 
+thread_local! {
+    static CAY_PREFIX: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
 fn piece(name: &str, body: impl FnOnce() -> String) {
+    let name = if CAY_PREFIX.with(|c| c.get()) { format!("cay_{name}") } else { name.to_string() };
     let p = runs_dir().join(format!("{name}.txt"));
     if p.exists() {
         eprintln!("skip {name}: file exists");
@@ -292,7 +297,15 @@ fn production_piece() {
         if t0.elapsed().as_secs_f64() > std::env::var("LORENTZ1_BUDGET").ok().and_then(|v| v.parse().ok()).unwrap_or(420.0) {
             break;
         }
-        run_piece(spec);
+        if let Some(rest) = spec.strip_prefix("cay-") {
+            set_walk(Walk::Cayley);
+            CAY_PREFIX.with(|c| c.set(true));
+            run_piece(rest);
+            CAY_PREFIX.with(|c| c.set(false));
+            set_walk(Walk::Split);
+        } else {
+            run_piece(spec);
+        }
     }
 }
 
@@ -385,7 +398,7 @@ fn read_vals(rho: f64) -> std::collections::BTreeMap<(String, u32, u64), f64> {
         let Ok(t) = std::fs::read_to_string(&p) else { continue };
         let l = t.lines().next().unwrap_or("");
         let f: Vec<&str> = l.split_whitespace().collect();
-        if f.len() < 6 || (f[0] != "A" && f[0] != "B") {
+        if f.len() < 6 || (f[0] != "A" && f[0] != "B") || p.file_name().unwrap().to_string_lossy().starts_with("cay_") {
             continue;
         }
         let get = |k: &str| f.iter().find(|x| x.starts_with(k)).map(|x| x[k.len()..].to_string());
@@ -441,4 +454,142 @@ fn analyse_runs() {
         std::fs::write(runs_dir().join(format!("SUMMARY_rho{rho}.txt")), &s).unwrap();
         println!("{s}");
     }
+}
+
+#[test]
+fn the_cayley_step_is_unitary_with_eight_omega_zero_nodes_and_obeys_the_ward_identity_exactly() {
+    set_walk(Walk::Cayley);
+    for k in k_samples() {
+        let u = frame(k);
+        let uu = u.adj().mul(u);
+        assert!((uu.m[0][0].re - 1.0).abs() < 1e-13 && uu.m[0][1].norm2() < 1e-26);
+        for q in [[0.3, -0.7, 1.1], [2.9, 0.4, -3.0]] {
+            assert!(ward_residual(q, k, true, None) < 1e-14, "Cayley Ward at {q:?}");
+        }
+    }
+    // every zone corner is omega = 0 (the split walk has four at omega = pi)
+    for n in 0..8 {
+        let k = [PI * (n & 1) as f64, PI * ((n >> 1) & 1) as f64, PI * ((n >> 2) & 1) as f64];
+        assert!(omega(k) < 1e-12, "corner {n}");
+    }
+    set_walk(Walk::Split);
+}
+
+#[test]
+fn the_cayley_polarisation_is_transverse_and_not_zero() {
+    set_walk(Walk::Cayley);
+    let o = Opts::default();
+    let zb = z_b(0, 1, 0.4, &o, 1e-6);
+    let zl = pi_long(1, 0.4, &o, 1e-6);
+    let ze = z_e(0, 0.4, &o, 1e-6);
+    eprintln!("cayley q=0.4: ZE {ze:.6e} ZB {zb:.6e} longitudinal {zl:.3e}");
+    set_walk(Walk::Split);
+    assert!(zb.abs() > 1e-4 && ze.abs() > 1e-4, "no cancellation between nodes: every corner is omega = 0");
+    assert!(zl.abs() < 1e-2 * zb.abs(), "transversality");
+}
+
+/// The Cayley arm: delta_f from the self-energy pieces (`cay_A`, `cay_B`) and delta_gamma from the polarisation pieces
+/// (`cay_one_*`), extrapolated to zero scale; writes `SUMMARY_cayley.txt`.
+#[test]
+#[ignore]
+fn analyse_cayley() {
+    let four_pi2 = 4.0 * PI * PI;
+    let mut a: std::collections::BTreeMap<u64, f64> = Default::default();
+    let mut b: std::collections::BTreeMap<(u32, u64), f64> = Default::default();
+    let mut ze: std::collections::BTreeMap<(u32, u64), f64> = Default::default();
+    let mut zb: std::collections::BTreeMap<(u32, u64), f64> = Default::default();
+    for e in std::fs::read_dir(runs_dir()).unwrap() {
+        let p = e.unwrap().path();
+        if !p.file_name().unwrap().to_string_lossy().starts_with("cay_") {
+            continue;
+        }
+        let t = std::fs::read_to_string(&p).unwrap();
+        let f: Vec<&str> = t.lines().next().unwrap_or("").split_whitespace().collect();
+        let get = |k: &str| f.iter().find(|x| x.starts_with(k)).map(|x| x[k.len()..].to_string());
+        if f.is_empty() {
+            continue;
+        }
+        match f[0] {
+            "A" | "B" if get("mu=").is_some() => {
+                let (j, mu, v) = (get("j=").unwrap().parse::<u32>().unwrap(), get("mu=").unwrap().parse::<f64>().unwrap(), get("value=").unwrap().parse::<f64>().unwrap());
+                let key = (mu * 1e6).round() as u64;
+                if f[0] == "A" { a.insert(key, v); } else { b.insert((j, key), v); }
+            }
+            "E" | "B_" => {}
+            _ => {}
+        }
+        if f[0] == "E" || (f[0] == "B" && get("q=").is_some()) {
+            let (j, aa, q, z) = (get("j=").unwrap().parse::<u32>().unwrap(), get("a=").unwrap().parse::<u32>().unwrap(), get("q=").unwrap().parse::<f64>().unwrap(), get("Z=").unwrap().parse::<f64>().unwrap());
+            let key = (q * 1e6).round() as u64;
+            if f[0] == "E" { ze.insert((j, key), z); } else { zb.insert((3 - j - aa, key), z); }
+        }
+    }
+    let mut s = String::from("Cayley arm\n");
+    let mus: Vec<u64> = a.keys().cloned().collect();
+    let b4: [fn(f64) -> f64; 4] = [|_| 1.0, |x| x, |x| x * x.ln(), |x| x * x];
+    let b3: [fn(f64) -> f64; 3] = [|_| 1.0, |x| x, |x| x * x.ln()];
+    let (mut df4, mut df3, mut n) = (0.0, 0.0, 0);
+    for j in 0..3u32 {
+        let pts: Vec<(f64, f64)> = mus.iter().filter_map(|&u| Some((u as f64 * 1e-6, a.get(&u)? - b.get(&(j, u))?))).collect();
+        if pts.len() < 3 { continue; }
+        let (xs, ys): (Vec<f64>, Vec<f64>) = pts.iter().cloned().unzip();
+        s += &format!("delta_f,{j}(mu): {}\n", pts.iter().map(|p| format!("{:.4}:{:.7}", p.0, p.1)).collect::<Vec<_>>().join("  "));
+        let d3 = fit(&xs, &ys, &b3)[0];
+        let d4 = if pts.len() >= 4 { fit(&xs, &ys, &b4)[0] } else { d3 };
+        s += &format!("  mu->0: 3-term {d3:.7} 4-term {d4:.7}\n");
+        df3 += d3; df4 += d4; n += 1;
+    }
+    let qs: Vec<u64> = ze.keys().map(|k| k.1).collect::<std::collections::BTreeSet<_>>().into_iter().collect();
+    let mut dq = vec![];
+    for &u in &qs {
+        let me: Vec<f64> = (0..3u32).filter_map(|j| ze.get(&(j, u)).cloned()).collect();
+        let mb: Vec<f64> = (0..3u32).filter_map(|c| zb.get(&(c, u)).cloned()).collect();
+        if me.len() == 3 && mb.len() == 3 {
+            let (e, bb) = (me.iter().sum::<f64>() / 3.0, mb.iter().sum::<f64>() / 3.0);
+            s += &format!("q {:.3}: ZE {:?} ZB {:?}  mean ZE - mean ZB = {:.7}\n", u as f64 * 1e-6, me, mb, e - bb);
+            dq.push((u as f64 * 1e-6, e - bb));
+        }
+    }
+    let mut dg = f64::NAN;
+    if dq.len() >= 3 {
+        let (xs, ys): (Vec<f64>, Vec<f64>) = dq.iter().cloned().unzip();
+        let bq: [fn(f64) -> f64; 3] = [|_| 1.0, |x| x * x, |x| x * x * x.ln()];
+        dg = 0.5 * fit(&xs, &ys, &bq)[0];
+        s += &format!("delta_gamma = (ZE - ZB)/2 at q -> 0: {dg:.7} (fit 1, q^2, q^2 ln q)\n");
+    }
+    if n == 3 {
+        let (f4, f3) = (df4 / 3.0, df3 / 3.0);
+        s += &format!("axis-averaged delta_f = {f4:.7} (3-term {f3:.7}); kappa_f = {:.4}; kappa_gamma = {:.4}; kappa = kappa_gamma - kappa_f = {:.4}\n", four_pi2 * f4, four_pi2 * dg, four_pi2 * (dg - f4));
+    }
+    std::fs::write(runs_dir().join("SUMMARY_cayley.txt"), &s).unwrap();
+    println!("{s}");
+}
+
+/// The rho scan of the photon family at mu = 0.05: delta_f(rho) axis-averaged, and the same shifted by the rho = 1
+/// extrapolation offset (delta_f(0) - delta_f(0.05) at rho = 1); kappa(rho) = -4 pi^2 delta_f(rho) (delta_gamma = 0 for the split walk).
+#[test]
+#[ignore]
+fn analyse_scan() {
+    let four_pi2 = 4.0 * PI * PI;
+    let m1 = read_vals(1.0);
+    let at = |m: &std::collections::BTreeMap<(String, u32, u64), f64>| -> Option<f64> {
+        let a = m.get(&("A".into(), 0, 50000))?;
+        let mut s = 0.0;
+        for j in 0..3 {
+            s += a - m.get(&("B".into(), j, 50000))?;
+        }
+        Some(s / 3.0)
+    };
+    let base = at(&m1).unwrap();
+    let off = 0.0775832 - base; // the rho = 1 mu -> 0 axis average (analyse_runs, 4-term fit) minus its mu = 0.05 value
+    let mut s = format!("rho scan at mu = 0.05 (axis average of A - B_j), offset to mu -> 0 from rho = 1: {off:.6}\n");
+    for rho in [1.0, 1.25, 1.5, 1.75, 2.0] {
+        let m = read_vals(rho);
+        match at(&m) {
+            Some(d) => s += &format!("rho {rho}: delta_f(0.05) {d:.6}  est delta_f(0) {:.6}  kappa {:.3}\n", d + off, -four_pi2 * (d + off)),
+            None => s += &format!("rho {rho}: incomplete\n"),
+        }
+    }
+    std::fs::write(runs_dir().join("SUMMARY_scan.txt"), &s).unwrap();
+    println!("{s}");
 }

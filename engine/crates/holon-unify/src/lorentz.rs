@@ -140,6 +140,64 @@ impl M2 {
 // The walk
 // ---------------------------------------------------------------------------------------------------------------------
 
+/// The one-frame step: the palindromic split `A B C B A` of the record, or the axis-symmetric Cayley step of GENERATIONS1,
+/// `U = (1 - i X)/(1 + i X)`, `X = h.sigma/2`, `h = (sin k1, sin k2, sin k3)` (single-cell hops on every axis, all eight zone
+/// corners are `omega = 0` nodes).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Walk {
+    Split,
+    Cayley,
+}
+
+thread_local! {
+    static WALK: std::cell::Cell<Walk> = const { std::cell::Cell::new(Walk::Split) };
+}
+
+/// Selects the walk for the calling thread (default `Walk::Split`).
+pub fn set_walk(w: Walk) {
+    WALK.with(|c| c.set(w));
+}
+
+fn walk() -> Walk {
+    WALK.with(|c| c.get())
+}
+
+fn cay_x(k: [f64; 3]) -> M2 {
+    let mut x = M2::ZERO;
+    for a in 0..3 {
+        x = x.add(M2::sigma(a).sc(C::new(0.5 * k[a].sin(), 0.0)));
+    }
+    x
+}
+
+/// `G = (1 + iX)^{-1} = (1 - iX)/(1 + |h|^2/4)`; `U = -1 + 2 G`.
+fn cay_g(k: [f64; 3]) -> M2 {
+    let hh = (k[0].sin().powi(2) + k[1].sin().powi(2) + k[2].sin().powi(2)) / 4.0;
+    M2::id().sub(cay_x(k).sc(C::I)).sc(C::new(1.0 / (1.0 + hh), 0.0))
+}
+
+fn cay_u(k: [f64; 3]) -> M2 {
+    cay_g(k).sc(C::new(2.0, 0.0)).sub(M2::id())
+}
+
+/// Second-order terms of `U = -1 + 2 G` for the link `A_a` and the pair of modes `(+q, -q)` at unit correlator: the same-hop term
+/// `-2 G (i X''/2 * 2) G` (weight 1 per pair when `pair`, weight 1/2 per equal-time correlator otherwise) and the chain
+/// `2 G i V G' i V G` through the intermediate momentum `k + q` (both orderings `+-q` when `pair`).
+fn cay_contact(a: usize, q: [f64; 3], k: [f64; 3], pair: bool) -> M2 {
+    let g0 = cay_g(k);
+    let xpp = M2::sigma(a).sc(C::new(-0.5 * k[a].sin(), 0.0)); // X'' = -sigma_a sin(k_a)/2
+    let wsame = if pair { 1.0 } else { 0.5 };
+    let mut tot = g0.mul(xpp).mul(g0).sc(C::new(0.0, -2.0 * wsame));
+    let sgs: &[f64] = if pair { &[1.0, -1.0] } else { &[1.0] };
+    for &sg in sgs {
+        let kq = [k[0] + sg * q[0], k[1] + sg * q[1], k[2] + sg * q[2]];
+        let vx = M2::sigma(a).sc(C::new(-0.5 * (k[a] + 0.5 * sg * q[a]).cos(), 0.0)); // delta1 X = -(sigma_a/2) cos(mid)
+        let chain = g0.mul(vx).mul(cay_g(kq)).mul(vx).mul(g0).sc(C::new(-2.0, 0.0)); // 2 G (iVx) G' (iVx) G
+        tot = tot.add(chain);
+    }
+    tot
+}
+
 /// Axis of each sub-step of `A B C B A`, left to right (the product is applied right to left).
 const AX: [usize; 5] = [0, 1, 2, 1, 0];
 /// Hop length of each sub-step, in cells.
@@ -172,6 +230,9 @@ fn comps(k: [f64; 3]) -> [f64; 5] {
 
 /// The frame operator `U(k)`.
 pub fn frame(k: [f64; 3]) -> M2 {
+    if walk() == Walk::Cayley {
+        return cay_u(k);
+    }
     prod(comps(k), [0; 5])
 }
 
@@ -182,6 +243,10 @@ pub fn omega(k: [f64; 3]) -> f64 {
 }
 
 fn vs(k: [f64; 3]) -> ([f64; 3], f64) {
+    if walk() == Walk::Cayley {
+        let hh = (k[0].sin().powi(2) + k[1].sin().powi(2) + k[2].sin().powi(2)) / 4.0;
+        return ([k[0].sin() / (1.0 + hh), k[1].sin() / (1.0 + hh), k[2].sin() / (1.0 + hh)], (1.0 - hh) / (1.0 + hh));
+    }
     let (c, sn) = ([k[0].cos(), k[1].cos(), k[2].cos()], [k[0].sin(), k[1].sin(), k[2].sin()]);
     ([sn[0] * c[1] * c[2], sn[1] * c[2], sn[2]], c[0] * c[1] * c[2])
 }
@@ -270,6 +335,11 @@ pub fn vertex_spatial(a: usize, q: [f64; 3], k: [f64; 3]) -> M2 {
 
 /// As `vertex_spatial`, with one sub-step's insertion dropped (a plant: the broken gauge vertex).
 pub fn vertex_spatial_opt(a: usize, q: [f64; 3], k: [f64; 3], drop: Option<usize>) -> M2 {
+    if walk() == Walk::Cayley {
+        // V = -D, D = -2 G(k+q) i (sigma_a/2) cos(k_a + q_a/2) G(k)  (first-order term of U = -1 + 2 G)
+        let d = cay_g(add3(k, q)).mul(M2::sigma(a)).mul(cay_g(k)).sc(C::new(0.0, -(k[a] + 0.5 * q[a]).cos()));
+        return d.sc(C::new(-1.0, 0.0));
+    }
     let mut tot = M2::ZERO;
     let kq = add3(k, q);
     for s in 0..5 {
@@ -294,6 +364,9 @@ pub fn vertex_phi(k: [f64; 3]) -> M2 {
 
 /// Contact (second order, net transfer zero, one pair of modes `+q`, `-q`, unit amplitude) of the link `A_a`.
 fn contact_spatial_pair(a: usize, q: [f64; 3], k: [f64; 3]) -> M2 {
+    if walk() == Walk::Cayley {
+        return cay_contact(a, q, k, true);
+    }
     let mut tot = M2::ZERO;
     let slots: Vec<usize> = (0..5).filter(|&s| AX[s] == a).collect();
     for &s in &slots {
@@ -645,6 +718,13 @@ fn sigma_loop(z: f64, p: [f64; 3], rho: f64, closing: Closing, l: [f64; 3]) -> M
 fn sigma_contact(p: [f64; 3], rho: f64, l: [f64; 3]) -> M2 {
     let w = photon_omega(rho, l);
     let d0 = 0.25 / (w / 2.0).sin();
+    if walk() == Walk::Cayley {
+        let mut t = frame(p).sc(C::new(0.5, 0.0));
+        for a in 0..3 {
+            t = t.add(cay_contact(a, l, p, false));
+        }
+        return t.sc(C::new(d0, 0.0));
+    }
     // scalar potential +1/2 U(p); same-slot link terms -U(p): together -1/2 U(p)
     let mut tot = frame(p).sc(C::new(-0.5, 0.0));
     for a in 0..2 {
@@ -770,7 +850,7 @@ pub fn fit(xs: &[f64], ys: &[f64], basis: &[fn(f64) -> f64]) -> Vec<f64> {
 /// The link variable (the Peierls phase of a hop) shifts by `chi(x + l) - chi(x)` under a gauge transformation, so the
 /// Ward identity of the vertices of this module is `sum_a qhat_a (-V_a) = U(k+q) - U(k)` exactly.
 pub fn qhat(a: usize, q: f64) -> f64 {
-    let l = if a == 2 { 1.0 } else { 0.5 };
+    let l = if a == 2 || walk() == Walk::Cayley { 1.0 } else { 0.5 };
     2.0 / l * (l * q / 2.0).sin()
 }
 

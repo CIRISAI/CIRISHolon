@@ -143,3 +143,11 @@ fault is fixed and the scripts rerun, recorded as a finding of the tier.
 
 **What this tier is not.** It carries flavour on the walk's momentum modes; the spinor of S1 is not
 coupled to it. The two beat bits and the parity rule are not in it (campaign 90).
+
+**Amendment, before the gate's and the plants' first run (2026-12-02).** What had been seen: the
+referee's own summary and a twelve-row comparison of the kernel with the referee on the word
+scripts (all equal); no gate and no plant had run. The plant "the bank not restored" is inert as
+worded: a coarse tier does not touch FLAV1R, so the state left in place equals the bank and the
+replay gives the same digest. It is replaced by "the bank never filled (the coarsening does not
+copy FLAV1R to BANK1R)", which makes the refine restore zeros: R5 red, R1 red. The table's digest
+(`pins1r.sha256`) is written by `sha256sum` over `src/a1_table1r.wat` and `pins1r.json` at assembly.

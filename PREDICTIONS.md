@@ -54,11 +54,11 @@ Records: `conformance/unify/CHARGES1_RESULTS.md`, `conformance/baryo/overshoot1/
 
 ## In the laboratory
 
-**9. The law of step order.** Take any system that is read in steps. Do the read first and
+**9. The law of step order.** Take the frame's two-sector walk, read in steps. Do the read first and
 the travel second, then the other way round. The two results differ by the change in the
 read's strength from one step to the next, times how sensitive the result is to the read's
-rate. When the read's strength is constant, the two results are exactly equal. A quantum
-processor with a tunable measurement strength tests this directly.
+rate. When the read's strength is constant, the two results are exactly equal. Shown for this model only (campaign 67). A quantum
+processor running the model with a tunable measurement strength tests it directly.
 Record: `conformance/baryo/overshoot1/CONST_TAU_WALK.md`.
 
 **10. Matter and antimatter differ by step order, with no new phase.** The matter left

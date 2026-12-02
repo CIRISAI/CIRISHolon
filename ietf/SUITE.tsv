@@ -1,0 +1,3 @@
+# The Holon Internet-Draft, a suite of one. Each row is a draft and the revision this tree releases.
+name	rev	status	branch	depends	owns
+draft-moore-ciris-holon-decl	00	in-tree	main	-	the holon declaration: its members, closed vocabularies, checks and answers

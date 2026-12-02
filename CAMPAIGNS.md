@@ -892,3 +892,11 @@ the loose band, the missing kinetic equations and the absence of replication: ca
 - **69. The Lorentz bound, coefficient by coefficient.** The range `1.2e-11` to `3e-20` spans
   bounds on different coefficients. **Owed:** the coefficient the walk's `kappa alpha/pi`
   maps to, and that coefficient's own bound.
+
+### P. From the third blind round (2026-12-02)
+
+70. **The critics' figures, each recomputed from the record.** Seven outside models gave their own values for figures on the pages: a tau Yukawa of 0.460, 0.511, 0.562 at tan beta 45, 50, 55 beside the pages' 0.421, 0.535, 0.732; a washout K of 2.07 beside 2.864; a bottom threshold beside +0.197; a solar splitting of 8.90 meV beside 8.94; a kaon-channel lifetime of 1e29 to 1e30 yr beside 6.6e26; the coefficient 2.338 beside 1.0188 in the meson result; and the sign and factor conventions of the two-loop running equation as printed. Deliverable: each figure traced to its line in the record with the convention that produces it (tree level or run to the unification scale; the equilibrium mass used; the scheme), stated on the scientists page beside the number.
+71. **What sets the two step orders apart.** The walk gives matter and antimatter opposite step orders. Deliverable: the symmetry statement of that assignment (which of C, CP and CPT it breaks, and where a phase would enter), and what a measured CP phase in neutrino oscillation would and would not say about it.
+72. **The neutrino Yukawa and the Higgs value in the joining relation.** `m = v^2 / T*` takes a neutrino Yukawa of one and one convention for `v`. Deliverable: the joining ratio with the Yukawa free and with `v` = 174 and 246 GeV, and the band each choice leaves.
+73. **The superpartner requirements, side by side.** The threshold sits between 522 and 1,724 GeV; the split run needs heavy scalars. Deliverable: one table of every requirement on the superpartner spectrum from every record, with the Higgs mass, the gravitino bound at the temperature of the origin of matter, and the heavy-Higgs and rare-B limits at tan beta 45 to 55, and whether one spectrum meets them all.
+74. **Whether the heavy states were ever in the bath.** The temperature of the origin of matter is above the instant-reheating bound. Deliverable: the production of the heavy states computed without assuming a thermal start.

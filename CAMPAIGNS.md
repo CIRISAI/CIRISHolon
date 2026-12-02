@@ -6,8 +6,7 @@ The earlier text, with every result and status note, is in `archive/2026-12-02/C
 
 ## Open
 
-Arithmetic only, on instruments that exist (each still staked first): 56 and 93 (the horizon ratio and every prediction with inputs drawn from their
-uncertainties), 68 (the critics' arithmetic in one record). The sources are opened in
+The sources are opened in
 `conformance/sources/SOURCES1.md` and `SOURCES2.md`.
 
 ### The kernel and the engine
@@ -204,9 +203,6 @@ uncertainties), 68 (the critics' arithmetic in one record). The sources are open
   Deliverable: arm (a) the limit applied over tan beta 45 to 55 (`T*` from `1.21e16` to `2.85e16` GeV); arm (b) the
   frame's own epoch given a tensor amplitude; the stake first, with Planck values opened and the pivot scale stated.
   Records so far: `conformance/omega/CELL_WIDTH1_RESULTS.md` (at cell width `3.53` the ratio to the bound is `1.339`).
-- **56. The horizon result with its uncertainty.** J1 reads `1.929`, `3.6 %` inside the edge of its band. Deliverable:
-  with every input drawn from its published uncertainty, the fraction of draws in `[1/2, 2]` and the distribution of
-  `N_pred / N_meas`; input list, sampler and outcome readings staked first.
 - **58. The neutrino bound under the frame.** The frame's sum is `60.6` to `62.1` meV. The bounds assume the standard
   cosmology: `64.2` meV (DESI DR2 with the CMB, arXiv:2503.14738) and, later, `59.2` meV with the CMB and `65.4` meV
   with DES-Dovekie added (arXiv:2607.27410). Deliverable: the frame's perturbations computed, and the bound the
@@ -217,9 +213,6 @@ uncertainties), 68 (the critics' arithmetic in one record). The sources are open
   with the first run's table.
 - **74. Whether the heavy states were ever in the bath.** Deliverable: the production of the heavy states computed
   without assuming a thermal start.
-- **93. One table of propagated uncertainty.** Deliverable: every reported prediction recomputed from one common
-  parameter set with inputs' uncertainties and correlations propagated, measurement and model uncertainty in
-  separate columns.
 
 ### Water, chemistry and the nucleus
 
@@ -316,11 +309,6 @@ uncertainties), 68 (the critics' arithmetic in one record). The sources are open
   `2.7` sigma with the CMB and `3.0` to `3.5` sigma with each supernova sample (arXiv:2607.27410;
   `conformance/sources/SOURCES1.md`). Deliverable: the number at which the frame counts as ruled out, written down
   before the next release.
-- **68. The critics' arithmetic, recomputed.** Deliverable: the SU(3) meson (`3.8648`; with the SU(2) ratio `0.96351`,
-  `3.7238`), GROUP-1's count (30 compact simple Lie algebras of rank at most 8, 29 with a representation of
-  dimension 2 to 32; E7 none below 56, E8 none below 248), the cell length (`l = 2 sqrt(k)` with `k = 2.63` to
-  `3.45` gives `3.25` to `3.71`; single band `0.4343`), `kappa alpha/pi` at `alpha = 1/105`, the joining constant
-  over `n*`, `3 / N^2` in metres, the horizon in light-years and the Hubble radius.
 
 ## Closed, with their records
 
@@ -380,3 +368,6 @@ uncertainties), 68 (the critics' arithmetic in one record). The sources are open
 | 24 | The walk at 256 frames per unit: coefficient `-0.09842` against `-0.09841`; the excess second order | `conformance/baryo/overshoot1/FRAMES_256_RESULTS.md` |
 | 72, 83 | The joining relation's inputs: the band is `m_D = y_nu v` from `172.4` to `243.8` GeV | `conformance/omega/JOIN_INPUTS1_RESULTS.md` |
 | 78 | The first matter table on the supersymmetric content: largest entry `1.0525`, or `0.9780` with the supersymmetric dilution | `conformance/unify/ONE_CONTENT1_RESULTS.md` |
+| 56 | The horizon ratio with its inputs drawn: in band in `0.5085` of draws at a `15 %` bracket | `conformance/ARITH1_RESULTS.md` |
+| 93 | One table of propagated uncertainty | `conformance/ARITH1_RESULTS.md`, `UNCERT_TABLE1_RUN.txt` |
+| 68 | The critics' arithmetic, recomputed; four figures corrected at the last digit | `conformance/ARITH1_RESULTS.md` |

@@ -4,6 +4,7 @@
 //! the coarse law is [`coarse`], the marks are packed by the real `holon_draw::Instance::pack_as`.
 //! Every export of the kernel has a method here that must return the same bits.
 
+pub mod atom4;
 pub mod coarse;
 pub mod exact;
 pub mod exact3;

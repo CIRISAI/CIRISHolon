@@ -230,7 +230,7 @@ for (let k = 0; k < 3; k++) {
 // ---- G8 ----------------------------------------------------------------
 if (importCount !== 0) fail('G8', `module declares ${importCount} imports`);
 const pagesAfter = mem.buffer.byteLength / 65536;
-if (pagesBefore !== 483 || pagesAfter !== 483) fail('G8', `memory pages before=${pagesBefore} after=${pagesAfter}, want 482`);
+if (pagesBefore !== 486 || pagesAfter !== 486) fail('G8', `memory pages before=${pagesBefore} after=${pagesAfter}, want 486`);
 
 // ---- report ------------------------------------------------------------
 const notes = {

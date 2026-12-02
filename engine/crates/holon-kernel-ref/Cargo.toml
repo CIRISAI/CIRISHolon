@@ -13,3 +13,7 @@ holon-closure = { path = "../holon-closure" }
 holon-draw = { path = "../holon-draw" }
 holon-unify = { path = "../holon-unify" }
 holon-chem = { path = "../holon-chem" }
+# S4 (kernel/SPEC_S4.md): the table generation reads the record's curve file and calls
+# `generate_table`, and the referee's Mirror is compared against `Sim`, so holon-render is a
+# path dependency here (it carries no optional features and nothing depends on this crate).
+holon-render = { path = "../holon-render" }

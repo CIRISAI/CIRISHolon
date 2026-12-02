@@ -634,7 +634,7 @@ charges, the couplings and the third family's masses.
 - **Upstream.** `unitaryfoundation/stabrank` pull request #207 merged on 2026-12-01 (18:38 UTC, approved by the maintainer): `qubit_sqrtT`
   at `m = 8, 9, 10` has `χ ≥ 7` by projection monotonicity. Pull request #210 merged on 2026-12-01 (23:45 UTC, approved by the maintainer), with all CI
   green: `qubit_H` `m = 8` rises to `χ ≥ 8` and `m = 10` to `χ ≥ 10`; cat `m = 9, 10` rise to
-  `χ ≥ 6`, each with a wrapper certificate. The V-split class is pull request #212, open with all checks passing.
+  `χ ≥ 6`, each with a wrapper certificate. The V-split class is pull request #212, merged on 2026-12-02.
   
 
 ### H. Open questions as campaigns (2026-12-01)

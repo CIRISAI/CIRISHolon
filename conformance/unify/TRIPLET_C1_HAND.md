@@ -40,7 +40,7 @@ Both scales sit below the frame's epoch (`1.25e16` to `1.85e16` GeV) at the medi
 ## The proton
 
 - `p → K⁺ ν̄`: zero. The triplet has no record at the boundary and `Z_4^R` forbids the operator.
-- `p → e⁺ π⁰`, matter on the unified wall: the heavy vectors' levels sum to an effective mass `(2/π) M_c = 4.99e15` GeV, and the lifetime is `1.2e34` yr, half of Super-Kamiokande's bound of `2.4e34`. That placement is excluded.
+- `p → e⁺ π⁰`, matter on the unified wall: the heavy vectors' levels sum to an effective mass `(2/π) M_c = 4.99e15` GeV, and the lifetime is `1.2e34` yr, half of Super-Kamiokande's bound of `2.4e34`, when the tower's levels are counted with a sharp cutoff. Counted with the smooth (zeta) rule the boundary scale is `9.70e15` GeV and the lifetime is `2.9e34` yr, just above the bound. Whether this placement is excluded depends on the rule; the cutoff `M_s = 9.95e15` GeV does not.
 - `p → e⁺ π⁰`, matter on the horizon wall (where the group is Pati-Salam): every heavy vector's wavefunction is zero there at every level. The tree-level amplitude is exactly zero.
 
 So the boundary that removes the triplet leaves the proton stable at tree level in both channels, with matter on the horizon wall, and the stake says so as an exact count.

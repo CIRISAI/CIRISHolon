@@ -1,0 +1,16 @@
+=== A. K = 2.8642, kappa = 0.0358, ladder 64, 115200 frames
+p = 0.5: tie of these matrices to the engine's walk (both orders): 6.523e-14
+  A1 read self-adjoint: 0.000e0; travel self-adjoint: 0.000e0  (pass)
+  A2 the RE frame equals the adjoint of the ER frame: 0.000e0  (pass)
+  plant (coherence weight halved): read off self-adjoint by 0.000e0, frame off adjoint by 0.000e0  (no coherence weight at p = 0.5: plant read at p = 0.3)
+p = 0.3: tie of these matrices to the engine's walk (both orders): 7.894e-14
+  A1 read self-adjoint: 1.084e-19; travel self-adjoint: 0.000e0  (pass)
+  A2 the RE frame equals the adjoint of the ER frame: 1.084e-19  (pass)
+  plant (coherence weight halved): read off self-adjoint by 1.093e-3, frame off adjoint by 1.093e-3  (convicted)
+net per decay, ER against RE: +3.602721e-5
+  A4 every read width set to the mean: +0.000000e0  (exactly 0: pass)
+  A5 read widths in reverse order: -4.390388e-9, ratio to the unreversed -0.0001  (sign changes: pass)
+
+=== B. the record's energy (Planck units, G = 1)
+B1 l = 1.026028e61: E = 5.130140e60, T S = 5.130140e60, E / (T S) - 1 = 2.220e-16  (pass)
+B2 (R / l)^2 at R / l = 0.8276: 0.6849  (0.685: pass)

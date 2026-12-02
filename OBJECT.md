@@ -960,3 +960,36 @@ three-axis walk.
 a meeting between things, the record is kept at the world's own edge, and the engine is the
 project's instrument (`PHILOLOGY_BACKPASS.md`). What a person believes about the meaning of the
 whole is outside all three layers, and the record does not rest on it.
+
+## Two identifications that are now equations (2026-12-02)
+
+**Antimatter is matter's frame read backward.** Take the adjoint of each step of a frame and reverse
+their order. In the walk, travel and read are each their own adjoint, so the adjoint of
+travel-then-read is read-then-travel exactly (FRAME-DERIVE-1, `1e-19`). The offset between the
+sectors is that one rule, not a second choice. Both sectors share one history; the excess is what a
+changing read leaves at first order, exactly zero when nothing changes, and of the other sign when
+the read's change runs the other way.
+
+**The record's energy is its heat.** For the final horizon, `E = T S` exactly: energy density times
+volume equals the Gibbons-Hawking temperature times the area entropy. The dark-energy share today
+is `(R/l)^2 = 0.6849`, the share of the final area the Hubble sphere has reached. Horizon
+thermodynamics has this identity; the frame arrives at it from the record.
+
+*What would end either:* a kernel read that is not self-adjoint in the walk's own inner product; a
+measured dark energy whose density changes.
+
+## The sixteen (2026-12-02)
+
+One beat bit and a count of three steps: the walk leaves excesses at eight read moments in steps of
+a third from 0 to 2 (FRAME-SIXTEEN-1, within `0.02 %`), and one less than those are the charges of a
+generation, `-1` to `+1`. There is one way to choose none or all of three steps and three ways to
+choose one or two: the leptons are single and the quarks come in three. With one parity bit the
+sixteen words carry exactly one generation's weak isospin and hypercharge, and every anomaly sum
+vanishes. The two neutral words are one moment of the walk: the neutrino is its own mirror.
+
+Physics has had this table since the spinor of SO(10). The frame's part is its origin, when in the
+beat a thing is read, and the kernel already holds its other half: the three-axis walk's eight
+nodes group as `1 + 3 + 3 + 1` under a step symmetric in the axes (`GENERATIONS1_RESULTS.md`).
+
+*What would end it:* a symmetric kernel step whose nodes do not carry these charges, or a neutrino
+shown not to be its own antiparticle.

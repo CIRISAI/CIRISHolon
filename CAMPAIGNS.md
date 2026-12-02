@@ -829,3 +829,38 @@ is about 46 billion light-years, a standard figure not opened here). Owed as run
   `101.26` meV and its run log prints `102.765` from an earlier assignment of the splitting.
   Fix `neutrino_masses_mev` to the PDG convention, regenerate the log, and record the change
   as a dated amendment after the run.
+
+## N. Raised by a second outside audit (2026-12-02)
+
+A second outside reader, same day. Already on the record and not repeated: Lorentz (44), the
+temperature (55, where the bound is stated as the instant-reheating case and the four
+quantities are kept apart), the band and its uncertainty (56), the kinetic equations (57), the
+neutrino bound (58), the joint scan (59). The halved two-sector normalisation it cites is the
+one the pages already use (`A_phys`, `CONST_TAU_WALK.md`). New, and owed as runs:
+
+- **61. The horizon result is not independent of the horizon.** FRAME-JOIN-1's washout
+  `K = 2.864` comes from the lightest neutrino `2.24` meV, and that mass is computed from the
+  measured horizon `N_meas` (`FRAME_JOIN1_STAKE.md` R2). `N_pred` is then compared with
+  `N_meas`. **The question:** with the mass taken from the run's own `N_pred` and iterated to a
+  fixed point, so that no measured horizon enters, what does the walk give, and how far does
+  `N_pred` move per unit of `K`? **Stake first.**
+- **62. The current proton limit.** The record uses Super-Kamiokande's `2.4e34` yr
+  (arXiv:2010.16098). The reader reports a newer `3.4e34` yr from a 2025 institute report; it is
+  not opened here and a search did not find it published. Matter on the unified wall has median
+  `2.26e34` and `2.92e34` yr under the two counting rules: either side of the first limit, both
+  below the second. **Owed:** open the current limit and re-read C4 against it.
+- **63. One cell, two widths.** The frame's cell is one Planck length; prediction 14 reads the
+  record count as a cell two Planck lengths wide; the horizon's entropy `pi N^2` is a quarter
+  of its area in Planck areas. **Owed:** one statement of which count is radial, which is
+  area, and what one unit of record occupies.
+- **64. Every input with its source.** `frame.rs` says its constants were typed from memory of
+  the CODATA tables; the stake's neutrino splittings were read from secondary quotations of
+  NuFIT 6.0. **Owed:** each input opened in its primary table, with the table, the value, the
+  uncertainty and the date, and the runs repeated if a digit moves.
+- **65. Dark energy, kept current.** The frame says `w = -1`. DESI's second release with the
+  Lyman-alpha forest (arXiv:2607.27410, read from a search summary on 2026-12-02, the paper not
+  opened) prefers an evolving `w` at `2.7` sigma with the CMB and `3.2` sigma with supernovae
+  added. **Owed:** the paper opened, and the number at which the frame counts as ruled out
+  written down before the next release.
+- **Also stated on the pages:** of the `3 649` boundary solutions, `981` have their cutoff
+  inside the first run's epoch.

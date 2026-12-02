@@ -1,0 +1,2 @@
+B j=2 mu=0.2 tol=1e-5 value=3.835158724233e-2 imag=0.000e0
+seconds 2.7

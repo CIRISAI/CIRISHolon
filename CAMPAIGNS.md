@@ -10,8 +10,8 @@ Arithmetic only, on instruments that exist (each still staked first): 105 (the c
 86 (the excess with the damping off), 39 and 24 (the walk at `K = 261` and at `n_M = 256`), 72 and 83 (the joining
 relation with `v` and the neutrino's coupling as inputs), 78 and 84 (the matter table on one content; the partner
 window with no input from the matter epoch), 56 and 93 (the horizon ratio and every prediction with inputs drawn
-from their uncertainties), 68 (the critics' arithmetic in one record). Sources to open, no run: 69, 89, 97, and
-the credits of 90 and 94.
+from their uncertainties), 68 (the critics' arithmetic in one record). The sources are opened in
+`conformance/sources/SOURCES1.md` and `SOURCES2.md`.
 
 ### The kernel and the engine
 
@@ -93,18 +93,20 @@ the credits of 90 and 94.
   ramped weak measurement), and a reason from the frame for any sector's offset. Records so far:
   `conformance/omega/FRAME_WORDS1_RESULTS.md` (`10|01` 1, `10|11` 1/2, `0001` against `1000` 2.99806, `1001`
   1.49902; a sector not read at all leaves `888` times the `10|01` excess per decay at 128 frames).
-- **86. The excess with no absorptive part.** Deliverable: where the walk's excess gets its imaginary part (the read
-  is a damping, so the step is not unitary), stated and checked by switching the damping off. The theorem of
-  Nanopoulos and Weinberg requires an absorptive part.
+- **86. The excess with no absorptive part.** ABSORB-1 is run: the excess is zero with the read off, zero with the read
+  constant whatever the travel does, and `99.5 %` of its standing value with the read changing and the travel still
+  (`conformance/omega/ABSORB1_RESULTS.md`). Deliverable: the theorem of Nanopoulos and Weinberg opened at its source
+  and set beside the result; the same three arms in the two-sector walk.
 - **90. The sixteen from one read bit and three axis steps.** Candidate rule `Q = b - k/3` with `C(3,k) = 1, 3, 3, 1`
   ways gives the sixteen states of one generation with their charges. Deliverable: the second weak bit and the parity
   that fixes it; hypercharge and weak isospin from the same word; the walk run with `b` and `k` together; whether the
-  three ways are the kernel walk's three axes; Wilczek and Zee and the rishon count (Harari; Shupe) opened and
-  credited as convergent. Records so far: `conformance/omega/FRAME_SIXTEEN1_RESULTS.md` (eight read moments leave
+  three ways are the kernel walk's three axes. Credits opened in `conformance/sources/SOURCES2.md` (Baez and Huerta's
+  five-bit code, Wilczek and Zee, Harari, Bilson-Thompson: convergent). Records so far: `conformance/omega/FRAME_SIXTEEN1_RESULTS.md` (eight read moments leave
   `0, 1/3, 2/3, 1, 1, 4/3, 5/3, 2`; five signs with even parity give one generation's weak isospin and hypercharge
   with every anomaly sum zero; double-beta mass `0.0618` to `5.3066` meV).
 - **94. The sector offset from one rule; the record's energy as an identity.** Deliverable: the adjoint statement in
-  the kernel walk, and Padmanabhan's papers opened and credited. Records so far:
+  the kernel walk. Padmanabhan's identity is opened in `conformance/sources/SOURCES2.md` (`E = 2 T S` on the Komar
+  energy). Records so far:
   `conformance/omega/FRAME_DERIVE1_RESULTS.md` (`E = T S` exactly for the final horizon; dark-energy share today
   `(R/l)^2 = 0.6849`).
 - **100. The three of colour in a local walk.** Deliverable: a staked search for a local beat with 8 nodes in orbits
@@ -118,11 +120,10 @@ the credits of 90 and 94.
   `conformance/omega/RENT_CUT1_RESULTS.md` (materials bet vendored at `conformance/materials/` from
   `coherence-ratchet` commit `0c4edfb`; a pumped state holds at `0.113705`, pays `7.87 %` per beat, decays as the
   held response predicted to `1.1e-12`, half in 41 beats, last rate `3.567e-3` per beat).
-- **105. DIAL-1 and DIAL-2, a slow handle on the read's placement.** Deliverable: stake E1 at `0.06` (the constant
-  drive at `T = 2048`, its turn derived); the bound on unevenness between axes that the neutrality of matter sets, source opened. Records so
-  far: `conformance/omega/DIAL1_STAKE.md`, `DIAL1_RESULTS.md`, `DIAL2_RESULTS.md` (a one-axis drive moves its frame's
-  share by `-2z` and the other two by `+z`, linear in strength `2.0000`; the constant drive turns near strength
-  `0.025` and changes sign near `0.05`; a drive of many beats the same on every axis moves shares by `0.00004`).
+- **105. A slow handle on the read's placement.** DIAL-1, DIAL-2 and DIAL-3 are run: a one-axis drive moves its
+  frame's share by `-2z` and the other two by `+z`; the constant drive's curve is converged at `T = 2048`, turns near
+  `0.025` and changes sign at `0.0503` (`conformance/omega/DIAL3_RESULTS.md`). Deliverable: the bound on unevenness
+  between axes that the neutrality of matter sets, source opened; the curve at another mode count and another `Phi`.
 
 ### Unification and the spectrum
 
@@ -158,15 +159,17 @@ the credits of 90 and 94.
   epoch, and a statement of how many of the fifteen predictions are independent.
 - **88. The Higgs mass.** Deliverable: the light Higgs mass for the surviving spectra at 0.5 to 1.7 TeV, against the
   measured value.
-- **89. The labels of two quoted figures.** Deliverable: the tau coupling quoted for the Standard Model at the first
-  heat, and the significance quoted for the changing-dark-energy result, each recomputed or opened at its source, with
-  the page matched.
+- **89. The tau coupling at the unification scale.** Published running masses give a supersymmetric tau Yukawa near
+  `0.22` at `tan beta = 50` and `2e16` GeV (`conformance/sources/SOURCES2.md`); the record uses `0.5673` at
+  `tan beta = 48.9`. Deliverable: the two set on one convention and one set of threshold corrections, and the
+  reader's rate recomputed if the coupling moves.
 - **92. Likelihoods against the baselines.** Deliverable: for each numerical prediction the likelihood of the measured
   value under the frame and under the Standard Model with the standard cosmology, with the parameter choices and the
   configurations rejected along the way counted.
-- **97. The double-beta mass as a prediction.** Deliverable: the mixing angles opened at their source, the range
-  recomputed, and the lead's ruling on adding it to the predictions (below the reach of the planned experiments, so
-  it predicts they see nothing).
+- **97. The double-beta mass as a prediction.** The angles and the experiments' reaches are opened
+  (`conformance/sources/SOURCES2.md`): the band is `0.065` to `5.32` meV, under every baseline reach and inside the most
+  favourable end of nEXO (`4.7` meV) and the larger CUPID (`4.4` meV). Deliverable: the range recomputed in the engine
+  on NuFIT 6.1, and the lead's ruling on adding it to the predictions.
 
 ### The speed of light
 
@@ -177,14 +180,13 @@ the credits of 90 and 94.
   `kappa_f = 3.063` per `e^2`, `kappa = -3.063`; Cayley walk `-4.690`; across `rho` in `[1, 2]`, `kappa` from `-2.80`
   to `-9.61`); `conformance/unify/LORENTZ2_RESULTS.md`, `LORENTZ2_STAKE.md` (partners add to the slowing,
   `kappa = -6.5584`).
-- **69. The Lorentz bound, coefficient by coefficient.** The range `1.2e-11` to `3e-20` spans bounds on different
-  coefficients. Deliverable: the coefficient the walk's `kappa alpha/pi` maps to, and that coefficient's own bound.
 - **79. The step that treats the frame axis and the cell axes alike.** The one route to the speed of light not yet
   priced. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.
-- **87. The partners and the speed of light, against the published suppression.** Deliverable: the walk's partner
-  calculation repeated with a regulator that keeps the supersymmetry, and the coefficient it gives (Groot Nibbelink
-  and Pospelov to open).
+- **87. The partners and the speed of light, against the published suppression.** Groot Nibbelink and Pospelov is
+  opened (`conformance/sources/SOURCES2.md`): exact supersymmetry forbids the dimension-four operator; the paper gives
+  no formula for the speed difference once supersymmetry is softly broken. Deliverable: the walk's partner
+  calculation repeated with a regulator that keeps the supersymmetry, and the coefficient it gives.
 
 ### Cosmology and the horizon
 
@@ -377,3 +379,4 @@ the credits of 90 and 94.
 | 85 | The offset between sectors as the adjoint | `conformance/omega/FRAME_DERIVE1_RESULTS.md` |
 | 96 | One symmetric step, three debts | `conformance/omega/BEAT_CYCLE1_RESULTS.md`; the speed is campaign 79 |
 | 62 | The current proton limit | `conformance/sources/SOURCES1.md` |
+| 69 | The Lorentz bound's coefficient: `kappa-tilde_tr - (4/3) c_00`, negative side, `5.8e-12`, `5e-15`, `6e-21` | `conformance/sources/SOURCES2.md` |

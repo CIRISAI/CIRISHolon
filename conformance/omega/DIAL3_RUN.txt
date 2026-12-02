@@ -1,0 +1,56 @@
+=== undriven
+  E_a: F_1 = 0.333129, F_2 = 0.666519
+  E_b: F_1 = 0.333283, F_2 = 0.666630
+  E_c: F_1 = 0.333321, F_2 = 0.666657
+  E_3: F_1 = 0.333333, F_2 = 0.666667
+F0: holds
+=== the constant drive on axis 1: shifts of the three shares by estimate
+  eps = 0.01 E_a: [+0.000302, -0.000581, +0.000280]
+  eps = 0.01 E_b: [+0.000293, -0.000580, +0.000287]
+  eps = 0.01 E_c: [+0.000290, -0.000580, +0.000289]
+  eps = 0.01 E_3: [+0.000290, -0.000579, +0.000290]
+  eps = 0.03 E_a: [+0.000509, -0.000908, +0.000399]
+  eps = 0.03 E_b: [+0.000466, -0.000904, +0.000438]
+  eps = 0.03 E_c: [+0.000455, -0.000903, +0.000448]
+  eps = 0.03 E_3: [+0.000451, -0.000903, +0.000451]
+  eps = 0.04 E_a: [+0.000392, -0.000614, +0.000222]
+  eps = 0.04 E_b: [+0.000326, -0.000610, +0.000284]
+  eps = 0.04 E_c: [+0.000310, -0.000609, +0.000299]
+  eps = 0.04 E_3: [+0.000304, -0.000608, +0.000304]
+  eps = 0.06 E_a: [-0.000267, +0.000836, -0.000569]
+  eps = 0.06 E_b: [-0.000383, +0.000841, -0.000458]
+  eps = 0.06 E_c: [-0.000412, +0.000842, -0.000430]
+  eps = 0.06 E_3: [-0.000421, +0.000842, -0.000421]
+  eps = 0.08 E_a: [-0.001347, +0.003113, -0.001767]
+  eps = 0.08 E_b: [-0.001506, +0.003117, -0.001611]
+  eps = 0.08 E_c: [-0.001546, +0.003117, -0.001572]
+  eps = 0.08 E_3: [-0.001559, +0.003118, -0.001559]
+F1 eps = 0.03, share 1: E_c +0.000455, E_b +0.000466, difference 0.000011 against 0.000068  (holds)
+F1 eps = 0.03, share 2: E_c -0.000903, E_b -0.000904, difference 0.000001 against 0.000135  (holds)
+F1 eps = 0.03, share 3: E_c +0.000448, E_b +0.000438, difference 0.000010 against 0.000067  (holds)
+F1 eps = 0.06, share 1: E_c -0.000412, E_b -0.000383, difference 0.000029 against 0.000062  (holds)
+F1 eps = 0.06, share 2: E_c +0.000842, E_b +0.000841, difference 0.000001 against 0.000126  (holds)
+F1 eps = 0.06, share 3: E_c -0.000430, E_b -0.000458, difference 0.000028 against 0.000065  (holds)
+F1: holds
+F2 E_a: ds_2 at 0.04 = -0.000614, at 0.06 = +0.000836  (holds)
+F2 E_b: ds_2 at 0.04 = -0.000610, at 0.06 = +0.000841  (holds)
+F2 E_c: ds_2 at 0.04 = -0.000609, at 0.06 = +0.000842  (holds)
+F2 E_3: ds_2 at 0.04 = -0.000608, at 0.06 = +0.000842  (holds)
+F2: holds
+F3 eps = 0.01: ds_1 = +0.000290, ds_3 = +0.000290, difference 0.0 % of |ds_1|  (holds)
+F3 eps = 0.03: ds_1 = +0.000451, ds_3 = +0.000451, difference 0.0 % of |ds_1|  (holds)
+F3 eps = 0.08: ds_1 = -0.001559, ds_3 = -0.001559, difference 0.0 % of |ds_1|  (holds)
+F3: holds
+=== plant: the constant drive on all three axes alike (eps = 0.06, E_c)
+  shifts [+0.000013, -0.000000, -0.000013]; largest 0.000013  (pass)
+=== reported: the zero of ds_2 (E_c) between 0.04 and 0.06, five bisection steps
+  eps = 0.050000: ds_2 = -0.000017
+  eps = 0.055000: ds_2 = +0.000382
+  eps = 0.052500: ds_2 = +0.000175
+  eps = 0.051250: ds_2 = +0.000077
+  eps = 0.050625: ds_2 = +0.000030
+  zero crossing in [0.050000, 0.050625], midpoint 0.050313
+  quadratic through 0.01, 0.03: a = -0.071875, b = +1.392495; predicted zero +0.0516, extremum +0.0258
+  bisected zero over the quadratic's zero: 0.975; half the bisected zero 0.0252
+T = 2048 cases run: 12
+branch: B5: the remainder at 0.06 has converged; the second share changes sign in every estimate; the pattern holds

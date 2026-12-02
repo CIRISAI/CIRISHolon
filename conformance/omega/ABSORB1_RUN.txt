@@ -1,0 +1,31 @@
+=== lambda = 1: D(15) = -8.818109e-2; F_1 = 0.333129, F_2 = 0.666519
+A0: holds
+=== A1, no read: lambda = 0
+  largest |P(j) - P(0)| = 0.000e0; D(15) = +0.000e0  (holds)
+A1: holds
+=== A2, linear at small damping (reported: D(15) and fractions)
+  lambda =  0.025: D(15) = -9.403545e-3; F_1 = 0.333163, F_2 = 0.666550
+  lambda =   0.05: D(15) = -1.811929e-2; F_1 = 0.333163, F_2 = 0.666550
+  lambda =    0.1: D(15) = -3.363689e-2; F_1 = 0.333161, F_2 = 0.666548
+  lambda =    0.2: D(15) = -5.796356e-2; F_1 = 0.333158, F_2 = 0.666545
+  lambda =   0.25: D(15) = -6.725577e-2; F_1 = 0.333156, F_2 = 0.666544
+  lambda =    0.5: D(15) = -9.272014e-2; F_1 = 0.333148, F_2 = 0.666536
+  lambda =      1: D(15) = -8.818109e-2; F_1 = 0.333129, F_2 = 0.666519
+  lambda =      2: D(15) = -3.975629e-2; F_1 = 0.333085, F_2 = 0.666479
+  D(15; 0.05) / D(15; 0.025) = 1.9269
+  D(15; 0.1) / D(15; 0.05) = 1.8564
+  D(15; 0.2) / D(15; 0.1) = 1.7232
+  D(15; 0.25) / D(15; 0.2) = 1.1603
+  D(15; 0.5) / D(15; 0.25) = 1.3786
+  D(15; 1) / D(15; 0.5) = 0.9510
+  D(15; 2) / D(15; 1) = 0.4508
+A2: D(15; 0.05) / D(15; 0.025) = 1.9269  (holds)
+=== A3, still history (lambda = 1)
+  delta and h still: D(5) = -3.029369e-7, D(10) = -3.029369e-7, D(15) = +0.000e0
+  h still, delta moving: D(5) = +3.315518e-5, D(10) = +4.621990e-6, D(15) = +0.000e0
+  reported, delta still, h moving: D(5) = -2.925842e-2, D(10) = -5.848506e-2, D(15) = -8.774263e-2
+A3: holds
+=== plant: a no-read arm with lambda = 1e-3 instead of zero
+  largest |P(j) - P(0)| = 1.520e-6; D(15) = -3.898e-4; A1's test returns false
+plant: pass (convicted)
+branch: B5: D(15) vanishes with the damping off or still, and is linear in the damping at 0.025 to 0.05

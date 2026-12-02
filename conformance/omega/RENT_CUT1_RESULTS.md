@@ -37,7 +37,7 @@ slowest modes set the last rate; what is left by then is four parts in ten thous
 - The protocol of the materials bet's rent-cut holds on the engine's walk as algebra: held
   response in, decay out, the books closing on the first beat.
 - A fragment of this model keeps nothing: every mode decays, and a state cut from its upkeep is
-  below a thousandth within 700 beats. What outlasts the bulk is the slowest modes, at a rate
+  below a thousandth by beat 1,000. What outlasts the bulk is the slowest modes, at a rate
   an eighth of the first.
 - The three ways the prediction breaks are a pump whose strength depends on the state, a wrong
   figure for the upkeep, and a history that moves.

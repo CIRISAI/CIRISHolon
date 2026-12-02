@@ -1,0 +1,15 @@
+[package]
+name = "holon-kernel-ref"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+description = "The Rust referee and pin writer for the hand-written WebAssembly kernel (kernel/SPEC.md): the same bits, written the other way"
+
+# Depends on holon-closure (the fine law) and holon-draw (the packer) only, both zero-dependency,
+# so the pins are written by the engine's own types. JSON is written by hand.
+[dependencies]
+holon-closure = { path = "../holon-closure" }
+holon-draw = { path = "../holon-draw" }
+holon-unify = { path = "../holon-unify" }
+holon-chem = { path = "../holon-chem" }

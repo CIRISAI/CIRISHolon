@@ -1,0 +1,69 @@
+TRIPLET-C1 run: tan beta 48.9, PDG24 inputs, two-loop gauge and Yukawa, DR-bar at m_S = T_SUSY, species thresholds at the survivors' masses
+one boundary: SO(10) on one wall, Pati-Salam on the horizon wall; tower levels k M_c below M_s as thresholds, sharp rule
+survivors: 3851 (SPECTRUM-1)
+
+representatives (index into the survivor list):
+                     idx   T_SUSY     M_HC(A)      M_G(A)    S_req |       x    ln x         M_c         M_s levels 1/alpha |   tau sharp    tau zeta    tau full
+  median tau        2576    714.1    6.173e15    8.487e15   0.2388 |  1.2765  0.2441    7.830e15    9.994e15      1  26.774 |    1.932e34    2.985e34    1.269e34
+  shortest tau         0    528.9    6.018e15    1.833e16   0.8352 |  3.5128  1.2564    9.245e15    3.248e16      3  28.162 |    3.366e34    2.984e34    2.730e34
+  longest tau       3850   1565.1    1.121e16    9.570e15  -0.1187 | refused: no tower: M_HC > M_G
+  lowest T_SUSY      838    522.3    4.691e15    9.767e15   0.5500 |  1.7553  0.5626    8.111e15    1.424e16      1  27.027 |    2.267e34    1.015e34    1.490e34
+  highest T_SUSY     396   1722.1    1.490e16    1.358e16  -0.0695 | refused: no tower: M_HC > M_G
+
+C1 (sign and solvability): the solve at the five representatives, and over all 3851 survivors
+  median tau      root
+  shortest tau    root
+  longest tau     refuses: no tower: M_HC > M_G
+  lowest T_SUSY   root
+  highest T_SUSY  refuses: no tower: M_HC > M_G
+  survivors with a root: 3649 of 3851 = 0.9475  (refused: no tower 202, cutoff above the Planck mass 0, other 0); band [0.70, 0.97]
+  C1: HIT
+
+C2 (the length of the tower): the median survivor, sharp rule
+  x = M_s/M_c = 1.2765, ln x = 0.2441, levels below M_s: 1, M_c 7.830e15, M_s 9.994e15  (stake estimate: ln x 0.239, one level)
+  reported: the zeta rule's x = 1.0308 (stake estimate 1.026)
+  C2: HIT
+
+C2b (a five-dimensional tower over-supplies): the median survivor, x held fixed, alpha_s(M_Z) solved for D = 0
+  x =    10: alpha_s = 0.1133  (-5.1 sigma from 0.1179)
+  x =   100: alpha_s = 0.1087  (-10.2 sigma from 0.1179)
+  (stake estimates: x = 100 -> 0.1092, -9.7 sigma; x = 10 -> 0.1135)
+  C2b: HIT
+
+C3 (M_c): the median survivor, sharp rule; the epoch is [1.25e16, 1.85e16]
+  M_c = 7.830e15, M_s = 9.994e15  (stake estimate 7.84e15, 9.95e15; M_c band [5.5e15, 1.1e16], M_s band [7e15, 1.25e16))
+  reported: the zeta rule's M_c = 9.696e15 (stake estimate 9.70e15)
+  reported: M_c over the survivors with a root: min 6.334e15  p10 7.797e15  median 8.128e15  p90 1.140e16  max 1.607e16
+  reported: M_s over the survivors with a root: min 8.942e15  p10 9.928e15  median 1.212e16  p90 1.789e16  max 3.311e16
+  reported: M_s inside the epoch at 981 of 3649 survivors with a root
+  C3: HIT
+
+C4 (p -> e+ pi0, matter on the SO(10) wall): bare formula at the solve's own 1/alpha; Super-K 2.4e34 yr
+  median survivor: sharp (odd levels below M_s) 1.932e34, sharp full tower 1.269e34, sharp level k = 1 only 1.932e34, zeta 2.985e34  (stake estimate: sharp 1.88e34, full 1.23e34, zeta 2.9e34)
+  survivors with a root: 3649
+  C4-sharp: fraction with tau < Super-K = 2019 of 3649 = 0.5533   (band [0.5, 0.9])
+  C4-zeta : fraction with tau < Super-K = 1420 of 3649 = 0.3891   (band [0.1, 0.5])
+  reported, not staked: sharp rule over the whole tower 0.7690; sharp rule with level k = 1 only 0.5484
+  tau sharp over the survivors: min 7.427e33  p10 1.916e34  median 2.255e34  p90 8.593e34  max 3.410e35
+  tau zeta  over the survivors: min 8.000e33  p10 1.268e34  median 2.918e34  p90 1.068e35  max 9.504e35
+  horizon wall: (6,2,2) vector states nonzero there at levels n <= 64: 0 (SO(10) wall: 1560 of 1560)
+  C4: HIT
+
+C5 (the kaon channel is zero)
+  (a) Z4R: 54 flavour monomials of 7 field types; baryon-violating 0; H_u H_d 0
+      Q uc Hu        9
+      Q dc Hd        9
+      L L Hu Hu      6
+      L ec Hd        9
+      L Nc Hu        9
+      Nc Nc          6
+      Nc Nc Hu Hd    6
+      with the R condition removed: 103 baryon-violating flavour monomials of 5 types (stake: 103 of 5)
+  (b) 16 bilinear with a component of H^c: 0
+  (c) (T_H, Tbar_H) element of the inverse exactly zero for N = 1..64: true; massless T_H at N = 64: 0 (P-zero-mode assignment: 1)
+  C5: HIT
+
+C6 (the Higgsino mass)
+  (a) H_u H_d terms in the superpotential under unbroken Z4R: 0
+  (b) with a constant superpotential W_0 as the only breaking, the Kahler term H_u H_d: 1  (mu = c m_3/2)
+  C6: HIT

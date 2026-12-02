@@ -16,13 +16,16 @@
 //! | [`weak`] | the left-only coupling through the reversal amplitude | to build |
 //! | [`cell`] | the horizon entropy per boundary cell of the walk | to build |
 //! | [`lorentz`] | limiting speeds of walker and link at one loop | to build |
+//! | [`lorentz2`] | the superpartners in the electron's one-loop speed shift (selectron, photino, Yukawa vertex) | built |
 
 pub mod cell;
 pub mod charges;
 pub mod links;
 pub mod lorentz;
+pub mod lorentz2;
 pub mod order_limit;
 pub mod proton;
+pub mod rcharges;
 pub mod running;
 pub mod units;
 pub mod weak;
@@ -45,3 +48,8 @@ pub mod masses;
 pub mod generations;
 pub mod group;
 pub mod spectrum;
+pub mod split;
+
+pub mod triplet;
+
+pub mod boundary;

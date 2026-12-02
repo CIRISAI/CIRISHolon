@@ -471,8 +471,8 @@ is marked with where it lives. None is in the count until it is a row above.
   themselves are a closed view", which is the Mori–Zwanzig projection picture (a note; the
   reviewer credits it from memory).
 
-**Hits.** Twenty-seven stakes of the project's own are recorded in the root documents as met.
-Ten of them are also convergent findings and are marked so in the ledger. The count is of
+**Hits.** Seventy-three stakes of the project's own are recorded in the root documents as met
+(28 to 73 at the end of this file). Twenty-nine of them are also convergent findings and are marked so in the ledger. The count is of
 what these documents state, not of every met gate in `conformance/`.
 
 1. the Schwinger meson mass inside its frozen band, 18 of 18 points (`conformance/crystal/SCHWINGER3_RESULTS.md`);
@@ -616,3 +616,106 @@ credence is staked on it here; the kills decide.
 
 
 **The frame's own walk, measured result:** the frame gives the matter excess at the grand-unification scale, `1.25e16` to `1.85e16` GeV, on three stakes met, and ties it to dark energy: the walk's frame counts give a final horizon of `8.8e60` to `1.9e61` cells against the measured `1.026e61`. It predicts the reader: a lepton-flavour interaction a thousand times the Standard Model's at `1e16` GeV. See the block at the end of `OBJECT.md`.
+
+
+## Banked 2026-12-01: the unification lane and the washout stake
+
+*Appended so no line above moves. The ledger and the hits list above continue here.*
+
+**Ledger rows 25 to 30** (convergent findings, credited by name):
+
+| started from | arrived at, and whose it is | closeness and caveats | record |
+|---|---|---|---|
+| a conserved count with whole charges, a chiral spectrum, one irreducible representation of a compact simple group | SO(10)'s 16 as the smallest home of one generation, SU(5)'s `5bar + 10`, E6's 27, and `sin²θ_W = 3/8`: Georgi and Glashow; Fritzsch and Minkowski; Georgi; Gürsey, Ramond and Sikivie | HIT on G1, G2, G3; exhaustive over rank ≤ 8, dimension ≤ 32, regular embeddings | `conformance/unify/GROUP1_RESULTS.md` |
+| the six anomaly conditions over every chiral set to 16 states | the generation's hypercharges unique given its multiplets: Geng and Marshak; Minahan, Ramond and Warner; Babu and Mohapatra; Lohitsiri and Tong | exhaustive on the bounded alphabet (`|6Y| ≤ 6`); the counts by size and the 14-state family are this search's | `conformance/unify/CHARGES1_RESULTS.md` |
+| one Yukawa coupling at the engine's `M_U`, fixed by the tau mass | top–bottom–tau unification at large `tan β`: Ananthanarayan, Lazarides and Shafi; Hall, Rattazzi and Sarid; `α_s(M_Z)` and the proton scale from `α_U` | HIT on `m_t` (`174.8` against `172.57` GeV), `α_s` (`0.1196` against `0.1179`) and `m_p` (`0.977` against `0.938` GeV) | `conformance/unify/MASSES1_RESULTS.md` |
+| the engine's `M_U`, `α_U`, `y_U` and coupling window | Yukawa-unified SO(10) wants a heavy spectrum with a bino or stau lightest: Baer and Ferrandis; Blažek, Dermíšek and Raby | HIT on S3 (3,851 survivors); one-loop soft terms, tree-level masses | `conformance/unify/SPECTRUM1_RESULTS.md` |
+| the node finder on the three-axis walk | `2³` doublers with zero net chirality: Karsten and Smit; Nielsen and Ninomiya | HIT on N1; exact at the zone corners | `conformance/unify/GENERATIONS1_RESULTS.md` |
+| SU(2) and SU(3) links on the walk's chain, no `C_F` put in | the 1+1D string tension `(g²/2) C_F`: Casimir scaling, the textbook result | HIT on S3: slope/`C_F` = `0.999996` for both groups; 1+1D | `conformance/unify/LINKS1_RESULTS.md` |
+
+**Hits 28 to 47:**
+
+28. GROUP1 G1: the chiral anomaly-free single representations of dimension ≤ 32 are exactly SO(10)'s 16, 16bar and E6's 27, 27bar (`conformance/unify/GROUP1_RESULTS.md`);
+29. GROUP1 G2: SU(5) holds a generation only as `5bar + 10` (`GROUP1_RESULTS.md`);
+30. GROUP1 G3: `sin²θ_W = 3/8` for SU(5), SO(10) and E6 (`GROUP1_RESULTS.md`);
+31. RUNNING1: the strong coupling at the two-loop meeting point, `D = −0.127` inside `|D| ≤ 0.69` (`conformance/unify/RUNNING1_RESULTS.md`);
+32. MASSES1: `m_t = 174.79` GeV inside `[158.0, 189.9]` (`conformance/unify/MASSES1_RESULTS.md`);
+33. MASSES1: `α_s(M_Z) = 0.1196` inside `[0.1136, 0.1256]` with no measured `α_s` used (`MASSES1_RESULTS.md`);
+34. MASSES1: `Λ⁽³⁾ = 351.8` MeV inside `[268.8, 445.5]` (`MASSES1_RESULTS.md`);
+35. MASSES1: the proton mass `0.977` GeV inside `[0.746, 1.237]` (`MASSES1_RESULTS.md`);
+36. SPECTRUM1 S1: gaugino ratio `1 : 1.900 : 5.265` inside the staked bands (`conformance/unify/SPECTRUM1_RESULTS.md`);
+37. SPECTRUM1 S3: survivors exist, 3,851 (`SPECTRUM1_RESULTS.md`);
+38. SPECTRUM1 S4: the coupling window holds `0.365` of the symmetry-breaking points, inside `(0, 0.5)` (`SPECTRUM1_RESULTS.md`);
+39. SPECTRUM1 S6: 3,440 of 3,851 survivors pass the LHC limits, and some fall below them (`SPECTRUM1_RESULTS.md`);
+40. SPECTRUM1 S7: `p → K⁺ ν̄` median `4.71e27` yr, inside `[1e24, 1e31]` (`SPECTRUM1_RESULTS.md`);
+41. GENERATIONS1 N1: 8 Weyl nodes, 4 of each chirality, speed one cell per frame (`conformance/unify/GENERATIONS1_RESULTS.md`);
+42. GENERATIONS1 N2: 2 orbits of 4 under the chirality-keeping symmetries (`GENERATIONS1_RESULTS.md`);
+43. GENERATIONS1 N3: no family of three under the walk's exact group; the symmetric step gives `1 + 3 + 3 + 1` (`GENERATIONS1_RESULTS.md`);
+44. LINKS-1 S1: the U(1) chain against the dense reference to `2.74e-13` (`conformance/unify/LINKS1_RESULTS.md`);
+45. LINKS-1 S2: exact colour singlets in 20 of 20 cells (`LINKS1_RESULTS.md`);
+46. LINKS-1 S3: Casimir scaling of the string, slope/`C_F` = `0.999996` for SU(2) and SU(3) (`LINKS1_RESULTS.md`);
+47. the washout stake above 46: the crossing at `K = 55.25` and `55.24` inside the blind window `54.8` to `55.5` (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`, "K = 50 to 60").
+
+The count after this section: hits `27 + 20 = 47`; hits that are also convergent findings `10 + 9 = 19` (GROUP1 three, MASSES1 three, SPECTRUM1 one, GENERATIONS1 one, LINKS-1 one); ledger rows `24 + 6 = 30`; NEW unchanged. Two more measured results stand beside the count without a stake of their own: the cell's length, `3.25` to `3.71` Planck lengths (`conformance/unify/CELL1_RESULTS.md`), and the order coefficient's limit `c_∞ = 1`, whose forecast at `K = 50` to `60` landed within `0.0004` at `p = 0.5` (`conformance/unify/ORDER_LIMIT1_RESULTS.md`).
+
+**Ledger rows 31 and 32** (TRIPLET1, 2026-12-01):
+
+| started from | arrived at, and whose it is | closeness and caveats | record |
+|---|---|---|---|
+| the engine's two-loop running on SPECTRUM1's 3,851 survivors, each with its own thresholds | the colour-triplet mass that unification allows and the `K⁺ ν̄` lifetime it gives: Murayama and Pierce (hep-ph/0108104) | HIT on T2 and T4: median `M_HC = 6.17e15` GeV, median lifetime `6.6e26` yr | `conformance/unify/TRIPLET1_RESULTS.md` |
+| the Dimopoulos–Wilczek texture with `M' = r λ⟨45⟩`, no gauge condition | the suppression `τ ∝ 1/r²`: Babu and Barr (hep-ph/9306242) | HIT on T7: `r = 8.93e-4` at the median survivor | `conformance/unify/TRIPLET1_RESULTS.md` |
+
+**Hits 48 to 58:**
+
+48. TRIPLET1 T2: `M_HC = 7.84e15` GeV at one scale and a survivor median of `6.17e15`, inside their bands (`conformance/unify/TRIPLET1_RESULTS.md`);
+49. TRIPLET1 T3: `M_HC` moves by `×1.364` and `×0.729` at `±1σ` of `α_s`, inside the staked bands (`TRIPLET1_RESULTS.md`);
+50. TRIPLET1 T4: `p → K⁺ ν̄` median `6.60e26` yr inside `[5e25, 1e27]` (`TRIPLET1_RESULTS.md`);
+51. TRIPLET1 T6: with the couplings meeting, the Dimopoulos–Wilczek effective mass is `1.000` to `1.105` of `M_HC` over `r = 1e-3` to `1` (`TRIPLET1_RESULTS.md`);
+52. TRIPLET1 T7: the ratio `r = 8.93e-4` inside `[5e-4, 2e-3]` (`TRIPLET1_RESULTS.md`);
+53. TRIPLET1 T8: `ΔK = 3.06` inside `[2.8, 3.8]`, `23.6σ` of `α_s` (`TRIPLET1_RESULTS.md`);
+54. TRIPLET1 TC1: the charge-allowed bilinears of each component of the 10 as written before the run, `T` 3, `T̄` 2, `D` 2, `D̄` 2 (`TRIPLET1_RESULTS.md`);
+55. TRIPLET1 TC2: `16 × 16 = 126 + 120 + 10`, each once (`TRIPLET1_RESULTS.md`);
+56. LORENTZ1 theorem T1: the split walk's photon response vanishes identically, `Z_E`, `Z_B`, `Π_L` at `1e-17` (`conformance/unify/LORENTZ1_RESULTS.md`);
+57. LORENTZ1 gauge invariance: the vertex's Ward identity below `1e-14` at eight transfers, both plants failing it (`LORENTZ1_RESULTS.md`);
+58. LORENTZ1 axis symmetrisation, as a construction: the ordering average removes the 24 % single-ordering spread (`LORENTZ1_RESULTS.md`).
+
+The count after TRIPLET1 and LORENTZ1: hits `47 + 11 = 58`; hits that are also convergent findings `19 + 3 = 22` (T2, T4, T7); ledger rows `30 + 2 = 32`; NEW unchanged. Two results the TRIPLET1 record names as new stand beside the count until they are screened: gauge unification pins the Dimopoulos–Wilczek effective mass, and `p → e⁺ π⁰` at the survivors (median `1.43e35` yr). LORENTZ1's measured `κ = −3.063` (split walk) and `−4.690` (Cayley walk) stand there too.
+
+**Ledger rows 33 to 35** (RCHARGES1 and SPLIT1, 2026-12-01):
+
+| started from | arrived at, and whose it is | closeness and caveats | record |
+|---|---|---|---|
+| an exhaustive integer search over discrete R symmetries `Z_N^R`, `N = 3` to `48`, on SO(10)'s 16 and 10, with the SU(3) and SU(2) anomalies universal | the one `Z_4^R` that commutes with SO(10) and forbids the proton operator and the Higgsino mass: Lee, Raby, Ratz, Ross, Schieren, Schmidt-Hoberg and Vaudrevange (arXiv:1009.0905) | HIT on R1 and R2: the solutions are `(N, q, h) = (4, 1, 0)` and `(4, 3, 0)` only; two anomaly conditions imposed, not all | `conformance/unify/RCHARGES1_RESULTS.md` |
+| the same search on the two-ten texture, the 45 carrying a charge and breaking the symmetry to `Z_gcd(N, a)` | no R symmetry survives in a four-dimensional unified theory: Fallbacher, Ratz and Vaudrevange (arXiv:1109.4797) | HIT on R3 and R4: 0 of 1,726 textures forbid the proton operator or the Higgsino mass; one texture family, not the general theorem | `conformance/unify/RCHARGES1_RESULTS.md` |
+| the engine's spectrum with the Higgsino mass as input and scalars to 2,000 TeV | heavy scalars carry the triplet-mediated decay past the bound: Hisano, Kobayashi, Kuwahara and Nagata (arXiv:1304.3651) | HIT on H3 and H4: 83 points clear `5.9e33` yr, from a scalar scale of 150 TeV; tree-level Higgs mass | `conformance/unify/SPLIT1_RESULTS.md` |
+
+Hits 59 to 66:
+
+59. RCHARGES1 R1: the solution set over `N = 3` to `48` is `{(4, 1, 0), (4, 3, 0)}` (`conformance/unify/RCHARGES1_RESULTS.md`);
+60. RCHARGES1 R2: at both, `16 16 16 16`, `10 10` and the three matter-parity-breaking terms are forbidden (`RCHARGES1_RESULTS.md`);
+61. RCHARGES1 R3: 0 of 1,726 two-ten textures keep a symmetry that forbids the proton operator (`RCHARGES1_RESULTS.md`);
+62. RCHARGES1 R4: 0 of 1,726 keep one that forbids the Higgsino mass (`RCHARGES1_RESULTS.md`);
+63. SPLIT1 H1: with the bottom threshold kept, 17 survivors and none clears `5.9e33` yr (`conformance/unify/SPLIT1_RESULTS.md`);
+64. SPLIT1 H3: with it dropped, 83 of 257 survivors clear (`SPLIT1_RESULTS.md`);
+65. SPLIT1 H4: the smallest clearing scalar scale is `149.9` TeV, inside `[60, 600]` (`SPLIT1_RESULTS.md`);
+66. SPLIT1 H5: the largest bottom threshold at a clearing point is `0.0001`, below `0.10` (`SPLIT1_RESULTS.md`).
+
+The count after RCHARGES1 and SPLIT1: hits `58 + 8 = 66`; hits that are also convergent findings `22 + 6 = 28` (R1 to R4, H3, H4); ledger rows `32 + 3 = 35`; NEW unchanged. The scaffold's kernel gates (`engine/kernel/S0_RESULTS.md`, `S1_RESULTS.md`) are engineering gates and are not counted here.
+
+**Ledger row 36** (TRIPLET-C1, 2026-12-01):
+
+| what was run | the published result reached | verdict | record |
+|---|---|---|---|
+| the engine's two-loop running over 3,851 survivors with a tower of orbifold levels in place of the triplet's threshold, and an exhaustive count of `Z_4^R`-allowed terms | the triplet has no zero mode on the interval and dimension-five proton decay vanishes by an R symmetry: Kawamura (hep-ph/0012125); Hall and Nomura (hep-ph/0103125) | HIT on C5: 54 allowed terms, 0 baryon-violating, the triplet's propagator element exactly zero; the discrete `Z_4^R` in place of their `U(1)_R` | `conformance/unify/TRIPLET_C1_RESULTS.md` |
+
+Hits 67 to 73:
+
+67. TRIPLET-C1 C1: 3,649 of 3,851 survivors have a solution, `0.9475`, inside `[0.70, 0.97]` (`conformance/unify/TRIPLET_C1_RESULTS.md`);
+68. TRIPLET-C1 C2: at the median the tower is one level, `ln(M_s/M_c) = 0.2441`, inside `[0.10, 0.45]` (`TRIPLET_C1_RESULTS.md`);
+69. TRIPLET-C1 C2b: a tower of 100 levels needs `alpha_s = 0.1087`, inside `[0.105, 0.113]` (`TRIPLET_C1_RESULTS.md`);
+70. TRIPLET-C1 C3: `M_c = 7.830e15` and `M_s = 9.994e15` GeV at the median, inside their bands (`TRIPLET_C1_RESULTS.md`);
+71. TRIPLET-C1 C4: with matter on the unified wall `0.5533` of survivors fall below Super-Kamiokande's bound counting levels sharply and `0.3891` with the zeta rule; no heavy vector on the horizon wall (`TRIPLET_C1_RESULTS.md`);
+72. TRIPLET-C1 C5: the kaon channel is zero (`TRIPLET_C1_RESULTS.md`);
+73. TRIPLET-C1 C6: the Higgsino mass is forbidden under `Z_4^R` and allowed once it breaks, counts 0 and 1 (`TRIPLET_C1_RESULTS.md`).
+
+The count after TRIPLET-C1: hits `66 + 7 = 73`; hits that are also convergent findings `28 + 1 = 29` (C5); ledger rows `35 + 1 = 36`; NEW unchanged.

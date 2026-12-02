@@ -1,0 +1,2 @@
+E j=2 a=0 q=0.05 tol=1e-6 Z=2.802394100753e-1 imag=4.234e-17 boxes=438857 capped=512
+seconds 11.9

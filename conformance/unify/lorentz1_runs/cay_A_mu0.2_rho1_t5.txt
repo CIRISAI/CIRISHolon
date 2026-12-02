@@ -1,0 +1,2 @@
+A j=0 mu=0.2 rho=1 tol=1e-5 value=4.142028198588e-2 imag=0.000e0
+seconds 6.7

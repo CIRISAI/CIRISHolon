@@ -37,6 +37,7 @@
   "63b8bceeb04d0b5b74da6d0f4abd085e57927e34ee005e6bc4eeb573475f85d9": "standard/registry/twin.ocean_and_atmosphere.json",
   "663677660f1addb0c743373eb8e60fa23cd2ff65a95c075f2ffe89cdac80693e": "standard/registry/tiers.fluid_element.json",
   "6681644f8914e5ac6cf4d0fd713e5a4cc1e837b9e714d53e7be0aafe63c7da95": "standard/registry/sandbox.landscape.json",
+  "6b740978dafd4ce0e48226df6fab36490f1ad735f483068612abf688fcc1bbcb": "engine/ci-gates.sh",
   "6dde0e85d5ab58a16615f963fdf9f3f9026260f7318ac326ceb20aa03d13cf51": "engine/crates/holon-baryo/examples/frame_join.rs",
   "73f4bc99f9953dfd53ad6b48607006592d97b7b03ea2e798a4eac1e0b3c61c86": "engine/crates/holon-baryo/src/lib.rs",
   "73fa3a5e627923172a73987b4062cdd3f25ee90925b91c06e453f6b947c55eee": "standard/registry/twin.wm_power.json",
@@ -59,7 +60,6 @@
   "c599f2a613868f08f8959db72cf4d84b3100e113d794161353021bc4fa68e6b6": "conformance/omega/FRAME_JOIN1_STAKE.md",
   "c7b2919529fdeb7b65841dc2ff4e1f47a3685e5cc1d5fe5c376201d3b66f0ed6": "standard/registry/ladder.horizon.json",
   "c8e4aed98d8b4fc393f06062045a08d842b74e4027a5b6f5514d43c8d44cce49": "standard/registry/tiers.continuum.json",
-  "ccd86f4eca2a0e66ff516d982c525b9a2868cb4d17a9de3ff72ad8a9b89526e9": "engine/ci-gates.sh",
   "d103ec5616c8184fc03463f0afc97ceae67055edd93c411ce3303fc59738fc5c": "standard/registry/ladder.milky_way.json",
   "d37a21633b72e6d1cc4073b98cea037e11073b2b75153f7d8988d1eb9d401ba5": "standard/registry/air.json",
   "d5713843271c6fc7674d8b9a7999676ab0e8ce809157832a05defba0ebf15902": "standard/registry/ladder.baryon.json",
@@ -94,11 +94,11 @@
     "26fc56e3f9f09f2a3ad585ca5335ed2833cb5631ddbaf3fb42d133cd94d813c0",
     "3ec1563364f954b425ba969c46352803e5abb424736c1459010b160997d16305",
     "5de8fce77c3074455f559b335dca8e4d305498e5af3a5787a6de751473ed0fe5",
+    "6b740978dafd4ce0e48226df6fab36490f1ad735f483068612abf688fcc1bbcb",
     "73f4bc99f9953dfd53ad6b48607006592d97b7b03ea2e798a4eac1e0b3c61c86",
     "9ae7f46aa85b9912b1c5b8d1dc28c8e5cb44aecc1f8b5b90d637f728a42b0013",
     "9b747d03f1e23e8906f3a1e1e7458f7aa427e00deb67f3a3756bc65c2062056c",
-    "b708994ac9dc5a8d9bfdc61900be84f68d7e713bccf1fdf21ad5d748e3959404",
-    "ccd86f4eca2a0e66ff516d982c525b9a2868cb4d17a9de3ff72ad8a9b89526e9"
+    "b708994ac9dc5a8d9bfdc61900be84f68d7e713bccf1fdf21ad5d748e3959404"
    ],
    "body": {
     "bound": [
@@ -130,9 +130,9 @@
     "51a785401839813ef987b2e2b31be2fd4e7c9b721d7abc889a0442664fea855f",
     "5de8fce77c3074455f559b335dca8e4d305498e5af3a5787a6de751473ed0fe5",
     "62b23b26cba8121ba0af69b52c712b75bc56cec1bd58c7f9f1b9337fad1a327d",
+    "6b740978dafd4ce0e48226df6fab36490f1ad735f483068612abf688fcc1bbcb",
     "6dde0e85d5ab58a16615f963fdf9f3f9026260f7318ac326ceb20aa03d13cf51",
-    "c599f2a613868f08f8959db72cf4d84b3100e113d794161353021bc4fa68e6b6",
-    "ccd86f4eca2a0e66ff516d982c525b9a2868cb4d17a9de3ff72ad8a9b89526e9"
+    "c599f2a613868f08f8959db72cf4d84b3100e113d794161353021bc4fa68e6b6"
    ],
    "body": {
     "bound": [
@@ -164,8 +164,8 @@
     "51a785401839813ef987b2e2b31be2fd4e7c9b721d7abc889a0442664fea855f",
     "5ab7fc2d2c463585599af389f918db9a72588d28b61c40ead8c2c491b48d2073",
     "5de8fce77c3074455f559b335dca8e4d305498e5af3a5787a6de751473ed0fe5",
+    "6b740978dafd4ce0e48226df6fab36490f1ad735f483068612abf688fcc1bbcb",
     "9b64c1a841e56c689b2f037224f5baa4fba5737559d197f9606094b5d66998c4",
-    "ccd86f4eca2a0e66ff516d982c525b9a2868cb4d17a9de3ff72ad8a9b89526e9",
     "ed0bafa43eca4fbb003a5b34c1e30f8452a4407fe275856a53c926e7d6173ca8"
    ],
    "body": {

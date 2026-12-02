@@ -24,9 +24,10 @@ What the run shows:
   excess itself by up to `0.25 %`.
 - **A swinging drive on one axis moves it, by an amount and sign set by the drive's phase.** The
   shift is a sinusoid over the phase: `dF_1 = 0.001757 cos phi - 0.000508 sin phi`, amplitude
-  `0.001829`, 44 times the even drive's largest shift, with `dF_2 = -dF_1` to 2 %. The first frame's
-  share gains what the second loses; the third frame's share (`1 - F_2`) and the total are unmoved
-  at this size.
+  `0.001829`, 44 times the even drive's largest shift, with `dF_2 = -dF_1` to 2 %. The three frames' shares are
+  `F_1`, `F_2 - F_1` and `1 - F_2`, so they move by `+d`, `-2d`, `+d`: the two frames that hold axis 1 as
+  two unit steps gain alike and the frame that holds it as one double step loses, the sum fixed
+  at one. `dF_2 = -dF_1` also keeps the two ways of writing two thirds, `F_2` and `1 - F_1`, equal.
 - **A still drive on one axis does not move it in proportion.** Its shift reverses sign between
   `eps = 0.03` and `0.06` and stays under the bar at `0.06`. D2 was staked as a linear response and
   is not one at these strengths. The still drive also changes the history's total phase on axis
@@ -34,4 +35,13 @@ What the run shows:
 
 Owed (campaign 105, next run): the still drive's curve over `eps` from `0.005` to `0.1` with the
 strength at which it turns; the swinging drive's amplitude against its strength and its number of
-cycles; and whether the three-frame shares still sum to one under each.
+cycles.
+
+## What keeps the shares exact
+
+The even drive is the answer to the question the stake left open. When the three axes are
+treated alike the shares stay at thirds whatever the history does, by symmetry (D1, and the
+paper argument before it). Exact thirds are the three axes being equivalent. In the model a
+charge of a third is as exact as space is the same in its three directions, and the measured
+neutrality of matter reads as a measurement of that sameness: with `u = 1 - F_1`, `d = -F_1` and the
+electron at `-1`, hydrogen's charge under an uneven drive is `-3 d`.

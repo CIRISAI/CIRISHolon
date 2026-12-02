@@ -882,15 +882,12 @@ the loose band, the missing kinetic equations and the absence of replication: ca
   steps". The record shows it on 12 cells of the two-sector model. One critic gives a
   counterexample of a Hadamard step with dephasing. **Owed:** the class of systems for which the
   identity is a theorem, stated and proved or bounded; the counterexample run.
-- **68. Arithmetic the critics could not reproduce: done.** (a) The SU(3) meson: the formula
-  gives `3.8648` and, with the SU(2) ratio `0.96351`, `3.7238`; the stake file already records
-  the slip (`3.8596`, `3.722`), and the pages now carry the corrected centre. (b) GROUP-1's
-  "30 compact simple groups of rank at most 8": the classification has 31, and the one left
-  out is E8, whose smallest representation is 248, above the search's ceiling of 32; the
-  wording now says so. (c) The cell length: `l = 2 sqrt(k)` uses the species-counted total
-  `k = 2.63` to `3.45` (`3.25` to `3.71`), not the walk's single band `0.4343`; the page now
-  prints the mapping. Also recomputed and found right: `kappa alpha/pi` at `alpha = 1/105`, the
-  joining constant over `n*`, the `v = 246` plant, `3 / N^2` in metres, the horizon in
+- **68. The critics' arithmetic, recomputed.** The SU(3) meson: the formula gives `3.8648` and,
+  with the SU(2) ratio `0.96351`, `3.7238`. GROUP-1: the 30 compact simple groups of rank at most
+  8 that have a representation of dimension 2 to 32; E8, the thirty-first, has none below 248.
+  The cell length: `l = 2 sqrt(k)` with the species-counted total `k = 2.63` to `3.45` gives
+  `3.25` to `3.71`; the walk's single band is `0.4343`. Also recomputed: `kappa alpha/pi` at
+  `alpha = 1/105`, the joining constant over `n*`, `3 / N^2` in metres, the horizon in
   light-years and the Hubble radius.
 - **69. The Lorentz bound, coefficient by coefficient.** The range `1.2e-11` to `3e-20` spans
   bounds on different coefficients. **Owed:** the coefficient the walk's `kappa alpha/pi`

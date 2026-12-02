@@ -1,0 +1,66 @@
+{
+  "spec": "ciris/holon-decl/0",
+  "id": "ladder.one_cell",
+  "name": "one cell, one frame",
+  "plain": "Computed live, drawn as a diagram: nothing this small can be seen. The grid is the frame's own arithmetic (holon-closure, frame.rs): one cell is the Planck length, 1.6e-35 m, and one frame is the Planck time, 5.4e-44 s. A thing in cell zero walks the grid: each frame it travels one cell, right or left, and is then read by a fixed coin (the discrete-time Dirac walk of D'Ariano and Perinotti; the Hadamard walk of Aharonov, Davidovich and Zagury; Feynman, and Jacobson and Schulman, walked such grids first). The engine computes every cell's amplitude at every frame, in holon-closure (walk.rs), and holds its total at one and its spread to Konno's law in its tests; the amber and green are the density moving right and left, and the straight edges are light, one cell per frame. The rows below the present are the frames already taken, stacked and never edited; the fainter rows above are frames not yet taken. The constants are CODATA 2018 values typed from memory of the tables and held only by the module's own consistency tests. That space is a grid of cells and time a count of frames is the project's reading (STANCE.md statement 10), not a measurement.",
+  "status": "simulated",
+  "standing": "rung",
+  "carrier": {
+    "state": "a grid of cells in one space dimension, a thing in cell zero walking it (two amplitudes per cell: travel one cell, then a fixed coin), and the frames already taken stacked below it",
+    "unit_log10_m": -35
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/crates/holon-closure/src/walk.rs"
+  },
+  "below": [],
+  "source": [
+    {
+      "path": "engine/crates/holon-closure/src/frame.rs",
+      "note": "the cell is PLANCK_LENGTH_M and the frame PLANCK_TIME_S, CODATA 2018, typed from memory of the tables"
+    },
+    {
+      "path": "STANCE.md",
+      "note": "statement 10: the universe runs at a frame rate"
+    },
+    {
+      "path": "engine/crates/holon-closure/src/walk.rs",
+      "note": "the walk: unitary to 1e-12, nothing past the light cone, spread equal to Konno's law (tests in the file)"
+    }
+  ],
+  "views": [
+    {
+      "id": "picture",
+      "reads": "the rung's marks at the zoom's metres per pixel",
+      "consumers": [
+        {
+          "id": "holon_draw",
+          "kind": "renderer",
+          "budget": {
+            "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
+            "bound": 1.0,
+            "unit": "px"
+          }
+        }
+      ]
+    }
+  ],
+  "certificate": {
+    "kind": "none"
+  },
+  "draw": {
+    "rung": "one cell, one frame",
+    "marks": [
+      "disc",
+      "line",
+      "quad"
+    ],
+    "span_z": [
+      -38,
+      -34.5
+    ],
+    "join_below": "none",
+    "join_above": "fade",
+    "label": "simulated live"
+  }
+}

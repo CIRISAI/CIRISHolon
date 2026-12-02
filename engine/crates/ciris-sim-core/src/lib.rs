@@ -64,6 +64,7 @@ pub mod entropy;
 pub mod linalg;
 pub mod structure;
 pub mod tables;
+pub mod ambient;
 pub mod dynamics;
 pub mod gaps;
 pub mod field;

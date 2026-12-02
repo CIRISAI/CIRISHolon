@@ -13,7 +13,12 @@
     "kind": "computed",
     "engine": "engine/crates/holon-render/src/hadron.rs"
   },
-  "below": [],
+  "below": [
+    {
+      "id": "ladder.counted_gap",
+      "relation": "theory_change"
+    }
+  ],
   "views": [
     {
       "id": "picture",
@@ -43,14 +48,11 @@
       "rod"
     ],
     "span_z": [
-      -20.0,
+      -18.75,
       -17.6
     ],
     "join_below": "cut",
     "join_above": "fade",
     "label": "simulated live"
-  },
-  "owed": [
-    "The engine joins this rung below by a cut, and nothing is declared below it: the rung the cut leads to (the 3+1D gauge field) is not on main."
-  ]
+  }
 }

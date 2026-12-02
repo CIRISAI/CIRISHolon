@@ -2,8 +2,37 @@
 # Workspace invariants, each one empirically derived rather than assumed.
 # Run from the workspace root.
 set -u; fail=0
-ok(){ printf "  PASS  %s\n" "$1"; }
-no(){ printf "  FAIL  %s\n" "$1"; fail=1; }
+# PR SCOPE (2026-12-01). On a pull request the workflow sets CI_AFFECTED from ci-affected.sh:
+# the packages the change touches and every package that depends on them, or NONE. A cargo
+# call that names packages (-p, --manifest-path) none of which is in that set does not run,
+# and the gate it belongs to prints SKIP, never PASS or FAIL. A gate with one call that ran
+# reports normally. Unset (main, a local run, a change to the workspace or this script),
+# every gate runs. Main runs every gate after every merge.
+_ci_flag=$(mktemp -d)
+cargo(){
+  if [ -n "${CI_AFFECTED:-}" ]; then
+    local a prev="" named=0 want=0 p
+    for a in "$@"; do
+      p=""
+      [ "$prev" = "-p" ] && p="$a"
+      if [ "$prev" = "--manifest-path" ]; then
+        p=$(grep -m1 '^name = ' "$a" 2>/dev/null | sed -E 's/^name = "(.*)"$/\1/')
+        [ -z "$p" ] && p=$(basename "$(dirname "$a")")
+      fi
+      if [ -n "$p" ]; then
+        named=1
+        case " $CI_AFFECTED " in *" $p "*) want=1 ;; esac
+      fi
+      prev="$a"
+    done
+    if [ "$named" -eq 1 ] && [ "$want" -eq 0 ]; then : > "$_ci_flag/skipped"; return 0; fi
+  fi
+  : > "$_ci_flag/ran"
+  command cargo "$@"
+}
+_ci_skipped(){ [ -e "$_ci_flag/skipped" ] && [ ! -e "$_ci_flag/ran" ]; }
+ok(){ if _ci_skipped; then printf "  SKIP  %s (not touched by this PR)\n" "$1"; else printf "  PASS  %s\n" "$1"; fi; rm -f "$_ci_flag/skipped" "$_ci_flag/ran"; }
+no(){ if _ci_skipped; then printf "  SKIP  %s (not touched by this PR)\n" "$1"; else printf "  FAIL  %s\n" "$1"; fail=1; fi; rm -f "$_ci_flag/skipped" "$_ci_flag/ran"; }
 
 # 1. The no_std core must build for native and BOTH wasm targets, on its own.
 #    Use -p, never --workspace: a sibling's features can pull in a C++ build script.
@@ -976,6 +1005,16 @@ if command -v node >/dev/null 2>&1; then
          no "workbench artifact runs (ledgered hand, fired fences, bit-identical replay)"; }
 else
   no "workbench artifact gate needs node, which is not on PATH (NOT skipped)"
+fi
+
+# 12. THE LADDER'S ARTIFACT, RUN (docs/ladder/smoke.mjs). The page's wasm is not committed, so this
+#     runs only where build-web.sh has built it (pages.yml always does, and runs the same file
+#     as a required step); with no wasm the gate is not run and says nothing.
+if command -v node >/dev/null 2>&1 && [ -f ../docs/ladder/holon_draw_ladder.wasm ]; then
+  node ../docs/ladder/smoke.mjs >/dev/null 2>&1 \
+    && ok "ladder artifact runs (story sentences, counts and fine print agree with the engine)" \
+    || { node ../docs/ladder/smoke.mjs 2>&1 | sed 's/^/    /'; \
+         no "ladder artifact runs (story sentences, counts and fine print agree with the engine)"; }
 fi
 
 # The end pages under docs/ladder/ cite the SHA-256 of the frame

@@ -12,8 +12,8 @@
 //! to the next are all decided by what a pixel resolves, so a phone and a large screen at the
 //! same `z` show the same thing at the same sharpness, and a larger window shows more of it.
 //! The view's height in metres is `10^z` times its height in device pixels. The range runs
-//! from -20 (the inner end of what this repository computes: the hadron tier's lattice, about
-//! a femtometre across a view) to about 24 (the observable universe, 8.8e26 m, across a
+//! from -38 (one Planck cell, `1.6e-35 m`, a little over half a cell across a view; see the
+//! CORRECTION at [`Z_MIN`]) to about 24 (the observable universe, 8.8e26 m, across a
 //! thousand pixels). Nothing on the ladder is ever positioned in
 //! absolute metres. Each [`Rung`] has its own UNIT (10^`unit` metres) and its own origin;
 //! a rung's marks are f32 in that unit about that origin, and the camera is placed in the
@@ -119,12 +119,19 @@ impl Band {
     }
 }
 
-/// The ends of the ladder: the Planck length, and the diameter of the observable universe
+/// The ends of the ladder: one Planck cell, and the diameter of the observable universe
 /// (about 8.8e26 m), each with a little room.
-/// The inner end is where this repository's computation ends (the lead, 2026-11-15: the hadron
-/// tier below the atom is computed; an invented vacuum below it is not drawn): the 1+1D QCD
-/// chain's lattice spacing at about a femtometre across a view, not the Planck length.
-pub const Z_MIN: f64 = -20.0;
+///
+/// CORRECTION (2026-11-29, the lead lifted the ruling below). This was `-20.0`, the end of
+/// what this repository computed, on the lead's ruling of 2026-11-15 (the hadron tier below
+/// the atom is computed; an invented vacuum below it is not drawn). The grid is now on the
+/// record as arithmetic the engine computes (`holon-closure/src/frame.rs`: a cell is the Planck
+/// length, a frame the Planck time), so the ladder extends down to ONE CELL, `1.6e-35 m`: at
+/// `-38` a view a thousand pixels across is a little over half a cell. The stretch between the
+/// cell and the first computed rung has nothing computed in it; it is a COUNTED GAP and says
+/// so (`holon-draw-ladder`, scene 3). The old value was a price in a regime: the regime was
+/// "what the engine has a rung for", and the frame module is a rung.
+pub const Z_MIN: f64 = -38.0;
 pub const Z_MAX: f64 = 24.5;
 
 /// The view's height in metres for `z` (log10 metres per device pixel) on a viewport

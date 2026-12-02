@@ -1,0 +1,300 @@
+// The ladder page's browser artifact, RUN rather than built.
+//
+// `pages.yml` builds `holon_draw_ladder.wasm` from the commit being deployed and the page loads
+// it; nothing in that RUNS the engine through its ABI the way the page does. This does, with a
+// text provider that records every string the engine asks the host to draw, so what is checked
+// is what a visitor would be shown. It is a WIRING check: the numbers themselves are held by
+// `holon-closure/tests/frame.rs` against `conformance/omega/FRAME_SUMMARY.txt`, and by the
+// ladder's own tests (`cargo test -p holon-draw-ladder`). What this adds is that the page, the
+// exports and the engine agree.
+//
+// The wasm is not committed. Point `LADDER_WASM` at a build (`engine/crates/holon-draw-ladder/build-web.sh`
+// puts one in docs/ladder/), or run after that script; with no wasm the gate says so and exits 2.
+//
+//   1. THE CONTRACT. Every `hl_*` export the page calls resolves; every element id the page
+//      writes exists in its markup; the page formats no number (no toFixed, toPrecision or
+//      toExponential: the engine owns the digits).
+//   2. THE RANGE. The zoom runs from one cell (z = -38) to the horizon with a drawn rung and the
+//      overlay pass at every step, so no zoom shows nothing.
+//   D. THE DOCK (the page's one text box). As the page sets the overlay on rails the engine
+//      draws NO text over the scene at any told scene: no caption panel, chip, fine print,
+//      readout or control. Exploring freely it draws its navigation control and nothing else.
+//      Every told scene has sentences with no digit, shown as beats one at a time; its live line
+//      (`hl_story_status`) is never empty and changes across the hold; scene 2's zoom moves and
+//      its count of cells climbs; scene 11 says now at 13.8 billion years and runs on. The
+//      navigation control stands above the dock. No touch, wheel or key on the canvas pauses.
+//   3 to 7. THE ENGINE'S OWN CAPTION, which this page turns off and a host (the twin) may show:
+//      its sentences, counts, fine print, the horizon's control and the two ends agree with the
+//      frame module's exports, as before.
+//   8. THE REGISTRY'S ROWS, asked through the exports, are the engine's.
+//   9. THE END CARD: the end sentence and the two links, in the dock.
+//
+// Exit 0 on success, 1 with a named failure, 2 when there is no wasm to run. Node only.
+import { readFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const wasmPath = process.env.LADDER_WASM || join(here, "holon_draw_ladder.wasm");
+if (!existsSync(wasmPath)) {
+  console.error(`no wasm at ${wasmPath}: build it with engine/crates/holon-draw-ladder/build-web.sh or set LADDER_WASM`);
+  process.exit(2);
+}
+const html = readFileSync(join(here, "index.html"), "utf8");
+let failures = 0;
+const check = (name, ok, detail = "") => {
+  if (!ok) { failures++; console.error(`FAIL  ${name}${detail ? "  " + detail : ""}`); } else console.log(`ok    ${name}`);
+};
+
+// ---- 1. the page's contract -------------------------------------------------------------
+const called = [...new Set([...html.matchAll(/\bw\.(hl_[a-z0-9_]+)/g)].map((m) => m[1]))];
+const ids = [...new Set([...html.matchAll(/getElementById\("([^"]+)"\)/g)].map((m) => m[1]))];
+check("the page formats no number", !/toFixed|toPrecision|toExponential/.test(html));
+check("the page builds the ladder (hl_band) before it reads the story's homes", html.indexOf("w.hl_band(") >= 0 && html.indexOf("w.hl_band(") < html.indexOf("hl_story_len()"));
+for (const id of ids) check(`the page's element #${id} exists in its markup`, new RegExp(`id="${id}"`).test(html));
+
+// ---- the engine, with a recording text provider -----------------------------------------
+let w = null;
+const dec = new TextDecoder();
+let captured = [];
+const env = {
+  host_text(ptr, len, style, out) {
+    const s = dec.decode(new Uint8Array(w.memory.buffer, ptr, len));
+    captured.push(s);
+    const o = new Float32Array(w.memory.buffer, out, 8);
+    o[0] = 7 * len; o[1] = 15; o[2] = 0; o[3] = 0; o[4] = 1; o[5] = 1; o[6] = 0; o[7] = 0;
+  },
+};
+const { instance } = await WebAssembly.instantiate(readFileSync(wasmPath), { env });
+w = instance.exports;
+for (const name of called) check(`export ${name} resolves`, typeof w[name] === "function");
+const str = (len) => dec.decode(new Uint8Array(w.memory.buffer, w.hl_text_ptr(), len));
+const W = 1000, H = 800;
+w.hl_band(0, 0, 0);
+w.hl_overlay(1, 1);
+const told = [];
+for (let i = 0; i < w.hl_story_len(); i++) told.push(w.hl_story_scene(i));
+const view = (z, yaw = 0.8, pitch = 0.42) => { captured = []; w.hl_text_stale(); return w.hl_view(z, yaw, pitch, W, H, 1, 0); };
+const readouts = () => { const r = []; for (let k = 0; k < w.hl_readouts(); k++) r.push({ value: w.hl_readout_value(k), fn: str(w.hl_readout_text(k, 2)), exact: str(w.hl_readout_text(k, 3)), words: str(w.hl_readout_text(k, 4)), label: str(w.hl_readout_text(k, 0)) }); return r; };
+const sentences = () => { const s = []; for (let k = 0; k < w.hl_sentences(); k++) s.push(str(w.hl_sentence(k))); return s; };
+const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
+
+// ---- 2. the range -----------------------------------------------------------------------
+{
+  let empty = null;
+  for (let z = -37.7; z <= 24.2; z += 0.1) if (view(z) < 2) { empty = z; break; }
+  check("a rung and the overlay are drawn at every zoom from one cell to the horizon", empty === null, `nothing drawn at z = ${empty}`);
+  check("the range reaches one cell", w.hl_clamp_z(-100) === -38, `clamped to ${w.hl_clamp_z(-100)}`);
+}
+
+// ---- D. the dock: the page's one text box -------------------------------------------------
+{
+  check("the page never asks the engine for its caption panel", /w\.hl_overlay\(0, /.test(html) && !/w\.hl_overlay\(1/.test(html));
+  check("the page has one text box: no numbers table, end panel, top bar or fine-print toggle", !/id="numbers"|id="end"|id="rail-open"|the numbers, in full|hl_story_fine|hl_story_slide|hl_story_act|hl_caption_line/.test(html));
+  check("the dock is a card at the bottom centre, CEWPOS's width", /#rail \{ position: fixed; left: 50%; bottom: max\(14px, env\(safe-area-inset-bottom\)\); transform: translateX\(-50%\); width: min\(720px, 94vw\)/.test(html));
+  // a touch never pauses: the canvas has no handler that pauses, and on rails takes no gesture
+  {
+    // the one statement that pauses is in the dock's own click handler, after the last canvas listener
+    const sets = [...html.matchAll(/rail\.paused = (!rail\.paused|true)/g)].map((m) => m.index);
+    check("nothing but the dock's Pause button pauses the story", !/railPause/.test(html) && sets.length === 1 && html.lastIndexOf('railEl.addEventListener("click"', sets[0]) > html.lastIndexOf("canvas.addEventListener(", sets[0]) && /data-r="pause"/.test(html));
+  }
+  for (const ev of ["pointerdown", "wheel"]) {
+    const at = html.indexOf(`canvas.addEventListener("${ev}"`);
+    check(`on rails the canvas takes no ${ev}`, at >= 0 && html.indexOf(`canvas.addEventListener("${ev}"`, at + 1) < 0 && /if \(guided\(\)\) return;/.test(html.slice(at, at + 420)));
+  }
+  check("on rails no key moves or pauses the view", /addEventListener\("keydown", \(e\) => \{\s*if \(guided\(\)\) return;/.test(html) && (html.match(/addEventListener\("keydown"/g) || []).length === 1);
+
+  const navWords = (s) => /^(N|S|[▲▼◀▶↥↧⌂−+]|-?\d+°)$/.test(s);
+  for (let i = 0; i < told.length; i++) {
+    const n = told[i];
+    const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
+    // on rails, as the page sets it
+    w.hl_overlay(0, 0);
+    view(z, yaw, pitch);
+    // the horizon names its own rings and its timeline ON the picture; nothing else is drawn in words
+    const own = n === 11 ? ["the edge we can see", "the biggest it will ever get", "now", "now · 13.8 billion years", "start", "far ahead"] : n === 12 ? ["the edge we can see", "measured in the sky", "worked out by the engine", "less than 2×", "now", "now · 13.8 billion years", "start", "far ahead"] : [];
+    check(`scene ${n} on rails: the engine draws no caption, chip, fine print or control over the scene`, captured.every((x) => own.includes(x)), JSON.stringify(captured.filter((x) => !own.includes(x)).slice(0, 3)));
+    if (n >= 11) check(`scene ${n}: its rings and its timeline are named on the picture, with NOW`, ["the edge we can see", n === 11 ? "the biggest it will ever get" : "measured in the sky", "now · 13.8 billion years", "start", "far ahead"].concat(n === 12 ? ["worked out by the engine", "less than 2×"] : []).every((x) => captured.includes(x)), JSON.stringify(captured));
+    check(`scene ${n} on rails: nothing on the canvas can be picked`, [[100, 700], [500, 400], [950, 700], [950, 300]].every(([x, y]) => w.hl_pick(x, y) === 0));
+    // exploring freely: the navigation control and nothing else
+    w.hl_overlay(0, 1);
+    view(z, yaw, pitch);
+    check(`scene ${n} exploring freely: the only text drawn is the navigation control's and the picture's own labels`, captured.length > 0 && captured.every((x) => navWords(x) || own.includes(x)), JSON.stringify(captured.filter((s) => !navWords(s) && !own.includes(s)).slice(0, 3)));
+    // the sentences, as beats
+    const count = w.hl_story_sentences(i), ss = [];
+    for (let k = 0; k < count; k++) ss.push(str(w.hl_story_sentence(i, k)));
+    check(`scene ${n}: it has sentences, none with a digit, none over fifteen words`, count >= 2 && ss.every((x) => x.length > 0 && !/[0-9]/.test(x) && x.split(/\s+/).length <= 15), ss.find((x) => /[0-9]/.test(x)));
+    const hold = w.hl_story_hold(i), beats = [];
+    for (let t = 0; t < hold; t += 0.1) beats.push(w.hl_story_beat(i, t));
+    check(`scene ${n}: its sentences are shown one at a time, in order, each for a second and a half or more`, beats[0] === 0 && beats[beats.length - 1] === count - 1 && beats.every((b, k) => k === 0 || b === beats[k - 1] || b === beats[k - 1] + 1) && [...Array(count).keys()].every((k) => beats.filter((b) => b === k).length >= 15), JSON.stringify(beats.filter((b, k) => k === 0 || b !== beats[k - 1])));
+    // the live line, played as the page plays the hold: a view and a sixtieth of a second per frame
+    w.hl_overlay(0, 0);
+    w.hl_advance(1 / 60);
+    const lines = [], zs = [], cells = [];
+    for (let f = 0; f / 60 <= hold; f++) {
+      const t = f / 60, zt = w.hl_story_zoom(i, t);
+      w.hl_view(zt, yaw, pitch, W, H, 1, t);
+      w.hl_advance(1 / 60);
+      if (f % 15 === 0) { lines.push(str(w.hl_story_status())); zs.push(zt); cells.push(w.hl_readout_value(0)); }
+    }
+    const distinct = new Set(lines).size;
+    check(`scene ${n}: the live line is never empty and never long`, lines.every((x) => x.trim().length > 0 && x.length <= 96), lines.find((x) => !x.trim() || x.length > 96));
+    if ([1, 2, 11, 12].includes(n)) check(`scene ${n}: the live line changes across the hold (${distinct} lines in ${hold} s)`, distinct >= Math.floor(hold), `${distinct}`);
+    if (n === 1) check("scene 1: the line counts frames, and the light is as many cells out", lines.every((x) => { const m = x.match(/^Frame (\d+) · the light is (\d+) cells? out$/); return m && m[1] === m[2]; }), lines[3]);
+    if (n === 2) {
+      check("scene 2: the view zooms out all the way through the hold", zs.every((x, k) => k === 0 || x > zs[k - 1]) && zs[zs.length - 1] - zs[0] > 14, `${zs[0]} to ${zs[zs.length - 1]}`);
+      check("scene 2: the count of cells across the view climbs, and the line says it in the engine's words", cells.every((x, k) => (k === 0 || x > cells[k - 1]) && lines[k] === "Cells across this view: " + str(w.hl_plain_number(x))), lines[5]);
+    } else check(`scene ${n}: it is held at its home`, zs.every((x) => x === z));
+    if (n === 11) {
+      check("scene 11: the line says now at 13.8 billion years, with the share of the record written", lines.includes("13.8 billion years · now · 69% of the record is written"), lines.find((x) => /now/.test(x)));
+      const ages = lines.map((x) => Number(x.split(" ")[0]));
+      check("scene 11: time does not stop: the age climbs from the start past now and far beyond", ages.every((a, k) => k === 0 || a >= ages[k - 1]) && ages[0] < 2 && ages[ages.length - 1] > 30 && /after now · [0-9.]+% written, still growing$/.test(lines[lines.length - 1]), lines[lines.length - 1]);
+    }
+    if (n === 12) check("scene 12: the line gives the engine's ratio, less than twice, and is no colour legend", lines.every((x) => /billion years · the engine's size is 1\.9 times the measured size: less than twice$/.test(x) && !/ring/i.test(x)) && w.hl_frame_ends(4) / w.hl_frame_ends(2) < 2, lines[lines.length - 1]);
+  }
+  // the navigation control stands above the dock: a phone, the dock's 250 CSS pixels at the foot
+  {
+    const [pw, ph, dpr, dock] = [1081, 2402, 2.625, 656];
+    w.hl_overlay(0, 1);
+    w.hl_inset(dock);
+    w.hl_view(w.hl_story_home(0, 0), 0.8, 0.42, pw, ph, dpr, 0);
+    const box = [6, 7, 8, 9].map((k) => w.hl_nav(k));
+    check("on a 412 by 915 phone the navigation control stands above the dock", box[3] <= ph - dock && box[1] >= 0 && box[2] <= pw && box[2] > box[0], JSON.stringify(box));
+    w.hl_inset(0);
+    w.hl_view(w.hl_story_home(0, 0), 0.8, 0.42, pw, ph, dpr, 0);
+    check("and with no dock it stands at the foot of the window", w.hl_nav(9) > ph - dock);
+  }
+  check("exploring freely the card is named by the rung on screen", (() => { w.hl_view(w.hl_story_home(told.indexOf(11), 0), 0, 1.5, W, H, 1, 0); return str(w.hl_rung_name()) === "The horizon"; })());
+  w.hl_overlay(1, 1);
+}
+
+// ---- 3 and 4. the engine's own caption (a host's): every scene told, its sentences, its counts
+check("the story tells scenes 1, 2, 9, 10, 11 and 12", JSON.stringify(told) === "[1,2,9,10,11,12]", JSON.stringify(told));
+for (let i = 0; i < told.length; i++) {
+  const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
+  view(z, yaw, pitch);
+  const at = w.hl_story_at();
+  check(`scene ${told[i]}: the engine says it is telling it at z = ${z}`, at === told[i], `says ${at}`);
+  const ss = sentences();
+  check(`scene ${told[i]}: it shows sentences`, ss.length >= 3, `${ss.length}`);
+  check(`scene ${told[i]}: no sentence has a digit`, ss.every((s) => !/[0-9]/.test(s)), ss.find((s) => /[0-9]/.test(s)));
+  const drawn = new Set(captured.flatMap((s) => s.split(/\s+/)));
+  const missing = ss.flatMap((s) => s.split(/\s+/)).filter((t) => t && !drawn.has(t));
+  check(`scene ${told[i]}: every word of every sentence was handed to the text provider`, missing.length === 0, missing.slice(0, 4).join(" "));
+  const r = readouts();
+  const metres = Math.pow(10, z) * W;
+  check(`scene ${told[i]}: cells across the view equal frame::cells`, r[0].fn === "frame::cells" && near(r[0].value, w.hl_frame_cells(metres), 1e-9), `${r[0].value} vs ${w.hl_frame_cells(metres)}`);
+  check(`scene ${told[i]}: frames across the view equal frame::frames`, r[1].fn === "frame::frames" && near(r[1].value, w.hl_frame_frames(metres / 299792458), 1e-9), `${r[1].value} vs ${w.hl_frame_frames(metres / 299792458)}`);
+  for (let k = 0; k < 2; k++) {
+    check(`scene ${told[i]}: the words for number ${k} are plain_number of the export`, r[k].words === str(w.hl_plain_number(r[k].value)) && r[k].words.length > 0, r[k].words);
+    check(`scene ${told[i]}: those words are in the sentence shown`, ss.some((s) => s.includes(r[k].words)), r[k].words);
+  }
+}
+
+// ---- 5. the fine print ------------------------------------------------------------------
+{
+  const z = w.hl_story_home(told.indexOf(11), 0);
+  view(z);
+  const closed = captured.flatMap((s) => s.split(/\s+/));
+  check("the fine print is closed until a chip is tapped", !closed.includes("[frame::dark_energy_fraction]"));
+  const was = w.hl_story_fine_open();
+  const r = w.hl_story_act(0x51000001);
+  check("a tap on a chip opens the fine print and asks the host to fly nowhere", Number.isNaN(r) && w.hl_story_fine_open() === 1 && was === 0);
+  // the scene's clock starts at the start when the scene is entered; the control sets it to now
+  view(w.hl_story_home(told.indexOf(12), 0), 0.8, 0.42); // scene 12 reports the age now, frames
+  const nowT = readouts().find((x) => x.fn === "frame::age_frames").value;
+  view(z); // entering scene 11 starts its clock at the start
+  w.hl_control_set(nowT);
+  view(z);
+  const words = new Set(captured.flatMap((s) => s.split(/\s+/)));
+  const rs = readouts();
+  for (const x of rs) {
+    check(`fine print: ${x.fn} is named`, words.has(`[${x.fn}]`));
+    check(`fine print: the figure drawn for ${x.fn} is the export's, to four figures`, words.has(x.exact) && near(Number(x.exact), x.value, 6e-4), `${x.exact} vs ${x.value}`);
+  }
+  const share = rs.find((x) => x.fn === "frame::dark_energy_fraction");
+  check("the horizon opens at now: dark energy's share is 0.685", share && near(share.value, 0.685, 1e-3) && share.exact === "0.6850", share && share.exact);
+  const nfin = rs.find((x) => x.fn === "frame::final_horizon_cells");
+  const cap = rs.find((x) => x.fn === "frame::record_capacity");
+  check("the Record's capacity is in nats", cap && cap.label.includes("entropy") && (/nats/).test(str(w.hl_readout_text(rs.indexOf(cap), 1))), cap && cap.label);
+  check("the final horizon is 1.026e61 cells", nfin && nfin.exact === "1.026e61", nfin && nfin.exact);
+  const age = rs.find((x) => x.fn === "Universe::frames_to_gyr" && x.label.includes("billions"));
+  check("the age is 13.80 billion years", age && age.exact === "13.80", age && age.exact);
+
+  // ---- 6. the horizon moves ----
+  check("scene 11 has a control with a label", str(w.hl_control_label()).length > 0);
+  const now = w.hl_control_value(), far = w.hl_control_range(1);
+  for (const t of [0.25 * now, 2 * now, far]) {
+    w.hl_control_set(t);
+    view(z);
+    const got = readouts().find((x) => x.fn === "frame::dark_energy_fraction");
+    const f = w.hl_frame_fraction_at(t);
+    check(`time ${t.toExponential(2)}: dark energy's share on screen is hl_frame_fraction_at squared`, near(got.value, f * f, 1e-9) || Math.abs(got.value - f * f) < 1e-12, `${got.value} vs ${f * f}`);
+    const shown = new Set(captured.flatMap((s) => s.split(/\s+/)));
+    check(`time ${t.toExponential(2)}: and the figure drawn for it changed with it`, shown.has(got.exact) && (t === now || got.exact !== "0.6850"), got.exact);
+  }
+  w.hl_control_set(now);
+  w.hl_story_fine(0);
+}
+
+// ---- 7. the two ends --------------------------------------------------------------------
+{
+  const i = told.indexOf(12);
+  const z = w.hl_story_home(i, 0);
+  view(z);
+  const rs = readouts();
+  const by = (p) => rs.find((x) => x.label.startsWith(p));
+  check("scene 12: the smallest is one cell, from frame::cells", by("the smallest").fn === "frame::cells" && by("the smallest").value === w.hl_frame_ends(0));
+  check("scene 12: the horizon now is the engine's", near(by("the horizon now").value, w.hl_frame_ends(1), 1e-12));
+  check("scene 12: the measured biggest is the final horizon, 1.026e61 cells", near(by("the biggest, measured").value, w.hl_frame_ends(2), 1e-12) && by("the biggest, measured").exact === "1.026e61", by("the biggest, measured").exact);
+  check("scene 12: the walk's final horizon is the engine's, 1.979e61, inside a factor of two of the measured", near(by("the biggest, from the walk").value, w.hl_frame_ends(4), 1e-12) && by("the biggest, from the walk").exact === "1.979e61" && by("the biggest, from the walk").value / w.hl_frame_ends(2) < 2);
+  check("scene 12: the joining constant is the engine's", near(by("the joining constant").value, w.hl_frame_ends(5), 1e-12));
+  check("scene 12: the age now is the engine's", near(by("the age now").value, w.hl_frame_ends(3), 1e-12));
+  check("scene 12: no sentence or fine print says withdrawn or corrected", sentences().every((s) => !/withdrawn|corrected|not claimed/i.test(s)));
+  check("scene 12: its control is a button that flies back to one cell", str(w.hl_control_label()) === "Go back to one cell" && w.hl_story_act(0x51000003) === w.hl_story_home(0, 0));
+}
+
+// ---- chips ------------------------------------------------------------------------------
+{
+  view(w.hl_story_home(told.indexOf(11), 0));
+  const chips = str(w.hl_chips()).split("\t");
+  check("scene 11 wears two chips, the first crediting whose result it is", chips.length === 2 && chips[0] === "others found this first: Friedmann; Bekenstein, Gibbons and Hawking" && chips[1] === "this is our claim", JSON.stringify(chips));
+}
+
+// ---- 8. the table -----------------------------------------------------------------------
+{
+  const n = w.hl_frame_summary_len();
+  check("the registry's summary has twenty-one rows", n === 21, `${n}`);
+  const rows = [];
+  for (let i = 0; i < n; i++) rows.push([str(w.hl_frame_summary_text(i, 0)), str(w.hl_frame_summary_text(i, 1)), w.hl_frame_summary(i)]);
+  const nfin = rows.find((r) => r[0] === "n_final");
+  check("the table's n_final is 1.026e61, the registry's", nfin && nfin[1] === "1.026e61" && near(nfin[2], 1.026028e61, 1e-6));
+  check("the table's written fraction is the registry's 0.685", near(rows.find((r) => r[0] === "record_written_fraction")[2], 0.685, 1e-3));
+}
+
+
+// ---- 9. the end card, in the dock ----------------------------------------------------------
+{
+  const endSentence = str(w.hl_end_sentence());
+  const frameMd = readFileSync(join(here, "..", "..", "FRAME.md"), "utf8").split(/\s+/).join(" ");
+  check("the end sentence is FRAME.md's last, word for word", endSentence.length > 0 && frameMd.includes(endSentence), endSentence);
+  check("the end sentence has no digit", !/[0-9]/.test(endSentence));
+  const labels = [0, 1, 2].map((k) => str(w.hl_end_label(k)));
+  check("the end panel's three controls are Predictions, For scientists and Start again", JSON.stringify(labels) === '["Predictions","For scientists","Start again"]', JSON.stringify(labels));
+  for (const [id, file] of [["end-predictions", "predictions.html"], ["end-scientists", "scientists.html"]]) {
+    check(`the end card's #${id} links to ${file} as a plain link`, new RegExp(`<a class="btn" id="${id}" href="${file}">`).test(html));
+    check(`${file} resolves to a file in the tree`, existsSync(join(here, file)));
+  }
+  check("the end card has a Start again button, keyboard reachable, with the engine's label", /<button type="button" class="go" data-r="replay">\$\{esc\(str\(w\.hl_end_label\(2\)\)\)\}<\/button>/.test(html));
+  check("the end card shows the engine's end sentence", /id="rail-desc">\$\{esc\(str\(w\.hl_end_sentence\(\)\)\)\}/.test(html));
+  check("the card's buttons are 44px on a phone", /min-height: 44px/.test(html));
+  // it shows at the top of the range on the last scene and nowhere else
+  const last = told[told.length - 1];
+  view(w.hl_story_home(told.indexOf(12), 0));
+  check("the last scene is the end scene", w.hl_story_at() === 12 && last === 12);
+  view(w.hl_story_home(told.indexOf(11), 0));
+  check("the record scene is not the end", w.hl_story_at() === 11);
+}
+
+if (failures) { console.error(`${failures} check(s) failed`); process.exit(1); }
+console.log("ladder smoke: all checks passed");

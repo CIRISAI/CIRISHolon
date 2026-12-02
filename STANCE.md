@@ -370,7 +370,7 @@ cites, and a result that lives on a branch or in a note is marked where it is us
     gives a lightest neutrino of `2.24` meV. The reader is predicted: the walk runs at a reader rate of `0.03` to
     `0.5` of the expansion rate, where the Standard Model's tau Yukawa gives `2.5e-5`; the frame predicts a
     lepton-flavour interaction a thousand times stronger at `1e16` GeV, a tau Yukawa of `0.4` to `0.7`, the value of
-    Yukawa unification at tan β of 45 to 55. Measured by FRAME-JOIN-1 (`conformance/omega/FRAME_JOIN1_RESULTS.md`): at inputs fixed in advance the walk gives `n* = 1.686e4`, a reader rate of `0.0358` and `T* = 1.88e16` GeV, and the relation gives a final horizon of `1.979e61` cells, `1.929` times the measured one; the lightest neutrino is `2.24` meV, normal ordering sums to `61.36` meV against the bound `64.2` meV (inverted: `102.77` meV), and the frame predicts normal ordering.
+    Yukawa unification at tan β of 45 to 55. Measured by FRAME-JOIN-1 (`conformance/omega/FRAME_JOIN1_RESULTS.md`): at inputs fixed in advance the walk gives `n* = 1.686e4`, a reader rate of `0.0358` and `T* = 1.88e16` GeV, and the relation gives a final horizon of `1.979e61` cells, `1.929` times the measured one; the lightest neutrino is `2.24` meV, normal ordering sums to `61.36` meV against the bound `64.2` meV (inverted: `101.26` meV), and the frame predicts normal ordering.
 
     *MEASURED in a leptogenesis model* (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`; three stakes, three met). At
     a finite frame rate the two orders of the walk, read then evolve and evolve then read, differ by `c / n`, with `n`
@@ -498,7 +498,7 @@ what these documents state, not of every met gate in `conformance/`.
 20. the constant-strength ladder giving zero, `D = 0.0` exactly at every rung in all 12 cells, stake S2 (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`);
 21. the fixed-duration walk's order, sign and coefficient, order `1.00` to `1.02`, sign opposite to the earlier ladder, `−∫ρ(z) z⁻² dz` within 1%, stake S3 (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`).
 22. the joining relation on the frame's own walk, FRAME-JOIN-1 J1: at inputs fixed in advance the walk gives `n* = 1.686e4` frames per Hubble time and a final horizon `1.979e61` cells, `1.929` times the measured `1.026e61`, inside the staked factor of 2 (`conformance/omega/FRAME_JOIN1_RESULTS.md`);
-23. the lightest neutrino and its ordering, FRAME-JOIN-1 J2: `2.2404` meV from the measured horizon, normal ordering summing to `61.36` meV below the bound `64.2` meV and inverted ordering to `102.77` meV above it (`conformance/omega/FRAME_JOIN1_RESULTS.md`).
+23. the lightest neutrino and its ordering, FRAME-JOIN-1 J2: `2.2404` meV from the measured horizon, normal ordering summing to `61.36` meV below the bound `64.2` meV and inverted ordering to `101.26` meV above it (`conformance/omega/FRAME_JOIN1_RESULTS.md`).
 24. VACUUM-GAP-1, S1: the lattice chain at `μ = 0`, `x = 7`, `M_∞/g = 0.647223` against the formula's `0.648763` within the staked `1.0 %` (`conformance/crystal/VACUUM_GAP1_RESULTS.md`);
 25. VACUUM-GAP-1, S2a: the cancelled chain at `μ = −¼`, `x = 7`, `M_∞/g = 0.563094` against `1/√π = 0.564190` within the staked `1.5 %` (`conformance/crystal/VACUUM_GAP1_RESULTS.md`);
 26. VACUUM-GAP-1, S2b: the cancelled chain at `x = 12.25`, `M_∞/g = 0.563638` within the staked `1.5 %` of `1/√π` (`conformance/crystal/VACUUM_GAP1_RESULTS.md`);

@@ -11,7 +11,7 @@
 //! | the solar neighbourhood | 11 .. 15.5   | 14 .. 18.5  | 1e16 m  | catalogue    |
 //! | the Milky Way           | 15.5 .. 18.5 | 18.5 .. 21.5| 1e18 m  | illustration |
 //! | the Local Group         | 18.5 .. 21   | 21.5 .. 24  | 1e21 m  | illustration |
-//! | the cosmic web          | 21 .. 24.5   | 24 .. 27.5  | 1e24 m  | illustration |
+//! | the cosmic web          | 21 .. 23.3   | 24 .. 26.3  | 1e24 m  | illustration |
 //!
 //! # How the rungs meet
 //!
@@ -33,10 +33,15 @@
 //!
 //! Nothing here was fetched: every catalogue number is entered by hand from the standard
 //! published values named in each scene's `source()`, rounded as written.
+use crate::view::View;
 use crate::Scene;
-use holon_draw::ladder::{Status, REF_PX, Z_MAX};
+use holon_draw::ladder::{Status, REF_PX};
 use holon_draw::{Instance, Kind, Tile, PARAMS_NEUTRAL, PARAM_FLOOR};
 use std::f64::consts::PI;
+
+/// Where the cosmic web hands over to the horizon (`scenes::horizon`). The web's span used to run
+/// to the top of the range (`Z_MAX`); it now ends here and the horizon takes the rest.
+pub const WEB_TOP: f64 = 23.3;
 
 /// Every outward scene.
 pub fn outward() -> Vec<Box<dyn Scene>> {
@@ -645,6 +650,11 @@ pub struct EarthMoon {
 pub const EARTH_TILE: u64 = 7100;
 pub const MOON_TILE: u64 = 7101;
 pub const MOON_ORBIT_TILE: u64 = 7102;
+/// The parallels and meridians of the sea under the view, where the Earth is wider than the view.
+pub const SEA_LINES_TILE: u64 = 7103;
+/// The steps of those parallels and meridians, degrees: ten degrees, a degree, ten minutes, a
+/// minute (along a meridian, a nautical mile), ten seconds and a second (31 m).
+pub const SEA_STEPS: [f64; 6] = [10.0, 1.0, 1.0 / 6.0, 1.0 / 60.0, 1.0 / 360.0, 1.0 / 3600.0];
 
 impl EarthMoon {
     pub fn new() -> EarthMoon {
@@ -653,6 +663,78 @@ impl EarthMoon {
     /// The fraction of the turn from the Earth's own frame to the ecliptic done at `z`.
     fn turn(z: f64) -> f64 {
         smooth(8.3, 9.2, z)
+    }
+    /// How far the view has come DOWN from the Earth's centre to its surface when a pixel is `p`
+    /// (in 1e6 m): 0 from 10 km a pixel up (the rung's own span: the camera looks at the centre,
+    /// as a host's globe has it), 1 from 1 km a pixel down (the camera looks at the point of the
+    /// SEA that was the middle of the picture, from straight above it). Between, the Earth's
+    /// centre sinks away along the line of sight in step with the pixel, so the sea under the
+    /// middle of the view is never drawn larger as the zoom goes out. A ladder with no host
+    /// stretches this rung down to the ground's; with this the stretch is the sea seen from
+    /// above at its true size, not the inside of a ball.
+    pub fn descent(p: f64) -> f64 {
+        1.0 - ((p - 1.0e-3) / 9.0e-3).clamp(0.0, 1.0)
+    }
+}
+
+/// The parallels and meridians of the sea near the point under the middle of the view, at every
+/// step of [`SEA_STEPS`] that is a few pixels apart there, each faded in from 4.5 of the eye's
+/// pixels to 10. `centre` is the Earth's centre and `q` turns the Earth's own frame to the
+/// rung's; `fade` multiplies every line's opacity.
+#[allow(clippy::too_many_arguments)]
+fn sea_lines(out: &mut Vec<Instance>, view: &View, p: f64, re: f64, centre: V3, q: &M3, to_sun: V3, fade: f64) {
+    let e = view.toward_eye();
+    // where the line of sight through the focus leaves the sphere, from the Earth's centre
+    let o = add(view.focus, mulk(centre, -1.0));
+    let b = dot(o, e);
+    let disc = b * b - (dot(o, o) - re * re);
+    let under = if disc > 0.0 { add(o, mulk(e, -b + disc.sqrt())) } else { mulk(e, re) };
+    // a pixel there, in the rung's unit (the surface is nearer the eye than the focus is, once the centre has risen)
+    let ps = p * (dot(add(view.eye, mulk(add(centre, under), -1.0)), e) / view.dist).max(1e-6);
+    let n0 = mv(&tr(q), unit(under));
+    let (lat0, lon0) = (n0[2].clamp(-1.0, 1.0).asin() / DEG, n0[1].atan2(n0[0]) / DEG);
+    // the part of the sphere the window can show, as an angle from that point, degrees
+    let half = (0.6 * view.width.hypot(view.height) * ps / re).min(1.0) / DEG;
+    // a chord this long (degrees of arc) sags half a pixel under its arc
+    let chord = (4.0 * ps / re).sqrt() / DEG;
+    // a step is drawn while its lines, each cut into such chords, come to under 8000 marks one way
+    let few = |lines: f64, arc: f64| (lines + 1.0) * (arc / chord).ceil().clamp(1.0, 48.0) <= 8000.0;
+    let lift = re + 2.0 * ps;
+    let at = |lat: f64, lon: f64| add(centre, mulk(mv(q, dir(lon, lat)), lift));
+    let mut run = |from: (f64, f64), to: (f64, f64), arc: f64, a: f64, lift_c: f64| {
+        let n = ((arc / chord).ceil() as usize).clamp(1, 48);
+        for k in 0..n {
+            let (t0, t1) = (k as f64 / n as f64, (k + 1) as f64 / n as f64);
+            let (la0, lo0, la1, lo1) = (from.0 + t0 * (to.0 - from.0), from.1 + t0 * (to.1 - from.1), from.0 + t1 * (to.0 - from.0), from.1 + t1 * (to.1 - from.1));
+            let mid = mv(q, dir(0.5 * (lo0 + lo1), 0.5 * (la0 + la1)));
+            let mut c = sea(dot(mid, to_sun), lift_c);
+            c[3] = (a.clamp(0.0, 1.0) * 255.0) as u8;
+            out.push(seg(at(la0, lo0), at(la1, lo1), 1.1 * ps, c));
+        }
+    };
+    for (tier, &step) in SEA_STEPS.iter().enumerate() {
+        let lift_c = if tier < 2 { 0.6 } else { 0.45 };
+        let apart = step * DEG * re / ps; // pixels between two parallels
+        let a = fade * ((apart - view.eye_px(4.5)) / view.eye_px(5.5)).clamp(0.0, 1.0);
+        // how far east and west of the point the parallels run, degrees
+        let wide = (half / (lat0 * DEG).cos().abs().max(0.02)).min(180.0);
+        if a > 0.02 && few(2.0 * half / step, 2.0 * wide * (lat0 * DEG).cos().abs()) {
+            for k in ((lat0 - half) / step).ceil() as i64..=((lat0 + half) / step).floor() as i64 {
+                let lat = k as f64 * step;
+                if lat.abs() < 89.95 {
+                    run((lat, lon0 - wide), (lat, lon0 + wide), 2.0 * wide * (lat * DEG).cos(), a, lift_c);
+                }
+            }
+        }
+        // meridians, where they are as far apart
+        let a = fade * ((apart * (lat0 * DEG).cos().abs() - view.eye_px(4.5)) / view.eye_px(5.5)).clamp(0.0, 1.0);
+        if a > 0.02 && few(2.0 * wide / step, 2.0 * half) {
+            let (south, north) = ((lat0 - half).max(-89.95), (lat0 + half).min(89.95));
+            for k in ((lon0 - wide) / step).ceil() as i64..=((lon0 + wide) / step).floor() as i64 {
+                let lon = k as f64 * step;
+                run((south, lon), (north, lon), north - south, a, lift_c);
+            }
+        }
     }
 }
 
@@ -671,6 +753,10 @@ fn sea(c: f64, lift: f64) -> [u8; 4] {
 }
 
 impl Scene for EarthMoon {
+    /// Story scene 10, the tiers between: the engine only counts here.
+    fn story(&self) -> &'static [u8] {
+        &[10]
+    }
     fn name(&self) -> &'static str {
         "the Earth and the Moon"
     }
@@ -685,14 +771,17 @@ impl Scene for EarthMoon {
     }
     fn source(&self) -> &'static str {
         if host_sun().is_some() {
-            return "The Earth at its mean radius (6371 km) with day and night where the host draws its sun (the host's own model of the sun and its own clock, not an almanac); the Moon at its mean radius (1737 km) and mean distance (384,400 km) on an orbit tilted 5.1 degrees, placed to about 0.3 degrees and never drawn under 3 pixels, its night side at three tenths of full light so that it can be found; a ring marks the Earth once it is a speck. No land, cloud or ice is drawn.";
+            return "The Earth at its mean radius (6371 km) with day and night where the host draws its sun (the host's own model of the sun and its own clock, not an almanac); the Moon at its mean radius (1737 km) and mean distance (384,400 km) on an orbit tilted 5.1 degrees, placed to about 0.3 degrees and never drawn under 3 pixels, its night side at three tenths of full light so that it can be found; a ring marks the Earth once it is a speck. No land, cloud or ice is drawn. Closer than 10 km to the pixel the view comes down onto the sea under its middle, ruled with parallels and meridians from ten degrees to one second of arc (31 m).";
         }
-        "The Earth at its mean radius (6371 km) with day and night from the Sun's place now (the Astronomical Almanac's low-precision formula, good to 0.01 degrees); the Moon at its mean radius (1737 km) and mean distance (384,400 km) on an orbit tilted 5.1 degrees, placed to about 0.3 degrees and never drawn under 3 pixels, its night side at three tenths of full light so that it can be found; a ring marks the Earth once it is a speck. No land, cloud or ice is drawn."
+        "The Earth at its mean radius (6371 km) with day and night from the Sun's place now (the Astronomical Almanac's low-precision formula, good to 0.01 degrees); the Moon at its mean radius (1737 km) and mean distance (384,400 km) on an orbit tilted 5.1 degrees, placed to about 0.3 degrees and never drawn under 3 pixels, its night side at three tenths of full light so that it can be found; a ring marks the Earth once it is a speck. No land, cloud or ice is drawn. Closer than 10 km to the pixel the view comes down onto the sea under its middle, ruled with parallels and meridians from ten degrees to one second of arc (31 m)."
     }
     fn span(&self) -> (f64, f64) {
         (4.0, 6.5)
     }
     fn tiles(&mut self, z: f64, clock: f64, alpha: f64) -> Vec<Tile> {
+        self.tiles_in(z, clock, alpha, &View::standard(z, 6))
+    }
+    fn tiles_in(&mut self, z: f64, clock: f64, alpha: f64, view: &View) -> Vec<Tile> {
         let (p, z) = (px(z, 6), z + VIEW_DECADES);
         let d = days_j2000(clock);
         let s = sun(d);
@@ -711,13 +800,18 @@ impl Scene for EarthMoon {
             None => almanac,
         };
         let re = EARTH_R_M / 1e6;
+        // where the Earth's centre is: at the origin on the rung's own span; below it, sunk
+        // along the line of sight until the sea is what the camera looks at ([`EarthMoon::descent`])
+        let down = if view.hosted { 0.0 } else { EarthMoon::descent(p) };
+        let centre = if down > 0.0 { mulk(view.toward_eye(), -down * re) } else { [0.0; 3] };
 
         let mut earth = Vec::with_capacity(self.earth.len() + 1200);
         let chords = if re / p < 30.0 { &self.earth_small } else { &self.earth };
         emit_ball(&mut earth, chords, [0.0; 3], re, &toward(to_sun), |n| sea(dot(n, to_sun), 0.0));
         // the equator, four parallels and twelve meridians, a little lighter than the sea
         if alpha > 0.05 && re / p > 12.0 {
-            let w = (1.1 * p).max(0.004 * re);
+            // 25 km wide on the rung's own span (2.5 pixels at its fine end), and never wider than 2.6 pixels below it
+            let w = (1.1 * p).max((0.004 * re).min(2.6 * p));
             let rg = re * 1.004;
             let (ex, ey, ez) = (mv(&q, [1.0, 0.0, 0.0]), mv(&q, [0.0, 1.0, 0.0]), mv(&q, [0.0, 0.0, 1.0]));
             let mut ring = |c: V3, u: V3, v: V3, r: f64, n: usize| {
@@ -757,7 +851,16 @@ impl Scene for EarthMoon {
         let mut body = Vec::with_capacity(self.moon.len());
         let rm = (MOON_R_M / 1e6).max(3.0 * p);
         emit_ball(&mut body, &self.moon, [0.0; 3], rm, &toward(to_sun), |nn| lit([188, 184, 176], nn, to_sun, 0.3));
-        one_layer(vec![tile(EARTH_TILE, [0.0; 3], earth), tile(MOON_ORBIT_TILE, [0.0; 3], orbit), tile(MOON_TILE, at, body)], alpha)
+        let mut tiles = vec![tile(EARTH_TILE, centre, earth), tile(MOON_ORBIT_TILE, centre, orbit), tile(MOON_TILE, add(centre, at), body)];
+        // the sea under the view, ruled at its true size: it is there while the view is coming down
+        if down > 0.0 && alpha > 0.05 {
+            let mut lines = Vec::new();
+            sea_lines(&mut lines, view, p, re, centre, &q, to_sun, smooth(0.0, 0.5, down));
+            if !lines.is_empty() {
+                tiles.push(tile(SEA_LINES_TILE, [0.0; 3], lines));
+            }
+        }
+        one_layer(tiles, alpha)
     }
 }
 
@@ -850,6 +953,10 @@ impl Default for SolarSystem {
 }
 
 impl Scene for SolarSystem {
+    /// Story scene 10, the tiers between: the engine only counts here.
+    fn story(&self) -> &'static [u8] {
+        &[10]
+    }
     fn name(&self) -> &'static str {
         "the solar system"
     }
@@ -1043,6 +1150,10 @@ impl Default for Neighbourhood {
 }
 
 impl Scene for Neighbourhood {
+    /// Story scene 10, the tiers between: the engine only counts here.
+    fn story(&self) -> &'static [u8] {
+        &[10]
+    }
     fn name(&self) -> &'static str {
         "the solar neighbourhood"
     }
@@ -1157,6 +1268,10 @@ impl Default for MilkyWay {
 }
 
 impl Scene for MilkyWay {
+    /// Story scene 10, the tiers between: the engine only counts here.
+    fn story(&self) -> &'static [u8] {
+        &[10]
+    }
     fn name(&self) -> &'static str {
         "the Milky Way"
     }
@@ -1299,6 +1414,10 @@ impl Default for LocalGroup {
 }
 
 impl Scene for LocalGroup {
+    /// Story scene 10, the tiers between: the engine only counts here.
+    fn story(&self) -> &'static [u8] {
+        &[10]
+    }
     fn name(&self) -> &'static str {
         "the Local Group"
     }
@@ -1380,6 +1499,10 @@ impl Default for CosmicWeb {
 }
 
 impl Scene for CosmicWeb {
+    /// Story scene 10, the tiers between: the engine only counts here.
+    fn story(&self) -> &'static [u8] {
+        &[10]
+    }
     fn name(&self) -> &'static str {
         "the cosmic web"
     }
@@ -1396,7 +1519,7 @@ impl Scene for CosmicWeb {
         "A drawing, not a survey: threads and knots of galaxies made by rule, inside a sphere at the edge of the observable universe (4.4e26 m, 46 billion light years, from the standard cosmology). The cells are true to size (about 100 million light years) only near the middle; farther out they are enlarged ten and a hundred times so that a web can be seen at all. Only the ring about the Local Group and the Virgo cluster beside it are placed by measurement. This repository computes nothing at this scale: its cosmological rung is a wager (TIERS.md section 4)."
     }
     fn span(&self) -> (f64, f64) {
-        (21.0, Z_MAX)
+        (21.0, WEB_TOP)
     }
     fn tiles(&mut self, z: f64, _clock: f64, _alpha: f64) -> Vec<Tile> {
         let (p, z) = (px(z, 24), z + VIEW_DECADES);
@@ -1452,7 +1575,7 @@ mod tests {
         s.sort_by(|a, b| a.span().0.total_cmp(&b.span().0));
         assert_eq!(s.len(), 6);
         assert_eq!(s[0].span().0, 4.0);
-        assert_eq!(s[5].span().1, Z_MAX);
+        assert_eq!(s[5].span().1, WEB_TOP);
         for w in s.windows(2) {
             assert_eq!(w[0].span().1, w[1].span().0, "{} meets {}", w[0].name(), w[1].name());
         }
@@ -1794,6 +1917,12 @@ mod tests {
             assert!(!a.is_empty() || z < 4.5, "z = {z}");
             for (p, q) in a.iter().zip(&b) {
                 assert_eq!((p.rung, p.weight), (q.rung, q.weight));
+                // the horizon is a diagram that fits a tall narrow window above its caption
+                // (`Horizon::fit`), so its marks follow the window
+                // (and so does the ring it keeps the web inside: `Scene::underlay`)
+                if small.rungs[p.rung].name == "the horizon" || p.under {
+                    continue;
+                }
                 let world = |f: &holon_draw::Frame| f.batches.iter().filter(|b| !b.screen).map(|b| (b.tile, b.kind, b.coarse, b.bytes.clone(), b.params)).collect::<Vec<_>>();
                 assert!(world(&p.frame) == world(&q.frame), "z = {z}, rung {}", small.rungs[p.rung].name);
             }

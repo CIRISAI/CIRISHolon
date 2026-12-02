@@ -6,6 +6,8 @@
 
 pub mod coarse;
 pub mod exact;
+pub mod exact3;
+pub mod kernel3;
 
 use holon_closure::walk::Walk;
 use holon_draw::{Instance, Kind};

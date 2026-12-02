@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="For readers who come to physics with a faith or a philosophy: what the frame says, what it leaves alone, and the old words it shares.">
+<title>For the spiritual · CIRISHolon</title>
+<style>
+:root{--bg:#ede9df;--text:#17201d;--card:#e2ddd1;--line:#cfc9bb;--accent:#236957;--muted:#525e59;--feat:#d3e5dc;--featline:#70a68e;--btn-text:#fff;--code:#dcd6c8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f0e;--text:#ede9df;--card:#151b19;--line:#2a3330;--accent:#7fcfb0;--muted:#a3aea8;--feat:#12251f;--featline:#2f6b57;--btn-text:#0b0f0e;--code:#1b2321}}
+:root[data-theme="dark"]{--bg:#0b0f0e;--text:#ede9df;--card:#151b19;--line:#2a3330;--accent:#7fcfb0;--muted:#a3aea8;--feat:#12251f;--featline:#2f6b57;--btn-text:#0b0f0e;--code:#1b2321}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.55;overflow-wrap:break-word}
+.wrap{max-width:var(--w,680px);margin:0 auto;padding:2.2rem 16px 3.5rem}
+.skip{position:absolute;left:16px;top:-3rem;background:var(--accent);color:var(--btn-text);padding:.5rem .8rem;border-radius:6px;z-index:5}
+.skip:focus{top:.6rem}
+a{color:var(--accent)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.crumb{font-size:.9rem;margin:0 0 1.2rem;color:var(--muted)}
+.crumb a{font-weight:700;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+h1{font-size:2rem;line-height:1.2;margin:.2rem 0 .8rem}
+h2{font-size:1.35rem;line-height:1.3;margin:2.6rem 0 .8rem;padding-top:.4rem;border-top:1px solid var(--line)}
+h3{font-size:1.08rem;line-height:1.35;margin:1.6rem 0 .4rem}
+p,li{margin:.55rem 0}
+.lede{font-size:1.12rem}
+.three{background:var(--feat);border:1px solid var(--featline);border-radius:8px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.three p{margin:.3rem 0;font-size:1.1rem;font-weight:600}
+dl.words{margin:.8rem 0}
+dl.words dt{font-weight:700;margin-top:.7rem}
+dl.words dd{margin:.1rem 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;margin:1rem 0}
+.card h3{margin:.2rem 0 .3rem;font-size:1.1rem}
+.card p{margin:.4rem 0}
+.badge{display:inline-block;padding:2px 7px;border-radius:4px;font-size:.72rem;font-weight:700;background:var(--accent);color:var(--btn-text)}
+.who{color:var(--text);font-size:.95rem}
+.who b{font-weight:700}
+.num{margin:.55rem 0 0;font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
+.badge.num{margin:0;color:var(--btn-text)}
+.feet{display:flex;flex-wrap:wrap;gap:.8rem;margin:2.4rem 0 0}
+.btn{display:inline-block;padding:.7rem 1.1rem;border-radius:8px;border:2px solid var(--accent);font-weight:700;text-decoration:none;font-size:1rem;min-height:44px}
+.btn.primary{background:var(--accent);color:var(--btn-text)}
+.btn.secondary{color:var(--accent);background:transparent}
+.btn:hover{text-decoration:underline}
+code,pre,.hash{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+code{background:var(--code);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:.8rem 1rem;border-radius:6px;overflow-x:auto;max-width:100%;margin:.8rem 0;white-space:pre}
+pre code{background:none;padding:0;overflow-wrap:normal}
+.formula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:.6rem 1rem;margin:.8rem 0;overflow-x:auto;max-width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem}
+.tablewrap{overflow-x:auto;max-width:100%;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.hash{overflow-wrap:anywhere;word-break:break-all}
+code.hash{word-break:normal;overflow-wrap:normal;white-space:nowrap}
+.small{font-size:.9rem;color:var(--muted)}
+.credit{font-size:.9rem;color:var(--muted);margin:2.4rem 0 0}
+@media (max-width:640px){
+  h1{font-size:1.65rem}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+  table.stack thead{position:absolute;left:-9999px}
+  table.stack tr{border:1px solid var(--line);border-radius:8px;margin:.8rem 0;padding:.3rem .2rem;background:var(--card)}
+  table.stack td{border:0;padding:.3rem .6rem}
+  table.stack td::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="wrap" style="--w:680px">
+<p class="crumb"><a href="index.html">From the vacuum to the universe</a></p>
+<main id="main">
+<h1>For the spiritual</h1>
+<p class="lede">This page is for readers who come to physics with a faith or a philosophy. It says what the frame claims, what it leaves alone, and which old words it shares.</p>
+
+<div class="three">
+<p>The project is secular. It says what was staked and what was measured.</p>
+<p>It takes no position on why there is a world.</p>
+<p>It leaves room for you to hear your own tradition in it.</p>
+</div>
+
+<h2>Three kinds of statement</h2>
+<p>Everything on this site is one of three kinds. Keeping them apart is the whole discipline.</p>
+<dl class="words">
+<dt>Measured</dt><dd>A result written down before its run, then run. Anyone can run it again. Example: place a read after none, one, two or all three of a frame's steps, and the matter left over comes in thirds.</dd>
+<dt>Wagered</dt><dd>The frame's reading of a result, with what would end it stated beside it. Example: that those thirds are the electric charges of matter.</dd>
+<dt>Believed</dt><dd>What a person holds about the meaning of it all. The record does not rest on any belief, and no belief here is offered as a result.</dd>
+</dl>
+
+<h2>What the frame says about the world</h2>
+<ul>
+<li><b>Things read each other.</b> A read is a meeting: one thing takes a mark from another. Nothing stands outside the world doing the reading.</li>
+<li><b>The record is kept inside the world</b>, at its own edge.</li>
+<li><b>The frame is the world's own beat</b>, the way a heartbeat belongs to a body.</li>
+<li><b>Nothing is underneath.</b> A cell is a place. A bit is a difference between two things.</li>
+<li><b>The engine is ours.</b> It is a model built to check the idea. The engine is a map. The world is the land.</li>
+</ul>
+<p>So the frame does not describe a copy of some other world. It names no other world. It describes this one, as a pattern of meetings that keeps its own record.</p>
+
+<h2>In the beginning, a difference</h2>
+<p>The oldest piece of the project is a proof about two wholes. They agree in every part you can look at alone. They differ only when the parts are taken together. The smallest case is two bits: one or the other, not both.</p>
+<p>In the frame, matter is a thing read in this beat. Antimatter is a thing read in the next. Light is a thing not read at all. The engine measured what follows from that, and the stake was written first.</p>
+
+<h2>The old words</h2>
+<p>These are listed as the history of the words, oldest first. The record does not rest on them and makes no claim about them.</p>
+<ul>
+<li><b>Genesis 1:3-4.</b> Light first, and then light divided from darkness: a thing, then a difference.</li>
+<li><b>Heraclitus.</b> The <i>logos</i> is common to all. <i>Logos</i> means word, account, ratio, reckoning.</li>
+<li><b>Tao Te Ching 42.</b> The way bears one, one bears two, two bears three, and three bears the ten thousand things.</li>
+<li><b>The Book of Changes.</b> Every situation written as a word of broken and whole lines.</li>
+<li><b>The Stoics.</b> The <i>logos</i> as the reason that orders nature, which a person can follow and live by.</li>
+<li><b>John 1:1.</b> In the beginning was the <i>logos</i>.</li>
+<li><b>Leibniz, 1703.</b> Binary arithmetic set beside the Book of Changes, as a picture of all things drawn from one and nothing.</li>
+<li><b>Wheeler, 1989.</b> "It from bit": every thing takes its being from yes-or-no answers, in a universe whose observers are its own participants.</li>
+</ul>
+<p>What the frame adds to this line is not the thought. It is a stake and a number.</p>
+
+<h2>The lead's own belief</h2>
+<div class="card">
+<p>Eric Moore directs this project. This part is his, in the third kind of statement.</p>
+<p>"I am a Christian and a Stoic, in the structural sense of the Logos: the order that holds the world together, which reason can follow. I believe what this project has found agrees fully with ancient wisdom and with scripture. That is my belief. It is not a result of the project, and nothing in the record depends on it."</p>
+</div>
+<p>A reader of another tradition, or of none, loses nothing. Every result on this site stands or falls by its run.</p>
+
+<h2>Links</h2>
+<ul>
+<li><a href="https://github.com/CIRISAI/CIRISHolon/blob/main/PHILOLOGY_BACKPASS.md">The philological backpass</a>: each word of the frame, what it has meant, and whether it stays.</li>
+<li><a href="https://github.com/CIRISAI/CIRISHolon/blob/main/FRAME.md">The frame in plain words</a>, ending with "Who does the reading".</li>
+<li><a href="https://github.com/CIRISAI/CIRISHolon/blob/main/OBJECT.md">The object</a>: the steelman in three layers, and "Charge is where in the frame a thing is read".</li>
+<li><a href="https://github.com/CIRISAI/CIRISHolon/blob/main/conformance/omega/FRAME_THIRDS1_RESULTS.md">The thirds result</a> and <a href="https://github.com/CIRISAI/CIRISHolon/blob/main/conformance/omega/FRAME_WORDS1_RESULTS.md">the words result</a>, each with its stake.</li>
+<li><a href="https://github.com/CIRISAI/CIRISOntology/blob/main/PHILOLOGY_BACKPASS.md">The sibling project's backpass</a>, where the terms Logos, Record and Habit are read against what was proved.</li>
+</ul>
+
+<p class="credit">Drafted and checked by Claude Fable 5.2, along with other models. Directed by Eric Moore.</p>
+<nav class="feet" aria-label="Where next">
+<a class="btn primary" href="predictions.html">Predictions, in plain words</a>
+<a class="btn secondary" href="scientists.html">For scientists</a>
+<a class="btn secondary" href="../frame/">The announcement</a>
+</nav>
+</main>
+</div>
+</body>
+</html>

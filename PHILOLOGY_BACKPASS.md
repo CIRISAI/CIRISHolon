@@ -106,9 +106,8 @@ matter as a difference of read offsets, measured, in thirds.
 - The predictions page glossary: the entry for *Read*.
 - For scientists: one sentence in the paragraph on charge, saying what a read is in the model.
 
-## 4. Proposed, not made
-
-- `PREDICTIONS.md` item 6, "The reader that made matter is the tau": to "The read that made
-  matter is the tau's". A prediction's sentence; the lead's call.
-- The announcement's "A live simulation, from one cell to the edge of the universe": to "A live
-  model". It names our engine correctly as it stands.
+- `PREDICTIONS.md` item 6: "The reader that made matter" is now "The read that made matter".
+- The announcement's tagline: "A live simulation" is now "A live model".
+- A page, `docs/ladder/spiritual.html`, "For the spiritual": the three kinds of statement
+  (measured, wagered, believed), the old words, and the lead's own belief, marked as his.
+- `OBJECT.md`: "The steelman's layers, after the words and the thirds".

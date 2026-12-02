@@ -34,7 +34,7 @@ to `0.49%`, with a common value `1 / 26.025` at 3 TeV partners and `1 / 25.18` a
 Sharper measurements of the strong coupling at the Z mass test this.
 Record: `conformance/unify/RUNNING1_RESULTS.md`.
 
-**6. A large ratio of the two Higgs fields.** The reader that made matter is the tau
+**6. A large ratio of the two Higgs fields.** The read that made matter is the tau
 lepton's coupling, `0.4` to `0.7` at `1e16` GeV. That is a ratio of the two Higgs fields
 (tan β) of `45` to `55`. Searches for heavy Higgs particles decaying to tau pairs, and
 the rare decay of the B-s meson to two muons, measure it.

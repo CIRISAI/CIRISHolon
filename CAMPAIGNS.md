@@ -6,9 +6,7 @@ The earlier text, with every result and status note, is in `archive/2026-12-02/C
 
 ## Open
 
-Arithmetic only, on instruments that exist (each still staked first): 72 and 83 (the joining relation with `v` and
-the neutrino's coupling as inputs), 78 and 84 (the matter table on one content; the partner window with no input
-from the matter epoch), 56 and 93 (the horizon ratio and every prediction with inputs drawn from their
+Arithmetic only, on instruments that exist (each still staked first): 56 and 93 (the horizon ratio and every prediction with inputs drawn from their
 uncertainties), 68 (the critics' arithmetic in one record). The sources are opened in
 `conformance/sources/SOURCES1.md` and `SOURCES2.md`.
 
@@ -92,6 +90,15 @@ uncertainties), 68 (the critics' arithmetic in one record). The sources are open
   Deliverable: the grid refined to 16,000 and 32,000 points at `K = 261` and `400`, to say whether the lead is the
   form's next order or the grid's error.
 
+- **84. The partner window, restated.** The window `522` to `1724` GeV takes its lower edge from the matter epoch on the
+  Standard Model's content. On one content it is `833` to `3095` GeV; from the couplings alone `728` to `5804` GeV
+  (`conformance/unify/ONE_CONTENT1_RESULTS.md`). Deliverable: the lead's ruling on prediction 4's window; then the
+  page and the predictions matched. Of the fifteen predictions eleven are independent under the record's rule.
+
+- **72b. The Higgs value at the moved washout.** The joining relation at the fixed matching point holds for a Dirac
+  mass of `172.4` to `243.8` GeV (`conformance/omega/JOIN_INPUTS1_RESULTS.md`). Deliverable: the two-sector walk
+  re-solved with `m*` at `v = 246` GeV, to say whether that value is excluded.
+
 - **86. The excess with no absorptive part.** ABSORB-1 is run: the excess is zero with the read off, zero with the read
   constant whatever the travel does, and `99.5 %` of its standing value with the read changing and the travel still
   (`conformance/omega/ABSORB1_RESULTS.md`). Deliverable: the theorem of Nanopoulos and Weinberg opened at its source
@@ -152,10 +159,6 @@ uncertainties), 68 (the critics' arithmetic in one record). The sources are open
   `1724` GeV (RUNNING-1); bottom threshold (MASSES-1); coloured cut (`3440` pass); neutral lightest partner (`2263`
   of `3851`); boundary (`3649` solve). Not yet computed: Higgs mass, heavy-Higgs and rare-B limits, relic density,
   gravitino bound.
-- **78. One content for both matter tables.** The first table uses `g* = 106.75`; the staked run uses `228.75`.
-  Deliverable: the first table re-run on the supersymmetric content, and the superpartner window that follows.
-- **84. Predictions 4 and 11 counted once.** Deliverable: the partner window recomputed with no input from the matter
-  epoch, and a statement of how many of the fifteen predictions are independent.
 - **88. The Higgs mass.** Deliverable: the light Higgs mass for the surviving spectra at 0.5 to 1.7 TeV, against the
   measured value.
 - **89. The tau coupling at the unification scale.** Published running masses give a supersymmetric tau Yukawa near
@@ -212,13 +215,8 @@ uncertainties), 68 (the critics' arithmetic in one record). The sources are open
   together, and what does J1 read there? Deliverable: the threshold and the boundary at the same point, in one row.
   Records so far: at tan beta 48.9 the join gives `r = 1.6000` with the engine's tau Yukawa `0.5673` and `2.2898`
   with the first run's table.
-- **72. The neutrino Yukawa and the Higgs value in the joining relation.** Deliverable: the joining ratio with the
-  Yukawa free and with `v` = 174 and 246 GeV, and the band each choice leaves.
 - **74. Whether the heavy states were ever in the bath.** Deliverable: the production of the heavy states computed
   without assuming a thermal start.
-- **83. The neutrino's own coupling in the joining relation.** The horizon count goes as the inverse fourth power of
-  the coupling. Deliverable: the relation with the coupling as a stated input, the value the frame's own spectra give
-  it, and the horizon ratio at that value.
 - **93. One table of propagated uncertainty.** Deliverable: every reported prediction recomputed from one common
   parameter set with inputs' uncertainties and correlations propagated, measurement and model uncertainty in
   separate columns.
@@ -380,3 +378,5 @@ uncertainties), 68 (the critics' arithmetic in one record). The sources are open
 | 62 | The current proton limit | `conformance/sources/SOURCES1.md` |
 | 69 | The Lorentz bound's coefficient: `kappa-tilde_tr - (4/3) c_00`, negative side, `5.8e-12`, `5e-15`, `6e-21` | `conformance/sources/SOURCES2.md` |
 | 24 | The walk at 256 frames per unit: coefficient `-0.09842` against `-0.09841`; the excess second order | `conformance/baryo/overshoot1/FRAMES_256_RESULTS.md` |
+| 72, 83 | The joining relation's inputs: the band is `m_D = y_nu v` from `172.4` to `243.8` GeV | `conformance/omega/JOIN_INPUTS1_RESULTS.md` |
+| 78 | The first matter table on the supersymmetric content: largest entry `1.0525`, or `0.9780` with the supersymmetric dilution | `conformance/unify/ONE_CONTENT1_RESULTS.md` |

@@ -91,9 +91,11 @@ walk's own is kept only by paying for it each beat.
 
 - **The speed of light.** On the single frame an interacting electron is slower than light by
   `1.99e-2` at one loop (`kappa = -6.56`). The beat of three frames makes the three directions
-  alike, which does not by itself restore the speed, and it has 36 nodes at five speeds. If the
-  read does not leave one speed, or the loop on this beat still slows the electron, the grid is
-  not the world's.
+  alike, which does not by itself restore the speed, and it has 36 nodes at five speeds. The read
+  model's turn is zero at one of them only, the node with one speed in all three directions; the
+  other 35 lose flavour coherence with a half-life of `142` beats (`NODES_READ1_RESULTS.md`). If
+  the turning law is not the walk's own, or the loop on this beat still slows the electron, the
+  grid is not the world's.
 - **A fractional charge in the open.** A free particle of one colour, or a charge off a third
   while space is measured alike in its directions, ends the reading of charge and colour.
 - **The neutrino.** The two neutral words are one moment of the walk, so the neutrino is its own

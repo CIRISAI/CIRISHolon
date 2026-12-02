@@ -1,0 +1,77 @@
+warning: variable does not need to be mutable
+   --> crates/holon-unify/src/masses.rs:181:9
+    |
+181 |     let mut seg = |a: &mut f64, lm: &mut f64, from: f64, to: f64, nf: f64| {
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+arm A, N = 3..=48: 2 solution(s)
+  (N, q, h) = (4, 1, 0)
+    16 16 16 16  charge 0 mod 4  forbidden
+    10 10        charge 0 mod 4  forbidden
+    16 10        charge 1 mod 4  forbidden
+    16 16 16     charge 3 mod 4  forbidden
+    16 10 10     charge 1 mod 4  forbidden
+  (N, q, h) = (4, 3, 0)
+    16 16 16 16  charge 0 mod 4  forbidden
+    10 10        charge 0 mod 4  forbidden
+    16 10        charge 3 mod 4  forbidden
+    16 16 16     charge 1 mod 4  forbidden
+    16 10 10     charge 3 mod 4  forbidden
+textures: 1726 in all; by N:
+  N =  3: 2
+  N =  4: 8
+  N =  5: 4
+  N =  6: 10
+  N =  7: 6
+  N =  8: 16
+  N =  9: 8
+  N = 10: 18
+  N = 11: 10
+  N = 12: 24
+  N = 13: 12
+  N = 14: 26
+  N = 15: 14
+  N = 16: 32
+  N = 17: 16
+  N = 18: 34
+  N = 19: 18
+  N = 20: 40
+  N = 21: 20
+  N = 22: 42
+  N = 23: 22
+  N = 24: 48
+  N = 25: 24
+  N = 26: 50
+  N = 27: 26
+  N = 28: 56
+  N = 29: 28
+  N = 30: 58
+  N = 31: 30
+  N = 32: 64
+  N = 33: 32
+  N = 34: 66
+  N = 35: 34
+  N = 36: 72
+  N = 37: 36
+  N = 38: 74
+  N = 39: 38
+  N = 40: 80
+  N = 41: 40
+  N = 42: 82
+  N = 43: 42
+  N = 44: 88
+  N = 45: 44
+  N = 46: 90
+  N = 47: 46
+  N = 48: 96
+R3 count (surviving symmetry forbids 16 16 16 16): 0 of 1726
+R4 count (surviving symmetry forbids 10 10):       0 of 1726
+(full-group test, the wrong one: 1704)
+R1: HIT
+R2: HIT
+R3: HIT
+R4: HIT

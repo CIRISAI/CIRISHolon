@@ -849,8 +849,8 @@ one the pages already use (`A_phys`, `CONST_TAU_WALK.md`). New, and owed as runs
   not opened here and a search did not find it published. Matter on the unified wall has median
   `2.26e34` and `2.92e34` yr under the two counting rules: either side of the first limit, both
   below the second. **Owed:** open the current limit and re-read C4 against it.
-- **63. One cell, two widths.** The frame's cell is one Planck length; prediction 14 reads the
-  record count as a cell two Planck lengths wide; the horizon's entropy `pi N^2` is a quarter
+- **63. One cell, three widths.** The frame's cell is one Planck length; one unit of record
+  per cell gives two; CELL1's measured entropy gives `3.25` to `3.71`; the horizon's entropy `pi N^2` is a quarter
   of its area in Planck areas. **Owed:** one statement of which count is radial, which is
   area, and what one unit of record occupies.
 - **64. Every input with its source.** `frame.rs` says its constants were typed from memory of
@@ -869,3 +869,24 @@ one the pages already use (`A_phys`, `CONST_TAU_WALK.md`). New, and owed as runs
   partners at `522` to `1724` GeV. No survivor has been recast against the LHC's published
   searches. **Owed:** the limits opened in their sources, each survivor's coloured and
   electroweak partners read against them, and the count that remains.
+
+## O. Raised by five blind model critics (2026-12-02)
+
+One prompt, the public page's text attached, web search only, no project context; five models
+answered before and four after the "Why we are publishing this" note (`GPT-6.2 Sol`, DeepSeek V4
+Pro, Kimi K3.1 Pro, Grok 4.7, GLM 5.4). Every one raised Lorentz, the circular horizon input,
+the loose band, the missing kinetic equations and the absence of replication: campaigns 44, 61,
+56, 57. Every one credited the candour about failures. New, and owed:
+
+- **67. The step-order law's scope.** PREDICTIONS item 9 says "any system that is read in
+  steps". The record shows it on 12 cells of the two-sector model. One critic gives a
+  counterexample of a Hadamard step with dephasing. **Owed:** the class of systems for which the
+  identity is a theorem, stated and proved or bounded; the counterexample run.
+- **68. Arithmetic the critics could not reproduce.** The SU(3) meson value against its formula
+  (a critic gets `3.8647` and `3.7268` where the record has `3.722`); the count of groups
+  searched in GROUP-1 against the sum of its families; the cell-length formula as printed
+  against the per-cone and total entropies. **Owed:** each recomputed, and the page's formula
+  or the number corrected with a dated amendment.
+- **69. The Lorentz bound, coefficient by coefficient.** The range `1.2e-11` to `3e-20` spans
+  bounds on different coefficients. **Owed:** the coefficient the walk's `kappa alpha/pi`
+  maps to, and that coefficient's own bound.

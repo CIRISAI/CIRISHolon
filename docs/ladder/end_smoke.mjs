@@ -34,7 +34,7 @@ const SOURCES = [
   "conformance/unify/LINKS1_STAKE.md", "conformance/unify/CELL1_RESULTS.md", "conformance/unify/TRIPLET_C1_RESULTS.md", "conformance/unify/RCHARGES1_RESULTS.md", "conformance/unify/SPLIT1_RESULTS.md", "conformance/unify/CELL1_STAKE.md",
   "conformance/rank/STABFID6B_PREREG.md", "conformance/crystal/VACUUM_GAP1_RESULTS.md",
   "standard/registry/cosmos.frame.json", "standard/registry/cosmos.frame_walk.json", "standard/registry/cosmos.frame_join.json",
-  "conformance/unify/LORENTZ1_RESULTS.md", "conformance/unify/GROUP1_RESULTS.md", "conformance/unify/GENERATIONS1_RESULTS.md", "conformance/unify/LINKS1_RESULTS.md", "conformance/unify/MASSES1_RESULTS.md", "conformance/unify/SPECTRUM1_RESULTS.md", "conformance/unify/TRIPLET1_RESULTS.md", "conformance/rank/STABFID45_RESULTS.md",
+  "conformance/unify/LORENTZ1_RESULTS.md", "PRIOR_ART.md", "conformance/unify/GROUP1_RESULTS.md", "conformance/unify/GENERATIONS1_RESULTS.md", "conformance/unify/LINKS1_RESULTS.md", "conformance/unify/MASSES1_RESULTS.md", "conformance/unify/SPECTRUM1_RESULTS.md", "conformance/unify/TRIPLET1_RESULTS.md", "conformance/rank/STABFID45_RESULTS.md",
   "engine/kernel/S0_RESULTS.md", "engine/kernel/S1_RESULTS.md", "engine/kernel/S2_RESULTS.md", "engine/kernel/S3_RESULTS.md", "engine/kernel/S4_RESULTS.md",
   "CAMPAIGNS.md", "conformance/omega/FRAME_JOIN1_STAKE.md", "engine/crates/holon-closure/src/frame.rs", "conformance/unify/LORENTZ2_RESULTS.md", "conformance/BENCHMARKS.md", "conformance/rank/WITNESS_EQUIVALENCE.md",
 ];

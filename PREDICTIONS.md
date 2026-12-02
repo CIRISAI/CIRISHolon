@@ -92,8 +92,8 @@ a colour singlet. On the coarsest lattice the SU(3) meson reads `3.782`; the mat
 instrument takes it to the continuum.
 Records: `conformance/unify/LINKS1_STAKE.md`, `conformance/unify/LINKS1_RESULTS.md`.
 
-**14. The size of a cell.** The horizon holds one natural unit of record per cell, which
-makes a cell two Planck lengths wide.
+**14. The size of a cell.** One natural unit of record per cell would make a cell two Planck
+lengths wide; the walk's measured entropy gives `3.25` to `3.71`, central `3.53`.
 Record: `conformance/unify/CELL1_STAKE.md`.
 
 **15. Four qubits.** Every state of four qubits has a stabilizer fidelity of at least
@@ -118,5 +118,5 @@ Record: `conformance/rank/STABFID6B_PREREG.md`.
 | 11 | Final horizon from the left-over matter | `1.979e61` cells | the measured `1.026e61` |
 | 12 | Order coefficient at washout 50, 55, 60 | `0.3508`, `0.3523`, `0.3537` | the engine |
 | 13 | SU(3) meson on the chain | `3.722` | the engine |
-| 14 | Cell width | two Planck lengths | the engine |
+| 14 | Cell width | `3.25` to `3.71` Planck lengths | the engine |
 | 15 | Lowest four-qubit stabilizer fidelity | at least `0.23636` | the engine |

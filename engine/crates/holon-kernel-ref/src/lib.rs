@@ -4,6 +4,10 @@
 //! the coarse law is [`coarse`], the marks are packed by the real `holon_draw::Instance::pack_as`.
 //! Every export of the kernel has a method here that must return the same bits.
 
+// S4 reads the record's curve file through holon-render's JSON loader, which is not built for wasm32;
+// the compiled comparison (holon-kernel-cmp, K8) needs S0 only.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod atom4;
 pub mod coarse;
 pub mod exact;
 pub mod exact3;

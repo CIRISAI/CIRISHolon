@@ -3,7 +3,7 @@
 ;; view_w 40 i32, state 44 i32, bank_t 48 i64, mark_count 56 i32, ledger_count 60 i32,
 ;; budget_marks 64 i32, budget_work 68 i32, exact_t 72 i32.
 
-(memory (export "memory") 483 483)
+(memory (export "memory") 486 486)
 
 (global $WIDTH   i32 (i32.const 601))
 (global $HALF    i32 (i32.const 300))
@@ -54,3 +54,24 @@
 ;; binding3 288 f64. The table segment lives at NUC3 (generated fragment 96_table3n.wat).
 (global $NUC3    i32 (i32.const 0x1E20000))
 (global $MARKS3N i32 (i32.const 0x1E20400))
+
+;; SPEC_S4 section 2: the S4 tier (the atom). Header fields (byte offsets): n4 320 i32, curve4 324 i32,
+;; dt4 328 f64, m4 336, L4 344, steps4 352 i64, frame4 360 i64, framed4 368 i32, mark_count4 372,
+;; live4 376, fcx..fhalf 384..408, e_kin4 416, e_pair4 424, work4 432, fine4 440 i64, skip4 448 i64,
+;; trans4 456 i64, refusals4 464 i32, init_refusals4 468 i32, p0 472..488, mom_peak4 496, l0_4 504,
+;; drift_peak4 512, ref_peak4 520, lo_a 528, lo_b 536, hi_a 544, hi_b 552, lo_lin 560 i32, hi_lin 564 i32,
+;; dt_ref4 568, e_rel_max4 576, k_env4 584. CURVE4 and EXP4 are data (generated fragment 98_table4.wat).
+(global $CURVE4 i32 (i32.const 0x1E30000))
+(global $EXP4   i32 (i32.const 0x1E34000))
+(global $ATOMS4 i32 (i32.const 0x1E35000))
+(global $APAIR4 i32 (i32.const 0x1E35C00))
+(global $RELV4  i32 (i32.const 0x1E36200))
+(global $FLAGS4 i32 (i32.const 0x1E36800))
+(global $POS0   i32 (i32.const 0x1E36C00))
+(global $REF4   i32 (i32.const 0x1E37200))
+(global $TAKEN4 i32 (i32.const 0x1E37800))
+(global $READ4  i32 (i32.const 0x1E38000))
+(global $CAND4  i32 (i32.const 0x1E40000))
+(global $ROWS4  i32 (i32.const 0x1E50000))
+(global $ELIG4  i32 (i32.const 0x1E51000))
+(global $MARKS4 i32 (i32.const 0x1E54000))

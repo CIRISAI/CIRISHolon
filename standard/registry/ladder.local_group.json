@@ -2,15 +2,16 @@
   "spec": "ciris/holon-decl/0",
   "id": "ladder.local_group",
   "name": "the Local Group",
-  "plain": "The Milky Way, Andromeda (2.5 million light years away), Triangulum and the two Magellanic Clouds, each a drawing at its measured place, distance and rough size (galactic coordinates from NED, rounded); the tilt of each disc is chosen, not measured. Once they are specks the measured ones wear a thin ring. The galaxies and small groups beyond are scattered by rule, none of them a real one, except that the Virgo cluster is put at its measured direction and distance (54 million light years).",
-  "status": "illustration",
+  "plain": "Computed live: the Milky Way, Andromeda, Triangulum and the two Magellanic Clouds are five masses that pull on one another by Newton's law (stepped by the engine, softened at 50,000 light years), tens of millions of years of their time to each second of yours. They start at their catalogue places and distances (galactic coordinates from NED, rounded; Andromeda's and Triangulum's approach speeds, 109 and 44 km/s, and the Clouds' space velocities from the Hubble Space Telescope's proper motions, rounded, all entered by hand) with masses of the right size (not a fit). The stars of the Milky Way are the ones the engine moves on the rung below; Andromeda's and Triangulum's are particles in a scaled copy of the same gravity, so they turn differentially; the Clouds' stars ride with their centres, and the disc's tilts are chosen, not measured. The galaxies and small groups beyond are carried outward by the expansion at 70 km/s per Mpc, but where they start is scattered by rule, none of them a real one, except that the Virgo cluster is put at its measured direction and distance (54 million light years).",
+  "status": "simulated",
   "standing": "rung",
   "carrier": {
-    "state": "five galaxies, each a drawing at its measured place and rough size, and a field scattered by rule",
+    "state": "five masses under softened Newtonian gravity from catalogue places and velocities, with test stars about three of them",
     "unit_log10_m": 21
   },
   "step": {
-    "kind": "generated"
+    "kind": "computed",
+    "engine": "engine/crates/ciris-sim-core/src/gravity/local.rs"
   },
   "below": [
     {
@@ -44,7 +45,7 @@
           "kind": "renderer",
           "budget": {
             "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
-            "bound": 1.0,
+            "bound": 1,
             "unit": "px"
           }
         }
@@ -61,10 +62,10 @@
     ],
     "span_z": [
       18.5,
-      21.0
+      21
     ],
     "join_below": "fade",
     "join_above": "fade",
-    "label": "illustration, not computed"
+    "label": "simulated live"
   }
 }

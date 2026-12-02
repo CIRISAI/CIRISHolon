@@ -1,0 +1,221 @@
+//! Writes `engine/kernel/src/98_table4.wat` and `engine/kernel/pins4.json`: the scripts of
+//! `kernel/SPEC_S4.md` section 9 run on the referee's `Mirror::kernel()` (the exponential is `exp_k`).
+//! Prints ACUITY-B's readings for both curves.
+//!
+//! THE SHAPE OF `pins4.json` (also in `kernel/PINS4_SHAPE.md`). One JSON object. Every f64 is the string
+//! `"0x"` + 16 lowercase hex digits of its IEEE bits; every digest / FNV is the same form over its u64
+//! (call both `H`); counts are JSON numbers; byte strings are lowercase hex with no separators.
+//!
+//! ```text
+//! { "table_fnv": H,            // FNV-1a 64 over CURVE4 (16384 bytes) then EXP4 (2112 bytes)
+//!   "curve4_fnv": H,           // over CURVE4 alone
+//!   "exp4_fnv": H,             // over EXP4 alone
+//!   "curve_flags": [1, 0],     // the i32 at offset 4 of slot 0 and slot 1
+//!   "acuity4": [ A, A ],       // index = the curve c of acuity4(c)
+//!   "fence4": [ F x 8 ],       // after each call of fence4 that returns: 4 a_init, then 4 a_frame
+//!   "fence4_ledger": "hex",    // ledger bytes after the last fence4 call (ledger_count x 32)
+//!   "sweep4": { "args": [H x 4101], "y": [H x 4101], "trap_arg": H,
+//!               "differs_from_host": n, "max_ulp": n } }
+//!
+//! A = { "init_ret": [1, 1], "snapshot_ref_peak": H,
+//!       "frames": [ R x 64 ],   // after each a_frame: [0,32) the unframed run, [32,64) the framed run
+//!       "end": { "rms": H, "peak": H, "ref_peak": H, "d_e": H, "ledger_count": n, "ledger": "hex" },
+//!       "drift_bound": [H, H] } // the referee Sim's drift_bound() after the unframed, then the framed run
+//! R = { "ret": n, "dt": H, "atoms": H, "e_kin": H, "e_pair": H, "work": H, "drift_peak": H,
+//!       "mom_peak": H, "mom_bound": H, "live": n, "fine": n, "skip": n, "transitions": n,
+//!       "refusals": n, "marks": H, "count": n, "ledger_count": n }
+//! F = { "ret": n, "n": n, "live": n, "init_refusals": n, "refusals": n, "fine": n, "skip": n,
+//!       "transitions": n, "ledger_count": n, "atoms": H, "marks": H, "count": n }
+//! ```
+//!
+//! `sweep4.args` are the bits of the 4097 sweep arguments then of -708.0, -707.5, 708.9, 709.0; `y` is
+//! `exp_k` at each (the kernel's `a_exp` must equal it); `a_exp(709.5)` must trap (`trap_arg`).
+//! `differs_from_host` and `max_ulp` are over the 4100 arguments other than -708.0 (whose answer is 0.0
+//! by the law's own cut-off, not a rounding).
+
+use holon_kernel_ref::atom4::*;
+use holon_kernel_ref::nucleus3::fnv_bytes;
+use holon_render::acuity::AcuityFrame;
+use std::fmt::Write as _;
+
+fn hx(x: f64) -> String {
+    format!("\"0x{:016x}\"", x.to_bits())
+}
+
+fn hd(x: u64) -> String {
+    format!("\"0x{:016x}\"", x)
+}
+
+fn hex_bytes(b: &[u8]) -> String {
+    let mut s = String::with_capacity(b.len() * 2);
+    for v in b {
+        let _ = write!(s, "{:02x}", v);
+    }
+    s
+}
+
+fn esc_bytes(b: &[u8]) -> String {
+    let mut s = String::with_capacity(b.len() * 3);
+    for v in b {
+        let _ = write!(s, "\\{:02x}", v);
+    }
+    s
+}
+
+fn rec_json(r: &FrameRec) -> String {
+    format!(
+        "{{\"ret\":{},\"dt\":{},\"atoms\":{},\"e_kin\":{},\"e_pair\":{},\"work\":{},\"drift_peak\":{},\"mom_peak\":{},\"mom_bound\":{},\"live\":{},\"fine\":{},\"skip\":{},\"transitions\":{},\"refusals\":{},\"marks\":{},\"count\":{},\"ledger_count\":{}}}",
+        r.ret,
+        hx(r.dt),
+        hd(r.atoms),
+        hx(r.e_kin),
+        hx(r.e_pair),
+        hx(r.work),
+        hx(r.drift_peak),
+        hx(r.mom_peak),
+        hx(r.mom_bound),
+        r.live,
+        r.fine,
+        r.skip,
+        r.transitions,
+        r.refusals,
+        hd(r.marks),
+        r.count,
+        r.ledger_count
+    )
+}
+
+fn fence_json(r: &FenceRec) -> String {
+    format!(
+        "{{\"ret\":{},\"n\":{},\"live\":{},\"init_refusals\":{},\"refusals\":{},\"fine\":{},\"skip\":{},\"transitions\":{},\"ledger_count\":{},\"atoms\":{},\"marks\":{},\"count\":{}}}",
+        r.ret,
+        r.n,
+        r.live,
+        r.init_refusals,
+        r.refusals,
+        r.fine,
+        r.skip,
+        r.transitions,
+        r.ledger_count,
+        hd(r.atoms),
+        hd(r.marks),
+        r.count
+    )
+}
+
+/// The referee `Sim`'s `drift_bound()` after ACUITY-B's unframed run and after its framed run, curve `c`.
+fn sim_drift_bounds(c: usize) -> [f64; 2] {
+    let mut full = lattice_sim(c);
+    let start = full.checkpoint();
+    for _ in 0..32 {
+        full.step_frame(64);
+    }
+    let a = full.drift_bound();
+    drop(full);
+    let mut framed = lattice_sim(c);
+    framed.restore(&start).expect("the same start");
+    framed.set_acuity(Some(AcuityFrame { center: [20.0; 3], half: 10.0 }));
+    for _ in 0..32 {
+        framed.step_frame(64);
+    }
+    [a, framed.drift_bound()]
+}
+
+fn run() {
+    // the generated segment
+    let curve = curve4_bytes().to_vec();
+    let exp = exp4_bytes();
+    assert_eq!(curve.len(), CURVE_BYTES);
+    assert_eq!(exp.len(), EXP_BYTES);
+    let wat = format!(
+        ";; generated by holon-kernel-ref examples/pin4.rs: CURVE4 (slot 0 the record's curve, DECLARED; slot 1 the derived STO-3G FCI curve) and EXP4 (exp_k's constants and 2^(j/128) double-double rows) of SPEC_S4 section 1\n(data (i32.const 0x1E30000) \"{}\")\n(data (i32.const 0x1E34000) \"{}\")\n",
+        esc_bytes(&curve),
+        esc_bytes(&exp)
+    );
+    let wat_path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../kernel/src/98_table4.wat");
+    std::fs::write(wat_path, wat).expect("write 98_table4.wat");
+    let mut both = curve.clone();
+    both.extend_from_slice(&exp);
+    assert_eq!(both, table_bytes());
+
+    let mut m = Mirror::kernel();
+
+    // acuity4(0), acuity4(1)
+    let mut acuity: Vec<String> = Vec::new();
+    for c in 0..2 {
+        let a = run_acuity4(&mut m, c);
+        assert_eq!(a.init_ret, [1, 1]);
+        let bounds = sim_drift_bounds(c as usize);
+        println!("# ACUITY-B, curve {} ({}), the kernel's exp:", c, if c == 0 { "slot 0, the record's placeholder, DECLARED" } else { "slot 1, STO-3G FCI" });
+        println!("{}", a.log_lines());
+        println!("   referee Sim drift_bound: unframed {:.3e} framed {:.3e}", bounds[0], bounds[1]);
+        let frames: Vec<String> = a.frames.iter().map(rec_json).collect();
+        acuity.push(format!(
+            "{{\"init_ret\":[{},{}],\"snapshot_ref_peak\":{},\"frames\":[{}],\"end\":{{\"rms\":{},\"peak\":{},\"ref_peak\":{},\"d_e\":{},\"ledger_count\":{},\"ledger\":\"{}\"}},\"drift_bound\":[{},{}]}}",
+            a.init_ret[0],
+            a.init_ret[1],
+            hx(a.snapshot_ref_peak),
+            frames.join(","),
+            hx(a.rms),
+            hx(a.peak),
+            hx(a.ref_peak),
+            hx(a.d_e),
+            a.ledger_count,
+            hex_bytes(&a.ledger),
+            hx(bounds[0]),
+            hx(bounds[1])
+        ));
+    }
+
+    // fence4
+    let (recs, ledger) = run_fence4(&mut m);
+    assert_eq!(recs.len(), 8);
+    let fence: Vec<String> = recs.iter().map(fence_json).collect();
+
+    // sweep4
+    let args = sweep_args();
+    assert_eq!(args.len(), 4101);
+    let ys: Vec<f64> = args.iter().map(|&x| m.a_exp(x)).collect();
+    let (mut differs, mut max_ulp) = (0u64, 0u64);
+    for (&x, &y) in args.iter().zip(ys.iter()) {
+        if x == -708.0 {
+            assert_eq!(y.to_bits(), 0.0f64.to_bits());
+            continue;
+        }
+        let h = x.exp();
+        if y.to_bits() != h.to_bits() {
+            differs += 1;
+        }
+        max_ulp = max_ulp.max(ulp_diff(y, h));
+    }
+    println!("# sweep4: exp_k differs from the host's exp at {} of 4100 arguments, largest {} ulp", differs, max_ulp);
+    let sweep = format!(
+        "{{\"args\":[{}],\"y\":[{}],\"trap_arg\":{},\"differs_from_host\":{},\"max_ulp\":{}}}",
+        args.iter().map(|&x| hx(x)).collect::<Vec<_>>().join(","),
+        ys.iter().map(|&y| hx(y)).collect::<Vec<_>>().join(","),
+        hx(TRAP_ARG),
+        differs,
+        max_ulp
+    );
+
+    let json = format!(
+        "{{\"table_fnv\":{},\"curve4_fnv\":{},\"exp4_fnv\":{},\"curve_flags\":[{},{}],\"acuity4\":[{}],\"fence4\":[{}],\"fence4_ledger\":\"{}\",\"sweep4\":{}}}\n",
+        hd(fnv_bytes(&both)),
+        hd(fnv_bytes(&curve)),
+        hd(fnv_bytes(&exp)),
+        i32::from_le_bytes(curve[4..8].try_into().unwrap()),
+        i32::from_le_bytes(curve[CURVE_SLOT + 4..CURVE_SLOT + 8].try_into().unwrap()),
+        acuity.join(","),
+        fence.join(","),
+        hex_bytes(&ledger),
+        sweep
+    );
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../kernel/pins4.json");
+    std::fs::write(path, json).expect("write pins4.json");
+    println!("wrote {} and {}", wat_path, path);
+}
+
+fn main() {
+    // a `Sim` is large: run on a thread with a big stack
+    std::thread::Builder::new().stack_size(256 << 20).spawn(run).expect("spawn").join().expect("pin4");
+}

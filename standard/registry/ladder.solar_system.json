@@ -2,16 +2,16 @@
   "spec": "ciris/holon-decl/0",
   "id": "ladder.solar_system",
   "name": "the solar system",
-  "plain": "The Sun and the eight planets on circles at their semi-major axes, each at its mean longitude today (JPL's approximate elements, Standish; within 24 degrees for Mercury, 11 for Mars, 6 for the rest), and Pluto on its tilted orbit drawn as a circle. Bodies are at their true radii but never under 3 to 7 pixels, so their sizes are exaggerated at almost every zoom; their night sides are drawn at three tenths of full light, not black; a ring marks the Earth. The Kuiper belt's points (30 to 50 au) are an illustration.",
-  "status": "catalogue",
+  "plain": "Computed live: the Sun, the eight planets, the Moon and Pluto pull on one another by Newton's law, eleven bodies stepped by the engine's fourth-order symplectic integrator (energy and angular momentum held to parts in a billion), a few days to a few years of their time to each second of yours by the zoom. They start from the catalogue's mean orbital elements for today (JPL's, Standish; the Moon's from the Astronomical Almanac); each orbit drawn is the ellipse the planet's present place and speed make. Five hundred asteroids and seven hundred Kuiper-belt bodies are test particles pulled by the Sun and the four giants; where they start (2.1 to 3.3 au and 30 to 50 au, on ellipses drawn by rule) is an illustration, their motion is computed. Bodies are at their true radii but never under 3 to 7 pixels, so their sizes are exaggerated at almost every zoom; their night sides are drawn at three tenths of full light, not black; a ring marks the Earth.",
+  "status": "simulated",
   "standing": "input",
   "carrier": {
-    "state": "the Sun and the eight planets on circles at their semi-major axes, each at its mean longitude for the host's clock",
+    "state": "eleven bodies under Newton's gravity by a fourth-order symplectic integrator, and test particles pulled by the Sun and the four giants",
     "unit_log10_m": 11
   },
   "step": {
     "kind": "computed",
-    "engine": "engine/crates/holon-draw-ladder/src/scenes/cosmos.rs"
+    "engine": "engine/crates/ciris-sim-core/src/gravity/solar.rs"
   },
   "below": [
     {
@@ -45,7 +45,7 @@
           "kind": "renderer",
           "budget": {
             "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
-            "bound": 1.0,
+            "bound": 1,
             "unit": "px"
           }
         }
@@ -62,11 +62,11 @@
     ],
     "span_z": [
       6.5,
-      11.0
+      11
     ],
     "join_below": "fade",
     "join_above": "fade",
-    "label": "catalogue values"
+    "label": "simulated live"
   },
   "not_claimed": [
     "Bodies are never drawn under 3 to 7 pixels, so their sizes are exaggerated at almost every zoom."

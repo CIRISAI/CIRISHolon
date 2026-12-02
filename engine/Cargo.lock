@@ -956,6 +956,7 @@ dependencies = [
  "holon-chem",
  "holon-closure",
  "holon-draw",
+ "holon-render",
  "holon-unify",
 ]
 

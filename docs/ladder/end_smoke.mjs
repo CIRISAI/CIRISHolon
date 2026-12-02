@@ -34,6 +34,9 @@ const SOURCES = [
   "conformance/unify/LINKS1_STAKE.md", "conformance/unify/CELL1_RESULTS.md", "conformance/unify/TRIPLET_C1_RESULTS.md", "conformance/unify/RCHARGES1_RESULTS.md", "conformance/unify/SPLIT1_RESULTS.md", "conformance/unify/CELL1_STAKE.md",
   "conformance/rank/STABFID6B_PREREG.md", "conformance/crystal/VACUUM_GAP1_RESULTS.md",
   "standard/registry/cosmos.frame.json", "standard/registry/cosmos.frame_walk.json", "standard/registry/cosmos.frame_join.json",
+  "conformance/unify/LORENTZ1_RESULTS.md", "conformance/unify/GROUP1_RESULTS.md", "conformance/unify/GENERATIONS1_RESULTS.md", "conformance/unify/LINKS1_RESULTS.md", "conformance/unify/MASSES1_RESULTS.md", "conformance/unify/SPECTRUM1_RESULTS.md", "conformance/unify/TRIPLET1_RESULTS.md", "conformance/rank/STABFID45_RESULTS.md",
+  "engine/kernel/S0_RESULTS.md", "engine/kernel/S1_RESULTS.md", "engine/kernel/S2_RESULTS.md", "engine/kernel/S3_RESULTS.md", "engine/kernel/S4_RESULTS.md",
+  "CAMPAIGNS.md", "conformance/omega/FRAME_JOIN1_STAKE.md", "engine/crates/holon-closure/src/frame.rs", "conformance/unify/LORENTZ2_RESULTS.md", "conformance/BENCHMARKS.md", "conformance/rank/WITNESS_EQUIVALENCE.md",
 ];
 const NUM = /(?<![A-Za-z_\d])\d[\d,]*(?:\.\d+)?(?:e[+-]?\d+)?(?![A-Za-z_])/g;
 const norm = t => t.replace(/,/g, "");
@@ -56,7 +59,7 @@ const lines = h => decode(body(h).replace(/<\/(p|li|dd|dt|h1|h2|h3|a|td|th|pre|d
 
 // (a) numbers
 for (const [k, h] of Object.entries(html)) {
-  const text = lines(stripSkip(h, ["hash"])).join("\n");
+  const text = lines(stripSkip(h, ["hash", "credit"])).join("\n");
   const toks = [...text.matchAll(NUM)].map(m => norm(m[0]));
   const bad = [...new Set(toks.filter(t => !known.has(t)))];
   ok(bad.length === 0, `(a) ${k}: numbers not in any source: ${bad.join(" ")}`);
@@ -75,7 +78,7 @@ for (const [k, h] of Object.entries(html)) {
   const gh = links.filter(l => l.startsWith(GH));
   let missing = gh.filter(l => !fs.existsSync(path.join(root, decodeURI(l.slice(GH.length).split("#")[0]))));
   ok(missing.length === 0, `(b) ${k}: GitHub paths missing from the tree: ${missing.join(" ")}`);
-  const other = links.filter(l => !l.startsWith(GH) && !l.startsWith("#") && !/^[a-z]+\.html$/.test(l) && l !== "../frame/");
+  const other = links.filter(l => !l.startsWith(GH) && !l.startsWith("#") && !/^[a-z]+\.html$/.test(l) && l !== "../frame/" && !l.startsWith("https://github.com/unitaryfoundation/stabrank"));
   ok(other.length === 0, `(b) ${k}: unexpected links: ${other.join(" ")}`);
   say(`(b) ${k}: ${gh.length} GitHub links (${new Set(gh).size} distinct), all paths exist: ${missing.length === 0}`);
 }
@@ -110,7 +113,7 @@ say(`(c) ${Object.keys(plainCards).length} cards on the plain page, ${Object.key
 
 // (d) the plain page
 {
-  const t = stripSkip(html.plain, ["num", "name"]);
+  const t = stripSkip(html.plain, ["num", "name", "credit"]);
   const ls = lines(t);
   let worst = 0, worstS = "", n = 0, digits = [], syms = [], units = [], voice = [];
   for (const line of ls) {

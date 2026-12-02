@@ -437,17 +437,49 @@
 // ZERO, ONE). Like 'add': world and screen, resident or `bytes`, WRITES NO DEPTH, CASTS NO SHADOW,
 // and draw() returns with the frame's blend and depthMask(true).
 //
+// SURFACE (2026-11-29), per WORLD batch: `surface: { sky, f0, absorb }` draws each mark of the batch as a CLEAR
+// SURFACE that reflects a declared sky and is tinted by a thickness the mark carries, so water, ice and glass
+// look as they do and metal reflects the sky. Nothing is bent: no refraction, no caustics, no ray is cast.
+//   sky     { zenith, horizon, ground: [r, g, b] 0..1, sun?: { dir: [x, y, z], rgb: [r, g, b], power } }
+//           the colour looking along d (z up): from `horizon` to `zenith` by u (2 - u), u = min(d.z, 1), above the
+//           horizon; from `horizon` to `ground` by min(-2 d.z, 1) below it; plus sun.rgb x max(d . dir, 0)^power
+//           (dir is normalised here; power > 0); each channel held to 1.
+//   f0      0..1, the reflectance looking straight on (water 0.02, ice 0.018, glass 0.04)
+//   absorb  [r, g, b] >= 0, absorption per unit of thickness, per channel (Beer-Lambert)
+// With n the unit normal (turned toward the eye on a back face), v the unit vector toward the eye, c = clamp(n . v,
+// 0, 1), m = (1 - c)^5, r = 2 (n . v) n - v, and `body` the colour the mark would have had without the option
+// (its own drawing, lit or flat, times DIM, the alpha its own), by the mark's MATERIAL (variant bits 4..5):
+//   KIND, MATTE   a clear surface: F = f0 + (1 - f0) m, T = exp(-absorb x thickness) per channel, Tm the mean of T,
+//                 alpha a = F + (1 - F) (1 - Tm); straight colour min((F sky(r) + (1 - F) (1 - T) body) / a, 1);
+//                 the mark's alpha is multiplied by a. A thin film shows nearly nothing but the sky's sheen, a
+//                 thick one is the body's colour; at a grazing view either is a mirror.
+//   METAL         a conductor: F = base + (1 - base) m per channel with base the mark's colour; colour
+//                 F sky(r) + (1 - F) body, the alpha as it was.
+//   GLOW          untouched.
+// THE THICKNESS a mark carries: a TRIANGLE's `angle`, a BOX's or PRISM's size[2], a SPHERE's or ROD's diameter
+// 2 size[0]. The surface is for those kinds only (13, 5, 6, 7, 8) and for the blend 'alpha' (the default).
+// The reference is written once, in Rust (../src/shade.rs: fresnel_schlick, beer_lambert, reflect_view, sky,
+// surface_clear, surface_metal); these shaders implement those functions and tools/surface_referee.mjs holds
+// both backends to them within 2 of 255. THE SKY IS REFLECTED, NOT TRACED: a mark reflects the sky and
+// nothing else, so a mark does not appear in another's surface.
+// draw() throws, before it changes any state, on a `surface` that is not an object; with no `sky` or one with a
+// colour that is not 3 finite numbers, a `sun` with no direction or a zero one, a power not above 0, or colours
+// that are not 3 finite numbers; an `f0` not in 0..1; an `absorb` that is not 3 finite numbers >= 0; on a
+// screen batch, a kind other than the five, a `blend` other than 'alpha', a `globe` on the same batch (they
+// share the varying that carries the thickness); and on any batch with a `surface` when `opts.shadow` is set
+// (the shadow program uses all eight of WebGL 1's varying vectors, as for GLOBE). WebGPU refuses the same.
+//
 // PRECISION (INTERFACE.md §7): NO UNIFORM NAME APPEARS IN BOTH SHADER STAGES, in either
 // program. World programs: the vertex stage owns u_vp, u_offset, u_eye, u_mode, u_pix,
-// u_wview, u_params, u_gsun, u_gcen (and, with HD_SHADOW, u_lvp and u_lno); the fragment stage
-// owns u_light, u_shade, u_gk, u_gd, u_gl, u_blendm (and, with HD_SHADOW, u_shadow and u_shp). The shadow program is the world vertex
+// u_wview, u_params, u_gsun, u_gcen, u_sfv (and, with HD_SHADOW, u_lvp and u_lno); the fragment stage
+// owns u_light, u_shade, u_gk, u_gd, u_gl, u_blendm, u_sf (and, with HD_SHADOW, u_shadow and u_shp). The shadow program is the world vertex
 // stage compiled with HD_ZPASS (which adds u_cvp, the camera's vp, to the vertex stage) with a
 // fragment stage that has no uniforms. The world program with shadows uses EIGHT varying
 // vectors as GLSL ES packs them (v_ls, v_c, v_dim; v_n, v_v, v_fp, v_ring with v_mat in a
 // spare column; v_np and v_sp sharing one), which is WebGL 1's guaranteed minimum: there is no
 // room for another varying there without packing it into one of these. The program WITHOUT shadows
-// has one more, v_glb (GLOBE), which makes eight there too; it is not declared under HD_SHADOW,
-// which is why a globe is refused with shadows. Screen program: the vertex stage owns
+// has one more, v_glb (GLOBE; SURFACE puts its thickness in v_glb.x), which makes eight there too; it is not
+// declared under HD_SHADOW, which is why a globe or a surface is refused with shadows. Screen program: the vertex stage owns
 // u_view, u_soffset, u_smode, u_sparams; the fragment stage owns u_fmode, u_t0..u_t3, u_sblendm. So
 // there is no pair whose precision could disagree at link. The tile settings are read in
 // the VERTEX stage only; what the fragment stage needs of them arrives as varyings.
@@ -763,6 +795,7 @@ uniform vec4 u_wview;      // the CAMERA's viewport as GL has it: x, y (from the
 uniform vec4 u_params[8];  // the tile's settings
 uniform vec4 u_gsun;       // GLOBE: xyz the unit direction toward the sun, w 1 on (0 off)
 uniform vec3 u_gcen;       // GLOBE: the sphere's centre
+uniform float u_sfv;       // SURFACE: 1 when the batch has a surface (v_glb.x then carries its thickness)
 #ifdef HD_ZPASS
 uniform mat4 u_cvp;        // the camera's view-projection (the shadow pass's u_vp is the light's)
 #endif
@@ -788,7 +821,8 @@ varying PF vec3 v_fp;      // pixels per field unit; the field's amplitude (0 of
 varying PF vec2 v_sp;      // x: 0; a glyph's shape (1..15); 16 a FLOW line; 32 more on a RIBBON. y: the glyph's
                            // half size in pixels; the flow's upper clamp
 #ifndef HD_SHADOW
-varying mediump vec2 v_glb;  // GLOBE: x the unit normal about the centre dotted with the sun, y with the view vector
+varying mediump vec2 v_glb;  // GLOBE: x the unit normal about the centre dotted with the sun, y with the view vector;
+                             // SURFACE: x the thickness the mark carries
 #endif
 varying PF vec3 v_ring;    // the RING. Picture: the ring's centre in WINDOW pixels (GL's, from the bottom) and
                            // its radius, the same at every vertex; 0 when off. Shadow pass (HD_ZPASS): the
@@ -980,6 +1014,9 @@ void main() {
     float gl = length(gn);
     gn = gl > 1e-30 ? gn / gl : vec3(0.0, 0.0, 1.0);
     v_glb = vec2(dot(gn, u_gsun.xyz), dot(gn, v_v));
+  } else if (u_sfv > 0.5) {
+    // SURFACE: the thickness the mark carries (a triangle's angle, a box's or prism's size.z, a sphere's or rod's diameter)
+    v_glb = vec2(tri ? i_angle : (kc > 4.5 && kc < 5.5) ? i_size.z : 2.0 * i_size.x, 0.0);
   } else {
     v_glb = vec2(0.0);
   }
@@ -1234,10 +1271,45 @@ uniform vec3 u_gl;        // GLOBE: the limb's lo and hi; z 1 on (0 off)
 uniform float u_blendm;   // 1 while a MULTIPLY batch is drawn
 #ifndef HD_SHADOW
 varying mediump vec2 v_glb;
+// SURFACE (the header's): u_sf[0] zenith rgb, f0; [1] horizon rgb, the sun's power; [2] ground rgb, 1 on (0 off);
+// [3] the sun's unit direction, w 1 when there is a sun; [4] the sun's rgb; [5] absorb rgb
+uniform vec4 u_sf[6];
+vec3 hd_sky(vec3 d) {
+  vec3 c;
+  if (d.z >= 0.0) {
+    float u = min(d.z, 1.0);
+    c = mix(u_sf[1].rgb, u_sf[0].rgb, u * (2.0 - u));
+  } else {
+    c = mix(u_sf[1].rgb, u_sf[2].rgb, clamp(-2.0 * d.z, 0.0, 1.0));
+  }
+  if (u_sf[3].w > 0.5) c += u_sf[4].rgb * pow(max(dot(d, u_sf[3].xyz), 0.0), u_sf[1].w);
+  return min(c, vec3(1.0));
+}
 #endif
 void main() {
   hd_main();
 #ifndef HD_SHADOW
+  if (u_sf[2].w > 0.5 && v_mat < 2.5) {
+    vec3 sn = normalize(v_n);
+    if (!gl_FrontFacing) sn = -sn;
+    vec3 sv = normalize(v_v);
+    float sd = dot(sn, sv);
+    float q = 1.0 - clamp(sd, 0.0, 1.0);
+    float q2 = q * q;
+    float m5 = q2 * q2 * q;
+    vec3 sr = hd_sky(2.0 * sd * sn - sv);
+    if (v_mat > 1.5) {
+      vec3 sf = v_c.rgb + (1.0 - v_c.rgb) * m5;
+      gl_FragColor.rgb = sf * sr + (1.0 - sf) * gl_FragColor.rgb;
+    } else {
+      vec3 st = exp(-u_sf[5].rgb * v_glb.x);
+      float tm = (st.r + st.g + st.b) / 3.0;
+      float fr = u_sf[0].w + (1.0 - u_sf[0].w) * m5;
+      float sa = fr + (1.0 - fr) * (1.0 - tm);
+      gl_FragColor.rgb = min((fr * sr + (1.0 - fr) * (1.0 - st) * gl_FragColor.rgb) / max(sa, 1e-4), vec3(1.0));
+      gl_FragColor.a *= sa;
+    }
+  }
   if (u_gd.w > 0.5) {
     float day = smoothstep(u_gd.x, u_gd.y, v_glb.x);
     gl_FragColor.rgb *= mix(u_gk.x, u_gk.y, day * mix(1.0, max(v_glb.x, 0.0), u_gd.z));
@@ -1513,6 +1585,36 @@ export function checkGlobe(g, i, wantShadow) {
   nums(g.limb, 2, 'limb', false);
   if (g.lambert !== undefined && !isFinite(g.lambert)) bad('whose `lambert` is not a finite number');
   if (wantShadow) bad('and this draw() asks for shadows (opts.shadow): a globe is lit by its own sun, and the shadow program has no room for its varying. Draw globe batches in a draw() without opts.shadow');
+}
+
+// SURFACE (at the top): what draw() refuses in a world batch's `surface`, before any state is changed.
+// Exported for draw-webgpu.js, which refuses the same; a host has no use for it.
+export function checkSurface(b, i, wantShadow) {
+  const g = b.surface;
+  if (g === undefined || g === null) return;
+  const bad = (why) => { throw new Error('holon-draw: batch ' + i + ' has a `surface` ' + why); };
+  if (typeof g !== 'object') bad('that is not an object');
+  if (b.screen === true) bad('on a screen batch: a surface reflects a sky in the world');
+  if (!(b.kind === KIND.TRIANGLE || b.kind === KIND.BOX || b.kind === KIND.PRISM || b.kind === KIND.SPHERE || b.kind === KIND.ROD)) bad('on a batch of kind ' + b.kind + ': a surface is for triangles, boxes, prisms, spheres and rods (the kinds that carry a thickness)');
+  if (b.blend !== undefined && b.blend !== 'alpha') bad('with blend ' + JSON.stringify(b.blend) + ': a surface is drawn with the \'alpha\' blend');
+  if (b.globe !== undefined && b.globe !== null) bad('and a `globe` on one batch: they share the varying that carries the thickness');
+  const nums = (v, n, name) => {
+    if (v === undefined || v === null) bad('with no `' + name + '`');
+    if (typeof v !== 'object' || !(v.length >= n)) bad('whose `' + name + '` is not ' + n + ' numbers');
+    for (let k = 0; k < n; k++) if (typeof v[k] !== 'number' || !isFinite(v[k])) bad('whose `' + name + '` is not ' + n + ' finite numbers');
+  };
+  const s = g.sky;
+  if (s === undefined || s === null || typeof s !== 'object') bad('with no `sky`');
+  nums(s.zenith, 3, 'sky.zenith'); nums(s.horizon, 3, 'sky.horizon'); nums(s.ground, 3, 'sky.ground');
+  if (s.sun !== undefined && s.sun !== null) {
+    nums(s.sun.dir, 3, 'sun.dir'); nums(s.sun.rgb, 3, 'sun.rgb');
+    if (!(Math.hypot(s.sun.dir[0], s.sun.dir[1], s.sun.dir[2]) > 0)) bad('whose `sun` has no direction (a zero `dir`)');
+    if (!(typeof s.sun.power === 'number' && s.sun.power > 0 && isFinite(s.sun.power))) bad('whose `sun.power` is not a finite number above 0');
+  }
+  if (!(typeof g.f0 === 'number' && g.f0 >= 0 && g.f0 <= 1)) bad('whose `f0` is not a number in 0..1');
+  nums(g.absorb, 3, 'absorb');
+  if (g.absorb[0] < 0 || g.absorb[1] < 0 || g.absorb[2] < 0) bad('whose `absorb` has a negative number');
+  if (wantShadow) bad('and this draw() asks for shadows (opts.shadow): the shadow program has no room for the thickness\'s varying. Draw surface batches in a draw() without opts.shadow');
 }
 
 // ---- unit meshes: interleaved position (3) and normal (3), 16-bit indices ----
@@ -1907,7 +2009,8 @@ export function createDrawer(gl, options) {
       uLight: u('u_light'), uShade: u('u_shade'), uPix: u('u_pix'), uWView: u('u_wview'),
       uParams: u('u_params[0]'), uLvp: u('u_lvp'), uLno: u('u_lno'), uShadow: u('u_shadow'),
       uShp: u('u_shp'), uCvp: u('u_cvp'), samplerSet: false, last: new Float32Array(32).fill(NaN),
-      uGsun: u('u_gsun'), uGcen: u('u_gcen'), uGk: u('u_gk'), uGd: u('u_gd'), uGl: u('u_gl'), uBlendM: u('u_blendm'),
+      uGsun: u('u_gsun'), uGcen: u('u_gcen'), uGk: u('u_gk'), uGd: u('u_gd'), uGl: u('u_gl'), uBlendM: u('u_blendm'), uSfv: u('u_sfv'), uSf: u('u_sf[0]'),
+      cSfv: nan(1), cSf: nan(24),
       cGsun: nan(4), cGcen: nan(3), cGk: nan(4), cGd: nan(4), cGl: nan(3), cBlendM: nan(1),
       // What each uniform holds now (a program keeps its uniforms between frames): an upload is
       // skipped when the value is the same, number by number. NaN at the start: the first uploads.
@@ -2273,6 +2376,33 @@ export function createDrawer(gl, options) {
     if (l) set3(P.uGl, P.cGl, l[0], l[1], 1); else set3(P.uGl, P.cGl, 0, 0, 0);
   }
 
+  // SURFACE (at the top) for one world batch; off when the batch has none. The sky's numbers go up as one array,
+  // only when one differs from what the program holds.
+  const sfNext = new Float32Array(24);
+  function setSurface(P, g) {
+    const a = sfNext;
+    if (!g) a.fill(0);
+    else {
+      const s = g.sky, sun = s.sun;
+      const put = (o, x, y, z, w) => { a[o] = x; a[o + 1] = y; a[o + 2] = z; a[o + 3] = w; };
+      put(0, s.zenith[0], s.zenith[1], s.zenith[2], g.f0);
+      put(4, s.horizon[0], s.horizon[1], s.horizon[2], sun ? sun.power : 1);
+      put(8, s.ground[0], s.ground[1], s.ground[2], 1);
+      if (sun) {
+        const l = Math.hypot(sun.dir[0], sun.dir[1], sun.dir[2]);
+        put(12, sun.dir[0] / l, sun.dir[1] / l, sun.dir[2] / l, 1);
+        put(16, sun.rgb[0], sun.rgb[1], sun.rgb[2], 0);
+      } else { put(12, 0, 0, 0, 0); put(16, 0, 0, 0, 0); }
+      put(20, g.absorb[0], g.absorb[1], g.absorb[2], 0);
+    }
+    const c = P.cSf;
+    let same = true;
+    for (let k = 0; k < 24; k++) { const v = Math.fround(a[k]); if (c[k] !== v) { c[k] = v; same = false; } }
+    if (!same) gl.uniform4fv(P.uSf, c);
+    const on = g ? 1 : 0;
+    if (P.cSfv[0] !== on) { P.cSfv[0] = on; gl.uniform1f(P.uSfv, on); }
+  }
+
   // Upload bytes at `k`'s cursor; its offset in that kind's buffer.
   function uploadBytes(bytes, k, len) {
     const at = cursor[k];
@@ -2480,6 +2610,7 @@ export function createDrawer(gl, options) {
     if (bl !== undefined && bl !== 'alpha' && bl !== 'add' && bl !== 'multiply') {
       throw new Error('holon-draw: batch ' + i + ' has blend ' + JSON.stringify(bl) + ': a batch\'s blend is \'alpha\' (the default), \'add\' or \'multiply\'');
     }
+    checkSurface(b, i, wantShadow);
     if (b.screen === true) return;
     checkGlobe(b.globe, i, wantShadow);
     const m = b.vp;
@@ -2546,6 +2677,7 @@ export function createDrawer(gl, options) {
    *   `vp` and `pixelsPerUnit`, optional on a world batch: its own (BATCH MATRIX at the top);
    *   `blend`, optional on any batch: 'alpha' (default), 'add' or 'multiply' (BLEND at the top).
    *   `globe`, optional on a world batch: { sun, centre?, day?, rgb?, alpha?, lambert?, limb? } (GLOBE at the top).
+   *   `surface`, optional on a world batch of triangles, boxes, prisms, spheres or rods: { sky, f0, absorb } (SURFACE at the top).
    *   `ribbon: true`, optional on a world batch of lines or arcs: camera-facing, a width in pixels (RIBBON at the top).
    * @param {Float32Array|null} vp column-major, 16 (world batches without their own; null if every one has its own)
    * @param {{light?:ArrayLike<number>, ambient?:number, flatLit?:boolean, viewport?:ArrayLike<number>, pixelsPerUnit?:number, depthTest?:boolean, flatLines?:boolean, shadow?:{center:ArrayLike<number>, radius:number, size?:number, strength?:number, bias?:number}}} [opts]
@@ -2786,7 +2918,7 @@ export function createDrawer(gl, options) {
         const bm = blendOf(b);
         blendFor(bm);
         setMul(W.uBlendM, W.cBlendM, bm === 2);
-        if (!shadowsOn) setGlobe(W, b.globe);
+        if (!shadowsOn) { setGlobe(W, b.globe); setSurface(W, b.surface); }
         settings(W.uParams, W.last, b.params, W);
         setOffset(W.uOffset, W.cOff, b.offset);
         const bppu = b.pixelsPerUnit > 0 ? +b.pixelsPerUnit : ppu;

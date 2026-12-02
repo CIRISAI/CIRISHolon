@@ -1,0 +1,6 @@
+rho scan at mu = 0.05 (axis average of A - B_j), offset to mu -> 0 from rho = 1: 0.003322
+rho 1: delta_f(0.05) 0.074262  est delta_f(0) 0.077583  kappa -3.063
+rho 1.25: delta_f(0.05) 0.067562  est delta_f(0) 0.070883  kappa -2.798
+rho 1.5: delta_f(0.05) 0.078206  est delta_f(0) 0.081527  kappa -3.219
+rho 1.75: delta_f(0.05) 0.095379  est delta_f(0) 0.098700  kappa -3.897
+rho 2: delta_f(0.05) 0.239998  est delta_f(0) 0.243320  kappa -9.606

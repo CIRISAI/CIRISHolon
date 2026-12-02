@@ -1,6 +1,6 @@
 # The frame
 
-This page says what reality is, in plain words. Every number on it comes from the engine
+This page says what the frame proposes, in plain words. Every number on it comes from the engine
 in this repository. The records are listed at the end.
 
 ## Space and time come in pieces
@@ -27,10 +27,10 @@ frame. Between reads, a thing is a wave. At a read, it is a particle.
 
 ## What mass is
 
-Light always keeps going the same way. It never turns around.
+Left alone, light keeps going the same way. It does not turn around on its own.
 
 Matter turns around. The more often a thing turns around, the heavier it is. That is what
-mass is.
+mass is, in the frame.
 
 ## Why there is something and not nothing
 
@@ -68,7 +68,7 @@ own way. For neighbouring cells to agree, something must carry the beat from one
 the next. That something is called a handover.
 
 The handover is light. This is where electricity and magnetism come from. It is also why
-electric charge comes in whole steps and never in halves.
+electric charge comes in fixed steps and never in between.
 
 ## The record
 

@@ -864,3 +864,8 @@ one the pages already use (`A_phys`, `CONST_TAU_WALK.md`). New, and owed as runs
   written down before the next release.
 - **Also stated on the pages:** of the `3 649` boundary solutions, `981` have their cutoff
   inside the first run's epoch.
+
+- **66. The spectrum against the collider searches.** SPECTRUM-1's `3 851` survivors put the
+  partners at `522` to `1724` GeV. No survivor has been recast against the LHC's published
+  searches. **Owed:** the limits opened in their sources, each survivor's coloured and
+  electroweak partners read against them, and the count that remains.

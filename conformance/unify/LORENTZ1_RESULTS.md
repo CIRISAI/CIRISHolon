@@ -25,7 +25,7 @@ falls below the photon's. At `alpha = 1/105` this gives `c_e - c_gamma = -9.3e-3
 - **L1 (band `kappa in [0.11, 0.30]`, positive): MISS.** The split walk gives `kappa = -3.063`, with the opposite sign and about ten times
   the size. Amendment 1 had already named the cause: the polarisation vanishes identically, so `kappa_gamma = 0` and the sign of
   `kappa` is the sign of `-delta_f`, and `delta_f > 0`. Against the bounds the stake named, `|c_e - c_gamma| = 9.3e-3` is
-  far above `5e-21` (electron-photon), `5e-15` (collider) and `7e-8` (Crab). The walk is the result's carrier,
+  far above the supported bounds, `1.2e-11` (LEP and Tevatron, Hohensee et al., arXiv:0809.3442) down to `3e-20` (astrophysics, Kostelecky and Russell data tables, arXiv:0801.0287). The walk is the result's carrier,
   and the result says that this walk at this coupling does not keep one limiting speed at one loop.
 - **L2 (does any member of the photon family `P(rho)` cancel it?): MISS of the cancellation. The result: no zero on the stable interval.**
   The stable interval is `rho in [1, 2]` (amendment 3). The scan at `mu = 0.05`, shifted to `mu -> 0` by the `rho = 1` offset

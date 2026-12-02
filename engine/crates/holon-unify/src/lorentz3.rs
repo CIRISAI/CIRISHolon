@@ -740,3 +740,458 @@ pub fn aliased_phase(list: &[Sub], l: [f64; 3]) -> f64 {
     }
     r
 }
+
+// =====================================================================================================================
+// The integral layer of arm F (LORENTZ3_STAKE sections 2, 3, 5 (G6), 9).
+//
+// The pointwise integrand is `sigma_total_l_opt` (loop plus contact); this layer integrates it over the zone with
+// `lorentz::integrate_with_balls`, singular centres the origin's pair (`l = 0`, `l = p`) as `lorentz::sigma` does, with the same
+// normalisation `1/(2 pi)^3` and the same absolute tolerance rule `tol (2 pi)^3`. For `p = 0` the ball radius is `0.45 (-ln z)/n_frames`,
+// i.e. `0.45` times the FRAME decay constant, so on `frame_list()` it is `lorentz::sigma`'s radius. `A`, `B_j` follow `lorentz::big_a`,
+// `lorentz::big_b` with `Z = exp(-n_frames mu)` (`Z_B = exp(-n_frames 0.6 mu)`).
+//
+// `B_j` sign: the stake writes `[tr(s_j S(+p)) - tr(s_j S(-p))]/(2 * 2i v_j)`; with `lorentz::big_b`'s `B = i (1/2)tr(s_j S)/v_j` (the
+// LORENTZ1 quantity, which G1 must reproduce) the odd-part form is `B = i [c(+p) - c(-p)] / (2 v_j)`, `c = (1/2) tr(s_j S)`. That is
+// what is coded (the literal `1/(2 * 2i)` of the stake has the opposite sign and does not reduce to LORENTZ1).
+// =====================================================================================================================
+
+use crate::lorentz::{fit, gauss_legendre, integrate_with_balls, Opts, SigmaVal};
+
+const NORM_L: f64 = 1.0 / (8.0 * PI * PI * PI);
+
+/// Plant switches for the integral pieces. `Outside` is the closing used for the G3 integrated comparison (not a plant).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Plant {
+    None,
+    /// P1: contact term dropped
+    NoContact,
+    /// P4: particle and hole poles exchanged
+    SwapClosing,
+    /// P5: the `|Dn| >= 1` photon terms dropped
+    DropDn,
+    /// diagnostic: scalar links on the right edge of each block
+    Mirror,
+    /// closing outside the unit circle (G3)
+    Outside,
+}
+
+impl Plant {
+    pub fn opts(self) -> PlantOpts {
+        let mut o = PlantOpts::default();
+        match self {
+            Plant::NoContact => o.no_contact = true,
+            Plant::SwapClosing => o.swap_closing = true,
+            Plant::DropDn => o.drop_dn = true,
+            Plant::Mirror => o.mirror_links = true,
+            _ => {}
+        }
+        o
+    }
+    pub fn closing(self) -> Closing {
+        if self == Plant::Outside { Closing::Outside } else { Closing::Inside }
+    }
+    pub fn name(self) -> &'static str {
+        match self {
+            Plant::None => "none",
+            Plant::NoContact => "nocontact",
+            Plant::SwapClosing => "swapclosing",
+            Plant::DropDn => "dropdn",
+            Plant::Mirror => "mirror",
+            Plant::Outside => "outside",
+        }
+    }
+    pub fn parse(s: &str) -> Option<Plant> {
+        Some(match s {
+            "none" => Plant::None,
+            "nocontact" => Plant::NoContact,
+            "swapclosing" => Plant::SwapClosing,
+            "dropdn" => Plant::DropDn,
+            "mirror" => Plant::Mirror,
+            "outside" => Plant::Outside,
+            _ => return None,
+        })
+    }
+}
+
+/// A piece value: real and imaginary part, and the cubature's box counts.
+#[derive(Clone, Copy, Debug)]
+pub struct PieceVal {
+    pub re: f64,
+    pub im: f64,
+    pub boxes: u64,
+    pub capped: u64,
+}
+
+fn n_frames(list: &[Sub]) -> usize {
+    frame_blocks(list).len()
+}
+
+fn half_tr_l(m: M2) -> [C; 4] {
+    let h = C::new(0.5, 0.0);
+    [m.tr() * h, M2::sigma(0).mul(m).tr() * h, M2::sigma(1).mul(m).tr() * h, M2::sigma(2).mul(m).tr() * h]
+}
+
+fn sing_centres_l(p: [f64; 3]) -> Vec<[f64; 3]> {
+    if p == [0.0; 3] { vec![[0.0; 3]] } else { vec![[0.0; 3], p] }
+}
+
+fn ball_radius_l(list: &[Sub], p: [f64; 3], z_beat: f64) -> f64 {
+    let pn = (p[0] * p[0] + p[1] * p[1] + p[2] * p[2]).sqrt();
+    0.45 * if pn > 0.0 { pn } else { -z_beat.ln() / n_frames(list) as f64 }
+}
+
+/// `Sigma(Z, p)` over the zone, per `e^2` (times `o.e^2`): `(1/2) tr`, `(1/2) tr(s_j .)` components, loop plus contact. On `frame_list()`
+/// equals `lorentz::sigma` (closing `closing`; `Plant::Outside` overrides the closing).
+pub fn sigma_l(list: &[Sub], z_beat: f64, p: [f64; 3], rho: f64, closing: Closing, o: &Opts, tol: f64, plant: Plant) -> SigmaVal {
+    if o.e == 0.0 {
+        return SigmaVal { comps: [C::ZERO; 4], boxes: 0, capped: 0 };
+    }
+    let po = plant.opts();
+    let closing = if plant == Plant::Outside { Closing::Outside } else { closing };
+    let f = |l: [f64; 3]| {
+        let m = sigma_total_l_opt(list, z_beat, p, rho, closing, l, &po);
+        let c = half_tr_l(m);
+        [c[0].re, c[0].im, c[1].re, c[1].im, c[2].re, c[2].im, c[3].re, c[3].im]
+    };
+    let c = integrate_with_balls(&f, &sing_centres_l(p), ball_radius_l(list, p, z_beat), tol * (2.0 * PI).powi(3), 20);
+    let s = NORM_L * o.e * o.e;
+    let v = c.value;
+    SigmaVal {
+        comps: [C::new(v[0] * s, v[1] * s), C::new(v[2] * s, v[3] * s), C::new(v[4] * s, v[5] * s), C::new(v[6] * s, v[7] * s)],
+        boxes: c.boxes,
+        capped: c.capped,
+    }
+}
+
+/// `A(mu) = -[(1/2) tr S(Z,0) - (1/2) tr S(1,0)]/(Z - 1)`, `Z = exp(-n_frames mu)`, with the box counts.
+pub fn big_a_piece(list: &[Sub], mu: f64, rho: f64, o: &Opts, tol: f64, plant: Plant) -> PieceVal {
+    if o.e == 0.0 {
+        return PieceVal { re: 0.0, im: 0.0, boxes: 0, capped: 0 };
+    }
+    let zb = (-(n_frames(list) as f64) * mu).exp();
+    let po = plant.opts();
+    let closing = plant.closing();
+    let f = |l: [f64; 3]| {
+        let d = sigma_loop_l_opt(list, zb, [0.0; 3], rho, closing, l, &po).sub(sigma_loop_l_opt(list, 1.0, [0.0; 3], rho, closing, l, &po));
+        let c = d.tr() * C::new(0.5, 0.0);
+        [c.re, c.im]
+    };
+    let c = integrate_with_balls(&f, &[[0.0; 3]], 0.45 * mu, tol * (2.0 * PI).powi(3), 20);
+    let s = NORM_L * o.e * o.e;
+    PieceVal { re: -c.value[0] * s / (zb - 1.0), im: -c.value[1] * s / (zb - 1.0), boxes: c.boxes, capped: c.capped }
+}
+
+pub fn big_a_l(list: &[Sub], mu: f64, rho: f64, o: &Opts, tol: f64, plant: Plant) -> (f64, f64) {
+    let r = big_a_piece(list, mu, rho, o, tol, plant);
+    (r.re, r.im)
+}
+
+/// `B_j(mu)` from the part of `Sigma` odd in `p`, at `Z_B = exp(-n_frames 0.6 mu)`, `p = +-0.8 mu e_j`, `v_j = vs_of(walk_matrix(list, p))`.
+pub fn big_b_piece(list: &[Sub], j: usize, mu: f64, rho: f64, o: &Opts, tol: f64, plant: Plant) -> PieceVal {
+    if o.e == 0.0 {
+        return PieceVal { re: 0.0, im: 0.0, boxes: 0, capped: 0 };
+    }
+    let zb = (-(n_frames(list) as f64) * 0.6 * mu).exp();
+    let mut p = [0.0; 3];
+    p[j] = 0.8 * mu;
+    let cl = plant.closing();
+    let sp = sigma_l(list, zb, p, rho, cl, o, tol, plant);
+    let sm = sigma_l(list, zb, neg3(p), rho, cl, o, tol, plant);
+    let (v, _) = vs_of(walk_matrix(list, p));
+    let b = C::I * (sp.comps[1 + j] - sm.comps[1 + j]) * C::new(0.5 / v[j], 0.0);
+    PieceVal { re: b.re, im: b.im, boxes: sp.boxes + sm.boxes, capped: sp.capped + sm.capped }
+}
+
+pub fn big_b_l(list: &[Sub], j: usize, mu: f64, rho: f64, o: &Opts, tol: f64, plant: Plant) -> (f64, f64) {
+    let r = big_b_piece(list, j, mu, rho, o, tol, plant);
+    (r.re, r.im)
+}
+
+/// The p-independent sigma part: `(1/2) tr(s_j Sigma(Z_B, 0))`, `j = 0..2`, complex, at `Z_B = exp(-n_frames 0.6 mu)` (`p = 0` has the
+/// origin pair coincide: one singular centre). Also the box counts.
+pub fn node_shift_comps_l(list: &[Sub], mu: f64, rho: f64, o: &Opts, tol: f64) -> ([C; 3], u64, u64) {
+    let zb = (-(n_frames(list) as f64) * 0.6 * mu).exp();
+    let s = sigma_l(list, zb, [0.0; 3], rho, Closing::Inside, o, tol, Plant::None);
+    ([s.comps[1], s.comps[2], s.comps[3]], s.boxes, s.capped)
+}
+
+/// Real parts of [`node_shift_comps_l`]; the imaginary parts and the projection on `(1,1,1)/sqrt3` come from `node_shift_comps_l` and [`proj111`].
+pub fn node_shift_l(list: &[Sub], mu: f64, rho: f64, o: &Opts, tol: f64) -> [f64; 3] {
+    let (c, _, _) = node_shift_comps_l(list, mu, rho, o, tol);
+    [c[0].re, c[1].re, c[2].re]
+}
+
+/// Projection of a complex 3-vector on `(1,1,1)/sqrt3`.
+pub fn proj111(c: [C; 3]) -> C {
+    (c[0] + c[1] + c[2]).scale(1.0 / 3.0f64.sqrt())
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// G6: balls and the aliased surface
+// ---------------------------------------------------------------------------------------------------------------------
+
+/// A fixed regular point of the zone, away from the origin, `p`-scale points and the usual nodes.
+pub const REGULAR_POINT: [f64; 3] = [1.3, -0.9, 2.1];
+
+fn ball_int(f: &dyn Fn([f64; 3]) -> f64, c: [f64; 3], rs: f64) -> f64 {
+    let (xr, wr) = gauss_legendre(24);
+    let (xt, wt) = gauss_legendre(20);
+    let nph = 40;
+    let mut tot = 0.0;
+    for ir in 0..xr.len() {
+        let r = rs * (xr[ir] + 1.0) / 2.0;
+        let wrr = wr[ir] * rs / 2.0 * r * r;
+        for it in 0..xt.len() {
+            let ct = xt[it];
+            let st = (1.0 - ct * ct).sqrt();
+            for ip in 0..nph {
+                let ph = 2.0 * PI * (ip as f64 + 0.5) / nph as f64;
+                let l = [c[0] + r * st * ph.cos(), c[1] + r * st * ph.sin(), c[2] + r * ct];
+                tot += wrr * wt[it] * 2.0 * PI / nph as f64 * f(l);
+            }
+        }
+    }
+    tot * NORM_L
+}
+
+/// The integral (times `1/(2 pi)^3`) of the real part of component `comp` (0: `(1/2) tr`, `1 + j`: `(1/2) tr(s_j .)`) of the integrand
+/// over the ball of radius `radius` at `l0`, and over an equal ball at [`REGULAR_POINT`]. `diff1` takes the loop integrand minus its
+/// value at `Z = 1` (the integrand of `A`), otherwise loop plus contact. Closing inside.
+pub fn ball_report_comp(list: &[Sub], z: f64, p: [f64; 3], rho: f64, l0: [f64; 3], radius: f64, comp: usize, diff1: bool) -> [f64; 2] {
+    let po = PlantOpts::default();
+    let f = |l: [f64; 3]| {
+        let m = if diff1 {
+            sigma_loop_l_opt(list, z, p, rho, Closing::Inside, l, &po).sub(sigma_loop_l_opt(list, 1.0, p, rho, Closing::Inside, l, &po))
+        } else {
+            sigma_total_l_opt(list, z, p, rho, Closing::Inside, l, &po)
+        };
+        half_tr_l(m)[comp].re
+    };
+    [ball_int(&f, l0, radius), ball_int(&f, REGULAR_POINT, radius)]
+}
+
+/// G6: `[ball at l0, equal ball at a regular point]` of the real part of `(1/2) tr` of the integrand (loop plus contact).
+pub fn ball_report(list: &[Sub], z: f64, p: [f64; 3], rho: f64, l0: [f64; 3], radius: f64) -> [f64; 2] {
+    ball_report_comp(list, z, p, rho, l0, radius, 0, false)
+}
+
+fn det3(a: [[f64; 3]; 3]) -> f64 {
+    a[0][0] * (a[1][1] * a[2][2] - a[1][2] * a[2][1]) - a[0][1] * (a[1][0] * a[2][2] - a[1][2] * a[2][0]) + a[0][2] * (a[1][0] * a[2][1] - a[1][1] * a[2][0])
+}
+
+fn solve3(a: [[f64; 3]; 3], b: [f64; 3]) -> Option<[f64; 3]> {
+    let d = det3(a);
+    if d.abs() < 1e-300 {
+        return None;
+    }
+    let mut x = [0.0; 3];
+    for c in 0..3 {
+        let mut m = a;
+        for r in 0..3 {
+            m[r][c] = b[r];
+        }
+        x[c] = det3(m) / d;
+    }
+    Some(x)
+}
+
+fn wrap_pi(x: f64) -> f64 {
+    (x + PI).rem_euclid(2.0 * PI) - PI
+}
+
+/// The nodes of the list's walk in the zone (`v(k) = 0`, gaps 0 and `pi`): local minima of `|v|` on a 40^3 periodic grid refined by Newton
+/// (numerical Jacobian), deduplicated modulo `2 pi`, components wrapped to `[-pi, pi)`. Deterministic; the beat has 36.
+pub fn node_list(list: &[Sub]) -> Vec<[f64; 3]> {
+    let n = 40usize;
+    let h = 2.0 * PI / n as f64;
+    let vv = |k: [f64; 3]| vs_of(walk_matrix(list, k)).0;
+    let nrm = |v: [f64; 3]| (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
+    let pt = |i: usize, j: usize, k: usize| [-PI + (i as f64 + 0.5) * h, -PI + (j as f64 + 0.5) * h, -PI + (k as f64 + 0.5) * h];
+    let mut g = vec![0.0; n * n * n];
+    for i in 0..n {
+        for j in 0..n {
+            for k in 0..n {
+                g[(i * n + j) * n + k] = nrm(vv(pt(i, j, k)));
+            }
+        }
+    }
+    let mut out: Vec<[f64; 3]> = Vec::new();
+    for i in 0..n {
+        for j in 0..n {
+            for k in 0..n {
+                let val = g[(i * n + j) * n + k];
+                if val > 0.9 {
+                    continue;
+                }
+                let mut is_min = true;
+                'nb: for di in 0..3 {
+                    for dj in 0..3 {
+                        for dk in 0..3 {
+                            if di == 1 && dj == 1 && dk == 1 {
+                                continue;
+                            }
+                            let (a, b, c) = ((i + n + di - 1) % n, (j + n + dj - 1) % n, (k + n + dk - 1) % n);
+                            if g[(a * n + b) * n + c] < val {
+                                is_min = false;
+                                break 'nb;
+                            }
+                        }
+                    }
+                }
+                if !is_min {
+                    continue;
+                }
+                let mut x = pt(i, j, k);
+                let mut ok = false;
+                for _ in 0..80 {
+                    let v = vv(x);
+                    if nrm(v) < 1e-13 {
+                        ok = true;
+                        break;
+                    }
+                    let e = 1e-6;
+                    let mut jac = [[0.0; 3]; 3];
+                    for a in 0..3 {
+                        let (mut xp, mut xm) = (x, x);
+                        xp[a] += e;
+                        xm[a] -= e;
+                        let (vp, vm) = (vv(xp), vv(xm));
+                        for r in 0..3 {
+                            jac[r][a] = (vp[r] - vm[r]) / (2.0 * e);
+                        }
+                    }
+                    let Some(mut dx) = solve3(jac, v) else { break };
+                    let dn = nrm(dx);
+                    if dn > 0.3 {
+                        for c in dx.iter_mut() {
+                            *c *= 0.3 / dn;
+                        }
+                    }
+                    for a in 0..3 {
+                        x[a] -= dx[a];
+                    }
+                }
+                if !ok && nrm(vv(x)) > 1e-10 {
+                    continue;
+                }
+                let x = [wrap_pi(x[0]), wrap_pi(x[1]), wrap_pi(x[2])];
+                let dup = out.iter().any(|y| (0..3).all(|a| wrap_pi(x[a] - y[a]).abs() < 1e-6));
+                if !dup {
+                    out.push(x);
+                }
+            }
+        }
+    }
+    out
+}
+
+/// `(mean |integrand| near the aliased surface, mean |integrand| over the grid, number of surface points)`. Grid: 24^3 cell centres of the
+/// zone. Surface: zero crossings of `aliased_phase` on grid edges (neighbouring points, `|jump| < pi` so the mod-`2 pi` wrap is not a
+/// crossing, `|l| >= 0.3`), each sampled at the crossing and at `+-0.01`, `+-0.02` along the phase gradient. The integrand is loop plus
+/// contact, closing inside, in the max-norm of its matrix.
+pub fn aliased_weight_parts(list: &[Sub], z: f64, p: [f64; 3], rho: f64) -> (f64, f64, usize) {
+    let n = 24usize;
+    let h = 2.0 * PI / n as f64;
+    let po = PlantOpts::default();
+    let g = |l: [f64; 3]| maxnorm(sigma_total_l_opt(list, z, p, rho, Closing::Inside, l, &po));
+    let pt = |i: usize, j: usize, k: usize| [-PI + (i as f64 + 0.5) * h, -PI + (j as f64 + 0.5) * h, -PI + (k as f64 + 0.5) * h];
+    let mut ph = vec![0.0; n * n * n];
+    let (mut gs, mut gn) = (0.0, 0usize);
+    for i in 0..n {
+        for j in 0..n {
+            for k in 0..n {
+                let l = pt(i, j, k);
+                ph[(i * n + j) * n + k] = aliased_phase(list, l);
+                let v = g(l);
+                if v.is_finite() {
+                    gs += v;
+                    gn += 1;
+                }
+            }
+        }
+    }
+    let (mut ss, mut sn, mut np) = (0.0, 0usize, 0usize);
+    for i in 0..n {
+        for j in 0..n {
+            for k in 0..n {
+                let a = ph[(i * n + j) * n + k];
+                for d in 0..3 {
+                    let idx = [i, j, k];
+                    if idx[d] + 1 >= n {
+                        continue;
+                    }
+                    let mut nb = idx;
+                    nb[d] += 1;
+                    let b = ph[(nb[0] * n + nb[1]) * n + nb[2]];
+                    if !(a * b < 0.0) || (a - b).abs() >= PI {
+                        continue;
+                    }
+                    let (l0, l1) = (pt(i, j, k), pt(nb[0], nb[1], nb[2]));
+                    let t = a / (a - b);
+                    let ls = [l0[0] + t * (l1[0] - l0[0]), l0[1] + t * (l1[1] - l0[1]), l0[2] + t * (l1[2] - l0[2])];
+                    if (ls[0] * ls[0] + ls[1] * ls[1] + ls[2] * ls[2]).sqrt() < 0.3 {
+                        continue;
+                    }
+                    let e = 1e-4;
+                    let mut gr = [0.0; 3];
+                    for c in 0..3 {
+                        let (mut lp, mut lm) = (ls, ls);
+                        lp[c] += e;
+                        lm[c] -= e;
+                        gr[c] = (aliased_phase(list, lp) - aliased_phase(list, lm)) / (2.0 * e);
+                    }
+                    let gnorm = (gr[0] * gr[0] + gr[1] * gr[1] + gr[2] * gr[2]).sqrt();
+                    if !gnorm.is_finite() || gnorm < 1e-9 || gnorm > 1e3 {
+                        continue;
+                    }
+                    np += 1;
+                    for t in [-0.02, -0.01, 0.0, 0.01, 0.02] {
+                        let l = [ls[0] + t * gr[0] / gnorm, ls[1] + t * gr[1] / gnorm, ls[2] + t * gr[2] / gnorm];
+                        let v = g(l);
+                        if v.is_finite() {
+                            ss += v;
+                            sn += 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    (if sn > 0 { ss / sn as f64 } else { 0.0 }, if gn > 0 { gs / gn as f64 } else { 0.0 }, np)
+}
+
+/// Ratio of the mean `|integrand|` within 0.02 of the aliased surface to the mean over the whole 24^3 grid (G6).
+pub fn aliased_weight(list: &[Sub], z: f64, p: [f64; 3], rho: f64) -> f64 {
+    let (s, g, _) = aliased_weight_parts(list, z, p, rho);
+    if g > 0.0 { s / g } else { 0.0 }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Fits (stake section 2)
+// ---------------------------------------------------------------------------------------------------------------------
+
+/// The stake's fits of one series `y(mu)` (`mus` ascending): the four-term `{1, mu, mu ln mu, mu^2}` on all points, the three-term
+/// `{1, mu, mu ln mu}` on the three smallest, the `ln(1/mu)` coefficient from `{1, ln mu, mu, mu ln mu}` (all points, G3), and the `1/mu`
+/// diagnostic: five-term `{1, mu, mu ln mu, mu^2, 1/mu}` when there are five or more points, else (four points) the exact four-term
+/// `{1, mu, mu ln mu, 1/mu}`. Returns `(c4, c3, ln_inv_coeff, inv_mu_coeff, inv_fit_intercept)`; `NaN` where there are too few points.
+pub fn stake_fits(mus: &[f64], ys: &[f64]) -> (Vec<f64>, Vec<f64>, f64, f64, f64) {
+    let n = mus.len();
+    let b4: [fn(f64) -> f64; 4] = [|_| 1.0, |x| x, |x| x * x.ln(), |x| x * x];
+    let b3: [fn(f64) -> f64; 3] = [|_| 1.0, |x| x, |x| x * x.ln()];
+    let bl: [fn(f64) -> f64; 4] = [|_| 1.0, |x| x.ln(), |x| x, |x| x * x.ln()];
+    let b5: [fn(f64) -> f64; 5] = [|_| 1.0, |x| x, |x| x * x.ln(), |x| x * x, |x| 1.0 / x];
+    let bi4: [fn(f64) -> f64; 4] = [|_| 1.0, |x| x, |x| x * x.ln(), |x| 1.0 / x];
+    let c4 = if n >= 4 { fit(mus, ys, &b4) } else { vec![f64::NAN; 4] };
+    let c3 = if n >= 3 { fit(&mus[..3], &ys[..3], &b3) } else { vec![f64::NAN; 3] };
+    let lc = if n >= 4 { -fit(mus, ys, &bl)[1] } else { f64::NAN };
+    let (inv, icpt) = if n >= 5 {
+        let c = fit(mus, ys, &b5);
+        (c[4], c[0])
+    } else if n == 4 {
+        let c = fit(mus, ys, &bi4);
+        (c[3], c[0])
+    } else {
+        (f64::NAN, f64::NAN)
+    };
+    (c4, c3, lc, inv, icpt)
+}

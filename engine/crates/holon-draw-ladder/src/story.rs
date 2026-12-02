@@ -211,8 +211,8 @@ pub static SCENES: [StoryScene; 12] = [
         name: "what mass is",
         built: false,
         sentences: &[
-            "Light always keeps going the same way.",
-            "It never turns around.",
+            "Left alone, light keeps going the same way.",
+            "It does not turn around on its own.",
             "Matter turns around.",
             "The more often a thing turns around, the heavier it is.",
             "That is what mass is.",

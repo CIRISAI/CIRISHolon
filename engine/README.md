@@ -1,52 +1,50 @@
-# CIRISHolon (incubating in CIRISOntology)
+# CIRISHolon engine (incubating in CIRISOntology)
 
-CIRISHolon is CIRIS's AGPL-3.0-or-later dynamics engine: one recursively compositional
-holon, exact REG+ gross composition, separate whole-only state, and certificate-directed
-refinement to the minimum viable grain for a declared macroscopic claim.
+CIRISHolon is CIRIS's AGPL-3.0-or-later dynamics engine: holons composed exactly, a separate whole-only
+state, and certificate-directed refinement to the minimum viable grain for a declared macroscopic claim.
 
-PR #7 is the Newtonian architectural slice. It includes the deterministic `no_std`
-Rust kernel, runtime-sized and allocator-free storage policies, adaptive sphere-contact
-certification, a zero-import WebAssembly Component boundary, a rendered particle-on-sphere
-pipeline, and solution-gated analytic/Rapier controls. Einstein is next; the
-metaphysical/linguistic closure is already substrate.
+## The kernel and its referee
 
-The first material/fracture gate is executable too: a browser tap launches a
-10,000-holon ball into a 1,000,000-holon stone wall. Rust/WASM owns contact, cohesive
-damage, and crack formation while Canvas owns only input and pixels. See
-[`MATERIALS_AND_FRACTURE.md`](MATERIALS_AND_FRACTURE.md) for how "made of stone" and
-"weakly connected" remain relations inside the common holon model.
+The scaffold is one hand-written WebAssembly kernel (`kernel/src/*.wat`, assembled to `kernel/kernel.wasm`;
+core f64, f32, i32 and i64 only, no imports) in which each tier's carried state is the draw list. The Rust
+crate `crates/holon-kernel-ref` is its referee and pin writer: the kernel meets the referee's pins bit for bit.
+`SCAFFOLD.md` holds the plan and each step's stake; `kernel/S0_RESULTS.md` to `kernel/S4_RESULTS.md` hold the
+reads.
 
-Start here:
+| step | rung | gates | plants caught | kernel bytes |
+|---|---|---|---|---|
+| S0 | cells and photons, one axis | 9 | 10 | 5,188 |
+| S1 | cells in three axes | 9 | 11 | 9,707 |
+| S2 | charge and the links, with the closure rule | 8 | 9 | 72,539 |
+| S3 | the nucleus, on a DECLARED table of ten rows | 7 | 8 | 74,243 |
+| S4 | the atom (ACUITY-B's record; slot 0 DECLARED, slot 1 derived) | 8 | 15 | 105,253 |
 
-- [`MISSION.md`](MISSION.md) — why the engine exists, mission inheritance, AGPL, and the
-  Newton → Einstein order;
-- [`CIRIS_HOLON_ENGINE.md`](CIRIS_HOLON_ENGINE.md) — executable architecture, current
-  guarantees, measurements, and explicit remaining work;
-- [`SPHERE_RAPIER_BENCHMARK.md`](SPHERE_RAPIER_BENCHMARK.md) — exact-reference parity and
-  withdrawn divergent-trajectory comparison;
-- [`CIRIS_HOLON_HOME.md`](CIRIS_HOLON_HOME.md) — dedicated-home layout and history-preserving
-  extraction plan;
-- [`PRIOR_ART.md`](PRIOR_ART.md) — public defensive publication and prior-art boundary;
-- [`H3ERE2_RESTART.md`](H3ERE2_RESTART.md) — recovered Qwen3-0.6B work and restart gate.
-- [`MATERIALS_AND_FRACTURE.md`](MATERIALS_AND_FRACTURE.md) — constitutive descriptor
-  holons, cohesive relation holons, cracks, and the interactive Rust/WASM gate.
-
-Core verification:
+## Build and run the gates
 
 ```sh
-./ci-gates.sh
+cd engine
+./ci-gates.sh                      # every workspace gate, including the kernel's five
+cd kernel
+./build.sh                         # needs wasm-tools; prints size_bytes and imports
+node gate.mjs; node gate3.mjs; node gate2.mjs; node gate3n.mjs; node gate4.mjs   # S0, S1, S2, S3, S4
+bash plants.sh; node plants3.mjs; node plants2.mjs; node plants3n.mjs; node plants4.mjs   # the plants
+cd ..
+cargo test -q --release -p holon-kernel-ref
+```
+
+The pins are written by the referee's examples (`cargo run --release -p holon-kernel-ref --example pin`,
+then `pin3`, `pin2`, `pin3n`, `pin4`); `ci-gates.sh` checks the committed pins' digests first.
+
+## The rest of the engine
+
+`crates/` holds the unification lane (`holon-unify`), the drawing engine (`holon-draw`), the closure and
+frame crates, and the simulation cores. Core checks:
+
+```sh
 cargo test -p ciris-sim-core --features alloc
 cargo check --workspace --all-targets --features alloc
 ```
 
-Build and serve the interactive fracture gate:
-
-```sh
-./crates/holon-ball-game/build-web.sh
-cd crates/holon-ball-game/viewer
-python3 -m http.server 4177
-```
-
-The rendered demo and Rapier reproduction commands are documented in their respective
-reports. The runtime remains here until the extraction gates in `CIRIS_HOLON_HOME.md` pass
-and a canonical `CIRISAI/CIRISHolon` repository is created with preserved history.
+Further reading: [`MISSION.md`](MISSION.md), [`CIRIS_HOLON_ENGINE.md`](CIRIS_HOLON_ENGINE.md),
+[`SCAFFOLD.md`](SCAFFOLD.md), [`MATERIALS_AND_FRACTURE.md`](MATERIALS_AND_FRACTURE.md),
+[`PRIOR_ART.md`](PRIOR_ART.md), [`H3ERE2_RESTART.md`](H3ERE2_RESTART.md).

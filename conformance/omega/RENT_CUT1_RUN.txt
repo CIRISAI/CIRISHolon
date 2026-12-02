@@ -1,0 +1,23 @@
+=== held: rho_ss = 0.113704892949; rent per beat = 8.952475828795e-3 (7.873431 % of rho_ss)
+H1 held: largest change over the last 100 held beats = 2.776e-17  (pass)
+H2 the books: |first beat's loss - rent| = 1.214e-17  (pass)
+H3 the decay, predicted: largest |rho_cut - rho_pred| over t = 1..500 = 1.141e-12  (pass)
+H4 the restore: |rho - rho_ss| = 2.776e-17  (pass)
+=== the decay after the cut
+  beat     1: rho = 0.104752417  (0.921266 of held)
+  beat    10: rho = 0.080233177  (0.705626 of held)
+  beat    50: rho = 0.048844692  (0.429574 of held)
+  beat   100: rho = 0.023678470  (0.208245 of held)
+  beat   200: rho = 0.005761099  (0.050667 of held)
+  beat   500: rho = 0.000348762  (0.003067 of held)
+  beat  1000: rho = 0.000050125  (0.000441 of held)
+  beat  2000: rho = 0.000001414  (0.000012 of held)
+  beat  5000: rho = 0.000000000  (0.000000 of held)
+  falls to 0.5 of held at beat 41
+  falls to 0.1 of held at beat 153
+  falls to 0.01 of held at beat 340
+  decay rate per beat: beats 1 to 10: 2.962917e-2; 100 to 200: 1.413438e-2; 1000 to 2000: 3.568076e-3; 4000 to 5000: 3.567066e-3
+=== plants (H3 must fail, above 1e-6)
+(i) a pump that is not linear: H2 difference 8.732e-4; H3 difference 1.200e-2  (convicted)
+(ii) the prediction made with a = 0.011: H3 difference 1.059e-2  (convicted)
+(iii) a history that moves: H3 difference 2.704e-4  (convicted)

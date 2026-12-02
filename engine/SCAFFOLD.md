@@ -265,3 +265,45 @@ Three residuals are open, and each is the stake of a scaffold step:
 | Two limiting speeds on the interacting walk | `κ = −3.063` (split walk), `−4.690` (Cayley arm, no anisotropy); no zero for `ρ` in 1 to 2 (`LORENTZ1_RESULTS.md`) | the fine law in three axes: `step` | S1, staked as LORENTZ2 |
 | The proton decays through the colour triplet | `p → K⁺ ν̄` median `6.6e26` yr at every survivor, `1.4e5` under the bound; the charge rules allow the triplet's reads (`TRIPLET1_RESULTS.md`) | the read rule and the ledger: whether a coloured read leaves a record | S2, staked as TRIPLET-C1 |
 | The couplings do not close across scales without more | `ΔK = 3.06` owed by the heavy states | the table every rung reads its constants from: the running with thresholds | the first declared-to-derived swap |
+
+## 11. S1 stake: cells in three axes
+
+Written and committed with `kernel/SPEC_S1.md` ALONE, before any S1 fragment, referee or pin exists. S0 closed on branch (a), so S1 is hand-written on the same kernel.
+
+**What is built.** The bottom rung in three axes: a two-component walker on a 64-per-axis lattice of half-cells, one frame `S_1 S_2 S_3(2) S_2 S_1` (`lorentz.rs`'s `A B C B A`, the walk LORENTZ1 measured), with the same five verbs as S0: step, coarsen, refine, marks, price. The coarse law is one derived number, `V = ∫ (∂ω/∂k_a)² d³k/(2π)³`, written into the kernel as a table by the referee. This is the tier LORENTZ2 runs on.
+
+**Arithmetic before the run.** A frame has four halving sub-steps, so after `t` frames every amplitude is an integer over `2^(4t)` and at most 1 in size: the cells are exact in f64 through frame 13 (`4·13 = 52`). The squares are not (denominators `2^(8t)`), so the float norm is a rounded sum: at most `4 · 53³ ≈ 6e5` non-zero terms, each addition off by at most `2^-53`, so `|norm − 1| ≤ 7e-11`. In integers the norm is `2^(8t)` exactly, inside i64 through frame 7. By the symmetry of `cos ω = cos k_1 cos k_2 cos k_3`, `V` is one number for all three axes; the fine second moment is `4 V t²` half-cells² plus a bounded term from the motion between the two bands, so at `t = 13` (where `4 V t²` is of order 100) the two agree to a few per cent.
+
+| gate | HIT iff |
+|---|---|
+| J1 bits | `straight3`: `w3_cells_digest`, the norm, the three second moments and the reach equal the referee's pins at each of 13 frames |
+| J2 conservation | the float norm is within `1e-10` of 1 at every frame, and the reach is at most `2t` |
+| J3 the derived table | the referee's `V` is equal on the three axes to `1e-9` relative, two cubature orders agree to `1e-9`, and the kernel's `$V3_BITS` are the pinned bits |
+| J4 fine meets coarse | at frame 13, for each axis, the kernel's own fine `w3_m2` (`straight3`) over the kernel's own coarse `w3_m2` (`coarse13`) lies in `[0.90, 1.10]`, and the coarse values equal the pins |
+| J5 acuity | `zoom3`: marks digests and counts equal the pins after every call; the cells digest at the end equals `straight3`'s at frame 13; the ledger holds exactly two tier-1 rows (coarsen at frame 5, refine at frame 9) whose quantities agree to `1e-10`; while coarse there is one mark and the cells are all zero |
+| J6 one holon | the tagged mark is present, last and alone in every frame, fine and coarse |
+| J7 regime | no imports; the S0 validator flags pass; memory is `480 480`; S0's `gate.mjs` is still 9 of 9 on the joined kernel |
+| Y1 exact | `exact3`: the integer norm is `2^(8t)` at each of 7 frames and `x3_digest` equals the pin |
+| Y2 the tie | at frame 7 every float cell times `2^28` equals its integer, all 131 072 values |
+| Y3 device | the WebGPU shader's 131 072 integers after 7 frames equal the kernel's |
+| J8 cost, reported | bytes added to the kernel; µs per fine frame |
+
+**Plants** (`plants3.sh`; each must turn its FIRST-named gate red, and no gate outside its list):
+
+| plant | red |
+|---|---|
+| the frame's sub-steps in the order `S_1 S_2 S_3 S_1 S_2` (float walk) | J1; also J4, J5, Y2 |
+| `σ_2`'s `d'_re` sign flipped (float walk) | J1; also J4, J5, Y2 |
+| `S_3(1)` in place of `S_3(2)` (float walk only) | Y2; also J1, J4, J5. Y1 and Y3 stay green |
+| a `0.5` dropped from axis 1 | J2; also J1, J4, J5, Y2 |
+| `$V3_BITS` off by one bit | J3; also J4's pin and J5 |
+| coarse `m2` without the factor 4 | J4; also J5 |
+| refine without restoring the bank | J5 |
+| coarsen without posting | J5 |
+| the holon mark written first | J6; also J1's marks pins and J5 |
+| the exact norm without widening | Y1 |
+| `σ_2`'s sign flipped in the integer walk (kernel only) | Y2; also Y1 (digest pin), Y3 |
+
+**Branches.** (a) All green: the tier stands, and LORENTZ2 is staked on it. (b) J1 to J3 and Y1 to Y3 green, J4 red: the walk is right and the coarse law is wrong at this horizon; the measured ratio is reported, and the coarse law gains the `1/t` term before S2. (c) J1 or Y2 red: a kernel fault; fix and rerun, the fix recorded as an amendment after the run.
+
+**Amendment, before the freeze (adversarial review, an independent simulation of the walk).** J4 now compares the kernel's own coarse value, so its plant can fail; the plants carry their full red sets (three of the walk plants keep the norm and redden the pins, not J2); the fine marks' alpha is the amplitude's size, stated in `SPEC_S1.md`; `w3_init` clears the shared ledger. The review's numbers, for the record and not as pins: `V = 0.157947420952838` on all three axes, `4 V · 169 = 106.772`, fine second moments at frame 13 of `107.32, 107.94, 109.19` (ratios `1.005, 1.011, 1.023`), reach exactly `2t`, the float cells equal to the integer walk through frame 13, the i32 walk's largest value `5.6e7` at frame 7.

@@ -54,6 +54,9 @@ Each is an identity of the walk or a finite search, rerun by one example.
   when the upkeep stops it falls to half in 41 beats and to a hundredth in 340.
 - **Return.** A pattern on the walk can come back to itself only after 1, 2, 3, 4, 6, 8, 16 or
   32 frames.
+- **The speed limit.** Nothing on the walk is ever more than one cell per frame from where it
+  started, along any direction, and the limit is reached. Stated as a state machine and
+  model-checked with its planted break caught (`formal/tla/Frame.tla`).
 - **The join as arithmetic.** `N n* = sqrt(3/8 pi) (M_Pl/v)^4 / h`, and the unification scale against
   the partner threshold as a table.
 
@@ -89,7 +92,7 @@ walk's own is kept only by paying for it each beat.
 
 ## What would end the frame, each a run or a measurement
 
-- **The speed of light.** On the single frame an interacting electron is slower than light by
+- **The interacting electron's speed.** The limit itself is in Layer 2. On the single frame an interacting electron is slower than light by
   `1.99e-2` at one loop (`kappa = -6.56`). The beat of three frames makes the three directions
   alike, which does not by itself restore the speed, and it has 36 nodes at five speeds. The read
   model's turn is zero at one of them only, the node with one speed in all three directions; the

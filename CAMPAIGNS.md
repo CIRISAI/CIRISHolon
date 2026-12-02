@@ -335,6 +335,7 @@ The sources are opened in
 | 98 | The thirds on the kernel's axes | `conformance/omega/KERNEL_READ1_RESULTS.md`, `conformance/omega/KERNEL_READ2_RESULTS.md` |
 | 99 | The thirds on the walk's own axes (KERNEL-READ-2) | `conformance/omega/KERNEL_READ2_RESULTS.md` |
 | 97 | The double-beta mass, prediction 16: at most `5.87` meV (DBETA-1) | `conformance/omega/DBETA1_RESULTS.md` |
+| TLA | The frame's schedule as a state machine: one cell per frame is the limit and is reached | `formal/tla/README.md` |
 | 102 | The patterns that return (MASS-PERIOD-1) | `conformance/omega/MASS_PERIOD1_RESULTS.md` |
 | QED-C | QED-C issue #692 | `archive/2026-12-02/CAMPAIGNS.md` |
 | DARPA | DARPA QBI IV&V (DARPA-PA-26-02-01) | `archive/2026-12-02/CAMPAIGNS.md` |

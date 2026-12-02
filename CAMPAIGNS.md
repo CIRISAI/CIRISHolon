@@ -6,11 +6,10 @@ The earlier text, with every result and status note, is in `archive/2026-12-02/C
 
 ## Open
 
-Arithmetic only, on instruments that exist (each still staked first): 105 (the constant drive at `T = 2048`),
-86 (the excess with the damping off), 39 and 24 (the walk at `K = 261` and at `n_M = 256`), 72 and 83 (the joining
-relation with `v` and the neutrino's coupling as inputs), 78 and 84 (the matter table on one content; the partner
-window with no input from the matter epoch), 56 and 93 (the horizon ratio and every prediction with inputs drawn
-from their uncertainties), 68 (the critics' arithmetic in one record). The sources are opened in
+Arithmetic only, on instruments that exist (each still staked first): 72 and 83 (the joining relation with `v` and
+the neutrino's coupling as inputs), 78 and 84 (the matter table on one content; the partner window with no input
+from the matter epoch), 56 and 93 (the horizon ratio and every prediction with inputs drawn from their
+uncertainties), 68 (the critics' arithmetic in one record). The sources are opened in
 `conformance/sources/SOURCES1.md` and `SOURCES2.md`.
 
 ### The kernel and the engine
@@ -68,11 +67,6 @@ from their uncertainties), 68 (the critics' arithmetic in one record). The sourc
   (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`).
 - **21. Which sector takes which order.** Deliverable: a prediction whose sign differs between the two assignments
   (matter ER and antimatter RE, or the reverse), staked before it is read.
-- **24. Frame counts above 128 at the reference epoch.** Deliverable: the walk at `n_M = 256` (460800 frames), which
-  needs a longer scheduler limit than the one it was refused under.
-- **39. The order coefficient past `K = 60`.** Deliverable: the walk at `K = 261`, where the formula says
-  `c_max = 3/8`, stake written from the formula before the run. Records so far:
-  `conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`.
 - **57. The asymmetry in kinetic-equation terms.** Deliverable: what `A_phys` is (decay asymmetry, lepton number
   after washout, baryon number), the conversion `d` with its sphaleron factor opened in a source for the content used
   (`8/23` is from memory in the stake), and the two-sector run set beside the standard Boltzmann treatment at one
@@ -93,6 +87,11 @@ from their uncertainties), 68 (the critics' arithmetic in one record). The sourc
   ramped weak measurement), and a reason from the frame for any sector's offset. Records so far:
   `conformance/omega/FRAME_WORDS1_RESULTS.md` (`10|01` 1, `10|11` 1/2, `0001` against `1000` 2.99806, `1001`
   1.49902; a sector not read at all leaves `888` times the `10|01` excess per decay at 128 frames).
+- **39. The walk's lead over the closed form past `K = 125`.** The order coefficient is run to `K = 400` and follows
+  the closed form within `0.0005`, a little above it (`conformance/baryo/overshoot1/ORDER_K261_RESULTS.md`).
+  Deliverable: the grid refined to 16,000 and 32,000 points at `K = 261` and `400`, to say whether the lead is the
+  form's next order or the grid's error.
+
 - **86. The excess with no absorptive part.** ABSORB-1 is run: the excess is zero with the read off, zero with the read
   constant whatever the travel does, and `99.5 %` of its standing value with the read changing and the travel still
   (`conformance/omega/ABSORB1_RESULTS.md`). Deliverable: the theorem of Nanopoulos and Weinberg opened at its source
@@ -380,3 +379,4 @@ from their uncertainties), 68 (the critics' arithmetic in one record). The sourc
 | 96 | One symmetric step, three debts | `conformance/omega/BEAT_CYCLE1_RESULTS.md`; the speed is campaign 79 |
 | 62 | The current proton limit | `conformance/sources/SOURCES1.md` |
 | 69 | The Lorentz bound's coefficient: `kappa-tilde_tr - (4/3) c_00`, negative side, `5.8e-12`, `5e-15`, `6e-21` | `conformance/sources/SOURCES2.md` |
+| 24 | The walk at 256 frames per unit: coefficient `-0.09842` against `-0.09841`; the excess second order | `conformance/baryo/overshoot1/FRAMES_256_RESULTS.md` |

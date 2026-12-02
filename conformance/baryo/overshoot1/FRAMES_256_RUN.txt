@@ -1,0 +1,36 @@
+wall-time estimate: ladder [16.0, 32.0, 64.0, 128.0, 256.0], frames [28800, 57600, 115200, 230400, 460800], total 892800 frames x 3 walks x 2 K x 8.7 us = 47 s on one core, under 100 MB
+=== n_M D at each rung, excess e = x - a_pred, ratios; R(n) = 2 x(n) - x(n/2)
+   K    kappa       a_pred |       x(n/4)       x(n/2)         x(n) | e(n/2)/e(n/4) e(n)/e(n/2)      incl |     R(n/2)-a       R(n)-a |   q_old   q_new
+  10   0.0889  -8.24927e-2 |  -8.26318e-2  -8.25295e-2  -8.25014e-2 |        0.2642      0.2373      true |    6.5593e-5    1.9312e-5 |  1.0040  1.0011
+     banked ladder ratio e_geo(n)/e_geo(n/2) = 1.0000 (plant P1: not in [0.22, 0.29])
+  10   0.1581  -9.84055e-2 |  -9.85662e-2  -9.84479e-2  -9.84155e-2 |        0.2641      0.2366      true |    7.5823e-5    2.2350e-5 |  1.0039  1.0011
+     banked ladder ratio e_geo(n)/e_geo(n/2) = 1.0000 (plant P1: not in [0.22, 0.29])
+  10   0.2812  -1.00832e-1 |  -1.00988e-1  -1.00873e-1  -1.00842e-1 |        0.2639      0.2359      true |    7.3644e-5    2.1735e-5 |  1.0037  1.0010
+     banked ladder ratio e_geo(n)/e_geo(n/2) = 1.0000 (plant P1: not in [0.22, 0.29])
+  10   0.5000  -8.54497e-2 |  -8.55701e-2  -8.54814e-2  -8.54571e-2 |        0.2628      0.2317      true |    5.7116e-5    1.6977e-5 |  1.0034  1.0010
+     banked ladder ratio e_geo(n)/e_geo(n/2) = 1.0000 (plant P1: not in [0.22, 0.29])
+  10   1.0000  -5.00940e-2 |  -5.01519e-2  -5.01090e-2  -5.00973e-2 |        0.2600      0.2202      true |    2.7821e-5    8.4361e-6 |  1.0028  1.0008
+     banked ladder ratio e_geo(n)/e_geo(n/2) = 0.9998 (plant P1: not in [0.22, 0.29])
+  10   5.0000  -2.15917e-3 |  -2.15878e-3  -2.15896e-3  -2.15898e-3 |        0.5305      0.9330     false |    2.3573e-8    1.7776e-7 |  0.9995  0.9999
+  46   0.0889  -2.45755e-1 |  -2.48388e-1  -2.46482e-1  -2.45948e-1 |        0.2764      0.2658      true |    1.1775e-3    3.4087e-4 |  1.0239  1.0071
+     banked ladder ratio e_geo(n)/e_geo(n/2) = 1.0000 (plant P1: not in [0.22, 0.29])
+  46   0.1581  -2.66038e-1 |  -2.68839e-1  -2.66813e-1  -2.66244e-1 |        0.2764      0.2661      true |    1.2524e-3    3.6228e-4 |  1.0235  1.0070
+     banked ladder ratio e_geo(n)/e_geo(n/2) = 1.0000 (plant P1: not in [0.22, 0.29])
+  46   0.2812  -2.42226e-1 |  -2.44708e-1  -2.42912e-1  -2.42409e-1 |        0.2764      0.2661      true |    1.1098e-3    3.2086e-4 |  1.0229  1.0068
+     banked ladder ratio e_geo(n)/e_geo(n/2) = 1.0000 (plant P1: not in [0.22, 0.29])
+  46   0.5000  -1.70199e-1 |  -1.71872e-1  -1.70661e-1  -1.70322e-1 |        0.2762      0.2655      true |    7.4869e-4    2.1664e-4 |  1.0220  1.0065
+     banked ladder ratio e_geo(n)/e_geo(n/2) = 0.9997 (plant P1: not in [0.22, 0.29])
+  46   1.0000  -5.85833e-2 |  -5.91278e-2  -5.87332e-2  -5.86226e-2 |        0.2753      0.2621      true |    2.4471e-4    7.1311e-5 |  1.0208  1.0062
+     banked ladder ratio e_geo(n)/e_geo(n/2) = 1.0009 (plant P1: not in [0.22, 0.29])
+  46   5.0000   8.00819e-4 |   8.00722e-4   8.00766e-4   8.00766e-4 |        0.5423      1.0129     false |   -8.2032e-9   -5.3999e-8 |  0.9998  1.0000
+F1: e(n)/e(n/2) in [0.22, 0.29] at all 10 included cells  (holds)
+F2: K = 10, kappa = 0.1581: R(n/2) = -9.832965e-2, R(n) = -9.838312e-2, a_pred = -9.840547e-2; |R(n) - a| = 2.24e-5 <= 0.5 |R(n/2) - a| = 3.79e-5, R(n) = -0.0984; ratio in [0.15, 0.45] at all included cells  (holds)
+F3: q(64, 128, 256) closer to 1 than q(32, 64, 128) at all included cells  (holds)
+F4: sign of x(n) = sign of a_pred at all 10 cells with |a_pred| >= 0.02  (holds)
+F5: 10 of 12 cells included (>= 8)  (holds)
+=== plants
+P1 (banked ladder ratio never in [0.22, 0.29] at an included cell): pass
+reported with B3: no included cell in the first-order band [0.45, 0.55]: true
+P3 (orders swapped gives -x exactly): worst |x + x'|/|x| = 0e0  (pass)
+=== branch
+B5: everything holds; the excess over a_pred is second order in 1/n_M through n_M = 256

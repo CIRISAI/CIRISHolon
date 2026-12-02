@@ -724,6 +724,6 @@ charges, the couplings and the third family's masses.
 - **45. S2, links with the closure gate:** built; gates G1 to G8 green, nine plants caught (`engine/kernel/S2_RESULTS.md`).
 - **46. S3, the nucleus, DECLARED:** built on a table of ten measured rows; gates N1 to N7 green, eight plants
   caught; the swap to a derived table is the nucleus path (`engine/kernel/S3_RESULTS.md`, `engine/SCAFFOLD.md` §13).
-- **47. TRIPLET-C1, one boundary in place of the triplet:** staked (`conformance/unify/TRIPLET_C1_STAKE.md`);
-  the hand calculation is `TRIPLET_C1_HAND.md`.
+- **47. TRIPLET-C1, one boundary in place of the triplet:** read; six stakes, six HITs: 3,649 of 3,851 survivors
+  solved by a short tower (`conformance/unify/TRIPLET_C1_RESULTS.md`).
 - **48. LORENTZ2, the partners on the walk:** staked (`conformance/unify/LORENTZ2_STAKE.md`).

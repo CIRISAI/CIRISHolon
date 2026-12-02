@@ -902,3 +902,10 @@ the loose band, the missing kinetic equations and the absence of replication: ca
 74. **Whether the heavy states were ever in the bath.** The temperature of the origin of matter is above the instant-reheating bound. Deliverable: the production of the heavy states computed without assuming a thermal start.
 
 - **63, run (CELL-WIDTH-1, 2026-12-02).** At the measured cell width `3.53` the temperature of the origin of matter is `1.339` times the reheating bound (from `3.910`) and the horizon ratio is `0.2262` (from `1.9286`); the two move on one line and no width meets both. Record `conformance/omega/CELL_WIDTH1_RESULTS.md`. Still owed: the one statement of which count is radial, which is area, and what one unit of record occupies.
+
+### Q. From the fourth blind round (2026-12-02)
+
+75. **What a read is, in the engine and in the frame.** In the walk the read is a unitary step with a rate; in the frame's words it is a record being written. Deliverable: one definition that both use, with the place where a record becomes irreversible stated, or the two named as different objects.
+76. **The step-order difference against the splitting scheme.** The matter excess is the difference between two orders of a split step, first order in one over the frame count. Deliverable: the same excess computed with the symmetric split and with a second-order scheme, and a statement of what in the frame fixes the order so that it is not a choice of integrator.
+77. **Which measurement tests prediction 10.** The card names the neutrino CP phase. Deliverable: the observable the two step orders do fix, and whether the oscillation phase bears on it at all (with campaign 71).
+78. **One content for both matter tables.** The first matter table uses the Standard Model's `g* = 106.75`; the staked run uses `228.75`. Deliverable: the first table re-run on the supersymmetric content, and the superpartner window that follows from it.

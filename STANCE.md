@@ -719,3 +719,10 @@ Hits 67 to 73:
 73. TRIPLET-C1 C6: the Higgsino mass is forbidden under `Z_4^R` and allowed once it breaks, counts 0 and 1 (`TRIPLET_C1_RESULTS.md`).
 
 The count after TRIPLET-C1: hits `66 + 7 = 73`; hits that are also convergent findings `28 + 1 = 29` (C5); ledger rows `35 + 1 = 36`; NEW unchanged.
+
+74. LORENTZ2 K1: the total `kappa = -6.5584`, inside `[-6.75, -6.38]` (`conformance/unify/LORENTZ2_RESULTS.md`);
+75. LORENTZ2 K2: the Yukawa part with the vertex after the frame is `0.0885434`, inside `[0.084, 0.093]` (`LORENTZ2_RESULTS.md`);
+76. LORENTZ2 K2b: with the vertex before the frame it is `0.0949466`, inside `[0.090, 0.100]` and `0.0064` above K2 (`LORENTZ2_RESULTS.md`);
+77. LORENTZ2 K3: the Cayley arm's Yukawa part is `0.0853215`, inside `[0.081, 0.090]` (`LORENTZ2_RESULTS.md`).
+
+The count after LORENTZ2: hits `73 + 4 = 77`; hits that are also convergent findings `29`; ledger rows `36`; NEW unchanged.

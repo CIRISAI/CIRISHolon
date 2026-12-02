@@ -8,7 +8,7 @@ deterministic, auditable results at every scale.
 that is whether its primitives (closure, the commuting square, carriage, the two portions)
 reach what the field has already established without being told the answer. Each such
 arrival is a CONVERGENT FINDING, credited by name to the programme it belongs to. On the
-main branch the record holds 36 convergent findings, 73 hits (stakes of the project's own,
+main branch the record holds 36 convergent findings, 77 hits (stakes of the project's own,
 typed before the read, that landed inside their bars), and no result counted as NEW (one
 candidate). Further convergent findings read on branches and in notes
 are listed beside the ledger (`STANCE.md`, "What the project has earned: the

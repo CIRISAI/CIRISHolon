@@ -1,0 +1,161 @@
+grace-sched: 141158-8c23ab queued: holon:unify triplet1, peak 0.5 GB (learned (4 runs, below the declared 3)), cap 4.5 GB, normal, small (half the floor)
+grace-sched: 141158-8c23ab waits: memory: needs 4.5 GB for its cap and 0.5 GB plus the 6 GB floor for its expected peak, 4.1 GB projected free once running jobs reach their peaks
+grace-sched: 141158-8c23ab waits: the last slot is kept for the critical edge:edge job M tests, which is waiting
+grace-sched: 141158-8c23ab waits: memory: needs 4.5 GB for its cap and 0.5 GB plus the 6 GB floor for its expected peak, 3.6 GB projected free once running jobs reach their peaks
+grace-sched: 141158-8c23ab running (cap 4.5 GB, KSM merge on): env RAYON_NUM_THREADS=1 CARGO_GUARD_LOCK=/tmp/cargo_guard.holon.lock CARGO_GUARD_MAX_GB=3 CARGO_GUARD_FLOOR_GB=8 CARGO_INCREMENTAL=0 CARGO_BUILD_JOBS=2 nice -n 19 cargo_guard.sh cargo run --manifest-p
+cargo_guard: lock held, 10 GB available, cap 3 GB, jobs 2, threads 2: cargo run --manifest-path engine/Cargo.toml -p holon-unify --release --example triplet1
+   Compiling holon-unify v0.1.0 (/tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-unify-triplet/engine/crates/holon-unify)
+warning: variable does not need to be mutable
+   --> crates/holon-unify/src/masses.rs:181:9
+    |
+181 |     let mut seg = |a: &mut f64, lm: &mut f64, from: f64, to: f64, nf: f64| {
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `holon-unify` (lib) generated 1 warning (run `cargo fix --lib -p holon-unify` to apply 1 suggestion)
+    Finished `release` profile [optimized + debuginfo] target(s) in 6.01s
+     Running `engine/target/release/examples/triplet1`
+TRIPLET1 run: tan beta 48.9, PDG24 inputs, two-loop gauge and Yukawa, DR-bar at m_S = T_SUSY, species thresholds at the survivors' masses
+survivors: 3851 (SPECTRUM-1)
+
+arm A solved at 3851 of 3851 survivors
+
+representatives (index into the survivor list):
+                     idx   T_SUSY       M_U0     M_HC(A)         M_G    tau(M_U)      L_w         mu
+  median tau        2576    714.1   1.674e16    6.173e15    8.487e15    4.709e27   -0.694       4431
+  shortest tau         0    528.9   1.848e16    6.018e15    1.833e16    1.429e27    0.310       4971
+  longest tau       3850   1565.1   1.295e16    1.121e16    9.570e15    4.516e28   -0.601       9353
+  lowest T_SUSY      838    522.3   1.855e16    4.691e15    9.767e15    2.019e27   -0.728       3423
+  highest T_SUSY     396   1722.1   1.255e16    1.490e16    1.358e16    1.461e28    0.224      10948
+
+T1 (A, the identity): the engine's two-loop M_HC against (F1) ln(M_HC/M_U) = -(5 pi/3) D + (5/12) L_w, per survivor
+  engine / F1 over the survivors: min 1.068  p10 1.220  median 1.412  p90 1.475  max 1.505
+  T_SUSY   522.3 (target 522): M_U0 1.8554e16 D +0.2759 L_w -0.728 F1 3.2308e15 engine 4.6912e15 ratio 1.4520
+  T_SUSY   721.0 (target 721): M_U0 1.6685e16 D +0.2026 L_w -0.704 F1 4.3081e15 engine 6.1867e15 ratio 1.4361
+  T_SUSY   999.8 (target 1000): M_U0 1.4989e16 D +0.1284 L_w -0.721 F1 5.6662e15 engine 7.6066e15 ratio 1.3425
+  T_SUSY  1500.2 (target 1500): M_U0 1.3126e16 D +0.0365 L_w +0.150 F1 1.1542e16 engine 1.3128e16 ratio 1.1374
+  T_SUSY  1722.1 (target 1724): M_U0 1.2548e16 D +0.0053 L_w +0.224 F1 1.3396e16 engine 1.4898e16 ratio 1.1121
+  T1 verdict: MISS
+
+T2 (A, the values)
+  m_S = 1 TeV, all partners at m_S: M_HC = 7.8386e15 GeV (M_U 1.4987e16, D +0.1283, M_G with the triplet 1.4337e16); band [6.0e15, 1.0e16]: inside
+  survivors' M_HC (own masses): min 4.402e15  p10 4.967e15  median 6.167e15  p90 9.564e15  max 1.648e16
+  median 6.167e15 in [1.5e15, 8e15]: true; min 4.402e15 > 1e14: true; max 1.648e16 < 5e16: true
+  M_HC / M_U (MSSM-only crossing): min 0.238  p10 0.273  median 0.370  p90 0.673  max 1.309
+  L_w over survivors: min -0.990  p10 -0.816  median -0.710  p90 -0.114  max 0.657
+  single-scale (all partners at T_SUSY) M_HC at the representatives:
+    median tau      T_SUSY   714.1  M_HC(single scale) 5.954e15   M_HC(species) 6.173e15
+    shortest tau    T_SUSY   528.9  M_HC(single scale) 4.658e15   M_HC(species) 6.018e15
+    longest tau     T_SUSY  1565.1  M_HC(single scale) 1.130e16   M_HC(species) 1.121e16
+    lowest T_SUSY   T_SUSY   522.3  M_HC(single scale) 4.611e15   M_HC(species) 4.691e15
+    highest T_SUSY  T_SUSY  1722.1  M_HC(single scale) 1.222e16   M_HC(species) 1.490e16
+
+T3 (A, the measured couplings)
+  m_S = 1 TeV, alpha_s +1 sigma: M_HC = 1.0695e16  ratio to central 1.3644
+  m_S = 1 TeV, alpha_s -1 sigma: M_HC = 5.7170e15  ratio to central 0.7293
+  m_S = 1 TeV, alpha_s +3 sigma: M_HC = 1.9795e16  ratio to central 2.5253
+  m_S = 1 TeV, alpha_s -3 sigma: M_HC = 2.9956e15  ratio to central 0.3822
+  m_S = 1 TeV, sin2 +0.00004: ratio to central 1.0484
+  m_S = 1 TeV, sin2 -0.00004: ratio to central 0.9538
+  m_S = 1 TeV, 1/alpha_em +0.009: ratio to central 1.0053
+  m_S = 1 TeV, 1/alpha_em -0.009: ratio to central 0.9947
+  survivors (every 8th, with their own masses), M_HC under alpha_s moved:
+    +1 sigma: min 6.126e15  p10 6.789e15  median 8.463e15  p90 1.308e16  max 2.045e16
+    -1 sigma: min 3.267e15  p10 3.620e15  median 4.512e15  p90 6.933e15  max 1.078e16
+    +3 sigma: min 1.128e16  p10 1.260e16  median 1.579e16  p90 2.447e16  max 3.827e16
+    -3 sigma: min 1.708e15  p10 1.892e15  median 2.358e15  p90 3.625e15  max 5.642e15
+  M_G (with the triplet threshold) inside the epoch [1.25e16, 1.85e16], sample of 482: central 67, +1 sigma 64, -1 sigma 67
+  all survivors, central alpha_s: M_G inside the epoch 529 of 3851
+  M_HC among those: min 4.836e15  p10 5.728e15  median 7.914e15  p90 1.252e16  max 1.648e16
+  (MSSM-only M_U inside the epoch: 3823 survivors; their M_HC: min 4.449e15  p10 4.975e15  median 6.170e15  p90 9.582e15  max 1.648e16)
+
+T4 (A, the lifetime K+ nu-bar with M_HC from arm A)
+  tau(M_HC = M_HC(A)) : min 1.154e26  p10 2.579e26  median 6.595e26  p90 4.104e27  max 4.291e28
+  tau(M_HC = M_U)     : min 1.481e27  p10 3.198e27  median 4.728e27  p90 1.084e28  max 4.437e28
+  median 6.595e26 in [5e25, 1e27]: true; max 4.291e28 < 4e29: true; below Super-K at every survivor: true
+  survivors with tau >= Hyper-K 3.2e34: 0; >= Super-K: 0
+  the factor to the limit: min over survivors of 5.9e33/tau = 1.375e5
+  M_HC that clears Super-K at the median survivor: 1.870e19 GeV (Planck mass 1.221e19), in [1e19, 3e19]: true
+  the same over the survivors: min 4.668e18  p10 1.084e19  median 1.858e19  p90 2.427e19  max 3.688e19
+  Hyper-K (3.2e34 yr, 90 % CL) over the survivors: min 1.087e19  p10 2.526e19  median 4.327e19  p90 5.653e19  max 8.590e19
+
+T5 (A, the e+ pi0 channel): the triplet threshold moves M_G and the channel
+  M_G(with threshold) / M_U(MSSM only), survivors: min 0.491  p10 0.500  median 0.552  p90 0.885  max 1.228
+  T_SUSY   522.3: M_G/M_U0 0.5264; tau(e+ pi0): MSSM-only 2.068e36, species offsets only 2.189e35, with threshold 1.767e35, ratio 0.085
+  T_SUSY   721.0: M_G/M_U0 0.5100; tau(e+ pi0): MSSM-only 1.380e36, species offsets only 1.145e35, with threshold 1.043e35, ratio 0.076
+  T_SUSY   999.8: M_G/M_U0 0.5941; tau(e+ pi0): MSSM-only 9.170e35, species offsets only 1.316e35, with threshold 1.257e35, ratio 0.137
+  T_SUSY  1500.2: M_G/M_U0 1.0364; tau(e+ pi0): MSSM-only 5.528e35, species offsets only 6.821e35, with threshold 6.751e35, ratio 1.221
+  T_SUSY  1722.1: M_G/M_U0 1.0822; tau(e+ pi0): MSSM-only 4.656e35, species offsets only 6.538e35, with threshold 6.715e35, ratio 1.442
+  T5 verdict: MISS
+  threshold off, m_S = 3000, tan beta 50: tau(e+ pi0) = 2.305e35 yr  (RUNNING1: 2.31e35 at 3 TeV, 9.05e35 at 1 TeV)
+  threshold off, m_S = 1000, tan beta 50: tau(e+ pi0) = 9.054e35 yr  (RUNNING1: 2.31e35 at 3 TeV, 9.05e35 at 1 TeV)
+  tau(e+ pi0) at the survivors, with the threshold: min 1.030e35  p10 1.045e35  median 1.430e35  p90 6.731e35  max 2.135e36  (Super-K 2.4e34, Hyper-K 7.8e34 at 90 % CL)
+
+T6 (B, gauge unification applied to the DW texture): M_eff = m^2/M' from the three thresholds, against arm A's M_HC
+                     M_HC(A) | r = M'/m:       1e-3      1e-2      1e-1       1e0       1e1       1e2
+  median tau        6.173e15 | M_eff/M_HC(A):    1.0918    1.0598    1.0298    1.0072    1.0003    1.0000
+  shortest tau      6.018e15 | M_eff/M_HC(A):    1.1045    1.0693    1.0369    1.0069    1.0003    1.0000
+  longest tau       1.121e16 | M_eff/M_HC(A):    1.0807    1.0499    1.0211    1.0100    1.0000    1.0000
+  lowest T_SUSY     4.691e15 | M_eff/M_HC(A):    1.0973    1.0641    1.0331    1.0044    1.0003    1.0000
+  highest T_SUSY    1.490e16 | M_eff/M_HC(A):    1.0852    1.0535    1.0240    1.0122    1.0000    1.0000
+  T6 verdict: HIT
+  the solution at the median survivor (m = lambda <45>, M' = r m, x+, x-, doublet-pair mass):
+    r    1e-3: m 6.740e12  M' 6.740e9  x+ 6.743e12  x- 6.736e12  M_eff 6.740e15  M_G 8.771e15  tau(K nu) 7.665e26
+    r    1e-2: m 6.542e13  M' 6.542e11  x+ 6.574e13  x- 6.509e13  M_eff 6.542e15  M_G 8.668e15  tau(K nu) 7.221e26
+    r    1e-1: m 6.357e14  M' 6.357e13  x+ 6.682e14  x- 6.047e14  M_eff 6.357e15  M_G 8.576e15  tau(K nu) 6.818e26
+    r     1e0: m 6.217e15  M' 6.217e15  x+ 1.006e16  x- 3.842e15  M_eff 6.217e15  M_G 8.494e15  tau(K nu) 6.522e26
+    r     1e1: m 6.175e16  M' 6.175e17  x+ 6.236e17  x- 6.114e15  M_eff 6.175e15  M_G 8.487e15  tau(K nu) 6.433e26
+
+T7 (B, the ratio that clears, lambda<45> = M_U, no gauge condition: M_eff = M_U/r, tau = tau(M_U)/r^2)
+                     tau(M_U)       r_SK   r_HK 90%  r_HK 3sig M' at r_SK
+  median tau         4.709e27   8.934e-4   3.836e-4   4.852e-4   1.492e13
+  shortest tau       1.429e27   4.921e-4   2.113e-4   2.673e-4   8.933e12
+  longest tau        4.516e28   2.767e-3   1.188e-3   1.503e-3   3.614e13
+  lowest T_SUSY      2.019e27   5.850e-4   2.512e-4   3.178e-4   1.076e13
+  highest T_SUSY     1.461e28   1.573e-3   6.756e-4   8.546e-4   2.000e13
+  median survivor: r_SK 8.934e-4 in [5e-4, 2e-3]: true; r_HK(90%) 3.836e-4 in [2e-4, 8e-4]: true
+
+T8 (B joined to A): the threshold the rest of the SO(10) spectrum must supply to clear the limit
+  Delta K = (12/5)(1/2 pi) ln(M_eff,needed / M_HC(A)); Delta(1/alpha_3) = Delta K / 2; Delta alpha_s = alpha_s^2 Delta K / 2, in units of sigma = 0.0009
+                  M_needed SK     M_HC(A)   Delta K  Delta a_s      sigma | Hyper-K 90%:   Delta K      sigma
+  median tau         1.870e19    6.173e15     3.062     0.0213       23.6 |                  3.385       26.1
+  shortest tau       3.688e19    6.018e15     3.331     0.0232       25.7 |                  3.654       28.2
+  longest tau        4.721e18    1.121e16     2.308     0.0160       17.8 |                  2.631       20.3
+  lowest T_SUSY      3.143e19    4.691e15     3.365     0.0234       26.0 |                  3.688       28.5
+  highest T_SUSY     8.077e18    1.490e16     2.405     0.0167       18.6 |                  2.728       21.1
+  median survivor Delta K = 3.062 in [2.8, 3.8]: true; in sigma 23.6 in [18, 32]: true
+  Delta K over the survivors: min 2.260  p10 2.708  median 3.057  p90 3.236  max 3.390
+
+Table A: tau(p -> K+ nu-bar) [yr] against M_HC (the controlling parameter), at the representatives; the arm-A solution marked
+                     M_HC(A)      1e15      3e15      1e16      3e16      1e17      1e18      1e19      1e20
+  median tau         6.43e26   1.69e25   1.52e26   1.69e27   1.52e28   1.69e29   1.69e31   1.69e33   1.69e35
+  shortest tau       1.57e26   4.34e24   3.90e25   4.34e26   3.90e27   4.34e28   4.34e30   4.34e32   4.34e34
+  longest tau        3.33e28   2.65e26   2.38e27   2.65e28   2.38e29   2.65e30   2.65e32   2.65e34   2.65e36
+  lowest T_SUSY      1.31e26   5.97e24   5.38e25   5.97e26   5.38e27   5.97e28   5.97e30   5.97e32   5.97e34
+  highest T_SUSY     2.01e28   9.04e25   8.14e26   9.04e27   8.14e28   9.04e29   9.04e31   9.04e33   9.04e35
+
+Table B: tau(p -> K+ nu-bar) [yr] against r = M'/(lambda<45>): (i) lambda<45> = M_U fixed, no gauge condition; (ii) lambda<45> solved so the couplings meet
+                              1e-4      3e-4      1e-3      3e-3      1e-2      1e-1       1e0       1e1
+  median tau      (i)      4.71e35   5.23e34   4.71e33   5.23e32   4.71e31   4.71e29   4.71e27   4.71e25
+                  (ii)     8.16e26   7.92e26   7.66e26   7.45e26   7.22e26   6.82e26   6.52e26   6.43e26
+  shortest tau    (i)      1.43e35   1.59e34   1.43e33   1.59e32   1.43e31   1.43e29   1.43e27   1.43e25
+                  (ii)     2.05e26   1.98e26   1.92e26   1.86e26   1.80e26   1.69e26   1.59e26   1.57e26
+  longest tau     (i)      4.52e36   5.02e35   4.52e34   5.02e33   4.52e32   4.52e30   4.52e28   4.52e26
+                  (ii)     4.13e28   4.01e28   3.89e28   3.78e28   3.67e28   3.47e28   3.39e28   3.33e28
+  lowest T_SUSY   (i)      2.02e35   2.24e34   2.02e33   2.24e32   2.02e31   2.02e29   2.02e27   2.02e25
+                  (ii)     1.69e26   1.64e26   1.58e26   1.54e26   1.49e26   1.40e26   1.33e26   1.32e26
+  highest T_SUSY  (i)      1.46e36   1.62e35   1.46e34   1.62e33   1.46e32   1.46e30   1.46e28   1.46e26
+                  (ii)     2.52e28   2.44e28   2.36e28   2.30e28   2.23e28   2.11e28   2.06e28   2.01e28
+
+TC1 (C, the frame's charge rules): which 16 bilinears each component of the 10 reads
+  T     (colour Triplet, weak 1, 6Y -2, 3(B-L) -2) reads 3: Q Q, u^c e^c, d^c N^c
+  Tbar  (colour AntiTriplet, weak 1, 6Y +2, 3(B-L) +2) reads 2: Q L, u^c d^c
+  D     (colour Singlet, weak 2, 6Y +3, 3(B-L) +0) reads 2: Q u^c, L N^c
+  Dbar  (colour Singlet, weak 2, 6Y -3, 3(B-L) +0) reads 2: Q d^c, L e^c
+  H-C1 (the charge rules exclude the colour-triplet reads): MISS
+
+TC2 (C, one coupling): 16 x 16 of SO(10) = [(126, 1), (120, 1), (10, 1)]  (dimension, multiplicity)
+grace-sched: 141158-8c23ab done: rc 0, 101 s, need 0.22 GB (memory.peak 0.22, estimate 0.5)

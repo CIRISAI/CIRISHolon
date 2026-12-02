@@ -5,8 +5,8 @@ of a system a real thing? Its answer, a summary whose next state follows from th
 alone, is proved in Lean, measured on water built from first principles, and used to build a
 physics and graphics engine in which every level of detail is a certified view of the level
 below. Out of that work came a proposal about the universe itself, the frame, which we have
-published as a contribution to the search for a grand unified theory. It is unproven, it
-fails one test outright, and its open questions are listed before its results.
+published as a contribution to the search for a grand unified theory. It is unproven, and
+its open questions are listed before its results.
 
 | Start here | |
 |---|---|
@@ -74,8 +74,8 @@ has had (`CAMPAIGNS.md`).
 The universe taken as a grid that advances in frames, each a travel and a read. The order of
 those two steps gives a matter excess at the scale where the three forces meet, and ties it
 to the final size of the horizon. On the way it lands on a known unified model: SO(10) with
-partner particles and a boundary in a fifth dimension. It currently fails the test of the
-speed of light, and twelve more questions are open. `FRAME.md` says it in plain words,
+partner particles and a boundary in a fifth dimension. Thirteen questions are open, the hardest of them the
+speed of light on a fixed grid. `FRAME.md` says it in plain words,
 `PREDICTIONS.md` lists what it predicts, and the open questions are campaigns 44 and 55 to
 69 in `CAMPAIGNS.md`.
 

@@ -10,7 +10,7 @@ its 2026-11-28 update) is in git at `92d284f8`. Every claim cites its record.*
 The frame's epoch is where the forces unify. The frame's own walk puts the origin of matter at
 `1.25e16` to `1.85e16` GeV (`OBJECT.md`, "The frame's own walk: the measured result"), and at
 that scale the engine finds the three gauge couplings meeting at two loops (inside the window
-for superpartners at 522 to 1724 GeV; at 3 TeV, `M_U = 1.044e16` GeV, `1/α_U = 26.03`). It finds SO(10)'s 16 as the smallest single home of one
+for superpartners at 833 to 2764 GeV on one particle content (`ONE_CONTENT1_RESULTS.md`); at 3 TeV, `M_U = 1.044e16` GeV, `1/α_U = 26.03`). It finds SO(10)'s 16 as the smallest single home of one
 generation, with `sin²θ_W = 3/8`, and the generation's charges as the unique answer of their
 size. From one Yukawa coupling fixed by the tau mass it gives the top mass at `174.8` GeV
 (measured `172.57`), the strong coupling at `0.1196` (measured `0.1179`) and the proton mass at

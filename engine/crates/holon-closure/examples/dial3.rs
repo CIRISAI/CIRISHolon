@@ -198,7 +198,7 @@ fn main() {
     } else if !f3 {
         "B4: the shares are not +d, -2d, +d within 10 %"
     } else {
-        "B5: E1 closes; the second share changes sign in every estimate; the pattern holds"
+        "B5: the remainder at 0.06 has converged; the second share changes sign in every estimate; the pattern holds"
     };
     println!("branch: {}", branch);
 }

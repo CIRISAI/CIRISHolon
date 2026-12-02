@@ -6,7 +6,7 @@ passing (about 80 s in release; the tables print with `-- --nocapture`). Exact i
 
 ## The hits, and the smallest group
 
-Of the 132 irreducible representations of dimension 2 to 32 of the 30 compact simple groups of rank at most 8
+Of the 132 irreducible representations of dimension 2 to 32 of the 30 compact simple groups of rank at most 8 that have one (E8, the thirty-first, has none below 248)
 (A1 to A8, B2 to B8, C3 to C8, D4 to D8, E6, E7, F4, G2), 52 are complex (chiral), 50 real and 30 pseudoreal.
 Only **4** of the 52 complex representations have zero cubic anomaly, and those 4 are the hits. Each holds one
 generation, and each is a generation of the SU(3) x SU(2) x U(1) in every regular embedding searched.

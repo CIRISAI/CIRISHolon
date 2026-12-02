@@ -85,7 +85,7 @@ crossing at washout `55.2` reads `55.24`.
 Records: `conformance/unify/ORDER_LIMIT1_RESULTS.md`, `conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`.
 
 **13. The strong force on the chain.** With SU(3) links, the lightest meson has mass
-`3.722` in units of the coupling, and the string between two colour charges pulls with
+`3.7238` in units of the coupling, and the string between two colour charges pulls with
 `4/3` of the unit force; with SU(2) links, `3/4`.
 Measured: the string pulls with `0.749997` for SU(2) and `1.333328` for SU(3), and every state is
 a colour singlet. On the coarsest lattice the SU(3) meson reads `3.782`; the matrix-product
@@ -117,6 +117,6 @@ Record: `conformance/rank/STABFID6B_PREREG.md`.
 | 10 | Mixing phase the matter excess needs | none | DUNE, Hyper-Kamiokande |
 | 11 | Final horizon from the left-over matter | `1.979e61` cells | the measured `1.026e61` |
 | 12 | Order coefficient at washout 50, 55, 60 | `0.3508`, `0.3523`, `0.3537` | the engine |
-| 13 | SU(3) meson on the chain | `3.722` | the engine |
+| 13 | SU(3) meson on the chain | `3.7238` | the engine |
 | 14 | Cell width | `3.25` to `3.71` Planck lengths | the engine |
 | 15 | Lowest four-qubit stabilizer fidelity | at least `0.23636` | the engine |

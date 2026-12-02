@@ -447,11 +447,11 @@ cargo test -q --release -p holon-baryo 2>/dev/null >/dev/null \
   || no "holon-baryo: the instrument suite passes"
 
 # holon-unify: the forces on the walk. Zero dependencies; each campaign owns one module file.
-n_unify=$(cargo test -q -p holon-unify -- --list 2>/dev/null | grep -c ': test$')
+n_unify=$(cargo test -q --release -p holon-unify -- --list 2>/dev/null | grep -c ': test$')
 [ "${n_unify:-0}" -gt 0 ] \
   && ok "holon-unify reaches $n_unify tests" \
   || no "holon-unify reaches 0 tests (gate 9's disease: passing without covering anything)"
-cargo test -q -p holon-unify 2>/dev/null >/dev/null \
+cargo test -q --release -p holon-unify 2>/dev/null >/dev/null \
   && ok "holon-unify: couplings run to the epoch, one generation conserves the count, the proton clears the bound" \
   || no "holon-unify: couplings run to the epoch, one generation conserves the count, the proton clears the bound"
 
@@ -479,6 +479,7 @@ cargo test -q --release -p holon-kernel-ref 2>/dev/null >/dev/null \
   && cargo run -q --release -p holon-kernel-ref --example pin2 2>/dev/null >/dev/null \
   && cargo run -q --release -p holon-kernel-ref --example pin3n 2>/dev/null >/dev/null \
   && cargo run -q --release -p holon-kernel-ref --example pin4 2>/dev/null >/dev/null \
+  && cargo build -q --release -p holon-kernel-cmp --target wasm32-unknown-unknown 2>/dev/null >/dev/null \
   && { _ci_skipped || ! command -v node >/dev/null 2>&1 \
        || (cd kernel && sha256sum -c --quiet pins3.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins2.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins3n.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins4.sha256 >/dev/null 2>&1 && node gate.mjs >/dev/null 2>&1 && node gate3.mjs >/dev/null 2>&1 && node gate2.mjs >/dev/null 2>&1 && node gate3n.mjs >/dev/null 2>&1 && node gate4.mjs >/dev/null 2>&1); } \
   && ok "the kernel: the committed kernel.wasm meets the referee's pins (S0 9 gates, S1 9 gates, S2 8 gates, S3 7 gates, S4 8 gates)" \

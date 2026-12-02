@@ -1,6 +1,6 @@
 # SCAFFOLD: the physics is the graphics
 
-*S0, drafted 2026-12-01 for the lead's review. No code moves until this is read. The lead's
+*Drafted 2026-12-01 for the lead's review; S0 to S4 are built and read (`engine/kernel/S0_RESULTS.md` to `S4_RESULTS.md`). The lead's
 direction, the same day: "goal is to make the physics the graphics", "build and certify", an
 engineering approach to the values, "target is pure WASM", written directly in the assembler
 "since we have the actual dynamics".*
@@ -224,11 +224,11 @@ engine has not derived enters on a DECLARED table and is drawn from it.
 
 | step | rung | fine law | enters as |
 |---|---|---|---|
-| S0 | cells and photons | the walk, one axis | derived |
-| S1 | cells in three axes | the three-axis walk (`holon-unify`, LORENTZ1's referee) | derived |
-| S2 | charge and the links | the gauge links on the walk (`holon_unify::links`, LINKS-1: confinement, exact singlets) | derived on a chain |
-| S3 | hadron, nucleus | proton, neutron, the nuclei: mass, charge, spin, radius | DECLARED |
-| S4 | atom | exact cores and the derived force law (`holon-chem`); the atoms-to-composite transition of ACUITY-B, its numbers held to the bit (3,153,920 of 4,128,768 pairs skipped, 56 transitions) | derived |
+| S0 | cells and photons | the walk, one axis; built, 9 gates, 5,188 bytes (`engine/kernel/S0_RESULTS.md`) | derived |
+| S1 | cells in three axes | the three-axis walk (`holon-unify`, LORENTZ1's referee); built, 9 gates, 9,707 bytes (`S1_RESULTS.md`) | derived |
+| S2 | charge and the links | the gauge links on the walk (`holon_unify::links`, LINKS-1: confinement, exact singlets); built, 8 gates, 72,539 bytes (`S2_RESULTS.md`) | derived on a chain |
+| S3 | hadron, nucleus | proton, neutron, the nuclei: mass, charge, spin, radius; built, 7 gates, 74,243 bytes (`S3_RESULTS.md`) | DECLARED |
+| S4 | atom | exact cores and the derived force law (`holon-chem`); the atoms-to-composite transition of ACUITY-B, its numbers held to the bit (3,153,920 of 4,128,768 pairs skipped, 56 transitions); built, 8 gates, 105,253 bytes (`S4_RESULTS.md`) | slot 0 the placeholder Morse curve, DECLARED; slot 1 (STO-3G FCI) derived |
 | S5 | molecule, fluid element | `tip3p`, the measured handoff (`replace0`), the staggered chart | derived |
 | S6 | ground, ocean, planet, orbit, galaxy, web, horizon | `ciris_sim_core::ambient` and `gravity`, `holon_closure::frame` | derived laws on DECLARED initial conditions |
 | S7 | one zoom, cell to horizon | nested arenas, across the 9.63-decade limit of a single arena | |
@@ -262,9 +262,9 @@ Three residuals are open, and each is the stake of a scaffold step:
 
 | residual | measured | the kernel part it drives | step |
 |---|---|---|---|
-| Two limiting speeds on the interacting walk | `κ = −3.063` (split walk), `−4.690` (Cayley arm, no anisotropy); no zero for `ρ` in 1 to 2 (`LORENTZ1_RESULTS.md`) | the fine law in three axes: `step` | S1, staked as LORENTZ2 |
-| The proton decays through the colour triplet | `p → K⁺ ν̄` median `6.6e26` yr at every survivor, `1.4e5` under the bound; the charge rules allow the triplet's reads (`TRIPLET1_RESULTS.md`) | the read rule and the ledger: whether a coloured read leaves a record | S2, staked as TRIPLET-C1 |
-| The couplings do not close across scales without more | `ΔK = 3.06` owed by the heavy states | the table every rung reads its constants from: the running with thresholds | the first declared-to-derived swap |
+| Two limiting speeds on the interacting walk | `κ = −3.063` (split walk), `−4.690` (Cayley arm, no anisotropy); no zero for `ρ` in 1 to 2 (`LORENTZ1_RESULTS.md`) | the fine law in three axes: `step` | S1; LORENTZ2 read: the partners add to the slowing, `κ = −6.5584` (`LORENTZ2_RESULTS.md`); the restoring term is staked next |
+| The proton decays through the colour triplet | `p → K⁺ ν̄` median `6.6e26` yr at every survivor (`TRIPLET1_RESULTS.md`); under TRIPLET-C1 the horizon wall refuses the triplet's read and the kaon channel is exactly zero (`TRIPLET_C1_RESULTS.md`) | the read rule and the ledger: whether a coloured read leaves a record | S2; TRIPLET-C1 read, seven stakes met |
+| The couplings do not close across scales without more | `ΔK = 3.06` is not owed under TRIPLET-C1: a boundary leaves nothing to lift (`TRIPLET_C1_RESULTS.md`) | the table every rung reads its constants from: the running with thresholds | the first declared-to-derived swap |
 
 ## 11. S1 stake: cells in three axes
 

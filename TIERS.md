@@ -330,8 +330,8 @@ with nothing fitted at the rung.
 | the strong link on the walk's chain | SU(2) and SU(3) confinement with Casimir scaling; exact colour singlets | slopes `0.749997` (`3/4`) and `1.333328` (`4/3`), ratio `1.77778` (`16/9`) | MEASURED, 1+1D; 3 HITs, CONVERGENT FINDING (the textbook string tension) | `LINKS1_RESULTS.md` |
 | the cell | the entanglement per boundary cell of the walk's filled band, and the cell's length from it | `k₁ = 0.4343` nat; `l = 3.25` to `3.71` Planck lengths, central `3.53` | MEASURED | `CELL1_RESULTS.md` |
 | the order coefficient's limit | `c_∞ = 1` in strong washout, for every flavour mix; `3/8` is passed at `K = 261` | forecast `0.3508, 0.3523, 0.3537` at `K = 50, 55, 60`, measured `0.3504, 0.3520, 0.3534` | MEASURED | `ORDER_LIMIT1_RESULTS.md`; `conformance/baryo/overshoot1/TWO_SECTOR_WALK.md` |
-| the colour-triplet Higgs | its mass, fixed by the couplings meeting; the Dimopoulos–Wilczek effective mass pinned to it within 10 % over six decades | median `M_HC = 6.17e15` GeV; `p → K⁺ ν̄` median `6.6e26` yr; `p → e⁺ π⁰` median `1.43e35` yr; the heavy states' share `ΔK = 3.06` | MEASURED; 8 HITs, CONVERGENT FINDING (Murayama–Pierce; Babu–Barr) | `TRIPLET1_RESULTS.md` |
-| the limiting speeds at one loop | the photon's speed unrenormalised exactly on the split walk (theorem T1); the fermion's slowing | `κ_γ = 0`; `κ = −3.063` (split walk), `−4.690` (Cayley walk, zero anisotropy); `−2.80` to `−9.61` over `ρ ∈ [1, 2]` | MEASURED; 3 HITs | `LORENTZ1_RESULTS.md` |
+| the colour-triplet Higgs | its mass, fixed by the couplings meeting; the Dimopoulos–Wilczek effective mass pinned to it within 10 % over six decades | median `M_HC = 6.17e15` GeV; `p → K⁺ ν̄` median `6.6e26` yr; `p → e⁺ π⁰` median `1.43e35` yr; `ΔK = 3.06` is not owed under TRIPLET-C1 (a boundary leaves nothing to lift) | MEASURED; 8 HITs, CONVERGENT FINDING (Murayama–Pierce; Babu–Barr) | `TRIPLET1_RESULTS.md` |
+| the limiting speeds at one loop | the photon's speed unrenormalised exactly on the split walk (theorem T1); the fermion's slowing | `κ_γ = 0`; `κ = −3.063` (split walk), `−4.690` (Cayley walk, zero anisotropy); `−2.80` to `−9.61` over `ρ ∈ [1, 2]`; with the supersymmetric partners the Yukawa part is `0.0885434`, `1.141` times the gauge part, and `κ = −6.5584` (`c_e − c_γ = −1.99e-2` at `α = 1/105`) | MEASURED; 3 HITs (LORENTZ1), 4 HITs (LORENTZ2) | `LORENTZ1_RESULTS.md`; `LORENTZ2_RESULTS.md` |
 | washout above 46 | the crossing of the target asymmetry, staked blind at `K* = 55.2` | `55.25` and `55.24` | MEASURED; HIT | `conformance/baryo/overshoot1/TWO_SECTOR_WALK.md` |
 
 **What it licenses.** The frame's epoch is where the couplings meet, where SO(10)'s one
@@ -344,8 +344,8 @@ is about the slow-mode search on the thermal carriers and is unchanged.
 **Owed, by reading** (each a campaign in `CAMPAIGNS.md`, H): the light quarks' thresholds (34); the
 seesaw neutrino at `M*` (35); why three families (36); the meson masses on the links (37); the
 cell's cut dependence (38); the order coefficient at `K = 261` (39); the triplet's read as a
-colour-singlet record, TRIPLET-C1 (42); the heavy SO(10) states against `ΔK = 3.06` (43); the
-term that sets `κ = 0`, LORENTZ2 (44).
+colour-singlet record, TRIPLET-C1 (42, read, seven stakes met); the heavy SO(10) states against `ΔK = 3.06` (43, not owed); the
+term that restores the electron's speed, staked after LORENTZ2 (44, LORENTZ2 read).
 
 
 **Added 2026-12-01, to §7's rung.** The proton's decay through the colour triplet has two
@@ -357,3 +357,20 @@ they carry the lifetime past `5.9e33` yr, and the bottom threshold falls to `0.0
 (`conformance/unify/SPLIT1_RESULTS.md`). Below this rung the scaffold now carries the bottom
 of the ladder as a kernel: cells and photons (S0) and cells in three axes (S1), each bit for bit
 with its referee (`engine/SCAFFOLD.md` §7 and §11).
+
+**Added 2026-12-02, to §7's rung and the scaffold.** The rows the table above does not carry, each read
+against its stake. RCHARGES1: the solution set over `N = 3` to `48` is `{(4, 1, 0), (4, 3, 0)}`, and 0 of 1,726
+two-ten textures keep a symmetry that forbids the proton operator or the Higgsino mass (4 HITs on R1 to R4,
+`conformance/unify/RCHARGES1_RESULTS.md`). SPLIT1: 83 of 257 survivors clear `5.9e33` yr from a scalar
+scale of `149.9` TeV, with the largest bottom threshold at a clearing point `0.0001` (`SPLIT1_RESULTS.md`).
+TRIPLET-C1: one boundary in place of the triplet; 3,649 of 3,851 survivors solved (`0.9475`), `M_c = 7.830e15`
+and `M_s = 9.994e15` GeV at the median, one level; with matter on the horizon wall the proton is stable at
+tree level and the kaon channel is zero; with matter on the unified wall `p → e⁺ π⁰` has median `2.26e34`
+yr counting levels sharply and `2.92e34` with the zeta rule, either side of Super-Kamiokande's `2.4e34`;
+seven stakes, seven HITs (`TRIPLET_C1_RESULTS.md`). LORENTZ2: four stakes, four HITs; the
+partners add to the electron's slowing, `κ = −6.5584` (`LORENTZ2_RESULTS.md`). The counts stand in
+`STANCE.md`: 77 hits, 29 also convergent findings, 36 ledger rows. The scaffold's kernel is built through S4,
+each step bit for bit with its referee: S2, charge and the links, 8 gates, 9 plants, 72,539 bytes
+(`engine/kernel/S2_RESULTS.md`); S3, the nucleus on a DECLARED table of ten rows, 7 gates, 8 plants, 74,243
+bytes (`S3_RESULTS.md`); S4, the atom, ACUITY-B's record held to the bit, 8 gates, 15 plants, 105,253 bytes,
+with slot 0 the DECLARED Morse curve and slot 1 the derived STO-3G curve (`S4_RESULTS.md`).

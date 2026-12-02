@@ -2,15 +2,16 @@
   "spec": "ciris/holon-decl/0",
   "id": "ladder.neighbourhood",
   "name": "the solar neighbourhood",
-  "plain": "Twenty-nine stars at their catalogue directions and distances (Hipparcos and RECONS values, rounded to 0.01 degrees and three figures, entered by hand): the named systems within 12 light years and the brightest out to 140; each stands on a stem from the plane, with rings at 1, 10 and 100 light years. Neptune's orbit and the edge of the Sun's wind where Voyager 1 crossed it (121 au) are measured. The Oort cloud (2,000 to 100,000 au) has never been observed: its points are an illustration. Star sizes are not to scale.",
-  "status": "catalogue",
+  "plain": "Computed live: twenty-nine stars and the Sun move as particles in the Milky Way's gravity (the engine's model of its disc, bulge and halo, 230 km/s round at the Sun), thousands of years of their time to each second of yours. They start from the catalogue: directions and distances (Hipparcos and RECONS, rounded to 0.01 degrees and three figures), proper motions and radial velocities (Hipparcos and Gaia, rounded), and the Sun's own motion among them (Schoenrich, Binney and Dehnen 2010), all entered by hand; each star stands on a stem from the plane, with rings at 1, 10 and 100 light years, and its tail is the path of its last few seconds. The Oort cloud's fifteen hundred comets move by Kepler's exact solution about the Sun; where they start (2,000 to 100,000 au, thermal eccentricities, random orientations) is an illustration, because the cloud has never been observed. Neptune's orbit and the edge of the Sun's wind where Voyager 1 crossed it (121 au) are measured. Star sizes are not to scale.",
+  "status": "simulated",
   "standing": "input",
   "carrier": {
-    "state": "twenty-nine stars at catalogue directions and distances",
+    "state": "twenty-nine stars and the Sun as particles in a model of the Milky Way's gravity, from catalogue places and velocities",
     "unit_log10_m": 16
   },
   "step": {
-    "kind": "static"
+    "kind": "computed",
+    "engine": "engine/crates/ciris-sim-core/src/gravity/galaxy.rs"
   },
   "below": [
     {
@@ -50,7 +51,7 @@
           "kind": "renderer",
           "budget": {
             "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
-            "bound": 1.0,
+            "bound": 1,
             "unit": "px"
           }
         }
@@ -66,12 +67,12 @@
       "line"
     ],
     "span_z": [
-      11.0,
+      11,
       15.5
     ],
     "join_below": "fade",
     "join_above": "fade",
-    "label": "catalogue values"
+    "label": "simulated live"
   },
   "not_claimed": [
     "Values were rounded to 0.01 degrees and three figures and entered by hand. Star sizes are not to scale."

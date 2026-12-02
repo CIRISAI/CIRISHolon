@@ -112,6 +112,9 @@ members = [
   # own existing readout BIT FOR BIT. A dependency added here would make that graph a cycle
   # and would also land in holon-render's browser artifact.
   "crates/holon-closure",
+  # holon-kernel-ref: the Rust referee and pin writer for the hand-written WebAssembly kernel
+  # (kernel/SPEC.md). Depends on holon-closure and holon-draw only, both zero-dependency.
+  "crates/holon-kernel-ref",
   # holon-unify: the forces on the walk (running couplings, charges, links, the weak sector,
   # the cell, the proton). ZERO dependencies, std only, the isolation profile of q-seam; each
   # campaign owns one module file, so lanes do not collide on a shared file.

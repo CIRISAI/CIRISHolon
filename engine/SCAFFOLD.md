@@ -205,6 +205,8 @@ the coin's sum swapped", cannot turn any gate red: IEEE addition is commutative,
 swapped sum has the same bits. It is replaced by a reassociation of the four-term sum, which
 does change bits. No gate has been run against a pin.
 
+**Amendment, after the first gate and plant run (2026-12-01).** First run: gates 9 of 9; plants 9 of 10 red as named. The plant "the bank not restored" left K4 green, because `coarsen` copied the cells to the bank and left them in place, so `refine` had nothing to restore: the bank was untested. The kernel is changed, not the gate: `coarsen` now zeroes the cells after banking them (a coarse holon carries no cells), so `refine` must restore them. The gates and all ten plants are rerun on the changed kernel.
+
 **Branches, one per outcome:**
 
 - (a) K1 to K7 green and the hand-written kernel is no slower than the compiled one: the

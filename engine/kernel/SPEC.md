@@ -126,7 +126,7 @@ arguments. S0 views use `cpp` in {1, 2, 4, 8}.
 `(t, tier = 0, dir, quantity, price = cpp)` and increments `ledger_count`. `dir` is 1 for
 coarsen, 2 for refine. At 256 rows it stops writing.
 
-`$coarsen`: `q ← $norm_fine`; copy CELLS to BANK; `bank_t ← t`; `state ← 1`;
+`$coarsen`: `q ← $norm_fine`; copy CELLS to BANK; zero CELLS (a coarse holon carries no cells); `bank_t ← t`; `state ← 1`;
 `$ledger_post(1, q)`.
 
 `$refine`: `target ← t`; copy BANK to CELLS; `t ← bank_t`; call `$step_fine` until

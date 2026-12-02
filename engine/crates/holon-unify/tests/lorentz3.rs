@@ -132,3 +132,258 @@ fn t8_plant_dropped_insertion() {
         assert!(worst > 1e-3, "plant not seen: {worst}");
     }
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Arm F pointwise gates (T9 to T15)
+// ---------------------------------------------------------------------------------------------------------------------
+
+use holon_unify::lorentz::Closing;
+
+/// Private pointwise functions of `lorentz.rs` (single frame, Walk::Split), copied verbatim.
+mod reference {
+    use holon_unify::lorentz::{self, Closing, C, M2};
+
+    const AX: [usize; 5] = [0, 1, 2, 1, 0];
+    const AL: [f64; 5] = [0.5, 0.5, 1.0, 0.5, 0.5];
+
+    fn xs(s: usize, c: f64, order: u8) -> M2 {
+        let a = AL[s];
+        let (cs, sn) = ((a * c).cos(), (a * c).sin());
+        let x = M2::id().sc(C::new(cs, 0.0)).add(M2::sigma(AX[s]).sc(C::new(0.0, -sn)));
+        match order {
+            0 => x,
+            1 => M2::sigma(AX[s]).mul(x).sc(C::new(0.0, -a)),
+            _ => x.sc(C::new(-a * a, 0.0)),
+        }
+    }
+
+    fn prod(c: [f64; 5], ord: [u8; 5]) -> M2 {
+        let mut r = xs(0, c[0], ord[0]);
+        for s in 1..5 {
+            r = r.mul(xs(s, c[s], ord[s]));
+        }
+        r
+    }
+
+    fn vs(k: [f64; 3]) -> ([f64; 3], f64) {
+        let (c, sn) = ([k[0].cos(), k[1].cos(), k[2].cos()], [k[0].sin(), k[1].sin(), k[2].sin()]);
+        ([sn[0] * c[1] * c[2], sn[1] * c[2], sn[2]], c[0] * c[1] * c[2])
+    }
+
+    struct Band {
+        pu: M2,
+        pl: M2,
+        lu: C,
+        ll: C,
+    }
+
+    fn band(k: [f64; 3]) -> Band {
+        let (v, s) = vs(k);
+        let vn = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
+        let n = if vn > 1e-14 { [v[0] / vn, v[1] / vn, v[2] / vn] } else { [0.0, 0.0, 1.0] };
+        let mut ns = M2::ZERO;
+        for a in 0..3 {
+            ns = ns.add(M2::sigma(a).sc(C::new(n[a], 0.0)));
+        }
+        let h = C::new(0.5, 0.0);
+        let w = vn.atan2(s);
+        Band { pu: M2::id().add(ns).sc(h), pl: M2::id().sub(ns).sc(h), lu: C::exp_i(-w), ll: C::exp_i(w) }
+    }
+
+    pub fn sigma_loop(z: f64, p: [f64; 3], rho: f64, closing: Closing, l: [f64; 3]) -> M2 {
+        let w = lorentz::photon_omega(rho, l);
+        let k = [p[0] - l[0], p[1] - l[1], p[2] - l[2]];
+        let bk = band(k);
+        let sh = (w / 2.0).sin();
+        let eiw = C::exp_i(w);
+        let emw = C::exp_i(-w);
+        let zc = C::new(z, 0.0);
+        let (cu, cl) = match closing {
+            Closing::Inside => ((zc * eiw - bk.lu).inv().scale(0.25 / sh), (zc * emw - bk.ll).inv().scale(0.25 / sh)),
+            Closing::Outside => {
+                let g = (w / 2.0).cos();
+                let cu = (zc * eiw - bk.lu).inv().scale(0.25 / sh);
+                let a = zc * eiw;
+                let b = zc * emw;
+                let t = (a - bk.ll).inv().scale(1.0 / (2.0 * w.sin())) + (C::I * zc) * ((bk.ll - a) * (bk.ll - b)).inv();
+                (cu, t.scale(g))
+            }
+        };
+        let tm = bk.pu.sc(cu).add(bk.pl.sc(cl));
+        let mut tot = M2::ZERO;
+        let vin0 = lorentz::vertex_phi(p);
+        let vout0 = lorentz::vertex_phi(k);
+        tot = tot.sub(vout0.mul(tm).mul(vin0));
+        for a in 0..3 {
+            let vin = lorentz::vertex_spatial(a, [-l[0], -l[1], -l[2]], p);
+            let vout = lorentz::vertex_spatial(a, l, k);
+            tot = tot.add(vout.mul(tm).mul(vin));
+        }
+        tot
+    }
+
+    pub fn sigma_contact(p: [f64; 3], rho: f64, l: [f64; 3]) -> M2 {
+        let w = lorentz::photon_omega(rho, l);
+        let d0 = 0.25 / (w / 2.0).sin();
+        let mut tot = lorentz::frame(p).sc(C::new(-0.5, 0.0));
+        for a in 0..2 {
+            let slots: Vec<usize> = (0..5).filter(|&s| AX[s] == a).collect();
+            let (s, sp) = (slots[0], slots[1]);
+            let pl = [p[0] + l[0], p[1] + l[1], p[2] + l[2]];
+            let mut c = [0.0; 5];
+            let mut ord = [0u8; 5];
+            for t in 0..5 {
+                c[t] = if t < s || t > sp { p[AX[t]] } else { pl[AX[t]] };
+            }
+            c[s] = p[a] + 0.5 * l[a];
+            c[sp] = p[a] + 0.5 * l[a];
+            ord[s] = 1;
+            ord[sp] = 1;
+            tot = tot.add(prod(c, ord));
+        }
+        tot.sc(C::new(d0, 0.0))
+    }
+}
+
+fn half(v: [f64; 3]) -> [f64; 3] {
+    [0.5 * v[0], 0.5 * v[1], 0.5 * v[2]]
+}
+
+fn nrm(a: M2) -> f64 {
+    mn(a, M2::ZERO)
+}
+
+#[test]
+fn t9_loop_matches_lorentz_pointwise() {
+    let fl = frame_list();
+    let z = (-0.3f64).exp();
+    let mut worst: f64 = 0.0;
+    for (l, q) in ks().into_iter().zip(qs()).take(10) {
+        let p = half(q);
+        for cl in [Closing::Inside, Closing::Outside] {
+            let mine = sigma_loop_l(&fl, z, p, 1.0, cl, l).add(sigma_contact_l(&fl, p, 1.0, l));
+            let refv = reference::sigma_loop(z, p, 1.0, cl, l).add(reference::sigma_contact(p, 1.0, l));
+            let d = mn(mine, refv);
+            worst = worst.max(d);
+            assert!(d < 1e-12, "{cl:?} differs by {d} (size {})", nrm(refv));
+        }
+    }
+    println!("T9 max |sigma_l - lorentz| over 10 points, both closings: {worst:.3e}");
+}
+
+#[test]
+fn t10_ward_frame_resolved() {
+    let c = [0.3, -1.1, 0.7, 2.0];
+    for list in [frame_list(), beat_list()] {
+        let (mut ok, mut bad): (f64, f64) = (0.0, f64::INFINITY);
+        for (k, q) in ks().into_iter().zip(qs()) {
+            ok = ok.max(ward_residual_frames(&list, q, k, c));
+            bad = bad.min(ward_residual_frames_opt(&list, q, k, c, true));
+        }
+        println!("T10 blocks {}: residual {ok:.3e}, opposite time-link sign (smallest over points) {bad:.3e}", list.len() / 5);
+        assert!(ok <= 1e-12);
+        assert!(bad > 1e-2);
+    }
+}
+
+#[test]
+fn t11_closings_agree() {
+    let z = (-3.0f64 * 0.07).exp();
+    for (name, list) in [("frame", frame_list()), ("beat", beat_list()), ("beat_rev", beat_rev_list())] {
+        let mut worst: f64 = 0.0;
+        for (l, q) in ks().into_iter().zip(qs()).take(10) {
+            let p = half(q);
+            let i = sigma_loop_l(&list, z, p, 1.0, Closing::Inside, l);
+            let o = sigma_loop_l(&list, z, p, 1.0, Closing::Outside, l);
+            let d = mn(i, o);
+            worst = worst.max(d / (1.0 + nrm(i)));
+        }
+        println!("T11 {name}: max relative |inside - outside| = {worst:.3e}");
+        assert!(worst < 1e-10);
+    }
+}
+
+#[test]
+fn t12_reversal_identity() {
+    let (f, r) = (beat_list(), beat_rev_list());
+    let mut worst: f64 = 0.0;
+    for k in ks() {
+        let nk = [-k[0], -k[1], -k[2]];
+        let d = mn(walk_matrix(&r, k), walk_matrix(&f, nk).adj());
+        worst = worst.max(d);
+        assert!((omega_of(walk_matrix(&r, k)) - omega_of(walk_matrix(&f, nk))).abs() < 1e-13);
+    }
+    println!("T12 max |Rv(k) - P(-k)^-1| over 20 k: {worst:.3e}");
+    assert!(worst < 1e-13);
+}
+
+#[test]
+fn t13_reversal_covariance_printed() {
+    let z = (-3.0f64 * 0.07).exp();
+    let broken = broken_reversal_list();
+    let mut finite = true;
+    for (i, (l, q)) in ks().into_iter().zip(qs()).enumerate() {
+        let p = half(q);
+        let (a, b, m) = reversal_covariance_candidates(z, p, 1.0, l);
+        let res = reversal_covariance_residual(z, p, 1.0, l);
+        let p6 = reversal_covariance_residual_for(&broken, z, p, 1.0, l);
+        println!("T13 point {i:2}: A {a:.3e}  B {b:.3e}  mirror {m:.3e}  G8 (min A,B) {res:.3e}  P6 {p6:.3e}");
+        finite &= res.is_finite() && p6.is_finite() && m.is_finite();
+    }
+    assert!(finite);
+}
+
+#[test]
+fn t14_plants_change_the_integrand() {
+    let z = (-3.0f64 * 0.07).exp();
+    let b = beat_list();
+    let (mut m1, mut m4, mut m5) = (f64::INFINITY, f64::INFINITY, f64::INFINITY);
+    for (l, q) in ks().into_iter().zip(qs()).take(10) {
+        let p = half(q);
+        let base = sigma_total_l_opt(&b, z, p, 1.0, Closing::Inside, l, &PlantOpts::default());
+        let d1 = nrm(base.sub(sigma_total_l_opt(&b, z, p, 1.0, Closing::Inside, l, &PlantOpts { no_contact: true, ..PlantOpts::default() })));
+        let d4 = nrm(base.sub(sigma_total_l_opt(&b, z, p, 1.0, Closing::Inside, l, &PlantOpts { swap_closing: true, ..PlantOpts::default() })));
+        let d5 = nrm(base.sub(sigma_total_l_opt(&b, z, p, 1.0, Closing::Inside, l, &PlantOpts { drop_dn: true, ..PlantOpts::default() })));
+        println!("T14 P1 {d1:.3e}  P4 {d4:.3e}  P5 {d5:.3e}");
+        m1 = m1.min(d1);
+        m4 = m4.min(d4);
+        m5 = m5.min(d5);
+    }
+    println!("T14 smallest change: P1 {m1:.3e}  P4 {m4:.3e}  P5 {m5:.3e}");
+    assert!(m1 > 1e-6 && m4 > 1e-6 && m5 > 1e-6);
+}
+
+#[test]
+fn t15_aliased_surface() {
+    let b = beat_list();
+    let s3 = 1.0 / 3.0f64.sqrt();
+    let z = (-3.0f64 * 0.05).exp();
+    for dir in [[1.0, 0.0, 0.0], [s3, s3, s3]] {
+        let at = |r: f64| [r * dir[0], r * dir[1], r * dir[2]];
+        let sig = |r: f64| nrm(sigma_loop_l(&b, z, [0.0; 3], 1.0, Closing::Inside, at(r)));
+        let mut prev: Option<(f64, f64)> = None;
+        for i in 0..=40 {
+            let r = std::f64::consts::PI * i as f64 / 40.0;
+            let ph = aliased_phase(&b, at(r));
+            println!("T15 dir {dir:?} |l| {r:.4} phase {ph:+.5}");
+            if let Some((r0, p0)) = prev {
+                if p0 * ph < 0.0 && p0.abs() < 1.0 && ph.abs() < 1.0 {
+                    let (mut lo, mut hi, mut flo) = (r0, r, p0);
+                    for _ in 0..40 {
+                        let mid = 0.5 * (lo + hi);
+                        let fm = aliased_phase(&b, at(mid));
+                        if fm * flo > 0.0 {
+                            lo = mid;
+                            flo = fm;
+                        } else {
+                            hi = mid;
+                        }
+                    }
+                    let rc = 0.5 * (lo + hi);
+                    println!("T15 dir {dir:?} sign change at |l| = {rc:.6}: |sigma_loop_l| there {:.4e}, at |l|+0.05 {:.4e}", sig(rc), sig(rc + 0.05));
+                }
+            }
+            prev = Some((r, ph));
+        }
+    }
+}

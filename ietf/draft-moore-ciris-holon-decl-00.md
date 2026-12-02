@@ -92,8 +92,8 @@ explicit, what stays latent, which boundaries are refined, which
 errors are tolerated, and which outcomes are called equivalent.  Its
 charter (`engine/MISSION.md` in the repository) sets one line for all
 of that: the identity, the approximations and the governing boundaries
-of a holon remain auditable by everyone they affect.  This document is
-the means.  It exists so that:
+of a holon remain auditable by everyone they affect.  This document
+serves that line.  It exists so that:
 
 * an approximation, a residual, a chosen grain and a failure are
   inspectable outputs and not implementation secrets;
@@ -130,8 +130,9 @@ transport; those belong to the documents that define them
 ({{related}}).  A numerical claim is not complete because a member
 for it exists: it needs an executable realisation and a certificate.
 The charter's test for the whole is that certificates transfer to
-measured reality; a declaration records which of its claims have met
-that test and which have not ({{status}}).
+measured reality.  A declaration states how each claim is known
+({{status}}); it does not show that transfer, and the compiler does
+not check it.
 
 ## Scope {#scope}
 
@@ -146,7 +147,7 @@ transparency mechanism; a claim is carried by the signed row of
 
 The format identifier is the string `ciris/holon-decl/0`.  Version 0
 is NOT frozen.  The member list will change.  Nothing is signed, and no
-signed row exists.  Implementers SHOULD NOT pin to this version.
+signed row exists.  Nothing should pin to this version.
 
 ## Conventions and Definitions {#terms}
 
@@ -622,7 +623,8 @@ blob:
   `price_contradicts_standing`, `check_unbacked`,
   `function_not_computed`, `plants_miscounted`, `price_missing`,
   `price_unbound`, `budget_outside_window`, `tier_window_unstated`,
-  `bound_negative`, `self_cited`, `source_not_record`.
+  `bound_negative`, `self_cited`, `source_not_record`,
+  `specification_unbacked`.
 
 set:
 : the declarations it names: `id_duplicate`, `below_unresolved`,
@@ -744,7 +746,7 @@ below may not be cited.  `expect` is `holds`, `pending`, or the exact
 set of reason tokens the declarations give between them.
 `holonc.py --vectors` runs them and fails if any reason in the
 vocabulary is expected by no vector, or if fewer than three vectors
-carry more than one fault.  There are 112 vectors.  A second
+carry more than one fault.  There are 111 vectors.  A second
 implementation is conformant to version 0 when it gives the same
 answers on these vectors.
 
@@ -874,7 +876,7 @@ anything the Constitution does: a claim is signed by whoever asserts
 it, under their own key.  The Constitution states nothing about what a
 declaration is about and makes no claim for or against any result
 declared here; a claim row says that a signer ran these checks over
-these digests, and no more.  The project's RATCHET harness holds no
+these digests, and no more.  RATCHET, a sibling project, holds no
 declaration and consumes none; it pins the declaring repository by
 commit and will not cite version 0 as a standard while it is unfrozen.
 
@@ -1057,13 +1059,13 @@ writing, as described in {{RFC7942}}.  Listing an implementation here
 does not imply endorsement.
 
 Version 0 is not frozen.  Nothing is signed, and no signed row exists.
-Implementers SHOULD NOT pin to it.
+Nothing should pin to it.
 
 CIRISHolon reference compiler:
 : `standard/tools/holonc.py` in CIRISAI/CIRISHolon, CIRIS L3C.  It
   implements the two phases and the checks of {{checks}}, generates
   `standard/HOLONS.md` and `standard/rows/claims.json`, and runs the
-  known answers of {{vectors}}: 112 test vectors under
+  known answers of {{vectors}}: 111 test vectors under
   `standard/vectors/`.  As of 2026-12-02 the register it checks
   declares 66 holons: 52 hold, 14 are pending and none fails.  The
   CIRIS Constitution has vendored the schema, the vocabulary, the
@@ -1071,7 +1073,7 @@ CIRISHolon reference compiler:
   they are byte-identical to the declaring repository's as of this
   date; this document differs.
 
-No second, independent implementation exists.  The schema in {{cddl}}
+The author knows of no second implementation.  The schema in {{cddl}}
 and the compiler's phase A have never been checked against each other by
 a CDDL tool.
 
@@ -1112,8 +1114,8 @@ that holds today fails when one it stands on is corrected
 ## Holons as Information Hazards {#hazard}
 
 A declaration that holds is a more useful artefact than a description:
-it names an executable realisation, the regime in which it is valid,
-and the bound within which each view can be trusted.  Where the thing
+it names an executable realisation, the regime it is stated for, and
+the bound claimed for each view.  Where the thing
 modelled is dangerous, that is a hazard, and the hazard is not confined
 to one phase.  Writing the declaration, reading it, holding the blobs
 it cites and running the engine it names are distinct acts with
@@ -1188,8 +1190,8 @@ The limits are those of any digest:
 
 **How far this reaches today.**  Under the carrier cited in
 {{related}}, at the revision cited, a `holon:claim` row is placed at
-federation scope only, and its signer cites only blobs it holds for
-that scope ({{governed}}).  At that scope a claim and its blobs are
+federation scope only, and its signer cites only blobs it holds, and
+is able to serve, for that scope ({{governed}}).  At that scope a claim and its blobs are
 answerable by: the signer's own recantation, supersession or
 withdrawal; another signer's contrary claim, which never voids the
 first, each reader's trust set deciding between them; a takedown by
@@ -1211,9 +1213,9 @@ same.  Closing that difference is a change to the carrier's placement
 rule for this family; it is not made by this document and is not made
 at the revision cited.
 
-Implementers SHOULD treat declarations, and the blobs they cite, as
+Implementers should treat declarations, and the blobs they cite, as
 content subject to whatever moderation applies to the other content
-they carry, and SHOULD NOT build a path by which a model reaches a
+they carry, and should not build a path by which a model reaches a
 reader without passing it.
 
 The limit is the one stated throughout: the compiler does not judge
@@ -1412,6 +1414,8 @@ changes made in answer to the third review itself, and the changes of
 # Acknowledgments
 {:numbered="false"}
 
-The governance reading of {{governed}} is that of the maintainers of the
-CIRIS Constitution and the CIRIS kernel, as relayed.  The three
+The governance reading of {{governed}} is a first reading by those who
+maintain the CIRIS Constitution and the CIRIS kernel, as relayed.  It
+is not an endorsement of this document or of anything declared with
+it.  The three
 adversarial reviews of 2026-11-23 shaped the tier and price rules.

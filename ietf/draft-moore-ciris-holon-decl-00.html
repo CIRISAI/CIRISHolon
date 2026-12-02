@@ -1522,8 +1522,8 @@ explicit, what stays latent, which boundaries are refined, which
 errors are tolerated, and which outcomes are called equivalent.  Its
 charter (<code>engine/MISSION.md</code> in the repository) sets one line for all
 of that: the identity, the approximations and the governing boundaries
-of a holon remain auditable by everyone they affect.  This document is
-the means.  It exists so that:<a href="#section-1.1-1" class="pilcrow">¶</a></p>
+of a holon remain auditable by everyone they affect.  This document
+serves that line.  It exists so that:<a href="#section-1.1-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-1.1-2.1">
             <p id="section-1.1-2.1.1">an approximation, a residual, a chosen grain and a failure are
@@ -1567,8 +1567,9 @@ transport; those belong to the documents that define them
 (<a href="#related" class="auto internal xref">Section 11</a>).  A numerical claim is not complete because a member
 for it exists: it needs an executable realisation and a certificate.
 The charter's test for the whole is that certificates transfer to
-measured reality; a declaration records which of its claims have met
-that test and which have not (<a href="#status" class="auto internal xref">Section 4.1</a>).<a href="#section-1.1-4" class="pilcrow">¶</a></p>
+measured reality.  A declaration states how each claim is known
+(<a href="#status" class="auto internal xref">Section 4.1</a>); it does not show that transfer, and the compiler does
+not check it.<a href="#section-1.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="scope">
@@ -1586,7 +1587,7 @@ transparency mechanism; a claim is carried by the signed row of
 <span>[<a href="#I-D.moore-scitt-ciris-ceg" class="cite xref">I-D.moore-scitt-ciris-ceg</a>]</span> (<a href="#related" class="auto internal xref">Section 11</a>).<a href="#section-1.2-1" class="pilcrow">¶</a></p>
 <p id="section-1.2-2">The format identifier is the string <code>ciris/holon-decl/0</code>.  Version 0
 is NOT frozen.  The member list will change.  Nothing is signed, and no
-signed row exists.  Implementers <span class="bcp14">SHOULD NOT</span> pin to this version.<a href="#section-1.2-2" class="pilcrow">¶</a></p>
+signed row exists.  Nothing should pin to this version.<a href="#section-1.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="terms">
@@ -2702,7 +2703,8 @@ a party must hold to run its check (the kernel maintainers' split):<a href="#sec
 <code>price_contradicts_standing</code>, <code>check_unbacked</code>,
 <code>function_not_computed</code>, <code>plants_miscounted</code>, <code>price_missing</code>,
 <code>price_unbound</code>, <code>budget_outside_window</code>, <code>tier_window_unstated</code>,
-<code>bound_negative</code>, <code>self_cited</code>, <code>source_not_record</code>.<a href="#section-5-12.2.1" class="pilcrow">¶</a></p>
+<code>bound_negative</code>, <code>self_cited</code>, <code>source_not_record</code>,
+<code>specification_unbacked</code>.<a href="#section-5-12.2.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
 <dt id="section-5-12.3">set:</dt>
@@ -2859,7 +2861,7 @@ below may not be cited.  <code>expect</code> is <code>holds</code>, <code>pendin
 set of reason tokens the declarations give between them.
 <code>holonc.py --vectors</code> runs them and fails if any reason in the
 vocabulary is expected by no vector, or if fewer than three vectors
-carry more than one fault.  There are 112 vectors.  A second
+carry more than one fault.  There are 111 vectors.  A second
 implementation is conformant to version 0 when it gives the same
 answers on these vectors.<a href="#section-7-1" class="pilcrow">¶</a></p>
 <p id="section-7-2">The fixtures under <code>standard/vectors/fixture/</code> stand in for evidence, a
@@ -3042,7 +3044,7 @@ anything the Constitution does: a claim is signed by whoever asserts
 it, under their own key.  The Constitution states nothing about what a
 declaration is about and makes no claim for or against any result
 declared here; a claim row says that a signer ran these checks over
-these digests, and no more.  The project's RATCHET harness holds no
+these digests, and no more.  RATCHET, a sibling project, holds no
 declaration and consumes none; it pins the declaring repository by
 commit and will not cite version 0 as a standard while it is unfrozen.<a href="#section-9-13" class="pilcrow">¶</a></p>
 </section>
@@ -3328,14 +3330,14 @@ together with the reference to <span>[<a href="#RFC7942" class="cite xref">RFC79
 writing, as described in <span>[<a href="#RFC7942" class="cite xref">RFC7942</a>]</span>.  Listing an implementation here
 does not imply endorsement.<a href="#section-13-2" class="pilcrow">¶</a></p>
 <p id="section-13-3">Version 0 is not frozen.  Nothing is signed, and no signed row exists.
-Implementers <span class="bcp14">SHOULD NOT</span> pin to it.<a href="#section-13-3" class="pilcrow">¶</a></p>
+Nothing should pin to it.<a href="#section-13-3" class="pilcrow">¶</a></p>
 <span class="break"></span><dl class="dlParallel" id="section-13-4">
         <dt id="section-13-4.1">CIRISHolon reference compiler:</dt>
         <dd style="margin-left: 1.5em" id="section-13-4.2">
           <p id="section-13-4.2.1"><code>standard/tools/holonc.py</code> in CIRISAI/CIRISHolon, CIRIS L3C.  It
 implements the two phases and the checks of <a href="#checks" class="auto internal xref">Section 5</a>, generates
 <code>standard/HOLONS.md</code> and <code>standard/rows/claims.json</code>, and runs the
-known answers of <a href="#vectors" class="auto internal xref">Section 7</a>: 112 test vectors under
+known answers of <a href="#vectors" class="auto internal xref">Section 7</a>: 111 test vectors under
 <code>standard/vectors/</code>.  As of 2026-12-02 the register it checks
 declares 66 holons: 52 hold, 14 are pending and none fails.  The
 CIRIS Constitution has vendored the schema, the vocabulary, the
@@ -3345,7 +3347,7 @@ date; this document differs.<a href="#section-13-4.2.1" class="pilcrow">¶</a></
 </dd>
       <dd class="break"></dd>
 </dl>
-<p id="section-13-5">No second, independent implementation exists.  The schema in <a href="#cddl" class="auto internal xref">Appendix A</a>
+<p id="section-13-5">The author knows of no second implementation.  The schema in <a href="#cddl" class="auto internal xref">Appendix A</a>
 and the compiler's phase A have never been checked against each other by
 a CDDL tool.<a href="#section-13-5" class="pilcrow">¶</a></p>
 </section>
@@ -3388,8 +3390,8 @@ that holds today fails when one it stands on is corrected
 <a href="#section-14.1" class="section-number selfRef">14.1. </a><a href="#name-holons-as-information-hazar" class="section-name selfRef">Holons as Information Hazards</a>
         </h3>
 <p id="section-14.1-1">A declaration that holds is a more useful artefact than a description:
-it names an executable realisation, the regime in which it is valid,
-and the bound within which each view can be trusted.  Where the thing
+it names an executable realisation, the regime it is stated for, and
+the bound claimed for each view.  Where the thing
 modelled is dangerous, that is a hazard, and the hazard is not confined
 to one phase.  Writing the declaration, reading it, holding the blobs
 it cites and running the engine it names are distinct acts with
@@ -3488,8 +3490,8 @@ for it is not defined here.<a href="#section-14.1-8.5.1" class="pilcrow">¶</a><
         </ul>
 <p id="section-14.1-9"><strong>How far this reaches today.</strong>  Under the carrier cited in
 <a href="#related" class="auto internal xref">Section 11</a>, at the revision cited, a <code>holon:claim</code> row is placed at
-federation scope only, and its signer cites only blobs it holds for
-that scope (<a href="#governed" class="auto internal xref">Section 9</a>).  At that scope a claim and its blobs are
+federation scope only, and its signer cites only blobs it holds, and
+is able to serve, for that scope (<a href="#governed" class="auto internal xref">Section 9</a>).  At that scope a claim and its blobs are
 answerable by: the signer's own recantation, supersession or
 withdrawal; another signer's contrary claim, which never voids the
 first, each reader's trust set deciding between them; a takedown by
@@ -3509,9 +3511,9 @@ for a holon is thus narrower than the path for other content, not the
 same.  Closing that difference is a change to the carrier's placement
 rule for this family; it is not made by this document and is not made
 at the revision cited.<a href="#section-14.1-10" class="pilcrow">¶</a></p>
-<p id="section-14.1-11">Implementers <span class="bcp14">SHOULD</span> treat declarations, and the blobs they cite, as
+<p id="section-14.1-11">Implementers should treat declarations, and the blobs they cite, as
 content subject to whatever moderation applies to the other content
-they carry, and <span class="bcp14">SHOULD NOT</span> build a path by which a model reaches a
+they carry, and should not build a path by which a model reaches a
 reader without passing it.<a href="#section-14.1-11" class="pilcrow">¶</a></p>
 <p id="section-14.1-12">The limit is the one stated throughout: the compiler does not judge
 what a holon is of.  <code>holds</code> says nothing about whether a holon is safe
@@ -3782,8 +3784,10 @@ changes made in answer to the third review itself, and the changes of
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-C-1">The governance reading of <a href="#governed" class="auto internal xref">Section 9</a> is that of the maintainers of the
-CIRIS Constitution and the CIRIS kernel, as relayed.  The three
+<p id="appendix-C-1">The governance reading of <a href="#governed" class="auto internal xref">Section 9</a> is a first reading by those who
+maintain the CIRIS Constitution and the CIRIS kernel, as relayed.  It
+is not an endorsement of this document or of anything declared with
+it.  The three
 adversarial reviews of 2026-11-23 shaped the tier and price rules.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 </section>
 </div>

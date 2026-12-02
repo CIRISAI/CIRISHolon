@@ -10,8 +10,8 @@ Arithmetic only, on instruments that exist (each still staked first): 105 (the c
 86 (the excess with the damping off), 39 and 24 (the walk at `K = 261` and at `n_M = 256`), 72 and 83 (the joining
 relation with `v` and the neutrino's coupling as inputs), 78 and 84 (the matter table on one content; the partner
 window with no input from the matter epoch), 56 and 93 (the horizon ratio and every prediction with inputs drawn
-from their uncertainties), 68 (the critics' arithmetic in one record). Sources to open, no run: 62, 64, 65, 69, 89,
-97, and the credits of 90 and 94.
+from their uncertainties), 68 (the critics' arithmetic in one record). Sources to open, no run: 69, 89, 97, and
+the credits of 90 and 94.
 
 ### The kernel and the engine
 
@@ -203,8 +203,10 @@ from their uncertainties), 68 (the critics' arithmetic in one record). Sources t
 - **56. The horizon result with its uncertainty.** J1 reads `1.929`, `3.6 %` inside the edge of its band. Deliverable:
   with every input drawn from its published uncertainty, the fraction of draws in `[1/2, 2]` and the distribution of
   `N_pred / N_meas`; input list, sampler and outcome readings staked first.
-- **58. The neutrino bound under the frame.** The `64.2` meV bound assumes the standard cosmology. Does the frame
-  change the growth of structure enough to move the bound? Deliverable: the frame's perturbations computed.
+- **58. The neutrino bound under the frame.** The frame's sum is `60.6` to `62.1` meV. The bounds assume the standard
+  cosmology: `64.2` meV (DESI DR2 with the CMB, arXiv:2503.14738) and, later, `59.2` meV with the CMB and `65.4` meV
+  with DES-Dovekie added (arXiv:2607.27410). Deliverable: the frame's perturbations computed, and the bound the
+  prediction is read against stated with its reason.
 - **59. One joint scan.** Is there one point that meets the couplings, the spectrum, the wall and the joining relation
   together, and what does J1 read there? Deliverable: the threshold and the boundary at the same point, in one row.
   Records so far: at tan beta 48.9 the join gives `r = 1.6000` with the engine's tau Yukawa `0.5673` and `2.2898`
@@ -308,16 +310,13 @@ from their uncertainties), 68 (the critics' arithmetic in one record). Sources t
   certified argmax, the sector prune, the half-split step and the GPU kernel; still to read are the two
   hypergraph-state papers' tables, Heinrich-Gross, and the rest of 2406.16673. Deliverable: the entry and the note.
   Records so far: `conformance/qasm/QVM_BENCH2_PREREG_DRAFT.md`.
-- **62. The current proton limit.** The record uses Super-Kamiokande's `2.4e34` yr (arXiv:2010.16098); a newer
-  `3.4e34` yr is reported from a 2025 institute report and is not opened. Matter on the unified wall has median
-  `2.26e34` and `2.92e34` yr under the two counting rules. Deliverable: the current limit opened and C4 re-read
-  against it.
-- **64. Every input with its source.** Deliverable: each input opened in its primary table (CODATA; NuFIT 6.0) with
-  table, value, uncertainty and date, and the runs repeated if a digit moves.
-- **65. Dark energy, kept current.** The frame says `w = -1`; DESI's second release (arXiv:2607.27410, read from a
-  search summary) prefers an evolving `w` at `2.7` sigma with the CMB and `3.2` sigma with supernovae.
-  Deliverable: the paper opened, and the number at which the frame counts as ruled out written down before the next
-  release.
+- **64. Every input with its source.** The inputs are opened in `conformance/sources/SOURCES1.md` (CODATA 2022, PDG
+  2026, NuFIT 6.0 and 6.1, Planck 2018). Deliverable: the lightest neutrino, the mass sum and FRAME-JOIN-1 repeated on
+  NuFIT 6.1's splittings (`7.537e-5`, `2.511e-3` eV^2), and the tau mass on PDG 2026's `1776.93` MeV.
+- **65. Dark energy, kept current.** The frame says `w = -1`. DESI's second release prefers a changing dark energy at
+  `2.7` sigma with the CMB and `3.0` to `3.5` sigma with each supernova sample (arXiv:2607.27410;
+  `conformance/sources/SOURCES1.md`). Deliverable: the number at which the frame counts as ruled out, written down
+  before the next release.
 - **68. The critics' arithmetic, recomputed.** Deliverable: the SU(3) meson (`3.8648`; with the SU(2) ratio `0.96351`,
   `3.7238`), GROUP-1's count (30 compact simple Lie algebras of rank at most 8, 29 with a representation of
   dimension 2 to 32; E7 none below 56, E8 none below 248), the cell length (`l = 2 sqrt(k)` with `k = 2.63` to
@@ -377,3 +376,4 @@ from their uncertainties), 68 (the critics' arithmetic in one record). Sources t
 | 82 | The read among a frame's three axis steps | `conformance/omega/FRAME_THIRDS1_RESULTS.md`, `KERNEL_READ2_RESULTS.md`, `BEAT_CYCLE1_RESULTS.md`, `COLOUR1_RESULTS.md`; the placement rule is campaigns 90 and 107 |
 | 85 | The offset between sectors as the adjoint | `conformance/omega/FRAME_DERIVE1_RESULTS.md` |
 | 96 | One symmetric step, three debts | `conformance/omega/BEAT_CYCLE1_RESULTS.md`; the speed is campaign 79 |
+| 62 | The current proton limit | `conformance/sources/SOURCES1.md` |

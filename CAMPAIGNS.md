@@ -882,11 +882,16 @@ the loose band, the missing kinetic equations and the absence of replication: ca
   steps". The record shows it on 12 cells of the two-sector model. One critic gives a
   counterexample of a Hadamard step with dephasing. **Owed:** the class of systems for which the
   identity is a theorem, stated and proved or bounded; the counterexample run.
-- **68. Arithmetic the critics could not reproduce.** The SU(3) meson value against its formula
-  (a critic gets `3.8647` and `3.7268` where the record has `3.722`); the count of groups
-  searched in GROUP-1 against the sum of its families; the cell-length formula as printed
-  against the per-cone and total entropies. **Owed:** each recomputed, and the page's formula
-  or the number corrected with a dated amendment.
+- **68. Arithmetic the critics could not reproduce: done.** (a) The SU(3) meson: the formula
+  gives `3.8648` and, with the SU(2) ratio `0.96351`, `3.7238`; the stake file already records
+  the slip (`3.8596`, `3.722`), and the pages now carry the corrected centre. (b) GROUP-1's
+  "30 compact simple groups of rank at most 8": the classification has 31, and the one left
+  out is E8, whose smallest representation is 248, above the search's ceiling of 32; the
+  wording now says so. (c) The cell length: `l = 2 sqrt(k)` uses the species-counted total
+  `k = 2.63` to `3.45` (`3.25` to `3.71`), not the walk's single band `0.4343`; the page now
+  prints the mapping. Also recomputed and found right: `kappa alpha/pi` at `alpha = 1/105`, the
+  joining constant over `n*`, the `v = 246` plant, `3 / N^2` in metres, the horizon in
+  light-years and the Hubble radius.
 - **69. The Lorentz bound, coefficient by coefficient.** The range `1.2e-11` to `3e-20` spans
   bounds on different coefficients. **Owed:** the coefficient the walk's `kappa alpha/pi`
   maps to, and that coefficient's own bound.

@@ -14,6 +14,7 @@ its open questions are listed before its results.
 | **[Explore it live](https://cirisai.github.io/CIRISHolon/ladder/)** | A simulation in the browser, from one cell to the edge of the universe. Nothing to install. |
 | **[For scientists](https://cirisai.github.io/CIRISHolon/ladder/scientists.html)** | Three layers, firmest first: what is exact or reproduced, what is new and quick to check, the proposal and its open questions; every record and its code. |
 | **[The predictions](https://cirisai.github.io/CIRISHolon/ladder/predictions.html)** | Fifteen predictions, who can check each, and its number. |
+| **[For the spiritual](https://cirisai.github.io/CIRISHolon/ladder/spiritual.html)** | What the frame says and leaves alone, the old words it shares, and the lead's own belief. |
 | **[All live pages](https://cirisai.github.io/CIRISHolon/)** | The workbench, the atom viewers, the water cube, the unified stage. |
 
 Drafted and checked by Claude Fable 5.2, along with other models. Directed by Eric Moore.

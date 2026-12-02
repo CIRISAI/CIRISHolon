@@ -936,3 +936,27 @@ light-or-neutral; only the two together do.
 *What would end it:* a rule for which particle sits at which placement that fails to give the
 hypercharges of one generation; the thirds failing in the three-axis walk of the kernel, where
 the axis steps are the real ones; or a fourth axis step with no fourth of a charge.
+
+## The steelman's layers, after the words and the thirds (2026-12-02)
+
+*Places FRAME-WORDS-1 and FRAME-THIRDS-1 in "The steelman in three layers" above.*
+
+**Layer 2 gains two identities of the walk, each staked first and checkable in an afternoon.**
+- The excess between two sectors is one constant times the difference of their mean read
+  offsets: `1.99960`, `2.99806` and `1.49902` for offsets two, three and one and a half.
+- A read placed after 0, 1, 2 or 3 of a frame's three steps leaves `0`, `0.33336`, `0.66670`
+  and `1.00000` of the full excess; with two steps the interior placement gives `0.50003`.
+- A sector that is never read is off that line: its excess per decay does not fall with the
+  frame count.
+*Ends it:* a rerun of either example that disagrees, or a published prior statement, which
+would make it a convergent finding.
+
+**Layer 3 gains one reading and its enders.** Charge is where in the frame a thing is read;
+matter and antimatter are the two ends; light is the unread path. *Ends it:* a placement rule
+that fails to give one generation's hypercharges, or the thirds failing in the kernel's
+three-axis walk.
+
+**What no layer says.** That the world is a device, or a likeness of another world. The read is
+a meeting between things, the record is kept at the world's own edge, and the engine is the
+project's instrument (`PHILOLOGY_BACKPASS.md`). What a person believes about the meaning of the
+whole is outside all three layers, and the record does not rest on it.

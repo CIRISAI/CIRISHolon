@@ -1189,7 +1189,7 @@ impl Scene for SolarSystem {
             conic(&mut m, [0.0; 3], &o, au, 360, w, rgba(PAPER, 0.2));
         }
         // the belts: each body is where the integration has it
-        let belt = |m: &mut Vec<Instance>, swarm: &solar::Swarm, r: f64, c: [u8; 3], a: f64| {
+        let belt = |m: &mut Vec<Instance>, swarm: &sim::nbody::Swarm, r: f64, c: [u8; 3], a: f64| {
             if a <= 0.004 {
                 return;
             }
@@ -1899,7 +1899,10 @@ impl CosmicWeb {
     /// The particles of level `k` as the clock has them, in the unit: each place and its density.
     pub fn level(&mut self, k: usize) -> Vec<(V3, f64)> {
         let web = self.boxes[k].get_or_insert_with(|| zel::Web::new(0x5745_4230 + k as u64, WEB_DRAWN));
-        web.drawn.iter().map(|&x| web.at(x, self.d, WEB_AMP)).map(|(p, rho)| (mulk(p, WEB_REACH[k]), rho)).collect()
+        // the outermost level ends at the horizon: a particle its flow has carried past the edge
+        // of what can be seen is not drawn
+        let edge = if k == 2 { 1.0 } else { f64::MAX };
+        web.drawn.iter().map(|&x| web.at(x, self.d, WEB_AMP)).filter(|(p, _)| norm(*p) <= edge).map(|(p, rho)| (mulk(p, WEB_REACH[k]), rho)).collect()
     }
 }
 
@@ -1953,6 +1956,7 @@ impl Scene for CosmicWeb {
     }
     fn tiles(&mut self, z: f64, _clock: f64, _alpha: f64) -> Vec<Tile> {
         self.drawn = true;
+        let zin = z;
         let (p, z) = (px(z, 24), z + VIEW_DECADES);
         let mut out = Vec::with_capacity(4);
         let fades = [1.0 - smooth(25.0, 25.6, z), smooth(24.7, 25.2, z) * (1.0 - smooth(26.0, 26.5, z)), smooth(25.7, 26.2, z)];
@@ -1962,7 +1966,10 @@ impl Scene for CosmicWeb {
             }
             let places = self.level(k);
             let mut m = Vec::with_capacity(2 * places.len());
-            for (at, rho) in places {
+            // under the horizon (z above the web's own span) the web is drawn as an underlay in two
+            // passes: half the particles, so that the marks stay near the web's own
+            let thin = if zin > WEB_TOP { 2 } else { 1 };
+            for (at, rho) in places.into_iter().step_by(thin) {
                 // dense where the flow has piled up: warm and bright; thin: cool and faint
                 let t = ((rho.ln() + 0.6) / 3.0).clamp(0.0, 1.0);
                 let c = mix_rgb([150, 172, 208], [250, 214, 160], t);
@@ -2146,10 +2153,15 @@ mod tests {
             let (lo, hi) = (e.a * (1.0 - e.e) * 0.995, e.a * (1.0 + e.e) * 1.005);
             let r = norm(o) / (AU_M / 1e11);
             assert!(r > lo && r < hi, "{}: {r} outside {lo} .. {hi}", PLANETS[i].name);
-            assert!(o[2].abs() <= norm(o) * (e.i * DEG).sin() * 1.001 + 1e-9, "{}", PLANETS[i].name);
+            // the Earth also swings about its centre of mass with the Moon: 384,400 km x the
+            // Moon's share of the pair's mass (1/82.3) is 4,671 km, 3.12e-5 of its distance from
+            // the Sun, of which the Moon's 5.145 degree tilt puts 0.0897 out of the ecliptic
+            let wobble = if i == 2 { 3.12e-5 * 0.0897 } else { 0.0 };
+            assert!(o[2].abs() <= norm(o) * ((e.i * DEG).sin().abs() * 1.001 + wobble) + 1e-9, "{}: {} of its distance out of the ecliptic", PLANETS[i].name, o[2].abs() / norm(o));
             // its orbit is an ellipse with a vertex on the planet itself
             let near = sun_t.marks.iter().filter(|m| norm(add(d3(m.pos), mulk(o, -1.0))) < 1e-5 * norm(o)).count();
-            assert!(near >= 1, "{} has no orbit through it", PLANETS[i].name);
+            let least = sun_t.marks.iter().map(|m| norm(add(d3(m.pos), mulk(o, -1.0)))).fold(f64::MAX, f64::min) / norm(o);
+            assert!(near >= 1, "{} has no orbit through it: nearest vertex {least} of its distance away", PLANETS[i].name);
             let _ = b;
         }
         // 360 chords to an orbit
@@ -2164,11 +2176,16 @@ mod tests {
         // and true where there is room: the Sun at zv = 9.6 is 6.957e-3 units
         let t = s.tiles(6.6, NOW, 1.0);
         assert!(close(reach_ball(find(&t, SUN_TILE)), 6.957e-3, 0.02));
-        // the Earth is opposite the Sun of the almanac, to a third of a degree
+        // the Earth is opposite the Sun of the almanac. The almanac's longitude is of the date and
+        // the integration's is of J2000: the equinox precesses 1.39697 degrees a century, so the
+        // almanac's is brought back by that. What is left is the almanac series' 0.01 degree, the
+        // Earth's swing about its centre of mass with the Moon (0.004) and the planets' short
+        // terms the mean elements leave out (a few hundredths): a tenth of a degree
         let d = days_j2000(NOW);
         let e = s.place(2);
-        let sep = (e[1].atan2(e[0]) - (sun(d).lambda + PI)).sin().asin() / DEG;
-        assert!(sep.abs() < 0.35, "{sep}");
+        let precessed = 1.396_97 * DEG * d / 36_525.0;
+        let sep = (e[1].atan2(e[0]) - (sun(d).lambda - precessed + PI)).sin().asin() / DEG;
+        assert!(sep.abs() < 0.1, "{sep}");
         // Jupiter's place today against the mean longitude of the catalogue: within its equation of centre (5.5 degrees)
         let j = s.place(4);
         let mean = (PLANETS[4].l0 + PLANETS[4].rate * d / 36_525.0) * DEG;
@@ -2230,7 +2247,9 @@ mod tests {
         let tilt = find(&top, MOON_ORBIT_TILE).marks.iter().map(|m| (m.pos[2] as f64 / 384.4).abs()).fold(0.0, f64::max);
         assert!(close(tilt, (MOON_INCL * DEG).sin(), 0.12), "{tilt}");
         let low = s.tiles(4.4, NOW, 1.0);
-        let tilt = find(&low, MOON_ORBIT_TILE).marks.iter().map(|m| (m.pos[2] as f64 / 384.4).abs()).fold(0.0, f64::max);
+        // the sine of the tilt is the height over the distance at the orbit's highest point (the
+        // orbit is an ellipse, so the height over the MEAN distance would carry its eccentricity)
+        let tilt = find(&low, MOON_ORBIT_TILE).marks.iter().map(|m| (m.pos[2] as f64).abs() / norm(d3(m.pos))).fold(0.0, f64::max);
         assert!(tilt > (18.0 * DEG).sin() && tilt < (29.0 * DEG).sin(), "against the equator the orbit tilts 18 to 29 degrees: {tilt}");
     }
 
@@ -2306,9 +2325,9 @@ mod tests {
     fn andromeda_virgo_and_the_horizon_are_at_their_distances() {
         let s = LocalGroup::new();
         // about the Sun (the origin is the Milky Way's centre): 2.5 million light years is 23.65 units of 1e21 m
-        let sun = [-sun_in_galaxy()[0] * 1e18 / 1e21 * -1.0, 0.0, 0.0];
-        let helio = |i: usize| add(s.member(i), mulk(sun, 1.0));
-        assert!(close(norm(helio(0)), 23.652, 2e-3), "{}", norm(helio(0)));
+        let sun = mulk(sun_in_galaxy(), 1e18 / 1e21);
+        let helio = |i: usize| add(s.member(i), mulk(sun, -1.0));
+        assert!(close(norm(helio(0)), 23.652, 1e-3), "{}", norm(helio(0)));
         // Andromeda and Triangulum are 14.8 degrees apart on the sky as seen from here
         let sep = dot(unit(helio(0)), unit(helio(1))).acos() / DEG;
         assert!((sep - 14.8).abs() < 0.5, "{sep}");

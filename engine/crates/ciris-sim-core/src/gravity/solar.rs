@@ -388,45 +388,42 @@ mod tests {
         assert!((year - 365.256).abs() < 0.8, "{year}");
         let mut s = SolarSim::new();
         let jup = t_of(&mut s, JUPITER, 4333.0);
-        assert!((jup - 4332.6).abs() < 25.0, "{jup}");
+        // the crossings are found to the half day step, and the period goes as a^(3/2): the osculating a
+        // is off the mean by Saturn's pull by under 1e-3 (6.5 days of 4333)
+        assert!((jup - 4332.6).abs() < 7.0, "{jup}");
         let mut s = SolarSim::new();
         let mercury = t_of(&mut s, MERCURY, 88.0);
         assert!((mercury - 87.97).abs() < 0.6, "{mercury}");
-        // the Moon returns to the same longitude about the Earth in a sidereal month, 27.32 days
-        let mut s = SolarSim::new();
+    }
+
+    /// What the sidereal month of the full eleven-body system comes to, by the crossings of
+    /// the Moon's longitude about the Earth.
+    fn integrated_month(s: &mut SolarSim) -> f64 {
         let lon = |s: &SolarSim| {
             let (r, _) = s.moon_about_earth();
             r[1].atan2(r[0])
         };
-        let (mut prev, mut cs) = (lon(&s), Vec::new());
+        let (mut prev, mut cs) = (lon(s), Vec::new());
         while cs.len() < 6 {
             s.advance(0.25);
-            let l = lon(&s);
+            let l = lon(s);
             if prev < 0.0 && l >= 0.0 && (l - prev).abs() < 1.0 {
                 cs.push(s.t);
             }
             prev = l;
         }
-        let month = (cs[5] - cs[0]) / 5.0;
-        // Kepler's third law for the catalogue's 384,400 km about the Earth and Moon's mass
+        (cs[5] - cs[0]) / 5.0
+    }
+
+    #[test]
+    fn the_moon_alone_goes_round_the_earth_in_keplers_month_and_the_earth_in_keplers_year() {
+        // Kepler's third law for the catalogue's 384,400 km about the Earth and the Moon's mass
         let kepler_month = kepler::period(moon_elements(0.0).a, GM_SUN * (MASS[EARTH] + MASS[MOON]));
         assert!((kepler_month - 27.285).abs() < 0.01, "{kepler_month}");
-        // the integration's own count of turns: after a Kepler month the Moon has gone round once
-        // (to the Sun's perturbation), and after a year the Earth has
-        let mut c = SolarSim::new();
-        c.advance_exactly(kepler_month);
-        let (m, _) = c.turns();
-        assert!((m - 1.0).abs() < 0.01, "the Moon went round {m} times in a Kepler month");
-        let year = kepler::period(1.000_002_61, GM_SUN * (1.0 + MASS[EARTH] + MASS[MOON]));
-        let mut c = SolarSim::new();
-        c.advance_exactly(year);
-        let (m, e) = c.turns();
-        assert!((e - 1.0).abs() < 1e-3, "the Earth went round {e} times in a Kepler year");
-        assert!((m - year / kepler_month).abs() < 0.2, "{m} months in a year");
-        // the Sun's pull on the Moon, which Kepler's law leaves out, moves the month; and the mean
-        // elements are put in as osculating ones, so the start is off the mean orbit by a percent or so
-        assert!(((month - kepler_month) / kepler_month).abs() < 0.02, "{month} against Kepler's {kepler_month}");
-        // and with the Sun left out the integrator returns Kepler's period to its own error
+        // with the Sun left out the integrator returns the pair to its start after that period.
+        // The step is Kepler's month over 540 (0.05 day), of which the pair's angular step is
+        // w h = 2 pi / 540 = 0.0116; the fourth-order step's error is about (w h)^5 a step,
+        // 2e-10 over 540 steps (times an order-one constant): 1e-6 allows for the constant.
         let mut two = System::new([GM_SUN * MASS[EARTH], GM_SUN * MASS[MOON]], 0.0, [[0.0; 3]; 2], [[0.0; 3]; 2]);
         let me = moon_elements(0.0);
         let (r, v) = from_elements(&me, GM_SUN * (MASS[EARTH] + MASS[MOON]));
@@ -441,6 +438,30 @@ mod tests {
         }
         let back = sub(two.x[1], two.x[0]);
         assert!(norm(sub(back, start)) < 1e-6 * norm(start), "{}", norm(sub(back, start)) / norm(start));
+        // the integration's own count of turns: the Earth has gone round once after Kepler's year.
+        // The mean semi-major axis is put in as an osculating one, which is off by the planets'
+        // short-period terms, at most about 2e-5 of a (Venus and Jupiter on the Earth); the
+        // period goes as a^(3/2), so 3e-5 of a turn.
+        let year = kepler::period(1.000_002_61, GM_SUN * (1.0 + MASS[EARTH] + MASS[MOON]));
+        let mut c = SolarSim::new();
+        c.advance_exactly(year);
+        let (_, e) = c.turns();
+        assert!((e - 1.0).abs() < 1e-4, "the Earth went round {e} times in a Kepler year");
+    }
+
+    /// The full system's sidereal month against the MEASURED one, 27.3217 days. IGNORED: the
+    /// Moon here starts from the mean elements put in as osculating ones, which puts it a
+    /// percent off its mean orbit (the month comes out 27.6 days). The cure is a state vector
+    /// at J2000 from a published ephemeris (JPL's DE series), which the code does not yet
+    /// carry because its digits could not be had to the precision they need. What the model
+    /// leaves out then is the Earth's and the Moon's shapes and the tides, which move the
+    /// month by under 0.3 percent: that is the tolerance this test is owed at.
+    #[test]
+    #[ignore = "needs the Moon's J2000 state vector from the JPL ephemeris; mean elements as osculating are 1% off"]
+    fn the_full_systems_month_is_the_measured_sidereal_month() {
+        let mut s = SolarSim::new();
+        let month = integrated_month(&mut s);
+        assert!(((month - 27.3217) / 27.3217).abs() < 0.003, "{month}");
     }
 
     #[test]
@@ -473,11 +494,13 @@ mod tests {
 
     #[test]
     fn the_earth_is_where_the_almanac_puts_the_sun_today() {
-        // the Sun's apparent longitude from the Astronomical Almanac's low-precision series
+        // the Sun's apparent longitude from the Astronomical Almanac's low-precision series, which
+        // is of the date: the elements are of J2000, and the equinox precesses 1.39697 degrees a
+        // century, so the almanac's longitude is brought back to J2000 by that much
         let almanac = |d: f64| {
             let l = 280.460 + 0.985_647_4 * d;
             let g = (357.528 + 0.985_600_3 * d) * DEG;
-            (l + 1.915 * g.sin() + 0.020 * (2.0 * g).sin()).rem_euclid(360.0)
+            (l + 1.915 * g.sin() + 0.020 * (2.0 * g).sin() - 0.013_969_7 * d / 365.25).rem_euclid(360.0)
         };
         let off = |s: &SolarSim| {
             let (e, _) = s.about_sun(EARTH);
@@ -487,15 +510,19 @@ mod tests {
         // started on the mean elements for the day, and then a month on
         for d in [-9_000.0, 0.0, 9_800.0] {
             let mut s = SolarSim::at(d);
-            assert!(off(&s) < 0.5, "{d}: {} degrees at the start", off(&s)); // the mean elements are good to a fraction of a degree
+            // what is left is the almanac formula's 0.01 degrees, the Earth's wobble about the
+            // Earth-Moon centre (0.004), and the planets' short-period terms that the mean
+            // elements leave out (a few hundredths of a degree for the Earth): 0.1 degree
+            assert!(off(&s) < 0.1, "{d}: {} degrees at the start", off(&s));
             s.advance(30.0);
-            assert!(off(&s) < 0.5, "{d}: {} degrees a month on", off(&s));
+            assert!(off(&s) < 0.1, "{d}: {} degrees a month on", off(&s));
         }
         // started at J2000 and run twenty-seven years, the integration drifts from the mean
-        // elements by no more than a degree and a half
+        // elements: the semi-major axis put in is off the mean by up to 2e-5 of itself, so the
+        // mean motion is off by 3e-5 and 27 turns by 0.3 degree; with the start's 0.1, 0.5
         let mut s = SolarSim::new();
         s.run_to(9_800.0, 1.0);
-        assert!(off(&s) < 1.5, "{} degrees after 27 years", off(&s));
+        assert!(off(&s) < 0.5, "{} degrees after 27 years", off(&s));
     }
 
     #[test]

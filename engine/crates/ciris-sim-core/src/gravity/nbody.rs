@@ -158,6 +158,8 @@ impl Swarm {
 #[cfg(test)]
 mod tests {
     use super::*;
+    const BOUND2: f64 = 2e-3;
+    const BOUND4: f64 = 1e-6;
 
     /// A binary of unit masses, `G = 1`, separation 1: each moves at `sqrt(1/2)` on a circle of
     /// radius 1/2, and the period is `2 pi sqrt(a^3 / M)` with `M = 2`.
@@ -180,7 +182,12 @@ mod tests {
                     s.step2(period / n as f64);
                 }
             }
-            assert!(norm(sub(s.x[0], [-0.5, 0.0, 0.0])) < if fourth { 1e-6 } else { 2e-3 }, "{fourth}");
+            // the angular step is w h = 2 pi / 400 = 0.0157 of a radian. The second-order step's
+            // phase error is (w h)^2 / 24 of a turn a turn: 0.0157^2 / 24 x 2 pi = 6e-5 radians of
+            // a radius 1/2 orbit, bounded by 2e-3 with the amplitude's own error. The fourth-order
+            // step's is about (w h)^4 a turn, 6e-8 (times a constant under ten), so 1e-6; and its
+            // energy oscillates by about (w h)^4, 6e-8, so 1e-7.
+            assert!(norm(sub(s.x[0], [-0.5, 0.0, 0.0])) < if fourth { BOUND4 } else { BOUND2 }, "{fourth}");
             assert!(((s.energy() - e0) / e0).abs() < if fourth { 1e-7 } else { 1e-4 });
             assert!(norm(sub(s.angular_momentum(), l0)) < 1e-14);
         }

@@ -162,10 +162,13 @@ mod tests {
         for _ in 0..500 {
             s.advance(2.0, false);
         }
-        // a Gyr later: closer by about 0.11 kpc/Myr x 1000 Myr, less the Milky Way's own
-        // reflex motion about the Large Cloud's pull (the Cloud is a tenth of its mass)
+        // a Gyr later. Falling at 109 km/s is 111 kpc a Gyr, and the pull of the two (a = G M /
+        // d^2 = 2.4e-5 kpc/Myr^2 on the pair's 3.1e12 solar masses) adds half a t^2, 12 kpc:
+        // 123. The Milky Way itself recoils from the Large Cloud's pull: the Cloud has 0.14 of
+        // its mass and moves at 321 km/s, so the Milky Way moves up to 45 km/s, 45 kpc in a
+        // Gyr along the line of sight at the very most. So 123 +- 45.
         let gain = d0 - norm(s.about_mw(M31));
-        assert!(gain > 80.0 && gain < 145.0, "{gain} kpc in a Gyr");
+        assert!(gain > 78.0 && gain < 168.0, "{gain} kpc in a Gyr");
         // the Large Cloud stays bound to the Milky Way: after a Gyr it is within 130 kpc
         assert!(norm(s.about_mw(LMC)) < 130.0);
     }

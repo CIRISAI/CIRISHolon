@@ -243,7 +243,7 @@ fn referee_the_growth_factor_against_the_growth_equation() {
     let acc = |a: f64, d: f64, dd: f64| 1.5 * om * d / (a.powi(5) * e(a) * e(a)) - (3.0 / a + de(a) / e(a)) * dd;
     let (mut a, mut d, mut dd) = (1e-3, 1e-3, 1.0);
     let mut at_half = 0.0;
-    let h = 2e-5;
+    let h = 2e-5_f64;
     while a < 1.0 - 1e-12 {
         let step = h.min(1.0 - a);
         let (k1d, k1v) = (dd, acc(a, d, dd));
@@ -263,6 +263,7 @@ fn referee_the_growth_factor_against_the_growth_equation() {
     close(u.growth_factor(0.5), 0.61, 3e-2, "D(0.5) against the published ~0.61");
     // early on, D is proportional to a
     close(u.growth_factor(0.01) / u.growth_factor(0.02), 0.5, 3e-3, "D ~ a in the matter era");
+}
 
 #[test]
 fn the_horizon_step_reproduces_the_closed_form() {

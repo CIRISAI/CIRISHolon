@@ -1,5 +1,5 @@
 //! The REMOVABILITY GATE — what a tier carries is what the tier above cannot remove within its
-//! budget (REPLACE-1, `conformance/replace1/REPLACE1_PREREG.md` §1; `OBJECT.md`, CORRECTION of
+//! budget (REPLACE-1, `conformance/replace1/REPLACE1_PREREG.md` §1; `archive/2026-12-02/OBJECT.md`, CORRECTION of
 //! 2026-09-25: *a tier is a Closed view of the tier below THAT THE TIER ABOVE CARRIES*).
 //!
 //! # What it is

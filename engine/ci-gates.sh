@@ -1046,4 +1046,11 @@ else
   no "end pages gate needs node, which is not on PATH (NOT skipped)"
 fi
 
+# The archive: root documents as they stood before a rewrite, never edited again.
+for d in ../archive/*/; do
+  (cd "$d" && sha256sum -c --quiet SHA256SUMS >/dev/null 2>&1) \
+    && ok "archive $(basename "$d"): every file is byte for byte as it was moved" \
+    || no "archive $(basename "$d"): a file differs from its recorded digest"
+done
+
 exit $fail

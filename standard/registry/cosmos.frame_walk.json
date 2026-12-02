@@ -19,47 +19,47 @@
   ],
   "source": [
     {
-      "path": "OBJECT.md",
+      "path": "archive/2026-12-02/OBJECT.md",
       "quote": "`c = d ln Tr / d ln κ`. 12 of 12 cells, worst error `5.3e-5`.",
       "note": "finding 1"
     },
     {
-      "path": "OBJECT.md",
+      "path": "archive/2026-12-02/OBJECT.md",
       "quote": "the difference is first order in one over the frame count (order `1.00` to `1.02`), with coefficient `−∫ρ(z) z⁻² dz`: predicted in advance, measured within `1%`",
       "note": "finding 2"
     },
     {
-      "path": "OBJECT.md",
+      "path": "archive/2026-12-02/OBJECT.md",
       "quote": "One decay feeds one sector (net per decay `0.500000` of the earlier figure).",
       "note": "finding 3"
     },
     {
-      "path": "OBJECT.md",
+      "path": "archive/2026-12-02/OBJECT.md",
       "quote": "the origin of matter at `1.25e16` to `1.85e16` GeV, the grand-unification scale, and no lower than `1.25e16` GeV",
       "note": "finding 3"
     },
     {
-      "path": "OBJECT.md",
+      "path": "archive/2026-12-02/OBJECT.md",
       "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
       "note": "finding 4"
     },
     {
-      "path": "OBJECT.md",
+      "path": "archive/2026-12-02/OBJECT.md",
       "quote": "The measured horizon is `1.026e61`, at `n* = 4.76e4` and `1.35e16` GeV, inside the walk's range.",
       "note": "finding 4"
     },
     {
-      "path": "OBJECT.md",
+      "path": "archive/2026-12-02/OBJECT.md",
       "quote": "The same relation gives the lightest neutrino `2.24` meV.",
       "note": "finding 4"
     },
     {
-      "path": "OBJECT.md",
+      "path": "archive/2026-12-02/OBJECT.md",
       "quote": "The walk runs at a reader rate of `0.03` to `0.5` of the expansion rate.",
       "note": "finding 5"
     },
     {
-      "path": "OBJECT.md",
+      "path": "archive/2026-12-02/OBJECT.md",
       "quote": "The Standard Model's tau Yukawa gives `2.5e-5` at that epoch.",
       "note": "finding 5"
     },
@@ -263,7 +263,7 @@
       "value": 0.03,
       "unit": "expansion rate",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "The walk runs at a reader rate of `0.03` to `0.5` of the expansion rate.",
         "note": "the declaration's prediction of the reader, stated as a prediction"
       }
@@ -272,7 +272,7 @@
       "value": 0.5,
       "unit": "expansion rate",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "The walk runs at a reader rate of `0.03` to `0.5` of the expansion rate.",
         "note": "the declaration's prediction of the reader, stated as a prediction"
       }
@@ -281,7 +281,7 @@
       "value": 0.000025,
       "unit": "expansion rate",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "The Standard Model's tau Yukawa gives `2.5e-5` at that epoch.",
         "note": "the Standard Model value; its implied frame counts (tau_k10_reader_2p5em5_frames, tau_k46_reader_2p5em5_frames) are the coefficient inverted at n_M below 30, outside the first-order regime and not a walk at that count"
       }
@@ -560,7 +560,7 @@
       "value": 1.25E+16,
       "unit": "GeV, no lower than this",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "the origin of matter at `1.25e16` to `1.85e16` GeV, the grand-unification scale, and no lower than `1.25e16` GeV",
         "note": "the epoch, as the result states it"
       }
@@ -569,7 +569,7 @@
       "value": 1.85E+16,
       "unit": "GeV",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "the origin of matter at `1.25e16` to `1.85e16` GeV, the grand-unification scale, and no lower than `1.25e16` GeV",
         "note": "the epoch, as the result states it"
       }
@@ -578,7 +578,7 @@
       "value": 5.56E+4,
       "unit": "frames per Hubble time",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "the origin of matter at `1.25e16` to `1.85e16` GeV, the grand-unification scale, and no lower than `1.25e16` GeV",
         "note": "with origin_of_matter_frames_low, the range the observed excess gives; see also frames_at_washout_10"
       }
@@ -587,7 +587,7 @@
       "value": 2.55E+4,
       "unit": "frames per Hubble time",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "the origin of matter at `1.25e16` to `1.85e16` GeV, the grand-unification scale, and no lower than `1.25e16` GeV",
         "note": "see also frames_at_washout_46"
       }
@@ -596,7 +596,7 @@
       "value": 4.883E+65,
       "unit": "cells x frames per Hubble time (N x n*)",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
         "note": "the frame's relation between the final horizon and the frame count at the epoch"
       }
@@ -605,7 +605,7 @@
       "value": 8.8E+60,
       "unit": "cells",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
         "note": "from the walk's frame counts and the relation"
       }
@@ -614,7 +614,7 @@
       "value": 1.9E+61,
       "unit": "cells",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
         "note": "from the walk's frame counts and the relation"
       }
@@ -623,7 +623,7 @@
       "value": 1.026E+61,
       "unit": "cells",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "The measured horizon is `1.026e61`, at `n* = 4.76e4` and `1.35e16` GeV, inside the walk's range.",
         "note": "see horizon_final_radius of cosmos.frame, 1.026028e61"
       }
@@ -632,7 +632,7 @@
       "value": 4.76E+4,
       "unit": "frames per Hubble time",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "The measured horizon is `1.026e61`, at `n* = 4.76e4` and `1.35e16` GeV, inside the walk's range.",
         "note": "n* inside the walk's range"
       }
@@ -641,7 +641,7 @@
       "value": 2.24,
       "unit": "meV",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "The same relation gives the lightest neutrino `2.24` meV.",
         "note": "given by the relation"
       }
@@ -650,7 +650,7 @@
       "value": 0.4,
       "unit": "dimensionless",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "The frame predicts a lepton-flavour interaction a thousand times stronger at `1e16` GeV: a tau Yukawa of `0.4` to `0.7`, the value of Yukawa unification at tan β of 45 to 55.",
         "note": "the predicted tau Yukawa, a prediction of this declaration"
       }
@@ -659,7 +659,7 @@
       "value": 0.7,
       "unit": "dimensionless",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "The frame predicts a lepton-flavour interaction a thousand times stronger at `1e16` GeV: a tau Yukawa of `0.4` to `0.7`, the value of Yukawa unification at tan β of 45 to 55.",
         "note": "the predicted tau Yukawa, a prediction of this declaration"
       }

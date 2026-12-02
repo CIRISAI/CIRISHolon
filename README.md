@@ -27,7 +27,7 @@ Nobody outside the project has reviewed the physics. We are asking for that revi
 A coarse description is a real thing when it is *closed*: its next state follows from the
 description alone. Then its law is forced, not fitted, and conservation carries up from the
 level below. The definitions and theorems are in `lean/` under a pinned Lean 4 toolchain, and
-the argument, with what would end each step, is the maximal steelman in `OBJECT.md`. A proof
+the argument, with what would end each step, is the steelman in `STEELMAN.md`. A proof
 shows that a statement follows from its assumptions; it says nothing about nature on its own.
 
 ### 2. Measurements that the definition holds, with their prices
@@ -89,7 +89,7 @@ arrival is a CONVERGENT FINDING, credited by name to the programme it belongs to
 main branch the record holds 36 convergent findings, 77 hits (stakes of the project's own,
 typed before the read, that landed inside their bars), and no result counted as NEW (one
 candidate). Further convergent findings read on branches and in notes
-are listed beside the ledger (`STANCE.md`, "What the project has earned: the
+are listed beside the ledger (`STANCE.md`, "The
 convergent-findings ledger").
 
 **What the results mean.** At every scale the project can test, the world reads as conserved
@@ -208,7 +208,7 @@ Read next:
   layer: the workbench, the atom viewers, the ladder, and the water cube.
 - `LESSONS.md`: binding design rules distilled from measured failures. Read before writing
   any tier.
-- `GANTT.md`, `GANTT2.md` and the later `GANTT` files: the build graph and the running log
+- `GANTT.md`, `GANTT2.md` and `GANTT3.md`: the build graph, the plan by tier and where things stand; `archive/` holds the earlier text of the root documents, whole
   of campaigns. They are logs and keep their history.
 
 ## Running the checks
@@ -238,7 +238,7 @@ node docs/workbench/smoke.mjs
   not a certified tier. Its molecular level simulates water (the mW model), refereed
   against the model's published values; other materials (silicon, silver, gold, copper) are
   in progress. The melting and boiling points it uses are calibrations to the mW model, not measurements.
-  Details are in `STANCE.md`, "Toy checks and engineering artifacts".
+  Details are in `STANCE.md`, "Engineering artifacts".
 
 ## License and ethical use
 

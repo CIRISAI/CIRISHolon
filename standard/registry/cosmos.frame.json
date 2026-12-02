@@ -21,35 +21,35 @@
   ],
   "source": [
     {
-      "path": "OBJECT.md",
+      "path": "archive/2026-12-02/OBJECT.md",
       "quote": "The universe runs at a frame rate, and the frame rate forces what is seen."
     },
     {
-      "path": "OBJECT.md",
+      "path": "archive/2026-12-02/OBJECT.md",
       "quote": "One frame is the Planck time, `5.39e-44` s, and one cell the Planck length, `1.62e-35` m."
     },
     {
-      "path": "OBJECT.md",
+      "path": "archive/2026-12-02/OBJECT.md",
       "quote": "A wall that sometimes reverses is matter, and mass is the reversal rate"
     },
     {
-      "path": "OBJECT.md",
+      "path": "archive/2026-12-02/OBJECT.md",
       "quote": "Wave and particle are the two halves of every frame: between reads a wave, at a read a particle."
     },
     {
-      "path": "OBJECT.md",
+      "path": "archive/2026-12-02/OBJECT.md",
       "quote": "In frame units the cosmological constant is exact: `Λ × cell area = 3 / N²`"
     },
     {
-      "path": "OBJECT.md",
+      "path": "archive/2026-12-02/OBJECT.md",
       "quote": "the dark-energy fraction is the square of how far the horizon has grown toward its final size: `Ω_Λ = (n / N)²`"
     },
     {
-      "path": "OBJECT.md",
+      "path": "archive/2026-12-02/OBJECT.md",
       "quote": "The Record's capacity is `π N² = 3.307e122 = 3π / Λ` in Planck units, the horizon's entropy"
     },
     {
-      "path": "STANCE.md",
+      "path": "archive/2026-12-02/STANCE.md",
       "quote": "At a finite frame rate the two orders of the walk, read then evolve and evolve then read, differ by `c / n`, with `n` the frames per Hubble time."
     },
     {
@@ -78,7 +78,7 @@
           "id": "frame_order_statement_fixed_count",
           "kind": "target",
           "stated": {
-            "path": "STANCE.md",
+            "path": "archive/2026-12-02/STANCE.md",
             "quote": "At a finite frame rate the two orders of the walk, read then evolve and evolve then read, differ by `c / n`, with `n` the frames per Hubble time."
           },
           "budget": {
@@ -312,7 +312,7 @@
       "value": 1.180621,
       "unit": "relative",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "`3 t0 / 2N = 1.180`, with `t0` the age in frames: the horizon is `0.8276` of its final size.",
         "note": "formula: 3 x age_frames / (2 x N)"
       }
@@ -416,7 +416,7 @@
       "value": 7.685148e-20,
       "unit": "reversal amplitude per frame (proton_mass_energy / planck_mass_energy), not a probability or a rate of events",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "the proton's reversal rate `7.685e-20` per frame",
         "note": "formula: proton_mass_energy / planck_mass_energy; the root document calls it the reversal rate and states it to four figures"
       }
@@ -425,7 +425,7 @@
       "value": 1.301211e19,
       "unit": "frames, the coherent period of the reversal amplitude",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "A proton reverses once in `1.3e19` frames, an electron once in `2.4e22`",
         "note": "formula: 1 / proton_reversal_amplitude; the root document says a proton reverses once in this many frames"
       }
@@ -434,7 +434,7 @@
       "value": 2.389222e22,
       "unit": "frames, the coherent period of the reversal amplitude",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "A proton reverses once in `1.3e19` frames, an electron once in `2.4e22`",
         "note": "formula: proton_coherent_period_frames x proton_electron_mass_ratio; the root document says an electron reverses once in this many frames"
       }
@@ -443,7 +443,7 @@
       "value": 2.55e4,
       "unit": "frames per Hubble time",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "The observed excess `6.1e-10` then gives `5.56e4` to `2.55e4` frames per Hubble time",
         "note": "the result of the fixed-duration run; the claim and its evidence are the declaration cosmos.frame_walk"
       }
@@ -452,7 +452,7 @@
       "value": 5.56e4,
       "unit": "frames per Hubble time",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "The observed excess `6.1e-10` then gives `5.56e4` to `2.55e4` frames per Hubble time",
         "note": "the result of the fixed-duration run; the claim and its evidence are the declaration cosmos.frame_walk"
       }
@@ -461,7 +461,7 @@
       "value": 1.25e16,
       "unit": "GeV, no lower than this",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "the origin of matter at `1.25e16` to `1.85e16` GeV, the grand-unification scale, and no lower than `1.25e16` GeV",
         "note": "the result of the fixed-duration run; see cosmos.frame_walk"
       }
@@ -470,7 +470,7 @@
       "value": 1.85e16,
       "unit": "GeV",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "the origin of matter at `1.25e16` to `1.85e16` GeV, the grand-unification scale, and no lower than `1.25e16` GeV",
         "note": "the result of the fixed-duration run; see cosmos.frame_walk"
       }
@@ -479,7 +479,7 @@
       "value": 4.883e65,
       "unit": "cells x frames per Hubble time (N x n*)",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
         "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at inputs fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
       }
@@ -488,7 +488,7 @@
       "value": 8.8e60,
       "unit": "cells",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
         "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at inputs fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
       }
@@ -497,7 +497,7 @@
       "value": 1.9e61,
       "unit": "cells",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
         "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at inputs fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
       }
@@ -506,7 +506,7 @@
       "value": 4.76e4,
       "unit": "frames per Hubble time",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "The measured horizon is `1.026e61`, at `n* = 4.76e4` and `1.35e16` GeV, inside the walk's range.",
         "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at inputs fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
       }
@@ -515,7 +515,7 @@
       "value": 2.24,
       "unit": "meV",
       "source": {
-        "path": "OBJECT.md",
+        "path": "archive/2026-12-02/OBJECT.md",
         "quote": "The same relation gives the lightest neutrino `2.24` meV.",
         "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at inputs fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
       }

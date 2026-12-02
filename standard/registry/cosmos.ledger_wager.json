@@ -22,7 +22,7 @@
       "quote": "5. **The kills.** DESI DR3 can neither kill nor support the wager at the Landauer size, and"
     },
     {
-      "path": "TIERS_ARCHIVE_2026-09-26.md",
+      "path": "archive/2026-12-02/TIERS_ARCHIVE_2026-09-26.md",
       "quote": "if DESI DR3 (or the lepton-phase and companion kills on adjacent claims) fires, the top rung's wager rows die IN THE STANCE and this section inherits the death"
     },
     {
@@ -39,7 +39,7 @@
   },
   "remainder": "the Record itself, what no closed view carries; no instrument on this record measures it",
   "not_claimed": [
-    "It is not evidence about the sky (TIERS_ARCHIVE_2026-09-26.md). TIERS.md §5: no cosmological remainder is licensed.",
+    "It is not evidence about the sky (archive/2026-12-02/TIERS_ARCHIVE_2026-09-26.md). TIERS.md §5: no cosmological remainder is licensed.",
     "The kill's date is the day its sentence first entered this repository (commit 3b4cfd9, 2026-09-01, by `git log -S`). The wager and its kills are staked in the CIRISOntology stance, which is not held here and is cited as an external source: nothing checks it."
   ],
   "owed": [

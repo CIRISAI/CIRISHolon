@@ -1,0 +1,20 @@
+# Archive
+
+Root documents as they stood before a rewrite, kept whole and never edited again. A dated
+folder holds one sweep. Each file's line numbers are those it had on the day it was moved, so a
+citation by line number made before that day refers to the copy here. `SHA256SUMS` in each folder
+fixes the bytes, and `engine/ci-gates.sh` checks it. The tag `pre-archive-2026-12-02` marks the
+repository as it stood before the first sweep.
+
+## 2026-12-02
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `OBJECT.md` | the engine's contract, with every dated correction and three steelman sections | `OBJECT.md`, `STEELMAN.md` |
+| `STANCE.md` | the claims at the strength the evidence carries, with the dated ledger | `STANCE.md` |
+| `CAMPAIGNS.md` | campaigns 1 to 106 with every status note and result section | `CAMPAIGNS.md` |
+| `GANTT2.md` | the plan by tier and its dated log of reviews and runs | `GANTT2.md` |
+| `TIERS_ARCHIVE_2026-09-26.md` | the tier table's earlier form | `TIERS.md` |
+
+Run records are not here. They stay in `conformance/`, each with its stake, its output and its
+result as written on the day.

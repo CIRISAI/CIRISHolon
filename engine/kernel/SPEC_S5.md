@@ -294,3 +294,25 @@ does not fit is passed over. `take`; every member's `afine ← take`. Returns th
   144 `afine` bytes; then `m_frame(2)` (elements are born at the third close) and the same twelve calls. Pinned: every return, every
   digest, `m_live` after each `m_frame`.
 
+
+## Amendment 1, before the first S5 run (2026-12-02)
+
+Written after both writers finished and before either file was assembled, compiled or run. Each
+item is a place where the contract above was silent or wrong; the two writers were blind to each
+other, and where they chose differently the reading here binds and the code moves to it.
+
+1. **§2, a scratch region.** `$SCR5` at `0x1E8F800`, 144 bytes (the per-pair `fi` and `fj`,
+   nine f64 each), inside page 488, after MARKS5's end `0x1E8F200` and S5b's MTYPE5
+   (`0x1E8F400` to `0x1E8F640`). It carries no state across a call. Gate M9's disjointness row
+   includes it.
+2. **§2, "each base is the previous region's end rounded up"** does not hold for R5 (SCENE1 ends
+   at `0x1E6A400`, R5 is at `0x1E70000`). The table's bases bind; the sentence is struck.
+3. **§3, `$m_ekmean`** reads `Σ_s ((0.5·MASS[k])·((sx + sy) + sz))/ACCEL` with
+   `sx = ((vb_x + v_x)/2.0)²` and its like, as `tests/tip3p.rs:15`.
+4. **§8 (a)** compares lines 2 to 146 of `data/water_slab.txt` (the header and the 144 rows).
+5. **§1B, term rows.** A row whose kind is not 1 to 4 is ignored, not refused; lookup takes the
+   first row of a kind.
+6. **§5, births at a close** read the `ins` stored by the last refresh; nothing is recomputed.
+7. **§6, before a scene is loaded** `m_advance` and `m_run` take no step and `m_temp` returns
+   `0.0`. `m_e_kin` returns the live `$m_ekin`.
+8. **§3, `m_swap_top`:** among equal values the later site wins (`>=`).

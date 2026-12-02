@@ -1,6 +1,6 @@
 # Rank-6 decompositions of |H>^6: TWO classes, and the board's witness is one of them
 
-**Result.** The eight rank-6 decompositions of `|H>^{⊗6}` on record (the board's `bounds/qubit_H-m6-upper-6.json`, the two files in the stabrank PR, `shot/classes6.txt`'s four, and `g2/vsplit/*.dec.txt`) fall into exactly **two** equivalence classes under the full symmetry group of the target (order 92,160, searched exhaustively). Holon holds one class that upstream's board witness is not equivalent to; it holds no third. Files `a` and `b` of the PR are the SAME class as each other.
+**Result.** The eight rank-6 decompositions of `|H>^{⊗6}` on record (the board's `bounds/qubit_H-m6-upper-6.json`, the two files in the stabrank PR, `shot/classes6.txt`'s four, and `g2/vsplit/*.dec.txt`) fall into exactly **two** equivalence classes under the group of order 92,160 (the 6! permutations of the copies, the local Hadamards and complex conjugation), searched exhaustively; the entangling Cliffords that fix the target were not searched and are campaign 50 in `CAMPAIGNS.md`. Holon holds one class that upstream's board witness is not equivalent to; it holds no third. Files `a` and `b` of the PR are the SAME class as each other.
 
 | class | members | equivalent to upstream's board witness? |
 |---|---|---|
@@ -9,7 +9,7 @@
 
 ## The group, and its order
 
-A decomposition is a set of six rays (the terms are linearly independent, so the set fixes the coefficients). Equivalence = one set maps to the other under a symmetry of `|H>^{⊗6}`:
+A decomposition is a set of six rays (the terms are linearly independent, so the set fixes the coefficients). Equivalence = one set maps to the other under an element of the following group of symmetries of `|H>^{⊗6}` (the entangling Cliffords that fix the target are not in it; they are campaign 50 in `CAMPAIGNS.md`):
 - the 6! permutations of the copies;
 - per copy, the single-qubit Cliffords fixing `|H>` up to phase: the Bloch axis of `|H>` is (1,0,1)/√2; of the 24 single-qubit Cliffords mod phase exactly **2** fix it, `I` and `H` (computed, `clifford_stabiliser_of_h`);
 - complex conjugation (`|H>` is real);

@@ -727,3 +727,53 @@ charges, the couplings and the third family's masses.
 - **47. TRIPLET-C1, one boundary in place of the triplet:** read; seven stakes, seven HITs: 3,649 of 3,851 survivors
   solved by a short tower (`conformance/unify/TRIPLET_C1_RESULTS.md`).
 - **48. LORENTZ2, the partners on the walk:** read; four stakes, four HITs: the partners add to the electron's slowing, `kappa = -6.5584` (`conformance/unify/LORENTZ2_RESULTS.md`, `LORENTZ2_STAKE.md`).
+
+### K. The board (2026-12-02)
+
+State: stabrank #207 and #210 merged upstream on 2026-12-01 (seven lower bounds by projection
+monotonicity); #212 open (the V-split class at `qubit_H` m = 6, with a checker upstream can run).
+Every bound that follows from the board's own cells by tensor products or projection is recorded;
+what remains is work. Each item that posts to the upstream repository goes out on Eric's word.
+
+- **49. The cat postselection lemma in Lean.** **The question:** does `<0|` on one qubit send every
+  stabilizer state to a stabilizer state or zero, proved in the board's Lean library, so that
+  `chi(cat_{m+1}) >= chi(cat_m)` is a theorem there as the tensor-power lemma already is for
+  `qubit_H` (`qubit_h_stabRankP_mono`)? **Win:** the cat m = 9 and m = 10 lower bounds, and any
+  later cat bound, rest on a Lean lemma and not on a certificate script. **Referee:** `lake build`
+  and the board's Lean receipt. **Kill:** the lemma needs a definition of stabilizer state the
+  library does not have; then the campaign is that definition first.
+- **50. The entangling Cliffords that fix `|H>^6`.** **The question:** is the stabilizer of the
+  ray of `|H>^{⊗6}` in the six-qubit Clifford group larger than the group of order 92,160
+  (copy permutations, local Hadamards, conjugation) that `stabequiv` searches, and if it is, do the
+  two rank-6 classes stay distinct under it? **Win:** "inequivalent under G" in #212 and "the full
+  symmetry group of the target" in `conformance/rank/WITNESS_EQUIVALENCE.md` become one exact
+  statement. **Referee:** the stabilizer computed two ways (from the Pauli expansion of the
+  projector onto the target, and by orbit counting at m = 2 and 3 against Burnside); the upstream
+  Python checker extended to the same group. **Plants:** a known entangling symmetry at small m, if
+  one exists, must be found; a Clifford that does not fix the target must be refused. **Branches:**
+  no larger group (the statement stands as written); a larger group and still two classes; a larger
+  group and one class (the finding is corrected in both places by a dated amendment).
+- **51. Board features the maintainers asked for.** stabrank issue #164 (qubit cells to m = 12, or
+  a family-exponent entry for recursive constructions) and #195 (`lake exe cache get` before
+  `lake build` in the Lean workflow). Engineering, in upstream's language, by pull request.
+- **52. `qubit_H` at m = 7: 8 or 9.** The board's one-gap cell on the H orbit (lower 8, upper 9).
+  **The question:** is there a rank-8 decomposition of `|H>^{⊗7}`? On record: both known rank-6
+  classes at m = 6 lift to seven copies in 0 ways (`conformance/rank/shot/lifted7.txt`), which is
+  evidence and not an exclusion. **Arms:** a search for a rank-8 witness (the V-split route at
+  m = 7; slice-and-lift from m = 6 with two added terms), and a rank-8 exclusion by the symmetry
+  reduction in `holon::stabrank`. **Referee:** the board's verifier for a witness; for an
+  exclusion, a certificate in the board's attested form with stored batches and a re-run subset.
+  **Stake first:** the cover count and the cost bound for the exclusion, committed before the run.
+- **53. `qubit_sqrtT` at m = 6: 7 or 8.** The same two arms at the cell whose lower bound (7)
+  already propagates to m = 10; deciding it moves five cells.
+- **54. A home for exact stabilizer fidelity.** The board ranks rank only. The exact values at
+  n = 9 (`729/4096`) and n = 10 (`1/4`, multiplicative) with their witnesses
+  (`conformance/rank/STABFID45_RESULTS.md`) have no venue. An issue upstream asking whether a
+  fidelity track is wanted; and a survey of other open venues that rank machine-checked
+  submissions (in progress, 2026-12-02).
+
+Timing on record, 2026-12-02, same GPU, sources from main: the n = 8 exact search on
+`|K_4^(3)>^{⊗2}` returns `81/256` in `0.007` to `0.009 s` (`stabfid4_n9_cuda.cu`, three runs) and
+in `2.78 s` (`stabfid3_fast_cuda.cu`). No n = 11 instrument exists: by state count (4,098 times
+n = 10) and the target's smaller automorphism group (8,640 against 28,800), the present
+reductions do not reach it; campaign 8's Arm A needs one more exact reduction first.

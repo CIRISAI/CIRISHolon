@@ -115,6 +115,8 @@ members = [
   # holon-kernel-ref: the Rust referee and pin writer for the hand-written WebAssembly kernel
   # (kernel/SPEC.md). Depends on holon-closure and holon-draw only, both zero-dependency.
   "crates/holon-kernel-ref",
+  # holon-kernel-cmp: the referee as a wasm cdylib, measured beside the hand-written kernel (K8).
+  "crates/holon-kernel-cmp",
   # holon-unify: the forces on the walk (running couplings, charges, links, the weak sector,
   # the cell, the proton). ZERO dependencies, std only, the isolation profile of q-seam; each
   # campaign owns one module file, so lanes do not collide on a shared file.

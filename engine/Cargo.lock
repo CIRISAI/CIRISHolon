@@ -943,6 +943,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "holon-kernel-cmp"
+version = "0.1.0"
+dependencies = [
+ "holon-kernel-ref",
+]
+
+[[package]]
 name = "holon-kernel-ref"
 version = "0.1.0"
 dependencies = [

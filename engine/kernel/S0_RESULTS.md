@@ -23,11 +23,10 @@ is the same on the kernel and on the graphics card.
 | X1 the exact norm equals `2^(t+1)` at each of 60 frames | PASS |
 | X2 the kernel's 484 integers equal the Rust mirror's at every frame | PASS |
 | X3 the graphics card's 484 integers at frame 60 equal the kernel's (WebGPU compute, NVIDIA, headless Chrome) | PASS |
-| K8 cost | kernel: 5,188 bytes, 9.5 µs per frame with marks (Node, this box). The compiled comparison is the next run. |
+| K8 cost, both ways (`node k8.mjs`, Node on this box, 300 frames at `a = 0.9`, best of 40) | hand-written: 5,188 bytes, 7.2 µs per frame. Compiled (`holon-kernel-cmp`, the referee built by `rustc --release` for wasm32, sections stripped; no `wasm-opt` on this box): 100,976 bytes, 8.5 µs per frame. Same digest after 300 frames (`979ecea16f0ccd9d`). The hand-written kernel is 19 times smaller and 15 % faster. |
 
 Plants: ten of ten turn the gate they name red (`plants.sh`).
 
 ## Branch
 
-K1 to K7 and X1 to X3 are green. The branch between (a) and (b) is K8's, and K8's compiled
-side is not yet measured.
+**(a).** K1 to K7 and X1 to X3 are green, and by K8 the hand-written kernel is no slower than the compiled one. The kernel is the engine, and S1 builds on it. The compiled side is the referee as written, with heap-allocated buffers and no size tuning; a second compiled reading with `wasm-opt` and a `no_std` build is worth taking when S1 adds routines heavy enough for instruction selection to matter.

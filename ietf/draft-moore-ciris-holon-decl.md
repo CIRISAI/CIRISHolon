@@ -117,8 +117,10 @@ gives that hazard a handle.  Because a holon is declared as one blob
 with one digest, and each claim about it is one signed row that cites
 that digest ({{governed}}), a carrier handles a holon with the same
 objects it handles everything else with: rows, digests, scopes and
-tombstones.  The aim is that a hazardous holon is moderated as any
-other hazardous content is.  This document defines none of the rules
+tombstones.  The aim is twofold: that a hazardous holon is moderated
+as any other hazardous content is, and that anything at all can be
+named by its digest and declared dangerous, with the metadata a reader
+needs, without the thing itself being revealed.  This document defines none of the rules
 for that; the carrier defines them, and {{hazard}} states how far they
 reach today, which is not yet as far as they reach for other content.
 
@@ -1139,6 +1141,50 @@ them:
   claim refuses it ({{purpose}}).
 * **No roster.**  Whether a signer's claims about a hazardous holon are
   believed is decided by each reader's trust set, as for any claim.
+
+**Declaring a hazard without revealing it.**  The format already lets
+a declaration cite an engine, a piece of evidence or any other artefact
+by digest alone ({{kernel-members}}).  A digest names a thing exactly
+and discloses nothing of it.  This is the property a hazard needs.  A
+party that holds something dangerous (a model, a design, a data set, a
+recipe, or a declared model of some thing in the world) can:
+
+1. compute the digest of the bytes, and keep the bytes;
+2. write a declaration whose members carry what a reader needs to act
+   and no more: what kind of thing it is, in what regime it applies,
+   who would read it, what is not claimed, and the digest;
+3. have a signed row cite that declaration, so that the statement
+   "this digest is hazardous, and here is what it is a hazard of" is
+   attributable to its signer and can be contradicted by another.
+
+A reader of that row can decide what it must decide (whether to keep,
+serve, forward or act on a blob with that digest) and cannot learn
+what it must not (the content).  A holder checks what it holds against
+the digest and learns only whether it matches.  A carrier that matches
+digests where content is published or shared can refuse the match
+without ever having held a description of the content.  The
+declaration is the metadata; the hazard stays where it was.
+
+The limits are those of any digest:
+
+* A digest matches identical bytes only.  A changed copy has a
+  different digest, so a hazard declaration is a statement about one
+  artefact, not about every form of the thing it describes.
+* A digest of something short or guessable can be confirmed by
+  guessing.  A hazard declaration tells those who already hold the
+  bytes that they hold them, and tells a determined guesser when a
+  guess is right.
+* The metadata is itself information.  A declaration that says
+  enough to be useful can say enough to direct attention; what to put
+  in the free-text members is the declarer's judgement, and this
+  format does not check it.
+* Evidence by digest alone makes the answer pending ({{checks}}): the
+  compiler fetches nothing, so the hazard is the declarer's
+  attestation, believed or not according to each reader's trust set.
+* Version 0 has no token that says "this declaration is a hazard
+  notice".  The statement is carried today by the row that cites the
+  declaration and by the declaration's free text.  A member or a kind
+  for it is not defined here.
 
 **How far this reaches today.**  Under the carrier cited in
 {{related}}, at the revision cited, a `holon:claim` row is placed at

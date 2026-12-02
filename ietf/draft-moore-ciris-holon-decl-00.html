@@ -1555,8 +1555,10 @@ gives that hazard a handle.  Because a holon is declared as one blob
 with one digest, and each claim about it is one signed row that cites
 that digest (<a href="#governed" class="auto internal xref">Section 9</a>), a carrier handles a holon with the same
 objects it handles everything else with: rows, digests, scopes and
-tombstones.  The aim is that a hazardous holon is moderated as any
-other hazardous content is.  This document defines none of the rules
+tombstones.  The aim is twofold: that a hazardous holon is moderated
+as any other hazardous content is, and that anything at all can be
+named by its digest and declared dangerous, with the metadata a reader
+needs, without the thing itself being revealed.  This document defines none of the rules
 for that; the carrier defines them, and <a href="#hazard" class="auto internal xref">Section 14.1</a> states how far they
 reach today, which is not yet as far as they reach for other content.<a href="#section-1.1-3" class="pilcrow">¶</a></p>
 <p id="section-1.1-4">The charter also sets what this format is not.  It is not an authority
@@ -3425,7 +3427,66 @@ claim refuses it (<a href="#purpose" class="auto internal xref">Section 1.1</a>)
 believed is decided by each reader's trust set, as for any claim.<a href="#section-14.1-3.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-14.1-4"><strong>How far this reaches today.</strong>  Under the carrier cited in
+<p id="section-14.1-4"><strong>Declaring a hazard without revealing it.</strong>  The format already lets
+a declaration cite an engine, a piece of evidence or any other artefact
+by digest alone (<a href="#kernel-members" class="auto internal xref">Section 4.8</a>).  A digest names a thing exactly
+and discloses nothing of it.  This is the property a hazard needs.  A
+party that holds something dangerous (a model, a design, a data set, a
+recipe, or a declared model of some thing in the world) can:<a href="#section-14.1-4" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-14.1-5">
+<li id="section-14.1-5.1">
+            <p id="section-14.1-5.1.1">compute the digest of the bytes, and keep the bytes;<a href="#section-14.1-5.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-14.1-5.2">
+            <p id="section-14.1-5.2.1">write a declaration whose members carry what a reader needs to act
+and no more: what kind of thing it is, in what regime it applies,
+who would read it, what is not claimed, and the digest;<a href="#section-14.1-5.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-14.1-5.3">
+            <p id="section-14.1-5.3.1">have a signed row cite that declaration, so that the statement
+"this digest is hazardous, and here is what it is a hazard of" is
+attributable to its signer and can be contradicted by another.<a href="#section-14.1-5.3.1" class="pilcrow">¶</a></p>
+</li>
+        </ol>
+<p id="section-14.1-6">A reader of that row can decide what it must decide (whether to keep,
+serve, forward or act on a blob with that digest) and cannot learn
+what it must not (the content).  A holder checks what it holds against
+the digest and learns only whether it matches.  A carrier that matches
+digests where content is published or shared can refuse the match
+without ever having held a description of the content.  The
+declaration is the metadata; the hazard stays where it was.<a href="#section-14.1-6" class="pilcrow">¶</a></p>
+<p id="section-14.1-7">The limits are those of any digest:<a href="#section-14.1-7" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-14.1-8.1">
+            <p id="section-14.1-8.1.1">A digest matches identical bytes only.  A changed copy has a
+different digest, so a hazard declaration is a statement about one
+artefact, not about every form of the thing it describes.<a href="#section-14.1-8.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-14.1-8.2">
+            <p id="section-14.1-8.2.1">A digest of something short or guessable can be confirmed by
+guessing.  A hazard declaration tells those who already hold the
+bytes that they hold them, and tells a determined guesser when a
+guess is right.<a href="#section-14.1-8.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-14.1-8.3">
+            <p id="section-14.1-8.3.1">The metadata is itself information.  A declaration that says
+enough to be useful can say enough to direct attention; what to put
+in the free-text members is the declarer's judgement, and this
+format does not check it.<a href="#section-14.1-8.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-14.1-8.4">
+            <p id="section-14.1-8.4.1">Evidence by digest alone makes the answer pending (<a href="#checks" class="auto internal xref">Section 5</a>): the
+compiler fetches nothing, so the hazard is the declarer's
+attestation, believed or not according to each reader's trust set.<a href="#section-14.1-8.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-14.1-8.5">
+            <p id="section-14.1-8.5.1">Version 0 has no token that says "this declaration is a hazard
+notice".  The statement is carried today by the row that cites the
+declaration and by the declaration's free text.  A member or a kind
+for it is not defined here.<a href="#section-14.1-8.5.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-14.1-9"><strong>How far this reaches today.</strong>  Under the carrier cited in
 <a href="#related" class="auto internal xref">Section 11</a>, at the revision cited, a <code>holon:claim</code> row is placed at
 federation scope only, and its signer cites only blobs it holds for
 that scope (<a href="#governed" class="auto internal xref">Section 9</a>).  At that scope a claim and its blobs are
@@ -3436,8 +3497,8 @@ the subject of the content; and a cosigned purge, which is a tombstone
 by digest and the one act that reaches the bytes of something the
 purger did not author.  No rule of the carrier reads a declaration's
 content, so nothing in the carrier classes a declaration as hazardous
-or not.<a href="#section-14.1-4" class="pilcrow">¶</a></p>
-<p id="section-14.1-5">A community's own moderation (a report, its members' review, a consent
+or not.<a href="#section-14.1-9" class="pilcrow">¶</a></p>
+<p id="section-14.1-10">A community's own moderation (a report, its members' review, a consent
 gate in front of reported material, and the holders of its moderation
 duty) applies to content placed at that community's scope.  A claim at
 federation scope is no community's content.  Those rules therefore
@@ -3447,14 +3508,14 @@ else.  A claim cannot today be confined to a narrower scope.  The path
 for a holon is thus narrower than the path for other content, not the
 same.  Closing that difference is a change to the carrier's placement
 rule for this family; it is not made by this document and is not made
-at the revision cited.<a href="#section-14.1-5" class="pilcrow">¶</a></p>
-<p id="section-14.1-6">Implementers <span class="bcp14">SHOULD</span> treat declarations, and the blobs they cite, as
+at the revision cited.<a href="#section-14.1-10" class="pilcrow">¶</a></p>
+<p id="section-14.1-11">Implementers <span class="bcp14">SHOULD</span> treat declarations, and the blobs they cite, as
 content subject to whatever moderation applies to the other content
 they carry, and <span class="bcp14">SHOULD NOT</span> build a path by which a model reaches a
-reader without passing it.<a href="#section-14.1-6" class="pilcrow">¶</a></p>
-<p id="section-14.1-7">The limit is the one stated throughout: the compiler does not judge
+reader without passing it.<a href="#section-14.1-11" class="pilcrow">¶</a></p>
+<p id="section-14.1-12">The limit is the one stated throughout: the compiler does not judge
 what a holon is of.  <code>holds</code> says nothing about whether a holon is safe
-to publish, and a hazardous holon can hold.<a href="#section-14.1-7" class="pilcrow">¶</a></p>
+to publish, and a hazardous holon can hold.<a href="#section-14.1-12" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>

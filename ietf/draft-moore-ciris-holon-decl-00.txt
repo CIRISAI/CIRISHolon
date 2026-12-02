@@ -87,25 +87,25 @@ Table of Contents
    4.  The Closed Vocabularies . . . . . . . . . . . . . . . . . . .   9
      4.1.  Status: How the Declarer Knows  . . . . . . . . . . . . .   9
      4.2.  Standing: What It Is to the Ladder  . . . . . . . . . . .  11
-     4.3.  Step  . . . . . . . . . . . . . . . . . . . . . . . . . .  13
+     4.3.  Step  . . . . . . . . . . . . . . . . . . . . . . . . . .  12
      4.4.  Relation to What Is Below . . . . . . . . . . . . . . . .  13
      4.5.  Consumers and Budgets . . . . . . . . . . . . . . . . . .  14
-     4.6.  Certificates  . . . . . . . . . . . . . . . . . . . . . .  15
-       4.6.1.  The Price . . . . . . . . . . . . . . . . . . . . . .  16
+     4.6.  Certificates  . . . . . . . . . . . . . . . . . . . . . .  14
+       4.6.1.  The Price . . . . . . . . . . . . . . . . . . . . . .  15
        4.6.2.  Quotations  . . . . . . . . . . . . . . . . . . . . .  16
-     4.7.  Marks, Labels and Joins . . . . . . . . . . . . . . . . .  17
+     4.7.  Marks, Labels and Joins . . . . . . . . . . . . . . . . .  16
      4.8.  Members for a Thing That Is Checked, Not Measured . . . .  17
    5.  The Checks and the Three Answers  . . . . . . . . . . . . . .  18
-   6.  The Register  . . . . . . . . . . . . . . . . . . . . . . . .  22
-   7.  Known Answers . . . . . . . . . . . . . . . . . . . . . . . .  24
-   8.  What the Claims Mean  . . . . . . . . . . . . . . . . . . . .  24
-   9.  Being Governed: Carriage as Signed Rows . . . . . . . . . . .  25
-   10. What Is Not Claimed, and What Is Weak . . . . . . . . . . . .  28
-   11. Relationship to Other Work  . . . . . . . . . . . . . . . . .  31
-     11.1.  Signed Rows  . . . . . . . . . . . . . . . . . . . . . .  31
-     11.2.  Prior Work . . . . . . . . . . . . . . . . . . . . . . .  31
-   12. After the Public Announcement (2026-12-02)  . . . . . . . . .  32
-   13. Implementation Status . . . . . . . . . . . . . . . . . . . .  33
+   6.  The Register  . . . . . . . . . . . . . . . . . . . . . . . .  21
+   7.  Known Answers . . . . . . . . . . . . . . . . . . . . . . . .  23
+   8.  What the Claims Mean  . . . . . . . . . . . . . . . . . . . .  23
+   9.  Being Governed: Carriage as Signed Rows . . . . . . . . . . .  24
+   10. What Is Not Claimed, and What Is Weak . . . . . . . . . . . .  27
+   11. Relationship to Other Work  . . . . . . . . . . . . . . . . .  30
+     11.1.  Signed Rows  . . . . . . . . . . . . . . . . . . . . . .  30
+     11.2.  Prior Work . . . . . . . . . . . . . . . . . . . . . . .  30
+   12. After the Public Announcement (2026-12-02)  . . . . . . . . .  31
+   13. Implementation Status . . . . . . . . . . . . . . . . . . . .  32
 
 
 
@@ -114,17 +114,17 @@ Moore                      Expires 5 June 2027                  [Page 2]
 Internet-Draft              Holon Declaration              December 2026
 
 
-   14. Security Considerations . . . . . . . . . . . . . . . . . . .  33
-     14.1.  Holons as Information Hazards  . . . . . . . . . . . . .  34
+   14. Security Considerations . . . . . . . . . . . . . . . . . . .  32
+     14.1.  Holons as Information Hazards  . . . . . . . . . . . . .  33
    15. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  36
    16. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  36
    17. References  . . . . . . . . . . . . . . . . . . . . . . . . .  36
      17.1.  Normative References . . . . . . . . . . . . . . . . . .  36
-     17.2.  Informative References . . . . . . . . . . . . . . . . .  36
+     17.2.  Informative References . . . . . . . . . . . . . . . . .  37
    Appendix A.  The Schema in CDDL . . . . . . . . . . . . . . . . .  37
    Appendix B.  Change Notes . . . . . . . . . . . . . . . . . . . .  40
    Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  40
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  40
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  41
 
 1.  Introduction
 
@@ -205,19 +205,19 @@ Internet-Draft              Holon Declaration              December 2026
    as one blob with one digest, and each claim about it is one signed
    row that cites that digest (Section 9), a carrier handles a holon
    with the same objects it handles everything else with: rows, digests,
-   scopes and tombstones.  The aim is that a hazardous holon is
-   moderated as any other hazardous content is.  This document defines
-   none of the rules for that; the carrier defines them, and
-   Section 14.1 states how far they reach today, which is not yet as far
-   as they reach for other content.
+   scopes and tombstones.  The aim is twofold: that a hazardous holon is
+   moderated as any other hazardous content is, and that anything at all
+   can be named by its digest and declared dangerous, with the metadata
+   a reader needs, without the thing itself being revealed.  This
+   document defines none of the rules for that; the carrier defines
+   them, and Section 14.1 states how far they reach today, which is not
+   yet as far as they reach for other content.
 
-
-
-
-
-
-
-
+   The charter also sets what this format is not.  It is not an
+   authority over what a signed row means, over whom a reader trusts, or
+   over transport; those belong to the documents that define them
+   (Section 11).  A numerical claim is not complete because a member for
+   it exists: it needs an executable realisation and a certificate.  The
 
 
 
@@ -226,11 +226,6 @@ Moore                      Expires 5 June 2027                  [Page 4]
 Internet-Draft              Holon Declaration              December 2026
 
 
-   The charter also sets what this format is not.  It is not an
-   authority over what a signed row means, over whom a reader trusts, or
-   over transport; those belong to the documents that define them
-   (Section 11).  A numerical claim is not complete because a member for
-   it exists: it needs an executable realisation and a certificate.  The
    charter's test for the whole is that certificates transfer to
    measured reality; a declaration records which of its claims have met
    that test and which have not (Section 4.1).
@@ -274,6 +269,11 @@ Internet-Draft              Holon Declaration              December 2026
       consumer) pair.
 
    Budget:  What a consumer needs of a view.  It is not a claim that the
+      need is met.
+
+   Certificate:  The claim that a need is met: for one named view and
+      consumer, with a bound no looser than that consumer's budget, and
+      evidence.
 
 
 
@@ -281,12 +281,6 @@ Moore                      Expires 5 June 2027                  [Page 5]
 
 Internet-Draft              Holon Declaration              December 2026
 
-
-      need is met.
-
-   Certificate:  The claim that a need is met: for one named view and
-      consumer, with a bound no looser than that consumer's budget, and
-      evidence.
 
    Regime:  Where the declaration is meant to hold.  (The declarer's
       tier table uses "window" for something else, the range of budgets
@@ -330,6 +324,12 @@ Internet-Draft              Holon Declaration              December 2026
     +----------------+-------------+---------------------------------+
     | id             | yes         | lower-case words joined by full |
     |                |             | stops: ladder.atoms, air        |
+    +----------------+-------------+---------------------------------+
+    | name, plain    | yes         | its name, and one or two plain  |
+    |                |             | sentences saying what it is     |
+    +----------------+-------------+---------------------------------+
+    | status         | yes         | Section 4.1                     |
+    +----------------+-------------+---------------------------------+
 
 
 
@@ -338,12 +338,6 @@ Moore                      Expires 5 June 2027                  [Page 6]
 Internet-Draft              Holon Declaration              December 2026
 
 
-    +----------------+-------------+---------------------------------+
-    | name, plain    | yes         | its name, and one or two plain  |
-    |                |             | sentences saying what it is     |
-    +----------------+-------------+---------------------------------+
-    | status         | yes         | Section 4.1                     |
-    +----------------+-------------+---------------------------------+
     | standing       | yes         | Section 4.2                     |
     +----------------+-------------+---------------------------------+
     | carrier        | yes         | state, in words; unit_log10_m   |
@@ -386,6 +380,12 @@ Internet-Draft              Holon Declaration              December 2026
     |                | only        | record this declares, quoted    |
     |                | (others     |                                 |
     |                | may)        |                                 |
+    +----------------+-------------+---------------------------------+
+    | remainder      | no          | what it owes upward, in words;  |
+    |                |             | never checked.  Meant for a     |
+    |                |             | tier, a sector or a recorded    |
+    |                |             | row; allowed anywhere           |
+    +----------------+-------------+---------------------------------+
 
 
 
@@ -394,12 +394,6 @@ Moore                      Expires 5 June 2027                  [Page 7]
 Internet-Draft              Holon Declaration              December 2026
 
 
-    +----------------+-------------+---------------------------------+
-    | remainder      | no          | what it owes upward, in words;  |
-    |                |             | never checked.  Meant for a     |
-    |                |             | tier, a sector or a recorded    |
-    |                |             | row; allowed anywhere           |
-    +----------------+-------------+---------------------------------+
     | price          | tier and    | Section 4.6.1                   |
     |                | sector (a   |                                 |
     |                | recorded    |                                 |
@@ -442,6 +436,12 @@ Internet-Draft              Holon Declaration              December 2026
     +----------------+-------------+---------------------------------+
     | not_claimed,   | no          | free text, never checked        |
     | owed           |             |                                 |
+    +----------------+-------------+---------------------------------+
+
+                                 Table 1
+
+   The members of Section 4.8 are additional to this table.
+
 
 
 
@@ -449,12 +449,6 @@ Moore                      Expires 5 June 2027                  [Page 8]
 
 Internet-Draft              Holon Declaration              December 2026
 
-
-    +----------------+-------------+---------------------------------+
-
-                                 Table 1
-
-   The members of Section 4.8 are additional to this table.
 
 4.  The Closed Vocabularies
 
@@ -498,6 +492,12 @@ Internet-Draft              Holon Declaration              December 2026
 
                                  Table 2
 
+   These six are the draw layer's, adopted as they stand.  They do not
+   replace the other vocabularies in use, and version 0 does not claim
+   to.  How the three line up:
+
+
+
 
 
 
@@ -505,10 +505,6 @@ Moore                      Expires 5 June 2027                  [Page 9]
 
 Internet-Draft              Holon Declaration              December 2026
 
-
-   These six are the draw layer's, adopted as they stand.  They do not
-   replace the other vocabularies in use, and version 0 does not claim
-   to.  How the three line up:
 
    +===============+============+====================+================+
    | here          |draw layer  | the tier table     | the twin's     |
@@ -554,6 +550,10 @@ Internet-Draft              Holon Declaration              December 2026
    | sector        |            |                    |                |
    +---------------+------------+--------------------+----------------+
    | quoted, not   |            | BANKED, BUILT,     | PROJECTED      |
+   | mapped (row)  |            | GATED, FENCED,     | ("Extrapolated |
+   |               |            | CERTIFIED-STRICT,  | from certified |
+   |               |            | ABSENT, "referee", | lower tiers",  |
+   |               |            | "MEASURED once",   | always with an |
 
 
 
@@ -562,10 +562,6 @@ Moore                      Expires 5 June 2027                 [Page 10]
 Internet-Draft              Holon Declaration              December 2026
 
 
-   | mapped (row)  |            | GATED, FENCED,     | ("Extrapolated |
-   |               |            | CERTIFIED-STRICT,  | from certified |
-   |               |            | ABSENT, "referee", | lower tiers",  |
-   |               |            | "MEASURED once",   | always with an |
    |               |            | "MEASURED on 1+1D  | interval)      |
    |               |            | only"              |                |
    +---------------+------------+--------------------+----------------+
@@ -610,6 +606,10 @@ Internet-Draft              Holon Declaration              December 2026
    +----------+------------------+------------------------------------+
    | input    | taken from       | nothing more                       |
    |          | outside the      |                                    |
+   |          | ladder           |                                    |
+   +----------+------------------+------------------------------------+
+   | medium   | something others | at least one view                  |
+   |          | are seen through |                                    |
 
 
 
@@ -618,10 +618,6 @@ Moore                      Expires 5 June 2027                 [Page 11]
 Internet-Draft              Holon Declaration              December 2026
 
 
-   |          | ladder           |                                    |
-   +----------+------------------+------------------------------------+
-   | medium   | something others | at least one view                  |
-   |          | are seen through |                                    |
    |          | or conditioned   |                                    |
    |          | on               |                                    |
    +----------+------------------+------------------------------------+
@@ -660,20 +656,6 @@ Internet-Draft              Holon Declaration              December 2026
    Whatever the standing, a certificate that is given MUST name what it
    is for (Section 4.6).
 
-
-
-
-
-
-
-
-
-
-Moore                      Expires 5 June 2027                 [Page 12]
-
-Internet-Draft              Holon Declaration              December 2026
-
-
 4.3.  Step
 
           +===========+=========================================+
@@ -684,6 +666,14 @@ Internet-Draft              Holon Declaration              December 2026
           |           | state is computed and does not move)    |
           +-----------+-----------------------------------------+
           | static    | it is given as it stands, and nothing   |
+
+
+
+Moore                      Expires 5 June 2027                 [Page 12]
+
+Internet-Draft              Holon Declaration              December 2026
+
+
           |           | computes it                             |
           +-----------+-----------------------------------------+
           | generated | built by rule from a seed.  It has no   |
@@ -723,13 +713,6 @@ Internet-Draft              Holon Declaration              December 2026
     |               |                   |          | honest           |
     +---------------+-------------------+----------+------------------+
 
-
-
-Moore                      Expires 5 June 2027                 [Page 13]
-
-Internet-Draft              Holon Declaration              December 2026
-
-
                                   Table 6
 
    function and theory_change are the rule the scale ladder's code
@@ -739,6 +722,14 @@ Internet-Draft              Holon Declaration              December 2026
    describe what the engine does where that rule is not met. shared_edge
    names the construction the ladder's code describes: at each shared
    edge the two rungs draw the same thing in the same place.  A fade
+
+
+
+Moore                      Expires 5 June 2027                 [Page 13]
+
+Internet-Draft              Holon Declaration              December 2026
+
+
    across context holds only with its debt written beside it.  Neither
    is the ontology session's, and neither is checked beyond the basis
    file existing.  shared_edge is a weaker claim than function: by the
@@ -776,16 +767,6 @@ Internet-Draft              Holon Declaration              December 2026
    8-bit display channel).  A consumer MAY state no budget; the consumer
    a certificate is for MUST state one.
 
-
-
-
-
-
-Moore                      Expires 5 June 2027                 [Page 14]
-
-Internet-Draft              Holon Declaration              December 2026
-
-
 4.6.  Certificates
 
      +=========+=====================================================+
@@ -797,6 +778,14 @@ Internet-Draft              Holon Declaration              December 2026
      | scene   | for a generated holon: an exact section law, and a  |
      |         | transport cost against a frozen reference sample    |
      +---------+-----------------------------------------------------+
+
+
+
+Moore                      Expires 5 June 2027                 [Page 14]
+
+Internet-Draft              Holon Declaration              December 2026
+
+
      | bound   | a stated bound on the named consumer's error        |
      +---------+-----------------------------------------------------+
      | floor   | a stated lower bound on a measured quantity the     |
@@ -834,14 +823,6 @@ Internet-Draft              Holon Declaration              December 2026
    generated holon holds no other kind: it has no fine motion to close
    over, so Closed does not describe it (scene_not_generated).
 
-
-
-
-Moore                      Expires 5 June 2027                 [Page 15]
-
-Internet-Draft              Holon Declaration              December 2026
-
-
 4.6.1.  The Price
 
    A price is not a certificate; it is its own member:
@@ -853,6 +834,14 @@ Internet-Draft              Holon Declaration              December 2026
    target loses when this block leaves the dictionary, as the declarer's
    removability gate reads it, or as an earlier search of the record
    read the same increment (the evidence says which).  It is a price,
+
+
+
+Moore                      Expires 5 June 2027                 [Page 15]
+
+Internet-Draft              Holon Declaration              December 2026
+
+
    with nothing removed from the running system.  value may be below
    zero. se is its standard error and null its null reads, where the
    record gives them.
@@ -890,14 +879,6 @@ Internet-Draft              Holon Declaration              December 2026
    not its own record.  And no declaration of the register may cite the
    register itself or the fixtures of Section 7 (self_cited).
 
-
-
-
-Moore                      Expires 5 June 2027                 [Page 16]
-
-Internet-Draft              Holon Declaration              December 2026
-
-
 4.7.  Marks, Labels and Joins
 
    draw.marks are the draw engine's kinds: quad, line, arc, disc, box,
@@ -907,6 +888,15 @@ Internet-Draft              Holon Declaration              December 2026
    scale ladder the label MUST be the engine's own label for that status
    (the label table of the vocabulary), checked against the engine.  For
    anything else the label is the declarer's and is not checked.
+
+
+
+
+
+Moore                      Expires 5 June 2027                 [Page 16]
+
+Internet-Draft              Holon Declaration              December 2026
+
 
 4.8.  Members for a Thing That Is Checked, Not Measured
 
@@ -946,14 +936,6 @@ Internet-Draft              Holon Declaration              December 2026
    *  specification on a view: { status, states, evidence }: the
       definition the view is checked against, where that definition is
       itself proved or model_checked (specification_unbacked otherwise).
-
-
-
-Moore                      Expires 5 June 2027                 [Page 17]
-
-Internet-Draft              Holon Declaration              December 2026
-
-
       The view's own status says what is true of the code. proved on a
       view means the code is proved, not only its definition.  So a view
       whose definition is proved in Lean and whose code agrees with it
@@ -961,6 +943,16 @@ Internet-Draft              Holon Declaration              December 2026
 
    *  A run's input may be a whole tree: { tree, repository }, a git
       commit id.  It is not a sha256 and nothing checks it.
+
+
+
+
+
+
+Moore                      Expires 5 June 2027                 [Page 17]
+
+Internet-Draft              Holon Declaration              December 2026
+
 
    *  Standing function: a pure function of what it is given, with no
       state of its own.  It owes a computed step (function_not_computed)
@@ -1002,14 +994,6 @@ Internet-Draft              Holon Declaration              December 2026
    an implementation runs its checks.  There are two phases, and the
    phase is the only ordering:
 
-
-
-
-Moore                      Expires 5 June 2027                 [Page 18]
-
-Internet-Draft              Holon Declaration              December 2026
-
-
    Phase A, shape:  spec_unknown, member_missing, member_unexpected,
       type_wrong, id_malformed, vocabulary_unregistered.  A declaration
       that fails phase A fails with phase A's tokens alone, because
@@ -1018,53 +1002,15 @@ Internet-Draft              Holon Declaration              December 2026
    Phase B, meaning:  every remaining check runs on every well-shaped
       declaration, and all failures are reported together.
 
-   The phase B checks, by what they protect:
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Moore                      Expires 5 June 2027                 [Page 19]
+Moore                      Expires 5 June 2027                 [Page 18]
 
 Internet-Draft              Holon Declaration              December 2026
 
+
+   The phase B checks, by what they protect:
 
    +=============+====================================================+
    | what        | reasons                                            |
@@ -1110,18 +1056,20 @@ Internet-Draft              Holon Declaration              December 2026
    The checks added for Section 4.8 are check_unbacked,
    function_not_computed, plants_miscounted and specification_unbacked.
 
-   A declaration that stands on a failing one fails (below_fails), and
-   one that stands on a pending one is pending.  Two cases give
-   below_unresolved instead, because there is no one declaration to
-   stand on: the one below failed phase A, or its id is carried by more
 
 
 
-Moore                      Expires 5 June 2027                 [Page 20]
+
+
+Moore                      Expires 5 June 2027                 [Page 19]
 
 Internet-Draft              Holon Declaration              December 2026
 
 
+   A declaration that stands on a failing one fails (below_fails), and
+   one that stands on a pending one is pending.  Two cases give
+   below_unresolved instead, because there is no one declaration to
+   stand on: the one below failed phase A, or its id is carried by more
    than one declaration (each copy is id_duplicate, and the id then
    names nothing, whichever copy came first).  The meaning of each token
    is in the vocabulary file.
@@ -1161,22 +1109,25 @@ Internet-Draft              Holon Declaration              December 2026
    It becomes checkable by a third party only when the file travels by
    digest; a third party that re-runs it says so in its own name.
 
+
+
+
+
+
+
+
+
+Moore                      Expires 5 June 2027                 [Page 20]
+
+Internet-Draft              Holon Declaration              December 2026
+
+
    ladder_disagrees runs the other way from the rest: it checks the
    engine against the registry.  The engine prints each rung's name,
    unit, status label, band, cuts and the kinds of mark it emits.  A
    declaration that names a rung MUST agree in all of them; two
    declarations MUST NOT claim one rung; and a rung the engine draws
    that no declaration carries is itself a refusal.
-
-
-
-
-
-
-Moore                      Expires 5 June 2027                 [Page 21]
-
-Internet-Draft              Holon Declaration              December 2026
-
 
 6.  The Register
 
@@ -1219,6 +1170,14 @@ Internet-Draft              Holon Declaration              December 2026
 
    *  the three declarations of the frame (Section 12).
 
+
+
+
+Moore                      Expires 5 June 2027                 [Page 21]
+
+Internet-Draft              Holon Declaration              December 2026
+
+
    The tier rows came to this.  A tier owes a closure and a price.  Of
    the six rows the table calls physical tiers, one has both on record
    in a form this format can check:
@@ -1226,14 +1185,6 @@ Internet-Draft              Holon Declaration              December 2026
    *  The fluid element is a tier.  Closed: the staggered chart's
       continuity defect on the driven arms, D = 0.180 against the
       stake's 0.2, which the record itself says was met by "a third of
-
-
-
-Moore                      Expires 5 June 2027                 [Page 22]
-
-Internet-Draft              Holon Declaration              December 2026
-
-
       one SE".  Carried: the hydrodynamic block's removal price, +0.0390
       +/- 0.0073 on the weakest seed, against beta = 0.02, the one
       budget the record's run was read at; less two standard errors that
@@ -1270,31 +1221,19 @@ Internet-Draft              Holon Declaration              December 2026
    recorded row is not a weaker tier: it is a row this format cannot yet
    check.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Moore                      Expires 5 June 2027                 [Page 23]
-
-Internet-Draft              Holon Declaration              December 2026
-
-
    Of the ladder's 15 boundaries, as declared: none is a function, 11
    are shared_edge, 3 are context and 1 is a theory_change, each with
    what is owed written beside it.  One comes near a function: the Local
    Group's Milky Way is the first 1300 points of the generator the Milky
    Way rung draws 3800 of, but the rest of that rung is its own, so the
+
+
+
+Moore                      Expires 5 June 2027                 [Page 22]
+
+Internet-Draft              Holon Declaration              December 2026
+
+
    rung as a whole is not.  No rung carries a certificate.  The
    relations other than the engine's own dump are a reading of the code
    by one author; they are a claim to be checked, not a finding.  The
@@ -1337,19 +1276,19 @@ Internet-Draft              Holon Declaration              December 2026
    *  the scene certificate's two objects: lean/CIRISHolon/
       SceneCert.lean.
 
-
-
-
-
-Moore                      Expires 5 June 2027                 [Page 24]
-
-Internet-Draft              Holon Declaration              December 2026
-
-
    Nothing in this document is proved.  The compiler checks that a
    declaration is well formed, that a certificate names what it is for,
    and that what is cited exists and hashes as stated.  It does not
    check that the evidence supports the claim.
+
+
+
+
+
+Moore                      Expires 5 June 2027                 [Page 23]
+
+Internet-Draft              Holon Declaration              December 2026
+
 
 9.  Being Governed: Carriage as Signed Rows
 
@@ -1397,7 +1336,12 @@ Internet-Draft              Holon Declaration              December 2026
 
 
 
-Moore                      Expires 5 June 2027                 [Page 25]
+
+
+
+
+
+Moore                      Expires 5 June 2027                 [Page 24]
 
 Internet-Draft              Holon Declaration              December 2026
 
@@ -1453,7 +1397,7 @@ Internet-Draft              Holon Declaration              December 2026
 
 
 
-Moore                      Expires 5 June 2027                 [Page 26]
+Moore                      Expires 5 June 2027                 [Page 25]
 
 Internet-Draft              Holon Declaration              December 2026
 
@@ -1509,7 +1453,7 @@ Internet-Draft              Holon Declaration              December 2026
 
 
 
-Moore                      Expires 5 June 2027                 [Page 27]
+Moore                      Expires 5 June 2027                 [Page 26]
 
 Internet-Draft              Holon Declaration              December 2026
 
@@ -1565,7 +1509,7 @@ Internet-Draft              Holon Declaration              December 2026
 
 
 
-Moore                      Expires 5 June 2027                 [Page 28]
+Moore                      Expires 5 June 2027                 [Page 27]
 
 Internet-Draft              Holon Declaration              December 2026
 
@@ -1621,7 +1565,7 @@ Internet-Draft              Holon Declaration              December 2026
 
 
 
-Moore                      Expires 5 June 2027                 [Page 29]
+Moore                      Expires 5 June 2027                 [Page 28]
 
 Internet-Draft              Holon Declaration              December 2026
 
@@ -1677,7 +1621,7 @@ Internet-Draft              Holon Declaration              December 2026
 
 
 
-Moore                      Expires 5 June 2027                 [Page 30]
+Moore                      Expires 5 June 2027                 [Page 29]
 
 Internet-Draft              Holon Declaration              December 2026
 
@@ -1733,7 +1677,7 @@ Internet-Draft              Holon Declaration              December 2026
 
 
 
-Moore                      Expires 5 June 2027                 [Page 31]
+Moore                      Expires 5 June 2027                 [Page 30]
 
 Internet-Draft              Holon Declaration              December 2026
 
@@ -1789,7 +1733,7 @@ Internet-Draft              Holon Declaration              December 2026
 
 
 
-Moore                      Expires 5 June 2027                 [Page 32]
+Moore                      Expires 5 June 2027                 [Page 31]
 
 Internet-Draft              Holon Declaration              December 2026
 
@@ -1845,7 +1789,7 @@ Internet-Draft              Holon Declaration              December 2026
 
 
 
-Moore                      Expires 5 June 2027                 [Page 33]
+Moore                      Expires 5 June 2027                 [Page 32]
 
 Internet-Draft              Holon Declaration              December 2026
 
@@ -1901,7 +1845,7 @@ Internet-Draft              Holon Declaration              December 2026
 
 
 
-Moore                      Expires 5 June 2027                 [Page 34]
+Moore                      Expires 5 June 2027                 [Page 33]
 
 Internet-Draft              Holon Declaration              December 2026
 
@@ -1921,6 +1865,65 @@ Internet-Draft              Holon Declaration              December 2026
 
    *  *No roster.* Whether a signer's claims about a hazardous holon are
       believed is decided by each reader's trust set, as for any claim.
+
+   *Declaring a hazard without revealing it.* The format already lets a
+   declaration cite an engine, a piece of evidence or any other artefact
+   by digest alone (Section 4.8).  A digest names a thing exactly and
+   discloses nothing of it.  This is the property a hazard needs.  A
+   party that holds something dangerous (a model, a design, a data set,
+   a recipe, or a declared model of some thing in the world) can:
+
+   1.  compute the digest of the bytes, and keep the bytes;
+
+   2.  write a declaration whose members carry what a reader needs to
+       act and no more: what kind of thing it is, in what regime it
+       applies, who would read it, what is not claimed, and the digest;
+
+   3.  have a signed row cite that declaration, so that the statement
+       "this digest is hazardous, and here is what it is a hazard of" is
+       attributable to its signer and can be contradicted by another.
+
+   A reader of that row can decide what it must decide (whether to keep,
+   serve, forward or act on a blob with that digest) and cannot learn
+   what it must not (the content).  A holder checks what it holds
+   against the digest and learns only whether it matches.  A carrier
+   that matches digests where content is published or shared can refuse
+   the match without ever having held a description of the content.  The
+   declaration is the metadata; the hazard stays where it was.
+
+   The limits are those of any digest:
+
+   *  A digest matches identical bytes only.  A changed copy has a
+      different digest, so a hazard declaration is a statement about one
+      artefact, not about every form of the thing it describes.
+
+
+
+
+
+Moore                      Expires 5 June 2027                 [Page 34]
+
+Internet-Draft              Holon Declaration              December 2026
+
+
+   *  A digest of something short or guessable can be confirmed by
+      guessing.  A hazard declaration tells those who already hold the
+      bytes that they hold them, and tells a determined guesser when a
+      guess is right.
+
+   *  The metadata is itself information.  A declaration that says
+      enough to be useful can say enough to direct attention; what to
+      put in the free-text members is the declarer's judgement, and this
+      format does not check it.
+
+   *  Evidence by digest alone makes the answer pending (Section 5): the
+      compiler fetches nothing, so the hazard is the declarer's
+      attestation, believed or not according to each reader's trust set.
+
+   *  Version 0 has no token that says "this declaration is a hazard
+      notice".  The statement is carried today by the row that cites the
+      declaration and by the declaration's free text.  A member or a
+      kind for it is not defined here.
 
    *How far this reaches today.* Under the carrier cited in Section 11,
    at the revision cited, a holon:claim row is placed at federation
@@ -1951,9 +1954,6 @@ Internet-Draft              Holon Declaration              December 2026
    they carry, and SHOULD NOT build a path by which a model reaches a
    reader without passing it.
 
-   The limit is the one stated throughout: the compiler does not judge
-   what a holon is of.  holds says nothing about whether a holon is safe
-   to publish, and a hazardous holon can hold.
 
 
 
@@ -1961,6 +1961,10 @@ Moore                      Expires 5 June 2027                 [Page 35]
 
 Internet-Draft              Holon Declaration              December 2026
 
+
+   The limit is the one stated throughout: the compiler does not judge
+   what a holon is of.  holds says nothing about whether a holon is safe
+   to publish, and a hazardous holon can hold.
 
 15.  Privacy Considerations
 
@@ -2006,10 +2010,6 @@ Internet-Draft              Holon Declaration              December 2026
               JSON Data Structures", RFC 8610, DOI 10.17487/RFC8610,
               June 2019, <https://www.rfc-editor.org/rfc/rfc8610>.
 
-17.2.  Informative References
-
-
-
 
 
 
@@ -2017,6 +2017,8 @@ Moore                      Expires 5 June 2027                 [Page 36]
 
 Internet-Draft              Holon Declaration              December 2026
 
+
+17.2.  Informative References
 
    [I-D.moore-scitt-ciris-ceg]
               Moore, E., "Signed Attestation Rows of the CIRIS Epistemic
@@ -2064,8 +2066,6 @@ Appendix A.  The Schema in CDDL
      ; a recorded row's: the words must occur in the file
      ? row: { path: text1, quote: text1 },
      ? remainder: text1,
-     certificate: certificate,
-     ; a tier's: the id of a consumer of one of its views
 
 
 
@@ -2074,6 +2074,8 @@ Moore                      Expires 5 June 2027                 [Page 37]
 Internet-Draft              Holon Declaration              December 2026
 
 
+     certificate: certificate,
+     ; a tier's: the id of a consumer of one of its views
      ? carried_by: text1,
      ; a sector's: ids of consumers of its views
      ? tested_against: [+ text1],
@@ -2120,8 +2122,6 @@ Internet-Draft              Holon Declaration              December 2026
              / { external: text1 } / { gate: text1 }
 
    view = { id: text1, reads: text1, consumers: [* consumer] }
-   consumer = {
-     id: text1,
 
 
 
@@ -2130,6 +2130,8 @@ Moore                      Expires 5 June 2027                 [Page 38]
 Internet-Draft              Holon Declaration              December 2026
 
 
+   consumer = {
+     id: text1,
      kind: "renderer" / "tier_above" / "law" / "person" / "verifier",
      ? budget: { quantity: text1, bound: bound-number, unit: unit },
      ; a tier_above's: the declared holon that stands on this one
@@ -2176,8 +2178,6 @@ Internet-Draft              Holon Declaration              December 2026
    ; standing //= "function"
    ; view     //= ( ? status: status, ? evidence: [+ evidence] )
    ; consumer //= ( kind: "dependent", pin: text1 )
-   ; budget   //= { quantity: text1, agrees_with: text1, over: text1 }
-   ; evidence //= { digest: sha256, name: text1,
 
 
 
@@ -2186,6 +2186,8 @@ Moore                      Expires 5 June 2027                 [Page 39]
 Internet-Draft              Holon Declaration              December 2026
 
 
+   ; budget   //= { quantity: text1, agrees_with: text1, over: text1 }
+   ; evidence //= { digest: sha256, name: text1,
    ;                ? repository: text1, ? commit: text1 }
    ;           / { run: text1,
    ;               inputs: [+ { digest: sha256, name: text1 }],
@@ -2231,8 +2233,6 @@ Acknowledgments
    CIRIS Constitution and the CIRIS kernel, as relayed.  The three
    adversarial reviews of 2026-11-23 shaped the tier and price rules.
 
-Author's Address
-
 
 
 
@@ -2242,11 +2242,11 @@ Moore                      Expires 5 June 2027                 [Page 40]
 Internet-Draft              Holon Declaration              December 2026
 
 
+Author's Address
+
    Eric Moore
    CIRIS L3C
    Email: eric@ciris.ai
-
-
 
 
 

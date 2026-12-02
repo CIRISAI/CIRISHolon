@@ -190,7 +190,7 @@ at one).
 
 | plant | gate |
 |---|---|
-| the two operands of the coin's sum swapped | K1 |
+| the four-square sum of the norm taken as `(r² + r²) + (l² + l²)` instead of left to right | K1 |
 | the travel half moves a mover two cells | K2 |
 | the coarse law given the wrong coin | K3 |
 | one transition not posted; the bank not restored | K4 |
@@ -199,6 +199,11 @@ at one).
 | one `v128` instruction added | K7 |
 | the exact read written as `r' = r + l`, `l' = l − r` | X1 stays green, X2 red |
 | one exact product not widened before the sum | X1 |
+
+**Amendment, before the run (2026-12-01).** The K1 plant first written, "the two operands of
+the coin's sum swapped", cannot turn any gate red: IEEE addition is commutative, so the
+swapped sum has the same bits. It is replaced by a reassociation of the four-term sum, which
+does change bits. No gate has been run against a pin.
 
 **Branches, one per outcome:**
 

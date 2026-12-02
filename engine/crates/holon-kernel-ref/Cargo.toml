@@ -12,3 +12,4 @@ description = "The Rust referee and pin writer for the hand-written WebAssembly 
 holon-closure = { path = "../holon-closure" }
 holon-draw = { path = "../holon-draw" }
 holon-unify = { path = "../holon-unify" }
+holon-chem = { path = "../holon-chem" }

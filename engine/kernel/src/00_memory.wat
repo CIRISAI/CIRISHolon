@@ -3,7 +3,7 @@
 ;; view_w 40 i32, state 44 i32, bank_t 48 i64, mark_count 56 i32, ledger_count 60 i32,
 ;; budget_marks 64 i32, budget_work 68 i32, exact_t 72 i32.
 
-(memory (export "memory") 482 482)
+(memory (export "memory") 483 483)
 
 (global $WIDTH   i32 (i32.const 601))
 (global $HALF    i32 (i32.const 300))
@@ -48,3 +48,9 @@
 (global $INIT2  i32 (i32.const 0x1E01000))
 (global $OPS2   i32 (i32.const 0x1E02000))
 (global $PROP2  i32 (i32.const 0x1E10000))
+
+;; SPEC_S3 section 2: the S3 tier (the nucleus, DECLARED). Header fields (byte offsets):
+;; row3 256 i32, refusals3 260 i32, mark_count3n 264 i32, cpp3n 272 f64, t3n 280 i64,
+;; binding3 288 f64. The table segment lives at NUC3 (generated fragment 96_table3n.wat).
+(global $NUC3    i32 (i32.const 0x1E20000))
+(global $MARKS3N i32 (i32.const 0x1E20400))

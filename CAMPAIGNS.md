@@ -721,4 +721,9 @@ charges, the couplings and the third family's masses.
   every float cell equal to the integer walk and to the WebGPU shader's 131,072 integers. Gates
   J1 to J7 and Y1 to Y3 green, eleven plants caught; a fine frame 2.1 ms
   (`engine/kernel/S1_RESULTS.md`, `engine/SCAFFOLD.md` §11).
-- **45. S2, links with the closure gate:** the next scaffold step; staked as TRIPLET-C1's carrier.
+- **45. S2, links with the closure gate:** built; gates G1 to G8 green, nine plants caught (`engine/kernel/S2_RESULTS.md`).
+- **46. S3, the nucleus, DECLARED:** built on a table of ten measured rows; gates N1 to N7 green, eight plants
+  caught; the swap to a derived table is the nucleus path (`engine/kernel/S3_RESULTS.md`, `engine/SCAFFOLD.md` §13).
+- **47. TRIPLET-C1, one boundary in place of the triplet:** staked (`conformance/unify/TRIPLET_C1_STAKE.md`);
+  the hand calculation is `TRIPLET_C1_HAND.md`.
+- **48. LORENTZ2, the partners on the walk:** staked (`conformance/unify/LORENTZ2_STAKE.md`).

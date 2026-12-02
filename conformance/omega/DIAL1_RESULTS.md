@@ -44,4 +44,5 @@ treated alike the shares stay at thirds whatever the history does, by symmetry (
 paper argument before it). Exact thirds are the three axes being equivalent. In the model a
 charge of a third is as exact as space is the same in its three directions, and the measured
 neutrality of matter reads as a measurement of that sameness: with `u = 1 - F_1`, `d = -F_1` and the
-electron at `-1`, hydrogen's charge under an uneven drive is `-3 d`.
+electron at `-1`, three quarks of one colour shift by `-3 d` under an uneven drive, and a proton
+with one quark of each colour does not shift at first order (`COLOUR1_RESULTS.md`).

@@ -1,6 +1,6 @@
 # GANTT3 — where the programme stands, 2026-12-02
 
-*`GANTT.md` is the build graph. `GANTT2.md` is the running log, appended campaign by campaign.
+*`GANTT.md` is the build graph. `GANTT2.md` is the plan by tier.
 This file is the third view: the LIVE FRONTS as of today, what each has read, what it still
 owes, and what closes it. It is rewritten, not appended. The previous text (2026-11-23, with
 its 2026-11-28 update) is in git at `92d284f8`. Every claim cites its record.*
@@ -25,6 +25,7 @@ and 36 convergent findings (`STANCE.md`; `TIERS.md` §7).
 |---|---|---|---|
 | **The unification lane** (`engine/crates/holon-unify`; `conformance/unify/`; `TIERS.md` §7) | banked, fifteen campaigns: GROUP1, CHARGES1, RUNNING1, MASSES1, SPECTRUM1, GENERATIONS1, LINKS-1, CELL1, ORDER_LIMIT1, TRIPLET1 (pull request #124: the couplings fix the colour-triplet Higgs at a median `6.17e15` GeV and pin the Dimopoulos–Wilczek effective mass to it; `p → K⁺ ν̄` median `6.6e26` yr) and LORENTZ1 (pull request #125: the photon's speed unrenormalised exactly on the split walk, `κ = −3.063`; Cayley walk `−4.690`), then RCHARGES1, SPLIT1, TRIPLET-C1 and LORENTZ2 (next row); 77 hits and 36 ledger rows over the whole record (`STANCE.md`) | the term that restores the electron's speed (campaign 44), staked next | each staked before its run |
 | **The frame** (`FRAME.md`, `PREDICTIONS.md`, `OBJECT.md`) | the law of step order (12 of 12 cells); the fixed-duration walk; FRAME-JOIN-1 (`r = 1.929`); the lightest neutrino `2.2404` meV, normal ordering `61.36` meV under `64.2`; washout above 46 met blind at `K = 55.25` | campaigns 34 to 39 (`CAMPAIGNS.md` H): the light quarks' thresholds, the seesaw neutrino at `M*`, why three families, the order coefficient at `K = 261` | each staked before its run |
+| **The beat and the word** (`conformance/omega/`: KERNEL-READ-2, BEAT-CYCLE-1, MASS-PERIOD-1, RENT-CUT-1, DIAL-1, DIAL-2, COLOUR-1; `STEELMAN.md`) | a beat of three frames with the axes turned; a read after one or two frames leaves `0.333334` and `0.666666`; an influence alike on the three axes leaves the shares, one on a single axis moves them by `-2z, +z, +z`; colour as the turn of the beat, one of each colour keeping its charge (`0.00003` against `0.011`); upkeep `7.873 %` per beat; the kernel read tier and S1 on the cycled beat built and in review (pull requests #168, #170) | which of the beat's 36 nodes a read keeps (campaign 100); the one-loop speeds on the beat (campaigns 44, 79); the two beat bits and parity in the walk (campaign 90); the cycled walk's coarse law (campaign 106); the constant drive at a longer history (campaign 105) | one speed left by the read, and the loop on the beat staked before it is read |
 | **The ladder story** (`docs/ladder/`, pull requests #112 to #121) | every scene a live engine simulation drawn only through `holon-draw`: the walk (`holon_closure::walk`), water (`holon_render::tip3p`), the drop and the grass (`ciris_sim_core::ambient`), the horizon clock (`holon_closure::frame::horizon_fraction_step`), which stops at the far end; one bottom dock with a live engine line; touch never pauses | the cosmos scenes on `sim/cosmos` (`ciris_sim_core::gravity`: N-body, Kepler, the solar system, a galaxy, the Zel'dovich web) | the scenes live on the deployed page, moving through every hold on a phone |
 | **The stabilizer-rank board** (`conformance/rank/`; `unitaryfoundation/stabrank`) | witness equivalence answered: two classes of rank-6 decompositions of `|H⟩^⊗6`, the V-split class not on the board; upstream #207 merged 2026-12-01 18:38 UTC (`qubit_sqrtT` `m = 8, 9, 10`, `χ ≥ 7`) and #210 merged 2026-12-01 23:45 UTC (`qubit_H` `m = 8, 10`; cat `m = 9, 10`), both approved by the maintainer; #212 merged 2026-12-02 with all checks passing (the V-split class at `qubit_H` `m = 6`, with a checker) | #212's review; campaign 50 (the entangling Cliffords that fix `|H⟩^⊗6`) | upstream's review of #212 |
 | **Stabilizer fidelity** (`conformance/rank/STABFID45_RESULTS.md`) | exact `F` banked to `n = 10`; STABFID-6 (campaign 8) drafted | arm B, the 4-qubit inequality | the lead's word on the blind arm |
@@ -36,6 +37,7 @@ and 36 convergent findings (`STANCE.md`; `TIERS.md` §7).
 
 ## 2. Owed, in order
 
+0. The node read and the one-loop speeds on the beat (campaigns 100, 44, 79), then the two beat bits (campaign 90).
 1. The first declared-to-derived swaps: the couplings table, then the nucleus path (the hadron, the two-nucleon law, the shells), each staked before its run.
 2. S5 of the scaffold: the molecule and the fluid.
 3. The digest set at this merge's green main, sent to the Constitution.
@@ -47,4 +49,6 @@ and 36 convergent findings (`STANCE.md`; `TIERS.md` §7).
   rewritten when a front closes or a date passes.
 - A push is banked when the `verify` run is green; the prereg audit runs before a freeze is
   committed.
-- Root documents carry results, not misses; the misses live in `conformance/` and in git.
+- Root documents carry results and open campaigns. A document that has grown by dated appends is
+  moved whole into `archive/` and written fresh; run records stay in `conformance/`.
+- A live root document is cited by section name, never by line number.

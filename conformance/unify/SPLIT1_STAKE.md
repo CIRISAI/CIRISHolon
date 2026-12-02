@@ -57,3 +57,13 @@ Arm 2: `5.9e33` yr needs `f = 0.14/1120 = 1.24e-4` per TeV, so `m^2 = 8 060 mu` 
 ## Credit, to be checked before any results line cites it
 
 Heavy scalars reviving the minimal supersymmetric SU(5) against `p -> K+ nu-bar` (Hisano, Kobayashi, Kuwahara, Nagata, 2013), and the tension between the bottom threshold of Yukawa unification and proton decay in SO(10) (Dermisek, Mafi, Raby, 2000; Blazek, Dermisek, Raby, 2002). Recalled, not opened.
+
+## Amendment, before the run (after the plants' first run: 5 of 6 passed, P-decouple found no root)
+
+The solve as frozen cannot find a root at heavy scalars, which is the campaign's whole region. At `m_0 = 32 000`, `mu = 4 000` the Higgsino mass falls from above the target to zero inside one step of the `rho^2` scan (the step moves `mu^2` by `0.25 m_0^2`), so the root lies between a defined value and an undefined one, and step 2 asked for two defined neighbours. No scan number has been computed. The rule changes as follows; nothing else does.
+
+2'. A bracket is two neighbouring values of the scan where either (a) both are defined and `mu − mu_target` has opposite signs, or (b) one is defined with `mu > mu_target` and the other is undefined (the edge of electroweak symmetry breaking, where `mu` falls to zero). In the bisection an undefined midpoint counts as below the target. Bisect until `|mu − mu_target| <= 1e-9 mu_target` at a defined midpoint or 200 halvings, whichever is first (the frozen `1e-10` in `rho^2` moves `mu` by up to `1e-10 m_0^2/(2 mu^2)` relative, `8e-4` at the grid's corner, so the stop is now on `mu` itself).
+
+2''. A bracket gives a root only if its best defined midpoint has `|mu − mu_target| <= 1e-6 mu_target`. This guards case (b): where the spectrum is undefined for another reason (a negative mass squared), `mu` does not pass through the target and the bracket is discarded. The roots counted in step 3 are the brackets that pass.
+
+P-root, P-old, P-solver and P-decouple are unchanged and now test this rule. Reported with the run: how many roots came from case (b).

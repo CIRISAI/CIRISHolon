@@ -471,8 +471,8 @@ is marked with where it lives. None is in the count until it is a row above.
   themselves are a closed view", which is the Mori–Zwanzig projection picture (a note; the
   reviewer credits it from memory).
 
-**Hits.** Sixty-six stakes of the project's own are recorded in the root documents as met
-(28 to 66 at the end of this file). Twenty-eight of them are also convergent findings and are marked so in the ledger. The count is of
+**Hits.** Seventy-three stakes of the project's own are recorded in the root documents as met
+(28 to 73 at the end of this file). Twenty-nine of them are also convergent findings and are marked so in the ledger. The count is of
 what these documents state, not of every met gate in `conformance/`.
 
 1. the Schwinger meson mass inside its frozen band, 18 of 18 points (`conformance/crystal/SCHWINGER3_RESULTS.md`);
@@ -701,3 +701,21 @@ Hits 59 to 66:
 66. SPLIT1 H5: the largest bottom threshold at a clearing point is `0.0001`, below `0.10` (`SPLIT1_RESULTS.md`).
 
 The count after RCHARGES1 and SPLIT1: hits `58 + 8 = 66`; hits that are also convergent findings `22 + 6 = 28` (R1 to R4, H3, H4); ledger rows `32 + 3 = 35`; NEW unchanged. The scaffold's kernel gates (`engine/kernel/S0_RESULTS.md`, `S1_RESULTS.md`) are engineering gates and are not counted here.
+
+**Ledger row 36** (TRIPLET-C1, 2026-12-01):
+
+| what was run | the published result reached | verdict | record |
+|---|---|---|---|
+| the engine's two-loop running over 3,851 survivors with a tower of orbifold levels in place of the triplet's threshold, and an exhaustive count of `Z_4^R`-allowed terms | the triplet has no zero mode on the interval and dimension-five proton decay vanishes by an R symmetry: Kawamura (hep-ph/0012125); Hall and Nomura (hep-ph/0103125) | HIT on C5: 54 allowed terms, 0 baryon-violating, the triplet's propagator element exactly zero; the discrete `Z_4^R` in place of their `U(1)_R` | `conformance/unify/TRIPLET_C1_RESULTS.md` |
+
+Hits 67 to 73:
+
+67. TRIPLET-C1 C1: 3,649 of 3,851 survivors have a solution, `0.9475`, inside `[0.70, 0.97]` (`conformance/unify/TRIPLET_C1_RESULTS.md`);
+68. TRIPLET-C1 C2: at the median the tower is one level, `ln(M_s/M_c) = 0.2441`, inside `[0.10, 0.45]` (`TRIPLET_C1_RESULTS.md`);
+69. TRIPLET-C1 C2b: a tower of 100 levels needs `alpha_s = 0.1087`, inside `[0.105, 0.113]` (`TRIPLET_C1_RESULTS.md`);
+70. TRIPLET-C1 C3: `M_c = 7.830e15` and `M_s = 9.994e15` GeV at the median, inside their bands (`TRIPLET_C1_RESULTS.md`);
+71. TRIPLET-C1 C4: with matter on the unified wall `0.5533` of survivors fall below Super-Kamiokande's bound counting levels sharply and `0.3891` with the zeta rule; no heavy vector on the horizon wall (`TRIPLET_C1_RESULTS.md`);
+72. TRIPLET-C1 C5: the kaon channel is zero (`TRIPLET_C1_RESULTS.md`);
+73. TRIPLET-C1 C6: the Higgsino mass is forbidden under `Z_4^R` and allowed once it breaks, counts 0 and 1 (`TRIPLET_C1_RESULTS.md`).
+
+The count after TRIPLET-C1: hits `66 + 7 = 73`; hits that are also convergent findings `28 + 1 = 29` (C5); ledger rows `35 + 1 = 36`; NEW unchanged.

@@ -532,3 +532,164 @@ now.
 - **33. A generated scene certified end to end.** Question: can a scene generator produce a
   scene whose tables certify end to end? Run: the generator on a held-out scene, its bars
   frozen first.
+
+## Results, 2026-11-30 to 2026-12-01
+
+*Appended; nothing above this heading was edited. Each entry gives the finding first, then its
+numbers and its record. HIT means a stake of the project's own met; CONVERGENT FINDING means the
+engine arrived at another programme's result, credited by name (`STANCE.md`, "Three words").*
+
+### E. The unification lane (`engine/crates/holon-unify`, records in `conformance/unify/`)
+
+The frame's matter excess sits at the grand-unification scale (`OBJECT.md`, the frame's own
+walk). This lane asks what the forces and the matter must be at that scale, one campaign per
+question, each staked before its code. Together they answer campaign 20 above for the groups, the
+charges, the couplings and the third family's masses.
+
+- **GROUP1: SO(10) is the smallest group that holds one generation in one representation.** Of the
+  132 irreducible representations of dimension 2 to 32 in the 30 compact simple groups of rank at
+  most 8, exactly 4 are chiral and anomaly-free: SO(10)'s 16 and 16bar, and E6's 27 and 27bar. SO(10)
+  (dimension 45) is the smallest; SU(5) holds a generation only as `5bar + 10`; every hit gives
+  `sin²θ_W = 3/8` at unification. Stakes G1, G2, G3 met: three HITs, each a CONVERGENT FINDING on
+  Georgi and Glashow, Fritzsch and Minkowski, Georgi, and Gürsey, Ramond and Sikivie
+  (`GROUP1_RESULTS.md`).
+- **CHARGES1: the generation's charges are the unique answer of their size.** An exhaustive search of
+  chiral, anomaly-free sets (182 million and 277 million nodes on the two arms) finds that 15 states
+  is the smallest set in which one field carries colour, weak isospin and hypercharge together, and
+  that at 15 states the only answer is the Standard Model generation `Q, u^c, d^c, L, e^c` with
+  `6Y = 1, −4, 2, −3, 6`, up to relabelling. With a neutral singlet the 16-state answers all lie in
+  the plane of `Y` and `B − L`, which is the 16 of SO(10). The smallest full-content set has 14
+  states, a family of twelve, found here. A CONVERGENT FINDING on Geng and Marshak, Minahan, Ramond
+  and Warner, Babu and Mohapatra, and Lohitsiri and Tong (`CHARGES1_RESULTS.md`).
+- **RUNNING1: the three couplings meet.** At two loops with superpartners at 3 TeV and
+  `tan β = 50`, the couplings meet at `M_U = 1.044e16` GeV with `1/α_U = 26.03`; the strong
+  coupling misses the meeting point by `D = −0.127`, inside the staked `|D| ≤ 0.69` by a factor of
+  5.4 (a HIT). The meeting falls inside the frame's epoch `1.25e16` to `1.85e16` GeV for
+  superpartners between 522 and 1724 GeV, and all three couplings meet exactly near 1.6 TeV at
+  `1.26e16` GeV (`RUNNING1_RESULTS.md`).
+- **MASSES1: the top mass, the strong coupling and the proton mass from the unification point.**
+  With one Yukawa coupling at `M_U` fixed by the tau mass, the run gives `m_t = 174.8` GeV against
+  `172.57` (1.3 %); read backwards it gives `tan β = 48.9`, inside the frame's reader range of 45 to
+  55. With no measured strong coupling anywhere, `α_s(M_Z) = 0.1196` against `0.1179`;
+  `Λ⁽³⁾ = 352` MeV against `338`; and the proton mass `0.977` GeV against `0.938`. Four HITs; the top
+  mass, `α_s` and the proton scale are CONVERGENT FINDINGS on Ananthanarayan, Lazarides and Shafi and
+  on Hall, Rattazzi and Sarid (`MASSES1_RESULTS.md`).
+- **SPECTRUM1: the superpartner spectrum the point admits.** Of 23,520 grid points, 18,859 break
+  electroweak symmetry and 3,851 also meet the bottom threshold and the coupling window. The
+  survivors are heavy: `μ > 0` at 2.6 to 19 TeV, first-family squarks from 3.8 TeV, a bino or a stau
+  lightest at 1 to 1.9 TeV, the gauginos in the ratio `1 : 1.9 : 5.3`. 3,440 of them pass the LHC
+  limits. The colour-triplet Higgsino gives `p → K⁺ ν̄` a median lifetime of `4.7e27` yr. Stakes S1,
+  S3, S4, S6 and S7 met: five HITs; the heavy spectrum is a CONVERGENT FINDING on Baer and Ferrandis
+  and on Blažek, Dermíšek and Raby (`SPECTRUM1_RESULTS.md`). The lifetime is the question TRIPLET1
+  takes up (campaign 41).
+- **GENERATIONS1: the walk's doublers come in twos, not threes.** The three-axis walk has 8 Weyl
+  nodes, 4 of each chirality, all at one cell per frame. Its exact symmetry group is a 2-group of
+  order 64, so its orbits have 1, 2, 4 or 8 members: 2 orbits of 4 under the chirality-keeping
+  symmetries. The three axes enter as `2³`, not as a triplet; a symmetric step does group in threes
+  (`1 + 3 + 3 + 1`), and the walk's split step order is what removes it. Stakes N1, N2, N3 met: three
+  HITs; the node count is a CONVERGENT FINDING on Karsten and Smit and on Nielsen and Ninomiya
+  (`GENERATIONS1_RESULTS.md`).
+- **LINKS-1: the strong force's link confines the Casimir way.** On the same chain, SU(2) and SU(3)
+  links bind static charges with a string tension per link of `C_F`: slope `0.749997` against `3/4`
+  and `1.333328` against `4/3`, a ratio of `1.77778` against `16/9`. Every low state is an exact
+  colour singlet (Casimir `≤ 2.9e-15` in 20 of 20 cells), and the U(1) case matches the dense
+  reference to `2.7e-13`. Stakes S1, S2, S3 met: three HITs; the Casimir scaling is a CONVERGENT
+  FINDING, the textbook 1+1D result (`LINKS1_RESULTS.md`).
+- **CELL1: the cell is 3.25 to 3.71 Planck lengths.** The walk's filled band carries
+  `k₁ = 0.4343` nat of entanglement per boundary cell, by the correlation-matrix route
+  (the naive two-component fermion gives `0.3933`). Under the staked species rule the cell is
+  `l = 3.25` to `3.71` Planck lengths, central `3.53`; a cell of 2 Planck lengths or one bit per cell
+  are both below the band. Two findings beyond the stake: the walk's entropy depends on the cut's
+  axis (`0.194 : 0.389 : 0.720`), and the time-reversal-broken walk gives exactly `ln 2` per cell
+  (`CELL1_RESULTS.md`). This answers campaigns 12 and 17.
+- **ORDER_LIMIT1: the order coefficient climbs to 1.** In strong washout the order coefficient's
+  maximum is `c_max = 1 − 2/√(Λ + γ) + …` with `Λ ≈ (1/3) ln K + ln ln K`, so `c_∞ = 1` for every
+  flavour mix; the banked values are a slow logarithmic climb that passes `3/8` at `K = 261`. Written
+  before the `K = 50` to `60` run was read, the formula forecast `c_max = 0.3508, 0.3523, 0.3537`; the
+  run then measured `0.3504, 0.3520, 0.3534` at `p = 0.5` (`ORDER_LIMIT1_RESULTS.md`;
+  `conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`, table 6).
+
+### F. The frame, the walk and the vacuum
+
+- **Campaign 22, washout above 46: met.** The blind stake `baryo/two-sector-k60` put the crossing
+  of the target asymmetry at `K* = 55.2` (window 54.8 to 55.5). The walk crossed at `K = 55.25`
+  (`p = 0.3`) and `55.24` (`p = 0.5`), with order `1.0000` in `1/n` at every row: a HIT
+  (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`, "K = 50 to 60").
+- **FRAME-JOIN-1: the joining relation and the lightest neutrino.** At inputs fixed in advance the
+  walk gives `n* = 1.686e4` frames per Hubble time at `T = 1.88e16` GeV and a final horizon of
+  `1.979e61` cells, `1.929` times the measured `1.026e61`, inside the staked factor of 2. The
+  lightest neutrino is `2.2404` meV; normal ordering sums to `61.36` meV, under the `64.2` meV bound.
+  Two HITs, counted in `STANCE.md` since 2026-11-30 (`conformance/omega/FRAME_JOIN1_RESULTS.md`).
+- **VACUUM-GAP-1: the lattice chain's "massless" gap excess is its hidden mass.** At `x = 7` the
+  `μ = 0` chain sits above the `μ = −¼` chain by `0.084130` against the formula's `0.0845734`, and
+  the cancelled chain sits on `1/√π` to `0.19 %` and `0.10 %`. Four HITs and a CONVERGENT FINDING on
+  Dempsey, Klebanov, Pufu and Zan (`conformance/crystal/VACUUM_GAP1_RESULTS.md`).
+
+### G. The stabilizer-rank board
+
+- **Campaign 9, witness equivalence: answered.** The eight rank-6 decompositions of `|H⟩^⊗6` on
+  record fall into exactly two classes under the target's full symmetry group (order 92,160,
+  searched exhaustively): the board's class, and the V-split class, which the board does not hold
+  (`conformance/rank/WITNESS_EQUIVALENCE.md`; `engine/crates/holon/src/stabequiv.rs`).
+- **Upstream.** `unitaryfoundation/stabrank` pull request #207 merged on 2026-12-01: `qubit_sqrtT`
+  at `m = 8, 9, 10` has `χ ≥ 7` by projection monotonicity. Pull request #210 is open, with all CI
+  green: `qubit_H` `m = 8` rises to `χ ≥ 8` and `m = 10` to `χ ≥ 10`; cat `m = 9, 10` rise to
+  `χ ≥ 6`, each with a wrapper certificate. The submission of the V-split class waits on the lead's
+  word.
+
+### H. Open questions as campaigns (2026-12-01)
+
+- **34. The light quarks.** The bottom mass closes with a supersymmetric threshold of `+0.14` to
+  `+0.26` (`MASSES1_RESULTS.md`); the strange and down masses want `+0.49` and `+0.26`. Run: the
+  family-by-family thresholds computed from SPECTRUM1's survivors, set against those three numbers,
+  bar committed first.
+- **35. The neutrino from the seesaw at `M*`.** The unit-Yukawa seesaw at `M* = 1.35e16` GeV gives
+  `0.667` meV; the frame gives `2.24` meV. Run: the Dirac Yukawa of the 16's neutrino at `M_U` from
+  SO(10)'s relation to the up quarks, staked before it is read.
+- **36. Why three families.** GENERATIONS1 gives `2³` doublers and no triplet; anomalies alone allow
+  any number; the quark-mixing phase needs three. Run: the step order of a walk on a lattice whose
+  symmetry group has an element of order 3, staked before it is built.
+- **37. The meson masses on the links.** LINKS-1's mesons sit `2.3 %` (SU(2)) and `1.6 %` (SU(3))
+  from their references at `x = 4`. Run: the `L = 14` and `L = 10` size checks and the extrapolation
+  past `x = 16`, by a compressed state (campaign 29).
+- **38. The cell's cut dependence.** Run: the entropy per cell read at the step's midpoint against the
+  three axis cuts, staked first.
+- **39. The order coefficient past `K = 60`.** Run: the walk at `K = 261`, where the formula says
+  `c_max = 3/8`, its stake written from the formula before the run.
+- **40. LORENTZ1** (campaign 13): run; its result is in section I.
+- **41. TRIPLET1:** run; its result is in section I.
+- **42. TRIPLET-C1: a read is a colour-singlet record.** Question: the doublet and triplet reads of
+  the 10 share one coupling (`16 × 16 = 10 + 120 + 126`, one 10), so what keeps the triplet's read
+  off the horizon? Run: a walk whose read half reads a colour-non-singlet component, and a test of
+  whether its record is allowed on the horizon, staked before it is built.
+- **43. The heavy SO(10) states against `ΔK = 3.06`.** Question: unification fixes the triplet's
+  effective mass, so the rest of the SO(10) spectrum (the 45's octet and weak triplet, the breaking
+  sector, the `X, Y` bosons) must supply `ΔK = 3.06` at the median survivor. Run: each state's
+  threshold priced against that number, bar committed first.
+- **44. LORENTZ2: the term that sets `κ = 0`.** Question: no member of the photon family on its
+  stable interval gives the electron and the photon one limiting speed at one loop; which term the
+  frame's own rules allow does? Run: a counterterm the frame's rules allow, or a coupling of the
+  fermion's hop to the record, staked with its `κ` before the integral is read.
+
+### I. TRIPLET1 and LORENTZ1 (2026-12-01)
+
+- **TRIPLET1: the measured couplings fix the colour-triplet Higgs mass.** Across SPECTRUM1's 3,851
+  survivors, two-loop running with each survivor's own thresholds puts the triplet at a median
+  `M_HC = 6.17e15` GeV (range `4.40e15` to `1.65e16`). The Dimopoulos–Wilczek texture is pinned
+  the same way: once the three couplings meet, the effective mass `m²/M'` returns to that `M_HC`
+  within 10 % over six decades of `M'/m`, so gauge unification fixes the suppressed operator as it
+  fixes the unsuppressed one. At that mass `p → K⁺ ν̄` has a median lifetime of `6.6e26` yr, and
+  `p → e⁺ π⁰` a median of `1.43e35` yr, every survivor above Hyper-Kamiokande's reach of `7.8e34`.
+  The heavy SO(10) states must supply `ΔK = 3.06` (campaign 43), and the doublet and triplet reads
+  share one coupling (campaign 42). Stakes T2, T3, T4, T6, T7, T8, TC1 and TC2 met: eight HITs. T2
+  and T4 are a CONVERGENT FINDING on Murayama and Pierce, T7 on Babu and Barr
+  (`conformance/unify/TRIPLET1_RESULTS.md`).
+- **LORENTZ1: the photon's speed is not renormalised; the electron is slowed.** For the split walk
+  `A B C B A` on its own vacuum, every static response integral of the photon vanishes exactly
+  (theorem T1: `U(k + π e₃) = −U(k)`; `Z_E`, `Z_B`, `Π_L` at `1e-17`), so `κ_γ = 0`. The fermion is
+  slowed by `κ_f = 4π² δ_f = 3.063` per `e²`, giving `κ = −3.063`; the axis-symmetric Cayley walk
+  gives `κ = −4.690` with zero anisotropy. Across the photon family's stable interval `ρ ∈ [1, 2]`,
+  `κ` runs from `−2.80` (at `ρ = 1.25`) to `−9.61` (at `ρ = 2`). The vertex's Ward identity holds
+  below `1e-14` and `κ_f` does not depend on the gauge parameter. Theorem T1, gauge invariance and
+  the axis symmetrisation are graded HIT: three HITs (`conformance/unify/LORENTZ1_RESULTS.md`).
+  The term that sets `κ = 0` is campaign 44.

@@ -2009,3 +2009,23 @@ Each line is a results file on the main branch that `README.md`, `TIERS.md`, `ST
 - **Rust verifier of record** (`engine/crates/holon/src/stabfid.rs`, `examples/stabfid45_verify.rs`) agrees with the first Python run on every gate; no gate re-opened.
 - **Banked into the record** (branch `rank/stabfid45-banked`): the `TIERS.md` row (same line), `STANCE.md`, `GANTT3.md` line 123, a CORRECTION block at the end of `stabfid4_n9_cuda.cu` and `stabfid5_n10_cuda.cu` (`|S_9| = 42,866,709,330,931,200`, `|S_10| = 87,876,754,128,408,960,000`, `25/64` a sector value), the stabfid unit tests in `engine/ci-gates.sh`, and the misfit `M-SECTOR-VALUE-AS-WHOLE` registered for the quoted sector value (with `M-STALE-INSTRUMENT` and `M-VACUOUS-SUCCESS` already on the record's list).
 - **Not claimed:** novelty; any non-multiplicativity (none found). **Owed:** a registry declaration in `standard/`, after the current declaration freeze.
+
+### 2026-11-30 to 2026-12-01 — the unification lane, washout above 46, the witness classes, and the ladder story pages
+
+- **The unification lane** (`engine/crates/holon-unify`, one module per campaign, each stake committed before its code; records in `conformance/unify/`):
+  - `GROUP1_RESULTS.md` (2026-11-30): G1, G2, G3 met; SO(10)'s 16 is the smallest single-representation home of one generation; `sin²θ_W = 3/8`.
+  - `CHARGES1_RESULTS.md` (2026-11-30): the generation is the unique 15-state set with one field charged under all three factors; the 16 lies in the plane of `Y` and `B − L`.
+  - `RUNNING1_RESULTS.md` (2026-11-30): two-loop meeting at `M_U = 1.044e16` GeV, `D = −0.127` inside `0.69`; inside the epoch for superpartners at 522 to 1724 GeV.
+  - `MASSES1_RESULTS.md` (2026-11-30): `m_t = 174.8` GeV, `tan β = 48.9`, `α_s(M_Z) = 0.1196`, `Λ⁽³⁾ = 352` MeV, `m_p = 0.977` GeV; four hits.
+  - `SPECTRUM1_RESULTS.md` (2026-11-30): 3,851 survivors, `μ > 0`, a bino or stau lightest, `p → K⁺ ν̄` median `4.7e27` yr; five hits.
+  - `GENERATIONS1_RESULTS.md` (2026-11-30): 8 Weyl nodes, 4 + 4; an exact 2-group of order 64; no triplet; N1 to N3 met.
+  - `LINKS1_RESULTS.md` (2026-11-30): SU(2) and SU(3) confine with Casimir scaling (slope/`C_F` = `0.999996`); S1 to S3 met; the mesons go on as campaign 37.
+  - `CELL1_RESULTS.md` (2026-11-30): `k₁ = 0.4343` nat per cell; the cell is `3.25` to `3.71` Planck lengths.
+  - `ORDER_LIMIT1_RESULTS.md` (2026-11-30): `c_∞ = 1`; forecasts at `K = 50, 55, 60` written before the run.
+  - `TRIPLET1_RESULTS.md` (2026-12-01, pull request #124): median `M_HC = 6.17e15` GeV; the Dimopoulos–Wilczek effective mass pinned to it; `p → K⁺ ν̄` median `6.6e26` yr; `ΔK = 3.06`; eight hits.
+  - `LORENTZ1_RESULTS.md` (2026-12-01, pull request #125): `κ_γ = 0` exactly on the split walk; `κ = −3.063` (split), `−4.690` (Cayley); three hits.
+- **Washout above 46** (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`, 2026-11-30): the blind stake met, crossing at `K = 55.25` and `55.24` in the window `54.8` to `55.5`; table 6 sets the measured `c_max` beside ORDER_LIMIT1's forecast.
+- **Witness equivalence** (`conformance/rank/WITNESS_EQUIVALENCE.md`, 2026-11-30, pull request #81): eight rank-6 decompositions of `|H⟩^⊗6`, two classes under a group of order 92,160; the V-split class is not on the board.
+- **Upstream stabrank:** #207 merged 2026-12-01 (`qubit_sqrtT` `m = 8, 9, 10`, `χ ≥ 7`); #210 open with CI green (`qubit_H` `m = 8, 10`; cat `m = 9, 10`).
+- **The ladder story pages** (`docs/ladder/`, pull requests #112 to #121, 2026-12-01): every scene a live engine simulation (`holon_closure::walk`, `holon_closure::frame::horizon_fraction_step`, `holon_render::tip3p`, `ciris_sim_core::ambient`), drawn only through `holon-draw`; one bottom dock with a live engine line; a hold of 3 s plus 0.25 s per caption word; the horizon clock stops at the far end; the horizon's rings named in the picture, with the cosmic web kept inside.
+- **Banked into the root documents** (branch `docs/latest-results`): `CAMPAIGNS.md` sections E to I (campaigns 34 to 44), `TIERS.md` §7, `STANCE.md` ledger rows 25 to 32 and hits 28 to 58, `README.md`'s counts, and `GANTT3.md` rewritten.

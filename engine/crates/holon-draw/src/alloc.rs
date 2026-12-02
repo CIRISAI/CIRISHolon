@@ -9,7 +9,7 @@
 //!
 //! * [`Ring`]: nearest first. The frame as a box, which is what a distance ring is.
 //! * [`Bits`]: most read per unit of work first, nearest on a tie. This is the selection
-//!   rule of `OBJECT.md` (CORRECTION 2026-11-15) with the crudest possible price, a count of
+//!   rule of `archive/2026-12-02/OBJECT.md` (CORRECTION 2026-11-15) with the crudest possible price, a count of
 //!   what is read. A measured price per tile (what the frame loses, in held-out description
 //!   length, when the tile is coarse) replaces the count without changing this interface.
 //!

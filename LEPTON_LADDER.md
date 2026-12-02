@@ -3,7 +3,7 @@
 *The file `GANTT.md` row L6 and `OBJECT.md` Fold III cite. A pricing note, not a freeze: it
 carries no claim, runs no compute, and types no number from outside the crate except exact
 integers of the lattice (doubler counts, operator dimensions) and the credited theorems. The
-electron is an INPUT to every tier of this ladder (`OBJECT.md` "what the fold does not
+electron is an INPUT to every tier of this ladder (`archive/2026-12-02/OBJECT.md` "what the fold does not
 claim"; `TIERS.md` §fold; `GANTT2.md` §Leptons: beside the fold, not below it). Nothing here
 changes that; this note says what it would cost to put a lepton ON the lattice, so that a
 lepton row can one day carry something, and what would convict each route.*

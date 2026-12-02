@@ -7,7 +7,7 @@ under `conformance/`; the common directories are `conformance/water_observatory/
 `conformance/crystal/`, `conformance/replace1/`, `conformance/qasm/` and `conformance/rank/`.
 Older material that this file no longer carries (the exact-ring tower, the arithmetic-regime
 laws, what quizx is for per tier, the four-physics table, the tuning and grain modules) is
-kept whole in `TIERS_ARCHIVE_2026-09-26.md`.
+kept whole in `archive/2026-12-02/TIERS_ARCHIVE_2026-09-26.md`.
 
 Statuses used below:
 
@@ -199,7 +199,7 @@ faces, the T-gates in the light cone, the seam, the magic density.
 
 ## 4. The cosmological rung: a wager, and the final remainder unmeasured
 
-**The wager** (`OBJECT.md`, Move 5). Precedent carried as classical bits plays the dark-matter
+**The wager** (`archive/2026-12-02/OBJECT.md`, Move 5). Precedent carried as classical bits plays the dark-matter
 ROLE; receipts and append-only ledgers are the Record, and the Record plays dark energy's.
 Dark energy has two portions, as every measured tier has: a STATIC portion that does not
 change as the universe expands, and an ORGANISED portion, the Record, which accumulates as
@@ -341,7 +341,7 @@ HITs) and VACUUM-GAP-1 (`§1`, four HITs) this rung carries stakes of the projec
 were typed before the read and met; the counts stand in `STANCE.md`. §5's instrument statement
 is about the slow-mode search on the thermal carriers and is unchanged.
 
-**Owed, by reading** (each a campaign in `CAMPAIGNS.md`, H): the light quarks' thresholds (34); the
+**Owed, by reading** (each a campaign in `CAMPAIGNS.md`): the light quarks' thresholds (34); the
 seesaw neutrino at `M*` (35); why three families (36); the meson masses on the links (37); the
 cell's cut dependence (38); the order coefficient at `K = 261` (39); the triplet's read as a
 colour-singlet record, TRIPLET-C1 (42, read, seven stakes met); the heavy SO(10) states against `ΔK = 3.06` (43, not owed); the

@@ -68,9 +68,9 @@ Record: `conformance/baryo/overshoot1/CONST_TAU_WALK.md`.
 
 ## When matter began
 
-**11. The origin of matter is at the unification scale.** `1.25e16` to `1.85e16` GeV,
-which is `5.56e4` to `2.55e4` frames per expansion time. The left-over matter then fixes
-the final horizon at `1.979e61` cells, `1.929` times the measured `1.026e61`.
+**11. The origin of matter is at the unification scale.** `1.25e16` to `1.85e16` GeV in the first run, `1.88e16` GeV in the staked run (`1.686e4` frames per expansion time; the first run's range is
+`5.56e4` to `2.55e4` frames per expansion time). In the staked run the left-over matter fixes
+the final horizon at `1.979e61` cells, `1.929` times the measured `1.026e61`: inside the staked band `1/2` to `2`, `3.6 %` from its upper edge, the band narrower than the propagated input uncertainty (factor `1.6` at one sigma).
 Records: `conformance/baryo/overshoot1/CONST_TAU_WALK.md`, `conformance/omega/FRAME_JOIN1_RESULTS.md`.
 
 ## Staked in the engine, reading now

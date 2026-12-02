@@ -796,3 +796,36 @@ reductions do not reach it; campaign 8's Arm A needs one more exact reduction fi
   amplitude, which decides whether the limit applies at all. **Owed before any run:** the stake,
   with the Planck values opened and the pivot scale of `r` stated. **Decided by:** arm (a)'s
   table and arm (b)'s amplitude against `r < 0.036`.
+
+## M. Raised by an outside audit (2026-12-02)
+
+An outside reader's audit of the public pages, 2026-12-02. Its points that were already on the
+record are not repeated here (Lorentz: campaign 44; the temperature: campaign 55). Corrected on
+the pages the same day: the final horizon was called "the visible universe" on the announcement
+(`N = 1.026e61` cells is 17.5 billion light-years, the final horizon `c / (H0 sqrt(Omega_Lambda))`;
+the Hubble radius is `0.8276` of it, 14.5 billion light-years; the observable universe's radius
+is about 46 billion light-years, a standard figure not opened here). Owed as runs:
+
+- **56. The horizon result with its uncertainty.** J1 is MET at `1.929`, `3.6 %` inside the edge
+  of a band the stake itself calls narrower than the propagated input uncertainty (factor `1.6`
+  at one sigma). **The question:** with every measured input drawn from its published
+  uncertainty, correlations included where published, what fraction of draws lands in
+  `[1/2, 2]`, and what is the distribution of `N_pred / N_meas`? **Stake first:** the input
+  list with sources, the sampler, and the reading of each outcome.
+- **57. The asymmetry in kinetic-equation terms.** What `A_phys` is (a decay asymmetry, a
+  lepton number after washout, a baryon number), the conversion `d` with its sphaleron factor
+  opened in a source for the particle content used (`8/23` is from memory in the stake), and
+  the walk's two-sector run set beside the standard Boltzmann treatment at one benchmark point.
+- **58. The neutrino bound under the frame.** The `64.2` meV bound assumes the standard
+  cosmology. The frame's expansion history is the standard one; its perturbations are not
+  computed. **The question:** does the frame change the growth of structure enough to move
+  the bound?
+- **59. One joint scan.** FRAME-JOIN-1 runs at `tan beta = 50` and gives `T* = 1.88e16` GeV,
+  just above the first run's `1.25e16` to `1.85e16` GeV on which the superpartner window
+  `522` to `1724` GeV was set; SPECTRUM-1's `3 851` survivors sit at `tan beta = 48.9`.
+  **The question:** is there one point that meets the couplings, the spectrum, the wall and
+  the joining relation together, and what does J1 read there?
+- **60. The join log regenerated.** `FRAME_JOIN1_RESULTS.md` gives the inverted-ordering sum as
+  `101.26` meV and its run log prints `102.765` from an earlier assignment of the splitting.
+  Fix `neutrino_masses_mev` to the PDG convention, regenerate the log, and record the change
+  as a dated amendment after the run.

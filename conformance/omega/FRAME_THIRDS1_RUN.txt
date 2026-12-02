@@ -1,0 +1,14 @@
+=== a frame of 3 sub-steps (edges nest: yes). K = 2.8642, kappa = 0.0358
+A(3 | 0) = +1.152116e-3; over FRAME-CHECKS-1's 1.152116e-3: 1.00000
+placement 0 of 3: rungs +0.000000e0 +0.000000e0 +0.000000e0  Richardson +0.000000e0  over A(3 | 0) = 0.00000  (0/3 = 0.00000; off by +0.000 %)
+placement 1 of 3: rungs +3.795054e-4 +3.817233e-4 +3.828984e-4  Richardson +3.840735e-4  over A(3 | 0) = 0.33336  (1/3 = 0.33333; off by +0.009 %)
+placement 2 of 3: rungs +7.641328e-4 +7.659829e-4 +7.670507e-4  Richardson +7.681185e-4  over A(3 | 0) = 0.66670  (2/3 = 0.66667; off by +0.005 %)
+placement 3 of 3: rungs +1.154228e-3 +1.152871e-3 +1.152493e-3  Richardson +1.152116e-3  over A(3 | 0) = 1.00000  (3/3 = 1.00000; off by +0.000 %)
+additivity: A(2|1) = +3.840450898e-4, A(2|0) - A(1|0) = +3.840450898e-4;  A(3|1) = +7.680424528e-4, A(3|0) - A(1|0) = +7.680424528e-4
+
+=== a frame of 2 sub-steps (edges nest: yes). K = 2.8642, kappa = 0.0358
+A(2 | 0) = +1.152116e-3; over FRAME-CHECKS-1's 1.152116e-3: 1.00000
+placement 0 of 2: rungs +0.000000e0 +0.000000e0 +0.000000e0  Richardson +0.000000e0  over A(2 | 0) = 0.00000  (0/2 = 0.00000; off by +0.000 %)
+placement 1 of 2: rungs +5.711544e-4 +5.735291e-4 +5.748134e-4  Richardson +5.760977e-4  over A(2 | 0) = 0.50003  (1/2 = 0.50000; off by +0.007 %)
+placement 2 of 2: rungs +1.154228e-3 +1.152871e-3 +1.152493e-3  Richardson +1.152116e-3  over A(2 | 0) = 1.00000  (2/2 = 1.00000; off by +0.000 %)
+

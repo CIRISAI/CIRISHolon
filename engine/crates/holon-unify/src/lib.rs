@@ -46,5 +46,6 @@ pub mod masses;
 pub mod generations;
 pub mod group;
 pub mod spectrum;
+pub mod split;
 
 pub mod triplet;

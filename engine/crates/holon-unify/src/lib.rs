@@ -23,6 +23,7 @@ pub mod links;
 pub mod lorentz;
 pub mod order_limit;
 pub mod proton;
+pub mod rcharges;
 pub mod running;
 pub mod units;
 pub mod weak;

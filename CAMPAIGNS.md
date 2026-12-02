@@ -656,8 +656,40 @@ charges, the couplings and the third family's masses.
   three axis cuts, staked first.
 - **39. The order coefficient past `K = 60`.** Run: the walk at `K = 261`, where the formula says
   `c_max = 3/8`, its stake written from the formula before the run.
-- **40. LORENTZ1** (campaign 13, running on `unify/lorentz`). The Cayley arm reads `κ ≈ −4.69` with
-  no anisotropy; the `ρ` scan is being completed.
-- **41. TRIPLET1** (running on `unify/triplet`). The colour-triplet Higgs of the SO(10): its mass
-  from the couplings meeting, the Dimopoulos–Wilczek mass matrix, and what the frame's charge rules
-  select; the record lands with its pull request.
+- **40. LORENTZ1** (campaign 13): run; its result is in section I.
+- **41. TRIPLET1:** run; its result is in section I.
+- **42. TRIPLET-C1: a read is a colour-singlet record.** Question: the doublet and triplet reads of
+  the 10 share one coupling (`16 × 16 = 10 + 120 + 126`, one 10), so what keeps the triplet's read
+  off the horizon? Run: a walk whose read half reads a colour-non-singlet component, and a test of
+  whether its record is allowed on the horizon, staked before it is built.
+- **43. The heavy SO(10) states against `ΔK = 3.06`.** Question: unification fixes the triplet's
+  effective mass, so the rest of the SO(10) spectrum (the 45's octet and weak triplet, the breaking
+  sector, the `X, Y` bosons) must supply `ΔK = 3.06` at the median survivor. Run: each state's
+  threshold priced against that number, bar committed first.
+- **44. LORENTZ2: the term that sets `κ = 0`.** Question: no member of the photon family on its
+  stable interval gives the electron and the photon one limiting speed at one loop; which term the
+  frame's own rules allow does? Run: a counterterm the frame's rules allow, or a coupling of the
+  fermion's hop to the record, staked with its `κ` before the integral is read.
+
+### I. TRIPLET1 and LORENTZ1 (2026-12-01)
+
+- **TRIPLET1: the measured couplings fix the colour-triplet Higgs mass.** Across SPECTRUM1's 3,851
+  survivors, two-loop running with each survivor's own thresholds puts the triplet at a median
+  `M_HC = 6.17e15` GeV (range `4.40e15` to `1.65e16`). The Dimopoulos–Wilczek texture is pinned
+  the same way: once the three couplings meet, the effective mass `m²/M'` returns to that `M_HC`
+  within 10 % over six decades of `M'/m`, so gauge unification fixes the suppressed operator as it
+  fixes the unsuppressed one. At that mass `p → K⁺ ν̄` has a median lifetime of `6.6e26` yr, and
+  `p → e⁺ π⁰` a median of `1.43e35` yr, every survivor above Hyper-Kamiokande's reach of `7.8e34`.
+  The heavy SO(10) states must supply `ΔK = 3.06` (campaign 43), and the doublet and triplet reads
+  share one coupling (campaign 42). Stakes T2, T3, T4, T6, T7, T8, TC1 and TC2 met: eight HITs. T2
+  and T4 are a CONVERGENT FINDING on Murayama and Pierce, T7 on Babu and Barr
+  (`conformance/unify/TRIPLET1_RESULTS.md`).
+- **LORENTZ1: the photon's speed is not renormalised; the electron is slowed.** For the split walk
+  `A B C B A` on its own vacuum, every static response integral of the photon vanishes exactly
+  (theorem T1: `U(k + π e₃) = −U(k)`; `Z_E`, `Z_B`, `Π_L` at `1e-17`), so `κ_γ = 0`. The fermion is
+  slowed by `κ_f = 4π² δ_f = 3.063` per `e²`, giving `κ = −3.063`; the axis-symmetric Cayley walk
+  gives `κ = −4.690` with zero anisotropy. Across the photon family's stable interval `ρ ∈ [1, 2]`,
+  `κ` runs from `−2.80` (at `ρ = 1.25`) to `−9.61` (at `ρ = 2`). The vertex's Ward identity holds
+  below `1e-14` and `κ_f` does not depend on the gauge parameter. Theorem T1, gauge invariance and
+  the axis symmetrisation are graded HIT: three HITs (`conformance/unify/LORENTZ1_RESULTS.md`).
+  The term that sets `κ = 0` is campaign 44.

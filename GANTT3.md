@@ -16,28 +16,29 @@ size. From one Yukawa coupling fixed by the tau mass it gives the top mass at `1
 (measured `172.57`), the strong coupling at `0.1196` (measured `0.1179`) and the proton mass at
 `0.977` GeV (measured `0.938`). The same walk joins the matter excess to dark energy: its final
 horizon is `1.979e61` cells, within a factor of `1.93` of the measured `1.026e61`, and it gives a
-lightest neutrino of `2.24` meV. The record now holds 47 hits (stakes of the project's own, met)
-and 30 convergent findings (`STANCE.md`; `TIERS.md` §7).
+lightest neutrino of `2.24` meV. The record now holds 58 hits (stakes of the project's own, met)
+and 32 convergent findings (`STANCE.md`; `TIERS.md` §7).
 
 ## 1. Live fronts
 
 | front | state today | next | what closes it |
 |---|---|---|---|
-| **The unification lane** (`engine/crates/holon-unify`; `conformance/unify/`; `TIERS.md` §7) | banked: GROUP1, CHARGES1, RUNNING1, MASSES1, SPECTRUM1, GENERATIONS1, LINKS-1, CELL1, ORDER_LIMIT1; 20 hits, 6 ledger rows | TRIPLET1 (`unify/triplet`: the colour-triplet Higgs, its mass from the couplings meeting, the Dimopoulos–Wilczek matrix, the frame's charge rules) and LORENTZ1 (`unify/lorentz`: the interacting walk's limiting speeds; Cayley arm `κ ≈ −4.69`, no anisotropy) are finishing; their records land with their pull requests | each campaign's own results file, graded against its stake |
+| **The unification lane** (`engine/crates/holon-unify`; `conformance/unify/`; `TIERS.md` §7) | banked, eleven campaigns: GROUP1, CHARGES1, RUNNING1, MASSES1, SPECTRUM1, GENERATIONS1, LINKS-1, CELL1, ORDER_LIMIT1, TRIPLET1 (pull request #124: the couplings fix the colour-triplet Higgs at a median `6.17e15` GeV and pin the Dimopoulos–Wilczek effective mass to it; `p → K⁺ ν̄` median `6.6e26` yr) and LORENTZ1 (pull request #125: the photon's speed unrenormalised exactly on the split walk, `κ = −3.063`; Cayley walk `−4.690`); 31 hits, 8 ledger rows | TRIPLET-C1, a read as a colour-singlet record (campaign 42); the heavy SO(10) states priced against `ΔK = 3.06` (43); LORENTZ2, the term that sets `κ = 0` (44) | each staked before its run |
 | **The frame** (`FRAME.md`, `PREDICTIONS.md`, `OBJECT.md`) | the law of step order (12 of 12 cells); the fixed-duration walk; FRAME-JOIN-1 (`r = 1.929`); the lightest neutrino `2.2404` meV, normal ordering `61.36` meV under `64.2`; washout above 46 met blind at `K = 55.25` | campaigns 34 to 39 (`CAMPAIGNS.md` H): the light quarks' thresholds, the seesaw neutrino at `M*`, why three families, the order coefficient at `K = 261` | each staked before its run |
 | **The ladder story** (`docs/ladder/`, pull requests #112 to #121) | every scene a live engine simulation drawn only through `holon-draw`: the walk (`holon_closure::walk`), water (`holon_render::tip3p`), the drop and the grass (`ciris_sim_core::ambient`), the horizon clock (`holon_closure::frame::horizon_fraction_step`), which stops at the far end; one bottom dock with a live engine line; touch never pauses | the cosmos scenes on `sim/cosmos` (`ciris_sim_core::gravity`: N-body, Kepler, the solar system, a galaxy, the Zel'dovich web) | the scenes live on the deployed page, moving through every hold on a phone |
 | **The stabilizer-rank board** (`conformance/rank/`; `unitaryfoundation/stabrank`) | witness equivalence answered: two classes of rank-6 decompositions of `|H⟩^⊗6`, the V-split class not on the board; upstream #207 merged (`qubit_sqrtT` `m = 8, 9, 10`, `χ ≥ 7`); #210 open with CI green (`qubit_H` `m = 8, 10`; cat `m = 9, 10`) | the V-split class as a research submission | the lead's word, then upstream's review |
 | **Stabilizer fidelity** (`conformance/rank/STABFID45_RESULTS.md`) | exact `F` banked to `n = 10`; STABFID-6 (campaign 8) drafted | arm B, the 4-qubit inequality | the lead's word on the blind arm |
 | **The fold below the atom** (`conformance/crystal/`) | VACUUM-GAP-1: the chain's "massless" gap excess is its hidden mass (four hits); LINKS-1 brings SU(2) and SU(3) onto the same chain | the meson masses past `x = 16` (campaigns 29 and 37); GF2, the hadron box | their own stakes |
 | **The drawing engine** (`engine/crates/holon-draw`) | thirteen record kinds on both browser backends; the twin, CEWPOS and this repository's pages on it | a native backend (issue #9) | one engine that draws only holons |
+| **The scaffold** (`engine/SCAFFOLD.md`, branch `scaffold/s0`, draft pull request #123) | one hand-written WebAssembly kernel in which each tier's carried state is the draw list; S0 is cells and photons; stake committed, kernel assembled at 5,181 bytes, gates pending the referee build | the referee build, then S0's gates | S0's gates passing against the referee |
 | **The declaration standard** (`standard/`) | `holonc --check --vectors` gates every root-document quote | the freeze | the lead's merge |
 
 ## 2. Owed, in order
 
-1. TRIPLET1 and LORENTZ1 results, then their rows in `TIERS.md` §7 and `STANCE.md`.
+1. The scaffold's referee build and S0's gates.
 2. The cosmos scenes merged and checked on a phone.
 3. The digest set at the first green main, sent to the Constitution.
-4. Campaigns 34 to 41, each staked before its run.
+4. Campaigns 34 to 39 and 42 to 44, each staked before its run.
 
 ## 3. Standing rules, so they are not repeated
 

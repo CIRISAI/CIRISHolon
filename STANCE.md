@@ -471,8 +471,8 @@ is marked with where it lives. None is in the count until it is a row above.
   themselves are a closed view", which is the Mori–Zwanzig projection picture (a note; the
   reviewer credits it from memory).
 
-**Hits.** Forty-seven stakes of the project's own are recorded in the root documents as met
-(28 to 47 at the end of this file). Nineteen of them are also convergent findings and are marked so in the ledger. The count is of
+**Hits.** Fifty-eight stakes of the project's own are recorded in the root documents as met
+(28 to 58 at the end of this file). Twenty-two of them are also convergent findings and are marked so in the ledger. The count is of
 what these documents state, not of every met gate in `conformance/`.
 
 1. the Schwinger meson mass inside its frozen band, 18 of 18 points (`conformance/crystal/SCHWINGER3_RESULTS.md`);
@@ -657,3 +657,26 @@ credence is staked on it here; the kills decide.
 47. the washout stake above 46: the crossing at `K = 55.25` and `55.24` inside the blind window `54.8` to `55.5` (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`, "K = 50 to 60").
 
 The count after this section: hits `27 + 20 = 47`; hits that are also convergent findings `10 + 9 = 19` (GROUP1 three, MASSES1 three, SPECTRUM1 one, GENERATIONS1 one, LINKS-1 one); ledger rows `24 + 6 = 30`; NEW unchanged. Two more measured results stand beside the count without a stake of their own: the cell's length, `3.25` to `3.71` Planck lengths (`conformance/unify/CELL1_RESULTS.md`), and the order coefficient's limit `c_∞ = 1`, whose forecast at `K = 50` to `60` landed within `0.0004` at `p = 0.5` (`conformance/unify/ORDER_LIMIT1_RESULTS.md`).
+
+**Ledger rows 31 and 32** (TRIPLET1, 2026-12-01):
+
+| started from | arrived at, and whose it is | closeness and caveats | record |
+|---|---|---|---|
+| the engine's two-loop running on SPECTRUM1's 3,851 survivors, each with its own thresholds | the colour-triplet mass that unification allows and the `K⁺ ν̄` lifetime it gives: Murayama and Pierce (hep-ph/0108104) | HIT on T2 and T4: median `M_HC = 6.17e15` GeV, median lifetime `6.6e26` yr | `conformance/unify/TRIPLET1_RESULTS.md` |
+| the Dimopoulos–Wilczek texture with `M' = r λ⟨45⟩`, no gauge condition | the suppression `τ ∝ 1/r²`: Babu and Barr (hep-ph/9306242) | HIT on T7: `r = 8.93e-4` at the median survivor | `conformance/unify/TRIPLET1_RESULTS.md` |
+
+**Hits 48 to 58:**
+
+48. TRIPLET1 T2: `M_HC = 7.84e15` GeV at one scale and a survivor median of `6.17e15`, inside their bands (`conformance/unify/TRIPLET1_RESULTS.md`);
+49. TRIPLET1 T3: `M_HC` moves by `×1.364` and `×0.729` at `±1σ` of `α_s`, inside the staked bands (`TRIPLET1_RESULTS.md`);
+50. TRIPLET1 T4: `p → K⁺ ν̄` median `6.60e26` yr inside `[5e25, 1e27]` (`TRIPLET1_RESULTS.md`);
+51. TRIPLET1 T6: with the couplings meeting, the Dimopoulos–Wilczek effective mass is `1.000` to `1.105` of `M_HC` over `r = 1e-3` to `1` (`TRIPLET1_RESULTS.md`);
+52. TRIPLET1 T7: the ratio `r = 8.93e-4` inside `[5e-4, 2e-3]` (`TRIPLET1_RESULTS.md`);
+53. TRIPLET1 T8: `ΔK = 3.06` inside `[2.8, 3.8]`, `23.6σ` of `α_s` (`TRIPLET1_RESULTS.md`);
+54. TRIPLET1 TC1: the charge-allowed bilinears of each component of the 10 as written before the run, `T` 3, `T̄` 2, `D` 2, `D̄` 2 (`TRIPLET1_RESULTS.md`);
+55. TRIPLET1 TC2: `16 × 16 = 126 + 120 + 10`, each once (`TRIPLET1_RESULTS.md`);
+56. LORENTZ1 theorem T1: the split walk's photon response vanishes identically, `Z_E`, `Z_B`, `Π_L` at `1e-17` (`conformance/unify/LORENTZ1_RESULTS.md`);
+57. LORENTZ1 gauge invariance: the vertex's Ward identity below `1e-14` at eight transfers, both plants failing it (`LORENTZ1_RESULTS.md`);
+58. LORENTZ1 axis symmetrisation, as a construction: the ordering average removes the 24 % single-ordering spread (`LORENTZ1_RESULTS.md`).
+
+The count after TRIPLET1 and LORENTZ1: hits `47 + 11 = 58`; hits that are also convergent findings `19 + 3 = 22` (T2, T4, T7); ledger rows `30 + 2 = 32`; NEW unchanged. Two results the TRIPLET1 record names as new stand beside the count until they are screened: gauge unification pins the Dimopoulos–Wilczek effective mass, and `p → e⁺ π⁰` at the survivors (median `1.43e35` yr). LORENTZ1's measured `κ = −3.063` (split walk) and `−4.690` (Cayley walk) stand there too.

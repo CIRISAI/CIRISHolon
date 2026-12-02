@@ -330,6 +330,8 @@ with nothing fitted at the rung.
 | the strong link on the walk's chain | SU(2) and SU(3) confinement with Casimir scaling; exact colour singlets | slopes `0.749997` (`3/4`) and `1.333328` (`4/3`), ratio `1.77778` (`16/9`) | MEASURED, 1+1D; 3 HITs, CONVERGENT FINDING (the textbook string tension) | `LINKS1_RESULTS.md` |
 | the cell | the entanglement per boundary cell of the walk's filled band, and the cell's length from it | `k₁ = 0.4343` nat; `l = 3.25` to `3.71` Planck lengths, central `3.53` | MEASURED | `CELL1_RESULTS.md` |
 | the order coefficient's limit | `c_∞ = 1` in strong washout, for every flavour mix; `3/8` is passed at `K = 261` | forecast `0.3508, 0.3523, 0.3537` at `K = 50, 55, 60`, measured `0.3504, 0.3520, 0.3534` | MEASURED | `ORDER_LIMIT1_RESULTS.md`; `conformance/baryo/overshoot1/TWO_SECTOR_WALK.md` |
+| the colour-triplet Higgs | its mass, fixed by the couplings meeting; the Dimopoulos–Wilczek effective mass pinned to it within 10 % over six decades | median `M_HC = 6.17e15` GeV; `p → K⁺ ν̄` median `6.6e26` yr; `p → e⁺ π⁰` median `1.43e35` yr; the heavy states' share `ΔK = 3.06` | MEASURED; 8 HITs, CONVERGENT FINDING (Murayama–Pierce; Babu–Barr) | `TRIPLET1_RESULTS.md` |
+| the limiting speeds at one loop | the photon's speed unrenormalised exactly on the split walk (theorem T1); the fermion's slowing | `κ_γ = 0`; `κ = −3.063` (split walk), `−4.690` (Cayley walk, zero anisotropy); `−2.80` to `−9.61` over `ρ ∈ [1, 2]` | MEASURED; 3 HITs | `LORENTZ1_RESULTS.md` |
 | washout above 46 | the crossing of the target asymmetry, staked blind at `K* = 55.2` | `55.25` and `55.24` | MEASURED; HIT | `conformance/baryo/overshoot1/TWO_SECTOR_WALK.md` |
 
 **What it licenses.** The frame's epoch is where the couplings meet, where SO(10)'s one
@@ -341,6 +343,6 @@ is about the slow-mode search on the thermal carriers and is unchanged.
 
 **Owed, by reading** (each a campaign in `CAMPAIGNS.md`, H): the light quarks' thresholds (34); the
 seesaw neutrino at `M*` (35); why three families (36); the meson masses on the links (37); the
-cell's cut dependence (38); the order coefficient at `K = 261` (39); the interacting walk's
-limiting speeds, LORENTZ1 (40, running); the colour-triplet Higgs and the proton, TRIPLET1 (41,
-running).
+cell's cut dependence (38); the order coefficient at `K = 261` (39); the triplet's read as a
+colour-singlet record, TRIPLET-C1 (42); the heavy SO(10) states against `ΔK = 3.06` (43); the
+term that sets `κ = 0`, LORENTZ2 (44).

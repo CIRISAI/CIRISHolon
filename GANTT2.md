@@ -2022,9 +2022,10 @@ Each line is a results file on the main branch that `README.md`, `TIERS.md`, `ST
   - `LINKS1_RESULTS.md` (2026-11-30): SU(2) and SU(3) confine with Casimir scaling (slope/`C_F` = `0.999996`); S1 to S3 met; the mesons go on as campaign 37.
   - `CELL1_RESULTS.md` (2026-11-30): `k₁ = 0.4343` nat per cell; the cell is `3.25` to `3.71` Planck lengths.
   - `ORDER_LIMIT1_RESULTS.md` (2026-11-30): `c_∞ = 1`; forecasts at `K = 50, 55, 60` written before the run.
-  - Running: TRIPLET1 (`unify/triplet`) and LORENTZ1 (`unify/lorentz`); their records land with their pull requests.
+  - `TRIPLET1_RESULTS.md` (2026-12-01, pull request #124): median `M_HC = 6.17e15` GeV; the Dimopoulos–Wilczek effective mass pinned to it; `p → K⁺ ν̄` median `6.6e26` yr; `ΔK = 3.06`; eight hits.
+  - `LORENTZ1_RESULTS.md` (2026-12-01, pull request #125): `κ_γ = 0` exactly on the split walk; `κ = −3.063` (split), `−4.690` (Cayley); three hits.
 - **Washout above 46** (`conformance/baryo/overshoot1/TWO_SECTOR_WALK.md`, 2026-11-30): the blind stake met, crossing at `K = 55.25` and `55.24` in the window `54.8` to `55.5`; table 6 sets the measured `c_max` beside ORDER_LIMIT1's forecast.
 - **Witness equivalence** (`conformance/rank/WITNESS_EQUIVALENCE.md`, 2026-11-30, pull request #81): eight rank-6 decompositions of `|H⟩^⊗6`, two classes under a group of order 92,160; the V-split class is not on the board.
 - **Upstream stabrank:** #207 merged 2026-12-01 (`qubit_sqrtT` `m = 8, 9, 10`, `χ ≥ 7`); #210 open with CI green (`qubit_H` `m = 8, 10`; cat `m = 9, 10`).
 - **The ladder story pages** (`docs/ladder/`, pull requests #112 to #121, 2026-12-01): every scene a live engine simulation (`holon_closure::walk`, `holon_closure::frame::horizon_fraction_step`, `holon_render::tip3p`, `ciris_sim_core::ambient`), drawn only through `holon-draw`; one bottom dock with a live engine line; a hold of 3 s plus 0.25 s per caption word; the horizon clock stops at the far end; the horizon's rings named in the picture, with the cosmic web kept inside.
-- **Banked into the root documents** (branch `docs/latest-results`): `CAMPAIGNS.md` sections E to H (campaigns 34 to 41), `TIERS.md` §7, `STANCE.md` ledger rows 25 to 30 and hits 28 to 47, `README.md`'s counts, and `GANTT3.md` rewritten.
+- **Banked into the root documents** (branch `docs/latest-results`): `CAMPAIGNS.md` sections E to I (campaigns 34 to 44), `TIERS.md` §7, `STANCE.md` ledger rows 25 to 32 and hits 28 to 58, `README.md`'s counts, and `GANTT3.md` rewritten.

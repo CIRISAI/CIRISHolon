@@ -38,3 +38,20 @@ The proton is stable at tree level in both channels with matter on the horizon w
 - The states left by the brane's breaking of Pati-Salam, and the masses of its own leptoquarks and `W_R`, which conserve baryon number.
 - The coefficient in `mu = c m_3/2`, against SPECTRUM1's window of `2.6` to `19` TeV.
 - The proton beyond tree level on the horizon wall.
+
+## Credit, checked against the papers (2026-12-01)
+
+The stake cited these from memory. Each arXiv record was opened after the run; titles, authors and journal references match.
+
+- Kawamura, "Gauge Symmetry Reduction from the Extra Space S^1/Z_2", hep-ph/9902423, Prog. Theor. Phys. 103 (2000) 613; "Triplet-doublet Splitting, Proton Stability and Extra Dimension", hep-ph/0012125, Prog. Theor. Phys. 105 (2001) 999: five-dimensional SU(5) on `S^1/(Z_2 x Z_2')` with the triplet split from the doublet by parity.
+- Altarelli and Feruglio, "SU(5) Grand Unification in Extra Dimensions and Proton Decay", hep-ph/0102301, Phys. Lett. B 511 (2001) 257.
+- Hall and Nomura, "Gauge Unification in Higher Dimensions", hep-ph/0103125, Phys. Rev. D 64 (2001) 055003: the orbifold's doublet-triplet splitting, and dimension-five proton decay absent under an exact `U(1)_R`. "Gauge Coupling Unification from Unified Theories in Higher Dimensions", hep-ph/0111068, Phys. Rev. D 65 (2002) 125012. "A Complete Theory of Grand Unification in Five Dimensions", hep-ph/0205067, Phys. Rev. D 66 (2002) 075004.
+- Barbieri, Hall and Nomura, "A Constrained Standard Model from a Compact Extra Dimension", hep-ph/0011311, Phys. Rev. D 63 (2001) 105007.
+- Dermisek and Mafi, "SO(10) grand unification in five dimensions: Proton decay and the mu problem", hep-ph/0108139, Phys. Rev. D 65 (2002) 055002: SO(10) reduced to Pati-Salam on one brane by the orbifold, no dimension-five proton decay.
+- Lee, Raby, Ratz, Ross, Schieren, Schmidt-Hoberg and Vaudrevange, arXiv:1009.0905 (the `Z_4^R`; read in RCHARGES1).
+
+**CONVERGENT FINDING (C5):** the triplet has no zero mode and the dimension-five operator vanishes by an R symmetry. That is Kawamura's and Hall and Nomura's result; this engine reached it by its own count with the discrete `Z_4^R`.
+
+**Where this run differs from the published models.** Hall and Nomura's tower is long: a compactification scale near `5e14` to `1e15` GeV and a cutoff near `1e17` GeV, a ratio of 100 to 200, with `alpha_s = 0.118` predicted, and an `e+ pi0` lifetime within about an order of magnitude of the limit. Dermisek and Mafi find the dimension-six decay enhanced. This engine's survivors select a short tower (`M_s/M_c = 1.28`, `M_c` near `8e15` GeV), a tower of 100 levels gives them `alpha_s = 0.1087`, and with matter on the Pati-Salam wall the dimension-six amplitude is zero at tree level. The survivors' superpartner thresholds already do most of what the long tower does in the published models; a run of this instrument at Hall and Nomura's own spectrum, to reproduce their `0.118`, is owed before the difference is read as more than that.
+
+Giudice and Masiero, Phys. Lett. B 206 (1988) 480, is cited for C6 and was not opened.

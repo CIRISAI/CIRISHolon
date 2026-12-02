@@ -136,3 +136,14 @@ The frame says what experiments will find:
 
 The origin of matter was measured in a model of how matter began, run in this repository's
 engine.
+
+## Who does the reading
+
+Things read each other. A read is a meeting: one thing takes a mark from another. Nothing
+stands outside the world doing the reading.
+
+The record is kept inside the world, at its own edge. The frame is the world's own beat, the
+way a heartbeat belongs to a body. A cell is a place. There is nothing underneath it.
+
+The engine in this repository is our model of that beat. The engine is a map. The world is
+the land.

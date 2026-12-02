@@ -208,6 +208,63 @@ fn refusals() {
     assert!(order_bias(0.3, 0.0).is_err());
 }
 
+// ---- the scale factor and the growth of structure, for the ladder's cosmic web ----
+
+#[test]
+fn the_scale_factor_is_one_today_and_the_inverse_returns() {
+    let u = uni();
+    close(u.scale_factor_at(u.age_frames()), 1.0, 1e-12, "a at today's age");
+    for a in [0.1, 0.3, 0.5, 1.0, 1.6] {
+        close(u.scale_factor_at(u.age_at_scale_factor(a)), a, 1e-12, "a round trip");
+    }
+    // redshift 1 (a = 0.5) was 5.9 billion years after the start
+    close(Universe::frames_to_gyr(u.age_at_scale_factor(0.5)), 5.9, 2e-2, "age at z = 1");
+    // matter era: a grows as t^(2/3)
+    let t = Universe::gyr_to_frames(0.2);
+    close(u.scale_factor_at(2.0 * t) / u.scale_factor_at(t), 2f64.powf(2.0 / 3.0), 1e-3, "a ~ t^(2/3)");
+    // and it obeys the Friedmann equation: (da/dt / a)^2 = H0^2 (Om / a^3 + OL), H0 = 1 / n frames
+    let t0 = u.age_frames();
+    let h = 1.0e-4 * t0;
+    let a = u.scale_factor_at(t0);
+    let dadt = (u.scale_factor_at(t0 + h) - u.scale_factor_at(t0 - h)) / (2.0 * h);
+    let hubble = dadt / a * u.n();
+    close(hubble, 1.0, 1e-6, "H / H0 today");
+}
+
+/// The referee for the growth factor shares no code with it: the growth equation
+/// `D'' + (3/a + E'/E) D' = 3 Om D / (2 a^5 E^2)` (primes in `a`), integrated by RK4 from the
+/// matter era.
+#[test]
+fn referee_the_growth_factor_against_the_growth_equation() {
+    let u = uni();
+    let (ol, om) = (OL, 1.0 - OL);
+    let e = |a: f64| (om / (a * a * a) + ol).sqrt();
+    let de = |a: f64| (e(a * 1.000001) - e(a * 0.999999)) / (a * 2e-6);
+    let acc = |a: f64, d: f64, dd: f64| 1.5 * om * d / (a.powi(5) * e(a) * e(a)) - (3.0 / a + de(a) / e(a)) * dd;
+    let (mut a, mut d, mut dd) = (1e-3, 1e-3, 1.0);
+    let mut at_half = 0.0;
+    let h = 2e-5_f64;
+    while a < 1.0 - 1e-12 {
+        let step = h.min(1.0 - a);
+        let (k1d, k1v) = (dd, acc(a, d, dd));
+        let (k2d, k2v) = (dd + 0.5 * step * k1v, acc(a + 0.5 * step, d + 0.5 * step * k1d, dd + 0.5 * step * k1v));
+        let (k3d, k3v) = (dd + 0.5 * step * k2v, acc(a + 0.5 * step, d + 0.5 * step * k2d, dd + 0.5 * step * k2v));
+        let (k4d, k4v) = (dd + step * k3v, acc(a + step, d + step * k3d, dd + step * k3v));
+        d += step / 6.0 * (k1d + 2.0 * k2d + 2.0 * k3d + k4d);
+        dd += step / 6.0 * (k1v + 2.0 * k2v + 2.0 * k3v + k4v);
+        a += step;
+        if at_half == 0.0 && a >= 0.5 {
+            at_half = d;
+        }
+    }
+    close(u.growth_factor(0.5), at_half / d, 2e-3, "D(0.5) / D(1)");
+    close(u.growth_factor(1.0), 1.0, 1e-12, "D(1)");
+    // the known value for these densities: structure had grown to 0.61 of today's by redshift 1
+    close(u.growth_factor(0.5), 0.61, 3e-2, "D(0.5) against the published ~0.61");
+    // early on, D is proportional to a
+    close(u.growth_factor(0.01) / u.growth_factor(0.02), 0.5, 3e-3, "D ~ a in the matter era");
+}
+
 #[test]
 fn the_horizon_step_reproduces_the_closed_form() {
     let nf = 1.026e61;

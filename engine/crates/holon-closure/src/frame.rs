@@ -351,6 +351,41 @@ impl Universe {
     pub fn lambda_per_m2(&self) -> f64 { self.lambda_cell_units() / (PLANCK_LENGTH_M * PLANCK_LENGTH_M) }
     /// Frames to billions of years.
     pub fn frames_to_gyr(frames: f64) -> f64 { frames * PLANCK_TIME_S / JULIAN_YEAR_S / 1.0e9 }
+    /// Billions of years to frames.
+    pub fn gyr_to_frames(gyr: f64) -> f64 { gyr * 1.0e9 * JULIAN_YEAR_S / PLANCK_TIME_S }
+
+    /// The scale factor `a` (1 today) at `t` frames after the start: the flat matter-plus-constant
+    /// solution `a^3 = (Om / OL) sinh^2(3 t / 2N)`, `N` the final horizon, which has the horizon
+    /// fraction [`horizon_fraction_at`] as its `tanh` and `a = 1` at [`Universe::age_frames`].
+    pub fn scale_factor_at(&self, t_frames: f64) -> f64 {
+        let x = 1.5 * t_frames.max(0.0) / self.n_final;
+        ((1.0 - self.omega_lambda) / self.omega_lambda).cbrt() * x.sinh().powf(2.0 / 3.0)
+    }
+    /// The inverse: the age in frames at scale factor `a`, `(2N/3) asinh(sqrt(OL a^3 / Om))`.
+    pub fn age_at_scale_factor(&self, a: f64) -> f64 {
+        2.0 * self.n_final / 3.0 * (self.omega_lambda * a * a * a / (1.0 - self.omega_lambda)).sqrt().asinh()
+    }
+    /// The linear growth factor of matter perturbations, normalised to 1 today:
+    /// `D(a) ~ E(a) int_0^a da' / (a' E(a'))^3` with `E = sqrt(Om / a^3 + OL)`, by Simpson's
+    /// rule (the integrand is smoothed at 0 by `a' = a u^2`).
+    pub fn growth_factor(&self, a: f64) -> f64 {
+        let (ol, om) = (self.omega_lambda, 1.0 - self.omega_lambda);
+        let e = |a: f64| (om / (a * a * a) + ol).sqrt();
+        let raw = |a: f64| {
+            let f = |u: f64| {
+                let ap = a * u * u;
+                if ap <= 0.0 { 0.0 } else { 2.0 * a * u / (ap * e(ap)).powi(3) }
+            };
+            let m = 400;
+            let du = 1.0 / m as f64;
+            let mut s = f(0.0) + f(1.0);
+            for k in 1..m {
+                s += f(k as f64 * du) * if k % 2 == 1 { 4.0 } else { 2.0 };
+            }
+            e(a) * s * du / 3.0
+        };
+        raw(a) / raw(1.0)
+    }
 
     /// Everything the registry states, from the two inputs.
     pub fn summary(&self) -> Summary {

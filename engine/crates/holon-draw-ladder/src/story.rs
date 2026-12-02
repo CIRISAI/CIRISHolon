@@ -317,11 +317,11 @@ pub static SCENES: [StoryScene; 12] = [
         n: 10,
         name: "the tiers between",
         built: true,
-        sentences: &["From here to the edge, our engine only counts.", "Every distance is a number of cells."],
+        sentences: &["From here to the edge, our engine runs gravity.", "Every distance is a number of cells."],
         chips: &[],
         credit: "",
         control: None,
-        fine: &["As the rungs say: catalogue values and drawings. The count of cells and frames is computed; the picture is not."],
+        fine: &["As the rungs say: each starts from what other people measured (catalogue values), and the motion on screen is stepped live by the engine's Newtonian gravity: the planets and the Moon, the Milky Way's stars, the Local Group and the growth of the cosmic web. The count of cells and frames is computed too."],
         home: (10.0, 0.8, 0.42),
     },
     StoryScene {

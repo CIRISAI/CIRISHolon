@@ -910,3 +910,29 @@ of the area that one unit of record, and one cell's record, occupy.
 - **Dark energy that changes.** The frame has `w = -1`. An evolving `w` established in two
   independent combinations ends it.
 - **Inverted neutrino ordering, or a sum above the range,** ends the join.
+
+## Charge is where in the frame a thing is read (2026-12-02)
+
+A frame is three axis steps and a read. The walk's matter excess between two sectors is one
+constant times the difference of where in the frame each is read (FRAME-WORDS-1: the mean
+offset of a read schedule, `0001` against `1000` giving `2.99806`). Placed after none, one, two
+or all three of a frame's axis steps, a read leaves excesses of `0`, `0.33336`, `0.66670` and
+`1.00000` of the full matter-antimatter excess (FRAME-THIRDS-1, staked first, within `0.009 %`
+of thirds). With two steps to a frame the interior placement is a half: the unit is one over
+the number of axis steps.
+
+One generation carries electric charge of four sizes, `0`, `1/3`, `2/3` and `1`. The frame's
+reading: charge is the placement of the read, a third is the unit because space has three axes,
+and matter and antimatter are the two ends of the frame. A sector that is never read is not at
+zero: it is off the line, and its excess does not shrink with the frame count (`888` times the
+ordinary one per decay at 128 frames). That is light.
+
+In the register's terms this is one more fold, not a new primitive:
+matter excess ≡ the travel-and-read square's defect at a finite frame; charge ≡ the position of
+the read on that square's edge; light ≡ the path with no read, where the square closes exactly.
+The founding shape is here too: neither bit of `10` or `01` alone tells matter-or-antimatter from
+light-or-neutral; only the two together do.
+
+*What would end it:* a rule for which particle sits at which placement that fails to give the
+hypercharges of one generation; the thirds failing in the three-axis walk of the kernel, where
+the axis steps are the real ones; or a fourth axis step with no fourth of a charge.

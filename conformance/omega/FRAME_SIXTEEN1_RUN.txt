@@ -1,0 +1,23 @@
+=== S1. K = 2.8642, kappa = 0.0358
+unit X = A((0,0) | (0,3)) = -1.152116e-3
+  b = 0, j = 3: offset 0.0000, excess over X = -0.00000, charge o - 1 = -1.0000  (off by -0.000)
+  b = 0, j = 2: offset 0.3333, excess over X = +0.33330, charge o - 1 = -0.6667  (off by -0.011 %)
+  b = 0, j = 1: offset 0.6667, excess over X = +0.66664, charge o - 1 = -0.3333  (off by -0.005 %)
+  b = 0, j = 0: offset 1.0000, excess over X = +1.00000, charge o - 1 = +0.0000  (off by +0.000 %)
+  b = 1, j = 3: offset 1.0000, excess over X = +1.00000, charge o - 1 = +0.0000  (off by +0.000 %)
+  b = 1, j = 2: offset 1.3333, excess over X = +1.33330, charge o - 1 = +0.3333  (off by -0.003 %)
+  b = 1, j = 1: offset 1.6667, excess over X = +1.66650, charge o - 1 = +0.6667  (off by -0.010 %)
+  b = 1, j = 0: offset 2.0000, excess over X = +1.99960, charge o - 1 = +1.0000  (off by -0.020 %)
+  the two sectors at offset 1 differ by 0.000e0 of X (pass)
+  S1: holds
+
+=== S2. five signs, even parity (values in sixths)
+16 words: 16; (T3, Y) multiset is one generation's: yes
+  b = 0: multiplicity by k = [1, 3, 3, 1], Q = ["0/6", "-2/6", "-4/6", "-6/6"]
+  b = 1: multiplicity by k = [1, 3, 3, 1], Q = ["6/6", "4/6", "2/6", "0/6"]
+  sums (Q; Y; Y^3; Y over doublets; Y over coloured), in sixths and 216ths: [0, 0, 0, 0, 0]  (all zero)
+  plant, odd parity: multiset is one generation's: no (convicted)
+  S2: holds
+
+=== S3. the double-beta mass (meV)
+terms 1.5184, 2.6842, 1.1040; m_bb between 0.0618 and 5.3066  (as staked)

@@ -977,3 +977,19 @@ thermodynamics has this identity; the frame arrives at it from the record.
 
 *What would end either:* a kernel read that is not self-adjoint in the walk's own inner product; a
 measured dark energy whose density changes.
+
+## The sixteen (2026-12-02)
+
+One beat bit and a count of three steps: the walk leaves excesses at eight read moments in steps of
+a third from 0 to 2 (FRAME-SIXTEEN-1, within `0.02 %`), and one less than those are the charges of a
+generation, `-1` to `+1`. There is one way to choose none or all of three steps and three ways to
+choose one or two: the leptons are single and the quarks come in three. With one parity bit the
+sixteen words carry exactly one generation's weak isospin and hypercharge, and every anomaly sum
+vanishes. The two neutral words are one moment of the walk: the neutrino is its own mirror.
+
+Physics has had this table since the spinor of SO(10). The frame's part is its origin, when in the
+beat a thing is read, and the kernel already holds its other half: the three-axis walk's eight
+nodes group as `1 + 3 + 3 + 1` under a step symmetric in the axes (`GENERATIONS1_RESULTS.md`).
+
+*What would end it:* a symmetric kernel step whose nodes do not carry these charges, or a neutrino
+shown not to be its own antiparticle.

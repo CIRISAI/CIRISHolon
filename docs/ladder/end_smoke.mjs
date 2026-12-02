@@ -27,7 +27,7 @@ const ok = (c, m) => { if (c) { passes++; } else { fails++; console.log("FAIL  "
 const say = m => console.log(m);
 
 const SOURCES = [
-  "FRAME.md", "PREDICTIONS.md", "README.md", "OBJECT.md", "conformance/omega/CELL_WIDTH1_RESULTS.md", "conformance/omega/FRAME_CHECKS1_RESULTS.md", "conformance/omega/FRAME_WORDS1_RESULTS.md", "conformance/omega/FRAME_DERIVE1_RESULTS.md", "conformance/omega/FRAME_THIRDS1_RESULTS.md",
+  "FRAME.md", "PREDICTIONS.md", "README.md", "OBJECT.md", "conformance/omega/CELL_WIDTH1_RESULTS.md", "conformance/omega/FRAME_CHECKS1_RESULTS.md", "conformance/omega/FRAME_WORDS1_RESULTS.md", "conformance/omega/FRAME_DERIVE1_RESULTS.md", "conformance/omega/FRAME_SIXTEEN1_RESULTS.md", "conformance/omega/FRAME_THIRDS1_RESULTS.md",
   "conformance/omega/FRAME_SUMMARY.txt", "conformance/omega/FRAME_JOIN1_RESULTS.md",
   "conformance/baryo/overshoot1/CONST_TAU_WALK.md", "conformance/unify/RUNNING1_RESULTS.md",
   "conformance/unify/CHARGES1_RESULTS.md", "conformance/unify/ORDER_LIMIT1_RESULTS.md",

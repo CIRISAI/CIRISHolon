@@ -29,6 +29,19 @@ K1 and plant (i) pass (the instrument is sound): placements 2 and 3 of the kerne
    which changes the result at zeroth order. Placements related by the beat's mirror agree exactly
    (1 with 4 and 2 with 3 in beat K; 1 with 2 in beat C).
 
+## What it answers
+
+- **No change, no matter, in the real walk.** With the travel the same in every frame, moving the
+  read by a beat leaves the result unchanged to `1e-13` in both beats. The excess of matter needs a
+  history that changes: the departure from equilibrium, here as an exact property of the
+  three-axis walk and not only of the two-sector model (`FRAME_DERIVE1_RESULTS.md`, A4).
+- **The kernel's beat is its own mirror.** In `S1 S2 S3 S2 S1` the placements `j` and `5 - j` give
+  the same value to every printed figure (0 with 5, 1 with 4, 2 with 3). A frame read backward is
+  the same frame: the adjoint statement FRAME-DERIVE-1 owed for the kernel walk.
+- **Where in the beat a read falls is physical at zeroth order.** A read inside the beat acts along
+  the axis the sub-steps have turned to, and the result changes by a finite amount, not by one part
+  in the frame count.
+
 ## What is owed (campaign 98)
 
 The thirds need a carrier in which (a) the travel changes through the history, as the expansion

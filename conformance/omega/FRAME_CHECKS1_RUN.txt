@@ -1,0 +1,41 @@
+=== PLANT
+P: n* = 1.68561e4, r = 1.92861, residual 7.5e-6: pass
+
+=== A (campaign 61): the loop closed on the lightest mass
+pass  1: m_in = 2.24000 meV  K = 2.86419  n* = 1.68561e4  T* = 1.8767e16 GeV  r = 1.928607  m_out = 1.61323 meV  residual 7.5e-6
+pass  2: m_in = 1.61323 meV  K = 2.06276  n* = 1.40976e4  T* = 2.0522e16 GeV  r = 2.305992  m_out = 1.47533 meV  residual 6.7e-6
+pass  3: m_in = 1.47533 meV  K = 1.88643  n* = 1.30633e4  T* = 2.1318e16 GeV  r = 2.488570  m_out = 1.42018 meV  residual 1.0e-5
+pass  4: m_in = 1.42018 meV  K = 1.81592  n* = 1.26002e4  T* = 2.1707e16 GeV  r = 2.580037  m_out = 1.39478 meV  residual 4.6e-7
+pass  5: m_in = 1.39478 meV  K = 1.78344  n* = 1.23772e4  T* = 2.1901e16 GeV  r = 2.626514  m_out = 1.38238 meV  residual 5.1e-6
+pass  6: m_in = 1.38238 meV  K = 1.76759  n* = 1.22662e4  T* = 2.2000e16 GeV  r = 2.650287  m_out = 1.37617 meV  residual 7.7e-6
+pass  7: m_in = 1.37617 meV  K = 1.75964  n* = 1.22100e4  T* = 2.2051e16 GeV  r = 2.662486  m_out = 1.37301 meV  residual 9.0e-6
+pass  8: m_in = 1.37301 meV  K = 1.75561  n* = 1.21813e4  T* = 2.2077e16 GeV  r = 2.668757  m_out = 1.37140 meV  residual 9.6e-6
+pass  9: m_in = 1.37140 meV  K = 1.75354  n* = 1.21666e4  T* = 2.2090e16 GeV  r = 2.671983  m_out = 1.37057 meV  residual 1.0e-5
+pass 10: m_in = 1.37057 meV  K = 1.75248  n* = 1.21590e4  T* = 2.2097e16 GeV  r = 2.673643  m_out = 1.37014 meV  residual 1.0e-5
+pass 11: m_in = 1.37014 meV  K = 1.75194  n* = 1.21551e4  T* = 2.2101e16 GeV  r = 2.674497  m_out = 1.36992 meV  residual 1.0e-5
+pass 12: m_in = 1.36992 meV  K = 1.75166  n* = 1.21531e4  T* = 2.2102e16 GeV  r = 2.674937  m_out = 1.36981 meV  residual 1.0e-5
+pass 13: m_in = 1.36981 meV  K = 1.75151  n* = 1.21521e4  T* = 2.2103e16 GeV  r = 2.675164  m_out = 1.36975 meV  residual 1.0e-5
+A1: converged at pass 13: r = 2.67516, lightest 1.3698 meV, normal-ordering sum 60.280 meV; inside [0.5, 2]: false
+
+=== B (campaign 76): every pair of orders, K = 2.8642, kappa = 0.0358
+ER,RE    A_phys = +1.152116e-3   over (ER,RE) = +1.000000
+ER,Sym   A_phys = +5.760583e-4   over (ER,RE) = +0.500000
+Sym,RE   A_phys = +5.760577e-4   over (ER,RE) = +0.500000
+Sym,Sym  A_phys = +0.000000e0   over (ER,RE) = +0.000000
+RE,ER    A_phys = -1.152116e-3   over (ER,RE) = -1.000000
+
+=== C (campaign 59): readers at the spectrum's tan beta, and the engine's own Yukawa
+tan beta 48.9, engine y_U    y = 0.5673 n* = 2.03174e4  kappa = 4.4219e-2  T* = 1.7094e16 GeV  r = 1.6000  lightest 1.771 meV  residual 9.3e-6  inside
+tan beta 48.9, typed table   y = 0.508  n* = 1.41971e4  kappa = 2.9640e-2  T* = 2.0450e16 GeV  r = 2.2898  lightest 1.480 meV  residual 1.5e-5  outside
+tan beta 45, engine          y = 0.467  n* = 1.06166e4  kappa = 2.1661e-2  T* = 2.3648e16 GeV  r = 3.0621  lightest 1.280 meV  residual 1.9e-5  outside
+tan beta 50, engine          y = 0.601  n* = 2.41983e4  kappa = 5.4162e-2  T* = 1.5664e16 GeV  r = 1.3434  lightest 1.933 meV  residual 2.8e-6  inside
+tan beta 55, engine          y = 0.811  n* = 5.01090e4  kappa = 1.4192e-1  T* = 1.0885e16 GeV  r = 0.6488  lightest 2.781 meV  residual 6.3e-6  inside
+
+=== D (added after the first run): the closed loop of A at the engine's own readers
+tan beta 48.9, engine y_U    y = 0.5673 pass 9: K = 2.0839  n* = 1.72015e4  T* = 1.8578e16 GeV  r = 1.8899  lightest 1.6297 meV  sum 60.593 meV  residual 5.4e-6  inside
+tan beta 50, engine          y = 0.601  pass 7: K = 2.3781  n* = 2.24012e4  T* = 1.6280e16 GeV  r = 1.4512  lightest 1.8597 meV  sum 60.876 meV  residual 1.4e-6  inside
+tan beta 55, engine          y = 0.811  pass 4: K = 3.5900  n* = 5.10564e4  T* = 1.0783e16 GeV  r = 0.6367  lightest 2.8076 meV  sum 62.115 meV  residual 7.1e-7  inside
+tan beta 45, engine          y = 0.467  NO-ROOT at pass 18 (K = 0.0186)
+
+=== campaign 60: the ordered sums from the engine function
+S_NO = 61.360 meV, S_IO = 101.264 meV (lightest 2.24 meV; 7.49e-5, 2.513e-3, 2.484e-3)

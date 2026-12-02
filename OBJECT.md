@@ -837,3 +837,76 @@ raise A″; "not carried" would raise C.
 4. **Dark energy from the matter excess.** With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells. The measured horizon is `1.026e61`, at `n* = 4.76e4` and `1.35e16` GeV, inside the walk's range. The same relation gives the lightest neutrino `2.24` meV.
 5. **The reader, predicted.** The walk runs at a reader rate of `0.03` to `0.5` of the expansion rate. The Standard Model's tau Yukawa gives `2.5e-5` at that epoch. The frame predicts a lepton-flavour interaction a thousand times stronger at `1e16` GeV: a tau Yukawa of `0.4` to `0.7`, the value of Yukawa unification at tan β of 45 to 55.
 6. **The joining relation and the lightest neutrino, measured.** In the same walk, at inputs fixed in advance (the washout strength `K = 2.864` from the frame's own lightest neutrino; the supersymmetric reader at tan β 50 solved self-consistently; one decay per sector), the walk gives `n* = 1.686e4` frames per Hubble time, a reader rate of `0.0358` and `T* = 1.88e16` GeV, and the joining relation gives a final horizon of `1.979e61` cells: `1.929` times the measured `1.026e61`, inside the staked factor of 2. Across the reader's range, tan β 45 to 55, the ratio runs from `4.45` to `0.80`, bracketing 1. The lightest neutrino from the measured horizon is `2.2404` meV; with the measured splittings, normal ordering sums to `61.36` meV, below the bound `64.2` meV, and inverted ordering to `101.26` meV, above it: the frame predicts normal ordering (`conformance/omega/FRAME_JOIN1_RESULTS.md`).
+
+## The steelman in three layers (2026-12-02)
+
+*The same case as "The maximal steelman", ordered by how firmly each part stands, after the
+public announcement, four rounds of outside critique and the runs they opened. Each layer
+carries what would end it. The five moves above are unchanged; this section places them and
+restates the frame.*
+
+**Layer 1: what stands whether or not the frame does.**
+- Moves 1 to 4: closure as the definition of a thing (proved), a water molecule that passed a
+  closure test staked before the instrument existed (`893.8` fs against `834` fs, 0 of 111),
+  the derived price of closure above the bottom (`W(b)` across 4,608 laws; `-C/R^9`), and
+  persistence as rent (`0.435` of design transport held to `R = 4001`).
+- Reproductions of published work by our own code: the two-loop running of the couplings
+  (`23.297` against `23.28`), the anomaly-free `Z_4^R` charges, the standard expansion law.
+- The kernel: tiers S0 to S4, a hand-written WebAssembly module refereed bit for bit.
+- The only outside review any part has had: three contributions merged on the stabrank board.
+*Ends it:* an error in a proof, a failed regeneration of a certified record, or a referee
+that disagrees with the kernel.
+
+**Layer 2: what is new and a specialist can check in an afternoon.**
+- Of the `132` small representations of the `30` simple Lie algebras searched, `4` are chiral
+  and anomaly-free: SO(10)'s 16 and E6's 27 and their conjugates (GROUP-1).
+- The unification scale against the partner threshold, as a table, and the short tower's
+  `1.2765` on the Pati-Salam wall.
+- The step-order identity, exact in the walk: the two orders differ by the change of the
+  read's strength between frames times a measured log-slope; with both sectors read
+  symmetrically the difference is exactly `0`, and with one it is half (FRAME-CHECKS-1).
+- The joining relation as arithmetic: `N n* = sqrt(3/8 pi) (M_Pl/v)^4 / h`.
+*Ends it:* a counterexample inside the stated scope, or a published prior statement, which
+would make it a convergent finding and not a new one.
+
+**Layer 3: the frame. A wager, stated at full strength.**
+The universe advances in frames, each a travel and a read. Matter and antimatter are read one
+frame apart. Because a frame is finite, that offset leaves an excess of one over the other,
+first order in one over the number of frames in an expansion time; read alike, they leave
+none. Nothing else is put in to make matter: no phase in the neutrino mixing.
+
+The same count sets the scale of dark energy. Closed on itself, with the measured horizon
+taken out of the inputs and the lightest neutrino fed back until it stops moving, the walk
+gives a final horizon `1.8899` times the measured one at the spectrum's own tan beta of 48.9,
+`1.4512` at 50 and `0.6367` at 55, using the tau Yukawa the engine's own running gives
+(`0.5673`, `0.601`, `0.811`). The measured horizon lies inside that range. Each point is a
+fixed point of three things at once: the walk, the joining relation, and the neutrino mass.
+It puts the origin of matter at `1.08e16` to `1.86e16` GeV, where the three forces meet, the
+lightest neutrino at `1.63` to `2.81` meV, and the three masses at `60.6` to `62.1` meV.
+On the way the search for a group that holds one generation lands on SO(10) with partner
+particles and a boundary in a fifth dimension, a model others built first.
+
+The cell is one Planck length along the path light takes; two and three and a half are sides
+of the area that one unit of record, and one cell's record, occupy.
+
+*What would end it, each a run or a measurement:*
+- **The speed of light.** On the walk as built, an interacting electron is slower than light
+  by `1.99e-2` at one loop, and the partners add to it. One route is untested: a step that
+  treats the frame axis and the cell axes alike, staked to give zero. If it does not, the
+  grid is not the world's.
+- **The first heat.** The origin of matter is above the temperature a bath can reach after
+  instant reheating. The excess is fixed late, near one-eighth of the heavy mass, which is
+  below that limit; what is owed is the making of the heavy states from a late start. If they
+  cannot be made, the mechanism does not run.
+- **The reader.** With a tau Yukawa of `0.535` the closed loop gives `2.67516`, outside a
+  factor of two, and at `0.467` it has no fixed point; at `0.5673` it holds. The frame
+  therefore needs a tau Yukawa at unification near the top of the unified range, the value
+  the engine's running gives at tan beta of about 49 and above. Where between `0.535` and
+  `0.5673` the band is lost is a run.
+- **The offset.** Why one sector is read a frame after the other is not derived. A reason
+  that follows from the frame makes this a mechanism; without one it is an input.
+- **One spectrum.** The partners that give the right bottom mass must also meet the gravitino
+  bound at the first heat, the Higgs mass, and the heavy-Higgs searches. None has been shown to.
+- **Dark energy that changes.** The frame has `w = -1`. An evolving `w` established in two
+  independent combinations ends it.
+- **Inverted neutrino ordering, or a sum above the range,** ends the join.

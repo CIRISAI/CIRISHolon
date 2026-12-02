@@ -62,8 +62,8 @@ processor running the model with a tunable measurement strength tests it directl
 Record: `conformance/baryo/overshoot1/CONST_TAU_WALK.md`.
 
 **10. Matter and antimatter differ by step order, with no new phase.** The matter left
-over in the universe needs no phase in the neutrino mixing. If DUNE and Hyper-Kamiokande
-measure that phase to be zero, the matter excess stands as it is.
+over in the universe needs no phase in the neutrino mixing, so the phase DUNE and Hyper-Kamiokande
+measure does not test it; items 3 and 11 do. Both sectors read alike give exactly zero (`FRAME_CHECKS1_RESULTS.md`).
 Record: `conformance/baryo/overshoot1/CONST_TAU_WALK.md`.
 
 ## When matter began

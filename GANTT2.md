@@ -2041,3 +2041,4 @@ Each line is a results file on the main branch that `README.md`, `TIERS.md`, `ST
 - **Scaffold S4, the atom** (`engine/kernel/S4_RESULTS.md`, 2026-12-02): ACUITY-B's scene in the kernel, bit for bit against the referee on the first assembly; gates 8 of 8, plants 15 of 15 after one amendment to a plant's red list; kernel 105,253 bytes.
 
 - **Count correction, 2026-12-02:** TRIPLET-C1 has seven staked rows (C1, C2, C2b, C3, C4, C5, C6), all HITs (`conformance/unify/TRIPLET_C1_RESULTS.md`); the entry above that says six stakes is read as seven. The record stands at 77 hits, 29 also convergent findings and 36 ledger rows (`STANCE.md`).
+- **Upstream stabrank, status (2026-12-02):** #207 merged 2026-12-01 18:38 UTC and #210 merged 2026-12-01 23:45 UTC, both approved by the maintainer; #212 (the second rank-6 class of `|H⟩^⊗6`, with its checker) is open with all checks passing. This replaces the line above that has #210 open.

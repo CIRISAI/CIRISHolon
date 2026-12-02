@@ -628,14 +628,14 @@ charges, the couplings and the third family's masses.
 ### G. The stabilizer-rank board
 
 - **Campaign 9, witness equivalence: answered.** The eight rank-6 decompositions of `|H⟩^⊗6` on
-  record fall into exactly two classes under the target's full symmetry group (order 92,160,
-  searched exhaustively): the board's class, and the V-split class, which the board does not hold
+  record fall into exactly two classes under the group of order 92,160 (copy permutations, local Hadamards, conjugation;
+  searched exhaustively; the entangling Cliffords that fix the target are not searched, campaign 50): the board's class, and the V-split class, which the board does not hold
   (`conformance/rank/WITNESS_EQUIVALENCE.md`; `engine/crates/holon/src/stabequiv.rs`).
-- **Upstream.** `unitaryfoundation/stabrank` pull request #207 merged on 2026-12-01: `qubit_sqrtT`
-  at `m = 8, 9, 10` has `χ ≥ 7` by projection monotonicity. Pull request #210 is open, with all CI
+- **Upstream.** `unitaryfoundation/stabrank` pull request #207 merged on 2026-12-01 (18:38 UTC, approved by the maintainer): `qubit_sqrtT`
+  at `m = 8, 9, 10` has `χ ≥ 7` by projection monotonicity. Pull request #210 merged on 2026-12-01 (23:45 UTC, approved by the maintainer), with all CI
   green: `qubit_H` `m = 8` rises to `χ ≥ 8` and `m = 10` to `χ ≥ 10`; cat `m = 9, 10` rise to
-  `χ ≥ 6`, each with a wrapper certificate. The submission of the V-split class waits on the lead's
-  word.
+  `χ ≥ 6`, each with a wrapper certificate. The V-split class is pull request #212, open with all checks passing.
+  
 
 ### H. Open questions as campaigns (2026-12-01)
 
@@ -745,8 +745,8 @@ what remains is work. Each item that posts to the upstream repository goes out o
 - **50. The entangling Cliffords that fix `|H>^6`.** **The question:** is the stabilizer of the
   ray of `|H>^{⊗6}` in the six-qubit Clifford group larger than the group of order 92,160
   (copy permutations, local Hadamards, conjugation) that `stabequiv` searches, and if it is, do the
-  two rank-6 classes stay distinct under it? **Win:** "inequivalent under G" in #212 and "the full
-  symmetry group of the target" in `conformance/rank/WITNESS_EQUIVALENCE.md` become one exact
+  two rank-6 classes stay distinct under it? **Win:** "inequivalent under G" in #212 and "the group of order
+  92,160" in `conformance/rank/WITNESS_EQUIVALENCE.md` become one exact
   statement. **Referee:** the stabilizer computed two ways (from the Pauli expansion of the
   projector onto the target, and by orbit counting at m = 2 and 3 against Burnside); the upstream
   Python checker extended to the same group. **Plants:** a known entangling symmetry at small m, if

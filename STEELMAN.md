@@ -10,7 +10,9 @@ it. Records are in `conformance/`; every number here is from a run staked before
 is read.**
 
 A frame is a travel and a read. A beat is three frames, each the same five sub-steps with the
-three directions of space turned one place, so the beat treats the three directions alike. A
+three directions of space turned one place, so the beat treats the three directions alike. It
+is three phases, as in a three-phase line: a third of charge is one phase, a set with one of
+each colour is a balanced load, and antimatter is the phase sequence reversed. A
 thing carries a word of five bits: three say which of the beat's three steps come before its
 read, two say which beat. The sixteen words allowed by one parity are one generation of matter.
 

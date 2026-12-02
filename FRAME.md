@@ -50,6 +50,29 @@ That left-over matter is everything: the stars, the planets, and us.
 The engine worked out when this happened. It was when the universe was hotter than it has
 ever been since, about ten thousand billion billion times hotter than the centre of the Sun.
 
+## Three frames make a beat
+
+A frame steps a little along each of the three directions of space. One direction gets the
+long step.
+
+The next frame gives the long step to the next direction. After three frames, every direction
+has had its turn. Three frames make one beat.
+
+This is the shape of three-phase electricity, the kind that runs big motors. Three wires carry
+the same wave, each one a third of a turn behind the last.
+
+A thing's electric charge is where in the beat it is read. A read can come after none, one,
+two or all three frames. That is why charge comes in thirds.
+
+Quarks come in three colours. A colour is which of the three frames a quark rides.
+
+When three wires carry equal loads, nothing flows in the return wire. In the same way, three
+quarks with one of each colour make a whole charge that an uneven push does not move. Those are
+the ones we see.
+
+Swap two wires and a motor turns backward. Read the beat backward and matter becomes
+antimatter.
+
 ## The three forces were one
 
 At that same heat, three of nature's forces have the same strength. They are the force
@@ -63,8 +86,8 @@ keeps the count of things steady, with one particle carrying all three kinds of 
 
 ## Why forces exist
 
-Between reads, a thing has a hidden beat that nobody sees. Each cell can set that beat its
-own way. For neighbouring cells to agree, something must carry the beat from one cell to
+Between reads, a thing has a hidden clock that nobody sees. Each cell can set that clock its
+own way. For neighbouring cells to agree, something must carry the setting from one cell to
 the next. That something is called a handover.
 
 The handover is light. This is where electricity and magnetism come from. It is also why
@@ -108,7 +131,7 @@ The frame says what experiments will find:
 
 1. The three kinds of neutrino are in the normal order, lightest first. Their masses add up
    to about 61 thousandths of an electron-volt.
-2. There are partner particles for the ones we know, with masses between 0.5 and 1.7
+2. There are partner particles for the ones we know, with masses between 0.8 and 2.8
    trillion electron-volts.
 3. The proton does not last forever. It lasts about two hundred million billion billion
    billion years.
@@ -133,6 +156,9 @@ The frame says what experiments will find:
 | Partner particles | 833 to 2,764 GeV | `conformance/unify/ONE_CONTENT1_RESULTS.md` |
 | Proton lifetime | 2.31e35 years | `conformance/unify/RUNNING1_RESULTS.md` |
 | The charges of matter | 15 pieces, one pattern | `conformance/unify/CHARGES1_RESULTS.md` |
+| The beat, turned one place | the same beat, to 3.3e-16 | `conformance/omega/BEAT_CYCLE1_RESULTS.md` |
+| A read after one or two of the three frames | 0.333334 and 0.666666 of a whole-beat read | `conformance/omega/DIAL2_RESULTS.md` |
+| One of each colour, under an uneven push | charge moves 0.00003; three of one colour, 0.011 | `conformance/omega/COLOUR1_RESULTS.md` |
 
 The origin of matter was measured in a model of how matter began, run in this repository's
 engine.
@@ -142,8 +168,8 @@ engine.
 Things read each other. A read is a meeting: one thing takes a mark from another. Nothing
 stands outside the world doing the reading.
 
-The record is kept inside the world, at its own edge. The frame is the world's own beat, the
-way a heartbeat belongs to a body. A cell is a place. There is nothing underneath it.
+The record is kept inside the world, at its own edge. The frame is the world's own step, and three
+steps make its beat, the way a heartbeat belongs to a body. A cell is a place. There is nothing underneath it.
 
 The engine in this repository is our model of that beat. The engine is a map. The world is
 the land.

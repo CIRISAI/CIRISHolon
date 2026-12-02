@@ -162,6 +162,12 @@ impl Walk {
         }
         far
     }
+    /// The four amplitudes of lattice cell `i` (0 to 600; cell `i` is at `j = i - 300`), as
+    /// `[r_re, r_im, l_re, l_im]`: the cell reader a referee for another implementation needs.
+    pub fn amplitudes(&self, i: usize) -> [f64; 4] {
+        let c = &self.cells[i];
+        [c.r[0], c.r[1], c.l[0], c.l[1]]
+    }
 }
 
 /// Columns the log-time picture of the walk keeps (scene 2).

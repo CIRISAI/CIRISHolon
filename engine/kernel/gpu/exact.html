@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exact arm: GPU against kernel</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:46em;margin:2em auto;padding:0 1em}#out{white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>Exact arm: GPU against kernel</h1>
+<p id="out">Running...</p>
+<script>
+const SHADER = `
+@group(0) @binding(0) var<storage, read> src : array<vec4<i32>, 121>;
+@group(0) @binding(1) var<storage, read_write> dst : array<vec4<i32>, 121>;
+fn read_cell(c : vec4<i32>) -> vec4<i32> {
+  return vec4<i32>(c.x + c.z, c.y + c.w, c.x - c.z, c.y - c.w);
+}
+@compute @workgroup_size(128)
+fn main(@builtin(global_invocation_id) gid : vec3<u32>) {
+  let i = gid.x;
+  if (i >= 121u) { return; }
+  var r = vec2<i32>(0, 0);
+  var l = vec2<i32>(0, 0);
+  if (i > 0u) { r = read_cell(src[i - 1u]).xy; }
+  if (i + 1u < 121u) { l = read_cell(src[i + 1u]).zw; }
+  dst[i] = vec4<i32>(r.x, r.y, l.x, l.y);
+}`;
+// NOTE: this string is the body of exact.wgsl; keep the two identical.
+
+const out = document.getElementById('out');
+function finish(res, text) {
+  window.exactResult = res;
+  out.textContent = text;
+}
+
+async function gpuRun() {
+  const adapter = await navigator.gpu.requestAdapter();
+  if (!adapter) throw new Error('no webgpu');
+  const device = await adapter.requestDevice();
+  const bytes = 121 * 16;
+  const U = GPUBufferUsage;
+  const mk = () => device.createBuffer({ size: bytes, usage: U.STORAGE | U.COPY_SRC | U.COPY_DST });
+  const A = mk(), B = mk();
+  const init = new Int32Array(484);
+  init[60 * 4 + 0] = 1;   // r_re
+  init[60 * 4 + 3] = 1;   // l_im
+  device.queue.writeBuffer(A, 0, init);
+  device.queue.writeBuffer(B, 0, new Int32Array(484));
+  const module = device.createShaderModule({ code: SHADER });
+  const pipeline = device.createComputePipeline({
+    layout: 'auto', compute: { module, entryPoint: 'main' } });
+  const bgAB = device.createBindGroup({ layout: pipeline.getBindGroupLayout(0),
+    entries: [{ binding: 0, resource: { buffer: A } }, { binding: 1, resource: { buffer: B } }] });
+  const bgBA = device.createBindGroup({ layout: pipeline.getBindGroupLayout(0),
+    entries: [{ binding: 0, resource: { buffer: B } }, { binding: 1, resource: { buffer: A } }] });
+  let cur = A;   // the buffer holding the current state
+  for (let f = 0; f < 60; f++) {
+    const enc = device.createCommandEncoder();
+    const pass = enc.beginComputePass();
+    pass.setPipeline(pipeline);
+    pass.setBindGroup(0, cur === A ? bgAB : bgBA);
+    pass.dispatchWorkgroups(1);
+    pass.end();
+    device.queue.submit([enc.finish()]);
+    cur = cur === A ? B : A;
+  }
+  const rb = device.createBuffer({ size: bytes, usage: U.COPY_DST | U.MAP_READ });
+  const enc = device.createCommandEncoder();
+  enc.copyBufferToBuffer(cur, 0, rb, 0, bytes);
+  device.queue.submit([enc.finish()]);
+  await rb.mapAsync(GPUMapMode.READ);
+  const cells = Array.from(new Int32Array(rb.getMappedRange().slice(0)));
+  rb.unmap();
+  return cells;
+}
+
+async function kernelRun() {
+  const resp = await fetch('../kernel.wasm');
+  if (!resp.ok) throw new Error('kernel.wasm: HTTP ' + resp.status);
+  const { instance } = await WebAssembly.instantiate(await resp.arrayBuffer(), {});
+  const x = instance.exports;
+  x.exact_init();
+  for (let f = 0; f < 60; f++) x.exact_step();
+  return Array.from(new Int32Array(x.memory.buffer, 0x20000, 484));
+}
+
+(async () => {
+  if (!navigator.gpu) {
+    finish({ ok: false, error: 'no webgpu' }, 'This browser has no WebGPU, so the check could not run.');
+    return;
+  }
+  try {
+    const cells = await gpuRun();
+    const kernel = await kernelRun();
+    let diff = 0;
+    for (let i = 0; i < 484; i++) if (cells[i] !== kernel[i]) diff++;
+    const ok = cells.length === 484 && kernel.length === 484 && diff === 0;
+    finish({ ok, t: 60, cells, kernel, error: ok ? null : diff + ' of 484 integers differ' },
+      ok ? 'The graphics card and the kernel agree on all 484 integers after 60 steps.'
+         : 'They disagree: ' + diff + ' of 484 integers differ.');
+  } catch (e) {
+    const msg = String(e && e.message || e);
+    finish({ ok: false, error: msg }, 'The check failed: ' + msg);
+  }
+})();
+</script>
+</body>
+</html>

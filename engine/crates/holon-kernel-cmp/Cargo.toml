@@ -1,0 +1,13 @@
+[package]
+name = "holon-kernel-cmp"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+description = "K8's compiled side: the kernel's referee built for wasm32 by rustc, to set size and step time beside the hand-written kernel"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+holon-kernel-ref = { path = "../holon-kernel-ref" }

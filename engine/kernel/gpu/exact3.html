@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exact arm, three axes: GPU against kernel</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:46em;margin:2em auto;padding:0 1em}#out{white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>Exact arm, three axes: GPU against kernel</h1>
+<p id="out">Running...</p>
+<script>
+const SHADER = `
+struct Params { axis : i32, n : i32 };
+@group(0) @binding(0) var<storage, read> src : array<i32>;
+@group(0) @binding(1) var<storage, read_write> dst : array<i32>;
+@group(0) @binding(2) var<uniform> p : Params;
+
+@compute @workgroup_size(64)
+fn main(@builtin(global_invocation_id) gid : vec3<u32>) {
+  if (gid.x >= 32768u) { return; }
+  let i = i32(gid.x);
+  var sh = 0;
+  if (p.axis == 1) { sh = 5; }
+  if (p.axis == 2) { sh = 10; }
+  let st = 1 << u32(sh);
+  let c = (i >> u32(sh)) & 31;
+  let base = i - c * st;
+  let mi = (base + (((c + 32 - p.n) & 31) * st)) * 4;
+  let pi = (base + (((c + p.n) & 31) * st)) * 4;
+  let o = i * 4;
+  let mur = src[mi]; let mui = src[mi + 1]; let mdr = src[mi + 2]; let mdi = src[mi + 3];
+  let pur = src[pi]; let pui = src[pi + 1]; let pdr = src[pi + 2]; let pdi = src[pi + 3];
+  if (p.axis == 0) {
+    let t1r = mur + mdr; let t1i = mui + mdi;
+    let t2r = pur - pdr; let t2i = pui - pdi;
+    dst[o] = t1r + t2r; dst[o + 1] = t1i + t2i;
+    dst[o + 2] = t1r - t2r; dst[o + 3] = t1i - t2i;
+  } else if (p.axis == 1) {
+    let ar = mur + mdi; let ai = mui - mdr;
+    let br = pur - pdi; let bi = pui + pdr;
+    dst[o] = ar + br; dst[o + 1] = ai + bi;
+    dst[o + 2] = bi - ai; dst[o + 3] = ar - br;
+  } else {
+    dst[o] = mur; dst[o + 1] = mui;
+    dst[o + 2] = pdr; dst[o + 3] = pdi;
+  }
+}
+`;
+// NOTE: this string is the body of exact3.wgsl from "struct Params" on; keep the two identical.
+
+const N = 32 * 32 * 32 * 4;   // 131072 integers
+const out = document.getElementById('out');
+function finish(res, text) {
+  window.exactResult = res;
+  out.textContent = text;
+}
+
+async function gpuRun() {
+  const adapter = await navigator.gpu.requestAdapter();
+  if (!adapter) throw new Error('no webgpu');
+  const device = await adapter.requestDevice();
+  const bytes = N * 4;
+  const U = GPUBufferUsage;
+  const mk = () => device.createBuffer({ size: bytes, usage: U.STORAGE | U.COPY_SRC | U.COPY_DST });
+  const bufs = [mk(), mk()];
+  const init = new Int32Array(N);
+  init[(16 + 32 * (16 + 32 * 16)) * 4] = 1;   // centre, u_re
+  device.queue.writeBuffer(bufs[0], 0, init);
+  device.queue.writeBuffer(bufs[1], 0, new Int32Array(N));
+  const module = device.createShaderModule({ code: SHADER });
+  const pipeline = device.createComputePipeline({
+    layout: 'auto', compute: { module, entryPoint: 'main' } });
+  // one uniform per (axis, n) used: (0,1) (1,1) (2,2)
+  const mkParams = (axis, n) => {
+    const b = device.createBuffer({ size: 16, usage: U.UNIFORM | U.COPY_DST });
+    device.queue.writeBuffer(b, 0, new Int32Array([axis, n, 0, 0]));
+    return b;
+  };
+  const params = [mkParams(0, 1), mkParams(1, 1), mkParams(2, 2)];
+  const bg = (from, to, k) => device.createBindGroup({ layout: pipeline.getBindGroupLayout(0),
+    entries: [{ binding: 0, resource: { buffer: bufs[from] } },
+              { binding: 1, resource: { buffer: bufs[to] } },
+              { binding: 2, resource: { buffer: params[k] } }] });
+  const groups = [[bg(0, 1, 0), bg(0, 1, 1), bg(0, 1, 2)], [bg(1, 0, 0), bg(1, 0, 1), bg(1, 0, 2)]];
+  const order = [0, 1, 2, 1, 0];   // S_1(1) S_2(1) S_3(2) S_2(1) S_1(1)
+  let cur = 0;                      // index of the buffer holding the current state
+  const enc = device.createCommandEncoder();
+  for (let f = 0; f < 7; f++) {
+    for (const k of order) {
+      const pass = enc.beginComputePass();
+      pass.setPipeline(pipeline);
+      pass.setBindGroup(0, groups[cur][k]);
+      pass.dispatchWorkgroups(512);
+      pass.end();
+      cur = 1 - cur;
+    }
+  }
+  const rb = device.createBuffer({ size: bytes, usage: U.COPY_DST | U.MAP_READ });
+  enc.copyBufferToBuffer(bufs[cur], 0, rb, 0, bytes);
+  device.queue.submit([enc.finish()]);
+  await rb.mapAsync(GPUMapMode.READ);
+  const cells = Array.from(new Int32Array(rb.getMappedRange().slice(0)));
+  rb.unmap();
+  return cells;
+}
+
+async function kernelRun() {
+  const resp = await fetch('../kernel.wasm');
+  if (!resp.ok) throw new Error('kernel.wasm: HTTP ' + resp.status);
+  const { instance } = await WebAssembly.instantiate(await resp.arrayBuffer(), {});
+  const x = instance.exports;
+  x.x3_init();
+  for (let f = 0; f < 7; f++) x.x3_step();
+  return Array.from(new Int32Array(x.memory.buffer, 0x1D00000, N));
+}
+
+(async () => {
+  if (!navigator.gpu) {
+    finish({ ok: false, error: 'no webgpu' }, 'This browser has no WebGPU, so the check could not run.');
+    return;
+  }
+  try {
+    const cells = await gpuRun();
+    const kernel = await kernelRun();
+    let diff = 0;
+    for (let i = 0; i < N; i++) if (cells[i] !== kernel[i]) diff++;
+    const ok = cells.length === N && kernel.length === N && diff === 0;
+    finish({ ok, t: 7, count: N, cells, kernel, error: ok ? null : diff + ' of ' + N + ' integers differ' },
+      ok ? 'The graphics card and the kernel agree on all ' + N + ' integers after 7 frames.'
+         : 'They disagree: ' + diff + ' of ' + N + ' integers differ.');
+  } catch (e) {
+    const msg = String(e && e.message || e);
+    finish({ ok: false, error: msg }, 'The check failed: ' + msg);
+  }
+})();
+</script>
+</body>
+</html>

@@ -34,7 +34,7 @@ const SOURCES = [
   "conformance/unify/LINKS1_STAKE.md", "conformance/unify/CELL1_RESULTS.md", "conformance/unify/TRIPLET_C1_RESULTS.md", "conformance/unify/RCHARGES1_RESULTS.md", "conformance/unify/SPLIT1_RESULTS.md", "conformance/unify/CELL1_STAKE.md",
   "conformance/rank/STABFID6B_PREREG.md", "conformance/crystal/VACUUM_GAP1_RESULTS.md",
   "standard/registry/cosmos.frame.json", "standard/registry/cosmos.frame_walk.json", "standard/registry/cosmos.frame_join.json",
-  "CAMPAIGNS.md", "conformance/unify/LORENTZ2_RESULTS.md", "conformance/BENCHMARKS.md", "conformance/rank/WITNESS_EQUIVALENCE.md",
+  "CAMPAIGNS.md", "conformance/omega/FRAME_JOIN1_STAKE.md", "engine/crates/holon-closure/src/frame.rs", "conformance/unify/LORENTZ2_RESULTS.md", "conformance/BENCHMARKS.md", "conformance/rank/WITNESS_EQUIVALENCE.md",
 ];
 const NUM = /(?<![A-Za-z_\d])\d[\d,]*(?:\.\d+)?(?:e[+-]?\d+)?(?![A-Za-z_])/g;
 const norm = t => t.replace(/,/g, "");

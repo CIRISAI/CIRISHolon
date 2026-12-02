@@ -777,3 +777,22 @@ Timing on record, 2026-12-02, same GPU, sources from main: the n = 8 exact searc
 in `2.78 s` (`stabfid3_fast_cuda.cu`). No n = 11 instrument exists: by state count (4,098 times
 n = 10) and the target's smaller automorphism group (8,640 against 28,800), the present
 reductions do not reach it; campaign 8's Arm A needs one more exact reduction first.
+
+## L. The temperature at the origin of matter (2026-12-02)
+
+- **55. `T*` against the gravitational-wave limit.** FRAME-JOIN-1's primary row makes matter at
+  `T* = 1.88e16` GeV (`conformance/omega/FRAME_JOIN1_RESULTS.md`). The published limit on
+  primordial gravitational waves is `r < 0.036` at 95 % (BICEP/Keck Collaboration, Phys. Rev.
+  Lett. 127, 151301 (2021), arXiv:2110.00483, abstract opened 2026-12-02). In slow-roll inflation
+  `V = (3 pi^2 / 2) A_s r M_red^4`; with `A_s = 2.1e-9` and `M_red = 2.435e18` GeV (both from
+  memory, to be read from Planck 2018 before the stake) that is `V^(1/4) < 1.41e16` GeV, and
+  instant reheating gives at most `T = (30 / (pi^2 g*))^(1/4) V^(1/4) = 0.3395 x 1.41e16 = 4.8e15`
+  GeV at `g* = 228.75`. `T*` is `3.9` times that. Raised by an outside reader on 2026-12-02; the
+  record had no line on it. **The question:** what is the frame's fast-growth epoch, stated so
+  that its tensor amplitude can be computed, and does a thermal bath at `T*` exist in it?
+  **Arms:** (a) the limit applied as written, over the reader's range (tan beta 45 to 55,
+  `T*` from `1.21e16` to `2.85e16` GeV), which decides how much of the range the limit leaves;
+  (b) the frame's own epoch (the read's strength changing frame to frame) given a tensor
+  amplitude, which decides whether the limit applies at all. **Owed before any run:** the stake,
+  with the Planck values opened and the pivot scale of `r` stated. **Decided by:** arm (a)'s
+  table and arm (b)'s amplitude against `r < 0.036`.

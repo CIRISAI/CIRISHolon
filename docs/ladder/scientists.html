@@ -56,6 +56,7 @@ th{background:var(--card)}
 .hash{overflow-wrap:anywhere;word-break:break-all}
 code.hash{word-break:normal;overflow-wrap:normal;white-space:nowrap}
 .small{font-size:.9rem;color:var(--muted)}
+.credit{font-size:.9rem;color:var(--muted);margin:2.4rem 0 0}
 @media (max-width:640px){
   h1{font-size:1.65rem}
   table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
@@ -160,6 +161,32 @@ code.hash{word-break:normal;overflow-wrap:normal;white-space:nowrap}
 </tbody></table></div>
 <p>The mass shift and its formula are Dempsey, Klebanov, Pufu and Zan's; this is a blind confirmation at two new couplings. Record <a href="https://github.com/CIRISAI/CIRISHolon/blob/main/conformance/crystal/VACUUM_GAP1_RESULTS.md">VACUUM_GAP1_RESULTS.md</a>; code <a href="https://github.com/CIRISAI/CIRISHolon/blob/main/engine/crates/q8-mps/examples/vacuum_gap1.rs">vacuum_gap1.rs</a>, tests <a href="https://github.com/CIRISAI/CIRISHolon/blob/main/engine/crates/q8-mps/tests/vacuum_gap_identity.rs">vacuum_gap_identity.rs</a>.</p>
 
+<h3 id="lorentz">The speed of light on the walk</h3>
+<p>LORENTZ-1 and LORENTZ-2, each staked before its run. The exact one-loop integrals on the split walk <code>A B C B A</code>: the photon's speed is not renormalised, and the electron is slowed, <code>κ = −3.063</code> per <code>e²</code>. The supersymmetric partners, a selectron built from the walk's own resolvent and a photino that is the walker at half momentum, add to the slowing: the Yukawa part is <code>0.0885434</code>, <code>1.141</code> times the gauge part <code>0.0775832</code> and of the same sign. The total is</p>
+<div class="formula">κ = −6.5584&nbsp;&nbsp;&nbsp;&nbsp;c_e − c_γ = −1.99e-2 at α = 1/105</div>
+<p>against published bounds of <code>1e-11</code> to <code>1e-20</code>. A fixed cubic grid with interactions fails those bounds by nine orders or more, and what restores the speed is campaign 44. Stakes K1, K2, K2b and K3 all met; 83 integral pieces; eight of eight plants detected; the infrared logarithm is the continuum's (<code>0.01274</code> against <code>1/(8π²) = 0.01267</code>). Records <a href="https://github.com/CIRISAI/CIRISHolon/blob/main/conformance/unify/LORENTZ1_RESULTS.md">LORENTZ1_RESULTS.md</a>, <a href="https://github.com/CIRISAI/CIRISHolon/blob/main/conformance/unify/LORENTZ2_RESULTS.md">LORENTZ2_RESULTS.md</a>.</p>
+
+<h3 id="further">Further results on record</h3>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Record</th><th>Finding</th><th>Link</th></tr></thead><tbody>
+<tr><td data-label="Record">GROUP-1</td><td data-label="Finding">Of the 132 irreducible representations of dimension 2 to 32 of the 30 compact simple groups of rank at most 8, 52 are complex and 4 of those have zero cubic anomaly. The smallest group holding one generation is SO(10), of dimension 45.</td><td data-label="Link"><a href="https://github.com/CIRISAI/CIRISHolon/blob/main/conformance/unify/GROUP1_RESULTS.md">GROUP1_RESULTS.md</a></td></tr>
+<tr><td data-label="Record">GENERATIONS-1</td><td data-label="Finding">The walk has 8 Weyl nodes, 4 of each chirality. Its exact symmetry group is a 2-group of order 64, so no orbit has size 3: the walk's doublers do not give three generations.</td><td data-label="Link"><a href="https://github.com/CIRISAI/CIRISHolon/blob/main/conformance/unify/GENERATIONS1_RESULTS.md">GENERATIONS1_RESULTS.md</a></td></tr>
+<tr><td data-label="Record">LINKS-1</td><td data-label="Finding">SU(2) and SU(3) links on the walk's chain confine with the colour Casimir: string tension slopes <code>0.749997</code> against 3/4 and <code>1.333328</code> against 4/3. Every low state is a colour singlet.</td><td data-label="Link"><a href="https://github.com/CIRISAI/CIRISHolon/blob/main/conformance/unify/LINKS1_RESULTS.md">LINKS1_RESULTS.md</a></td></tr>
+<tr><td data-label="Record">MASSES-1</td><td data-label="Finding">From the tau mass and the unification point, the top pole mass is <code>174.79</code> GeV against the measured <code>172.57</code>. The bottom mass with <code>y_b = y_τ</code> at <code>M_U</code> is <code>4.867</code> GeV against <code>4.183</code> and needs a threshold correction of <code>+0.197</code>.</td><td data-label="Link"><a href="https://github.com/CIRISAI/CIRISHolon/blob/main/conformance/unify/MASSES1_RESULTS.md">MASSES1_RESULTS.md</a></td></tr>
+<tr><td data-label="Record">SPECTRUM-1</td><td data-label="Finding">Of <code>23 520</code> grid points, <code>3 851</code> give a superpartner spectrum that breaks electroweak symmetry, supplies that bottom correction and sits in the couplings' window of 522 to 1724 GeV.</td><td data-label="Link"><a href="https://github.com/CIRISAI/CIRISHolon/blob/main/conformance/unify/SPECTRUM1_RESULTS.md">SPECTRUM1_RESULTS.md</a></td></tr>
+<tr><td data-label="Record">TRIPLET-1</td><td data-label="Finding">The measured couplings fix the colour-triplet Higgs mass, median <code>6.17e15</code> GeV. In four dimensions that gives <code>p → K⁺ν̄</code> a median lifetime of <code>6.6e26</code> yr against the limit <code>5.9e33</code> yr, which is why the frame takes the boundary above.</td><td data-label="Link"><a href="https://github.com/CIRISAI/CIRISHolon/blob/main/conformance/unify/TRIPLET1_RESULTS.md">TRIPLET1_RESULTS.md</a></td></tr>
+<tr><td data-label="Record">STABFID-45</td><td data-label="Finding">Exact stabilizer fidelity at nine qubits, <code>729/4096</code> for three copies of the CCZ state, and at ten qubits, with witnesses.</td><td data-label="Link"><a href="https://github.com/CIRISAI/CIRISHolon/blob/main/conformance/rank/STABFID45_RESULTS.md">STABFID45_RESULTS.md</a></td></tr>
+</tbody></table></div>
+
+<h2 id="engine">The engine</h2>
+<p>The engine that ships is one hand-written WebAssembly module: <code>105,253</code> bytes, no imports, fixed memory. A separate Rust referee reproduces it bit for bit. Each tier's contract was committed before its code, and each tier's gates are run with planted faults that must turn a named gate red.</p>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Record</th><th>Finding</th><th>Link</th></tr></thead><tbody>
+<tr><td data-label="Record">S0, cells and photons</td><td data-label="Finding">The kernel equals the referee bit for bit, and its exact-integer carrier gives the same integers on the graphics card.</td><td data-label="Link"><a href="https://github.com/CIRISAI/CIRISHolon/blob/main/engine/kernel/S0_RESULTS.md">S0_RESULTS.md</a></td></tr>
+<tr><td data-label="Record">S1, cells in three axes</td><td data-label="Finding">The three-axis walk, exact to frame 13, with its coarse law.</td><td data-label="Link"><a href="https://github.com/CIRISAI/CIRISHolon/blob/main/engine/kernel/S1_RESULTS.md">S1_RESULTS.md</a></td></tr>
+<tr><td data-label="Record">S2, charge and the links</td><td data-label="Finding">The SU(2) chain in the kernel. A colour singlet is handed up as one holon; a state of open charges is refused every time it asks.</td><td data-label="Link"><a href="https://github.com/CIRISAI/CIRISHolon/blob/main/engine/kernel/S2_RESULTS.md">S2_RESULTS.md</a></td></tr>
+<tr><td data-label="Record">S3, the nucleus</td><td data-label="Finding">Ten nuclei from hydrogen-1 to neon-20 as measured rows. Every record they touch carries the DECLARED flag: this tier is not derived.</td><td data-label="Link"><a href="https://github.com/CIRISAI/CIRISHolon/blob/main/engine/kernel/S3_RESULTS.md">S3_RESULTS.md</a></td></tr>
+<tr><td data-label="Record">S4, the atom</td><td data-label="Finding">Sixty-four hydrogen atoms with pairs outside the frame carried coarse: <code>974,848</code> pairs fine, <code>3,153,920</code> skipped, 56 hand-overs, each a ledger row. Energy drift <code>2.636e-10</code> on the derived curve. Plants 15 of 15 detected.</td><td data-label="Link"><a href="https://github.com/CIRISAI/CIRISHolon/blob/main/engine/kernel/S4_RESULTS.md">S4_RESULTS.md</a></td></tr>
+</tbody></table></div>
+
 <h2 id="predictions">The predictions</h2>
 <p>Fifteen predictions, each with its number, who measures it and its record. Numbers 1 to 11 are measured or derived in the records above; numbers 12 to 15 are staked in the engine, written down before their runs: 12, 13 and 14 are read, and 15 is not yet run.</p>
 <div class="tablewrap"><table class="stack"><thead><tr><th>No.</th><th>Prediction</th><th>Number</th><th>Measured by</th><th>Record</th></tr></thead><tbody>
@@ -246,6 +273,7 @@ cargo run --release -p q8-mps --example vacuum_gap1 -- &lt;args&gt;</code></pre>
 <li>Jacobson: the Clausius relation on every local horizon, which reproduces the frame's Friedmann relation. Feynman's checkerboard: the Dirac equation as the walk's long-wavelength limit (<a href="https://github.com/CIRISAI/CIRISHolon/blob/main/OBJECT.md">OBJECT.md</a>).</li>
 </ul>
 
+<p class="credit">Drafted and checked by Claude Fable 5.2, along with other models. Directed by Eric Moore.</p>
 <nav class="feet" aria-label="Where next">
 <a class="btn primary" href="predictions.html">Predictions</a>
 <a class="btn secondary" href="index.html">Back to the story</a>

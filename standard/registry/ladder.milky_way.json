@@ -2,15 +2,16 @@
   "spec": "ciris/holon-decl/0",
   "id": "ladder.milky_way",
   "name": "the Milky Way",
-  "plain": "A drawing, not a map: a barred spiral of four arms made by rule, at the Milky Way's measured size (a disc about 100,000 light years, 1e21 m, across) with the Sun ringed at its measured 26,000 light years from the centre and its orbit drawn. No point is a real star, and the points are far fewer than the stars.",
-  "status": "illustration",
+  "plain": "Computed live: the engine steps about twenty-two hundred stars (test particles, tens of millions of years of their time to each second of yours) in a model of the Milky Way's gravity: a disc, a bulge and a halo that give 230 km/s round at the Sun, and a two-armed spiral wave whose pull is a few hundredths of the rest, turning at 25 km/s per kpc. The stars start on near-circular orbits of the model's disc (an exponential disc 100,000 light years across, a bulge, and extra stars along the wave's crests); the arms you see are the stars' answer to the wave and to the shear, and the inner disc turns faster than the outer. The Sun is a particle too, at its measured 26,000 light years from the centre with its measured motion; the picture turns with the Sun's orbit so that the Sun stays still, and the circle through the Sun about the centre is drawn. The model is a choice, not a fit, and its stars number a few thousand where the Milky Way's number hundreds of billions; the stars near the Sun that wander off are replaced by new ones drawn from the same disc.",
+  "status": "simulated",
   "standing": "rung",
   "carrier": {
-    "state": "a barred spiral of four arms made by rule, at the galaxy's measured size",
+    "state": "about twenty-two hundred test stars in a model of the Milky Way's gravity: a disc, a bulge, a halo and a two-armed spiral wave",
     "unit_log10_m": 18
   },
   "step": {
-    "kind": "generated"
+    "kind": "computed",
+    "engine": "engine/crates/ciris-sim-core/src/gravity/galaxy.rs"
   },
   "below": [
     {
@@ -32,7 +33,7 @@
           "kind": "renderer",
           "budget": {
             "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
-            "bound": 1.0,
+            "bound": 1,
             "unit": "px"
           }
         }
@@ -53,6 +54,6 @@
     ],
     "join_below": "fade",
     "join_above": "fade",
-    "label": "illustration, not computed"
+    "label": "simulated live"
   }
 }

@@ -2,16 +2,16 @@
   "spec": "ciris/holon-decl/0",
   "id": "ladder.earth_moon",
   "name": "the Earth and the Moon",
-  "plain": "The Earth at its mean radius (6371 km) with day and night from the Sun's place now (the Astronomical Almanac's low-precision formula, good to 0.01 degrees); the Moon at its mean radius (1737 km) and mean distance (384,400 km) on an orbit tilted 5.1 degrees, placed to about 0.3 degrees and never drawn under 3 pixels, its night side at three tenths of full light so that it can be found; a ring marks the Earth once it is a speck. No land, cloud or ice is drawn. Closer than 10 km to the pixel the view comes down onto the sea under its middle, ruled with parallels and meridians from ten degrees to one second of arc (31 m).",
-  "status": "catalogue",
+  "plain": "Computed live: the Moon goes round the Earth and the Earth round the Sun under Newton's gravity, in the engine's eleven-body integration of the solar system (started from the catalogue's mean orbital elements for today, then stepped as you watch, a few days of its time to each second of yours), and the Earth turns at its measured rate (360.9856 degrees a day); day and night lie where the simulated Sun is. The Earth at its mean radius (6371 km), the Moon at its mean radius (1737 km), never drawn under 3 pixels, its night side at three tenths of full light so that it can be found; a ring marks the Earth once it is a speck. No land, cloud or ice is drawn. Closer than 10 km to the pixel the view comes down onto the sea under its middle, ruled with parallels and meridians from ten degrees to one second of arc (31 m).",
+  "status": "simulated",
   "standing": "input",
   "carrier": {
-    "state": "the Earth and the Moon at their mean radii and distance, placed for the host's clock",
+    "state": "the Earth, the Moon and the Sun among eleven bodies under Newton's gravity, from the catalogue's mean elements for today",
     "unit_log10_m": 6
   },
   "step": {
     "kind": "computed",
-    "engine": "engine/crates/holon-draw-ladder/src/scenes/cosmos.rs"
+    "engine": "engine/crates/ciris-sim-core/src/gravity/solar.rs"
   },
   "below": [
     {
@@ -37,7 +37,7 @@
           "kind": "renderer",
           "budget": {
             "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
-            "bound": 1.0,
+            "bound": 1,
             "unit": "px"
           }
         }
@@ -58,7 +58,7 @@
     ],
     "join_below": "fade",
     "join_above": "fade",
-    "label": "catalogue values",
+    "label": "simulated live",
     "fade_owed": "The ground rung is of no particular place and the Earth rung is the Earth. They meet only when no host draws the band between them; with a host (the CEWP twin) the host's globe stands there, and its sun replaces the almanac's. Only the unhosted ladder is declared and checked."
   }
 }

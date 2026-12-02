@@ -31,7 +31,7 @@ const SOURCES = [
   "conformance/omega/FRAME_SUMMARY.txt", "conformance/omega/FRAME_JOIN1_RESULTS.md",
   "conformance/baryo/overshoot1/CONST_TAU_WALK.md", "conformance/unify/RUNNING1_RESULTS.md",
   "conformance/unify/CHARGES1_RESULTS.md", "conformance/unify/ORDER_LIMIT1_RESULTS.md",
-  "conformance/unify/LINKS1_STAKE.md", "conformance/unify/TRIPLET_C1_RESULTS.md", "conformance/unify/RCHARGES1_RESULTS.md", "conformance/unify/SPLIT1_RESULTS.md", "conformance/unify/CELL1_STAKE.md",
+  "conformance/unify/LINKS1_STAKE.md", "conformance/unify/CELL1_RESULTS.md", "conformance/unify/TRIPLET_C1_RESULTS.md", "conformance/unify/RCHARGES1_RESULTS.md", "conformance/unify/SPLIT1_RESULTS.md", "conformance/unify/CELL1_STAKE.md",
   "conformance/rank/STABFID6B_PREREG.md", "conformance/crystal/VACUUM_GAP1_RESULTS.md",
   "standard/registry/cosmos.frame.json", "standard/registry/cosmos.frame_walk.json", "standard/registry/cosmos.frame_join.json",
 ];

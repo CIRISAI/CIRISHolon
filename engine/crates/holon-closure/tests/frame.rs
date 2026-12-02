@@ -207,3 +207,18 @@ fn refusals() {
     assert!(frames_per_hubble_time_at(0.0, 106.75).is_err());
     assert!(order_bias(0.3, 0.0).is_err());
 }
+
+#[test]
+fn the_horizon_step_reproduces_the_closed_form() {
+    let nf = 1.026e61;
+    let (mut f, mut t) = (0.0, 0.0);
+    let h = nf / 100.0;
+    for _ in 0..400 {
+        f = horizon_fraction_step(f, h, nf).unwrap();
+        t += h;
+    }
+    assert!((f - horizon_fraction_at(t, nf).unwrap()).abs() < 1e-9);
+    assert!(horizon_fraction_step(1.0, 1.0, nf).is_err());
+    assert!(horizon_fraction_step(0.5, -1.0, nf).is_err());
+    assert!(horizon_fraction_step(0.5, 1.0, 0.0).is_err());
+}

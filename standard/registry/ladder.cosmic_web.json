@@ -49,10 +49,10 @@
     ],
     "span_z": [
       21.0,
-      24.5
+      23.3
     ],
     "join_below": "fade",
-    "join_above": "none",
+    "join_above": "fade",
     "label": "illustration, not computed"
   }
 }

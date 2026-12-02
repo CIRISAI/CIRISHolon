@@ -9,6 +9,11 @@ description = "One zoom from the vacuum to the universe, drawn by holon-draw: a 
 [dependencies]
 holon-draw = { path = "../holon-draw" }
 holon-draw-atoms = { path = "../holon-draw-atoms" }
+# zero dependencies: the frame arithmetic (cells, frames, the horizon) every count on the story comes from
+holon-closure = { path = "../holon-closure" }
+# the physics the live rungs call: rigid TIP3P water (holon-render::tip3p), and the grass spring, wind and Brownian motion (ciris-sim-core::ambient)
+holon-render = { path = "../holon-render" }
+ciris-sim-core = { path = "../ciris-sim-core" }
 
 [lib]
 crate-type = ["cdylib", "rlib"]

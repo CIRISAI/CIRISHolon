@@ -14,6 +14,11 @@ use holon_draw::{Acuity, Camera, Frame, Scene as DrawScene, Tile, PARAM_DIM};
 pub mod abi;
 pub mod nav;
 pub mod scenes;
+pub mod story;
+pub mod view;
+
+pub use story::{Chip, Control, Readout};
+pub use view::View;
 
 /// The three proved coordination phases of `lean/CIRISHolon/Object.lean` (`Factors` / `Carried`),
 /// plus the open cosmological wager at the top of the ladder.
@@ -84,6 +89,69 @@ pub trait Scene {
     /// the host's time in seconds; `alpha` is the cross-fade weight, already applied by the
     /// ladder through each tile's settings, given in case a scene wants to skip detail.
     fn tiles(&mut self, z: f64, clock: f64, alpha: f64) -> Vec<Tile>;
+    /// The scene's tiles as seen through `view` (the eye, the screen's axes and the window, in
+    /// the scene's unit). A scene that is a CONTINUOUS MEDIUM (a grid, a liquid, paving, the sea)
+    /// repeats at its true spacing over all the view shows and so builds from this; a scene that
+    /// is a body or a diagram about its own origin needs only `z`, and this is its `tiles`.
+    /// The ladder always draws through here.
+    fn tiles_in(&mut self, z: f64, clock: f64, alpha: f64, view: &View) -> Vec<Tile> {
+        let _ = view;
+        self.tiles(z, clock, alpha)
+    }
+
+    // ---- the story of the frame (stage 1; `story.rs`) ----
+
+    /// The story scenes (1 to 11, `story::SCENES`) this rung tells; none for a rung that only
+    /// carries its count of cells and frames.
+    fn story(&self) -> &'static [u8] {
+        &[]
+    }
+    /// Which of the rung's story scenes is told at `z` (a rung that tells more than one decides).
+    fn story_at(&self, _z: f64) -> Option<u8> {
+        self.story().first().copied()
+    }
+    /// The chips this rung wears: by default its own status, in plain words.
+    fn chips(&self, _z: f64) -> Vec<Chip> {
+        vec![Chip::from_status(self.status())]
+    }
+    /// The numbers on the rung at `z` in a view `width_px` pixels wide. The FIRST TWO are always the
+    /// count of cells across the view and the frames light takes to cross it, from
+    /// `holon_closure::frame`; a rung with more adds them after.
+    fn readouts(&self, z: f64, width_px: f64) -> Vec<Readout> {
+        story::view_readouts(z, width_px)
+    }
+    /// The rung's one control, if it has one.
+    fn control(&self) -> Option<Control> {
+        None
+    }
+    /// Set the control to `v` (clamped to its range).
+    fn set_control(&mut self, _v: f64) {}
+    /// One short line, in plain words and plain digits, saying what the scene is doing NOW, made
+    /// from its live state (the frame the walk is on, the age the horizon's clock shows). A host
+    /// shows it under the scene's sentences and asks again a few times a second. `None`: the
+    /// ladder says the count of cells across the view ([`Ladder::story_status`]).
+    fn action_line(&self, _z: f64, _width_px: f64) -> Option<String> {
+        None
+    }
+    /// A scene told as a JOURNEY across the zoom: the `z` it starts at, the `z` it ends at, and
+    /// the seconds it takes. The story on rails then moves the view along it while the scene is
+    /// held ([`Ladder::story_zoom`]). `None`: the scene is held at its home.
+    fn travel(&self) -> Option<(f64, f64, f64)> {
+        None
+    }
+    /// The story on rails begins (or begins again) story scene `n` on this rung: a scene whose
+    /// picture runs on a clock starts it from the start.
+    fn begin(&mut self, _n: u8) {}
+    /// What the scene draws ON its picture in screen pixels, seen through `view`: labels beside
+    /// its marks, a timeline. The picture has to say what it shows without a caption.
+    fn overlay(&self, _z: f64, _view: &View) -> Overlay {
+        Overlay::default()
+    }
+    /// The next finer rung, kept on the screen under this one ([`Underlay`]): so a zoom out of
+    /// one rung into the next does not lose what was being looked at.
+    fn underlay(&self, _z: f64, _view: &View) -> Vec<Underlay> {
+        Vec::new()
+    }
 }
 
 /// One pass: the frame of one visible rung, with the camera it was built for.
@@ -92,6 +160,40 @@ pub struct Pass {
     pub weight: f64,
     pub camera: Camera,
     pub frame: Frame,
+    /// A pass of the rung BELOW the one on screen, kept under it at that scene's asking
+    /// ([`Scene::underlay`]); its weight is over and above the rungs' own, which sum to one.
+    pub under: bool,
+}
+
+/// What a scene draws ON its picture in screen pixels: marks (device pixels from the window's
+/// top left) and words beside them. The words are drawn by the host's text provider, the same
+/// path as the engine's caption; a scene holds no font.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Overlay {
+    pub marks: Vec<holon_draw::Instance>,
+    pub labels: Vec<Label>,
+}
+
+/// One run of words on the picture.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Label {
+    pub text: String,
+    /// Device pixels: where the run is anchored across, and the top of its line.
+    pub x: f32,
+    pub y: f32,
+    /// -1: `x` is the run's left edge; 0: its middle; 1: its right edge.
+    pub align: i8,
+    /// A `holon_draw::ui` text style (2 is the largest).
+    pub style: u8,
+    pub colour: [u8; 4],
+}
+
+/// The rung below kept under a scene: at `weight` of the scene's own, and only inside `ring`
+/// (centre x, y and radius in device pixels; the picture fades out over the ring's last seventh).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Underlay {
+    pub weight: f64,
+    pub ring: [f32; 3],
 }
 
 pub struct Ladder {
@@ -107,6 +209,14 @@ pub struct Ladder {
     pub host: Option<Host>,
     /// The `z` of each boundary between rungs that is a cut (see [`Scene::cut_below`]).
     pub cuts: Vec<f64>,
+    /// Device pixels at the BOTTOM of the window that a host's own card covers (the story's dock).
+    /// The point looked at is drawn at the middle of what is left above it, a scene that fits
+    /// itself to the window fits to that, and the navigation control stands above it.
+    pub inset: f64,
+    /// Device pixels at the RIGHT of the window that a control covers (the engine's own
+    /// navigation control, when it is drawn): the point looked at is drawn at the middle of
+    /// what is left beside it.
+    pub inset_right: f64,
 }
 
 /// A host on whose canvas the ladder draws (the CEWP twin).
@@ -217,7 +327,7 @@ impl Ladder {
             }
         }
         let cuts = (1..rungs.len()).filter(|&i| scenes[i].cut_below() || scenes[i - 1].cut_above()).map(|i| rungs[i].z_lo).collect();
-        Ladder { scenes, rungs, band, pan: [0.0; 2], host: None, cuts }
+        Ladder { scenes, rungs, band, pan: [0.0; 2], host: None, cuts, inset: 0.0, inset_right: 0.0 }
     }
 
     /// The standard ladder: every scene of `scenes::micro` and `scenes::cosmos`, around a
@@ -225,6 +335,9 @@ impl Ladder {
     pub fn standard(band: Band) -> Ladder {
         let mut s = scenes::micro::inward();
         s.extend(scenes::cosmos::outward());
+        // the story's two ends: one cell and the counted gap below the record, the horizon above
+        s.extend(scenes::frame::story());
+        s.extend(scenes::horizon::story());
         Ladder::new(s, band)
     }
 
@@ -257,6 +370,47 @@ impl Ladder {
         }
     }
 
+    /// The camera rung `i` is drawn with at this view, and the view its scene is told.
+    #[allow(clippy::too_many_arguments)]
+    fn seen(&self, i: usize, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64) -> (Camera, View) {
+        let r = &self.rungs[i];
+        let (rt, up) = screen_axes(yaw, pitch);
+        let k = 10f64.powi(-r.unit); // metres to the rung's units
+        // the point looked at stands half the inset below the scene's focus, so the focus
+        // is drawn at the middle of the window above the inset
+        let lift = -0.5 * self.inset.max(0.0) * 10f64.powf(z);
+        let aside = 0.5 * self.inset_right.max(0.0) * 10f64.powf(z);
+        let pan = [0, 1, 2].map(|i| ((self.pan[0] + aside) * rt[i] + (self.pan[1] + lift) * up[i]) * k);
+        let cam = match self.host {
+            Some(_) => hosted_camera(r, z, pan, yaw, pitch, std::f64::consts::FRAC_PI_4, width, height, self.eye_factor(i, z)),
+            None => rung_camera(r, z, pan, yaw, pitch, std::f64::consts::FRAC_PI_4, width, height),
+        };
+        // the scene is told what it is seen through, so a medium can fill the window
+        let far = if self.host.is_some() { self.eye_factor(i, z) } else { 1.0 };
+        let mut view = View::new(pan, yaw, pitch, width, height, 10f64.powf(z - r.unit as f64), dpr, far);
+        view.hosted = self.host.is_some() || self.band.z_hi > self.band.z_lo;
+        view.inset_bottom = self.inset.max(0.0);
+        view.inset_right = self.inset_right.max(0.0);
+        (cam, view)
+    }
+
+    /// What the rungs on screen at this view draw ON the picture in screen pixels (labels beside
+    /// their marks, a timeline): each rung's weight and its [`Overlay`]. A host draws them over
+    /// the passes, through its text provider.
+    #[allow(clippy::too_many_arguments)]
+    pub fn overlays(&self, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64) -> Vec<(f64, Overlay)> {
+        let host = self.host_share(z);
+        if host >= 1.0 {
+            return Vec::new();
+        }
+        let live: Vec<(usize, f64)> = visible(&self.rungs, z).into_iter().filter(|(i, _)| self.rungs[*i].z_hi > self.rungs[*i].z_lo).collect();
+        let total: f64 = live.iter().map(|x| x.1).sum::<f64>().max(1e-12);
+        live.into_iter()
+            .map(|(i, w)| ((1.0 - host) * w / total, self.scenes[i].overlay(z, &self.seen(i, z, yaw, pitch, width, height, dpr).1)))
+            .filter(|(_, o)| !o.marks.is_empty() || !o.labels.is_empty())
+            .collect()
+    }
+
     /// The passes to draw at `z`, coarsest scale first is irrelevant: each pass clears depth.
     #[allow(clippy::too_many_arguments)]
     pub fn passes(&mut self, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64, clock: f64) -> Vec<Pass> {
@@ -277,22 +431,28 @@ impl Ladder {
         for (i, w) in live {
             // the ladder's share is (1 - host), split between its visible rungs
             let weight = (1.0 - host) * w / total;
-            let r = self.rungs[i].clone();
-            let (rt, up) = screen_axes(yaw, pitch);
-            let k = 10f64.powi(-r.unit); // metres to the rung's units
-            let pan = [0, 1, 2].map(|i| (self.pan[0] * rt[i] + self.pan[1] * up[i]) * k);
-            let cam = match self.host {
-                Some(_) => hosted_camera(&r, z, pan, yaw, pitch, std::f64::consts::FRAC_PI_4, width, height, self.eye_factor(i, z)),
-                None => rung_camera(&r, z, pan, yaw, pitch, std::f64::consts::FRAC_PI_4, width, height),
-            };
-            let mut tiles = self.scenes[i].tiles(z, clock, weight);
+            let (cam, view) = self.seen(i, z, yaw, pitch, width, height, dpr);
+            // THE RUNG BELOW, KEPT: a scene may ask that the next finer rung stay on the screen
+            // under it (the web inside the horizon), each time inside a ring it names
+            if i > 0 {
+                for u in self.scenes[i].underlay(z, &view) {
+                    let (ucam, uview) = self.seen(i - 1, z, yaw, pitch, width, height, dpr);
+                    let mut tiles = self.scenes[i - 1].tiles_in(z, clock, weight * u.weight, &uview);
+                    for t in tiles.iter_mut() {
+                        t.params[PARAM_DIM + 3] *= (weight * u.weight) as f32;
+                        t.params[holon_draw::PARAM_RING..holon_draw::PARAM_RING + 3].copy_from_slice(&u.ring);
+                    }
+                    let frame = DrawScene { tiles, modal: None }.frame(&ucam, 1, &Acuity { eps_px: 1.0 }, u64::MAX).unwrap_or(Frame::default());
+                    out.push(Pass { rung: i - 1, weight: weight * u.weight, camera: ucam, frame, under: true });
+                }
+            }
+            let mut tiles = self.scenes[i].tiles_in(z, clock, weight, &view);
             for t in tiles.iter_mut() {
                 t.params[PARAM_DIM + 3] *= weight as f32;
             }
-            let _ = dpr;
             // the pixel is the acuity: a tile whose detail spans under a pixel is drawn coarse
             let frame = DrawScene { tiles, modal: None }.frame(&cam, 1, &Acuity { eps_px: 1.0 }, u64::MAX).unwrap_or(Frame::default());
-            out.push(Pass { rung: i, weight, camera: cam, frame });
+            out.push(Pass { rung: i, weight, camera: cam, frame, under: false });
         }
         out
     }
@@ -311,6 +471,128 @@ impl Ladder {
     pub fn phase_at(&self, z: f64) -> Option<CoordinationPhase> {
         let best = visible(&self.rungs, z).into_iter().filter(|(i, _)| self.rungs[*i].z_hi > self.rungs[*i].z_lo).max_by(|a, b| a.1.total_cmp(&b.1))?;
         Some(self.scenes[best.0].phase())
+    }
+
+    /// The rung that carries most weight at `z`, if any is drawn there.
+    pub fn dominant(&self, z: f64) -> Option<usize> {
+        visible(&self.rungs, z).into_iter().filter(|(i, _)| self.rungs[*i].z_hi > self.rungs[*i].z_lo).max_by(|a, b| a.1.total_cmp(&b.1)).map(|b| b.0)
+    }
+
+    // ---- the story of the frame ----
+
+    /// The story scenes this ladder tells, in order, with no repeats.
+    fn story_scenes(&self) -> Vec<u8> {
+        let mut v: Vec<u8> = self.scenes.iter().flat_map(|s| s.story().iter().copied()).collect();
+        v.sort_unstable();
+        v.dedup();
+        v
+    }
+
+    /// How many scenes of the story this ladder tells.
+    pub fn story_len(&self) -> usize {
+        self.story_scenes().len()
+    }
+
+    /// The `i`th told scene's number and the zoom it is best seen at.
+    pub fn story_home(&self, i: usize) -> (u8, f64) {
+        let n = self.story_scenes().get(i).copied().unwrap_or(1);
+        (n, story::scene(n).home.0)
+    }
+
+    /// The story scene told at `z`: the dominant rung's.
+    pub fn story_at(&self, z: f64) -> Option<u8> {
+        self.dominant(z).and_then(|i| self.scenes[i].story_at(z))
+    }
+
+    /// The chips at `z`.
+    pub fn chips_at(&self, z: f64) -> Vec<Chip> {
+        self.dominant(z).map(|i| self.scenes[i].chips(z)).unwrap_or_default()
+    }
+
+    /// The numbers at `z` for a view `width_px` wide: the dominant rung's (cells, frames, then its own).
+    pub fn readouts(&self, z: f64, width_px: f64) -> Vec<Readout> {
+        self.dominant(z).map(|i| self.scenes[i].readouts(z, width_px)).unwrap_or_else(|| story::view_readouts(z, width_px))
+    }
+
+    /// The control at `z`: scene 11's button, else the dominant rung's own.
+    pub fn control_at(&self, z: f64) -> Option<Control> {
+        if self.story_at(z) == Some(12) {
+            return story::scene(12).control.map(Control::button);
+        }
+        self.dominant(z).and_then(|i| self.scenes[i].control())
+    }
+
+    /// Set the dominant rung's control at `z`.
+    pub fn set_control_at(&mut self, z: f64, v: f64) {
+        if let Some(i) = self.dominant(z) {
+            self.scenes[i].set_control(v);
+        }
+    }
+
+    /// Every sentence a visitor reads at `z`: the scene's, then the two counts in words.
+    pub fn visitor_sentences(&self, z: f64, width_px: f64) -> Vec<String> {
+        story::view_sentences(self.story_at(z).map(story::scene), &self.readouts(z, width_px))
+    }
+
+    /// How long the story on rails holds the `i`th scene told, in seconds: long enough to read
+    /// its caption (three seconds to look, then a quarter of a second a word, about 240 words a
+    /// minute), and never under six. The numbers under the caption are not counted: they are
+    /// there to look up, not to wait for.
+    pub fn story_hold(&self, i: usize) -> f64 {
+        let (n, _) = self.story_home(i);
+        let words: usize = story::scene(n).sentences.iter().map(|s| s.split_whitespace().count()).sum();
+        let read = (3.0 + 0.25 * words as f64).max(6.0);
+        // a scene that is a journey is held for as long as the journey takes
+        self.story_travel(i).map_or(read, |t| read.max(t.2))
+    }
+
+    /// The story on rails begins the `i`th scene told: every rung that tells it is told so.
+    pub fn story_begin(&mut self, i: usize) {
+        let (n, _) = self.story_home(i);
+        for s in self.scenes.iter_mut().filter(|s| s.story().contains(&n)) {
+            s.begin(n);
+        }
+    }
+
+    /// The journey of the `i`th scene told, if it is one ([`Scene::travel`]).
+    pub fn story_travel(&self, i: usize) -> Option<(f64, f64, f64)> {
+        let (n, _) = self.story_home(i);
+        self.scenes.iter().filter(|s| s.story().contains(&n)).find_map(|s| s.travel())
+    }
+
+    /// The zoom the story on rails shows the `i`th scene told at, `t` seconds into its hold: its
+    /// home, or for a journey the place along it (even in decades, so the count of cells across
+    /// the view climbs by the same factor every second).
+    pub fn story_zoom(&self, i: usize, t: f64) -> f64 {
+        match self.story_travel(i) {
+            Some((z0, z1, secs)) if secs > 0.0 => z0 + (z1 - z0) * (t / secs).clamp(0.0, 1.0),
+            _ => self.story_home(i).1,
+        }
+    }
+
+    /// Which sentence of the `i`th scene told is on the card `t` seconds into its hold. The
+    /// sentences are BEATS, one at a time: each is held for its share of the scene's hold, by its
+    /// words plus four (a short sentence is still looked at).
+    pub fn story_beat(&self, i: usize, t: f64) -> usize {
+        let (n, _) = self.story_home(i);
+        let s = story::scene(n).sentences;
+        let weight = |x: &str| x.split_whitespace().count() as f64 + 4.0;
+        let total: f64 = s.iter().map(|x| weight(x)).sum();
+        let mut at = t.max(0.0) / self.story_hold(i).max(1e-9) * total;
+        for (k, x) in s.iter().enumerate() {
+            at -= weight(x);
+            if at < 0.0 {
+                return k;
+            }
+        }
+        s.len().saturating_sub(1)
+    }
+
+    /// The live line at `z` for a view `width_px` wide: what the dominant rung says it is doing
+    /// now ([`Scene::action_line`]), else the count of cells across the view, from
+    /// `holon_closure::frame::cells`.
+    pub fn story_status(&self, z: f64, width_px: f64) -> String {
+        self.dominant(z).and_then(|i| self.scenes[i].action_line(z, width_px)).unwrap_or_else(|| story::cells_line(z, width_px))
     }
 }
 

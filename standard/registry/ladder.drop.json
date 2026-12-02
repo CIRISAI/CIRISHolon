@@ -2,15 +2,16 @@
   "spec": "ciris/holon-decl/0",
   "id": "ladder.drop",
   "name": "a drop of water",
-  "plain": "A picture at true size: a dew drop 2 mm across on the paving, then its surface, which is smooth at every scale down to the molecules. The specks afloat on it (25 nm to 24 µm across, soot to a pollen grain) are drawn from a seed so that something of known size is always in view. Nothing is measured or computed.",
-  "status": "illustration",
+  "plain": "The specks afloat on the drop (1 nm to 24 µm across, a large molecule to a pollen grain) are computed as you watch: each takes the random steps of Brownian motion, by the engine's ambient module (ciris-sim-core), with the diffusion coefficient Stokes and Einstein give for its size in water at 20 °C (kT over 6 pi, viscosity 1.002 mPa s, radius), kept in its own ring of the surface so that something of known size is always in view; those under about 0.3 µm cross their ring within a frame, and so flicker, and those over 5 µm move about a pixel in a second. Their sizes, rings and starting places are drawn from a seed. The rest is a picture at true size: a dew drop 2 mm across on the paving, whose surface is smooth at every scale down to the molecules, and the grit. A drop that size takes about an hour to dry in still air, so nothing about it moves in a few seconds.",
+  "status": "simulated",
   "standing": "rung",
   "carrier": {
-    "state": "a dew drop and the specks on it, drawn at true size",
+    "state": "a dew drop at true size and the specks on its surface, diffusing by Brownian motion at their Stokes-Einstein rates",
     "unit_log10_m": -6
   },
   "step": {
-    "kind": "generated"
+    "kind": "computed",
+    "engine": "engine/crates/ciris-sim-core/src/ambient.rs"
   },
   "below": [
     {
@@ -55,6 +56,6 @@
     ],
     "join_below": "fade",
     "join_above": "fade",
-    "label": "illustration, not computed"
+    "label": "simulated live"
   }
 }

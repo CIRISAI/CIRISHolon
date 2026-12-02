@@ -26,7 +26,6 @@ import CIRISHolon.RingMixing
 import CIRISHolon.AdmDescent
 import CIRISHolon.CosetRandomizer
 import CIRISHolon.SectionHolonomy
-import CIRISHolon.Zoom
 import CIRISHolon.FrobOrient
 import CIRISHolon.Vacuum
 import CIRISHolon.SceneCert

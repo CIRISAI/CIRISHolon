@@ -30,6 +30,8 @@ pub const SWITCH: u32 = NAV + 13;
 pub struct Geometry {
     pub ring: [f32; 3],
     pub slider: [f32; 3],
+    /// The whole control's panel: left, top, right, bottom.
+    pub panel: [f32; 4],
 }
 
 impl Geometry {
@@ -63,6 +65,13 @@ fn key(ui: &mut Ui, x: f32, y: f32, s: f32, label: &str, tag: u32, on: bool) {
     let w = ui.measure(label, 3);
     let line_h = ui.line(3);
     ui.run(label, 3, INK, x + 0.5 * (s - w), y + 0.5 * (s - line_h));
+}
+
+/// The width the control takes from the right edge of the viewport, with its margin and a gap
+/// to whatever is left of it, in device pixels. The caption keeps to the space left of this.
+pub fn reserved_width(dpr: f32) -> f32 {
+    let px = |c: f32| (c * dpr.max(0.1)).round();
+    3.0 * px(26.0) + 2.0 * px(4.0) + 2.0 * px(8.0) + px(16.0) + px(8.0)
 }
 
 /// The control as one screen tile, at the bottom right of a `width` by `height` viewport.
@@ -145,7 +154,7 @@ pub fn build(text: &mut dyn Text, width: f32, height: f32, dpr: f32, z: f64, yaw
     key(&mut ui, kx, y, k, "+", ZOOM_IN, false);
     let tile = Tile { id: 9998, origin: [0.0; 3], version: 1, layer: 251, screen: true, params: PARAMS_NEUTRAL, marks: std::mem::take(&mut ui.marks) };
     let needle = Tile { id: 9997, origin: [0.0; 3], version: 1, layer: 252, screen: true, params: PARAMS_NEUTRAL, marks: over };
-    (vec![tile, needle], Geometry { ring: [ring_c[0], ring_c[1], rr], slider: [sx, top, bottom] })
+    (vec![tile, needle], Geometry { ring: [ring_c[0], ring_c[1], rr], slider: [sx, top, bottom], panel: [x0, y0, x0 + w, y0 + h] })
 }
 
 #[cfg(test)]

@@ -53,6 +53,12 @@ jobs:
       - name: Build the holon-draw ladder
         run: sh engine/crates/holon-draw-ladder/build-web.sh
 
+      # RUN the ladder's artifact the way the page does: the story's sentences, counts and fine
+      # print against the engine's own exports (docs/ladder/smoke.mjs). A wiring check; the
+      # numbers are held by holon-closure/tests/frame.rs and the ladder's cargo tests.
+      - name: Run the ladder smoke check
+        run: node docs/ladder/smoke.mjs
+
       # The workbench's engine, REBUILT FROM THE COMMIT BEING DEPLOYED.
       #
       # docs/workbench/holon_render.wasm is committed — 315 KB, the same order as

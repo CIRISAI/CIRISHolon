@@ -3,7 +3,7 @@
 ;; view_w 40 i32, state 44 i32, bank_t 48 i64, mark_count 56 i32, ledger_count 60 i32,
 ;; budget_marks 64 i32, budget_work 68 i32, exact_t 72 i32.
 
-(memory (export "memory") 486 486)
+(memory (export "memory") 496 496)
 
 (global $WIDTH   i32 (i32.const 601))
 (global $HALF    i32 (i32.const 300))
@@ -75,3 +75,12 @@
 (global $ROWS4  i32 (i32.const 0x1E50000))
 (global $ELIG4  i32 (i32.const 0x1E51000))
 (global $MARKS4 i32 (i32.const 0x1E54000))
+
+;; SPEC_S1R section 3: the S1R tier (the read). Header fields (byte offsets): t1r 0 i64, T1r 8 i32,
+;; place1r 12 i32, state1r 16 i32, mark_count1r 20 i32, bank_t1r 24 i64, cpp1r 32 f64,
+;; p_coarse1r 40 f64, flags1r 48 i32. TABLE1R is data (generated fragment a1_table1r.wat).
+(global $HEAD1R  i32 (i32.const 0x1E90000))
+(global $TABLE1R i32 (i32.const 0x1E90100))
+(global $FLAV1R  i32 (i32.const 0x1E91000))
+(global $BANK1R  i32 (i32.const 0x1EA9000))
+(global $MARKS1R i32 (i32.const 0x1EC1000))

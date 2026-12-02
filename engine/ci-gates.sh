@@ -479,11 +479,12 @@ cargo test -q --release -p holon-kernel-ref 2>/dev/null >/dev/null \
   && cargo run -q --release -p holon-kernel-ref --example pin2 2>/dev/null >/dev/null \
   && cargo run -q --release -p holon-kernel-ref --example pin3n 2>/dev/null >/dev/null \
   && cargo run -q --release -p holon-kernel-ref --example pin4 2>/dev/null >/dev/null \
+  && cargo run -q --release -p holon-kernel-ref --example pin1r 2>/dev/null >/dev/null \
   && cargo build -q --release -p holon-kernel-cmp --target wasm32-unknown-unknown 2>/dev/null >/dev/null \
   && { _ci_skipped || ! command -v node >/dev/null 2>&1 \
-       || (cd kernel && sha256sum -c --quiet pins3.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins2.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins3n.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins4.sha256 >/dev/null 2>&1 && node gate.mjs >/dev/null 2>&1 && node gate3.mjs >/dev/null 2>&1 && node gate2.mjs >/dev/null 2>&1 && node gate3n.mjs >/dev/null 2>&1 && node gate4.mjs >/dev/null 2>&1); } \
-  && ok "the kernel: the committed kernel.wasm meets the referee's pins (S0 9 gates, S1 9 gates, S2 8 gates, S3 7 gates, S4 8 gates)" \
-  || no "the kernel: the committed kernel.wasm meets the referee's pins (cd engine/kernel; node gate.mjs; node gate3.mjs; node gate2.mjs; node gate3n.mjs; node gate4.mjs)"
+       || (cd kernel && sha256sum -c --quiet pins3.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins2.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins3n.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins4.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins1r.sha256 >/dev/null 2>&1 && node gate.mjs >/dev/null 2>&1 && node gate3.mjs >/dev/null 2>&1 && node gate2.mjs >/dev/null 2>&1 && node gate3n.mjs >/dev/null 2>&1 && node gate4.mjs >/dev/null 2>&1 && node gate1r.mjs >/dev/null 2>&1); } \
+  && ok "the kernel: the committed kernel.wasm meets the referee's pins (S0 9 gates, S1 9 gates, S2 8 gates, S3 7 gates, S4 8 gates, S1R 6 gates)" \
+  || no "the kernel: the committed kernel.wasm meets the referee's pins (cd engine/kernel; node gate.mjs; node gate3.mjs; node gate2.mjs; node gate3n.mjs; node gate4.mjs; node gate1r.mjs)"
 
 # holon-scene: the generated world as engine types (issue #3). Exact apportionment, seeded
 # random access, the population and edge section laws on random trees and graphs, the verdict

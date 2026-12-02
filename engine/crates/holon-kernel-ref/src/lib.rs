@@ -14,6 +14,7 @@ pub mod exact3;
 pub mod kernel3;
 pub mod links2;
 pub mod nucleus3;
+pub mod read1r;
 
 use holon_closure::walk::Walk;
 use holon_draw::{Instance, Kind};

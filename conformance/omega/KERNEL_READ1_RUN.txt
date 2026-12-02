@@ -1,0 +1,16 @@
+P(0) at T = 256: 0.393100497; T x D(5) at T = 64, 128, 256: +0.000000e0 -2.131628e-14 +8.526513e-14
+  placement 0: T x D = +0.000000000e0, fraction +0.00000
+  placement 1: T x D = -5.581792312e1, fraction -290950900173587.81250
+  placement 2: T x D = -9.571713105e1, fraction -498925504308226.93750
+  placement 3: T x D = -9.571713105e1, fraction -498925504308226.68750
+  placement 4: T x D = -5.581792312e1, fraction -290950900173588.50000
+  placement 5: T x D = +1.918465387e-13, fraction +1.00000
+  K1 placements 2 and 3 differ by 5.684e-14  (pass)
+P(0) at T = 256: 0.179801188; T x D(3) at T = 64, 128, 256: +8.881784e-15 +7.105427e-15 -4.973799e-14
+  placement 0: T x D = +0.000000000e0, fraction -0.00000  (off the third by +0.000 %)
+  placement 1: T x D = -2.940711269e1, fraction +275912212019404.40625  (off the third by +82773663605821232.000 %)
+  placement 2: T x D = -2.940711269e1, fraction +275912212019402.40625  (off the third by +41386831802910264.000 %)
+  placement 3: T x D = -1.065814104e-13, fraction +1.00000  (off the third by +0.000 %)
+  C1: FAILS
+(i) a read that damps all of r alike: largest |T x D| = 1.066e-14  (pass)
+(ii) beat C, read along axis 3: fractions +5609599075665.00000 +3.75000 (T x D(3) = -1.421085e-14)  (not thirds: convicted)

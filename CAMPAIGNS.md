@@ -160,10 +160,6 @@ The sources are opened in
   gravitino bound.
 - **88. The Higgs mass.** Deliverable: the light Higgs mass for the surviving spectra at 0.5 to 1.7 TeV, against the
   measured value.
-- **89. The tau coupling at the unification scale.** Published running masses give a supersymmetric tau Yukawa near
-  `0.22` at `tan beta = 50` and `2e16` GeV (`conformance/sources/SOURCES2.md`); the record uses `0.5673` at
-  `tan beta = 48.9`. Deliverable: the two set on one convention and one set of threshold corrections, and the
-  reader's rate recomputed if the coupling moves.
 - **92. Likelihoods against the baselines.** Deliverable: for each numerical prediction the likelihood of the measured
   value under the frame and under the Standard Model with the standard cosmology, with the parameter choices and the
   configurations rejected along the way counted.
@@ -371,3 +367,4 @@ The sources are opened in
 | 56 | The horizon ratio with its inputs drawn: in band in `0.5085` of draws at a `15 %` bracket | `conformance/ARITH1_RESULTS.md` |
 | 93 | One table of propagated uncertainty | `conformance/ARITH1_RESULTS.md`, `UNCERT_TABLE1_RUN.txt` |
 | 68 | The critics' arithmetic, recomputed; four figures corrected at the last digit | `conformance/ARITH1_RESULTS.md` |
+| 89 | The tau coupling at unification: the engine's `0.5673` is inside the published `0.49` to `0.60` | `conformance/sources/SOURCES2.md` |

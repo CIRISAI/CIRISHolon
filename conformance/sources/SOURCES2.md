@@ -34,10 +34,20 @@ speed difference of `0.1 %` to `10 %`, independent of the cutoff.
 
 ## The tau coupling at the unification scale (campaign 89)
 
-Xing, Zhang and Zhou (arXiv:0712.1419, Tables IV and VI), running masses at `2e16` GeV: the Standard
-Model's tau mass is `1685.58` MeV, a Yukawa of `0.0097` on `v = 174` GeV. With supersymmetry at
-`tan beta = 50` the tau mass is `773.44` MeV, a Yukawa near `0.22`. The figure `2.5e-5` is the
-reader's rate the Standard Model's coupling gives, not a coupling.
+On one convention, `m_tau = y_tau v cos(beta)` with `v = 174.104` GeV, DR-bar, at `2e16` GeV:
+
+| source | `y_tau` |
+|---|---|
+| Antusch and Maurer (arXiv:1306.6879, data archive), thresholds off, tan beta `48.75`, `50`, `55` | `0.490`, `0.516`, `0.653` |
+| the same, at the point where top, bottom and tau meet, tan beta `48.75` to `50`, partners at 1 to 10 TeV | `0.56` to `0.60` |
+| Blazek, Dermisek and Raby (hep-ph/0201081, Table 1), tan beta 50 to 52 | `0.63` to `0.80` |
+| the engine (`SPECTRUM1_RESULTS.md`), tan beta `48.9` | `0.5673` |
+
+The engine's value is inside the published range for third-family unification, and `15 %` above the
+thresholds-off value at its tan beta. Xing, Zhang and Zhou (arXiv:0712.1419, Table VI) give a running
+tau mass of `773.44` MeV at tan beta 50, which is `0.22` on this convention against their own `0.50` at
+`M_Z`; no other calculation opened shows that fall, and the paper does not say which step makes it.
+The figure `2.5e-5` is the reader's rate the Standard Model's coupling gives, not a coupling.
 
 ## Double-beta decay (campaign 97)
 

@@ -993,3 +993,53 @@ nodes group as `1 + 3 + 3 + 1` under a step symmetric in the axes (`GENERATIONS1
 
 *What would end it:* a symmetric kernel step whose nodes do not carry these charges, or a neutrino
 shown not to be its own antiparticle.
+
+## The object after the beat, the dial and the colours (2026-12-02)
+
+*Places KERNEL-READ-2, BEAT-CYCLE-1, MASS-PERIOD-1, RENT-CUT-1, DIAL-1, DIAL-2 and COLOUR-1 (all in
+`conformance/omega/`, each staked and reviewed before its run) in the frame and in "The steelman
+in three layers" above.*
+
+**The base object, as it now stands.** A beat is three frames. Each frame is the kernel's own
+five sub-steps with the axes turned one place, so every axis is stepped once as a double step and
+twice as two unit steps, and the beat is carried to itself by turning the axes. A thing's word
+says after how many of the three frames it is read, and which turn of the beat it rides. Nothing
+else is added to the kernel's walk.
+
+**What that object gives, in the three-axis walk.**
+- *Thirds.* A read after one or two frames leaves `0.333334` and `0.666666` of a whole-beat read
+  (three history lengths; `0.333129` and `0.666519` at the two shorter). With no change in the
+  history the excess is exactly zero.
+- *Why they are exact.* A slow influence that treats the three axes alike leaves the shares where
+  they are, at any strength or phase tried (`0.00004`; with a longer history `0.000009`). Exact
+  thirds are the three axes being alike.
+- *What moves them.* An influence on one axis moves the share of the frame that holds that axis
+  as a double step by `-2z` and each of the other two by `+z`, the same `z` whichever axis is driven
+  (to `0.4 %`), in proportion to its strength (`2.0000`), with its sign set by its phase.
+- *Colour.* Read as the turn of the beat, colour does not change a charge while the axes are
+  alike (`1e-12`). A one-axis influence parts the three colours (`0.0037`), and a set with one of
+  each colour keeps its whole charge: `0.00003` against `0.011` for three of one colour.
+- *Upkeep.* A state that is not the walk's own is kept at a price of `7.873 %` of itself per beat,
+  and when the upkeep stops it falls to half in 41 beats and to a hundredth in 340.
+- *Return.* A pattern can come back to itself only after 1, 2, 3, 4, 6, 8, 16 or 32 frames.
+
+**Layer 2 gains these as identities of the walk**, each rerun by one example in
+`engine/crates/holon-closure/examples/` (`kernel_read2`, `beat_cycle1`, `mass_period1`, `rent_cut1`,
+`dial1`, `dial2`, `colour1`). *Ends it:* a rerun that disagrees, or a published prior statement,
+which would make it a convergent finding.
+
+**Layer 3 gains three readings and their enders.**
+- A charge of a third is as exact as space is the same in its three directions. *Ends it:* a
+  free particle whose charge is off a third while space is measured to be the same in its
+  directions to better than that.
+- Colour is which frame comes before the read, and only a set with one of each colour has a
+  charge no uneven influence can move. *Ends it:* a walk on this beat in which a one-colour state
+  is as steady as a one-of-each state.
+- What a thing is depends on when it is read, and holding a reading that is not the walk's own
+  has a price per beat. *Ends it:* a kernel run in which a held state costs nothing.
+
+**Open, each a campaign.** The beat has 36 nodes at five speeds, and which of them a read keeps
+is campaign 100. The electron's limiting speed against light's (`kappa = -6.56`, LORENTZ-2) is
+campaigns 44 and 79, to be recomputed on this beat. The two beat bits and the parity of the word
+in the walk are campaign 90. A reachable arrangement in which an uneven influence acts on matter
+is campaign 105.

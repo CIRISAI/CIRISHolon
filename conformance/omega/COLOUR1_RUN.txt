@@ -1,0 +1,16 @@
+=== undriven: colour 1 F_1 = 0.333129, F_2 = 0.666519
+K0: holds
+K1: largest relative difference of D across colours: undriven 8.189e-13, even drive 1.216e-12  (holds)
+plant (i), the read turned and not the beat: 1.997e0  (K1 fails, as it must)
+=== the swinging drive on axis 1 (eps = 0.05, four cycles)
+  colour 1: dF_1 at the four phases [+0.001811, -0.000601, -0.001702, +0.000415]; z = (+0.001757, -0.000508), |z| = 0.001829
+  colour 2: dF_1 at the four phases [-0.003653, +0.001214, +0.003435, -0.000840]; z = (-0.003544, +0.001027), |z| = 0.003690
+  colour 3: dF_1 at the four phases [+0.001811, -0.000601, -0.001702, +0.000415]; z = (+0.001757, -0.000508), |z| = 0.001829
+K2: largest |z_c| = 0.003690, largest |z_c - z_c'| = 0.005519  (holds)
+  phase 0: proton, one of each colour: +0.000032; three of colour 2: +0.010960
+  phase 1: proton, one of each colour: -0.000012; three of colour 2: -0.003642
+  phase 2: proton, one of each colour: -0.000030; three of colour 2: -0.010306
+  phase 3: proton, one of each colour: +0.000011; three of colour 2: +0.002521
+K3: |sum z| / largest = 0.00896; proton's largest shift 0.000032; one colour's 0.010960  (holds)
+K4: F_2: |z_c| = 0.001855, 0.001855, 0.003676; |sum z| / largest = 0.00951  (holds)
+plant (ii), the drive turned with the beat: largest |z_c| = 0.001829, largest |z_c - z_c'| = 2.227e-12  (K2 fails, as it must)

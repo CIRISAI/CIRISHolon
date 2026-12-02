@@ -693,3 +693,32 @@ charges, the couplings and the third family's masses.
   below `1e-14` and `κ_f` does not depend on the gauge parameter. Theorem T1, gauge invariance and
   the axis symmetrisation are graded HIT: three HITs (`conformance/unify/LORENTZ1_RESULTS.md`).
   The term that sets `κ = 0` is campaign 44.
+
+
+### J. RCHARGES1, SPLIT1 and the scaffold's first two steps (2026-12-01)
+
+- **RCHARGES1: one R symmetry closes the proton, and four dimensions cannot hold it.** Over
+  `N = 3` to `48`, exactly one discrete R symmetry forbids the proton operator `16 16 16 16` and
+  the Higgsino mass while allowing the Yukawa coupling and the neutrino operator: `Z_4^R`, the 16
+  at charge 1 and the 10 at charge 0. In the two-ten texture that splits triplets from doublets,
+  the 45's vacuum value breaks the symmetry to a subgroup that allows both, in all 1,726 charge
+  assignments. Four HITs, each a convergent finding on Lee et al. (arXiv:1009.0905) or on
+  Fallbacher, Ratz and Vaudrevange (arXiv:1109.4797) (`conformance/unify/RCHARGES1_RESULTS.md`).
+- **SPLIT1: heavy scalars close the proton only by giving up the bottom mass.** With the bottom
+  threshold kept, 17 points survive and the longest `p → K⁺ ν̄` lifetime is `1.2e28` yr. With it
+  dropped, 83 points clear `5.9e33` yr, from a scalar scale of 150 TeV up, and the bottom
+  threshold there is at most `0.0001`. Four HITs, two of them convergent on Hisano et al.
+  (arXiv:1304.3651) (`conformance/unify/SPLIT1_RESULTS.md`). Together the two campaigns give
+  TRIPLET-C1 (42) its target: a boundary at the horizon under which the colour triplet has no
+  record and the doublets do, with `Z_4^R` unbroken inside.
+- **The scaffold, S0: cells and photons.** One hand-written WebAssembly kernel in which the
+  tier's carried state is the draw list. Gates K1 to K8 and X1 to X3 green, ten plants caught;
+  5,188 bytes and 7.2 µs a frame against 100,976 bytes and 8.5 µs compiled from the Rust referee,
+  the same digest (`engine/kernel/S0_RESULTS.md`, `engine/SCAFFOLD.md` §7).
+- **The scaffold, S1: cells in three axes.** The walk LORENTZ1 measured, on a 64-per-axis
+  lattice, bit for bit with the referee over 13 frames; the coarse law one derived number,
+  `V = 0.157947` cells² per frame² on all three axes, the fine second moments within 2.3 % of it;
+  every float cell equal to the integer walk and to the WebGPU shader's 131,072 integers. Gates
+  J1 to J7 and Y1 to Y3 green, eleven plants caught; a fine frame 2.1 ms
+  (`engine/kernel/S1_RESULTS.md`, `engine/SCAFFOLD.md` §11).
+- **45. S2, links with the closure gate:** the next scaffold step; staked as TRIPLET-C1's carrier.

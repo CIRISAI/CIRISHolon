@@ -16,8 +16,8 @@ size. From one Yukawa coupling fixed by the tau mass it gives the top mass at `1
 (measured `172.57`), the strong coupling at `0.1196` (measured `0.1179`) and the proton mass at
 `0.977` GeV (measured `0.938`). The same walk joins the matter excess to dark energy: its final
 horizon is `1.979e61` cells, within a factor of `1.93` of the measured `1.026e61`, and it gives a
-lightest neutrino of `2.24` meV. The record now holds 58 hits (stakes of the project's own, met)
-and 32 convergent findings (`STANCE.md`; `TIERS.md` §7).
+lightest neutrino of `2.24` meV. The record now holds 66 hits (stakes of the project's own, met)
+and 35 convergent findings (`STANCE.md`; `TIERS.md` §7).
 
 ## 1. Live fronts
 
@@ -30,15 +30,16 @@ and 32 convergent findings (`STANCE.md`; `TIERS.md` §7).
 | **Stabilizer fidelity** (`conformance/rank/STABFID45_RESULTS.md`) | exact `F` banked to `n = 10`; STABFID-6 (campaign 8) drafted | arm B, the 4-qubit inequality | the lead's word on the blind arm |
 | **The fold below the atom** (`conformance/crystal/`) | VACUUM-GAP-1: the chain's "massless" gap excess is its hidden mass (four hits); LINKS-1 brings SU(2) and SU(3) onto the same chain | the meson masses past `x = 16` (campaigns 29 and 37); GF2, the hadron box | their own stakes |
 | **The drawing engine** (`engine/crates/holon-draw`) | thirteen record kinds on both browser backends; the twin, CEWPOS and this repository's pages on it | a native backend (issue #9) | one engine that draws only holons |
-| **The scaffold** (`engine/SCAFFOLD.md`, branch `scaffold/s0`, draft pull request #123) | one hand-written WebAssembly kernel in which each tier's carried state is the draw list; S0 is cells and photons; stake committed, kernel assembled at 5,181 bytes, gates pending the referee build | the referee build, then S0's gates | S0's gates passing against the referee |
+| **The scaffold** (`engine/SCAFFOLD.md`, `engine/kernel/`) | one hand-written WebAssembly kernel in which each tier's carried state is the draw list. S0, cells and photons: gates K1 to K8 and X1 to X3 green, 5,188 bytes, 7.2 µs a frame, 19 times smaller than the compiled referee. S1, cells in three axes: gates J1 to J7 and Y1 to Y3 green, `V = 0.157947` on all three axes, 2.1 ms a fine frame (`S0_RESULTS.md`, `S1_RESULTS.md`) | S2, links with the closure gate; the buffer swap in S1 | each step's gates and plants, then one declared table swapped for a derived one at a time |
+| **Closing the proton** (`conformance/unify/RCHARGES1_RESULTS.md`, `SPLIT1_RESULTS.md`) | `Z_4^R` is the one symmetry that forbids the decay, and no four-dimensional texture keeps it (0 of 1,726); heavy scalars clear the bound from 150 TeV only with the bottom threshold gone | TRIPLET-C1 on S2's carrier: the boundary under which the colour triplet has no record | the triplet's read refused at the horizon with `Z_4^R` unbroken inside |
 | **The declaration standard** (`standard/`) | `holonc --check --vectors` gates every root-document quote | the freeze | the lead's merge |
 
 ## 2. Owed, in order
 
-1. The scaffold's referee build and S0's gates.
-2. The cosmos scenes merged and checked on a phone.
-3. The digest set at the first green main, sent to the Constitution.
-4. Campaigns 34 to 39 and 42 to 44, each staked before its run.
+1. S2 of the scaffold: links, with the closure gate (a transition posts a closed record or refuses).
+2. TRIPLET-C1 on that carrier, and LORENTZ2 on S1's.
+3. The digest set at this merge's green main, sent to the Constitution.
+4. Campaigns 34 to 39 and 43, each staked before its run.
 
 ## 3. Standing rules, so they are not repeated
 

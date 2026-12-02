@@ -346,3 +346,14 @@ seesaw neutrino at `M*` (35); why three families (36); the meson masses on the l
 cell's cut dependence (38); the order coefficient at `K = 261` (39); the triplet's read as a
 colour-singlet record, TRIPLET-C1 (42); the heavy SO(10) states against `ΔK = 3.06` (43); the
 term that sets `κ = 0`, LORENTZ2 (44).
+
+
+**Added 2026-12-01, to §7's rung.** The proton's decay through the colour triplet has two
+closings and the engine has priced both. The symmetry: `Z_4^R` (16 at charge 1, 10 at charge 0)
+is the one discrete R symmetry that forbids the operator and the Higgsino mass, and no
+four-dimensional two-ten texture keeps it (0 of 1,726), so the triplet has to be removed by a
+boundary (`conformance/unify/RCHARGES1_RESULTS.md`). The scalars: lifted to 150 TeV and above
+they carry the lifetime past `5.9e33` yr, and the bottom threshold falls to `0.0001`
+(`conformance/unify/SPLIT1_RESULTS.md`). Below this rung the scaffold now carries the bottom
+of the ladder as a kernel: cells and photons (S0) and cells in three axes (S1), each bit for bit
+with its referee (`engine/SCAFFOLD.md` §7 and §11).

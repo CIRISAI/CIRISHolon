@@ -471,8 +471,8 @@ is marked with where it lives. None is in the count until it is a row above.
   themselves are a closed view", which is the Mori–Zwanzig projection picture (a note; the
   reviewer credits it from memory).
 
-**Hits.** Fifty-eight stakes of the project's own are recorded in the root documents as met
-(28 to 58 at the end of this file). Twenty-two of them are also convergent findings and are marked so in the ledger. The count is of
+**Hits.** Sixty-six stakes of the project's own are recorded in the root documents as met
+(28 to 66 at the end of this file). Twenty-eight of them are also convergent findings and are marked so in the ledger. The count is of
 what these documents state, not of every met gate in `conformance/`.
 
 1. the Schwinger meson mass inside its frozen band, 18 of 18 points (`conformance/crystal/SCHWINGER3_RESULTS.md`);
@@ -680,3 +680,24 @@ The count after this section: hits `27 + 20 = 47`; hits that are also convergent
 58. LORENTZ1 axis symmetrisation, as a construction: the ordering average removes the 24 % single-ordering spread (`LORENTZ1_RESULTS.md`).
 
 The count after TRIPLET1 and LORENTZ1: hits `47 + 11 = 58`; hits that are also convergent findings `19 + 3 = 22` (T2, T4, T7); ledger rows `30 + 2 = 32`; NEW unchanged. Two results the TRIPLET1 record names as new stand beside the count until they are screened: gauge unification pins the Dimopoulos–Wilczek effective mass, and `p → e⁺ π⁰` at the survivors (median `1.43e35` yr). LORENTZ1's measured `κ = −3.063` (split walk) and `−4.690` (Cayley walk) stand there too.
+
+**Ledger rows 33 to 35** (RCHARGES1 and SPLIT1, 2026-12-01):
+
+| started from | arrived at, and whose it is | closeness and caveats | record |
+|---|---|---|---|
+| an exhaustive integer search over discrete R symmetries `Z_N^R`, `N = 3` to `48`, on SO(10)'s 16 and 10, with the SU(3) and SU(2) anomalies universal | the one `Z_4^R` that commutes with SO(10) and forbids the proton operator and the Higgsino mass: Lee, Raby, Ratz, Ross, Schieren, Schmidt-Hoberg and Vaudrevange (arXiv:1009.0905) | HIT on R1 and R2: the solutions are `(N, q, h) = (4, 1, 0)` and `(4, 3, 0)` only; two anomaly conditions imposed, not all | `conformance/unify/RCHARGES1_RESULTS.md` |
+| the same search on the two-ten texture, the 45 carrying a charge and breaking the symmetry to `Z_gcd(N, a)` | no R symmetry survives in a four-dimensional unified theory: Fallbacher, Ratz and Vaudrevange (arXiv:1109.4797) | HIT on R3 and R4: 0 of 1,726 textures forbid the proton operator or the Higgsino mass; one texture family, not the general theorem | `conformance/unify/RCHARGES1_RESULTS.md` |
+| the engine's spectrum with the Higgsino mass as input and scalars to 2,000 TeV | heavy scalars carry the triplet-mediated decay past the bound: Hisano, Kobayashi, Kuwahara and Nagata (arXiv:1304.3651) | HIT on H3 and H4: 83 points clear `5.9e33` yr, from a scalar scale of 150 TeV; tree-level Higgs mass | `conformance/unify/SPLIT1_RESULTS.md` |
+
+Hits 59 to 66:
+
+59. RCHARGES1 R1: the solution set over `N = 3` to `48` is `{(4, 1, 0), (4, 3, 0)}` (`conformance/unify/RCHARGES1_RESULTS.md`);
+60. RCHARGES1 R2: at both, `16 16 16 16`, `10 10` and the three matter-parity-breaking terms are forbidden (`RCHARGES1_RESULTS.md`);
+61. RCHARGES1 R3: 0 of 1,726 two-ten textures keep a symmetry that forbids the proton operator (`RCHARGES1_RESULTS.md`);
+62. RCHARGES1 R4: 0 of 1,726 keep one that forbids the Higgsino mass (`RCHARGES1_RESULTS.md`);
+63. SPLIT1 H1: with the bottom threshold kept, 17 survivors and none clears `5.9e33` yr (`conformance/unify/SPLIT1_RESULTS.md`);
+64. SPLIT1 H3: with it dropped, 83 of 257 survivors clear (`SPLIT1_RESULTS.md`);
+65. SPLIT1 H4: the smallest clearing scalar scale is `149.9` TeV, inside `[60, 600]` (`SPLIT1_RESULTS.md`);
+66. SPLIT1 H5: the largest bottom threshold at a clearing point is `0.0001`, below `0.10` (`SPLIT1_RESULTS.md`).
+
+The count after RCHARGES1 and SPLIT1: hits `58 + 8 = 66`; hits that are also convergent findings `22 + 6 = 28` (R1 to R4, H3, H4); ledger rows `32 + 3 = 35`; NEW unchanged. The scaffold's kernel gates (`engine/kernel/S0_RESULTS.md`, `S1_RESULTS.md`) are engineering gates and are not counted here.

@@ -130,7 +130,7 @@ The frame says what experiments will find:
 | Horizon from the left-over matter | 1.979e61 cells, 1.929 times the measured size | `conformance/omega/FRAME_JOIN1_RESULTS.md` |
 | Lightest neutrino | 2.2404 meV; the three add up to 61.36 meV | `conformance/omega/FRAME_JOIN1_RESULTS.md` |
 | The three forces meet | to 0.49%, at 1.04e16 to 1.49e16 GeV | `conformance/unify/RUNNING1_RESULTS.md` |
-| Partner particles | 522 to 1,724 GeV | `conformance/unify/RUNNING1_RESULTS.md` |
+| Partner particles | 833 to 2,764 GeV | `conformance/unify/ONE_CONTENT1_RESULTS.md` |
 | Proton lifetime | 2.31e35 years | `conformance/unify/RUNNING1_RESULTS.md` |
 | The charges of matter | 15 pieces, one pattern | `conformance/unify/CHARGES1_RESULTS.md` |
 

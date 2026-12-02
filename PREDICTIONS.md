@@ -24,10 +24,12 @@ Record: `conformance/omega/FRAME_JOIN1_RESULTS.md`.
 
 ## At colliders
 
-**4. Partner particles between 0.5 and 1.7 TeV.** The three forces meet at the epoch when
-matter began only if the partners of the known particles have masses between `522` and
-`1,724` GeV. The LHC and its high-luminosity run search this range.
-Record: `conformance/unify/RUNNING1_RESULTS.md`.
+**4. Partner particles between 0.8 and 2.8 TeV.** The three forces meet at the epoch when
+matter began only if the partners of the known particles have masses between `833` and
+`2,764` GeV. The LHC and its high-luminosity run search this range. The window is computed on
+one particle content throughout; the couplings alone, without the matter epoch, give `728` to
+`5,804` GeV.
+Records: `conformance/unify/ONE_CONTENT1_RESULTS.md`, `conformance/unify/RUNNING1_RESULTS.md`.
 
 **5. One coupling for three forces: 1/26.** At the meeting point the three couplings agree
 to `0.49%`, with a common value `1 / 26.025` at 3 TeV partners and `1 / 25.18` at 1 TeV.
@@ -108,7 +110,7 @@ Record: `conformance/rank/STABFID6B_PREREG.md`.
 | 1 | Dark energy's equation of state | `w = −1` | DESI, Euclid |
 | 2 | Final Hubble rate | `55.78` km/s/Mpc | supernova and galaxy surveys |
 | 3 | Sum of neutrino masses, normal order | `61.36` meV | DESI, Euclid, CMB-S4, JUNO |
-| 4 | Partner particle masses | `522` to `1,724` GeV | LHC |
+| 4 | Partner particle masses | `833` to `2,764` GeV | LHC |
 | 5 | Unified coupling | `1/26.025` | precision strong-coupling data |
 | 6 | Ratio of the Higgs fields | `45` to `55` | LHC, B-meson decays |
 | 7 | Proton lifetime | `2.31e35` to `9.05e35` years | Hyper-Kamiokande |

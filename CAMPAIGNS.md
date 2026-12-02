@@ -90,10 +90,10 @@ uncertainties), 68 (the critics' arithmetic in one record). The sources are open
   Deliverable: the grid refined to 16,000 and 32,000 points at `K = 261` and `400`, to say whether the lead is the
   form's next order or the grid's error.
 
-- **84. The partner window, restated.** The window `522` to `1724` GeV takes its lower edge from the matter epoch on the
-  Standard Model's content. On one content it is `833` to `3095` GeV; from the couplings alone `728` to `5804` GeV
-  (`conformance/unify/ONE_CONTENT1_RESULTS.md`). Deliverable: the lead's ruling on prediction 4's window; then the
-  page and the predictions matched. Of the fifteen predictions eleven are independent under the record's rule.
+- **84. The partner window on one content, carried through.** Prediction 4 is restated as `833` to `2764` GeV: the
+  matter epoch and the running on the supersymmetric content throughout; the couplings alone give `728` to `5804` GeV
+  (`conformance/unify/ONE_CONTENT1_RESULTS.md`). Deliverable: MASSES-1, SPECTRUM-1 and TRIPLET-1 rerun on the new
+  window (`T_WINDOW` in `holon-unify`), each staked first, and `TIERS.md`, `GANTT3.md` and the scientists page matched.
 
 - **72b. The Higgs value at the moved washout.** The joining relation at the fixed matching point holds for a Dirac
   mass of `172.4` to `243.8` GeV (`conformance/omega/JOIN_INPUTS1_RESULTS.md`). Deliverable: the two-sector walk

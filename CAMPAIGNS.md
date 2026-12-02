@@ -883,8 +883,8 @@ the loose band, the missing kinetic equations and the absence of replication: ca
   counterexample of a Hadamard step with dephasing. **Owed:** the class of systems for which the
   identity is a theorem, stated and proved or bounded; the counterexample run.
 - **68. The critics' arithmetic, recomputed.** The SU(3) meson: the formula gives `3.8648` and,
-  with the SU(2) ratio `0.96351`, `3.7238`. GROUP-1: the 30 compact simple groups of rank at most
-  8 that have a representation of dimension 2 to 32; E8, the thirty-first, has none below 248.
+  with the SU(2) ratio `0.96351`, `3.7238`. GROUP-1: 30 compact simple Lie algebras of rank at most
+  8 searched, 29 with a representation of dimension 2 to 32; E7 has none below 56, and E8, the thirty-first, none below 248.
   The cell length: `l = 2 sqrt(k)` with the species-counted total `k = 2.63` to `3.45` gives
   `3.25` to `3.71`; the walk's single band is `0.4343`. Also recomputed: `kappa alpha/pi` at
   `alpha = 1/105`, the joining constant over `n*`, `3 / N^2` in metres, the horizon in

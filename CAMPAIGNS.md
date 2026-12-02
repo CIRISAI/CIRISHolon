@@ -661,15 +661,15 @@ charges, the couplings and the third family's masses.
 - **42. TRIPLET-C1: a read is a colour-singlet record.** Question: the doublet and triplet reads of
   the 10 share one coupling (`16 × 16 = 10 + 120 + 126`, one 10), so what keeps the triplet's read
   off the horizon? Run: a walk whose read half reads a colour-non-singlet component, and a test of
-  whether its record is allowed on the horizon, staked before it is built.
+  whether its record is allowed on the horizon, staked before it is built. Read: campaign 47, seven stakes met.
 - **43. The heavy SO(10) states against `ΔK = 3.06`.** Question: unification fixes the triplet's
   effective mass, so the rest of the SO(10) spectrum (the 45's octet and weak triplet, the breaking
   sector, the `X, Y` bosons) must supply `ΔK = 3.06` at the median survivor. Run: each state's
-  threshold priced against that number, bar committed first.
+  threshold priced against that number, bar committed first. Not owed: `TRIPLET_C1_RESULTS.md` finds nothing to lift, a boundary replacing the triplet.
 - **44. LORENTZ2: the term that sets `κ = 0`.** Question: no member of the photon family on its
   stable interval gives the electron and the photon one limiting speed at one loop; which term the
   frame's own rules allow does? Run: a counterterm the frame's rules allow, or a coupling of the
-  fermion's hop to the record, staked with its `κ` before the integral is read.
+  fermion's hop to the record, staked with its `κ` before the integral is read. Read: campaign 48, the partners add to the slowing, `kappa = -6.5584`; the term that restores the speed is staked next.
 
 ### I. TRIPLET1 and LORENTZ1 (2026-12-01)
 
@@ -724,6 +724,6 @@ charges, the couplings and the third family's masses.
 - **45. S2, links with the closure gate:** built; gates G1 to G8 green, nine plants caught (`engine/kernel/S2_RESULTS.md`).
 - **46. S3, the nucleus, DECLARED:** built on a table of ten measured rows; gates N1 to N7 green, eight plants
   caught; the swap to a derived table is the nucleus path (`engine/kernel/S3_RESULTS.md`, `engine/SCAFFOLD.md` §13).
-- **47. TRIPLET-C1, one boundary in place of the triplet:** read; six stakes, six HITs: 3,649 of 3,851 survivors
+- **47. TRIPLET-C1, one boundary in place of the triplet:** read; seven stakes, seven HITs: 3,649 of 3,851 survivors
   solved by a short tower (`conformance/unify/TRIPLET_C1_RESULTS.md`).
-- **48. LORENTZ2, the partners on the walk:** staked (`conformance/unify/LORENTZ2_STAKE.md`).
+- **48. LORENTZ2, the partners on the walk:** read; four stakes, four HITs: the partners add to the electron's slowing, `kappa = -6.5584` (`conformance/unify/LORENTZ2_RESULTS.md`, `LORENTZ2_STAKE.md`).

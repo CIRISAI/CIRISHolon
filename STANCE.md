@@ -403,7 +403,7 @@ cites, and a result that lives on a branch or in a note is marked where it is us
     the budget, and the fermion as a wall between cells (`OBJECT.md`, "What the frame explains").
 
     *Open, and what decides it* (`OBJECT.md`, "The frame"): the cell's size from the horizon entropy per cell; Lorentz
-    covariance in three dimensions with interactions; gravity's strength (Newton's constant is the choice of cell);
+    covariance in three dimensions with interactions (evaluated: the partners add to the electron's slowing, `κ = −6.5584`, `LORENTZ2_RESULTS.md`; the term that restores the speed is owed); gravity's strength (Newton's constant is the choice of cell);
     the gauge groups, couplings and masses; the unification check (the three couplings cross only with
     superpartners, at
     `9.8e15`, `1.45e16` and `2.5e16` GeV, the textbook result).

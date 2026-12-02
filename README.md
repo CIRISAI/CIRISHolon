@@ -1,8 +1,83 @@
 # CIRISHolon
 
-A physics and graphics engine in which every level of detail is meant to be a certified
-view of the level below, from WASM in a browser up to large clusters, with the same
-deterministic, auditable results at every scale.
+Holon is a simulation engine and a research record built on one question: when is a summary
+of a system a real thing? Its answer, a summary whose next state follows from the summary
+alone, is proved in Lean, measured on water built from first principles, and used to build a
+physics and graphics engine in which every level of detail is a certified view of the level
+below. Out of that work came a proposal about the universe itself, the frame, which we have
+published as a contribution to the search for a grand unified theory. It is unproven, it
+fails one test outright, and its open questions are listed before its results.
+
+| Start here | |
+|---|---|
+| **[The announcement](https://cirisai.github.io/CIRISHolon/frame/)** | What the frame is, what it found, why we published it, and its open questions, in plain words. Mirrored in 29 languages at [ciris.ai/holon](https://ciris.ai/holon/). |
+| **[Explore it live](https://cirisai.github.io/CIRISHolon/ladder/)** | A simulation in the browser, from one cell to the edge of the universe. Nothing to install. |
+| **[For scientists](https://cirisai.github.io/CIRISHolon/ladder/scientists.html)** | Three layers, firmest first: what is exact or reproduced, what is new and quick to check, the proposal and its open questions; every record and its code. |
+| **[The predictions](https://cirisai.github.io/CIRISHolon/ladder/predictions.html)** | Fifteen predictions, who can check each, and its number. |
+| **[All live pages](https://cirisai.github.io/CIRISHolon/)** | The workbench, the atom viewers, the water cube, the unified stage. |
+
+Drafted and checked by Claude Fable 5.2, along with other models. Directed by Eric Moore.
+Nobody outside the project has reviewed the physics. We are asking for that review.
+
+## What we offer
+
+### 1. A definition of an object, machine-checked
+
+A coarse description is a real thing when it is *closed*: its next state follows from the
+description alone. Then its law is forced, not fitted, and conservation carries up from the
+level below. The definitions and theorems are in `lean/` under a pinned Lean 4 toolchain, and
+the argument, with what would end each step, is the maximal steelman in `OBJECT.md`. A proof
+shows that a statement follows from its assumptions; it says nothing about nature on its own.
+
+### 2. Measurements that the definition holds, with their prices
+
+From nuclear charges and exact quantum solves, with no fitted potential, a water molecule
+assembled and passed a closure test staked before the instrument existed. Above the bottom
+level closure costs, and the cost has a derived shape, measured twice. Keeping a structure is
+rent, measured on three substrates and a fluid. These results do not depend on the frame.
+Records: `conformance/`, summarised in `OBJECT.md` and `STANCE.md`.
+
+### 3. An engine where the physics is the graphics
+
+A hand-written WebAssembly kernel carries each tier's state and emits the draw list itself;
+Rust crates referee it bit for bit. Tiers S0 to S4 are certified on the main branch: cells
+and photons, the walk in three axes, an SU(2) gauge chain, ten nuclei as declared rows, and
+hydrogen atoms with far pairs carried coarse. The browser pages are
+drawn by `holon-draw` on WebGL2 and WebGPU. See `engine/SCAFFOLD.md` and `engine/ENGINE.md`.
+
+### 4. A method: the stake before the run
+
+Every campaign commits its prediction, its tolerance and its planted faults before any code
+runs, and its results after, including what missed. Amendments are dated and say whether they
+came before or after the run. The campaign list is `CAMPAIGNS.md`; the log is the `GANTT`
+files; the standings are in `STANCE.md`. Arriving at a published result is recorded as a
+convergent finding and credited by name (`PRIOR_ART.md`).
+
+### 5. A declaration standard for holons
+
+`standard/` defines how a holon is declared: what it stands on, which views it offers, to
+which consumer, at what budget, on what certificate. The compiler `standard/tools/holonc.py`
+answers `holds`, `pending` or `fails` for each declaration, and the register is
+`standard/HOLONS.md`. The format is version 0 and is governed with the CIRIS Constitution.
+
+### 6. Exact instruments, contributed upstream
+
+Exact stabilizer-fidelity arithmetic and a simulator that dispatches between tableau,
+rank-sum, matrix-product and dense strata. Three contributions were reviewed and merged by
+the maintainer of the public stabrank board, the only outside review any part of this work
+has had (`CAMPAIGNS.md`).
+
+### 7. The frame: a proposal, with its open questions first
+
+The universe taken as a grid that advances in frames, each a travel and a read. The order of
+those two steps gives a matter excess at the scale where the three forces meet, and ties it
+to the final size of the horizon. On the way it lands on a known unified model: SO(10) with
+partner particles and a boundary in a fifth dimension. It currently fails the test of the
+speed of light, and twelve more questions are open. `FRAME.md` says it in plain words,
+`PREDICTIONS.md` lists what it predicts, and the open questions are campaigns 44 and 55 to
+69 in `CAMPAIGNS.md`.
+
+## Where the record stands
 
 **What the project has earned so far.** Its purpose is to say what is real, and the test of
 that is whether its primitives (closure, the commuting square, carriage, the two portions)

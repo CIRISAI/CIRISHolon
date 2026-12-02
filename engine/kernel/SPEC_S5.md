@@ -1,0 +1,296 @@
+# The kernel, S5a: the molecule and the fluid element. The contract every fragment is written against
+
+`engine/SCAFFOLD.md` §15 is the stake. S5 is two steps. **S5a** is this file §1 to §9: the record, the tables, the walls and the bath, the fluid element at the scale of the fence, and the across-the-face rule. **S5b** is §10: the dense-liquid reading of the element law, the allocator, the molecule-type column and the frame with wall and bath together; it lands second and changes no S5a pin or base. Earlier SPECs stay in force; the memory becomes `(memory 489 489)`; the code is
+`src/99_water5.wat`. S5 carries the engine's rigid TIP3P water (`holon-render/src/tip3p.rs`, `WaterMd`): 144 molecules of
+three sites in a slab, periodic across, walled above and below, leapfrog with SHAKE, shifted-force pair forces, a
+Berendsen bath, in `WaterMd`'s own order at HEAD; and on it the acuity law of S4 in its liquid form: a fluid element (a
+cell's molecules) outside the observer's frame moves as one object, its relative motion banked, its internal and
+element-element pairs not evaluated, every hand-over posted. Names, offsets and grouping are binding: `a·b` is `f64.mul`,
+`a + b` `f64.add`, left to right unless bracketed. Rust's `round` (half away from zero) is NOT `f64.nearest`. Rust's
+`f64::max` is `f64.max` here because no argument is a NaN or a signed zero (the referee asserts it on every script). `Iterator::sum::<f64>` in `tip3p.rs` starts from `-0.0`; every sum here starts from `0.0`, which is the same value for any sum with a nonzero term (the referee asserts that no sum in a script has all terms zero).
+Units are `tip3p.rs`'s: Ångström, picosecond, amu, kJ/mol.
+
+## 1. The generated segments `src/9a_table5.wat` (written by `examples/pin5.rs`)
+
+**CONST5** at `0x1E60000` (4096 bytes), DECLARED host-libm values read from the build that produced the record:
+`sinh` f64 @0 = `((0.5·104.52).to_radians()).sin()` as `shake` evaluates it (`tip3p.rs:445`, in `shake`); `cosh` f64 @8 = the same
+angle's `cos()`; `x6` f64 @16 = `(SIGMA/RC).powi(6)` and `x12` f64 @24 = `(SIGMA/RC).powi(12)` as `forces` evaluates them
+(`tip3p.rs:308`, in `forces`: LLVM may fold `powi` of constants with the host's `pow`, so the bits are the build's, not a multiplication
+chain's); `fnv0`, `fnv1` i64 @32, @40 (FNV-1a 64 over the 17 312 bytes of SCENE0, SCENE1). The referee reports, and does not
+assert, whether each differs from the correctly rounded value (a `Dd` evaluation) and from the multiplication chain
+`x2·x4` and `x4·(x4·x4)`; it asserts that `Mirror` with these four values equals `WaterMd` by bits under both `cargo test` and
+`cargo test --release`. All other bytes zero.
+
+**SCENE0** at `0x1E61000`, **SCENE1** at `0x1E66000` (17 312 bytes each, 0x4400 reserved): `side`, `floor`, `ceil` f64 @0, @8,
+@16; `n` i32 @24 (144); row `m` at `32 + 120m`: the molecule's nine position coordinates (O, H, H; x, y, z), then its
+centre-of-mass velocity `cv` (3) and angular velocity `om` (3), f64, in the order of a line of `data/water_slab.txt`.
+SCENE1 is the shipped slab read by `WaterMd::from_text(SLAB)` (`tip3p.rs:176`, `from_text`): the header `18.630983 -10.815491 12.000000 144`
+and the 144 lines, each token through Rust's `str::parse::<f64>`. SCENE0 is the seeded lattice start of
+`WaterMd::lattice(0x7761_7465_7231)` (`tip3p.rs:133`, `lattice`) read at the point where it calls `from_sites`: `pin5.rs` repeats
+that function's statements (`Splitmix`, `rotation`, `sites`, `spacing`) with the host's `sin`, `cos`, `ln`, `cbrt` and
+writes the rows it hands on (positions BEFORE the SHAKE projection, `cv`, `om` as the gaussians gave them), `side = SIDE·a`,
+`floor = −(LAYERS−1)·a − 1.5`, `ceil = 12.0`. The referee asserts that the kernel's init statements (§4) run on these rows
+give `WaterMd::lattice`'s `r`, `v`, `f`, `epot` by bits.
+
+## 1B. The tables (S5a: charge, the four term kinds and the bath are read from rows; everything else is water's constant)
+
+What S5a reads from a row, and nothing else: the CHARGE of each species (SPECIES5) and every parameter of the four term rows (TERM5). Masses, the constraint set, the site count and `mt` are water's constants in §3 (`MASS`, `OH`, `3`); they move into a molecule-type row in S5b (§10). The words "a new molecule is a row" are therefore NOT claimed for S5a.
+
+**SPECIES5** at CONST5 `+64`, 8 rows of 16 bytes: `charge` f64 @0, `flags` i32 @8 (bit 0 DECLARED). Rows: 0 = O `−0.834`, 1 = H `0.417`, DECLARED (TIP3P, Jorgensen et al. 1983; `tip3p.rs:20-23`). A site's species is `0` for site 0 of a molecule and `1` for sites 1 and 2.
+**TERM5** at CONST5 `+192`, 8 rows of 64 bytes: `kind` i32 @0, `ta` i32 @4, `tb` i32 @8 (species ids, −1 any), `flags` i32 @12 (bit 0 DECLARED), `p0..p5` f64 @16..56. Kinds: 1 COULOMB_SF (`p0` COULOMB, `p1` RC), 2 LJ_SF (`p0` σ, `p1` ε, `p2` RC, `p3` x6, `p4` x12), 3 WALL (`p0` K_WALL; the floor and ceiling are the scene's), 4 BATH (`p0` T0, `p1` τ). Rows: `(1, −1, −1, DECLARED, 1389.354576, 6.0)`, `(2, 0, 0, DECLARED, 3.15061, 0.6364, 6.0, x6, x12)`, `(3, −1, −1, DECLARED, 40.0)`, `(4, −1, −1, DECLARED, 300.0, 0.5)`; `p3`, `p4` of the LJ row are CONST5's `x6`, `x12` (§1) copied into the row by the table generator. `COULOMB = 1389.354576` is the CODATA value truncated: a constant of the record. A row applies to a site pair iff `{ta, tb}` equals `{species_a, species_b}` as an UNORDERED pair, or `ta` and `tb` are both −1 (the match is unordered because the laws are symmetric; no gate distinguishes the order, and none is claimed).
+`m_init` refuses (`init_refusals5 + 1`) a TERM5 table whose COULOMB_SF `p1` and LJ_SF `p2` differ (one cutoff per site pair, so one `rc2`), and any table with other than one row of each kind (gate M2 reads two such tables: two COULOMB_SF rows, and no BATH row; M2 reads `init_refusals5` after each; `fence5` pins its own two, scene 4 and the wrong digest).
+`R_MOL = RC + 2.0·OH`, with `RC` the `p1` of the COULOMB_SF row and `OH = 0.9572` water's constant: `6.0 + 2.0·0.9572 = 7.9144`, the bits of `tip3p.rs:39`. (The largest constraint, `hh = 1.5139`, would give 9.0278 and change `fine5`, `skip5` and every pair-count pin; it is not used.)
+
+## 2. Memory added (pages 486 to 488: 3 pages, so 486 + 3 = 489)
+
+Header (byte offsets; S4's header ends at 592): `n5` i32 640, `scene5` i32 644, `side5`, `floor5`, `ceil5` f64 648, 656,
+664, `steps5` i64 672 (steps), `closes5` i64 680, `framed5` i32 688, `mode5` i32 692 (1 cube, 2 allocator), `fcx, fcy, fcz,
+fhalf` f64 696..720, `bath_on5` i32 728, `bath_t0`, `bath_tau` f64 736, 744, `epot5`, `ekin5`, `work5`, `l0_5` f64 752..776,
+`fine5`, `skip5`, `trans5` i64 784, 792, 800 (pairs; molecule transitions), `refusals5`, `init_refusals5`, `across5`,
+`live5`, `mark_count5`, `maxdeg5` i32 808..828, `kb5`, `elf5`, `etest5` f64 832, 840, 848 (kinetic energy at the step's
+start; `epot + 0.5·(kb + ekin)`; `epot + ekmean`), `p0x, p0y, p0z` f64 856..872, `mom_peak5` f64 880, bytes 888..895 reserved (zero), `asum5` f64 896, `bsum5` f64
+904, `wander5` f64 912, `ekmean5` f64 920, `ledger_count` is the shared field at 60.
+
+| base | size (bytes) | end (exclusive) | name | per entry |
+|---|---|---|---|---|
+| 0x1E60000 | 0x1000 | 0x1E61000 | CONST5 | §1, §1B |
+| 0x1E61000 | 0x4400 | 0x1E65400 | SCENE0 | §1 (17 312 used) |
+| 0x1E66000 | 0x4400 | 0x1E6A400 | SCENE1 | §1 |
+| 0x1E70000 | 432 × 24 = 0x2880 | 0x1E72880 | R5 | site position `x, y, z`; molecule `m` owns sites `3m, 3m+1, 3m+2` (O, H, H) |
+| 0x1E73000 | 0x2880 | 0x1E75880 | V5 | site velocity (the half step ahead of `R5`) |
+| 0x1E76000 | 0x2880 | 0x1E78880 | F5 | site force |
+| 0x1E79000 | 0x2880 | 0x1E7B880 | RELV5 (the bank) | banked velocity relative to the element's |
+| 0x1E7C000 | 144 × 32 = 0x1200 | 0x1E7D200 | MOL5 | `coarse` i32 @0, `cprev` @4, `grp` @8 (cell id of its element, −1 none), `ins` @12, `cell` @16 (−1), `dwell` @20, `afine` @24, `done` @28 |
+| 0x1E7E000 | 36 × 32 = 0x480 | 0x1E7E480 | ELEM5 | `alive` i32 @0, `count` i32 @4 |
+| 0x1E7F000 | 0x2880 | 0x1E81880 | VB5 | site velocity at the step's start, after the refresh |
+| 0x1E82000 | 144 × 48 = 0x1B00 | 0x1E83B00 | CAND5 | `first` i32 @0, `g` i32 @4, `dist` f64 @8, `work` i64 @16, `read` i64 @24, `take` i32 @32 |
+| 0x1E84000 | 144 × 4 = 0x240 | 0x1E84240 | ORDER5 | candidate indices |
+| 0x1E85000 | 15 × 8 = 0x78 | 0x1E85078 | ROW5 | `m_rigid`'s fifteen f64: one row, overwritten by each call |
+| 0x1E86000 | 144 × 4 = 0x240 | 0x1E86240 | DEG5 | per molecule, the pair terms added to its force in the current pass; zeroed at each `$m_forces`; `maxdeg5` = the largest entry after any pass of the run |
+| 0x1E87000 | 640 × 52 = 0x8200 | 0x1E8F200 | MARKS5 | `Instance` records, `SPEC.md` §7 (inside page 488: the memory ends at 0x1E90000) |
+
+Each base is the previous region's end rounded up to the next 0x1000. The referee asserts, as a row of gate M9, that all regions of S0 to S5 (S0 to S4's from their SPECs, these from this table) are pairwise disjoint and inside `0x1E90000`; the first draft of this table overlapped itself, so the check is a gate and not a reading.
+
+**The page count and the earlier gates.** S5 moves the memory from 486 to 489 pages. Before any S5 code, one amendment, committed alone, changes the page check in `gate.mjs:186`, `gate2.mjs:233`, `gate3.mjs:255`, `gate3n.mjs:219`, `gate4.mjs:370`, and the `486 486` string in `plants4.mjs:54` (grep at this worktree's HEAD finds it in no other plants file); no other line of those files changes. S0 to S4's gates and plants run with that amendment on the joined kernel (gate M9).
+
+`pe_in`, `pe_out`, `nio`, `asum_step`, `bsum_step`, `tc`, `tf` are wasm locals of `$m_forces`, `$m_step` and `$m_refresh`, never globals. Globals appended to `00_memory.wat` for each base. The shared ledger takes tier-5 rows; a post at `ledger_count = 256`
+executes `unreachable` (the referee asserts no script reaches it).
+
+## 3. The law (`tip3p.rs` at HEAD)
+
+Constants, each from `tip3p.rs:20-47`. Water's own, written in the code: `MASS = (15.9994, 1.008, 1.008)`, `OH = 0.9572`, `HOH_DEG = 104.52`, `K_B = 0.0083144626`, `ACCEL = 100.0`, `mt = (15.9994 + 1.008) + 1.008`, `R_MOL = RC + 2.0·OH` (`tip3p.rs:39`). Read from the §1B rows at each use, not copied into code: `charge[species]` (SPECIES5), `COULOMB` and `RC` (the COULOMB_SF row), `SIGMA`, `EPSILON`, `RC`, `x6`, `x12` (the LJ_SF row), `K_WALL` (the WALL row, `tip3p.rs:358`), `T0`, `tau` (the BATH row). The
+neighbour list (`relist`, `SKIN`) is NOT carried: the kernel tests every pair `i < j` in order and takes it by the same
+`R_MOL` test, which selects the same pairs in the same order whenever the list is complete; the list is complete because it
+is rebuilt before any force pass at which an oxygen has moved more than `0.5·SKIN = 0.8` from where it was listed (the
+referee asserts completeness at every force pass of every script).
+
+`$m_round(x)`: `t = f64.trunc(x)`; `fr = x − t`; `|fr| >= 0.5` ? `t + copysign(1.0, x)` : `t` (Rust `round`).
+`$m_dot(a, b) = (a0·b0 + a1·b1) + a2·b2`.
+
+`$m_shake(p, q)` (`tip3p.rs:444`, `shake`), on the three sites `p` (a step from the rigid `q`): `hh = (2.0·OH)·sinh`; constraints in
+order `(0,1,OH·OH)`, `(0,2,OH·OH)`, `(1,2,hh·hh)`; up to 200 sweeps from `worst = 0.0`; for each constraint `(a, b, d2)`:
+`s = p_a − p_b`; `diff = d2 − dot(s, s)`; `worst = f64.max(worst, |diff/d2|)`; `r = q_a − q_b`;
+`g = diff / ((2.0·dot(s, r))·(1.0/MASS[a] + 1.0/MASS[b]))`; per axis `p_a = p_a + ((g·r)/MASS[a])`, `p_b = p_b − ((g·r)/MASS[b])`.
+After the third constraint, `worst < 1e-12` ends the sweeps.
+
+`$m_forces` (`tip3p.rs:298`, `forces`; the loop below is over TERM5 rows, in the order COULOMB_SF then LJ_SF, with the constants of the rows; the order of the arithmetic is the one written). `F5`, `epot5` to 0.0; framed passes: `pe_in`, `pe_out`, `nio` to 0.0; `asum_step` to 0.0.
+`s6c = x6`, `s12c = x12` (the LJ_SF row's `p3`, `p4`); `vlj_c = (4.0·EPSILON)·(s12c − s6c)`;
+`flj_c = ((24.0·EPSILON)·((2.0·s12c) − s6c))/RC`; `rc2 = RC·RC`. For `i = 0..n−1`, `j = i+1..n−1`, in that order:
+`o = r[3i] − r[3j]`; `shift = (L·round(o_x/L), L·round(o_y/L), 0.0)`; `oo = (o_x − shift_x, o_y − shift_y, o_z)`;
+`dot(oo, oo) >= R_MOL·R_MOL` → next pair. Kind (framed only): `now = coarse_i ∧ coarse_j`, `was = cprev_i ∧ cprev_j`. Skip
+(`now ∧ was`): `skip5 + 1`, next pair. Out (`now ∧ ¬was`): the sites are evaluated, nothing is accumulated into `F5` or
+`epot5`, `pe_out = pe_out + u`, `skip5 + 1`, `nio + 1`. In (`¬now ∧ was`): accumulate, `pe_in = pe_in + u`, `fine5 + 1`,
+`nio + 1`. Live: accumulate, `fine5 + 1` (framed only). Unframed: accumulate, no count. Sites, `a = 0..2`, `b = 0..2`:
+`d = (r_i[a] − r_j[b]) − shift` per axis (x and y; z is `r_i[a]_z − r_j[b]_z`); `r2 = (d_x·d_x + d_y·d_y) + d_z·d_z`;
+`r2 >= rc2` → next; `inv = 1.0 / f64.sqrt(r2)`; `r = r2·inv`; `qq = (COULOMB·charge[species_a])·charge[species_b]` (kind 1);
+`e = qq·((inv − (1.0/RC)) + ((r − RC)/rc2))`; `k = (qq·inv)·((inv·inv) − (1.0/rc2))`. Kind 2, on the rows that match (here the O-O site pair): `s2 = (SIGMA·SIGMA)/r2`;
+`s6 = (s2·s2)·s2`; `e = e + ((((4.0·EPSILON)·((s6·s6) − s6)) − vlj_c) + ((r − RC)·flj_c))`;
+`k = k + ((((24.0·EPSILON)·(((2.0·s6)·s6) − s6))/r2) − (flj_c·inv))`. Then (not for Out) `epot5 = epot5 + e`, and
+`u = u + e` (from 0.0 per pair, every kind); `fi[a] = fi[a] + k·d` and `fj[b] = fj[b] − k·d` per axis (`fi`, `fj` from 0.0
+per pair, not for Out); `asum_step = asum_step + ((|k·d_x| + |k·d_y|) + |k·d_z|)` (not for Out). After the nine sites, not
+for Skip or Out: `F5[3i + a] = F5[3i + a] + fi[a]`, `F5[3j + a] = F5[3j + a] + fj[a]`, `a` ascending, per axis; DEG5[i] and DEG5[j] each + 1; after the pass `maxdeg5 = max(maxdeg5, the largest DEG5 entry)` (i32). **Walls**, `m = 0..n−1`: `z = (((MASS[0]·z0) + (MASS[1]·z1)) +
+(MASS[2]·z2)) / mt` over the molecule's site `z`; `z < floor` ? `epot5 = epot5 + ((0.5·K_WALL)·((floor − z)·(floor − z)))`,
+`push = K_WALL·(floor − z)`; `z > ceil` ? `epot5 = epot5 + ((0.5·K_WALL)·((z − ceil)·(z − ceil)))`, `push = −(K_WALL·(z − ceil))`;
+else `push = 0.0`; `push != 0.0`: `F5[3m + k]_z = F5[3m + k]_z + ((push·MASS[k])/mt)`, `k = 0..2`. Framed, after the walls:
+`work5 = work5 + (pe_in − pe_out)`; `nio > 0`: post `(t = steps5, tier 5, dir 3, quantity pe_in − pe_out, price = f64(nio))`;
+`cprev ← coarse` for every molecule. `asum5 = asum5 + (dt·asum_step)` (done in `$m_step`, where `dt` is known).
+
+`$m_ekin = Σ_s ((0.5·MASS[k])·dot(v_s, v_s))/ACCEL` from 0.0, `s` ascending (`tip3p.rs:381`, `ekin`: `0.5·MASS·dot/ACCEL` left to right).
+`$m_temp = (2.0·ekin) / ((K_B·6.0)·f64(n))`.
+`$m_ekmean = Σ_s ((0.5·MASS[k])·(((vb_x + v_x)/2.0)² + ((vb_y + v_y)/2.0)²) + ((vb_z + v_z)/2.0)²)))/ACCEL` from 0.0, each
+square `x·x`, the record's `kinetic` closure (`tests/tip3p.rs:15`), `vb` = VB5.
+
+**`$m_step(dt)`** (`tip3p.rs:397`, `step`, with the frame):
+1. Framed: `$m_refresh`. `VB5 ← V5`; `kb5 ← $m_ekin`; `bsum_step` to 0.0.
+2. Kick. A fine molecule's site `s` (`k = s mod 3`): `a = ACCEL/MASS[k]`; `v = v + ((f·a)·dt)` per axis. A coarse element,
+   members ascending, sites ascending: `F = F + (f_s + 0.0)` and `mt_c = mt_c + MASS[k]` from 0.0; `a = ACCEL/mt_c`;
+   `dv = (F·a)·dt` per axis; every member site `v = v + dv`.
+3. Per molecule `m` ascending: `old = r` (its three sites), `p = old`; `p = p + (v·dt)` per site and axis; `$m_shake(p, old)`;
+   `v = (p − old)/dt`; `r = p`; `bsum_step = bsum_step + (MASS[k]·((|p_x| + |p_y|) + |p_z|))` per site.
+4. `steps5 + 1`; `$m_forces` (so the dir-3 row posted inside it carries the incremented `steps5`; the refresh's row of step 1 carries the old one); `ekin5 ← $m_ekin`; `ekmean5 ← $m_ekmean`; `etest5 ← epot5 + ekmean5`;
+   `elf5 ← epot5 + (0.5·(kb5 + ekin5))`; `bsum5 = bsum5 + (bsum_step/dt)`;
+   `wander5 = f64.max(wander5, |(elf5 − work5) − l0_5|)`.
+5. Bath, if `bath_on5` (fine runs only): `t = f64.max($m_temp, 1.0)`; `lambda = f64.sqrt(f64.max(1.0 + ((dt/tau)·((t0/t) − 1.0)), 0.0))`;
+   every `v` component `v = v·lambda`; `ekin5 ← $m_ekin`.
+6. Momentum: `P = P + (MASS[k]·v_s)` from 0.0, `s` ascending, per axis; `(qx, qy, qz) = P − p0`;
+   `mom_peak5 = f64.max(mom_peak5, f64.sqrt((qx·qx + qy·qy) + qz·qz))`.
+
+**`$m_solve3(a, b)`** (`tip3p.rs:468`, `solve3`, Cramer): `det(m) = ((m00·(m11·m22 − m12·m21)) − (m01·(m10·m22 − m12·m20))) + (m02·(m10·m21 − m11·m20))`;
+`d = det(a)`; component `c` is `det(a with column c replaced by b) / d`.
+
+**`$m_rigid(m)`** (`tip3p.rs:198`, `rigid_velocity`; writes ROW5, one row of 15 f64 overwritten by each call: the gate reads it before the next call): `c`, `cv` from 0.0: per site `k` ascending, per axis `d`:
+`c_d = c_d + ((MASS[k]·r[3m+k]_d)/mt)`, `cv_d = cv_d + ((MASS[k]·v[3m+k]_d)/mt)`. `l`, `I` from 0.0: per `k`:
+`dd = r_k − c`, `u = v_k − cv`, `x = (dd_y·u_z − dd_z·u_y, dd_z·u_x − dd_x·u_z, dd_x·u_y − dd_y·u_x)`; `l_a = l_a + (MASS[k]·x_a)`;
+`I_ab = I_ab + (MASS[k]·((a = b ? dot(dd, dd) : 0.0) − (dd_a·dd_b)))`. ROW5 ← the nine site coordinates, `cv`, `$m_solve3(I, l)`.
+
+**`$m_swap_top`** (`examples/export_water_slab.rs:22-30`): `top` = the molecule `m` and hydrogen `h ∈ {1, 2}` with the highest `z`
+(over the sites `(m, 1)`, `(m, 2)`, `m` ascending, `max_by` with `total_cmp` returns the strictly later index among equals; `m` owns the site; the referee asserts no tie occurs). If `h = 2`: swap sites `3m+1`, `3m+2` in R5 and V5. Then swap sites
+`3m + k` with `k`, `k = 0..2`, in R5 and V5. F5 is not swapped.
+
+## 4. Init
+
+`m_boot()`: zero the S5 header and every S5 region except CONST5, SCENE0, SCENE1; `n5 ← 0`; `ledger_count ← 0`.
+
+`m_init(scene i32, fnv i64) → i32`. Refused (`init_refusals5 + 1`, nothing else changes, return 0) when: `scene ∉ {0, 1, 2, 3}` (scene 3 is `wall5`'s); or
+`scene < 2` and the FNV-1a 64 of the segment's 17 312 bytes (computed here) is not `fnv`; or `scene ≥ 2` and `fnv ≠ 0`. Else: zero
+every S5 region but the three tables and the S5 header but `init_refusals5`; `ledger_count ← 0`; `side5, floor5, ceil5, n5`
+from the scene (scene 2: `18.630983`, `−10.815491`, `12.0`, 2: the f64 values SCENE1 holds); then the statements of
+`from_sites`/`from_text` (`tip3p.rs:114`): for each molecule, `q` = its three sites, `p = q`, `$m_shake(p, q)`, `r = p`, `v = 0.0`;
+`$m_forces` (unframed); then for each molecule `set_rigid_velocity` (`tip3p.rs:225`): `c_d = c_d + ((MASS[k]·r[3m+k]_d)/mt)` from 0.0;
+per site `dd = r_k − c`, `x = (om_y·dd_z − om_z·dd_y, om_z·dd_x − om_x·dd_z, om_x·dd_y − om_y·dd_x)`, `v_k = (cv_x + x_x, cv_y + x_y, cv_z + x_z)`.
+Then `bath_on5 ← 1`, `bath_t0 ← p0`, `bath_tau ← p1` of the BATH row (`from_sites`'s default, 300.0 and 0.5, as the row holds them); `ekin5 ← $m_ekin`; `kb5 ← ekin5`;
+`elf5 ← epot5 + (0.5·(kb5 + ekin5))`; `l0_5 ← elf5`; `p0 ← P`; every molecule's `cell ← −1`, `grp ← −1`; return 1.
+
+- **Scene 2, the fence.** `n = 2`; molecule `i` has oxygen `o = (x_i, 9.0, 0.0)`, `x = (7.2, 11.6)`; hydrogen 1 at
+  `(o_x + (OH·sinh), o_y + 0.0, o_z + (OH·cosh))`, hydrogen 2 at `(o_x + ((−OH)·sinh), o_y + 0.0, o_z + (OH·cosh))`; `cv = om = 0.0`.
+  The molecules are 4.4 Å apart and in one cell; the first sits 0.99 from the cell's lower face in x and the second 0.82
+  from its upper face.
+
+## 5. The frame and the layer
+
+`m_set_frame(cx, cy, cz, half)`: the box; `framed5 ← 1`; `mode5 ← 1`; `bath_on5 ← 0` (a framed run is constant energy).
+`$m_in(p)`: `dx = p_x − cx`, `dx = dx − (L·round(dx/L))`, the same for y, `dz = p_z − cz` (z is not periodic):
+`|dx| <= half ∧ |dy| <= half ∧ |dz| <= half`. `m_set_bath(on, t0, tau)` stores its arguments.
+
+**The unit of hand-over is a fluid element and only that.** A lone molecule is never handed up: in a liquid its thermal
+motion is 3.7 Å/ps, and outside the frame the S4 law (coarse molecules do not feel one another) lets two of them
+overlap within 24 steps (scratch mirror: force 9 744 kJ/mol/Å on the refine). An element is the molecules of one cell of the
+partition (§ the layer) that have held the cell together; it moves as one object, so the relative thermal motion that
+produced the overlap is banked at the hand-over and returns at the refine.
+
+**$m_refresh** (one per framed step, before the kick). `ins[m]` = the number of `k ∈ {0, 1, 2}` with `$m_in(r[3m+k])`
+(mode 1; mode 2, `3·afine[m]`, is S5b's). `done ← 0`. `before = ekin5 + epot5`; `tc`, `tf` to 0. For `m` ascending, not done:
+composite = `[m]` if `grp[m] = −1`, else every molecule `m'` ascending with `grp[m'] = grp[m]`; all done.
+`ins_c` = the sum of `ins`, `tot = 3·|composite|`. **If `0 < ins_c < tot`, `refusals5 + 1`: the frame asks for part of a
+composite and a composite is handed up whole or not at all.** `wantfine = ins_c > 0`; `coarse_c = coarse[first member]`.
+COARSEN iff `¬wantfine ∧ ¬coarse_c ∧ grp[m] >= 0`: per axis `P = P + (MASS[k]·v_s)` and `mt_c = mt_c + MASS[k]` from 0.0 over the
+members' sites (molecule, then site, ascending), `vc = P/mt_c`; each site `RELV = v − vc`, `v = vc`; `coarse ← 1`; `tc + (members)`.
+REFINE iff `wantfine ∧ coarse_c`: each site `v = v + RELV`, `RELV ← 0.0`; `coarse ← 0`; `tf + (members)`. (A lone molecule
+with `¬wantfine` stays fine.) If `tc + tf > 0`: `ekin5 ← $m_ekin`; `de = (ekin5 + epot5) − before`; `work5 = work5 + de`;
+`trans5 + (tc + tf)`; post `(steps5, 5, dir, de, f64(tc + tf))`, dir 1 if `tf = 0`, 2 if `tc = 0`, else 4.
+
+**$m_close** (one per frame, after `FSUB5 = 8` steps; 8 is `MAX_STEPS` of `holon-draw-ladder/src/scenes/micro/water.rs:24`).
+`closes5 + 1`.
+1. *Cells.* `E = L/3.0`. For each molecule, from its oxygen `o`: `ux = o_x − (L·f64.floor(o_x/L))`, `uy` likewise;
+   `ix = clamp(trunc(ux/E), 0, 2)`, `iy` likewise; `iz = clamp(i32.trunc_f64_s(f64.floor((o_z − floor5)/E)), 0, 3)`;
+   `c = (iz·3 + iy)·3 + ix` (0 to 35). `c = cell` ? `dwell = min(dwell + 1, 255)` : `dwell = 1`; `cell ← c` (`cell` is −1 after `m_init`, so the first close never matches).
+2. *Deaths* (cells ascending; only an element with `coarse = 0`): the element dies if any member's `cell ≠` its cell id, or
+   the number of molecules whose `cell` is that id differs from its members: `alive ← 0`, members' `grp ← −1`, `live5 − 1`. A
+   coarse element's membership is frozen: its molecules move together.
+3. *Births* (cells ascending): not alive, the molecules with `cell = c` number at least `GMIN5 = 2`, every one has
+   `dwell >= DWELL5 = 3` and `grp = −1`: `alive ← 1`, `count ←` that number, the molecules' `grp ← c`, `live5 + 1`. If framed and the
+   members' `ins` (as in the refresh) sum to more than 0 and less than `3·count`, `across5 + 1`.
+**A composite born across the frame's face is born FINE and whole, and the next refresh refuses the face (§ above) until the
+face no longer cuts it.** Flags cannot mix: only elements are coarse, and a molecule is fine until it is a member.
+Elements are formed anywhere, framed or not; the cell partition, `GMIN5`, `DWELL5` and `FSUB5` are DECLARED by this
+contract (S4's dwell of three boundaries, `holon.rs`, is the only precedent), not derived.
+
+(`m_alloc` and `m_use_alloc`, with mode 2, are S5b's: §10 item 4. In S5a `mode5` is 1 and `CAND5`, `ORDER5` stay zero.)
+
+`m_frame(nf i32) → i32`: if `n5 = 0` return 0. `nf` times: `FSUB5` × `$m_step(DT)` with `DT = 0.0025`, then `$m_close`. Then
+`$m_marks`; return `mark_count5`. `m_run(dt f64, tau f64, n i32)`: `bath_on5 ← 1`, `bath_t0 ← 300.0`, `bath_tau ← tau`; `n` ×
+`$m_step(dt)`; no close, no marks.
+
+## 6. Exports, and what each reads
+
+`m_boot`, `m_init`, `m_set_frame`, `m_set_bath`, `m_run`, `m_frame`, `m_swap_top` (above; `m_alloc` and `m_use_alloc` are S5b's, §10); `m_advance(n i32)`: `n` × `$m_step(DT)` with the current bath setting, no close, no marks; 
+`m_rigid(m i32) → i32` (the ROW5 address); `m_temp`, `m_e_kin`, `m_e_pot`, `m_energy` (= `elf5`), `m_e_test` (= `etest5`), `m_work`,
+`m_wander`, `m_mom_peak`, `m_mom_bound`, `m_side`, `m_fhalf` → f64; `m_mom_bound`: `(((6.0 + f64(maxdeg5))·2^-52)·ACCEL)·asum5 + ((2.0·2^-52)·bsum5)`
+(each force rounding enters a site's sum through at most `3 + (maxdeg + 1) + 2` roundings of terms summing to `asum5`;
+each position rounding enters the velocity as `ε|p|/dt`, summed in `bsum5`: both worst case, the sum of absolute terms);
+`m_n`, `m_live`, `m_refusals`, `m_init_refusals`, `m_across`, `m_maxdeg` → i32; `m_steps`, `m_fine`, `m_skip`, `m_transitions`,
+`m_closes` → i64; `m_cell(m)`, `m_grp(m)`, `m_coarse(m)` → i32; `m_state_digest → i64` (FNV-1a over R5 `[0, 72·n)` then V5
+`[0, 72·n)`); `m_marks_digest → i64` (over MARKS5 `[0, mark_count5·52)`). Before any scene the getters return 0.
+
+## 7. Marks (52-byte records, `SPEC.md` §7)
+
+`$m_marks`: `mark_count5 ← 0`. First, every FINE molecule `m` ascending, its three sites `k` ascending: kind 7; `pos = f32(x − (L·$m_round(x/L)))`,
+`f32(y − (L·$m_round(y/L)))`, `f32(z)`; `size = (R, R, R)` with `R = 0.5f32` for the oxygen and `0.3f32` for a hydrogen
+(`holon-draw-ladder/src/scenes/micro/water.rs:16-17`); `aux = f32(vx), f32(vy), f32(vz)`; `rgba = (204, 58, 50, 255)` for the oxygen, `(236, 236, 232, 255)` for a hydrogen
+(`water.rs:30-31`); `tag = 0`; `flags = 4` (DECLARED: TIP3P is a fitted model). Then ONE mark per composite, by its lowest member
+`m` ascending: kind 7; `ref` = the first member's oxygen; over the members' sites, per axis `d = (r − ref)` with x and y reduced
+by `L·$m_round(d/L)` (never `f64.nearest`), `sx = sx + (MASS[k]·d)`, `mt_c = mt_c + MASS[k]`; `cm = sx/mt_c`; `com = ref + cm`; `rg2 = rg2 + (MASS[k]·((dd_x·dd_x
++ dd_y·dd_y) + dd_z·dd_z))` with `dd = d − cm`; `rg = f64.sqrt(rg2/mt_c)`; `pos` as above of `com`; `size = (f32(rg), f32(rg), f32(rg))`;
+`aux = (f32(g), 0, 0)`; `rgba = (255, 255, 255, 255)`; `tag = 1 + m`; `flags = 1 | coarse << 1 | 4`. Angle, detail, variant zero.
+At most 576 records.
+
+## 8. The referee (`holon-kernel-ref`)
+
+`src/water5.rs`: `Mirror`, this SPEC in Rust, `std` `sqrt` only; `examples/pin5.rs` writes `src/9a_table5.wat` and `pins5.json`;
+`tests/kernel5_ref.rs` holds M0: (a) `export_water_slab`'s statements (`WaterMd::lattice(seed)`, the three stages, the swap,
+`to_text`) reprint lines 2 to 145 of `data/water_slab.txt` byte for byte, and line 1 byte for byte except the one token `export_water.rs` (the file) against `export_water_slab.rs` (the exporter, `export_water_slab.rs:32`), the `T 301.4 K` field included; (b) both tests of `tests/tip3p.rs` pass; (c) `Mirror` equals `WaterMd`
+by bits (`r`, `v`, `epot`) after every step of `quench5` and of the 2 500-step NVE run, and `ekin`; (d) `Mirror`'s rows for
+SCENE0 equal `WaterMd::lattice`'s state, SCENE1's equal `from_text`'s; (e) list completeness and the wall energy are zero at
+every force pass; (f) no printed value is a decimal tie.
+
+## 9. The scripts (`gate5.mjs` and `pin5.rs` run the same)
+
+- **quench5**: `m_boot`; `m_init(0, fnv0)`; `m_run(0.0005, 0.01, 6000)`; `m_run(0.001, 0.1, 5000)`; `m_run(0.0025, 0.5, 8000)`;
+  `m_swap_top`. Pinned after every 1 000 steps: state digest, `ekin`, `epot`, temperature. At the end: for each of the 144 molecules
+  `m_rigid` (15 f64), then `m_temp`, `m_side`. The gate formats them as Rust's `{:.6}` (the exact decimal expansion, ties to even;
+  the header `{:.4}` and `{:.1}`), emits line 1 from the exporter's format string with the file's token `export_water.rs` (a string constant in the gate, declared there, not in CONST5), and compares with `data/water_slab.txt` line for line.
+- **slab5(0)** (the record's NVE test): `m_boot`; `m_init(1, fnv1)`; `m_set_bath(0, 300.0, 0.5)`; 2 500 × `m_advance(1)`;
+  pinned after every step: `ekin`, `epot`, `etest`, `elf`; every 50 steps the state digest. At the end `m_wander`, `m_mom_peak`,
+  `m_mom_bound`, and the two O-H distances of every molecule (the gate's, from R5).
+- **slab5(1)** (the bath test): `m_init(1, fnv1)`; 2 000 × `m_advance(1)` with the default bath; pinned as above. The gate reads R5 every 20
+  steps and forms the oxygen-oxygen histogram and the hydrogen-bond count exactly as `tests/tip3p.rs` does.
+- **framed5**: `m_init(1, fnv1)`; `m_set_bath(0, …)`; unframed 16 × `m_frame(1)`, snapshot R5; `m_init(1, fnv1)`;
+  `m_set_frame(0.5·side, 0.5·side, cz, 0.25·side)` with `cz` the f64 mean of the 144 oxygen `z` (left to right, divided by 144.0);
+  16 × `m_frame(1)`. Pinned after every frame: state digest, `ekin`, `epot`, `work`, `elf`, `wander`, `fine`, `skip`,
+  `transitions`, `refusals`, `across`, `live`, `maxdeg`, marks digest and count. At the end: the ledger bytes, `asum`, `bsum`.
+- **wall5** (scene 3, the WALL kind, default table): `m_boot`; `m_init(3, 0)`; `m_set_bath(0, 300.0, 0.5)` (the bath off, as `slab5(0)`: the wall is read alone); 8 × `m_advance(1)`. Scene 3: two molecules built as scene 2's, `cv = om = 0.0`,
+  oxygens at `(3.0, 3.0, 12.4)` and `(12.0, 12.0, −11.2)` (their centres of mass at `z = 12.4 + 0.0654` and `−11.2 + 0.0654`, past the ceiling 12.0 and the
+  floor −10.815491 by 0.465 and 0.319 Å; the pair is 15 Å apart, outside `R_MOL`), `side` as scene 2. Pinned after every step: state digest,
+  `epot`, `ekin`, the z momentum. The gate reads the initial `epot` two ways: (i) bit-equal to `0.5·K_WALL·δ²` summed over the two molecules, `δ = z_com − ceil` or `floor − z_com`, formed with §3's operation order from the kernel's own `m_init` centre of mass (the SHAKE-projected sites); (ii) against the same from the declared positions to a derived edge: each δ carries at most `4·2^-52·|z|` absolute error (the centre of mass moves by a few ulp of `|z| ≤ 12.4` under the projection), so `δ²` carries at most `2·(4·2^-52·12.4)/δ_min` relative, `δ_min = 0.319`: 3.4e-14, which the gate states as `2^-44`. The two molecules are pushed back (z velocity negative on the first, positive on the second).
+- **wall5b** (scene 3 under the rewritten table, certifying the wall row's read): the gate re-instantiates the module, writes `rows5`'s rewritten table (`K_WALL = 30.0`) into CONST5, then `m_boot`; `m_init(3, 0)`; `m_set_bath(0, 300.0, 0.5)`; 8 × `m_advance(1)`; pinned like `wall5`, the initial `epot` read as in `wall5` with `K_WALL = 30.0`.
+**The gate re-instantiates the module (a fresh instance, CONST5 as `pin5.rs` wrote it) before every script**, and before `wall5b` and `rows5` rewrites CONST5 it does so again afterwards, so no rewritten table persists into `fence5` or any later script.
+- **rows5** (referee-only: no banked record uses another row): `m_init(1, fnv1)` under a rewritten table written by the gate into CONST5 before `m_init`: O charge `−0.8`, H charge `0.4`; LJ `σ = 3.0`, `ε = 0.7`; both cutoffs `5.5` with `x6`, `x12` regenerated by the referee as `(σ/RC)^6`, `^12` the way `forces` takes them; `K_WALL = 30.0` (written, read only by `wall5b`); BATH `T0 = 280.0`, `τ = 0.3` (so every read of a §1B field has a distinguishing run in `rows5` or `wall5b`); the scene digest check is passed with the scene's own digest (the tables are not part of it). 64 × `m_advance(1)`, the bath on as the row says; pinned like `slab5(0)`. The kernel equals `Mirror` with the same rows by bits after every step; `WaterMd` cannot referee it (its constants are consts). It certifies the loop's reads of charge, the LJ and COULOMB_SF rows and the bath row (the slab never presses a wall, so the wall row's read is certified by `wall5b`, not by `rows5`), and nothing about mass, constraints or site count (§10).
+- **fence5**: `m_boot`; `m_init(4, 0)`; `m_init(1, fnv1 ^ 1)`; `m_init(2, 0)`; `m_set_frame(7.2, 9.0, 0.0, 0.2)`; `m_frame(1)`;
+  `m_set_frame(7.2, 9.0, 0.0, 1.9)`; `m_frame(2)`; `m_frame(1)`; `m_set_frame(7.2, 18.3, 0.0, 1.0)`; `m_frame(1)`;
+  `m_set_frame(7.2, 9.0, 0.0, 1.9)`; `m_frame(1)`; `m_set_frame(0.0, 0.0, 0.0, +∞)`; `m_frame(1)`. Pinned after every call
+  that returns: `m_n`, `m_live`, `m_init_refusals`, `m_refusals`, `m_across`, `m_fine`, `m_skip`, `m_transitions`, `ledger_count`,
+  state and marks digests. At the end the ledger.
+
+## 10. S5b: what it adds to this contract (no S5a pin or base changes)
+
+S5b lands after S5a is green (§15.5 of the stake). It adds, in this order, each with its own gate rows and plants:
+
+1. **MOLTYPE5** at CONST5 `+704`, 4 rows of 160 bytes: `nsites` i32 @0 (at most 4), `ncons` i32 @4, `flags` i32 @8, `species[4]` i32 @16, `mass[4]` f64 @32, `mass_total` f64 @64 (the sum in site order from 0.0), constraint `c` (0..5) at `72 + 16c`: `a` i32, `b` i32, `d` f64. Row 0 is water as §3 writes it (`mass_total = (15.9994 + 1.008) + 1.008`, constraints `(0,1,OH)`, `(0,2,OH)`, `(1,2,hh)`); row 1 is a diatomic (`nsites = 2`, `ncons = 1`, masses 20.0 and 4.0, `d = 1.2`, species 0 and 1) used only by scene 5. The molecule's type lives in `MTYPE5`, i32 per molecule, 144 × 4 = 0x240 bytes at 0x1E8F400 (end 0x1E8F640, inside page 488), a new region: no S5a base moves. `$m_shake`, `$m_step`'s kick and drift, `$m_forces`' wall centre of mass, `$m_ekin`, `$m_rigid`, the marks and the element's `mt_c` read `mass`, `nsites`, `ncons` and the constraints from the row. `R_MOL = RC + 2.0·ext`, `ext` the largest constraint `d` among those containing site 0 of any row used; `m_init` refuses a type whose site-0 extent is not the maximum over its sites. Water's results are bit-unchanged (gate: S5a's pins re-run).
+2. **Scene 4, the kinds together.** Scene 2's two molecules with the ceiling at `0.3`: the first molecule's centre of mass is past it, bath off, the frame set so the element is handed up while the wall pushes. Staked reading: `epot5`'s wall part nonzero while coarse; the ledger closed; the element's momentum changed by exactly the pushed impulse (the push enters the element's `F` sum, so it moves at `push/mt_c`); the bath term absent from the ledger under a frame. Plants: the wall force left out of the element's kick sum; the bath left on under a frame.
+3. **Scene 5, `rows5` with the diatomic added**, so `nsites`, `ncons`, the masses and `d` each have a distinguishing run.
+4. **The allocator** (moved here from S5a, code and script, with the export `m_set_focus(cx, cy, cz)`: stores `fcx, fcy, fcz` and changes nothing else; its only reader is `m_alloc`), with its gate M8 against `holon_draw::alloc`, and M5, M5b (stake §15.5):
+
+**`m_alloc(kind i32, budget i64) → i32`** (mode 2 inputs; the referee's `Ring` and `Bits`, `holon-draw/src/alloc.rs`, `Ring` from line 109, `Bits` to about 136).
+Candidates: every composite by its lowest member ascending: `first`; `g` = members; the centre of mass as in §7 (about its
+first member's oxygen, minimum image in x and y), `d = com − (fcx, fcy, fcz)` with the x and y minimum image
+`d = d − (L·$m_round(d/L))`, `dist = f64.sqrt((dx·dx + dy·dy) + dz·dz)`; `work = 3·g`, `read = 1`. Order, by selection sort over a
+total order: kind 0 (Ring): `dist` ascending, then index; kind 1 (Bits): `a` before `b` iff `read_a·work_b > read_b·work_a`, else
+`dist`, else index. `left = budget`; Ring: in order, `work <= left` ? take, `left −= work` : STOP; Bits: the same but a composite that
+does not fit is passed over. `take`; every member's `afine ← take`. Returns the composites taken. `m_use_alloc()`: `framed5 ← 1`,
+`mode5 ← 2`, `bath_on5 ← 0`.
+
+- **alloc5**: `m_init(1, fnv1)`; `m_set_bath(0, 300.0, 0.5)`; `m_set_focus(0.5·side, 0.5·side, cz)`; `m_frame(1)` (unframed:
+  every composite is one molecule); for kind 0 and 1 and `budget = 72·j`, `j = 1..6`: `m_alloc`'s return and a digest of the
+  144 `afine` bytes; then `m_frame(2)` (elements are born at the third close) and the same twelve calls. Pinned: every return, every
+  digest, `m_live` after each `m_frame`.
+

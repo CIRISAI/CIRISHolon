@@ -1,7 +1,8 @@
 //! LORENTZ-1Q's window rule (`conformance/unify/LORENTZ1Q_STAKE.md` section 1). No integral is made here.
-//! `lorentz1q WIN [log:<L>] [pow:<P>] [syn]`: reads lines `mu value` or `mu a b` (value `a - b`) on stdin, five regulators or more in a
-//! halving sequence; `syn` ignores stdin and uses the stake's clean curve on its ten regulators. `log:<L>` adds `L ln mu` and
-//! `pow:<P>` adds `P / mu` to every value (the plants).
+//! `lorentz1q WIN [log:<L>] [pow:<P>] [syn] [alt:<file>]`: reads lines `mu value` or `mu a b` (value `a - b`) on stdin, five regulators
+//! or more in a halving sequence; `syn` ignores stdin and uses the stake's clean curve on its ten regulators. `log:<L>` adds
+//! `L ln mu` and `pow:<P>` adds `P / mu` to every value (the plants). `alt:<file>` holds the same lines at the other setting (S1);
+//! its last four regulators give `x(S1)` and the whole floor `N` is printed. Without it the settings term is printed as absent.
 
 fn solve4(mut m: [[f64; 4]; 4], mut b: [f64; 4]) -> [f64; 4] {
     for i in 0..4 {
@@ -56,16 +57,36 @@ fn log_coeff(mu: &[f64], y: &[f64]) -> f64 {
 
 const L_BAR: f64 = 1e-4;
 const X_BAR: f64 = 1e-3;
+/// The smallest logarithm the rule resolves on curves with `|c_4|, |c_5| <= 5` (stake section 1).
+const L_RES: f64 = 3e-4;
+
+fn read_pts(t: &str) -> Vec<(f64, f64)> {
+    let mut pts = Vec::new();
+    for l in t.lines() {
+        let v: Vec<f64> = l.split_whitespace().filter_map(|s| s.parse().ok()).collect();
+        match v.len() {
+            2 => pts.push((v[0], v[1])),
+            3 => pts.push((v[0], v[1] - v[2])),
+            0 => {}
+            _ => panic!("line needs `mu value` or `mu a b`: {l}"),
+        }
+    }
+    pts.sort_by(|p, q| q.0.partial_cmp(&p.0).unwrap());
+    pts
+}
 
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     assert!(a.first().map(|s| s == "WIN").unwrap_or(false), "usage: lorentz1q WIN [log:<L>] [pow:<P>] [syn]");
     let (mut pl, mut pp, mut syn) = (0.0f64, 0.0f64, false);
+    let mut alt: Option<String> = None;
     for x in &a[1..] {
         if let Some(v) = x.strip_prefix("log:") {
             pl = v.parse().unwrap();
         } else if let Some(v) = x.strip_prefix("pow:") {
             pp = v.parse().unwrap();
+        } else if let Some(v) = x.strip_prefix("alt:") {
+            alt = Some(v.to_string());
         } else if x == "syn" {
             syn = true;
         } else {
@@ -81,15 +102,7 @@ fn main() {
     } else {
         let mut t = String::new();
         std::io::Read::read_to_string(&mut std::io::stdin(), &mut t).unwrap();
-        for l in t.lines() {
-            let v: Vec<f64> = l.split_whitespace().filter_map(|s| s.parse().ok()).collect();
-            match v.len() {
-                2 => pts.push((v[0], v[1])),
-                3 => pts.push((v[0], v[1] - v[2])),
-                0 => {}
-                _ => panic!("line needs `mu value` or `mu a b`: {l}"),
-            }
-        }
+        pts = read_pts(&t);
     }
     pts.sort_by(|p, q| q.0.partial_cmp(&p.0).unwrap());
     let n = pts.len();
@@ -104,15 +117,50 @@ fn main() {
     let (la, lb) = (log_coeff(&mu[wa.clone()], &y[wa.clone()]), log_coeff(&mu[wb.clone()], &y[wb.clone()]));
     let lnmu: Vec<f64> = mu[wb.clone()].iter().map(|m| m.ln()).collect();
     let k = intercept(&mu[wb.clone()], &lnmu);
-    println!("WIN n={} Wa={:?} Wb={:?} plant log={} pow={}", n, &mu[wa], &mu[wb], pl, pp);
+    println!("WIN n={} Wa={:?} Wb={:?} plant log={} pow={}", n, &mu[wa], &mu[wb.clone()], pl, pp);
     println!("x(Wa)={:.9} x(Wb)={:.9} |x(Wb)-x(Wa)|={:.3e}", xa, xb, (xb - xa).abs());
     println!("L(Wa)={:.6e} L(Wb)={:.6e} K={:.6}", la, lb, k);
+    let ratio = lb / la;
+    let kind = if !(ratio > 0.0) {
+        "none"
+    } else if ratio < 0.85 {
+        "decaying"
+    } else if ratio <= 1.5 {
+        "log-like"
+    } else if ratio <= 1.8 {
+        "undetermined"
+    } else {
+        "power"
+    };
     let runs = la * lb > 0.0 && lb.abs() >= L_BAR + (la - lb).abs();
-    if runs {
-        println!("outcome=QR kind={} L={:.6e} ratio L(Wb)/L(Wa)={:.4}", if lb.abs() <= 1.5 * la.abs() { "log" } else { "power" }, lb, lb / la);
+    let settings = alt.map(|f| {
+        let q = read_pts(&std::fs::read_to_string(&f).unwrap());
+        let m = q.len();
+        assert!(m >= 4, "alt needs four regulators or more");
+        let (am, ay): (Vec<f64>, Vec<f64>) = q[m - 4..].iter().map(|p| (p.0, p.1 + pl * p.0.ln() + pp / p.0)).unzip();
+        for (u, v) in am.iter().zip(&mu[wb.clone()]) {
+            assert!((u / v - 1.0).abs() < 1e-9, "alt's last four regulators are Wb");
+        }
+        (intercept(&am, &ay) - xb).abs()
+    });
+    let log_term = k.abs() * lb.abs().max(L_RES);
+    let n_floor = settings.map(|s| 3.0 * s.max((xb - xa).abs()) + log_term);
+    let tail = match (settings, n_floor) {
+        (Some(s), Some(nf)) => format!("settings_term={:.3e} N={:.3e}", 3.0 * s, nf),
+        _ => "settings_term=absent N=absent".to_string(),
+    };
+    if runs && kind != "decaying" {
+        println!("outcome=QR kind={} L={:.6e} ratio L(Wb)/L(Wa)={:.4}", kind, lb, ratio);
     } else if (xb - xa).abs() > X_BAR {
         println!("outcome=Q1b");
     } else {
-        println!("outcome=number x={:.9} window_term={:.3e} log_term={:.3e}", xb, 3.0 * (xb - xa).abs(), (k * lb).abs());
+        println!(
+            "outcome=number x={:.9} window_term={:.3e} log_term={:.3e} {} ratio={}",
+            xb,
+            3.0 * (xb - xa).abs(),
+            log_term,
+            tail,
+            if runs { format!("{:.4} decaying", ratio) } else { "n/a".to_string() }
+        );
     }
 }

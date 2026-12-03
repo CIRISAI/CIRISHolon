@@ -1,0 +1,16 @@
+A C k9 resolved=3 value=2.298269288214503e-01
+B0 C k9 resolved=4 value=1.601153133080111e-01
+B1 C k9 resolved=4 value=1.413121741252182e-01
+B2 C k9 resolved=4 value=1.586764558873242e-01
+A P k9 resolved=3 value=1.817103712544773e-01
+B0 P k9 resolved=4 value=1.361082582249289e-01
+B1 P k9 resolved=4 value=1.200036838590954e-01
+B2 P k9 resolved=3 value=7.318325754828317e-02
+A C k5 resolved=3 value=1.950709213851021e-01
+B0 C k5 resolved=3 value=1.256181122692530e-01
+B1 C k5 resolved=3 value=1.068384226876383e-01
+B2 C k5 resolved=3 value=1.242344639031778e-01
+A P k5 resolved=3 value=1.643820912780244e-01
+B0 P k5 resolved=3 value=1.015202471855129e-01
+B1 P k5 resolved=3 value=8.543781667269626e-02
+B2 P k5 resolved=3 value=5.621854759285413e-02

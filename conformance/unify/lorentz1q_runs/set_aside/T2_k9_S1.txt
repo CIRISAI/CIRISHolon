@@ -1,0 +1,1 @@
+T mode=2 m=0.000390625 tol=0.000003 rminfac=0.00000001 mind=1 value=1.010675330299587e0 boxes=152064 capped=0 seconds=0.1

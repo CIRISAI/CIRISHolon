@@ -328,7 +328,8 @@ Two-sector leptogenesis model on fixed-duration frames, stakes committed first
 2. Origin of matter: excess `6.1e-10`, one decay per sector (`0.500000`), at `1.25e16` to `1.85e16`
    GeV; with `N × n* = 4.883e65` the horizon is `8.8e60` to `1.9e61`, the measured `1.026e61` at
    `n* = 4.76e4` inside it; the lightest neutrino is `2.24` meV.
-3. The reader: tau Yukawa `0.4` to `0.7` at `1e16` GeV, against the Standard Model's `2.5e-5`.
+3. The reader: tau Yukawa `0.4` to `0.7` at `1e16` GeV, a reader rate of `0.03` to `0.5` of the
+   expansion rate; the Standard Model's coupling gives a rate of `2.5e-5`.
 4. FRAME-JOIN-1 (`FRAME_JOIN1_RESULTS.md`): `n* = 1.686e4`, horizon `1.979e61`, `1.929` times the
    measured; normal ordering sums to `61.36` meV, below `64.2`; inverted `101.26`, above it.
    `N n* = sqrt(3/8 pi) (M_Pl/v)^4 / h`.

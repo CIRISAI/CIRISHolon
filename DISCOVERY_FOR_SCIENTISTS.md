@@ -58,7 +58,7 @@ The walk's maximum over the reader's rate is an upper bound on `n` (`CONST_TAU_W
 | 46 | 2.55e4 | 1.85e16 |
 
 That is the unification scale. Two-loop running with superpartners puts the meeting of the three
-couplings inside `[1.25e16, 1.85e16]` GeV for an effective superpartner scale of `522` to `1724`
+couplings inside `[1.25e16, 1.85e16]` GeV for an effective superpartner scale of `833` to `2764`
 GeV, with the three couplings agreeing to `0.49 %` (`conformance/unify/RUNNING1_RESULTS.md`).
 **The matter excess and the unification of the forces land at the same energy, by two separate
 calculations.**

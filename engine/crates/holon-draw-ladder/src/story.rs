@@ -266,9 +266,9 @@ pub static SCENES: [StoryScene; 12] = [
         name: "why forces exist",
         built: false,
         sentences: &[
-            "Between reads, a thing has a hidden beat that nobody sees.",
-            "Each cell can set that beat its own way.",
-            "For neighbouring cells to agree, something must carry the beat between them.",
+            "Between reads, a thing has a hidden clock that nobody sees.",
+            "Each cell can set that clock its own way.",
+            "For neighbouring cells to agree, something must carry the setting between them.",
             "That something is called a handover.",
             "The handover is light.",
             "This is where electricity and magnetism come from.",
@@ -277,7 +277,7 @@ pub static SCENES: [StoryScene; 12] = [
         chips: &[Chip::OthersFirst],
         credit: "Weyl; Yang and Mills",
         control: None,
-        fine: &["The hidden beat is a local phase; the handover is the gauge field that keeps neighbouring phases in step. The step in electric charge follows."],
+        fine: &["The hidden clock is a local phase; the handover is the gauge field that keeps neighbouring phases in step. The step in electric charge follows."],
         home: (-17.5, -FLAT, 1.2),
     },
     StoryScene {

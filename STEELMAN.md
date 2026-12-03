@@ -10,7 +10,9 @@ it. Records are in `conformance/`; every number here is from a run staked before
 is read.**
 
 A frame is a travel and a read. A beat is three frames, each the same five sub-steps with the
-three directions of space turned one place, so the beat treats the three directions alike. A
+three directions of space turned one place, so the beat treats the three directions alike. It
+is three phases, as in a three-phase line: a third of charge is one phase, a set with one of
+each colour is a balanced load, and antimatter is the phase sequence reversed. A
 thing carries a word of five bits: three say which of the beat's three steps come before its
 read, two say which beat. The sixteen words allowed by one parity are one generation of matter.
 
@@ -52,6 +54,9 @@ Each is an identity of the walk or a finite search, rerun by one example.
   when the upkeep stops it falls to half in 41 beats and to a hundredth in 340.
 - **Return.** A pattern on the walk can come back to itself only after 1, 2, 3, 4, 6, 8, 16 or
   32 frames.
+- **The speed limit.** Nothing on the walk is ever more than one cell per frame from where it
+  started, along any direction, and the limit is reached. Stated as a state machine and
+  model-checked with its planted break caught (`formal/tla/Frame.tla`).
 - **The join as arithmetic.** `N n* = sqrt(3/8 pi) (M_Pl/v)^4 / h`, and the unification scale against
   the partner threshold as a table.
 
@@ -87,16 +92,20 @@ walk's own is kept only by paying for it each beat.
 
 ## What would end the frame, each a run or a measurement
 
-- **The speed of light.** On the single frame an interacting electron is slower than light by
+- **The interacting electron's speed.** The limit itself is in Layer 2. On the single frame an interacting electron is slower than light by
   `1.99e-2` at one loop (`kappa = -6.56`). The beat of three frames makes the three directions
-  alike, which does not by itself restore the speed, and it has 36 nodes at five speeds. If the
-  read does not leave one speed, or the loop on this beat still slows the electron, the grid is
-  not the world's.
+  alike, which does not by itself restore the speed, and it has 36 nodes at five speeds. The read
+  model's turn is zero at one of them only, the node with one speed in all three directions; the
+  other 35 lose flavour coherence with a half-life of `142` beats (`NODES_READ1_RESULTS.md`). If
+  the turning law is not the walk's own, or the loop on this beat still slows the electron, the
+  grid is not the world's.
 - **A fractional charge in the open.** A free particle of one colour, or a charge off a third
   while space is measured alike in its directions, ends the reading of charge and colour.
 - **The neutrino.** The two neutral words are one moment of the walk, so the neutrino is its own
-  antiparticle. An inverted ordering, a sum above `62.1` meV, or a neutrino shown to differ from
-  its antiparticle ends the join.
+  antiparticle. An inverted ordering, a measured sum outside `60.6` to `62.1` meV, an upper
+  bound below `60.6` meV in two independent combinations of data, or a neutrino shown to differ
+  from its antiparticle ends the join. Of three published bounds one, `59.2` meV, is below the
+  range today and two, `64.2` and `65.4` meV, are above it.
 - **Dark energy that changes.** The frame has `w = -1`. An evolving `w` established in two
   independent combinations ends it.
 - **The first heat.** The heavy states must be made from a late start below the temperature a

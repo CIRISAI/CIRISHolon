@@ -1,0 +1,23 @@
+wall-time estimate: about 10 s on one core, under 100 MB (K = 261)
+=== E0 (K = 60, p = 0.5): c_max 0.35335 (banked 0.35335), kappa@max 0.0946 (banked 0.0946)  (holds)
+=== E0 (K = 261): Tr0 walk 6.962608e-4, quadrature 6.924868e-4, relative difference 5.45e-3  (FAILS)
+=== formula: c_max(261, 0.5) = 0.37500, c_max(261, 0.3) = 0.37500 (same at this order), kappa@max(p = 0.5) = 0.0680; |F - 3/8| = 4.29e-6
+=== walk, 121-point grid, ladder 16..512, parabolic refinement
+    p  kappa@max      c_max    formula    F - c_max   interior     order    c_err/c
+  0.5     0.0694    0.37523    0.37500     -0.00022       true    1.0001    1.42e-4
+  0.3     0.0831    0.37526    0.37500     -0.00026       true    1.0001    1.48e-4
+H1: p = 0.5, c_max 0.37523 in [0.37450, 0.37510]  (FAILS)
+H2: p = 0.3, F - c_max = -0.00026 in [-0.0001, +0.0015]  (FAILS)
+H3: c_max(0.5) - c_max(0.3) = -0.00003 in [0, 0.0009)  (FAILS)
+H4: kappa@max walk 0.0694 against formula 0.0680, relative difference 0.020 (<= 0.06), interior p = 0.5: true, p = 0.3: true  (holds)
+H5: order 1.0001 (p = 0.5), 1.0001 (p = 0.3), each within 0.002 of 1; c_err/c 1.42e-4, 1.48e-4 (<= 1e-4)  (FAILS)
+H6: c_max(K) - c_max(60) = 0.02188 in [0.0210, 0.0220]  (holds)
+H7: power-in-K fit gives 0.3630; |c_max - fit| = 0.01222 (> 0.008)  (holds)
+=== plants
+P1 (delta = 0, same order in both sectors): worst |net|/|total| = 0e0  (pass)
+P2 (sign of delta reversed, kappa 0.0694, n = 256): D = +1.465921e-3, D' = -1.465921e-3, D + D' = 0e0, D > 0: true  (pass)
+P3 (plateau removed): formula 0.41263, walk 0.37523, miss 0.03740 (> 0.01)  (pass)
+P4 (weight 2 kappa): c_max 0.37500429 against 0.37500429, difference 1.1102230246251565e-16 (<= 1e-6)  (pass)
+=== branch
+B1: instrument fault (E0, P1 or P2 failed); nothing else is read
+H1: FAILS

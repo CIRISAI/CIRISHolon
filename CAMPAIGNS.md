@@ -52,6 +52,16 @@ The sources are opened in
   three-bit tier's pins unchanged with the new bits off; then the referee, the pins, the gate and the plants.
   Ends it: a kernel run in which the sixteen words do not carry one generation's charges. Records so far:
   `conformance/omega/FRAME_SIXTEEN1_RESULTS.md` (the one-direction walk); the three-bit tier is campaign 101.
+- **108. The vacuum of a three-frame beat.** LORENTZ-3 ran the one-loop electron on the cycled beat with the photon
+  on the frame clock. Its integral layer is certified (three equal frames return the single frame's electron, the
+  gap halving with the regulator), and on the cycled beat the run gives no reading: the electron at rest trades one
+  whole beat of quasi-energy with a photon at momenta of order one per cell, the channel the stake named, and the
+  self-energy at rest does not fall to zero on the shell (`0.878` to `1.695` where the single frame's falls from
+  `0.029` to `0.004`). The three frames have one spectrum and different eigenvectors, so no state is every frame's
+  lower band. Deliverable: the pairing of electron vacuum and photon clock on the cycled beat for which the
+  channel's weight cancels as it does on equal frames, staked first with the equal-frames certificate as its gate;
+  then the electron's speed read on it. Ends it: a proof that no such pairing exists on a beat whose frames do not
+  commute. Records so far: `conformance/unify/LORENTZ3_AMEND3.md`.
 
 ### The frame, the beat and the word
 

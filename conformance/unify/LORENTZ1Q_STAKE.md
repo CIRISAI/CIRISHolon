@@ -237,3 +237,49 @@ missed at its first assembly (`4420 ns` against `1000 ns`) and stays open on L1'
 This run is made by the referee (`holon-kernel-ref`, example `l1piece`), which LG1 holds to the kernel's
 bits. LG5 concerns the WebAssembly kernel's speed and is not a gate of this run. The sentence of section
 1 is read as: the run does not start until LG1, LG2, LG3, LG4 and LG7 are green.
+
+## Amendment 4 (2026-12-03, made after the S1 pieces and the uniform grid were computed and seen)
+
+This amendment is made with data in hand, and says so. Every S1 piece at `k = 0 .. 9` on both arms, every
+test function at S1 and S2, the uniform grid of Amendment 2 and one S2 piece (`A` of arm C at `k = 9`) were
+computed before it. No S2 value of a `B_j` exists. A first look at the S1 values was taken and agrees
+with `LORENTZ1R_PREDICTION.md`. What follows changes how the second setting is made. It does not change
+a window, a bar of section 4, the tool, or the form of `N`.
+
+**Why.** S2 cannot be computed for `B_j`. Its tolerance on the piece, `3e-7`, is `3e-7 v_j` on the integral,
+and `v_j` is about `0.8 mu`. Below a tolerance that falls with `mu`, the acceptance test's own difference of
+two rule sums is rounding noise on some boxes, those boxes are cut to the depth cap, and the count of
+boxes leaves its curve. Measured off the staked regulators, `B_0` of arm C at `mu = 0.0022`,
+`rmin = 1e-8 mu`: tolerance `3e-6, 1.5e-6, 1e-6, 6e-7, 4e-7` gives `1.27, 1.51, 1.73, 2.10, 2.53` million boxes
+and values that move by `7.5e-11` in all; tolerance `3e-7` does not finish in fifteen minutes at
+`rmin = 1e-8 mu`, `1e-9 mu` or `1e-10 mu`. At the staked `k = 9`, S2's `B_0` of arm C ran 142 minutes on 14
+threads without finishing and was stopped. The inner cutoff is not the cause: at tolerance `3e-6`,
+`rmin = 1e-10 mu` finishes (`1.33` million boxes) and differs from `rmin = 1e-8 mu` by `7e-11`.
+
+**A6. The second setting is two, each of which S2 held one half of.**
+- **R, the inner cutoff.** Tolerance `3e-6` on the piece, `rmin = 1e-10 mu`, `mind = 1`, every piece at
+  `k = 5 .. 9` on both arms.
+- **G, the method.** The uniform grid `l1gpu` of Amendment 2 at `rmin = 1e-8 mu`, which has no acceptance
+  rule and so no tolerance. Every piece at `k = 5 .. 9` on both arms is taken at its resolved depth:
+  resolved at `D` when `D - 1` and `D` differ by at most `2.5e-7` on the piece, `D` from 3 to 5. The depths
+  already run stand; at `k = 6, 7, 8` the depth below the one run is added, and a deeper one where that
+  does not resolve.
+
+**A7. The reading uses S1.** `x_j = x_j(Wb)` at S1. In `N_x` the term `|x_j(S1) - x_j(S2)|` is replaced by
+`max( |x_j(S1) - x_j(R)|, |x_j(S1) - x_j(G)| )`, each from the tool's `alt:`. `L_j(Wa)`, `L_j(Wb)` and `R_j`
+are S1's.
+
+**A8. Gates.** QG1 is: every piece at `k = 5 .. 9` agrees between S1 and R to `1e-6`. QG1b is: every piece
+at `k = 5 .. 9` is resolved on the grid at `D <= 5`, and its resolved value agrees with S1 to `1e-6`. A piece
+not resolved at `D = 5` makes its arm Q1, "the grid is not resolved". The lane's own gates of Amendment 2
+stand. A4 of Amendment 2 stands with S1 and R in the place of S1 and S2. QG0b at S2 stands as made (forty
+of forty within `1e-6`, the test functions' tolerance is not divided by `v_j`).
+
+**Plant QP5** stands as Amendment 2 wrote it, against S1.
+
+**What is lost.** No adaptive run tighter than S1 exists at these regulators, so S1's tolerance is tested
+by the grid alone. The grid is the stronger test of the two, since it shares no acceptance rule with S1;
+it shares the tiling, the map and the rule, as Amendment 2's reach paragraph says. The capped boxes of
+S1 rise with `k` on arm P (`B_0`: 48, 32, 168, 568, 1056 at `k = 5 .. 9`), which is the same rounding floor
+coming up toward S1's tolerance: `k = 9` is near the smallest regulator this integrator reaches in double
+precision at `3e-6`.

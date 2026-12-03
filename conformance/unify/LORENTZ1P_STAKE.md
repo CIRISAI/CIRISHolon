@@ -50,7 +50,7 @@ section 5 (tolerances `1e-5` and `3e-6`).
   allows `A` to grow by `1.4` over the range, LORENTZ1's growth being `1.127`).
 - **PG4 (the fit).** The four-term and three-term intercepts of each `delta_f,j` agree to `1e-3`.
 - **PG5 (capped boxes).** The boxes at the depth cap are reported at every piece; a piece with more than
-  `64` (eight times LORENTZ1's largest count, `8`... `16` per sign of `p`) fails.
+  `192` fails (eight images times LORENTZ1's largest stored count, `24`).
 
 ## 3. Plants
 

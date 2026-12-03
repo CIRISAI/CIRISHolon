@@ -1443,6 +1443,57 @@ pub fn integrate_with_balls_par_n<const N: usize>(f: &(dyn Fn([f64; 3]) -> [f64;
 }
 
 /// [`integrate_with_balls_par_n`] with the thread count of `LORENTZ3_THREADS` (default 16).
+/// `integrate_with_balls_par_n` over the box `[lo, hi]` (every ball must lie inside it).
+pub fn integrate_box_with_balls_par_n<const N: usize>(f: &(dyn Fn([f64; 3]) -> [f64; N] + Sync), centers: &[[f64; 3]], rs: f64, lo: [f64; 3], hi: [f64; 3], tol: f64, max_depth: u32, threads: usize) -> Cub<N> {
+    let g = |l: [f64; 3]| -> [f64; N] {
+        let mut fac = 1.0;
+        for c in centers {
+            fac -= psi_p(dist_p(l, *c), rs);
+        }
+        if fac == 0.0 {
+            return [0.0; N];
+        }
+        let mut v = f(l);
+        for n in 0..N {
+            v[n] *= fac;
+        }
+        v
+    };
+    let mut out = cubature_box_par(&g, lo, hi, tol, max_depth, threads);
+    let (xr, wr) = gauss_legendre(24);
+    let (xt, wt) = gauss_legendre(20);
+    let nph = 40;
+    let nr = xr.len();
+    let parts = par_map(centers.len() * nr, threads, |ti| {
+        let c = centers[ti / nr];
+        let ir = ti % nr;
+        let mut acc = [0.0; N];
+        let r = rs * (xr[ir] + 1.0) / 2.0;
+        let wrr = wr[ir] * rs / 2.0 * r * r * psi_p(r, rs);
+        for it in 0..xt.len() {
+            let ct = xt[it];
+            let st = (1.0 - ct * ct).sqrt();
+            for ip in 0..nph {
+                let ph = 2.0 * PI * (ip as f64 + 0.5) / nph as f64;
+                let l = [c[0] + r * st * ph.cos(), c[1] + r * st * ph.sin(), c[2] + r * ct];
+                let v = f(l);
+                let w = wrr * wt[it] * 2.0 * PI / nph as f64;
+                for n in 0..N {
+                    acc[n] += w * v[n];
+                }
+            }
+        }
+        acc
+    });
+    for a in parts {
+        for n in 0..N {
+            out.value[n] += a[n];
+        }
+    }
+    out
+}
+
+/// [`integrate_with_balls_par_n`] with the thread count of `LORENTZ3_THREADS` (default 16).
 pub fn integrate_with_balls_par<const N: usize>(f: &(dyn Fn([f64; 3]) -> [f64; N] + Sync), centers: &[[f64; 3]], rs: f64, tol: f64, max_depth: u32) -> Cub<N> {
     integrate_with_balls_par_n(f, centers, rs, tol, max_depth, lorentz3_threads())
 }
@@ -1512,10 +1563,14 @@ struct PointData {
 }
 
 fn point_data(list: &[Sub], p: [f64; 3], rho: f64, l: [f64; 3], mirror: bool, want_contact: bool) -> PointData {
+    point_data_w(list, p, photon_omega(rho, l), l, mirror, want_contact)
+}
+
+/// `point_data` with the photon phase `w` given by the caller (arm F passes `photon_omega`, LORENTZ-3B the beat-clock phase).
+fn point_data_w(list: &[Sub], p: [f64; 3], w: f64, l: [f64; 3], mirror: bool, want_contact: bool) -> PointData {
     let n = list.len();
     let bl = frame_blocks(list);
     let nb = bl.len();
-    let w = photon_omega(rho, l);
     let k = sub3(p, l);
     let xk: Vec<M2> = list.iter().map(|s| step(s, k[s.axis], 0)).collect();
     let xp: Vec<M2> = list.iter().map(|s| step(s, p[s.axis], 0)).collect();
@@ -1715,4 +1770,150 @@ pub fn node_shift_comps_l_fast(list: &[Sub], mu: f64, rho: f64, o: &Opts, tol: f
 pub fn node_shift_l_fast(list: &[Sub], mu: f64, rho: f64, o: &Opts, tol: f64) -> [f64; 3] {
     let (c, _, _) = node_shift_comps_l_fast(list, mu, rho, o, tol);
     [c[0].re, c[1].re, c[2].re]
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// LORENTZ-3B (campaign 108): one photon field per beat. `LORENTZ3B_STAKE.md` section 1.
+// The list is one block; the photon phase per beat is `w_B(l) = 2 asin sqrt(1 - s(l)^2)`, `s = (1/2) tr U(l/2)`; the loop runs over the
+// photon's zone `[-2 pi, 2 pi]^3` with measure `d^3l/(4 pi)^3`.
+// ---------------------------------------------------------------------------------------------------------------------
+
+/// Switches of the 3B arm: the stake's arm is `ArmB::default()`.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct ArmB {
+    /// PB1: the photon phase `2 omega(l/2)` in `[0, 2 pi]`, not folded.
+    pub unfolded: bool,
+    /// PB2: the integral over a `2 pi` zone.
+    pub single_zone: bool,
+    /// PB3: contact dropped.
+    pub no_contact: bool,
+    /// PB4: closing swapped.
+    pub swap_closing: bool,
+}
+
+/// The list as one block (every frame label 0).
+pub fn whole_list(list: &[Sub]) -> Vec<Sub> {
+    list.iter().map(|s| Sub { axis: s.axis, alpha: s.alpha, frame: 0 }).collect()
+}
+
+/// The beat-clock photon phase per beat at `l` (folded into `[0, pi]`; `unfolded` gives `2 omega(l/2)`).
+pub fn photon_w_beat(list: &[Sub], l: [f64; 3], unfolded: bool) -> f64 {
+    let m = walk_matrix(list, [0.5 * l[0], 0.5 * l[1], 0.5 * l[2]]);
+    if unfolded {
+        return 2.0 * omega_of(m);
+    }
+    let (_, s) = vs_of(m);
+    2.0 * (1.0 - s * s).max(0.0).sqrt().min(1.0).asin()
+}
+
+/// Loop plus contact of the 3B arm at one `l`; `whole` must be a one-block list, `z` the fugacity per beat.
+pub fn sigma_point_b(whole: &[Sub], z: f64, p: [f64; 3], l: [f64; 3], arm: ArmB) -> M2 {
+    let w = photon_w_beat(whole, l, arm.unfolded);
+    let pd = point_data_w(whole, p, w, l, false, !arm.no_contact);
+    let o = PlantOpts { swap_closing: arm.swap_closing, ..PlantOpts::default() };
+    let lp = loop_from(&pd, z, Closing::Inside, &o);
+    if arm.no_contact { lp } else { lp.add(pd.contact) }
+}
+
+fn wrap_to(x: f64, lo: f64, period: f64) -> f64 {
+    lo + (x - lo).rem_euclid(period)
+}
+
+/// The box, the ball centres wrapped into it and the ball radius of the 3B integral at external momentum `p`, regulator scale `mu`.
+/// Centres: `l = 2 k_n` (photon soft points) and `l = p - k_n + 2 pi m` (electron nodes), `k_n` the list's nodes, all modulo the zone.
+/// The box is the zone shifted by a fixed generic offset so that no ball meets a face. Radius `0.45 min(mu, |p|, nearest pair)`.
+pub fn armb_geometry(whole: &[Sub], p: [f64; 3], mu: f64, single_zone: bool) -> ([f64; 3], [f64; 3], Vec<[f64; 3]>, f64) {
+    let period = if single_zone { 2.0 * PI } else { 4.0 * PI };
+    let off = [0.3719, 0.5303, 0.7107];
+    let lo = [off[0] - period / 2.0, off[1] - period / 2.0, off[2] - period / 2.0];
+    let hi = [lo[0] + period, lo[1] + period, lo[2] + period];
+    let nodes = node_list(whole);
+    let mut raw: Vec<[f64; 3]> = Vec::new();
+    for k in &nodes {
+        raw.push([2.0 * k[0], 2.0 * k[1], 2.0 * k[2]]);
+        for m in 0..8 {
+            let sh = [(m & 1) as f64 * 2.0 * PI, ((m >> 1) & 1) as f64 * 2.0 * PI, ((m >> 2) & 1) as f64 * 2.0 * PI];
+            raw.push([p[0] - k[0] + sh[0], p[1] - k[1] + sh[1], p[2] - k[2] + sh[2]]);
+        }
+    }
+    let mut cs: Vec<[f64; 3]> = Vec::new();
+    for c in raw {
+        let w = [wrap_to(c[0], lo[0], period), wrap_to(c[1], lo[1], period), wrap_to(c[2], lo[2], period)];
+        if !cs.iter().any(|d| dist_p(*d, w) < 1e-6) {
+            cs.push(w);
+        }
+    }
+    let pn = (p[0] * p[0] + p[1] * p[1] + p[2] * p[2]).sqrt();
+    let mut dmin = if pn > 0.0 { pn.min(mu) } else { mu };
+    for i in 0..cs.len() {
+        for j in 0..i {
+            let mut d2 = 0.0;
+            for a in 0..3 {
+                let mut d = (cs[i][a] - cs[j][a]).abs();
+                d = d.min(period - d);
+                d2 += d * d;
+            }
+            dmin = dmin.min(d2.sqrt());
+        }
+    }
+    let rs = 0.45 * dmin;
+    for c in &cs {
+        for a in 0..3 {
+            assert!(c[a] - lo[a] > rs && hi[a] - c[a] > rs, "a ball meets a face of the box");
+        }
+    }
+    (lo, hi, cs, rs)
+}
+
+/// `Sigma(z, p)` of the 3B arm (the four half-traces), `whole` a one-block list.
+pub fn sigma_b(whole: &[Sub], z: f64, p: [f64; 3], mu: f64, tol: f64, arm: ArmB) -> SigmaVal {
+    let (lo, hi, cs, rs) = armb_geometry(whole, p, mu, arm.single_zone);
+    let f = |l: [f64; 3]| {
+        let c = half_tr_l(sigma_point_b(whole, z, p, l, arm));
+        [c[0].re, c[0].im, c[1].re, c[1].im, c[2].re, c[2].im, c[3].re, c[3].im]
+    };
+    let vol = (hi[0] - lo[0]).powi(3);
+    let c = integrate_box_with_balls_par_n(&f, &cs, rs, lo, hi, tol * vol, 20, lorentz3_threads());
+    let v = c.value;
+    let s = 1.0 / vol;
+    SigmaVal {
+        comps: [C::new(v[0] * s, v[1] * s), C::new(v[2] * s, v[3] * s), C::new(v[4] * s, v[5] * s), C::new(v[6] * s, v[7] * s)],
+        boxes: c.boxes,
+        capped: c.capped,
+    }
+}
+
+/// `(1/2) tr [Sigma(z, 0) - Sigma(1, 0)]` of the 3B arm in one integral (the contact cancels), and `(1/2) tr Sigma(1, 0)`'s loop part.
+pub fn sig_diff_b(whole: &[Sub], z: f64, mu: f64, tol: f64, arm: ArmB) -> PieceVal {
+    let (lo, hi, cs, rs) = armb_geometry(whole, [0.0; 3], mu, arm.single_zone);
+    let o = PlantOpts { swap_closing: arm.swap_closing, ..PlantOpts::default() };
+    let f = |l: [f64; 3]| {
+        let w = photon_w_beat(whole, l, arm.unfolded);
+        let pd = point_data_w(whole, [0.0; 3], w, l, false, false);
+        let d = loop_from(&pd, z, Closing::Inside, &o).sub(loop_from(&pd, 1.0, Closing::Inside, &o));
+        let c = d.tr() * C::new(0.5, 0.0);
+        [c.re, c.im]
+    };
+    let vol = (hi[0] - lo[0]).powi(3);
+    let c = integrate_box_with_balls_par_n(&f, &cs, rs, lo, hi, tol * vol, 20, lorentz3_threads());
+    PieceVal { re: c.value[0] / vol, im: c.value[1] / vol, boxes: c.boxes, capped: c.capped }
+}
+
+/// `A(mu)` of the 3B arm; `nf` is the number of frames in the beat (`Z = exp(-nf mu)`).
+pub fn big_a_b(whole: &[Sub], nf: usize, mu: f64, tol: f64, arm: ArmB) -> PieceVal {
+    let z = (-(nf as f64) * mu).exp();
+    let d = sig_diff_b(whole, z, mu, tol, arm);
+    PieceVal { re: -d.re / (z - 1.0), im: -d.im / (z - 1.0), boxes: d.boxes, capped: d.capped }
+}
+
+/// `B_j(mu)` of the 3B arm.
+pub fn big_b_b(whole: &[Sub], nf: usize, j: usize, mu: f64, tol: f64, arm: ArmB) -> PieceVal {
+    let z = (-(nf as f64) * 0.6 * mu).exp();
+    let mut p = [0.0; 3];
+    p[j] = 0.8 * mu;
+    let sp = sigma_b(whole, z, p, mu, tol, arm);
+    let sm = sigma_b(whole, z, neg3(p), mu, tol, arm);
+    let (v, _) = vs_of(walk_matrix(whole, p));
+    let b = C::I * (sp.comps[1 + j] - sm.comps[1 + j]) * C::new(0.5 / v[j], 0.0);
+    PieceVal { re: b.re, im: b.im, boxes: sp.boxes + sm.boxes, capped: sp.capped + sm.capped }
 }

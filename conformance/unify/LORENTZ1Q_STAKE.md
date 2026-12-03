@@ -50,7 +50,7 @@ enters no fit.
 **Windows.** `Wa = {mu_5 .. mu_8}`, `Wb = {mu_6 .. mu_9}`. On a window the form `{1, mu, mu ln mu, mu^2}`
 is solved exactly on its four points and `x_j(W)` is its intercept. On a window the form
 `{1, ln mu, mu, mu ln mu}` is solved exactly and `L_j(W)` is its `ln mu` coefficient. The tool is
-`examples/lorentz1q.rs` (`WIN`, commit `f913e0f4`); it prints every term of `N` below.
+`examples/lorentz1q.rs` (`WIN`, commit `e3c9ef3a`); it prints every term of `N` below.
 
 **The reading and its floor.** `x_j = x_j(Wb)` at S2.
 `N_x = 3 max( |x_j(S1) - x_j(S2)|, |x_j(Wb) - x_j(Wa)| ) + |K| max( |L_j(Wb)|, L_res )`, with `K = -9.465` the
@@ -60,17 +60,22 @@ more. `N` of an arm is the largest `N_x` of its axes; `N` of a difference of arm
 `D_P = (1/3) sum_j x_j` on arm P, `D_C` on arm C.
 
 **Resolution.** On synthetic curves `c_0 + c_1 mu + c_2 mu ln mu + c_3 mu^2 + c_4 mu^2 ln mu + c_5 mu^3` with
-`c_1, c_2, c_3` the permutations of LORENTZ-1P's fitted `-0.35, -0.19, 0.60`, the rule below returns "runs"
-on none of 486 curves with no logarithm, for `|c_4|, |c_5| <= 5` and for `<= 20`. With a logarithm added it
-returns "runs" on all 486 at `3e-4` for `|c_4|, |c_5| <= 5`, and on all 486 at `1e-3` for `<= 20` (216 of 486
-at `3e-4`). The resolution is therefore `3e-4` where the curve's higher terms are of the size LORENTZ-1P
-fitted, and `1e-3` where they are four times larger. These curves are of the form assumed, not the run's
-own. A logarithm below the resolution is not excluded by a number; `N` carries it.
+`c_1, c_2, c_3` the permutations of LORENTZ-1P's fitted `-0.35, -0.19, 0.60`: no curve without a logarithm
+is flagged by the first two conditions of QR below, of 486 with `|c_4|, |c_5| <= 5` and 486 with `<= 20`.
+With a logarithm added, the first two conditions flag all 486 at `3e-4` (`|c_4|, |c_5| <= 5`) and all 486 at
+`1e-3` (`<= 20`). Of the flagged, 324 of 486 have `R >= 0.85` and are QR; 162 of 486 have `R < 0.85` and are
+read as numbers, and on every one of those the bias of the number is at most `0.76 N`. So a logarithm at
+the resolution is either called running or carried inside `N`. The resolution is `3e-4` where the curve's
+higher terms are of the size LORENTZ-1P fitted and `1e-3` where they are four times larger. These curves
+are of the form assumed, not the run's own.
 
-**The ratio.** `R_j = L_j(Wb) / L_j(Wa)` is reported on every axis. `R < 0.85`: a correction that decays as
-the regulator falls (`sqrt(mu)` gives `0.70`). `0.85 <= R <= 1.5`: log-like, which does not separate `ln mu`
-from `ln^2 mu`, `ln ln mu` or `mu^(-1/2)`. `1.5 < R <= 1.8`: undetermined. `R > 1.8`: a power (`1 / mu` gives
-`2.0`). The labels hold for `|c_4|, |c_5| <= 5`.
+**The ratio.** `R_j = L_j(Wb) / L_j(Wa)` is reported on every flagged axis. `R < 0.85`: a correction that
+decays as the regulator falls (`sqrt(mu)` gives `0.70`). `0.85 <= R <= 1.5`: log-like, which does not
+separate `ln mu` from `ln^2 mu`, `ln ln mu` or `mu^(-1/2)`. `1.5 < R <= 1.8`: undetermined. `R > 1.8`: a power
+(`1 / mu` gives `2.0`). The bands separate a logarithm from `1 / mu` where `|L_j(Wb)| >= 1e-3` and
+`|c_4|, |c_5| <= 5`; below that `R` is reported and does not decide a kind. The bar `0.85` is kept where
+it is: at `0.7` a correction `0.3 sqrt(mu)`, which tends to a number, is called running on 90 of 150
+curves. A decaying axis makes `N` wide (for `0.3 sqrt(mu)`, `1.4e-2`, 17 % of `D`).
 
 ## 2. Gates
 
@@ -83,11 +88,13 @@ from `ln^2 mu`, `ln ln mu` or `mu^(-1/2)`. `1.5 < R <= 1.8`: undetermined. `R > 
 - **QG0b (the integrator against exact integrals, at every regulator of the run).** The same tiling, rule
   and settings integrate `f_1 = 1 / (sum_i sin^2 l_i + m^2)` and `f_2 = (sum_i sin^2 l_i + m^2)^(-3/2)` (L1's
   modes 2 and 3), which have a peak of width `m` at each of the eight points of `{0, pi}^3`, at
-  `m = mu_k`, `k = 0 .. 9`, at S1 and at S2. Exact: `I_1 = int_0^inf e^(-m^2 t) [e^(-t/2) I_0(t/2)]^3 dt` and
+  `m = mu_k`, `k = 0 .. 9`, at S1 and at S2. Both are means over `[-pi, pi)^3` (the integral divided by `(2 pi)^3`). Exact: `I_1 = int_0^inf e^(-m^2 t) [e^(-t/2) I_0(t/2)]^3 dt` and
   `I_2 = (2 / sqrt(pi)) int_0^inf sqrt(t) e^(-m^2 t) [e^(-t/2) I_0(t/2)]^3 dt`. Every one of the forty values
   is within `1e-6` of the exact one. `I_2` grows as `(4 / pi^2) ln(1 / m)`: an error in each slab would be a
   wrong slope, which is the false logarithm this run could otherwise read. With the forty within `1e-6`
-  the slope is right to `2.6e-5`.
+  the slope of `I_2` is right to `2.6e-5` in the worst case and to `1.3e-7` for an error in proportion to
+  the number of slabs. Where a value fails at S1 and passes at S2, the gate is read at S2 and the S1
+  failure is reported.
 - **QG1 (convergence).** Every piece at `k = 5 .. 9` agrees between S1 and S2 to `1e-6`. A piece error of
   `eps` moves `x_j(Wb)` by at most `15 eps` and `L_j(Wb)` by at most `26 eps` (the row sums of the two
   solves), so `1e-6` is `1.5e-5` in `x` and `2.6e-5` in `L`, a quarter of the bar `1e-4` below.
@@ -105,8 +112,8 @@ Capped boxes are reported at every piece and are not a gate: QG1 measures the er
   `0.08 - 0.35 mu - 0.19 mu ln mu + 0.6 mu^2` on `k = 0 .. 9` with `5e-4 ln mu` added. Must return QR, kind
   log-like, `L` within `1e-5` of `5e-4`, `R` within `0.02` of `1`. `log:-5e-4` the same with the sign reversed.
 - **QP3 a planted power.** `lorentz1q WIN syn pow:1e-6`. Must return QR, kind power, `R` within `0.02` of `2`.
-- **QP4 a planted error in each slab.** In QG0b, `1e-5` times the number of slabs between `m` and `1`
-  (`ln(1 / m)`) added to the computed `I_2`. Convicts QG0b.
+- **QP4 a planted error in each slab.** In QG0b, `2e-7 ln(1 / m)` added to the computed `I_2` (`3.2e-7` at
+  `k = 0`, `1.6e-6` at `k = 9`). Convicts QG0b at `k >= 6`. The same with `1e-7 ln(1 / m)` must not convict.
 - **Control.** `lorentz1q WIN syn` must return a number within `1e-6` of `0.08` with a logarithm term of
   `2.84e-3`.
 
@@ -117,7 +124,9 @@ Capped boxes are reported at every piece and are not a gate: QG1 measures the er
   `|L_j(Wb)| >= 1e-4 + |L_j(Wa) - L_j(Wb)|` and `R_j >= 0.85`. The arm has no regulator-free speed shift to
   this run's reach. On each such axis the kind of section 1 and `L_j(Wb)` are reported. The axes that run
   and those that do not are both listed. An axis that meets the first two conditions with `R_j < 0.85` is
-  decaying: it is read as a number below and the decay is stated. An axis whose `L_j(Wa)` and `L_j(Wb)`
+  decaying: it is read as a number below and the decay is stated. A logarithm whose `R` falls below `0.85`
+  is read as a number; `N` carries it. An arm that runs on some axes and reads numbers on others is QR,
+  and the numbers are reported. An axis whose `L_j(Wa)` and `L_j(Wb)`
   differ in sign is read as a number.
 - **Q1b no reading.** Not QR, and `|x_j(Wb) - x_j(Wa)| > 1e-3` on one or more axes.
 - **Q4 consistent with zero.** `|D| <= N`.

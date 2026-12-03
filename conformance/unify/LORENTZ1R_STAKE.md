@@ -1,91 +1,111 @@
-# LORENTZ-1R: the logarithm of the single frame's one-loop electron, derived at the origin
+# LORENTZ-1R: the logarithm in the electron's one-loop speed is a law of the vertex, image by image
 
-Stake, draft 1, 2026-12-03. Written while LORENTZ-1Q's controls are running; it uses no value of that
-run. `LORENTZ1R_PREDICTION.md` (commit `42abb765`) holds a table from a scratch calculation in 45-digit
-arithmetic. This campaign puts the calculation in the engine by a different method and says why the
-table is what it is.
+Stake, draft 3, 2026-12-03. It replaces drafts 1 and 2, whose method (series arithmetic) is dropped after
+review: the instrument's own points do the work in double precision. It uses no value of LORENTZ-1Q.
 
-## 1. What is computed
+## 0. What has been seen, and what has not
 
-The integrand is `SPEC_L1.md` section 2 at `z = 1`, `p = 0`, with the photon's `1 - q` taken as
-`prod_a cos^2(l_a / 2)`. The densities are those of the prediction:
-- `a(l) = d/dz (1/2) tr L(z)` at `z = 1`, `p = 0`, with `L` the loop without the contact term (the piece
-  `A` is `-(1 / (z - 1))` times the integral of `L(z) - L(1)`, whose `ln mu` coefficient is `+G_A`);
-- `b_j(l) = i d/dp_j c_j(S) / (dv_j / dp_j)` at `z = 1`, `p = 0`, with `S` the loop plus the contact term,
-  `c_j` its `sigma_j` half trace and `v_j` the `sigma_j` component of the free step.
+Seen before this stake, by the exploration probes of commit `ab148a65` and a 45-digit scratch calculation
+(`LORENTZ1R_PREDICTION.md`):
+- the single frame's table of `ln mu` coefficients of `A`, `B_j` at the origin on its four images;
+- beat P's table: `A = -2`, `B_j = -2` on the unshifted image and `A = 2/3`, `B_j = -10/9` on each of the seven
+  shifted images, on every axis;
+- the order-`s^0` vertex sums of both lists on every image;
+- `A` alone on three equal frames (`triple_list`).
 
-Around a point `c` of `{0, pi}^3`, on the image shifted by `2 pi e` (`e` in `{0, 1}^2` on axes 0 and 1),
-write `l = c + 2 pi e + s n` with `n` a unit vector. Each density is a Laurent series in `s`. **The method
-is exact series arithmetic:** every quantity of the integrand is carried as a truncated Laurent series
-in `s` whose coefficients are complex numbers with first derivatives in `z` and in `p_0, p_1, p_2`
-attached (dual numbers). Sines and cosines of `alpha (c_a + 2 pi e_a) + alpha s n_a` are expanded about
-their constant angle, so the shift enters exactly. No finite difference is taken and no small `s` is
-evaluated. The coefficient of `s^-3` of `a` and of `b_j` is `g_A(n)` and `g_B,j(n)`, and
+Not computed by anyone before this stake: any vertex sum or coefficient of `control_list`,
+`beat_rev_list`, `broken_reversal_list`, the single frames `F(1,2,0)` and `F(2,0,1)`, the two-frame list
+`F(1,2,0) F(0,1,2)`, or `B_j` of `triple_list`. These are the blind lists.
 
-`G = (1 / (8 pi^3)) int g(n) dOmega`
+## 1. Definitions
 
-is the coefficient of `ln mu` of the piece from that point and image (with the sign of the prediction:
-`A` carries `+G_A`, `B_j` carries `-G_B,j`). The sphere is integrated by Gauss-Legendre in `cos theta`
-times the trapezoid rule in `phi`.
+A list is a sequence of sub-steps (`lorentz3::Sub`) made of whole frames; `N` is its number of frames. An
+image `e` in `{0, 1}^3` is the photon momentum `l + 2 pi e`. Everything is the instrument's
+(`lorentz3.rs`): the loop, the contact term, the photon on the frame clock with `rho = 1`, the Feynman
+assignment, closing inside.
 
-The tool is `engine/crates/holon-unify/examples/lorentz1r.rs` with the series arithmetic in the crate
-(`src/jet.rs`), so that the next loop on the beat can use it.
+- **The vertex strength.** At `l = s n` with `s = 1e-9`, `k = -(l + 2 pi e)`, the spatial vertex sum
+  `V_a = vertex_spatial_l(list, a, l + 2 pi e, k)`. Where `V_a = i N kappa_a sigma_a` to `1e-6` with `kappa_a`
+  real, `kappa_a` is the strength of axis `a` on that image. On the unshifted image `kappa_a = 1`, which is
+  the statement that the vertex is the derivative of the step. The scalar strength `tau` is defined the
+  same way from the sum over frames of `vertex_phi_frame`, `sum_m = -i N tau`.
+- **The coefficients.** With `mu = 1e-7` and `mu << s << 1`, the densities are
+  `a = (1/2) tr [L(Z) - L(1)] / (Z - 1)` at `p = 0`, `Z = e^(-N mu)` (`sig_diff_point`), and
+  `b_j = Re[ i (c_j(p) - c_j(-p)) / (2 v_j) ]` at `Z = e^(-0.6 N mu)`, `p = 0.8 mu e_j`, with
+  `c_j = (1/2) tr(sigma_j S)`, `S` the loop plus the contact term (`sigma_total_l_opt`) and `v_j` the
+  `sigma_j` component of `walk_matrix(list, p)` (`vs_of`). These are the integrands of `A` and `B_j` of
+  LORENTZ-1 as `big_b_img_ls` and `sig_diff_img_ls` form them. The coefficient of `ln mu` in `A` is
+  `G_A = (1 / (8 pi^3)) int s^3 a dOmega` and in `B_j` it is `G_B,j = -(1 / (8 pi^3)) int s^3 b_j dOmega`, in
+  units of `1 / (16 pi^2)`, taken at `s = 4e-3, 2e-3, 1e-3` and extrapolated to `s = 0` by the quadratic
+  through the three. The sphere is Gauss-Legendre in `cos theta` (16 nodes) times 32 equal steps in
+  `phi` offset by `0.37` of a step. The imaginary parts are reported.
 
-## 2. Staked outcomes
+The tool is `engine/crates/holon-unify/examples/lorentz1r.rs`.
 
-- **R1 the table.** In units of `1 / (16 pi^2)`, at the origin, the coefficients are the whole numbers of
-  the prediction's table, each to `1e-9` of the unit: image none `A -2`, `B (-2, -2, -2)`; axis 0 `A -1`,
-  `B (-3, -1, -1)`; axis 1 `A -1`, `B (-1, -3, -1)`; both `A 0`, `B (-2, -2, 0)`. Met where all sixteen
-  agree; missed where one does not, and the entry is reported.
-- **R2 the seven points.** At each other point of `{0, pi}^3` and each image the `s^-3` coefficient of
-  every density integrates to zero within `1e-9` of the unit, and the lowest power of `s` present is
-  reported.
-- **R3 the reason.** Under a shift of `2 pi` on axis `a` the electron's step `U` is unchanged, since each
-  of the two half sub-steps of that axis changes sign. The vertex of each of those two sub-steps is
-  turned by a quarter turn into a multiple of the identity, the two multiples are opposite, and the
-  axis-`a` vertex sums `so[a]` and `si[a]` vanish at order `s^0`. Staked, each entry to `1e-12`: at order
-  `s^0`, `U = 1` on every image, and `so[a] = si[a]` is
+## 2. The staked law
 
-  | image | axis 0 | axis 1 | axis 2 |
-  |---|---|---|---|
-  | none | `i sigma_0` | `i sigma_1` | `i sigma_2` |
-  | axis 0 | `0` | `-i sigma_1` | `-i sigma_2` |
-  | axis 1 | `i sigma_0` | `0` | `-i sigma_2` |
-  | axes 0 and 1 | `0` | `0` | `i sigma_2` |
+On every image of every list on which `tau = 1` and all three `kappa_a` exist:
 
-  The sign of a surviving vertex enters the loop twice and drops out. At order `s^-3` the `z` derivative
-  of the loop's kernel is `1 / (8 s^3)` times the identity, so `d/dz (1/2) tr L = (1 - m) / (8 s^3)` with
-  `m` the number of surviving vertex axes: `m = 3, 2, 2, 1` gives `A = -2, -1, -1, 0`. On a shifted axis
-  the photon meets the electron's current only at the next order, while the step is the unshifted one:
-  the vertex is not the derivative of the step there, and the cancellation between `A` and `B_j` that the
-  unshifted image keeps is not protected.
-- **R4 the series against the integrand.** At 64 directions and `s = 1e-2, 1e-3`, `s^3` times the density
-  from the referee's point (`L1PIECE_PHASE=product`, with the derivatives in `z` and `p` taken by the
-  series, not by differences: the comparison is of `L` and `S` themselves, order by order) agrees with
-  the series summed to its last kept order to `1e-9` relative at `s = 1e-3`.
+`G_A = 1 - sum_a kappa_a^2`,  `G_B,j = G_A - 2 (1 - kappa_j^2)`,
 
-## 3. Gates
+so the coefficient of `ln mu` in the speed shift `delta_j = A - B_j` on that image is
 
-- **G1 the series arithmetic.** Product, quotient, square root, sine and cosine of series, each checked
-  against direct evaluation at `s = 1e-2` on random inputs to the truncation error; the dual parts
-  against the same functions of a second series.
-- **G2 truncation.** Every entry of R1 and R2 is unchanged to `1e-12` of the unit when two more orders of
-  `s` are kept.
-- **G3 the sphere.** Every entry unchanged to `1e-12` between `(n_theta, n_phi) = (24, 48)` and `(48, 96)`.
-- **G4 the scratch calculation.** The prediction's table is reproduced; this is R1 and is not a second
-  test.
+`G_delta,j = 2 (1 - kappa_j^2)`.
 
-## 4. Plants, each must change the named entry
+It is zero exactly where the vertex on axis `j` is the derivative of the step, and positive wherever
+the vertex is weaker. The law fits the two tables already seen (single frame: `kappa = 0` on a shifted
+half-step axis; beat P: `kappa = 1/3` in magnitude on every axis of every shifted image); that is how
+it was found and is not a test of it.
 
-- **P1** the contact term dropped: `B` of the unshifted image leaves `-2` on every axis.
-- **P2** the weight of one half sub-step of axis 0 set to `0.4` (and its partner `0.6`): R3's cancellation
-  fails and `A` on the axis-0 image leaves `-1`.
-- **P3** the photon's `q` without its products (`q = sum_a sin^2(l_a / 2)`): reported; the origin's table
-  must not change, since the products are of higher order there. A plant that must leave the result
-  alone.
+- **R1 the blind lists.** On each of the six blind lists and each of its eight images where the law
+  applies, `G_A` and the three `G_B,j` from section 1 agree with the law, computed from that image's own
+  `kappa`, to `2e-3` of the unit. Met where every entry agrees. Missed where one does not; the entry is
+  reported and the law is not cited.
+- **R2 the seen lists, as a check of the tool.** The single frame's sixteen entries and beat P's
+  thirty-two agree with the values of section 0 to `2e-3`. A failure is a fault of the tool: no reading.
+- **R3 scope.** The images where `tau != 1` or a vertex sum is not a multiple of `sigma_a` are listed with
+  their coefficients and are outside the law. If more than a quarter of the blind images fall outside,
+  the law is reported as not general and R1 is read on the rest only, with that stated.
+- **R4 the seven other points.** For the single frame and beat P, at each point of `{0, pi}^3` other than
+  the origin and each image, `|G_A|` and `|G_B,j|` at `s = 1e-3` are below `1e-2` and fall by a factor of
+  `1.8` or more from `s = 2e-3` to `s = 1e-3`: no logarithm comes from those points.
 
-## 5. What it decides
+## 3. What follows from the law, stated before the blind run
 
-It moves the prediction's table from a scratch calculation to the engine and gives the reason for the
-difference between the cuts. It marks nothing of LORENTZ-1Q. It does not decide which cut is the
-frame's; that follows from what the beat's own loop sums over, and is campaign 108's.
+Let a way of reading the photon give the image `e` the weight `w_e >= 0` (`w = 1` on the unshifted image).
+The coefficient of `ln mu` in `delta_j` is `sum_e w_e 2 (1 - kappa_j,e^2)`. No term is negative. The speed
+shift is free of the regulator if and only if `w_e = 0` on every image on which some `kappa_j` is not
+`+-1`: for the single frame and for beat P, on every shifted image. The periodic zone (`w_e = 1` on all)
+is excluded; on beat P it runs as `14/9` of the unit on every axis. The readings that satisfy it include
+the photon limited to its own cell zone (the centred cut), a cell photon interpolated linearly to the
+half-cell points (weight `prod_a cos^2(l_a / 4)` on the half-cell axes, which is of order `s^2` at an
+image), and a photon on the half-cell links. Which of them makes the electron's finite shift equal the
+photon's on the beat is the next campaign and is not decided here.
+
+## 4. Gates
+
+- **G1 the instrument.** The probe's points are the instrument's: `sig_diff_point` is LG2's own function
+  (`8.5e-14` against the kernel's referee) and `sigma_total_l_opt` is LORENTZ-3's integrand.
+- **G2 the extrapolation.** Every entry changes by less than `2e-4` of the unit between the quadratic
+  through three radii and the line through the two smallest.
+- **G3 the sphere.** Every entry of the single frame and beat P changes by less than `1e-6` with 24 nodes
+  and 48 steps.
+- **G4 the regulator.** Every entry of the single frame and beat P changes by less than `2e-4` at
+  `mu = 1e-8`.
+
+## 5. Plants
+
+- **P1 a sub-step's vertex dropped.** `vertex_spatial_l_opt` with the first half sub-step of axis 0
+  dropped changes `kappa_0` on the unshifted image of the single frame to `1/2`. The loop is not changed,
+  so the law must fail there by `2 (1 - 1/4) = 1.5` in `G_delta,0`: the comparison must be red.
+- **P2 the contact term dropped** (`PlantOpts::no_contact`): reported. It is of order `1 / s` and must leave
+  every coefficient unchanged to `2e-3`.
+- **P3 a wrong law.** `G_B,j = G_A - (1 - kappa_j^2)` in place of the law: must be red on the blind lists
+  wherever some `kappa_j` is not `+-1`.
+
+## 6. What it decides
+
+Whether the logarithm in the electron's speed is fixed, image by image, by how far the photon's vertex
+falls short of the derivative of the step. If R1 is met, section 3 stands as a consequence and the
+question of the speed of light on this frame is the finite comparison of the electron's shift with the
+photon's for the readings that give no weight to the shifted images. It marks nothing of LORENTZ-1Q.

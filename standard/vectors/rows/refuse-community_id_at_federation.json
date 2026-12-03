@@ -1,0 +1,17 @@
+{
+ "says": "The placement members of a holon:claim payload only; the ids are placeholders, not group references.",
+ "expect": [
+  "community_id"
+ ],
+ "row": {
+  "dimension": "holon:claim:v1",
+  "spec": "ciris/holon-decl/0",
+  "holon": "v.row",
+  "view": "reading",
+  "consumer": "reader",
+  "kind": "exact",
+  "score": 1000000,
+  "cohort_scope": "federation",
+  "community_id": "community:example"
+ }
+}

@@ -387,3 +387,86 @@ fn t15_aliased_surface() {
         }
     }
 }
+
+#[test]
+fn t16_fast_integrand_matches_slow() {
+    use holon_unify::lorentz::Closing;
+    let lists = [frame_list(), beat_list(), beat_rev_list(), control_list()];
+    let names = ["frame", "beat", "rev", "control"];
+    let plants = [Plant::None, Plant::NoContact, Plant::DropDn];
+    let (kk, qq) = (ks(), qs());
+    let mut worst = 0.0f64;
+    for i in 0..12 {
+        let list = &lists[i % 4];
+        let closing = if (i / 4) % 2 == 0 { Closing::Inside } else { Closing::Outside };
+        let plant = plants[i % 3];
+        let p = if i == 0 { [0.0; 3] } else { qq[i] };
+        let l = kk[i];
+        let nb = frame_blocks(list).len() as f64;
+        let z = (-nb * 0.1).exp();
+        let slow = sigma_total_l_opt(list, z, p, 1.0, closing, l, &plant.opts());
+        let fast = sigma_point_fast(list, z, p, 1.0, closing, l, plant);
+        let rel = mn(slow, fast) / mn(slow, M2::ZERO).max(1e-300);
+        println!("T16 point {i} list {} closing {:?} plant {} |slow| {:.4e} rel diff {:.3e}", names[i % 4], closing, plant.name(), mn(slow, M2::ZERO), rel);
+        worst = worst.max(rel);
+    }
+    println!("T16 max relative difference {worst:.3e}");
+    assert!(worst <= 1e-12);
+}
+
+#[test]
+fn t17_parallel_cubature_matches_sequential() {
+    let f = |l: [f64; 3]| -> [f64; 2] {
+        [(l[0] + 0.3).sin() * l[1].cos() + 1.0 + 0.1 * l[2] * l[2], (-(l[0] * l[0] + l[1] * l[1] + l[2] * l[2]) / 2.0).exp() + 0.2 * (l[0] * l[2]).cos()]
+    };
+    let centres = [[0.0, 0.0, 0.0], [1.0, 0.5, 0.0]];
+    let seq = lorentz::integrate_with_balls(&f, &centres, 0.4, 1e-4, 20);
+    let mut bits: Option<[u64; 2]> = None;
+    for th in [1usize, 4, 16] {
+        let par = integrate_with_balls_par_n(&f, &centres, 0.4, 1e-4, 20, th);
+        let rel: Vec<f64> = (0..2).map(|n| (par.value[n] - seq.value[n]).abs() / seq.value[n].abs().max(1e-300)).collect();
+        println!("T17 threads {th}: seq {:?} par {:?} rel {:?} boxes seq {} par {} capped seq {} par {}", seq.value, par.value, rel, seq.boxes, par.boxes, seq.capped, par.capped);
+        assert!(rel.iter().all(|&r| r <= 1e-13));
+        assert_eq!(seq.boxes, par.boxes);
+        assert_eq!(seq.capped, par.capped);
+        let b = [par.value[0].to_bits(), par.value[1].to_bits()];
+        match bits {
+            None => bits = Some(b),
+            Some(b0) => assert_eq!(b0, b, "parallel value must be bitwise identical across thread counts"),
+        }
+    }
+}
+
+#[test]
+#[ignore]
+fn t18_big_a_fast_frame_mu_0p2() {
+    let (re, im) = big_a_l_fast(&frame_list(), 0.2, 1.0, &lorentz::Opts::default(), 1e-5, Plant::None);
+    println!("T18 big_a_l_fast frame mu 0.2 tol 1e-5: {re:.13e} imag {im:.3e} (reference 0.1585553311486)");
+    assert!((re - 0.1585553311486).abs() < 1e-10);
+}
+
+/// Diagnostic (reported only): the integrand's trace along a fixed line in `l`, for the single frame, three equal frames and the beat,
+/// at two `mu`. A feature whose height grows as `mu` falls is a near-pole; the three-equal-frames list must show none the frame lacks.
+#[test]
+fn t19_line_scan_frame_triple_beat() {
+    let dir = [0.62, 0.55, 0.56];
+    for (name, list) in [("frame", frame_list()), ("triple", triple_list()), ("beat", beat_list())] {
+        let nf = (list.len() / 5) as f64;
+        for mu in [0.2, 0.05, 0.0125] {
+            let z = (-nf * mu).exp();
+            let (mut big, mut at, mut sum, mut im) = (0.0f64, 0.0, 0.0, 0.0f64);
+            let n = 4000;
+            for i in 1..n {
+                let t = 0.05 + (5.3 - 0.05) * i as f64 / n as f64;
+                let l = [dir[0] * t, dir[1] * t, dir[2] * t];
+                let m = sigma_point_fast(&list, z, [0.0; 3], 1.0, Closing::Inside, l, Plant::None);
+                let tr = m.m[0][0] + m.m[1][1];
+                let a = (tr.re * tr.re + tr.im * tr.im).sqrt();
+                sum += a;
+                if tr.im.abs() > im { im = tr.im.abs(); }
+                if a > big { big = a; at = t; }
+            }
+            println!("T19 {name:6} mu {mu:<7} max |tr| {big:.4e} at t = {at:.4}  mean |tr| {:.4e}  max |Im tr| {im:.3e}", sum / n as f64);
+        }
+    }
+}

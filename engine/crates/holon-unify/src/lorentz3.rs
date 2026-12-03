@@ -61,6 +61,16 @@ pub fn control_list() -> Vec<Sub> {
     v
 }
 
+/// Three EQUAL frames `F(1,2,3)` as one beat, labelled 0, 1, 2. A certificate: the loop on this list must give the single frame's
+/// answer, since the walk is the single frame's taken three at a time and the photon is on the frame clock.
+pub fn triple_list() -> Vec<Sub> {
+    let mut v = Vec::new();
+    for m in 0..3 {
+        push_frame([0, 1, 2], m, &mut v);
+    }
+    v
+}
+
 fn add3(a: [f64; 3], b: [f64; 3]) -> [f64; 3] {
     [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
 }
@@ -1194,4 +1204,461 @@ pub fn stake_fits(mus: &[f64], ys: &[f64]) -> (Vec<f64>, Vec<f64>, f64, f64, f64
         (f64::NAN, f64::NAN)
     };
     (c4, c3, lc, inv, icpt)
+}
+
+// =====================================================================================================================
+// The fast path: one pass of prefix and suffix products per photon momentum, and a threaded cubature.
+//
+// Cost per integrand point (n = 15 sub-steps, nb = 3 blocks). The slow path (`loop_impl` + `sigma_contact_l`) builds `sub_terms` twice
+// (2 x [n + n prefix/suffix + 2n vertex] = 120 products), `w_chain` twice (2 x [2n + n+1] = 92), `walk_matrix` and `band_l`, the nb^2 (1 + 3)
+// x 2 = 72 vertex-pair products, and for every same-axis slot pair of a block an n-factor product rebuilt from the sub-step matrices
+// (6 pairs x 15 = 90 products, each factor with its own cos/sin): about 390 2x2 products and ~200 cos/sin pairs, and the loop is
+// evaluated again from scratch for every fugacity. The fast path builds the four chains (prefix and suffix at k and at p: 60 products),
+// the 6 block-boundary scalar vertices (6), the 60 vertex terms (60, two each), the 72 pair products (72) and the 6 contact pairs
+// (about 4 each: 24): about 220 products and 6 cos/sin pairs per sub-step, with the vertex data shared by every fugacity (the A piece
+// evaluates the loop at Z and at 1 from one point record).
+// =====================================================================================================================
+
+use crate::lorentz::Cub;
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+/// Worker threads: env `LORENTZ3_THREADS`, default 16.
+pub fn lorentz3_threads() -> usize {
+    std::env::var("LORENTZ3_THREADS").ok().and_then(|v| v.parse::<usize>().ok()).filter(|&t| t >= 1).unwrap_or(16)
+}
+
+/// `[f(0), ..., f(n-1)]` in index order, the items handed out to `threads` workers by an atomic counter. The output order is the index
+/// order whatever the timing, so anything summed from it in order is independent of the thread count.
+fn par_map<R: Send, F: Fn(usize) -> R + Sync>(n: usize, threads: usize, f: F) -> Vec<R> {
+    let t = threads.max(1).min(n.max(1));
+    if t <= 1 {
+        return (0..n).map(&f).collect();
+    }
+    let next = AtomicUsize::new(0);
+    let mut out: Vec<Option<R>> = (0..n).map(|_| None).collect();
+    std::thread::scope(|sc| {
+        let hs: Vec<_> = (0..t)
+            .map(|_| {
+                sc.spawn(|| {
+                    let mut v = Vec::new();
+                    loop {
+                        let i = next.fetch_add(1, Ordering::Relaxed);
+                        if i >= n {
+                            break;
+                        }
+                        v.push((i, f(i)));
+                    }
+                    v
+                })
+            })
+            .collect();
+        for h in hs {
+            for (i, r) in h.join().unwrap() {
+                out[i] = Some(r);
+            }
+        }
+    });
+    out.into_iter().map(|x| x.unwrap()).collect()
+}
+
+// Copies of the private constants and helpers of `lorentz.rs` (same values, same operation order, so every box's rule value and
+// acceptance decision is bit-identical to the sequential routine's).
+const GXP: [f64; 4] = [-0.8611363115940526, -0.3399810435848563, 0.3399810435848563, 0.8611363115940526];
+const GWP: [f64; 4] = [0.3478548451374538, 0.6521451548625461, 0.6521451548625461, 0.3478548451374538];
+
+fn rule_p<const N: usize>(f: &(dyn Fn([f64; 3]) -> [f64; N] + Sync), c: [f64; 3], h: [f64; 3]) -> [f64; N] {
+    let mut r = [0.0; N];
+    for i in 0..4 {
+        for j in 0..4 {
+            for k in 0..4 {
+                let w = GWP[i] * GWP[j] * GWP[k] * h[0] * h[1] * h[2];
+                let v = f([c[0] + h[0] * GXP[i], c[1] + h[1] * GXP[j], c[2] + h[2] * GXP[k]]);
+                for n in 0..N {
+                    r[n] += w * v[n];
+                }
+            }
+        }
+    }
+    r
+}
+
+fn bump_p(t: f64) -> f64 {
+    if t <= 0.0 {
+        1.0
+    } else if t >= 1.0 {
+        0.0
+    } else {
+        let a = (-1.0 / t).exp();
+        let b = (-1.0 / (1.0 - t)).exp();
+        b / (a + b)
+    }
+}
+
+fn psi_p(r: f64, rs: f64) -> f64 {
+    bump_p((r - rs / 2.0) / (rs / 2.0))
+}
+
+fn dist_p(a: [f64; 3], b: [f64; 3]) -> f64 {
+    ((a[0] - b[0]).powi(2) + (a[1] - b[1]).powi(2) + (a[2] - b[2]).powi(2)).sqrt()
+}
+
+type Nd<const N: usize> = ([f64; 3], [f64; 3], [f64; N], u32);
+
+/// One expansion of `cubature_box`'s loop body: the eight children of `node`, their rule sum, whether `node` is accepted (and then the
+/// sum is its value) and whether it is accepted capped.
+fn expand_p<const N: usize>(f: &(dyn Fn([f64; 3]) -> [f64; N] + Sync), node: &Nd<N>, h0: [f64; 3], tol: f64, max_depth: u32) -> (Vec<Nd<N>>, [f64; N], bool, bool) {
+    let (c, h, val, d) = *node;
+    let hc = [h[0] / 2.0, h[1] / 2.0, h[2] / 2.0];
+    let mut kids: Vec<Nd<N>> = Vec::with_capacity(8);
+    let mut sum = [0.0; N];
+    for sx in [-1.0, 1.0] {
+        for sy in [-1.0, 1.0] {
+            for sz in [-1.0, 1.0] {
+                let cc = [c[0] + sx * hc[0], c[1] + sy * hc[1], c[2] + sz * hc[2]];
+                let v = rule_p(f, cc, hc);
+                for n in 0..N {
+                    sum[n] += v[n];
+                }
+                kids.push((cc, hc, v, d + 1));
+            }
+        }
+    }
+    let err = (0..N).map(|n| (sum[n] - val[n]).abs()).fold(0.0, f64::max);
+    let share = (h[0] * h[1] * h[2]) / (h0[0] * h0[1] * h0[2]);
+    let accept = (err <= tol * share && d + 1 >= 3) || d + 1 >= max_depth;
+    let capped = accept && err > tol * share;
+    (kids, sum, accept, capped)
+}
+
+/// The sequential depth-first loop of `cubature_box`, started from one node (its own box count excludes the root's rule).
+fn dfs_p<const N: usize>(f: &(dyn Fn([f64; 3]) -> [f64; N] + Sync), node: Nd<N>, h0: [f64; 3], tol: f64, max_depth: u32) -> Cub<N> {
+    let mut out = Cub { value: [0.0; N], boxes: 0, capped: 0 };
+    let mut stack = vec![node];
+    while let Some(nd) = stack.pop() {
+        let (kids, sum, accept, capped) = expand_p(f, &nd, h0, tol, max_depth);
+        out.boxes += 8;
+        if accept {
+            if capped {
+                out.capped += 1;
+            }
+            for n in 0..N {
+                out.value[n] += sum[n];
+            }
+        } else {
+            stack.extend(kids);
+        }
+    }
+    out
+}
+
+/// `cubature_box` with the first three levels of its own bisection done breadth-first, every level's expansions on worker threads
+/// (the acceptance test run at each node before descending, exactly as the sequential loop would), then each surviving depth-3 box
+/// run depth-first on a worker. The set of accepted boxes, `boxes` and `capped` are identical to the sequential routine's. The value
+/// sums the accepted-box values in a FIXED order (level 0, 1, 2 acceptances in node order, then the subtree results in subtree order),
+/// independent of timing and of the thread count; against the sequential routine (a LIFO stack) it differs only by the order of the
+/// floating-point additions, i.e. at rounding (~1e-16 relative), NOT bit-identical.
+fn cubature_box_par<const N: usize>(f: &(dyn Fn([f64; 3]) -> [f64; N] + Sync), lo: [f64; 3], hi: [f64; 3], tol: f64, max_depth: u32, threads: usize) -> Cub<N> {
+    let c0 = [(lo[0] + hi[0]) / 2.0, (lo[1] + hi[1]) / 2.0, (lo[2] + hi[2]) / 2.0];
+    let h0 = [(hi[0] - lo[0]) / 2.0, (hi[1] - lo[1]) / 2.0, (hi[2] - lo[2]) / 2.0];
+    let mut out = Cub { value: [0.0; N], boxes: 1, capped: 0 };
+    let mut cur: Vec<Nd<N>> = vec![(c0, h0, rule_p(f, c0, h0), 0)];
+    for _ in 0..3 {
+        if cur.is_empty() {
+            break;
+        }
+        let res = par_map(cur.len(), threads, |i| expand_p(f, &cur[i], h0, tol, max_depth));
+        let mut next: Vec<Nd<N>> = Vec::new();
+        for (kids, sum, accept, capped) in res {
+            out.boxes += 8;
+            if accept {
+                if capped {
+                    out.capped += 1;
+                }
+                for n in 0..N {
+                    out.value[n] += sum[n];
+                }
+            } else {
+                next.extend(kids);
+            }
+        }
+        cur = next;
+    }
+    let subs = par_map(cur.len(), threads, |i| dfs_p(f, cur[i], h0, tol, max_depth));
+    for s in subs {
+        out.boxes += s.boxes;
+        out.capped += s.capped;
+        for n in 0..N {
+            out.value[n] += s.value[n];
+        }
+    }
+    out
+}
+
+/// `lorentz::integrate_with_balls` on `threads` workers: the same cutoff, the same adaptive cubature (same accepted boxes and counts,
+/// see `cubature_box_par`) and the same ball quadrature, whose `(centre, radial node)` tasks are split across the workers and summed in
+/// task order. Equal to the sequential value up to the order of floating-point additions (rounding), not bit-identical to it; bit-identical
+/// from run to run and for any thread count.
+pub fn integrate_with_balls_par_n<const N: usize>(f: &(dyn Fn([f64; 3]) -> [f64; N] + Sync), centers: &[[f64; 3]], rs: f64, tol: f64, max_depth: u32, threads: usize) -> Cub<N> {
+    let g = |l: [f64; 3]| -> [f64; N] {
+        let mut fac = 1.0;
+        for c in centers {
+            fac -= psi_p(dist_p(l, *c), rs);
+        }
+        if fac == 0.0 {
+            return [0.0; N];
+        }
+        let mut v = f(l);
+        for n in 0..N {
+            v[n] *= fac;
+        }
+        v
+    };
+    let mut out = cubature_box_par(&g, [-PI; 3], [PI; 3], tol, max_depth, threads);
+    let (xr, wr) = gauss_legendre(24);
+    let (xt, wt) = gauss_legendre(20);
+    let nph = 40;
+    let nr = xr.len();
+    let parts = par_map(centers.len() * nr, threads, |ti| {
+        let c = centers[ti / nr];
+        let ir = ti % nr;
+        let mut acc = [0.0; N];
+        let r = rs * (xr[ir] + 1.0) / 2.0;
+        let wrr = wr[ir] * rs / 2.0 * r * r * psi_p(r, rs);
+        for it in 0..xt.len() {
+            let ct = xt[it];
+            let st = (1.0 - ct * ct).sqrt();
+            for ip in 0..nph {
+                let ph = 2.0 * PI * (ip as f64 + 0.5) / nph as f64;
+                let l = [c[0] + r * st * ph.cos(), c[1] + r * st * ph.sin(), c[2] + r * ct];
+                let v = f(l);
+                let w = wrr * wt[it] * 2.0 * PI / nph as f64;
+                for n in 0..N {
+                    acc[n] += w * v[n];
+                }
+            }
+        }
+        acc
+    });
+    for a in parts {
+        for n in 0..N {
+            out.value[n] += a[n];
+        }
+    }
+    out
+}
+
+/// [`integrate_with_balls_par_n`] with the thread count of `LORENTZ3_THREADS` (default 16).
+pub fn integrate_with_balls_par<const N: usize>(f: &(dyn Fn([f64; 3]) -> [f64; N] + Sync), centers: &[[f64; 3]], rs: f64, tol: f64, max_depth: u32) -> Cub<N> {
+    integrate_with_balls_par_n(f, centers, rs, tol, max_depth, lorentz3_threads())
+}
+
+// ---- the pointwise fast path -----------------------------------------------------------------------------------------
+
+fn band_from(m: M2) -> BandL {
+    let (v, s) = vs_of(m);
+    let vn = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
+    let n = if vn > 1e-14 { [v[0] / vn, v[1] / vn, v[2] / vn] } else { [0.0, 0.0, 1.0] };
+    let mut ns = M2::ZERO;
+    for a in 0..3 {
+        ns = ns.add(M2::sigma(a).sc(C::new(n[a], 0.0)));
+    }
+    let h = C::new(0.5, 0.0);
+    let om = vn.atan2(s);
+    BandL { pu: M2::id().add(ns).sc(h), pl: M2::id().sub(ns).sc(h), lu: C::exp_i(-om), ll: C::exp_i(om), om }
+}
+
+/// Everything at one photon momentum `l` that does not depend on the fugacity: band at `k = p - l`, block scalar and spatial vertices
+/// (out `V(+l; k)`, in `V(-l; p)`), and the contact term (already times `D(0)`; zero if not asked for).
+struct PointData {
+    w: f64,
+    bd: BandL,
+    nb: usize,
+    phi_out: Vec<M2>,
+    phi_in: Vec<M2>,
+    sp_out: Vec<[M2; 3]>,
+    sp_in: Vec<[M2; 3]>,
+    contact: M2,
+}
+
+fn point_data(list: &[Sub], p: [f64; 3], rho: f64, l: [f64; 3], mirror: bool, want_contact: bool) -> PointData {
+    let n = list.len();
+    let bl = frame_blocks(list);
+    let nb = bl.len();
+    let w = photon_omega(rho, l);
+    let k = sub3(p, l);
+    let xk: Vec<M2> = list.iter().map(|s| step(s, k[s.axis], 0)).collect();
+    let xp: Vec<M2> = list.iter().map(|s| step(s, p[s.axis], 0)).collect();
+    let mut pre_p = Vec::with_capacity(n + 1);
+    let mut pre_k = Vec::with_capacity(n + 1);
+    pre_p.push(M2::id());
+    pre_k.push(M2::id());
+    for t in 0..n {
+        pre_p.push(pre_p[t].mul(xp[t]));
+        pre_k.push(pre_k[t].mul(xk[t]));
+    }
+    let mut suf_p = vec![M2::id(); n + 1];
+    let mut suf_k = vec![M2::id(); n + 1];
+    for t in (0..n).rev() {
+        suf_p[t] = xp[t].mul(suf_p[t + 1]);
+        suf_k[t] = xk[t].mul(suf_k[t + 1]);
+    }
+    let bd = band_from(suf_k[0]);
+    let mi = C::new(0.0, -1.0);
+    let mut phi_out = Vec::with_capacity(nb);
+    let mut phi_in = Vec::with_capacity(nb);
+    let mut sp_out = Vec::with_capacity(nb);
+    let mut sp_in = Vec::with_capacity(nb);
+    for &(s, e) in &bl {
+        let idx = if mirror { e } else { s };
+        phi_out.push(pre_p[idx].mul(suf_k[idx]).sc(mi));
+        phi_in.push(pre_k[idx].mul(suf_p[idx]).sc(mi));
+        let mut so = [M2::ZERO; 3];
+        let mut si = [M2::ZERO; 3];
+        for u in s..e {
+            let a = list[u].axis;
+            let xo = step(&list[u], k[a] + 0.5 * l[a], 1);
+            let xi = step(&list[u], p[a] - 0.5 * l[a], 1);
+            so[a] = so[a].sub(pre_p[u].mul(xo).mul(suf_k[u + 1]));
+            si[a] = si[a].sub(pre_k[u].mul(xi).mul(suf_p[u + 1]));
+        }
+        sp_out.push(so);
+        sp_in.push(si);
+    }
+    let contact = if want_contact {
+        let d0 = 0.25 / (w / 2.0).sin();
+        let a2: f64 = list.iter().map(|s| s.alpha * s.alpha).sum();
+        let mut tot = suf_p[0].sc(C::new(0.5 * nb as f64 - 0.5 * a2, 0.0));
+        let pl = add3(p, l);
+        let xc: Vec<M2> = list.iter().map(|s| step(s, p[s.axis] + 0.5 * l[s.axis], 1)).collect();
+        let xpl: Vec<M2> = list.iter().map(|s| step(s, pl[s.axis], 0)).collect();
+        for &(b0, b1) in &bl {
+            for s in b0..b1 {
+                let left = pre_p[s].mul(xc[s]);
+                let mut mid = M2::id();
+                for sp in s + 1..b1 {
+                    if list[sp].axis == list[s].axis {
+                        tot = tot.add(left.mul(mid).mul(xc[sp]).mul(suf_p[sp + 1]));
+                    }
+                    mid = mid.mul(xpl[sp]);
+                }
+            }
+        }
+        tot.sc(C::new(d0, 0.0))
+    } else {
+        M2::ZERO
+    };
+    PointData { w, bd, nb, phi_out, phi_in, sp_out, sp_in, contact }
+}
+
+/// The loop at fugacity `zb` from the point record (the assembly of `loop_impl`).
+fn loop_from(pd: &PointData, zb: f64, closing: Closing, o: &PlantOpts) -> M2 {
+    let nb = pd.nb;
+    let ph = Ph { z: zb.powf(1.0 / nb as f64), zn: zb, w: pd.w, sh: (pd.w / 2.0).sin(), g: (pd.w / 2.0).cos(), n: nb };
+    let bd = &pd.bd;
+    let hole = |lam: C, d: i64| c_hole(&ph, lam, d, closing, o.drop_dn);
+    let part = |lam: C, d: i64| if o.drop_dn { C::ZERO } else { c_part(&ph, lam, d) };
+    let mut mdel = Vec::with_capacity(2 * nb - 1);
+    for d in -(nb as i64 - 1)..=(nb as i64 - 1) {
+        let (cu, cl) = if !o.swap_closing { (part(bd.lu, d), hole(bd.ll, d)) } else { (hole(bd.lu, d), part(bd.ll, d)) };
+        mdel.push(bd.pu.sc(cu).add(bd.pl.sc(cl)));
+    }
+    let mut tot = M2::ZERO;
+    for bo in 0..nb {
+        for bi in 0..nb {
+            let d = bi as i64 - bo as i64;
+            let m = mdel[(d + nb as i64 - 1) as usize];
+            tot = tot.sub(pd.phi_out[bo].mul(m).mul(pd.phi_in[bi]));
+            for a in 0..3 {
+                tot = tot.add(pd.sp_out[bo][a].mul(m).mul(pd.sp_in[bi][a]));
+            }
+        }
+    }
+    tot
+}
+
+/// Loop plus contact at one `l`, same mathematics and plants as `sigma_total_l_opt(list, z_beat, p, rho, closing, l, &plant.opts())`
+/// (`Plant::Outside`'s closing override is the caller's, as in `sigma_l`), from one pass of prefix and suffix products.
+pub fn sigma_point_fast(list: &[Sub], z_beat: f64, p: [f64; 3], rho: f64, closing: Closing, l: [f64; 3], plant: Plant) -> M2 {
+    let o = plant.opts();
+    let pd = point_data(list, p, rho, l, o.mirror_links, !o.no_contact);
+    let lp = loop_from(&pd, z_beat, closing, &o);
+    if o.no_contact { lp } else { lp.add(pd.contact) }
+}
+
+/// `sigma_l` on the fast path (fast integrand, threaded cubature). Same definition.
+pub fn sigma_l_fast(list: &[Sub], z_beat: f64, p: [f64; 3], rho: f64, closing: Closing, o: &Opts, tol: f64, plant: Plant) -> SigmaVal {
+    if o.e == 0.0 {
+        return SigmaVal { comps: [C::ZERO; 4], boxes: 0, capped: 0 };
+    }
+    let closing = if plant == Plant::Outside { Closing::Outside } else { closing };
+    let f = |l: [f64; 3]| {
+        let m = sigma_point_fast(list, z_beat, p, rho, closing, l, plant);
+        let c = half_tr_l(m);
+        [c[0].re, c[0].im, c[1].re, c[1].im, c[2].re, c[2].im, c[3].re, c[3].im]
+    };
+    let c = integrate_with_balls_par(&f, &sing_centres_l(p), ball_radius_l(list, p, z_beat), tol * (2.0 * PI).powi(3), 20);
+    let s = NORM_L * o.e * o.e;
+    let v = c.value;
+    SigmaVal {
+        comps: [C::new(v[0] * s, v[1] * s), C::new(v[2] * s, v[3] * s), C::new(v[4] * s, v[5] * s), C::new(v[6] * s, v[7] * s)],
+        boxes: c.boxes,
+        capped: c.capped,
+    }
+}
+
+/// `big_a_piece` on the fast path (the loop at `Z` and at 1 from one point record per `l`).
+pub fn big_a_piece_fast(list: &[Sub], mu: f64, rho: f64, o: &Opts, tol: f64, plant: Plant) -> PieceVal {
+    if o.e == 0.0 {
+        return PieceVal { re: 0.0, im: 0.0, boxes: 0, capped: 0 };
+    }
+    let zb = (-(n_frames(list) as f64) * mu).exp();
+    let po = plant.opts();
+    let closing = plant.closing();
+    let f = |l: [f64; 3]| {
+        let pd = point_data(list, [0.0; 3], rho, l, po.mirror_links, false);
+        let d = loop_from(&pd, zb, closing, &po).sub(loop_from(&pd, 1.0, closing, &po));
+        let c = d.tr() * C::new(0.5, 0.0);
+        [c.re, c.im]
+    };
+    let c = integrate_with_balls_par(&f, &[[0.0; 3]], 0.45 * mu, tol * (2.0 * PI).powi(3), 20);
+    let s = NORM_L * o.e * o.e;
+    PieceVal { re: -c.value[0] * s / (zb - 1.0), im: -c.value[1] * s / (zb - 1.0), boxes: c.boxes, capped: c.capped }
+}
+
+pub fn big_a_l_fast(list: &[Sub], mu: f64, rho: f64, o: &Opts, tol: f64, plant: Plant) -> (f64, f64) {
+    let r = big_a_piece_fast(list, mu, rho, o, tol, plant);
+    (r.re, r.im)
+}
+
+/// `big_b_piece` on the fast path.
+pub fn big_b_piece_fast(list: &[Sub], j: usize, mu: f64, rho: f64, o: &Opts, tol: f64, plant: Plant) -> PieceVal {
+    if o.e == 0.0 {
+        return PieceVal { re: 0.0, im: 0.0, boxes: 0, capped: 0 };
+    }
+    let zb = (-(n_frames(list) as f64) * 0.6 * mu).exp();
+    let mut p = [0.0; 3];
+    p[j] = 0.8 * mu;
+    let cl = plant.closing();
+    let sp = sigma_l_fast(list, zb, p, rho, cl, o, tol, plant);
+    let sm = sigma_l_fast(list, zb, neg3(p), rho, cl, o, tol, plant);
+    let (v, _) = vs_of(walk_matrix(list, p));
+    let b = C::I * (sp.comps[1 + j] - sm.comps[1 + j]) * C::new(0.5 / v[j], 0.0);
+    PieceVal { re: b.re, im: b.im, boxes: sp.boxes + sm.boxes, capped: sp.capped + sm.capped }
+}
+
+pub fn big_b_l_fast(list: &[Sub], j: usize, mu: f64, rho: f64, o: &Opts, tol: f64, plant: Plant) -> (f64, f64) {
+    let r = big_b_piece_fast(list, j, mu, rho, o, tol, plant);
+    (r.re, r.im)
+}
+
+/// `node_shift_comps_l` on the fast path.
+pub fn node_shift_comps_l_fast(list: &[Sub], mu: f64, rho: f64, o: &Opts, tol: f64) -> ([C; 3], u64, u64) {
+    let zb = (-(n_frames(list) as f64) * 0.6 * mu).exp();
+    let s = sigma_l_fast(list, zb, [0.0; 3], rho, Closing::Inside, o, tol, Plant::None);
+    ([s.comps[1], s.comps[2], s.comps[3]], s.boxes, s.capped)
+}
+
+pub fn node_shift_l_fast(list: &[Sub], mu: f64, rho: f64, o: &Opts, tol: f64) -> [f64; 3] {
+    let (c, _, _) = node_shift_comps_l_fast(list, mu, rho, o, tol);
+    [c[0].re, c[1].re, c[2].re]
 }

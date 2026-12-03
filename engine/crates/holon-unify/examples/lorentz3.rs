@@ -6,6 +6,7 @@
 //!   list:  frame | beat | rev | control | broken
 //!   tol_exp: `5` is 1e-5 (file tag `t5`); a value below 1, `3e-6`, is taken as the tolerance itself (file tag `t3e-6`)
 //!   plant: none (default) | nocontact (P1) | swapclosing (P4 pointwise) | dropdn (P5) | mirror | outside (G3 closing)
+//!   fast: a trailing `fast` argument or env LORENTZ3_FAST=1 selects the fast pointwise path and the threaded cubature (A, B, D, SIG; env LORENTZ3_THREADS, default 16); the line then ends `path=fast threads=<n>`.
 //!   rho = 1 (the split walk's photon, as `lorentz1_runs/*_rho1_*`, the pieces behind kappa = -3.063); override with env LORENTZ3_RHO.
 //! Output: line 1 in the `lorentz1_runs` format (`A j=0 mu=0.05 rho=1 tol=1e-5 value=.. imag=..`) with `list= plant= boxes= capped=`
 //! appended, then `seconds <s>`. Store by redirection; names `<piece>[j]_<list>_mu<mu>_t<tol>[_<plant>].txt`.
@@ -79,6 +80,7 @@ fn pick_list(name: &str) -> Vec<Sub> {
         "beat" => beat_list(),
         "rev" => beat_rev_list(),
         "control" => control_list(),
+        "triple" => triple_list(),
         "broken" => broken_reversal_list(),
         _ => {
             eprintln!("list must be frame|beat|rev|control|broken");
@@ -159,8 +161,11 @@ fn main() {
     let (tol, _tag, tolstr) = parse_tol(&args[3]);
     let mut j: Option<usize> = None;
     let mut plant = Plant::None;
+    let mut fast = std::env::var("LORENTZ3_FAST").map(|v| v == "1").unwrap_or(false);
     for a in &args[4..] {
-        if let Ok(v) = a.parse::<usize>() {
+        if a == "fast" {
+            fast = true;
+        } else if let Ok(v) = a.parse::<usize>() {
             j = Some(v);
         } else if let Some(p) = Plant::parse(a) {
             plant = p;
@@ -174,19 +179,20 @@ fn main() {
     let nf = holon_unify::lorentz3::frame_blocks(&list).len() as f64;
     let t0 = Instant::now();
     let head = format!("mu={mu} rho={rho} tol={tolstr}");
-    let tail = format!("list={lname} plant={}", plant.name());
+    let path = if fast { format!(" path=fast threads={}", lorentz3_threads()) } else { String::new() };
+    let tail = format!("list={lname} plant={}{path}", plant.name());
     match piece {
         "A" => {
-            let r = big_a_piece(&list, mu, rho, &o, tol, plant);
+            let r = if fast { big_a_piece_fast(&list, mu, rho, &o, tol, plant) } else { big_a_piece(&list, mu, rho, &o, tol, plant) };
             println!("A j=0 {head} value={:.12e} imag={:.3e} {tail} boxes={} capped={}", r.re, r.im, r.boxes, r.capped);
         }
         "B" => {
             let jj = j.expect("B needs j");
-            let r = big_b_piece(&list, jj, mu, rho, &o, tol, plant);
+            let r = if fast { big_b_piece_fast(&list, jj, mu, rho, &o, tol, plant) } else { big_b_piece(&list, jj, mu, rho, &o, tol, plant) };
             println!("B j={jj} {head} value={:.12e} imag={:.3e} {tail} boxes={} capped={}", r.re, r.im, r.boxes, r.capped);
         }
         "D" => {
-            let (c, b, cp) = node_shift_comps_l(&list, mu, rho, &o, tol);
+            let (c, b, cp) = if fast { node_shift_comps_l_fast(&list, mu, rho, &o, tol) } else { node_shift_comps_l(&list, mu, rho, &o, tol) };
             let pr = proj111(c);
             // zero of Z - U_P(p) - Sigma with 1 - U_P(p) = 3 i p.sigma: p*_j = -i (1/2) tr(s_j Sigma) / 3
             let ps = pr * holon_unify::lorentz::C::new(0.0, -1.0) * holon_unify::lorentz::C::new(1.0 / 3.0, 0.0);
@@ -196,7 +202,8 @@ fn main() {
             );
         }
         "SIG" => {
-            let s = sigma_l(&list, (-nf * mu).exp(), [0.0; 3], rho, Closing::Inside, &o, tol, plant);
+            let zs = (-nf * mu).exp();
+            let s = if fast { sigma_l_fast(&list, zs, [0.0; 3], rho, Closing::Inside, &o, tol, plant) } else { sigma_l(&list, zs, [0.0; 3], rho, Closing::Inside, &o, tol, plant) };
             println!(
                 "SIG {head} Z=exp(-{nf} mu) tr={:.12e},{:.6e} s0={:.12e},{:.6e} s1={:.12e},{:.6e} s2={:.12e},{:.6e} {tail} boxes={} capped={}",
                 s.comps[0].re, s.comps[0].im, s.comps[1].re, s.comps[1].im, s.comps[2].re, s.comps[2].im, s.comps[3].re, s.comps[3].im, s.boxes, s.capped

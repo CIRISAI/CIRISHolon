@@ -225,3 +225,15 @@ Reported: whether it convicts QG1b. Where the piece is resolved at `D = 3` the p
 `rmin`. QG0b tests the map at every regulator on functions peaked at the eight points. A feature
 narrower than the lane's boxes away from the eight points is seen by none of the three. The frozen
 `mind = 3` run had the same reach.
+
+## Amendment 3 (2026-12-03, before any integral of this run is made at a staked regulator)
+
+Section 1 says the run does not start until L1's gates are green. L1's gates of correctness are green on
+the referee and the kernel: LG1 (the kernel equals the referee bit for bit on every pin), LG2 (the referee
+against the instrument, `8.5e-14`), LG3 (the record, `1.1e-8`, `2.1e-7`, `9.3e-9`), LG4, LG7 (the exact
+integrals at all ten regulators, floor on and off, `3e-12` or better). LG5, the kernel's staked speed, is
+missed at its first assembly (`4420 ns` against `1000 ns`) and stays open on L1's own record.
+
+This run is made by the referee (`holon-kernel-ref`, example `l1piece`), which LG1 holds to the kernel's
+bits. LG5 concerns the WebAssembly kernel's speed and is not a gate of this run. The sentence of section
+1 is read as: the run does not start until LG1, LG2, LG3, LG4 and LG7 are green.

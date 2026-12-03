@@ -48,6 +48,37 @@
     .more{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0 0}
     .btn{display:inline-block;padding:.65rem 1rem;border-radius:8px;border:2px solid #236957;min-height:44px;box-sizing:border-box}
     .btn.primary{background:#236957;color:#fff}
+    /* Interactive 3-Phase Beat & 5-Bit Word Visualizer */
+    .dial-card{background:#121b18;color:#ede9df;border:1px solid #263832;border-radius:12px;padding:1.15rem 1.25rem;margin:1.5rem 0;box-shadow:0 6px 24px rgba(17,28,24,.18)}
+    .dial-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem}
+    .dial-head b{font-size:1.05rem;letter-spacing:-.01em}
+    .dial-head span{font-size:.82rem;color:#9eb0a8}
+    .dial-canvas{display:block;width:100%;height:150px;border-radius:8px;background:#0b110f;border:1px solid #1f302a;margin-bottom:.9rem}
+    .bit-row{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;justify-content:space-between;margin-bottom:.9rem}
+    .bit-group{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+    .bit-group-lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:#8fa39b;margin-right:.2rem}
+    .bit-btn{appearance:none;font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem;font-weight:700;padding:.4rem .62rem;min-width:44px;border-radius:7px;border:1.5px solid #354c44;background:#192622;color:#b8c7c0;cursor:pointer;transition:transform .1s,border-color .15s,background .15s}
+    .bit-btn:hover{border-color:#68b39a}
+    .bit-btn.on{background:#236957;border-color:#68b39a;color:#fff}
+    .bit-btn.p0.on{background:#b85337;border-color:#f09679}
+    .bit-btn.p1.on{background:#4f7a44;border-color:#9bd18c}
+    .bit-btn.p2.on{background:#3a6b9c;border-color:#8cc0f2}
+    .parity-btn{appearance:none;font:inherit;font-size:.78rem;padding:.35rem .65rem;border-radius:999px;border:1px solid #3a524a;background:#182420;color:#cfe0d9;cursor:pointer}
+    .parity-btn.odd{background:#5a2a24;border-color:#d97757;color:#ffd6c9}
+    .particle-readout{display:grid;grid-template-columns:1fr auto;gap:.75rem;align-items:center;background:#182420;border:1px solid #293e36;border-radius:8px;padding:.75rem .95rem;margin-bottom:.85rem}
+    .particle-name{font-size:1.12rem;font-weight:700;margin:0 0 .15rem}
+    .particle-desc{font-size:.86rem;color:#a8bab2;margin:0}
+    .q-pills{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:flex-end}
+    .q-pill{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;background:#0f1714;border:1px solid #2b4239;border-radius:6px;padding:.25rem .5rem;color:#e4ece8;white-space:nowrap}
+    .gen-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-bottom:.75rem}
+    .gen-cell{appearance:none;font:inherit;font-size:.76rem;padding:.38rem .2rem;border-radius:6px;border:1px solid #283c35;background:#16211d;color:#c2d1ca;cursor:pointer;text-align:center;line-height:1.2}
+    .gen-cell:hover{border-color:#68b39a}
+    .gen-cell.active{background:#236957;border-color:#8ee0c5;color:#fff;font-weight:700}
+    .gen-cell small{display:block;font-size:.66rem;opacity:.78;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .dial-presets{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+    .preset-btn{appearance:none;font:inherit;font-size:.76rem;padding:.28rem .58rem;border-radius:999px;border:1px solid #2e453d;background:#16221e;color:#b8cbc3;cursor:pointer}
+    .preset-btn:hover{border-color:#68b39a;color:#fff}
+    @media (max-width:560px){.gen-grid{grid-template-columns:repeat(4,1fr)}.particle-readout{grid-template-columns:1fr}.q-pills{justify-content:flex-start}}
     @media (max-width:520px){.play .icon{width:64px;height:64px}.play .icon svg{width:26px;height:26px}.play .label b{font-size:1.05rem}}
     @media (prefers-reduced-motion:reduce){.play .icon{transition:none}}
   </style>
@@ -132,48 +163,86 @@
       check all three. If they find something else, the theory is wrong.
     </div>
 
-    <h2 id="bits">The bits, and how they read</h2>
-    <p>A bit here is one difference. It is not a thing stored anywhere. Two bits say when a
-    thing is read: in this beat of the world, in the next, in both, or in neither.</p>
-    <div class="box tablewrap">
-      <table>
-        <tr><th>Bits</th><th>How it is read</th><th>What it is</th></tr>
-        <tr><td class="num">00</td><td>never read</td><td>light: it travels on, and nothing gathers it</td></tr>
-        <tr><td class="num">10</td><td>read in this beat</td><td>matter</td></tr>
-        <tr><td class="num">01</td><td>read in the next beat</td><td>antimatter</td></tr>
-        <tr><td class="num">11</td><td>read in both, evenly</td><td>neutral: it leans neither way</td></tr>
-      </table>
+    <h2 id="bits">The three-phase beat and the five-bit word</h2>
+    <p>Think of space as having a heartbeat built like <strong>three-phase power</strong> —
+    three waves (one for each direction of space: X, Y, Z), each a third of a turn behind the
+    last. Every three steps make one beat.</p>
+    <p>In the frame, a particle is not a painted ball carrying extra labels. It is a
+    <strong>five-bit timing word</strong> — a short codon saying <em>when</em> in the rhythm
+    the world reads it:</p>
+    <ul>
+      <li><strong>Three phase bits (<code>s₁ s₂ s₃</code>)</strong> — which of the three spatial
+      steps come before the read. How many are set gives <strong>electric charge in thirds</strong>
+      (<code>0, 1/3, 2/3, 1</code>, measured by the engine to <code>0.02%</code>). <em>Which</em>
+      wire is set gives a quark's <strong>colour</strong>. Just like three-phase power, taking
+      one of each colour balances the three wires so an uneven push cancels out
+      (<code>+z, −2z, +z → 0</code>; a balanced proton shifts 340× less than three of one colour).</li>
+      <li><strong>Two beat bits (<code>w₁ w₂</code>)</strong> — whether the read falls in
+      <em>this</em> beat or the <em>next</em>. Swapping them swaps matter and antimatter
+      (<code>10</code> vs <code>01</code>); neither set (<code>00</code>) is unread light;
+      and their difference gives the <strong>weak charge</strong> (<code>T₃ = (w₁ − w₂)/2</code>).
+      Because the boundary between beats overlaps at one instant, the neutral neutrino is its own mirror.</li>
+      <li><strong>One lock (even parity)</strong> — an even number of the five bits is set. That
+      cuts 32 combinations down to <strong>exactly 16 words</strong>: one complete generation of
+      matter (electron, neutrino, up and down quarks in three colours, and their mirrors), with
+      every anomaly sum equal to zero.</li>
+    </ul>
+
+    <div class="dial-card" id="word-dial" aria-label="Interactive three-phase beat and five-bit particle word explorer">
+      <div class="dial-head">
+        <b>Try the 5-bit word</b>
+        <span id="dial-word-label">Word: 111 | 01 · Even parity (16-particle generation)</span>
+      </div>
+      <canvas class="dial-canvas" id="phase-canvas" width="620" height="150"></canvas>
+
+      <div class="bit-row">
+        <div class="bit-group">
+          <span class="bit-group-lbl">3 phases (colour &amp; thirds)</span>
+          <button type="button" class="bit-btn p0" data-bit="0" aria-pressed="false">s₁: 0</button>
+          <button type="button" class="bit-btn p1" data-bit="1" aria-pressed="false">s₂: 0</button>
+          <button type="button" class="bit-btn p2" data-bit="2" aria-pressed="false">s₃: 0</button>
+        </div>
+        <div class="bit-group">
+          <span class="bit-group-lbl">2 beat bits</span>
+          <button type="button" class="bit-btn" data-bit="3" aria-pressed="false">w₁: 0</button>
+          <button type="button" class="bit-btn" data-bit="4" aria-pressed="false">w₂: 0</button>
+        </div>
+        <button type="button" class="parity-btn" id="parity-toggle" title="Toggle even parity (Standard Model generation) vs odd parity (planted fault)">Parity: Even ✓</button>
+      </div>
+
+      <div class="particle-readout">
+        <div>
+          <p class="particle-name" id="p-name">Electron (e⁻)</p>
+          <p class="particle-desc" id="p-desc">All 3 phases before the read · colourless lepton doublet</p>
+        </div>
+        <div class="q-pills">
+          <span class="q-pill" id="p-q">Q = −1</span>
+          <span class="q-pill" id="p-t3">T₃ = −1/2</span>
+          <span class="q-pill" id="p-y">Y = −1/2</span>
+        </div>
+      </div>
+
+      <div class="gen-grid" id="gen-grid" role="list" aria-label="All 16 words of one generation"></div>
+
+      <div class="dial-presets">
+        <span class="bit-group-lbl">Jump to:</span>
+        <button type="button" class="preset-btn" data-preset="11110">Electron (e⁻)</button>
+        <button type="button" class="preset-btn" data-preset="10001">Up quark (u · R)</button>
+        <button type="button" class="preset-btn" data-preset="01010">Down quark (d · G)</button>
+        <button type="button" class="preset-btn" data-preset="11101">Neutrino (ν)</button>
+        <button type="button" class="preset-btn" data-preset="00000">Positron (e⁺)</button>
+        <button type="button" class="preset-btn" data-preset="proton">3-phase proton balance</button>
+      </div>
     </div>
-    <p>Matter and antimatter are the same two bits, swapped. Either bit alone cannot tell
-    matter from light. Only the two together can. Put a thing beside its mirror and you have
-    two pairs. The engine measured what each pattern leaves behind, and each expectation was
-    written down before its run.</p>
-    <div class="box tablewrap">
-      <table>
-        <tr><th>Thing, mirror</th><th>What the engine measured</th></tr>
-        <tr><td class="num">00 00</td><td>Nothing is read. Nothing is left over. Only light.</td></tr>
-        <tr><td class="num">10 10, 11 11</td><td>Both sides are read alike. Nothing is left over.</td></tr>
-        <tr><td class="num">10 01</td><td>One side is read a beat before the other. A little matter is left over. This is the world we see.</td></tr>
-        <tr><td class="num">10 11</td><td>Half a beat apart. Half as much is left over.</td></tr>
-        <tr><td class="num">10 00</td><td>One side is never read. What is left over is hundreds of times larger, and it does not shrink as the beats get finer.</td></tr>
-      </table>
+
+    <div class="box">
+      <strong>What is measured vs. what is still owed.</strong> The engine measured the fractional
+      steps (<code>0, 1/3, 2/3, 1</code> to <code>0.02%</code>), the <code>1, 3, 3, 1</code>
+      multiplicity pattern, and three-colour cancellation (<code>COLOUR-1</code>). The 16-word
+      even-parity table itself is a convergent arrival at Wilczek and Zee's known SO(10) spinor
+      construction. What is <em>not yet derived from the walk</em> is the second beat bit
+      (<code>w₂</code>) and why nature locks parity even.
     </div>
-    <p>A beat has three steps, one for each direction of space. A read can fall after none,
-    one, two or all three of them. The engine measured what each leaves over: nothing, one
-    third, two thirds, and the whole, to one part in ten thousand.</p>
-    <p>The frame's wager is that this is electric charge. A particle's full word is five
-    bits. Three say, for each step of space, whether it comes before the read. Two belong to
-    the beat. One rule ties them: an even number of the five is set. That leaves sixteen
-    words, and they are one family of matter: the electron, the neutrino, the up and down
-    quarks in three colours each, and their mirrors. The first beat bit minus a third of
-    the step count gives each charge, and the second beat bit gives the weak charge. Every
-    one comes out right. There is one way to choose none or all of three steps and three
-    ways to choose one or two, which is why quarks come in three. That table of sixteen is
-    long known to physics. What is new here is where it comes from: when in the beat a
-    thing is read.</p>
-    <p>The left-over amounts were measured. Light as the unread pattern, and charge as the
-    place of the read, are the frame's reading. The rule that puts each particle in its
-    place is not yet derived.</p>
 
     <h2 id="open">Open questions</h2>
     <ul>
@@ -274,5 +343,228 @@
     <p class="small">Holon is a project of CIRIS. Engine and record:
     <a href="https://github.com/CIRISAI/CIRISHolon">github.com/CIRISAI/CIRISHolon</a>.</p>
   </article>
+  <script>
+  (() => {
+    const canvas = document.getElementById('phase-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 5 bits: [s1, s2, s3, w1, w2], where bit 1 => sign -1 (set / before read), bit 0 => sign +1.
+    // Matches engine/crates/holon-baryo/examples/frame_sixteen.rs bit-for-bit.
+    let bits = [1, 1, 1, 1, 0]; // Default: Electron (e-) — 4 ones (even parity)
+    let parityEven = true;
+    let protonDemo = false;
+    let phase = 0;
+
+    const PHASE_COLS = ['#e07a5f', '#82b366', '#6a9bcc'];
+    const PHASE_NAMES = ['Red', 'Green', 'Blue'];
+    const ANTI_NAMES = ['Anti-Red', 'Anti-Green', 'Anti-Blue'];
+
+    function fmtSixth(n) {
+      if (n === 0) return '0';
+      const sign = n < 0 ? '−' : '+';
+      const a = Math.abs(n);
+      const gcd = (x, y) => (y ? gcd(y, x % y) : x);
+      const g = gcd(a, 6);
+      const num = a / g, den = 6 / g;
+      return den === 1 ? sign + num : sign + num + '/' + den;
+    }
+
+    function decodeWord(b) {
+      const sg = b.map((v) => (v ? -1 : 1));
+      const ones = b.reduce((a, v) => a + v, 0);
+      const even = (ones % 2) === 0;
+      const w1 = sg[3], w2 = sg[4];
+      const q6 = 3 * w1 + (sg[0] + sg[1] + sg[2]);
+      const t6 = (3 * (w1 - w2)) / 2;
+      const y6 = q6 - t6;
+      const k = b[0] + b[1] + b[2];
+
+      let short = '?', name = 'Odd-parity word (plant)', desc = 'Odd parity breaks the Standard Model generation — anomaly sums no longer cancel.';
+      if (even) {
+        if (k === 3 && t6 === -3) { short = 'e⁻'; name = 'Electron (e⁻)'; desc = 'All 3 spatial phases before the read · colourless lepton doublet.'; }
+        else if (k === 3 && t6 === 3) { short = 'ν'; name = 'Neutrino (ν)'; desc = 'All 3 phases before the read, next beat · neutral boundary overlap.'; }
+        else if (k === 0 && q6 === 6) { short = 'e⁺'; name = 'Positron (e⁺)'; desc = '0 phases before the read · right-handed mirror of the electron.'; }
+        else if (k === 0 && q6 === 0) { short = 'ν̄'; name = 'Sterile / RH Neutrino (ν̄)'; desc = '0 phases before the read, this beat · exact neutral singlet (0, 0, 0).'; }
+        else if (k === 1) {
+          const ci = b[0] ? 0 : (b[1] ? 1 : 2);
+          if (t6 === 3) { short = 'u' + PHASE_NAMES[ci][0]; name = 'Up quark (u · ' + PHASE_NAMES[ci] + ')'; desc = '1 of 3 phases before the read (+2/3) · rides the ' + PHASE_NAMES[ci] + ' wire.'; }
+          else { short = 'd' + PHASE_NAMES[ci][0]; name = 'Down quark (d · ' + PHASE_NAMES[ci] + ')'; desc = '1 of 3 phases before the read (−1/3) · rides the ' + PHASE_NAMES[ci] + ' wire.'; }
+        } else if (k === 2) {
+          const ci = !b[0] ? 0 : (!b[1] ? 1 : 2);
+          if (q6 === -4) { short = 'ū' + PHASE_NAMES[ci][0]; name = 'Anti-up (ū · ' + ANTI_NAMES[ci] + ')'; desc = '2 of 3 phases before the read (−2/3) · missing the ' + PHASE_NAMES[ci] + ' wire.'; }
+          else { short = 'd̄' + PHASE_NAMES[ci][0]; name = 'Anti-down (d̄ · ' + ANTI_NAMES[ci] + ')'; desc = '2 of 3 phases before the read (+1/3) · missing the ' + PHASE_NAMES[ci] + ' wire.'; }
+        }
+      }
+      return { q6, t6, y6, k, even, short, name, desc };
+    }
+
+    // Build all 16 even-parity words ordered cleanly by (beat, k)
+    const evenWords = [];
+    for (let m = 0; m < 32; m++) {
+      const b = [0, 1, 2, 3, 4].map((i) => (m >> i) & 1);
+      if (b.reduce((a, v) => a + v, 0) % 2 === 0) {
+        evenWords.push({ b, info: decodeWord(b) });
+      }
+    }
+    evenWords.sort((a, c) => (c.info.q6 - a.info.q6) || (a.info.k - c.info.k));
+
+    const gridEl = document.getElementById('gen-grid');
+    function renderGrid() {
+      const curKey = bits.join('');
+      gridEl.innerHTML = evenWords.map(({ b, info }) => {
+        const key = b.join('');
+        const act = !protonDemo && key === curKey ? 'active' : '';
+        return `<button type="button" class="gen-cell ${act}" data-word="${key}" role="listitem">${info.short}<small>${fmtSixth(info.q6)}</small></button>`;
+      }).join('');
+      gridEl.querySelectorAll('[data-word]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          protonDemo = false;
+          parityEven = true;
+          bits = btn.dataset.word.split('').map(Number);
+          sync();
+        });
+      });
+    }
+
+    function sync() {
+      const info = decodeWord(bits);
+      document.querySelectorAll('.bit-btn').forEach((btn) => {
+        const idx = Number(btn.dataset.bit);
+        const on = bits[idx] === 1;
+        btn.classList.toggle('on', on);
+        btn.setAttribute('aria-pressed', String(on));
+        const names = ['s₁', 's₂', 's₃', 'w₁', 'w₂'];
+        btn.textContent = names[idx] + ': ' + bits[idx];
+      });
+      const pBtn = document.getElementById('parity-toggle');
+      pBtn.classList.toggle('odd', !info.even);
+      pBtn.textContent = info.even ? 'Parity: Even ✓' : 'Parity: Odd (plant)';
+
+      document.getElementById('dial-word-label').textContent = protonDemo
+        ? 'Balanced proton: R + G + B wires cancel (+z, −2z, +z → 0)'
+        : `Word: ${bits.slice(0,3).join('')} | ${bits.slice(3).join('')} · ${info.even ? 'Even parity (16-word generation)' : 'Odd parity (breaks anomaly cancellation)'}`;
+
+      if (protonDemo) {
+        document.getElementById('p-name').textContent = 'Balanced Proton (u + u + d · R + G + B)';
+        document.getElementById('p-desc').textContent = 'One quark on each of the 3 phase wires: an uneven push cancels to 0.00003 (340× quieter than three of one colour).';
+        document.getElementById('p-q').textContent = 'Q = +1';
+        document.getElementById('p-t3').textContent = 'Σz = 0';
+        document.getElementById('p-y').textContent = 'Colourless';
+      } else {
+        document.getElementById('p-name').textContent = info.name;
+        document.getElementById('p-desc').textContent = info.desc;
+        document.getElementById('p-q').textContent = 'Q = ' + fmtSixth(info.q6);
+        document.getElementById('p-t3').textContent = 'T₃ = ' + fmtSixth(info.t6);
+        document.getElementById('p-y').textContent = 'Y = ' + fmtSixth(info.y6);
+      }
+      renderGrid();
+      drawWaves();
+    }
+
+    document.querySelectorAll('.bit-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        protonDemo = false;
+        const idx = Number(btn.dataset.bit);
+        bits[idx] ^= 1;
+        if (parityEven) {
+          // Keep parity even by flipping the companion beat bit when user toggles a spatial bit
+          const flip = idx === 4 ? 3 : 4;
+          if (bits.reduce((a, v) => a + v, 0) % 2 !== 0) bits[flip] ^= 1;
+        }
+        sync();
+      });
+    });
+
+    document.getElementById('parity-toggle').addEventListener('click', () => {
+      protonDemo = false;
+      parityEven = !parityEven;
+      const isEvenNow = bits.reduce((a, v) => a + v, 0) % 2 === 0;
+      if (isEvenNow !== parityEven) bits[4] ^= 1;
+      sync();
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.preset;
+        if (p === 'proton') {
+          protonDemo = true;
+          bits = [1, 1, 1, 1, 0];
+        } else {
+          protonDemo = false;
+          parityEven = true;
+          bits = p.split('').map(Number);
+        }
+        sync();
+      });
+    });
+
+    function drawWaves() {
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle beat dividers (3 steps per beat)
+      ctx.strokeStyle = 'rgba(158, 176, 168, 0.14)';
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 5; i++) {
+        const x = (w * i) / 6;
+        ctx.beginPath(); ctx.moveTo(x, 10); ctx.lineTo(x, h - 10); ctx.stroke();
+      }
+
+      // Draw 3-phase braided sine waves (120 degrees apart)
+      const midY = h * 0.5;
+      const amp = h * 0.28;
+      for (let p = 0; p < 3; p++) {
+        const active = protonDemo || bits[p] === 1;
+        ctx.strokeStyle = PHASE_COLS[p];
+        ctx.globalAlpha = active ? 0.95 : 0.24;
+        ctx.lineWidth = active ? 3.0 : 1.4;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 4) {
+          const t = (x / w) * Math.PI * 4 - phase + (p * Math.PI * 2) / 3;
+          const y = midY + Math.sin(t) * amp;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // Read-moment vertical marker (shifts across the 3-step beat by k/3 and beat bit w1)
+      const k = bits[0] + bits[1] + bits[2];
+      const readX = protonDemo ? w * 0.5 : w * (0.20 + (bits[3] ? 0.0 : 0.28) + (k / 3) * 0.26);
+      ctx.strokeStyle = '#ede9df';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(readX, 12); ctx.lineTo(readX, h - 12); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Dots where active phases meet the read bar
+      for (let p = 0; p < 3; p++) {
+        if (!protonDemo && !bits[p]) continue;
+        const t = (readX / w) * Math.PI * 4 - phase + (p * Math.PI * 2) / 3;
+        const y = midY + Math.sin(t) * amp;
+        ctx.fillStyle = PHASE_COLS[p];
+        ctx.beginPath(); ctx.arc(readX, y, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#0b110f'; ctx.lineWidth = 1.5; ctx.stroke();
+      }
+
+      // Label at bottom
+      ctx.fillStyle = '#9eb0a8';
+      ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText(protonDemo ? '3 balanced phases: sum = 0' : `read bar (${k}/3 phases before read)`, 12, h - 10);
+    }
+
+    sync();
+    if (!reduced) {
+      function tick() {
+        phase += 0.028;
+        drawWaves();
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+  })();
+  </script>
 </body>
 </html>

@@ -1990,3 +1990,44 @@ pub fn big_b_img(list: &[Sub], j: usize, mu: f64, rho: f64, o: &Opts, tol: f64, 
     let b = C::I * (sp.comps[1 + j] - sm.comps[1 + j]) * C::new(0.5 / v[j], 0.0);
     PieceVal { re: b.re, im: b.im, boxes: sp.boxes + sm.boxes, capped: sp.capped + sm.capped }
 }
+
+/// PG6: the arm-F integrand's four half-traces by direct cubature over the shifted period `[-pi, 3 pi]^3`, weight `1/(4 pi)^3`,
+/// balls of radius `rs` on `{0, 2 pi}^3`. `contact` false is not used by the stake.
+pub fn sigma_direct_period(list: &[Sub], z: f64, p: [f64; 3], rho: f64, tol: f64, rs: f64) -> SigmaVal {
+    let f = |l: [f64; 3]| {
+        let c = half_tr_l(sigma_point_fast(list, z, p, rho, Closing::Inside, l, Plant::None));
+        [c[0].re, c[0].im, c[1].re, c[1].im, c[2].re, c[2].im, c[3].re, c[3].im]
+    };
+    let cs = image_shifts(2.0 * PI);
+    let vol = (4.0 * PI).powi(3);
+    let c = integrate_box_with_balls_par_n(&f, &cs, rs, [-PI; 3], [3.0 * PI; 3], tol * vol, 20, lorentz3_threads());
+    let v = c.value;
+    let s = 1.0 / vol;
+    SigmaVal {
+        comps: [C::new(v[0] * s, v[1] * s), C::new(v[2] * s, v[3] * s), C::new(v[4] * s, v[5] * s), C::new(v[6] * s, v[7] * s)],
+        boxes: c.boxes,
+        capped: c.capped,
+    }
+}
+
+/// PG6's image side at the same point, with the same ball radius; `no_contact` is plant PP2.
+pub fn sigma_img_point(list: &[Sub], z: f64, p: [f64; 3], rho: f64, tol: f64, rs: f64, no_contact: bool) -> SigmaVal {
+    let shifts = image_shifts(2.0 * PI);
+    let plant = if no_contact { Plant::NoContact } else { Plant::None };
+    let f = |l: [f64; 3]| {
+        let mut tot = M2::ZERO;
+        for sh in &shifts {
+            tot = tot.add(sigma_point_fast(list, z, p, rho, Closing::Inside, add3(l, *sh), plant));
+        }
+        let c = half_tr_l(tot.sc(C::new(0.125, 0.0)));
+        [c[0].re, c[0].im, c[1].re, c[1].im, c[2].re, c[2].im, c[3].re, c[3].im]
+    };
+    let c = integrate_with_balls_par(&f, &[[0.0; 3]], rs, tol * (2.0 * PI).powi(3), 20);
+    let v = c.value;
+    let s = NORM_L;
+    SigmaVal {
+        comps: [C::new(v[0] * s, v[1] * s), C::new(v[2] * s, v[3] * s), C::new(v[4] * s, v[5] * s), C::new(v[6] * s, v[7] * s)],
+        boxes: c.boxes,
+        capped: c.capped,
+    }
+}

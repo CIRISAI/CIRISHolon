@@ -91,6 +91,11 @@ Inputs: the fugacity `z` (`0 < z <= 1`), the external momentum `p = (p_0, p_1, p
 **Mode 1** (`DIF`): `D = loop(z) - loop(1)`; two values `0.5 (D_00 + D_11)` as `(re, im)`; the other six are `0.0`.
 Step 7 is not evaluated.
 
+**Modes 2 and 3** (the integrator's own test functions; they have a peak of width `m` at each of the
+eight points of `{0, pi}^3` and exact zone integrals). `m = p_0`; `g_a = sin(l_a)`, one `l1_sincos(l_a)` each;
+`d = g_0 g_0 + g_1 g_1 + g_2 g_2 + m m`. Mode 2: the first value is `1.0 / d`. Mode 3: the first value is
+`1.0 / (d * sqrt(d))`. The other seven are `0.0`. `images` is not read: the point is the wrapped `l` alone.
+
 **Images.** `wrap(x) = x - TWO_PI * floor((x + PI) * INV_TWO_PI)`. `l1_point(l)` first wraps each `l_a`.
 With `images = 1` it is the point at the wrapped `l`. With `images = 4` it is
 `0.25 * (f(l) + f(l + (2 pi, 0, 0)) + f(l + (0, 2 pi, 0)) + f(l + (2 pi, 2 pi, 0)))` in that order, the
@@ -134,7 +139,7 @@ Not accepted: the children are pushed in their order with `d + 1` (so the last i
 | 0 | f64 | z |
 | 8, 16, 24 | f64 | p_0, p_1, p_2 |
 | 32 | i32 | images (1 or 4) |
-| 36 | i32 | mode (0 or 1) |
+| 36 | i32 | mode (0 to 3) |
 | 40 | f64 | t0 |
 | 48 | f64 | t1 |
 | 56 | f64 | tol (of one base box) |
@@ -154,7 +159,7 @@ Not accepted: the children are pushed in their order with `d + 1` (so the last i
 §7 as `(global $L1_.. f64 (f64.reinterpret_i64 (i64.const 0x..)))`).
 
 - `l1_set(z f64, p0 f64, p1 f64, p2 f64, images i32, mode i32) -> i32`: stores them and returns 1; where
-  `z <= 0`, `z > 1`, `images` is not 1 or 4, or `mode` is not 0 or 1, it changes nothing,
+  `z <= 0`, `z > 1`, `images` is not 1 or 4, or `mode` is not 0, 1, 2 or 3, it changes nothing,
   adds 1 to `refusals` and returns 0.
 - `l1_grid(t0 f64, t1 f64, nslab i32, tol f64, mind i32, maxd i32) -> i32`: alike, refusing where
   `t1 <= t0`, `tol <= 0` or §3's bounds fail.
@@ -198,6 +203,9 @@ A generator `g`: `s <- s * 6364136223846793005 + 1442695040888963407` (mod `2^64
 - **trig**: for `i = 0 .. 4095`: `x = (g - 0.5) * 40`; pinned: FNV-1a 64 (as `SPEC.md` §7) over the 16 bytes of
   `(l1_sin(x), l1_cos(x))` appended in turn. Then the eleven arguments `0, +-pi/4, +-pi/2, +-pi, +-3, +-1e-9`
   (their f64) pinned value by value.
+- **test functions**: `l1_set(1, 0.01, 0, 0, 1, 2)` and `l1_set(1, 0.01, 0, 0, 1, 3)`: the first 64 uniform
+  points of the point script and the first 64 near points; pinned: the digest of `OUT`. Then the base
+  script's grid and the ids `0, 100, 2303`: `OUT`, `boxes`, `capped`.
 - **point**: for each of `(mode, images)` in `(0, 1), (0, 4), (1, 1), (1, 4)`: `l1_set(z, p, images, mode)` with
   `z = exp(-0.6 * 0.01)`, `p = (0.008, 0, 0)` in mode 0 and `z = exp(-0.01)`, `p = 0` in mode 1 (`exp` the
   kernel's); 256 points `l_a = (g - 0.5) * 2 pi`, then 256 points
@@ -224,6 +232,14 @@ A generator `g`: `s <- s * 6364136223846793005 + 1442695040888963407` (mod `2^64
   stored `0.15623363697`; with one image within `1e-6` of `0.17846153954`; `B_0(0.025)` with four images
   within `1e-6` of `0.0855141933`. (`A = -D / (z - 1)`, `B_0 = i (c_1(p) - c_1(-p)) (0.5 / v_0)`, `v_0` the
   instrument's.)
+- **LG7 the integrator against exact integrals.** Through the referee, modes 2 and 3 summed over every
+  base box and divided by `(2 pi)^3`, at `m = 0.2 / 2^k`, `k = 0 .. 9`, with `rmin = 1e-8 m`, `t1 = ln(pi / 2)`,
+  `nslab = ceil(t1 - ln rmin)`, `maxd = 24`, the box tolerance `1e-8 * (2 pi)^3 / (192 * nslab)`, once with
+  `mind = 3` and once with `mind = 1`. Exact: `I_1(m) = int_0^inf e^(-m^2 t) [e^(-t/2) I_0(t/2)]^3 dt` and
+  `I_2(m) = (2 / sqrt(pi)) int_0^inf sqrt(t) e^(-m^2 t) [e^(-t/2) I_0(t/2)]^3 dt`, formed in the gate by a
+  quadrature of its own, checked at `m = 0.2` against a tensor Gauss rule on the zone. Bar: every one of the
+  forty values within `1e-6` of the exact one. `I_2` grows as `(4 / pi^2) ln(1 / m)`: an error per slab would
+  show as a wrong slope, so the slope of the computed `I_2` over `k = 5 .. 9` is reported against the exact one.
 - **LG4 regime.** No import; `memory.grow` absent; the memory is 497 pages before and after; every
   earlier gate script green on the joined kernel with its pins byte-identical when regenerated.
 - **LG5 speed, staked.** Single thread, the point script's uniform points repeated to one second:

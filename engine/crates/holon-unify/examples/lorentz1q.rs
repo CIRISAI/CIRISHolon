@@ -155,13 +155,12 @@ fn main() {
         println!("outcome=Q1b");
     } else {
         println!(
-            "outcome=number x={:.9} window_term={:.3e} log_term={:.3e} {} ratio={:.4}{}",
+            "outcome=number x={:.9} window_term={:.3e} log_term={:.3e} {} ratio={}",
             xb,
             3.0 * (xb - xa).abs(),
             log_term,
             tail,
-            ratio,
-            if runs { " decaying" } else { "" }
+            if runs { format!("{:.4} decaying", ratio) } else { "n/a".to_string() }
         );
     }
 }

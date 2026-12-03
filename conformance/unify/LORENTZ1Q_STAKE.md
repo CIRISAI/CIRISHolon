@@ -238,48 +238,77 @@ This run is made by the referee (`holon-kernel-ref`, example `l1piece`), which L
 bits. LG5 concerns the WebAssembly kernel's speed and is not a gate of this run. The sentence of section
 1 is read as: the run does not start until LG1, LG2, LG3, LG4 and LG7 are green.
 
-## Amendment 4 (2026-12-03, made after the S1 pieces and the uniform grid were computed and seen)
+## Amendment 4 (2026-12-03, made after the S1 pieces and the uniform grid were computed and seen; revised after its review and before any run under it)
 
-This amendment is made with data in hand, and says so. Every S1 piece at `k = 0 .. 9` on both arms, every
-test function at S1 and S2, the uniform grid of Amendment 2 and one S2 piece (`A` of arm C at `k = 9`) were
-computed before it. No S2 value of a `B_j` exists. A first look at the S1 values was taken and agrees
-with `LORENTZ1R_PREDICTION.md`. What follows changes how the second setting is made. It does not change
-a window, a bar of section 4, the tool, or the form of `N`.
+This amendment is made with data in hand, and says so. Computed before it: every S1 piece at `k = 0 .. 9`
+on both arms, every test function at S1 and S2, the uniform grid of Amendment 2 at the depths that
+amendment names, and one S2 piece (`A` of arm C at `k = 9`: `0.229826928763` against S1's `0.229826928652`).
+No S2 value of a `B_j` exists. A first look at the S1 values was taken and agrees with
+`LORENTZ1R_PREDICTION.md`. What follows changes how the second setting is made. It does not change a
+window, a bar of section 4, the tool, or the form of `N`. In section 1, "The reading uses S2" and
+`|x_j(S1) - x_j(S2)|`, and in section 2 QG1 and the sentence of QG0b that reads a failure at S1 by S2, are
+replaced by A7 and A8 below.
 
-**Why.** S2 cannot be computed for `B_j`. Its tolerance on the piece, `3e-7`, is `3e-7 v_j` on the integral,
-and `v_j` is about `0.8 mu`. Below a tolerance that falls with `mu`, the acceptance test's own difference of
-two rule sums is rounding noise on some boxes, those boxes are cut to the depth cap, and the count of
-boxes leaves its curve. Measured off the staked regulators, `B_0` of arm C at `mu = 0.0022`,
-`rmin = 1e-8 mu`: tolerance `3e-6, 1.5e-6, 1e-6, 6e-7, 4e-7` gives `1.27, 1.51, 1.73, 2.10, 2.53` million boxes
-and values that move by `7.5e-11` in all; tolerance `3e-7` does not finish in fifteen minutes at
-`rmin = 1e-8 mu`, `1e-9 mu` or `1e-10 mu`. At the staked `k = 9`, S2's `B_0` of arm C ran 142 minutes on 14
-threads without finishing and was stopped. The inner cutoff is not the cause: at tolerance `3e-6`,
-`rmin = 1e-10 mu` finishes (`1.33` million boxes) and differs from `rmin = 1e-8 mu` by `7e-11`.
+**Why.** S2 cannot be computed for `B_j`, and the cause is in the integrand's arithmetic. The photon's
+phase is built from `q = 1 - prod_i cos^2(l_i / 2)`, which `SPEC_L1.md` computes as a sum of `sin^2` terms,
+and then from `1 - q`. Where `prod_i cos^2(l_i / 2)` is under `1e-16`, near the corner `(pi, pi, pi)` and
+along the three axes through it, `1 - q` is `0`, `1.1e-16` or `2.2e-16` and nothing between, and the
+integrand takes a few discrete values about `1e-6` of itself apart, changing with a move of `1e-14` in
+`l`. Measured off the staked regulators at `mu = 0.0022`, `B_0` of arm C:
+- tolerance `3e-6, 1.5e-6, 1e-6, 6e-7, 4e-7` on the piece gives `1.27, 1.51, 1.73, 2.10, 2.53` million boxes
+  (16 s at `4e-7` on 16 threads) and values within `7.5e-11`; at `3.6e-7` and below it does not finish in
+  nine minutes. With the depth cap lowered to 8 and to 10 the boxes at the cap are 9,784 and 174,016, all
+  but 96 of them in the cube of `(pi, pi, pi)`, at radius `0.01` to `0.08`, each with an error near `1e-7` of
+  its own integral at every depth.
+- The test functions `f_1`, `f_2` at the same absolute tolerances (`5.3e-9` down to `2e-10`) finish in two
+  seconds with no box at the cap: the acceptance rule is not the cause.
+- With the phase taken from the product (`1 - q = prod_i cos^2(l_i / 2)`, the same function) the integrand
+  is smooth at that point to all printed digits, and the uniform grid's `B_0` moves by `8.1e-11` at
+  `D = 3` and at `D = 4`.
+So the noise moves a piece by about `1e-10`, and it puts a floor under the adaptive tolerance that rises
+as `1 / mu`. The inner cutoff is not the cause: at `3e-6`, `rmin = 1e-10 mu` differs from `1e-8 mu` by `7e-11`.
+At the staked `k = 9`, S2's `B_0` of arm C ran 140 minutes on 14 threads and was stopped.
 
-**A6. The second setting is two, each of which S2 held one half of.**
-- **R, the inner cutoff.** Tolerance `3e-6` on the piece, `rmin = 1e-10 mu`, `mind = 1`, every piece at
-  `k = 5 .. 9` on both arms.
-- **G, the method.** The uniform grid `l1gpu` of Amendment 2 at `rmin = 1e-8 mu`, which has no acceptance
-  rule and so no tolerance. Every piece at `k = 5 .. 9` on both arms is taken at its resolved depth:
-  resolved at `D` when `D - 1` and `D` differ by at most `2.5e-7` on the piece, `D` from 3 to 5. The depths
-  already run stand; at `k = 6, 7, 8` the depth below the one run is added, and a deeper one where that
-  does not resolve.
+**A6. The second setting is four.**
+- **R, the inner cutoff.** Tolerance `3e-6`, `rmin = 1e-10 mu`, `mind = 1`, every piece at `k = 5 .. 9`. It is
+  expected to equal S1 to `1e-9` and is not an independent test of the tolerance.
+- **T, the tolerance.** Tolerance `1e-6`, `rmin = 1e-8 mu`, `mind = 1`, every piece at `k = 5 .. 9`. A piece that
+  does not finish in 30 minutes on 14 threads is stopped and reported; the floor above says `B_j` may not
+  finish at `k = 8` and `9`. `A` is also run at S2 at `k = 5 .. 9`, with the same limit.
+- **G, the method.** The uniform grid at `rmin = 1e-8 mu`, every piece at `k = 5 .. 9`, at its resolved depth.
+  A piece is resolved at `D` when `|v(D) - v(D-1)| <= 2.5e-7` and
+  `|v(D) - v(D-1)| <= 0.5 |v(D-1) - v(D-2)|`, or when both differences are at most `6.25e-8`; `D` from 3 to
+  5, with `D - 2` run where it is not already. This replaces the rule of Amendment 2.
+- **V, the arithmetic.** The uniform grid with the photon's phase taken from the product, at the depth
+  at which G resolved the piece.
 
-**A7. The reading uses S1.** `x_j = x_j(Wb)` at S1. In `N_x` the term `|x_j(S1) - x_j(S2)|` is replaced by
-`max( |x_j(S1) - x_j(R)|, |x_j(S1) - x_j(G)| )`, each from the tool's `alt:`. `L_j(Wa)`, `L_j(Wb)` and `R_j`
-are S1's.
+**A7. The reading uses S1.** `x_j = x_j(Wb)` at S1; `L_j(Wa)`, `L_j(Wb)` and `R_j` are S1's. In `N_x` the
+term `|x_j(S1) - x_j(S2)|` is the largest of `|x_j(S1) - x_j(R)|`, `|x_j(S1) - x_j(G)|`, `|x_j(S1) - x_j(V)|`,
+and `|x_j(S1) - x_j(T)|` where every piece of T on `Wb` finished.
 
-**A8. Gates.** QG1 is: every piece at `k = 5 .. 9` agrees between S1 and R to `1e-6`. QG1b is: every piece
-at `k = 5 .. 9` is resolved on the grid at `D <= 5`, and its resolved value agrees with S1 to `1e-6`. A piece
-not resolved at `D = 5` makes its arm Q1, "the grid is not resolved". The lane's own gates of Amendment 2
-stand. A4 of Amendment 2 stands with S1 and R in the place of S1 and S2. QG0b at S2 stands as made (forty
-of forty within `1e-6`, the test functions' tolerance is not divided by `v_j`).
+**A8. Gates.**
+- QG1: every piece at `k = 5 .. 9` agrees between S1 and R to `1e-6`; every piece of T that finished, and
+  every `A` at S2 that finished, agrees with S1 to `1e-6`.
+- QG1b: every piece at `k = 5 .. 9` is resolved on the grid at `D <= 5` and its resolved value agrees with
+  S1 to `1e-6`. A piece not resolved at `D = 5` makes its arm Q1, "the grid is not resolved".
+- QG1c: every piece of V agrees with G at the same depth to `1e-6`. The largest difference is reported.
+- The lane's own gates of Amendment 2 stand, and one is added: `I_1` and `I_2` at `m = mu_k`, `k = 5 .. 9`,
+  at each depth at which a piece of that `k` is taken, agree with the exact values to `1e-6 * 0.8 mu_k`.
+  Where one does not, the pieces of that `k` at that depth are taken one depth deeper; at `D = 5`, Q1.
+- QG0b is read at S1: a failure at S1 is a failure of the gate, and the S2 values are reported. Added:
+  `f_1` and `f_2` at `k = 5 .. 9` at an integral tolerance of `3e-6 * 0.8 mu_k`, which is S1's tolerance on
+  `B_j`, are within `1e-6 * 0.8 mu_k` of the exact values.
+- A4 of Amendment 2 stands with S1 and R in the place of S1 and S2. A piece of the `mind = 3` rerun that
+  does not finish in 30 minutes on 14 threads fails its gate.
 
-**Plant QP5** stands as Amendment 2 wrote it, against S1.
+**Plant QP5.** `B_0` of arm C at `k = 9` taken from the lane at the deepest depth below its resolved depth
+whose value differs from the resolved value by more than `1e-6`. It must convict QG1b. If there is no
+such depth, down to `D = 0`, the plant is reported as not constructible with the differences at each depth.
 
-**What is lost.** No adaptive run tighter than S1 exists at these regulators, so S1's tolerance is tested
-by the grid alone. The grid is the stronger test of the two, since it shares no acceptance rule with S1;
-it shares the tiling, the map and the rule, as Amendment 2's reach paragraph says. The capped boxes of
-S1 rise with `k` on arm P (`B_0`: 48, 32, 168, 568, 1056 at `k = 5 .. 9`), which is the same rounding floor
-coming up toward S1's tolerance: `k = 9` is near the smallest regulator this integrator reaches in double
-precision at `3e-6`.
+**What is lost.** No adaptive run at a tolerance under `3e-6` exists at the smallest regulators, where the
+noise floor is. S1's tolerance is tested there by the grid, which shares no acceptance rule with it, and
+the noise itself by V. G, V and S1 share the tiling, the map and the rule, as Amendment 2's reach
+paragraph says. The capped boxes of S1 rise with `k` on arm P (`B_0`: 48, 32, 168, 568, 1056 at
+`k = 5 .. 9`): that is this floor coming up toward S1's tolerance, and `k = 9` is near the smallest
+regulator this arithmetic reaches at `3e-6`. `SPEC_L1.md` owes an amendment that takes the phase from the
+product; it changes the tier's bits and is its own stake.

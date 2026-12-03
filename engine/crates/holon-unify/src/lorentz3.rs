@@ -2170,3 +2170,18 @@ pub fn sig_diff_point_abs(list: &[Sub], mu: f64, rho: f64, l: [f64; 3], shifts: 
     }
     (acc.re * acc.re + acc.im * acc.im).sqrt() / shifts.len() as f64
 }
+
+/// The image-mean `(1/2) tr [loop(z) - loop(1)]` at one `l` as `(re, im)`: exactly the body of [`sig_diff_img_ls`]'s closure
+/// (the integrand of `A` before its integral), public for the L1 kernel's referee gate LG2 (`kernel/SPEC_L1.md` section 9).
+pub fn sig_diff_point(list: &[Sub], mu: f64, rho: f64, l: [f64; 3], shifts: &[[f64; 3]]) -> (f64, f64) {
+    let zb = (-(n_frames(list) as f64) * mu).exp();
+    let po = PlantOpts::default();
+    let mut acc = C::ZERO;
+    for sh in shifts {
+        let pd = point_data(list, [0.0; 3], rho, add3(l, *sh), false, false);
+        let d = loop_from(&pd, zb, Closing::Inside, &po).sub(loop_from(&pd, 1.0, Closing::Inside, &po));
+        acc = acc + d.tr() * C::new(0.5, 0.0);
+    }
+    let n = shifts.len() as f64;
+    (acc.re / n, acc.im / n)
+}

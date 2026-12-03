@@ -1,0 +1,34 @@
+N_meas = 1.026028e61; m_light(N_meas) = 2.24036 meV; n* = 1.68561e4; g* = 228.75; v = 174 GeV (record); joining constant 3.3355e65
+
+=== v at y_nu = 1
+r(174) = 1.92861  MET;  r(246) = 0.48273  MISS-LOW
+V1     r(174) = 1.92861 against the record 1.92861 (relative 8.24e-7, limit 1e-5): holds
+V2     r(246)/r(174) = 0.2502975 against (174/246)^4 = 0.2502975 (relative 2.22e-16, limit 1e-6): holds
+V3     r(246) = 0.48273 against 0.48273 (relative 6.80e-6, limit 3e-5): holds
+V4     band in m_D = y_nu v: [172.43, 243.85] GeV against [172.426, 243.847]; 174 inside true, 246 outside true: holds
+
+=== y at v = 174
+   y_nu = 0.900000: r = 2.939509, r/r(1) = 1.5241579, y_nu^-4 = 1.5241579, relative 0.00e0
+   y_nu = 1.100000: r = 1.317268, r/r(1) = 0.6830135, y_nu^-4 = 0.6830135, relative 1.11e-16
+   y_nu = 1.189207: r = 0.964306, r/r(1) = 0.5000000, y_nu^-4 = 0.5000000, relative 5.55e-16
+   y_nu = 1.500000: r = 0.380960, r/r(1) = 0.1975309, y_nu^-4 = 0.1975309, relative 2.22e-16
+Y1     r(y_nu)/r(1) = y_nu^-4 at y = 0.9, 1.1, 2^(1/4), 1.5 (limit 1e-6): holds
+Y2     r(246, 1) against r(174, 246/174): relative 0.00e0; engine against closed form, worst relative 4.44e-16 (limit 1e-9): holds
+Y3     y_needed = r_1^(1/4) = 1.17845 (staked 1.178450); band in y_nu at v = 174: [0.99095, 1.40142] (staked [0.990954, 1.401421]): holds
+
+=== the coupling the frame's spectra give
+   T* = 1.8767e16 GeV; lambda^2(m~ = 2.24 meV) = 1.38908; y_spec = 1.17859; y_needed = 1.17845 (relative 1.20e-4); y_spec inside the y band: true
+Y4     lambda^2 = 1.38908 against the record 1.389 (absolute 7.90e-5, limit 7e-4): holds
+   m~ = 2.24 meV: identity 0.9995186 (staked 0.99952); n* = 1.68561e4: r(y_spec) = 0.9995186; n* = 7.30602e3: r(y_spec) = 0.9995186; n* = 4.05537e4: r(y_spec) = 0.9995186; worst relative 1.38e-6
+   m~ = 8.94 meV: identity 0.0627497 (staked 0.06275); n* = 1.68561e4: r(y_spec) = 0.0627497; n* = 7.30602e3: r(y_spec) = 0.0627497; n* = 4.05537e4: r(y_spec) = 0.0627497; worst relative 4.24e-6
+Y5     r(y_spec) = sin^4 beta (m_light/m~)^2 at m~ = 2.24 and 8.94 meV, at three n* (identity 1e-9; paper value 1e-5): holds
+   reading: with y taken from the spectrum the relation returns its own lightest neutrino; r = 0.99952 is the identity, not a test.
+
+=== plants
+P-v3   V2 test on v^-3: ratio 0.35387 against 0.25030 (relative 4.14e-1, limit 1e-6): caught
+P-y2   Y1 test on y_nu^-2 at y_nu = 2^(1/4): ratio 0.70711 against 0.5 (limit 1e-6): caught
+P-mix  Y5 test with T* at g* = 106.75: r = 0.68280, identity 0.99952 (ratio 0.6831, limit 1e-9): caught
+
+=== branch
+B1 v = 174 holds, v = 246 does not (band in m_D = [172.426, 243.847] GeV; band in y at v = 174 = [0.991, 1.401])
+checks failed 0, plants not caught 0

@@ -1,0 +1,68 @@
+=== M: the lightest meson on the chain (links.rs `nonrelativistic_meson`, m/g = 1.6, 1.0188 the first zero of Ai')
+M1 SU(3), C_F = 4/3                          value 3.8647445255e0 -> 3.8647000000e0 (staked 3.8647000000e0, 5 digits): holds
+      differs from the record's 3.86480e0 at the last digit: true
+M2 SU(2), C_F = 3/4                          value 3.6529703623e0 -> 3.6530000000e0 (staked 3.6530000000e0, 5 digits): holds
+      differs from the record's 3.65290e0 at the last digit: true
+M3 ratio 3.5196 / SU(2)                      value 9.6348988656e-1 -> 9.6349000000e-1 (staked 9.6349000000e-1, 5 digits): holds
+      differs from the record's 9.63510e-1 at the last digit: true
+M4 centre = SU(3) x ratio                    value 3.7236422644e0 -> 3.7236000000e0 (staked 3.7236000000e0, 5 digits): holds
+      differs from the record's 3.72380e0 at the last digit: true
+M5a (instrument check) 2m + 1.0188 x 0.6525  value 3.8647670000e0 -> 3.8648000000e0 (staked 3.8648000000e0, 5 digits): holds
+M5b 3.5196 / 3.6529                          value 9.6350844534e-1 -> 9.6351000000e-1 (staked 9.6351000000e-1, 5 digits): holds
+M5c 3.8648 x 0.96351                         value 3.7237734480e0 -> 3.7238000000e0 (staked 3.7238000000e0, 5 digits): holds
+M6 SU(3)                                     value 3.86474453e0, quoted 3.86480000e0, relative difference 1.44e-5 (bar 5e-4): holds
+M6 SU(2)                                     value 3.65297036e0, quoted 3.65290000e0, relative difference 1.93e-5 (bar 5e-4): holds
+M6 ratio                                     value 9.63489887e-1, quoted 9.63510000e-1, relative difference 2.09e-5 (bar 5e-4): holds
+M6 centre                                    value 3.72364226e0, quoted 3.72380000e0, relative difference 4.24e-5 (bar 5e-4): holds
+PM sigma = C_F (not C_F/2): SU(3) 4.25522 against 3.8648: differs (plant caught)
+M summary: digits M1 holds M2 holds M3 holds M4 holds; record chain M5 holds; substance M6 holds
+=== G: GROUP-1's count (group.rs `groups()`, `Algebra::irreps_up_to`)
+G1 groups() has 30 listed algebras (A1-A8, B2-B8, C3-C8, D4-D8, E6, E7, F4, G2; staked 30); E8, also of rank 8, is the thirty-first and is not in groups(): holds
+G2 algebras with an irreducible representation of dimension 2 to 32: 29 (staked 29); without: ["E7"] (staked ["E7"]): holds
+G3 irreducible representations of dimension 2 to 32 over the 30: 132 (staked 132): holds
+G4 E7: nontrivial irreps of dimension at most 55: 0 (staked 0); smallest nontrivial: Some(56) (staked Some(56)): holds
+G5 E8 (the thirty-first, not in groups()): nontrivial irreps of dimension at most 247: 0 (staked 0); smallest: Some(248) (staked Some(248)): holds
+PG E7 searched to dimension 56 finds a nontrivial irrep: true (plant caught)
+G6 52 complex, 50 real, 30 pseudoreal, 4 anomaly-free hits: from the record (conformance/unify/GROUP1_RESULTS.md), not recomputed here
+=== C: the cell length (cell.rs `species_total`, `cell_length`)
+C1 mean of the three axis cuts               value 4.3430333333e-1 -> 4.3430000000e-1 (staked 4.3430000000e-1, 4 digits): holds
+C2 k_total low                               value 2.6345740994e0 -> 2.6300000000e0 (staked 2.6300000000e0, 3 digits): holds
+C2 k_total central                           value 3.1114051360e0 -> 3.1100000000e0 (staked 3.1100000000e0, 3 digits): holds
+C2 k_total high                              value 3.4451842073e0 -> 3.4500000000e0 (staked 3.4500000000e0, 3 digits): holds
+C3 l low = 2 sqrt(k)                         value 3.2462742333e0 -> 3.2500000000e0 (staked 3.2500000000e0, 3 digits): holds
+C3 l central                                 value 3.5278351072e0 -> 3.5300000000e0 (staked 3.5300000000e0, 3 digits): holds
+C3 l high                                    value 3.7122414832e0 -> 3.7100000000e0 (staked 3.7100000000e0, 3 digits): holds
+C4 w_F = k1 / 8                              value 5.4287875000e-2 -> 5.4290000000e-2 (staked 5.4290000000e-2, 4 digits): holds
+C4 one Weyl cone, 2 sqrt(w_F)                value 4.6599517165e-1 -> 4.6600000000e-1 (staked 4.6600000000e-1, 3 digits): holds
+PC l = 2 k: 5.269 to 6.890 against 3.25 to 3.71: caught
+C5 the printed k = 2.63 and 3.45 would give l = 3.243 and 3.715: the unrounded k carries the staked l
+=== K: kappa alpha / pi at alpha = 1/105 (kappa from LORENTZ1_RESULTS.md and LORENTZ2_RESULTS.md)
+K1 kappa = -6.5584 (with partners)           value -1.9881938643e-2 -> -1.9900000000e-2 (staked -1.9900000000e-2, 3 digits): holds
+K2 kappa = -3.063 (split walk)               value -9.2855541084e-3 -> -9.3000000000e-3 (staked -9.3000000000e-3, 2 digits): holds
+K3 kappa = -4.690 (Cayley walk)              value -1.4217841583e-2 -> -1.4000000000e-2 (staked -1.4000000000e-2, 2 digits): holds
+K4 band 0.11 x alpha/pi                      value 3.3346749981e-4 -> 3.3000000000e-4 (staked 3.3000000000e-4, 2 digits): holds
+    reported: the record's lower figure 3.5e-4 differs from 3.3347e-4; it is what alpha = 1/100 gives (3.5014e-4)
+K4 band 0.30 x alpha/pi                      value 9.0945681767e-4 -> 9.0000000000e-4 (staked 9.0000000000e-4, 1 digits): holds
+PK alpha = 1/137.036: -1.5234e-2 against -1.99e-2: caught
+=== J: the joining constant over n*
+J1 joining constant, g* = 106.75             value 4.8826750328e65 -> 4.8830000000e65 (staked 4.8830000000e65, 4 digits): holds
+J2 coefficient 0.3455 / h, g* = 106.75       value 2.0144137057e-2 -> 2.0100000000e-2 (staked 2.0100000000e-2, 3 digits): holds
+J3 joining constant, g* = 228.75             value 3.3355020445e65 -> 3.3360000000e65 (staked 3.3360000000e65, 4 digits): holds
+J4 N_pred = K_join / n*                      value 1.9788100714e61 -> 1.9790000000e61 (staked 1.9790000000e61, 4 digits): holds
+J5 r = N_pred / N_meas                       value 1.9286115901e0 -> 1.9290000000e0 (staked 1.9290000000e0, 4 digits): holds
+J6 r with the printed 4.883e65               value 2.8231982872e0 -> 2.8230000000e0 (staked 2.8230000000e0, 4 digits): holds
+J7 margin to the upper edge (2 - r) / 2      value 3.5694204938e-2 -> 3.6000000000e-2 (staked 3.6000000000e-2, 2 digits): holds
+=== H: the horizon, the Hubble radius and 3 / N^2 (H0 = 67.4, Omega_Lambda = 0.685)
+H1 n = c / (H0 cell), cells                  value 8.4918951935e60 -> 8.4918950000e60 (staked 8.4918950000e60, 7 digits): holds
+H2 N = n / sqrt(Omega_Lambda), cells         value 1.0260283001e61 -> 1.0260280000e61 (staked 1.0260280000e61, 7 digits): holds
+H3 3 / N^2, cell^-2                          value 2.8497225253e-122 -> 2.8497230000e-122 (staked 2.8497230000e-122, 7 digits): holds
+H4 3 / N^2, m^-2                             value 1.0908946513e-52 -> 1.0908950000e-52 (staked 1.0908950000e-52, 7 digits): holds
+H5 horizon radius N l_P, m                   value 1.6583233702e26 -> 1.6580000000e26 (staked 1.6580000000e26, 4 digits): holds
+H6 horizon, billion light-years (instrument check, same quantity as H7) value 1.7528491854e1 -> 1.7500000000e1 (staked 1.7500000000e1, 3 digits): holds
+H7 N frames in Gyr (FRAME_SUMMARY n_frames_gyr; instrument check, same quantity as H6) value 1.7528493913e1 -> 1.7528490000e1 (staked 1.7528490000e1, 7 digits): holds
+H8 n / N (instrument check)                  value 8.2764726786e-1 -> 8.2764730000e-1 (staked 8.2764730000e-1, 7 digits): holds
+H9 Hubble radius c / H0, billion light-years value 1.4507408393e1 -> 1.4500000000e1 (staked 1.4500000000e1, 3 digits): holds
+PH (instrument check) N = n (no 1/sqrt(Omega_Lambda)): 14.507 billion light-years against 17.5: caught
+H10 the observable universe's radius, about 46 billion light-years: from the record, a standard figure not opened, not recomputed here
+=== branches
+B2: every staked figure holds to its quoted digits

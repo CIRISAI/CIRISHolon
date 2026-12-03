@@ -1,0 +1,65 @@
+g* = 106.75 -> 228.75; h = 17.1511 -> 25.1066; factors: n_M 0.683130, eta 1.463850, n 1, T 0.826517
+
+=== (a) the first matter table at g* = 228.75
+A1       baseline at g* = 106.75: n_M worst 1.25e-4 (1e-3); 24 excess entries worst 4.59e-5 (1e-3); epoch T worst 2.10e-3 (3e-3); 14 table-(b) T worst 3.84e-5 (1e-3): holds
+A2       every recomputed entry against factor x its g* = 106.75 value: worst relative 3.33e-16 (limit 1e-9); factors n_M 0.683130, eta 1.463850, T 0.826517: holds
+   n_M at g* = 228.75: ["5.9370e10", "5.9370e6", "1.0013e5", "5.2839e4"]
+   tau-ladder entries >= 1 at g* = 228.75: [(1.06e16, 10, "max", 1.0525147803829054)]; K = 10 kappa = 0.2 entry at M = 1.06e16: 0.9345
+A3       n_M values within 1e-3: true; K = 10 maximum at M = 1.06e16 = 1.0525 (staked 1.0525, 1e-3); tau entries >= 1: 1 (staked exactly 1 of 48): holds
+   reported, supersymmetric d = 8.92e-3: tau entries >= 1: 0; largest 0.9780 (paper 0.978, none)
+   epoch edges: printed (1.2500e16, 1.8500e16) -> (1.03315e16, 1.52906e16); from n: K = 10 1.25024e16 -> 1.03334e16, K = 46 1.84612e16 -> 1.52585e16
+   unscaled edges: m_S = Some(522.0534157984928) and Some(1723.8813195017608) (RUNNING1: 522 and 1724)
+A5       bisection at the unscaled epoch gives Some(522.0534157984928) and Some(1723.8813195017608) against 522 and 1724 (1 %): holds
+   window at g* = 228.75 (d fixed): [931.3, 3095.3] GeV; 3000 GeV inside: true
+A4       edges 931.3 and 3095.3 GeV against brackets [840, 1020] and [2790, 3410]: holds
+   reported, second version (d = 8.92e-3, T x 1.037417): epoch (1.07180e16, 1.58627e16); window [Some(832.7867929490566), Some(2764.3937694694214)] GeV (paper 835, 2770)
+   plants
+P-exp    A2 on h ~ g*: n_M factor 0.4667 against 0.683130 (limit 1e-9): caught
+P-T      A2 on T ~ g*^(-1/2): factor 0.6831 against 0.826517 (limit 1e-9): caught
+
+=== (b) the partner window from the couplings alone
+   inputs removed (W_A keeps the 1 to 10 TeV prior of D_BAND; W_B does not): the epoch interval (1.25e16, 1.85e16), g* = 106.75 inside it, tan beta set by the reader (scanned: 10, 30, 50). D_BAND = 0.69.
+   W_B band = 3 sigma of alpha_s alone = 0.19424
+   W_A tan beta 50: [91.2 (floor M_Z), 37271.5] GeV; contains [522, 1724]: true
+   W_A tan beta 30: [105.2, 49778.1] GeV; contains [522, 1724]: true
+   W_A tan beta 10: [112.6, 53780.8] GeV; contains [522, 1724]: true
+B1       W_A at tan beta 10, 30, 50 contains [522, 1724]; the tan beta 50 lower edge is the floor M_Z: holds
+B2       W_A upper edge at tan beta 50 = 37271.5 GeV in [3.0e4, 4.85e4]: holds
+   W_B tan beta 50: [727.7, 4048.8] GeV; contains 1724: true; excludes 522: true
+   W_B tan beta 30: [948.1, 5373.7] GeV; contains 1724: true; excludes 522: true
+   W_B tan beta 10: [1021.5, 5803.8] GeV; contains 1724: true; excludes 522: true
+   union of W_B over tan beta 10, 30, 50 (the couplings-only window): [727.7, 5803.8] GeV
+   W_B contains the present window: false
+B3       W_B = [727.7, 4048.8] GeV against brackets [620, 840] (above 522: true) and [3430, 4650] (above 1724: true): holds
+   W_p = [91.2, 18801.8] GeV (proton limit 2.4e34 yr, k = 1); least tau_p over 522, 1000, 1724 GeV = 4.589e35 yr
+B4       W_p upper edge 18801.8 GeV in [1.41e4, 2.35e4]; above 1724; least tau_p in the present window 4.589e35 >= 2.4e34: holds
+B5       baseline bisection Some(522.0534157984928) and Some(1723.8813195017608) (same run as A5): holds
+P-band   |D| <= 0.069 gives [1262.7, 2323.2] GeV; contains [522, 1724]: false: caught
+
+=== (c) the fifteen predictions: inputs and counted independent
+    1 w = -1, Lambda = 3/N^2                       in ["H0OL"] out ["N"]; depends on [2]; fed by []
+    2 share curve, 55.78 km/s/Mpc                  in ["N", "H0OL"] out ["CURVE"]; depends on [1]; fed by [1]
+    3 neutrino sum 61.36 meV                       in ["N", "NUFIT"] out ["SUM"]; depends on []; fed by [1]
+    4 partner window 522 to 1724 GeV               in ["EPOCH1", "PDG24", "READER"] out ["WINDOW"]; depends on []; fed by [8, 11]
+    5 one coupling 1/26.025                        in ["PDG24", "READER", "MS"] out ["MU", "ALPHAU"]; depends on []; fed by []
+    6 tan beta 45 to 55                            in ["WALK", "READER", "N", "JOINREL"] out ["TANB"]; depends on [11]; fed by [1]
+    7 proton lifetime                              in ["MU", "ALPHAU"] out ["TAUP"]; depends on [5]; fed by [5]
+    8 right-handed neutrino mass                   in ["WALK1", "CHARGES"] out ["EPOCH1"]; depends on []; fed by []
+    9 step law, constant read                      in ["STEPLAW"] out ["DIFF0"]; depends on [10]; fed by []
+   10 no phase, sectors alike give zero            in ["STEPLAW"] out ["SYM0"]; depends on [9]; fed by []
+   11 origin of matter, final horizon 1.979e61     in ["WALK1", "WALK", "READER", "N", "JOINREL"] out ["EPOCH1", "TSTAR", "NPRED"]; depends on []; fed by [1]
+   12 order coefficient at washout 50, 55, 60      in ["ORDERC"] out ["COEF"]; depends on []; fed by []
+   13 SU(3) meson 3.7238                           in ["LINKS"] out ["MESON"]; depends on []; fed by []
+   14 cell width                                   in ["CELLW"] out ["WIDTH"]; depends on []; fed by []
+   15 four-qubit stabilizer fidelity               in ["STABF"] out ["FID4"]; depends on []; fed by []
+   C1 (a function of another's inputs and output alone; mutual pairs counted once): 11 independent: [1, 3, 4, 5, 8, 9, 11, 12, 13, 14, 15]
+   C2 (of those, using no other prediction's output): 8 independent: [1, 5, 8, 9, 12, 13, 14, 15]
+   C3 (WALK1, WALK, STEPLAW, ORDERC merged into MODEL; reported): C1 9 [1, 3, 4, 5, 6, 8, 13, 14, 15]; C2 [1, 5, 8, 13, 14, 15]
+   C2 with row 4's EPOCH1 removed (reported): C1 10 [1, 3, 5, 8, 9, 11, 12, 13, 14, 15]; C2 [1, 5, 8, 9, 12, 13, 14, 15]
+P-table  prediction 4 with inputs WALK1, READER: C1 counts 10 (was 11); 4 counted: false: caught
+   (reported, not staked: the counts above are the stake's table under its rule)
+
+=== branches
+part (a): A-B3: A3 and A4 hold
+part (b): B-B4: all hold; the couplings alone at 3 sigma of alpha_s allow about 730 to 4040 GeV at tan beta 50; W_A (RUNNING1 band, 1 to 10 TeV prior) contains 522 to 1724 with margin; the present window is not a coupling result
+checks failed 0, plants not caught 0

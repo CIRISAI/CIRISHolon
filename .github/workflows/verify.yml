@@ -35,6 +35,19 @@ jobs:
       - name: Axiom audit (no sorries, standard axioms only)
         working-directory: lean
         run: lake env lean Audit/AxiomAudit.lean
+      # The frame's schedule as a TLA+ state machine: the spec must pass and its planted
+      # break must be caught (formal/tla/README.md).
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Cache tla2tools v1.7.4 (the pinned TLC)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ciris-kernel
+          key: tla2tools-1.7.4-936a262061c9
+      - name: Model-check the frame (TLC)
+        run: tools/tla_check.sh
 
   engine:
     name: Engine gates (Rust)

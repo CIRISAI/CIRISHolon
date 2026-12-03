@@ -1,0 +1,98 @@
+=== G0, instrument (standing values: Phi = 2, T = 512, delta = 5.859375e-3, h = 3.906250e-3; sin^2 chi = 0.750000000000)
+  nodes found: 36 (second search 36, same set: true); largest |v| at a node 2.097e-12; largest |G(SUBS) - G(closed)| 3.553e-15
+  cubic's coefficients against the explicit 3x3 map: largest difference 4.441e-16
+  node G = 3.5, standing: closed form 4.889531e-3, map iterated 4.889176e-3  (agree)
+  |q| = 0.05, standing: closed form 1.318509e-6, map iterated 1.318509e-6  (agree)
+  node G = 24, 10 x delta: closed form 4.882813e-3, map iterated 4.882812e-3  (agree)
+G0: holds
+=== the 36 nodes of beat P, by G (Gamma per beat and half-life in beats; standing, then 10 x delta)
+  k/pi = (0.000000, 0.000000, 0.000000) gap 0  hand +1 speeds 1.000000 1.000000 1.000000  G = 0.000000  Gamma 0.0000e0 (half-life inf)  10x: 0.0000e0 (inf)
+  k/pi = (0.000000, 0.000000, 1.666667) gap pi hand +1 speeds 0.061004 0.227671 1.000000  G = 3.500000  Gamma 4.8895e-3 (half-life 141.8)  10x: 4.8829e-3 (142.0)
+  k/pi = (0.000000, 1.666667, 0.000000) gap pi hand +1 speeds 0.061004 0.227671 1.000000  G = 3.500000  Gamma 4.8895e-3 (half-life 141.8)  10x: 4.8829e-3 (142.0)
+  k/pi = (1.666667, 0.000000, 0.000000) gap pi hand +1 speeds 0.061004 0.227671 1.000000  G = 3.500000  Gamma 4.8895e-3 (half-life 141.8)  10x: 4.8829e-3 (142.0)
+  k/pi = (0.333333, 0.000000, 0.000000) gap pi hand +1 speeds 0.061004 0.227671 1.000000  G = 3.500000  Gamma 4.8895e-3 (half-life 141.8)  10x: 4.8829e-3 (142.0)
+  k/pi = (0.000000, 0.000000, 0.333333) gap pi hand +1 speeds 0.061004 0.227671 1.000000  G = 3.500000  Gamma 4.8895e-3 (half-life 141.8)  10x: 4.8829e-3 (142.0)
+  k/pi = (0.000000, 0.333333, 0.000000) gap pi hand +1 speeds 0.061004 0.227671 1.000000  G = 3.500000  Gamma 4.8895e-3 (half-life 141.8)  10x: 4.8829e-3 (142.0)
+  k/pi = (0.212071, 1.787929, 0.212071) gap pi hand -1 speeds 0.110527 0.110527 0.684473  G = 4.857980  Gamma 4.8863e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (0.212071, 0.212071, 1.787929) gap pi hand -1 speeds 0.110527 0.110527 0.684473  G = 4.857980  Gamma 4.8863e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (1.787929, 0.212071, 0.212071) gap pi hand -1 speeds 0.110527 0.110527 0.684473  G = 4.857980  Gamma 4.8863e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (1.787929, 1.787929, 1.787929) gap pi hand -1 speeds 0.110527 0.110527 0.684473  G = 4.857980  Gamma 4.8863e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (0.000000, 1.333333, 0.000000) gap 0  hand +1 speeds 0.183013 0.683013 1.000000  G = 7.500000  Gamma 4.8843e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (0.000000, 0.000000, 1.333333) gap 0  hand +1 speeds 0.183013 0.683013 1.000000  G = 7.500000  Gamma 4.8843e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (0.000000, 0.666667, 0.000000) gap 0  hand +1 speeds 0.183013 0.683013 1.000000  G = 7.500000  Gamma 4.8843e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (0.000000, 0.000000, 0.666667) gap 0  hand +1 speeds 0.183013 0.683013 1.000000  G = 7.500000  Gamma 4.8843e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (0.666667, 0.000000, 0.000000) gap 0  hand +1 speeds 0.183013 0.683013 1.000000  G = 7.500000  Gamma 4.8843e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (1.333333, 0.000000, 0.000000) gap 0  hand +1 speeds 0.183013 0.683013 1.000000  G = 7.500000  Gamma 4.8843e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (0.000000, 0.000000, 1.000000) gap pi hand -1 speeds 0.333333 0.333333 1.000000  G = 8.000000  Gamma 4.8841e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (0.000000, 1.000000, 0.000000) gap pi hand -1 speeds 0.333333 0.333333 1.000000  G = 8.000000  Gamma 4.8841e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (1.000000, 0.000000, 0.000000) gap pi hand -1 speeds 0.333333 0.333333 1.000000  G = 8.000000  Gamma 4.8841e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (0.000000, 1.000000, 1.000000) gap 0  hand -1 speeds 0.333333 0.333333 0.333333  G = 16.000000  Gamma 4.8831e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (1.000000, 0.000000, 1.000000) gap 0  hand -1 speeds 0.333333 0.333333 0.333333  G = 16.000000  Gamma 4.8831e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (1.000000, 1.000000, 0.000000) gap 0  hand -1 speeds 0.333333 0.333333 0.333333  G = 16.000000  Gamma 4.8831e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (1.500000, 0.500000, 1.500000) gap 0  hand -1 speeds 0.333333 0.333333 0.333333  G = 18.000000  Gamma 4.8831e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (0.500000, 0.500000, 0.500000) gap 0  hand -1 speeds 0.333333 0.333333 0.333333  G = 18.000000  Gamma 4.8831e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (0.500000, 1.500000, 0.500000) gap pi hand +1 speeds 0.333333 0.333333 0.333333  G = 18.000000  Gamma 4.8831e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (0.500000, 1.500000, 1.500000) gap 0  hand -1 speeds 0.333333 0.333333 0.333333  G = 18.000000  Gamma 4.8831e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (0.500000, 0.500000, 1.500000) gap pi hand +1 speeds 0.333333 0.333333 0.333333  G = 18.000000  Gamma 4.8831e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (1.500000, 0.500000, 0.500000) gap pi hand +1 speeds 0.333333 0.333333 0.333333  G = 18.000000  Gamma 4.8831e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (1.500000, 1.500000, 0.500000) gap 0  hand -1 speeds 0.333333 0.333333 0.333333  G = 18.000000  Gamma 4.8831e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (1.500000, 1.500000, 1.500000) gap pi hand +1 speeds 0.333333 0.333333 0.333333  G = 18.000000  Gamma 4.8831e-3 (half-life 141.9)  10x: 4.8828e-3 (142.0)
+  k/pi = (0.787929, 1.212071, 0.787929) gap pi hand -1 speeds 0.236838 0.543035 0.543035  G = 23.725613  Gamma 4.8830e-3 (half-life 142.0)  10x: 4.8828e-3 (142.0)
+  k/pi = (0.787929, 0.787929, 1.212071) gap pi hand -1 speeds 0.236838 0.543035 0.543035  G = 23.725613  Gamma 4.8830e-3 (half-life 142.0)  10x: 4.8828e-3 (142.0)
+  k/pi = (1.212071, 0.787929, 0.787929) gap pi hand -1 speeds 0.236838 0.543035 0.543035  G = 23.725613  Gamma 4.8830e-3 (half-life 142.0)  10x: 4.8828e-3 (142.0)
+  k/pi = (1.212071, 1.212071, 1.212071) gap pi hand -1 speeds 0.236838 0.543035 0.543035  G = 23.725613  Gamma 4.8830e-3 (half-life 142.0)  10x: 4.8828e-3 (142.0)
+  k/pi = (1.000000, 1.000000, 1.000000) gap pi hand +1 speeds 0.333333 0.333333 0.333333  G = 24.000000  Gamma 4.8830e-3 (half-life 142.0)  10x: 4.8828e-3 (142.0)
+=== the orbits by G
+  G =   0.000000: 1 nodes; Gamma 0.0000e0 (half-life of |f|^2 inf beats); at 10 x delta 0.0000e0 (inf)
+  G =   3.500000: 6 nodes; Gamma 4.8895e-3 (half-life of |f|^2 141.8 beats); at 10 x delta 4.8829e-3 (142.0)
+  G =   4.857980: 4 nodes; Gamma 4.8863e-3 (half-life of |f|^2 141.9 beats); at 10 x delta 4.8828e-3 (142.0)
+  G =   7.500000: 6 nodes; Gamma 4.8843e-3 (half-life of |f|^2 141.9 beats); at 10 x delta 4.8828e-3 (142.0)
+  G =   8.000000: 3 nodes; Gamma 4.8841e-3 (half-life of |f|^2 141.9 beats); at 10 x delta 4.8828e-3 (142.0)
+  G =  16.000000: 3 nodes; Gamma 4.8831e-3 (half-life of |f|^2 141.9 beats); at 10 x delta 4.8828e-3 (142.0)
+  G =  18.000000: 8 nodes; Gamma 4.8831e-3 (half-life of |f|^2 141.9 beats); at 10 x delta 4.8828e-3 (142.0)
+  G =  23.725613: 4 nodes; Gamma 4.8830e-3 (half-life of |f|^2 142.0 beats); at 10 x delta 4.8828e-3 (142.0)
+  G =  24.000000: 1 nodes; Gamma 4.8830e-3 (half-life of |f|^2 142.0 beats); at 10 x delta 4.8828e-3 (142.0)
+=== N1
+  g = 1 - cos: nodes with G < 1e-12: 1
+    k/pi = (0.000000, 0.000000, 0.000000)  G = 0.000e0  corner
+  g = 1 - cos: smallest G among the others 3.500000000, at 6 nodes
+  g = 1 - cos: (a) one unrotated node, the origin, speeds 1 1 1: true; (b) smallest 3.5 at the six: true; (c) counts at 7.5, 8, 16, 18, 24: true
+N1: holds
+=== N2, Gamma at the origin node
+  G = 0.000e0; Gamma standing 0.000e0; at 10 x delta 0.000e0
+N2: holds
+=== N3, the others against the origin's neighbourhood
+  standing: smallest Gamma among the 35 4.8830e-3; reference (mean of three directions at |q| = 0.05) 1.3177e-6; ratio 3705.7 (bar 700, paper 3.7e3)
+  reported: Gamma over the 35 runs 4.8830e-3 to 4.8895e-3 (half-lives 141.8 to 142.0 beats); Gamma x T at the smallest 2.500; at the reference 6.746e-4
+N3: holds
+  10 x delta: smallest Gamma among the 35 4.8828e-3; reference 1.3326e-4; ratio 36.64 (bar 7, paper 37)
+N3b: holds
+=== N4, N5: near the origin (standing values)
+  e = (1,0,0)        Gamma at |q| = 0.05, 0.1, 0.2: 1.31714e-6 2.10438e-5 3.41817e-4; ratios 15.9770 (0.05 -> 0.1), 16.2431 (0.1 -> 0.2, reported)
+  e = (1,1,0)/sqrt2  Gamma at |q| = 0.05, 0.1, 0.2: 1.31782e-6 2.10878e-5 3.44764e-4; ratios 16.0020 (0.05 -> 0.1), 16.3490 (0.1 -> 0.2, reported)
+  e = (1,1,1)/sqrt3  Gamma at |q| = 0.05, 0.1, 0.2: 1.31805e-6 2.11025e-5 3.45752e-4; ratios 16.0104 (0.05 -> 0.1), 16.3844 (0.1 -> 0.2, reported)
+N4: holds
+  spread of Gamma over the three directions at |q| = 0.05: 6.945e-4 of the mean (bar 2.1e-3, paper 6.9e-4)
+N5: holds
+  reported, |q| = 0.05, 0.1, 0.2 at 10 x delta, direction (1,0,0):
+    |q| = 0.05: Gamma 1.33209e-4
+    |q| = 0.1: Gamma 2.63120e-3
+    |q| = 0.2: Gamma 4.91704e-3
+=== plant P1: g = sin^2 instead of 1 - cos
+  g = sin^2: nodes with G < 1e-12: 8
+    k/pi = (0.000000, 0.000000, 0.000000)  G = 0.000e0  corner
+    k/pi = (0.000000, 0.000000, 1.000000)  G = 1.200e-31  corner
+    k/pi = (0.000000, 1.000000, 0.000000)  G = 1.200e-31  corner
+    k/pi = (0.000000, 1.000000, 1.000000)  G = 2.400e-31  corner
+    k/pi = (1.000000, 0.000000, 0.000000)  G = 1.200e-31  corner
+    k/pi = (1.000000, 0.000000, 1.000000)  G = 2.400e-31  corner
+    k/pi = (1.000000, 1.000000, 0.000000)  G = 2.400e-31  corner
+    k/pi = (1.000000, 1.000000, 1.000000)  G = 3.599e-31  corner
+  g = sin^2: smallest G among the others 3.750000000, at 12 nodes
+  g = sin^2: (a) one unrotated node, the origin, speeds 1 1 1: false; (b) smallest 3.5 at the six: false; (c) counts at 7.5, 8, 16, 18, 24: false
+  N1's test returns false; unrotated nodes 8 (expected the eight corners)
+P1: pass (convicted)
+=== plant P2: the read along z itself (n = z, sin^2 chi = 0)
+  smallest Gamma among the 35 0.000e0; reference 0.000e0; N3's test returns false
+P2: pass (convicted)
+branch: B5: at the origin node the read leaves the flavour vector untouched; at the other 35 the flavour coherence |f|^2 decays with half-lives 141.8 to 142.0 beats at the standing values

@@ -29,15 +29,21 @@ difference between the two is below `3e-6` of the unit and falls in proportion t
 
 ## What it predicts of LORENTZ-1Q
 
-- **Arm C** (the centred cut, the unshifted image): `A` and every `B_j` run as `-(1 / (8 pi^2)) ln mu` and the
-  two cancel. `delta_f,j` tends to a number on all three axes. The arm is not QR.
+- **Arm C** (the centred cut, the unshifted image): `A` and every `B_j` run as `-(1 / (8 pi^2)) ln mu` (reported
+  from the tool on the pieces; no outcome is staked on them) and the two cancel. `delta_f,j` tends to a
+  number on all three axes. The arm is not QR.
 - **Arm P** (the periodic zone): `delta_f,0` and `delta_f,1` run as `+(1 / (16 pi^2)) ln mu`: QR on axes 0 and
   1, log-like, `L_j(Wb) = 6.33e-3`. `delta_f,2` tends to a number.
-- Across the arms: QC, the cut matters.
+- Across the arms QC, the cut matters, follows from the two by section 4 of the stake.
 
-The prediction is met where arm C returns a number on every axis, and arm P returns QR on axes 0 and 1
-and no other, with `|L_j(Wb) - 6.33257e-3| <= 1e-4 + |L_j(Wa) - L_j(Wb)|` on each. Anything else is a miss
-of this prediction, and LORENTZ-1Q's own outcome stands either way.
+If either arm is Q1 or Q1b the prediction is not decided. Otherwise it is met where arm C is read by the
+number branch on every axis (an axis read as decaying included), and arm P returns QR on axes 0 and 1
+and no other, with `|L_j(Wb) - 6.33257e-3| <= 1e-4 + |L_j(Wa) - L_j(Wb)|` on each; and missed if not.
+An axis 0 or 1 of arm P read as decaying with `L_j(Wb)` within that bar of the predicted value is
+reported as a miss by the rule and a hit by the coefficient. LORENTZ-1Q's own outcome stands either way.
+
+The run marks the last row of the table only. The three shifted-image rows, the statement about the
+seven points and the whole-number statement are the scratch calculation's and are not marked by it.
 
 ## What this is not
 

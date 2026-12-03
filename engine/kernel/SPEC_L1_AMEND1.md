@@ -40,15 +40,21 @@ reproducing LORENTZ-1Q's first setting, and `l1piece` takes `L1PIECE_PHASE=sum` 
 - **LG5 speed, staked**: one image at most `1000 ns` per `l1_point`, on a quiet machine.
 - **LG8 the phase at the corner, new.** At `l = (pi, pi, pi) - d u` for `d = 1e-3, 1e-4, 1e-5, 1e-6` and
   the four directions `u = (1, 1, 1)`, `(1, 0.5, 0.25)`, `(0.3, 1, 0.7)`, `(0.2, 0.6, 1)`, sixteen
-  points, `z = 0.99`, `p = 0`, mode 0, one image. The gate forms the exact `1 - q` as
-  `sin^2(d u_0 / 2) sin^2(d u_1 / 2) sin^2(d u_2 / 2)` from the small arguments, and from it the exact
-  `ew.re = 2 (1 - q) - 1` and `ew.im = 2 sqrt((1 - (1 - q)) (1 - q))`. The kernel exports no `ew`, so
-  the gate reads it from the referee's point (`Loop1::photon(l) -> (q, ew)`, a public function added
-  for this gate that runs step 4 alone) and LG1 ties the kernel to the referee at the same sixteen
-  points, which are added to the point script. Bar: `|ew.im - exact| <= 1e-12 * exact` at every one of
-  the sixteen. With step 4 as `SPEC_L1.md` wrote it the same sixteen are reported; at `d = 1e-5` the
-  relative error of `ew.im` there is staked to exceed `1e-6` at one point or more (the loss this
-  amendment removes: `1 - q` is about `1.6e-32` to `1e-30` against a step of `1.1e-16`).
+  points, each `l_a` the f64 nearest. The gate forms the exact cosine of the f64 `l_a` itself:
+  `x_a = (PI_HI - l_a) + PI_LO` with `PI_HI` the f64 nearest pi and `PI_LO = 1.2246467991473532e-16`
+  (the subtraction is exact), `c_a = sin(x_a / 2)`; then the exact `omq = (c_0 c_1 c_2)^2`, `q = 1 - omq`
+  (which is 1 to f64 at every one of the sixteen) and `ew.im = 2 sqrt(q omq)`.
+  The kernel exports no `ew`, so the gate reads it from the referee (`Loop1::photon(l) -> (q, ew)`, a
+  public function added for this gate that runs step 4 alone), and LG1 ties the kernel to the referee
+  at the same sixteen points, which are added to the point script (`z = 0.99`, `p = 0`, mode 0, one
+  image). Bar, derived: LG2(a) holds each cosine within `4e-16` of the platform's, the platform's within
+  half a unit of the true one, so each `c_a` is within `5e-16`; the product of three then errs by at most
+  `5e-16 (c_0 c_1 + c_0 c_2 + c_1 c_2)` to first order and `ew.im` by twice that; the multiplies, the
+  square root and `q` add at most `1e-15` relative. So
+  `|ew.im - exact| <= 1e-15 (c_0 c_1 + c_0 c_2 + c_1 c_2) + 1e-15 exact` at every one of the sixteen.
+  With step 4 as `SPEC_L1.md` wrote it the same sixteen are reported against the same bar, and at
+  `d = 1e-5` it is staked to fail the bar at one point or more (there `omq` is `1e-34` to `2e-32` against
+  the old form's step of `1.1e-16`: the loss this amendment removes).
 
 ## 3. Plant
 

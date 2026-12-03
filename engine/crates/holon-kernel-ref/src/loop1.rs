@@ -313,6 +313,10 @@ pub struct Loop1 {
     pub capped: i64,
     /// `OUT`: the last `base`'s total (zero after a refused id). `point` returns its values, it does not store them.
     pub out: [f64; 8],
+    /// Not part of `SPEC_L1.md`, and off by default: the photon's `1 - q` taken as `prod_a cos^2(l_a / 2)`, the
+    /// same function without the cancellation of `1 - q` near `(pi, pi, pi)`. A control for LORENTZ-1Q
+    /// (Amendment 4); with it on, the bits are not the kernel's.
+    pub phase_product: bool,
     pd: PData,
 }
 
@@ -348,6 +352,7 @@ impl Loop1 {
             boxes: 0,
             capped: 0,
             out: [0.0; 8],
+            phase_product: false,
             pd: PData::new([0.0; 3]),
         }
     }
@@ -488,14 +493,20 @@ impl Loop1 {
         let ll = C { re: s / r, im: vn / r };
         // 4: the photon
         let mut sa = [0.0f64; 3];
+        let mut omq = 1.0f64;
         for a in 0..3 {
-            let h = sincos(0.5 * l[a]).0;
+            let (h, c) = sincos(0.5 * l[a]);
             sa[a] = h * h;
+            omq = omq * (c * c);
         }
         let q = ((((sa[0] + sa[1]) + sa[2]) - (((sa[0] * sa[1]) + (sa[0] * sa[2])) + (sa[1] * sa[2]))) + ((sa[0] * sa[1]) * sa[2]));
         let q = fmin(q, 1.0);
         let sh = q.sqrt();
-        let ew = C { re: 1.0 - 2.0 * q, im: 2.0 * (q * (1.0 - q)).sqrt() };
+        let ew = if self.phase_product {
+            C { re: 2.0 * omq - 1.0, im: 2.0 * (q * omq).sqrt() }
+        } else {
+            C { re: 1.0 - 2.0 * q, im: 2.0 * (q * (1.0 - q)).sqrt() }
+        };
         let pref = 0.25 / sh;
         // 5: the vertices
         let phi_out = mscale_c(C { re: 0.0, im: -1.0 }, uk);

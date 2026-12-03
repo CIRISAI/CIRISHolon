@@ -102,7 +102,7 @@ fn main() {
         "PTS" => {
             let (mode, images) = (n(1), n(2));
             let (z, p) = if mode == 0 { (exp_k(-0.6 * 0.01), [0.008, 0.0, 0.0]) } else { (exp_k(-0.01), [0.0; 3]) };
-            let mut lp = Loop1::new();
+            let mut lp = new_loop();
             assert_eq!(lp.set(z, p[0], p[1], p[2], images, mode), 1);
             println!("# z {:.17e} p {:.17e} {:.17e} {:.17e}", z, p[0], p[1], p[2]);
             let mut g = Gen(0x4C31_2026);
@@ -120,11 +120,27 @@ fn main() {
                 println!();
             }
         }
+        "PT" => {
+            // PT <mode> <images> <z> <p0> <p1> <p2>: the point at each `l0 l1 l2` line of stdin.
+            let (mode, images) = (n(1), n(2));
+            let mut lp = new_loop();
+            assert_eq!(lp.set(f(3), f(4), f(5), f(6), images, mode), 1);
+            let mut t = String::new();
+            std::io::Read::read_to_string(&mut std::io::stdin(), &mut t).unwrap();
+            for line in t.lines() {
+                let v: Vec<f64> = line.split_whitespace().filter_map(|x| x.parse().ok()).collect();
+                if v.len() == 3 {
+                    let o = lp.point([v[0], v[1], v[2]]);
+                    let w: Vec<String> = o.iter().map(|x| format!("{:.17e}", x)).collect();
+                    println!("{}", w.join(" "));
+                }
+            }
+        }
         "A" => {
             let (mu, images, tol, rf, mind) = (f(1), n(2), f(3), f(4), n(5));
             let z = exp_k(-mu);
             let (t0, t1, ns) = grid_of(mu, rf);
-            let mut lp = Loop1::new();
+            let mut lp = new_loop();
             assert_eq!(lp.set(z, 0.0, 0.0, 0.0, images, 1), 1);
             assert_eq!(lp.grid(t0, t1, ns, tol * (z - 1.0).abs() * tw3 / (192.0 * ns as f64), mind, maxd()), 1);
             let (tot, boxes, capped) = sum_boxes(&lp);
@@ -142,7 +158,7 @@ fn main() {
             for sgn in [1.0f64, -1.0] {
                 let mut p = [0.0f64; 3];
                 p[j] = sgn * (0.8 * mu);
-                let mut lp = Loop1::new();
+                let mut lp = new_loop();
                 assert_eq!(lp.set(z, p[0], p[1], p[2], images, 0), 1);
                 if sgn > 0.0 {
                     vj = lp.v_up(j);
@@ -161,7 +177,7 @@ fn main() {
         "T" => {
             let (mode, m, tol, rf, mind) = (n(1), f(2), f(3), f(4), n(5));
             let (t0, t1, ns) = grid_of(m, rf);
-            let mut lp = Loop1::new();
+            let mut lp = new_loop();
             assert_eq!(lp.set(1.0, m, 0.0, 0.0, 1, mode), 1);
             assert_eq!(lp.grid(t0, t1, ns, tol * tw3 / (192.0 * ns as f64), mind, maxd()), 1);
             let (tot, boxes, capped) = sum_boxes(&lp);
@@ -174,4 +190,11 @@ fn main() {
 /// The depth cap: 24, or `L1PIECE_MAXD` for a diagnostic run.
 fn maxd() -> i32 {
     std::env::var("L1PIECE_MAXD").ok().and_then(|s| s.parse().ok()).unwrap_or(24)
+}
+
+/// A `Loop1`, with the photon's phase taken from the product where `L1PIECE_PHASE=product` (a control; not the kernel's bits).
+fn new_loop() -> Loop1 {
+    let mut lp = Loop1::new();
+    lp.phase_product = std::env::var("L1PIECE_PHASE").map(|v| v == "product").unwrap_or(false);
+    lp
 }

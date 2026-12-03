@@ -189,3 +189,39 @@ and the prediction is then marked met or missed by its own rule.
 
 **Plant QP5.** One piece of arm P at `k = 7` taken from the lane at `D = 0` in place of `D = 3` in QG1b. Must
 convict QG1b (the lane's error at `D = 0` on the test functions is `3e-5`).
+
+## Amendment 2 (2026-12-03, after the review of Amendment 1 and before any integral of this run is made at a staked regulator)
+
+A2, A4 and plant QP5 of Amendment 1 are replaced by the following. A1, A3 and A5 stand.
+
+**A1, added.** QG0 is made at `mind = 1`, like the reading.
+
+**A2. Gate QG1b, the uniform grid.** The lane `l1gpu` computes each integral on the same base boxes with
+`rmin = 1e-8 mu`, each base box cut uniformly into `8^D` boxes, with no acceptance rule. For a piece, the
+lane is *resolved at depth D* when its values at `D - 1` and `D` differ by at most `2.5e-7` on the piece.
+- At `k = 5` and `k = 9`, every piece of both arms: the lane is run at `D = 3`, then `4`, then `5` until it is
+  resolved; the resolved value agrees with the piece's S2 value to `1e-6`.
+- At `k = 6, 7, 8`: `A` at `D = 3` and every `B_j` at `D = 4` agree with their S2 values to `1e-6`.
+- A piece not resolved at `D = 5` at `k = 5` or `k = 9` makes its arm Q1, stated as "the grid is not
+  resolved"; it is not read as a failure of the floor-off integrals.
+
+`B_j` divides the difference of two integrals by `v_j`, about `0.8 mu`: an error `e` in a lane integral is
+`e / (0.8 mu)` on the piece, `3200 e` at `k = 9`. The lane's own gates, made before it is used: its point
+agrees with the referee's to `3e-11 max(1, |value|)` at the 256 uniform points of L1's point script in each
+mode and image count (measured `3.3e-14`), so that the amplified worst case is `1e-7`; its `I_1` and `I_2`
+at `D = 3` agree with the exact values to `1e-9` at `m = 0.2` and `0.05` (measured `1.1e-11`).
+
+**A4. The fallback, per arm.** QG1b is a gate of Q1. Where, on one arm, QG1b fails with the grid resolved
+and QG0, QG0b and QG1 pass, that arm is run again at `mind = 3`, at S1 and S2, with QG0, QG0b, QG1 and
+QG1b made again at `mind = 3`. If they all pass, the arm's pieces are the `mind = 3` ones, its outcome is
+read from them by section 4, and the floor-off failure is reported with its size. If any fails, the arm
+is Q1. The other arm is not rerun.
+
+**Plant QP5.** `B_0` of arm C at `k = 9` taken from the lane one level coarser than its resolved depth.
+Reported: whether it convicts QG1b. Where the piece is resolved at `D = 3` the plant is the lane at
+`D = 1`, and it must convict.
+
+**The reading's reach.** QG0b, QG1 and QG1b share the tiling of the zone by the eight cubes, the map and
+`rmin`. QG0b tests the map at every regulator on functions peaked at the eight points. A feature
+narrower than the lane's boxes away from the eight points is seen by none of the three. The frozen
+`mind = 3` run had the same reach.

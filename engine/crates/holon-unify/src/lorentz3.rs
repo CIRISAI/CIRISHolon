@@ -1449,6 +1449,42 @@ pub fn integrate_with_balls_par<const N: usize>(f: &(dyn Fn([f64; 3]) -> [f64; N
 
 // ---- the pointwise fast path -----------------------------------------------------------------------------------------
 
+/// Diagnostic switch read once: `LORENTZ3_FILL=frame`.
+pub fn fill_by_frame() -> bool {
+    static F: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *F.get_or_init(|| std::env::var("LORENTZ3_FILL").map(|v| v == "frame").unwrap_or(false))
+}
+
+/// The frame-referred filling score at `k` (see `point_data`): in `[0, nb]`, `nb` when the list matrix's upper band is every frame's own.
+pub fn fill_score(list: &[Sub], k: [f64; 3]) -> f64 {
+    let bl = frame_blocks(list);
+    let nb = bl.len();
+    let bd = band_from(walk_matrix(list, k));
+    let mut r = M2::id();
+    let mut score = 0.0;
+    for j in 0..nb {
+        let (s0, e0) = bl[nb - 1 - j];
+        let mut b = M2::id();
+        for t in s0..e0 {
+            b = b.mul(step(&list[t], k[list[t].axis], 0));
+        }
+        let t = r.mul(bd.pu).mul(dag2(r)).mul(band_from(b).pu);
+        score += (t.m[0][0] + t.m[1][1]).re;
+        r = b.mul(r);
+    }
+    score
+}
+
+fn dag2(m: M2) -> M2 {
+    let mut o = M2::ZERO;
+    for i in 0..2 {
+        for j in 0..2 {
+            o.m[i][j] = C::new(m.m[j][i].re, -m.m[j][i].im);
+        }
+    }
+    o
+}
+
 fn band_from(m: M2) -> BandL {
     let (v, s) = vs_of(m);
     let vn = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
@@ -1497,7 +1533,30 @@ fn point_data(list: &[Sub], p: [f64; 3], rho: f64, l: [f64; 3], mirror: bool, wa
         suf_p[t] = xp[t].mul(suf_p[t + 1]);
         suf_k[t] = xk[t].mul(suf_k[t + 1]);
     }
-    let bd = band_from(suf_k[0]);
+    let mut bd = band_from(suf_k[0]);
+    // DIAGNOSTIC (LORENTZ3_FILL=frame, not an arm of the stake): fill the list-matrix eigenvector that is closer, summed over the beat's frames, to each frame's own
+    // lower band, instead of the list matrix's lower band. On `triple_list()` the two share eigenvectors and differ where 3 Omega_f passes pi (the folded band).
+    if fill_by_frame() {
+        // score = sum over the beat's frames of tr(P_beat^u carried to that frame's start . P_frame^u of the frame acting there);
+        // the list's rightmost block acts first.
+        let mut r = M2::id();
+        let mut score = 0.0;
+        for j in 0..nb {
+            let (s0, e0) = bl[nb - 1 - j];
+            let mut b = M2::id();
+            for t in s0..e0 {
+                b = b.mul(xk[t]);
+            }
+            let bf = band_from(b);
+            let carried = r.mul(bd.pu).mul(dag2(r));
+            let t = carried.mul(bf.pu);
+            score += (t.m[0][0] + t.m[1][1]).re;
+            r = b.mul(r);
+        }
+        if score < 0.5 * nb as f64 {
+            bd = BandL { pu: bd.pl, pl: bd.pu, lu: bd.ll, ll: bd.lu, om: -bd.om };
+        }
+    }
     let mi = C::new(0.0, -1.0);
     let mut phi_out = Vec::with_capacity(nb);
     let mut phi_in = Vec::with_capacity(nb);

@@ -1320,12 +1320,18 @@ fn expand_p<const N: usize>(f: &(dyn Fn([f64; 3]) -> [f64; N] + Sync), node: &Nd
     }
     let err = (0..N).map(|n| (sum[n] - val[n]).abs()).fold(0.0, f64::max);
     let share = (h[0] * h[1] * h[2]) / (h0[0] * h0[1] * h0[2]);
-    let accept = (err <= tol * share && d + 1 >= 3) || d + 1 >= max_depth;
+    let accept = (err <= tol * share && d + 1 >= min_depth()) || d + 1 >= max_depth;
     let capped = accept && err > tol * share;
     (kids, sum, accept, capped)
 }
 
 /// The sequential depth-first loop of `cubature_box`, started from one node (its own box count excludes the root's rule).
+/// Levels of bisection forced before the acceptance test may accept (the floor). `3` unless `LORENTZ_MIND` says otherwise.
+fn min_depth() -> u32 {
+    static M: std::sync::OnceLock<u32> = std::sync::OnceLock::new();
+    *M.get_or_init(|| std::env::var("LORENTZ_MIND").ok().and_then(|s| s.parse().ok()).unwrap_or(3))
+}
+
 fn dfs_p<const N: usize>(f: &(dyn Fn([f64; 3]) -> [f64; N] + Sync), node: Nd<N>, h0: [f64; 3], tol: f64, max_depth: u32) -> Cub<N> {
     let mut out = Cub { value: [0.0; N], boxes: 0, capped: 0 };
     let mut stack = vec![node];

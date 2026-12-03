@@ -9,7 +9,8 @@ table is what it is.
 
 The integrand is `SPEC_L1.md` section 2 at `z = 1`, `p = 0`, with the photon's `1 - q` taken as
 `prod_a cos^2(l_a / 2)`. The densities are those of the prediction:
-- `a(l) = -d/dz (1/2) tr L(z)` at `z = 1`, `p = 0`, with `L` the loop without the contact term;
+- `a(l) = d/dz (1/2) tr L(z)` at `z = 1`, `p = 0`, with `L` the loop without the contact term (the piece
+  `A` is `-(1 / (z - 1))` times the integral of `L(z) - L(1)`, whose `ln mu` coefficient is `+G_A`);
 - `b_j(l) = i d/dp_j c_j(S) / (dv_j / dp_j)` at `z = 1`, `p = 0`, with `S` the loop plus the contact term,
   `c_j` its `sigma_j` half trace and `v_j` the `sigma_j` component of the free step.
 
@@ -42,22 +43,26 @@ The tool is `engine/crates/holon-unify/examples/lorentz1r.rs` with the series ar
 - **R3 the reason.** Under a shift of `2 pi` on axis `a` the electron's step `U` is unchanged, since each
   of the two half sub-steps of that axis changes sign. The vertex of each of those two sub-steps is
   turned by a quarter turn into a multiple of the identity, the two multiples are opposite, and the
-  axis-`a` vertex sums `so[a]` and `si[a]` vanish at order `s^0`; the vertex sums of the other axes change
-  sign. Staked: at order `s^0`, `so[a]` and `si[a]` are `i sigma_a` on an unshifted axis of an unshifted
-  image, zero on a shifted axis, and `-i sigma_a` on an unshifted axis of an image shifted on another
-  axis once (`+i sigma_2` where both are shifted), each to `1e-12`. With these, `g_A = -(1/8)(1 - m)` per
-  direction with `m` the number of axes whose vertex survives, which gives `-2, -1, -1, 0`. The photon
-  couples to the electron's current on the shifted axis only at the next order: on a shifted image the
-  vertex is not the derivative of the step, and the cancellation between `A` and `B_j` that the unshifted
-  image keeps is not protected.
+  axis-`a` vertex sums `so[a]` and `si[a]` vanish at order `s^0`. Staked, each entry to `1e-12`: at order
+  `s^0`, `U = 1` on every image, and `so[a] = si[a]` is
+
+  | image | axis 0 | axis 1 | axis 2 |
+  |---|---|---|---|
+  | none | `i sigma_0` | `i sigma_1` | `i sigma_2` |
+  | axis 0 | `0` | `-i sigma_1` | `-i sigma_2` |
+  | axis 1 | `i sigma_0` | `0` | `-i sigma_2` |
+  | axes 0 and 1 | `0` | `0` | `i sigma_2` |
+
+  The sign of a surviving vertex enters the loop twice and drops out. At order `s^-3` the `z` derivative
+  of the loop's kernel is `1 / (8 s^3)` times the identity, so `d/dz (1/2) tr L = (1 - m) / (8 s^3)` with
+  `m` the number of surviving vertex axes: `m = 3, 2, 2, 1` gives `A = -2, -1, -1, 0`. On a shifted axis
+  the photon meets the electron's current only at the next order, while the step is the unshifted one:
+  the vertex is not the derivative of the step there, and the cancellation between `A` and `B_j` that the
+  unshifted image keeps is not protected.
 - **R4 the series against the integrand.** At 64 directions and `s = 1e-2, 1e-3`, `s^3` times the density
   from the referee's point (`L1PIECE_PHASE=product`, with the derivatives in `z` and `p` taken by the
   series, not by differences: the comparison is of `L` and `S` themselves, order by order) agrees with
   the series summed to its last kept order to `1e-9` relative at `s = 1e-3`.
-
-`m` in R3: `g_A = (1/8)(1 - m_v)` with `m_v` the number of surviving vertex axes is the form expected
-(`m_v = 3, 2, 2, 1`); the stake is on the sixteen numbers of R1 and the order-`s^0` matrices of R3, not on
-this sentence.
 
 ## 3. Gates
 

@@ -1917,3 +1917,76 @@ pub fn big_b_b(whole: &[Sub], nf: usize, j: usize, mu: f64, tol: f64, arm: ArmB)
     let b = C::I * (sp.comps[1 + j] - sm.comps[1 + j]) * C::new(0.5 / v[j], 0.0);
     PieceVal { re: b.re, im: b.im, boxes: sp.boxes + sm.boxes, capped: sp.capped + sm.capped }
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// LORENTZ-1P: the arm-F integrand averaged over images `l + shift` (`LORENTZ1P_STAKE.md` section 1). With the eight shifts
+// `2 pi eps`, `eps in {0,1}^3`, the integral over `[-pi, pi]^3` is the integral over the integrand's period `[-2 pi, 2 pi]^3`.
+// ---------------------------------------------------------------------------------------------------------------------
+
+/// The eight image shifts `step * eps`, `eps in {0,1}^3` (`step = 2 pi` is the stake's; another value is plant PP3).
+pub fn image_shifts(step: f64) -> Vec<[f64; 3]> {
+    (0..8).map(|m| [(m & 1) as f64 * step, ((m >> 1) & 1) as f64 * step, ((m >> 2) & 1) as f64 * step]).collect()
+}
+
+/// Mean over `shifts` of the arm-F loop-plus-contact integrand at `l + shift`.
+pub fn sigma_point_img(list: &[Sub], z_beat: f64, p: [f64; 3], rho: f64, l: [f64; 3], shifts: &[[f64; 3]]) -> M2 {
+    let mut tot = M2::ZERO;
+    for sh in shifts {
+        tot = tot.add(sigma_point_fast(list, z_beat, p, rho, Closing::Inside, add3(l, *sh), Plant::None));
+    }
+    tot.sc(C::new(1.0 / shifts.len() as f64, 0.0))
+}
+
+/// `Sigma(z, p)` with the image-mean integrand (the four half-traces).
+pub fn sigma_img(list: &[Sub], z_beat: f64, p: [f64; 3], rho: f64, o: &Opts, tol: f64, shifts: &[[f64; 3]]) -> SigmaVal {
+    let f = |l: [f64; 3]| {
+        let c = half_tr_l(sigma_point_img(list, z_beat, p, rho, l, shifts));
+        [c[0].re, c[0].im, c[1].re, c[1].im, c[2].re, c[2].im, c[3].re, c[3].im]
+    };
+    let c = integrate_with_balls_par(&f, &sing_centres_l(p), ball_radius_l(list, p, z_beat), tol * (2.0 * PI).powi(3), 20);
+    let s = NORM_L * o.e * o.e;
+    let v = c.value;
+    SigmaVal {
+        comps: [C::new(v[0] * s, v[1] * s), C::new(v[2] * s, v[3] * s), C::new(v[4] * s, v[5] * s), C::new(v[6] * s, v[7] * s)],
+        boxes: c.boxes,
+        capped: c.capped,
+    }
+}
+
+/// `(1/2) tr [Sigma(Z,0) - Sigma(1,0)]` with the image-mean integrand, in one integral (the contact cancels).
+pub fn sig_diff_img(list: &[Sub], mu: f64, rho: f64, o: &Opts, tol: f64, shifts: &[[f64; 3]]) -> PieceVal {
+    let zb = (-(n_frames(list) as f64) * mu).exp();
+    let po = PlantOpts::default();
+    let f = |l: [f64; 3]| {
+        let mut acc = C::ZERO;
+        for sh in shifts {
+            let pd = point_data(list, [0.0; 3], rho, add3(l, *sh), false, false);
+            let d = loop_from(&pd, zb, Closing::Inside, &po).sub(loop_from(&pd, 1.0, Closing::Inside, &po));
+            acc = acc + d.tr() * C::new(0.5, 0.0);
+        }
+        let n = shifts.len() as f64;
+        [acc.re / n, acc.im / n]
+    };
+    let c = integrate_with_balls_par(&f, &[[0.0; 3]], 0.45 * mu, tol * (2.0 * PI).powi(3), 20);
+    let s = NORM_L * o.e * o.e;
+    PieceVal { re: c.value[0] * s, im: c.value[1] * s, boxes: c.boxes, capped: c.capped }
+}
+
+/// `A(mu)` with the image-mean integrand.
+pub fn big_a_img(list: &[Sub], mu: f64, rho: f64, o: &Opts, tol: f64, shifts: &[[f64; 3]]) -> PieceVal {
+    let zb = (-(n_frames(list) as f64) * mu).exp();
+    let d = sig_diff_img(list, mu, rho, o, tol, shifts);
+    PieceVal { re: -d.re / (zb - 1.0), im: -d.im / (zb - 1.0), boxes: d.boxes, capped: d.capped }
+}
+
+/// `B_j(mu)` with the image-mean integrand.
+pub fn big_b_img(list: &[Sub], j: usize, mu: f64, rho: f64, o: &Opts, tol: f64, shifts: &[[f64; 3]]) -> PieceVal {
+    let zb = (-(n_frames(list) as f64) * 0.6 * mu).exp();
+    let mut p = [0.0; 3];
+    p[j] = 0.8 * mu;
+    let sp = sigma_img(list, zb, p, rho, o, tol, shifts);
+    let sm = sigma_img(list, zb, neg3(p), rho, o, tol, shifts);
+    let (v, _) = vs_of(walk_matrix(list, p));
+    let b = C::I * (sp.comps[1 + j] - sm.comps[1 + j]) * C::new(0.5 / v[j], 0.0);
+    PieceVal { re: b.re, im: b.im, boxes: sp.boxes + sm.boxes, capped: sp.capped + sm.capped }
+}

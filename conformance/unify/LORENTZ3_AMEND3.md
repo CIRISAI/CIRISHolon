@@ -71,12 +71,17 @@ momenta of order one per cell. Campaign 108 asks which pairing of electron vacuu
 closes it on the cycled beat as the frame filling closes it on equal frames. Arm B of the stake (the
 photon rebuilt on the beat clock, one field over the three frames) is its first run.
 
-## Arm B cannot be run as written
+## Arm B, and the zone
 
-The stake's arm B takes the photon's phase per beat as `w_P(l) = 2 omega_P(l/2)`. On the single frame
-`2 omega(l/2)` is the LORENTZ1 photon and is periodic over the zone. On the cycled beat it is not
-(`lorentz3_armb_probe`): shifting `l` by `2 pi` along one axis moves `cos w_P` by up to `0.96` at the
-three probe points. The electron's momentum `k = p - l` is defined over the zone, so the arm-B photon
-has no single value at a given `l`. Arm B is reported as not runnable; it was not graded. The stake's
-sentence that its denominator vanishes on a surface is also corrected: `sin(omega_P(l/2)) < 0.05` on
-`0.0006` of the zone, at isolated points.
+The stake's arm B takes the photon's phase per beat as `w_P(l) = 2 omega_P(l/2)`. On the cycled beat
+this has period `4 pi` in each `l_j`, not `2 pi` (`lorentz3_armb_probe`: a `2 pi` shift moves `cos w_P`
+by up to `0.96`), so over the stake's zone `[-pi, pi]^3` arm B depends on where the zone is cut. Arm B
+was not graded and is not run here. The stake's sentence that its denominator vanishes on a surface is
+corrected: `sin(omega_P(l/2)) < 0.05` on `0.0006` of the zone, at isolated points.
+
+The same check on the loop integrand itself found that arm F's integrand, and LORENTZ1's, repeat on
+`4 pi` and not on `2 pi`: the half-cell hops carry the photon momentum through a quarter turn per `2 pi`
+(pointwise difference `0.11` to `0.30` on the single frame at a `2 pi` shift, `3e-15` at `4 pi`). The
+frozen stake names this as the inherited mismatch. The mean of the integrand over its eight `2 pi`
+images repeats on `2 pi` to `1e-14` on the frame and on the beat. `LORENTZ1P_STAKE.md` takes the single
+frame on that zone. Arm F's B1 does not rest on the cut: the aliased surface lies inside any zone.

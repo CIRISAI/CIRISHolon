@@ -1,6 +1,8 @@
 # LORENTZ-3B: the one-loop electron on the beat, with light on the beat's own clock
 
-DRAFT, not frozen. Campaign 108's first run. Written 2026-12-02 after `LORENTZ3_AMEND3.md` and before
+DRAFT, not frozen, HELD: its review found the integrand's period on the beat is `8 pi` with one field per
+beat, a gate that cannot fail (GB4) and a symmetry the arm does not have (GB6); its comparator waits on
+`LORENTZ1P_STAKE.md`. It is rewritten after that run. Campaign 108's first run. Written 2026-12-02 after `LORENTZ3_AMEND3.md` and before
 any code or integral of this arm. `LORENTZ3_STAKE.md` sections 0, 1, 5 (noise floor), 7 and 8 are used
 by reference where named. Records will be `conformance/unify/lorentz3b_runs/`.
 

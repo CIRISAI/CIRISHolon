@@ -706,6 +706,40 @@ def run_vectors(V):
     return files, seen, multi, fails
 
 
+SCOPES = ("self", "family", "community", "affiliations", "species", "biosphere", "federation")
+
+
+def row_faults(r):
+    """The placement members of a holon:claim payload (CC 2.6.1's table for CC 3.1.11): `cohort_scope` is REQUIRED on every row and has
+    no default; `community_id` rides exactly the scopes community and affiliations, `family_id` exactly the scope family. A fault is the
+    Constitution's refusal `edition2_payload_invalid` with the member as its detail. Nothing else of the payload is checked here."""
+    scope, out = r.get("cohort_scope"), []
+    if scope not in SCOPES:
+        out.append(("edition2_payload_invalid", "cohort_scope"))
+    if ("community_id" in r) != (scope in ("community", "affiliations")):
+        out.append(("edition2_payload_invalid", "community_id"))
+    if ("family_id" in r) != (scope == "family"):
+        out.append(("edition2_payload_invalid", "family_id"))
+    return out
+
+
+def run_row_vectors():
+    fails, files = [], sorted((STD / "vectors" / "rows").glob("*.json"))
+    seen = set()
+    for f in files:
+        doc = json.loads(f.read_text(encoding="utf-8"))
+        got = sorted({detail for _, detail in row_faults(doc["row"])})
+        if got != sorted(doc["expect"]):
+            fails.append(f"rows/{f.name}: expected exactly {sorted(doc['expect'])}, got {got}")
+        seen |= set(doc["expect"])
+    for detail in ("cohort_scope", "community_id", "family_id"):
+        if detail not in seen:
+            fails.append(f"no row vector expects the detail {detail}")
+    if not any(not json.loads(f.read_text(encoding="utf-8"))["expect"] for f in files):
+        fails.append("no row vector is admitted")
+    return files, fails
+
+
 def digest(f):
     return hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
 
@@ -725,8 +759,9 @@ def tag4(text):
 
 def claims(decls, answers, root):
     """One prototype per certificate and per price of a declaration that holds, shaped as the payload rule holon-claim
-    (CC 3.1.11, registered provisionally on the Constitution's rc22, tagged v1.0-rc22 (f467193); HOLON-DECL Section 9). Not rows: nothing
-    is encoded or signed, and there is no signer."""
+    (CC 3.1.11, registered provisionally on the Constitution's rc22, tagged v1.0-rc22 (f467193); placement and the required `cohort_scope` as on
+    its rc23 branch at 4ed77136; HOLON-DECL Section 9). Not rows: nothing is encoded or signed, and there is no signer. The scope
+    emitted, `federation`, is this register's own choice for its own claims, not a rule of the family."""
     ans = {r["label"]: r["answer"] for r in answers}
     tools = {digest(STD / "tools" / "holonc.py"): "standard/tools/holonc.py", digest(STD / "vocabulary.json"): "standard/vocabulary.json"}
     out, names = [], dict(tools)
@@ -747,7 +782,7 @@ def claims(decls, answers, root):
             if "engine" in d["step"]:
                 refs.add(digest(root / d["step"]["engine"]))
                 names[digest(root / d["step"]["engine"])] = d["step"]["engine"]
-            r = {"dimension": "holon:claim:v1", "spec": SPEC, "holon": d["id"], "view": f["view"], "consumer": f["consumer"], "kind": kind,
+            r = {"dimension": "holon:claim:v1", "cohort_scope": "federation", "spec": SPEC, "holon": d["id"], "view": f["view"], "consumer": f["consumer"], "kind": kind,
                  "score": 1000000, "declaration": decl, "evidence_refs": [decl] + sorted(refs - {decl})}
             view = next(v for v in d["views"] if v["id"] == f["view"])
             budget = next(c for c in view["consumers"] if c["id"] == f["consumer"]).get("budget", {"bound": 0})
@@ -771,7 +806,7 @@ def claims(decls, answers, root):
             row("price", d["price"]["for"], raw["price"]["value"], d["price"]["unit"], "price", d["price"]["evidence"])
     return {"says": "PROTOTYPE of holon:claim payloads (wire leaf holon:claim:v1). Unsigned, unencoded, no signer. Each entry is what a "
                     "signer would say in one scores row: 'the checks of the declaration's spec held for this claim over these digests'. It "
-                    "does not say the evidence supports the claim. score is fixed6, +1000000 where the checks held (CC 2.6.1); dimension is the leaf holon:claim:v1; author, asserted_at and the CWT sub are not emitted. For a price, a held check says the reading the declaration states (carried "
+                    "does not say the evidence supports the claim. score is fixed6, +1000000 where the checks held (CC 2.6.1); dimension is the leaf holon:claim:v1; cohort_scope is required on every row and has no default, and federation is this register's choice for its own claims (a row MAY be placed at any scope); author, asserted_at and the CWT sub are not emitted. For a price, a held check says the reading the declaration states (carried "
                     "or dropped) is what the numbers give. bound and realised are [exponent, mantissa]. A price's standard error and "
                     "null, the budget of a price, and all prose stay in the declaration. An exact-agreement claim carries no body.",
             "realised": "For a realised certificate, bound is the consumer's budget, the bound the check tests, and realised is the exact value measured on the run cited, so the margin shows; for a floor the claim is that the realised value is at least the bound, for the other kinds at most. For a price, bound is the price. The budget is never a claim about the budget: it is the bound the check tests (the Constitution session, CC 2.6.1).",
@@ -809,7 +844,12 @@ def main():
         say(f"vectors: {len(files)} files; {len(seen)} of {len(V['reason'])} reasons expected; {multi} with more than one fault; {len(fails)} failure(s)")
         for x in fails:
             say("  -", x)
-        report["vectors"] = {"files": len(files), "failures": fails}
+        rfiles, rfails = run_row_vectors()
+        say(f"row vectors: {len(rfiles)} files; {len(rfails)} failure(s)")
+        for x in rfails:
+            say("  -", x)
+        fails = fails + rfails
+        report["vectors"] = {"files": len(files), "row_files": len(rfiles), "failures": fails}
         status |= 1 if fails else 0
 
     if a.write or a.check:
@@ -819,7 +859,12 @@ def main():
             status = 1
         else:
             rows = STD / "rows" / "claims.json"
-            for out, text in ((out, table(decls, answers)), (rows, json.dumps(claims(decls, answers, REPO), indent=1, ensure_ascii=False) + "\n")):
+            made = claims(decls, answers, REPO)
+            for r in made["claims"]:
+                for token, detail in row_faults(r):
+                    say(f"a prototype row of {r['holon']} is refused: {token} ({detail})")
+                    status = 1
+            for out, text in ((out, table(decls, answers)), (rows, json.dumps(made, indent=1, ensure_ascii=False) + "\n")):
                 if a.write:
                     out.parent.mkdir(exist_ok=True)
                     out.write_text(text, encoding="utf-8")

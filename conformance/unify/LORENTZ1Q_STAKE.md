@@ -1,6 +1,6 @@
 # LORENTZ-1Q: the single frame's one-loop electron as the regulator goes to zero, on both cuts
 
-DRAFT 2, not frozen. No integral of this run has been made at a staked regulator.
+DRAFT 3, not frozen. No integral of this run has been made at a staked regulator.
 Records will be `conformance/unify/lorentz1q_runs/`.
 
 ## 0. The question
@@ -28,40 +28,66 @@ at `mu = 0.025` and did not finish in 50 at `0.009`. This run uses `integrate_lo
 (`lorentz3.rs`, commit `168f2330`; `lorentz1p ... ls`): the zone is tiled by eight cubes of half-width
 `pi/2`, one on each point of `{0, pi}^3`; each cube is six pyramids in `(ln s, u, v)`; `l` is wrapped
 into `[-pi, pi)^3` before the integrand is called, so arm C is the centred cut. The part within
-`rmin = 1e-8 mu` of each point is dropped. Its cost does not grow as the regulator falls
-(`A`: `2.58e6, 2.81e6, 2.92e6` boxes at `mu = 0.025, 0.004, 0.0011`).
+`rmin = 1e-8 mu` of each point is dropped.
+
+The run's integrals are made by the kernel tier L1 (`engine/kernel/SPEC_L1.md`), the same tiling and rule
+written for the single frame and refereed bit for bit, with `mind = 3` and `maxd = 24`. Arm P is its four
+images, which are the eight counted once. The run does not start until L1's gates are green.
+
+**The tolerance is on the piece.** `A = -D / (z - 1)` and `B_j = i (c(p) - c(-p)) (0.5 / v_j)` divide an
+integral by a number of the regulator's size, so a tolerance on the integral is a tolerance `1 / mu` times
+larger on the piece. For `A` the integral is run at `tol |z - 1|` and for `B_j` at `tol v_j`, so that `tol`
+is the tolerance of `A` and of `B_j`. Measured off the stake on the instrument at `mu_9`, tolerance `3e-6`
+on the piece: `A` used `3.03e6` boxes on each arm (its floor), `B_0` on arm C `7.54e6` with 40 capped.
 
 **Regulators.** `mu_k = 0.2 / 2^k`. The run computes `k = 4 .. 9`: `0.0125, 0.00625, 0.003125, 0.0015625,
 0.00078125, 0.000390625`. `k = 0 .. 3` are LORENTZ-1P's stored pieces.
 
-**Settings.** S1: tolerance `3e-6`, `rmin = 1e-8 mu`. S2: tolerance `3e-7`, `rmin = 1e-10 mu`
-(`LORENTZ_LS_RMIN=1e-10`). The reading uses S2. S2 is run at `k = 5 .. 9`; `k = 4` is run at S1 only and
+**Settings.** S1: tolerance `3e-6` on the piece, `rmin = 1e-8 mu`. S2: tolerance `3e-7` on the piece,
+`rmin = 1e-10 mu`. The reading uses S2. S2 is run at `k = 5 .. 9`; `k = 4` is run at S1 only and
 enters no fit.
 
 **Windows.** `Wa = {mu_5 .. mu_8}`, `Wb = {mu_6 .. mu_9}`. On a window the form `{1, mu, mu ln mu, mu^2}`
 is solved exactly on its four points and `x_j(W)` is its intercept. On a window the form
 `{1, ln mu, mu, mu ln mu}` is solved exactly and `L_j(W)` is its `ln mu` coefficient. The tool is
-`examples/lorentz1q.rs` (`WIN`, commit `122ed09d`).
+`examples/lorentz1q.rs` (`WIN`, commit `f913e0f4`); it prints every term of `N` below.
 
-**The reading and its floor.** `x_j = x_j(Wb)`.
-`N_x = 3 max( |x_j(S1) - x_j(S2)|, |x_j(Wb) - x_j(Wa)| ) + |K L_j(Wb)|`, with `K = -9.465` the intercept the
-four-term form gives the function `ln mu` on `Wb`: the last term is what a logarithm of the size the
-detector reads would move the intercept by. `N` of an arm is the largest `N_x` of its axes; `N` of a
-difference of arms is the larger. `D_P = (1/3) sum_j x_j` on arm P, `D_C` on arm C.
+**The reading and its floor.** `x_j = x_j(Wb)` at S2.
+`N_x = 3 max( |x_j(S1) - x_j(S2)|, |x_j(Wb) - x_j(Wa)| ) + |K| max( |L_j(Wb)|, L_res )`, with `K = -9.465` the
+intercept the four-term form gives the function `ln mu` on `Wb` and `L_res = 3e-4` the resolution below.
+The last term is what a logarithm the rule cannot see would move the intercept by; it is `2.8e-3` or
+more. `N` of an arm is the largest `N_x` of its axes; `N` of a difference of arms is the larger.
+`D_P = (1/3) sum_j x_j` on arm P, `D_C` on arm C.
 
 **Resolution.** On synthetic curves `c_0 + c_1 mu + c_2 mu ln mu + c_3 mu^2 + c_4 mu^2 ln mu + c_5 mu^3` with
-`c_1, c_2, c_3` the permutations of LORENTZ-1P's fitted `-0.35, -0.19, 0.60` and `|c_4|, |c_5| <= 20`, the
-rule below returns "runs" on none of 486 curves with no logarithm, and on all 486 with a logarithm of
-`1e-3` (`|c_4|, |c_5| <= 5`: all 486 at `3e-4`). With no logarithm `|L_j(Wb)| <= 2.2e-4`. A reading is
-therefore made to this resolution: a logarithm of coefficient below `1e-3` (`1/13` of `1/(8 pi^2)`) is
-not excluded by a number, and would move it by at most `2.3e-3` per further decade of regulator.
+`c_1, c_2, c_3` the permutations of LORENTZ-1P's fitted `-0.35, -0.19, 0.60`, the rule below returns "runs"
+on none of 486 curves with no logarithm, for `|c_4|, |c_5| <= 5` and for `<= 20`. With a logarithm added it
+returns "runs" on all 486 at `3e-4` for `|c_4|, |c_5| <= 5`, and on all 486 at `1e-3` for `<= 20` (216 of 486
+at `3e-4`). The resolution is therefore `3e-4` where the curve's higher terms are of the size LORENTZ-1P
+fitted, and `1e-3` where they are four times larger. These curves are of the form assumed, not the run's
+own. A logarithm below the resolution is not excluded by a number; `N` carries it.
+
+**The ratio.** `R_j = L_j(Wb) / L_j(Wa)` is reported on every axis. `R < 0.85`: a correction that decays as
+the regulator falls (`sqrt(mu)` gives `0.70`). `0.85 <= R <= 1.5`: log-like, which does not separate `ln mu`
+from `ln^2 mu`, `ln ln mu` or `mu^(-1/2)`. `1.5 < R <= 1.8`: undetermined. `R > 1.8`: a power (`1 / mu` gives
+`2.0`). The labels hold for `|c_4|, |c_5| <= 5`.
 
 ## 2. Gates
 
-- **QG0 (the new path against the record).** At `k = 0 .. 3` at S1 the new path reproduces to `1e-6`:
+- **QG0 (the path against the record).** At `k = 0 .. 3` at S1 the run's path reproduces to `1e-6`:
   arm P's sixteen stored pieces at tolerance `3e-6`; arm C's sixteen stored pieces of LORENTZ1, with
-  `A(0.025)` taken at its `3e-6` value `0.17846153937`. Measured before this stake on three of them:
-  `1.1e-8`, `9.4e-9`, `2.1e-7`.
+  `A(0.025)` taken at its `3e-6` value `0.17846153937`. Where an arm C piece differs by more than `1e-6`,
+  the piece is run again at S2 before the verdict and the side that moved is named. Measured before this
+  stake on the instrument, at a tolerance on the integral: eighteen pieces, the largest difference
+  `2.1e-7`.
+- **QG0b (the integrator against exact integrals, at every regulator of the run).** The same tiling, rule
+  and settings integrate `f_1 = 1 / (sum_i sin^2 l_i + m^2)` and `f_2 = (sum_i sin^2 l_i + m^2)^(-3/2)` (L1's
+  modes 2 and 3), which have a peak of width `m` at each of the eight points of `{0, pi}^3`, at
+  `m = mu_k`, `k = 0 .. 9`, at S1 and at S2. Exact: `I_1 = int_0^inf e^(-m^2 t) [e^(-t/2) I_0(t/2)]^3 dt` and
+  `I_2 = (2 / sqrt(pi)) int_0^inf sqrt(t) e^(-m^2 t) [e^(-t/2) I_0(t/2)]^3 dt`. Every one of the forty values
+  is within `1e-6` of the exact one. `I_2` grows as `(4 / pi^2) ln(1 / m)`: an error in each slab would be a
+  wrong slope, which is the false logarithm this run could otherwise read. With the forty within `1e-6`
+  the slope is right to `2.6e-5`.
 - **QG1 (convergence).** Every piece at `k = 5 .. 9` agrees between S1 and S2 to `1e-6`. A piece error of
   `eps` moves `x_j(Wb)` by at most `15 eps` and `L_j(Wb)` by at most `26 eps` (the row sums of the two
   solves), so `1e-6` is `1.5e-5` in `x` and `2.6e-5` in `L`, a quarter of the bar `1e-4` below.
@@ -77,17 +103,22 @@ Capped boxes are reported at every piece and are not a gate: QG1 measures the er
   value in QG0. Convicts QG0 (`2.03e-4` against `1e-6`).
 - **QP2 a planted logarithm.** `lorentz1q WIN syn log:5e-4`: the tool's clean curve
   `0.08 - 0.35 mu - 0.19 mu ln mu + 0.6 mu^2` on `k = 0 .. 9` with `5e-4 ln mu` added. Must return QR, kind
-  log, `L` within `1e-5` of `5e-4`. `log:-5e-4` the same with the sign reversed.
-- **QP3 a planted power.** `lorentz1q WIN syn pow:1e-6`. Must return QR, kind power.
-- **Control.** `lorentz1q WIN syn` must return a number within `1e-6` of `0.08`.
+  log-like, `L` within `1e-5` of `5e-4`, `R` within `0.02` of `1`. `log:-5e-4` the same with the sign reversed.
+- **QP3 a planted power.** `lorentz1q WIN syn pow:1e-6`. Must return QR, kind power, `R` within `0.02` of `2`.
+- **QP4 a planted error in each slab.** In QG0b, `1e-5` times the number of slabs between `m` and `1`
+  (`ln(1 / m)`) added to the computed `I_2`. Convicts QG0b.
+- **Control.** `lorentz1q WIN syn` must return a number within `1e-6` of `0.08` with a logarithm term of
+  `2.84e-3`.
 
 ## 4. Staked outcomes, per arm: exactly one, taken in this order
 
-- **Q1 no reading.** QG0, QG1, QG3 or QG4 fails, or a plant or the control does not return as stated.
-- **QR the shift runs.** On one or more axes `L_j(Wa)` and `L_j(Wb)` have one sign and
-  `|L_j(Wb)| >= 1e-4 + |L_j(Wa) - L_j(Wb)|`. The arm has no regulator-free speed shift. On each such axis
-  the kind is reported: a logarithm where `|L_j(Wb)| <= 1.5 |L_j(Wa)|`, with `L_j(Wb)` its coefficient;
-  a power where not. The axes that run and those that do not are both listed.
+- **Q1 no reading.** QG0, QG0b, QG1, QG3 or QG4 fails, or a plant or the control does not return as stated.
+- **QR the shift runs.** On one or more axes `L_j(Wa)` and `L_j(Wb)` have one sign,
+  `|L_j(Wb)| >= 1e-4 + |L_j(Wa) - L_j(Wb)|` and `R_j >= 0.85`. The arm has no regulator-free speed shift to
+  this run's reach. On each such axis the kind of section 1 and `L_j(Wb)` are reported. The axes that run
+  and those that do not are both listed. An axis that meets the first two conditions with `R_j < 0.85` is
+  decaying: it is read as a number below and the decay is stated. An axis whose `L_j(Wa)` and `L_j(Wb)`
+  differ in sign is read as a number.
 - **Q1b no reading.** Not QR, and `|x_j(Wb) - x_j(Wa)| > 1e-3` on one or more axes.
 - **Q4 consistent with zero.** `|D| <= N`.
 - **Q3 slower than light.** `D > N`. The arm's one-loop slowing is `D`, to the resolution of section 1.
@@ -98,7 +129,8 @@ Then across the arms:
 - **QC the cut matters.** Both arms read a number and `|D_P - D_C| > N`; or one arm is QR and the other
   reads a number; or both are QR and the sets of running axes differ.
 - **QS the cut does not matter.** Both read a number and `|D_P - D_C| <= N`; or both are QR on the same
-  axes with `L_j` agreeing to `1e-4 + |L_j(Wa) - L_j(Wb)|` (the larger of the two arms').
+  axes and, on each running axis, the two arms' `L_j(Wb)` agree to `1e-4 + |L_j(Wa) - L_j(Wb)|` (the larger
+  of the two arms'). Both QR on the same axes without that agreement is QC.
 - No cross-arm outcome where either arm is Q1 or Q1b.
 
 Where arm C reads a number, LORENTZ1's `D_1 = 0.0775832` is restated as `D_C` if `|D_C - D_1| > N`, and

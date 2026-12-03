@@ -1,6 +1,6 @@
 # LORENTZ-1Q: the single frame's one-loop electron as the regulator goes to zero, on both cuts
 
-DRAFT 4, not frozen. No integral of this run has been made at a staked regulator.
+FROZEN 2026-12-03 after three adversarial reviews. No integral of this run has been made at a staked regulator.
 Records will be `conformance/unify/lorentz1q_runs/`.
 
 ## 0. The question

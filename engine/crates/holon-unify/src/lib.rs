@@ -23,6 +23,8 @@ pub mod charges;
 pub mod links;
 pub mod lorentz;
 pub mod lorentz2;
+pub mod lorentz3;
+pub mod lorentz3_ref;
 pub mod order_limit;
 pub mod proton;
 pub mod rcharges;

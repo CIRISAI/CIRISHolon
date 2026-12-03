@@ -1,0 +1,3 @@
+LORENTZ1P piece=A list=frame mu=0.025 tol=0.000001 j=0 images=8 (eight)
+value=1.5623363700670e-1 im=0.000e0 boxes=1118281 capped=0
+seconds 145.5

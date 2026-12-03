@@ -21,6 +21,8 @@ pub struct Walk3 {
     cells: Vec<f64>,
     scratch: Vec<f64>,
     t: u64,
+    /// SPEC_S1P: run the beat with the axes cycled (false: S1's frame).
+    pub cycle: bool,
 }
 
 impl Default for Walk3 {
@@ -35,7 +37,7 @@ impl Walk3 {
         let mut cells = vec![0.0f64; 4 * N];
         let c = 32 + 64 * (32 + 64 * 32);
         cells[4 * c] = 1.0;
-        Walk3 { cells, scratch: vec![0.0f64; 4 * N], t: 0 }
+        Walk3 { cells, scratch: vec![0.0f64; 4 * N], t: 0, cycle: false }
     }
 
     /// One sub-step `S_axis(n)`: `+` part moves `+n` half-cells, `-` part `-n`.
@@ -79,13 +81,34 @@ impl Walk3 {
         std::mem::swap(&mut self.cells, &mut self.scratch);
     }
 
-    /// One frame: `S_1(1) S_2(1) S_3(2) S_2(1) S_1(1)`, then `t += 1`.
+    /// One frame, then `t += 1`. `cycle = false`: `S_1(1) S_2(1) S_3(2) S_2(1) S_1(1)`. `cycle = true`
+    /// (SPEC_S1P section 1): by `r = t mod 3` before the frame, `r = 0` as above;
+    /// `r = 1`: `S_2(1) S_3(1) S_1(2) S_3(1) S_2(1)`; `r = 2`: `S_3(1) S_1(1) S_2(2) S_1(1) S_3(1)`.
     pub fn step(&mut self) {
-        self.sub(0, 1);
-        self.sub(1, 1);
-        self.sub(2, 2);
-        self.sub(1, 1);
-        self.sub(0, 1);
+        let r = if self.cycle { self.t % 3 } else { 0 };
+        match r {
+            0 => {
+                self.sub(0, 1);
+                self.sub(1, 1);
+                self.sub(2, 2);
+                self.sub(1, 1);
+                self.sub(0, 1);
+            }
+            1 => {
+                self.sub(1, 1);
+                self.sub(2, 1);
+                self.sub(0, 2);
+                self.sub(2, 1);
+                self.sub(1, 1);
+            }
+            _ => {
+                self.sub(2, 1);
+                self.sub(0, 1);
+                self.sub(1, 2);
+                self.sub(0, 1);
+                self.sub(2, 1);
+            }
+        }
         self.t += 1;
     }
 
@@ -284,4 +307,70 @@ pub fn v_limit(order: usize) -> [f64; 3] {
         out[a] = total * (8.0 / (pi * pi * pi));
     }
     out
+}
+
+/// `exp(-i theta sigma_axis)` for `axis` 0, 1, 2 (sigma_1, sigma_2, sigma_3), as the matrices of
+/// [`frame_matrix`]: `A` (axis 0), `B` (axis 1), `C` (axis 2).
+fn rot(axis: usize, theta: f64) -> M2 {
+    let (c, s) = (theta.cos(), theta.sin());
+    match axis {
+        0 => [[(c, 0.0), (0.0, -s)], [(0.0, -s), (c, 0.0)]],
+        1 => [[(c, 0.0), (-s, 0.0)], [(s, 0.0), (c, 0.0)]],
+        _ => [[(c, -s), (0.0, 0.0)], [(0.0, 0.0), (c, s)]],
+    }
+}
+
+/// `F(a, b, c) = A_a B_b C_c B_b A_a` (axes 0-based): half angle `k/2` on the outer four factors, the
+/// full `k` on the middle one.
+fn frame_abc(k: [f64; 3], a: usize, b: usize, c: usize) -> M2 {
+    let ra = rot(a, k[a] / 2.0);
+    let rb = rot(b, k[b] / 2.0);
+    let rc = rot(c, k[c]);
+    let ab = mmul(&ra, &rb);
+    let abc = mmul(&ab, &rc);
+    let abcb = mmul(&abc, &rb);
+    mmul(&abcb, &ra)
+}
+
+/// `s_P`, half the trace of `P(k) = F(3,1,2) F(2,3,1) F(1,2,3)`: `cos omega_P = s_P`.
+pub fn beat_p_s(k: [f64; 3]) -> f64 {
+    let f123 = frame_abc(k, 0, 1, 2);
+    let f231 = frame_abc(k, 1, 2, 0);
+    let f312 = frame_abc(k, 2, 0, 1);
+    let p = mmul(&mmul(&f312, &f231), &f123);
+    0.5 * (p[0][0].0 + p[1][1].0)
+}
+
+fn omega_p(k: [f64; 3]) -> f64 {
+    beat_p_s(k).clamp(-1.0, 1.0).acos()
+}
+
+/// `VP_a = (1/9) x mean over the zone of (d omega_P / d k_a)^2` (SPEC_S1P section 2), cells squared per
+/// frame squared: midpoint rule on `n^3` points `k_a = 2 pi (j_a + 1/2) / n`, `d omega_P / d k_a` by a
+/// central difference of step `1e-5`. Summed `j_1` outer to `j_3` inner, single-threaded.
+pub fn vp_limit(n: usize) -> [f64; 3] {
+    let h = 1e-5f64;
+    let tp = 2.0 * std::f64::consts::PI;
+    let nf = n as f64;
+    let mut tot = [0.0f64; 3];
+    for j1 in 0..n {
+        let k1 = tp * (j1 as f64 + 0.5) / nf;
+        for j2 in 0..n {
+            let k2 = tp * (j2 as f64 + 0.5) / nf;
+            for j3 in 0..n {
+                let k3 = tp * (j3 as f64 + 0.5) / nf;
+                let k = [k1, k2, k3];
+                for a in 0..3 {
+                    let mut kp = k;
+                    let mut km = k;
+                    kp[a] += h;
+                    km[a] -= h;
+                    let d = (omega_p(kp) - omega_p(km)) / (2.0 * h);
+                    tot[a] += d * d;
+                }
+            }
+        }
+    }
+    let pts = nf * nf * nf;
+    [tot[0] / pts / 9.0, tot[1] / pts / 9.0, tot[2] / pts / 9.0]
 }

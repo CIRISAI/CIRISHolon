@@ -2,7 +2,7 @@
 //! `holon_closure::walk3::Walk3`, the coarse law is `V` from `walk3::v_limit(64)`, the marks are
 //! packed by `holon_draw::Instance::pack_as`. Every export of the kernel has a method here.
 
-use holon_closure::walk3::{v_limit, Walk3};
+use holon_closure::walk3::{v_limit, vp_limit, Walk3};
 use holon_draw::{Instance, Kind};
 use std::sync::OnceLock;
 
@@ -17,6 +17,13 @@ static V: OnceLock<f64> = OnceLock::new();
 /// `V` on axis 0 at order 64: the bits the kernel carries as `$V3_BITS`.
 pub fn v3() -> f64 {
     *V.get_or_init(|| v_limit(64)[0])
+}
+
+static VP: OnceLock<f64> = OnceLock::new();
+
+/// `VP` on axis 0 at `N = 192`: the bits the kernel carries as `$V3P_BITS` (SPEC_S1P section 2).
+pub fn v3p() -> f64 {
+    *VP.get_or_init(|| vp_limit(192)[0])
 }
 
 fn fnv(mut h: u64, bytes: &[u8]) -> u64 {
@@ -46,6 +53,8 @@ pub struct Kernel3 {
     budget_work: i32,
     /// The fine walk. While `state = 1` it stays at `bank_t`: it IS the bank (the kernel's CELLS are zero).
     walk: Walk3,
+    /// `cycle3`: the coarse law and the walk run the cycled beat.
+    cycle: bool,
     ledger: Vec<Row>,
     marks: Vec<u8>,
     mark_count: i32,
@@ -61,6 +70,7 @@ impl Kernel3 {
             budget_marks: 65536,
             budget_work: WORK_FINE,
             walk: Walk3::new(),
+            cycle: false,
             ledger: Vec::new(),
             marks: Vec::new(),
             mark_count: 0,
@@ -72,6 +82,7 @@ impl Kernel3 {
     /// `w3_init`.
     pub fn init(&mut self) {
         self.walk = Walk3::new();
+        self.cycle = false;
         self.t = 0;
         self.state = 0;
         self.bank_t = 0;
@@ -81,6 +92,17 @@ impl Kernel3 {
         self.ledger.clear();
         self.budget_marks = 65536;
         self.budget_work = WORK_FINE;
+    }
+
+    /// `w3_cycle`: accepted only at `t = 0` while fine and for `on` 0 or 1; returns 1 if accepted.
+    pub fn cycle(&mut self, on: i32) -> i32 {
+        if self.t == 0 && self.state == 0 && (on == 0 || on == 1) {
+            self.cycle = on == 1;
+            self.walk.cycle = self.cycle;
+            1
+        } else {
+            0
+        }
     }
 
     pub fn set_view(&mut self, cpp: f64) {
@@ -165,7 +187,7 @@ impl Kernel3 {
         if self.state == 0 {
             self.walk.m2(axis)
         } else {
-            (4.0 * v3()) * ((self.t as f64) * (self.t as f64))
+            (4.0 * if self.cycle { v3p() } else { v3() }) * ((self.t as f64) * (self.t as f64))
         }
     }
 

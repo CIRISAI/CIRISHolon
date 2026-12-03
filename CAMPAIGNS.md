@@ -38,9 +38,6 @@ The sources are opened in
   the reasoning traces.
 - **33. A generated scene certified end to end.** Deliverable: the generator run on a held-out scene with its bars
   frozen first, tables certifying end to end.
-- **101. The kernel's read tier on the cycled beat.** Deliverable: stake and byte contract for a tier carrying
-  flavour per mode beside the spinor on beat P, the read scheduled by a word among the three frames; the Rust
-  referee bit for bit; gates for the thirds, for no offset when nothing changes, and for the mirror rule.
 - **103. Packets that jump, and what traps a wave.** Deliverable: the families with one shared group velocity, staked
   on the frame and on beat P; a kernel gate that a sheet carried as a word and a counter equals the stepped sheet
   bit for bit; and the first trap (a flip between handednesses at a fixed rate, or a wall) with its period staked
@@ -114,6 +111,10 @@ The sources are opened in
   energy). Records so far:
   `conformance/omega/FRAME_DERIVE1_RESULTS.md` (`E = T S` exactly for the final horizon; dark-energy share today
   `(R/l)^2 = 0.6849`).
+- **106. The cycled walk's coarse law.** S1P's gate Q5: at frame 12 the fine second moments are `1.10` to `1.16` times
+  `4 VP t^2` (`engine/kernel/S1P_RESULTS.md`). Deliverable: the term that does not grow like `t^2` (the interband part
+  of the second moment from a point start), derived per axis and per place in the beat, written as a second generated
+  constant, with Q5's band met; then the exact integer arm on the cycled beat.
 - **100b. The turning law from the walk.** NODES-READ-1 (`conformance/omega/NODES_READ1_RESULTS.md`): the read
   model's flavour turn `delta G(k)` vanishes at one momentum of the zone, the origin, the node of beat P with speeds
   `(1,1,1)`; at the other 35 nodes flavour coherence decays at `1.25 h` per beat (half-life `142` beats). It holds
@@ -334,6 +335,8 @@ The sources are opened in
 | 95 | The sixteen from the word (FRAME-SIXTEEN-1) | `conformance/omega/FRAME_SIXTEEN1_RESULTS.md` |
 | 98 | The thirds on the kernel's axes | `conformance/omega/KERNEL_READ1_RESULTS.md`, `conformance/omega/KERNEL_READ2_RESULTS.md` |
 | 99 | The thirds on the walk's own axes (KERNEL-READ-2) | `conformance/omega/KERNEL_READ2_RESULTS.md` |
+| 101 | The kernel's read tier (S1R): 6 of 6 gates, 8 of 8 plants; placements `0.333120`, `0.666510` | `engine/kernel/S1R_RESULTS.md` |
+| S1P | S1 on the cycled beat: one header switch, S1 bit for bit with it off | `engine/kernel/S1P_RESULTS.md` |
 | 97 | The double-beta mass, prediction 16: at most `5.87` meV (DBETA-1) | `conformance/omega/DBETA1_RESULTS.md` |
 | TLA | The frame's schedule as a state machine: one cell per frame is the limit and is reached | `formal/tla/README.md` |
 | 102 | The patterns that return (MASS-PERIOD-1) | `conformance/omega/MASS_PERIOD1_RESULTS.md` |

@@ -156,3 +156,36 @@ speed, and the next stake is the source of the running (the seven points of `{0,
 origin are the first place to look), not a number. The dependents of `LORENTZ1P_STAKE.md` section 5 are
 owed their reruns against what this run fixes. This run does not decide the beat (campaign 108) or the
 partner loop.
+
+## Amendment 1 (2026-12-03, before any integral of this run is made at a staked regulator)
+
+**Why.** Section 1 fixed `mind = 3`: every base box is cut three levels before the acceptance test may
+accept. That floor is all of the cost to `0.4 %`. Measured off the stake at `mu = 0.004` on the instrument
+with the tolerance on the piece: with the floor off (`mind = 1`), arm C's `A` differs from the floor-on
+value by `8.5e-10` at S1 and `1.5e-11` at S2 with 37 and 20 times fewer boxes, and `B_0` by `5e-12` and
+`7e-12` with 6 and 3 times fewer. A uniform grid of fixed depth on a graphics processor is an independent
+check of a kind the frozen stake did not have: it shares no acceptance rule with the adaptive run.
+
+**A1. The reading is made with the floor off.** `mind = 1` at S1 and S2. Everything else of section 1
+stands. The integrals are made by the kernel tier L1 or by its referee, which LG1 holds to the same bits.
+
+**A2. Gate QG1b, the uniform grid.** Every piece at `k = 5 .. 9`, both arms, is also computed by the lane
+`l1gpu` (the integrand of `SPEC_L1.md` section 2 in double precision on the same base boxes with
+`rmin = 1e-8 mu`, each base box cut uniformly into `8^D` boxes, no acceptance rule). At `D = 3` every piece
+agrees with its S2 value to `1e-6`. At `k = 5` and `k = 9` the same at `D = 4`. The lane's own gates, made
+before it is used: its point agrees with the referee's to `1e-10 max(1, |value|)` at the 256 uniform
+points of L1's point script in each mode and image count; its `I_1` and `I_2` at `D = 3` agree with the
+exact values to `1e-9` at `m = 0.2` and `0.05` (measured: `2e-11`).
+
+**A3. QG0b is made with the floor off** (`mind = 1`) at S1 and S2, since that is how the reading is made.
+
+**A4. Where QG1b fails and QG0, QG0b, QG1 pass,** the run is made again with `mind = 3` as frozen. If that
+run passes QG1 and agrees with the uniform grid, its reading stands and the floor-off failure is
+reported. If not, Q1.
+
+**A5. A prediction is on record.** `LORENTZ1R_PREDICTION.md` (commit `42abb765`) says what this run will
+return. Section 4's "No value is predicted" is replaced by: the outcomes are read by section 4 as frozen,
+and the prediction is then marked met or missed by its own rule.
+
+**Plant QP5.** One piece of arm P at `k = 7` taken from the lane at `D = 0` in place of `D = 3` in QG1b. Must
+convict QG1b (the lane's error at `D = 0` on the test functions is `3e-5`).

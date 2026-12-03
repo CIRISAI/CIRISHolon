@@ -6,13 +6,15 @@ Where the record does not show something, this says so. Misses, corrections and 
 are in the line with the results, because they are how the work moved.
 
 The repositories are public under [github.com/CIRISAI](https://github.com/CIRISAI). Commits are
-cited as `repository@hash`.
+cited as `repository@hash`. First-use dates of the project's terms are kept separately in
+[CIRISAI/prior-use](https://github.com/CIRISAI/prior-use); this history was checked against it and
+agrees with it.
 
 ## The line at a glance
 
 | When | What | Where |
 |---|---|---|
-| April 2025 | An agent that logs its reasoning with tamper-evident records | CIRISAgent |
+| April 2025 | The Covenant is published; an agent that logs its reasoning is begun | CIRIS-Covenant.github.io, CIRISAgent |
 | May 2025 | The Covenant enters the agent as the text its decisions are checked against | CIRISAgent |
 | December 2025 | The agent emits signed traces of each decision, in six parts | CIRISAgent |
 | January 2026 | A research testbed for the traces; the first two papers | RATCHET, Zenodo |
@@ -27,17 +29,28 @@ cited as `repository@hash`.
 
 ## 1. The agent and the Covenant (2025)
 
-- **21 April 2025.** CIRISAgent's first commit. Its first README describes a test framework for
-  "AI governance agents" with "cryptographic logging, ethical reasoning, tamper-evident audit
-  trails" (`CIRISAgent@9ff886a3f`). Pull requests in the first week come from a GitHub
-  organisation named CIRIS-Covenant (`CIRISAgent@62af5f00e`), so the name is older than the file.
+- **21 April 2025.** The Covenant is public. The site repository `CIRIS-Covenant.github.io` is created
+  and takes its first content commit that day (`CIRIS-Covenant.github.io@5ac7def`); the text file
+  `ciris_covenant.txt` follows on 22 April (`@4ef42fa`). The document, "CIRIS Covenant Version 1.0-β",
+  states its own date of issue as 16 April 2025. It is the project's earliest public artifact.
+- **21 April 2025.** CIRISAgent's first commit, the same day. Its first README describes a test
+  framework for "AI governance agents" with "cryptographic logging, ethical reasoning,
+  tamper-evident audit trails" (`CIRISAgent@9ff886a3f`). The text already names the decision
+  algorithm, deferral to a Wise Authority and the one objective the agent is built around.
+- **27 April and 6 May 2025.** The conscience faculty (`CIRISAgent@4c01cc6b5`) and the engine's name,
+  H3ERE (`CIRIS-Covenant.github.io@4f4715e`).
 - **May 2025.** The agent's shape appears: decisions pass through decision-making algorithms, with
   guardrails, a principled one, and a human "Wise Authority" to defer to
   (`CIRISAgent@ad2a4b6d3`, `@9f5b189b5`, `@e07a04adf`, `@5720b8c45`).
-- **30 May 2025.** `covenant_1.0b.txt` is added and wired into the decision prompts
+- **30 May 2025.** `covenant_1.0b.txt` is added to the agent and wired into the decision prompts
   (`CIRISAgent@8038a1b4f`). Its first heading is "Section 0: Genesis of Ethical Agency". From
   this day the agent's decisions are checked against the Covenant's text.
 - **4 June 2025.** A signed audit trail (`CIRISAgent@ee1d88e53`).
+- **24 September 2025.** The agent's first deposit: *CIRISAgent: open source ethical AI framework for
+  accountable autonomy*, [10.5281/zenodo.17195221](https://doi.org/10.5281/zenodo.17195221).
+- **31 October 2025.** The name "Coherence Ratchet" first appears, in the agent's runtime guide
+  (`CIRISAgent@5e90974fb`): as an agent's signed history grows, each new act must stay consistent
+  with it, and deception gets harder to keep up.
 - **Its one objective**, quoted from the text: "Promote sustainable adaptive coherence: the living
   conditions under which diverse sentient beings may pursue their own flourishing in justice and
   wonder" (`CIRISAgent@ab0db4dc4`, `MISSION.md`).
@@ -62,9 +75,9 @@ is what was done with that data and with the question it raised.
 - **The quantity.** Many checks that agree for the same reason count as fewer checks. With `k`
   checks of mean pairwise correlation `rho`, the effective number is `k_eff = k / (1 + rho (k - 1))`.
   This is the Kish design effect from survey statistics, applied to an agent's constraints.
-- **2 January 2026.** *CIRISAgent: Open Source Ethical AI Framework for Accountable Autonomy*,
+- **2 January 2026.** The agent's deposit is updated:
   [10.5281/zenodo.18137161](https://doi.org/10.5281/zenodo.18137161).
-- **3 to 11 January 2026.** *Coherence Collapse Analysis*, early version
+- **4 to 11 January 2026.** *Coherence Collapse Analysis*, first version
   [10.5281/zenodo.18142668](https://doi.org/10.5281/zenodo.18142668), then v3
   [10.5281/zenodo.18217688](https://doi.org/10.5281/zenodo.18217688) (`RATCHET@eeda6f6`,
   `@77d4988`). It is the first use of the quantity outside AI: on battery cells, institutions and
@@ -83,7 +96,7 @@ is what was done with that data and with the question it raised.
   (`RATCHET@2ecd6a5`, `@42b0158`, `@80bf439`, `@6e157bb`).
 - **20 May 2026.** The universal-scale content moves to its own repository, coherence-ratchet,
   with the fourth paper: *Corridor Dynamics in Coordinated Systems*,
-  [10.5281/zenodo.20300773](https://doi.org/10.5281/zenodo.20300773) (`coherence-ratchet@fd49fea`).
+  [10.5281/zenodo.20300774](https://doi.org/10.5281/zenodo.20300774) (`coherence-ratchet@fd49fea`).
   RATCHET stays the bounded, falsifiable side.
 - **The Logos.** The same first commit holds the programme's readings of four traditions: Ubuntu,
   the Tao, the Dharma and the Logos. `Logos.lean` reads the Christian and Stoic Logos as the same
@@ -147,11 +160,13 @@ referee and its kill, before the instrument that tests it exists.
 - **29 May 2026.** CEWP, the CIRIS Epistemic Web Platform, "pronounced soup": a decentralised web
   and an AI governance platform in one (`CEWP@608dcdf`).
 - **27 June 2026.** CEWPOS, its operating system and view layer (`CEWPOS@7778729`).
+- **17 June 2026.** The name "CIRIS Constitution" first appears (`CIRISRegistry@fdc0614`).
 - **1 July 2026.** CIRISConstitution: the Accord and the wire grammar the network speaks, joined
   "under a single version line" (`CIRISConstitution@aecca0fe`). Its README says it unifies the two.
   Release candidates run from `v1.0-rc3` (17 August 2026) to rc23 today. The agent's ethics text
   has been patched from the Constitution since October 2026 (`CIRISAgent@df9720914`).
-- **13 November 2026.** CIRISKernel: the part of the Constitution that decides what signed
+- **12 to 13 November 2026.** CIRISKernel, named in the Constitution on the 12th
+  (`CIRISConstitution@b9a3fe3`): the part of the Constitution that decides what signed
   statements mean, "stated as one function and proved" (`CIRISKernel@37476f4`).
 
 ## 8. Holon (August 2026 to now)
@@ -160,8 +175,10 @@ referee and its kill, before the instrument that tests it exists.
   (`CIRISHolon@d3993c83`). A holon is a component that is a whole and a part at once. A level of
   detail is admitted only when stepping then summarising equals summarising then stepping,
   within a stated budget. That property, Closed, is defined in Lean in the same commit. The
-  theorems are carried over from CIRISOntology, the research sandbox before it; the rules in
-  `LESSONS.md` are that sandbox's measured failures.
+  theorems are carried over from CIRISOntology, the research sandbox before it, where the object
+  is older than the name: the witness pair on 19 August and Closed on 24 August
+  (`CIRISOntology@b770d72`, `@1c883fa`). The rules in `LESSONS.md` are that sandbox's measured
+  failures.
 - **27 to 28 August 2026.** Campaigns are staked with their referees and kills
   (`CIRISHolon@44231dd1`). Prior art is credited by six readers briefed to attack the project's
   own novelty: "convergent art is a hit, not a strike". Within the week: losses to an existing
@@ -204,7 +221,9 @@ the other. Holon's own number at which the frame counts as ruled out is owed bef
 In CIRISConstitution, `ietf/`:
 
 - *Signed Attestation Rows of the CIRIS Epistemic Grammar and Their Relationship to SCITT*,
-  `draft-moore-scitt-ciris-ceg`, first 21 October 2026, now version 05.
+  `draft-moore-scitt-ciris-ceg`, committed 21 October 2026 and posted on the IETF Datatracker as
+  version 00 on 23 October; now version 05. Review was asked of the `scitt@ietf.org` list on
+  17 November, with the white paper *CIRIS Web4 Constitutional Mesh* attached.
 - *Signed Reasoning Traces of CIRIS Agents*, `draft-moore-scitt-ciris-trace`, first 19 November 2026.
 - *Context Manifests: Prompt Context Provenance for AI Agent Decision Traces*,
   `draft-moore-scitt-ciris-trace-context`, first 19 November 2026.
@@ -238,11 +257,11 @@ the questions, the stakes, the rulings on what stands, and every act that leaves
 
 ## 12. What the record does not show
 
-- Where the Covenant came from. The earliest copy of its text in a repository is dated 30 May 2025.
+- Where the Covenant came from. Its earliest public copy is dated 21 April 2025 and the text gives
+  16 April 2025 as its date of issue.
 - The CIRISAccord repository, which was not available when this was written.
-- The Zenodo pages themselves: titles, versions and dates here are the repositories' own citations.
-- Which version the record `18142668` carries, and the fate of a paper deposited by accident
-  under the wrong record on 12 July 2026.
+- Why a fourth record of *Coherence Collapse Analysis*, `21326851`, was deposited on 12 July 2026.
+  The repository calls it an accident; the record still stands.
 - The results of two registered simulation bets (5 and 6), which the record does not report.
 - The issue threads the commits cite, which were not read.
 

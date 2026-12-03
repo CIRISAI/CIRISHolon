@@ -52,6 +52,25 @@ fn sum_boxes(lp: &Loop1) -> ([f64; 8], i64, i64) {
             slots[id as usize] = Some((o, b, c));
         }
     }
+    if std::env::var("L1PIECE_HIST").is_ok() {
+        // Where the boxes are: per slab (the radius) and per cube (which of the eight points), to stderr.
+        let ns = lp.nslab as usize;
+        let (mut sb, mut sc) = (vec![0i64; ns], vec![0i64; ns]);
+        let (mut cb, mut cc) = ([0i64; 8], [0i64; 8]);
+        for (id, sl) in slots.iter().enumerate() {
+            let (_, b, c) = sl.expect("every id was run");
+            sb[id % ns] += b;
+            sc[id % ns] += c;
+            cb[id / ns / 24] += b;
+            cc[id / ns / 24] += c;
+        }
+        for k in 0..ns {
+            eprintln!("hist slab {k} boxes {} capped {}", sb[k], sc[k]);
+        }
+        for k in 0..8 {
+            eprintln!("hist cube {k} boxes {} capped {}", cb[k], cc[k]);
+        }
+    }
     let mut tot = [0.0f64; 8];
     let (mut boxes, mut capped) = (0i64, 0i64);
     for sl in slots {
@@ -107,7 +126,7 @@ fn main() {
             let (t0, t1, ns) = grid_of(mu, rf);
             let mut lp = Loop1::new();
             assert_eq!(lp.set(z, 0.0, 0.0, 0.0, images, 1), 1);
-            assert_eq!(lp.grid(t0, t1, ns, tol * (z - 1.0).abs() * tw3 / (192.0 * ns as f64), mind, 24), 1);
+            assert_eq!(lp.grid(t0, t1, ns, tol * (z - 1.0).abs() * tw3 / (192.0 * ns as f64), mind, maxd()), 1);
             let (tot, boxes, capped) = sum_boxes(&lp);
             let d = tot[0] * norm;
             println!("lane mode=1 images={} z={:.17e} p=0 0 0 t0={:.17e} t1={:.17e} nslab={}", images, z, t0, t1, ns);
@@ -128,7 +147,7 @@ fn main() {
                 if sgn > 0.0 {
                     vj = lp.v_up(j);
                 }
-                assert_eq!(lp.grid(t0, t1, ns, tol * vj.abs() * tw3 / (192.0 * ns as f64), mind, 24), 1);
+                assert_eq!(lp.grid(t0, t1, ns, tol * vj.abs() * tw3 / (192.0 * ns as f64), mind, maxd()), 1);
                 let (tot, b, cp) = sum_boxes(&lp);
                 boxes += b;
                 capped += cp;
@@ -144,10 +163,15 @@ fn main() {
             let (t0, t1, ns) = grid_of(m, rf);
             let mut lp = Loop1::new();
             assert_eq!(lp.set(1.0, m, 0.0, 0.0, 1, mode), 1);
-            assert_eq!(lp.grid(t0, t1, ns, tol * tw3 / (192.0 * ns as f64), mind, 24), 1);
+            assert_eq!(lp.grid(t0, t1, ns, tol * tw3 / (192.0 * ns as f64), mind, maxd()), 1);
             let (tot, boxes, capped) = sum_boxes(&lp);
             println!("T mode={} m={} tol={} rminfac={} mind={} value={:.15e} boxes={} capped={} seconds={:.1}", mode, m, tol, rf, mind, tot[0] / tw3, boxes, capped, t.elapsed().as_secs_f64());
         }
         _ => panic!("usage: l1piece PTS|A|B|T .."),
     }
+}
+
+/// The depth cap: 24, or `L1PIECE_MAXD` for a diagnostic run.
+fn maxd() -> i32 {
+    std::env::var("L1PIECE_MAXD").ok().and_then(|s| s.parse().ok()).unwrap_or(24)
 }

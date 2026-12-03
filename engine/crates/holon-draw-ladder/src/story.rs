@@ -263,7 +263,7 @@ pub static SCENES: [StoryScene; 12] = [
         fine: &[
             "Three spatial phases twist 120 degrees apart out of the vacuum into a 3D braided thread; where the read ring cuts the braid gives fractional charge (0, 1/3, 2/3, 1 to 0.02%, FRAME-SIXTEEN-1 and DIAL-2) and three-colour balance (COLOUR-1). Five bits with even parity give the sixteen pieces of one generation, where the three couplings meet (RUNNING1_RESULTS.md).",
         ],
-        home: (-18.75, 0.72, 0.42),
+        home: (-18.68, 0.72, 0.36),
     },
     StoryScene {
         n: 7,

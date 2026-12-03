@@ -1,0 +1,63 @@
+== QG1 (S2p)
+40 ok, 0 not; worst: A P k8         0.1773382182719 0.1773382200467 diff=1.775e-09 ok
+== QG1b (G)
+40 ok, 0 not; worst: B0 P k7 D3     0.1186612509383 0.1186612993015 diff=4.836e-08 ok
+== QG1c (V)
+40 ok, 0 not; worst: A C k9         0.2298269288215 0.2298269295139 diff=6.925e-10 ok
+== QG0b addition (test functions at B_j's tolerance)
+k5 I_1 err=1.693e-12 bar=5.000e-09 ok
+k5 I_2 err=3.300e-13 bar=5.000e-09 ok
+k6 I_1 err=2.880e-13 bar=2.500e-09 ok
+k6 I_2 err=1.599e-14 bar=2.500e-09 ok
+k7 I_1 err=2.849e-13 bar=1.250e-09 ok
+k7 I_2 err=1.819e-12 bar=1.250e-09 ok
+k8 I_1 err=3.739e-13 bar=6.250e-10 ok
+k8 I_2 err=4.161e-13 bar=6.250e-10 ok
+k9 I_1 err=2.940e-13 bar=3.125e-10 ok
+k9 I_2 err=2.403e-13 bar=3.125e-10 ok
+== QP5
+B0 C k9 D1     0.1601171320341 0.1601153164727 diff=1.816e-06 OVER
+B0 C k9 D2     0.1601150144185 0.1601153164727 diff=3.021e-07 ok
+B0 C k9 D3     0.1601153283876 0.1601153164727 diff=1.191e-08 ok
+B0 C k9 D4     0.1601153133080 0.1601153164727 diff=3.165e-09 ok
+== reading
+-- arm C axis 0
+alt S2p: outcome=number x=0.069730509 window_term=8.283e-8 log_term=2.840e-3 settings_term=8.482e-9 N=2.840e-3 ratio=n/a
+alt G: outcome=number x=0.069730509 window_term=8.283e-8 log_term=2.840e-3 settings_term=2.740e-7 N=2.840e-3 ratio=n/a
+alt V: outcome=number x=0.069730509 window_term=8.283e-8 log_term=2.840e-3 settings_term=2.708e-7 N=2.840e-3 ratio=n/a
+x(Wa)=0.069730536 x(Wb)=0.069730509 |x(Wb)-x(Wa)|=2.761e-8
+L(Wa)=6.018610e-7 L(Wb)=1.803381e-7 K=-9.465106
+-- arm C axis 1
+alt S2p: outcome=number x=0.088535128 window_term=1.126e-8 log_term=2.840e-3 settings_term=1.454e-8 N=2.840e-3 ratio=n/a
+alt G: outcome=number x=0.088535128 window_term=1.126e-8 log_term=2.840e-3 settings_term=2.972e-7 N=2.840e-3 ratio=n/a
+alt V: outcome=number x=0.088535128 window_term=1.126e-8 log_term=2.840e-3 settings_term=2.937e-7 N=2.840e-3 ratio=n/a
+x(Wa)=0.088535124 x(Wb)=0.088535128 |x(Wb)-x(Wa)|=3.755e-9
+L(Wa)=3.284020e-7 L(Wb)=7.803779e-8 K=-9.465106
+-- arm C axis 2
+alt S2p: outcome=number x=0.071173038 window_term=2.281e-8 log_term=2.840e-3 settings_term=3.744e-9 N=2.840e-3 ratio=n/a
+alt G: outcome=number x=0.071173038 window_term=2.281e-8 log_term=2.840e-3 settings_term=2.865e-7 N=2.840e-3 ratio=n/a
+alt V: outcome=number x=0.071173038 window_term=2.281e-8 log_term=2.840e-3 settings_term=2.828e-7 N=2.840e-3 ratio=n/a
+x(Wa)=0.071173046 x(Wb)=0.071173038 |x(Wb)-x(Wa)|=7.602e-9
+L(Wa)=6.099487e-7 L(Wb)=1.607126e-7 K=-9.465106
+-- arm P axis 0
+alt S2p: outcome=QR kind=log-like L=6.332646e-3 ratio L(Wb)/L(Wa)=1.0000
+alt G: outcome=QR kind=log-like L=6.332646e-3 ratio L(Wb)/L(Wa)=1.0000
+alt V: outcome=QR kind=log-like L=6.332646e-3 ratio L(Wb)/L(Wa)=1.0000
+x(Wa)=0.039770244 x(Wb)=0.035380840 |x(Wb)-x(Wa)|=4.389e-3
+L(Wa)=6.332871e-3 L(Wb)=6.332646e-3 K=-9.465106
+-- arm P axis 1
+alt S2p: outcome=QR kind=log-like L=6.332633e-3 ratio L(Wb)/L(Wa)=1.0000
+alt G: outcome=QR kind=log-like L=6.332633e-3 ratio L(Wb)/L(Wa)=1.0000
+alt V: outcome=QR kind=log-like L=6.332633e-3 ratio L(Wb)/L(Wa)=1.0000
+x(Wa)=0.055876286 x(Wb)=0.051486883 |x(Wb)-x(Wa)|=4.389e-3
+L(Wa)=6.332822e-3 L(Wb)=6.332633e-3 K=-9.465106
+-- arm P axis 2
+alt S2p: outcome=number x=0.108552195 window_term=9.905e-9 log_term=2.840e-3 settings_term=5.451e-9 N=2.840e-3 ratio=n/a
+alt G: outcome=number x=0.108552195 window_term=9.905e-9 log_term=2.840e-3 settings_term=2.691e-7 N=2.840e-3 ratio=n/a
+alt V: outcome=number x=0.108552195 window_term=9.905e-9 log_term=2.840e-3 settings_term=2.656e-7 N=2.840e-3 ratio=n/a
+x(Wa)=0.108552198 x(Wb)=0.108552195 |x(Wb)-x(Wa)|=3.302e-9
+L(Wa)=3.709116e-7 L(Wb)=9.630035e-8 K=-9.465106
+
+real	0m4.049s
+user	0m2.811s
+sys	0m2.414s

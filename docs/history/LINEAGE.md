@@ -222,11 +222,11 @@ In CIRISConstitution, `ietf/`:
 
 - *Signed Attestation Rows of the CIRIS Epistemic Grammar and Their Relationship to SCITT*,
   `draft-moore-scitt-ciris-ceg`, committed 21 October 2026 and posted on the IETF Datatracker as
-  version 00 on 23 October; now version 05. Review was asked of the `scitt@ietf.org` list on
+  version 00 on 23 October; version 04 was posted on 25 November and version 05 is built. Review was asked of the `scitt@ietf.org` list on
   17 November, with the white paper *CIRIS Web4 Constitutional Mesh* attached.
-- *Signed Reasoning Traces of CIRIS Agents*, `draft-moore-scitt-ciris-trace`, first 19 November 2026.
+- *Signed Reasoning Traces of CIRIS Agents*, `draft-moore-scitt-ciris-trace`, committed 19 November 2026 and posted on the 20th.
 - *Context Manifests: Prompt Context Provenance for AI Agent Decision Traces*,
-  `draft-moore-scitt-ciris-trace-context`, first 19 November 2026.
+  `draft-moore-scitt-ciris-trace-context`, the same dates.
 
 In CIRISHolon, `ietf/`:
 

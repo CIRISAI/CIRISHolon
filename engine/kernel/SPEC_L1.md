@@ -1,6 +1,6 @@
 # The kernel, L1: the single frame's one-loop integrand and its integral. The contract every fragment is written against
 
-DRAFT 2, not frozen. Earlier SPECs stay in force. L1 adds one tier beside them and changes one S0 line:
+FROZEN 2026-12-03 after two adversarial reviews, before any fragment or referee line is written. Earlier SPECs stay in force. L1 adds one tier beside them and changes one S0 line:
 the memory is `(memory 497 497)`. Names, offsets and operation order here are binding: the gates
 compare bits.
 
@@ -47,10 +47,12 @@ All arithmetic is f64. No fused multiply-add. A complex number is a pair `(re, i
   `A + B`, `A - B` and `c A` (complex `c`) are entry by entry.
 - A sum written `a + b + c` is `(a + b) + c`. A product written `a b c` is `(a b) c`.
 - `sigma_0 = [[0, 1], [1, 0]]`, `sigma_1 = [[0, -i], [i, 0]]`, `sigma_2 = [[1, 0], [0, -1]]`, `1` the identity.
-- Every product is formed, including a product with a structural zero. `X`, `X'` and the `sigma` are
-  matrices of complex numbers built by these rules: `cos(a c) 1` is `(cos, 0)` on the diagonal and `(0, 0)`
-  off it; `i sin(a c) sigma` is `(0, sin)` times each entry of `sigma`. Neither the referee nor the fragment
-  may skip a product.
+- `X`, `X'` and the `sigma` are matrices of complex numbers. `cos(a c) 1` is written entry by entry, not
+  as a product with the identity: `(cos, +0.0)` on the diagonal and `(+0.0, +0.0)` off it.
+  `i sin(a c) sigma` is `(0, sin)` times each entry of `sigma`, formed as a complex product.
+- The referee forms every other product, including a product with a structural zero. The fragment may
+  leave out an operation with a structural zero only where every bit of the result, the sign of a zero
+  included, is the same as with the operation made; LG1 holds it to that.
 
 **`l1_sincos(x)`** leaves `(sin x, cos x)`. Constants are the f64 nearest to the decimals of §7.
 `n = nearest(x * INVPIO2)` (ties to even); `r = x - n * PIO2_1`; `w = n * PIO2_1T`; `y0 = r - w`;
@@ -234,8 +236,9 @@ script, and each `(mode, images)` of the point script, starts from the seed agai
   Pinned: the digest of `OUT`'s 64 bytes over the 512 points, and the first four `OUT`s in full.
 - **special**: `l1_set` as the point script's mode 0 with `images = 1`; the points `l = (0.008, 0, 0)` and
   `l = (0.008 + 1e-15, 0, 0)` (both take the branch `vn <= 1e-14`); `OUT` pinned in full.
-- **test functions**: `l1_set(1, 0.01, 0, 0, 1, 2)` and `l1_set(1, 0.01, 0, 0, 1, 3)`: the first 64 uniform
-  points of the point script and the first 64 near points; pinned: the digest of `OUT`. Then the base
+- **test functions**: `l1_set(1, 0.01, 0, 0, 1, 2)` and `l1_set(1, 0.01, 0, 0, 1, 3)`: the generator starts from the
+  seed and draws the point script's 256 uniform points and then its 256 near points; the first 64 of each
+  are fed to the kernel; pinned: the digest of `OUT`. Then the base
   script's grid and the ids `0, 100, 2303`: `OUT`, `boxes`, `capped`.
 - **base**: `l1_set` as the point script's mode 0 with `images = 4`, then mode 1 with `images = 4`;
   `l1_grid(ln(1e-10), ln(pi / 2), 24, 1e-9, 1, 12)`; ids `0, 23, 24, 100, 575, 1000, 2303, 4607` in each mode.
@@ -287,8 +290,8 @@ bit of these scripts. They are held by the decimals of §7, which both sides par
 - **LG5 speed, staked.** Single thread, the point script's uniform points in mode 0 repeated to one
   second: the kernel's `l1_point` with one image costs at most `1000 ns`. (The point is about 5900
   floating-point operations and the instrument does `2.5` of them a nanosecond; scalar WebAssembly without
-  the heap, with the `p`-only part kept and four images for eight, is staked at `2.3` times the
-  instrument per image.) The referee's cost and the four-image cost are reported.
+  the heap, with the `p`-only part kept and the operations on structural zeros left out where §1 allows,
+  is staked at `2.3` times the instrument.) The referee's cost and the four-image cost are reported.
 - **LG6 the floor, reported.** LG3's `A(0.025)` again with `mind = 1`: its value, its distance from the
   `mind = 3` value and its box count.
 

@@ -2031,3 +2031,136 @@ pub fn sigma_img_point(list: &[Sub], z: f64, p: [f64; 3], rho: f64, tol: f64, rs
         capped: c.capped,
     }
 }
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// The log-spherical near zone. The loop integrand has features at every scale between the regulator and the zone around `l = 0`. In
+// Cartesian boxes the cost grows as the regulator falls; in `(ln r, theta, phi)` the features sit at fixed places and the cost grows
+// with `ln(1/mu)` only. The far part is the same Cartesian cubature on a mu-independent integrand.
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+/// `int_{[-pi,pi]^3} f d^3l` as eight cubes of half-width `pi/2` centred on the eight points of `{0, pi}^3`, which tile the zone. The
+/// loop integrand has a feature of the regulator's width at each of those points (the soft photon at `0`, and the points where the
+/// electron's and the photon's phases sum to `2 pi`). Each cube is six pyramids, one per face: `l = c + s (u, v, +-1)` on the face's
+/// axis with `s = e^t` in `[rmin, pi/2]` and `u, v` in `[-1, 1]`, Jacobian `s^3`. The part with `s < rmin` is dropped. Each pyramid is
+/// cut into four `(u, v)` quadrants and slabs of `t` of width at most one, so every box is near a unit cube; `l` is wrapped into
+/// `[-pi, pi)^3` before `f` is called, so an integrand that is not periodic is integrated on the centred cut, its jump lying on box
+/// faces. Every box gets an equal share of `tol`. `_axis` and `_r0` are kept for the call sites.
+pub fn integrate_logsph_par_n<const N: usize>(f: &(dyn Fn([f64; 3]) -> [f64; N] + Sync), _axis: usize, _r0: f64, rmin: f64, tol: f64, max_depth: u32, threads: usize) -> Cub<N> {
+    let mut out = Cub { value: [0.0; N], boxes: 0, capped: 0 };
+    let (t0, t1) = (rmin.ln(), (PI / 2.0).ln());
+    let nslab = (t1 - t0).ceil() as usize;
+    let dt = (t1 - t0) / nslab as f64;
+    let share = tol / (8 * 6 * 4 * nslab) as f64;
+    let wrap = |x: f64| x - 2.0 * PI * ((x + PI) / (2.0 * PI)).floor();
+    for ci in 0..8 {
+        let c = [if ci & 1 == 1 { PI } else { 0.0 }, if ci & 2 == 2 { PI } else { 0.0 }, if ci & 4 == 4 { PI } else { 0.0 }];
+        for axis in 0..3 {
+            let (a1, a2) = ((axis + 1) % 3, (axis + 2) % 3);
+            for sign in [-1.0, 1.0] {
+                let near = |u: [f64; 3]| -> [f64; N] {
+                    let s = u[0].exp();
+                    let mut l = c;
+                    l[axis] += sign * s;
+                    l[a1] += s * u[1];
+                    l[a2] += s * u[2];
+                    let mut v = f([wrap(l[0]), wrap(l[1]), wrap(l[2])]);
+                    let jac = s * s * s;
+                    for n in 0..N {
+                        v[n] *= jac;
+                    }
+                    v
+                };
+                for q in 0..4 {
+                    let (u0, v0) = (if q & 1 == 1 { 0.0 } else { -1.0 }, if q & 2 == 2 { 0.0 } else { -1.0 });
+                    for k in 0..nslab {
+                        let ta = t0 + dt * k as f64;
+                        let r = cubature_box_par(&near, [ta, u0, v0], [ta + dt, u0 + 1.0, v0 + 1.0], share, max_depth, threads);
+                        for n in 0..N {
+                            out.value[n] += r.value[n];
+                        }
+                        out.boxes += r.boxes;
+                        out.capped += r.capped;
+                    }
+                }
+            }
+        }
+    }
+    out
+}
+
+/// The near zone's radius and inner cut of the log-spherical path: `LORENTZ_LS_R0` (default 0.3) and `LORENTZ_LS_RMIN` times `mu`
+/// (default `1e-7`).
+pub fn logsph_params(mu: f64) -> (f64, f64) {
+    let g = |k: &str, d: f64| std::env::var(k).ok().and_then(|v| v.parse::<f64>().ok()).unwrap_or(d);
+    (g("LORENTZ_LS_R0", 0.3), g("LORENTZ_LS_RMIN", 1e-8) * mu)
+}
+
+/// [`sigma_img`] by the log-spherical path; the polar axis is the axis of `p` (axis 2 where `p = 0`), so `l = p` is at a pole.
+pub fn sigma_img_ls(list: &[Sub], z_beat: f64, p: [f64; 3], rho: f64, o: &Opts, tol: f64, shifts: &[[f64; 3]], mu: f64) -> SigmaVal {
+    let f = |l: [f64; 3]| {
+        let c = half_tr_l(sigma_point_img(list, z_beat, p, rho, l, shifts));
+        [c[0].re, c[0].im, c[1].re, c[1].im, c[2].re, c[2].im, c[3].re, c[3].im]
+    };
+    let axis = (0..3).find(|&a| p[a] != 0.0).unwrap_or(2);
+    let (r0, rmin) = logsph_params(mu);
+    let c = integrate_logsph_par_n(&f, axis, r0, rmin, tol * (2.0 * PI).powi(3), 24, lorentz3_threads());
+    let s = NORM_L * o.e * o.e;
+    let v = c.value;
+    SigmaVal {
+        comps: [C::new(v[0] * s, v[1] * s), C::new(v[2] * s, v[3] * s), C::new(v[4] * s, v[5] * s), C::new(v[6] * s, v[7] * s)],
+        boxes: c.boxes,
+        capped: c.capped,
+    }
+}
+
+/// [`sig_diff_img`] by the log-spherical path.
+pub fn sig_diff_img_ls(list: &[Sub], mu: f64, rho: f64, o: &Opts, tol: f64, shifts: &[[f64; 3]]) -> PieceVal {
+    let zb = (-(n_frames(list) as f64) * mu).exp();
+    let po = PlantOpts::default();
+    let f = |l: [f64; 3]| {
+        let mut acc = C::ZERO;
+        for sh in shifts {
+            let pd = point_data(list, [0.0; 3], rho, add3(l, *sh), false, false);
+            let d = loop_from(&pd, zb, Closing::Inside, &po).sub(loop_from(&pd, 1.0, Closing::Inside, &po));
+            acc = acc + d.tr() * C::new(0.5, 0.0);
+        }
+        let n = shifts.len() as f64;
+        [acc.re / n, acc.im / n]
+    };
+    let (r0, rmin) = logsph_params(mu);
+    let c = integrate_logsph_par_n(&f, 2, r0, rmin, tol * (2.0 * PI).powi(3), 24, lorentz3_threads());
+    let s = NORM_L * o.e * o.e;
+    PieceVal { re: c.value[0] * s, im: c.value[1] * s, boxes: c.boxes, capped: c.capped }
+}
+
+/// [`big_a_img`] by the log-spherical path.
+pub fn big_a_img_ls(list: &[Sub], mu: f64, rho: f64, o: &Opts, tol: f64, shifts: &[[f64; 3]]) -> PieceVal {
+    let zb = (-(n_frames(list) as f64) * mu).exp();
+    let d = sig_diff_img_ls(list, mu, rho, o, tol, shifts);
+    PieceVal { re: -d.re / (zb - 1.0), im: -d.im / (zb - 1.0), boxes: d.boxes, capped: d.capped }
+}
+
+/// [`big_b_img`] by the log-spherical path.
+pub fn big_b_img_ls(list: &[Sub], j: usize, mu: f64, rho: f64, o: &Opts, tol: f64, shifts: &[[f64; 3]]) -> PieceVal {
+    let zb = (-(n_frames(list) as f64) * 0.6 * mu).exp();
+    let mut p = [0.0; 3];
+    p[j] = 0.8 * mu;
+    let sp = sigma_img_ls(list, zb, p, rho, o, tol, shifts, mu);
+    let sm = sigma_img_ls(list, zb, neg3(p), rho, o, tol, shifts, mu);
+    let (v, _) = vs_of(walk_matrix(list, p));
+    let b = C::I * (sp.comps[1 + j] - sm.comps[1 + j]) * C::new(0.5 / v[j], 0.0);
+    PieceVal { re: b.re, im: b.im, boxes: sp.boxes + sm.boxes, capped: sp.capped + sm.capped }
+}
+
+/// Diagnostic: `|(1/2) tr [loop(z) - loop(1)]|` of the image-mean integrand at one `l` (the integrand of `A` before its integral).
+pub fn sig_diff_point_abs(list: &[Sub], mu: f64, rho: f64, l: [f64; 3], shifts: &[[f64; 3]]) -> f64 {
+    let zb = (-(n_frames(list) as f64) * mu).exp();
+    let po = PlantOpts::default();
+    let mut acc = C::ZERO;
+    for sh in shifts {
+        let pd = point_data(list, [0.0; 3], rho, add3(l, *sh), false, false);
+        let d = loop_from(&pd, zb, Closing::Inside, &po).sub(loop_from(&pd, 1.0, Closing::Inside, &po));
+        acc = acc + d.tr() * C::new(0.5, 0.0);
+    }
+    (acc.re * acc.re + acc.im * acc.im).sqrt() / shifts.len() as f64
+}

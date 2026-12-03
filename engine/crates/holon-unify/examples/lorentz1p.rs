@@ -23,6 +23,7 @@ fn main() {
     let mut j = 0usize;
     let mut shifts = image_shifts(2.0 * PI);
     let mut arm = "eight";
+    let mut ls = false;
     for x in &a[4..] {
         match x.as_str() {
             "one" => {
@@ -37,24 +38,47 @@ fn main() {
                 shifts = image_shifts(PI);
                 arm = "halfshift";
             }
+            "ls" => ls = true,
             v => j = v.parse().expect("j"),
         }
     }
     let o = Opts::default();
     let t0 = std::time::Instant::now();
-    println!("LORENTZ1P piece={} list={} mu={} tol={} j={} images={} ({})", a[0], a[1], mu, tol, j, shifts.len(), arm);
+    println!("LORENTZ1P piece={} list={} mu={} tol={} j={} images={} ({}){}", a[0], a[1], mu, tol, j, shifts.len(), arm, if ls { " path=logsph" } else { "" });
     match a[0].as_str() {
         "A" => {
-            let r = big_a_img(&list, mu, 1.0, &o, tol, &shifts);
+            let r = if ls { big_a_img_ls(&list, mu, 1.0, &o, tol, &shifts) } else { big_a_img(&list, mu, 1.0, &o, tol, &shifts) };
             println!("value={:.13e} im={:.3e} boxes={} capped={}", r.re, r.im, r.boxes, r.capped);
         }
         "B" => {
-            let r = big_b_img(&list, j, mu, 1.0, &o, tol, &shifts);
+            let r = if ls { big_b_img_ls(&list, j, mu, 1.0, &o, tol, &shifts) } else { big_b_img(&list, j, mu, 1.0, &o, tol, &shifts) };
             println!("value={:.13e} im={:.3e} boxes={} capped={}", r.re, r.im, r.boxes, r.capped);
         }
         "SIG" => {
-            let r = sig_diff_img(&list, mu, 1.0, &o, tol, &shifts);
+            let r = if ls { sig_diff_img_ls(&list, mu, 1.0, &o, tol, &shifts) } else { sig_diff_img(&list, mu, 1.0, &o, tol, &shifts) };
             println!("diff={:.13e} im={:.3e} boxes={} capped={}", r.re, r.im, r.boxes, r.capped);
+        }
+        "MAP" => {
+            // diagnostic: where the A integrand is large away from l = 0 (grid of n^3 midpoints, n = tol as an integer)
+            let n = tol as usize;
+            let mut top: Vec<(f64, [f64; 3])> = Vec::new();
+            for ix in 0..n {
+                for iy in 0..n {
+                    for iz in 0..n {
+                        let l = [-PI + 2.0 * PI * (ix as f64 + 0.5) / n as f64, -PI + 2.0 * PI * (iy as f64 + 0.5) / n as f64, -PI + 2.0 * PI * (iz as f64 + 0.5) / n as f64];
+                        if l[0].abs().max(l[1].abs()).max(l[2].abs()) < 0.3 {
+                            continue;
+                        }
+                        top.push((sig_diff_point_abs(&list, mu, 1.0, l, &shifts), l));
+                    }
+                }
+            }
+            top.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
+            let med = top[top.len() / 2].0;
+            println!("median |f| = {:.3e}", med);
+            for (v, l) in top.iter().take(24) {
+                println!("|f|/median = {:.3e} at l/pi = ({:.4}, {:.4}, {:.4})", v / med, l[0] / PI, l[1] / PI, l[2] / PI);
+            }
         }
         "PER" => {
             let mut s = 0x1b1b_2026u64;

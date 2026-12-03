@@ -58,6 +58,33 @@ fn main() {
             let r = if ls { sig_diff_img_ls(&list, mu, 1.0, &o, tol, &shifts) } else { sig_diff_img(&list, mu, 1.0, &o, tol, &shifts) };
             println!("diff={:.13e} im={:.3e} boxes={} capped={}", r.re, r.im, r.boxes, r.capped);
         }
+        "BENCH" => {
+            // speed analysis: single-thread cost per point of the two integrands (n points, n = tol as an integer)
+            let n = tol as usize;
+            let mut s = 0x5eed_1234u64;
+            let pts: Vec<[f64; 3]> = (0..n).map(|_| [(lcg(&mut s) - 0.5) * 2.0 * PI, (lcg(&mut s) - 0.5) * 2.0 * PI, (lcg(&mut s) - 0.5) * 2.0 * PI]).collect();
+            let p = [0.8 * mu, 0.0, 0.0];
+            let zb = (-0.6 * mu).exp();
+            let t = std::time::Instant::now();
+            let mut acc = 0.0;
+            for l in &pts {
+                acc += sigma_point_img(&list, zb, p, 1.0, *l, &shifts).m[0][0].re;
+            }
+            let ns_b = t.elapsed().as_nanos() as f64 / n as f64;
+            let t = std::time::Instant::now();
+            for l in &pts {
+                acc += sig_diff_point_abs(&list, mu, 1.0, *l, &shifts);
+            }
+            let ns_a = t.elapsed().as_nanos() as f64 / n as f64;
+            let t = std::time::Instant::now();
+            for l in &pts {
+                for a in 0..3 {
+                    acc += (0.5 * l[a]).sin() + (0.5 * l[a]).cos() + l[a].sin() + l[a].cos();
+                }
+            }
+            let ns_t = t.elapsed().as_nanos() as f64 / n as f64;
+            println!("images={} ns/point: Sigma (loop+contact) {:.0}  A-diff {:.0}  12 trig calls {:.0}  (acc {:.3e})", shifts.len(), ns_b, ns_a, ns_t, acc);
+        }
         "MAP" => {
             // diagnostic: where the A integrand is large away from l = 0 (grid of n^3 midpoints, n = tol as an integer)
             let n = tol as usize;

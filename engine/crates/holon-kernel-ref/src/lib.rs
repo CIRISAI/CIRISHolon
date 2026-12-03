@@ -13,6 +13,9 @@ pub mod exact;
 pub mod exact3;
 pub mod kernel3;
 pub mod links2;
+// L1 (kernel/SPEC_L1.md) uses atom4's exponential, so it is under the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod loop1;
 pub mod nucleus3;
 pub mod read1r;
 

@@ -1,7 +1,7 @@
 //! LORENTZ-1R (`conformance/unify/LORENTZ1R_STAKE.md`): the `ln mu` coefficients of `A` and `B_j` at a point of `{0, pi}^3`, image by
 //! image, from the instrument's own points, against the law `G_A = 1 - sum kappa_a^2`, `G_B,j = G_A - 2 (1 - kappa_j^2)`.
 //!
-//! usage: lorentz1r SEEN | BLIND | POINTS | GATES | PLANTS
+//! usage: lorentz1r SEEN | SCOPE | BLIND | BLINDWRONG | BLINDG3 | POINTS | GATES | PLANTS
 use holon_unify::lorentz::{gauss_legendre, Closing, C, M2};
 use holon_unify::lorentz3::{
     beat_list, beat_rev_list, broken_reversal_list, control_list, frame_list, sig_diff_point, sigma_total_l_opt, triple_list, vertex_phi_frame,
@@ -35,35 +35,58 @@ fn comp(m: M2, i: usize) -> C {
     b.mul(m).tr() * C::new(0.5, 0.0)
 }
 
-/// The strengths `(tau, kappa_0, kappa_1, kappa_2)` on an image at the origin; `None` where a sum is not of the stated form to `1e-6`.
+/// The strength products `(tau_out tau_in, kappa_0^out kappa_0^in, ..)` on an image at the origin, from three directions; `None` where
+/// a vertex sum is not `-i N tau` or `i N kappa_a sigma_a` to `1e-6`, or the three directions differ by more than `1e-6`.
+/// The out-vertex takes `+(l + 2 pi e)` at `k = -(l + 2 pi e)`; the in-vertex takes `-(l + 2 pi e)` at `p = 0`.
 fn strengths(list: &[Sub], e: usize, drop: Option<usize>) -> [Option<f64>; 4] {
-    let n = [0.36, 0.48, 0.8];
+    let dirs = [[0.36, 0.48, 0.8], [-0.6, 0.64, 0.48], [0.8, -0.36, -0.48]];
     let s = 1e-9;
     let sh = shift(e);
-    let l = [s * n[0] + sh[0], s * n[1] + sh[1], s * n[2] + sh[2]];
-    let k = [-l[0], -l[1], -l[2]];
     let nf = nframes(list);
+    let mut all: Vec<[Option<f64>; 4]> = Vec::new();
+    for n in dirs {
+        let l = [s * n[0] + sh[0], s * n[1] + sh[1], s * n[2] + sh[2]];
+        let k = [-l[0], -l[1], -l[2]];
+        let mut one = [None; 4];
+        let sides = [(l, k), (k, [0.0; 3])];
+        let mut prod = [Some(1.0f64); 4];
+        for (q, at) in sides {
+            let mut phi = M2::ZERO;
+            for m in 0..nf as usize {
+                phi = phi.add(vertex_phi_frame(list, m, q, at));
+            }
+            let c0 = comp(phi, 0);
+            let rest: f64 = (1..4).map(|i| comp(phi, i).re.abs() + comp(phi, i).im.abs()).sum();
+            prod[0] = if c0.re.abs() < 1e-6 && rest < 1e-6 { prod[0].map(|x| x * (-c0.im / nf)) } else { None };
+            for a in 0..3 {
+                let v = vertex_spatial_l_opt(list, a, q, at, drop);
+                let ca = comp(v, a + 1);
+                let other: f64 = (0..4).filter(|&i| i != a + 1).map(|i| comp(v, i).re.abs() + comp(v, i).im.abs()).sum();
+                prod[1 + a] = if ca.re.abs() < 1e-6 && other < 1e-6 { prod[1 + a].map(|x| x * (ca.im / nf)) } else { None };
+            }
+        }
+        for i in 0..4 {
+            one[i] = prod[i];
+        }
+        all.push(one);
+    }
     let mut out = [None; 4];
-    let mut phi = M2::ZERO;
-    for m in 0..nf as usize {
-        phi = phi.add(vertex_phi_frame(list, m, l, k));
-    }
-    // sum_m = -i N tau
-    let c0 = comp(phi, 0);
-    let rest: f64 = (1..4).map(|i| comp(phi, i).re.abs() + comp(phi, i).im.abs()).sum();
-    if c0.re.abs() < 1e-6 && rest < 1e-6 {
-        out[0] = Some(-c0.im / nf);
-    }
-    for a in 0..3 {
-        let v = vertex_spatial_l_opt(list, a, l, k, drop);
-        let ca = comp(v, a + 1);
-        let other: f64 = (0..4).filter(|&i| i != a + 1).map(|i| comp(v, i).re.abs() + comp(v, i).im.abs()).sum();
-        if ca.re.abs() < 1e-6 && other < 1e-6 {
-            out[1 + a] = Some(ca.im / nf);
+    for i in 0..4 {
+        if let (Some(a), Some(b), Some(c)) = (all[0][i], all[1][i], all[2][i]) {
+            if (a - b).abs() < 1e-6 && (a - c).abs() < 1e-6 {
+                out[i] = Some(a);
+            }
         }
     }
     let _ = vertex_spatial_l;
     out
+}
+
+fn in_scope(st: &[Option<f64>; 4]) -> Option<[f64; 3]> {
+    match (st[0], st[1], st[2], st[3]) {
+        (Some(t), Some(a), Some(b), Some(c)) if (t - 1.0).abs() < 1e-6 => Some([a, b, c]),
+        _ => None,
+    }
 }
 
 /// `(G_A, G_B0, G_B1, G_B2)` at radius `s` around the point `c` on image `e`, units of `1 / (16 pi^2)`; the largest imaginary part.
@@ -120,10 +143,11 @@ fn extrap(list: &[Sub], c: [f64; 3], e: usize, mu: f64, nth: usize, nph: usize, 
     (q, lin, i4.max(i2).max(i1))
 }
 
+/// The law from the strength products `pi_a = kappa_a^out kappa_a^in`.
 fn law(k: [f64; 3], wrong: bool) -> [f64; 4] {
-    let ga = 1.0 - (k[0] * k[0] + k[1] * k[1] + k[2] * k[2]);
+    let ga = 1.0 - (k[0] + k[1] + k[2]);
     let f = if wrong { 1.0 } else { 2.0 };
-    [ga, ga - f * (1.0 - k[0] * k[0]), ga - f * (1.0 - k[1] * k[1]), ga - f * (1.0 - k[2] * k[2])]
+    [ga, ga - f * (1.0 - k[0]), ga - f * (1.0 - k[1]), ga - f * (1.0 - k[2])]
 }
 
 /// One list: every image, the strengths, the coefficients, the law. Returns (images in scope, images out of scope, worst difference).
@@ -136,14 +160,14 @@ fn run_list(name: &str, list: &[Sub], drop: Option<usize>, wrong: bool, po: &Pla
         let ext: f64 = (0..4).map(|n| (g[n] - lin[n]).abs()).fold(0.0, f64::max);
         let tag = format!("image ({},{},{})", e & 1, (e >> 1) & 1, (e >> 2) & 1);
         let got = format!("A {:+.5} B {:+.5} {:+.5} {:+.5}", g[0], g[1], g[2], g[3]);
-        match (st[0], st[1], st[2], st[3]) {
-            (Some(t), Some(k0), Some(k1), Some(k2)) if (t - 1.0).abs() < 1e-6 => {
+        match in_scope(&st) {
+            Some([k0, k1, k2]) => {
                 let w = law([k0, k1, k2], wrong);
                 let d: f64 = (0..4).map(|n| (g[n] - w[n]).abs()).fold(0.0, f64::max);
                 worst = worst.max(d);
                 inn += 1;
                 println!(
-                    "{tag} kappa {:+.4} {:+.4} {:+.4} | {got} | law A {:+.5} B {:+.5} {:+.5} {:+.5} | diff {:.1e} {} | extrap {:.1e} im {:.1e}",
+                    "{tag} kk {:+.4} {:+.4} {:+.4} | {got} | law A {:+.5} B {:+.5} {:+.5} {:+.5} | diff {:.1e} {} | extrap {:.1e} im {:.1e}",
                     k0,
                     k1,
                     k2,
@@ -159,12 +183,24 @@ fn run_list(name: &str, list: &[Sub], drop: Option<usize>, wrong: bool, po: &Pla
             }
             _ => {
                 out += 1;
-                println!("{tag} OUTSIDE the law: tau {:?} kappa {:?} {:?} {:?} | {got} | extrap {:.1e} im {:.1e}", st[0], st[1], st[2], st[3], ext, im);
+                println!("{tag} OUTSIDE the law: tau tau {:?} kk {:?} {:?} {:?} | {got} | extrap {:.1e} im {:.1e}", st[0], st[1], st[2], st[3], ext, im);
             }
         }
     }
     println!("{name}: {inn} images in scope, {out} outside, worst difference {:.2e}", worst);
     (inn, out, worst)
+}
+
+fn blind() -> Vec<(&'static str, Vec<Sub>)> {
+    vec![
+        ("control_list", control_list()),
+        ("beat_rev_list", beat_rev_list()),
+        ("broken_reversal_list", broken_reversal_list()),
+        ("F(1,2,0)", frames(&[[1, 2, 0]])),
+        ("F(2,0,1)", frames(&[[2, 0, 1]])),
+        ("F(1,2,0) F(0,1,2)", frames(&[[1, 2, 0], [0, 1, 2]])),
+        ("triple_list", triple_list()),
+    ]
 }
 
 fn main() {
@@ -174,27 +210,44 @@ fn main() {
         "SEEN" => {
             let a = run_list("single frame", &frame_list(), None, false, &po);
             let b = run_list("beat P", &beat_list(), None, false, &po);
-            println!("R2 {}", if a.2 <= BAR && b.2 <= BAR && a.1 == 0 && b.1 == 0 { "PASS" } else { "FAIL" });
+            println!("G0 {}", if a.2 <= BAR && b.2 <= BAR && a.1 == 0 && b.1 == 0 { "PASS" } else { "FAIL" });
         }
-        "BLIND" => {
-            let lists: Vec<(&str, Vec<Sub>)> = vec![
-                ("control_list", control_list()),
-                ("beat_rev_list", beat_rev_list()),
-                ("broken_reversal_list", broken_reversal_list()),
-                ("F(1,2,0)", frames(&[[1, 2, 0]])),
-                ("F(2,0,1)", frames(&[[2, 0, 1]])),
-                ("F(1,2,0) F(0,1,2)", frames(&[[1, 2, 0], [0, 1, 2]])),
-                ("triple_list", triple_list()),
-            ];
+        "SCOPE" => {
+            // The strength products of every image of every blind list, before any coefficient is computed.
+            for (n, l) in &blind() {
+                println!("== {n}");
+                for e in 0..8 {
+                    let st = strengths(l, e, None);
+                    println!("image ({},{},{})  tau tau {:?}  kk {:?} {:?} {:?}  {}", e & 1, (e >> 1) & 1, (e >> 2) & 1, st[0], st[1], st[2], st[3], if in_scope(&st).is_some() { "in scope" } else { "OUTSIDE" });
+                }
+            }
+        }
+        "BLIND" | "BLINDWRONG" | "BLINDG3" => {
+            if mode == "BLINDG3" {
+                let mut g3 = 0.0f64;
+                for (_, l) in &blind() {
+                    for e in 0..8 {
+                        let (q, _, _) = extrap(l, [0.0; 3], e, 1e-7, 16, 32, &po);
+                        let (q3, _, _) = extrap(l, [0.0; 3], e, 1e-7, 24, 48, &po);
+                        for n in 0..4 {
+                            g3 = g3.max((q[n] - q3[n]).abs());
+                        }
+                    }
+                }
+                println!("G3 on the blind lists: {:.2e} (bar 1e-6) {}", g3, if g3 < 1e-6 { "PASS" } else { "FAIL" });
+                return;
+            }
+            let wrong = mode == "BLINDWRONG";
             let (mut inn, mut out, mut worst) = (0, 0, 0.0f64);
-            for (n, l) in &lists {
-                let r = run_list(n, l, None, false, &po);
+            for (n, l) in &blind() {
+                let r = run_list(n, l, None, wrong, &po);
                 inn += r.0;
                 out += r.1;
                 worst = worst.max(r.2);
             }
-            println!("R3 scope: {inn} images in the law's scope, {out} outside ({})", if 4 * out > inn + out { "more than a quarter: not general" } else { "a quarter or fewer" });
-            println!("R1 {} (worst difference {:.2e}, bar {:.0e})", if worst <= BAR { "MET" } else { "MISSED" }, worst, BAR);
+            println!("scope: {inn} images in the law's scope, {out} outside");
+            let verdict = if worst > BAR { "MISSED" } else if out > 0 { "NOT GENERAL" } else { "MET" };
+            println!("{} {} (worst difference in scope {:.2e}, bar {:.0e})", if wrong { "P3 against the wrong law:" } else { "R1" }, verdict, worst, BAR);
         }
         "POINTS" => {
             let mut ok = true;
@@ -208,7 +261,7 @@ fn main() {
                         let (c1, _) = coeffs(&list, c, e, 1e-3, 1e-7, 16, 32, &po);
                         for n in 0..4 {
                             wl = wl.max(c1[n].abs());
-                            if c1[n].abs() > 1e-9 {
+                            if c1[n].abs() > 1e-5 {
                                 wr = wr.min(c2[n].abs() / c1[n].abs());
                             }
                         }

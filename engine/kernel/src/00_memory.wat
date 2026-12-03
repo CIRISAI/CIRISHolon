@@ -3,7 +3,7 @@
 ;; view_w 40 i32, state 44 i32, bank_t 48 i64, mark_count 56 i32, ledger_count 60 i32,
 ;; budget_marks 64 i32, budget_work 68 i32, exact_t 72 i32.
 
-(memory (export "memory") 496 496)
+(memory (export "memory") 497 497)
 
 (global $WIDTH   i32 (i32.const 601))
 (global $HALF    i32 (i32.const 300))
@@ -84,3 +84,8 @@
 (global $FLAV1R  i32 (i32.const 0x1E91000))
 (global $BANK1R  i32 (i32.const 0x1EA9000))
 (global $MARKS1R i32 (i32.const 0x1EC1000))
+
+;; SPEC_L1 section 4: the L1 tier (the one-loop integrand). Header fields from $HEADL1: z 0, p 8/16/24,
+;; images 32 i32, mode 36 i32, t0 40, t1 48, tol 56, nslab 64, mind 68, maxd 72, refusals 76, boxes 80 i64,
+;; capped 88 i64, OUT 0x100 (8 f64), WORK 0x200..0x2000, STACK 0x2000..0x10000 (128-byte records).
+(global $HEADL1 i32 (i32.const 0x1F00000))

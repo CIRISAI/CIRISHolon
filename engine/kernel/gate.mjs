@@ -183,7 +183,7 @@ for (const coin of ['1.0', '0.9']) {
 // ---- K6 ----------------------------------------------------------------
 if (importCount !== 0) fail('K6', `module declares ${importCount} imports`);
 const pagesAfter = mem.buffer.byteLength / 65536;
-if (pagesBefore !== 496 || pagesAfter !== 496) fail('K6', `memory pages before=${pagesBefore} after=${pagesAfter}, want 496 (4 through S0, 480 through S1; SPEC_S2 fixes 482)`);
+if (pagesBefore !== 497 || pagesAfter !== 497) fail('K6', `memory pages before=${pagesBefore} after=${pagesAfter}, want 497 (4 through S0, 480 through S1; SPEC_S2 fixes 482)`);
 
 // ---- report ------------------------------------------------------------
 const notes = {

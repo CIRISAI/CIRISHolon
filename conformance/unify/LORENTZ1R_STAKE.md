@@ -72,11 +72,11 @@ it was found and is not a test of it.
 
 ## 3. What follows from the law, stated before the blind run
 
-Let a way of reading the photon give the image `e` the weight `w_e >= 0` (`w = 1` on the unshifted image).
+Let a way of reading the photon give the image `e` the weight `w_e >= 0`, the weights summing to 1.
 The coefficient of `ln mu` in `delta_j` is `sum_e w_e 2 (1 - kappa_j,e^2)`. No term is negative. The speed
 shift is free of the regulator if and only if `w_e = 0` on every image on which some `kappa_j` is not
-`+-1`: for the single frame and for beat P, on every shifted image. The periodic zone (`w_e = 1` on all)
-is excluded; on beat P it runs as `14/9` of the unit on every axis. The readings that satisfy it include
+`+-1`: for the single frame and for beat P, on every shifted image. The periodic zone (`w_e = 1/8` on all
+eight) is excluded; on beat P it runs as `14/9` of the unit on every axis. The readings that satisfy it include
 the photon limited to its own cell zone (the centred cut), a cell photon interpolated linearly to the
 half-cell points (weight `prod_a cos^2(l_a / 4)` on the half-cell axes, which is of order `s^2` at an
 image), and a photon on the half-cell links. Which of them makes the electron's finite shift equal the

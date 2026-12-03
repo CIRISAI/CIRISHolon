@@ -112,10 +112,11 @@ pub fn wrap(x: f64) -> f64 {
 
 // ------------------------------------------------------------------ complex numbers and 2 x 2 matrices (SPEC section 1)
 
+/// A complex number; public only so that `Loop1::photon` can return `ew`.
 #[derive(Clone, Copy, Debug)]
-struct C {
-    re: f64,
-    im: f64,
+pub struct C {
+    pub re: f64,
+    pub im: f64,
 }
 
 const CZ: C = C { re: 0.0, im: 0.0 };
@@ -313,9 +314,9 @@ pub struct Loop1 {
     pub capped: i64,
     /// `OUT`: the last `base`'s total (zero after a refused id). `point` returns its values, it does not store them.
     pub out: [f64; 8],
-    /// Not part of `SPEC_L1.md`, and off by default: the photon's `1 - q` taken as `prod_a cos^2(l_a / 2)`, the
-    /// same function without the cancellation of `1 - q` near `(pi, pi, pi)`. A control for LORENTZ-1Q
-    /// (Amendment 4); with it on, the bits are not the kernel's.
+    /// On by default (`SPEC_L1_AMEND1.md`): the photon's `1 - q` is taken as `prod_a cos^2(l_a / 2)`, the same
+    /// function without the cancellation of `1 - q` near `(pi, pi, pi)`. `false` is `SPEC_L1.md`'s original
+    /// step 4, kept for reproducing LORENTZ-1Q's first setting; with it off, the bits are not the kernel's.
     pub phase_product: bool,
     pd: PData,
 }
@@ -352,7 +353,7 @@ impl Loop1 {
             boxes: 0,
             capped: 0,
             out: [0.0; 8],
-            phase_product: false,
+            phase_product: true,
             pd: PData::new([0.0; 3]),
         }
     }
@@ -467,6 +468,26 @@ impl Loop1 {
     }
 
     /// Modes 0 and 1 at one (wrapped, possibly shifted) `l`: steps 1 to 7.
+    /// `SPEC_L1.md` section 2 step 4 alone (as amended): `(q, ew)` at the `l` step 4 receives, that is the `l`
+    /// given here with no wrap and no image shift. `point` calls this same code through `f_sig`.
+    pub fn photon(&self, l: [f64; 3]) -> (f64, C) {
+        let mut sa = [0.0f64; 3];
+        let mut omq = 1.0f64;
+        for a in 0..3 {
+            let (h, c) = sincos(0.5 * l[a]);
+            sa[a] = h * h;
+            omq = omq * (c * c);
+        }
+        let q = ((((sa[0] + sa[1]) + sa[2]) - (((sa[0] * sa[1]) + (sa[0] * sa[2])) + (sa[1] * sa[2]))) + ((sa[0] * sa[1]) * sa[2]));
+        let q = fmin(q, 1.0);
+        let ew = if self.phase_product {
+            C { re: 2.0 * omq - 1.0, im: 2.0 * (q * omq).sqrt() }
+        } else {
+            C { re: 1.0 - 2.0 * q, im: 2.0 * (q * (1.0 - q)).sqrt() }
+        };
+        (q, ew)
+    }
+
     fn f_sig(&self, l: [f64; 3]) -> [f64; 8] {
         let p = self.p;
         let pd = &self.pd;
@@ -491,22 +512,9 @@ impl Loop1 {
         let r = ((s * s) + (vn * vn)).sqrt();
         let lu = C { re: s / r, im: -(vn / r) };
         let ll = C { re: s / r, im: vn / r };
-        // 4: the photon
-        let mut sa = [0.0f64; 3];
-        let mut omq = 1.0f64;
-        for a in 0..3 {
-            let (h, c) = sincos(0.5 * l[a]);
-            sa[a] = h * h;
-            omq = omq * (c * c);
-        }
-        let q = ((((sa[0] + sa[1]) + sa[2]) - (((sa[0] * sa[1]) + (sa[0] * sa[2])) + (sa[1] * sa[2]))) + ((sa[0] * sa[1]) * sa[2]));
-        let q = fmin(q, 1.0);
+        // 4: the photon (one copy: `photon`)
+        let (q, ew) = self.photon(l);
         let sh = q.sqrt();
-        let ew = if self.phase_product {
-            C { re: 2.0 * omq - 1.0, im: 2.0 * (q * omq).sqrt() }
-        } else {
-            C { re: 1.0 - 2.0 * q, im: 2.0 * (q * (1.0 - q)).sqrt() }
-        };
         let pref = 0.25 / sh;
         // 5: the vertices
         let phi_out = mscale_c(C { re: 0.0, im: -1.0 }, uk);

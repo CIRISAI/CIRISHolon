@@ -33,6 +33,14 @@ const plants = [
   ['LP6', "the fourth image's shift on axis 1 dropped", [[LOOP,
     edit('(f64.add (local.get $l0) (global.get $L1_TWO_PI)) (f64.add (local.get $l1) (global.get $L1_TWO_PI))',
          '(f64.add (local.get $l0) (global.get $L1_TWO_PI)) (local.get $l1)')]]],
+  ['LP7', "step 4's ew put back as SPEC_L1.md wrote it (1 - 2 q, 2 sqrt(q (1 - q))); caught by LG1 corner", [[LOOP,
+    edit(`(f64.store offset=8 (global.get $LS_SC) (f64.sub (f64.mul (f64.const 2.0) (local.get $omq)) (f64.const 1.0)))
+          (f64.store offset=16 (global.get $LS_SC)
+            (f64.mul (f64.const 2.0) (f64.sqrt (f64.mul (local.get $q) (local.get $omq)))))`,
+         `(f64.store offset=8 (global.get $LS_SC) (f64.sub (f64.const 1.0) (f64.mul (f64.const 2.0) (local.get $q))))
+          (f64.store offset=16 (global.get $LS_SC)
+            (f64.mul (f64.const 2.0)
+              (f64.sqrt (f64.mul (local.get $q) (f64.sub (f64.const 1.0) (local.get $q))))))`)]]],
 ];
 
 function buildRun(dir, tag) {

@@ -535,7 +535,7 @@
   (local $d f64) (local $m f64) (local $g0 f64) (local $g1 f64) (local $g2 f64) (local $h f64)
   (local $s f64) (local $v0 f64) (local $v1 f64) (local $v2 f64) (local $vn f64)
   (local $n0 f64) (local $n1 f64) (local $n2 f64) (local $r f64)
-  (local $s0 f64) (local $s1 f64) (local $s2 f64) (local $q f64) (local $pref f64)
+  (local $s0 f64) (local $s1 f64) (local $s2 f64) (local $q f64) (local $pref f64) (local $c f64) (local $omq f64)
   (local $re f64) (local $im f64) (local $re2 f64) (local $im2 f64) (local $pa f64) (local $la f64)
   (local.set $mode (i32.load offset=36 (global.get $HEADL1)))
   ;; ---- modes 2 and 3: the integrator's own test functions
@@ -628,13 +628,17 @@
   (f64.store offset=32 (global.get $LS_SC) (f64.neg (f64.div (local.get $vn) (local.get $r))))
   (f64.store offset=40 (global.get $LS_SC) (f64.div (local.get $s) (local.get $r)))
   (f64.store offset=48 (global.get $LS_SC) (f64.div (local.get $vn) (local.get $r)))
-  ;; ---- step 4: the photon; h_a = sin(l_a / 2), s_a = h_a h_a
-  (call $l1_sincos (f64.mul (f64.const 0.5) (local.get $l0))) (drop) (local.set $h)
+  ;; ---- step 4: the photon (SPEC_L1_AMEND1); h_a = sin(l_a / 2), c_a = cos(l_a / 2) from the one l1_sincos, s_a = h_a h_a;
+  ;; omq = ((1 * (c_0 c_0)) * (c_1 c_1)) * (c_2 c_2); the leading multiply by 1.0 is exact, so axis 0 is a plain set
+  (call $l1_sincos (f64.mul (f64.const 0.5) (local.get $l0))) (local.set $c) (local.set $h)
   (local.set $s0 (f64.mul (local.get $h) (local.get $h)))
-  (call $l1_sincos (f64.mul (f64.const 0.5) (local.get $l1))) (drop) (local.set $h)
+  (local.set $omq (f64.mul (local.get $c) (local.get $c)))
+  (call $l1_sincos (f64.mul (f64.const 0.5) (local.get $l1))) (local.set $c) (local.set $h)
   (local.set $s1 (f64.mul (local.get $h) (local.get $h)))
-  (call $l1_sincos (f64.mul (f64.const 0.5) (local.get $l2))) (drop) (local.set $h)
+  (local.set $omq (f64.mul (local.get $omq) (f64.mul (local.get $c) (local.get $c))))
+  (call $l1_sincos (f64.mul (f64.const 0.5) (local.get $l2))) (local.set $c) (local.set $h)
   (local.set $s2 (f64.mul (local.get $h) (local.get $h)))
+  (local.set $omq (f64.mul (local.get $omq) (f64.mul (local.get $c) (local.get $c))))
   ;; q = s0 + s1 + s2 - (s0 s1 + s0 s2 + s1 s2) + s0 s1 s2; q <- min(q, 1)
   (local.set $q
     (f64.add
@@ -645,11 +649,10 @@
           (f64.mul (local.get $s1) (local.get $s2))))
       (f64.mul (f64.mul (local.get $s0) (local.get $s1)) (local.get $s2))))
   (local.set $q (f64.min (local.get $q) (f64.const 1.0)))
-  ;; ew = (1 - 2 q, 2 sqrt(q (1 - q))); pref = 0.25 / sqrt(q)
-  (f64.store offset=8 (global.get $LS_SC) (f64.sub (f64.const 1.0) (f64.mul (f64.const 2.0) (local.get $q))))
+  ;; ew = (2 omq - 1, 2 sqrt(q omq)); pref = 0.25 / sqrt(q)
+  (f64.store offset=8 (global.get $LS_SC) (f64.sub (f64.mul (f64.const 2.0) (local.get $omq)) (f64.const 1.0)))
   (f64.store offset=16 (global.get $LS_SC)
-    (f64.mul (f64.const 2.0)
-      (f64.sqrt (f64.mul (local.get $q) (f64.sub (f64.const 1.0) (local.get $q))))))
+    (f64.mul (f64.const 2.0) (f64.sqrt (f64.mul (local.get $q) (local.get $omq)))))
   (local.set $pref (f64.div (f64.const 0.25) (f64.sqrt (local.get $q))))
   (f64.store (global.get $LS_SC) (local.get $pref))
   ;; ---- step 5: phi_out = (0, -1) Uk; the vertices so_a and si_a (X' once per axis)

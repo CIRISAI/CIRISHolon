@@ -114,6 +114,12 @@ The sources are opened in
   energy). Records so far:
   `conformance/omega/FRAME_DERIVE1_RESULTS.md` (`E = T S` exactly for the final horizon; dark-energy share today
   `(R/l)^2 = 0.6849`).
+- **100b. The turning law from the walk.** NODES-READ-1 (`conformance/omega/NODES_READ1_RESULTS.md`): the read
+  model's flavour turn `delta G(k)` vanishes at one momentum of the zone, the origin, the node of beat P with speeds
+  `(1,1,1)`; at the other 35 nodes flavour coherence decays at `1.25 h` per beat (half-life `142` beats). It holds
+  for `g = 1 - cos` and any `g >= 0` with its only zero at `0 mod 2 pi`. Deliverable: `g` derived from the walk's own
+  travel and read, staked before the derivation is compared with `1 - cos`; and a run in which a turned mode's weight
+  in the excess is measured against an unturned one's. Wilson's term to be opened and credited.
 - **100. The three of colour in a local walk.** Deliverable: a staked search for a local beat with 8 nodes in orbits
   `1 + 3 + 3 + 1` (body-diagonal steps; a Cayley step truncated to a fixed reach, node count priced), or a proof none
   exists at a stated reach; and what in the walk makes one-of-each the only sets seen. Records so far:
@@ -163,10 +169,6 @@ The sources are opened in
 - **92. Likelihoods against the baselines.** Deliverable: for each numerical prediction the likelihood of the measured
   value under the frame and under the Standard Model with the standard cosmology, with the parameter choices and the
   configurations rejected along the way counted.
-- **97. The double-beta mass as a prediction.** The angles and the experiments' reaches are opened
-  (`conformance/sources/SOURCES2.md`): the band is `0.065` to `5.32` meV, under every baseline reach and inside the most
-  favourable end of nEXO (`4.7` meV) and the larger CUPID (`4.4` meV). Deliverable: the range recomputed in the engine
-  on NuFIT 6.1, and the lead's ruling on adding it to the predictions.
 
 ### The speed of light
 
@@ -332,6 +334,8 @@ The sources are opened in
 | 95 | The sixteen from the word (FRAME-SIXTEEN-1) | `conformance/omega/FRAME_SIXTEEN1_RESULTS.md` |
 | 98 | The thirds on the kernel's axes | `conformance/omega/KERNEL_READ1_RESULTS.md`, `conformance/omega/KERNEL_READ2_RESULTS.md` |
 | 99 | The thirds on the walk's own axes (KERNEL-READ-2) | `conformance/omega/KERNEL_READ2_RESULTS.md` |
+| 97 | The double-beta mass, prediction 16: at most `5.87` meV (DBETA-1) | `conformance/omega/DBETA1_RESULTS.md` |
+| TLA | The frame's schedule as a state machine: one cell per frame is the limit and is reached | `formal/tla/README.md` |
 | 102 | The patterns that return (MASS-PERIOD-1) | `conformance/omega/MASS_PERIOD1_RESULTS.md` |
 | QED-C | QED-C issue #692 | `archive/2026-12-02/CAMPAIGNS.md` |
 | DARPA | DARPA QBI IV&V (DARPA-PA-26-02-01) | `archive/2026-12-02/CAMPAIGNS.md` |

@@ -156,6 +156,7 @@ The frame says what experiments will find:
 | Partner particles | 833 to 2,764 GeV | `conformance/unify/ONE_CONTENT1_RESULTS.md` |
 | Proton lifetime | 2.31e35 years | `conformance/unify/RUNNING1_RESULTS.md` |
 | The charges of matter | 15 pieces, one pattern | `conformance/unify/CHARGES1_RESULTS.md` |
+| Nothing outruns light | one cell per frame is the limit, checked as a machine | `formal/tla/README.md` |
 | The beat, turned one place | the same beat, to 3.3e-16 | `conformance/omega/BEAT_CYCLE1_RESULTS.md` |
 | A read after one or two of the three frames | 0.333334 and 0.666666 of a whole-beat read | `conformance/omega/DIAL2_RESULTS.md` |
 | One of each colour, under an uneven push | charge moves 0.00003; three of one colour, 0.011 | `conformance/omega/COLOUR1_RESULTS.md` |

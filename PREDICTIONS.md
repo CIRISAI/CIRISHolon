@@ -54,6 +54,12 @@ fifteen known pieces and one more with no charge under the three forces. Its mas
 the epoch when matter began, `1.25e16` to `1.85e16` GeV.
 Records: `conformance/unify/CHARGES1_RESULTS.md`, `conformance/baryo/overshoot1/CONST_TAU_WALK.md`.
 
+**16. Double-beta decay is slow.** The effective neutrino mass in neutrinoless double-beta
+decay is at most `5.87` meV. It follows from prediction 3 and is not independent of it. A decay
+seen above that mass at every nuclear estimate ends it; a search that sees nothing ends nothing.
+LEGEND-1000, nEXO and CUPID search for the decay.
+Record: `conformance/omega/DBETA1_RESULTS.md`.
+
 ## In the laboratory
 
 **9. The law of step order.** Take the frame's two-sector walk, read in steps. Do the read first and
@@ -122,3 +128,4 @@ Record: `conformance/rank/STABFID6B_PREREG.md`.
 | 13 | SU(3) meson on the chain | `3.7236` | the engine |
 | 14 | Cell width | `3.25` to `3.71` Planck lengths | the engine |
 | 15 | Lowest four-qubit stabilizer fidelity | at least `0.23636` | the engine |
+| 16 | Effective mass in double-beta decay | at most `5.87` meV | LEGEND-1000, nEXO, CUPID |

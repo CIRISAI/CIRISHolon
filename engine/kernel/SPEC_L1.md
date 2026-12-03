@@ -1,6 +1,6 @@
 # The kernel, L1: the single frame's one-loop integrand and its integral. The contract every fragment is written against
 
-DRAFT, not frozen. Earlier SPECs stay in force. L1 adds one tier beside them and changes one S0 line:
+DRAFT 2, not frozen. Earlier SPECs stay in force. L1 adds one tier beside them and changes one S0 line:
 the memory is `(memory 497 497)`. Names, offsets and operation order here are binding: the gates
 compare bits.
 
@@ -11,23 +11,28 @@ regulators down to `0.0004`. The campaign's instrument (`holon-unify`, `lorentz3
 `integrate_logsph_par_n`) is general over lists of sub-steps. Measured on it, single thread
 (`lorentz1p BENCH frame 0.01 300000`):
 
-| | per image point |
+| | cost |
 |---|---|
-| loop plus contact, one image | `2332 ns` |
-| the same, eight images | `2878 ns` each |
-| the twelve sines and cosines a point needs | `7` to `13 ns` each |
+| loop plus contact at one `l`, one image | `2332 ns` |
+| the same with eight images, the time at one `l` divided by eight | `2878 ns` |
+| one platform sine or cosine (a point makes about eighty) | `7` to `13 ns` |
 
 Three costs, in order of size:
 
-1. **The point.** A point is five sub-step matrices and about forty products of 2 by 2 complex
-   matrices: a few hundred floating-point operations. The general code builds twelve heap vectors per
-   point and carries the list, the blocks and the plants. That is where `2.3` microseconds go.
+1. **The point.** A point is 33 sine and cosine pairs and about 73 products of 2 by 2 complex
+   matrices (66 in mode 1): about 5900 floating-point operations. The general code also builds twelve
+   heap vectors per point and carries the list, the blocks and the plants.
 2. **The floor.** Every base box is refined three levels before any test: `584` rule boxes of `64`
    points each, whether or not the integrand moves. `A` at `mu = 0.025, 0.004, 0.0011` used
-   `2.58e6, 2.81e6, 2.92e6` boxes against a floor of `2.47e6`: nine tenths of the work is the floor.
+   `2.58e6, 2.81e6, 2.92e6` boxes against a floor of `585 * 192 * nslab = 2.58e6, 2.81e6, 2.92e6`
+   (`nslab = 23, 25, 26`): the floor is all of the work to `0.4 %`.
 3. **The images.** The eight images are four counted twice (the whole-cell axis repeats on `2 pi`).
 
 L1 is the single frame only, with no heap, four images, and the floor a parameter of the call.
+
+The photon's phase is `w = 0` at the point `(0, 0, 0)` alone; at the other seven points of `{0, pi}^3` it is
+`w = pi`, where `1 - q` of §2 step 4 is a difference of numbers of order one. The instrument has the same
+loss there. The points carry the weight `s^3`.
 
 ## 1. Numbers
 
@@ -42,6 +47,10 @@ All arithmetic is f64. No fused multiply-add. A complex number is a pair `(re, i
   `A + B`, `A - B` and `c A` (complex `c`) are entry by entry.
 - A sum written `a + b + c` is `(a + b) + c`. A product written `a b c` is `(a b) c`.
 - `sigma_0 = [[0, 1], [1, 0]]`, `sigma_1 = [[0, -i], [i, 0]]`, `sigma_2 = [[1, 0], [0, -1]]`, `1` the identity.
+- Every product is formed, including a product with a structural zero. `X`, `X'` and the `sigma` are
+  matrices of complex numbers built by these rules: `cos(a c) 1` is `(cos, 0)` on the diagonal and `(0, 0)`
+  off it; `i sin(a c) sigma` is `(0, sin)` times each entry of `sigma`. Neither the referee nor the fragment
+  may skip a product.
 
 **`l1_sincos(x)`** leaves `(sin x, cos x)`. Constants are the f64 nearest to the decimals of §7.
 `n = nearest(x * INVPIO2)` (ties to even); `r = x - n * PIO2_1`; `w = n * PIO2_1T`; `y0 = r - w`;
@@ -52,7 +61,8 @@ All arithmetic is f64. No fused multiply-add. A complex number is a pair `(re, i
   `w1 = 1.0 - hz`; `kc = w1 + (((1.0 - w1) - hz) + (z * q - y0 * y1))`.
 - `m = i64(n) & 3`: `0: (ks, kc)`; `1: (kc, -ks)`; `2: (-ks, -kc)`; `3: (-kc, ks)`.
 
-Arguments satisfy `|x| < 64`; a larger one is a trap (`unreachable`).
+Arguments satisfy `|x| < 64`; the test is written `!(|x| < 64)`, so a larger one or a NaN is a trap
+(`unreachable`). The two kernels are the FreeBSD and musl forms, without the small-argument shortcut.
 **`exp`** is S4's `$a_exp` (`SPEC_S4.md`), unchanged.
 
 ## 2. The point
@@ -72,7 +82,7 @@ Inputs: the fugacity `z` (`0 < z <= 1`), the external momentum `p = (p_0, p_1, p
    `n = v / vn` where `vn > 1e-14`, else `n = (0, 0, 1)`. `ns = n_0 sigma_0 + n_1 sigma_1 + n_2 sigma_2`.
    `Pu = 0.5 (1 + ns)`, `Pl = 0.5 (1 - ns)`. `r = sqrt(s s + vn vn)`; `lu = (s / r, -(vn / r))`; `ll = (s / r, vn / r)`.
 4. Photon: `h_a = sin(l_a / 2)` and `s_a = h_a h_a`, one `l1_sincos(0.5 * l_a)` each;
-   `q = s_0 + s_1 + s_2 - (s_0 s_1 + s_0 s_2 + s_1 s_2) + s_0 s_1 s_2`; `q <- min(max(q, 0), 1)`; `sh = sqrt(q)`;
+   `q = s_0 + s_1 + s_2 - (s_0 s_1 + s_0 s_2 + s_1 s_2) + s_0 s_1 s_2`; `q <- min(q, 1)`; `sh = sqrt(q)`;
    `ew = (1 - 2 q, 2 sqrt(q (1 - q)))` (the photon's `e^{i w}`); `pref = 0.25 / sh`.
 5. Vertices: `phi_out = (0, -1) Uk`; `phi_in = (0, -1) Up`. For each axis `a`:
    `so_a = - sum over t with ax_t = a, in rising t, of Pp_t X'(t, k_a + 0.5 l_a) Sk_{t+1}`;
@@ -123,12 +133,15 @@ half-widths `(0.5 dt, 0.5, 0.5)`.
 have half-widths `h / 2` (`0.5 * h_a`) and centres `x_a + e_a * (0.5 * h_a)`, `e` running over
 `(-1, -1, -1), (-1, -1, 1), (-1, 1, -1), ..` (the first axis slowest); each child's `val` is its rule;
 `sum_n` adds the children's `val_n` in that order from `0`; `boxes <- boxes + 8`.
-`err = max_n |sum_n - val_n|`; `share = 1 / 8^d` formed as `f64` by `d` multiplications of `1.0` by `0.125`.
+`err` is `f64.max` from `0.0` over `|sum_n - val_n|`, `n = 0 .. 7` in order: a NaN makes `err` NaN, the
+test `err <= tol * share` false and the node accepted only by `d + 1 >= maxd` (the referee does not use
+Rust's `f64::max`, which drops a NaN). `share = 1 / 8^d` formed as `f64` by `d` multiplications of `1.0` by `0.125`.
 The node is accepted where (`err <= tol * share` and `d + 1 >= mind`) or `d + 1 >= maxd`; where it is
 accepted with `err > tol * share`, `capped <- capped + 1`. Accepted: `total_n <- total_n + sum_n`.
 Not accepted: the children are pushed in their order with `d + 1` (so the last is popped first).
 
-`mind >= 1`, `maxd <= 32`, `mind <= maxd`, `nslab >= 1`.
+`mind >= 1`, `maxd <= 32`, `mind <= maxd`, `nslab >= 1`. `boxes` does not count the base box's own rule;
+the instrument's count does, so `192 * nslab` is added to compare the two.
 
 ## 4. Memory added (offsets in bytes)
 
@@ -151,18 +164,23 @@ Not accepted: the children are pushed in their order with `d + 1` (so the last i
 | 88 | i64 | capped (of the last `l1_base`) |
 | 0x100 | 8 f64 | OUT |
 | 0x200 .. 0x2000 | | WORK (scratch of the point and the rule; layout the fragment's own) |
-| 0x2000 .. 0x10000 | | STACK, records of 128 bytes: `x` 3 f64, `h` 3 f64, `val` 8 f64, `d` i32, 4 bytes zero |
+| 0x2000 .. 0x10000 | | STACK, records of 128 bytes: `x` 3 f64, `h` 3 f64, `val` 8 f64, `d` i32 at byte 112, then 12 bytes zero |
+
+No state outlives a call except in the header. A quantity that depends on `p` alone (`xp`, `Pp`, `Sp`, `Up`,
+`phi_in`) may be kept in WORK from `l1_set` with identical bits; every `l1_set` and `l1_init` forms it
+again. The memory is zero at instantiation: the host calls `l1_init` before anything else.
 
 ## 5. Fragments and exports
 
 **`src/b0_loop1.wat`** (hand-written) and **`src/b1_table_l1.wat`** (generated by `pinl1.rs`: the constants of
 §7 as `(global $L1_.. f64 (f64.reinterpret_i64 (i64.const 0x..)))`).
 
-- `l1_set(z f64, p0 f64, p1 f64, p2 f64, images i32, mode i32) -> i32`: stores them and returns 1; where
-  `z <= 0`, `z > 1`, `images` is not 1 or 4, or `mode` is not 0, 1, 2 or 3, it changes nothing,
-  adds 1 to `refusals` and returns 0.
-- `l1_grid(t0 f64, t1 f64, nslab i32, tol f64, mind i32, maxd i32) -> i32`: alike, refusing where
-  `t1 <= t0`, `tol <= 0` or §3's bounds fail.
+- `l1_set(z f64, p0 f64, p1 f64, p2 f64, images i32, mode i32) -> i32`: stores them and returns 1 where
+  `0 < z`, `z <= 1`, `|p_a| < 8` for each `a`, `images` is 1 or 4 and `mode` is 0, 1, 2 or 3 (each test
+  written so that a NaN fails it); where not, it changes nothing, adds 1 to `refusals` and returns 0.
+- `l1_grid(t0 f64, t1 f64, nslab i32, tol f64, mind i32, maxd i32) -> i32`: alike, accepting where
+  `t0 < t1`, `t0 >= -34.0`, `t1 <= 1.0`, `tol > 0` and §3's bounds hold. (Below `t = -34`, `s` is under the
+  last place of `pi` and a sample can land on a point of `{0, pi}^3`.)
 - `l1_init()`: zeroes the header; `z <- 1.0`, `images <- 1`, `nslab <- 1`, `mind <- 1`, `maxd <- 1`, `t1 <- 1.0`, `tol <- 1.0`.
 - `l1_sin(x f64) -> f64`, `l1_cos(x f64) -> f64`: the two values of `l1_sincos`.
 - `l1_point(l0 f64, l1 f64, l2 f64)`: §2 into `OUT`.
@@ -197,41 +215,65 @@ The referee is itself held to the campaign's instrument (gate LG2), which uses t
 
 ## 8. Scripts (`gatel1.mjs` and `pinl1.rs` run the same)
 
-A generator `g`: `s <- s * 6364136223846793005 + 1442695040888963407` (mod `2^64`), value
-`f64(s >> 11) / 2^53`, seed `0x4C31_2026`.
+`pinl1.rs` writes every f64 a script feeds to the kernel into `pinsl1.json` as bits, and `gatel1.mjs`
+feeds those bits. `gatel1.mjs` calls `l1_init` first.
+
+A generator `g`: `s` starts at the seed `0x4C31_2026`; each call sets
+`s <- s * 6364136223846793005 + 1442695040888963407` (mod `2^64`) and returns `f64(s >> 11) / 2^53`. Each
+script, and each `(mode, images)` of the point script, starts from the seed again.
 
 - **trig**: for `i = 0 .. 4095`: `x = (g - 0.5) * 40`; pinned: FNV-1a 64 (as `SPEC.md` §7) over the 16 bytes of
   `(l1_sin(x), l1_cos(x))` appended in turn. Then the eleven arguments `0, +-pi/4, +-pi/2, +-pi, +-3, +-1e-9`
   (their f64) pinned value by value.
+- **point**: for each of `(mode, images)` in `(0, 1), (0, 4), (1, 1), (1, 4)`: `l1_set(z, p, images, mode)` with
+  `z = exp(-0.6 * 0.01)`, `p = (0.008, 0, 0)` in mode 0 and `z = exp(-0.01)`, `p = 0` in mode 1 (`exp` the
+  kernel's). 256 uniform points `l_a = (g - 0.5) * TWO_PI`, `a` drawn in the order 0, 1, 2. Then 256 near
+  points, `i = 0 .. 255`: `e = g`, `d_0 = g`, `d_1 = g`, `d_2 = g` in that order;
+  `sc = exp(((-12.0) * e) * 2.302585092994046)` (the kernel's `exp`); `c_a = PI` where bit `a` of `i & 7` is
+  set, else `0.0`; `l_a = c_a + sc * (d_a - 0.5)`.
+  Pinned: the digest of `OUT`'s 64 bytes over the 512 points, and the first four `OUT`s in full.
+- **special**: `l1_set` as the point script's mode 0 with `images = 1`; the points `l = (0.008, 0, 0)` and
+  `l = (0.008 + 1e-15, 0, 0)` (both take the branch `vn <= 1e-14`); `OUT` pinned in full.
 - **test functions**: `l1_set(1, 0.01, 0, 0, 1, 2)` and `l1_set(1, 0.01, 0, 0, 1, 3)`: the first 64 uniform
   points of the point script and the first 64 near points; pinned: the digest of `OUT`. Then the base
   script's grid and the ids `0, 100, 2303`: `OUT`, `boxes`, `capped`.
-- **point**: for each of `(mode, images)` in `(0, 1), (0, 4), (1, 1), (1, 4)`: `l1_set(z, p, images, mode)` with
-  `z = exp(-0.6 * 0.01)`, `p = (0.008, 0, 0)` in mode 0 and `z = exp(-0.01)`, `p = 0` in mode 1 (`exp` the
-  kernel's); 256 points `l_a = (g - 0.5) * 2 pi`, then 256 points
-  `l = c + 10^(-12 g) * (g - 0.5, g - 0.5, g - 0.5)` with `c` the point of `{0, pi}^3` of index `i mod 8`.
-  Pinned: the digest of `OUT`'s 64 bytes over the 512 points, and the first four `OUT`s in full.
 - **base**: `l1_set` as the point script's mode 0 with `images = 4`, then mode 1 with `images = 4`;
-  `l1_grid(ln(1e-10), ln(pi / 2), 24, 1e-9, 1, 12)` with the two logarithms written into the pins as bits
-  and read from them; ids `0, 23, 24, 100, 575, 1000, 2303, 4607` in each mode. Pinned: `OUT`, `boxes`, `capped`.
-- **refuse**: `l1_set(0, ..)`, `l1_set(1.5, ..)`, `l1_set(0.5, 0, 0, 0, 3, 0)`, `l1_grid(1, 0, ..)`,
-  `l1_grid(0, 1, 1, 1e-9, 3, 2)`, `l1_base(-1)`, `l1_base(192 * nslab)`: returns and `refusals` pinned.
+  `l1_grid(ln(1e-10), ln(pi / 2), 24, 1e-9, 1, 12)`; ids `0, 23, 24, 100, 575, 1000, 2303, 4607` in each mode.
+  Pinned: `OUT`, `boxes`, `capped`.
+- **base2** (capped nodes and the depth bound): the same two settings with
+  `l1_grid(ln(1e-10), ln(pi / 2), 24, 1e-13, 1, 3)` and ids `575, 2303, 4607`; then with
+  `l1_grid(ln(1e-10), ln(pi / 2), 24, 1e-9, 2, 2)` and ids `575, 2303`. Pinned: `OUT`, `boxes`, `capped`. The
+  referee's pins must show `capped > 0` on one or more of these; `pinl1.rs` fails where they do not.
+- **refuse**: `l1_set(0, 0, 0, 0, 1, 0)`, `l1_set(1.5, 0, 0, 0, 1, 0)`, `l1_set(NaN, 0, 0, 0, 1, 0)`,
+  `l1_set(0.5, 8, 0, 0, 1, 0)`, `l1_set(0.5, 0, 0, 0, 3, 0)`, `l1_set(0.5, 0, 0, 0, 1, 4)`,
+  `l1_grid(1, 0, 1, 1e-9, 1, 1)`, `l1_grid(-35, 0, 1, 1e-9, 1, 1)`, `l1_grid(0, 1, 1, 0, 1, 1)`,
+  `l1_grid(0, 1, 1, NaN, 1, 1)`, `l1_grid(0, 1, 1, 1e-9, 3, 2)`, `l1_grid(0, 1, 0, 1e-9, 1, 1)`, then after
+  `l1_grid(0, 1, 2, 1e-9, 1, 1)`: `l1_base(-1)`, `l1_base(384)`: returns and `refusals` pinned.
+
+The constants `S3 .. S6`, `C3 .. C6`, `PIO2_1T` and `INVPIO2` moved by one unit in the last place change no
+bit of these scripts. They are held by the decimals of §7, which both sides parse, and by LG2(a).
 
 ## 9. Gates
 
 - **LG1 bits.** Every pin of §8 from the kernel equals the referee's.
-- **LG2 the referee against the instrument.** (a) `|sin|`, `|cos|` differences from the platform's below
-  `4e-16` on the trig script. (b) At the point script's 256 uniform points, each mode and image count,
-  the referee differs from `holon_unify::lorentz3` (`sigma_point_img` with `frame_list()` and shifts
-  `{0, 2 pi}^2 x {0}`; for mode 1 the integrand of `sig_diff_img`) by at most `1e-10 * max(1, |value|)` in
-  every value. (c) At the 256 near points the same with `1e-6 * max(1, |value|)`, reported; the photon's
-  `sin(w / 2)` there is formed differently by the two (an `asin` round trip against a square root).
-- **LG3 the record.** Through the referee, summed over every base box in id order with
-  `rmin = 1e-8 * 0.025`, `nslab = 22`, `mind = 3`, `maxd = 24` and the box tolerance
-  `3e-6 * (2 pi)^3 / (192 * 22)`, times `1 / (8 pi^3)`: `A(0.025)` with four images is within `1e-6` of the
-  stored `0.15623363697`; with one image within `1e-6` of `0.17846153954`; `B_0(0.025)` with four images
-  within `1e-6` of `0.0855141933`. (`A = -D / (z - 1)`, `B_0 = i (c_1(p) - c_1(-p)) (0.5 / v_0)`, `v_0` the
-  instrument's.)
+- **LG2 the referee against the instrument.** (a) `|sin|`, `|cos|` differ from the platform's by less than
+  `4e-16`, absolute, on the trig script. (b) At the point script's 256 uniform points, each mode and image
+  count, the referee differs from `holon_unify::lorentz3` by at most `1e-10 * max(1, |value|)` in every
+  value: mode 0 against `sigma_point_img` with `frame_list()`, `rho = 1.0`, the shifts `{0, 2 pi}^2 x {0}` and
+  the wrapped `l`; mode 1 against `sig_diff_point(list, mu, rho, l, shifts) -> (f64, f64)`, the body of
+  `sig_diff_img`'s closure made public in `lorentz3.rs` for this gate. (c) At the 256 near points the
+  largest `|difference| / max(1, |value|)` of each mode and image count is reported, with no bar: both
+  forms lose `1 - q` at the seven points with `w = pi`, and at `(0, 0, 0)` in mode 1 the real part of
+  `an - lu` is `cos w - cos om`.
+- **LG3 the record.** Through the referee, summed over every base box in id order, times `1 / (8 pi^3)`:
+  `mu = 0.025`, `t0 = ln(1e-8 mu)`, `t1 = ln(pi / 2)`, `nslab = 23` (the instrument's `ceil(t1 - t0)`),
+  `mind = 3`, `maxd = 24`, box tolerance `3e-6 * (2 pi)^3 / (192 * 23)`.
+  `A`: mode 1, `z = exp(-mu)`, `p = 0`; `D` is the sum of `OUT[0]`; `A = -D / (z - 1)`. With four images it is
+  within `1e-6` of `0.15623363692` (`lorentz1p_runs`, eight images, tolerance `3e-6`); with one image within
+  `1e-6` of `0.17846153937`.
+  `B_0`: mode 0, four images, `z = exp(-0.6 mu)`, `p = (0.8 mu, 0, 0)` then `(-0.8 mu, 0, 0)`; `c_1(.)` is the sum
+  of `(OUT[2], OUT[3])`; `v_0` is §2 step 3's `v_0` formed from `Up` at `+p`;
+  `B_0 = i (c_1(p) - c_1(-p)) * (0.5 / v_0)`, within `1e-6` of `0.0855141933`. `exp` is the kernel's.
 - **LG7 the integrator against exact integrals.** Through the referee, modes 2 and 3 summed over every
   base box and divided by `(2 pi)^3`, at `m = 0.2 / 2^k`, `k = 0 .. 9`, with `rmin = 1e-8 m`, `t1 = ln(pi / 2)`,
   `nslab = ceil(t1 - ln rmin)`, `maxd = 24`, the box tolerance `1e-8 * (2 pi)^3 / (192 * nslab)`, once with
@@ -242,9 +284,11 @@ A generator `g`: `s <- s * 6364136223846793005 + 1442695040888963407` (mod `2^64
   show as a wrong slope, so the slope of the computed `I_2` over `k = 5 .. 9` is reported against the exact one.
 - **LG4 regime.** No import; `memory.grow` absent; the memory is 497 pages before and after; every
   earlier gate script green on the joined kernel with its pins byte-identical when regenerated.
-- **LG5 speed, staked.** Single thread, the point script's uniform points repeated to one second:
-  the kernel's `l1_point` with one image costs at most `2332 / 5 = 466 ns`. The referee's cost and the
-  four-image cost are reported.
+- **LG5 speed, staked.** Single thread, the point script's uniform points in mode 0 repeated to one
+  second: the kernel's `l1_point` with one image costs at most `1000 ns`. (The point is about 5900
+  floating-point operations and the instrument does `2.5` of them a nanosecond; scalar WebAssembly without
+  the heap, with the `p`-only part kept and four images for eight, is staked at `2.3` times the
+  instrument per image.) The referee's cost and the four-image cost are reported.
 - **LG6 the floor, reported.** LG3's `A(0.025)` again with `mind = 1`: its value, its distance from the
   `mind = 3` value and its box count.
 
@@ -253,6 +297,6 @@ A generator `g`: `s <- s * 6364136223846793005 + 1442695040888963407` (mod `2^64
 - **LP1** the contact's first term `(-0.5) Up` written `(0.5) Up`.
 - **LP2** `GW_1` and `GW_0` exchanged in the rule.
 - **LP3** the children pushed in reverse order.
-- **LP4** `S3` moved by one unit in the last place.
+- **LP4** `S1` moved by one unit in the last place.
 - **LP5** `cl` without its minus sign.
 - **LP6** the fourth image's shift on axis 1 dropped.

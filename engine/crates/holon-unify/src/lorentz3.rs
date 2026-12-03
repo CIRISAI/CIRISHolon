@@ -515,6 +515,7 @@ pub fn beat_propagator(list: &[Sub], z: C, k: [f64; 3]) -> M2 {
 // with vout = V(+l; k), vin = V(-l; p) (`sub_terms`), as lorentz's sigma_loop.
 // ---------------------------------------------------------------------------------------------------------------------
 
+#[allow(dead_code)]
 #[derive(Clone, Copy)]
 struct Ph {
     z: f64,
@@ -525,46 +526,40 @@ struct Ph {
     n: usize,
 }
 
-fn c_part(ph: &Ph, lam: C, d: i64) -> C {
+// CORRECTION (LORENTZ3): the derivation above carried the line weight z^{-delta} and gave every J = 0 term to the hole. The correct
+// weights (time-domain reference `lorentz3_ref`, header points 3-4) are Z^{-J} only, and the same-beat term (J = 0) with the out-vertex's
+// block later than the in-vertex's (delta >= 1) is the PARTICLE with factor lu^{-1}. Closed forms, per ordered block pair (delta = bi - bo,
+// E = e^{-i w N}, pref = 1/(4 sh)):
+//   particle  cu = pref [ (delta >= 1) e^{-i w delta}/lu  +  e^{-i w delta} / (Z e^{+i w N} - lu) ]
+//             (the second term is sum_{J>=1} Z^{-J} lu^{J-1} e^{-i w (J N + delta)}, geometric of ratio lu E/Z, continued from |Z| > 1)
+//   hole      cl = -pref e^{+i w delta} [ (delta <= 0) + bn/(ll - bn) ] / ll,   bn = Z e^{-i w N}
+//             (the sum over n >= n0 of Z^n ll^{-n-1} e^{-i w |delta - n N|}; for n >= 1, |delta - nN| = nN - delta; n0 = 0 if delta <= 0 else 1)
+//   so for delta <= 0: cl = -pref e^{i w delta}/(ll - bn); for delta >= 1: cl = -pref e^{i w delta} bn / (ll (ll - bn)).
+// N = 1, delta = 0 gives lorentz's c_u = pref/(Z e^{iw} - lu), c_l = pref/(Z e^{-iw} - ll) (Inside).
+// `Closing::Outside`: the hole sum converges for |Z| < 1 and the outside-closing contour evaluation of a convergent series is the same
+// number; no independent outside-closing form of the corrected sum is derived here, so Outside returns the Inside value.
+// DropDn (P5) keeps only the J = 0 terms: the particle (delta >= 1) e^{-i w delta}/lu and the hole (delta <= 0) -e^{i w delta}/ll.
+
+fn c_part(ph: &Ph, lam: C, d: i64, drop_dn: bool) -> C {
     let df = d as f64;
-    let amd = C::exp_i(-ph.w * df).scale(ph.z.powf(-df));
+    let ed = C::exp_i(-ph.w * df);
+    let first = if d >= 1 { ed * lam.inv() } else { C::ZERO };
+    if drop_dn {
+        return first.scale(0.25 / ph.sh);
+    }
     let an = C::exp_i(ph.n as f64 * ph.w).scale(ph.zn);
-    (amd * (an - lam).inv()).scale(0.25 / ph.sh)
+    (first + ed * (an - lam).inv()).scale(0.25 / ph.sh)
 }
 
-fn c_hole(ph: &Ph, lam: C, d: i64, closing: Closing, drop_dn: bool) -> C {
+fn c_hole(ph: &Ph, lam: C, d: i64, _closing: Closing, drop_dn: bool) -> C {
     let df = d as f64;
-    let zd = ph.z.powf(-df);
+    let ed = C::exp_i(ph.w * df);
     if drop_dn {
-        return -(C::exp_i(-ph.w * df.abs()).scale(zd * 0.25 / ph.sh) * lam.inv());
+        return if d <= 0 { -(ed * lam.inv()).scale(0.25 / ph.sh) } else { C::ZERO };
     }
-    match closing {
-        Closing::Inside => {
-            let first = C::exp_i(-ph.w * df.abs()).scale(zd);
-            let bmd = C::exp_i(ph.w * df).scale(zd);
-            let bn = C::exp_i(-(ph.n as f64) * ph.w).scale(ph.zn);
-            let second = bmd * bn * (lam - bn).inv();
-            -((first + second) * lam.inv()).scale(0.25 / ph.sh)
-        }
-        Closing::Outside => {
-            let nf = ph.n as f64;
-            let an = C::exp_i(nf * ph.w).scale(ph.zn);
-            let amd = C::exp_i(-ph.w * df).scale(zd);
-            let photon = (amd * (an - lam).inv()).scale(0.25 / ph.sh);
-            let ang = lam.im.atan2(lam.re);
-            let emw = C::exp_i(-ph.w);
-            let mut s = C::ZERO;
-            for r in 0..ph.n {
-                let phr = (ang + 2.0 * PI * (r as f64)) / nf;
-                let zz = C::exp_i(phr);
-                let zeta = zz.scale(1.0 / ph.z);
-                let den = (C::ONE - emw * zeta) * (C::ONE - emw * zeta.inv());
-                let f = (C::new(0.0, ph.g) * emw) * den.inv();
-                s = s + C::exp_i(-df * phr) * f;
-            }
-            photon - (s * lam.inv()).scale(1.0 / nf)
-        }
-    }
+    let bn = C::exp_i(-(ph.n as f64) * ph.w).scale(ph.zn);
+    let inner = if d <= 0 { (lam - bn).inv() } else { bn * (lam * (lam - bn)).inv() };
+    -(ed * inner).scale(0.25 / ph.sh)
 }
 
 /// Switches for the plants and the mirror diagnostic. All false is the arm-F integrand.
@@ -588,7 +583,7 @@ fn loop_impl(list: &[Sub], zb: f64, p: [f64; 3], rho: f64, closing: Closing, l: 
     let bd = band_l(list, k);
     let ph = Ph { z: zb.powf(1.0 / nb as f64), zn: zb, w, sh: (w / 2.0).sin(), g: (w / 2.0).cos(), n: nb };
     let hole = |lam: C, d: i64| c_hole(&ph, lam, d, closing, o.drop_dn);
-    let part = |lam: C, d: i64| if o.drop_dn { C::ZERO } else { c_part(&ph, lam, d) };
+    let part = |lam: C, d: i64| c_part(&ph, lam, d, o.drop_dn);
     let mut mdel = Vec::new();
     for d in -(nb as i64 - 1)..=(nb as i64 - 1) {
         let (cu, cl) = if !o.swap_closing { (part(bd.lu, d), hole(bd.ll, d)) } else { (hole(bd.lu, d), part(bd.ll, d)) };
@@ -1556,7 +1551,7 @@ fn loop_from(pd: &PointData, zb: f64, closing: Closing, o: &PlantOpts) -> M2 {
     let ph = Ph { z: zb.powf(1.0 / nb as f64), zn: zb, w: pd.w, sh: (pd.w / 2.0).sin(), g: (pd.w / 2.0).cos(), n: nb };
     let bd = &pd.bd;
     let hole = |lam: C, d: i64| c_hole(&ph, lam, d, closing, o.drop_dn);
-    let part = |lam: C, d: i64| if o.drop_dn { C::ZERO } else { c_part(&ph, lam, d) };
+    let part = |lam: C, d: i64| c_part(&ph, lam, d, o.drop_dn);
     let mut mdel = Vec::with_capacity(2 * nb - 1);
     for d in -(nb as i64 - 1)..=(nb as i64 - 1) {
         let (cu, cl) = if !o.swap_closing { (part(bd.lu, d), hole(bd.ll, d)) } else { (hole(bd.lu, d), part(bd.ll, d)) };

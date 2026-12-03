@@ -248,3 +248,77 @@ fn r4_reference_against_the_fast_path() {
         }
     }
 }
+
+/// R5. The corrected fast path against the time-domain reference, on every list, at the eight R4 points and three fugacities.
+#[test]
+fn r5_fast_path_equals_reference() {
+    let lists: Vec<(&str, Vec<Sub>)> = vec![
+        ("frame_list", frame_list()),
+        ("triple_list", triple_list()),
+        ("beat_list", beat_list()),
+        ("beat_rev_list", beat_rev_list()),
+        ("control_list", control_list()),
+    ];
+    let t_max = 2500usize;
+    let mut worst: f64 = 0.0;
+    for mu in [0.3f64, 0.15, 0.05] {
+        let z = C::new((-mu).exp(), 0.0);
+        for (name, list) in &lists {
+            let nb = frame_blocks(list).len();
+            let zb = (-mu * nb as f64).exp();
+            for (p, l) in pts() {
+                let fast = sigma_point_fast(list, zb, p, 1.0, Closing::Inside, l, Plant::None);
+                let r = sigma_ref_parts(list, z, p, 1.0, l, t_max);
+                let d = mx(fast.sub(r.total()));
+                println!(
+                    "R5 {name} mu={mu} p={p:?} l={l:?}: |fast - ref| = {d:.3e}  |ref| = {:.3e}  convergence: last hole term {:.2e}, particle remainder {:.2e}",
+                    mx(r.total()), r.last_hole, r.tail_particle
+                );
+                worst = worst.max(d);
+                assert!(d < 1e-10, "R5 failed on {name}: {d:e} at mu={mu} p={p:?} l={l:?}");
+            }
+        }
+    }
+    println!("R5 worst {worst:.3e}");
+}
+
+/// R6. Imaginary part of the trace along a line through the photon-momentum space, p = 0, real z below 1.
+#[test]
+fn r6_imaginary_part_along_a_line() {
+    let lists: Vec<(&str, Vec<Sub>)> = vec![("triple_list", triple_list()), ("beat_list", beat_list())];
+    let dir = [0.62, 0.55, 0.56];
+    let p = [0.0; 3];
+    for (name, list) in &lists {
+        let nb = frame_blocks(list).len();
+        for mu in [0.2f64, 0.05] {
+            let zb = (-mu * nb as f64).exp();
+            let mut worst = 0.0f64;
+            let mut at = 0.0f64;
+            let m = 2000usize;
+            for i in 0..m {
+                let t = 0.05 + (5.3 - 0.05) * (i as f64) / ((m - 1) as f64);
+                let l = [dir[0] * t, dir[1] * t, dir[2] * t];
+                let tr = sigma_point_fast(list, zb, p, 1.0, Closing::Inside, l, Plant::None).tr();
+                if tr.im.abs() > worst {
+                    worst = tr.im.abs();
+                    at = t;
+                }
+            }
+            println!("R6 {name} mu={mu}: max |Im tr| = {worst:.3e} at t = {at:.4} (l = t * {dir:?})");
+        }
+    }
+}
+
+/// R7. Inside against Outside on `beat_list` at the eight points. Outside returns the Inside value (no independent outside-closing form
+/// of the corrected sum is derived), so the printed difference is the identity check of that statement.
+#[test]
+fn r7_inside_against_outside() {
+    let list = beat_list();
+    let nb = frame_blocks(&list).len();
+    let zb = (-0.3 * nb as f64).exp();
+    for (p, l) in pts() {
+        let a = sigma_point_fast(&list, zb, p, 1.0, Closing::Inside, l, Plant::None);
+        let b = sigma_point_fast(&list, zb, p, 1.0, Closing::Outside, l, Plant::None);
+        println!("R7 p={p:?} l={l:?}: |Inside - Outside| = {:.3e}  |Inside| = {:.3e}", mx(a.sub(b)), mx(a));
+    }
+}

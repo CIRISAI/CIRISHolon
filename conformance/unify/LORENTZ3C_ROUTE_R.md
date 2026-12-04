@@ -80,3 +80,31 @@ the lane's ladder.
 `lorentz3c_runs/gates`, `route_r`, `geometry` (the agents' reports), `reviews` (four rounds),
 `set_aside` (the agent's unrequested cell rows, amendment 1). Evaluator:
 `engine/crates/holon-unify/examples/lorentz3c_formula.rs`; referee tool: `lorentz3c.rs`.
+
+## The price as counts of the beat
+
+In units of `1 / (16 pi^2)` the band price at the third resolution is `3.23932`. With the origin's
+share `2/3` added back and divided by `ln 3`, the coefficient is `3.54911` at the second resolution and
+`3.55538` at the third. `2^5 / 3^2 = 32/9 = 3.55556`. The reading is
+
+    16 pi^2 X_F = (2^5 / 3^2) ln 3 - 2/3,    X_F = (16 ln 3 - 3) / (72 pi^2) = 0.0205144,
+
+that is, a band integral of `-(16/9) pi ln 3 = -6.135808`. It stands or falls on the fourth resolution
+(the integral between `-6.1360` and `-6.1356`) and on a walk with a different count of sub-steps,
+whose price is to be written down from its counts before it is run. Where the number is made: `91.5 %`
+of the integral in the layer `r > 1` where the band ends, `35 %` beside the six points where the fold
+meets the axes; the integral gives `0.024736` and the origin's share takes `0.004222`.
+
+**The fourth resolution (2026-12-03, `lorentz3c_runs/route_r/routeR_L4.txt`, 95,551,488 points).** The band
+integral is `-6.1356495`, `-6.1356483`, `-6.1356481` on the three axes: inside `-6.1360` to `-6.1356`. The
+price is `0.0205137979`, `0.0205137930`, `0.0205137922`, and the coefficient of `ln 3` is `3.555463`, against
+`32/9 = 3.555556`: a gap of `9.3e-5`, down from `1.7e-4` at the third resolution and `6.4e-3` at the second.
+This rule approaches the reading from above (`-6.12468`, `-6.13551`, `-6.13565`); the second instrument's own
+integral approaches it from below (`-6.14191`, `-6.13887`, `-6.13734` at its three angular levels). The
+reading's `-6.135808` lies between the two. The last step of this rule (`1.4e-4`) is smaller than what is
+left (`1.6e-4`), so the fourth resolution passes the test set for it and does not yet pin the coefficient
+to `1e-5`.
+
+The mirrored-links image of the reversed beat (amendment 4, gate RG4) at the second resolution:
+`0.0204695949`, `0.0204695953`, `0.0204696006`, the forward beat's three values with two axes exchanged,
+to `5e-9` against a bar of `1e-7`. Met.

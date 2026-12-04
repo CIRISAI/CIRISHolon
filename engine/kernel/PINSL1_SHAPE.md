@@ -8,7 +8,7 @@ counts, returns, nslab, mind, maxd). A gate feeds the f64 bits as given, never r
 order stated, each f64 as its 8 bytes **little-endian** (`OUT` is the 8 f64 at `HEADL1 + 0x100`, 64 bytes, in index order).
 
 **Order.** Arrays run in script order. All scripts run on one kernel after one `l1_init`, in the order trig, point, special,
-tests, base, base2, refuse. No script before `refuse` refuses anything: `refusals` is 0 when `refuse` begins.
+corner, tests, base, base2, refuse. No script before `refuse` refuses anything: `refusals` is 0 when `refuse` begins.
 
 ```
 { "constants": { "<NAME>": H, .. },
@@ -16,6 +16,8 @@ tests, base, base2, refuse. No script before `refuse` refuses anything: `refusal
                "special_args": [H x 11], "special": [ [Hsin, Hcos] x 11 ] },
   "point":   { "points": [ [H,H,H] x 512 ], "settings": [ S x 4 ] },
   "special": { "mode": n, "images": n, "z": H, "p": [H,H,H], "points": [ [H,H,H] x 2 ], "out": [ [H x 8] x 2 ] },
+  "corner":  { "mode": n, "images": n, "z": H, "p": [H,H,H], "points": [ [H,H,H] x 16 ],
+               "photon": [ [Hq,Hre,Him] x 16 ], "sum_form": [ [Hq,Hre,Him] x 16 ], "out": [ [H x 8] x 16 ] },
   "tests":   { "points": [ [H,H,H] x 128 ], "grid": G, "ids": [0,100,2303], "modes": [ T x 2 ] },
   "base":    { "grid": G, "ids": [0,23,24,100,575,1000,2303,4607], "settings": [ B x 2 ] },
   "base2":   { "runs": [ { "grid": G, "ids": [..], "settings": [ B x 2 ] } x 2 ] },
@@ -28,6 +30,11 @@ tests, base, base2, refuse. No script before `refuse` refuses anything: `refusal
 - `point.points`: the 256 uniform points then the 256 near points (one stream from the seed). They are the same bits for
   all four settings, so they are listed once. `point.settings` are `(mode, images)` = `(0,1), (0,4), (1,1), (1,4)`.
 - `special`: `l1_set(z, p, images, mode)` as given, then `l1_point` at each of the two points; `out[i]` is `OUT` in full.
+- `corner` (`SPEC_L1_AMEND1.md` section 2): `l1_set(z = 0.99, p = 0, images 1, mode 0)`, then `l1_point` at each of the sixteen
+  points `l_a = PI - d u_a` (f64: `PI - d * u_a`), `d` = 1e-3, 1e-4, 1e-5, 1e-6 outer and `u` = (1,1,1), (1,0.5,0.25),
+  (0.3,1,0.7), (0.2,0.6,1) inner; `out[i]` is `OUT` in full. `photon[i]` is the referee's `Loop1::photon(l)` (`q`, `ew.re`,
+  `ew.im`; the amended step 4, not exported by the kernel); `sum_form[i]` is the same under `SPEC_L1.md`'s original step 4.
+  `photon` and `sum_form` are read by LG8 only; LG1 compares `out`.
 - `tests.points`: the first 64 uniform points then the first 64 near points. For each of `modes` (mode 2, then 3):
   `l1_set(z, p, images, mode)`, feed the 128 points (digest of `OUT` after each), then `l1_grid(tests.grid)` and
   `l1_base` for each id of `tests.ids`.

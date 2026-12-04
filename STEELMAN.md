@@ -3,8 +3,8 @@
 Written fresh on 2026-12-04 from the engine's newest results. It is the whole case at full
 strength, in three layers ordered by how firmly each stands, and each layer says what would end
 it. Records are in `conformance/`; every number here is from a run staked before it was made or
-from an exact derivation checked against one. The steelman before the reads between the words and
-the cuts of the beat were run is in `archive/2026-12-04/STEELMAN.md`.
+from an exact derivation checked against one. The steelman before the charge between the words was
+derived and the speed of light was stated as locked is in `archive/2026-12-04b/STEELMAN.md`.
 
 ## The claim
 
@@ -71,6 +71,14 @@ Each is an identity of the walk or a finite search, rerun by one example.
   patterns and none of them between the words only; a read along a generic direction holds none.
   Of the 108, 36 are held at exactly one place, 60 at two and 12 at three
   (`conformance/omega/HELD_READS1_RESULTS.md`, `HELD_READS1B_RESULTS.md`).
+- **The charge between the words.** The charge a held pattern answers with is the fraction of its
+  own turn it has completed when the read falls, `F = cum / Phi`: a theorem of the charge carrier,
+  confirmed on 2,450 reads in each of two views to `6e-6`, and the direction of the read drops out.
+  Every such charge is an exact number of the form `(a + b sqrt 2) / c`. The 108 patterns fall
+  into 36 groups of three that the walk cycles into one another; no single pattern has charge
+  exactly `1/3` at a word, and every one of the 36 groups read together at a word leaves exact
+  thirds. A pattern held at two or three places answers with the mean of its places' charges, for
+  all 72 (`conformance/omega/HELD_CHARGE1_RESULTS.md`).
 - **Ticks.** On the two-sector walk a read after `j` of a frame's `n` ticks leaves `b - j/n`, for
   `n` of 2, 4, 5 and 6 as for 3, to `0.2 %`.
 - **The speed limit.** Nothing on the walk is ever more than one cell per frame from where it
@@ -135,11 +143,20 @@ price moves with that point is known in closed form: the origin's share is `2/3 
 in units of `1 / (16 pi^2)` for a reading at energies `a`, `b` and momentum `p` in units of the regulator. On the single frame the same electron alone is priced at `kappa = -3.063`, nearly four
 times as much, and the frame with its partners at `-6.56`.
 
+**The speed of light is locked at one loop.** The bar was set before the run: on the beat, no
+regulator in the shift, the same in all three directions, and cancelled by one stated setting. The
+band price meets each clause, and it has converged: `0.0204696`, `0.0205132` and `0.0205138` at the
+second, third and fourth resolutions. The partners' loop on the beat also comes to one number,
+`0.0103789` at the second resolution, alike in the three directions to `1e-12`; its staked reading
+is the fourth resolution (`conformance/unify/LORENTZ3D_PROGRESS.md`). The lock is the
+electron's against light's, at one loop, in the frame's own cut.
+
 **The price depends on how the beat is cut, and the three directions stay alike in every cut.**
 The same beat, with the same walk matrix to `1.6e-15`, cut into 6, 7 or 9 sub-steps in place of
 the frame's own 5, prices the electron at `0.018619`, `0.018403` and `0.018175` against `0.020470`
 at the same resolution, each the same along the three directions to `2.1e-8` or better
-(`conformance/unify/BEAT_SURVEY2_PART1_RESULTS.md`). The finer cuts close on a price near `0.0178`.
+(`conformance/unify/BEAT_SURVEY2_PART1_RESULTS.md`). At the third resolution the six-sub-step cut
+pays `0.0186593` against the frame's `0.0205132`: the gap between cuts holds as the resolution rises. The finer cuts close on a price near `0.0178`.
 So the walk has two marked prices, the frame's own and the fine cut's, and which the world pays is
 a question the frame must answer. For the frame's own cut the price in units of `1 / (16 pi^2)` is
 matched by `(2^5 / 3^2) ln 3 - 2/3`, `X_F = (16 ln 3 - 3) / (72 pi^2) = 0.0205144`: the coefficient
@@ -151,11 +168,14 @@ number is made in the thin layer where the band ends (`conformance/unify/LORENTZ
 The beat taken in reverse order with its links mirrored pays the same price on each direction to
 `5e-9`.
 
-**Matter between the words.** Read at a word, a thing has a charge in thirds. The 36 patterns
-held at one place between the words carry, by the same rule `Q = b - F`, the shares `0.132209`,
-`0.201126` and `0.267230`, and those plus one third and two thirds: charges off the thirds, on
-things that are never at rest and move at `0.27` to `0.62` of light's speed. The rule between
-the words is the wager here; at the words it is the record.
+**Matter between the words.** Read at a word, a group of three has a charge in thirds. Between
+the words each of the 36 patterns held at one place carries its own exact share, 27 distinct
+values: `1/8`, `(4 - sqrt 2)/32` and `(4 + sqrt 2)/32` at the second place of the first frame,
+`(6 -+ sqrt 2)/32` at the third, `(8 -+ sqrt 2)/32` at the fourth, and so on through the beat.
+These are charges off the thirds, on things that are never at rest and move at `0.27` to `0.62` of
+light's speed. A swinging drive along one direction moves each pattern's share in step with the
+share itself, for every pattern read. The wager here is that such patterns are things in the
+world; their charges, given the walk, are derived.
 
 **Holding costs.** What a thing is depends on when it is read, and a reading that is not the
 walk's own is kept only by paying for it each beat.
@@ -164,9 +184,9 @@ walk's own is kept only by paying for it each beat.
 
 - **The interacting electron's speed.** The limit itself is in Layer 2, and so is the proof that the
   band price is one number. Three runs can end it. The staked regulator ladder on the second instrument
-  must read `0.02051` on the first band (`LORENTZ3C_AMEND3.md`, S11). The partners' loop on the beat must
-  also come to one number, alike in the three directions; on the single frame the partners doubled the
-  price. And one setting must still be enough at two loops. The frame's own cut has its own two: the
+  must read `0.02051` on the first band (`LORENTZ3C_AMEND3.md`, S11). The partners' loop on the beat,
+  one number alike in the three directions at the second resolution, must stay so at the third; on the
+  single frame the partners doubled the price. And one setting must still be enough at two loops. The frame's own cut has its own two: the
   band's integral, `-6.13565` at the fourth resolution, must stay between `-6.1360` and `-6.1356` as the
   resolution rises and close on `-6.135808`, and the prices of the other cuts must follow one rule,
   written down before the next cut is run. The setting is stated openly: without it the
@@ -179,7 +199,8 @@ walk's own is kept only by paying for it each beat.
 - **A fractional charge at rest.** A free particle of one colour at rest, or a charge off a third
   on a thing at rest while space is measured alike in its directions, ends the reading of charge
   and colour. The patterns between the words are off the thirds and are never at rest; a charge
-  off the thirds seen in motion must be one of their nine shares and move in their range of speeds.
+  off the thirds seen in motion must be one of their 27 exact shares, or the mean of two or three
+  of them, and move in their range of speeds.
 - **The neutrino.** The two neutral words are one moment of the walk, so the neutrino is its own
   antiparticle. An inverted ordering, a measured sum outside `60.6` to `62.1` meV, an upper
   bound below `60.6` meV in two independent combinations of data, or a neutrino shown to differ

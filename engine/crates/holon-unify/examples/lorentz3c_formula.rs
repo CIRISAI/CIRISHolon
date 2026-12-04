@@ -23,50 +23,52 @@
 //!    Dropped core: r < RMIN, estimated by (shell [RMIN, 7.39 RMIN])/6.39, printed as `dropped core`.
 //!  * Main part, wedge R_IN < r < R(n): R(n) = first zero of s on the ray (scan 0.01, bisection to 1e-14); radial panels dyadic toward the fold.
 
+#![allow(dead_code, unused_imports)]
+
 use holon_unify::lorentz::{gauss_legendre, C, M2};
 use holon_unify::lorentz3::*;
 use std::f64::consts::PI;
 use std::io::Read;
 
-const RMIN: f64 = 1e-6;
+pub const RMIN: f64 = 1e-6;
 /// the retired patch variant only (BEAT_SURVEY2 stake, Code owed item 6); production `gen_points` does not read them
-const RHO1: f64 = 0.08;
-const RHO_C: f64 = 0.25;
+pub const RHO1: f64 = 0.08;
+pub const RHO_C: f64 = 0.25;
 /// Patch radii if the retired variant is revived: scaled by `min(1, 3/J)` (scale 1, so the constants themselves, for `J <= 3`, P included).
 #[allow(dead_code)]
-fn patch_radii(j: f64) -> (f64, f64) {
+pub fn patch_radii(j: f64) -> (f64, f64) {
     let s = (3.0 / j).min(1.0);
     (RHO1 * s, RHO_C * s)
 }
-fn nthreads() -> usize {
+pub fn nthreads() -> usize {
     std::env::var("LORENTZ3C_THREADS").ok().and_then(|v| v.parse().ok()).unwrap_or(16)
 }
 
 // ---------------------------------------------------------------- the beat, its tier, its plants
 
 #[derive(Clone, Copy, PartialEq, Debug)]
-enum Tier {
+pub enum Tier {
     Fine,
     Coarse,
 }
 
 /// One switch per row of the stake's Plants table: it re-installs the old value or the fault. All false is the production evaluator.
 #[derive(Clone, Copy, Default, Debug)]
-struct Plants {
-    broken_reversal: bool,
-    control_covariant: bool,
-    vj3: bool,
-    div3: bool,
-    steps_n3: bool,
-    rin1: bool,
-    cut112: bool,
-    cap06: bool,
-    split_bad: bool,
-    split_merge: bool,
-    table_frames: bool,
+pub struct Plants {
+    pub broken_reversal: bool,
+    pub control_covariant: bool,
+    pub vj3: bool,
+    pub div3: bool,
+    pub steps_n3: bool,
+    pub rin1: bool,
+    pub cut112: bool,
+    pub cap06: bool,
+    pub split_bad: bool,
+    pub split_merge: bool,
+    pub table_frames: bool,
 }
-const PLANT_NAMES: [&str; 11] = ["broken_reversal", "control_covariant", "vj3", "div3", "steps_n3", "rin1", "cut112", "cap06", "split_bad", "split_merge", "table_frames"];
-fn plants_from(name: Option<&str>) -> Plants {
+pub const PLANT_NAMES: [&str; 11] = ["broken_reversal", "control_covariant", "vj3", "div3", "steps_n3", "rin1", "cut112", "cap06", "split_bad", "split_merge", "table_frames"];
+pub fn plants_from(name: Option<&str>) -> Plants {
     let mut p = Plants::default();
     match name {
         None => {}
@@ -86,7 +88,7 @@ fn plants_from(name: Option<&str>) -> Plants {
     p
 }
 /// The gates a plant must make fail (those this binary can evaluate), and whether they must be the ONLY failures.
-fn plant_expect(p: &str) -> (&'static [&'static str], bool) {
+pub fn plant_expect(p: &str) -> (&'static [&'static str], bool) {
     match p {
         "broken_reversal" => (&["G-screw"], false), // and G-P, read from `run` (S1 compare printed there)
         "control_covariant" => (&["G-screw"], false), // then E2, printed by `run`
@@ -102,57 +104,67 @@ fn plant_expect(p: &str) -> (&'static [&'static str], bool) {
     }
 }
 
-const BEATS: [&str; 13] = ["P", "Pmirror", "b1", "b2", "d6", "d7", "d9", "PP", "e2", "e4", "PPrev", "S", "control"];
-fn is_beat_name(w: &str) -> bool {
-    BEATS.contains(&w)
+pub const BEATS: [&str; 13] = ["P", "Pmirror", "b1", "b2", "d6", "d7", "d9", "PP", "e2", "e4", "PPrev", "S", "control"];
+pub fn is_beat_name(w: &str) -> bool {
+    BEATS.contains(&w) || is_census_name(w)
+}
+/// WORLDS-CENSUS-1 names: `<C|R>c<hex>o<n>` (a world of the census) and `NUc<hex>` (a cut in frame 0 only, the shift lemma's test).
+pub fn is_census_name(w: &str) -> bool {
+    World::parse(w).is_some() || nu_mask(w).is_some()
+}
+pub fn nu_mask(w: &str) -> Option<u8> {
+    let h = w.strip_prefix("NUc")?;
+    let m = u8::from_str_radix(h, 16).ok()?;
+    if h.len() == 2 && m <= 0x7f { Some(m) } else { None }
 }
 /// Tier of a beat (the stake's bar table). b2 and control are fine.
-fn tier_of(name: &str) -> Tier {
+pub fn tier_of(name: &str) -> Tier {
     match name {
         "b1" | "PP" | "e4" | "PPrev" | "S" => Tier::Coarse,
         _ => Tier::Fine,
     }
 }
 /// Covariant by construction (the candidates table; G-screw checks it). The non-covariant lists are e2, e4, PPrev, S, control.
-fn covariant_of(name: &str) -> bool {
-    !matches!(name, "e2" | "e4" | "PPrev" | "S" | "control")
+pub fn covariant_of(name: &str) -> bool {
+    !matches!(name, "e2" | "e4" | "PPrev" | "S" | "control") && nu_mask(name).is_none()
 }
 /// Beats that keep P's constants (`R_IN = 1.0`) by an explicit branch: P, the d family (same `U`, same photon, same first band) and the old `rev`.
-fn keeps_p_constants(name: &str) -> bool {
-    matches!(name, "P" | "d6" | "d7" | "d9" | "rev")
+pub fn keeps_p_constants(name: &str) -> bool {
+    // WORLDS-CENSUS-1: every census world (and the shift lemma's test lists) keeps P's R_IN = 1.0 and P's first band F, by name
+    matches!(name, "P" | "d6" | "d7" | "d9" | "rev") || is_census_name(name)
 }
 
-struct Ctx {
-    list: Vec<Sub>,
-    po: PlantOpts,
-    name: String,
+pub struct Ctx {
+    pub list: Vec<Sub>,
+    pub po: PlantOpts,
+    pub name: String,
     /// number of frames: `frame_blocks(list).len()`
-    n: usize,
+    pub n: usize,
     /// hop weight per axis over the beat (the per-axis sum of `alpha`, equal on the axes)
-    j: f64,
+    pub j: f64,
     /// radius of the inner ball (P: 1.0)
-    r_in: f64,
+    pub r_in: f64,
     /// shell cut of the gate-A indicator (infinity: the measured maximum fold radius is used; the plant `cut112` sets 1.12)
-    cut: f64,
+    pub cut: f64,
     /// number of 0.01 steps of the fold search from `r_in` (cap 2 pi; the plant `cap06` sets 60, the old 0.6)
-    scan_steps: usize,
-    tier: Tier,
-    covariant: bool,
-    pl: Plants,
+    pub scan_steps: usize,
+    pub tier: Tier,
+    pub covariant: bool,
+    pub pl: Plants,
     /// P's observed change on the surface-peak tests (for the fine-tier bar of the other beats)
-    pchange: Option<f64>,
+    pub pchange: Option<f64>,
     /// the plant switch given on the command line, if any
-    plant: Option<String>,
+    pub plant: Option<String>,
 }
 
-struct Pt {
-    l: [f64; 3],
-    w: f64,
+pub struct Pt {
+    pub l: [f64; 3],
+    pub w: f64,
     /// 1: inner core shell used for the dropped-core estimate; 2: wedge point (R_IN < r < R(n)); 0: other inner points
-    tag: u8,
+    pub tag: u8,
 }
 
-struct Lcg(u64);
+pub struct Lcg(u64);
 impl Lcg {
     fn u(&mut self) -> f64 {
         self.0 = self.0.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
@@ -173,23 +185,23 @@ impl Lcg {
     }
 }
 
-fn nrm3(v: [f64; 3]) -> f64 {
+pub fn nrm3(v: [f64; 3]) -> f64 {
     (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt()
 }
-fn unit3(v: [f64; 3]) -> [f64; 3] {
+pub fn unit3(v: [f64; 3]) -> [f64; 3] {
     let n = nrm3(v);
     [v[0] / n, v[1] / n, v[2] / n]
 }
-fn cross3(a: [f64; 3], b: [f64; 3]) -> [f64; 3] {
+pub fn cross3(a: [f64; 3], b: [f64; 3]) -> [f64; 3] {
     [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 }
-fn tangent_basis(n: [f64; 3]) -> ([f64; 3], [f64; 3]) {
+pub fn tangent_basis(n: [f64; 3]) -> ([f64; 3], [f64; 3]) {
     let a = if n[0].abs() < 0.9 { [1.0, 0.0, 0.0] } else { [0.0, 1.0, 0.0] };
     let e1 = unit3(cross3(n, a));
     let e2 = cross3(n, e1);
     (e1, e2)
 }
-fn fib_dirs(m: usize) -> Vec<[f64; 3]> {
+pub fn fib_dirs(m: usize) -> Vec<[f64; 3]> {
     let ga = PI * (3.0 - 5.0f64.sqrt());
     (0..m)
         .map(|i| {
@@ -201,7 +213,7 @@ fn fib_dirs(m: usize) -> Vec<[f64; 3]> {
         .collect()
 }
 /// The six axes, the eight diagonals, the twelve edge directions, and 4000 LCG directions (the old gate 0's sample).
-fn probe_dirs() -> Vec<[f64; 3]> {
+pub fn probe_dirs() -> Vec<[f64; 3]> {
     let mut v = Vec::new();
     for a in 0..3 {
         for sg in [1.0, -1.0] {
@@ -238,21 +250,21 @@ fn probe_dirs() -> Vec<[f64; 3]> {
 
 // ---------------------------------------------------------------- the integrand
 
-fn sig(ctx: &Ctx, z: f64, p: [f64; 3], l: [f64; 3]) -> M2 {
+pub fn sig(ctx: &Ctx, z: f64, p: [f64; 3], l: [f64; 3]) -> M2 {
     sigma_total_band(&ctx.list, z, p, l, &ctx.po)
 }
-fn half_tr(m: M2) -> C {
+pub fn half_tr(m: M2) -> C {
     m.tr() * C::new(0.5, 0.0)
 }
-fn comp(m: M2, i: usize) -> C {
+pub fn comp(m: M2, i: usize) -> C {
     // (1/2) tr(sigma_i m), i = 0 is the identity
     let b = if i == 0 { M2::id() } else { M2::sigma(i - 1) };
     half_tr(b.mul(m))
 }
-fn sval(ctx: &Ctx, l: [f64; 3]) -> f64 {
+pub fn sval(ctx: &Ctx, l: [f64; 3]) -> f64 {
     vs_of(walk_matrix(&ctx.list, [0.5 * l[0], 0.5 * l[1], 0.5 * l[2]])).1
 }
-fn st5(fp2: C, fp1: C, fm1: C, fm2: C, h: f64) -> C {
+pub fn st5(fp2: C, fp1: C, fm1: C, fm2: C, h: f64) -> C {
     // fourth-order central difference: (-f(2h) + 8 f(h) - 8 f(-h) + f(-2h)) / 12h
     (fm2 - fp2 + (fp1 - fm1).scale(8.0)).scale(1.0 / (12.0 * h))
 }
@@ -261,7 +273,7 @@ fn st5(fp2: C, fp1: C, fm1: C, fm2: C, h: f64) -> C {
 /// identities, so Z > 1 is as valid as Z < 1 and the stencil is symmetric); its nearest singularity in x = -ln Z is at distance rho_res = min(t, 2 pi - t), t = N w_B + Omega_electron,
 /// `N = frame_blocks(list).len()` (P: 3; the plant `steps_n3` leaves the 3 in place). h_Z = 0.01 rho_res: the truncation error of the 5-point rule is (h/rho_res)^4/30 ~ 3e-10
 /// relative, roundoff ~ 1e-16 / 0.01 relative. p_j: the electron cone has radius |v(k)| = vn; h_p = 0.01 min(vn, rho_res). `fac` scales both steps (self-check).
-fn steps(ctx: &Ctx, l: [f64; 3], fac: f64) -> (f64, f64) {
+pub fn steps(ctx: &Ctx, l: [f64; 3], fac: f64) -> (f64, f64) {
     let nn = if ctx.pl.steps_n3 { 3.0 } else { ctx.n as f64 };
     let wb = nn * photon_w_band(&ctx.list, l);
     let m = walk_matrix(&ctx.list, [-l[0], -l[1], -l[2]]);
@@ -276,7 +288,7 @@ fn steps(ctx: &Ctx, l: [f64; 3], fac: f64) -> (f64, f64) {
 
 /// (A part, [B_j]) with g_j = A + B_j: A = Re (1/2) tr d_Z Sigma at Z = 1 (p = 0), B_j = Re[(i/J) d_{p_j} c_j] = -Im(d_{p_j} c_j)/J (v_j = J p_j exactly at the node;
 /// P: J = 3). The plants `vj3` and `div3` leave the 3 in place (the same number at P; they differ only in where the stake names the 3).
-fn derivative(ctx: &Ctx, l: [f64; 3], fac: f64) -> (f64, [f64; 3]) {
+pub fn derivative(ctx: &Ctx, l: [f64; 3], fac: f64) -> (f64, [f64; 3]) {
     let (hz, hp) = steps(ctx, l, fac);
     let bdiv = if ctx.pl.vj3 || ctx.pl.div3 { 3.0 } else { ctx.j };
     let fz = |z: f64| half_tr(sig(ctx, z, [0.0; 3], l));
@@ -293,16 +305,16 @@ fn derivative(ctx: &Ctx, l: [f64; 3], fac: f64) -> (f64, [f64; 3]) {
     }
     (dz.re, b)
 }
-fn g_all(ctx: &Ctx, l: [f64; 3]) -> [f64; 3] {
+pub fn g_all(ctx: &Ctx, l: [f64; 3]) -> [f64; 3] {
     let (a, b) = derivative(ctx, l, 1.0);
     [a + b[0], a + b[1], a + b[2]]
 }
 /// one-sided check of the Z derivative from Z <= 1 only (backward 5-point stencil)
-fn dz_backward(ctx: &Ctx, l: [f64; 3], h: f64) -> f64 {
+pub fn dz_backward(ctx: &Ctx, l: [f64; 3], h: f64) -> f64 {
     let f = |k: f64| half_tr(sig(ctx, 1.0 - k * h, [0.0; 3], l));
     ((f(0.0).scale(25.0) - f(1.0).scale(48.0) + f(2.0).scale(36.0) - f(3.0).scale(16.0) + f(4.0).scale(3.0)).scale(1.0 / (12.0 * h))).re
 }
-fn selfcheck(ctx: &Ctx) {
+pub fn selfcheck(ctx: &Ctx) {
     let mut g = Lcg(0x5e1f);
     println!("self-check of the derivatives at 10 points of the cube [-0.55, 0.55]^3 (steps h and h/2; backward one-sided Z derivative); G-D (`gates`) samples the beat's own F:");
     for _ in 0..10 {
@@ -319,7 +331,7 @@ fn selfcheck(ctx: &Ctx) {
 
 // ---------------------------------------------------------------- the region and the partition of unity
 
-fn centres(j: f64) -> Vec<[f64; 3]> {
+pub fn centres(j: f64) -> Vec<[f64; 3]> {
     let mut v = Vec::new();
     for a in 0..3 {
         for s in [1.0, -1.0] {
@@ -330,10 +342,10 @@ fn centres(j: f64) -> Vec<[f64; 3]> {
     }
     v
 }
-fn hfun(t: f64) -> f64 {
+pub fn hfun(t: f64) -> f64 {
     if t > 0.0 { (-1.0 / t).exp() } else { 0.0 }
 }
-fn chi(d: f64, rho1: f64, rho_c: f64) -> f64 {
+pub fn chi(d: f64, rho1: f64, rho_c: f64) -> f64 {
     let x = (d - rho1) / (rho_c - rho1);
     if x <= 0.0 {
         1.0
@@ -344,11 +356,11 @@ fn chi(d: f64, rho1: f64, rho_c: f64) -> f64 {
         1.0 - a / (a + b)
     }
 }
-fn chi_tot(cs: &[[f64; 3]], l: [f64; 3], rho1: f64, rho_c: f64) -> f64 {
+pub fn chi_tot(cs: &[[f64; 3]], l: [f64; 3], rho1: f64, rho_c: f64) -> f64 {
     cs.iter().map(|c| chi(((l[0] - c[0]).powi(2) + (l[1] - c[1]).powi(2) + (l[2] - c[2]).powi(2)).sqrt(), rho1, rho_c)).sum()
 }
 /// first zero of s on the ray r n from `r_in` (R_IN is assumed inside; G-F checks it); NaN if the scan (`scan_steps` steps of 0.01 from R_IN) finds none
-fn fold_radius(ctx: &Ctx, n: [f64; 3]) -> f64 {
+pub fn fold_radius(ctx: &Ctx, n: [f64; 3]) -> f64 {
     let sv = |r: f64| sval(ctx, [r * n[0], r * n[1], r * n[2]]);
     let (mut lo, mut hi) = (ctx.r_in, ctx.r_in);
     let mut found = false;
@@ -373,7 +385,7 @@ fn fold_radius(ctx: &Ctx, n: [f64; 3]) -> f64 {
     0.5 * (lo + hi)
 }
 /// first zero of s on the ray from the origin (scan 0.01 up to the cap 2 pi, bisection to 1e-14): the ray scan that fixes `R_IN`
-fn first_zero(ctx: &Ctx, n: [f64; 3]) -> f64 {
+pub fn first_zero(ctx: &Ctx, n: [f64; 3]) -> f64 {
     let sv = |r: f64| sval(ctx, [r * n[0], r * n[1], r * n[2]]);
     let (mut lo, mut hi) = (0.0f64, 0.0f64);
     let mut found = false;
@@ -398,7 +410,7 @@ fn first_zero(ctx: &Ctx, n: [f64; 3]) -> f64 {
     0.5 * (lo + hi)
 }
 /// minimum and maximum first-fold radius over the probe rays and 6000 Fibonacci rays, and the number of rays with no zero below 2 pi
-fn first_fold_range(ctx: &Ctx) -> (f64, f64, usize) {
+pub fn first_fold_range(ctx: &Ctx) -> (f64, f64, usize) {
     let mut dirs = probe_dirs();
     dirs.extend(fib_dirs(6000));
     let (mut lo, mut hi, mut bad) = (f64::INFINITY, 0.0f64, 0usize);
@@ -413,7 +425,7 @@ fn first_fold_range(ctx: &Ctx) -> (f64, f64, usize) {
     }
     (lo, hi, bad)
 }
-fn fold_along(ctx: &Ctx, c: [f64; 3], w: [f64; 3], rmax: f64) -> f64 {
+pub fn fold_along(ctx: &Ctx, c: [f64; 3], w: [f64; 3], rmax: f64) -> f64 {
     let sv = |r: f64| sval(ctx, [c[0] + r * w[0], c[1] + r * w[1], c[2] + r * w[2]]);
     if sv(rmax) > 0.0 {
         return rmax;
@@ -429,7 +441,7 @@ fn fold_along(ctx: &Ctx, c: [f64; 3], w: [f64; 3], rmax: f64) -> f64 {
     0.5 * (lo + hi)
 }
 /// indicator of F for gate A: inside `r_in` yes, beyond `rcut` no (the measured maximum fold radius, or the plant's 1.12), else bisection
-fn in_f(ctx: &Ctx, l: [f64; 3], rcut: f64) -> bool {
+pub fn in_f(ctx: &Ctx, l: [f64; 3], rcut: f64) -> bool {
     let r = (l[0] * l[0] + l[1] * l[1] + l[2] * l[2]).sqrt();
     if r < ctx.r_in {
         return true;
@@ -443,16 +455,16 @@ fn in_f(ctx: &Ctx, l: [f64; 3], rcut: f64) -> bool {
 
 // ---------------------------------------------------------------- the point set
 
-struct Lv {
-    nth: usize,
-    panel: f64,
-    ng: usize,
-    nw: usize,
-    npr: usize,
-    npx: usize,
-    npphi: usize,
+pub struct Lv {
+    pub nth: usize,
+    pub panel: f64,
+    pub ng: usize,
+    pub nw: usize,
+    pub npr: usize,
+    pub npx: usize,
+    pub npphi: usize,
 }
-fn level(k: usize) -> Lv {
+pub fn level(k: usize) -> Lv {
     match k {
         1 => Lv { nth: 12, panel: 1.0, ng: 8, nw: 6, npr: 6, npx: 8, npphi: 16 },
         2 => Lv { nth: 18, panel: 0.5, ng: 8, nw: 8, npr: 8, npx: 12, npphi: 24 },
@@ -460,7 +472,7 @@ fn level(k: usize) -> Lv {
         _ => Lv { nth: 34, panel: 0.25, ng: 8, nw: 10, npr: 10, npx: 16, npphi: 32 },
     }
 }
-fn sphere_rule(nth: usize) -> Vec<([f64; 3], f64)> {
+pub fn sphere_rule(nth: usize) -> Vec<([f64; 3], f64)> {
     let (x, w) = gauss_legendre(nth);
     let nph = 2 * nth;
     let mut v = Vec::new();
@@ -474,7 +486,7 @@ fn sphere_rule(nth: usize) -> Vec<([f64; 3], f64)> {
     v
 }
 /// Dyadic panel edges on [0, 1] graded toward 0: 0, 2^-m, ..., 1/2, 1.
-fn dyadic(m: usize) -> Vec<f64> {
+pub fn dyadic(m: usize) -> Vec<f64> {
     let mut e = vec![0.0];
     for i in (0..=m).rev() {
         e.push(0.5f64.powi(i as i32));
@@ -483,13 +495,13 @@ fn dyadic(m: usize) -> Vec<f64> {
 }
 
 /// The direction rule of `gen_points` (moved out of it verbatim): the 18 pyramid grids `(n, solid-angle weight)`, the dyadic edges, the panel rule.
-struct Rule {
+pub struct Rule {
     dirs: Vec<([f64; 3], f64)>,
     ed: Vec<f64>,
     xg: Vec<f64>,
     wg: Vec<f64>,
 }
-fn dir_rule(lv: &Lv) -> Rule {
+pub fn dir_rule(lv: &Lv) -> Rule {
     let (m, ng) = match lv.nth {
         12 => (6usize, 4usize),
         18 => (9, 5),
@@ -534,7 +546,7 @@ fn dir_rule(lv: &Lv) -> Rule {
 /// `v = 0` on both sides (so toward the six axis directions, where the boundary points sit); the rule is invariant under the cube's group,
 /// so every l = 2 harmonic sums to zero on a shell. Radius: `r < R_IN` on log panels common to all directions (the quadrupole cancels
 /// shell by shell); `R_IN < r < R(n)` on panels dyadic toward the fold (these points carry `tag` 2). Gauss-Legendre on every panel.
-fn gen_points(ctx: &Ctx, lv: &Lv) -> Vec<Pt> {
+pub fn gen_points(ctx: &Ctx, lv: &Lv) -> Vec<Pt> {
     let Rule { dirs, ed, xg, wg } = dir_rule(lv);
     // inner radial rule in u = ln r
     let (u0, u1) = (RMIN.ln(), ctx.r_in.ln());
@@ -578,7 +590,7 @@ fn gen_points(ctx: &Ctx, lv: &Lv) -> Vec<Pt> {
 }
 
 #[allow(dead_code)]
-fn gen_points_patches(ctx: &Ctx, lv: &Lv) -> Vec<Pt> {
+pub fn gen_points_patches(ctx: &Ctx, lv: &Lv) -> Vec<Pt> {
     let cs = centres(ctx.j);
     let (rho1, rho_c) = patch_radii(ctx.j);
     let mut pts: Vec<Pt> = Vec::new();
@@ -675,13 +687,13 @@ fn gen_points_patches(ctx: &Ctx, lv: &Lv) -> Vec<Pt> {
     pts
 }
 
-fn par_sum(pts: &[Pt], f: &(dyn Fn([f64; 3]) -> [f64; 8] + Sync)) -> ([f64; 8], [f64; 8]) {
+pub fn par_sum(pts: &[Pt], f: &(dyn Fn([f64; 3]) -> [f64; 8] + Sync)) -> ([f64; 8], [f64; 8], [f64; 8]) {
     let chunk = ((pts.len() + nthreads() - 1) / nthreads()).max(1);
-    let mut res = vec![([0.0f64; 8], [0.0f64; 8]); pts.len().div_ceil(chunk)];
+    let mut res = vec![([0.0f64; 8], [0.0f64; 8], [0.0f64; 8]); pts.len().div_ceil(chunk)];
     std::thread::scope(|s| {
         for (ch, out) in pts.chunks(chunk).zip(res.iter_mut()) {
             s.spawn(move || {
-                let (mut tot, mut inn) = ([0.0f64; 8], [0.0f64; 8]);
+                let (mut tot, mut inn, mut shell) = ([0.0f64; 8], [0.0f64; 8], [0.0f64; 8]);
                 for p in ch {
                     let v = f(p.l);
                     for k in 0..8 {
@@ -689,23 +701,27 @@ fn par_sum(pts: &[Pt], f: &(dyn Fn([f64; 3]) -> [f64; 8] + Sync)) -> ([f64; 8], 
                         if p.tag == 1 {
                             inn[k] += p.w * v[k];
                         }
+                        if p.tag == 2 {
+                            shell[k] += p.w * v[k];
+                        }
                     }
                 }
-                *out = (tot, inn);
+                *out = (tot, inn, shell);
             });
         }
     });
-    let (mut tot, mut inn) = ([0.0f64; 8], [0.0f64; 8]);
-    for (t, i) in res {
+    let (mut tot, mut inn, mut shell) = ([0.0f64; 8], [0.0f64; 8], [0.0f64; 8]);
+    for (t, i, o) in res {
         for k in 0..8 {
             tot[k] += t[k];
             inn[k] += i[k];
+            shell[k] += o[k];
         }
     }
-    (tot, inn)
+    (tot, inn, shell)
 }
 /// As `par_sum` but the integrand sees the point's tag, and only the total is returned (the surface-peak tests need the wedge points alone).
-fn par_sum2(pts: &[Pt], f: &(dyn Fn([f64; 3], u8) -> [f64; 8] + Sync)) -> [f64; 8] {
+pub fn par_sum2(pts: &[Pt], f: &(dyn Fn([f64; 3], u8) -> [f64; 8] + Sync)) -> [f64; 8] {
     let chunk = ((pts.len() + nthreads() - 1) / nthreads()).max(1);
     let mut res = vec![[0.0f64; 8]; pts.len().div_ceil(chunk)];
     std::thread::scope(|s| {
@@ -734,29 +750,29 @@ fn par_sum2(pts: &[Pt], f: &(dyn Fn([f64; 3], u8) -> [f64; 8] + Sync)) -> [f64; 
 // ---------------------------------------------------------------- the readings (BEAT_SURVEY2_STAKE.md, "The readings")
 
 /// P's contact constant: `X = -[(2 pi)^-3 PV + c0]`, `c0 = 1/(24 pi^2) = (2/3)/(16 pi^2)`. Kept at P's value at every beat (not tested elsewhere).
-fn c0_p() -> f64 {
+pub fn c0_p() -> f64 {
     1.0 / (24.0 * PI * PI)
 }
-fn x_of_pv(pv: f64) -> f64 {
+pub fn x_of_pv(pv: f64) -> f64 {
     -(pv / (2.0 * PI).powi(3) + c0_p())
 }
-fn pv_of_x(x: f64) -> f64 {
+pub fn pv_of_x(x: f64) -> f64 {
     -(2.0 * PI).powi(3) * (x + c0_p())
 }
 
-const RL: [&str; 5] = ["A", "B", "B'", "I", "C"];
+pub const RL: [&str; 5] = ["A", "B", "B'", "I", "C"];
 
 /// `m` sub-steps per frame, `f` frames, the readings defined at the beat, `ln rho` of the cone ratio for C (None: C undefined).
 #[derive(Clone, Debug)]
-struct BeatP {
-    m: usize,
-    f: usize,
-    avail: [bool; 5],
-    rho_ln: Option<f64>,
+pub struct BeatP {
+    pub m: usize,
+    pub f: usize,
+    pub avail: [bool; 5],
+    pub rho_ln: Option<f64>,
 }
 /// The stake's readings tables, by beat. `None`: no reading is predicted (b2, control, unknown names). PPrev and S carry A, B, B' only (the
 /// stake's tier table gives their `gap_min` as `A = B` against `B'`); I and C are n/a there.
-fn beat_params(name: &str) -> Option<BeatP> {
+pub fn beat_params(name: &str) -> Option<BeatP> {
     let all = [true; 5];
     let abb = [true, true, true, false, false];
     match name {
@@ -775,7 +791,7 @@ fn beat_params(name: &str) -> Option<BeatP> {
 
 /// A class of equal predicted value: its readings and `K ln f` (the count term; `PV = -(pi/2) K ln f`, `X = (K ln f - 2/3)/(16 pi^2)`).
 #[derive(Clone, Debug)]
-struct Class {
+pub struct Class {
     labels: Vec<&'static str>,
     kln: f64,
 }
@@ -789,7 +805,7 @@ impl Class {
 }
 /// The readings function: A `K = 2^m/f^2`, B `2^5/f^2`, B' `2^(f+2)/f^2`, I P's value (`2^5/9 ln 3`), C `2^5/f^2` with `ln rho` for `ln f`; classes are
 /// readings equal to `1e-9` in `X`, sorted by value. `table_frames` is the plant: frames where sub-steps belong in A.
-fn classes_of(bp: &BeatP, table_frames: bool) -> Vec<Class> {
+pub fn classes_of(bp: &BeatP, table_frames: bool) -> Vec<Class> {
     let f = bp.f as f64;
     let m = if table_frames { bp.f } else { bp.m };
     let lnf = f.ln();
@@ -826,11 +842,11 @@ fn classes_of(bp: &BeatP, table_frames: bool) -> Vec<Class> {
     }
     out
 }
-fn classes_for(name: &str) -> Vec<Class> {
+pub fn classes_for(name: &str) -> Vec<Class> {
     beat_params(name).map(|b| classes_of(&b, false)).unwrap_or_default()
 }
 /// The stake's printed table (predicted `X`, seven digits), by beat, ascending.
-fn expected_classes(name: &str) -> Vec<(Vec<&'static str>, f64)> {
+pub fn expected_classes(name: &str) -> Vec<(Vec<&'static str>, f64)> {
     let abbic = vec!["A", "B", "B'", "I", "C"];
     match name {
         "P" | "Pmirror" => vec![(abbic, 0.0205144)],
@@ -846,20 +862,20 @@ fn expected_classes(name: &str) -> Vec<(Vec<&'static str>, f64)> {
     }
 }
 /// smallest gap between two predicted classes of the beat, in `X`
-fn gap_min_x(name: &str) -> f64 {
+pub fn gap_min_x(name: &str) -> f64 {
     let c = classes_for(name);
     c.windows(2).map(|w| w[1].x() - w[0].x()).fold(f64::INFINITY, f64::min)
 }
-const FINE_WINDOW_X: f64 = 2.0 * 4.4e-5;
+pub const FINE_WINDOW_X: f64 = 2.0 * 4.4e-5;
 /// the beat's window half-width in `X` at its assigned tier: fine `2 x 4.4e-5`, coarse `gap_min/8`
-fn x_window(name: &str) -> f64 {
+pub fn x_window(name: &str) -> f64 {
     match tier_of(name) {
         Tier::Fine => FINE_WINDOW_X,
         Tier::Coarse => gap_min_x(name) / 8.0,
     }
 }
 /// the other tier's window, for the report of an O result
-fn x_window_other(name: &str) -> f64 {
+pub fn x_window_other(name: &str) -> f64 {
     match tier_of(name) {
         Tier::Fine => {
             let g = gap_min_x(name);
@@ -870,7 +886,7 @@ fn x_window_other(name: &str) -> f64 {
 }
 
 /// Banked P (S1, `X_0, X_1, X_2` per level)
-const BANKED_P: [(usize, [f64; 3]); 3] = [
+pub const BANKED_P: [(usize, [f64; 3]); 3] = [
     (2, [0.0204695950, 0.0204696000, 0.0204695958]),
     (3, [0.0205132497, 0.0205132448, 0.0205132440]),
     (4, [0.0205137979, 0.0205137930, 0.0205137922]),
@@ -878,10 +894,24 @@ const BANKED_P: [(usize, [f64; 3]); 3] = [
 
 // ---------------------------------------------------------------- modes
 
-fn run(ctx: &Ctx, lev: usize) -> [f64; 3] {
+/// Everything one band integral gives (no printing): the PV integrals, `X_j` with P's `c0`, the inner-ball and fold-shell parts of `PV`
+/// (`PV_in`: points with `r < R_IN`, tags 0 and 1; `PV_out`: the fold shell, tag 2), the volume of F, the quadrupole integrals, the dropped-core estimate.
+#[derive(Clone, Debug)]
+pub struct RunOut {
+    pub pv: [f64; 3],
+    pub x: [f64; 3],
+    pub pv_in: [f64; 3],
+    pub pv_out: [f64; 3],
+    pub vol: f64,
+    pub quad: [f64; 3],
+    pub core: [f64; 3],
+    pub npts: usize,
+    pub secs: f64,
+}
+
+pub fn run_core(ctx: &Ctx, lev: usize) -> RunOut {
     let t0 = std::time::Instant::now();
     let lv = level(lev);
-    println!("beat {}: N = {}, J = {}, R_IN = {}, tier {:?}, covariant {}, plant {:?}", ctx.name, ctx.n, ctx.j, ctx.r_in, ctx.tier, ctx.covariant, ctx.pl);
     let pts = gen_points(ctx, &lv);
     let f = |l: [f64; 3]| -> [f64; 8] {
         let g = g_all(ctx, l);
@@ -891,17 +921,35 @@ fn run(ctx: &Ctx, lev: usize) -> [f64; 3] {
         let q = |j: usize| 0.25 * (r2 - 3.0 * l[j] * l[j]) / r5;
         [g[0], g[1], g[2], 1.0, q(0), q(1), q(2), 0.0]
     };
-    let (tot, inn) = par_sum(&pts, &f);
+    let (tot, inn, shell) = par_sum(&pts, &f);
     let c0 = 1.0 / (24.0 * PI * PI);
     let mut x = [0.0; 3];
-    println!("level {lev}: {} points, {:.0} s", pts.len(), t0.elapsed().as_secs_f64());
+    let mut pv = [0.0; 3];
+    let mut pv_in = [0.0; 3];
+    let mut pv_out = [0.0; 3];
+    let mut core = [0.0; 3];
     for j in 0..3 {
         x[j] = -(tot[j] / (2.0 * PI).powi(3) + c0);
+        pv[j] = tot[j];
+        pv_out[j] = shell[j];
+        pv_in[j] = tot[j] - shell[j];
+        core[j] = inn[j] / 6.39;
+    }
+    RunOut { pv, x, pv_in, pv_out, vol: tot[3], quad: [tot[4], tot[5], tot[6]], core, npts: pts.len(), secs: t0.elapsed().as_secs_f64() }
+}
+
+pub fn run(ctx: &Ctx, lev: usize) -> [f64; 3] {
+    println!("beat {}: N = {}, J = {}, R_IN = {}, tier {:?}, covariant {}, plant {:?}", ctx.name, ctx.n, ctx.j, ctx.r_in, ctx.tier, ctx.covariant, ctx.pl);
+    let r = run_core(ctx, lev);
+    let (tot, x) = (r.pv, r.x);
+    println!("level {lev}: {} points, {:.0} s", r.npts, r.secs);
+    for j in 0..3 {
         println!("  j={j}: PV integral {:+.10}   X_j = {:+.10}   (in units 1/(16 pi^2): X_j {:+.8})", tot[j], x[j], x[j] * 16.0 * PI * PI);
     }
     println!("  X (P's c0) = {:+.10} {:+.10} {:+.10}: at a beat other than P this is PV rescaled; the contact constant -2/3 is carried from P and not tested here", x[0], x[1], x[2]);
-    println!("  volume of F {:.8}   quadrupole integral over F (expect 0 to rounding; at b2 the N = J form is wrong, so a failure there is the plant) {:+.3e} {:+.3e} {:+.3e}", tot[3], tot[4], tot[5], tot[6]);
-    println!("  dropped core estimate (shell [{:.1e}, 8e-6] / 6.39): {:+.2e} {:+.2e} {:+.2e} in the PV integral", RMIN, inn[0] / 6.39, inn[1] / 6.39, inn[2] / 6.39);
+    println!("  volume of F {:.8}   quadrupole integral over F (expect 0 to rounding; at b2 the N = J form is wrong, so a failure there is the plant) {:+.3e} {:+.3e} {:+.3e}", r.vol, r.quad[0], r.quad[1], r.quad[2]);
+    println!("  dropped core estimate (shell [{:.1e}, 8e-6] / 6.39): {:+.2e} {:+.2e} {:+.2e} in the PV integral", RMIN, r.core[0], r.core[1], r.core[2]);
+    println!("  PV_in (r < R_IN) {:+.10} {:+.10} {:+.10}   PV_out (fold shell) {:+.10} {:+.10} {:+.10}", r.pv_in[0], r.pv_in[1], r.pv_in[2], r.pv_out[0], r.pv_out[1], r.pv_out[2]);
     // E2: the three axes alike
     let spread = x.iter().cloned().fold(f64::NEG_INFINITY, f64::max) - x.iter().cloned().fold(f64::INFINITY, f64::min);
     let win = x_window(&ctx.name);
@@ -923,7 +971,7 @@ fn run(ctx: &Ctx, lev: usize) -> [f64; 3] {
 
 /// Pre-run consistency check of route R (not a staked reading): `delta_j(mu) = A - B_j` over F at a finite regulator by the stake's own
 /// definitions (Z = e^{-N mu}; Z_B = e^{-1.8 mu}, p = +-0.8 mu e_j, v_j from the walk matrix), on the same point set. Z_B and p keep P's numbers.
-fn ladder(ctx: &Ctx, mu: f64, lev: usize) {
+pub fn ladder(ctx: &Ctx, mu: f64, lev: usize) {
     let t0 = std::time::Instant::now();
     let pts = gen_points(ctx, &level(lev));
     let za = (-(ctx.n as f64) * mu).exp();
@@ -947,14 +995,14 @@ fn ladder(ctx: &Ctx, mu: f64, lev: usize) {
         }
         o
     };
-    let (tot, _) = par_sum(&pts, &f);
+    let (tot, _, _) = par_sum(&pts, &f);
     let n = 1.0 / (2.0 * PI).powi(3);
     println!("ladder mu={mu} level {lev}: {} points, {:.0} s  A={:.10}  B=({:.10}, {:.10}, {:.10})  delta=({:.8}, {:.8}, {:.8})",
         pts.len(), t0.elapsed().as_secs_f64(), tot[3] * n, tot[0] * n, tot[1] * n, tot[2] * n, (tot[3] - tot[0]) * n, (tot[3] - tot[1]) * n, (tot[3] - tot[2]) * n);
 }
 
 /// The 20 fixed `(k, q)` of G-V (the stake's `gv_points.txt`): `(min over points of max_a |V_a,d - V_a,P|, max at q = 1e-6, number of points)`.
-fn gv_check(list: &[Sub]) -> (f64, f64, usize) {
+pub fn gv_check(list: &[Sub]) -> (f64, f64, usize) {
     let p = beat_list();
     let txt = include_str!("../../../../conformance/unify/beat_survey2/gv_points.txt");
     let (mut vmin, mut vsoft, mut npt) = (f64::INFINITY, 0.0f64, 0usize);
@@ -977,7 +1025,7 @@ fn gv_check(list: &[Sub]) -> (f64, f64, usize) {
 
 /// BEAT-SURVEY-2 gates for a d-family list, printed before anything is integrated: G-U (the walk is P's), G-V (the vertex is not P's),
 /// G-screw (the general screw residual), G-Ward. Fixed seed; a failure stops the run. (Part 1; `gates` prints the same as GATE lines.)
-fn survey_gates(list: &[Sub]) {
+pub fn survey_gates(list: &[Sub]) {
     let p = beat_list();
     let mut g = Lcg(0xbea7);
     let (mut du, mut ds, mut dw) = (0.0f64, 0.0f64, 0.0f64);
@@ -1008,11 +1056,11 @@ fn survey_gates(list: &[Sub]) {
 //
 // Every gate prints one line `GATE <tag> <PASS|FAIL|NA|SKIP|INFO> <detail>`; `table` reads those lines from `<name>_gates.txt`.
 
-struct Gates {
-    rows: Vec<(String, String)>,
-    only: Option<Vec<String>>,
+pub struct Gates {
+    pub rows: Vec<(String, String)>,
+    pub only: Option<Vec<String>>,
     /// set by G-F when the fold search returned NaN or `s <= 0` on the sphere `r = R_IN`: the point set cannot be built, so G-test and G-sing are skipped
-    geom_bad: bool,
+    pub geom_bad: bool,
 }
 impl Gates {
     fn want(&self, tag: &str) -> bool {
@@ -1031,16 +1079,16 @@ impl Gates {
 }
 
 /// The run order of the stake (run order 1 and 3): instrument gates first, then the beat gates, then C3 and E1. E2 is printed by `run`.
-const ORDER: [&str; 13] = ["G-L", "G-D", "G-N", "G-Ward", "G-table", "G-U", "G-V", "G-screw", "G-F", "C3", "G-test", "G-sing", "E1"];
+pub const ORDER: [&str; 13] = ["G-L", "G-D", "G-N", "G-Ward", "G-table", "G-U", "G-V", "G-screw", "G-F", "C3", "G-test", "G-sing", "E1"];
 
-fn is_d(name: &str) -> bool {
+pub fn is_d(name: &str) -> bool {
     matches!(name, "d6" | "d7" | "d9")
 }
 
 /// G-L: at 20 points `r` in [1e-5, 1e-4] over the sphere, the exact `g_j` against the local form `N [3 N^2 - J^2 - 3 (N^2 + J^2) n_j^2] / (8 J^3 r^3)` within 1e-3
 /// (relative to the largest `|local form|` over the three `j` at the point, so a zero of one component cannot divide by zero); the residual at `r = 1e-3`
 /// is 5 to 20 times its value at `1e-4` (maximum over the same 20 directions).
-fn gate_l(ctx: &Ctx, g: &mut Gates) {
+pub fn gate_l(ctx: &Ctx, g: &mut Gates) {
     let (nn, jj) = (ctx.n as f64, ctx.j);
     let local = |n: [f64; 3], r: f64| -> [f64; 3] {
         let d = 8.0 * jj * jj * jj * r * r * r;
@@ -1069,7 +1117,7 @@ fn gate_l(ctx: &Ctx, g: &mut Gates) {
 
 /// G-D: at 10 points inside F (directions over the sphere, radius between 0.3 and 0.9 of `r_f(n)`): `relA(h, h/2)` and `relA(central, one-sided)` at most 1e-6,
 /// `|B_j(h) - B_j(h/2)|` at most 5e-5 absolute for each `j`.
-fn gate_d(ctx: &Ctx, g: &mut Gates) {
+pub fn gate_d(ctx: &Ctx, g: &mut Gates) {
     let mut rng = Lcg(0xd1ff);
     let (mut w1, mut w2, mut wb) = (0.0f64, 0.0f64, 0.0f64);
     let mut nan = 0;
@@ -1100,7 +1148,7 @@ fn gate_d(ctx: &Ctx, g: &mut Gates) {
 }
 
 /// The pointwise `(hz, hp)` computed independently of `steps`: `N w_B = 2 asin sqrt(1 - s^2)` straight from `s` (no `photon_w_band`, no `N`), `t = N w_B + Omega`.
-fn steps_independent(ctx: &Ctx, l: [f64; 3]) -> (f64, f64) {
+pub fn steps_independent(ctx: &Ctx, l: [f64; 3]) -> (f64, f64) {
     let s = vs_of(walk_matrix(&ctx.list, [0.5 * l[0], 0.5 * l[1], 0.5 * l[2]])).1;
     let tw = 2.0 * (1.0 - s * s).max(0.0).sqrt().min(1.0).asin();
     let m = walk_matrix(&ctx.list, [-l[0], -l[1], -l[2]]);
@@ -1112,7 +1160,7 @@ fn steps_independent(ctx: &Ctx, l: [f64; 3]) -> (f64, f64) {
 }
 /// G-N: at 100 points of F, 50 interior and 50 at radial fractions `1 - 1e-2` and `1 - 1e-3` of `r_f` within 0.3 rad of the six axes, `steps()` equals the independent
 /// pointwise computation to 1e-12 relative.
-fn gate_n(ctx: &Ctx, g: &mut Gates) {
+pub fn gate_n(ctx: &Ctx, g: &mut Gates) {
     let mut rng = Lcg(0x6e01);
     let mut pts: Vec<[f64; 3]> = Vec::new();
     let mut nan = 0;
@@ -1145,7 +1193,7 @@ fn gate_n(ctx: &Ctx, g: &mut Gates) {
     g.ok("G-N", nan == 0 && worst <= 1e-12, format!("{} points, N = {}: max relative difference of (hz, hp) from the independent rho_res = min(t, 2 pi - t), t = N w_B + Omega: {worst:.2e} (bar 1e-12); NaN rays {nan}", pts.len(), ctx.n));
 }
 
-fn gate_ward(ctx: &Ctx, g: &mut Gates) {
+pub fn gate_ward(ctx: &Ctx, g: &mut Gates) {
     let mut rng = Lcg(0xbea7);
     let mut dw = 0.0f64;
     for _ in 0..1000 {
@@ -1158,7 +1206,7 @@ fn gate_ward(ctx: &Ctx, g: &mut Gates) {
 
 /// G-table: the bookkeeping reproduces the P row (every reading `0.0205144` to 1e-6) and the beat's class table of the stake (to 1e-7 in `X`, labels equal).
 /// `m` and `f` are the table's (`f` is checked against the list's block count); the plant `table_frames` forms A from the frame count.
-fn gate_table(ctx: &Ctx, g: &mut Gates) {
+pub fn gate_table(ctx: &Ctx, g: &mut Gates) {
     let prow = classes_of(&beat_params("P").unwrap(), ctx.pl.table_frames);
     let p_ok = prow.len() == 1 && prow[0].labels.len() == 5 && (prow[0].x() - 0.0205144).abs() < 1e-6;
     let mut detail = format!("P row: {} class(es), X = {:?}", prow.len(), prow.iter().map(|c| format!("{:.7}", c.x())).collect::<Vec<_>>());
@@ -1166,7 +1214,7 @@ fn gate_table(ctx: &Ctx, g: &mut Gates) {
     match beat_params(&ctx.name) {
         None => detail += &format!("; beat {} has no predicted classes", ctx.name),
         Some(bp) => {
-            let fl = frame_blocks(&ctx.list).len();
+            let fl = frame_count(&ctx.list);
             let cl = classes_of(&bp, ctx.pl.table_frames);
             let ex = expected_classes(&ctx.name);
             let same = cl.len() == ex.len() && cl.iter().zip(ex.iter()).all(|(c, e)| c.labels == e.0 && (c.x() - e.1).abs() < 1e-7);
@@ -1177,7 +1225,7 @@ fn gate_table(ctx: &Ctx, g: &mut Gates) {
     g.ok("G-table", ok, detail);
 }
 
-fn gate_u(ctx: &Ctx, g: &mut Gates) {
+pub fn gate_u(ctx: &Ctx, g: &mut Gates) {
     if !is_d(&ctx.name) {
         g.put("G-U", "NA", "not a d-family beat".into());
         return;
@@ -1191,7 +1239,7 @@ fn gate_u(ctx: &Ctx, g: &mut Gates) {
     }
     g.ok("G-U", du < 1e-14, format!("max |U_d - U_P| over 1000 k: {du:.2e} (bar 1e-14)"));
 }
-fn gate_v(ctx: &Ctx, g: &mut Gates) {
+pub fn gate_v(ctx: &Ctx, g: &mut Gates) {
     if !is_d(&ctx.name) {
         g.put("G-V", "NA", "not a d-family beat".into());
         return;
@@ -1201,7 +1249,7 @@ fn gate_v(ctx: &Ctx, g: &mut Gates) {
 }
 /// G-screw: the general `screw_residual_list` (first frame by label; the function takes the smaller of the two senses of `R`) over 1000 random `k`:
 /// below 1e-12 on a list marked covariant; on a list marked non-covariant its maximum must exceed 1e-3 (an expected-fail check: passing it is the fault).
-fn gate_screw(ctx: &Ctx, g: &mut Gates) {
+pub fn gate_screw(ctx: &Ctx, g: &mut Gates) {
     let mut rng = Lcg(0x5c4e);
     let mut mx = 0.0f64;
     for _ in 0..1000 {
@@ -1218,7 +1266,7 @@ fn gate_screw(ctx: &Ctx, g: &mut Gates) {
 // ---------------------------------------------------------------- geometry gates
 
 /// `(r_min, r_max, NaN rays, points with s <= 0 inside R_IN)` of the fold radius over the probe rays
-fn geom_stats(ctx: &Ctx) -> (f64, f64, usize, usize) {
+pub fn geom_stats(ctx: &Ctx) -> (f64, f64, usize, usize) {
     let (mut rmin, mut rmax, mut nan, mut bad) = (f64::INFINITY, 0.0f64, 0usize, 0usize);
     for n in probe_dirs() {
         let r = fold_radius(ctx, n);
@@ -1238,7 +1286,7 @@ fn geom_stats(ctx: &Ctx) -> (f64, f64, usize, usize) {
 }
 /// largest change of the finite-difference slope of `r_f` between consecutive steps of 1e-3 rad along six full great circles (the three coordinate planes
 /// and the three planes through the diagonals), and the number of NaN steps
-fn rf_jump(ctx: &Ctx) -> (f64, usize) {
+pub fn rf_jump(ctx: &Ctx) -> (f64, usize) {
     let s2 = 1.0 / 2.0f64.sqrt();
     let circles: [([f64; 3], [f64; 3]); 6] = [
         ([1.0, 0.0, 0.0], [0.0, 1.0, 0.0]),
@@ -1279,7 +1327,7 @@ fn rf_jump(ctx: &Ctx) -> (f64, usize) {
 /// G-F, geometry hygiene: `s > 0` at 2000 points of the sphere `r = R_IN`; no ray returns NaN; `s > 0` on `0.2, 0.5, 0.9, 0.999 R_IN`; the measured fold radii lie in
 /// `[R_IN, cut]` (`cut` infinite except in the plant `cut112`, where it is the old 1.12); `r_f` is C^1 (slope change per 1e-3 rad step at most 0.05).
 /// Also prints the sign counts of `s` on `(0, 2 pi]` along 300 rays (information).
-fn gate_f(ctx: &Ctx, g: &mut Gates) {
+pub fn gate_f(ctx: &Ctx, g: &mut Gates) {
     let (rmin, rmax, nan, bad_in) = geom_stats(ctx);
     let bad_s = fib_dirs(2000).iter().filter(|n| sval(ctx, [ctx.r_in * n[0], ctx.r_in * n[1], ctx.r_in * n[2]]) <= 0.0).count();
     let (jump, jn) = rf_jump(ctx);
@@ -1303,7 +1351,7 @@ fn gate_f(ctx: &Ctx, g: &mut Gates) {
 }
 
 /// local minima (on the 41^3 grid of `[-h, h]^3`) of `1 - s` outside `|l| < 0.1`, refined by pattern search: the soft points of `F` other than the origin
-fn soft_points(ctx: &Ctx, h: f64) -> Vec<[f64; 3]> {
+pub fn soft_points(ctx: &Ctx, h: f64) -> Vec<[f64; 3]> {
     let n = 41usize;
     let step = 2.0 * h / (n as f64 - 1.0);
     let fval = |l: [f64; 3]| {
@@ -1376,7 +1424,7 @@ fn soft_points(ctx: &Ctx, h: f64) -> Vec<[f64; 3]> {
 }
 /// C3 (first band): `s > 0` all along each ray (step 0.001) from `R_IN` to `r_f` on 600 rays; the `81^3` grid component of the origin equals the star set
 /// `{|l| < r_f(n)}`; no soft point of `F` but `l = 0`. Failing it is outcome N.
-fn gate_c3(ctx: &Ctx, g: &mut Gates) {
+pub fn gate_c3(ctx: &Ctx, g: &mut Gates) {
     let (_, rmax, nan, _) = geom_stats(ctx);
     if nan > 0 || g.geom_bad {
         g.put("C3", "SKIP", format!("the fold search found no zero on {nan} rays (see G-F)"));
@@ -1446,13 +1494,13 @@ fn gate_c3(ctx: &Ctx, g: &mut Gates) {
 // ---------------------------------------------------------------- G-test
 
 /// `D(l) = (pi - w_B(l)) + (pi - Omega(-l))`, `w_B = N` photon phases per frame: the real one-sided denominator (resonance at `D = 0`, `t = w_B + Omega = 2 pi`).
-fn d_of(ctx: &Ctx, l: [f64; 3]) -> f64 {
+pub fn d_of(ctx: &Ctx, l: [f64; 3]) -> f64 {
     let wtot = ctx.n as f64 * photon_w_band(&ctx.list, l);
     let om = omega_of(walk_matrix(&ctx.list, [-l[0], -l[1], -l[2]]));
     (PI - wtot) + (PI - om)
 }
 /// `(r_f, dev, b)` along the ray `n`: `dev = |Omega(-l_f) - pi|` at the fold point, `b = |d w_B/dr| + |d Omega/dr|` there by central differences, `h = 1e-6`.
-fn peak_data(ctx: &Ctx, n: [f64; 3]) -> (f64, f64, f64) {
+pub fn peak_data(ctx: &Ctx, n: [f64; 3]) -> (f64, f64, f64) {
     let rf = fold_radius(ctx, n);
     let wtot = |r: f64| ctx.n as f64 * photon_w_band(&ctx.list, [r * n[0], r * n[1], r * n[2]]);
     let om = |r: f64| omega_of(walk_matrix(&ctx.list, [-r * n[0], -r * n[1], -r * n[2]]));
@@ -1462,7 +1510,7 @@ fn peak_data(ctx: &Ctx, n: [f64; 3]) -> (f64, f64, f64) {
     (rf, (om(rf) - PI).abs(), dw.abs() + dom.abs())
 }
 /// `[volume, Int 1/(r^2+0.01), Int 1/|l - (pi/J) e_0|^2, wedge Int T, wedge Int T_lin, ...]` on the production point set of `lev`, and its point count
-fn quad_pass(ctx: &Ctx, lev: usize) -> ([f64; 8], usize) {
+pub fn quad_pass(ctx: &Ctx, lev: usize) -> ([f64; 8], usize) {
     let pts = gen_points(ctx, &level(lev));
     let pj = PI / ctx.j;
     let f = |l: [f64; 3], tag: u8| -> [f64; 8] {
@@ -1483,7 +1531,7 @@ fn quad_pass(ctx: &Ctx, lev: usize) -> ([f64; 8], usize) {
     (par_sum2(&pts, &f), pts.len())
 }
 /// the exact radial integral of `T_lin` summed over the level's directions: `Sum wo (1/b)[1/dev - 1/(dev + b (r_f - R_IN))]`
-fn tlin_exact(ctx: &Ctx, lv: &Lv) -> f64 {
+pub fn tlin_exact(ctx: &Ctx, lv: &Lv) -> f64 {
     let mut s = 0.0;
     for (n, wo) in dir_rule(lv).dirs {
         let (rf, dev, b) = peak_data(ctx, n);
@@ -1492,7 +1540,7 @@ fn tlin_exact(ctx: &Ctx, lv: &Lv) -> f64 {
     s
 }
 /// gate A's box: midpoint grid on `[-hw, hw]^3`, `hw = 1.05 r_max`, `n` with `h <= 0.01 r_min`, the indicator `in_f` with the shell `[R_IN, rcut]`
-fn brute(ctx: &Ctx, rmin: f64, rmax: f64) -> ([f64; 2], usize, f64) {
+pub fn brute(ctx: &Ctx, rmin: f64, rmax: f64) -> ([f64; 2], usize, f64) {
     let hw = 1.05 * rmax;
     let n = (2.0 * hw / (0.01 * rmin)).ceil() as usize;
     let h = 2.0 * hw / n as f64;
@@ -1524,7 +1572,7 @@ fn brute(ctx: &Ctx, rmin: f64, rmax: f64) -> ([f64; 2], usize, f64) {
 /// G-test: volume and `Int 1/(r^2+0.01)` between levels 3 and 4 to 1e-9 (relative); gate A (level 4 against the brute-force grid, 3e-3); the `1/d^2` peak at the
 /// boundary resonance `(pi/J) e_0` between levels 3 and 4 (5e-6 fine, 1e-3 coarse); the surface-peak tests on the wedge `T` and `T_lin` between levels 3 and 4
 /// (fine: `max(5e-6, 2 x P's observed change)` and, on P itself, at most 2e-5; coarse: 1e-3). Prints the radial rule against the exact `T_lin` integral.
-fn gate_test(ctx: &Ctx, g: &mut Gates) {
+pub fn gate_test(ctx: &Ctx, g: &mut Gates) {
     let (rmin, rmax, nan, _) = geom_stats(ctx);
     if nan > 0 || g.geom_bad {
         g.put("G-test", "SKIP", format!("the fold search found no zero on {nan} rays (see G-F)"));
@@ -1557,7 +1605,7 @@ fn gate_test(ctx: &Ctx, g: &mut Gates) {
 // ---------------------------------------------------------------- G-sing
 
 /// `|Omega(-l_f) - pi|` at the fold point of the ray `n`
-fn dev_at(ctx: &Ctx, n: [f64; 3]) -> f64 {
+pub fn dev_at(ctx: &Ctx, n: [f64; 3]) -> f64 {
     let rf = fold_radius(ctx, n);
     if !rf.is_finite() {
         return f64::NAN;
@@ -1566,7 +1614,7 @@ fn dev_at(ctx: &Ctx, n: [f64; 3]) -> f64 {
 }
 /// G-sing: the zeros of `dev` on the fold found by refinement from a 6000-ray scan (local minima below 0.1, plus the six axes), the number off the six axis points
 /// (an exact resonance point off the six is G), and `s_res`, the median of `dev/dist` over the fold for `0.02 < dist < 0.3`, `dist` from the nearest boundary point `+-(pi/J) e_a`.
-fn gate_sing(ctx: &Ctx, g: &mut Gates) {
+pub fn gate_sing(ctx: &Ctx, g: &mut Gates) {
     if g.geom_bad {
         g.put("G-sing", "SKIP", "geometry invalid (see G-F)".into());
         return;
@@ -1657,7 +1705,7 @@ fn gate_sing(ctx: &Ctx, g: &mut Gates) {
 // ---------------------------------------------------------------- E1
 
 /// `D_j(r) = r^3 <g_j>` over the sphere of radius `r` (the Gauss-Legendre sphere rule, `nth = 26`, exact to harmonic 51)
-fn shell_d(ctx: &Ctx, r: f64, rule: &[([f64; 3], f64)]) -> [f64; 3] {
+pub fn shell_d(ctx: &Ctx, r: f64, rule: &[([f64; 3], f64)]) -> [f64; 3] {
     let mut s = [0.0f64; 3];
     for (n, w) in rule {
         let g = g_all(ctx, [r * n[0], r * n[1], r * n[2]]);
@@ -1669,7 +1717,12 @@ fn shell_d(ctx: &Ctx, r: f64, rule: &[([f64; 3], f64)]) -> [f64; 3] {
 }
 /// E1 (C1, shell flat): at `r = 1e-5` and `3e-5` `|D_j| <= 3e-5`, `|D_j(3e-5) - D_j(1e-5)| <= 3e-5`, and the dropped-core estimate below `1e-5`
 /// (the shell `[RMIN, 8e-6]` of the `D_j` over `6.39`). Failing it is outcome N.
-fn gate_e1(ctx: &Ctx, g: &mut Gates) {
+pub fn gate_e1(ctx: &Ctx, g: &mut Gates) {
+    let (d1, d3, core) = e1_values(ctx);
+    e1_verdict(g, d1, d3, core);
+}
+/// `(D_j(1e-5), D_j(3e-5), dropped-core estimate)` of E1 (no verdict).
+pub fn e1_values(ctx: &Ctx) -> ([f64; 3], [f64; 3], [f64; 3]) {
     let rule = sphere_rule(26);
     let d1 = shell_d(ctx, 1e-5, &rule);
     let d3 = shell_d(ctx, 3e-5, &rule);
@@ -1683,6 +1736,17 @@ fn gate_e1(ctx: &Ctx, g: &mut Gates) {
             core[j] += 4.0 * PI * wg[q] * 0.5 * (u1 - u0) * d[j] / 6.39;
         }
     }
+    (d1, d3, core)
+}
+/// The bars of E1 on the three arrays.
+pub fn e1_ok(d1: [f64; 3], d3: [f64; 3], core: [f64; 3]) -> bool {
+    let m1 = d1.iter().fold(0.0f64, |a, x| a.max(x.abs()));
+    let m3 = d3.iter().fold(0.0f64, |a, x| a.max(x.abs()));
+    let md = (0..3).map(|j| (d3[j] - d1[j]).abs()).fold(0.0, f64::max);
+    let mc = core.iter().fold(0.0f64, |a, x| a.max(x.abs()));
+    m1 <= 3e-5 && m3 <= 3e-5 && md <= 3e-5 && mc < 1e-5
+}
+fn e1_verdict(g: &mut Gates, d1: [f64; 3], d3: [f64; 3], core: [f64; 3]) {
     let m1 = d1.iter().fold(0.0f64, |a, x| a.max(x.abs()));
     let m3 = d3.iter().fold(0.0f64, |a, x| a.max(x.abs()));
     let md = (0..3).map(|j| (d3[j] - d1[j]).abs()).fold(0.0, f64::max);
@@ -1691,7 +1755,7 @@ fn gate_e1(ctx: &Ctx, g: &mut Gates) {
 }
 
 /// All gates of the stake for the beat, in its run order. With a plant, stops when the named gates have failed (the plant is caught) and prints the verdict.
-fn run_gates(ctx: &Ctx, only: Option<Vec<String>>) {
+pub fn run_gates(ctx: &Ctx, only: Option<Vec<String>>) {
     println!("gates for beat {}: N = {}, J = {}, R_IN = {}, tier {:?}, covariant {}, plant {:?}", ctx.name, ctx.n, ctx.j, ctx.r_in, ctx.tier, ctx.covariant, ctx.plant);
     let mut g = Gates { rows: Vec::new(), only, geom_bad: false };
     let expect = ctx.plant.as_deref().map(plant_expect);
@@ -1739,7 +1803,7 @@ fn run_gates(ctx: &Ctx, only: Option<Vec<String>>) {
 // ================================================================ the table: outcomes per beat and the survey's branch
 
 /// `(PV integral, X_j)` per axis from a saved `run` output (`  j=0: PV integral ... X_j = ...`)
-fn read_level(dir: &std::path::Path, name: &str, lev: usize) -> Option<([f64; 3], [f64; 3])> {
+pub fn read_level(dir: &std::path::Path, name: &str, lev: usize) -> Option<([f64; 3], [f64; 3])> {
     let txt = std::fs::read_to_string(dir.join(format!("{name}_L{lev}.txt"))).ok()?;
     let (mut pv, mut x) = ([f64::NAN; 3], [f64::NAN; 3]);
     for line in txt.lines() {
@@ -1756,7 +1820,7 @@ fn read_level(dir: &std::path::Path, name: &str, lev: usize) -> Option<([f64; 3]
     if pv.iter().chain(x.iter()).any(|v| v.is_nan()) { None } else { Some((pv, x)) }
 }
 /// the last `GATE <tag> <STATUS>` line per tag of `<name>_gates.txt`
-fn read_gates(dir: &std::path::Path, name: &str) -> Option<Vec<(String, String)>> {
+pub fn read_gates(dir: &std::path::Path, name: &str) -> Option<Vec<(String, String)>> {
     let txt = std::fs::read_to_string(dir.join(format!("{name}_gates.txt"))).ok()?;
     let mut v: Vec<(String, String)> = Vec::new();
     for line in txt.lines() {
@@ -1768,15 +1832,15 @@ fn read_gates(dir: &std::path::Path, name: &str) -> Option<Vec<(String, String)>
     }
     Some(v)
 }
-fn mean3(v: [f64; 3]) -> f64 {
+pub fn mean3(v: [f64; 3]) -> f64 {
     (v[0] + v[1] + v[2]) / 3.0
 }
-fn spread3(v: [f64; 3]) -> f64 {
+pub fn spread3(v: [f64; 3]) -> f64 {
     v.iter().cloned().fold(f64::NEG_INFINITY, f64::max) - v.iter().cloned().fold(f64::INFINITY, f64::min)
 }
 
 #[derive(Clone, Debug)]
-struct Outcome {
+pub struct Outcome {
     /// "1" an instrument-validity gate failed (survey branch 1), "G", "N", "D", "H", "O", "PENDING"
     code: &'static str,
     q: Vec<&'static str>,
@@ -1784,7 +1848,7 @@ struct Outcome {
 }
 
 /// The readings that are n/a at a beat (undefined there): they are supported by any H there.
-fn na_readings(name: &str) -> Vec<&'static str> {
+pub fn na_readings(name: &str) -> Vec<&'static str> {
     match beat_params(name) {
         None => RL.to_vec(),
         Some(bp) => (0..5).filter(|&i| !bp.avail[i] || (i == 4 && bp.rho_ln.is_none())).map(|i| RL[i]).collect(),
@@ -1794,7 +1858,7 @@ fn na_readings(name: &str) -> Vec<&'static str> {
 /// The stake's order of decision for one beat: rule 1 (instrument gates; on P also G-test, G-F, C3, G-sing, E1, G-P), rule 2 (beat gates G-F, G-test, G-sing;
 /// a covariant list's spread above 1e-6; level 4 or readability), rule 3 (E1, C3: N), rule 4 (spread above the window on a non-covariant list: D), rule 5 (H or O
 /// on `PV`, the mean over the axes, at the beat's tier). Missing files give PENDING (or, with E1/C3 failing, N, which needs no run).
-fn decide(dir: &std::path::Path, name: &str) -> Outcome {
+pub fn decide(dir: &std::path::Path, name: &str) -> Outcome {
     let mk = |code: &'static str, q: Vec<&'static str>, note: String| Outcome { code, q, note };
     let gates = read_gates(dir, name);
     let fail = |tag: &str| gates.as_ref().map_or(false, |g| g.iter().any(|(t, s)| t == tag && s == "FAIL"));
@@ -1883,7 +1947,7 @@ fn decide(dir: &std::path::Path, name: &str) -> Outcome {
     }
 }
 
-fn table(dir: &std::path::Path) {
+pub fn table(dir: &std::path::Path) {
     println!("BEAT-SURVEY-2 table from {}", dir.display());
     let mut outs: Vec<(&str, Outcome)> = Vec::new();
     for name in BEATS {
@@ -1947,7 +2011,13 @@ fn table(dir: &std::path::Path) {
 
 // ================================================================ building the context, main
 
-fn list_by_name(name: &str, pl: &Plants) -> Vec<Sub> {
+pub fn list_by_name(name: &str, pl: &Plants) -> Vec<Sub> {
+    if let Some(w) = World::parse(name) {
+        return w.list().list;
+    }
+    if let Some(m) = nu_mask(name) {
+        return beat_frames_list([Cut(m), Cut(0), Cut(0)]).list;
+    }
     match name {
         "P" => {
             if pl.broken_reversal { broken_reversal_list() } else { beat_list() }
@@ -1982,10 +2052,10 @@ fn list_by_name(name: &str, pl: &Plants) -> Vec<Sub> {
 
 /// The beat's context: list, `N`, `J` (per-axis sums of `alpha`, asserted equal), `R_IN` (P's 1.0 on P, the d family and `rev`; else 0.9 x the minimum first-fold radius
 /// of the ray scan, printed), the fold-scan cap (2 pi; 0.6 under `cap06`), the tier and the covariance status.
-fn make_ctx(name: &str, plant: Option<&str>, mirror: bool, pchange: Option<f64>) -> Ctx {
+pub fn make_ctx(name: &str, plant: Option<&str>, mirror: bool, pchange: Option<f64>) -> Ctx {
     let pl = plants_from(plant);
     let list = list_by_name(name, &pl);
-    let n = frame_blocks(&list).len();
+    let n = frame_count(&list);
     let mut h = [0.0f64; 3];
     for s in &list {
         h[s.axis] += s.alpha;
@@ -2017,7 +2087,7 @@ fn make_ctx(name: &str, plant: Option<&str>, mirror: bool, pchange: Option<f64>)
     ctx
 }
 
-fn main() {
+pub fn main() {
     let a: Vec<String> = std::env::args().collect();
     let mode = a.get(1).map(|s| s.as_str()).unwrap_or("").to_string();
     let (mut pos, mut plant, mut only, mut pchange): (Vec<String>, Option<String>, Option<Vec<String>>, Option<f64>) = (Vec::new(), None, None, None);

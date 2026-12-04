@@ -1,0 +1,103 @@
+PASS GY-N1 (one block, 1000 points, both closings, loop / contact / total): loop 1.73e-15 contact 4.08e-16 total 9.31e-16 (bar 1e-13)
+PASS GY-S1 (selectron unfolds the beat resolvent): product 1.95e-15, determinant 7.56e-16
+PASS GY-S2 (photino band, arm P): angle(W_P) - w_B 4.4e-16, trace M - trace W^-1 7.8e-16, max |M - W^-1| 9.5e-16, band phase 8.9e-16, clock 2.2e-16 (bar 1e-12)
+PASS GY-S3 (free vector multiplet, arm A, 2000 points of F): W_c^3 - M_c 2.8e-16, 3 angle(W_c) - w_B 1.8e-15, resolvent identity 2.1e-14
+PASS GY-T2 / gate 3 (node condition, 1000 points of F): 3.05e-15 (bar 1e-13 max(1, 1/sin Omega~))
+PASS GY-SH gate 1 (shift lemma, 20 points, arm P): 5.42e-15 (bar 1e-12)
+PASS GY-SH gate 2 (cycle-summed axes, 8 points, arm P): 5.67e-13 (bar 1e-10)
+     arm A: gate 1 3.88e-15, gate 2 7.17e-13 (reported)
+PASS G3Y(i) pointwise (inside = outside, beat / triple / frame, 20 points each): 2.42e-15 (bar 1e-12)
+PASS G3Y(ii) (closed form = time-domain sigma_y_ref, 20 points on each list): 1.78e-14 (bar 1e-10)
+PASS G3Y(ii) arm A: 2.03e-14
+PASS GY-R2 aliasing tie on triple_list, arm P: 2.88e-14 (bar 1e-10)
+PASS GY-R2 aliasing tie on triple_list, arm A: 1.24e-14 (bar 1e-10)
+PASS GY-R2 aliasing tie on triple_list, PP0 uniform: 1.18e-14 (bar 1e-10)
+PASS GY-R2 aliasing tie on triple_list, PP0c squares: 2.88e-14 (bar 1e-10)
+PASS Free (e = 0 gives Sigma^Y = 0, delta_Y = 0 exactly): 
+PLANT RETURNS PP0: gate 1: 4.20e-2
+PLANT RETURNS PP0: gate 2: 2.66e-2
+PLANT RETURNS PP10: gate 1: 4.17e-1
+PLANT RETURNS PP10: gate 2: 9.40e-3
+PLANT RETURNS PP0b: gate 1: 1.25e-2
+PLANT RETURNS PP0bU: gate 1: 4.02e-2
+PASS PP0c passes gates 1 and 2: 5.55e-15, 8.41e-12
+PLANT RETURNS PP0c: GY-S2 band clause: 5.99e-3
+PLANT RETURNS PP0d: GY-R2: 1.89e0
+PLANT RETURNS PP5: GY-R2: 4.68e1
+PLANT RETURNS PP6: GY-R2: 1.56e1
+PLANT RETURNS PP7: GY-R2: 9.49e-1
+PLANT RETURNS PP8: GY-R2: 6.97e0
+PLANT RETURNS PP9: GY-R2: 1.42e1
+PLANT RETURNS PP1: GY-S2: 1.98e-1
+PLANT RETURNS PP8: GY-S2: 5.66e0
+PLANT RETURNS PP6: GY-T2: 1.49e0
+PASS PP3: GY-T2 still holds: 3.05e-15
+PLANT RETURNS PP4: G3Y(i): 1.08e0
+PASS GY-O (sphere at l = 0, 64 x 128, partner loop, units 1/(16 pi^2)): G_A -2.00000, G_B,j (-2.00000, -2.00000, -2.00000), G_delta,j (+6.79e-8, +6.79e-8, +6.79e-8) (bars: -2 and 0 to 2e-3)
+PLANT RETURNS PP2: GY-O: G_A -1.00000, G_B,j (-1.00000, -1.00000, -1.00000)
+PLANT RETURNS PP3: GY-O: G_A +2.00000, G_B,j (+2.00000, +2.00000, +2.00000)
+PLANT RETURNS PP5: GY-O: G_A -2.00000, G_B,j (+2.00000, +2.00000, +2.00000)
+     record: sphere at (+1.0472,+0.0000,+0.0000): G_A -0.00001, G_B,j (+0.00000, +0.00000, +0.00000)
+     record: sphere at (-1.0472,+0.0000,+0.0000): G_A -0.00001, G_B,j (+0.00000, +0.00000, +0.00000)
+     record: sphere at (+0.0000,+1.0472,+0.0000): G_A -0.00001, G_B,j (+0.00000, +0.00000, +0.00000)
+     record: sphere at (+0.0000,-1.0472,+0.0000): G_A -0.00001, G_B,j (+0.00000, +0.00000, +0.00000)
+     record: sphere at (+0.0000,+0.0000,+1.0472): G_A -0.00000, G_B,j (+0.00000, +0.00000, +0.00000)
+     record: sphere at (+0.0000,+0.0000,-1.0472): G_A -0.00000, G_B,j (+0.00000, +0.00000, +0.00000)
+  point (+1.0472,+0.0000,+0.0000): max |g| at rho 1e-3, 1e-4, 1e-5 = 0.3376, 0.3374, 0.3373 (directions in F: 64, 64, 64)
+  point (-1.0472,+0.0000,+0.0000): max |g| at rho 1e-3, 1e-4, 1e-5 = 0.3376, 0.3374, 0.3368 (directions in F: 64, 64, 64)
+  point (+0.0000,+1.0472,+0.0000): max |g| at rho 1e-3, 1e-4, 1e-5 = 0.3376, 0.3374, 0.3376 (directions in F: 64, 64, 64)
+  point (+0.0000,-1.0472,+0.0000): max |g| at rho 1e-3, 1e-4, 1e-5 = 0.3376, 0.3374, 0.3376 (directions in F: 64, 64, 64)
+  point (+0.0000,+0.0000,+1.0472): max |g| at rho 1e-3, 1e-4, 1e-5 = 0.3376, 0.3374, 0.3395 (directions in F: 64, 64, 64)
+  point (+0.0000,+0.0000,-1.0472): max |g| at rho 1e-3, 1e-4, 1e-5 = 0.3376, 0.3374, 0.3401 (directions in F: 64, 64, 64)
+PASS GY-B (fold points: |g^Y_j| <= 1 on 64 Fibonacci directions, rho = 1e-3, 1e-4, 1e-5): largest |g| 0.3401; largest ratio g(rho_k+1)/g(rho_k) 1.015
+PASS scan ratio of REPORT 10 (20274 points of F): minimum 0.8811 (bar 0.1; REPORT 0.2147 at its sample)
+  GY-C j=0 R=0.05 mu=2e-3: regulated - (PV + I_0) = +4.713e-3 raw (bar 6.97e-3) ok
+  GY-C j=0 R=0.05 mu=1e-3: regulated - (PV + I_0) = +2.058e-3 raw (bar 4.36e-3) ok
+  GY-C j=0 R=0.05 mu=5e-4: regulated - (PV + I_0) = +3.261e-4 raw (bar 2.92e-3) ok
+  GY-C j=0 R=0.03 mu=2e-3: regulated - (PV + I_0) = +3.079e-3 raw (bar 6.97e-3) ok
+  GY-C j=0 R=0.03 mu=1e-3: regulated - (PV + I_0) = +1.408e-3 raw (bar 4.36e-3) ok
+  GY-C j=0 R=0.03 mu=5e-4: regulated - (PV + I_0) = +4.229e-5 raw (bar 2.92e-3) ok
+  GY-C j=0 R=0.02 mu=2e-3: regulated - (PV + I_0) = +9.680e-4 raw (bar 6.97e-3) ok
+  GY-C j=0 R=0.02 mu=1e-3: regulated - (PV + I_0) = +6.958e-4 raw (bar 4.36e-3) ok
+  GY-C j=0 R=0.02 mu=5e-4: regulated - (PV + I_0) = -2.279e-4 raw (bar 2.92e-3) ok
+  GY-C j=1 R=0.05 mu=2e-3: regulated - (PV + I_0) = +4.713e-3 raw (bar 6.97e-3) ok
+  GY-C j=1 R=0.05 mu=1e-3: regulated - (PV + I_0) = +2.058e-3 raw (bar 4.36e-3) ok
+  GY-C j=1 R=0.05 mu=5e-4: regulated - (PV + I_0) = +3.261e-4 raw (bar 2.92e-3) ok
+  GY-C j=1 R=0.03 mu=2e-3: regulated - (PV + I_0) = +3.079e-3 raw (bar 6.97e-3) ok
+  GY-C j=1 R=0.03 mu=1e-3: regulated - (PV + I_0) = +1.408e-3 raw (bar 4.36e-3) ok
+  GY-C j=1 R=0.03 mu=5e-4: regulated - (PV + I_0) = +4.229e-5 raw (bar 2.92e-3) ok
+  GY-C j=1 R=0.02 mu=2e-3: regulated - (PV + I_0) = +9.680e-4 raw (bar 6.97e-3) ok
+  GY-C j=1 R=0.02 mu=1e-3: regulated - (PV + I_0) = +6.958e-4 raw (bar 4.36e-3) ok
+  GY-C j=1 R=0.02 mu=5e-4: regulated - (PV + I_0) = -2.279e-4 raw (bar 2.92e-3) ok
+PASS GY-C (ball test, R = 0.05, 0.03, 0.02; mu = 2e-3, 1e-3, 5e-4; axes 0 and 1): see the residuals above
+GY-N1 stored piece Y_A_split_mu0.2 not found (set L3D_REPO to the repository root)
+PASS G3Y(i) integrated, A_Y(0.2) inside vs outside: 5.55e-17 (bar 1e-7)
+PASS G3Y(i) integrated, B_Y,0(0.2) inside vs outside: 0.00e0 (bar 1e-7)
+GY-N1 stored piece Y_B0_split_mu0.2 not found
+GY-N1 stored piece Y_B1_split_mu0.2 not found
+GY-N1 stored piece Y_B2_split_mu0.2 not found
+GY-N1 not done here: the four-mu pieces through LORENTZ2's fit (delta_f^Y = 0.0885434, 0.0775832, kappa = -6.5584 to 1e-6) need the pieces at mu = 0.025, 0.05, 0.1, 0.2 and `analyse_lorentz2`'s fit: see LORENTZ3D_CODE_NOTES.md
+PLANT RETURNS PP13: GY-C at R=0.05, mu=2e-3: -2.0897e0 raw against bar 6.97e-3
+PLANT RETURNS PP13b: GY-C at R=0.05, mu=2e-3: -1.0425e0 raw against bar 6.97e-3
+level 2: 11400000 points, 679 s
+  j=0: PV integral -6.1246849596   X_j = +0.0204695950   (in units 1/(16 pi^2): X_j +3.23242888)
+  j=1: PV integral -6.1246861892   X_j = +0.0204696000   (in units 1/(16 pi^2): X_j +3.23242966)
+  j=2: PV integral -6.1246851683   X_j = +0.0204695958   (in units 1/(16 pi^2): X_j +3.23242901)
+  volume of F 4.95968318   quadrupole integral over F (expect 0 to rounding) +3.920e-12 +3.403e-12 +3.483e-12
+  dropped core estimate (shell [1.0e-6, 8e-6] / 6.39): -2.95e-7 -5.29e-7 -3.54e-7 in the PV integral
+PASS GY-G level 2 (beat_list, Yukawa term off): X = (0.0204695950, 0.0204696000, 0.0204695958); stored (0.0204695950, 0.0204696000, 0.0204695958); max difference 4.45e-11 (to the ten digits stored)
+level 3: 60450624 points, 4483 s
+  j=0: PV integral -6.1355135115   X_j = +0.0205132497   (in units 1/(16 pi^2): X_j +3.23932255)
+  j=1: PV integral -6.1355123082   X_j = +0.0205132448   (in units 1/(16 pi^2): X_j +3.23932178)
+  j=2: PV integral -6.1355120920   X_j = +0.0205132440   (in units 1/(16 pi^2): X_j +3.23932164)
+  volume of F 4.95968318   quadrupole integral over F (expect 0 to rounding) -2.164e-11 -2.004e-11 -1.350e-11
+  dropped core estimate (shell [1.0e-6, 8e-6] / 6.39): -8.03e-7 -6.54e-7 -5.98e-7 in the PV integral
+PASS GY-G level 3 (beat_list, Yukawa term off): X = (0.0205132497, 0.0205132448, 0.0205132440); stored (0.0205132497, 0.0205132448, 0.0205132440); max difference 4.76e-11 (to the ten digits stored)
+level 4: 95551488 points, 8329 s
+  j=0: PV integral -6.1356494973   X_j = +0.0205137979   (in units 1/(16 pi^2): X_j +3.23940912)
+  j=1: PV integral -6.1356482939   X_j = +0.0205137930   (in units 1/(16 pi^2): X_j +3.23940835)
+  j=2: PV integral -6.1356480778   X_j = +0.0205137922   (in units 1/(16 pi^2): X_j +3.23940822)
+  volume of F 4.95968318   quadrupole integral over F (expect 0 to rounding) +8.345e-12 +1.595e-11 +1.840e-11
+  dropped core estimate (shell [1.0e-6, 8e-6] / 6.39): -8.03e-7 -6.54e-7 -5.98e-7 in the PV integral
+PASS GY-G level 4 (beat_list, Yukawa term off): X = (0.0205137979, 0.0205137930, 0.0205137922); stored (0.0205137979, 0.0205137930, 0.0205137922); max difference 4.26e-11 (to the ten digits stored)
+GATES: 48 lines, 0 not as required

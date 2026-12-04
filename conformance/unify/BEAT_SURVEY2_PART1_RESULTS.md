@@ -36,6 +36,17 @@ The shifts of `PV` from P are `0.45915`, `0.51269` and `0.56910`. A constant plu
   0.0204695958` to all ten digits.
 - **S5 (the cut):** outcome **O** for d6, d7 and d9. The readings staked for each were A
   (`0.0452506`, `0.0947229`, `0.3915568`) or the B, B', I, C class (`0.0205144`); each run reads
-  near `0.0184`, with the axes alike to `5e-9` on d6 and d7 and `2.1e-8` on d9.
+  near `0.0184`, with the axes alike to `1.1e-9` on d6, `6.4e-9` on d7 and `2.1e-8` on d9 (this sentence first read `5e-9` for d6 and d7; the table above is the record).
 
 Owed with the later parts, as the stake says: level 3 for the four lists, and G-L, G-N and E1.
+
+## Level 3 (added 2026-12-04; same build, `l3c_part1`, 60,450,624 points per cut)
+
+| cut | sub-steps | `X_0` | `X_1` | `X_2` | axis spread | PV integral |
+|---|---|---|---|---|---|---|
+| P | 5 | `0.0205132497` | `0.0205132448` | `0.0205132440` | `5.7e-9` | `-6.1355135` |
+| d6 | 6 | `0.0186592860` | `0.0186592852` | `0.0186592855` | `8e-10` | `-5.6756374` |
+
+Both cuts rise by the same small step from level 2 (`+4.4e-5` and `+4.1e-5`), so the gap between them
+holds: `0.0018511` at level 2 and `0.0018540` at level 3. S1 (axes alike) is met at level 3 for both.
+The d7 and d9 runs at level 3 are added when they finish. Outputs in `beat_survey2/part1/`.

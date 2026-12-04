@@ -10,3 +10,9 @@ description = "The forces on the walk: running couplings to the frame's epoch, c
 # of CAMPAIGNS.md owns ONE module file here and its own test file under tests/, so lanes add
 # code without editing a shared file: lib.rs already declares every module.
 [dependencies]
+
+# DEV-dependency only (std-only, zero dependencies itself): the WORLDS-CENSUS-1 driver (`examples/worlds_census1.rs`) calls the list-general
+# held-reads code (`holon_closure::held_reads`: the flavour carrier `shares_n`, the survey, the overlap, the scans). The library keeps ZERO
+# dependencies; nothing here reaches `holon-kernel-ref` or any crate that depends on `holon-unify`.
+[dev-dependencies]
+holon-closure = { path = "../holon-closure" }

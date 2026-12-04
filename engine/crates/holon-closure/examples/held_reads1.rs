@@ -6,6 +6,7 @@
 //!         held_reads1 plant <i|ii|iii|iv|v|vi|vii|ix|x|xi|xii|xiii|xiv|xiv-word> [LATTICE]    (each plant is its own run)
 //! The tick rows (G2, G8, C3, plant viii) are `cargo run --release -p holon-baryo --example held_ticks1` (the dependency runs that way).
 //! Deterministic: no randomness, no clock in the output except the final seconds line.
+use holon_closure::held_charge::{zfit_places, zlen, DIAL2_Z};
 use holon_closure::held_reads::*;
 use std::time::Instant;
 
@@ -98,27 +99,6 @@ fn class_name(c: usize) -> String {
 fn counts_str(c: &[(usize, usize)]) -> String {
     c.iter().map(|(n, k)| format!("{}: {}", class_name(*n), k)).collect::<Vec<_>>().join(", ")
 }
-
-/// The swinging drive's fit `z(p)` at the listed places: `((v0 - v2)/2, (v1 - v3)/2)` of `F(phi_i) - F(undriven)` by `E_b` (T = 512, 1024).
-fn zfit_places(places: &[f64], eps: f64, axes: [bool; 3], base: &[f64], threads: usize) -> Vec<(f64, f64)> {
-    let mut vs: Vec<Vec<f64>> = Vec::new();
-    for i in 0..4 {
-        let t = dtable(places, &[512, 1024], Drive { eps, axes, swing: Some((4.0, i as f64 * PI / 2.0)) }, threads);
-        vs.push((0..places.len()).map(|pi| t.f(pi, &[0, 1]) - base[pi]).collect());
-    }
-    (0..places.len()).map(|pi| ((vs[0][pi] - vs[2][pi]) / 2.0, (vs[1][pi] - vs[3][pi]) / 2.0)).collect()
-}
-
-fn zlen(z: (f64, f64)) -> f64 {
-    (z.0 * z.0 + z.1 * z.1).sqrt()
-}
-
-/// DIAL-2's printed `z_1, z_2, z_3` (E_b, eps = 0.05, four cycles) for axes 1, 2, 3, G5's targets.
-const DIAL2_Z: [[(f64, f64); 3]; 3] = [
-    [(0.001764, -0.000511), (-0.003535, 0.001024), (0.001770, -0.000513)],
-    [(0.001764, -0.000511), (0.001769, -0.000512), (-0.003533, 0.001022)],
-    [(-0.003537, 0.001024), (0.001766, -0.000511), (0.001770, -0.000513)],
-];
 
 /// `(max |z - DIAL-2's z| over the three axes and components, the table of fits z1, z2, z3 per axis)` for a drive that acts on `axes_of(a)`.
 fn g5_fit(threads: usize, axes_of: &dyn Fn(usize) -> [bool; 3]) -> (f64, Vec<[(f64, f64); 3]>) {

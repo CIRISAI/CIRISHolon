@@ -1,0 +1,15 @@
+single frame point 1: largest |G| at s = 1e-3 1.93e-3, smallest fall from 2e-3 2.00  ok
+single frame point 2: largest |G| at s = 1e-3 1.50e-3, smallest fall from 2e-3 2.00  ok
+single frame point 3: largest |G| at s = 1e-3 5.00e-10, smallest fall from 2e-3 inf  ok
+single frame point 4: largest |G| at s = 1e-3 1.99e-3, smallest fall from 2e-3 2.00  ok
+single frame point 5: largest |G| at s = 1e-3 1.25e-9, smallest fall from 2e-3 inf  ok
+single frame point 6: largest |G| at s = 1e-3 1.25e-9, smallest fall from 2e-3 inf  ok
+single frame point 7: largest |G| at s = 1e-3 2.00e-3, smallest fall from 2e-3 2.00  ok
+beat P point 1: largest |G| at s = 1e-3 3.44e-3, smallest fall from 2e-3 2.00  ok
+beat P point 2: largest |G| at s = 1e-3 3.44e-3, smallest fall from 2e-3 2.00  ok
+beat P point 3: largest |G| at s = 1e-3 3.71e-9, smallest fall from 2e-3 inf  ok
+beat P point 4: largest |G| at s = 1e-3 3.35e-3, smallest fall from 2e-3 2.00  ok
+beat P point 5: largest |G| at s = 1e-3 3.71e-9, smallest fall from 2e-3 inf  ok
+beat P point 6: largest |G| at s = 1e-3 3.71e-9, smallest fall from 2e-3 inf  ok
+beat P point 7: largest |G| at s = 1e-3 6.00e-3, smallest fall from 2e-3 2.00  ok
+R4 MET

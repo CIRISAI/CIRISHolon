@@ -83,7 +83,10 @@ Headline results of the walk: the origin of matter at `1.25e16` to `1.85e16` GeV
 `2.55e4` frames per Hubble time, a final horizon of `8.8e60` to `1.9e61` cells; FRAME-JOIN-1 gives
 `1.929` times the measured horizon (`FRAME_JOIN1_RESULTS.md`); the closed loop gives `1.8899`,
 `1.4512` and `0.6367` at tan beta 48.9, 50 and 55 (`conformance/omega/`); an interacting electron
-is slowed, `kappa = -6.5584`, `c_e - c_gamma = -1.99e-2` (`conformance/unify/LORENTZ2_RESULTS.md`).
+is slowed, `kappa = -6.5584`, `c_e - c_gamma = -1.99e-2` on one frame with its partners
+(`conformance/unify/LORENTZ2_RESULTS.md`); on the beat with light in its first band the electron alone is
+priced at one number alike on the three axes, the band price `X_F = 0.02051`, `kappa = -0.810`
+(`conformance/unify/LORENTZ3C_ROUTE_R.md`).
 
 ### What the frame explains
 
@@ -369,8 +372,9 @@ A beat is three frames. Each frame is the kernel's five sub-steps with the three
 
 Campaign numbers are in `archive/2026-12-02/CAMPAIGNS.md`.
 
-- The cell's size: campaign 17. The electron's speed, `kappa = -6.56` to restore, and a step alike
-  in the frame and cell axes: campaigns 44, 79 and 18.
+- The cell's size: campaign 17. The electron's speed: the band price on the beat (`kappa = -0.810`, one setting), its
+  ladder, the partners on the beat and two loops, and a step alike in the frame and cell axes: campaigns
+  44, 108, 79 and 18.
 - Gravity's strength: campaign 19. Gauge groups, couplings, masses: campaign 20. Which sector takes
   which order: campaigns 21 and 71. The reader's derivation: campaign 23.
 - The heavy states from a late start: campaigns 74 and 80. One spectrum against the bounds: 66, 73.

@@ -1,0 +1,2 @@
+single frame: G2 extrapolation 2.68e-6 (bar 2e-4) PASS; G3 sphere 5.17e-12 (bar 1e-6) PASS; G4 regulator 1.76e-7 (bar 2e-4) PASS
+beat P: G2 extrapolation 8.39e-6 (bar 2e-4) PASS; G3 sphere 4.71e-12 (bar 1e-6) PASS; G4 regulator 3.25e-7 (bar 2e-4) PASS

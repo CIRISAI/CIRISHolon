@@ -1,0 +1,63 @@
+== control_list
+image (0,0,0)  tau tau Some(1.0)  kk Some(1.0) Some(1.0) Some(1.0)  in scope
+image (1,0,0)  tau tau Some(1.0)  kk Some(0.11111111107111116) Some(0.1111111111111111) Some(0.1111111111111111)  in scope
+image (0,1,0)  tau tau Some(1.0)  kk Some(0.1111111111111111) Some(1.4399987698683717e-20) Some(1.0)  in scope
+image (1,1,0)  tau tau Some(1.0)  kk Some(0.11111111115111108) Some(1.5999986357470788e-21) Some(0.1111111111111111)  in scope
+image (0,0,1)  tau tau Some(1.0)  kk Some(0.1111111111111111) Some(1.0) Some(0.4444444443555555)  in scope
+image (1,0,1)  tau tau Some(1.0)  kk Some(0.11111111115111108) Some(0.1111111111111111) Some(0.4444444445333333)  in scope
+image (0,1,1)  tau tau Some(1.0)  kk Some(1.0) Some(1.439998769868372e-20) Some(0.4444444443555555)  in scope
+image (1,1,1)  tau tau Some(1.0)  kk Some(0.11111111107111116) Some(1.5999986357470753e-21) Some(0.4444444445333333)  in scope
+== beat_rev_list
+image (0,0,0)  tau tau Some(1.0)  kk Some(1.0) Some(1.0) Some(1.0)  in scope
+image (1,0,0)  tau tau Some(1.0)  kk Some(0.11111111107111116) Some(0.1111111111111111) Some(0.1111111111111111)  in scope
+image (0,1,0)  tau tau Some(1.0)  kk Some(0.1111111111111111) Some(0.1111111110577778) Some(0.1111111111111111)  in scope
+image (1,1,0)  tau tau Some(1.0)  kk Some(0.11111111115111108) Some(0.1111111111111111) Some(0.1111111111111111)  in scope
+image (0,0,1)  tau tau Some(1.0)  kk Some(0.1111111111111111) Some(0.1111111111111111) Some(0.11111111102222226)  in scope
+image (1,0,1)  tau tau Some(1.0)  kk Some(0.11111111111111113) Some(0.1111111111111111) Some(0.11111111119999997)  in scope
+image (0,1,1)  tau tau Some(1.0)  kk Some(0.1111111111111111) Some(0.1111111111644444) Some(0.1111111111111111)  in scope
+image (1,1,1)  tau tau Some(1.0)  kk Some(0.1111111111111111) Some(0.1111111111111111) Some(0.11111111111111113)  in scope
+== broken_reversal_list
+image (0,0,0)  tau tau Some(1.0)  kk Some(1.0) Some(1.0) Some(1.0)  in scope
+image (1,0,0)  tau tau Some(1.0)  kk Some(0.11111111107111116) Some(0.1111111111111111) Some(0.1111111111111111)  in scope
+image (0,1,0)  tau tau Some(1.0)  kk Some(0.1111111111111111) Some(0.11111111105777782) Some(0.1111111111111111)  in scope
+image (1,1,0)  tau tau Some(1.0)  kk Some(0.11111111115111108) Some(0.11111111111111113) Some(0.1111111111111111)  in scope
+image (0,0,1)  tau tau Some(1.0)  kk Some(0.1111111111111111) Some(0.1111111111111111) Some(0.11111111102222224)  in scope
+image (1,0,1)  tau tau Some(1.0)  kk Some(0.1111111111111111) Some(0.1111111111111111) Some(0.11111111119999996)  in scope
+image (0,1,1)  tau tau Some(1.0)  kk Some(0.1111111111111111) Some(0.11111111116444441) Some(0.1111111111111111)  in scope
+image (1,1,1)  tau tau Some(1.0)  kk Some(0.11111111111111113) Some(0.1111111111111111) Some(0.1111111111111111)  in scope
+== F(1,2,0)
+image (0,0,0)  tau tau Some(1.0)  kk Some(1.0) Some(1.0) Some(1.0)  in scope
+image (1,0,0)  tau tau Some(1.0)  kk Some(1.0) Some(1.0) Some(1.0)  in scope
+image (0,1,0)  tau tau Some(1.0)  kk Some(1.0) Some(1.439998768716372e-20) Some(1.0)  in scope
+image (1,1,0)  tau tau Some(1.0)  kk Some(1.0) Some(1.439998768716372e-20) Some(1.0)  in scope
+image (0,0,1)  tau tau Some(1.0)  kk Some(1.0) Some(1.0) Some(3.999998212629569e-20)  in scope
+image (1,0,1)  tau tau Some(1.0)  kk Some(1.0) Some(1.0) Some(3.999998212629568e-20)  in scope
+image (0,1,1)  tau tau Some(1.0)  kk Some(1.0) Some(1.439998768716372e-20) Some(3.999998212629568e-20)  in scope
+image (1,1,1)  tau tau Some(1.0)  kk Some(1.0) Some(1.439998768716372e-20) Some(3.999998212629569e-20)  in scope
+== F(2,0,1)
+image (0,0,0)  tau tau Some(1.0)  kk Some(1.0) Some(1.0) Some(1.0)  in scope
+image (1,0,0)  tau tau Some(1.0)  kk Some(8.099990318575709e-21) Some(1.0) Some(1.0)  in scope
+image (0,1,0)  tau tau Some(1.0)  kk Some(1.0) Some(1.0) Some(1.0)  in scope
+image (1,1,0)  tau tau Some(1.0)  kk Some(8.099990318575712e-21) Some(1.0) Some(1.0)  in scope
+image (0,0,1)  tau tau Some(1.0)  kk Some(1.0) Some(1.0) Some(3.999998212629568e-20)  in scope
+image (1,0,1)  tau tau Some(1.0)  kk Some(8.099990318575712e-21) Some(1.0) Some(3.999998212629568e-20)  in scope
+image (0,1,1)  tau tau Some(1.0)  kk Some(1.0) Some(1.0) Some(3.999998212629568e-20)  in scope
+image (1,1,1)  tau tau Some(1.0)  kk Some(8.099990318575712e-21) Some(1.0) Some(3.999998212629568e-20)  in scope
+== F(1,2,0) F(0,1,2)
+image (0,0,0)  tau tau Some(1.0)  kk Some(1.0) Some(1.0) Some(1.0)  in scope
+image (1,0,0)  tau tau Some(1.0)  kk Some(0.24999999995500002) Some(0.0) Some(0.0)  in scope
+image (0,1,0)  tau tau Some(1.0)  kk Some(0.0) Some(1.439998769580372e-20) Some(1.0)  in scope
+image (1,1,0)  tau tau Some(1.0)  kk Some(0.250000000045) Some(-3.887995332987702e-39) Some(0.0)  in scope
+image (0,0,1)  tau tau Some(1.0)  kk Some(0.0) Some(1.0) Some(0.24999999990000005)  in scope
+image (1,0,1)  tau tau Some(1.0)  kk Some(0.250000000045) Some(0.0) Some(0.2500000001)  in scope
+image (0,1,1)  tau tau Some(1.0)  kk Some(1.0) Some(1.4399987695803717e-20) Some(0.24999999990000005)  in scope
+image (1,1,1)  tau tau Some(1.0)  kk Some(0.24999999995500002) Some(-3.887992541254894e-39) Some(0.2500000001)  in scope
+== triple_list
+image (0,0,0)  tau tau Some(1.0)  kk Some(1.0) Some(1.0) Some(1.0)  in scope
+image (1,0,0)  tau tau Some(1.0)  kk Some(8.099990318575706e-21) Some(1.0) Some(1.0)  in scope
+image (0,1,0)  tau tau Some(1.0)  kk Some(1.0) Some(1.439998768716373e-20) Some(1.0)  in scope
+image (1,1,0)  tau tau Some(1.0)  kk Some(8.09999031857571e-21) Some(1.439998768716373e-20) Some(1.0)  in scope
+image (0,0,1)  tau tau Some(1.0)  kk Some(1.0) Some(1.0) Some(1.0)  in scope
+image (1,0,1)  tau tau Some(1.0)  kk Some(8.099990318575706e-21) Some(1.0) Some(1.0)  in scope
+image (0,1,1)  tau tau Some(1.0)  kk Some(1.0) Some(1.4399987687163725e-20) Some(1.0)  in scope
+image (1,1,1)  tau tau Some(1.0)  kk Some(8.09999031857571e-21) Some(1.439998768716373e-20) Some(1.0)  in scope

@@ -36,7 +36,7 @@ const SOURCES = [
   "standard/registry/cosmos.frame.json", "standard/registry/cosmos.frame_walk.json", "standard/registry/cosmos.frame_join.json",
   "conformance/unify/LORENTZ1_RESULTS.md", "PRIOR_ART.md", "conformance/unify/GROUP1_RESULTS.md", "conformance/unify/GENERATIONS1_RESULTS.md", "conformance/unify/LINKS1_RESULTS.md", "conformance/unify/MASSES1_RESULTS.md", "conformance/unify/SPECTRUM1_RESULTS.md", "conformance/unify/TRIPLET1_RESULTS.md", "conformance/rank/STABFID45_RESULTS.md",
   "engine/kernel/S0_RESULTS.md", "engine/kernel/S1_RESULTS.md", "engine/kernel/S2_RESULTS.md", "engine/kernel/S3_RESULTS.md", "engine/kernel/S4_RESULTS.md",
-  "CAMPAIGNS.md", "conformance/omega/FRAME_JOIN1_STAKE.md", "engine/crates/holon-closure/src/frame.rs", "conformance/unify/LORENTZ2_RESULTS.md", "conformance/BENCHMARKS.md", "conformance/rank/WITNESS_EQUIVALENCE.md",
+  "CAMPAIGNS.md", "conformance/omega/FRAME_JOIN1_STAKE.md", "engine/crates/holon-closure/src/frame.rs", "conformance/unify/LORENTZ2_RESULTS.md", "conformance/unify/LORENTZ3C_ROUTE_R.md", "conformance/BENCHMARKS.md", "conformance/rank/WITNESS_EQUIVALENCE.md",
 ];
 const NUM = /(?<![A-Za-z_\d])\d[\d,]*(?:\.\d+)?(?:e[+-]?\d+)?(?![A-Za-z_])/g;
 const norm = t => t.replace(/,/g, "");

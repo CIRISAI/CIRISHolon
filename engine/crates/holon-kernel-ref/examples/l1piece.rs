@@ -192,9 +192,15 @@ fn maxd() -> i32 {
     std::env::var("L1PIECE_MAXD").ok().and_then(|s| s.parse().ok()).unwrap_or(24)
 }
 
-/// A `Loop1`, with the photon's phase taken from the product where `L1PIECE_PHASE=product` (a control; not the kernel's bits).
+/// A `Loop1` with the photon's phase from the product of cosines (SPEC_L1_AMEND1, the default and the kernel's bits);
+/// `L1PIECE_PHASE=sum` selects SPEC_L1's original step 4 (a control; not the kernel's bits), `product` stays accepted.
 fn new_loop() -> Loop1 {
     let mut lp = Loop1::new();
-    lp.phase_product = std::env::var("L1PIECE_PHASE").map(|v| v == "product").unwrap_or(false);
+    lp.phase_product = match std::env::var("L1PIECE_PHASE") {
+        Err(_) => true,
+        Ok(v) if v == "product" => true,
+        Ok(v) if v == "sum" => false,
+        Ok(v) => panic!("L1PIECE_PHASE must be `sum` or `product`, got `{v}`"),
+    };
     lp
 }

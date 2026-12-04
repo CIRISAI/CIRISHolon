@@ -10,7 +10,7 @@
 //! both `H`); `n` is a JSON number (modes, images, ids, counts, returns, nslab, mind, maxd). A digest is
 //! FNV-1a 64 (offset `0xcbf29ce484222325`, prime `0x100000001b3`, SPEC.md section 7) over bytes appended in
 //! the order stated, each f64 as its 8 bytes LITTLE-ENDIAN. Order of entries in every array is the order the
-//! script runs. All scripts run on ONE kernel after one `l1_init`, in the order trig, point, special, tests,
+//! script runs. All scripts run on ONE kernel after one `l1_init`, in the order trig, point, special, corner, tests,
 //! base, base2, refuse (the earlier scripts refuse nothing: `refusals` is 0 before `refuse` begins).
 //!
 //! ```text
@@ -23,6 +23,11 @@
 //!              "settings": [ S x 4 ] },       // (mode,images) = (0,1) (0,4) (1,1) (1,4)
 //!   "special": { "mode": 0, "images": 1, "z": H, "p": [H,H,H],
 //!                "points": [ [H,H,H] x 2 ], "out": [ [H x 8] x 2 ] },
+//!   "corner":  { "mode": 0, "images": 1, "z": H, "p": [H,H,H],   // SPEC_L1_AMEND1 section 2 (LG1 corner, LG8)
+//!                "points": [ [H,H,H] x 16 ],     // l_a = PI - d u_a: d = 1e-3,1e-4,1e-5,1e-6 outer, 4 directions u inner
+//!                "photon": [ [Hq,Hre,Him] x 16 ],     // Loop1::photon(l): q and ew, the amended step 4
+//!                "sum_form": [ [Hq,Hre,Him] x 16 ],   // the same under SPEC_L1's original step 4 (phase_product = false)
+//!                "out": [ [H x 8] x 16 ] },           // l1_point at each, z = 0.99, p = 0
 //!   "tests": { "points": [ [H,H,H] x 128 ],  // the first 64 uniform then the first 64 near points
 //!              "grid": G, "ids": [0, 100, 2303],
 //!              "modes": [ T x 2 ] },          // mode 2 then mode 3
@@ -197,6 +202,18 @@ fn setting_head(mode: i32, images: i32, z: f64, p: [f64; 3]) -> String {
 
 // ------------------------------------------------------------------ the pins
 
+/// The sixteen corner points of SPEC_L1_AMEND1 LG8: `l_a = PI - d * u_a`, `d` outer, `u` inner.
+fn corner_points() -> Vec<[f64; 3]> {
+    let us = [[1.0, 1.0, 1.0], [1.0, 0.5, 0.25], [0.3, 1.0, 0.7], [0.2, 0.6, 1.0]];
+    let mut v = Vec::new();
+    for d in [1e-3, 1e-4, 1e-5, 1e-6] {
+        for u in us {
+            v.push([PI - d * u[0], PI - d * u[1], PI - d * u[2]]);
+        }
+    }
+    v
+}
+
 fn write_pins() {
     let mut lp = Loop1::new();
     let mut j = String::new();
@@ -269,6 +286,30 @@ fn write_pins() {
         setting_head(0, 1, z0, p0),
         hxss(&sp_pts),
         sp_out.join(",")
+    );
+
+    // corner (SPEC_L1_AMEND1 section 2, LG8): l_a = PI - d u_a at the sixteen points; z = 0.99, p = 0, mode 0, one image
+    let cpts = corner_points();
+    put_set(&mut lp, 0.99, [0.0; 3], 1, 0);
+    let c_out: Vec<String> = cpts.iter().map(|l| hxs(&lp.point(*l))).collect();
+    let mut sum_lp = Loop1::new();
+    sum_lp.phase_product = false;
+    let ph = |l: &Loop1| -> Vec<String> {
+        cpts.iter()
+            .map(|c| {
+                let (q, ew) = l.photon(*c);
+                format!("[{},{},{}]", hx(q), hx(ew.re), hx(ew.im))
+            })
+            .collect()
+    };
+    let _ = write!(
+        j,
+        ",\"corner\":{{{},\"points\":{},\"photon\":[{}],\"sum_form\":[{}],\"out\":[{}]}}",
+        setting_head(0, 1, 0.99, [0.0; 3]),
+        hxss(&cpts),
+        ph(&lp).join(","),
+        ph(&sum_lp).join(","),
+        c_out.join(",")
     );
 
     // tests (modes 2 and 3)

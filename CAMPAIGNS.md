@@ -58,7 +58,10 @@ The sources are opened in
   lower band. Deliverable: the pairing of electron vacuum and photon clock on the cycled beat for which the
   channel's weight cancels as it does on equal frames, staked first with the equal-frames certificate as its gate;
   then the electron's speed read on it. Ends it: a proof that no such pairing exists on a beat whose frames do not
-  commute. Records so far: `conformance/unify/LORENTZ3_AMEND3.md`.
+  commute. Records so far: `conformance/unify/LORENTZ3_AMEND3.md`; `conformance/unify/LORENTZ3C_ROUTE_R.md` (the
+  pairing: the photon on the beat's own band, read every frame, kept to its first band; the electron's speed read
+  on it by the regulator-free route, `X_F = 0.02051`; the 36 nodes in closed form and the six points that carried
+  the running, `lorentz3c_runs/geometry/`). Owed: the staked ladder, arms N, K, V and F.
 
 ### The frame, the beat and the word
 
@@ -189,9 +192,12 @@ The sources are opened in
   the integral is read. Records so far: `conformance/unify/LORENTZ1_RESULTS.md` (`kappa_gamma = 0`; fermion slowed
   `kappa_f = 3.063` per `e^2`, `kappa = -3.063`; Cayley walk `-4.690`; across `rho` in `[1, 2]`, `kappa` from `-2.80`
   to `-9.61`); `conformance/unify/LORENTZ2_RESULTS.md`, `LORENTZ2_STAKE.md` (partners add to the slowing,
-  `kappa = -6.5584`).
-- **79. The step that treats the frame axis and the cell axes alike.** The one route to the speed of light not yet
-  priced. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
+  `kappa = -6.5584`); `conformance/unify/LORENTZ3C_ROUTE_R.md` (on the beat with light in its first band no term
+  makes `kappa` vanish and exactly one setting is needed: the band price `X_F = 0.02051`, `kappa = -0.810`, alike on
+  the three axes, fixed by the walk). Owed: the regulator ladder on the GPU instrument (`LORENTZ3C_STAKE.md`,
+  amendments 1 to 3), the partners' loop on the beat, two loops.
+- **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
+  priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.
 - **87. The partners and the speed of light, against the published suppression.** Groot Nibbelink and Pospelov is
   opened (`conformance/sources/SOURCES2.md`): exact supersymmetry forbids the dimension-four operator; the paper gives

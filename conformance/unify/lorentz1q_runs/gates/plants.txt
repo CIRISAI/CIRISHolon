@@ -1,0 +1,22 @@
+== control: WIN syn
+WIN n=10 Wa=[0.00625, 0.003125, 0.0015625, 0.00078125] Wb=[0.003125, 0.0015625, 0.00078125, 0.000390625] plant log=0 pow=0
+x(Wa)=0.080000000 x(Wb)=0.080000000 |x(Wb)-x(Wa)|=9.714e-17
+L(Wa)=6.339968e-6 L(Wb)=1.584992e-6 K=-9.465106
+outcome=number x=0.080000000 window_term=2.914e-16 log_term=2.840e-3 settings_term=absent N=absent ratio=n/a
+== QP2: WIN syn log:5e-4
+WIN n=10 Wa=[0.00625, 0.003125, 0.0015625, 0.00078125] Wb=[0.003125, 0.0015625, 0.00078125, 0.000390625] plant log=0.0005 pow=0
+x(Wa)=0.075614021 x(Wb)=0.075267447 |x(Wb)-x(Wa)|=3.466e-4
+L(Wa)=5.063400e-4 L(Wb)=5.015850e-4 K=-9.465106
+outcome=QR kind=log-like L=5.015850e-4 ratio L(Wb)/L(Wa)=0.9906
+== QP2: WIN syn log:-5e-4
+WIN n=10 Wa=[0.00625, 0.003125, 0.0015625, 0.00078125] Wb=[0.003125, 0.0015625, 0.00078125, 0.000390625] plant log=-0.0005 pow=0
+x(Wa)=0.084385979 x(Wb)=0.084732553 |x(Wb)-x(Wa)|=3.466e-4
+L(Wa)=-4.936600e-4 L(Wb)=-4.984150e-4 K=-9.465106
+outcome=QR kind=log-like L=-4.984150e-4 ratio L(Wb)/L(Wa)=1.0096
+== QP3: WIN syn pow:1e-6
+WIN n=10 Wa=[0.00625, 0.003125, 0.0015625, 0.00078125] Wb=[0.003125, 0.0015625, 0.00078125, 0.000390625] plant log=0 pow=0.000001
+x(Wa)=0.083360000 x(Wb)=0.086720000 |x(Wb)-x(Wa)|=3.360e-3
+L(Wa)=-2.071141e-3 L(Wb)=-4.153377e-3 K=-9.465106
+outcome=QR kind=power L=-4.153377e-3 ratio L(Wb)/L(Wa)=2.0054
+== QP1
+A C k3 run=0.17846174521 planted=0.17866484703 diff=2.031e-04 CONVICTS (bar 1e-6)

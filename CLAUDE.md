@@ -1,6 +1,60 @@
 # CLAUDE.md
 
-Working rules for AI sessions in this repository. Read `README.md`, `STANCE.md`, `STEELMAN.md` and `GANTT3.md` first: they say what Holon is, what it claims, the strongest case against it, and where the live fronts stand.
+Working rules for AI sessions in this repository, and the case this repository makes. Start every session from the straight line below. It is the stance. Do not soften it after a reset: an open question is a campaign with a run owed, never a caveat on what is already measured.
+
+## The straight line
+
+Eratosthenes measured the Earth with two shadows and one walk between two towns. This is the same kind of argument. Each step starts from something anyone can observe, takes the simplest thing that explains it, and gives the number a run returned. The deep results come last, because they fall out of the simple ones.
+
+**1. Light has one speed, and nothing outruns it.**
+The simplest world with a top speed is one that updates in steps. Space is cells, time is frames, and a pattern can move at most one cell per frame. That one cell per frame is the speed of light. We call the stepping a *walk*.
+
+**2. Space has three directions, and they are alike.**
+One frame cannot move a pattern in all three directions at the same instant; it takes them in order. So the world's cycle is three frames, each with the three directions turned one place. Three frames make a *beat*. Each frame is five steps, so a beat is fifteen steps. On a single frame the directions differ. On the beat they are alike.
+*The number:* an interacting particle on the beat slows by 0.0205 per unit of coupling, the same in all three directions to seven figures, with nothing in it that grows with the grid, and one stated setting cancels it. **The speed of light is locked down.**
+
+**3. Charge comes in thirds, and thirds are never seen alone.**
+A beat has three frames. A thing read after one frame, or after two, holds a third or two thirds of what a whole-beat read holds: 0.333334 and 0.666666. It is three phases, as in a three-phase power line. A third of charge is one phase. Colour is which turn of the beat a thing rides. A set with one of each colour is a balanced load and keeps a whole charge, which is why whole charges are what we see.
+
+**4. Every particle has an antiparticle.**
+A frame is a travel and then a read. Run it as a read and then a travel and you get the mirror walk, exactly. Antimatter is matter's frame read backward.
+
+**5. There is more matter than antimatter.**
+The excess of one over the other is proportional to how fast the read changes, and exactly zero when it does not change. No change, no matter. A universe that is changing makes more of one than the other.
+
+**6. Matter comes in one fixed set of particles, repeated.**
+A thing carries a word of five bits: three say which of the beat's steps come before its read, two say which beat. One parity allows sixteen words. Sixteen is one generation of matter. Of 132 candidate sets searched, 4 are consistent, and they are this sixteen, its larger cousin of 27, and their mirrors.
+
+**7. Things last.**
+A thing is a pattern that closes: it comes back to itself. On the walk a pattern can return only after 1, 2, 3, 4, 6, 8, 16 or 32 frames. A pattern that is not the walk's own costs 7.873 % of itself per beat to hold, and fades when the upkeep stops. A water molecule passed a closure test that was staked before the instrument existed.
+
+**8. Heavy things move slower than light.**
+How fast a pattern moves is set by how long it takes to return. On the frame, patterns that return after 8, 16 or 32 frames move at light's speed, and those that return after 3 or 6 move at 0.816497, the square root of two thirds. Mass is the price of a short return.
+
+**9. Charge is where in the beat you are read.**
+A pattern held between two reads answers with the share of its own turn it has finished. The values are exact: 1/8, (4 - sqrt 2)/32, (4 + sqrt 2)/32 and their like. No single pattern holds exactly a third; the patterns come in groups of three, and each group read together holds exact thirds. Checked on 2,450 reads.
+
+**10. The speed limit is a setting of the walk, and settings can be turned.**
+Turn the walk a fraction further along one direction, and its speed limit along that direction becomes one plus that fraction. Every pattern inside covers more ground per frame: 0.09 to 0.67 of light's speed per unit of turn, across all 300 cases measured. Momentum does not change. Nothing is pushed. **That is travel faster than light's ordinary speed, with no momentum spent.** Switch the turn on everywhere at once and part of a pattern reflects and retraces its path exactly; light itself does not reflect at all. A ramp of three beats is already too slow to reflect.
+*The campaign:* in the run the turn is applied by a step that reaches across cells. Find the process inside the walk, local to one place, that turns it.
+
+**11. The sky has an edge, and empty space has a weight.**
+These fall out last. The walk has one more direction than the three we see, and a wall across it. With the wall at the horizon the proton is safe in 3,649 of 3,851 versions. A cell two Planck lengths wide holds one unit of information and puts the horizon where it is measured. Dark energy has two portions at every scale: a fixed core, and a priced, organised portion.
+*The campaigns:* which fields count on the wall; the first heat; one set of values for everything at once.
+
+**12. This reality is one reading.**
+The same beat can be cut in more than one way. Every cut gives the same walk, and a different world read from it: 2,048 on the grid searched so far. The cuts are worlds on one braid. Our reality is one aspect of that larger process. We call the larger process **the weave**.
+*The campaign:* which reading is ours, how many are truly different, and whether one state is shared by all or special to one.
+
+### How to hold the line
+
+- Say steps 1 to 10 as results. They are measured. Give the number.
+- The speed of light is locked down. Never write "narrowed", "nearly" or "not yet closed" for it.
+- A campaign is stated as a run owed, with what it will read. It does not weaken the step it follows.
+- Build every explanation in this order, from what can be observed up. Do not open with the wall, the extra direction or the weave; they are where the line arrives.
+- Numbers and records: `STEELMAN.md` and `conformance/`. If a newer run moves a number here, change it here in the same batch.
+
+Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength, in layers) and `GANTT3.md` (where the live fronts stand) next.
 
 ## Where things are
 

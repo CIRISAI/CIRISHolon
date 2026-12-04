@@ -53,7 +53,7 @@ try {
   for (const im of imps) {
     io[im.module] ??= {};
     if (im.kind === 'function') io[im.module][im.name] = () => 0;
-    else if (im.kind === 'memory') io[im.module][im.name] = new WebAssembly.Memory({ initial: 497, maximum: 497 });
+    else if (im.kind === 'memory') io[im.module][im.name] = new WebAssembly.Memory({ initial: 550, maximum: 550 });
     else if (im.kind === 'global') io[im.module][im.name] = 0;
     else if (im.kind === 'table') io[im.module][im.name] = new WebAssembly.Table({ initial: 1, element: 'anyfunc' });
   }
@@ -270,7 +270,7 @@ runScript('R5', ['R5'], () => {
 
 // ---- R6 ----------------------------------------------------------------------------------
 if (importCount !== 0) fail('R6', `module has ${importCount} import(s)`);
-if (pages !== 497) fail('R6', `memory is ${pages} pages, want 497`);
+if (pages !== 550) fail('R6', `memory is ${pages} pages, want 550`);
 info.R6 = `imports=${importCount}, pages=${pages}; earlier tiers' gates (gate.mjs, gate3.mjs, ...) are run separately`;
 
 // ---- report ----------------------------------------------------------------------------

@@ -1,8 +1,9 @@
 # LORENTZ-3C: the one-loop electron on the beat, with light on the beat's band and in its own cell
 
-DRAFT 3, not frozen. Written 2026-12-03 **after** an exploration whose numbers are listed in section 0
-and are not this campaign's reading; revised after two reviews (`r-3c`: 13 findings, then 2 blocking and 9 others, all taken) and
-before any run under it. Records will be `conformance/unify/lorentz3c_runs/`. `LORENTZ3_STAKE.md`,
+FROZEN 2026-12-03 after three review rounds (`r-3c`; last verdict: fix one item, then proceed; the item,
+the undecidable `c_4` check, is replaced below). Written 2026-12-03 **after** an exploration whose numbers are listed in section 0
+and are not this campaign's reading; No integral over a staked region at a staked regulator beyond those listed in section 0 was made
+before this freeze. Records will be `conformance/unify/lorentz3c_runs/`. `LORENTZ3_STAKE.md`,
 `LORENTZ1Q_STAKE.md` and `LORENTZ1R_STAKE.md` are used by reference where named. `LORENTZ3B_STAKE.md`
 (held) is superseded: its photon is photon B below and it is not run on its own.
 
@@ -91,19 +92,20 @@ added). It **settles** when it does not run and `|x_j(Wb) - x_j(Wa)| <= 1e-3`. A
 is "not read". An arm settles when its three axes do; one axis not read makes the arm not read.
 
 *Value and floor.* `X = (1/3) sum_j x_j(Wb)`,
-`N_x = 3 max(|x_j(T) - x_j(T2)|, |x_j(Wb) - x_j(Wa)|) + |K| max(|L_j(Wb)|, L_res)`, `N` the largest `N_x`,
-with `L_res = 1e-3`. LORENTZ-1Q's study gives that resolution for curves
+`N_x = 3 max(|x_j(T) - x_j(T2)|, |x_j(Wb) - x_j(Wa)|) + |K| max(|L_j(Wb)|, L_res,j)`, `N` the largest `N_x`,
+with `L_res,j = max(1e-3, r_j)` and `r_j = 1e-4 + |L_j(Wa) - L_j(Wb)| + 26 e` the running rule's own
+threshold on that axis. LORENTZ-1Q's study gives the resolution `1e-3` for curves
 `c_0 + c_1 mu + c_2 mu ln mu + c_3 mu^2 + c_4 mu^2 ln mu + c_5 mu^3` with `|c_4|, |c_5| <= 20`; a reviewer's
 check extends it to `|c_4| <= 35` and finds it fails at `55`. `c_1` and `c_2` are inside the solve's form
-and do not matter. The cube's seen points (`k = 1, 3, 5, 7`, an exact four-term solve) give
-`c_1, c_2, c_3 = -2.26, -0.13, 6.58`, larger than LORENTZ-1P's, so the bound on `c_4` is checked on the
-run: a five-term solve `{1, mu, mu ln mu, mu^2, mu^2 ln mu}` on `k = 5 .. 9` is printed for every axis, and
-if `|c_4| > 35` on an axis the floor is not established and the arm is not read. So `N` is `9.5e-3` or
-more: four per cent of the cube's seen value. The smallest logarithm a single doubly soft point carries
-on an axis, `6.7e-4`, is below `L_res`: "settles" means no logarithm above `1e-3` per `ln mu`.
+and do not matter. `c_4` cannot be measured on the run (a five-point solve moves it by `71` for an error
+of `4e-6` in `x`), but a `c_4` term raises `|L(Wa) - L(Wb)|` by `2.6e-5` for each unit, so a large one widens
+`r_j` and the floor with it. The five-term solve on `k = 5 .. 9` is printed as a report. So `N` is `9.5e-3`
+or more: four per cent of the cube's seen value. The smallest logarithm a single doubly soft point
+carries on an axis, `6.7e-4`, is below `1e-3`: "settles" means no logarithm above `L_res,j` per `ln mu`.
 
 *Alike.* The three axes of an arm are **alike** when the largest difference of their `x_j(Wb)` is at
-most `2e-4` (twice the `6e-5` noise of each, and a margin for the `mu^2` term below). The floor `N` is
+most `2e-4` (twice the `6e-5` noise of each and a margin; a `mu^2` term leaves nothing in the intercept
+and a `mu^2 ln mu` term `5.6e-7` for each unit). The floor `N` is
 the uncertainty of the common value, not the bar for alikeness.
 
 The steps `d(k) = x(k) - x(k - 1)` and their ratios are reported against `0.5` (a remainder falling as
@@ -127,7 +129,7 @@ Rust integrand its referee.
 - **CG1v (the speed).** The `v_j` the lane's driver divides by equals `vs_of(walk_matrix(list, p))`'s
   component `j` to `1e-14` at every staked `p`, for the beat, the reversed beat and the control list.
 - **CG3 (exact integrals).** `1/d` and `1/d^{3/2}`, `d = sum_a sin^2(l_a - c_a) + m^2`, `m = 0.2 / 2^k`,
-  `k = 0, 5, 9`, against an independent CPU quadrature written for the gate, to `1e-8`: centred at `c = 0`
+  `k = 0, 5, 7, 9`, against an independent CPU quadrature written for the gate, to `1e-8`: centred at `c = 0`
   on the zone, on arm K's cube, on each of the four tetrahedra and on the cell; centred at
   `c = (pi / 3, 0, 0)` on the cube (a half peak on a face); centred at `c = (0.666, 0.666, 0.666)` on the
   cube and the cell; and centred at `c = (pi / 3 +- 0.8 m, 0, 0)` on the cube (the face node moved
@@ -142,12 +144,14 @@ Rust integrand its referee.
   the exploration) and at the eight corners with the part outside the zone left out.
 - **CG7 (Ward).** `ward_residual_l` on `beat_list()`, `beat_rev_list()`, `control_list()` `<= 1e-12` at 20
   fixed `(k, q)`.
-- **CG8 (the axes).** On the beat under photon W, in arm N and in arm K: the three `delta_j(mu_k)`
+- **CG7b (reversal, pointwise).** LORENTZ-3's G8 residual (`reversal_covariance_residual_for`) with
+  photon W of each list, at 20 fixed `(z, p, l)`: `<= 1e-12`. It decides S4's bar.
+- **CG8 (the axes).** On the beat under photon W, in arm N, arm K and arm V: the three `delta_j(mu_k)`
   agree to `8e-6 + 1.5 mu_k^2` at every regulator of the run. The cyclic permutation of the axes with a
   shift of one frame carries `Sigma(p)` into its conjugate by a unitary that depends on `p`, so the axes
-  agree to order `p^2`, not exactly; the seen spreads are `0.6` to `0.8 mu^2` (`3.6e-4` at `k = 3`, `3.1e-5` at
-  `k = 5`). A larger difference is a defect.
-- **CG9 (the photon's soft points).** `w_B(2 k_n) <= 1e-6` at all 36 nodes of each list used, and
+  agree to order `p^2`, not exactly; the seen spreads are `0.156 mu^2 |ln mu|` (`3.6e-4` at `k = 3`, `3.1e-5` at `k = 5`), under the bar by a
+  factor of two or more. A larger difference is a defect.
+- **CG9 (the photon's soft points).** `w_B(2 k_n) <= 1e-6` at every node of each list used, and
   `w_B > 1e-3` at 1000 fixed points of the cube at distance above `0.05` from `l = 0`.
 - **S1 as a gate (arm N runs at the measured slope).** Arm N is QR on each axis, kind log-like, with
   `L_j(Wb)` within `1e-3` of `-6.349 / (16 pi^2) = -0.04021` (the bar is `L_res`; from the seen points alone
@@ -180,15 +184,17 @@ Rust integrand its referee.
 - **S3 (the cell; blind in its value).** Arm V settles. `X_V - X_K` is reported; no value is predicted.
   That it settles follows from the cell lying inside the cube; the difference is what is unseen.
 - **S4 (reversal; blind).** `beat_rev_list()` with its own photon W on arm K's cube settles and its `X`
-  agrees with `X_K` within `N`.
+  agrees with `X_K` within `2e-4` if CG7b passes (the reversed integrand at `(-p, -l)` is then the forward
+  one transposed and the cube is symmetric under `l -> -l`), within `N` if it does not.
 - **S5 (one field per beat; blind).** Met if photon B on arm K's cube settles on all three axes and its
   three `x_j(Wb)` are not alike, or if one or more axes run while another does not. Not met
   otherwise.
-- **S6 (the beat against the frame; pre-registered comparison).** `X / 3` is formed for arm K, arm V
+- **S6 (the beat against the frame; a record, fixed before the run).** `X / 3` is formed for arm K, arm V
   and S7's two cubes. Met if `D_C = 0.0764796` lies between the smallest and the largest of the four,
   widened on each side by LORENTZ-1Q's `N = 2.84e-3`. The single frame's cut is the whole cell zone and
-  these regions are about a twenty-seventh of it, so the readings differ in kind; the comparison is
-  fixed here so that it is not made after the fact.
+  these regions are about a twenty-seventh of it, so the readings differ in kind. On the seen numbers it
+  is met by the widening alone (the difference is `4e-4`); it is fixed here so that it is not made after
+  the fact.
 - **S7 (the size of the cube; blind measurement).** Photon W on the cubes `|l_a| <= 0.30 pi` and
   `|l_a| <= 0.40 pi` (neither holds a doubly soft point other than `0`; the second has the face nodes
   inside). Each is read by the rule of section 1 and its `X` reported against `X_K`: how much of the
@@ -199,7 +205,8 @@ Rust integrand its referee.
 - **Z1 no reading.** A gate (S1 included) fails, a plant does not return as stated, or arm K or arm V
   is not read.
 - **Z3 the cut does not stop the running.** An axis of arm K or of arm V runs. The sphere measurement
-  is then made at every soft point and node in the region and reported.
+  is then made at every soft point and node in the region and reported (also when the other arm is not
+  read and the outcome is Z1).
 - **Z4 settles, not alike.** Both settle and, in one or both, the three axes are not alike. By CG8's
   argument this is a defect and is reported as one.
 - **Z2 regulator-free and alike.** Both settle and in each the three axes are alike. The values are

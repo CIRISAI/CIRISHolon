@@ -177,7 +177,7 @@ pub static SCENES: [StoryScene; 12] = [
             "THE BRAID. A frame has three places: outer (a half step first and last), middle (a half step second and fourth) and centre (the one full step). In frame one the directions x, y, z hold outer, middle, centre; in frame two, y, z, x; in frame three, z, x, y. Each frame the strand that was outer takes the centre and passes in front of the other two, and after three frames every strand is home. The braid is driven by the engine's frame counter (`Walk3::frames`), and the five beads are the current frame's sub-steps.",
             "The cell and the frame are `holon_closure::frame::PLANCK_LENGTH_M` and `PLANCK_TIME_S` (CODATA 2018, typed from memory of the tables and checked by the module's consistency tests). The control sets engine frames per second of the visitor's time, at most one engine frame per drawn frame, and a step of the whole lattice is heavy, so the control stops at twelve frames a second.",
         ],
-        home: (-35.75, 0.72, 0.5),
+        home: (-35.72, 0.72, 0.5),
     },
     StoryScene {
         n: 2,

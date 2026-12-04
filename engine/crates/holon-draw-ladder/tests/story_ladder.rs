@@ -5,7 +5,7 @@
 
 use holon_closure::frame::{self, Universe};
 use holon_draw::ladder::{visible, Band, Z_MAX, Z_MIN};
-use holon_draw_ladder::scenes::frame::{decade_levels, scene1_marks, Scene1Params, Gap, Grid, CELL_TAG, GAP_RUN_S, GAP_UNIT, GRID_UNIT, RUN_FRAMES, WALL_TAG, WORLD_LINE_TAG};
+use holon_draw_ladder::scenes::frame::{ring_levels, scene1_marks, Scene1Params, Gap, Grid, CELL_TAG, GAP_RUN_S, GAP_UNIT, GRID_UNIT, RUN_FRAMES, WALL_TAG, WORLD_LINE_TAG};
 use holon_draw_ladder::scenes::horizon::{Horizon, EDGE_TAG, ENGINE_TAG, FINAL_TAG};
 use holon_draw_ladder::story;
 use holon_draw_ladder::{Ladder, Scene};
@@ -210,20 +210,20 @@ fn grid_cloud_marks_are_the_walks_densities_and_a_pure_function() {
     let peak = rho.iter().cloned().fold(0.0, f64::max);
     let mut want: Vec<([i32; 3], u8)> = (0..N)
         .filter(|&i| rho[i] > 0.0 && rho[i] / peak >= 0.02)
-        .map(|i| ([(i & 63) as i32 - 32, ((i >> 6) & 63) as i32 - 32, (i >> 12) as i32 - 32], (50.0 + 200.0 * (rho[i] / peak).sqrt()) as u8))
+        .map(|i| ([(i & 63) as i32 - 32, ((i >> 6) & 63) as i32 - 32, (i >> 12) as i32 - 32], (90.0 + 165.0 * (rho[i] / peak).sqrt()) as u8))
         .collect();
     want.truncate(1400); // the cloud stops at its budget, in site-index order
     let got: Vec<([i32; 3], u8)> = marks.iter().take_while(|m| m.kind == Kind::Sphere).map(|m| ([0, 1, 2].map(|k| (m.pos[k] / half).round() as i32), m.rgba[3])).collect();
     assert!(got.len() > 10, "{} motes lit", got.len());
     assert_eq!(got, want, "every site above the cull is a mote, in site-index order, at the engine's density");
-    // after the cloud: the reach (box, path, eight corners), 90 rods, five beads, the holon last
+    // after the cloud: the reach (box, path, eight corners), 216 rods, five beads, the holon last
     let rest = &marks[got.len()..];
-    assert_eq!(rest.len(), 10 + 90 + 5 + 1);
+    assert_eq!(rest.len(), 10 + 216 + 5 + 1);
     assert_eq!(rest[0].kind, Kind::Box);
     assert_eq!(rest[1].tag, WORLD_LINE_TAG);
     assert_eq!(rest[9].tag, WALL_TAG);
-    assert!(rest[10..100].iter().all(|m| m.kind == Kind::Rod) && rest[100..105].iter().all(|m| m.kind == Kind::Sphere));
-    assert_eq!(rest[105].tag, CELL_TAG);
+    assert!(rest[10..226].iter().all(|m| m.kind == Kind::Rod) && rest[226..231].iter().all(|m| m.kind == Kind::Sphere));
+    assert_eq!(rest[231].tag, CELL_TAG);
     assert_eq!(marks.iter().filter(|m| m.kind == Kind::Line).count(), 1, "no lattice line");
     // the cap: everything before the holon stops at cap - 1, the holon is always written
     let small = scene1_marks(&w, &Scene1Params { cap: 50, ..p });
@@ -287,6 +287,7 @@ fn the_limit_is_drawn_at_one_cell_per_frame() {
 fn the_braid_returns_every_strand_home_after_three_engine_frames_and_the_centre_is_z_x_y() {
     use holon_draw_ladder::scenes::frame::{braid_place, braid_substeps, Place};
     let mut g = Grid::new();
+    g.step_frames(0); // the walk is built and takes its first frame when the scene is first wanted
     let outer_in = [0usize, 1, 2]; // x, y, z in frames 1, 2, 3
     let middle_in = [1usize, 2, 0];
     let centre_in = [2usize, 0, 1]; // z, x, y
@@ -360,15 +361,15 @@ fn the_gaps_shells_count_cells_in_powers_of_ten_and_the_walk_below_shrinks_to_a_
     let mut gap = Gap::above(&g);
     assert_eq!(gap.frames(), 12, "the gap draws the walk of scene 1");
     let cell = frame::PLANCK_LENGTH_M / 10f64.powi(GAP_UNIT);
-    let sage = |m: &&holon_draw::Instance| m.rgba[..3] == [143, 195, 171];
+    let sage = |m: &&holon_draw::Instance| m.rgba[..3] == [190, 228, 208];
     let mut widths = Vec::new();
     for z in [-34.4, -33.0, -30.0, -25.0, -20.0] {
         let mpp = 10f64.powf(z - GAP_UNIT as f64);
-        let levels = decade_levels(z);
+        let levels = ring_levels(z);
         assert!(!levels.is_empty(), "no shell at z = {z}");
-        for (e, w) in &levels {
-            let px = cell * 10f64.powi(*e) / mpp;
-            assert!((14.0..=30000.0).contains(&px) && *w > 0.0 && *w <= 1.0, "z = {z}: shells of 10^{e} cells are {px} px wide");
+        for (cells, w) in &levels {
+            let px = cell * *cells / mpp;
+            assert!((14.0..=30000.0).contains(&px) && *w > 0.0 && *w <= 1.0, "z = {z}: rings of {cells} cells are {px} px wide");
         }
         let t = gap.tiles(z, 0.0, 1.0);
         // a dot at each of the eight corners of each shell's cube, on a power of ten cells
@@ -376,12 +377,12 @@ fn the_gaps_shells_count_cells_in_powers_of_ten_and_the_walk_below_shrinks_to_a_
         assert_eq!(dots.len(), 8 * levels.len(), "z = {z}: eight corners to a shell");
         for m in &dots {
             assert!(m.pos[0].abs() == m.pos[1].abs() && m.pos[1].abs() == m.pos[2].abs());
-            let n = (m.pos[0].abs() as f64 / cell).log10();
-            assert!((n - n.round()).abs() < 1e-3 && levels.iter().any(|(e, _)| *e == n.round() as i32), "z = {z}: a corner at 10^{n} cells is on no level");
+            let n = m.pos[0].abs() as f64 / cell;
+            assert!(levels.iter().any(|(c, _)| (c - n).abs() < 1e-3 * c), "z = {z}: a corner at {n} cells is on no ring");
         }
-        // faint translucent spheres, while they are small enough to be shells and not the sky
-        let shells = t[1].marks.iter().filter(|m| m.kind == Kind::Sphere).filter(sage).count();
-        assert_eq!(shells, levels.iter().filter(|(e, _)| cell * 10f64.powi(*e) / mpp < 520.0).count(), "z = {z}");
+        // faint rings (three planes), while they are small enough to be rings and not the sky
+        let rings = t[1].marks.iter().filter(|m| m.kind == Kind::Line).filter(sage).count();
+        assert_eq!(rings, 192 * levels.iter().filter(|(c, _)| cell * *c / mpp < 4000.0).count(), "z = {z}: a soft and a bright ring in each of three planes, 32 segments each, to a level");
         assert!(t.iter().flat_map(|t| t.marks.iter()).all(|m| m.kind != Kind::Quad), "no flat grid");
         // the front of the walk's light: twelve cells out, and how wide that is on the screen
         let front = find(&t, WALL_TAG).pos[0] as f64;

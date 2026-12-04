@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "qvm.mps",
   "name": "the certified matrix-product state",
   "plain": "A weakly entangled circuit carried as a chain of small tensors, with a bound on what was thrown away.",
@@ -19,9 +19,12 @@
     }
   ],
   "views": [],
-  "certificate": {
-    "kind": "none"
-  },
+  "reads": [],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "row": {
     "path": "TIERS.md",
     "quote": "| certified MPS | low-entanglement circuits | the discarded weight `Σ√w`, a true 2-norm bound | BUILT for ACUITY-2 |"

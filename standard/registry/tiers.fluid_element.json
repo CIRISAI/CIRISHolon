@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "tiers.fluid_element",
   "name": "the fluid element",
   "plain": "A small cell of liquid: its density, and its momentum read on the cell's faces. The one row of the ladder with both halves of a tier on record: a chart that closes, and a block the gate refuses to drop.",
@@ -44,8 +44,17 @@
   "views": [
     {
       "id": "staggered_chart",
-      "reads": "density in cells and momentum on the cell faces within `0.25 Å`: the chart whose continuity defect was read",
-      "consumers": [
+      "reads": "density in cells and momentum on the cell faces within `0.25 Å`: the chart whose continuity defect was read"
+    },
+    {
+      "id": "hydrodynamic_block",
+      "reads": "`H` = `(ρ, j_L)`: the density and the longitudinal current at the box's longest wavelength"
+    }
+  ],
+  "reads": [
+    {
+      "id": "staggered_chart/continuity",
+      "readers": [
         {
           "id": "continuity",
           "kind": "law",
@@ -57,14 +66,19 @@
             "quantity": "the continuity defect `D` of the chart on the 36-cycle aligned average: the root of the squared miss of each cell's occupancy change over its square; the bar is the stake's `D ≤ 0.2`, set before the read (RESPONSE-1 Amendment 5, REPLACE-1 G1)",
             "bound": 0.2,
             "unit": "relative"
-          }
+          },
+          "reads": [
+            "staggered_chart"
+          ]
         }
-      ]
+      ],
+      "joint": {
+        "is": "single"
+      }
     },
     {
-      "id": "hydrodynamic_block",
-      "reads": "`H` = `(ρ, j_L)`: the density and the longitudinal current at the box's longest wavelength",
-      "consumers": [
+      "id": "hydrodynamic_block/own_next_state",
+      "readers": [
         {
           "id": "own_next_state",
           "kind": "target",
@@ -76,9 +90,58 @@
             "quantity": "the held-out R² the target loses when a block leaves the dictionary, under ordered admission; `β = 0.02` is the one budget REPLACE-1 was read at (OBJECTIVE1_PREREG.md: 'read it at ONE budget (`β = 0.02`) and ONE cadence')",
             "bound": 0.02,
             "unit": "relative"
-          }
+          },
+          "reads": [
+            "hydrodynamic_block"
+          ]
         }
-      ]
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "continuity",
+          "kind": "law",
+          "stated": {
+            "path": "conformance/replace1/REPLACE1_PREREG.md",
+            "quote": "The staggered chart's continuity defect on the three 200 m/s longitudinal arms, 36-cycle aligned average, `D ≤ 0.2`"
+          },
+          "budget": {
+            "quantity": "the continuity defect `D` of the chart on the 36-cycle aligned average: the root of the squared miss of each cell's occupancy change over its square; the bar is the stake's `D ≤ 0.2`, set before the read (RESPONSE-1 Amendment 5, REPLACE-1 G1)",
+            "bound": 0.2,
+            "unit": "relative"
+          },
+          "reads": [
+            "staggered_chart"
+          ]
+        },
+        {
+          "id": "own_next_state",
+          "kind": "target",
+          "stated": {
+            "path": "conformance/replace1/REPLACE1_RESULTS.md",
+            "quote": "The hydrodynamic block `(ρ, j^L)` is the candidate. The target is its own next state."
+          },
+          "budget": {
+            "quantity": "the held-out R² the target loses when a block leaves the dictionary, under ordered admission; `β = 0.02` is the one budget REPLACE-1 was read at (OBJECTIVE1_PREREG.md: 'read it at ONE budget (`β = 0.02`) and ONE cadence')",
+            "bound": 0.02,
+            "unit": "relative"
+          },
+          "reads": [
+            "hydrodynamic_block"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
     }
   ],
   "regime": "Two readings on two carriers of the same derived model of water (not water). The closure: the rigid operator driven at 200 m/s, three longitudinal arms, 36 cycles pooled, 8 cells. The price: the rigid operator at 293 K in equilibrium, three seeds, lag 1 ps, ordered admission (Amendment 1).",
@@ -86,30 +149,39 @@
     0.0033,
     0.039
   ],
-  "certificate": {
-    "kind": "closure",
-    "for": {
-      "view": "staggered_chart",
-      "consumer": "continuity"
-    },
-    "bound": {
-      "value": 0.18,
-      "unit": "relative"
-    },
-    "basis": "realised",
-    "evidence": [
-      {
-        "path": "conformance/water_observatory/RESPONSE1_RESULTS.md",
-        "sha256": "f2feaecd456b7d782f8225c389253daf10284b46b8cb5289766b06d99024dae0",
-        "quote": "on the graded 36-cycle aligned average: **`D = 0.180`, SE `0.058`**"
+  "certificates": [
+    {
+      "kind": "closure",
+      "for": {
+        "read": "staggered_chart/continuity",
+        "of": "reader",
+        "reader": "continuity"
       },
-      {
-        "path": "conformance/replace1/REPLACE1_RESULTS.md",
-        "sha256": "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6",
-        "quote": "`D_lead 0.180`, SE `0.058`, `D_tail 0.689`, `α 1.03`, `R² 0.97`"
-      }
-    ]
-  },
+      "bound": {
+        "value": 0.18,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "conformance/water_observatory/RESPONSE1_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "f2feaecd456b7d782f8225c389253daf10284b46b8cb5289766b06d99024dae0"
+          },
+          "quote": "on the graded 36-cycle aligned average: **`D = 0.180`, SE `0.058`**"
+        },
+        {
+          "path": "conformance/replace1/REPLACE1_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6"
+          },
+          "quote": "`D_lead 0.180`, SE `0.058`, `D_tail 0.689`, `α 1.03`, `R² 0.97`"
+        }
+      ]
+    }
+  ],
   "carried_by": "own_next_state",
   "drops": [
     {
@@ -141,8 +213,8 @@
   ],
   "price": {
     "for": {
-      "view": "hydrodynamic_block",
-      "consumer": "own_next_state"
+      "read": "hydrodynamic_block/own_next_state",
+      "reader": "own_next_state"
     },
     "value": 0.039,
     "se": 0.0073,
@@ -155,17 +227,26 @@
     "evidence": [
       {
         "path": "conformance/replace1/REPLACE1_RESULTS.md",
-        "sha256": "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6",
+        "digest": {
+          "alg": "sha-256",
+          "value": "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6"
+        },
         "quote": "`(ρ, j_L)` **`+0.0390 ± 0.0073`** (`−0.0066 / −0.0048`)"
       },
       {
         "path": "conformance/replace1/REPLACE1_RESULTS.md",
-        "sha256": "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6",
+        "digest": {
+          "alg": "sha-256",
+          "value": "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6"
+        },
         "quote": "all three seeds: `(ρ, j_L)` survives alone, REFUSED at **`+0.0622 / +0.0390 / +0.1039`**"
       },
       {
         "path": "conformance/replace1/OBJECTIVE1_RESULTS.md",
-        "sha256": "0c8b65e9b600748b6363bf7296723236fa6817daccc7c9eee73ed828cec2db18",
+        "digest": {
+          "alg": "sha-256",
+          "value": "0c8b65e9b600748b6363bf7296723236fa6817daccc7c9eee73ed828cec2db18"
+        },
         "quote": "the largest `β*` of any dropped block is `+0.0033` (C, seed 2, 1 ps), and the smallest `β*` of `H` is `+0.0390`"
       }
     ]

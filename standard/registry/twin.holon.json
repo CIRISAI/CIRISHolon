@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "twin.holon",
   "name": "the twin's layer holon",
   "plain": "Globe layer: the coarse-tier cells of the R5 demonstration (host kind x access network, laid out as a patch near Zurich; not places), each certified, refused or not evaluated with its binding bound and margin, and the per-tier certificate table.",
@@ -22,18 +22,31 @@
   "views": [
     {
       "id": "picture",
-      "reads": "what the layer draws on the twin's page",
-      "consumers": [
-        {
-          "id": "twin_page",
-          "kind": "renderer"
-        }
-      ]
+      "reads": "what the layer draws on the twin's page"
     }
   ],
-  "certificate": {
-    "kind": "none"
-  },
+  "reads": [
+    {
+      "id": "picture/twin_page",
+      "readers": [
+        {
+          "id": "twin_page",
+          "kind": "renderer",
+          "reads": [
+            "picture"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "not_claimed": [
     "The twin's ledger classes this claim MODEL. Here that is `simulated`: the output of the twin's simulation over its own stated inputs, which are themselves MODEL.",
     "Nothing in this repository computes or checks it. Its engine is the twin's, not held here, so this declaration waits. Its standing is `rung` for want of a better word: a layer is not a scale.",

@@ -1,0 +1,48 @@
+{
+  "expect": "holds",
+  "answers": ["holds", "holds", "holds"],
+  "same_answer": [1, 2],
+  "declarations": [
+    {
+      "spec": "ciris/hsl/0",
+      "statement": "cut",
+      "id": "ours",
+      "name": "ours",
+      "plain": "The context these declarations were written in. It fixes nothing a checker can compare.",
+      "kind": "frame",
+      "default": true,
+      "source": [{"path": "standard/vectors/fixture/record.txt"}]
+    },
+    {
+      "spec": "ciris/holon-decl/0",
+      "id": "v.native",
+      "name": "a vector",
+      "plain": "A declaration made to be checked.",
+      "status": "declared",
+      "standing": "rung",
+      "carrier": {"state": "one number"},
+      "step": {"kind": "static"},
+      "below": [],
+      "source": [{"path": "standard/vectors/fixture/record.txt"}],
+      "views": [{"id": "reading", "reads": "the number", "consumers": [{"id": "screen", "kind": "renderer", "budget": {"quantity": "position", "bound": 1.0, "unit": "px"}}, {"id": "momentum", "kind": "law", "stated": {"path": "standard/vectors/fixture/law.txt"}, "budget": {"quantity": "defect", "bound": 0.05, "unit": "relative"}}]}],
+      "certificate": {"kind": "bound", "for": {"view": "reading", "consumer": "momentum"}, "bound": {"value": 0.01, "unit": "relative"}, "basis": "price", "evidence": [{"path": "standard/vectors/fixture/record.txt", "sha256": "2ef465caa982d323351b90e6d501fb79375cb07fffddaa4326a062fce6f03c97"}]},
+      "regime": "the regime it was declared in"
+    },
+    {
+      "spec": "ciris/hsl/0",
+      "id": "v.migrated",
+      "name": "a vector",
+      "plain": "A declaration made to be checked.",
+      "status": "declared",
+      "standing": "rung",
+      "carrier": {"state": "one number"},
+      "step": {"kind": "static"},
+      "below": [],
+      "source": [{"path": "standard/vectors/fixture/record.txt"}],
+      "views": [{"id": "reading", "reads": "the number"}],
+      "reads": [{"id": "reading/screen", "readers": [{"id": "screen", "kind": "renderer", "budget": {"quantity": "position", "bound": 1.0, "unit": "px"}, "reads": ["reading"]}], "joint": {"is": "single"}}, {"id": "reading/momentum", "readers": [{"id": "momentum", "kind": "law", "stated": {"path": "standard/vectors/fixture/law.txt"}, "budget": {"quantity": "defect", "bound": 0.05, "unit": "relative"}, "reads": ["reading"]}], "joint": {"is": "single"}}, {"id": "all", "readers": [{"id": "screen", "kind": "renderer", "budget": {"quantity": "position", "bound": 1.0, "unit": "px"}, "reads": ["reading"]}, {"id": "momentum", "kind": "law", "stated": {"path": "standard/vectors/fixture/law.txt"}, "budget": {"quantity": "defect", "bound": 0.05, "unit": "relative"}, "reads": ["reading"]}], "order": {"among": "not_stated"}, "joint": {"is": "not_measured"}}],
+      "certificates": [{"kind": "bound", "for": {"read": "reading/momentum", "of": "reader", "reader": "momentum"}, "bound": {"value": 0.01, "unit": "relative"}, "basis": "price", "evidence": [{"path": "standard/vectors/fixture/record.txt", "digest": {"alg": "sha-256", "value": "2ef465caa982d323351b90e6d501fb79375cb07fffddaa4326a062fce6f03c97"}}]}],
+      "regime": "the regime it was declared in"
+    }
+  ]
+}

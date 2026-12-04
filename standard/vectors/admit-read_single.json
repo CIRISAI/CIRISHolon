@@ -1,0 +1,30 @@
+{
+  "expect": "holds",
+  "declarations": [
+    {
+      "spec": "ciris/hsl/0",
+      "statement": "cut",
+      "id": "ours",
+      "name": "ours",
+      "plain": "The context these declarations were written in. It fixes nothing a checker can compare.",
+      "kind": "frame",
+      "default": true,
+      "source": [{"path": "standard/vectors/fixture/record.txt"}]
+    },
+    {
+      "spec": "ciris/hsl/0",
+      "id": "v.base",
+      "name": "a vector",
+      "plain": "A declaration made to be checked.",
+      "status": "declared",
+      "standing": "rung",
+      "carrier": {"state": "one number"},
+      "step": {"kind": "static"},
+      "below": [],
+      "source": [{"path": "standard/vectors/fixture/record.txt"}],
+      "views": [{"id": "reading", "reads": "the number"}],
+      "reads": [{"id": "reading/screen", "readers": [{"id": "screen", "kind": "renderer", "budget": {"quantity": "position", "bound": 1.0, "unit": "px"}, "reads": ["reading"]}], "joint": {"is": "single"}}],
+      "certificates": [{"kind": "none"}]
+    }
+  ]
+}

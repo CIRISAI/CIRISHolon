@@ -615,7 +615,7 @@ n_hdl=$(cargo test -q -p holon-draw-ladder -- --list 2>/dev/null | grep -c ': te
 cargo test -q -p holon-draw-ladder 2>/dev/null >/dev/null \
   && ok "holon-draw-ladder: rungs tile the range, a pixel spans the same metres on every window, the hadron chain solves and steps" \
   || no "holon-draw-ladder: rungs tile the range, a pixel spans the same metres on every window, the hadron chain solves and steps"
-# The holon declaration, version 0 (standard/HOLON-DECL.md): the registry compiles; the engine's
+# The Holon Situation Language and the holon declaration it extends (standard/HSL-DRAFT.md, HOLON-DECL.md): the registry compiles; the engine's
 # ladder agrees with it in the name, unit, status and cuts of every rung and draws no rung that
 # is not declared, with the same marks, band, label and joins; every refusal of the vocabulary is
 # expected by a known-answer vector; and standard/HOLONS.md is what the registry generates. A

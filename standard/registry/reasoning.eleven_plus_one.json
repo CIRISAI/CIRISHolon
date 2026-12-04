@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "reasoning.eleven_plus_one",
   "name": "the eleven kinds and the remainder, on their own carrier",
   "plain": "Eleven kinds of change in a record, plus what is left over, tested on 269 of this programme's own corrections by two blind coders.",
@@ -23,9 +23,12 @@
     }
   ],
   "views": [],
-  "certificate": {
-    "kind": "none"
-  },
+  "reads": [],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "row": {
     "path": "TIERS.md",
     "quote": "MEASURED (`conformance/record/RECORD1_RESULTS.md`); the transition map's succession rules ABSENT"

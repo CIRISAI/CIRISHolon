@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "qvm.tableau",
   "name": "the stabilizer tableau",
   "plain": "A circuit of Clifford gates carried exactly as a table of signs.",
@@ -19,9 +19,12 @@
     }
   ],
   "views": [],
-  "certificate": {
-    "kind": "none"
-  },
+  "reads": [],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "row": {
     "path": "TIERS.md",
     "quote": "BANKED. Parity with single-threaded stim on one core for SINGLE-SHOT tableau simulation at `d = 221`"

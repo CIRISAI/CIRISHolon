@@ -1,9 +1,8 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "cosmos.frame",
   "name": "the universe as a grid of frames",
   "plain": "The universe taken as one holon that runs on a grid: a cell of one Planck length, a frame of one Planck time, light moving one cell per frame. The horizon grows toward a final size N and never passes it; the grid, the age, the remaining life and the Record's written share are the parameters of this declaration, each stated once with its inputs and its formula. The two sectors take opposite step orders, the CPT-consistent pairing, with no CP phase in the decay. The walk on this grid is measured in a two-sector leptogenesis model: on frames of fixed duration the two step orders differ at first order in one over the frame count with the predicted coefficient (the declaration cosmos.frame_walk); the observed excess puts the origin of matter at 1.25e16 to 1.85e16 GeV, no lower than 1.25e16 GeV (5.56e4 to 2.55e4 frames per Hubble time); at inputs fixed in advance the walk gives a final horizon 1.929 times the measured one, and the lightest neutrino 2.24 meV with normal ordering summing to 61.36 meV (the declaration cosmos.frame_join). The floor claim of this declaration is on the ladder with a fixed number of frames per Hubble time: the order coefficient's maximum is at least 0.294581. The cell is exactly one Planck length.",
-
   "status": "measured",
   "standing": "recorded",
   "carrier": {
@@ -72,8 +71,13 @@
   "views": [
     {
       "id": "order_difference_fixed_count_ladder",
-      "reads": "the walk's order difference D(n) = (Tr_RE - Tr_ER) / Tr_sym, as its first-order coefficient c = lim n D(n), maximised over the reader's rate, measured on the walk with a FIXED NUMBER n of frames per Hubble time (edges_geo(n, 0): the frame width proportional to the age) on the ladder n = 16, 32, 64, 128, 256, 512 by Richardson; the frame of fixed duration, one Planck time, is the view of cosmos.frame_walk",
-      "consumers": [
+      "reads": "the walk's order difference D(n) = (Tr_RE - Tr_ER) / Tr_sym, as its first-order coefficient c = lim n D(n), maximised over the reader's rate, measured on the walk with a FIXED NUMBER n of frames per Hubble time (edges_geo(n, 0): the frame width proportional to the age) on the ladder n = 16, 32, 64, 128, 256, 512 by Richardson; the frame of fixed duration, one Planck time, is the view of cosmos.frame_walk"
+    }
+  ],
+  "reads": [
+    {
+      "id": "order_difference_fixed_count_ladder/frame_order_statement_fixed_count",
+      "readers": [
         {
           "id": "frame_order_statement_fixed_count",
           "kind": "target",
@@ -85,54 +89,78 @@
             "quantity": "the least maximum of the order coefficient c at which the root documents' statement of c at its maximum is read; the value is this declaration's own and owed ratification",
             "bound": 0.29,
             "unit": "coefficient"
-          }
+          },
+          "reads": [
+            "order_difference_fixed_count_ladder"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "regime": "the two-flavour pure-reader walk of the holon-baryo crate, washout strengths K = 8 to 46 at flavour mixes p = 0.3 and 0.5, the reader's rate scanned over 1e-2 to 1e4 in units of the expansion rate, n = 16 to 512 frames per e-fold by Richardson (FRAME_COEFF.md)",
+  "certificates": [
+    {
+      "kind": "floor",
+      "for": {
+        "read": "order_difference_fixed_count_ladder/frame_order_statement_fixed_count",
+        "of": "reader",
+        "reader": "frame_order_statement_fixed_count"
+      },
+      "bound": {
+        "value": 0.294581,
+        "unit": "coefficient"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "conformance/baryo/overshoot1/FRAME_COEFF.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "b708994ac9dc5a8d9bfdc61900be84f68d7e713bccf1fdf21ad5d748e3959404"
+          },
+          "quote": "8   0.3     3.6912   -1.23818e-4    2.7e-5    1.19011e-1    5.9e-6      0.2112    2.94581e-1      true"
+        },
+        {
+          "path": "engine/crates/holon-baryo/src/walk.rs",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ae7f46aa85b9912b1c5b8d1dc28c8e5cb44aecc1f8b5b90d637f728a42b0013"
+          },
+          "quote": "pub fn order_defect(k: f64, p: f64, kappa: f64, n: f64) -> (f64, f64, f64, f64) {"
+        },
+        {
+          "path": "engine/crates/holon-baryo/src/lib.rs",
+          "digest": {
+            "alg": "sha-256",
+            "value": "73f4bc99f9953dfd53ad6b48607006592d97b7b03ea2e798a4eac1e0b3c61c86"
+          },
+          "quote": "This crate is the referee's second instrument for `conformance/baryo/BARYO_REPRO0_PREREG_DRAFT.md`"
+        },
+        {
+          "path": "engine/crates/holon-baryo/tests/frame_coeff.rs",
+          "digest": {
+            "alg": "sha-256",
+            "value": "3ec1563364f954b425ba969c46352803e5abb424736c1459010b160997d16305"
+          },
+          "quote": "fn f_table_4_lowest_maximum_is_reproduced() {"
+        },
+        {
+          "path": "engine/crates/holon-baryo/examples/frame_coeff.rs",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9b747d03f1e23e8906f3a1e1e7458f7aa427e00deb67f3a3756bc65c2062056c"
+          },
+          "quote": "This measures the order coefficient on the ladder with a fixed number of frames per Hubble time, in the two-flavour leptogenesis model."
+        },
+        {
+          "gate": "holon-baryo: the instrument suite passes (staked reproduction tests are ignored by design)"
         }
       ]
     }
   ],
-  "regime": "the two-flavour pure-reader walk of the holon-baryo crate, washout strengths K = 8 to 46 at flavour mixes p = 0.3 and 0.5, the reader's rate scanned over 1e-2 to 1e4 in units of the expansion rate, n = 16 to 512 frames per e-fold by Richardson (FRAME_COEFF.md)",
-  "certificate": {
-    "kind": "floor",
-    "for": {
-      "view": "order_difference_fixed_count_ladder",
-      "consumer": "frame_order_statement_fixed_count"
-    },
-    "bound": {
-      "value": 0.294581,
-      "unit": "coefficient"
-    },
-    "basis": "realised",
-    "evidence": [
-      {
-        "path": "conformance/baryo/overshoot1/FRAME_COEFF.md",
-        "sha256": "b708994ac9dc5a8d9bfdc61900be84f68d7e713bccf1fdf21ad5d748e3959404",
-        "quote": "8   0.3     3.6912   -1.23818e-4    2.7e-5    1.19011e-1    5.9e-6      0.2112    2.94581e-1      true"
-      },
-      {
-        "path": "engine/crates/holon-baryo/src/walk.rs",
-        "sha256": "9ae7f46aa85b9912b1c5b8d1dc28c8e5cb44aecc1f8b5b90d637f728a42b0013",
-        "quote": "pub fn order_defect(k: f64, p: f64, kappa: f64, n: f64) -> (f64, f64, f64, f64) {"
-      },
-      {
-        "path": "engine/crates/holon-baryo/src/lib.rs",
-        "sha256": "73f4bc99f9953dfd53ad6b48607006592d97b7b03ea2e798a4eac1e0b3c61c86",
-        "quote": "This crate is the referee's second instrument for `conformance/baryo/BARYO_REPRO0_PREREG_DRAFT.md`"
-      },
-      {
-        "path": "engine/crates/holon-baryo/tests/frame_coeff.rs",
-        "sha256": "3ec1563364f954b425ba969c46352803e5abb424736c1459010b160997d16305",
-        "quote": "fn f_table_4_lowest_maximum_is_reproduced() {"
-      },
-      {
-        "path": "engine/crates/holon-baryo/examples/frame_coeff.rs",
-        "sha256": "9b747d03f1e23e8906f3a1e1e7458f7aa427e00deb67f3a3756bc65c2062056c",
-        "quote": "This measures the order coefficient on the ladder with a fixed number of frames per Hubble time, in the two-flavour leptogenesis model."
-      },
-      {
-        "gate": "holon-baryo: the instrument suite passes (staked reproduction tests are ignored by design)"
-      }
-    ]
-  },
   "row": {
     "path": "TIERS.md",
     "quote": "In frame units the cosmological constant is `3 / N² = 2.850e-122`, with `N = 1.026e61` the horizon's final size in cells"

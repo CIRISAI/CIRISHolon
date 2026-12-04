@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "sectors.order_parameter",
   "name": "the collective order parameter",
   "plain": "How tetrahedral the liquid's local structure is, taken at the box's longest wavelength. It persists, and it adds nothing to the next density and current.",
@@ -35,8 +35,13 @@
   "views": [
     {
       "id": "order_field",
-      "reads": "`Q` at the box's longest wavelength",
-      "consumers": [
+      "reads": "`Q` at the box's longest wavelength"
+    }
+  ],
+  "reads": [
+    {
+      "id": "order_field/density_and_current",
+      "readers": [
         {
           "id": "density_and_current",
           "kind": "target",
@@ -48,9 +53,15 @@
             "quantity": "the held-out R² `Q` adds to predicting the next collective density and current; the budget is REPLACE-1 G2's β",
             "bound": 0.02,
             "unit": "relative"
-          }
+          },
+          "reads": [
+            "order_field"
+          ]
         }
-      ]
+      ],
+      "joint": {
+        "is": "single"
+      }
     }
   ],
   "regime": "the rigid operator at 293 K, three seeds, lags 1 and 5 ps; the target is the collective density and current at the box's longest wavelength",
@@ -64,13 +75,15 @@
     "Its per-molecule form adds `+0.0283` of single-molecule mobility (SLOW-1, 'between'); TIERS.md rounds this to `+0.03`, 'never reaching the fields'. That target is not the one priced here.",
     "ORDER-1's planted-field check PO-4 first FAILED by `0.004` on the increment, and reads PASS under Amendment 1. The heat-mode confound is 'untested, not excluded'."
   ],
-  "certificate": {
-    "kind": "none"
-  },
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "price": {
     "for": {
-      "view": "order_field",
-      "consumer": "density_and_current"
+      "read": "order_field/density_and_current",
+      "reader": "density_and_current"
     },
     "value": -0.0007,
     "null": [
@@ -82,7 +95,10 @@
     "evidence": [
       {
         "path": "conformance/replace1/REPLACE1_RESULTS.md",
-        "sha256": "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6",
+        "digest": {
+          "alg": "sha-256",
+          "value": "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6"
+        },
         "quote": "| 1 | 1 ps | `−0.0007` (`−0.0007`) | `+0.0001` (`+0.0001`) | `−0.0035` (`−0.0035`) | `−0.0048` | DROPPED |"
       }
     ]

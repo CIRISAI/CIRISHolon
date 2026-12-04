@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "cosmos.ledger_wager",
   "name": "the cosmological rung",
   "plain": "A wager, not a measurement: that the universe's dark matter plays the part of carried precedent and its dark energy the part of the record. One observation could kill it.",
@@ -13,9 +13,12 @@
   },
   "below": [],
   "views": [],
-  "certificate": {
-    "kind": "none"
-  },
+  "reads": [],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "source": [
     {
       "path": "TIERS.md",

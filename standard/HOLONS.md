@@ -4,75 +4,137 @@
 
 | id | name | status | standing | step | stands on | views: consumer (budget) | certificate | answer | declaration sha256 |
 |---|---|---|---|---|---|---|---|---|---|
-| `air` | the air | catalogue | medium | static | nothing | transmittance: holon_draw (1 level); inscatter: holon_draw (1 level) | none | holds | `d37a21633b72e6d1…` |
-| `cosmos.frame` | the universe as a grid of frames | measured | recorded | declared | ladder.cosmic_web (context) | order_difference_fixed_count_ladder: frame_order_statement_fixed_count (0.29 coefficient) | floor, realised, 0.294581 coefficient for frame_order_statement_fixed_count | holds | `bfb36b915c5d846c…` |
-| `cosmos.frame_join` | the frame's walk joined to dark energy and the neutrino masses | measured | rung | measured | cosmos.frame_walk (context) | joining_ratio_at_fixed_inputs: staked_band (2 relative) | bound, realised, 1.92861 relative for staked_band | holds | `7719551b5807096b…` |
-| `cosmos.frame_walk` | the frame's own walk: two step orders on frames of fixed duration | measured | rung | measured | cosmos.frame (context) | order_difference_fixed_duration_walk: predicted_coefficient (0.1 relative) | bound, realised, 0.00478934 relative for predicted_coefficient | holds | `13e29b2d42ba708f…` |
-| `cosmos.ledger_wager` | the cosmological rung | wager | recorded | declared | nothing | none | none | holds | `b2abd046791e54be…` |
-| `ladder.atoms` | hydrogen, atom by atom | simulated | rung | computed | ladder.nucleus (shared_edge) | picture: holon_draw (1 px) | none | holds | `da05498a1b8de9c6…` |
-| `ladder.baryon` | below the nucleus: a baryon on a chain | simulated | rung | computed | ladder.sea (shared_edge) | picture: holon_draw (1 px) | none | holds | `d5713843271c6fc7…` |
-| `ladder.cosmic_web` | the cosmic web | simulated | rung | computed | ladder.local_group (shared_edge) | picture: holon_draw (1 px) | none | holds | `07b4e1099ddc1bf3…` |
-| `ladder.counted_gap` | the counted gap | simulated | rung | computed | ladder.one_cell (shared_edge) | picture: holon_draw (1 px) | none | holds | `798fc004d7262cf6…` |
-| `ladder.drop` | a drop of water | simulated | rung | computed | ladder.water (shared_edge) | picture: holon_draw (1 px) | none | holds | `fdd58fe42bb39277…` |
-| `ladder.earth_moon` | the Earth and the Moon | simulated | input | computed | ladder.ground (context) | picture: holon_draw (1 px) | none | holds | `d98740d14fe69b32…` |
-| `ladder.ground` | the ground underfoot | simulated | rung | computed | ladder.drop (shared_edge) | picture: holon_draw (1 px) | none | holds | `88c7a16b94989f4a…` |
-| `ladder.horizon` | the horizon | simulated | rung | computed | ladder.cosmic_web (shared_edge) | picture: holon_draw (1 px) | none | holds | `c7b2919529fdeb7b…` |
-| `ladder.local_group` | the Local Group | simulated; parts: places catalogue | rung | computed | ladder.milky_way (shared_edge) | picture: holon_draw (1 px) | none | holds | `b73b7c051f1daff6…` |
-| `ladder.milky_way` | the Milky Way | simulated | rung | computed | ladder.neighbourhood (shared_edge) | picture: holon_draw (1 px) | none | holds | `d103ec5616c8184f…` |
-| `ladder.neighbourhood` | the solar neighbourhood | simulated; parts: oort_cloud illustration | input | computed | ladder.solar_system (shared_edge) | picture: holon_draw (1 px) | none | holds | `105fd76157155f60…` |
-| `ladder.nucleus` | inside the atom: the nucleus | declared; parts: cloud catalogue | input | declared | ladder.baryon (context); depicts tiers.nucleus | picture: holon_draw (1 px) | none | holds | `aebf5bb55d1fcae7…` |
-| `ladder.one_cell` | one cell, one frame | simulated | rung | computed | nothing | picture: holon_draw (1 px) | none | holds | `873fd252eafc32e4…` |
-| `ladder.sea` | the gauge vacuum: the sea | simulated | rung | computed | ladder.three_phase_beat (theory_change) | picture: holon_draw (1 px) | none | holds | `a88a3b1b70198bfb…` |
-| `ladder.solar_system` | the solar system | simulated; parts: kuiper_belt illustration | input | computed | ladder.earth_moon (shared_edge) | picture: holon_draw (1 px) | none | holds | `348b4bbf666ae1c5…` |
-| `ladder.three_phase_beat` | the three phase beat | simulated | rung | computed | ladder.counted_gap (theory_change) | picture: holon_draw (1 px) | none | holds | `da799bcf6b4b52ad…` |
-| `ladder.water` | liquid water, molecule by molecule | simulated | rung | computed | ladder.atoms (context) | picture: holon_draw (1 px) | none | holds | `072c47fbec2908ea…` |
-| `qvm.bit_planes` | classical bit-planes | declared | recorded | declared | nothing | none | none | holds | `bd56306bfc867506…` |
-| `qvm.dense` | the dense statevector | declared | recorded | declared | nothing | none | none | holds | `eb96444885ba8321…` |
-| `qvm.dispatch` | the dispatch | measured | recorded | measured | qvm.bit_planes (context), qvm.tableau (context), qvm.rank_sum (context), qvm.mps (context), qvm.dense (context) | none | none | holds | `7f75858157308630…` |
-| `qvm.mps` | the certified matrix-product state | measured | recorded | measured | nothing | none | none | holds | `9c40d2533122354d…` |
-| `qvm.rank_h7` | the stabilizer rank of seven magic states | measured | recorded | measured | nothing | none | none | holds | `ed4dfe86613bf0c4…` |
-| `qvm.rank_sum` | the stabilizer-rank sum | measured | recorded | measured | nothing | none | none | holds | `41d422eead812489…` |
-| `qvm.tableau` | the stabilizer tableau | measured | recorded | measured | nothing | none | none | holds | `5e935f8800d7034b…` |
-| `reasoning.chains` | reasoning chains | measured | recorded | measured | nothing | none | none | holds | `074677e0fb3e312b…` |
-| `reasoning.eleven_plus_one` | the eleven kinds and the remainder, on their own carrier | measured | recorded | measured | nothing | none | none | holds | `a570268e1f2f7c55…` |
-| `sandbox.cosmic` | the sandbox's cosmic tier | simulated | rung | computed | sandbox.galactic (context) | none | none | holds | `406ddf2df4998ee1…` |
-| `sandbox.crystal` | the sandbox's crystal tier | catalogue | rung | static | sandbox.gauge (context) | none | none | holds | `470647cbee5d7f3e…` |
-| `sandbox.galactic` | the sandbox's galactic tier | simulated | rung | computed | sandbox.planet (context) | none | none | holds | `fdf3cb700e476d6d…` |
-| `sandbox.gauge` | the sandbox's gauge tier | simulated | rung | computed | nothing | none | none | holds | `2c318ee269100e58…` |
-| `sandbox.grain` | the sandbox's grain tier | simulated | rung | computed | sandbox.crystal (context) | none | none | holds | `00766a70555d09a5…` |
-| `sandbox.landscape` | the sandbox's landscape tier | simulated | rung | computed | sandbox.sandbox (context) | none | none | holds | `6681644f8914e5ac…` |
-| `sandbox.planet` | the sandbox's planet tier | simulated | rung | computed | sandbox.landscape (context) | none | none | holds | `ec4b72cd9b79ec5b…` |
-| `sandbox.sandbox` | the sandbox's sandbox tier | simulated | rung | computed | sandbox.grain (context) | none | none | holds | `a71c2f570c5b5fbe…` |
-| `sectors.hbond_network` | the hydrogen-bond network | measured | sector | measured | tiers.molecule (function) | bond_counts: momentum_law_50fs (0.02 relative), own_block (0.2 relative) | closure, realised, 0.007 relative for own_block; price 0 relative for momentum_law_50fs, dropped | holds | `f0279a1d4e380622…` |
-| `sectors.order_parameter` | the collective order parameter | measured | recorded | measured | tiers.molecule (function) | order_field: density_and_current (0.02 relative) | none; price -0.0007 relative for density_and_current, dropped | holds | `5662989195569910…` |
-| `sectors.slow_shell_coordinate` | the VAMPnet's slow shell-geometry coordinate | measured | recorded | measured | tiers.molecule (function) | learned_coordinate: beyond_velocity_and_q (0.02 relative) | none; price 0.0128 relative for beyond_velocity_and_q, dropped | holds | `b2fee00b94e34a68…` |
-| `tiers.chemistry` | atom to chemistry | measured | recorded | measured | tiers.nucleus (context) | none | none | holds | `99d52cb728c3d794…` |
-| `tiers.continuum` | the continuum, or the cube | measured | recorded | measured | tiers.fluid_element (context) | none | none | holds | `c8e4aed98d8b4fc3…` |
-| `tiers.fluid_element` | the fluid element | measured | tier | measured | tiers.molecule (function) | staggered_chart: continuity (0.2 relative); hydrodynamic_block: own_next_state (0.02 relative) | closure, realised, 0.18 relative for continuity; price 0.039 ± 0.0073 relative for own_next_state, carried | holds | `663677660f1addb0…` |
-| `tiers.fold` | the fold below the atom | measured | recorded | measured | nothing | none | none | holds | `d8d25abb628558c5…` |
-| `tiers.molecule` | the molecule | measured | recorded | measured | tiers.chemistry (function) | none | none | holds | `ebfb2d189efe927e…` |
-| `tiers.nucleus` | the nucleus | declared | input | declared | tiers.fold (context) | none | none | holds | `516932f292de7b29…` |
-| `twin.alm` | the twin's layer alm | simulated | rung | computed | nothing | picture: twin_page | none | pending | `500bd5055ba60a8e…` |
-| `twin.arcs` | the twin's layer arcs | simulated | rung | computed | nothing | picture: twin_page | none | pending | `abfcb43f61433e92…` |
-| `twin.calibration` | the twin's layer calibration | simulated | rung | computed | nothing | picture: twin_page | none | pending | `7be94052e3ef7ed0…` |
-| `twin.custody` | the twin's layer custody | simulated | rung | computed | nothing | picture: twin_page | none | pending | `64c2d349385014d5…` |
-| `twin.failures` | the twin's layer failures | simulated | rung | computed | nothing | picture: twin_page | none | pending | `d5475df664945d58…` |
-| `twin.flows` | the twin's layer flows | simulated | rung | computed | nothing | picture: twin_page | none | pending | `2934391b80535546…` |
-| `twin.glow` | the twin's layer glow | simulated | rung | computed | nothing | picture: twin_page | none | pending | `5fb6078dabd6dd56…` |
-| `twin.holon` | the twin's layer holon | simulated | rung | computed | nothing | picture: twin_page | none | pending | `64b234ec5fa2d466…` |
-| `twin.media` | the twin's layer media | simulated | rung | computed | nothing | picture: twin_page | none | pending | `567db3156feb2efa…` |
-| `twin.nat` | the twin's layer nat | simulated | rung | computed | nothing | picture: twin_page | none | pending | `6adeb3c7428c9918…` |
-| `twin.ocean_and_atmosphere` | the twin's ocean and atmosphere layer | illustration | rung | static | nothing | picture: twin_page | none | holds | `63b8bceeb04d0b5b…` |
-| `twin.people` | the twin's layer people | simulated | rung | computed | nothing | picture: twin_page | none | pending | `fcbb87fe8cdf74e6…` |
-| `twin.reach` | the twin's layer reach | simulated | rung | computed | nothing | picture: twin_page | none | pending | `092a96462192bcfc…` |
-| `twin.seat` | the twin's layer seat | simulated | rung | computed | nothing | picture: twin_page | none | pending | `3ed02f749b73b54e…` |
-| `twin.topology` | the twin's layer topology | simulated | rung | computed | nothing | picture: twin_page | none | pending | `1e33312e10301ff4…` |
-| `twin.wm_household` | the twin's layer wm-household | catalogue | rung | static | nothing | picture: twin_page | none | holds | `f275f72e73d4692e…` |
-| `twin.wm_power` | the twin's layer wm-power | catalogue | rung | static | nothing | picture: twin_page | none | holds | `73fa3a5e62792317…` |
-| `twin.wm_presence` | the twin's layer wm-presence | catalogue | rung | static | nothing | picture: twin_page | none | holds | `4c8e95834171724c…` |
-| `twin.wm_uneven` | the twin's layer wm-uneven | catalogue | rung | static | nothing | picture: twin_page | none | holds | `1baa524a40fb95e7…` |
+| `air` | the air | catalogue | medium | static | nothing | transmittance/holon_draw: holon_draw (1 level); inscatter/holon_draw: holon_draw (1 level) | none | holds | `27a0cb47b2b828e4…` |
+| `cosmos.frame` | the universe as a grid of frames | measured | recorded | declared | ladder.cosmic_web (context) | order_difference_fixed_count_ladder/frame_order_statement_fixed_count: frame_order_statement_fixed_count (0.29 coefficient) | floor, realised, 0.294581 coefficient for frame_order_statement_fixed_count | holds | `803b52778258b5fa…` |
+| `cosmos.frame_join` | the frame's walk joined to dark energy and the neutrino masses | measured | rung | measured | cosmos.frame_walk (context) | joining_ratio_at_fixed_inputs/staked_band: staked_band (2 relative) | bound, realised, 1.92861 relative for staked_band | holds | `258831c6e4fcc2d0…` |
+| `cosmos.frame_walk` | the frame's own walk: two step orders on frames of fixed duration | measured | rung | measured | cosmos.frame (context) | order_difference_fixed_duration_walk/predicted_coefficient: predicted_coefficient (0.1 relative) | bound, realised, 0.00478934 relative for predicted_coefficient | holds | `a483fb1983b740f9…` |
+| `cosmos.ledger_wager` | the cosmological rung | wager | recorded | declared | nothing | none | none | holds | `951d6d3141a64429…` |
+| `ladder.atoms` | hydrogen, atom by atom | simulated | rung | computed | ladder.nucleus (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `b5e6ce8c5084f27c…` |
+| `ladder.baryon` | below the nucleus: a baryon on a chain | simulated | rung | computed | ladder.sea (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `4f02d75b8cec14ef…` |
+| `ladder.cosmic_web` | the cosmic web | simulated | rung | computed | ladder.local_group (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `52141c78d115ad7a…` |
+| `ladder.counted_gap` | the counted gap | simulated | rung | computed | ladder.one_cell (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `ec947a79efba6b73…` |
+| `ladder.drop` | a drop of water | simulated | rung | computed | ladder.water (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `5391ab703a4ab021…` |
+| `ladder.earth_moon` | the Earth and the Moon | simulated | input | computed | ladder.ground (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `74805bcb79112697…` |
+| `ladder.ground` | the ground underfoot | simulated | rung | computed | ladder.drop (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `77ffbef9c3ed0cda…` |
+| `ladder.horizon` | the horizon | simulated | rung | computed | ladder.cosmic_web (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `322a4b2a466c24cd…` |
+| `ladder.local_group` | the Local Group | simulated; parts: places catalogue | rung | computed | ladder.milky_way (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `e9bb4074c9601b31…` |
+| `ladder.milky_way` | the Milky Way | simulated | rung | computed | ladder.neighbourhood (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `d6865cd837ed5dfb…` |
+| `ladder.neighbourhood` | the solar neighbourhood | simulated; parts: oort_cloud illustration | input | computed | ladder.solar_system (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `c5fee50ca56ea138…` |
+| `ladder.nucleus` | inside the atom: the nucleus | declared; parts: cloud catalogue | input | declared | ladder.baryon (context); depicts tiers.nucleus | picture/holon_draw: holon_draw (1 px) | none | holds | `3520ae4dc9c58f91…` |
+| `ladder.one_cell` | one cell, one frame | simulated | rung | computed | nothing | picture/holon_draw: holon_draw (1 px) | none | holds | `a68a932b1b75bc79…` |
+| `ladder.sea` | the gauge vacuum: the sea | simulated | rung | computed | ladder.three_phase_beat (theory_change) | picture/holon_draw: holon_draw (1 px) | none | holds | `3ef141439983d298…` |
+| `ladder.solar_system` | the solar system | simulated; parts: kuiper_belt illustration | input | computed | ladder.earth_moon (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `d26195bdf8676198…` |
+| `ladder.three_phase_beat` | the three phase beat | simulated | rung | computed | ladder.counted_gap (theory_change) | picture/holon_draw: holon_draw (1 px) | none | holds | `9c0ac26c5b56bf3d…` |
+| `ladder.water` | liquid water, molecule by molecule | simulated | rung | computed | ladder.atoms (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `f49314ff84b91833…` |
+| `qvm.bit_planes` | classical bit-planes | declared | recorded | declared | nothing | none | none | holds | `92258e8e06cdd742…` |
+| `qvm.dense` | the dense statevector | declared | recorded | declared | nothing | none | none | holds | `31fdae7105001fa0…` |
+| `qvm.dispatch` | the dispatch | measured | recorded | measured | qvm.bit_planes (context), qvm.tableau (context), qvm.rank_sum (context), qvm.mps (context), qvm.dense (context) | none | none | holds | `d33011602512f1de…` |
+| `qvm.mps` | the certified matrix-product state | measured | recorded | measured | nothing | none | none | holds | `249acecdc3938b7a…` |
+| `qvm.rank_h7` | the stabilizer rank of seven magic states | measured | recorded | measured | nothing | none | none | holds | `4b18dc1ac07197f4…` |
+| `qvm.rank_sum` | the stabilizer-rank sum | measured | recorded | measured | nothing | none | none | holds | `26d9f1bf08d86f26…` |
+| `qvm.tableau` | the stabilizer tableau | measured | recorded | measured | nothing | none | none | holds | `c038c6f624aa53f6…` |
+| `reasoning.chains` | reasoning chains | measured | recorded | measured | nothing | none | none | holds | `380da60213f871c9…` |
+| `reasoning.eleven_plus_one` | the eleven kinds and the remainder, on their own carrier | measured | recorded | measured | nothing | none | none | holds | `9245ccc57c02dcb6…` |
+| `sandbox.cosmic` | the sandbox's cosmic tier | simulated | rung | computed | sandbox.galactic (context) | none | none | holds | `abbb8983dd15cd5b…` |
+| `sandbox.crystal` | the sandbox's crystal tier | catalogue | rung | static | sandbox.gauge (context) | none | none | holds | `0971a75a351812b8…` |
+| `sandbox.galactic` | the sandbox's galactic tier | simulated | rung | computed | sandbox.planet (context) | none | none | holds | `1d659cf7528bc9ca…` |
+| `sandbox.gauge` | the sandbox's gauge tier | simulated | rung | computed | nothing | none | none | holds | `fbb8caadbb49911e…` |
+| `sandbox.grain` | the sandbox's grain tier | simulated | rung | computed | sandbox.crystal (context) | none | none | holds | `a4afcc59a59fb8d3…` |
+| `sandbox.landscape` | the sandbox's landscape tier | simulated | rung | computed | sandbox.sandbox (context) | none | none | holds | `3ad402408cd17c62…` |
+| `sandbox.planet` | the sandbox's planet tier | simulated | rung | computed | sandbox.landscape (context) | none | none | holds | `3d20c31d664a8e70…` |
+| `sandbox.sandbox` | the sandbox's sandbox tier | simulated | rung | computed | sandbox.grain (context) | none | none | holds | `f8b0c99ba0352b41…` |
+| `sectors.hbond_network` | the hydrogen-bond network | measured | sector | measured | tiers.molecule (function) | bond_counts/momentum_law_50fs: momentum_law_50fs (0.02 relative); bond_counts/own_block: own_block (0.2 relative); all: momentum_law_50fs (0.02 relative), own_block (0.2 relative) | closure, realised, 0.007 relative for own_block; price 0 relative for momentum_law_50fs, dropped | holds | `af2e00c0e408e7c5…` |
+| `sectors.order_parameter` | the collective order parameter | measured | recorded | measured | tiers.molecule (function) | order_field/density_and_current: density_and_current (0.02 relative) | none; price -0.0007 relative for density_and_current, dropped | holds | `5eb42e0246dd29c8…` |
+| `sectors.slow_shell_coordinate` | the VAMPnet's slow shell-geometry coordinate | measured | recorded | measured | tiers.molecule (function) | learned_coordinate/beyond_velocity_and_q: beyond_velocity_and_q (0.02 relative) | none; price 0.0128 relative for beyond_velocity_and_q, dropped | holds | `c84372ac7826a490…` |
+| `tiers.chemistry` | atom to chemistry | measured | recorded | measured | tiers.nucleus (context) | none | none | holds | `98ad21888181daf8…` |
+| `tiers.continuum` | the continuum, or the cube | measured | recorded | measured | tiers.fluid_element (context) | none | none | holds | `7db3422568d21cdf…` |
+| `tiers.fluid_element` | the fluid element | measured | tier | measured | tiers.molecule (function) | staggered_chart/continuity: continuity (0.2 relative); hydrodynamic_block/own_next_state: own_next_state (0.02 relative); all: continuity (0.2 relative), own_next_state (0.02 relative) | closure, realised, 0.18 relative for continuity; price 0.039 ± 0.0073 relative for own_next_state, carried | holds | `fcad59f2e67eb8de…` |
+| `tiers.fold` | the fold below the atom | measured | recorded | measured | nothing | none | none | holds | `35f73de01e68cc12…` |
+| `tiers.molecule` | the molecule | measured | recorded | measured | tiers.chemistry (function) | none | none | holds | `fb4a8500efe3e252…` |
+| `tiers.nucleus` | the nucleus | declared | input | declared | tiers.fold (context) | none | none | holds | `d88d65a154675f01…` |
+| `twin.alm` | the twin's layer alm | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `2e0e70f2c1fb73f6…` |
+| `twin.arcs` | the twin's layer arcs | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `154dbe3ae00aa670…` |
+| `twin.calibration` | the twin's layer calibration | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `c4bb714128068ec5…` |
+| `twin.custody` | the twin's layer custody | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `6a89cb28a9f371ce…` |
+| `twin.failures` | the twin's layer failures | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `819cad2b1fc3bbb3…` |
+| `twin.flows` | the twin's layer flows | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `a07a80a130c01d49…` |
+| `twin.glow` | the twin's layer glow | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `a75677d3beaab5e6…` |
+| `twin.holon` | the twin's layer holon | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `f3a10dbbee7476f2…` |
+| `twin.media` | the twin's layer media | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `88da65eb201ccf83…` |
+| `twin.nat` | the twin's layer nat | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `a262df1a4f6b3a0e…` |
+| `twin.ocean_and_atmosphere` | the twin's ocean and atmosphere layer | illustration | rung | static | nothing | picture/twin_page: twin_page | none | holds | `a2e2b9eca34d0933…` |
+| `twin.people` | the twin's layer people | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `d5c45dfb03cb4c5c…` |
+| `twin.reach` | the twin's layer reach | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `1a9d63db422f3a50…` |
+| `twin.seat` | the twin's layer seat | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `9efcc05a64d3d7bc…` |
+| `twin.topology` | the twin's layer topology | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `bc1482fc27d28f0c…` |
+| `twin.wm_household` | the twin's layer wm-household | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `4ceb73ba3ea257aa…` |
+| `twin.wm_power` | the twin's layer wm-power | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `5fd819b9ebea5fc5…` |
+| `twin.wm_presence` | the twin's layer wm-presence | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `765bc7d82f930a2a…` |
+| `twin.wm_uneven` | the twin's layer wm-uneven | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `1dbf8a4e8d2f2d09…` |
 
-67 declarations: 6 catalogue, 4 declared, 1 illustration, 18 measured, 37 simulated, 1 wager.
+67 declarations: 6 catalogue, 4 declared, 1 illustration, 18 measured, 37 simulated, 1 wager, and 1 statements that are not declarations of a holon (cuts and stakes).
+
+## Reads
+
+*Each read of a thing of `ciris/hsl/0`: its cut by digest, its readers, its order and its joint. A joint that is `not_measured` shows here.*
+
+| thing | read | cut | cut digest | readers | order | joint |
+|---|---|---|---|---|---|---|
+| `air` | transmittance/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `air` | inscatter/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `cosmos.frame` | order_difference_fixed_count_ladder/frame_order_statement_fixed_count | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | frame_order_statement_fixed_count | none | single |
+| `cosmos.frame_join` | joining_ratio_at_fixed_inputs/staked_band | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | staked_band | none | single |
+| `cosmos.frame_walk` | order_difference_fixed_duration_walk/predicted_coefficient | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | predicted_coefficient | none | single |
+| `ladder.atoms` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `ladder.baryon` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `ladder.cosmic_web` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `ladder.counted_gap` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `ladder.drop` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `ladder.earth_moon` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `ladder.ground` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `ladder.horizon` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `ladder.local_group` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `ladder.milky_way` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `ladder.neighbourhood` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `ladder.nucleus` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `ladder.one_cell` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `ladder.sea` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `ladder.solar_system` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `ladder.three_phase_beat` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `ladder.water` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `sectors.hbond_network` | bond_counts/momentum_law_50fs | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | momentum_law_50fs | none | single |
+| `sectors.hbond_network` | bond_counts/own_block | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | own_block | none | single |
+| `sectors.hbond_network` | all | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | momentum_law_50fs, own_block | not_stated | not_measured |
+| `sectors.order_parameter` | order_field/density_and_current | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | density_and_current | none | single |
+| `sectors.slow_shell_coordinate` | learned_coordinate/beyond_velocity_and_q | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | beyond_velocity_and_q | none | single |
+| `tiers.fluid_element` | staggered_chart/continuity | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | continuity | none | single |
+| `tiers.fluid_element` | hydrodynamic_block/own_next_state | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | own_next_state | none | single |
+| `tiers.fluid_element` | all | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | continuity, own_next_state | not_stated | not_measured |
+| `twin.alm` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+| `twin.arcs` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+| `twin.calibration` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+| `twin.custody` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+| `twin.failures` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+| `twin.flows` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+| `twin.glow` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+| `twin.holon` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+| `twin.media` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+| `twin.nat` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+| `twin.ocean_and_atmosphere` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+| `twin.people` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+| `twin.reach` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+| `twin.seat` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+| `twin.topology` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+| `twin.wm_household` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+| `twin.wm_power` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+| `twin.wm_presence` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+| `twin.wm_uneven` | picture/twin_page | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | twin_page | none | single |
+
+## Cuts
+
+| id | kind | default | answer | cut digest |
+|---|---|---|---|---|
+| `ours` | frame | yes | holds | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` |
 
 ## Owed
 

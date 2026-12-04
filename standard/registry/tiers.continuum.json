@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "tiers.continuum",
   "name": "the continuum, or the cube",
   "plain": "The liquid as hydrodynamic fields. Its viscosity was read once from a driven shear; the cube's own dynamics are fenced, not measured.",
@@ -24,9 +24,12 @@
     }
   ],
   "views": [],
-  "certificate": {
-    "kind": "none"
-  },
+  "reads": [],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "row": {
     "path": "TIERS.md",
     "quote": "MEASURED once (`RESPONSE1_RESULTS.md`, R3); the cube's dynamics FENCED"

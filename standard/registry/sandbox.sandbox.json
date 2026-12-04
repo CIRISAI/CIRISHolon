@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "sandbox.sandbox",
   "name": "the sandbox's sandbox tier",
   "plain": "Sand, in a box. Throw something at it and the grains move because they push on each other.",
@@ -27,9 +27,12 @@
     }
   ],
   "views": [],
-  "certificate": {
-    "kind": "none"
-  },
+  "reads": [],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "not_claimed": [
     "The code calls this a tier of its zoom ladder. No closure or carriage is certified in this format, so its standing here is `rung`.",
     "Nothing relates this tier to the one below it beyond the ladder's order: `below` is context."

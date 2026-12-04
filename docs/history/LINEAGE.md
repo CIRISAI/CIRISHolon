@@ -278,6 +278,13 @@ referee and its kill, before the instrument that tests it exists.
   stake. The price found so far is a wall that reflects about a sixth of what arrives. Whether a
   wall can be built that reflects nothing is the question the stake asks. That review and stake
   are not yet in the repository; the staked run is owed.
+- **4 December 2026, later. The Holon Situation Language.** The declaration format is renamed
+  and extended. A claim now names its cut, the context it was made in, by digest. A read names a
+  set of readers and their order, and must say what the set holds that no member holds: the
+  joint. A stake is a statement of its own, frozen before its run. The reason is the physics of
+  the same week: content can be held by a set and by no member of it, so nothing about a set is
+  read from silence. The 67 declarations convert by one rule and each answers as before
+  (`standard/HSL-DRAFT.md`, spec string `ciris/hsl/0`, not frozen).
 
 **Two dark-energy positions stand on the record, and they disagree.** The July registration bets
 on a dark energy that thaws. Holon's frame says it never changes. DESI's third release decides
@@ -299,8 +306,10 @@ In CIRISConstitution, `ietf/`:
 
 In CIRISHolon, `ietf/`:
 
-- *The Holon Declaration: Declaring Certified Views Between Levels of a Multi-Scale Model*,
-  `draft-moore-ciris-holon-decl-00`, 2 December 2026. Not submitted; the format is not frozen.
+- *The Holon Situation Language*, `draft-moore-ciris-hsl-00`, 4 December 2026. Not submitted;
+  the format is not frozen. It replaces *The Holon Declaration*,
+  `draft-moore-ciris-holon-decl-00` of 2 December, which was never submitted
+  (`archive/2026-12-04h/ietf/`).
 
 ## 10. The method, as it grew
 

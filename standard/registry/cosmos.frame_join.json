@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "cosmos.frame_join",
   "name": "the frame's walk joined to dark energy and the neutrino masses",
   "plain": "The frame's walk, at inputs fixed in advance, gives dark energy's horizon within a factor of two of the measured one, and the frame predicts normal neutrino ordering with a sum of 61.36 meV. At washout strength 2.864 (from the frame's own lightest neutrino, 2.24 meV), the supersymmetric reader at tan beta 50 solved self-consistently and one decay per sector, the walk gives n* = 1.686e4 frames per Hubble time, a reader rate of 0.0358 and T* = 1.88e16 GeV; the joining relation then gives a final horizon of 1.979e61 cells, 1.929 times the measured 1.026e61, inside the staked band of one half to two. Across the reader's range, tan beta 45 to 55, the ratio runs from 4.45 to 0.80, bracketing 1. The lightest neutrino from the measured horizon is 2.2404 meV; with the measured splittings normal ordering sums to 61.36 meV, below the bound 64.2 meV, and inverted ordering to 101.26 meV, above it. Measured in a two-sector leptogenesis model with the predicted reader. The cell is exactly one Planck length.",
@@ -34,8 +34,13 @@
   "views": [
     {
       "id": "joining_ratio_at_fixed_inputs",
-      "reads": "r = N_pred / N_meas, the final horizon the joining relation gives from the walk's n* divided by the horizon measured from H0 = 67.4 and the dark-energy fraction 0.685, at the inputs fixed in advance by the stake (washout 2.864, tan beta 50, supersymmetric content, one decay per sector, nothing maximised); the claim bounds the factor r from above by the band edge 2 (r is above 1, so the lower edge one half is not the one tested)",
-      "consumers": [
+      "reads": "r = N_pred / N_meas, the final horizon the joining relation gives from the walk's n* divided by the horizon measured from H0 = 67.4 and the dark-energy fraction 0.685, at the inputs fixed in advance by the stake (washout 2.864, tan beta 50, supersymmetric content, one decay per sector, nothing maximised); the claim bounds the factor r from above by the band edge 2 (r is above 1, so the lower edge one half is not the one tested)"
+    }
+  ],
+  "reads": [
+    {
+      "id": "joining_ratio_at_fixed_inputs/staked_band",
+      "readers": [
         {
           "id": "staked_band",
           "kind": "target",
@@ -47,59 +52,86 @@
             "quantity": "the staked band on r = N_pred / N_meas: its upper edge, 2 (a factor of 2 either way)",
             "bound": 2,
             "unit": "relative"
-          }
+          },
+          "reads": [
+            "joining_ratio_at_fixed_inputs"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "regime": "the two-flavour pure-reader walk of the holon-baryo crate on frames of fixed duration, washout strength K = 2.864 (m~ = the lightest neutrino 2.24 meV), flavour mix 0.5, supersymmetric content (g* 228.75), the reader solved self-consistently from the tau Yukawa at tan beta 50 (0.535), n* at least 30",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "joining_ratio_at_fixed_inputs/staked_band",
+        "of": "reader",
+        "reader": "staked_band"
+      },
+      "bound": {
+        "value": 1.92861,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "conformance/omega/FRAME_JOIN1_RUN.txt",
+          "digest": {
+            "alg": "sha-256",
+            "value": "62b23b26cba8121ba0af69b52c712b75bc56cec1bd58c7f9f1b9337fad1a327d"
+          },
+          "quote": "primary: n* = 1.68561e4, r = 1.92861"
+        },
+        {
+          "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "1e41bc02dcfed7842de6361b267a9b2405df3b729c920b3a52c8d09a2de79836"
+          },
+          "quote": "the relation turns that into `N_pred = 1.979e61`, and `N_pred / N_meas = 1.929`"
+        },
+        {
+          "path": "conformance/omega/FRAME_JOIN1_STAKE.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "c599f2a613868f08f8959db72cf4d84b3100e113d794161353021bc4fa68e6b6"
+          },
+          "quote": "MET: `r` in `[1/2, 2]` (cell edges `0.5` and `2.0`)."
+        },
+        {
+          "path": "engine/crates/holon-closure/src/frame.rs",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4c4fd04a668c70ed76e407f03079c1140c65f0a04efd9dd00b092ad32f47a4d4"
+          },
+          "quote": "pub fn final_horizon_from_epoch(n_star: f64, g_star: f64, v_gev: f64) -> R {"
+        },
+        {
+          "path": "engine/crates/holon-baryo/src/two_sector.rs",
+          "digest": {
+            "alg": "sha-256",
+            "value": "51a785401839813ef987b2e2b31be2fd4e7c9b721d7abc889a0442664fea855f"
+          },
+          "quote": "pub fn fixed_points(rhs: &dyn Fn(f64) -> f64, lo: f64, hi: f64, npts: usize) -> Vec<f64> {"
+        },
+        {
+          "path": "engine/crates/holon-baryo/examples/frame_join.rs",
+          "digest": {
+            "alg": "sha-256",
+            "value": "6dde0e85d5ab58a16615f963fdf9f3f9026260f7318ac326ceb20aa03d13cf51"
+          },
+          "quote": "//! FRAME-JOIN-1: the walk's n* at the physical reader, joined to the final horizon and the lightest neutrino."
+        },
+        {
+          "gate": "holon-baryo: the instrument suite passes (staked reproduction tests are ignored by design)"
         }
       ]
     }
   ],
-  "regime": "the two-flavour pure-reader walk of the holon-baryo crate on frames of fixed duration, washout strength K = 2.864 (m~ = the lightest neutrino 2.24 meV), flavour mix 0.5, supersymmetric content (g* 228.75), the reader solved self-consistently from the tau Yukawa at tan beta 50 (0.535), n* at least 30",
-  "certificate": {
-    "kind": "bound",
-    "for": {
-      "view": "joining_ratio_at_fixed_inputs",
-      "consumer": "staked_band"
-    },
-    "bound": {
-      "value": 1.92861,
-      "unit": "relative"
-    },
-    "basis": "realised",
-    "evidence": [
-      {
-        "path": "conformance/omega/FRAME_JOIN1_RUN.txt",
-        "sha256": "62b23b26cba8121ba0af69b52c712b75bc56cec1bd58c7f9f1b9337fad1a327d",
-        "quote": "primary: n* = 1.68561e4, r = 1.92861"
-      },
-      {
-        "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
-        "sha256": "1e41bc02dcfed7842de6361b267a9b2405df3b729c920b3a52c8d09a2de79836",
-        "quote": "the relation turns that into `N_pred = 1.979e61`, and `N_pred / N_meas = 1.929`"
-      },
-      {
-        "path": "conformance/omega/FRAME_JOIN1_STAKE.md",
-        "sha256": "c599f2a613868f08f8959db72cf4d84b3100e113d794161353021bc4fa68e6b6",
-        "quote": "MET: `r` in `[1/2, 2]` (cell edges `0.5` and `2.0`)."
-      },
-      {
-        "path": "engine/crates/holon-closure/src/frame.rs",
-        "sha256": "4c4fd04a668c70ed76e407f03079c1140c65f0a04efd9dd00b092ad32f47a4d4",
-        "quote": "pub fn final_horizon_from_epoch(n_star: f64, g_star: f64, v_gev: f64) -> R {"
-      },
-      {
-        "path": "engine/crates/holon-baryo/src/two_sector.rs",
-        "sha256": "51a785401839813ef987b2e2b31be2fd4e7c9b721d7abc889a0442664fea855f",
-        "quote": "pub fn fixed_points(rhs: &dyn Fn(f64) -> f64, lo: f64, hi: f64, npts: usize) -> Vec<f64> {"
-      },
-      {
-        "path": "engine/crates/holon-baryo/examples/frame_join.rs",
-        "sha256": "6dde0e85d5ab58a16615f963fdf9f3f9026260f7318ac326ceb20aa03d13cf51",
-        "quote": "//! FRAME-JOIN-1: the walk's n* at the physical reader, joined to the final horizon and the lightest neutrino."
-      },
-      {
-        "gate": "holon-baryo: the instrument suite passes (staked reproduction tests are ignored by design)"
-      }
-    ]
-  },
   "parameters": {
     "n_star_primary": {
       "value": 16856.1,

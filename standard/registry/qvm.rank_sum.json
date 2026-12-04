@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "qvm.rank_sum",
   "name": "the stabilizer-rank sum",
   "plain": "A circuit with a few T gates, carried as a sum of Clifford circuits with a certified remainder.",
@@ -23,9 +23,12 @@
     }
   ],
   "views": [],
-  "certificate": {
-    "kind": "none"
-  },
+  "reads": [],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "row": {
     "path": "TIERS.md",
     "quote": "IN THE ENGINE (`QVM_ACUITY1_RESULTS.md`); on the GPU bit-identical at `0.022–0.025 ×` the CPU mesh (`QVM_GPUFOLD1_RESULTS.md`)"

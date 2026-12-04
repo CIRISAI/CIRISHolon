@@ -65,7 +65,7 @@ Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength, i
 | `engine/` | the Rust workspace: instruments, referees, gates, tests (`engine/crates/holon-*`) |
 | `engine/crates/holon-draw*`, `docs/holon-draw/` | the drawing engine and its browser backends |
 | `conformance/<area>/` | the record: stakes, amendments, rulings, results, run outputs |
-| `standard/` | the holon declaration standard and `tools/holonc.py`; `ciris/holon-decl/0` is not frozen |
+| `standard/` | the Holon Situation Language (`HSL-DRAFT.md`, `ciris/hsl/0`, not frozen), which extends the holon declaration (`HOLON-DECL.md`, `ciris/holon-decl/0`), and `tools/holonc.py`, which checks both |
 | `ietf/` | the Internet-Draft; submission is the research lead's |
 | `docs/` | the pages (ladder, unified, explorers) |
 | `archive/<date>/` | root documents that were replaced, whole, with `SHA256SUMS` and a row in `archive/README.md` |

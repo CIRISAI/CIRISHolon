@@ -1,0 +1,25 @@
+{
+  "expect": ["cut_default_conflict"],
+  "declarations": [
+    {
+      "spec": "ciris/hsl/0",
+      "statement": "cut",
+      "id": "ours",
+      "name": "ours",
+      "plain": "The context these declarations were written in. It fixes nothing a checker can compare.",
+      "kind": "frame",
+      "default": true,
+      "source": [{"path": "standard/vectors/fixture/record.txt"}]
+    },
+    {
+      "spec": "ciris/hsl/0",
+      "statement": "cut",
+      "id": "theirs",
+      "name": "theirs",
+      "plain": "A second context that also says it is the default.",
+      "kind": "frame",
+      "default": true,
+      "source": [{"path": "standard/vectors/fixture/record.txt"}]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "ladder.one_cell",
   "name": "one cell, one frame",
   "plain": "Computed live and drawn in 3D: nothing this small can be seen. One cell is the Planck length, 1.6e-35 m, and one frame is the Planck time, 5.4e-44 s (holon-closure, frame.rs). The cloud is the engine's own three-direction walk on the beat (holon-closure, walk3.rs, cycled): a thing starts in the middle cell of a periodic lattice of 64 half-cells a side, and each frame is five sub-steps, half, half, full, half, half, one direction each, the three axes taking turns from frame to frame, so three frames make one beat (the discrete-time Dirac walk of D'Ariano and Perinotti; Feynman, and Jacobson and Schulman, walked such grids first). Every mote is a lattice site that holds weight, its size and glow the engine's density there; the engine holds the total at one and its reach inside one cell per frame in its tests, and the faint box is that limit. The braid beside it is the order of the sub-steps: three places in a frame, outer, middle and centre, and each frame the strand that was outer takes the centre and passes in front of the other two; after three frames every strand is home. It is driven by the engine's frame counter. The lattice is 32 cells across, so a run is 15 frames and then the walk starts again. The marks of each frame are a pure function of the walk's state; the glide between frames is only displayed. The constants are CODATA 2018 values typed from memory of the tables and held only by the module's own consistency tests. That space is a grid of cells and time a count of frames is the project's reading (STANCE.md statement 10), not a measurement.",
@@ -31,8 +31,13 @@
   "views": [
     {
       "id": "picture",
-      "reads": "the rung's marks at the zoom's metres per pixel",
-      "consumers": [
+      "reads": "the rung's marks at the zoom's metres per pixel"
+    }
+  ],
+  "reads": [
+    {
+      "id": "picture/holon_draw",
+      "readers": [
         {
           "id": "holon_draw",
           "kind": "renderer",
@@ -40,14 +45,22 @@
             "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
             "bound": 1.0,
             "unit": "px"
-          }
+          },
+          "reads": [
+            "picture"
+          ]
         }
-      ]
+      ],
+      "joint": {
+        "is": "single"
+      }
     }
   ],
-  "certificate": {
-    "kind": "none"
-  },
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "draw": {
     "rung": "one cell, one frame",
     "marks": [

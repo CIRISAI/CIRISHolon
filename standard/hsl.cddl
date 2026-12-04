@@ -1,0 +1,335 @@
+; The Holon Situation Language, version 0
+; (standard/HSL-DRAFT.md, Sections 4 and 5), as written in
+; standard/registry/*.json. Not a wire form. Not frozen.
+; Phase A of the compiler (standard/tools/holonc.py) is written
+; to this shape by hand; no CDDL tool has been run.
+; Three kinds of statement are files of their own: thing, cut
+; and stake. A read and a certificate are members of a thing.
+; The closed vocabularies are restated for a reader;
+; standard/vocabulary.json is the one copy.
+; standard/holon_decl.cddl is the schema of ciris/holon-decl/0
+; and is not changed.
+
+hsl-statement = hsl-thing / hsl-cut / hsl-stake
+
+; ---------------------------------------------- thing (4.1)
+hsl-thing = {
+  spec: "ciris/hsl/0",
+  ? statement: "thing",
+  id: holon-id,
+  name: text1,
+  plain: text1,
+  status: status,
+  standing: standing,
+  carrier: { state: text1, ? unit_log10_m: int },
+  step: step,
+  below: [* {
+    id: holon-id,
+    relation: relation,
+    ? basis: reference,
+    ? reach: reach
+  }],
+  ? depicts: { id: holon-id },
+  ? parts: [+ {
+    id: text1,
+    what: text1,
+    status: status,
+    ? source: [+ reference]
+  }],
+  ? source: [+ reference],
+  views: [* view],
+  reads: [* read],
+  ? regime: text1,
+  ? budget_window: [2*2 bound-number] / "not_measured",
+  ? row: { path: text1, quote: text1 },
+  ? remainder: text1,
+  ; [ { kind: "none" } ] says there is none
+  certificates: [+ certificate],
+  ; a tier's: the id of a reader of its reads,
+  ; the one its price is for
+  ? carried_by: text1,
+  ; a sector's: ids of readers
+  ? tested_against: [+ text1],
+  ? drops: [+ { what: text1, price: text1, ? closed: text1 }],
+  ? kill: { text: text1, stated_at: date },
+  ? draw: draw,
+  ? price: price,
+  ? evidence: [+ evidence],
+  ? plants: [+ {
+    what: text1,
+    planted: int,
+    caught: int,
+    ? evidence: [+ evidence]
+  }],
+  ? parameters: { + holon-id => {
+    value: value,
+    unit: text1,
+    source: reference
+  } },
+  ? rules: [+ text1],
+  ? not_claimed: [+ text1],
+  ? owed: [+ text1],
+}
+
+view = {
+  id: text1,
+  ; in words: what the view reads of the state
+  reads: text1,
+  ? status: status,
+  ? evidence: [+ evidence],
+  ? specification: {
+    status: "proved" / "model_checked",
+    states: text1,
+    evidence: [+ evidence]
+  },
+}
+
+; ---------------------------------------------- read (4.3)
+read = {
+  ; unique among the thing's reads
+  id: text1,
+  ; absent: the register's default cut
+  ? cut: holon-id / { digest: digest, name: text1 },
+  ; a SET: no id twice
+  readers: [+ reader],
+  ; required with two or more readers
+  ? order: order,
+  ; required on every read
+  joint: joint,
+  ; the set's need
+  ? budget: { quantity: text1, bound: bound-number, unit: unit },
+}
+
+reader = {
+  id: text1,
+  kind: "renderer" / "tier_above" / "law" / "person"
+    / "verifier" / "dependent" / "target",
+  ? budget: { quantity: text1, bound: bound-number, unit: unit }
+    / { quantity: text1, agrees_with: text1, over: text1 },
+  ; a tier_above's
+  ? holon: holon-id,
+  ; a law's or a target's
+  ? stated: reference,
+  ; a dependent's
+  ? pin: text1,
+  ; the views this reader is shown
+  reads: [+ view-ref],
+  ; the views kept from it
+  ? drops: [+ view-ref],
+  ; a cycle of the read's cut, and a place of it (1 to its
+  ; length)
+  ? position: { cycle: text1, at: int },
+  ? acts: "none" / "elsewhere" / "shown",
+}
+; text1: a view of this thing
+view-ref = text1 / { holon: holon-id, view: text1 }
+
+order = {
+  ? among: "sequence" / "together" / "any" / "not_stated",
+  ; each reader's id exactly once; only with among "sequence"
+  ? sequence: [+ text1],
+  ? step: "after_step" / "before_step",
+  ? evidence: [+ evidence],
+}
+
+joint = {
+  is: "single" / "held" / "nothing" / "not_measured",
+  ? holds: text1,
+  ? measured_by: text1,
+  ? value: value,
+  ? unit: unit,
+  ; declared things; only on a joint that is "held"
+  ? accounted_by: [+ holon-id],
+  ? evidence: [+ evidence],
+}
+
+; ------------------------------ certificate, price (4.4, 5.10)
+certificate = {
+  kind: "closure" / "scene" / "bound" / "floor" / "none",
+  ? for: { read: text1, of: "reader" / "set", ? reader: text1 },
+  ; phase B: not below zero (bound_negative)
+  ? bound: { value: value, unit: unit },
+  ? basis: "price" / "realised",
+  ? evidence: [* evidence],
+  ? parts: {
+    ? section_law: { evidence: [* evidence] },
+    ? transport_cost: {
+      evidence: [* evidence],
+      ? reference: {
+        path: text1,
+        digest: digest,
+        frozen_at: date
+      }
+    },
+  },
+  ; the id of a stake statement
+  ? stake: holon-id,
+}
+
+price = {
+  for: { read: text1, reader: text1 },
+  value: value,
+  ? se: bound-number,
+  ? null: [+ number],
+  unit: unit,
+  reads: "carried" / "dropped",
+  evidence: [+ evidence],
+  ? stake: holon-id,
+}
+
+; ---------------------------------------------- reach (5.4.1)
+reach = cone / unbounded / not-stated
+; phase B: basis is a file (reach_unbacked)
+cone = {
+  kind: "cone",
+  size: bound-number,
+  unit: unit,
+  per: unit,
+  ? basis: reference
+}
+unbounded = { kind: "unbounded", ? basis: reference }
+not-stated = { kind: "not_stated" }
+
+; ---------------------------------------------- cut (4.2)
+; grouping owes cycles, groups and definition; policy owes
+; version and definition; frame owes source (phase A).
+hsl-cut = {
+  spec: "ciris/hsl/0",
+  statement: "cut",
+  id: holon-id,
+  name: text1,
+  plain: text1,
+  kind: "grouping" / "policy" / "frame",
+  ; phase B: true on at most one cut of a register
+  ? default: bool,
+  ? cycles: [+ { id: text1, length: int, unit: text1 }],
+  ; phase B: each place of the cycle once, in rising order
+  ? groups: { cycle: text1, parts: [+ [+ int]] },
+  ? version: text1,
+  ; a file item carries its digest
+  ? definition: [+ evidence],
+  ? source: [+ reference],
+  ? shares_with: { cut: holon-id, evidence: [+ evidence] },
+  ? not_claimed: [+ text1],
+  ? owed: [+ text1],
+}
+
+; ---------------------------------------------- stake (4.5)
+hsl-stake = {
+  spec: "ciris/hsl/0",
+  statement: "stake",
+  id: holon-id,
+  name: text1,
+  plain: text1,
+  stake: { path: text1, digest: digest },
+  frozen_at: date,
+  ? amendments: [+ { path: text1, digest: digest, at: date }],
+  branches: [+ { id: text1, ? line: text1, says: text1 }],
+  ? for: [+ { holon: holon-id, ? read: text1 }],
+  state: "not_scored" / "scored",
+  ; only with "scored", and required then
+  ? read: {
+    branches: [+ text1],
+    at: date,
+    evidence: [+ evidence]
+  },
+  ? not_claimed: [+ text1],
+  ? owed: [+ text1],
+}
+
+; ---------------------------------------------- shared forms
+; A value is a finite number or an exact value (5.10.1). The
+; coefficients are integers: one for q, two for q_sqrt2. The
+; denominator is above zero and shares no common factor with
+; all the coefficients. lo and hi are decimal numerals written
+; as TEXT, lo not above hi; phase B: the value lies in
+; [lo, hi] (exact_enclosure_wrong).
+value = number / exact
+exact = {
+  field: "q" / "q_sqrt2",
+  coefficients: [+ int],
+  denominator: uint,
+  enclosure: [2*2 decimal-text]
+}
+decimal-text = tstr .regexp "-?[0-9]+(\\.[0-9]+)?"
+
+; A digest replaces every sha256 member of
+; ciris/holon-decl/0. sha-256 is the one registered algorithm
+; (phase A: digest_alg_unregistered for another word;
+; type_wrong for a value that is not 64 hex digits).
+digest = { alg: "sha-256", value: sha256 }
+
+evidence = {
+  path: text1,
+  ? digest: digest,
+  ? quote: text1,
+  ? cut: holon-id
+} / {
+  external: text1,
+  ? cut: holon-id
+} / {
+  gate: text1,
+  ? cut: holon-id
+} / {
+  digest: digest,
+  name: text1,
+  ? repository: text1,
+  ? commit: text1,
+  ? cut: holon-id
+} / {
+  run: text1,
+  inputs: [+ { digest: digest, name: text1 }
+    / { tree: text1, repository: text1 }],
+  printed: text1,
+  ? repository: text1,
+  ? commit: text1,
+  ? cut: holon-id
+}
+reference = {
+  path: text1,
+  ? note: text1,
+  ? quote: text1
+} / {
+  external: text1,
+  ? edition: text1
+}
+
+text1 = tstr .regexp "[^\\n\\r]*[^ \\t\\r\\n][^\\n\\r]*"
+holon-id = tstr .regexp
+  "[a-z][a-z0-9]*(_[a-z0-9]+)*(\\.[a-z][a-z0-9]*(_[a-z0-9]+)*)*"
+date = tstr .regexp "[0-9]{4}-[0-9]{2}-[0-9]{2}"
+sha256 = tstr .regexp "[0-9a-f]{64}"
+bound-number = (uint / float) .ge 0
+
+status = "simulated" / "measured" / "catalogue" / "declared"
+  / "wager" / "illustration" / "proved" / "model_checked"
+  / "case_checked" / "unchecked"
+standing = "tier" / "sector" / "rung" / "input" / "medium"
+  / "recorded" / "function"
+relation = "function" / "shared_edge" / "theory_change"
+  / "context"
+unit = "px" / "level" / "relative" / "coefficient" / "cells"
+  / "frames" / "absolute" / "bits" / "seconds" / "metres"
+  / "count" / "tokens" / "beats" / "half_cells" / "nats"
+step = {
+  kind: "computed" / "static" / "generated" / "measured"
+    / "declared",
+  ? engine: text1,
+  ? engine_external: text1
+}
+
+; unchanged from standard/holon_decl.cddl and its additions:
+; carrier, budget_window, row, parameters, plants and the
+; rest of the thing's members keep the forms written there.
+draw = {
+  marks: [* mark],
+  label: text1,
+  ? join_below: join,
+  ? join_above: join,
+  ? fade_owed: text1,
+  ? rung: text1,
+  ? span_z: [2*2 number],
+}
+mark = "quad" / "line" / "arc" / "disc" / "box" / "prism"
+  / "sphere" / "rod" / "patch" / "glyph" / "run" / "image"
+join = "fade" / "cut" / "none"

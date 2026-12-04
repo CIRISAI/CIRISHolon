@@ -599,7 +599,13 @@ fn ladder(ctx: &Ctx, mu: f64, lev: usize) {
 
 fn main() {
     let a: Vec<String> = std::env::args().collect();
-    let ctx = Ctx { list: beat_list(), po: PlantOpts::default() };
+    // optional trailing words: `rev` (the reversed beat, its own band) and `mirror` (scalar links on the right edge of each block)
+    let rev = a.iter().skip(2).any(|w| w == "rev");
+    let mirror = a.iter().skip(2).any(|w| w == "mirror");
+    let ctx = Ctx { list: if rev { beat_rev_list() } else { beat_list() }, po: PlantOpts { mirror_links: mirror, ..PlantOpts::default() } };
+    if rev || mirror {
+        println!("list: {}  links: {}", if rev { "beat_rev_list" } else { "beat_list" }, if mirror { "mirrored" } else { "after each frame" });
+    }
     match a.get(1).map(|s| s.as_str()).unwrap_or("") {
         "rg1" => {
             let mut g = Lcg(0x4a11);

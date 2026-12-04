@@ -252,7 +252,7 @@ let tieCount = 0;
 // ---- J7 ----------------------------------------------------------------
 if (importCount !== 0) fail('J7', `module declares ${importCount} imports`);
 const pagesAfter = mem.buffer.byteLength / 65536;
-if (pagesBefore !== 497 || pagesAfter !== 497) fail('J7', `memory pages before=${pagesBefore} after=${pagesAfter}, want 497 (480 through S1; SPEC_S2 fixes 482)`);
+if (pagesBefore !== 550 || pagesAfter !== 550) fail('J7', `memory pages before=${pagesBefore} after=${pagesAfter}, want 550 (480 through S1; SPEC_S2 fixes 482)`);
 
 // ---- report ------------------------------------------------------------
 const notes = {

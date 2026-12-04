@@ -51,6 +51,80 @@ pub fn beat_list() -> Vec<Sub> {
     v
 }
 
+/// BEAT-SURVEY-2, the d family: beat P with its sub-steps cut finer. Adjacent steps on one axis multiply to one step, so `U(k)` is P's at
+/// every `k`; the vertices at finite photon momentum are not. `kind` 6: the central double step split `.5 .5`; 7: split `.25 .5 .25`;
+/// 9: the outer halves also split `.25 .25`. Orders and frame labels as [`beat_list`].
+pub fn beat_split_list(kind: usize) -> Vec<Sub> {
+    let mut v = Vec::new();
+    for (m, o) in [[2usize, 0, 1], [1, 2, 0], [0, 1, 2]].into_iter().enumerate() {
+        let steps: Vec<(usize, f64)> = match kind {
+            6 => vec![(o[0], 0.5), (o[1], 0.5), (o[2], 0.5), (o[2], 0.5), (o[1], 0.5), (o[0], 0.5)],
+            7 => vec![(o[0], 0.5), (o[1], 0.5), (o[2], 0.25), (o[2], 0.5), (o[2], 0.25), (o[1], 0.5), (o[0], 0.5)],
+            9 => vec![(o[0], 0.25), (o[0], 0.25), (o[1], 0.5), (o[2], 0.25), (o[2], 0.5), (o[2], 0.25), (o[1], 0.5), (o[0], 0.25), (o[0], 0.25)],
+            _ => panic!("beat_split_list: kind must be 6, 7 or 9"),
+        };
+        for (axis, alpha) in steps {
+            v.push(Sub { axis, alpha, frame: m });
+        }
+    }
+    v
+}
+
+/// Frames `pal5(o)` (`(o0,.5)(o1,.5)(o2,1)(o1,.5)(o0,.5)`) for the given orders in matrix order, one block per order, labelled `labels[i]`.
+fn pal5_blocks(orders: &[[usize; 3]], labels: &[usize]) -> Vec<Sub> {
+    assert_eq!(orders.len(), labels.len());
+    let mut v = Vec::new();
+    for (o, &lab) in orders.iter().zip(labels.iter()) {
+        push_frame(*o, lab, &mut v);
+    }
+    v
+}
+
+/// BEAT-SURVEY-2 appendix, `tri(o, a)`: `(o0,a)(o1,a)(o2,a)`, three sub-steps per frame, each axis once at weight `a`, so the hop weight
+/// per axis is `J = 3 a` over the three frames (`N = 3`).
+/// Orders as beat P (`[2,0,1] [1,2,0] [0,1,2]`), labels `0 1 2`. `alpha = 1` is b1, `alpha = 0.5` is b2.
+pub fn beat_frame3_list(alpha: f64) -> Vec<Sub> {
+    let mut v = Vec::new();
+    for (m, o) in [[2usize, 0, 1], [1, 2, 0], [0, 1, 2]].into_iter().enumerate() {
+        for axis in o {
+            v.push(Sub { axis, alpha, frame: m });
+        }
+    }
+    v
+}
+
+/// BEAT-SURVEY-2 `Pmirror` (c): `pal5` with orders `[1,0,2] [0,2,1] [2,1,0]`, labels `0 1 2`.
+pub fn beat_mirror_list() -> Vec<Sub> {
+    pal5_blocks(&[[1, 0, 2], [0, 2, 1], [2, 1, 0]], &[0, 1, 2])
+}
+
+/// BEAT-SURVEY-2 e2: `pal5` with orders `[1,2,0] [0,1,2]`, labels `0 1`.
+pub fn beat_two_list() -> Vec<Sub> {
+    pal5_blocks(&[[1, 2, 0], [0, 1, 2]], &[0, 1])
+}
+
+/// BEAT-SURVEY-2 e4: `pal5` with orders `[0,1,2] [2,0,1] [1,2,0] [0,1,2]`, labels `0 1 2 3`.
+pub fn beat_four_list() -> Vec<Sub> {
+    pal5_blocks(&[[0, 1, 2], [2, 0, 1], [1, 2, 0], [0, 1, 2]], &[0, 1, 2, 3])
+}
+
+/// BEAT-SURVEY-2 e6 `PP`: P twice, `pal5`, orders `[2,0,1] [1,2,0] [0,1,2] [2,0,1] [1,2,0] [0,1,2]`, labels `0..5`.
+pub fn beat_pp_list() -> Vec<Sub> {
+    pal5_blocks(&[[2, 0, 1], [1, 2, 0], [0, 1, 2], [2, 0, 1], [1, 2, 0], [0, 1, 2]], &[0, 1, 2, 3, 4, 5])
+}
+
+/// BEAT-SURVEY-2 f `PPrev`: P's three blocks reversed (labelled `5 4 3`, leftmost), then P (labelled `0 1 2`); orders in matrix order
+/// `[0,1,2] [1,2,0] [2,0,1] [2,0,1] [1,2,0] [0,1,2]`.
+pub fn beat_fwd_rev_list() -> Vec<Sub> {
+    pal5_blocks(&[[0, 1, 2], [1, 2, 0], [2, 0, 1], [2, 0, 1], [1, 2, 0], [0, 1, 2]], &[5, 4, 3, 0, 1, 2])
+}
+
+/// BEAT-SURVEY-2 g1 `S`: the six orders `123 231 312 321 213 132` (1-indexed) as matrix-order `pal5` frames, i.e. 0-indexed
+/// `[0,1,2] [1,2,0] [2,0,1] [2,1,0] [1,0,2] [0,2,1]`, labels `0..5`.
+pub fn six_order_list() -> Vec<Sub> {
+    pal5_blocks(&[[0, 1, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0], [1, 0, 2], [0, 2, 1]], &[0, 1, 2, 3, 4, 5])
+}
+
 /// The control of G3 in MATRIX order: `F(2,3,1) F(1,2,3) F(1,2,3)` (`Beat::Control` of `beat_cycle1.rs`, `u = F(seq2)..F(seq0)`).
 /// This is the time order `F(1,2,3), F(1,2,3), F(2,3,1)` reversed.
 pub fn control_list() -> Vec<Sub> {
@@ -213,7 +287,7 @@ pub fn contact_pair_l(list: &[Sub], a: usize, q: [f64; 3], k: [f64; 3]) -> M2 {
     tot
 }
 
-fn maxnorm(r: M2) -> f64 {
+pub fn maxnorm(r: M2) -> f64 {
     (0..2).flat_map(|i| (0..2).map(move |j| r.m[i][j].norm2().sqrt())).fold(0.0, f64::max)
 }
 
@@ -268,7 +342,8 @@ pub fn screw_residual_list(list: &[Sub], k: [f64; 3]) -> f64 {
     let kc = [k[2], k[0], k[1]];
     let u = walk_matrix(list, k);
     let uc = walk_matrix(list, kc);
-    let fa = walk_matrix(&list[..5], k);
+    let (b0, b1) = frame_blocks(list)[0];
+    let fa = walk_matrix(&list[b0..b1], k);
     let mut best = f64::INFINITY;
     for r in [cyc_rot(), cyc_rot().adj()] {
         let w = r.mul(fa.adj());
@@ -2223,4 +2298,99 @@ pub fn sig_diff_point(list: &[Sub], mu: f64, rho: f64, l: [f64; 3], shifts: &[[f
     }
     let n = shifts.len() as f64;
     (acc.re / n, acc.im / n)
+}
+
+#[cfg(test)]
+mod survey2_list_tests {
+    //! Structure only (no integrals): sub-step counts, axes and weights per block, the labels in matrix order, the hop weight per axis
+    //! per frame, the block count and `frame_blocks`. The expected sequences are typed here from the BEAT-SURVEY-2 appendix, not read back
+    //! from the constructors.
+    use super::*;
+
+    /// `expect[b]` is the block `b` as `(axis, alpha)` pairs; `labels[b]` its label.
+    fn check(list: &[Sub], labels: &[usize], expect: &[Vec<(usize, f64)>], per_axis: f64) {
+        let bl = frame_blocks(list);
+        assert_eq!(bl.len(), labels.len(), "block count");
+        assert_eq!(bl.len(), expect.len());
+        let total: usize = expect.iter().map(|b| b.len()).sum();
+        assert_eq!(list.len(), total, "total sub-steps");
+        for (b, &(s, e)) in bl.iter().enumerate() {
+            assert_eq!(e - s, expect[b].len(), "block {b} length");
+            let mut w = [0.0f64; 3];
+            for (t, sub) in list[s..e].iter().enumerate() {
+                assert_eq!(sub.frame, labels[b], "block {b} label");
+                assert_eq!((sub.axis, sub.alpha), expect[b][t], "block {b} entry {t}");
+                w[sub.axis] += sub.alpha;
+            }
+            for a in 0..3 {
+                assert!((w[a] - per_axis).abs() < 1e-15, "block {b} axis {a} weight {} != {per_axis}", w[a]);
+            }
+        }
+        // labels distinct per block, J equal on the axes
+        let mut seen = labels.to_vec();
+        seen.sort();
+        seen.dedup();
+        assert_eq!(seen.len(), labels.len());
+        let mut h = [0.0f64; 3];
+        for sub in list {
+            h[sub.axis] += sub.alpha;
+        }
+        assert!((h[0] - h[1]).abs() < 1e-12 && (h[1] - h[2]).abs() < 1e-12);
+        assert!((h[0] - per_axis * labels.len() as f64).abs() < 1e-12);
+    }
+    fn pal5(o: [usize; 3]) -> Vec<(usize, f64)> {
+        vec![(o[0], 0.5), (o[1], 0.5), (o[2], 1.0), (o[1], 0.5), (o[0], 0.5)]
+    }
+    fn tri(o: [usize; 3], a: f64) -> Vec<(usize, f64)> {
+        vec![(o[0], a), (o[1], a), (o[2], a)]
+    }
+    const PO: [[usize; 3]; 3] = [[2, 0, 1], [1, 2, 0], [0, 1, 2]];
+
+    #[test]
+    fn p_and_controls_exist_as_before() {
+        check(&beat_list(), &[0, 1, 2], &PO.iter().map(|&o| pal5(o)).collect::<Vec<_>>(), 1.0);
+        check(&control_list(), &[0, 1, 2], &[[1, 2, 0], [0, 1, 2], [0, 1, 2]].iter().map(|&o| pal5(o)).collect::<Vec<_>>(), 1.0);
+    }
+    #[test]
+    fn b1_b2() {
+        check(&beat_frame3_list(1.0), &[0, 1, 2], &PO.iter().map(|&o| tri(o, 1.0)).collect::<Vec<_>>(), 1.0);
+        check(&beat_frame3_list(0.5), &[0, 1, 2], &PO.iter().map(|&o| tri(o, 0.5)).collect::<Vec<_>>(), 0.5);
+        assert_eq!(beat_frame3_list(1.0).len(), 9);
+    }
+    #[test]
+    fn pmirror() {
+        check(&beat_mirror_list(), &[0, 1, 2], &[[1, 0, 2], [0, 2, 1], [2, 1, 0]].iter().map(|&o| pal5(o)).collect::<Vec<_>>(), 1.0);
+    }
+    #[test]
+    fn e2_e4() {
+        check(&beat_two_list(), &[0, 1], &[[1, 2, 0], [0, 1, 2]].iter().map(|&o| pal5(o)).collect::<Vec<_>>(), 1.0);
+        check(&beat_four_list(), &[0, 1, 2, 3], &[[0, 1, 2], [2, 0, 1], [1, 2, 0], [0, 1, 2]].iter().map(|&o| pal5(o)).collect::<Vec<_>>(), 1.0);
+    }
+    #[test]
+    fn pp_pprev_s() {
+        let o6 = [[2, 0, 1], [1, 2, 0], [0, 1, 2], [2, 0, 1], [1, 2, 0], [0, 1, 2]];
+        check(&beat_pp_list(), &[0, 1, 2, 3, 4, 5], &o6.iter().map(|&o| pal5(o)).collect::<Vec<_>>(), 1.0);
+        let or = [[0, 1, 2], [1, 2, 0], [2, 0, 1], [2, 0, 1], [1, 2, 0], [0, 1, 2]];
+        check(&beat_fwd_rev_list(), &[5, 4, 3, 0, 1, 2], &or.iter().map(|&o| pal5(o)).collect::<Vec<_>>(), 1.0);
+        let os = [[0, 1, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0], [1, 0, 2], [0, 2, 1]];
+        check(&six_order_list(), &[0, 1, 2, 3, 4, 5], &os.iter().map(|&o| pal5(o)).collect::<Vec<_>>(), 1.0);
+    }
+    #[test]
+    fn d_family_matches_the_appendix() {
+        let d6 = |o: [usize; 3]| vec![(o[0], 0.5), (o[1], 0.5), (o[2], 0.5), (o[2], 0.5), (o[1], 0.5), (o[0], 0.5)];
+        let d7 = |o: [usize; 3]| vec![(o[0], 0.5), (o[1], 0.5), (o[2], 0.25), (o[2], 0.5), (o[2], 0.25), (o[1], 0.5), (o[0], 0.5)];
+        let d9 = |o: [usize; 3]| vec![(o[0], 0.25), (o[0], 0.25), (o[1], 0.5), (o[2], 0.25), (o[2], 0.5), (o[2], 0.25), (o[1], 0.5), (o[0], 0.25), (o[0], 0.25)];
+        check(&beat_split_list(6), &[0, 1, 2], &PO.iter().map(|&o| d6(o)).collect::<Vec<_>>(), 1.0);
+        check(&beat_split_list(7), &[0, 1, 2], &PO.iter().map(|&o| d7(o)).collect::<Vec<_>>(), 1.0);
+        check(&beat_split_list(9), &[0, 1, 2], &PO.iter().map(|&o| d9(o)).collect::<Vec<_>>(), 1.0);
+        assert_eq!((beat_split_list(6).len(), beat_split_list(7).len(), beat_split_list(9).len()), (18, 21, 27));
+    }
+    #[test]
+    fn first_frame_by_label_is_the_leftmost_block() {
+        // the general screw residual reads frame_blocks(list)[0]: for every list it is the first block in matrix order
+        for l in [beat_frame3_list(1.0), beat_mirror_list(), beat_pp_list(), beat_fwd_rev_list(), six_order_list(), beat_split_list(9)] {
+            assert_eq!(frame_blocks(&l)[0].0, 0);
+            assert!(frame_blocks(&l)[0].1 < l.len());
+        }
+    }
 }

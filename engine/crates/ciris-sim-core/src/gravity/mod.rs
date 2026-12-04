@@ -26,7 +26,10 @@ pub mod zeldovich;
 pub type V3 = [f64; 3];
 
 /// The floating-point functions of `std`, from `libm`, so that this `no_std` module can write
-/// `x.sin()`. (Where `std` is linked the inherent methods are used instead; they agree.)
+/// `x.sin()`. Where `std` is linked (the library's own `#[cfg(test)]` build) the inherent
+/// methods take priority and call the HOST's libm, which differs from this one in the last bit
+/// (measured: the Milky Way start's energy, -63.361667555465544 on glibc, -63.36166755546553 here), so
+/// the bit-reproducible path is the one without `std`, pinned by `tests/galaxy_libm_path.rs`.
 pub trait Fm: Sized {
     fn sqrt(self) -> f64;
     fn sin(self) -> f64;

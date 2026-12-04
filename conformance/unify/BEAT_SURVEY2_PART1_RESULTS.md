@@ -36,6 +36,6 @@ The shifts of `PV` from P are `0.45915`, `0.51269` and `0.56910`. A constant plu
   0.0204695958` to all ten digits.
 - **S5 (the cut):** outcome **O** for d6, d7 and d9. The readings staked for each were A
   (`0.0452506`, `0.0947229`, `0.3915568`) or the B, B', I, C class (`0.0205144`); each run reads
-  near `0.0184`, with the axes alike to `2e-9`.
+  near `0.0184`, with the axes alike to `5e-9` on d6 and d7 and `2.1e-8` on d9.
 
 Owed with the later parts, as the stake says: level 3 for the four lists, and G-L, G-N and E1.

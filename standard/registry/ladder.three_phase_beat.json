@@ -1,0 +1,72 @@
+{
+  "spec": "ciris/holon-decl/0",
+  "id": "ladder.three_phase_beat",
+  "name": "the three phase beat",
+  "plain": "Three spatial phase threads emerge from the vacuum, twist 120 degrees apart into a 3D braid, pass through a read ring, and tether to the sixteen even-parity five-bit words of one generation (FRAME-SIXTEEN-1, DIAL-2, COLOUR-1).",
+  "status": "simulated",
+  "standing": "rung",
+  "carrier": {
+    "state": "three threads, one for each direction of space, a third of a turn apart and twisted into a braid; a ring where the braid is read; the sixteen five-bit words of even parity that the read leaves",
+    "unit_log10_m": -16
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/beat.rs"
+  },
+  "below": [
+    {
+      "id": "ladder.counted_gap",
+      "relation": "theory_change"
+    }
+  ],
+  "source": [
+    {
+      "path": "conformance/omega/FRAME_SIXTEEN1_RESULTS.md",
+      "note": "the sixteen words of even parity are one generation"
+    },
+    {
+      "path": "conformance/omega/DIAL2_RESULTS.md",
+      "note": "a read after one or two of the beat's three frames leaves a third and two thirds"
+    },
+    {
+      "path": "conformance/omega/COLOUR1_RESULTS.md",
+      "note": "colour read as which turn of the beat a thing rides"
+    }
+  ],
+  "views": [
+    {
+      "id": "picture",
+      "reads": "the rung's marks at the zoom's metres per pixel",
+      "consumers": [
+        {
+          "id": "holon_draw",
+          "kind": "renderer",
+          "budget": {
+            "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
+            "bound": 1.0,
+            "unit": "px"
+          }
+        }
+      ]
+    }
+  ],
+  "certificate": {
+    "kind": "none"
+  },
+  "draw": {
+    "rung": "the three phase beat",
+    "marks": [
+      "arc",
+      "line",
+      "rod",
+      "sphere"
+    ],
+    "span_z": [
+      -19.5,
+      -18
+    ],
+    "join_below": "cut",
+    "join_above": "cut",
+    "label": "simulated live"
+  }
+}

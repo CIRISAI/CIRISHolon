@@ -511,20 +511,46 @@ mod tests {
         }
     }
 
-    #[test]
-    fn energy_and_the_angular_momentum_hold_without_the_wave() {
+    /// The whole disc and bulge, 400 particles, 2,000 Myr, no spiral wave: Lz is conserved to
+    /// rounding (the field is axisymmetric, and kick-drift-kick conserves it exactly in exact
+    /// arithmetic), and E drifts only by the integrator's truncation error.
+    ///
+    /// The bulge's close passes (r down to 0.02 kpc, orbital periods of a few Myr) are not
+    /// resolved by the application's step of 0.5 Myr, so E's drift there is a TRUNCATION effect
+    /// that is a chaotic function of the start: measured over 300 starts that differ by one
+    /// rounding (`x[0] *= 1 + k 1.1e-16`), |dE/E| has mean 1.8e-3, sd 6.7e-4, range 6e-5 to
+    /// 3.9e-3, and only 13 percent of them fall under 1e-3. A different libm (Apple's against
+    /// glibc, or the `libm` crate against either) is exactly such a one-rounding difference.
+    /// So the step the application uses is held to a bound derived from that spread (mean plus
+    /// 4.6 sd = 4.9e-3, which the largest of 300 stays under), and the CONSERVATION claim is
+    /// tested where the integrator resolves the orbits (h = 0.125 Myr, where the bulge's
+    /// error falls 29-fold and then 24-fold: 0.141, 0.0048, 0.0002 at h = 0.5, 0.25, 0.125, and
+    /// |dE/E| <= 2.5e-5 over 40 perturbed starts, mean 7.9e-6): 1e-4, four times that maximum.
+    fn drift(h: f64, steps: usize) -> (f64, f64) {
         let pot = Potential::milky_way();
         let mut s = GalaxySim::new(400, 0, 0);
         s.pot = pot;
         let (e0, l0) = (s.whole.energy(&s.pot, 0.0), s.whole.lz());
-        for _ in 0..4000 {
-            s.advance(0.5, 1);
+        for _ in 0..steps {
+            s.advance(h, 1);
         }
         assert!(s.t > 1990.0);
         let (e, l) = (s.whole.energy(&s.pot, s.t), s.whole.lz());
-        // the bulge's close passes are the worst case: the sum over four hundred holds to a thousandth
-        assert!(((e - e0) / e0).abs() < 1e-3, "{e0} {e}");
-        assert!(((l - l0) / l0).abs() < 1e-5, "{l0} {l}");
+        (((e - e0) / e0).abs(), ((l - l0) / l0).abs())
+    }
+
+    #[test]
+    fn energy_and_the_angular_momentum_hold_without_the_wave() {
+        let (de, dl) = drift(0.125, 16000);
+        assert!(de < 1e-4, "dE/E at the resolved step {de:e}");
+        assert!(dl < 1e-5, "dL/L at the resolved step {dl:e}");
+    }
+
+    #[test]
+    fn the_applications_step_holds_the_energy_to_the_bulges_truncation_bound() {
+        let (de, dl) = drift(0.5, 4000);
+        assert!(de < 5e-3, "dE/E at the application's step {de:e}");
+        assert!(dl < 1e-5, "dL/L at the application's step {dl:e}");
     }
 
     #[test]

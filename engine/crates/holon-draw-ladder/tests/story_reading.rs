@@ -36,7 +36,7 @@ const LIST: &str = include_str!("../data/dale_chall_easy_words.txt");
 /// stale.
 const SUPPLEMENT: &[(&str, &str)] = &[
     ("claim", "chip: 'this is our claim' (the project's reading, said plainly)"),
-    ("diagram", "scene 1: 'So this is a diagram' (the look changes, said on screen)"),
+    ("braid", "scene 1: 'the directions trade places like a braid' (the picture is a braid)"),
     ("distance", "scene 10: 'Every distance is a number of cells'"),
     ("electron", "control of scene 4 names the three walls it picks between"),
     ("neutrino", "control of scene 4 names the three walls it picks between"),
@@ -299,7 +299,7 @@ fn the_end_sentence_is_framemds_last_and_the_end_labels_are_the_three_controls()
     for sc in story::SCENES.iter().filter(|s| [1, 3, 4, 5, 6, 7, 8, 11, 12].contains(&s.n)) {
         for s in sc.sentences {
             let ok_in_frame = flat.contains(s) || flat.contains(&s.replace("traveling", "traveling").replace("left-over", "left-over"));
-            let own = ["Nothing this small can be seen.", "So this is a diagram."].contains(s);
+            let own = ["Each frame steps through the three directions in turn.", "Three frames make one beat, and the directions trade places like a braid."].contains(s);
             let cut = [
                 "Between reads, a thing is a wave.", "At a read, it is a particle.", "That is what mass is.", "Antimatter, its mirror twin, does them in the other order.",
                 "Matter does the two halves in one order.", "Most of the time the order makes no difference at all.", "That left-over matter is everything: the stars, the planets, and us.",
@@ -307,7 +307,7 @@ fn the_end_sentence_is_framemds_last_and_the_end_labels_are_the_three_controls()
                 "The pattern nature uses is the smallest one that keeps the count steady.", "For neighbouring cells to agree, something must carry the setting between them.", "The engine worked out the final size of the horizon from left-over matter alone.",
                 "The horizon has room for a fixed amount of writing.", "The universe, taken all at once, is one too.", "It grows toward a final size and never passes it.", "Gravity comes from the same counting.", "The little bit of left-over matter sets how big the horizon grows.",
                 "Its answer is less than twice the size we measure in the sky.", "The written part is what scientists call dark energy.", "That is why light has one speed, and why nothing goes faster.", "A holon is a whole thing: a view of the world that traveling never splits.", "It is also why electric charge comes in whole steps.",
-                "Time moves in tiny steps called frames.", "Light moves one cell every frame, and nothing goes faster.", "Nothing this small can be seen, so this is a diagram.",
+                "Time moves in tiny steps called frames.", "Light moves one cell every frame, and nothing goes faster.",
                 "It is written at the horizon, the edge of what we can ever see.", "That writing is the record, and it is what scientists call dark energy.",
                 "The horizon still grows toward a final size, and the record is never erased.",
             ].contains(s);

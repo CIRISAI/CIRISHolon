@@ -324,6 +324,34 @@ fn midpoint_rule_misses_the_drafts_bars_at_the_old_base_which_is_why_the_rule_ch
     assert!(ours > 1e-7, "the midpoint rule's estimate at K = 100, base 2000 is {:e}", ours);
 }
 
+/// The rounding level of the finest grid's reading of `Tr N`, MEASURED rather than assumed: the
+/// rms relative change of `t4` when every coefficient of the grid (`z`, `N_eq`, `D/K`, `W/K`, at
+/// the nodes and the stages) is moved by up to one rounding, 8 times. That is the size of the
+/// change a different `libm` makes (the coefficients are built from `exp`, `ln`, `cosh`; Apple's
+/// and glibc's differ in the last bit), and the stiff system multiplies it: at kappa = 0 and
+/// K = 1000 it is about 3e-11 relative from inputs good to 1e-16 (a condition number near 2e5),
+/// against 5e-12 for the difference of the two finest readings on one Linux libm. A raw
+/// difference below a few of these is not a statement about the rule's order.
+fn rounding_sigma(m: &Model, g4: &Grid, t4: f64) -> f64 {
+    let mut state: u64 = 0x9e37_79b9_7f4a_7c15;
+    let mut jig = |x: f64| -> f64 {
+        state ^= state >> 12;
+        state ^= state << 25;
+        state ^= state >> 27;
+        let u: f64 = (state.wrapping_mul(0x2545_f491_4f6c_dd1d) >> 11) as f64 / (1u64 << 53) as f64;
+        x * (1.0 + (2.0 * u - 1.0) * 2.2e-16)
+    };
+    let mut acc: f64 = 0.0;
+    for _ in 0..8 {
+        let mut g: Grid = g4.clone();
+        for c in g.nodes.iter_mut().chain(g.stages.iter_mut().flat_map(|s| s.iter_mut())) {
+            *c = Coef { z: jig(c.z), n_eq: jig(c.n_eq), d_unit: jig(c.d_unit), w_unit: jig(c.w_unit) };
+        }
+        acc += rel(trace_of(&integrate(m, &g, false).x), t4).powi(2);
+    }
+    (acc / 8.0).sqrt()
+}
+
 /// THE DRAFT'S OWN BARS, now on the rule the draft stakes (three-stage Gauss-Legendre, base
 /// 1,000 steps, grids of 1,000, 2,000, 4,000): at stiff points that are not T5's (p = 0.4,
 /// kappa = 0.7, phantom 0.1; K = 10, 20, 100, 1000, and K = 3000 beyond the draft's largest),
@@ -363,8 +391,22 @@ fn drafts_t_ours_and_t_trace_hold_on_the_staked_rule_at_stiff_points() {
             // draft) the first run read 4.4e-10 -> 3.3e-10: the rounding floor of the stage
             // solve rises with K (the stage matrix carries h K z^2 up to 1e5), and that point
             // is held only to T-OURS and T-TRACE, which it meets.
+            //
+            // The floor is the rounding level, measured at the point (`rounding_sigma`), not a
+            // constant. The first floor, 1e-11, was read off one Linux libm and is below what
+            // another libm gives at kappa = 0, K = 1000: moving every coefficient by one
+            // rounding gives d2 with median 3.4e-11 and maximum 1.3e-10 over 40 draws (the
+            // unmoved Linux reading is 5.4e-12), and the old bar then missed in 33 of 40. d2 is
+            // the difference of two independently rounded readings, so its sd is sqrt(2) sigma;
+            // 6 sigma is 4.2 sd, and the largest d2/sigma over 26 floor-branch draws was 2.7.
+            // The order check stands wherever the difference is above that level: at
+            // kappa = 0.7 and 1e7 the old floor was never reached in 40 draws at K = 1000.
             if *k <= 1000.0 && !(d2 <= d1 / 32.0 || d2 <= 1e-11) {
-                misses.push(format!("kappa {:e} K = {}: ladder {:e} -> {:e} is not a fall of 32 or a floor", kappa, k, d1, d2));
+                let g4: Grid = make_grid_gauss(4000);
+                let sigma: f64 = rounding_sigma(&m, &g4, a.value);
+                if d2 > 6.0 * sigma {
+                    misses.push(format!("kappa {:e} K = {}: ladder {:e} -> {:e} is not a fall of 32 or a floor (6 sigma = {:e})", kappa, k, d1, d2, 6.0 * sigma));
+                }
             }
         }
     }

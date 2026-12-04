@@ -27,6 +27,8 @@ struct State {
     last: (f64, f64),
     readouts: Vec<Readout>,
     sentences: Vec<String>,
+    /// The words the scenes drew ON their pictures in the last view (`Scene::overlay` labels).
+    picture_labels: Vec<String>,
 }
 
 thread_local! {
@@ -53,7 +55,7 @@ pub extern "C" fn hl_band(z_lo: f64, z_hi: f64, clamp: u32) {
                 st.ladder.inset = inset;
                 st.ladder.inset_right = inset_right;
             }
-            None => *s = Some(State { ladder: Ladder::standard(band), nav: Default::default(), passes: Vec::new(), vp: Vec::new(), text: HostText::new(1.0), caption_key: String::new(), overlay: (true, true), fine: false, geo: Default::default(), last: (0.0, 1000.0), readouts: Vec::new(), sentences: Vec::new() }),
+            None => *s = Some(State { ladder: Ladder::standard(band), nav: Default::default(), passes: Vec::new(), vp: Vec::new(), text: HostText::new(1.0), caption_key: String::new(), overlay: (true, true), fine: false, geo: Default::default(), last: (0.0, 1000.0), readouts: Vec::new(), sentences: Vec::new(), picture_labels: Vec::new() }),
         }
     })
 }
@@ -214,7 +216,9 @@ pub extern "C" fn hl_view(z: f64, yaw: f64, pitch: f64, width: f64, height: f64,
         }
         // what the scenes draw ON their pictures (labels beside their rings, the timeline): part
         // of the picture, so drawn whatever the caption and the control are set to
+        s.picture_labels.clear();
         for (k, (weight, o)) in s.ladder.overlays(z, yaw, pitch, width, height, dpr).into_iter().enumerate() {
+            s.picture_labels.extend(o.labels.iter().map(|l| l.text.clone()));
             let mut ui = holon_draw::ui::Ui::new(&mut s.text, dpr as f32);
             ui.marks = o.marks;
             for l in &o.labels {
@@ -520,6 +524,20 @@ pub extern "C" fn hl_sentences() -> u32 {
 #[no_mangle]
 pub extern "C" fn hl_sentence(k: u32) -> u32 {
     let t = with(String::new(), |s| s.sentences.get(k as usize).cloned().unwrap_or_default());
+    put(t)
+}
+
+/// How many labels the scenes drew ON their pictures in the last view: words the scene itself
+/// anchored to its geometry (`Scene::overlay`), as opposed to the caption, chips and control.
+#[no_mangle]
+pub extern "C" fn hl_picture_labels() -> u32 {
+    with(0, |s| s.picture_labels.len() as u32)
+}
+
+/// The `k`th picture label (length; text at `hl_text_ptr`).
+#[no_mangle]
+pub extern "C" fn hl_picture_label(k: u32) -> u32 {
+    let t = with(String::new(), |s| s.picture_labels.get(k as usize).cloned().unwrap_or_default());
     put(t)
 }
 

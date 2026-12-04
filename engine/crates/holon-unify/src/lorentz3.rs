@@ -243,7 +243,9 @@ pub fn vertex_phi_l(list: &[Sub], k: [f64; 3]) -> M2 {
 /// block and everything right of it carry `k` (the same side rule as the spatial vertex; for frame 0 of a single frame this is
 /// `-i U(k)`, i.e. `vertex_phi`). Returns zero if no entry has frame `m`.
 pub fn vertex_phi_frame(list: &[Sub], m: usize, q: [f64; 3], k: [f64; 3]) -> M2 {
-    let Some(i) = list.iter().position(|s| s.frame == m) else { return M2::ZERO };
+    // the slot of frame `m` is the left edge of its LAST run (the only run, unless the list is wrapped: then the run at the right end)
+    let bl = frame_blocks(list);
+    let Some(&(i, _)) = bl.iter().rev().find(|&&(s, _)| list[s].frame == m) else { return M2::ZERO };
     let kq = add3(k, q);
     let mut r = M2::id();
     for (t, s) in list.iter().enumerate() {
@@ -342,7 +344,9 @@ pub fn screw_residual_list(list: &[Sub], k: [f64; 3]) -> f64 {
     let kc = [k[2], k[0], k[1]];
     let u = walk_matrix(list, k);
     let uc = walk_matrix(list, kc);
-    let (b0, b1) = frame_blocks(list)[0];
+    // the first frame: the first run; on a wrapped list (kind R) the first run is only part of a frame, and the relabel-and-rotate
+    // symmetry moves a chunk of `len / N` entries, so the chunk is the first `len / N` entries
+    let (b0, b1) = if is_wrapped(list) { (0, list.len() / frame_count(list)) } else { frame_blocks(list)[0] };
     let fa = walk_matrix(&list[b0..b1], k);
     let mut best = f64::INFINITY;
     for r in [cyc_rot(), cyc_rot().adj()] {
@@ -407,6 +411,27 @@ pub fn time_positions(list: &[Sub]) -> Vec<usize> {
         }
     }
     out
+}
+
+/// WORLDS-CENSUS-1: a list is WRAPPED when its first and last maximal runs carry one label (kind R: one frame in two parts at the two
+/// matrix ends). The runs of a wrapped list are `frame_count + 1`; a list that is not wrapped has one run per frame.
+pub fn is_wrapped(list: &[Sub]) -> bool {
+    let bl = frame_blocks(list);
+    bl.len() >= 2 && list[bl[0].0].frame == list[bl[bl.len() - 1].0].frame
+}
+
+/// The number of frames `N` (clock slots per beat): the runs of equal labels, one fewer when the list is wrapped. On every list of the
+/// earlier campaigns (no label repeats at the two ends) this is `frame_blocks(list).len()`.
+pub fn frame_count(list: &[Sub]) -> usize {
+    frame_blocks(list).len() - is_wrapped(list) as usize
+}
+
+/// The clock slots of a list as positions (a slot at `s` lies between entry `s - 1` and entry `s`), read off the labels: the left edge of
+/// every run, except that a wrapped list has no slot at the matrix end (its first run is the second part of the frame of its last run).
+pub fn slots_from_labels(list: &[Sub]) -> Vec<usize> {
+    let bl = frame_blocks(list);
+    let skip = is_wrapped(list) as usize;
+    bl.iter().skip(skip).map(|&(s, _)| s).collect()
 }
 
 /// The reversed beat `Rv = F(0,1,2) F(1,2,0) F(2,0,1)`: the blocks of `beat_list()` in reverse order, labels kept with their blocks.
@@ -506,18 +531,27 @@ pub fn contact_pair_frame(list: &[Sub], m: usize, a: usize, q: [f64; 3], k: [f64
 pub fn ward_residual_frames_opt(list: &[Sub], q: [f64; 3], k: [f64; 3], c: [f64; 4], flip: bool) -> f64 {
     let bl = frame_blocks(list);
     let nb = bl.len();
+    // gauge values by run: `cv[0] = c_{-1}`, `cv[1 + b]` the value on run b. On a wrapped list (WORLDS-CENSUS-1, kind R) the first and the last
+    // run are one frame, so they share a value (`c[1]`), `c_{-1}` is that value too (no slot at the matrix end, so no temporal shift there),
+    // and the other runs take `c[2], c[3]`; the identity below then holds for the three free values.
+    let cv: Vec<f64> = if is_wrapped(list) {
+        let v = |b: usize| c[1 + b % (nb - 1)];
+        std::iter::once(v(0)).chain((0..nb).map(v)).collect()
+    } else {
+        c[..=nb].to_vec()
+    };
     let t = sub_terms(list, q, k);
     let w = w_chain(list, q, k);
     let mut lhs = M2::ZERO;
     for (b, &(s, e)) in bl.iter().enumerate() {
         for u in s..e {
-            let f = c[1 + b] * qhat_sub(&list[u], q[list[u].axis]);
+            let f = cv[1 + b] * qhat_sub(&list[u], q[list[u].axis]);
             lhs = lhs.add(t[u].sc(C::new(f, 0.0)));
         }
-        let theta = (if flip { -1.0 } else { 1.0 }) * (c[1 + b] - c[b]);
+        let theta = (if flip { -1.0 } else { 1.0 }) * (cv[1 + b] - cv[b]);
         lhs = lhs.add(w[s].sc(C::new(theta, 0.0)));
     }
-    let rhs = walk_matrix(list, add3(k, q)).sc(C::new(c[nb], 0.0)).sub(walk_matrix(list, k).sc(C::new(c[0], 0.0)));
+    let rhs = walk_matrix(list, add3(k, q)).sc(C::new(cv[nb], 0.0)).sub(walk_matrix(list, k).sc(C::new(cv[0], 0.0)));
     maxnorm(lhs.sub(rhs))
 }
 
@@ -656,15 +690,21 @@ fn loop_impl(list: &[Sub], zb: f64, p: [f64; 3], rho: f64, closing: Closing, l: 
 
 /// [`loop_impl`] with the photon's phase per frame `w` given by the caller.
 fn loop_impl_w(list: &[Sub], zb: f64, p: [f64; 3], w: f64, closing: Closing, l: [f64; 3], o: &PlantOpts) -> M2 {
+    // `bl`: the runs of the list (insertion groups), `ng` of them; `nb`: the frames `N` (the beat's clock slots). They are equal unless the
+    // list is WRAPPED (WORLDS-CENSUS-1, kind R): then the first run is the later part (in time) of the frame whose earlier part is the last
+    // run, so it sits one frame LATER than the leftmost slot: its time position is `N`, the delta range is `-N..N`, and it carries no
+    // scalar vertex (the frame's one slot is the left edge of the last run). For every other list `ng == nb` and nothing below changes.
     let bl = frame_blocks(list);
-    let nb = bl.len();
+    let ng = bl.len();
+    let wrapped = is_wrapped(list);
+    let nb = ng - wrapped as usize;
     let k = sub3(p, l);
     let bd = band_l(list, k);
     let ph = Ph { z: zb.powf(1.0 / nb as f64), zn: zb, w, sh: (w / 2.0).sin(), g: (w / 2.0).cos(), n: nb };
     let hole = |lam: C, d: i64| c_hole(&ph, lam, d, closing, o.drop_dn);
     let part = |lam: C, d: i64| c_part(&ph, lam, d, o.drop_dn);
     let mut mdel = Vec::new();
-    for d in -(nb as i64 - 1)..=(nb as i64 - 1) {
+    for d in -(ng as i64 - 1)..=(ng as i64 - 1) {
         let (cu, cl) = if !o.swap_closing { (part(bd.lu, d), hole(bd.ll, d)) } else { (hole(bd.lu, d), part(bd.ll, d)) };
         mdel.push(bd.pu.sc(cu).add(bd.pl.sc(cl)));
     }
@@ -677,10 +717,15 @@ fn loop_impl_w(list: &[Sub], zb: f64, p: [f64; 3], w: f64, closing: Closing, l: 
     let mut phi_in = Vec::new();
     let mut sp_out = Vec::new();
     let mut sp_in = Vec::new();
-    for &(s, e) in &bl {
+    for (b, &(s, e)) in bl.iter().enumerate() {
         let idx = if o.mirror_links { e } else { s };
-        phi_out.push(wout[idx].sc(mi));
-        phi_in.push(win[idx].sc(mi));
+        if wrapped && b == 0 {
+            phi_out.push(M2::ZERO);
+            phi_in.push(M2::ZERO);
+        } else {
+            phi_out.push(wout[idx].sc(mi));
+            phi_in.push(win[idx].sc(mi));
+        }
         let mut so = [M2::ZERO; 3];
         let mut si = [M2::ZERO; 3];
         for u in s..e {
@@ -692,10 +737,10 @@ fn loop_impl_w(list: &[Sub], zb: f64, p: [f64; 3], w: f64, closing: Closing, l: 
         sp_in.push(si);
     }
     let mut tot = M2::ZERO;
-    for bo in 0..nb {
-        for bi in 0..nb {
+    for bo in 0..ng {
+        for bi in 0..ng {
             let d = bi as i64 - bo as i64;
-            let m = mdel[(d + nb as i64 - 1) as usize];
+            let m = mdel[(d + ng as i64 - 1) as usize];
             tot = tot.sub(phi_out[bo].mul(m).mul(phi_in[bi]));
             for a in 0..3 {
                 tot = tot.add(sp_out[bo][a].mul(m).mul(sp_in[bi][a]));
@@ -728,7 +773,7 @@ fn contact_w(list: &[Sub], p: [f64; 3], w: f64, l: [f64; 3]) -> M2 {
     let d0 = 0.25 / (w / 2.0).sin();
     let bl = frame_blocks(list);
     let a2: f64 = list.iter().map(|s| s.alpha * s.alpha).sum();
-    let mut tot = walk_matrix(list, p).sc(C::new(0.5 * bl.len() as f64 - 0.5 * a2, 0.0));
+    let mut tot = walk_matrix(list, p).sc(C::new(0.5 * frame_count(list) as f64 - 0.5 * a2, 0.0));
     let n = list.len();
     let pl = add3(p, l);
     for &(b0, b1) in &bl {
@@ -772,7 +817,7 @@ pub fn sigma_total_l_opt(list: &[Sub], z_beat: f64, p: [f64; 3], rho: f64, closi
 pub fn photon_w_band(list: &[Sub], l: [f64; 3]) -> f64 {
     let m = walk_matrix(list, [0.5 * l[0], 0.5 * l[1], 0.5 * l[2]]);
     let (_, s) = vs_of(m);
-    2.0 * (1.0 - s * s).max(0.0).sqrt().min(1.0).asin() / frame_blocks(list).len() as f64
+    2.0 * (1.0 - s * s).max(0.0).sqrt().min(1.0).asin() / frame_count(list) as f64
 }
 
 /// Loop plus contact at one `l` under photon W of `list` (closing inside), with the plant switches of [`PlantOpts`].
@@ -851,7 +896,7 @@ pub fn reversal_covariance_residual_for(rev_list: &[Sub], z: f64, p: [f64; 3], r
 
 /// `omega_list(-l) + n_frames w(l)` reduced mod `2 pi` to `(-pi, pi]` (`w` the frame-clock photon, `rho = 1`): zero on the aliased surface.
 pub fn aliased_phase(list: &[Sub], l: [f64; 3]) -> f64 {
-    let nb = frame_blocks(list).len() as f64;
+    let nb = frame_count(list) as f64;
     let x = omega_of(walk_matrix(list, neg3(l))) + nb * photon_omega(1.0, l);
     let mut r = x.rem_euclid(2.0 * PI);
     if r > PI {
@@ -942,7 +987,7 @@ pub struct PieceVal {
 }
 
 fn n_frames(list: &[Sub]) -> usize {
-    frame_blocks(list).len()
+    frame_count(list)
 }
 
 fn half_tr_l(m: M2) -> [C; 4] {
@@ -2298,6 +2343,587 @@ pub fn sig_diff_point(list: &[Sub], mu: f64, rho: f64, l: [f64; 3], shifts: &[[f
     }
     let n = shifts.len() as f64;
     (acc.re / n, acc.im / n)
+}
+
+// =====================================================================================================================
+// WORLDS-CENSUS-1 (stake `conformance/unify/WORLDS_CENSUS1_STAKE.md`): the cuts of the frame, the offsets of the beat, the two kinds.
+//
+// A frame sits on the weight line `[0, 3]` in five steps `[0,.5] [.5,1] [1,2] [2,2.5] [2.5,3]`; the seven interior points of the quarter grid
+// `.25 .75 1.25 1.5 1.75 2.25 2.75` are the bits `b0..b6` of a CUT; every step is split at the points of the cut inside it, the same cut in
+// each of the three frames. `m = 5 + |S|` sub-steps per frame. An OFFSET `o` rotates the matrix-order list left by `o` places. Kind C: the
+// frame clock moves with the partition (slots at `0, m, 2m` of the rotated list). Kind R: only the read place moves (slots at `j, j+m, j+2m`
+// with `j = (m - o) mod m`; the first and last runs of the list are two parts of one frame, which the labels say: both carry one label).
+// =====================================================================================================================
+
+/// The seven interior points of the quarter grid, in the order of the bits `b0..b6`.
+pub const CUT_POINTS: [f64; 7] = [0.25, 0.75, 1.25, 1.5, 1.75, 2.25, 2.75];
+/// The five steps of a frame on the weight line.
+const FRAME_STEPS: [(f64, f64); 5] = [(0.0, 0.5), (0.5, 1.0), (1.0, 2.0), (2.0, 2.5), (2.5, 3.0)];
+/// The three frames of beat P in matrix order (0-indexed axes, as `beat_list`).
+pub const BEAT_ORDERS: [[usize; 3]; 3] = [[2, 0, 1], [1, 2, 0], [0, 1, 2]];
+
+/// A cut of the frame: a 7-bit mask over [`CUT_POINTS`] (bit `i` is the point `CUT_POINTS[i]`).
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+pub struct Cut(pub u8);
+
+impl Cut {
+    /// Points in the cut.
+    pub fn size(self) -> usize {
+        (self.0 & 0x7f).count_ones() as usize
+    }
+    /// Sub-steps per frame, `5 + |S|`.
+    pub fn m(self) -> usize {
+        5 + self.size()
+    }
+    pub fn points(self) -> Vec<f64> {
+        (0..7).filter(|i| self.0 >> i & 1 == 1).map(|i| CUT_POINTS[i]).collect()
+    }
+    /// The frame's sub-steps in matrix order as `(step index 0..5, width)`: every step split at the points of the cut inside it.
+    pub fn pieces(self) -> Vec<(usize, f64)> {
+        let pts = self.points();
+        let mut v = Vec::new();
+        for (i, &(a, b)) in FRAME_STEPS.iter().enumerate() {
+            let mut edges = vec![a];
+            edges.extend(pts.iter().cloned().filter(|&p| p > a && p < b));
+            edges.push(b);
+            for w in edges.windows(2) {
+                v.push((i, w[1] - w[0]));
+            }
+        }
+        v
+    }
+    /// The position `x` on the weight line of each offset class `o = 0 .. m-1`: the sum of the widths of the first `o` pieces.
+    pub fn positions(self) -> Vec<f64> {
+        let mut x = 0.0;
+        let mut v = Vec::new();
+        for (_, w) in self.pieces() {
+            v.push(x);
+            x += w;
+        }
+        v
+    }
+    /// The mirror cut under `x -> 3 - x` (bit `i` goes to bit `6 - i`).
+    pub fn reflected(self) -> Cut {
+        let mut r = 0u8;
+        for i in 0..7 {
+            if self.0 >> i & 1 == 1 {
+                r |= 1 << (6 - i);
+            }
+        }
+        Cut(r)
+    }
+    pub fn is_palindromic(self) -> bool {
+        self.reflected() == self
+    }
+    /// The class at the reflected position `(3 - x) mod 3` of a palindromic cut (the reflection `Rv`); `None` for a cut that is not palindromic.
+    pub fn reflect_class(self, o: usize) -> Option<usize> {
+        if !self.is_palindromic() {
+            return None;
+        }
+        let x = self.positions();
+        let target = (3.0 - x[o]).rem_euclid(3.0);
+        x.iter().position(|&y| (y - target).abs() < 1e-12 || (y - target - 3.0).abs() < 1e-12)
+    }
+    /// Offset classes that `Rv` fixes (`reflect_class(o) == o`).
+    pub fn fixed_classes(self) -> Vec<usize> {
+        (0..self.m()).filter(|&o| self.reflect_class(o) == Some(o)).collect()
+    }
+    /// The cut with the point `bit` added (`None` if already in the cut).
+    pub fn refined(self, bit: usize) -> Option<Cut> {
+        if self.0 >> bit & 1 == 1 { None } else { Some(Cut(self.0 | 1 << bit)) }
+    }
+}
+
+/// All cuts with at most `n_max` sub-steps per frame (`n_max = 5 .. 12`), by `(m, mask)`.
+pub fn enumerate_cuts(n_max: usize) -> Vec<Cut> {
+    let mut v: Vec<Cut> = (0u8..128).map(Cut).filter(|c| c.m() <= n_max).collect();
+    v.sort_by_key(|c| (c.m(), c.0));
+    v
+}
+
+/// The offset classes of a cut: `0 .. m-1` (`o` and `o + m` are one list with the axes relabelled, the shift lemma).
+pub fn offset_classes(cut: Cut) -> Vec<usize> {
+    (0..cut.m()).collect()
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, PartialOrd, Ord)]
+pub enum Kind {
+    C,
+    R,
+}
+
+impl Kind {
+    pub fn letter(self) -> char {
+        match self {
+            Kind::C => 'C',
+            Kind::R => 'R',
+        }
+    }
+}
+
+/// A world: (kind, cut, offset class). Named `<kind>c<mask hex, two digits>o<offset>`; P is `Cc00o0` (`Rc00o0` is the same list).
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, PartialOrd, Ord)]
+pub struct World {
+    pub kind: Kind,
+    pub cut: Cut,
+    pub o: usize,
+}
+
+impl World {
+    pub fn name(&self) -> String {
+        format!("{}c{:02x}o{}", self.kind.letter(), self.cut.0, self.o)
+    }
+    pub fn parse(s: &str) -> Option<World> {
+        let b = s.as_bytes();
+        if b.len() < 6 || b[1] != b'c' {
+            return None;
+        }
+        let kind = match b[0] {
+            b'C' => Kind::C,
+            b'R' => Kind::R,
+            _ => return None,
+        };
+        let mask = u8::from_str_radix(s.get(2..4)?, 16).ok()?;
+        if mask > 0x7f || s.get(4..5)? != "o" {
+            return None;
+        }
+        let o: usize = s.get(5..)?.parse().ok()?;
+        let cut = Cut(mask);
+        if o >= 3 * cut.m() {
+            return None;
+        }
+        Some(World { kind, cut, o })
+    }
+    pub fn list(&self) -> CutList {
+        beat_cut_list(self.cut, self.o, self.kind)
+    }
+    pub fn m(&self) -> usize {
+        self.cut.m()
+    }
+    /// Position `x` of the offset class on the weight line.
+    pub fn x(&self) -> f64 {
+        self.cut.positions()[self.o % self.cut.m()]
+    }
+}
+
+/// Every world of kind `kind` with at most `n_max` sub-steps per frame. Kind C: every offset class of every cut. Kind R: only the NEW ones
+/// (`o != 0`; at `o = 0` the two kinds are the same list).
+pub fn enumerate_worlds(n_max: usize, kind: Kind) -> Vec<World> {
+    let mut v = Vec::new();
+    for cut in enumerate_cuts(n_max) {
+        for o in 0..cut.m() {
+            if kind == Kind::R && o == 0 {
+                continue;
+            }
+            v.push(World { kind, cut, o });
+        }
+    }
+    v
+}
+
+/// The one-point refinements `(c, c + x, bit)` among cuts with `m(c) <= n_max - 1` (294 for `n_max = 9`).
+pub fn refinement_edges(n_max: usize) -> Vec<(Cut, Cut, usize)> {
+    let mut v = Vec::new();
+    for c in enumerate_cuts(n_max - 1) {
+        for bit in 0..7 {
+            if let Some(r) = c.refined(bit) {
+                v.push((c, r, bit));
+            }
+        }
+    }
+    v
+}
+
+/// A list with its clock slots (positions mod `3m`; a slot at `s` lies between entries `s - 1` and `s`) and `m`.
+#[derive(Clone, Debug)]
+pub struct CutList {
+    pub list: Vec<Sub>,
+    pub slots: Vec<usize>,
+    /// sub-steps per frame (frame 0's length)
+    pub m: usize,
+}
+
+/// Faults (the plants of the stake's table that act in the constructor), all false is the production constructor.
+#[derive(Clone, Copy, Default, Debug)]
+pub struct CutPlants {
+    /// plant 1: the constructor ignores the mask and returns P's frame
+    pub cut_noop: bool,
+    /// plant 2: a split gets `.4` for one of its two halves
+    pub cut_weight: bool,
+    /// plant 3: the rotation is skipped
+    pub offset_noop: bool,
+    /// plant 4: kind C rotated, the slots placed by the kind R rule
+    pub c_with_r_slots: bool,
+    /// plant 5: rotation by `o + 1`
+    pub offset_plus1: bool,
+    /// plant 10: the cut in frame 0 only
+    pub noncov_cut: bool,
+    /// plant 14: a fourth slot at `3m`
+    pub slots_four: bool,
+    /// plant 22: kind R with the slots at `0, m, 2m`
+    pub r_slots_follow: bool,
+    /// plant 23: kind R puts a slot at the matrix end (the wrapped frame is split into two frames)
+    pub r_end_slot: bool,
+}
+
+fn frame_pieces(cut: Cut, order: [usize; 3], label: usize, weight_plant: bool, out: &mut Vec<Sub>) {
+    let axes = [order[0], order[1], order[2], order[1], order[0]];
+    let mut split_seen = false;
+    let pieces = cut.pieces();
+    let mut prev_step = usize::MAX;
+    for (idx, &(step, w)) in pieces.iter().enumerate() {
+        let mut alpha = w;
+        // the plant: the SECOND piece of the first split step gets .4
+        if weight_plant && !split_seen && prev_step == step {
+            alpha = 0.4;
+            split_seen = true;
+        }
+        let _ = idx;
+        prev_step = step;
+        out.push(Sub { axis: axes[step], alpha, frame: label });
+    }
+}
+
+/// The list of a world with its slots (the stake's `beat_cut_list(cut, o, kind)`), `o = 0 .. 3m-1`.
+pub fn beat_cut_list(cut: Cut, o: usize, kind: Kind) -> CutList {
+    beat_cut_list_plant(cut, o, kind, &CutPlants::default())
+}
+
+/// [`beat_cut_list`] with the constructor plants of the stake.
+pub fn beat_cut_list_plant(cut: Cut, o: usize, kind: Kind, pl: &CutPlants) -> CutList {
+    let cut_eff = if pl.cut_noop { Cut(0) } else { cut };
+    let mut base: Vec<Sub> = Vec::new();
+    for (b, order) in BEAT_ORDERS.iter().enumerate() {
+        let c = if pl.noncov_cut && b > 0 { Cut(0) } else { cut_eff };
+        frame_pieces(c, *order, b, pl.cut_weight, &mut base);
+    }
+    let n = base.len();
+    let m = cut_eff.m();
+    let rot = if pl.offset_noop { 0 } else if pl.offset_plus1 { (o + 1) % n } else { o % n };
+    let mut list: Vec<Sub> = base[rot..].iter().chain(base[..rot].iter()).cloned().collect();
+    if pl.noncov_cut {
+        // different cuts in different frames: slots at the frame starts of the unrotated list (offsets are not defined for these lists)
+        let m0 = cut_eff.m();
+        return CutList { list: base.clone(), slots: vec![0, m0, m0 + 5], m: m0 };
+    }
+    let r_rule = |o: usize| -> Vec<usize> {
+        let j = (m - o % m) % m;
+        vec![j, j + m, j + 2 * m]
+    };
+    let slots = match kind {
+        Kind::C => {
+            // the frame is begun at another place: the labels are re-cut into three runs of `m`
+            for (i, s) in list.iter_mut().enumerate() {
+                s.frame = i / m;
+            }
+            if pl.c_with_r_slots {
+                r_rule(o)
+            } else if pl.slots_four {
+                vec![0, m, 2 * m, 3 * m]
+            } else {
+                vec![0, m, 2 * m]
+            }
+        }
+        Kind::R => {
+            // the labels travel with the entries (the first and last runs carry one label when `j != 0`)
+            let j = (m - o % m) % m;
+            if pl.r_slots_follow {
+                vec![0, m, 2 * m]
+            } else if pl.r_end_slot {
+                if j > 0 {
+                    for s in list.iter_mut().take(j) {
+                        s.frame = 3; // the wrapped frame split in two: a slot at the matrix end
+                    }
+                    vec![0, j, j + m, j + 2 * m]
+                } else {
+                    vec![0, m, 2 * m]
+                }
+            } else if pl.slots_four {
+                let mut v = r_rule(o);
+                v.push(3 * m);
+                v
+            } else {
+                r_rule(o)
+            }
+        }
+    };
+    CutList { list, slots, m }
+}
+
+/// A list with a different cut in each frame (the shift lemma's test): frame `b` cut by `cuts[b]`, slots at the frame starts, kind C labels.
+pub fn beat_frames_list(cuts: [Cut; 3]) -> CutList {
+    let mut list = Vec::new();
+    let mut slots = Vec::new();
+    for (b, order) in BEAT_ORDERS.iter().enumerate() {
+        slots.push(list.len());
+        frame_pieces(cuts[b], *order, b, false, &mut list);
+    }
+    CutList { list, slots, m: cuts[0].m() }
+}
+
+/// The census's `shift_invariant(list, slots)`: the sub-step sequence and the slot positions equal themselves under (relabel the axes
+/// `a -> a + 1`, move the first frame, `f0` entries, to the end), `f0` the distance from the first slot to the next. Three slots are required.
+pub fn shift_invariant(list: &[Sub], slots: &[usize]) -> bool {
+    let n = list.len();
+    let mut s: Vec<usize> = slots.iter().map(|&x| x % n.max(1)).collect();
+    s.sort();
+    s.dedup();
+    if n == 0 || s.len() != 3 {
+        return false;
+    }
+    let f0 = s[1] - s[0];
+    if f0 == 0 || 3 * f0 != n {
+        return false;
+    }
+    for i in 0..n {
+        let a = &list[i];
+        let b = &list[(i + f0) % n];
+        if (b.axis + 1) % 3 != a.axis || a.alpha != b.alpha {
+            return false;
+        }
+    }
+    s.iter().all(|&x| s.contains(&((x + n - f0) % n)))
+}
+
+/// `word_bits`: `(frames + 2, sub-steps per frame)` of a list, the stake's two definitional counts (W3a, W3b). `frames` is the list's frame count
+/// `N`; the plant `w3a_from_m` computes it from the sub-steps per frame instead (`frames = m - 2`, which is right only when `m = 5`).
+pub fn word_bits(list: &[Sub], w3a_from_m: bool) -> (usize, usize) {
+    let f = frame_count(list);
+    let m = list.len() / f;
+    let frames = if w3a_from_m { m - 2 } else { f };
+    (frames + 2, m)
+}
+
+/// The unit quaternion `(s, v)` of the list matrix at `k`: `exp(-i alpha k_a sigma_a)` is `cos + sin e_a`, and the product runs in matrix order.
+pub fn walk_quat(list: &[Sub], k: [f64; 3]) -> [f64; 4] {
+    let mut q = [1.0, 0.0, 0.0, 0.0];
+    for s in list {
+        let th = s.alpha * k[s.axis];
+        let (sn, cs) = th.sin_cos();
+        let mut r = [cs, 0.0, 0.0, 0.0];
+        r[1 + s.axis] = sn;
+        q = qmul(q, r);
+    }
+    q
+}
+
+fn qmul(a: [f64; 4], b: [f64; 4]) -> [f64; 4] {
+    [
+        a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3],
+        a[0] * b[1] + a[1] * b[0] + a[2] * b[3] - a[3] * b[2],
+        a[0] * b[2] - a[1] * b[3] + a[2] * b[0] + a[3] * b[1],
+        a[0] * b[3] + a[1] * b[2] - a[2] * b[1] + a[3] * b[0],
+    ]
+}
+
+/// The quasi-energy `omega = atan2(|v|, s)` of the list at `k`.
+pub fn omega_quat(list: &[Sub], k: [f64; 3]) -> f64 {
+    let q = walk_quat(list, k);
+    (q[1] * q[1] + q[2] * q[2] + q[3] * q[3]).sqrt().atan2(q[0])
+}
+
+/// The speed in cells per frame on each axis, `v_a = (d omega / d k_a) / N`, by the central difference of step `h` (W5, G-SPEED-ALL).
+pub fn speed_vec(list: &[Sub], k: [f64; 3], h: f64, per_frame: bool) -> [f64; 3] {
+    let div = if per_frame { frame_count(list) as f64 } else { 1.0 };
+    let mut v = [0.0; 3];
+    for a in 0..3 {
+        let (mut kp, mut km) = (k, k);
+        kp[a] += h;
+        km[a] -= h;
+        v[a] = (omega_quat(list, kp) - omega_quat(list, km)) / (2.0 * h) / div;
+    }
+    v
+}
+
+/// `max_a |v_a|` at `k` (`speed_per_beat` plant: no division by `N`).
+pub fn speed_max(list: &[Sub], k: [f64; 3], per_beat_plant: bool) -> f64 {
+    speed_vec(list, k, 1e-5, !per_beat_plant).iter().fold(0.0f64, |a, x| a.max(x.abs()))
+}
+
+/// The reflection `Rv` on worlds of a palindromic cut: the same cut, the class at the mirrored position, the same kind. `None` if the cut is not palindromic.
+pub fn reflect_world(w: World) -> Option<World> {
+    w.cut.reflect_class(w.o).map(|o| World { o, ..w })
+}
+
+#[cfg(test)]
+mod worlds_census_tests {
+    use super::*;
+
+    #[test]
+    fn counts_match_the_stake() {
+        let cuts: Vec<usize> = (5..=12).map(|n| enumerate_cuts(n).len()).collect();
+        assert_eq!(cuts, vec![1, 8, 29, 64, 99, 120, 127, 128]);
+        let c: Vec<usize> = (5..=12).map(|n| enumerate_worlds(n, Kind::C).len()).collect();
+        assert_eq!(c, vec![5, 47, 194, 474, 789, 999, 1076, 1088]);
+        let r: Vec<usize> = (5..=12).map(|n| enumerate_worlds(n, Kind::R).len()).collect();
+        assert_eq!(r, vec![4, 39, 165, 410, 690, 879, 949, 960]);
+        assert_eq!(refinement_edges(9).len(), 294);
+        let pairs: usize = refinement_edges(9).iter().map(|(c, _, _)| c.m()).sum();
+        assert_eq!(pairs, 2142);
+        let pal = |n: usize| enumerate_cuts(n).into_iter().filter(|c| c.is_palindromic()).count();
+        assert_eq!((pal(12), pal(9), pal(8)), (16, 11, 8));
+    }
+
+    #[test]
+    fn the_four_banked_cuts_are_the_old_constructors() {
+        let eq = |a: &[Sub], b: &[Sub]| {
+            assert_eq!(a.len(), b.len());
+            for (x, y) in a.iter().zip(b) {
+                assert_eq!((x.axis, x.alpha.to_bits(), x.frame), (y.axis, y.alpha.to_bits(), y.frame));
+            }
+        };
+        eq(&beat_cut_list(Cut(0x00), 0, Kind::C).list, &beat_list());
+        eq(&beat_cut_list(Cut(0x08), 0, Kind::C).list, &beat_split_list(6));
+        eq(&beat_cut_list(Cut(0x14), 0, Kind::C).list, &beat_split_list(7));
+        eq(&beat_cut_list(Cut(0x55), 0, Kind::C).list, &beat_split_list(9));
+        eq(&beat_cut_list(Cut(0x00), 0, Kind::R).list, &beat_list());
+        assert_eq!(beat_cut_list(Cut(0x55), 0, Kind::C).slots, vec![0, 9, 18]);
+    }
+
+    #[test]
+    fn slots_and_labels_agree() {
+        for cut in enumerate_cuts(9) {
+            let m = cut.m();
+            for o in 0..m {
+                let c = beat_cut_list(cut, o, Kind::C);
+                assert_eq!(c.slots, vec![0, m, 2 * m]);
+                assert_eq!(slots_from_labels(&c.list), c.slots);
+                assert!(!is_wrapped(&c.list));
+                let r = beat_cut_list(cut, o, Kind::R);
+                let j = (m - o) % m;
+                assert_eq!(r.slots, vec![j, j + m, j + 2 * m]);
+                assert_eq!(slots_from_labels(&r.list), r.slots);
+                assert_eq!(is_wrapped(&r.list), j != 0);
+                assert_eq!(frame_count(&r.list), 3);
+                assert_eq!(frame_count(&c.list), 3);
+                if o == 0 {
+                    for (x, y) in c.list.iter().zip(r.list.iter()) {
+                        assert_eq!((x.axis, x.alpha, x.frame), (y.axis, y.alpha, y.frame));
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn walk_is_the_conjugate_of_p_at_every_offset_and_kind() {
+        let p = beat_list();
+        for cut in [Cut(0x00), Cut(0x08), Cut(0x14), Cut(0x55), Cut(0x7f), Cut(0x21)] {
+            let base = beat_cut_list(cut, 0, Kind::C).list;
+            let mut rng = 12345u64;
+            let mut next = || {
+                rng = rng.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+                ((rng >> 11) as f64 / (1u64 << 53) as f64) * 6.0 - 3.0
+            };
+            for _ in 0..20 {
+                let k = [next(), next(), next()];
+                assert!(maxnorm(walk_matrix(&base, k).sub(walk_matrix(&p, k))) < 1e-14);
+                for o in 0..cut.m() {
+                    for kind in [Kind::C, Kind::R] {
+                        let l = beat_cut_list(cut, o, kind).list;
+                        let v = walk_matrix(&base[..o], k);
+                        let conj = v.adj().mul(walk_matrix(&base, k)).mul(v);
+                        assert!(maxnorm(walk_matrix(&l, k).sub(conj)) < 1e-14);
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn world_names_round_trip() {
+        for kind in [Kind::C, Kind::R] {
+            for w in enumerate_worlds(12, kind) {
+                assert_eq!(World::parse(&w.name()), Some(w));
+            }
+        }
+        assert_eq!(World::parse("Cc00o0").unwrap().cut, Cut(0));
+        assert_eq!(World::parse("P"), None);
+        assert_eq!(World::parse("d6"), None);
+    }
+
+    #[test]
+    fn positions_and_reflection() {
+        assert_eq!(Cut(0).positions(), vec![0.0, 0.5, 1.0, 2.0, 2.5]);
+        assert_eq!(Cut(0).reflect_class(0), Some(0));
+        assert_eq!(Cut(0).reflect_class(1), Some(4));
+        assert_eq!(Cut(0).reflect_class(2), Some(3));
+        assert_eq!(Cut(0).fixed_classes(), vec![0]);
+        // d6 has the point 1.5: also a fixed class at x = 1.5
+        let d6 = Cut(0x08);
+        let fx = d6.fixed_classes();
+        assert_eq!(fx.len(), 2);
+        assert!((d6.positions()[fx[1]] - 1.5).abs() < 1e-15);
+        assert_eq!(Cut(0x01).reflect_class(0), None);
+    }
+
+    #[test]
+    fn shift_invariant_counts_128_of_a_slice_and_catches_the_frame_zero_cut() {
+        for cut in enumerate_cuts(12) {
+            let c = beat_cut_list(cut, 0, Kind::C);
+            assert!(shift_invariant(&c.list, &c.slots));
+            for o in 0..cut.m() {
+                let r = beat_cut_list(cut, o, Kind::R);
+                assert!(shift_invariant(&r.list, &r.slots), "{cut:?} {o}");
+            }
+        }
+        // different cuts in the frames: only the three equal ones pass (checked on all masks of frame 0 with frames 1, 2 uncut and a few mixed)
+        let mut pass = 0;
+        for a in 0..128u8 {
+            let l = beat_frames_list([Cut(a), Cut(0), Cut(0)]);
+            if shift_invariant(&l.list, &l.slots) {
+                pass += 1;
+                assert_eq!(a, 0);
+            }
+        }
+        assert_eq!(pass, 1);
+        let l = beat_frames_list([Cut(5), Cut(5), Cut(5)]);
+        assert!(shift_invariant(&l.list, &l.slots));
+        let l = beat_frames_list([Cut(5), Cut(5), Cut(6)]);
+        assert!(!shift_invariant(&l.list, &l.slots));
+    }
+
+    #[test]
+    fn word_bits_counts() {
+        assert_eq!(word_bits(&beat_list(), false), (5, 5));
+        assert_eq!(word_bits(&beat_split_list(6), false), (5, 6));
+        assert_eq!(word_bits(&beat_pp_list(), false), (8, 5));
+        assert_ne!(word_bits(&beat_split_list(6), true), (5, 6));
+    }
+
+    #[test]
+    fn walk_quat_agrees_with_the_matrix() {
+        let l = beat_cut_list(Cut(0x2a), 3, Kind::R).list;
+        let k = [0.3, -1.2, 2.2];
+        let m = walk_matrix(&l, k);
+        let (v, s) = vs_of(m);
+        let q = walk_quat(&l, k);
+        assert!((q[0] - s).abs() < 1e-13);
+        let vn = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
+        let qn = (q[1] * q[1] + q[2] * q[2] + q[3] * q[3]).sqrt();
+        assert!((vn - qn).abs() < 1e-13);
+    }
+
+    #[test]
+    fn plants_in_the_constructor_change_what_they_name() {
+        let good = beat_cut_list(Cut(0x08), 2, Kind::R);
+        let base = beat_cut_list(Cut(0x08), 0, Kind::C);
+        let pl = |f: &dyn Fn(&mut CutPlants)| {
+            let mut p = CutPlants::default();
+            f(&mut p);
+            p
+        };
+        assert_eq!(beat_cut_list_plant(Cut(0x08), 0, Kind::C, &pl(&|p| p.cut_noop = true)).list.len(), 15);
+        let w = beat_cut_list_plant(Cut(0x08), 0, Kind::C, &pl(&|p| p.cut_weight = true)).list;
+        assert!(w.iter().any(|s| s.alpha == 0.4));
+        assert_ne!(good.list.iter().map(|s| s.axis).collect::<Vec<_>>(), beat_cut_list_plant(Cut(0x08), 2, Kind::R, &pl(&|p| p.offset_noop = true)).list.iter().map(|s| s.axis).collect::<Vec<_>>());
+        assert_eq!(beat_cut_list_plant(Cut(0x08), 2, Kind::C, &pl(&|p| p.c_with_r_slots = true)).slots, vec![4, 10, 16]);
+        assert_eq!(beat_cut_list_plant(Cut(0x08), 0, Kind::C, &pl(&|p| p.slots_four = true)).slots.len(), 4);
+        assert_eq!(beat_cut_list_plant(Cut(0x08), 2, Kind::R, &pl(&|p| p.r_slots_follow = true)).slots, vec![0, 6, 12]);
+        let nc = beat_cut_list_plant(Cut(0x08), 0, Kind::C, &pl(&|p| p.noncov_cut = true));
+        assert!(!shift_invariant(&nc.list, &nc.slots));
+        assert_eq!(base.slots, vec![0, 6, 12]);
+    }
 }
 
 #[cfg(test)]

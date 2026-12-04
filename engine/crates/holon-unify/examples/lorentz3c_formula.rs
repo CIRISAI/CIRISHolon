@@ -565,6 +565,38 @@ fn test(ctx: &Ctx) {
     println!("gate A (level 4 vs brute force, 3e-3): {}   gate B (level 4 vs level 3: volume and f2 to 1e-6, f3 to 1e-4 relative): {}", if ok1 { "PASS" } else { "FAIL" }, if ok2 { "PASS" } else { "FAIL" });
 }
 
+/// Pre-run consistency check of route R (not a staked reading): `delta_j(mu) = A - B_j` over F at a finite regulator by the stake's own
+/// definitions (Z = e^{-3 mu}; Z_B = e^{-1.8 mu}, p = +-0.8 mu e_j, v_j from the walk matrix), on the same point set.
+fn ladder(ctx: &Ctx, mu: f64, lev: usize) {
+    let t0 = std::time::Instant::now();
+    let pts = gen_points(ctx, &level(lev));
+    let za = (-3.0 * mu).exp();
+    let zb = (-1.8 * mu).exp();
+    let mut vj = [0.0; 3];
+    for j in 0..3 {
+        let mut p = [0.0; 3];
+        p[j] = 0.8 * mu;
+        vj[j] = vs_of(walk_matrix(&ctx.list, p)).0[j];
+    }
+    let f = |l: [f64; 3]| -> [f64; 8] {
+        let a = -half_tr(sig(ctx, za, [0.0; 3], l).sub(sig(ctx, 1.0, [0.0; 3], l))).re / (za - 1.0);
+        let mut o = [0.0; 8];
+        o[3] = a;
+        for j in 0..3 {
+            let mut p = [0.0; 3];
+            p[j] = 0.8 * mu;
+            let m = [-p[0], -p[1], -p[2]];
+            let d = comp(sig(ctx, zb, p, l), j + 1) - comp(sig(ctx, zb, m, l), j + 1);
+            o[j] = (C::I * d).re * 0.5 / vj[j];
+        }
+        o
+    };
+    let (tot, _) = par_sum(&pts, &f);
+    let n = 1.0 / (2.0 * PI).powi(3);
+    println!("ladder mu={mu} level {lev}: {} points, {:.0} s  A={:.10}  B=({:.10}, {:.10}, {:.10})  delta=({:.8}, {:.8}, {:.8})",
+        pts.len(), t0.elapsed().as_secs_f64(), tot[3] * n, tot[0] * n, tot[1] * n, tot[2] * n, (tot[3] - tot[0]) * n, (tot[3] - tot[1]) * n, (tot[3] - tot[2]) * n);
+}
+
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     let ctx = Ctx { list: beat_list(), po: PlantOpts::default() };
@@ -594,6 +626,7 @@ fn main() {
             selfcheck(&ctx);
             run(&ctx, lev);
         }
-        _ => eprintln!("modes: rg1 pt test run <1|2|3>"),
+        "ladder" => ladder(&ctx, a[2].parse().unwrap(), a[3].parse().unwrap()),
+        _ => eprintln!("modes: rg1 pt test run <1|2|3|4> ladder <mu> <level>"),
     }
 }

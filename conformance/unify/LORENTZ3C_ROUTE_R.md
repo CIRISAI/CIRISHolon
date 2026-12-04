@@ -1,0 +1,76 @@
+# LORENTZ-3C, route R read: the band price
+
+2026-12-03. Stake `LORENTZ3C_STAKE.md` with amendments 1 to 3. This is the reading of route R
+(amendment 3) and of the gates run so far. The regulator ladder on the GPU lane (arms N, K, V, F, the
+plants, S11 and S12) is not yet run; the campaign's outcome is read when it is.
+
+## The result
+
+With light in its first band, the one-loop electron on the beat differs in speed from light by one
+number, the same along the three axes, with no regulator in it:
+
+**the band price, `X_F = 0.02051`** (per unit of the coupling, at the stake's readout point).
+
+| resolution | points | `X_0` | `X_1` | `X_2` |
+|---|---|---|---|---|
+| level 2 | 11,400,000 | `0.0204695950` | `0.0204696000` | `0.0204695958` |
+| level 3 | 60,450,624 | `0.0205132497` | `0.0205132448` | `0.0205132440` |
+
+`X = -[(2 pi)^{-3} PV Int_F g d^3 l + 1 / (24 pi^2)]`; the PV integral is `-6.13551`, the origin's constant
+`1 / (24 pi^2) = 0.0042217`, the volume of `F` `4.959683181`. One setting of `-0.02051` times the coupling
+cancels it. The setting and the readout point are put in; the region is not.
+
+## Why it is one number
+
+- **Where a logarithm can come from.** The beat's 36 nodes are solved exactly (`geometry/NODES.md`). A
+  logarithm needs the photon soft and the walk matrix at `-l` equal to `+1`: the origin and the six axis
+  points `+-(2 pi / 3) e_a`, nowhere else in the zone.
+- **The six axis points carry it.** Each gives `G_A = (4 sqrt 3 - 9)(9 ln 3 - 4) / 8 = -1.5247157` and
+  `G_delta = -(0.1056761, 1.2657300, 1.8032305)` in units of `1 / (16 pi^2)`, cycled with the axis
+  (`geometry/RESIDUE1.md`); the sphere gate CG6 measured `-1.52471` and `-(0.10568, 1.26572, 1.80322)`.
+  The electron's cone there is three times as wide across as the photon's: the `ln 3`.
+- **The origin carries none.** There the two cones are one cone and the vertices are the Ward limit:
+  the local integrand is a pure quadrupole and its angular average is zero. What is left is the constant
+  `(2/3 + ln[kappa^2 / (xi^2 + (3 p)^2)]) / (16 pi^2)`; the stake's readout `3, 1.8, 0.8` makes the logarithm zero.
+- **The first band holds only the origin.** The photon's phase reaches the top of its band on the fold
+  `s = 0`; the region inside it is fixed by the photon alone (`geometry/REGION.md`, found by two
+  agents and a reviewer independently). The six points `+-(pi / 3) e_a` on its boundary are integrable.
+  For the single frame's photon the same rule gives the zone, LORENTZ-1Q's cut.
+- **The axes agree.** Moving the beat's last frame to the front conjugates the self-energy and adds a
+  term whose three cycled copies cancel point by point (`geometry/RESIDUE3.md`).
+
+## Gates
+
+| gate | reading |
+|---|---|
+| CG5 the cell | 1,000,000 points, 0 disagreements; volume `8.191859062888`, `0.033025` of the zone |
+| CG6 the sphere | `G_delta = 0` at the origin, the four off-axis points and the eight corners; pass |
+| CG7 Ward | `1.3e-15` on the three lists; pass |
+| CG7b reversal | A, B `1.67`; mirrored links `1.7e-15`: S4's bar is `N` (amendment 1) |
+| CG9 soft points | `w_B(2 k_n) <= 6e-8`; `w_B >= 0.508` on the cube away from `0`; pass |
+| RG2 route R's resolution | `e_R = 4.4e-5`, bar `5e-4`; pass |
+| RG3 route R's axes | agree to `6e-9`; pass |
+| route R's rule on test functions | volume and `1/(r^2 + 0.01)` to `1e-9`, a `1/d^2` peak on the boundary to `2e-6` relative between the top levels |
+
+RG1 holds by construction: the evaluator calls the Rust referee itself, not a port.
+
+## The ordinary ladder, at regulators off the stake
+
+The same rule, the stake's own definitions of `A` and `B_j`, on `F`:
+
+| `mu` | `delta_0` | `delta_1` | `delta_2` |
+|---|---|---|---|
+| `0.1` | `-0.01060189` | `-0.01138422` | `-0.01143817` |
+| `0.05` | `-0.00063620` | `-0.00099908` | `-0.00102463` |
+| `0.025` | `0.00710591` | `0.00698529` | `0.00697457` |
+| `0.0125` | `0.01250153` | `0.01246734` | `0.01246342` |
+
+A fit `X + a mu ln(1 / mu) + c mu` gives `X = 0.02049` from the first three and `0.02094` from the last three,
+with `a = -0.16`. Amendment 3's S12 wrote the coefficient as `+0.60`; it stands as staked and is read on
+the lane's ladder.
+
+## Records
+
+`lorentz3c_runs/gates`, `route_r`, `geometry` (the agents' reports), `reviews` (four rounds),
+`set_aside` (the agent's unrequested cell rows, amendment 1). Evaluator:
+`engine/crates/holon-unify/examples/lorentz3c_formula.rs`; referee tool: `lorentz3c.rs`.

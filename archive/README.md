@@ -52,5 +52,11 @@ repository as it stood before the first sweep.
 |---|---|---|
 | `LINEAGE.md` | the history as written on 3 December, from `docs/history/`, before 4 December was added: the drive, the jump, the straight line and the weave | `docs/history/LINEAGE.md` |
 
+## 2026-12-04e
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `LINEAGE.md` | the history with 3 and 4 December, from `docs/history/`, before the outside reproduction of 2 December (issue 138) was added | `docs/history/LINEAGE.md` |
+
 Run records are not here. They stay in `conformance/`, each with its stake, its output and its
 result as written on the day.

@@ -1,6 +1,6 @@
 # How this was done: the line from the CIRIS Covenant to Holon
 
-Written 4 December 2026 from the git histories of the repositories named below and from the
+Written 4 December 2026 (second writing that day) from the git histories of the repositories named below and from the
 papers' own records. Every dated statement carries the repository and the commit it rests on.
 Where the record does not show something, this says so. Misses, corrections and withdrawn claims
 are in the line with the results, because they are how the work moved.
@@ -26,6 +26,7 @@ agrees with it.
 | August 2026 | Holon: an engine in which each level of detail is a certified view of the one below | CIRISHolon |
 | November 2026 | A draw engine; a declaration standard; the frame; Internet-Drafts | CIRISHolon, CIRISConstitution |
 | 1 December 2026 | A hand-written WebAssembly kernel, refereed bit for bit | CIRISHolon |
+| 2 December 2026 | An outside reproduction of the proofs, the kernel and the engine's tests | CIRISHolon issue 138 |
 | 3 December 2026 | The speed of light: one number on three directions, forced by the geometry of the walk | CIRISHolon |
 | 4 December 2026 | The straight line, ending at the weave; the drive, and its first values | CIRISHolon |
 
@@ -211,6 +212,20 @@ referee and its kill, before the instrument that tests it exists.
   in one evening (`CIRISHolon@96fe3b15` to `@88bd57ee`).
 - **2 December 2026.** `STEELMAN.md`: the case at full strength in three layers, each with what
   would end it (`CIRISHolon@3aff4746`).
+- **2 December 2026. An outside reproduction.** Drake Stapleton, answering the page's call for
+  outside review, rebuilds the repository from a clean start at `CIRISHolon@4e0f4b42` on two
+  machines of his own, an Apple Silicon Mac and a Linux ARM64 machine, and files the result as
+  [issue 138](https://github.com/CIRISAI/CIRISHolon/issues/138). The Lean library builds across
+  2,540 jobs and the axiom audit confirms 1,257 declarations with no gaps and only the three
+  standard axioms. The kernel's gates pass 32 of 32, bit-exact on 131,072 values. The engine's
+  suites pass: 80 of 80, 226 of 226 and 34 of 34. Two tests that pass on Linux fail on the Mac,
+  from floating-point differences; both bars are corrected the next day (`@fb011fa9`). He
+  confirms by his own arithmetic how strongly the joining result depends on its inputs, and he
+  writes that the Lean proves the abstract contract while none of the physics is formalised.
+  That last point is the one the straight line's Lean file, begun on 4 December, sets out to
+  answer. His report also carries his own run of a staked board; that stake is blind, so that
+  part was not read here. The reproduction covers the repository as it stood on 2 December. The
+  results of 3 and 4 December came after it.
 - **3 December 2026.** The speed of light. On a grid the three directions are not alike, and an
   interacting particle should show it. The beat, three frames with the directions turned one
   place, is read at one loop with no regulator: the particle slows by `0.02051` per unit of
@@ -317,7 +332,8 @@ the questions, the stakes, the rulings on what stands, and every act that leaves
 - Why a fourth record of *Coherence Collapse Analysis*, `21326851`, was deposited on 12 July 2026.
   The repository calls it an accident; the record still stands.
 - The results of two registered simulation bets (5 and 6), which the record does not report.
-- The issue threads the commits cite, which were not read.
+- The issue threads the commits cite, which were not read, except issue 138, read on 4 December
+  apart from its section on a blind stake.
 
 ## Scale, 3 December 2026
 

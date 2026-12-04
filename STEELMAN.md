@@ -3,8 +3,8 @@
 Written fresh on 2026-12-03 from the engine's newest results. It is the whole case at full
 strength, in three layers ordered by how firmly each stands, and each layer says what would end
 it. Records are in `conformance/`; every number here is from a run staked before it was made or
-from an exact derivation checked against one. The steelman of 2026-12-02 is in
-`archive/2026-12-03/STEELMAN.md`.
+from an exact derivation checked against one. The steelman before the band price was read as
+counts of the beat is in `archive/2026-12-03b/STEELMAN.md`.
 
 ## The claim
 
@@ -12,7 +12,9 @@ from an exact derivation checked against one. The steelman of 2026-12-02 is in
 is read.**
 
 A frame is a travel and a read. A beat is three frames, each the same five sub-steps with the
-three directions of space turned one place, so the beat treats the three directions alike. It
+three directions of space turned one place, so the beat treats the three directions alike. Drawn
+as a braid of the three directions, each frame passes one direction across the other two, and
+three frames bring every direction home having held each of the frame's three places once. It
 is three phases, as in a three-phase line: a third of charge is one phase, a set with one of
 each colour is a balanced load, and antimatter is the phase sequence reversed. A
 thing carries a word of five bits: three say which of the beat's three steps come before its
@@ -118,6 +120,16 @@ price moves with that point is known in closed form: the origin's share is `2/3 
 in units of `1 / (16 pi^2)` for a reading at energies `a`, `b` and momentum `p` in units of the regulator. On the single frame the same electron alone is priced at `kappa = -3.063`, nearly four
 times as much, and the frame with its partners at `-6.56`.
 
+**The price is counts of the beat.** In units of `1 / (16 pi^2)` the band price is
+`(2^5 / 3^2) ln 3 - 2/3`, which is `X_F = (16 ln 3 - 3) / (72 pi^2) = 0.0205144`. The frame has five
+sub-steps and the word five bits; the beat has three frames; `ln 3` is the electron's cone three
+times as wide as light's, the same logarithm the six axis points carry; and `2/3` is the origin's
+share, derived. The `pi` is the loop's measure and nothing else. The coefficient of `ln 3` is read
+as `3.54911` at the second resolution and `3.55538` at the third, against `32/9 = 3.55556`. Nine
+tenths of the number is made in the thin layer where the band ends
+(`conformance/unify/LORENTZ3C_ROUTE_R.md`). The beat taken in reverse order with its links mirrored
+pays the same price on each direction to `5e-9`.
+
 **Holding costs.** What a thing is depends on when it is read, and a reading that is not the
 walk's own is kept only by paying for it each beat.
 
@@ -127,7 +139,10 @@ walk's own is kept only by paying for it each beat.
   band price is one number. Three runs can end it. The staked regulator ladder on the second instrument
   must read `0.02051` on the first band (`LORENTZ3C_AMEND3.md`, S11). The partners' loop on the beat must
   also come to one number, alike in the three directions; on the single frame the partners doubled the
-  price. And one setting must still be enough at two loops. The setting is stated openly: without it the
+  price. And one setting must still be enough at two loops. The price as counts has its own two: at the
+  fourth resolution the band's integral must lie between `-6.1360` and `-6.1356`, and a walk with a
+  different count of sub-steps must pay the price its own counts give, written down before it is
+  run. The setting is stated openly: without it the
   electron would trail light by `2.5e-3` at the record's coupling, which measurement excludes by many
   orders, so it must hold to that precision. If any of the three runs gives a price that grows with
   the regulator or differs by direction, the grid is not the world's. The read model's turn is zero at

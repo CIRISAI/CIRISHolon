@@ -108,6 +108,52 @@ assert_no_sorry CIRISHolon.cheap_but_over_budget_not_selected
 assert_standard_axioms CIRISHolon.Tower.climb_total
 assert_standard_axioms CIRISHolon.Transport.comp_assoc
 
+-- The drive (CIRISHolon.Drive)
+assert_no_sorry CIRISHolon.Drive.shift_perm
+assert_no_sorry CIRISHolon.Drive.front_le_reach
+assert_no_sorry CIRISHolon.Drive.onsite_front_zero
+assert_no_sorry CIRISHolon.Drive.front_attained
+assert_no_sorry CIRISHolon.Drive.whole_hop_front
+assert_no_sorry CIRISHolon.Drive.undriven_extra_doubled
+assert_no_sorry CIRISHolon.Drive.front_in_sixths
+assert_no_sorry CIRISHolon.Drive.naive_slab_not_injective
+assert_no_sorry CIRISHolon.Drive.naive_slab_not_surjective
+assert_no_sorry CIRISHolon.Drive.slab_perm
+assert_no_sorry CIRISHolon.Drive.slab_front_inside
+assert_no_sorry CIRISHolon.Drive.slab_front_twice
+assert_no_sorry CIRISHolon.Drive.net_flux_const
+assert_no_sorry CIRISHolon.Drive.shift_flux_zero
+assert_no_sorry CIRISHolon.Drive.slab_sector_flux_outside
+assert_no_sorry CIRISHolon.Drive.slab_sector_flux_inside
+assert_no_sorry CIRISHolon.Drive.slab_flux_zero
+assert_no_sorry CIRISHolon.Drive.two_tick_slab
+assert_no_sorry CIRISHolon.Drive.bulk_translation_invariant
+assert_no_sorry CIRISHolon.Drive.wall_breaks_translation
+assert_no_sorry CIRISHolon.Drive.m_tick_slab_perm
+assert_no_sorry CIRISHolon.Drive.m_tick_slab_bulk
+assert_no_sorry CIRISHolon.Drive.reverse_slab_undoes
+assert_standard_axioms CIRISHolon.Drive.slab_perm
+assert_standard_axioms CIRISHolon.Drive.net_flux_const
+assert_standard_axioms CIRISHolon.Drive.slab_flux_zero
+assert_standard_axioms CIRISHolon.Drive.two_tick_slab
+assert_standard_axioms CIRISHolon.Drive.reverse_slab_undoes
+assert_standard_axioms CIRISHolon.Drive.bulk_translation_invariant
+assert_no_sorry CIRISHolon.StraightLine.step1_one_cell_per_frame
+assert_no_sorry CIRISHolon.StraightLine.step2_three_frames_one_beat
+assert_no_sorry CIRISHolon.StraightLine.step3_thirds
+assert_no_sorry CIRISHolon.StraightLine.step4_frame_read_backward
+assert_no_sorry CIRISHolon.StraightLine.step5_no_change_no_matter
+assert_no_sorry CIRISHolon.StraightLine.step6_sixteen
+assert_no_sorry CIRISHolon.StraightLine.step7_returns
+assert_no_sorry CIRISHolon.StraightLine.step8_speeds
+assert_no_sorry CIRISHolon.StraightLine.step9_charge_between_reads
+assert_no_sorry CIRISHolon.StraightLine.step10_speed_limit_is_a_setting
+assert_no_sorry CIRISHolon.StraightLine.step11_cell_and_two_portions
+assert_no_sorry CIRISHolon.StraightLine.step12_cuts_one_walk
+assert_no_sorry CIRISHolon.StraightLine.step12_five_is_least
+assert_no_sorry CIRISHolon.StraightLine.straight_line
+assert_standard_axioms CIRISHolon.StraightLine.straight_line
+
 end Gate
 
 /-! ### The gate, demonstrated FIRING

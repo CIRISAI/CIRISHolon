@@ -75,9 +75,10 @@ has had (`CAMPAIGNS.md`).
 The universe taken as a grid that advances in frames, each a travel and a read. The order of
 those two steps gives a matter excess at the scale where the three forces meet, and ties it
 to the final size of the horizon. On the way it lands on a known unified model: SO(10) with
-partner particles and a boundary in a fifth dimension. Thirteen questions are open, the hardest of them the
-speed of light on a fixed grid. `FRAME.md` says it in plain words,
-`PREDICTIONS.md` lists what it predicts, and the open questions are campaigns 44 and 55 to
+partner particles and a boundary in a fifth dimension. Twelve questions are open. The thirteenth, the
+speed of light on a fixed grid, is priced: on the beat the electron and light differ by one number, the band
+price, and one setting removes it (`STEELMAN.md`). `FRAME.md` says it in plain words,
+`PREDICTIONS.md` lists what it predicts, and the open questions are campaigns 55 to
 69 in `CAMPAIGNS.md`.
 
 ## Where the record stands

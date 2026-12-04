@@ -16,5 +16,11 @@ repository as it stood before the first sweep.
 | `GANTT2.md` | the plan by tier and its dated log of reviews and runs | `GANTT2.md` |
 | `TIERS_ARCHIVE_2026-09-26.md` | the tier table's earlier form | `TIERS.md` |
 
+## 2026-12-03
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman of 2026-12-02, before the band price | `STEELMAN.md` |
+
 Run records are not here. They stay in `conformance/`, each with its stake, its output and its
 result as written on the day.

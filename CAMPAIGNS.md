@@ -204,6 +204,35 @@ The sources are opened in
   no formula for the speed difference once supersymmetry is softly broken. Deliverable: the walk's partner
   calculation repeated with a regulator that keeps the supersymmetry, and the coefficient it gives.
 
+### The drive and the bench
+
+Three targets a bench could read, each run on the walk first. The stakes are model computations and say nothing
+about any sample of material.
+
+- **110. The drive: the local operation that turns the speed limit, and the wall of a faster region.** DRIFT-1
+  (`conformance/omega/DRIFT1_STAKE.md`; results part 1 on branch `omega/drift1`): turned a fraction further along
+  one direction, the walk's speed limit on that direction is one plus that fraction, and 300 patterns each cover
+  more ground per frame, `0.091683` to `0.666550` of light's speed per unit of turn, with momentum unchanged.
+  DRIFT-2 (stake frozen on branch `omega/drift2`, `conformance/omega/DRIFT2_STAKE.md`) names the local operations:
+  whole extra hops, with sharp fronts in steps of a sixth of a cell per frame; a smooth local turn, with speed
+  limit one plus the fraction and a soft front; and a region whose hops are twice as long or that ticks twice per
+  outside tick, an exact rearrangement of one lattice. Deliverable: the fronts inside and outside the region, the
+  reflection at its plain wall, and whether a wall in the stated family reflects less than `0.01`. Bench target
+  one: a region that signals cross faster than its surroundings. Owed: DRIFT-1's packet arm, DRIFT-2's run.
+- **111. The time boundary and the ramp curve.** Switched on everywhere at once, the turn sends part of a matter
+  pattern back along its own path and none of light's; a ramp of three beats is already too slow to reflect
+  (DRIFT-1 results part 1). DRIFT-2 sections 13 to 20 stake the whole curve of reflection against ramp length, its
+  zeros, and its comparison with the textbook time boundary of optics. Deliverable: the curve at the staked
+  strengths, with the position and depth of its first minimum. Bench target two: reflection against ramp length
+  at a time boundary.
+- **112. The echo: a region run backward.** The region of campaign 110 can be stepped any whole number of times
+  per outside tick. Stepped minus one time it runs one beat backward per outside tick, and stepped zero times it
+  stands still. Deliverable: the walk run forward n ticks and the region then run backward n ticks; how much of
+  what was inside returns, as a function of distance from the walls and of n, against a control outside the
+  region; what one small disturbance at the turning point costs. The amendment to DRIFT-2 that stakes it is
+  drafted and goes to review before it is frozen. Bench target three: an echo of everything inside a region.
+  The walk's travel is reversible; whether a read is, is campaign 75.
+
 ### Cosmology and the horizon
 
 - **19. Gravity's strength.** Deliverable: the strength measured on the walk and set against `M_Pl`, bar committed

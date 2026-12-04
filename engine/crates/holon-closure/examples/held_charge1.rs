@@ -328,6 +328,11 @@ fn gate_thm(c: &Ctx, plant: Plant) -> Out {
         if worst_ratio > 1.0 {
             ok = false;
         }
+        // not vacuous: every theorem mode has J != 0 by choice (section 3), so a mode that cannot be shared, or a view with no read, is a fault of the instrument
+        // (added after the staked run, when plant (xix) made all 175 modes unshareable and the gate passed on zero reads; the staked run had 0 unshareable and 2450 reads per view)
+        if nskip > 0 || nread == 0 {
+            ok = false;
+        }
         detail.push(format!("{}: {} modes, {} not shareable, {} reads, worst |F_k - cum/Phi| {:.2e}, worst error/bar {:.3}", vname, ks.len(), nskip, nread, worst, worst_ratio));
     }
     // COR-3 on every pattern, view C

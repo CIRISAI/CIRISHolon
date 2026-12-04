@@ -125,7 +125,8 @@ times as much, and the frame with its partners at `-6.56`.
 sub-steps and the word five bits; the beat has three frames; `ln 3` is the electron's cone three
 times as wide as light's, the same logarithm the six axis points carry; and `2/3` is the origin's
 share, derived. The `pi` is the loop's measure and nothing else. The coefficient of `ln 3` is read
-as `3.54911` at the second resolution and `3.55538` at the third, against `32/9 = 3.55556`. Nine
+as `3.54911`, `3.55538` and `3.555463` at the second, third and fourth resolutions, against
+`32/9 = 3.555556`. Nine
 tenths of the number is made in the thin layer where the band ends
 (`conformance/unify/LORENTZ3C_ROUTE_R.md`). The beat taken in reverse order with its links mirrored
 pays the same price on each direction to `5e-9`.
@@ -139,8 +140,9 @@ walk's own is kept only by paying for it each beat.
   band price is one number. Three runs can end it. The staked regulator ladder on the second instrument
   must read `0.02051` on the first band (`LORENTZ3C_AMEND3.md`, S11). The partners' loop on the beat must
   also come to one number, alike in the three directions; on the single frame the partners doubled the
-  price. And one setting must still be enough at two loops. The price as counts has its own two: at the
-  fourth resolution the band's integral must lie between `-6.1360` and `-6.1356`, and a walk with a
+  price. And one setting must still be enough at two loops. The price as counts has its own two: the
+  band's integral, `-6.13565` at the fourth resolution, must stay between `-6.1360` and `-6.1356` as the
+  resolution rises and close on `-6.135808`, and a walk with a
   different count of sub-steps must pay the price its own counts give, written down before it is
   run. The setting is stated openly: without it the
   electron would trail light by `2.5e-3` at the record's coupling, which measurement excludes by many

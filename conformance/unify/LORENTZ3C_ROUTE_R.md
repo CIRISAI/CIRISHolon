@@ -95,6 +95,16 @@ whose price is to be written down from its counts before it is run. Where the nu
 of the integral in the layer `r > 1` where the band ends, `35 %` beside the six points where the fold
 meets the axes; the integral gives `0.024736` and the origin's share takes `0.004222`.
 
+**The fourth resolution (2026-12-03, `lorentz3c_runs/route_r/routeR_L4.txt`, 95,551,488 points).** The band
+integral is `-6.1356495`, `-6.1356483`, `-6.1356481` on the three axes: inside `-6.1360` to `-6.1356`. The
+price is `0.0205137979`, `0.0205137930`, `0.0205137922`, and the coefficient of `ln 3` is `3.555463`, against
+`32/9 = 3.555556`: a gap of `9.3e-5`, down from `1.7e-4` at the third resolution and `6.4e-3` at the second.
+This rule approaches the reading from above (`-6.12468`, `-6.13551`, `-6.13565`); the second instrument's own
+integral approaches it from below (`-6.14191`, `-6.13887`, `-6.13734` at its three angular levels). The
+reading's `-6.135808` lies between the two. The last step of this rule (`1.4e-4`) is smaller than what is
+left (`1.6e-4`), so the fourth resolution passes the test set for it and does not yet pin the coefficient
+to `1e-5`.
+
 The mirrored-links image of the reversed beat (amendment 4, gate RG4) at the second resolution:
 `0.0204695949`, `0.0204695953`, `0.0204696006`, the forward beat's three values with two axes exchanged,
 to `5e-9` against a bar of `1e-7`. Met.

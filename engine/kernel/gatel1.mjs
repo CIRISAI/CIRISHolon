@@ -1,5 +1,6 @@
 // The L1 kernel gates (SPEC_L1.md sections 8, 9). usage: node gatel1.mjs [path/to/kernel.wasm] [--no-speed]   (reads ./pinsl1.json)
-// LG1 bits, LG4 regime (the "earlier gate scripts stay green" half is run separately), LG5 speed.
+// LG1 bits (its sub-check "LG1 corner" is SPEC_L1_AMEND1's sixteen corner points), LG4 regime (the "earlier gate scripts stay
+// green" half is run separately), LG5 speed, LG8 the photon's phase at the corner (SPEC_L1_AMEND1 section 2; reads the pinned referee `ew`).
 // LG2, LG3, LG6, LG7 are the referee's (pinl1 LG2|LG3|LG6|LG7).
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -123,6 +124,12 @@ script('special', () => {
   S.points.forEach((p, i) => { X.l1_point(F(p[0]), F(p[1]), F(p[2])); checkOut(`special point ${i}`, S.out[i]); });
 });
 
+script('corner', () => {
+  const C = pins.corner;
+  doSet(C.z, C.p, C.images, C.mode, 'corner');
+  C.points.forEach((p, i) => { X.l1_point(F(p[0]), F(p[1]), F(p[2])); checkOut(`corner point ${i}`, C.out[i]); });
+});
+
 script('tests', () => {
   const T = pins.tests;
   T.modes.forEach((M, mi) => {
@@ -214,6 +221,28 @@ if (noSpeed) {
   console.log(`LG5 speed: ${lg5 ? 'PASS' : 'FAIL'} (mode 0, one image ${ns1.toFixed(0)} ns per l1_point, bar 1000 ns; four images ${ns4.toFixed(0)} ns)`);
 }
 
-const ok = lg1 && lg4 && lg5;
+// ---- LG8 the phase at the corner (SPEC_L1_AMEND1 section 2) ---------------------------
+// exact ew.im at the f64 l_a: x_a = (PI - l_a) + PI_LO (the subtraction is exact), c_a = sin(x_a / 2), omq = (c0 c1 c2)^2, q = 1 - omq.
+const PI_LO = 1.2246467991473532e-16;
+const cornerPts = pins.corner.points.map((p) => p.map(F));
+const lg8Ref = cornerPts.map((l) => {
+  const c = l.map((la) => Math.sin(((Math.PI - la) + PI_LO) / 2));
+  const pr = c[0] * c[1] * c[2], omq = pr * pr, q = 1 - omq;
+  return { exact: 2 * Math.sqrt(q * omq), pairs: c[0] * c[1] + c[0] * c[2] + c[1] * c[2] };
+});
+const lg8Ratio = (pinnedIm, r) => Math.abs(pinnedIm - r.exact) / (1e-15 * r.pairs + 1e-15 * r.exact);   // error over bar; <= 1 passes
+const photonIm = (arr) => arr.map((e) => F(e[2]));
+const prodIm = photonIm(pins.corner.photon), sumIm = photonIm(pins.corner.sum_form);
+const prodRatios = prodIm.map((v, i) => lg8Ratio(v, lg8Ref[i]));
+const worst = Math.max(...prodRatios);
+const lg8a = prodRatios.every((r) => r <= 1) && Number.isFinite(worst);
+const sumFail = sumIm.map((v, i) => !(lg8Ratio(v, lg8Ref[i]) <= 1));
+const sumFailTotal = sumFail.filter(Boolean).length, sumFailD5 = sumFail.slice(8, 12).filter(Boolean).length;
+const lg8b = sumFailD5 >= 1;
+const lg8 = lg8a && lg8b;
+console.log(`LG8 corner phase: ${lg8 ? 'PASS' : 'FAIL'} (product form: ${prodRatios.filter((r) => r <= 1).length}/16 within the bar, worst error/bar ${worst.toExponential(3)}; ` +
+  `original sum form, reported: ${sumFailTotal}/16 fail the bar, ${sumFailD5}/4 at d = 1e-5, staked at least 1)`);
+
+const ok = lg1 && lg4 && lg5 && lg8;
 console.log(`L1 kernel gates: ${ok ? 'PASS' : 'FAIL'}`);
 process.exit(ok ? 0 : 1);

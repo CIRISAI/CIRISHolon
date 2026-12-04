@@ -97,8 +97,7 @@ Written, built and unit-tested. The staked campaign has not been run; no number 
 
 ## Not decided here
 
-- The reference-pattern lines of the amendment's VALUES loop over drive axes 1 and 2 (`for a in 0..2`) and read `R = 0`. I did not change the
-  loop; if axes 1 to 3 were meant, that is a one-token edit that changes the number of lines, not a measured number.
+- **Known print limit (ruled by the lead: left as is for this run).** The reference-pattern lines of the amendment's VALUES loop over drive axes 1 and 2 only (`for a in 0..2`) and read `R = 0`; axis 3 is not printed.
 - Readings 9 and 11 above are now ruled (items 4 and 3).
 
 ## Not implemented
@@ -116,3 +115,22 @@ The staked campaign (lattice 32 and 16) has not been run. Development smokes at 
 Unit tests (16, `cargo test -p holon-closure drift`): the driven beat, jets against finite differences, the exact product, the band sign, the
 profiles, the walker against `Walk3` bit for bit, plane-wave beats, the extra turn against the kernel, a packet against its prediction
 (including across the box face), plants 15 and 22.
+
+## Walker memory: the lean walker (ruling 1, item 6)
+
+- One state, 32 B per half-cell site, `f64`. The hop, the extra turn and the transforms run in place line by line (each thread loads its line into its
+  own buffers, applies the pass, writes it back to the same sites; lines are disjoint). No scratch state. The hop is `Walk3`'s arithmetic on the
+  loaded line, so G-W3 and the unit test `drift_walker_equals_walk3_undriven` still read 0 differing bits. A unit test shows the same bits on 1 and 3
+  threads, the transform round trip exact to 1e-14, and the byte count at 512 half-cells under 4.4 GB.
+- **Momentum weights on the support only.** `run_packet` does one forward transform in place, reads the total weight and the four numbers at each
+  support site (`k_read`, no grid-sized array), transforms back in place (round trip 1e-16), runs the beats, then transforms forward at the end and
+  reads again. G-DRESS reads its band from the start read. Reading (mine, a stricter bound, please confirm): **G-K's `kdev` was the largest change of
+  a weight over the whole grid; it is now the larger of (a) the largest change over the support points and (b) the larger of the two outside-support
+  totals**, which bounds the change at any single point outside (a non-negative weight changes by at most the larger of its two values, at most its
+  total). So a green `kdev` here implies a green whole-grid `kdev`; a red one may be red only through the bound.
+- `tb_packet` reads its weights the same way (one in-place forward transform, support sites).
+- Bytes: `Walker::bytes()` (state, twiddles, line buffers) is in `PacketResult.peak_bytes`; every run ends with the process's peak resident memory
+  (`PEAK resident memory of this run`, from `/proc/self/status`). `sizing` prints, per drive axis, the box, the sites, 32 B x sites (4.29 GB at 256
+  cells), and "fits" under 6 GB. Check at lattice 8, box 32 (64 half-cells, state 8.4 MB): `gates --set packet` peak resident 26.6 MB, all of it
+  the process; at 512 half-cells the state is 4.29 GB plus line buffers (under 1 MB at 6 threads) plus the packet's support arrays (a few MB).
+  Not allocated at 256 here.

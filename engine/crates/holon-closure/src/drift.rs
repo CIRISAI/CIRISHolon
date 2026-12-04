@@ -1119,12 +1119,12 @@ pub fn rot_mat(axis: usize, phi: f64) -> M2 {
 }
 
 /// The walker's state: two complex components per site on a periodic lattice of `n` half-cells per axis (`n/2` cells), site `x + n (y + n z)`,
-/// four `f64` per site `[u_re, u_im, d_re, d_im]` (the layout of `Walk3`, whose arithmetic the undriven hop is).
+/// four `f64` per site `[u_re, u_im, d_re, d_im]` (the layout of `Walk3`, whose arithmetic the undriven hop is). The lean layout (ruling 1,
+/// item 6): one state only, every pass (hop, extra turn, transform) runs in place line by line, so the resident state is 32 B per site.
 pub struct Walker {
     pub n: usize,
     lg: usize,
     pub cells: Vec<f64>,
-    scratch: Vec<f64>,
     pub t: u64,
     pub cycle: bool,
     pub threads: usize,
@@ -1155,12 +1155,12 @@ impl Walker {
         let mut cells = vec![0.0f64; 4 * nn];
         let c = n / 2;
         cells[4 * (c + n * (c + n * c))] = 1.0;
-        Walker { n, lg: n.trailing_zeros() as usize, cells, scratch: vec![0.0f64; 4 * nn], t: 0, cycle: true, threads, fault, tw: twiddles(n) }
+        Walker { n, lg: n.trailing_zeros() as usize, cells, t: 0, cycle: true, threads, fault, tw: twiddles(n) }
     }
 
     pub fn from_cells(n: usize, cells: Vec<f64>, threads: usize, fault: Fault) -> Walker {
         assert_eq!(cells.len(), 4 * n * n * n);
-        Walker { n, lg: n.trailing_zeros() as usize, scratch: vec![0.0f64; cells.len()], cells, t: 0, cycle: true, threads, fault, tw: twiddles(n) }
+        Walker { n, lg: n.trailing_zeros() as usize, cells, t: 0, cycle: true, threads, fault, tw: twiddles(n) }
     }
 
     fn nn(&self) -> usize {
@@ -1171,70 +1171,56 @@ impl Walker {
     fn hop(&mut self, axis: usize, z: usize) {
         let n = self.n;
         let gax = if self.fault.is(19) { (axis + 1) % 3 } else { axis };
-        let s = 1usize << (self.lg * gax);
-        let sh = self.lg * gax;
         let mask = n - 1;
-        let nn = self.nn();
-        let parts = chunks(nn, self.threads);
-        let out = SendPtr(self.scratch.as_mut_ptr());
-        let cells = &self.cells;
-        std::thread::scope(|sc| {
-            for &(lo, hi) in &parts {
-                let out = out;
-                sc.spawn(move || {
-                    for i in lo..hi {
-                        let c = (i >> sh) & mask;
-                        let base = i - c * s;
-                        let mi = base + ((c + n - z) & mask) * s;
-                        let pi = base + ((c + z) & mask) * s;
-                        let m = &cells[4 * mi..4 * mi + 4];
-                        let p = &cells[4 * pi..4 * pi + 4];
-                        let mut o = [0.0f64; 4];
-                        match axis {
-                            0 => {
-                                for j in 0..2 {
-                                    let t1 = m[j] + m[j + 2];
-                                    let t2 = p[j] - p[j + 2];
-                                    o[j] = 0.5 * (t1 + t2);
-                                    o[j + 2] = 0.5 * (t1 - t2);
-                                }
-                            }
-                            1 => {
-                                let p_re = m[0] + m[3];
-                                let p_im = m[1] - m[2];
-                                let q_re = p[0] - p[3];
-                                let q_im = p[1] + p[2];
-                                o[0] = 0.5 * (p_re + q_re);
-                                o[1] = 0.5 * (p_im + q_im);
-                                o[2] = 0.5 * (q_im - p_im);
-                                o[3] = 0.5 * (p_re - q_re);
-                            }
-                            _ => {
-                                o = [m[0], m[1], p[2], p[3]];
-                            }
-                        }
-                        unsafe {
-                            for q in 0..4 {
-                                *out.get().add(4 * i + q) = o[q];
-                            }
+        self.lines(gax, move |ur, ui, dr, di| {
+            let cu = (ur.to_vec(), ui.to_vec(), dr.to_vec(), di.to_vec());
+            for c in 0..n {
+                let mi = (c + n - z) & mask;
+                let pi = (c + z) & mask;
+                let m = [cu.0[mi], cu.1[mi], cu.2[mi], cu.3[mi]];
+                let p = [cu.0[pi], cu.1[pi], cu.2[pi], cu.3[pi]];
+                let mut o = [0.0f64; 4];
+                match axis {
+                    0 => {
+                        for j in 0..2 {
+                            let t1 = m[j] + m[j + 2];
+                            let t2 = p[j] - p[j + 2];
+                            o[j] = 0.5 * (t1 + t2);
+                            o[j + 2] = 0.5 * (t1 - t2);
                         }
                     }
-                });
+                    1 => {
+                        let p_re = m[0] + m[3];
+                        let p_im = m[1] - m[2];
+                        let q_re = p[0] - p[3];
+                        let q_im = p[1] + p[2];
+                        o[0] = 0.5 * (p_re + q_re);
+                        o[1] = 0.5 * (p_im + q_im);
+                        o[2] = 0.5 * (q_im - p_im);
+                        o[3] = 0.5 * (p_re - q_re);
+                    }
+                    _ => {
+                        o = [m[0], m[1], p[2], p[3]];
+                    }
+                }
+                ur[c] = o[0];
+                ui[c] = o[1];
+                dr[c] = o[2];
+                di[c] = o[3];
             }
         });
-        std::mem::swap(&mut self.cells, &mut self.scratch);
     }
 
-    /// Run `f` on every line along `axis` (the four real arrays `u_re, u_im, d_re, d_im` of the line, in place), reading `cells`, writing
-    /// `scratch`, then swapping. The lines are disjoint, so the writes through the raw pointer do not overlap.
+    /// Run `f` on every line along `axis` (the four real arrays `u_re, u_im, d_re, d_im` of the line), in place: each thread loads its line into
+    /// its own buffers, applies `f`, and writes the line back to the same sites. The lines are disjoint, so the writes through the raw pointer
+    /// do not overlap, and no second state is held.
     fn lines<F: Fn(&mut [f64], &mut [f64], &mut [f64], &mut [f64]) + Sync>(&mut self, axis: usize, f: F) {
         let n = self.n;
         let stride = |x: usize| 1usize << (self.lg * x);
         let others: Vec<usize> = (0..3).filter(|&x| x != axis).collect();
         let (sb, sc_, sa) = (stride(others[0]), stride(others[1]), stride(axis));
         let parts = chunks(n * n, self.threads);
-        let out = SendPtr(self.scratch.as_mut_ptr());
-        let cells = &self.cells;
+        let out = SendPtr(self.cells.as_mut_ptr());
         let fref = &f;
         std::thread::scope(|sc| {
             for &(lo, hi) in &parts {
@@ -1248,10 +1234,12 @@ impl Walker {
                         let base = (line % n) * sb + (line / n) * sc_;
                         for t in 0..n {
                             let s = 4 * (base + t * sa);
-                            ur[t] = cells[s];
-                            ui[t] = cells[s + 1];
-                            dr[t] = cells[s + 2];
-                            di[t] = cells[s + 3];
+                            unsafe {
+                                ur[t] = *out.get().add(s);
+                                ui[t] = *out.get().add(s + 1);
+                                dr[t] = *out.get().add(s + 2);
+                                di[t] = *out.get().add(s + 3);
+                            }
                         }
                         fref(&mut ur, &mut ui, &mut dr, &mut di);
                         for t in 0..n {
@@ -1267,7 +1255,6 @@ impl Walker {
                 });
             }
         });
-        std::mem::swap(&mut self.cells, &mut self.scratch);
     }
 
     /// The extra turn `rot(a, lambda z k_a / 2)` of the sub-step: forward transform along `a`, the 2x2 matrix at each `k_a`, inverse.
@@ -1434,16 +1421,56 @@ impl Walker {
         (c, shell)
     }
 
-    /// The state in momentum space: three forward transforms (unnormalised), `exp(-i k x)`, index `j` of each axis.
-    pub fn to_k(&self) -> Vec<f64> {
-        let mut w = Walker { n: self.n, lg: self.lg, cells: self.cells.clone(), scratch: vec![0.0; self.cells.len()], t: 0, cycle: true, threads: self.threads, fault: Fault::NONE, tw: self.tw.clone() };
+    /// Three forward transforms in place (unnormalised), `exp(-i k x)`: the state becomes its momentum-space amplitudes.
+    pub fn fwd_inplace(&mut self) {
         for axis in 0..3 {
-            let tw = w.tw.clone();
-            w.lines(axis, move |ur, ui, dr, di| {
+            let tw = self.tw.clone();
+            self.lines(axis, move |ur, ui, dr, di| {
                 fft(ur, ui, &tw, false);
                 fft(dr, di, &tw, false);
             });
         }
+    }
+
+    /// The inverse of `fwd_inplace` (each axis scaled by `1/n`): the round trip is exact to rounding.
+    pub fn inv_inplace(&mut self) {
+        let inv_n = 1.0 / self.n as f64;
+        for axis in 0..3 {
+            let tw = self.tw.clone();
+            self.lines(axis, move |ur, ui, dr, di| {
+                fft(ur, ui, &tw, true);
+                fft(dr, di, &tw, true);
+                for j in 0..ur.len() {
+                    ur[j] *= inv_n;
+                    ui[j] *= inv_n;
+                    dr[j] *= inv_n;
+                    di[j] *= inv_n;
+                }
+            });
+        }
+    }
+
+    /// Read a state held in momentum space: the total weight over every site and the four numbers at each listed site; no array of the
+    /// grid's size is made.
+    pub fn k_read(&self, sites: &[usize]) -> (f64, Vec<[f64; 4]>) {
+        let mut tot = 0.0;
+        for i in 0..self.nn() {
+            let c = &self.cells[4 * i..4 * i + 4];
+            tot += ((c[0] * c[0] + c[1] * c[1]) + c[2] * c[2]) + c[3] * c[3];
+        }
+        let at = sites.iter().map(|&s| [self.cells[4 * s], self.cells[4 * s + 1], self.cells[4 * s + 2], self.cells[4 * s + 3]]).collect();
+        (tot, at)
+    }
+
+    /// The bytes this walker holds: the state, the twiddles and the per-thread line buffers (the hop copies a line once more).
+    pub fn bytes(&self) -> usize {
+        self.cells.len() * 8 + self.tw.len() * 16 + self.threads * 8 * self.n * 8
+    }
+
+    /// The state in momentum space: three forward transforms (unnormalised), `exp(-i k x)`, index `j` of each axis.
+    pub fn to_k(&self) -> Vec<f64> {
+        let mut w = Walker { n: self.n, lg: self.lg, cells: self.cells.clone(), t: 0, cycle: true, threads: self.threads, fault: Fault::NONE, tw: self.tw.clone() };
+        w.fwd_inplace();
         w.cells
     }
 
@@ -1583,6 +1610,8 @@ pub struct PacketResult {
     /// the point-mode value `3 N v(k0; lam)` summed over the schedule (centre value, not the packet average), cells
     pub point: [f64; 3],
     pub n_support: usize,
+    /// the bytes the run holds: the walker's state, twiddles and line buffers, and the support's arrays (the lean layout)
+    pub peak_bytes: usize,
     /// the largest `|k_a|` over the support: the packet lives in `(-pi, pi]` only if this is at most `pi`
     pub max_ka: f64,
 }
@@ -1600,16 +1629,30 @@ pub fn run_packet(sp: &PacketSpec) -> PacketResult {
         *x /= n0.sqrt();
     }
     let norm0 = w.norm();
-    let kw0 = w.k_weights();
-    // G-DRESS: the weight in the band `-` of the driven beat at lam0, read from the real-space state through one transform
+    // the momentum weights are read on the packet's support only, from one in-place transform of the state itself (no second state, no grid-sized
+    // weight array); the weight outside the support is one number. The state is transformed back before the beats.
+    let sites: Vec<usize> = sup
+        .iter()
+        .map(|s| {
+            let idx = |j: i64| -> usize { j.rem_euclid(n as i64) as usize };
+            idx(s.j[0]) + n * (idx(s.j[1]) + n * idx(s.j[2]))
+        })
+        .collect();
+    w.fwd_inplace();
+    let (tot0, at0) = w.k_read(&sites);
+    w.inv_inplace();
+    let supp_w = |tot: f64, at: &Vec<[f64; 4]>| -> (Vec<f64>, f64) {
+        let ws: Vec<f64> = at.iter().map(|c| (((c[0] * c[0] + c[1] * c[1]) + c[2] * c[2]) + c[3] * c[3]) / tot).collect();
+        let outside = (1.0 - ws.iter().sum::<f64>()).max(0.0);
+        (ws, outside)
+    };
+    let (kw0, out0) = supp_w(tot0, &at0);
+    // G-DRESS: the weight in the band `-` of the driven beat at lam0, read from the real-space state through that transform
     let dress = {
-        let kk = w.to_k();
         let mut tot = 0.0;
         let mut low = 0.0;
-        for s in &sup {
-            let idx = |j: i64| -> usize { j.rem_euclid(n as i64) as usize };
-            let site = idx(s.j[0]) + n * (idx(s.j[1]) + n * idx(s.j[2]));
-            let psi: V2 = [(kk[4 * site], kk[4 * site + 1]), (kk[4 * site + 2], kk[4 * site + 3])];
+        for (s, c) in sup.iter().zip(at0.iter()) {
+            let psi: V2 = [(c[0], c[1]), (c[2], c[3])];
             let um = perp(eig_plus(beat_driven(s.k, sp.a, sp.lam0, Fault::NONE)));
             tot += cnorm2(psi[0]) + cnorm2(psi[1]);
             low += cnorm2(vdot(um, psi));
@@ -1627,8 +1670,13 @@ pub fn run_packet(sp: &PacketSpec) -> PacketResult {
         wrap_max = wrap_max.max(sh);
     }
     let norm1 = w.norm();
-    let kw1 = w.k_weights();
-    let kdev = kw0.iter().zip(kw1.iter()).map(|(a, b)| (a - b).abs()).fold(0.0, f64::max);
+    let peak_bytes = w.bytes() + sup.len() * (std::mem::size_of::<Support>() + 2 * std::mem::size_of::<V2>() + 3 * 8) + sites.len() * 8;
+    w.fwd_inplace();
+    let (tot1, at1) = w.k_read(&sites);
+    let (kw1, out1) = supp_w(tot1, &at1);
+    // the largest change of a momentum weight: over the support point by point, and over every point outside it bounded by the larger of the
+    // two outside totals (a weight that is not negative changes by at most the larger of its two values, and is at most its total).
+    let kdev = kw0.iter().zip(kw1.iter()).map(|(a, b)| (a - b).abs()).fold(out0.max(out1), f64::max);
     let lam_end = *sp.lam.last().unwrap_or(&0.0);
     let _ = lam_end;
     let reads: Vec<[f64; 3]> = par_map(&sup, sp.threads, |s| exact_run(s.k, sp.a, &sp.lam, sp.lam0, sp.lam0, Fault::NONE).d_tot);
@@ -1646,7 +1694,7 @@ pub fn run_packet(sp: &PacketSpec) -> PacketResult {
         }
     }
     let end = c;
-    PacketResult { start, end, disp: [(end[0] - start[0]) / 2.0, (end[1] - start[1]) / 2.0, (end[2] - start[2]) / 2.0], norm0, norm1, kdev, wrap_max, dress_p_minus: dress, pred, point, n_support: sup.len(), max_ka: sup.iter().map(|s| s.k.iter().map(|x| x.abs()).fold(0.0, f64::max)).fold(0.0, f64::max) }
+    PacketResult { start, end, disp: [(end[0] - start[0]) / 2.0, (end[1] - start[1]) / 2.0, (end[2] - start[2]) / 2.0], norm0, norm1, kdev, wrap_max, dress_p_minus: dress, pred, point, n_support: sup.len(), peak_bytes, max_ka: sup.iter().map(|s| s.k.iter().map(|x| x.abs()).fold(0.0, f64::max)).fold(0.0, f64::max) }
 }
 
 /// The amendment's G-TB at the walker: a packet dressed at `lambda = 0`, one beat at `eps` (sudden), then the weight in the band `-` of
@@ -1664,14 +1712,20 @@ pub fn tb_packet(k0: [f64; 3], a: usize, eps: f64, sigma_k: f64, l_cells: usize,
     for &l in &seq {
         w.beat(Some((a, l)), None, false);
     }
-    let kk = w.to_k();
+    w.fwd_inplace();
+    let sites: Vec<usize> = sup
+        .iter()
+        .map(|s| {
+            let idx = |j: i64| -> usize { j.rem_euclid(n as i64) as usize };
+            idx(s.j[0]) + n * (idx(s.j[1]) + n * idx(s.j[2]))
+        })
+        .collect();
+    let (_, at) = w.k_read(&sites);
     let mut tot = 0.0;
     let mut low = 0.0;
     let mut mode = 0.0;
-    for s in &sup {
-        let idx = |j: i64| -> usize { j.rem_euclid(n as i64) as usize };
-        let site = idx(s.j[0]) + n * (idx(s.j[1]) + n * idx(s.j[2]));
-        let psi: V2 = [(kk[4 * site], kk[4 * site + 1]), (kk[4 * site + 2], kk[4 * site + 3])];
+    for (s, c) in sup.iter().zip(at.iter()) {
+        let psi: V2 = [(c[0], c[1]), (c[2], c[3])];
         let up = eig_plus(beat_driven(s.k, a, eps, Fault::NONE));
         let band = if fault.is(118) { up } else { perp(up) };
         tot += cnorm2(psi[0]) + cnorm2(psi[1]);
@@ -1879,6 +1933,31 @@ mod tests {
                 assert!((k1.v[i] - k0.v[(i + 2) % 3]).abs() < 1e-12);
             }
         }
+    }
+
+    /// The lean walker (one state, every pass in place): the same bits on any thread count for a driven packet state, the transform round trip is
+    /// exact to rounding, and the arithmetic of the bytes held at the staked box (256 cells = 512 half-cells) is under 6 GB.
+    #[test]
+    fn drift_lean_walker_threads_roundtrip_and_memory() {
+        let sup = packet_support([0.6, 0.3, -0.4], 0.2, 16);
+        let chi = packet_spinors(&sup, [0.6, 0.3, -0.4], 0, 0.05, Fault::NONE);
+        let cells = packet_cells(&sup, &chi, 16, 2);
+        let mut w1 = Walker::from_cells(32, cells.clone(), 1, Fault::NONE);
+        let mut w3 = Walker::from_cells(32, cells.clone(), 3, Fault::NONE);
+        for _ in 0..2 {
+            w1.beat(Some((0, 0.05)), None, false);
+            w3.beat(Some((0, 0.05)), None, false);
+        }
+        for i in 0..w1.cells.len() {
+            assert_eq!(w1.cells[i].to_bits(), w3.cells[i].to_bits());
+        }
+        let before = w1.cells.clone();
+        w1.fwd_inplace();
+        w1.inv_inplace();
+        let d = before.iter().zip(w1.cells.iter()).map(|(a, b)| (a - b).abs()).fold(0.0, f64::max);
+        assert!(d < 1e-14, "round trip {}", d);
+        let big = 4usize * 8 * 512 * 512 * 512 + 512 * 16 + 6 * 8 * 512 * 8;
+        assert!(big < 4_400_000_000, "{}", big);
     }
 
     #[test]

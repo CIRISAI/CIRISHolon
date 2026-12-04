@@ -1679,6 +1679,11 @@ fn main() {
         }
     }
     println!("seconds {:.1}", t0.elapsed().as_secs_f64());
+    if let Ok(s) = std::fs::read_to_string("/proc/self/status") {
+        if let Some(l) = s.lines().find(|l| l.starts_with("VmHWM")) {
+            println!("PEAK resident memory of this run: {}", l.trim_start_matches("VmHWM:").trim());
+        }
+    }
 }
 
 /// G-0's exact-D bar from the rounding of the 64-beat product: per beat `beat_grad` is 75 quaternion products (28 flops each) and the three
@@ -1707,6 +1712,6 @@ fn sizing_report(c: &Ctx) {
             println!("SIZING drive axis {} position axis {}{}: row norm Lambda {:.6}, sigma_tot {:.4} cells, 6.5 sigma_tot {:.2}, smallest power-of-two L {}", d + 1, b + 1, if b == d { " (driven)" } else { "" }, lam[d][b], st, 6.5 * st, l);
         }
         let sites: f64 = need[d].iter().map(|&l| 2.0 * l as f64).product();
-        println!("SIZING drive axis {}: box {:?} cells = {:.0} half-cell sites; 32 B per site per state: {:.2} GB; this code's peak (cells, scratch, transform pair, weights) 144 B per site: {:.2} GB; lean (cells + scratch only) 64 B per site: {:.2} GB", d + 1, need[d], sites, sites * 32.0 / 1e9, sites * 144.0 / 1e9, sites * 64.0 / 1e9);
+        println!("SIZING drive axis {}: box {:?} cells = {:.0} half-cell sites; 32 B per site per state: {:.2} GB; the lean walker holds one state (hop, extra turn and transform in place; weights on the support only), the state above plus {:.1} MB of twiddles and line buffers at 6 threads; limit 6 GB: {}", d + 1, need[d], sites, sites * 32.0 / 1e9, (6 * 8 * 2 * need[d].iter().copied().max().unwrap() + 16 * 2 * need[d].iter().copied().max().unwrap()) as f64 / 1e6 * 8.0, if sites * 32.0 < 6e9 { "fits" } else { "does not fit" });
     }
 }

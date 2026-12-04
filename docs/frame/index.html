@@ -48,6 +48,8 @@
     .more{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0 0}
     .btn{display:inline-block;padding:.65rem 1rem;border-radius:8px;border:2px solid #236957;min-height:44px;box-sizing:border-box}
     .btn.primary{background:#236957;color:#fff}
+    .play.live{background:#0b0f0e}
+    .play.live iframe{display:block;width:100%;height:min(78vh,640px);border:0}
     @media (max-width:520px){.play .icon{width:64px;height:64px}.play .icon svg{width:26px;height:26px}.play .label b{font-size:1.05rem}}
     @media (prefers-reduced-motion:reduce){.play .icon{transition:none}}
   </style>
@@ -56,6 +58,14 @@
   <nav class="top"><a href="../">Holon</a></nav>
   <article>
     <h1>The frame: matter and the horizon from one number</h1>
+    <p class="small" id="forphys">Physicist? <a href="break.html">The claim, the number and how it fails are on one page.</a></p>
+
+    <a class="play" id="play" href="../ladder/" aria-label="Explore the theory in your browser: a live model, from one cell to the edge of the universe">
+      <img src="walk.png" width="1200" height="630" alt="A triangle of lit squares spreading across a dark grid: one walk on the frame's grid of cells, drawn by the engine.">
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>
+      <span class="label"><b>Explore the theory in your browser</b><span>A live model, from one cell to the edge of the universe. Nothing to install.</span></span>
+    </a>
+    <p class="small" id="playnote" hidden><a href="../ladder/">Open the live model in its own page</a></p>
 
     <div class="box test" id="walk">
     <p><strong>Start with the walk</strong></p>
@@ -68,11 +78,6 @@
 
     <p class="lead">Holon tests one idea. The universe moves forward in tiny steps, called frames. In each frame, things travel and then they are read. The order of those two steps leaves a mark that can be worked out with a calculation. We wrote down what we expected first. Then we ran the model.</p>
 
-    <a class="play" href="../ladder/" aria-label="Explore the theory in your browser: a live model, from one cell to the edge of the universe">
-      <img src="walk.png" width="1200" height="630" alt="A triangle of lit squares spreading across a dark grid: one walk on the frame's grid of cells, drawn by the engine.">
-      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>
-      <span class="label"><b>Explore the theory in your browser</b><span>A live model, from one cell to the edge of the universe. Nothing to install.</span></span>
-    </a>
 
     <div class="box" id="why">
     <h2>Why we are publishing this</h2>
@@ -264,5 +269,19 @@
     <p class="small">Holon is a project of CIRIS. Engine and record:
     <a href="https://github.com/CIRISAI/CIRISHolon">github.com/CIRISAI/CIRISHolon</a>.</p>
   </article>
+  <script>
+  // Click to run the live model in place. Without script the link opens it in its own page.
+  (function(){
+    var a=document.getElementById('play'); if(!a) return;
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.button) return;
+      e.preventDefault();
+      var d=document.createElement('div'); d.className='play live';
+      var f=document.createElement('iframe'); f.src='../ladder/'; f.title='The live model: from one cell to the edge of the universe'; f.allow='fullscreen';
+      d.appendChild(f); a.replaceWith(d); f.focus();
+      var n=document.getElementById('playnote'); if(n) n.hidden=false;
+    });
+  })();
+  </script>
 </body>
 </html>

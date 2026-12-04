@@ -17,3 +17,10 @@ holon-chem = { path = "../holon-chem" }
 # `generate_table`, and the referee's Mirror is compared against `Sim`, so holon-render is a
 # path dependency here (it carries no optional features and nothing depends on this crate).
 holon-render = { path = "../holon-render" }
+
+# D1 (kernel/SPEC_D1.md section 9, open choice 4): the referee calls the very object the page calls, `holon_draw_ladder::scenes::frame::Grid`.
+# Cycle check: holon-draw-ladder depends on holon-draw, holon-draw-atoms, holon-closure, holon-render and ciris-sim-core; none of them depends on
+# holon-kernel-ref (only holon-kernel-cmp does, and nothing depends on that). It is a native-only dependency: the compiled comparison
+# (holon-kernel-cmp) builds this crate for wasm32 and needs none of D1.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+holon-draw-ladder = { path = "../holon-draw-ladder" }

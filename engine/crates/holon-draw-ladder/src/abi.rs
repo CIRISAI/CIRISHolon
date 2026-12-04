@@ -246,6 +246,39 @@ pub extern "C" fn hl_view(z: f64, yaw: f64, pitch: f64, width: f64, height: f64,
     })
 }
 
+/// The WORLD passes only: the first statement of [`hl_view`] (`Ladder::passes`), with no caption, no overlay tile, no labels and no navigation control, so no
+/// screen tile exists. Returns how many passes there are. It is the shipped wasm's side of the kernel tier D1's bridge (`engine/kernel/SPEC_D1.md` section 9, DB1):
+/// read its passes with [`hl_pass_digest`] and the `hl_batch_*` exports. The view's `vp` matrices are kept in step so the `hl_pass_*` readers stay valid.
+#[no_mangle]
+#[allow(clippy::too_many_arguments)]
+pub extern "C" fn hl_view_world(z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64, clock: f64) -> u32 {
+    with(0, |s| {
+        s.passes = s.ladder.passes(z, yaw, pitch, width, height, dpr, clock);
+        s.vp = s.passes.iter().map(|p| p.camera.relative()).collect();
+        s.passes.len() as u32
+    })
+}
+
+/// `Frame::digest` of pass `p`'s frame: FNV-1a 64 over each batch's tile id, kind, count and bytes, in order (DRAW_ABI R5). Panics on a pass that does not exist, as the
+/// `hl_batch_*` readers do.
+#[no_mangle]
+pub extern "C" fn hl_pass_digest(p: u32) -> u64 {
+    with(0, |s| s.passes.get(p as usize).map_or_else(|| panic!("no such pass"), |x| x.frame.digest()))
+}
+
+/// The three f64 of scene 1's `braid_pt(dir, q, u)` (in cells), written little-endian to `out_ptr` (no alignment needed; a null pointer writes nothing).
+#[no_mangle]
+pub extern "C" fn hl_braid_pt(dir: u32, q: u32, u: f64, out_ptr: *mut f64) {
+    if out_ptr.is_null() {
+        return;
+    }
+    let p = crate::scenes::frame::braid_pt(dir as usize, q as u64, u);
+    for (k, v) in p.iter().enumerate() {
+        // SAFETY: the host passed an address in this module's memory with room for three f64.
+        unsafe { out_ptr.add(k).write_unaligned(*v) };
+    }
+}
+
 /// The control under a pixel (a `nav::` handle), or 0. The last pass is the overlay.
 #[no_mangle]
 pub extern "C" fn hl_pick(x: f64, y: f64) -> u32 {

@@ -3,7 +3,7 @@
 ;; view_w 40 i32, state 44 i32, bank_t 48 i64, mark_count 56 i32, ledger_count 60 i32,
 ;; budget_marks 64 i32, budget_work 68 i32, exact_t 72 i32.
 
-(memory (export "memory") 550 550)
+(memory (export "memory") 900 900)
 
 (global $WIDTH   i32 (i32.const 601))
 (global $HALF    i32 (i32.const 300))
@@ -97,3 +97,19 @@
 ;; globals of b8_draw.wat, not in the memory image.
 (global $DRAWBUF i32 (i32.const 0x1F10000))
 (global $DRAWTAB i32 (i32.const 0x2250000))
+
+;; SPEC_D1 section 1: the D1 tier (everything the page draws for ladder scene 1). Memory ends at 900 pages,
+;; 0x3840000; D1 is 297 pages above A1's 0x25B0000. Header $D1HEAD fields (byte offsets): t 0x00 i64,
+;; cycle 0x08 i32, cur 0x0C i32, built 0x10 i32, started 0x14 i32, owed 0x18 f64, rate 0x20 f64, idle 0x28 f64,
+;; run 0x30 i64, curblk 0x38 i32, ncloud_cur 0x3C, ncloud_prev 0x40, nsites 0x44, peak 0x48 f64, cull 0x50 f64,
+;; sy 0x58 f64, cy 0x60 f64, nsolid 0x68, nshell 0x6C, refusals 0x70, prev_valid 0x74; tile settings 0x100 + 0x100 i;
+;; kernel scratch (not in the spec's table): histogram 0x800..0xC00, one record at 0xC00..0xC34.
+;; Walk buffers: 262144 sites of 32 bytes (u_re, u_im, d_re, d_im). Sections blocks: 1632 records of 52 bytes.
+(global $D1HEAD    i32 (i32.const 0x25B0000))
+(global $D1CELLS_A i32 (i32.const 0x25C0000))
+(global $D1CELLS_B i32 (i32.const 0x2DC0000))
+(global $D1SECT0   i32 (i32.const 0x35C0000))
+(global $D1SECT1   i32 (i32.const 0x35E0000))
+(global $D1RHO     i32 (i32.const 0x3600000))
+(global $D1SOLID   i32 (i32.const 0x3800000))
+(global $D1SHELL   i32 (i32.const 0x3830000))

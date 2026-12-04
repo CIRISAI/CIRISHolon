@@ -75,33 +75,9 @@ fn kc() -> &'static K {
 }
 
 /// `l1_sincos`: `(sin x, cos x)`, SPEC section 1. Panics where `!(|x| < 64)` (the kernel executes `unreachable`).
+/// Delegates to `holon_closure::sincos::sincos` (SPEC_D1 section 6), the one body the ladder's scene 1 also calls.
 pub fn sincos(x: f64) -> (f64, f64) {
-    if !(x.abs() < 64.0) {
-        panic!("l1_sincos: |x| >= 64 or NaN (the kernel executes unreachable)");
-    }
-    let k = kc();
-    let n = (x * k.invpio2).round_ties_even();
-    let r = x - n * k.pio2_1;
-    let w = n * k.pio2_1t;
-    let y0 = r - w;
-    let y1 = (r - y0) - w;
-    let z = y0 * y0;
-    // ks
-    let v = z * y0;
-    let q = k.s[1] + z * (k.s[2] + z * (k.s[3] + z * (k.s[4] + z * k.s[5])));
-    let ks = y0 - ((z * (0.5 * y1 - v * q) - y1) - v * k.s[0]);
-    // kc
-    let ww = z * z;
-    let q = z * (k.c[0] + z * (k.c[1] + z * k.c[2])) + (ww * ww) * (k.c[3] + z * (k.c[4] + z * k.c[5]));
-    let hz = 0.5 * z;
-    let w1 = 1.0 - hz;
-    let kcv = w1 + (((1.0 - w1) - hz) + (z * q - y0 * y1));
-    match (n as i64) & 3 {
-        0 => (ks, kcv),
-        1 => (kcv, -ks),
-        2 => (-ks, -kcv),
-        _ => (-kcv, ks),
-    }
+    holon_closure::sincos::sincos(x)
 }
 
 /// `wrap(x) = x - TWO_PI * floor((x + PI) * INV_TWO_PI)`.
@@ -697,5 +673,32 @@ impl Loop1 {
         self.boxes = boxes;
         self.capped = capped;
         (total, boxes, capped)
+    }
+}
+
+#[cfg(test)]
+mod sincos_tests {
+    use super::*;
+    use holon_closure::sincos as shared;
+
+    /// SPEC_D1 section 6, open choice 3: the decimals parsed here and the literals of the shared routine are bit-equal,
+    /// and the delegating function returns the shared routine's bits.
+    #[test]
+    fn the_two_decimal_sets_are_bit_equal() {
+        assert_eq!(constant("INVPIO2").to_bits(), shared::INVPIO2.to_bits());
+        assert_eq!(constant("PIO2_1").to_bits(), shared::PIO2_1.to_bits());
+        assert_eq!(constant("PIO2_1T").to_bits(), shared::PIO2_1T.to_bits());
+        for (i, n) in ["S1", "S2", "S3", "S4", "S5", "S6"].iter().enumerate() {
+            assert_eq!(constant(n).to_bits(), shared::S[i].to_bits(), "{}", n);
+        }
+        for (i, n) in ["C1", "C2", "C3", "C4", "C5", "C6"].iter().enumerate() {
+            assert_eq!(constant(n).to_bits(), shared::C[i].to_bits(), "{}", n);
+        }
+        for k in 0..2000 {
+            let x = k as f64 * 0.0031 - 3.0;
+            let (a, b) = sincos(x);
+            let (c, d) = shared::sincos(x);
+            assert_eq!((a.to_bits(), b.to_bits()), (c.to_bits(), d.to_bits()));
+        }
     }
 }

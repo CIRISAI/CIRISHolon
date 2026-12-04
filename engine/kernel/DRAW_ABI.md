@@ -1,5 +1,7 @@
 # The kernel's draw-buffer ABI (tier-independent). The contract every tier's draw output is written against
 
+> Amended for tier D1 by `DRAW_ABI_AMEND1.md` (2026-12-04): A1 to A6 there are read as applied.
+
 FROZEN 2026-12-03 after six adversarial review rounds (`reviews/draw_abi/REVIEW_1.md` to `REVIEW_6.md`; the sixth
 is clean), before any line of `b8_draw.wat`, its referee, its gate or its plants is written. Earlier SPECs stay in
 force. It answers issue #188: a documented fixed-memory draw buffer, a frame digest folded as

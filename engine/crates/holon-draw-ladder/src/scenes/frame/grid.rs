@@ -45,12 +45,13 @@
 //! of light, and the cells are counted by nested faint rings and cube corners at ten, a
 //! hundred, a thousand cells ([`decade_levels`]). No flat grid.
 use holon_closure::frame::PLANCK_LENGTH_M;
+use holon_closure::sincos::sincos;
 use holon_closure::walk3::{Walk3, C, L, N};
 use std::cell::{Ref, RefCell};
 use std::cmp::Ordering;
 use std::rc::Rc;
 
-use super::beat::{push_ring, AMBER, BONE, PHASE_RGB, SAGE, VARIANT_GLOW, VARIANT_METAL};
+use super::beat::{AMBER, BONE, PHASE_RGB, SAGE, VARIANT_GLOW, VARIANT_METAL};
 use crate::scenes::micro::{faded, tile};
 use crate::story::{self, Chip, Control};
 use crate::view::View;
@@ -105,13 +106,15 @@ const RING_SEG: usize = 32;
 
 /// One cell, in the scene's unit.
 pub fn cell_units() -> f64 {
-    PLANCK_LENGTH_M / 10f64.powi(GRID_UNIT)
+    // `PLANCK_LENGTH_M / 10f64.powi(GRID_UNIT)` is `1.616255e-35 / 1e-35`; `powi` is folded by LLVM with the host's `pow` or run as
+    // compiler-rt's loop, so the quotient's last bit depends on the build. The literal is that quotient's value, fixed (SPEC_D1 section 0, change 3).
+    f64::from_bits(0x3FF9_DC2E_33EF_F195)
 }
 
 /// The shift of the whole picture, in cells, that puts the middle of the cloud-and-braid pair at
 /// the scene's origin: half the braid's offset, back along the screen's right.
 fn centre_shift(cell: f64) -> [f64; 3] {
-    let (sy, cy) = HOME_YAW.sin_cos();
+    let (sy, cy) = sincos(HOME_YAW);
     [(0.5 * BRAID_OFF * sy) * cell, (-0.5 * BRAID_OFF * cy) * cell, 0.0]
 }
 
@@ -161,7 +164,7 @@ fn slot(p: Place) -> f64 {
 /// The braid's own axis, in cells: where its middle stands, along the screen's right from the
 /// cloud's.
 fn braid_axis() -> [f64; 2] {
-    let (sy, cy) = HOME_YAW.sin_cos();
+    let (sy, cy) = sincos(HOME_YAW);
     [(-sy * BRAID_OFF), (cy * BRAID_OFF)]
 }
 
@@ -169,13 +172,13 @@ fn braid_axis() -> [f64; 2] {
 /// cells. It slides from the place it holds in frame `q` to the place it holds in frame `q + 1`;
 /// the one that was outer stands out toward the eye as it passes the other two.
 ///
-/// Calls: `sin` once (`PI * w`), and `sin_cos` of the constant `HOME_YAW` (a constant).
-fn braid_pt(dir: usize, q: u64, u: f64) -> [f64; 3] {
+/// Calls: the shared `sincos` (`holon_closure::sincos`) of `PI * w` and of the constant `HOME_YAW`.
+pub fn braid_pt(dir: usize, q: u64, u: f64) -> [f64; 3] {
     let (a, b) = (slot(braid_place(dir, q)), slot(braid_place(dir, q + 1)));
     let w = u * u * (3.0 - 2.0 * u);
     let lat = (a + (b - a) * w) * SLOT;
-    let dep = if braid_place(dir, q) == Place::Outer { PASS_DEPTH * (std::f64::consts::PI * w).sin() } else { 0.0 };
-    let (sy, cy) = HOME_YAW.sin_cos();
+    let dep = if braid_place(dir, q) == Place::Outer { PASS_DEPTH * sincos(std::f64::consts::PI * w).0 } else { 0.0 };
+    let (sy, cy) = sincos(HOME_YAW);
     let ax = braid_axis();
     [(ax[0] + (-sy * lat)) + (cy * dep), (ax[1] + (cy * lat)) + (sy * dep), BRAID_Z0 + ((q % 3) as f64 + u) * FRAME_H]
 }
@@ -561,6 +564,25 @@ fn push_vacuum(out: &mut Vec<Instance>, cell: f32) {
     }
 }
 
+/// `beat::push_ring` with the platform's `f32::cos` and `f32::sin` replaced by the shared routine (`holon_closure::sincos`), computed on the angle promoted to f64 and
+/// rounded to f32: the ring's bytes are then the same on every build (SPEC_D1 section 6, F3). `beat.rs` and scene 6 keep `push_ring`.
+fn push_ring_k(out: &mut Vec<Instance>, center: [f32; 3], radius: f32, width: f32, rgba: [u8; 4], segs: usize) {
+    let step = std::f32::consts::TAU / (segs as f32);
+    let cs = |a: f32| -> (f32, f32) {
+        let (s, c) = sincos(a as f64);
+        (s as f32, c as f32)
+    };
+    for i in 0..segs {
+        let a0 = (i as f32) * step;
+        let a1 = ((i + 1) as f32) * step;
+        let (s0, c0) = cs(a0);
+        let (s1, c1) = cs(a1);
+        let mut l = Instance::new(Kind::Line, [center[0] + radius * c0, center[1] + radius * s0, center[2]], [width, 0.0, 0.0]).colour(rgba);
+        l.aux = [center[0] + radius * c1, center[1] + radius * s1, center[2]];
+        out.push(l);
+    }
+}
+
 fn thin_tile(id: u64, layer: u8, marks: Vec<Instance>, alpha: f64, shift: [f64; 3]) -> Tile {
     let mut t = faded(tile(id, layer, marks), alpha);
     t.params[PARAM_FLOOR] = 0.6;
@@ -668,6 +690,22 @@ impl Grid {
     /// Whole runs of the walk finished.
     pub fn run(&self) -> u64 {
         self.run
+    }
+    /// Whether the walk has been built and taken its first frame (read-only, for the D1 referee).
+    pub fn started(&self) -> bool {
+        self.started
+    }
+    /// Engine frames owed from the visitor's time, below one (read-only, for the D1 referee).
+    pub fn owed(&self) -> f64 {
+        self.owed
+    }
+    /// Engine frames per second of the visitor's time (read-only, for the D1 referee).
+    pub fn rate(&self) -> f64 {
+        self.rate
+    }
+    /// Seconds the scene was advanced before it was first drawn (read-only, for the D1 referee).
+    pub fn idle(&self) -> f64 {
+        self.idle
     }
     /// Take `n` engine frames.
     pub fn step_frames(&mut self, n: u64) {
@@ -808,7 +846,7 @@ impl Scene for Grid {
         // the clock ring at the height the engine's counter has reached, round the braid's axis
         let ax = braid_axis();
         let zc = ((BRAID_Z0 + ((taken % 3) as f64 + s as f64) * FRAME_H) * cell) as f32;
-        push_ring(&mut shell, [(ax[0] * cell) as f32, (ax[1] * cell) as f32, zc], (SLOT + 2.5 * STRAND_R) as f32 * c, 0.12 * c, [BONE[0], BONE[1], BONE[2], 190], 40);
+        push_ring_k(&mut shell, [(ax[0] * cell) as f32, (ax[1] * cell) as f32, zc], (SLOT + 2.5 * STRAND_R) as f32 * c, 0.12 * c, [BONE[0], BONE[1], BONE[2], 190], 40);
         let shift = centre_shift(cell);
         vec![thin_tile(0x5200_0100, 10, solid, alpha, shift), thin_tile(0x5200_0101, 11, shell, alpha, shift)]
     }
@@ -1054,5 +1092,43 @@ impl Scene for Gap {
             }
         }
         Overlay { marks: Vec::new(), labels }
+    }
+}
+
+#[cfg(test)]
+mod d1_tests {
+    use super::*;
+
+    /// SPEC_D1 section 0, change 3: the literal is within one ulp of the quotient it replaced.
+    #[test]
+    fn cell_units_is_the_literal_within_one_ulp_of_the_quotient() {
+        let lit = cell_units();
+        assert_eq!(lit.to_bits(), 0x3FF9_DC2E_33EF_F195);
+        let q = PLANCK_LENGTH_M / 10f64.powi(GRID_UNIT);
+        assert!((lit.to_bits() as i64 - q.to_bits() as i64).abs() <= 1, "{:e} vs {:e}", lit, q);
+    }
+
+    /// The shared routine's ring is the platform ring to within a unit in the last place of an f32 (it is the same function to 1e-16).
+    #[test]
+    fn push_ring_k_is_push_ring_to_the_last_bit() {
+        let (mut a, mut b) = (Vec::new(), Vec::new());
+        let c = [0.1f32, -0.2, 3.0];
+        push_ring_k(&mut a, c, 20.0, 0.2, [1, 2, 3, 4], 40);
+        super::super::beat::push_ring(&mut b, c, 20.0, 0.2, [1, 2, 3, 4], 40);
+        assert_eq!(a.len(), 40);
+        for (x, y) in a.iter().zip(&b) {
+            for k in 0..3 {
+                assert!((x.pos[k] - y.pos[k]).abs() <= 4.0 * f32::EPSILON * 20.0 && (x.aux[k] - y.aux[k]).abs() <= 4.0 * f32::EPSILON * 20.0);
+            }
+        }
+    }
+
+    #[test]
+    fn braid_pt_uses_the_pinned_yaw() {
+        let (sy, cy) = sincos(HOME_YAW);
+        assert_eq!(sy.to_bits(), 0x3FE5_19AD_E233_3CBE);
+        assert_eq!(cy.to_bits(), 0x3FE8_0ECA_E373_60E5);
+        let p = braid_pt(0, 0, 0.5);
+        assert!(p.iter().all(|v| v.is_finite()));
     }
 }

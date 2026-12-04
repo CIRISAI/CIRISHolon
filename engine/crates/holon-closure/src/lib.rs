@@ -82,6 +82,7 @@ pub mod grammar;
 pub mod phase;
 pub mod walk;
 pub mod removable;
+pub mod sincos;
 
 pub use closure::{
     Channel, Closure, ClosureId, ClosureRefusal, Ledger, LedgerRow, MergeRefusal,

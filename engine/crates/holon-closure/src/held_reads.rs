@@ -1033,7 +1033,7 @@ pub struct Held {
 }
 
 #[inline]
-fn read_vec(f: &mut [f64; 3], n: &[f64; 3], e: f64) {
+pub(crate) fn read_vec(f: &mut [f64; 3], n: &[f64; 3], e: f64) {
     let d = f[0] * n[0] + f[1] * n[1] + f[2] * n[2];
     for q in 0..3 {
         f[q] = n[q] * d + e * (f[q] - n[q] * d);
@@ -1041,7 +1041,7 @@ fn read_vec(f: &mut [f64; 3], n: &[f64; 3], e: f64) {
 }
 
 #[inline]
-fn rotate_z(f: &mut [f64; 3], c: f64, s: f64) {
+pub(crate) fn rotate_z(f: &mut [f64; 3], c: f64, s: f64) {
     let (x, y) = (f[0], f[1]);
     f[0] = c * x - s * y;
     f[1] = s * x + c * y;
@@ -1441,7 +1441,7 @@ pub const NO_DRIVE: Drive = Drive { eps: 0.0, axes: [false; 3], swing: None };
 
 const DL: usize = 16;
 
-fn dial_sched(t_n: usize, d: Drive) -> Vec<(f64, f64, f64)> {
+pub(crate) fn dial_sched(t_n: usize, d: Drive) -> Vec<(f64, f64, f64)> {
     let tf = t_n as f64;
     (0..t_n)
         .map(|t| {

@@ -921,7 +921,11 @@ fn run_plant(ctx: &Ctx, name: &str) {
         "vii" => {
             let (cf, cb) = (census_counts(&period_labels(false, 15)), census_counts(&period_labels(true, 15)));
             println!("  15 modes per axis (the record's own plant; 30 half-cells read as 15 cells): frame {}; beat P {}", counts_str(&cf), counts_str(&cb));
-            let appears = cf.iter().any(|x| (x.0 == 5 || x.0 == 15) && x.1 > 0);
+            // read off the labels themselves, as MASS-PERIOD-1's plant (i) does: `census_counts` keeps only the eight
+            // classes of the table, so periods 5 and 15 never show in it (fix made after the staked run; the read is untouched)
+            let lab = period_labels(false, 15);
+            let appears = lab.iter().any(|x| *x == 5) && lab.iter().any(|x| *x == 15);
+            println!("  frame labels at 15 modes per axis: period 5: {}, period 15: {}", lab.iter().filter(|x| **x == 5).count(), lab.iter().filter(|x| **x == 15).count());
             println!("  periods 5 and 15 appear: {}; G4's table (frame 4, 4, 48, 5768, ...) cannot hold at 15 modes per axis", appears);
             verdict("vii", "G4", appears);
         }

@@ -50,3 +50,11 @@ in a thousand. The response there is linear to 0.27 %.
 `held_ticks1` (output in `HELD_READS1_TICKS_RUN.txt`): every tick gate green. C3 MET: on the
 two-sector tick walk a read after `j` of a frame's `parts` ticks leaves `b - j/parts`, for
 `parts` of 2, 4, 5 and 6 as for 3, to 0.2 %.
+
+## Plants
+
+All fourteen planted faults are convicted by the gate the stake names for each
+(`HELD_READS1_PLANTS_RUN.txt`). Plant (vii)'s own check read periods off a table that keeps only
+the eight classes of the census, so periods 5 and 15 could not show in it; it now reads the labels
+themselves, as MASS-PERIOD-1's plant does, and finds 12 modes of period 5 and 24 of period 15.
+That fix was made after the staked run and touches no gate and no read.

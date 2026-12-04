@@ -83,8 +83,6 @@ fn media() -> Vec<Medium> {
     // one second of arc along a meridian of a sphere of the Earth's mean radius, metres
     let arcsec = 6.371e6 * std::f64::consts::PI / 180.0 / 3600.0;
     vec![
-        // the grid of cells: one cell is the Planck length; drawn as lines on a dark ground, no sheet
-        Medium { rung: "one cell, one frame", levels: vec![1.616_255e-35], plane: Plane::Level, sheet: false, z_top: f64::INFINITY, things: 0 },
         // liquid water: one molecule per (1 / 0.0334)^(1/3) = 3.105 Angstrom
         Medium { rung: "liquid water, molecule by molecule", levels: vec![(1.0f64 / 0.0334).cbrt() * 1e-10], plane: Plane::Level, sheet: true, z_top: f64::INFINITY, things: 0 },
         // the drop's surface is smooth from the molecules up: a sheet, and things of known size on it

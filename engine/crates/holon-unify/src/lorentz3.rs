@@ -76,7 +76,7 @@ fn add3(a: [f64; 3], b: [f64; 3]) -> [f64; 3] {
 }
 
 /// Sub-step matrix and its derivatives in the momentum (copy of `lorentz::xs`): order 0 `X`, 1 `X' = -i alpha sigma X`, 2 `X'' = -alpha^2 X`.
-fn step(s: &Sub, c: f64, order: u8) -> M2 {
+pub(crate) fn step(s: &Sub, c: f64, order: u8) -> M2 {
     let a = s.alpha;
     let (cs, sn) = ((a * c).cos(), (a * c).sin());
     let x = M2::id().sc(C::new(cs, 0.0)).add(M2::sigma(s.axis).sc(C::new(0.0, -sn)));
@@ -87,7 +87,7 @@ fn step(s: &Sub, c: f64, order: u8) -> M2 {
     }
 }
 
-fn prod_with(list: &[Sub], c: &[f64], ord: &[u8]) -> M2 {
+pub(crate) fn prod_with(list: &[Sub], c: &[f64], ord: &[u8]) -> M2 {
     let mut r = M2::id();
     for (t, s) in list.iter().enumerate() {
         r = r.mul(step(s, c[t], ord[t]));
@@ -462,7 +462,12 @@ pub struct BandL {
 }
 
 pub fn band_l(list: &[Sub], k: [f64; 3]) -> BandL {
-    let (v, s) = vs_of(walk_matrix(list, k));
+    band_l_m(walk_matrix(list, k))
+}
+
+/// [`band_l`] from the matrix itself (the body of `band_l`, unchanged; the driven and windowed walks of `bandprice_dial` build their own matrices).
+pub fn band_l_m(m: M2) -> BandL {
+    let (v, s) = vs_of(m);
     let vn = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
     let n = if vn > 1e-14 { [v[0] / vn, v[1] / vn, v[2] / vn] } else { [0.0, 0.0, 1.0] };
     let mut ns = M2::ZERO;
@@ -581,10 +586,46 @@ fn loop_impl(list: &[Sub], zb: f64, p: [f64; 3], rho: f64, closing: Closing, l: 
 
 /// [`loop_impl`] with the photon's phase per frame `w` given by the caller.
 fn loop_impl_w(list: &[Sub], zb: f64, p: [f64; 3], w: f64, closing: Closing, l: [f64; 3], o: &PlantOpts) -> M2 {
+    loop_core(&PlainOps(list), zb, p, w, closing, l, o, [1.0; 4])
+}
+
+/// What the loop needs from a walk: the list (axes and frame blocks), the matrix `U(k)`, the vertex terms `T_s(q; k)` and the chain `W_t`.
+/// [`PlainOps`] is the list's own walk; `bandprice_dial` supplies the windowed walk (arm W) through the same loop.
+pub trait WalkOps {
+    fn list(&self) -> &[Sub];
+    fn walk(&self, k: [f64; 3]) -> M2;
+    fn terms(&self, q: [f64; 3], k: [f64; 3]) -> Vec<M2>;
+    fn chain(&self, q: [f64; 3], k: [f64; 3]) -> Vec<M2>;
+}
+
+/// The list's own walk: `walk_matrix`, `sub_terms`, `w_chain`.
+pub struct PlainOps<'a>(pub &'a [Sub]);
+
+impl WalkOps for PlainOps<'_> {
+    fn list(&self) -> &[Sub] {
+        self.0
+    }
+    fn walk(&self, k: [f64; 3]) -> M2 {
+        walk_matrix(self.0, k)
+    }
+    fn terms(&self, q: [f64; 3], k: [f64; 3]) -> Vec<M2> {
+        sub_terms(self.0, q, k)
+    }
+    fn chain(&self, q: [f64; 3], k: [f64; 3]) -> Vec<M2> {
+        w_chain(self.0, q, k)
+    }
+}
+
+/// The body of `loop_impl_w` (arithmetic unchanged), over a [`WalkOps`] and with the polarisation weights `wts = [w_phi, w_0, w_1, w_2]`:
+/// the scalar-vertex term is multiplied by `wts[0]`, the axis-`a` spatial term by `wts[1 + a]`; a weight equal to 1 skips the multiply, so
+/// `wts = [1; 4]` over [`PlainOps`] is bit-for-bit the original.
+pub fn loop_core(ops: &dyn WalkOps, zb: f64, p: [f64; 3], w: f64, closing: Closing, l: [f64; 3], o: &PlantOpts, wts: [f64; 4]) -> M2 {
+    let list = ops.list();
+    let wsc = |m: M2, x: f64| if x == 1.0 { m } else { m.sc(C::new(x, 0.0)) };
     let bl = frame_blocks(list);
     let nb = bl.len();
     let k = sub3(p, l);
-    let bd = band_l(list, k);
+    let bd = band_l_m(ops.walk(k));
     let ph = Ph { z: zb.powf(1.0 / nb as f64), zn: zb, w, sh: (w / 2.0).sin(), g: (w / 2.0).cos(), n: nb };
     let hole = |lam: C, d: i64| c_hole(&ph, lam, d, closing, o.drop_dn);
     let part = |lam: C, d: i64| c_part(&ph, lam, d, o.drop_dn);
@@ -593,10 +634,10 @@ fn loop_impl_w(list: &[Sub], zb: f64, p: [f64; 3], w: f64, closing: Closing, l: 
         let (cu, cl) = if !o.swap_closing { (part(bd.lu, d), hole(bd.ll, d)) } else { (hole(bd.lu, d), part(bd.ll, d)) };
         mdel.push(bd.pu.sc(cu).add(bd.pl.sc(cl)));
     }
-    let tout = sub_terms(list, l, k);
-    let tin = sub_terms(list, neg3(l), p);
-    let wout = w_chain(list, l, k);
-    let win = w_chain(list, neg3(l), p);
+    let tout = ops.terms(l, k);
+    let tin = ops.terms(neg3(l), p);
+    let wout = ops.chain(l, k);
+    let win = ops.chain(neg3(l), p);
     let mi = C::new(0.0, -1.0);
     let mut phi_out = Vec::new();
     let mut phi_in = Vec::new();
@@ -621,9 +662,9 @@ fn loop_impl_w(list: &[Sub], zb: f64, p: [f64; 3], w: f64, closing: Closing, l: 
         for bi in 0..nb {
             let d = bi as i64 - bo as i64;
             let m = mdel[(d + nb as i64 - 1) as usize];
-            tot = tot.sub(phi_out[bo].mul(m).mul(phi_in[bi]));
+            tot = tot.sub(wsc(phi_out[bo].mul(m).mul(phi_in[bi]), wts[0]));
             for a in 0..3 {
-                tot = tot.add(sp_out[bo][a].mul(m).mul(sp_in[bi][a]));
+                tot = tot.add(wsc(sp_out[bo][a].mul(m).mul(sp_in[bi][a]), wts[1 + a]));
             }
         }
     }
@@ -649,7 +690,7 @@ pub fn sigma_contact_l(list: &[Sub], p: [f64; 3], rho: f64, l: [f64; 3]) -> M2 {
 }
 
 /// [`sigma_contact_l`] with the photon's phase per frame `w` given by the caller.
-fn contact_w(list: &[Sub], p: [f64; 3], w: f64, l: [f64; 3]) -> M2 {
+pub(crate) fn contact_w(list: &[Sub], p: [f64; 3], w: f64, l: [f64; 3]) -> M2 {
     let d0 = 0.25 / (w / 2.0).sin();
     let bl = frame_blocks(list);
     let a2: f64 = list.iter().map(|s| s.alpha * s.alpha).sum();
@@ -696,8 +737,13 @@ pub fn sigma_total_l_opt(list: &[Sub], z_beat: f64, p: [f64; 3], rho: f64, closi
 /// Photon W's phase per frame at `l` for `list`.
 pub fn photon_w_band(list: &[Sub], l: [f64; 3]) -> f64 {
     let m = walk_matrix(list, [0.5 * l[0], 0.5 * l[1], 0.5 * l[2]]);
+    photon_w_from_matrix(m, frame_blocks(list).len())
+}
+
+/// The body of [`photon_w_band`] from the matrix `U(l/2)` and the block count (arithmetic unchanged).
+pub fn photon_w_from_matrix(m: M2, nblocks: usize) -> f64 {
     let (_, s) = vs_of(m);
-    2.0 * (1.0 - s * s).max(0.0).sqrt().min(1.0).asin() / frame_blocks(list).len() as f64
+    2.0 * (1.0 - s * s).max(0.0).sqrt().min(1.0).asin() / nblocks as f64
 }
 
 /// Loop plus contact at one `l` under photon W of `list` (closing inside), with the plant switches of [`PlantOpts`].
@@ -2223,4 +2269,96 @@ pub fn sig_diff_point(list: &[Sub], mu: f64, rho: f64, l: [f64; 3], shifts: &[[f
     }
     let n = shifts.len() as f64;
     (acc.re / n, acc.im / n)
+}
+
+// =====================================================================================================================
+// BANDPRICE-DIAL-1 (stake `conformance/unify/BANDPRICE_DIAL1_STAKE.md`, section 8): the driven lists, the polarisation-resolved and the
+// two-list integrands, the analytic speed. Nothing above this line changes an undriven number: `sigma_total_band` is untouched, and
+// `loop_core` over `PlainOps` with `wts = [1; 4]` is the old `loop_impl_w`.
+// =====================================================================================================================
+
+/// The list with `alpha -> (1 + eps) alpha` on every sub-step of axis `axis`, in all frames. `eps = 0` returns bit-identical sub-steps
+/// (`alpha * 1.0`).
+pub fn drive_axis(list: &[Sub], axis: usize, eps: f64) -> Vec<Sub> {
+    list.iter().map(|s| if s.axis == axis { Sub { axis: s.axis, alpha: s.alpha * (1.0 + eps), frame: s.frame } } else { *s }).collect()
+}
+
+/// The list relabelled by the cyclic shift of the axes `b -> b + 1` (the screw `R sigma_b R^+ = sigma_{b+1}`), frames and weights kept.
+/// Stake G-CYC: `X_{j+1}[shifted list, drive a+1] = X_j[list, drive a]`.
+pub fn shifted_list(list: &[Sub]) -> Vec<Sub> {
+    list.iter().map(|s| Sub { axis: (s.axis + 1) % 3, alpha: s.alpha, frame: s.frame }).collect()
+}
+
+/// `sum alpha` over the sub-steps on axis `j`, in list order: `v_j = speed p_j` for the walk at small `p` (the evaluator's divisor).
+pub fn speed_axis(list: &[Sub], j: usize) -> f64 {
+    let mut t = 0.0;
+    for s in list {
+        if s.axis == j {
+            t += s.alpha;
+        }
+    }
+    t
+}
+
+/// Plant P5's ingredient: the contact term of `list` at `(p, l)` with the photon phase per frame `w` given by the caller.
+pub fn contact_band(list: &[Sub], p: [f64; 3], w: f64, l: [f64; 3]) -> M2 {
+    contact_w(list, p, w, l)
+}
+
+/// The contact term with the polarisation weights `wts = [w_phi, w_0, w_1, w_2]`: the scalar seagull `+(1/2) nb U(p)` carries `wts[0]`, every
+/// same-slot link term `-(1/2) alpha_s^2 U(p)` and every same-axis cross pair on axis `a` carries `wts[1 + a]` (each of those has two link
+/// vertices on `a`). Same arithmetic as `contact_w`; `wts = [1; 4]` reproduces it to rounding (`sigma_total_band_pol` returns the
+/// unweighted function itself at `[1; 4]`).
+pub fn contact_wts(list: &[Sub], p: [f64; 3], w: f64, l: [f64; 3], wts: [f64; 4]) -> M2 {
+    let d0 = 0.25 / (w / 2.0).sin();
+    let bl = frame_blocks(list);
+    let mut a2w = 0.0;
+    for s in list {
+        a2w += wts[1 + s.axis] * s.alpha * s.alpha;
+    }
+    let mut tot = walk_matrix(list, p).sc(C::new(0.5 * bl.len() as f64 * wts[0] - 0.5 * a2w, 0.0));
+    let n = list.len();
+    let pl = add3(p, l);
+    for &(b0, b1) in &bl {
+        for s in b0..b1 {
+            for sp in s + 1..b1 {
+                if list[s].axis != list[sp].axis {
+                    continue;
+                }
+                let a = list[s].axis;
+                let mut c = vec![0.0; n];
+                let mut ord = vec![0u8; n];
+                for t in 0..n {
+                    c[t] = if t < s || t > sp { p[list[t].axis] } else { pl[list[t].axis] };
+                }
+                c[s] = p[a] + 0.5 * l[a];
+                c[sp] = p[a] + 0.5 * l[a];
+                ord[s] = 1;
+                ord[sp] = 1;
+                tot = tot.add(prod_with(list, &c, &ord).sc(C::new(wts[1 + a], 0.0)));
+            }
+        }
+    }
+    tot.sc(C::new(d0, 0.0))
+}
+
+/// `sigma_total_band` with the pieces of the origin weighted: `w = [w_phi, w_0, w_1, w_2]` multiplies the scalar-vertex terms (loop and
+/// seagull), and the axis-`a` spatial terms (loop, same-slot and cross-pair contact). Bit-for-bit `sigma_total_band` at `w = [1; 4]`
+/// (it is returned unchanged there). Stake section 1 (the map `M`) and G-POL.
+pub fn sigma_total_band_pol(list: &[Sub], z: f64, p: [f64; 3], l: [f64; 3], w: [f64; 4], o: &PlantOpts) -> M2 {
+    if w == [1.0; 4] {
+        return sigma_total_band(list, z, p, l, o);
+    }
+    let wb = photon_w_band(list, l);
+    let lp = loop_core(&PlainOps(list), z, p, wb, Closing::Inside, l, o, w);
+    if o.no_contact { lp } else { lp.add(contact_wts(list, p, wb, l, w)) }
+}
+
+/// Arm E (stake sections 0 and 9): the walk, the vertices (`sub_terms`, `w_chain`), the contact term and the electron band from `elist`;
+/// only the photon's band `photon_w_band` from `plist` (the block count of the loop is `elist`'s; both lists have three blocks).
+/// Equals `sigma_total_band` when the lists agree.
+pub fn sigma_total_band_two(elist: &[Sub], plist: &[Sub], z: f64, p: [f64; 3], l: [f64; 3], o: &PlantOpts) -> M2 {
+    let wb = photon_w_band(plist, l);
+    let lp = loop_impl_w(elist, z, p, wb, Closing::Inside, l, o);
+    if o.no_contact { lp } else { lp.add(contact_w(elist, p, wb, l)) }
 }

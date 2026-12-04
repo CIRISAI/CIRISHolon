@@ -25,6 +25,8 @@ pub mod lorentz;
 pub mod lorentz2;
 pub mod lorentz3;
 pub mod lorentz3_ref;
+pub mod bandprice_dial;
+pub mod route_r;
 pub mod order_limit;
 pub mod proton;
 pub mod rcharges;

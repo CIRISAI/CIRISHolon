@@ -68,7 +68,7 @@ the six axis points `+-(2 pi / 3) e_a` (doubly soft); four off-axis points `a (s
   centres at `p = 0`.
 - **arm V, the cell.** The points whose nearest photon soft point is `l = 0`. It is arm K's cube less
   the four corner tetrahedra cut off by the bisector planes toward the four off-axis soft points
-  (`s . l = |a s|^2 / (2 a) ...` stated exactly in CG5). Every piece of arm V is the cube's piece minus
+  `a s`: the part with `s . l > 3 a / 2` is removed, for each of the four sign patterns `s`. Every piece of arm V is the cube's piece minus
   the four tetrahedra's, each tetrahedron integrated by an exact map to a box. The tetrahedra contain no
   soft point and no node.
 - **arm N, no cut.** The zone `[-pi, pi]^3`. The control that must run.

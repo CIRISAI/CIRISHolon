@@ -576,9 +576,13 @@ pub struct PlantOpts {
 }
 
 fn loop_impl(list: &[Sub], zb: f64, p: [f64; 3], rho: f64, closing: Closing, l: [f64; 3], o: &PlantOpts) -> M2 {
+    loop_impl_w(list, zb, p, photon_omega(rho, l), closing, l, o)
+}
+
+/// [`loop_impl`] with the photon's phase per frame `w` given by the caller.
+fn loop_impl_w(list: &[Sub], zb: f64, p: [f64; 3], w: f64, closing: Closing, l: [f64; 3], o: &PlantOpts) -> M2 {
     let bl = frame_blocks(list);
     let nb = bl.len();
-    let w = photon_omega(rho, l);
     let k = sub3(p, l);
     let bd = band_l(list, k);
     let ph = Ph { z: zb.powf(1.0 / nb as f64), zn: zb, w, sh: (w / 2.0).sin(), g: (w / 2.0).cos(), n: nb };
@@ -641,7 +645,11 @@ pub fn sigma_loop_l_opt(list: &[Sub], z_beat: f64, p: [f64; 3], rho: f64, closin
 /// `-(1/2) alpha_s^2 U(p)` per sub-step, and for every pair of same-axis slots inside one block the one-sign (`p + l`) cross term, exactly
 /// as `lorentz::sigma_contact`. On `frame_list()` equals it.
 pub fn sigma_contact_l(list: &[Sub], p: [f64; 3], rho: f64, l: [f64; 3]) -> M2 {
-    let w = photon_omega(rho, l);
+    contact_w(list, p, photon_omega(rho, l), l)
+}
+
+/// [`sigma_contact_l`] with the photon's phase per frame `w` given by the caller.
+fn contact_w(list: &[Sub], p: [f64; 3], w: f64, l: [f64; 3]) -> M2 {
     let d0 = 0.25 / (w / 2.0).sin();
     let bl = frame_blocks(list);
     let a2: f64 = list.iter().map(|s| s.alpha * s.alpha).sum();
@@ -675,6 +683,37 @@ pub fn sigma_contact_l(list: &[Sub], p: [f64; 3], rho: f64, l: [f64; 3]) -> M2 {
 pub fn sigma_total_l_opt(list: &[Sub], z_beat: f64, p: [f64; 3], rho: f64, closing: Closing, l: [f64; 3], o: &PlantOpts) -> M2 {
     let lp = loop_impl(list, z_beat, p, rho, closing, l, o);
     if o.no_contact { lp } else { lp.add(sigma_contact_l(list, p, rho, l)) }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// LORENTZ-3C, photon W: light on the beat's own band, resolved per frame.
+//
+// `w_B(l) = 2 asin sqrt(1 - s^2)`, `s = (1/2) Re tr U_whole(l/2)` with `U_whole` the list read as one block; the photon's phase per frame
+// is `w_B / nb` and everything else is the frame-resolved loop and contact above. The band is built from the list in use: a reversed or
+// a control list carries its own `w_B`.
+// ---------------------------------------------------------------------------------------------------------------------
+
+/// Photon W's phase per frame at `l` for `list`.
+pub fn photon_w_band(list: &[Sub], l: [f64; 3]) -> f64 {
+    let m = walk_matrix(list, [0.5 * l[0], 0.5 * l[1], 0.5 * l[2]]);
+    let (_, s) = vs_of(m);
+    2.0 * (1.0 - s * s).max(0.0).sqrt().min(1.0).asin() / frame_blocks(list).len() as f64
+}
+
+/// Loop plus contact at one `l` under photon W of `list` (closing inside), with the plant switches of [`PlantOpts`].
+pub fn sigma_total_band(list: &[Sub], z_beat: f64, p: [f64; 3], l: [f64; 3], o: &PlantOpts) -> M2 {
+    let w = photon_w_band(list, l);
+    let lp = loop_impl_w(list, z_beat, p, w, Closing::Inside, l, o);
+    if o.no_contact { lp } else { lp.add(contact_w(list, p, w, l)) }
+}
+
+/// `(A, B, mirror)` residuals of the reversal covariance of `fwd` against `rev_list` under photon W of each list (LORENTZ-3C gate CG7b).
+pub fn reversal_band_candidates_for(fwd: &[Sub], rev_list: &[Sub], z: f64, p: [f64; 3], l: [f64; 3]) -> (f64, f64, f64) {
+    let fw = sigma_total_band(fwd, z, p, l, &PlantOpts::default());
+    let (pr, lr) = (neg3(p), neg3(l));
+    let rv = sigma_total_band(rev_list, z, pr, lr, &PlantOpts::default());
+    let rvm = sigma_total_band(rev_list, z, pr, lr, &PlantOpts { mirror_links: true, ..PlantOpts::default() });
+    (maxnorm(rv.sub(tmap(fw))), maxnorm(rv.sub(fw.adj())), maxnorm(rvm.sub(tmap(fw))))
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

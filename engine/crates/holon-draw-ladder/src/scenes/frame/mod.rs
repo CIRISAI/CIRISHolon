@@ -1,11 +1,11 @@
-//! The rungs below the record: scene 1 (one cell and one frame), scene 2 (the counted gap),
+//! The rungs below the record: scene 1 (one cell and one frame, the walk in 3D with its braid), scene 2 (the counted gap, the same picture from afar),
 //! and scene 6 (the 3D three-phase braided thread emerging from the vacuum).
 mod beat;
 mod grid;
 
 pub use beat::{Beat, BEAT_HI, BEAT_LO, BEAT_UNIT};
 pub use grid::{
-    decade_levels, Gap, Grid, CELL_TAG, GAP_RUN_S, GAP_UNIT, GRID_UNIT, WALL_TAG, WORLD_LINE_TAG,
+    braid_place, braid_substeps, cell_units, decade_levels, scene1_marks, scene2_marks, Gap, Grid, Place, Scene1Params, Scene2Params, Sections, CELL_TAG, GAP_RUN_S, GAP_UNIT, GRID_UNIT, RATE_HI, RUN_FRAMES, WALL_TAG, WORLD_LINE_TAG,
 };
 
 use crate::Scene;

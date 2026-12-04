@@ -21,18 +21,18 @@ pub const BEAT_HI: f64 = -18.0;
 pub const BEAT_UNIT: i32 = -16;
 
 /// Material variant bits matching `holon-draw/web/draw.js`.
-const VARIANT_METAL: u8 = 0x20;
-const VARIANT_GLOW: u8 = 0x30;
+pub(super) const VARIANT_METAL: u8 = 0x20;
+pub(super) const VARIANT_GLOW: u8 = 0x30;
 
 /// Three spatial phase colours (Sienna-red, Verdigris-green, Lapis-blue) + warm Bone & Amber.
-const PHASE_RGB: [[u8; 3]; 3] = [
+pub(super) const PHASE_RGB: [[u8; 3]; 3] = [
     [224, 122, 95],  // phase 1 (Red)
     [130, 179, 102], // phase 2 (Green)
     [106, 155, 204], // phase 3 (Blue)
 ];
-const BONE: [u8; 3] = [237, 233, 223];
-const SAGE: [u8; 3] = [143, 195, 171];
-const AMBER: [u8; 3] = [212, 154, 54];
+pub(super) const BONE: [u8; 3] = [237, 233, 223];
+pub(super) const SAGE: [u8; 3] = [143, 195, 171];
+pub(super) const AMBER: [u8; 3] = [212, 154, 54];
 
 const Z_BOT: f32 = -0.34;
 const Z_TOP: f32 = 0.34;
@@ -221,21 +221,21 @@ impl Scene for Beat {
     fn action_line(&self, _z: f64, _width_px: f64) -> Option<String> {
         let w = self.active_word();
         let line = match (w.k, w.q6) {
-            (3, -6) => "All three waves before the read: an electron.",
-            (3, 0) => "All three waves on the next beat: a neutrino.",
-            (0, 6) => "No wave before the read: the mirror of an electron.",
-            (0, 0) => "No wave on this beat: a quiet neutral piece.",
+            (3, -6) => "All three waves before the read: an electron",
+            (3, 0) => "All three waves on the next beat: a neutrino",
+            (0, 6) => "No wave before the read: the mirror of an electron",
+            (0, 0) => "No wave on this beat: a quiet neutral piece",
             (1, _) => {
                 if w.bits[0] == 1 {
-                    "One of three waves before the read: a red piece of a proton."
+                    "One of three waves before the read: a red piece of a proton"
                 } else if w.bits[1] == 1 {
-                    "One of three waves before the read: a green piece of a proton."
+                    "One of three waves before the read: a green piece of a proton"
                 } else {
-                    "One of three waves before the read: a blue piece of a proton."
+                    "One of three waves before the read: a blue piece of a proton"
                 }
             }
-            (2, _) => "Two of three waves before the read: a mirror piece of a proton.",
-            _ => "Three waves braided into one beat.",
+            (2, _) => "Two of three waves before the read: a mirror piece of a proton",
+            _ => "Three waves braided into one beat",
         };
         Some(line.to_string())
     }
@@ -540,7 +540,7 @@ fn word_colour(w: &Word16) -> [u8; 3] {
     }
 }
 
-fn push_ring(
+pub(super) fn push_ring(
     out: &mut Vec<Instance>,
     center: [f32; 3],
     radius: f32,
@@ -572,7 +572,7 @@ fn push_ring(
 }
 
 #[inline]
-fn smoothstep(t: f32) -> f32 {
+pub(super) fn smoothstep(t: f32) -> f32 {
     let t = t.clamp(0.0, 1.0);
     t * t * (3.0 - 2.0 * t)
 }

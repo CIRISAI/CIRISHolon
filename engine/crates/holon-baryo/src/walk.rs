@@ -10,58 +10,6 @@ pub const Z0: f64 = 1e-2;
 pub const Z1: f64 = 60.0;
 pub const NZ: usize = 8000;
 
-/// HELD-READS-1 (`conformance/omega/HELD_READS1_STAKE.md`, section 3): the merge of FRAME-SIXTEEN-1's `trace(t, j, b)` and FRAME-THIRDS-1's `trace(t, parts, j)`.
-/// Trace of the excess at the end, for a read after `j` of each frame's `parts` ticks, the read taking the width of the frame `b` frames ahead
-/// (the `parts` ticks starting `parts * b` ticks on; `0` past the end). `b = 0` is FRAME-THIRDS-1's own-frame width, `parts = 3` is FRAME-SIXTEEN-1's.
-pub fn trace_pb(t: &crate::two_sector::Ticks, parts: usize, j: usize, b: usize) -> f64 {
-    trace_pb_stride(t, parts, j, b, parts)
-}
-
-/// `trace_pb` with the width stride made explicit: the width is read `stride * b` ticks ahead. `stride = parts` is the rule (G8);
-/// `stride = 3` with `parts != 3` is HELD-READS-1 plant (viii).
-pub fn trace_pb_stride(t: &crate::two_sector::Ticks, parts: usize, j: usize, b: usize, stride: usize) -> f64 {
-    const KAPPA: f64 = 0.0358;
-    const P: f64 = 0.5;
-    let s2 = 2.0 * (P * (1.0 - P)).sqrt();
-    let c2 = 2.0 * P - 1.0;
-    let vec3 = [s2, -s2, c2];
-    let eq = crate::two_sector::N_EQ_PER_FLAVOUR;
-    let m = t.h.len();
-    let width = |k: usize| -> f64 {
-        if k < m {
-            t.h[k..(k + parts).min(m)].iter().sum()
-        } else {
-            0.0
-        }
-    };
-    let mut y = [eq, eq, 0.0f64];
-    let read = |y: &mut [f64; 3], hh: f64| {
-        let c = 0.5 * s2 * (y[0] - y[1]) + c2 * y[2];
-        let f = ((-KAPPA * hh).exp() - 1.0) * c;
-        for i in 0..3 {
-            y[i] += f * vec3[i];
-        }
-    };
-    let mut k = 0;
-    while k < m {
-        let q = parts.min(m - k);
-        let w = width(k + stride * b);
-        let at = j.min(q);
-        for i in 0..q {
-            if i == at {
-                read(&mut y, w);
-            }
-            y[0] = eq + (y[0] - eq) * (-t.om[k + i]).exp() + t.sv[k + i];
-            y[2] *= (-0.5 * t.om[k + i]).exp();
-        }
-        if at == q {
-            read(&mut y, w);
-        }
-        k += q;
-    }
-    y[0] + y[1] - 2.0 * eq
-}
-
 /// `n` points geometrically spaced from `a` to `b`, both endpoints exact (numpy `geomspace`).
 pub fn geomspace(a: f64, b: f64, n: usize) -> Vec<f64> {
     if n == 1 {

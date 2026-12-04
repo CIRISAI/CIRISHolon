@@ -44,3 +44,9 @@ H-costlier (a comb of reads costs 1.36 to 1.88 times the single read); Hs-aligne
 Checks: C1 MET (`5.311e-7`), C2 MET, C4 MET. C5 read `2.670e-3` against its bar of `1e-3`: off
 the words the drive's response at strength 0.05 is not twice its response at 0.025 to one part
 in a thousand. The response there is linear to 0.27 %.
+
+## The tick walk
+
+`held_ticks1` (output in `HELD_READS1_TICKS_RUN.txt`): every tick gate green. C3 MET: on the
+two-sector tick walk a read after `j` of a frame's `parts` ticks leaves `b - j/parts`, for
+`parts` of 2, 4, 5 and 6 as for 3, to 0.2 %.

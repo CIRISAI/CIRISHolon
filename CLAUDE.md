@@ -29,7 +29,7 @@ A thing carries a word of five bits: three say which of the beat's steps come be
 A thing is a pattern that closes: it comes back to itself. On the walk a pattern can return only after 1, 2, 3, 4, 6, 8, 16 or 32 frames. A pattern that is not the walk's own costs 7.873 % of itself per beat to hold, and fades when the upkeep stops. A water molecule passed a closure test that was staked before the instrument existed.
 
 **8. Heavy things move slower than light.**
-How fast a pattern moves is set by how long it takes to return. On the frame, patterns that return after 8, 16 or 32 frames move at light's speed, and those that return after 3 or 6 move at 0.816497, the square root of two thirds. Mass is the price of a short return.
+How fast a pattern moves is set by how long it takes to return. On the frame, patterns that return after 8, 16 or 32 frames move at light's speed, and those that return after 3 or 6 move at 0.816497, the square root of two thirds. On the beat nothing is at rest: the slowest returning pattern moves at 0.255122.
 
 **9. Charge is where in the beat you are read.**
 A pattern held between two reads answers with the share of its own turn it has finished. The values are exact: 1/8, (4 - sqrt 2)/32, (4 + sqrt 2)/32 and their like. No single pattern holds exactly a third; the patterns come in groups of three, and each group read together holds exact thirds. Checked on 2,450 reads.

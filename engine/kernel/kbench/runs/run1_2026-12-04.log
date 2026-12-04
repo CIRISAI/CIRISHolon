@@ -1,0 +1,120 @@
+[kbench] window 1280x800@1
+[kbench]   run 1 rust-kernel: rust
+[kbench]   run 1 rust-kernel: kernel
+[kbench]   run 1 kernel-rust: kernel
+[kbench]   run 1 kernel-rust: rust
+[kbench]   run 1 kernel_cull1
+[kbench]   run 2 rust-kernel: rust
+[kbench]   run 2 rust-kernel: kernel
+[kbench]   run 2 kernel-rust: kernel
+[kbench]   run 2 kernel-rust: rust
+[kbench]   run 2 kernel_cull1
+[kbench]   M2 loads
+[kbench] window 2560x1600@2
+[kbench]   run 1 rust-kernel: rust
+[kbench]   run 1 rust-kernel: kernel
+[kbench]   run 1 kernel-rust: kernel
+[kbench]   run 1 kernel-rust: rust
+[kbench]   run 1 kernel_cull1
+[kbench]   run 2 rust-kernel: rust
+[kbench]   run 2 rust-kernel: kernel
+[kbench]   run 2 kernel-rust: kernel
+[kbench]   run 2 kernel-rust: rust
+[kbench]   run 2 kernel_cull1
+[kbench]   M2 loads
+[kbench] window 390x844@3
+[kbench]   run 1 rust-kernel: rust
+[kbench]   run 1 rust-kernel: kernel
+[kbench]   run 1 kernel-rust: kernel
+[kbench]   run 1 kernel-rust: rust
+[kbench]   run 1 kernel_cull1
+[kbench]   run 2 rust-kernel: rust
+[kbench]   run 2 rust-kernel: kernel
+[kbench]   run 2 kernel-rust: kernel
+[kbench]   run 2 kernel-rust: rust
+[kbench]   run 2 kernel_cull1
+[kbench]   M2 loads
+KBENCH-1 scene 1
+M1 bytes (wasm + engine glue): rust 1679782 raw / 635458 gz9; kernel 149676 raw / 53033 gz9 (ratio 0.083); shared draw.js+kbench.js not counted: 160503 raw
+   (the shipped page's own glue for the Rust engine, for reference: 42408 raw / 14390 gz9, not counted)
+
+== window 1280x800@1  (canvas 1280x800) ==
+KG1 same scene: green  part 1 pre-acuity digest ok, part 2 per-kind record multisets ok, part 3 not run here (gateacu.mjs); frames 660
+   acuity at frame 0: apply returned 355; rows out 5 vs Rust batches 4; certificate {"status":0,"err_max":0.7458505190179975,"excess":0,"input":355,"emitted":355,"culled_off":0,"culled_behind":0,"outside_kept":1,"behind_kept":0,"over_eps":0,"level":[134,221,0,0],"rows_out":5}
+   kind 2: rust 40 marks, kernel 40 marks by level [40,0,0,0]
+   kind 5: rust 1 marks, kernel 1 marks by level [1,0,0,0]
+   kind 7: rust 98 marks, kernel 98 marks by level [93,5,0,0]
+   kind 8: rust 216 marks, kernel 216 marks by level [0,216,0,0]
+KG2 same picture: green  worst fraction of pixels differing by >2: 0.0056 %  (rust frame drawn: 5.26 % non-background)
+KG3 quiet machine: RED  spread rust 19.3 %, kernel 11.4 %
+metric                                            rust        kernel  kernel/rust
+M3 mean ms (bars read this)                      0.572         0.580        1.014
+M3a median ms                                    0.133         0.170        1.283
+M3b step-frame mean ms                          12.503        10.801        0.864
+  of M3: advance (d1_frame) ms                   0.426         0.358        0.840
+  of M3: view/build ms                           0.146         0.222        1.523
+M4 mean ms                                       0.123         0.102        0.829
+M4 median ms                                     0.104         0.087        0.843
+M3 + M4 mean ms                                  0.695         0.682        0.982
+M2 median ms (first presented frame)           994.035       931.090        0.937
+M5 wasm memory growth, bytes              19005440.000         0.000        0.000
+M5 wasm memory total, bytes               38731776.000  58982400.000        1.523
+M5 JS heap growth, bytes                  10683358.000  12241061.000        1.146
+(extra series kernel-cull1, never in the bars: M3 mean 0.770 ms (median 0.193), M4 mean 0.130 ms, M3+M4 0.900 ms; certificate input 474 emitted 473 culled_off 1 culled_behind 0; pixels vs rust, worst fraction >2: 0.0056 %)
+per-run M3 mean (rep, order): rust 0.430(1,rust-kernel) 0.604(1,kernel-rust) 0.638(2,rust-kernel) 0.617(2,kernel-rust)  |  kernel 0.496(1,rust-kernel) 0.599(1,kernel-rust) 0.643(2,rust-kernel) 0.583(2,kernel-rust)
+bars: B1 fails  B2 HOLDS  B3 HOLDS  B4 HOLDS  B5 HOLDS
+
+== window 2560x1600@2  (canvas 5120x3200) ==
+KG1 same scene: green  part 1 pre-acuity digest ok, part 2 per-kind record multisets ok, part 3 not run here (gateacu.mjs); frames 660
+   acuity at frame 0: apply returned 355; rows out 5 vs Rust batches 4; certificate {"status":0,"err_max":0.7458505190179973,"excess":0,"input":355,"emitted":355,"culled_off":0,"culled_behind":0,"outside_kept":0,"behind_kept":0,"over_eps":0,"level":[134,221,0,0],"rows_out":5}
+   kind 2: rust 40 marks, kernel 40 marks by level [40,0,0,0]
+   kind 5: rust 1 marks, kernel 1 marks by level [1,0,0,0]
+   kind 7: rust 98 marks, kernel 98 marks by level [93,5,0,0]
+   kind 8: rust 216 marks, kernel 216 marks by level [0,216,0,0]
+KG2 same picture: green  worst fraction of pixels differing by >2: 0.0003 %  (rust frame drawn: 0.33 % non-background)
+KG3 quiet machine: RED  spread rust 6.5 %, kernel 12.9 %
+metric                                            rust        kernel  kernel/rust
+M3 mean ms (bars read this)                      0.420         0.470        1.118
+M3a median ms                                    0.104         0.123        1.187
+M3b step-frame mean ms                           9.216         9.098        0.987
+  of M3: advance (d1_frame) ms                   0.315         0.302        0.960
+  of M3: view/build ms                           0.105         0.167        1.591
+M4 mean ms                                       0.088         0.078        0.895
+M4 median ms                                     0.075         0.073        0.967
+M3 + M4 mean ms                                  0.508         0.548        1.079
+M2 median ms (first presented frame)           698.945       651.660        0.932
+M5 wasm memory growth, bytes              19005440.000         0.000        0.000
+M5 wasm memory total, bytes               38731776.000  58982400.000        1.523
+M5 JS heap growth, bytes                 195850551.250 196597002.000        1.004
+(extra series kernel-cull1, never in the bars: M3 mean 0.298 ms (median 0.083), M4 mean 0.057 ms, M3+M4 0.355 ms; certificate input 474 emitted 474 culled_off 0 culled_behind 0; pixels vs rust, worst fraction >2: 0.0003 %)
+per-run M3 mean (rep, order): rust 0.555(1,rust-kernel) 0.312(1,kernel-rust) 0.441(2,rust-kernel) 0.372(2,kernel-rust)  |  kernel 0.442(1,rust-kernel) 0.437(1,kernel-rust) 0.491(2,rust-kernel) 0.509(2,kernel-rust)
+bars: B1 fails  B2 fails  B3 HOLDS  B4 HOLDS  B5 HOLDS
+
+== window 390x844@3  (canvas 1170x2532) ==
+KG1 same scene: green  part 1 pre-acuity digest ok, part 2 per-kind record multisets ok, part 3 not run here (gateacu.mjs); frames 660
+   acuity at frame 0: apply returned 355; rows out 5 vs Rust batches 4; certificate {"status":0,"err_max":0.7458505190179975,"excess":0,"input":355,"emitted":355,"culled_off":0,"culled_behind":0,"outside_kept":0,"behind_kept":0,"over_eps":0,"level":[134,221,0,0],"rows_out":5}
+   kind 2: rust 40 marks, kernel 40 marks by level [40,0,0,0]
+   kind 5: rust 1 marks, kernel 1 marks by level [1,0,0,0]
+   kind 7: rust 98 marks, kernel 98 marks by level [93,5,0,0]
+   kind 8: rust 216 marks, kernel 216 marks by level [0,216,0,0]
+KG2 same picture: green  worst fraction of pixels differing by >2: 0.0019 %  (rust frame drawn: 1.82 % non-background)
+KG3 quiet machine: RED  spread rust 27.6 %, kernel 11.0 %
+metric                                            rust        kernel  kernel/rust
+M3 mean ms (bars read this)                      0.437         0.379        0.868
+M3a median ms                                    0.095         0.115        1.211
+M3b step-frame mean ms                           9.734         6.961        0.715
+  of M3: advance (d1_frame) ms                   0.332         0.232        0.699
+  of M3: view/build ms                           0.105         0.147        1.403
+M4 mean ms                                       0.080         0.067        0.832
+M4 median ms                                     0.076         0.062        0.811
+M3 + M4 mean ms                                  0.517         0.446        0.863
+M2 median ms (first presented frame)           437.050       382.360        0.875
+M5 wasm memory growth, bytes              19005440.000         0.000        0.000
+M5 wasm memory total, bytes               38731776.000  58982400.000        1.523
+M5 JS heap growth, bytes                  35649746.000  35500772.750        0.996
+(extra series kernel-cull1, never in the bars: M3 mean 0.371 ms (median 0.107), M4 mean 0.065 ms, M3+M4 0.436 ms; certificate input 474 emitted 474 culled_off 0 culled_behind 0; pixels vs rust, worst fraction >2: 0.0019 %)
+per-run M3 mean (rep, order): rust 0.491(1,rust-kernel) 0.503(1,kernel-rust) 0.351(2,rust-kernel) 0.402(2,kernel-rust)  |  kernel 0.428(1,rust-kernel) 0.372(1,kernel-rust) 0.348(2,rust-kernel) 0.369(2,kernel-rust)
+bars: B1 fails  B2 HOLDS  B3 HOLDS  B4 HOLDS  B5 HOLDS
+
+BRANCH: NOT READ: a gate is red (KG1, KG2 or KG3); no branch is taken
+wrote /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/kb/kbench_staked.json

@@ -114,7 +114,7 @@ async function runOnce(win, engine, extra, wantPixels) {
   const b = await launch(win);
   try {
     const pg = await openPage(b, pageUrl(win, engine, { plant: plantFor(engine), ...extra }));
-    const r = await waitResult(pg, 60000 + FRAMES * 60);
+    const r = await waitResult(pg, 600000 + FRAMES * 1000);
     r.consoleErrors = pg.logs;
     if (wantPixels && r.pxIdx && r.pxIdx.length) {
       r.pixels = {};
@@ -133,7 +133,7 @@ async function m2Loads(win, engines, n, cam) {
   try {
     for (let i = -1; i < n; i++) for (const e of engines) {
       const pg = await openPage(b, pageUrl(win, e, { m2: 1, cam: e.startsWith("kernel") ? cam : undefined, plant: undefined }));
-      const r = await waitResult(pg, 60000);
+      const r = await waitResult(pg, 600000);
       if (i >= 0) res[e].push(r.M2ms);
       await pg.close();
     }

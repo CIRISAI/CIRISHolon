@@ -1011,6 +1011,29 @@ a cut's definition.
 A (`digest_alg_unregistered`), with a token of its own so that a party
 can tell "I do not hold this algorithm" from "this word is misspelt".
 
+**Digests where statements are governed.** Five rules hold wherever these statements are
+carried as signed rows ({{governed}}). They follow the CIRIS Crypto Agility Plan (CCAP,
+sections 1 and 2) and CC 2.6.1.13. The compiler of this draft checks files in one
+repository, holds no bundle, and applies none of them.
+
+1. *Who says a form is in force.* The table above is the list of words a statement can
+   be parsed with. It does not say which forms count. A reader's digest forms are those
+   the bundle in force names, and a reader refuses what is under a form not in force.
+2. *A retired form.* A claim whose evidence, cut or stake is named only under a retired
+   form is refused. It is not pending. The one exception is the carry: the row holding
+   the claim is in the lineage past of the acknowledged retirement, so a row under a kept
+   form names it by a digest path.
+3. *Staked before scored.* Where rows are governed, "frozen before the read" means that
+   the row carrying the freeze is in the causal past of the row carrying the read. The
+   dates remain content and rank nothing.
+4. *The bound relied on.* A digest here often names bytes whose author is not trusted by
+   the reader: a stake's frozen file, a cut held elsewhere, evidence by digest alone. The
+   author of a stake gains from two files with one digest. So the strength relied on is
+   the collision bound of the algorithm, and the second-preimage bound only where the
+   author of the named bytes is trusted.
+5. *One algorithm, two spellings.* `sha-256` here is the pair `[-16, digest]` in a row,
+   -16 being the COSE identifier of SHA-256.
+
 # The Checks and the Three Answers {#checks}
 
 The reference compiler is `standard/tools/holonc.py`.  It executes

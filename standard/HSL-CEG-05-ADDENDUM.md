@@ -149,9 +149,12 @@ word. It proposes no mechanism.
   after a digest suite is added by a later genesis bundle (-05 6.3.2) and `hash-digest`
   admits its identifier. Until then a second word is refused here
   (`digest_alg_unregistered`).
-- Question: -05 6.3.6 says that after a digest form retires a name resolves only among
-  objects pinned under a kept form. A blob named in `evidence_refs` is not a row. Does
-  6.3.6 cover it, and what pins a blob under a kept form?
+- Answered by CCAP section 2: a claim named only under a retired form is refused unless
+  the row holding it is in the lineage past of the acknowledged retirement. A blob named
+  in `evidence_refs` is reached through the row that names it, so it is carried or lost
+  with that row, and compaction keeps the digest path down to it. HSL Section 5.13 now
+  says the same, with who names the forms in force, the causal reading of "staked before
+  scored", and the collision bound.
 
 **Owner:** the Constitution maintainers'.
 

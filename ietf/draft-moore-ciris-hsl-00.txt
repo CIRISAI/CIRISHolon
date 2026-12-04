@@ -131,33 +131,33 @@ Internet-Draft                     HSL                     December 2026
      6.12. Members for a Thing That Is Checked, Not Measured . . . .  33
      6.13. The States of a Stake . . . . . . . . . . . . . . . . . .  34
      6.14. Digests . . . . . . . . . . . . . . . . . . . . . . . . .  34
-   7.  The Checks and the Three Answers  . . . . . . . . . . . . . .  35
-     7.1.  Phase A, Shape  . . . . . . . . . . . . . . . . . . . . .  36
-     7.2.  Phase B, Meaning  . . . . . . . . . . . . . . . . . . . .  36
-   8.  The Register  . . . . . . . . . . . . . . . . . . . . . . . .  43
-     8.1.  The Migration Rule  . . . . . . . . . . . . . . . . . . .  43
-     8.2.  Both Forms Until the Freeze . . . . . . . . . . . . . . .  44
-     8.3.  One Read, Before and After  . . . . . . . . . . . . . . .  45
-   9.  Known Answers to Add  . . . . . . . . . . . . . . . . . . . .  46
-   10. What the Claims Mean  . . . . . . . . . . . . . . . . . . . .  50
-   11. Being Governed: Carriage as Signed Rows . . . . . . . . . . .  50
-   12. What Is Not Claimed, and What Is Weak . . . . . . . . . . . .  54
-   13. Relationship to Other Work  . . . . . . . . . . . . . . . . .  57
-     13.1.  Signed Rows  . . . . . . . . . . . . . . . . . . . . . .  57
-     13.2.  Prior Work . . . . . . . . . . . . . . . . . . . . . . .  57
-   14. Implementation Status . . . . . . . . . . . . . . . . . . . .  58
-   15. Security Considerations . . . . . . . . . . . . . . . . . . .  59
-     15.1.  Holons as Information Hazards  . . . . . . . . . . . . .  61
-   16. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  63
-   17. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  64
-   18. References  . . . . . . . . . . . . . . . . . . . . . . . . .  64
-     18.1.  Normative References . . . . . . . . . . . . . . . . . .  64
-     18.2.  Informative References . . . . . . . . . . . . . . . . .  64
-   Appendix A.  Uses . . . . . . . . . . . . . . . . . . . . . . . .  65
-   Appendix B.  The Schema in CDDL . . . . . . . . . . . . . . . . .  66
-   Appendix C.  Change Notes . . . . . . . . . . . . . . . . . . . .  73
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  74
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  74
+   7.  The Checks and the Three Answers  . . . . . . . . . . . . . .  36
+     7.1.  Phase A, Shape  . . . . . . . . . . . . . . . . . . . . .  37
+     7.2.  Phase B, Meaning  . . . . . . . . . . . . . . . . . . . .  37
+   8.  The Register  . . . . . . . . . . . . . . . . . . . . . . . .  44
+     8.1.  The Migration Rule  . . . . . . . . . . . . . . . . . . .  44
+     8.2.  Both Forms Until the Freeze . . . . . . . . . . . . . . .  45
+     8.3.  One Read, Before and After  . . . . . . . . . . . . . . .  46
+   9.  Known Answers to Add  . . . . . . . . . . . . . . . . . . . .  47
+   10. What the Claims Mean  . . . . . . . . . . . . . . . . . . . .  51
+   11. Being Governed: Carriage as Signed Rows . . . . . . . . . . .  51
+   12. What Is Not Claimed, and What Is Weak . . . . . . . . . . . .  55
+   13. Relationship to Other Work  . . . . . . . . . . . . . . . . .  58
+     13.1.  Signed Rows  . . . . . . . . . . . . . . . . . . . . . .  58
+     13.2.  Prior Work . . . . . . . . . . . . . . . . . . . . . . .  58
+   14. Implementation Status . . . . . . . . . . . . . . . . . . . .  59
+   15. Security Considerations . . . . . . . . . . . . . . . . . . .  60
+     15.1.  Holons as Information Hazards  . . . . . . . . . . . . .  62
+   16. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  64
+   17. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  65
+   18. References  . . . . . . . . . . . . . . . . . . . . . . . . .  65
+     18.1.  Normative References . . . . . . . . . . . . . . . . . .  65
+     18.2.  Informative References . . . . . . . . . . . . . . . . .  65
+   Appendix A.  Uses . . . . . . . . . . . . . . . . . . . . . . . .  66
+   Appendix B.  The Schema in CDDL . . . . . . . . . . . . . . . . .  67
+   Appendix C.  Change Notes . . . . . . . . . . . . . . . . . . . .  74
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  75
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  75
 
 
 
@@ -1921,6 +1921,47 @@ Internet-Draft                     HSL                     December 2026
    so that a party can tell "I do not hold this algorithm" from "this
    word is misspelt".
 
+   *Digests where statements are governed.* Five rules hold wherever
+   these statements are carried as signed rows (Section 11).  They
+   follow the CIRIS Crypto Agility Plan (CCAP, sections 1 and 2) and CC
+   2.6.1.13.  The compiler of this draft checks files in one repository,
+   holds no bundle, and applies none of them.
+
+   1.  _Who says a form is in force._ The table above is the list of
+       words a statement can be parsed with.  It does not say which
+       forms count.  A reader's digest forms are those the bundle in
+       force names, and a reader refuses what is under a form not in
+       force.
+
+   2.  _A retired form._ A claim whose evidence, cut or stake is named
+       only under a retired form is refused.  It is not pending.  The
+       one exception is the carry: the row holding the claim is in the
+       lineage past of the acknowledged retirement, so a row under a
+       kept form names it by a digest path.
+
+   3.  _Staked before scored._ Where rows are governed, "frozen before
+       the read" means that the row carrying the freeze is in the causal
+       past of the row carrying the read.  The dates remain content and
+       rank nothing.
+
+   4.  _The bound relied on._ A digest here often names bytes whose
+       author is not trusted by the reader: a stake's frozen file, a cut
+       held elsewhere, evidence by digest alone.  The author of a stake
+       gains from two files with one digest.  So the strength relied on
+       is the collision bound of the algorithm, and the second-preimage
+       bound only where the author of the named bytes is trusted.
+
+   5.  _One algorithm, two spellings._ sha-256 here is the pair [-16,
+       digest] in a row, -16 being the COSE identifier of SHA-256.
+
+
+
+
+Moore                      Expires 7 June 2027                 [Page 35]
+
+Internet-Draft                     HSL                     December 2026
+
+
 7.  The Checks and the Three Answers
 
    The reference compiler is standard/tools/holonc.py.  It executes
@@ -1954,14 +1995,6 @@ Internet-Draft                     HSL                     December 2026
    The answer is a set so that it does not depend on the order in which
    an implementation runs its checks.  There are two phases, and the
    phase is the only ordering.  A statement that fails phase A is
-
-
-
-Moore                      Expires 7 June 2027                 [Page 35]
-
-Internet-Draft                     HSL                     December 2026
-
-
    refused with phase A's tokens alone, because nothing more can be read
    from it safely.  In phase B every remaining check runs on every well-
    shaped statement and all failures are reported together.
@@ -1974,6 +2007,16 @@ Internet-Draft                     HSL                     December 2026
    because there is no one statement to stand on: the one below failed
    phase A, or its id is carried by more than one statement (each copy
    is id_duplicate).
+
+
+
+
+
+
+Moore                      Expires 7 June 2027                 [Page 36]
+
+Internet-Draft                     HSL                     December 2026
+
 
 7.1.  Phase A, Shape
 
@@ -2013,7 +2056,20 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 36]
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 7 June 2027                 [Page 37]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2069,7 +2125,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 37]
+Moore                      Expires 7 June 2027                 [Page 38]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2125,7 +2181,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 38]
+Moore                      Expires 7 June 2027                 [Page 39]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2181,7 +2237,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 39]
+Moore                      Expires 7 June 2027                 [Page 40]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2237,7 +2293,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 40]
+Moore                      Expires 7 June 2027                 [Page 41]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2293,7 +2349,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 41]
+Moore                      Expires 7 June 2027                 [Page 42]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2349,7 +2405,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 42]
+Moore                      Expires 7 June 2027                 [Page 43]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2405,7 +2461,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 43]
+Moore                      Expires 7 June 2027                 [Page 44]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2461,7 +2517,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 44]
+Moore                      Expires 7 June 2027                 [Page 45]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2517,7 +2573,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 45]
+Moore                      Expires 7 June 2027                 [Page 46]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2573,7 +2629,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 46]
+Moore                      Expires 7 June 2027                 [Page 47]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2629,7 +2685,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 47]
+Moore                      Expires 7 June 2027                 [Page 48]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2685,7 +2741,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 48]
+Moore                      Expires 7 June 2027                 [Page 49]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2741,7 +2797,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 49]
+Moore                      Expires 7 June 2027                 [Page 50]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2797,7 +2853,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 50]
+Moore                      Expires 7 June 2027                 [Page 51]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2853,7 +2909,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 51]
+Moore                      Expires 7 June 2027                 [Page 52]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2909,7 +2965,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 52]
+Moore                      Expires 7 June 2027                 [Page 53]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2965,7 +3021,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 53]
+Moore                      Expires 7 June 2027                 [Page 54]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3021,7 +3077,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 54]
+Moore                      Expires 7 June 2027                 [Page 55]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3077,7 +3133,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 55]
+Moore                      Expires 7 June 2027                 [Page 56]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3133,7 +3189,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 56]
+Moore                      Expires 7 June 2027                 [Page 57]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3189,7 +3245,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 57]
+Moore                      Expires 7 June 2027                 [Page 58]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3245,7 +3301,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 58]
+Moore                      Expires 7 June 2027                 [Page 59]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3301,7 +3357,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 59]
+Moore                      Expires 7 June 2027                 [Page 60]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3357,7 +3413,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 60]
+Moore                      Expires 7 June 2027                 [Page 61]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3413,7 +3469,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 61]
+Moore                      Expires 7 June 2027                 [Page 62]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3469,7 +3525,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 62]
+Moore                      Expires 7 June 2027                 [Page 63]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3525,7 +3581,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 63]
+Moore                      Expires 7 June 2027                 [Page 64]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3581,7 +3637,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 64]
+Moore                      Expires 7 June 2027                 [Page 65]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3637,7 +3693,7 @@ Appendix A.  Uses
 
 
 
-Moore                      Expires 7 June 2027                 [Page 65]
+Moore                      Expires 7 June 2027                 [Page 66]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3693,7 +3749,7 @@ Appendix B.  The Schema in CDDL
 
 
 
-Moore                      Expires 7 June 2027                 [Page 66]
+Moore                      Expires 7 June 2027                 [Page 67]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3749,7 +3805,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 67]
+Moore                      Expires 7 June 2027                 [Page 68]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3805,7 +3861,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 68]
+Moore                      Expires 7 June 2027                 [Page 69]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3861,7 +3917,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 69]
+Moore                      Expires 7 June 2027                 [Page 70]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3917,7 +3973,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 70]
+Moore                      Expires 7 June 2027                 [Page 71]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3973,7 +4029,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 71]
+Moore                      Expires 7 June 2027                 [Page 72]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -4029,7 +4085,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 72]
+Moore                      Expires 7 June 2027                 [Page 73]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -4085,7 +4141,7 @@ Appendix C.  Change Notes
 
 
 
-Moore                      Expires 7 June 2027                 [Page 73]
+Moore                      Expires 7 June 2027                 [Page 74]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -4141,4 +4197,4 @@ Author's Address
 
 
 
-Moore                      Expires 7 June 2027                 [Page 74]
+Moore                      Expires 7 June 2027                 [Page 75]

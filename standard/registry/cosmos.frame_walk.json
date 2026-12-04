@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "cosmos.frame_walk",
   "name": "the frame's own walk: two step orders on frames of fixed duration",
   "plain": "The frame gives the matter excess, at the grand-unification scale, and ties it to dark energy. On frames of fixed duration, the frame's own walk, the two step orders differ at first order in one over the frame count, with coefficient minus the integral of rho(z) z^-2 dz, predicted in advance and measured within 1 percent, in a two-sector leptogenesis model. The law behind it: the difference between the two orders is the change in the read's strength from one frame to the next times the yield's sensitivity to the read's rate, c = d ln Tr / d ln kappa, 12 of 12 cells with worst error 5.3e-5, and exactly zero where the read's strength does not change. One decay feeds one sector, so the net per decay is half the earlier figure; the observed excess 6.1e-10 then gives 5.56e4 to 2.55e4 frames per Hubble time and the origin of matter at 1.25e16 to 1.85e16 GeV, no lower than 1.25e16 GeV. With N x n* = 4.883e65 those frame counts give a final horizon of 8.8e60 to 1.9e61 cells; the measured horizon is 1.026e61, at n* = 4.76e4 and 1.35e16 GeV, inside the walk's range, and the same relation gives the lightest neutrino at 2.24 meV. The walk runs at a reader rate of 0.03 to 0.5 of the expansion rate; the Standard Model's tau Yukawa gives 2.5e-5, so the frame predicts a lepton-flavour interaction a thousand times stronger at 1e16 GeV. The cell is exactly one Planck length.",
@@ -75,8 +75,13 @@
   "views": [
     {
       "id": "order_difference_fixed_duration_walk",
-      "reads": "the two-sector walk's order difference n_M D = n_M (Tr_RE - Tr_ER) / Tr_sym on frames of fixed duration (edges_tau, ticks uniform in z^2), as its first-order coefficient a_tau = lim n_M D by Richardson on n_M = 32, 64, 128, compared with the coefficient a_pred = - sum_k rho_k / z_k^2 committed before the run; reported at washout 10 and 46 and reader rates 0.0889 to 1.0; not the fixed-count ladder of cosmos.frame",
-      "consumers": [
+      "reads": "the two-sector walk's order difference n_M D = n_M (Tr_RE - Tr_ER) / Tr_sym on frames of fixed duration (edges_tau, ticks uniform in z^2), as its first-order coefficient a_tau = lim n_M D by Richardson on n_M = 32, 64, 128, compared with the coefficient a_pred = - sum_k rho_k / z_k^2 committed before the run; reported at washout 10 and 46 and reader rates 0.0889 to 1.0; not the fixed-count ladder of cosmos.frame"
+    }
+  ],
+  "reads": [
+    {
+      "id": "order_difference_fixed_duration_walk/predicted_coefficient",
+      "readers": [
         {
           "id": "predicted_coefficient",
           "kind": "target",
@@ -88,59 +93,86 @@
             "quantity": "the relative difference |a_tau - a_pred| / |a_pred| the stake S3b allows at a cell with |a_pred| >= 0.02",
             "bound": 0.1,
             "unit": "relative"
-          }
+          },
+          "reads": [
+            "order_difference_fixed_duration_walk"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "regime": "the two-flavour pure-reader walk of the holon-baryo crate, washout strengths K = 10 and 46 at flavour mix p = 0.5 only, reader rates 0.0889 to 1.0 of the expansion rate (kappa), n_M = 8 to 128 on the fixed-duration ladder in the radiation era, the walk's z from 0.01 to 60",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "order_difference_fixed_duration_walk/predicted_coefficient",
+        "of": "reader",
+        "reader": "predicted_coefficient"
+      },
+      "bound": {
+        "value": 0.004789342,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "1da651d828217426858b2410c16fbc9e89f01e6102fabd108131a0db60f03788"
+          },
+          "quote": "46 0.0889 | -3.14077e-1 -2.73730e-1 -2.54788e-1 -2.48388e-1 -2.46482e-1 | -2.44577e-1 2.59e-3 1.024 | 3.47108e-1 opp -2.45754e-1"
+        },
+        {
+          "path": "conformance/baryo/overshoot1/CONST_TAU_STAKE.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ed0bafa43eca4fbb003a5b34c1e30f8452a4407fe275856a53c926e7d6173ca8"
+          },
+          "quote": "S3b (coefficient): MET if `|a_tau - a_pred| <= 0.10 |a_pred|` at every cell with `|a_pred| >= 0.02`"
+        },
+        {
+          "path": "conformance/baryo/overshoot1/CONST_TAU_PRED.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "5ab7fc2d2c463585599af389f918db9a72588d28b61c40ead8c2c491b48d2073"
+          },
+          "quote": "The staked value is the n_ref = 1024 column"
+        },
+        {
+          "path": "engine/crates/holon-baryo/src/two_sector.rs",
+          "digest": {
+            "alg": "sha-256",
+            "value": "51a785401839813ef987b2e2b31be2fd4e7c9b721d7abc889a0442664fea855f"
+          },
+          "quote": "pub fn rho_frames(s: &Source, p: f64, kappa: f64, edges: &[f64]) -> Vec<f64> {"
+        },
+        {
+          "path": "engine/crates/holon-baryo/tests/const_tau.rs",
+          "digest": {
+            "alg": "sha-256",
+            "value": "491568ef02fba5c66c04493ac257f6cd23de12291a4afa2012b88a97a4ae27a8"
+          },
+          "quote": "fn s2_uniform_in_z_ladder_has_no_first_order_defect() {"
+        },
+        {
+          "path": "engine/crates/holon-baryo/examples/const_tau.rs",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9b64c1a841e56c689b2f037224f5baa4fba5737559d197f9606094b5d66998c4"
+          },
+          "quote": "`const_tau pred|tau|epoch`. Stake: `conformance/baryo/overshoot1/CONST_TAU_STAKE.md`."
+        },
+        {
+          "gate": "holon-baryo: the instrument suite passes (staked reproduction tests are ignored by design)"
         }
       ]
     }
   ],
-  "regime": "the two-flavour pure-reader walk of the holon-baryo crate, washout strengths K = 10 and 46 at flavour mix p = 0.5 only, reader rates 0.0889 to 1.0 of the expansion rate (kappa), n_M = 8 to 128 on the fixed-duration ladder in the radiation era, the walk's z from 0.01 to 60",
-  "certificate": {
-    "kind": "bound",
-    "for": {
-      "view": "order_difference_fixed_duration_walk",
-      "consumer": "predicted_coefficient"
-    },
-    "bound": {
-      "value": 0.004789342,
-      "unit": "relative"
-    },
-    "basis": "realised",
-    "evidence": [
-      {
-        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
-        "sha256": "1da651d828217426858b2410c16fbc9e89f01e6102fabd108131a0db60f03788",
-        "quote": "46 0.0889 | -3.14077e-1 -2.73730e-1 -2.54788e-1 -2.48388e-1 -2.46482e-1 | -2.44577e-1 2.59e-3 1.024 | 3.47108e-1 opp -2.45754e-1"
-      },
-      {
-        "path": "conformance/baryo/overshoot1/CONST_TAU_STAKE.md",
-        "sha256": "ed0bafa43eca4fbb003a5b34c1e30f8452a4407fe275856a53c926e7d6173ca8",
-        "quote": "S3b (coefficient): MET if `|a_tau - a_pred| <= 0.10 |a_pred|` at every cell with `|a_pred| >= 0.02`"
-      },
-      {
-        "path": "conformance/baryo/overshoot1/CONST_TAU_PRED.md",
-        "sha256": "5ab7fc2d2c463585599af389f918db9a72588d28b61c40ead8c2c491b48d2073",
-        "quote": "The staked value is the n_ref = 1024 column"
-      },
-      {
-        "path": "engine/crates/holon-baryo/src/two_sector.rs",
-        "sha256": "51a785401839813ef987b2e2b31be2fd4e7c9b721d7abc889a0442664fea855f",
-        "quote": "pub fn rho_frames(s: &Source, p: f64, kappa: f64, edges: &[f64]) -> Vec<f64> {"
-      },
-      {
-        "path": "engine/crates/holon-baryo/tests/const_tau.rs",
-        "sha256": "491568ef02fba5c66c04493ac257f6cd23de12291a4afa2012b88a97a4ae27a8",
-        "quote": "fn s2_uniform_in_z_ladder_has_no_first_order_defect() {"
-      },
-      {
-        "path": "engine/crates/holon-baryo/examples/const_tau.rs",
-        "sha256": "9b64c1a841e56c689b2f037224f5baa4fba5737559d197f9606094b5d66998c4",
-        "quote": "`const_tau pred|tau|epoch`. Stake: `conformance/baryo/overshoot1/CONST_TAU_STAKE.md`."
-      },
-      {
-        "gate": "holon-baryo: the instrument suite passes (staked reproduction tests are ignored by design)"
-      }
-    ]
-  },
   "parameters": {
     "stake_s3b_tolerance": {
       "value": 0.10,

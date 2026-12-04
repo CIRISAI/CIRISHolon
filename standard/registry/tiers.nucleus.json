@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "tiers.nucleus",
   "name": "the nucleus",
   "plain": "The nucleus, taken as given: its charge, mass, spin and charge radius are inputs, not derived from the tier below.",
@@ -25,9 +25,12 @@
     }
   ],
   "views": [],
-  "certificate": {
-    "kind": "none"
-  },
+  "reads": [],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "row": {
     "path": "TIERS.md",
     "quote": "| **nucleus** | `Z`, `N` (proton and neutron number), mass, spin, charge radius, all declared inputs | none | none | none | DECLARED."

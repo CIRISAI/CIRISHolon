@@ -70,5 +70,13 @@ repository as it stood before the first sweep.
 |---|---|---|
 | `PRIOR_ART.md` | the prior-art record through the search of 2 December, before the section of 4 December on the mirror walk, the time boundary and the cone | `PRIOR_ART.md` |
 
+## 2026-12-04h
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `CLAUDE.md` | the working guide while `standard/` was named the holon declaration standard | `CLAUDE.md` |
+| `docs/history/LINEAGE.md` | the history before the Holon Situation Language was named and its draft written | `docs/history/LINEAGE.md` |
+| `ietf/draft-moore-ciris-holon-decl*` | the Internet-Draft of the holon declaration, source and the built -00 in four forms; never submitted | `ietf/draft-moore-ciris-hsl.md` |
+
 Run records are not here. They stay in `conformance/`, each with its stake, its output and its
 result as written on the day.

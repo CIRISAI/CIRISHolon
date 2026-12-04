@@ -1,0 +1,42 @@
+{
+  "expect": ["cut_mismatch"],
+  "declarations": [
+    {
+      "spec": "ciris/hsl/0",
+      "statement": "cut",
+      "id": "ours",
+      "name": "ours",
+      "plain": "The context these declarations were written in. It fixes nothing a checker can compare.",
+      "kind": "frame",
+      "default": true,
+      "source": [{"path": "standard/vectors/fixture/record.txt"}]
+    },
+    {
+      "spec": "ciris/hsl/0",
+      "statement": "cut",
+      "id": "beat.three",
+      "name": "the beat in threes",
+      "plain": "The fifteen places of the beat, taken in groups that are read together.",
+      "kind": "grouping",
+      "cycles": [{"id": "beat", "length": 15, "unit": "step"}],
+      "groups": {"cycle": "beat", "parts": [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12], [13, 14, 15]]},
+      "definition": [{"path": "standard/vectors/fixture/law.txt", "digest": {"alg": "sha-256", "value": "0cd0f09f0d572274d30c613b20ef9a737f984c9f4e347821fe753ee831878063"}}]
+    },
+    {
+      "spec": "ciris/hsl/0",
+      "id": "v.base",
+      "name": "a vector",
+      "plain": "A declaration made to be checked.",
+      "status": "declared",
+      "standing": "rung",
+      "carrier": {"state": "one number"},
+      "step": {"kind": "static"},
+      "below": [],
+      "source": [{"path": "standard/vectors/fixture/record.txt"}],
+      "views": [{"id": "reading", "reads": "the number"}],
+      "reads": [{"id": "reading/momentum", "cut": "beat.three", "readers": [{"id": "momentum", "kind": "law", "stated": {"path": "standard/vectors/fixture/law.txt"}, "budget": {"quantity": "defect", "bound": 0.05, "unit": "relative"}, "reads": ["reading"]}], "joint": {"is": "single"}}],
+      "certificates": [{"kind": "bound", "for": {"read": "reading/momentum", "of": "reader", "reader": "momentum"}, "bound": {"value": 0.01, "unit": "relative"}, "basis": "price", "evidence": [{"path": "standard/vectors/fixture/record.txt", "digest": {"alg": "sha-256", "value": "2ef465caa982d323351b90e6d501fb79375cb07fffddaa4326a062fce6f03c97"}, "cut": "ours"}]}],
+      "regime": "the regime it was declared in"
+    }
+  ]
+}

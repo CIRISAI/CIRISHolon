@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "reasoning.chains",
   "name": "reasoning chains",
   "plain": "Chains of an agent's reasoning steps, 444 parent-to-child transitions. The one tier whose carried sector is not a conservation law, and only narrowly carried.",
@@ -27,9 +27,12 @@
     }
   ],
   "views": [],
-  "certificate": {
-    "kind": "none"
-  },
+  "reads": [],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "row": {
     "path": "TIERS.md",
     "quote": "MEASURED (`conformance/reasoning/REASON_SEARCH0_RESULTS.md`; `REPLACE1_RESULTS.md`; `OBJECTIVE1_RESULTS.md` Q3)"

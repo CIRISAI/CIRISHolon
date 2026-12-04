@@ -1,0 +1,32 @@
+{
+  "expect": "holds",
+  "declarations": [
+    {
+      "spec": "ciris/hsl/0",
+      "statement": "cut",
+      "id": "beat.three",
+      "name": "the beat in threes",
+      "plain": "The fifteen places of the beat, taken in groups that are read together.",
+      "kind": "grouping",
+      "cycles": [{"id": "beat", "length": 15, "unit": "step"}],
+      "groups": {"cycle": "beat", "parts": [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12], [13, 14, 15]]},
+      "definition": [{"path": "standard/vectors/fixture/law.txt", "digest": {"alg": "sha-256", "value": "0cd0f09f0d572274d30c613b20ef9a737f984c9f4e347821fe753ee831878063"}}]
+    },
+    {
+      "spec": "ciris/hsl/0",
+      "id": "v.pattern",
+      "name": "a vector",
+      "plain": "A declaration made to be checked.",
+      "status": "declared",
+      "standing": "rung",
+      "carrier": {"state": "one number"},
+      "step": {"kind": "static"},
+      "below": [],
+      "source": [{"path": "standard/vectors/fixture/record.txt"}],
+      "views": [{"id": "state", "reads": "the charge of the held pattern at a place of the beat"}],
+      "reads": [{"id": "state/pattern", "cut": "beat.three", "readers": [{"id": "pattern_at_2", "kind": "verifier", "reads": ["state"], "position": {"cycle": "beat", "at": 2}}, {"id": "pattern_at_4", "kind": "verifier", "reads": ["state"], "position": {"cycle": "beat", "at": 4}}, {"id": "pattern_at_8", "kind": "verifier", "reads": ["state"], "position": {"cycle": "beat", "at": 8}}], "order": {"among": "sequence", "sequence": ["pattern_at_2", "pattern_at_4", "pattern_at_8"], "step": "after_step"}, "joint": {"is": "held", "holds": "a charge of exactly one third, which no single place holds", "measured_by": "the exact sum of the charges at the three places, set against each place alone", "value": {"field": "q", "coefficients": [1], "denominator": 3, "enclosure": ["0.333333", "0.333334"]}, "unit": "absolute", "evidence": [{"path": "standard/vectors/fixture/record.txt", "digest": {"alg": "sha-256", "value": "2ef465caa982d323351b90e6d501fb79375cb07fffddaa4326a062fce6f03c97"}}]}, "budget": {"quantity": "the third held by the three places together", "bound": 0.05, "unit": "absolute"}}],
+      "certificates": [{"kind": "bound", "for": {"read": "state/pattern", "of": "set"}, "bound": {"value": 0.01, "unit": "absolute"}, "basis": "price", "evidence": [{"path": "standard/vectors/fixture/record.txt", "digest": {"alg": "sha-256", "value": "2ef465caa982d323351b90e6d501fb79375cb07fffddaa4326a062fce6f03c97"}}]}],
+      "regime": "the regime it was declared in"
+    }
+  ]
+}

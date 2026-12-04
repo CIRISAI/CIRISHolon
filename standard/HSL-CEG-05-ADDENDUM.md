@@ -136,7 +136,7 @@ statement's format is this repository's.
 digest suites a reader holds), Section 6.3.6 (digest forms), Appendix A (`hash-digest`,
 `evidence_refs`).
 
-HSL replaces the member name `sha256` by `{ alg, value }`, with `sha256` the one registered
+HSL replaces the member name `sha256` by `{ alg, value }`, with `sha-256` the one registered
 word. It proposes no mechanism.
 
 **Change:** none to -05. Two confirmations and one question.
@@ -145,7 +145,7 @@ word. It proposes no mechanism.
   `hash-digest` values, bytes and never hex. The blob's name then falls under the digest
   suites in force like any other name. (The prototype rows of this repository print hex
   because they are not encoded.)
-- Confirm the mapping: HSL's `sha256` is -05's `-16`. HSL registers a second word only
+- Confirm the mapping: HSL's `sha-256` is -05's `-16`. HSL registers a second word only
   after a digest suite is added by a later genesis bundle (-05 6.3.2) and `hash-digest`
   admits its identifier. Until then a second word is refused here
   (`digest_alg_unregistered`).

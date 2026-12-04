@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "qvm.dispatch",
   "name": "the dispatch",
   "plain": "The chooser: given a circuit with no label, it picks which view to carry it in.",
@@ -44,9 +44,12 @@
     }
   ],
   "views": [],
-  "certificate": {
-    "kind": "none"
-  },
+  "reads": [],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "row": {
     "path": "TIERS.md",
     "quote": "MEASURED. CONVERGENT FINDING, credited after the read: the procedure applied to circuits arrives at adaptive multi-backend dispatch"

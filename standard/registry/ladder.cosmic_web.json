@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "ladder.cosmic_web",
   "name": "the cosmic web",
   "plain": "Computed live: structure grows in an expanding universe, about a billion years of its time to each second of yours. The engine makes a random field of small pushes on a grid of 32,768 particles (a Gaussian field with the power spectrum of cold dark matter on these scales, falling as k to the power -1.5), and moves each particle by the Zel'dovich approximation, the first-order solution of gravity: where its flow meets others it piles into sheets, threads and knots, and a particle's brightness is the density its flow gives it. The universe grows by the Friedmann equation (the frame's own: dark energy 0.685, 67.4 km/s per Mpc, the engine's Universe), so that today is 13.8 billion years after the start; the run begins again after about 25 billion. A thread's growth is real, but this is not our universe's web: the random field is drawn from a seed, the cells are true to size (about 100 million light years) only near the middle, and farther out they are enlarged ten and a hundred times so that a web can be seen at all. Only the ring about the Local Group, the Virgo cluster beside it and the edge (4.4e26 m, 46 billion light years, from the standard cosmology) are placed by measurement. The step to a computed rung of the real universe is a wager (TIERS.md section 4).",
@@ -26,8 +26,13 @@
   "views": [
     {
       "id": "picture",
-      "reads": "the rung's marks at the zoom's metres per pixel",
-      "consumers": [
+      "reads": "the rung's marks at the zoom's metres per pixel"
+    }
+  ],
+  "reads": [
+    {
+      "id": "picture/holon_draw",
+      "readers": [
         {
           "id": "holon_draw",
           "kind": "renderer",
@@ -35,14 +40,22 @@
             "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
             "bound": 1,
             "unit": "px"
-          }
+          },
+          "reads": [
+            "picture"
+          ]
         }
-      ]
+      ],
+      "joint": {
+        "is": "single"
+      }
     }
   ],
-  "certificate": {
-    "kind": "none"
-  },
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "draw": {
     "rung": "the cosmic web",
     "marks": [

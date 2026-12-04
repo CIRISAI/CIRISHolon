@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "ladder.earth_moon",
   "name": "the Earth and the Moon",
   "plain": "Computed live: the Moon goes round the Earth and the Earth round the Sun under Newton's gravity, in the engine's eleven-body integration of the solar system (started from the catalogue's mean orbital elements for today, then stepped as you watch, a few days of its time to each second of yours), and the Earth turns at its measured rate (360.9856 degrees a day); day and night lie where the simulated Sun is. The Earth at its mean radius (6371 km), the Moon at its mean radius (1737 km), never drawn under 3 pixels, its night side at three tenths of full light so that it can be found; a ring marks the Earth once it is a speck. No land, cloud or ice is drawn. Closer than 10 km to the pixel the view comes down onto the sea under its middle, ruled with parallels and meridians from ten degrees to one second of arc (31 m).",
@@ -30,8 +30,13 @@
   "views": [
     {
       "id": "picture",
-      "reads": "the rung's marks at the zoom's metres per pixel",
-      "consumers": [
+      "reads": "the rung's marks at the zoom's metres per pixel"
+    }
+  ],
+  "reads": [
+    {
+      "id": "picture/holon_draw",
+      "readers": [
         {
           "id": "holon_draw",
           "kind": "renderer",
@@ -39,14 +44,22 @@
             "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
             "bound": 1,
             "unit": "px"
-          }
+          },
+          "reads": [
+            "picture"
+          ]
         }
-      ]
+      ],
+      "joint": {
+        "is": "single"
+      }
     }
   ],
-  "certificate": {
-    "kind": "none"
-  },
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "draw": {
     "rung": "the Earth and the Moon",
     "marks": [

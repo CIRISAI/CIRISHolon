@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "tiers.chemistry",
   "name": "atom to chemistry",
   "plain": "Atoms and the force law between them, derived and not fitted: exact cores, and charges, walls, contacts and charge transfer.",
@@ -28,9 +28,12 @@
     }
   ],
   "views": [],
-  "certificate": {
-    "kind": "none"
-  },
+  "reads": [],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "row": {
     "path": "TIERS.md",
     "quote": "MEASURED; derived, not fitted; `2.10` mHa RMS"

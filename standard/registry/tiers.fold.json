@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "tiers.fold",
   "name": "the fold below the atom",
   "plain": "The gauge vacuum and the hadron: what is below the atom. Measured on a model in one space and one time dimension only.",
@@ -27,9 +27,12 @@
     }
   ],
   "views": [],
-  "certificate": {
-    "kind": "none"
-  },
+  "reads": [],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "row": {
     "path": "TIERS.md",
     "quote": "MEASURED on 1+1D only; SCHWINGER-3 `M_V/g = 0.553116`"

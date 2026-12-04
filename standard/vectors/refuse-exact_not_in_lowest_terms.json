@@ -1,0 +1,31 @@
+{
+  "expect": ["type_wrong"],
+  "declarations": [
+    {
+      "spec": "ciris/hsl/0",
+      "statement": "cut",
+      "id": "ours",
+      "name": "ours",
+      "plain": "The context these declarations were written in. It fixes nothing a checker can compare.",
+      "kind": "frame",
+      "default": true,
+      "source": [{"path": "standard/vectors/fixture/record.txt"}]
+    },
+    {
+      "spec": "ciris/hsl/0",
+      "id": "v.base",
+      "name": "a vector",
+      "plain": "A declaration made to be checked.",
+      "status": "declared",
+      "standing": "rung",
+      "carrier": {"state": "one number"},
+      "step": {"kind": "static"},
+      "below": [],
+      "source": [{"path": "standard/vectors/fixture/record.txt"}],
+      "views": [{"id": "reading", "reads": "the number"}],
+      "reads": [{"id": "reading/momentum", "readers": [{"id": "momentum", "kind": "law", "stated": {"path": "standard/vectors/fixture/law.txt"}, "budget": {"quantity": "defect", "bound": 0.2, "unit": "relative"}, "reads": ["reading"]}], "joint": {"is": "single"}}],
+      "certificates": [{"kind": "bound", "for": {"read": "reading/momentum", "of": "reader", "reader": "momentum"}, "bound": {"value": {"field": "q_sqrt2", "coefficients": [8, -2], "denominator": 64, "enclosure": ["0.080805", "0.080806"]}, "unit": "relative"}, "basis": "price", "evidence": [{"path": "standard/vectors/fixture/record.txt", "digest": {"alg": "sha-256", "value": "2ef465caa982d323351b90e6d501fb79375cb07fffddaa4326a062fce6f03c97"}}]}],
+      "regime": "the regime it was declared in"
+    }
+  ]
+}

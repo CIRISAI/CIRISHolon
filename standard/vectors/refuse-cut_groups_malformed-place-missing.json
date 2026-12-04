@@ -1,0 +1,16 @@
+{
+  "expect": ["cut_groups_malformed"],
+  "declarations": [
+    {
+      "spec": "ciris/hsl/0",
+      "statement": "cut",
+      "id": "beat.three",
+      "name": "the beat in threes",
+      "plain": "The fifteen places of the beat, taken in groups that are read together.",
+      "kind": "grouping",
+      "cycles": [{"id": "beat", "length": 15, "unit": "step"}],
+      "groups": {"cycle": "beat", "parts": [[1, 2, 3], [4, 5], [7, 8, 9], [10, 11, 12], [13, 14, 15]]},
+      "definition": [{"path": "standard/vectors/fixture/law.txt", "digest": {"alg": "sha-256", "value": "0cd0f09f0d572274d30c613b20ef9a737f984c9f4e347821fe753ee831878063"}}]
+    }
+  ]
+}

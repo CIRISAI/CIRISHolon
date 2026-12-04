@@ -44,7 +44,7 @@ what may not be written.
 | stake | a kill's date only | a statement of its own: frozen digest, branches, `not_scored` or the branch read | 4.5 |
 | reach | not said. A relation was silent on locality | `reach` on a relation: `cone` with a size, `unbounded`, or `not_stated` | 5.4.1 |
 | a reader that acts | not said | `acts` on a reader. A closure claim does not apply to a reader that alters what it is shown | 5.9 |
-| digests | a member named `sha256` | `digest: { alg, value }`. `sha256` is the one registered word | 5.13 |
+| digests | a member named `sha256` | `digest: { alg, value }`. `sha-256` is the one registered word | 5.13 |
 | budget units | eleven | fifteen: `tokens`, `beats`, `half_cells`, `nats` added | 5.5 |
 | status, standing, step, relation, the three answers | | unchanged | 5.1 to 5.4, 6 |
 | reasons | 59 | 88: the 59, and 29 new | 6 |
@@ -578,9 +578,9 @@ alone, in a run's inputs, in a stake and in a cut's definition.
 
 | `alg` | `value` |
 |---|---|
-| `sha256` | 64 lower-case hexadecimal digits |
+| `sha-256` | 64 lower-case hexadecimal digits |
 
-`sha256` is the only registered word. Another word is refused in phase A
+`sha-256` is the only registered word: the name of SHA-256 in the IANA Named Information Hash Algorithm Registry (RFC 6920), so that a later word is one that registry already names. Another word is refused in phase A
 (`digest_alg_unregistered`), with a token of its own so that a party can tell "I do not
 hold this algorithm" from "this word is misspelt".
 
@@ -711,7 +711,7 @@ steps and no others. Every member not named is copied byte for byte.
    `for: { "read": "<view>/<consumer>", "of": "reader", "reader": "<consumer>" }`.
 5. `price.for: { view, consumer }` becomes
    `{ "read": "<view>/<consumer>", "reader": "<consumer>" }`.
-6. Every `"sha256": h` becomes `"digest": { "alg": "sha256", "value": h }`. Every
+6. Every `"sha256": h` becomes `"digest": { "alg": "sha-256", "value": h }`. Every
    `"digest": h` that is a bare string, in evidence by digest alone and in a run's inputs,
    becomes the same object.
 7. `below` is copied. No `reach` is written, so each relation reads `not_stated`.
@@ -823,7 +823,7 @@ After:
     "bound": { "value": 0.18, "unit": "relative" },
     "basis": "realised",
     "evidence": [ { "path": "conformance/water_observatory/RESPONSE1_RESULTS.md",
-                    "digest": { "alg": "sha256", "value": "f2feaecd...dae0" }, "quote": "..." } ]
+                    "digest": { "alg": "sha-256", "value": "f2feaecd...dae0" }, "quote": "..." } ]
   } ],
   "carried_by": "own_next_state",
   "price": {
@@ -831,7 +831,7 @@ After:
     "value": 0.039, "se": 0.0073, "null": [-0.0066, -0.0048],
     "unit": "relative", "reads": "carried",
     "evidence": [ { "path": "conformance/replace1/REPLACE1_RESULTS.md",
-                    "digest": { "alg": "sha256", "value": "1beacfab...f9b6" }, "quote": "..." } ]
+                    "digest": { "alg": "sha-256", "value": "1beacfab...f9b6" }, "quote": "..." } ]
   }
 }
 ```
@@ -902,7 +902,7 @@ expected by a vector stands, so each of the 29 new reasons needs one. To add:
 | `refuse-stake_read_before_freeze` | a read dated the day before `frozen_at` |
 | `refuse-stake_unscored_as_measured` | a `measured` thing's certificate names a `not_scored` stake |
 | `refuse-digest_alg_unregistered` | `alg` is `sha512` |
-| `refuse-digest_value_length` | `type_wrong`: a `sha256` value of 63 digits |
+| `refuse-digest_value_length` | `type_wrong`: a `sha-256` value of 63 digits |
 | `refuse-consumers_under_hsl` | `member_unexpected`: `views[].consumers` under `ciris/hsl/0` |
 | `refuse-multi-read-three-faults` | `order_missing`, `joint_unstated` and `position_unresolved` in one read |
 | `refuse-multi-tier-on-unmeasured-joint` | `joint_not_measured_as_tier` and `certificate_joint_unmeasured` together |

@@ -1,8 +1,8 @@
 # LORENTZ-3C: the one-loop electron on the beat, with light on the beat's band and in its own cell
 
-DRAFT 2, not frozen. Written 2026-12-03 **after** an exploration whose numbers are listed in section 0
-and are not this campaign's reading; revised after its first review (`r-3c`, 13 findings, all taken)
-and before any run under it. Records will be `conformance/unify/lorentz3c_runs/`. `LORENTZ3_STAKE.md`,
+DRAFT 3, not frozen. Written 2026-12-03 **after** an exploration whose numbers are listed in section 0
+and are not this campaign's reading; revised after two reviews (`r-3c`: 13 findings, then 2 blocking and 9 others, all taken) and
+before any run under it. Records will be `conformance/unify/lorentz3c_runs/`. `LORENTZ3_STAKE.md`,
 `LORENTZ1Q_STAKE.md` and `LORENTZ1R_STAKE.md` are used by reference where named. `LORENTZ3B_STAKE.md`
 (held) is superseded: its photon is photon B below and it is not run on its own.
 
@@ -75,18 +75,39 @@ the six axis points `+-(2 pi / 3) e_a` (doubly soft); four off-axis points `a (s
 
 **Regulators, windows, reading, floor.** `k = 5 .. 9` (`mu = 0.00625 .. 0.000390625`), LORENTZ-1Q's.
 `LORENTZ1Q_STAKE.md` section 1's paragraphs "Windows", "The reading and its floor", "Resolution" and
-"The ratio" are used unchanged with the tool `lorentz1q WIN alt:<file>`: `Wa = {k = 5..8}`,
-`Wb = {k = 6..9}`, `x_j(W)` and `L_j(W)` by the exact four-point solves, `K = -9.465`, and
-`N_x = 3 max(|x_j(T) - x_j(10 T)|, |x_j(Wb) - x_j(Wa)|) + |K| max(|L_j(Wb)|, L_res)`, with the two
-settings `T = 1e-5` and `10 T = 1e-4` on the piece (the reading is at `T`), and `L_res = 1e-3`: the
-resolution LORENTZ-1Q found where the curve's higher terms are four times LORENTZ-1P's, taken because
-the cube's seen points fit `a = -0.72`, `b = 0.27` in `a mu + b mu ln mu`, twice LORENTZ-1P's. So `N` is
-`9.5e-3` or more: four per cent of the cube's value. An axis **runs** by LORENTZ-1Q's QR rule
-(`L_j(Wa)`, `L_j(Wb)` of one sign, `|L_j(Wb)| >= 1e-4 + |L_j(Wa) - L_j(Wb)|`, `R_j >= 0.85`) and
-**settles** otherwise, provided `|x_j(Wb) - x_j(Wa)| <= 1e-3`. An arm settles when its three axes do; its
-value is `X = (1/3) sum_j x_j(Wb)` and its `N` the largest `N_x`. The steps `d(k) = x(k) - x(k - 1)` and
-their ratios are reported against `0.5` (a remainder falling as `mu`) and `1` (a logarithm); they are
-not the rule.
+"The ratio" are used with the tool `lorentz1q WIN alt:<file>`: `Wa = {k = 5..8}`, `Wb = {k = 6..9}`,
+`x_j(W)` and `L_j(W)` by the exact four-point solves, `K = -9.465` (the value for this halving window).
+
+*Settings.* The reading is at tolerance `T = 2e-6` on the piece; the second setting is `T2 = 1e-5`.
+`e` is the largest `|x_j(mu_k; T) - x_j(mu_k; T2)|` over the axes and regulators of an arm, measured.
+
+*Noise.* On `Wb` the solve for `x` has absolute row sum `15.0` and the solve for `L` `26.0`. A piece is
+within `T` of its value, `x = A - B_j` within `2 T`, so `x_j(Wb)` carries at most `6e-5` and `L_j(Wb)` at
+most `1.04e-4` if the tolerance is honest; `26 e` is the measured stand-in.
+
+*Runs, settles.* An axis **runs** when `L_j(Wa)` and `L_j(Wb)` have one sign,
+`|L_j(Wb)| >= 1e-4 + |L_j(Wa) - L_j(Wb)| + 26 e` and `R_j >= 0.85` (LORENTZ-1Q's QR with the noise term
+added). It **settles** when it does not run and `|x_j(Wb) - x_j(Wa)| <= 1e-3`. An axis that does neither
+is "not read". An arm settles when its three axes do; one axis not read makes the arm not read.
+
+*Value and floor.* `X = (1/3) sum_j x_j(Wb)`,
+`N_x = 3 max(|x_j(T) - x_j(T2)|, |x_j(Wb) - x_j(Wa)|) + |K| max(|L_j(Wb)|, L_res)`, `N` the largest `N_x`,
+with `L_res = 1e-3`. LORENTZ-1Q's study gives that resolution for curves
+`c_0 + c_1 mu + c_2 mu ln mu + c_3 mu^2 + c_4 mu^2 ln mu + c_5 mu^3` with `|c_4|, |c_5| <= 20`; a reviewer's
+check extends it to `|c_4| <= 35` and finds it fails at `55`. `c_1` and `c_2` are inside the solve's form
+and do not matter. The cube's seen points (`k = 1, 3, 5, 7`, an exact four-term solve) give
+`c_1, c_2, c_3 = -2.26, -0.13, 6.58`, larger than LORENTZ-1P's, so the bound on `c_4` is checked on the
+run: a five-term solve `{1, mu, mu ln mu, mu^2, mu^2 ln mu}` on `k = 5 .. 9` is printed for every axis, and
+if `|c_4| > 35` on an axis the floor is not established and the arm is not read. So `N` is `9.5e-3` or
+more: four per cent of the cube's seen value. The smallest logarithm a single doubly soft point carries
+on an axis, `6.7e-4`, is below `L_res`: "settles" means no logarithm above `1e-3` per `ln mu`.
+
+*Alike.* The three axes of an arm are **alike** when the largest difference of their `x_j(Wb)` is at
+most `2e-4` (twice the `6e-5` noise of each, and a margin for the `mu^2` term below). The floor `N` is
+the uncertainty of the common value, not the bar for alikeness.
+
+The steps `d(k) = x(k) - x(k - 1)` and their ratios are reported against `0.5` (a remainder falling as
+`mu`) and `1` (a logarithm); they are not the rule.
 
 ## 2. Instrument and gates
 
@@ -102,27 +123,36 @@ Rust integrand its referee.
   arm C at `k = 5, 7, 9`: `A` and the three `B_j` to `1e-6`.
 - **CG2b (the three-frame readout).** beat/W, no cut, at `mu = 0.1` and `0.025` (seen): the lane's `A` and
   three `B_j` at `T` against the Rust path (`sig_diff` and `sigma` integrals of `lorentz3.rs` with photon
-  W, its own cubature) to `1e-3`, the Rust path's reach.
+  W, its own cubature) to `1e-3`, the Rust path's reach. It guards the assembly, not `v_j`.
+- **CG1v (the speed).** The `v_j` the lane's driver divides by equals `vs_of(walk_matrix(list, p))`'s
+  component `j` to `1e-14` at every staked `p`, for the beat, the reversed beat and the control list.
 - **CG3 (exact integrals).** `1/d` and `1/d^{3/2}`, `d = sum_a sin^2(l_a - c_a) + m^2`, `m = 0.2 / 2^k`,
   `k = 0, 5, 9`, against an independent CPU quadrature written for the gate, to `1e-8`: centred at `c = 0`
   on the zone, on arm K's cube, on each of the four tetrahedra and on the cell; centred at
   `c = (pi / 3, 0, 0)` on the cube (a half peak on a face); centred at `c = (0.666, 0.666, 0.666)` on the
-  cube and the cell.
-- **CG4 (convergence).** Every piece of the reading agrees between `T` and `10 T` to `2e-5`.
+  cube and the cell; and centred at `c = (pi / 3 +- 0.8 m, 0, 0)` on the cube (the face node moved
+  by the external momentum).
+- **CG4 (convergence).** Every piece of the reading agrees between `T` and `T2` to `1.2e-5`.
 - **CG5 (the cell).** The lane's cell (cube less four tetrahedra) agrees with a brute-force
   nearest-soft-point test in Rust over `2 k_n + 4 pi m`, `|m_a| <= 2`, on `10^6` fixed points of the
   cube, except within `1e-9` of a tie. The four planes and vertices are printed from `node_list`. The
   cell's volume from the tetrahedra is `(2 pi / 3)^3 - (2 / 3)(pi - 3 a / 2)^3`, `0.0330` of the zone.
 - **CG6 (the sphere).** LORENTZ-1R's sphere measurement, `64 x 128`, at `l = 0` under photon W:
-  `|G_delta,j| <= 2e-3` on each axis.
+  `|G_delta,j| <= 2e-3` on each axis; the same at each of the four off-axis soft points (one was measured in
+  the exploration) and at the eight corners with the part outside the zone left out.
 - **CG7 (Ward).** `ward_residual_l` on `beat_list()`, `beat_rev_list()`, `control_list()` `<= 1e-12` at 20
   fixed `(k, q)`.
-- **CG8 (the axes).** On the beat under photon W, arm N: the three `delta_j` agree to `2e-5` at every
-  regulator of the run. The integrand and the zone are invariant under the cyclic permutation of the
-  axes, so a difference is a defect.
+- **CG8 (the axes).** On the beat under photon W, in arm N and in arm K: the three `delta_j(mu_k)`
+  agree to `8e-6 + 1.5 mu_k^2` at every regulator of the run. The cyclic permutation of the axes with a
+  shift of one frame carries `Sigma(p)` into its conjugate by a unitary that depends on `p`, so the axes
+  agree to order `p^2`, not exactly; the seen spreads are `0.6` to `0.8 mu^2` (`3.6e-4` at `k = 3`, `3.1e-5` at
+  `k = 5`). A larger difference is a defect.
+- **CG9 (the photon's soft points).** `w_B(2 k_n) <= 1e-6` at all 36 nodes of each list used, and
+  `w_B > 1e-3` at 1000 fixed points of the cube at distance above `0.05` from `l = 0`.
 - **S1 as a gate (arm N runs at the measured slope).** Arm N is QR on each axis, kind log-like, with
-  `L_j(Wb)` within `1e-3` of `-6.349 / (16 pi^2) = -0.04021` (the bar is `L_res`). Not blind: `k = 5, 7, 9`
-  of arm N are seen. If it is not met the instrument does not reproduce the logarithm it measured
+  `L_j(Wb)` within `1e-3` of `-6.349 / (16 pi^2) = -0.04021` (the bar is `L_res`; from the seen points alone
+  the window gives about `-0.0400`, `R = 1.00`). Not blind in kind: `k = 5, 7, 9` of arm N are seen; `k = 6, 8`
+  are not. If it is not met the instrument does not reproduce the logarithm it measured
   point by point, and there is no reading.
 
 ## 3. Plants
@@ -130,58 +160,64 @@ Rust integrand its referee.
 - **CP1 every copy let back in.** Photon W on the cube `|l_a| <= 0.7 pi`. Must be QR on every axis with
   `L_j(Wb)` within `1e-3` of `-0.04021`.
 - **CP1b one copy let back in (graded, blind).** Photon W on the box `l_0 in [-pi/3, 0.7 pi]`,
-  `|l_1|, |l_2| <= pi / 3`: one axis point inside. By the sphere measurement the logarithm is
-  `L_j = -(0.10568, 1.26572, 1.80322) / (16 pi^2) = -(6.69e-4, 8.015e-3, 1.1419e-2)` on axes 0 and the two
-  others in the cycled order the measurement gives. Must be QR on the two axes with the larger
-  coefficients, each `L_j(Wb)` within `1e-3` of its value. The third axis's `L_0(Wb)` is reported; it is
-  below `L_res` and is not staked.
+  `|l_1|, |l_2| <= pi / 3`: the one doubly soft point inside is `+(2 pi / 3) e_0`, whose own sphere
+  measurement is `G_delta = -(0.10568, 1.26572, 1.80322)` on axes `(0, 1, 2)`. So
+  `L_0, L_1, L_2 = -6.69e-4, -8.015e-3, -1.1419e-2`. Must run on axes 1 and 2 with `L_1(Wb)` and `L_2(Wb)`
+  each within `1e-3` of its value. `L_0(Wb)` is reported; it is below `L_res` and is not staked.
 - **CP2 the frame photon in the cube.** Reported, no stake; if `A` carries a `1 / mu` term it is "not
   read".
-- **CP3 the contact term halved.** Must move arm K's `x_j(Wb)` by more than `N` on every axis.
+- **CP3 the contact term halved.** Must move arm K's `x_j(Wb)` by more than `2e-4` on every axis
+  (the bar for alikeness: the plant is judged against the measurement's noise).
 - **CP4 an axis broken.** `control_list()` with its own photon W on arm K's cube. Its three `x_j(Wb)`
-  must not agree: largest difference above `N`, or an axis runs.
+  must not be alike (largest difference above `2e-4`), or an axis runs.
 - **CP5 the lane.** One sub-step's `alpha` changed by `1e-6` in the lane only. Must fail CG1.
-- **CP6 the size of the cube (blind).** Photon W on the cubes `|l_a| <= 0.30 pi` and `|l_a| <= 0.40 pi`
-  (neither holds a doubly soft point other than `0`; the second holds the face nodes inside). Each must
-  settle. Their `X` are reported against arm K's: this measures how much of the value is the cut's
-  shape.
 
 ## 4. Staked, before the run
 
 - **S2 (arm K settles; an extrapolation of seen points, not blind).** Arm K settles, and
   `X_K` lies in `[0.2188, 0.2378]`: `0.2283`, the seen points' extrapolation, with `N = 9.5e-3`.
+  It cannot fail unless a logarithm appears; it is here as the record of what was expected.
 - **S3 (the cell; blind in its value).** Arm V settles. `X_V - X_K` is reported; no value is predicted.
   That it settles follows from the cell lying inside the cube; the difference is what is unseen.
 - **S4 (reversal; blind).** `beat_rev_list()` with its own photon W on arm K's cube settles and its `X`
   agrees with `X_K` within `N`.
 - **S5 (one field per beat; blind).** Met if photon B on arm K's cube settles on all three axes and its
-  three `x_j(Wb)` differ by more than `N`, or if one or more axes run while another does not. Not met
+  three `x_j(Wb)` are not alike, or if one or more axes run while another does not. Not met
   otherwise.
-- **S6 (the beat against the frame; pre-registered comparison).** `X_K / 3` and `X_V / 3` are compared
-  with `D_C = 0.0764796`. Met for a region if `|X / 3 - D_C| <= N / 3`. The single frame's cut is the
-  whole cell zone and these regions are a twenty-seventh of it, so the two are not the same reading;
-  the comparison is fixed here so that it is not made after the fact.
+- **S6 (the beat against the frame; pre-registered comparison).** `X / 3` is formed for arm K, arm V
+  and S7's two cubes. Met if `D_C = 0.0764796` lies between the smallest and the largest of the four,
+  widened on each side by LORENTZ-1Q's `N = 2.84e-3`. The single frame's cut is the whole cell zone and
+  these regions are about a twenty-seventh of it, so the readings differ in kind; the comparison is
+  fixed here so that it is not made after the fact.
+- **S7 (the size of the cube; blind measurement).** Photon W on the cubes `|l_a| <= 0.30 pi` and
+  `|l_a| <= 0.40 pi` (neither holds a doubly soft point other than `0`; the second has the face nodes
+  inside). Each is read by the rule of section 1 and its `X` reported against `X_K`: how much of the
+  value is the cut's shape. No outcome is staked.
 
 ## 5. Outcomes: exactly one, taken in this order
 
-- **Z1 no reading.** A gate (S1 included) fails, or a plant does not return as stated.
-- **Z3 the cut does not stop the running.** Arm K or arm V does not settle. The sphere measurement is
-  then made at every soft point and node in the region and reported.
-- **Z4 settles, not alike.** Both settle and, in one or both, the three `x_j(Wb)` differ by more than
-  `N`. By CG8's argument this is a defect and is reported as one.
-- **Z2 regulator-free and alike.** Both settle and in each the three `x_j(Wb)` agree within `N`. The
-  values are `X_K` and `X_V`, each with its `N`.
+- **Z1 no reading.** A gate (S1 included) fails, a plant does not return as stated, or arm K or arm V
+  is not read.
+- **Z3 the cut does not stop the running.** An axis of arm K or of arm V runs. The sphere measurement
+  is then made at every soft point and node in the region and reported.
+- **Z4 settles, not alike.** Both settle and, in one or both, the three axes are not alike. By CG8's
+  argument this is a defect and is reported as one.
+- **Z2 regulator-free and alike.** Both settle and in each the three axes are alike. The values are
+  `X_K` and `X_V`, each with its `N`.
 
-S2 (its interval), S3's difference, S4, S5, S6 and CP6's values are reported met or not met and do not
+S2 (its interval), S3's difference, S4, S5, S6 and S7's values are reported met or not met and do not
 change the outcome.
 
 ## 6. What it decides, and what it does not
 
 Z2 says that on the beat, with photon W held to a region that excludes its doubly soft copies, the
-interacting electron's speed against light's is free of the regulator and the same in the three
-directions, with a value that is stated per region: `X_K`, `X_V`, and CP6's two cubes. The value is not
-one number until a rule fixes the region; this campaign measures how far it moves with the region and
-does not supply the rule. It is a Feynman-gauge value. It does not say the value is zero; the
-exploration says it is not. Cancelling it by one setting of the walk is a further campaign and a
-put-in, to be stated as such. It does not decide that photon W is the world's photon: arm F's finding
-stands for a photon on the frame clock. Partners, the non-abelian part and the read are not included.
+interacting electron's speed shift against light's has no logarithm above `1e-3` per `ln mu` down to
+`mu = 3.9e-4`, with a value known to about four per cent and stated per region: `X_K`, `X_V`, and S7's
+two cubes. That the three directions agree in the limit is a symmetry of the beat and of photon W, and
+is checked, not discovered. The value is not one number until a rule fixes the region; this campaign
+measures how far it moves with the region and does not supply the rule. It is a Feynman-gauge value.
+It does not say the value is zero; the exploration says it is not. Cancelling it by one setting of the
+walk is a further campaign and a put-in, to be stated as such. Photon W was chosen after the
+exploration, of the three photons tried (frame clock: no reading; one field per beat: axes unequal;
+W): the campaign tests W's consequences and does not derive W. Partners, the non-abelian part and the
+read are not included.

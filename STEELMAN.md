@@ -1,8 +1,10 @@
 # The steelman
 
-Written fresh on 2026-12-02 from the engine's newest results. It is the whole case at full
+Written fresh on 2026-12-03 from the engine's newest results. It is the whole case at full
 strength, in three layers ordered by how firmly each stands, and each layer says what would end
-it. Records are in `conformance/`; every number here is from a run staked before it was made.
+it. Records are in `conformance/`; every number here is from a run staked before it was made or
+from an exact derivation checked against one. The steelman of 2026-12-02 is in
+`archive/2026-12-03/STEELMAN.md`.
 
 ## The claim
 
@@ -57,6 +59,25 @@ Each is an identity of the walk or a finite search, rerun by one example.
 - **The speed limit.** Nothing on the walk is ever more than one cell per frame from where it
   started, along any direction, and the limit is reached. Stated as a state machine and
   model-checked with its planted break caught (`formal/tla/Frame.tla`).
+- **The beat's nodes, exactly.** The beat's walk matrix is `+1` or `-1` at exactly 36 momenta, in closed
+  form: the 8 corners of `{0, pi}^3`, the 8 points `(+-pi/2)^3`, 12 more on the axes at multiples of `pi/3`
+  (on an axis the beat is a turn by three times the momentum), and 8 off the axes at an angle `theta` with
+  `sin theta = cos^2 theta = 1/phi`, the golden ratio. Its symmetry is the tetrahedron's 24; the single
+  frame has 8 nodes and the cube's 48 (`conformance/unify/lorentz3c_runs/geometry/NODES.md`).
+- **Where an interacting electron's speed can run.** At one loop the electron's speed against light's
+  can grow as the logarithm of the regulator only where the photon is soft and the walk matrix is `+1`:
+  the origin and six points on the axes. Each of the six carries
+  `(4 sqrt 3 - 9)(9 ln 3 - 4) / 8 = -1.5247157` and its companions `-(0.1056761, 1.2657300, 1.8032305)` in
+  units of `1 / (16 pi^2)`, derived, and measured as `-1.52471` and `-(0.10568, 1.26572, 1.80322)`. The `ln 3`
+  is the electron's cone three times as wide as the photon's. At the origin the two cones are one cone
+  and the logarithm is exactly zero (`geometry/RESIDUE1.md`, `RESIDUE2.md`).
+- **Light's first band.** The photon's phase rises from zero to the top of its band on one surface, the
+  fold, and the region inside it is fixed by the photon alone: on the beat a rounded body of volume
+  `4.959683`, a fiftieth of the zone, holding the origin and none of the six points; on the single frame
+  the whole zone (`geometry/REGION.md`).
+- **The three directions, with interactions.** Moving the beat's last frame to the front changes the
+  electron's self-energy by a term whose three turned copies cancel point by point, so on any region
+  the turn of the axes leaves alone the three directions have one speed shift (`geometry/RESIDUE3.md`).
 - **The join as arithmetic.** `N n* = sqrt(3/8 pi) (M_Pl/v)^4 / h`, and the unification scale against
   the partner threshold as a table.
 
@@ -87,18 +108,32 @@ three forces meet, the lightest neutrino at `1.63` to `2.81` meV, and the three 
 `62.1` meV. The record's energy is its heat: `E = T S` exactly for the final horizon, and the dark
 energy share today is `0.6849`.
 
+**Light lives in its first band, and there the walk prices its own speed of light.** With light in its
+first band the interacting electron and light differ in speed by one number, the band price,
+`X_F = 0.02051` for each unit of the coupling (`kappa = -0.810`): the same along the three directions to
+`6e-9`, with no regulator in it, computed from the beat alone with nothing fitted
+(`conformance/unify/LORENTZ3C_ROUTE_R.md`). One setting of that size gives the electron and light one
+speed. The walk fixes the setting's size; what is chosen is the point at which it is read, and how the
+price moves with that point is known in closed form: the origin's share is `2/3 + ln[a^2 / (b^2 + (3 p)^2)]`
+in units of `1 / (16 pi^2)` for a reading at energies `a`, `b` and momentum `p` in units of the regulator. On the single frame the same electron alone is priced at `kappa = -3.063`, nearly four
+times as much, and the frame with its partners at `-6.56`.
+
 **Holding costs.** What a thing is depends on when it is read, and a reading that is not the
 walk's own is kept only by paying for it each beat.
 
 ## What would end the frame, each a run or a measurement
 
-- **The interacting electron's speed.** The limit itself is in Layer 2. On the single frame an interacting electron is slower than light by
-  `1.99e-2` at one loop (`kappa = -6.56`). The beat of three frames makes the three directions
-  alike, which does not by itself restore the speed, and it has 36 nodes at five speeds. The read
-  model's turn is zero at one of them only, the node with one speed in all three directions; the
-  other 35 lose flavour coherence with a half-life of `142` beats (`NODES_READ1_RESULTS.md`). If
-  the turning law is not the walk's own, or the loop on this beat still slows the electron, the
-  grid is not the world's.
+- **The interacting electron's speed.** The limit itself is in Layer 2, and so is the proof that the
+  band price is one number. Three runs can end it. The staked regulator ladder on the second instrument
+  must read `0.02051` on the first band (`LORENTZ3C_AMEND3.md`, S11). The partners' loop on the beat must
+  also come to one number, alike in the three directions; on the single frame the partners doubled the
+  price. And one setting must still be enough at two loops. The setting is stated openly: without it the
+  electron would trail light by `2.5e-3` at the record's coupling, which measurement excludes by many
+  orders, so it must hold to that precision. If any of the three runs gives a price that grows with
+  the regulator or differs by direction, the grid is not the world's. The read model's turn is zero at
+  one node of the 36, the node with one speed in all three directions; the other 35 lose flavour
+  coherence with a half-life of `142` beats (`NODES_READ1_RESULTS.md`), and the turning law must be the
+  walk's own.
 - **A fractional charge in the open.** A free particle of one colour, or a charge off a third
   while space is measured alike in its directions, ends the reading of charge and colour.
 - **The neutrino.** The two neutral words are one moment of the walk, so the neutrino is its own

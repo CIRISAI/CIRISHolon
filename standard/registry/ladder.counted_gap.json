@@ -2,11 +2,11 @@
   "spec": "ciris/holon-decl/0",
   "id": "ladder.counted_gap",
   "name": "the counted gap",
-  "plain": "Computed live, drawn as a diagram: nothing on this record is worked out between one cell and the first rung that is (the one-space-dimension chain, at about 1e-18 m), so this rung only counts. The lines are the grid of cells counted in powers of ten: a line every ten, hundred, thousand cells across and every ten, hundred, thousand frames up, numbered from cell zero and frame zero, each lattice drawn while its squares are wide enough to see. The point of light at the centre is the walk of the rung below, still running: its light cone, one cell per frame, seen from further and further away. The counts of cells and of frames across the view are the engine's (holon-closure, frame::cells and frame::frames). Nothing is drawn of the vacuum between that the record does not have. Where the first horizon's scene lands it will take part of this stretch.",
+  "plain": "Computed live and drawn in 3D: nothing on this record is worked out between one cell and the first rung that is (the one-space-dimension chain, at about 1e-18 m), so this rung only counts. The thread of light is the walk of the rung below, still running (its cloud, its braid and its reach, one cell per frame in every direction), seen from further and further away until it is a point. The faint rings and the dots at their corners are ten, a hundred, a thousand cells out and so ten, a hundred, a thousand frames of light, each drawn while it is wide enough to see. The counts of cells and of frames across the view are the engine's (holon-closure, frame::cells and frame::frames). Nothing is drawn of the vacuum between that the record does not have. Where the first horizon's scene lands it will take part of this stretch.",
   "status": "simulated",
   "standing": "rung",
   "carrier": {
-    "state": "the grid of cells counted in powers of ten (a line every ten, hundred, thousand cells across and frames up, numbered from cell zero and frame zero), the light cone of the walk of one cell, one frame, still running, seen as a point, and a count of cells and frames",
+    "state": "the same walk seen from far off as a point, the three threads of the beat running on from it, and a count of cells and frames in powers of ten",
     "unit_log10_m": -27
   },
   "step": {
@@ -46,12 +46,14 @@
   "draw": {
     "rung": "the counted gap",
     "marks": [
-      "disc",
-      "line"
+      "box",
+      "line",
+      "rod",
+      "sphere"
     ],
     "span_z": [
       -34.5,
-      -18.75
+      -19.5
     ],
     "join_below": "fade",
     "join_above": "cut",

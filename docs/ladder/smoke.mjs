@@ -77,6 +77,8 @@ for (let i = 0; i < w.hl_story_len(); i++) told.push(w.hl_story_scene(i));
 const view = (z, yaw = 0.8, pitch = 0.42) => { captured = []; w.hl_text_stale(); return w.hl_view(z, yaw, pitch, W, H, 1, 0); };
 const readouts = () => { const r = []; for (let k = 0; k < w.hl_readouts(); k++) r.push({ value: w.hl_readout_value(k), fn: str(w.hl_readout_text(k, 2)), exact: str(w.hl_readout_text(k, 3)), words: str(w.hl_readout_text(k, 4)), label: str(w.hl_readout_text(k, 0)) }); return r; };
 const sentences = () => { const s = []; for (let k = 0; k < w.hl_sentences(); k++) s.push(str(w.hl_sentence(k))); return s; };
+// the words the scenes anchor to their own geometry (Scene::overlay), as the engine reports them for the last view
+const pictureLabels = () => { const r = []; for (let k = 0; k < w.hl_picture_labels(); k++) r.push(str(w.hl_picture_label(k))); return r; };
 const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
 
 // ---- 2. the range -----------------------------------------------------------------------
@@ -112,13 +114,15 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
     w.hl_overlay(0, 0);
     view(z, yaw, pitch);
     // the horizon names its own rings and its timeline ON the picture; nothing else is drawn in words
-    const own = n === 11 ? ["the edge we can see", "the biggest it will ever get", "now", "now · 13.8 billion years", "start", "far ahead"] : n === 12 ? ["the edge we can see", "measured in the sky", "worked out by the engine", "less than 2×", "now", "now · 13.8 billion years", "start", "far ahead"] : [];
+    const horizon = n === 11 ? ["the edge we can see", "the biggest it will ever get", "now", "now · 13.8 billion years", "start", "far ahead"] : n === 12 ? ["the edge we can see", "measured in the sky", "worked out by the engine", "less than 2×", "now", "now · 13.8 billion years", "start", "far ahead"] : [];
+    let own = horizon.concat(pictureLabels());
     check(`scene ${n} on rails: the engine draws no caption, chip, fine print or control over the scene`, captured.every((x) => own.includes(x)), JSON.stringify(captured.filter((x) => !own.includes(x)).slice(0, 3)));
     if (n >= 11) check(`scene ${n}: its rings and its timeline are named on the picture, with NOW`, ["the edge we can see", n === 11 ? "the biggest it will ever get" : "measured in the sky", "now · 13.8 billion years", "start", "far ahead"].concat(n === 12 ? ["worked out by the engine", "less than 2×"] : []).every((x) => captured.includes(x)), JSON.stringify(captured));
     check(`scene ${n} on rails: nothing on the canvas can be picked`, [[100, 700], [500, 400], [950, 700], [950, 300]].every(([x, y]) => w.hl_pick(x, y) === 0));
     // exploring freely: the navigation control and nothing else
     w.hl_overlay(0, 1);
     view(z, yaw, pitch);
+    own = horizon.concat(pictureLabels());
     check(`scene ${n} exploring freely: the only text drawn is the navigation control's and the picture's own labels`, captured.length > 0 && captured.every((x) => navWords(x) || own.includes(x)), JSON.stringify(captured.filter((s) => !navWords(s) && !own.includes(s)).slice(0, 3)));
     // the sentences, as beats
     const count = w.hl_story_sentences(i), ss = [];
@@ -169,7 +173,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
 }
 
 // ---- 3 and 4. the engine's own caption (a host's): every scene told, its sentences, its counts
-check("the story tells scenes 1, 2, 9, 10, 11 and 12", JSON.stringify(told) === "[1,2,9,10,11,12]", JSON.stringify(told));
+check("the story tells scenes 1, 2, 6, 9, 10, 11 and 12", JSON.stringify(told) === "[1,2,6,9,10,11,12]", JSON.stringify(told));
 for (let i = 0; i < told.length; i++) {
   const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
   view(z, yaw, pitch);

@@ -1,6 +1,8 @@
 # LORENTZ-3C, amendment 2: a fourth arm, the photon's first band
 
-2026-12-03, before any integral of the run. Arms K, V and N, their gates, plants, stakes and outcome
+2026-12-03, before any integral of the run; revised once after review (`r-3c`, `REPORT4`: proceed after
+three edits, all taken: CP6 became the gate CG3g with two real plants, S10's bar, which gates end which
+reading). Arms K, V and N, their gates, plants, stakes and outcome
 are unchanged. This adds arm F with its own stake and its own outcome.
 
 ## 1. Why
@@ -32,15 +34,24 @@ read, the value `X_F`, its floor `N` and alikeness are section 1's of the stake,
 coordinates (the fold's radius by root-finding on each ray): the volume, and `1/d` and `1/d^{3/2}` centred
 at `0` and at `(pi / 3, 0, 0)`, `k = 0, 5, 7, 9`, to `1e-8`. CG8 applies to arm F with its bar. CG4 applies.
 
-**Plant.** CP6: the weight reversed (`1` where `s < 0`, inside the cube). `X` of arm K must equal `X_F` plus
-this piece's `X` at each regulator to `1e-5` (the pieces add); no claim is made on the reversed piece.
+CG3g (the pieces add): with the weight reversed (`1` where `s < 0`, inside the cube), each piece of arm K
+equals arm F's plus the reversed one's at each regulator to `1.2e-5` (six pieces' tolerances). It checks
+the assembly; it cannot see a misplaced fold, since both pieces share the cut.
+
+**Plants.** CP6: the fold displaced to `s = 0.02` (the volume moves by about `0.19`). Must fail CG3f.
+CP7: the fold taken from the wrong list (`control_list()`'s `s`). Must fail CG3f.
+
+**Which gates end which reading.** CG3f, CG3g, CG4 and CG8 on arm F, CP6 and CP7 decide F1 only. The
+stake's shared gates (CG1, CG1v, CG2, CG2b, CG5 to CG7, CG9, S1) decide both Z1 and F1.
 
 ## 3. Staked
 
-- **S8 (the first band settles; blind).** Arm F settles on all three axes.
+- **S8 (the first band settles; expected from the geometry).** Arm F settles on all three axes. `F` lies
+  inside arm K's cube and holds no soft point but `l = 0`; only the value is unseen.
 - **S9 (alike; blind).** Its three `x_j(Wb)` are alike.
-- **S10 (the value; blind, no prediction).** `X_F` is reported with `N`, and beside it `X_F / 3` against the
-  single frame's `D_C = 0.0764796 +- 2.84e-3`. Whether they agree is reported as met or not met. Nothing
+- **S10 (the value; blind, no prediction; a record like S6).** `X_F` is reported with its `N_F`, and beside
+  it `X_F / 3` against the single frame's `D_C = 0.0764796`. They agree if they differ by at most
+  `N_F / 3 + 2.84e-3`; reported as met or not met. Nothing
   about `X_F` has been seen: no integral of the beat over the first band has been made at any regulator.
 
 **Outcome of arm F, exactly one, in this order.** F1 no reading (a gate of the stake or CG3f fails, CP6

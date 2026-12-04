@@ -21,6 +21,8 @@ pub struct CutInfo {
     pub subs: Vec<(usize, f64)>,
     /// `F` of the base carrier at places `0 ..= 3m` (kind R's W4a reads this, differenced; `w_o` is made from it)
     pub fb: Vec<f64>,
+    /// RULING 2: the Richardson disagreement of the base carrier's thirds
+    pub frem: f64,
     /// the survey of every rotation of the base list, six reads (a place `p` is the start of the product `list[p..] list[..p]`)
     pub ft: hr::FreeTable,
 }
@@ -29,10 +31,10 @@ pub fn cut_info(cut: Cut, f: &Faults, threads: usize) -> CutInfo {
     let base = beat_cut_list_plant(cut, 0, Kind::C, &f.cut);
     let a = aq(&base.list);
     let subs = hr::subs_from_matrix_list(&a);
-    let fb = cut_f(cut, f, threads);
+    let (fb, frem) = cut_fr(cut, f, threads);
     let reads: Vec<[f64; 3]> = hr::census_reads().into_iter().map(|(_, n)| n).collect();
     let ft = hr::survey_rotations(&a, 32, &reads, threads);
-    CutInfo { cut, m: cut.m(), base, aq: a, subs, fb, ft }
+    CutInfo { cut, m: cut.m(), base, aq: a, subs, fb, frem, ft }
 }
 
 /// `w_o = 3 (F(o+1) - F(o))`, `o = 0 .. m-1`, from the cut's own base carrier (plant 13: without the 3).
@@ -43,7 +45,7 @@ pub fn weights_from_f(fb: &[f64], m: usize, raw: bool) -> Vec<f64> {
 /// W4a: `(F at the first word place + m, + 2m)` measured from the reading's first word place, and whether the stake's bars hold.
 /// Kind C: the world's own carrier `f`, places `m` and `2m` from its place 0. Kind R: the base carrier `f`, differenced at `o + m j` from `o`
 /// (plant 24: not differenced).
-pub fn w4a(kind: Kind, f: &[f64], m: usize, o: usize, abs_from_base_zero: bool) -> (f64, f64, bool) {
+pub fn w4a(kind: Kind, f: &[f64], m: usize, o: usize, abs_from_base_zero: bool, bar: f64) -> (f64, f64, bool) {
     let n3 = 3 * m;
     let (a, b) = match kind {
         Kind::C => (f[m], f[2 * m]),
@@ -55,7 +57,7 @@ pub fn w4a(kind: Kind, f: &[f64], m: usize, o: usize, abs_from_base_zero: bool) 
             }
         }
     };
-    let ok = (a - 1.0 / 3.0).abs() <= 5e-6 && (b - 2.0 / 3.0).abs() <= 5e-6 && f[0].abs() <= 1e-12 && (f[n3] - 1.0).abs() <= 1e-12;
+    let ok = (a - 1.0 / 3.0).abs() <= bar && (b - 2.0 / 3.0).abs() <= bar && f[0].abs() <= 1e-12 && (f[n3] - 1.0).abs() <= 1e-12;
     (a, b, ok)
 }
 
@@ -184,12 +186,12 @@ pub fn world_record(ci: &CutInfo, w: World, f: &Faults, threads: usize) -> Strin
     let w2 = e1ok && gfs < 1e-13 && frame_count(&cl.list) == 3 && (formula::make_ctx(&name, None, false, None).j - 3.0).abs() < 1e-12;
     // W4a
     let own: Vec<f64>;
-    let fref: &[f64] = match w.kind {
+    let (fref, frem): (&[f64], f64) = match w.kind {
         Kind::C => {
             if w.o == 0 {
-                &ci.fb
+                (&ci.fb, ci.frem)
             } else {
-                let mut v = carrier_f(&hr::subs_from_matrix_list(&aq(&cl.list)), threads);
+                let (mut v, r) = carrier_f_rem(&hr::subs_from_matrix_list(&aq(&cl.list)), threads);
                 if f.thirds_linear {
                     let n = v.len() - 1;
                     for p in 0..=n {
@@ -197,12 +199,13 @@ pub fn world_record(ci: &CutInfo, w: World, f: &Faults, threads: usize) -> Strin
                     }
                 }
                 own = v;
-                &own
+                (&own, r)
             }
         }
-        Kind::R => &ci.fb,
+        Kind::R => (&ci.fb, ci.frem),
     };
-    let (fa, fb2, w4a_ok) = w4a(w.kind, fref, m, w.o, f.rel_from_base_zero);
+    let w4bar = thirds_bar(frem);
+    let (fa, fb2, w4a_ok) = w4a(w.kind, fref, m, w.o, f.rel_from_base_zero, w4bar);
     let q: Vec<f64> = vec![0.0 - 0.0, 1.0 / 3.0 - fa, 2.0 / 3.0 - fb2];
     // W4b
     let pl = w4b_places(w.o, m, f.w4b_base_words);
@@ -227,7 +230,7 @@ pub fn world_record(ci: &CutInfo, w: World, f: &Faults, threads: usize) -> Strin
     s += &format!("W name={} kind={} cut={:02x} m={} o={} x={}", name, w.kind.letter(), w.cut.0, m, w.o, fl(w.x()));
     s += &format!(" w1a={} w1a_du={} w1a_ds={} w1a_screw={} w1a_ward={} w1a_shift={}", w1.ok as u8, fl(w1.du), fl(w1.ds), fl(w1.screw), fl(w1.ward), w1.shift as u8);
     s += &format!(" w2={} e1_d1={} e1_d3={} e1_core={} gf_same={}", w2 as u8, fv(&d1), fv(&d3), fv(&core), fl(gfs));
-    s += &format!(" w4a={} w4a_a={} w4a_b={} f={} q={}", w4a_ok as u8, fl(fa), fl(fb2), fv(fref), fv(&q));
+    s += &format!(" w4a={} w4a_a={} w4a_b={} w4a_rem={} w4a_bar={} f={} q={}", w4a_ok as u8, fl(fa), fl(fb2), fl(frem), fl(w4bar), fv(fref), fv(&q));
     s += &format!(" w4b={} w4b_union={} w4b_counts={}", w4b_ok as u8, ud.len(), uv(&cd));
     for (ri, (rn, _)) in hr::census_reads().iter().enumerate() {
         s += &format!(" fr_{}={}", rn, uv(&cnt[ri]));
@@ -254,7 +257,7 @@ pub fn cut_record(ci: &CutInfo, f: &Faults) -> String {
     let m = ci.m;
     let w = weights_from_f(&ci.fb, m, f.w_raw);
     let sumw = w.iter().sum::<f64>();
-    let thirds = (0..=2 * m).map(|p| (ci.fb[p + m] - ci.fb[p] - 1.0 / 3.0).abs()).fold(0.0, f64::max);
+    let thirds = thirds_read(&ci.fb, m);
     let (vmin, vsoft, npt) = formula::gv_check(&ci.base.list);
     let zeros = (0..3).map(|a| {
         let mut l = [0.0; 3];
@@ -262,8 +265,8 @@ pub fn cut_record(ci: &CutInfo, f: &Faults) -> String {
         s_of(&ci.base.list, [0.5 * l[0], 0.5 * l[1], 0.5 * l[2]]).abs()
     }).fold(0.0, f64::max);
     format!(
-        "K cut={:02x} m={} k1={} k1s={} k2={} sumw={} thirds={} vmin={} vsoft={} npt={} gf_same={} zeros={} w={} fb={} cone={}",
-        ci.cut.0, m, fl(k1), fl(k1s), fl(k2), fl(sumw), fl(thirds), fl(vmin), fl(vsoft), npt, fl(gf_same(&ci.base.list)), fl(zeros), fv(&w), fv(&ci.fb), ci.ft.cone
+        "K cut={:02x} m={} k1={} k1s={} k2={} sumw={} thirds={} rem={} bar={} vmin={} vsoft={} npt={} gf_same={} zeros={} w={} fb={} cone={}",
+        ci.cut.0, m, fl(k1), fl(k1s), fl(k2), fl((sumw - 1.0).abs()), fl(thirds), fl(ci.frem), fl(thirds_bar(ci.frem)), fl(vmin), fl(vsoft), npt, fl(gf_same(&ci.base.list)), fl(zeros), fv(&w), fv(&ci.fb), ci.ft.cone
     )
 }
 
@@ -460,22 +463,28 @@ pub fn run(args: &[String]) {
     println!("stage 0 record: {} worlds (all present: {}); W1a {}, W2 {}, W4a {}, W4b {}, W5 {}, B {}", w.len(), all_present, n("w1a"), n("w2"), n("w4a"), n("w4b"), n("w5"), n("b"));
 }
 
-/// `F(p)`, `p = 0 .. 3m`, of a cut's base carrier. Cached per cut in `carrier_f_<hex>.txt` when the constructor has no fault; the plant `thirds_linear`
-/// (8) replaces it by `p / 3m` (after the load, so the cache stays clean).
-pub fn cut_f(cut: Cut, f: &Faults, threads: usize) -> Vec<f64> {
+/// `F(p)`, `p = 0 .. 3m`, of a cut's base carrier, and its `rem` (RULING 2 R1). Cached per cut in `carrier_f_<hex>.txt` when the constructor has no fault
+/// (a cache without `rem` is recomputed); the plant `thirds_linear` (8) replaces `F` by `p / 3m` after the load, so the cache stays clean.
+pub fn cut_fr(cut: Cut, f: &Faults, threads: usize) -> (Vec<f64>, f64) {
     let clean = format!("{:?}", f.cut) == format!("{:?}", CutPlants::default());
     let path = out_dir().join(format!("carrier_f_{:02x}.txt", cut.0));
     let mut v: Vec<f64> = Vec::new();
+    let mut rem = f64::NAN;
     if clean {
         if let Some(r) = read_recs(&path).into_iter().next() {
-            v = r.vf("f");
+            if r.m.contains_key("rem") {
+                v = r.vf("f");
+                rem = r.f("rem");
+            }
         }
     }
     if v.is_empty() {
         let base = beat_cut_list_plant(cut, 0, Kind::C, &f.cut);
-        v = carrier_f(&hr::subs_from_matrix_list(&aq(&base.list)), threads);
+        let (fv_, r) = carrier_f_rem(&hr::subs_from_matrix_list(&aq(&base.list)), threads);
+        v = fv_;
+        rem = r;
         if clean {
-            std::fs::write(&path, format!("F cut={:02x} m={} f={}\n", cut.0, cut.m(), fv(&v))).unwrap();
+            std::fs::write(&path, format!("F cut={:02x} m={} rem={} f={}\n", cut.0, cut.m(), fl(rem), fv(&v))).unwrap();
         }
     }
     if f.thirds_linear {
@@ -484,5 +493,14 @@ pub fn cut_f(cut: Cut, f: &Faults, threads: usize) -> Vec<f64> {
             v[p] = p as f64 / n as f64;
         }
     }
-    v
+    (v, rem)
+}
+
+pub fn cut_f(cut: Cut, f: &Faults, threads: usize) -> Vec<f64> {
+    cut_fr(cut, f, threads).0
+}
+
+/// The largest `|F(p+m) - F(p) - 1/3|` over `p = 0 ..= 2m`.
+pub fn thirds_read(fb: &[f64], m: usize) -> f64 {
+    (0..=2 * m).map(|p| (fb[p + m] - fb[p] - 1.0 / 3.0).abs()).fold(0.0, f64::max)
 }

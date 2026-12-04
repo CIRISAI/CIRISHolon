@@ -38,6 +38,7 @@ fn main() {
     let args: Vec<String> = std::env::args().collect();
     match args.get(1).map(|s| s.as_str()) {
         Some("count") => count(),
+        Some("diag-e1") => gates::diag_e1(),
         Some("gates") => gates::run(&args[2..]),
         Some("stage0") => stage0::run(&args[2..]),
         Some("stage1") => stage1::run(&args[2..]),

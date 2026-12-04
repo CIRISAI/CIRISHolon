@@ -64,5 +64,11 @@ repository as it stood before the first sweep.
 |---|---|---|
 | `STEELMAN.md` | the steelman answering the thirteen public questions, before the outside reader of question 12 was named | `STEELMAN.md` |
 
+## 2026-12-04g
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `PRIOR_ART.md` | the prior-art record through the search of 2 December, before the section of 4 December on the mirror walk, the time boundary and the cone | `PRIOR_ART.md` |
+
 Run records are not here. They stay in `conformance/`, each with its stake, its output and its
 result as written on the day.

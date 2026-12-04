@@ -325,6 +325,12 @@ The sources are opened in
   `conformance/sources/SOURCES1.md`). Deliverable: the number at which the frame counts as ruled out, written down
   before the next release.
 
+### Held
+
+- **109. The residue against capability.** As sensing and analysis improve, what they should resolve is compared
+  with what they do resolve, under assumptions fixed beforehand. Held: a stake is drafted and reviewed once, and is
+  not frozen. Deliverable when taken up: the frozen stake. Records so far: none.
+
 ## Closed, with their records
 
 | N | Title | Record |

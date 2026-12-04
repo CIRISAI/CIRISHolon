@@ -15,7 +15,7 @@
   },
   "below": [
     {
-      "id": "ladder.counted_gap",
+      "id": "ladder.three_phase_beat",
       "relation": "theory_change"
     }
   ],
@@ -48,7 +48,7 @@
       "rod"
     ],
     "span_z": [
-      -18.75,
+      -18,
       -17.6
     ],
     "join_below": "cut",

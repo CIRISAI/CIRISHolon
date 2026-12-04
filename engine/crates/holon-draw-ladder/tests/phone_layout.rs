@@ -78,7 +78,7 @@ fn signature(tiles: &[Tile]) -> Vec<[u32; 8]> {
 #[test]
 fn the_grid_scene_is_never_periodic_static() {
     // a fraction of a frame apart, and a whole number of frames apart, the marks differ: the
-    // lattice glides between frames and its tenth lines carry the count across frames
+    // cloud, reach and braid glide between engine frames, and the engine's frames carry the count across them
     let z = story::scene(1).home.0;
     let mut g = Grid::new();
     let mut seen: Vec<Vec<[u32; 8]>> = Vec::new();

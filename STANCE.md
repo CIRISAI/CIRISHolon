@@ -88,6 +88,7 @@ graph.
 | `Z_4^R` forbids the proton operator; no 4D texture keeps it | 0 of 1,726 | `unify/RCHARGES1_RESULTS.md` |
 | one boundary in place of the triplet | 3,649 of 3,851 survivors | `unify/TRIPLET_C1_RESULTS.md` |
 | the photon speed is unrenormalised on the split walk; the partners slow the electron | `κ_γ = 0`; `κ = −6.5584` | `unify/LORENTZ1_RESULTS.md`, `LORENTZ2_RESULTS.md` |
+| on the beat, light in its first band: the electron's speed against light's is one number on three axes, free of the regulator (the band price) | `X_F = 0.02051`; `κ = −0.810`; axes equal to `6e-9` | `unify/LORENTZ3C_ROUTE_R.md` |
 | the washout crossing staked blind | `K = 55.25` and `55.24` | `baryo/overshoot1/TWO_SECTOR_WALK.md` |
 | the two orders of the walk differ by `c / n` | 12 of 12 cells, worst error `5.3e-5` | `baryo/overshoot1/CONST_TAU_WALK.md` |
 | FRAME-JOIN-1: the walk joins matter excess to dark energy | horizon ratio `1.929`; neutrino `2.24` meV | `omega/FRAME_JOIN1_RESULTS.md` |
@@ -193,7 +194,8 @@ an interpretation, not measured; **STAKED, UNREAD** is a prediction with its tes
     order of read and evolve differs by `c / n` (12 of 12 cells, worst error `5.3e-5`). Measured
     in `omega/FRAME_JOIN1_RESULTS.md`: horizon ratio `1.929`, normal ordering `61.36` meV under
     `64.2` meV. Records: `baryo/overshoot1/CONST_TAU_WALK.md`, `TWO_SECTOR_WALK.md`. Owed: the
-    cell's size, Lorentz covariance with interactions (`κ = −6.5584`), gravity's strength, the
+    cell's size, Lorentz covariance with interactions (the band price's ladder, the partners on the beat,
+    two loops), gravity's strength, the
     gauge groups (`OBJECT.md`, "The frame").
 
 ## The convergent-findings ledger

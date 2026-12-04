@@ -20,6 +20,11 @@ number, the same along the three axes, with no regulator in it:
 `1 / (24 pi^2) = 0.0042217`, the volume of `F` `4.959683181`. One setting of `-0.02051` times the coupling
 cancels it. The setting and the readout point are put in; the region is not.
 
+Rounded: `0.0204696` and `0.0205132`. In the record's units (`LORENTZ3_STAKE.md`: `kappa = 4 pi^2 (c_e - c_gamma) / e^2`,
+`c_e - c_gamma = kappa alpha / pi`, a positive shift a slower electron): `kappa = -4 pi^2 X_F = -0.810`, and
+`c_e - c_gamma = -2.45e-3` at `alpha = 1/105` before the setting. The single frame's electron alone is
+`kappa = -3.063` (`LORENTZ1_RESULTS.md`), and with its partners `-6.5584` (`LORENTZ2_RESULTS.md`).
+
 ## Why it is one number
 
 - **Where a logarithm can come from.** The beat's 36 nodes are solved exactly (`geometry/NODES.md`). A
@@ -65,7 +70,8 @@ The same rule, the stake's own definitions of `A` and `B_j`, on `F`:
 | `0.025` | `0.00710591` | `0.00698529` | `0.00697457` |
 | `0.0125` | `0.01250153` | `0.01246734` | `0.01246342` |
 
-A fit `X + a mu ln(1 / mu) + c mu` gives `X = 0.02049` from the first three and `0.02094` from the last three,
+A fit `X + a mu ln(1 / mu) + c mu` gives `X = 0.02049` from the first three and `0.02094` from the last three
+(`0.0205` to `0.0209`),
 with `a = -0.16`. Amendment 3's S12 wrote the coefficient as `+0.60`; it stands as staked and is read on
 the lane's ladder.
 

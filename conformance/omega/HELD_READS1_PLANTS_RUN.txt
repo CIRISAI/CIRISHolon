@@ -1,0 +1,44 @@
+== i
+=== plant (i) at lattice 32: run on its own, the null-read gate disabled where the plant edits a free set
+PLANT (i): G1 MOVED -> convicted
+== ii
+=== plant (ii) at lattice 32: run on its own, the null-read gate disabled where the plant edits a free set
+PLANT (ii): D1 MOVED -> convicted
+PLANT (ii): D2 MOVED -> convicted
+== iii
+=== plant (iii) at lattice 32: run on its own, the null-read gate disabled where the plant edits a free set
+PLANT (iii): D2 MOVED -> convicted
+== iv
+=== plant (iv) at lattice 32: run on its own, the null-read gate disabled where the plant edits a free set
+PLANT (iv): D4 (positive control) MOVED -> convicted
+== v
+PLANT (v): C4 MOVED -> convicted
+== vi
+=== plant (vi) at lattice 32: run on its own, the null-read gate disabled where the plant edits a free set
+PLANT (vi): G9 MOVED -> convicted
+== vii
+== viii
+=== plant (viii) at lattice 32: run on its own, the null-read gate disabled where the plant edits a free set
+== ix
+=== plant (ix) at lattice 32: run on its own, the null-read gate disabled where the plant edits a free set
+PLANT (ix): G5 MOVED -> convicted
+== x
+=== plant (x) at lattice 32: run on its own, the null-read gate disabled where the plant edits a free set
+PLANT (x): G6(b) MOVED -> convicted
+== xi
+=== plant (xi) at lattice 32: run on its own, the null-read gate disabled where the plant edits a free set
+PLANT (xi): G10 (ii) MOVED -> convicted
+== xii
+=== plant (xii) at lattice 32: run on its own, the null-read gate disabled where the plant edits a free set
+PLANT (xii): B-structural MOVED -> convicted
+== xiii
+=== plant (xiii) at lattice 32: run on its own, the null-read gate disabled where the plant edits a free set
+PLANT (xiii): B-exclusive (place 7, count 1; baseline unfired) MOVED -> convicted
+== xiv
+PLANT (xiv): B-off-word-only (places 2, 7, counts 5, 5), B-exclusive E = 5, 5 MOVED -> convicted
+PLANT (xiv): B-off-word-only reads false with a word-exclusive count of 1 at place 5 MOVED -> convicted
+== vii (rerun after the plant's own check was fixed)
+  frame labels at 15 modes per axis: period 5: 12, period 15: 24
+PLANT (vii): G4 MOVED -> convicted
+== viii (held_ticks1)
+plant (viii): G8 moved (RED): convicted

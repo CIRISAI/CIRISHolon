@@ -28,5 +28,11 @@ repository as it stood before the first sweep.
 |---|---|---|
 | `STEELMAN.md` | the steelman with the band price as a computed number, before it was read as counts of the beat | `STEELMAN.md` |
 
+## 2026-12-04
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with the band price read as counts of the beat, before the reads between the words and the cuts of the beat were run | `STEELMAN.md` |
+
 Run records are not here. They stay in `conformance/`, each with its stake, its output and its
 result as written on the day.

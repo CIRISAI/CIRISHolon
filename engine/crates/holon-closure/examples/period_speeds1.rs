@@ -1,49 +1,9 @@
 //! PERIOD-SPEEDS-1: the speed of the walk's modes, period by period. Stake `conformance/omega/PERIOD_SPEEDS1_STAKE.md`.
 //! The walk's quaternion, its phase and `period` are MASS-PERIOD-1's (`mass_period1.rs`), copied unchanged.
-type Q = [f64; 4];
+// HELD-READS-1: the walk's quaternion, its phase, `period` and the central-difference speed now live in the library
+// (`holon_closure::held_reads`), moved unchanged, so that HELD-READS-1's P7 recomputes the speeds by this very code path.
+use holon_closure::held_reads::{group_velocity, period, phase};
 const PI: f64 = std::f64::consts::PI;
-
-fn mul(a: Q, b: Q) -> Q {
-    let (v1, v2) = ([a[1], a[2], a[3]], [b[1], b[2], b[3]]);
-    let dot = v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2];
-    let cr = [v1[1] * v2[2] - v1[2] * v2[1], v1[2] * v2[0] - v1[0] * v2[2], v1[0] * v2[1] - v1[1] * v2[0]];
-    [a[0] * b[0] - dot, a[0] * v2[0] + b[0] * v1[0] + cr[0], a[0] * v2[1] + b[0] * v1[1] + cr[1], a[0] * v2[2] + b[0] * v1[2] + cr[2]]
-}
-
-fn rot(a: usize, th: f64) -> Q {
-    let mut q = [th.cos(), 0.0, 0.0, 0.0];
-    q[a + 1] = th.sin();
-    q
-}
-
-fn frame(o: [usize; 3], k: [f64; 3]) -> Q {
-    let (a, b, c) = (rot(o[0], k[o[0]] / 2.0), rot(o[1], k[o[1]] / 2.0), rot(o[2], k[o[2]]));
-    mul(a, mul(b, mul(c, mul(b, a))))
-}
-
-fn beat(p: bool, k: [f64; 3]) -> Q {
-    if !p {
-        return frame([0, 1, 2], k);
-    }
-    mul(frame([2, 0, 1], k), mul(frame([1, 2, 0], k), frame([0, 1, 2], k)))
-}
-
-fn period(om: f64, tol: f64) -> usize {
-    for n in 1..=128usize {
-        let x = n as f64 * om;
-        if ((x.cos() - 1.0).powi(2) + x.sin().powi(2)).sqrt() < tol {
-            return n;
-        }
-    }
-    0
-}
-
-/// `(|v|, omega)` of the walk's quaternion at `k`.
-fn phase(p: bool, k: [f64; 3]) -> (f64, f64) {
-    let u = beat(p, k);
-    let vn = (u[1] * u[1] + u[2] * u[2] + u[3] * u[3]).sqrt();
-    (vn, vn.atan2(u[0]))
-}
 
 #[derive(Clone)]
 struct Row {
@@ -76,13 +36,7 @@ fn survey(name: &str, p: bool, l: usize, div: f64, print: bool) -> (Vec<(usize, 
                     r.n = n;
                     continue;
                 }
-                let mut v = [0.0f64; 3];
-                for a in 0..3 {
-                    let (mut kp, mut km) = (k, k);
-                    kp[a] += h;
-                    km[a] -= h;
-                    v[a] = (phase(p, kp).1 - phase(p, km).1) / (2.0 * h) / div;
-                }
+                let v = group_velocity(p, k, h, div);
                 let s = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
                 for a in 0..3 {
                     r.lo[a] = r.lo[a].min(v[a].abs());

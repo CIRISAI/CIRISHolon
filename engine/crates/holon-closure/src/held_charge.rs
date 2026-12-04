@@ -514,6 +514,79 @@ pub fn p_modes_plant(ks: &[[f64; 3]], places: &[f64], t_n: usize, d: Drive, n: [
     par_map(ks, threads, |k| p_one_mode(*k, places, &sched, d, n, plant))
 }
 
+/// READ-1 (stake section 12): `p_modes` with the read's strength `s(t, mode, place)` multiplying `h_t` (`t` the beat index, `mode` the index in `ks`,
+/// `place` the read's place). With `s = 1` the result is `p_modes`, bit for bit (G-R4a): `exp(-h * 1.0)` is `exp(-h)`.
+pub fn p_modes_strength(ks: &[[f64; 3]], places: &[f64], t_n: usize, d: Drive, n: [f64; 3], threads: usize, s: &(dyn Fn(usize, usize, f64) -> f64 + Sync)) -> Vec<Vec<f64>> {
+    p_modes_read(ks, places, t_n, d, n, threads, s, None, 0)
+}
+
+/// The strength [`p_modes_read`] applies to the read of beat `t`, mode `mi`, at `place` (READ-1 quirks 9 and 19 live here, so that the place-law
+/// routine of G-PLACE measures what the carrier would use).
+pub fn strength_seen(s: &(dyn Fn(usize, usize, f64) -> f64 + Sync), t: usize, mi: usize, place: f64, quirk: u16) -> f64 {
+    let parg = if quirk == 19 { 0.0 } else { place };
+    let mut sv = s(t, mi, parg);
+    if quirk == 9 {
+        sv *= 1.0000001;
+    }
+    sv
+}
+
+/// [`p_modes_strength`] with an optional rotation `rho(t, mode, place)` (radians, about the read axis `n`) added to each read, and `quirk`: the
+/// READ-1 plants that live in this function (8: the read's `e` is the Cayley form `(1 - h/2)/(1 + h/2)`; 9: `s` multiplied by `1.0000001`;
+/// 19: the place argument of `s` and `rho` is always 0). `rho = None` skips the rotation entirely, so the default path is `p_modes`' own.
+pub fn p_modes_read(
+    ks: &[[f64; 3]],
+    places: &[f64],
+    t_n: usize,
+    d: Drive,
+    n: [f64; 3],
+    threads: usize,
+    s: &(dyn Fn(usize, usize, f64) -> f64 + Sync),
+    rho: Option<&(dyn Fn(usize, usize, f64) -> f64 + Sync)>,
+    quirk: u16,
+) -> Vec<Vec<f64>> {
+    let sched = dial_sched(t_n, d);
+    let idx: Vec<usize> = (0..ks.len()).collect();
+    par_map(&idx, threads, |&mi| {
+        let k = ks[mi];
+        let g = gvec(k);
+        let mut f = vec![n; places.len()];
+        for (t, &(delta, h, boost)) in sched.iter().enumerate() {
+            let mut pre = [0.0f64; 16];
+            let mut th = [0.0f64; 15];
+            for sb in 0..15 {
+                th[sb] = delta * g[sb] * if d.axes[SUBS[sb].0] { boost } else { 1.0 };
+                pre[sb + 1] = pre[sb] + th[sb];
+            }
+            for (pi, pl0) in places.iter().enumerate() {
+                let parg = if quirk == 19 { 0.0 } else { *pl0 };
+                let sv = strength_seen(s, t, mi, *pl0, quirk);
+                let e = if quirk == 8 { (1.0 - 0.5 * (h * sv)) / (1.0 + 0.5 * (h * sv)) } else { (-(h * sv)).exp() };
+                let pl = *pl0;
+                let before = if pl >= 15.0 {
+                    pre[15]
+                } else {
+                    let i = pl.floor() as usize;
+                    pre[i] + (pl - i as f64) * th[i]
+                };
+                let after = pre[15] - before;
+                let (s1, c1) = before.sin_cos();
+                rotate_z(&mut f[pi], c1, s1);
+                read_vec(&mut f[pi], &n, e);
+                if let Some(r) = rho {
+                    let rv = r(t, mi, parg);
+                    if rv != 0.0 {
+                        rotate_about(&mut f[pi], n, rv);
+                    }
+                }
+                let (s2, c2) = after.sin_cos();
+                rotate_z(&mut f[pi], c2, s2);
+            }
+        }
+        (0..places.len()).map(|pi| f[pi][0] * n[0] + f[pi][1] * n[1] + f[pi][2] * n[2]).collect::<Vec<f64>>()
+    })
+}
+
 /// `P_k` at integer `j` by the step-by-step loop (stake: for a list of momenta; the reference of G-REF).
 pub fn p_sequential_modes(ks: &[[f64; 3]], j: usize, t_n: usize, d: Drive, n: [f64; 3], threads: usize) -> Vec<f64> {
     let sched = dial_sched(t_n, d);

@@ -100,3 +100,7 @@ pub mod walk3;
 pub mod held_reads;
 pub mod held_charge;
 pub mod drift;
+pub mod read;
+
+#[cfg(test)]
+mod read_tests;

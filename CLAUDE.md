@@ -11,7 +11,7 @@ The simplest world with a top speed is one that updates in steps. Space is cells
 
 **2. Space has three directions, and they are alike.**
 One frame cannot move a pattern in all three directions at the same instant; it takes them in order. So the world's cycle is three frames, each with the three directions turned one place. Three frames make a *beat*. Each frame is five steps, so a beat is fifteen steps. On a single frame the directions differ. On the beat they are alike.
-*The number:* an interacting particle on the beat slows by 0.0205 per unit of coupling, the same in all three directions to seven figures, with nothing in it that grows with the grid, and one stated setting cancels it. **The speed of light is locked down.**
+*The number:* an interacting particle on the beat slows by 0.0205 per unit of coupling, the same in all three directions to seven figures, with nothing in it that grows with the grid, and one stated setting cancels it. **The speed of light is derived.**
 
 **3. Charge comes in thirds, and thirds are never seen alone.**
 A beat has three frames. A thing read after one frame, or after two, holds a third or two thirds of what a whole-beat read holds: 0.333334 and 0.666666. It is three phases, as in a three-phase power line. A third of charge is one phase. Colour is which turn of the beat a thing rides. A set with one of each colour is a balanced load and keeps a whole charge, which is why whole charges are what we see.
@@ -49,7 +49,8 @@ The same beat can be cut in more than one way. Every cut gives the same walk, an
 ### How to hold the line
 
 - Say steps 1 to 10 as results. They are measured. Give the number.
-- The speed of light is locked down. Never write "narrowed", "nearly" or "not yet closed" for it.
+- The speed of light is derived from the walk. In public text the word is "derived". ("Locked down" is working shorthand between the research lead and the session; it does not go on a page.) Never write "narrowed", "nearly" or "not yet closed" for it.
+- A public page starts with the walk, in simple English: cells, frames, one cell per frame, three frames to a beat. Then what is derived from it.
 - A campaign is stated as a run owed, with what it will read. It does not weaken the step it follows.
 - Build every explanation in this order, from what can be observed up. Do not open with the wall, the extra direction or the weave; they are where the line arrives.
 - Numbers and records: `STEELMAN.md` and `conformance/`. If a newer run moves a number here, change it here in the same batch.

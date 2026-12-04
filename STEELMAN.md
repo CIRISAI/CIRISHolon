@@ -3,8 +3,8 @@
 Written fresh on 2026-12-04 from the engine's newest results. It is the whole case at full
 strength, in three layers ordered by how firmly each stands, and each layer says what would end
 it. Records are in `conformance/`; every number here is from a run staked before it was made or
-from an exact derivation checked against one. The steelman before the charge between the words was
-derived and the speed of light was stated as locked is in `archive/2026-12-04b/STEELMAN.md`.
+from an exact derivation checked against one. The steelman before it answered the thirteen public
+questions one by one is in `archive/2026-12-04c/STEELMAN.md`.
 
 ## The claim
 
@@ -126,7 +126,7 @@ frame; that, and nothing else, left more matter than antimatter. No phase in the
 is used.
 
 **The same count sets dark energy.** Closed on itself, with the measured horizon taken out of the
-inputs and the lightest neutrino fed back until it stops moving, the walk gives a final horizon
+inputs and the lightest neutrino fed back until it stops moving, the walk at a cell of one Planck length gives a final horizon
 `1.8899` times the measured one at tan beta of `48.9`, `1.4512` at `50` and `0.6367` at `55`. The measured
 horizon lies inside that range. It puts the origin of matter at `1.08e16` to `1.86e16` GeV, where the
 three forces meet, the lightest neutrino at `1.63` to `2.81` meV, and the three masses at `60.6` to
@@ -215,6 +215,36 @@ walk's own is kept only by paying for it each beat.
   closed loop.
 - **One spectrum.** The partners that give the right bottom mass must also meet the gravitino
   bound, the Higgs mass and the heavy-Higgs searches.
+
+## The thirteen public questions, where each stands
+
+The announcement of 2 December 2026 listed thirteen open questions. Each is answered here from the
+newest record. A question that is still open is a campaign, named with what it must show.
+
+| | question | where it stands | what is owed |
+|---|---|---|---|
+| 1 | The speed of light | On the beat, with light in its first band, the interacting electron's slowing is one number, `0.0205138`, alike in the three directions, with no regulator in it, and one setting cancels it. The partners add `0.0103790`, also alike (`LORENTZ3C_ROUTE_R.md`, `LORENTZ3D_PROGRESS.md`). On the single frame the slowing was `kappa = -3.063` and not alike. | The setting derived, not put in; one setting holding at two loops; the second instrument's ladder; which cut of the beat is ours (`0.0205` for five sub-steps, `0.0187` for six). |
+| 2 | Dark energy | `w = -1`. The record's organised portion is 4 to 12 orders too small to make the surveys' hint (`TIERS.md`, "Two portions"). | The number at which the frame counts as ruled out, written before the next survey release. |
+| 3 | The proton | In four dimensions the proton lives `6.6e26` years, `1.4e5` short of the bound, and no four-dimensional layout keeps the one symmetry that forbids the decay (0 of 1,726). A boundary at the horizon removes the triplet: 3,649 of 3,851 spectra solve and the proton is stable at tree level on the horizon wall (`TRIPLET_C1_RESULTS.md`). | The boundary route beyond tree level. |
+| 4 | The first heat | The origin of matter sits at `3.91` times the reheating bound for a cell of one Planck length and `1.34` times at the measured width of `3.53` (`CELL_WIDTH1_RESULTS.md`). | Heavy states made from a late start with no thermal start assumed (campaigns 74, 80). |
+| 5 | The horizon's inputs | Closed. With the measured horizon out of the inputs the loop gives `1.8899`, `1.4512` and `0.6367` of the measured horizon at tan beta `48.9`, `50`, `55` (`FRAME_CHECKS1_RESULTS.md`). | See 9. |
+| 6 | The horizon as a test | With the tau coupling and the dilution each drawn within 15 %, the factor-of-two band holds in `0.5085` of 100,000 draws; the median is `1.975` (`JOIN_UNCERT1_RUN.txt`). | Measured widths for the two inputs in place of the 15 %. |
+| 7 | How matter was made | The model's arithmetic agrees with the standard Boltzmann treatment to a ratio of `0.83` to `0.90` (`BARYO_REPRO0_RESULTS.md`). | The full kinetic comparison (campaign 57). |
+| 8 | One set of values | Not yet one table. | The joint scan with the Higgs mass, heavy-Higgs and rare-B limits, relic density and gravitino bound (campaigns 59, 73). |
+| 9 | The size of a cell | Measured: `3.25` to `3.71` Planck lengths, central `3.53` (`CELL1_RESULTS.md`). The horizon range of question 5 is for a width of one. At `3.53` the predicted horizon is `0.2262` of the measured one; a width near two fits it. | Which length is the cell: one statement that fits the horizon, the temperature and the measurement together. |
+| 10 | Where the inputs came from | Inputs and limits opened at their primary sources (`sources/SOURCES1.md`, `SOURCES2.md`). | Reruns on the newest neutrino fit and tau mass (campaign 64); two factors still from memory. |
+| 11 | Neutrino masses | The sum is `60.6` to `62.1` meV. Of three published bounds one, `59.2` meV, is below it and two are above. | The bound recomputed with the frame's own perturbations (campaign 58). |
+| 12 | No outside check | One outside reader rebuilt the code on their own machines and confirmed the proofs (1,257 declarations), the kernel's gates (32 of 32) and the engine's tests (306). | A physics result reproduced by someone outside. |
+| 13 | Particle colliders | Of 3,851 spectra, 3,440 pass the coloured-partner cut and 2,263 have a neutral lightest partner; the window is `833` to `2,764` GeV (`ONE_CONTENT1_RESULTS.md`). | Heavy-Higgs searches, the 1,588 spectra with a charged lightest partner, the Higgs mass, relic density. |
+
+The announcement also said the rule that puts each particle in its place was not derived. The
+charge of a word is exact, and between the words the charge is derived
+(`HELD_CHARGE1_RESULTS.md`). The rule that puts each particle at its word is campaigns 82, 90 and 107.
+
+New since the announcement: which cut of the beat is ours and how many readings one braid holds
+(`WORLDS_CENSUS1_STAKE.md`); why the size of a pattern's answer to a drive is not set by its total
+turn alone (`HELD_CHARGE1_RESULTS.md`); what a one-direction drive does to speeds and whether a local
+process can make one (`DRIFT1_STAKE.md`).
 
 ## What no layer says
 

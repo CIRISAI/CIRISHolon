@@ -40,5 +40,11 @@ repository as it stood before the first sweep.
 |---|---|---|
 | `STEELMAN.md` | the steelman with the reads between the words and the cuts of the beat, before the charge between the words was derived and the speed of light was stated as locked | `STEELMAN.md` |
 
+## 2026-12-04c
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with the charge between the words and the speed of light locked at one loop, before it answered the thirteen public questions one by one | `STEELMAN.md` |
+
 Run records are not here. They stay in `conformance/`, each with its stake, its output and its
 result as written on the day.

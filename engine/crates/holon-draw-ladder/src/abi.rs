@@ -259,6 +259,25 @@ pub extern "C" fn hl_view_world(z: f64, yaw: f64, pitch: f64, width: f64, height
     })
 }
 
+/// The SPEC_A1 camera block (0x180 bytes, `engine/kernel/SPEC_A1.md` section 1) for pass 0 of the last [`hl_view_world`] call, written to
+/// `out_ptr` with `enable = 1`, `cull = 0`, `eps_px` the Rust scene's own (1.0) and the tile table of the pass's world batches. The same
+/// function writes the referee's block (`acu::pass_block`). Returns the number of bytes written, 0 if there is no pass 0 (or `out_ptr` is null).
+#[no_mangle]
+pub extern "C" fn hl_acucam(out_ptr: *mut u8) -> u32 {
+    if out_ptr.is_null() {
+        return 0;
+    }
+    with(0, |s| match s.passes.first() {
+        Some(p) => {
+            let b = crate::acu::pass_block(&p.camera, &p.frame.batches, 0);
+            // SAFETY: the host passed an address in this module's memory with room for 0x180 bytes.
+            unsafe { std::ptr::copy_nonoverlapping(b.as_ptr(), out_ptr, b.len()) };
+            b.len() as u32
+        }
+        None => 0,
+    })
+}
+
 /// `Frame::digest` of pass `p`'s frame: FNV-1a 64 over each batch's tile id, kind, count and bytes, in order (DRAW_ABI R5). Panics on a pass that does not exist, as the
 /// `hl_batch_*` readers do.
 #[no_mangle]

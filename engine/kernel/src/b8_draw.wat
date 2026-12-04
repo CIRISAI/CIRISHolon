@@ -328,7 +328,8 @@
   (i32.const 1))
 
 ;; 1 iff n records at src may not be copied by draw_test_two_tiles: n < 0 (signed); or, for n > 0, in 64 bits
-;; with src UNSIGNED: src + 52n > 0x2260000 (past memory), or src < 0x2250800 and src + 52n > 0x1F10000
+;; with src UNSIGNED: src + 52n > 0x2260000 (the end of the ABI's pages; since SPEC_A1 the memory ends at
+;; 0x25B0000, and a source in A1's region is still refused, which is also what A1 needs), or src < 0x2250800 and src + 52n > 0x1F10000
 ;; (the half-open source range meets [DRAWBUF, DRAWTAB + 0x800)). An n = 0 source is always accepted.
 (func $draw_srcbad (param $src i32) (param $n i32) (result i32)
   (local $e i64)

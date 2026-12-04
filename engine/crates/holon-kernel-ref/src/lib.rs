@@ -8,6 +8,8 @@
 // the compiled comparison (holon-kernel-cmp, K8) needs S0 only.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod atom4;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod acuity;
 pub mod coarse;
 // D1 (kernel/SPEC_D1.md) drives the ladder's real scene 1 object (`holon-draw-ladder`), so it is not built for wasm32 (nothing there needs it).
 #[cfg(not(target_arch = "wasm32"))]

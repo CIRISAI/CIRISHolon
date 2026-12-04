@@ -70,15 +70,15 @@ fn nonfinite(src: &[u8]) -> u64 {
 }
 
 /// One call of a script, after its build.
-struct Call<'a> {
-    label: &'a str,
-    n: usize,
-    coarse: bool,
-    src: &'a [u8],
-    built: &'a Built,
+pub struct Call<'a> {
+    pub label: &'a str,
+    pub n: usize,
+    pub coarse: bool,
+    pub src: &'a [u8],
+    pub built: &'a Built,
 }
 
-trait Sink {
+pub trait Sink {
     fn begin(&mut self, name: &str, tier: &str, tile: u64);
     fn call(&mut self, c: &Call);
     fn end(&mut self);
@@ -389,7 +389,7 @@ fn s4_scripts(r: &mut Runner) {
     r.finish();
 }
 
-fn run_scripts(sink: &mut dyn Sink) {
+pub fn run_scripts(sink: &mut dyn Sink) {
     // a Mirror and a Sim are large: the caller runs this on a thread with a big stack
     let mut r = Runner::new(sink);
     s0_script(&mut r);

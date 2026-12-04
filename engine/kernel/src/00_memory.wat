@@ -98,6 +98,18 @@
 (global $DRAWBUF i32 (i32.const 0x1F10000))
 (global $DRAWTAB i32 (i32.const 0x2250000))
 
+;; SPEC_A1 section 1: the A1 region (acuity post-pass), 53 pages above the ABI: ACUBUF 65536 records of 52 bytes
+;; (0x340000 bytes, 0x2260000 .. 0x25A0000), the camera block (0x180), the certificate (0x50), the level tables
+;; (0x120, a data segment of the generated fragment ba_table_acu.wat), ACUTAB 256 rows of 24 bytes (0x1800).
+;; The region ends at 0x25B0000 = 603 pages. ACUSCR is A1's own scratch (not in the SPEC table; see
+;; A1_WAT_NOTES.md): dest[4] i32 @+0x00, cnt[4] i32 @+0x10, N_k f64 x 6 @+0x40.
+(global $ACUBUF  i32 (i32.const 0x2260000))
+(global $ACUCAM  i32 (i32.const 0x25A0000))
+(global $ACUCERT i32 (i32.const 0x25A0200))
+(global $ACUTHR  i32 (i32.const 0x25A0400))
+(global $ACUSCR  i32 (i32.const 0x25A0600))
+(global $ACUTAB  i32 (i32.const 0x25A1000))
+
 ;; SPEC_D1 section 1: the D1 tier (everything the page draws for ladder scene 1). Memory ends at 900 pages,
 ;; 0x3840000; D1 is 297 pages above A1's 0x25B0000. Header $D1HEAD fields (byte offsets): t 0x00 i64,
 ;; cycle 0x08 i32, cur 0x0C i32, built 0x10 i32, started 0x14 i32, owed 0x18 f64, rate 0x20 f64, idle 0x28 f64,

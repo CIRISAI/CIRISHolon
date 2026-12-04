@@ -12,6 +12,7 @@ use holon_draw::ladder::{host_weight, rung_camera, visible, Band, Rung, Status, 
 use holon_draw::{Acuity, Camera, Frame, Scene as DrawScene, Tile, PARAM_DIM};
 
 pub mod abi;
+pub mod acu;
 pub mod nav;
 pub mod scenes;
 pub mod story;

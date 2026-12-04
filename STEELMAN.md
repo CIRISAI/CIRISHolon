@@ -147,7 +147,8 @@ times as much, and the frame with its partners at `-6.56`.
 regulator in the shift, the same in all three directions, and cancelled by one stated setting. The
 band price meets each clause, and it has converged: `0.0204696`, `0.0205132` and `0.0205138` at the
 second, third and fourth resolutions. The partners' loop on the beat also comes to one number,
-`0.0103789` at the second resolution, alike in the three directions to `1e-12`. The lock is the
+`0.0103789` at the second resolution, alike in the three directions to `1e-12`; its staked reading
+is the fourth resolution (`conformance/unify/LORENTZ3D_PROGRESS.md`). The lock is the
 electron's against light's, at one loop, in the frame's own cut.
 
 **The price depends on how the beat is cut, and the three directions stay alike in every cut.**

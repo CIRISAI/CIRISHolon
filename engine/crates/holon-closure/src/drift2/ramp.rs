@@ -1,0 +1,584 @@
+//! Sections 13 to 17: the ramp curve at mode level (exact product of beats, per-beat and per-sub-step drive), the four ramp shapes and their
+//! transforms, the first-order law, the long-wave patterns, the Floquet vertices and the textbook model of a switched uniform medium.
+use super::modes::*;
+use super::plant;
+use crate::drift::*;
+use crate::held_reads::*;
+use std::f64::consts::PI;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Shape {
+    Lin,
+    Sin2,
+    Exp,
+    Erf,
+}
+
+pub const SHAPES: [Shape; 4] = [Shape::Lin, Shape::Sin2, Shape::Exp, Shape::Erf];
+pub const LN9: f64 = 2.197224577336219;
+pub const ERF_K: f64 = 2.563;
+
+impl Shape {
+    pub fn name(self) -> &'static str {
+        match self {
+            Shape::Lin => "LIN",
+            Shape::Sin2 => "SIN2",
+            Shape::Exp => "EXP",
+            Shape::Erf => "ERF",
+        }
+    }
+
+    /// The width parameter: `theta` (EXP), `sigma` (ERF); for LIN and SIN2 the duration `tau`.
+    pub fn scale(self, tau: f64) -> f64 {
+        match self {
+            Shape::Lin | Shape::Sin2 => tau,
+            Shape::Exp => tau / LN9,
+            Shape::Erf => tau / ERF_K,
+        }
+    }
+
+    /// The beats over which the ramp is run: `tau` (LIN, SIN2), `20 theta` (EXP), `16 sigma` (ERF, centred at `8 sigma`).
+    pub fn duration(self, tau: f64) -> f64 {
+        match self {
+            Shape::Lin | Shape::Sin2 => tau,
+            Shape::Exp => 20.0 * self.scale(tau),
+            Shape::Erf => 16.0 * self.scale(tau),
+        }
+    }
+
+    /// `s(t)`, rising from 0 to 1 (plant 23: the LIN `tau` read as a 10-to-90 time, so the full duration is `tau/0.8`).
+    pub fn s(self, t: f64, tau: f64) -> f64 {
+        let tau = if plant(23) && self == Shape::Lin { tau / 0.8 } else { tau };
+        match self {
+            Shape::Lin => (t / tau).clamp(0.0, 1.0),
+            Shape::Sin2 => {
+                if t >= tau {
+                    1.0
+                } else if t <= 0.0 {
+                    0.0
+                } else {
+                    (PI * t / (2.0 * tau)).sin().powi(2)
+                }
+            }
+            Shape::Exp => {
+                if t <= 0.0 {
+                    0.0
+                } else {
+                    1.0 - (-t / self.scale(tau)).exp()
+                }
+            }
+            Shape::Erf => {
+                let s = self.scale(tau);
+                0.5 * (1.0 + erf((t - 8.0 * s) / (std::f64::consts::SQRT_2 * s)))
+            }
+        }
+    }
+
+    /// `s'(t)`.
+    pub fn sp(self, t: f64, tau: f64) -> f64 {
+        let tau = if plant(23) && self == Shape::Lin { tau / 0.8 } else { tau };
+        match self {
+            Shape::Lin => {
+                if t >= 0.0 && t <= tau {
+                    1.0 / tau
+                } else {
+                    0.0
+                }
+            }
+            Shape::Sin2 => {
+                if t >= 0.0 && t <= tau {
+                    PI / (2.0 * tau) * (PI * t / tau).sin()
+                } else {
+                    0.0
+                }
+            }
+            Shape::Exp => {
+                if t < 0.0 {
+                    0.0
+                } else {
+                    let th = self.scale(tau);
+                    (-t / th).exp() / th
+                }
+            }
+            Shape::Erf => {
+                let s = self.scale(tau);
+                (-(t - 8.0 * s).powi(2) / (2.0 * s * s)).exp() / (s * (2.0 * PI).sqrt())
+            }
+        }
+    }
+
+    /// `|s^'(Omega)|`, the closed form (the transform of `s'`).
+    pub fn sprime_abs(self, omega: f64, tau: f64) -> f64 {
+        let tau = if plant(23) && self == Shape::Lin { tau / 0.8 } else { tau };
+        match self {
+            Shape::Lin => sinc(omega * tau / 2.0).abs(),
+            Shape::Sin2 => {
+                let d = 1.0 - (omega * tau / PI).powi(2);
+                if d.abs() < 1e-9 {
+                    PI / 4.0
+                } else {
+                    ((omega * tau / 2.0).cos() / d).abs()
+                }
+            }
+            Shape::Exp => {
+                let th = self.scale(tau);
+                1.0 / (1.0 + (omega * th).powi(2)).sqrt()
+            }
+            Shape::Erf => {
+                let s = self.scale(tau);
+                (-(omega * s).powi(2) / 2.0).exp()
+            }
+        }
+    }
+}
+
+pub fn sinc(x: f64) -> f64 {
+    if x.abs() < 1e-8 {
+        1.0 - x * x / 6.0
+    } else {
+        x.sin() / x
+    }
+}
+
+/// `erf` (Abramowitz and Stegun 7.1.26 is too coarse; this is the series/continued fraction to 1e-15).
+pub fn erf(x: f64) -> f64 {
+    let ax = x.abs();
+    let r = if ax < 3.0 {
+        // Maclaurin series
+        let mut term = ax;
+        let mut sum = ax;
+        let x2 = ax * ax;
+        for n in 1..200 {
+            term *= -x2 / n as f64;
+            let add = term / (2 * n + 1) as f64;
+            sum += add;
+            if add.abs() < 1e-18 {
+                break;
+            }
+        }
+        2.0 / PI.sqrt() * sum
+    } else {
+        // continued fraction for erfc
+        let mut f = 0.0f64;
+        for k in (1..60).rev() {
+            f = (k as f64 / 2.0) / (ax + f);
+        }
+        1.0 - (-(ax * ax)).exp() / PI.sqrt() / (ax + f)
+    };
+    if x < 0.0 {
+        -r
+    } else {
+        r
+    }
+}
+
+/// Gauss-Legendre nodes and weights on `[-1, 1]`, `n` points.
+pub fn gauss_legendre(n: usize) -> Vec<(f64, f64)> {
+    let mut out = Vec::new();
+    for i in 0..n {
+        let mut x = (PI * (i as f64 + 0.75) / (n as f64 + 0.5)).cos();
+        for _ in 0..100 {
+            let (mut p0, mut p1) = (1.0f64, x);
+            for k in 2..=n {
+                let p2 = ((2 * k - 1) as f64 * x * p1 - (k - 1) as f64 * p0) / k as f64;
+                p0 = p1;
+                p1 = p2;
+            }
+            let dp = n as f64 * (x * p1 - p0) / (x * x - 1.0);
+            let dx = p1 / dp;
+            x -= dx;
+            if dx.abs() < 1e-16 {
+                break;
+            }
+        }
+        let (mut p0, mut p1) = (1.0f64, x);
+        for k in 2..=n {
+            let p2 = ((2 * k - 1) as f64 * x * p1 - (k - 1) as f64 * p0) / k as f64;
+            p0 = p1;
+            p1 = p2;
+        }
+        let dp = n as f64 * (x * p1 - p0) / (x * x - 1.0);
+        out.push((x, 2.0 / ((1.0 - x * x) * dp * dp)));
+    }
+    out
+}
+
+/// The Fourier integral `|int s'(t) e^{i Omega t} dt|` by composite Gauss-Legendre on `[0, duration]` (`panels` panels of 12 points).
+pub fn sprime_numeric(shape: Shape, omega: f64, tau: f64, panels: usize) -> f64 {
+    let gl = gauss_legendre(12);
+    let dur = shape.duration(tau);
+    let (mut re, mut im) = (0.0, 0.0);
+    for p in 0..panels {
+        let (a, b) = (dur * p as f64 / panels as f64, dur * (p + 1) as f64 / panels as f64);
+        for &(x, w) in &gl {
+            let t = 0.5 * (a + b) + 0.5 * (b - a) * x;
+            let f = shape.sp(t, tau) * 0.5 * (b - a) * w;
+            re += f * (omega * t).cos();
+            im += f * (omega * t).sin();
+        }
+    }
+    (re * re + im * im).sqrt()
+}
+
+/// The continuum law `rho = |s^'(Omega)|^2`.
+pub fn rho_cont(shape: Shape, omega: f64, tau: f64) -> f64 {
+    shape.sprime_abs(omega, tau).powi(2)
+}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// the exact product
+// ------------------------------------------------------------------------------------------------------------------------------
+
+/// The strengths of the beats of a ramp of rise time `tau` to `eps`: beat `t` carries `eps s(t + 1)` (plant 27: `s(t - 1)`); `tau = 0` is
+/// the sudden step (no beats).
+pub fn schedule(shape: Shape, tau: f64, eps: f64) -> Vec<f64> {
+    if tau <= 0.0 {
+        return Vec::new();
+    }
+    let nb = shape.duration(tau).ceil() as usize;
+    (0..nb)
+        .map(|t| {
+            let ts = if plant(27) { t as f64 - 1.0 } else { t as f64 + 1.0 };
+            eps * shape.s(ts, tau)
+        })
+        .collect()
+}
+
+/// The weight in `u_-(k; eps)` after the beats `lams`, the state starting as the undriven `u_+` (`tau = 0`: the sudden overlap).
+pub fn weight_after(k: [f64; 3], a: usize, eps: f64, lams: &[f64]) -> f64 {
+    let mut psi = eig_plus(beat_driven(k, a, 0.0, Fault::NONE));
+    for &l in lams {
+        let b = mat_of_q(beat_driven(k, a, l, Fault::NONE));
+        psi = m2apply(&b, psi);
+    }
+    let up = eig_plus(beat_driven(k, a, eps, Fault::NONE));
+    cnorm2(vdot(perp(up), psi))
+}
+
+/// `R(tau; eps)` of the shape, per-beat drive.
+pub fn ramp_r(k: [f64; 3], a: usize, shape: Shape, tau: f64, eps: f64) -> f64 {
+    weight_after(k, a, eps, &schedule(shape, tau, eps))
+}
+
+/// The per-sub-step drive (15 per beat): sub-step `s` of beat `t` carries `eps S((t + (s + 1)/15)/ tau)` with the LIN `S`; `tau` in beats (it
+/// may be below one: then every sub-step after the first `tau` beats carries `eps`). The drive extra is the sub-step's own extra rotation.
+pub fn ramp_r_substep(k: [f64; 3], a: usize, eps: f64, tau: f64) -> f64 {
+    let nb = tau.ceil().max(1.0) as usize;
+    let mut psi = eig_plus(beat_driven(k, a, 0.0, Fault::NONE));
+    for t in 0..nb {
+        let mut acc: Q = [1.0, 0.0, 0.0, 0.0];
+        for s in 0..15 {
+            let (ax, z) = SUBS[s];
+            let time = t as f64 + (s as f64 + 1.0) / 15.0;
+            let lam = eps * (time / tau).clamp(0.0, 1.0);
+            let f = if ax == a { 1.0 + lam } else { 1.0 };
+            acc = mul(rot(ax, f * z / 2.0 * k[ax]), acc);
+        }
+        psi = m2apply(&mat_of_q(acc), psi);
+    }
+    let up = eig_plus(beat_driven(k, a, eps, Fault::NONE));
+    cnorm2(vdot(perp(up), psi))
+}
+
+/// `|A| = |k_a <u_-|d_a u_+>|` (the first-order sudden amplitude per unit `eps`).
+pub fn a_abs(k: [f64; 3], a: usize) -> f64 {
+    r_k_lowest(k, a, 1.0).sqrt()
+}
+
+/// The first-order law `F(tau) = sum_t Delta s_t e^{i Omega t}` with `Delta s_t = s(t + 1) - s(t)` over the beats of the ramp; returns `|F|`.
+/// Plant 21: the curve is `|F|` rather than `|F|^2` (applied by the caller through `rho1`).
+pub fn f_abs(shape: Shape, tau: f64, omega_gap: f64) -> f64 {
+    if tau <= 0.0 {
+        return 1.0;
+    }
+    let nb = shape.duration(tau).ceil() as usize;
+    let (mut re, mut im) = (0.0, 0.0);
+    for t in 0..nb {
+        let ds = shape.s(t as f64 + 1.0, tau) - shape.s(t as f64, tau);
+        re += ds * (omega_gap * t as f64).cos();
+        im += ds * (omega_gap * t as f64).sin();
+    }
+    (re * re + im * im).sqrt()
+}
+
+pub fn rho1(shape: Shape, tau: f64, omega_gap: f64) -> f64 {
+    let f = f_abs(shape, tau, omega_gap);
+    if plant(21) {
+        f
+    } else {
+        f * f
+    }
+}
+
+/// The closed form of the per-beat first-order law (LIN, EXP), and plant 22: the continuum law used for the per-beat drive.
+pub fn rho1_closed(shape: Shape, tau: f64, omega_gap: f64) -> Option<f64> {
+    if plant(22) {
+        return Some(rho_cont(shape, omega_gap, tau));
+    }
+    match shape {
+        Shape::Lin => {
+            let n = tau;
+            Some((omega_gap * n / 2.0).sin().powi(2) / (n * n * (omega_gap / 2.0).sin().powi(2)))
+        }
+        Shape::Exp => {
+            let th = shape.scale(tau);
+            let al = (-1.0 / th).exp();
+            Some((1.0 - al).powi(2) / (1.0 - 2.0 * al * omega_gap.cos() + al * al))
+        }
+        _ => None,
+    }
+}
+
+/// `omega` (undriven, `[0, pi]`) of the beat at `k` and the gap `Omega = 2 omega`.
+pub fn gap_of(k: [f64; 3]) -> f64 {
+    2.0 * omega_of(beat(true, k))
+}
+
+/// `M2`: the bound on the second-order Dyson term per unit `eps^2`, read as `max_{lambda in {-eps, 0, eps}} ||d^2_lambda P(lambda)||_F +
+/// max ||d_lambda P||_F^2` (central differences with step `1e-3`, `P` the driven beat matrix).
+pub fn m2_bound(k: [f64; 3], a: usize, eps: f64) -> f64 {
+    let h = 1e-3;
+    let p = |l: f64| mat_of_q(beat_driven(k, a, l, Fault::NONE));
+    let fro = |m: &M2| -> f64 { (0..2).map(|i| (0..2).map(|j| cnorm2(m[i][j])).sum::<f64>()).sum::<f64>().sqrt() };
+    let mut d1 = 0.0f64;
+    let mut d2 = 0.0f64;
+    for &l in &[-eps, 0.0, eps] {
+        let (pp, pm, p0) = (p(l + h), p(l - h), p(l));
+        let mut a1 = M2_ZERO;
+        let mut a2 = M2_ZERO;
+        for i in 0..2 {
+            for j in 0..2 {
+                a1[i][j] = ((pp[i][j].0 - pm[i][j].0) / (2.0 * h), (pp[i][j].1 - pm[i][j].1) / (2.0 * h));
+                a2[i][j] = ((pp[i][j].0 - 2.0 * p0[i][j].0 + pm[i][j].0) / (h * h), (pp[i][j].1 - 2.0 * p0[i][j].1 + pm[i][j].1) / (h * h));
+            }
+        }
+        d1 = d1.max(fro(&a1));
+        d2 = d2.max(fro(&a2));
+    }
+    d2 + d1 * d1
+}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// Floquet vertices (A12)
+// ------------------------------------------------------------------------------------------------------------------------------
+
+/// The vertex weights `y_s = Y_s/Y_tot` of the 15 sub-steps (zero off the drive axis), `Y_s = <u_-| W_s^+ (-i theta_s sigma_a) W_s |u_+>`, with
+/// `sum_s y_s = 1`, and `a_m = sum_s y_s e^{i (Omega + 2 pi m) tau_s}/sum_s y_s e^{i Omega tau_s}`, `tau_s = (s + 1)/15` (reading in the notes).
+pub fn floquet_harmonics(k: [f64; 3], a: usize, ms: &[i32]) -> Vec<(i32, C)> {
+    let q0 = beat(true, k);
+    let up = eig_plus(q0);
+    let um = perp(up);
+    let om = omega_of(q0);
+    let gap = 2.0 * om;
+    let (mut pp, mut pm) = (up, um);
+    let mut ys = [(0.0, 0.0); 15];
+    for s in 0..15 {
+        let (ax, z) = SUBS[s];
+        let m = rot_mat(ax, z / 2.0 * k[ax]);
+        pp = m2apply(&m, pp);
+        pm = m2apply(&m, pm);
+        if ax == a {
+            let th = z / 2.0 * k[a];
+            let w = m2apply(&sig(a), pp);
+            let w = [cmul((0.0, -th), w[0]), cmul((0.0, -th), w[1])];
+            ys[s] = vdot(pm, w);
+        }
+    }
+    let tot = ys.iter().fold((0.0, 0.0), |s, y| cadd(s, *y));
+    let mut y = [(0.0, 0.0); 15];
+    for s in 0..15 {
+        y[s] = cdiv(ys[s], tot);
+    }
+    let sum_with = |w: f64| -> C {
+        let mut s = (0.0, 0.0);
+        for i in 0..15 {
+            let ph = w * (i as f64 + 1.0) / 15.0;
+            s = cadd(s, cmul(y[i], (ph.cos(), ph.sin())));
+        }
+        s
+    };
+    let den = sum_with(gap);
+    ms.iter().map(|&m| (m, cdiv(sum_with(gap + 2.0 * PI * m as f64), den))).collect()
+}
+
+/// The sideband bound `sum_{m != 0} |a_m| |s^'(Omega + 2 pi m)|/|s^'(Omega)|` for `m` in `-3 ..= 3`.
+pub fn sideband_bound(shape: Shape, tau: f64, k: [f64; 3], a: usize) -> f64 {
+    let gap = gap_of(k);
+    let base = shape.sprime_abs(gap, tau);
+    if base < 1e-300 {
+        return f64::INFINITY;
+    }
+    let hs = floquet_harmonics(k, a, &[-3, -2, -1, 1, 2, 3]);
+    hs.iter().map(|(m, am)| cnorm2(*am).sqrt() * shape.sprime_abs(gap + 2.0 * PI * *m as f64, tau)).sum::<f64>() / base
+}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// the long-wave patterns and the textbook
+// ------------------------------------------------------------------------------------------------------------------------------
+
+/// The continuum-regime momenta `kappa n^` of section 13.
+pub fn longwave_patterns() -> Vec<([f64; 3], f64)> {
+    let dirs = [[0.8, 0.6, 0.0], [0.6, 0.64, 0.48], [0.2, 0.3, 0.9330]];
+    let mut out = Vec::new();
+    for &kappa in &[0.02, 0.04] {
+        for d in &dirs {
+            let nrm = (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]).sqrt();
+            out.push(([kappa * d[0] / nrm, kappa * d[1] / nrm, kappa * d[2] / nrm], kappa));
+        }
+    }
+    out
+}
+
+/// Which index law the textbook follows: M1 `n = 1/(1 + delta s)`, M2 the exact chirp `n(t) = omega_0/omega_walk(t)` (the walk's quasi-energy at
+/// the drive `eps s(t)`).
+#[derive(Clone, Copy, Debug)]
+pub enum Match {
+    M1(f64),
+    M2 { k: [f64; 3], a: usize, eps: f64 },
+}
+
+/// The index at the dimensionless drive fraction `s`. Plant 28: the strength mirrored in sign (`1 + delta s`).
+pub fn index_at(m: Match, s: f64) -> f64 {
+    match m {
+        Match::M1(d) => {
+            if plant(28) {
+                1.0 + d * s
+            } else {
+                1.0 / (1.0 + d * s)
+            }
+        }
+        Match::M2 { k, a, eps } => {
+            let w0 = omega_of(beat(true, k));
+            let w = omega_of(beat_driven(k, a, eps * s, Fault::NONE));
+            w0 / w
+        }
+    }
+}
+
+/// The matching of D and B at `n_1 -> n_2` (`rho = n_2/n_1`): `d_+' = [(1 + rho) d_+ + (1 - rho) d_-]/2`, `d_-' = [(1 - rho) d_+ + (1 + rho) d_-]/2`.
+/// Plant 24: E and B continuous instead (`d_+' + d_-' = (d_+ + d_-)/rho^2`, `d_+' - d_-' = rho (d_+ - d_-)`).
+pub fn match_step(rho: f64, dp: C, dm: C) -> (C, C) {
+    if plant(24) {
+        let s = cscale(cadd(dp, dm), 1.0 / (rho * rho));
+        let d = cscale(csub(dp, dm), rho);
+        return (cscale(cadd(s, d), 0.5), cscale(csub(s, d), 0.5));
+    }
+    (cscale(cadd(cscale(dp, 1.0 + rho), cscale(dm, 1.0 - rho)), 0.5), cscale(cadd(cscale(dp, 1.0 - rho), cscale(dm, 1.0 + rho)), 0.5))
+}
+
+/// The reflected energy fraction of the sudden change `rho`: `(1 - rho)^2/(2 (1 + rho^2))` (the formula) and from `match_step`.
+pub fn sudden_formula(rho: f64) -> f64 {
+    (1.0 - rho).powi(2) / (2.0 * (1.0 + rho * rho))
+}
+
+pub fn sudden_from_step(rho: f64) -> f64 {
+    let (dp, dm) = match_step(rho, (1.0, 0.0), (0.0, 0.0));
+    cnorm2(dm) / (cnorm2(dp) + cnorm2(dm))
+}
+
+/// The textbook reflected fraction after a ramp of `ns` steps of the shape (`tau` beats; `tau = 0` is the sudden change), `omega_0` the
+/// quasi-energy of the wave (rad per beat) with the index law `m`.
+pub fn text_r(shape: Shape, tau: f64, m: Match, omega0: f64, ns: usize) -> f64 {
+    let n_final = index_at(m, 1.0);
+    if tau <= 0.0 {
+        return sudden_from_step(n_final);
+    }
+    let dur = shape.duration(tau);
+    let dt = dur / ns as f64;
+    let (mut dp, mut dm) = ((1.0, 0.0), (0.0, 0.0));
+    let mut n_prev = 1.0;
+    for j in 0..ns {
+        let tm = (j as f64 + 0.5) * dt;
+        let nj = index_at(m, shape.s(tm, tau));
+        let (a, b) = match_step(nj / n_prev, dp, dm);
+        dp = a;
+        dm = b;
+        let ph = omega0 / nj * dt;
+        dp = cmul((ph.cos(), -ph.sin()), dp);
+        dm = cmul((ph.cos(), ph.sin()), dm);
+        n_prev = nj;
+    }
+    let (a, b) = match_step(n_final / n_prev, dp, dm);
+    cnorm2(b) / (cnorm2(a) + cnorm2(b))
+}
+
+/// Richardson in the step: `(2 R(4096) - R(2048), |R(4096) - R(2048)|)`.
+pub fn text_rich(shape: Shape, tau: f64, m: Match, omega0: f64) -> (f64, f64) {
+    if tau <= 0.0 {
+        let r = text_r(shape, tau, m, omega0, 1);
+        return (r, 0.0);
+    }
+    let (r1, r2) = (text_r(shape, tau, m, omega0, 2048), text_r(shape, tau, m, omega0, 4096));
+    (2.0 * r2 - r1, (r2 - r1).abs())
+}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// helicity (A10)
+// ------------------------------------------------------------------------------------------------------------------------------
+
+/// The Bloch vector `<u|sigma|u>` of a spinor.
+pub fn bloch(u: V2) -> [f64; 3] {
+    let mut s = [0.0f64; 3];
+    for ax in 0..3 {
+        let w = m2apply(&sig(ax), u);
+        s[ax] = vdot(u, w).0;
+    }
+    s
+}
+
+/// `(s_+ . s_-, v_+ + v_- (max abs), helicity of +, helicity of -)` of the beat driven on axis `a` at `lam`. Plant 25: the band `-` taken as
+/// `u_+` of the other side (so `s_-` equals `s_+`).
+pub fn hand_read(k: [f64; 3], a: usize, lam: f64) -> (f64, f64, f64, f64) {
+    let up = dressed_eigvec(k, a, lam);
+    let um = if plant(25) { up } else { perp(up) };
+    let (sp, sm) = (bloch(up), bloch(um));
+    let vp = band_velocity(k, a, lam, true);
+    let vm = band_velocity(k, a, lam, false);
+    let dotp = |x: [f64; 3], y: [f64; 3]| x[0] * y[0] + x[1] * y[1] + x[2] * y[2];
+    let nv = |v: [f64; 3]| dotp(v, v).sqrt().max(1e-300);
+    let vsum = (0..3).map(|i| (vp[i] + vm[i]).abs()).fold(0.0, f64::max);
+    (dotp(sp, sm), vsum, dotp(sp, vp) / nv(vp), dotp(sm, vm) / nv(vm))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn closed_forms_match_numeric() {
+        for sh in SHAPES {
+            for &om in &[0.3, 1.7, 5.0, 12.0] {
+                let c = sh.sprime_abs(om, 1.0);
+                let n = sprime_numeric(sh, om, 1.0, 64);
+                assert!((c - n).abs() < 1e-8, "{:?} {} {} {}", sh, om, c, n);
+            }
+        }
+    }
+
+    #[test]
+    fn textbook_sudden() {
+        for &r in &[0.3, 0.6, 1.7, 2.5] {
+            assert!((sudden_formula(r) - sudden_from_step(r)).abs() < 1e-14);
+        }
+        // symmetric under rho -> 1/rho
+        assert!((sudden_formula(1.6666666666666667) - sudden_formula(0.6)).abs() < 1e-14);
+    }
+
+    #[test]
+    fn erf_values() {
+        assert!((erf(0.5) - 0.5204998778130465).abs() < 1e-14);
+        assert!((erf(3.5) - 0.9999992569016276).abs() < 1e-14);
+    }
+
+    #[test]
+    fn first_order_matches_exact() {
+        let k = [0.31, 0.12, -0.22];
+        let eps = 0.0125;
+        let om = gap_of(k);
+        for tau in [1.0f64, 4.0, 9.0] {
+            let r = ramp_r(k, 0, Shape::Lin, tau, eps).sqrt();
+            let f = eps * a_abs(k, 0) * f_abs(Shape::Lin, tau, om);
+            assert!((r - f).abs() < 1e-3 * eps.max(f), "{} {} {}", tau, r, f);
+        }
+    }
+}

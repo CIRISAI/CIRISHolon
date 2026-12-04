@@ -112,6 +112,7 @@
 (func (export "d1_new")
   (local $h i32)
   (local.set $h (global.get $D1HEAD))
+  (i32.store offset=0x700 (local.get $h) (i32.const 0))
   (i64.store (local.get $h) (i64.const 0))
   (i32.store offset=0x08 (local.get $h) (i32.const 1))
   (i32.store offset=0x0C (local.get $h) (i32.const 0))
@@ -146,6 +147,7 @@
 (func $d1_walk_init (export "d1_walk_init") (param $cycle i32)
   (local $h i32)
   (local.set $h (global.get $D1HEAD))
+  (i32.store offset=0x700 (local.get $h) (i32.const 0))
   (call $d1_zero (global.get $D1CELLS_A) (i32.const 0x800000))
   (call $d1_zero (global.get $D1CELLS_B) (i32.const 0x800000))
   ;; c = 32 + 64 (32 + 64 32) = 133152; site c is at A + 32 c = 0x29D0400
@@ -156,88 +158,242 @@
   (i32.store offset=0x0C (local.get $h) (i32.const 0))
   (i32.store offset=0x10 (local.get $h) (i32.const 1)))
 
-;; SPEC_D1 section 2: sub(axis, n) (walk3.rs:44-82). src is the live buffer, dst the other; for every site i
-;; ascending the output site is written to dst; then cur flips (the Rust's swap, walk3.rs:81).
-(func $d1_sub (param $axis i32) (param $n i32)
-  (local $src i32) (local $dst i32) (local $sh i32) (local $i i32) (local $c i32) (local $base i32)
-  (local $m i32) (local $p i32) (local $o i32)
+;; SPEC_D1 section 2: sub(axis, n) (walk3.rs:44-82), organised in rows. FAST_NOTES. A row is the 64 sites (z, y, 0..63), 2048 bytes.
+;; $d1_rows runs sub(axis, n) for the output sites with z in zl..zh, y in yl..yh, x in xl..xh whose parity class
+;; (x & 1) | (y & 1) << 1 | (z & 1) << 2 is in the mask cw: reads src, writes those sites of dst. Every output site is the spec's
+;; value: the same two source sites (the per-site c, base, mi, pi of the spec are the row addresses below), the same
+;; operations in the same order. Sites not visited are left as they are (see the invariants at $d1_sub). No cur flip here.
+(func $d1_rows (param $axis i32) (param $n i32) (param $src i32) (param $dst i32)
+               (param $zl i32) (param $zh i32) (param $yl i32) (param $yh i32) (param $xl i32) (param $xh i32) (param $cw i32)
+  (local $y i32) (local $z i32) (local $g i32) (local $xs i32) (local $sb i32) (local $a i32) (local $m i32) (local $p i32)
+  (local $o i32) (local $e i32) (local $x i32) (local $zy i32)
   (local $m0 f64) (local $m1 f64) (local $m2 f64) (local $m3 f64)
   (local $p0 f64) (local $p1 f64) (local $p2 f64) (local $p3 f64)
   (local $t1 f64) (local $t2 f64) (local $pr f64) (local $pm f64) (local $qr f64) (local $qm f64)
-  (local.set $src (call $d1_live))
-  (local.set $dst
-    (select (global.get $D1CELLS_B) (global.get $D1CELLS_A) (i32.eqz (i32.load offset=0x0C (global.get $D1HEAD)))))
-  (local.set $sh (i32.mul (i32.const 6) (local.get $axis)))
-  (block $done
-    (loop $site
-      (br_if $done (i32.ge_s (local.get $i) (i32.const 262144)))
-      ;; c = (i >> sh) & 63; base = i - c s (s = 1 << sh); mi, pi
-      (local.set $c (i32.and (i32.shr_s (local.get $i) (local.get $sh)) (i32.const 63)))
-      (local.set $base (i32.sub (local.get $i) (i32.shl (local.get $c) (local.get $sh))))
-      (local.set $m
-        (i32.add (local.get $src)
-          (i32.shl
-            (i32.add (local.get $base)
-              (i32.shl
-                (i32.and (i32.sub (i32.add (local.get $c) (i32.const 64)) (local.get $n)) (i32.const 63))
-                (local.get $sh)))
-            (i32.const 5))))
-      (local.set $p
-        (i32.add (local.get $src)
-          (i32.shl
-            (i32.add (local.get $base)
-              (i32.shl
-                (i32.and (i32.add (local.get $c) (local.get $n)) (i32.const 63))
-                (local.get $sh)))
-            (i32.const 5))))
-      (local.set $o (i32.add (local.get $dst) (i32.shl (local.get $i) (i32.const 5))))
-      (if (i32.eq (local.get $axis) (i32.const 2))
+  (local.set $z (local.get $zl))
+  (loop $zloop
+    (local.set $y (local.get $yl))
+    (loop $yloop
+      ;; the x parities wanted in this row: bits of cw for the classes (0, y&1, z&1) and (1, y&1, z&1)
+      (local.set $g
+        (i32.and (i32.shr_u (local.get $cw)
+                   (i32.or (i32.shl (i32.and (local.get $y) (i32.const 1)) (i32.const 1))
+                           (i32.shl (i32.and (local.get $z) (i32.const 1)) (i32.const 2))))
+                 (i32.const 3)))
+      ;; first x of the row to do and the stride: both parities -> xl, 1; only x even -> first even >= xl, 2; only odd likewise
+      (local.set $xs (local.get $xl))
+      (local.set $sb (i32.const 32))
+      (if (i32.ne (local.get $g) (i32.const 3))
         (then
-          ;; walk3.rs:74-76: o = [m[0], m[1], p[2], p[3]], four 64-bit words moved
-          (i64.store (local.get $o) (i64.load (local.get $m)))
-          (i64.store offset=8 (local.get $o) (i64.load offset=8 (local.get $m)))
-          (i64.store offset=16 (local.get $o) (i64.load offset=16 (local.get $p)))
-          (i64.store offset=24 (local.get $o) (i64.load offset=24 (local.get $p))))
-        (else
-          (local.set $m0 (f64.load (local.get $m)))
-          (local.set $m1 (f64.load offset=8 (local.get $m)))
-          (local.set $m2 (f64.load offset=16 (local.get $m)))
-          (local.set $m3 (f64.load offset=24 (local.get $m)))
-          (local.set $p0 (f64.load (local.get $p)))
-          (local.set $p1 (f64.load offset=8 (local.get $p)))
-          (local.set $p2 (f64.load offset=16 (local.get $p)))
-          (local.set $p3 (f64.load offset=24 (local.get $p)))
+          (local.set $sb (i32.const 64))
+          (if (i32.eq (local.get $g) (i32.const 1))
+            (then (local.set $xs (i32.add (local.get $xl) (i32.and (local.get $xl) (i32.const 1)))))
+            (else (local.set $xs (i32.add (local.get $xl) (i32.xor (i32.and (local.get $xl) (i32.const 1)) (i32.const 1))))))))
+      (if (i32.and (i32.ne (local.get $g) (i32.const 0)) (i32.le_s (local.get $xs) (local.get $xh)))
+        (then
+          (local.set $zy (i32.or (i32.shl (local.get $z) (i32.const 6)) (local.get $y)))
+          (local.set $o (i32.add (i32.add (local.get $dst) (i32.shl (local.get $zy) (i32.const 11))) (i32.shl (local.get $xs) (i32.const 5))))
+          (local.set $e (i32.add (i32.add (local.get $dst) (i32.shl (local.get $zy) (i32.const 11))) (i32.shl (i32.add (local.get $xh) (i32.const 1)) (i32.const 5))))
           (if (i32.eqz (local.get $axis))
             (then
-              ;; walk3.rs:56-63, j = 0 then j = 1: t1 = m[j] + m[j+2]; t2 = p[j] - p[j+2];
-              ;; o[j] = 0.5 (t1 + t2); o[j+2] = 0.5 (t1 - t2)
-              (local.set $t1 (f64.add (local.get $m0) (local.get $m2)))
-              (local.set $t2 (f64.sub (local.get $p0) (local.get $p2)))
-              (f64.store (local.get $o) (f64.mul (f64.const 0.5) (f64.add (local.get $t1) (local.get $t2))))
-              (f64.store offset=16 (local.get $o) (f64.mul (f64.const 0.5) (f64.sub (local.get $t1) (local.get $t2))))
-              (local.set $t1 (f64.add (local.get $m1) (local.get $m3)))
-              (local.set $t2 (f64.sub (local.get $p1) (local.get $p3)))
-              (f64.store offset=8 (local.get $o) (f64.mul (f64.const 0.5) (f64.add (local.get $t1) (local.get $t2))))
-              (f64.store offset=24 (local.get $o) (f64.mul (f64.const 0.5) (f64.sub (local.get $t1) (local.get $t2)))))
+              ;; axis 0: site x reads x - n and x + n of its own row (mod 64)
+              (local.set $a (i32.add (local.get $src) (i32.shl (local.get $zy) (i32.const 11))))
+              (local.set $x (local.get $xs))
+              (loop $xl0
+                (local.set $m (i32.add (local.get $a)
+                  (i32.shl (i32.and (i32.sub (i32.add (local.get $x) (i32.const 64)) (local.get $n)) (i32.const 63)) (i32.const 5))))
+                (local.set $p (i32.add (local.get $a)
+                  (i32.shl (i32.and (i32.add (local.get $x) (local.get $n)) (i32.const 63)) (i32.const 5))))
+                (local.set $m0 (f64.load (local.get $m)))
+                (local.set $m1 (f64.load offset=8 (local.get $m)))
+                (local.set $m2 (f64.load offset=16 (local.get $m)))
+                (local.set $m3 (f64.load offset=24 (local.get $m)))
+                (local.set $p0 (f64.load (local.get $p)))
+                (local.set $p1 (f64.load offset=8 (local.get $p)))
+                (local.set $p2 (f64.load offset=16 (local.get $p)))
+                (local.set $p3 (f64.load offset=24 (local.get $p)))
+                (local.set $t1 (f64.add (local.get $m0) (local.get $m2)))
+                (local.set $t2 (f64.sub (local.get $p0) (local.get $p2)))
+                (f64.store (local.get $o) (f64.mul (f64.const 0.5) (f64.add (local.get $t1) (local.get $t2))))
+                (f64.store offset=16 (local.get $o) (f64.mul (f64.const 0.5) (f64.sub (local.get $t1) (local.get $t2))))
+                (local.set $t1 (f64.add (local.get $m1) (local.get $m3)))
+                (local.set $t2 (f64.sub (local.get $p1) (local.get $p3)))
+                (f64.store offset=8 (local.get $o) (f64.mul (f64.const 0.5) (f64.add (local.get $t1) (local.get $t2))))
+                (f64.store offset=24 (local.get $o) (f64.mul (f64.const 0.5) (f64.sub (local.get $t1) (local.get $t2))))
+                (local.set $o (i32.add (local.get $o) (local.get $sb)))
+                (local.set $x (i32.add (local.get $x) (i32.shr_u (local.get $sb) (i32.const 5))))
+                (br_if $xl0 (i32.lt_u (local.get $o) (local.get $e)))))
             (else
-              ;; walk3.rs:64-73
-              (local.set $pr (f64.add (local.get $m0) (local.get $m3)))
-              (local.set $pm (f64.sub (local.get $m1) (local.get $m2)))
-              (local.set $qr (f64.sub (local.get $p0) (local.get $p3)))
-              (local.set $qm (f64.add (local.get $p1) (local.get $p2)))
-              (f64.store (local.get $o) (f64.mul (f64.const 0.5) (f64.add (local.get $pr) (local.get $qr))))
-              (f64.store offset=8 (local.get $o) (f64.mul (f64.const 0.5) (f64.add (local.get $pm) (local.get $qm))))
-              (f64.store offset=16 (local.get $o) (f64.mul (f64.const 0.5) (f64.sub (local.get $qm) (local.get $pm))))
-              (f64.store offset=24 (local.get $o) (f64.mul (f64.const 0.5) (f64.sub (local.get $pr) (local.get $qr))))))))
+              (if (i32.eq (local.get $axis) (i32.const 1))
+                (then
+                  ;; axis 1: the rows (z, y - n) and (z, y + n)
+                  (local.set $a (i32.add (i32.add (local.get $src) (i32.shl (local.get $z) (i32.const 17))) (i32.shl (local.get $xs) (i32.const 5))))
+                  (local.set $m (i32.add (local.get $a)
+                    (i32.shl (i32.and (i32.sub (i32.add (local.get $y) (i32.const 64)) (local.get $n)) (i32.const 63)) (i32.const 11))))
+                  (local.set $p (i32.add (local.get $a)
+                    (i32.shl (i32.and (i32.add (local.get $y) (local.get $n)) (i32.const 63)) (i32.const 11))))
+                  (loop $xl1
+                    (local.set $m0 (f64.load (local.get $m)))
+                    (local.set $m1 (f64.load offset=8 (local.get $m)))
+                    (local.set $m2 (f64.load offset=16 (local.get $m)))
+                    (local.set $m3 (f64.load offset=24 (local.get $m)))
+                    (local.set $p0 (f64.load (local.get $p)))
+                    (local.set $p1 (f64.load offset=8 (local.get $p)))
+                    (local.set $p2 (f64.load offset=16 (local.get $p)))
+                    (local.set $p3 (f64.load offset=24 (local.get $p)))
+                    (local.set $pr (f64.add (local.get $m0) (local.get $m3)))
+                    (local.set $pm (f64.sub (local.get $m1) (local.get $m2)))
+                    (local.set $qr (f64.sub (local.get $p0) (local.get $p3)))
+                    (local.set $qm (f64.add (local.get $p1) (local.get $p2)))
+                    (f64.store (local.get $o) (f64.mul (f64.const 0.5) (f64.add (local.get $pr) (local.get $qr))))
+                    (f64.store offset=8 (local.get $o) (f64.mul (f64.const 0.5) (f64.add (local.get $pm) (local.get $qm))))
+                    (f64.store offset=16 (local.get $o) (f64.mul (f64.const 0.5) (f64.sub (local.get $qm) (local.get $pm))))
+                    (f64.store offset=24 (local.get $o) (f64.mul (f64.const 0.5) (f64.sub (local.get $pr) (local.get $qr))))
+                    (local.set $o (i32.add (local.get $o) (local.get $sb)))
+                    (local.set $m (i32.add (local.get $m) (local.get $sb)))
+                    (local.set $p (i32.add (local.get $p) (local.get $sb)))
+                    (br_if $xl1 (i32.lt_u (local.get $o) (local.get $e)))))
+                (else
+                  ;; axis 2: o = [m[0], m[1], p[2], p[3]] with m in the row (z - n, y) and p in (z + n, y)
+                  (local.set $a (i32.add (i32.add (local.get $src) (i32.shl (local.get $y) (i32.const 11))) (i32.shl (local.get $xs) (i32.const 5))))
+                  (local.set $m (i32.add (local.get $a)
+                    (i32.shl (i32.and (i32.sub (i32.add (local.get $z) (i32.const 64)) (local.get $n)) (i32.const 63)) (i32.const 17))))
+                  (local.set $p (i32.add (local.get $a)
+                    (i32.shl (i32.and (i32.add (local.get $z) (local.get $n)) (i32.const 63)) (i32.const 17))))
+                  (loop $xl2
+                    (i64.store (local.get $o) (i64.load (local.get $m)))
+                    (i64.store offset=8 (local.get $o) (i64.load offset=8 (local.get $m)))
+                    (i64.store offset=16 (local.get $o) (i64.load offset=16 (local.get $p)))
+                    (i64.store offset=24 (local.get $o) (i64.load offset=24 (local.get $p)))
+                    (local.set $o (i32.add (local.get $o) (local.get $sb)))
+                    (local.set $m (i32.add (local.get $m) (local.get $sb)))
+                    (local.set $p (i32.add (local.get $p) (local.get $sb)))
+                    (br_if $xl2 (i32.lt_u (local.get $o) (local.get $e))))))))))
+      (local.set $y (i32.add (local.get $y) (i32.const 1)))
+      (br_if $yloop (i32.le_s (local.get $y) (local.get $yh))))
+    (local.set $z (i32.add (local.get $z) (i32.const 1)))
+    (br_if $zloop (i32.le_s (local.get $z) (local.get $zh)))))
+
+;; parity classes: bit c of a mask is the class c = (x & 1) | (y & 1) << 1 | (z & 1) << 2. flip(mask, axis): the mask with every
+;; class's bit `axis` toggled (the classes a sub of odd n sends the classes of its input to)
+(func $d1_flip (param $m i32) (param $axis i32) (result i32)
+  (if (i32.eqz (local.get $axis))
+    (then (return (i32.or (i32.shl (i32.and (local.get $m) (i32.const 0x55)) (i32.const 1)) (i32.and (i32.shr_u (local.get $m) (i32.const 1)) (i32.const 0x55))))))
+  (if (i32.eq (local.get $axis) (i32.const 1))
+    (then (return (i32.or (i32.shl (i32.and (local.get $m) (i32.const 0x33)) (i32.const 2)) (i32.and (i32.shr_u (local.get $m) (i32.const 2)) (i32.const 0x33))))))
+  (i32.or (i32.shl (i32.and (local.get $m) (i32.const 0x0F)) (i32.const 4)) (i32.and (i32.shr_u (local.get $m) (i32.const 4)) (i32.const 0x0F))))
+
+;; sub(axis, n) over the step's box (the header's scratch +0x724: xl xh yl yh zl zh, set by $d1_step) and the parity classes it can
+;; touch, then the cur flip (the Rust's swap, walk3.rs:81). Classes: when valid, Cin = the classes of src that may hold a nonzero byte
+;; (+0x73C for buffer A, +0x740 for B); the output at a site reads only the two sites n from it along the axis, so a site of class c is
+;; nonzero only if class c ^ (n & 1) << axis is in Cin: Cout = n odd ? flip(Cin, axis) : Cin. dst is written on Cw = Cout | Cdst (every
+;; nonzero site of dst is in Cdst, so this covers all of them; the sites of Cw that come out as +0.0 are written as +0.0, as the spec
+;; writes them); then Cdst = Cout.
+(func $d1_sub (param $axis i32) (param $n i32)
+  (local $src i32) (local $dst i32) (local $b i32) (local $h i32) (local $cin i32) (local $cout i32) (local $cd i32) (local $cp i32) (local $cq i32)
+  (local.set $h (global.get $D1HEAD))
+  (local.set $src (call $d1_live))
+  (local.set $dst
+    (select (global.get $D1CELLS_B) (global.get $D1CELLS_A) (i32.eqz (i32.load offset=0x0C (local.get $h)))))
+  (local.set $b (i32.add (local.get $h) (i32.const 0x724)))
+  (local.set $cd (i32.const 0xFF))
+  (if (i32.load offset=0x700 (local.get $h))
+    (then
+      ;; Cin at +0x73C + 4 cur (src = A iff cur = 0), Cdst at +0x73C + 4 (1 - cur)
+      (local.set $cp (i32.add (local.get $h) (i32.add (i32.const 0x73C) (i32.shl (i32.load offset=0x0C (local.get $h)) (i32.const 2)))))
+      (local.set $cq (i32.add (local.get $h) (i32.add (i32.const 0x73C) (i32.shl (i32.sub (i32.const 1) (i32.load offset=0x0C (local.get $h))) (i32.const 2)))))
+      (local.set $cin (i32.load (local.get $cp)))
+      (local.set $cout (local.get $cin))
+      (if (i32.and (local.get $n) (i32.const 1))
+        (then (local.set $cout (call $d1_flip (local.get $cin) (local.get $axis)))))
+      (local.set $cd (i32.or (local.get $cout) (i32.load (local.get $cq))))
+      (i32.store (local.get $cq) (local.get $cout))))
+  (call $d1_rows (local.get $axis) (local.get $n) (local.get $src) (local.get $dst)
+    (i32.load offset=16 (local.get $b)) (i32.load offset=20 (local.get $b))
+    (i32.load offset=8 (local.get $b)) (i32.load offset=12 (local.get $b))
+    (i32.load (local.get $b)) (i32.load offset=4 (local.get $b)) (local.get $cd))
+  (i32.store offset=0x0C (local.get $h)
+    (i32.sub (i32.const 1) (i32.load offset=0x0C (local.get $h)))))
+
+;; The box. Header scratch (above the spec's 0x400 bytes): +0x700 valid (i32), +0x704 ext = xl xh yl yh zl zh (6 x i32),
+;; +0x724 the current step's box (same layout). INVARIANT when valid: in BOTH walk buffers every site outside ext is four
+;; +0.0 words (all-zero bytes). d1_walk_init clears valid; $d1_measure (first read after it) sets ext to the bounding box of the
+;; nonzero bytes of both buffers, scanning both whole; each step then grows ext by 2 per axis (the five sub's of every r have
+;; shifts n summing to 2 on each axis; a sub's output at a site reads only that site's +-n neighbours along its axis, and from
+;; +0.0 inputs every output is +0.0), to the whole axis [0, 63] once the growth would leave it (wrap). A sub run over the
+;; grown box therefore writes every site where the spec's sub writes anything but +0.0, and leaves the same all-zero bytes
+;; elsewhere. Not valid: the box is the whole lattice.
+(func $d1_grow
+  (local $e i32) (local $b i32) (local $k i32) (local $lo i32) (local $hi i32) (local $v i32)
+  (local.set $v (i32.load offset=0x700 (global.get $D1HEAD)))
+  (local.set $e (i32.add (global.get $D1HEAD) (i32.const 0x700)))
+  (local.set $b (i32.add (global.get $D1HEAD) (i32.const 0x724)))
+  (loop $l
+    (if (local.get $v)
+      (then
+        (local.set $lo (i32.sub (i32.load offset=4 (local.get $e)) (i32.const 2)))
+        (local.set $hi (i32.add (i32.load offset=8 (local.get $e)) (i32.const 2)))
+        (if (i32.or (i32.lt_s (local.get $lo) (i32.const 0)) (i32.gt_s (local.get $hi) (i32.const 63)))
+          (then (local.set $lo (i32.const 0)) (local.set $hi (i32.const 63))))
+        (i32.store offset=4 (local.get $e) (local.get $lo))
+        (i32.store offset=8 (local.get $e) (local.get $hi)))
+      (else
+        (local.set $lo (i32.const 0)) (local.set $hi (i32.const 63))))
+    (i32.store (local.get $b) (local.get $lo))
+    (i32.store offset=4 (local.get $b) (local.get $hi))
+    (local.set $e (i32.add (local.get $e) (i32.const 8)))
+    (local.set $b (i32.add (local.get $b) (i32.const 8)))
+    (local.set $k (i32.add (local.get $k) (i32.const 1)))
+    (br_if $l (i32.lt_u (local.get $k) (i32.const 3)))))
+
+;; ext := the bounding box of the nonzero bytes of both walk buffers (an all-zero lattice: the centre site), valid := 1
+(func $d1_measure
+  (local $buf i32) (local $i i32) (local $p i32) (local $x i32) (local $y i32) (local $z i32) (local $e i32) (local $cm i32) (local $cb i32)
+  (local $x0 i32) (local $x1 i32) (local $y0 i32) (local $y1 i32) (local $z0 i32) (local $z1 i32) (local $any i32)
+  (local.set $x0 (i32.const 63)) (local.set $y0 (i32.const 63)) (local.set $z0 (i32.const 63))
+  (local.set $buf (global.get $D1CELLS_A))
+  (loop $bl
+    (local.set $p (local.get $buf))
+    (local.set $i (i32.const 0))
+    (loop $sl
+      (if (i64.ne (i64.or (i64.or (i64.load (local.get $p)) (i64.load offset=8 (local.get $p)))
+                          (i64.or (i64.load offset=16 (local.get $p)) (i64.load offset=24 (local.get $p)))) (i64.const 0))
+        (then
+          (local.set $any (i32.const 1))
+          (local.set $x (i32.and (local.get $i) (i32.const 63)))
+          (local.set $y (i32.and (i32.shr_u (local.get $i) (i32.const 6)) (i32.const 63)))
+          (local.set $z (i32.shr_u (local.get $i) (i32.const 12)))
+          (local.set $cm (i32.or (local.get $cm)
+            (i32.shl (i32.const 1) (i32.or (i32.and (local.get $x) (i32.const 1))
+              (i32.or (i32.shl (i32.and (local.get $y) (i32.const 1)) (i32.const 1)) (i32.shl (i32.and (local.get $z) (i32.const 1)) (i32.const 2)))))))
+          (if (i32.lt_s (local.get $x) (local.get $x0)) (then (local.set $x0 (local.get $x))))
+          (if (i32.gt_s (local.get $x) (local.get $x1)) (then (local.set $x1 (local.get $x))))
+          (if (i32.lt_s (local.get $y) (local.get $y0)) (then (local.set $y0 (local.get $y))))
+          (if (i32.gt_s (local.get $y) (local.get $y1)) (then (local.set $y1 (local.get $y))))
+          (if (i32.lt_s (local.get $z) (local.get $z0)) (then (local.set $z0 (local.get $z))))
+          (if (i32.gt_s (local.get $z) (local.get $z1)) (then (local.set $z1 (local.get $z))))))
+      (local.set $p (i32.add (local.get $p) (i32.const 32)))
       (local.set $i (i32.add (local.get $i) (i32.const 1)))
-      (br $site)))
-  (i32.store offset=0x0C (global.get $D1HEAD)
-    (i32.sub (i32.const 1) (i32.load offset=0x0C (global.get $D1HEAD)))))
+      (br_if $sl (i32.lt_u (local.get $i) (i32.const 262144))))
+    (i32.store offset=0x73C (i32.add (global.get $D1HEAD) (i32.shl (local.get $cb) (i32.const 2))) (local.get $cm))
+    (local.set $cm (i32.const 0))
+    (local.set $cb (i32.add (local.get $cb) (i32.const 1)))
+    (local.set $buf (i32.add (local.get $buf) (i32.const 0x800000)))
+    (br_if $bl (i32.eq (local.get $buf) (global.get $D1CELLS_B))))
+  (if (i32.eqz (local.get $any))
+    (then (local.set $x0 (i32.const 32)) (local.set $x1 (i32.const 32)) (local.set $y0 (i32.const 32)) (local.set $y1 (i32.const 32))
+          (local.set $z0 (i32.const 32)) (local.set $z1 (i32.const 32))))
+  (local.set $e (i32.add (global.get $D1HEAD) (i32.const 0x700)))
+  (i32.store offset=4 (local.get $e) (local.get $x0)) (i32.store offset=8 (local.get $e) (local.get $x1))
+  (i32.store offset=12 (local.get $e) (local.get $y0)) (i32.store offset=16 (local.get $e) (local.get $y1))
+  (i32.store offset=20 (local.get $e) (local.get $z0)) (i32.store offset=24 (local.get $e) (local.get $z1))
+  (i32.store (local.get $e) (i32.const 1)))
 
 ;; SPEC_D1 section 2: d1_step = Walk3::step (walk3.rs:87-113), then t += 1. r = cycle ? t mod 3 : 0 (i64.rem_u).
 (func $d1_step (export "d1_step")
   (local $r i32) (local $h i32)
   (local.set $h (global.get $D1HEAD))
+  (call $d1_grow)
   (local.set $r
     (select (i32.wrap_i64 (i64.rem_u (i64.load (local.get $h)) (i64.const 3)))
             (i32.const 0)
@@ -330,6 +486,7 @@
   (local $d0 f64) (local $d1 f64) (local $d2 f64) (local $t0 f64) (local $t1 f64) (local $t2 f64)
   (local $sum f64) (local $k i32) (local $mix f64) (local $rgb i32) (local $n i32) (local $alpha i32)
   (local $radius f64) (local $pk0 i32) (local $pk1 i32) (local $pk2 i32)
+  (local $bx i32) (local $by i32) (local $bz i32) (local $s i32) (local $cl i32) (local $g i32) (local $st i32)
   (if (f64.gt (local.get $peak) (f64.const 0.0))
     (then
       (local.set $live (call $d1_live))
@@ -337,10 +494,38 @@
       (local.set $pk0 (call $d1_pk (i32.const 0)))
       (local.set $pk1 (call $d1_pk (i32.const 1)))
       (local.set $pk2 (call $d1_pk (i32.const 2)))
+      ;; the sites of the box ext in ascending order (outside it the density is 0: skipped); ext is valid, $d1_read just ran
+      (local.set $bx (i32.load offset=0x704 (global.get $D1HEAD)))
+      (local.set $by (i32.load offset=0x70C (global.get $D1HEAD)))
+      (local.set $bz (i32.load offset=0x714 (global.get $D1HEAD)))
+      ;; the sites of the box T... see below
+      (local.set $cl (i32.load (i32.add (i32.add (global.get $D1HEAD) (i32.const 0x73C)) (i32.shl (i32.load offset=0x0C (global.get $D1HEAD)) (i32.const 2)))))
       (block $done
-        (loop $next
-          (br_if $done (i32.ge_s (local.get $i) (i32.const 262144)))
-          (local.set $r (call $d1_rho (i32.add (local.get $live) (i32.shl (local.get $i) (i32.const 5)))))
+        (local.set $bz (i32.load offset=0x714 (global.get $D1HEAD)))
+        (loop $zl
+          (local.set $by (i32.load offset=0x70C (global.get $D1HEAD)))
+          (loop $yl
+            (local.set $g (i32.and (i32.shr_u (local.get $cl)
+                                     (i32.or (i32.shl (i32.and (local.get $by) (i32.const 1)) (i32.const 1))
+                                             (i32.shl (i32.and (local.get $bz) (i32.const 1)) (i32.const 2))))
+                                   (i32.const 3)))
+            (local.set $bx (i32.load offset=0x704 (global.get $D1HEAD)))
+            (local.set $st (i32.const 1))
+            (if (i32.ne (local.get $g) (i32.const 3))
+              (then
+                (local.set $st (i32.const 2))
+                (if (i32.eq (local.get $g) (i32.const 1))
+                  (then (local.set $bx (i32.add (local.get $bx) (i32.and (local.get $bx) (i32.const 1)))))
+                  (else (local.set $bx (i32.add (local.get $bx) (i32.xor (i32.and (local.get $bx) (i32.const 1)) (i32.const 1))))))))
+            (if (i32.and (i32.ne (local.get $g) (i32.const 0)) (i32.le_u (local.get $bx) (i32.load offset=0x708 (global.get $D1HEAD))))
+              (then
+                (loop $xl
+                  (local.set $i (i32.or (i32.shl (local.get $bz) (i32.const 12)) (i32.or (i32.shl (local.get $by) (i32.const 6)) (local.get $bx))))
+          (local.set $s (i32.add (local.get $live) (i32.shl (local.get $i) (i32.const 5))))
+          (if (i64.eqz (i64.shl (i64.or (i64.or (i64.load (local.get $s)) (i64.load offset=8 (local.get $s)))
+                                        (i64.or (i64.load offset=16 (local.get $s)) (i64.load offset=24 (local.get $s)))) (i64.const 1)))
+            (then (local.set $r (f64.const 0.0)))
+            (else (local.set $r (call $d1_rho (local.get $s)))))
           (if (f64.gt (local.get $r) (f64.const 0.0))
             (then
               (local.set $v (f64.div (local.get $r) (local.get $peak)))
@@ -399,8 +584,13 @@
                   (local.set $n (i32.add (local.get $n) (i32.const 1)))
                   ;; truncate(1400): stop when ncloud = 1400
                   (br_if $done (i32.eq (local.get $n) (i32.const 1400)))))))
-          (local.set $i (i32.add (local.get $i) (i32.const 1)))
-          (br $next)))))
+
+                  (local.set $bx (i32.add (local.get $bx) (local.get $st)))
+                  (br_if $xl (i32.le_u (local.get $bx) (i32.load offset=0x708 (global.get $D1HEAD)))))))
+            (local.set $by (i32.add (local.get $by) (i32.const 1)))
+            (br_if $yl (i32.le_u (local.get $by) (i32.load offset=0x710 (global.get $D1HEAD)))))
+          (local.set $bz (i32.add (local.get $bz) (i32.const 1)))
+          (br_if $zl (i32.le_u (local.get $bz) (i32.load offset=0x718 (global.get $D1HEAD))))))))
   (local.get $n))
 
 ;; SPEC_D1 section 4.2: the reach shell (grid.rs:298-314), slots 1400..1409 of the block at blk.
@@ -574,23 +764,56 @@
 
 ;; SPEC_D1 section 3.5: read() (grid.rs:699-713), into the cur block (header curblk).
 (func $d1_read
+  (local $x i32) (local $y i32) (local $z i32) (local $xe i32) (local $s i32) (local $cl i32) (local $g i32) (local $st i32)
   (local $h i32) (local $live i32) (local $i i32) (local $n i32) (local $r f64) (local $peak f64)
   (local $cull f64) (local $t i64) (local $sy f64) (local $cy f64) (local $blk i32) (local $cell f64)
   (local.set $h (global.get $D1HEAD))
   (local.set $live (call $d1_live))
   (local.set $cell (f64.const 1.616255))
-  ;; step 1: the densities > 0, compacted, in site order; peak
-  (block $d
-    (loop $l
-      (br_if $d (i32.ge_s (local.get $i) (i32.const 262144)))
-      (local.set $r (call $d1_rho (i32.add (local.get $live) (i32.shl (local.get $i) (i32.const 5)))))
-      (if (f64.gt (local.get $r) (f64.const 0.0))
+  ;; step 1: the densities > 0, compacted, in site order; peak. Only the box ext is visited (outside it every site is
+  ;; four +0.0 words, density 0, not > 0: skipped by the spec too); the same sites in the same ascending order.
+  (if (i32.eqz (i32.load offset=0x700 (local.get $h))) (then (call $d1_measure)))
+  ;; and only the parity classes of the live buffer that may hold a nonzero byte (+0x73C + 4 cur): the sites of any other class are
+  ;; four +0.0 words (see $d1_sub); a row takes every x, or every second x from the first of the wanted parity, in ascending order
+  (local.set $cl (i32.load (i32.add (i32.add (local.get $h) (i32.const 0x73C)) (i32.shl (i32.load offset=0x0C (local.get $h)) (i32.const 2)))))
+  (local.set $z (i32.load offset=0x714 (local.get $h)))
+  (loop $zl
+    (local.set $y (i32.load offset=0x70C (local.get $h)))
+    (loop $yl
+      (local.set $g (i32.and (i32.shr_u (local.get $cl)
+                               (i32.or (i32.shl (i32.and (local.get $y) (i32.const 1)) (i32.const 1))
+                                       (i32.shl (i32.and (local.get $z) (i32.const 1)) (i32.const 2))))
+                             (i32.const 3)))
+      (local.set $x (i32.load offset=0x704 (local.get $h)))
+      (local.set $st (i32.const 1))
+      (if (i32.ne (local.get $g) (i32.const 3))
         (then
-          (f64.store (i32.add (global.get $D1RHO) (i32.shl (local.get $n) (i32.const 3))) (local.get $r))
-          (local.set $n (i32.add (local.get $n) (i32.const 1)))
-          (if (f64.gt (local.get $r) (local.get $peak)) (then (local.set $peak (local.get $r))))))
-      (local.set $i (i32.add (local.get $i) (i32.const 1)))
-      (br $l)))
+          (local.set $st (i32.const 2))
+          (if (i32.eq (local.get $g) (i32.const 1))
+            (then (local.set $x (i32.add (local.get $x) (i32.and (local.get $x) (i32.const 1)))))
+            (else (local.set $x (i32.add (local.get $x) (i32.xor (i32.and (local.get $x) (i32.const 1)) (i32.const 1))))))))
+      (local.set $i (i32.or (i32.shl (local.get $z) (i32.const 12)) (i32.or (i32.shl (local.get $y) (i32.const 6)) (local.get $x))))
+      (local.set $xe (i32.or (i32.shl (local.get $z) (i32.const 12)) (i32.or (i32.shl (local.get $y) (i32.const 6)) (i32.load offset=0x708 (local.get $h)))))
+      (if (i32.and (i32.ne (local.get $g) (i32.const 0)) (i32.le_u (local.get $i) (local.get $xe)))
+        (then
+      (loop $xl
+        (local.set $s (i32.add (local.get $live) (i32.shl (local.get $i) (i32.const 5))))
+        ;; a site whose four words are +-0.0 has density +0.0 (each square +0.0, the sums +0.0): not > 0, skipped without the arithmetic
+        (if (i64.eqz (i64.shl (i64.or (i64.or (i64.load (local.get $s)) (i64.load offset=8 (local.get $s)))
+                                      (i64.or (i64.load offset=16 (local.get $s)) (i64.load offset=24 (local.get $s)))) (i64.const 1)))
+          (then (local.set $r (f64.const 0.0)))
+          (else (local.set $r (call $d1_rho (local.get $s)))))
+        (if (f64.gt (local.get $r) (f64.const 0.0))
+          (then
+            (f64.store (i32.add (global.get $D1RHO) (i32.shl (local.get $n) (i32.const 3))) (local.get $r))
+            (local.set $n (i32.add (local.get $n) (i32.const 1)))
+            (if (f64.gt (local.get $r) (local.get $peak)) (then (local.set $peak (local.get $r))))))
+        (local.set $i (i32.add (local.get $i) (local.get $st)))
+        (br_if $xl (i32.le_u (local.get $i) (local.get $xe))))))
+      (local.set $y (i32.add (local.get $y) (i32.const 1)))
+      (br_if $yl (i32.le_u (local.get $y) (i32.load offset=0x710 (local.get $h)))))
+    (local.set $z (i32.add (local.get $z) (i32.const 1)))
+    (br_if $zl (i32.le_u (local.get $z) (i32.load offset=0x718 (local.get $h)))))
   (i32.store offset=0x44 (local.get $h) (local.get $n))
   (f64.store offset=0x48 (local.get $h) (local.get $peak))
   ;; step 2: cull = 0.02; when nsites > 1400 and peak > 0, cull = max(0.02, rank-1400 value / peak)
@@ -1066,7 +1289,11 @@
 (func (export "d1_peak") (result f64) (f64.load offset=0x48 (global.get $D1HEAD)))
 (func (export "d1_ncloud") (result i32) (i32.load offset=0x3C (global.get $D1HEAD)))
 (func (export "d1_head_ptr") (result i32) (global.get $D1HEAD))
-(func (export "d1_cells_ptr") (result i32) (call $d1_live))
+;; FAST_NOTES: handing out the pointer to the live buffer is where a host may write to it, so the box and class invariants
+;; (see $d1_sub) are dropped here: the next read measures both buffers again (validW = 0). Nothing else changes.
+(func (export "d1_cells_ptr") (result i32)
+  (i32.store offset=0x700 (global.get $D1HEAD) (i32.const 0))
+  (call $d1_live))
 (func (export "d1_solid_ptr") (result i32) (global.get $D1SOLID))
 (func (export "d1_shell_ptr") (result i32) (global.get $D1SHELL))
 

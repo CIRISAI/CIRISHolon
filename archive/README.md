@@ -46,5 +46,11 @@ repository as it stood before the first sweep.
 |---|---|---|
 | `STEELMAN.md` | the steelman with the charge between the words and the speed of light locked at one loop, before it answered the thirteen public questions one by one | `STEELMAN.md` |
 
+## 2026-12-04d
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `LINEAGE.md` | the history as written on 3 December, from `docs/history/`, before 4 December was added: the drive, the jump, the straight line and the weave | `docs/history/LINEAGE.md` |
+
 Run records are not here. They stay in `conformance/`, each with its stake, its output and its
 result as written on the day.

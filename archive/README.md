@@ -58,5 +58,11 @@ repository as it stood before the first sweep.
 |---|---|---|
 | `LINEAGE.md` | the history with 3 and 4 December, from `docs/history/`, before the outside reproduction of 2 December (issue 138) was added | `docs/history/LINEAGE.md` |
 
+## 2026-12-04f
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman answering the thirteen public questions, before the outside reader of question 12 was named | `STEELMAN.md` |
+
 Run records are not here. They stay in `conformance/`, each with its stake, its output and its
 result as written on the day.

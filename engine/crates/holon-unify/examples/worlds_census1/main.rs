@@ -42,6 +42,7 @@ fn main() {
         Some("gates") => gates::run(&args[2..]),
         Some("stage0") => stage0::run(&args[2..]),
         Some("stage1") => stage1::run(&args[2..]),
+        Some("shared-extra") => stage0::shared_extra(&crate::faults::Faults::default(), 4),
         Some("families") => families::run(&args[2..]),
         Some("plants") => plants::run(&args[2..]),
         Some(other) => {

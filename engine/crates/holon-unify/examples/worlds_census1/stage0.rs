@@ -504,3 +504,22 @@ pub fn cut_f(cut: Cut, f: &Faults, threads: usize) -> Vec<f64> {
 pub fn thirds_read(fb: &[f64], m: usize) -> f64 {
     (0..=2 * m).map(|p| (fb[p + m] - fb[p] - 1.0 / 3.0).abs()).fold(0.0, f64::max)
 }
+
+/// `shared-extra`: list the modes of `A_P` (the shared set of P's offsets) that are not in `S368`, as lattice
+/// integers `(n1, n2, n3)` with `k = 2 pi n / 32`. A listing only: it recomputes the `A_P` group and changes no record.
+pub fn shared_extra(f: &Faults, threads: usize) {
+    let worlds: Vec<World> = enumerate_worlds(9, Kind::C).into_iter().filter(|w| w.cut.0 == 0).collect();
+    let lists: Vec<Vec<(usize, f64)>> = worlds.iter().map(|w| world_aq(*w, &f.cut)).collect();
+    let xf = vec![hr::AxisXf::None; worlds.len()];
+    let a_p: Vec<usize> = (0..worlds.len()).collect();
+    let ov = hr::overlap_survey(&lists, &xf, &[a_p], 32, hr::FREE_BAR, hr::OverlapMode::Lines, threads);
+    let s368 = hr::set_s368(32, &ov.z_modes);
+    let mut ap = ov.group_shared[0].clone();
+    ap.sort();
+    println!("P's offsets: {:?}; A_P {} modes, S368 {}", worlds.iter().map(|w| w.name()).collect::<Vec<_>>(), ap.len(), s368.len());
+    for i in ap.iter().filter(|x| s368.binary_search(x).is_err()) {
+        println!("extra mode {} n = {:?}", i, hr::mode_m(*i as usize, 32));
+    }
+    let zs: Vec<_> = ov.z_modes.iter().map(|&i| hr::mode_m(i as usize, 32)).collect();
+    println!("Z: {:?}", zs);
+}

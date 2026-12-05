@@ -42,9 +42,9 @@ Turn the walk a fraction further along one direction, and its speed limit along 
 These fall out last. The walk has one more direction than the three we see, and a wall across it. With the wall at the horizon the proton is safe in 3,649 of 3,851 versions. A cell two Planck lengths wide holds one unit of information and puts the horizon where it is measured. Dark energy has two portions at every scale: a fixed core, and a priced, organised portion.
 *The campaigns:* which fields count on the wall; the first heat; one set of values for everything at once.
 
-**12. This reality is one reading.**
-The same beat can be cut in more than one way. Every cut gives the same walk, and a different world read from it: 2,048 on the grid searched so far. The cuts are worlds on one braid. Our reality is one aspect of that larger process. We call the larger process **the weave**.
-*The campaign:* which reading is ours, how many are truly different, and whether one state is shared by all or special to one.
+**12. Our world is the special one.**
+The same beat can be cut into smaller steps. Each way of cutting gives the same walk, but a different world. We have found 2,048 so far. Ours has the fewest steps: five to a frame. It also pays the highest price. In ours, a particle that interacts slows by `0.0205`. With six, seven or nine steps, it slows by `0.0186`, `0.0184` or `0.0182`. Ours is the only one with a short, exact formula for its number. It is also the only frame that treats left and right the same. In it, light has one top speed in every direction. The other worlds are finer readings of our own beat. We call the whole thing **the weave**.
+*The campaign:* Does ours stay the highest of all 2,048, and what picks it?
 
 ### How to hold the line
 

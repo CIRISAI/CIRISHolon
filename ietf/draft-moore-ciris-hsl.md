@@ -42,6 +42,12 @@ informative:
     date: 2026-11
     seriesinfo:
       Internet-Draft: draft-moore-scitt-ciris-ceg-05
+  CCAP:
+    title: "CIRIS Crypto Agility Plan"
+    author:
+      - name: Eric Moore
+    date: 2026-12
+    target: https://github.com/CIRISAI/CIRISStandards/blob/main/ccap/CCAP.md
 
 --- abstract
 
@@ -1012,7 +1018,7 @@ A (`digest_alg_unregistered`), with a token of its own so that a party
 can tell "I do not hold this algorithm" from "this word is misspelt".
 
 **Digests where statements are governed.** Five rules hold wherever these statements are
-carried as signed rows ({{governed}}). They follow the CIRIS Crypto Agility Plan (CCAP,
+carried as signed rows ({{governed}}). They follow the CIRIS Crypto Agility Plan ({{CCAP}},
 sections 1 and 2) and CC 2.6.1.13. The compiler of this draft checks files in one
 repository, holds no bundle, and applies none of them.
 

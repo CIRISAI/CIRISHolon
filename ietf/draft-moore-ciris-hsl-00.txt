@@ -154,8 +154,8 @@ Internet-Draft                     HSL                     December 2026
      18.1.  Normative References . . . . . . . . . . . . . . . . . .  65
      18.2.  Informative References . . . . . . . . . . . . . . . . .  65
    Appendix A.  Uses . . . . . . . . . . . . . . . . . . . . . . . .  66
-   Appendix B.  The Schema in CDDL . . . . . . . . . . . . . . . . .  67
-   Appendix C.  Change Notes . . . . . . . . . . . . . . . . . . . .  74
+   Appendix B.  The Schema in CDDL . . . . . . . . . . . . . . . . .  68
+   Appendix C.  Change Notes . . . . . . . . . . . . . . . . . . . .  75
    Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  75
    Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  75
 
@@ -1923,9 +1923,9 @@ Internet-Draft                     HSL                     December 2026
 
    *Digests where statements are governed.* Five rules hold wherever
    these statements are carried as signed rows (Section 11).  They
-   follow the CIRIS Crypto Agility Plan (CCAP, sections 1 and 2) and CC
-   2.6.1.13.  The compiler of this draft checks files in one repository,
-   holds no bundle, and applies none of them.
+   follow the CIRIS Crypto Agility Plan ([CCAP], sections 1 and 2) and
+   CC 2.6.1.13.  The compiler of this draft checks files in one
+   repository, holds no bundle, and applies none of them.
 
    1.  _Who says a form is in force._ The table above is the list of
        words a statement can be parsed with.  It does not say which
@@ -3642,6 +3642,10 @@ Moore                      Expires 7 June 2027                 [Page 65]
 Internet-Draft                     HSL                     December 2026
 
 
+   [CCAP]     Moore, E., "CIRIS Crypto Agility Plan", December 2026,
+              <https://github.com/CIRISAI/CIRISStandards/blob/main/ccap/
+              CCAP.md>.
+
    [I-D.moore-scitt-ciris-ceg]
               Moore, E., "Signed Attestation Rows of the CIRIS Epistemic
               Grammar and Their Relationship to SCITT", Work in
@@ -3674,6 +3678,26 @@ Appendix A.  Uses
    basis, and a fractional hop is unbounded.  A read says whether it
    falls before or after the step.
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 7 June 2027                 [Page 66]
+
+Internet-Draft                     HSL                     December 2026
+
+
    *A block language and an agent's context policy* (as relayed; no
    record of either is held in the declaring repository).  A system is a
    thing.  A stage is a reader.  A policy version is a policy cut, named
@@ -3688,15 +3712,6 @@ Appendix A.  Uses
    manifest as one object with one digest, so that the joint of what all
    stages were shown can be asked of one thing.  The use waits on a
    reader kind for a stage (Section 6.5).
-
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 66]
-
-Internet-Draft                     HSL                     December 2026
-
 
    *Scene certificates.* A scene is a generated holon, and its
    certificate is a section law and a transport cost against a frozen
@@ -3729,6 +3744,16 @@ Internet-Draft                     HSL                     December 2026
    independent operator, no second architecture and no method that finds
    a hidden route.
 
+
+
+
+
+
+Moore                      Expires 7 June 2027                 [Page 67]
+
+Internet-Draft                     HSL                     December 2026
+
+
 Appendix B.  The Schema in CDDL
 
    The following is the schema of version 0 as written in the register
@@ -3746,14 +3771,6 @@ Appendix B.  The Schema in CDDL
    ; Three kinds of statement are files of their own: thing, cut
    ; and stake. A read and a certificate are members of a thing.
    ; The closed vocabularies are restated for a reader;
-
-
-
-Moore                      Expires 7 June 2027                 [Page 67]
-
-Internet-Draft                     HSL                     December 2026
-
-
    ; standard/vocabulary.json is the one copy.
    ; standard/holon_decl.cddl is the schema of ciris/holon-decl/0
    ; and is not changed.
@@ -3785,6 +3802,14 @@ Internet-Draft                     HSL                     December 2026
        ? source: [+ reference]
      }],
      ? source: [+ reference],
+
+
+
+Moore                      Expires 7 June 2027                 [Page 68]
+
+Internet-Draft                     HSL                     December 2026
+
+
      views: [* view],
      reads: [* read],
      ? regime: text1,
@@ -3802,14 +3827,6 @@ Internet-Draft                     HSL                     December 2026
      ? kill: { text: text1, stated_at: date },
      ? draw: draw,
      ? price: price,
-
-
-
-Moore                      Expires 7 June 2027                 [Page 68]
-
-Internet-Draft                     HSL                     December 2026
-
-
      ? evidence: [+ evidence],
      ? plants: [+ {
        what: text1,
@@ -3841,6 +3858,14 @@ Internet-Draft                     HSL                     December 2026
    }
 
    ; ---------------------------------------------- read (4.3)
+
+
+
+Moore                      Expires 7 June 2027                 [Page 69]
+
+Internet-Draft                     HSL                     December 2026
+
+
    read = {
      ; unique among the thing's reads
      id: text1,
@@ -3858,14 +3883,6 @@ Internet-Draft                     HSL                     December 2026
 
    reader = {
      id: text1,
-
-
-
-Moore                      Expires 7 June 2027                 [Page 69]
-
-Internet-Draft                     HSL                     December 2026
-
-
      kind: "renderer" / "tier_above" / "law" / "person"
        / "verifier" / "dependent" / "target",
      ? budget: { quantity: text1, bound: bound-number, unit: unit }
@@ -3897,6 +3914,14 @@ Internet-Draft                     HSL                     December 2026
    }
 
    joint = {
+
+
+
+Moore                      Expires 7 June 2027                 [Page 70]
+
+Internet-Draft                     HSL                     December 2026
+
+
      is: "single" / "held" / "nothing" / "not_measured",
      ? holds: text1,
      ? measured_by: text1,
@@ -3914,14 +3939,6 @@ Internet-Draft                     HSL                     December 2026
      ; phase B: not below zero (bound_negative)
      ? bound: { value: value, unit: unit },
      ? basis: "price" / "realised",
-
-
-
-Moore                      Expires 7 June 2027                 [Page 70]
-
-Internet-Draft                     HSL                     December 2026
-
-
      ? evidence: [* evidence],
      ? parts: {
        ? section_law: { evidence: [* evidence] },
@@ -3953,6 +3970,14 @@ Internet-Draft                     HSL                     December 2026
    reach = cone / unbounded / not-stated
    ; phase B: basis is a file (reach_unbacked)
    cone = {
+
+
+
+Moore                      Expires 7 June 2027                 [Page 71]
+
+Internet-Draft                     HSL                     December 2026
+
+
      kind: "cone",
      size: bound-number,
      unit: unit,
@@ -3970,14 +3995,6 @@ Internet-Draft                     HSL                     December 2026
      statement: "cut",
      id: holon-id,
      name: text1,
-
-
-
-Moore                      Expires 7 June 2027                 [Page 71]
-
-Internet-Draft                     HSL                     December 2026
-
-
      plain: text1,
      kind: "grouping" / "policy" / "frame",
      ; phase B: true on at most one cut of a register
@@ -4009,6 +4026,14 @@ Internet-Draft                     HSL                     December 2026
      state: "not_scored" / "scored",
      ; only with "scored", and required then
      ? read: {
+
+
+
+Moore                      Expires 7 June 2027                 [Page 72]
+
+Internet-Draft                     HSL                     December 2026
+
+
        branches: [+ text1],
        at: date,
        evidence: [+ evidence]
@@ -4026,14 +4051,6 @@ Internet-Draft                     HSL                     December 2026
    ; [lo, hi] (exact_enclosure_wrong).
    value = number / exact
    exact = {
-
-
-
-Moore                      Expires 7 June 2027                 [Page 72]
-
-Internet-Draft                     HSL                     December 2026
-
-
      field: "q" / "q_sqrt2",
      coefficients: [+ int],
      denominator: uint,
@@ -4065,6 +4082,14 @@ Internet-Draft                     HSL                     December 2026
      ? commit: text1,
      ? cut: holon-id
    } / {
+
+
+
+Moore                      Expires 7 June 2027                 [Page 73]
+
+Internet-Draft                     HSL                     December 2026
+
+
      run: text1,
      inputs: [+ { digest: digest, name: text1 }
        / { tree: text1, repository: text1 }],
@@ -4081,14 +4106,6 @@ Internet-Draft                     HSL                     December 2026
      external: text1,
      ? edition: text1
    }
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 73]
-
-Internet-Draft                     HSL                     December 2026
-
 
    text1 = tstr .regexp "[^\\n\\r]*[^ \\t\\r\\n][^\\n\\r]*"
    holon-id = tstr .regexp
@@ -4121,6 +4138,14 @@ Internet-Draft                     HSL                     December 2026
      marks: [* mark],
      label: text1,
      ? join_below: join,
+
+
+
+Moore                      Expires 7 June 2027                 [Page 74]
+
+Internet-Draft                     HSL                     December 2026
+
+
      ? join_above: join,
      ? fade_owed: text1,
      ? rung: text1,
@@ -4138,14 +4163,6 @@ Appendix C.  Change Notes
    updated afterwards; its review records are in standard/REVIEW-
    2026-11-23.md of the declaring repository.  The HSL design of
    2026-12-04 (standard/HSL-DRAFT.md) has had no review.  Not reviewed:
-
-
-
-Moore                      Expires 7 June 2027                 [Page 74]
-
-Internet-Draft                     HSL                     December 2026
-
-
    the five statements, the joint, the cut, the stake, the exact values,
    the migration rule, and every new check (Section 7).
 
@@ -4162,23 +4179,6 @@ Author's Address
    Eric Moore
    CIRIS L3C
    Email: eric@ciris.ai
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

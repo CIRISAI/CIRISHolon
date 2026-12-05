@@ -255,7 +255,7 @@ A cut is the context a claim is made in. It is a file of its own in the register
 |---|---|---|
 | `spec` | yes | `ciris/hsl/0` |
 | `statement` | yes | `cut` |
-| `id` | yes | lower-case words joined by full stops |
+| `id` | yes | lower-case words of letters, digits and underscores, joined by full stops, at most 128 bytes |
 | `name`, `plain` | yes | its name, and one or two plain sentences saying what is read together |
 | `kind` | yes | `grouping`, `policy` or `frame` (Section 5.6) |
 | `default` | no | `true` on exactly one cut of a register |
@@ -290,7 +290,7 @@ A read replaces `views[].consumers`. It is a member of a thing's `reads`.
 
 | member | required | what it holds |
 |---|---|---|
-| `id` | yes | one line of text, unique among the thing's reads |
+| `id` | yes | one line of text of at most 128 bytes, unique among the thing's reads |
 | `cut` | no | the id of a cut of the register, or `{ digest, name }`. Absent: the register's default |
 | `readers` | yes | a list of one or more readers. It is a SET: its order carries no meaning, and no id occurs twice |
 | `order` | two or more readers | `{ among, sequence?, step?, evidence? }` (Section 5.7) |
@@ -346,7 +346,7 @@ A stake is a claim frozen before its run. It is a file of its own in the registe
 |---|---|---|
 | `spec` | yes | `ciris/hsl/0` |
 | `statement` | yes | `stake` |
-| `id` | yes | lower-case words joined by full stops |
+| `id` | yes | lower-case words of letters, digits and underscores, joined by full stops, at most 128 bytes |
 | `name`, `plain` | yes | its name, and what was staked, in one or two plain sentences |
 | `stake` | yes | `{ path, digest }`: the stake's file as frozen, and its digest |
 | `frozen_at` | yes | the date frozen |
@@ -709,7 +709,7 @@ digest, its readers, its order and its joint word, so that a `not_measured` join
 the register and not only in a file.
 
 The register holds 67 declarations of `ciris/holon-decl/0`: 53 hold and 14 are pending, by
-the compiler's run of 2026-12-04. None has been converted. What follows is the rule.
+the compiler's run of 2026-12-04. All have since been converted, and the register holds `ciris/hsl/0`. What follows is the rule.
 
 ### 7.1. The migration rule
 

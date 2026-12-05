@@ -102,10 +102,10 @@ Table of Contents
      5.1.  Thing . . . . . . . . . . . . . . . . . . . . . . . . . .  13
      5.2.  Cut . . . . . . . . . . . . . . . . . . . . . . . . . . .  15
      5.3.  Read  . . . . . . . . . . . . . . . . . . . . . . . . . .  17
-     5.4.  Certificate . . . . . . . . . . . . . . . . . . . . . . .  18
-     5.5.  Stake . . . . . . . . . . . . . . . . . . . . . . . . . .  19
-   6.  The Closed Vocabularies . . . . . . . . . . . . . . . . . . .  21
-     6.1.  Status: How the Declarer Knows  . . . . . . . . . . . . .  21
+     5.4.  Certificate . . . . . . . . . . . . . . . . . . . . . . .  19
+     5.5.  Stake . . . . . . . . . . . . . . . . . . . . . . . . . .  20
+   6.  The Closed Vocabularies . . . . . . . . . . . . . . . . . . .  22
+     6.1.  Status: How the Declarer Knows  . . . . . . . . . . . . .  22
 
 
 
@@ -114,50 +114,50 @@ Moore                      Expires 7 June 2027                  [Page 2]
 Internet-Draft                     HSL                     December 2026
 
 
-     6.2.  Standing: What It Is to the Ladder  . . . . . . . . . . .  22
-     6.3.  Step  . . . . . . . . . . . . . . . . . . . . . . . . . .  23
-     6.4.  Relation to What Is Below . . . . . . . . . . . . . . . .  24
-       6.4.1.  Reach . . . . . . . . . . . . . . . . . . . . . . . .  25
-     6.5.  Readers, Budgets and Positions  . . . . . . . . . . . . .  25
-     6.6.  Kinds of Cut  . . . . . . . . . . . . . . . . . . . . . .  27
-     6.7.  Order . . . . . . . . . . . . . . . . . . . . . . . . . .  27
-     6.8.  The Joint . . . . . . . . . . . . . . . . . . . . . . . .  28
-     6.9.  Read Against Step: A Reader That Acts . . . . . . . . . .  30
-     6.10. Certificates  . . . . . . . . . . . . . . . . . . . . . .  30
-       6.10.1.  The Price  . . . . . . . . . . . . . . . . . . . . .  31
-       6.10.2.  Exact Values . . . . . . . . . . . . . . . . . . . .  32
-       6.10.3.  Quotations . . . . . . . . . . . . . . . . . . . . .  33
-     6.11. Marks, Labels and Joins . . . . . . . . . . . . . . . . .  33
-     6.12. Members for a Thing That Is Checked, Not Measured . . . .  33
-     6.13. The States of a Stake . . . . . . . . . . . . . . . . . .  34
-     6.14. Digests . . . . . . . . . . . . . . . . . . . . . . . . .  34
-   7.  The Checks and the Three Answers  . . . . . . . . . . . . . .  36
-     7.1.  Phase A, Shape  . . . . . . . . . . . . . . . . . . . . .  37
-     7.2.  Phase B, Meaning  . . . . . . . . . . . . . . . . . . . .  37
-   8.  The Register  . . . . . . . . . . . . . . . . . . . . . . . .  44
-     8.1.  The Migration Rule  . . . . . . . . . . . . . . . . . . .  44
-     8.2.  Both Forms Until the Freeze . . . . . . . . . . . . . . .  45
-     8.3.  One Read, Before and After  . . . . . . . . . . . . . . .  46
-   9.  Known Answers to Add  . . . . . . . . . . . . . . . . . . . .  47
-   10. What the Claims Mean  . . . . . . . . . . . . . . . . . . . .  51
-   11. Being Governed: Carriage as Signed Rows . . . . . . . . . . .  51
-   12. What Is Not Claimed, and What Is Weak . . . . . . . . . . . .  55
-   13. Relationship to Other Work  . . . . . . . . . . . . . . . . .  58
-     13.1.  Signed Rows  . . . . . . . . . . . . . . . . . . . . . .  58
-     13.2.  Prior Work . . . . . . . . . . . . . . . . . . . . . . .  58
-   14. Implementation Status . . . . . . . . . . . . . . . . . . . .  59
-   15. Security Considerations . . . . . . . . . . . . . . . . . . .  60
-     15.1.  Holons as Information Hazards  . . . . . . . . . . . . .  62
-   16. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  64
-   17. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  65
-   18. References  . . . . . . . . . . . . . . . . . . . . . . . . .  65
-     18.1.  Normative References . . . . . . . . . . . . . . . . . .  65
-     18.2.  Informative References . . . . . . . . . . . . . . . . .  65
-   Appendix A.  Uses . . . . . . . . . . . . . . . . . . . . . . . .  66
-   Appendix B.  The Schema in CDDL . . . . . . . . . . . . . . . . .  68
-   Appendix C.  Change Notes . . . . . . . . . . . . . . . . . . . .  75
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  75
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  75
+     6.2.  Standing: What It Is to the Ladder  . . . . . . . . . . .  23
+     6.3.  Step  . . . . . . . . . . . . . . . . . . . . . . . . . .  25
+     6.4.  Relation to What Is Below . . . . . . . . . . . . . . . .  25
+       6.4.1.  Reach . . . . . . . . . . . . . . . . . . . . . . . .  26
+     6.5.  Readers, Budgets and Positions  . . . . . . . . . . . . .  27
+     6.6.  Kinds of Cut  . . . . . . . . . . . . . . . . . . . . . .  28
+     6.7.  Order . . . . . . . . . . . . . . . . . . . . . . . . . .  28
+     6.8.  The Joint . . . . . . . . . . . . . . . . . . . . . . . .  29
+     6.9.  Read Against Step: A Reader That Acts . . . . . . . . . .  31
+     6.10. Certificates  . . . . . . . . . . . . . . . . . . . . . .  31
+       6.10.1.  The Price  . . . . . . . . . . . . . . . . . . . . .  32
+       6.10.2.  Exact Values . . . . . . . . . . . . . . . . . . . .  33
+       6.10.3.  Quotations . . . . . . . . . . . . . . . . . . . . .  34
+     6.11. Marks, Labels and Joins . . . . . . . . . . . . . . . . .  34
+     6.12. Members for a Thing That Is Checked, Not Measured . . . .  34
+     6.13. The States of a Stake . . . . . . . . . . . . . . . . . .  35
+     6.14. Digests . . . . . . . . . . . . . . . . . . . . . . . . .  35
+   7.  The Checks and the Three Answers  . . . . . . . . . . . . . .  37
+     7.1.  Phase A, Shape  . . . . . . . . . . . . . . . . . . . . .  38
+     7.2.  Phase B, Meaning  . . . . . . . . . . . . . . . . . . . .  38
+   8.  The Register  . . . . . . . . . . . . . . . . . . . . . . . .  45
+     8.1.  The Migration Rule  . . . . . . . . . . . . . . . . . . .  45
+     8.2.  Both Forms Until the Freeze . . . . . . . . . . . . . . .  46
+     8.3.  One Read, Before and After  . . . . . . . . . . . . . . .  47
+   9.  Known Answers to Add  . . . . . . . . . . . . . . . . . . . .  48
+   10. What the Claims Mean  . . . . . . . . . . . . . . . . . . . .  52
+   11. Being Governed: Carriage as Signed Rows . . . . . . . . . . .  52
+   12. What Is Not Claimed, and What Is Weak . . . . . . . . . . . .  56
+   13. Relationship to Other Work  . . . . . . . . . . . . . . . . .  59
+     13.1.  Signed Rows  . . . . . . . . . . . . . . . . . . . . . .  59
+     13.2.  Prior Work . . . . . . . . . . . . . . . . . . . . . . .  59
+   14. Implementation Status . . . . . . . . . . . . . . . . . . . .  60
+   15. Security Considerations . . . . . . . . . . . . . . . . . . .  61
+     15.1.  Holons as Information Hazards  . . . . . . . . . . . . .  63
+   16. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  65
+   17. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  66
+   18. References  . . . . . . . . . . . . . . . . . . . . . . . . .  66
+     18.1.  Normative References . . . . . . . . . . . . . . . . . .  66
+     18.2.  Informative References . . . . . . . . . . . . . . . . .  66
+   Appendix A.  Uses . . . . . . . . . . . . . . . . . . . . . . . .  67
+   Appendix B.  The Schema in CDDL . . . . . . . . . . . . . . . . .  69
+   Appendix C.  Change Notes . . . . . . . . . . . . . . . . . . . .  76
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  76
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  76
 
 
 
@@ -709,8 +709,10 @@ Internet-Draft                     HSL                     December 2026
    +----------------+-------------+-----------------------------------+
    | statement      | no          | thing when present                |
    +----------------+-------------+-----------------------------------+
-   | id             | yes         | lower-case words joined by full   |
-   |                |             | stops: ladder.atoms, air          |
+   | id             | yes         | lower-case words of letters,      |
+   |                |             | digits and underscores, joined by |
+   |                |             | full stops, at most 128 bytes:    |
+   |                |             | ladder.atoms, air                 |
    +----------------+-------------+-----------------------------------+
    | name, plain    | yes         | its name, and one or two plain    |
    |                |             | sentences saying what it is       |
@@ -720,8 +722,6 @@ Internet-Draft                     HSL                     December 2026
    | standing       | yes         | Section 6.2                       |
    +----------------+-------------+-----------------------------------+
    | carrier        | yes         | state, in words; unit_log10_m     |
-   |                |             | where it has a length             |
-   +----------------+-------------+-----------------------------------+
 
 
 
@@ -730,6 +730,8 @@ Moore                      Expires 7 June 2027                 [Page 13]
 Internet-Draft                     HSL                     December 2026
 
 
+   |                |             | where it has a length             |
+   +----------------+-------------+-----------------------------------+
    | step           | yes         | kind (Section 6.3); for computed, |
    |                |             | exactly one of engine (a file of  |
    |                |             | the repository) and               |
@@ -776,8 +778,6 @@ Internet-Draft                     HSL                     December 2026
    |                |             | certificates (Section 5.4).  [ {  |
    |                |             | "kind": "none" } ] says there is  |
    |                |             | none.  Replaces certificate       |
-   +----------------+-------------+-----------------------------------+
-   | price          | tier and    | Section 6.10.1.  for names a read |
 
 
 
@@ -786,6 +786,8 @@ Moore                      Expires 7 June 2027                 [Page 14]
 Internet-Draft                     HSL                     December 2026
 
 
+   +----------------+-------------+-----------------------------------+
+   | price          | tier and    | Section 6.10.1.  for names a read |
    |                | sector (a   | and a reader.  It MAY carry       |
    |                | recorded    | stake, and its value MAY be exact |
    |                | row may)    |                                   |
@@ -835,61 +837,59 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-
-
 Moore                      Expires 7 June 2027                 [Page 15]
 
 Internet-Draft                     HSL                     December 2026
 
 
-   +==============+==========+========================================+
-   | member       | required | what it holds                          |
-   +==============+==========+========================================+
-   | spec         | yes      | ciris/hsl/0                            |
-   +--------------+----------+----------------------------------------+
-   | statement    | yes      | cut                                    |
-   +--------------+----------+----------------------------------------+
-   | id           | yes      | lower-case words joined by full stops  |
-   +--------------+----------+----------------------------------------+
-   | name, plain  | yes      | its name, and one or two plain         |
-   |              |          | sentences saying what is read together |
-   +--------------+----------+----------------------------------------+
-   | kind         | yes      | grouping, policy or frame              |
-   |              |          | (Section 6.6)                          |
-   +--------------+----------+----------------------------------------+
-   | default      | no       | true on exactly one cut of a register  |
-   +--------------+----------+----------------------------------------+
-   | cycles       | grouping | a list of { id, length, unit }: a      |
-   |              | (others  | named cycle, its number of places, and |
-   |              | may)     | the unit of one place                  |
-   +--------------+----------+----------------------------------------+
-   | groups       | grouping | { cycle, parts }: parts is a list of   |
-   |              |          | lists of places, in order: each inner  |
-   |              |          | list is what is read together          |
-   +--------------+----------+----------------------------------------+
-   | version      | policy   | the policy's own version word          |
-   +--------------+----------+----------------------------------------+
-   | definition   | grouping | evidence: the file that defines the    |
-   |              | and      | cut, with its digest                   |
-   |              | policy   |                                        |
-   +--------------+----------+----------------------------------------+
-   | source       | frame    | references, as for a thing             |
-   +--------------+----------+----------------------------------------+
-   | shares_with  | no       | { cut, evidence }: this cut and the    |
-   |              |          | named one are cuts of one process.     |
-   |              |          | The evidence is REQUIRED               |
-   +--------------+----------+----------------------------------------+
-   | not_claimed, | no       | free text, never checked               |
-   | owed         |          |                                        |
-   +--------------+----------+----------------------------------------+
+     +==============+==========+=====================================+
+     | member       | required | what it holds                       |
+     +==============+==========+=====================================+
+     | spec         | yes      | ciris/hsl/0                         |
+     +--------------+----------+-------------------------------------+
+     | statement    | yes      | cut                                 |
+     +--------------+----------+-------------------------------------+
+     | id           | yes      | lower-case words of letters, digits |
+     |              |          | and underscores, joined by full     |
+     |              |          | stops, at most 128 bytes            |
+     +--------------+----------+-------------------------------------+
+     | name, plain  | yes      | its name, and one or two plain      |
+     |              |          | sentences saying what is read       |
+     |              |          | together                            |
+     +--------------+----------+-------------------------------------+
+     | kind         | yes      | grouping, policy or frame           |
+     |              |          | (Section 6.6)                       |
+     +--------------+----------+-------------------------------------+
+     | default      | no       | true on exactly one cut of a        |
+     |              |          | register                            |
+     +--------------+----------+-------------------------------------+
+     | cycles       | grouping | a list of { id, length, unit }: a   |
+     |              | (others  | named cycle, its number of places,  |
+     |              | may)     | and the unit of one place           |
+     +--------------+----------+-------------------------------------+
+     | groups       | grouping | { cycle, parts }: parts is a list   |
+     |              |          | of lists of places, in order: each  |
+     |              |          | inner list is what is read together |
+     +--------------+----------+-------------------------------------+
+     | version      | policy   | the policy's own version word       |
+     +--------------+----------+-------------------------------------+
+     | definition   | grouping | evidence: the file that defines the |
+     |              | and      | cut, with its digest                |
+     |              | policy   |                                     |
+     +--------------+----------+-------------------------------------+
+     | source       | frame    | references, as for a thing          |
+     +--------------+----------+-------------------------------------+
+     | shares_with  | no       | { cut, evidence }: this cut and the |
+     |              |          | named one are cuts of one process.  |
+     |              |          | The evidence is REQUIRED            |
+     +--------------+----------+-------------------------------------+
+     | not_claimed, | no       | free text, never checked            |
+     | owed         |          |                                     |
+     +--------------+----------+-------------------------------------+
 
-                                 Table 3
+                                  Table 3
 
    A place is a whole number from 1 to the cycle's length.
-
-   A cut is named by digest.  Its name is the digest of the stored bytes
-   of its statement, under the algorithm of Section 6.14.  Inside a
-   register a read names a cut by id and the compiler resolves the id to
 
 
 
@@ -898,6 +898,9 @@ Moore                      Expires 7 June 2027                 [Page 16]
 Internet-Draft                     HSL                     December 2026
 
 
+   A cut is named by digest.  Its name is the digest of the stored bytes
+   of its statement, under the algorithm of Section 6.14.  Inside a
+   register a read names a cut by id and the compiler resolves the id to
    the digest.  The generated register and every prototype row print the
    digest.  A read MAY name a cut held elsewhere as { digest, name };
    the answer is then pending.
@@ -919,11 +922,43 @@ Internet-Draft                     HSL                     December 2026
    A read replaces views[].consumers.  It is a member of a thing's
    reads.
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 7 June 2027                 [Page 17]
+
+Internet-Draft                     HSL                     December 2026
+
+
     +=========+==========+===========================================+
     | member  | required | what it holds                             |
     +=========+==========+===========================================+
-    | id      | yes      | one line of text, unique among the        |
-    |         |          | thing's reads                             |
+    | id      | yes      | one line of text of at most 128 bytes,    |
+    |         |          | unique among the thing's reads            |
     +---------+----------+-------------------------------------------+
     | cut     | no       | the id of a cut of the register, or {     |
     |         |          | digest, name }.  Absent: the register's   |
@@ -947,14 +982,33 @@ Internet-Draft                     HSL                     December 2026
 
                                  Table 4
 
+   A reader:
 
 
-Moore                      Expires 7 June 2027                 [Page 17]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 7 June 2027                 [Page 18]
 
 Internet-Draft                     HSL                     December 2026
 
-
-   A reader:
 
      +=============+==========+=====================================+
      | member      | required | what it holds                       |
@@ -1005,7 +1059,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 18]
+
+
+Moore                      Expires 7 June 2027                 [Page 19]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -1061,7 +1117,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 19]
+Moore                      Expires 7 June 2027                 [Page 20]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -1073,8 +1129,9 @@ Internet-Draft                     HSL                     December 2026
    +--------------+----------+-----------------------------------------+
    | statement    | yes      | stake                                   |
    +--------------+----------+-----------------------------------------+
-   | id           | yes      | lower-case words joined by full         |
-   |              |          | stops                                   |
+   | id           | yes      | lower-case words of letters,            |
+   |              |          | digits and underscores, joined          |
+   |              |          | by full stops, at most 128 bytes        |
    +--------------+----------+-----------------------------------------+
    | name, plain  | yes      | its name, and what was staked,          |
    |              |          | in one or two plain sentences           |
@@ -1085,16 +1142,16 @@ Internet-Draft                     HSL                     December 2026
    | frozen_at    | yes      | the date frozen                         |
    +--------------+----------+-----------------------------------------+
    | amendments   | no       | a list of { path, digest, at }:         |
-   |              |          | each amendment, committed               |
-   |              |          | before the run it changes               |
+   |              |          | each amendment, committed before        |
+   |              |          | the run it changes                      |
    +--------------+----------+-----------------------------------------+
    | branches     | yes      | a list of one or more { id,             |
    |              |          | line?, says }: each named               |
-   |              |          | branch, the line of the stake           |
-   |              |          | it belongs to, and what it says         |
+   |              |          | branch, the line of the stake it        |
+   |              |          | belongs to, and what it says            |
    +--------------+----------+-----------------------------------------+
-   | for          | no       | a list of { holon, read? }:             |
-   |              |          | what the stake is about                 |
+   | for          | no       | a list of { holon, read? }: what        |
+   |              |          | the stake is about                      |
    +--------------+----------+-----------------------------------------+
    | state        | yes      | not_scored or scored                    |
    |              |          | (Section 6.13)                          |
@@ -1109,18 +1166,23 @@ Internet-Draft                     HSL                     December 2026
 
                                   Table 7
 
+
+
+
+
+
+
+
+Moore                      Expires 7 June 2027                 [Page 21]
+
+Internet-Draft                     HSL                     December 2026
+
+
    not_scored is a legitimate state.  A stake that is not_scored and
    well formed holds: it says a claim was frozen with these bytes on
    this date, and no more.  This is the member for "evidence stated,
    score withheld".  A stake whose record is sealed is not_scored here
    until its owner reads it.
-
-
-
-Moore                      Expires 7 June 2027                 [Page 20]
-
-Internet-Draft                     HSL                     December 2026
-
 
    A certificate or a price MAY name a stake.  If the thing is measured,
    or the certificate's basis is realised, the stake MUST be scored
@@ -1164,20 +1226,20 @@ Internet-Draft                     HSL                     December 2026
      +----------------+--------------------------+------------------+
      | illustration   | a picture                | NO certificate;  |
      |                |                          | a draw view with |
+
+
+
+Moore                      Expires 7 June 2027                 [Page 22]
+
+Internet-Draft                     HSL                     December 2026
+
+
      |                |                          | a label          |
      +----------------+--------------------------+------------------+
      | proved,        | the thing is checked,    | evidence that    |
      | model_checked, | not measured             | includes a check |
      | case_checked   | (Section 6.12)           | run              |
      +----------------+--------------------------+------------------+
-
-
-
-Moore                      Expires 7 June 2027                 [Page 21]
-
-Internet-Draft                     HSL                     December 2026
-
-
      | unchecked      | nobody has checked it    | nothing          |
      +----------------+--------------------------+------------------+
 
@@ -1220,20 +1282,20 @@ Internet-Draft                     HSL                     December 2026
     |          | shown or     |                                       |
     |          | used with no |                                       |
     |          | closure      |                                       |
+
+
+
+Moore                      Expires 7 June 2027                 [Page 23]
+
+Internet-Draft                     HSL                     December 2026
+
+
     |          | claim        |                                       |
     +----------+--------------+---------------------------------------+
     | input    | taken from   | nothing more                          |
     |          | outside the  |                                       |
     |          | ladder       |                                       |
     +----------+--------------+---------------------------------------+
-
-
-
-Moore                      Expires 7 June 2027                 [Page 22]
-
-Internet-Draft                     HSL                     December 2026
-
-
     | medium   | something    | at least one view                     |
     |          | others are   |                                       |
     |          | seen through |                                       |
@@ -1269,6 +1331,21 @@ Internet-Draft                     HSL                     December 2026
    standing, a certificate that is given MUST name what it is for
    (Section 5.4).
 
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 7 June 2027                 [Page 24]
+
+Internet-Draft                     HSL                     December 2026
+
+
 6.3.  Step
 
            +===========+=======================================+
@@ -1282,14 +1359,6 @@ Internet-Draft                     HSL                     December 2026
            +-----------+---------------------------------------+
            | generated | built by rule from a seed.  It has no |
            |           | dynamics: motion shown is animation   |
-
-
-
-Moore                      Expires 7 June 2027                 [Page 23]
-
-Internet-Draft                     HSL                     December 2026
-
-
            +-----------+---------------------------------------+
            | measured  | its motion is read from a record      |
            +-----------+---------------------------------------+
@@ -1325,6 +1394,14 @@ Internet-Draft                     HSL                     December 2026
    |               |                   |          | honest            |
    +---------------+-------------------+----------+-------------------+
 
+
+
+
+Moore                      Expires 7 June 2027                 [Page 25]
+
+Internet-Draft                     HSL                     December 2026
+
+
                                  Table 11
 
    function and theory_change are the rule the scale ladder's code
@@ -1334,17 +1411,6 @@ Internet-Draft                     HSL                     December 2026
    checked beyond the basis file existing.  shared_edge is a weaker
    claim than function, and version 0 lets it pass without a written
    debt.  That is a leniency of this version, not a finding.
-
-
-
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 24]
-
-Internet-Draft                     HSL                     December 2026
-
 
 6.4.1.  Reach
 
@@ -1381,6 +1447,17 @@ Internet-Draft                     HSL                     December 2026
    never assumed: no check, and no reader of a register, may take
    not_stated for a cone.
 
+
+
+
+
+
+
+Moore                      Expires 7 June 2027                 [Page 26]
+
+Internet-Draft                     HSL                     December 2026
+
+
 6.5.  Readers, Budgets and Positions
 
    A reader's kind is a consumer's of the holon declaration:
@@ -1394,13 +1471,6 @@ Internet-Draft                     HSL                     December 2026
 
    *  target, the stated quantity a gate, a stake or a search was read
       against; it is not a law, and it MUST cite stated likewise;
-
-
-
-Moore                      Expires 7 June 2027                 [Page 25]
-
-Internet-Draft                     HSL                     December 2026
-
 
    *  person;
 
@@ -1437,6 +1507,13 @@ Internet-Draft                     HSL                     December 2026
 
                                   Table 13
 
+
+
+Moore                      Expires 7 June 2027                 [Page 27]
+
+Internet-Draft                     HSL                     December 2026
+
+
    A position is { cycle, at }.  cycle MUST be a cycle of the read's cut
    and at a place of it (position_unresolved).  On the walk the beat is
    a cycle of 15 places, and a pattern held at positions 2, 4 and 8 is
@@ -1447,16 +1524,6 @@ Internet-Draft                     HSL                     December 2026
    pipeline, is proposed and is not in this document: none of the kinds
    above fits a stage, so the agent's use in Appendix A waits on that
    word.
-
-
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 26]
-
-Internet-Draft                     HSL                     December 2026
-
 
 6.6.  Kinds of Cut
 
@@ -1498,18 +1565,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 27]
+Moore                      Expires 7 June 2027                 [Page 28]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -1565,7 +1621,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 28]
+Moore                      Expires 7 June 2027                 [Page 29]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -1621,7 +1677,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 29]
+Moore                      Expires 7 June 2027                 [Page 30]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -1677,7 +1733,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 30]
+Moore                      Expires 7 June 2027                 [Page 31]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -1733,7 +1789,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 31]
+Moore                      Expires 7 June 2027                 [Page 32]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -1789,7 +1845,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 32]
+Moore                      Expires 7 June 2027                 [Page 33]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -1845,7 +1901,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 33]
+Moore                      Expires 7 June 2027                 [Page 34]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -1901,7 +1957,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 34]
+Moore                      Expires 7 June 2027                 [Page 35]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -1957,7 +2013,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 35]
+Moore                      Expires 7 June 2027                 [Page 36]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2013,7 +2069,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 36]
+Moore                      Expires 7 June 2027                 [Page 37]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2069,7 +2125,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 37]
+Moore                      Expires 7 June 2027                 [Page 38]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2125,7 +2181,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 38]
+Moore                      Expires 7 June 2027                 [Page 39]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2181,7 +2237,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 39]
+Moore                      Expires 7 June 2027                 [Page 40]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2237,7 +2293,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 40]
+Moore                      Expires 7 June 2027                 [Page 41]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2293,7 +2349,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 41]
+Moore                      Expires 7 June 2027                 [Page 42]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2349,7 +2405,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 42]
+Moore                      Expires 7 June 2027                 [Page 43]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2405,7 +2461,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 43]
+Moore                      Expires 7 June 2027                 [Page 44]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2423,11 +2479,12 @@ Internet-Draft                     HSL                     December 2026
 
    As of 2026-12-04 the register holds 67 declarations of ciris/holon-
    decl/0: 53 hold and 14 are pending, by the compiler's run of that
-   day.  None has been converted.  Each already exists somewhere in the
-   record: the rungs of the scale ladder, the rows of the declarer's
-   tier table, the tiers of its sandbox engine, the layers of a digital
-   twin, air, and the declarer's frame.  A register written before the
-   joint was asked for says nothing of it, as Section 8.1 shows.
+   day.  All have since been converted, and the register holds ciris/
+   hsl/0.  Each already exists somewhere in the record: the rungs of the
+   scale ladder, the rows of the declarer's tier table, the tiers of its
+   sandbox engine, the layers of a digital twin, air, and the declarer's
+   frame.  A register written before the joint was asked for says
+   nothing of it, as Section 8.1 shows.
 
 8.1.  The Migration Rule
 
@@ -2460,8 +2517,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-
-Moore                      Expires 7 June 2027                 [Page 44]
+Moore                      Expires 7 June 2027                 [Page 45]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2517,7 +2573,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 45]
+Moore                      Expires 7 June 2027                 [Page 46]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2573,7 +2629,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 46]
+Moore                      Expires 7 June 2027                 [Page 47]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2629,7 +2685,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 47]
+Moore                      Expires 7 June 2027                 [Page 48]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2685,7 +2741,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 48]
+Moore                      Expires 7 June 2027                 [Page 49]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2741,7 +2797,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 49]
+Moore                      Expires 7 June 2027                 [Page 50]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2797,7 +2853,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 50]
+Moore                      Expires 7 June 2027                 [Page 51]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2853,7 +2909,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 51]
+Moore                      Expires 7 June 2027                 [Page 52]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2909,7 +2965,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 52]
+Moore                      Expires 7 June 2027                 [Page 53]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -2965,7 +3021,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 53]
+Moore                      Expires 7 June 2027                 [Page 54]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3021,7 +3077,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 54]
+Moore                      Expires 7 June 2027                 [Page 55]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3077,7 +3133,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 55]
+Moore                      Expires 7 June 2027                 [Page 56]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3133,7 +3189,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 56]
+Moore                      Expires 7 June 2027                 [Page 57]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3189,7 +3245,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 57]
+Moore                      Expires 7 June 2027                 [Page 58]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3245,7 +3301,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 58]
+Moore                      Expires 7 June 2027                 [Page 59]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3301,7 +3357,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 59]
+Moore                      Expires 7 June 2027                 [Page 60]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3357,7 +3413,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 60]
+Moore                      Expires 7 June 2027                 [Page 61]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3413,7 +3469,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 61]
+Moore                      Expires 7 June 2027                 [Page 62]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3469,7 +3525,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 62]
+Moore                      Expires 7 June 2027                 [Page 63]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3525,7 +3581,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 63]
+Moore                      Expires 7 June 2027                 [Page 64]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3581,7 +3637,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 64]
+Moore                      Expires 7 June 2027                 [Page 65]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3637,7 +3693,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 65]
+Moore                      Expires 7 June 2027                 [Page 66]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3693,7 +3749,7 @@ Appendix A.  Uses
 
 
 
-Moore                      Expires 7 June 2027                 [Page 66]
+Moore                      Expires 7 June 2027                 [Page 67]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3749,7 +3805,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 67]
+Moore                      Expires 7 June 2027                 [Page 68]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3805,7 +3861,7 @@ Appendix B.  The Schema in CDDL
 
 
 
-Moore                      Expires 7 June 2027                 [Page 68]
+Moore                      Expires 7 June 2027                 [Page 69]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3861,7 +3917,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 69]
+Moore                      Expires 7 June 2027                 [Page 70]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3917,7 +3973,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 70]
+Moore                      Expires 7 June 2027                 [Page 71]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -3973,7 +4029,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 71]
+Moore                      Expires 7 June 2027                 [Page 72]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -4029,7 +4085,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 72]
+Moore                      Expires 7 June 2027                 [Page 73]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -4085,7 +4141,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 73]
+Moore                      Expires 7 June 2027                 [Page 74]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -4141,7 +4197,7 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 74]
+Moore                      Expires 7 June 2027                 [Page 75]
 
 Internet-Draft                     HSL                     December 2026
 
@@ -4197,4 +4253,4 @@ Author's Address
 
 
 
-Moore                      Expires 7 June 2027                 [Page 75]
+Moore                      Expires 7 June 2027                 [Page 76]

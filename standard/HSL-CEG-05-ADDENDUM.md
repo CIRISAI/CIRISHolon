@@ -35,7 +35,7 @@ Each ask gives the section of -05 it touches, the exact change, and who owns it.
 |---|---|---|---|
 | `read` | text | | HSL's id of the read |
 | `readers` | array of text | a SET: sorted bytewise, no repeat (-05 4.3) | the ids of every reader of the read |
-| `among` | token | | `sequence`, `together` or `any`. Absent on a read of one reader |
+| `among` | token | | `sequence`, `together`, `any` or `not_stated`. `not_stated` only where `joint` is `not_measured`. Absent on a read of one reader |
 | `order` | array of text | a SEQUENCE: authored order | the reader ids in the order they read or are shown. Present exactly when `among` is `sequence` |
 | `of` | token | | `reader` or `set`: whether the claim is for one reader or for the readers together |
 | `reader` | text | | the reader the claim is for. Present exactly when `of` is `reader` |

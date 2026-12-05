@@ -196,6 +196,78 @@ pub fn frame<const N: usize>(n: usize, m: [usize; 3]) -> Mx<N> {
     a.mul(&b).mul(&c).mul(&b).mul(&a)
 }
 
+/// `exp(-i theta s_axis)` with `theta = pi j / N`, `axis` 0, 1 or 2. (`frame` is
+/// `turn(0, j1) turn(1, j2) turn(2, j3) turn(1, j2) turn(0, j1)`.) Campaign OFFSET-1.
+pub fn turn<const N: usize>(axis: usize, j: i64) -> Mx<N> {
+    assert!(N >= 2 && N % 2 == 0);
+    let q = (3 * N / 2) as i64; // zeta^q = -i
+    let p = Cyc::<N>::pow;
+    match axis {
+        0 => {
+            let (c, s) = (p(j).add(&p(-j)), p(-j).sub(&p(j)));
+            Mx::new(1, [c, s, s, c])
+        }
+        1 => {
+            let c = p(j).add(&p(-j));
+            let s = p(j + q).sub(&p(-j + q));
+            Mx::new(1, [c, Cyc::ZERO.sub(&s), s, c])
+        }
+        2 => Mx::new(0, [p(-j), Cyc::ZERO, Cyc::ZERO, p(j)]),
+        _ => panic!("axis must be 0, 1 or 2"),
+    }
+}
+
+/// An element of `Z[zeta]` divided by `2^e`, in lowest terms.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct Sc<const N: usize> {
+    pub e: u32,
+    pub v: Cyc<N>,
+}
+
+impl<const N: usize> Sc<N> {
+    pub fn new(e: u32, v: Cyc<N>) -> Self {
+        let mut r = Sc { e, v };
+        while r.e > 0 && r.v.all_even() {
+            r.v.halve();
+            r.e -= 1;
+        }
+        r
+    }
+    pub fn to_f64(&self) -> (f64, f64) {
+        let (re, im) = self.v.to_f64();
+        let s = 0.5f64.powi(self.e as i32);
+        (re * s, im * s)
+    }
+}
+
+impl<const N: usize> Mx<N> {
+    /// Half the trace.
+    pub fn half_trace(&self) -> Sc<N> {
+        Sc::new(self.e + 1, self.m[0].add(&self.m[3]))
+    }
+    /// `self^p` by repeated squaring.
+    pub fn powu(&self, mut p: u32) -> Self {
+        let (mut base, mut acc) = (*self, Mx::id());
+        while p > 0 {
+            if p & 1 == 1 {
+                acc = acc.mul(&base);
+            }
+            base = base.mul(&base);
+            p >>= 1;
+        }
+        acc
+    }
+}
+
+/// `2 cos(pi j / N)` and `2 sin(pi j / N)`.
+pub fn two_cos<const N: usize>(j: i64) -> Cyc<N> {
+    Cyc::pow(j).add(&Cyc::pow(-j))
+}
+pub fn two_sin<const N: usize>(j: i64) -> Cyc<N> {
+    let q = (3 * N / 2) as i64;
+    Cyc::pow(j + q).sub(&Cyc::pow(-j + q))
+}
+
 /// `a b a^-1 b^-1` for unitary `a`, `b`.
 pub fn commutator<const N: usize>(a: &Mx<N>, b: &Mx<N>) -> Mx<N> {
     a.mul(b).mul(&a.dagger()).mul(&b.dagger())
@@ -360,6 +432,21 @@ mod tests {
                     assert!((f[r][c].0 - g[2 * r + c].0).abs() < 1e-12 && (f[r][c].1 - g[2 * r + c].1).abs() < 1e-12);
                 }
             }
+        }
+    }
+
+    #[test]
+    fn turns_build_the_frame_and_the_sines_square_with_the_cosines() {
+        // A 12-grid in the ring of degree 12: not a grid of any stake.
+        for m in [[1i64, 5, 7], [11, 2, 3], [6, 0, 9]] {
+            let u = turn::<12>(0, m[0]).mul(&turn(1, m[1])).mul(&turn(2, 2 * m[2])).mul(&turn(1, m[1])).mul(&turn(0, m[0]));
+            assert_eq!(u, frame::<12>(12, [m[0] as usize, m[1] as usize, m[2] as usize]));
+        }
+        for j in 0..24i64 {
+            let (c, s) = (two_cos::<12>(j), two_sin::<12>(j));
+            let four = Cyc::<12>::one().add(&Cyc::one()).add(&Cyc::one()).add(&Cyc::one());
+            assert_eq!(c.mul(&c).add(&s.mul(&s)), four);
+            assert_eq!(turn::<12>(2, j).powu(24), Mx::id());
         }
     }
 

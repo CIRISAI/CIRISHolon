@@ -244,9 +244,11 @@ an interpretation, not measured; **STAKED, UNREAD** is a prediction with its tes
 | 40 | phase map on matter–antimatter (a note) | Sakharov; asymmetric dark matter; Davidson–Ibarra floor | `OBJECT.md` |
 | 41 | two-portion dark energy, one shared variable (a note) | expansion–growth consistency relation | `omega/COSMOS_TWO_PORTION.md` |
 | 42 | conserved fields with a short record are a closed view (a note) | Mori–Zwanzig projection | `OBJECT.md` |
+| 43 | the commutator of two frames is an AND gate; NAND trees of depth `d` in `6 · 4^d − 5` frames (HIT) | Barrington 1989; Ablayev, Moore, Pollett (arXiv:quant-ph/0201139) | `omega/BARRINGTON1_RESULTS.md` |
 
-The count: 77 hits, 29 also convergent findings, 36 ledger rows, NEW zero; rows 37 to 42 stand
-outside the count. The hits are listed with their stakes in the records under `conformance/`.
+The count: 79 hits, 30 also convergent findings, 37 ledger rows, NEW zero; rows 37 to 42 stand
+outside the count, and row 43 is in it. The 79th hit is OFFSET-1 (`omega/OFFSET1_RESULTS.md`),
+whose one-pass end is credited in `PRIOR_ART.md`. The hits are listed with their stakes in the records under `conformance/`.
 
 ## Wagers
 

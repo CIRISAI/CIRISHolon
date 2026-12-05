@@ -56,6 +56,22 @@ Each is an identity of the walk or a finite search, rerun by one example.
   `0.011` for three of one colour.
 - **Upkeep.** A state that is not the walk's own costs `7.873 %` of itself per beat to hold, and
   when the upkeep stops it falls to half in 41 beats and to a hundredth in 340.
+- **The palindrome is the one round, even-handed walk.** Make the two halves of the frame's
+  middle direction unequal by `d` and the clock becomes exactly
+  `cos w = cos k1 cos k2 cos k3 - sin k1 sin k3 sin(2 d k2)`, on all 32,768 modes at five
+  offsets. The added term has a hand, of size `2 d` at leading order, and the beat keeps it
+  (`0.994` of full size at `d = 1/2`). Along each direction nothing passes one cell per frame at
+  any `d`, but only at `d = 0` is the top speed the same in every direction: an offset walk moves
+  faster along a diagonal, `1.204` at `d = 0.05` and `sqrt(3/2) = 1.2247` at `d = 1/2`, which is the
+  one-pass walk of the literature (`conformance/omega/OFFSET1_RESULTS.md`; `PRIOR_ART.md`, "the
+  walk's neighbours").
+- **Two frames that do not commute make an AND gate.** Two half-turns 45 degrees apart, undone in
+  turn, leave a half-turn about the third direction; the walk holds the eighth-turn that carries
+  one onto another, so the step repeats. Frames of the walk's grid run a tree of NAND gates of
+  depth `d` on one two-component thing in `6 * 4^d - 5` frames, exactly, on every input to depth 4
+  and on 65,538 at depth 5. The 4-grid cannot (its frames form a group of 8, which is solvable);
+  the 8-grid can. That is the class NC1, inside P (`conformance/omega/BARRINGTON1_RESULTS.md`;
+  Barrington 1989, Ablayev, Moore and Pollett 2002).
 - **Return.** A pattern on the walk can come back to itself only after 1, 2, 3, 4, 6, 8, 16 or
   32 frames.
 - **How fast each return moves.** On the frame, the patterns that return after 3 or 6 frames all

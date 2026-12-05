@@ -2243,7 +2243,7 @@ does not name stands as it stood in the holon declaration.<a href="#section-5.1-
                 <code>id</code>
 </td>
               <td class="text-left" rowspan="1" colspan="1">yes</td>
-              <td class="text-left" rowspan="1" colspan="1">lower-case words joined by full stops: <code>ladder.atoms</code>, <code>air</code>
+              <td class="text-left" rowspan="1" colspan="1">lower-case words of letters, digits and underscores, joined by full stops, at most 128 bytes: <code>ladder.atoms</code>, <code>air</code>
 </td>
             </tr>
             <tr>
@@ -2495,7 +2495,7 @@ register.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
                 <code>id</code>
 </td>
               <td class="text-left" rowspan="1" colspan="1">yes</td>
-              <td class="text-left" rowspan="1" colspan="1">lower-case words joined by full stops</td>
+              <td class="text-left" rowspan="1" colspan="1">lower-case words of letters, digits and underscores, joined by full stops, at most 128 bytes</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
@@ -2615,7 +2615,7 @@ statement carries fails (<code>cut_unresolved</code>).<a href="#section-5.2-6" c
                 <code>id</code>
 </td>
               <td class="text-left" rowspan="1" colspan="1">yes</td>
-              <td class="text-left" rowspan="1" colspan="1">one line of text, unique among the thing's reads</td>
+              <td class="text-left" rowspan="1" colspan="1">one line of text of at most 128 bytes, unique among the thing's reads</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
@@ -2852,7 +2852,7 @@ the register.<a href="#section-5.5-1" class="pilcrow">¶</a></p>
                 <code>id</code>
 </td>
               <td class="text-left" rowspan="1" colspan="1">yes</td>
-              <td class="text-left" rowspan="1" colspan="1">lower-case words joined by full stops</td>
+              <td class="text-left" rowspan="1" colspan="1">lower-case words of letters, digits and underscores, joined by full stops, at most 128 bytes</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
@@ -4449,7 +4449,7 @@ word, so that a <code>not_measured</code> joint shows in the register and not on
 in a file.  This document does not reproduce it.<a href="#section-8-1" class="pilcrow">¶</a></p>
 <p id="section-8-2">As of 2026-12-04 the register holds 67 declarations of
 <code>ciris/holon-decl/0</code>: 53 hold and 14 are pending, by the compiler's run
-of that day.  None has been converted.  Each already exists somewhere in
+of that day.  All have since been converted, and the register holds <code>ciris/hsl/0</code>.  Each already exists somewhere in
 the record: the rungs of the scale ladder, the rows of the declarer's
 tier table, the tiers of its sandbox engine, the layers of a digital
 twin, <code>air</code>, and the declarer's frame.  A register written before the

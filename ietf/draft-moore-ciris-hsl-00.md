@@ -443,7 +443,7 @@ does not name stands as it stood in the holon declaration.
 |---|---|---|
 | `spec` | yes | `ciris/hsl/0` |
 | `statement` | no | `thing` when present |
-| `id` | yes | lower-case words joined by full stops: `ladder.atoms`, `air` |
+| `id` | yes | lower-case words of letters, digits and underscores, joined by full stops, at most 128 bytes: `ladder.atoms`, `air` |
 | `name`, `plain` | yes | its name, and one or two plain sentences saying what it is |
 | `status` | yes | {{status}} |
 | `standing` | yes | {{standing}} |
@@ -483,7 +483,7 @@ register.
 |---|---|---|
 | `spec` | yes | `ciris/hsl/0` |
 | `statement` | yes | `cut` |
-| `id` | yes | lower-case words joined by full stops |
+| `id` | yes | lower-case words of letters, digits and underscores, joined by full stops, at most 128 bytes |
 | `name`, `plain` | yes | its name, and one or two plain sentences saying what is read together |
 | `kind` | yes | `grouping`, `policy` or `frame` ({{cutkinds}}) |
 | `default` | no | `true` on exactly one cut of a register |
@@ -523,7 +523,7 @@ A read replaces `views[].consumers`.  It is a member of a thing's
 
 | member | required | what it holds |
 |---|---|---|
-| `id` | yes | one line of text, unique among the thing's reads |
+| `id` | yes | one line of text of at most 128 bytes, unique among the thing's reads |
 | `cut` | no | the id of a cut of the register, or `{ digest, name }`.  Absent: the register's default |
 | `readers` | yes | a list of one or more readers.  It is a set: its order carries no meaning, and no id occurs twice (`read_without_readers`) |
 | `order` | two or more readers | `{ among, sequence?, step?, evidence? }` ({{order}}) |
@@ -585,7 +585,7 @@ the register.
 |---|---|---|
 | `spec` | yes | `ciris/hsl/0` |
 | `statement` | yes | `stake` |
-| `id` | yes | lower-case words joined by full stops |
+| `id` | yes | lower-case words of letters, digits and underscores, joined by full stops, at most 128 bytes |
 | `name`, `plain` | yes | its name, and what was staked, in one or two plain sentences |
 | `stake` | yes | `{ path, digest }`: the stake's file as frozen, and its digest |
 | `frozen_at` | yes | the date frozen |
@@ -1224,7 +1224,7 @@ in a file.  This document does not reproduce it.
 
 As of 2026-12-04 the register holds 67 declarations of
 `ciris/holon-decl/0`: 53 hold and 14 are pending, by the compiler's run
-of that day.  None has been converted.  Each already exists somewhere in
+of that day.  All have since been converted, and the register holds `ciris/hsl/0`.  Each already exists somewhere in
 the record: the rungs of the scale ladder, the rows of the declarer's
 tier table, the tiers of its sandbox engine, the layers of a digital
 twin, `air`, and the declarer's frame.  A register written before the

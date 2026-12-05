@@ -63,8 +63,9 @@ quant-ph/0201139) showed that polynomial-length programs on a single qubit recog
 language exactly. Ours: the walk's own frames on its own grid do it, with half-turns and an
 eighth-turn, from the 8-grid up.
 
-## The campaign it opens
+## What comes next is held
 
-BARRINGTON-2: the controller inside the walk. Find the process local to one place that sets a
-thing's mode from a bit carried by a second thing, so that a program runs with nothing outside
-the walk choosing the frames.
+The next step, a controller inside the walk so that a program runs with nothing outside it
+choosing the frames, is held by the research lead's decision of 4 December 2026. It is not
+staked and nothing toward it is built. It leads toward computing at scale, which falls under the
+same review as other held capabilities.

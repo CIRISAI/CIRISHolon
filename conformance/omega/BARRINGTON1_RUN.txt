@@ -1,0 +1,26 @@
+180 |         let d = self.c.len();
+245 |     let mut p3 = true;
+BARRINGTON-1  (stake conformance/omega/BARRINGTON1_STAKE.md)
+threads 4
+G1 unitary, all 32768 frames of the 32-grid: HOLDS
+G2 exact frame against frame_matrix, worst entry difference 8.327e-16 (bar 1e-12): HOLDS
+distinct frames on the 32-grid: 7232
+a = U(8,0,0) = [(0.0, 0.0), (-6.123233995736766e-17, -1.0), (-6.123233995736766e-17, -1.0), (0.0, 0.0)]
+b = x a x^-1 = [(0.0, 0.0), (-0.7071067811865476, -0.7071067811865475), (0.7071067811865475, -0.7071067811865476), (0.0, 0.0)]
+c = a b a^-1 b^-1 = [(6.123233995736766e-17, 1.0), (0.0, 0.0), (0.0, 0.0), (-6.123233995736766e-17, -1.0)]
+P1 (a, x, y) = (U(8,0,0), U(0,0,2), U(0,4,0)) is a triple and a c a^-1 = c^-1: HOLDS
+c is the frame at mode Some([0, 0, 24]); c^-1 at Some([0, 0, 8])
+U(-k) U(k) = 1 for the parts: yes
+P2 depth 1: 19 instructions, 4 inputs: every value is c where true and 1 where false
+P2 depth 2: 91 instructions, 16 inputs: every value is c where true and 1 where false
+P2 depth 3: 379 instructions, 256 inputs: every value is c where true and 1 where false
+P2 depth 4: 1531 instructions, 65536 inputs: every value is c where true and 1 where false
+P2 depth 5: 6139 instructions, 65538 inputs: every value is c where true and 1 where false
+P2: HOLDS 
+4-grid: 8 distinct frames; group order 8; derived series [8, 2, 1]; triples 0 None
+P3 the 4-grid group is finite, of order dividing 48, solvable, with no triple: HOLDS
+plant (x = U(0,0,4)): c = [(-1.0, 0.0), (0.0, 0.0), (0.0, 0.0), (-1.0, 0.0)]; P1 fails; depth-1 program fails
+reported: 8-grid, 80 distinct frames, triples (pairs a, b) 16, first (a, x, y) Some([[0, 2, 1], [3, 1, 1], [0, 0, 2]])
+reported: 16-grid, 800 distinct frames, triples (pairs a, b) 688, first (a, x, y) Some([[0, 0, 4], [0, 1, 0], [0, 4, 6]])
+G3 no checked operation overflowed: HOLDS (the run reached this line)
+OUTCOME A

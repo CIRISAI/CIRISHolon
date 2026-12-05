@@ -42,8 +42,8 @@ step repeats at every depth.
 | 16 | 800 | 688 | `(0,0,4)`, `(0,1,0)`, `(0,4,6)` |
 | 32 | 7,232 | not searched | the staked one |
 
-The 8-grid was the unknown, and it holds triples. So the smallest grid on which the loop closes
-is the 8-grid, and the 4-grid is the largest on which it cannot.
+The 8-grid was the unknown, and it holds triples. So among the grids of 4, 8, 16 and 32 modes the loop
+closes from the 8-grid up and cannot close on the 4-grid.
 
 ## What it says
 

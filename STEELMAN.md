@@ -413,8 +413,20 @@ that confirm that content confirm the frame as much as the others.
 | proton stability | accidental | must be arranged | stable at tree level behind the wall |
 | the early universe and its ripples | input | input | open (the first frame owes them) |
 
-Over these rows (chosen by the session lead, approximate): the Standard Model derives 1 and leaves 8
-open; the smooth GUT derives 7 and leaves 4; the frame derives 10 and leaves 4. The frame alone pays
+**The score over these 18 rows**, each row counted once (rows chosen by the session lead; scoring
+rule: derived 1, partly ½, where partly means a candidate, a conditional result, or one input fewer):
+
+| | derived | partly | input or postulated | open | score |
+|---|---|---|---|---|---|
+| Standard Model | 2 | 0 | 11 | 5 | 2 of 18 |
+| smooth GUT | 5 | 3 | 9 | 1 | 6.5 of 18 |
+| frame | 9 | 5 | 1 | 3 | 11.5 of 18 |
+
+The frame's lead is the rows only frames give: one top speed, the alike directions, proton
+stability behind the wall, and part credit for dark energy and the lightest neutrino. It trails
+where it leaves open what the others put in: three families and the early universe. The score is
+indicative; a reviewer fixing the rows blind, and a Bayes factor over them, would make it a number
+others accept. The frame alone pays
 one setting (the electron's slowing of `0.0205`) and its own inputs (the cell width, tan beta near 49,
 `c`, `d`, the measured horizon); it shares unseen superpartners with the smooth GUT.
 

@@ -1470,7 +1470,7 @@ theorem step11_cell_and_two_portions : Step11 :=
   ⟨cell_holds, cell_of_one, cell_two_iff, horizon_heat,
     fun _ _ S _ _ s o hs ho => two_portions (run S beat) s o hs ho⟩
 
-/-! ## Step 12. This reality is one reading. -/
+/-! ## Step 12. Our world is the special one. -/
 
 /-- A walk as unit hops: every hop of size `n` as `n` hops of size one. -/
 def units : List SubStep → List SubStep

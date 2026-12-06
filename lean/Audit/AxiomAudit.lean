@@ -154,6 +154,14 @@ assert_no_sorry CIRISHolon.StraightLine.step12_five_is_least
 assert_no_sorry CIRISHolon.StraightLine.straight_line
 assert_standard_axioms CIRISHolon.StraightLine.straight_line
 
+-- The tower: the reader's spine, seven floors, and the speed bound of the mirror-order walk.
+assert_no_sorry CIRISHolon.OffsetWalk.speed_bound
+assert_no_sorry CIRISHolon.OffsetWalk.speed_eq_one_iff
+assert_standard_axioms CIRISHolon.OffsetWalk.speed_bound
+assert_no_sorry CIRISHolon.Tower.top_speed_exactly_when
+assert_no_sorry CIRISHolon.Tower.tower
+assert_standard_axioms CIRISHolon.Tower.tower
+
 end Gate
 
 /-! ### The gate, demonstrated FIRING

@@ -1,0 +1,372 @@
+== build
+warning: field `abs_err` is never read
+   --> crates/holon-baryo/examples/first_heat2.rs:353:5
+    |
+349 | struct Rich {
+    |        ---- field in this struct
+--
+warning: `holon-baryo` (example "first_heat2") generated 1 warning
+    Finished `release` profile [optimized + debuginfo] target(s) in 4.89s
+== gates
+FIRST-HEAT-2 instrument (examples/first_heat2.rs); stake conformance/omega/FIRST_HEAT2_STAKE.md; D0 ruling FIRST_HEAT2_D0_RULING.md (D-TAU)
+binary fingerprint (FNV-1a 64 of the executable): 7b26bc17c3f823d5
+inputs: p = 0.5, g* = 228.75, h = 25.1066, c = 4.83e-3, y_tau = 0.535, d = 8.92e-3, eta_obs = 6.1e-10, record ladder [32.0, 64.0, 128.0], E ladder [64.0, 128.0, 256.0], grid geomspace(0.01, 60, 8000)
+K as the record's column: m1 2.864, m2 11.43, m3 64.2; washout_k at m1, 4 m1, 22.3923 m1 (m1 = 2.2404 meV) for comparison: 2.86470, 11.45879, 64.14718
+
+=== G-D1 (clean)
+G-D1 K = 10, n_L = 16 (960 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0
+G-D1 K = 10, n_L = 32 (1920 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0
+G-D1 K = 10, n_L = 64 (3840 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0
+G-D1 K = 10, n_L = 128 (7679 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0
+G-D1 K = 10, n_L = 256 (15358 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0
+G-D1 K = 46, n_L = 16 (960 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0
+G-D1 K = 46, n_L = 32 (1920 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0
+G-D1 K = 46, n_L = 64 (3840 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0
+G-D1 K = 46, n_L = 128 (7679 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0
+G-D1 K = 46, n_L = 256 (15358 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0, +0.000e0
+G-D1: D = 0.0 exactly at all 12 cells, all five rungs: true
+G-D1 clean: GREEN
+
+=== G-D2 (clean)
+G-D2 the thermal start at Z0 (late_source, i_s = 0) equals walk::source(K = 2.864) bit for bit: true
+G-D2 a = 1, kappa = 0.03582, z0 = 3.91 (z_s 3.913885) on edges_tau: A_late -1.8988103e-5 -> -1.899e-5 (printed -1.899e-5: ok); A_th +1.1526611e-3 -> 1.153e-3 (printed +1.153e-3: ok); run record -1.898810e-5 / +1.152661e-3, 7-figure match true / true
+G-D2 a = 3.53, kappa = 0.1046, z0 = 1.339 (z_s 1.339346) on edges_tau: A_late -1.4450308e-3 -> -1.445e-3 (printed -1.445e-3: ok); A_th +2.7844839e-3 -> 2.784e-3 (printed +2.784e-3: ok); run record -1.445031e-3 / +2.784484e-3, 7-figure match true / true
+G-D2: pass
+G-D2 clean: GREEN
+
+=== G-E1 (clean)
+G-E1 K = 2.864, kappa = 0.03582, z0 = 3.91 (z_s 3.913885): A_late -1.899e-5 (printed -1.899e-5: ok); thermal at Z0 A_th 1.153e-3 (printed +1.153e-3: ok)
+G-E1: pass
+G-E1 clean: GREEN
+
+=== G-E2 (clean)
+G-E2 lightest state (K = 64.2, z0 = 0.1753, z_s = 0.175433, kappa = 8.02133e-1), injected start, labelled [64.0, 128.0, 256.0] built [64.0, 128.0, 256.0]: order 1.0019, e 1.061e-3: ok
+G-E2 middle state (K = 11.43, z0 = 0.9812, z_s = 0.981312, kappa = 1.43287e-1), injected start, labelled [64.0, 128.0, 256.0] built [64.0, 128.0, 256.0]: order 1.0000, e 1.057e-5: ok
+G-E2 clean: GREEN
+
+=== G-E3 (clean)
+G-E3 T_max recomputed = 4.781820e15 GeV (printed 4.78e15: ok); with the printed 4.78e15 the M/T_max column would read 3.9262, 0.9815, 0.1753
+G-E3 m_D = sqrt(m1 M1) = 205.050206 GeV (printed 205.1: ok); inside JOIN-INPUTS-1's band [172.4, 243.8]: true
+G-E3 heaviest (the record's) (m1, m_i/m1 = 1): M (GeV) 1.876700e16 -> 1.877e16 (printed 18770000000000000: ok); M/T_max 3.924657e0 -> 3.925e0 (printed 3.925: ok); n' at T = M 1.685678e4 -> 1.686e4 (printed 16860: ok); kappa 3.582183e-2 -> 3.58e-2 (printed 0.0358: ok); A = n' eta/(a d) 1.152762e-3 -> 1.153e-3 (printed 0.001153: ok)
+G-E3 middle (m2, m_i/m1 = 4): M (GeV) 4.691750e15 -> 4.692e15 (printed 4692000000000000: ok); M/T_max 9.811642e-1 -> 9.81e-1 (printed 0.981: ok); n' at T = M 2.697085e5 -> 2.697e5 (printed 269700: ok); kappa 1.432873e-1 -> 1.43e-1 (printed 0.143: ok); A = n' eta/(a d) 1.844419e-2 -> 1.844e-2 (printed 0.01844: ok)
+G-E3 lightest (m3, m_i/m1 = 22.3923): M (GeV) 8.381006e14 -> 8.381e14 (printed 838100000000000: ok); M/T_max 1.752681e-1 -> 1.75e-1 (printed 0.175: ok); n' at T = M 8.452246e6 -> 8.452e6 (printed 8452000: ok); kappa 8.021331e-1 -> 8.02e-1 (printed 0.802: ok); A = n' eta/(a d) 5.780123e-1 -> 5.78e-1 (printed 0.578: ok)
+G-E3: pass
+G-E3 clean: GREEN
+
+=== G-E4 (clean)
+G-E4 lightest state (K = 64.2, z_s = 0.175433, kappa = 8.02133e-1): N_eq(z_s) = 0.99246060, N used = 0.99246060; |A_inj - (A_0 + N A_1)|/|A_inj| = 1.328e-8; b = 2.892e-7 (m = 460797): pass
+G-E4 middle state (K = 11.43, z_s = 0.981312, kappa = 1.43287e-1): N_eq(z_s) = 0.81802762, N used = 0.81802762; |A_inj - (A_0 + N A_1)|/|A_inj| = 1.246e-8; b = 5.199e-7 (m = 460677): pass
+G-E4 clean: GREEN
+
+=== G-C1 (clean)
+G-C1 T_max (GeV) = 4.781820e15 -> 4.78e15 (printed 4780000000000000: ok)
+G-C1 H_inf = sqrt(V/3)/M_red (GeV) = 4.702610e13 -> 4.70e13 (printed 47000000000000: ok)
+G-C1 V^(1/4) (GeV) = 1.408407e16 -> 1.41e16 (printed 14100000000000000: ok)
+G-C1 2M/H_inf at a = 1 = 7.981526e2 -> 7.98e2 (printed 798: ok)
+G-C1 2M/H_inf at a = 3.53 = 2.733291e2 -> 2.73e2 (printed 273: ok)
+G-C1 M/H_inf at a = 1 = 3.990763e2 -> 3.99e2 (printed 399: ok)
+G-C1 M/H_inf at a = 3.53 = 1.366645e2 -> 1.37e2 (printed 137: ok)
+G-C1 F (f = F z N) = 4.855198e-3 -> 4.855e-3 (printed 0.004855: ok)
+G-C1 C1 yield at m_phi = 2M, B_r = 1, a = 1 (units of N_eq(0)) = 5.247971e1 -> 5.2e1 (printed 52: ok)
+G-C1 C1 yield at m_phi = 2M, B_r = 1, a = 3.53 (units of N_eq(0)) = 1.532468e2 -> 1.53e2 (printed 153: ok)
+G-C1 the boson count moves the yield by 0.857143 (F_COEF/F_COEF_BOSON = 0.857168, rel. diff 2.94e-5); Y_eq(0) = 3.641398e-3 (equal number), 4.248298e-3 (boson)
+G-C1 OWED: the yield at one published point of hep-ph/9906366 (the stake quotes none); C2 and C3 have no yield (UNPRICED)
+G-C1: pass
+G-C1 clean: GREEN
+
+=== PLANT d1-widen ON (G-D1): one interior edges_lin frame (the one holding z = 1) widened by 1/n_L; must give D != 0 at every S2 cell
+G-D1 K = 10, n_L = 16 [plant: frame at z = 1 widened] (959 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: -1.123e-3, -1.366e-3, -1.449e-3, -1.304e-3, -8.721e-4, -1.001e-4
+G-D1 K = 10, n_L = 32 [plant: frame at z = 1 widened] (1919 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: -2.822e-4, -3.434e-4, -3.643e-4, -3.279e-4, -2.196e-4, -2.566e-5
+G-D1 K = 10, n_L = 64 [plant: frame at z = 1 widened] (3839 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: -7.063e-5, -8.595e-5, -9.119e-5, -8.209e-5, -5.499e-5, -6.459e-6
+G-D1 K = 10, n_L = 128 [plant: frame at z = 1 widened] (7678 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: -1.768e-5, -2.151e-5, -2.281e-5, -2.052e-5, -1.373e-5, -1.614e-6
+G-D1 K = 10, n_L = 256 [plant: frame at z = 1 widened] (15357 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: -4.420e-6, -5.377e-6, -5.703e-6, -5.130e-6, -3.434e-6, -4.037e-7
+G-D1 K = 46, n_L = 16 [plant: frame at z = 1 widened] (959 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: +9.820e-4, +1.089e-3, +1.037e-3, +7.927e-4, +3.437e-4, +5.772e-7
+G-D1 K = 46, n_L = 32 [plant: frame at z = 1 widened] (1919 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: +2.522e-4, +2.797e-4, +2.663e-4, +2.035e-4, +8.814e-5, +1.434e-7
+G-D1 K = 46, n_L = 64 [plant: frame at z = 1 widened] (3839 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: +6.347e-5, +7.039e-5, +6.701e-5, +5.121e-5, +2.217e-5, +3.582e-8
+G-D1 K = 46, n_L = 128 [plant: frame at z = 1 widened] (7678 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: +1.525e-5, +1.691e-5, +1.608e-5, +1.228e-5, +5.304e-6, +8.467e-9
+G-D1 K = 46, n_L = 256 [plant: frame at z = 1 widened] (15357 frames): D at kappa 0.0889, 0.1581, 0.2812, 0.5000, 1.0000, 5.0000: +3.814e-6, +4.228e-6, +4.022e-6, +3.070e-6, +1.326e-6, +2.116e-9
+G-D1 [plant]: D != 0 at every cell and rung: true
+PLANT d1-widen: G-D1 is RED (the plant convicts)
+
+=== PLANT d2-geo ON (G-D2): edges_geo in place of edges_tau; must miss
+G-D2 the thermal start at Z0 (late_source, i_s = 0) equals walk::source(K = 2.864) bit for bit: true
+G-D2 a = 1, kappa = 0.03582, z0 = 3.91 (z_s 3.913885) on edges_geo: A_late +3.5879067e-4 -> 3.588e-4 (printed -1.899e-5: MISS); A_th -7.5088856e-3 -> -7.509e-3 (printed +1.153e-3: MISS); run record -1.898810e-5 / +1.152661e-3, 7-figure match false / false
+G-D2 a = 3.53, kappa = 0.1046, z0 = 1.339 (z_s 1.339346) on edges_geo: A_late +1.8006993e-3 -> 1.801e-3 (printed -1.445e-3: MISS); A_th -1.7417938e-2 -> -1.742e-2 (printed +2.784e-3: MISS); run record -1.445031e-3 / +2.784484e-3, 7-figure match false / false
+G-D2: FAIL
+PLANT d2-geo: G-D2 is RED (the plant convicts)
+
+=== PLANT e1-k64 ON (G-E1): K = 64.2 passed where 2.864 is asked; must miss
+G-E1 K = 64.2 [plant: K = 64.2 where 2.864 is asked], kappa = 0.03582, z0 = 3.91 (z_s 3.913885): A_late 6.321e-7 (printed -1.899e-5: MISS); thermal at Z0 A_th 5.200e-4 (printed +1.153e-3: MISS)
+G-E1: FAIL
+PLANT e1-k64: G-E1 is RED (the plant convicts)
+
+=== PLANT e2-ladder512 ON (G-E2): a ladder labelled 64, 128, 256 but built at 64, 128, 512; must fail G-E2
+G-E2 lightest state (K = 64.2, z0 = 0.1753, z_s = 0.175433, kappa = 8.02133e-1), injected start, labelled [64.0, 128.0, 256.0] built [64.0, 128.0, 512.0]: order 1.5020, e 1.471e3: FAIL
+G-E2 middle state (K = 11.43, z0 = 0.9812, z_s = 0.981312, kappa = 1.43287e-1), injected start, labelled [64.0, 128.0, 256.0] built [64.0, 128.0, 512.0]: order 1.5000, e 1.206e5: FAIL
+PLANT e2-ladder512: G-E2 is RED (the plant convicts)
+
+=== PLANT e3-direct ON (G-E3): the heavy states paired directly (M_i proportional to m_i, so M3 = 22.39 M1); must fail
+G-E3 T_max recomputed = 4.781820e15 GeV (printed 4.78e15: ok); with the printed 4.78e15 the M/T_max column would read 3.9262, 15.7046, 87.9155
+G-E3 [plant: direct pairing] m_D = sqrt(m1 M1) = 205.050206 GeV (printed 205.1: ok); inside JOIN-INPUTS-1's band [172.4, 243.8]: true
+G-E3 heaviest (the record's) (m1, m_i/m1 = 1): M (GeV) 1.876700e16 -> 1.877e16 (printed 18770000000000000: ok); M/T_max 3.924657e0 -> 3.925e0 (printed 3.925: ok); n' at T = M 1.685678e4 -> 1.686e4 (printed 16860: ok); kappa 3.582183e-2 -> 3.58e-2 (printed 0.0358: ok); A = n' eta/(a d) 1.152762e-3 -> 1.153e-3 (printed 0.001153: ok)
+G-E3 middle (m2, m_i/m1 = 4): M (GeV) 7.506800e16 -> 7.507e16 (printed 4692000000000000: MISS); M/T_max 1.569863e1 -> 1.57e1 (printed 0.981: MISS); n' at T = M 1.053549e3 -> 1.054e3 (printed 269700: MISS); kappa 8.955457e-3 -> 8.96e-3 (printed 0.143: MISS); A = n' eta/(a d) 7.204763e-5 -> 7.205e-5 (printed 0.01844: MISS)
+G-E3 lightest (m3, m_i/m1 = 22.3923): M (GeV) 4.202363e17 -> 4.202e17 (printed 838100000000000: MISS); M/T_max 8.788209e1 -> 8.79e1 (printed 0.175: MISS); n' at T = M 3.361842e1 -> 3.362e1 (printed 8452000: MISS); kappa 1.599739e-3 -> 1.60e-3 (printed 0.802: MISS); A = n' eta/(a d) 2.299018e-6 -> 2.30e-6 (printed 0.578: MISS)
+G-E3: FAIL
+PLANT e3-direct: G-E3 is RED (the plant convicts)
+
+=== PLANT e4-neq-z0 ON (G-E4): N_eq taken at Z0 = 0.01 in place of z_s; must miss
+G-E4 lightest state (K = 64.2, z_s = 0.175433, kappa = 8.02133e-1) [plant: N_eq at Z0]: N_eq(z_s) = 0.99246060, N used = 0.99997500; |A_inj - (A_0 + N A_1)|/|A_inj| = 1.108e-1; b = 2.892e-7 (m = 460797): FAIL
+G-E4 middle state (K = 11.43, z_s = 0.981312, kappa = 1.43287e-1) [plant: N_eq at Z0]: N_eq(z_s) = 0.81802762, N used = 0.99997500; |A_inj - (A_0 + N A_1)|/|A_inj| = 6.958e-1; b = 5.199e-7 (m = 460677): FAIL
+PLANT e4-neq-z0: G-E4 is RED (the plant convicts)
+
+=== PLANT c1-boson ON (G-C1): the sneutrino counted at boson number (5.664e-3, +17 %) in place of the equal-number convention; must move the yield by that factor
+G-C1 [plant: boson number] T_max (GeV) = 4.781820e15 -> 4.78e15 (printed 4780000000000000: ok)
+G-C1 [plant: boson number] H_inf = sqrt(V/3)/M_red (GeV) = 4.702610e13 -> 4.70e13 (printed 47000000000000: ok)
+G-C1 [plant: boson number] V^(1/4) (GeV) = 1.408407e16 -> 1.41e16 (printed 14100000000000000: ok)
+G-C1 [plant: boson number] 2M/H_inf at a = 1 = 7.981526e2 -> 7.98e2 (printed 798: ok)
+G-C1 [plant: boson number] 2M/H_inf at a = 3.53 = 2.733291e2 -> 2.73e2 (printed 273: ok)
+G-C1 [plant: boson number] M/H_inf at a = 1 = 3.990763e2 -> 3.99e2 (printed 399: ok)
+G-C1 [plant: boson number] M/H_inf at a = 3.53 = 1.366645e2 -> 1.37e2 (printed 137: ok)
+G-C1 [plant: boson number] F (f = F z N) = 5.664398e-3 -> 5.664e-3 (printed 0.004855: MISS)
+G-C1 [plant: boson number] C1 yield at m_phi = 2M, B_r = 1, a = 1 (units of N_eq(0)) = 4.498260e1 -> 4.5e1 (printed 52: MISS)
+G-C1 [plant: boson number] C1 yield at m_phi = 2M, B_r = 1, a = 3.53 (units of N_eq(0)) = 1.313544e2 -> 1.31e2 (printed 153: MISS)
+G-C1 the boson count moves the yield by 0.857143 (F_COEF/F_COEF_BOSON = 0.857168, rel. diff 2.94e-5); Y_eq(0) = 3.641398e-3 (equal number), 4.248298e-3 (boson)
+G-C1 OWED: the yield at one published point of hep-ph/9906366 (the stake quotes none); C2 and C3 have no yield (UNPRICED)
+G-C1: FAIL
+PLANT c1-boson: G-C1 is RED (the plant convicts)
+
+=== GATES: clean gates all GREEN; plants all convict
+marker written: gates_green.txt
+gates rc 0
+== read
+FIRST-HEAT-2 instrument (examples/first_heat2.rs); stake conformance/omega/FIRST_HEAT2_STAKE.md; D0 ruling FIRST_HEAT2_D0_RULING.md (D-TAU)
+binary fingerprint (FNV-1a 64 of the executable): 7b26bc17c3f823d5
+inputs: p = 0.5, g* = 228.75, h = 25.1066, c = 4.83e-3, y_tau = 0.535, d = 8.92e-3, eta_obs = 6.1e-10, record ladder [32.0, 64.0, 128.0], E ladder [64.0, 128.0, 256.0], grid geomspace(0.01, 60, 8000)
+K as the record's column: m1 2.864, m2 11.43, m3 64.2; washout_k at m1, 4 m1, 22.3923 m1 (m1 = 2.2404 meV) for comparison: 2.86470, 11.45879, 64.14718
+
+=== Arithmetic recomputed before any read
+T_max = 4.78182e15 GeV at r < 0.036, ln(1e10 A_s) = 3.044, g* = 228.75 (A_s +-1 sigma: 4.7651e15 to 4.7986e15, -0.35 % / +0.35 %); labelled r < 0.032: 4.6431e15; the record's rounding 4.8e15
+V^(1/4) = 1.4084e16 GeV, H_inf = 4.7026e13 GeV, M_red = 2.435323e18 GeV
+E spectrum, a = 1 (staked): M1 = 1.8767e16 GeV, m_D = 205.0502 GeV (inside JOIN-INPUTS-1's band [172.4, 243.8])
+  heaviest (the record's) (m1): K = 2.864, M = 1.8767e16 GeV, M/T_max = 3.9247, n' = 1.6857e4, kappa = 3.5822e-2, A the fixed point needs = n' eta/(a d) = 1.1528e-3 (a = 1)
+  middle (m2): K = 11.43, M = 4.6918e15 GeV, M/T_max = 0.9812, n' = 2.6971e5, kappa = 1.4329e-1, A the fixed point needs = n' eta/(a d) = 1.8444e-2 (a = 1)
+  lightest (m3): K = 64.2, M = 8.3810e14 GeV, M/T_max = 0.1753, n' = 8.4522e6, kappa = 8.0213e-1, A the fixed point needs = n' eta/(a d) = 5.7801e-1 (a = 1)
+E spectrum, a = 3.53 (labelled reading): M1 = 6.4268e15 GeV, m_D = 119.9942 GeV (OUTSIDE JOIN-INPUTS-1's band [172.4, 243.8])
+  heaviest (the record's) (m1): K = 2.864, M = 6.4268e15 GeV, M/T_max = 1.3440, n' = 1.4374e5, kappa = 1.0460e-1, A the fixed point needs = n' eta/(a d) = 2.7846e-3 (a = 3.53)
+  middle (m2): K = 11.43, M = 1.6067e15 GeV, M/T_max = 0.3360, n' = 2.2998e6, kappa = 4.1842e-1, A the fixed point needs = n' eta/(a d) = 4.4554e-2 (a = 3.53)
+  lightest (m3): K = 64.2, M = 2.8701e14 GeV, M/T_max = 0.0600, n' = 7.2073e7, kappa = 2.3423e0, A the fixed point needs = n' eta/(a d) = 1.3962e0 (a = 3.53)
+
+=== D0, the ruling on the frame spacing (committed alone, FIRST_HEAT2_D0_RULING.md; not computed here)
+    BRANCH: D-TAU (the record's definitions are consistent with fixed proper duration and with no other spacing)
+
+=== D1, the zero-start control on edges_lin (K = 2.864; reported: under D-TAU it does not change the ruling)
+
+--- D1 cell kappa = 0.03582, z0 = 3.91 (z_s 3.913885), thermal (x0 = 0, equilibrium at z_s) start
+    edges_lin nets (n_L = 32, 64, 128): +0.000000e0, +0.000000e0, +0.000000e0; coef_lin = +0.000000e0
+    edges_tau: A_tau = +1.984341e-5, order 1.0000, e 1.780e-7: ok; e(A_tau) |A_tau| = 3.5314e-12
+    BRANCH: FLAT
+
+--- D1 cell kappa = 0.03582, z0 = 3.91 (z_s 3.913885), empty (N_i = 0) start
+    edges_lin nets (n_L = 32, 64, 128): +0.000000e0, +0.000000e0, +0.000000e0; coef_lin = +0.000000e0
+    edges_tau: A_tau = -1.898810e-5, order 0.9999, e 3.415e-5: ok; e(A_tau) |A_tau| = 6.4851e-10
+    BRANCH: FLAT
+
+--- D1 cell kappa = 0.1046, z0 = 1.339 (z_s 1.339346), thermal (x0 = 0, equilibrium at z_s) start
+    edges_lin nets (n_L = 32, 64, 128): +0.000000e0, +0.000000e0, +0.000000e0; coef_lin = +0.000000e0
+    edges_tau: A_tau = +1.106491e-3, order 1.0000, e 1.070e-5: ok; e(A_tau) |A_tau| = 1.1835e-8
+    BRANCH: FLAT
+
+--- D1 cell kappa = 0.1046, z0 = 1.339 (z_s 1.339346), empty (N_i = 0) start
+    edges_lin nets (n_L = 32, 64, 128): +0.000000e0, +0.000000e0, +0.000000e0; coef_lin = +0.000000e0
+    edges_tau: A_tau = -1.445031e-3, order 0.9998, e 9.917e-5: ok; e(A_tau) |A_tau| = 1.4331e-7
+    BRANCH: FLAT
+
+--- D1 cell kappa = 0.03582, z0 = 0.01 (z_s 0.010000), thermal (x0 = 0, equilibrium at z_s) start
+    edges_lin nets (n_L = 32, 64, 128): +0.000000e0, +0.000000e0, +0.000000e0; coef_lin = +0.000000e0
+    edges_tau: A_tau = +1.152661e-3, order 1.0011, e 5.227e-4: ok; e(A_tau) |A_tau| = 6.0254e-7
+    BRANCH: FLAT
+
+--- D1 cell kappa = 0.1046, z0 = 0.01 (z_s 0.010000), thermal (x0 = 0, equilibrium at z_s) start
+    edges_lin nets (n_L = 32, 64, 128): +0.000000e0, +0.000000e0, +0.000000e0; coef_lin = +0.000000e0
+    edges_tau: A_tau = +2.784484e-3, order 1.0010, e 5.030e-4: ok; e(A_tau) |A_tau| = 1.4007e-6
+    BRANCH: FLAT
+
+--- D1 cell kappa = 0.03582, z0 = 0.01 (z_s 0.010000), empty (N_i = 0) start
+    edges_lin nets (n_L = 32, 64, 128): +0.000000e0, +0.000000e0, +0.000000e0; coef_lin = +0.000000e0
+    edges_tau: A_tau = -2.719311e-3, order 1.0186, e 4.106e-4: ok; e(A_tau) |A_tau| = 1.1166e-6
+    BRANCH: FLAT
+
+--- D1 cell kappa = 0.1046, z0 = 0.01 (z_s 0.010000), empty (N_i = 0) start
+    edges_lin nets (n_L = 32, 64, 128): +0.000000e0, +0.000000e0, +0.000000e0; coef_lin = +0.000000e0
+    edges_tau: A_tau = -6.423978e-3, order 1.0183, e 4.016e-4: ok; e(A_tau) |A_tau| = 2.5796e-6
+    BRANCH: FLAT
+
+=== C, a non-thermal source of heavy states (arithmetic only; T_RH = T_max = 4.7818e15 GeV; every "runs" in the decays-and-inverse-decays model)
+inputs: H_inf = 4.7026e13 GeV; Y_eq(0) = 3.641398e-3 (heavy neutrino plus partner, equal number); C1 yield n_N/s = (3/2) B_r T_RH/m_phi at m_phi = 2M, B_r = 1
+row | K | a | FH4 | N_req | f_peak | M (GeV, the row's FH4 root) | 2M/H_inf | C1 yield (N_eq(0)) | M/H_inf (C2)
+
+--- C row K = 2.864, a = 1
+    | 2.864 | 1 | N2 | 4.46 | 0.085 | 1.8767e16 | 798.2 | 52.48 | 399.1
+    BRANCH: C-OUT (a source outside the walk's radiation-era regime; the walk would have to be rerun with the source's H(z))
+
+--- C row K = 2.864, a = 3.53
+    | 2.864 | 3.53 | N1 | 1.17 | 0.0076 | 6.4270e15 | 273.3 | 153.24 | 136.7
+    C1 inflaton: CLOSED (2M = 273.3 H_inf: slow roll needs the inflaton light against H_inf); its yield at m_phi = 2M would be 153.24 (>= N_req 1.17: true)
+    C1 a field other than the inflaton (a modulus): UNPRICED, the record names none
+    C2 gravitational production: M/H_inf = 136.7 (bar: production at M/H_inf >= 137 reaching N_req, law from the body of hep-ph/9802238): UNPRICED
+    C3 preheating: bar a coupling g <= 1 giving f_peak and N_req with the sign FH4 requires; sign and spectrum not computed: UNPRICED
+    BRANCH: C-UNPRICED: C1 modulus (no field named on the record); C2 gravitational production (the suppression law of hep-ph/9802238 not read); C3 preheating (sign and spectrum not computed)
+
+--- C row K = 11.43, a = 1
+    | 11.43 | 1 | N2 | 5.02 | 0.117 | 2.2931e16 | 975.2 | 42.95 | 487.6
+    BRANCH: C-OUT (a source outside the walk's radiation-era regime; the walk would have to be rerun with the source's H(z))
+
+--- C row K = 11.43, a = 3.53
+    | 11.43 | 3.53 | N1 | 1.77 | 0.014 | 7.8968e15 | 335.8 | 124.72 | 167.9
+    C1 inflaton: CLOSED (2M = 335.8 H_inf: slow roll needs the inflaton light against H_inf); its yield at m_phi = 2M would be 124.72 (>= N_req 1.77: true)
+    C1 a field other than the inflaton (a modulus): UNPRICED, the record names none
+    C2 gravitational production: M/H_inf = 167.9 (bar: production at M/H_inf >= 137 reaching N_req, law from the body of hep-ph/9802238): UNPRICED
+    C3 preheating: bar a coupling g <= 1 giving f_peak and N_req with the sign FH4 requires; sign and spectrum not computed: UNPRICED
+    BRANCH: C-UNPRICED: C1 modulus (no field named on the record); C2 gravitational production (the suppression law of hep-ph/9802238 not read); C3 preheating (sign and spectrum not computed)
+
+--- C row K = 55.24, a = 1
+    FH4: NOT READ (G6)
+    BRANCH: C-NOT-READ
+
+--- C row K = 55.24, a = 3.53
+    FH4: NOT READ (G6)
+    BRANCH: C-NOT-READ
+
+--- C row K = 64.2, a = 1
+    FH4: NOT READ (G6)
+    BRANCH: C-NOT-READ
+
+--- C row K = 64.2, a = 3.53
+    FH4: NOT READ (G6)
+    BRANCH: C-NOT-READ
+
+=== E1, the lightest and middle states of the one-Dirac-mass spectrum (a = 1, staked on the injected start; decays and inverse decays only, Delta L = 2 omitted, E2 not applied)
+
+######## E1 lightest state (m3): K = 64.2, M = 8.3810e14 GeV, z0 = M/T_max = 0.17527 (z_s 0.175433; with the printed 4.78e15, z_s 0.175433), n' = 8.45225e6, 15 distinct kappa cells
+bar: Q_E >= 0.9977 at the primary inputs, i.e. s A >= 5.7668e-1 (A the fixed point needs 5.7801e-1)
+injected at equilibrium, N_i = N_eq(z_s) = 0.99246060, n_M = 64, 128, 256; the nine band corners (index 4 is the primary):
+    corner y=0.465 c=1c d=7.7565e-3 | kappa 6.05961e-1 | A +6.811027e-4 | Q_E +0.00102 | order 1.0020, e 1.092e-3: ok
+    corner y=0.465 c=1c d=8.9200e-3 | kappa 6.05961e-1 | A +6.811027e-4 | Q_E +0.00118 | order 1.0020, e 1.092e-3: ok
+    corner y=0.465 c=1c d=1.0258e-2 | kappa 6.05961e-1 | A +6.811027e-4 | Q_E +0.00136 | order 1.0020, e 1.092e-3: ok
+    corner y=0.535 c=1c d=7.7565e-3 | kappa 8.02133e-1 | A +4.192385e-4 | Q_E +0.00063 | order 1.0019, e 1.061e-3: ok
+    corner y=0.535 c=1c d=8.9200e-3 | kappa 8.02133e-1 | A +4.192385e-4 | Q_E +0.00073 | order 1.0019, e 1.061e-3: ok
+    corner y=0.535 c=1c d=1.0258e-2 | kappa 8.02133e-1 | A +4.192385e-4 | Q_E +0.00083 | order 1.0019, e 1.061e-3: ok
+    corner y=0.615 c=1c d=7.7565e-3 | kappa 1.05996e0 | A +2.084865e-4 | Q_E +0.00031 | order 1.0019, e 1.043e-3: ok
+    corner y=0.615 c=1c d=8.9200e-3 | kappa 1.05996e0 | A +2.084865e-4 | Q_E +0.00036 | order 1.0019, e 1.043e-3: ok
+    corner y=0.615 c=1c d=1.0258e-2 | kappa 1.05996e0 | A +2.084865e-4 | Q_E +0.00041 | order 1.0019, e 1.043e-3: ok
+  labelled readings:
+    reading y=0.421 c=1c d=7.7565e-3 | kappa 4.96710e-1 | A +8.657694e-4 | Q_E +0.00130 | order 1.0020, e 1.115e-3: ok
+    reading y=0.421 c=1c d=8.9200e-3 | kappa 4.96710e-1 | A +8.657694e-4 | Q_E +0.00150 | order 1.0020, e 1.115e-3: ok
+    reading y=0.421 c=1c d=1.0258e-2 | kappa 4.96710e-1 | A +8.657694e-4 | Q_E +0.00172 | order 1.0020, e 1.115e-3: ok
+    reading y=0.732 c=1c d=7.7565e-3 | kappa 1.50162e0 | A +5.584972e-5 | Q_E +0.00008 | order 1.0020, e 1.126e-3: ok
+    reading y=0.732 c=1c d=8.9200e-3 | kappa 1.50162e0 | A +5.584972e-5 | Q_E +0.00010 | order 1.0020, e 1.126e-3: ok
+    reading y=0.732 c=1c d=1.0258e-2 | kappa 1.50162e0 | A +5.584972e-5 | Q_E +0.00011 | order 1.0020, e 1.126e-3: ok
+    reading y=0.421 c=2c d=7.7565e-3 | kappa 9.93420e-1 | A +2.509207e-4 | Q_E +0.00038 | order 1.0019, e 1.044e-3: ok
+    reading y=0.421 c=2c d=8.9200e-3 | kappa 9.93420e-1 | A +2.509207e-4 | Q_E +0.00043 | order 1.0019, e 1.044e-3: ok
+    reading y=0.421 c=2c d=1.0258e-2 | kappa 9.93420e-1 | A +2.509207e-4 | Q_E +0.00050 | order 1.0019, e 1.044e-3: ok
+    reading y=0.465 c=2c d=7.7565e-3 | kappa 1.21192e0 | A +1.349572e-4 | Q_E +0.00020 | order 1.0019, e 1.050e-3: ok
+    reading y=0.465 c=2c d=8.9200e-3 | kappa 1.21192e0 | A +1.349572e-4 | Q_E +0.00023 | order 1.0019, e 1.050e-3: ok
+    reading y=0.465 c=2c d=1.0258e-2 | kappa 1.21192e0 | A +1.349572e-4 | Q_E +0.00027 | order 1.0019, e 1.050e-3: ok
+    reading y=0.535 c=2c d=7.7565e-3 | kappa 1.60427e0 | A +3.988859e-5 | Q_E +0.00006 | order 1.0021, e 1.186e-3: ok
+    reading y=0.535 c=2c d=8.9200e-3 | kappa 1.60427e0 | A +3.988859e-5 | Q_E +0.00007 | order 1.0021, e 1.186e-3: ok
+    reading y=0.535 c=2c d=1.0258e-2 | kappa 1.60427e0 | A +3.988859e-5 | Q_E +0.00008 | order 1.0021, e 1.186e-3: ok
+    reading y=0.615 c=2c d=7.7565e-3 | kappa 2.11992e0 | A +3.817124e-6 | Q_E +0.00001 | order 1.0053, e 3.095e-3: ok
+    reading y=0.615 c=2c d=8.9200e-3 | kappa 2.11992e0 | A +3.817124e-6 | Q_E +0.00001 | order 1.0053, e 3.095e-3: ok
+    reading y=0.615 c=2c d=1.0258e-2 | kappa 2.11992e0 | A +3.817124e-6 | Q_E +0.00001 | order 1.0053, e 3.095e-3: ok
+    reading y=0.732 c=2c d=7.7565e-3 | kappa 3.00325e0 | A -4.307045e-6 | Q_E -0.00001 | order 0.9996, e 3.202e-4: ok
+    reading y=0.732 c=2c d=8.9200e-3 | kappa 3.00325e0 | A -4.307045e-6 | Q_E -0.00001 | order 0.9996, e 3.202e-4: ok
+    reading y=0.732 c=2c d=1.0258e-2 | kappa 3.00325e0 | A -4.307045e-6 | Q_E -0.00001 | order 0.9996, e 3.202e-4: ok
+    reading y=0.421 c=3c d=7.7565e-3 | kappa 1.49013e0 | A +5.793829e-5 | Q_E +0.00009 | order 1.0020, e 1.121e-3: ok
+    reading y=0.421 c=3c d=8.9200e-3 | kappa 1.49013e0 | A +5.793829e-5 | Q_E +0.00010 | order 1.0020, e 1.121e-3: ok
+    reading y=0.421 c=3c d=1.0258e-2 | kappa 1.49013e0 | A +5.793829e-5 | Q_E +0.00012 | order 1.0020, e 1.121e-3: ok
+    reading y=0.465 c=3c d=7.7565e-3 | kappa 1.81788e0 | A +1.839688e-5 | Q_E +0.00003 | order 1.0025, e 1.434e-3: ok
+    reading y=0.465 c=3c d=8.9200e-3 | kappa 1.81788e0 | A +1.839688e-5 | Q_E +0.00003 | order 1.0025, e 1.434e-3: ok
+    reading y=0.465 c=3c d=1.0258e-2 | kappa 1.81788e0 | A +1.839688e-5 | Q_E +0.00004 | order 1.0025, e 1.434e-3: ok
+    reading y=0.535 c=3c d=7.7565e-3 | kappa 2.40640e0 | A -1.742031e-6 | Q_E -0.00000 | order 0.9947, e 3.262e-3: ok
+    reading y=0.535 c=3c d=8.9200e-3 | kappa 2.40640e0 | A -1.742031e-6 | Q_E -0.00000 | order 0.9947, e 3.262e-3: ok
+    reading y=0.535 c=3c d=1.0258e-2 | kappa 2.40640e0 | A -1.742031e-6 | Q_E -0.00000 | order 0.9947, e 3.262e-3: ok
+    reading y=0.615 c=3c d=7.7565e-3 | kappa 3.17988e0 | A -4.262005e-6 | Q_E -0.00001 | order 0.9998, e 2.183e-4: ok
+    reading y=0.615 c=3c d=8.9200e-3 | kappa 3.17988e0 | A -4.262005e-6 | Q_E -0.00001 | order 0.9998, e 2.183e-4: ok
+    reading y=0.615 c=3c d=1.0258e-2 | kappa 3.17988e0 | A -4.262005e-6 | Q_E -0.00001 | order 0.9998, e 2.183e-4: ok
+    reading y=0.732 c=3c d=7.7565e-3 | kappa 4.50487e0 | A -2.700384e-6 | Q_E -0.00000 | order 1.0001, e 2.427e-5: ok
+    reading y=0.732 c=3c d=8.9200e-3 | kappa 4.50487e0 | A -2.700384e-6 | Q_E -0.00000 | order 1.0001, e 2.427e-5: ok
+    reading y=0.732 c=3c d=1.0258e-2 | kappa 4.50487e0 | A -2.700384e-6 | Q_E -0.00001 | order 1.0001, e 2.427e-5: ok
+  Q_E at the primary inputs = +0.00073 (>= 0.9977: false)
+    BRANCH: E-SHORT; most favourable [reading y=0.421 c=1c d=1.0258e-2] Q_E +0.00172, 1/Q_E = 580.5466
+  reported, not staked:
+    the empty start (N_i = 0; FH1 row K = 64.2, a = 1 reads B3, FIRST_HEAT1_AMEND1_RESULTS.md): primary corner y=0.535 c=1c d=8.9200e-3 | kappa 8.02133e-1 | A -5.715726e-3 | Q_E -0.00989 | order 0.9997, e 3.542e-4: ok
+    the empty start, largest Q_E over corners and readings: reading y=0.732 c=3c d=7.7565e-3 | kappa 4.50487e0 | A -2.713251e-6 | Q_E -0.00000 | order 0.9996, e 3.256e-4: ok
+    a = 3.53 (labelled; m_D = 119.9942 GeV): M = 2.8701e14 GeV, z0 = 0.06002 (z_s 0.060034), kappa = 2.34232e0, injected start: A -2.469264e-7, Q_E -0.00000 (needs A = 1.3962e0); order 0.8230, e 8.282e-2: FAIL
+
+######## E1 middle state (m2): K = 11.43, M = 4.6918e15 GeV, z0 = M/T_max = 0.98116 (z_s 0.981312; with the printed 4.78e15, z_s 0.982379), n' = 2.69709e5, 15 distinct kappa cells
+bar: Q_E >= 0.9977 at the primary inputs, i.e. s A >= 1.8402e-2 (A the fixed point needs 1.8444e-2)
+injected at equilibrium, N_i = N_eq(z_s) = 0.81802762, n_M = 64, 128, 256; the nine band corners (index 4 is the primary):
+    corner y=0.465 c=1c d=7.7565e-3 | kappa 1.08245e-1 | A +9.299528e-4 | Q_E +0.04384 | order 1.0000, e 1.103e-5: ok
+    corner y=0.465 c=1c d=8.9200e-3 | kappa 1.08245e-1 | A +9.299528e-4 | Q_E +0.05042 | order 1.0000, e 1.103e-5: ok
+    corner y=0.465 c=1c d=1.0258e-2 | kappa 1.08245e-1 | A +9.299528e-4 | Q_E +0.05798 | order 1.0000, e 1.103e-5: ok
+    corner y=0.535 c=1c d=7.7565e-3 | kappa 1.43287e-1 | A +1.103571e-3 | Q_E +0.05203 | order 1.0000, e 1.057e-5: ok
+    corner y=0.535 c=1c d=8.9200e-3 | kappa 1.43287e-1 | A +1.103571e-3 | Q_E +0.05983 | order 1.0000, e 1.057e-5: ok
+    corner y=0.535 c=1c d=1.0258e-2 | kappa 1.43287e-1 | A +1.103571e-3 | Q_E +0.06881 | order 1.0000, e 1.057e-5: ok
+    corner y=0.615 c=1c d=7.7565e-3 | kappa 1.89343e-1 | A +1.268225e-3 | Q_E +0.05979 | order 1.0000, e 9.959e-6: ok
+    corner y=0.615 c=1c d=8.9200e-3 | kappa 1.89343e-1 | A +1.268225e-3 | Q_E +0.06876 | order 1.0000, e 9.959e-6: ok
+    corner y=0.615 c=1c d=1.0258e-2 | kappa 1.89343e-1 | A +1.268225e-3 | Q_E +0.07907 | order 1.0000, e 9.959e-6: ok
+  labelled readings:
+    reading y=0.421 c=1c d=7.7565e-3 | kappa 8.87287e-2 | A +8.110989e-4 | Q_E +0.03824 | order 1.0000, e 1.130e-5: ok
+    reading y=0.421 c=1c d=8.9200e-3 | kappa 8.87287e-2 | A +8.110989e-4 | Q_E +0.04398 | order 1.0000, e 1.130e-5: ok
+    reading y=0.421 c=1c d=1.0258e-2 | kappa 8.87287e-2 | A +8.110989e-4 | Q_E +0.05057 | order 1.0000, e 1.130e-5: ok
+    reading y=0.732 c=1c d=7.7565e-3 | kappa 2.68239e-1 | A +1.428159e-3 | Q_E +0.06733 | order 1.0000, e 8.921e-6: ok
+    reading y=0.732 c=1c d=8.9200e-3 | kappa 2.68239e-1 | A +1.428159e-3 | Q_E +0.07743 | order 1.0000, e 8.921e-6: ok
+    reading y=0.732 c=1c d=1.0258e-2 | kappa 2.68239e-1 | A +1.428159e-3 | Q_E +0.08905 | order 1.0000, e 8.921e-6: ok
+    reading y=0.421 c=2c d=7.7565e-3 | kappa 1.77457e-1 | A +1.231716e-3 | Q_E +0.05807 | order 1.0000, e 1.013e-5: ok
+    reading y=0.421 c=2c d=8.9200e-3 | kappa 1.77457e-1 | A +1.231716e-3 | Q_E +0.06678 | order 1.0000, e 1.013e-5: ok
+    reading y=0.421 c=2c d=1.0258e-2 | kappa 1.77457e-1 | A +1.231716e-3 | Q_E +0.07680 | order 1.0000, e 1.013e-5: ok
+    reading y=0.465 c=2c d=7.7565e-3 | kappa 2.16489e-1 | A +1.338152e-3 | Q_E +0.06309 | order 1.0000, e 9.595e-6: ok
+    reading y=0.465 c=2c d=8.9200e-3 | kappa 2.16489e-1 | A +1.338152e-3 | Q_E +0.07255 | order 1.0000, e 9.595e-6: ok
+    reading y=0.465 c=2c d=1.0258e-2 | kappa 2.16489e-1 | A +1.338152e-3 | Q_E +0.08343 | order 1.0000, e 9.595e-6: ok
+    reading y=0.535 c=2c d=7.7565e-3 | kappa 2.86575e-1 | A +1.448870e-3 | Q_E +0.06831 | order 1.0000, e 8.703e-6: ok
+    reading y=0.535 c=2c d=8.9200e-3 | kappa 2.86575e-1 | A +1.448870e-3 | Q_E +0.07855 | order 1.0000, e 8.703e-6: ok
+    reading y=0.535 c=2c d=1.0258e-2 | kappa 2.86575e-1 | A +1.448870e-3 | Q_E +0.09034 | order 1.0000, e 8.703e-6: ok
+    reading y=0.615 c=2c d=7.7565e-3 | kappa 3.78687e-1 | A +1.489020e-3 | Q_E +0.07020 | order 1.0000, e 7.533e-6: ok
+    reading y=0.615 c=2c d=8.9200e-3 | kappa 3.78687e-1 | A +1.489020e-3 | Q_E +0.08073 | order 1.0000, e 7.533e-6: ok
+    reading y=0.615 c=2c d=1.0258e-2 | kappa 3.78687e-1 | A +1.489020e-3 | Q_E +0.09284 | order 1.0000, e 7.533e-6: ok
+    reading y=0.732 c=2c d=7.7565e-3 | kappa 5.36479e-1 | A +1.411969e-3 | Q_E +0.06657 | order 1.0000, e 5.590e-6: ok
+    reading y=0.732 c=2c d=8.9200e-3 | kappa 5.36479e-1 | A +1.411969e-3 | Q_E +0.07655 | order 1.0000, e 5.590e-6: ok
+    reading y=0.732 c=2c d=1.0258e-2 | kappa 5.36479e-1 | A +1.411969e-3 | Q_E +0.08804 | order 1.0000, e 5.590e-6: ok
+    reading y=0.421 c=3c d=7.7565e-3 | kappa 2.66186e-1 | A +1.425512e-3 | Q_E +0.06721 | order 1.0000, e 8.968e-6: ok
+    reading y=0.421 c=3c d=8.9200e-3 | kappa 2.66186e-1 | A +1.425512e-3 | Q_E +0.07729 | order 1.0000, e 8.968e-6: ok
+    reading y=0.421 c=3c d=1.0258e-2 | kappa 2.66186e-1 | A +1.425512e-3 | Q_E +0.08888 | order 1.0000, e 8.968e-6: ok
+    reading y=0.465 c=3c d=7.7565e-3 | kappa 3.24734e-1 | A +1.476959e-3 | Q_E +0.06963 | order 1.0000, e 8.224e-6: ok
+    reading y=0.465 c=3c d=8.9200e-3 | kappa 3.24734e-1 | A +1.476959e-3 | Q_E +0.08008 | order 1.0000, e 8.224e-6: ok
+    reading y=0.465 c=3c d=1.0258e-2 | kappa 3.24734e-1 | A +1.476959e-3 | Q_E +0.09209 | order 1.0000, e 8.224e-6: ok
+    reading y=0.535 c=3c d=7.7565e-3 | kappa 4.29862e-1 | A +1.478287e-3 | Q_E +0.06969 | order 1.0000, e 6.896e-6: ok
+    reading y=0.535 c=3c d=8.9200e-3 | kappa 4.29862e-1 | A +1.478287e-3 | Q_E +0.08015 | order 1.0000, e 6.896e-6: ok
+    reading y=0.535 c=3c d=1.0258e-2 | kappa 4.29862e-1 | A +1.478287e-3 | Q_E +0.09217 | order 1.0000, e 6.896e-6: ok
+    reading y=0.615 c=3c d=7.7565e-3 | kappa 5.68030e-1 | A +1.385119e-3 | Q_E +0.06530 | order 1.0000, e 5.217e-6: ok
+    reading y=0.615 c=3c d=8.9200e-3 | kappa 5.68030e-1 | A +1.385119e-3 | Q_E +0.07510 | order 1.0000, e 5.217e-6: ok
+    reading y=0.615 c=3c d=1.0258e-2 | kappa 5.68030e-1 | A +1.385119e-3 | Q_E +0.08636 | order 1.0000, e 5.217e-6: ok
+    reading y=0.732 c=3c d=7.7565e-3 | kappa 8.04718e-1 | A +1.146766e-3 | Q_E +0.05407 | order 1.0000, e 2.417e-6: ok
+    reading y=0.732 c=3c d=8.9200e-3 | kappa 8.04718e-1 | A +1.146766e-3 | Q_E +0.06217 | order 1.0000, e 2.417e-6: ok
+    reading y=0.732 c=3c d=1.0258e-2 | kappa 8.04718e-1 | A +1.146766e-3 | Q_E +0.07150 | order 1.0000, e 2.417e-6: ok
+  Q_E at the primary inputs = +0.05983 (>= 0.9977: false)
+    BRANCH: E-SHORT; most favourable [reading y=0.615 c=2c d=1.0258e-2] Q_E +0.09284, 1/Q_E = 10.7711
+  reported, not staked:
+    the empty start (N_i = 0; FH1 row K = 11.43, a = 1 reads B3, FIRST_HEAT1_AMEND1_RESULTS.md): primary corner y=0.535 c=1c d=8.9200e-3 | kappa 1.43287e-1 | A -2.348525e-3 | Q_E -0.12733 | order 0.9996, e 1.970e-4: ok
+    the empty start, largest Q_E over corners and readings: reading y=0.421 c=1c d=7.7565e-3 | kappa 8.87287e-2 | A -1.765926e-3 | Q_E -0.08326 | order 0.9996, e 1.955e-4: ok
+    a = 3.53 (labelled; m_D = 119.9942 GeV): M = 1.6067e15 GeV, z0 = 0.33600 (z_s 0.336174), kappa = 4.18416e-1, injected start: A +2.808358e-3, Q_E +0.06303 (needs A = 4.4554e-2); order 1.0002, e 8.464e-5: ok
+
+  E-a (the fixed point moved onto the lightest state): FIRST-HEAT-1's thermal roots at K = 64.2 are cited from first_heat1/RUN_tables_2_and_read.txt, not recomputed here
+  E2 (named; set by the overlap |<l_heavy|l_light>|^2, which the record does not fix): both limits, closed form from the record's W
+    K = 64.2: aligned limit exp(-3 pi K/8) = exp(-75.634) = 1.4211e-33 (the record's Int_0.01^60 W dz = 75.6339); orthogonal limit about 1
+    K = 11.43: aligned limit exp(-3 pi K/8) = exp(-13.466) = 1.4189e-6 (the record's Int_0.01^60 W dz = 13.4657); orthogonal limit about 1
+
+=== Staked statements this instrument does not compute (named so none is read silently)
+  B, per width: the stake records B-BLOCKED at freeze at both widths (no expansion history before the radiation era, no tensor sector on the walk); not computed here
+  A, per width: takes B's branch; item 2 (A2, the walk from the first frame, z_s = 0.0109 and 0.0070) is not in this instrument (z_s = 0.0070 lies below the record's grid start Z0 = 0.01); at most A-BLOCKED today
+  A1, A3, B's arithmetic, F0: the stake's first_heat2_cosmo.rs
+  E2's number: owed a stated Dirac flavour structure
+read rc 0

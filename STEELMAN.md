@@ -426,8 +426,10 @@ The frame's lead is the rows only frames give: one top speed, the alike directio
 stability behind the wall, and part credit for dark energy and the lightest neutrino. It trails
 where it leaves open what the others put in: three families and the early universe. The score is
 indicative; a reviewer fixing the rows blind, and a Bayes factor over them, would make it a number
-others accept. The frame alone pays
-one setting (the electron's slowing of `0.0205`); its other inputs are observed or counted, not
+others accept. The frame alone carries
+one counterterm, the electron's slowing of `0.0205`, whose size the walk computes with nothing fitted
+(converged over four resolutions; its closed form is derived except the coefficient `32/9`, which the
+census tests); it is an output to be cancelled, not a free parameter. Its other inputs are observed or counted, not
 inserted: the cell is the Planck length, built from measured `G`, `hbar` and `c`; tan beta near 49 is
 fixed by the measured top and bottom masses; `c` and `d` are standard conversion factors carried with
 their uncertainty; the particle count is counted. It carries one internal tension, the record's
@@ -437,7 +439,7 @@ which puts the horizon out of band, and it shares unseen superpartners with the 
 **Stated plainly:** with the confirmed overlap counted for all, the frame is favoured over a smooth
 universe on explanatory economy: it derives the speed of light, the alike directions, the thirds
 and a matter mechanism without a fitted CP phase, which a smooth theory must put in. Not yet
-"strongly": the frame's own setting and conditional results are costs; no Bayes factor has been
+"strongly": the frame's conditional results are costs; no Bayes factor has been
 computed; the rows should be fixed by someone else. The sharpest way to make it strong is to confirm
 a frame-only prediction.
 

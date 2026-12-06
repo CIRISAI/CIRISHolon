@@ -927,7 +927,7 @@ pub fn tail_beyond(profile: &[f64], c0: usize, r_cells: f64) -> f64 {
 /// The eps-front `min{r : W(r) < eps}` in cells (half-cell steps). Plant 20: applied to the amplitude (`sqrt` of the weight), not the weight.
 pub fn eps_front(profile: &[f64], c0: usize, eps: f64) -> f64 {
     let r = radial(profile, c0);
-    let mut s = 0.0;
+    let mut s = 0.0f64;
     // W(r) for r = d/2: weight at distance > d half-cells
     let mut best = r.len() - 1;
     for d in (0..r.len()).rev() {

@@ -418,7 +418,7 @@ pub fn sideband_bound(shape: Shape, tau: f64, k: [f64; 3], a: usize) -> f64 {
 
 /// The continuum-regime momenta `kappa n^` of section 13.
 pub fn longwave_patterns() -> Vec<([f64; 3], f64)> {
-    let dirs = [[0.8, 0.6, 0.0], [0.6, 0.64, 0.48], [0.2, 0.3, 0.9330]];
+    let dirs = [[0.8f64, 0.6, 0.0], [0.6, 0.64, 0.48], [0.2, 0.3, 0.9330]];
     let mut out = Vec::new();
     for &kappa in &[0.02, 0.04] {
         for d in &dirs {

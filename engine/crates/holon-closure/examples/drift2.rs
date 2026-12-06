@@ -10,6 +10,8 @@
 //!         drift2 search                       line WALL: the wall-family search (reduced ring)
 //!         drift2 ramp                         lines COLLAPSE SHAPE SPEED HAND BENCH (sections 13 to 17)
 //!         drift2 bench                        the bench table (section 17)
+//!         drift2 echo | frozen | entry        amendment 1: the echo (E2, PE1, PE3), the frozen region (E3, PE4), the entry (PE2)
+//!         drift2 sym                          amendment 1 section 10: the symmetry table (SYM-CHECK, SYM-A, SYM-C, SYM-RV, T-CHECK)
 //!         drift2 plants [n|name|all]          each plant its own run of the check that must convict it
 //! Development options (never for a staked run; each prints that the run is off the staked points): `--ring CELLS` (ring cells, default
 //! 2048), `--grid G` (transverse half-cell grid, default 64), `--frames N` (default 63), `--lattice L` (32), `--lam X`, `--seeds S`,
@@ -17,6 +19,7 @@
 //! final seconds line.
 use holon_closure::drift::*;
 use holon_closure::drift2;
+#[allow(unused_imports)]
 use holon_closure::held_reads::*;
 use std::time::Instant;
 
@@ -30,6 +33,16 @@ mod gr;
 mod gs;
 #[path = "drift2/reads.rs"]
 mod reads;
+#[path = "drift2/ga.rs"]
+mod ga;
+#[path = "drift2/rm.rs"]
+mod rm;
+#[path = "drift2/rr.rs"]
+mod rr;
+#[path = "drift2/rl.rs"]
+mod rl;
+#[path = "drift2/ra.rs"]
+mod ra;
 
 pub const LADDER: [f64; 3] = [0.0125, 0.025, 0.05];
 
@@ -87,7 +100,21 @@ pub fn registry() -> Vec<G> {
     v.extend(gl::gates());
     v.extend(gs::gates());
     v.extend(gr::gates());
+    v.extend(ga::gates());
     v
+}
+
+/// The three packet patterns of the stake (DRIFT-1's selection): the first in `m32` order of each of the period-3, period-6 and three-place
+/// classes among the patterns with no component at `+-pi`. `(class, index into ctx.pats)`.
+pub fn packet_patterns(c: &Ctx) -> Vec<(&'static str, usize)> {
+    let mut out = Vec::new();
+    let classes: [(&str, Box<dyn Fn(&Pat) -> bool>); 3] = [("period3", Box::new(|p: &Pat| p.period == 3)), ("period6", Box::new(|p: &Pat| p.period == 6)), ("three-place", Box::new(|p: &Pat| p.places.len() == 3))];
+    for (name, f) in classes.iter() {
+        if let Some(i) = c.pats.iter().position(|p| !p.edge.iter().any(|&e| e) && f(p)) {
+            out.push((*name, i));
+        }
+    }
+    out
 }
 
 /// The plant table: number, name, what it does, the gates that convict it (any one failing convicts).
@@ -143,7 +170,9 @@ pub fn plant_table() -> Vec<P> {
         (42, "wh-a-after-z1", &["G-WH"]),
         (43, "wh-b-against-sense", &["G-WH"]),
     ];
-    t.iter().map(|&(n, name, gates)| P { n, name, gates }).collect()
+    let mut v: Vec<P> = t.iter().map(|&(n, name, gates)| P { n, name, gates }).collect();
+    v.extend(ga::plants());
+    v
 }
 
 fn run_plants(ctx: &Ctx, which: &str) -> Vec<String> {
@@ -214,7 +243,7 @@ fn main() {
     let mut pos: Vec<String> = Vec::new();
     let mut i = 0;
     while i < args.len() {
-        let mut val = |i: &mut usize| -> String {
+        let val = |i: &mut usize| -> String {
             *i += 1;
             args.get(*i).cloned().unwrap_or_else(|| {
                 eprintln!("missing value for {}", args[*i - 1]);
@@ -254,11 +283,13 @@ fn main() {
                 println!("BRANCH plants: B0, instrument fault, not convicted: {}", nc.join(", "));
             }
         }
-        "table" | "fronts" | "sup" | "slab" | "wall" | "search" | "ramp" | "bench" => {
+        "table" | "fronts" | "sup" | "slab" | "wall" | "search" | "ramp" | "bench" | "echo" | "frozen" | "entry" | "sym" => {
             let (s, no_gates) = match cmd {
                 "table" | "sup" => ("modes", false),
                 "fronts" => ("line", false),
                 "slab" | "wall" | "search" => ("slab", false),
+                "echo" | "frozen" | "entry" => ("amend", false),
+                "sym" => ("sym", false),
                 _ => ("ramp", false),
             };
             let _ = no_gates;
@@ -275,11 +306,15 @@ fn main() {
                 "wall" => reads::wall(&ctx),
                 "search" => reads::search(&ctx),
                 "ramp" => reads::ramp(&ctx),
+                "echo" => reads::echo(&ctx),
+                "frozen" => reads::frozen(&ctx),
+                "entry" => reads::entry(&ctx),
+                "sym" => reads::sym(&ctx),
                 _ => reads::bench(&ctx),
             }
         }
         _ => {
-            eprintln!("usage: drift2 gates|table|fronts|sup|slab|wall|search|ramp|bench|plants [n|name|all] [--set S] [--only G] [--ring C] [--grid G] [--frames N] [--lattice L] [--lam X] [--seeds S] [--evals E]");
+            eprintln!("usage: drift2 gates|table|fronts|sup|slab|wall|search|ramp|bench|echo|frozen|entry|sym|plants [n|name|all] [--set S] [--only G] [--ring C] [--grid G] [--frames N] [--lattice L] [--lam X] [--seeds S] [--evals E]");
             std::process::exit(2);
         }
     }

@@ -56,7 +56,7 @@ The same beat can be cut into smaller steps, and a cut can be read from any of i
 - Build every explanation in this order, from what can be observed up. Do not open with the wall, the extra direction or the weave; they are where the line arrives.
 - Numbers and records: `STEELMAN.md` and `conformance/`. If a newer run moves a number here, change it here in the same batch.
 
-Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength, in layers) and `GANTT3.md` (where the live fronts stand) next.
+Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength, as a tower of seven papers, each floor in plain words) and `GANTT3.md` (where the live fronts stand) next.
 
 ## Where things are
 

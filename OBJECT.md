@@ -339,7 +339,7 @@ Two-sector leptogenesis model on fixed-duration frames, stakes committed first
 
 ## The steelman
 
-The steelman, in layers with what would end each, is in `STEELMAN.md`.
+The steelman, as a tower of seven papers with what would end each floor, is in `STEELMAN.md`.
 
 ## Charge is where in the frame a thing is read
 

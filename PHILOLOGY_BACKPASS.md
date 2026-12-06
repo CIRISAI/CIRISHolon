@@ -1,10 +1,83 @@
-# The philological backpass: the frame's words, re-read
+# The philological backpass: the words of the tower, re-read
 
-Each public word of the frame: what the word itself has meant, what the record supports, and whether
-the wording stays. Verdicts: KEEP (the word says what the record says), GLOSS (keep the word, add
-the sentence that fixes its sense), AMEND (the wording changes). The record is secular: it says what
-was staked and what was measured, and takes no position on why there is a world. The earlier
-backpass is `archive/2026-12-02/PHILOLOGY_BACKPASS.md`.
+Each public word of the seven papers and of the frame: what the word itself has meant, what the
+record supports, and whether the wording stays. Verdicts: KEEP (the word says what the record says),
+GLOSS (keep the word, add the sentence that fixes its sense), AMEND (the wording changes). The aim
+of this pass is that a reader with no physics can follow each floor of `STEELMAN.md` and say it
+back. The record is secular: it says what was written down and what was measured, and takes no
+position on why there is a world. The earlier backpass is `archive/2026-12-06/PHILOLOGY_BACKPASS.md`.
+
+## The words of the tower
+
+**WALK.** Old English *wealcan*, to roll or toss; by 1200, to go on foot. Pearson asked about the
+"random walk" in 1905, and the quantum walk is Aharonov, Davidovich and Zagury's (1993). A walk is
+going by steps, and that is all the record means: everything moves by steps, one cell at a time.
+**KEEP.** On plain pages say "the stepping" once, then "the walk".
+
+**STEP.** Old English *stæpe*, a pace. A frame is five steps along the directions in the order
+1, 2, 3, 2, 1. **AMEND:** "sub-step" becomes "step" on plain pages; a frame is "five steps", a beat
+"fifteen steps". The records keep "sub-step".
+
+**PALINDROME.** Greek *palin*, back again, and *dromos*, a running: a running back. English since
+the 1620s for a line that reads the same both ways. The frame's steps read 1, 2, 3, 2, 1 either
+way. **GLOSS:** "the mirror order: 1, 2, 3, 2, 1". The mirror order is Fillion-Gourdeau, MacLean
+and Laflamme's, and the papers say so.
+
+**OFFSET.** *Off* and *set*: a setting-off, since the 1550s; in surveying, a short distance
+measured sideways from the main line. Here it is how far the two middle steps are from equal.
+**GLOSS:** "the two middle steps made unequal".
+
+**SPEED.** Old English *spēd*: success, getting on well, as in "Godspeed". Quickness is the later
+sense. The top speed of the walk is one cell per frame. **KEEP.** For "group velocity" say "how
+fast a pattern moves"; for "isotropic" say "the same in every direction".
+
+**CLOCK.** Medieval Latin *clocca*, a bell: a clock was first the bell that struck the hours. The
+record's "clock" is how far a pattern's phase turns in one frame, written `w` or `omega`.
+**GLOSS:** "how far it turns each frame"; "dispersion" stays in the papers and off the plain pages.
+
+**BOUND.** Old French *bodne*, a boundary stone. A bound is a line that is never crossed.
+**KEEP**, as "limit" on plain pages: "nothing passes one cell per frame".
+
+**RETURN.** Old French *retorner*, to turn back. A pattern returns when it is again exactly what
+it was. **KEEP.** "Period" (Greek *periodos*, a going round) is glossed "how many frames until it
+comes back".
+
+**REST.** Old English *ræst*: a bed, and also a measure of distance, the stretch after which one
+rests. A pattern at rest stays where it is and still turns. **KEEP**, with "it turns a quarter
+each frame".
+
+**PRICE.** Latin *pretium*, worth, reward. The price is what an interacting particle pays in
+speed: `0.0205` for each unit of coupling. **KEEP.** "Dear" (Old English *dēore*, precious,
+costly) is the right old word for a high price. **AMEND:** "ours pays the highest price" becomes
+"among the cuts read from their own start, ours pays the highest price".
+
+**CUT.** Middle English *cutten*, of unsure origin. To cut a beat is to divide the same motion
+into more, smaller steps. The walk does not change; the count of steps does. **KEEP**, with
+"coarsest" (from *course*, the ordinary run of things) glossed "fewest steps".
+
+**WORLD.** Old English *weorold*: *wer*, man, and *ald*, age. The age of man, then all that is.
+Each cut read from each of its steps is counted as a world; ours is the coarsest cut read from its
+own start. **GLOSS:** ours is "the special one". Never "one of many", never "what is left over".
+
+**WEAVE.** Old English *wefan*. Threads crossed over and under to make one cloth. The three
+directions pass over one another like a three-strand braid, and all the cuts are the one cloth.
+**KEEP**, as the last word of the line, never the first.
+
+**TOWER.** Latin *turris*. Seven papers, each standing on the ones below. **KEEP**; a floor is
+never called finished before its paper is written.
+
+**PROOF.** Latin *probare*, to test, to find good. The proof of the pudding is the test of it. A
+proof here is a test anyone can run again: by hand, by a short program, or by Lean. **GLOSS:**
+say which of the three each time. **THEOREM**, Greek *theōrēma*, is "a thing looked at": a
+statement set out so that it can be seen to be true.
+
+**CHECK.** Persian *shāh*, the king, through chess: "check" was the call that the king is under
+attack, then any stop, then a test. A machine check is a stop that only a correct proof passes.
+**KEEP.**
+
+**CREDIT.** Latin *credere*, to trust. To give credit is to say whose work one trusts and stands
+on. **KEEP**, on every floor: arriving where another has been is a convergent finding, and the
+other is named.
 
 ## The picture at the centre: three phases
 
@@ -139,10 +212,10 @@ and makes no claim about them.
 
 ## Where the wording changed
 
-- `FRAME.md`: a section, "Three frames make a beat"; "hidden beat" is "hidden clock"; the closing
-  section says the frame is the world's own step.
-- `engine/crates/holon-draw-ladder/src/story.rs`: the three captions that quote those sentences.
-- The predictions page glossary: entries for *Beat* and *Colour*; *Handover* follows the frame page.
-- For scientists: one sentence in the paragraph on charge.
-- `STEELMAN.md`: the claim names the three phases.
-- For the spiritual: the line on the world's own beat.
+- `STEELMAN.md`: written fresh as a tower of seven floors, each opening "In plain words"; the
+  price of the cut says "read from its own start"; the credits for the mirror order and for the
+  clock and its bound are on floor 1.
+- `CLAUDE.md` step 12 and the frame page: "among the cuts read from their own start".
+- `lean/CIRISHolon/StraightLine.lean`: the heading of step 12 follows `CLAUDE.md`.
+- Plain pages: "sub-step" is "step"; "palindrome" is "the mirror order"; "dispersion" is "how far
+  it turns each frame"; "isotropic" is "the same in every direction".

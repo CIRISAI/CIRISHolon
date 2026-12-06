@@ -379,6 +379,13 @@ about any sample of material.
   upload. Records so far: `conformance/omega/OFFSET1_RESULTS.md`. Owed: Dellar and others (Phys. Rev. E 83, 046706)
   read; Lorin and Bandrauk (2011) and Suzuki (1993) read.
 
+- **116. The seven papers.** The case as a tower, each paper standing on the ones before (`STEELMAN.md`, "The
+  tower"): the walk and its top speed (114); what comes back; the beat and the thirds; the interacting walk; the
+  sixteen; matter over antimatter; unification and the edge. Each is written, read blind by a fresh reviewer, fixed
+  in one pass, given its Lean support, and then goes to the lead. Deliverable: the seven notes, each with its Lean
+  file and records, and `lean/CIRISHolon/Tower.lean`, one short file that states the seven floors in plain terms.
+  Records so far: paper 1 written; paper 2 in draft.
+
 ### Held
 
 - **109. The residue against capability.** As sensing and analysis improve, what they should resolve is compared

@@ -1,0 +1,6 @@
+U(z) per unit injected: 1.0:0.316 2.0:0.534 3.0:1.082 4.0:2.000 5.0:3.071 6.0:3.994 7.0:4.628 8.0:5.003 9.0:5.204
+a1 tb50: N_req=0.0738 at z0=8.986; rho_N/rho_R at injection = 3.219e-03; Q(0)=0.271
+a1 tb55: N_req=0.0445 at z0=8.986; rho_N/rho_R at injection = 1.942e-03; Q(0)=0.449
+a1 tb45: N_req=0.1191 at z0=9.000; rho_N/rho_R at injection = 5.204e-03; Q(0)=0.168
+a3.53 tb50: N_req=0.0215 at z0=8.985; rho_N/rho_R at injection = 9.374e-04; Q(0)=0.929
+a3.53 tb45: N_req=0.0310 at z0=9.000; rho_N/rho_R at injection = 1.356e-03; Q(0)=0.642

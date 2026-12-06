@@ -1,0 +1,17 @@
+a=1 record band best: d*1.15, y*1.15, c: proxy Q = 0.395
+a=1 record band worst: d/1.15, y/1.15, c: proxy Q = 0.186
+a=1 tb55, d*1.15, c: proxy Q = 0.531
+a=1 2c, y*1.15, d*1.15: proxy Q = 0.712
+a=1 3c, y*1.15, d*1.15: proxy Q = 1.006
+a=1 3c, tb55, d*1.15: proxy Q = 1.351
+a=3.53 record band best: d*1.15, y*1.15, c: proxy Q = 1.355
+a=3.53 record band worst: d/1.15, y/1.15, c: proxy Q = 0.637
+a=3.53 tb55, d*1.15, c: proxy Q = 1.820
+a=3.53 2c, y*1.15, d*1.15: proxy Q = 2.442
+a=3.53 3c, y*1.15, d*1.15: proxy Q = 3.447
+a=3.53 3c, tb55, d*1.15: proxy Q = 4.632
+y corners 0.4652 0.6152
+a=1 N_req to Q=0.9977: 0.428
+a=3.53 N_req to Q=0.9977: 0.951
+f per unit with boson sneutrino: 0.005664399999999999 (fermion 3/4 vs boson 1: sneutrino number x4/3)
+f cap from sqrt(1+f)-1=0.015: 0.030224999999999724

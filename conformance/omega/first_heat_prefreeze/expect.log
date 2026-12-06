@@ -1,0 +1,41 @@
+r=0.036 g*=228.75: V^1/4=1.4082e+16 T_max=4.7812e+15
+r=0.036 g*=106.75: V^1/4=1.4082e+16 T_max=5.7847e+15
+r=0.032 g*=228.75: V^1/4=1.3674e+16 T_max=4.6425e+15
+r=0.032 g*=106.75: V^1/4=1.3674e+16 T_max=5.6169e+15
+z0 a1_tb50: 3.9098
+z0 a1_tb55: 2.5206
+z0 a1_tb45: 5.9387
+z0 a3.53_tb50: 1.3389
+z0 a3.53_tb55: 1.0349
+z0 a3.53_tb45: 1.8462
+z0 a3.71_tb55: 1.0032
+K=2.864: zB(62)=2.855 zB(59)=3.961 zimax=2.154 kf63=2.4048e-01
+K=11.43: zB(62)=5.455 zB(59)=6.340 zimax=3.916 kf63=3.2078e-02
+K=55.25: zB(62)=7.945 zB(59)=8.593 zimax=6.051 kf63=4.5562e-03
+K=2.864 thermal start z=0.01: kappa_f=1.85427e-01
+  zi=1.339: zero-start 1.2116e-01 (ratio 0.6534)   thermal-at-zi 1.6865e-01 (ratio 0.9095)
+  zi=2.0: zero-start 1.0225e-01 (ratio 0.5514)   thermal-at-zi 1.5251e-01 (ratio 0.8225)
+  zi=2.5: zero-start 8.4038e-02 (ratio 0.4532)   thermal-at-zi 1.3744e-01 (ratio 0.7412)
+  zi=3.0: zero-start 6.4680e-02 (ratio 0.3488)   thermal-at-zi 1.2019e-01 (ratio 0.6482)
+  zi=3.5: zero-start 4.6430e-02 (ratio 0.2504)   thermal-at-zi 1.0155e-01 (ratio 0.5476)
+  zi=3.91: zero-start 3.3573e-02 (ratio 0.1811)   thermal-at-zi 8.6042e-02 (ratio 0.4640)
+  zi=4.5: zero-start 1.9452e-02 (ratio 0.1049)   thermal-at-zi 6.4920e-02 (ratio 0.3501)
+  zi=5.94: zero-start 3.6818e-03 (ratio 0.0199)   thermal-at-zi 2.7054e-02 (ratio 0.1459)
+K=11.43 thermal start z=0.01: kappa_f=2.66447e-02
+  zi=1.339: zero-start 2.6638e-02 (ratio 0.9997)   thermal-at-zi 2.6643e-02 (ratio 1.0000)
+  zi=2.0: zero-start 2.6614e-02 (ratio 0.9988)   thermal-at-zi 2.6639e-02 (ratio 0.9998)
+  zi=2.5: zero-start 2.6534e-02 (ratio 0.9958)   thermal-at-zi 2.6624e-02 (ratio 0.9992)
+  zi=3.0: zero-start 2.6256e-02 (ratio 0.9854)   thermal-at-zi 2.6567e-02 (ratio 0.9971)
+  zi=3.5: zero-start 2.5458e-02 (ratio 0.9555)   thermal-at-zi 2.6375e-02 (ratio 0.9899)
+  zi=3.91: zero-start 2.4078e-02 (ratio 0.9037)   thermal-at-zi 2.5981e-02 (ratio 0.9751)
+  zi=4.5: zero-start 2.0538e-02 (ratio 0.7708)   thermal-at-zi 2.4705e-02 (ratio 0.9272)
+  zi=5.94: zero-start 8.1582e-03 (ratio 0.3062)   thermal-at-zi 1.6939e-02 (ratio 0.6357)
+K=55.25 thermal start z=0.01: kappa_f=4.02752e-03
+  zi=1.339: zero-start 4.0275e-03 (ratio 1.0000)   thermal-at-zi 4.0275e-03 (ratio 1.0000)
+  zi=2.0: zero-start 4.0275e-03 (ratio 1.0000)   thermal-at-zi 4.0275e-03 (ratio 1.0000)
+  zi=2.5: zero-start 4.0275e-03 (ratio 1.0000)   thermal-at-zi 4.0275e-03 (ratio 1.0000)
+  zi=3.0: zero-start 4.0275e-03 (ratio 1.0000)   thermal-at-zi 4.0275e-03 (ratio 1.0000)
+  zi=3.5: zero-start 4.0275e-03 (ratio 1.0000)   thermal-at-zi 4.0275e-03 (ratio 1.0000)
+  zi=3.91: zero-start 4.0275e-03 (ratio 1.0000)   thermal-at-zi 4.0275e-03 (ratio 1.0000)
+  zi=4.5: zero-start 4.0275e-03 (ratio 1.0000)   thermal-at-zi 4.0275e-03 (ratio 1.0000)
+  zi=5.94: zero-start 3.9574e-03 (ratio 0.9826)   thermal-at-zi 4.0159e-03 (ratio 0.9971)

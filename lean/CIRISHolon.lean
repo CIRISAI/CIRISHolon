@@ -33,3 +33,6 @@ import CIRISHolon.ScenePopulation
 import CIRISHolon.Ladder
 import CIRISHolon.SceneCharge
 import CIRISHolon.SceneRhythm
+import CIRISHolon.Drive
+import CIRISHolon.StraightLine
+import CIRISHolon.OffsetWalk

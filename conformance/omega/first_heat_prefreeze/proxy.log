@@ -1,0 +1,14 @@
+K=2.864: R(z) table: 1.00:0.6883 1.50:0.6324 2.00:0.5514 2.50:0.4532 3.00:0.3488 3.50:0.2504 4.00:0.1676 4.50:0.1049 5.00:0.0618 5.50:0.0345 6.00:0.0184 6.50:0.0094 7.00:0.0047 7.50:0.0023 8.00:0.0011 8.50:0.0005 9.00:0.0002
+   z0=1.339: unread yield per unit injected abundance at z0 = 0.3622 of thermal; exp(-int W from z0) check
+   z0=2.52: unread yield per unit injected abundance at z0 = 0.7697 of thermal; exp(-int W from z0) check
+   z0=3.91: unread yield per unit injected abundance at z0 = 1.9059 of thermal; exp(-int W from z0) check
+   a1 tb50: thermal root n'=1.6856e+04 z0=3.910 R(z0)=0.1817 | proxy Q=max eta/eta_obs=0.2710 at n'=4.1182e+04 M=1.201e+16 z0=2.501
+   a1 tb55: thermal root n'=4.0554e+04 z0=2.521 R(z0)=0.4489 | proxy Q=max eta/eta_obs=0.4489 at n'=4.1126e+04 M=1.202e+16 z0=2.503
+   a1 tb45: thermal root n'=7.3060e+03 z0=5.939 R(z0)=0.0201 | proxy Q=max eta/eta_obs=0.1676 at n'=4.1235e+04 M=1.200e+16 z0=2.500
+   a3.53 tb50: thermal root n'=1.4374e+05 z0=1.339 R(z0)=0.6526 | proxy Q=max eta/eta_obs=0.9293 at n'=4.1207e+04 M=1.200e+16 z0=2.501
+   a3.53 tb55: thermal root n'=2.4058e+05 z0=1.035 R(z0)=0.6849 | proxy Q=max eta/eta_obs=1.2496 at n'=4.1160e+04 M=1.201e+16 z0=2.502
+   a3.53 tb45: thermal root n'=7.5599e+04 z0=1.846 R(z0)=0.5780 | proxy Q=max eta/eta_obs=0.6423 at n'=4.1192e+04 M=1.201e+16 z0=2.501
+K=11.43: R(z) table: 1.00:0.9998 1.50:0.9996 2.00:0.9988 2.50:0.9958 3.00:0.9854 3.50:0.9555 4.00:0.8880 4.50:0.7708 5.00:0.6125 5.50:0.4416 6.00:0.2897 6.50:0.1746 7.00:0.0979 7.50:0.0517 8.00:0.0261 8.50:0.0127 9.00:0.0060
+   z0=1.339: unread yield per unit injected abundance at z0 = 0.0003 of thermal; exp(-int W from z0) check
+   z0=2.52: unread yield per unit injected abundance at z0 = 0.0095 of thermal; exp(-int W from z0) check
+   z0=3.91: unread yield per unit injected abundance at z0 = 0.4812 of thermal; exp(-int W from z0) check

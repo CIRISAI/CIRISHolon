@@ -384,6 +384,61 @@ energy share today is `0.6849`.
 
 *Ends it:* a measured tau coupling that excludes `0.5673`, or partner particles that cannot meet every bound at once (below).
 
+## The frame against a smooth universe, counted fairly
+
+Three columns: the minimal Standard Model with LambdaCDM; a smooth universe with supersymmetric SO(10)
+and the seesaw; and the frame. *Input*: measured and put in. *Derived*: comes out. *Open*: not
+explained. Confirmations of what the theories share count for all of them: the frame contains the
+Standard Model's particles, charges and couplings and reproduces its running, so the measurements
+that confirm that content confirm the frame as much as the others.
+
+| | Standard Model | smooth GUT | frame |
+|---|---|---|---|
+| one top speed | postulated | postulated | derived (one cell per frame) |
+| three directions alike | postulated | postulated | derived (the beat) |
+| gauge group | input | chosen (SO(10)) | selected: 4 of 132 |
+| one generation's hypercharges | input | derived | derived, read as timing |
+| charge in thirds | open | derived | derived (three alike frames) |
+| antiparticles | derived | derived | derived (frame read backward) |
+| three families | input | input | open (campaign 36) |
+| gauge couplings | 3 inputs | 2 inputs, `alpha_s` derived | 2 inputs, `alpha_s` derived |
+| top and bottom from tau | input | derived | derived |
+| other fermion masses, quark mixing, Higgs | input | input | input |
+| strong CP (`theta_QCD`) | open | open | not addressed |
+| neutrino masses exist | not addressed | derived (seesaw) | derived (seesaw) |
+| neutrino mass values | input | input | lightest derived from the horizon; gap ratio frozen (`33.361`) |
+| matter over antimatter | open | mechanism, size fitted by a CP phase | mechanism with no CP phase; size conditional; start is the first frame |
+| dark energy | input | input | conditional (horizon join) |
+| dark matter | open | candidate | candidate (inherited); relic density owed |
+| proton stability | accidental | must be arranged | stable at tree level behind the wall |
+| the early universe and its ripples | input | input | open (the first frame owes them) |
+
+Over these rows (chosen by the session lead, approximate): the Standard Model derives 1 and leaves 8
+open; the smooth GUT derives 7 and leaves 4; the frame derives 10 and leaves 4. The frame alone pays
+one setting (the electron's slowing of `0.0205`) and its own inputs (the cell width, tan beta near 49,
+`c`, `d`, the measured horizon); it shares unseen superpartners with the smooth GUT.
+
+**Stated plainly:** with the confirmed overlap counted for all, the frame is favoured over a smooth
+universe on explanatory economy: it derives the speed of light, the alike directions, the thirds
+and a matter mechanism without a fitted CP phase, which a smooth theory must put in. Not yet
+"strongly": the frame's own setting and conditional results are costs; no Bayes factor has been
+computed; the rows should be fixed by someone else. The sharpest way to make it strong is to confirm
+a frame-only prediction.
+
+## Where the frame and a smooth universe disagree: the only tests that separate them
+
+| | the frame | a smooth theory | the test |
+|---|---|---|---|
+| ratio of the neutrino mass gaps | `33.361`, frozen (NU-GAPS-1) | any value, fitted | the first result at 0.5 % precision |
+| lightest neutrino and the sum | `2.24` meV, sum `61.37` meV | from 0; sum from `58.8` meV | cosmology's sum bound, now at `59` to `65` meV |
+| proton decay | stable at tree level behind the wall | supersymmetric SO(10): `p -> K+ nu-bar` near `1e34` years | Hyper-Kamiokande, DUNE; a sighting counts against the frame |
+| primordial gravitational waves | a hot first frame: `r` near zero unless the epoch is squeezed | inflation: typically `1e-3` to `1e-2` | LiteBIRD, CMB-S4; a detection counts against the frame's start as written |
+| charge off the thirds | only on things in motion, at one of 27 exact shares | never | fractional-charge searches |
+| how matter was made | step order, no CP phase | a CP phase in heavy decays | no clean test yet (campaign 117, candidate F) |
+
+Shared, and so not tests of frames: superpartners near 0.8 to 2.8 TeV with tan beta near 49; dark
+energy with `w = -1`; Majorana neutrinos.
+
 ## On the record, outside the seven papers
 
 - **Two frames that do not commute make an AND gate.** Two half-turns 45 degrees apart, undone in

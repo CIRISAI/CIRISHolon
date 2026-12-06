@@ -80,3 +80,10 @@ repository as it stood before the first sweep.
 
 Run records are not here. They stay in `conformance/`, each with its stake, its output and its
 result as written on the day.
+
+## 2026-12-06
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman in three layers, before it was arranged as a tower of seven papers | `STEELMAN.md` |
+| `PHILOLOGY_BACKPASS.md` | the backpass on the words of the beat, before the words of the seven papers were read | `PHILOLOGY_BACKPASS.md` |

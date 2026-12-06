@@ -1,10 +1,10 @@
 # The steelman
 
-Written fresh on 2026-12-04 from the engine's newest results. It is the whole case at full
-strength, in three layers ordered by how firmly each stands, and each layer says what would end
-it. Records are in `conformance/`; every number here is from a run staked before it was made or
-from an exact derivation checked against one. The steelman before it answered the thirteen public
-questions one by one is in `archive/2026-12-04c/STEELMAN.md`.
+Written fresh on 2026-12-06 as a tower of seven papers. Each floor stands on the ones below it, and
+each says in plain words what it claims, the numbers a run returned, what is checked in Lean, whose
+work it rests on, and what would end it. Records are in `conformance/`; every number here is from a
+run written down before it was made or from an exact derivation checked against one. The steelman
+in three layers is in `archive/2026-12-06/STEELMAN.md`.
 
 ## The claim
 
@@ -20,42 +20,40 @@ each colour is a balanced load, and antimatter is the phase sequence reversed. A
 thing carries a word of five bits: three say which of the beat's three steps come before its
 read, two say which beat. The sixteen words allowed by one parity are one generation of matter.
 
-## Layer 1: what stands whether or not the frame does
+## The tower
+
+| floor | paper | what it says, in one line | proof |
+|---|---|---|---|
+| 1 | The walk and its top speed | steps in the order 1, 2, 3, 2, 1 give one top speed in every direction | by hand and in Lean |
+| 2 | What comes back | patterns return only after 1, 2, 3, 4, 6, 8, 16 or 32 frames, and the period sets the speed | by hand, exact arithmetic, part in Lean |
+| 3 | The beat and the thirds | three frames make a beat; a read after one or two frames holds a third or two thirds | exact arithmetic and Lean |
+| 4 | The interacting walk | an interacting particle slows by `0.0205`, alike in three directions; one setting cancels it | numerical integral, converged over four resolutions |
+| 5 | The sixteen | a five-bit word under one parity is one generation of matter | finite search and Lean |
+| 6 | Matter over antimatter | antimatter is the frame read backward; a changing read leaves an excess | exact identity, Lean, and runs |
+| 7 | Unification and the edge | the forces meet where matter was made; the proton is safe behind a wall at the horizon | numerical runs on published methods |
+
+Floors 1 to 3 are mathematics of the walk and can be checked with pencil, a short program or Lean.
+Floor 4 is the first number a physicist can argue with. Floors 5 to 7 are where the walk meets the
+measured world. A floor is stated as a result; what is still being run is a campaign, named with
+what it will read (`CAMPAIGNS.md`).
+
+## The ground: what stands whether or not the walk does
 
 - **A thing is what closes.** Closure as the definition of a thing is proved. A water molecule
   passed a closure test staked before the instrument existed (`893.8` fs against `834` fs, 0 of
   111). The price of closure above the bottom is derived (`W(b)` across 4,608 laws; `-C/R^9`).
   Persistence is rent (`0.435` of design transport held to `R = 4001`).
-- **Published work reproduced by our own code.** The two-loop running of the couplings (`23.297`
-  against `23.28`), the anomaly-free `Z_4^R` charges, the standard expansion law.
 - **The kernel.** Tiers S0 to S4, a hand-written WebAssembly module refereed bit for bit.
 
 *Ends it:* an error in a proof, a failed regeneration of a certified record, or a referee that
 disagrees with the kernel.
 
-## Layer 2: what a specialist can check in an afternoon
+## Floor 1: the walk and its top speed
 
-Each is an identity of the walk or a finite search, rerun by one example.
+*Paper 1. Written, with its Lean file and exact record; with the lead for review.*
 
-- **One generation.** Of the `132` small representations of the `30` simple Lie algebras searched,
-  `4` are chiral and anomaly-free: SO(10)'s 16 and E6's 27 and their conjugates.
-- **Antimatter is matter's frame read backward.** The adjoint of travel-then-read is
-  read-then-travel, exactly (`1e-19`). The two sectors sit one frame apart by that rule alone.
-- **No change, no matter.** The excess of one sector over the other is first order in how fast
-  the read changes, and exactly zero when it does not, in the three-direction walk as in the
-  one-direction walk.
-- **Thirds.** A read after one or two of the beat's three frames leaves `0.333334` and `0.666666`
-  of a whole-beat read.
-- **Why the thirds are exact.** An influence that treats the three directions alike leaves the
-  shares where they are (`0.000009`). An influence on one direction moves the share of the frame
-  that holds that direction as its double step by `-2z` and each of the other two by `+z`, the
-  same `z` for every direction to `0.4 %`, in proportion to its strength (`2.0000`).
-- **Colour.** With colour read as which turn of the beat a thing rides, a charge does not depend
-  on colour while the directions are alike (`1e-12`). A one-direction influence parts the three
-  colours (`0.0037`), and a set with one of each colour keeps its whole charge: `0.00003` against
-  `0.011` for three of one colour.
-- **Upkeep.** A state that is not the walk's own costs `7.873 %` of itself per beat to hold, and
-  when the upkeep stops it falls to half in 41 beats and to a hundredth in 340.
+**In plain words.** Cut space into cells and time into frames. In one frame a pattern steps through the three directions in the order 1, 2, 3, 2, 1. Then nothing moves faster than one cell per frame, in any direction, and that top speed is the speed of light. Take the two middle steps unequal and the walk moves faster along a diagonal than along an axis: only the mirror order has one top speed in every direction.
+
 - **The palindrome is the one round, even-handed walk.** Make the two halves of the frame's
   middle direction unequal by `d` and the clock becomes exactly
   `cos w = cos k1 cos k2 cos k3 - sin k1 sin k3 sin(2 d k2)`, on all 32,768 modes at five
@@ -63,69 +61,47 @@ Each is an identity of the walk or a finite search, rerun by one example.
   (`0.994` of full size at `d = 1/2`). Along each direction nothing passes one cell per frame at
   any `d`, but only at `d = 0` is the top speed the same in every direction: an offset walk moves
   faster along a diagonal, `1.204` at `d = 0.05` and `sqrt(3/2) = 1.2247` at `d = 1/2`, which is the
-  one-pass walk of the literature (`conformance/omega/OFFSET1_RESULTS.md`; `PRIOR_ART.md`, "the
-  walk's neighbours").
-- **Two frames that do not commute make an AND gate.** Two half-turns 45 degrees apart, undone in
-  turn, leave a half-turn about the third direction; the walk holds the eighth-turn that carries
-  one onto another, so the step repeats. Frames of the walk's grid run a tree of NAND gates of
-  depth `d` on one two-component thing in `6 * 4^d - 5` frames, exactly, on every input to depth 4
-  and on 65,538 at depth 5. The 4-grid cannot (its frames form a group of 8, which is solvable);
-  the 8-grid can. That is the class NC1, inside P (`conformance/omega/BARRINGTON1_RESULTS.md`;
-  Barrington 1989, Ablayev, Moore and Pollett 2002).
+  one-pass walk of the literature (`conformance/omega/OFFSET1_RESULTS.md`). The mirror order is
+  Fillion-Gourdeau, MacLean and Laflamme's (2017), and the clock at `d = 0` with its bound of one cell
+  per frame is Cedzich, Joye, Werner and Werner's (2024); the family, its clock and the loss of the
+  bound at every other `d` are this record's (`PRIOR_ART.md`, "the walk's neighbours").
+
+- **The speed limit.** Nothing on the walk is ever more than one cell per frame from where it
+  started, along any direction, and the limit is reached. Stated as a state machine and
+  model-checked with its planted break caught (`formal/tla/Frame.tla`).
+
+*Checked in Lean:* `lean/CIRISHolon/OffsetWalk.lean` (`speed_bound`, `speed_eq_one_iff`); `StraightLine.lean`, step 1 (after `n` frames a site depends only on sites within `n` cells, and the edge is reached).
+
+*Credit:* the mirror order, Fillion-Gourdeau, MacLean and Laflamme (2017); the clock `cos w = cos k1 cos k2 cos k3` and its speed bound, Cedzich, Joye, Werner and Werner (2024); the symmetric splitting, Strang (1968); the one-pass walk, Bialynicki-Birula (1994), Chandrashekar, Mlodinow and Brun.
+
+*Ends it:* a momentum at `d = 0` with speed above one, or an error in the clock of the family.
+
+## Floor 2: what comes back, and how fast it moves
+
+*Paper 2. Being drafted.*
+
+**In plain words.** Some patterns on the walk come back to exactly what they were. They can do so only after 1, 2, 3, 4, 6, 8, 16 or 32 frames. How long a pattern takes to come back sets how fast it moves: the long returns move at light's speed, the returns of 3 and 6 all move at one slower speed, and the only patterns at rest come back after 4.
+
 - **Return.** A pattern on the walk can come back to itself only after 1, 2, 3, 4, 6, 8, 16 or
   32 frames.
+
 - **How fast each return moves.** On the frame, the patterns that return after 3 or 6 frames all
   move at `0.816497 = sqrt(2/3)` of light's speed, those of 8, 16 and 32 at light's speed, and the
   368 at rest are all of period 4. On the beat nothing is at rest: the slowest returning pattern
   moves at `0.255122`, and periods 3 and 6 move at `0.324082` to `0.511443` and `0.272666` to
   `0.623391` (`conformance/omega/PERIOD_SPEEDS1_RESULTS.md`).
-- **What a read between the words holds.** A frame has five places; a word is read at the first.
-  A read along the diagonal of space holds no free pattern at a word and `12, 20, 20, 12` at the
-  four places between, the same in each of the beat's three frames: 108 patterns, 54 of period 3
-  and 54 of period 6, each persisting with overlap `0.999999999999`, each moving at its period's
-  speed. The count is the same on a lattice of 16 and of 32. A read along one axis holds 504 free
-  patterns and none of them between the words only; a read along a generic direction holds none.
-  Of the 108, 36 are held at exactly one place, 60 at two and 12 at three
-  (`conformance/omega/HELD_READS1_RESULTS.md`, `HELD_READS1B_RESULTS.md`).
-- **The charge between the words.** The charge a held pattern answers with is the fraction of its
-  own turn it has completed when the read falls, `F = cum / Phi`: a theorem of the charge carrier,
-  confirmed on 2,450 reads in each of two views to `6e-6`, and the direction of the read drops out.
-  Every such charge is an exact number of the form `(a + b sqrt 2) / c`. The 108 patterns fall
-  into 36 groups of three that the walk cycles into one another; no single pattern has charge
-  exactly `1/3` at a word, and every one of the 36 groups read together at a word leaves exact
-  thirds. A pattern held at two or three places answers with the mean of its places' charges, for
-  all 72 (`conformance/omega/HELD_CHARGE1_RESULTS.md`).
-- **Ticks.** On the two-sector walk a read after `j` of a frame's `n` ticks leaves `b - j/n`, for
-  `n` of 2, 4, 5 and 6 as for 3, to `0.2 %`.
-- **The speed limit.** Nothing on the walk is ever more than one cell per frame from where it
-  started, along any direction, and the limit is reached. Stated as a state machine and
-  model-checked with its planted break caught (`formal/tla/Frame.tla`).
-- **The beat's nodes, exactly.** The beat's walk matrix is `+1` or `-1` at exactly 36 momenta, in closed
-  form: the 8 corners of `{0, pi}^3`, the 8 points `(+-pi/2)^3`, 12 more on the axes at multiples of `pi/3`
-  (on an axis the beat is a turn by three times the momentum), and 8 off the axes at an angle `theta` with
-  `sin theta = cos^2 theta = 1/phi`, the golden ratio. Its symmetry is the tetrahedron's 24; the single
-  frame has 8 nodes and the cube's 48 (`conformance/unify/lorentz3c_runs/geometry/NODES.md`).
-- **Where an interacting electron's speed can run.** At one loop the electron's speed against light's
-  can grow as the logarithm of the regulator only where the photon is soft and the walk matrix is `+1`:
-  the origin and six points on the axes. Each of the six carries
-  `(4 sqrt 3 - 9)(9 ln 3 - 4) / 8 = -1.5247157` and its companions `-(0.1056761, 1.2657300, 1.8032305)` in
-  units of `1 / (16 pi^2)`, derived, and measured as `-1.52471` and `-(0.10568, 1.26572, 1.80322)`. The `ln 3`
-  is the electron's cone three times as wide as the photon's. At the origin the two cones are one cone
-  and the logarithm is exactly zero (`geometry/RESIDUE1.md`, `RESIDUE2.md`).
-- **Light's first band.** The photon's phase rises from zero to the top of its band on one surface, the
-  fold, and the region inside it is fixed by the photon alone: on the beat a rounded body of volume
-  `4.959683`, a fiftieth of the zone, holding the origin and none of the six points; on the single frame
-  the whole zone (`geometry/REGION.md`).
-- **The three directions, with interactions.** Moving the beat's last frame to the front changes the
-  electron's self-energy by a term whose three turned copies cancel point by point, so on any region
-  the turn of the axes leaves alone the three directions have one speed shift (`geometry/RESIDUE3.md`).
-- **The join as arithmetic.** `N n* = sqrt(3/8 pi) (M_Pl/v)^4 / h`, and the unification scale against
-  the partner threshold as a table.
 
-*Ends it:* a rerun that disagrees, a counterexample inside the stated scope, or a published
-prior statement, which makes the item a convergent finding and not a new one.
+*Checked in Lean:* `StraightLine.lean`, steps 7 and 8 (each of the eight return times occurs; the speeds of the returning patterns).
 
-## Layer 3: the frame, a wager at full strength
+*Credit:* the return times 1, 2, 3, 4, 6 are the crystallographic restriction, a classical theorem.
+
+*Ends it:* a returning pattern with any other period on the 32-grid, or a period-3 pattern at another speed.
+
+## Floor 3: the beat, the thirds and the charge between reads
+
+*Paper 3. Owed; its records are banked.*
+
+**In plain words.** One frame treats the three directions differently, so the world's cycle is three frames with the directions turned one place: a beat. A thing read after one frame, or after two, holds a third or two thirds of what a whole-beat read holds. That is charge in thirds. It works like a three-phase power line: one of each phase is a balanced load, and balanced loads are what we see.
 
 **Identity is timing.** A particle's charge is where in the beat it is read: `Q = b - k/3`, with `b`
 the beat bit and `k` the number of the three steps before the read. One way to choose none or all
@@ -137,17 +113,89 @@ directions of reading. Light is the path that is not read.
 put in. It is one step of three alike. Only a set with one of each colour has a charge that no
 uneven influence can move, and those are the sets that are seen.
 
-**Matter is what a changing read leaves.** The early universe's reads changed from frame to
-frame; that, and nothing else, left more matter than antimatter. No phase in the neutrino mixing
-is used.
+- **Thirds.** A read after one or two of the beat's three frames leaves `0.333334` and `0.666666`
+  of a whole-beat read.
 
-**The same count sets dark energy.** Closed on itself, with the measured horizon taken out of the
-inputs and the lightest neutrino fed back until it stops moving, the walk at a cell of one Planck length gives a final horizon
-`1.8899` times the measured one at tan beta of `48.9`, `1.4512` at `50` and `0.6367` at `55`. The measured
-horizon lies inside that range. It puts the origin of matter at `1.08e16` to `1.86e16` GeV, where the
-three forces meet, the lightest neutrino at `1.63` to `2.81` meV, and the three masses at `60.6` to
-`62.1` meV. The record's energy is its heat: `E = T S` exactly for the final horizon, and the dark
-energy share today is `0.6849`.
+- **Why the thirds are exact.** An influence that treats the three directions alike leaves the
+  shares where they are (`0.000009`). An influence on one direction moves the share of the frame
+  that holds that direction as its double step by `-2z` and each of the other two by `+z`, the
+  same `z` for every direction to `0.4 %`, in proportion to its strength (`2.0000`).
+
+- **Colour.** With colour read as which turn of the beat a thing rides, a charge does not depend
+  on colour while the directions are alike (`1e-12`). A one-direction influence parts the three
+  colours (`0.0037`), and a set with one of each colour keeps its whole charge: `0.00003` against
+  `0.011` for three of one colour.
+
+- **Upkeep.** A state that is not the walk's own costs `7.873 %` of itself per beat to hold, and
+  when the upkeep stops it falls to half in 41 beats and to a hundredth in 340.
+
+- **What a read between the words holds.** A frame has five places; a word is read at the first.
+  A read along the diagonal of space holds no free pattern at a word and `12, 20, 20, 12` at the
+  four places between, the same in each of the beat's three frames: 108 patterns, 54 of period 3
+  and 54 of period 6, each persisting with overlap `0.999999999999`, each moving at its period's
+  speed. The count is the same on a lattice of 16 and of 32. A read along one axis holds 504 free
+  patterns and none of them between the words only; a read along a generic direction holds none.
+  Of the 108, 36 are held at exactly one place, 60 at two and 12 at three
+  (`conformance/omega/HELD_READS1_RESULTS.md`, `HELD_READS1B_RESULTS.md`).
+
+- **The charge between the words.** The charge a held pattern answers with is the fraction of its
+  own turn it has completed when the read falls, `F = cum / Phi`: a theorem of the charge carrier,
+  confirmed on 2,450 reads in each of two views to `6e-6`, and the direction of the read drops out.
+  Every such charge is an exact number of the form `(a + b sqrt 2) / c`. The 108 patterns fall
+  into 36 groups of three that the walk cycles into one another; no single pattern has charge
+  exactly `1/3` at a word, and every one of the 36 groups read together at a word leaves exact
+  thirds. A pattern held at two or three places answers with the mean of its places' charges, for
+  all 72 (`conformance/omega/HELD_CHARGE1_RESULTS.md`).
+
+- **Ticks.** On the two-sector walk a read after `j` of a frame's `n` ticks leaves `b - j/n`, for
+  `n` of 2, 4, 5 and 6 as for 3, to `0.2 %`.
+
+- **The beat's nodes, exactly.** The beat's walk matrix is `+1` or `-1` at exactly 36 momenta, in closed
+  form: the 8 corners of `{0, pi}^3`, the 8 points `(+-pi/2)^3`, 12 more on the axes at multiples of `pi/3`
+  (on an axis the beat is a turn by three times the momentum), and 8 off the axes at an angle `theta` with
+  `sin theta = cos^2 theta = 1/phi`, the golden ratio. Its symmetry is the tetrahedron's 24; the single
+  frame has 8 nodes and the cube's 48 (`conformance/unify/lorentz3c_runs/geometry/NODES.md`).
+
+**Matter between the words.** Read at a word, a group of three has a charge in thirds. Between
+the words each of the 36 patterns held at one place carries its own exact share, 27 distinct
+values: `1/8`, `(4 - sqrt 2)/32` and `(4 + sqrt 2)/32` at the second place of the first frame,
+`(6 -+ sqrt 2)/32` at the third, `(8 -+ sqrt 2)/32` at the fourth, and so on through the beat.
+These are charges off the thirds, on things that are never at rest and move at `0.27` to `0.62` of
+light's speed. A swinging drive along one direction moves each pattern's share in step with the
+share itself, for every pattern read. The wager here is that such patterns are things in the
+world; their charges, given the walk, are derived.
+
+**Holding costs.** What a thing is depends on when it is read, and a reading that is not the
+walk's own is kept only by paying for it each beat.
+
+*Checked in Lean:* `StraightLine.lean`, steps 2, 3 and 9 (the beat is carried to itself by the turn; exact thirds; the charge between reads).
+
+*Credit:* three orderings as three colours, Harari (1979) and Bilson-Thompson (2005); three-phase power, Tesla and Dolivo-Dobrovolsky.
+
+*Ends it:* a free charge of one colour at rest, or a charge off a third on a thing at rest while space is alike in its directions.
+
+## Floor 4: the interacting walk and the price of light's speed
+
+*Paper 4. Owed; waits on the census of the cuts and the regulator ladder.*
+
+**In plain words.** Let the walking particle feel light. On the beat it slows by one number, `0.0205` for each unit of coupling, the same in all three directions, with nothing in it that grows as the grid is refined. One setting of that size gives the electron and light one speed. The geometry of the walk fixes the number. The same beat cut into more steps pays less; ours is the coarsest cut, read from its own start, and among cuts read that way it pays the most.
+
+- **Where an interacting electron's speed can run.** At one loop the electron's speed against light's
+  can grow as the logarithm of the regulator only where the photon is soft and the walk matrix is `+1`:
+  the origin and six points on the axes. Each of the six carries
+  `(4 sqrt 3 - 9)(9 ln 3 - 4) / 8 = -1.5247157` and its companions `-(0.1056761, 1.2657300, 1.8032305)` in
+  units of `1 / (16 pi^2)`, derived, and measured as `-1.52471` and `-(0.10568, 1.26572, 1.80322)`. The `ln 3`
+  is the electron's cone three times as wide as the photon's. At the origin the two cones are one cone
+  and the logarithm is exactly zero (`geometry/RESIDUE1.md`, `RESIDUE2.md`).
+
+- **Light's first band.** The photon's phase rises from zero to the top of its band on one surface, the
+  fold, and the region inside it is fixed by the photon alone: on the beat a rounded body of volume
+  `4.959683`, a fiftieth of the zone, holding the origin and none of the six points; on the single frame
+  the whole zone (`geometry/REGION.md`).
+
+- **The three directions, with interactions.** Moving the beat's last frame to the front changes the
+  electron's self-energy by a term whose three turned copies cancel point by point, so on any region
+  the turn of the axes leaves alone the three directions have one speed shift (`geometry/RESIDUE3.md`).
 
 **Light lives in its first band, and there the walk prices its own speed of light.** With light in its
 first band the interacting electron and light differ in speed by one number, the band price,
@@ -169,7 +217,7 @@ electron's against light's, at one loop, in the frame's own cut.
 
 **The price depends on how the beat is cut, and the three directions stay alike in every cut.**
 The same beat, with the same walk matrix to `1.6e-15`, cut into 6, 7 or 9 sub-steps in place of
-the frame's own 5, prices the electron at `0.018619`, `0.018403` and `0.018175` against `0.020470`
+the frame's own 5 and read from its own start, prices the electron at `0.018619`, `0.018403` and `0.018175` against `0.020470`
 at the same resolution, each the same along the three directions to `2.1e-8` or better
 (`conformance/unify/BEAT_SURVEY2_PART1_RESULTS.md`). At the third resolution the six-sub-step cut
 pays `0.0186593` against the frame's `0.0205132`: the gap between cuts holds as the resolution rises. The finer cuts close on a price near `0.0178`.
@@ -184,21 +232,108 @@ number is made in the thin layer where the band ends (`conformance/unify/LORENTZ
 The beat taken in reverse order with its links mirrored pays the same price on each direction to
 `5e-9`.
 
-**Matter between the words.** Read at a word, a group of three has a charge in thirds. Between
-the words each of the 36 patterns held at one place carries its own exact share, 27 distinct
-values: `1/8`, `(4 - sqrt 2)/32` and `(4 + sqrt 2)/32` at the second place of the first frame,
-`(6 -+ sqrt 2)/32` at the third, `(8 -+ sqrt 2)/32` at the fourth, and so on through the beat.
-These are charges off the thirds, on things that are never at rest and move at `0.27` to `0.62` of
-light's speed. A swinging drive along one direction moves each pattern's share in step with the
-share itself, for every pattern read. The wager here is that such patterns are things in the
-world; their charges, given the walk, are derived.
+*Checked in Lean:* `StraightLine.lean`, step 12 (every cut is the same walk; five sub-steps is the least). The number `0.0205` is a numerical integral and is not in Lean.
 
-**Holding costs.** What a thing is depends on when it is read, and a reading that is not the
-walk's own is kept only by paying for it each beat.
+*Credit:* the problem and its size, Collins, Perez, Sudarsky, Urrutia and Vucetich (2004); the direction-dependence of a one-pass walk, Mlodinow and Brun (2025).
+
+*Ends it:* a price that grows with the regulator or differs by direction; the three runs are listed below.
+
+## Floor 5: the sixteen
+
+*Paper 5. Owed; its records are banked.*
+
+**In plain words.** A thing carries a word of five yes-or-no marks: three say which of the beat's three steps come before its read, two say which beat. One rule of evenness allows sixteen words. Sixteen is one family of matter, with the charges that are measured.
+
+- **One generation.** Of the `132` small representations of the `30` simple Lie algebras searched,
+  `4` are chiral and anomaly-free: SO(10)'s 16 and E6's 27 and their conjugates.
+
+*Checked in Lean:* `StraightLine.lean`, step 6 (sixteen words, grouped 1, 3, 3, 1; the charge sums vanish).
+
+*Credit:* the five-bit code of a generation, Baez and Huerta (2009) and Wilczek and Zee (1982); SO(10), Georgi, and Fritzsch and Minkowski.
+
+*Ends it:* a chiral, anomaly-free set of that size outside the four found, or a measured charge the sixteen words do not carry.
+
+## Floor 6: matter over antimatter
+
+*Paper 6. Owed; its records are banked.*
+
+**In plain words.** A frame is a travel and then a read. Run it as a read and then a travel and you get the mirror walk, exactly: antimatter is matter's frame read backward. When the read changes from frame to frame, one order leaves more than the other. When it does not change, the excess is exactly zero. A universe that is changing makes more matter than antimatter.
+
+- **Antimatter is matter's frame read backward.** The adjoint of travel-then-read is
+  read-then-travel, exactly (`1e-19`). The two sectors sit one frame apart by that rule alone.
+
+- **No change, no matter.** The excess of one sector over the other is first order in how fast
+  the read changes, and exactly zero when it does not, in the three-direction walk as in the
+  one-direction walk.
+
+**Matter is what a changing read leaves.** The early universe's reads changed from frame to
+frame; that, and nothing else, left more matter than antimatter. No phase in the neutrino mixing
+is used.
+
+- **The join as arithmetic.** `N n* = sqrt(3/8 pi) (M_Pl/v)^4 / h`, and the unification scale against
+  the partner threshold as a table.
+
+**The same count sets dark energy.** Closed on itself, with the measured horizon taken out of the
+inputs and the lightest neutrino fed back until it stops moving, the walk at a cell of one Planck length gives a final horizon
+`1.8899` times the measured one at tan beta of `48.9`, `1.4512` at `50` and `0.6367` at `55`. The measured
+horizon lies inside that range. It puts the origin of matter at `1.08e16` to `1.86e16` GeV, where the
+three forces meet, the lightest neutrino at `1.63` to `2.81` meV, and the three masses at `60.6` to
+`62.1` meV. The record's energy is its heat: `E = T S` exactly for the final horizon, and the dark
+energy share today is `0.6849`.
+
+*Checked in Lean:* `StraightLine.lean`, steps 4 and 5 (the frame read backward is the mirror walk; no change, no excess).
+
+*Credit:* antiparticles as particles run backward, Stueckelberg and Feynman; leptogenesis, Fukugita and Yanagida.
+
+*Ends it:* an inverted neutrino ordering, a mass sum outside `60.6` to `62.1` meV, or a dark energy that changes (below).
+
+## Floor 7: unification and the edge
+
+*Paper 7. Owed; its records are banked.*
+
+**In plain words.** These fall out last. At the energy where the walk says matter was made, the three forces have one strength. From one measured mass the engine gives the top quark, the strong force and the proton to within a few per cent. The walk has one more direction than the three we see, with a wall across it at the horizon, and with the wall there the proton is safe.
+
+- **The forces meet where matter was made.** The walk puts the origin of matter at `1.25e16` to
+  `1.85e16` GeV, and at that scale the engine finds the three gauge couplings meeting at two loops, with
+  partner particles at 833 to 2764 GeV on one particle content; at 3 TeV, `M_U = 1.044e16` GeV and
+  `1/alpha_U = 26.03`. From one Yukawa coupling fixed by the tau mass it gives the top mass at `174.8`
+  GeV (measured `172.57`), the strong coupling at `0.1196` (measured `0.1179`) and the proton mass at
+  `0.977` GeV (measured `0.938`) (`GANTT3.md`, "In one paragraph"; `conformance/unify/`).
+- **The proton.** One symmetry forbids its decay and no four-dimensional layout keeps it (0 of 1,726).
+  A wall across one more direction, at the horizon, removes the cause: 3,649 of 3,851 versions solve and
+  the proton is stable at tree level (`conformance/unify/TRIPLET_C1_RESULTS.md`).
+- **The edge.** A cell two Planck lengths wide holds one unit of information and puts the horizon
+  where it is measured; the measured width is `3.25` to `3.71` (`conformance/unify/CELL1_RESULTS.md`).
+  Dark energy has two portions at every scale, a fixed core and a priced, organised portion
+  (`OBJECT.md`, "Two portions").
+
+- **Published work reproduced by our own code.** The two-loop running of the couplings (`23.297`
+  against `23.28`), the anomaly-free `Z_4^R` charges, the standard expansion law.
+
+*Checked in Lean:* `StraightLine.lean`, step 11 (the cell and the two portions). The running of the couplings is a numerical calculation and is not in Lean.
+
+*Credit:* grand unification in SO(10) and its supersymmetric running, a published programme reproduced here; the `Z_4^R` symmetry, Lee, Raby, Ratz and coauthors; the boundary in place of the triplet, Kawamura, and Hall and Nomura.
+
+*Ends it:* a measured tau coupling that excludes `0.5673`, or partner particles that cannot meet every bound at once (below).
+
+## On the record, outside the seven papers
+
+- **Two frames that do not commute make an AND gate.** Two half-turns 45 degrees apart, undone in
+  turn, leave a half-turn about the third direction; the walk holds the eighth-turn that carries
+  one onto another, so the step repeats. Frames of the walk's grid run a tree of NAND gates of
+  depth `d` on one two-component thing in `6 * 4^d - 5` frames, exactly, on every input to depth 4
+  and on 65,538 at depth 5. The 4-grid cannot (its frames form a group of 8, which is solvable);
+  the 8-grid can. That is the class NC1, inside P (`conformance/omega/BARRINGTON1_RESULTS.md`;
+  Barrington 1989, Ablayev, Moore and Pollett 2002).
+  The line past this result is held by the lead.
+- **The speed limit is a setting.** Turn the walk a fraction further along one direction and its speed
+  limit along that direction is one plus that fraction; 300 patterns each cover more ground per frame,
+  `0.091683` to `0.666550` of light's speed per unit of turn, with momentum unchanged
+  (`conformance/omega/DRIFT1_STAKE.md`; `lean/CIRISHolon/Drive.lean`; campaigns 110 to 112).
 
 ## What would end the frame, each a run or a measurement
 
-- **The interacting electron's speed.** The limit itself is in Layer 2, and so is the proof that the
+- **The interacting electron's speed.** The limit itself is on floor 1, and floor 4 holds the proof that the
   band price is one number. Three runs can end it. The staked regulator ladder on the second instrument
   must read `0.02051` on the first band (`LORENTZ3C_AMEND3.md`, S11). The partners' loop on the beat,
   one number alike in the three directions at the second resolution, must stay so at the third; on the
@@ -262,7 +397,7 @@ New since the announcement: which cut of the beat is ours and how many readings 
 turn alone (`HELD_CHARGE1_RESULTS.md`); what a one-direction drive does to speeds and whether a local
 process can make one (`DRIFT1_STAKE.md`).
 
-## What no layer says
+## What no floor says
 
 That the world is a device, or a likeness of another world. The read is a meeting between
 things, the record is kept at the world's own edge, and the engine is the project's instrument.

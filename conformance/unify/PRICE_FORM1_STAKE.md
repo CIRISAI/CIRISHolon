@@ -1,6 +1,6 @@
 # PRICE-FORM-1 stake: is the coefficient 32/9 on the frame's own cut, and what rule the other cuts follow
 
-DRAFT 2026-12-06, not frozen. To be committed alone before route R's level 5 or the FP check is run, and before WORLDS-CENSUS-1 prints any level-2 value for a world other than P, d6, d7, d9. Arithmetic marked (scratch) was done
+FROZEN 2026-12-06 (committed alone at 0861b58b, merged at 3538d6a8). Committed alone before route R's level 5 or the FP check is run, and before WORLDS-CENSUS-1 prints any level-2 value for a world other than P, d6, d7, d9. Arithmetic marked (scratch) was done
 while drafting, in `open2/price/` (`targets.py`, `rules.py`, `freeze_table.py`, `win.py`, `counts.py`, `level5.py`); review in `open2/price_review/` (`PRICE_FORM1_REVIEW.md`, `check.py`), applied 2026-12-06. Nothing here was built or run. Reads `STEELMAN.md` (floor 4),
 `conformance/unify/LORENTZ3C_ROUTE_R.md`, `BEAT_SURVEY2_STAKE.md`, `BEAT_SURVEY2_PART1_RESULTS.md`, `lorentz3c_runs/geometry/RESIDUE1.md`, `RESIDUE2.md`, `REGION.md`, `NODES.md`,
 `WORLDS_CENSUS1_STAKE.md` and `WORLDS_CENSUS1_RULINGS.md`, all on `origin/main`.

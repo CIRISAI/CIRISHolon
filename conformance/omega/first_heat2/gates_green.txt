@@ -1,0 +1,2 @@
+FIRST-HEAT-2 gates green (G-D1, G-D2, G-E1 to G-E4, G-C1 clean; every plant convicts)
+binary 7b26bc17c3f823d5

@@ -37,30 +37,38 @@ Floor 4 is the first number a physicist can argue with. Floors 5 to 7 are where 
 measured world. A floor is stated as a result; what is still being run is a campaign, named with
 what it will read (`CAMPAIGNS.md`).
 
-Two questions are open, and both have now been taken up. They turn out to be one question: the
-spectrum of the heavy states. The heavy states make the matter (floor 6), and in the seesaw the same
-heavy states set the light neutrino masses.
+Two questions are open, and they turn out to be one: the spectrum of the heavy states. The heavy
+states make the matter (floor 6), and through the seesaw the same states set the light neutrino
+masses. Both answers wait on two things the tower has not yet reached: **why there are three families**
+(campaign 36, the keystone) and **the walk's first frame** (campaign 117).
 
-- **The first heat: what does the excess run from?** FIRST-HEAT-1 (`conformance/omega/FIRST_HEAT1_RESULTS.md`)
-  started the matter-making walk at the hottest bath that instant reheating after inflation allows,
-  `4.8e15` GeV, with no heavy states present. On the record's fixed-duration frames the excess
-  comes out with the opposite sign: a staked read, FH2, fired on both rows. The mechanism works when
-  the heavy states start in equilibrium, so the question is what puts them there. The candidates
-  are staked in campaign 117: the walk's own first frames; the walk's epoch in place of inflation,
-  whose own gravitational waves decide whether the `4.8e15` GeV ceiling applies at all (campaign 55);
-  a non-thermal source; the frame spacing; and the heavy spectrum below.
-- **The neutrino masses: a prediction is on the record.** NU-GAPS-1 (`conformance/omega/NU_GAPS1_STAKE.md`),
-  frozen before the measurement that decides it: the ratio of the two mass gaps is `33.3610`, with no
-  input; today it is measured at `33.32 +- 0.90`. The rule was found after the data, and its fits to
-  the data count as zero; the next result at 0.5 % precision tests it. As written it also assigns a
-  fourth light state at `3.60` meV, which is in tension with the cosmological sum and the count of
-  light species unless a selection rule removes it.
-- **The two are one.** With one Dirac mass for all three, `m_D = (m1 M1)^(1/2) = 205` GeV (inside the
-  record's band of `172` to `244` GeV), the seesaw turns light masses in the ratio `1 : 4 : 22.39` into
-  heavy masses in the ratio `1 : 1/4 : 1/22.39`: `1.88e16`, `4.70e15` and `8.40e14` GeV. The lightest
-  heavy state then sits at `0.17` of the reheating ceiling, where a bath fills it. Whether that state,
-  and not the heaviest, makes the excess is the first candidate of campaign 117. This was seen after
-  the data and earns nothing until it is staked and run.
+- **The excess is a measurement of the frame.** In this mechanism the matter excess exists because
+  time moves in frames: its size is set by the frame duration, and it vanishes if time is smooth.
+  If the measured excess was made this way, it measures the frame. The textbook mechanism makes the
+  excess in a smooth universe from a CP phase in the heavy states' decays, which this mechanism does
+  not use. If the three heavy states share one Dirac mass, that phase is exactly zero and the
+  textbook mechanism makes no matter at all; whether they do is what three families must decide.
+- **Where it starts matters, and the start it needs is the first frame.** FIRST-HEAT-1, read, on the
+  frame's own ladder (fixed in proper time; `FIRST_HEAT2_D0_RULING.md`): from an empty bath at the
+  reheating ceiling a bath alone does not make the excess (all eight rows), and an empty start makes
+  it with the wrong sign (FH2). At the measured cell width, filling the heavy states with one to two
+  times their equilibrium number, for under 1.5 % of the radiation's energy, makes it (FH4,
+  `FIRST_HEAT1_AMEND1_RESULTS.md`). The record's own thermal start is a bath at a hundred times the
+  heavy mass: at the Planck scale. The walk's first frame puts a bath there, at `z = 0.0109` against
+  the record's `0.01`. Nothing equilibrates that early, so the first frame is an initial condition the
+  walk must state. A standard inflationary history cannot reach it: it would make the CMB's
+  gravitational waves about a billion times too large. So the walk's earliest epoch must break one of
+  the standard assumptions (a known route is a squeezed state, which can lower the waves below the
+  vacuum's), and it owes the CMB's large-scale ripples. Campaign 117 is frozen with these as its
+  candidates; the frame spacing is ruled, and its first runs are being built.
+- **The neutrino masses: a prediction on the record, and where they wait.** NU-GAPS-1, frozen before
+  the measurement that decides it: the ratio of the two mass gaps is `33.3610`, with no input; today
+  `33.32 +- 0.90`. The rule was found after the data and its fits count as zero. Two attempts to
+  derive it from the walk found no derivation (`NU_DERIVE1_RESULTS.md`): the record has no read that
+  moves through space, and nothing in the walk yet relates three generations (its exact symmetry has
+  no element of order three). A read that meets a pattern periodically and damps it weakly gives rates
+  in the ratio `1 : 2.0005 : 4.74`, the square roots of the measured masses, from the meeting
+  interval alone; that is the lead carried to the keystone.
 
 ## The ground: what stands whether or not the walk does
 
@@ -419,9 +427,11 @@ energy share today is `0.6849`.
   range today and two, `64.2` and `65.4` meV, are above it.
 - **Dark energy that changes.** The frame has `w = -1`. An evolving `w` established in two
   independent combinations ends it.
-- **What it runs from.** The excess needs the heavy states in equilibrium at its start. Campaign 117
-  stakes what puts them there. If none of its candidates does, and the walk's own epoch gives
-  gravitational waves the CMB excludes, the mechanism has no start.
+- **What it runs from.** The excess needs the heavy states filled at a start at the Planck scale, the
+  walk's first frame. If the walk's earliest epoch, once written, gives gravitational waves or
+  large-scale ripples the CMB excludes, the mechanism has no start (campaign 117).
+- **Three families.** If the walk cannot give three generations, the neutrino masses and the heavy
+  spectrum stay inputs and the tower does not close (campaign 36).
 - **The reader.** The frame needs a tau Yukawa at unification of about `0.5673` or above, the value
   the engine's running gives at tan beta of about 49. A measured value that excludes it ends the
   closed loop.

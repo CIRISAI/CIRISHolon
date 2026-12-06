@@ -256,7 +256,7 @@ The beat taken in reverse order with its links mirrored pays the same price on e
 
 *Paper 5. Owed; its records are banked.*
 
-**The picture.** Five light switches in a row. Three say which of the beat's three frames come before the look, two say which beat. A rule lets only an even number be on. Count the settings that are left: sixteen. Sort them by how many of the first three are on, none, one, two or three, and they fall into groups of 1, 3, 3 and 1, twice over: the single particles and the ones that come in threes.
+**The picture.** Five light switches in a row. Three say which of the beat's three frames come before the look, two say which beat. A rule lets only an even number be off. Count the settings that are left: sixteen. Sort them by how many of the first three are on, none, one, two or three, and they fall into groups of 1, 3, 3 and 1, twice over: the single particles and the ones that come in threes.
 
 **In plain words.** A thing carries a word of five yes-or-no marks: three say which of the beat's three steps come before its read, two say which beat. One rule of evenness allows sixteen words. Sixteen is one family of matter, with the charges that are measured.
 

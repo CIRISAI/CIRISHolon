@@ -1,0 +1,188 @@
+== build
+    Finished `release` profile [optimized + debuginfo] target(s) in 8.61s
+== gates
+FIRST-HEAT-1 instrument (examples/first_heat.rs); stake conformance/omega/FIRST_HEAT1_STAKE.md
+binary fingerprint (FNV-1a 64 of the executable): 75c5c1f17e2ddf7b
+inputs: p = 0.5, g* = 228.75, h = 25.1066, T_max = 4.8e15 GeV, c = 4.83e-3, y_tau = 0.535, d = 8.92e-3, eta_obs = 6.1e-10, ladder n_M = [32.0, 64.0, 128.0], grid geomspace(0.01, 60, 8000)
+joining constant J = 3.3355e65, N_meas = 1.026028e61
+K as staked: m1 = 2.864, m2 = 11.43, x55 = 55.2422, m3 = 64.2; washout_k for comparison (m~ = 2.24, 8.94, 50.18 meV): 2.86419, 11.43117, 64.16289
+thermal root K = 2.864 (m1), a = 1: n' = 1.68561e4, kappa = 3.58211e-2, M = 1.8767e16 GeV, z0 = M/T_max = 3.9099, r = 1.92861, A_th interp +1.15272e-3, direct +1.15269e-3 (dev 1.99e-5; order 1.0011, e 5.227e-4: G6 ok)
+thermal root K = 2.864 (m1), a = 3.53: n' = 1.43732e5, kappa = 1.04601e-1, M = 6.4270e15 GeV, z0 = M/T_max = 1.3389, r = 0.22618, A_th interp +2.78448e-3, direct +2.78451e-3 (dev 9.76e-6; order 1.0010, e 5.030e-4: G6 ok)
+thermal root K = 11.43 (m2), a = 1: n' = 1.12906e4, kappa = 2.93169e-2, M = 2.2931e16 GeV, z0 = M/T_max = 4.7773, r = 2.87929, A_th interp +7.72114e-4, direct +7.72113e-4 (dev 1.38e-6; order 1.0049, e 2.308e-3: G6 ok)
+thermal root K = 11.43 (m2), a = 3.53: n' = 9.52048e4, kappa = 8.51314e-2, M = 7.8968e15 GeV, z0 = M/T_max = 1.6452, r = 0.34146, A_th interp +1.84437e-3, direct +1.84435e-3 (dev 1.24e-5; order 1.0048, e 2.254e-3: G6 ok)
+thermal root K = 55.2422 (x55), a = 1: n' = 4.47000e3, kappa = 1.84465e-2, M = 3.6444e16 GeV, z0 = M/T_max = 7.5925, r = 7.27268, A_th interp +3.05684e-4, direct +3.05685e-4 (dev 2.92e-6; order 1.0301, e 1.323e-2: G6 FAIL)
+thermal root K = 55.2422 (x55), a = 3.53: n' = 3.97524e4, kappa = 5.50101e-2, M = 1.2221e16 GeV, z0 = M/T_max = 2.5460, r = 0.81778, A_th interp +7.70112e-4, direct +7.70123e-4 (dev 1.42e-5; order 1.0299, e 1.312e-2: G6 FAIL)
+thermal root K = 64.2 (m3), a = 1: n' = 4.07488e3, kappa = 1.76124e-2, M = 3.8170e16 GeV, z0 = M/T_max = 7.9521, r = 7.97787, A_th interp +2.78663e-4, direct +2.78669e-4 (dev 2.17e-5; order 1.0354, e 1.537e-2: G6 FAIL)
+thermal root K = 64.2 (m3), a = 3.53: n' = 3.64794e4, kappa = 5.26968e-2, M = 1.2757e16 GeV, z0 = M/T_max = 2.6578, r = 0.89116, A_th interp +7.06706e-4, direct +7.06688e-4 (dev 2.48e-5; order 1.0352, e 1.525e-2: G6 FAIL)
+
+=== G1(a) (clean)
+G1(a) K = 2.864 (m1): i_s = 0, elements differing in g, w or wc: 0 of 8000: pass
+G1(a) K = 11.43 (m2): i_s = 0, elements differing in g, w or wc: 0 of 8000: pass
+G1(a) K = 55.2422 (x55): i_s = 0, elements differing in g, w or wc: 0 of 8000: pass
+G1(a) K = 64.2 (m3): i_s = 0, elements differing in g, w or wc: 0 of 8000: pass
+G1(a) clean: GREEN
+
+=== G1(b) (clean)
+G1(b) n_M = 32: frames 57600, om/sv/h bit-equal to Ticks::new: true; decays = 9.999827476169773e-1
+G1(b) n_M = 64: frames 115200, om/sv/h bit-equal to Ticks::new: true; decays = 9.999827476169330e-1
+G1(b) n_M = 128: frames 230400, om/sv/h bit-equal to Ticks::new: true; decays = 9.999827476168472e-1
+G1(b) K = 2.864, kappa = 0.03582: per-decay A = +1.15268096154732950e-3, TauLadder::a_phys = +1.15268096154732950e-3, bit-equal: true; absolute A = +1.15266107505362925e-3; absolute/per-decay = 9.999827476167615e-1, decays = 9.999827476168472e-1 (N_eq(0.01) = 9.999750034194708e-1), rel. diff 8.57e-14 (bar 1e-12)
+G1(b): pass
+G1(b) clean: GREEN
+
+=== G1(c) (clean)
+G1(c) a = 1: n' = 1.685611e4 (record 1.68561e4, rel 7.59e-7), r = 1.92861 (record 1.9286, rel 5.25e-6), tolerance 1e-3: pass
+G1(c) a = 2: n' = 5.694929e4 (record 5.69518e4, rel 4.41e-5), r = 0.57084 (record 0.5708, rel 6.81e-5), tolerance 2e-3: pass
+G1(c) clean: GREEN
+
+=== G2 (clean)
+G2(a) K = 2.864 (m1), z0 = 1.339, n_M = 128: 114 frames end at or before z[i_s-1] = 1.337890; om = sv = 0 on all: true; both sectors at (1/2, 1/2, 0) bit for bit: true: pass
+G2(a) K = 2.864 (m1), z0 = 3.91, n_M = 128: 978 frames end at or before z[i_s-1] = 3.909631; om = sv = 0 on all: true; both sectors at (1/2, 1/2, 0) bit for bit: true: pass
+G2(a) K = 2.864 (m1), z0 = 5.94, n_M = 128: 2255 frames end at or before z[i_s-1] = 5.936216; om = sv = 0 on all: true; both sectors at (1/2, 1/2, 0) bit for bit: true: pass
+G2(a) K = 11.43 (m2), z0 = 1.339, n_M = 128: 114 frames end at or before z[i_s-1] = 1.337890; om = sv = 0 on all: true; both sectors at (1/2, 1/2, 0) bit for bit: true: pass
+G2(a) K = 11.43 (m2), z0 = 3.91, n_M = 128: 978 frames end at or before z[i_s-1] = 3.909631; om = sv = 0 on all: true; both sectors at (1/2, 1/2, 0) bit for bit: true: pass
+G2(a) K = 11.43 (m2), z0 = 5.94, n_M = 128: 2255 frames end at or before z[i_s-1] = 5.936216; om = sv = 0 on all: true; both sectors at (1/2, 1/2, 0) bit for bit: true: pass
+G2(a) K = 55.2422 (x55), z0 = 1.339, n_M = 128: 114 frames end at or before z[i_s-1] = 1.337890; om = sv = 0 on all: true; both sectors at (1/2, 1/2, 0) bit for bit: true: pass
+G2(a) K = 55.2422 (x55), z0 = 3.91, n_M = 128: 978 frames end at or before z[i_s-1] = 3.909631; om = sv = 0 on all: true; both sectors at (1/2, 1/2, 0) bit for bit: true: pass
+G2(a) K = 55.2422 (x55), z0 = 5.94, n_M = 128: 2255 frames end at or before z[i_s-1] = 5.936216; om = sv = 0 on all: true; both sectors at (1/2, 1/2, 0) bit for bit: true: pass
+G2(a) K = 64.2 (m3), z0 = 1.339, n_M = 128: 114 frames end at or before z[i_s-1] = 1.337890; om = sv = 0 on all: true; both sectors at (1/2, 1/2, 0) bit for bit: true: pass
+G2(a) K = 64.2 (m3), z0 = 3.91, n_M = 128: 978 frames end at or before z[i_s-1] = 3.909631; om = sv = 0 on all: true; both sectors at (1/2, 1/2, 0) bit for bit: true: pass
+G2(a) K = 64.2 (m3), z0 = 5.94, n_M = 128: 2255 frames end at or before z[i_s-1] = 5.936216; om = sv = 0 on all: true; both sectors at (1/2, 1/2, 0) bit for bit: true: pass
+G2(b) K = 2.864, z0 = 3.91 (z_s = 3.913885), kappa = 0.03582: A_0 aligned -1.898810e-5 (+-6.49e-10), shifted -1.897963e-5 (+-2.47e-8), |diff| 8.48e-9: pass
+G2(b) K = 2.864, z0 = 1.339 (z_s = 1.339346), kappa = 0.1046: A_0 aligned -1.445031e-3 (+-1.43e-7), shifted -1.444798e-3 (+-5.55e-7), |diff| 2.33e-7: pass
+G2(b) K = 55.2422, z0 = 5.94 (z_s = 5.942676), kappa = 0.1: A_0 aligned -3.947321e-7 (+-8.65e-9), shifted +4.329943e-7 (+-2.48e-6), |diff| 8.28e-7: pass
+G2: pass
+G2 clean: GREEN
+
+=== G3 (clean)
+G3 K = 2.864 (m1): g = 0 gives A = 0 exactly: true; same order worst |net|/|total| = 0.000e0 (bar 1e-12); A(ER,RE) + A(RE,ER) = 0 exactly: true: pass
+G3 K = 11.43 (m2): g = 0 gives A = 0 exactly: true; same order worst |net|/|total| = 0.000e0 (bar 1e-12); A(ER,RE) + A(RE,ER) = 0 exactly: true: pass
+G3 K = 55.2422 (x55): g = 0 gives A = 0 exactly: true; same order worst |net|/|total| = 0.000e0 (bar 1e-12); A(ER,RE) + A(RE,ER) = 0 exactly: true: pass
+G3 K = 64.2 (m3): g = 0 gives A = 0 exactly: true; same order worst |net|/|total| = 0.000e0 (bar 1e-12); A(ER,RE) + A(RE,ER) = 0 exactly: true: pass
+G3 clean: GREEN
+
+=== G4 (clean)
+G4 K = 2.864, z0 = 1.339 (z_s = 1.339346, i_s = 4503): Tr0 trapezoid from i_s = 1.21153280e-1; full-grid limits() = 1.21110676e-1 (-3.517e-4); used 1.21153280e-1; RK4 (2e5 steps) 1.21149008e-1, RK4 1e5 vs 2e5 7.23e-14; disagreement 3.526e-5 (bar 3e-3): pass
+G4 K = 2.864, z0 = 3.91 (z_s = 3.913885, i_s = 5489): Tr0 trapezoid from i_s = 3.34621217e-2; full-grid limits() = 3.26313691e-2 (-2.483e-2); used 3.34621217e-2; RK4 (2e5 steps) 3.34630529e-2, RK4 1e5 vs 2e5 1.25e-13; disagreement 2.783e-5 (bar 3e-3): pass
+G4 K = 55.2422, z0 = 5.94 (z_s = 5.942676, i_s = 5873): Tr0 trapezoid from i_s = 3.95494784e-3; full-grid limits() = 3.90607973e-3 (-1.236e-2); used 3.95494784e-3; RK4 (2e5 steps) 3.95730948e-3, RK4 1e5 vs 2e5 1.73e-14; disagreement 5.968e-4 (bar 3e-3): pass
+G4 K = 55.2422: zero start at Z0, Tr0 = 4.03876904e-3; thermal Tr0 (limits(source(K))) = 4.03876904e-3; ratio 1.000000: pass
+G4 clean: GREEN
+
+=== G5 (clean)
+G5 K = 2.864, a = 1: z0 = 3.9099, kappa = 3.58211e-2: A(0) -1.898864e-5, A(1) +2.432992e-4, A(2) +5.055869e-4; second difference / |A(1)| = 4.021e-8; bound b = 5.317e-6 (m = 229420): pass
+G5 K = 2.864, a = 3.53: z0 = 1.3389, kappa = 1.04601e-1: A(0) -1.445045e-3, A(1) +2.163720e-3, A(2) +5.772485e-3; second difference / |A(1)| = 6.830e-10; bound b = 3.436e-7 (m = 230286): pass
+G5 K = 11.43, a = 1: z0 = 4.7773, kappa = 2.93169e-2: A(0) -3.841568e-6, A(1) +1.503164e-4, A(2) +3.044744e-4; second difference / |A(1)| = 5.625e-9; bound b = 2.092e-6 (m = 228938): pass
+G5 K = 11.43, a = 3.53: z0 = 1.6452, kappa = 8.51314e-2: A(0) -3.955458e-4, A(1) +8.709568e-4, A(2) +2.137459e-3; second difference / |A(1)| = 5.376e-9; bound b = 1.493e-7 (m = 230227): pass
+G5 K = 55.2422, a = 1: z0 = 7.5925, kappa = 1.84465e-2: A(0) -3.214867e-7, A(1) +6.729396e-5, A(2) +1.349094e-4; second difference / |A(1)| = 3.337e-8; bound b = 1.084e-5 (m = 226705): pass
+G5 K = 55.2422, a = 3.53: z0 = 2.5460, kappa = 5.50101e-2: A(0) -9.203865e-6, A(1) +9.162802e-5, A(2) +1.924599e-4; second difference / |A(1)| = 2.001e-8; bound b = 2.169e-7 (m = 229985): pass
+G5 K = 64.2, a = 1: z0 = 7.9521, kappa = 1.76124e-2: A(0) -2.919733e-7, A(1) +7.181628e-5, A(2) +1.439245e-4; second difference / |A(1)| = 8.212e-9; bound b = 1.478e-5 (m = 226352): pass
+G5 K = 64.2, a = 3.53: z0 = 2.6578, kappa = 5.26968e-2: A(0) -5.618750e-6, A(1) +7.274991e-5, A(2) +1.511186e-4; second difference / |A(1)| = 5.382e-8; bound b = 2.297e-7 (m = 229948): pass
+G5 clean: GREEN
+
+=== G6 (clean)
+G6 K = 2.864, z0 = 3.91, kappa = 0.03582: A_0 = -1.898810e-5, nets [-1.1865723283932539e-6, -5.933423170567664e-7, -2.966801302406452e-7]; order 0.9999, e 3.415e-5: G6 ok
+G6 K = 2.864, z0 = 1.339, kappa = 0.1046: A_0 = -1.445031e-3, nets [-9.02874505563922e-5, -4.515270850857789e-5, -2.2577480485175272e-5]; order 0.9998, e 9.917e-5: G6 ok
+G6 clean: GREEN
+
+=== PLANT g1a-midpoint ON: the builder with the midpoint (z_i + z_{i+1})/2 in place of sqrt(z_i z_{i+1})
+G1(a) K = 2.864 (m1): i_s = 0, elements differing in g, w or wc: 7999 of 8000: FAIL
+G1(a) K = 11.43 (m2): i_s = 0, elements differing in g, w or wc: 7999 of 8000: FAIL
+G1(a) K = 55.2422 (x55): i_s = 0, elements differing in g, w or wc: 7999 of 8000: FAIL
+G1(a) K = 64.2 (m3): i_s = 0, elements differing in g, w or wc: 7999 of 8000: FAIL
+PLANT g1a-midpoint: its gate is RED (the plant convicts)
+
+=== PLANT g1b-decays ON: decays taken from the washout-on sv sum
+G1(b) n_M = 32: frames 57600, om/sv/h bit-equal to Ticks::new: true; decays = 9.951729091048180e-1
+G1(b) n_M = 64: frames 115200, om/sv/h bit-equal to Ticks::new: true; decays = 9.975724075200704e-1
+G1(b) n_M = 128: frames 230400, om/sv/h bit-equal to Ticks::new: true; decays = 9.987762598139694e-1
+G1(b) K = 2.864, kappa = 0.03582: per-decay A = +1.15267973373542484e-3, TauLadder::a_phys = +1.15268096154732950e-3, bit-equal: false; absolute A = +1.15266107505362925e-3; absolute/per-decay = 9.999838127788235e-1, decays = 9.987762598139694e-1 (N_eq(0.01) = 9.999750034194708e-1), rel. diff 1.21e-3 (bar 1e-12)
+G1(b): FAIL
+PLANT g1b-decays: its gate is RED (the plant convicts)
+
+=== PLANT g1c-join ON: the joining constant at the Standard Model g* (4.883e65)
+G1(c) a = 1: n' = 1.685611e4 (record 1.68561e4, rel 7.59e-7), r = 2.82338 (record 1.9286, rel 4.64e-1), tolerance 1e-3: FAIL
+G1(c) a = 2: n' = 5.694929e4 (record 5.69518e4, rel 4.41e-5), r = 0.83568 (record 0.5708, rel 4.64e-1), tolerance 2e-3: FAIL
+PLANT g1c-join: its gate is RED (the plant convicts)
+
+=== PLANT g2-prebath ON: g below i_s filled from walk::source(K)
+G2(a) K = 2.864 (m1), z0 = 1.339, n_M = 32: 28 frames end at or before z[i_s-1] = 1.337890; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 2.864 (m1), z0 = 1.339, n_M = 64: 57 frames end at or before z[i_s-1] = 1.337890; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 2.864 (m1), z0 = 1.339, n_M = 128: 114 frames end at or before z[i_s-1] = 1.337890; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 2.864 (m1), z0 = 3.91, n_M = 32: 244 frames end at or before z[i_s-1] = 3.909631; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 2.864 (m1), z0 = 3.91, n_M = 64: 489 frames end at or before z[i_s-1] = 3.909631; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 2.864 (m1), z0 = 3.91, n_M = 128: 978 frames end at or before z[i_s-1] = 3.909631; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 2.864 (m1), z0 = 5.94, n_M = 32: 563 frames end at or before z[i_s-1] = 5.936216; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 2.864 (m1), z0 = 5.94, n_M = 64: 1127 frames end at or before z[i_s-1] = 5.936216; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 2.864 (m1), z0 = 5.94, n_M = 128: 2255 frames end at or before z[i_s-1] = 5.936216; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 11.43 (m2), z0 = 1.339, n_M = 32: 28 frames end at or before z[i_s-1] = 1.337890; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 11.43 (m2), z0 = 1.339, n_M = 64: 57 frames end at or before z[i_s-1] = 1.337890; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 11.43 (m2), z0 = 1.339, n_M = 128: 114 frames end at or before z[i_s-1] = 1.337890; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 11.43 (m2), z0 = 3.91, n_M = 32: 244 frames end at or before z[i_s-1] = 3.909631; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 11.43 (m2), z0 = 3.91, n_M = 64: 489 frames end at or before z[i_s-1] = 3.909631; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 11.43 (m2), z0 = 3.91, n_M = 128: 978 frames end at or before z[i_s-1] = 3.909631; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 11.43 (m2), z0 = 5.94, n_M = 32: 563 frames end at or before z[i_s-1] = 5.936216; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 11.43 (m2), z0 = 5.94, n_M = 64: 1127 frames end at or before z[i_s-1] = 5.936216; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 11.43 (m2), z0 = 5.94, n_M = 128: 2255 frames end at or before z[i_s-1] = 5.936216; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 55.2422 (x55), z0 = 1.339, n_M = 32: 28 frames end at or before z[i_s-1] = 1.337890; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 55.2422 (x55), z0 = 1.339, n_M = 64: 57 frames end at or before z[i_s-1] = 1.337890; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 55.2422 (x55), z0 = 1.339, n_M = 128: 114 frames end at or before z[i_s-1] = 1.337890; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 55.2422 (x55), z0 = 3.91, n_M = 32: 244 frames end at or before z[i_s-1] = 3.909631; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 55.2422 (x55), z0 = 3.91, n_M = 64: 489 frames end at or before z[i_s-1] = 3.909631; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 55.2422 (x55), z0 = 3.91, n_M = 128: 978 frames end at or before z[i_s-1] = 3.909631; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 55.2422 (x55), z0 = 5.94, n_M = 32: 563 frames end at or before z[i_s-1] = 5.936216; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 55.2422 (x55), z0 = 5.94, n_M = 64: 1127 frames end at or before z[i_s-1] = 5.936216; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 55.2422 (x55), z0 = 5.94, n_M = 128: 2255 frames end at or before z[i_s-1] = 5.936216; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 64.2 (m3), z0 = 1.339, n_M = 32: 28 frames end at or before z[i_s-1] = 1.337890; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 64.2 (m3), z0 = 1.339, n_M = 64: 57 frames end at or before z[i_s-1] = 1.337890; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 64.2 (m3), z0 = 1.339, n_M = 128: 114 frames end at or before z[i_s-1] = 1.337890; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 64.2 (m3), z0 = 3.91, n_M = 32: 244 frames end at or before z[i_s-1] = 3.909631; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 64.2 (m3), z0 = 3.91, n_M = 64: 489 frames end at or before z[i_s-1] = 3.909631; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 64.2 (m3), z0 = 3.91, n_M = 128: 978 frames end at or before z[i_s-1] = 3.909631; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 64.2 (m3), z0 = 5.94, n_M = 32: 563 frames end at or before z[i_s-1] = 5.936216; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 64.2 (m3), z0 = 5.94, n_M = 64: 1127 frames end at or before z[i_s-1] = 5.936216; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(a) K = 64.2 (m3), z0 = 5.94, n_M = 128: 2255 frames end at or before z[i_s-1] = 5.936216; om = sv = 0 on all: false; both sectors at (1/2, 1/2, 0) bit for bit: false: FAIL
+G2(b) K = 2.864, z0 = 3.91 (z_s = 3.913885), kappa = 0.03582: A_0 aligned -1.898810e-5 (+-6.49e-10), shifted -1.897963e-5 (+-2.47e-8), |diff| 8.48e-9: pass
+G2(b) K = 2.864, z0 = 1.339 (z_s = 1.339346), kappa = 0.1046: A_0 aligned -1.445031e-3 (+-1.43e-7), shifted -1.444798e-3 (+-5.55e-7), |diff| 2.33e-7: pass
+G2(b) K = 55.2422, z0 = 5.94 (z_s = 5.942676), kappa = 0.1: A_0 aligned -3.947321e-7 (+-8.65e-9), shifted +4.329943e-7 (+-2.48e-6), |diff| 8.28e-7: pass
+G2: FAIL
+PLANT g2-prebath: its gate is RED (the plant convicts)
+
+=== PLANT g3-last-sv ON: the LAST frame's sv raised by 1e-9 in one sector (the lepton sector) only
+G3 K = 2.864 (m1): g = 0 gives A = 0 exactly: false; same order worst |net|/|total| = 2.100e-8 (bar 1e-12); A(ER,RE) + A(RE,ER) = 0 exactly: false: FAIL
+G3 K = 11.43 (m2): g = 0 gives A = 0 exactly: false; same order worst |net|/|total| = 2.077e-8 (bar 1e-12); A(ER,RE) + A(RE,ER) = 0 exactly: false: FAIL
+G3 K = 55.2422 (x55): g = 0 gives A = 0 exactly: false; same order worst |net|/|total| = 1.235e-7 (bar 1e-12); A(ER,RE) + A(RE,ER) = 0 exactly: false: FAIL
+G3 K = 64.2 (m3): g = 0 gives A = 0 exactly: false; same order worst |net|/|total| = 1.468e-7 (bar 1e-12); A(ER,RE) + A(RE,ER) = 0 exactly: false: FAIL
+PLANT g3-last-sv: its gate is RED (the plant convicts)
+
+=== PLANT g4-twice ON: x0 = +N_eq(z_s) (twice the equilibrium in place of none)
+G4 K = 2.864, z0 = 1.339 (z_s = 1.339346, i_s = 4503): Tr0 trapezoid from i_s = 2.16147602e-1; full-grid limits() = 2.16190206e-1 (+1.971e-4); used 2.16147602e-1; RK4 (2e5 steps) 1.21149008e-1, RK4 1e5 vs 2e5 7.23e-14; disagreement 7.841e-1 (bar 3e-3): FAIL
+G4 K = 2.864, z0 = 3.91 (z_s = 3.913885, i_s = 5489): Tr0 trapezoid from i_s = 1.38338383e-1; full-grid limits() = 1.39169136e-1 (+6.005e-3); used 1.38338383e-1; RK4 (2e5 steps) 3.34630529e-2, RK4 1e5 vs 2e5 1.25e-13; disagreement 3.134e0 (bar 3e-3): FAIL
+G4 K = 55.2422, z0 = 5.94 (z_s = 5.942676, i_s = 5873): Tr0 trapezoid from i_s = 4.09895407e-3; full-grid limits() = 4.14782218e-3 (+1.192e-2); used 4.09895407e-3; RK4 (2e5 steps) 3.95730948e-3, RK4 1e5 vs 2e5 1.73e-14; disagreement 3.579e-2 (bar 3e-3): FAIL
+G4 K = 55.2422: zero start at Z0, Tr0 = 4.03876904e-3; thermal Tr0 (limits(source(K))) = 4.03876904e-3; ratio 1.000000: pass
+PLANT g4-twice: its gate is RED (the plant convicts)
+
+=== PLANT g4-limits ON: Tr0 taken from the full-grid walk::limits() on the late source
+G4 K = 2.864, z0 = 1.339 (z_s = 1.339346, i_s = 4503): Tr0 trapezoid from i_s = 1.21153280e-1; full-grid limits() = 1.21110676e-1 (-3.517e-4); used 1.21110676e-1; RK4 (2e5 steps) 1.21149008e-1, RK4 1e5 vs 2e5 7.23e-14; disagreement 3.164e-4 (bar 3e-3): pass
+G4 K = 2.864, z0 = 3.91 (z_s = 3.913885, i_s = 5489): Tr0 trapezoid from i_s = 3.34621217e-2; full-grid limits() = 3.26313691e-2 (-2.483e-2); used 3.26313691e-2; RK4 (2e5 steps) 3.34630529e-2, RK4 1e5 vs 2e5 1.25e-13; disagreement 2.485e-2 (bar 3e-3): FAIL
+G4 K = 55.2422, z0 = 5.94 (z_s = 5.942676, i_s = 5873): Tr0 trapezoid from i_s = 3.95494784e-3; full-grid limits() = 3.90607973e-3 (-1.236e-2); used 3.90607973e-3; RK4 (2e5 steps) 3.95730948e-3, RK4 1e5 vs 2e5 1.73e-14; disagreement 1.295e-2 (bar 3e-3): FAIL
+G4 K = 55.2422: zero start at Z0, Tr0 = 4.03876904e-3; thermal Tr0 (limits(source(K))) = 4.03876904e-3; ratio 1.000000: pass
+PLANT g4-limits: its gate is RED (the plant convicts)
+
+=== PLANT g5-sv ON: sv scaled by (1 + 1e-3 N_i)
+G5 K = 2.864, a = 1: z0 = 3.9099, kappa = 3.58211e-2: A(0) -1.898864e-5, A(1) +2.435425e-4, A(2) +5.065981e-4; second difference / |A(1)| = 2.154e-3; bound b = 5.317e-6 (m = 229420): FAIL
+G5 K = 2.864, a = 3.53: z0 = 1.3389, kappa = 1.04601e-1: A(0) -1.445045e-3, A(1) +2.165884e-3, A(2) +5.784030e-3; second difference / |A(1)| = 3.332e-3; bound b = 3.436e-7 (m = 230286): FAIL
+G5 K = 11.43, a = 1: z0 = 4.7773, kappa = 2.93169e-2: A(0) -3.841568e-6, A(1) +1.504668e-4, A(2) +3.050834e-4; second difference / |A(1)| = 2.049e-3; bound b = 2.092e-6 (m = 228938): FAIL
+G5 K = 11.43, a = 3.53: z0 = 1.6452, kappa = 8.51314e-2: A(0) -3.955458e-4, A(1) +8.718278e-4, A(2) +2.141734e-3; second difference / |A(1)| = 2.905e-3; bound b = 1.493e-7 (m = 230227): FAIL
+G5 K = 55.2422, a = 1: z0 = 7.5925, kappa = 1.84465e-2: A(0) -3.214867e-7, A(1) +6.736126e-5, A(2) +1.351792e-4; second difference / |A(1)| = 2.008e-3; bound b = 1.084e-5 (m = 226705): FAIL
+G5 K = 55.2422, a = 3.53: z0 = 2.5460, kappa = 5.50101e-2: A(0) -9.203865e-6, A(1) +9.171964e-5, A(2) +1.928448e-4; second difference / |A(1)| = 2.199e-3; bound b = 2.169e-7 (m = 229985): FAIL
+G5 K = 64.2, a = 1: z0 = 7.9521, kappa = 1.76124e-2: A(0) -2.919733e-7, A(1) +7.188809e-5, A(2) +1.442124e-4; second difference / |A(1)| = 2.006e-3; bound b = 1.478e-5 (m = 226352): FAIL
+G5 K = 64.2, a = 3.53: z0 = 2.6578, kappa = 5.26968e-2: A(0) -5.618750e-6, A(1) +7.282266e-5, A(2) +1.514208e-4; second difference / |A(1)| = 2.152e-3; bound b = 2.297e-7 (m = 229948): FAIL
+PLANT g5-sv: its gate is RED (the plant convicts)
+
+=== PLANT g6-ladder ON: a ladder labelled 32, 64, 128 but built at 32, 64, 256
+G6 K = 2.864, z0 = 3.91, kappa = 0.03582 [plant ladder]: A_0 = -7.400871e-10, nets [-1.1865723283932539e-6, -5.933423170567664e-7, -1.4834136119468155e-7]; order 1.4999, e 2.566e4: G6 FAIL
+PLANT g6-ladder: its gate is RED (the plant convicts)
+
+=== GATES: clean gates all GREEN; plants G1 to G6 all convict
+marker written: gates_green.txt
+gates rc 0

@@ -63,6 +63,18 @@ own start. **GLOSS:** ours is "the special one". Never "one of many", never "wha
 directions pass over one another like a three-strand braid, and all the cuts are the one cloth.
 **KEEP**, as the last word of the line, never the first.
 
+**SMUDGE.** Fifteenth-century English, to smear or soil; origin unknown. One step smears a dot both
+ways along one direction, one part forward and one part back. It is the plain word for what a
+step does to a pattern. **KEEP**, on plain pages, in place of "shift" or "conditional shift".
+
+**ROTATE.** Latin *rota*, a wheel. A third of a turn about the line through two opposite corners of
+a cube swaps the three directions. That rotation is what joins three frames into a beat. **KEEP.**
+
+**MIRROR.** Latin *mirari*, to wonder at, to look at. A mirror image is the same thing with left and
+right exchanged. The frame's steps, 1, 2, 3, 2, 1, are their own mirror image; a frame run backward
+is the mirror walk; a walk with unequal middle steps has a hand, as a glove does. **KEEP**: say
+"mirror image", never "parity" or "adjoint", on plain pages.
+
 **TOWER.** Latin *turris*. Seven papers, each standing on the ones below. **KEEP**; a floor is
 never called finished before its paper is written.
 

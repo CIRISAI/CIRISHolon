@@ -1,0 +1,6 @@
+O_h  order 48  Z3xZ3? (False, 8)
+D_6h order 24  Z3xZ3? (False, 2)
+plant <rho> x <rho> on R^6, order 9  Z3xZ3? (True, 8)
+beat-index Z3: Q = t - 1, t = b + m/3; b -> b+1 shifts Q by 1
+sqrt(22.3923) = 4.732050807568878 ; 1/4 = 0.25 ; 1/22.3923 = 0.04465819873852045
+CELL1 ratios: 2.005158095631093 3.7153762830762886

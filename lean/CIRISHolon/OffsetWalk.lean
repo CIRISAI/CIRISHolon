@@ -22,6 +22,13 @@ PROVED.
 Not here: that the frame's dispersion is `c₁c₂c₃` (`StraightLine`, step 7), and
 that the quotient is the squared gradient of `ω` (`StraightLine.vel_is_slope`
 gives the slope along one axis).
+
+Credit. The band `cos ω = c₁c₂c₃` and the bound `|∇ω| ≤ 1` are Cedzich, Joye,
+Werner and Werner (arXiv:2408.02108, eqs. 5.15 to 5.17), on a different
+two-component walk with the same band; `one_sub_f` is their eq. 5.17 written in
+the variables of the cube. The palindromic order 1, 2, 3, 2, 1 is
+Fillion-Gourdeau, MacLean and Laflamme (Phys. Rev. A 95, 042343, 2017). New
+here: the equality set (`f_eq_one_iff`, `speed_eq_one_iff`; paper 1, Thm 1).
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic

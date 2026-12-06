@@ -63,7 +63,7 @@ theorem never_faster_than_one (k₁ k₂ k₃ : ℝ)
 /-- **Floor 1c. Top speed is reached only straight along two still directions.**
     The speed is exactly one when, for two of the three directions, the cosine
     squared is one, that is, the wave does not turn at all (or turns by whole
-    half-turns) along those two. -/
+    half-turns) along those two. This equality set is new here (paper 1, Thm 1). -/
 theorem top_speed_exactly_when (k₁ k₂ k₃ : ℝ)
     (h : (cos k₁ * cos k₂ * cos k₃) ^ 2 ≠ 1) :
     speedSquared k₁ k₂ k₃ = 1 ↔
@@ -90,7 +90,11 @@ theorem top_speed_exactly_when (k₁ k₂ k₃ : ℝ)
 
 Picture: a hand on a dial that turns the same amount each frame. For most
 patterns the hand never lands exactly on the start again. For a few it clicks
-home, after 1, 2, 3, 4, 6, 8, 16 or 32 frames. -/
+home. On a grid 32 cells a side that happens after 1, 2, 3, 4, 6, 8, 16 or 32
+frames. On a grid `L` cells a side the return times are the numbers that divide
+`L`, with 3 and 6 added when 8 divides `L` (paper 2, Thm 2). Lean checks that
+each of the eight on the 32-grid happens; that there are no others is paper 2's
+proof by hand. -/
 
 /-- **Floor 2a. Eight return times, and each one happens.** For each of the
     numbers 1, 2, 3, 4, 6, 8, 16 and 32 there is a wave that comes back to itself
@@ -130,15 +134,29 @@ three wires, each a third of a turn behind the last. -/
 
 /-- **Floor 3a. Turning the directions one place turns the beat.** A beat is
     fifteen small steps. Turn every direction one place and the beat comes back
-    with its first frame moved to the end, so the three directions are treated
-    alike. -/
+    with its first frame moved to the end. One frame alone already moves waves
+    the same way in the three directions (its turn is the three cosines
+    multiplied, which does not care about their order); what the beat adds is
+    that turning the directions carries it to itself, so the bookkeeping of
+    floor 3b treats the three directions alike (paper 3, after Lemma 1). -/
 theorem beat_treats_directions_alike :
     beat.length = 15 ∧ beat.map turn = frame 1 ++ frame 2 ++ frame 0 :=
   ⟨beat_length, beat_turn⟩
 
 /-- **Floor 3b. Thirds.** Read the three turned copies of any wave together: after
     one frame they hold exactly one third of a whole beat, after two frames
-    exactly two thirds. -/
+    exactly two thirds. The thirds come from the count alone: three frames that
+    are alike up to renaming the directions give them for any score per small
+    step that depends only on the step's size and the wave's turn along its
+    direction. Score every step 1 and each single wave already holds a third.
+    What the walk decides is how the third is shared among the three copies
+    (paper 3, Thm 2 and the paragraph after it). Lean checks the case stated
+    here, the turn score read at the fifth and tenth small steps; the general
+    identity is paper 3's proof by hand.
+    Credit: changing the order of the directions from step to step is Strang
+    (1968) and Ryu, Jones and Frank (1995); the frame is Fillion-Gourdeau,
+    MacLean and Laflamme (2017); three orderings as three colours is Harari
+    (1979), with a braided form in Bilson-Thompson (2005). -/
 theorem thirds (k : Axis → ℝ) (hk : Phi k ≠ 0) :
     orbitShare k 5 = 1 / 3 ∧ orbitShare k 10 = 2 / 3 :=
   ⟨orbitShare_five k hk, orbitShare_ten k hk⟩
@@ -153,15 +171,24 @@ theorem beat_and_thirds : Step2 ∧ Step3 ∧ Step9 :=
 /-! ## Floor 4. The interacting walk
 
 Picture: a walker in a crowd is jostled and slows a little; here the slowing is
-the same whichever way they walk (that part is measured by a run). Cutting the
-beat finer is the same dance counted in more, smaller steps. -/
+the same whichever way they walk (that part comes from a run, not a proof here).
+Cutting the beat finer is the same dance counted in more, smaller steps. -/
 
 /-- **Floor 4. The same beat, however finely it is cut; five steps at least.** This
-    floor is measured by a run, not proved here: the slowing of a particle that
-    pushes on itself, about 0.0205 per unit of push, is the result of a numerical
-    integral. What is proved is the ground it stands on. Every way of cutting the
+    floor's number comes from a run, not a proof here. An electron that feels
+    light slows by about 0.0205 per unit of the coupling. That is the frame's one
+    counterterm, and the walk computes its size with nothing fitted: 0.0204696,
+    0.0205132 and 0.0205138 at the second, third and fourth resolutions. Its
+    closed form, `X_F = [(32/9) ln 3 - 2/3] / (16 π²) = (16 ln 3 - 3) / (72 π²)
+    = 0.0205144`, is derived except the coefficient 32/9: `ln 3` is the
+    electron's cone, three times as wide as light's, and 2/3 is the origin's
+    share. That the slowing is the same in the three directions is derived too:
+    the three turned copies cancel point by point (`geometry/RESIDUE3.md`).
+    What is proved here is the ground it stands on. Every way of cutting the
     beat into smaller steps gives the same walk. And no frame can be written with
-    fewer than five small steps. -/
+    fewer than five small steps.
+    Credit: the problem and its size, Collins, Perez, Sudarsky, Urrutia and
+    Vucetich (2004). -/
 theorem every_cut_same_walk (V : Type) [AddCommGroup V] (S : Spin V) (c : Cut) :
     run S (cutBeat c) = run S (fine beat) :=
   cut_same_walk S c
@@ -181,9 +208,25 @@ That leaves exactly sixteen settings out of thirty-two. -/
 /-- **Floor 5. Sixteen kinds of matter, grouped 1, 3, 3, 1, with charges that
     cancel.** Write a kind of matter as five yes-or-no marks with one rule on
     them. Exactly sixteen words pass. By how many of three marks are "yes" they
-    group as 1, 3, 3, 1. Add up their charges and you get zero, in every way the
-    theory needs. (Step 6.)
-    Credit: the five-mark code is Baez and Huerta, and Wilczek and Zee. -/
+    group as 1, 3, 3, 1. (Step 6.)
+    How to read the marks (paper 5). The three marks are a start phase and a
+    count: the frame the thing's beat starts on, and how many frames come before
+    the read (`stepCount`). Colour is the start phase; the word records it
+    exactly when the count is 1 or 2, which is why those come in threes. The
+    fourth mark is the beat. The fifth is fixed by the rule and carries the weak
+    isospin with the fourth. The record (`FRAME_SIXTEEN1_RESULTS.md`) counts
+    `j = 3 - stepCount`: it calls the opposite marks "before the read", and the
+    charges come out the same.
+    What Lean checks of the charges: the sum of the charges and four anomaly
+    sums vanish (the hypercharge, its cube, the hypercharge over the doublets
+    and over the coloured words). The SU(3)-cubed and Witten conditions are
+    paper 5's by hand. The zero is a choice, not a result: the charge is the
+    read time plus a constant, and the constant, minus one, is a centring,
+    minus the mean read time (paper 5, Prop. 5).
+    Credit: five signs for the spinor of SO(10), Wilczek and Zee; one generation
+    in it, Georgi, and Fritzsch and Minkowski; the five-bit code and the charge
+    formula, Baez and Huerta; charge as a count over three, Furey, Harari and
+    Shupe. -/
 theorem sixteen : Fintype.card {w : Word // Allowed w} = 16 := sixteen_words
 
 theorem sixteen_grouped_and_cancelling : Step6 := step6_sixteen
@@ -194,29 +237,54 @@ Picture: film one frame of the walk and play the film backward: what you see is
 the mirror walk. If the scene is changing while it is filmed, forward and
 backward no longer match, and the difference is where an excess of matter can
 come from. What is proved here is the still case: if nothing changes, they match
-and there is no excess. -/
+and there is no excess.
+
+What the runs add (not in Lean; paper 6 and its records). The premise: frames
+are physical, one per cell time, so the difference between the two orders, the
+first-order error of a Lie-Trotter splitting, is a real excess and not a
+numerical error. The frame's own ladder is fixed in proper time (ruling D-TAU).
+An empty start reverses the sign of the excess (FH2). A bath alone does not make
+it (FH1, read under amendment 1 as B3). At CELL1's estimate of the cell,
+3.53 Planck lengths, filling the heavy states with 1.17 to 1.77 times their
+equilibrium number makes it (FH4, N1); at one Planck length the fill needed is
+outside the model's regime (N2). The two lighter heavy states of a one-Dirac-mass
+spectrum fall short even when filled (E1). The start the excess runs from is the
+walk's first frame (campaign 117). -/
 
 /-- **Floor 6. The frame run backward is the mirror walk; no change, no excess.**
     Step 4: run a frame, then read; to undo it, read backward and run the mirror
     image of the frame. Step 5: matter and antimatter differ only by when the
     reads happen, one frame apart. If the read never changes, the excess is zero
-    at every frame. So any excess of matter must come from a read that changes.
+    at every frame. So, for reads that keep the count and leave the empty start
+    alone (the hypotheses of Step 5), any excess of matter must come from a read
+    that changes.
     Credit: antiparticles as particles run backward in time, Stueckelberg and
-    Feynman. -/
+    Feynman; the two orders, Lie and Trotter, and Strang; the conditions for an
+    excess, Sakharov; leptogenesis, Fukugita and Yanagida. Convergent finding:
+    a start kept through a direction the washout does not touch is Engelhard,
+    Grossman, Nardi and Nir, and Bertuzzo, Di Bari and Marzola. -/
 theorem backward_is_mirror : Step4 := step4_frame_read_backward
 
 theorem no_change_no_excess : Step5 := step5_no_change_no_matter
 
-/-! ## Floor 7. Unification and the edge
+/-! ## Floor 7. Unification, the heavy spectrum and the edge
 
 Picture: a long hallway with a wall at its far end. The wall is the sky's edge.
 A cell is the smallest room you can have. -/
 
 /-- **Floor 7. The cell, the edge and the two portions.** Most of this floor is
-    not proved in Lean; only Step 11 is. A cell twice as wide as the smallest
-    length holds exactly one unit, and only that width does. The energy inside
-    the sky's edge equals that edge's heat. A part that never changes, read
-    together with a part that is carried along, is still carried along. -/
+    not proved in Lean; only Step 11 is. A cell two Planck lengths wide holds
+    exactly one unit, and only that width does. The energy inside the sky's edge
+    equals that edge's heat. A part that never changes, read together with a
+    part that is carried along, is still carried along.
+    Also on this floor, and not in Lean: the heavy spectrum (campaign 118), whose
+    keystone is why there are three families (campaign 36; its stake,
+    THREE-FAMILIES-1, is frozen and not yet run); the frozen neutrino prediction
+    NU-GAPS-1, a ratio of the mass gaps of 33.3610; and the derivation of the
+    light masses from the walk (NU-DERIVE-1), an open campaign.
+    Credit: the boundary in place of the triplet, Kawamura, and Hall and Nomura;
+    the `Z_4^R` symmetry, Lee, Raby, Ratz and coauthors; energy equals
+    temperature times entropy on the horizon, Cai and Kim, and Jacobson. -/
 theorem cell_of_width_two : cellWidth 1 = 2 := cell_of_one
 
 theorem cell_edge_and_portions : Step11 := step11_cell_and_two_portions

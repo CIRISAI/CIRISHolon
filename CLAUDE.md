@@ -43,8 +43,8 @@ These fall out last. The walk has one more direction than the three we see, and 
 *The campaigns:* which fields count on the wall; the first heat; one set of values for everything at once.
 
 **12. Our world is the special one.**
-The same beat can be cut into smaller steps. Each way of cutting gives the same walk, but a different world. We have found 2,048 so far. Ours has the fewest steps: five to a frame. It also pays the highest price. In ours, a particle that interacts slows by `0.0205`. With six, seven or nine steps, it slows by `0.0186`, `0.0184` or `0.0182`. Ours is the only one with a short, exact formula for its number. It is also the only frame that treats left and right the same. In it, light has one top speed in every direction. The other worlds are finer readings of our own beat. We call the whole thing **the weave**.
-*The campaign:* Does ours stay the highest of all 2,048, and what picks it?
+The same beat can be cut into smaller steps, and a cut can be read from any of its steps. Each gives the same walk, but a different world. The census counts 2,048. Ours is the coarsest cut, five steps to a frame, read from the frame's own start. Among the cuts read from their own start it pays the highest price. In ours, a particle that interacts slows by `0.0205`. With six, seven or nine steps, it slows by `0.0186`, `0.0184` or `0.0182`. Ours is the only one with a short, exact formula for its number. It is also the only frame that treats left and right the same. In it, light has one top speed in every direction. The other worlds are finer readings of our own beat. We call the whole thing **the weave**.
+*The campaign:* the census prices all 2,048, every cut at every starting point (campaign 113). Does ours stay the highest among the cuts, what does a shifted start pay, and what picks ours?
 
 ### How to hold the line
 
@@ -65,6 +65,8 @@ Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength, i
 | `engine/` | the Rust workspace: instruments, referees, gates, tests (`engine/crates/holon-*`) |
 | `engine/crates/holon-draw*`, `docs/holon-draw/` | the drawing engine and its browser backends |
 | `conformance/<area>/` | the record: stakes, amendments, rulings, results, run outputs |
+| `lean/` | the Lean 4 project (`lean/CIRISHolon/`); every file checks with zero errors and no `sorry` |
+| `formal/tla/` | the frame's schedule as a state machine (TLA+) |
 | `standard/` | the Holon Situation Language (`HSL-DRAFT.md`, `ciris/hsl/0`, not frozen), which extends the holon declaration (`HOLON-DECL.md`, `ciris/holon-decl/0`), and `tools/holonc.py`, which checks both |
 | `ietf/` | the Internet-Draft; submission is the research lead's |
 | `docs/` | the pages (ladder, unified, explorers) |
@@ -92,7 +94,7 @@ The shipped engine is hand-written WebAssembly text. Rust is the bit-for-bit ref
 - A review opens a run. It does not withdraw a claim. Do not drop or downgrade a prediction, relabel a met stake, remove a claim or reverse a position without asking the research lead.
 - Misses live in git history and the conformance records, not in code, Lean, the site or root documents.
 - Root documents are not appended to with dated notes: move the file whole to `archive/<date>/` and write it fresh.
-- Arriving at another programme's result is a convergent finding, credited to them. A hit is our own stake met.
+- Arriving at another programme's result is a convergent finding, credited to them. A hit is our own stake met. Before a result is called new, read `PRIOR_ART.md` for it and search again; before a note or paper leaves the repository, check each of its claims against `PRIOR_ART.md` line by line.
 - Reports teach: smallest piece first, in words that can be retold. Captions on the pages are middle-school English.
 - No durations for proposed work; enumerate the tasks.
 
@@ -104,7 +106,9 @@ From `engine/`, one target directory per worktree, and share the machine:
 RUSTC_WRAPPER= CARGO_TARGET_DIR=<your target dir> CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0 nice cargo build --release -p <crate>
 ```
 
-Run long jobs under `nice -n 19` with a bounded thread count. Keep 30 GB of disk free. Stop a subagent on its first resource breach.
+Run long jobs under `nice -n 19` with a bounded thread count, one at a time. Where the machine has a job scheduler, every build and run goes through it, and the literal scheduler command goes into every subagent's brief. Keep 30 GB of disk free. Stop a subagent on its first resource breach.
+
+Lean: check one file at a time, from `lean/`, with `lake env lean CIRISHolon/<File>.lean`. Do not run `lake build`.
 
 Work in a git worktree, not the main checkout: other sessions keep work in progress there.
 

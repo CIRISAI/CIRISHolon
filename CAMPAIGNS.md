@@ -63,6 +63,11 @@ The sources are opened in
   on it by the regulator-free route, `X_F = 0.02051`; the 36 nodes in closed form and the six points that carried
   the running, `lorentz3c_runs/geometry/`). Owed: the staked ladder, arms N, K, V and F.
 
+- **115. The Lean spine for the walk.** `Drive.lean`, `StraightLine.lean` and `OffsetWalk.lean` (the palindromic
+  walk's speed bound and its equality set) each check with zero errors and no `sorry`, on branch
+  `wip/lean-drive-spine`. Deliverable: the three files on main, imported by `lean/CIRISHolon.lean`, each checked one
+  file at a time. Records so far: the branch at `57592a94`.
+
 ### The frame, the beat and the word
 
 - **10. The order-difference formula as a general instrument.** Is D = (Y_RE - Y_ER)/Y_sym = delta * d ln Y_sym /
@@ -203,6 +208,17 @@ The sources are opened in
   opened (`conformance/sources/SOURCES2.md`): exact supersymmetry forbids the dimension-four operator; the paper gives
   no formula for the speed difference once supersymmetry is softly broken. Deliverable: the walk's partner
   calculation repeated with a regulator that keeps the supersymmetry, and the coefficient it gives.
+
+- **113. The census of the weave (WORLDS-CENSUS-1).** The same beat cut into smaller steps, and each cut read from
+  each of its steps: 2,048 worlds on the grid searched. BEAT-SURVEY-2 Part 1
+  (`conformance/unify/BEAT_SURVEY2_PART1_RESULTS.md`) priced four cuts from their own start: `0.020470` for the
+  frame's five steps, `0.018619`, `0.018403`, `0.018175` for six, seven and nine, the three directions alike in each.
+  The census (`conformance/unify/WORLDS_CENSUS1_STAKE.md`, rulings 1 and 2) prices every world. Deliverable: the
+  band price of every cut at every starting point at the second resolution, with the test set at the third; whether
+  the frame's cut stays the highest among the cuts; what a shifted start pays; whether any total over a cut's
+  starting points is conserved; which worlds hold the special state. Records so far: the stake and its rulings on
+  main; stage 0 (all gates green, 2,048 worlds counted) and the stage 1 runs on branch `worlds/census-run`. Owed:
+  stage 1 at the first resolution (running), then the second, then the read.
 
 ### The drive and the bench
 
@@ -354,11 +370,24 @@ about any sample of material.
   `conformance/sources/SOURCES1.md`). Deliverable: the number at which the frame counts as ruled out, written down
   before the next release.
 
+- **114. The note on the offset walk.** A short paper with its Lean file and exact records, for an archive with
+  a DOI. What it may claim is fixed by `PRIOR_ART.md`, "the walk's neighbours": the palindromic order is
+  Fillion-Gourdeau, MacLean and Laflamme's (2017); the band `cos w = cos k1 cos k2 cos k3` and the bound
+  `|v| <= 1` are Cedzich, Joye, Werner and Werner's (2024); ours are the statement that the palindromic frame
+  carries that band, the offset family and its clock, the failure of the bound at every offset other than zero,
+  and the machine check. Deliverable: the note rewritten to those credits, one independent review, then the lead's
+  upload. Records so far: `conformance/omega/OFFSET1_RESULTS.md`. Owed: Dellar and others (Phys. Rev. E 83, 046706)
+  read; Lorin and Bandrauk (2011) and Suzuki (1993) read.
+
 ### Held
 
 - **109. The residue against capability.** As sensing and analysis improve, what they should resolve is compared
   with what they do resolve, under assumptions fixed beforehand. Held: a stake is drafted and reviewed once, and is
   not frozen. Deliverable when taken up: the frozen stake. Records so far: none.
+
+- **The walk as a computer, past BARRINGTON-1.** Two frames that do not commute make an exact AND gate, and frames
+  of the 8-grid and finer run NAND trees to depth 5 (`conformance/omega/BARRINGTON1_RESULTS.md`). Held by the lead:
+  no stake past this is drafted.
 
 ## Closed, with their records
 
@@ -426,3 +455,14 @@ about any sample of material.
 | 93 | One table of propagated uncertainty | `conformance/ARITH1_RESULTS.md`, `UNCERT_TABLE1_RUN.txt` |
 | 68 | The critics' arithmetic, recomputed; four figures corrected at the last digit | `conformance/ARITH1_RESULTS.md` |
 | 89 | The tau coupling at unification: the engine's `0.5673` is inside the published `0.49` to `0.60` | `conformance/sources/SOURCES2.md` |
+| OFFSET-1 | The palindrome with an offset: the clock gains exactly `- sin k1 sin k3 sin(2 d k2)`; only `d = 0` keeps every speed at or below `1` | `conformance/omega/OFFSET1_RESULTS.md` |
+| BARRINGTON-1 | The commutator of two frames is an AND gate; the 8-grid runs NAND trees, the 4-grid cannot | `conformance/omega/BARRINGTON1_RESULTS.md` |
+| PERIOD-SPEEDS-1 | Patterns of period 8, 16, 32 move at light's speed; period 3 and 6 at `sqrt(2/3)` | `conformance/omega/PERIOD_SPEEDS1_RESULTS.md` |
+| HELD-READS-1, 1B | A diagonal read holds free patterns only between the words: 108 modes, 36 at one place, 60 at two, 12 at three | `conformance/omega/HELD_READS1_RESULTS.md`, `HELD_READS1B_RESULTS.md` |
+| HELD-CHARGE-1 | The charge of a held pattern is the fraction of its turn completed at the read | `conformance/omega/HELD_CHARGE1_RESULTS.md` |
+| DIAL-1, DIAL-2 | A one-axis drive moves the shares; carried on by campaign 105 | `conformance/omega/DIAL1_RESULTS.md`, `DIAL2_RESULTS.md` |
+| BEAT-SURVEY-2, Part 1 | The cut changes the price (`0.020470`, `0.018619`, `0.018403`, `0.018175`); the axes stay alike; carried on by campaign 113 | `conformance/unify/BEAT_SURVEY2_PART1_RESULTS.md` |
+| LORENTZ-1Q | The single frame's electron with the photon in its own zone: `D_C = 0.076480`, not moving with the regulator | `conformance/unify/LORENTZ1Q_RESULTS.md` |
+| LORENTZ-1R | The logarithm in the electron's one-loop speed is a law of the vertex, `G = 2 (1 - K_j)` | `conformance/unify/LORENTZ1R_RESULTS.md` |
+| LORENTZ-3C, reversed | The reversed beat with mirrored links pays the forward beat's price on each direction | `conformance/unify/LORENTZ3C_REVERSED_RESULTS.md` |
+| L1, amendment 1 | The kernel's photon takes `e^{i w}` from the product of cosines, bit for bit with the referee | `engine/kernel/L1_AMEND1_RESULTS.md` |

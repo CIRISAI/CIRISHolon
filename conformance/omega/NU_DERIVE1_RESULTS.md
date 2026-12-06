@@ -21,3 +21,16 @@ heavy masses are equal.
 
 Owed, each staked first: a read that moves, defined from the walk; whether the walk gives the three
 generations one Dirac mass or one heavy mass.
+
+## Second attempt (`nu_derive1/ATTEMPT_2.md`): outcome N, unchanged
+
+- **No read in the record moves.** Every read and drive acts on each momentum mode separately, so it
+  is unchanged by a shift of the lattice and has no position (checked: commutator `3.7e-14`; a planted
+  one-site read gives `0.518`). A read attached to a light-speed packet would be a new object.
+- **The record supports neither one Dirac mass nor one heavy mass.** It fixes a Dirac mass for one
+  state only. With SO(10)'s single 10 the neutrino's Dirac coupling equals the up quarks', a factor
+  `1.8` below the join's, and one heavy mass with those couplings gives `m2/m3 = 5.7e-6` against the
+  measured `0.178` (`conformance/unify/MASSES1_RESULTS.md`). The walk's exact symmetry group has 64
+  elements and no element of order three (GENERATIONS1), so nothing in it relates three generations.
+- **Where the neutrino masses wait, then:** on why there are three families (campaign 36). The beat's
+  three are colour; the three generations are not yet the walk's.

@@ -37,6 +37,12 @@ Floor 4 is the first number a physicist can argue with. Floors 5 to 7 are where 
 measured world. A floor is stated as a result; what is still being run is a campaign, named with
 what it will read (`CAMPAIGNS.md`).
 
+Two questions are open, and neither has yet been tried on the walk. The first is the neutrino
+masses: the gaps between the three masses are taken from measurement, and from them the walk gives
+the lightest mass and the sum (floor 6); where the gaps themselves come from has not been attempted.
+The second is the first heat: whether the heavy states can be made from a late start, below the
+temperature a bath can reach (campaigns 74 and 80). Both are runs owed, not runs that failed.
+
 ## The ground: what stands whether or not the walk does
 
 - **A thing is what closes.** Closure as the definition of a thing is proved. A water molecule

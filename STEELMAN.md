@@ -427,8 +427,12 @@ stability behind the wall, and part credit for dark energy and the lightest neut
 where it leaves open what the others put in: three families and the early universe. The score is
 indicative; a reviewer fixing the rows blind, and a Bayes factor over them, would make it a number
 others accept. The frame alone pays
-one setting (the electron's slowing of `0.0205`) and its own inputs (the cell width, tan beta near 49,
-`c`, `d`, the measured horizon); it shares unseen superpartners with the smooth GUT.
+one setting (the electron's slowing of `0.0205`); its other inputs are observed or counted, not
+inserted: the cell is the Planck length, built from measured `G`, `hbar` and `c`; tan beta near 49 is
+fixed by the measured top and bottom masses; `c` and `d` are standard conversion factors carried with
+their uncertainty; the particle count is counted. It carries one internal tension, the record's
+second estimate of the cell (`3.25` to `3.71` Planck lengths from the entanglement per cell, CELL1),
+which puts the horizon out of band, and it shares unseen superpartners with the smooth GUT.
 
 **Stated plainly:** with the confirmed overlap counted for all, the frame is favoured over a smooth
 universe on explanatory economy: it derives the speed of light, the alike directions, the thirds

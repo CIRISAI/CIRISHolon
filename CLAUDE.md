@@ -20,10 +20,12 @@ A beat has three frames. A thing read after one frame, or after two, holds a thi
 A frame is a travel and then a read. Run it as a read and then a travel and you get the mirror walk, exactly. Antimatter is matter's frame read backward.
 
 **5. There is more matter than antimatter.**
-The excess of one over the other is proportional to how fast the read changes, and exactly zero when it does not change. No change, no matter. A universe that is changing makes more of one than the other.
+The excess of one over the other is proportional to how fast the read changes, and exactly zero when it does not change. No change, no matter. A universe that is changing makes more of one than the other. The excess exists because time moves in frames: its size is set by the frame duration, and it would vanish if time were smooth. So the measured excess, if it was made this way, is a measurement of the frame. Where it starts matters: from an empty start below the reheating ceiling it comes out with the wrong sign, and with the heavy states filled at the start it comes out right. The start it needs is a bath at the Planck scale, which is the walk's own first frame.
+*The campaign:* what fills the heavy states at the first frame, and what the walk's earliest epoch leaves in the sky (campaign 117).
 
 **6. Matter comes in one fixed set of particles, repeated.**
 A thing carries a word of five bits: three say which of the beat's steps come before its read, two say which beat. One parity allows sixteen words. Sixteen is one generation of matter. Of 132 candidate sets searched, 4 are consistent, and they are this sixteen, its larger cousin of 27, and their mirrors.
+*The campaign, and the keystone:* why there are three families (campaign 36). The beat's three are colour; the walk does not yet give three generations. When it does, it fixes how the three generations' couplings relate, and that decides the neutrino masses and which heavy state makes the matter.
 
 **7. Things last.**
 A thing is a pattern that closes: it comes back to itself. On the walk a pattern can return only after 1, 2, 3, 4, 6, 8, 16 or 32 frames. A pattern that is not the walk's own costs 7.873 % of itself per beat to hold, and fades when the upkeep stops. A water molecule passed a closure test that was staked before the instrument existed.
@@ -50,7 +52,7 @@ The same beat can be cut into smaller steps, and a cut can be read from any of i
 
 - Say steps 1 to 10 as results. They are measured. Give the number.
 - The geometry of the walk forces the behaviour observed. That is the public wording: "forced by the geometry". ("Locked down" is working shorthand between the research lead and the session; it does not go on a page.) Never write "narrowed", "nearly" or "not yet closed" for the speed of light.
-- Three kinds of statement, kept apart on every page. *Forced by the geometry:* what the walk and the beat give by themselves (the speed of light, the thirds, antimatter, the sixteen, charge between reads, the returns). *Results of the unified theory and the wall across the fifth direction:* where matter was made, the proton, the partner particles, the horizon. *Open questions:* the neutrino masses and the temperatures (the first heat). Everything else still being worked is a run in progress, named as a run.
+- Three kinds of statement, kept apart on every page. *Forced by the geometry:* what the walk and the beat give by themselves (the speed of light, the thirds, antimatter, the sixteen, charge between reads, the returns). *Results of the unified theory and the wall across the fifth direction:* where matter was made, the proton, the partner particles, the horizon. *Open questions:* the neutrino masses, which wait on why there are three families, and the temperatures (the first heat), which wait on the walk's first frame. They turn out to be one question, the spectrum of the heavy states. Everything else still being worked is a run in progress, named as a run.
 - A public page starts with the walk, in simple English: cells, frames, one cell per frame, three frames to a beat. Then what is derived from it.
 - A campaign is stated as a run owed, with what it will read. It does not weaken the step it follows.
 - Build every explanation in this order, from what can be observed up. Do not open with the wall, the extra direction or the weave; they are where the line arrives.

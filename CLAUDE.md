@@ -125,7 +125,7 @@ node ../docs/ladder/end_smoke.mjs
 
 plus the builds, tests and gates of every crate touched. Declarations quote root documents verbatim, so run `holonc` after any root-document edit. Files pinned by a declaration (for example `holon-baryo/src/walk.rs`) stay byte-identical unless the declaration is updated with them.
 
-Merge on local checks; do not wait on CI. Batch work into one pull request, push once, and cancel superseded runs. Push only on the research lead's word.
+CI is light by default: a push or a pull request runs the gates that are not cargo calls, plus the cargo gates of the crates a pull request touches, and the Lean build only when `lean/` or `formal/` changed. The run of every gate is by hand (`gh workflow run verify -f full=true`); use it sparingly, the runners are shared. Merge on local checks; do not wait on CI. Batch work into one pull request, push once, and cancel superseded runs. Push only on the research lead's word.
 
 The CI gate forbids the string of a session scratch path in committed `*.py`, `*.sh`, `*.rs` under `conformance/`. Shell deletions with variables use the `"${VAR:?}"` form.
 

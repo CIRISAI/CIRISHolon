@@ -6,8 +6,8 @@ set -u; fail=0
 # the packages the change touches and every package that depends on them, or NONE. A cargo
 # call that names packages (-p, --manifest-path) none of which is in that set does not run,
 # and the gate it belongs to prints SKIP, never PASS or FAIL. A gate with one call that ran
-# reports normally. Unset (main, a local run, a change to the workspace or this script),
-# every gate runs. Main runs every gate after every merge.
+# reports normally. Unset (a local run, or the workflow dispatched by hand with `full`),
+# every gate runs. Since 2026-12-06 a push to main runs with NONE: the full run is by hand.
 _ci_flag=$(mktemp -d)
 cargo(){
   if [ -n "${CI_AFFECTED:-}" ]; then
@@ -619,9 +619,11 @@ cargo test -q -p holon-draw-ladder 2>/dev/null >/dev/null \
 # ladder agrees with it in the name, unit, status and cuts of every rung and draws no rung that
 # is not declared, with the same marks, band, label and joins; every refusal of the vocabulary is
 # expected by a known-answer vector; and standard/HOLONS.md is what the registry generates. A
-# failure prints the compiler's reasons.
+# failure prints the compiler's reasons. An empty rung list (the ladder crate not built on this
+# run) is not compared: comparing the registry with no rungs printed every rung as missing.
 rungs_tsv=$(mktemp)
 cargo run -q -p holon-draw-ladder --example rungs_dump 2>/dev/null > "$rungs_tsv" \
+  && [ -s "$rungs_tsv" ] \
   && { python3 ../standard/tools/holonc.py --ladder "$rungs_tsv" --vectors --check > "$rungs_tsv.out" 2>&1 || { cat "$rungs_tsv.out"; false; }; } \
   && ok "holon declarations: the registry compiles, agrees with the engine's ladder, every refusal has a vector, HOLONS.md is fresh" \
   || no "holon declarations: the registry compiles, agrees with the engine's ladder, every refusal has a vector, HOLONS.md is fresh"

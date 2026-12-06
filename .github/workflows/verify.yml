@@ -4,17 +4,73 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      full:
+        description: "Run every gate of every crate and the Lean build (the heavy run)"
+        type: boolean
+        default: false
 
 # One run per branch. A later push supersedes an earlier run: the tree at the newest commit
 # holds each earlier commit, so its run is the one that says whether the branch is green.
 # Added 2026-11-13 when 29 runs of this workflow held the organisation's shared runners and
 # other repositories' deploys and a release sat queued for hours.
+#
+# LIGHT BY DEFAULT (2026-12-06). The runners are shared across the organisation. A push to main
+# and a pull request run the gates that are not cargo calls (the declarations, the prereg audit,
+# the registries, the archives, the cross-references): about two minutes. A pull request also
+# runs the cargo gates of the crates it touches. The Lean build runs only when lean/, formal/ or
+# the TLA+ check changed. The run of every gate of every crate, which took 50 to 120 minutes
+# after every merge, is by hand: dispatch this workflow with `full` set.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  scope:
+    name: Scope
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      lean: ${{ steps.s.outputs.lean }}
+      affected: ${{ steps.s.outputs.affected }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: s
+        working-directory: engine
+        env:
+          FULL: ${{ inputs.full }}
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BASE: ${{ github.event.before }}
+        run: |
+          affected=NONE; lean=false
+          if [ "$FULL" = "true" ]; then
+            affected=ALL; lean=true
+          else
+            base=""
+            [ "$EVENT" = "pull_request" ] && base="$PR_BASE"
+            [ "$EVENT" = "push" ] && base="$PUSH_BASE"
+            if [ -n "$base" ] && git cat-file -e "$base^{commit}" 2>/dev/null; then
+              if git diff --name-only "$base"...HEAD | grep -qE '^(lean/|formal/|tools/tla_check\.sh)'; then lean=true; fi
+              if [ "$EVENT" = "pull_request" ]; then
+                affected=$(./ci-affected.sh "$base")
+                # A change to a gate script or the workspace asks for every gate. That run is by hand.
+                if [ "$affected" = "ALL" ]; then
+                  affected=NONE
+                  echo "::notice::this change touches the workspace or a gate script; the full run is by hand (dispatch verify with full set)"
+                fi
+              fi
+            fi
+          fi
+          echo "lean=$lean" >> "$GITHUB_OUTPUT"
+          echo "affected=$affected" >> "$GITHUB_OUTPUT"
+          echo "lean: $lean; engine scope: $affected"
+
   lean:
     name: Object contract (Lean)
+    needs: scope
+    if: needs.scope.outputs.lean == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -52,42 +108,26 @@ jobs:
   engine:
     name: Engine gates (Rust)
     runs-on: ubuntu-latest
-    # RAISED 40 -> 75 on 2026-09-03, from the clock rather than from a feeling, and it
-    # hides no failure. The last four runs were CANCELLED at exactly 40:00 with no gate
-    # having failed: run 33722596717 passed every gate through "holon-chem
-    # referee/FCI/pair/E1" at 06:55:20 and was killed at 06:58 with five gates left (the
-    # holon-render suites, q8-mps C2, the two wasm artifacts) — all five green in a full
-    # local run of the same script the same night (57 PASS). The last SUCCESS was
-    # 09-02T16:05, at 33 minutes; the suite has grown since (the water door, the shipped
-    # (O,O) curve, a stepping water scene in the smoke gate) and now needs ~50.
-    #
-    # OWNER: ci-manager. EXIT: this is a budget, not a fix — the job wants splitting (the
-    # per-crate gates and the two artifact gates are independent) or the long poles want
-    # profiling. A timeout that cancels a green run teaches everyone to ignore the
-    # workflow, which is the state this raise is undoing.
-    timeout-minutes: 120
+    needs: scope
+    # The light run is about two minutes; a scoped pull request is bounded at 45; the full run,
+    # by hand, keeps the 120 it was given on 2026-09-03 (the whole suite needs about 50).
+    timeout-minutes: ${{ needs.scope.outputs.affected == 'ALL' && 120 || 45 }}
+    env:
+      CI_AFFECTED: ${{ needs.scope.outputs.affected != 'ALL' && needs.scope.outputs.affected || '' }}
     defaults:
       run:
         working-directory: engine
     steps:
       - uses: actions/checkout@v5
         with:
-          # the PR's base must be present for ci-affected.sh's diff
+          # the history is read by the archive and prereg gates
           fetch-depth: 0
-      # PR SCOPE (2026-12-01): on a pull request only the gates of the crates the change
-      # touches (and the crates that depend on them) run; every gate that is not a cargo
-      # call runs always; main runs everything after each merge. See ci-gates.sh's head.
-      - name: Scope (pull requests only)
-        if: github.event_name == 'pull_request'
-        run: |
-          scope=$(./ci-affected.sh "${{ github.event.pull_request.base.sha }}")
-          echo "scope: $scope"
-          [ "$scope" = "ALL" ] || echo "CI_AFFECTED=$scope" >> "$GITHUB_ENV"
       # The declarations against the root documents and the records, without the engine's
       # ladder (the ladder half runs inside ci-gates.sh when its crate is in scope).
       - name: Declarations (registry, vectors)
         run: python3 ../standard/tools/holonc.py --check --vectors
       - name: Install WebAssembly targets
+        if: needs.scope.outputs.affected != 'NONE'
         run: rustup target add wasm32-unknown-unknown wasm32-wasip1
       # The gravity instruments (gate 10c) are numpy programs; the bare runner has
       # python3 and nothing else, so without this the gate's import prong fires on

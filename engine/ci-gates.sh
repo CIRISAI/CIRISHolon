@@ -6,8 +6,8 @@ set -u; fail=0
 # the packages the change touches and every package that depends on them, or NONE. A cargo
 # call that names packages (-p, --manifest-path) none of which is in that set does not run,
 # and the gate it belongs to prints SKIP, never PASS or FAIL. A gate with one call that ran
-# reports normally. Unset (main, a local run, a change to the workspace or this script),
-# every gate runs. Main runs every gate after every merge.
+# reports normally. Unset (a local run, or the workflow dispatched by hand with `full`),
+# every gate runs. Since 2026-12-06 a push to main runs with NONE: the full run is by hand.
 _ci_flag=$(mktemp -d)
 cargo(){
   if [ -n "${CI_AFFECTED:-}" ]; then

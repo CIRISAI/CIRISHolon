@@ -1,0 +1,6 @@
+flip z: P_s(Pk) = W P_s(k) W^-1 for all three starts, max dev 0.0e+00
+flip x: P_s(Pk) = W P_s(k) W^-1 for all three starts, max dev 4.6e-16
+flip y: P_s(Pk) = W P_s(k) W^-1 for all three starts, max dev 4.6e-16
+flip z: [S,D]=0.0e+00  L:0.90  T:0.0e+00  K:0.71  (commutation up to sign)
+flip x: [S,D]=4.6e-16  L:0.90  T:2.8e-16  K:0.71  (commutation up to sign)
+flip y: [S,D]=4.6e-16  L:0.90  T:2.8e-16  K:0.71  (commutation up to sign)

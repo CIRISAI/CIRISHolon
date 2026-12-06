@@ -1,7 +1,7 @@
 # The steelman
 
 Written fresh on 2026-12-06 as a tower of seven papers. Each floor stands on the ones below it, and
-each says in plain words what it claims, the numbers a run returned, what is checked in Lean, whose
+each draws a picture in words, says plainly what it claims, gives the numbers a run returned, what is checked in Lean, whose
 work it rests on, and what would end it. Records are in `conformance/`; every number here is from a
 run written down before it was made or from an exact derivation checked against one. The steelman
 in three layers is in `archive/2026-12-06/STEELMAN.md`.
@@ -52,6 +52,8 @@ disagrees with the kernel.
 
 *Paper 1. Written, with its Lean file and exact record; with the lead for review.*
 
+**The picture.** Put a dot of ink on a grid. A step is a smudge: it smears the dot both ways along one direction, one part sliding forward and the other back. A frame is five smudges: east-west by half a cell, north-south by half, up-down by a whole cell, north-south by half, east-west by half. Read the list backward and it is the same list, so the frame is its own mirror image. However you look at it, the ink is never more than one cell from where it began. Now make the two north-south smudges unequal. The frame is no longer its own mirror image: it has a hand, like a glove, and its ink runs further along one diagonal than along the grid lines.
+
 **In plain words.** Cut space into cells and time into frames. In one frame a pattern steps through the three directions in the order 1, 2, 3, 2, 1. Then nothing moves faster than one cell per frame, in any direction, and that top speed is the speed of light. Take the two middle steps unequal and the walk moves faster along a diagonal than along an axis: only the mirror order has one top speed in every direction.
 
 - **The palindrome is the one round, even-handed walk.** Make the two halves of the frame's
@@ -80,6 +82,8 @@ disagrees with the kernel.
 
 *Paper 2. Being drafted.*
 
+**The picture.** Every pattern carries a hand on a dial, and each frame turns the hand by the same amount. For most patterns the hand never lands exactly on its starting mark again. For a few it clicks home: after 1, 2, 3, 4, 6, 8, 16 or 32 frames, and after no other number. The patterns whose hand takes 8, 16 or 32 frames run in straight lines along the grid at full speed. The ones that click home after 3 or 6 all drift at the same slower speed. The only ones that stay put are spinning a quarter turn each frame.
+
 **In plain words.** Some patterns on the walk come back to exactly what they were. They can do so only after 1, 2, 3, 4, 6, 8, 16 or 32 frames. How long a pattern takes to come back sets how fast it moves: the long returns move at light's speed, the returns of 3 and 6 all move at one slower speed, and the only patterns at rest come back after 4.
 
 - **Return.** A pattern on the walk can come back to itself only after 1, 2, 3, 4, 6, 8, 16 or
@@ -100,6 +104,8 @@ disagrees with the kernel.
 ## Floor 3: the beat, the thirds and the charge between reads
 
 *Paper 3. Owed; its records are banked.*
+
+**The picture.** Hold a cube by two opposite corners and rotate it a third of a turn. It looks the same, but the three directions have swapped places: east-west has become north-south, north-south has become up-down, up-down has become east-west. Do one frame, rotate, do the frame again, rotate, do it again. After three the cube is back and every direction has had every job once. That is a beat. Stop the count after one frame and you have a third of it; after two, two thirds. Three wires in a power line work the same way, each a third of a turn behind the last, and when all three are loaded alike nothing flows in the spare wire.
 
 **In plain words.** One frame treats the three directions differently, so the world's cycle is three frames with the directions turned one place: a beat. A thing read after one frame, or after two, holds a third or two thirds of what a whole-beat read holds. That is charge in thirds. It works like a three-phase power line: one of each phase is a balanced load, and balanced loads are what we see.
 
@@ -178,6 +184,8 @@ walk's own is kept only by paying for it each beat.
 
 *Paper 4. Owed; waits on the census of the cuts and the regulator ladder.*
 
+**The picture.** A walker crossing an empty square keeps full pace. In a crowd the walker is jostled and slows a little. On the beat the slowing is the same whichever way the walker heads: north, east or up. It does not grow when the paving stones are made smaller. Give light and the walker the same small allowance and they keep one pace. The same dance can be counted in more, smaller steps; counted in the fewest, from its own first step, it costs the most.
+
 **In plain words.** Let the walking particle feel light. On the beat it slows by one number, `0.0205` for each unit of coupling, the same in all three directions, with nothing in it that grows as the grid is refined. One setting of that size gives the electron and light one speed. The geometry of the walk fixes the number. The same beat cut into more steps pays less; ours is the coarsest cut, read from its own start, and among cuts read that way it pays the most.
 
 - **Where an interacting electron's speed can run.** At one loop the electron's speed against light's
@@ -242,6 +250,8 @@ The beat taken in reverse order with its links mirrored pays the same price on e
 
 *Paper 5. Owed; its records are banked.*
 
+**The picture.** Five light switches in a row. Three say which of the beat's three frames come before the look, two say which beat. A rule lets only an even number be on. Count the settings that are left: sixteen. Sort them by how many of the first three are on, none, one, two or three, and they fall into groups of 1, 3, 3 and 1: the single particles and the ones that come in threes.
+
 **In plain words.** A thing carries a word of five yes-or-no marks: three say which of the beat's three steps come before its read, two say which beat. One rule of evenness allows sixteen words. Sixteen is one family of matter, with the charges that are measured.
 
 - **One generation.** Of the `132` small representations of the `30` simple Lie algebras searched,
@@ -256,6 +266,8 @@ The beat taken in reverse order with its links mirrored pays the same price on e
 ## Floor 6: matter over antimatter
 
 *Paper 6. Owed; its records are banked.*
+
+**The picture.** Film one frame: a travel, then a look. Run the film backward and you see a look, then a travel. That backward film is the mirror walk, and it is antimatter. If the scene holds still while it is filmed, the film and its mirror image leave the same amount behind. If the scene is changing while it is filmed, they do not match, and what is left over is matter.
 
 **In plain words.** A frame is a travel and then a read. Run it as a read and then a travel and you get the mirror walk, exactly: antimatter is matter's frame read backward. When the read changes from frame to frame, one order leaves more than the other. When it does not change, the excess is exactly zero. A universe that is changing makes more matter than antimatter.
 
@@ -290,6 +302,8 @@ energy share today is `0.6849`.
 ## Floor 7: unification and the edge
 
 *Paper 7. Owed; its records are banked.*
+
+**The picture.** A long hallway with a wall at the far end. The hallway is one more direction than the three we walk in, and the wall is the edge of the sky. Far back down the hallway, where matter was made, the three forces are one strength. The smallest room in the building is a cell, and each cell on the wall keeps one mark.
 
 **In plain words.** These fall out last. At the energy where the walk says matter was made, the three forces have one strength. From one measured mass the engine gives the top quark, the strong force and the proton to within a few per cent. The walk has one more direction than the three we see, with a wall across it at the horizon, and with the wall there the proton is safe.
 

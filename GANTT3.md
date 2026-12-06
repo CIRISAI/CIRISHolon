@@ -38,6 +38,7 @@ and 37 convergent findings (`STANCE.md`; `TIERS.md` §7).
 
 ## 2. Owed, in order
 
+0. What the matter excess runs from (campaign 117) and the heavy spectrum with the neutrino masses (campaign 118): FIRST-HEAT-1 read, its amendment 1 being read, the stake for 117 drafted, NU-GAPS-1 frozen.
 0. The census of the weave, stage 1 to the second resolution, and its read (campaign 113); the band price's ladder (LORENTZ-3C, arms N, K, V, F), the partners' loop on the beat and two loops (campaigns 44, 108, 87); the node read (campaign 100); then the two beat bits (campaign 90).
 1. The first declared-to-derived swaps: the couplings table, then the nucleus path (the hadron, the two-nucleon law, the shells), each staked before its run.
 2. S5 of the scaffold: the molecule and the fluid.

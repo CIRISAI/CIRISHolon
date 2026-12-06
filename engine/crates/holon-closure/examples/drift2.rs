@@ -5,8 +5,8 @@
 //!         drift2 table                        the mode-level tables B1 to B10 (reads, lines X Z-G CUT WH SUP)
 //!         drift2 fronts [--only NAME]         line FRONT: delta fronts of every candidate (and the slab arms)
 //!         drift2 sup                          line SUP: the zone sup of |v_a|
-//!         drift2 slab                         slab fronts and flux table (B11)
-//!         drift2 wall                         line WALL, W, R: the packets on the walls
+//!         drift2 slab                         slab fronts, flux table (B11), slab wall runs (lines S-FRONT, SM, WR)
+//!         drift2 wall                         lines W, R, RT, M, E: the packets on the walls of N and G (gate set line)
 //!         drift2 search                       line WALL: the wall-family search (reduced ring)
 //!         drift2 ramp                         lines COLLAPSE SHAPE SPEED HAND BENCH (sections 13 to 17)
 //!         drift2 bench                        the bench table (section 17)
@@ -286,8 +286,8 @@ fn main() {
         "table" | "fronts" | "sup" | "slab" | "wall" | "search" | "ramp" | "bench" | "echo" | "frozen" | "entry" | "sym" => {
             let (s, no_gates) = match cmd {
                 "table" | "sup" => ("modes", false),
-                "fronts" => ("line", false),
-                "slab" | "wall" | "search" => ("slab", false),
+                "fronts" | "wall" => ("line", false),
+                "slab" | "search" => ("slab", false),
                 "echo" | "frozen" | "entry" => ("amend", false),
                 "sym" => ("sym", false),
                 _ => ("ramp", false),

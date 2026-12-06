@@ -1253,6 +1253,19 @@ struct SetEval {
 }
 
 /// One input set's Q_max, its direct re-run (G7's 1 % rule), G6 on that cell, and the edge-column rule.
+/// Amendment 1 (`FIRST_HEAT1_AMEND1.md`): set by `read --amend1`.
+static AMEND1: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// Amendment 1's bound for one cell: the largest matter-sign value it could reach with every
+/// failed guard's measured error applied against it.
+fn amend1_cell(e: &SetEval) -> f64 {
+    let (dev, err) = match &e.direct {
+        Some((_, _, r)) => (if e.dev.is_finite() { e.dev.min(1.0) } else { 1.0 }, if r.err.is_finite() { r.err.min(1.0) } else { 1.0 }),
+        None => (1.0, 1.0),
+    };
+    e.qm.q.max(e.qm.e_lo).max(e.qm.e_hi).max(0.0) * (1.0 + dev + err)
+}
+
 fn eval_set(tab: &Table, inp: &Inp, cache: &mut DirectCache) -> SetEval {
     let qm = q_max(tab, inp, 0);
     let direct = cache.bath(qm.z0, qm.kappa);
@@ -1502,7 +1515,15 @@ fn read_k(tab: &Table, th: &Thermal, c: &Consts) {
                 None => report = format!("[{}] reaches 0.9977 but Q_max {:+.5} < 1: no root of Q = 1; {}", rep.inp.label, rep.qm.q, report),
             }
         }
-        let not_read = !fails.is_empty();
+        let mut not_read = !fails.is_empty();
+        if not_read && prov == "B3" && AMEND1.load(std::sync::atomic::Ordering::Relaxed) {
+            let u = ce.iter().chain(re.iter()).map(amend1_cell).fold(0.0f64, f64::max);
+            println!("  AMENDMENT 1: U = {:.4e} over {} cells (bar 0.9977): {}", u, ce.len() + re.len(), if u < REACH { "the row is read as B3; its failing cells are listed below" } else { "U reaches the bar; the row stays NOT READ" });
+            if u < REACH {
+                for f in fails.iter() { println!("      (guard that failed, bounded by U) {}", f); }
+                not_read = false;
+            }
+        }
         // AMBIGUOUS: "a gate cell under the row" is read literally as any cell computed for the row (every corner, every labelled
         // reading, Q_anti and the reported root); each failing cell is named.
         if not_read {
@@ -1800,6 +1821,9 @@ fn main() {
                     }
                 }
             }
+            "--amend1" => {
+                AMEND1.store(true, std::sync::atomic::Ordering::Relaxed);
+            }
             "--plant" => {
                 i += 1;
                 match args.get(i).and_then(|s| Plant::parse(s)) {
@@ -1822,7 +1846,7 @@ fn main() {
         Some("tables") => cmd_tables(&out, pos.get(1), &fp),
         Some("read") => cmd_read(&out, plant, &fp),
         _ => {
-            eprintln!("usage: first_heat (gates [--plant NAME] | plants | tables K | read [--plant g7-shift]) [--out DIR]");
+            eprintln!("usage: first_heat (gates [--plant NAME] | plants | tables K | read [--plant g7-shift] [--amend1]) [--out DIR]");
             2
         }
     };

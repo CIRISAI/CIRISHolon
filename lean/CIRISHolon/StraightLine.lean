@@ -434,7 +434,9 @@ carries each frame to the next and the beat to itself with its first frame moved
 to the end; a single frame is not carried to itself; on one frame the axes get
 different hops and on the beat each gets the same.
 The number, measured: an interacting particle on the beat slows by `0.02051` per
-unit of coupling, the same along the three directions to `6e-9` (record:
+unit of coupling, the same along the three directions to `6e-9`, a counterterm
+whose size the walk computes, converged over four resolutions, its closed form
+derived except the coefficient `32/9` (record:
 `conformance/unify/LORENTZ3C_ROUTE_R.md`). -/
 def Step2 : Prop :=
   beat.length = 15 ∧ (∀ r : Fin 3, (frame r).length = 5) ∧
@@ -466,7 +468,8 @@ def Phi (k : Axis → ℝ) : ℝ := cum k 15
 /-- The share of its own turn a wave has finished at place `p`. -/
 def share (k : Axis → ℝ) (p : ℕ) : ℝ := cum k p / Phi k
 
-/-- The same wave with the axes turned one place: the next colour. -/
+/-- The same wave with the axes turned one place: the next colour (colour is the
+    programme's reading of the three turned copies, not used by any proof). -/
 def sigma (k : Axis → ℝ) : Axis → ℝ
   | ⟨0, _⟩ => k 2
   | ⟨1, _⟩ => k 0
@@ -581,6 +584,12 @@ What is proved here: for every wave with a turn, the three colours read together
 hold exactly `0`, `1/3`, `2/3` and `1` of the whole beat at the start and after
 one, two and three frames; and the three single shares after one frame sum to
 one whole.
+Why thirds: they are forced by the count of three frames alike up to renaming the
+axes, for any per-step score that depends only on a step's size and its momentum
+component (paper 3, Thm 2 and the paragraph after it); with the score 1 each
+single wave already holds a third. The turn decides only how the third is shared
+among the three copies. Calling the copies colours is the programme's reading,
+which paper 3's Remark says the paper does not rely on.
 The number, measured: a read after one and after two of the beat's three frames
 holds `0.333334` and `0.666666` of a whole-beat read (record:
 `conformance/omega/BEAT_CYCLE1_RESULTS.md`; gate G-W of
@@ -755,8 +764,11 @@ walk with the reads one frame apart.
 The number, measured: with every read width set to the mean the net per decay is
 `0.0`, and with the widths reversed it changes sign, `-4.390388e-9` against
 `+3.602721e-5` (record: `conformance/omega/FRAME_DERIVE1_RESULTS.md`, A4 and
-A5). The size of the excess for a changing read is read by that campaign's
-successor. -/
+A5). The size of the excess for a changing read has been read since: the
+fixed-duration law (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`), its
+second-order remainder (`FRAMES_256_RESULTS.md` there), and the starting state
+(`conformance/omega/FIRST_HEAT1_RESULTS.md`, `FIRST_HEAT1_AMEND1_RESULTS.md`,
+`FIRST_HEAT2_RESULTS.md`); paper 6 collects them. -/
 def Step5 : Prop :=
   ∀ (V : Type) [AddCommGroup V] (S : Spin V) (Z : Type) (tr : (Site → V) → Z)
     (ψ0 : Site → V),
@@ -774,8 +786,14 @@ theorem step5_no_change_no_matter : Step5 := by
 
 /-! ## Step 6. Matter comes in one fixed set of particles, repeated. -/
 
-/-- A word of five bits: three say which of the beat's three frames come before
-    the read, two say which beat. `true` is the sign plus. -/
+/-- A word of five bits. The first three say which of the beat's three frames
+    come before the read: a start phase and a count, the start phase recorded
+    exactly when the count is 1 or 2 (paper 5; colour is the start phase). The
+    fourth is the beat bit. The fifth has no timing meaning: it is fixed by the
+    parity and carries the weak isospin with the fourth. `true` is the sign
+    plus. The record (`FRAME_SIXTEEN1_RESULTS.md`) counts `j = 3 - stepCount`,
+    so the record and this file call opposite bits "before the read"; the
+    charges agree. -/
 abbrev Word := Bool × Bool × Bool × Bool × Bool
 
 /-- A bit as a sign. -/
@@ -785,14 +803,18 @@ def sg (b : Bool) : ℤ := if b then 1 else -1
 abbrev Allowed (w : Word) : Prop :=
   sg w.1 * sg w.2.1 * sg w.2.2.1 * sg w.2.2.2.1 * sg w.2.2.2.2 = 1
 
-/-- How many of the three frames come before the read. -/
+/-- How many of the three frames come before the read (paper 5's `m`; the
+    record's `j` is `3 - stepCount`). -/
 def stepCount (w : Word) : ℕ := w.1.toNat + w.2.1.toNat + w.2.2.1.toNat
 
 /-- The sum of the three step signs. -/
 def stepSum (w : Word) : ℤ := sg w.1 + sg w.2.1 + sg w.2.2.1
 
 /-- Six times the electric charge: `Q = w1 + (s1 + s2 + s3)/3` with signs of a
-    half (`conformance/omega/FRAME_SIXTEEN1_RESULTS.md`, S2). -/
+    half (`conformance/omega/FRAME_SIXTEEN1_RESULTS.md`, S2). In bits this is
+    `b + m/3 - 1`, the read time minus one beat: Baez and Huerta's charge with
+    each colour bit complemented, the `-1` a centring (paper 5, Props. 2 and 5).
+    The record's S1 writes it `b - j/3` with `j = 3 - stepCount`. -/
 def charge6 (w : Word) : ℤ := 3 * sg w.2.2.2.1 + stepSum w
 
 /-- Four times the weak isospin: `T3 = (w1 - w2)/2`. -/
@@ -839,7 +861,7 @@ coloured words are exactly zero.
 The number, measured: the walk leaves excesses at `0, 1/3, 2/3, 1, 1, 4/3, 5/3,
 2` of the unit, each within `0.02 %` (record:
 `conformance/omega/FRAME_SIXTEEN1_RESULTS.md`); of 132 candidate sets searched, 4
-are consistent (record: `conformance/unify/GENERATIONS1_RESULTS.md`). -/
+are consistent (record: `conformance/unify/GROUP1_RESULTS.md`). -/
 def Step6 : Prop :=
   Fintype.card {w : Word // Allowed w} = 16 ∧
   (∀ (b : Bool) (j : Fin 4),

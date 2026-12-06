@@ -1101,7 +1101,7 @@ theorem vel_is_slope (x c : ℝ) (h : (Real.cos x * c) ^ 2 ≠ 1) :
     (Real.hasDerivAt_cos x).mul_const c
   have hcomp : HasDerivAt (Real.arccos ∘ fun t => Real.cos t * c)
       (-(1 / Real.sqrt (1 - (Real.cos x * c) ^ 2)) * (-Real.sin x * c)) x :=
-    HasDerivAt.comp (Real.hasDerivAt_arccos h1 h2) hc
+    HasDerivAt.comp x (Real.hasDerivAt_arccos h1 h2) hc
   have hv : vel x c = -(1 / Real.sqrt (1 - (Real.cos x * c) ^ 2)) * (-Real.sin x * c) := by
     unfold vel
     ring

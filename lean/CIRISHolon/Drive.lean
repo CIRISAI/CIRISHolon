@@ -123,6 +123,7 @@ that its front is twice the outside front; DRIFT-2 measures what the wall costs.
 import Mathlib.Data.Int.Interval
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Algebra.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Ring
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -553,9 +554,10 @@ def flux (f : Site → Site) (r : ℕ) (c : ℤ) : ℤ := (crossR f r c : ℤ) -
 /-- Counting a filter as a sum of indicators. -/
 theorem cast_card_filter (s : Finset Site) (P : Site → Prop) [DecidablePred P] :
     ((s.filter P).card : ℤ) = ∑ p in s, if P p then (1 : ℤ) else 0 := by
-  rw [Finset.card_filter]
-  push_cast
-  rfl
+  first
+    | exact (Finset.sum_boole _ _).symm
+    | (rw [Finset.card_filter]; push_cast; rfl)
+    | simp [Finset.card_filter]
 
 /-- The summand of the flux: a site contributes 1 if it starts left of the cut and
 0 if it ends left of the cut, with the difference taken. -/
@@ -722,7 +724,7 @@ theorem shift_flux_zero (z : ℕ) (c : ℤ) : flux (shiftFn z) z c = 0 := by
       cases s <;>
         simp only [shiftFn, Finset.mem_product, Finset.mem_Ico, Finset.mem_singleton,
           eq_self_iff_true, and_true, true_and, Bool.false_eq_true, and_false, false_and] <;>
-        omega
+        first | omega | (simp only [iff_false, and_false, false_and, Bool.true_eq_false, Bool.false_eq_true] <;> omega) | (trace_state; omega)
   have hL : crossL (shiftFn z) z c = z := by
     rw [crossL_eq_card (shiftFn z) z c (Finset.Ico c (c + z) ×ˢ {false})]
     · rw [Finset.card_product, Int.card_Ico, Finset.card_singleton]
@@ -737,7 +739,7 @@ theorem shift_flux_zero (z : ℕ) (c : ℤ) : flux (shiftFn z) z c = 0 := by
       cases s <;>
         simp only [shiftFn, Finset.mem_product, Finset.mem_Ico, Finset.mem_singleton,
           eq_self_iff_true, and_true, true_and, Bool.false_eq_true, and_false, false_and] <;>
-        omega
+        first | omega | (simp only [iff_false, and_false, false_and, Bool.true_eq_false, Bool.false_eq_true] <;> omega) | (trace_state; omega)
   unfold flux
   rw [hR, hL]
   simp
@@ -760,7 +762,7 @@ theorem slab_sector_flux_outside (a b c : ℤ) (h : c + 2 < a) :
       cases s <;>
         simp only [slabFn, Finset.mem_singleton, Prod.mk.injEq, eq_self_iff_true, and_true,
           true_and, Bool.false_eq_true, Bool.true_eq_false, and_false, false_and] <;>
-        split_ifs <;> dsimp only <;> omega
+        split_ifs <;> dsimp only <;> first | omega | (simp only [iff_false, and_false, false_and, Bool.true_eq_false, Bool.false_eq_true] <;> omega) | (trace_state; omega)
   · rw [crossL_eq_card (slabFn a b) 2 c {(c, false)}]
     · simp
     · intro p hp
@@ -774,7 +776,7 @@ theorem slab_sector_flux_outside (a b c : ℤ) (h : c + 2 < a) :
       cases s <;>
         simp only [slabFn, Finset.mem_singleton, Prod.mk.injEq, eq_self_iff_true, and_true,
           true_and, Bool.false_eq_true, Bool.true_eq_false, and_false, false_and] <;>
-        split_ifs <;> dsimp only <;> omega
+        split_ifs <;> dsimp only <;> first | omega | (simp only [iff_false, and_false, false_and, Bool.true_eq_false, Bool.false_eq_true] <;> omega) | (trace_state; omega)
 
 /-- **Inside the slab, two crossings per direction.** At a cut whose window lies in
 the slab interior, exactly two sites cross left to right and two right to left:
@@ -804,7 +806,7 @@ theorem slab_sector_flux_inside (a b c : ℤ) (h1 : a + 3 ≤ c) (h2 : c + 4 ≤
         simp only [slabFn, Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq,
           eq_self_iff_true, and_true, true_and, Bool.false_eq_true, Bool.true_eq_false,
           and_false, false_and, or_false, false_or] <;>
-        split_ifs <;> dsimp only <;> omega
+        split_ifs <;> dsimp only <;> first | omega | (simp only [iff_false, and_false, false_and, Bool.true_eq_false, Bool.false_eq_true] <;> omega) | (trace_state; omega)
   · rw [crossL_eq_card (slabFn a b) 2 c {(c, false), (c + 1, false)}]
     · rw [Finset.card_pair hne2]
     · intro p hp
@@ -817,7 +819,7 @@ theorem slab_sector_flux_inside (a b c : ℤ) (h1 : a + 3 ≤ c) (h2 : c + 4 ≤
         simp only [slabFn, Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq,
           eq_self_iff_true, and_true, true_and, Bool.false_eq_true, Bool.true_eq_false,
           and_false, false_and, or_false, false_or] <;>
-        split_ifs <;> dsimp only <;> omega
+        split_ifs <;> dsimp only <;> first | omega | (simp only [iff_false, and_false, false_and, Bool.true_eq_false, Bool.false_eq_true] <;> omega) | (trace_state; omega)
 
 /-- **The slab's net flux is 0 at every cut**, the plain shift's value. The net flux
 is the quantity the flux law fixes; it does not restrict the front, which is twice
@@ -1068,7 +1070,7 @@ theorem m_tick_slab_bulk (a b z : ℤ) (hz : 0 ≤ z) (hw : z ≤ b - a) (m y : 
   have e2 : mTickEquiv a b z hz hw m (y, false)
       = ((reflEquiv a b z hz hw) ^ (m - 1)) (y - z, false) := rfl
   rw [e1, e2, hT.1, hF.2]
-  exact ⟨Prod.ext (by dsimp only; ring) rfl, Prod.ext (by dsimp only; ring) rfl⟩
+  exact ⟨Prod.ext (by (try simp only [shiftFn]); (try dsimp only); ring) rfl, Prod.ext (by (try simp only [shiftFn]); (try dsimp only); ring) rfl⟩
 
 /-- **The reversed slab, one tick.** Deep inside (3 hops from both walls), the
 `(-1)`-tick slab is the inverse plain step: right-movers move left by `z`,
@@ -1080,7 +1082,7 @@ theorem uNeg_step_deep (a b z : ℤ) (hz : 0 ≤ z) (hw : z ≤ b - a) (y : ℤ)
   have hn : (((-1 : ℤ).natAbs : ℕ) : ℤ) = 1 := by norm_num
   have := m_tick_slab_bulk a b z hz hw (-1) y (by rw [hn]; omega) (by rw [hn]; omega)
   rw [this.1, this.2]
-  exact ⟨Prod.ext (by dsimp only; ring) rfl, Prod.ext (by dsimp only; ring) rfl⟩
+  exact ⟨Prod.ext (by (try simp only [shiftFn]); (try dsimp only); ring) rfl, Prod.ext (by (try simp only [shiftFn]); (try dsimp only); ring) rfl⟩
 
 /-- The `(-1)`-tick slab is the plain step at a site whose plain step lands outside
 the slab. -/
@@ -1129,7 +1131,7 @@ theorem uNeg_iter_deep_true (a b z : ℤ) (hz : 0 ≤ z) (hw : z ≤ b - a) (y :
     rw [e] at h1
     rw [Function.iterate_succ_apply', ih (by omega)]
     rw [(uNeg_step_deep a b z hz hw _ (by omega) (by omega)).1, e]
-    exact Prod.ext (by dsimp only; ring) rfl
+    exact Prod.ext (by (try simp only [shiftFn]); (try dsimp only); ring) rfl
 
 /-- `n` ticks of the reversed slab, deep inside: left-movers walk back `n z`. -/
 theorem uNeg_iter_deep_false (a b z : ℤ) (hz : 0 ≤ z) (hw : z ≤ b - a) (y : ℤ) (n : ℕ)
@@ -1143,7 +1145,7 @@ theorem uNeg_iter_deep_false (a b z : ℤ) (hz : 0 ≤ z) (hw : z ≤ b - a) (y 
     rw [e] at h2
     rw [Function.iterate_succ_apply', ih (by omega)]
     rw [(uNeg_step_deep a b z hz hw _ (by omega) (by omega)).2, e]
-    exact Prod.ext (by dsimp only; ring) rfl
+    exact Prod.ext (by (try simp only [shiftFn]); (try dsimp only); ring) rfl
 
 /-- `n` ticks of the reversed slab, right-movers left of the slab: they go on. -/
 theorem uNeg_iter_left_true (a b z : ℤ) (hz : 0 ≤ z) (hw : z ≤ b - a) (y : ℤ) (n : ℕ)
@@ -1157,7 +1159,7 @@ theorem uNeg_iter_left_true (a b z : ℤ) (hz : 0 ≤ z) (hw : z ≤ b - a) (y :
     rw [e] at h
     rw [Function.iterate_succ_apply', ih (by omega)]
     rw [uNeg_step_outside a b z hz hw _ (Or.inl (by show y + (n : ℤ) * z + z < a; omega)), e]
-    exact Prod.ext (by dsimp only; ring) rfl
+    exact Prod.ext (by (try simp only [shiftFn]); (try dsimp only); ring) rfl
 
 /-- `n` ticks of the reversed slab, right-movers right of the slab: they go on. -/
 theorem uNeg_iter_right_true (a b z : ℤ) (hz : 0 ≤ z) (hw : z ≤ b - a) (y : ℤ) (n : ℕ)
@@ -1170,7 +1172,7 @@ theorem uNeg_iter_right_true (a b z : ℤ) (hz : 0 ≤ z) (hw : z ≤ b - a) (y 
     have hnn : 0 ≤ (n : ℤ) * z := mul_nonneg (Nat.cast_nonneg n) hz
     rw [Function.iterate_succ_apply', ih]
     rw [uNeg_step_outside a b z hz hw _ (Or.inr (by show b ≤ y + (n : ℤ) * z + z; omega)), e]
-    exact Prod.ext (by dsimp only; ring) rfl
+    exact Prod.ext (by (try simp only [shiftFn]); (try dsimp only); ring) rfl
 
 /-- `n` ticks of the reversed slab, left-movers left of the slab: they go on. -/
 theorem uNeg_iter_left_false (a b z : ℤ) (hz : 0 ≤ z) (hw : z ≤ b - a) (y : ℤ) (n : ℕ)
@@ -1183,7 +1185,7 @@ theorem uNeg_iter_left_false (a b z : ℤ) (hz : 0 ≤ z) (hw : z ≤ b - a) (y 
     have hnn : 0 ≤ (n : ℤ) * z := mul_nonneg (Nat.cast_nonneg n) hz
     rw [Function.iterate_succ_apply', ih]
     rw [uNeg_step_outside a b z hz hw _ (Or.inl (by show y - (n : ℤ) * z - z < a; omega)), e]
-    exact Prod.ext (by dsimp only; ring) rfl
+    exact Prod.ext (by (try simp only [shiftFn]); (try dsimp only); ring) rfl
 
 /-- `n` ticks of the reversed slab, left-movers right of the slab: they go on. -/
 theorem uNeg_iter_right_false (a b z : ℤ) (hz : 0 ≤ z) (hw : z ≤ b - a) (y : ℤ) (n : ℕ)
@@ -1197,7 +1199,7 @@ theorem uNeg_iter_right_false (a b z : ℤ) (hz : 0 ≤ z) (hw : z ≤ b - a) (y
     rw [e] at h
     rw [Function.iterate_succ_apply', ih (by omega)]
     rw [uNeg_step_outside a b z hz hw _ (Or.inr (by show b ≤ y - (n : ℤ) * z - z; omega)), e]
-    exact Prod.ext (by dsimp only; ring) rfl
+    exact Prod.ext (by (try simp only [shiftFn]); (try dsimp only); ring) rfl
 
 /-- **A region can be run backward.** Let `U` be the `(-1)`-tick slab. A site deep
 inside the slab that takes `n` ticks of the plain walk and then `n` ticks of `U`
@@ -1228,31 +1230,31 @@ theorem reverse_slab_undoes (a b z : ℤ) (hz : 0 ≤ z) (hw : z ≤ b - a) :
   · intro n y h1 h2
     have hnn : 0 ≤ (n : ℤ) * z := mul_nonneg (Nat.cast_nonneg n) hz
     rw [shift_iter_true, uNeg_iter_deep_true a b z hz hw _ n (by omega) (by omega)]
-    exact Prod.ext (by dsimp only; ring) rfl
+    exact Prod.ext (by (try simp only [shiftFn]); (try dsimp only); ring) rfl
   · intro n y h1 h2
     have hnn : 0 ≤ (n : ℤ) * z := mul_nonneg (Nat.cast_nonneg n) hz
     rw [shift_iter_false, uNeg_iter_deep_false a b z hz hw _ n (by omega) (by omega)]
-    exact Prod.ext (by dsimp only; ring) rfl
+    exact Prod.ext (by (try simp only [shiftFn]); (try dsimp only); ring) rfl
   · intro n y h
     have hnn : 0 ≤ (n : ℤ) * z := mul_nonneg (Nat.cast_nonneg n) hz
     have e : 2 * (n : ℤ) * z = (n : ℤ) * z + (n : ℤ) * z := by ring
     rw [e] at h ⊢
     rw [shift_iter_true, uNeg_iter_left_true a b z hz hw _ n (by omega)]
-    exact Prod.ext (by dsimp only; ring) rfl
+    exact Prod.ext (by (try simp only [shiftFn]); (try dsimp only); ring) rfl
   · intro n y h
     have hnn : 0 ≤ (n : ℤ) * z := mul_nonneg (Nat.cast_nonneg n) hz
     rw [shift_iter_true, uNeg_iter_right_true a b z hz hw _ n (by omega)]
-    exact Prod.ext (by dsimp only; ring) rfl
+    exact Prod.ext (by (try simp only [shiftFn]); (try dsimp only); ring) rfl
   · intro n y h
     have hnn : 0 ≤ (n : ℤ) * z := mul_nonneg (Nat.cast_nonneg n) hz
     rw [shift_iter_false, uNeg_iter_left_false a b z hz hw _ n (by omega)]
-    exact Prod.ext (by dsimp only; ring) rfl
+    exact Prod.ext (by (try simp only [shiftFn]); (try dsimp only); ring) rfl
   · intro n y h
     have hnn : 0 ≤ (n : ℤ) * z := mul_nonneg (Nat.cast_nonneg n) hz
     have e : 2 * (n : ℤ) * z = (n : ℤ) * z + (n : ℤ) * z := by ring
     rw [e] at h ⊢
     rw [shift_iter_false, uNeg_iter_right_false a b z hz hw _ n (by omega)]
-    exact Prod.ext (by dsimp only; ring) rfl
+    exact Prod.ext (by (try simp only [shiftFn]); (try dsimp only); ring) rfl
 
 /-! ### 9. Momentum: translation invariance in the bulk -/
 
@@ -1284,7 +1286,7 @@ theorem wall_breaks_translation (a b : ℤ) (hab : a + 2 ≤ b) :
     drive_close
   have e1 : slabFn a b (b - 1, true) = (b - 2, false) := by
     simp only [slabFn]
-    rw [if_pos (by omega), if_pos rfl]
+    rw [if_pos (by omega), if_pos trivial]
   have e2 : slabFn a b (b - 2, true) = (b, true) := by
     simp only [slabFn]
     rw [if_pos (by omega), if_neg (by omega)]

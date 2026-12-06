@@ -272,7 +272,18 @@ about any sample of material.
   Records so far: at tan beta 48.9 the join gives `r = 1.6000` with the engine's tau Yukawa `0.5673` and `2.2898`
   with the first run's table.
 - **74. Whether the heavy states were ever in the bath.** Deliverable: the production of the heavy states computed
-  without assuming a thermal start.
+  without assuming a thermal start. Records so far: `conformance/omega/FIRST_HEAT1_RESULTS.md` (from an empty bath at
+  the reheating ceiling the excess reverses sign on fixed-duration frames); carried on by campaign 117.
+- **117. What the excess runs from.** The mechanism needs the heavy states in equilibrium at its start. Candidates, each
+  staked before it is run, the smallest decisive first: the lightest of a hierarchical heavy spectrum, which a bath at
+  the ceiling fills (with campaign 118); the walk's own first frames; the walk's epoch in place of inflation and its
+  gravitational waves (campaign 55, arm b); a non-thermal source (FIRST-HEAT-1, FH4); the frame spacing. Records so far:
+  `FIRST_HEAT1_STAKE.md`, `_RULINGS.md`, `_RESULTS.md`, `_AMEND1.md`; the stake for 117 is drafted.
+- **118. The heavy spectrum, and the neutrino masses with it.** The three light masses and the three heavy states are
+  one spectrum through the seesaw. Records so far: `conformance/omega/NU_GAPS1_STAKE.md` (frozen: the ratio of the
+  gaps `33.3610`, read against the first result at 0.5 % precision). Deliverable: the light masses derived from the
+  walk (the self-energy of a returning pattern under a read), and a selection rule for the fourth state the rule
+  assigns at `3.60` meV, each staked before it is run.
 
 ### Water, chemistry and the nucleus
 

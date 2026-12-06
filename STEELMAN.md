@@ -37,11 +37,30 @@ Floor 4 is the first number a physicist can argue with. Floors 5 to 7 are where 
 measured world. A floor is stated as a result; what is still being run is a campaign, named with
 what it will read (`CAMPAIGNS.md`).
 
-Two questions are open, and neither has yet been tried on the walk. The first is the neutrino
-masses: the gaps between the three masses are taken from measurement, and from them the walk gives
-the lightest mass and the sum (floor 6); where the gaps themselves come from has not been attempted.
-The second is the first heat: whether the heavy states can be made from a late start, below the
-temperature a bath can reach (campaigns 74 and 80). Both are runs owed, not runs that failed.
+Two questions are open, and both have now been taken up. They turn out to be one question: the
+spectrum of the heavy states. The heavy states make the matter (floor 6), and in the seesaw the same
+heavy states set the light neutrino masses.
+
+- **The first heat: what does the excess run from?** FIRST-HEAT-1 (`conformance/omega/FIRST_HEAT1_RESULTS.md`)
+  started the matter-making walk at the hottest bath that instant reheating after inflation allows,
+  `4.8e15` GeV, with no heavy states present. On the record's fixed-duration frames the excess
+  comes out with the opposite sign: a staked read, FH2, fired on both rows. The mechanism works when
+  the heavy states start in equilibrium, so the question is what puts them there. The candidates
+  are staked in campaign 117: the walk's own first frames; the walk's epoch in place of inflation,
+  whose own gravitational waves decide whether the `4.8e15` GeV ceiling applies at all (campaign 55);
+  a non-thermal source; the frame spacing; and the heavy spectrum below.
+- **The neutrino masses: a prediction is on the record.** NU-GAPS-1 (`conformance/omega/NU_GAPS1_STAKE.md`),
+  frozen before the measurement that decides it: the ratio of the two mass gaps is `33.3610`, with no
+  input; today it is measured at `33.32 +- 0.90`. The rule was found after the data, and its fits to
+  the data count as zero; the next result at 0.5 % precision tests it. As written it also assigns a
+  fourth light state at `3.60` meV, which is in tension with the cosmological sum and the count of
+  light species unless a selection rule removes it.
+- **The two are one.** With one Dirac mass for all three, `m_D = (m1 M1)^(1/2) = 205` GeV (inside the
+  record's band of `172` to `244` GeV), the seesaw turns light masses in the ratio `1 : 4 : 22.39` into
+  heavy masses in the ratio `1 : 1/4 : 1/22.39`: `1.88e16`, `4.70e15` and `8.40e14` GeV. The lightest
+  heavy state then sits at `0.17` of the reheating ceiling, where a bath fills it. Whether that state,
+  and not the heaviest, makes the excess is the first candidate of campaign 117. This was seen after
+  the data and earns nothing until it is staked and run.
 
 ## The ground: what stands whether or not the walk does
 
@@ -263,6 +282,14 @@ The beat taken in reverse order with its links mirrored pays the same price on e
 - **One generation.** Of the `132` small representations of the `30` simple Lie algebras searched,
   `4` are chiral and anomaly-free: SO(10)'s 16 and E6's 27 and their conjugates.
 
+- **What is chosen and what is checked** (paper 5, after its blind review). The five-bit code and its
+  charge formula are Baez and Huerta's; read on the beat, colour is which frame the beat starts on
+  for a thing, and the count is how many frames come before its read. With a third of charge per
+  frame, a unit of one beat and isospin on the beat bits chosen, the anomaly conditions are
+  equivalent to the charges summing to zero, which fixes the constant as minus the mean read time.
+  The other parity gives the conjugate generation, equally anomaly-free: the parity picks which set
+  is called left-handed.
+
 *Checked in Lean:* `StraightLine.lean`, step 6 (sixteen words, grouped 1, 3, 3, 1; the charge sums vanish).
 
 *Credit:* the five-bit code of a generation, Baez and Huerta (2009) and Wilczek and Zee (1982); SO(10), Georgi, and Fritzsch and Minkowski.
@@ -298,6 +325,19 @@ horizon lies inside that range. It puts the origin of matter at `1.08e16` to `1.
 three forces meet, the lightest neutrino at `1.63` to `2.81` meV, and the three masses at `60.6` to
 `62.1` meV. The record's energy is its heat: `E = T S` exactly for the final horizon, and the dark
 energy share today is `0.6849`.
+
+- **The premise.** The excess between the two orders is the first-order error of splitting one step
+  into two, and it vanishes if time is continuous. It is physical because the frames are: that is the
+  premise of the whole tower, stated here and not as a caveat.
+- **Where it starts matters.** Started at the reheating ceiling with no heavy states, the excess comes
+  out with the opposite sign on the fixed-duration frames the record uses (FIRST-HEAT-1, FH2: `-0.016`
+  and `-0.52` of the thermal start where the textbook efficiency gives `+0.18` and `+0.65`). The
+  excess depends on the heavy states being in equilibrium at the start, and does not forget its
+  start even at strong washout. On frames spaced geometrically an empty start can keep the measured
+  sign, so the spacing is part of the question. The model omits `Delta L = 2` washout, its largest
+  gap. CONVERGENT FINDING, credited: initial conditions that survive strong washout through a
+  direction the washout does not touch, Engelhard, Grossman, Nardi and Nir (hep-ph/0612187); sign
+  effects from an empty start, Nardi, Nir, Roulet and Racker (hep-ph/0601084).
 
 *Checked in Lean:* `StraightLine.lean`, steps 4 and 5 (the frame read backward is the mirror walk; no change, no excess).
 
@@ -379,8 +419,9 @@ energy share today is `0.6849`.
   range today and two, `64.2` and `65.4` meV, are above it.
 - **Dark energy that changes.** The frame has `w = -1`. An evolving `w` established in two
   independent combinations ends it.
-- **The first heat.** The heavy states must be made from a late start below the temperature a
-  bath can reach. If they cannot be, the mechanism does not run.
+- **What it runs from.** The excess needs the heavy states in equilibrium at its start. Campaign 117
+  stakes what puts them there. If none of its candidates does, and the walk's own epoch gives
+  gravitational waves the CMB excludes, the mechanism has no start.
 - **The reader.** The frame needs a tau Yukawa at unification of about `0.5673` or above, the value
   the engine's running gives at tan beta of about 49. A measured value that excludes it ends the
   closed loop.
@@ -397,7 +438,7 @@ newest record. A question that is still open is a campaign, named with what it m
 | 1 | The speed of light | On the beat, with light in its first band, the interacting electron's slowing is one number, `0.0205138`, alike in the three directions, with no regulator in it, and one setting cancels it. The partners add `0.0103790`, also alike (`LORENTZ3C_ROUTE_R.md`, `LORENTZ3D_PROGRESS.md`). On the single frame the slowing was `kappa = -3.063` and not alike. | The setting derived, not put in; one setting holding at two loops; the second instrument's ladder; which cut of the beat is ours (`0.0205` for five sub-steps, `0.0187` for six). |
 | 2 | Dark energy | `w = -1`. The record's organised portion is 4 to 12 orders too small to make the surveys' hint (`TIERS.md`, "Two portions"). | The number at which the frame counts as ruled out, written before the next survey release. |
 | 3 | The proton | In four dimensions the proton lives `6.6e26` years, `1.4e5` short of the bound, and no four-dimensional layout keeps the one symmetry that forbids the decay (0 of 1,726). A boundary at the horizon removes the triplet: 3,649 of 3,851 spectra solve and the proton is stable at tree level on the horizon wall (`TRIPLET_C1_RESULTS.md`). | The boundary route beyond tree level. |
-| 4 | The first heat | The origin of matter sits at `3.91` times the reheating bound for a cell of one Planck length and `1.34` times at the measured width of `3.53` (`CELL_WIDTH1_RESULTS.md`). | Heavy states made from a late start with no thermal start assumed (campaigns 74, 80). |
+| 4 | The first heat | The origin of matter sits at `3.91` times the reheating bound for a cell of one Planck length and `1.34` times at the measured width of `3.53` (`CELL_WIDTH1_RESULTS.md`). From an empty bath at that bound the excess reverses sign on the fixed-duration frames (`FIRST_HEAT1_RESULTS.md`). | What puts the heavy states in equilibrium at the start (campaign 117); the walk's own gravitational waves (campaign 55). |
 | 5 | The horizon's inputs | Closed. With the measured horizon out of the inputs the loop gives `1.8899`, `1.4512` and `0.6367` of the measured horizon at tan beta `48.9`, `50`, `55` (`FRAME_CHECKS1_RESULTS.md`). | See 9. |
 | 6 | The horizon as a test | With the tau coupling and the dilution each drawn within 15 %, the factor-of-two band holds in `0.5085` of 100,000 draws; the median is `1.975` (`JOIN_UNCERT1_RUN.txt`). | Measured widths for the two inputs in place of the 15 %. |
 | 7 | How matter was made | The model's arithmetic agrees with the standard Boltzmann treatment to a ratio of `0.83` to `0.90` (`BARYO_REPRO0_RESULTS.md`). | The full kinetic comparison (campaign 57). |

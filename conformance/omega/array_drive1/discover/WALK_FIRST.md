@@ -32,3 +32,22 @@ at tick 1, the largest `0.5`); 317,671 to 350,499 of 486,400 weights differ, the
 few hundredths, and the front times move by up to 90 ticks either way. The chip's order of delivery, let in raw,
 is not a perturbation of the walk; a mode that lets it in at a bounded size (for example, a read that may be at most
 one sub-tick stale) is what would measure it.
+
+## FREE repeated: the race without the drive, and what sets its size
+
+Twenty FREE runs of each arm (`walk/race_rep.txt`). Weights differing from the twin, mean and standard deviation:
+
+| arm | positions that tick twice | weights wrong | share |
+|---|---|---|---|
+| none | 0 | `317,714 +- 107` | 65.3 % |
+| walls only | 4 | `336,243 +- 25` | 69.1 % |
+| interior only | 4 | `336,229 +- 46` | 69.1 % |
+| far block | 8 | `345,533 +- 112` | 71.0 % |
+| the slab | 8 | `350,543 +- 79` | 72.1 % |
+
+The race is there with no drive at all: 65 % of the walk's weights are wrong in the arm with nothing ticking twice. It
+is the chip's unsynchronised memory, present in any parallel program that reads a neighbour without waiting. It is
+also nearly deterministic (a spread of about one part in three thousand): the SMs keep nearly fixed relative paces.
+Its size follows the number of positions doing extra work: the interior alone and the walls alone, four positions
+each, give the same `336.2` thousand; the far block and the slab, eight each, give `345.5` and `350.5` thousand (the
+slab's block sits mid-line, with more of the line after it to spoil). That is load imbalance, not the slab's physics.

@@ -1,6 +1,6 @@
 # DRIFT-2 amendment 2: the paper read, the sign of the strength, the colour of the reflection, bench targets 4 and 5
 
-DRAFT, not frozen. Reviewed once by a fresh reviewer (`drift_a2_review/DRIFT2_AMEND2_REVIEW.md`). Every finding of that review is applied here in one pass. The draft before the review is kept beside the review as `DRIFT2_AMEND2_DRAFT_prereview.md`. To be committed alone, before any code of its arms and before any read of DRIFT-2's run.
+FROZEN 2026-12-06 (committed alone at eb95c2a2). Reviewed once by a fresh reviewer (`drift_a2_review/DRIFT2_AMEND2_REVIEW.md`). Every finding of that review is applied here in one pass. The draft before the review is kept beside the review as `DRIFT2_AMEND2_DRAFT_prereview.md`. To be committed alone, before any code of its arms and before any read of DRIFT-2's run.
 
 **What of the running run has been seen.** DRIFT-2's run started under the frozen stake. The lead confirms (2026-12-06) that nothing of it has been seen, gate output included. This amendment acts before any read of the run.
 

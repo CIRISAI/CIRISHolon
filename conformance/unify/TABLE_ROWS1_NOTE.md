@@ -91,6 +91,31 @@ epoch. A measured ratio outside `5.333` once its error is `0.02` ends it.
 **The two premises it stands on,** each a run on the walk: that a closed set's cost is equal per word (the
 three-word set against the sixteen-word set), and that one sixteen is laid down for each baryon. Campaign 136.
 
+## 5b. With dark matter locked: what follows (`table_rows1/next.mjs`, output `next.txt`)
+
+1. **The matter of the universe is one measured number.** From `eta = 6.10e-10` alone, with `T0` as the clock:
+   `Omega_b h^2 = 0.02232`, `Omega_c h^2 = 0.11905`, `Omega_m h^2 = 0.14137`, matter and radiation equal at
+   `1 + z = 3379`. Measured: `0.02237(15)`, `0.1200(12)` (`0.11933(91)` with the galaxy surveys),
+   `0.1430(11)`, `3402(26)`. The standard model of cosmology measures the dark density as its own number;
+   here it is `16/3` of the baryons.
+2. **The expansion rate follows from the meeting scale.** The record's chain `rho_Lambda^(1/4) = v_u^2 / M`
+   with the matter above gives `h = 0.673`, `Omega_Lambda = 0.687` at `M = 1.353e16` GeV, and `h = 0.592`,
+   `Omega_Lambda = 0.597` at the engine's two-coupling scale `1.494e16` GeV. `rho_Lambda` goes as `M^-4`, so
+   a tenth in the scale is four tenths in the density: the chain fixes the expansion rate to about a tenth,
+   and the same relation was used in section 1 the other way round. It can be spent once: either the
+   expansion rate is derived from two couplings, or one coupling is derived from the expansion rate.
+3. **The count of measured numbers for the background universe:** the standard model of cosmology has four
+   (baryon density, dark density, expansion rate, dark energy). The frame has one, `eta`, and the join reads
+   `eta` back as the horizon to within its band (`FRAME_CHECKS1_RESULTS.md`: `0.64` to `1.89`).
+4. **Noticed, not derived:** today's shares sit on nineteenths, `Omega_Lambda = 13/19 = 0.6842` against
+   `0.6847(73)` and `Omega_m = 6/19 = 0.3158` against `0.3153(73)`. The shares change with time, so the
+   geometry cannot force them unless it also says what marks now. It is written here as a question for the
+   clock, the one reading `DERIVE_N_NOTE.md` says is still taken from measurement.
+5. **A share for the excess.** If a `B - L` excess is spread over the sixteen in proportion to charge, the
+   baryons' part is `sum B^2 / sum (B - L)^2 = (4/3) / (16/3) = 1/4`, where the standard counts are `28/79`
+   and `8/23`. Whether the walk's read spreads it this way is a run; the first-heat instrument uses the
+   standard count.
+
 ## 6. Not reached by hand
 
 The size of the matter excess (it waits on the first frame, campaign 117), the quark mixing (campaign 135),

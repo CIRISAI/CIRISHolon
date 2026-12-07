@@ -1,0 +1,526 @@
+# Campaigns
+
+Every campaign names its referee and what would end it before it runs.
+Stakes are committed alone before code.
+The earlier text, with every result and status note, is in `archive/2026-12-02/CAMPAIGNS.md`; the list
+through campaign 118 as it stood is in `archive/2026-12-07/CAMPAIGNS.md`.
+
+## Open
+
+The sources are opened in
+`conformance/sources/SOURCES1.md` and `SOURCES2.md`.
+
+### The kernel and the engine
+
+- **5. The streaming LRAT checker (Lean 4).** A verified constant-memory checker, named as the plan of record by
+  arXiv:2607.26413 and as the next engineering target by arXiv:2605.16523. Deliverable: the checker, smallest first
+  piece the two order-23 obligations. Records so far: none; no LRAT file exists under `lean/`.
+- **6. The omega-curve as a laboratory observable.** Does a unitary matter-geometry coupling give a visibility curve
+  (with revival) that separates from collapse and Floquet curves? Deliverable: a prereg staking the three shape
+  families as exact templates. Ends it: a shape family shown degenerate at realizable sensitivity. Records so far:
+  omega = 0, 1, 0, 1 two-route verified on two triangulations (`conformance/gravity/BRIDGE2_RESULTS.md`,
+  `BRIDGE3_RESULTS.md`, `BRIDGE7_RESULTS.md`); the three shape families and template curves are not yet staked.
+- **7. The exact gauge-dynamics harness as an instrument.** Two niches: exact anyon/TQC verification and the closure
+  defect as a portable method. Deliverable: the closure defect on stabilizer dynamics, and a TQC hardware claim
+  refereed. Records so far: `conformance/crystal/FERMION0_RESULTS.md` (toric code, 12 x 12 torus, 6,061 of 6,061
+  circuits against stim); `conformance/crystal/SCHWINGER4_RESULTS.md` (defect ratio 0.9945 and 1.0062 against band
+  0.8 to 1.2); `conformance/mesh/LG_RESULTS.md`; CLOSURE-3 and CLOSURE-4 in `conformance/gravity/`.
+- **26. The exact programme's remaining theorems.** Theorem 2's general mechanization; T1's general converse; the
+  continuum limit of the deficit ladder; 3+1 constraints; the dynamics from closure; the informed-rent object.
+  Deliverable: the Lean statement of each, with the plant that must fail without it.
+- **29. The weak-coupling vacuum at `x = 16` past `N = 12`.** Deliverable: a compressed Pauli matrix-product state or
+  perfect Pauli sampling, built and gated.
+- **30. What supplies the consumer when none is declared.** Deliverable: quantum Darwinism's redundancy of conserved
+  charges and order parameters measured on a carrier against the removability gate, stake committed first.
+- **31. The reasoning-trace dictionary and the organised share by tier.** Deliverable: the dictionary's transfer to
+  the named target, and the organised share measured at each tier (`OBJECT.md`, "Two portions").
+- **32. The selection rule blind on an unread carrier.** Does the rule in compression form pick the right summaries on
+  a carrier it has not read? Deliverable: a frozen stake on an unread carrier, and a sweep over several consumers on
+  the reasoning traces.
+- **33. A generated scene certified end to end.** Deliverable: the generator run on a held-out scene with its bars
+  frozen first, tables certifying end to end.
+- **103. Packets that jump, and what traps a wave.** Deliverable: the families with one shared group velocity, staked
+  on the frame and on beat P; a kernel gate that a sheet carried as a word and a counter equals the stepped sheet
+  bit for bit; and the first trap (a flip between handednesses at a fixed rate, or a wall) with its period staked
+  first. Records so far: `conformance/omega/MASS_PERIOD1_RESULTS.md`.
+- **107. The five-bit word in the kernel.** The kernel's read tier carries the three step bits; the two beat bits
+  and the parity are stated by the frame and not yet carried. Deliverable: the read tier's contract extended so a
+  word is five bits (the read's place runs over two beats; the second beat bit and one parity pick sixteen words),
+  staked with the sixteen charges, weak isospins and hypercharges as its gates and every anomaly sum zero, the
+  three-bit tier's pins unchanged with the new bits off; then the referee, the pins, the gate and the plants.
+  Ends it: a kernel run in which the sixteen words do not carry one generation's charges. Records so far:
+  `conformance/omega/FRAME_SIXTEEN1_RESULTS.md` (the one-direction walk); the three-bit tier is campaign 101.
+- **108. The vacuum of a three-frame beat.** LORENTZ-3 ran the one-loop electron on the cycled beat with the photon
+  on the frame clock. Its integral layer is certified (three equal frames return the single frame's electron, the
+  gap halving with the regulator), and on the cycled beat the run gives no reading: the electron at rest trades one
+  whole beat of quasi-energy with a photon at momenta of order one per cell, the channel the stake named, and the
+  self-energy at rest does not fall to zero on the shell (`0.878` to `1.695` where the single frame's falls from
+  `0.029` to `0.004`). The three frames have one spectrum and different eigenvectors, so no state is every frame's
+  lower band. Deliverable: the pairing of electron vacuum and photon clock on the cycled beat for which the
+  channel's weight cancels as it does on equal frames, staked first with the equal-frames certificate as its gate;
+  then the electron's speed read on it. Ends it: a proof that no such pairing exists on a beat whose frames do not
+  commute. Records so far: `conformance/unify/LORENTZ3_AMEND3.md`; `conformance/unify/LORENTZ3C_ROUTE_R.md` (the
+  pairing: the photon on the beat's own band, read every frame, kept to its first band; the electron's speed read
+  on it by the regulator-free route, `X_F = 0.02051`; the 36 nodes in closed form and the six points that carried
+  the running, `lorentz3c_runs/geometry/`). Owed: the staked ladder, arms N, K, V and F.
+
+- **115. The Lean spine for the walk.** `Drive.lean`, `StraightLine.lean` and `OffsetWalk.lean` (the palindromic
+  walk's speed bound and its equality set) each check with zero errors and no `sorry`, on branch
+  `wip/lean-drive-spine`. Deliverable: the three files on main, imported by `lean/CIRISHolon.lean`, each checked one
+  file at a time. Records so far: the branch at `57592a94`.
+
+### The frame, the beat and the word
+
+- **10. The order-difference formula as a general instrument.** Is D = (Y_RE - Y_ER)/Y_sym = delta * d ln Y_sym /
+  d ln kappa a property of any two-step frame? Deliverable: the formula tested on a carrier outside leptogenesis
+  (`engine/crates/holon-render/src/km_world.rs`, `RESPONSE1_RESULTS.md`, `conformance/bigqvm/MESH_CLIFFORD_RESULTS.md`),
+  prediction written before the two orders run; plants delta = 0 gives exactly zero, sign of delta reversed reverses
+  D. Ends it: a cell on a carrier with nonzero commutator where the plants hold and the formula is off by more than
+  the staked tolerance. Records so far: the leptogenesis ladder gives 12 of 12 cells and zero at delta = 0
+  (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`).
+- **21. Which sector takes which order.** Deliverable: a prediction whose sign differs between the two assignments
+  (matter ER and antimatter RE, or the reverse), staked before it is read.
+- **57. The asymmetry in kinetic-equation terms.** Deliverable: what `A_phys` is (decay asymmetry, lepton number
+  after washout, baryon number), the conversion `d` with its sphaleron factor opened in a source for the content used
+  (`8/23` is from memory in the stake), and the two-sector run set beside the standard Boltzmann treatment at one
+  benchmark point.
+- **67. The step-order law's scope.** Deliverable: the class of systems for which the identity is a theorem, proved
+  or bounded, and the counterexample (a Hadamard step with dephasing) run. Records so far: the identity holds for
+  any stepped chain with a commuting family of reads whose start is unchanged by a read and whose result is unchanged
+  by a final read; the proof is to be written out, with one chain outside the class run beside one inside it.
+- **75. What a read is, in the engine and in the frame.** Deliverable: one definition both use, with the place where
+  a record becomes irreversible stated, or the two named as different objects. Records so far: in the engine a read
+  multiplies the flavour coherence by `exp(-kappa h)` and leaves the trace, about `2e-6` per frame at the staked
+  point; the definition is to be stated in FRAME.md beside "at a read a particle".
+- **80. The heavy states from a late start.** Deliverable: the walk started at a bath temperature of `4.8e15` GeV with
+  no heavy states present, and the excess it leaves (with campaign 74). The excess is fixed near one-eighth of the
+  heavy mass.
+- **81. The read schedule as a word of bits.** Question: the excess between two sectors is one constant times the
+  difference of their mean read offsets. Deliverable: the same words on a second carrier (a qubit register with a
+  ramped weak measurement), and a reason from the frame for any sector's offset. Records so far:
+  `conformance/omega/FRAME_WORDS1_RESULTS.md` (`10|01` 1, `10|11` 1/2, `0001` against `1000` 2.99806, `1001`
+  1.49902; a sector not read at all leaves `888` times the `10|01` excess per decay at 128 frames).
+- **39. The walk's lead over the closed form past `K = 125`.** The order coefficient is run to `K = 400` and follows
+  the closed form within `0.0005`, a little above it (`conformance/baryo/overshoot1/ORDER_K261_RESULTS.md`).
+  Deliverable: the grid refined to 16,000 and 32,000 points at `K = 261` and `400`, to say whether the lead is the
+  form's next order or the grid's error.
+
+- **84. The partner window on one content, carried through.** Prediction 4 is restated as `833` to `2764` GeV: the
+  matter epoch and the running on the supersymmetric content throughout; the couplings alone give `728` to `5804` GeV
+  (`conformance/unify/ONE_CONTENT1_RESULTS.md`). Deliverable: MASSES-1, SPECTRUM-1 and TRIPLET-1 rerun on the new
+  window (`T_WINDOW` in `holon-unify`), each staked first, and `TIERS.md`, `GANTT3.md` and the scientists page matched.
+
+- **72b. The Higgs value at the moved washout.** The joining relation at the fixed matching point holds for a Dirac
+  mass of `172.4` to `243.8` GeV (`conformance/omega/JOIN_INPUTS1_RESULTS.md`). Deliverable: the two-sector walk
+  re-solved with `m*` at `v = 246` GeV, to say whether that value is excluded.
+
+- **86. The excess with no absorptive part.** ABSORB-1 is run: the excess is zero with the read off, zero with the read
+  constant whatever the travel does, and `99.5 %` of its standing value with the read changing and the travel still
+  (`conformance/omega/ABSORB1_RESULTS.md`). Deliverable: the theorem of Nanopoulos and Weinberg opened at its source
+  and set beside the result; the same three arms in the two-sector walk.
+- **90. The sixteen from one read bit and three axis steps.** Candidate rule `Q = b - k/3` with `C(3,k) = 1, 3, 3, 1`
+  ways gives the sixteen states of one generation with their charges. Deliverable: the second weak bit and the parity
+  that fixes it; hypercharge and weak isospin from the same word; the walk run with `b` and `k` together; whether the
+  three ways are the kernel walk's three axes. Credits opened in `conformance/sources/SOURCES2.md` (Baez and Huerta's
+  five-bit code, Wilczek and Zee, Harari, Bilson-Thompson: convergent). Records so far: `conformance/omega/FRAME_SIXTEEN1_RESULTS.md` (eight read moments leave
+  `0, 1/3, 2/3, 1, 1, 4/3, 5/3, 2`; five signs with even parity give one generation's weak isospin and hypercharge
+  with every anomaly sum zero; double-beta mass `0.0618` to `5.3066` meV).
+- **94. The sector offset from one rule; the record's energy as an identity.** Deliverable: the adjoint statement in
+  the kernel walk. Padmanabhan's identity is opened in `conformance/sources/SOURCES2.md` (`E = 2 T S` on the Komar
+  energy). Records so far:
+  `conformance/omega/FRAME_DERIVE1_RESULTS.md` (`E = T S` exactly for the final horizon; dark-energy share today
+  `(R/l)^2 = 0.6849`).
+- **106. The cycled walk's coarse law.** S1P's gate Q5: at frame 12 the fine second moments are `1.10` to `1.16` times
+  `4 VP t^2` (`engine/kernel/S1P_RESULTS.md`). Deliverable: the term that does not grow like `t^2` (the interband part
+  of the second moment from a point start), derived per axis and per place in the beat, written as a second generated
+  constant, with Q5's band met; then the exact integer arm on the cycled beat.
+- **100b. The turning law from the walk.** NODES-READ-1 (`conformance/omega/NODES_READ1_RESULTS.md`): the read
+  model's flavour turn `delta G(k)` vanishes at one momentum of the zone, the origin, the node of beat P with speeds
+  `(1,1,1)`; at the other 35 nodes flavour coherence decays at `1.25 h` per beat (half-life `142` beats). It holds
+  for `g = 1 - cos` and any `g >= 0` with its only zero at `0 mod 2 pi`. Deliverable: `g` derived from the walk's own
+  travel and read, staked before the derivation is compared with `1 - cos`; and a run in which a turned mode's weight
+  in the excess is measured against an unturned one's. Wilson's term to be opened and credited.
+- **100. The three of colour in a local walk.** Deliverable: a staked search for a local beat with 8 nodes in orbits
+  `1 + 3 + 3 + 1` (body-diagonal steps; a Cayley step truncated to a fixed reach, node count priced), or a proof none
+  exists at a stated reach; and what in the walk makes one-of-each the only sets seen. Records so far:
+  `conformance/omega/COLOUR1_RESULTS.md` (colour as the turn of the beat: colour-blind to `1e-12` while the axes are
+  alike; a one-axis drive parts the colours by `0.0037`; one of each colour keeps its charge to `0.00003` against
+  `0.011` for three of one colour).
+- **104. The rent-cut on the walk.** Deliverable: the pump in the kernel's read tier with the rent as a ledger column,
+  and noise, so the response is measured from fluctuations as the bet asks. Records so far:
+  `conformance/omega/RENT_CUT1_RESULTS.md` (materials bet vendored at `conformance/materials/` from
+  `coherence-ratchet` commit `0c4edfb`; a pumped state holds at `0.113705`, pays `7.87 %` per beat, decays as the
+  held response predicted to `1.1e-12`, half in 41 beats, last rate `3.567e-3` per beat).
+- **105. A slow handle on the read's placement.** DIAL-1, DIAL-2 and DIAL-3 are run: a one-axis drive moves its
+  frame's share by `-2z` and the other two by `+z`; the constant drive's curve is converged at `T = 2048`, turns near
+  `0.025` and changes sign at `0.0503` (`conformance/omega/DIAL3_RESULTS.md`). Deliverable: the bound on unevenness
+  between axes that the neutrality of matter sets, source opened; the curve at another mode count and another `Phi`.
+- **123. The three premises behind "the frames are physical".** The excess of floor 6 rests on three statements, each
+  to be derived from the walk or staked with its own test: (a) time is stepped; (b) within a step the washout and the
+  read act as two maps in sequence, since one joint map has no order and leaves no excess; (c) leptons take one
+  order and antileptons the other, which carries all of the C and CP violation and makes the two sectors evolve
+  differently at equal masses and rates. Deliverable: (b) from the walk's own sub-steps; (c) from the mirror law with
+  the inverted read treated as it stands (the law's inverse frame anti-damps, the two-sector model damps both
+  forward); what (c) does to CPT, as a number set against the measured CPT bounds; and the frame's ladder (fixed in
+  proper time, where the comoving ladder gives exactly zero) argued from the walk alone. Credit: discrete time as
+  physics, T. D. Lee (1983). Raised by the blind report on paper 6.
+- **124. The 108 and the held curve.** Off the lattice the patterns a diagonal read holds between the words form a
+  curve (two conditions on three momenta), the charge passes through `1/3` along it, and every diagonal momentum
+  holds a third. The lattice picks 108 points of that curve, the same 108 at sizes 16, 24, 32, 48 and 64, and none
+  at 20, and none of the 108 has charge `1/3`. Deliverable: which points `2 pi n / L` lie on the curve, proved by
+  hand (the statement to prove: they lie on `(pi/4) Z^3`); the census at further sizes written before each is
+  counted; the charge along the whole curve. Raised by the blind report on paper 3.
+
+### Unification and the spectrum
+
+- **23. The reader's derivation.** The walk runs at a reader rate of 0.03 to 0.5 of the expansion rate, about a
+  thousand times the Standard Model's tau Yukawa (`2.5e-5`) at `1e16` GeV; what supplies it? Deliverable: the
+  lepton-flavour interaction at `1e16` GeV derived from a stated model and compared with the range, bar committed
+  first.
+- **34. The light quarks.** Deliverable: the family-by-family thresholds computed from SPECTRUM1's survivors, set
+  against the bottom `+0.14` to `+0.26`, strange `+0.49` and down `+0.26` that the masses want
+  (`MASSES1_RESULTS.md`), bar committed first.
+- **35. The neutrino from the seesaw at `M*`.** The unit-Yukawa seesaw at `M* = 1.35e16` GeV gives `0.667` meV; the
+  frame gives `2.24` meV. Deliverable: the Dirac Yukawa of the 16's neutrino at `M_U` from SO(10)'s relation to the
+  up quarks, staked before it is read.
+- **36. Why three families.** GENERATIONS1 gives `2^3` doublers and no triplet; the quark-mixing phase needs three.
+  Deliverable: the step order of a walk on a lattice whose symmetry group has an element of order 3, staked before
+  it is built.
+- **37. The meson masses on the links.** LINKS-1's mesons sit `2.3 %` (SU(2)) and `1.6 %` (SU(3)) from their
+  references at `x = 4`. Deliverable: the `L = 14` and `L = 10` size checks and the extrapolation past `x = 16` by a
+  compressed state (campaign 29).
+- **66. The spectrum against the collider searches.** SPECTRUM-1's `3 851` survivors put the partners at `522` to
+  `1724` GeV. Deliverable: the limits opened in their sources, each survivor's coloured and electroweak partners read
+  against them, and the count that remains. Records so far: `3440` of `3851` spectra pass the coloured cut; the
+  heavy-Higgs searches and the `1588` spectra with a stau lightest are next.
+- **73. The superpartner requirements, side by side.** Deliverable: one table of every requirement on the superpartner
+  spectrum from every record, adding the Higgs mass, the gravitino bound at the first heat, and the heavy-Higgs and
+  rare-B limits at tan beta 45 to 55, and whether one spectrum meets them all. Records so far: threshold `522` to
+  `1724` GeV (RUNNING-1); bottom threshold (MASSES-1); coloured cut (`3440` pass); neutral lightest partner (`2263`
+  of `3851`); boundary (`3649` solve). Not yet computed: Higgs mass, heavy-Higgs and rare-B limits, relic density,
+  gravitino bound.
+- **88. The Higgs mass.** Deliverable: the light Higgs mass for the surviving spectra at 0.5 to 1.7 TeV, against the
+  measured value.
+- **92. Likelihoods against the baselines.** Deliverable: for each numerical prediction the likelihood of the measured
+  value under the frame and under the Standard Model with the standard cosmology, with the parameter choices and the
+  configurations rejected along the way counted.
+
+### The speed of light
+
+- **44. LORENTZ2: the term that sets `kappa = 0`.** No member of the photon family on its stable interval gives the
+  electron and the photon one limiting speed at one loop; which term the frame's own rules allow does? Deliverable:
+  a counterterm the frame allows, or a coupling of the fermion's hop to the record, staked with its `kappa` before
+  the integral is read. Records so far: `conformance/unify/LORENTZ1_RESULTS.md` (`kappa_gamma = 0`; fermion slowed
+  `kappa_f = 3.063` per `e^2`, `kappa = -3.063`; Cayley walk `-4.690`; across `rho` in `[1, 2]`, `kappa` from `-2.80`
+  to `-9.61`); `conformance/unify/LORENTZ2_RESULTS.md`, `LORENTZ2_STAKE.md` (partners add to the slowing,
+  `kappa = -6.5584`); `conformance/unify/LORENTZ3C_ROUTE_R.md` (on the beat with light in its first band no term
+  makes `kappa` vanish and exactly one setting is needed: the band price `X_F = 0.02051`, `kappa = -0.810`, alike on
+  the three axes, fixed by the walk). Owed: the regulator ladder on the GPU instrument (`LORENTZ3C_STAKE.md`,
+  amendments 1 to 3), the partners' loop on the beat, two loops.
+- **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
+  priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
+  LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.
+- **87. The partners and the speed of light, against the published suppression.** Groot Nibbelink and Pospelov is
+  opened (`conformance/sources/SOURCES2.md`): exact supersymmetry forbids the dimension-four operator; the paper gives
+  no formula for the speed difference once supersymmetry is softly broken. Deliverable: the walk's partner
+  calculation repeated with a regulator that keeps the supersymmetry, and the coefficient it gives.
+
+- **113. The census of the weave (WORLDS-CENSUS-1).** The same beat cut into smaller steps, and each cut read from
+  each of its steps: 2,048 worlds on the grid searched. BEAT-SURVEY-2 Part 1
+  (`conformance/unify/BEAT_SURVEY2_PART1_RESULTS.md`) priced four cuts from their own start: `0.020470` for the
+  frame's five steps, `0.018619`, `0.018403`, `0.018175` for six, seven and nine, the three directions alike in each.
+  The census (`conformance/unify/WORLDS_CENSUS1_STAKE.md`, rulings 1 and 2) prices every world. Deliverable: the
+  band price of every cut at every starting point at the second resolution, with the test set at the third; whether
+  the frame's cut stays the highest among the cuts; what a shifted start pays; whether any total over a cut's
+  starting points is conserved; which worlds hold the special state. Records so far: the stake and its rulings on
+  main; stage 0 (all gates green, 2,048 worlds counted) and the stage 1 runs on branch `worlds/census-run`. Owed:
+  stage 1 at the first resolution (running), then the second, then the read.
+
+### The drive and the bench
+
+Three targets a bench could read, each run on the walk first. The stakes are model computations and say nothing
+about any sample of material.
+
+- **110. The drive: the local operation that turns the speed limit, and the wall of a faster region.** DRIFT-1
+  (`conformance/omega/DRIFT1_STAKE.md`; results part 1 on branch `omega/drift1`): turned a fraction further along
+  one direction, the walk's speed limit on that direction is one plus that fraction, and 300 patterns each cover
+  more ground per frame, `0.091683` to `0.666550` of light's speed per unit of turn, with momentum unchanged.
+  DRIFT-2 (stake frozen on branch `omega/drift2`, `conformance/omega/DRIFT2_STAKE.md`) names the local operations:
+  whole extra hops, with sharp fronts in steps of a sixth of a cell per frame; a smooth local turn, with speed
+  limit one plus the fraction and a soft front; and a region whose hops are twice as long or that ticks twice per
+  outside tick, an exact rearrangement of one lattice. Deliverable: the fronts inside and outside the region, the
+  reflection at its plain wall, and whether a wall in the stated family reflects less than `0.01`. Bench target
+  one: a region that signals cross faster than its surroundings. Owed: DRIFT-1's packet arm, DRIFT-2's run.
+- **111. The time boundary and the ramp curve.** Switched on everywhere at once, the turn sends part of a matter
+  pattern back along its own path and none of light's; a ramp of three beats is already too slow to reflect
+  (DRIFT-1 results part 1). DRIFT-2 sections 13 to 20 stake the whole curve of reflection against ramp length, its
+  zeros, and its comparison with the textbook time boundary of optics. Deliverable: the curve at the staked
+  strengths, with the position and depth of its first minimum. Bench target two: reflection against ramp length
+  at a time boundary.
+- **112. The echo: a region run backward.** The region of campaign 110 can be stepped any whole number of times
+  per outside tick. Stepped minus one time it runs one beat backward per outside tick, and stepped zero times it
+  stands still. Deliverable: the walk run forward n ticks and the region then run backward n ticks; how much of
+  what was inside returns, as a function of distance from the walls and of n, against a control outside the
+  region; what one small disturbance at the turning point costs. The amendment to DRIFT-2 that stakes it is
+  drafted and goes to review before it is frozen. Bench target three: an echo of everything inside a region.
+  The walk's travel is reversible; whether a read is, is campaign 75.
+
+### Cosmology and the horizon
+
+- **19. Gravity's strength.** Deliverable: the strength measured on the walk and set against `M_Pl`, bar committed
+  first.
+- **25. The reader's supersymmetric coefficient and the neutrino splittings.** Deliverable: FRAME-JOIN-1 repeated
+  with the supersymmetric coefficient of the reader and the splittings read from the primary NuFIT 6.0 tables.
+- **38. The cell's cut dependence.** Deliverable: the entropy per cell read at the step's midpoint against the three
+  axis cuts, staked first. Records so far: `0.194 : 0.389 : 0.720` across the axes (CELL1).
+- **55. `T*` against the gravitational-wave limit.** `T* = 1.88e16` GeV against `r < 0.036` at 95 % (arXiv:2110.00483);
+  instant reheating allows at most `4.8e15` GeV at `g* = 228.75`, so `T*` is `3.9` times that. What is the frame's
+  fast-growth epoch, stated so its tensor amplitude can be computed, and does a thermal bath at `T*` exist in it?
+  Deliverable: arm (a) the limit applied over tan beta 45 to 55 (`T*` from `1.21e16` to `2.85e16` GeV); arm (b) the
+  frame's own epoch given a tensor amplitude; the stake first, with Planck values opened and the pivot scale stated.
+  Records so far: `conformance/omega/CELL_WIDTH1_RESULTS.md` (at cell width `3.53` the ratio to the bound is `1.339`).
+- **58. The neutrino bound under the frame.** The frame's sum is `60.6` to `62.1` meV. The bounds assume the standard
+  cosmology: `64.2` meV (DESI DR2 with the CMB, arXiv:2503.14738) and, later, `59.2` meV with the CMB and `65.4` meV
+  with DES-Dovekie added (arXiv:2607.27410). Deliverable: the frame's perturbations computed, and the bound the
+  prediction is read against stated with its reason.
+- **59. One joint scan.** Is there one point that meets the couplings, the spectrum, the wall and the joining relation
+  together, and what does J1 read there? Deliverable: the threshold and the boundary at the same point, in one row.
+  Records so far: at tan beta 48.9 the join gives `r = 1.6000` with the engine's tau Yukawa `0.5673` and `2.2898`
+  with the first run's table.
+- **74. Whether the heavy states were ever in the bath.** Deliverable: the production of the heavy states computed
+  without assuming a thermal start. Records so far: `conformance/omega/FIRST_HEAT1_RESULTS.md` (from an empty bath at
+  the reheating ceiling the excess reverses sign on fixed-duration frames); carried on by campaign 117.
+- **117. What the excess runs from.** The mechanism needs the heavy states in equilibrium at its start. Candidates, each
+  staked before it is run, the smallest decisive first: the lightest of a hierarchical heavy spectrum, which a bath at
+  the ceiling fills (with campaign 118); the walk's own first frames; the walk's epoch in place of inflation and its
+  gravitational waves (campaign 55, arm b); a non-thermal source (FIRST-HEAT-1, FH4); the frame spacing. Records so far:
+  `FIRST_HEAT1_STAKE.md`, `_RULINGS.md`, `_RESULTS.md`, `_AMEND1.md`; the stake for 117 is drafted.
+- **118. The heavy spectrum, and the neutrino masses with it.** The three light masses and the three heavy states are
+  one spectrum through the seesaw. Records so far: `conformance/omega/NU_GAPS1_STAKE.md` (frozen: the ratio of the
+  gaps `33.3610`, read against the first result at 0.5 % precision). Deliverable: the light masses derived from the
+  walk (the self-energy of a returning pattern under a read), and a selection rule for the fourth state the rule
+  assigns at `3.60` meV, each staked before it is run.
+
+- **119. Thermalisation at the first frame.** Above about `1e15` GeV the gauge rates, of order `alpha^2 T`, are
+  slower than the expansion, and at the first frame the expansion rate is near half the Planck mass. Deliverable:
+  the walk's own rates against the expansion, frame by frame from the first, and the heavy abundance and read rate
+  they give with no equilibrium assumed; the heavy states' Yukawa at these masses (`0.7` to `2`) carried through.
+  Staked before it is run; it decides what the excess runs from (with campaign 117). Raised by the blind report on
+  paper 6.
+- **120. Gravitinos in a bath that hot.** A supersymmetric bath at `1e15` GeV and above makes gravitinos; the
+  published bounds on the reheating temperature are `1e5` to `1e10` GeV by gravitino mass (Khlopov and Linde 1984;
+  Kawasaki, Kohri and Moroi 2005). Deliverable: the gravitino yield of the walk's history for the surviving spectra,
+  and the range of gravitino mass that passes, read against those bounds (with campaign 73).
+- **121. `Delta L = 2` washout of the protected direction.** At the walk's masses the standard `Delta L = 2`
+  washout is `exp(-78)` to `exp(-232)`; the excess stands if the never-washed direction also evades it. Deliverable:
+  the `Delta L = 2` term added to the two-sector walk and the excess read with it on, the bar written first; the
+  two exponents restated from one stated `z_B`; the masses set against the published bound of `1e14` to `1e15` GeV
+  (Buchmüller, Di Bari and Plümacher 2005; Giudice and coauthors 2004).
+- **122. A start with no inflation: the horizon, flatness and isocurvature.** The first frame is an initial state.
+  Deliverable: that state written down; its correlations beyond the horizon set against the CMB's acoustic peaks
+  and the large-angle temperature-polarisation signal (Spergel and Zaldarriaga 1997; Hu, Spergel and White 1997);
+  the baryon isocurvature from any variation of the start, against the CMB's per-cent limit; the walk's tensor
+  spectrum in place of the bound it does not satisfy the assumptions of; the relic gravitons of a bath near the
+  Planck temperature (`Delta N_eff` near `0.01`), as a prediction (with campaigns 55 and 117).
+
+### Water, chemistry and the nucleus
+
+- **16. Melting by direct coexistence, for the mW model.** What melting temperature does a coexistence run of the
+  engine's mW water give against the published 274.6 K (Molinero and Moore 2009)? Deliverable: the interface's
+  motion read at each temperature of a staked bracket; plants a cell started all liquid and one all solid. Ends it:
+  a bracket that excludes 274.6 K; or an interface that does not move at any temperature in the window, in which case
+  no melting temperature is claimed. Records so far: density `0.9985` against `0.997` g/cm3 and cohesive energy
+  `10.05` kcal/mol; melting in `km_world.rs` is a one-point calibration to 274.6 K (`STANCE.md`).
+- **27. The water observatory's open readouts.** Whether density plus momentum closes at any cell size at
+  equilibrium; the readout cadence of a fluid element; the Stokes-Einstein violation (about `5x` at
+  `k = 0.27 A^-1`) and whether `eta(k -> 0)` closes it; locality on the cell graph; nonlinear views; the long-wave
+  sound speed. Deliverable: each as its own stake on the observatory's carrier.
+- **28. Freezing, driven systems, the nucleus.** Crystallisation and the hydrogen-bond network under it (`TIERS.md`
+  section 6); the driven and cross-system campaigns of `TIERS.md` section 1.5; the nucleus as a derived quantity.
+  Deliverable: one preregistered measurement each. Records so far: the scaffold's S3 nucleus is declared on ten
+  measured rows (`engine/kernel/S3_RESULTS.md`); the swap to a derived table is the nucleus path.
+
+### The stabilizer-rank board and the QVM
+
+- **1. Beat alpha = 0.3963, the QPG linear-code question.** Does a binary linear code L (length m, dim k < m/2) exist
+  with log2 chi(L-hat)/(m - 2k) < log2(3)/4? Sharpest instance `chi(cat_8) <= 5` (gives alpha <= 0.3870).
+  Deliverable: a search of the [8,3] to [12,5] codes up to equivalence with exact rank over Z[omega]. Ends it: the
+  staked code family exhausted with no hit, published as the certified closure of the length-8 repetition route.
+  Records so far: `conformance/srank/MAGIC5.md` (exponent 0.4111 at t = 28, 0.4027 at t = 64);
+  `conformance/qasm/QVM_ACUITY1_RESULTS.md` (fitted 0.3962 against 0.3963); `conformance/rank/QVM_RANK1_RESULTS.md`;
+  upstream `unitaryfoundation/stabrank` holds `chi(|H>^7) >= 8`, so the cell reads `8 <= chi <= 9`.
+- **2. The IBM tracker's fstate instance, on its magic axis.** Target
+  `random_graph_sampling/nq70_depth70_checks27_basis_fstate.qasm`. Deliverable: the pilot rebuilt (vendor the
+  circuits with a pinned hash, commit the generator and harness, pin Aer, reproduce N = 2 to 24), and the side audit
+  of tracker issue #242. Ends it: the pilot showing the extrapolation was not the bottleneck, or the `_checks`
+  ancilla variant carrying more magic than counted. Records so far: `conformance/fstate_pilot/PILOT_RESULTS.md`
+  (31.4 s through N about 18, then 33.4, 40.9, 66.1 s at N = 20, 22, 24; bracket 0.25 to 0.35 decades per qubit);
+  the 70-qubit doped instance already has classical entries (#261, #262), so the submission is superseded.
+- **3. Smallest counterexample to stabilizer-fidelity multiplicativity.** Is stabilizer fidelity multiplicative for
+  all Clifford magic states (BBCCGH, Quantum 3, 181 (2019) section 5.3)? Deliverable: an explicit counterexample, or
+  a certified "all Clifford magic states at 6 qubits or fewer are aligned". Records so far:
+  `conformance/rank/STABFID1_RESULTS.md` to `STABFID45_RESULTS.md`, `STABFID45_RUST_RESULTS.md`
+  (`|CCZ>x|CCZ>` 81/256 at n = 6; `|K4^(3)>x|K4^(3)>` 81/256 over 41,780,418,451,200 states at n = 8;
+  `|CCZ>^3` 729/4096 at n = 9; `|K5^(3)>^2` 1/4 at n = 10); `STAB_ALIGN_PREREG.md`. Open: all Clifford magic states,
+  the complex 4 + 4 pairs, the 7-qubit cubic orbits.
+- **4. The 3-qubit certified T-count frontier, 6 to 8-10.** A coset meet-in-the-middle on the mesh with the CRT
+  carrier and the certified merge; depth k certifies optimality to T = 2k. Deliverable: the certified frontier, and
+  the overlapping-Toffoli and AlphaTensor-Quantum audits. Records so far: none; `FENCES.md` P18 notes `zx.rs` has no
+  extraction back to a circuit.
+- **8. STABFID-6: exact stabilizer fidelity at n = 11, and the 4-qubit inequality.** Arm A: the value for
+  `|CCZ>x|CCZ>x|K5^(3)>` is 81/512, forced by Bravyi et al.'s Theorem 5; `|S_11|` is `3.6e23`, 4,098 times
+  `|S_10|`; no n = 11 instrument exists yet. Arm B (blind): does any 4-qubit pure state have stabilizer fidelity below
+  1/4 (the reduction is the screener's own derivation, to check)? Deliverable: arm A with an independent verifier and
+  the STABFID-45 plants; arm B an explicit state with F < 1/4 certified exactly and confirmed by `F(phi x phi*)` at
+  n = 8, or a certified minimum at or above 1/4. Ends it: for arm A a value other than 81/512 until two verifiers say
+  otherwise. Records so far: `conformance/rank/WORDSTAB1_RESULTS.md` (family only); the preregistration is in draft.
+- **49. The cat postselection lemma in Lean.** Does `<0|` on one qubit send every stabilizer state to a stabilizer
+  state or zero, proved in the board's Lean library, so `chi(cat_{m+1}) >= chi(cat_m)` is a theorem there?
+  Deliverable: the lemma, so the cat m = 9 and m = 10 bounds rest on Lean (`lake build` and the board's receipt).
+  Ends it: the library lacking a definition of stabilizer state; the campaign is then that definition first.
+- **50. The entangling Cliffords that fix `|H>^6`.** Is the stabilizer of the ray of `|H>^{x6}` in the six-qubit
+  Clifford group larger than the group of order 92,160 that `stabequiv` searches, and do the two rank-6 classes stay
+  distinct under it? Deliverable: the stabilizer computed two ways, the upstream checker extended to the same group.
+  Records so far: `conformance/rank/WITNESS_EQUIVALENCE.md`, `engine/crates/holon/src/stabequiv.rs`.
+- **51. Board features the maintainers asked for.** stabrank issue #164 (qubit cells to m = 12, or a family-exponent
+  entry) and #195 (`lake exe cache get` before `lake build`). Deliverable: pull requests in upstream's language.
+- **52. `qubit_H` at m = 7: 8 or 9.** Is there a rank-8 decomposition of `|H>^{x7}`? Deliverable: a rank-8 witness
+  (V-split route at m = 7; slice-and-lift from m = 6 with two added terms) or a rank-8 exclusion by the symmetry
+  reduction in `holon::stabrank`, with the cover count and cost bound staked first. Records so far: both known rank-6
+  classes lift to seven copies in 0 ways (`conformance/rank/shot/lifted7.txt`).
+- **53. `qubit_sqrtT` at m = 6: 7 or 8.** The same two arms at the cell whose lower bound 7 already propagates to
+  m = 10; deciding it moves five cells.
+- **54. A home for exact stabilizer fidelity.** Deliverable: an issue upstream asking whether a fidelity track is
+  wanted, and a survey of other venues that rank machine-checked submissions. Records so far: n = 9 (`729/4096`) and
+  n = 10 (`1/4`) in `conformance/rank/STABFID45_RESULTS.md`.
+- **91. The four-bit word states against the stabilizer set.** Deliverable: the same family with sixth-root phases
+  (the half beat), restricted by symmetry to a size that can be covered. Records so far:
+  `conformance/rank/WORDSTAB1_RESULTS.md` (all 14,348,907 cube-root-phase states are stabilizer-aligned; family
+  minimum `(2 + sqrt 3)/8 = 0.466506` at 90,720 states; the charge word state reads `(26 + 15 sqrt 3)/64`).
+- **Clifford obfuscation cryptanalysis (arXiv:2608.15963).** The heuristic hardness claim names direct simulation as
+  the adversary. Deliverable: the attack run on the exact engine. Records so far: none.
+- **MQT Bench issue #924.** A poly(n)-memory pointwise amplitude oracle answers the maintainer's reference-output
+  question. Deliverable: a pull request built on `amplitude_tuned` and Born sampling in
+  `engine/crates/holon/src/run.rs`, with a benchmark number for the oracle. Records so far: none.
+
+### Prior art and credits
+
+- **15. Benchmark entries and a methods note.** ABSTRACTS (arXiv:2608.24370): a wrapper (QASM string in, amplitude
+  out) and one local run under the stated limits (2 vCPU, 2 GiB, 5 min a circuit) before any submission. Methods
+  note on exact stabilizer fidelity (STABFID-1 to 45): what is left to claim is `F(K5^(3)) = 1/2`, the integer-only
+  certified argmax, the sector prune, the half-split step and the GPU kernel; still to read are the two
+  hypergraph-state papers' tables, Heinrich-Gross, and the rest of 2406.16673. Deliverable: the entry and the note.
+  Records so far: `conformance/qasm/QVM_BENCH2_PREREG_DRAFT.md`.
+- **64. Every input with its source.** The inputs are opened in `conformance/sources/SOURCES1.md` (CODATA 2022, PDG
+  2026, NuFIT 6.0 and 6.1, Planck 2018). Deliverable: the lightest neutrino, the mass sum and FRAME-JOIN-1 repeated on
+  NuFIT 6.1's splittings (`7.537e-5`, `2.511e-3` eV^2), and the tau mass on PDG 2026's `1776.93` MeV.
+- **65. Dark energy, kept current.** The frame says `w = -1`. DESI's second release prefers a changing dark energy at
+  `2.7` sigma with the CMB and `3.0` to `3.5` sigma with each supernova sample (arXiv:2607.27410;
+  `conformance/sources/SOURCES1.md`). Deliverable: the number at which the frame counts as ruled out, written down
+  before the next release.
+
+- **114. The note on the offset walk.** A short paper with its Lean file and exact records, for an archive with
+  a DOI. What it may claim is fixed by `PRIOR_ART.md`, "the walk's neighbours": the palindromic order is
+  Fillion-Gourdeau, MacLean and Laflamme's (2017); the walk itself, its band `cos w = cos k1 cos k2 cos k3` and
+  the bound `|v| <= 1` are Cedzich, Joye, Werner and Werner's (2024, eq. 5.15, ours up to a relabelling); ours are
+  the statement that the palindromic order builds that walk, the set where the speed equals one, the offset family
+  and its clock, the failure of the bound at every offset other than zero, and the machine check. Deliverable: the note rewritten to those credits, one independent review, then the lead's
+  upload. Records so far: `conformance/omega/OFFSET1_RESULTS.md`. The one-pass end and its faster diagonal are theirs as well (eqs. 5.12 to 5.14, Fig. 5).
+  Owed: Dellar, Lapitski, Palpacelli and Succi, "Isotropy of three-dimensional quantum lattice Boltzmann schemes"
+  (Phys. Rev. E 83, 046706), read before upload: its subject is this one; Lorin and Bandrauk (2011) and Suzuki
+  (1993) read or dropped.
+
+- **116. The seven papers.** The case as a tower, each paper standing on the ones before (`STEELMAN.md`, "The
+  tower"): the walk and its top speed (114); what comes back; the beat and the thirds; the interacting walk; the
+  sixteen; matter over antimatter; unification and the edge. Each is written, read blind by a fresh reviewer, fixed
+  in one pass, given its Lean support, and then goes to the lead. Deliverable: the seven notes, each with its Lean
+  file and records, and `lean/CIRISHolon/Tower.lean`, one short file that states the seven floors in plain terms.
+  Records so far: paper 1 written; paper 2 in draft.
+
+### Held
+
+- **109. The residue against capability.** As sensing and analysis improve, what they should resolve is compared
+  with what they do resolve, under assumptions fixed beforehand. Held: a stake is drafted and reviewed once, and is
+  not frozen. Deliverable when taken up: the frozen stake. Records so far: none.
+
+- **The walk as a computer, past BARRINGTON-1.** Two frames that do not commute make an exact AND gate, and frames
+  of the 8-grid and finer run NAND trees to depth 5 (`conformance/omega/BARRINGTON1_RESULTS.md`). Held by the lead:
+  no stake past this is drafted.
+
+## Closed, with their records
+
+| N | Title | Record |
+|---|-------|--------|
+| 9 | Witness equivalence for the six-copy rank-6 decompositions | `conformance/rank/WITNESS_EQUIVALENCE.md` |
+| 12 | The cell's size from the horizon entropy of the walk | `conformance/unify/CELL1_RESULTS.md` |
+| 13 | The one-loop limiting speeds of an interacting walk (LORENTZ1) | `conformance/unify/LORENTZ1_RESULTS.md` |
+| 14 | The supersymmetric reader | `SUSY.md` |
+| 17 | The cell's size | `conformance/unify/CELL1_RESULTS.md` |
+| 20 | The gauge groups, the couplings and the masses | `conformance/unify/GROUP1_RESULTS.md` |
+| 22 | Washout above 46 | `conformance/baryo/overshoot1/TWO_SECTOR_WALK.md` |
+| 40 | LORENTZ1 | `conformance/unify/LORENTZ1_RESULTS.md` |
+| 41 | TRIPLET1 | `conformance/unify/TRIPLET1_RESULTS.md` |
+| 42 | TRIPLET-C1, a read is a colour-singlet record | `conformance/unify/TRIPLET_C1_RESULTS.md` |
+| 43 | The heavy SO(10) states against `DeltaK = 3.06` | `conformance/unify/TRIPLET_C1_RESULTS.md` |
+| 45 | S2, links with the closure gate | `engine/kernel/S2_RESULTS.md` |
+| 46 | S3, the nucleus, declared | `engine/kernel/S3_RESULTS.md` |
+| 47 | TRIPLET-C1, one boundary in place of the triplet | `conformance/unify/TRIPLET_C1_RESULTS.md` |
+| 48 | LORENTZ2, the partners on the walk | `conformance/unify/LORENTZ2_RESULTS.md` |
+| 60 | The join log regenerated | `conformance/omega/FRAME_CHECKS1_RUN.txt` |
+| 71 | What sets the two step orders apart | `conformance/omega/FRAME_DERIVE1_RESULTS.md` |
+| 76 | The step-order difference against the splitting scheme | `archive/2026-12-02/CAMPAIGNS.md` |
+| 77 | Which measurement tests prediction 10 | `archive/2026-12-02/CAMPAIGNS.md` |
+| 95 | The sixteen from the word (FRAME-SIXTEEN-1) | `conformance/omega/FRAME_SIXTEEN1_RESULTS.md` |
+| 98 | The thirds on the kernel's axes | `conformance/omega/KERNEL_READ1_RESULTS.md`, `conformance/omega/KERNEL_READ2_RESULTS.md` |
+| 99 | The thirds on the walk's own axes (KERNEL-READ-2) | `conformance/omega/KERNEL_READ2_RESULTS.md` |
+| 101 | The kernel's read tier (S1R): 6 of 6 gates, 8 of 8 plants; placements `0.333120`, `0.666510` | `engine/kernel/S1R_RESULTS.md` |
+| S1P | S1 on the cycled beat: one header switch, S1 bit for bit with it off | `engine/kernel/S1P_RESULTS.md` |
+| 97 | The double-beta mass, prediction 16: at most `5.87` meV (DBETA-1) | `conformance/omega/DBETA1_RESULTS.md` |
+| TLA | The frame's schedule as a state machine: one cell per frame is the limit and is reached | `formal/tla/README.md` |
+| 102 | The patterns that return (MASS-PERIOD-1) | `conformance/omega/MASS_PERIOD1_RESULTS.md` |
+| QED-C | QED-C issue #692 | `archive/2026-12-02/CAMPAIGNS.md` |
+| DARPA | DARPA QBI IV&V (DARPA-PA-26-02-01) | `archive/2026-12-02/CAMPAIGNS.md` |
+| GROUP1 | SO(10) is the smallest group that holds one generation | `conformance/unify/GROUP1_RESULTS.md` |
+| CHARGES1 | The generation's charges are the unique answer of their size | `conformance/unify/CHARGES1_RESULTS.md` |
+| RUNNING1 | The three couplings meet | `conformance/unify/RUNNING1_RESULTS.md` |
+| MASSES1 | The top mass, the strong coupling and the proton mass | `conformance/unify/MASSES1_RESULTS.md` |
+| SPECTRUM1 | The superpartner spectrum the point admits | `conformance/unify/SPECTRUM1_RESULTS.md` |
+| GENERATIONS1 | The walk's doublers come in twos, not threes | `conformance/unify/GENERATIONS1_RESULTS.md` |
+| LINKS-1 | The strong force's link confines the Casimir way | `conformance/unify/LINKS1_RESULTS.md` |
+| CELL1 | The cell is 3.25 to 3.71 Planck lengths | `conformance/unify/CELL1_RESULTS.md` |
+| ORDER_LIMIT1 | The order coefficient climbs to 1 | `conformance/baryo/overshoot1/TWO_SECTOR_WALK.md` |
+| FRAME-JOIN-1 | The joining relation and the lightest neutrino | `conformance/omega/FRAME_JOIN1_RESULTS.md` |
+| VACUUM-GAP-1 | The lattice chain's gap excess is its hidden mass | `conformance/crystal/VACUUM_GAP1_RESULTS.md` |
+| TRIPLET1 | The measured couplings fix the colour-triplet Higgs mass | `conformance/unify/TRIPLET1_RESULTS.md` |
+| RCHARGES1 | One R symmetry closes the proton | `conformance/unify/RCHARGES1_RESULTS.md` |
+| SPLIT1 | Heavy scalars and the bottom mass | `conformance/unify/SPLIT1_RESULTS.md` |
+| S0 | The scaffold: cells and photons | `engine/kernel/S0_RESULTS.md` |
+| S1 | The scaffold: cells in three axes | `engine/kernel/S1_RESULTS.md` |
+| 11 | The fixed-duration walk and the per-decay normalisation | `conformance/baryo/overshoot1/CONST_TAU_WALK.md` |
+| 18 | Lorentz covariance with interactions | `conformance/unify/LORENTZ1_RESULTS.md`, `LORENTZ2_RESULTS.md`; carried on by campaigns 44 and 79 |
+| 61 | The horizon result closed on the lightest neutrino | `conformance/omega/FRAME_CHECKS1_RESULTS.md` |
+| 63 | One cell, three widths | `conformance/omega/CELL_WIDTH1_RESULTS.md`; `OBJECT.md`, "The frame", item 1 |
+| 70 | The critics' figures, each traced to its convention | `archive/2026-12-02/CAMPAIGNS.md`, section R |
+| 82 | The read among a frame's three axis steps | `conformance/omega/FRAME_THIRDS1_RESULTS.md`, `KERNEL_READ2_RESULTS.md`, `BEAT_CYCLE1_RESULTS.md`, `COLOUR1_RESULTS.md`; the placement rule is campaigns 90 and 107 |
+| 85 | The offset between sectors as the adjoint | `conformance/omega/FRAME_DERIVE1_RESULTS.md` |
+| 96 | One symmetric step, three debts | `conformance/omega/BEAT_CYCLE1_RESULTS.md`; the speed is campaign 79 |
+| 62 | The current proton limit | `conformance/sources/SOURCES1.md` |
+| 69 | The Lorentz bound's coefficient: `kappa-tilde_tr - (4/3) c_00`, negative side, `5.8e-12`, `5e-15`, `6e-21` | `conformance/sources/SOURCES2.md` |
+| 24 | The walk at 256 frames per unit: coefficient `-0.09842` against `-0.09841`; the excess second order | `conformance/baryo/overshoot1/FRAMES_256_RESULTS.md` |
+| 72, 83 | The joining relation's inputs: the band is `m_D = y_nu v` from `172.4` to `243.8` GeV | `conformance/omega/JOIN_INPUTS1_RESULTS.md` |
+| 78 | The first matter table on the supersymmetric content: largest entry `1.0525`, or `0.9780` with the supersymmetric dilution | `conformance/unify/ONE_CONTENT1_RESULTS.md` |
+| 56 | The horizon ratio with its inputs drawn: in band in `0.5085` of draws at a `15 %` bracket | `conformance/ARITH1_RESULTS.md` |
+| 93 | One table of propagated uncertainty | `conformance/ARITH1_RESULTS.md`, `UNCERT_TABLE1_RUN.txt` |
+| 68 | The critics' arithmetic, recomputed; four figures corrected at the last digit | `conformance/ARITH1_RESULTS.md` |
+| 89 | The tau coupling at unification: the engine's `0.5673` is inside the published `0.49` to `0.60` | `conformance/sources/SOURCES2.md` |
+| OFFSET-1 | The palindrome with an offset: the clock gains exactly `- sin k1 sin k3 sin(2 d k2)`; only `d = 0` keeps every speed at or below `1` | `conformance/omega/OFFSET1_RESULTS.md` |
+| BARRINGTON-1 | The commutator of two frames is an AND gate; the 8-grid runs NAND trees, the 4-grid cannot | `conformance/omega/BARRINGTON1_RESULTS.md` |
+| PERIOD-SPEEDS-1 | Patterns of period 8, 16, 32 move at light's speed; period 3 and 6 at `sqrt(2/3)` | `conformance/omega/PERIOD_SPEEDS1_RESULTS.md` |
+| HELD-READS-1, 1B | A diagonal read holds free patterns only between the words: 108 modes, 36 at one place, 60 at two, 12 at three | `conformance/omega/HELD_READS1_RESULTS.md`, `HELD_READS1B_RESULTS.md` |
+| HELD-CHARGE-1 | The charge of a held pattern is the fraction of its turn completed at the read | `conformance/omega/HELD_CHARGE1_RESULTS.md` |
+| DIAL-1, DIAL-2 | A one-axis drive moves the shares; carried on by campaign 105 | `conformance/omega/DIAL1_RESULTS.md`, `DIAL2_RESULTS.md` |
+| BEAT-SURVEY-2, Part 1 | The cut changes the price (`0.020470`, `0.018619`, `0.018403`, `0.018175`); the axes stay alike; carried on by campaign 113 | `conformance/unify/BEAT_SURVEY2_PART1_RESULTS.md` |
+| LORENTZ-1Q | The single frame's electron with the photon in its own zone: `D_C = 0.076480`, not moving with the regulator | `conformance/unify/LORENTZ1Q_RESULTS.md` |
+| LORENTZ-1R | The logarithm in the electron's one-loop speed is a law of the vertex, `G = 2 (1 - K_j)` | `conformance/unify/LORENTZ1R_RESULTS.md` |
+| LORENTZ-3C, reversed | The reversed beat with mirrored links pays the forward beat's price on each direction | `conformance/unify/LORENTZ3C_REVERSED_RESULTS.md` |
+| L1, amendment 1 | The kernel's photon takes `e^{i w}` from the product of cosines, bit for bit with the referee | `engine/kernel/L1_AMEND1_RESULTS.md` |

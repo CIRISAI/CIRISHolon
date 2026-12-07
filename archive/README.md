@@ -87,3 +87,9 @@ result as written on the day.
 |---|---|---|
 | `STEELMAN.md` | the steelman in three layers, before it was arranged as a tower of seven papers | `STEELMAN.md` |
 | `PHILOLOGY_BACKPASS.md` | the backpass on the words of the beat, before the words of the seven papers were read | `PHILOLOGY_BACKPASS.md` |
+
+## 2026-12-07
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `PRIOR_ART.md` | the prior-art record as six dated sweeps, before every credit was put in one place by class with the convergent findings in one table | `PRIOR_ART.md` |

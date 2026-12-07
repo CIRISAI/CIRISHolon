@@ -1,0 +1,400 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{pgfplots}\pgfplotsset{compat=1.16}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .5ex minus .2ex}{0.6ex plus .2ex}
+\titlespacing*{\section}{0pt}{2.4ex plus .8ex minus .2ex}{1.0ex plus .2ex}
+\usepackage{xurl}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PV}{\operatorname{PV}}
+\newcommand{\pending}[1]{\textbf{[pending: #1]}}
+\emergencystretch=3em
+\begin{document}
+\title{The interacting walk on the beat: a one-loop slowing of $0.0205$, alike in three directions, its closed form, and the readings of one braid}
+\author{Eric Moore\\ Independent researcher}
+\date{7 December 2026}
+\maketitle
+
+\begin{abstract}
+We let the palindromic split-step walk on the cubic lattice interact with its own light and compute, at one loop, how much slower than light the interacting particle moves. The walk is Cedzich, Joye, Werner and Werner's (their eq.~5.15, under a half-turn of the spin basis), its palindromic order is Fillion-Gourdeau, MacLean and Laflamme's, and the symmetric product is Strang's splitting of Trotter's formula; the problem and its size are Collins, Perez, Sudarsky, Urrutia and Vucetich's. On the beat, three frames with the axes cycled, and with light kept to its first band, the slowing is one number per unit of coupling, the band price
+\[
+X_F=0.0205138\qquad(\text{fourth resolution}),
+\]
+the same along the three axes to $6\times10^{-9}$, with no regulator in it. Over four resolutions of a principal-value integral on the first band it reads $0.0202300$, $0.0204696$, $0.0205132$, $0.0205138$. The walk computes its size with nothing fitted, and its closed form is
+\[
+16\pi^2X_F=\tfrac{32}{9}\ln3-\tfrac23,\qquad X_F=\frac{16\ln3-3}{72\pi^2}=0.0205144,
+\]
+equivalently a band integral of $-\tfrac{16}{9}\pi\ln3=-6.1358085$ and a coefficient $A=-2\,\PV/(\pi\ln3)=32/9$. The $\ln3$ is derived (at the six points where a logarithm can live, the particle's cone is three times as wide as light's), so is the $2/3$ (the origin's share), and so is the coefficient $32/9=2^5/3^2$: five bits, read over three steps. The integral converges on it, $3.549110$, $3.555380$, $3.555463$ at resolutions two to four against $32/9=3.555556$, and two staked campaigns, PRICE-FORM-1 and PRICE-FORM-2, test the derived value to $10^{-6}$. The same beat can be cut into more sub-steps and read from any of them. Every cut has the same walk matrix to $1.6\times10^{-15}$ and keeps the three directions alike, but the price moves: $0.0186185$, $0.0184027$, $0.0181753$ for six, seven and nine sub-steps against our $0.0204696$. Ours is the coarsest cut, five sub-steps to a frame. The open question is whether the readings of one braid share a conserved total, so that our reading's price is what that total leaves when the others are taken from it. WORLDS-CENSUS-1 reads it on 2,048 readings; we state the census and the price campaigns as frozen and leave their results to labelled sections.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{The picture.} A walker crossing an empty square keeps full pace. In a crowd the walker is jostled and slows a little. Here the crowd is the walker's own light: the particle emits and reabsorbs it, and on a lattice that costs speed. On a single frame of the walk the slowing differs by direction. On the beat, three frames with the directions turned one place each time, it is the same whichever way the walker heads, north, east or up; it does not grow when the paving stones are made smaller; and giving light and the walker one small common allowance makes their speeds equal. The same dance can be counted in more, smaller steps. Counted in the fewest, from its own first step, it costs the most of the four ways counted so far. This paper computes the cost, gives its closed form, and states the campaign that asks what the other countings share with ours.
+
+\paragraph{Whose results these are.} The walk and its free behaviour were reached by others before us, and we count each as a strength of the construction. (1) \emph{The walk is Cedzich, Joye, Werner and Werner's} \cite{CJWW}: their eq.~(5.15) is our frame $ABCBA$ under a relabelling of axes and a fixed half-turn of the spin basis, with the band $\cos\omega=\cos k_1\cos k_2\cos k_3$ (eq.~5.16) and the speed bound $|\nabla\omega|\le1$ (eq.~5.17) \cite{Paper1}. (2) \emph{The palindromic order is Fillion-Gourdeau, MacLean and Laflamme's} \cite{FGML}, eq.~(A1): half steps in $x,y,z$ mirrored about the middle, as a higher-order splitting of a Dirac walk; the symmetrised product is Strang's splitting \cite{Strang} of the Lie--Trotter product formula \cite{Trotter}. (3) \emph{The problem and its size} are Collins, Perez, Sudarsky, Urrutia and Vucetich's \cite{CPSUV}: on a fixed lattice, interactions carry a direction- and cutoff-dependent speed difference into the low-energy theory unless something forbids it, at a size the bounds \cite{Hohensee,KR} exclude by many orders; see Polchinski \cite{Polchinski} for the dispute. (4) \emph{The direction-dependence of a one-pass walk}, and a bound on the cell from it, are Mlodinow and Brun's \cite{MB2}; the palindrome removes their first-order term, and the beat removes the rest from the interacting result. (5) \emph{The cyclically shifted starts of one walk step} are Asb\'oth and Obuse's time frames \cite{AO}; our offsets are these, applied to the beat. What this paper adds: the one-loop band price on the beat, why it is one number, its closed form, and the census of the beat's readings.
+
+\paragraph{Plan.} Section~\ref{s:price} shows the band price is one number: a logarithm can arise only at the origin, where it vanishes, and at six axis points outside the first band. Section~\ref{s:closed} gives its closed form. Section~\ref{s:readings} defines the readings of one braid (cuts, offsets, two clocks) and the conditions they are read against, with a speed theorem that holds for all of them. Section~\ref{s:method} states WORLDS-CENSUS-1, PRICE-FORM-1 and PRICE-FORM-2 as frozen; Section~\ref{s:results} holds one labelled subsection per family, pending.
+
+\paragraph{What kind of evidence.} Section~\ref{s:readings}'s propositions are proved in the text. The band price is a numerical integral, recorded at \url{https://github.com/CIRISAI/CIRISHolon} (\path{conformance/unify/LORENTZ3C_ROUTE_R.md}, \path{BEAT_SURVEY2_PART1_RESULTS.md}); the closed-form pieces are in \path{conformance/unify/lorentz3c_runs/geometry/} (\path{RESIDUE1.md}, \path{REGION.md}, \path{NODES.md}). That every cut is the same walk, and that five sub-steps per frame is the least, is proved in Lean~4 (\path{lean/CIRISHolon/StraightLine.lean}, step 12). Every campaign of Section~\ref{s:method} was committed alone, before any code for it was built and before its first run.
+
+\section{Setting}\label{s:setting}
+
+\paragraph{The walk and the beat.} A sub-step on axis $a\in\{0,1,2\}$ with hop weight $\alpha$ is $e^{-\ii\alpha k_a\sigma_a}$, a shift of the two $\sigma_a$-eigencomponents by $\alpha$ cells in opposite senses. The frame with axis order $(a,b,c)$ is
+\[
+F(a,b,c)=e^{-\ii k_a\sigma_a/2}\,e^{-\ii k_b\sigma_b/2}\,e^{-\ii k_c\sigma_c}\,e^{-\ii k_b\sigma_b/2}\,e^{-\ii k_a\sigma_a/2},
+\]
+five sub-steps with weights $\frac12,\frac12,1,\frac12,\frac12$ on the weight line $[0,3]$ at $[0,\frac12],[\frac12,1],[1,2],[2,\frac52],[\frac52,3]$. Its half-trace is $\cos k_0\cos k_1\cos k_2$. The \emph{beat} is, in matrix order,
+\[
+U(k)=F(2,0,1)\,F(1,2,0)\,F(0,1,2),
+\]
+fifteen sub-steps, three frames ($N=3$), and hop weight $J=3$ on every axis. Write $U=s-\ii\,\mathbf v\cdot\boldsymbol\sigma$, so $s(k)=\frac12\tr U$, and $\omega=\operatorname{atan2}(|\mathbf v|,s)$ is the quasi-energy per beat. On an axis the frames commute and $U(k_ae_a)=e^{-3\ii k_a\sigma_a}$, so $s=\cos3k_a$ there. The beat is $\pm1$ at 36 momenta \cite{Paper3}; near $k=0$ its Hessian is isotropic.
+
+\paragraph{The interaction and the price.} The particle couples to a photon that lives on the same lattice and is walked by the same beat; its phase is $w_B=2\arcsin\sqrt{1-s(l)^2}$ at loop momentum $l$. The one-loop self-energy $\Sigma$ is the sum of a loop term over pairs of vertices across the beat's sub-steps and a contact term. At the readout point the record fixes ($\kappa,\xi,p$ in units of the regulator, $3,1.8,0.8$), the derivative of $\Sigma$ in energy and in each momentum component gives two pieces of the integrand, $g_j=A+B_j$ for axis $j$. The speed of the particle along $j$, against light's, differs by
+\begin{equation}
+X_j=-\Bigl[(2\pi)^{-3}\,\PV\!\!\int_F g_j\,d^3l+c_0\Bigr],\qquad c_0=\frac{2/3}{16\pi^2}=\frac1{24\pi^2}=0.0042217,
+\label{eq:X}
+\end{equation}
+per unit of the coupling, where $F=\{l:s(l)>0\}$ is the photon's \emph{first band}, the star-shaped region around $l=0$ bounded by the fold $s=0$ (volume $4.959683181$), and $c_0$ is the origin's share. A positive $X$ is a slower particle. In the record's units $\kappa=-4\pi^2X_F=-0.810$, and before the counterterm $c_e-c_\gamma=-2.45\times10^{-3}$ at $\alpha=1/105$. On the single frame the same particle alone is priced at $\kappa=-3.063$ and the three directions differ \cite{Paper1}. The price is a pure number per unit of coupling in cell units; the cell's own width is measured separately, $3.25$ to $3.71$ Planck lengths, central $3.53$, from the entanglement per boundary cell (\path{CELL1_RESULTS.md}).
+
+\section{The band price is one number}\label{s:price}
+
+\paragraph{Where a logarithm can come from.} A logarithm of the regulator needs the photon soft and the walk matrix at $-l$ equal to $+1$. The beat's 36 nodes are solved exactly \cite{Paper3}, and the condition holds at the origin and the six axis points $\pm\frac{2\pi}{3}e_a$ and nowhere else in the zone.
+
+\paragraph{The six axis points carry the logarithm, in closed form.} At $l^*=\frac{2\pi}{3}e_0$ the logarithm's coefficient is a sphere integral of an elementary limiting form, fixed by four local objects: the photon's cone $w_B=|J_p\,r\,\hat n|$, the particle's cone $\Omega=|J_e(p-r\hat n)|$, one constant vertex tensor, and the ratio $R=J_eJ_p^{-1}=\operatorname{diag}(-1,3,3)$. The particle's transverse cone is exactly three times as wide as the photon's, and that is where $\ln3$ comes from. With $L=\ln3$, in units of $1/(16\pi^2)$,
+\[
+G_A=\tfrac18(4\sqrt3-9)(9L-4)=-1.5247157,\qquad G_{\delta,0}=\tfrac14(4\sqrt3-7)(9L-4)=-0.1056761,
+\]
+and $G_{\delta,1}=-1.2657300$, $G_{\delta,2}=-1.8032305$ in closed form, cycled with the axis; a direct sphere measurement gives $-1.52471$ and $-(0.10568,1.26572,1.80322)$.
+
+\paragraph{The origin carries none.} At $l=0$ the two cones are one cone and the vertices are at their Ward limit: the local integrand is a pure quadrupole with zero angular mean. What remains is the constant $\bigl(\frac23+\ln[\kappa^2/(\xi^2+(3p)^2)]\bigr)/(16\pi^2)$, and at the readout point the logarithm is zero: the $\frac23$ of \eqref{eq:X}.
+
+\paragraph{The first band holds only the origin.} The photon's phase reaches the top of its band on the fold $s=0$, and the region inside it is fixed by the photon alone. The six points $\pm\frac{\pi}{3}e_a$ where the fold meets the axes are on its boundary, and the integrand there is singular of degree $-2$, which is integrable. The six logarithmic points lie outside. So with light in its first band the price has no logarithm: it is one number.
+
+\paragraph{The axes agree.} Moving the beat's last frame to the front conjugates the self-energy and adds a term whose three cycled copies cancel point by point. The three $X_j$ are equal in exact arithmetic; the integral measures their spread as the integration error.
+
+\paragraph{Route R.} The integral \eqref{eq:X} is taken on a fixed point set over $F$: Gauss--Legendre panels on the six pyramids of the cube, logarithmic panels inside $r<R_{\rm IN}=1$, and dyadic panels toward the fold out to its radius $r_f(\hat n)$, refined toward the six face points. The integrand is formed from sixteen evaluations of $\Sigma$ by fourth-order central differences. Level $n$ fixes the dyadic depth $m$, the Gauss order and the inner panel; levels 3 and 4 differ only in depth ($m=12\to15$).
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{lrcccc}
+\toprule
+level & points & $X_0$ & $X_1$ & $X_2$ & band integral (axis mean) \\
+\midrule
+1 & 1,580,544 & \multicolumn{3}{c}{$0.0202300$ on all three} & \\
+2 & 11,400,000 & $0.0204695950$ & $0.0204696000$ & $0.0204695958$ & $-6.12468544$\\
+3 & 60,450,624 & $0.0205132497$ & $0.0205132448$ & $0.0205132440$ & $-6.13551264$\\
+4 & 95,551,488 & $0.0205137979$ & $0.0205137930$ & $0.0205137922$ & $-6.13564862$\\
+\midrule
+closed form & & \multicolumn{3}{c}{$0.0205144390$} & $-6.13580852$\\
+\bottomrule
+\end{tabular}
+\caption{The band price of the beat at four resolutions of route R. Levels 2 to 4: \texttt{LORENTZ3C\_ROUTE\_R.md} and \texttt{PRICE\_FORM1\_STAKE.md}; level 1: \texttt{PRICE\_FORM1\_AMEND1.md}. The axis spread is $5.0\times10^{-9}$ at level 2 and $5.7\times10^{-9}$ at level 3. The beat taken in reverse with its links mirrored reproduces level 2 as $0.0204695949$, $0.0204695953$, $0.0204696006$, the three values with two axes exchanged, to $5\times10^{-9}$.}
+\label{tab:levels}
+\end{table}
+
+Where the number is made: $91.5\%$ of the integral in the layer $r>1$ where the band ends, $35\%$ beside the six face points. The integral gives $0.024736$ and the origin's share takes $0.004222$. Table~\ref{tab:levels} is the convergence: the step from level 3 to 4 is $5.5\times10^{-7}$ in $X$, and level 4 is $6.4\times10^{-7}$ below the closed form.
+
+\section{The closed form}\label{s:closed}
+
+For any reading write $y=16\pi^2X$ and $A=(y+\frac23)/\ln3$. With \eqref{eq:X},
+\[
+A=-\frac{2\,\PV\!\int_F g\,d^3l}{\pi\ln3},
+\]
+so $A$ is the band integral rescaled: it carries no assumption about the origin's share. The closed form is derived, with $A=32/9$ on our cut:
+\begin{equation}
+16\pi^2X_F=\frac{2^5}{3^2}\ln3-\frac23,\qquad X_F=\frac{16\ln3-3}{72\pi^2}=0.0205144,\qquad \PV\!\!\int_F g=-\frac{16}{9}\pi\ln3=-6.1358085 .
+\label{eq:closed}
+\end{equation}
+The $\ln3$ is the cone ratio at the six axis points (Section~\ref{s:price}); the $\frac23$ is the origin's share. The coefficient $\frac{32}{9}=\frac{2^5}{3^2}$ is derived as a count of the frame on which a word is read: five places per frame, one per bit of the word, over three frames \cite[amendment 1]{PF1}; five bits, three steps. All three pieces of \eqref{eq:closed} are therefore derived, and the numerical integral is its test, not its source. Every cut has five bits and three frames by construction (Section~\ref{s:readings}), so what belongs to our cut alone is five \emph{places} per frame.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.62\textwidth,height=0.24\textwidth,xlabel={level},ylabel={$A$},xtick={2,3,4},xmin=1.7,xmax=4.3,ymin=3.548,ymax=3.5565,yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=4},scaled y ticks=false]
+\addplot[only marks,mark=*] coordinates {(2,3.549110) (3,3.555380) (4,3.555463)};
+\addplot[dashed,domain=1.7:4.3] {3.5555556};
+\node[anchor=south east] at (axis cs:4.25,3.5556) {\small $32/9$};
+\end{axis}
+\end{tikzpicture}
+\caption{The coefficient $A=-2\,\PV/(\pi\ln3)$ of our cut at levels 2, 3, 4 ($3.549110$, $3.555380$, $3.555463$) against $32/9=3.555556$. The gap is $6.4\times10^{-3}$, $1.7\times10^{-4}$, $9.3\times10^{-5}$.}
+\label{fig:A}
+\end{figure}
+
+PRICE-FORM-1 and PRICE-FORM-2 (Section~\ref{s:pf}) take the coefficient to its limit: the first by a fifth and sixth resolution on route R's own sequence, the second by taking every setting of the point rule to its limit and holding the estimator to integrals of the band's class whose exact values are known.
+
+\section{Readings of one braid}\label{s:readings}
+
+\paragraph{Cuts.} The quarter grid of the weight line has seven interior points $\frac14,\frac34,\frac54,\frac32,\frac74,\frac94,\frac{11}4$. A \emph{cut} is a subset $S$ of them, a 7-bit mask; each step of the frame is split at the points of $S$ inside it, the same cut in each of the three frames. A cut has $m=5+|S|$ sub-steps per frame, $m=5,\dots,12$. Our cut is the empty mask: $m=5$. Banked are d6 (mask $\{\frac32\}$, the central step split $\frac12+\frac12$), d7 ($\{\frac54,\frac74\}$) and d9 ($\{\frac14,\frac54,\frac74,\frac{11}4\}$). A cut only adds boundaries: every boundary of our cut is a boundary of every cut.
+
+\begin{proposition}[every cut is the same walk]\label{p:same}
+Adjacent sub-steps on one axis multiply to one sub-step of the summed weight. So every cut has the beat matrix $U(k)$ of our cut at every $k$, and the same $s(k)$, $\omega$, first band $F$ and nodes. The same holds for the volume of $F$ and its six face points. Our cut has the fewest sub-steps per frame of all cuts.
+\end{proposition}
+\begin{proof}
+$e^{-\ii\alpha k_a\sigma_a}e^{-\ii\beta k_a\sigma_a}=e^{-\ii(\alpha+\beta)k_a\sigma_a}$. A cut splits each step into pieces on the same axis whose weights sum to the step's weight; the product is unchanged. The rest is a function of $U$. The empty mask is the least subset.
+\end{proof}
+
+The vertex at finite photon momentum is not the same: the block-summed vertex of d6, d7, d9 differs from ours by $0.103$ to $0.115$ at generic $q$, and by $3\times10^{-14}$ at $q=10^{-6}$. So the cuts test whether the price belongs to $U$ or to its cut.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+cut & $m$ & $X$ level 2 & $X$ level 3 & axis spread (2) & $\PV_0$ level 2 & $A$ level 3\\
+\midrule
+ours ($\emptyset$) & 5 & $0.0204696$ & $0.0205132$ & $5.0\times10^{-9}$ & $-6.1246849596$ & $3.55538$\\
+d6 & 6 & $0.0186185$ & $0.0186593$ & $1.1\times10^{-9}$ & $-5.6655308358$ & $3.28890$\\
+d7 & 7 & $0.0184027$ & $0.0184431$ & $6.4\times10^{-9}$ & $-5.6119989650$ & $3.25783$\\
+d9 & 9 & $0.0181753$ & $0.0182152$ & $2.1\times10^{-8}$ & $-5.5555887622$ & $3.22506$\\
+\bottomrule
+\end{tabular}
+\caption{Four cuts at offset 0 (BEAT-SURVEY-2 Part 1, \texttt{BEAT\_SURVEY2\_PART1\_RESULTS.md}). $\max|U_d-U_{\rm ours}|\le1.6\times10^{-15}$ over 1000 momenta. Each cut is alike on the three axes. The gap between our cut and d6 holds as the resolution rises: $0.0018511$ at level 2, $0.0018540$ at level 3.}
+\label{tab:cuts}
+\end{table}
+
+So one walk matrix carries several prices, and ours is the dearest of the four. The step from our cut to d6 ($-0.0018540$ at level 3) is of another kind than the steps after it ($-0.0002162$, $-0.0002280$). The count $2^5/3^2$ does not extend to the finer cuts in any of the forms PRICE-FORM-1 wrote down \cite{PF1}: it is our cut's own.
+
+\paragraph{Why the same cut in every frame.} The beat is one frame done three times with the axes turned one place.
+
+\begin{lemma}[shift]\label{l:shift}
+A list with the same cut in each frame maps to itself under relabelling axes $a\mapsto a+1$ and moving the first frame to the end. Hence the beat at the cycled momentum is conjugate to the beat at $k$, and the three directions are alike in every quantity built covariantly from the list.
+\end{lemma}
+\begin{proof}
+For our cut this is \cite[Lemma~1]{Paper3}. A cut acts on the weight line, which the relabelling does not move, and it is applied alike in every frame; so the relabelled list is the original with its first frame of $m$ sub-steps moved to the end.
+\end{proof}
+Of the $2^{21}$ lists that cut the three frames independently, the 128 uniform cuts are the ones the lemma covers (census prediction Q2); seven lists with one point in frame 0 alone test whether the lemma is needed (Family~8).
+
+\paragraph{Offsets, and two clocks.} Rotate the matrix-order list left by $o$ places, $o=0,\dots,3m-1$. The beat becomes $U_o=V^{-1}UV$, $V$ the product of the first $o$ entries: the same $s(k)$, $\omega$ and first band. What differs is the photon's frame clock. The clock has three \emph{slots}, one scalar-potential slot per frame boundary, at list positions modulo $3m$.
+\begin{itemize}
+\item \emph{Kind C} (the clock moves with the partition): slots at $0,m,2m$. The frame is begun at another place.
+\item \emph{Kind R} (only the read place moves): slots at $j,j+m,j+2m$, $j=(m-o)\bmod m$. The first and last runs of the list are two parts of one frame; the particle is read at another place and the frame is not moved.
+\end{itemize}
+At $o\equiv0\pmod m$ the two kinds are the same list, and $o$ and $o+m$ are the same list with the axes relabelled (Lemma~\ref{l:shift}). So a cut has $m$ offset classes. A \emph{world} is (kind, cut, offset class), named \texttt{<kind>c<hex>o<offset>}: ours is \texttt{Cc00o0}, the frame's own cut read from the frame's own start. The place of an offset on the weight line is its position $x$; our cut's five classes sit at $x=0,\frac12,1,2,\frac52$. The reflection $x\mapsto3-x$ maps the positions of a palindromic cut to each other.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$m\le$ & cuts & kind C worlds & kind R new & both kinds & lists cut per frame\\
+\midrule
+5 & 1 & 5 & 4 & 9 & 1\\
+6 & 8 & 47 & 39 & 86 & 1,562\\
+7 & 29 & 194 & 165 & 359 & 82,160\\
+9 & 99 & 789 & 690 & 1,479 & 1,695,222\\
+12 & 128 & 1,088 & 960 & 2,048 & 2,097,152\\
+\bottomrule
+\end{tabular}
+\caption{Counts by formula: cuts with $m$ sub-steps $\binom{7}{m-5}$; kind C worlds $\sum_m m\binom7{m-5}$; kind R new worlds the same minus the cuts. Of the 128 cuts, 16 are palindromic. The census's gate G-COUNT recomputes every entry.}
+\label{tab:counts}
+\end{table}
+
+\paragraph{Definitional facts, which test nothing.} Every cut is the same mask in three frames, so every world has three frames and a word of $3+2=5$ bits whatever its cut. ``Bits $=$ frames $+2=5$'' is true of every world by construction; ``bits $=$ sub-steps per frame $=5$'' is true exactly when $m=5$, by the definition of $m$. Neither is a read and neither enters a pass set, a prediction or a branch. The record carries $m$ as a column.
+
+\paragraph{The conditions, as reads.} Each is computed for every world alike, never measured from our world's places.
+\begin{description}
+\item[W1a] The list treats the axes alike: $\max|U_{\rm world}-U|<10^{-14}$ over 1000 momenta; at an offset $\|U_o-V^{-1}UV\|<10^{-14}$; screw and Ward residuals below $10^{-12}$; the list is shift-invariant (Lemma~\ref{l:shift}).
+\item[W1b] The three axis prices agree: spread $\max_jX_j-\min_jX_j\le10^{-7}$ at levels 2 and 3 (five times the largest banked spread, $2.1\times10^{-8}$); a $10^{-6}$ screen at level 1.
+\item[W2] The price is one finite number: no drift of the shell mean $r^3\langle g_j\rangle$ at small $r$ ($\le3\times10^{-5}$), and the same first band ($\max|s_{\rm world}-s|<10^{-13}$). With $N=J=3$ there is no origin logarithm.
+\item[W4a] Reads at the world's own words leave exact thirds: with $F(p)$ the share of the beat's turn done before place $p$ \cite{Paper3}, $F(m)=\frac13$ and $F(2m)=\frac23$ to $5\times10^{-6}$, measured from the reading's own first place.
+\item[W4b] The diagonal read holds no free mode at the world's word places (the held census of \cite{Paper3}, read at the world's three slots).
+\item[W5] Nothing outruns one cell per frame (Proposition~\ref{p:speed}).
+\item[W6] The conserved total, the centre of the campaign (Section~\ref{s:method}).
+\end{description}
+The pass set $B$ is the worlds passing W1a, W1b, W2 and W4a; W4b is reported beside it.
+
+\begin{proposition}[one speed limit for every reading]\label{p:speed}
+For every list whose axis-$a$ sub-steps have weights summing to $J_a$, the quasi-energy of $U(k)$ satisfies $|\partial\omega/\partial k_a|\le J_a$ wherever it is differentiable, with equality at $k=k_ae_a$. So with $J_a=N$ the speed in cells per frame, $v_a=(\partial\omega/\partial k_a)/N$, is at most 1, for every cut and every offset of either kind.
+\end{proposition}
+\begin{proof}
+$\partial U/\partial k_a$ is a sum, over the sub-steps $s$ on axis $a$, of $U$ with one factor $X_s$ replaced by $-\ii\alpha_s\sigma_aX_s$. So $-\ii U^\dagger\partial_aU=\sum_s\alpha_sW_s^\dagger\sigma_aW_s$ with $W_s$ unitary, an operator of norm at most $\sum_s\alpha_s=J_a$. For a nondegenerate eigenphase, Hellmann--Feynman gives its derivative as an expectation of this operator, bounded by its norm, and $\omega$ is the magnitude of the eigenphase. On the axis every sub-step on $a$ commutes and adds. A cut keeps $J_a$; an offset conjugates $U$.
+\end{proof}
+W5 therefore cannot tell worlds apart; the census checks it numerically on every world (gate G-SPEED-ALL).
+
+\section{Method}\label{s:method}
+
+\subsection{WORLDS-CENSUS-1: the question and the total}
+
+\paragraph{The question.} Do the readings of one braid share a conserved total, so that our reading's price is what that total leaves when the other readings are taken from it? Around it: what the readings share (a state), what distinguishes one reading (a special state), how one reading moves into the next (maps and fixed points), and which worlds pass the conditions. \emph{Rule of the stake:} no condition, property or scan singles out our world by its label or by where a quantity is measured from. Our world is named only where the question asks about it, and in the controls.
+
+\paragraph{Quantities.} $X_j$ and $\PV_j$ per world, with our cut's $c_0$, $R_{\rm IN}$ and first band; $X=-[(2\pi)^{-3}\PV+c_0]$, $(2\pi)^3=248.050$. $\PV_{\rm in}$, $\PV_{\rm out}$: the parts from $r<R_{\rm IN}$ and from the fold shell. The weight a reading holds, $w_o=3(F(o+1)-F(o))$, the turn share across sub-step $o$; $\sum_ow_o=1$. The Bloch axis $\hat n(k)$ of each world's $U(k)$, defined where $|\mathbf v|\ge10^{-6}$; elsewhere the mode is in the class $Z$, the same for every world. Two readings share a mode when the angle between their axis lines has $\sin\theta\le10^{-9}$.
+
+\paragraph{Totals shared by construction (gates).} K1, $s(k)$ and $\det U=1$ ($10^{-13}$); K2, the Ward sum telescopes ($10^{-12}$); K3, $\sum_ow_o=1$ and the thirds; K4, the block-summed vertex at $q=10^{-6}$ ($10^{-9}$); K5, the local form at the origin; K6, the six face zeros. A failing K is an instrument fault.
+
+\paragraph{Price totals (staked).} For a cut $c$ and its level-3 axis means $\PV^k(c,o)$ of kind $k$:
+\[
+T_w^k=\sum_ow_o\PV^k(c,o),\qquad T_0^k=\frac1m\sum_o\PV^k(c,o),\qquad T_S^k=\sum_o\PV^k(c,o),\qquad T_m=\PV(c,0).
+\]
+The test set is our cut, d6, d7 and d9: 27 kind C worlds and 23 new kind R worlds. A total is \emph{conserved} when its spread over the four cuts at level 3 is at most $2.18\times10^{-2}$ in $\PV$ (twice our cut's level-2-to-3 change, $8.8\times10^{-5}$ in $X$, times $248.050$); for $T_S$ each pair is held to $2.18\times10^{-2}\max(m,m')$. It is \emph{not conserved} at level 2 already when the spread exceeds $0.109$. The reference row $T_m$ is read off Table~\ref{tab:cuts}: spread $0.569$, 26 windows. No offset total can be conserved unless the other offsets make up that $0.569$.
+
+\paragraph{The remainder read.} Per kind, take the first conserved total in the order $T_w,T_0,T_S$ with offset weights $\omega_o\in\{w_o,\frac1m,1\}$. For cut $c$ let $T^*_c$ be the mean of the other three cuts' totals; it never contains $c$'s own prices. For every reading of the test set
+\[
+\PV_{\rm rem}(c,o)=\frac{T^*_c-\sum_{o'\neq o}\omega_{o'}\PV^k(c,o')}{\omega_o},\qquad X_{\rm rem}=-[(2\pi)^{-3}\PV_{\rm rem}+c_0],
+\]
+compared with the directly read $X(c,o)$ at level 3 under the bar $|X_{\rm rem}-X|\le8.8\times10^{-5}$. The question asked is the one for our world: $X$ is $0.0205132$ at level 3. The closed form $0.0205144$ and level 4 are printed beside it and not used.
+
+\subsection{WORLDS-CENSUS-1: families and branches}
+
+Exactly one branch is read in each family.
+\begin{description}\itemsep2pt
+\item[Family 0, instrument.] B0: a gate is red; nothing is read.
+\item[Family 1C, 1R, the total.] CONSERVED($T_w$), CONSERVED($T_0$), CONSERVED($T_S$) (the first in that order), or INDEPENDENT. Kind R may read R-PRICE-UNREAD until its wrapped-frame Ward gate G-WRAP is green.
+\item[Family 2C, 2R, the remainder.] After CONSERVED: REMAINDER-HOLDS-ALL, REMAINDER-HOLDS-OURS (ours within the bar, another reading outside), REMAINDER-MISSES-OURS. After INDEPENDENT: NO-REMAINDER.
+\item[Family 3, shared state.] With $S_{90}$ the modes with at most one nonzero momentum component and $S_{368}$ those with two components in $\{0,\pi\}$ (each minus $Z$), $A_{\rm all}$ the shared set of all worlds with $m\le9$, $A_P$ that of our cut's five offsets, and $I$ the spread of $\PV_{\rm in}$ over the 27 kind C test worlds: SH-EXACT ($A_{\rm all}=S_{90}$, $A_P=S_{368}$ as sets, $I>2.18\times10^{-2}$), SH-EXACT-INNER, SH-MORE, SH-MORE-INNER.
+\item[Family 4a, reflection.] Rv-SYMMETRIC if $|X(c,o)-X(c,\mathrm{Rv}\,o)|\le10^{-6}$ at level 2 for every palindromic cut with $m\le9$; else Rv-BROKEN.
+\item[Family 4b, the special state.] Four properties are read for every class of every palindromic cut: p2, empty words (W4b); p4, the price maximum of the cut by more than $10^{-7}$; p5, least sensitive to a one-point refinement; p6, stationary under the offset map. With $n_u$ the number of properties with a unique holder in every cut: SPECIAL-NONE, SPECIAL-ONE, SPECIAL-SEVERAL-COINCIDE-FIXED, SPECIAL-SEVERAL-COINCIDE-OTHER, SPECIAL-SEVERAL-SCATTERED. The holder is reported by position, so whether it is $x=0$ is visible; that is not a condition.
+\item[Family 5, refinement.] Over the 2,142 (edge, common position) pairs of kind C at level 2: MONOTONE if every one-point refinement lowers the price by more than $10^{-7}$ and the full mask is lowest at level 1; else NOT-MONOTONE, with the exceptions listed.
+\item[Family 6C, 6R, pass set.] ALL-PASS or SOME-FAIL, over worlds with $m\le9$.
+\item[Family 7C, 7R, empty words.] W4B-ONE-PER-CUT or W4B-VARIES; $e(c)\ge1$ is derived (every boundary of our cut is in every cut), so $e(c)=0$ is B0.
+\item[Family 8, the shift lemma.] UNIFORM-FORCED if all seven lists cut in frame 0 alone have level-1 spread above $10^{-6}$ and above ten times ours; else NU-OPEN.
+\item[Family 9, a structure not listed.] Three scans over the record's columns (a constant column, a lone row, a constant row-sum): NONE-UNLISTED or UNLISTED. A flag opens a new stake and enters no result of this campaign.
+\end{description}
+
+\paragraph{Staging and gates.} Stage 0 reads the cheap conditions on all 2,048 worlds with no band integral. Stage 1C integrates level 1 on the 789 kind C worlds with $m\le9$ and on the full mask; stage 2C level 2 on the survivors; stage 3C level 3 on the 27 kind C test worlds; stages 1R to 3R the same for kind R once G-WRAP is green; stage NU the seven lists cut per frame. In all, up to about $2.2\times10^{10}$ points of the band integrand. Twenty-six gates are run first and printed, among them G-COUNT (Table~\ref{tab:counts}), G-Part1 (Table~\ref{tab:cuts} at level 2 to $10^{-9}$, and our level 3), G-WRAP, G-SPEED-ALL and G-REM.
+
+\paragraph{Plants.} Thirty deliberate faults, each a switch in the code and each required to be convicted by a named gate, cover the constructor, the two clocks, the enumerator, the thirds and empty-word reads, the speed bar, an axis bias of $2\times10^{-7}$, the weights, a leak of our own prices into $T^*$, the overlap measure, the reflection without mirrored links, and the scans.
+
+\paragraph{Predictions (blind).} Q1, the counts are exact. Q2, all 2,048 worlds pass W1a and W5, every world with $m\le9$ passes W2 and W4a, and exactly 128 of the $2^{21}$ lists are shift-invariant. Q3, every level-2 spread is at most $10^{-7}$. Q4, ALL-PASS in both kinds. Q5, the offset moves the price: for every cut with $m\le9$ the spread over its offset classes exceeds $10^{-5}$, and the two kinds differ by more than $10^{-5}$ somewhere. Q6, no price total is conserved, in either kind. Q7, if one is, $X_{\rm rem}$ of our world is within $8.8\times10^{-5}$ of $0.0205132$. Q8, SH-EXACT. Q9, Rv-SYMMETRIC. Q10, SPECIAL-SEVERAL-COINCIDE-FIXED. Q11, MONOTONE. Q12, UNIFORM-FORCED. Q13, NONE-UNLISTED. Q14, $e(c)\ge1$ (derived); the occupancy of new places is not predicted.
+
+\subsection{PRICE-FORM-1 and PRICE-FORM-2: the coefficient}\label{s:pf}
+
+\paragraph{PRICE-FORM-1, main test.} Route R's levels 3, 4, 5, 6 form one sequence in dyadic depth $m=12,15,18,21$ with every other setting fixed; level 5 has $140{,}356{,}800$ points and level 6 $195{,}706{,}368$, and every panel edge of a level is an edge of the next. On the axis means, $d_{34}=I_4-I_3=-1.35986\times10^{-4}$, $d_{45}=I_5-I_4$, $q=d_{45}/d_{34}$, and Aitken's rule \cite{Aitken} gives $I_\infty=I_5+d_{45}q/(1-q)$. The error $E$ adds Aitken's own correction, a radial arm (finer inner panels and Gauss order), a direction arm (Gauss order 6 against 8), level 5's axis spread and its dropped core. Gate G-MODE requires Aitken on $(4,5,6)$ to agree with Aitken on $(3,4,5)$ within $E$ and $q'=d_{56}/d_{45}\in(0,1)$. With $\delta=|I_\infty-I^*|$, $I^*=-\frac{16}{9}\pi\ln3$, and $\delta_4=|I_\infty-I_4|$, exactly one branch: NOT READ (a gate red), NOT-PINNED ($q\notin(0,1)$, or $\delta\le E$ and $\delta_4\le E$, or G-MODE or G-CAL red), CONVERGES-TO-32/9 ($\delta\le E<\delta_4$), CONVERGES-ELSEWHERE ($\delta>E$). Eleven plants (M1--M11) test the level-5 rule, the arms and the branch code, among them an exact geometric triple that must read CONVERGES-TO-32/9 and a two-mode sequence that must fail G-MODE. The research lead's prediction: CONVERGES-TO-32/9.
+
+\paragraph{PRICE-FORM-1, secondary test.} A cut only adds boundaries inside our cut's steps, and in the evaluator every term of the integrand depends on the cut of at most two of our five steps. So, with $T(c)$ the steps cut and $k=|T(c)|$,
+\[
+X(c)=\sum_{\{s,t\}\subseteq T}X(c|_{\{s,t\}})-(k-2)\sum_{s\in T}X(c|_{\{s\}})+\tbinom{k-1}{2}X(\emptyset)
+\]
+holds to roundoff at every level (gate G-PAIR). The 99 offset-0 prices with $m\le9$ are fixed by 46 numbers: ours, 11 single-step shifts, and 34 pair terms $g$. The test is the size of the pair terms at level 2: PAIRS-PRESENT (some $|g|>8.8\times10^{-4}$), PAIRS-NULL (every $|g|\le1.522\times10^{-5}$), or OPEN, with level 3 then reading PAIRS-NULL, PAIRS-SMALL ($\le1.76\times10^{-4}$) or PAIRS-PRESENT. Prediction R3: PAIRS-PRESENT or PAIRS-SMALL.
+
+\paragraph{PRICE-FORM-2.} The test that can separate $32/9$ from its neighbours at $10^{-6}$. Every setting of the point rule but $R_{\rm IN}$, the stencil's order, the fold search and the photon's $1-s^2$ formula is taken to its limit on a grid of three joint rungs, A (route R's rule), B and C, each at several depths. The convergence model is derived before the run: near a face point the integrand is a sum of homogeneous terms of degree $-2,-1,\dots$, and the innermost dyadic cells are the same picture at every depth scaled by $2^{-m}$, so raising the depth by 3 multiplies the leading error by exactly $\frac18$; the rung limits are depth-Richardson \cite{Richardson} $R(m,m+3)=I(m+3)+[I(m+3)-I(m)]/7$. The estimator is first held to three integrands of the band's class with exact values, $48\ln\frac43=13.808739477685$, $0$ and $48\int_0^{\pi/4}\ln(1+\sec^2\phi)\,d\phi=30.69649688977$ (gate G-CAL2). With $E_{\rm dec}=10^{-6}$ in $A$: NOT READ, NOT-PINNED, IS-32/9 ($\delta\le E_A\le E_{\rm dec}$), NOT-32/9 ($\delta>2E_A$). IS-32/9 excludes every rational $p/q\neq32/9$ with $q<111{,}111$. The finer cuts d6, d7, d9 are controls (CUTS-RATIONAL, CUTS-MIXED, CUTS-NOT-RATIONAL against rationals with $q\le100$) and feed no branch. The research lead's prediction: IS-32/9. Row A at depths 18 and 21 is PRICE-FORM-1's levels 5 and 6, computed once and read by PRICE-FORM-1 first.
+
+\subsection{The kernel}
+
+Every band integral here is computed by the programme's engine: the shipped kernel is hand-written WebAssembly text, and the Rust crates are its bit-for-bit referee \cite{SpecL2}. The L2 tier prices the beat for any cut, makes each point on the fly from its direction and radial index, and does repeated work once (about $0.39$ of the instrument's operation count). Levels 2 and 3 of the census, and the PRICE-FORM ladders, run on its GPU-native form, gated by bit equality with the referee; G-Part1 and G-OLD require it to reproduce Tables~\ref{tab:levels} and~\ref{tab:cuts} before anything else is read.
+
+\section{Results}\label{s:results}
+
+Each subsection is filled from the campaign's banked record when its branch is read, in the order the stakes fix. Tables carry the stake's descriptive columns.
+
+\subsection{Gates and plants (Family 0)}
+\pending{census \texttt{gates.txt} and \texttt{plants.txt}; PRICE-FORM-1 and PRICE-FORM-2 gates and plants.} One row per gate, G-COUNT to G-SCAN, with its printed numbers and bar; one row per plant with the gate that convicted it.
+
+\subsection{The pass set and empty words (Families 6C, 6R, 7C, 7R)}
+\pending{stage 0; stages 1C, 2C, 1R, 2R.} For each kind, by $m=5,\dots,9$: the worlds, those in $B$, those in $B\cap{}$W4b, and $e(c)$ per cut with the positions of its empty-word classes.
+
+\subsection{The descriptive record}
+\pending{stages 2C, 3C, 2R, 3R; the 50 test worlds at level 3, every world reaching level 2.}
+
+\begin{center}\footnotesize
+\begin{tabular}{lcccccccc}
+\toprule world & $m$ & kind & $x$ & $X_0,X_1,X_2$ & $\PV$ & $\PV_{\rm in}$ & $\PV_{\rm out}$ & spread\\\midrule
+\texttt{Cc00o0} & 5 & C & 0 & & & & & \\
+\multicolumn{9}{c}{\dots}\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{tabular}{lccccccccc}
+\toprule world & L2$\to$3 & W1a & W1b & W2 & W4a & W4b & W5 & $w_o$ & $|Z|$\\\midrule
+\texttt{Cc00o0} & & & & & & & & & \\
+\multicolumn{10}{c}{\dots}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The record also carries $F$ at all $3m+1$ places, the free modes per place for each read, the word charges and the overlap matrix.
+
+\subsection{The total (Families 1C, 1R)}
+\pending{stage 3C; stage 3R.}
+
+\begin{center}\small
+\begin{tabular}{lccccc}
+\toprule cut & $m$ & $T_w$ & $T_0$ & $T_S$ & L2$\to$3 change in $\PV$\\\midrule
+ours & 5 & & & & \\ d6 & 6 & & & & \\ d7 & 7 & & & & \\ d9 & 9 & & & & \\\midrule
+spread & & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The remainder (Families 2C, 2R)}
+\pending{read only after CONSERVED.} For every reading of the test set: $X$ at level 3, $X_{\rm rem}$, $|X_{\rm rem}-X|$ against $8.8\times10^{-5}$; first row \texttt{Cc00o0}.
+
+\subsection{Shared state (Family 3)}
+\pending{stage 0 overlap matrix; stage 3C $\PV_{\rm in}$.} For $A_{\rm all}$ and $A_P$: size, modes outside $S_{90}$ or $S_{368}$, modes missing, $|Z|$; and $I$.
+
+\subsection{Reflection and the special state (Families 4a, 4b)}
+\pending{stage 2C; stage 3C for p4 on the test cuts.} For each palindromic cut: the largest $|X(c,o)-X(c,\mathrm{Rv}\,o)|$, and the positions holding p2, p4, p5, p6.
+
+\subsection{Refinement (Family 5)}
+\pending{stage 2C, the 2,142 pairs; the full mask at level 1.}
+
+\subsection{The shift lemma (Family 8)}
+\textbf{UNIFORM-FORCED.} All seven lists cut in frame 0 alone have a level-1 spread above $10^{-6}$ and above ten times ours. Our world's level-1 spread over the three starts is $5.547\times10^{-9}$. The seven read $8.73\times10^{-5}$, $8.29\times10^{-5}$, $5.56\times10^{-4}$, $7.53\times10^{-4}$, $5.71\times10^{-4}$, $8.77\times10^{-5}$ and $7.36\times10^{-5}$ (lists \texttt{NUc01} to \texttt{NUc40}; $1{,}580{,}544$ points each), from $1.3\times10^{4}$ to $1.4\times10^{5}$ times ours. A list that is not cut alike in every frame does not give one price for the three starts.
+
+\subsection{A structure not listed (Family 9)}
+\pending{scans A, B, C over the record.}
+
+\subsection{The coefficient on our cut (PRICE-FORM-1 main test, PRICE-FORM-2)}
+\pending{PRICE-FORM-1 levels 5 and 6 and its branch; then PRICE-FORM-2's grid, calibration and branch.}
+
+\begin{center}\small
+\begin{tabular}{lccccc}
+\toprule & $I$ & $A$ & $E$ & $\delta$ & branch\\\midrule
+PRICE-FORM-1 (Aitken on 3, 4, 5) & & & & & \\
+PRICE-FORM-2 (rung C) & & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{How the other cuts' prices are built (PRICE-FORM-1 secondary test; PRICE-FORM-2 controls)}
+\pending{census level 2 at offset 0; PRICE-FORM-2 controls.} The 11 single-step shifts, the 34 pair terms with their ratios to the larger shift, and each control's $A$, $E^{\rm ctrl}$ and nearest $p/q$.
+
+\section{Prior work and convergent findings}
+
+\paragraph{Credited, as earned convergence.} The credits of the Introduction stand first: the walk, band and bound \cite{CJWW}, reached here independently as the symmetric order of three one-direction steps, so that Proposition~\ref{p:speed} is their bound carried to every reading of the beat; the palindromic order \cite{FGML,FGLB} and its origin in Strang's splitting \cite{Strang} of Trotter's formula \cite{Trotter}; the one-pass walk \cite{BB,MB1} and its direction dependence \cite{MB2}; the problem and its size \cite{CPSUV}, with Lorentz-invariant discreteness \cite{DHS} as the other way out; offsets as time frames \cite{AO,HLW}. The census's refinement map reads on one braid what Dittrich's cylindrical consistency asks across discretizations \cite{Dittrich}. The extrapolations are Richardson's \cite{Richardson} and Aitken's \cite{Aitken}.
+
+\paragraph{Close relatives by method.} The one-loop renormalisation of the speed of light for anisotropic lattice quark actions \cite{GS} and of the classical velocity in lattice heavy-quark theory \cite{MO} are computations of the same kind for other lattices. Neither carries this number or this form.
+
+\paragraph{New on the searches made.} The band price $0.0205138$ and its closed form $(16\ln3-3)/(72\pi^2)$; the derivation of its regulator-free form from the beat's nodes and first band; the census of the beat's readings, its two clocks and its conditions.
+
+\section{Conclusion}
+
+On the beat the interacting walk slows by one number, $0.0205$ per unit of coupling, alike in the three directions, with no regulator in it. Its closed form is $(16\ln3-3)/(72\pi^2)$. The same walk read on finer cuts pays less; ours is the coarsest cut and the dearest of the four priced. WORLDS-CENSUS-1 reads whether the readings of one braid share a conserved total; PRICE-FORM-1 and PRICE-FORM-2 read $32/9$ on our cut to $10^{-6}$.
+
+\section*{Disclosure}
+AI-assisted research by a non-physicist, stated openly.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Paper1} E.~Moore, The spherical-cone walk of Cedzich, Joye, Werner and Werner as a palindromic split step, and its offset family: where the isotropic speed bound holds, in preparation (2026).
+\bibitem{Paper3} E.~Moore, Three frames with the axes cycled: the beat of the palindromic walk, exact thirds, and the turn fraction between steps, in preparation (2026).
+\bibitem{PF1} WORLDS-CENSUS-1 stake, rulings and code notes; PRICE-FORM-1 stake and amendments 1, 2; PRICE-FORM-2 stake (reviewed text), \path{conformance/unify/} at \url{https://github.com/CIRISAI/CIRISHolon} (2026).
+\bibitem{SpecL2} The kernel, L2: the band price on the three-frame beat for any cut, \path{engine/kernel/SPEC_L2.md}, ibid.\ (2026).
+\bibitem{CJWW} C.~Cedzich, A.~Joye, A.~H.~Werner, R.~F.~Werner, Exponential tail estimates for quantum lattice dynamics, \emph{Ann.\ Henri Poincar\'e} \textbf{27}, 2843--2870 (2026; online 2025), arXiv:2408.02108.
+\bibitem{FGML} F.~Fillion-Gourdeau, S.~MacLean, R.~Laflamme, Algorithm for the solution of the Dirac equation on digital quantum computers, \emph{Phys.\ Rev.\ A} \textbf{95}, 042343 (2017), arXiv:1611.05484.
+\bibitem{FGLB} F.~Fillion-Gourdeau, E.~Lorin, A.~D.~Bandrauk, Numerical solution of the time-dependent Dirac equation in coordinate space without fermion-doubling, \emph{Comput.\ Phys.\ Commun.} \textbf{183}, 1403 (2012), arXiv:1107.4650.
+\bibitem{Strang} G.~Strang, On the construction and comparison of difference schemes, \emph{SIAM J.\ Numer.\ Anal.} \textbf{5}, 506 (1968).
+\bibitem{Trotter} H.~F.~Trotter, On the product of semi-groups of operators, \emph{Proc.\ Amer.\ Math.\ Soc.} \textbf{10}, 545 (1959).
+\bibitem{BB} I.~Bialynicki-Birula, Weyl, Dirac, and Maxwell equations on a lattice as unitary cellular automata, \emph{Phys.\ Rev.\ D} \textbf{49}, 6920 (1994), arXiv:hep-th/9304070.
+\bibitem{MB1} L.~Mlodinow, T.~A.~Brun, Discrete spacetime, quantum walks and relativistic wave equations, \emph{Phys.\ Rev.\ A} \textbf{97}, 042131 (2018), arXiv:1802.03910.
+\bibitem{MB2} L.~Mlodinow, T.~A.~Brun, Bounds on QCA lattice spacing from data on Lorentz violation, arXiv:2506.20136 (2025).
+\bibitem{CPSUV} J.~Collins, A.~Perez, D.~Sudarsky, L.~Urrutia, H.~Vucetich, Lorentz invariance and quantum gravity: an additional fine-tuning problem?, \emph{Phys.\ Rev.\ Lett.} \textbf{93}, 191301 (2004), arXiv:gr-qc/0403053.
+\bibitem{Polchinski} J.~Polchinski, Comment on ``Small Lorentz violations in quantum gravity: do they lead to unacceptably large effects?'', arXiv:1106.6346 (2011).
+\bibitem{Hohensee} M.~A.~Hohensee et al., Improved constraints on isotropic shift and anisotropies of the speed of light using rotating cryogenic sapphire oscillators, arXiv:0809.3442.
+\bibitem{KR} V.~A.~Kosteleck\'y, N.~Russell, Data tables for Lorentz and CPT violation, \emph{Rev.\ Mod.\ Phys.} \textbf{83}, 11 (2011), arXiv:0801.0287.
+\bibitem{DHS} F.~Dowker, J.~Henson, R.~D.~Sorkin, Quantum gravity phenomenology, Lorentz invariance and discreteness, \emph{Mod.\ Phys.\ Lett.\ A} \textbf{19}, 1829 (2004), arXiv:gr-qc/0311055.
+\bibitem{AO} J.~K.~Asb\'oth, H.~Obuse, Bulk-boundary correspondence for chiral symmetric quantum walks, \emph{Phys.\ Rev.\ B} \textbf{88}, 121406(R) (2013), arXiv:1303.1199.
+\bibitem{HLW} E.~Hairer, C.~Lubich, G.~Wanner, \emph{Geometric Numerical Integration}, 2nd ed., Springer (2006).
+\bibitem{Dittrich} B.~Dittrich, From the discrete to the continuous: towards a cylindrically consistent dynamics, \emph{New J.\ Phys.} \textbf{14}, 123004 (2012), arXiv:1205.6127.
+\bibitem{Richardson} L.~F.~Richardson, J.~A.~Gaunt, The deferred approach to the limit, \emph{Phil.\ Trans.\ R.\ Soc.\ A} \textbf{226}, 299 (1927).
+\bibitem{Aitken} A.~C.~Aitken, On Bernoulli's numerical solution of algebraic equations, \emph{Proc.\ R.\ Soc.\ Edinburgh} \textbf{46}, 289 (1926).
+\bibitem{GS} S.~Groote, J.~Shigemitsu, One loop self energy and renormalization of the speed of light for some anisotropic improved quark actions, \emph{Phys.\ Rev.\ D} \textbf{62}, 014508 (2000), arXiv:hep-lat/0001021.
+\bibitem{MO} J.~E.~Mandula, M.~C.~Ogilvie, arXiv:hep-lat/9602004 (lattice heavy-quark theory, renormalisation of the classical velocity).
+\end{thebibliography}
+\end{document}

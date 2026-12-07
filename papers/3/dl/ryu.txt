@@ -1,0 +1,1044 @@
+CNU-AST-95-1
+
+Numerical Magnetohydrodynamics in Astrophysics:
+Algorithm and Tests for Multi-Dimensional Flow1
+
+astro-ph/9505073 17 May 95
+
+Dongsu Ryu
+Department of Astronomy and Space Science, Chungnam National University,
+Daejeon 305-764, Korea
+T. W. Jones and Adam Frank
+School of Physics and Astronomy, University of Minnesota, Minneapolis, MN 55455
+
+ABSTRACT
+We present for astrophysical use a multi-dimensional numerical code to solve the
+equations for ideal magnetohydrodynamics (MHD). It is based on an explicit nite
+di erence method on an Eulerian grid, called the Total Variation Diminishing (TVD)
+scheme, which is a second-order-accurate extension of the Roe-type upwind scheme.
+Multiple spatial dimensions are treated through a Strang-type operator splitting. The
+constraint of a divergence-free eld is enforced exactly by calculating a correction via a
+gauge transformation in each time step.
+Results from two-dimensional shock tube tests show that the code captures correctly discontinuities in all three MHD waves families as well as contact discontinuities. The numerical viscosities and resistivity in the code, which are useful in order to
+understand simulations involving turbulent ows, are estimated through the decay of
+two-dimensional linear waves. Finally, the robustness of the code in two-dimensions is
+demonstrated through calculations of the Kelvin-Helmholtz instability and the OrszagTang vortex.
+Subject headings: hydromagnetics - magnetohydrodynamics:MHD - methods:numerical
+- shock waves
+
+1 Submitted to the Astrophysical Journal
+
+{2{
+
+1. INTRODUCTION
+In recent years upwind nite di erence schemes based on ideal gas conservation laws have been
+popular for solving compressible hydrodynamic conservation equations, mainly due to their ability
+to sharply capture discontinuities and also to the robustness of the schemes. Several examples
+include Godunov's Scheme (Godunov 1959), MUSCL scheme (Van Leer 1979), Roe Scheme (Roe
+1981), TVD scheme (Harten 1983), PPM scheme (Colella & Woodward 1984), and ENO scheme
+(Harten et al. 1987). A comparative review for some of these schemes can be found in Woodward
+& Colella (1984). Such methods have been very e ectively applied to many astrophysical problems
+(e.g., cosmological hydrodynamics with the TVD scheme (Ryu et al. 1993), accretion ow with the
+ENO scheme (Ishii et al. 1993), supernova remnants (Chevalier, Blondin & Emmering 1992) and
+astrophysical convection (Porter & Woodward 1994) with the PPM scheme).
+As important as these hydrodynamical tools have been, there are many applications that
+fundamentally depend on the presence of magnetic elds and an ionized, conducting character of the
+medium under investigation. To the extent that these media can be treated through continuum uid
+mechanics, this means one must work with magnetohydrodynamic (MHD) equations rather than
+hydrodynamic equations. But, due to the intrinsic complexity of the MHD ows, the development
+of numerical techniques to solve MHD equations has been slower than for hydrodynamics. For
+instance, until now most numerical schemes have been based on methods dependent on arti cial
+viscosity to form shocks(e.g., DeVore 1991; Lind, Payne & Meier 1991; Stone & Norman 1992).
+Those schemes have been used successfully in astrophysical applications (e.g., Lind et al. 1989;
+Stone & Norman 1994). However, since past experience with fully conservative, high-order upwind
+hydrodynamic schemes found those to be superior in many applications (Woodward & Colella 1984),
+it is naturally interesting to extend such schemes to solve MHD conservation equations. Several
+investigators who have worked in recent years on the development of high-order, conservative,
+upwind di erencing schemes for MHD include Brio & Wu (1988), Zachary & Colella (1992),
+Zachary, Malagoli, & Colella (1994), and Dai & Woodward (1994a,1994b). Brio & Wu applied
+Roe's approach to the MHD equations. Zachary and collaborators used the BCT scheme (Bell,
+Colella, & Tragenstein 1989) to estimate uxes in MHD conservation equations. Dai & Woodward
+applied the PPM scheme to MHD. One of the special concerns in developing a scheme for MHD
+is the fact that the equations may have solutions at which they are no longer strictly hyperbolic,
+meaning some of the characteristic speeds become locally degenerate.
+In a previous work (Ryu & Jones 1995), we described a one-dimensional conservative numerical
+code to solve the equations for ideal magnetohydrodynamics. It is based on an explicit nite
+di erence scheme on an Eulerian grid, called the Total Variation Diminishing (TVD) scheme
+(Harten 1983), which is a second-order-accurate extension of the Roe-type upwind scheme. Tests
+using an extensive set of MHD shock tube problems showed that the one-dimensional code can
+resolve strong shocks within 2-4 cells; weaker shocks, especially slow shocks are somewhat broader.
+Contact and tangential discontinuities also require more cells for capture.
+
+{3{
+This code provides a promising rst step to a useful computational tool. However, there
+are only a very limited number of practical applications that can be studied under the planar
+symmetry constraint. Most real ows will depend on structures in at least two or, more likely, in
+three spatial dimensions. Thus, general application of our code requires that it be extended to a
+multi-dimensional form. In this paper, we describe this extension. In the multi-dimensional code,
+multiple spatial dimensions are treated through a Strang-type operator splitting (Strang 1968).
+The constraint of a divergence-free eld is enforced exactly by calculating a correction via a gauge
+transformation in each time step (Brackbill & Barnes 1980).
+This scheme should have many interesting application to astrophysical problems. We have
+already applied the one-dimensional version of our code successfully to the rst time dependent
+study of di usive cosmic-ray acceleration in oblique MHD shocks (Frank, Jones & Ryu 1994, 1995a).
+We demonstrated that inclusion of magnetic elds in the uid dynamics introduces a number of
+e ects, including some that are subtle and not apparent except in a time dependent simulation.
+With the new multi-dimensional code described here, we can extend that analysis to include such
+important issues as the evolution of unstable MHD cosmic-ray shocks. Tests we describe below
+illustrate some of the other kinds of problems that can be addressed with the code. We have
+underway a study of the nonlinear evolution of the MHD Kelvin-Helmholtz instability (Frank,
+Jones & Ryu 1995b), for example.
+This paper is organized in the following way. In x2, we describe the extension of the onedimensional code into a multi-dimensional form, including the operator splitting scheme and the
+correction to preserve r B = 0. In x3, we present the results of numerical tests performed with the
+two-dimensional version of the code, including shock tube problems, the decay of linear waves, the
+growth of the Kelvin-Helmholtz instability, and evolution of the Orszag-Tang vortex. Our ndings
+are summarized in x4.
+
+2. THE NUMERICAL SCHEME
+2.1. The MHD Equations
+MHD describes the behavior of the combined system of a conducting uid and magnetic elds in
+the limit that the displacement current and the separation between ions and electrons are neglected.
+So, the MHD equations represent coupling of the equations of uid dynamics with the Maxwell's
+equations of electrodynamics. Here, we describe a numerical scheme to calculate the evolution of
+the following ideal MHD equations, where the e ects of electrical resistivity, viscosity, and thermal
+conductivity are dropped,
+@ + r  (v) = 0;
+(2:1)
+@t
+@ v + v  rv + 1 rp 1 (r  B)  B = 0;
+(2:2)
+
+@t
+
+
+
+
+
+{4{
+
+@p + v  rp + pr  v = 0;
+@t
+@ B r  (v  B) = 0;
+@t
+
+(2:3)
+(2:4)
+
+(see Jackson (1975) for the derivation of the equations). Here, we have chosen units so that factor
+of 4 does not appear in the equations. An additional explicit constraint r  B = 0 is imposed
+to account for the absence of magnetic monopoles. Although that constraint is included in the
+derivation of equation (2.4), it generally cannot be maintained precisely in di erenced forms of
+that equation, even when one works with an exactly conservative scheme as we will outline.
+In Cartesian geometry, the above equations are written in conservative form as
+
+@ q + @ Fx + @ Fy + @ Fz = 0;
+@t @x @y @z
+0
+1
+vx
+B
+CC
+vx2 + p Bx2
+B
+B
+CC
+B
+vx vy BxBy
+B
+CC
+B
+v
+v
+B
+B
+x
+z
+x
+z
+B
+CC
+Fx = BB
+CC
+0
+B
+B
+CC
+By vx Bxvy
+B
+B
+CA
+@
+Bz vx Bxvz
+(E + p )vx Bx (Bx vx + By vy + Bz vz ) ;
+
+(2:5)
+
+0  1
+BB vx C
+BB v C
+C
+BB y C
+C
+C
+v
+z
+B
+q = BB Bx CCC
+(2:6)
+BB C
+BB By C
+C
+@ Bz C
+A
+E ;
+with Fy and Fz obtained by properly permuting indices. Here, the total pressure and the total
+energy are given by
+
+
+(2:7)
+p = p + 12 Bx2 + By2 + Bz2 ;
+
+
+
+
+E = 12  vx2 + vy2 + vz2 + p 1 + 21 Bx2 + By2 + Bz2 :
+(2:8)
+
+With the state vector, q , and the ux functions, Fx (q ), Fy (q ), and Fz (q ), the Jacobian matrices,
+Ax (q) = @ Fx =@ q, Ay (q) = @ Fy =@ q, and Az (q) = @ Fz =@ q, are formed. The system of
+equations is called hyperbolic if all the eigenvalues of the Jacobian matrices are real and distinct
+and the corresponding set of right eigenvectors is complete (Je rey & Taniuti 1964). The MHD
+equations form a non-strictly hyperbolic system, meaning that some eigenvalues may coincide at
+some points.
+
+2.2. The One-Dimensional Code
+The procedure to build a one-dimensional MHD code based on the TVD scheme was described
+in detail in our previous paper (Ryu & Jones 1995). Here, we brie y summarize it and mention
+
+{5{
+optimizations for the multi-dimensional extension. To start, we consider a plane-symmetric, onedimensional ow exhibiting variation along the x-direction. The rst step to build the code is to
+nd the eigenvalues and the right and left eigenvectors of the Jacobian matrix, Ax (q ). The seven
+eigenvalues a1 ;    ; a7 in non-increasing order are
+
+a1;7 = vx  cf ; a2;6 = vx  ca; a3;5 = vx  cs; a4 = vx ;
+(2:9)
+where cf , ca , cs are the fast, Alfven, and slow characteristic speeds. The quantities a1 ;    ; a7
+
+represent the seven speeds with which information is propagated locally by three MHD wave families
+and an entropy mode. The three characteristic speeds are expressed as
+
+93 21
+2 8
+v
+!
+u
+2
+>
+>
+2
+2
+2
+2
+2
+2
+<
+=7
+2
+u
+Bx + By + Bz t 2 Bx + By + Bz
+1
+B
+6
+2
+x
+2
+a
++
+cf;s = 4 2 >a +
+
+4
+a
+
+
+>
+:
+;5
+;
+and
+s 2
+ca = Bx
+;
+with the sound speed,
+s
+a = p
+:
+
+(2:10)
+(2:11)
+(2:12)
+
+The corresponding eigenvectors are given, for example, in Je rey & Taniuti (1964). However,
+near a point where either Bx = 0 or By = Bz = 0, the eigenvectors are not well de ned, with
+elements becoming singular. By renormalizing the eigenvectors, the singularities can be removed.
+The renormalized eigenvectors are given in Brio & Wu (1988) and Ryu & Jones (1995).
+In a code based on the TVD scheme, the physical quantities are referred to the cell centers while
+the uxes are computed on the cell boundaries. Implementation of Roe's linearization technique
+would result in a particular averaged form of the physical quantities on the cell boundaries (Roe
+1981). However, as pointed out by Brio & Wu (1988), it is not possible to derive this particular
+analytic form of the averaged quantities in MHD for general cases with an adiabatic index 6= 2.
+Instead, we modify Roe's scheme and use i+ 12 , vx;i+ 12 , vy;i+ 12 , vz;i+ 12 , By;i+ 21 , Bz;i+ 12 , pi+ 1
+2
+on the cell boundaries with the arithmetic averages at i and i + 1. Then, other quantities like
+momentum, gas pressure, total energy, etc are calculated by combining those quantities. Our tests
+for cases with = 2 indicated that the above simple averaging would do just as well when compared
+to the full implementation of Roe's linearization technique, as already suggested for the original
+hydrodynamic code by Harten (1983).
+The state vector q n at the time step n is updated by calculating the modi ed ux fx at the
+cell boundaries as follows:
+n
+(2:13)
+Lx qin = qin tx (fx;i+ 12 fx;i 12 );
+
+{6{
+
+h
+
+i
+
+fx;i+ 12 = 12 Fx (qin) + Fx (qin+1)
+
+7
+x X
+n
+k;i+ 21 Rk;i+ 21 ;
+2tn
+
+!
+
+k=1
+
+(2:14)
+
+tn an +
+Q
+(2:15)
+k;i
+k x k;i+ 21 k;i+ 12 k;i+ 21 (gk;i + gk;i+1);
+n
+n
+n
+(2:16)
+k;i+ 12 = Lk;i+ 21  (qi+1 qi );
+8 g +1 g
+>
+<
+for k;i+ 1 =
+6 0
+2
++ 21 ;
+(2:17)
+=
+1
+k;i+ 2 >
+: 0;
+for k;i+ 1 = 0
+2
+;
+
+
+
+gk;i = sign(~gk;i+ 21 ) max 0; min jg~k;i+ 21 j; g~k;i 12 sign(~gk;i+ 21 )
+(2:18)
+;
+"
+n n 2#
+n n
+
+t
+
+t
+1
+g~k;i+ 21 = 2 Qk ( x ak;i+ 12 ) ( x ak;i+ 21 ) k;i+ 21
+(2:19)
+;
+( 2
+(2:20)
+Qk () = 4" + "; for jj < 2"
+jj;
+for jj  2" ;
+8 0:3; for k = 1 and 7
+>
+>
+<
+" = > 0:1; for k = 2 and 6
+(2:21)
+0
+:
+45
+;
+for
+k
+=
+3
+and
+5
+>
+:
+0:0 for k = 4
+:
+Here, ak , Rk , Lk are the seven eigenvalues in (2.9) and the corresponding right and left
+eigenvectors. The time step tn is restricted by the usual Courant condition for the stability,
+n 1 j + cn 1 ) with Ccour < 1. Typically we use Ccour = 0:6, although
+tn = Ccourx=Max(jvx;i
++2
+f;i+ 2
+values up to 0:9 seems to be sucient for most calculations. Note that the " and Ccour values in
++ 21 =
+
+k;i
+
+k;i
+
+k;i
+
+(2.20) as optimized for the multi-dimensional code are di erent from those recommended for the
+one-dimensional code (Ryu & Jones 1995). Our tests showed that procedures to steepen contact
+discontinuities and rotational discontinuities similar to those suggested in the original TVD paper
+by Harten (1983) do not work very well in this context. They produce spurious numerical oscillations that can signi cantly degrade the solution. So, we do not include contact steepener and
+rotational steepener routines in our multi-dimensional MHD code.
+
+2.3. The Multi-Dimensional Extension
+The multi-dimensional extension has been done through a Strang-type directional splitting
+(Strang 1968). In each time step, multi-dimensional derivatives are split into a set of onedimensional derivatives, with variations in other directions ignored temporarily. Then, each row
+
+{7{
+and column in the grid is treated as if it were a one-dimensional problem. Updating the ow
+quantities along each row is done using the one-dimensional code described in the previous section.
+The parallel (to the direction of the row) component of magnetic eld is kept constant and only
+the perpendicular component is updated. One complete time step updating the full state vector
+qn to qn+1 in each cell is composed of updating it along two or three directions, as appropriate.
+For instance, in three-dimensional Cartesian geometry, the state vector is updated along x, y , and
+z-directions, so
+qn+1 = Lz Ly Lx qn:
+(2:22)
+In order to maintain second-order accuracy, the order of directional passes is permuted by
+the Strang-type prescription: Lz Ly Lx , Lx Ly Lz , Lx Lz Ly , Ly Lz Lx , Ly Lx Lz , and then
+Lz Lx Ly , for example. The time step is restricted to satisfy the Courant condition along each
+row in three directions. It is calculated at the start of the above permuting sequence and used
+through one complete sequence.
+
+2.4. Ensuring r  B = 0
+The condition r  B = 0 is, of course, a necessary initial constraint in multi-dimensional
+MHD ows and should be preserved during their evolution. While the di erential MHD equations
+formally ensure r B = 0, the numerical errors due to discretization and operator splitting can lead
+to non-zero divergence over time. Physically, this is due to the fact that even though schemes such
+as this one are exactly conservative of the uxes in equation (2.6) on the cell boundaries crossing
+each directional pass, nothing maintains a constant magnetic ux in the Gauss's Law sense across
+the entire surface of each cell. That is, nothing forces conservation of magnetic charge over a nite
+cell during the entire time step. This error usually grows exponentially during the computations,
+causing an arti cial force parallel to the magnetic eld and destroying the correct dynamics of the
+ows (see e.g., Schmidt-Voigt 1987).
+Zachary, Malagoli, & Colella (1994) described that, by using the modi ed form of the MHD
+equations originally suggested in Brackbill & Barnes (1980), the error in r  B could be kept
+small enough in their code that their tests showed no discernible di erences with and without the
+correction for non-zero r  B . So they abandoned the correction in their code. However, since the
+modi ed form is not suitable for our code and it does not remove r  B completely anyway, we
+enforce r  B = 0 explicitly by a simple transformation. First we solve for the potential, , de ned
+by the Poisson equation
+r2 + r  B = 0:
+(2:23)
+Here, B is the updated magnetic eld obtained by the procedure already outlined. Then we
+compute the corrected magnetic eld, de ned as B c = B + r, for which r B c = 0, as required.
+
+{8{
+The di erence form of the above Poisson equation in two-dimensional Cartesian geometry is
+i+2;j 2i;j + i 2;j i;j +2 2i;j + i;j 2
++
+4 (x)2
+4 (y )2
+=
+
+Bx;i+1;j Bx;i 1;j By;i;j +1 By;i;j 1 !
++
+2x
+2y
+;
+
+(2:24)
+
+To solve the above di erence equation, we employ a suitably selected rapid technique. On a
+Cartesian grid, for example, we can take advantage of the fact from the Fourier transform derivative
+theorem that FFTs (fast Fourier transforms) can provide an exact solution to i;j from equation
+(2.23) if the eld structure is periodic on some space (e.g., Bracewell 1986). Even if the magnetic
+eld is not periodic on the computational box of interest, it is often possible to create such a
+structure for this transformation by doubling the box size for this step only and choosing an
+appropriate symmetry within the extended space. According to our tests, the cost to enforce
+r  B = 0 explicitly is reasonable, taking <
+5% of the total CPU time in cases with periodic
+boundaries on the computational space. With others, like re ecting or continuous boundaries, that
+require an extended space the cost to enforce r  B = 0 is <
+30% of the total CPU time.
+The present version of the multi-dimensional MHD TVD code runs at  400 MFlops on a single
+Cray C90 processor, although it is not speci cally optimized for the machine. This corresponds to
+an update rate of  2  105 cells/sec for the one-dimensional version and  105 cells/sec for the
+two-dimensional version.
+
+3. TESTS
+In this section we brie y describe several tests we have carried out to determine the characteristics of the code and its suitability for practical application. We aim to examine the ability of
+the code to handle all three MHD wave families as well as its performance in computing complex
+ows. In addition we will estimate the e ects of numerical viscosity and electrical resistivity. For
+each of these tests we assume an adiabatic index, = 5=3 and a Courant constant, Ccour = 0:6:
+
+3.1. Shock Tube tests
+Extensive tests of the code have been done with MHD shock tube problems, using a twodimensional Cartesian grid and various orientations of the structures with respect to the grid.
+Here we describe tests performed in a two-dimensional box with x = [0; 1] and y = [0; 1], where
+structures like discontinuities and waves propagate along the diagonal line joining x = y = 0 and
+x = y = 1. We present two tests. One includes only two (x and y) components of magnetic eld
+and velocity, so that they are con ned in the computational plane. The second includes all three
+
+{9{
+components. The results from the numerical calculations are marked with dots in Figures 1 and
+2. They can be compared with analytic solutions from the nonlinear Riemann solver described in
+Ryu and Jones (1995), plotted here with lines. Structures are measured along the diagonal line
+joining x = y = 0 and x = y = 1. The plotted quantities are density, gas pressure, total energy, vk
+(velocity parallel to the diagonal line; i.e., parallel to the wave normal), v? (velocity perpendicular
+to the diagonal line but still in the computational plane), vz (velocity in the direction out of plane),
+and the analogous magnetic eld components, Bk , B? , and Bz .
+The rst test in Fig. 1 has been done with two-dimensional magnetic eld and velocity vectors
+in the x y plane. In this case the sign of the perpendicular magnetic eld (B? ) remains unchanged
+p
+across the structures. The initial left state is (, vkp, v? , vz , B? , Bz , E ) =p(1, 10, 0, 0, 5= 4 ,
+0, 20) and the initial right state is (1, 10, 0, 0, 5= 4 , 0, 1), with Bk = 5= 4 . Fig. 1a in Ryu
+& Jones (1995) illustrates a solution to this problem with the one-dimensional MHD TVD
+p code.
+The calculation has been done using 256  256 cells, and plots correspond to time t = 0:08 2. The
+structure is bounded by a left and right facing fast shock pair. There are also a left facing slow
+rarefaction, a right facing slow shock and a contact discontinuity. Three anomalous points visible
+in the v? plot are due to the error induced in the subtraction of two
+p big numbers to get a small
+number. Note that v? has been calculated with v? = ( vx + vy )= 2 and vx and vy are, at least,
+an order of magnitude larger than v? in preshock regions. As expected from the two-dimensional
+nature of the magnetic eld and velocity structure, there is no rotational discontinuity. In this test
+the fast shocks are strong, with a large parallel velocity jump, [vk ]. The density, parallel velocity
+and pressure jumps in the slow shock are weak, so that this feature is mainly apparent through the
+jumps in the tangential velocity, [v? ] and tangential magnetic eld, [B? ]. The capture of shocks
+and the contact discontinuity here are virtually the same as with the one-dimensional code.
+The second test in Fig. 2 involves all three components of both magnetic eld and velocity,
+with the magnetic eld plane rotated across the initial discontinuity (such calculations are often
+described as 2 + 1=2 dimensional). This test is also presented as Fig. 2a in Ryu & pJones (1995).
+p
+The initial left state is (, vk , v? , vz , B? , Bzp
+, E) = p
+(1:08, 1:2, 0:01, 0:5, 3:p
+6= 4 , 2= 4 ,
+0:95) and the initial right state is (1, 0, 0, 0, 4= 4 , 2= 4 , 1), with Bk = 2= p4 . Again the
+calculation has been done using 256256 cells, and plots correspond to time t = 0:2 2. Fast shocks,
+rotational discontinuities, and slow shocks propagate from each side of the contact discontinuity.
+Here, the rotation of the magnetic eld across the initial discontinuity generates two rotational
+discontinuities. Again, the structures are captured by the two-dimensional code very similarly to
+what we found with the one-dimensional code.
+We also carried out many of the other shock tube tests described in Ryu & Jones with this code,
+including rarefactions of both fast and slow wave families. Generally the solutions are comparable
+to those seen there. In summary, then, results from multi-dimensional shock tube tests show that
+the code captures correctly discontinuities and rarefaction waves in all three MHD wave families,
+as well as that carried with the entropy mode.
+
+{ 10 {
+
+3.2. Decay of Linear Waves
+Our conservation equations (2.5-2.6) refer to ideal MHD without the e ects of viscosity,
+electrical resistivity, and thermal conductivity. However, in numerical calculations on a discrete
+grid, di usion of magnetic eld and momentum across cell boundaries is unavoidable and introduces
+e ective numerical electrical resistivity and viscosity. Energy di usion also occurs and produces
+numerical thermal conductivity. But, the e ects of the numerical thermal conductivity are mostly
+small compared to those of the numerical viscosity and electrical resistivity.
+In order to estimate the properties of the numerical resistivity and viscosity in the multidimensional MHD code, we have followed the decay of two-dimensional Alfven, fast, and slow
+waves in numerical calculations and compared their decay rates to the predicted rates in a viscous,
+resistive uid. The MHD equations for a viscous, resistive uid can be written as
+
+@ + r  (v) = 0;
+(3:1)
+@t
+@ v + v  rv + 1 rp 1 (r  B)  B = 1 @  ;
+(3:2)
+@t
+
+
+ k ik
+@p + v  rp + pr  v = ( 1)  @ v ;
+(3:3)
+ik k i
+@t
+@ B r  (v  B) = r2B:
+(3:4)
+@t
+In these equations,
+
+
+2
+ik =  @k vi + @i vk 3 ik r  v + ik r  v
+(3:5)
+is the viscosity tensor, where  and  are the dynamic shear and bulk viscosity, respectively,  is
+the electrical resistivity, and @k = @=@xk .
+In the test of the decay of Alfven (shear) waves, we have used a standing wave formed along
+the grid diagonal with initial conditions
+
+
+
+vz = vampca sin kxx + ky y ;
+ = p = vx = vy = Bx = By = Bz = 0;
+(3:6)
+in a stationary background with o = 1, po = 1, and B = Bo x^ with Bo = 1. This gives
+characteristic speeds, a = 1:291 and ca = 0:7071. The calculations have been done in a square
+periodic box with size L = 1 using 8  8, 16  16, 32  32, 64  64, 128  128, and 256  256
+cells. qThe x and yp-wavenumbers have been set to kx = ky = 2=L, so the total wavenumber
+k = kx2 + ky2 = 2(2=L), and the initial peak amplitude has been set to vamp = 0:1. The
+predicted complex frequency of the wave is
+s
+2
+
+ 
+i
+2
+(3:7)
+! = 2  +  k  cak 1 4c12   k2
+o
+a o
+;
+
+{ 11 {
+so the decay rate is
+
+1   +  k2
+=
+a 2 
+:
+
+o
+
+(3:8)
+
+The e ect of the shear viscosity and the electrical resistivity on Alfvenic turbulence of scale, L, is
+measured through a Reynolds number de ned by
+
+ 
+2
+(3:9)
+Ra  caL 12  +  = 8L ca
+o
+a:
+When the Reynolds number corresponding to L is large the uid should be able to maintain on
+that scale a turbulent ow whose properties are not controlled by the properties of the viscosity
+and resistivity.
+In a similar fashion we have set up tests of the decay of compressive waves. Each involves
+standing waves formed on the grid diagonal. For the fast wave we used initial conditions
+
+c2f
+
+
+vy = c2 B2 = vampcf sin kx x + ky y ;
+f o o
+ = p = vz = Bx = By = Bz = 0:
+(3:10)
+
+
+
+vx = vampcf sin kx x + ky y ;
+
+For the slow wave we set up initial conditions
+
+2
+
+
+vy = c2 cBs2 = vampcs sin kxx + ky y ;
+s o o
+ = p = vz = Bx = By = Bz = 0:
+(3:11)
+
+
+
+vx = vampcs sin kxx + ky y ;
+
+The same background con guration and computational box have been used as in the case of
+Alfven waves. For comparison, the characteristic wave speeds are cf = 1:518 and cs = 0:6013.
+In compressive waves with a large wave amplitude, nonlinear e ects become important (e.g.,
+steepening), so a smaller initial peak amplitude, vamp = 10 4, has been used. The derivation
+of the predicted frequency and decay rate of the fast and slow waves in a viscous, resistive uid is
+complicated. The analytic expressions can be obtained only up to the rst order of ,  , and  , in
+the limit
+ k;  k; and  k  c ; c ; c ; or a;
+(3:12)
+f a s
+
+
+
+
+o
+
+o
+
+o
+
+a condition usually satis ed. The resulting decay rate for fast waves is
+" 
+ B2 
+1   
+  #
+2
+
+
+k
+7
+2
+o
+2
+2
+f =  2 2  cf 3 o + o +  o o ca 3 o + o a o +  ; (3:13)
+2 cf cs
+while the decay rate for slow waves is
+" 2
+1      
+ 7   #
+2
+B
+
+k
+o
+2
+2
+2
+(3:14)
+s =  2 2  o o + ca 3 o + o + a o +  cs 3 o + o + 
+:
+2 cf cs
+
+{ 12 {
+As in the case of Alfven waves, we de ne Reynolds numbers
+8 2 cf
+for the decay of fast waves
+
+Rf  L
+f
+
+(3:15)
+
+2
+Rs  8L cs
+s
+
+(3:16)
+
+and for the decay of slow waves.
+Fig. 3 shows an example from a 32  32 cell test of the decay of a linear wave, an Alfven wave
+in this case. In most calculations, including this one, the decay pattern ts well to an exponential
+form, giving well-de ned decay rates.
+In Fig. 4, the normalized decay rates and Reynolds numbers in the tests using Alfven, fast,
+and slow waves are plotted as a function of the number of cells spanning the length L. Good ts of
+2 and R / n2 are possible, con rming that our code has second-order accuracy.
+the form / ncells
+cells
+Ryu & Goodman (1994) carried out analogous tests for the hydrodynamic TVD code by examining
+decay of two-dimensional sound waves and plane shear ows (Ryu & Goodman 1994). Those tests
+also produce a numerical Reynolds number that scales as R / n2cells. In the case with a relatively
+strong eld examined here (the plasma  po =(Bo2 =2) = 2), the numerical Reynolds number that
+applies to a particular number of cells is, on average, roughly 20 -30 times smaller than that in the
+hydrodynamic TVD code.
+However, the amount of numerical dissipation also depends on background con guration,
+especially on background eld strength in MHD codes. So we have followed the decay of a fast wave
+in a background with di erent magnetic eld strength (Bo ). The fast wave becomes a sound wave,
+if Bo = 0. We have used Bo = 10, 3, 1, 0:3, 0:1, 0:03, 0:01 0:003, 0:001, and 0 (so = 2  10 2,
+  , 2  106, and 1) with 128  128 cells. For Bo = 0, the hydrodynamic TVD code has been
+used (Harten 1983; Ryu and Goodman 1994). Except Bo , the background con guration is same
+as that used in the test in Fig. 4. Fig. 5 shows the resulting normalized decay rate and Reynolds
+number as functions of . Here, the normalized decay rate is biggest around = 1, which is the
+case of the test in Fig. 4. The reason why the normalized decay rate is decreased with decreasing
+for <
+1 is because the fast wave speed increases faster than the decrease in the decay rate. The
+decay rate in the MHD TVD code converges as goes 1. But still it is signi cantly larger than
+that in the hydrodynamic TVD code. This is because the MHD TVD code does not reduce exactly
+to the hydrodynamic TVD code even B = 0. There are 7 characteristic elds in MHD, and 5
+characteristic elds for hydrodynamics are recovered by combining them properly, as was described
+in Ryu and Jones (1995). This procedure puts in some additional numerical di usion.
+The above tests mean that to reach an inertial range simulations of MHD turbulence, especially
+with strong eld (  1), would need to resolve ne structures with more cells than those of
+hydrodynamic turbulence. That could be an important aspect of such calculations. We suspect that
+this will be a common property of many numerical schemes, but are not aware of any previously
+
+{ 13 {
+published tests that address the issue. Computations primarily concerned with MHD shocks,
+however, can be conducted with similar resolutions as those for hydrodynamic shocks. Numerical
+dissipation measured in this subsection in uences smooth ows only, and shocks, especially strong
+shocks, are resolved in the MHD TVD code as sharply as in the hydrodynamic TVD code.
+
+3.3. The Kelvin-Helmholtz Instability
+To evaluate its potential for practical problems, it is essential to test a numerical method's
+ability to simulate complex, fully two-dimensional ows. We present two sample test problems
+that include some challenging properties, such as strong shear and obliquely intersecting shocks.
+The rst test involves an unstable, compressible shear layer; i.e., the compressible MHD KelvinHelmholtz instability. To make this test as clean and decisive as possible, we have chosen as initial
+conditions a smoothly sheared ow with linear, eigenmode perturbations that have precisely known
+solutions (Miura & Pritchett 1982).
+Initial equilibrium con gurations exist in which the magnetic eld lines lie in planes of constant
+velocity. For perturbations of this with associated wave vectors parallel to the equilibrium velocity
+eld, the dynamical role of the magnetic eld depends on the angle between the eld and the wave
+vector. If the eld is perpendicular to the wave vector (that is, out of the computational plane in
+a two-dimensional simulation) the eld can only be compressed in perturbations, not stretched, so
+the perturbation behaves qualitatively like a gasdynamic ow. A much more interesting case for
+our purposes begins with the magnetic eld parallel to the ow, since perturbations then bend and
+stretch eld lines. We have actually tested both cases, but present here only the latter case.
+Following Miura & Pritchett (1982), we can describe a perturbed equilibrium state as:
+
+(x; y; t) = o + (x; y; t);
+vx(x; y; t) = Vxo (y) + vx (x; y; t);
+vy (x; y; t) = vy (x; y; t);
+Bx(x; y; t) = Bxo + Bx (x; y; t);
+By (x; y; t) = By (x; y; t);
+p(x; y; t) = po + p(x; y; t);
+vz (x; y; t) = Bz (x; y; t) = 0;
+where the equilibrium velocity pro le Vxo (y ) is given by
+Vxo (y) = V2o tanh( y h0:5L );
+
+(3:17)
+
+(3:18)
+
+and the equilibrium gas density and pressure along with the magnetic eld are uniform. The length,
+h, measures the thickness of the shear layer.
+
+{ 14 {
+The ow is de ned in a square computational box with x = [0; L], y = [0; L]. The box is
+assumed to be periodic in the x-direction, and has re ecting y -boundaries. Each of the perturbed
+quantities takes a form
+f (x; y; t) = f (y) exp(ikx x + i!t);
+(3:19)
+where kx = 2=L and f (y ) is a complex function found by numerically integrating the linearized
+versions of equations (2.1-2.4) (see Miura & Pritchett (1982)). In practice it is most convenient to
+de ne these quantities in terms of the perturbed total pressure, p . To obtain that quantity we
+integrated from one of the y -boundaries to the midplane and assumed antisymmetric and symmetric
+continuations through the midplane for the real and imaginary parts, respectively. Further details
+of the method, including boundary conditions can be obtained from the Miura & Pritchett paper.
+From symmetry the real part of the frequency ! is zero in the computational reference frame. The
+imaginary part, or growth rate, , can be obtained by iteration on the solution. For our purposes
+it was sucient to use values for obtained in this fashion and published in graphical form by
+Miura & Pritchett.
+Our test assumes o = 1:0; po = 0:6 (sound speed, a = 1); Bx = 0:4 (Alfven speed,
+ca = 0:4); Vo = 1:0. Thus, the sonic Mach number of the ow is Ms = 1 and the Alfvenic
+Mach number is MA = 2:5. We chose h = L=(8 ), which places the y boundaries far enough
+from the strongly sheared ow to produce minimal boundary e ects during the linear phase of
+the instability. The linear growth rate for this mode is = 0:68Vo =L. For the test shown we
+began with a perturbation such that jp(y = L)j = 0:001po. That carries peak perturbations
+jpj = 0:058po and jvy j = 0:07Vo.
+Figure 5 illustrates the early growth of the perturbation as measured by the root mean squared
+transverse velocity, hvy2 i1=2, normalized to the initial value. Results determined from simulations
+with three resolutions, 128  128, 256  256, and 512  512 cells are shown along with the predicted,
+exponential growth curve. After an initial transient, the simulated instability grows at the expected
+rate for t  1= , before saturation becomes signi cant. The transverse velocity saturates at larger
+values in the higher resolution calculations presumably because the e ects of numerical dissipation
+are reduced.
+In Figure 6 we present images of the 512  512 simulation at t = 1:4= . Dynamically this time
+is close to the earlier time shown in Fig. 4 of Miura (1984) for a simulation of the same problem.
+Flow properties are apparently very similar although ours is of higher resolution and shows much
+ner detail. The quantities shown in Fig. 6, here, are (from left to right, top to bottom): ; pm
+(magnetic pressure); p (gas pressure); magnetic eld lines (contours of vector potential Az ). The
+simulation gure has captured the development of an intense magnetic eld region left of center on
+the grid and shows clearly how gas is excluded from that structure. Not obvious in this view, but
+apparent in displays of the ow velocity is a nascent vortex just to the right of center.
+
+3.4. The Orszag-Tang Vortex
+
+{ 15 {
+In the nal test, we have followed the formation of the compressible Orszag-Tang vortex.
+The problem was originally studied by Orszag & Tang (1979) in the context of incompressible
+MHD turbulence, and was later extended by Dahlburg & Picone (1989) and Picone & Dahlburg
+(1991) to compressible MHD turbulence. Zachary, Malagoli, & Colella (1994) applied this problem
+to test their code. We have used this problem to demonstrate the robustness of our code in
+handling problems involving multiple shocks and their collisions and also to compare our code,
+at least qualitatively, with the code by Zachary, Malagoli, & Colella (1994) in a complex, albeit
+two-dimensional, MHD ow.
+The test has been set up with the initial velocity and magnetic eld given by
+
+v = vo [ sin(2y)x^ + sin(2x)y^ ] ;
+B = Bo [ sin(2y)x^ + sin(4x)y^ ] ;
+
+(3:20)
+
+(3:21)
+with vo = 1 and Bo = 1= 4 . Both the velocity and magnetic eld contain similar x-points, but
+they have di erent modal structures. The background density and pressure have been assumed to
+be uniform with values xed by
+(3:22)
+M 2  ( pvo= ) = 1;
+o o
+ (Bp2o=2) = 103 ;
+(3:23)
+o
+with = 5=3. The calculation has been done in a periodic box with x = [0; 1] and y = [0; 1] using
+256  256 cells.
+Fig. 7 shows the gray scale images of gas pressure, magnetic pressure, as well as compression,
+r  v, and vorticity, (r  v)z at time t = 0:48. The overall ow structure indicates that the gas
+pressure and the magnetic pressure are anti-correlated resulting in the smoother total pressure,
+except in the postshock ows where both the gas and magnetic pressures increase sharply. The
+r  v plot traces the loci of many shocks, which are interacting with each other. Usually shocks,
+especially strong shocks, are resolved sharply within 2 3 cells. The (r  v )z plot demonstrates
+the existence of many ne sheared structures that are not visible in other plots. Even though we
+have neither used exactly the same initial conditions nor made plots at exactly the same epoch, the
+images show that the overall shape and dynamics match closely with those in Dahlburg & Picone
+(1989) and Zachary, Malagoli, & Colella (1994).
+
+p
+
+4. Summary
+In this paper, we have described a multi-dimensional numerical code to solve the ideal MHD
+equations. It is based on an explicit and conservative nite di erence scheme on an Eulerian grid,
+called the TVD scheme (Harten 1983). The TVD scheme is a second-order-accurate extension
+of the Roe's upwind scheme (Roe 1981). We previously developed and tested a one-dimensional
+
+{ 16 {
+version of the code (Ryu & Jones 1995) and carried out some successful applications, as described
+in x1. The multi-dimensional extension has been done through a Strang-type directional splitting
+(Strang 1968). The constraint r  B = 0 has been enforced exactly by calculating a correction via
+a gauge transformation at each time step.
+We have carried out a number of tests of the method using a two-dimensional Cartesian grid to
+demonstrate its robustness. From shock tube tests we nd that the method successfully captures all
+types of MHD discontinuities. It captures strong fast mode shocks generally within 2-3 numerical
+cells, while weak, slow mode shocks may spread over more cells. Other discontinuities, such as
+rotational discontinuity, contact discontinuity, and tangential discontinuity, generally require more
+cells for containment too. We tested the di usive and dissipative properties of the code by examining
+the decay of three types of linear MHD waves. From this we conclude that to bring turbulent ows
+within an inertial, non-dissipative range requires that important structures exceed  50 cells. To
+examine the ability of the code to correctly follow complex multi-dimensional MHD ows we carried
+out simulations of the evolution of an unstable shear ow and also followed the evolution of the
+Orszag-Tang vortex. In both cases our results agree with previously published behaviors.
+The method is reasonably fast. Our current version of the code runs at about 400 MFlops on
+a Cray C90 processor, so that about 105 two-dimensional zones can be updated per second.
+These properties seem to make the code an attractive method for solving practical problems
+involving MHD ows in astrophysical contexts. It is reasonably accurate and robust with small
+enough numerical di usivity that meaningful solutions to a variety of two-dimensional problems
+ought to be achievable with it using only modest computational resources by today's standards.
+The work by DR was supported in part by the Non-Directed Research Fund of the Korea
+Research Foundation 1993 and the Basic Science Research Institute Program, Korean Ministry of
+Education 1994, Project No. BSRI-94-5408. TWJ and AF were supported in part by the NSF
+through grants AST91-00486 and AST93-18959, by NASA through grant NAGW-2548 and by the
+University of Minnesota Supercomputer Institute.
+
+{ 17 {
+
+REFERENCES
+Bell, J. B., Colella, P., & Tragenstein, J. A., 1989, J. of Comput. Phys., 82, 362.
+Bracewell, R. N., 1986, The Fourier Transform and Its Application, (New York: McGraw-Hill).
+Brackbill J. U., & Barnes, D. C., 1980, J. Comp. Phys., 35, 426.
+Brio, M., & Wu, C. C., 1988, J. Comp. Phys., 75, 400.
+Chevalier, R. A., Blondin, J. M. & Emmering, R. T., 1992, ApJ, 392, 118.
+Colella, P., & Woodward, P. R., 1984, J. Comp. Phys., 54, 174.
+Dahlburg, R. B., & Picone, J. M., 1989, Phys. of Fluids B, 1, 2153.
+Dai W., & Woodward P. R., 1994a, J. of Comput. Phys., 111, 354.
+Dai W., & Woodward P. R., 1994b, preprint.
+DeVore, C. R., 1991, J. of Comput. Phys., 92, 142.
+Frank, A., Jones, T. W., & Ryu, D., 1994, ApJS, 90, 975.
+Frank, A., Jones, T. W., & Ryu, D., 1995a, ApJ, 441, 629.
+Frank, A., Jones, T. W., & Ryu, D., 1995b, in preparation.
+Godunov, S. K., 1959, Math. Sb., 47, 271.
+Harten, A., 1983, J. Comp. Phys., 49, 357.
+Harten, A., Engquist, B., Osher, S., Chakravarthy, S. R., 1987, J. Comp. Phys., 71, 231.
+Ishii, T., Matsuda, T., Shima, E., Livio, M., Anzer, U., & Borner, G., 1993, ApJ, 404, 706.
+Jackson, 1975, Classical Electrodynamics, (New York: John Wiley & Sons, Inc.).
+Je rey A., & Taniuti, T., 1964, Nonlinear Waves Propagation, (New York: Academic Press).
+Lind, K. R., Payne, D. G., & Meier, D. L., 1991, preprint.
+Lind, K. R., Payne, D. G., Meier, D. L., & Blandford, R. D., 1989, ApJ, 344, 89.
+Orszag, S. A., & Tang, C. M., 1979, J. Fluid Mech., 90, 129.
+Miura, A. & Pritchett, P. L., 1982, JGR, 87, 7431.
+Miura, A., 1984, JGR, 89, 801.
+Picone, J. M., & Dahlburg, R. B., 1991, Phys. of Fluids B, 3, 29.
+Porter, D. H., & Woodward, P. R., 1994, ApJS, 93, 309.
+Roe, P. L., 1981, J. Comp. Phys., 43, 357.
+Ryu, D., & Goodman, J., 1994, ApJ, 422, 269.
+Ryu, D., & Jones, T. W., 1995, ApJ, 442, 228.
+Ryu, D., Ostriker, J. P., Kang, H., & Cen R., 1993, ApJ, 414, 1.
+
+{ 18 {
+Schmidt-Voigt, M., 1987, in Interstellar Magnetic Fields, ed. Beck, R., & Grave, R., (Berlin:
+Springer), p251.
+Strang, G., 1968, Siam. J. of Num. Anal., 5, 505.
+Stone, J. M., & Norman, M. L., 1992, ApJS, 80, 791.
+Stone, J. M., & Norman, M. L., 1994, ApJ, 433, 746.
+Van Leer, B., 1979, J. Comput. Phys., 32, 101.
+Woodward, P. R., & Colella, P., 1984, J. Comp. Phys., 54, 115.
+Zachary A. L., & Colella P., 1992, J. of Comput. Phys., 99, 341.
+Zachary A. L., Malagoli, A., & Colella P., 1994, Siam. J. Sci. Comp., 15, 263.
+
+This preprint was prepared with the AAS LATEX macros v3.0.
+
+{ 19 {
+
+FIGURE CAPTIONS
+Fig. 1 The 2-dimensional MHD shock tube test. Structures propagate diagonally along the line
+(0; 0) to (1; 1) in
+p the x-y plane. The initial left state is (, vk, v?, vz ,pB?, Bz , E ) =
+(1, 10, 0,p0, 5= 4 , 0, 20) and the initial right state is (1, 10, 0, 0, 5= 4 , 0, 1), with
+Bk = 5= 4 and = 5=3 (same test as Fig. 1a in Ryu & Jones 1995). Dots are from a
+numerical calculation with the MHD TVD code described in x2 p
+using 256  256 cells and a
+Courant constant of 0.6. The structure is shown at time t = 0:08 2 along the grid diagonal.
+They are plotted along the diagonal line (0; 0) to (1; 1). Lines are from the nonlinear Riemann
+solver described in Ryu & Jones (1995). Plots show from left to right (1) fast shock, (2) slow
+rarefaction, (3) contact discontinuity, (4) slow shock, and (5) fast shock.
+
+Fig. 2 The 2 + 1=2-dimensional MHD shock tube test. Structures propagate diagonally along the
+line (0; 0) to (1; 1) in thepx-y plane.
+p The initial left state is (, vk, v? , vz , B?, Bz , Ep) =
+(1:p08, 1:2, 0:01, 0:5, 3:6= p4, 2= 4 , 0:95) and the initial right state is (1, 0, 0, 0, 4= 4 ,
+2= 4 , 1), with Bk = 2= 4 and = 5=3 (same test as Fig. 2a in Ryu & Jones 1995). Dots
+are from a numerical calculation with the MHD TVD code described
+p in x2 using 256256 cells
+and a Courant constant of 0.6. Structure is shown at time t = 0:2 2, along the diagonal line
+(0; 0) to (1; 1). Lines are from the nonlinear Riemann solver described in Ryu & Jones (1995).
+Plots show from left to right: (1) fast shock, (2) rotational discontinuity, (3) slow shock, (4)
+contact discontinuity, (5) slow shock, (6) rotational discontinuity, and (7) fast shock.
+
+Fig. 3 The time evolution of the spatially root-mean-squared z-magnetic eld, < Bz2 >1=2, and
+z-velocity, < vz2 >1=2, in the test of the decay of a two-dimensional Alfven wave. An initial
+Alfven wave has been set up in a stationary background and the decay has been followed in
+a numerical calculation using 32  32 cells. See text for details.
+
+Fig. 4 The normalized decay rates, a L=ca, f L=cf , and s L=cs, and the Reynolds numbers,
+R (see text for de nition), versus resolution (the number of cells spanned by the box size L)
+
+in the tests of the decay of two-dimensional Alfven, fast, and slow waves. Standing waves have
+been set up in a stationary background and the decay rates have been measured during their
+oscillation. The calculations have been done using 8  8, 16  16, 32  32, 64  64, 128  128,
+and 256  256 cells and a Courant constant of 0.6. See text for details. For comparison,
+dotted lines with ( L=cs ) / ncell2 and R / n2cell are drawn.
+
+Fig. 5 The normalized decay rate, L=cf , and the Reynolds number, R, versus the plasma in
+
+the test of the decay of a two-dimensional fast wave. A standing wave has been set up in
+a stationary background and the decay rate has been measured during its oscillation. The
+calculations have been done with the MHD TVD code for Bo = 10, 3, 1, 0:3, 0:1, 0:03, 0:01
+0:003, and 0:001. 128  128 cells has been used with a Courant constant of 0.6. For Bo = 0,
+the calculation has been done with the hydrodynamic TVD code and its result is indicated
+with dotted lines. See text for details.
+
+{ 20 {
+
+Fig. 6 The evolution of the spatially root-mean-squared transverse velocity < vy2 >1=2 in the
+
+MHD Kelvin Helmholtz instability. The results of simulations at three di erent resolutions are
+shown: (dash-dot = 128  128); (dashed = 256  256); (solid = 512  512). Initial conditions,
+which involve eigenmode perturbations on a smoothly sheared ow of uniform density and
+pressure are described in the text. Time is expressed in units of the predicted linear growth
+time, 1 . The dotted line represents the predicted linear growth of the instability. The
+transverse velocity is normalized to the initial perturbation.
+
+Fig. 7 Grey scale Images of the MHD Kelvin-Helmholtz instability. These images were taken from
+the high resolution (512  512) simulation at t = 1:4= . Quantities shown (from left to right,
+top to bottom): gas density; magnetic pressure; gas pressure; magnetic eld lines (contours
+of vector potential Az ).
+
+Fig. 8 Gray scale images of gas pressure (upper left), magnetic pressure (upper right), r v (lower
+left), and (r  v )z (lower right) in the compressible Orszag-Tang vortex test. White indicates
+the regions with high (or positive) values and black indicates the regions with low (or negative)
+values. The calculation has been done in a periodic box with x = [0; 1] and y = [0; 1] using
+256  256 cells and a Courant constant of 0.6. The initial con guration has been set withp =
+25=36 , p = 5=12 , v = sin(2y )x^ + sin(2x)y^ , B = [ sin(2y )x^ + sin(4x)y^ ] = 4 ,
+and = 5=3 and the plot shown is at t = 0:48.
+
+

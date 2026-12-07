@@ -1,0 +1,2275 @@
+SLAC-PUB-2310
+April 1979
+(T/E)
+
+A SCHEMATICMODELOF QUARKSAND LEPTONS*
+**
+
+Haim Harari
+Stanford Linear Accelerator
+Center
+Stanford University,
+Stanford,
+California
+
+94305
+
+ABSTRACT
+We consider
+
+a scheme in which all
+
+of only two types of fundamental
+l/3
+level
+
+and 0.
+
+The concepts
+
+of the composite
+
+nect only composite
+for several
+
+states,
+
+regularities
+
+However, we cannot offer
+questions
+
+spin l/2
+
+of color
+systems.
+
+quarks and leptons
+objects
+
+and flavor
+
+with
+
+acquire
+
+are composites
+
+electric
+
+charges
+
+meaning only at the
+
+Gauge bosons such as W' or gluons con-
+
+and are not fundamental.
+
+The scheme accounts
+
+of the observed pattern
+
+of quarks and leptons.
+
+any convincing
+
+leaving
+
+dynamics,
+
+many important
+
+unanswered.
+
+Submitted
+
+to Physics Letters
+
+*
+
+Work supported
+N-76-C-03-0515.
+
+**
+
+On leave of absence from the Weizmann Institute
+ISRAEL.
+
+by the Department
+
+of Energy under contract
+of Science,
+
+number
+Rehovot,
+
+The discovery
+in three
+
+colors,
+
+of at least
+
+raise
+
+further
+
+substructure.1
+
+blocks
+
+of matter
+
+It
+
+(and probably
+
+these particles
+
+unlikely
+
+six)
+
+conceal
+
+some
+
+that more than 20 building
+
+both types of particles
+
+indicated
+
+charge quantizations
+
+for
+
+between the charges of quarks and leptons.
+they consist
+
+suggests
+
+leptons
+
+and quarks.
+connection
+
+Such a connection
+A related
+
+would arise
+
+empirical
+
+fact,
+
+which should be naturally
+
+explained
+
+vanishing
+
+charges of quarks and leptons
+
+in each "genera-
+
+for an underlying
+
+is offered
+
+tion"
+
+sum of electric
+
+(e.g.,
+
+ve, e-, u, d).
+
+Additional
+
+motivation
+
+observed pattern
+
+of "generations"
+
+two independent
+
+facts,
+
+each generation,
+
+quarks and leptons
+
+generation
+
+reproduces
+
+all
+
+combinations
+
+create
+
+generations
+
+are simply higher-order
+
+to unify
+
+all
+
+construction
+SO(N) groups.
+
+is possible
+
+of its
+
+Here we have
+within
+
+predecessors,
+
+except for
+
+some fundamental
+
+entities
+
+whose
+
+of quarks and leptons,
+
+while
+
+the next
+
+excitations
+
+of the same system.
+
+is much more speculative.
+
+Ambitious
+
+fundamental
+
+interactions,
+
+including
+
+gravity,
+
+of a class
+
+of extended
+
+supergravity
+
+theories,
+
+The largest
+
+by the
+
+appear in an analogous way and each
+
+to envisage
+
+one generation
+
+motivation
+
+structure
+
+at a common substructure:
+
+the properties
+
+It
+
+scheme, is the
+
+of quarks and leptons.
+
+both hinting
+
+the masses.
+
+Our final
+
+by a successful
+
+from
+
+by the relation-
+
+a mysterious
+
+of the same objects.
+
+that,
+
+are constructed
+
+This is particularly
+
+of the Hydrogen atom reflects
+
+if
+
+five
+
+between quarks and leptons
+
+ship between the electric
+
+naturally
+
+each appearing
+
+are fundamental.
+
+entities.
+
+The neutrality
+
+that
+
+is simply
+
+is a substructure,
+
+the same basic
+
+of quarks,
+
+of at least
+
+the possibility
+
+The observed similarity
+there
+
+flavors
+
+and the observation
+
+types of leptons,
+
+if
+
+five
+
+such theory
+
+attempts
+
+have led to the
+3
+
+based on the
+
+which accommodates the J= 2
+
+-3graviton
+
+without
+
+28 vector
+
+bosons and 56 fermions.
+
+However, even these large
+
+multiplets
+
+to accommodate the W'-bosons
+
+and the u, T and b fermions.
+
+3
+
+fail
+
+overall
+
+introducing
+
+unification
+
+J= 5/2 fields
+
+is carried
+
+quarks and leptons,
+
+is based on SO(8), yielding
+
+out at the level
+
+fermions
+
+for
+
+the
+
+of the substructure
+
+the number of fundamental
+allowing
+
+If
+
+would be much smaller,
+
+possibly
+
+supergravity
+
+scheme.
+
+In such a model,
+
+different
+
+arguments lead us to believe
+
+of
+
+and vector
+
+a more realistic
+
+bosons
+
+extended
+
+p, 't, b and even W" would not be
+
+fundamental.
+Several
+substructure
+
+may be observed
+
+only at extremely
+
+respondingly
+
+large
+
+The well-known
+
+behavior
+
+momenta.
+
+of leptons
+
+correspond
+
+and quarks indicates
+
+to distances
+
+well
+
+of deep inelastic
+correct
+
+value)
+
+like"
+
+at least
+If
+
+structure
+
+fermions
+
+u*e+y,
+
+s-td-i-y
+
+the tiny
+
+radii
+
+present
+
+upper limit
+
+tic
+
+distances
+
+might be allowed,
+
+involved
+
+of QED
+
+below 10-24 cm.
+
+course,
+
+on the unknown dynamics.
+if
+
+baryon and lepton
+
+accuracy
+
+the approximate
+
+leptons
+
+fermions,
+
+for u+e+y
+
+The details
+
+(and
+
+and quarks are "point-
+
+of the same bound
+transitions
+
+indicates
+
+be much smaller
+
+scaling
+
+constancy
+
+but suppressed by factors
+
+may actually
+
+probably
+
+Finally,
+
+The present
+
+of such systems or the heavy constituent
+on the rate
+
+the "point-like"
+must
+
+model,
+
+that
+
+and cor-
+
+such a substructure
+
+are excitations
+
+system which forms the first-generation
+
+for
+
+and the approximate
+
+of R
+all indicate
+e+e- '
+down to 10-16 cm.
+
+second-generation
+
+distances
+
+evidence
+
+below 10-16 cm.
+
+functions
+
+short
+
+that
+
+the success of the Weinberg-Salam
+
+tests,
+
+that any possible
+
+such as
+representing
+
+masses.
+that
+
+The
+
+the characteris-
+
+than 10-16 cm, and
+
+of such calculations
+
+depend, of
+
+quarks and leptons
+
+are "made" of the same objects,
+
+number violations
+
+are very likely.
+
+The present
+
+limit
+
+-4on the proton's
+
+lifetime
+
+indicates
+
+that
+
+this
+
+can probably
+
+happen only
+
+at distances
+
+below 10-2gcm , or momenta somewhere above 10 15 GeV.4
+
+fication
+
+gravity
+
+with
+
+hints,
+
+Having realized
+are many orders
+
+that
+
+any substructure
+
+of magnitude
+
+is different
+
+from anything
+for
+
+the possibility
+
+that
+
+are sufficient
+
+for
+
+explaining
+
+tical
+
+blocks.
+
+building
+
+presently
+
+that
+
+ideas of gauge theories
+
+the interactions
+
+of the new hypothe-
+
+dynamics at very short
+
+different,
+
+entirely
+
+new principles.
+
+However, when viewed at present
+leptons
+
+like",
+
+should somehow reproduce
+
+it
+
+dynamics
+
+It would be premature
+
+may be radically
+
+in which quarks,
+
+and intui-
+
+the relevant
+
+distances
+
+distances,
+
+which
+
+established
+
+the correct
+
+In fact,
+
+distances
+
+understanding
+
+we have seen, so far.
+
+example,
+fully
+
+must involve
+
+below our present
+
+we should not exclude
+
+to insist,
+
+at the Planck mass, corresponding
+
+around 10-34cm .
+
+to distances
+
+tion,
+
+of course,
+
+Uni-
+
+and is likely
+
+and ordinary
+
+to involve
+
+some
+
+energies
+
+and
+
+gauge bosons are "point-
+
+currently
+
+accepted
+
+theories
+
+such as
+
+discussed
+
+possible
+
+substructures.
+
+SU(2) x U(1) and QCD.
+
+All
+
+Several
+
+authors1
+
+published
+
+schemes have two common features:
+
+blocks
+
+were assigned
+
+have already
+
+either
+
+color
+
+from these ideas in both respects.
+flavor
+
+may be generated
+
+blocks,
+
+and cannot be attributed
+
+further
+
+suggest that
+
+fundamental.
+fundamental?
+
+If
+
+and the standard
+
+We wish to consider
+
+remained fundamental.
+
+W' and the gluons)
+
+or flavor
+
+through
+
+at least
+
+combinations
+
+gauge bosons
+
+both color
+
+and
+
+of the fundamental
+
+to the building
+some of our present
+
+a composite
+
+building
+
+here a scheme which differs
+
+We suggest that
+
+act only on composite
+one accepts
+
+the fundamental
+
+states
+electron,
+
+blocks
+
+building
+
+themselves.
+
+We
+
+gauge bosons (such as
+and are therefore
+
+not
+
+why should W' remain
+
+'
+
+-5In a composite model of quarks and leptons,
+charge must, presumably,
+economical
+charged
+
+be one third
+
+set of building
+
+(Q=1/3)
+
+our scheme.
+
+blocks
+
+of the electron
+
+consists
+
+and one neutral.
+
+charge.
+
+of two J=1/2
+
+This is precisely
+
+We denote the charged particle
+
+We name these particles
+
+the fundamental
+
+"Rishons".
+
+5
+
+Their
+
+electric
+The most
+
+objects:
+
+the full
+
+content
+
+by T and the neutral
+antiparticles
+
+one
+of
+
+one by V.
+
+are T(.Q=-l/3)
+
+and a(Q=O).
+The simplest
+
+composite
+
+There are eight
+
+can be constructed
+
+from three
+
+fermion.
+
+We identify
+
+as the positron
+
+This is a Q=+l
+
+TTT.
+
+(ii)
+
+TTV, TVT, VTT.
+
+These form three Q=+2/3
+
+the dynamics is such that
+
+it
+
+fermions.
+
+the three
+
+states
+
+are degenerate.
+
+them as the three
+
+color-states
+
+of the u-quark.
+
+these states
+
+are degenerate,
+
+we may clearly
+
+replace
+
+three orthogonal
+
+combinations
+
+e+.
+
+We suggest
+
+We identify
+
+other
+
+rishons.
+
+combinations:
+
+0)
+
+that
+
+fermion
+
+If
+
+them by any
+
+and we have an overall
+
+"color"
+
+SU(3) symmetry among them.
+(iii)
+
+Three degenerate
+
+TW, VTV, WT.
+the three
+
+(iv)
+
+WV.
+
+A neutral
+
+Note that
+lepton
+
+color-states
+
+clearly:
+
+the three-rishon
+
+;,(.e);
+
+identified
+states
+
+create
+
+relates
+
+as
+
+an antiquark,
+
+a
+
+of the above states
+
+to different
+
+in a quark.
+
+Leptons have no color
+
+allowed
+
+arrangement
+
+(TTT or VW).
+
+assigned
+
+color
+
+are
+
+e-(.!?T).
+internal
+
+arrangements
+
+of
+
+because they have only one
+
+The rishons
+
+degrees of freedom.
+because there
+
+a quark,
+
+~(~~,~~~,~~~);
+
+rishons
+
+than two or four)
+
+identified
+
+as ve.
+
+The antiparticles
+
+d(~T,~?!?,T~);
+
+The concept of color
+
+fermions,
+
+of the 8-antiquark.
+
+fermion,
+
+and an antilepton.
+
+Q=+1/3
+
+themselves
+
+Quarks have three
+
+cannot be
+
+colors
+
+are three ways to arrange
+
+(rather
+
+three
+
+rishons
+
+-6in a quark
+
+(and because two rishons
+
+In the limit
+
+in which the net number of T's and V's are conserved,
+
+we have two additive
+
+quantum numbers:
+n(T)1 - n(T)
+
+=
+
+34
+
+n(V) - n(v)
+
+=
+
+34 - 3($-L)
+
+where Q,B,L are the usual electric
+ber.
+
+We immediately
+
+but their
+
+mixing,
+
+see that
+
+difference
+
+is conserved.
+
+cannot make a fermion).
+
+charge,
+
+baryon number and lepton
+
+baryon and lepton
+
+is conserved,
+
+number are not conserved,
+
+as long as the net number of rishons
+
+However, we may wish to consider
+
+in which case, B-L will
+
+Baryon-number
+
+violating
+
+num-
+
+parity
+
+not be exactly
+
+processes
+
+violating
+
+V-v
+
+conserved.
+
+are allowed.
+
+An important
+
+example is:
+u+u
+or,
+
+equivalently:
+
+3 f e+
+
++
+
+(TTV) + (TTV) -t (TW)+
+
+process which is responsible
+
+for proton
+
+(TTT).
+
+This is precisely
+
+the
+
+decay in grand unification
+
+schemes6 such as SU(5).
+The relation
+scheme.
+
+between quark and lepton
+
+The empirical
+
+observation
+
+charges is natural
+
+concerning
+
+charges of ve, e-, u, d is now explained
+
+the vanishing
+
+by the assertion
+
+them (ye, u) contain
+
+rishons
+
+while
+
+rishons.
+
+The total
+
+content
+
+of ve, e-, u, d includes
+
+rishons
+
+and antirishons
+
+of electric
+
+charges.
+
+for each generation
+
+aware of this
+
+simple regularity.
+
+antimatter
+
+is interesting
+
+(d,e-)
+
+guaranteeing
+
+The same argument correctly
+
+of B-L values
+
+It
+
+the two others
+
+(6T+6V+6T+6@,
+
+also vanishes.
+
+to note that,
+
+may be equally
+
+in this
+
+at the level
+
+abundant in the universe.
+
+sum of
+that
+
+two of
+
+contain
+
+anti-
+
+equal numbers of
+a vanishing
+
+predicts
+
+that
+
+sum
+
+the sum
+
+We were not previously
+
+of rishons,
+
+matter
+
+A hydrogen atom
+
+and
+
+-7contains
+
+an equal number of rishons
+
+The second and third
+ably constructed
+generation
+
+and antirishons.
+
+generations
+
+of quarks and leptons
+
+in an analogous way to the first
+
+must contain
+
+are presum-
+
+generation.
+
+the same set of states,
+
+at higher
+
+energy values.
+
+The calculation
+
+of the energy levels
+
+transition
+
+among them, depend on the unknown dynamics.
+
+rates
+
+We now proceed to discuss
+Since the fundamental
+
+unit
+
+between single
+
+states.
+
+rishon
+
+quantum numbers of W+ (Q=l
+(TTTVVV).
+
+played by the usual gauge bosons.
+
+of electric
+
+charge is l/3,
+
+the \? cannot act
+
+the simplest
+
+boson with
+
+In fact,
+
+corresponds
+
+to a state
+
+Such a boson, when acting
+
+on a fermion
+
+which consists
+
+will
+
+yield
+
+boson carries
+
+a state
+
+of three rishons,
+
+W+[K>
+
+=
+
+ITTT >
+
+W+ 1 ET>
+
+=
+
+IVTT >
+
+nect only composite
+and universality
+provided
+
+ie+e+,
+
+d+u,
+
+states.
+
+The W'-bosons
+
+the
+
+of the form
+of three
+
+e.g.:
+
+The We-+v e' as required.
+-----the quantum numbers of (TTTWV).
+Both W+ and W- can con-
+
+Thus W+ can convert
+
+and quarks,
+
+the role
+
+masses) and of
+
+; B-L=O)
+
+antirishons,
+
+color
+
+(quark and lepton
+
+Each
+
+is likely
+that
+
+couplings
+into
+
+quarks assumed in grand unification
+quantum numbers of a six-rishon
+
+their
+
+couplings
+
+under
+
+to leptons
+
+They rearrange
+
+states.
+
+theories6
+state.
+
+singlets
+
+are symmetric between T and V.
+
+TVT, etc.
+
+in a quark and can act only on composite
+
+quark of Su(5) corresponds
+
+are presumably
+
+to hold for
+
+their
+
+Gluons change a VTT state
+
+u-t;,
+
+the rishons
+
+Some of the lepto-
+
+are also carrying
+
+For instance,
+
+the
+
+the Q= 4/3 lepto-
+
+to (TTTTW).
+
+If W' (and Z) are composite,
+sets of W's and Z's may exist.
+
+it
+Parity
+
+is reasonable
+
+to guess that
+
+may be violated
+
+several
+
+at the short
+
+dis-
+
+-8tances relevant
+it
+
+to our scheme (perhaps
+
+may be conserved at small distances
+
+V-v mixing)..
+
+80-90 GeV masses predicted
+
+for
+
+No symmetry principle
+
+prevents
+
+Such transitions
+
+the s-quark).
+
+weak bosons above the
+
+W' from connecting,
+to an excited
+
+say, the ground
+--of WT (namely,
+
+state
+
+may be suppressed
+
+by small overlap
+
+grals
+
+between ground and excited
+
+states,
+
+Their
+
+relative
+
+the Cabibbo angle and its
+
+strengths
+
+define
+
+In the absence of a clear
+processes,
+angle.
+sumL
+
+we can offer
+
+Assuming that
+x SUWR
+
+xU(1)
+J
+
+em
+
+=
+
+Since all
+
+we may talk
+
+about their
+
+We presumably
+
+have
+
+in weak
+
+the Weinberg
+
+dynamics somehow leads to an
+
+generators
+
+of these neutral
+effective
+
+J em = &
+
+Bw is defined
+
+(T,Y,TL
+
+of SU(Z)h,
+
+currents
+
+couplings
+
+symmetrically
+3 =
+WL
+&
+
+by:
+
+carry
+
+SU(2)R and U(l),
+no net charges,
+
+to our fundamental
+
++ TRYvT~)
+
+to T and V we must have:
+
+(TLr,TL
+
++
+
+‘Ryp‘R)
+symmetric and orthogonal tow;, w;. Hence:
+w; = $j
+
+B is right-left
+
+violation
+
+sin fjw(Wl + Wi) + 4~0s 2ew B
+
+respectively.
+
+W's couple
+
+generalizations.
+
+concerning
+
+say, TeV energies,
+
+where Wl, gR and B are the neutral
+
+Since all
+
+of parity
+
+speculation
+
+the short-distance
+at,
+
+inte-
+
+but they are not forbidden.
+
+understanding
+
+only a wild
+
+theory
+
+at larger
+
+the usual W and Z.
+
+the u-quark)
+
+of TTV (namely,
+
+Alternatively,
+
+and broken spontaneously
+
+In both cases we may have additional
+
+distances.
+
+state
+
+through
+
+B =: + (?,v,TL
+
+(TRYpTR +
+
++ TRYuTR - VLYgJL
+
+- v~ yp 'R)
+
+objects.
+
+-9Substituting
+
+these expressions
+
+into
+
+the defining
+
+equation
+
+for
+
+Bw we find
+
+1
+sin28 w = -z
+This pleasant
+
+result
+
+should be taken seriously
+
+understand
+
+the transition
+
+presently
+
+accepted gauge theory
+
+only when and if
+
+from the unknown dynamics of our scheme to the
+of electroweak
+
+interactions.
+
+Needless to say, we have major difficults,
+of a dynmaical
+(1)
+
+A full
+
+theory
+
+low-lying
+
+must explain
+
+and one antirishon,
+
+to the lack
+
+The question
+
+free TTT states
+
+but not free
+
+nature
+
+consist
+
+only of combinations
+
+a+is
+
+3T+3V,
+
+p is 3T+TT+2e).
+
+and what is the quantum number
+
+is still
+
+TTV? All
+
+between generations
+
+splittings
+
+The neutrino
+
+masses continue
+
+are the only particles
+
+of TTT, TT, VW, w
+
+(e.g.,
+
+are extremely
+
+charge?
+
+equally
+
+mysterious.
+
+to puzzle
+
+which consist
+
+by returning
+
+small when com-
+
+to the relevant
+
+radii.
+
+solely
+
+distances?
+
+However, neutrinos
+of neutral
+
+mechanism of parity
+
+to our original
+
+scheme proposed here is extremely
+
+us.
+
+How
+
+rishons.
+
+mechanism which is somehow linked
+
+The detailed
+
+economical.
+
+The
+
+remains unexplained.
+
+of order GeV at such short
+
+Is there a mass-generating
+electric
+
+Why do we have
+in
+
+pared to momenta which are conjugate
+do we generate
+
+open.
+
+observed particles
+
+The mass spectrum of quarks and leptons
+
+We conclude
+
+why we do not have
+
+between generations.
+
+of quark confinement
+
+mass splittings
+
+fermions
+
+why the three different
+
+of TTV are degenerate,
+
+which distinguishes
+
+(.iv>
+
+relating
+
+why we do not have low-lying
+
+J= 3/2 quarks and leptons,
+
+arrangement
+
+(iii)
+
+all
+
+theory.
+
+composed of two rishons
+
+(ii)
+
+we fully
+
+violation
+
+list
+
+of motivations.
+
+It
+
+suggests
+
+that
+
+with
+is
+
+The
+all
+
+of
+
+-lOmatter
+
+consists
+
+of only two fundamental
+
+zation
+
+of quark and lepton
+
+generation
+
+appears naturally
+
+obtained.
+
+The concepts
+
+level
+
+of composite
+
+supergravity
+
+entities.
+
+The related
+
+quanti-
+
+charges is explained,
+
+the contents
+
+of each
+
+and the similarity
+
+of color
+
+states.
+
+7
+scheme may be considered
+particles
+
+(charges
+
+(T,V,'?,v)
+
+and two J= 0 particles.
+dynamics to offer,
+
+discussions.
+
+&l/3,
+
+leaving
+
+We thank L. F. Abbott,
+Freedman, F. J. Gilman,
+
+are meaningful
+
+We may even speculate
+
+six vector
+
+vincing
+
+and flavor
+
+between generations
+
+with
+
+that
+
+only at the
+
+an SO(4) extended
+
+one graviton,
+
+four gravitinos,
+
+_+1/3, 0, O), four J=1/2
+Finally,
+
+is
+
+rishons,
+
+we do not yet have any con-
+
+many, many open questions.
+
+R. M. Barnett,
+
+J. D. Bjorken,
+
+E. Cohen, D. Z.
+
+G. L. Kane, H. R. Quinn and P. Ramond for helpful
+
+-ll-
+
+REFERENCES
+1.
+
+For an earlier
+
+consideration
+
+of a substructure,
+
+see e.g.:
+
+and A. Salam, Phys. Rev. DlO (1974) 275; H. Terazawa,
+
+J. C. Pati
+
+Y. Chikashige
+
+and K. Akama, Phys. Rev. D15 (1977) 480; S. L. Glashow, Harvard
+Preprint
+
+HLJTP-77/A005, unpublished;
+
+(1979) 69; G. 't Hooft,
+Symposium, Jerusalem
+building
+
+blocks
+
+Y. Ne'eman, Phys. Lett.
+
+Proceedings
+
+(1979),
+
+of the Einstein
+
+to be published.
+
+in these papers are called,
+
+82B
+
+Centennial
+
+The fundamental
+respectively,
+
+prequarks
+
+(or preons),
+
+subquarks,
+
+maons, alphons and quinks.
+
+2.
+
+For a review
+
+see e.g.,
+
+H. Harari,
+
+3.
+
+For a review
+
+see e.g.,
+
+D. Z. Freedman, Proceedings
+
+of the 19th
+
+International
+
+Conference
+
+on High Energy Physics,
+
+Tokyo, p. 535
+
+Phys. Reports
+
+42C (1978) 235.
+
+(1978).
+4.
+
+H. Georgi,
+
+H. R. Quinn and S. Weinberg,
+
+Phys. Rev. Lett.
+
+33 (1974)
+
+451.
+5.
+
+"Rishon"
+
+means first,
+
+from Genesis &2
+
+everything
+
+was "Tohu va-Vohu"
+
+while
+
+The choice of T and V
+
+(in Hebrew).
+
+originates
+
+reader might
+
+6.
+
+primary
+
+where before
+
+the creation
+
+(unformed and void;
+
+simply remember that
+
+of matter
+
+chaos).
+
+The
+
+the charge of T is one Third
+
+the charge of V Vanishes.
+
+H. Georgi and S. L. Glashow, Phys. Rev. Lett
+original
+
+suggestion
+
+of baryon non-conservation
+
+theories
+
+is due to J. C. Pati
+
+32 (1974) 438.
+
+The
+
+in grand-unification
+
+and A. Salam, Phys. Rev. -D8 (1973)
+
+1240.
+7.
+
+Phys. B127 (-1977) 259; E. Cremmer,
+
+E. Cremmer and J. Scherk,
+
+Nucl.
+
+J. Scherk and S. Ferrara,
+
+Phys. Lett.
+
+74B (1978) 61.
+
+

@@ -1,11 +1,11 @@
 THREE-FAMILIES-1 gates (conformance/unify/THREE_FAMILIES1_STAKE.md)
-source fnv64 093811d9af6b4a3b
+source fnv64 7aecdb1dc092d2f0
 GATE G0    [I] GREEN  spin table 24 classes (24 wanted); V^3 = -1 and V unitary: true; closed-form frame = product of sub-steps exactly at 40 points, 3 orders: true; f64 against walk3::beat_p_s, walk3::frame_matrix, held_reads::beat: max dev 6.66e-16 (bar 1e-12); start offsets agree with held_reads::SUBS: true
 GATE GL1   [L] GREEN  at 40 points x 3 colour images x 3 starts: [K,D]=0 + [L,D]=0 + [T,D]=0 + [K,L]=0 + [K,T]=0 + [L,T]=0 + (each must be +); K^3 = -1 (must be -); L^3 = -D^-1; T^3 = +D^-1; K = +L T^-1
 GATE GL2   [L] GREEN  36 nodes, all exact: true (+1: 14, -1: 22); colour-closed: true; 6 fixed, 10 triples; equal multiplicity on 10 of 10 triple fibres
 GATE GA1   [A] GREEN  single frame: 64 elements (record finder 64; same set true); Cayley step: 384 (record finder 384; same set true)
 GATE GA2   [A] GREEN  record beat, three starts: exact group of order 12; K (P = rho, j = -1, W = V) found: true
-GATE GA3   [A] GREEN  P (x) X: 6 order-3 colour-commuting elements outside <K>, 1 (x) X among them: true; U(3k): group of order 324, 6 order-3 colour-commuting elements outside <K>, the diagonal translation among them: true
+GATE GA3   [A] GREEN  P (x) X: 6 order-3 colour-commuting elements outside <K>, 1 (x) X among them: true; U(3k): group of order 324, 6 order-3 colour-commuting elements outside <K>, the diagonal translation among them (matched as the element with start shift j = 0): true
 GATE GA-L  [A] GREEN  36 exact elements of the class; L returned: true; T returned: true; L^3 = -D^-1; K = +L T^-1
 GATE GA4   [A] GREEN  48 reported elements (constant and local, record beat) re-verified at 40 points x 3 starts; 0 fail
 GATE GC1   [C] GREEN  |O_h| = 48 (8 of order 3); |D_6h| = 24 (2 of order 3)

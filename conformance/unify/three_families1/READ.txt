@@ -1,5 +1,5 @@
 THREE-FAMILIES-1 read (conformance/unify/THREE_FAMILIES1_STAKE.md)
-marker: source fnv64 093811d9af6b4a3b, gates of G0/L/A GREEN, C GREEN, B GREEN, plants 13/13
+marker: source fnv64 7aecdb1dc092d2f0, gates of G0/L/A GREEN, C GREEN, B GREEN, plants 13/13
 Every count below is exact (arms L, A, C) unless marked f64 (arm B and the node census).
 
 == Arm L, the screw

@@ -454,8 +454,10 @@ their uncertainty; the particle count is counted. Two runs are owed on what it a
 `3.71` Planck lengths from the entanglement per cell, CELL1) against the horizon, and the superpartners
 it shares with the smooth GUT against the colliders.
 
-**Stated plainly:** with the confirmed overlap counted for all, the frame is favoured over a smooth
-universe: 13 rows of 18 against 6.5 and 2, with no free parameter and nothing assumed. It derives the
+**Stated plainly:** with the confirmed overlap counted for all, the frame leads a smooth
+universe drastically: 13 rows of 18, twice the smooth GUT's 6.5 and more than six times the Standard
+Model's 2, with no free parameter and nothing assumed. It trails on no row: on every one of the 18
+it does as well as the better of the other two or better. It derives the
 speed of light, the alike directions, the gauge group, the thirds, three families, dark energy and a
 matter mechanism with no fitted CP phase, each of which a smooth theory assumes or puts in. Every row
 not yet derived is a derivation owed, named as a campaign (`CAMPAIGNS.md`, 136). The frame-only

@@ -8,6 +8,9 @@
 // the compiled comparison (holon-kernel-cmp, K8) needs S0 only.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod atom4;
+// L2 (kernel/SPEC_L2.md) uses atom4's exponential and L1's sine and cosine.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod beat2;
 pub mod coarse;
 pub mod exact;
 pub mod exact3;

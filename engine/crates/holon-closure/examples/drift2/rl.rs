@@ -153,11 +153,11 @@ pub fn fronts(c: &Ctx, only: Option<&str>) {
     }
 }
 
-pub fn slab(_c: &Ctx) {
-    println!("NOT IMPLEMENTED: slab");
+pub fn slab(c: &Ctx) {
+    rs::slab(c)
 }
-pub fn search(_c: &Ctx) {
-    println!("NOT IMPLEMENTED: search");
+pub fn search(c: &Ctx) {
+    rs::search(c)
 }
 
 // ------------------------------------------------------------------------------------------------------------------------------

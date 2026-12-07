@@ -43,6 +43,8 @@ mod rr;
 mod rl;
 #[path = "drift2/ra.rs"]
 mod ra;
+#[path = "drift2/rs.rs"]
+mod rs;
 
 pub const LADDER: [f64; 3] = [0.0125, 0.025, 0.05];
 

@@ -237,7 +237,7 @@ The sources are opened in
   `(Gamma, 0, 0)` are a Dirac mass of rank one, the democratic matrix of Harari, Haut and Weyers: one heavy family,
   two massless, no mixing at leading order. The keystone is read under its own amendment (the deciding box at 12;
   the start shift printed, `j = 0`): K-RANK-ONE. The stake said beforehand that this checks statements already
-  argued and is not a hit; as frozen, without the amendment, it reads NOT READ on form. Records:
+  argued. By the lead's ruling of 2026-12-07 it counts as a hit under amendment 1; as frozen, without the amendment, it reads NOT READ on form. Records:
   `KEYSTONE1_AMEND1.md`, `KEYSTONE1_READ.md`. Owed: the counts it owes to campaign 127.
 - **130. Rank one against the join.** Rank one puts the Dirac mass of the heavy state at `104.6` GeV; the join's inputs give `172.4`
   to `243.8` GeV. RANK-JOIN-1 is frozen (`RANK_JOIN1_STAKE.md`): the two statements differ on one coupling, `0.601` against `1.1785`, and the join holds only if the washout strength solved with the horizon lies between `2.0245` and `4.0490`. Deliverable: the walk root bound to campaign 127's walk lane by amendment, then the run.

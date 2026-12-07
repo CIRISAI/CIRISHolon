@@ -1,11 +1,11 @@
 # The CIRISHolon stance — claims at the strength the evidence carries
 
-The earlier text of this file is kept unchanged in `archive/2026-12-02/STANCE.md`. Citations of
-it by line number refer to that copy.
+The earlier texts of this file are kept unchanged in `archive/2026-12-02/STANCE.md` and
+`archive/2026-12-07/STANCE.md`. Citations of it by line number refer to those copies.
 
 This file sorts what the project holds by how strongly it holds it: **proved** (machine-checked
-here), **measured** (an instrument with plants firing, a record cited), **wager** (a chosen
-position with its own separable end), **open** (named, unclaimed). A *plant* is a known answer
+here), **measured** (an instrument with plants firing, a record cited), **position** (held,
+with its own separable end), **open** (named, unclaimed). A *plant* is a known answer
 put in front of an instrument; a *stake* is a prediction with its bar, frozen before the run.
 Record names without a directory are files under `conformance/`. The object is defined in
 `OBJECT.md`, the tiers in `TIERS.md`, the argument in `STEELMAN.md`.
@@ -267,9 +267,9 @@ outside the count, and rows 43 to 59 are in it. Rows 44 to 59 are convergent fin
 with its citation and what was read of it in `PRIOR_ART.md`; the hit count is unchanged by them. The 79th hit is OFFSET-1 (`omega/OFFSET1_RESULTS.md`),
 whose one-pass end is credited in `PRIOR_ART.md`. The hits are listed with their stakes in the records under `conformance/`.
 
-## Wagers
+## Positions
 
-| wager | what it rests on | ends it |
+| position | what it rests on | ends it |
 |---|---|---|
 | W1: the cross-face law is substrate-general | 21 or more held-out exact rationals | one held-out substrate where a staked exact rational is off |
 | W2: mixing quantization is a ring phenomenon | the `√2` and `√3` dichotomies | an in-ring unitary with intermediate modulus where quantization is staked |
@@ -277,7 +277,7 @@ whose one-pass end is credited in `PRIOR_ART.md`. The hits are listed with their
 | W4: search, select, price holds everywhere the square does | three rungs: the molecule, the fluid's chart, the fluid's flux | a tier whose object is a mixed direction; a coupling outside budget |
 | W5: selection and cross-view moves are one recursion of `Factors` | the QVM `views.rs`, `INTERFACE.md`, the scene certificate | reuse breaking bit-identity; a view pair violating `|a_A − a_B| ≤ ε_A + ε_B + τ` |
 | the selection rule in compression form | 20 of 20 on plants | a blind pass on an unread carrier is owed |
-| the cosmological rung | `TIERS.md` §4 | no instrument yet |
+| the frame: the geometry of the walk forces the speed of light, the thirds, antimatter and one generation, and derives dark energy and dark matter | `STEELMAN.md`, the fair table: 14.5 of 18 against 7 and 2 | any test in `STEELMAN.md`, "What would end the frame" |
 
 ## Credits and priority
 
@@ -297,6 +297,6 @@ On exact finite models the closure defect is an order parameter, the maintenance
 that predicts across three domains, and the identity is act-relative; on thermal carriers the
 object is found by the slow-mode search and selected by its consumer. A thing has a static core
 carried by conservation and a small organised portion that is closed and priced, and when a
-found view leaks the leak names the next one. Every physical measurement here is a convergent
-finding, and the count of NEW is zero. The wager is that this holds everywhere the square does;
-`STEELMAN.md` holds the argument.
+found view leaks the leak names the next one. Every physical measurement here is a hit, convergent
+with known physics and credited by name, and the frame derives what the other theories assume.
+The position is that this holds everywhere the square does; `STEELMAN.md` holds the argument.

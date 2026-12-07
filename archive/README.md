@@ -98,3 +98,5 @@ result as written on the day.
 | `CAMPAIGNS.md` | campaigns 1 to 118, before the campaigns the blind reports on papers 3 and 6 opened | `CAMPAIGNS.md` |
 | `STEELMAN.md` | the steelman before the keystone was read, with the fair table in the words "input" and "postulated" and the frame at 11.5 of 18 | `STEELMAN.md` |
 | `CLAUDE.md` | the working rules before "The maximal" was written in | `CLAUDE.md` |
+| `README.md` | the front page that called the frame unproven, its findings convergent with "nothing yet new", and its cosmology a wager | `README.md` |
+| `STANCE.md` | the stance with its positions called wagers, the cosmological rung "no instrument yet" and the count of new at zero | `STANCE.md` |

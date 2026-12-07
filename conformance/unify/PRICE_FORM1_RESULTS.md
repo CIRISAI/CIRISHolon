@@ -15,10 +15,10 @@ are green on the instrument (`PRICE_FORM1_STATUS.md`). G-MODE passes.
 
 | level | `I` (axis mean) | `A = -2 I/(pi ln 3)` |
 |---|---|---|
-| 3 | `-6.1355126372` | `3.5553797` |
-| 4 | `-6.1356486230` | `3.5554585` |
-| 5 | `-6.1356612647` | `3.5554658` |
-| 6 | `-6.1356708506` | `3.5554714` |
+| 3 | `-6.1355126372` | `3.5553841` |
+| 4 | `-6.1356486230` | `3.5554629` |
+| 5 | `-6.1356612647` | `3.5554702` |
+| 6 | `-6.1356708506` | `3.5554758` |
 | `32/9` | `-6.1358085248` | `3.5555556` |
 
 `q = d45/d34 = 0.0930`; `q' = d56/d45 = 0.7583`. Aitken on (3, 4, 5): `I_inf = -6.1356625604`, `A_inf = 3.5554710`;
@@ -28,7 +28,7 @@ on (4, 5, 6): `A_inf = 3.5554932`. `E = 1.4637e-4` in `I` (`8.48e-5` in `A`): th
 **Branch: NOT-PINNED.** `delta = |I_inf - I*| = 1.4596e-4 <= E` and `delta4 = |I_inf - I4| = 1.39e-5 <= E`: both `32/9`
 and level 4 lie within `E` of the extrapolated value, so the run cannot tell them apart. `32/9` sits at `0.997 E`.
 
-**What it says.** The coefficient is `3.55547` at the sixth resolution and still rising. The step from level 5 to 6 is
+**What it says.** The coefficient is `3.55548` at the sixth resolution and still rising. The step from level 5 to 6 is
 three quarters of the step before it (`q' = 0.76`), where levels 3 to 5 shrank by a factor 11: a slower approach has
 appeared, the kind amendment 2's G-MODE was written to catch, and with it the limit is not yet fixed. `32/9` is not
 excluded and not established. The error is dominated by the point rule's radial correction `D_FP` (`1.07e-4` of the

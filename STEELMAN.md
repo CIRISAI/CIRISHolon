@@ -1,10 +1,10 @@
 # The steelman
 
-Written fresh on 2026-12-06 as a tower of seven papers. Each floor stands on the ones below it, and
+Written fresh on 2026-12-07 as a tower of seven papers, with the keystone read. Each floor stands on the ones below it, and
 each draws a picture in words, says plainly what it claims, gives the numbers a run returned, what is checked in Lean, whose
 work it rests on, and what would end it. Records are in `conformance/`; every number here is from a
 run written down before it was made or from an exact derivation checked against one. The steelman
-in three layers is in `archive/2026-12-06/STEELMAN.md`.
+before the keystone was read is in `archive/2026-12-07/STEELMAN.md`.
 
 ## The claim
 
@@ -39,15 +39,28 @@ what it will read (`CAMPAIGNS.md`).
 
 Two questions are open, and they turn out to be one: the spectrum of the heavy states. The heavy
 states make the matter (floor 6), and through the seesaw the same states set the light neutrino
-masses. Both answers wait on two things the tower has not yet reached: **why there are three families**
-(campaign 36, the keystone) and **the walk's first frame** (campaign 117).
+masses. The keystone is read (campaign 129): on a walk three times finer there are three identical copies of
+every word, and one read gives exactly one of the three a mass (rates `(Gamma, 0, 0)` on 1,296 of 1,296
+modes; a hit under the stake's amendment 1). That is the democratic mass matrix of Harari, Haut and
+Weyers, a CONVERGENT FINDING, with its origin supplied: the copies are the walk's, and the heavy family
+is the one the read sits on. Both answers now wait on **what breaks rank one** (campaign 131), on
+**whether the one massive copy squares with the join** (campaign 130: `104.6` GeV against `205.1` GeV),
+and on **the walk's first frame** (campaign 117).
 
 - **The excess is a measurement of the frame.** In this mechanism the matter excess exists because
   time moves in frames: its size is set by the frame duration, and it vanishes if time is smooth.
   If the measured excess was made this way, it measures the frame. The textbook mechanism makes the
   excess in a smooth universe from a CP phase in the heavy states' decays, which this mechanism does
   not use. If the three heavy states share one Dirac mass, that phase is exactly zero and the
-  textbook mechanism makes no matter at all; whether they do is what three families must decide.
+  textbook mechanism makes no matter at all. The keystone's answer is sharper than a shared mass:
+  one read couples one copy only. The textbook phase needs two coupled heavy states to interfere, so
+  at rank one it has nothing to work with, and the step order is the frame's only source of matter.
+  The same result leaves two heavy copies with no coupling at all: nothing thermalises them and
+  nothing lets them decay. So what breaks rank one (campaign 131) also has to say what became of
+  them, and the first frame (campaign 117) has to say whether it filled them. The one coupled copy
+  washes out at `K = 0.745` where the record used `2.864`: weaker washout, so the excess remembers
+  its start even more than FIRST-HEAT-1 found. These three statements are argued from the keystone
+  and are campaigns, not yet runs.
 - **Where it starts matters, and the start it needs is the first frame.** FIRST-HEAT-1, read, on the
   frame's own ladder (fixed in proper time; `FIRST_HEAT2_D0_RULING.md`): from an empty bath at the
   reheating ceiling a bath alone does not make the excess (all eight rows), and an empty start makes
@@ -68,7 +81,8 @@ masses. Both answers wait on two things the tower has not yet reached: **why the
   moves through space, and nothing in the walk yet relates three generations (its exact symmetry has
   no element of order three). A read that meets a pattern periodically and damps it weakly gives rates
   in the ratio `1 : 2.0005 : 4.74`, the square roots of the measured masses, from the meeting
-  interval alone; that is the lead carried to the keystone.
+  interval alone. The keystone's read, a plane keeping the walk's front speed, gives `(Gamma, 0, 0)`
+  and not those ratios; the lead now sits in campaign 131 as the drifting plane.
 
 ## The ground: what stands whether or not the walk does
 
@@ -400,7 +414,7 @@ that confirm that content confirm the frame as much as the others.
 | one generation's hypercharges | input | derived | derived, read as timing |
 | charge in thirds | open | derived | derived (three alike frames) |
 | antiparticles | derived | derived | derived (frame read backward) |
-| three families | input | input | open (campaign 36) |
+| three families | input | input | partly: three copies and one heavy family from one read (keystone); why the walk is tripled, and the two light families, open (campaign 131) |
 | gauge couplings | 3 inputs | 2 inputs, `alpha_s` derived | 2 inputs, `alpha_s` derived |
 | top and bottom from tau | input | derived | derived |
 | other fermion masses, quark mixing, Higgs | input | input | input |
@@ -420,11 +434,11 @@ rule: derived 1, partly ½, where partly means a candidate, a conditional result
 |---|---|---|---|---|---|
 | Standard Model | 2 | 0 | 11 | 5 | 2 of 18 |
 | smooth GUT | 5 | 3 | 9 | 1 | 6.5 of 18 |
-| frame | 9 | 5 | 1 | 3 | 11.5 of 18 |
+| frame | 9 | 6 | 1 | 2 | 12 of 18 |
 
 The frame's lead is the rows only frames give: one top speed, the alike directions, proton
 stability behind the wall, and part credit for dark energy and the lightest neutrino. It trails
-where it leaves open what the others put in: three families and the early universe. The score is
+where it leaves open what the others put in: the early universe, and the two light families that rank one leaves massless. The score is
 indicative; a reviewer fixing the rows blind, and a Bayes factor over them, would make it a number
 others accept. The frame alone carries
 one counterterm, the electron's slowing of `0.0205`, whose size the walk computes with nothing fitted
@@ -503,8 +517,10 @@ energy with `w = -1`; Majorana neutrinos.
 - **What it runs from.** The excess needs the heavy states filled at a start at the Planck scale, the
   walk's first frame. If the walk's earliest epoch, once written, gives gravitational waves or
   large-scale ripples the CMB excludes, the mechanism has no start (campaign 117).
-- **Three families.** If the walk cannot give three generations, the neutrino masses and the heavy
-  spectrum stay inputs and the tower does not close (campaign 36).
+- **Three families.** The walk gives three copies and one heavy family (campaign 129). If nothing in
+  the walk breaks rank one, two families stay massless and the tower does not close (campaign 131).
+  If the one massive copy cannot be squared with the join (`104.6` against `205.1` GeV), the horizon
+  join or the keystone's map is wrong (campaign 130).
 - **The reader.** The frame needs a tau Yukawa at unification of about `0.5673` or above, the value
   the engine's running gives at tan beta of about 49. A measured value that excludes it ends the
   closed loop.

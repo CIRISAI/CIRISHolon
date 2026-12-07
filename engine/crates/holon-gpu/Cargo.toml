@@ -65,3 +65,7 @@ path = "src/bin/array-drive1.rs"
 [[bin]]
 name = "gpu-bench"
 path = "src/bin/gpu-bench.rs"
+
+[[bin]]
+name = "array-medium1"
+path = "src/bin/array-medium1.rs"

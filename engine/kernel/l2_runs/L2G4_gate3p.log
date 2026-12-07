@@ -1,0 +1,12 @@
+Q1 bits: PASS
+Q2 the original stands: PASS  (gate3.mjs 9 of 9 and byte-identity of regenerated pins3.json / 61_table3.wat are run separately)
+Q3 conservation: PASS
+Q4 the derived table: PASS  (|VP192-VP96|/VP192=1.357e-4 vp_bits in binary x1)
+Q5 fine meets coarse: FAIL (script=straight3p/coarse12p frame=12 field=fine/coarse m2[0] got=1.102170133311396 want=in [0.90, 1.10]; fine/coarse m2 at frame 12: 1.1022, 1.1560, 1.0986)
+Q6 acuity, one holon: PASS
+Q7 regime: PASS  (imports=0 pages=499->499; earlier gates (gate.mjs, gate3.mjs, ...) are run separately)
+S1P: 6 of 7 gates green
+Q8 cost: wasm_bytes=134045 us_per_fine_cycled_frame=1808.1 (best of 5 over 12 frames)
+Q8 VP/V: 0.417794 (VP=0.0659894947195571, V=0.1579474209528083; pinned ratio=0.417794)
+Q8 cycled fine m2 at frame 12: 41.89343051, 43.93951730, 41.75881836 spread=0.052221
+Q8 original fine m2 at frame 12: 91.52936660, 92.07732699, 93.01650106 spread=0.016248; equal to pins.orig12_m2 by bits

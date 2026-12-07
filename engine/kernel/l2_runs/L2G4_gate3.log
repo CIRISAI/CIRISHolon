@@ -1,0 +1,12 @@
+J1 bits: PASS
+J2 conservation: PASS
+J3 derived table: PASS
+J4 fine meets coarse: PASS  (fine/coarse m2 at frame 13: 1.0052, 1.0109, 1.0227)
+J5 acuity: PASS
+J6 one holon: PASS
+J7 regime: PASS  (imports=0 pages=499->499; S0 gate.mjs 9 of 9 is run separately)
+Y1 exact: PASS
+Y2 tie: PASS  (131072 values compared)
+Y3 device: run gpu/check.mjs on gpu/exact3.html
+S1 kernel gates: 9/9
+J8 cost: wasm_bytes=134045 us_per_w3_frame1=2112.8 (straight3, best of 5) us_per_w3_frame1_marks_suppressed=2026.4 (w3_set_budget(1, 262144))

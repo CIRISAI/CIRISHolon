@@ -219,7 +219,9 @@ one at a time, never detached; GPU jobs never while a LOCK-ENTROPY or ARRAY-DRIV
 
 ## 10. Misfit registry, discharged at commit
 
-- **M-PLANT-SECTOR.** Every plant sits in the carrier the gate reads: the point rule's tables, the stencil step, the
+misfits: contacts M-PLANT-SECTOR, M-PLANT-OBS, M-DEVICE-CLASS, M-HOMOG, M-PROVENANCE-OVERREACH, M-IDLE-CALIBRATED-TIMEOUT, M-BARE-CHARGE (each discharged below).
+
+- **M-PLANT-SECTOR, M-PLANT-OBS.** The sector the plant acts on is the carrier the gate reads, and each plant is nonzero in it: the point rule's tables, the stencil step, the
   calibration pass and the lane's reduction, each in the code path its gate compares (section 6's third column). None
   sits in the gate scripts or the host's summation outside JP15, whose sector is the lane's reduction by design.
 - **M-DEVICE-CLASS.** The GPU-native lane is bit-equal per direction to the referee (LJ1); no gate reads a
@@ -228,3 +230,4 @@ one at a time, never detached; GPU jobs never while a LOCK-ENTROPY or ARRAY-DRIV
 - **M-PROVENANCE-OVERREACH.** The digests pin the kernel's bytes and the pins; they certify identity, not correctness,
   which LJ3, LJ4 and LJ7 read.
 - **M-IDLE-CALIBRATED-TIMEOUT.** Timeouts bound runaway jobs only; no outcome reads a time.
+- **M-BARE-CHARGE.** "Charged" is not used of a physical charge here; the amendment computes no coupling.

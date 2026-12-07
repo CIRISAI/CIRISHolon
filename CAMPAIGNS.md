@@ -299,6 +299,11 @@ The sources are opened in
   particle backward, Feynman and Stueckelberg), and see whether the antiparticle's frame becomes read-then-travel with
   the same damping. Deliverable: that statement proved for a dilated read (Lean, finite), and the two-sector walk run
   on the dilated read with the bath explicit, against the toy's numbers. Staked first, with the branch where it fails.
+  Derived 2026-12-07 (`conformance/omega/ANTIPARTICLE_FRAME1_NOTE.md`, branch `docs/steelman-keystone`): with each step's
+  generator CPT-invariant and the bath in a CPT-invariant state, the conjugated inverse of travel-then-read is
+  read-then-travel with the same read (Lean `antiparticle_frame`; checked on a finite system with a bath to `1e-16`; a
+  T-odd read breaks it). Premise (c) follows from CPT applied within a frame. Owed: the two-sector walk on the dilated
+  read against the toy's numbers.
 ### The speed of light
 
 - **44. LORENTZ2: the term that sets `kappa = 0`.** No member of the photon family on its stable interval gives the

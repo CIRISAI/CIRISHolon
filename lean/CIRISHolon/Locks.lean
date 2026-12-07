@@ -121,4 +121,29 @@ noncomputable def gapRatio : ℝ := ((12 + 6 * Real.sqrt 3) ^ 2 - 1) / (4 ^ 2 - 
 theorem gapRatio_eq : gapRatio = ((12 + 6 * Real.sqrt 3) ^ 2 - 1) / 15 := by
   unfold gapRatio; norm_num
 
+/-! ## 6. The antiparticle's frame (campaign 138)
+
+A frame is a travel `F` then a read `U`: `U * F`. Taking an antiparticle as the particle run backward and
+conjugated (Feynman and Stueckelberg; the antiunitary `Theta` of CPT) is the map `sigma X = Theta X⁻¹ Theta⁻¹`.
+It reverses products. When each step's generator is CPT-invariant, `sigma` fixes each step, and the antiparticle's
+frame is the read then the travel, with the same read. -/
+
+/-- An order-reversing map that fixes the travel and the read sends travel-then-read to read-then-travel. -/
+theorem frame_reversed {G : Type*} [Mul G] (sigma : G → G)
+    (hrev : ∀ a b : G, sigma (a * b) = sigma b * sigma a) (F U : G) (hF : sigma F = F) (hU : sigma U = U) :
+    sigma (U * F) = F * U := by
+  rw [hrev, hF, hU]
+
+/-- In a group with an involutive order-preserving map `theta` (conjugation by an antiunitary), `X ↦ theta X⁻¹`
+reverses products. -/
+theorem inv_conj_reverses {G : Type*} [Group G] (theta : G →* G) (a b : G) :
+    theta (a * b)⁻¹ = theta b⁻¹ * theta a⁻¹ := by
+  rw [_root_.mul_inv_rev, _root_.map_mul]
+
+/-- The antiparticle's frame: if `theta F⁻¹ = F` and `theta U⁻¹ = U` (each step's generator invariant), the
+conjugated inverse of travel-then-read is read-then-travel. -/
+theorem antiparticle_frame {G : Type*} [Group G] (theta : G →* G) (F U : G)
+    (hF : theta F⁻¹ = F) (hU : theta U⁻¹ = U) : theta (U * F)⁻¹ = F * U := by
+  rw [inv_conj_reverses, hF, hU]
+
 end CIRISHolon.Locks

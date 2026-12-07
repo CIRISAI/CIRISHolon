@@ -419,7 +419,7 @@ that confirm that content confirm the frame as much as the others.
 | three families | measured | measured | derived (three copies of every word; one read makes one heavy) |
 | gauge couplings | 3 measured | 2 measured, the third derived | 2 measured, the third derived |
 | top and bottom masses | measured | derived from tau | derived from tau |
-| other fermion masses, quark mixing, Higgs | measured | measured | measured |
+| other fermion masses, quark mixing, Higgs | measured (free parameters) | measured (free parameters) | open: no free parameter to hold them, so each is owed as a derivation (Higgs: campaign 88; light families: campaign 131) |
 | strong CP (`theta_QCD`) | open | open | open |
 | neutrino masses exist | open | derived (seesaw) | derived (seesaw) |
 | neutrino mass values | measured | measured | partly: lightest derived from the horizon; gap ratio frozen (`33.361`) |
@@ -436,13 +436,17 @@ rule: derived 1, partly ½, where partly means a candidate, a conditional result
 |---|---|---|---|---|---|
 | Standard Model | 2 | 0 | 11 | 5 | 2 of 18 |
 | smooth GUT | 5 | 3 | 9 | 1 | 6.5 of 18 |
-| frame | 11 | 4 | 1 | 2 | 13 of 18 |
+| frame | 11 | 4 | 0 | 3 | 13 of 18 |
 
 The frame's lead is the rows only frames give: one top speed, the alike directions, proton
 stability behind the wall, dark energy as a count of frames, and part credit for the lightest neutrino. It trails
-where it leaves open what the others put in: the early universe. The other
-fermion masses, the quark mixing and the Higgs are observables that all three take from
-measurement; it is the frame's only such row. The frame assumes nothing in this table. The electron's slowing of `0.0205` is derived in closed form,
+where it leaves open what the others put in: the early universe. The frame
+assumes nothing in this table and has no free parameter: every constant is a price measured in a
+regime, and the walk has to give it. The other fermion masses, the quark mixing and the Higgs are
+free parameters of the other two; in the frame no derivation uses them and each is owed. On record:
+the third family from the tau mass (top `174.8` GeV); the simplest second-family relation tried and
+missed on the strange quark (`139` against `93.5` MeV, `MASSES1_RESULTS.md`); the Higgs mass and the
+quark mixing not yet computed. The electron's slowing of `0.0205` is derived in closed form,
 `(16 ln 3 - 3) / (72 pi^2)`, and the integral agrees to `6e-7`. Everything else the frame uses is observed or counted, not
 inserted: the cell is the Planck length, built from measured `G`, `hbar` and `c`; tan beta near 49 is
 fixed by the measured top and bottom masses; `c` and `d` are standard conversion factors carried with

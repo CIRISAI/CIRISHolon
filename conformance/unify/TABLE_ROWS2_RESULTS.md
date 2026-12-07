@@ -41,3 +41,24 @@ Measured: `0.23122` and `0.1180 +- 0.0009`. At the scale the horizon gives, `alp
 error) and `sin^2 theta_W` at `0.2317`, `0.2 %` high. The one-loop shift of TABLE-ROWS-1 is confirmed by the full run.
 The scale `1.353e16` rests on a unit Dirac coupling in `rho_Lambda^(1/4) = v_u^2/M`; with the engine's coupling it moves
 (campaign 130).
+
+## The top at the closure: what the partner scale and the bottom threshold do
+
+`top_closure.rs`, output `table_rows2/top_closure.txt`. For the partner scale `m_S` from 500 GeV to 5 TeV and the
+down-type threshold `Delta_b` from 0 to 0.3, the tan beta at which the top pole mass is the measured `172.57` GeV and the
+coupling `y_U` there:
+
+| `m_S` (GeV) | tan beta at the measured top | `y_U` there | `m_b(m_b)` at `Delta_b` = 0, 0.2 |
+|---|---|---|---|
+| 500 | 48.52 | 0.5619 | 4.95, 4.25 |
+| 1000 | 48.93 | 0.5674 | 4.90, 4.21 |
+| 2000 | 49.33 | 0.5733 | 4.86, 4.16 |
+| 5000 | 49.87 | 0.5816 | 4.81, 4.11 |
+
+The loop closes on the measured horizon at `y = 0.6687` (interpolated in section (c)). Where the top fits, `y_U` is
+`0.562` to `0.582` at every partner scale; `Delta_b` fixes the bottom (`4.18` near `Delta_b = 0.2`) and leaves `y_U`
+unchanged to five figures. Neither closes the gap: at the coupling the top fixes, the closed loop's horizon is about
+`1.9` times the measured one (section (c), and FRAME-CHECKS-1's `1.8899` at `y = 0.5673`). The gap is 15 % in the
+coupling, and it is between the top and the joining relation, not inside either. What remains to move it lies in the
+joining relation's own pieces: the cell width (one Planck length here), the reader's coefficient, and the unit Dirac
+coupling in the seesaw (campaign 130).

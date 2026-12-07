@@ -244,10 +244,26 @@ fn find_colour() -> (bool, Q, f64) {
 }
 
 fn g2(zero: f64) -> bool {
-    println!("== G2: colour, and only along the diagonal (V-beat box L = 6, three starts)");
+    println!("== G2: colour, and only along the diagonal (V-beat box L = 6, three starts; MOVING_READ1_AMEND1)");
     let (fwd, vq, r) = find_colour();
     println!("  colour on quaternions: rho = {}, V = {:?}, residual {:.3e}", if fwd { "(k2,k0,k1)" } else { "(k1,k2,k0)" }, vq, r);
-    let l = 6;
+    let res = g2_box(6, fwd, vq);
+    // amendment 1, section 2: a plant is read on the scale of the read's own size
+    let scale = H.sqrt();
+    let ok = res[0].1 <= zero && res[1].1 <= zero && res[2].1 <= zero;
+    let p1 = res[3].1 / scale > 0.1;
+    let p2 = res[4].1 / scale > 0.1;
+    println!("  plants on the read's scale: along e_1 r' = {:.3}, spin e_1 r' = {:.3} (bar > 0.1)", res[3].1 / scale, res[4].1 / scale);
+    // amendment 1, section 1: L = 6 cannot tell +3 cells from -3; the sign of the shift against the sign of d is read on L = 9
+    println!("  the shift's sign on L = 9:");
+    let r9 = g2_box(9, fwd, vq);
+    let sign_ok = r9[0].1 <= zero && r9[2].1 <= zero && r9[0].2 != 0 && r9[0].2 == -r9[2].2 && r9[1].2 == 0;
+    println!("  L = 9: shift {} for d = +3, {} for d = 0, {} for d = -3 (it follows the sign of d: {})", r9[0].2, r9[1].2, r9[2].2, sign_ok);
+    println!("  G2 {}; plant along e_1 {}; plant spin e_1 {}", if ok && sign_ok { "GREEN" } else { "RED" }, if p1 { "CONVICTED" } else { "NOT CONVICTED" }, if p2 { "CONVICTED" } else { "NOT CONVICTED" });
+    ok && sign_ok && p1 && p2
+}
+
+fn g2_box(l: usize, fwd: bool, vq: [f64; 4]) -> Vec<(&'static str, f64, i64)> {
     let bw = BoxWalk::new(l);
     let vrand = rand_vec(bw.dim(), 7);
     // positions map n -> rho n with the same direction as the momenta (k.x invariant)
@@ -259,11 +275,12 @@ fn g2(zero: f64) -> bool {
             bw.colour(&bw.colour(v, [1.0, 0.0, 0.0, 0.0], 0), vq, shift)
         }
     };
-    // one beat of start s from place p: Kraus i at the plane, then the beat's sub-steps; the plane sits on the absolute front,
-    // start s beginning at absolute frame s: sigma = c + (d/3)(3 s + S_p)
-    let beat_op = |v: &[C], s: usize, p: usize, i: usize, d: f64, spin: [f64; 3], along_e1: bool| -> Vec<C> {
+    // one beat of start s from place p: Kraus i at the plane, then the beat's sub-steps; the plane sits on the absolute front
+    // at the signed absolute frame `frame`: sigma = c + (d/3)(3 frame + S_p). Amendment 1: the image side of start s is start
+    // (s + 2) mod 3 at frame s - 1 (one beat earlier for s = 0), since three colours move the plane by 9 cells.
+    let beat_op = |v: &[C], s: usize, frame: f64, p: usize, i: usize, d: f64, spin: [f64; 3], along_e1: bool| -> Vec<C> {
         let subs = Carrier::Beat { start: s }.subs();
-        let sabs = 3.0 * s as f64 + front_partial(&subs, p);
+        let sabs = 3.0 * frame + front_partial(&subs, p);
         let sigma = (d / 3.0 * sabs).rem_euclid(l as f64);
         let mask = if along_e1 { bw.mask((d / 3.0 * sabs / 3.0).rem_euclid(l as f64), false, true) } else { bw.mask(sigma, false, false) };
         bw.period(&bw.kraus(v, &mask, i, H, spin), &subs, p)
@@ -278,8 +295,8 @@ fn g2(zero: f64) -> bool {
                 let sm = (s + 2) % 3;
                 for p in [0usize, 2] {
                     for i in 0..2 {
-                        let a = colour(&beat_op(&vrand, s, p, i, d, spin, e1), shift);
-                        let b = beat_op(&colour(&vrand, shift), sm, p, i, d, spin, e1);
+                        let a = colour(&beat_op(&vrand, s, s as f64, p, i, d, spin, e1), shift);
+                        let b = beat_op(&colour(&vrand, shift), sm, s as f64 - 1.0, p, i, d, spin, e1);
                         // up to a global sign
                         let dd = vdiff(&a, &b).min(vdiff(&a, &b.iter().map(|c| -*c).collect::<Vec<C>>()));
                         worst = worst.max(dd / vnorm(&vrand));
@@ -294,11 +311,7 @@ fn g2(zero: f64) -> bool {
         println!("  {}: best over shift in {{-2, 0, +2}} half-cells along (1,1,1): {:.3e} at shift {}", label, best, best_shift);
         res.push((label, best, best_shift));
     }
-    let ok = res[0].1 <= zero && res[1].1 <= zero && res[2].1 <= zero;
-    let p1 = res[3].1 > 0.1;
-    let p2 = res[4].1 > 0.1;
-    println!("  G2 {}; plant along e_1 {}; plant spin e_1 {}", if ok { "GREEN" } else { "RED" }, if p1 { "CONVICTED" } else { "NOT CONVICTED" }, if p2 { "CONVICTED" } else { "NOT CONVICTED" });
-    ok && p1 && p2
+    res
 }
 
 /// G3's class finder: the elements of a finite candidate set that commute with the dynamics up to sign and have order three up

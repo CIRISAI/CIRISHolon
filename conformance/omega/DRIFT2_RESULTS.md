@@ -11,7 +11,7 @@ Every red gate is red on code that is otherwise correct. Each one sits where the
 | set | gates green | red | plants |
 |---|---|---|---|
 | modes (lattices 32 and 16) | 13 of 14 | G-GP (Q1): closed form against the sum is `4.0e-12` at `|k| > 3.13` for rect and fej, bar `1e-13` | 1–4, 15, 17–19, 40, 41 convicted |
-| ramp | G-HAND, G-WEYL, G-SHAPE, G-T1, G-ORB | G-RAMP1 (Q2), G-CONT (Q3), G-TEXT (Q4), G-RES (Q6) | 21–28 convicted; 28 only by an unstaked clause (Q5) |
+| ramp | G-HAND, G-WEYL, G-SHAPE, G-T1, G-ORB | G-RAMP1 (Q2), G-CONT (Q3), G-TEXT (Q4), G-RES (Q6) | 21–27 convicted; plant 28 HELD for amendment 2 (raw output in `drift2/modes_ramp_plants.txt`, no verdict written) |
 | line | 12 of 13 | G-CONE (Q8): the K_R weight at `3 R_a` is `1.8e-17` to `1.2e-32`, bar `> 1e-12` | 5–14, 16, 20, 37, 39, 42, 43 convicted |
 | slab | 7 of 8 | G-COMB (Q10): one pair at `0.36`, bar `1 ± 1e-6` | 29–36, 38 convicted |
 | amend | 6 green at staked size | G-ECHO-CONTROL (Q18); G-M0 not finished in 9 h (Q22); G-CORE-CLOSED, G-REV-BAND (Q19) and G-ECHO-KICK (Q20) not reached | 44–62, 64–69 convicted; 63 undecided |
@@ -32,17 +32,12 @@ Every red gate is red on code that is otherwise correct. Each one sits where the
 
 **Stake, slab arm.** All B0, because G-COMB is red: S-FRONT, SM, WR and WALL. The diagnostic reads were S-EXACT, SM-OFF and WR-OUTSIDE. WALL: the family-(i) search found no clean member, and the (ii)+(iii) search was not run (12.5 h, Q14).
 
-**Stake, ramp arm.** All B0, because four ramp gates are red: COLLAPSE, SHAPE, SPEED, HAND and **BENCH**. Diagnostic values:
+**Stake, ramp arm.** All B0, because four ramp gates are red: COLLAPSE, SHAPE, SPEED and HAND. **BENCH and P14 are HELD for amendment 2 and not read** (the lead's instruction; amendment 2 corrects section 17). Diagnostic values of the four non-held lines:
 - COLLAPSE-NO. The LIN and SIN2 zeros are off by up to 2×, and the ERF tail is dominated by the second order.
 - SHAPE-OTHER.
 - SPEED-WEYL. Pearson with `1 − |v|^2` is `+0.020` (Spearman `+0.035`). Against the dressing overlap it is `0.99984`.
 - HAND-SAME.
-- **BENCH: diagnostic BENCH-DIFFERS.** 2770 differences above `bar_B` inside `x ∈ [0.2, 2.5]`.
-- **P14: diagnostic NOT MET.**
-  - (i) false: at `|eps| = 0.1` the walk and the textbook already differ beyond `bar_B`.
-  - (ii) false: the ratio of the first LIN minimum, walk over textbook, runs from 0.27 to 8.8 across the patterns, against the window `[2, 5.5]`. Examples: 4.7 at `v_a = 0.8` and 0.27 at `v_a = 0.2`, both at `eps = −0.1` and `kappa = 0.02`.
-  - (iii) true.
-- None of the BENCH or P14 values is a read. The bench section uses only the figures already in the stake.
+- The bench-strength arm ran as staked; its raw output is in `drift2/bench_reads.txt`. No BENCH or P14 verdict is written here.
 
 **Amendment, echo, frozen region, entry.** All B0, because G-ECHO-CONTROL is red and G-M0 did not finish: FALL (PE1), ENTER (PE2), KICK (PE3), FROZEN-MIRROR, FROZEN-DWELL, FROZEN-CORE and R-OPP.
 

@@ -396,7 +396,7 @@ fn g3(zero: f64) -> bool {
     let okt = ft.is_empty();
     // V-C with no read: U(3k) on the momentum grid of L = 6 is diagonal in k; a translation by (2 pi/3) n commutes iff U(3(k + delta)) =
     // +-U(3k) at every k. The candidate set is the 27 translations.
-    let l = 6;
+    let l: usize = 6;
     let subs = Carrier::Vc { start: 0 }.subs();
     let grid: Vec<[f64; 3]> = (0..(2 * l).pow(3)).map(|i| [(i / (4 * l * l)) as f64, ((i / (2 * l)) % (2 * l)) as f64, (i % (2 * l)) as f64].map(|m| 2.0 * PI * m / l as f64)).collect();
     let mut found = Vec::new();

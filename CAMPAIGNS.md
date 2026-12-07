@@ -245,6 +245,12 @@ The sources are opened in
   frame. The keystone lists nine candidates (B1 to B9) and four ninefold readings (N-a to N-d) and prefers none.
   Deliverable: each staked on the driven and read walk with a placed read, smallest decisive first, with the
   measured mass ratios and mixing angles set beside each.
+  BREAK-RANK-ONE-1 is frozen (2026-12-07, `conformance/unify/BREAK_RANK_ONE1_STAKE.md`), not run: a read plane that
+  drifts one cell every `N` beats, at `N = 1, 8, 64, 256, 512`, and a second read on another copy. Predicted: three
+  equal rates for `N` up to 18, three unequal rates from 19 to 511, rank one from 512; two equal rates and one zero
+  for the second read. Smallest run: the drifting plane at `N = 1` on the keystone's own box. It waits on kernel
+  lane R. Three candidates are closed on paper from committed records (B1 at the front speed, B2, B3). Later:
+  the fine step, a copy split below the read's rate, and the fate of the two uncoupled heavy copies.
 
 ### The speed of light
 

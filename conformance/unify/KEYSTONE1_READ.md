@@ -33,8 +33,7 @@ the read is covariant under the map between them, and it gives one rate and two 
 copy basis is the democratic matrix (Harari, Haut and Weyers), reached here from the walk and its read.
 
 The stake said before either run that this outcome checks four statements already argued on paper (CS3, F4, T1,
-T2). **It is not a hit.** It is the starting point for campaigns 130 and 131: what breaks rank one, and how it
-squares with the join.
+T2). **It is not a hit.** It is the starting point for campaigns 130 and 131: how it squares with the join, and what breaks rank one.
 
 ## Printed beside, deciding nothing
 

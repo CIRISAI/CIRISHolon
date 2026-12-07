@@ -172,7 +172,7 @@ impl DAgg {
         v.iter().position(|&w| w > 0.0)
     }
     pub fn first_tick_max(&self, n: usize) -> f64 {
-        self.wr_t[15 * n..15 * n + 45].iter().cloned().fold(0.0, f64::max)
+        self.wr_t[(15 * n).min(self.wr_t.len())..(15 * n + 45).min(self.wr_t.len())].iter().cloned().fold(0.0, f64::max)
     }
     pub fn omega(&self, i: usize) -> f64 {
         if drift2::plant(59) {
@@ -217,7 +217,12 @@ pub fn delta_echo(c: &Ctx, a: usize, s: usize, n: usize) -> Arc<DAgg> {
                 }
                 g.touch_real += r.touch_real;
                 g.touch_free += r.touch_free;
-                for t in 0..60 * n {
+                // a planted tick has another length: the arrays follow the run
+                if g.wr_t.len() != r.wr_t.len() {
+                    g.wr_t.resize(r.wr_t.len(), 0.0);
+                    g.wf_t.resize(r.wr_t.len(), 0.0);
+                }
+                for t in 0..r.wr_t.len() {
                     g.wr_t[t] += r.wr_t[t];
                     g.wf_t[t] += r.wf_t[t];
                 }
@@ -242,7 +247,11 @@ pub fn delta_echo(c: &Ctx, a: usize, s: usize, n: usize) -> Arc<DAgg> {
         }
         t.touch_real += g.touch_real;
         t.touch_free += g.touch_free;
-        for k in 0..60 * n {
+        if t.wr_t.len() != g.wr_t.len() {
+            t.wr_t.resize(g.wr_t.len(), 0.0);
+            t.wf_t.resize(g.wr_t.len(), 0.0);
+        }
+        for k in 0..g.wr_t.len() {
             t.wr_t[k] += g.wr_t[k];
             t.wf_t[k] += g.wf_t[k];
         }
@@ -264,7 +273,7 @@ pub fn delta_echo(c: &Ctx, a: usize, s: usize, n: usize) -> Arc<DAgg> {
     }
     t.touch_real /= den;
     t.touch_free /= den;
-    for k in 0..60 * n {
+    for k in 0..t.wr_t.len() {
         t.wr_t[k] /= den;
         t.wf_t[k] /= den;
     }
@@ -1276,6 +1285,16 @@ fn g_m0(c: &Ctx) -> Out {
                 continue;
             }
             let tsel: Vec<usize> = if cls == 2 { vec![1, 4, 16, 64] } else { ts.to_vec() };
+            // under a plant, t = 1 is read first and a red read stops the gate (a planted tick can spread over the ring)
+            if stop && cls < 2 {
+                let r1 = m0_delta(c, a, s, &[1]);
+                if r1[0].0 > bar_t(1) || r1[0].1 > (30.0 * 2.2e-16f64).powi(2) {
+                    read += 1;
+                    bad += 1;
+                    det.push_str(&format!("axis {} {}: t=1 dep {:.2e} touch {:.2e}; ", a + 1, lab, r1[0].0, r1[0].1));
+                    break 'outer;
+                }
+            }
             let r = m0_delta(c, a, s, &tsel);
             let mut fails = Vec::new();
             for (i, &t) in tsel.iter().enumerate() {

@@ -93,3 +93,5 @@ result as written on the day.
 | file | what it was | where its subject is stated now |
 |---|---|---|
 | `PRIOR_ART.md` | the prior-art record as six dated sweeps, before every credit was put in one place by class with the convergent findings in one table | `PRIOR_ART.md` |
+| `STEELMAN.md` | the steelman as a tower of seven papers, before the results it stands on were given their own section near the top and each floor's credit line made to agree with it | `STEELMAN.md` |
+| `CAMPAIGNS.md` | campaigns 1 to 118, before the campaigns the blind reports on papers 3 and 6 opened | `CAMPAIGNS.md` |

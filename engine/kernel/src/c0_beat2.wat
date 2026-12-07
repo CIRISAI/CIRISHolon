@@ -107,7 +107,8 @@
   (f64.store offset=0 (local.get $p) (f64.const 1.0))
   (f64.store offset=48 (local.get $p) (f64.const -1.0))
   (f64.store offset=56 (local.get $p) (f64.const -0.0))
-  (call $l1_mzero (global.get $M_ZERO)))
+  (call $l1_mzero (global.get $M_ZERO))
+  (call $b2_cclear))
 
 ;; ---------------------------------------------------------------------------------------------
 ;; SPEC_L2 section 1: atan2 (y >= +0) and asin, fdlibm e_atan2.c with S0's $atan
@@ -189,31 +190,89 @@
       (call $l1_mcs (local.get $d) (f64.mul (f64.neg (local.get $a)) (local.get $a)) (f64.const 0.0) (local.get $d)))))
 
 ;; walk_matrix: d = id x_0(k) x_1(k) ...
-(func $b2_walk (param $d i32) (param $k i32)
-  (local $t i32) (local $n i32)
+;; ---- the step cache (SPEC_L2 section 1: a value computed once and reused where the referee computes the same
+;; operation on the same operand bits). A slot holds the n step matrices of one vector v and one order:
+;; step(t, v[axis t], ord). A slot is found by the bits of v; on a miss, each matrix whose argument v[axis t] has
+;; the bits of a held slot's same component (same order) is copied from it, the rest are formed by $b2_step.
+;; Slots: key 3 f64 at +0, ord i32 at +24, valid i32 at +28, matrices from +32; 12 slots, stride 0xA00.
+(global $S_SLOTS i32 (i32.const 0x1F1E000))
+(global $S_NEXT  i32 (i32.const 0x1F1D580))
+(global $M_WP    i32 (i32.const 0x1F26000)) ;; walk(p)'s prefixes, 37 matrices
+
+(func $b2_cclear
+  (local $i i32)
+  (block $d (loop $l
+    (br_if $d (i32.ge_u (local.get $i) (i32.const 12)))
+    (i32.store offset=28 (i32.add (global.get $S_SLOTS) (i32.mul (local.get $i) (i32.const 0xA00))) (i32.const 0))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br $l)))
+  (i32.store (global.get $S_NEXT) (i32.const 0)))
+
+(func $b2_keyeq (param $slot i32) (param $v i32) (param $a i32) (result i32)
+  (i64.eq (i64.load (i32.add (local.get $slot) (i32.shl (local.get $a) (i32.const 3))))
+          (i64.load (i32.add (local.get $v) (i32.shl (local.get $a) (i32.const 3))))))
+
+;; the address of the n step matrices of (v, ord)
+(func $b2_xs (param $v i32) (param $ord i32) (result i32)
+  (local $i i32) (local $slot i32) (local $n i32) (local $t i32) (local $ax i32) (local $j i32) (local $src i32) (local $dst i32)
+  (local $k i32) (local $donor i32) (local $best i32) (local $score i32)
   (local.set $n (call $b2_n))
+  (block $d (loop $l
+    (br_if $d (i32.ge_u (local.get $i) (i32.const 12)))
+    (local.set $slot (i32.add (global.get $S_SLOTS) (i32.mul (local.get $i) (i32.const 0xA00))))
+    (if (i32.and (i32.load offset=28 (local.get $slot)) (i32.eq (i32.load offset=24 (local.get $slot)) (local.get $ord)))
+      (then
+        (local.set $score (i32.add (i32.add (call $b2_keyeq (local.get $slot) (local.get $v) (i32.const 0))
+                                            (call $b2_keyeq (local.get $slot) (local.get $v) (i32.const 1)))
+                                   (call $b2_keyeq (local.get $slot) (local.get $v) (i32.const 2))))
+        (if (i32.eq (local.get $score) (i32.const 3)) (then (return (i32.add (local.get $slot) (i32.const 32)))))
+        (if (i32.gt_s (local.get $score) (local.get $best))
+          (then (local.set $best (local.get $score)) (local.set $donor (local.get $slot))))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br $l)))
+  ;; a new slot, round robin
+  (local.set $i (i32.load (global.get $S_NEXT)))
+  (i32.store (global.get $S_NEXT) (i32.rem_u (i32.add (local.get $i) (i32.const 1)) (i32.const 12)))
+  (local.set $slot (i32.add (global.get $S_SLOTS) (i32.mul (local.get $i) (i32.const 0xA00))))
+  (if (i32.eq (local.get $slot) (local.get $donor)) (then (local.set $best (i32.const 0))))
+  (local.set $t (i32.const 0))
+  (block $dt (loop $lt
+    (br_if $dt (i32.ge_u (local.get $t) (local.get $n)))
+    (local.set $ax (call $b2_ax (local.get $t)))
+    (local.set $dst (i32.add (local.get $slot) (i32.add (i32.const 32) (i32.shl (local.get $t) (i32.const 6)))))
+    (if (i32.and (i32.gt_s (local.get $best) (i32.const 0)) (call $b2_keyeq (local.get $donor) (local.get $v) (local.get $ax)))
+      (then
+        (local.set $src (i32.add (local.get $donor) (i32.add (i32.const 32) (i32.shl (local.get $t) (i32.const 6)))))
+        (call $l1_mcopy (local.get $dst) (local.get $src)))
+      (else
+        (call $b2_step (local.get $dst) (local.get $t) (call $b2_v (local.get $v) (local.get $ax)) (local.get $ord))))
+    (local.set $t (i32.add (local.get $t) (i32.const 1)))
+    (br $lt)))
+  (i64.store (local.get $slot) (i64.load (local.get $v)))
+  (i64.store offset=8 (local.get $slot) (i64.load offset=8 (local.get $v)))
+  (i64.store offset=16 (local.get $slot) (i64.load offset=16 (local.get $v)))
+  (i32.store offset=24 (local.get $slot) (local.get $ord))
+  (i32.store offset=28 (local.get $slot) (i32.const 1))
+  (i32.add (local.get $slot) (i32.const 32)))
+
+;; walk_matrix: d = id x_0(k) x_1(k) ...
+(func $b2_walk (param $d i32) (param $k i32)
+  (local $t i32) (local $n i32) (local $xs i32)
+  (local.set $n (call $b2_n))
+  (local.set $xs (call $b2_xs (local.get $k) (i32.const 0)))
   (call $l1_mcopy (local.get $d) (global.get $M_ID))
   (block $done
     (loop $l
       (br_if $done (i32.ge_u (local.get $t) (local.get $n)))
-      (call $b2_step (global.get $M_X) (local.get $t) (call $b2_v (local.get $k) (call $b2_ax (local.get $t))) (i32.const 0))
-      (call $l1_mmul (local.get $d) (local.get $d) (global.get $M_X))
+      (call $l1_mmul (local.get $d) (local.get $d) (call $b2_m (local.get $xs) (local.get $t)))
       (local.set $t (i32.add (local.get $t) (i32.const 1)))
       (br $l))))
 
-;; vs_of: (v0, v1, v2, s)
-(func $b2_vs (param $m i32) (result f64 f64 f64 f64)
-  (f64.mul (f64.const -0.5) (f64.add (f64.load offset=24 (local.get $m)) (f64.load offset=40 (local.get $m))))
-  (f64.mul (f64.const 0.5) (f64.sub (f64.load offset=32 (local.get $m)) (f64.load offset=16 (local.get $m))))
-  (f64.mul (f64.const 0.5) (f64.sub (f64.load offset=56 (local.get $m)) (f64.load offset=8 (local.get $m))))
-  (f64.mul (f64.const 0.5) (f64.add (f64.load offset=0 (local.get $m)) (f64.load offset=48 (local.get $m)))))
-
-;; band_l(k): PU, PL, LU = exp_i(-om), LL = exp_i(om) (into $S_C)
-(func $b2_band (param $k i32)
+;; band_l from the walk matrix at $m (which is walk(k)): PU, PL, LU = exp_i(-om), LL = exp_i(om) (into $S_C)
+(func $b2_band (param $m i32)
   (local $v0 f64) (local $v1 f64) (local $v2 f64) (local $s f64) (local $vn f64)
   (local $n0 f64) (local $n1 f64) (local $n2 f64) (local $om f64) (local $a i32)
-  (call $b2_walk (global.get $M_W) (local.get $k))
-  (call $b2_vs (global.get $M_W))
+  (call $b2_vs (local.get $m))
   (local.set $s) (local.set $v2) (local.set $v1) (local.set $v0)
   (local.set $vn (f64.sqrt (f64.add (f64.add (f64.mul (local.get $v0) (local.get $v0)) (f64.mul (local.get $v1) (local.get $v1)))
                                     (f64.mul (local.get $v2) (local.get $v2)))))
@@ -248,22 +307,22 @@
   (f64.store (local.get $a) (local.get $re))
   (f64.store offset=8 (local.get $a) (local.get $im)))
 
-;; the prefixes PRE_t (k + q) and the suffixes SUF_t (k), shared by sub_terms and w_chain
+;; the prefixes PRE_t (k + q) and the suffixes SUF_t (k), shared by sub_terms and w_chain of one (q, k)
 (func $b2_presuf (param $q i32) (param $k i32)
-  (local $t i32) (local $n i32) (local $ax i32)
+  (local $t i32) (local $n i32) (local $xa i32) (local $xb i32)
   (local.set $n (call $b2_n))
   (call $b2_vset (global.get $V_KQ)
     (f64.add (call $b2_v (local.get $k) (i32.const 0)) (call $b2_v (local.get $q) (i32.const 0)))
     (f64.add (call $b2_v (local.get $k) (i32.const 1)) (call $b2_v (local.get $q) (i32.const 1)))
     (f64.add (call $b2_v (local.get $k) (i32.const 2)) (call $b2_v (local.get $q) (i32.const 2))))
+  (local.set $xa (call $b2_xs (global.get $V_KQ) (i32.const 0)))
+  (local.set $xb (call $b2_xs (local.get $k) (i32.const 0)))
   (call $l1_mcopy (global.get $M_PRE) (global.get $M_ID))
   (local.set $t (i32.const 0))
   (block $d1 (loop $l1
     (br_if $d1 (i32.ge_u (local.get $t) (local.get $n)))
-    (local.set $ax (call $b2_ax (local.get $t)))
-    (call $b2_step (global.get $M_X) (local.get $t) (call $b2_v (global.get $V_KQ) (local.get $ax)) (i32.const 0))
     (call $l1_mmul (call $b2_m (global.get $M_PRE) (i32.add (local.get $t) (i32.const 1)))
-                   (call $b2_m (global.get $M_PRE) (local.get $t)) (global.get $M_X))
+                   (call $b2_m (global.get $M_PRE) (local.get $t)) (call $b2_m (local.get $xa) (local.get $t)))
     (local.set $t (i32.add (local.get $t) (i32.const 1)))
     (br $l1)))
   (call $l1_mcopy (call $b2_m (global.get $M_SUF) (local.get $n)) (global.get $M_ID))
@@ -271,34 +330,31 @@
   (block $d2 (loop $l2
     (br_if $d2 (i32.eqz (local.get $t)))
     (local.set $t (i32.sub (local.get $t) (i32.const 1)))
-    (local.set $ax (call $b2_ax (local.get $t)))
-    (call $b2_step (global.get $M_X) (local.get $t) (call $b2_v (local.get $k) (local.get $ax)) (i32.const 0))
     (call $l1_mmul (call $b2_m (global.get $M_SUF) (local.get $t))
-                   (global.get $M_X) (call $b2_m (global.get $M_SUF) (i32.add (local.get $t) (i32.const 1))))
+                   (call $b2_m (local.get $xb) (local.get $t)) (call $b2_m (global.get $M_SUF) (i32.add (local.get $t) (i32.const 1))))
     (br $l2))))
 
-;; sub_terms(q, k): T_s = (PRE_s X'_s(k_a + 0.5 q_a)) SUF_{s+1}
+;; sub_terms(q, k) on the prefixes and suffixes in place: T_s = (PRE_s X'_s(k_a + 0.5 q_a)) SUF_{s+1}
 (func $b2_subterms (param $dst i32) (param $q i32) (param $k i32)
-  (local $s i32) (local $n i32) (local $ax i32)
+  (local $s i32) (local $n i32) (local $xm i32)
   (local.set $n (call $b2_n))
-  (call $b2_presuf (local.get $q) (local.get $k))
+  (call $b2_vset (global.get $V_Q)
+    (f64.add (call $b2_v (local.get $k) (i32.const 0)) (f64.mul (f64.const 0.5) (call $b2_v (local.get $q) (i32.const 0))))
+    (f64.add (call $b2_v (local.get $k) (i32.const 1)) (f64.mul (f64.const 0.5) (call $b2_v (local.get $q) (i32.const 1))))
+    (f64.add (call $b2_v (local.get $k) (i32.const 2)) (f64.mul (f64.const 0.5) (call $b2_v (local.get $q) (i32.const 2)))))
+  (local.set $xm (call $b2_xs (global.get $V_Q) (i32.const 1)))
   (block $d (loop $l
     (br_if $d (i32.ge_u (local.get $s) (local.get $n)))
-    (local.set $ax (call $b2_ax (local.get $s)))
-    (call $b2_step (global.get $M_X) (local.get $s)
-      (f64.add (call $b2_v (local.get $k) (local.get $ax)) (f64.mul (f64.const 0.5) (call $b2_v (local.get $q) (local.get $ax))))
-      (i32.const 1))
-    (call $l1_mmul (global.get $M_T1) (call $b2_m (global.get $M_PRE) (local.get $s)) (global.get $M_X))
+    (call $l1_mmul (global.get $M_T1) (call $b2_m (global.get $M_PRE) (local.get $s)) (call $b2_m (local.get $xm) (local.get $s)))
     (call $l1_mmul (call $b2_m (local.get $dst) (local.get $s)) (global.get $M_T1)
                    (call $b2_m (global.get $M_SUF) (i32.add (local.get $s) (i32.const 1))))
     (local.set $s (i32.add (local.get $s) (i32.const 1)))
     (br $l))))
 
-;; w_chain(q, k): W_t = PRE_t SUF_t, t = 0 .. n
-(func $b2_wchain (param $dst i32) (param $q i32) (param $k i32)
+;; w_chain on the prefixes and suffixes in place: W_t = PRE_t SUF_t, t = 0 .. n
+(func $b2_wchain (param $dst i32)
   (local $t i32) (local $n i32)
   (local.set $n (call $b2_n))
-  (call $b2_presuf (local.get $q) (local.get $k))
   (block $d (loop $l
     (br_if $d (i32.gt_u (local.get $t) (local.get $n)))
     (call $l1_mmul (call $b2_m (local.get $dst) (local.get $t))
@@ -306,6 +362,215 @@
     (local.set $t (i32.add (local.get $t) (i32.const 1)))
     (br $l))))
 
+;; ---------------------------------------------------------------------------------------------
+;; loop_impl_w (Closing::Inside, plants off, links at the left edge of each run), in two parts. The part that does
+;; not read zb (band, vertices) is formed once for the four Z values of the stencil: the same operations on the
+;; same operand bits. Reads p at $V_P, l at $V_L.
+
+(func $b2_loop_prep (param $w f64)
+  (local $sh f64)
+  (local $ng i32) (local $wr i32) (local $b i32) (local $s i32) (local $e i32) (local $u i32) (local $a i32) (local $pa i32)
+  (local.set $ng (call $b2_runs))
+  (local.set $wr (i32.load offset=20 (global.get $H2)))
+  (call $b2_vset (global.get $V_K)
+    (f64.sub (call $b2_v (global.get $V_P) (i32.const 0)) (call $b2_v (global.get $V_L) (i32.const 0)))
+    (f64.sub (call $b2_v (global.get $V_P) (i32.const 1)) (call $b2_v (global.get $V_L) (i32.const 1)))
+    (f64.sub (call $b2_v (global.get $V_P) (i32.const 2)) (call $b2_v (global.get $V_L) (i32.const 2))))
+  (call $b2_vset (global.get $V_NL)
+    (f64.neg (call $b2_v (global.get $V_L) (i32.const 0)))
+    (f64.neg (call $b2_v (global.get $V_L) (i32.const 1)))
+    (f64.neg (call $b2_v (global.get $V_L) (i32.const 2))))
+  ;; the in-vertex chains: q = -l at p. Their prefix chain at n is walk(p + (-l)) = walk(k) bit for bit
+  ;; (p + (-l) is p - l in IEEE arithmetic, and the chain is walk's own sequence of products): band_l reads it.
+  (call $b2_presuf (global.get $V_NL) (global.get $V_P))
+  (call $b2_band (call $b2_m (global.get $M_PRE) (call $b2_n)))
+  (call $b2_subterms (global.get $M_TIN) (global.get $V_NL) (global.get $V_P))
+  (call $b2_wchain (global.get $M_WIN))
+  ;; the out-vertex chains: q = l at k
+  (call $b2_presuf (global.get $V_L) (global.get $V_K))
+  (call $b2_subterms (global.get $M_TOUT) (global.get $V_L) (global.get $V_K))
+  (call $b2_wchain (global.get $M_WOUT))
+  (call $l1_sincos (f64.div (local.get $w) (f64.const 2.0)))
+  (drop)
+  (local.set $sh)
+  (f64.store offset=0x190 (global.get $S_C) (local.get $sh))
+  ;; the vertices per run
+  (block $db (loop $lb
+    (br_if $db (i32.ge_u (local.get $b) (local.get $ng)))
+    (local.set $s (call $b2_rs (local.get $b)))
+    (local.set $e (call $b2_re (local.get $b)))
+    (if (i32.and (i32.ne (local.get $wr) (i32.const 0)) (i32.eqz (local.get $b)))
+      (then
+        (call $l1_mcopy (call $b2_m (global.get $M_PHIO) (local.get $b)) (global.get $M_ZERO))
+        (call $l1_mcopy (call $b2_m (global.get $M_PHII) (local.get $b)) (global.get $M_ZERO)))
+      (else
+        (call $l1_mcs (call $b2_m (global.get $M_PHIO) (local.get $b)) (f64.const 0.0) (f64.const -1.0)
+                      (call $b2_m (global.get $M_WOUT) (local.get $s)))
+        (call $l1_mcs (call $b2_m (global.get $M_PHII) (local.get $b)) (f64.const 0.0) (f64.const -1.0)
+                      (call $b2_m (global.get $M_WIN) (local.get $s)))))
+    (local.set $a (i32.const 0))
+    (block $dz (loop $lz
+      (br_if $dz (i32.ge_u (local.get $a) (i32.const 3)))
+      (local.set $pa (i32.add (i32.mul (local.get $b) (i32.const 3)) (local.get $a)))
+      (call $l1_mcopy (call $b2_m (global.get $M_SPO) (local.get $pa)) (global.get $M_ZERO))
+      (call $l1_mcopy (call $b2_m (global.get $M_SPI) (local.get $pa)) (global.get $M_ZERO))
+      (local.set $a (i32.add (local.get $a) (i32.const 1)))
+      (br $lz)))
+    (local.set $u (local.get $s))
+    (block $du (loop $lu
+      (br_if $du (i32.ge_u (local.get $u) (local.get $e)))
+      (local.set $pa (i32.add (i32.mul (local.get $b) (i32.const 3)) (call $b2_ax (local.get $u))))
+      (call $l1_msub (call $b2_m (global.get $M_SPO) (local.get $pa)) (call $b2_m (global.get $M_SPO) (local.get $pa))
+                     (call $b2_m (global.get $M_TOUT) (local.get $u)))
+      (call $l1_msub (call $b2_m (global.get $M_SPI) (local.get $pa)) (call $b2_m (global.get $M_SPI) (local.get $pa))
+                     (call $b2_m (global.get $M_TIN) (local.get $u)))
+      (local.set $u (i32.add (local.get $u) (i32.const 1)))
+      (br $lu)))
+    (local.set $b (i32.add (local.get $b) (i32.const 1)))
+    (br $lb))))
+
+;; mdel at zb and the contraction: into $M_TOT
+(func $b2_loop_contract (param $zb f64) (param $w f64)
+  (local $ng i32) (local $sh f64) (local $d i32) (local $cur f64) (local $cui f64) (local $clr f64) (local $cli f64)
+  (local $bo i32) (local $bi i32) (local $mm i32) (local $a i32)
+  (local.set $ng (call $b2_runs))
+  (local.set $sh (f64.load offset=0x190 (global.get $S_C)))
+  (local.set $d (i32.sub (i32.const 1) (local.get $ng)))
+  (block $dd (loop $ld
+    (br_if $dd (i32.gt_s (local.get $d) (i32.sub (local.get $ng) (i32.const 1))))
+    (call $b2_cpart (local.get $w) (local.get $sh) (local.get $zb)
+      (f64.load offset=0 (global.get $S_C)) (f64.load offset=8 (global.get $S_C)) (local.get $d))
+    (local.set $cui) (local.set $cur)
+    (call $b2_chole (local.get $w) (local.get $sh) (local.get $zb)
+      (f64.load offset=16 (global.get $S_C)) (f64.load offset=24 (global.get $S_C)) (local.get $d))
+    (local.set $cli) (local.set $clr)
+    (local.set $mm (call $b2_m (global.get $M_MDEL) (i32.add (local.get $d) (i32.sub (local.get $ng) (i32.const 1)))))
+    (call $l1_mcs (global.get $M_TA) (local.get $cur) (local.get $cui) (global.get $M_PU))
+    (call $l1_mcs (global.get $M_TB) (local.get $clr) (local.get $cli) (global.get $M_PL))
+    (call $l1_madd (local.get $mm) (global.get $M_TA) (global.get $M_TB))
+    (local.set $d (i32.add (local.get $d) (i32.const 1)))
+    (br $ld)))
+  (call $l1_mcopy (global.get $M_TOT) (global.get $M_ZERO))
+  (block $do (loop $lo
+    (br_if $do (i32.ge_u (local.get $bo) (local.get $ng)))
+    (local.set $bi (i32.const 0))
+    (block $di (loop $li
+      (br_if $di (i32.ge_u (local.get $bi) (local.get $ng)))
+      (local.set $mm (call $b2_m (global.get $M_MDEL)
+        (i32.add (i32.sub (local.get $bi) (local.get $bo)) (i32.sub (local.get $ng) (i32.const 1)))))
+      (call $l1_mmul (global.get $M_T1) (call $b2_m (global.get $M_PHIO) (local.get $bo)) (local.get $mm))
+      (call $l1_mmul (global.get $M_T2) (global.get $M_T1) (call $b2_m (global.get $M_PHII) (local.get $bi)))
+      (call $l1_msub (global.get $M_TOT) (global.get $M_TOT) (global.get $M_T2))
+      (local.set $a (i32.const 0))
+      (block $da (loop $la
+        (br_if $da (i32.ge_u (local.get $a) (i32.const 3)))
+        (call $l1_mmul (global.get $M_T1)
+          (call $b2_m (global.get $M_SPO) (i32.add (i32.mul (local.get $bo) (i32.const 3)) (local.get $a))) (local.get $mm))
+        (call $l1_mmul (global.get $M_T2) (global.get $M_T1)
+          (call $b2_m (global.get $M_SPI) (i32.add (i32.mul (local.get $bi) (i32.const 3)) (local.get $a))))
+        (call $l1_madd (global.get $M_TOT) (global.get $M_TOT) (global.get $M_T2))
+        (local.set $a (i32.add (local.get $a) (i32.const 1)))
+        (br $la)))
+      (local.set $bi (i32.add (local.get $bi) (i32.const 1)))
+      (br $li)))
+    (local.set $bo (i32.add (local.get $bo) (i32.const 1)))
+    (br $lo))))
+
+;; contact_w: into $M_CONT. Reads p at $V_P, l at $V_L. prod_with for the pair (s, sp) is walk(p)'s prefix at s
+;; (the same products in the same order), then X'(s), the X(p + l) between, X'(sp), and the X(p) after.
+(func $b2_contact (param $w f64)
+  (local $d0 f64) (local $a2 f64) (local $n i32) (local $t i32) (local $ng i32) (local $b i32)
+  (local $b0 i32) (local $b1 i32) (local $s i32) (local $sp i32) (local $sn f64)
+  (local $xp i32) (local $xpl i32) (local $xpm i32)
+  (call $l1_sincos (f64.div (local.get $w) (f64.const 2.0)))
+  (drop)
+  (local.set $sn)
+  (local.set $d0 (f64.div (f64.const 0.25) (local.get $sn)))
+  (local.set $n (call $b2_n))
+  (local.set $ng (call $b2_runs))
+  (local.set $a2 (f64.const 0.0))
+  (block $d1 (loop $l1
+    (br_if $d1 (i32.ge_u (local.get $t) (local.get $n)))
+    (local.set $a2 (f64.add (local.get $a2) (f64.mul (call $b2_al (local.get $t)) (call $b2_al (local.get $t)))))
+    (local.set $t (i32.add (local.get $t) (i32.const 1)))
+    (br $l1)))
+  (call $b2_vset (global.get $V_PL)
+    (f64.add (call $b2_v (global.get $V_P) (i32.const 0)) (call $b2_v (global.get $V_L) (i32.const 0)))
+    (f64.add (call $b2_v (global.get $V_P) (i32.const 1)) (call $b2_v (global.get $V_L) (i32.const 1)))
+    (f64.add (call $b2_v (global.get $V_P) (i32.const 2)) (call $b2_v (global.get $V_L) (i32.const 2))))
+  (call $b2_vset (global.get $V_T)
+    (f64.add (call $b2_v (global.get $V_P) (i32.const 0)) (f64.mul (f64.const 0.5) (call $b2_v (global.get $V_L) (i32.const 0))))
+    (f64.add (call $b2_v (global.get $V_P) (i32.const 1)) (f64.mul (f64.const 0.5) (call $b2_v (global.get $V_L) (i32.const 1))))
+    (f64.add (call $b2_v (global.get $V_P) (i32.const 2)) (f64.mul (f64.const 0.5) (call $b2_v (global.get $V_L) (i32.const 2)))))
+  (local.set $xp (call $b2_xs (global.get $V_P) (i32.const 0)))
+  (local.set $xpl (call $b2_xs (global.get $V_PL) (i32.const 0)))
+  (local.set $xpm (call $b2_xs (global.get $V_T) (i32.const 1)))
+  ;; walk(p) and its prefixes
+  (call $l1_mcopy (global.get $M_WP) (global.get $M_ID))
+  (local.set $t (i32.const 0))
+  (block $dw (loop $lw
+    (br_if $dw (i32.ge_u (local.get $t) (local.get $n)))
+    (call $l1_mmul (call $b2_m (global.get $M_WP) (i32.add (local.get $t) (i32.const 1)))
+                   (call $b2_m (global.get $M_WP) (local.get $t)) (call $b2_m (local.get $xp) (local.get $t)))
+    (local.set $t (i32.add (local.get $t) (i32.const 1)))
+    (br $lw)))
+  (call $l1_mcs (global.get $M_CONT)
+    (f64.sub (f64.mul (f64.const 0.5) (call $b2_N)) (f64.mul (f64.const 0.5) (local.get $a2))) (f64.const 0.0)
+    (call $b2_m (global.get $M_WP) (local.get $n)))
+  (block $db (loop $lb
+    (br_if $db (i32.ge_u (local.get $b) (local.get $ng)))
+    (local.set $b0 (call $b2_rs (local.get $b)))
+    (local.set $b1 (call $b2_re (local.get $b)))
+    (local.set $s (local.get $b0))
+    (block $ds (loop $ls
+      (br_if $ds (i32.ge_u (local.get $s) (local.get $b1)))
+      (local.set $sp (i32.add (local.get $s) (i32.const 1)))
+      (block $dp (loop $lp
+        (br_if $dp (i32.ge_u (local.get $sp) (local.get $b1)))
+        (if (i32.eq (call $b2_ax (local.get $s)) (call $b2_ax (local.get $sp)))
+          (then
+            (call $l1_mmul (global.get $M_R) (call $b2_m (global.get $M_WP) (local.get $s)) (call $b2_m (local.get $xpm) (local.get $s)))
+            (local.set $t (i32.add (local.get $s) (i32.const 1)))
+            (block $dt (loop $lt
+              (br_if $dt (i32.ge_u (local.get $t) (local.get $sp)))
+              (call $l1_mmul (global.get $M_R) (global.get $M_R) (call $b2_m (local.get $xpl) (local.get $t)))
+              (local.set $t (i32.add (local.get $t) (i32.const 1)))
+              (br $lt)))
+            (call $l1_mmul (global.get $M_R) (global.get $M_R) (call $b2_m (local.get $xpm) (local.get $sp)))
+            (local.set $t (i32.add (local.get $sp) (i32.const 1)))
+            (block $dt2 (loop $lt2
+              (br_if $dt2 (i32.ge_u (local.get $t) (local.get $n)))
+              (call $l1_mmul (global.get $M_R) (global.get $M_R) (call $b2_m (local.get $xp) (local.get $t)))
+              (local.set $t (i32.add (local.get $t) (i32.const 1)))
+              (br $lt2)))
+            (call $l1_madd (global.get $M_CONT) (global.get $M_CONT) (global.get $M_R))))
+        (local.set $sp (i32.add (local.get $sp) (i32.const 1)))
+        (br $lp)))
+      (local.set $s (i32.add (local.get $s) (i32.const 1)))
+      (br $ls)))
+    (local.set $b (i32.add (local.get $b) (i32.const 1)))
+    (br $lb)))
+  (call $l1_mcs (global.get $M_CONT) (local.get $d0) (f64.const 0.0) (global.get $M_CONT)))
+
+;; sigma_total_band at (zb, p at $V_P, l at $V_L) with the photon's phase w: into $M_SIG
+(func $b2_sig_w (param $zb f64) (param $w f64)
+  (call $b2_loop_prep (local.get $w))
+  (call $b2_loop_contract (local.get $zb) (local.get $w))
+  (call $b2_contact (local.get $w))
+  (call $l1_madd (global.get $M_SIG) (global.get $M_TOT) (global.get $M_CONT)))
+
+;; vs_of: (v0, v1, v2, s)
+(func $b2_vs (param $m i32) (result f64 f64 f64 f64)
+  (f64.mul (f64.const -0.5) (f64.add (f64.load offset=24 (local.get $m)) (f64.load offset=40 (local.get $m))))
+  (f64.mul (f64.const 0.5) (f64.sub (f64.load offset=32 (local.get $m)) (f64.load offset=16 (local.get $m))))
+  (f64.mul (f64.const 0.5) (f64.sub (f64.load offset=56 (local.get $m)) (f64.load offset=8 (local.get $m))))
+  (f64.mul (f64.const 0.5) (f64.add (f64.load offset=0 (local.get $m)) (f64.load offset=48 (local.get $m)))))
+
+;; band_l(k): PU, PL, LU = exp_i(-om), LL = exp_i(om) (into $S_C)
+;; store a complex value (re, im) left on the stack at $a (re) and $a + 8 (im)
+;; the prefixes PRE_t (k + q) and the suffixes SUF_t (k), shared by sub_terms and w_chain
+;; sub_terms(q, k): T_s = (PRE_s X'_s(k_a + 0.5 q_a)) SUF_{s+1}
+;; w_chain(q, k): W_t = PRE_t SUF_t, t = 0 .. n
 ;; runs of equal labels into $S_RUNS (starts) and $S_RUNS + 64 (ends); returns their count
 (func $b2_runs (result i32)
   (local $n i32) (local $t i32) (local $s i32) (local $r i32)
@@ -381,187 +646,8 @@
 ;; loop_impl_w (Closing::Inside, plants off, links at the left edge of each run): into $M_TOT.
 ;; Reads p at $V_P, l at $V_L.
 
-(func $b2_loop (param $zb f64) (param $w f64)
-  (local $ng i32) (local $wr i32) (local $sh f64) (local $d i32) (local $cur f64) (local $cui f64)
-  (local $clr f64) (local $cli f64) (local $b i32) (local $s i32) (local $e i32) (local $u i32) (local $a i32)
-  (local $bo i32) (local $bi i32) (local $mm i32) (local $pa i32)
-  (local.set $ng (call $b2_runs))
-  (local.set $wr (i32.load offset=20 (global.get $H2)))
-  ;; k = p - l; -l
-  (call $b2_vset (global.get $V_K)
-    (f64.sub (call $b2_v (global.get $V_P) (i32.const 0)) (call $b2_v (global.get $V_L) (i32.const 0)))
-    (f64.sub (call $b2_v (global.get $V_P) (i32.const 1)) (call $b2_v (global.get $V_L) (i32.const 1)))
-    (f64.sub (call $b2_v (global.get $V_P) (i32.const 2)) (call $b2_v (global.get $V_L) (i32.const 2))))
-  (call $b2_vset (global.get $V_NL)
-    (f64.neg (call $b2_v (global.get $V_L) (i32.const 0)))
-    (f64.neg (call $b2_v (global.get $V_L) (i32.const 1)))
-    (f64.neg (call $b2_v (global.get $V_L) (i32.const 2))))
-  (call $b2_band (global.get $V_K))
-  (call $l1_sincos (f64.div (local.get $w) (f64.const 2.0)))
-  (drop)
-  (local.set $sh)
-  ;; mdel
-  (local.set $d (i32.sub (i32.const 1) (local.get $ng)))
-  (block $dd (loop $ld
-    (br_if $dd (i32.gt_s (local.get $d) (i32.sub (local.get $ng) (i32.const 1))))
-    (call $b2_cpart (local.get $w) (local.get $sh) (local.get $zb)
-      (f64.load offset=0 (global.get $S_C)) (f64.load offset=8 (global.get $S_C)) (local.get $d))
-    (local.set $cui) (local.set $cur)
-    (call $b2_chole (local.get $w) (local.get $sh) (local.get $zb)
-      (f64.load offset=16 (global.get $S_C)) (f64.load offset=24 (global.get $S_C)) (local.get $d))
-    (local.set $cli) (local.set $clr)
-    (local.set $mm (call $b2_m (global.get $M_MDEL) (i32.add (local.get $d) (i32.sub (local.get $ng) (i32.const 1)))))
-    (call $l1_mcs (global.get $M_TA) (local.get $cur) (local.get $cui) (global.get $M_PU))
-    (call $l1_mcs (global.get $M_TB) (local.get $clr) (local.get $cli) (global.get $M_PL))
-    (call $l1_madd (local.get $mm) (global.get $M_TA) (global.get $M_TB))
-    (local.set $d (i32.add (local.get $d) (i32.const 1)))
-    (br $ld)))
-  (call $b2_subterms (global.get $M_TOUT) (global.get $V_L) (global.get $V_K))
-  (call $b2_subterms (global.get $M_TIN) (global.get $V_NL) (global.get $V_P))
-  (call $b2_wchain (global.get $M_WOUT) (global.get $V_L) (global.get $V_K))
-  (call $b2_wchain (global.get $M_WIN) (global.get $V_NL) (global.get $V_P))
-  ;; the vertices per run
-  (local.set $b (i32.const 0))
-  (block $db (loop $lb
-    (br_if $db (i32.ge_u (local.get $b) (local.get $ng)))
-    (local.set $s (call $b2_rs (local.get $b)))
-    (local.set $e (call $b2_re (local.get $b)))
-    (if (i32.and (i32.ne (local.get $wr) (i32.const 0)) (i32.eqz (local.get $b)))
-      (then
-        (call $l1_mcopy (call $b2_m (global.get $M_PHIO) (local.get $b)) (global.get $M_ZERO))
-        (call $l1_mcopy (call $b2_m (global.get $M_PHII) (local.get $b)) (global.get $M_ZERO)))
-      (else
-        (call $l1_mcs (call $b2_m (global.get $M_PHIO) (local.get $b)) (f64.const 0.0) (f64.const -1.0)
-                      (call $b2_m (global.get $M_WOUT) (local.get $s)))
-        (call $l1_mcs (call $b2_m (global.get $M_PHII) (local.get $b)) (f64.const 0.0) (f64.const -1.0)
-                      (call $b2_m (global.get $M_WIN) (local.get $s)))))
-    (local.set $a (i32.const 0))
-    (block $dz (loop $lz
-      (br_if $dz (i32.ge_u (local.get $a) (i32.const 3)))
-      (local.set $pa (i32.add (i32.mul (local.get $b) (i32.const 3)) (local.get $a)))
-      (call $l1_mcopy (call $b2_m (global.get $M_SPO) (local.get $pa)) (global.get $M_ZERO))
-      (call $l1_mcopy (call $b2_m (global.get $M_SPI) (local.get $pa)) (global.get $M_ZERO))
-      (local.set $a (i32.add (local.get $a) (i32.const 1)))
-      (br $lz)))
-    (local.set $u (local.get $s))
-    (block $du (loop $lu
-      (br_if $du (i32.ge_u (local.get $u) (local.get $e)))
-      (local.set $pa (i32.add (i32.mul (local.get $b) (i32.const 3)) (call $b2_ax (local.get $u))))
-      (call $l1_msub (call $b2_m (global.get $M_SPO) (local.get $pa)) (call $b2_m (global.get $M_SPO) (local.get $pa))
-                     (call $b2_m (global.get $M_TOUT) (local.get $u)))
-      (call $l1_msub (call $b2_m (global.get $M_SPI) (local.get $pa)) (call $b2_m (global.get $M_SPI) (local.get $pa))
-                     (call $b2_m (global.get $M_TIN) (local.get $u)))
-      (local.set $u (i32.add (local.get $u) (i32.const 1)))
-      (br $lu)))
-    (local.set $b (i32.add (local.get $b) (i32.const 1)))
-    (br $lb)))
-  ;; the contraction
-  (call $l1_mcopy (global.get $M_TOT) (global.get $M_ZERO))
-  (local.set $bo (i32.const 0))
-  (block $do (loop $lo
-    (br_if $do (i32.ge_u (local.get $bo) (local.get $ng)))
-    (local.set $bi (i32.const 0))
-    (block $di (loop $li
-      (br_if $di (i32.ge_u (local.get $bi) (local.get $ng)))
-      (local.set $mm (call $b2_m (global.get $M_MDEL)
-        (i32.add (i32.sub (local.get $bi) (local.get $bo)) (i32.sub (local.get $ng) (i32.const 1)))))
-      (call $l1_mmul (global.get $M_T1) (call $b2_m (global.get $M_PHIO) (local.get $bo)) (local.get $mm))
-      (call $l1_mmul (global.get $M_T2) (global.get $M_T1) (call $b2_m (global.get $M_PHII) (local.get $bi)))
-      (call $l1_msub (global.get $M_TOT) (global.get $M_TOT) (global.get $M_T2))
-      (local.set $a (i32.const 0))
-      (block $da (loop $la
-        (br_if $da (i32.ge_u (local.get $a) (i32.const 3)))
-        (call $l1_mmul (global.get $M_T1)
-          (call $b2_m (global.get $M_SPO) (i32.add (i32.mul (local.get $bo) (i32.const 3)) (local.get $a))) (local.get $mm))
-        (call $l1_mmul (global.get $M_T2) (global.get $M_T1)
-          (call $b2_m (global.get $M_SPI) (i32.add (i32.mul (local.get $bi) (i32.const 3)) (local.get $a))))
-        (call $l1_madd (global.get $M_TOT) (global.get $M_TOT) (global.get $M_T2))
-        (local.set $a (i32.add (local.get $a) (i32.const 1)))
-        (br $la)))
-      (local.set $bi (i32.add (local.get $bi) (i32.const 1)))
-      (br $li)))
-    (local.set $bo (i32.add (local.get $bo) (i32.const 1)))
-    (br $lo))))
-
 ;; prod_with: d = id step(0, c_0, o_0) step(1, c_1, o_1) ...
-(func $b2_prod (param $d i32)
-  (local $t i32) (local $n i32)
-  (local.set $n (call $b2_n))
-  (call $l1_mcopy (local.get $d) (global.get $M_ID))
-  (block $dd (loop $l
-    (br_if $dd (i32.ge_u (local.get $t) (local.get $n)))
-    (call $b2_step (global.get $M_X) (local.get $t)
-      (f64.load (i32.add (global.get $A_C) (i32.shl (local.get $t) (i32.const 3))))
-      (i32.load (i32.add (global.get $A_O) (i32.shl (local.get $t) (i32.const 2)))))
-    (call $l1_mmul (local.get $d) (local.get $d) (global.get $M_X))
-    (local.set $t (i32.add (local.get $t) (i32.const 1)))
-    (br $l))))
-
 ;; contact_w: into $M_CONT. Reads p at $V_P, l at $V_L.
-(func $b2_contact (param $w f64)
-  (local $d0 f64) (local $a2 f64) (local $n i32) (local $t i32) (local $ng i32) (local $b i32)
-  (local $b0 i32) (local $b1 i32) (local $s i32) (local $sp i32) (local $a i32) (local $c f64) (local $ax i32)
-  (local $sn f64)
-  (call $l1_sincos (f64.div (local.get $w) (f64.const 2.0)))
-  (drop)
-  (local.set $sn)
-  (local.set $d0 (f64.div (f64.const 0.25) (local.get $sn)))
-  (local.set $n (call $b2_n))
-  (local.set $ng (call $b2_runs))
-  (local.set $a2 (f64.const 0.0))
-  (block $d1 (loop $l1
-    (br_if $d1 (i32.ge_u (local.get $t) (local.get $n)))
-    (local.set $a2 (f64.add (local.get $a2) (f64.mul (call $b2_al (local.get $t)) (call $b2_al (local.get $t)))))
-    (local.set $t (i32.add (local.get $t) (i32.const 1)))
-    (br $l1)))
-  (call $b2_walk (global.get $M_W) (global.get $V_P))
-  (call $l1_mcs (global.get $M_CONT)
-    (f64.sub (f64.mul (f64.const 0.5) (call $b2_N)) (f64.mul (f64.const 0.5) (local.get $a2))) (f64.const 0.0)
-    (global.get $M_W))
-  (call $b2_vset (global.get $V_PL)
-    (f64.add (call $b2_v (global.get $V_P) (i32.const 0)) (call $b2_v (global.get $V_L) (i32.const 0)))
-    (f64.add (call $b2_v (global.get $V_P) (i32.const 1)) (call $b2_v (global.get $V_L) (i32.const 1)))
-    (f64.add (call $b2_v (global.get $V_P) (i32.const 2)) (call $b2_v (global.get $V_L) (i32.const 2))))
-  (block $db (loop $lb
-    (br_if $db (i32.ge_u (local.get $b) (local.get $ng)))
-    (local.set $b0 (call $b2_rs (local.get $b)))
-    (local.set $b1 (call $b2_re (local.get $b)))
-    (local.set $s (local.get $b0))
-    (block $ds (loop $ls
-      (br_if $ds (i32.ge_u (local.get $s) (local.get $b1)))
-      (local.set $sp (i32.add (local.get $s) (i32.const 1)))
-      (block $dp (loop $lp
-        (br_if $dp (i32.ge_u (local.get $sp) (local.get $b1)))
-        (if (i32.eq (call $b2_ax (local.get $s)) (call $b2_ax (local.get $sp)))
-          (then
-            (local.set $a (call $b2_ax (local.get $s)))
-            (local.set $t (i32.const 0))
-            (block $dt (loop $lt
-              (br_if $dt (i32.ge_u (local.get $t) (local.get $n)))
-              (local.set $ax (call $b2_ax (local.get $t)))
-              (if (i32.or (i32.lt_u (local.get $t) (local.get $s)) (i32.gt_u (local.get $t) (local.get $sp)))
-                (then (local.set $c (call $b2_v (global.get $V_P) (local.get $ax))))
-                (else (local.set $c (call $b2_v (global.get $V_PL) (local.get $ax)))))
-              (f64.store (i32.add (global.get $A_C) (i32.shl (local.get $t) (i32.const 3))) (local.get $c))
-              (i32.store (i32.add (global.get $A_O) (i32.shl (local.get $t) (i32.const 2))) (i32.const 0))
-              (local.set $t (i32.add (local.get $t) (i32.const 1)))
-              (br $lt)))
-            (local.set $c (f64.add (call $b2_v (global.get $V_P) (local.get $a))
-                                   (f64.mul (f64.const 0.5) (call $b2_v (global.get $V_L) (local.get $a)))))
-            (f64.store (i32.add (global.get $A_C) (i32.shl (local.get $s) (i32.const 3))) (local.get $c))
-            (f64.store (i32.add (global.get $A_C) (i32.shl (local.get $sp) (i32.const 3))) (local.get $c))
-            (i32.store (i32.add (global.get $A_O) (i32.shl (local.get $s) (i32.const 2))) (i32.const 1))
-            (i32.store (i32.add (global.get $A_O) (i32.shl (local.get $sp) (i32.const 2))) (i32.const 1))
-            (call $b2_prod (global.get $M_R))
-            (call $l1_madd (global.get $M_CONT) (global.get $M_CONT) (global.get $M_R))))
-        (local.set $sp (i32.add (local.get $sp) (i32.const 1)))
-        (br $lp)))
-      (local.set $s (i32.add (local.get $s) (i32.const 1)))
-      (br $ls)))
-    (local.set $b (i32.add (local.get $b) (i32.const 1)))
-    (br $lb)))
-  (call $l1_mcs (global.get $M_CONT) (local.get $d0) (f64.const 0.0) (global.get $M_CONT)))
-
 ;; photon_w_band(l) (l at $V_L)
 (func $b2_photon (result f64)
   (local $s f64) (local $x f64)
@@ -579,11 +665,6 @@
   (f64.div (f64.mul (f64.const 2.0) (call $b2_asin (local.get $x))) (call $b2_N)))
 
 ;; sigma_total_band at (zb, p at $V_P, l at $V_L) with the photon's phase w: into $M_SIG
-(func $b2_sig_w (param $zb f64) (param $w f64)
-  (call $b2_loop (local.get $zb) (local.get $w))
-  (call $b2_contact (local.get $w))
-  (call $l1_madd (global.get $M_SIG) (global.get $M_TOT) (global.get $M_CONT)))
-
 ;; half_tr(M) = tr(M) (0.5, 0); comp(M, i) = half_tr(sigma_{i-1} M)
 (func $b2_halftr (param $m i32) (result f64 f64)
   (call $l1_cmul
@@ -650,14 +731,17 @@
   (local.set $hp) (local.set $hz)
   (local.set $bdiv (f64.load offset=32 (global.get $H2)))
   ;; the Z stencil at p = 0: values into $S_C + 64 .. (re, im) x 4
+  ;; p = 0 for all four: the band, the vertices and the contact are formed once, mdel and the contraction per Z
   (call $b2_vset (global.get $V_P) (f64.const 0.0) (f64.const 0.0) (f64.const 0.0))
-  (call $b2_sig_w (f64.add (f64.const 1.0) (f64.mul (f64.const 2.0) (local.get $hz))) (local.get $w))
+  (call $b2_loop_prep (local.get $w))
+  (call $b2_contact (local.get $w))
+  (call $b2_zsig (f64.add (f64.const 1.0) (f64.mul (f64.const 2.0) (local.get $hz))) (local.get $w))
   (call $b2_st2 (call $b2_halftr (global.get $M_SIG)) (i32.add (global.get $S_C) (i32.const 64)))
-  (call $b2_sig_w (f64.add (f64.const 1.0) (local.get $hz)) (local.get $w))
+  (call $b2_zsig (f64.add (f64.const 1.0) (local.get $hz)) (local.get $w))
   (call $b2_st2 (call $b2_halftr (global.get $M_SIG)) (i32.add (global.get $S_C) (i32.const 80)))
-  (call $b2_sig_w (f64.sub (f64.const 1.0) (local.get $hz)) (local.get $w))
+  (call $b2_zsig (f64.sub (f64.const 1.0) (local.get $hz)) (local.get $w))
   (call $b2_st2 (call $b2_halftr (global.get $M_SIG)) (i32.add (global.get $S_C) (i32.const 96)))
-  (call $b2_sig_w (f64.sub (f64.const 1.0) (f64.mul (f64.const 2.0) (local.get $hz))) (local.get $w))
+  (call $b2_zsig (f64.sub (f64.const 1.0) (f64.mul (f64.const 2.0) (local.get $hz))) (local.get $w))
   (call $b2_st2 (call $b2_halftr (global.get $M_SIG)) (i32.add (global.get $S_C) (i32.const 112)))
   (call $b2_st5
     (f64.load offset=64 (global.get $S_C)) (f64.load offset=72 (global.get $S_C))
@@ -1203,3 +1287,8 @@
   (call $b2_glput (i32.const 8) (i32.const 5) (global.get $L2_GX8_5) (global.get $L2_GW8_5))
   (call $b2_glput (i32.const 8) (i32.const 6) (global.get $L2_GX8_6) (global.get $L2_GW8_6))
   (call $b2_glput (i32.const 8) (i32.const 7) (global.get $L2_GX8_7) (global.get $L2_GW8_7)))
+
+;; the loop at zb on the prepared band and vertices, plus the prepared contact: into $M_SIG
+(func $b2_zsig (param $zb f64) (param $w f64)
+  (call $b2_loop_contract (local.get $zb) (local.get $w))
+  (call $l1_madd (global.get $M_SIG) (global.get $M_TOT) (global.get $M_CONT)))

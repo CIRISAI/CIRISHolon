@@ -320,9 +320,65 @@ fn gate_d(plant: RefPlant) -> bool {
     ok
 }
 
+
+// ---------------------------------------------------------------------- L2G5: the points and the instrument's time
+
+/// L2G2(b)'s 4096 points of one world, formed on the instrument's side.
+fn b_points(name: &str, kind: i32, mask: i32, o: i32) -> Vec<[f64; 3]> {
+    let ctx = formula::make_ctx(name, None, false, None);
+    let bp = referee(Trig::Platform, RefPlant::None, kind, mask, o);
+    let mut g = G::new(SEED_B);
+    let nd = bp.ndir();
+    let mut ls = Vec::new();
+    for _ in 0..4096 {
+        let d = ((g.g() * nd as f64).floor() as usize).min(nd - 1);
+        let gr = g.g();
+        let (n, _) = bp.direction(d);
+        let r = gr * formula::fold_radius(&ctx, n);
+        ls.push([r * n[0], r * n[1], r * n[2]]);
+    }
+    ls
+}
+
+/// `points <census name> <file>`: write the 4096 points as hex lines; `time <census name> <seconds>`: the instrument's
+/// g_all plus f on them, single thread, repeated passes until the time is spent; prints ns per point of each pass.
+fn speed(mode: &str, a: &[String]) {
+    let name = a[2].as_str();
+    let (_, kind, mask, o) = *W.iter().find(|w| w.0 == name).expect("a pinned world");
+    let ls = b_points(name, kind, mask, o);
+    if mode == "points" {
+        let mut s = String::new();
+        for l in &ls {
+            s.push_str(&format!("{:016x} {:016x} {:016x}\n", l[0].to_bits(), l[1].to_bits(), l[2].to_bits()));
+        }
+        std::fs::write(&a[3], s).unwrap();
+        return;
+    }
+    let secs: f64 = a[3].parse().unwrap();
+    let ctx = formula::make_ctx(name, None, false, None);
+    let mut sink = 0.0;
+    let t0 = std::time::Instant::now();
+    loop {
+        let t = std::time::Instant::now();
+        for l in &ls {
+            sink += inst_point(&ctx, *l).0[0];
+        }
+        let ns = t.elapsed().as_nanos() as f64 / ls.len() as f64;
+        println!("instrument {name} pass: {ns:.0} ns a point");
+        if t0.elapsed().as_secs_f64() >= secs {
+            break;
+        }
+    }
+    eprintln!("sink {sink}");
+}
+
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     let mode = a.get(1).map(|s| s.as_str()).unwrap_or("all");
+    if mode == "points" || mode == "time" {
+        speed(mode, &a);
+        return;
+    }
     let plant = match a.iter().position(|x| x == "--plant").and_then(|i| a.get(i + 1)).map(|s| s.as_str()) {
         None => RefPlant::None,
         Some("tripleright") => RefPlant::TripleRight,

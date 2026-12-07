@@ -402,48 +402,47 @@ energy share today is `0.6849`.
 ## The frame against a smooth universe, counted fairly
 
 Three columns: the minimal Standard Model with LambdaCDM; a smooth universe with supersymmetric SO(10)
-and the seesaw; and the frame. *Input*: measured and put in. *Derived*: comes out. *Open*: not
-explained. Confirmations of what the theories share count for all of them: the frame contains the
+and the seesaw; and the frame. Every row uses the same five words for every column. *Derived*: comes out of the theory. *Partly*: a
+candidate, a conditional result, or one measured number fewer. *Measured*: taken from observation and
+not explained. *Assumed*: built in by choice. *Open*: no account. Confirmations of what the theories share count for all of them: the frame contains the
 Standard Model's particles, charges and couplings and reproduces its running, so the measurements
 that confirm that content confirm the frame as much as the others.
 
 | | Standard Model | smooth GUT | frame |
 |---|---|---|---|
-| one top speed | postulated | postulated | derived (one cell per frame) |
-| three directions alike | postulated | postulated | derived (the beat) |
-| gauge group | input | chosen (SO(10)) | selected: 4 of 132 |
-| one generation's hypercharges | input | derived | derived, read as timing |
+| one top speed | assumed | assumed | derived (one cell per frame) |
+| three directions alike | assumed | assumed | derived (the beat) |
+| gauge group | assumed | assumed (SO(10)) | derived (selected: 4 of 132) |
+| one generation's hypercharges | measured | derived | derived (read as timing) |
 | charge in thirds | open | derived | derived (three alike frames) |
 | antiparticles | derived | derived | derived (frame read backward) |
-| three families | input | input | derived: three copies of every word, and one read makes one of them heavy (keystone) |
-| gauge couplings | 3 inputs | 2 inputs, `alpha_s` derived | 2 inputs, `alpha_s` derived |
-| top and bottom from tau | input | derived | derived |
-| other fermion masses, quark mixing, Higgs | input | input | observed, not yet derived (campaign 131) |
-| strong CP (`theta_QCD`) | open | open | not addressed |
-| neutrino masses exist | not addressed | derived (seesaw) | derived (seesaw) |
-| neutrino mass values | input | input | lightest derived from the horizon; gap ratio frozen (`33.361`) |
-| matter over antimatter | open | mechanism, size fitted by a CP phase | mechanism with no CP phase; size conditional; start is the first frame |
-| dark energy | input | input | conditional (horizon join) |
-| dark matter | open | candidate | candidate (inherited); relic density owed |
-| proton stability | accidental | must be arranged | stable at tree level behind the wall |
-| the early universe and its ripples | input | input | open (the first frame owes them) |
+| three families | measured | measured | derived (three copies of every word; one read makes one heavy) |
+| gauge couplings | 3 measured | 2 measured, the third derived | 2 measured, the third derived |
+| top and bottom masses | measured | derived from tau | derived from tau |
+| other fermion masses, quark mixing, Higgs | measured | measured | measured |
+| strong CP (`theta_QCD`) | open | open | open |
+| neutrino masses exist | open | derived (seesaw) | derived (seesaw) |
+| neutrino mass values | measured | measured | partly: lightest derived from the horizon; gap ratio frozen (`33.361`) |
+| matter over antimatter | open | partly: mechanism, size fitted by a CP phase | partly: mechanism with no CP phase; size waits on the first frame |
+| dark energy | measured | measured | partly: from the horizon join |
+| dark matter | open | partly: a candidate | partly: a candidate; relic density owed |
+| proton stability | derived (an accidental symmetry) | assumed (must be arranged) | derived (stable at tree level behind the wall) |
+| the early universe and its ripples | measured | measured | open (the first frame owes them) |
 
 **The score over these 18 rows**, each row counted once (rows chosen by the session lead; scoring
-rule: derived 1, partly ½, where partly means a candidate, a conditional result, or one input fewer):
+rule: derived 1, partly ½, where partly means a candidate, a conditional result, or one measured number fewer):
 
-| | derived | partly | input or postulated | open | score |
+| | derived | partly | measured or assumed | open | score |
 |---|---|---|---|---|---|
 | Standard Model | 2 | 0 | 11 | 5 | 2 of 18 |
 | smooth GUT | 5 | 3 | 9 | 1 | 6.5 of 18 |
-| frame | 10 | 5 | 0 | 3 | 12.5 of 18 |
+| frame | 10 | 5 | 1 | 2 | 12.5 of 18 |
 
 The frame's lead is the rows only frames give: one top speed, the alike directions, proton
 stability behind the wall, and part credit for dark energy and the lightest neutrino. It trails
-where it leaves open what the others put in: the early universe. The frame
-has no input row. The other fermion masses, the quark mixing and the Higgs are observables: the
-Standard Model and a smooth GUT must put them in as parameters before they predict anything, while
-no derivation of the frame uses them, so for the frame they are measured values it has yet to
-derive, counted as open. The electron's slowing of `0.0205` is derived in closed form,
+where it leaves open what the others put in: the early universe. The other
+fermion masses, the quark mixing and the Higgs are observables that all three take from
+measurement; it is the frame's only such row. The frame assumes nothing in this table. The electron's slowing of `0.0205` is derived in closed form,
 `(16 ln 3 - 3) / (72 pi^2)`, and the integral agrees to `6e-7`. Everything else the frame uses is observed or counted, not
 inserted: the cell is the Planck length, built from measured `G`, `hbar` and `c`; tan beta near 49 is
 fixed by the measured top and bottom masses; `c` and `d` are standard conversion factors carried with

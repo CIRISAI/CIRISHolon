@@ -68,6 +68,22 @@ The sources are opened in
   walk's speed bound and its equality set) each check with zero errors and no `sorry`, on branch
   `wip/lean-drive-spine`. Deliverable: the three files on main, imported by `lean/CIRISHolon.lean`, each checked one
   file at a time. Records so far: the branch at `57592a94`.
+- **126. The band price on the kernel, on the GPU.** L2 is the tier that prices any cut of the beat
+  (`engine/kernel/SPEC_L2.md`, rulings R1 to R6, amendment R7). The WASM kernel's L2G1 and L2G2 are green with the
+  plants caught; L2G3's four second-resolution rows (the frame's cut and the six, seven and nine sub-step cuts) pass
+  under R7, and the frame's cut at the third and fourth resolutions is running. Single thread it runs at the
+  instrument's pace (`190 us` a point against `172`), which is the browser's path. Amendment 1 (frozen, branch
+  `kernel/l2-build`) makes the production kernel the GPU's: the kernel's own operations bit for bit, per-direction
+  sums in one fixed order so any launch shape gives the same bits, the card filled, and a speed bar of 100 times the
+  instrument on one thread and 10 times on sixteen. Measured before any GPU code: a point of the frame's cut costs
+  `351,249` double operations (`824,221` on the nine sub-step cut) and the card sustains `3.0e11` unfused double
+  operations a second, so the bar needs 69 % of the card's peak. Deliverable: the GPU kernel certified (L2G4-GPU,
+  L2G6 bits, L2G8, L2G9, L2G5-GPU, plants GP1 to GP7), then campaigns 113 and 128 run on it. Ends it: a bit gate
+  red that the contract's own operations cannot make green.
+- **127. The driven and read walk on the kernel (S1X).** The mode lane's contract is on branch `kernel/spec-s1x`.
+  Deliverable: step 1, the device bit proof on functions the kernel already holds; then the drive, the read at a
+  place and the box lanes, each a contract first. DRIFT-2's amended arms and the owed counts of campaign 129 run
+  here, with Rust as the bit referee and no standalone instrument.
 
 ### The frame, the beat and the word
 
@@ -204,6 +220,29 @@ The sources are opened in
 - **92. Likelihoods against the baselines.** Deliverable: for each numerical prediction the likelihood of the measured
   value under the frame and under the Standard Model with the standard cosmology, with the parameter choices and the
   configurations rejected along the way counted.
+- **128. The price's closed form (PRICE-FORM-1 and PRICE-FORM-2).** The frame's price is derived in all three
+  pieces: `16 pi^2 X_F = (2^5 / 3^2) ln 3 - 2/3`, with `ln 3` the cone ratio, `2/3` the origin's share and `32/9`
+  five bits over three steps; `X_F = 0.0205144`. The integral is its test. PRICE-FORM-1 (`PRICE_FORM1_STAKE.md`,
+  amendments 1 and 2) extends route R to the fifth and sixth resolutions and extrapolates; PRICE-FORM-2 (branch
+  `unify/price-form2-reviewed`) takes every setting of the point rule to its limit on a grid of rungs and reads
+  IS-32/9 when the gap is inside an error budget of at most `1e-6`, NOT-32/9 when it exceeds twice the budget.
+  Records so far: the coefficient reads `3.549110`, `3.555380`, `3.555463` at the second to fourth resolutions
+  against `3.555556`. Owed: both runs on the GPU kernel.
+- **129. The keystone: three copies and one read (KEYSTONE-1).** Two runs read together. THREE-FAMILIES-1 is read:
+  every staked count holds and the outcome is T, 27 identical cosets; the screw is colour, no second threefold
+  exists with a constant matrix, and the three-times-finer walk holds three identical copies with the same charges.
+  MOVING-READ-1 is read under two amendments (the plane on the wrap pair and the scale of one gate's plants; the
+  deciding box moved from 6, which holds no mode off the cone, to 12): every gate green, the class rates
+  `(Gamma, 0, 0)` on 1,296 of 1,296 modes, no speed law, bar X not met. Three identical copies read at
+  `(Gamma, 0, 0)` are a Dirac mass of rank one, the democratic matrix of Harari, Haut and Weyers: one heavy family,
+  two massless, no mixing at leading order. Owed: the keystone's own amendment (the deciding box; the start shift
+  printed) and its read; the counts it owes to campaign 127.
+- **130. Rank one against the join.** Rank one puts the heavy state at `104.6` GeV; the join's inputs give `172.4`
+  to `243.8` GeV. Deliverable: a stake that says which statement moves and by how much, and the run that reads it.
+- **131. What breaks rank one.** The two light families get their masses from whatever breaks rank one inside the
+  frame. The keystone lists nine candidates (B1 to B9) and four ninefold readings (N-a to N-d) and prefers none.
+  Deliverable: each staked on the driven and read walk with a placed read, smallest decisive first, with the
+  measured mass ratios and mixing angles set beside each.
 
 ### The speed of light
 
@@ -233,8 +272,20 @@ The sources are opened in
   band price of every cut at every starting point at the second resolution, with the test set at the third; whether
   the frame's cut stays the highest among the cuts; what a shifted start pays; whether any total over a cut's
   starting points is conserved; which worlds hold the special state. Records so far: the stake and its rulings on
-  main; stage 0 (all gates green, 2,048 worlds counted) and the stage 1 runs on branch `worlds/census-run`. Owed:
-  stage 1 at the first resolution (running), then the second, then the read.
+  main; stage 0 (all gates green, 2,048 worlds counted); stage 1C, the first resolution on every one of the 801
+  listed kind C worlds, run with no error and the control's spread inside its bar; stage NU, the seven lists that
+  differ from frame to frame, read: all seven break the alike directions above both bars, so Family 8 fires
+  UNIFORM-FORCED and the uniform cuts are the whole census. Owed: the second resolution on both kinds and the third
+  on the test set, on the GPU kernel (campaign 126); then the read. No other family has been read.
+
+- **132. The lattice's orientation, and the highest energies (FRAME-ORIENT-1, UHECR-1).** The walk's dispersion has
+  no odd orders and no dispersion along the axes; its first departure is the fourth cubic harmonic, never a
+  quadrupole, with coefficients `c_00 = sqrt(pi)/15` and `c_40 = -sqrt(pi)/45` in units of the cell squared.
+  FRAME-ORIENT-1 (`conformance/omega/FRAME_ORIENT1_STAKE.md`, rulings) asks what the existing bounds leave of the
+  lattice's orientation on the sky. At one Planck length the walk exceeds the Auger photon bound by about `3.4`
+  and the proton edge of Maccione and others by about `67`; both scale as the cell squared. Deliverable:
+  FRAME-ORIENT-1 run and read, then UHECR-1 staked on its result: the cell width the bounds allow, set beside the
+  measured `3.53`.
 
 ### The drive and the bench
 
@@ -264,6 +315,11 @@ about any sample of material.
   region; what one small disturbance at the turning point costs. The amendment to DRIFT-2 that stakes it is
   drafted and goes to review before it is frozen. Bench target three: an echo of everything inside a region.
   The walk's travel is reversible; whether a read is, is campaign 75.
+- **133. The driven region on the bench (ARRAY-DRIVE-1).** `Drive.lean` drives the interior of a region, not only its
+  edges, and the walk has no clock, so a demonstration need not be fast. ARRAY-DRIVE-1
+  (`conformance/omega/ARRAY_DRIVE1_STAKE.md`) stakes what a driven array would show at long wavelengths with
+  overlapping waves, and its expected outcome on the bench is no wave. Deliverable: the pilot, on the kernel's
+  driven tier first (campaign 127); the bench only after the model run names what to look for and at what size.
 
 ### Cosmology and the horizon
 
@@ -294,7 +350,11 @@ about any sample of material.
   staked before it is run, the smallest decisive first: the lightest of a hierarchical heavy spectrum, which a bath at
   the ceiling fills (with campaign 118); the walk's own first frames; the walk's epoch in place of inflation and its
   gravitational waves (campaign 55, arm b); a non-thermal source (FIRST-HEAT-1, FH4); the frame spacing. Records so far:
-  `FIRST_HEAT1_STAKE.md`, `_RULINGS.md`, `_RESULTS.md`, `_AMEND1.md`; the stake for 117 is drafted.
+  `FIRST_HEAT1_STAKE.md`, `_RULINGS.md`, `_RESULTS.md`, `_AMEND1.md`, `_AMEND1_RESULTS.md`; FIRST-HEAT-2
+  (`FIRST_HEAT2_STAKE.md`, `_D0_RULING.md`, `_AMEND1.md`, `_RESULTS.md`): the frame's ladder is fixed in proper
+  time; an empty start on comoving frames leaves nothing; a non-thermal source is out at one Planck length and
+  unpriced at the measured width; the two lighter heavy states fall short by `580` and `10.8`. So the excess is made
+  by the heaviest state from the walk's first frame. Owed: campaign 134.
 - **118. The heavy spectrum, and the neutrino masses with it.** The three light masses and the three heavy states are
   one spectrum through the seesaw. Records so far: `conformance/omega/NU_GAPS1_STAKE.md` (frozen: the ratio of the
   gaps `33.3610`, read against the first result at 0.5 % precision). Deliverable: the light masses derived from the
@@ -322,6 +382,11 @@ about any sample of material.
   the baryon isocurvature from any variation of the start, against the CMB's per-cent limit; the walk's tensor
   spectrum in place of the bound it does not satisfy the assumptions of; the relic gravitons of a bath near the
   Planck temperature (`Delta N_eff` near `0.01`), as a prediction (with campaigns 55 and 117).
+- **134. The first heat, the arms still to run.** FIRST-HEAT-2's cosmology arms (A1, A3, B's arithmetic, the
+  step-order identity F0) and the walk from its first frame (A2) are being built and run. Two arms need a piece of
+  the walk written down first, each in its own stake: the walk's earliest epoch with its tensor sector (arms B and
+  A; FIRST-HEAT-3, drafted), and the Dirac flavour structure that sets the lightest state's washout (E2), taken
+  from the keystone's rank one (campaign 129). Deliverable: both stakes frozen after review, then run.
 
 ### Water, chemistry and the nucleus
 

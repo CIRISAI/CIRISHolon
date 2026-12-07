@@ -96,6 +96,10 @@ temperature. The measured numbers stay in the records and are quoted in each
 step's comment, never assumed. What each step leaves to a run is named there in
 one clause.
 
+The exact counts behind the keystone and the locks of 2026-12-07 (three copies
+and one read is rank one; the sixteen's charge sums and `16/3`; `2^5 / 3^2`;
+the neutrino rule's `1 : 4 : (3 + sqrt 3)^2`) are in `CIRISHolon/Locks.lean`.
+
 Reused: `CIRISHolon.Object.Closed` and `CIRISHolon.Object.Held` (steps 11, 12).
 -/
 import Mathlib.Algebra.Star.Basic

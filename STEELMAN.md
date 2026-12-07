@@ -417,12 +417,12 @@ that confirm that content confirm the frame as much as the others.
 | charge in thirds | open | derived | derived (three alike frames) |
 | antiparticles | derived | derived | derived (frame read backward) |
 | three families | measured | measured | derived (three copies of every word; one read makes one heavy) |
-| gauge couplings | 3 measured | 2 measured, the third derived | 2 measured, the third derived |
+| gauge couplings | 3 measured | 2 measured, the third derived | partly: 1 measured, two derived, the meeting scale `1.353e16` GeV from the horizon and the Higgs value (`sin^2 theta_W = 0.2317`, `alpha_s = 0.1179`) |
 | top and bottom masses | measured | derived from tau | derived from tau |
 | other fermion masses, quark mixing, Higgs | measured (free parameters) | measured (free parameters) | open: no free parameter to hold them, so each is owed as a derivation (Higgs: campaign 88; light families: campaign 131) |
 | strong CP (`theta_QCD`) | open | open | open |
 | neutrino masses exist | open | derived (seesaw) | derived (seesaw) |
-| neutrino mass values | measured | measured | partly: lightest derived from the horizon; gap ratio frozen (`33.361`) |
+| neutrino mass values | measured | measured | partly: all three stated with no neutrino measurement, `2.24`, `8.96`, `50.17` meV; the form `1 / g^2` from the moving read and the seesaw; the choice of the three patterns owed |
 | matter over antimatter | open | partly: mechanism, size fitted by a CP phase | partly: mechanism with no CP phase; size waits on the first frame |
 | dark energy | measured | measured | derived: `Lambda x cell area = 3 / N^2`, share `(n / N)^2 = 0.685`, `w = -1`; a fixed core and a priced record |
 | dark matter | open | partly: a candidate | partly: a candidate; relic density owed |

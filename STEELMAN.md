@@ -285,8 +285,9 @@ of `ln 3` reads `3.54911`, `3.55538` and `3.555463` at the second, third and fou
 against `32/9 = 3.555556`, `ln 3` is the electron's cone three times as wide as light's, and `2/3`
 is the origin's share by the definition of the coefficient, and `2^5 / 3^2` is read as the count of the frame on which a
 word is read: five places a frame over three frames. The form was read off the second and third resolutions and is a
-hypothesis: the step from the third to the fourth is 75 times smaller than the one before, and the values extrapolate
-to `3.55546` to `3.55548`, about `9e-5` below `32/9`. PRICE-FORM-1 and 2 decide it to `1e-6`. The census reads the
+hypothesis. PRICE-FORM-1, run to the sixth resolution on the GPU kernel, reads NOT-PINNED: the coefficient is
+`3.5554758` at level 6 and still rising, with a slower step appearing (`0.76` of the one before), and `32/9` lies at the
+edge of the error (`0.997` of `8.5e-5`). PRICE-FORM-2, frozen, decides it at `1e-6`. The census reads the
 same quantity on the other cuts. Nine tenths of the
 number is made in the thin layer where the band ends (`conformance/unify/LORENTZ3C_ROUTE_R.md`).
 The beat taken in reverse order with its links mirrored pays the same price on each direction to

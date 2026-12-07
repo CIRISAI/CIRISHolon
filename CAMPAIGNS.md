@@ -227,14 +227,15 @@ The sources are opened in
 - **92. Likelihoods against the baselines.** Deliverable: for each numerical prediction the likelihood of the measured
   value under the frame and under the Standard Model with the standard cosmology, with the parameter choices and the
   configurations rejected along the way counted.
-- **128. The price's closed form (PRICE-FORM-1 and PRICE-FORM-2).** The frame's price is derived in all three
-  pieces: `16 pi^2 X_F = (2^5 / 3^2) ln 3 - 2/3`, with `ln 3` the cone ratio, `2/3` the origin's share and `32/9`
-  five bits over three steps; `X_F = 0.0205144`. The integral is its test. PRICE-FORM-1 (`PRICE_FORM1_STAKE.md`,
-  amendments 1 and 2) extends route R to the fifth and sixth resolutions and extrapolates; PRICE-FORM-2 (branch
-  `unify/price-form2-reviewed`) takes every setting of the point rule to its limit on a grid of rungs and reads
-  IS-32/9 when the gap is inside an error budget of at most `1e-6`, NOT-32/9 when it exceeds twice the budget.
-  Records so far: the coefficient reads `3.549110`, `3.555380`, `3.555463` at the second to fourth resolutions
-  against `3.555556`. Owed: both runs on the GPU kernel.
+- **128. The price's closed form (PRICE-FORM-1 and PRICE-FORM-2).** The frame's price `0.0205` is computed and the same
+  on three axes; a closed form, `16 pi^2 X_F = (2^5 / 3^2) ln 3 - 2/3`, `X_F = 0.0205144`, is the hypothesis under test
+  (ruled 2026-12-07 after paper 4's blind review). PRICE-FORM-1 is read (2026-12-07, `PRICE_FORM1_RESULTS.md`, branch
+  `unify/price-form1-run`): levels 5 and 6 on the GPU kernel's native layout, every gate green; the coefficient reads
+  `3.5553841`, `3.5554629`, `3.5554702`, `3.5554758` at the third to sixth resolutions against `3.5555556`; branch
+  **NOT-PINNED** (`32/9` at `0.997` of the error `8.5e-5` in `A`, level 4 also inside), with a slower step appearing
+  at level 6 (`q' = 0.76`). The error is dominated by the point rule's radial correction. PRICE-FORM-2 (frozen
+  2026-12-07, `c71748fd`) takes every setting of the point rule to its limit and decides at `1e-6`. Owed: the kernel's
+  joint point rule, built and certified, then PRICE-FORM-2's grid on the GPU.
 - **129. The keystone: three copies and one read (KEYSTONE-1).** Two runs read together. THREE-FAMILIES-1 is read:
   every staked count holds and the outcome is T, 27 identical cosets; the screw is colour, no second threefold
   exists with a constant matrix, and the three-times-finer walk holds three identical copies with the same charges.

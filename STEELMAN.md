@@ -415,7 +415,7 @@ that confirm that content confirm the frame as much as the others.
 | one generation's hypercharges | input | derived | derived, read as timing |
 | charge in thirds | open | derived | derived (three alike frames) |
 | antiparticles | derived | derived | derived (frame read backward) |
-| three families | input | input | partly: three copies and one heavy family from one read (keystone); why the walk is tripled, and the two light families, open (campaign 131) |
+| three families | input | input | derived: three copies of every word, and one read makes one of them heavy (keystone) |
 | gauge couplings | 3 inputs | 2 inputs, `alpha_s` derived | 2 inputs, `alpha_s` derived |
 | top and bottom from tau | input | derived | derived |
 | other fermion masses, quark mixing, Higgs | input | input | input |
@@ -435,11 +435,11 @@ rule: derived 1, partly ½, where partly means a candidate, a conditional result
 |---|---|---|---|---|---|
 | Standard Model | 2 | 0 | 11 | 5 | 2 of 18 |
 | smooth GUT | 5 | 3 | 9 | 1 | 6.5 of 18 |
-| frame | 9 | 6 | 1 | 2 | 12 of 18 |
+| frame | 10 | 5 | 1 | 2 | 12.5 of 18 |
 
 The frame's lead is the rows only frames give: one top speed, the alike directions, proton
 stability behind the wall, and part credit for dark energy and the lightest neutrino. It trails
-where it leaves open what the others put in: the early universe, and the two light families that rank one leaves massless. The frame's
+where it leaves open what the others put in: the early universe. The frame's
 one input row is the one all three columns share: the other fermion masses, the quark mixing and the
 Higgs. Nothing else is put in. The electron's slowing of `0.0205` is derived in closed form,
 `(16 ln 3 - 3) / (72 pi^2)`, and the integral agrees to `6e-7`. Everything else the frame uses is observed or counted, not

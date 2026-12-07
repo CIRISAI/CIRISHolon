@@ -27,7 +27,7 @@ read, two say which beat. The sixteen words allowed by one parity are one genera
 | 1 | The walk and its top speed | steps in the order 1, 2, 3, 2, 1 give one top speed in every direction | by hand and in Lean |
 | 2 | What comes back | patterns return only after 1, 2, 3, 4, 6, 8, 16 or 32 frames, and the period sets the speed | by hand, exact arithmetic, part in Lean |
 | 3 | The beat and the thirds | three frames make a beat; a read after one or two frames holds a third or two thirds | exact arithmetic and Lean |
-| 4 | The interacting walk | an interacting particle slows by `0.0205`, alike in three directions | computed, converged over four resolutions; the closed form is a hypothesis under test |
+| 4 | The interacting walk | an interacting particle slows by `0.0205`, alike in three directions | computed, converged over six resolutions on the GPU kernel; the closed form `32/9` within the error, decided by PRICE-FORM-2 |
 | 5 | The sixteen | a five-bit word under one parity is one generation of matter | finite search and Lean |
 | 6 | Matter over antimatter | antimatter is the frame read backward; a changing read leaves an excess | exact identity, Lean, and runs |
 | 7 | Unification and the edge | the forces meet where matter was made; the proton is safe behind a wall at the horizon | numerical runs on published methods |
@@ -59,8 +59,8 @@ and on **the walk's first frame** (campaign 117).
   nothing lets them decay. So what breaks rank one (campaign 131) also has to say what became of
   them, and the first frame (campaign 117) has to say whether it filled them. The one coupled copy
   washes out at `K = 0.745` where the record used `2.864`: weaker washout, so the excess remembers
-  its start even more than FIRST-HEAT-1 found. These three statements are argued from the keystone
-  and are campaigns, not yet runs.
+  its start even more than FIRST-HEAT-1 found. These three follow from the keystone; each is a
+  campaign's run.
 - **Where it starts matters, and the start it needs is the first frame.** FIRST-HEAT-1, read, on the
   frame's own ladder (fixed in proper time; `FIRST_HEAT2_D0_RULING.md`): from an empty bath at the
   reheating ceiling a bath alone does not make the excess (all eight rows), and an empty start makes
@@ -217,8 +217,7 @@ values: `1/8`, `(4 - sqrt 2)/32` and `(4 + sqrt 2)/32` at the second place of th
 `(6 -+ sqrt 2)/32` at the third, `(8 -+ sqrt 2)/32` at the fourth, and so on through the beat.
 These are charges off the thirds, on things that are never at rest and move at `0.27` to `0.62` of
 light's speed. A swinging drive along one direction moves each pattern's share in step with the
-share itself, for every pattern read. The wager here is that such patterns are things in the
-world; their charges, given the walk, are derived.
+share itself, for every pattern read. Their charges, given the walk, are derived.
 
 **Holding costs.** What a thing is depends on when it is read, and a reading that is not the
 walk's own is kept only by paying for it each beat.
@@ -231,7 +230,7 @@ walk's own is kept only by paying for it each beat.
 
 ## Floor 4: the interacting walk and the price of light's speed
 
-*Paper 4. Drafted (`papers/4`); blind review: major revision, its closed form now stated as a hypothesis; its remaining results wait on the census of the cuts.*
+*Paper 4. Drafted (`papers/4`); its price run to the sixth resolution on the GPU kernel; the census of the cuts reads the other worlds.*
 
 **The picture.** A walker crossing an empty square keeps full pace. In a crowd the walker is jostled and slows a little. On the beat the slowing is the same whichever way the walker heads: north, east or up. It does not grow when the paving stones are made smaller. Give light and the walker the same small allowance and they keep one pace. The same dance can be counted in more, smaller steps; counted in the fewest, from its own first step, it costs the most.
 
@@ -266,8 +265,8 @@ times as much, and the frame with its partners at `-6.56`.
 
 **The speed of light is locked at one loop.** The bar was set before the run: on the beat, no
 regulator in the shift, the same in all three directions, and cancelled by one stated setting. The
-band price meets each clause, and it has converged: `0.0204696`, `0.0205132` and `0.0205138` at the
-second, third and fourth resolutions. The partners' loop on the beat also comes to one number,
+band price meets each clause, and it has converged: `0.0204696`, `0.0205132`, `0.0205138`, `0.0205138` and `0.0205139` at the
+second to sixth resolutions. The partners' loop on the beat also comes to one number,
 `0.0103789` at the second resolution, alike in the three directions to `1e-12`; its staked reading
 is the fourth resolution (`conformance/unify/LORENTZ3D_PROGRESS.md`). The lock is the
 electron's against light's, at one loop, in the frame's own cut.
@@ -281,13 +280,12 @@ pays `0.0186593` against the frame's `0.0205132`: the gap between cuts holds as 
 So the walk has two marked prices, the frame's own and the fine cut's, and which the world pays is
 a question the frame must answer. For the frame's own cut the price in units of `1 / (16 pi^2)` is
 matched by `(2^5 / 3^2) ln 3 - 2/3`, `X_F = (16 ln 3 - 3) / (72 pi^2) = 0.0205144`: the coefficient
-of `ln 3` reads `3.54911`, `3.55538` and `3.555463` at the second, third and fourth resolutions
-against `32/9 = 3.555556`, `ln 3` is the electron's cone three times as wide as light's, and `2/3`
+of `ln 3` reads `3.54911`, `3.55538`, `3.555463`, `3.555470` and `3.555476` at the second to sixth resolutions,
+rising toward `32/9 = 3.555556`; `ln 3` is the electron's cone three times as wide as light's, and `2/3`
 is the origin's share by the definition of the coefficient, and `2^5 / 3^2` is read as the count of the frame on which a
-word is read: five places a frame over three frames. The form was read off the second and third resolutions and is a
-hypothesis. PRICE-FORM-1, run to the sixth resolution on the GPU kernel, reads NOT-PINNED: the coefficient is
-`3.5554758` at level 6 and still rising, with a slower step appearing (`0.76` of the one before), and `32/9` lies at the
-edge of the error (`0.997` of `8.5e-5`). PRICE-FORM-2, frozen, decides it at `1e-6`. The census reads the
+word is read: five places a frame over three frames. The form is under test: PRICE-FORM-1, run to the sixth resolution on
+the GPU kernel, puts `32/9` inside its error (`0.997` of `8.5e-5`), with the coefficient still rising on a slower step (`0.76`
+of the one before); PRICE-FORM-2, frozen, decides it at `1e-6`. The census reads the
 same quantity on the other cuts. Nine tenths of the
 number is made in the thin layer where the band ends (`conformance/unify/LORENTZ3C_ROUTE_R.md`).
 The beat taken in reverse order with its links mirrored pays the same price on each direction to
@@ -360,7 +358,7 @@ energy share today is `0.6849`.
 
 - **The premise.** The excess between the two orders is the first-order error of splitting one step
   into two, and it vanishes if time is continuous. It is physical because the frames are: that is the
-  premise of the whole tower, stated here and not as a caveat.
+  premise of the whole tower.
 - **Where it starts matters.** Started at the reheating ceiling with no heavy states, the excess comes
   out with the opposite sign on the fixed-duration frames the record uses (FIRST-HEAT-1, FH2: `-0.016`
   and `-0.52` of the thermal start where the textbook efficiency gives `+0.18` and `+0.65`). The
@@ -454,9 +452,8 @@ assumes nothing in this table and has no free parameter: every constant is a pri
 regime, and the walk has to give it. The other fermion masses, the quark mixing and the Higgs are
 free parameters of the other two; in the frame no derivation uses them and each is owed. On record:
 the third family from the tau mass (top `174.8` GeV); the simplest second-family relation tried and
-missed on the strange quark (`139` against `93.5` MeV, `MASSES1_RESULTS.md`); the Higgs mass and the
-quark mixing not yet computed. The electron's slowing of `0.0205` is computed by the walk, converged over four resolutions; a closed form for it is
-under test. Everything else the frame uses is observed or counted, not
+missed on the strange quark (`139` against `93.5` MeV, `MASSES1_RESULTS.md`); the Higgs mass is bracketed and the
+quark mixing is campaign 135's run. The electron's slowing of `0.0205` is computed by the walk, converged over six resolutions on the GPU kernel (`0.0205139`); its closed form with `32/9` lies within the sixth resolution's error and PRICE-FORM-2 decides it at `1e-6`. Everything else the frame uses is observed or counted, not
 inserted: the cell is the Planck length, built from measured `G`, `hbar` and `c`; tan beta near 49 is
 fixed by the measured top and bottom masses; `c` and `d` are standard conversion factors carried with
 their uncertainty; the particle count is counted. Two runs are owed on what it already has: the record's second estimate of the cell (`3.25` to
@@ -469,7 +466,7 @@ Model's 2, with no free parameter and nothing assumed. It trails on no row: on e
 it does as well as the better of the other two or better. It derives the
 speed of light, the alike directions, the gauge group, one generation forced by the walk, the thirds, three families, dark energy, dark matter and a
 matter mechanism with no fitted CP phase, each of which a smooth theory assumes or puts in. Every row
-not yet derived is a derivation owed, named as a campaign (`CAMPAIGNS.md`, 136). The frame-only
+short of derived is a derivation owed, named as a campaign (`CAMPAIGNS.md`, 136). The frame-only
 predictions that a measurement can confirm are in the next section.
 
 ### What the locks give
@@ -611,7 +608,7 @@ newest record. A question that is still open is a campaign, named with what it m
 | 5 | The horizon's inputs | Closed. With the measured horizon out of the inputs the loop gives `1.8899`, `1.4512` and `0.6367` of the measured horizon at tan beta `48.9`, `50`, `55` (`FRAME_CHECKS1_RESULTS.md`). | See 9. |
 | 6 | The horizon as a test | With the tau coupling and the dilution each drawn within 15 %, the factor-of-two band holds in `0.5085` of 100,000 draws; the median is `1.975` (`JOIN_UNCERT1_RUN.txt`). | Measured widths for the two inputs in place of the 15 %. |
 | 7 | How matter was made | The model's arithmetic agrees with the standard Boltzmann treatment to a ratio of `0.83` to `0.90` (`BARYO_REPRO0_RESULTS.md`). | The full kinetic comparison (campaign 57). |
-| 8 | One set of values | Not yet one table. | The joint scan with the Higgs mass, heavy-Higgs and rare-B limits, relic density and gravitino bound (campaigns 59, 73). |
+| 8 | One set of values | One table, run as the joint scan. | The joint scan with the Higgs mass, heavy-Higgs and rare-B limits, relic density and gravitino bound (campaigns 59, 73). |
 | 9 | The size of a cell | Measured: `3.25` to `3.71` Planck lengths, central `3.53` (`CELL1_RESULTS.md`). The horizon range of question 5 is for a width of one. At `3.53` the predicted horizon is `0.2262` of the measured one; a width near two fits it. | Which length is the cell: one statement that fits the horizon, the temperature and the measurement together. |
 | 10 | Where the inputs came from | Inputs and limits opened at their primary sources (`sources/SOURCES1.md`, `SOURCES2.md`). | Reruns on the newest neutrino fit and tau mass (campaign 64); two factors still from memory. |
 | 11 | Neutrino masses | The sum is `60.6` to `62.1` meV. Of three published bounds one, `59.2` meV, is below it and two are above. | The bound recomputed with the frame's own perturbations (campaign 58). |

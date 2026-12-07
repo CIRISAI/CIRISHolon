@@ -345,6 +345,12 @@ about any sample of material.
   region; what one small disturbance at the turning point costs. The amendment to DRIFT-2 that stakes it is
   drafted and goes to review before it is frozen. Bench target three: an echo of everything inside a region.
   The walk's travel is reversible; whether a read is, is campaign 75.
+  DRIFT-2 on 2026-12-07 (branch `omega/drift2-run`): the instrument is built; by ruling a green gate set lets its
+  own lines be read. The mode arm is read: P9 lands in its window at both lattices (`0.092932` in `0.088` to
+  `0.096`; `0.088289` in `0.083` to `0.092`), a hit; X-NONE, Q-WHOLE and CUT-SAME come out as derived; SUP is not
+  read (above its bounds by rounding-size amounts, no allowance staked). Amendment 3 is frozen (the gate repairs
+  forced by the stake's own text) and built in; the line gates' rerun, then the line and wall arms, are next. The
+  slab, echo and ramp arms wait on a second repair amendment and the long run of one gate.
 - **133. The driven region on the bench (ARRAY-DRIVE-1).** `Drive.lean` drives the interior of a region, not only its
   edges, and the walk has no clock, so a demonstration need not be fast. ARRAY-DRIVE-1
   (`conformance/omega/ARRAY_DRIVE1_STAKE.md`) stakes what a driven array would show at long wavelengths with

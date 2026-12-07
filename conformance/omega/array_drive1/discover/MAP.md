@@ -16,3 +16,27 @@ subtracted). `map.mjs`, output `map.txt`.
 - **Three pairs stand apart** from everything: `26-27` (mean `0.42`), `54-55` (`0.58`), `68-69` (`0.34`).
 
 This is the layout amendment 4's medium can couple along: neighbours by slot and by fourteen, not by SM number.
+
+## Correction, the same day: what the map is a map of
+
+Asked why three pairs stand apart, the stored series were compared directly (`pairs.mjs` and a byte comparison):
+
+- **The two SMs of a pair are one sensor.** In 36 of 38 pairs the stored series of SM `2k` and SM `2k + 1` are
+  byte-identical over all 42,000 bins. Two free-running loops cannot agree to the last bin by chance: the two SMs of a
+  pair run in exact lockstep. The array has 38 independent sensors, not 76. "Correlation `1.000`" was this.
+- **A sample is 12 or 13 steps of the wall timer, and nothing else.** The bin value takes a handful of discrete
+  values. The share of 13-step reads is the fractional part of the loop's period in timer steps: `12.38`, `12.45`
+  and `12.58` steps give `38 %`, `45 %` and `58 %` long reads, which is what three groups of SMs show.
+- **So the classes are classes of loop period.** SMs whose loops have the same period beat against the timer's step in
+  the same pattern and correlate; SMs with another period do not. The class of four pairs (`12, 34, 48, 62`) runs
+  its cycle counter `0.55 %` slower against the wall timer than the rest (`-5,515 ppm`, the same in all eight SMs).
+  The three lone pairs (`26, 54, 68`) have the bulk's period and clock (`0`, `-41`, `+10 ppm`); they stand apart
+  because their beat pattern is out of step with the others'.
+- **What is real and what is the read.** Real: the lockstep in pairs, and a per-SM loop period that differs by up to
+  about `1.6 %` in a pattern with period fourteen. Made by the read: the high correlations themselves, which are
+  the beat of each loop against a `1,024 ns` step, not shared noise. P0's commit (`ARRAY_DRIVE1_P0.md`) reports the
+  clusters as printed; its sentence that the shared timing "follows the chip's own grouping" should be read with
+  this correction. The same beat is most of the "common mode" seen in the looks.
+
+For the medium this settles two things: one ossicle per pair (38), and the cycle counter, not the wall timer, as the
+chip's way in.

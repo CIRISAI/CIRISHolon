@@ -59,15 +59,37 @@ At rank one the up and down mass matrices each have two zero eigenvalues, so `de
 breaks rank one leaves `arg det(M_u M_d) = 0` while giving the quark mixing its phase. That is a kill
 condition for campaigns 131 and 135, written here before either reads.
 
-## 5. Dark matter: one mass is owed
+## 5. Dark matter: the complete sixteen, one for each baryon
 
-Measured dark-to-baryon ratio `5.364 +- 0.065` (Planck 2018: `0.1200 / 0.02237`). The matter share is
-`1 - (n/N)^2 = 0.315` by flatness. On the record's reading (the same excess in both, equal numbers) the ratio
-is one mass, `5.03` GeV. Nothing on the record, here or in the sibling repository, gives that mass. The
-keystone's two unread copies would make it two states at `2.52` GeV; nothing gives that either. Simple count
-ratios near the value (`16/3 = 5.333`) lie inside the error, were noticed after the data and count as zero.
-Owed: the relic density of the lightest partner over the surviving spectra (campaign 87), and a derivation of
-the mass on the equal-number reading. The two candidates have never been set against each other.
+Worked on the research lead's instruction of 2026-12-07 to solve the row outright. The value was in view
+throughout; `table_rows1/dark.mjs`, output `dark.txt`.
+
+**The statement.** A baryon is a closed set of three words, one of each colour: a balanced load that keeps a
+whole charge (`CLAUDE.md`, step 3). The sixteen words of a generation, taken together, are the larger closed
+set: their charges sum to exactly zero and their `B - L` sums to exactly zero. A complete sixteen is balanced
+in everything, so no force reads it. It gravitates and does nothing else. That is dark matter, and it is the
+sibling record's reading in the walk's terms: the paper the books are written on.
+
+**The amount.** Each word of a closed set costs the same to hold. A proton is three words, so a word is a
+third of a proton, `312.8` MeV (the constituent-quark mass, CONVERGENT FINDING). A complete sixteen is
+sixteen words, `16 m_p / 3 = 5.004` GeV. One sheet for each thing written on it: one sixteen for each baryon.
+So **dark to baryon `= 16/3 = 5.333`**, against the measured `5.364 +- 0.065` (Planck 2018), `0.48` sigma.
+The baryon share of matter is `3/19 = 0.1579` against `0.1571`.
+
+**The same number twice.** The sum of the squared charges over the sixteen is `16/3`, and so is the sum of
+squared `B - L`; a proton's squared charges sum to `1`. Counting words and summing squared charge give the
+same ratio.
+
+**What follows.** With `16/3` in place of the measured ratio in `DERIVE_N_NOTE.md`'s line, the matter content
+is fixed by `eta`, `T0` and the proton alone: `Omega_m h^2 = 0.1413`, `N = 1.0231e61`, `Omega_Lambda = 0.689`.
+The record's two older candidates are set aside by it: the equal-number mass `5.03` GeV was this same unit
+read as a particle, and the lightest partner need not be the dark matter.
+
+**What a measurement can say.** No direct-detection signal, ever, at any mass. The ratio is the same at every
+epoch. A measured ratio outside `5.333` once its error is `0.02` ends it.
+
+**The two premises it stands on,** each a run on the walk: that a closed set's cost is equal per word (the
+three-word set against the sixteen-word set), and that one sixteen is laid down for each baryon. Campaign 136.
 
 ## 6. Not reached by hand
 

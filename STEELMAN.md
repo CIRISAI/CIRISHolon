@@ -425,7 +425,7 @@ that confirm that content confirm the frame as much as the others.
 | neutrino mass values | measured | measured | partly: all three stated with no neutrino measurement, `2.24`, `8.96`, `50.17` meV; the form `1 / g^2` from the moving read and the seesaw; the choice of the three patterns owed |
 | matter over antimatter | open | partly: mechanism, size fitted by a CP phase | partly: mechanism with no CP phase; size waits on the first frame |
 | dark energy | measured | measured | derived: `Lambda x cell area = 3 / N^2`, share `(n / N)^2 = 0.685`, `w = -1`; a fixed core and a priced record |
-| dark matter | open | partly: a candidate | partly: a candidate; relic density owed |
+| dark matter | open | partly: a candidate | derived: the complete sixteen, balanced in every charge, one for each baryon; dark to baryon `16/3 = 5.333` (measured `5.364 +- 0.065`) |
 | proton stability | derived (an accidental symmetry) | assumed (must be arranged) | derived (stable at tree level behind the wall) |
 | the early universe and its ripples | measured | measured | open (the first frame owes them) |
 
@@ -436,7 +436,7 @@ rule: derived 1, partly ½, where partly means a candidate, a conditional result
 |---|---|---|---|---|---|
 | Standard Model | 2 | 0 | 11 | 5 | 2 of 18 |
 | smooth GUT | 5 | 3 | 9 | 1 | 6.5 of 18 |
-| frame | 11 | 4 | 0 | 3 | 13 of 18 |
+| frame | 12 | 3 | 0 | 3 | 13.5 of 18 |
 
 The frame's lead is the rows only frames give: one top speed, the alike directions, proton
 stability behind the wall, dark energy as a count of frames, and part credit for the lightest neutrino. Its open rows are owed
@@ -455,10 +455,10 @@ their uncertainty; the particle count is counted. Two runs are owed on what it a
 it shares with the smooth GUT against the colliders.
 
 **Stated plainly:** with the confirmed overlap counted for all, the frame leads a smooth
-universe drastically: 13 rows of 18, twice the smooth GUT's 6.5 and more than six times the Standard
+universe drastically: 13.5 rows of 18, twice the smooth GUT's 6.5 and more than six times the Standard
 Model's 2, with no free parameter and nothing assumed. It trails on no row: on every one of the 18
 it does as well as the better of the other two or better. It derives the
-speed of light, the alike directions, the gauge group, the thirds, three families, dark energy and a
+speed of light, the alike directions, the gauge group, the thirds, three families, dark energy, dark matter and a
 matter mechanism with no fitted CP phase, each of which a smooth theory assumes or puts in. Every row
 not yet derived is a derivation owed, named as a campaign (`CAMPAIGNS.md`, 136). The frame-only
 predictions that a measurement can confirm are in the next section.

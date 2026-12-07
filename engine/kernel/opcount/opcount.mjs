@@ -1,0 +1,13 @@
+import { readFileSync } from 'node:fs';
+const [wasm, file, kind, mask, off] = process.argv.slice(2);
+const X = (await WebAssembly.instantiate(new WebAssembly.Module(readFileSync(wasm)), {})).exports;
+X.l2_init(); X.l2_world(+kind, +mask, +off);
+for (let i=0;i<5;i++) X['fc'+i]; const base=[0,1,2,3,4].map(i=>Number(X['fc'+i]()));
+const bb = new BigUint64Array(1), ff = new Float64Array(bb.buffer);
+const F = (h) => { bb[0] = BigInt('0x' + h); return ff[0]; };
+const pts = readFileSync(file, 'utf8').trim().split('\n').map((l) => l.split(' ').map(F));
+for (const p of pts) X.l2_point(p[0], p[1], p[2]);
+const n=['add','sub','mul','div','sqrt']; let tot=0;
+const c=[0,1,2,3,4].map(i=>(Number(X['fc'+i]())-base[i])/pts.length);
+c.forEach((v,i)=>{tot+=v; console.log(n[i].padEnd(5), v.toFixed(0));});
+console.log('total f64 add/sub/mul/div/sqrt a point', tot.toFixed(0));

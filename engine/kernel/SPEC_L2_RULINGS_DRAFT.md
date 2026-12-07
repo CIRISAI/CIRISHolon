@@ -20,3 +20,17 @@ outcome. The gate each one touches is named.
   L2G2(b) the 4096 points are formed on the instrument's side (`fold_radius`), as section 9 says (review M4).
 - **R6 (the plant LP17): the sine's `S1` is moved by multiplying it by `1 + 1e-12`** (the f64 nearest), in the referee's
   kernel mode and in the copied fragment alike.
+
+## Needs an amendment, not a reading
+
+- **R7 (L2G3, the dropped core).** Section 9 bars the dropped core at `1e-9` of "its printed three digits", a bar written
+  as the half unit of the third digit of P's values (`-2.95e-7`: half unit `5e-10`). Where the printed value is above
+  `1e-6` the half unit of its third digit is `5e-9`, so the record cannot hold the kernel to `1e-9` there: d7 level 2
+  prints `-1.08e-6, -1.31e-6, -1.03e-6` and d9 level 2 `-2.75e-6, -1.97e-6, -2.30e-6`. The kernel's values,
+  `-1.0848e-6, -1.3069e-6, -1.0314e-6` and `-2.7464e-6, -1.9749e-6, -2.2997e-6`, lie inside the printed values' own
+  rounding intervals (largest distance `4.9e-9`, against a half unit of `5e-9`), and L2G3 reads them red at `1e-9`
+  (`4.86e-9`). Every `X_j`, every `PV_j`, the volume, the quadrupole and the counts pass on those rows. A bar derived
+  from the printed precision, as section 9 says the bar is, would be half a unit of the printed third digit plus the
+  same allowance as `X`'s: `0.5 x 10^(e - 2) + 5e-10` for a value printed as `d.dd x 10^e`. Under the frozen text L2G3 is
+  red on d7 and d9 and the outcome is (d); the lead decides whether an amendment, committed alone, replaces the bar
+  before the rows are read again.

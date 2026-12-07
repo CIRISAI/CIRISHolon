@@ -39,9 +39,10 @@ const rd = (addr, k) => { const d = dv(), r = []; for (let i = 0; i < k; i++) r.
 const snap = () => new Uint8Array(X.memory.buffer.slice(H2 + 0x1000, H2 + 0x7400));
 
 X.l2_init();
-const bad = {}, seen = {};
+const bad = {}, seen = {}, badWorlds = new Set();
+let world = '';
 let snaps = [];
-const fail = (s, msg) => { bad[s] = (bad[s] ?? 0) + 1; if (bad[s] <= 5) console.log(`  ${s}: ${msg}`); };
+const fail = (s, msg) => { bad[s] = (bad[s] ?? 0) + 1; badWorlds.add(`${s}:${world}`); if (bad[s] <= 5) console.log(`  ${s}: ${msg}`); };
 for (const c of pins.calls) {
   const s = c.s;
   if (only && !only.has(s) && !['l2_world', 'l2_level'].includes(c.op)) continue;
@@ -65,6 +66,7 @@ for (const c of pins.calls) {
     if (!eq) fail(s, 'UW, RIN, ED bytes differ between l2_rule(level 2 settings) and l2_level(2)');
     continue;
   }
+  if (c.op === 'l2_world' && c.s === 'list') world = c.a.join('/');
   const r = X[c.op](...a);
   if (c.op === 'l2_rule' || c.op === 'l2_level') snaps.push(snap());
   if ('ret' in c) {
@@ -83,6 +85,7 @@ for (const c of pins.calls) {
 const pagesAfter = X.memory.buffer.byteLength / 65536;
 for (const s of Object.keys(seen)) console.log(`L2G1 ${s.padEnd(6)} ${bad[s] ? 'FAIL' : 'PASS'}  ${seen[s]} calls${bad[s] ? `, ${bad[s]} differ` : ''}`);
 const g1 = Object.keys(bad).length === 0;
+if (!g1) console.log(`  failing (script:kind/mask/offset): ${[...badWorlds].join(' ')}`);
 const g4 = imports === 0 && pagesBefore === 499 && pagesAfter === 499;
 console.log(`GATE L2G1 ${g1 ? 'PASS' : 'FAIL'}`);
 console.log(`L2G4 regime (kernel side): ${g4 ? 'PASS' : 'FAIL'} imports ${imports}, pages ${pagesBefore} before, ${pagesAfter} after`);

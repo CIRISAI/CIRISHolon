@@ -1,0 +1,11 @@
+PLANT LP1 CAUGHT (L2G1 red on: sigma point )
+PLANT LP2 CAUGHT (L2G1 red on: sigma point dir )
+PLANT LP3 CAUGHT (L2G1 red on: point dir )
+PLANT LP4 CAUGHT (L2G1 red on: dir )
+PLANT LP5 CAUGHT (L2G1 red on: list sigma point fold dir )
+PLANT LP6 CAUGHT (L2G1 red on: trig sigma point dir )
+PLANT LP9 CAUGHT (L2G1 red on: dir rule )
+PLANT LP12a CAUGHT (L2G4: memory.grow 0; L2G4 regime: FAIL (instantiate with empty imports: WebAssembly.instantiate(): Import #0 module="env" error: module is not an object or function))
+PLANT LP12b CAUGHT (L2G4: memory.grow 1; L2G4 regime (kernel side): PASS imports 0, pages 499 before, 499 after)
+LP1 detail:
+  failing (script:kind/mask/offset): sigma:1/0/1 point:1/0/1 sigma:1/0/4 point:1/0/4 sigma:1/8/5 point:1/8/5 sigma:1/20/2 point:1/20/2 sigma:1/85/7 point:1/85/7 sigma:1/127/13 point:1/127/13

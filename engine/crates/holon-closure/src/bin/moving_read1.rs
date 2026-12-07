@@ -682,11 +682,10 @@ fn stage_read_b(threads: usize) {
     println!("  fourth state: smallest |Gamma_1| = {:.6e} (zero bar {:.3e}): {}", fmin, zero, if fmin <= zero { "below" } else { "above" });
 }
 
-fn stage_read_a(threads: usize) {
+fn stage_read_a(threads: usize, l: usize) {
     let phi = phi_floor();
     let (zero, distinct) = (100.0 * phi, 100.0 * phi);
-    println!("== TEST (a), AS1 on V-C L = 6, place 0, d = +3");
-    let l = 6;
+    println!("== TEST (a), AS1 on V-C L = {}, place 0, d = +3 (box per MOVING_READ1_AMEND2)", l);
     let subs = Carrier::Vc { start: 0 }.subs();
     let plane = Plane { c: 0.0, d: 3.0 };
     let place = 0;
@@ -851,7 +850,7 @@ fn main() {
         "g0" => stage_g0(threads),
         "gates" => stage_gates(threads),
         "read-b" => stage_read_b(threads),
-        "read-a" => stage_read_a(threads),
+        "read-a" => stage_read_a(threads, args.get(3).and_then(|s| s.parse().ok()).unwrap_or(12)),
         "barx" => stage_barx(threads),
         _ => eprintln!("stages: g0 gates read-b read-a barx"),
     }

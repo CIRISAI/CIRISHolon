@@ -90,14 +90,16 @@ and on **the walk's first frame** (campaign 117).
   passed a closure test staked before the instrument existed (`893.8` fs against `834` fs, 0 of
   111). The price of closure above the bottom is derived (`W(b)` across 4,608 laws; `-C/R^9`).
   Persistence is rent (`0.435` of design transport held to `R = 4001`).
-- **The kernel.** Tiers S0 to S4, a hand-written WebAssembly module refereed bit for bit.
+- **The kernel.** Tiers S0 to S4, a hand-written WebAssembly module refereed bit for bit. The band-price tier L2
+  runs on the GPU in a native layout that returns the WebAssembly kernel's bits on 13,835 of 13,835 pinned calls,
+  with every plant caught, at three times the first port's pace (`engine/kernel/L2GPU_NATIVE_RESULTS.md`).
 
 *Ends it:* an error in a proof, a failed regeneration of a certified record, or a referee that
 disagrees with the kernel.
 
 ## Floor 1: the walk and its top speed
 
-*Paper 1. Written, with its Lean file and exact record; with the lead for review.*
+*Paper 1. Written, with its Lean file and exact record; with the lead for review (`papers/1`).*
 
 **The picture.** Put a dot of ink on a grid. A step is a smudge: it smears the dot both ways along one direction, one part sliding forward and the other back. A frame is five smudges: east-west by half a cell, north-south by half, up-down by a whole cell, north-south by half, east-west by half. Read the list backward and it is the same list, so the frame is its own mirror image. However you look at it, the ink is never more than one cell from where it began. Now make the two north-south smudges unequal. The frame is no longer its own mirror image: it has a hand, like a glove, and its ink runs further along one diagonal than along the grid lines.
 
@@ -127,7 +129,7 @@ disagrees with the kernel.
 
 ## Floor 2: what comes back, and how fast it moves
 
-*Paper 2. Being drafted.*
+*Paper 2. Drafted (`papers/2`).*
 
 **The picture.** Every pattern carries a hand on a dial, and each frame turns the hand by the same amount. For most patterns the hand never lands exactly on its starting mark again. For a few it clicks home: after 1, 2, 3, 4, 6, 8, 16 or 32 frames, and after no other number. The patterns whose hand takes 8, 16 or 32 frames run in straight lines along the grid at full speed. The ones that click home after 3 or 6 all drift at the same slower speed. The only ones that stay put are spinning a quarter turn each frame.
 
@@ -150,7 +152,7 @@ disagrees with the kernel.
 
 ## Floor 3: the beat, the thirds and the charge between reads
 
-*Paper 3. Owed; its records are banked.*
+*Paper 3. Drafted (`papers/3`).*
 
 **The picture.** Hold a cube by two opposite corners and rotate it a third of a turn. It looks the same, but the three directions have swapped places: east-west has become north-south, north-south has become up-down, up-down has become east-west. Do one frame, rotate, do the frame again, rotate, do it again. After three the cube is back and every direction has had every job once. That is a beat. Stop the count after one frame and you have a third of it; after two, two thirds. Three wires in a power line work the same way, each a third of a turn behind the last, and when all three are loaded alike nothing flows in the spare wire.
 
@@ -229,7 +231,7 @@ walk's own is kept only by paying for it each beat.
 
 ## Floor 4: the interacting walk and the price of light's speed
 
-*Paper 4. Owed; waits on the census of the cuts and the regulator ladder.*
+*Paper 4. Drafted, with the closed form derived (`papers/4`); its remaining results wait on the census of the cuts.*
 
 **The picture.** A walker crossing an empty square keeps full pace. In a crowd the walker is jostled and slows a little. On the beat the slowing is the same whichever way the walker heads: north, east or up. It does not grow when the paving stones are made smaller. Give light and the walker the same small allowance and they keep one pace. The same dance can be counted in more, smaller steps; counted in the fewest, from its own first step, it costs the most.
 
@@ -296,7 +298,7 @@ The beat taken in reverse order with its links mirrored pays the same price on e
 
 ## Floor 5: the sixteen
 
-*Paper 5. Owed; its records are banked.*
+*Paper 5. Drafted (`papers/5`).*
 
 **The picture.** Five light switches in a row. Three say which of the beat's three frames come before the look, two say which beat. A rule lets only an even number be off. Count the settings that are left: sixteen. Sort them by how many of the first three are on, none, one, two or three, and they fall into groups of 1, 3, 3 and 1, twice over: the single particles and the ones that come in threes.
 
@@ -321,7 +323,7 @@ The beat taken in reverse order with its links mirrored pays the same price on e
 
 ## Floor 6: matter over antimatter
 
-*Paper 6. Owed; its records are banked.*
+*Paper 6. Drafted and closed out (`papers/6`).*
 
 **The picture.** Film one frame: a travel, then a look. Run the film backward and you see a look, then a travel. That backward film is the mirror walk, and it is antimatter. If the scene holds still while it is filmed, the film and its mirror image leave the same amount behind. If the scene is changing while it is filmed, they do not match, and what is left over is matter.
 
@@ -370,7 +372,7 @@ energy share today is `0.6849`.
 
 ## Floor 7: unification and the edge
 
-*Paper 7. Owed; its records are banked.*
+*Paper 7. Drafted on the keystone's reading (`papers/7`); its two campaigns, 130 and 131, are frozen.*
 
 **The picture.** A long hallway with a wall at the far end. The hallway is one more direction than the three we walk in, and the wall is the edge of the sky. Far back down the hallway, where matter was made, the three forces are one strength. The smallest room in the building is a cell, and each cell on the wall keeps one mark.
 
@@ -423,7 +425,7 @@ that confirm that content confirm the frame as much as the others.
 | strong CP (`theta_QCD`) | open | open | partly: unobservable at rank one (two massless families); the walk carries no phase and is its own mirror; the breaking must keep it (campaigns 131, 135) |
 | neutrino masses exist | open | derived (seesaw) | derived (seesaw) |
 | neutrino mass values | measured | measured | partly: all three stated with no neutrino measurement, `2.24`, `8.96`, `50.17` meV; the form `1 / g^2` from the moving read and the seesaw; the choice of the three patterns owed |
-| matter over antimatter | open | partly: mechanism, size fitted by a CP phase | partly: mechanism with no CP phase; size waits on the first frame |
+| matter over antimatter | open | partly: mechanism, size fitted by a CP phase | partly: mechanism with no CP phase; the size, the horizon and tan beta are one relation, closing at tan beta near `52` |
 | dark energy | measured | measured | derived: `Lambda x cell area = 3 / N^2`, share `(n / N)^2 = 0.685`, `w = -1`; a fixed core and a priced record |
 | dark matter | open | partly: a candidate | derived: the complete sixteen, balanced in every charge, one for each baryon; dark to baryon `16/3 = 5.333` (measured `5.364 +- 0.065`) |
 | proton stability | derived (an accidental symmetry) | assumed (must be arranged) | derived (stable at tree level behind the wall) |
@@ -523,6 +525,18 @@ energy with `w = -1`; Majorana neutrinos.
   limit along that direction is one plus that fraction; 300 patterns each cover more ground per frame,
   `0.091683` to `0.666550` of light's speed per unit of turn, with momentum unchanged
   (`conformance/omega/DRIFT1_STAKE.md`; `lean/CIRISHolon/Drive.lean`; campaigns 110 to 112).
+- **The drive, staked and partly read.** DRIFT-2 names the local operations that turn the walk and the wall of
+  a faster region. Its mode arm is read: the staked number lands in its window at both lattices (`0.092932` in
+  `0.088` to `0.096`; `0.088289` in `0.083` to `0.092`), a hit, and three statements come out as derived. Its line
+  gates are green and the fronts and the wall are being read. Five bench targets are named, with tabletops: a
+  faster region, reflection against ramp length at a time boundary, an echo, the slab on a walk platform, and a
+  switched line. At the dip of the ramp curve the walk and the textbook differ by a large factor where they agree
+  to a thousandth elsewhere; that is the bench proposal.
+- **The drive on a chip.** ARRAY-DRIVE-1 reads a GPU as a medium with a timing sensor on every SM. Its stated
+  expectation is a response front and the slab's change in kind, and its third line drives the block at twice one
+  of the chip's own measured frequencies (12 to 20 Hz) and reads build-up and phase lock. A yes is the frame's
+  drive seen in a physical medium; a no counts against it. The instrument is written and its pilot is next
+  (campaign 133).
 
 ## What would end the frame, each a run or a measurement
 

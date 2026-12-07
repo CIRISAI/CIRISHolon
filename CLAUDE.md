@@ -90,6 +90,8 @@ Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength, a
 | `docs/` | the pages (ladder, unified, explorers) |
 | `archive/<date>/` | root documents that were replaced, whole, with `SHA256SUMS` and a row in `archive/README.md` |
 | `GANTT.md`, `GANTT2.md`, `GANTT3.md` | the graph, the log, where we stand (rewrite GANTT3, do not append) |
+| `papers/` | the seven papers of the tower (sources, PDFs, check scripts) and the open drafts |
+| `tools/bank_worktrees.sh` | snapshots every worktree's uncommitted work into `refs/bank/<date>/<branch>` |
 
 ## How a campaign runs
 
@@ -129,6 +131,15 @@ Run long jobs under `nice -n 19` with a bounded thread count, one at a time. Whe
 Lean: check one file at a time, from `lean/`, with `lake env lean CIRISHolon/<File>.lean`. Do not run `lake build`.
 
 Work in a git worktree, not the main checkout: other sessions keep work in progress there.
+
+## Banking
+
+Scratch space is cleared by a reboot, and a commit log does not show uncommitted work. So:
+
+- **At every stop, bank.** Commit what belongs on its branch. Snapshot everything else: `tools/bank_worktrees.sh <directory holding the worktrees>` writes each worktree's uncommitted work to `refs/bank/<date>/<branch>` without touching the branch, its index or its files. Papers, drafts and run records written outside a worktree are copied into a branch (`papers/` holds the seven papers and the open drafts) and committed.
+- **Before saying anything is not built or not run,** run `git status` in its worktree and look for its data directory. `git log` alone misses work that was written and never committed.
+- **Before predicting what an experiment will show,** read its frozen stake end to end and the instrument's own experiment summaries, and search the session for what was already settled. Do the calculation once and state its result.
+- **When a campaign's state changes, change `CAMPAIGNS.md` in the same batch,** with the branch or bank ref that holds the work.
 
 ## Before a merge
 

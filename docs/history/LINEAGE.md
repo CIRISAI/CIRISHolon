@@ -236,8 +236,8 @@ referee and its kill, before the instrument that tests it exists.
   two reads are staked and found: 108 of them, free between the words and none at them
   (`@31f9c6b2`, `@fa45399e`).
 - **4 December 2026, before dawn.** The charge of a held pattern is the share of its own turn it
-  has finished, exact: `1/8`, `(4 - sqrt 2)/32`, `(4 + sqrt 2)/32`. No single pattern holds a
-  third; the groups of three do (`CIRISHolon@99d41da9`, `@f5fc591d`). The beat is cut in other
+  has finished, exact: `1/8`, `(4 - sqrt 2)/32`, `(4 + sqrt 2)/32`. None of the lattice's 108 held patterns holds a
+  third by itself; the groups of three do (`CIRISHolon@99d41da9`, `@f5fc591d`). The beat is cut in other
   places and the price changes with the cut while the directions stay alike: `0.020470`,
   `0.018619`, `0.018403`, `0.018175` (`@d9473c49`). Every cut and offset of the beat is then
   staked as a census: the same walk, read as 2,048 different worlds on the grid searched

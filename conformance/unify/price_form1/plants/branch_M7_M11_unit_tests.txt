@@ -1,0 +1,20 @@
+test price_form1::tests::banked_means_and_reading ... ok
+test price_form1::tests::stake_numbers_for_q_one_eighth ... ok
+test price_form1::tests::m10_fast_elsewhere ... ok
+test price_form1::tests::m8_slow_fp_not_pinned ... ok
+test price_form1::tests::order_of_branches ... ok
+test price_form1::tests::m7_geometric_to_32_9 ... ok
+test price_form1::tests::m11_two_mode_fails_gmode ... ok
+test price_form1::tests::m9_q_above_one_not_pinned ... ok
+test price_form1::tests::error_terms ... ok
+test price_form1::tests::gcal_on_route_rs_test_values ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+test tests::p_row_is_one_class_of_five ... ok
+test tests::classes_match_the_stakes_table ... ok
+test tests::table_frames_plant_breaks_the_p_row ... ok
+test tests::patch_radii_scale ... ok
+test tests::tiers_and_constants ... ok
+test tests::j_and_n_from_the_lists ... ok
+test tests::gaps_and_windows ... ok
+test tests::price_form1_specs ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s

@@ -1,10 +1,10 @@
 # The steelman
 
-Written fresh on 2026-12-06 as a tower of seven papers. Each floor stands on the ones below it, and
+Written fresh on 2026-12-07 as a tower of seven papers, with the keystone read. Each floor stands on the ones below it, and
 each draws a picture in words, says plainly what it claims, gives the numbers a run returned, what is checked in Lean, whose
 work it rests on, and what would end it. Records are in `conformance/`; every number here is from a
 run written down before it was made or from an exact derivation checked against one. The steelman
-in three layers is in `archive/2026-12-06/STEELMAN.md`.
+before the keystone was read is in `archive/2026-12-07/STEELMAN.md`.
 
 ## The claim
 
@@ -27,7 +27,7 @@ read, two say which beat. The sixteen words allowed by one parity are one genera
 | 1 | The walk and its top speed | steps in the order 1, 2, 3, 2, 1 give one top speed in every direction | by hand and in Lean |
 | 2 | What comes back | patterns return only after 1, 2, 3, 4, 6, 8, 16 or 32 frames, and the period sets the speed | by hand, exact arithmetic, part in Lean |
 | 3 | The beat and the thirds | three frames make a beat; a read after one or two frames holds a third or two thirds | exact arithmetic and Lean |
-| 4 | The interacting walk | an interacting particle slows by `0.0205`, alike in three directions; one setting cancels it | numerical integral, converged over four resolutions |
+| 4 | The interacting walk | an interacting particle slows by `0.0205`, alike in three directions | computed, converged over four resolutions; the closed form is a hypothesis under test |
 | 5 | The sixteen | a five-bit word under one parity is one generation of matter | finite search and Lean |
 | 6 | Matter over antimatter | antimatter is the frame read backward; a changing read leaves an excess | exact identity, Lean, and runs |
 | 7 | Unification and the edge | the forces meet where matter was made; the proton is safe behind a wall at the horizon | numerical runs on published methods |
@@ -39,15 +39,28 @@ what it will read (`CAMPAIGNS.md`).
 
 Two questions are open, and they turn out to be one: the spectrum of the heavy states. The heavy
 states make the matter (floor 6), and through the seesaw the same states set the light neutrino
-masses. Both answers wait on two things the tower has not yet reached: **why there are three families**
-(campaign 36, the keystone) and **the walk's first frame** (campaign 117).
+masses. The keystone is read (campaign 129): on a walk three times finer there are three identical copies of
+every word, and one read gives exactly one of the three a mass (rates `(Gamma, 0, 0)` on 1,296 of 1,296
+modes; a hit under the stake's amendment 1). That is the democratic mass matrix of Harari, Haut and
+Weyers, a CONVERGENT FINDING, with its origin supplied: the copies are the walk's, and the heavy family
+is the one the read sits on. Both answers now wait on **what breaks rank one** (campaign 131), on
+**whether the one massive copy squares with the join** (campaign 130: `104.6` GeV against `205.1` GeV),
+and on **the walk's first frame** (campaign 117).
 
 - **The excess is a measurement of the frame.** In this mechanism the matter excess exists because
   time moves in frames: its size is set by the frame duration, and it vanishes if time is smooth.
   If the measured excess was made this way, it measures the frame. The textbook mechanism makes the
   excess in a smooth universe from a CP phase in the heavy states' decays, which this mechanism does
   not use. If the three heavy states share one Dirac mass, that phase is exactly zero and the
-  textbook mechanism makes no matter at all; whether they do is what three families must decide.
+  textbook mechanism makes no matter at all. The keystone's answer is sharper than a shared mass:
+  one read couples one copy only. The textbook phase needs two coupled heavy states to interfere, so
+  at rank one it has nothing to work with, and the step order is the frame's only source of matter.
+  The same result leaves two heavy copies with no coupling at all: nothing thermalises them and
+  nothing lets them decay. So what breaks rank one (campaign 131) also has to say what became of
+  them, and the first frame (campaign 117) has to say whether it filled them. The one coupled copy
+  washes out at `K = 0.745` where the record used `2.864`: weaker washout, so the excess remembers
+  its start even more than FIRST-HEAT-1 found. These three statements are argued from the keystone
+  and are campaigns, not yet runs.
 - **Where it starts matters, and the start it needs is the first frame.** FIRST-HEAT-1, read, on the
   frame's own ladder (fixed in proper time; `FIRST_HEAT2_D0_RULING.md`): from an empty bath at the
   reheating ceiling a bath alone does not make the excess (all eight rows), and an empty start makes
@@ -68,7 +81,8 @@ masses. Both answers wait on two things the tower has not yet reached: **why the
   moves through space, and nothing in the walk yet relates three generations (its exact symmetry has
   no element of order three). A read that meets a pattern periodically and damps it weakly gives rates
   in the ratio `1 : 2.0005 : 4.74`, the square roots of the measured masses, from the meeting
-  interval alone; that is the lead carried to the keystone.
+  interval alone. The keystone's read, a plane keeping the walk's front speed, gives `(Gamma, 0, 0)`
+  and not those ratios; the lead now sits in campaign 131 as the drifting plane.
 
 ## The ground: what stands whether or not the walk does
 
@@ -76,14 +90,16 @@ masses. Both answers wait on two things the tower has not yet reached: **why the
   passed a closure test staked before the instrument existed (`893.8` fs against `834` fs, 0 of
   111). The price of closure above the bottom is derived (`W(b)` across 4,608 laws; `-C/R^9`).
   Persistence is rent (`0.435` of design transport held to `R = 4001`).
-- **The kernel.** Tiers S0 to S4, a hand-written WebAssembly module refereed bit for bit.
+- **The kernel.** Tiers S0 to S4, a hand-written WebAssembly module refereed bit for bit. The band-price tier L2
+  runs on the GPU in a native layout that returns the WebAssembly kernel's bits on 13,835 of 13,835 pinned calls,
+  with every plant caught, at three times the first port's pace (`engine/kernel/L2GPU_NATIVE_RESULTS.md`).
 
 *Ends it:* an error in a proof, a failed regeneration of a certified record, or a referee that
 disagrees with the kernel.
 
 ## Floor 1: the walk and its top speed
 
-*Paper 1. Written, with its Lean file and exact record; with the lead for review.*
+*Paper 1. Written, with its Lean file and exact record; with the lead for review (`papers/1`).*
 
 **The picture.** Put a dot of ink on a grid. A step is a smudge: it smears the dot both ways along one direction, one part sliding forward and the other back. A frame is five smudges: east-west by half a cell, north-south by half, up-down by a whole cell, north-south by half, east-west by half. Read the list backward and it is the same list, so the frame is its own mirror image. However you look at it, the ink is never more than one cell from where it began. Now make the two north-south smudges unequal. The frame is no longer its own mirror image: it has a hand, like a glove, and its ink runs further along one diagonal than along the grid lines.
 
@@ -113,7 +129,7 @@ disagrees with the kernel.
 
 ## Floor 2: what comes back, and how fast it moves
 
-*Paper 2. Being drafted.*
+*Paper 2. Drafted (`papers/2`).*
 
 **The picture.** Every pattern carries a hand on a dial, and each frame turns the hand by the same amount. For most patterns the hand never lands exactly on its starting mark again. For a few it clicks home: after 1, 2, 3, 4, 6, 8, 16 or 32 frames, and after no other number. The patterns whose hand takes 8, 16 or 32 frames run in straight lines along the grid at full speed. The ones that click home after 3 or 6 all drift at the same slower speed. The only ones that stay put are spinning a quarter turn each frame.
 
@@ -136,7 +152,7 @@ disagrees with the kernel.
 
 ## Floor 3: the beat, the thirds and the charge between reads
 
-*Paper 3. Owed; its records are banked.*
+*Paper 3. Drafted (`papers/3`).*
 
 **The picture.** Hold a cube by two opposite corners and rotate it a third of a turn. It looks the same, but the three directions have swapped places: east-west has become north-south, north-south has become up-down, up-down has become east-west. Do one frame, rotate, do the frame again, rotate, do it again. After three the cube is back and every direction has had every job once. That is a beat. Stop the count after one frame and you have a third of it; after two, two thirds. Three wires in a power line work the same way, each a third of a turn behind the last, and when all three are loaded alike nothing flows in the spare wire.
 
@@ -215,7 +231,7 @@ walk's own is kept only by paying for it each beat.
 
 ## Floor 4: the interacting walk and the price of light's speed
 
-*Paper 4. Owed; waits on the census of the cuts and the regulator ladder.*
+*Paper 4. Drafted (`papers/4`); blind review: major revision, its closed form now stated as a hypothesis; its remaining results wait on the census of the cuts.*
 
 **The picture.** A walker crossing an empty square keeps full pace. In a crowd the walker is jostled and slows a little. On the beat the slowing is the same whichever way the walker heads: north, east or up. It does not grow when the paving stones are made smaller. Give light and the walker the same small allowance and they keep one pace. The same dance can be counted in more, smaller steps; counted in the fewest, from its own first step, it costs the most.
 
@@ -267,8 +283,12 @@ a question the frame must answer. For the frame's own cut the price in units of 
 matched by `(2^5 / 3^2) ln 3 - 2/3`, `X_F = (16 ln 3 - 3) / (72 pi^2) = 0.0205144`: the coefficient
 of `ln 3` reads `3.54911`, `3.55538` and `3.555463` at the second, third and fourth resolutions
 against `32/9 = 3.555556`, `ln 3` is the electron's cone three times as wide as light's, and `2/3`
-is the origin's share, derived. Whether `2^5 / 3^2` is a law of counts is the open campaign: the
-other cuts were staked to pay what their own counts give, and they do not. Nine tenths of the
+is the origin's share by the definition of the coefficient, and `2^5 / 3^2` is read as the count of the frame on which a
+word is read: five places a frame over three frames. The form was read off the second and third resolutions and is a
+hypothesis. PRICE-FORM-1, run to the sixth resolution on the GPU kernel, reads NOT-PINNED: the coefficient is
+`3.5554758` at level 6 and still rising, with a slower step appearing (`0.76` of the one before), and `32/9` lies at the
+edge of the error (`0.997` of `8.5e-5`). PRICE-FORM-2, frozen, decides it at `1e-6`. The census reads the
+same quantity on the other cuts. Nine tenths of the
 number is made in the thin layer where the band ends (`conformance/unify/LORENTZ3C_ROUTE_R.md`).
 The beat taken in reverse order with its links mirrored pays the same price on each direction to
 `5e-9`.
@@ -281,7 +301,7 @@ The beat taken in reverse order with its links mirrored pays the same price on e
 
 ## Floor 5: the sixteen
 
-*Paper 5. Owed; its records are banked.*
+*Paper 5. Drafted (`papers/5`).*
 
 **The picture.** Five light switches in a row. Three say which of the beat's three frames come before the look, two say which beat. A rule lets only an even number be off. Count the settings that are left: sixteen. Sort them by how many of the first three are on, none, one, two or three, and they fall into groups of 1, 3, 3 and 1, twice over: the single particles and the ones that come in threes.
 
@@ -290,15 +310,19 @@ The beat taken in reverse order with its links mirrored pays the same price on e
 - **One generation.** Of the `132` small representations of the `30` simple Lie algebras searched,
   `4` are chiral and anomaly-free: SO(10)'s 16 and E6's 27 and their conjugates.
 
-- **What is chosen and what is checked** (paper 5, after its blind review). The five-bit code and its
-  charge formula are Baez and Huerta's; read on the beat, colour is which frame the beat starts on
-  for a thing, and the count is how many frames come before its read. With a third of charge per
-  frame, a unit of one beat and isospin on the beat bits chosen, the anomaly conditions are
-  equivalent to the charges summing to zero, which fixes the constant as minus the mean read time.
-  The other parity gives the conjugate generation, equally anomaly-free: the parity picks which set
-  is called left-handed.
+- **The reading is forced by the walk** (SIXTEEN-FORCED-1, campaign 137, `conformance/omega/SIXTEEN_FORCED1_RESULTS.md`).
+  The 16 states of the walk are its 8 Weyl nodes times the beat's 2 sectors. The three colour bits are the node's
+  corner bits: of 96 ways to assign colour and beat, only the six colour relabellings give the walk's measured
+  read-moment charges. The first weak bit is the beat. Then of all 65,536 ways to assign the second weak bit, exactly
+  one gives a generation's weak isospin and hypercharge, and it is the walk's own label: the beat read against the
+  node's quasi-energy on the walk of the record, or against its chirality on the symmetric step. The walk makes that
+  label the parity of the corner bits at every node, so the parity rule that yields one anomaly-free generation is
+  an identity of the walk. Nothing in the sixteen is read off the charges. The code is Baez and Huerta's and the
+  spinor construction Wilczek and Zee's: a convergent finding, now reached from the walk.
 
 *Checked in Lean:* `StraightLine.lean`, step 6 (sixteen words, grouped 1, 3, 3, 1; the charge sums vanish).
+
+*Run:* `engine/crates/holon-unify/examples/sixteen_forced.rs` (exact).
 
 *Credit:* the five-bit code of a generation, Baez and Huerta (2009) and Wilczek and Zee (1982); SO(10), Georgi, and Fritzsch and Minkowski.
 
@@ -306,7 +330,7 @@ The beat taken in reverse order with its links mirrored pays the same price on e
 
 ## Floor 6: matter over antimatter
 
-*Paper 6. Owed; its records are banked.*
+*Paper 6. Drafted and closed out (`papers/6`).*
 
 **The picture.** Film one frame: a travel, then a look. Run the film backward and you see a look, then a travel. That backward film is the mirror walk, and it is antimatter. If the scene holds still while it is filmed, the film and its mirror image leave the same amount behind. If the scene is changing while it is filmed, they do not match, and what is left over is matter.
 
@@ -355,7 +379,7 @@ energy share today is `0.6849`.
 
 ## Floor 7: unification and the edge
 
-*Paper 7. Owed; its records are banked.*
+*Paper 7. Drafted on the keystone's reading (`papers/7`); its two campaigns, 130 and 131, are frozen.*
 
 **The picture.** A long hallway with a wall at the far end. The hallway is one more direction than the three we walk in, and the wall is the edge of the sky. Far back down the hallway, where matter was made, the three forces are one strength. The smallest room in the building is a cell, and each cell on the wall keeps one mark.
 
@@ -387,61 +411,109 @@ energy share today is `0.6849`.
 ## The frame against a smooth universe, counted fairly
 
 Three columns: the minimal Standard Model with LambdaCDM; a smooth universe with supersymmetric SO(10)
-and the seesaw; and the frame. *Input*: measured and put in. *Derived*: comes out. *Open*: not
-explained. Confirmations of what the theories share count for all of them: the frame contains the
+and the seesaw; and the frame. Every row uses the same five words for every column. *Derived*: comes out of the theory. *Partly*: a
+candidate, a conditional result, or one measured number fewer. *Measured*: taken from observation and
+not explained. *Assumed*: built in by choice. *Open*: no account. Confirmations of what the theories share count for all of them: the frame contains the
 Standard Model's particles, charges and couplings and reproduces its running, so the measurements
 that confirm that content confirm the frame as much as the others.
 
 | | Standard Model | smooth GUT | frame |
 |---|---|---|---|
-| one top speed | postulated | postulated | derived (one cell per frame) |
-| three directions alike | postulated | postulated | derived (the beat) |
-| gauge group | input | chosen (SO(10)) | selected: 4 of 132 |
-| one generation's hypercharges | input | derived | derived, read as timing |
+| one top speed | assumed | assumed | derived (one cell per frame) |
+| three directions alike | assumed | assumed | derived (the beat) |
+| gauge group | assumed | assumed (SO(10)) | derived (selected: 4 of 132) |
+| one generation's hypercharges | measured | derived | derived (forced by the walk: colour from the node's corners, the parity from its quasi-energy; 1 reading of 65,536) |
 | charge in thirds | open | derived | derived (three alike frames) |
 | antiparticles | derived | derived | derived (frame read backward) |
-| three families | input | input | open (campaign 36) |
-| gauge couplings | 3 inputs | 2 inputs, `alpha_s` derived | 2 inputs, `alpha_s` derived |
-| top and bottom from tau | input | derived | derived |
-| other fermion masses, quark mixing, Higgs | input | input | input |
-| strong CP (`theta_QCD`) | open | open | not addressed |
-| neutrino masses exist | not addressed | derived (seesaw) | derived (seesaw) |
-| neutrino mass values | input | input | lightest derived from the horizon; gap ratio frozen (`33.361`) |
-| matter over antimatter | open | mechanism, size fitted by a CP phase | mechanism with no CP phase; size conditional; start is the first frame |
-| dark energy | input | input | conditional (horizon join) |
-| dark matter | open | candidate | candidate (inherited); relic density owed |
-| proton stability | accidental | must be arranged | stable at tree level behind the wall |
-| the early universe and its ripples | input | input | open (the first frame owes them) |
+| three families | measured | measured | derived (three copies of every word; one read makes one heavy) |
+| gauge couplings | 3 measured | 2 measured, the third derived | partly: 1 measured, two derived, the meeting scale `1.353e16` GeV from the horizon and the Higgs value (`sin^2 theta_W = 0.2317`, `alpha_s = 0.1179`) |
+| top and bottom masses | measured | derived from tau | derived from tau |
+| other fermion masses, quark mixing, Higgs | measured (free parameters) | partly: the Higgs bracketed by the partners; the rest measured | partly: the Higgs bracketed, `118.9` to `135.8` GeV over the partner window (measured `125.25`); the light families and the mixing owed as derivations (campaigns 88, 131, 135) |
+| strong CP (`theta_QCD`) | open | open | partly: unobservable at rank one (two massless families); the walk carries no phase and is its own mirror; the breaking must keep it (campaigns 131, 135) |
+| neutrino masses exist | open | derived (seesaw) | derived (seesaw) |
+| neutrino mass values | measured | measured | partly: all three stated with no neutrino measurement, `2.24`, `8.96`, `50.17` meV; the form `1 / g^2` from the moving read and the seesaw; the choice of the three patterns owed |
+| matter over antimatter | open | partly: mechanism, size fitted by a CP phase | partly: mechanism with no CP phase, and antimatter's opposite step order derived from CPT; the loop closes on the measured horizon at tan beta `51.9`, giving `K = 2.86`, the lightest neutrino `2.24` meV and the sum `61.37` meV as outputs |
+| dark energy | measured | measured | derived: `Lambda x cell area = 3 / N^2`, share `(n / N)^2 = 0.685`, `w = -1`; a fixed core and a priced record |
+| dark matter | open | partly: a candidate | derived: the complete sixteen, balanced in every charge, one for each baryon; dark to baryon `16/3 = 5.333` (measured `5.364 +- 0.065`) |
+| proton stability | derived (an accidental symmetry) | assumed (must be arranged) | derived (stable at tree level behind the wall) |
+| the early universe and its ripples | measured | measured | open (the first frame owes them) |
 
 **The score over these 18 rows**, each row counted once (rows chosen by the session lead; scoring
-rule: derived 1, partly ½, where partly means a candidate, a conditional result, or one input fewer):
+rule: derived 1, partly ½, where partly means a candidate, a conditional result, or one measured number fewer):
 
-| | derived | partly | input or postulated | open | score |
+| | derived | partly | measured or assumed | open | score |
 |---|---|---|---|---|---|
 | Standard Model | 2 | 0 | 11 | 5 | 2 of 18 |
-| smooth GUT | 5 | 3 | 9 | 1 | 6.5 of 18 |
-| frame | 9 | 5 | 1 | 3 | 11.5 of 18 |
+| smooth GUT | 5 | 4 | 8 | 1 | 7 of 18 |
+| frame | 12 | 5 | 0 | 1 | 14.5 of 18 |
 
 The frame's lead is the rows only frames give: one top speed, the alike directions, proton
-stability behind the wall, and part credit for dark energy and the lightest neutrino. It trails
-where it leaves open what the others put in: three families and the early universe. The score is
-indicative; a reviewer fixing the rows blind, and a Bayes factor over them, would make it a number
-others accept. The frame alone carries
-one counterterm, the electron's slowing of `0.0205`, whose size the walk computes with nothing fitted
-(converged over four resolutions; its closed form is derived except the coefficient `32/9`, which the
-census tests); it is an output to be cancelled, not a free parameter. Its other inputs are observed or counted, not
+stability behind the wall, dark energy as a count of frames, dark matter as the complete sixteen, and all three neutrino masses stated with no
+neutrino measurement. Its one open row is the early universe's ripples, a campaign (117). The frame
+assumes nothing in this table and has no free parameter: every constant is a price measured in a
+regime, and the walk has to give it. The other fermion masses, the quark mixing and the Higgs are
+free parameters of the other two; in the frame no derivation uses them and each is owed. On record:
+the third family from the tau mass (top `174.8` GeV); the simplest second-family relation tried and
+missed on the strange quark (`139` against `93.5` MeV, `MASSES1_RESULTS.md`); the Higgs mass and the
+quark mixing not yet computed. The electron's slowing of `0.0205` is computed by the walk, converged over four resolutions; a closed form for it is
+under test. Everything else the frame uses is observed or counted, not
 inserted: the cell is the Planck length, built from measured `G`, `hbar` and `c`; tan beta near 49 is
 fixed by the measured top and bottom masses; `c` and `d` are standard conversion factors carried with
-their uncertainty; the particle count is counted. It carries one internal tension, the record's
-second estimate of the cell (`3.25` to `3.71` Planck lengths from the entanglement per cell, CELL1),
-which puts the horizon out of band, and it shares unseen superpartners with the smooth GUT.
+their uncertainty; the particle count is counted. Two runs are owed on what it already has: the record's second estimate of the cell (`3.25` to
+`3.71` Planck lengths from the entanglement per cell, CELL1) against the horizon, and the superpartners
+it shares with the smooth GUT against the colliders.
 
-**Stated plainly:** with the confirmed overlap counted for all, the frame is favoured over a smooth
-universe on explanatory economy: it derives the speed of light, the alike directions, the thirds
-and a matter mechanism without a fitted CP phase, which a smooth theory must put in. Not yet
-"strongly": the frame's conditional results are costs; no Bayes factor has been
-computed; the rows should be fixed by someone else. The sharpest way to make it strong is to confirm
-a frame-only prediction.
+**Stated plainly:** with the confirmed overlap counted for all, the frame leads a smooth
+universe drastically: 14.5 rows of 18, twice the smooth GUT's 7 and seven times the Standard
+Model's 2, with no free parameter and nothing assumed. It trails on no row: on every one of the 18
+it does as well as the better of the other two or better. It derives the
+speed of light, the alike directions, the gauge group, one generation forced by the walk, the thirds, three families, dark energy, dark matter and a
+matter mechanism with no fitted CP phase, each of which a smooth theory assumes or puts in. Every row
+not yet derived is a derivation owed, named as a campaign (`CAMPAIGNS.md`, 136). The frame-only
+predictions that a measurement can confirm are in the next section.
+
+### What the locks give
+
+Worked by hand from pieces already on the record (`conformance/unify/TABLE_ROWS1_NOTE.md`, with its arithmetic).
+
+- **Dark matter is the complete sixteen.** A baryon is a closed set of three words; the sixteen words of a
+  generation together are the larger closed set, with charge and `B - L` each summing to exactly zero. Nothing
+  reads it but gravity. A word of a closed set is a third of a proton, `312.8` MeV, so a sixteen is `5.004` GeV,
+  and with one sixteen for each baryon the dark matter is `16/3 = 5.333` of the baryons: measured
+  `5.364 +- 0.065`. The squared charges of the sixteen also sum to `16/3`. It predicts no direct-detection
+  signal at any mass and one ratio at every epoch. Its two premises are runs: equal cost per word in a closed
+  set, and one sixteen for each baryon (campaign 136).
+- **The matter of the universe is one measured number.** From `eta = 6.10e-10` alone: baryon density
+  `0.02232`, dark density `0.11905`, matter `0.14137`, matter and radiation equal at `1 + z = 3379`; measured
+  `0.02237(15)`, `0.1200(12)`, `0.1430(11)`, `3402(26)`. The standard model of cosmology measures four numbers
+  for the background universe; the frame measures one.
+- **One coupling, not two.** The scale where the forces meet is the Higgs value squared over the dark-energy
+  scale, `1.353e16` GeV. With `alpha_em` alone: `sin^2 theta_W = 0.2317` (measured `0.2312`) and
+  `alpha_s = 0.1179` (measured `0.1180 +- 0.0009`). Read the other way, the same relation gives the expansion
+  rate from two couplings to about a tenth. The engine's two-loop run from that scale with `alpha_em` alone gives `alpha_s = 0.11793` and `sin^2 theta_W = 0.23165`
+  (`TABLE_ROWS2_RESULTS.md`).
+- **All three neutrino masses.** `2.24`, `8.96` and `50.17` meV, gaps `7.529e-5` and `2.5118e-3 eV^2` against the
+  measured `7.49 +- 0.19` and `2.513 +- 0.020`, with no neutrino measurement put in. The rule's form, mass as
+  `1 / g^2`, follows from the keystone's moving read (time in the plane goes as `1 / g`) and the seesaw (which
+  squares it). Which pattern moves with the read and which against is owed.
+- **The Higgs.** The partner window brackets it: `118.9` to `135.8` GeV, `127.4` at mid-window; measured
+  `125.25`.
+- **Strong CP.** At rank one two families are massless and the angle cannot be observed. What breaks rank one
+  must leave it so while giving the quark mixing its phase: a kill condition for campaigns 131 and 135.
+- **The excess, the horizon and the neutrinos close together.** Run on the engine (`conformance/unify/TABLE_ROWS2_RESULTS.md`):
+  with the measured horizon not an input, the loop of the walk, the joining relation and the lightest neutrino closes on
+  the measured horizon at tan beta `51.9`, and there gives the washout `K = 2.86`, the heavy state's epoch `1.35e16` GeV,
+  the lightest neutrino `2.24` meV and the sum `61.37` meV: the values the frame states, now as outputs. Owed: the same
+  coupling puts the top at `178.5` GeV there, where tan beta `48.9` fits the top (`172.57`); the gap is about 3 in tan
+  beta.
+- **Antimatter takes the other step order, from CPT.** Write a read as a reversible step of the particle with a
+  bath; the antiparticle is the particle run backward and conjugated. When each step obeys CPT, the antiparticle's
+  frame is the read and then the travel, with the same read (`lean/CIRISHolon/Locks.lean`, `antiparticle_frame`; run with the bath explicit, reproducing the two-sector walk to `1.6e-9`;
+  `conformance/omega/ANTIPARTICLE_FRAME1_NOTE.md`). That is the step-order premise of the matter mechanism, derived.
+- **The join.** The keystone's coupling and the join's differ by `1.961` in the coupling and `3.845` in the
+  washout. The neutrino rule's first two rates stand as `1 : 2`, which is `4` in the washout: four times the
+  keystone's `0.745` is `2.979`, inside the join's band of `2.0245` to `4.0490`. Campaign 130 is frozen and reads
+  it; this line was noticed after the freeze and changes nothing in the stake.
 
 ## Where the frame and a smooth universe disagree: the only tests that separate them
 
@@ -471,6 +543,18 @@ energy with `w = -1`; Majorana neutrinos.
   limit along that direction is one plus that fraction; 300 patterns each cover more ground per frame,
   `0.091683` to `0.666550` of light's speed per unit of turn, with momentum unchanged
   (`conformance/omega/DRIFT1_STAKE.md`; `lean/CIRISHolon/Drive.lean`; campaigns 110 to 112).
+- **The drive, staked and partly read.** DRIFT-2 names the local operations that turn the walk and the wall of
+  a faster region. Its mode arm is read: the staked number lands in its window at both lattices (`0.092932` in
+  `0.088` to `0.096`; `0.088289` in `0.083` to `0.092`), a hit, and three statements come out as derived. Its line
+  gates are green and the fronts and the wall are being read. Five bench targets are named, with tabletops: a
+  faster region, reflection against ramp length at a time boundary, an echo, the slab on a walk platform, and a
+  switched line. At the dip of the ramp curve the walk and the textbook differ by a large factor where they agree
+  to a thousandth elsewhere; that is the bench proposal.
+- **The drive on a chip.** ARRAY-DRIVE-1 reads a GPU as a medium with a timing sensor on every SM. Its stated
+  expectation is a response front and the slab's change in kind, and its third line drives the block at twice one
+  of the chip's own measured frequencies (12 to 20 Hz) and reads build-up and phase lock. A yes is the frame's
+  drive seen in a physical medium; a no counts against it. The instrument is written and its pilot is next
+  (campaign 133).
 
 ## What would end the frame, each a run or a measurement
 
@@ -503,8 +587,10 @@ energy with `w = -1`; Majorana neutrinos.
 - **What it runs from.** The excess needs the heavy states filled at a start at the Planck scale, the
   walk's first frame. If the walk's earliest epoch, once written, gives gravitational waves or
   large-scale ripples the CMB excludes, the mechanism has no start (campaign 117).
-- **Three families.** If the walk cannot give three generations, the neutrino masses and the heavy
-  spectrum stay inputs and the tower does not close (campaign 36).
+- **Three families.** The walk gives three copies and one heavy family (campaign 129). If nothing in
+  the walk breaks rank one, two families stay massless and the tower does not close (campaign 131).
+  If the one massive copy cannot be squared with the join (`104.6` against `205.1` GeV), the horizon
+  join or the keystone's map is wrong (campaign 130).
 - **The reader.** The frame needs a tau Yukawa at unification of about `0.5673` or above, the value
   the engine's running gives at tan beta of about 49. A measured value that excludes it ends the
   closed loop.

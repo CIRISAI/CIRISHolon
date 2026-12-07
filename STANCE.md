@@ -245,9 +245,26 @@ an interpretation, not measured; **STAKED, UNREAD** is a prediction with its tes
 | 41 | two-portion dark energy, one shared variable (a note) | expansion–growth consistency relation | `omega/COSMOS_TWO_PORTION.md` |
 | 42 | conserved fields with a short record are a closed view (a note) | Mori–Zwanzig projection | `OBJECT.md` |
 | 43 | the commutator of two frames is an AND gate; NAND trees of depth `d` in `6 · 4^d − 5` frames (HIT) | Barrington 1989; Ablayev, Moore, Pollett (arXiv:quant-ph/0201139) | `omega/BARRINGTON1_RESULTS.md` |
+| 44 | the walk of the palindromic frame, its band `cos w = cos k1 cos k2 cos k3` and one cell per frame | Cedzich, Joye, Werner and Werner (arXiv:2408.02108, eqs. 5.15 to 5.17) | `omega/OFFSET1_RESULTS.md`; `lean/CIRISHolon/OffsetWalk.lean` |
+| 45 | the palindromic order `A B C B A` | Fillion-Gourdeau, MacLean and Laflamme (arXiv:1611.05484); Strang 1968 | `engine/crates/holon-closure/src/walk3.rs` |
+| 46 | the one-pass walk in three directions and its clock, the `d = 1/2` end of the offset family | Bialynicki-Birula (hep-th/9304070); Chandrashekar; Mlodinow and Brun (arXiv:1802.03910) | `omega/OFFSET1_RESULTS.md` |
+| 47 | a one-pass walk is uneven by direction at first order; the palindrome removes it | Mlodinow and Brun (arXiv:2506.20136) | `omega/OFFSET1_RESULTS.md` |
+| 48 | the order of the directions turned from frame to frame | Strang 1968; Ryu, Jones and Frank 1995; Asbóth and Obuse (arXiv:1303.1199) | `lean/CIRISHolon/Tower.lean`, `thirds` |
+| 49 | return times `1, 2, 3, 4, 6` | the crystallographic restriction; Niven 1956 | `lean/CIRISHolon/Tower.lean`, `eight_return_times` |
+| 50 | three orderings as three colours; charge as a count over three | Harari 1979; Shupe 1979; Furey (arXiv:1603.04078); Bilson-Thompson (hep-ph/0503213) | `omega/COLOUR1_RESULTS.md` |
+| 51 | one generation as a five-bit word; the charge formula in bits | Wilczek and Zee 1982; Mohapatra and Sakita 1980; Baez and Huerta (arXiv:0904.1556); Hamilton and McMaken (arXiv:2307.01243, eq. 5) | `omega/FRAME_SIXTEEN1_RESULTS.md` |
+| 52 | the frame read backward is the mirror walk | Stueckelberg 1941; Feynman 1949 | `lean/CIRISHolon/StraightLine.lean`, step 4 |
+| 53 | reflection at a boundary in time, none for a matched change | Morgenthaler 1958; Moussa et al. 2023; Segal et al. (arXiv:2605.15632) | `omega/DRIFT1_STAKE.md`, `DRIFT1_AMEND1.md` |
+| 54 | a fixed lattice with interactions slows the electron against light | Collins, Perez, Sudarsky, Urrutia and Vucetich (gr-qc/0403053) | `unify/LORENTZ1_RESULTS.md` |
+| 55 | the two read orders differ at first order and agree at constant strength | Lie; Trotter 1959; Strang 1968; Suzuki 1976 | `baryo/overshoot1/CONST_TAU_WALK.md` |
+| 56 | the excess keeps its start at strong washout | Engelhard, Grossman, Nardi and Nir (hep-ph/0612187); Bertuzzo, Di Bari and Marzola (arXiv:1007.1641) | `omega/FIRST_HEAT1_RESULTS.md`, `FIRST_HEAT2_RESULTS.md` |
+| 57 | `n/N = tanh(3t/2N)` | the flat matter plus Lambda solution; Carroll, Press and Turner 1992 | `omega/DERIVE_N_NOTE.md` |
+| 58 | the Friedmann relation from heat on the horizon | Cai and Kim (hep-th/0501055); Jacobson (gr-qc/9504004) | `OBJECT.md` |
+| 59 | the lightest neutrino from the dark-energy scale | Fardon, Nelson and Weiner (astro-ph/0309800); Addazi and Meluccio (arXiv:2604.26982) | `omega/FRAME_JOIN1_STAKE.md` |
 
-The count: 79 hits, 30 also convergent findings, 37 ledger rows, NEW zero; rows 37 to 42 stand
-outside the count, and row 43 is in it. The 79th hit is OFFSET-1 (`omega/OFFSET1_RESULTS.md`),
+The count: 79 hits, 30 also convergent findings, 53 ledger rows, NEW zero; rows 37 to 42 stand
+outside the count, and rows 43 to 59 are in it. Rows 44 to 59 are convergent findings of the frame, each
+with its citation and what was read of it in `PRIOR_ART.md`; the hit count is unchanged by them. The 79th hit is OFFSET-1 (`omega/OFFSET1_RESULTS.md`),
 whose one-pass end is credited in `PRIOR_ART.md`. The hits are listed with their stakes in the records under `conformance/`.
 
 ## Wagers

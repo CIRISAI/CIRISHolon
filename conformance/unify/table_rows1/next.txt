@@ -1,0 +1,7 @@
+from eta alone: Omega_b h^2 0.02232  Omega_c h^2 0.11905  Omega_m h^2 0.14137  1+z_eq 3379
+measured (Planck 2018): 0.02237(15), 0.1200(12), 0.1430(11), 3402(26); with BAO Omega_c h^2 0.11933(91)
+from measured Omega_b h^2 0.02242 (with BAO): Omega_c h^2 = 0.11957  pull 0.27
+M 1.353e+16  m1 2.240 meV  h 0.673  Omega_Lambda 0.687  Omega_m 0.312
+M 1.494e+16  m1 2.029 meV  h 0.592  Omega_Lambda 0.597  Omega_m 0.403
+13/19 0.6842  6/19 0.3158  18/361 0.0499  96/361 0.2659  ; measured Omega_Lambda 0.6847(73), Omega_m 0.3153(73), Omega_b 0.0493(6), Omega_c 0.2645(57)
+B share of B-L over the sixteen: sum B^2 / sum (B-L)^2 = 0.2500  (Standard Model 28/79 = 0.3544 , two doublets 8/23 = 0.3478)

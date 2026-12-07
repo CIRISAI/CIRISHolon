@@ -1,0 +1,12 @@
+  arm FP-coarse: Spec { m_dir: 9, ng_dir: 5, panel: 0.25, ng_in: 6, m_wedge: 15, ng_wedge: 6, drop_cell: false, shift_u: false }
+    60000 directions, 25920000 points, 786 s; PV_j -6.1368170089 -6.1368169530 -6.1368165756 (mean -6.1368168458); X_j +0.0205185046 +0.0205185044 +0.0205185029; volume 4.9596831818; quadrupole -5.17e-12 +4.40e-13 -2.66e-12; core -7.65e-7
+PF ARM FP-coarse 25920000 -6.13681700893828008e0 -6.13681695297372354e0 -6.13681657558733917e0
+  arm FP-refined: Spec { m_dir: 9, ng_dir: 5, panel: 0.125, ng_in: 8, m_wedge: 15, ng_wedge: 8, drop_cell: false, shift_u: false }
+    60000 directions, 60960000 points, 1961 s; PV_j -6.1369249016 -6.1369240452 -6.1369237415 (mean -6.1369242294); X_j +0.0205189396 +0.0205189362 +0.0205189349; volume 4.9596831818; quadrupole +1.98e-11 +2.53e-11 +1.79e-11; core -3.66e-7
+PF ARM FP-refined 60960000 -6.13692490155685455e0 -6.13692404519180634e0 -6.13692374147926678e0
+  D_FP (refined - coarse) per axis -1.079e-4 -1.071e-4 -1.072e-4; axis mean -1.073836e-4
+PF DFP -1.07383576194960043e-4
+
+real	45m46.865s
+user	335m32.062s
+sys	0m0.437s

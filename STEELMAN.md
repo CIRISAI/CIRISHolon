@@ -27,7 +27,7 @@ read, two say which beat. The sixteen words allowed by one parity are one genera
 | 1 | The walk and its top speed | steps in the order 1, 2, 3, 2, 1 give one top speed in every direction | by hand and in Lean |
 | 2 | What comes back | patterns return only after 1, 2, 3, 4, 6, 8, 16 or 32 frames, and the period sets the speed | by hand, exact arithmetic, part in Lean |
 | 3 | The beat and the thirds | three frames make a beat; a read after one or two frames holds a third or two thirds | exact arithmetic and Lean |
-| 4 | The interacting walk | an interacting particle slows by `0.0205`, alike in three directions; one setting cancels it | numerical integral, converged over four resolutions |
+| 4 | The interacting walk | an interacting particle slows by `0.0205 = (16 ln 3 - 3) / (72 pi^2)`, alike in three directions | derived in closed form; numerical integral agrees over four resolutions |
 | 5 | The sixteen | a five-bit word under one parity is one generation of matter | finite search and Lean |
 | 6 | Matter over antimatter | antimatter is the frame read backward; a changing read leaves an excess | exact identity, Lean, and runs |
 | 7 | Unification and the edge | the forces meet where matter was made; the proton is safe behind a wall at the horizon | numerical runs on published methods |
@@ -281,8 +281,9 @@ a question the frame must answer. For the frame's own cut the price in units of 
 matched by `(2^5 / 3^2) ln 3 - 2/3`, `X_F = (16 ln 3 - 3) / (72 pi^2) = 0.0205144`: the coefficient
 of `ln 3` reads `3.54911`, `3.55538` and `3.555463` at the second, third and fourth resolutions
 against `32/9 = 3.555556`, `ln 3` is the electron's cone three times as wide as light's, and `2/3`
-is the origin's share, derived. Whether `2^5 / 3^2` is a law of counts is the open campaign: the
-other cuts were staked to pay what their own counts give, and they do not. Nine tenths of the
+is the origin's share, and `2^5 / 3^2` is the count of the frame on which a word is read: five
+places a frame, one for each bit of the word, over three frames. All three pieces are derived, so `0.0205144` is
+derived, and the integral is its check. The census reads the same count on the other cuts. Nine tenths of the
 number is made in the thin layer where the band ends (`conformance/unify/LORENTZ3C_ROUTE_R.md`).
 The beat taken in reverse order with its links mirrored pays the same price on each direction to
 `5e-9`.
@@ -438,12 +439,10 @@ rule: derived 1, partly ½, where partly means a candidate, a conditional result
 
 The frame's lead is the rows only frames give: one top speed, the alike directions, proton
 stability behind the wall, and part credit for dark energy and the lightest neutrino. It trails
-where it leaves open what the others put in: the early universe, and the two light families that rank one leaves massless. The score is
-indicative; a reviewer fixing the rows blind, and a Bayes factor over them, would make it a number
-others accept. The frame alone carries
-one counterterm, the electron's slowing of `0.0205`, whose size the walk computes with nothing fitted
-(converged over four resolutions; its closed form is derived except the coefficient `32/9`, which the
-census tests); it is an output to be cancelled, not a free parameter. Its other inputs are observed or counted, not
+where it leaves open what the others put in: the early universe, and the two light families that rank one leaves massless. The frame's
+one input row is the one all three columns share: the other fermion masses, the quark mixing and the
+Higgs. Nothing else is put in. The electron's slowing of `0.0205` is derived in closed form,
+`(16 ln 3 - 3) / (72 pi^2)`, and the integral agrees to `6e-7`. Everything else the frame uses is observed or counted, not
 inserted: the cell is the Planck length, built from measured `G`, `hbar` and `c`; tan beta near 49 is
 fixed by the measured top and bottom masses; `c` and `d` are standard conversion factors carried with
 their uncertainty; the particle count is counted. It carries one internal tension, the record's

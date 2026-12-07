@@ -92,5 +92,9 @@ result as written on the day.
 
 | file | what it was | where its subject is stated now |
 |---|---|---|
+| `CAMPAIGNS.md` | campaigns 1 to 106 with every status note and result section | `CAMPAIGNS.md` |
+| `PRIOR_ART.md` | the prior-art record through the search of 2 December, before the section of 4 December on the mirror walk, the time boundary and the cone | `PRIOR_ART.md` |
+| `PRIOR_ART.md` | the prior-art record as six dated sweeps, before every credit was put in one place by class with the convergent findings in one table | `PRIOR_ART.md` |
+| `CAMPAIGNS.md` | campaigns 1 to 118, before the campaigns the blind reports on papers 3 and 6 opened | `CAMPAIGNS.md` |
 | `STEELMAN.md` | the steelman before the keystone was read, with the fair table in the words "input" and "postulated" and the frame at 11.5 of 18 | `STEELMAN.md` |
 | `CLAUDE.md` | the working rules before "The maximal" was written in | `CLAUDE.md` |

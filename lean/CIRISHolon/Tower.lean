@@ -54,8 +54,9 @@ def speedSquared (k₁ k₂ k₃ : ℝ) : ℝ :=
 /-- **Floor 1b. No wave is faster than one cell per frame, in any direction.** The
     frame turns a wave by an amount set by the three cosines multiplied together.
     From that, the wave's speed squared is never more than one.
-    Credit: this clock and its speed bound are Cedzich, Joye, Werner and Werner
-    (2024). -/
+    Credit: this walk, its clock and its speed bound are Cedzich, Joye, Werner
+    and Werner (2024, their eq. 5.15); so is the contrast with the one-pass
+    walk, which runs faster along a diagonal (their eqs. 5.12 to 5.14). -/
 theorem never_faster_than_one (k₁ k₂ k₃ : ℝ)
     (h : (cos k₁ * cos k₂ * cos k₃) ^ 2 ≠ 1) : speedSquared k₁ k₂ k₃ ≤ 1 :=
   OffsetWalk.speed_bound k₁ k₂ k₃ h
@@ -63,7 +64,8 @@ theorem never_faster_than_one (k₁ k₂ k₃ : ℝ)
 /-- **Floor 1c. Top speed is reached only straight along two still directions.**
     The speed is exactly one when, for two of the three directions, the cosine
     squared is one, that is, the wave does not turn at all (or turns by whole
-    half-turns) along those two. This equality set is new here (paper 1, Thm 1). -/
+    half-turns) along those two. Cedzich and coauthors give the points where all
+    three are still; this full equality set is new here (paper 1, Thm 1). -/
 theorem top_speed_exactly_when (k₁ k₂ k₃ : ℝ)
     (h : (cos k₁ * cos k₂ * cos k₃) ^ 2 ≠ 1) :
     speedSquared k₁ k₂ k₃ = 1 ↔
@@ -156,7 +158,7 @@ theorem beat_treats_directions_alike :
     Credit: changing the order of the directions from step to step is Strang
     (1968) and Ryu, Jones and Frank (1995); the frame is Fillion-Gourdeau,
     MacLean and Laflamme (2017); three orderings as three colours is Harari
-    (1979), with a braided form in Bilson-Thompson (2005). -/
+    (1979) and Shupe (1979), with a braided form in Bilson-Thompson (2005). -/
 theorem thirds (k : Axis → ℝ) (hk : Phi k ≠ 0) :
     orbitShare k 5 = 1 / 3 ∧ orbitShare k 10 = 2 / 3 :=
   ⟨orbitShare_five k hk, orbitShare_ten k hk⟩
@@ -211,7 +213,9 @@ That leaves exactly sixteen settings out of thirty-two. -/
     group as 1, 3, 3, 1. (Step 6.)
     How to read the marks (paper 5). The three marks are a start phase and a
     count: the frame the thing's beat starts on, and how many frames come before
-    the read (`stepCount`). Colour is the start phase; the word records it
+    the read (`stepCount`). Colour is the one frame after the read, anticolour
+    the one frame before it, and the start phase matches each (shifted by one
+    for the colour); the word records it
     exactly when the count is 1 or 2, which is why those come in threes. The
     fourth mark is the beat. The fifth is fixed by the rule and carries the weak
     isospin with the fourth. The record (`FRAME_SIXTEEN1_RESULTS.md`) counts
@@ -223,10 +227,12 @@ That leaves exactly sixteen settings out of thirty-two. -/
     paper 5's by hand. The zero is a choice, not a result: the charge is the
     read time plus a constant, and the constant, minus one, is a centring,
     minus the mean read time (paper 5, Prop. 5).
-    Credit: five signs for the spinor of SO(10), Wilczek and Zee; one generation
-    in it, Georgi, and Fritzsch and Minkowski; the five-bit code and the charge
-    formula, Baez and Huerta; charge as a count over three, Furey, Harari and
-    Shupe. -/
+    Credit: five signs for the spinor of SO(10), Wilczek and Zee, and Mohapatra
+    and Sakita; one generation in it, Georgi, and Fritzsch and Minkowski; the
+    five-bit code, Baez and Huerta; the charge formula in bits, Hamilton and
+    McMaken (it follows from Baez and Huerta's table); charge as a count over
+    three, Furey, Harari and Shupe, whose table is the half with the beat bit
+    on. -/
 theorem sixteen : Fintype.card {w : Word // Allowed w} = 16 := sixteen_words
 
 theorem sixteen_grouped_and_cancelling : Step6 := step6_sixteen
@@ -259,8 +265,9 @@ walk's first frame (campaign 117). -/
     alone (the hypotheses of Step 5), any excess of matter must come from a read
     that changes.
     Credit: antiparticles as particles run backward in time, Stueckelberg and
-    Feynman; the two orders, Lie and Trotter, and Strang; the conditions for an
-    excess, Sakharov; leptogenesis, Fukugita and Yanagida. Convergent finding:
+    Feynman; the two orders, Lie and Trotter, Strang and Suzuki; the conditions
+    for an excess, Sakharov; leptogenesis, Fukugita and Yanagida; an excess with
+    no CP phase in the decays, Cohen and Kaplan. Convergent finding:
     a start kept through a direction the washout does not touch is Engelhard,
     Grossman, Nardi and Nir, and Bertuzzo, Di Bari and Marzola. -/
 theorem backward_is_mirror : Step4 := step4_frame_read_backward

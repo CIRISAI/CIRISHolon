@@ -455,7 +455,12 @@ theorem step2_three_frames_one_beat : Step2 :=
   ⟨beat_length, frame_length, frame_turn, beat_turn, frame_not_turned, frame_axes_differ,
     beat_axes_alike⟩
 
-/-! ## Step 3. Charge comes in thirds, and thirds are never seen alone. -/
+/-! ## Step 3. Charge comes in thirds, and thirds are never seen alone.
+
+What is proved under this heading: the three modes of an orbit read together hold
+exact thirds, and the three modes of the record's orbit do not each hold a third.
+A single copy can hold a third: diagonal momenta do, and so do points of the held
+curve. -/
 
 /-- The turn of the charge carrier at one sub-step, for a wave of momentum `k`
     per half-cell: `1 - cos (size * k_axis)`
@@ -792,7 +797,9 @@ theorem step5_no_change_no_matter : Step5 := by
 
 /-- A word of five bits. The first three say which of the beat's three frames
     come before the read: a start phase and a count, the start phase recorded
-    exactly when the count is 1 or 2 (paper 5; colour is the start phase). The
+    exactly when the count is 1 or 2 (paper 5; colour is the one frame after the
+    read, anticolour the one frame before it, and the start phase matches each,
+    with a shift of one for the colour). The
     fourth is the beat bit. The fifth has no timing meaning: it is fixed by the
     parity and carries the weak isospin with the fourth. `true` is the sign
     plus. The record (`FRAME_SIXTEEN1_RESULTS.md`) counts `j = 3 - stepCount`,
@@ -816,7 +823,8 @@ def stepSum (w : Word) : ℤ := sg w.1 + sg w.2.1 + sg w.2.2.1
 
 /-- Six times the electric charge: `Q = w1 + (s1 + s2 + s3)/3` with signs of a
     half (`conformance/omega/FRAME_SIXTEEN1_RESULTS.md`, S2). In bits this is
-    `b + m/3 - 1`, the read time minus one beat: Baez and Huerta's charge with
+    `b + m/3 - 1`, the read time minus one beat: the charge of Baez and Huerta's code
+    (their Table 4; written as a formula by Hamilton and McMaken, eq. 5) with
     each colour bit complemented, the `-1` a centring (paper 5, Props. 2 and 5).
     The record's S1 writes it `b - j/3` with `j = 3 - stepCount`. -/
 def charge6 (w : Word) : ℤ := 3 * sg w.2.2.2.1 + stepSum w
@@ -1337,7 +1345,9 @@ theorem share_modeC_five : share modeC 5 = (5 + Real.sqrt 2) / 16 := by
     Real.cos_pi_div_two, Real.cos_pi_div_four, cos_three_quarter]
   linear_combination (-1 / 32 : ℝ) * sqrt_two_sq
 
-/-- **No single pattern holds a third at a word.** -/
+/-- **The three modes of the record's orbit do not each hold a third at a word.**
+    A single copy can: diagonal momenta, and points of the held curve. (The
+    theorem's name is older than this wording; renaming it is owed with a build.) -/
 theorem no_single_third :
     share modeA 5 ≠ 1 / 3 ∧ share modeB 5 ≠ 1 / 3 ∧ share modeC 5 ≠ 1 / 3 := by
   have h1 := one_lt_sqrt_two

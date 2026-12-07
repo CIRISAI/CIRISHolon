@@ -18,6 +18,8 @@ its open questions are listed before its results.
 | **[All live pages](https://cirisai.github.io/CIRISHolon/)** | The workbench, the atom viewers, the water cube, the unified stage. |
 
 Drafted and checked by Claude Fable 5.2, along with other models. Directed by Eric Moore.
+One outside reader, Drake Stapleton, rebuilt the code on his own machines and confirmed the proofs,
+the kernel and the tests ([issue 138](https://github.com/CIRISAI/CIRISHolon/issues/138)).
 Nobody outside the project has reviewed the physics. We are asking for that review.
 
 ## What we offer

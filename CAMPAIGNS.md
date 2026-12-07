@@ -263,6 +263,16 @@ The sources are opened in
   gauge couplings, the Higgs mass (campaign 88), strong CP, and the early universe's ripples (campaign 117).
   Deliverable: per row, the legacy record's chain from the sibling repository checked and completed, or the
   smallest run that completes it, staked first.
+  Worked by hand on 2026-12-07 (`conformance/unify/TABLE_ROWS1_NOTE.md`, branch `docs/steelman-keystone`): dark
+  matter as the complete sixteen, `16/3` of the baryons (`5.333` against `5.364 +- 0.065`); the matter of the universe
+  from `eta` alone; one measured coupling with the meeting scale from the horizon; the neutrino rule's form from the
+  moving read; the Higgs bracket; strong CP at rank one. The sibling repository holds readings, not amounts. Runs
+  owed, smallest first: (a) the cost of a closed set of three words against a closed set of sixteen on the walk;
+  (b) the engine's two-loop run from `M_U = 1.353e16` GeV and `alpha_em` alone; (c) the join at tan beta `52`, where
+  the record's three points put its closure; (d) the dose of a plane read on patterns at the rule's five speeds,
+  with the mirror reading of the fourth; (e) the lepton mixing from the copies against the rule's patterns.
+  Campaign 130 gains a lead noticed after its freeze: four times the keystone's washout, `2.979`, lies inside the
+  join's band.
 
 ### The speed of light
 

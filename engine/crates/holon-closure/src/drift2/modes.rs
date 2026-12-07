@@ -138,14 +138,28 @@ pub fn gp_of(kind: Kind, r: usize, k: f64) -> f64 {
     coeffs(kind, r).iter().enumerate().map(|(i, c)| c * (i + 1) as f64 * ((i + 1) as f64 * k).cos()).sum()
 }
 
-/// The closed forms of A5 for `g'`.
+/// The closed forms of A5 for `g'`. Rect is `1 - D_R(k + pi)` and fej is `1 - F_R(k + pi)`, with the Dirichlet kernel
+/// `D_R(x) = sin((R + 1/2) x)/sin(x/2)` and the Fejer kernel `F_R(x) = sin^2((R + 1) x/2)/((R + 1) sin^2(x/2))` (A5's proof).
+/// Both kernels are 2 pi-periodic and even, so `D_R(k + pi) = D_R(x)` with the reduced argument `x = k - PI` for `k > 0` and
+/// `x = k + PI` for `k <= 0`, `x` in `[-pi, pi]` (the same for `F_R`). This is the same function as the quotient forms
+/// `1 - (-1)^R cos((R + 1/2) k)/cos(k/2)` and `1 - sin^2((R + 1)(k + pi)/2)/((R + 1) cos^2(k/2))` used before; those are ratios of two
+/// small numbers near `k = +-pi` and lost digits there (G-GP red at 126 points, worst 4.047e-12). Near `k = +-pi` the subtraction
+/// `k -+ PI` is exact (Sterbenz), and the kernels are smooth and even at `x = 0`, so the error of `PI` against pi does not enter at
+/// first order. At `x = 0` the kernels take their limits `2R + 1` and `R + 1`.
 pub fn gp_closed(kind: Kind, r: usize, k: f64) -> f64 {
     let rf = r as f64;
+    let x = if k > 0.0 { k - PI } else { k + PI };
     match kind {
         Kind::N => 1.0,
         Kind::Flat => 1.0 - gamma_r(r) * (k / 2.0).sin().powi(2 * r as i32),
-        Kind::Rect => 1.0 - (if r % 2 == 0 { 1.0 } else { -1.0 }) * ((rf + 0.5) * k).cos() / (k / 2.0).cos(),
-        Kind::Fej => 1.0 - (((rf + 1.0) * (k + PI) / 2.0).sin().powi(2)) / ((rf + 1.0) * (k / 2.0).cos().powi(2)),
+        Kind::Rect => {
+            let d = if x == 0.0 { 2.0 * rf + 1.0 } else { ((rf + 0.5) * x).sin() / (x / 2.0).sin() };
+            1.0 - d
+        }
+        Kind::Fej => {
+            let f = if x == 0.0 { rf + 1.0 } else { ((rf + 1.0) * x / 2.0).sin().powi(2) / ((rf + 1.0) * (x / 2.0).sin().powi(2)) };
+            1.0 - f
+        }
     }
 }
 

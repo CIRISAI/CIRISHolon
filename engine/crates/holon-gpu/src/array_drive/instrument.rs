@@ -55,6 +55,8 @@ pub struct TrialPlan {
     pub pulse: Option<(u64, u64)>,
     pub work_iters: u32,
     pub burn_iters: u32,
+    /// ns a sensor sleeps after each sample (0 = none).
+    pub sensor_sleep_ns: u32,
     /// The host's drain order over `%smid` for this trial.
     pub drain_order: Vec<usize>,
     pub ring_cap: u32,
@@ -238,6 +240,7 @@ impl Instrument {
             .arg(&pulse_off)
             .arg(&plan.work_iters)
             .arg(&plan.burn_iters)
+            .arg(&plan.sensor_sleep_ns)
             .arg(&mut stamps)
             .arg(&mut inj)
             .arg(&mut placed)

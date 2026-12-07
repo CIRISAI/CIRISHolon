@@ -117,6 +117,48 @@ fn work_iters() -> u32 {
 const BURN_ITERS: u32 = 200;
 
 /// Roles for P0 and the support placement run: every SM senses, the source SMs carry the step.
+/// The sensors' sleep after each sample, in ns: 0 as frozen; set by ARRAY_DRIVE1_SLEEP_NS for the low-duty sensor.
+fn sensor_sleep_ns() -> u32 {
+    std::env::var("ARRAY_DRIVE1_SLEEP_NS").ok().and_then(|s| s.parse().ok()).unwrap_or(0)
+}
+
+/// The duty test: every SM senses, no pulse, at a ladder of sleeps; prints what the card does at each.
+fn duty() -> i32 {
+    let nv = Nvml::open(0).expect("nvml");
+    let ins = Instrument::new(0).expect("instrument");
+    let iters = work_iters();
+    let source: Vec<usize> = (0..4).collect();
+    let roles = roles_all_sense(ins.n_smid, &source);
+    let sensors: Vec<usize> = (4..ins.n_sm).collect();
+    println!("sleep ns | median ns | p99.9 ns | coverage | clock dev | pstate pre>after | SM MHz pre>after | watts | temp C");
+    for &sl in &[0u32, 12_000, 40_000, 90_000, 400_000] {
+        let plan = TrialPlan {
+            roles: roles.clone(),
+            occ: vec![0.0; ins.n_smid],
+            presettle_ns: 6_000_000_000,
+            capture_ns: 2_000_000_000,
+            drive_period_ns: 0,
+            pulse: None,
+            work_iters: iters,
+            burn_iters: BURN_ITERS,
+            sensor_sleep_ns: sl,
+            drain_order: (0..ins.n_smid).collect(),
+            ring_cap: RING_CAP,
+        };
+        let out = run_one(&ins, &nv, &plan, &sensors, &[]);
+        let r = &out.record;
+        let watts = r["energy_mj"].as_f64().map(|e| e / 1000.0 / 8.05);
+        println!(
+            "{sl} | {} | {} | {:.5} | {:.4} | {}>{} | {}>{} | {:.0} | {}",
+            r["duration_median_ns"], r["duration_p999_ns"], r["coverage"].as_f64().unwrap_or(0.0), r["clock_worst_dev"].as_f64().unwrap_or(0.0),
+            r["pstate_presettle_end"], r["pstate_after"], r["snapshot_presettle_end"]["sm_mhz"], r["snapshot_after"]["sm_mhz"],
+            watts.unwrap_or(0.0), r["snapshot_after"]["temp_c"]
+        );
+        std::thread::sleep(std::time::Duration::from_secs(3));
+    }
+    0
+}
+
 fn roles_all_sense(n: usize, source: &[usize]) -> Vec<i32> {
     (0..n).map(|s| if source.contains(&s) { ROLE_SOURCE } else { ROLE_SENSOR }).collect()
 }
@@ -192,6 +234,7 @@ fn support() -> i32 {
             pulse: None,
             work_iters: iters,
             burn_iters: BURN_ITERS,
+            sensor_sleep_ns: sensor_sleep_ns(),
             drain_order: (0..ins.n_smid).collect(),
             ring_cap: RING_CAP,
         };
@@ -340,6 +383,7 @@ fn p0_block(block: usize, attempt: usize) -> i32 {
             pulse: Some((PULSE_AT_NS + phase_off, PULSE_LEN_NS)),
             work_iters: iters,
             burn_iters: BURN_ITERS,
+            sensor_sleep_ns: sensor_sleep_ns(),
             drain_order: order,
             ring_cap: RING_CAP,
         };
@@ -593,6 +637,7 @@ fn null_block(block: usize, attempt: usize) -> i32 {
             pulse: None,
             work_iters: iters,
             burn_iters: BURN_ITERS,
+            sensor_sleep_ns: sensor_sleep_ns(),
             drain_order: order,
             ring_cap: RING_CAP,
         };
@@ -652,6 +697,7 @@ fn main() {
     let num = |i: usize| -> usize { args.get(i).and_then(|s| s.parse().ok()).expect("argument") };
     let code = match args.get(1).map(|s| s.as_str()) {
         Some("support") => support(),
+        Some("duty") => duty(),
         Some("p0-block") => p0_block(num(2), num(3)),
         Some("p0-commit") => p0_commit(),
         Some("null-block") => null_block(num(2), num(3)),

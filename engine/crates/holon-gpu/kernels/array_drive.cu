@@ -110,6 +110,7 @@ extern "C" __global__ void __launch_bounds__(1024, 1) array_run(
     unsigned long long pulse_off,
     unsigned int work_iters,
     unsigned int burn_iters,
+    unsigned int sensor_sleep,       // ns a sensor sleeps after each sample (0 = none; the low-duty sensor)
     unsigned long long* stamps,      // [n_sm * 2] the source's own first-on and last-off stamps
     unsigned int* inj_cycles,        // [n_sm] on-phase slices run (G-PLACE: injector cycles carry an %smid)
     unsigned int* placed,            // [n_sm] blockIdx + 1 of the block that claimed the SM
@@ -152,6 +153,7 @@ extern "C" __global__ void __launch_bounds__(1024, 1) array_run(
                 ++n;
                 widx[sm] = n;
             }
+            if (sensor_sleep) __nanosleep(sensor_sleep);
         }
         sink[sm] = x;
         return;
@@ -215,6 +217,7 @@ extern "C" __global__ void __launch_bounds__(1024, 1) array_run(
                     ++n;
                     widx[sm] = n;
                 }
+                if (sensor_sleep) __nanosleep(sensor_sleep);
             } else {
                 // Wait for the pulse without load; wake no later than its onset.
                 unsigned long long until = (t < pulse_on) ? (pulse_on - t) : 100000ull;

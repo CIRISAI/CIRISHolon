@@ -356,8 +356,14 @@ about any sample of material.
   own lines be read. The mode arm is read: P9 lands in its window at both lattices (`0.092932` in `0.088` to
   `0.096`; `0.088289` in `0.083` to `0.092`), a hit; X-NONE, Q-WHOLE and CUT-SAME come out as derived; SUP is not
   read (above its bounds by rounding-size amounts, no allowance staked). Amendment 3 is frozen (the gate repairs
-  forced by the stake's own text) and built in; the line gates' rerun, then the line and wall arms, are next. The
-  slab, echo and ramp arms wait on a second repair amendment and the long run of one gate.
+  forced by the stake's own text) and built in. The line arm is read on its green gate set
+  (`conformance/omega/DRIFT2_RESULTS_LINE.md`): an on-site operation's front is exactly one cell per frame and a
+  wider hop's is exactly its reach (as derived); a turned region carries a packet at one plus the turn; an abrupt
+  wall reflects the square of the turn (`1 %` at `0.05`) and a wall ramped over eight cells a thousandth of that
+  (R-FAST, as staked); the wall's reflection is not the time boundary's (W-OFF, a miss, factors 26 to 111);
+  retracing, the inside momentum line and the fixed-energy line are B0 on one slow pattern. The slab, echo and
+  ramp arms wait on a second repair amendment and the long run of one gate. The holds on the bench lines were
+  lifted on 2026-12-07; the bench file is a diagnostic until the ramp gates are green.
 - **133. The driven region on the bench (ARRAY-DRIVE-1).** `Drive.lean` drives the interior of a region, not only its
   edges, and the walk has no clock, so a demonstration need not be fast. ARRAY-DRIVE-1
   (`conformance/omega/ARRAY_DRIVE1_STAKE.md`) stakes what a driven array would show at long wavelengths with

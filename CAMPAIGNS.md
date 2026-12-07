@@ -80,6 +80,13 @@ The sources are opened in
   operations a second, so the bar needs 69 % of the card's peak. Deliverable: the GPU kernel certified (L2G4-GPU,
   L2G6 bits, L2G8, L2G9, L2G5-GPU, plants GP1 to GP7), then campaigns 113 and 128 run on it. Ends it: a bit gate
   red that the contract's own operations cannot make green.
+  State on 2026-12-07 (branch `kernel/l2-build`, `engine/kernel/L2GPU_NATIVE_RESULTS.md`): the first port is bit for
+  bit and memory-bound; the native layout, with a point's chains in registers, is bit for bit on 13,835 of 13,835
+  pinned calls, the regime, the mesh rule, saturation and the two level-2 rows, with 9 of 9 plants caught, at three
+  times the port's pace (P `599,497` points a second, d9 `256,499`). By the research lead's ruling the speed bars no
+  longer decide whether a campaign runs. Owed before campaigns 113 and 128 start: the other seven reference rows
+  on the native layout, the WebAssembly tier's timing gate and results file (its non-timing gates are green on
+  branch `kernel/l2-wasm-gates`), and the amendment that names the native layout as the lane.
 - **127. The driven and read walk on the kernel (S1X).** The mode lane's contract is on branch `kernel/spec-s1x`.
   Deliverable: step 1, the device bit proof on functions the kernel already holds; then the drive, the read at a
   place and the box lanes, each a contract first. DRIFT-2's amended arms and the owed counts of campaign 129 run
@@ -570,6 +577,30 @@ about any sample of material.
   Deliverable: each row above moved to "read in full" or "no open copy", with the date; the count of rows cleared
   stated in `PRIOR_ART.md`. With it, the reads campaign 114 owes (Dellar and coauthors; Lorin and Bandrauk; Suzuki)
   and Myerson's tables against paper 2's theorem.
+
+### Banked work, by branch (2026-12-07)
+
+Every worktree's uncommitted work is snapshotted under `refs/bank/2026-12-07/<branch>` by `tools/bank_worktrees.sh`;
+the branch itself is untouched. Read one with `git show refs/bank/2026-12-07/<branch> --stat`. Nothing is pushed.
+
+| campaign | branch | what the branch or its bank ref holds |
+|---|---|---|
+| 110 to 112, the drive | `omega/drift2-run` | DRIFT-2's instrument, amendments 1 to 3, rulings, the mode-arm read, the line gates green; the fronts and wall reads in the bank ref until read |
+| 110 to 112 | `omega/drift2-amend`, `omega/drift2-line`, `omega/drift2-slab` | the three arms' earlier run records |
+| 113, the census | `worlds/census-run` | the level-1 bands file |
+| 117, the first heat | `frame/first-heat2-instrument`, `frame/first-heat1-amend1` | FIRST-HEAT-3 frozen with its sources; rerun tables of FIRST-HEAT-1 |
+| 126, the kernel on the GPU | `kernel/l2-build`, `kernel/l2-wasm-gates` | the port, the native layout and their records; the WebAssembly tier's owed gates and lessons |
+| 127, the driven walk on the kernel | `kernel/spec-s1x` | the mode lane's frozen contract; a first start on its frozen crate |
+| 129 to 131, 135, the keystone | `unify/keystone1-read`, `frame/three-families1-instrument` | the reading, its ruling, RANK-JOIN-1 and BREAK-RANK-ONE-1 frozen |
+| 133, the drive on a chip | `omega/array-drive1-run` | the stake, amendment 1, and the instrument (written, not yet built or run) |
+| 136, the fair table's rows | `docs/steelman-keystone` | `STEELMAN.md`, `CLAUDE.md`, `conformance/unify/TABLE_ROWS1_NOTE.md`, `lean/CIRISHolon/Locks.lean`, `tools/bank_worktrees.sh` |
+| the seven papers | `papers/drafts-2026-12-07` | sources, PDFs, check scripts, the open drafts |
+| this list | `docs/credits-2026-12-07` | `CAMPAIGNS.md` as it stands |
+| frame orientation | `omega/frame-orient1-run` | the instrument, in the bank ref |
+| the nucleus | `nucleus/path` | stake drafts and reviews, in the bank ref |
+| kernel tiers | `kernel/draw-abi`, `kernel/d1`, `scaffold/s5`, `scaffold/q0` | work in progress, in the bank refs |
+| unification | `unify/cell`, `unify/masses`, `unify/weak`, `unify/mesons-mps`, `explore/3c` | work in progress, in the bank refs |
+| the pin of the Constitution's tag | `standard/pin-cc-rc23` | one line of `standard/HOLON-DECL.md` |
 
 ### Held
 

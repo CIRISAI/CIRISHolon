@@ -437,6 +437,27 @@ about any sample of material.
   file and records, and `lean/CIRISHolon/Tower.lean`, one short file that states the seven floors in plain terms.
   Records so far: paper 1 written; paper 2 in draft.
 
+- **125. Read the foundations.** Every convergent finding's source read in full where an open copy exists; the
+  "status of the read" column of `PRIOR_ART.md` brought up to date; any difference between what they proved and what
+  we credit them with corrected in every document that carries the credit; "no open copy" written where that is the
+  case. The rows to clear, as they stand on 2026-12-07 (38 rows; 4 need nothing more for now: C4 read in full, C29
+  and C30 verified by their sweeps, C28b waits on its stake):
+  - *Not read at all (6):* C5 (Strang; Ryu, Jones and Frank; Asbóth and Obuse; Hairer, Lubich and Wanner), C6
+    (Niven; Lehmer; Myerson; Newman; Conway and Jones; Kedlaya and coauthors; Cohn), C9 (Georgi and Glashow, twice;
+    Okubo; Gürsey, Ramond and Sikivie; Fritzsch and Minkowski; Georgi; Georgi, Quinn and Weinberg), C11
+    (Stueckelberg; Feynman), C16b (Cohen and Kaplan; Bertolami and coauthors; T. D. Lee), C22 (Karsten and Smit;
+    Nielsen and Ninomiya).
+  - *Abstracts only, or one source read and the rest not (6):* C2 (Strang), C7 (Harari; Shupe; Harari and Seiberg;
+    Żenczykowski; Furey and Bilson-Thompson beyond their abstracts), C8 (Wilczek and Zee; Mohapatra and Sakita; the
+    rest of Baez and Huerta and of Hamilton and McMaken), C10 (all eleven), C12 (Morgenthaler; Moussa and coauthors;
+    the *Science* text and the supplement of Segal and coauthors), C16 (all five).
+  - *Read in part, the named equations or sections only (16):* C1, C3, C14, C15 (and Trotter, Strang, Suzuki and Lie
+    not at all), C17, C18, C19, C20, C21, C23, C24, C25, C27, C28, C32, C33.
+  - *Read status not written down (6):* C13, C26, C31, C34, C35, C36.
+  Deliverable: each row above moved to "read in full" or "no open copy", with the date; the count of rows cleared
+  stated in `PRIOR_ART.md`. With it, the reads campaign 114 owes (Dellar and coauthors; Lorin and Bandrauk; Suzuki)
+  and Myerson's tables against paper 2's theorem.
+
 ### Held
 
 - **109. The residue against capability.** As sensing and analysis improve, what they should resolve is compared

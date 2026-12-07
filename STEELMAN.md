@@ -116,7 +116,7 @@ disagrees with the kernel.
 
 ## Floor 1: the walk and its top speed
 
-*Paper 1. Written, with its Lean file and exact record; with the lead for review.*
+*Paper 1. Written, blind-reviewed (third round 2026-12-07: major revision, on credit; no mathematical error found) and in revision.*
 
 **The picture.** Put a dot of ink on a grid. A step is a smudge: it smears the dot both ways along one direction, one part sliding forward and the other back. A frame is five smudges: east-west by half a cell, north-south by half, up-down by a whole cell, north-south by half, east-west by half. Read the list backward and it is the same list, so the frame is its own mirror image. However you look at it, the ink is never more than one cell from where it began. Now make the two north-south smudges unequal. The frame is no longer its own mirror image: it has a hand, like a glove, and its ink runs further along one diagonal than along the grid lines.
 
@@ -148,7 +148,7 @@ disagrees with the kernel.
 
 ## Floor 2: what comes back, and how fast it moves
 
-*Paper 2. Being drafted.*
+*Paper 2. Written, blind-reviewed (third round 2026-12-07: minor revision; no mathematical error found) and in revision.*
 
 **The picture.** Every pattern carries a hand on a dial, and each frame turns the hand by the same amount. For most patterns the hand never lands exactly on its starting mark again. For a few it clicks home: after 1, 2, 3, 4, 6, 8, 16 or 32 frames, and after no other number. The patterns whose hand takes 8, 16 or 32 frames run in straight lines along the grid at full speed. The ones that click home after 3 or 6 all drift at the same slower speed. The only ones that stay put are spinning a quarter turn each frame.
 
@@ -171,7 +171,7 @@ disagrees with the kernel.
 
 ## Floor 3: the beat, the thirds and the charge between reads
 
-*Paper 3. Owed; its records are banked.*
+*Paper 3. Written, blind-reviewed (third round 2026-12-07: minor revision; no mathematical error found) and in revision.*
 
 **The picture.** Hold a cube by two opposite corners and rotate it a third of a turn. It looks the same, but the three directions have swapped places: east-west has become north-south, north-south has become up-down, up-down has become east-west. Do one frame, rotate, do the frame again, rotate, do it again. After three the cube is back and every direction has had every job once. That is a beat. Stop the count after one frame and you have a third of it; after two, two thirds. Three wires in a power line work the same way, each a third of a turn behind the last, and when all three are loaded alike nothing flows in the spare wire.
 
@@ -252,7 +252,7 @@ walk's own is kept only by paying for it each beat.
 
 ## Floor 4: the interacting walk and the price of light's speed
 
-*Paper 4. Owed; waits on the census of the cuts and the regulator ladder.*
+*Paper 4. Owed; waits on the census's second resolution and the price stake.*
 
 **The picture.** A walker crossing an empty square keeps full pace. In a crowd the walker is jostled and slows a little. On the beat the slowing is the same whichever way the walker heads: north, east or up. It does not grow when the paving stones are made smaller. Give light and the walker the same small allowance and they keep one pace. The same dance can be counted in more, smaller steps; counted in the fewest, from its own first step, it costs the most.
 
@@ -318,7 +318,7 @@ The beat taken in reverse order with its links mirrored pays the same price on e
 
 ## Floor 5: the sixteen
 
-*Paper 5. Owed; its records are banked.*
+*Paper 5. Written, blind-reviewed (third round 2026-12-07: minor revision; no mathematical error found) and in revision.*
 
 **The picture.** Five light switches in a row. Three say which of the beat's three frames come before the look, two say which beat. A rule lets only an even number be off. Count the settings that are left: sixteen. Sort them by how many of the first three are on, none, one, two or three, and they fall into groups of 1, 3, 3 and 1, twice over: the single particles and the ones that come in threes.
 
@@ -345,7 +345,7 @@ The beat taken in reverse order with its links mirrored pays the same price on e
 
 ## Floor 6: matter over antimatter
 
-*Paper 6. Owed; its records are banked.*
+*Paper 6. Written, blind-reviewed (third round 2026-12-07: major revision, on its physical premises; no mathematical error found) and in revision.*
 
 **The picture.** Film one frame: a travel, then a look. Run the film backward and you see a look, then a travel. That backward film is the mirror walk, and it is antimatter. If the scene holds still while it is filmed, the film and its mirror image leave the same amount behind. If the scene is changing while it is filmed, they do not match, and what is left over is matter.
 
@@ -394,7 +394,7 @@ energy share today is `0.6849`.
 
 ## Floor 7: unification and the edge
 
-*Paper 7. Owed; its records are banked.*
+*Paper 7. Owed; its records are banked; waits on the keystone.*
 
 **The picture.** A long hallway with a wall at the far end. The hallway is one more direction than the three we walk in, and the wall is the edge of the sky. Far back down the hallway, where matter was made, the three forces are one strength. The smallest room in the building is a cell, and each cell on the wall keeps one mark.
 

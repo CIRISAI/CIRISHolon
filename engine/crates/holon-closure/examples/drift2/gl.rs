@@ -1468,8 +1468,29 @@ fn g_k_line(c: &Ctx) -> Out {
             worst = worst.max((s0[j] - s1[j]).abs());
         }
         read += 1;
+        // a random state on the whole ring as well: the seam is reached (the packet never touches cell 0)
+        let mut rng = Rng(31337 + r as u64);
+        let mut t = 0.0;
+        for y in 0..n {
+            ln.u[y] = (rng.next() - 0.5, rng.next() - 0.5);
+            ln.d[y] = (rng.next() - 0.5, rng.next() - 0.5);
+            t += ln.weight(y);
+        }
+        for y in 0..n {
+            ln.u[y] = cscale(ln.u[y], 1.0 / t.sqrt());
+            ln.d[y] = cscale(ln.d[y], 1.0 / t.sqrt());
+        }
+        let s0 = spectrum_full(&ln);
+        for _ in 0..64 {
+            ln.beat();
+        }
+        let s1 = spectrum_full(&ln);
+        for j in 0..n {
+            worst = worst.max((s0[j] - s1[j]).abs());
+        }
+        read += 1;
     }
-    mk("G-K-LINE", read, if worst <= 1e-11 { 0 } else { 1 }, format!("slab = whole row (G_4^flat, G_8^flat, lam 0.05), 64 beats, max change of |psi(k)|^2 {:.2e}", worst), "1e-11")
+    mk("G-K-LINE", read, if worst <= 1e-11 { 0 } else { 1 }, format!("slab = whole row (G_4^flat, G_8^flat, lam 0.05; a packet and a random state on the whole ring), 64 beats, max change of |psi(k)|^2 {:.2e}", worst), "1e-11")
 }
 
 // ------------------------------------------------------------------------------------------------------------------------------

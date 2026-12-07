@@ -490,6 +490,8 @@ pub fn level(k: usize) -> Lv {
         // PRICE-FORM-1 level 5 (stake, "Level 5, defined now"): the key `nth 42` maps to dyadic depth `m = 18`, `ng 6` in `dir_m_ng`;
         // inner panel 0.25 and `R_IN` as at levels 3 and 4. Levels 3, 4, 5 are one sequence in `m = 12, 15, 18`.
         5 => Lv { nth: 42, panel: 0.25, ng: 8, nw: 10, npr: 10, npx: 16, npphi: 32 },
+        // PRICE-FORM-1 level 6 (amendment 1 (b), unconditional by amendment 2): `nth 50` -> `m = 21`, `ng 6`
+        6 => Lv { nth: 50, panel: 0.25, ng: 8, nw: 10, npr: 10, npx: 16, npphi: 32 },
         _ => Lv { nth: 34, panel: 0.25, ng: 8, nw: 10, npr: 10, npx: 16, npphi: 32 },
     }
 }
@@ -537,6 +539,7 @@ pub fn dir_m_ng(nth: usize, catch18: bool) -> (usize, usize) {
         18 => (9, 5),
         26 => (12, 6),
         42 => (18, 6),
+        50 => (21, 6),
         _ => {
             if catch18 { (18, 6) } else { (15, 6) }
         }
@@ -2253,18 +2256,22 @@ pub fn make_ctx(name: &str, plant: Option<&str>, mirror: bool, pchange: Option<f
 //
 // `price <sub> [--plant M1..M6|P11]`. Every gate prints `GATE <tag> PASS|FAIL <detail>` and a machine line `PF ...` that `price read <dir>` parses.
 //   gold          G-OLD's half that is not a run: the point counts of levels 1 to 4 through the production path (level 2's X is `run 2`'s G-P)
+//   count6        level 6's counts (amendment 2: level 6 is unconditional)
 //   count5        G-COUNT5: level 5's directions, radial points per direction and points; the volume of F on level 5's points (G-F5's volume, geometry only)
 //   sub           G-SUB: 10,000 level-4 points from the shared panels found among level 5's points, same position and weight, same integrand
 //   gfp [counts]  G-FP: the decoupled path at level 2's settings against level 2's banked X_j (1e-9); the four arms' point counts
 //   gcal          G-CAL: the boundary peak 1/|l - (pi/3) e_0|^2 at m = 9, 12, 15, 18 (ng 6, inner panel 0.25), Aitken on 9, 12, 15 against 18
 //   fp            FP, the radial arm (level 2's directions; level 4's radial rules against refined ones): D_FP
 //   fpdir         FP-dir, the direction arm (m = 12; direction ng 6 against ng 8; level 4's inner rule, wedge depth 12 ng 6): D_dir
-//   read <dir>    every gate from the records in <dir>, then the branch (holon_unify::price_form1::read_main)
+//   read <dir>    every gate from the records in <dir>, G-MODE, then the branch (holon_unify::price_form1::read_main); no branch without level 6
 
 pub const PF_COUNTS_OLD: [usize; 4] = [1_580_544, 11_400_000, 60_450_624, 95_551_488];
 pub const PF_DIRS5: usize = 311_904;
 pub const PF_RADIAL5: usize = 450;
 pub const PF_POINTS5: usize = 140_356_800;
+pub const PF_DIRS6: usize = 418_176;
+pub const PF_RADIAL6: usize = 468;
+pub const PF_POINTS6: usize = 195_706_368;
 pub const PF_VOL_F: f64 = 4.95968318;
 
 fn pf_integrand(ctx: &Ctx) -> impl Fn([f64; 3], u8) -> [f64; 8] + Sync + '_ {
@@ -2328,6 +2335,16 @@ pub fn pf_count5(ctx: &Ctx) {
     println!("PF GATE G-COUNT5 {}", if ok { "PASS" } else { "FAIL" });
     let vok = (vol - PF_VOL_F).abs() <= 1e-8;
     println!("GATE G-F5-VOLUME-GEOMETRY {} volume of F on level 5's points {vol:.10} (want {PF_VOL_F} to 1e-8; the run's own volume is read from `run 5`)", if vok { "PASS" } else { "FAIL" });
+}
+
+/// Level 6's counts (amendment 1 (b)): `418,176` directions x `468` radial points = `195,706,368`.
+pub fn pf_count6(ctx: &Ctx) {
+    let s = spec_of(&level_pl(6, &ctx.pl), &ctx.pl);
+    let (np, nd, vol) = pf_geometry(ctx, &s);
+    let per = if nd > 0 && np % nd == 0 { np / nd } else { 0 };
+    let ok = nd == PF_DIRS6 && per == PF_RADIAL6 && np == PF_POINTS6;
+    println!("GATE G-COUNT6 {} level 6 {s:?}: {nd} directions (want {PF_DIRS6}), {per} radial points per direction (want {PF_RADIAL6}), {np} points (want {PF_POINTS6}); volume {vol:.10}", if ok { "PASS" } else { "FAIL" });
+    println!("PF GATE G-COUNT6 {}", if ok { "PASS" } else { "FAIL" });
 }
 
 pub fn pf_sub(ctx: &Ctx) {
@@ -2526,6 +2543,14 @@ pub fn pf_read(dir: &std::path::Path, pl: &Plants) {
     let gc = one("GCAL");
     put("G-CAL", gc.as_ref().map(|_| true), format!("ran: {:?}", gc));
     let gcal_geo = gc.as_ref().map_or(false, |v| v[4] == 1.0);
+    let r6 = run(6);
+    let c6ok = gate("G-COUNT6").and_then(|c| r6.as_ref().map(|v| c && v[0] as usize == PF_POINTS6));
+    put("G-COUNT6", c6ok, format!("count6 {:?}; run 6 points {:?}", gate("G-COUNT6"), r6.as_ref().map(|v| v[0] as usize)));
+    if r6.is_none() {
+        println!("level 6 is not in the records: amendment 2 holds the main test's branch until level 6 and G-MODE are in; nothing is read");
+        return;
+    }
+    let pv6 = r6.as_ref().map(|v| [v[1], v[2], v[3]]).unwrap();
     let (dfp, ddir) = (one("DFP").map(|v| v[0]), one("DDIR").map(|v| v[0]));
     if dfp.is_none() || ddir.is_none() || r5.is_none() {
         println!("records incomplete: D_FP {dfp:?}, D_dir {ddir:?}, level 5 {}; the branch is NOT READ", if r5.is_some() { "present" } else { "missing" });
@@ -2537,6 +2562,7 @@ pub fn pf_read(dir: &std::path::Path, pl: &Plants) {
         i3: pf::i3_banked(),
         i4: pf::i4_banked(),
         i5: pf::mean3(pv5),
+        i6: pf::mean3(pv6),
         d_fp: dfp.unwrap_or(f64::NAN),
         d_dir: ddir.unwrap_or(f64::NAN),
         s5: pf::spread3(pv5),
@@ -2545,14 +2571,14 @@ pub fn pf_read(dir: &std::path::Path, pl: &Plants) {
         gcal_geometric: gcal_geo,
     };
     let o = pf::read_main(&m);
-    println!("I3 {:.10}  I4 {:.10}  I5 {:.10}   (axis means of the PV integral; I3, I4 banked)", m.i3, m.i4, m.i5);
+    println!("I3 {:.10}  I4 {:.10}  I5 {:.10}  I6 {:.10}   (axis means of the PV integral; I3, I4 banked)", m.i3, m.i4, m.i5, m.i6);
     println!("d34 {:+.6e}  d45 {:+.6e}  q {:.6}", o.d34, o.d45, o.q);
     println!("I_inf {:.10}  A_inf {:.7}   (I* {:.10}, A* = 32/9 = {:.7})", o.i_inf, o.a_inf, pf::i_star(), 32.0 / 9.0);
     println!("E {:.4e} in I ({:.4e} in A) = extrapolation {:.4e} + |D_FP| {:.4e} + |D_dir| {:.4e} + s5 {:.4e} + |c5| {:.4e}", o.e, 0.57948 * o.e, o.terms[0], o.terms[1], o.terms[2], o.terms[3], o.terms[4]);
     println!("delta = |I_inf - I*| {:.4e}   delta4 = |I_inf - I4| {:.4e}   (delta/E {:.3}, delta4/E {:.3})", o.delta, o.delta4, o.delta / o.e, o.delta4 / o.e);
+    println!("GATE G-MODE {} q' = d56/d45 {:.6}; Aitken (4,5,6) {:.10} against Aitken (3,4,5) {:.10}: |difference| {:.4e} (bar E {:.4e})", if o.gmode_ok { "PASS" } else { "FAIL" }, o.q6, o.i_inf456, o.i_inf, o.mode_diff, o.e);
     println!("the second instrument ({}): {:?}", pf::SECOND_INSTRUMENT_LABEL, pf::SECOND_INSTRUMENT_QUOTED);
-    println!("BRANCH {}{}", o.branch.name(), match o.why { 1 => " (q outside (0, 1))", 2 => " (delta <= E and delta4 <= E)", 3 => " (G-CAL not geometric in m)", _ => "" });
-    println!("level 6 (amendment 1 (b)) owed: {}", if pf::level6_owed(&o) { "YES" } else { "no" });
+    println!("BRANCH {}{}", o.branch.name(), match o.why { 1 => " (q outside (0, 1))", 2 => " (delta <= E and delta4 <= E)", 3 => " (G-CAL not geometric in m)", 4 => " (G-MODE failed)", _ => "" });
 }
 
 pub fn main() {
@@ -2628,13 +2654,14 @@ pub fn main() {
         "price" => match nums.first().map(|s| s.as_str()).unwrap_or("") {
             "gold" => pf_gold(&ctx),
             "count5" => pf_count5(&ctx),
+            "count6" => pf_count6(&ctx),
             "sub" => pf_sub(&ctx),
             "gfp" => pf_gfp(&ctx, nums.iter().any(|w| w.as_str() == "counts")),
             "gcal" => pf_gcal(&ctx),
             "fp" => pf_fp(&ctx),
             "fpdir" => pf_fpdir(&ctx),
             "read" => pf_read(std::path::Path::new(nums.get(1).expect("price read <dir>").as_str()), &ctx.pl),
-            _ => eprintln!("price <gold|count5|sub|gfp [counts]|gcal|fp|fpdir|read <dir>> [--plant M1..M6|P11]"),
+            _ => eprintln!("price <gold|count5|count6|sub|gfp [counts]|gcal|fp|fpdir|read <dir>> [--plant M1..M6|P11]"),
         },
         _ => eprintln!("modes: rg1 pt test run <1|2|3|4|5> price <sub> gates <name> table <dir> ladder <mu> <level>   [name] [--plant <name>] [--only tags] [--pchange x]"),
     }
@@ -2709,7 +2736,7 @@ mod tests {
     #[test]
     fn price_form1_specs() {
         let d = Plants::default();
-        for (k, m, ng, panel, ndir) in [(1usize, 6usize, 4usize, 1.0, 18_816usize), (2, 9, 5, 0.5, 60_000), (3, 12, 6, 0.25, 146_016), (4, 15, 6, 0.25, 221_184), (5, 18, 6, 0.25, 311_904)] {
+        for (k, m, ng, panel, ndir) in [(1usize, 6usize, 4usize, 1.0, 18_816usize), (2, 9, 5, 0.5, 60_000), (3, 12, 6, 0.25, 146_016), (4, 15, 6, 0.25, 221_184), (5, 18, 6, 0.25, 311_904), (6, 21, 6, 0.25, 418_176)] {
             let s = spec_of(&level(k), &d);
             assert_eq!((s.m_dir, s.ng_dir, s.ng_in, s.m_wedge, s.ng_wedge, s.panel), (m, ng, ng, m, ng, panel), "level {k}");
             assert_eq!(dir_rule_mn(m, ng, false, false).dirs.len(), ndir, "level {k}");

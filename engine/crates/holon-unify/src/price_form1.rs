@@ -1,10 +1,11 @@
 //! PRICE-FORM-1, the main test (`conformance/unify/PRICE_FORM1_STAKE.md` with `PRICE_FORM1_AMEND1.md`): the branch code.
 //!
-//! Route R's band integral on the frame's own cut P at levels 3, 4 (banked) and 5 (the run) gives `I3, I4, I5` (axis means of the PV
-//! integral). Aitken's rule extrapolates, the error `E` adds the extrapolation term (amendment 1 (a): `2 max(|d45|, |d45| q/(1-q))`),
-//! `|D_FP|`, `|D_dir|`, level 5's axis spread `s5` and its dropped-core estimate `|c5|`, and exactly one branch fires, in the stake's
-//! order: NOT READ, NOT-PINNED, CONVERGES-TO-32/9, CONVERGES-ELSEWHERE. G-CAL's test-function triple is read by the same rule
-//! (`gcal`). Pure functions, no integrals; the integrals are in `examples/lorentz3c_formula.rs` (mode `price`).
+//! Route R's band integral on the frame's own cut P at levels 3, 4 (banked), 5 and 6 (the runs) gives `I3 .. I6` (axis means of the PV
+//! integral). Aitken's rule on (3, 4, 5) extrapolates; the error `E` adds Aitken's own correction `|d45| q/(1-q)` (the frozen term;
+//! amendment 2 withdrew amendment 1's 2(a)), `|D_FP|`, `|D_dir|`, level 5's axis spread `s5` and its dropped-core estimate `|c5|`.
+//! G-MODE (amendment 2): Aitken on (4, 5, 6) agrees with Aitken on (3, 4, 5) within `E`, and `q' = d56/d45` lies in `(0, 1)`.
+//! Exactly one branch fires, in the stake's order: NOT READ, NOT-PINNED, CONVERGES-TO-32/9, CONVERGES-ELSEWHERE. G-CAL's
+//! test-function sequence is read by the same rule (`gcal`). Pure functions, no integrals; the integrals are in `examples/lorentz3c_formula.rs` (mode `price`).
 
 use std::f64::consts::PI;
 
@@ -44,9 +45,16 @@ pub fn aitken(a: f64, b: f64, c: f64) -> (f64, f64, f64, f64) {
     let inf = if q > 0.0 && q < 1.0 { c + d2 * q / (1.0 - q) } else { f64::NAN };
     (d1, d2, q, inf)
 }
-/// Amendment 1 (a): the extrapolation term, `2 max(|d45|, |d45| q/(1-q))` (a heuristic bound). NaN outside `0 < q < 1`.
+/// The extrapolation term of `E`: Aitken's own correction `|d45| q/(1-q)` (the frozen stake's; amendment 2). NaN outside `0 < q < 1`.
 pub fn extrap_term(d45: f64, q: f64) -> f64 {
-    if q > 0.0 && q < 1.0 { 2.0 * d45.abs().max(d45.abs() * q / (1.0 - q)) } else { f64::NAN }
+    if q > 0.0 && q < 1.0 { (d45 * q / (1.0 - q)).abs() } else { f64::NAN }
+}
+/// G-MODE (amendment 2): `(q', Aitken (4, 5, 6), |Aitken(4,5,6) - Aitken(3,4,5)|, pass)`; pass is `0 < q' < 1` and the two limits within `e`.
+pub fn gmode(i3: f64, i4: f64, i5: f64, i6: f64, e: f64) -> (f64, f64, f64, bool) {
+    let (_, _, _, inf345) = aitken(i3, i4, i5);
+    let (_, _, q2, inf456) = aitken(i4, i5, i6);
+    let diff = (inf456 - inf345).abs();
+    (q2, inf456, diff, q2 > 0.0 && q2 < 1.0 && diff <= e)
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -73,6 +81,7 @@ pub struct MainIn {
     pub i3: f64,
     pub i4: f64,
     pub i5: f64,
+    pub i6: f64,
     pub d_fp: f64,
     pub d_dir: f64,
     /// level 5's axis spread of `I` (max minus min)
@@ -97,12 +106,17 @@ pub struct MainOut {
     pub terms: [f64; 5],
     pub delta: f64,
     pub delta4: f64,
+    /// G-MODE: `q' = d56/d45`, Aitken on (4, 5, 6), its distance from Aitken on (3, 4, 5), pass
+    pub q6: f64,
+    pub i_inf456: f64,
+    pub mode_diff: f64,
+    pub gmode_ok: bool,
     pub branch: Branch,
-    /// which NOT-PINNED clause fired (0 none, 1 q outside (0,1), 2 both within E, 3 G-CAL not geometric)
+    /// which NOT-PINNED clause fired (0 none, 1 q outside (0,1), 2 both within E, 3 G-CAL not geometric, 4 G-MODE failed)
     pub why: u8,
 }
 
-/// The stake's (ii) and (iii) with amendment 1 (a). Exactly one branch; the order is the stake's.
+/// The stake's (ii) and (iii) with amendment 2 (G-MODE before any branch). Exactly one branch; the order is the stake's.
 pub fn read_main(m: &MainIn) -> MainOut {
     let (d34, d45, q, i_inf) = aitken(m.i3, m.i4, m.i5);
     let terms = [extrap_term(d45, q), m.d_fp.abs(), m.d_dir.abs(), m.s5.abs(), m.c5.abs()];
@@ -110,10 +124,13 @@ pub fn read_main(m: &MainIn) -> MainOut {
     let delta = (i_inf - i_star()).abs();
     let delta4 = (i_inf - m.i4).abs();
     let geometric = q > 0.0 && q < 1.0;
+    let (q6, i_inf456, mode_diff, gmode_ok) = gmode(m.i3, m.i4, m.i5, m.i6, e);
     let (branch, why) = if !m.gates_green {
         (Branch::NotRead, 0)
     } else if !geometric {
         (Branch::NotPinned, 1)
+    } else if !gmode_ok {
+        (Branch::NotPinned, 4)
     } else if delta <= e && delta4 <= e {
         (Branch::NotPinned, 2)
     } else if !m.gcal_geometric {
@@ -123,17 +140,7 @@ pub fn read_main(m: &MainIn) -> MainOut {
     } else {
         (Branch::ConvergesElsewhere, 0)
     };
-    MainOut { d34, d45, q, i_inf, a_inf: a_of_i(i_inf), e, terms, delta, delta4, branch, why }
-}
-
-/// Amendment 1 (b): level 6 is owed when level 5 reads CONVERGES-TO-32/9, or CONVERGES-ELSEWHERE with `delta` or `delta4` within `2E`
-/// of an edge (the edge of each is `E`: `|delta - E| <= 2E` or `|delta4 - E| <= 2E`).
-pub fn level6_owed(o: &MainOut) -> bool {
-    match o.branch {
-        Branch::ConvergesTo329 => true,
-        Branch::ConvergesElsewhere => (o.delta - o.e).abs() <= 2.0 * o.e || (o.delta4 - o.e).abs() <= 2.0 * o.e,
-        _ => false,
-    }
+    MainOut { d34, d45, q, i_inf, a_inf: a_of_i(i_inf), e, terms, delta, delta4, q6, i_inf456, mode_diff, gmode_ok, branch, why }
 }
 
 /// G-CAL: Aitken on the test function at `m = 9, 12, 15` lands within its own correction of the `m = 18` value.
@@ -150,12 +157,21 @@ mod tests {
     use super::*;
 
     fn green(i3: f64, i4: f64, i5: f64, d_fp: f64) -> MainIn {
-        MainIn { i3, i4, i5, d_fp, d_dir: 0.0, s5: 0.0, c5: 0.0, gates_green: true, gcal_geometric: true }
+        // level 6 continues the sequence's own ratio (a one-mode sequence, so G-MODE holds)
+        let i6 = i5 + (i5 - i4) * (i5 - i4) / (i4 - i3);
+        MainIn { i3, i4, i5, i6, d_fp, d_dir: 0.0, s5: 0.0, c5: 0.0, gates_green: true, gcal_geometric: true }
     }
     /// a geometric triple with ratio `q` whose limit is `lim`, its level 4 on the banked `I4`
     fn geo(q: f64, lim: f64) -> (f64, f64, f64) {
         let c = (lim - i4_banked()) / q;
         (lim - c, lim - c * q, lim - c * q * q)
+    }
+    /// The review's two-mode sequence (`aitken2.py`): `I_n = I_inf + a q1^(n-4) + b q2^(n-4)`, `d34` the observed one, `I4` banked.
+    fn two_mode(q1: f64, q2: f64, b: f64) -> [f64; 4] {
+        let (i4, d34) = (i4_banked(), i4_banked() - i3_banked());
+        let a = (d34 - b * (1.0 - 1.0 / q2)) / (1.0 - 1.0 / q1);
+        let lim = i4 - a - b;
+        [3i32, 4, 5, 6].map(|n| lim + a * q1.powi(n - 4) + b * q2.powi(n - 4))
     }
 
     #[test]
@@ -194,7 +210,9 @@ mod tests {
     #[test]
     fn m9_q_above_one_not_pinned() {
         let (i3, i4) = (i3_banked(), i4_banked());
-        let o = read_main(&green(i3, i4, i4 + 1.1 * (i4 - i3), 0.0));
+        let mut m = green(i3, i4, i4 + 1.1 * (i4 - i3), 0.0);
+        m.i6 = m.i5 + 1.1 * (m.i5 - m.i4);
+        let o = read_main(&m);
         assert_eq!(o.branch, Branch::NotPinned);
         assert_eq!(o.why, 1);
     }
@@ -216,13 +234,25 @@ mod tests {
         m.gcal_geometric = false;
         assert_eq!(read_main(&m).branch, Branch::NotPinned);
     }
-    /// The extrapolation term never falls below twice the last step (amendment 1 (a)); E is the sum of its five terms.
+    /// M11 (amendment 2): the two-mode sequence, fast q1 = 1/8 plus slow q2 = 0.8, slow tail 4e-5 at level 4, must fail G-MODE and read NOT-PINNED.
+    #[test]
+    fn m11_two_mode_fails_gmode() {
+        let s = two_mode(0.125, 0.8, 4e-5);
+        assert!((s[1] - i4_banked()).abs() < 1e-15 && ((s[1] - s[0]) - (i4_banked() - i3_banked())).abs() < 1e-15);
+        let m = MainIn { i3: s[0], i4: s[1], i5: s[2], i6: s[3], d_fp: 0.0, d_dir: 0.0, s5: 0.0, c5: 0.0, gates_green: true, gcal_geometric: true };
+        let o = read_main(&m);
+        assert!(!o.gmode_ok, "G-MODE passed: q' {:.4}, |diff| {:.3e}, E {:.3e}", o.q6, o.mode_diff, o.e);
+        assert_eq!(o.branch, Branch::NotPinned);
+        assert_eq!(o.why, 4);
+    }
+    /// The extrapolation term is Aitken's own correction (amendment 2); E is the sum of its five terms.
     #[test]
     fn error_terms() {
-        assert!((extrap_term(-1e-5, 0.25) - 2e-5).abs() < 1e-18);
-        assert!((extrap_term(-1e-5, 0.75) - 6e-5).abs() < 1e-17);
+        assert!((extrap_term(-1e-5, 0.25) - 1e-5 / 3.0).abs() < 1e-18);
+        assert!((extrap_term(-1e-5, 0.75) - 3e-5).abs() < 1e-17);
         let (i3, i4) = (i3_banked(), i4_banked());
-        let m = MainIn { i3, i4, i5: i4 + (i4 - i3) / 4.0, d_fp: -1e-6, d_dir: 2e-6, s5: 3e-6, c5: -4e-6, gates_green: true, gcal_geometric: true };
+        let i5 = i4 + (i4 - i3) / 4.0;
+        let m = MainIn { i3, i4, i5, i6: i5 + (i5 - i4) / 4.0, d_fp: -1e-6, d_dir: 2e-6, s5: 3e-6, c5: -4e-6, gates_green: true, gcal_geometric: true };
         let o = read_main(&m);
         assert!((o.e - o.terms.iter().sum::<f64>()).abs() < 1e-18);
         assert!((o.terms[1] - 1e-6).abs() < 1e-18 && (o.terms[4] - 4e-6).abs() < 1e-18);

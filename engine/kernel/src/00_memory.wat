@@ -3,7 +3,7 @@
 ;; view_w 40 i32, state 44 i32, bank_t 48 i64, mark_count 56 i32, ledger_count 60 i32,
 ;; budget_marks 64 i32, budget_work 68 i32, exact_t 72 i32.
 
-(memory (export "memory") 497 497)
+(memory (export "memory") 499 499)
 
 (global $WIDTH   i32 (i32.const 601))
 (global $HALF    i32 (i32.const 300))
@@ -89,3 +89,9 @@
 ;; images 32 i32, mode 36 i32, t0 40, t1 48, tol 56, nslab 64, mind 68, maxd 72, refusals 76, boxes 80 i64,
 ;; capped 88 i64, OUT 0x100 (8 f64), WORK 0x200..0x2000, STACK 0x2000..0x10000 (128-byte records).
 (global $HEADL1 i32 (i32.const 0x1F00000))
+
+;; SPEC_L2 section 4: the L2 tier (the band price on the beat). The region is 0x20000 bytes from $HEADL2 (pages 497
+;; and 498). Header fields: kind 0, mask 4, offset 8, n 12, runs 16, wrapped 20, N 24, refusals 28, J 32 f64, R_IN 40 f64,
+;; scan_steps 48, m_dir 52, ng_dir 56, ng_in 60, panel 64 f64, m_w 72, ng_w 76, npan 80, ndir 84, nrad 88, fold 96 f64;
+;; OUT 0x100, PART 0x200, LIST 0x300, UW 0x1000, RIN 0x3000, ED/ED_W 0x7000, WORK 0x8000..0x20000.
+(global $HEADL2 i32 (i32.const 0x1F10000))

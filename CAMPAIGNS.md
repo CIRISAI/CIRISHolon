@@ -354,8 +354,11 @@ about any sample of material.
 - **133. The driven region on the bench (ARRAY-DRIVE-1).** `Drive.lean` drives the interior of a region, not only its
   edges, and the walk has no clock, so a demonstration need not be fast. ARRAY-DRIVE-1
   (`conformance/omega/ARRAY_DRIVE1_STAKE.md`) stakes what a driven array would show at long wavelengths with
-  overlapping waves, and its expected outcome on the bench is no wave. Deliverable: the pilot, on the kernel's
-  driven tier first (campaign 127); the bench only after the model run names what to look for and at what size.
+  overlapping waves. Amendment 1 (2026-12-07, on the research lead's direction, before any run): the stated
+  expectation is a response front on the chip and the slab's change in kind (faster across the driven block, a
+  reflection from it, and neither from the walls alone or a far drive); the drafter's expectation of no front is
+  kept beside it with its reasons. A YES is evidence for the frame's drive in a physical medium and a NO counts
+  against it. Deliverable: the chip run itself, pilot first; it does not wait on the kernel's driven tier.
 
 ### Cosmology and the horizon
 

@@ -12,6 +12,7 @@ pub const HIST_BUCKET_NS: u64 = 100;
 pub const HIST_BUCKETS: usize = 4001;
 
 #[derive(Clone)]
+#[derive(Debug)]
 pub struct GridAcc {
     pub n_sm: usize,
     pub n_bins: usize,

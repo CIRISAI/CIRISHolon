@@ -280,6 +280,10 @@ The sources are opened in
   with the mirror reading of the fourth; (e) the lepton mixing from the copies against the rule's patterns.
   Campaign 130 gains a lead noticed after its freeze: four times the keystone's washout, `2.979`, lies inside the
   join's band.
+  Done 2026-12-07 on the engine (`conformance/unify/TABLE_ROWS2_RESULTS.md`, branch `frame/join-tb52`): (c) the loop
+  closes on the measured horizon at tan beta `51.9`, with `K = 2.86`, lightest `2.24` meV, sum `61.37` meV as outputs, the
+  top then `178.5` GeV (owed: one tan beta for all three); (b) the two-loop run from `M_U = 1.353e16` GeV with `alpha_em`
+  alone gives `alpha_s = 0.11793`, `sin^2 theta_W = 0.23165`. Still owed: (a), (d), (e).
 
 - **137. The reading of the sixteen, forced by the walk.** FRAME-SIXTEEN-1 shows the walk's eight read moments at
   thirds of the unit (within `0.02 %`), and paper 5 proves that, read a chosen way, five bits under one parity are one

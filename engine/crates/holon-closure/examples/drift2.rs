@@ -271,6 +271,10 @@ fn main() {
     let ctx = Ctx { pats, th, sz: sz.clone(), lam };
     println!("DRIFT-2 {} threads {} ring {} cells grid {} frames {} lattice {} seeds {} evals {}{}", cmd, th, sz.ring, sz.grid, sz.frames, sz.lattice, sz.seeds, sz.evals, if sz.dev { "  OFF THE STAKED POINTS (development size)" } else { "" });
     match cmd {
+        "timefront" => {
+            // development only: the time of one candidate's front run at the given sizes (no read, no table)
+            gl::time_front(&ctx, pos.get(1).map(|s| s.as_str()).unwrap_or("N"));
+        }
         "gates" => {
             run_gates(&ctx, &set, only.as_deref());
         }

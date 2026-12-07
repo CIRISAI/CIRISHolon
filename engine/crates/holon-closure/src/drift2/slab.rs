@@ -469,6 +469,10 @@ pub struct WallRes {
     pub shell: f64,
     pub impulse: f64,
     pub comb_sum: f64,
+    /// the weight on the near side at the read of the free packet (no slab): the un-entered incident tail, subtracted from `r_near`
+    pub r_tail: f64,
+    /// the near-side weight as read, before the tail is subtracted
+    pub r_raw: f64,
 }
 
 fn n_of(l: usize) -> usize {
@@ -498,7 +502,7 @@ fn build_cfg(sp: &WallSpec) -> LineCfg {
 }
 
 /// Free packet reference: the centre of the whole weight at the two reads.
-fn free_centres(sp: &WallSpec, dir: i32, b1: usize, b1b: usize) -> (f64, f64) {
+fn free_centres(sp: &WallSpec, dir: i32, b1: usize, b1b: usize) -> (f64, f64, f64) {
     let n = n_of(sp.l);
     let cfg = LineCfg::new(n, sp.a, Ext::None, 0.0);
     let (b, c) = ((sp.a + 1) % 3, (sp.a + 2) % 3);
@@ -509,11 +513,14 @@ fn free_centres(sp: &WallSpec, dir: i32, b1: usize, b1b: usize) -> (f64, f64) {
     let sc = if dir > 0 { 2.0 * sp.start as f64 } else { 2.0 * (sp.slab.0 + sp.slab.1) as f64 - 2.0 * sp.start as f64 };
     let (u, d) = packet_line(n, sp.a, sp.k0, sp.k0[sp.a], 1.0, sp.sigma_k, sp.l, sc);
     set_state(&mut line, &u, &d);
-    let mut cs = (0.0, 0.0);
+    let mut cs = (0.0, 0.0, 0.0);
+    let (x0, x1) = (2 * sp.slab.0, 2 * sp.slab.1);
+    let (out_lo, out_hi) = if dir > 0 { (0usize, x0) } else { (x1, n) };
     for beat in 1..=b1b {
         line.beat();
         if beat == b1 {
             cs.0 = region_centre(&line, 0, n);
+            cs.2 = region_weight(&line, out_lo, out_hi);
         }
         if beat == b1b {
             cs.1 = region_centre(&line, 0, n);
@@ -551,6 +558,8 @@ pub fn wall_run(sp: &WallSpec) -> WallRes {
     let (u, d) = packet_line(n, sp.a, sp.k0, sp.k0[sp.a], 1.0, sp.sigma_k, sp.l, 2.0 * start_c);
     set_state(&mut line, &u, &d);
     let sigma_x = 1.0 / (2.0 * sp.sigma_k);
+    let fc = free_centres(sp, dir, t1, t1b);
+    let free_tail = fc.2;
     let mut res = WallRes { dir, t1, t1b, t2, v_out, v_in, ..Default::default() };
     // regions: `near side` outside (the side the packet comes from), inside, transmitted window, seam
     let (out_lo, out_hi) = if dir > 0 { (0usize, x0) } else { (x1, n) };
@@ -568,7 +577,10 @@ pub fn wall_run(sp: &WallSpec) -> WallRes {
         if beat == t1 {
             let wi = region_weight(&line, x0, x1);
             let wout = region_weight(&line, out_lo, out_hi);
-            res.r_near = if sp.arm == WallArm::Free { wout } else { wout };
+            // the stake (G-WR-WINDOW): the incident packet's un-entered tail is not counted as reflected; it is the free packet's near-side
+            // weight at the same read, subtracted here
+            res.r_raw = wout;
+            res.r_near = wout - free_tail;
             if plant(37) {
                 let (lo, hi) = if dir > 0 { (0usize, x0 + 160) } else { (x1 - 160, n) };
                 res.r_near = region_weight(&line, lo, hi);
@@ -612,8 +624,9 @@ pub fn wall_run(sp: &WallSpec) -> WallRes {
     }
     res.shell = shell;
     res.norm_dev = norm_dev;
-    res.book = res.r_near + res.inside + res.outside_other - 1.0;
-    let (f1, f2) = free_centres(sp, dir, t1, t1b);
+    res.book = res.r_raw + res.inside + res.outside_other - 1.0;
+    res.r_tail = free_tail;
+    let (f1, f2) = (fc.0, fc.1);
     res.speed_free = (f2 - f1).abs() / 2.0 / (3.0 * (t1b - t1) as f64);
     let k_out = sp.k0[sp.a];
     let kin = res.k_inside.first().map(|x| x.1).unwrap_or(f64::NAN);
@@ -753,4 +766,27 @@ pub fn fam_from(base: &WallFam, wall: usize, x: &[f64]) -> WallFam {
 
 pub fn wall_dim(w: usize) -> usize {
     3 + 6 * w
+}
+
+/// The state of the wall run's line after `beats` beats from the run's packet (G-WALL0): the bits of `(u, d)` per site.
+pub fn wall_state(sp: &WallSpec, beats: usize) -> Vec<u64> {
+    let n = n_of(sp.l);
+    let va = omega_grad(sp.k0).1[sp.a] / 3.0;
+    let dir: i32 = if va >= 0.0 { 1 } else { -1 };
+    let start_c = if dir > 0 { sp.start as f64 } else { (sp.slab.0 + sp.slab.1) as f64 - sp.start as f64 };
+    let (b, c) = ((sp.a + 1) % 3, (sp.a + 2) % 3);
+    let mut kh = [0.0f64; 3];
+    kh[b] = sp.k0[b] / 2.0;
+    kh[c] = sp.k0[c] / 2.0;
+    let mut line = Line::new(build_cfg(sp), kh);
+    let (u, d) = packet_line(n, sp.a, sp.k0, sp.k0[sp.a], 1.0, sp.sigma_k, sp.l, 2.0 * start_c);
+    set_state(&mut line, &u, &d);
+    for _ in 0..beats {
+        line.beat();
+    }
+    let mut v = Vec::with_capacity(4 * n);
+    for y in 0..n {
+        v.extend([line.u[y].0.to_bits(), line.u[y].1.to_bits(), line.d[y].0.to_bits(), line.d[y].1.to_bits()]);
+    }
+    v
 }

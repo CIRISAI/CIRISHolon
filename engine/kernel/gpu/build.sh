@@ -26,7 +26,7 @@ esac
 [ "${L2GPU_COUNT:-0}" = 1 ] && DEFS="$DEFS -DL2_COUNT"
 node "$HERE/translate.mjs" "$WASM" "$OUT" ${PLANT:+--plant $PLANT} --inline-max ${L2GPU_INLINE_MAX:-0} > "$OUT/translate.log"
 FLAGS="-O3 -arch=sm_89 -fmad=$FMAD -prec-div=true -prec-sqrt=true -ftz=false -Xcompiler -fno-fast-math,-ffp-contract=off"
-cp "$HERE/l2gpu.cu" "$HERE/l2rt.cuh" "$HERE/native.cuh" "$OUT/"; mkdir -p "$OUT/plants"; rm -f "$OUT"/plants/*; case "$PLANT" in GP3) cp "$HERE/plants/gp3.cuh" "$OUT/plants/";; GP4) cp "$HERE/plants/gp4.cuh" "$OUT/plants/";; esac
+cp "$HERE/l2gpu.cu" "$HERE/l2rt.cuh" "$HERE/native.cuh" "$OUT/"; rm -f "$OUT/l2count.cuh"; [ "${L2GPU_COUNT:-0}" = 1 ] && cp "$HERE/l2count.cuh" "$OUT/"; mkdir -p "$OUT/plants"; rm -f "$OUT"/plants/*; case "$PLANT" in GP3) cp "$HERE/plants/gp3.cuh" "$OUT/plants/";; GP4) cp "$HERE/plants/gp4.cuh" "$OUT/plants/";; esac
 mkdir -p "$OUT/build"; cp "$OUT/l2dev.cuh" "$OUT/l2const.cuh" "$OUT/build/"
 {
   echo "nvcc_flags=$FLAGS $DEFS"

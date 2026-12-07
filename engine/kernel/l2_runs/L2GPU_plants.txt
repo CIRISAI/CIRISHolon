@@ -114,3 +114,174 @@ GP6 L2G6: red (caught)
     L2G6 voldir PASS  912 calls, 912 bit-equal to the referee's pin, 912 to the WASM kernel, error flags 0
     L2G6 vol=tot3 PASS  912 of 912 directions: l2_vol_dir equals the GPU's tot_3
     GATE L2G6 (scripts) FAIL
+# GPU plants 2026-12-07T16:01:48Z, defs ''
+GP1 L2G4-GPU: red (caught)
+    L2G4-GPU (i)   FAIL  5 source files, 692 API names; named: l2gpu.cu:atomicAdd, build/l2dev.cuh:sincos; inline cvt.rni/cvt.rmi/sqrt.rn present
+    L2G4-GPU (ii)  FAIL  73 .func, 199 calls (native layout: 23 n_ routines of native.cuh counted as the kernel's own); not the kernel's own: __internal_trig_reduction_slowpathd, _INTERNAL_9e67e0ea_8_l2gpu_cu_L2_GL::gp1_sincos(Ctx&, double)
+    L2G4-GPU (iii) FAIL  fma 17, min/max.f64 0, f64 add/sub/mul/div/sqrt 2167 of which without .rn 0
+    L2G4-GPU (iv)  PASS  flags "-O3 -arch=sm_89 -fmad=false -prec-div=true -prec-sqrt=true -ftz=false -Xcompiler -fno-fast-math,-ffp-contract=off  -DPLANT_GP1 -DL2_NATIVE"
+    L2G4-GPU (v)   PASS  328 device words (GL 64, EXP4 264) against the fragments' 328: 0 differ
+    GATE L2G4-GPU FAIL
+GP1 L2G6: red (caught)
+    L2G6 trig   PASS  8205 calls, 8205 bit-equal to the referee's pin, 8205 to the WASM kernel, error flags 0
+    L2G6 sigma  FAIL  1408 calls, 850 bit-equal to the referee's pin, 850 to the WASM kernel, error flags 0
+      first difference: {"i":2,"op":"l2_sigma","a":["0x3ff004189374bc6a","0x0000000000000000","0x0000000000000000","0x0000000000000000","0xbfe8d729a7bb6dbd","0xbfd1e518fdc2a6cd","0x3fee32dc689c99fb"],"got":["0xbf837a760a800700","0x0000000000000000","0x0000000000000000","0xc01aa087a5a99326","0x3cd0000000000000","0xc004a3c9593d1721","0xbcb0000000000000","0x401d3016b3843bc8"],"pin":["0xbf837a760a800500","0x0000000000000000","0x3cb0000000000000","0xc01aa087a5a99327","0x0000000000000000","0xc004a3c9593d1722","0xbcb0000000000000","0x401d3016b3843bc8"],"wasm":["0xbf837a760a800500","0x0000000000000000","0x3cb0000000000000","
+    L2G6 point  FAIL  1562 calls, 1029 bit-equal to the referee's pin, 1029 to the WASM kernel, error flags 0
+      first difference: {"i":3,"op":"l2_point","a":["0xbfaf2d988d3103df","0xbf7551772e2ab347","0x3ff02653297b2039"],"got":["0xc0080f34be705a62","0xc00ad1314159ba26","0x401e31c6dd043c38","0x3ff0000000000000","0x3fce9c7bd8c771b5","0x3fcef20c2d25b7a2","0xbfdec74402f694ad","0x0000000000000000","0x3f622ca975bc78f6","0x3f528911c2f719c8"],"pin":["0xc0080f34be7051fd","0xc00ad1314159af54","0x401e31c6dd04430c","0x3ff0000000000000","0x3fce9c7bd8c771b5","0x3fcef20c2d25b7a2","0xbfdec74402f694ad","0x0000000000000000","0x3f622ca975bc78f6","0x3f528911c2f719c4"],"wasm":["0xc0080f34be7051fd","0xc00ad1314159af54","0x401e31c6dd04430c","
+    L2G6 fold   PASS  836 calls, 836 bit-equal to the referee's pin, 836 to the WASM kernel, error flags 0
+    L2G6 dir    FAIL  912 calls, 0 bit-equal to the referee's pin, 0 to the WASM kernel, error flags 0
+      first difference: {"i":0,"op":"l2_dir","a":[0],"got":["0x3f2a0b2d0e4b2520","0xbf2ad8cbe5b1def0","0xbf2aefefc29fb980","0x3ec7b3a818e3e404","0xbf0acd84527adf51","0x3efacd84527adf50","0x3efacd84527adf50","0x0000000000000000","0xbee097c38281b30e","0x3ed097b141324986","0x3ed097b14132171d","0x3b9c3b64785c6cce","0xbee097a78e15a96c","0x3ed097a78e15a96d","0x3ed097a78e15a96d","0x0000000000000000","0x3f306706a3921f4f","0xbf2e26f0cd668d76","0xbf2e382b93acc5ce","0x3e98828e9a11bda0","0xbe86d69e509c2fe0","0x3e76d69e509c2fde","0x3e76d69e509c2fde","0x0000000000000000","84"],"pin":["0x3f2a0b2d0e4b2f2b","0xbf2ad8cbe5b1df06","0xbf
+    L2G6 voldir FAIL  912 calls, 910 bit-equal to the referee's pin, 910 to the WASM kernel, error flags 0
+      first difference: {"i":102,"op":"l2_vol_dir","a":[75199],"got":["0x3e208ac64a71b7e2"],"pin":["0x3e208ac64a71b766"],"wasm":["0x3e208ac64a71b766"]}
+    L2G6 vol=tot3 FAIL  910 of 912 directions: l2_vol_dir equals the GPU's tot_3
+    GATE L2G6 (scripts) FAIL
+GP2 L2G4-GPU: red (caught)
+    L2G4-GPU (i)   FAIL  5 source files, 692 API names; named: l2gpu.cu:atomicAdd; inline cvt.rni/cvt.rmi/sqrt.rn present
+    L2G4-GPU (ii)  PASS  70 .func, 198 calls (native layout: 23 n_ routines of native.cuh counted as the kernel's own); not the kernel's own: none
+    L2G4-GPU (iii) FAIL  fma 289, min/max.f64 0, f64 add/sub/mul/div/sqrt 1586 of which without .rn 1554 (mul.f64 sub.f64 add.f64)
+    L2G4-GPU (iv)  FAIL  flags "-O3 -arch=sm_89 -fmad=true -prec-div=true -prec-sqrt=true -ftz=false -Xcompiler -fno-fast-math,-ffp-contract=off  -DL2_NATIVE"; missing -fmad=false
+    L2G4-GPU (v)   PASS  328 device words (GL 64, EXP4 264) against the fragments' 328: 0 differ
+    GATE L2G4-GPU FAIL
+GP2 L2G6: red (caught)
+    L2G6 trig   FAIL  8205 calls, 8176 bit-equal to the referee's pin, 8176 to the WASM kernel, error flags 0
+      first difference: {"i":309,"op":"l2_asin","a":["0x3fd6de5c96d0c9aa"],"got":["0x3fd762b207bce447"],"pin":["0x3fd762b207bce446"],"wasm":["0x3fd762b207bce446"]}
+    L2G6 sigma  FAIL  1408 calls, 0 bit-equal to the referee's pin, 0 to the WASM kernel, error flags 0
+      first difference: {"i":0,"op":"l2_sigma","a":["0x3feff7ced916872b","0x0000000000000000","0x0000000000000000","0x3f7ef8bb37ca3215","0x3fc5f3467f105666","0xbfbe37affdf67993","0x3fdf26ca7c1a291c"],"got":["0x3fbbc69efbc4e4c0","0x3cc0000000000000","0x0000000000000000","0x3ff92c70ca386e29","0x0000000000000000","0xbff12b4cbacd8976","0x0000000000000000","0x401105c3d70e78fc"],"pin":["0x3fbbc69efbc4e500","0x0000000000000000","0xbcb0000000000000","0x3ff92c70ca386e1f","0x3cb0000000000000","0xbff12b4cbacd8971","0x0000000000000000","0x401105c3d70e78f5"],"wasm":["0x3fbbc69efbc4e500","0x0000000000000000","0xbcb0000000000000","
+    L2G6 point  FAIL  1562 calls, 0 bit-equal to the referee's pin, 0 to the WASM kernel, error flags 0
+      first difference: {"i":0,"op":"l2_point","a":["0xbf747d136a23ce26","0x3fd6046c4f7f3176","0xbfd540bfdcd17fce"],"got":["0x4001cd44cd9f509d","0xbff75d0d15b3f418","0xbff308cbd87e868a","0x3ff0000000000000","0x40024958f583939c","0xbff43977318658c9","0xbff0593ab980ce6f","0x0000000000000000","0x3f947ae147ae147b","0x3f843f5acafd381c"],"pin":["0x4001cd44cd9f50b7","0xbff75d0d15b3f418","0xbff308cbd87e86c1","0x3ff0000000000000","0x40024958f583939c","0xbff43977318658c8","0xbff0593ab980ce6e","0x0000000000000000","0x3f947ae147ae147b","0x3f843f5acafd381c"],"wasm":["0x4001cd44cd9f50b7","0xbff75d0d15b3f418","0xbff308cbd87e86c1","
+    L2G6 fold   PASS  836 calls, 836 bit-equal to the referee's pin, 836 to the WASM kernel, error flags 0
+    L2G6 dir    FAIL  912 calls, 0 bit-equal to the referee's pin, 0 to the WASM kernel, error flags 0
+      first difference: {"i":0,"op":"l2_dir","a":[0],"got":["0x3f2a0b2d0e470fb4","0xbf2ad8cbe5b0c6f6","0xbf2aefefc29ea18b","0x3ec7b3a818e3e404","0xbf0acd84527adf51","0x3efacd84527adf50","0x3efacd84527adf50","0x0000000000000000","0xbee097c38281c5b1","0x3ed097b14133ce1a","0x3ed097b141339bad","0x3b9c3b64785c6cce","0xbee097a78e15a96d","0x3ed097a78e15a96e","0x3ed097a78e15a96e","0x0000000000000000","0x3f306706a39221b7","0xbf2e26f0cd668d47","0xbf2e382b93acc5a5","0x3e98828e9a11bda0","0xbe86d69e509c2fdf","0x3e76d69e509c2fde","0x3e76d69e509c2fde","0x0000000000000000","84"],"pin":["0x3f2a0b2d0e4b2f2b","0xbf2ad8cbe5b1df06","0xbf
+    L2G6 voldir FAIL  912 calls, 889 bit-equal to the referee's pin, 889 to the WASM kernel, error flags 0
+      first difference: {"i":40,"op":"l2_vol_dir","a":[99],"got":["0x3ecf658772ea3421"],"pin":["0x3ecf658772ea341c"],"wasm":["0x3ecf658772ea341c"]}
+    L2G6 vol=tot3 FAIL  889 of 912 directions: l2_vol_dir equals the GPU's tot_3
+GP3 L2G8: red (caught)
+    L2G8 P_L1: 1 of 13 configurations give the same 24 totals; the other worlds' partials at 38 directions: 0 of 304 equal to the WASM kernel's; error flags 0 -> FAIL
+      differs: a_bs64
+      differs: a_bs128
+      differs: a_bs256
+      differs: b_A_dirblock
+      differs: b_B_points128_chunk997
+      differs: b_C_whole
+      differs: d_shards1
+      differs: d_shards3
+      differs: d_shards7
+      differs: c_worlds1
+      differs: c_worlds2
+GP3 L2G6(scripts): red (caught)
+    L2G6 trig   PASS  8205 calls, 8205 bit-equal to the referee's pin, 8205 to the WASM kernel, error flags 0
+    L2G6 sigma  PASS  1408 calls, 1408 bit-equal to the referee's pin, 1408 to the WASM kernel, error flags 0
+    L2G6 point  PASS  1562 calls, 1562 bit-equal to the referee's pin, 1562 to the WASM kernel, error flags 0
+    L2G6 fold   PASS  836 calls, 836 bit-equal to the referee's pin, 836 to the WASM kernel, error flags 0
+    L2G6 dir    FAIL  912 calls, 0 bit-equal to the referee's pin, 0 to the WASM kernel, error flags 0
+      first difference: {"i":0,"op":"l2_dir","a":[0],"got":["0x3f2a0b2d0e4b2f2a","0xbf2ad8cbe5b1df06","0xbf2aefefc29fb9ab","0x3ec7b3a818e3e404","0xbf0acd84527adf58","0x3efacd84527adf57","0x3efacd84527adf57","0x0000000000000000","0xbee097c38281b30e","0x3ed097b141324985","0x3ed097b14132171e","0x3b9c3b64785c6ccf","0xbee097a78e15a96c","0x3ed097a78e15a96c","0x3ed097a78e15a96c","0x0000000000000000","0x3f306706a3922457","0xbf2e26f0cd668d8b","0xbf2e382b93acc5f8","0x3e98828e9a11bda2","0xbe86d69e509c2fdf","0x3e76d69e509c2fde","0x3e76d69e509c2fde","0x0000000000000000","84"],"pin":["0x3f2a0b2d0e4b2f2b","0xbf2ad8cbe5b1df06","0xbf
+    L2G6 voldir PASS  912 calls, 912 bit-equal to the referee's pin, 912 to the WASM kernel, error flags 0
+    L2G6 vol=tot3 FAIL  152 of 912 directions: l2_vol_dir equals the GPU's tot_3
+    GATE L2G6 (scripts) FAIL
+GP3 L2G6(integral P_L2): red (caught)
+GP4 L2G8: red (caught)
+    L2G8 P_L1: 1 of 13 configurations give the same 24 totals; the other worlds' partials at 38 directions: 304 of 304 equal to the WASM kernel's; error flags 0 -> FAIL
+      differs: a_bs64
+      differs: a_bs128
+      differs: a_bs256
+      differs: b_A_dirblock
+      differs: b_B_points128_chunk997
+      differs: b_C_whole
+      differs: d_shards1
+      differs: d_shards3
+      differs: d_shards7
+      differs: c_worlds1
+      differs: c_worlds2
+GP5 L2G4-GPU: red (caught)
+    L2G4-GPU (i)   FAIL  5 source files, 692 API names; named: l2gpu.cu:atomicAdd; inline cvt.rni/cvt.rmi/sqrt.rn present
+    L2G4-GPU (ii)  PASS  70 .func, 198 calls (native layout: 23 n_ routines of native.cuh counted as the kernel's own); not the kernel's own: none
+    L2G4-GPU (iii) PASS  fma 0, min/max.f64 0, f64 add/sub/mul/div/sqrt 2164 of which without .rn 0
+    L2G4-GPU (iv)  PASS  flags "-O3 -arch=sm_89 -fmad=false -prec-div=true -prec-sqrt=true -ftz=false -Xcompiler -fno-fast-math,-ffp-contract=off  -DL2_NATIVE"
+    L2G4-GPU (v)   FAIL  328 device words (GL 64, EXP4 264) against the fragments' 328: 1 differ (first at word 17)
+    GATE L2G4-GPU FAIL
+GP6 L2G6: red (caught)
+    L2G6 trig   PASS  8205 calls, 8205 bit-equal to the referee's pin, 8205 to the WASM kernel, error flags 0
+    L2G6 sigma  PASS  1408 calls, 1408 bit-equal to the referee's pin, 1408 to the WASM kernel, error flags 0
+    L2G6 point  FAIL  1562 calls, 0 bit-equal to the referee's pin, 0 to the WASM kernel, error flags 0
+      first difference: {"i":0,"op":"l2_point","a":["0xbf747d136a23ce26","0x3fd6046c4f7f3176","0xbfd540bfdcd17fce"],"got":["0xc00d946f85cd5452","0x400375399a333c9c","0x3fffb5bddbde66b8","0x3ff0000000000000","0x40024958f583939c","0xbff43977318658c8","0xbff0593ab980ce6e","0x0000000000000000","0x3f947ae147ae147b","0x3f843f5acafd381c"],"pin":["0x4001cd44cd9f50b7","0xbff75d0d15b3f418","0xbff308cbd87e86c1","0x3ff0000000000000","0x40024958f583939c","0xbff43977318658c8","0xbff0593ab980ce6e","0x0000000000000000","0x3f947ae147ae147b","0x3f843f5acafd381c"],"wasm":["0x4001cd44cd9f50b7","0xbff75d0d15b3f418","0xbff308cbd87e86c1","
+    L2G6 fold   PASS  836 calls, 836 bit-equal to the referee's pin, 836 to the WASM kernel, error flags 0
+    L2G6 dir    FAIL  912 calls, 0 bit-equal to the referee's pin, 0 to the WASM kernel, error flags 0
+      first difference: {"i":0,"op":"l2_dir","a":[0],"got":["0xbf35b27d6d16df4f","0x3f365fbcc65791e4","0x3f367304c76bcd2c","0x3ec7b3a818e3e404","0xbf0acd84527adf51","0x3efacd84527adf50","0x3efacd84527adf50","0x0000000000000000","0x3eeba84cd05330f3","0xbedb9965ae7ea61b","0xbedb9965ae7e522c","0x3b9c3b64785c6cce","0xbee097a78e15a96c","0x3ed097a78e15a96d","0x3ed097a78e15a96d","0x0000000000000000","0xbf3b54faf250d1ca","0x3f391f69140fac79","0x3f392dc4b770af26","0x3e98828e9a11bda0","0xbe86d69e509c2fe0","0x3e76d69e509c2fde","0x3e76d69e509c2fde","0x0000000000000000","84"],"pin":["0x3f2a0b2d0e4b2f2b","0xbf2ad8cbe5b1df06","0xbf
+    L2G6 voldir PASS  912 calls, 912 bit-equal to the referee's pin, 912 to the WASM kernel, error flags 0
+    L2G6 vol=tot3 PASS  912 of 912 directions: l2_vol_dir equals the GPU's tot_3
+    GATE L2G6 (scripts) FAIL
+GP7 error flag (run void): red (caught)
+    error flags 1, void true
+LP14 L2G6: GREEN (MISSED)
+    L2G6 trig   PASS  8205 calls, 8205 bit-equal to the referee's pin, 8205 to the WASM kernel, error flags 0
+    L2G6 sigma  PASS  1408 calls, 1408 bit-equal to the referee's pin, 1408 to the WASM kernel, error flags 0
+    L2G6 point  PASS  1562 calls, 1562 bit-equal to the referee's pin, 1562 to the WASM kernel, error flags 0
+    L2G6 fold   PASS  836 calls, 836 bit-equal to the referee's pin, 836 to the WASM kernel, error flags 0
+    L2G6 dir    PASS  912 calls, 912 bit-equal to the referee's pin, 912 to the WASM kernel, error flags 0
+    L2G6 voldir PASS  912 calls, 912 bit-equal to the referee's pin, 912 to the WASM kernel, error flags 0
+    L2G6 vol=tot3 PASS  912 of 912 directions: l2_vol_dir equals the GPU's tot_3
+    GATE L2G6 (scripts) PASS
+LP15zero L2G7(ii) volume: red (caught)
+    d* 19595 sample s 5; volume {"ok":false,"differ":1,"first":19595,"checked":60000}; coverage true; void true
+LP15drop L2G7(i) coverage: red (caught)
+    coverage {"ok":false,"absent":1,"duplicated":0,"dirs":59999,"points":11399810}; void true
+# GPU plants 2026-12-07T16:14:48Z, defs ''
+GP1 L2G4-GPU: red (caught)
+    L2G4-GPU (i)   FAIL  5 source files, 692 API names; named: build/l2dev.cuh:sincos; inline cvt.rni/cvt.rmi/sqrt.rn present
+    L2G4-GPU (ii)  FAIL  73 .func, 199 calls (native layout: 23 n_ routines of native.cuh counted as the kernel's own); not the kernel's own: __internal_trig_reduction_slowpathd, _INTERNAL_9e67e0ea_8_l2gpu_cu_L2_GL::gp1_sincos(Ctx&, double)
+    L2G4-GPU (iii) FAIL  fma 17, min/max.f64 0, f64 add/sub/mul/div/sqrt 2167 of which without .rn 0
+    L2G4-GPU (iv)  PASS  flags "-O3 -arch=sm_89 -fmad=false -prec-div=true -prec-sqrt=true -ftz=false -Xcompiler -fno-fast-math,-ffp-contract=off  -DPLANT_GP1 -DL2_NATIVE"
+    L2G4-GPU (v)   PASS  328 device words (GL 64, EXP4 264) against the fragments' 328: 0 differ
+    GATE L2G4-GPU FAIL
+GP1 L2G6: red (caught)
+    L2G6 trig   PASS  8205 calls, 8205 bit-equal to the referee's pin, 8205 to the WASM kernel, error flags 0
+    L2G6 sigma  FAIL  1408 calls, 850 bit-equal to the referee's pin, 850 to the WASM kernel, error flags 0
+      first difference: {"i":2,"op":"l2_sigma","a":["0x3ff004189374bc6a","0x0000000000000000","0x0000000000000000","0x0000000000000000","0xbfe8d729a7bb6dbd","0xbfd1e518fdc2a6cd","0x3fee32dc689c99fb"],"got":["0xbf837a760a800700","0x0000000000000000","0x0000000000000000","0xc01aa087a5a99326","0x3cd0000000000000","0xc004a3c9593d1721","0xbcb0000000000000","0x401d3016b3843bc8"],"pin":["0xbf837a760a800500","0x0000000000000000","0x3cb0000000000000","0xc01aa087a5a99327","0x0000000000000000","0xc004a3c9593d1722","0xbcb0000000000000","0x401d3016b3843bc8"],"wasm":["0xbf837a760a800500","0x0000000000000000","0x3cb0000000000000","
+    L2G6 point  FAIL  1562 calls, 1029 bit-equal to the referee's pin, 1029 to the WASM kernel, error flags 0
+      first difference: {"i":3,"op":"l2_point","a":["0xbfaf2d988d3103df","0xbf7551772e2ab347","0x3ff02653297b2039"],"got":["0xc0080f34be705a62","0xc00ad1314159ba26","0x401e31c6dd043c38","0x3ff0000000000000","0x3fce9c7bd8c771b5","0x3fcef20c2d25b7a2","0xbfdec74402f694ad","0x0000000000000000","0x3f622ca975bc78f6","0x3f528911c2f719c8"],"pin":["0xc0080f34be7051fd","0xc00ad1314159af54","0x401e31c6dd04430c","0x3ff0000000000000","0x3fce9c7bd8c771b5","0x3fcef20c2d25b7a2","0xbfdec74402f694ad","0x0000000000000000","0x3f622ca975bc78f6","0x3f528911c2f719c4"],"wasm":["0xc0080f34be7051fd","0xc00ad1314159af54","0x401e31c6dd04430c","
+    L2G6 fold   PASS  836 calls, 836 bit-equal to the referee's pin, 836 to the WASM kernel, error flags 0
+    L2G6 dir    FAIL  912 calls, 0 bit-equal to the referee's pin, 0 to the WASM kernel, error flags 0
+      first difference: {"i":0,"op":"l2_dir","a":[0],"got":["0x3f2a0b2d0e4b2520","0xbf2ad8cbe5b1def0","0xbf2aefefc29fb980","0x3ec7b3a818e3e404","0xbf0acd84527adf51","0x3efacd84527adf50","0x3efacd84527adf50","0x0000000000000000","0xbee097c38281b30e","0x3ed097b141324986","0x3ed097b14132171d","0x3b9c3b64785c6cce","0xbee097a78e15a96c","0x3ed097a78e15a96d","0x3ed097a78e15a96d","0x0000000000000000","0x3f306706a3921f4f","0xbf2e26f0cd668d76","0xbf2e382b93acc5ce","0x3e98828e9a11bda0","0xbe86d69e509c2fe0","0x3e76d69e509c2fde","0x3e76d69e509c2fde","0x0000000000000000","84"],"pin":["0x3f2a0b2d0e4b2f2b","0xbf2ad8cbe5b1df06","0xbf
+    L2G6 voldir FAIL  912 calls, 910 bit-equal to the referee's pin, 910 to the WASM kernel, error flags 0
+      first difference: {"i":102,"op":"l2_vol_dir","a":[75199],"got":["0x3e208ac64a71b7e2"],"pin":["0x3e208ac64a71b766"],"wasm":["0x3e208ac64a71b766"]}
+    L2G6 vol=tot3 FAIL  910 of 912 directions: l2_vol_dir equals the GPU's tot_3
+    GATE L2G6 (scripts) FAIL
+GP2 L2G4-GPU: red (caught)
+    L2G4-GPU (i)   PASS  5 source files, 692 API names; named: none; inline cvt.rni/cvt.rmi/sqrt.rn present
+    L2G4-GPU (ii)  PASS  70 .func, 198 calls (native layout: 23 n_ routines of native.cuh counted as the kernel's own); not the kernel's own: none
+    L2G4-GPU (iii) FAIL  fma 289, min/max.f64 0, f64 add/sub/mul/div/sqrt 1586 of which without .rn 1554 (mul.f64 sub.f64 add.f64)
+    L2G4-GPU (iv)  FAIL  flags "-O3 -arch=sm_89 -fmad=true -prec-div=true -prec-sqrt=true -ftz=false -Xcompiler -fno-fast-math,-ffp-contract=off  -DL2_NATIVE"; missing -fmad=false
+    L2G4-GPU (v)   PASS  328 device words (GL 64, EXP4 264) against the fragments' 328: 0 differ
+    GATE L2G4-GPU FAIL
+GP2 L2G6: red (caught)
+    L2G6 trig   FAIL  8205 calls, 8176 bit-equal to the referee's pin, 8176 to the WASM kernel, error flags 0
+      first difference: {"i":309,"op":"l2_asin","a":["0x3fd6de5c96d0c9aa"],"got":["0x3fd762b207bce447"],"pin":["0x3fd762b207bce446"],"wasm":["0x3fd762b207bce446"]}
+    L2G6 sigma  FAIL  1408 calls, 0 bit-equal to the referee's pin, 0 to the WASM kernel, error flags 0
+      first difference: {"i":0,"op":"l2_sigma","a":["0x3feff7ced916872b","0x0000000000000000","0x0000000000000000","0x3f7ef8bb37ca3215","0x3fc5f3467f105666","0xbfbe37affdf67993","0x3fdf26ca7c1a291c"],"got":["0x3fbbc69efbc4e4c0","0x3cc0000000000000","0x0000000000000000","0x3ff92c70ca386e29","0x0000000000000000","0xbff12b4cbacd8976","0x0000000000000000","0x401105c3d70e78fc"],"pin":["0x3fbbc69efbc4e500","0x0000000000000000","0xbcb0000000000000","0x3ff92c70ca386e1f","0x3cb0000000000000","0xbff12b4cbacd8971","0x0000000000000000","0x401105c3d70e78f5"],"wasm":["0x3fbbc69efbc4e500","0x0000000000000000","0xbcb0000000000000","
+    L2G6 point  FAIL  1562 calls, 0 bit-equal to the referee's pin, 0 to the WASM kernel, error flags 0
+      first difference: {"i":0,"op":"l2_point","a":["0xbf747d136a23ce26","0x3fd6046c4f7f3176","0xbfd540bfdcd17fce"],"got":["0x4001cd44cd9f509d","0xbff75d0d15b3f418","0xbff308cbd87e868a","0x3ff0000000000000","0x40024958f583939c","0xbff43977318658c9","0xbff0593ab980ce6f","0x0000000000000000","0x3f947ae147ae147b","0x3f843f5acafd381c"],"pin":["0x4001cd44cd9f50b7","0xbff75d0d15b3f418","0xbff308cbd87e86c1","0x3ff0000000000000","0x40024958f583939c","0xbff43977318658c8","0xbff0593ab980ce6e","0x0000000000000000","0x3f947ae147ae147b","0x3f843f5acafd381c"],"wasm":["0x4001cd44cd9f50b7","0xbff75d0d15b3f418","0xbff308cbd87e86c1","
+    L2G6 fold   PASS  836 calls, 836 bit-equal to the referee's pin, 836 to the WASM kernel, error flags 0
+    L2G6 dir    FAIL  912 calls, 0 bit-equal to the referee's pin, 0 to the WASM kernel, error flags 0
+      first difference: {"i":0,"op":"l2_dir","a":[0],"got":["0x3f2a0b2d0e470fb4","0xbf2ad8cbe5b0c6f6","0xbf2aefefc29ea18b","0x3ec7b3a818e3e404","0xbf0acd84527adf51","0x3efacd84527adf50","0x3efacd84527adf50","0x0000000000000000","0xbee097c38281c5b1","0x3ed097b14133ce1a","0x3ed097b141339bad","0x3b9c3b64785c6cce","0xbee097a78e15a96d","0x3ed097a78e15a96e","0x3ed097a78e15a96e","0x0000000000000000","0x3f306706a39221b7","0xbf2e26f0cd668d47","0xbf2e382b93acc5a5","0x3e98828e9a11bda0","0xbe86d69e509c2fdf","0x3e76d69e509c2fde","0x3e76d69e509c2fde","0x0000000000000000","84"],"pin":["0x3f2a0b2d0e4b2f2b","0xbf2ad8cbe5b1df06","0xbf
+    L2G6 voldir FAIL  912 calls, 889 bit-equal to the referee's pin, 889 to the WASM kernel, error flags 0
+      first difference: {"i":40,"op":"l2_vol_dir","a":[99],"got":["0x3ecf658772ea3421"],"pin":["0x3ecf658772ea341c"],"wasm":["0x3ecf658772ea341c"]}
+    L2G6 vol=tot3 FAIL  889 of 912 directions: l2_vol_dir equals the GPU's tot_3
+GP5 L2G4-GPU: red (caught)
+    L2G4-GPU (i)   PASS  5 source files, 692 API names; named: none; inline cvt.rni/cvt.rmi/sqrt.rn present
+    L2G4-GPU (ii)  PASS  70 .func, 198 calls (native layout: 23 n_ routines of native.cuh counted as the kernel's own); not the kernel's own: none
+    L2G4-GPU (iii) PASS  fma 0, min/max.f64 0, f64 add/sub/mul/div/sqrt 2164 of which without .rn 0
+    L2G4-GPU (iv)  PASS  flags "-O3 -arch=sm_89 -fmad=false -prec-div=true -prec-sqrt=true -ftz=false -Xcompiler -fno-fast-math,-ffp-contract=off  -DL2_NATIVE"
+    L2G4-GPU (v)   FAIL  328 device words (GL 64, EXP4 264) against the fragments' 328: 1 differ (first at word 17)
+    GATE L2G4-GPU FAIL
+LP14 L2G6: red (caught)
+    L2G6 trig   PASS  8205 calls, 8205 bit-equal to the referee's pin, 8205 to the WASM kernel, error flags 0
+    L2G6 sigma  FAIL  1408 calls, 0 bit-equal to the referee's pin, 0 to the WASM kernel, error flags 0
+      first difference: {"i":0,"op":"l2_sigma","a":["0x3feff7ced916872b","0x0000000000000000","0x0000000000000000","0x3f7ef8bb37ca3215","0x3fc5f3467f105666","0xbfbe37affdf67993","0x3fdf26ca7c1a291c"],"got":["0x3fe91b7e109232b4","0x0000000000000000","0xbca0000000000000","0x3ff97dd58f36db98","0x3cb0000000000000","0xbff16a8f2eb8f0c4","0x0000000000000000","0x401131c2d8b5790a"],"pin":["0x3fbbc69efbc4e500","0x0000000000000000","0xbcb0000000000000","0x3ff92c70ca386e1f","0x3cb0000000000000","0xbff12b4cbacd8971","0x0000000000000000","0x401105c3d70e78f5"],"wasm":["0x3fbbc69efbc4e500","0x0000000000000000","0xbcb0000000000000","
+    L2G6 point  FAIL  1562 calls, 0 bit-equal to the referee's pin, 0 to the WASM kernel, error flags 0
+      first difference: {"i":0,"op":"l2_point","a":["0xbf747d136a23ce26","0x3fd6046c4f7f3176","0xbfd540bfdcd17fce"],"got":["0x4006739175c99141","0xbfebd6336ae841d4","0xbfe3295676933a2c","0x3ff0000000000000","0x40024958f583939c","0xbff43977318658c8","0xbff0593ab980ce6e","0x0000000000000000","0x3f947ae147ae147b","0x3f843f5acafd381c"],"pin":["0x4001cd44cd9f50b7","0xbff75d0d15b3f418","0xbff308cbd87e86c1","0x3ff0000000000000","0x40024958f583939c","0xbff43977318658c8","0xbff0593ab980ce6e","0x0000000000000000","0x3f947ae147ae147b","0x3f843f5acafd381c"],"wasm":["0x4001cd44cd9f50b7","0xbff75d0d15b3f418","0xbff308cbd87e86c1","
+    L2G6 fold   PASS  836 calls, 836 bit-equal to the referee's pin, 836 to the WASM kernel, error flags 0
+    L2G6 dir    FAIL  912 calls, 0 bit-equal to the referee's pin, 0 to the WASM kernel, error flags 0
+      first difference: {"i":0,"op":"l2_dir","a":[0],"got":["0x3f2a31058b25a76c","0xbf2ab5907e49d346","0xbf2acd191cb7f8ac","0x3ec7b3a818e3e404","0xbf0acd84527adf51","0x3efacd84527adf50","0x3efacd84527adf50","0x0000000000000000","0xbee097c382810262","0x3ed097b14133aae0","0x3ed097b141337877","0x3b9c3b64785c6cce","0xbee097a78e15a96c","0x3ed097a78e15a96d","0x3ed097a78e15a96d","0x0000000000000000","0x3f30689ff648d24e","0xbf2e242d0fd5f54b","0xbf2e3578ee66c6a3","0x3e98828e9a11bda0","0xbe86d69e509c2fe0","0x3e76d69e509c2fde","0x3e76d69e509c2fde","0x0000000000000000","84"],"pin":["0x3f2a0b2d0e4b2f2b","0xbf2ad8cbe5b1df06","0xbf
+    L2G6 voldir PASS  912 calls, 912 bit-equal to the referee's pin, 912 to the WASM kernel, error flags 0
+    L2G6 vol=tot3 PASS  912 of 912 directions: l2_vol_dir equals the GPU's tot_3
+    GATE L2G6 (scripts) FAIL

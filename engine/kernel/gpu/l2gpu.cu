@@ -28,8 +28,7 @@
 #define L2_LAYOUT "port"
 #endif
 #ifdef L2_COUNT
-__device__ unsigned long long l2_cnt[3];      // words loaded, words stored, instances counted
-L2IN void l2_count(Ctx &c) { atomicAdd(&l2_cnt[0], c.nld); atomicAdd(&l2_cnt[1], c.nst); atomicAdd(&l2_cnt[2], 1ull); }
+#include "l2count.cuh"   // the traffic count: its own file, copied into a build only by L2GPU_COUNT=1 (it names a CUDA atomic, which L2G4-GPU (i) forbids in a production build)
 #endif
 
 #define CK(x) do { cudaError_t e_ = (x); if (e_ != cudaSuccess) { fprintf(stderr, "CUDA %s at %s:%d\n", cudaGetErrorString(e_), __FILE__, __LINE__); exit(3); } } while (0)

@@ -35,7 +35,7 @@ for p in $PL; do
       red GP4 L2G8 node gate8_mesh.mjs --bin $B/GP4/l2gpu --rows P_L1
       ;;
     GP6|LP14)
-      node wat_plant.mjs $p $B/src_$p > /dev/null && $K/build.sh $B/src_$p $B/kernel_$p.wasm > /dev/null && ./build.sh $B/$p --wasm $B/kernel_$p.wasm > /dev/null 2>&1 || { line "$p: build failed"; continue; }
+      node wat_plant.mjs $p $B/src_$p > /dev/null && $K/build.sh $B/src_$p $B/kernel_$p.wasm > /dev/null && ./build.sh $B/$p --wasm $B/kernel_$p.wasm $( [ "${L2GPU_NATIVE:-0}" = 1 ] && [ $p = LP14 ] && echo "--plant LP14" ) > /dev/null 2>&1 || { line "$p: build failed"; continue; }
       red $p L2G6 node gate6_bits.mjs --bin $B/$p/l2gpu --tag plant$p
       ;;
     GP7)

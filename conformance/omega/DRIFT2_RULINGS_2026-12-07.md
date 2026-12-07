@@ -9,3 +9,5 @@ Ruled by the research lead, 2026-12-07, in answer to the questions put after the
    - where a choice would change the outcome of a line whose value has been seen, the as-written reading stands (so SUP keeps no rounding allowance and stays "not read");
    - otherwise the smallest decisive run goes first.
    These are the session's choices, not the research lead's decisions, and the amendment that carries them says so.
+
+3. **Holds lifted.** Later the same day the research lead ruled: "All holds lifted." The lines BENCH, BENCH-POS, TRAIN, P14, PB1, PB2 and plant 28's verdict are no longer held, and `drift2/bench_reads.txt` was opened. What it holds was printed under a red ramp gate set and is a diagnostic, not a read: the stake's own rule (a red set reads nothing) is unchanged by this ruling.

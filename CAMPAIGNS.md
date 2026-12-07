@@ -235,8 +235,10 @@ The sources are opened in
   deciding box moved from 6, which holds no mode off the cone, to 12): every gate green, the class rates
   `(Gamma, 0, 0)` on 1,296 of 1,296 modes, no speed law, bar X not met. Three identical copies read at
   `(Gamma, 0, 0)` are a Dirac mass of rank one, the democratic matrix of Harari, Haut and Weyers: one heavy family,
-  two massless, no mixing at leading order. Owed: the keystone's own amendment (the deciding box; the start shift
-  printed) and its read; the counts it owes to campaign 127.
+  two massless, no mixing at leading order. The keystone is read under its own amendment (the deciding box at 12;
+  the start shift printed, `j = 0`): K-RANK-ONE. The stake said beforehand that this checks statements already
+  argued and is not a hit; as frozen, without the amendment, it reads NOT READ on form. Records:
+  `KEYSTONE1_AMEND1.md`, `KEYSTONE1_READ.md`. Owed: the counts it owes to campaign 127.
 - **130. Rank one against the join.** Rank one puts the heavy state at `104.6` GeV; the join's inputs give `172.4`
   to `243.8` GeV. Deliverable: a stake that says which statement moves and by how much, and the run that reads it.
 - **131. What breaks rank one.** The two light families get their masses from whatever breaks rank one inside the
@@ -382,11 +384,16 @@ about any sample of material.
   the baryon isocurvature from any variation of the start, against the CMB's per-cent limit; the walk's tensor
   spectrum in place of the bound it does not satisfy the assumptions of; the relic gravitons of a bath near the
   Planck temperature (`Delta N_eff` near `0.01`), as a prediction (with campaigns 55 and 117).
-- **134. The first heat, the arms still to run.** FIRST-HEAT-2's cosmology arms (A1, A3, B's arithmetic, the
-  step-order identity F0) and the walk from its first frame (A2) are being built and run. Two arms need a piece of
-  the walk written down first, each in its own stake: the walk's earliest epoch with its tensor sector (arms B and
-  A; FIRST-HEAT-3, drafted), and the Dirac flavour structure that sets the lightest state's washout (E2), taken
-  from the keystone's rank one (campaign 129). Deliverable: both stakes frozen after review, then run.
+- **134. The first heat, the arms still to run.** FIRST-HEAT-2's remaining arms are read
+  (`FIRST_HEAT2_RESULTS_PART2.md`): the walk started at its own first frame gives the record's excess, apart by
+  `1.4e-5` and `3.8e-5` against a bar of `1e-3` (A2); the first frame is at `1.72e18` and `9.2e17` GeV (A1); a
+  thermal graviton start predicts `Delta N_eff = 0.0194` and gravitons today at `0.70` K (A3); one Dirac mass
+  makes the textbook CP asymmetry zero (F0). FIRST-HEAT-3 is frozen (`FIRST_HEAT3_STAKE.md`), its two reference
+  values and prior art opened (`FIRST_HEAT3_STEP2_SOURCES.md`, no number moved). By the frame's own capacity rule
+  the first frame's bath fits for a cell under `1.21` Planck lengths and overfills by `4.99` at the measured
+  `3.53`. Deliverable: the tensor mode bound to campaign 127's lanes by amendment, then gates and the run; and E2,
+  the Dirac flavour structure that sets the lightest state's washout, which needs a definition of a read that
+  gives a Majorana mass, tests of its two premises and a second review before it freezes.
 
 ### Water, chemistry and the nucleus
 
@@ -502,7 +509,9 @@ about any sample of material.
   sixteen; matter over antimatter; unification and the edge. Each is written, read blind by a fresh reviewer, fixed
   in one pass, given its Lean support, and then goes to the lead. Deliverable: the seven notes, each with its Lean
   file and records, and `lean/CIRISHolon/Tower.lean`, one short file that states the seven floors in plain terms.
-  Records so far: paper 1 written; paper 2 in draft.
+  Records so far: papers 1, 2, 3, 5 and 6 written; paper 4 drafted up to its results, which wait on the census and
+  the price on the GPU kernel (campaigns 113, 126, 128); paper 7 in draft, with the mass tension of campaign 130
+  as its open question.
 
 - **125. Read the foundations.** Every convergent finding's source read in full where an open copy exists; the
   "status of the read" column of `PRIOR_ART.md` brought up to date; any difference between what they proved and what

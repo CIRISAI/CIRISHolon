@@ -50,7 +50,7 @@ extern "C" __global__ void __launch_bounds__(1024, 1) medium_run(
     unsigned long long* out,    // [n_sm * cap * 2]: t, and clk | (bits of a.x) << 32
     unsigned int cap, unsigned int stride,
     unsigned long long t_rec, unsigned long long t_kick, unsigned long long t_end,
-    unsigned int work_iters, float dt, float eps, float theta, float noise, float kappa, float tsens, float kick,
+    unsigned int work_iters, float dt, float eps, float theta, float noise, float kappa, float tsens, float kick, float rho0,
     unsigned int seed, unsigned int* count, unsigned int* placed, unsigned int* resets, unsigned int* updates)
 {
     __shared__ int s_won;
@@ -85,7 +85,7 @@ extern "C" __global__ void __launch_bounds__(1024, 1) medium_run(
         if (clk_bar == 0.0f) clk_bar = clk;
         float rel = (clk - clk_bar) / clk_bar;
         clk_bar += (clk - clk_bar) * (1.0f / 256.0f);
-        float rho = 28.0f + tsens * rel;
+        float rho = rho0 + tsens * rel;
         for (int k = 0; k < tk; ++k) {
             lorenz(a, rho, dt); lorenz(b, rho, dt); lorenz(c, rho, dt);
             float ax = a.x, bx = b.x, cx = c.x;

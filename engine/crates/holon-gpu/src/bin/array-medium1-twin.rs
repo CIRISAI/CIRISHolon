@@ -44,6 +44,7 @@ fn main() {
     let seed: u32 = a[8].parse().unwrap();
     let th: Vec<f32> = if a.len() > 9 { a[9..].iter().map(|s| s.parse().unwrap()).collect() } else { vec![1e-6, 1e-3, 1e-1] };
     let n = 38usize;
+    let rho0: f32 = std::env::var("ARRAY_MEDIUM_RHO0").ok().and_then(|s| s.parse().ok()).unwrap_or(28.0);
     let in_set = |p: usize| match arm { "s" => (14..=21).contains(&p), "n" => (16..=19).contains(&p), "w" => p == 14 || p == 15 || p == 20 || p == 21, "f" => (30..=37).contains(&p), _ => false };
     let ticks: Vec<usize> = (0..n).map(|p| if in_set(p) { 2 } else { 1 }).collect();
     let (dt, eps) = (0.025f32, 0.003f32);
@@ -58,7 +59,7 @@ fn main() {
                 for p in 0..n {
                     if sub >= ticks[p] { continue; }
                     let (l, r) = (if p == 0 { 0 } else { p - 1 }, if p + 1 == n { p } else { p + 1 });
-                    let rho = 28.0f32;
+                    let rho = rho0;
                     lorenz(&mut net.a[p], rho, dt); lorenz(&mut net.b[p], rho, dt); lorenz(&mut net.c[p], rho, dt);
                     let (ax, bx, cx) = (net.a[p].x, net.b[p].x, net.c[p].x);
                     net.a[p].x += cab * (bx - ax) + cca * (cx - ax);

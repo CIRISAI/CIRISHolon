@@ -12,10 +12,12 @@ const PTX: &str = include_str!("../../kernels/array_medium.ptx");
 const BLOCK_THREADS: u32 = 1024;
 const WORK_ITERS: u32 = 4000;
 const CAP: u32 = 200_000;
-const STRIDE: u32 = 4;
+const STRIDE: u32 = 1;
 const PRE_NS: u64 = 3_000_000_000; // settle before recording
 const KICK_AT_NS: u64 = 2_000_000_000; // into the recording
-const BIN_NS: u64 = 1_000_000;
+fn bin_ns() -> u64 { std::env::var("ARRAY_MEDIUM_BIN_NS").ok().and_then(|s| s.parse().ok()).unwrap_or(1_000_000) }
+fn rho0() -> f32 { std::env::var("ARRAY_MEDIUM_RHO0").ok().and_then(|s| s.parse().ok()).unwrap_or(28.0) }
+fn kick_at_ns() -> u64 { std::env::var("ARRAY_MEDIUM_KICK_AT_NS").ok().and_then(|s| s.parse().ok()).unwrap_or(KICK_AT_NS) }
 
 fn main() {
     let a: Vec<String> = std::env::args().collect();
@@ -87,7 +89,9 @@ fn main() {
     }
     let now = stream.memcpy_dtov(&gt).map_err(e).unwrap()[0];
     let t_rec = now + 50_000_000 + PRE_NS;
-    let t_kick = t_rec + KICK_AT_NS;
+    let t_kick = t_rec + kick_at_ns();
+    let rho0v = rho0();
+    let bin = bin_ns();
     let t_end = t_rec + (secs as f64 * 1e9) as u64;
     let theta = theta_deg.to_radians();
     let (dt, eps) = (0.025f32, 0.003f32);
@@ -95,7 +99,7 @@ fn main() {
         let mut b = stream.launch_builder(&f_run);
         b.arg(&role_d).arg(&nb_d).arg(&ticks_d).arg(&mut claim).arg(&mut xs).arg(&mut out)
             .arg(&CAP).arg(&STRIDE).arg(&t_rec).arg(&t_kick).arg(&t_end)
-            .arg(&WORK_ITERS).arg(&dt).arg(&eps).arg(&theta).arg(&noise).arg(&kappa).arg(&tsens).arg(&kick)
+            .arg(&WORK_ITERS).arg(&dt).arg(&eps).arg(&theta).arg(&noise).arg(&kappa).arg(&tsens).arg(&kick).arg(&rho0v)
             .arg(&seed).arg(&mut count).arg(&mut placed).arg(&mut resets).arg(&mut updates);
         unsafe { b.launch(LaunchConfig { grid_dim: (n as u32, 1, 1), block_dim: (BLOCK_THREADS, 1, 1), shared_mem_bytes: 0 }) }.map_err(e).unwrap();
     }
@@ -105,7 +109,7 @@ fn main() {
     let upd = stream.memcpy_dtov(&updates).map_err(e).unwrap();
     let raw = stream.memcpy_dtov(&out).map_err(e).unwrap();
 
-    let n_bins = ((t_end - t_rec) / BIN_NS) as usize;
+    let n_bins = ((t_end - t_rec) / bin) as usize;
     let mut gx = vec![0f32; n * n_bins];
     let mut gc = vec![0f32; n * n_bins];
     for s in 0..n {
@@ -115,7 +119,7 @@ fn main() {
         for i in 0..cnt[s] as usize {
             let t = raw[(s * CAP as usize + i) * 2];
             let v = raw[(s * CAP as usize + i) * 2 + 1];
-            let b = ((t - t_rec) / BIN_NS) as usize;
+            let b = ((t - t_rec) / bin) as usize;
             if b < n_bins {
                 sx[b] += f32::from_bits((v >> 32) as u32) as f64;
                 sc[b] += (v & 0xffff_ffff) as f64;
@@ -136,13 +140,13 @@ fn main() {
     w.write_all(b"AMD1").unwrap();
     w.write_all(&(n as u32).to_le_bytes()).unwrap();
     w.write_all(&(n_bins as u32).to_le_bytes()).unwrap();
-    w.write_all(&((KICK_AT_NS / BIN_NS) as u32).to_le_bytes()).unwrap();
+    w.write_all(&((kick_at_ns() / bin) as u32).to_le_bytes()).unwrap();
     for v in gx.iter().chain(gc.iter()) {
         w.write_all(&v.to_le_bytes()).unwrap();
     }
     w.flush().unwrap();
     let meta = json!({"arm": arm, "kappa": kappa, "noise": noise, "theta_deg": theta_deg, "seconds": secs, "tsens": tsens, "kick": kick,
-        "seed": seed, "dt": dt, "eps": eps, "work_iters": WORK_ITERS, "stride": STRIDE, "bin_ns": BIN_NS, "kick_bin": KICK_AT_NS / BIN_NS,
+        "seed": seed, "dt": dt, "eps": eps, "work_iters": WORK_ITERS, "stride": STRIDE, "bin_ns": bin, "kick_bin": kick_at_ns() / bin, "rho0": rho0v,
         "order": order, "ticks": ticks, "count": cnt, "placed": plc, "resets": rst, "updates": upd});
     std::fs::write(format!("{stem}.json"), serde_json::to_string(&meta).unwrap()).unwrap();
     let placed_n = (0..n).filter(|&s| role[s] != 0 && plc[s] > 0).count();

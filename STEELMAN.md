@@ -27,7 +27,7 @@ read, two say which beat. The sixteen words allowed by one parity are one genera
 | 1 | The walk and its top speed | steps in the order 1, 2, 3, 2, 1 give one top speed in every direction | by hand and in Lean |
 | 2 | What comes back | patterns return only after 1, 2, 3, 4, 6, 8, 16 or 32 frames, and the period sets the speed | by hand, exact arithmetic, part in Lean |
 | 3 | The beat and the thirds | three frames make a beat; a read after one or two frames holds a third or two thirds | exact arithmetic and Lean |
-| 4 | The interacting walk | an interacting particle slows by `0.0205 = (16 ln 3 - 3) / (72 pi^2)`, alike in three directions | derived in closed form; numerical integral agrees over four resolutions |
+| 4 | The interacting walk | an interacting particle slows by `0.0205`, alike in three directions | computed, converged over four resolutions; the closed form is a hypothesis under test |
 | 5 | The sixteen | a five-bit word under one parity is one generation of matter | finite search and Lean |
 | 6 | Matter over antimatter | antimatter is the frame read backward; a changing read leaves an excess | exact identity, Lean, and runs |
 | 7 | Unification and the edge | the forces meet where matter was made; the proton is safe behind a wall at the horizon | numerical runs on published methods |
@@ -231,7 +231,7 @@ walk's own is kept only by paying for it each beat.
 
 ## Floor 4: the interacting walk and the price of light's speed
 
-*Paper 4. Drafted, with the closed form derived (`papers/4`); its remaining results wait on the census of the cuts.*
+*Paper 4. Drafted (`papers/4`); blind review: major revision, its closed form now stated as a hypothesis; its remaining results wait on the census of the cuts.*
 
 **The picture.** A walker crossing an empty square keeps full pace. In a crowd the walker is jostled and slows a little. On the beat the slowing is the same whichever way the walker heads: north, east or up. It does not grow when the paving stones are made smaller. Give light and the walker the same small allowance and they keep one pace. The same dance can be counted in more, smaller steps; counted in the fewest, from its own first step, it costs the most.
 
@@ -283,9 +283,11 @@ a question the frame must answer. For the frame's own cut the price in units of 
 matched by `(2^5 / 3^2) ln 3 - 2/3`, `X_F = (16 ln 3 - 3) / (72 pi^2) = 0.0205144`: the coefficient
 of `ln 3` reads `3.54911`, `3.55538` and `3.555463` at the second, third and fourth resolutions
 against `32/9 = 3.555556`, `ln 3` is the electron's cone three times as wide as light's, and `2/3`
-is the origin's share, and `2^5 / 3^2` is the count of the frame on which a word is read: five
-places a frame, one for each bit of the word, over three frames. All three pieces are derived, so `0.0205144` is
-derived, and the integral is its check. The census reads the same count on the other cuts. Nine tenths of the
+is the origin's share by the definition of the coefficient, and `2^5 / 3^2` is read as the count of the frame on which a
+word is read: five places a frame over three frames. The form was read off the second and third resolutions and is a
+hypothesis: the step from the third to the fourth is 75 times smaller than the one before, and the values extrapolate
+to `3.55546` to `3.55548`, about `9e-5` below `32/9`. PRICE-FORM-1 and 2 decide it to `1e-6`. The census reads the
+same quantity on the other cuts. Nine tenths of the
 number is made in the thin layer where the band ends (`conformance/unify/LORENTZ3C_ROUTE_R.md`).
 The beat taken in reverse order with its links mirrored pays the same price on each direction to
 `5e-9`.
@@ -448,8 +450,8 @@ regime, and the walk has to give it. The other fermion masses, the quark mixing 
 free parameters of the other two; in the frame no derivation uses them and each is owed. On record:
 the third family from the tau mass (top `174.8` GeV); the simplest second-family relation tried and
 missed on the strange quark (`139` against `93.5` MeV, `MASSES1_RESULTS.md`); the Higgs mass and the
-quark mixing not yet computed. The electron's slowing of `0.0205` is derived in closed form,
-`(16 ln 3 - 3) / (72 pi^2)`, and the integral agrees to `6e-7`. Everything else the frame uses is observed or counted, not
+quark mixing not yet computed. The electron's slowing of `0.0205` is computed by the walk, converged over four resolutions; a closed form for it is
+under test. Everything else the frame uses is observed or counted, not
 inserted: the cell is the Planck length, built from measured `G`, `hbar` and `c`; tan beta near 49 is
 fixed by the measured top and bottom masses; `c` and `d` are standard conversion factors carried with
 their uncertainty; the particle count is counted. Two runs are owed on what it already has: the record's second estimate of the cell (`3.25` to

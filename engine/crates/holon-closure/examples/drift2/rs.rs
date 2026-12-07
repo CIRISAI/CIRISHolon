@@ -50,8 +50,8 @@ pub fn slab(c: &Ctx) {
         let p = &c.pats[*pi];
         let arm = if *s2t { "S2T" } else { "S2" };
         println!(
-            "WALL {} m32 {:?} axis {} {:3} dir {:+} v_out {:.6} v_in {:.6} t1 {} t1b {} t2 {} R_near {:.6} (free-run read {:.2e}) inside {:.6} T_first {:.6} R_far {:.6} norm_dev {:.1e} seam {:.1e}",
-            nm, p.m32, a + 1, arm, r.dir, r.v_out, r.v_in, r.t1, r.t1b, r.t2, r.r_near, r.r_near_free, r.inside, r.t_first, r.r_far, r.norm_dev, r.seam
+            "WALL {} m32 {:?} axis {} {:3} dir {:+} v_out {:.6} v_in {:.6} t1 {} t1b {} t2 {} R_near {:.6} (free-run read {:.2e}) inside {:.6} T_first {:.6} (all beyond {:.6}) R_far {:.6} norm_dev {:.1e} seam {:.1e}",
+            nm, p.m32, a + 1, arm, r.dir, r.v_out, r.v_in, r.t1, r.t1b, r.t2, r.r_near, r.r_near_free, r.inside, r.t_first, r.t_first_total, r.r_far, r.norm_dev, r.seam
         );
         for &(root, band, mk_, w, v) in &r.roots {
             println!("   root k' {:+.6} band {:+} v {:+.6} weight {:.6e} mean k {:+.6} (k - root {:+.2e})", root, band, v, w, mk_, mk_ - root);

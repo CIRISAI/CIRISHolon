@@ -959,6 +959,8 @@ pub struct SlabWallRes {
     /// diagnostic: inside weight within 40 cells of the near wall at `t1` and at `t1b`
     pub layer_t1: f64,
     pub layer_t1b: f64,
+    /// all weight in the cells beyond the far wall at `t2` (includes wrapped reflections)
+    pub t_first_total: f64,
     pub norm_dev: f64,
     pub seam: f64,
 }
@@ -1049,8 +1051,13 @@ pub fn slab_wall_run(arm: WallArm, k0: [f64; 3], a: usize, sigma_k: f64, l: usiz
             res.speed_free = (f2 - f1) / 2.0 / (3.0 * (t1b - t1) as f64);
         }
         if beat == t2 {
-            res.t_first = region_weight(&line, tr_lo, tr_hi);
-            res.r_far = 1.0 - res.t_first / (1.0 - res.r_near).max(1e-300);
+            // the first-arrival weight: beyond the far wall, band + within +-8 sigma_k of the incident k_a (the near-wall reflection that has
+            // wrapped round the ring into the same cells moves the other way at another momentum and is not counted); its total beside
+            res.t_first_total = region_weight(&line, tr_lo, tr_hi);
+            let tc = if dir > 0 { x1 as f64 + 2.0 * depth } else { x0 as f64 - 2.0 * depth };
+            let (bins, _) = band_spectrum(&line, WallArm::Free, k0, tr_lo, tr_hi, tc, 2.0 * sigma_x);
+            res.t_first = band_window(&bins, k0[a], 8.0 * sigma_k, 1).0;
+            res.r_far = if 1.0 - res.r_near > 1e-6 { 1.0 - res.t_first / (1.0 - res.r_near) } else { f64::NAN };
         }
         if beat % 8 == 0 || beat == tmax {
             norm_dev = norm_dev.max((line.norm() - 1.0).abs());

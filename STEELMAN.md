@@ -419,8 +419,8 @@ that confirm that content confirm the frame as much as the others.
 | three families | measured | measured | derived (three copies of every word; one read makes one heavy) |
 | gauge couplings | 3 measured | 2 measured, the third derived | partly: 1 measured, two derived, the meeting scale `1.353e16` GeV from the horizon and the Higgs value (`sin^2 theta_W = 0.2317`, `alpha_s = 0.1179`) |
 | top and bottom masses | measured | derived from tau | derived from tau |
-| other fermion masses, quark mixing, Higgs | measured (free parameters) | measured (free parameters) | open: no free parameter to hold them, so each is owed as a derivation (Higgs: campaign 88; light families: campaign 131) |
-| strong CP (`theta_QCD`) | open | open | open |
+| other fermion masses, quark mixing, Higgs | measured (free parameters) | partly: the Higgs bracketed by the partners; the rest measured | partly: the Higgs bracketed, `118.9` to `135.8` GeV over the partner window (measured `125.25`); the light families and the mixing owed as derivations (campaigns 88, 131, 135) |
+| strong CP (`theta_QCD`) | open | open | partly: unobservable at rank one (two massless families); the walk carries no phase and is its own mirror; the breaking must keep it (campaigns 131, 135) |
 | neutrino masses exist | open | derived (seesaw) | derived (seesaw) |
 | neutrino mass values | measured | measured | partly: all three stated with no neutrino measurement, `2.24`, `8.96`, `50.17` meV; the form `1 / g^2` from the moving read and the seesaw; the choice of the three patterns owed |
 | matter over antimatter | open | partly: mechanism, size fitted by a CP phase | partly: mechanism with no CP phase; size waits on the first frame |
@@ -435,12 +435,12 @@ rule: derived 1, partly ½, where partly means a candidate, a conditional result
 | | derived | partly | measured or assumed | open | score |
 |---|---|---|---|---|---|
 | Standard Model | 2 | 0 | 11 | 5 | 2 of 18 |
-| smooth GUT | 5 | 3 | 9 | 1 | 6.5 of 18 |
-| frame | 12 | 3 | 0 | 3 | 13.5 of 18 |
+| smooth GUT | 5 | 4 | 8 | 1 | 7 of 18 |
+| frame | 12 | 5 | 0 | 1 | 14.5 of 18 |
 
 The frame's lead is the rows only frames give: one top speed, the alike directions, proton
-stability behind the wall, dark energy as a count of frames, and part credit for the lightest neutrino. Its open rows are owed
-derivations, each a campaign: the early universe, strong CP, and the light masses with the mixing and the Higgs. The frame
+stability behind the wall, dark energy as a count of frames, dark matter as the complete sixteen, and all three neutrino masses stated with no
+neutrino measurement. Its one open row is the early universe's ripples, a campaign (117). The frame
 assumes nothing in this table and has no free parameter: every constant is a price measured in a
 regime, and the walk has to give it. The other fermion masses, the quark mixing and the Higgs are
 free parameters of the other two; in the frame no derivation uses them and each is owed. On record:
@@ -455,13 +455,45 @@ their uncertainty; the particle count is counted. Two runs are owed on what it a
 it shares with the smooth GUT against the colliders.
 
 **Stated plainly:** with the confirmed overlap counted for all, the frame leads a smooth
-universe drastically: 13.5 rows of 18, twice the smooth GUT's 6.5 and more than six times the Standard
+universe drastically: 14.5 rows of 18, twice the smooth GUT's 7 and seven times the Standard
 Model's 2, with no free parameter and nothing assumed. It trails on no row: on every one of the 18
 it does as well as the better of the other two or better. It derives the
 speed of light, the alike directions, the gauge group, the thirds, three families, dark energy, dark matter and a
 matter mechanism with no fitted CP phase, each of which a smooth theory assumes or puts in. Every row
 not yet derived is a derivation owed, named as a campaign (`CAMPAIGNS.md`, 136). The frame-only
 predictions that a measurement can confirm are in the next section.
+
+### What the locks give
+
+Worked by hand from pieces already on the record (`conformance/unify/TABLE_ROWS1_NOTE.md`, with its arithmetic).
+
+- **Dark matter is the complete sixteen.** A baryon is a closed set of three words; the sixteen words of a
+  generation together are the larger closed set, with charge and `B - L` each summing to exactly zero. Nothing
+  reads it but gravity. A word of a closed set is a third of a proton, `312.8` MeV, so a sixteen is `5.004` GeV,
+  and with one sixteen for each baryon the dark matter is `16/3 = 5.333` of the baryons: measured
+  `5.364 +- 0.065`. The squared charges of the sixteen also sum to `16/3`. It predicts no direct-detection
+  signal at any mass and one ratio at every epoch. Its two premises are runs: equal cost per word in a closed
+  set, and one sixteen for each baryon (campaign 136).
+- **The matter of the universe is one measured number.** From `eta = 6.10e-10` alone: baryon density
+  `0.02232`, dark density `0.11905`, matter `0.14137`, matter and radiation equal at `1 + z = 3379`; measured
+  `0.02237(15)`, `0.1200(12)`, `0.1430(11)`, `3402(26)`. The standard model of cosmology measures four numbers
+  for the background universe; the frame measures one.
+- **One coupling, not two.** The scale where the forces meet is the Higgs value squared over the dark-energy
+  scale, `1.353e16` GeV. With `alpha_em` alone: `sin^2 theta_W = 0.2317` (measured `0.2312`) and
+  `alpha_s = 0.1179` (measured `0.1180 +- 0.0009`). Read the other way, the same relation gives the expansion
+  rate from two couplings to about a tenth. The engine's two-loop run from the new starting point is owed.
+- **All three neutrino masses.** `2.24`, `8.96` and `50.17` meV, gaps `7.529e-5` and `2.5118e-3 eV^2` against the
+  measured `7.49 +- 0.19` and `2.513 +- 0.020`, with no neutrino measurement put in. The rule's form, mass as
+  `1 / g^2`, follows from the keystone's moving read (time in the plane goes as `1 / g`) and the seesaw (which
+  squares it). Which pattern moves with the read and which against is owed.
+- **The Higgs.** The partner window brackets it: `118.9` to `135.8` GeV, `127.4` at mid-window; measured
+  `125.25`.
+- **Strong CP.** At rank one two families are massless and the angle cannot be observed. What breaks rank one
+  must leave it so while giving the quark mixing its phase: a kill condition for campaigns 131 and 135.
+- **The join.** The keystone's coupling and the join's differ by `1.961` in the coupling and `3.845` in the
+  washout. The neutrino rule's first two rates stand as `1 : 2`, which is `4` in the washout: four times the
+  keystone's `0.745` is `2.979`, inside the join's band of `2.0245` to `4.0490`. Campaign 130 is frozen and reads
+  it; this line was noticed after the freeze and changes nothing in the stake.
 
 ## Where the frame and a smooth universe disagree: the only tests that separate them
 

@@ -106,3 +106,7 @@ into "we applied this": the registry is grep-armed, not advisory.*
 *The registry gate reads every name of the form `M-` in the record and asks that it be listed here. HELD-CHARGE-1 (`conformance/omega/HELD_CHARGE1_STAKE.md`, frozen 2026-12-04) gave its four outcome branches names of that form. They are branch labels of that stake, not defects, and they carry no contact keyword. They are listed so the cross-reference resolves and the frozen stake, its results and its run outputs stay byte for byte as written. Listed 2026-12-06. A new stake does not name a branch `M-`.*
 
 **M-LATTICE**, **M-THIRDS**, **M-GEOMETRIC**, **M-UNLISTED**: the four branches of HELD-CHARGE-1's reading of the 36 one-place patterns.
+
+**M-B1**, **M-B2**, **M-B3**, **M-F2**, **M-F3**, **M-F4**: labels of findings in the adversarial reviews of PRICE-FORM-1's main test ("main-test blocker" and "main-test fixable"), cited in `conformance/unify/PRICE_FORM1_STAKE.md` and its amendments 1 and 2.
+
+**M-OWED**: THREE-FAMILIES-1's printed status for its arm M (defined, not run), in `conformance/unify/THREE_FAMILIES1_AMEND1.md` and `three_families_prefreeze/STAKE_PASS3.md`.

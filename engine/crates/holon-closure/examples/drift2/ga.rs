@@ -1830,11 +1830,10 @@ pub fn kick_point(c: &Ctx, a: usize, s: usize, n: usize, y: usize, theta: f64, t
                     let r0 = echo_one(&e, n, s, None, false);
                     let bb = (p * (cc.0 - 1.0), p * cc.1);
                     let big_b = r0.d_hat * p.sqrt() * 2.0 * (theta / 2.0).sin().abs();
-                    let x = (fk - cnorm2(cadd(r0.amp, bb))).abs() - (2.0 * big_b + 3.0 * big_b * big_b);
+                    let x = (fk - cnorm2(cadd(r0.amp, bb))).abs() - (2.0 * big_b + 3.0 * big_b * big_b + bar); // amendment 3, A3-3: + bar(n)
                     k.worst_b = k.worst_b.max(x);
                 }
                 k.one_minus_f = k.one_minus_f.max(1.0 - fk);
-                let _ = bar;
             }
         }
         k
@@ -1912,7 +1911,7 @@ fn g_echo_kick(c: &Ctx) -> Out {
             }
         }
     }
-    mk("G-ECHO-KICK", read, bad, det, "bar(n); E5b 2B + 3B^2")
+    mk("G-ECHO-KICK", read, bad, det, "bar(n); E5b 2B + 3B^2 + bar(n) (amendment 3, A3-3)")
 }
 
 // ------------------------------------------------------------------------------------------------------------------------------

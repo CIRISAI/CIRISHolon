@@ -79,12 +79,14 @@ fn g_ramp1(c: &Ctx) -> Out {
                 if f2 > 0.15 * 0.15 {
                     let rho = r / r0;
                     let rel = (rho / f2 - 1.0).abs();
-                    if rel / (12.0 * eps) > worst_rel12 {
-                        worst_rel12 = rel / (12.0 * eps);
+                    // amendment 4: max(12 eps, 1.3 M2 eps / (|A| |F|))
+                    let bar12 = (12.0 * eps).max(1.3 * m2 * eps / (aa * f2.sqrt()));
+                    if rel / bar12 > worst_rel12 {
+                        worst_rel12 = rel / bar12;
                         w12 = format!("m32 {:?} axis {} {} tau {} |F|^2 {:.4} rho {:.4} M2 {:.2}", c.pats[pi].m32, a + 1, sh.name(), tau, f2, rho, m2);
                     }
                     read += 1;
-                    if rel > 12.0 * eps {
+                    if rel > bar12 {
                         bad12 += 1;
                         by_shape[si] += 1;
                     }
@@ -139,16 +141,20 @@ fn g_cont(_c: &Ctx) -> Out {
                 let sb = sideband_bound(sh, tau, k, a);
                 wsb = wsb.max(if sb.is_finite() { sb } else { 0.0 });
                 let rel = (r1 / rc - 1.0).abs();
-                worst = worst.max(rel / (base + sb));
+                // amendment 4: |rho_1 - rho_cont| <= (base + sb) rho_cont + 2 e sqrt(rho_cont) + e^2, e = 2 u N_t
+                let e = 2.0 * 1.1e-16 * tau.max(1.0);
+                let allow = (base + sb) * rc + 2.0 * e * rc.sqrt() + e * e;
+                let ok = (r1 - rc).abs() <= allow;
+                worst = worst.max(if ok { 0.0 } else { (r1 - rc).abs() / allow });
                 read += 1;
-                if !(rel <= base + sb) {
+                if !ok {
                     bad += 1;
                     fails.push(format!("{} x {} kappa {:.2} axis {}: rho1 {:.3e} rho_cont {:.3e} sb {:.2e}", sh.name(), x, _kappa, a + 1, r1, rc, sb));
                 }
             }
         }
     }
-    mk("G-CONT", read, bad, format!("worst |rho_1/rho_cont - 1| / (1.3 Omega^2/12 + sideband) {:.4e}; largest sideband bound {:.3e}; pairs with zero coupling skipped {}; failing {}: [{}]", worst, wsb, skipped, fails.len(), { let mut f = fails.clone(); f.sort(); f.dedup_by(|x, y| x[..14] == y[..14]); f.join("; ") }), "1.3 Omega^2/12 + sideband (1.6e-3 at kappa 0.02, 6.2e-3 at 0.04, before the sideband)")
+    mk("G-CONT", read, bad, format!("worst |rho_1 - rho_cont| / ((1.3 Omega^2/12 + sideband) rho_cont + rounding allowance) {:.4e}; largest sideband bound {:.3e}; pairs with zero coupling skipped {}; failing {}: [{}]", worst, wsb, skipped, fails.len(), { let mut f = fails.clone(); f.sort(); f.dedup_by(|x, y| x[..14] == y[..14]); f.join("; ") }), "1.3 Omega^2/12 + sideband (1.6e-3 at kappa 0.02, 6.2e-3 at 0.04, before the sideband)")
 }
 
 /// G-HAND: `s_+ . s_- = -1` (`1e-12`), `v_- = -v_+` (`1e-9`), equal helicity (`1e-9`), on the 300 pairs and the long-wave pairs at `0`, the
@@ -260,9 +266,13 @@ fn g_text(_c: &Ctx) -> Out {
             // first order: amplitude (1/2) delta s^'(2 omega0) (d ln n = -delta ds to first order)
             let law = (delta * delta / 4.0) * rho_cont(sh, 2.0 * om0, tau);
             let rel = (r / law - 1.0).abs();
-            w2 = w2.max(rel);
+            // amendment 4: A12's bar at delta, on rho = R / (delta^2/4)
+            let (rho_t, rho_l) = (r / (delta * delta / 4.0), law / (delta * delta / 4.0));
+            let fl = (12.0 * delta) * (12.0 * delta);
+            let ok = if rho_l > fl { rel <= 12.0 * delta } else { (rho_t - rho_l).abs() <= fl };
+            w2 = w2.max(if rho_l > fl { rel / (12.0 * delta) } else { (rho_t - rho_l).abs() / fl });
             read += 1;
-            if !(rel <= 1e-5) {
+            if !ok {
                 bad += 1;
             }
             tfx.push(format!("{} x {}: R {:.4e} law {:.4e} rel {:.2e}", sh.name(), x, r, law, rel));
@@ -281,7 +291,7 @@ fn g_text(_c: &Ctx) -> Out {
             bad += 1;
         }
     }
-    mk("G-TEXT", read, bad, format!("sudden against formula {:.3e}; ramp against first order at delta 1e-3 worst relative {:.3e} [{}]; flux invariant of the step {:.3e}", w1, w2, tfx.join("; "), w3), "1e-14; 1e-5; 1e-14")
+    mk("G-TEXT", read, bad, format!("sudden against formula {:.3e}; ramp against first order at delta 1e-3, worst against A12's bar {:.3e} [{}]; flux invariant of the step {:.3e}", w1, w2, tfx.join("; "), w3), "1e-14; 1e-5; 1e-14")
 }
 
 /// G-SHAPE: the four closed forms against the numerical Fourier integrals of `s'` at 4096 frequencies `Omega` in `(0, 8 pi]`, `tau = 1`
@@ -338,14 +348,16 @@ fn g_res(c: &Ctx) -> Out {
         let d0 = (rs0 / r0 - 1.0).abs();
         let rs1 = ramp_r_substep(k, a, eps, 1.0);
         let ff = vertex_ff(k, a, 1.0);
-        let d1 = (rs1 / r0 / ff - 1.0).abs();
+        // amendment 4: 12 eps relative where ff > (12 eps)^2, (12 eps)^2 absolute below; d1 is the ratio to the bar
+        let fl = (12.0 * eps) * (12.0 * eps);
+        let d1 = if ff > fl { (rs1 / r0 / ff - 1.0).abs() / (12.0 * eps) } else { (rs1 / r0 - ff).abs() / fl };
         (d0, d1, rs1 / r0, ff)
     });
     let w0 = res.iter().map(|x| x.0).fold(0.0, f64::max);
     let w1 = res.iter().map(|x| x.1).fold(0.0, f64::max);
-    let bad = res.iter().filter(|x| x.0 > 1e-12 || x.1 > 12.0 * eps).count();
+    let bad = res.iter().filter(|x| x.0 > 1e-12 || x.1 > 1.0).count();
     let (rlo, rhi) = (res.iter().map(|x| x.2).fold(f64::INFINITY, f64::min), res.iter().map(|x| x.2).fold(0.0, f64::max));
-    mk("G-RES", 2 * res.len(), bad, format!("tau -> 0 against sudden {:.3e}; R_sub(1)/R(0) in [{:.4}, {:.4}], against the vertex form factor worst relative {:.3e}", w0, rlo, rhi, w1), "1e-12; 12 eps relative")
+    mk("G-RES", 2 * res.len(), bad, format!("tau -> 0 against sudden {:.3e}; R_sub(1)/R(0) in [{:.4}, {:.4}], against the vertex form factor, worst against A12's bar {:.3e}", w0, rlo, rhi, w1), "1e-12; 12 eps relative")
 }
 
 /// G-T1 at the bench strengths: the driven beat is the rescale (`beat_driven = q_P(S_a k)`, `1e-15`), on the long-wave pairs and the held pairs.

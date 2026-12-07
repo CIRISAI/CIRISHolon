@@ -240,7 +240,7 @@ The sources are opened in
   argued and is not a hit; as frozen, without the amendment, it reads NOT READ on form. Records:
   `KEYSTONE1_AMEND1.md`, `KEYSTONE1_READ.md`. Owed: the counts it owes to campaign 127.
 - **130. Rank one against the join.** Rank one puts the Dirac mass of the heavy state at `104.6` GeV; the join's inputs give `172.4`
-  to `243.8` GeV. Deliverable: a stake that says which statement moves and by how much, and the run that reads it.
+  to `243.8` GeV. RANK-JOIN-1 is frozen (`RANK_JOIN1_STAKE.md`): the two statements differ on one coupling, `0.601` against `1.1785`, and the join holds only if the washout strength solved with the horizon lies between `2.0245` and `4.0490`. Deliverable: the walk root bound to campaign 127's walk lane by amendment, then the run.
 - **131. What breaks rank one.** The two light families get their masses from whatever breaks rank one inside the
   frame. The keystone lists nine candidates (B1 to B9) and four ninefold readings (N-a to N-d) and prefers none.
   Deliverable: each staked on the driven and read walk with a placed read, smallest decisive first, with the

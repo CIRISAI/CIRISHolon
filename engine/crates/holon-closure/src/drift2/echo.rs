@@ -572,7 +572,7 @@ pub struct EchoOne {
     /// per sub-step touch weights of the real run and of the wall-free twin
     pub wr_t: Vec<f64>,
     pub wf_t: Vec<f64>,
-    /// the windows offset by `r` (plant 59 reads these)
+    /// the windows moved off the start (centre + r cells + one half-cell, so the start is outside): plant 59 reads these
     pub win_off: [f64; 3],
     pub win0_off: [f64; 3],
     /// `psi_end` (kept only when asked)
@@ -651,7 +651,7 @@ pub fn echo_one(start: &EL, n: usize, centre: usize, kick: Option<Kick>, keep_en
         let (lo, hi) = ring_window(start.n, centre, 2 * rc);
         r.win[i] = re.region(lo, hi);
         r.win0[i] = start.region(lo, hi);
-        let (lo, hi) = ring_window(start.n, centre + 2 * rc, 2 * rc);
+        let (lo, hi) = ring_window(start.n, centre + 2 * rc + 1, 2 * rc);
         r.win_off[i] = re.region(lo, hi);
         r.win0_off[i] = start.region(lo, hi);
     }

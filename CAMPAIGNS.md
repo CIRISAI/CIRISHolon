@@ -294,6 +294,11 @@ The sources are opened in
   readings consistent with it, or the full list of readings it allows. The lead is `GENERATIONS1_RESULTS.md`: the
   three-axis walk's 8 Weyl nodes group as `1 + 3 + 3 + 1` under a symmetric step, from the walk and not from a reading.
   Staked first: which walk observable would carry the second weak bit and its parity, and the branches.
+  Done 2026-12-07 (`conformance/omega/SIXTEEN_FORCED1_RESULTS.md`, branch `frame/join-tb52`): the reading is forced.
+  Colour = the node's corner bits (6 of 96 identifications give the walk's charges, the colour relabellings); with
+  the beat as the first weak bit, 1 of 65,536 second weak bits gives the generation, the beat against the quasi-energy
+  (split walk) or the chirality (symmetric step), whose parity the walk fixes. The draft stake went to blind review,
+  which showed its uniqueness is arithmetic; it was run as a derivation.
 - **138. Antileptons take the other order: premise (c) from the walk.** Paper 6's excess needs three premises; the
   third, that leptons take travel-then-read and antileptons read-then-travel inside each frame, carries all of the
   toy's C and CP violation and is stated there as a premise. What is proved (`StraightLine.lean` step 4, paper 6

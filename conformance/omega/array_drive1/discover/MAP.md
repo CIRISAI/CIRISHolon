@@ -40,3 +40,7 @@ Asked why three pairs stand apart, the stored series were compared directly (`pa
 
 For the medium this settles two things: one ossicle per pair (38), and the cycle counter, not the wall timer, as the
 chip's way in.
+
+**Numbers corrected again** (`../../ARRAY_DRIVE1_AMEND5_CORRECTION.md`): the periods are `12.067`, `12.092` and
+`12.140` timer steps (long-read shares `0.067`, `0.092`, `0.140`), and the spread across the chip is `0.60 %`, not
+`1.6 %`. The figures in the correction above were read off one trial's histogram of bins, not of samples.

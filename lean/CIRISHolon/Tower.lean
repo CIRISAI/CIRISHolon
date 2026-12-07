@@ -55,7 +55,8 @@ def speedSquared (k₁ k₂ k₃ : ℝ) : ℝ :=
     frame turns a wave by an amount set by the three cosines multiplied together.
     From that, the wave's speed squared is never more than one.
     Credit: this walk, its clock and its speed bound are Cedzich, Joye, Werner
-    and Werner (2024). -/
+    and Werner (2024, their eq. 5.15); so is the contrast with the one-pass
+    walk, which runs faster along a diagonal (their eqs. 5.12 to 5.14). -/
 theorem never_faster_than_one (k₁ k₂ k₃ : ℝ)
     (h : (cos k₁ * cos k₂ * cos k₃) ^ 2 ≠ 1) : speedSquared k₁ k₂ k₃ ≤ 1 :=
   OffsetWalk.speed_bound k₁ k₂ k₃ h
@@ -157,7 +158,7 @@ theorem beat_treats_directions_alike :
     Credit: changing the order of the directions from step to step is Strang
     (1968) and Ryu, Jones and Frank (1995); the frame is Fillion-Gourdeau,
     MacLean and Laflamme (2017); three orderings as three colours is Harari
-    (1979), with a braided form in Bilson-Thompson (2005). -/
+    (1979) and Shupe (1979), with a braided form in Bilson-Thompson (2005). -/
 theorem thirds (k : Axis → ℝ) (hk : Phi k ≠ 0) :
     orbitShare k 5 = 1 / 3 ∧ orbitShare k 10 = 2 / 3 :=
   ⟨orbitShare_five k hk, orbitShare_ten k hk⟩
@@ -212,7 +213,9 @@ That leaves exactly sixteen settings out of thirty-two. -/
     group as 1, 3, 3, 1. (Step 6.)
     How to read the marks (paper 5). The three marks are a start phase and a
     count: the frame the thing's beat starts on, and how many frames come before
-    the read (`stepCount`). Colour is the start phase; the word records it
+    the read (`stepCount`). Colour is the one frame after the read, anticolour
+    the one frame before it, and the start phase matches each (shifted by one
+    for the colour); the word records it
     exactly when the count is 1 or 2, which is why those come in threes. The
     fourth mark is the beat. The fifth is fixed by the rule and carries the weak
     isospin with the fourth. The record (`FRAME_SIXTEEN1_RESULTS.md`) counts

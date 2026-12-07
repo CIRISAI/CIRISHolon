@@ -155,7 +155,8 @@ disagrees with the kernel.
 **In plain words.** Some patterns on the walk come back to exactly what they were. They can do so only after 1, 2, 3, 4, 6, 8, 16 or 32 frames. How long a pattern takes to come back sets how fast it moves: the long returns move at light's speed, the returns of 3 and 6 all move at one slower speed, and the only patterns at rest come back after 4.
 
 - **Return.** A pattern on the walk can come back to itself only after 1, 2, 3, 4, 6, 8, 16 or
-  32 frames.
+  32 frames. A pattern with any other period moves straight along one direction and is still in
+  the other two: a theorem (paper 2), with the count of returning patterns for every even lattice.
 
 - **How fast each return moves.** On the frame, the patterns that return after 3 or 6 frames all
   move at `0.816497 = sqrt(2/3)` of light's speed, those of 8, 16 and 32 at light's speed, and the
@@ -330,8 +331,8 @@ The beat taken in reverse order with its links mirrored pays the same price on e
 - **What is chosen and what is checked** (paper 5, after its blind review). The five-bit code is Baez
   and Huerta's, and the charge formula in bits is Hamilton and McMaken's (it follows from Baez and
   Huerta's table). The half of the table with the beat bit on is Harari and Shupe's table, and
-  Furey's count over three. Read on the beat, colour is which frame the beat starts on
-  for a thing, and the count is how many frames come before its read. With a third of charge per
+  Furey's count over three. Read on the beat, colour is the one frame that comes after a thing's
+  read and anticolour the one frame before it, and the count is how many frames come before its read. With a third of charge per
   frame, a unit of one beat and isospin on the beat bits chosen, the anomaly conditions are
   equivalent to the charges summing to zero, which fixes the constant as minus the mean read time.
   The other parity gives the conjugate generation, equally anomaly-free: the parity picks which set

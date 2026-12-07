@@ -122,7 +122,7 @@ The sources are opened in
   ways gives the sixteen states of one generation with their charges. Deliverable: the second weak bit and the parity
   that fixes it; hypercharge and weak isospin from the same word; the walk run with `b` and `k` together; whether the
   three ways are the kernel walk's three axes. Credits opened in `conformance/sources/SOURCES2.md` (Baez and Huerta's
-  five-bit code, Wilczek and Zee, Harari, Bilson-Thompson: convergent). Records so far: `conformance/omega/FRAME_SIXTEEN1_RESULTS.md` (eight read moments leave
+  five-bit code, Hamilton and McMaken's charge formula, Wilczek and Zee, Harari and Shupe, Bilson-Thompson: convergent). Records so far: `conformance/omega/FRAME_SIXTEEN1_RESULTS.md` (eight read moments leave
   `0, 1/3, 2/3, 1, 1, 4/3, 5/3, 2`; five signs with even parity give one generation's weak isospin and hypercharge
   with every anomaly sum zero; double-beta mass `0.0618` to `5.3066` meV).
 - **94. The sector offset from one rule; the record's energy as an identity.** Deliverable: the adjoint statement in
@@ -425,7 +425,9 @@ about any sample of material.
   the bound `|v| <= 1` are Cedzich, Joye, Werner and Werner's (2024, eq. 5.15, ours up to a relabelling); ours are
   the statement that the palindromic order builds that walk, the set where the speed equals one, the offset family
   and its clock, the failure of the bound at every offset other than zero, and the machine check. Deliverable: the note rewritten to those credits, one independent review, then the lead's
-  upload. Records so far: `conformance/omega/OFFSET1_RESULTS.md`. The one-pass end and its faster diagonal are theirs as well (eqs. 5.12 to 5.14, Fig. 5).
+  upload. Records so far: `conformance/omega/OFFSET1_RESULTS.md`. The one-pass end and its faster diagonal are theirs as well (eqs. 5.12 to 5.14, Fig. 5): the top speed at
+  `d = +-1/2` is `sqrt(3/2)`, proved in the paper's new proposition. The frame at `d = 0` is exactly `2 pi`-periodic
+  in each momentum (not only up to sign).
   Owed: Dellar, Lapitski, Palpacelli and Succi, "Isotropy of three-dimensional quantum lattice Boltzmann schemes"
   (Phys. Rev. E 83, 046706), read before upload: its subject is this one; Lorin and Bandrauk (2011) and Suzuki
   (1993) read or dropped.

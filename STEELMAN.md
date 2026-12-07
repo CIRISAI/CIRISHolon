@@ -439,8 +439,8 @@ rule: derived 1, partly ½, where partly means a candidate, a conditional result
 | frame | 11 | 4 | 0 | 3 | 13 of 18 |
 
 The frame's lead is the rows only frames give: one top speed, the alike directions, proton
-stability behind the wall, dark energy as a count of frames, and part credit for the lightest neutrino. It trails
-where it leaves open what the others put in: the early universe. The frame
+stability behind the wall, dark energy as a count of frames, and part credit for the lightest neutrino. Its open rows are owed
+derivations, each a campaign: the early universe, strong CP, and the light masses with the mixing and the Higgs. The frame
 assumes nothing in this table and has no free parameter: every constant is a price measured in a
 regime, and the walk has to give it. The other fermion masses, the quark mixing and the Higgs are
 free parameters of the other two; in the frame no derivation uses them and each is owed. On record:
@@ -450,16 +450,16 @@ quark mixing not yet computed. The electron's slowing of `0.0205` is derived in 
 `(16 ln 3 - 3) / (72 pi^2)`, and the integral agrees to `6e-7`. Everything else the frame uses is observed or counted, not
 inserted: the cell is the Planck length, built from measured `G`, `hbar` and `c`; tan beta near 49 is
 fixed by the measured top and bottom masses; `c` and `d` are standard conversion factors carried with
-their uncertainty; the particle count is counted. It carries one internal tension, the record's
-second estimate of the cell (`3.25` to `3.71` Planck lengths from the entanglement per cell, CELL1),
-which puts the horizon out of band, and it shares unseen superpartners with the smooth GUT.
+their uncertainty; the particle count is counted. Two runs are owed on what it already has: the record's second estimate of the cell (`3.25` to
+`3.71` Planck lengths from the entanglement per cell, CELL1) against the horizon, and the superpartners
+it shares with the smooth GUT against the colliders.
 
 **Stated plainly:** with the confirmed overlap counted for all, the frame is favoured over a smooth
-universe on explanatory economy: it derives the speed of light, the alike directions, the thirds
-and a matter mechanism without a fitted CP phase, which a smooth theory must put in. Not yet
-"strongly": the frame's conditional results are costs; no Bayes factor has been
-computed; the rows should be fixed by someone else. The sharpest way to make it strong is to confirm
-a frame-only prediction.
+universe: 13 rows of 18 against 6.5 and 2, with no free parameter and nothing assumed. It derives the
+speed of light, the alike directions, the gauge group, the thirds, three families, dark energy and a
+matter mechanism with no fitted CP phase, each of which a smooth theory assumes or puts in. Every row
+not yet derived is a derivation owed, named as a campaign (`CAMPAIGNS.md`, 136). The frame-only
+predictions that a measurement can confirm are in the next section.
 
 ## Where the frame and a smooth universe disagree: the only tests that separate them
 

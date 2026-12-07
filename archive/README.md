@@ -87,3 +87,10 @@ result as written on the day.
 |---|---|---|
 | `STEELMAN.md` | the steelman in three layers, before it was arranged as a tower of seven papers | `STEELMAN.md` |
 | `PHILOLOGY_BACKPASS.md` | the backpass on the words of the beat, before the words of the seven papers were read | `PHILOLOGY_BACKPASS.md` |
+
+## 2026-12-07
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman before the keystone was read, with the fair table in the words "input" and "postulated" and the frame at 11.5 of 18 | `STEELMAN.md` |
+| `CLAUDE.md` | the working rules before "The maximal" was written in | `CLAUDE.md` |

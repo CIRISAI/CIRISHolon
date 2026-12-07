@@ -251,6 +251,18 @@ The sources are opened in
   for the second read. Smallest run: the drifting plane at `N = 1` on the keystone's own box. It waits on kernel
   lane R. Three candidates are closed on paper from committed records (B1 at the front speed, B2, B3). Later:
   the fine step, a copy split below the read's rate, and the fate of the two uncoupled heavy copies.
+- **135. The quark mixing.** The frame has no free parameter, so the mixing angles and the CP phase of the quarks
+  are owed as a derivation; nothing on the record computes them. At rank one, up and down are aligned because it is
+  the same read, so the mixing is zero until rank one is broken: the mixing is a property of the breaking, read
+  differently by up and down. Deliverable: for each breaking that campaign 131 reads, the up and down mass matrices
+  on the tripled walk and the mixing matrix between them, staked before the run against the measured angles
+  (`0.2250`, `0.0418`, `0.0037`) and phase. It follows campaign 131's first read.
+- **136. The remaining rows of the fair table.** Each row of `STEELMAN.md`'s comparison that is not yet derived for
+  the frame is owed as a derivation with a record behind it: dark matter (what it is and its amount, against the
+  measured dark-to-baryon ratio `5.36`), the size of the matter excess, the neutrino mass values, the two measured
+  gauge couplings, the Higgs mass (campaign 88), strong CP, and the early universe's ripples (campaign 117).
+  Deliverable: per row, the legacy record's chain from the sibling repository checked and completed, or the
+  smallest run that completes it, staked first.
 
 ### The speed of light
 

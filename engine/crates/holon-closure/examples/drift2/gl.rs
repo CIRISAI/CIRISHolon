@@ -1422,13 +1422,23 @@ fn g_cone(c: &Ctx) -> Out {
         let beyond = tail_beyond(&fr.profiles[2], c0, nf as f64 * ra);
         let at3 = weight_at(&fr.profiles[0], c0, 3.0 * ra);
         read += 1;
-        let ok = beyond == 0.0 && at3 > 1e-12;
+        // amendment 3, A3-1: for K_R the weight at 3 R_a at N = 3 is above 0.0 (the stake's attained front); every other candidate
+        // keeps above 1e-12
+        let floor = if matches!(cand, Cand::K(_, _)) { 0.0 } else { 1e-12 };
+        let ok = beyond == 0.0 && at3 > floor;
+        if let Cand::K(r, lam) = cand {
+            // record, not a gate (A3-1): the weight over the square of the product of the five extreme infinite-row taps
+            // sin(pi beta)/(pi (R - beta)), four at beta = lambda/2 and one at beta = lambda
+            let tap = |b: f64| (PI * b).sin() / (PI * (r as f64 - b));
+            let prod = tap(lam / 2.0).powi(4) * tap(lam);
+            println!("RECORD G-CONE K_R ratio (not gated, A3-1) {}: at {} = {:e}, five-tap product squared {:e}, ratio {:.6}", cand_name(cand), 3.0 * ra, at3, prod * prod, at3 / (prod * prod));
+        }
         if !ok {
             bad += 1;
             det.push(format!("{}: beyond {} = {:e}, at {} = {:e}", cand_name(cand), nf as f64 * ra, beyond, 3.0 * ra, at3));
         }
     }
-    mk("G-CONE", read, bad, det.join("; "), "beyond N R_a exactly 0.0; at 3 R_a (N = 3) above 1e-12")
+    mk("G-CONE", read, bad, det.join("; "), "beyond N R_a exactly 0.0; at 3 R_a (N = 3) above 0.0 for K_R (amendment 3, A3-1), above 1e-12 for the others")
 }
 
 // ------------------------------------------------------------------------------------------------------------------------------

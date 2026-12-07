@@ -504,7 +504,7 @@ Worked by hand from pieces already on the record (`conformance/unify/TABLE_ROWS1
   beta.
 - **Antimatter takes the other step order, from CPT.** Write a read as a reversible step of the particle with a
   bath; the antiparticle is the particle run backward and conjugated. When each step obeys CPT, the antiparticle's
-  frame is the read and then the travel, with the same read (`lean/CIRISHolon/Locks.lean`, `antiparticle_frame`;
+  frame is the read and then the travel, with the same read (`lean/CIRISHolon/Locks.lean`, `antiparticle_frame`; run with the bath explicit, reproducing the two-sector walk to `1.6e-9`;
   `conformance/omega/ANTIPARTICLE_FRAME1_NOTE.md`). That is the step-order premise of the matter mechanism, derived.
 - **The join.** The keystone's coupling and the join's differ by `1.961` in the coupling and `3.845` in the
   washout. The neutrino rule's first two rates stand as `1 : 2`, which is `4` in the washout: four times the

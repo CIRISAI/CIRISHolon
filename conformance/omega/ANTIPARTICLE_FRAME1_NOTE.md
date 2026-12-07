@@ -50,5 +50,5 @@ System of dimension 2, bath of dimension 3, generators real symmetric (invariant
 
 Premise (a), frames, stands as the frame's premise. CPT invariance of each step's generator is the CPT theorem's.
 That the frames' sequence is background, not conjugated, is what "time is stepped" means: the clock is the
-universe's. The two-sector walk on the dilated read with the bath explicit, against the toy's numbers, is the run
-that follows.
+universe's. The two-sector walk on the dilated read with the bath explicit, against the toy's numbers, is run
+(`ANTIPARTICLE_FRAME1_RUN.md`, branch `frame/join-tb52`): it reproduces the toy to `1.6e-9`.

@@ -155,7 +155,8 @@ pub fn plant_table() -> Vec<P> {
         (25, "reflected-band-u-plus", &["G-HAND"]),
         (26, "r0-with-v-not-va", &["G-WEYL"]),
         (27, "ramp-one-beat-late", &["G-RAMP1"]),
-        (28, "textbook-index-inverted", &["G-TEXT"]),
+        (75, "band-shift-textbook", &["G-SHIFT"]),
+        (28, "textbook-index-inverted", &["G-SHIFT"]), // amendment 2: moved from G-TEXT by ruling
         (29, "s2-not-bijection", &["G-SLAB-BIJ", "G-SLAB-UNI"]),
         (30, "flux-miscounted", &["G-SLAB-FLUX"]),
         (31, "slab-tick-outside", &["G-SLAB-OUT", "G-SLAB-IN"]),

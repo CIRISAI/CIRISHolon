@@ -577,6 +577,9 @@ pub struct EchoOne {
     pub win0_off: [f64; 3],
     /// `psi_end` (kept only when asked)
     pub end: Option<(Vec<C>, Vec<C>)>,
+    /// the real state's weight on the slab sites `[x0, x1)` before every sub-step and after the last (kept only with `keep_end`;
+    /// amendment 3, A3-2, G-ECHO-CONTROL (b))
+    pub slab_t: Vec<f64>,
 }
 
 pub fn ring_window(n: usize, c: usize, r_half: usize) -> (usize, usize) {
@@ -628,6 +631,9 @@ pub fn echo_one(start: &EL, n: usize, centre: usize, kick: Option<Kick>, keep_en
             r.first_free = Some(t);
             r.w_first_free = wf;
         }
+        if keep_end {
+            r.slab_t.push(re.region(start.x0, start.x1));
+        }
         r.touch_real += wr;
         r.touch_free += wf;
         r.wr_t.push(wr);
@@ -645,6 +651,7 @@ pub fn echo_one(start: &EL, n: usize, centre: usize, kick: Option<Kick>, keep_en
     r.q = re.region(start.x0, start.x1);
     r.norm_end = re.norm();
     if keep_end {
+        r.slab_t.push(re.region(start.x0, start.x1));
         r.end = Some((re.u.clone(), re.d.clone()));
     }
     for (i, rc) in [3usize, 12, 48].iter().enumerate() {

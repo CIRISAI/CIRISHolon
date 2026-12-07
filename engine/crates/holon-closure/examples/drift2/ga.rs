@@ -1067,6 +1067,9 @@ pub struct Ctl {
     pub bit_bad: usize,
     pub touch: f64,
     pub lines: usize,
+    /// amendment 3, A3-2 (b): the real state's weight on the slab sites `[x0, x1)` at every sub-step (index 0 = psi_0, then after each
+    /// sub-step), the largest over the lines and spin starts
+    pub slab_t: Vec<f64>,
 }
 
 pub fn control_delta(c: &Ctx, a: usize, n: usize) -> Ctl {
@@ -1076,6 +1079,7 @@ pub fn control_delta(c: &Ctx, a: usize, n: usize) -> Ctl {
     let mp = maps();
     let r = par_map(&blocks(nl), c.th, |&(lo, hi)| {
         let (mut f, mut we, mut bb, mut tw) = (0.0, 0.0, 0usize, 0.0);
+        let mut st: Vec<f64> = Vec::new();
         for li in lo..hi {
             let kh = line_kh(a, li, grid);
             let mut e = EL::with_maps(NS, a, X0, X1, kh, mp.clone());
@@ -1085,6 +1089,12 @@ pub fn control_delta(c: &Ctx, a: usize, n: usize) -> Ctl {
                 let r = echo_one(&e, n, s, None, true);
                 f += cnorm2(r.amp);
                 tw += r.touch_real;
+                if st.len() < r.slab_t.len() {
+                    st.resize(r.slab_t.len(), 0.0);
+                }
+                for (i, w) in r.slab_t.iter().enumerate() {
+                    st[i] = st[i].max(*w);
+                }
                 ln.set_delta(s, sp);
                 let nb = if drift2::plant(55) { 2 * n - 1 } else { 2 * n };
                 for _ in 0..nb {
@@ -1099,15 +1109,21 @@ pub fn control_delta(c: &Ctx, a: usize, n: usize) -> Ctl {
                 we += ln.weight(s + edge) + ln.weight(s - edge);
             }
         }
-        (f, we, bb, tw)
+        (f, we, bb, tw, st)
     });
     let den = (2 * nl) as f64;
-    let mut out = Ctl { f_ctl: 0.0, w_ext: 0.0, bit_bad: 0, touch: 0.0, lines: 2 * nl };
+    let mut out = Ctl { f_ctl: 0.0, w_ext: 0.0, bit_bad: 0, touch: 0.0, lines: 2 * nl, slab_t: Vec::new() };
     for x in r {
         out.f_ctl += x.0 / den;
         out.w_ext += x.1 / den;
         out.bit_bad += x.2;
         out.touch += x.3 / den;
+        if out.slab_t.len() < x.4.len() {
+            out.slab_t.resize(x.4.len(), 0.0);
+        }
+        for (i, w) in x.4.iter().enumerate() {
+            out.slab_t[i] = out.slab_t[i].max(*w);
+        }
     }
     out
 }
@@ -1116,6 +1132,8 @@ pub struct CtlP {
     pub bit_diff: f64,
     pub touch: f64,
     pub f: f64,
+    /// the largest slab-site weight of the real state over the sub-steps (A3-2 (b))
+    pub slab_max: f64,
 }
 
 pub fn control_packet(c: &Ctx, pi: usize, a: usize, n: usize) -> CtlP {
@@ -1135,9 +1153,28 @@ pub fn control_packet(c: &Ctx, pi: usize, a: usize, n: usize) -> CtlP {
     for y in 0..NS {
         bd = bd.max(cnorm2(csub(ln.u[y], eu[y])).sqrt()).max(cnorm2(csub(ln.d[y], ed[y])).sqrt());
     }
-    CtlP { bit_diff: bd, touch: r.touch_real, f: cnorm2(r.amp) }
+    let slab_max = r.slab_t.iter().cloned().fold(0.0f64, f64::max);
+    CtlP { bit_diff: bd, touch: r.touch_real, f: cnorm2(r.amp), slab_max }
 }
 
+/// Run-length form of a per-sub-step series: `value xcount` runs, in order.
+pub fn rle(v: &[f64]) -> String {
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < v.len() {
+        let mut j = i;
+        while j < v.len() && v[j].to_bits() == v[i].to_bits() {
+            j += 1;
+        }
+        out.push(format!("{:e} x{}", v[i], j - i));
+        i = j;
+    }
+    out.join(", ")
+}
+
+/// G-ECHO-CONTROL as amendment 3 (A3-2) words it: (a) `psi_end` equals `W^{2n} psi_0` bit for bit; (b) the real state's weight on the slab
+/// sites `[x0, x1)` is exactly `0.0` at every sub-step; (c) for the delta start only, `F_ctl(n) <= 1 - w_ext(2n)`. The touch weight is not part
+/// of this gate. Packets: (a) and (b) on the packet's `psi_0` as written (Q18, packet part, is the lead's).
 fn g_echo_control(c: &Ctx) -> Out {
     let mut read = 0;
     let mut bad = 0;
@@ -1147,10 +1184,13 @@ fn g_echo_control(c: &Ctx) -> Out {
         for &n in &[3usize, 8, 14] {
             let x = control_delta(c, a, n);
             read += 1;
-            let ok = x.bit_bad == 0 && x.touch == 0.0 && x.w_ext > 0.0 && x.f_ctl <= 1.0 - x.w_ext;
+            let slab_max = x.slab_t.iter().cloned().fold(0.0f64, f64::max);
+            // the per-sub-step slab-site weight, printed (A3-2 (b))
+            println!("PRINT G-ECHO-CONTROL (b) delta axis {} n={}: slab-site weight at sub-steps 0..={} (largest over lines): {}", a + 1, n, x.slab_t.len().saturating_sub(1), rle(&x.slab_t));
+            let ok = x.bit_bad == 0 && !x.slab_t.is_empty() && slab_max == 0.0 && x.w_ext > 0.0 && x.f_ctl <= 1.0 - x.w_ext;
+            det.push_str(&format!("delta axis {} n={}: (a) bit-diff lines {} (b) slab-site max {:e} over {} sub-steps (c) F_ctl {:.3e} 1-w_ext {:.3e}{}; ", a + 1, n, x.bit_bad, slab_max, x.slab_t.len(), x.f_ctl, 1.0 - x.w_ext, if ok { "" } else { " FAIL" }));
             if !ok {
                 bad += 1;
-                det.push_str(&format!("delta axis {} n={}: bit-diff lines {} touch {:.2e} F_ctl {:.3e} 1-w_ext {:.3e}; ", a + 1, n, x.bit_bad, x.touch, x.f_ctl, 1.0 - x.w_ext));
                 if stop {
                     break 'outer;
                 }
@@ -1159,23 +1199,23 @@ fn g_echo_control(c: &Ctx) -> Out {
     }
     if !(stop && bad > 0) {
         let mut wd = 0.0f64;
-        let mut wt = 0.0f64;
+        let mut ws = 0.0f64;
         let mut nbad = 0;
         for (_, _, pi, a) in packet_pairs(c) {
             for &n in &[3usize, 8, 14] {
                 let x = control_packet(c, pi, a, n);
                 read += 1;
                 wd = wd.max(x.bit_diff);
-                wt = wt.max(x.touch);
-                if x.bit_diff != 0.0 || x.touch != 0.0 {
+                ws = ws.max(x.slab_max);
+                if x.bit_diff != 0.0 || x.slab_max != 0.0 {
                     bad += 1;
                     nbad += 1;
                 }
             }
         }
-        det.push_str(&format!("packets: {} of {} not bit for bit or touched (largest diff {:.2e}, largest touch {:.2e})", nbad, 3 * packet_pairs(c).len(), wd, wt));
+        det.push_str(&format!("packets on psi_0 as written: {} of {} fail (a) or (b) (largest diff {:.2e}, largest slab-site weight {:.2e})", nbad, 3 * packet_pairs(c).len(), wd, ws));
     }
-    mk("G-ECHO-CONTROL", read, bad, det, "bit for bit 0.0, touch 0.0, F_ctl <= 1 - w_ext")
+    mk("G-ECHO-CONTROL", read, bad, det, "amendment 3 A3-2: (a) bit for bit 0.0, (b) slab-site weight 0.0 at every sub-step, (c) delta F_ctl <= 1 - w_ext; touch weight not gated")
 }
 
 fn g_echo_order(c: &Ctx) -> Out {

@@ -1,0 +1,9 @@
+  arm G-FP-level2: Spec { m_dir: 9, ng_dir: 5, panel: 0.5, ng_in: 5, m_wedge: 9, ng_wedge: 5, drop_cell: false, shift_u: false }
+    60000 directions, 11400000 points, 355 s; PV_j -6.1246849596 -6.1246861892 -6.1246851683 (mean -6.1246854390); X_j +0.0204695950 +0.0204696000 +0.0204695958; volume 4.9596831817; quadrupole +3.69e-13 +2.66e-15 +1.22e-13; core -3.93e-7
+PF ARM G-FP-level2 11400000 -6.12468495955887171e0 -6.12468618924915820e0 -6.12468516828818998e0
+GATE G-FP PASS FP-coarse 25920000 points, 60000 directions (want 25920000); FP-refined 60960000 points, 60000 directions (want 60960000); FPdir-ng8 107467776 points, 259584 directions (want 107467776); FPdir-ng6 60450624 points, 146016 directions (want 60450624); decoupled path at level 2's settings: 11400000 points, max |X_j - banked| 4.446e-11 (bar 1e-9)
+PF GATE G-FP PASS
+
+real	5m57.328s
+user	42m17.739s
+sys	0m0.055s

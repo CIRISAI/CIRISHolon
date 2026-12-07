@@ -10,9 +10,16 @@
 #include <stdint.h>
 
 #ifndef L2DEV
+#ifdef L2_INLINE
+#define L2DEV static __device__ __forceinline__
+#else
 #define L2DEV static __device__ __noinline__
 #endif
+#endif
 #define L2IN static __device__ __forceinline__
+#ifndef L2DEV_I
+#define L2DEV_I static __device__ __forceinline__
+#endif
 
 // ---- the map (byte addresses of the WASM kernel's memory)
 #define L2_H2      0x1F10000u

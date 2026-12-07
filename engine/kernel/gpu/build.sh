@@ -4,7 +4,7 @@
 set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="$HERE/build"; if [ $# -gt 0 ] && [ "${1#--}" = "$1" ]; then OUT="$1"; shift; fi
-PLANT=""; WASM="$HERE/../kernel.wasm"; FMAD=false; DEFS=""
+PLANT=""; WASM="$HERE/../kernel.wasm"; FMAD=false; DEFS="${L2GPU_DEFS:-}"
 while [ $# -gt 0 ]; do
   case "$1" in
     --plant) PLANT="$2"; shift 2;;
@@ -15,17 +15,18 @@ done
 mkdir -p "$OUT/keep"
 case "$PLANT" in
   GP2) FMAD=true;;
-  GP3) DEFS="-DPLANT_GP3";;
-  GP4) DEFS="-DPLANT_GP4";;
-  GP7) DEFS="-DPLANT_GP7";;
+  GP3) DEFS="$DEFS -DPLANT_GP3";;
+  GP4) DEFS="$DEFS -DPLANT_GP4";;
+  GP7) DEFS="$DEFS -DPLANT_GP7";;
 esac
-node "$HERE/translate.mjs" "$WASM" "$OUT" ${PLANT:+--plant $PLANT} > "$OUT/translate.log"
+node "$HERE/translate.mjs" "$WASM" "$OUT" ${PLANT:+--plant $PLANT} --inline-max ${L2GPU_INLINE_MAX:-0} > "$OUT/translate.log"
 FLAGS="-O3 -arch=sm_89 -fmad=$FMAD -prec-div=true -prec-sqrt=true -ftz=false -Xcompiler -fno-fast-math,-ffp-contract=off"
 cp "$HERE/l2gpu.cu" "$HERE/l2rt.cuh" "$OUT/"; mkdir -p "$OUT/plants"; rm -f "$OUT"/plants/*; case "$PLANT" in GP3) cp "$HERE/plants/gp3.cuh" "$OUT/plants/";; GP4) cp "$HERE/plants/gp4.cuh" "$OUT/plants/";; esac
 mkdir -p "$OUT/build"; cp "$OUT/l2dev.cuh" "$OUT/l2const.cuh" "$OUT/build/"
 {
   echo "nvcc_flags=$FLAGS $DEFS"
   echo "plant=${PLANT:-none}"
+  echo "inline_max=${L2GPU_INLINE_MAX:-0}"
   echo "wasm_sha256=$(sha256sum "$WASM" | cut -d' ' -f1)"
   nvcc --version | tail -1
 } > "$OUT/build.log"

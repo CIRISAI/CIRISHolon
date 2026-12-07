@@ -125,6 +125,10 @@ while (st.length) {
 // ---- C emission
 const CT = { i32: 'uint32_t', i64: 'uint64_t', f64: 'double', f32: 'float' };
 const cname = (f) => 'k_' + f.replace(/[^A-Za-z0-9_]/g, '_');
+// --inline-max N: functions of at most N instructions are forceinline (L2DEV_I), the rest noinline (L2DEV); a choice of
+// code placement only, no operation changes (L2G6 holds every build to the same bits)
+const inlineMax = process.argv.includes('--inline-max') ? Number(process.argv[process.argv.indexOf('--inline-max') + 1]) : 0;
+const qual = (f) => (f.body.length <= inlineMax ? 'L2DEV_I' : 'L2DEV');
 const retStruct = (rs) => 'R_' + rs.join('_');
 const structs = new Set();
 function sig(f) {
@@ -362,7 +366,7 @@ function translate(f) {
   // a construct whose end is reached only by branches: after its end the code is live again (handled by 'end'),
   // and its deadNow flag stops the fall-through assignment
   const decls = [...decl.entries()].map(([v, t]) => t.startsWith('S:') ? `${t.slice(2)} ${v};` : `${CT[t]} ${v};`);
-  return [`L2DEV ${sig(f)} {`, '  ' + decls.join(' '), ...pre.map((s) => '  ' + s), ...out, '}'].join('\n');
+  return [`${qual(f)} ${sig(f)} {`, '  ' + decls.join(' '), ...pre.map((s) => '  ' + s), ...out, '}'].join('\n');
 }
 
 // the dead-code flag on control frames: when a br/return makes the rest of a frame dead, its 'end'/'else' must not
@@ -372,14 +376,14 @@ const plantArg = process.argv.includes('--plant') ? process.argv[process.argv.in
 let bodies = reach.map((n) => translate(funcs[n]));
 if (plantArg === 'GP7') {
   // PLANT GP7: one instance (the one the glue marks) gives l1_sincos an argument with |x| >= 64
-  bodies = bodies.map((b) => b.startsWith('L2DEV R_f64_f64 k_l1_sincos(') ? b.replace('  v_x = p_x;', '  v_x = p_x;\n#ifdef PLANT_GP7\n  if (c.gp7) v_x = l2_f64_of(0x4059000000000000ULL);\n#endif') : b);
+  bodies = bodies.map((b) => /^L2DEV(_I)? R_f64_f64 k_l1_sincos\(/.test(b) ? b.replace('  v_x = p_x;', '  v_x = p_x;\n#ifdef PLANT_GP7\n  if (c.gp7) v_x = l2_f64_of(0x4059000000000000ULL);\n#endif') : b);
 }
 if (plantArg === 'GP1') {
   // PLANT GP1: one l1_sincos call site ($b2_step's) replaced by CUDA's sincos
-  bodies = bodies.map((b) => b.startsWith('L2DEV void k_b2_step(') ? b.replace(/k_l1_sincos\(c, /, 'gp1_sincos(c, ') : b);
+  bodies = bodies.map((b) => /^L2DEV(_I)? void k_b2_step\(/.test(b) ? b.replace(/k_l1_sincos\(c, /, 'gp1_sincos(c, ') : b);
   bodies.unshift('L2DEV R_f64_f64 gp1_sincos(Ctx &c, double x) { double s, co; sincos(x, &s, &co); return R_f64_f64{s, co}; }');
 }
-const protos = reach.map((n) => `L2DEV ${sig(funcs[n])};`);
+const protos = reach.map((n) => `${qual(funcs[n])} ${sig(funcs[n])};`);
 const structDefs = [...structs].map((s) => {
   const ts = s.split(',');
   return `struct ${retStruct(ts)} { ${ts.map((t, i) => `${CT[t]} r${i};`).join(' ')} };`;

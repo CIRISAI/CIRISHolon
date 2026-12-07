@@ -310,15 +310,19 @@ The beat taken in reverse order with its links mirrored pays the same price on e
 - **One generation.** Of the `132` small representations of the `30` simple Lie algebras searched,
   `4` are chiral and anomaly-free: SO(10)'s 16 and E6's 27 and their conjugates.
 
-- **What is chosen and what is checked** (paper 5, after its blind review). The five-bit code and its
-  charge formula are Baez and Huerta's; read on the beat, colour is which frame the beat starts on
-  for a thing, and the count is how many frames come before its read. With a third of charge per
-  frame, a unit of one beat and isospin on the beat bits chosen, the anomaly conditions are
-  equivalent to the charges summing to zero, which fixes the constant as minus the mean read time.
-  The other parity gives the conjugate generation, equally anomaly-free: the parity picks which set
-  is called left-handed.
+- **The reading is forced by the walk** (SIXTEEN-FORCED-1, campaign 137, `conformance/omega/SIXTEEN_FORCED1_RESULTS.md`).
+  The 16 states of the walk are its 8 Weyl nodes times the beat's 2 sectors. The three colour bits are the node's
+  corner bits: of 96 ways to assign colour and beat, only the six colour relabellings give the walk's measured
+  read-moment charges. The first weak bit is the beat. Then of all 65,536 ways to assign the second weak bit, exactly
+  one gives a generation's weak isospin and hypercharge, and it is the walk's own label: the beat read against the
+  node's quasi-energy on the walk of the record, or against its chirality on the symmetric step. The walk makes that
+  label the parity of the corner bits at every node, so the parity rule that yields one anomaly-free generation is
+  an identity of the walk. Nothing in the sixteen is read off the charges. The code is Baez and Huerta's and the
+  spinor construction Wilczek and Zee's: a convergent finding, now reached from the walk.
 
 *Checked in Lean:* `StraightLine.lean`, step 6 (sixteen words, grouped 1, 3, 3, 1; the charge sums vanish).
+
+*Run:* `engine/crates/holon-unify/examples/sixteen_forced.rs` (exact).
 
 *Credit:* the five-bit code of a generation, Baez and Huerta (2009) and Wilczek and Zee (1982); SO(10), Georgi, and Fritzsch and Minkowski.
 
@@ -418,7 +422,7 @@ that confirm that content confirm the frame as much as the others.
 | one top speed | assumed | assumed | derived (one cell per frame) |
 | three directions alike | assumed | assumed | derived (the beat) |
 | gauge group | assumed | assumed (SO(10)) | derived (selected: 4 of 132) |
-| one generation's hypercharges | measured | derived | derived (read as timing) |
+| one generation's hypercharges | measured | derived | derived (forced by the walk: colour from the node's corners, the parity from its quasi-energy; 1 reading of 65,536) |
 | charge in thirds | open | derived | derived (three alike frames) |
 | antiparticles | derived | derived | derived (frame read backward) |
 | three families | measured | measured | derived (three copies of every word; one read makes one heavy) |
@@ -463,7 +467,7 @@ it shares with the smooth GUT against the colliders.
 universe drastically: 14.5 rows of 18, twice the smooth GUT's 7 and seven times the Standard
 Model's 2, with no free parameter and nothing assumed. It trails on no row: on every one of the 18
 it does as well as the better of the other two or better. It derives the
-speed of light, the alike directions, the gauge group, the thirds, three families, dark energy, dark matter and a
+speed of light, the alike directions, the gauge group, one generation forced by the walk, the thirds, three families, dark energy, dark matter and a
 matter mechanism with no fitted CP phase, each of which a smooth theory assumes or puts in. Every row
 not yet derived is a derivation owed, named as a campaign (`CAMPAIGNS.md`, 136). The frame-only
 predictions that a measurement can confirm are in the next section.

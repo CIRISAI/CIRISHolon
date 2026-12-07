@@ -24,7 +24,7 @@ The excess of one over the other is proportional to how fast the read changes, a
 *The campaign:* what fills the heavy states at the first frame, and what the walk's earliest epoch leaves in the sky (campaign 117).
 
 **6. Matter comes in one fixed set of particles, repeated.**
-A thing carries a word of five bits: three say which of the beat's steps come before its read, two say which beat. One parity allows sixteen words. Sixteen is one generation of matter. Of 132 candidate sets searched, 4 are consistent, and they are this sixteen, its larger cousin of 27, and their mirrors.
+A thing carries a word of five bits: three say which of the beat's steps come before its read, two say which beat. One parity allows sixteen words. Sixteen is one generation of matter. The reading is forced by the walk: the colour bits are the corners of its eight nodes, the beat is the first weak bit, and the one second weak bit that gives a generation is the beat read against the node's quasi-energy, whose parity the walk fixes (SIXTEEN-FORCED-1). Of 132 candidate sets searched, 4 are consistent, and they are this sixteen, its larger cousin of 27, and their mirrors.
 *The keystone, read (campaign 129):* the walk read at its own steps holds three identical copies of every word, and one read gives exactly one of the three a mass, on 1,296 of 1,296 modes. Three families are derived, with one heavy. It is the democratic mass matrix of Harari, Haut and Weyers, a convergent finding, and the walk supplies its origin.
 *The campaigns:* what breaks rank one and gives the two light families their masses (131), the quark mixing (135), and the one massive copy against the join (130).
 

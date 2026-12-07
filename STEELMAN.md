@@ -424,7 +424,7 @@ that confirm that content confirm the frame as much as the others.
 | neutrino masses exist | open | derived (seesaw) | derived (seesaw) |
 | neutrino mass values | measured | measured | partly: lightest derived from the horizon; gap ratio frozen (`33.361`) |
 | matter over antimatter | open | partly: mechanism, size fitted by a CP phase | partly: mechanism with no CP phase; size waits on the first frame |
-| dark energy | measured | measured | partly: from the horizon join |
+| dark energy | measured | measured | derived: `Lambda x cell area = 3 / N^2`, share `(n / N)^2 = 0.685`, `w = -1`; a fixed core and a priced record |
 | dark matter | open | partly: a candidate | partly: a candidate; relic density owed |
 | proton stability | derived (an accidental symmetry) | assumed (must be arranged) | derived (stable at tree level behind the wall) |
 | the early universe and its ripples | measured | measured | open (the first frame owes them) |
@@ -436,10 +436,10 @@ rule: derived 1, partly ½, where partly means a candidate, a conditional result
 |---|---|---|---|---|---|
 | Standard Model | 2 | 0 | 11 | 5 | 2 of 18 |
 | smooth GUT | 5 | 3 | 9 | 1 | 6.5 of 18 |
-| frame | 10 | 5 | 1 | 2 | 12.5 of 18 |
+| frame | 11 | 4 | 1 | 2 | 13 of 18 |
 
 The frame's lead is the rows only frames give: one top speed, the alike directions, proton
-stability behind the wall, and part credit for dark energy and the lightest neutrino. It trails
+stability behind the wall, dark energy as a count of frames, and part credit for the lightest neutrino. It trails
 where it leaves open what the others put in: the early universe. The other
 fermion masses, the quark mixing and the Higgs are observables that all three take from
 measurement; it is the frame's only such row. The frame assumes nothing in this table. The electron's slowing of `0.0205` is derived in closed form,

@@ -159,7 +159,26 @@ impl Dense {
                 e[j * n + i] = s;
             }
         }
-        let (ev, w) = jacobi_eig(e, n);
+        let (ev, mut w) = jacobi_eig(e, n);
+        // the Jacobi rotations leave the rows of `W` orthonormal only to the accumulated rounding (about 4e-12 in the norm per beat at the
+        // staked 640-cell block, above G-UNI's 1e-12): two passes of modified Gram-Schmidt restore it to rounding
+        for _pass in 0..2 {
+            for j in 0..n {
+                for i in 0..j {
+                    let mut d = 0.0;
+                    for k in 0..n {
+                        d += w[i * n + k] * w[j * n + k];
+                    }
+                    for k in 0..n {
+                        w[j * n + k] -= d * w[i * n + k];
+                    }
+                }
+                let nr = (0..n).map(|k| w[j * n + k] * w[j * n + k]).sum::<f64>().sqrt();
+                for k in 0..n {
+                    w[j * n + k] /= nr;
+                }
+            }
+        }
         Dense { m, ev, w }
     }
 
@@ -321,7 +340,8 @@ impl Mask {
             chi_sqrt[x0 + 2 * j + 1] = chi_sqrt_cells[j];
         }
         let dense = if kind == Kind::N {
-            let (a, b) = generator_block(Kind::N, 0, n / 2, &chi_sqrt_cells, hermitian);
+            // plant 8: the block taken without the Hermitian projection
+            let (a, b) = generator_block(Kind::N, 0, n / 2, &chi_sqrt_cells, hermitian && !plant(8));
             Some(Dense::new(&a, &b, m))
         } else {
             None
@@ -423,6 +443,9 @@ impl Line {
         let dm = if let Ext::D(m) = cfg.ext { m } else { 1 };
         let dm = if plant(16) && cfg.osite == Osite::O2 { 2 } else { dm };
         let maps = match &cfg.maps {
+            // plant 12: a position-dependent hop applied as a naive spin-preserving shift: every state the wall rule moves into the other
+            // sector is sent instead to its own sector, displaced as the inside states are (`2 z`); the map is no longer injective
+            Some(m) if plant(12) => [Arc::new(naive_of(&m[0], 1)), Arc::new(naive_of(&m[1], 2))],
             Some(m) => m.clone(),
             None => [Arc::new(Perm::plain(n, dm)), Arc::new(Perm::plain(n, 2 * dm))],
         };
@@ -602,7 +625,13 @@ impl Line {
                     return;
                 }
                 let (n, a) = (self.n, self.a);
-                for y in 0..n {
+                // with a slab mask the operator is the identity outside the slab: only the slab sites are converted, so the outside keeps its
+                // bits (G-DENSE, G-WALL0)
+                let (lo, hi) = match &self.cfg.mask {
+                    Some(m) => (m.x0, m.x0 + 2 * m.m),
+                    None => (0, n),
+                };
+                for y in lo..hi {
                     let (p, q) = to_pq(a, self.u[y], self.d[y]);
                     self.pv[y] = p;
                     self.qv[y] = q;
@@ -612,7 +641,7 @@ impl Line {
                 let mut qv = std::mem::take(&mut self.qv);
                 self.sector(&mut pv, beta, z, true);
                 self.sector(&mut qv, -beta, z, false);
-                for y in 0..n {
+                for y in lo..hi {
                     let (u, d) = from_pq(a, pv[y], qv[y]);
                     self.u[y] = u;
                     self.d[y] = d;
@@ -943,4 +972,29 @@ pub fn eps_front(profile: &[f64], c0: usize, eps: f64) -> f64 {
         best = d;
     }
     best as f64 / 2.0
+}
+
+/// Plant 12's map (see `Line::new`): the states whose image changes sector are sent to their own sector, displaced by `2 z` half-cells in their
+/// own sense (`+` forward, `-` backward); every other image is kept.
+pub fn naive_of(p: &Perm, z: usize) -> Perm {
+    let n = p.n;
+    let mut img = p.img.clone();
+    for s in 0..2usize {
+        for y in 0..n {
+            let t = img[s * n + y];
+            if t == DROPPED || t as usize / n != s {
+                img[s * n + y] = if s == 0 { ((y + 2 * z) % n) as u32 } else { (n + (y + n - (2 * z) % n) % n) as u32 };
+            }
+        }
+    }
+    Perm { n, img }
+}
+
+/// The box of the packet runs in cells (the stake's `L = 2048`); plant 14: a box of 256 cells.
+pub fn box_cells(staked: usize) -> usize {
+    if plant(14) {
+        256
+    } else {
+        staked
+    }
 }

@@ -231,3 +231,5 @@ misfits: contacts M-PLANT-SECTOR, M-PLANT-OBS, M-DEVICE-CLASS, M-HOMOG, M-PROVEN
   which LJ3, LJ4 and LJ7 read.
 - **M-IDLE-CALIBRATED-TIMEOUT.** Timeouts bound runaway jobs only; no outcome reads a time.
 - **M-BARE-CHARGE.** "Charged" is not used of a physical charge here; the amendment computes no coupling.
+
+witness: none (a bit-certification of a point rule: LJ1 to LJ6 compare bytes and LJ7 exact integrals; nothing mechanized in Lean)

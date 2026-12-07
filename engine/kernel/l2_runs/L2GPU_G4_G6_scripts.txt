@@ -1,4 +1,4 @@
-# L2G4-GPU and L2G6 (scripts), production build fe78193fa7f62c1e, kernel.wasm 1a79f3223fec90af, 2026-12-07T07:58:41Z
+# L2G4-GPU and L2G6 (scripts), final production build b07e254d6f74c3b1, kernel.wasm 1a79f3223fec90af, 2026-12-07T08:51:32Z
 L2G4-GPU (i)   PASS  4 source files, 692 API names; named: none; inline cvt.rni/cvt.rmi/sqrt.rn present
 L2G4-GPU (ii)  PASS  119 .func, 596 calls; not the kernel's own: none
 L2G4-GPU (iii) PASS  fma 0, min/max.f64 0, f64 add/sub/mul/div/sqrt 536 of which without .rn 0

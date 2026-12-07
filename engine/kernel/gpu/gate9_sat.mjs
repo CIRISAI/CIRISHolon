@@ -39,7 +39,32 @@ for (let N = 1024; N <= MAX; N *= 2) {
   if (small >= 2 && !filled) { filled = rows[rows.length - 3]; break; }
   if (N >= ND * nrad) break;
 }
-const res = { world: w, level: 2, dirs: ND, nrad, rows, filled };
+// the counters at the filled point: Nsight Compute's counters are not permitted to this user (ERR_NVGPUCTRPERM), so
+// nvidia-smi dmon is sampled through a rerun at the filled N (the contract's fallback); occupancy is the point kernel's
+// theoretical one (registers, block size); the fp64 pipe's utilisation is derived as F x rate / U (AMEND1 section 10:
+// F the measured f64 operations a point, U = 3.0e11 the card's measured unfused f64 rate)
+let counters = null;
+if (filled) {
+  const { spawn } = await import('node:child_process');
+  const dm = spawn('nvidia-smi', ['dmon', '-s', 'pucm', '-d', '1']);
+  let dmon = ''; dm.stdout.on('data', (d) => { dmon += d; });
+  const { json } = runGpu('run', fin, join(dir, 'sat_filled.out'), ['--budget', String(filled.N * 73), '--bs', '128'], bin);
+  await new Promise((r) => setTimeout(r, 1500));
+  dm.kill();
+  const occ = JSON.parse(execFileSync(bin, ['occ', '-', '-', '--bs', '128']).toString().trim());
+  const lines = dmon.split('\n').filter((l) => /^\s+\d/.test(l)).map((l) => l.trim().split(/\s+/));
+  const head = (dmon.split('\n').find((l) => l.startsWith('# gpu')) || '').replace('#', '').trim().split(/\s+/);
+  const col = (n) => { const i = head.indexOf(n); return i < 0 ? [] : lines.map((r) => Number(r[i])).filter((x) => !Number.isNaN(x)); };
+  const busy = (a) => a.filter((x) => x > 0);
+  const mean = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);
+  const F = w === 'd9' ? 824221 : 351249, U = 3.0e11;
+  const rate = json.points / json.secs_points;
+  counters = { rate, occupancy: occ, dmon_samples: lines.length, sm_pct_mean: mean(busy(col('sm'))), mem_pct_mean: mean(busy(col('mem'))),
+    sm_clock_mhz: mean(busy(col('pclk'))), mem_clock_mhz: mean(busy(col('mclk'))), power_w: mean(busy(col('pwr'))),
+    fp64_pipe_utilisation_derived: (F * rate) / U, dmon_header: head };
+  console.log('counters at the filled point: ' + JSON.stringify(counters));
+}
+const res = { world: w, level: 2, dirs: ND, nrad, rows, filled, counters };
 writeFileSync(join(dir, 'result.json'), JSON.stringify(res, null, 1));
 console.log(filled ? `L2G9 ${w}: filled at N = ${filled.N} resident points, ${filled.rate.toFixed(0)} points/s (the next two doublings add ${(100 * rows[rows.indexOf(filled) + 1].gain).toFixed(1)} % and ${(100 * rows[rows.indexOf(filled) + 2].gain).toFixed(1)} %)` : `L2G9 ${w}: NO PLATEAU before N = ${rows[rows.length - 1].N}`);
 process.exit(filled ? 0 : 1);

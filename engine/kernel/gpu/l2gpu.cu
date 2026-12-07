@@ -279,6 +279,18 @@ int main(int argc, char **argv) {
     else { fprintf(stderr, "unknown option %s\n", k.c_str()); return 2; }
   }
   const double tstart = now();
+  // the L1/shared split of the point kernel: L2GPU_CARVEOUT percent shared (unset: the driver chooses); placement only
+  if (getenv("L2GPU_CARVEOUT")) CK(cudaFuncSetAttribute(kpoint, cudaFuncAttributePreferredSharedMemoryCarveout, atoi(getenv("L2GPU_CARVEOUT"))));
+  if (mode == "occ") {
+    // occupancy of the point kernel (theoretical, from its registers and block size), for L2G9's report
+    cudaFuncAttributes fa; CK(cudaFuncGetAttributes(&fa, kpoint));
+    cudaDeviceProp pr; CK(cudaGetDeviceProperties(&pr, 0));
+    int nb = 0; CK(cudaOccupancyMaxActiveBlocksPerMultiprocessor(&nb, kpoint, o.bs, 0));
+    printf("{\"regs\":%d,\"local_bytes\":%zu,\"bs\":%d,\"blocks_per_sm\":%d,\"threads_per_sm\":%d,\"max_threads_per_sm\":%d,\"sms\":%d,\"occupancy\":%.4f,\"resident_device\":%d,\"l2_bytes\":%d}\n",
+           fa.numRegs, fa.localSizeBytes, o.bs, nb, nb * o.bs, pr.maxThreadsPerMultiProcessor, pr.multiProcessorCount,
+           (double)(nb * o.bs) / pr.maxThreadsPerMultiProcessor, nb * o.bs * pr.multiProcessorCount, pr.l2CacheSize);
+    return 0;
+  }
   if (mode == "tables") {
     uint64_t *d; CK(cudaMalloc(&d, (L2_GL_WORDS + L2_EXP4_WORDS) * 8));
     ktables<<<1, 64>>>(d); CK(cudaDeviceSynchronize());

@@ -22,6 +22,16 @@ const plant = opt('--plant', null);
 const passOpts = [];
 for (const k of ['--bs', '--shape', '--chunk', '--shards', '--budget']) if (a.includes(k)) passOpts.push(k, opt(k));
 
+// SPEC_L2 section 12: the first act of a slice, before the CUDA context opens: no LOCK-ENTROPY or ARRAY-DRIVE-1 GPU
+// phase running or waiting, and no process on the GPU; otherwise exit 75 (resubmit) without touching the device
+{
+  const { execFileSync } = await import('node:child_process');
+  let st = '';
+  try { st = execFileSync(process.env.HOME + '/.local/bin/grace-sched', ['status']).toString(); } catch {}
+  const blocking = st.split('\n').filter((l) => /holon:(LOCK-ENTROPY|ARRAY-DRIVE-1)/.test(l) && /GPU|gpu/.test(l));
+  const smi = execFileSync('nvidia-smi', ['--query-compute-apps=pid', '--format=csv,noheader']).toString().trim();
+  if (blocking.length || smi) { console.error('GPU not free (' + (blocking[0] || 'nvidia-smi: ' + smi) + '): resubmit'); process.exit(75); }
+}
 const t0 = performance.now();
 const X = await wasmKernel();
 if (X.l2_world(kind, mask, off) !== 1 || X.l2_level(level) !== 1) throw new Error('refused');

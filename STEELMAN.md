@@ -427,7 +427,7 @@ that confirm that content confirm the frame as much as the others.
 | strong CP (`theta_QCD`) | open | open | partly: unobservable at rank one (two massless families); the walk carries no phase and is its own mirror; the breaking must keep it (campaigns 131, 135) |
 | neutrino masses exist | open | derived (seesaw) | derived (seesaw) |
 | neutrino mass values | measured | measured | partly: all three stated with no neutrino measurement, `2.24`, `8.96`, `50.17` meV; the form `1 / g^2` from the moving read and the seesaw; the choice of the three patterns owed |
-| matter over antimatter | open | partly: mechanism, size fitted by a CP phase | partly: mechanism with no CP phase; the size, the horizon and tan beta are one relation, closing at tan beta near `52` |
+| matter over antimatter | open | partly: mechanism, size fitted by a CP phase | partly: mechanism with no CP phase, and antimatter's opposite step order derived from CPT; the loop closes on the measured horizon at tan beta `51.9`, giving `K = 2.86`, the lightest neutrino `2.24` meV and the sum `61.37` meV as outputs |
 | dark energy | measured | measured | derived: `Lambda x cell area = 3 / N^2`, share `(n / N)^2 = 0.685`, `w = -1`; a fixed core and a priced record |
 | dark matter | open | partly: a candidate | derived: the complete sixteen, balanced in every charge, one for each baryon; dark to baryon `16/3 = 5.333` (measured `5.364 +- 0.065`) |
 | proton stability | derived (an accidental symmetry) | assumed (must be arranged) | derived (stable at tree level behind the wall) |
@@ -485,7 +485,8 @@ Worked by hand from pieces already on the record (`conformance/unify/TABLE_ROWS1
 - **One coupling, not two.** The scale where the forces meet is the Higgs value squared over the dark-energy
   scale, `1.353e16` GeV. With `alpha_em` alone: `sin^2 theta_W = 0.2317` (measured `0.2312`) and
   `alpha_s = 0.1179` (measured `0.1180 +- 0.0009`). Read the other way, the same relation gives the expansion
-  rate from two couplings to about a tenth. The engine's two-loop run from the new starting point is owed.
+  rate from two couplings to about a tenth. The engine's two-loop run from that scale with `alpha_em` alone gives `alpha_s = 0.11793` and `sin^2 theta_W = 0.23165`
+  (`TABLE_ROWS2_RESULTS.md`).
 - **All three neutrino masses.** `2.24`, `8.96` and `50.17` meV, gaps `7.529e-5` and `2.5118e-3 eV^2` against the
   measured `7.49 +- 0.19` and `2.513 +- 0.020`, with no neutrino measurement put in. The rule's form, mass as
   `1 / g^2`, follows from the keystone's moving read (time in the plane goes as `1 / g`) and the seesaw (which
@@ -494,6 +495,16 @@ Worked by hand from pieces already on the record (`conformance/unify/TABLE_ROWS1
   `125.25`.
 - **Strong CP.** At rank one two families are massless and the angle cannot be observed. What breaks rank one
   must leave it so while giving the quark mixing its phase: a kill condition for campaigns 131 and 135.
+- **The excess, the horizon and the neutrinos close together.** Run on the engine (`conformance/unify/TABLE_ROWS2_RESULTS.md`):
+  with the measured horizon not an input, the loop of the walk, the joining relation and the lightest neutrino closes on
+  the measured horizon at tan beta `51.9`, and there gives the washout `K = 2.86`, the heavy state's epoch `1.35e16` GeV,
+  the lightest neutrino `2.24` meV and the sum `61.37` meV: the values the frame states, now as outputs. Owed: the same
+  coupling puts the top at `178.5` GeV there, where tan beta `48.9` fits the top (`172.57`); the gap is about 3 in tan
+  beta.
+- **Antimatter takes the other step order, from CPT.** Write a read as a reversible step of the particle with a
+  bath; the antiparticle is the particle run backward and conjugated. When each step obeys CPT, the antiparticle's
+  frame is the read and then the travel, with the same read (`lean/CIRISHolon/Locks.lean`, `antiparticle_frame`;
+  `conformance/omega/ANTIPARTICLE_FRAME1_NOTE.md`). That is the step-order premise of the matter mechanism, derived.
 - **The join.** The keystone's coupling and the join's differ by `1.961` in the coupling and `3.845` in the
   washout. The neutrino rule's first two rates stand as `1 : 2`, which is `4` in the washout: four times the
   keystone's `0.745` is `2.979`, inside the join's band of `2.0245` to `4.0490`. Campaign 130 is frozen and reads

@@ -1,0 +1,231 @@
+== first_heat2_cosmo gates
+FIRST-HEAT-2 cosmology instrument (examples/first_heat2_cosmo.rs); stake conformance/omega/FIRST_HEAT2_STAKE.md; rulings draft FIRST_HEAT2_RULINGS2_DRAFT.md
+binary fingerprint (FNV-1a 64 of the executable): 8900a7e7be92612e
+inputs: M_Pl = 1.22089e19 GeV, M_red = 2.435323e18 GeV, g* = 228.75, h = 25.1066, r < 0.036, ln(1e10 A_s) = 3.044 +- 0.014, T_CMB = 2.7255 K, g*s0 = 3.909091
+
+=== G-A1 (clean)
+G-A1 t_Pl = hbar/M_Pl = 5.3912e-44 s (OBJECT.md prints 5.39e-44: ok)
+G-A1 g* = 106.75, a = 1: T_first = 2.08457e18 GeV; t(T_first) = 5.39125e-44 s; textbook 2.42 g*^-1/2 (T/MeV)^-2 = 5.39014e-44 s; the instrument's coefficient 2.42050 (printed 2.42: ok); t(T_first) = a t_Pl: true
+G-A1 g* = 106.75, a = 3.53: T_first = 1.10950e18 GeV; t(T_first) = 1.90311e-43 s; textbook 2.42 g*^-1/2 (T/MeV)^-2 = 1.90272e-43 s; the instrument's coefficient 2.42050 (printed 2.42: ok); t(T_first) = a t_Pl: true
+G-A1: pass
+G-A1 clean: GREEN
+
+=== G-B1 (clean)
+G-B1 de Sitter mode function (BD at tau = -200/k, RK4 to -1e-4/k): P_phi/H^2 = 2.5330296164e-2 (exact 1/(4 pi^2) = 2.5330295911e-2, rel 1.00e-8)
+G-B1 P_t at H = 4.7e13 GeV: 7.547667e-11; 2 H^2/(pi^2 M_red^2) = 7.547667e-11; |ratio - 1| = 9.999e-9 (<= 1e-5: true); T_max at r = 0.036, g* = 228.75: 4.78182e15 GeV (printed 4.78e15: ok)
+G-B1: pass
+G-B1 clean: GREEN
+
+=== G-B2 (clean)
+G-B2 history: de Sitter at H_inf = 4.7026e13 GeV for 70 e-folds, instant reheating to T_max = 4.7818e15 GeV, g*s = 228.75 to g*s0 = 3.9091; k* = 0.05 Mpc^-1 = 3.1975e-40 GeV today
+G-B2 the pivot exits N_* = 55.8830 e-folds before the end of de Sitter; k*/(aH) there = 1.000000000000001 (placed: true); route: scored under (i)-(v): the exit lies inside the stated epoch of superhorizon growth
+G-B2: pass
+G-B2 clean: GREEN
+
+=== G-F0 (clean)
+G-F0 masses (E's a = 1 spectrum) 1.8767e16, 4.6918e15, 8.3810e14 GeV; m_D = 205.0502 GeV, y = m_D/v_u = 1.178685; singular values [1.1786852178605933, 1.1786852178605933, 1.1786852178605933]; 1000 draws, seed 0x1170f005eed0001
+G-F0 max |eps_ia| = 6.245e-16; relative to y_max^2/(8 pi): 1.130e-14 (<= 1e-13: true); largest interference term |Im[...]| = 1.710e-14; max |sum_a eps_ia - eps_i(unflavoured)| = 8.656e-32; draws with max |eps| > 1e-3: 0
+G-F0: pass
+G-F0 clean: GREEN
+
+=== G-AR (clean)
+G-AR P_t,max = 0.036 A_s: 7.556051e-11 (printed 7.56e-11): ok
+G-AR T_max (GeV): 4.781820e15 (printed 4.78e15): ok
+G-AR T_max at ln(1e10 A_s) - 0.014: 4.765112e15 (printed 4.765e15): ok
+G-AR T_max at ln(1e10 A_s) + 0.014: 4.798585e15 (printed 4.799e15): ok
+G-AR A_s moves T_max by (%): 3.506132e-1 (printed 3.5e-1): ok
+G-AR T_max at r < 0.032 (GeV): 4.643068e15 (printed 4.64e15): ok
+G-AR H_inf (GeV): 4.702610e13 (printed 4.7e13): ok
+G-AR a = 1: T*/T_max: 3.924657e0 (printed 3.925e0): ok
+G-AR a = 1: T*/4.8e15: 3.909792e0 (printed 3.91e0): ok
+G-AR a = 1: r_equiv at T*: 8.541009e0 (printed 8.54e0): ok
+G-AR a = 1: S_req at T*: 4.214959e-3 (printed 4.2e-3): ok
+G-AR a = 1: 100 T* (GeV): 1.876700e18 (printed 1.877e18): ok
+G-AR a = 1: r_equiv at 100 T*: 8.541009e8 (printed 8.5e8): ok
+G-AR a = 1: S_req at 100 T*: 4.214959e-11 (printed 4.2e-11): ok
+G-AR a = 1: rho^(1/4) at 100 T* (GeV): 5.527513e18 (printed 5.5e18): ok
+G-AR M_red (GeV): 2.435323e18 (printed 2.44e18): ok
+G-AR a = 3.53: T*/T_max: 1.344007e0 (printed 1.344e0): ok
+G-AR a = 3.53: r_equiv at T*: 1.174651e-1 (printed 1.17e-1): ok
+G-AR a = 3.53: S_req at T*: 3.064740e-1 (printed 3.1e-1): ok
+G-AR a = 3.53: 100 T* (GeV): 6.426800e17 (printed 6.43e17): ok
+G-AR a = 3.53: r_equiv at 100 T*: 1.174651e7 (printed 1.2e7): ok
+G-AR a = 3.53: S_req at 100 T*: 3.064740e-9 (printed 3.1e-9): ok
+G-AR a = 3.53: rho^(1/4) at 100 T* (GeV): 1.892909e18 (printed 1.9e18): ok
+G-AR a = 3.53: rho^(1/4) at 100 T* / M_red: 7.772721e-1 (printed 7.8e-1): ok
+G-AR a = 1: n' at T*: 1.685678e4 (printed 1.69e4): ok
+G-AR a = 1: H/M_Pl at T*: 5.932330e-5 (printed 5.9e-5): ok
+G-AR a = 1: H(T*) (GeV): 7.242722e14 (printed 7.24e14): ok
+G-AR a = 1: 1/S_req, bath at T*: 2.372502e2 (printed 2.37e2): ok
+G-AR a = 1: 1/S_req, the record's start: 2.372502e10 (printed 2.4e10): ok
+G-AR rows: smallest T*/T_max (a = 3.71, tan beta 55): 1.007002e0 (printed 1.007e0): ok
+G-AR rows: largest T*/T_max (a = 1, tan beta 45): 5.961329e0 (printed 5.96e0): ok
+G-AR rows: S_req at the smallest: 9.724770e-1 (printed 9.7e-1): ok
+G-AR rows: S_req at the largest: 7.918221e-4 (printed 7.9e-4): ok
+G-AR rows: r_equiv at T*, smallest (F item 2): 3.701887e-2 (printed 3.7e-2): ok
+G-AR rows: r_equiv at T*, largest (F item 2): 4.546476e1 (printed 4.55e1): ok
+G-AR A1: first-frame T at a = 1 (GeV): 1.722928e18 (printed 1.723e18): ok
+G-AR A1: first-frame T at a = 3.53 (GeV): 9.170222e17 (printed 9.17e17): ok
+G-AR A1: first-frame z at a = 1: 1.089250e-2 (printed 1.09e-2): ok
+G-AR A1: first-frame z at a = 3.53: 7.008336e-3 (printed 7e-3): ok
+G-AR A1: Z0 = 0.01 after t = 0, a = 1 (frames = Planck times): 8.428392e-1 (printed 8.4e-1): ok
+G-AR A1: Z0 = 0.01 after t = 0, a = 3.53 (Planck times; RULING2-5): 7.186954e0 (printed 7.2e0): ok
+G-AR A1: gauge Gamma/H = 1 at alpha = 1/25 (GeV): 7.780507e14 (printed 8e14): ok
+G-AR A1: graviton Gamma/H ~ (T/M_Pl)^3 at the first frame, a = 1: 2.810425e-3 (printed 2.8e-3): ok
+G-AR A1: heavy-state washout W ~ K z^2/4 at z = 0.01, K = 2.864: 7.160000e-5 (printed 7e-5): ok
+G-AR A3: g*s today: 3.909091e0 (printed 3.909e0): ok
+G-AR A3: Delta N_eff at g*s = g*: 1.938155e-2 (printed 1.94e-2): ok
+G-AR A3: Delta N_eff at g*s = 240: 1.817976e-2 (printed 1.82e-2): ok
+G-AR A3: T_grav today (K) at g*s = g*: 7.020226e-1 (printed 7e-1): ok
+G-AR B (iv): pivot power k T/M_Pl^2 at the first frame, a = 1 (order of magnitude): 1.052600e-28 (printed 1e-28, order of magnitude): ok
+G-AR B: the pivot's 1/k at the first frame, in Planck lengths (order of magnitude): 1.340687e27 (printed 1e27, order of magnitude): ok
+G-AR F: m_D (GeV): 2.050502e2 (printed 2.051e2): ok
+G-AR F: z_B at K = 64.2 (BDP): 8.608878e0 (printed 8.61e0): ok
+G-AR F: kappa_f at K = 64.2 (BDP): 3.618665e-3 (printed 3.62e-3): ok
+G-AR F: epsilon the lightest needs: 1.889803e-5 (printed 1.89e-5): ok
+G-AR F: Davidson-Ibarra maximum, the lightest (a = 1): 7.921471e-2 (printed 7.9e-2): ok
+G-AR F: Davidson-Ibarra maximum, the lightest (a = 3.53): 2.712725e-2 (printed 2.7e-2): ok
+G-AR F: Davidson-Ibarra maximum, the record's state: 1.773800e0 (printed 1.77e0): ok
+G-AR F: epsilon / DI maximum: 2.385672e-4 (printed 2.4e-4): ok
+G-AR F: M3 / z_i^max (z_i^max = 6.70 cited, RULING2-12) (GeV): 1.250896e14 (printed 1.25e14): ok
+G-AR F: r_equiv at M3 / z_i^max: 1.685835e-8 (printed 1.7e-8): ok
+G-AR: 60 of 60 reproduced
+G-AR: pass
+G-AR clean: GREEN
+
+=== PLANT a1-one-over-h ON (G-A1): t = 1/H in place of 1/(2H); must miss the textbook t(T) and move z by sqrt 2
+G-A1 t_Pl = hbar/M_Pl = 5.3912e-44 s (OBJECT.md prints 5.39e-44: ok)
+G-A1 g* = 106.75, a = 1 [plant: t = 1/H]: T_first = 2.94802e18 GeV; t(T_first) = 5.39125e-44 s; textbook 2.42 g*^-1/2 (T/MeV)^-2 = 2.69507e-44 s; the instrument's coefficient 4.84099 (printed 2.42: MISS); t(T_first) = a t_Pl: true
+G-A1 g* = 106.75, a = 3.53 [plant: t = 1/H]: T_first = 1.56907e18 GeV; t(T_first) = 1.90311e-43 s; textbook 2.42 g*^-1/2 (T/MeV)^-2 = 9.51360e-44 s; the instrument's coefficient 4.84099 (printed 2.42: MISS); t(T_first) = a t_Pl: true
+G-A1 [plant] z(t = 1/H)/z(t = 1/(2H)) at a = 1, g* = 228.75: 0.7071067812 (1/sqrt 2 = 0.7071067812: true)
+G-A1: FAIL
+PLANT a1-one-over-h: G-A1 is RED (the plant convicts)
+
+=== PLANT b1-mpl ON (G-B1): M_Pl in place of M_red; must change P_t by 8 pi at fixed H and T_max by (8 pi)^(1/2) = 5.01 (both checked)
+G-B1 de Sitter mode function (BD at tau = -200/k, RK4 to -1e-4/k): P_phi/H^2 = 2.5330296164e-2 (exact 1/(4 pi^2) = 2.5330295911e-2, rel 1.00e-8)
+G-B1 [plant: M_Pl in place of M_red] P_t at H = 4.7e13 GeV: 3.003121e-12; 2 H^2/(pi^2 M_red^2) = 7.547667e-11; |ratio - 1| = 9.602e-1 (<= 1e-5: false); T_max at r = 0.036, g* = 228.75: 2.39725e16 GeV (printed 4.78e15: MISS)
+G-B1 [plant] P_t falls by 25.132741 (8 pi = 25.132741: true); T_max rises by 5.01326 ((8 pi)^(1/2) printed 5.01: true)
+G-B1: FAIL
+PLANT b1-mpl: G-B1 is RED (the plant convicts)
+
+=== PLANT b2-bath-first ON (G-B2): a history with the bath before the pivot's exit (the de Sitter epoch cut to 50 e-folds); must be flagged route (iv), not scored under (i)
+G-B2 history: de Sitter at H_inf = 4.7026e13 GeV for 50 e-folds [plant: the bath before the pivot's exit], instant reheating to T_max = 4.7818e15 GeV, g*s = 228.75 to g*s0 = 3.9091; k* = 0.05 Mpc^-1 = 3.1975e-40 GeV today
+G-B2 the pivot exits N_* = 55.8830 e-folds before the end of de Sitter; k*/(aH) there = 1.000000000000001 (placed: true); route: route (iv): the pivot is outside the horizon at the history's start; its tensors are the initial state's
+G-B2: FAIL (not scored under (i))
+PLANT b2-bath-first: G-B2 is RED (the plant convicts)
+
+=== PLANT f0-hier ON (G-F0): singular values 1, 0.5, 0.1 in place of one Dirac mass; must give |epsilon| > 1e-3
+G-F0 masses (E's a = 1 spectrum) 1.8767e16, 4.6918e15, 8.3810e14 GeV; m_D = 205.0502 GeV, y = m_D/v_u = 1.178685; singular values [1.0, 0.5, 0.1] [plant]; 1000 draws, seed 0x1170f005eed0001
+G-F0 max |eps_ia| = 1.072e-2; relative to y_max^2/(8 pi): 2.693e-1 (<= 1e-13: false); largest interference term |Im[...]| = 1.777e-1; max |sum_a eps_ia - eps_i(unflavoured)| = 4.337e-18; draws with max |eps| > 1e-3: 993
+G-F0 [plant] max |eps| over the draws > 1e-3: true
+G-F0: FAIL
+PLANT f0-hier: G-F0 is RED (the plant convicts)
+
+=== PLANT ar-gstar106 ON (G-AR): g* = 106.75 in place of 228.75 (the review's off-point); must miss the printed arithmetic
+G-AR [g* = 106.75] P_t,max = 0.036 A_s: 7.556051e-11 (printed 7.56e-11): ok
+G-AR [g* = 106.75] T_max (GeV): 5.785508e15 (printed 4.78e15): MISS
+G-AR [g* = 106.75] T_max at ln(1e10 A_s) - 0.014: 5.765294e15 (printed 4.765e15): MISS
+G-AR [g* = 106.75] T_max at ln(1e10 A_s) + 0.014: 5.805793e15 (printed 4.799e15): MISS
+G-AR [g* = 106.75] A_s moves T_max by (%): 3.506132e-1 (printed 3.5e-1): ok
+G-AR [g* = 106.75] T_max at r < 0.032 (GeV): 5.617633e15 (printed 4.64e15): MISS
+G-AR [g* = 106.75] H_inf (GeV): 4.702610e13 (printed 4.7e13): ok
+G-AR [g* = 106.75] a = 1: T*/T_max: 3.243795e0 (printed 3.925e0): MISS
+G-AR [g* = 106.75] a = 1: T*/4.8e15: 3.909792e0 (printed 3.91e0): ok
+G-AR [g* = 106.75] a = 1: r_equiv at T*: 3.985804e0 (printed 8.54e0): MISS
+G-AR [g* = 106.75] a = 1: S_req at T*: 9.032054e-3 (printed 4.2e-3): MISS
+G-AR [g* = 106.75] a = 1: 100 T* (GeV): 1.876700e18 (printed 1.877e18): ok
+G-AR [g* = 106.75] a = 1: r_equiv at 100 T*: 3.985804e8 (printed 8.5e8): MISS
+G-AR [g* = 106.75] a = 1: S_req at 100 T*: 9.032054e-11 (printed 4.2e-11): MISS
+G-AR [g* = 106.75] a = 1: rho^(1/4) at 100 T* (GeV): 4.568582e18 (printed 5.5e18): MISS
+G-AR [g* = 106.75] M_red (GeV): 2.435323e18 (printed 2.44e18): ok
+G-AR [g* = 106.75] a = 3.53: T*/T_max: 1.110845e0 (printed 1.344e0): MISS
+G-AR [g* = 106.75] a = 3.53: r_equiv at T*: 5.481705e-2 (printed 1.17e-1): MISS
+G-AR [g* = 106.75] a = 3.53: S_req at T*: 6.567299e-1 (printed 3.1e-1): MISS
+G-AR [g* = 106.75] a = 3.53: 100 T* (GeV): 6.426800e17 (printed 6.43e17): ok
+G-AR [g* = 106.75] a = 3.53: r_equiv at 100 T*: 5.481705e6 (printed 1.2e7): MISS
+G-AR [g* = 106.75] a = 3.53: S_req at 100 T*: 6.567299e-9 (printed 3.1e-9): MISS
+G-AR [g* = 106.75] a = 3.53: rho^(1/4) at 100 T* (GeV): 1.564521e18 (printed 1.9e18): MISS
+G-AR [g* = 106.75] a = 3.53: rho^(1/4) at 100 T* / M_red: 6.424285e-1 (printed 7.8e-1): MISS
+G-AR [g* = 106.75] a = 1: n' at T*: 2.467581e4 (printed 1.69e4): MISS
+G-AR [g* = 106.75] a = 1: H/M_Pl at T*: 4.052553e-5 (printed 5.9e-5): MISS
+G-AR [g* = 106.75] a = 1: H(T*) (GeV): 4.947721e14 (printed 7.24e14): MISS
+G-AR [g* = 106.75] a = 1: 1/S_req, bath at T*: 1.107168e2 (printed 2.37e2): MISS
+G-AR [g* = 106.75] a = 1: 1/S_req, the record's start: 1.107168e10 (printed 2.4e10): MISS
+G-AR [g* = 106.75] rows: smallest T*/T_max (a = 3.71, tan beta 55): 8.323038e-1 (printed 1.007e0): MISS
+G-AR [g* = 106.75] rows: largest T*/T_max (a = 1, tan beta 45): 4.927139e0 (printed 5.96e0): MISS
+G-AR [g* = 106.75] rows: S_req at the smallest: 2.083879e0 (printed 9.7e-1): MISS
+G-AR [g* = 106.75] rows: S_req at the largest: 1.696762e-3 (printed 7.9e-4): MISS
+G-AR [g* = 106.75] rows: r_equiv at T*, smallest (F item 2): 1.727547e-2 (printed 3.7e-2): MISS
+G-AR [g* = 106.75] rows: r_equiv at T*, largest (F item 2): 2.121689e1 (printed 4.55e1): MISS
+G-AR [g* = 106.75] A1: first-frame T at a = 1 (GeV): 2.084565e18 (printed 1.723e18): MISS
+G-AR [g* = 106.75] A1: first-frame T at a = 3.53 (GeV): 1.109502e18 (printed 9.17e17): MISS
+G-AR [g* = 106.75] A1: first-frame z at a = 1: 9.002836e-3 (printed 1.09e-2): MISS
+G-AR [g* = 106.75] A1: first-frame z at a = 3.53: 5.792508e-3 (printed 7e-3): MISS
+G-AR [g* = 106.75] A1: Z0 = 0.01 after t = 0, a = 1 (frames = Planck times): 1.233790e0 (printed 8.4e-1): MISS
+G-AR [g* = 106.75] A1: Z0 = 0.01 after t = 0, a = 3.53 (Planck times; RULING2-5): 1.052062e1 (printed 7.2e0): MISS
+G-AR [g* = 106.75] A1: gauge Gamma/H = 1 at alpha = 1/25 (GeV): 1.138950e15 (printed 8e14): MISS
+G-AR [g* = 106.75] A1: graviton Gamma/H ~ (T/M_Pl)^3 at the first frame, a = 1: 4.977565e-3 (printed 2.8e-3): MISS
+G-AR [g* = 106.75] A1: heavy-state washout W ~ K z^2/4 at z = 0.01, K = 2.864: 7.160000e-5 (printed 7e-5): ok
+G-AR [g* = 106.75] A3: g*s today: 3.909091e0 (printed 3.909e0): ok
+G-AR [g* = 106.75] A3: Delta N_eff at g*s = g*: 5.354424e-2 (printed 1.94e-2): MISS
+G-AR [g* = 106.75] A3: Delta N_eff at g*s = 240: 1.817976e-2 (printed 1.82e-2): ok
+G-AR [g* = 106.75] A3: T_grav today (K) at g*s = g*: 9.050700e-1 (printed 7e-1): MISS
+G-AR [g* = 106.75] B (iv): pivot power k T/M_Pl^2 at the first frame, a = 1 (order of magnitude): 1.195168e-28 (printed 1e-28, order of magnitude): ok
+G-AR [g* = 106.75] B: the pivot's 1/k at the first frame, in Planck lengths (order of magnitude): 1.428598e27 (printed 1e27, order of magnitude): ok
+G-AR [g* = 106.75] F: m_D (GeV): 2.050502e2 (printed 2.051e2): ok
+G-AR [g* = 106.75] F: z_B at K = 64.2 (BDP): 8.608878e0 (printed 8.61e0): ok
+G-AR [g* = 106.75] F: kappa_f at K = 64.2 (BDP): 3.618665e-3 (printed 3.62e-3): ok
+G-AR [g* = 106.75] F: epsilon the lightest needs: 1.889803e-5 (printed 1.89e-5): ok
+G-AR [g* = 106.75] F: Davidson-Ibarra maximum, the lightest (a = 1): 7.921471e-2 (printed 7.9e-2): ok
+G-AR [g* = 106.75] F: Davidson-Ibarra maximum, the lightest (a = 3.53): 2.712725e-2 (printed 2.7e-2): ok
+G-AR [g* = 106.75] F: Davidson-Ibarra maximum, the record's state: 1.773800e0 (printed 1.77e0): ok
+G-AR [g* = 106.75] F: epsilon / DI maximum: 2.385672e-4 (printed 2.4e-4): ok
+G-AR [g* = 106.75] F: M3 / z_i^max (z_i^max = 6.70 cited, RULING2-12) (GeV): 1.250896e14 (printed 1.25e14): ok
+G-AR [g* = 106.75] F: r_equiv at M3 / z_i^max: 7.867231e-9 (printed 1.7e-8): MISS
+G-AR: 21 of 60 reproduced
+G-AR: FAIL
+PLANT ar-gstar106: G-AR is RED (the plant convicts)
+
+=== GATES: clean gates all GREEN; plants all convict
+marker written: gates_green_cosmo.txt
+== first_heat2_cosmo read
+FIRST-HEAT-2 cosmology instrument (examples/first_heat2_cosmo.rs); stake conformance/omega/FIRST_HEAT2_STAKE.md; rulings draft FIRST_HEAT2_RULINGS2_DRAFT.md
+binary fingerprint (FNV-1a 64 of the executable): 8900a7e7be92612e
+inputs: M_Pl = 1.22089e19 GeV, M_red = 2.435323e18 GeV, g* = 228.75, h = 25.1066, r < 0.036, ln(1e10 A_s) = 3.044 +- 0.014, T_CMB = 2.7255 K, g*s0 = 3.909091
+
+=== A1, the first frame (t = a t_Pl, radiation era, g* = 228.75)
+  a = 1: T_first = M_Pl/sqrt(2 h a) = 1.72293e18 GeV; z_first = M/T = 0.010893; sqrt(2a/n') = 0.010893 (n' = 1.68568e4); rho^(1/4) = 5.0746e18 GeV = 2.084 M_red; Z0 = 0.01 is reached 0.8428 frames of a t_Pl (= 0.8428 Planck times) after t = 0
+  a = 3.53: T_first = M_Pl/sqrt(2 h a) = 9.17022e17 GeV; z_first = M/T = 0.007008; sqrt(2a/n') = 0.007008 (n' = 1.43739e5); rho^(1/4) = 2.7009e18 GeV = 1.109 M_red; Z0 = 0.01 is reached 2.0360 frames of a t_Pl (= 7.1870 Planck times) after t = 0
+  rates at the first frame (a = 1): gauge Gamma/H = 1 only below alpha^2 M_Pl/h = 7.781e14 GeV; graviton Gamma/H ~ (T/M_Pl)^3 = 2.810e-3; heavy-state washout W ~ K z^2/4 = 7.16e-5 at z = 0.01. An initial condition, not equilibration
+
+=== A3, a thermal graviton start (a prediction; read against a measurement only when a bound with a stated uncertainty is opened)
+  g*s today = 2 + (7/8) 2 3 (4/11) = 3.909091 [RULING2-8]; Delta N_eff = (8/7)(11/4)^(4/3)(g*s0/g*s)^(4/3) = 0.01938 at g*s = 228.75, 0.01818 at 240 (three heavy neutrino superfields); T_grav = T_CMB (g*s0/g*s)^(1/3) = 0.7020 K (T_CMB = 2.7255 K)
+
+=== B's arithmetic (B itself: B-BLOCKED, recorded at freeze, at both widths)
+  P_t,max = r A_s = 7.5561e-11; T_max = 4.78182e15 GeV (V^(1/4) = 1.4084e16, H_inf = 4.7026e13); A_s +-1 sigma moves T_max by -0.349 % / +0.351 %, S_req by about 1.40 %; r < 0.032: T_max = 4.6431e15
+  the record's rows: a, tan beta, T*, T*/T_max, r_equiv at T*, S_req at T* (S_req at 100 T* is 1e-8 of it); S_req at r < 0.032 beside
+    a = 1    tan beta 50: T* = 1.8767e16  T*/T_max = 3.9247  r_equiv = 8.5410e0  S_req = 4.2150e-3  (100 T*: 4.215e-11)  [r < 0.032: S_req = 3.7466e-3]
+    a = 2    tan beta 50: T* = 1.0210e16  T*/T_max = 2.1352  r_equiv = 7.4823e-1  S_req = 4.8114e-2  (100 T*: 4.811e-10)  [r < 0.032: S_req = 4.2768e-2]
+    a = 3.25 tan beta 50: T* = 6.8586e15  T*/T_max = 1.4343  r_equiv = 1.5236e-1  S_req = 2.3628e-1  (100 T*: 2.363e-9)  [r < 0.032: S_req = 2.1003e-1]
+    a = 3.53 tan beta 50: T* = 6.4268e15  T*/T_max = 1.3440  r_equiv = 1.1747e-1  S_req = 3.0647e-1  (100 T*: 3.065e-9)  [r < 0.032: S_req = 2.7242e-1]
+    a = 3.71 tan beta 50: T* = 6.1825e15  T*/T_max = 1.2929  r_equiv = 1.0060e-1  S_req = 3.5786e-1  (100 T*: 3.579e-9)  [r < 0.032: S_req = 3.1810e-1]
+    a = 1    tan beta 45: T* = 2.8506e16  T*/T_max = 5.9613  r_equiv = 4.5465e1  S_req = 7.9182e-4  (100 T*: 7.918e-12)  [r < 0.032: S_req = 7.0384e-4]
+    a = 2    tan beta 45: T* = 1.4821e16  T*/T_max = 3.0994  r_equiv = 3.3223e0  S_req = 1.0836e-2  (100 T*: 1.084e-10)  [r < 0.032: S_req = 9.6319e-3]
+    a = 3.25 tan beta 45: T* = 9.5353e15  T*/T_max = 1.9941  r_equiv = 5.6920e-1  S_req = 6.3246e-2  (100 T*: 6.325e-10)  [r < 0.032: S_req = 5.6219e-2]
+    a = 3.53 tan beta 45: T* = 8.8619e15  T*/T_max = 1.8532  r_equiv = 4.2466e-1  S_req = 8.4775e-2  (100 T*: 8.477e-10)  [r < 0.032: S_req = 7.5355e-2]
+    a = 3.71 tan beta 45: T* = 8.4820e15  T*/T_max = 1.7738  r_equiv = 3.5639e-1  S_req = 1.0101e-1  (100 T*: 1.010e-9)  [r < 0.032: S_req = 8.9790e-2]
+    a = 1    tan beta 55: T* = 1.2099e16  T*/T_max = 2.5302  r_equiv = 1.4755e0  S_req = 2.4399e-2  (100 T*: 2.440e-10)  [r < 0.032: S_req = 2.1688e-2]
+    a = 2    tan beta 55: T* = 7.2415e15  T*/T_max = 1.5144  r_equiv = 1.8934e-1  S_req = 1.9013e-1  (100 T*: 1.901e-9)  [r < 0.032: S_req = 1.6901e-1]
+    a = 3.25 tan beta 55: T* = 5.2352e15  T*/T_max = 1.0948  r_equiv = 5.1721e-2  S_req = 6.9605e-1  (100 T*: 6.960e-9)  [r < 0.032: S_req = 6.1871e-1]
+    a = 3.53 tan beta 55: T* = 4.9677e15  T*/T_max = 1.0389  r_equiv = 4.1933e-2  S_req = 8.5852e-1  (100 T*: 8.585e-9)  [r < 0.032: S_req = 7.6313e-1]
+    a = 3.71 tan beta 55: T* = 4.8153e15  T*/T_max = 1.0070  r_equiv = 3.7019e-2  S_req = 9.7248e-1  (100 T*: 9.725e-9)  [r < 0.032: S_req = 8.6442e-1]
+  the textbook history (assumptions (i) to (v), de Sitter at H_inf, instant reheating to T_max) places the pivot's exit N_* = 55.883 e-folds before the bath
+  the walk's first frame (a = 1): the pivot's 1/k_phys = 1.341e27 Planck lengths against a Hubble length 1/H = 2a = 2 Planck lengths; k T/M_Pl^2 = 1.05e-28 (order of magnitude only). Arithmetic the stake prints under route (iv); no route is assigned: the record states no history before the radiation era
+    BRANCH (a = 1): B-BLOCKED (recorded at freeze; the record gives no expansion history before the radiation era and no tensor sector on the walk)
+    BRANCH (a = 3.53): B-BLOCKED (recorded at freeze; as above)
+
+=== F0, one Dirac mass for all three heavy states (an identity in the model, not a measurement)
+  one Dirac mass (y = 1.17869), 1000 Haar draws: max |eps_ia| = 6.245e-16, relative 1.130e-14; largest interference term 1.710e-14; flavoured sum vs unflavoured 8.66e-32
+  singular values 1, 0.5, 0.1 (the separating case): max |eps_ia| = 1.072e-2, relative 2.693e-1; largest term 1.777e-1; 993 of 1000 draws above 1e-3; flavoured sum vs unflavoured 4.34e-18
+    F0: HOLDS (with one Dirac mass the one-loop CP asymmetry is zero, flavoured and unflavoured, to 1.1e-14 relative on 1000 draws) [the identity does not depend on RULING2-9's loop functions; the separating case's size does]
+cosmo rc 0

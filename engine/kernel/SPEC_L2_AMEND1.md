@@ -1,7 +1,7 @@
 # SPEC_L2, amendment 1: the kernel on the GPU, bit for bit, filling the card
 
-FROZEN 2026-12-07, after one adversarial review (eight must-fix items and three notes, all applied). To be committed alone, after one review, before any GPU code of this tier
-is written. `SPEC_L2.md`, its rulings (`SPEC_L2_RULINGS.md`) and amendment R7 stand in every line this file does not
+FROZEN 2026-12-07, after one adversarial review (eight must-fix items and three notes, all applied). Committed alone, before any GPU code of this tier was
+written. `SPEC_L2.md`, its rulings (`SPEC_L2_RULINGS.md`) and amendment R7 stand in every line this file does not
 replace. The research lead's word, which this amendment carries: the production kernel is the kernel on the GPU, every
 campaign runs there, and "the kernel is not the win, filling the 4090 with parallel meshed kernels is".
 

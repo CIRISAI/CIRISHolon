@@ -2039,7 +2039,7 @@ fn ga3(ctx: &Ctx) -> (bool, String) {
     (
         has_x && has_diag,
         format!(
-            "P (x) X: {} order-3 colour-commuting elements outside <K>, 1 (x) X among them: {}; U(3k): group of order {}, {} order-3 colour-commuting elements outside <K>, the diagonal translation among them: {}",
+            "P (x) X: {} order-3 colour-commuting elements outside <K>, 1 (x) X among them: {}; U(3k): group of order {}, {} order-3 colour-commuting elements outside <K>, the diagonal translation among them (matched as the element with start shift j = 0): {}",
             ox.len(), has_x, gu.len(), ou.len(), has_diag
         ),
     )

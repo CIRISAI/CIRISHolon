@@ -1,0 +1,12 @@
+N      1024     30084 points/s  
+N      2048     55302 points/s  gain 83.8 %
+N      4096    100976 points/s  gain 82.6 %
+N      8192    155638 points/s  gain 54.1 %
+N     16384    169310 points/s  gain 8.8 %
+N     32768    134443 points/s  gain -20.6 %
+N     65536    150917 points/s  gain 12.3 %
+N    131072    174365 points/s  gain 15.5 %
+N    262144    177989 points/s  gain 2.1 %
+N    524288    180397 points/s  gain 1.4 %
+counters at the filled point: {"rate":173083.93052350296,"occupancy":{"regs":152,"local_bytes":60496,"bs":128,"blocks_per_sm":3,"threads_per_sm":384,"max_threads_per_sm":1536,"sms":76,"occupancy":0.25,"resident_device":29184,"l2_bytes":67108864},"dmon_samples":9,"sm_pct_mean":86.66666666666667,"mem_pct_mean":78.55555555555556,"sm_clock_mhz":1060,"mem_clock_mhz":6223.222222222223,"power_w":68.11111111111111,"fp64_pipe_utilisation_derived":0.20265185837483296,"dmon_header":["gpu","pwr","gtemp","mtemp","sm","mem","enc","dec","jpg","ofa","mclk","pclk","fb","bar1","ccpm"]}
+L2G9 P: filled at N = 131072 resident points, 174365 points/s (the next two doublings add 2.1 % and 1.4 %)

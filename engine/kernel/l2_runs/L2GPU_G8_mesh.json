@@ -1,0 +1,75 @@
+{
+ "P_L1": {
+  "runs": [
+   {
+    "name": "a_bs32",
+    "same": true,
+    "secs": 8.1073
+   },
+   {
+    "name": "a_bs64",
+    "same": false,
+    "secs": 8.1203
+   },
+   {
+    "name": "a_bs128",
+    "same": false,
+    "secs": 8.2057
+   },
+   {
+    "name": "a_bs256",
+    "same": false,
+    "secs": 7.8925
+   },
+   {
+    "name": "b_A_dirblock",
+    "same": false,
+    "secs": 10.6606
+   },
+   {
+    "name": "b_B_points128_chunk997",
+    "same": false,
+    "secs": 9.4319
+   },
+   {
+    "name": "b_C_whole",
+    "same": false,
+    "secs": 8.8492
+   },
+   {
+    "name": "d_shards1",
+    "same": false,
+    "secs": 8.8429
+   },
+   {
+    "name": "d_shards3",
+    "same": false,
+    "secs": 9.0261
+   },
+   {
+    "name": "d_shards7",
+    "same": false,
+    "secs": 9.2675
+   },
+   {
+    "name": "c_worlds1",
+    "same": false,
+    "secs": 8.8401
+   },
+   {
+    "name": "c_worlds2",
+    "same": false,
+    "secs": 8.8642
+   },
+   {
+    "name": "c_worlds8",
+    "same": false,
+    "secs": 9.0418
+   }
+  ],
+  "others_equal": 304,
+  "others": 304,
+  "ndir": 18816,
+  "nrad": 84
+ }
+}

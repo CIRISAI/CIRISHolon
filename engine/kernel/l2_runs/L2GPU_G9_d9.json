@@ -1,0 +1,147 @@
+{
+ "world": "d9",
+ "level": 2,
+ "dirs": 3000,
+ "nrad": 190,
+ "rows": [
+  {
+   "N": 1024,
+   "per_launch": 1024,
+   "launches": 600,
+   "points": 570000,
+   "secs_points": 38.8131,
+   "rate": 14685.763311871508,
+   "gain": null,
+   "gpu_seen_busy_before": false
+  },
+  {
+   "N": 2048,
+   "per_launch": 2048,
+   "launches": 300,
+   "points": 570000,
+   "secs_points": 20.896,
+   "rate": 27277.94793261868,
+   "gain": 0.8574416156202143,
+   "gpu_seen_busy_before": false
+  },
+  {
+   "N": 4096,
+   "per_launch": 4096,
+   "launches": 143,
+   "points": 570000,
+   "secs_points": 12.1015,
+   "rate": 47101.59897533364,
+   "gain": 0.7267280915588978,
+   "gpu_seen_busy_before": false
+  },
+  {
+   "N": 8192,
+   "per_launch": 8192,
+   "launches": 70,
+   "points": 570000,
+   "secs_points": 8.2485,
+   "rate": 69103.47335879251,
+   "gain": 0.46711523307268,
+   "gpu_seen_busy_before": false
+  },
+  {
+   "N": 16384,
+   "per_launch": 16384,
+   "launches": 35,
+   "points": 570000,
+   "secs_points": 7.4738,
+   "rate": 76266.42404131767,
+   "gain": 0.10365543632422591,
+   "gpu_seen_busy_before": false
+  },
+  {
+   "N": 32768,
+   "per_launch": 32768,
+   "launches": 18,
+   "points": 570000,
+   "secs_points": 8.6924,
+   "rate": 65574.52487230225,
+   "gain": -0.14019143159541658,
+   "gpu_seen_busy_before": false
+  },
+  {
+   "N": 65536,
+   "per_launch": 65536,
+   "launches": 9,
+   "points": 570000,
+   "secs_points": 7.6891,
+   "rate": 74130.91259055026,
+   "gain": 0.13048341158262966,
+   "gpu_seen_busy_before": false
+  },
+  {
+   "N": 131072,
+   "per_launch": 131072,
+   "launches": 5,
+   "points": 570000,
+   "secs_points": 7.3359,
+   "rate": 77700.0777000777,
+   "gain": 0.048146784988890357,
+   "gpu_seen_busy_before": false
+  },
+  {
+   "N": 262144,
+   "per_launch": 262144,
+   "launches": 3,
+   "points": 570000,
+   "secs_points": 7.1681,
+   "rate": 79518.97992494525,
+   "gain": 0.02340927163404527,
+   "gpu_seen_busy_before": false
+  }
+ ],
+ "filled": {
+  "N": 65536,
+  "per_launch": 65536,
+  "launches": 9,
+  "points": 570000,
+  "secs_points": 7.6891,
+  "rate": 74130.91259055026,
+  "gain": 0.13048341158262966,
+  "gpu_seen_busy_before": false
+ },
+ "counters": {
+  "rate": 74025.97402597402,
+  "occupancy": {
+   "regs": 152,
+   "local_bytes": 60496,
+   "bs": 128,
+   "blocks_per_sm": 3,
+   "threads_per_sm": 384,
+   "max_threads_per_sm": 1536,
+   "sms": 76,
+   "occupancy": 0.25,
+   "resident_device": 29184,
+   "l2_bytes": 67108864
+  },
+  "dmon_samples": 10,
+  "sm_pct_mean": 100,
+  "mem_pct_mean": 86.77777777777777,
+  "sm_clock_mhz": 1084.5,
+  "mem_clock_mhz": 6201,
+  "power_w": 67.1,
+  "fp64_pipe_utilisation_derived": 0.20337920779220778,
+  "dmon_header": [
+   "gpu",
+   "pwr",
+   "gtemp",
+   "mtemp",
+   "sm",
+   "mem",
+   "enc",
+   "dec",
+   "jpg",
+   "ofa",
+   "mclk",
+   "pclk",
+   "fb",
+   "bar1",
+   "ccpm"
+  ]
+ }
+}

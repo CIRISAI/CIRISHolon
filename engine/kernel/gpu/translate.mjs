@@ -390,7 +390,8 @@ const structDefs = [...structs].map((s) => {
 });
 
 // ---- constants tables, by bits, from the fragments
-const srcDir = join(dirname(wasmPath), 'src');
+// the constants tables come from the kernel's own fragments (a planted kernel.wasm copy carries the same tables)
+const srcDir = join(here, '..', 'src');
 function watGlobals(file) {
   const t = readFileSync(file, 'utf8');
   return [...t.matchAll(/\(global \$(L2_\S+) f64 \(f64\.const (\S+)\)\)/g)].map((m) => ({ name: m[1], bits: f64bits(m[2]) }));

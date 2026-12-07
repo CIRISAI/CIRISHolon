@@ -39,6 +39,9 @@ holon-chem = { path = "../holon-chem" }
 holon-resource = { path = "../holon-resource" }
 holon-device = { path = "../holon-device" }
 q8-mps = { path = "../q8-mps" }
+# ARRAY-DRIVE-1: NVML is dlopen'd by hand (cudarc has no NVML binding); run records are JSON.
+libloading = "0.8"
+serde_json = "1"
 
 # dynamic-loading: libcuda.so is dlopen'd at RUN time, so a build needs no CUDA
 # stub libraries and no toolkit — only running does. cuda-13000 matches the
@@ -54,6 +57,10 @@ features = ["std", "driver", "nvrtc", "dynamic-loading", "cuda-13000"]
 
 [profile.release]
 debug = true
+
+[[bin]]
+name = "array-drive1"
+path = "src/bin/array-drive1.rs"
 
 [[bin]]
 name = "gpu-bench"

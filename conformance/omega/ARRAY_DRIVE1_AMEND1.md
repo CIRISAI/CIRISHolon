@@ -22,7 +22,7 @@ read; none of that is a measurement on a chip.
   ordered by distance (G-WAVE green on P0), and the driven block changes how that front crosses it in the walk's
   kind: **SPEED-SLAB-ONLY+ or SPEED-INTERIOR+**, and **REFLECT-SLAB-AND-WALLS or REFLECT-SLAB-ONLY**. These are
   section 10's in-kind expectations, promoted from "the walk's kind, not the prediction for the chip" to the
-  prediction for the chip. On BUILD the lead's expectation is BUILD-GROWS where a candidate passes CHAR.
+  prediction for the chip. On BUILD the lead's expectation is BUILD-RES where a candidate passes CHAR.
 - **The drafter's, kept as written with its five reasons:** SPEED-NOWAVE, REFLECT-NOWAVE, BUILD-NONE. Its
   reasons are measurements in the instrument's own record and stay in section 12 unchanged.
 

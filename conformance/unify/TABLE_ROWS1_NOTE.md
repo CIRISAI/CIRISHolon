@@ -116,7 +116,43 @@ three-word set against the sixteen-word set), and that one sixteen is laid down 
    and `8/23`. Whether the walk's read spreads it this way is a run; the first-heat instrument uses the
    standard count.
 
-## 6. Not reached by hand
+## 6. The remainder, tracked down by hand (`table_rows1/remainder.mjs`, output `remainder.txt`)
 
-The size of the matter excess (it waits on the first frame, campaign 117), the quark mixing (campaign 135),
-the first and second family masses (campaign 131), and the early universe's ripples (campaign 117).
+**The size of the matter excess.** The join reads `eta` as the horizon, and the record has it at three values
+of tan beta: `1.8899`, `1.4512`, `0.6367` of the measured horizon at `48.9`, `50`, `55`. It is exactly `1` at
+tan beta `51.8` to `52.3` (parabola and straight line through the three points). So the excess, the horizon
+and tan beta are one relation with no slack: given tan beta near `52` the measured excess is the measured
+horizon. Owed: the join run at tan beta `52`, and the top and bottom masses there.
+
+**The join against the keystone.** They differ by `1.961` in the coupling and `3.845` in the washout. The
+neutrino rule's first two rates are `1 : 2`, which is `4` in the washout: `4 x 0.74466 = 2.979`, inside the
+join's band of `2.02450` to `4.04901`; twice the keystone's `104.574` GeV is `209.148` GeV against the join's
+`205.050` (band `172.426` to `243.847`). Campaign 130 reads it. Noticed after its freeze; the stake is as frozen.
+
+**The neutrino rule's signs.** With the read a plane moving at light's speed and the dose its time on a
+pattern, every sign has a place:
+
+| pattern | `g = 1 - v` | mass, lightest `= 1` | what it is |
+|---|---|---|---|
+| fast, with the read | `0` | unbounded | the read never leaves it: the heavy state, the copy the keystone's read sits on |
+| period 3 or 6, with the read | `0.4226` | `22.392` | the third neutrino |
+| at rest (and 3 or 6 with no part along the line) | `1` | `4` | the second |
+| period 3 or 6, against the read | `1.5774` | `1.608` | the stake's R3: a fourth state at `3.60` meV, or the mirror reading of the third |
+| fast, against the read | `2` | `1` | the lightest |
+
+The fast pattern moving with the read is not a choice left out: it is the heavy state itself. What is still
+owed is R3, the fourth row. Antimatter is the frame read backward, which turns "against the read" into "with
+the read"; whether that makes the fourth row the third's own mirror and not a new state is a run.
+
+**The quark mixing and the lepton mixing, at rank one.** One read gives the same matrix to up and down, so the
+quark mixing matrix is the identity: the measured angles are small, `0.2250`, `0.0418`, `0.0037`, and all of
+them belong to the breaking (campaign 135). The neutrinos get their masses from the rule, pattern by pattern,
+not from the read's matrix, so the leptons are not aligned and their mixing is large. The heavy direction is
+`(1, 1, 1) / sqrt 3`, a third on each copy. CONVERGENT FINDING: Fritzsch and Xing's democratic mixing,
+`sin^2 theta_23 = 2/3`, `sin^2 theta_12 = 1/2`, `theta_13 = 0`, against the measured `0.45` to `0.56`, `0.307`,
+`0.022`. Small quark mixing and large lepton mixing come out at this order; the solar angle and `theta_13` do
+not, and belong to the breaking.
+
+**The last coupling and the early universe's ripples.** Nothing on the record reaches the value of the one
+coupling still measured, or the size and tilt of the ripples. The second waits on the first frame (campaign
+117). These two, with the light families' masses, are what is left.

@@ -75,10 +75,15 @@ fn idle_record() -> (Value, Vec<(u32, String, String)>) {
     let (procs, raw) = device_processes();
     let compute = sh("nvidia-smi", &["--query-compute-apps=pid,process_name,used_memory", "--format=csv"]);
     let grace = sh(&format!("{}/.local/bin/grace-sched", std::env::var("HOME").unwrap_or_default()), &["status"]);
-    let others: Vec<(u32, String, String)> = procs.iter().filter(|(p, _, _)| *p != me).cloned().collect();
+    // Amendment 3: the display server (type G, name ending /Xorg) may be listed; it is recorded as excepted and
+    // voids only through a utilisation sample inside the trial.
+    let is_xorg = |t: &str, n: &str| t == "G" && n.ends_with("/Xorg");
+    let excepted: Vec<(u32, String, String)> = procs.iter().filter(|(p, t, n)| *p != me && is_xorg(t, n)).cloned().collect();
+    let others: Vec<(u32, String, String)> = procs.iter().filter(|(p, t, n)| *p != me && !is_xorg(t, n)).cloned().collect();
     (
         json!({
             "own_pid": me,
+            "excepted": excepted.iter().map(|(p, t, n)| json!({"pid": p, "type": t, "name": n})).collect::<Vec<_>>(),
             "processes": procs.iter().map(|(p, t, n)| json!({"pid": p, "type": t, "name": n})).collect::<Vec<_>>(),
             "others": others.iter().map(|(p, t, n)| json!({"pid": p, "type": t, "name": n})).collect::<Vec<_>>(),
             "compute_apps_csv": compute,
@@ -235,8 +240,15 @@ struct TrialOut {
 fn run_one(ins: &Instrument, nv: &Nvml, plan: &TrialPlan, sensors: &[usize], source: &[usize]) -> TrialOut {
     let (idle_b, others_b) = idle_record();
     let snap_b = nv.snapshot();
+    // Amendment 3: the power state that enters the clock rule is read in the last 300 ms of the pre-settle.
+    let pre_ns = plan.presettle_ns;
+    let pre_reader = std::thread::spawn(move || {
+        std::thread::sleep(std::time::Duration::from_nanos(pre_ns.saturating_sub(250_000_000)));
+        Nvml::open(0).ok().map(|n| n.snapshot())
+    });
     let raw = ins.run_trial(plan).expect("trial");
     let snap_a = nv.snapshot();
+    let snap_p = pre_reader.join().ok().flatten();
     let (idle_a, others_a) = idle_record();
     let putil = nv.process_utilization(raw.cpu_us_start);
     let me = std::process::id();
@@ -258,7 +270,10 @@ fn run_one(ins: &Instrument, nv: &Nvml, plan: &TrialPlan, sensors: &[usize], sou
         _ => None,
     };
     let clk = grid::clock_rule(&raw.acc, sensors, source, win);
-    let pstate_changed = snap_b.pstate != snap_a.pstate;
+    let pstate_changed = match &snap_p {
+        Some(p) => p.pstate != snap_a.pstate,
+        None => true, // no reading at the end of the pre-settle: the trial is a clock void
+    };
     let void_clock = clk.void || pstate_changed;
     let void_idle = !others_b.is_empty() || !others_a.is_empty() || !putil_others.is_empty();
     let all: Vec<usize> = sensors.iter().chain(source.iter()).copied().collect();
@@ -276,7 +291,8 @@ fn run_one(ins: &Instrument, nv: &Nvml, plan: &TrialPlan, sensors: &[usize], sou
         "onset_ns_rel": g.onset_ns_rel, "off_ns_rel": g.off_ns_rel,
         "clock_void": clk.void, "clock_worst_dev": clk.worst_dev, "clock_worst_sm": clk.worst_sm,
         "clock_median_mhz": clk.median_mhz.iter().map(|(s, m)| json!([s, m])).collect::<Vec<_>>(),
-        "pstate_before": snap_b.pstate, "pstate_after": snap_a.pstate, "pstate_changed": pstate_changed,
+        "pstate_before": snap_b.pstate, "pstate_presettle_end": snap_p.as_ref().and_then(|p| p.pstate), "pstate_after": snap_a.pstate, "pstate_changed": pstate_changed,
+        "snapshot_presettle_end": snap_p.as_ref().map(|p| p.to_json()),
         "throttle_before": snap_b.throttle_bits, "throttle_after": snap_a.throttle_bits,
         "snapshot_before": snap_b.to_json(), "snapshot_after": snap_a.to_json(),
         "energy_mj": energy,

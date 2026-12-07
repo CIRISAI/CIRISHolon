@@ -21,7 +21,7 @@ esac
 PLANNED=$((LAST - FIRST + 1))
 voided=0
 for ((b=FIRST; b<=LAST; b++)); do
-  a=1
+  a=${ARRAY_DRIVE1_ATTEMPT0:-1}; ARRAY_DRIVE1_ATTEMPT0=1   # the first block of a resumed phase starts after its recorded attempts
   while true; do
     # Do not start a block while another process holds the GPU (Xorg excepted only by ruling).
     while true; do

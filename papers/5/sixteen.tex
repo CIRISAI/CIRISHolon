@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{pgfplots}\pgfplotsset{compat=1.16}
+\usepackage{xurl}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\bthree}{\mathbf 3^{*}}
+\begin{document}
+\title{Five bits of timing on a three-frame beat:\\ one generation of matter as a word}
+\author{Eric Moore\\ Independent researcher}
+\date{6 December 2026}
+\maketitle
+
+\begin{abstract}
+The sixteen left-handed states of one generation of the Standard Model with a right-handed neutrino are labelled by five yes/no bits under one parity rule. This is known structure, and this note arrives at it from a different side; we say first whose it is. The spinor of $SO(10)$ as strings of five signs is Wilczek and Zee's (1982), after the oscillator construction of Mohapatra and Sakita (1980), with the generation placed in it by Georgi and by Fritzsch and Minkowski. In Baez and Huerta's account (2010) the 32 states of a generation and its antiparticles are five-bit codes, the antiparticle being the flip of every bit; the electric charge in those bits, $Q=u-(r+g+b)/3$, follows from their table and is written explicitly by Hamilton and McMaken. Charge as a count over three, with colour as the place of the odd one out among three, is Harari's and Shupe's rishon table and Furey's number operator; with ON for their $T$ and OFF for their $V$, half of our table is the Harari--Shupe table entry for entry, and our frame count is Furey's operator. All of the mathematics in this note is that structure; the contribution is a \emph{reading} of it in the vocabulary of the three-frame beat of an earlier note. Three bits are read as a start phase and a count: which of the beat's three frames a thing's beat starts on, and how many frames come before the read. One more bit says in which of two beats the read falls, so a word has a read time $t=b+m/3$ beats, with $b$ the beat bit and $m$ the frame count. The fifth bit carries the weak isospin with the fourth and is fixed by the parity. We define $Q=t+c$, $T_3=(w_1-w_2)/2$ and $Y=Q-T_3$, and prove: the allowed words number sixteen and fall into groups of $1,3,3,1$ by frame count for each beat bit; in the groups of three, a quark's colour is the one frame after the read and an antiquark's anticolour the one frame before it, and the start phase is in bijection with each; $Q=t-1$ is the charge of Baez and Huerta's code in complemented colour bits; for a hypercharge affine in the counts the abelian anomaly conditions reduce to one linear condition; here they are equivalent to $\sum Q=0$, so $c=-1$ is minus the mean read time, a centring and not a prediction; at $c=-1$ the words carry exactly one generation with a right-handed neutrino, every anomaly condition holds, and every charge is a multiple of $1/3$. The opposite parity carries the conjugate generation. The count, the $1,3,3,1$ grouping, the sum of the charges and four anomaly sums are proved in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{The picture.} Take five light switches in a row. The first three describe one beat of three frames: they say which frame the beat starts on for this thing and how far it got before you looked, and the switches that are ON are the frames of that beat already done. The fourth says whether you looked in the first beat or the second. The fourth and fifth together carry the weak charge, and the fifth is not a time: it is set by a rule that an even number of switches must be OFF. That rule leaves sixteen settings. Sort them by how many of the first three switches are ON, none, one, two or three: the groups have sizes 1, 3, 3 and 1, twice, once for each position of the fourth switch. The groups of three are the three frames a beat can start on, and they are the colours. Give each setting the charge ``time of the look, in beats, minus one beat'': the sixteen settings then carry the charges of one family of matter. ``Minus one beat'' is not a result; it is the choice that makes the charges balance. The walk does not produce this assignment; the assignment is a known labelling of one family, renamed in clock words.
+
+\paragraph{The walk and the beat in two sentences, and the words used.} The walk of the earlier notes moves a two-component wave over a cubic lattice by one-direction shifts; one \emph{frame} is a fixed round of five such shifts, and the \emph{beat} is three frames in a row with the three lattice directions renamed cyclically between them, so that the same beat can be started on any of its three frames \cite{Paper3}. Nothing else about the walk is used here: only a timeline of two beats of three frames each. A \emph{read} is a stop on that timeline; the \emph{start phase} is the frame a thing's beat starts on; the \emph{frame count} is the number of frames done before the read; a \emph{word} is five bits recording these.
+
+\paragraph{Whose results these are.} The mathematics is old, and each piece of it was reached by others; the reading below lands on their tables exactly, which is what gives it any weight. \emph{The five-sign spinor.} Wilczek and Zee \cite{WZ} wrote the spinor of $SO(10)$ as strings of five signs; the oscillator construction of the spinor is Mohapatra and Sakita's \cite{MS}, and Grassmann-variable forms are in \cite{BBCLS,CG}; Georgi \cite{Georgi} and Fritzsch and Minkowski \cite{FM} put one generation with a right-handed neutrino in it; the $SU(5)$ content $\mathbf 5^{*}+\mathbf{10}$ and the hypercharge generator are Georgi and Glashow's \cite{GG}, and $B-L$ as a fourth colour is Pati and Salam's \cite{PS}. \emph{The five-bit code.} Baez and Huerta \cite{BH} describe one generation and its antiparticles as five-bit codes (isospin up, isospin down, red, green, blue) in $\Lambda\C^5$ (their Table~4), with the antiparticle as the flip of every bit and the left-handed states in the even grades; the textbook account they point to is Zee's \cite{Zee}. The charge in those bits follows from their table with $Q=I_3+Y/2$ (their hypercharge is twice ours: their quark doublet has $\tfrac13$, ours $\tfrac16$), and is written explicitly, $Q=z-(r+g+b)/3$, by Hamilton and McMaken \cite{HM}, who add a sixth bit for time. The split $1+3+3^{*}+1$ of eight states goes back to G\"unaydin and G\"ursey \cite{GuGu}. \emph{Charge as a count over three.} Harari \cite{Harari} and Shupe \cite{Shupe}, independently and back to back, built quarks and leptons from three constituents $T$ (charge $\tfrac13$) and $V$ (charge $0$): $TTT=e^{+}$, the three orderings of $TTV$ the three colours of $u$, of $TVV$ those of $\bar d$, $VVV=\nu$ (developed in \cite{HS,Zen}; braided by Bilson-Thompson \cite{BT}). Furey's number operator, ``divided by 3, mirrors the behaviour of electric charge'' \cite{Furey}. \emph{The identity.} With ON $=T$ and OFF $=V$, the four rows of Table~\ref{tab:words} with beat bit $b=1$ are the Harari--Shupe table: charge (number of $T$)$/3$, colour the place of the odd one out; the rows with $b=0$ are the same table for the antiparticles; and the frame count $m$ is Furey's $N$ with $Q=N/3$. We reached the table from the timing of reads on a three-frame beat and they from constituents and from a division algebra: three independent arrivals at one table. None of these, as far as we searched, reads the colour bits as the frames of a walk's beat; nothing in the mathematics below is new.
+
+What this note adds is that reading, made exact. A word is a \emph{start phase and a count} (Definition~\ref{d:word}): the frame on which the thing's beat starts, which fixes its colour, and the number of frames before the read. This agrees with \cite{Paper3}, where the three cyclic copies of a beat are the same beat started one frame apart. The read time is $t=b+m/3$ beats, and $Q=t-1$ is the charge of Baez and Huerta's code with each colour bit complemented (Proposition~\ref{p:bh}).
+
+The results are these.
+\begin{enumerate}
+\item \textbf{Sixteen words from timing} (Lemma~\ref{l:interval}, Proposition~\ref{p:sixteen}). Every pattern of frames before a read is the run of $m$ frames from a start phase; the word records the start phase exactly when $m\in\{1,2\}$. The allowed words number sixteen, grouped $1,3,3,1$ by $m$ for each beat bit, the groups of three being the three start phases; the beat bits differ exactly when $m$ is even. Every subset of three cyclic frames is such a run, so the timing reading excludes nothing: it is the split $1+3+3+1$ of eight in clock words.
+\item \textbf{The charge is that of Baez and Huerta's code} (Proposition~\ref{p:bh}): $Q_{-1}=t-1=u-(r+g+b)/3$ under an explicit dictionary; the formula follows from their Table~4 and is explicit in Hamilton and McMaken.
+\item \textbf{Anomalies as centring} (Propositions~\ref{p:affine} and~\ref{p:centre}). For $Y$ affine in the counts, the abelian anomaly conditions are one linear condition; with the definitions here they are equivalent to $\sum Q=0$, i.e.\ $c=-\langle t\rangle=-1$.
+\item \textbf{One generation} (Theorem~\ref{t:gen}, Table~\ref{tab:words}): the content, all six anomaly conditions, charges in $\tfrac13\Z$, and $\sum T_3^2/\sum Q^2=\tfrac38$; the other parity gives the conjugate generation (Proposition~\ref{p:odd}).
+\item \textbf{The walk forces the reading} (Section~\ref{s:charges}, ``What the walk forces''): colour from the corners of the walk's eight nodes, the weak isospin from the beat and the node's quasi-energy, the parity as an identity of the walk; one reading of $65{,}536$.
+\end{enumerate}
+
+\paragraph{What kind of evidence.} Every numbered statement is proved in the text. Parts of two of them are also proved in Lean~4 in \path{lean/CIRISHolon/StraightLine.lean}, Step~6, of \url{https://github.com/CIRISAI/CIRISHolon} at commit \path{81aa2382}: of Proposition~\ref{p:sixteen}, the count sixteen in (a) (\texttt{sixteen\_words}; not the bijection, and not the clause on timing data) and part (b) (\texttt{one\_three\_three\_one}); of Theorem~\ref{t:gen}(c), the five sums $\sum Q$, $\sum Y$, $\sum Y^3$, $\sum_{\text{doublets}}Y$, $\sum_{\text{coloured}}Y$ at $c=-1$ (\texttt{charge\_sums\_vanish}), with the charges defined directly on the signs. The Lean file does not cover the timing construction, the identification with the generation, (A5) or (A6). The file checks with no errors and no \texttt{sorry} at \path{72a1159b}. The rest is proved by hand only, and every finite statement was recomputed by an independent exact script (Section~\ref{s:verify}). Items marked \emph{computed} (Appendix~\ref{s:computed}) are read from runs recorded in that repository at that commit and are not used in any proof. The only statement about physics is that the sixteen words carry the quantum numbers of one generation; ``left-handed'' is a label here, since no Lorentz structure or dynamics appears.
+
+\section{Words as a start phase and a count}\label{s:words}
+
+\paragraph{The beat.} From \cite{Paper3} we use only the timeline. The palindromic frame of \cite{Paper1} treats the three lattice axes unequally; the \emph{beat} is three frames with the axes cycled one place between them. Cycling the axes carries the beat to itself with its first frame moved to the end \cite[Lemma~1]{Paper3}, so the same beat can be started on any of its three frames, and the three starts are the three cyclic copies whose reads after one and two frames hold exactly $1/3$ and $2/3$ of a whole-beat tally \cite[Theorem~2]{Paper3}. We label the frames $1,2,3$ and read the successor of $i$ cyclically ($3\mapsto1$).
+
+\begin{definition}[Timing data and words]\label{d:word}
+A thing's \emph{timing data} are a start phase $p\in\{1,2,3\}$, the frame its beat starts on; a frame count $m\in\{0,1,2,3\}$, the number of frames done before the read; and two beat bits $w_1,w_2\in\{0,1\}$, where $b=w_1$ says that the read falls in the second of two consecutive beats. The frames before the read are $S(p,m)=\{p,p+1,\dots,p+m-1\}$, cyclically. The \emph{word} is $w=(s_1,s_2,s_3;w_1,w_2)$ with $s_i=1$ (ON) if $i\in S(p,m)$ and $0$ (OFF) otherwise; we write $\sigma=2x-1\in\{\pm1\}$ for the sign of a bit. A word is \emph{allowed} if an even number of its bits are OFF, $\sigma_1\sigma_2\sigma_3\sigma_4\sigma_5=1$ (Lean: \texttt{Allowed}); $\cW$ is the set of allowed words, $m=s_1+s_2+s_3$ (Lean: \texttt{stepCount}) and $n=w_1+w_2$.
+\end{definition}
+
+With a fixed start the frames before a read are an initial segment, and only $000,100,110,111$ occur; the other four patterns need the other starts. That is why the start phase is part of the data.
+
+\begin{lemma}[Every pattern is a run from a start]\label{l:interval}
+Every subset of the three cyclically ordered frames is $S(p,m)$ for some $(p,m)$, with $m$ its size. For $m\in\{1,2\}$ the start phase $p$ is unique; for $m\in\{0,3\}$ all three start phases give the same set. Advancing the start, $p\mapsto p+1$, acts on frame patterns as the cyclic shift $\rho:(s_1,s_2,s_3)\mapsto(s_3,s_1,s_2)$.
+\end{lemma}
+
+\begin{proof}
+The sets of size 0 and 3 are $\emptyset$ and $\{1,2,3\}$, the same for every $p$. A singleton $\{i\}$ is $S(i,1)$ only. A pair is the complement of one frame $j$ and is $\{j+1,j+2\}=S(j+1,2)$ only. $S(p+1,m)=S(p,m)+1$, which on bits is $s'_i=s_{i-1}$, that is $\rho$.
+\end{proof}
+
+So the word records the start phase exactly when $m\in\{1,2\}$, and records nothing of it when $m\in\{0,3\}$. The lemma carries no constraint: every subset of a 3-cycle is a cyclic run (from four frames on this fails, for example $\{1,3\}$ of 4), so ``start phase and count'' is the split $1+3+3+1$ of the eight frame patterns in other words. Colour is read from the frames as follows, and the gauge action of Section~\ref{s:charges} makes it precise: for $m=2$ (the triplet) the colour is the one frame \emph{after} the read, which is $p-1$; for $m=1$ (the antitriplet) the anticolour is the one frame \emph{before} the read, which is $p$. So the start phase is in bijection with the colour and with the anticolour, equal to the anticolour index and shifted by one from the colour index. The things with $m\in\{1,2\}$ come in three, one for each frame their beat can start on, and those with $m\in\{0,3\}$ come singly.
+
+\begin{definition}[Read time]\label{d:time}
+The \emph{read time} of a word is $t=b+m/3$, in beats.
+\end{definition}
+
+The read time takes the values $0,\tfrac13,\dots,2$, and the value $1$ twice, at $(b,m)=(0,3)$ and $(1,0)$, which are the same moment of the timeline; so the read time does not determine the word ($\nu^c$ and $\nu$ share $t=1$). The second beat bit $w_2$ has no timing meaning: it carries the weak isospin with $w_1$, and by Proposition~\ref{p:sixteen}(a) it is fixed by the other four bits.
+
+\begin{proposition}[Sixteen, grouped $1,3,3,1$]\label{p:sixteen}
+\begin{enumerate}
+\item[(a)] $|\cW|=16$, $w\mapsto(s_1,s_2,s_3,w_1)$ is a bijection $\cW\to\{0,1\}^4$, and $\cW$ is exactly the set of allowed words arising from timing data.
+\item[(b)] For each $b\in\{0,1\}$ and $j\in\{0,1,2,3\}$, the number of allowed words with beat bit $b$ and frame count $j$ is $\binom3j$.
+\item[(c)] For $m\in\{1,2\}$ the three words with given $(b,m)$ are the three start phases, permuted cyclically by $\rho$ (three colours for $m=2$, the colour being the frame after the read; three anticolours for $m=1$, the anticolour being the frame before it); for $m\in\{0,3\}$ there is one word.
+\item[(d)] For $w\in\cW$, $w_1\neq w_2$ if and only if $m$ is even.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The parity condition is $\sigma_5=\sigma_1\sigma_2\sigma_3\sigma_4$: the first four bits are free and the fifth is determined. By Lemma~\ref{l:interval} every frame pattern arises from timing data, so every allowed word does. (b) Fix $b$ and the $j$ frame bits that are ON, in $\binom3j$ ways; by (a) the word is determined. (c) Lemma~\ref{l:interval}; $\rho$ preserves the parity, $m$ and $b$. (d) $\sigma_1\sigma_2\sigma_3=(-1)^{3-m}$, so the parity reads $\sigma_4\sigma_5=(-1)^{3-m}$, which is $-1$ exactly when $m$ is even.
+\end{proof}
+
+The count in (a) and part (b) are \texttt{sixteen\_words} and \texttt{one\_three\_three\_one} in Lean.
+
+\section{Charges defined from the timing}\label{s:charges}
+
+\begin{definition}[Charges]\label{d:charges}
+For a constant $c\in\R$ and $w\in\{0,1\}^5$ let $Q_c=t+c$, $T_3=\tfrac12(w_1-w_2)$, $Y_c=Q_c-T_3$. In the counts, $Y_c=\tfrac13 m+\tfrac12 n+c$.
+\end{definition}
+
+At $c=-1$ these are the Lean definitions: $6Q_{-1}=\texttt{charge6}=3\sigma_4+(\sigma_1+\sigma_2+\sigma_3)$, $4T_3=\texttt{isospin4}=\sigma_4-\sigma_5$, $12Y_{-1}=\texttt{hyper12}=3\sigma_4+3\sigma_5+2(\sigma_1+\sigma_2+\sigma_3)$ (checked on all 32 words, Section~\ref{s:verify}).
+
+\begin{proposition}[The charge of Baez and Huerta's code]\label{p:bh}
+Under the dictionary $(u,d,r,g,b)=(w_1,w_2,1-s_1,1-s_2,1-s_3)$ to the code of \cite[Section~3.1, Table~4]{BH}, an allowed word is a vector of even grade in $\Lambda\C^5$ (the exterior algebra: one basis vector for each set of bits that are ON, its \emph{grade} the number of them), and the charge that their table assigns, through $Q=I_3+Y/2$, is
+\[Q_{-1}=t-1=u-\tfrac13(r+g+b).\]
+\end{proposition}
+
+\begin{proof}
+$r+g+b=3-m$, so $u-\tfrac13(r+g+b)=w_1+\tfrac m3-1=t-1$. The grade is $(3-m)+n$, and an even number of OFF bits is $(3-m)+(2-n)$ even.
+\end{proof}
+
+So ``the charge is the read time minus one beat'' is Hamilton and McMaken's formula $Q=z-(r+g+b)/3$ \cite{HM}, which is the charge of Baez and Huerta's table, with each colour bit complemented and renamed ``frame before the read'': a colour is present exactly when its frame comes after the read. For example, $000;10$ is their $u\wedge r\wedge g\wedge b$, the left-handed neutrino, and $111;00$ is their grade-zero vector, the conjugate of the right-handed neutrino.
+
+\paragraph{What the walk forces.} The reading is forced by the walk (Appendix~\ref{s:computed}, SIXTEEN-FORCED-1). The sixteen states of the walk are its eight Weyl nodes, at the zone corners $n\in\{0,\pi\}^3$, times the beat's two sectors. (i) The three frame bits are the node's corner bits: of the 96 ways to assign three bits and a beat bit to corner and sector (six axis orders, eight complement patterns, the beat bit or its flip), exactly the six axis orders, which are colour relabellings, give each state the walk's measured read-moment charge $b+|n|/3-1$. (ii) The weight $1/3$ per frame and the unit of one beat are those read moments: the walk leaves its excesses at $0,\tfrac13,\dots,2$ of the unit, each within $0.02\%$. (iii) The first weak bit is the beat. (iv) Of all $2^{16}=65{,}536$ ways to assign the second weak bit to the sixteen states, exactly one gives a generation's $(T_3,Y)$, and it is the walk's own label: the beat read against the node's quasi-energy on the walk of the record ($w_2=\neg(b\oplus e)$, $e=1$ at quasi-energy $\pi$), or against its chirality on the symmetric step. The walk makes that label the parity of the corner bits at every node, so the parity rule is an identity of the walk. (v) The $SU(3)\times SU(2)$ action below is Baez and Huerta's on the spaces these words span. The constant $c$ is then fixed by centring (Proposition~\ref{p:centre}).
+
+\paragraph{The gauge representations.} With bases $e_1,e_2,e_3$ of $\C^3$ and $f_1,f_2$ of $\C^2$, assign to $w$ the vector $e_{i_1}\wedge\dots\wedge e_{i_{3-m}}\otimes f_{j_1}\wedge\dots\wedge f_{j_n}$, where the $i$ are the frames after the read ($s_i=0$) and the $j$ the beat bits that are ON. For fixed $m$ the allowed words with that frame count span $\Lambda^{3-m}\C^3\otimes\Lambda^n\C^2$, with $n=1$ for $m$ even and $n\in\{0,2\}$ for $m$ odd (Proposition~\ref{p:sixteen}(d)): colour $\mathbf 3$ for $m=2$, the conjugate (dual) triplet $\bthree\cong\Lambda^2\C^3$ for $m=1$, singlet for $m=0,3$; weak doublet for $n=1$. The sixteen words span $\Lambda^0\C^5\oplus\Lambda^2\C^5\oplus\Lambda^4\C^5=\mathbf 1\oplus\mathbf{10}\oplus\mathbf 5^{*}$ of $SU(5)$, on which $\operatorname{diag}(-\tfrac13,-\tfrac13,-\tfrac13,\tfrac12,\tfrac12)$ acts by $-\tfrac13(3-m)+\tfrac12n=Y_{-1}$ \cite{GG}. A weak doublet is the pair of words with the same frame bits and beat bits $10$ and $01$; their beat bits $b$ differ, so $SU(2)$ rotates a word between read times $t$ and $t\pm1$, for instance the neutrino at $t=1$ and the electron at $t=0$. Likewise $SU(3)$ mixes the three start phases continuously. Only the weights are read as timing: the cyclic shift of the start phase and the basis labels have a timing meaning, and the continuous rotations do not. (Here $\bthree$ is the conjugate of the triplet, and a Weyl state is one two-component fermion of one handedness.)
+
+\section{Anomaly sums}\label{s:anomaly}
+
+An anomaly condition is a consistency condition that the charges must satisfy for the gauge theory to exist as a quantum theory \cite{BIM,GJ}. For left-handed Weyl states of $SU(3)\times SU(2)\times U(1)_Y$ the conditions are, summing over states: (A1) $\sum Y^3=0$; (A2) $\sum Y=0$ (mixed gravitational \cite{DS,EF,AGW}); (A3) $\sum Y=0$ over the states in weak doublets; (A4) $\sum Y=0$ over the coloured states; (A5) as many states in $\mathbf 3$ as in $\bthree$ ($SU(3)^3$); (A6) an even number of weak doublets (Witten \cite{Witten}). $SU(2)^3$ vanishes identically. (A1)--(A4) involve $Y$; (A5), (A6) do not.
+
+\begin{lemma}[Sign moments]\label{l:moments}
+For $T\subseteq\{1,\dots,5\}$, $\sum_{w\in\cW}\prod_{i\in T}\sigma_i(w)$ is $16$ if $T=\emptyset$ or $T=\{1,\dots,5\}$, and $0$ otherwise.
+\end{lemma}
+
+\begin{proof}
+On $\cW$, $\sigma_5=\sigma_1\sigma_2\sigma_3\sigma_4$ with $\sigma_1,\dots,\sigma_4$ free. Substituting and using $\sigma_i^2=1$, $\prod_{i\in T}\sigma_i$ becomes $\prod_{i\in S}\sigma_i$ with $S=T$ if $5\notin T$ and $S=\{1,2,3,4\}\setminus T$ if $5\in T$. The sum over the 16 free sign choices of $\prod_{i\in S}\sigma_i$ is $16$ if $S=\emptyset$ and $0$ otherwise, and $S=\emptyset$ exactly when $T=\emptyset$ or $T=\{1,\dots,5\}$.
+\end{proof}
+
+\begin{proposition}[One condition for the abelian anomalies]\label{p:affine}
+Let $Y=\alpha m+\beta n+\gamma$ with $\alpha,\beta,\gamma\in\R$, and $L=3\alpha+2\beta+2\gamma$. Then over $\cW$
+\[\sum Y=8L,\qquad \sum_{w_1\ne w_2}Y=4L,\qquad \sum_{m\in\{1,2\}}Y=6L,\]
+and if $L=0$ then $\sum Y^3=0$. So (A1)--(A4) hold together if and only if $L=0$.
+\end{proposition}
+
+\begin{proof}
+Since $m=\tfrac12(3+\sigma_1+\sigma_2+\sigma_3)$ and $n=\tfrac12(2+\sigma_4+\sigma_5)$,
+\[Y=\tfrac12L+\ell,\qquad \ell=\tfrac\alpha2(\sigma_1+\sigma_2+\sigma_3)+\tfrac\beta2(\sigma_4+\sigma_5).\]
+By Lemma~\ref{l:moments}, $\sum_{\cW}\ell=0$, so $\sum Y=16\cdot\tfrac12L=8L$. The doublet words are the eight with $m\in\{0,2\}$ (Proposition~\ref{p:sixteen}(d)); on them $\sigma_4+\sigma_5=0$, and each frame pattern of weight $0$ or $2$ occurs twice, so $\sum\sigma_1=2\cdot((-1)+1+1+(-1))=0$ over the patterns $000,110,101,011$, and likewise for $\sigma_2,\sigma_3$. Hence that sum is $8\cdot\tfrac12L=4L$. The coloured words are the twelve with $m\in\{1,2\}$: for $m=1$ the beat bits are equal (Proposition~\ref{p:sixteen}(d)) and each pattern occurs once with $w_1=w_2=0$ and once with $w_1=w_2=1$, so $\sigma_4+\sigma_5$ sums to zero over them; for $m=2$ it vanishes word by word; and each $\sigma_i$, $i\le3$, sums to zero over the six frame patterns of weight 1 or 2. Hence that sum is $12\cdot\tfrac12L=6L$. If $L=0$ then $Y=\ell$, and $\ell^3$ expands, with $\sigma_i^2=1$, into a combination of products $\prod_{i\in T}\sigma_i$ with $1\le|T|\le3$, each of which sums to zero over $\cW$ by Lemma~\ref{l:moments}.
+\end{proof}
+
+Proposition~\ref{p:affine} is about hypercharges \emph{affine} in the two counts; it does not extend to all functions of the counts. On $\cW$ the pair $(m,n)$ takes six values, one per multiplet, so functions of the counts form a six-dimensional space, and on it (A1)--(A4) do not cut out a plane: for instance $Y=+1$ on the class $(m,n)=(1,0)$, $Y=-1$ on $(1,2)$ and $Y=0$ elsewhere satisfies all four and is not affine. Within the affine family, $L=0$ says exactly that $\sum Y=0$; equivalently, $Y$ is the element $\operatorname{diag}(a,a,a,\beta',\beta')$ of $\mathfrak u(5)$ acting on $\Lambda^{\rm even}\C^5\otimes\det^{-1/2}$, with $\alpha=-a$, $\beta=\beta'$, $\gamma=\tfrac12(3a-2\beta')$. This plane is spanned by the hypercharge and $B-L=\tfrac23m-1$ \cite{PS}, the known two-dimensional commutant of $SU(3)\times SU(2)$ in $SO(10)$. It is the known statement that with a right-handed neutrino the anomaly conditions do not fix the hypercharge, the $B-L$ direction remaining free \cite{MRW,FJLV,BaMo}.
+
+\begin{proposition}[The constant is a centring]\label{p:centre}
+With Definition~\ref{d:charges}, over $\cW$:
+\begin{enumerate}
+\item[(a)] $\sum Q_c=\sum Y_c=16(c+1)$, the doublet and coloured sums of $Y_c$ are $8(c+1)$ and $12(c+1)$, and $\sum Y_c^3=2(c+1)(8(c+1)^2+5)=2(c+1)(8c^2+16c+13)$;
+\item[(b)] (A1)--(A4) hold if and only if $\sum Q_c=0$, if and only if $c=-\langle t\rangle$, where $\langle t\rangle=1$ is the mean read time over $\cW$; each of (A1)--(A4) alone already forces $c=-1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Here $\alpha=\tfrac13$, $\beta=\tfrac12$, $\gamma=c$, so $L=2(c+1)$, and Proposition~\ref{p:affine} gives the linear sums; $\sum T_3=\tfrac14\sum(\sigma_4-\sigma_5)=0$ by Lemma~\ref{l:moments}, so $\sum Q_c=\sum Y_c$. For the cube write $Y_c=(c+1)+\ell$ with $\ell=\tfrac16(\sigma_1+\sigma_2+\sigma_3)+\tfrac14(\sigma_4+\sigma_5)$; by Lemma~\ref{l:moments} the sums of $\ell$ and $\ell^3$ vanish and $\sum\ell^2=16\cdot(3\cdot\tfrac1{36}+2\cdot\tfrac1{16})=\tfrac{10}3$, so $\sum Y_c^3=16(c+1)^3+10(c+1)$, and $8(c+1)^2+5>0$. Finally $\sum Q_c=\sum t+16c$, and by Proposition~\ref{p:sixteen}(b) the read times are $0,\tfrac13,\tfrac13,\tfrac13,\tfrac23,\tfrac23,\tfrac23,1,1,\tfrac43,\tfrac43,\tfrac43,\tfrac53,\tfrac53,\tfrac53,2$, symmetric about $1$, so $\langle t\rangle=1$.
+\end{proof}
+
+The constant is fixed, not fitted: for any frame weight $\alpha$ and isospin weight $\beta$, exactly one constant makes $L=0$, and the cubic condition then holds automatically; here it is minus the mean read time, the choice of origin that makes the charges sum to zero. The content sits in the weight $1/3$ per frame, the unit of one beat and the isospin on the beat bits, which the walk fixes (``What the walk forces'').
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{ccccccccccl}
+frame bits & $p$ & beat bits & $m$ & $b$ & $t$ & $Q$ & $T_3$ & $Y$ & $SU(3)\times SU(2)$ & state\\\hline
+$000$ & -- & $01$ & 0 & 0 & $0$ & $-1$ & $-\tfrac12$ & $-\tfrac12$ & $(\mathbf 1,\mathbf 2)$ & $e$ in $L$\\
+$100,010,001$ & $1,2,3$ & $00$ & 1 & 0 & $\tfrac13$ & $-\tfrac23$ & $0$ & $-\tfrac23$ & $(\bthree,\mathbf 1)$ & $u^c$\\
+$110,011,101$ & $1,2,3$ & $01$ & 2 & 0 & $\tfrac23$ & $-\tfrac13$ & $-\tfrac12$ & $\tfrac16$ & $(\mathbf 3,\mathbf 2)$ & $d$ in $Q_L$\\
+$111$ & -- & $00$ & 3 & 0 & $1$ & $0$ & $0$ & $0$ & $(\mathbf 1,\mathbf 1)$ & $\nu^c$\\[2pt]
+$000$ & -- & $10$ & 0 & 1 & $1$ & $0$ & $\tfrac12$ & $-\tfrac12$ & $(\mathbf 1,\mathbf 2)$ & $\nu$ in $L$\\
+$100,010,001$ & $1,2,3$ & $11$ & 1 & 1 & $\tfrac43$ & $\tfrac13$ & $0$ & $\tfrac13$ & $(\bthree,\mathbf 1)$ & $d^c$\\
+$110,011,101$ & $1,2,3$ & $10$ & 2 & 1 & $\tfrac53$ & $\tfrac23$ & $\tfrac12$ & $\tfrac16$ & $(\mathbf 3,\mathbf 2)$ & $u$ in $Q_L$\\
+$111$ & -- & $11$ & 3 & 1 & $2$ & $1$ & $0$ & $1$ & $(\mathbf 1,\mathbf 1)$ & $e^c$\\\hline
+\end{tabular}
+\caption{The sixteen allowed words, $c=-1$. Frame bits $s_1s_2s_3$ (1 = before the read); $p$: start phase, listed in the order of the frame patterns (--: not recorded); in the $\mathbf 3$ rows the colour index is the OFF frame, $p-1$, and in the $\bthree$ rows the anticolour index is the ON frame, $p$; $m$: frames before the read; $b=w_1$; $t=b+m/3$; $Q=t-1$, $T_3=\tfrac12(w_1-w_2)$, $Y=Q-T_3$. Each row with three patterns is three words, one per start phase. With ON $=T$, OFF $=V$ the lower four rows are the Harari--Shupe table ($VVV=\nu$, $TVV=\bar d$, $TTV=u$, $TTT=e^{+}$). The last column names the left-handed state with those quantum numbers ($u^c,d^c,e^c,\nu^c$ are conjugates of right-handed fields).}\label{tab:words}
+\end{table}
+
+\begin{theorem}[One generation]\label{t:gen}
+At $c=-1$:
+\begin{enumerate}
+\item[(a)] The multiset of $(SU(3)\text{ rep},\,SU(2)\text{ rep},\,Y)$ over $\cW$, counted by multiplet, is
+\[(\mathbf 3,\mathbf 2,\tfrac16),\ (\bthree,\mathbf 1,-\tfrac23),\ (\bthree,\mathbf 1,\tfrac13),\ (\mathbf 1,\mathbf 2,-\tfrac12),\ (\mathbf 1,\mathbf 1,1),\ (\mathbf 1,\mathbf 1,0),\]
+each once: the left-handed content of one Standard Model generation with a right-handed neutrino, Table~\ref{tab:words}.
+\item[(b)] $Q=T_3+Y=t-1$ takes the values $-1,-\tfrac23,-\tfrac13,0,0,\tfrac13,\tfrac23,1$ on the eight $(b,m)$ classes; all are multiples of $\tfrac13$, and the coloured words ($m\in\{1,2\}$) are exactly those with $Q\notin\Z$.
+\item[(c)] The anomaly conditions (A1)--(A6) hold, and $\sum Q=0$.
+\item[(d)] $\sum T_3^2=2$ and $\sum Q^2=\tfrac{16}3$, so $\sum T_3^2/\sum Q^2=\tfrac38$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) and (b): by Proposition~\ref{p:sixteen} each class $(b,m)$ is $\binom3m$ words, with $w_2$ determined; the rows of Table~\ref{tab:words} are these classes, and each entry is computed from Definitions~\ref{d:time} and~\ref{d:charges}, the representations from Section~\ref{s:charges}. The two doublets pair the rows $(0,m)$ and $(1,m)$ for $m=0,2$: they share $m$, and their beat bits $01$ and $10$ are the two basis vectors of $\C^2$. $Q\notin\Z$ exactly when $m/3\notin\Z$. (c) (A1)--(A4): Proposition~\ref{p:centre}. (A5): six words in $\mathbf 3$ ($m=2$) and six in $\bthree$ ($m=1$). (A6): four doublets, the lepton doublet and three quark doublets. $\sum Q=\sum T_3+\sum Y=0$, since $\sum T_3=\tfrac12\sum(w_1-w_2)=\tfrac14\sum(\sigma_4-\sigma_5)=0$ by Lemma~\ref{l:moments}. (d) $T_3^2=\tfrac14$ on the eight doublet words and $0$ elsewhere. $\sum Q^2$ over the table is $1+3\cdot\tfrac49+3\cdot\tfrac19+0+0+3\cdot\tfrac19+3\cdot\tfrac49+1=2+\tfrac{30}9=\tfrac{16}3$.
+\end{proof}
+
+The five sums $\sum Q$, $\sum Y$, $\sum Y^3$, $\sum_{\text{doublets}}Y$, $\sum_{\text{coloured}}Y$ of (c) are the Lean theorem \texttt{charge\_\allowbreak sums\_\allowbreak vanish}. (A5), (A6), parts (a), (b), (d) and Propositions~\ref{p:bh}--\ref{p:odd} are not in the Lean file. The value $3/8$ in (d) is the $\sin^2\theta_W$ of unified models at the unification scale \cite{GG,GQW}; it holds for any complete $SU(5)$ multiplet and says nothing about timing.
+
+\section{The other parity}\label{s:conv}
+
+\begin{proposition}[The other parity]\label{p:odd}
+Let $\cW'$ be the sixteen words with an odd number of OFF bits, with the same $t$, $Q_c$, $T_3$, $Y_c$ and representations. The flip of every bit, $\phi(w)=\mathbf 1-w$, maps $\cW$ onto $\cW'$, and $Q_{-1}\circ\phi=-Q_{-1}$, $T_3\circ\phi=-T_3$, $Y_{-1}\circ\phi=-Y_{-1}$, $m\circ\phi=3-m$. So at $c=-1$ the words of $\cW'$ carry exactly the conjugate generation, $\mathbf 3\leftrightarrow\bthree$ and $Y\mapsto-Y$, and satisfy (A1)--(A6) as well.
+\end{proposition}
+
+\begin{proof}
+Flipping all five bits turns $k$ OFF bits into $5-k$, which changes parity. It sends $m\mapsto3-m$, $n\mapsto2-n$ and $w_1-w_2\mapsto-(w_1-w_2)$, so $Y_{-1}=\tfrac m3+\tfrac n2-1\mapsto\tfrac{3-m}3+\tfrac{2-n}2-1=-Y_{-1}$ and $T_3\mapsto-T_3$; colour $\mathbf 3$ ($m=2$) and $\bthree$ ($m=1$) are exchanged. The anomaly conditions are invariant under conjugation.
+\end{proof}
+
+This is Baez and Huerta's antiparticle as bit flip \cite{BH}. The parity rule does not select a consistent set from an inconsistent one: both parities give a generation, of opposite chirality, and the rule selects which is called left-handed. The different multiset found at odd parity by the programme's control run is the conjugate generation.
+
+\section{Verification}\label{s:verify}
+
+The Lean~4 file at commit \path{81aa2382}, Step~6, defines \texttt{Word}, \texttt{Allowed}, \texttt{step\allowbreak Count}, \texttt{charge6}, \texttt{isospin4}, \texttt{hyper12}, and proves by decision \texttt{sixteen\_\allowbreak words}, \texttt{one\_\allowbreak three\_\allowbreak three\_\allowbreak one} and \texttt{charge\_\allowbreak sums\_\allowbreak vanish}, collected in \texttt{step6\_sixteen}. The file checks with no errors at \path{72a1159b}. The script \path{checks/verify.py} (Python~3, exact rationals, \texttt{sympy}) checks independently: the 16 words and the bijection; that the words built from all timing data $(p,m,w_1,w_2)$ are exactly $\cW$, the fibres of Lemma~\ref{l:interval} and $S(p+1,m)=\rho S(p,m)$; the counts $1,3,3,1$; Proposition~\ref{p:sixteen}(d); the Lean formulas on all 32 words; Proposition~\ref{p:bh}; Table~\ref{tab:words}; the content of Theorem~\ref{t:gen} from the timing-built words; (A1)--(A6), $\sum Q=0$, $\sum T_3^2=2$, $\sum Q^2=\tfrac{16}3$; Lemma~\ref{l:moments} in degrees 1 and 3; Proposition~\ref{p:affine} symbolically and the $\mathfrak u(5)$ parametrisation; the counterexample after it; Proposition~\ref{p:centre}, including $\langle t\rangle=1$; the record's $b-j/3$ with $j=3-m$; and Proposition~\ref{p:odd}. All checks pass. A referee's independent enumeration reproduced Table~\ref{tab:words}, every sum, and the counts 30, 132, 52 and 4 of Appendix~\ref{s:computed}, and found the cubic sum of Proposition~\ref{p:affine} to factorise as $4L$ times a positive-definite quadratic form in $(\alpha,\beta,\gamma)$.
+
+\section{Prior work and conclusion}
+
+\paragraph{Prior work, and what was read.} The credits are those of the Introduction. Closest to Proposition~\ref{p:sixteen}(b) with $Q$ a count over three are the Harari--Shupe table \cite{Harari,Shupe} and Furey's number operator \cite{Furey}: a count over three binary slots takes the values $0,1,2,3$ with multiplicities $1,3,3,1$, and our frame count $m$ plays that role, read as a number of frames before a read. The anomaly conditions are those of \cite{BIM,GJ,DS,EF,AGW,Witten}, and their near-uniqueness is standard \cite{GM,MRW,FJLV,BaMo,LT}. \emph{Read:} \cite{BH}, Sections~3.1, 3.2, 3.4 and Table~4; \cite{HM}, abstract and Section~2.1 (through an automated reader). \emph{Abstracts only:} \cite{Furey,BT,LT}. We did not find the reading of the colour bits as start phases and frames of a walk's beat elsewhere.
+
+\paragraph{Conclusion.} Defined: timing data, words, parity, read time, $Q=t+c$, isospin on the beat bits, $Y=Q-T_3$, the gauge action. Proved: every frame pattern is a run from a start phase, recorded exactly for $m\in\{1,2\}$ (Lemma~\ref{l:interval}); sixteen words grouped $1,3,3,1$ (Proposition~\ref{p:sixteen}); $Q_{-1}$ is the charge of Baez and Huerta's code (Proposition~\ref{p:bh}); one linear condition for affine hypercharges (Proposition~\ref{p:affine}); $c=-1$ as a centring (Proposition~\ref{p:centre}); one generation, all anomaly conditions, charges in $\tfrac13\Z$, $3/8$ (Theorem~\ref{t:gen}); the conjugate generation on the other parity (Proposition~\ref{p:odd}). Computed: 4 hits among 132 representations; uniqueness at 15 states. Forced by the walk: the colour bits as the corners of its nodes, the frame weight and unit as its read moments, the first weak bit as the beat, and $w_2$ as the beat read against the node's quasi-energy, whose parity the walk fixes; one reading of $65{,}536$. The note establishes that the known five-bit code of one generation can be read exactly as a start phase, a frame count and a beat on the three-frame beat, with colour as the frame after the read, anticolour as the frame before it, and charge as read time minus its mean; and that this reading is the Harari--Shupe table and Furey's count, reached from timing.
+
+\appendix
+\section{The programme's records}\label{s:computed}
+
+Read from runs recorded in \url{https://github.com/CIRISAI/CIRISHolon} at commit \path{81aa2382}, under \path{conformance/}; each names its run.
+
+\paragraph{How the record counts.} The record \path{omega/FRAME_SIXTEEN1_RESULTS.md}, the source of the sentence quoted in Section~\ref{s:charges}, writes the charge as $b-j/3$ and its stake calls $j$ both the number of sub-steps before the read and the number of minus signs among the three frame signs; with $j=3-m$ this is exactly $Q_{-1}$, and its offset $o=b+(3-j)/3$ is our read time $t$. So the record's $j$ counts the frame bits that are OFF in our words, which this note and the Lean file read as the frames \emph{after} the read: the two texts give the same charges and name opposite bits ``before the read''.
+
+
+
+\paragraph{One generation in one representation (computed; a finite re-derivation of a classical result).} That the anomaly-free simple groups with complex representations are $SO(4n+2)$ and $E_6$ is Georgi and Glashow's \cite{GG72} and Okubo's \cite{Okubo}, and the $\mathbf{27}$ of $E_6$ as a generation is G\"ursey, Ramond and Sikivie's \cite{GRS}. \path{unify/GROUP1_RESULTS.md} searched the 30 compact simple Lie algebras of rank at most 8 other than $E_8$ ($A_1$--$A_8$, $B_2$--$B_8$, $C_3$--$C_8$, $D_4$--$D_8$, $E_6$, $E_7$, $F_4$, $G_2$) and their 132 irreducible representations of dimension 2 to 32. Of these, 52 are complex, and 4 of the 52 have vanishing cubic anomaly: the $\mathbf{16}$ and $\mathbf{16}^{*}$ of $SO(10)$ and the $\mathbf{27}$ and $\mathbf{27}^{*}$ of $E_6$. Each holds one generation under every regular embedding of $SU(3)\times SU(2)\times U(1)$ searched (80 for $SO(10)$, 720 for $E_6$): the $\mathbf{16}$ exactly with one neutral singlet, the $\mathbf{27}=\mathbf{16}+\mathbf{10}+\mathbf 1$ with 11 states beyond the sixteen (12 beyond the fifteen of the generation). The other 48 complex representations are of $SU(N)$, $3\le N\le9$, with nonzero anomaly index; $A_1$ and the types $B$, $C$, $D_{\text{even}}$, $E_7$, $F_4$, $G_2$ have no complex representations; branchings were checked against \cite{Slansky}. Not covered: non-regular embeddings, non-simple groups, rank above 8, dimension above 32.
+
+\paragraph{Uniqueness of the charges (computed).} \path{unify/CHARGES1_RESULTS.md} enumerated the chiral multisets of $SU(3)\times SU(2)\times U(1)$ multiplets with $|6Y|\le6$ and at most 16 states under (A1)--(A6); with a field that is a colour triplet, a doublet and has $Y\ne0$, the smallest solutions have 15 states and are the four images of one generation under $Y\mapsto-Y$ and $\mathbf 3\leftrightarrow\bthree$, a finite instance of \cite{GM,MRW,LT}; its plane of solutions with a right-handed neutrino is that of Proposition~\ref{p:affine}.
+
+\paragraph{Corners and read offsets (computed).} \path{unify/GENERATIONS1_RESULTS.md} reports that the three-axis walk with a symmetric step has 8 Weyl nodes at $\{0,\pi\}^3$, in orbits $1,3,3,1$ by the number of coordinates equal to $\pi$, the counting of Proposition~\ref{p:sixteen}(b); these are the $2^3$ doublers of lattice fermions, Karsten and Smit's \cite{KS} and Nielsen and Ninomiya's \cite{NN}. \path{FRAME_SIXTEEN1_RESULTS.md} reports a run in which a quantity read at the eight offsets $o=t$ is $o$ times a unit fixed by the run, each within $0.02\%$; there the thirds are thirds of one frame of a refined ladder, not the frames of the beat of \cite{Paper3}.
+
+\paragraph{The reading forced (computed, exact).} \path{omega/SIXTEEN_FORCED1_RESULTS.md}, run \path{engine/crates/holon-unify/examples/sixteen_forced.rs}: the nodes regenerated from \path{holon_unify::generations}; with colour as the corner bits and the first weak bit as the beat, $1$ of $65{,}536$ second weak bits gives one generation's $(T_3,Y)$, and it equals $\neg(b\oplus e)$ on the walk of the record (the chirality plays $e$'s role on the symmetric step, where the quasi-energy is $0$ at every node); of $96$ identifications of colour and beat, $6$ meet the walk's charges. Plants: $w_2=b$, the odd parity, and the chirality on the split walk each fail.
+
+\section*{Disclosure}
+AI-assisted research by a non-physicist, stated openly.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Paper1} E.~Moore, The spherical-cone walk of Cedzich, Joye, Werner and Werner as a palindromic split step, and its offset family: where the isotropic speed bound holds, in preparation (2026).
+\bibitem{Paper2} E.~Moore, Returning modes of the palindromic split-step walk on a periodic lattice: periods, census, speeds and rest, in preparation (2026).
+\bibitem{Paper3} E.~Moore, Three frames with the axes cycled: the beat of the palindromic walk, exact thirds, and the turn fraction between steps, in preparation (2026).
+\bibitem{BH} J.~C.~Baez, J.~Huerta, The algebra of grand unified theories, \emph{Bull.\ Amer.\ Math.\ Soc.} \textbf{47}, 483--552 (2010), arXiv:0904.1556.
+\bibitem{WZ} F.~Wilczek, A.~Zee, Families from spinors, \emph{Phys.\ Rev.\ D} \textbf{25}, 553 (1982).
+\bibitem{Georgi} H.~Georgi, The state of the art---gauge theories, in \emph{Particles and Fields 1974}, ed.\ C.~E.~Carlson, AIP Conf.\ Proc.\ \textbf{23}, 575 (1975).
+\bibitem{FM} H.~Fritzsch, P.~Minkowski, Unified interactions of leptons and hadrons, \emph{Ann.\ Phys.} \textbf{93}, 193 (1975).
+\bibitem{GG} H.~Georgi, S.~L.~Glashow, Unity of all elementary-particle forces, \emph{Phys.\ Rev.\ Lett.} \textbf{32}, 438 (1974).
+\bibitem{Witten} E.~Witten, An SU(2) anomaly, \emph{Phys.\ Lett.\ B} \textbf{117}, 324 (1982).
+\bibitem{AGW} L.~Alvarez-Gaum\'e, E.~Witten, Gravitational anomalies, \emph{Nucl.\ Phys.\ B} \textbf{234}, 269 (1984).
+\bibitem{GM} C.~Q.~Geng, R.~E.~Marshak, Uniqueness of quark and lepton representations in the standard model from the anomalies viewpoint, \emph{Phys.\ Rev.\ D} \textbf{39}, 693 (1989).
+\bibitem{LT} N.~Lohitsiri, D.~Tong, Hypercharge quantisation and Fermat's last theorem, \emph{SciPost Phys.} \textbf{8}, 009 (2020), arXiv:1907.00514.
+\bibitem{Slansky} R.~Slansky, Group theory for unified model building, \emph{Phys.\ Rep.} \textbf{79}, 1 (1981).
+\bibitem{Harari} H.~Harari, A schematic model of quarks and leptons, \emph{Phys.\ Lett.\ B} \textbf{86}, 83 (1979).
+\bibitem{Shupe} M.~A.~Shupe, A composite model of leptons and quarks, \emph{Phys.\ Lett.\ B} \textbf{86}, 87 (1979).
+\bibitem{BT} S.~O.~Bilson-Thompson, A topological model of composite preons, arXiv:hep-ph/0503213 (2005).
+\bibitem{Furey} C.~Furey, Charge quantization from a number operator, \emph{Phys.\ Lett.\ B} \textbf{742}, 195 (2015), arXiv:1603.04078.
+\bibitem{HM} A.~J.~S.~Hamilton, T.~McMaken, Unification of the four forces in the $Spin(11,1)$ geometric algebra, \emph{Phys.\ Scr.} \textbf{98}, 085306 (2023), arXiv:2307.01243.
+\bibitem{MS} R.~N.~Mohapatra, B.~Sakita, SO(2N) grand unification in an SU(N) basis, \emph{Phys.\ Rev.\ D} \textbf{21}, 1062--1066 (1980).
+\bibitem{PS} J.~C.~Pati, A.~Salam, Lepton number as the fourth ``color'', \emph{Phys.\ Rev.\ D} \textbf{10}, 275--289 (1974).
+\bibitem{GuGu} M.~G\"unaydin, F.~G\"ursey, Quark structure and octonions, \emph{J.\ Math.\ Phys.} \textbf{14}, 1651--1667 (1973).
+\bibitem{BBCLS} A.~Barducci, F.~Buccella, R.~Casalbuoni, L.~Lusanna, E.~Sorace, Quantized Grassmann variables and unified theories, \emph{Phys.\ Lett.\ B} \textbf{67}, 344--346 (1977).
+\bibitem{CG} R.~Casalbuoni, R.~Gatto, Unified description of quarks and leptons, \emph{Phys.\ Lett.\ B} \textbf{88}, 306--310 (1979).
+\bibitem{HS} H.~Harari, N.~Seiberg, The rishon model, \emph{Nucl.\ Phys.\ B} \textbf{204}, 141--167 (1982).
+\bibitem{Zen} P.~\.Zenczykowski, The Harari--Shupe preon model and nonrelativistic quantum phase space, \emph{Phys.\ Lett.\ B} \textbf{660}, 567--572 (2008).
+\bibitem{Zee} A.~Zee, \emph{Quantum Field Theory in a Nutshell}, Princeton University Press, Princeton (2003), Chapter~VII.7 (as cited in \cite{BH}).
+\bibitem{GG72} H.~Georgi, S.~L.~Glashow, Gauge theories without anomalies, \emph{Phys.\ Rev.\ D} \textbf{6}, 429--431 (1972).
+\bibitem{Okubo} S.~Okubo, Gauge groups without triangular anomaly, \emph{Phys.\ Rev.\ D} \textbf{16}, 3528--3534 (1977).
+\bibitem{GRS} F.~G\"ursey, P.~Ramond, P.~Sikivie, A universal gauge theory model based on $E_6$, \emph{Phys.\ Lett.\ B} \textbf{60}, 177--180 (1976).
+\bibitem{BIM} C.~Bouchiat, J.~Iliopoulos, P.~Meyer, An anomaly-free version of Weinberg's model, \emph{Phys.\ Lett.\ B} \textbf{38}, 519--523 (1972).
+\bibitem{GJ} D.~J.~Gross, R.~Jackiw, Effect of anomalies on quasi-renormalizable theories, \emph{Phys.\ Rev.\ D} \textbf{6}, 477--493 (1972).
+\bibitem{DS} R.~Delbourgo, A.~Salam, The gravitational correction to PCAC, \emph{Phys.\ Lett.\ B} \textbf{40}, 381--382 (1972).
+\bibitem{EF} T.~Eguchi, P.~G.~O.~Freund, Quantum gravity and world topology, \emph{Phys.\ Rev.\ Lett.} \textbf{37}, 1251--1254 (1976).
+\bibitem{MRW} J.~A.~Minahan, P.~Ramond, R.~C.~Warner, Comment on anomaly cancellation in the standard model, \emph{Phys.\ Rev.\ D} \textbf{41}, 715--716 (1990).
+\bibitem{FJLV} R.~Foot, G.~C.~Joshi, H.~Lew, R.~R.~Volkas, Charge quantization in the standard model and some of its extensions, \emph{Mod.\ Phys.\ Lett.\ A} \textbf{5}, 2721--2731 (1990).
+\bibitem{BaMo} K.~S.~Babu, R.~N.~Mohapatra, Is there a connection between quantization of electric charge and a Majorana neutrino?, \emph{Phys.\ Rev.\ Lett.} \textbf{63}, 938--941 (1989).
+\bibitem{GQW} H.~Georgi, H.~R.~Quinn, S.~Weinberg, Hierarchy of interactions in unified gauge theories, \emph{Phys.\ Rev.\ Lett.} \textbf{33}, 451--454 (1974).
+\bibitem{KS} L.~H.~Karsten, J.~Smit, Lattice fermions: species doubling, chiral invariance and the triangle anomaly, \emph{Nucl.\ Phys.\ B} \textbf{183}, 103--140 (1981).
+\bibitem{NN} H.~B.~Nielsen, M.~Ninomiya, Absence of neutrinos on a lattice (I). Proof by homotopy theory, \emph{Nucl.\ Phys.\ B} \textbf{185}, 20--40 (1981).
+\end{thebibliography}
+\end{document}

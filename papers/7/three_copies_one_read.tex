@@ -1,0 +1,288 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xurl}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{premise}{Premise}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\pending}[1]{\textbf{[pending: #1]}}
+\newcommand{\Fd}{F_{\mathrm{d}}}
+\begin{document}
+\title{Three copies of every word and one read:\\ the democratic mass matrix on a tripled walk}
+\author{Eric Moore\\ Independent researcher}
+\date{7 December 2026}
+\maketitle
+
+\begin{abstract}
+On the programme's walk with its cells three times finer than its step, every one of the sixteen words of a generation comes in three copies. The copies keep each word's charges $Q$, $T_3$ and $Y$, and the map between them is blind to colour. A read with a place in space, a plane across colour's axis, sits on one of three interleaved classes of sites at every place in the beat and every beat, and never touches the other two. Its rates on the three classes are $(\Gamma,0,0)$. In the copy basis the same rate matrix has every entry of equal size, $\Gamma/3$ times a phase; on the read's class $0$ it is the all-ones matrix. That is a rate matrix of rank one; read as a Dirac mass matrix, one massive family and two massless at leading order. What is computed is a dephasing rate on a finite box, not a Hermitian mass; reading it as one is an identification, stated as such. The runs print it: 27 of 27 exact translations and 972 fine-zone nodes; at box size $L=12$, rates $(\Gamma,0,0)$ on every one of its 1296 modes, which at that size all sit at one point of the algebra ($\cos^2\theta=\tfrac13$, so the 1296 are one test, not many), the two unread classes at most $3.248\times10^{-13}$, and covariance under the copy map to $1.555\times10^{-18}$.
+
+The pattern is not ours. The all-ones matrix, the rank-one circulant texture of a three-fold symmetry, is the form of Harari, Haut and Weyers's democratic matrix (their $S_3\times S_3$ dynamics is not reproduced here), developed by Fritzsch, Koide, Fritzsch and Xing and others. Three equivalent places whose geometry is the flavour symmetry, and a count of 27 that must be cut to three, are the string orbifold's (Dixon, Harvey, Vafa and Witten; Ib\'a\~nez, Kim, Nilles and Quevedo). Mass set by where a fermion sits is Arkani-Hamed and Schmaltz's, and families as neighbours along a further direction are Dvali and Shifman's \cite{DS}; lattice copies as generations are Banks, Dothan and Horn's. Each is a convergent finding, and each counts as support. What the walk adds is where the pattern comes from: the three are copies the walk has on a tripled lattice, and the heavy family is the class the read sits on. The reading, K-RANK-ONE, checks statements already argued on paper before either run. It fires only under the stake's amendment~1, written with both runs seen; as frozen, the stake reads NOT READ on form. It is counted as a hit under that amendment by the programme lead's ruling of the same day, made after the reading; the stake as frozen said the outcome would not be counted as a hit, and the reading's first record said so.
+
+It rests on a read with a place, four named choices of the read, one read, and the walk's copies on a lattice three times finer; nine identical copies of the whole pattern are removed by what breaks rank one. Rank one carries one coupling, $0.601$ at $\tan\beta=50$, a Dirac mass of $104.6$~GeV and a washout parameter $K=0.745$, where the programme's join uses $205.1$~GeV and $K=2.864$. Run on the engine, the coupling and the join close together: with rank one's unified coupling $y_U(\tan\beta)$ the closed loop lands on the measured horizon at $\tan\beta=51.9$, with $K=2.86$, the lightest neutrino at $2.24$~meV and the sum at $61.37$~meV as outputs. The same coupling there puts the top quark at $178.5$~GeV against the measured $172.57$; one $\tan\beta$ for both is campaign 136's run. Rank one against the join is staked and frozen (campaign 130); what breaks rank one is campaign 131.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{The picture.} Lay three identical grids of sites on top of each other, shifted so that they interleave, and let a wave walk over all of them. Nothing in the walk tells the grids apart, so every particle the walk carries comes three times. Now put one detector in the lattice: a flat sheet that reads whatever passes through it. Because of how the sheet moves, it only ever lies on sites of one grid. Particles on that grid are read and pick up a mass. Particles on the other two never meet the sheet and stay massless. Seen from the three copies, the same fact is a matrix with all nine entries equal: the democratic mass matrix.
+
+\paragraph{The words used.} The \emph{walk} is the programme's palindromic split step \cite{Paper1}; three of its frames with the axes cycled make the \emph{beat} \cite{Paper3}. A \emph{word} is one of the sixteen five-bit timing labels on the beat that carry one generation's charges \cite{Paper5}. $U(3k)$ is the \emph{designed beat}: the same beat with every sub-step three half-cells long, so that it equals the record's beat at momentum $3k$. A \emph{read} is a measurement channel; the record's read is a dephasing along the spin axis $(1,1,1)/\sqrt3$ that multiplies the transverse Bloch vector by $e^{-h}$, $h=2/512$. \emph{Colour} is the map $\mathcal C$ (the records' $K$) that cycles the axes and steps the start, as paper~5 names it; in this note $K$ is reserved for the washout parameter of Section~\ref{s:open}. A \emph{class} is one of three interleaved sets of sites; a \emph{copy} is one of three diagonal cosets of the momentum zone. A \emph{gate} is an accuracy rule fixed before a run, and a \emph{plant} is a deliberate fault each gate must catch. A \emph{place} is the sub-step of the beat (0 to 14) at which the read acts. A mode is \emph{on the cone} when the beat acts on it as $\pm1$, so it has no spin axis and no rate is defined for it; only modes off the cone are read. For a mode off the cone, $\theta$ is the angle between its spin axis (the axis of the beat's $+$ band at that momentum) and $(1,1,1)$. \emph{Family} is used in this note in one sense only, defined in Section~\ref{s:claim}; it is not the stricter sense of the programme's family test (THREE-FAMILIES-1), which these classes do not meet.
+
+\paragraph{Whose results these are.} Each item below was reached by others first, and each independent arrival is support for this note. \emph{The democratic matrix.} A mass matrix with all entries equal, one massive family and two massless at leading order, is Harari, Haut and Weyers's \cite{HHW}, with Fritzsch \cite{Fritzsch78,Fritzsch79}, Koide \cite{Koide83,Koide89a,Koide89b}, Kaus and Meshkov \cite{KM}, Tanimoto \cite{Tanimoto}, Branco, Silva-Marcos and Rebelo \cite{BSR}, whose ``universal strength of Yukawa couplings'' (entries of equal modulus with phases) is the closest prior form of the matrix $\Gamma_{ab}$ below, Fritzsch and Plankl \cite{FP}, and Fritzsch and Xing \cite{FX96,FX00}, whose review calls it ``of rank one''. That one matrix for up and down gives no quark mixing at that order, that the second family and the mixing come from its breaking and the first family from a second breaking, are theirs too. Hierarchy as powers of one small breaking is Froggatt and Nielsen's \cite{FN}; the relation $|V_{us}|\approx(m_d/m_s)^{1/2}$ is Gatto, Sartori and Tonin's \cite{GST}. \emph{Three places and a 27.} Three equivalent fixed places whose geometry is a flavour symmetry, and a count of 27 that must be cut to three, are the $Z_3$ orbifold's \cite{DHVW1,DHVW2,IKNQ}; the discrete flavour groups $\Delta(27)$ and $\Delta(54)$ arising from such geometry are \cite{KNPRR,BGG,dMKR}. \emph{Mass by place.} Mass set by where a fermion sits is Arkani-Hamed and Schmaltz's \cite{AHS}. \emph{Lattice copies as generations.} Banks, Dothan and Horn proposed that the copies a lattice fermion carries may solve the generation puzzle \cite{BDH}; the staggered-fermion literature explains why that programme stalled \cite{Golterman,BCPT}. \emph{The leptons.} The row $(1,1,1)/\sqrt3$ is Cabibbo's and Wolfenstein's \cite{Cabibbo,Wolfenstein}, later Harrison, Perkins and Scott's \cite{HPS}; a rank-one Dirac matrix with one light neutrino is King's \cite{King}. \emph{Radiative masses}, the classic route from a massless family to a light one, are Weinberg's \cite{Weinberg72,Weinberg20}, Barr and Zee's \cite{BZ}, Balakrishna's \cite{Balakrishna} and Dobrescu and Fox's \cite{DF}.
+
+\paragraph{What this note adds.} Where the democratic matrix comes from on this walk. In the democracy programme the matrix is imposed, as a permutation symmetry among three families put in by hand. Here the three are copies the walk has on a tripled lattice; the matrix is rank one because one read sits on one class of sites; the heavy family is where the read sits; up and down align because it is the same read. Two paper statements are stated here for this walk: no read with a place gives quark mixing (Proposition~\ref{p:kt}), and no subgroup identification removes the ninefold while keeping both the three and colour (Proposition~\ref{p:kobs}). Both are elementary: the first is alignment under a shared abelian symmetry, the second the invariant subspaces of one Jordan block.
+
+\paragraph{What kind of evidence.} The four points of the claim were argued on paper before either run (Section~\ref{s:paper}). Two frozen campaigns, THREE-FAMILIES-1 and MOVING-READ-1, then printed the counts and rates; a third frozen stake, KEYSTONE-1, fixed before those outputs were read which printed numbers its claim needs and what each branch would say. The measured masses and mixings were known before; Section~\ref{s:measured} sets them beside the claim as descriptions, each counting zero.
+
+\section{The objects, and the premises}\label{s:objects}
+
+\paragraph{The designed beat and its copies.} On the record's beat there is no exact translation of the momentum zone by $(2\pi/3)n$, $n\ne0$. On $U(3k)$ every such translation is exact: there are 27 of them, $\Z_3^3$, and $27\times36=972$ fine-zone nodes. Colour acts on the 27 and leaves exactly three fixed, the diagonal $\Z_3$ generated by $\delta=(2\pi/3)(1,1,1)$; the other 24 fall into 8 colour triples. The diagonal translation is
+\[ \Fd:\ \psi(k)\mapsto\psi(k+\delta), \]
+on sites the phase $e^{i(2\pi/3)(x_1+x_2+x_3)}$ with $x$ in cells, $\Fd^3=\pm1$. The \emph{copies} of a mode $k$ are the three diagonal cosets $\{k,k+\delta,k+2\delta\}$; $\Fd$ permutes them with no fixed copy. The \emph{classes} are the sets of sites with $l=2(x_1+x_2+x_3)\bmod3$; each holds 9 of the 27 sublattices that $U(3k)$ leaves uncoupled, and up to sign they are the eigenspaces of $\Fd$.
+
+\begin{premise}[A1: a read has a place]
+A read acts on the sites of a set in space, through a channel whose Kraus operators are diagonal in position and which is the identity off that set.
+\end{premise}
+
+The record has no such read. Every read, drive and dynamics on the record acts on each momentum mode separately, so it commutes with every lattice translation and has no position; no combination of record objects is a read with a place. A1 is therefore added, and four choices make it concrete.
+
+\begin{premise}[C1 to C4: the read's shape]
+\emph{C1, the channel} (``channel (a)''): Kraus operators $P_{\rm off}+(1-2p)^{1/2}P_{\rm on}$ and $(2p)^{1/2}P_{\rm on}s_n$, with $2p=1-e^{-h}$ and $s_n$ the spin along $(1,1,1)/\sqrt3$. \emph{C2, the set:} a plane perpendicular to colour's axis, $\{x: x_1+x_2+x_3=\sigma\}$. \emph{C3, the speed:} the plane advances with the walk's front. The \emph{front sum} $S(n)$ is the value of $x_1+x_2+x_3$ on the front after $n$ sub-steps; the plane at sub-step $n$ is $x_1+x_2+x_3=c+(d/3)S(n)$, with $d=+3$ forward, $-3$ reverse, $0$ static as a variant. \emph{C4, the schedule:} once per beat, at one place of the beat.
+\end{premise}
+
+Only the direction is forced: a read that commutes with colour must lie along one of the two cube corners colour's turn fixes, $\pm(1,1,1)$. The plane holds the fraction $f=1/(2L)$ of the sites of an $L$-box.
+
+\begin{premise}[R-ONE: a rate is a Dirac mass]
+The rate at which the read removes a state from free walking is read as a Dirac mass. It is the relation both earlier neutrino-mass campaigns on the record use, taken here as a premise.
+\end{premise}
+
+\begin{premise}[One read]
+There is one read. A1 does not exclude a second read on another class.
+\end{premise}
+
+\paragraph{What the claim rests on.} Table~\ref{t:rests} gathers the premises with their status. A lattice $n$ times finer than the step gives a diagonal $\Z_n$, and $n=3$ gives three families; how the record's coarsest cut of the beat in time sets this tripling of cells in space is campaign 131's run.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{p{0.3\textwidth}p{0.62\textwidth}}\toprule
+premise & status \\ \midrule
+A1, a read has a place & premise: a frame is a travel and then a read, and the read sits at a place \\
+C1 to C4 & choices, each named; only the direction is forced, by colour \\
+C2 and C3 set the count ``1 of 3'' & a point read gives 1 of 27; a read with no place gives all 27 alike \\
+one read & premise \\
+the tripled lattice $U(3k)$ & the walk's copies on a lattice three times finer; how the coarsest cut in time sets the factor in space is campaign 131's run \\
+R-ONE & premise, from the record \\
+the box & every first-order rate is proportional to $f=1/(2L)$; the claim reads rank and directions, which do not depend on $L$, and no absolute mass \\ \bottomrule
+\end{tabular}
+\caption{What the claim rests on (KEYSTONE-1 stake, ``What K rests on'').}\label{t:rests}
+\end{table}
+
+\section{The claim, and what was argued on paper}\label{s:paper}\label{s:claim}
+
+\paragraph{The keystone claim.} On $U(3k)$, under A1 with C1 to C4 and one read:
+\begin{enumerate}
+\item \emph{Copies.} The three diagonal cosets carry the same sixteen words with the same $Q$, $T_3$ and $Y$, and $\Fd$ commutes with colour.
+\item \emph{Rank one.} The read's rate matrix on the three is rank one. Its eigenvectors are the three classes, with rates $(\Gamma,0,0)$ at every order in $h$.
+\item \emph{One class for every word, one rate up to the box.} The up-type, down-type and charged-lepton members of the heavy family share one class, and one rate up to a relative $3f\cos^2\theta$.
+\item \emph{Which family is heavy is where the read sits.} The class is set by the plane's offset, which a one-cell shift, an exact symmetry of the walk, moves. No number chooses it.
+\end{enumerate}
+A \emph{family}, in the claim, is a class of sites; the heavy family is the class the read sits on.
+
+\begin{theorem}[T1, covariance]\label{t:t1}
+Any channel whose Kraus operators are diagonal in position is covariant under every momentum translation, $R(T\rho T^\dagger)=TR(\rho)T^\dagger$ for $T=e^{i\delta\cdot x}$. On $U(3k)$ the read is covariant under all 27 translations, $\Fd$ among them.
+\end{theorem}
+\begin{proof}
+$T$ is diagonal in position, and so is every Kraus operator; diagonal operators commute.
+\end{proof}
+
+So the read keeps the diagonal $\Z_3$ exact automatically. It does not single the diagonal out of the 27; colour does.
+
+\begin{theorem}[T2, one class]\label{t:t2}
+On $U(3k)$ the front sum after the sub-steps of a frame takes the offsets $0,1.5,3,6,7.5$ and rises by $9$ per frame, so $2(d/3)S\bmod3=0$ at every sub-step for $d\in\{+3,0,-3\}$. The plane lies in a single class at every place and every beat, and the other two classes are never touched, at any order in $h$.
+\end{theorem}
+\begin{proof}
+With $d=\pm3$ the plane's offset moves by $\pm S$, and $2S\in\{0,3,6,12,15\}+18\Z$ is a multiple of $3$; with $d=0$ it does not move. The read acts as the identity off the plane, so a state supported on another class is never acted on.
+\end{proof}
+
+On the record's own beat the same offsets give $2S\bmod3=0,1,2,1,2$ within a frame, so there the class changes with the place. T2 is a property of the tripled lattice.
+
+\begin{proposition}[Rank one, and the democratic matrix]\label{p:rank}
+Fix a mode $k$ and its three copies $|a\rangle$, $a=0,1,2$, at $k+a\delta$. The projection onto the read's plane, restricted to the three copies, has entries of equal size $f$ and is $f\,vv^\dagger$ with $v_a=\omega^{la}$, $\omega=e^{2\pi i/3}$, $l$ the read's class. The read's first-order rate matrix in the copy basis is therefore
+\[ \Gamma_{ab}=\frac{\Gamma}{3}\,\omega^{l(a-b)},\qquad \Gamma=3f\,(1-e^{-h})(1-3f\cos^2\theta), \]
+rank one, with eigenvalue $\Gamma$ on the class-$l$ vector $v/\sqrt3$ and $0$ on the other two classes. For $l=0$ it is $\Gamma/3$ times the all-ones matrix. This is stated for an integer plane offset $\sigma$; for a half-integer offset see the proof.
+\end{proposition}
+\begin{proof}
+The plane is $\{x_1+x_2+x_3=\sigma\}$, $x$ in cells. Its indicator's Fourier transform lies on the line $q(1,1,1)$, so it couples $k$ to every point $k+q(1,1,1)$ of that line. The three copies are exactly degenerate ($\Fd$ is an exact symmetry of the walk), the other points of the line are not, and at first order in $h$ only the degenerate block counts; that is the assumption that selects the $3\times3$ block. On it, $\langle a|P_{\rm on}|b\rangle=f\,e^{i(b-a)(2\pi/3)\sigma}$, of modulus $f$ for every $a,b$. For integer $\sigma$ this is $f\,\omega^{\sigma(b-a)}=f\,\omega^{l(a-b)}$ with $l\equiv-\sigma\equiv2\sigma\pmod3$, the plane's class. For half-integer $\sigma=m+\tfrac12$ the phase is a sixth root of unity, and the entry is $f\,\omega^{l(a-b)}(-1)^{a-b}$ with again $l\equiv2\sigma$: the matrix is still $f\,vv^\dagger$ and rank one, in the copy basis with $|1\rangle$ sign-flipped, and this sign is where $\Fd^3=-1$ on half-integer sites comes from. A matrix $f\,vv^\dagger$ with $|v_a|=1$ has rank one and eigenvalue $3f$ on $v$. The vector $v/\sqrt3$ is the copy combination supported on class $l$, where the plane's occupancy is $3f$; inserting that occupancy in the first-order loss of channel (a), $(1-e^{-h})f(1-f\cos^2\theta)$ on the record's beat, gives $\Gamma$.
+\end{proof}
+
+Point~3 follows from the same formula: words differ only through their spin angle $\theta$, so two words' first-order rates differ by at most $1/(1-3f)$, which is $1.33$ at $L=6$ and $1.14$ at $L=12$. The relation $y_t=y_b=y_\tau$ holds exactly only in the limit where the rate itself goes to zero.
+
+\paragraph{Convention, shape and physics.} Which class is heavy is convention: the fine shift relates all three exactly. That the count is one of three comes from the read's shape, not the walk: a point read gives 1 of 27, a read with no place gives 27 alike, a plane across another axis gives 9 of 27 and breaks colour, and a plane that drifts by one fine cell per beat touches all three equally. Physical are the spectrum $(\Gamma,0,0)$ given C2 and C3, that every word of the heavy family shares one class, and the relative class of any two objects with a place.
+
+\paragraph{Not THREE-FAMILIES-1's families.} The programme's family test asks for a map $F$ on three copies that meets F0$'$ ($F$ commutes, up to sign, with every exact symmetry of the beat that is not colour or a power of $F$, and keeps every word's $Q$, $T_3$, $Y$) and F1 to F5: F1, exact, with a constant spin rotation; F2, of order three up to sign; F3, colour-blind and not colour; F4, every word keeps its labels and so its charges; F5, no copy fixed. On the bare walk $\Fd$ fails F0$'$: the even sign flips are exact symmetries there and send $(1,1,1)$ to $(2,2,1)$, $(2,1,2)$ and $(1,2,2)$, none on the diagonal. The read removes the flips from the symmetry group, so F0$'$ can hold on walk plus read, but only because the read has broken them. And the split between heavy and light is the fine shift, an exact symmetry of the walk, broken by the read's place; that test puts copies related by a spontaneously broken symmetry out of scope. So the claim's classes are not families in that sense, and no frozen row of that campaign is changed.
+
+\begin{proposition}[K-T, no quark mixing from a read with a place]\label{p:kt}
+With $\Fd$ exact, every Dirac mass matrix produced by channels diagonal in position is diagonal in the classes. The quark mixing matrix is then a permutation, up to rotations inside the degenerate light pair, and the identity (on the same terms) when up and down share one read. Quark mixing needs a hop that is not class-diagonal: one that changes $x_1+x_2+x_3$ by a number of half-cells that is not a multiple of three.
+\end{proposition}
+\begin{proof}
+By T1 such a channel commutes with $\Fd$. Commuting with the phase $e^{i(2\pi/3)(x_1+x_2+x_3)}$ means connecting only sites whose sums differ by a multiple of three \emph{cells}; that is stronger than class-diagonal, which needs only a multiple of three \emph{half-cells} ($l=2(x_1+x_2+x_3)\bmod3$ counts half-cells). Either way the matrix is block diagonal in the classes. If up-type and down-type mass matrices are diagonal in the same class basis, their diagonalising rotations differ by a permutation, except inside a degenerate block, here the massless light pair, where any rotation is allowed. So mixing needs an operator that is not class-diagonal.
+\end{proof}
+
+So every measured quark mixing angle is a size of the breaking of $\Fd$ itself, not of the read's dose. For a Majorana mass the statement is different: an $\Fd$-invariant Majorana matrix pairs class $l$ with $-l$, the pair is degenerate and mixing is confined to it.
+
+\paragraph{The ninefold.} The plane couples only the three cosets inside each diagonal triple. Nine identical triples remain, at the nine transverse offsets: each family comes nine times over. Nine heavy families and eighteen light ones are not the world, and that excess is a cost of the claim.
+
+\begin{proposition}[K-OBS]\label{p:kobs}
+Colour's axis turn $\rho$ acts on $\Z_3^3$ as a single Jordan block. $\Z_3^3$ has 28 subgroups, of orders $1,3,9,27$ in numbers $1,13,13,1$; exactly 4 are $\rho$-invariant, one of each order. Of the 13 of order 9, nine miss the diagonal and none of those nine is invariant; the invariant one, $\{n:n_1+n_2+n_3=0\}$, contains the diagonal. So no identification by a subgroup of the 27 translations removes the ninefold while keeping both the three and colour.
+\end{proposition}
+\begin{proof}
+$(\rho-1)^3=\rho^3-1=0$ and $(\rho-1)^2=\rho^2+\rho+1\ne0$ over $\Z_3$, so $\rho$ is one Jordan block and its invariant subspaces form a chain of one each in dimensions $0$ to $3$. The counts follow by enumeration (Section~\ref{s:verify}). Quotienting by the invariant subgroup of order 9 identifies the three diagonal copies; quotienting by one that misses the diagonal is not colour-invariant.
+\end{proof}
+
+K-OBS covers plain subgroup identifications only. It does not cover a lift (a transverse hop that gives the eight nonzero transverse offsets a mass at the cell scale, as a Wilson term lifts doublers), a different fine lattice, a wall, or background fields that tell the fixed places apart (the orbifold's remedy \cite{IKNQ}). Each is a candidate for campaign 131, and the gate on K-OBS runs on the programme's kernel.
+
+\section{Computed: the reading}\label{s:computed}
+
+KEYSTONE-1 fixed, before any output of the two runs was read against it, which printed quantities its claim needs, and a table of branches of which exactly one fires. The bars are the two frozen stakes' own: the floor $\phi$ is the largest residual of MOVING-READ-1's reproduction gate G0, every ``zero'' bar is $100\phi$, and every ``distinct'' bar is $>100\phi$. Table~\ref{t:read} gives the reading. Its labels, from the two campaigns: GC1 counts the order-3 elements of the two lattice holohedries; GC2 checks that $U(3k)$ equals the record's beat at $3k$ and has all 27 translations exact; GA3 checks that the symmetry finder returns the diagonal translation on $U(3k)$; CS2 and CS3 are the staked translation counts. The start shift $j\in\Z_3$ of a symmetry element is how far it moves the beat's starting frame; by the family test's ruling, $j=0$ is F4. G0 reproduces the record's read with no place and sets the floor; G1 checks T1 and the first-order loss; G2 checks colour with the read; G3 checks that a planted three-state register is seen; G4 checks T2; G5 checks the reduction to transverse-momentum blocks. AS1 is the claim's own read: (i) covariance under $\Fd$, (ii) the copy-basis off-diagonal entries, (iii) the class rates; AS2 is the family test of $\Fd$ on walk plus read. $\Gamma_1$ is the record's first-order coefficient: the per-beat decay rate of the fidelity, fitted at $h$ and $h/2$ and Richardson-extrapolated, divided by $h$. So the per-beat rate is $\Gamma_1h=4.67\times10^{-4}$ at $h=2/512$, and $\Gamma_1$ is to be compared with $\Gamma/(1-e^{-h})=3f(1-3f\cos^2\theta)$, whose envelope at $L=12$ is $[0.109,0.125]$; the printed $0.1194707$ lies inside it.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{p{0.26\textwidth}p{0.48\textwidth}p{0.16\textwidth}}\toprule
+needed & printed & holds \\ \midrule
+GC1, plant convicted & $|O_h|=48$ (8 of order 3), $|D_{6h}|=24$ (2 of order 3) & yes \\
+GC2, plant convicted & $U(3k)$ equals the record at $3k$ on 40 points; 27 of 27 translations; plant leaves 9 of 27 & yes \\
+GA3 & 6 order-3 colour-commuting elements outside $\langle\mathcal C\rangle$, the diagonal translation among them & yes \\
+CS2 & 0 exact translations of the record beat by $(2\pi/3)n$ & yes \\
+CS3 & group of order 324; 27 translations; 972 nodes; colour-blind subgroup the diagonal $\Z_3$; $3+8$ & yes \\
+F4 & the diagonal translation matched as the element with start shift $j=0$ & yes \\
+G0 to G5, plants convicted & $\phi=3.543173\times10^{-15}$, zero bar $3.543\times10^{-13}$; G2's plants at $r'=0.393$, $0.410$ (bar $>0.1$) & yes \\
+AS1 (i), $L=12$, place 0, $d=+3$ & covariance under $\Fd$: $1.555\times10^{-18}$ & yes \\
+AS1 (ii) & smallest copy-basis off-diagonal $4.166667\times10^{-2}=f$ & yes \\
+AS1 (iii) & $(\Gamma,0,0)$ on 1296 of 1296 modes; $\Gamma_1=1.194707\times10^{-1}$; other two classes at most $3.248\times10^{-13}$ & yes, $8\%$ under the zero bar \\
+AS2 & not printed & not required \\ \bottomrule
+\end{tabular}
+\caption{The reading of KEYSTONE-1 under its amendment 1 (\texttt{KEYSTONE1\_READ.md}; counts from \texttt{three\_families1/READ.txt} and \texttt{GATES.txt}; gates and AS1 from \texttt{moving\_read1\_runs/gates.txt}, \texttt{g0.txt}, \texttt{read-a\_L12.txt}).}\label{t:read}
+\end{table}
+
+\paragraph{The branch.} Read under KEYSTONE-1 amendment~1, which was written with both runs seen and names $L=12$ as the deciding point, none of NOT READ, K-NO-COPIES, K-NOT-ONE or K-MAP-FAILS applies. \textbf{K-RANK-ONE fires}, under that amendment only; \textbf{as frozen, the stake reads NOT READ on form}, because its named point $L=6$ is printed but empty. Under the amendment, points 1, 2 and 4 of the claim stand in the runs' own arithmetic. The three copies are there and keep their charges, the read is covariant under the map between them, and it gives one rate and two zeros. The off-diagonal entry printed in AS1 (ii) equals $f=1/24$ at $L=12$: the read's matrix in the copy basis has every entry of the same size, which is Proposition~\ref{p:rank}.
+
+\paragraph{One point, repeated.} A review made after the reading found that the $1296$ modes of AS1 are not $1296$ independent tests. At $L=12$ every mode off the cone sees the read at the same angle, $\cos^2\theta=\tfrac13$, so the rate is one number, $\ell=3f(1-f)=0.1197917$ at $f=\tfrac1{24}$, less a residual that falls as $h^2$, which is the printed $1.194707\times10^{-1}$. The reading is exact agreement at one point of the algebra, on every mode; campaign 131 carries a gate for it.
+
+\paragraph{A hit under amendment~1.} The reading is counted as a hit under the amendment, and as a convergent finding. The stake said before either run that this outcome checks four statements already argued on paper (CS3, F4, T1, T2), and that nothing in it is a prediction against measurement. K-RANK-ONE confirms the paper arithmetic on the computer. It is the starting point for the two campaigns of Section~\ref{s:open}.
+
+\paragraph{The two runs' own outcomes, unrelabelled.} THREE-FAMILIES-1 reads \textbf{T, 27 identical cosets}, with arm C at C-TRIVIAL-TASTE and all 13 of its plants convicted (\path{three_families1/READ.txt}). MOVING-READ-1's gates G0 to G5 are green with every plant convicted (\path{gates.txt}); under its ruling 6(b), line A1 is read on AS1, which holds in full at $L=12$, and AS2 is reported when it exists.
+
+\paragraph{Printed beside, deciding nothing.} \emph{The empty point.} AS1 at $L=6$, place 0, $d=+3$ has no mode off the cone: on that grid every $3k_a$ is a multiple of $\pi$ (\path{read-a.txt}). \emph{Point 3.} The largest relative spread of the first-order rate among patterns with one meeting factor $g$, on the record's beat at $L=16$, is $2.514\times10^{-2}$ at place 0 and $3.133\times10^{-2}$ at place 2; at second order $2.170$ and $5.356$ (\path{read-b.txt.gz}). The first-order spread is inside the envelope $1/(1-f)$ that the paper formula allows there. These spreads are on the record's beat at $L=16$; they do not test point~3 on $U(3k)$, which is untested by run. \emph{AS3}, the ninefold as a count: not printed.
+
+\section{Set beside measurement: descriptions, not tests}\label{s:measured}
+
+Every measured value in this section was known before the stake was written, and each comparison counts zero. The stake measures what breaks rank one with a convention: $\Gamma$ includes the breaking's heavy-heavy entry, so a breaking of relative size $\varepsilon$ moves the heavy eigenvalue by $\varepsilon^2$. The bar used is $\varepsilon^2\le0.0129$ ($\varepsilon\le0.1134$ in the stake), the record's own difference on the top mass, $174.79$ against $172.57$~GeV. The bar was set after the values were seen. Every bar from $3.47\times10^{-3}$ to $0.0300$ gives the same verdicts.
+
+\paragraph{Line Q: rank one means the second and first masses vanish at this order.} The measured ratios are the sizes of whatever breaks rank one (Table~\ref{t:q}). The second family is first order and of different size in each sector, a spread of 16 from up-type to charged leptons; a single breaking of one size for every word does not give it. The first family sits at about $\varepsilon^{2}$ for quarks and $\varepsilon^3$ for the electron. All three charged sectors are under the bar. Neutrinos are not rank one: $(m_2/m_3)^2=0.030$ to $0.032$.
+
+\begin{table}[h]\centering\small
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lccccc}\toprule
+sector & $\frac{m_2}{m_3}$ at $M_Z$ & $\frac{m_2}{m_3}$ at $10^{16}$ GeV & $\frac{m_1}{m_3}$ at $M_Z$ & $(\frac{m_2}{m_3})^2$ & $\frac{\ln(m_1/m_3)}{\ln(m_2/m_3)}$ \\ \midrule
+up & $3.68\times10^{-3}$ & $3.26\times10^{-3}$ & $7.28\times10^{-6}$ & $1.36\times10^{-5}$ & $2.11$ \\
+down & $1.877\times10^{-2}$ & $2.13\times10^{-2}$ & $9.45\times10^{-4}$ & $3.52\times10^{-4}$ & $1.75$ \\
+leptons & $5.887\times10^{-2}$ & $5.887\times10^{-2}$ & $2.795\times10^{-4}$ & $3.47\times10^{-3}$ & $2.89$ \\
+neutrinos & $0.1787$ & & $0.0447$ & $0.0320$ & $1.80$ \\ \bottomrule
+\end{tabular}
+\caption{Line Q (KEYSTONE-1 stake). Charged sectors: ratios of $\overline{\rm MS}$ Yukawa couplings from Antusch, Hinze and Saad \cite{AHS25}, Eq.~(4) and Table~2, Standard Model running, PDG 2024 inputs \cite{PDG}. Neutrinos: the record's gaps, $\Delta m^2_{21}=7.537\times10^{-5}$ and $\Delta m^2_{31}=2.511\times10^{-3}$~eV$^2$, at the record's lightest mass.}\label{t:q}
+\end{table}
+
+\paragraph{Line M: one read aligns the heavy directions.} If up-type and down-type masses come from the same read on the same class, the heavy directions coincide: $|V_{tb}|=1$ and the other third-row and third-column entries vanish at leading order. The light pair is degenerate at zero, so any small breaking sets its angle at order one; a Cabibbo angle much larger than $|V_{cb}|$ is what a degenerate light pair gives. Measured \cite{PDG}: $|V_{us}|=0.22431\pm0.00085$, $|V_{cb}|=(41.1\pm1.2)\times10^{-3}$, $|V_{ub}|=(3.82\pm0.20)\times10^{-3}$; $|V_{cb}|^2+|V_{ub}|^2=1.70\times10^{-3}$, under the bar.
+
+\paragraph{Line N: the leptons.} Charged leptons are words of the same sixteen and take the same class. The same read gives the neutrino's Dirac matrix rank one along the tau's class, and the light matrix $m_D^TM^{-1}m_D$ is then rank one whatever the heavy matrix $M$ is. Its one massive light state is the tau's partner, with the record's seesaw size $0.667$~meV, band $[0.346,1.050]$, taken at a heavy mass $M^*=1.35\times10^{16}$~GeV (\path{MASSES1_RESULTS.md}); at the join's $M_1=1.8767\times10^{16}$~GeV the same coupling gives $0.582$~meV ($0.480$~meV at low energy, after the running factor $0.824$ of \path{MASSES1_RESULTS.md}; \path{RANK_JOIN1_STAKE.md}, row R8). The $0.667$~meV is $1.3\%$ of the heaviest measured mass, so the read's piece is not the leading order for neutrinos; the measured gaps need another source. The claim does not derive large lepton mixing and does not claim it. If the copies themselves were the neutrino mass basis, the tau's row would be $(0.577,0.577,0.577)$, Cabibbo's and Wolfenstein's row \cite{Cabibbo,Wolfenstein} and the leading order of Fritzsch and Xing's lepton scheme \cite{FX96}; one of the three measured ranges \cite{NuFit} contains $0.577$ and the other two miss it by $0.06$. Nothing on the record tells the copies apart, which this would need; it is recorded, not claimed.
+
+\paragraph{What the claim inherits.} With one class and, in the limit, one rate for the heavy family, the claim inherits the record's third-family relation $y_t=y_b=y_\tau=y_U$ at unification: $y_U=0.601$ fixed by the tau mass gives $m_t=174.8$~GeV, and $m_b(m_b)=4.867$~GeV at tree level, closed by a threshold of the size the supersymmetric spectrum allows (\path{MASSES1_RESULTS.md}).
+
+\section{The join closes; the breaking}\label{s:open}
+
+\paragraph{Two records, two Dirac masses.} Rank one gives the heavy family one coupling, $y_U=0.601$. At $v=174$~GeV that is a Dirac mass of $104.6$~GeV (KEYSTONE-1 stake, line N). The programme's join (FRAME-JOIN-1) uses one Dirac mass for the state that makes the matter excess: with $M_1=1.8767\times10^{16}$~GeV, $m_D=(m_1M_1)^{1/2}=205.1$~GeV, a coupling of $1.179$, and a washout $K=2.864$ (\path{FIRST_HEAT2_STAKE.md}; \path{first_heat2/RUN.txt}, gate G-E3, $205.050206$~GeV). The band the join allows is $m_D=172.4$ to $243.8$~GeV, couplings $0.991$ to $1.401$ (\path{JOIN_INPUTS1_RESULTS.md}). $205.1$~GeV is inside it; $104.6$~GeV is outside it. The washout parameter is $K=\tilde m/m_*$, with $\tilde m=m_D^2\sin^2\beta/M$ the effective light mass of the heavy state $M$ and $m_*=0.782187$~meV the engine's equilibrium mass ($0.7825\sin^2\beta$, \path{FRAME_JOIN1_STAKE.md} R1). It scales as $m_D^2$ at fixed heavy mass, so at the join's $M_1$ rank one's Dirac mass gives $K=0.745$: the frozen RANK-JOIN-1 stake prints $K_1=0.74466$ with $\sin^2\beta=0.9996$. The Dirac masses differ by a factor $1.961$; like for like at $M_1=1.8767\times10^{16}$~GeV the light masses $0.582$ and $2.2404$~meV differ by $3.845$ (MASSES1's factor $3.4$ is taken at $M^*=1.35\times10^{16}$~GeV). The lightest mass $m_1=2.2404$~meV is counted from the measured horizon.
+
+\paragraph{The reader.} The coupling $y_U=0.601$ is fixed by the measured tau mass at $\tan\beta=50$, and the tension depends on that choice. At $\tan\beta=55$ the join's own ratio moves and its band becomes $[138.45,195.79]$~GeV; the frozen stake's scaling estimate, $y_U\approx0.822$, gives $m_D\approx143$~GeV, inside it. The same $y_U$ fixes the top mass (Section~5), which the record gives as $163.8$, $174.8$ and $183.9$~GeV at $\tan\beta=45$, $50$ and $55$ (\path{MASSES1_RESULTS.md}), so at $55$ the top is $6.6\%$ high, about five times this note's bar of $0.0129$. At $\tan\beta=45$ the band is $[212.5,300.5]$~GeV. At $\tan\beta=48.93$, where the record's top mass and tau mass agree, $y_U=0.5673$ and $m_D=98.71$~GeV (\path{RANK_JOIN1_STAKE.md}, row R7).
+
+\paragraph{The engine's run.} The closed loop of the join (the lightest neutrino fed back until it stops moving, the measured horizon not used) at the masses engine's own $y_U(\tan\beta)$ gives the horizon ratio $1.455$, $1.182$, $1.076$, $0.985$, $0.906$, $0.837$ at $\tan\beta=50$, $51$, $51.5$, $52$, $52.5$, $53$ (\path{unify/TABLE_ROWS2_RESULTS.md}). It lands on the measured horizon at $\tan\beta=51.9$, with $y_U=0.669$, $K=2.86$, the heavy state's epoch $1.35\times10^{16}$~GeV, the lightest neutrino $2.24$~meV and the sum $61.37$~meV. The top pole mass there is $178.5$~GeV against $172.57$; over partner scales from $0.5$ to $5$~TeV and bottom thresholds from $0$ to $0.3$, the top fixes $y_U$ at $0.562$ to $0.582$. One $\tan\beta$ for the join and the top is campaign 136's run, through the joining relation's own pieces: the cell width, the reader's coefficient and the Dirac coupling of campaign 130.
+
+\paragraph{Which light state partners the excess-maker.} Both records agree on FIRST-HEAT-2's headline: the heaviest heavy state makes the excess. They differ on which light neutrino it partners. \emph{In the join's record}, the joining relation is a seesaw mass $m_1=v^2/M^*$ identified with the \emph{lightest} light neutrino, $m_1=2.2404$~meV, so the heavy state that makes the excess partners $m_1$ (FRAME-JOIN-1 R2, as FIRST-HEAT-2 quotes it); FIRST-HEAT-2's candidate E gives all three heavy states the same Dirac mass, and the seesaw then inverts the spectrum. \emph{Under the claim}, the Dirac matrix is rank one: the heavy state that couples partners the \emph{tau's partner}, the one massive light state the read gives, at $0.582$~meV at the join's $M_1$, and the other two heavy states have no Dirac coupling at all. The join's single Dirac mass for all three was stated in FIRST-HEAT-2 as that stake's own choice, ``nothing on the record requires it''. A rank-one Dirac matrix also cannot give three nonzero light masses by a type-I seesaw, whatever $M$ is.
+
+\paragraph{The two campaigns.}
+\begin{enumerate}
+\item \emph{Rank one against the join} (campaign 130, RANK-JOIN-1, frozen 2026-12-07; its run is next). The stake reads one quantity, the self-consistent washout $K_x$ at which the walk's root closes the join with rank one's Dirac mass $104.574$~GeV at $\tan\beta=50$. The join holds only if $K_x$ lies between $2.02450$ and $4.04901$, the frozen FRAME-JOIN-1 band on the horizon ratio, $[1/2,2]$. If the walk's root does not fall as $K$ rises (gate G-MONO), one walk root decides, at the lower edge: is $n^*\ge1.24587\times10^5$ at $K=2.02450$? The stake's expected outcome, from its drafter's scaling, is RJ-MISS-HIGH with $r_x$ near $3.8$ or above, and the stake says that outcome would not be a hit. Its other routes (running between scales, R6; the reader, R7; the partner, R8) are owed.
+\item \emph{What breaks rank one} (campaign 131, BREAK-RANK-ONE-1, frozen 2026-12-07; its run is next). Its first lines are a read plane that drifts one cell every $N$ beats, at $N=1,8,64,256,512$, and a second read on another copy; argued on paper before any run, with the read window of beats 64 to 512: three equal rates for $N\le18$, three unequal rates for $19\le N\le511$, rank one from $N=512$, and for the second read two equal rates and one zero. On the exact object the breaking is exactly zero (T2 at every order; T1 for every channel diagonal in position), so every candidate changes the object. KEYSTONE-1 lists nine, none preferred: B1, the read's other places on a front that advances by the fine step; B2, the screw and the reversal; B3, second-order terms; B4, the interacting walk's slowing $X_F=0.02051$ per unit coupling \cite{Paper4}; B5, loops through a class-changing vertex; B6, an inexact tripling; B7, a plane that drifts; B8, a second read; B9, a read that depends on spin. By Proposition~\ref{p:kt}, only a breaking of $\Fd$ can give quark mixing. The ninefold's candidates (a lift, a different fine lattice, a wall, background fields) are staked alongside. Each runs on the programme's kernel tier for the driven and read walk, with the Rust engine as the bit referee.
+\end{enumerate}
+We add no prediction beyond the frozen stake's own words.
+
+\section{Verification}\label{s:verify}
+
+Every number in Sections~\ref{s:computed}--\ref{s:open} is quoted from the records of Appendix~\ref{a:rec}. One script, \path{checks/check_keystone.py} (Python~3 with \texttt{numpy}; seconds, single-threaded), checks this note's own arithmetic: that $(\Gamma/3)\omega^{l(a-b)}$ has spectrum $(\Gamma,0,0)$ for $l=0,1,2$; the subgroup counts of Proposition~\ref{p:kobs} by enumeration ($1,13,13,1$; invariant orders $1,3,9,27$; nine of order 9 miss the diagonal, none invariant); $0.601\times174=104.574$~GeV; $205.050206/174=1.178$; $2.86423\times(104.574/205.050206)^2=0.74496$ (the frozen stake's $0.74466$ carries $\sin^2\beta$); the margin $1-3.248/3.543=8.3\%$; $1/(1-3f)=1.333$ and $1.143$; and the stake's bar $\varepsilon\le0.1134$ against $\sqrt{0.0129}=0.1136$, a rounding in the stake. All pass. We did not rerun either campaign.
+
+\section{Prior work and conclusion}
+
+\paragraph{What was read, and at what depth} (from the stake's own record of its reading). \emph{Full text:} \cite{FX96}. \emph{Sections:} \cite{FX00}, Sections~1 to 4.5. \emph{Abstract or catalogue records:} \cite{HHW,FP,Cabibbo,Wolfenstein,HPS,DHVW1,DHVW2,IKNQ,KNPRR,BGG,dMKR,FN,King,AHS,Weinberg72,BZ,Balakrishna,DF,Weinberg20,BDH,BCPT,Golterman,GST}. \emph{Cited through Fritzsch and Xing's reference list, not opened:} \cite{Koide89a,Koide89b,KM,Tanimoto,BSR}, whose titles were taken from INSPIRE for this note; \cite{Fritzsch78,Fritzsch79,Koide83} by catalogue record only. The bibliographic records of \cite{AHS25,NuFit,BCPT} were checked against arXiv for this note.
+
+\paragraph{Conclusion.} Read together, two frozen negatives (27 identical cosets; one read on one of three classes) give the democratic mass matrix of Harari, Haut and Weyers, a convergent finding. What the walk supplies is the origin: the walk's own copies on a tripled lattice, the heavy family where the read sits, and up and down aligned because it is the same read. The reading checks paper statements and is a hit under amendment~1. Run on the engine, rank one's coupling closes the join on the measured horizon at $\tan\beta=51.9$ with $K=2.86$ and the neutrino masses as outputs; one $\tan\beta$ for the join and the top, rank one against the join and what breaks rank one are the next runs (campaigns 136, 130, 131).
+
+\appendix
+\section{The programme's records and their status}\label{a:rec}
+
+\footnotesize The programme writes down the statements a run must meet, and its accuracy rules (``gates''), before the run, and reads a result only if the gates pass; a result that fails is marked NOT READ and is not used. Repository \cite{rec}, paths under \path{conformance/}.
+
+\emph{KEYSTONE-1.} \path{unify/KEYSTONE1_STAKE.md}, frozen 2026-12-07 and committed alone (\path{eb0beede}) before any output of either run was read against it; reviewed once, every finding applied. \path{unify/KEYSTONE1_AMEND1.md} (\path{0f7f4bd5}); \path{unify/KEYSTONE1_READ.md} (\path{89b52dec}), branch K-RANK-ONE; \path{unify/KEYSTONE1_RULING_2026-12-07.md} (\path{c4fd0be4}), counted as a hit under amendment~1. \emph{THREE-FAMILIES-1.} \path{unify/THREE_FAMILIES1_STAKE.md} (\path{bcc14a13}), \path{THREE_FAMILIES1_AMEND1.md} (\path{e4a5f280}), \path{three_families_prefreeze/STAKE_PASS3.md} (governs), \path{THREE_FAMILIES1_RULINGS.md}; records \path{unify/three_families1/GATES.txt} and \path{READ.txt} at \path{a00e0fe2}: gates green on arms L, A, C, B, plants 13 of 13 convicted, outcome T. \emph{MOVING-READ-1.} \path{omega/MOVING_READ1_STAKE.md} (\path{63c42ffc}), \path{MOVING_READ1_RULINGS.md} (\path{5a0ed22c}), \path{MOVING_READ1_AMEND1.md} (\path{9af71d85}), \path{MOVING_READ1_AMEND2.md} (\path{4898b0d3}); records \path{omega/moving_read1_runs/} at \path{0c74eddc}: \path{g0.txt}, \path{gates.txt}, \path{read-a.txt} ($L=6$, empty), \path{read-a_L12.txt}, \path{read-b.txt.gz}, \path{barx.txt}. \emph{The mass tension.} \path{unify/MASSES1_RESULTS.md} ($y_U=0.601$; $0.667$~meV; factor $3.4$); \path{omega/FIRST_HEAT2_STAKE.md} and \path{omega/first_heat2/RUN.txt} ($205.1$~GeV; $K=2.864$); \path{omega/JOIN_INPUTS1_RESULTS.md} (the band); \path{omega/FRAME_JOIN1_STAKE.md} (the join); \path{unify/RANK_JOIN1_STAKE.md} (campaign 130, frozen 2026-12-07, not run: $K_1=0.74466$, $0.582$~meV, the factor $3.845$, the band edges $2.02450$ and $4.04901$, rows R7 and R8).
+
+\section*{Disclosure}
+AI-assisted research by a non-physicist, stated openly. A blind referee's fixes were applied in one pass before circulation. Three amendments were written after a run was seen, each committed alone with what was seen stated in it. \emph{MOVING-READ-1 amendment 1} was written after the first gates run, in which G2 was red and its plants could not meet a mis-scaled bar; it moved the plane of the wrap pair one beat earlier and put the plants on the read's own scale, before any read stage. \emph{MOVING-READ-1 amendment 2} was written after AS1 at $L=6$ printed no mode off the cone; it moved the deciding read to $L=12$, the stake's other named box, before any $L=12$ quantity was computed. \emph{KEYSTONE-1 amendment 1} was written with both runs seen, including AS1 at $L=12$; it named $L=12$ as the deciding point and read F4 from the printed start shift. \textbf{As frozen, without that amendment, KEYSTONE-1 reads NOT READ on form}, because AS1 at $L=6$ is printed but empty. AS1 (iii)'s two zero classes sit $8\%$ under the zero bar, which was fixed before the run. The bar $\varepsilon^2\le0.0129$ in line Q was chosen after the values were seen. Two rulings of the research lead were open when the stake froze: the stake's title and its use of the word ``family'', and the fair-count score; this note uses ``family'' only in the claim's sense and moves no score.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Paper1} E.~Moore, The spherical-cone walk of Cedzich, Joye, Werner and Werner as a palindromic split step, and its offset family: where the isotropic speed bound holds, in preparation (2026).
+\bibitem{Paper3} E.~Moore, Three frames with the axes cycled: the beat of the palindromic walk, exact thirds, and the turn fraction between steps, in preparation (2026).
+\bibitem{Paper4} E.~Moore, The interacting walk on the beat: a one-loop slowing of $0.0205$, alike in three directions, its closed form, and the readings of one braid, in preparation (2026).
+\bibitem{Paper5} E.~Moore, Five bits of timing on a three-frame beat: one generation of matter as a word, in preparation (2026).
+\bibitem{rec} CIRISHolon repository, \url{https://github.com/CIRISAI/CIRISHolon}: \path{conformance/unify/} and \path{conformance/omega/}, records and commits named in Appendix~\ref{a:rec}.
+\bibitem{HHW} H.~Harari, H.~Haut, J.~Weyers, Quark masses and Cabibbo angles, \emph{Phys.\ Lett.\ B} \textbf{78}, 459 (1978).
+\bibitem{Fritzsch78} H.~Fritzsch, Weak-interaction mixing in the six-quark theory, \emph{Phys.\ Lett.\ B} \textbf{73}, 317 (1978).
+\bibitem{Fritzsch79} H.~Fritzsch, Quark masses and flavor mixing, \emph{Nucl.\ Phys.\ B} \textbf{155}, 189 (1979).
+\bibitem{Koide83} Y.~Koide, A fermion-boson composite model of quarks and leptons, \emph{Phys.\ Lett.\ B} \textbf{120}, 161 (1983).
+\bibitem{Koide89a} Y.~Koide, Quark mass matrix with family independent quark mixing, \emph{Phys.\ Rev.\ D} \textbf{39}, 1391 (1989).
+\bibitem{Koide89b} Y.~Koide, Charged lepton mass matrix with democratic family mixing, \emph{Z.\ Phys.\ C} \textbf{45}, 39 (1989).
+\bibitem{KM} P.~Kaus, S.~Meshkov, A BCS quark mass matrix, \emph{Mod.\ Phys.\ Lett.\ A} \textbf{3}, 1251 (1988).
+\bibitem{Tanimoto} M.~Tanimoto, New quark mass matrix based on the BCS form, \emph{Phys.\ Rev.\ D} \textbf{41}, 1586 (1990).
+\bibitem{BSR} G.~C.~Branco, J.~I.~Silva-Marcos, M.~N.~Rebelo, Universal strength for Yukawa couplings, \emph{Phys.\ Lett.\ B} \textbf{237}, 446 (1990).
+\bibitem{FP} H.~Fritzsch, J.~Plankl, Flavor democracy and the lepton-quark hierarchy, \emph{Phys.\ Lett.\ B} \textbf{237}, 451 (1990).
+\bibitem{FX96} H.~Fritzsch, Z.-Z.~Xing, Lepton mass hierarchy and neutrino oscillations, \emph{Phys.\ Lett.\ B} \textbf{372}, 265 (1996), arXiv:hep-ph/9509389.
+\bibitem{FX00} H.~Fritzsch, Z.-Z.~Xing, Mass and flavor mixing schemes of quarks and leptons, \emph{Prog.\ Part.\ Nucl.\ Phys.} \textbf{45}, 1 (2000), arXiv:hep-ph/9912358.
+\bibitem{Cabibbo} N.~Cabibbo, Time reversal violation in neutrino oscillation, \emph{Phys.\ Lett.\ B} \textbf{72}, 333 (1978).
+\bibitem{Wolfenstein} L.~Wolfenstein, Oscillations among three neutrino types and CP violation, \emph{Phys.\ Rev.\ D} \textbf{18}, 958 (1978).
+\bibitem{HPS} P.~F.~Harrison, D.~H.~Perkins, W.~G.~Scott, Tri-bimaximal mixing and the neutrino oscillation data, \emph{Phys.\ Lett.\ B} \textbf{530}, 167 (2002), arXiv:hep-ph/0202074.
+\bibitem{DHVW1} L.~Dixon, J.~A.~Harvey, C.~Vafa, E.~Witten, Strings on orbifolds, \emph{Nucl.\ Phys.\ B} \textbf{261}, 678 (1985).
+\bibitem{DHVW2} L.~Dixon, J.~A.~Harvey, C.~Vafa, E.~Witten, Strings on orbifolds (II), \emph{Nucl.\ Phys.\ B} \textbf{274}, 285 (1986).
+\bibitem{IKNQ} L.~E.~Ib\'a\~nez, J.~E.~Kim, H.~P.~Nilles, F.~Quevedo, Orbifold compactifications with three families of $SU(3)\times SU(2)\times U(1)^n$, \emph{Phys.\ Lett.\ B} \textbf{191}, 282 (1987).
+\bibitem{KNPRR} T.~Kobayashi, H.~P.~Nilles, F.~Pl\"oger, S.~Raby, M.~Ratz, Stringy origin of non-Abelian discrete flavor symmetries, \emph{Nucl.\ Phys.\ B} \textbf{768}, 135 (2007), arXiv:hep-ph/0611020.
+\bibitem{BGG} G.~C.~Branco, J.-M.~G\'erard, W.~Grimus, Geometrical T violation, \emph{Phys.\ Lett.\ B} \textbf{136}, 383 (1984).
+\bibitem{dMKR} I.~de~Medeiros~Varzielas, S.~F.~King, G.~G.~Ross, Neutrino tri-bi-maximal mixing from a non-Abelian discrete family symmetry, \emph{Phys.\ Lett.\ B} \textbf{648}, 201 (2007), arXiv:hep-ph/0607045.
+\bibitem{FN} C.~D.~Froggatt, H.~B.~Nielsen, Hierarchy of quark masses, Cabibbo angles and CP violation, \emph{Nucl.\ Phys.\ B} \textbf{147}, 277 (1979).
+\bibitem{GST} R.~Gatto, G.~Sartori, M.~Tonin, \emph{Phys.\ Lett.\ B} \textbf{28}, 128 (1968).
+\bibitem{King} S.~F.~King, Atmospheric and solar neutrinos with a heavy singlet, \emph{Phys.\ Lett.\ B} \textbf{439}, 350 (1998), arXiv:hep-ph/9806440.
+\bibitem{AHS} N.~Arkani-Hamed, M.~Schmaltz, Hierarchies without symmetries from extra dimensions, \emph{Phys.\ Rev.\ D} \textbf{61}, 033005 (2000), arXiv:hep-ph/9903417.
+\bibitem{DS} G.~Dvali, M.~Shifman, Families as neighbors in extra dimensions, \emph{Phys.\ Lett.\ B} \textbf{475}, 295 (2000), arXiv:hep-ph/0001072.
+\bibitem{Weinberg72} S.~Weinberg, Electromagnetic and weak masses, \emph{Phys.\ Rev.\ Lett.} \textbf{29}, 388 (1972).
+\bibitem{BZ} S.~M.~Barr, A.~Zee, A new approach to the electron-muon mass ratio, \emph{Phys.\ Rev.\ D} \textbf{15}, 2652 (1977).
+\bibitem{Balakrishna} B.~S.~Balakrishna, Fermion mass hierarchy from radiative corrections, \emph{Phys.\ Rev.\ Lett.} \textbf{60}, 1602 (1988).
+\bibitem{DF} B.~A.~Dobrescu, P.~J.~Fox, Quark and lepton masses from top loops, \emph{JHEP} \textbf{0808}, 100 (2008), arXiv:0805.0822.
+\bibitem{Weinberg20} S.~Weinberg, Models of lepton and quark masses, \emph{Phys.\ Rev.\ D} \textbf{101}, 035020 (2020), arXiv:2001.06582.
+\bibitem{BDH} T.~Banks, Y.~Dothan, D.~Horn, Geometric fermions, \emph{Phys.\ Lett.\ B} \textbf{117}, 413 (1982).
+\bibitem{BCPT} N.~Butt, S.~Catterall, A.~Pradhan, G.~C.~Toga, Anomalies and symmetric mass generation for K\"ahler-Dirac fermions, \emph{Phys.\ Rev.\ D} \textbf{104}, 094504 (2021), arXiv:2101.01026.
+\bibitem{Golterman} M.~Golterman, Staggered fermions, lecture notes, arXiv:2406.02906 (2024).
+\bibitem{PDG} Particle Data Group (S.~Navas et al.), Review of particle physics, \emph{Phys.\ Rev.\ D} \textbf{110}, 030001 (2024).
+\bibitem{AHS25} S.~Antusch, K.~Hinze, S.~Saad, Updated running quark and lepton parameters at various scales, arXiv:2510.01312v2 (2025), accepted in \emph{Phys.\ Rev.\ D}.
+\bibitem{NuFit} I.~Esteban, M.~C.~Gonzalez-Garcia, M.~Maltoni, I.~Martinez-Soler, J.~P.~Pinheiro, T.~Schwetz, NuFit-6.0: updated global analysis of three-flavor neutrino oscillations, \emph{JHEP} \textbf{12}, 216 (2024), arXiv:2410.05380.
+\end{thebibliography}
+\end{document}

@@ -1,4 +1,4 @@
-//! Sections 13 to 17: the ramp curve at mode level (exact product of beats, per-beat and per-sub-step drive), the four ramp shapes and their
+//! Sections 13 to 17: the ramp curve at mode level (eBelow `|x| = 0.5` the Maclaurin series, its tail summed smallest first (the alternating terms cancel by at most `e^{x^2} < 1.3`)act product of beats, per-beat and per-sub-step drive), the four ramp shapes and their
 //! transforms, the first-order law, the long-wave patterns, the Floquet vertices and the textbook model of a switched uniform medium.
 use super::modes::*;
 use super::plant;
@@ -140,36 +140,54 @@ pub fn sinc(x: f64) -> f64 {
     }
 }
 
-/// `erf` (Abramowitz and Stegun 7.1.26 is too coarse; this is the series/continued fraction to 1e-15).
+/// `erf`, to a few ulp. Below `|x| = 0.5` the Maclaurin series (its alternating terms cancel by at most `e^{x^2} < 1.3`). From `0.5` up,
+/// `erf = 1 - erfc` with `erfc(x) = e^{-x^2} / (sqrt(pi) (x + 1/2/(x + 1/(x + 3/2/(x + ...)))))`, Laplace's continued fraction run backward
+/// from at least twice the terms past which more change nothing at the smallest `x` of each range (1000 at 0.5, 200 at 1, 60 at 2); `e^{-x^2}` takes the rounding of `x^2` back through
+/// `e^{-(h + l)} = e^{-h} (1 - l)`, `l = fma(x, x, -h)`. (Instrument fix, not an amendment: the earlier version ran the Maclaurin series up
+/// to `|x| < 3`, where the cancellation (up to `e^{9}`) cost up to 279 ulp, `3.1e-14`, at `x = 3`.)
 pub fn erf(x: f64) -> f64 {
     let ax = x.abs();
-    let r = if ax < 3.0 {
-        // Maclaurin series
+    let r = if ax < 0.5 {
+        // Maclaurin series, the terms after the first summed smallest first
         let mut term = ax;
-        let mut sum = ax;
         let x2 = ax * ax;
+        let mut adds = Vec::with_capacity(24);
         for n in 1..200 {
             term *= -x2 / n as f64;
             let add = term / (2 * n + 1) as f64;
-            sum += add;
+            adds.push(add);
             if add.abs() < 1e-18 {
                 break;
             }
         }
-        2.0 / PI.sqrt() * sum
+        let tail: f64 = adds.iter().rev().sum();
+        std::f64::consts::FRAC_2_SQRT_PI * (ax + tail)
     } else {
-        // continued fraction for erfc
-        let mut f = 0.0f64;
-        for k in (1..60).rev() {
-            f = (k as f64 / 2.0) / (ax + f);
-        }
-        1.0 - (-(ax * ax)).exp() / PI.sqrt() / (ax + f)
+        1.0 - erfc_pos(ax)
     };
     if x < 0.0 {
         -r
     } else {
         r
     }
+}
+
+/// `erfc(x)` for `x >= 0.5` (see `erf`).
+pub fn erfc_pos(ax: f64) -> f64 {
+    let terms = if ax < 1.0 {
+        2000
+    } else if ax < 2.0 {
+        400
+    } else {
+        100
+    };
+    let mut f = 0.0f64;
+    for k in (1..terms).rev() {
+        f = (k as f64 / 2.0) / (ax + f);
+    }
+    let h = ax * ax;
+    let l = ax.mul_add(ax, -h);
+    (-h).exp() * (1.0 - l) * (0.5 * std::f64::consts::FRAC_2_SQRT_PI) / (ax + f)
 }
 
 /// Gauss-Legendre nodes and weights on `[-1, 1]`, `n` points.
@@ -568,6 +586,43 @@ mod tests {
     fn erf_values() {
         assert!((erf(0.5) - 0.5204998778130465).abs() < 1e-14);
         assert!((erf(3.5) - 0.9999992569016276).abs() < 1e-14);
+    }
+
+    /// `erf` against reference values computed to 100 digits (the Maclaurin series in `bc -l` at scale 100), at dyadic points (exact in
+    /// binary), within 2 ulp of the reference, and odd.
+    #[test]
+    fn erf_ulp() {
+        let refs: &[(f64, &str)] = &[
+            (0.125, "0.140316204801333817393029446521"),
+            (0.25, "0.276326390168236932985068267764"),
+            (0.375, "0.404116909434822298323825085919"),
+            (0.4375, "0.463898135749932973018661233918"),
+            (0.5, "0.520499877813046537682746653891"),
+            (0.75, "0.711155633653515131598937834591"),
+            (1.0, "0.842700792949714869341220635082"),
+            (1.25, "0.922900128256458230136523481197"),
+            (1.5, "0.966105146475310727066976261645"),
+            (1.875, "0.991990057670119970296463059691"),
+            (2.0, "0.995322265018952734162069256367"),
+            (2.5, "0.999593047982555041060435784260"),
+            (2.75, "0.999899378077880363163095608024"),
+            (2.875, "0.999952145160256226587002660303"),
+            (2.96875, "0.999973124768752641525536360197"),
+            (2.9990234375, "0.999977773114550837438198234759"),
+            (3.0, "0.999977909503001414558627223870"),
+            (3.03125, "0.999981876307993096328591125042"),
+            (3.5, "0.999999256901627658587254476316"),
+            (4.0, "0.999999984582742099719981147840"),
+            (5.0, "0.999999999998462540205571965149"),
+            (5.5, "0.999999999999992642152082025601"),
+        ];
+        for &(x, s) in refs {
+            let r: f64 = s.parse().unwrap();
+            let ulp = f64::from_bits(r.to_bits() + 1) - r;
+            let e = erf(x);
+            assert!((e - r).abs() <= 2.0 * ulp, "x {} erf {:e} ref {:e} ({} ulp)", x, e, r, (e - r) / ulp);
+            assert_eq!(erf(-x), -e);
+        }
     }
 
     #[test]

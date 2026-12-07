@@ -1,0 +1,6 @@
+tan beta 50.0                y = 0.600649 pass 7: K = 2.3752  n* = 2.23475e4  T* = 1.6299e16 GeV  r = 1.4547  lightest 1.8575 meV  sum 60.873 meV  residual 1.9e-6  inside
+tan beta 51.0                y = 0.634614 pass 6: K = 2.6351  n* = 2.75068e4  T* = 1.4691e16 GeV  r = 1.1818  lightest 2.0608 meV  sum 61.129 meV  residual 2.3e-6  inside
+tan beta 51.5                y = 0.652816 pass 5: K = 2.7620  n* = 3.02208e4  T* = 1.4016e16 GeV  r = 1.0757  lightest 2.1601 meV  sum 61.256 meV  residual 5.1e-7  inside
+tan beta 52.0                y = 0.671921 pass 4: K = 2.8870  n* = 3.30191e4  T* = 1.3409e16 GeV  r = 0.9845  lightest 2.2579 meV  sum 61.383 meV  residual 7.1e-6  inside
+tan beta 52.5                y = 0.692006 pass 4: K = 3.0100  n* = 3.58945e4  T* = 1.2861e16 GeV  r = 0.9057  lightest 2.3541 meV  sum 61.508 meV  residual 9.5e-6  inside
+tan beta 53.0                y = 0.713158 pass 4: K = 3.1310  n* = 3.88375e4  T* = 1.2364e16 GeV  r = 0.8370  lightest 2.4487 meV  sum 61.633 meV  residual 7.2e-7  inside

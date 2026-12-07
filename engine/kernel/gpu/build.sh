@@ -18,15 +18,21 @@ case "$PLANT" in
   GP3) DEFS="$DEFS -DPLANT_GP3";;
   GP4) DEFS="$DEFS -DPLANT_GP4";;
   GP7) DEFS="$DEFS -DPLANT_GP7";;
+  GP1) DEFS="$DEFS -DPLANT_GP1";;   # the native layout's step builder (the port's call site is replaced by translate.mjs)
+  LP14) DEFS="$DEFS -DPLANT_LP14";; # the native layout's contact (the port's is planted in the fragment, wat_plant.mjs)
 esac
+# L2GPU_NATIVE=1: the native layout (gpu/native.cuh, NATIVE.md) beside the port; L2GPU_COUNT=1: the traffic count
+[ "${L2GPU_NATIVE:-0}" = 1 ] && DEFS="$DEFS -DL2_NATIVE"
+[ "${L2GPU_COUNT:-0}" = 1 ] && DEFS="$DEFS -DL2_COUNT"
 node "$HERE/translate.mjs" "$WASM" "$OUT" ${PLANT:+--plant $PLANT} --inline-max ${L2GPU_INLINE_MAX:-0} > "$OUT/translate.log"
 FLAGS="-O3 -arch=sm_89 -fmad=$FMAD -prec-div=true -prec-sqrt=true -ftz=false -Xcompiler -fno-fast-math,-ffp-contract=off"
-cp "$HERE/l2gpu.cu" "$HERE/l2rt.cuh" "$OUT/"; mkdir -p "$OUT/plants"; rm -f "$OUT"/plants/*; case "$PLANT" in GP3) cp "$HERE/plants/gp3.cuh" "$OUT/plants/";; GP4) cp "$HERE/plants/gp4.cuh" "$OUT/plants/";; esac
+cp "$HERE/l2gpu.cu" "$HERE/l2rt.cuh" "$HERE/native.cuh" "$OUT/"; mkdir -p "$OUT/plants"; rm -f "$OUT"/plants/*; case "$PLANT" in GP3) cp "$HERE/plants/gp3.cuh" "$OUT/plants/";; GP4) cp "$HERE/plants/gp4.cuh" "$OUT/plants/";; esac
 mkdir -p "$OUT/build"; cp "$OUT/l2dev.cuh" "$OUT/l2const.cuh" "$OUT/build/"
 {
   echo "nvcc_flags=$FLAGS $DEFS"
   echo "plant=${PLANT:-none}"
   echo "inline_max=${L2GPU_INLINE_MAX:-0}"
+  echo "layout=$(case "$DEFS" in *-DL2_NATIVE*) echo native;; *) echo port;; esac)"
   echo "wasm_sha256=$(sha256sum "$WASM" | cut -d' ' -f1)"
   nvcc --version | tail -1
 } > "$OUT/build.log"

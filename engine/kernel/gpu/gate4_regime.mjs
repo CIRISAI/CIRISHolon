@@ -20,7 +20,8 @@ const say = (g, ok, msg) => { res[g] = ok; console.log(`L2G4-GPU ${g.padEnd(5)} 
 
 // (i)
 const api = new Set(readFileSync(join(here, 'cuda_math_api.txt'), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')));
-const srcs = ['l2gpu.cu', 'l2rt.cuh', 'build/l2dev.cuh', 'build/l2const.cuh',
+// the native layout's hand-written source (gpu/native.cuh, NATIVE.md) is read with the rest where the build carries it
+const srcs = ['l2gpu.cu', 'l2rt.cuh', 'build/l2dev.cuh', 'build/l2const.cuh', ...(existsSync(join(B, 'native.cuh')) ? ['native.cuh'] : []),
   ...(existsSync(join(B, 'plants')) ? readdirSync(join(B, 'plants')).map((f) => 'plants/' + f) : [])];
 const hits = [];
 for (const f of srcs) {
@@ -34,13 +35,17 @@ say('(i)', hits.length === 0 && asmOk, `${srcs.length} source files, ${api.size}
 // (ii)
 const ptx = readFileSync(join(B, 'l2gpu.ptx'), 'utf8');
 const own = new Set(readFileSync(join(B, 'translate.log'), 'utf8').match(/translated \d+ functions: (.*)/)[1].trim().split(/\s+/).map((n) => 'k_' + n.replace(/[^A-Za-z0-9_]/g, '_')));
+// a native build's own routines: the n_ functions native.cuh defines (NDEV, NIN), read from the build's copy
+const nativeOwn = /-DL2_NATIVE/.test(readFileSync(join(B, 'build.log'), 'utf8')) && existsSync(join(B, 'native.cuh'))
+  ? [...readFileSync(join(B, 'native.cuh'), 'utf8').matchAll(/^(?:NDEV|NIN)\s+[\w:<>]+\s+(n_\w+)\(/gm)].map((m) => m[1]) : [];
+for (const f of nativeOwn) own.add(f);
 const funcs = [...ptx.matchAll(/^(?:\.visible\s+|\.weak\s+|\.extern\s+)*\.func\s+(?:\([^)]*\)\s*)?([\w$]+)/gm)].map((m) => m[1]);
 const calls = [...ptx.matchAll(/\bcall(?:\.uni)?\s+(?:\([^)]*\),\s*)?([\w$]+)/g)].map((m) => m[1]);
 const names = [...new Set([...funcs, ...calls])];
 const dem = names.length ? execFileSync('c++filt', { input: names.join('\n') }).toString().trim().split('\n') : [];
 const base = (d) => { const m = d.match(/(?:^|::)([A-Za-z_]\w*)\s*\(/); return m ? m[1] : d; };
 const foreign = names.filter((n, i) => !own.has(base(dem[i])));
-say('(ii)', foreign.length === 0, `${funcs.length} .func, ${calls.length} calls; not the kernel's own: ${foreign.length ? foreign.map((n) => execFileSync('c++filt', { input: n }).toString().trim()).slice(0, 6).join(', ') : 'none'}`);
+say('(ii)', foreign.length === 0, `${funcs.length} .func, ${calls.length} calls${nativeOwn.length ? ` (native layout: ${nativeOwn.length} n_ routines of native.cuh counted as the kernel's own)` : ''}; not the kernel's own: ${foreign.length ? foreign.map((n) => execFileSync('c++filt', { input: n }).toString().trim()).slice(0, 6).join(', ') : 'none'}`);
 
 // (iii)
 const body = ptx.replace(/\/\/.*$/gm, '');

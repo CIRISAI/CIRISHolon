@@ -42,6 +42,9 @@ struct Ctx {
 #ifdef PLANT_GP7
   int gp7;                                    // PLANT GP7: this instance's l1_sincos argument forced to |x| >= 64
 #endif
+#ifdef L2_COUNT
+  unsigned long long nld, nst;                // words loaded and stored through memory (the traffic count, NATIVE.md)
+#endif
 };
 
 __device__ unsigned int l2_err_any;           // set by any trap of the launch (a summary; the flags are per instance)
@@ -84,6 +87,9 @@ L2IN uint32_t l2_remu(Ctx &c, uint32_t a, uint32_t b) { if (b == 0u) l2_trap(c, 
 
 // ---- loads and stores through the map. 8-byte values must be 8-aligned (the kernel's layout is); i32 is half a word.
 L2IN uint64_t l2_ld_w(Ctx &c, uint64_t a) {
+#ifdef L2_COUNT
+  c.nld++;
+#endif
   if (a >= L2_GL0 && a < L2_GL1) return L2_GL[(uint32_t)(a - L2_GL0) >> 3];
   if (a >= L2_WORK0 && a < L2_WORK1) return c.W[(uint32_t)(a - L2_WORK0) >> 3];
   if (a >= L2_H2 && a < L2_H2 + 8u * L2_HWORDS) return c.H[(uint32_t)(a - L2_H2) >> 3];
@@ -94,6 +100,9 @@ L2IN uint64_t l2_ld_w(Ctx &c, uint64_t a) {
   l2_dbg_addr = a; l2_trap(c, 4); return 0;
 }
 L2IN uint64_t *l2_st_w(Ctx &c, uint64_t a) {
+#ifdef L2_COUNT
+  c.nst++;
+#endif
   if (a >= L2_GL0 && a < L2_GL1) { l2_trap(c, 5); return 0; }
   if (a >= L2_WORK0 && a < L2_WORK1) return &c.W[(uint32_t)(a - L2_WORK0) >> 3];
   if (a >= L2_H2 && a < L2_H2 + 8u * L2_HWORDS) return &c.H[(uint32_t)(a - L2_H2) >> 3];
@@ -120,6 +129,9 @@ L2IN void l2_ctx_init(Ctx &c, const uint64_t *img, uint8_t *errp) {
   c.img = img; c.errp = errp;
 #ifdef PLANT_GP7
   c.gp7 = 0;
+#endif
+#ifdef L2_COUNT
+  c.nld = 0; c.nst = 0;
 #endif
   for (uint32_t i = 0; i < 32u; i++) c.H[i] = img[i];
   for (uint32_t i = 32u; i < L2_HWORDS; i++) c.H[i] = 0;

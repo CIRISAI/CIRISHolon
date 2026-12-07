@@ -21,6 +21,16 @@
 #include "build/l2const.cuh"
 #include "l2rt.cuh"
 #include "build/l2dev.cuh"
+#ifdef L2_NATIVE
+#include "native.cuh"
+#define L2_LAYOUT "native"
+#else
+#define L2_LAYOUT "port"
+#endif
+#ifdef L2_COUNT
+__device__ unsigned long long l2_cnt[3];      // words loaded, words stored, instances counted
+L2IN void l2_count(Ctx &c) { atomicAdd(&l2_cnt[0], c.nld); atomicAdd(&l2_cnt[1], c.nst); atomicAdd(&l2_cnt[2], 1ull); }
+#endif
 
 #define CK(x) do { cudaError_t e_ = (x); if (e_ != cudaSuccess) { fprintf(stderr, "CUDA %s at %s:%d\n", cudaGetErrorString(e_), __FILE__, __LINE__); exit(3); } } while (0)
 
@@ -61,7 +71,9 @@ __global__ void kpoint(long long pbase, long long npts, int nd, const long long 
 #ifdef PLANT_GP7
   c.gp7 = (t == 1234);
 #endif
+#ifndef L2_NATIVE
   k_b2_consts(c);
+#endif
   // $b2_dirsum: inner points, then the wedge
   const uint32_t nin = l2_ld_i32(c, L2_H2 + 80u) * l2_ld_i32(c, L2_H2 + 60u);
   double r, w, l0, l1, l2; uint32_t tg;
@@ -81,8 +93,12 @@ __global__ void kpoint(long long pbase, long long npts, int nd, const long long 
     tg = 2u;
   }
   l0 = l2_mul(r, D.n0); l1 = l2_mul(r, D.n1); l2 = l2_mul(r, D.n2);
+#ifdef L2_NATIVE
+  n_point(c, l0, l1, l2);
+#else
   k_b2_vset(c, V_L, l0, l1, l2);
   k_b2_point(c);
+#endif
   for (int k = 0; k < 8; k++) out[(size_t)k * cap + t] = l2_mul(w, l2_f64_of(c.H[32 + k]));
   tag[t] = (uint8_t)tg;
 }
@@ -126,7 +142,11 @@ __global__ void ksigma(int n, const uint32_t *im, const double *arg, const uint6
   Ctx c;
   l2_ctx_init(c, imgs + (size_t)im[j] * L2_IMG_WORDS, err + j);
   const double *a = arg + (size_t)j * 7;
+#ifdef L2_NATIVE
+  n_sigma(c, a[0], a[1], a[2], a[3], a[4], a[5], a[6]);
+#else
   k_export_l2_sigma(c, a[0], a[1], a[2], a[3], a[4], a[5], a[6]);
+#endif
   for (int k = 0; k < 8; k++) res[(size_t)j * 8 + k] = l2_f64_of(c.H[32 + k]);
 }
 __global__ void kpt(int n, const uint32_t *im, const double *arg, const uint64_t *imgs, double *res, uint8_t *err) {
@@ -135,8 +155,15 @@ __global__ void kpt(int n, const uint32_t *im, const double *arg, const uint64_t
   Ctx c;
   l2_ctx_init(c, imgs + (size_t)im[j] * L2_IMG_WORDS, err + j);
   const double *a = arg + (size_t)j * 3;
+#ifdef L2_NATIVE
+  n_point(c, a[0], a[1], a[2]);
+#else
   k_export_l2_point(c, a[0], a[1], a[2]);
+#endif
   for (int k = 0; k < 10; k++) res[(size_t)j * 10 + k] = l2_f64_of(c.H[32 + k]);
+#ifdef L2_COUNT
+  l2_count(c);
+#endif
 }
 __global__ void kfoldx(int n, const uint32_t *im, const int32_t *dd, const uint64_t *imgs, double *res, uint8_t *err, int vol) {
   int j = blockIdx.x * blockDim.x + threadIdx.x;
@@ -400,6 +427,11 @@ int main(int argc, char **argv) {
   unsigned long long dbga = 0; CK(cudaMemcpyFromSymbol(&dbga, l2_dbg_addr, 8));
   if (dbga) fprintf(stderr, "address outside the map: 0x%llx\n", dbga);
   spit(argv[3], outb.data(), outb.size());
-  printf("{\"mode\":\"%s\",%s,\"error_flags\":%d,\"err_any\":%u,\"secs_total\":%.4f}\n", mode.c_str(), json, ERRS, any, now() - tstart);
+#ifdef L2_COUNT
+  { unsigned long long h[3]; CK(cudaMemcpyFromSymbol(h, l2_cnt, sizeof h));
+    char cb[256]; snprintf(cb, sizeof cb, ",\"count\":{\"words_loaded\":%llu,\"words_stored\":%llu,\"instances\":%llu}", h[0], h[1], h[2]);
+    strncat(json, cb, sizeof json - strlen(json) - 1); }
+#endif
+  printf("{\"layout\":\"%s\",\"mode\":\"%s\",%s,\"error_flags\":%d,\"err_any\":%u,\"secs_total\":%.4f}\n", L2_LAYOUT, mode.c_str(), json, ERRS, any, now() - tstart);
   return ERRS ? 9 : 0;
 }

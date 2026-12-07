@@ -49,7 +49,8 @@ pub fn choices_of(z: usize) -> Vec<(u8, usize)> {
 pub fn s2_base(n: usize, x0: usize, x1: usize, z: usize) -> Vec<u32> {
     let mut img = vec![0u32; 2 * n];
     for y in 0..n {
-        let h = if y >= x0 && y < x1 { 2 } else { 1 };
+        // plant 31: the slab mask omitted (h = 2 on the whole ring)
+        let h = if plant(31) || (y >= x0 && y < x1) { 2 } else { 1 };
         img[y] = ((y + z * h) % n) as u32;
         img[n + y] = (n + (y + n - (z * h) % n) % n) as u32;
     }
@@ -124,6 +125,8 @@ pub fn cfg_s2(n: usize, a: usize, x0: usize, x1: usize, rule: &WallRule) -> Line
 }
 
 pub fn cfg_s2t(n: usize, a: usize, x0: usize, x1: usize) -> LineCfg {
+    // plant 31: W_slab on the whole ring (the reflecting beat run on every site)
+    let (x0, x1) = if plant(31) { (0, n) } else { (x0, x1) };
     let mut c = LineCfg::new(n, a, Ext::None, 0.0);
     c.maps_slab = Some([Arc::new(s2t_perm(n, x0, x1, 1)), Arc::new(s2t_perm(n, x0, x1, 2))]);
     c.slab = Some((x0, x1));
@@ -175,15 +178,11 @@ pub fn flux_table(p: &Perm, z_cap: Option<usize>) -> Vec<(i64, i64)> {
             let yi = y as i64;
             if delta > 0 {
                 for c in yi..yi + delta {
-                    if c >= 0 && (c as usize) < n {
-                        d[s][c as usize] += 1;
-                    }
+                    d[s][c.rem_euclid(n as i64) as usize] += 1;
                 }
             } else if delta < 0 {
                 for c in yi + delta..yi {
-                    if c >= 0 && (c as usize) < n {
-                        d[s][c as usize] -= 1;
-                    }
+                    d[s][c.rem_euclid(n as i64) as usize] -= 1;
                 }
             }
         }
@@ -753,4 +752,448 @@ pub fn fam_from(base: &WallFam, wall: usize, x: &[f64]) -> WallFam {
 
 pub fn wall_dim(w: usize) -> usize {
     3 + 6 * w
+}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// the slab arms' own reads (S2, S2T): the base map of the reflecting shift, the band-resolved spectrum, the slab wall run, the bulk
+// packet. Written for the slab arm (B11, lines S-FRONT, SM, WR, WALL); the N and G wall run above is the line arm's.
+// ------------------------------------------------------------------------------------------------------------------------------
+
+/// The plain shift restricted to the slab, `(y, s) -> (y + s z, s)` for slab sites (no wrap; images may leave the slab), identity outside:
+/// the map the reflecting shift differs from at the `2 z` reflected states.
+pub fn s2t_base(n: usize, x0: usize, x1: usize, z: usize) -> Vec<u32> {
+    let mut img: Vec<u32> = (0..2 * n as u32).collect();
+    for y in x0..x1 {
+        img[y] = ((y + z) % n) as u32;
+        img[n + y] = (n + (y + n - z) % n) as u32;
+    }
+    img
+}
+
+/// The inside symbol of an arm at the cell momentum `kp` of the line wave (half-cell momentum `kp/2`), transverse `kb, kc` (cell momenta): the
+/// beat whose eigenvectors are the slab's modes, and the factor `f` with `k_eff_a = f kp` (S2: hops doubled, `f = 2`; S2T, free: `f = 1`), and the
+/// ticks of the beat per outside tick `m` (S2T: 2). Velocity of band `b` per outside frame: `b m f v_a(k_eff)`.
+pub fn inside_symbol(arm: WallArm, a: usize, k0: [f64; 3], kp: f64) -> ([f64; 3], f64, f64) {
+    let (f, m) = match arm {
+        WallArm::S2 => (2.0, 1.0),
+        WallArm::S2T => (1.0, 2.0),
+        _ => (1.0, 1.0),
+    };
+    let mut k = k0;
+    k[a] = lift1(f * kp);
+    (k, f, m)
+}
+
+/// The band-resolved windowed spectrum of the state on `[lo, hi)` (the taper of `spectrum`: flat to `5 sigma_x`, zero at `8 sigma_x`, about
+/// `centre` in half-cells) projected on the arm's inside modes: per cell-momentum bin `(k', w_plus, w_minus)` (the half-cell momenta `kh` and
+/// `kh + pi` folded; both have the same symbol). Returns the bins and the windowed weight.
+pub fn band_spectrum(line: &Line, arm: WallArm, k0: [f64; 3], lo: usize, hi: usize, centre: f64, sigma_x_cells: f64) -> (Vec<(f64, f64, f64)>, f64) {
+    let n = line.n;
+    let a = line.a;
+    let hh = 16.0 * sigma_x_cells;
+    let fh = 10.0 * sigma_x_cells;
+    let mut ur = vec![0.0f64; n];
+    let mut ui = vec![0.0f64; n];
+    let mut dr = vec![0.0f64; n];
+    let mut di = vec![0.0f64; n];
+    for y in lo..hi {
+        let dd = (y as f64 - centre).abs();
+        let w = if dd <= fh {
+            1.0
+        } else if dd < hh {
+            0.5 * (1.0 + (PI * (dd - fh) / (hh - fh)).cos())
+        } else {
+            0.0
+        };
+        ur[y] = line.u[y].0 * w;
+        ui[y] = line.u[y].1 * w;
+        dr[y] = line.d[y].0 * w;
+        di[y] = line.d[y].1 * w;
+    }
+    let tw = twiddles(n);
+    fft(&mut ur, &mut ui, &tw, false);
+    fft(&mut dr, &mut di, &tw, false);
+    let mut bins: Vec<(f64, f64, f64)> = (0..n / 2).map(|j| (bin_k(j, n), 0.0, 0.0)).collect();
+    let mut tot = 0.0;
+    for j in 0..n {
+        let jb = j % (n / 2);
+        let (k, _, _) = inside_symbol(arm, a, k0, bins[jb].0);
+        let up = eig_plus(beat(true, k));
+        let v: V2 = [(ur[j], ui[j]), (dr[j], di[j])];
+        let wt = (cnorm2(v[0]) + cnorm2(v[1])) / n as f64;
+        let wp = cnorm2(vdot(up, v)) / n as f64;
+        bins[jb].1 += wp;
+        bins[jb].2 += (wt - wp).max(0.0);
+        tot += wt;
+    }
+    (bins, tot)
+}
+
+/// Velocity per outside frame of band `b` (+1, -1) of the arm at cell momentum `kp`.
+pub fn inside_vel(arm: WallArm, a: usize, k0: [f64; 3], kp: f64, b: f64) -> f64 {
+    let (k, f, m) = inside_symbol(arm, a, k0, kp);
+    b * m * f * omega_grad(k).1[a] / 3.0
+}
+
+/// Weighted band speed `sum w(k) v(k)` over the band-resolved bins, and the total weight.
+pub fn weighted_speed(bins: &[(f64, f64, f64)], arm: WallArm, a: usize, k0: [f64; 3]) -> (f64, f64) {
+    let (mut s, mut w) = (0.0, 0.0);
+    for &(kp, wp, wm) in bins {
+        if wp > 0.0 {
+            s += wp * inside_vel(arm, a, k0, kp, 1.0);
+        }
+        if wm > 0.0 {
+            s += wm * inside_vel(arm, a, k0, kp, -1.0);
+        }
+        w += wp + wm;
+    }
+    (s / w.max(1e-300), w)
+}
+
+/// The weight of band `band` (+1 or -1; 0: both) within `+- half` of `root` (cell momentum) and its mean momentum.
+pub fn band_window(bins: &[(f64, f64, f64)], root: f64, half: f64, band: i32) -> (f64, f64) {
+    let (mut w, mut s) = (0.0, 0.0);
+    for &(k, wp, wm) in bins {
+        let dk = lift1(k - root);
+        if dk.abs() <= half {
+            let x = match band {
+                1 => wp,
+                -1 => wm,
+                _ => wp + wm,
+            };
+            w += x;
+            s += x * (root + dk);
+        }
+    }
+    (w, if w > 0.0 { s / w } else { f64::NAN })
+}
+
+/// The packet of section 6 with a given spinor law: Gaussian in the line's cell momentum about `kc0` (weight width `sigma_k`, grid `2 pi j/l`),
+/// spinor `spin(k)` gauge fixed to `spin(kc0)`, centred at the half-cell `centre`, norm one.
+pub fn packet_gen<F: Fn(f64) -> V2>(n: usize, kc0: f64, spin: F, sigma_k: f64, l: usize, centre: f64) -> (Vec<C>, Vec<C>) {
+    let step = 2.0 * PI / l as f64;
+    let reach = sigma_k * (2.0 * (1.0f64 / 4e-18).ln()).sqrt();
+    let (jlo, jhi) = (((kc0 - reach) / step).floor() as i64, ((kc0 + reach) / step).ceil() as i64);
+    let mut ws = Vec::new();
+    let mut tot = 0.0;
+    for j in jlo..=jhi {
+        let k = j as f64 * step;
+        let w = (-(k - kc0).powi(2) / (2.0 * sigma_k * sigma_k)).exp();
+        if w >= 4e-18 {
+            ws.push((k, w));
+            tot += w;
+        }
+    }
+    let r = spin(kc0);
+    let mut u = vec![(0.0, 0.0); n];
+    let mut d = vec![(0.0, 0.0); n];
+    let inv = 1.0 / (n as f64).sqrt();
+    for &(k, w) in &ws {
+        let chi = fix_gauge(r, spin(k));
+        let amp = (w / tot).sqrt() * inv;
+        let kh = k / 2.0;
+        for y in 0..n {
+            let ph = kh * (y as f64 - centre);
+            let e = (ph.cos() * amp, ph.sin() * amp);
+            u[y] = cadd(u[y], cmul(e, chi[0]));
+            d[y] = cadd(d[y], cmul(e, chi[1]));
+        }
+    }
+    (u, d)
+}
+
+/// The inside roots of an S2 or S2T slab for the incident `k0` on axis `a`: `(k', band, v per outside frame)`, right-moving in the packet's
+/// sense. S2: the comb `k_a/2`, `k_a/2 + pi` (band +; plant 38: the partner dropped). S2T: `s2t_roots` (same and opposite band).
+pub fn slab_roots(arm: WallArm, k0: [f64; 3], a: usize) -> Vec<(f64, i32, f64)> {
+    match arm {
+        WallArm::S2 => {
+            let va = omega_grad(k0).1[a] / 3.0;
+            let mut v = vec![(lift1(k0[a] / 2.0), 1, 2.0 * va)];
+            if !plant(38) {
+                v.push((lift1(k0[a] / 2.0 + PI), 1, 2.0 * va));
+            }
+            v
+        }
+        WallArm::S2T => s2t_roots(k0, a).into_iter().map(|(k, v, b)| (k, b, v)).collect(),
+        _ => vec![(k0[a], 1, omega_grad(k0).1[a] / 3.0)],
+    }
+}
+
+fn build_slab_cfg(arm: WallArm, n: usize, a: usize, x0: usize, x1: usize, fam: Option<&WallFam>) -> LineCfg {
+    match arm {
+        WallArm::S2 => match fam {
+            Some(f) => cfg_family(n, a, x0, x1, f),
+            None => cfg_s2(n, a, x0, x1, &WallRule::plain()),
+        },
+        WallArm::S2T => cfg_s2t(n, a, x0, x1),
+        _ => LineCfg::new(n, a, Ext::None, 0.0),
+    }
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct SlabWallRes {
+    pub dir: i32,
+    pub v_out: f64,
+    pub v_in: f64,
+    pub t0: usize,
+    pub t1: usize,
+    pub t1b: usize,
+    pub t2: usize,
+    /// near-wall reflection, read at `t1` (weight on the near outside side), and the same read of the free run (the un-entered incident tail)
+    pub r_near: f64,
+    pub r_near_free: f64,
+    pub inside: f64,
+    /// per root: `(root, band, mean k of the window, weight, root velocity)`, relative to the windowed inside weight
+    pub roots: Vec<(f64, i32, f64, f64, f64)>,
+    /// opposite-band weight at the opposite-band roots (S2T) and in total, relative
+    pub opp_share: f64,
+    pub comb_sum: f64,
+    pub speed_in: f64,
+    pub band_speed: f64,
+    pub speed_free: f64,
+    pub t_first: f64,
+    pub r_far: f64,
+    /// diagnostic (S2): every inside root `r/2 + j pi` of `omega(2 k') = omega(k)` (`r` over all roots of `omega(r, k_b, k_c) = omega(k)`), both
+    /// bands: `(k', band, relative weight in the +-8 sigma_k window, band velocity per outside frame)`
+    pub all_roots: Vec<(f64, i32, f64, f64)>,
+    /// diagnostic: inside weight within 40 cells of the near wall at `t1` and at `t1b`
+    pub layer_t1: f64,
+    pub layer_t1b: f64,
+    pub norm_dev: f64,
+    pub seam: f64,
+}
+
+/// The slab wall run (section 6, "Slab wall"): the packet outside on the near side, `start` cells from... the right-mover starts at cell
+/// `start`, a left-mover at the mirror image about the slab centre. Reads at `t1` (centre `depth` cells inside), `t1b` (another `depth` cells),
+/// `t2` (transmitted centre `depth` cells beyond the far wall). `fam`: a wall-family member (S2 only).
+pub fn slab_wall_run(arm: WallArm, k0: [f64; 3], a: usize, sigma_k: f64, l: usize, slab: (usize, usize), start: usize, depth: f64, fam: Option<&WallFam>) -> SlabWallRes {
+    let n = 2 * l;
+    let (x0, x1) = (2 * slab.0, 2 * slab.1);
+    let va = omega_grad(k0).1[a] / 3.0;
+    let dir: i32 = if va >= 0.0 { 1 } else { -1 };
+    let roots = slab_roots(arm, k0, a);
+    let v_out = va.abs();
+    let v_in = roots.iter().filter(|r| r.1 == 1).map(|r| r.2.abs()).next().unwrap_or(2.0 * v_out);
+    let width = (slab.1 - slab.0) as f64;
+    let start_c = if dir > 0 { start as f64 } else { (slab.0 + slab.1) as f64 - start as f64 };
+    let d_near = if dir > 0 { slab.0 as f64 - start_c } else { start_c - slab.1 as f64 };
+    let to_beats = |frames: f64| -> usize { (frames / 3.0).ceil().max(1.0) as usize };
+    let t1 = to_beats(d_near / v_out + depth / v_in);
+    let t1b = t1 + to_beats(depth / v_in);
+    let t2 = to_beats(d_near / v_out + width / v_in + depth / v_out);
+    let (b, c) = ((a + 1) % 3, (a + 2) % 3);
+    let mut kh = [0.0f64; 3];
+    kh[b] = k0[b] / 2.0;
+    kh[c] = k0[c] / 2.0;
+    let spin = |ka: f64| -> V2 {
+        let mut kv = k0;
+        kv[a] = ka;
+        eig_plus(beat(true, kv))
+    };
+    let (u, d) = packet_gen(n, k0[a], spin, sigma_k, l, 2.0 * start_c);
+    let mut line = Line::new(build_slab_cfg(arm, n, a, x0, x1, fam), kh);
+    set_state(&mut line, &u, &d);
+    let mut free = Line::new(LineCfg::new(n, a, Ext::None, 0.0), kh);
+    set_state(&mut free, &u, &d);
+    let sigma_x = 1.0 / (2.0 * sigma_k);
+    let mut res = SlabWallRes { dir, v_out, v_in, t1, t1b, t2, ..Default::default() };
+    let (out_lo, out_hi) = if dir > 0 { (0usize, x0) } else { (x1, n) };
+    let (tr_lo, tr_hi) = if dir > 0 { (x1, (x1 + 1600).min(n)) } else { (x0.saturating_sub(1600), x0) };
+    let tmax = t2.max(t1b);
+    let mut c_in1 = 0.0;
+    let mut f1 = 0.0;
+    let mut seam = 0.0f64;
+    let mut norm_dev = 0.0f64;
+    for beat in 1..=tmax {
+        line.beat();
+        if beat <= t1b {
+            free.beat();
+        }
+        seam = seam.max((0..2).map(|y| line.weight(y)).sum::<f64>() + (n - 2..n).map(|y| line.weight(y)).sum::<f64>());
+        if beat == t1 {
+            res.r_near = region_weight(&line, out_lo, out_hi);
+            res.r_near_free = region_weight(&free, out_lo, out_hi);
+            res.inside = region_weight(&line, x0, x1);
+            res.layer_t1 = if dir > 0 { region_weight(&line, x0, x0 + 80) } else { region_weight(&line, x1 - 80, x1) };
+            c_in1 = region_centre(&line, x0, x1);
+            f1 = region_centre(&free, 0, n);
+            let (bins, tot) = band_spectrum(&line, arm, k0, x0, x1, c_in1, sigma_x * v_in / v_out);
+            let half = 8.0 * sigma_k;
+            let mut sum = 0.0;
+            for &(r, band, v) in &roots {
+                let (w, m) = band_window(&bins, r, half, band);
+                res.roots.push((r, band, m, w / tot.max(1e-300), v));
+                sum += w;
+            }
+            res.comb_sum = sum / tot.max(1e-300);
+            // opposite-band weight in total (S2T: R-OPP of amendment 1 reads it per root from `roots` with band -1)
+            res.opp_share = bins.iter().map(|x| x.2).sum::<f64>() / tot.max(1e-300);
+            res.band_speed = weighted_speed(&bins, arm, a, k0).0;
+            if arm == WallArm::S2 {
+                for &(r, _) in &reflected_roots(k0, a).roots {
+                    for j in 0..2 {
+                        let kp = lift1(r / 2.0 + j as f64 * PI);
+                        for band in [1i32, -1] {
+                            let (w, _) = band_window(&bins, kp, half, band);
+                            res.all_roots.push((kp, band, w / tot.max(1e-300), inside_vel(arm, a, k0, kp, band as f64)));
+                        }
+                    }
+                }
+            }
+        }
+        if beat == t1b {
+            res.layer_t1b = if dir > 0 { region_weight(&line, x0, x0 + 80) } else { region_weight(&line, x1 - 80, x1) };
+            let c2 = region_centre(&line, x0, x1);
+            res.speed_in = (c2 - c_in1) / 2.0 / (3.0 * (t1b - t1) as f64);
+            let f2 = region_centre(&free, 0, n);
+            res.speed_free = (f2 - f1) / 2.0 / (3.0 * (t1b - t1) as f64);
+        }
+        if beat == t2 {
+            res.t_first = region_weight(&line, tr_lo, tr_hi);
+            res.r_far = 1.0 - res.t_first / (1.0 - res.r_near).max(1e-300);
+        }
+        if beat % 8 == 0 || beat == tmax {
+            norm_dev = norm_dev.max((line.norm() - 1.0).abs());
+        }
+    }
+    res.seam = seam;
+    res.norm_dev = norm_dev;
+    res
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct BulkRes {
+    pub kp: f64,
+    pub band: i32,
+    pub beats: usize,
+    pub speed: f64,
+    pub band_speed: f64,
+    pub weight_in: f64,
+}
+
+/// The bulk packet (section 6): prepared inside at the slab mode `kp` of band `band` with the slab's spinor (S2: the outside spinor at
+/// `2 kp = k_a`; S2T: `u_band(kp)`), at the slab centre, run until its centre has moved `dist` cells; no wall in reach.
+pub fn bulk_run(arm: WallArm, k0: [f64; 3], a: usize, kp: f64, band: i32, sigma_k: f64, l: usize, slab: (usize, usize), dist: f64) -> BulkRes {
+    let n = 2 * l;
+    let (x0, x1) = (2 * slab.0, 2 * slab.1);
+    let (b, c) = ((a + 1) % 3, (a + 2) % 3);
+    let mut kh = [0.0f64; 3];
+    kh[b] = k0[b] / 2.0;
+    kh[c] = k0[c] / 2.0;
+    let spin = |x: f64| -> V2 {
+        let (k, _, _) = inside_symbol(arm, a, k0, x);
+        let up = eig_plus(beat(true, k));
+        if band > 0 {
+            up
+        } else {
+            perp(up)
+        }
+    };
+    let centre = (x0 + x1) as f64 / 2.0;
+    let (u, d) = packet_gen(n, kp, spin, sigma_k, l, centre);
+    let mut line = Line::new(build_slab_cfg(arm, n, a, x0, x1, None), kh);
+    set_state(&mut line, &u, &d);
+    let (bins, _) = band_spectrum(&line, arm, k0, 0, n, centre, 1e6);
+    let band_speed = weighted_speed(&bins, arm, a, k0).0;
+    let beats = ((dist / band_speed.abs().max(1e-6)) / 3.0).ceil().max(1.0) as usize;
+    let c0 = region_centre(&line, x0, x1);
+    for _ in 0..beats {
+        line.beat();
+    }
+    let c1 = region_centre(&line, x0, x1);
+    BulkRes { kp, band, beats, speed: (c1 - c0) / 2.0 / (3.0 * beats as f64), band_speed, weight_in: region_weight(&line, x0, x1) }
+}
+
+/// The search objective of line WALL on the reduced ring (512 cells, slab 160 cells), read so that the narrow box does not mix the reflected
+/// weight with other weight:
+/// * near (`far = false`): the packet incident from outside, started `6 sigma_x` before the near wall, read when the transmitted centre is 140
+///   cells inside (as `reflect_obj`); the value is the weight on the near outside side minus the same weight of the free run (`free_near`, the
+///   incident tail that has not entered: `reflect_free_near`).
+/// * far (`far = true`): the packet prepared inside (slab mode `k_a/2`, the outside spinor) `4 sigma_x` before the far wall, read when the
+///   transmitted centre (outside width `sigma_x/2`) is 60 cells beyond the far wall; the value is one minus the weight in the 176 cells beyond the
+///   far wall (everything returned at the far wall, wherever it has gone since).
+pub fn reflect_obj2(k0: [f64; 3], a: usize, fam: &WallFam, far: bool, sigma_k: f64, free_near: f64) -> f64 {
+    let l = RED_L;
+    let n = 2 * l;
+    let (x0, x1) = (2 * RED_SLAB.0, 2 * RED_SLAB.1);
+    let va = omega_grad(k0).1[a] / 3.0;
+    let dir: i32 = if va >= 0.0 { 1 } else { -1 };
+    let sx = 1.0 / (2.0 * sigma_k);
+    let cfg = cfg_family(n, a, x0, x1, fam);
+    let (b, c) = ((a + 1) % 3, (a + 2) % 3);
+    let mut kh = [0.0f64; 3];
+    kh[b] = k0[b] / 2.0;
+    kh[c] = k0[c] / 2.0;
+    let mut line = Line::new(cfg, kh);
+    let v_out = va.abs();
+    let v_in = 2.0 * v_out;
+    if !far {
+        let start_c = if dir > 0 { RED_SLAB.0 as f64 - 6.0 * sx } else { RED_SLAB.1 as f64 + 6.0 * sx };
+        let (u, d) = packet_line(n, a, k0, k0[a], 1.0, sigma_k, l, 2.0 * start_c);
+        set_state(&mut line, &u, &d);
+        let beats = (((6.0 * sx) / v_out + 140.0 / v_in) / 3.0).ceil() as usize;
+        for _ in 0..beats {
+            line.beat();
+        }
+        let (lo, hi) = if dir > 0 { (0usize, x0) } else { (x1, n) };
+        region_weight(&line, lo, hi) - free_near
+    } else {
+        let kp = lift1(k0[a] / 2.0);
+        let start_c = if dir > 0 { RED_SLAB.1 as f64 - 4.0 * sx } else { RED_SLAB.0 as f64 + 4.0 * sx };
+        let (u, d) = packet_line(n, a, k0, kp, 2.0, sigma_k, l, 2.0 * start_c);
+        set_state(&mut line, &u, &d);
+        let beats = (((4.0 * sx) / v_in + 60.0 / v_out) / 3.0).ceil() as usize;
+        for _ in 0..beats {
+            line.beat();
+        }
+        let (lo, hi) = if dir > 0 { (x1, x1 + 2 * 176) } else { (x0 - 2 * 176, x0) };
+        1.0 - region_weight(&line, lo, hi)
+    }
+}
+
+/// The free-run weight on the near outside side at the near read time of `reflect_obj2` (the un-entered incident tail).
+pub fn reflect_free_near(k0: [f64; 3], a: usize, sigma_k: f64) -> f64 {
+    let l = RED_L;
+    let n = 2 * l;
+    let (x0, x1) = (2 * RED_SLAB.0, 2 * RED_SLAB.1);
+    let va = omega_grad(k0).1[a] / 3.0;
+    let dir: i32 = if va >= 0.0 { 1 } else { -1 };
+    let sx = 1.0 / (2.0 * sigma_k);
+    let (b, c) = ((a + 1) % 3, (a + 2) % 3);
+    let mut kh = [0.0f64; 3];
+    kh[b] = k0[b] / 2.0;
+    kh[c] = k0[c] / 2.0;
+    let mut line = Line::new(LineCfg::new(n, a, Ext::None, 0.0), kh);
+    let v_out = va.abs();
+    let start_c = if dir > 0 { RED_SLAB.0 as f64 - 6.0 * sx } else { RED_SLAB.1 as f64 + 6.0 * sx };
+    let (u, d) = packet_line(n, a, k0, k0[a], 1.0, sigma_k, l, 2.0 * start_c);
+    set_state(&mut line, &u, &d);
+    let beats = (((6.0 * sx) / v_out + 140.0 / (2.0 * v_out)) / 3.0).ceil() as usize;
+    for _ in 0..beats {
+        line.beat();
+    }
+    let (lo, hi) = if dir > 0 { (0usize, x0) } else { (x1, n) };
+    region_weight(&line, lo, hi)
+}
+
+/// A family member's on-site matrices are unitary to `tol` per site (G-WALLFAM; the search refuses a member that fails).
+pub fn fam_unitary(fam: &WallFam, n: usize, a: usize, x0: usize, x1: usize, tol: f64) -> (bool, f64) {
+    let c = cfg_family(n, a, x0, x1, fam);
+    let mut worst = 0.0f64;
+    for z in 0..2 {
+        for (_, m) in &c.wall_u[z] {
+            // M^+ M - 1
+            for i in 0..2 {
+                for j in 0..2 {
+                    let mut s = (0.0, 0.0);
+                    for k in 0..2 {
+                        s = cadd(s, cmul(cconj(m[k][i]), m[k][j]));
+                    }
+                    let want = if i == j { 1.0 } else { 0.0 };
+                    worst = worst.max((s.0 - want).abs().max(s.1.abs()));
+                }
+            }
+        }
+    }
+    (worst <= tol, worst)
 }

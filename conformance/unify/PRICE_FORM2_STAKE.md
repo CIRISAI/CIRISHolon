@@ -1,17 +1,15 @@
-# PRICE-FORM-2 stake (REVIEWED TEXT, final; frozen at G-ORDER step 2): does the frame's own cut pay 32/9 to `1e-6`, read on a ladder that takes every setting of the point rule to its limit except `R_IN`, the stencil's order, the fold search and the photon's `1 - s s` formula
+# PRICE-FORM-2 stake (FROZEN 2026-12-07 at G-ORDER step 2): does the frame's own cut pay 32/9 to `1e-6`, read on a ladder that takes every setting of the point rule to its limit except `R_IN`, the stencil's order, the fold search and the photon's `1 - s s` formula
 
-REVIEWED TEXT, final as of 2026-12-07 (the reviewer's last check passed with one wording fix in D7, applied; reviewed draft sha256 96a9ea0c…). By its own gate G-ORDER it is frozen only once PRICE-FORM-1's L2 amendment is on main; this commit fixes the text before any kernel run of either stake exists. Drafted 2026-12-06, with the session lead's rulings and the adversarial review (`open2/price_review/PRICE_FORM2_REVIEW.md`:
-blockers 1 to 4, fixables 5 to 12) written in; the draft before the review is `open2/PRICE_FORM2_STAKE_DRAFT.pre_review.md`. Not frozen. Nothing here was built or run. Arithmetic marked (scratch) was done while
-drafting (point counts, constants); the campaign's Rust code recomputes every one. Owed before a freeze: the reviewer's
-last check, the prereg audit, PRICE-FORM-1's L2 amendment on `origin/main` (G-ORDER), and the kernel amendment
-`open2/SPEC_L2_AMEND_JOINT_DRAFT.md` committed and certified.
+**FROZEN 2026-12-07**, committed alone, at G-ORDER step 2: after PRICE-FORM-1's L2 amendment was committed alone (branch
+`unify/price-form1-run`, `0cf508a3`, amendment 3; it says `D_FP` and `D_dir` carry over) and before any row-A cell at depth
+18 or 21 has been computed by any source. The text below is the reviewed text of 42363193 unchanged except this header.
 
-Reads, on `origin/main`: `conformance/unify/PRICE_FORM1_STAKE.md`, `PRICE_FORM1_AMEND1.md`, `PRICE_FORM1_AMEND2.md`,
-`LORENTZ3C_ROUTE_R.md`, `lorentz3c_runs/route_r/routeR_L2.txt`, `routeR_L3.txt`, `routeR_L4.txt`, `routeR_test.txt`,
-`lorentz3c_runs/geometry/RESIDUE1.md`, `RESIDUE2.md`, `REGION.md`, `engine/kernel/SPEC_L2.md`. On branch
-`unify/price-form1-run` (db68ef3e): `PRICE_FORM1_STATUS.md`, `price_form1/runs/fp.txt`, `fpdir.txt`,
-`price_form1/gates/gcal.txt`, `engine/crates/holon-unify/examples/lorentz3c_formula.rs`. On branch `kernel/l2-build`
-(0cbbf396): the referee `engine/crates/holon-kernel-ref/src/beat2.rs`. No census output file was opened.
+**One condition moved, disclosed.** The reviewed header listed, as owed before the freeze, the kernel's joint point-rule
+amendment (`engine/kernel/SPEC_L2_AMEND_JOINT.md`) committed and certified. That rule is not yet built. G-ORDER (ii)
+requires this stake frozen before any row-A cell is computed, "whatever else happens", and its purpose is that neither
+stake can be written after the shared numbers are seen. So it is frozen now, and the joint rule's certification is owed
+before this stake's first cell beyond row A (G-ORDER step v) and before its G-TIER is read, not before the freeze. No
+bar, branch, cell or prediction changes. The prereg audit passed at this commit.
 
 ## Rulings (session lead, 2026-12-06; written in before the review)
 

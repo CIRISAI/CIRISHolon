@@ -295,8 +295,12 @@ fn main() {
             let _ = no_gates;
             let red = run_gates(&ctx, s, None);
             if !red.is_empty() {
-                println!("seconds {:.1}", t0.elapsed().as_secs_f64());
-                return;
+                if std::env::var("DRIFT2_DIAG").ok().as_deref() == Some("1") {
+                    println!("DIAGNOSTIC: gate set {} is RED ({}); everything below is NOT A READ (branch B0), printed only so a ruling has numbers", s, red.join(" "));
+                } else {
+                    println!("seconds {:.1}", t0.elapsed().as_secs_f64());
+                    return;
+                }
             }
             match cmd {
                 "table" => reads::table(&ctx),

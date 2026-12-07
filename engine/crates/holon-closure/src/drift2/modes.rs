@@ -409,9 +409,15 @@ pub fn symbol(ext: Ext, a: usize, lam: f64, k: [f64; 3]) -> (M2, M2) {
             }
             Ext::O1 => (c * ka + lam, c),
         };
+        // plant 17: the O1 turn about `b = a + 1` instead of `a` (applied as its own factor after the hop)
+        let o1_off = plant(17) && ext == Ext::O1;
+        let ang = if o1_off { ang - lam } else { ang };
         let f = rot_mat(a, ang);
         let df = mscale(&m2mul(&sig(a), &f), (0.0, -dang));
         apply(&mut u, &mut du, &f, &df);
+        if o1_off {
+            apply(&mut u, &mut du, &rot_mat((a + 1) % 3, lam), &M2_ZERO);
+        }
         if let Ext::K(r) = ext {
             let (t, dt) = t_symbol(beta, r, ka);
             // diag(t, conj t) in the sigma_a basis = Re t I + i Im t sigma_a

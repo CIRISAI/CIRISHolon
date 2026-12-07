@@ -1,0 +1,10 @@
+  P_L2: 24 of 24 totals bit-equal to the WASM kernel's, points 11400000 (kernel 11400000), audit green -> PASS
+  d6_L2: 24 of 24 totals bit-equal to the WASM kernel's, points 11400000 (kernel 11400000), audit green -> PASS
+  d7_L2: 24 of 24 totals bit-equal to the WASM kernel's, points 11400000 (kernel 11400000), audit green -> PASS
+  d9_L2: 24 of 24 totals bit-equal to the WASM kernel's, points 11400000 (kernel 11400000), audit green -> PASS
+  P_L3: 24 of 24 totals bit-equal to the WASM kernel's, points 60450624 (kernel 60450624), audit green -> PASS
+  P_L4: 24 of 24 totals bit-equal to the WASM kernel's, points 95551488 (kernel 95551488), audit green -> PASS
+  d6_L3: GPU only (audit green); read by gatel2_record.mjs gpu
+  d7_L3: GPU only (audit green); read by gatel2_record.mjs gpu
+  d9_L3: GPU only (audit green); read by gatel2_record.mjs gpu
+GATE L2G6 (integrals) PASS  6 rows compared

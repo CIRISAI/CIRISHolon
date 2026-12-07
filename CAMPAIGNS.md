@@ -281,6 +281,24 @@ The sources are opened in
   Campaign 130 gains a lead noticed after its freeze: four times the keystone's washout, `2.979`, lies inside the
   join's band.
 
+- **137. The reading of the sixteen, forced by the walk.** FRAME-SIXTEEN-1 shows the walk's eight read moments at
+  thirds of the unit (within `0.02 %`), and paper 5 proves that, read a chosen way, five bits under one parity are one
+  generation, anomaly-free. The reading is chosen: the frame bits as complements of the colour bits, a third of charge
+  per frame with a unit of one beat, weak isospin on the beat bits, and the parity rule. The record says so: "the rule
+  is read off the charges, not yet forced by the walk". Deliverable: from the walk alone, that these are the only
+  readings consistent with it, or the full list of readings it allows. The lead is `GENERATIONS1_RESULTS.md`: the
+  three-axis walk's 8 Weyl nodes group as `1 + 3 + 3 + 1` under a symmetric step, from the walk and not from a reading.
+  Staked first: which walk observable would carry the second weak bit and its parity, and the branches.
+- **138. Antileptons take the other order: premise (c) from the walk.** Paper 6's excess needs three premises; the
+  third, that leptons take travel-then-read and antileptons read-then-travel inside each frame, carries all of the
+  toy's C and CP violation and is stated there as a premise. What is proved (`StraightLine.lean` step 4, paper 6
+  Theorem 1) is that the inverse of travel-then-read is the mirror of read-then-travel **with the read inverted**; for a
+  damping read that is anti-damping, while the toy runs both sectors forward with the same damping read. The gap is the
+  read. The route to close it: a read that damps is a reversible read of the system with a bath, traced over the bath;
+  run the inverse on the system alone, with the bath's own arrow kept (as an antiparticle forward in time is the
+  particle backward, Feynman and Stueckelberg), and see whether the antiparticle's frame becomes read-then-travel with
+  the same damping. Deliverable: that statement proved for a dilated read (Lean, finite), and the two-sector walk run
+  on the dilated read with the bath explicit, against the toy's numbers. Staked first, with the branch where it fails.
 ### The speed of light
 
 - **44. LORENTZ2: the term that sets `kappa = 0`.** No member of the photon family on its stable interval gives the

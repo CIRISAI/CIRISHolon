@@ -1,4 +1,4 @@
-# KEYSTONE-1, the reading: K-RANK-ONE. It is not a hit.
+# KEYSTONE-1, the reading: K-RANK-ONE. A hit under amendment 1 (ruling of 2026-12-07).
 
 Read under `KEYSTONE1_AMEND1.md` (deciding point `L = 12`; F4 from the printed `j`). As frozen, without that
 amendment, the stake reads NOT READ on form, because AS1 at `L = 6` is printed but has no mode off the cone.

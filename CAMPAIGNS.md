@@ -69,24 +69,15 @@ The sources are opened in
   `wip/lean-drive-spine`. Deliverable: the three files on main, imported by `lean/CIRISHolon.lean`, each checked one
   file at a time. Records so far: the branch at `57592a94`.
 - **126. The band price on the kernel, on the GPU.** L2 is the tier that prices any cut of the beat
-  (`engine/kernel/SPEC_L2.md`, rulings R1 to R6, amendment R7). The WASM kernel's L2G1 and L2G2 are green with the
-  plants caught; L2G3's four second-resolution rows (the frame's cut and the six, seven and nine sub-step cuts) pass
-  under R7, and the frame's cut at the third and fourth resolutions is running. Single thread it runs at the
-  instrument's pace (`190 us` a point against `172`), which is the browser's path. Amendment 1 (frozen, branch
-  `kernel/l2-build`) makes the production kernel the GPU's: the kernel's own operations bit for bit, per-direction
-  sums in one fixed order so any launch shape gives the same bits, the card filled, and a speed bar of 100 times the
-  instrument on one thread and 10 times on sixteen. Measured before any GPU code: a point of the frame's cut costs
-  `351,249` double operations (`824,221` on the nine sub-step cut) and the card sustains `3.0e11` unfused double
-  operations a second, so the bar needs 69 % of the card's peak. Deliverable: the GPU kernel certified (L2G4-GPU,
-  L2G6 bits, L2G8, L2G9, L2G5-GPU, plants GP1 to GP7), then campaigns 113 and 128 run on it. Ends it: a bit gate
-  red that the contract's own operations cannot make green.
-  State on 2026-12-07 (branch `kernel/l2-build`, `engine/kernel/L2GPU_NATIVE_RESULTS.md`): the first port is bit for
-  bit and memory-bound; the native layout, with a point's chains in registers, is bit for bit on 13,835 of 13,835
-  pinned calls, the regime, the mesh rule, saturation and the two level-2 rows, with 9 of 9 plants caught, at three
-  times the port's pace (P `599,497` points a second, d9 `256,499`). By the research lead's ruling the speed bars no
-  longer decide whether a campaign runs. Owed before campaigns 113 and 128 start: the other seven reference rows
-  on the native layout, the WebAssembly tier's timing gate and results file (its non-timing gates are green on
-  branch `kernel/l2-wasm-gates`), and the amendment that names the native layout as the lane.
+  (`engine/kernel/SPEC_L2.md`, rulings R1 to R6, amendment R7; branch `kernel/l2-build`). The WASM kernel's bit gates
+  are green with every plant caught (`L2_RESULTS.md`). The GPU-native layout (`gpu/native.cuh`) is bit for bit with
+  the WASM kernel on every row above level 2 and with a full f64 load sharing the card (G-COTENANT), at `599,497`
+  points a second on the frame's cut, about three times the port (`L2GPU_NATIVE_RESULTS.md`). Amendment 2 makes the
+  native layout the lane, with no speed gate. It has run PRICE-FORM-1's fifth and sixth resolutions (campaign 128).
+  Amendment 3 (`SPEC_L2_AMEND3.md`, committed alone): the joint point rule (eight settings, the stencil factor, the
+  inner cutoff, a calibration pass with exact integrals), seven gates and fifteen plants, which PRICE-FORM-2 needs;
+  the build is running on the referee, the WASM kernel and the native GPU kernel. Next: amendment 3's outcome, then
+  the census's band integrals (campaign 113) and the mode lane for campaigns 130, 131 and 135.
 - **127. The driven and read walk on the kernel (S1X).** The mode lane's contract is on branch `kernel/spec-s1x`.
   Deliverable: step 1, the device bit proof on functions the kernel already holds; then the drive, the read at a
   place and the box lanes, each a contract first. DRIFT-2's amended arms and the owed counts of campaign 129 run
@@ -223,7 +214,8 @@ The sources are opened in
   of `3851`); boundary (`3649` solve). Not yet computed: Higgs mass, heavy-Higgs and rare-B limits, relic density,
   gravitino bound.
 - **88. The Higgs mass.** Deliverable: the light Higgs mass for the surviving spectra at 0.5 to 1.7 TeV, against the
-  measured value.
+  measured value. Bracketed by hand (`TABLE_ROWS1_NOTE.md`): `118.9` to `135.8` GeV over the partner window, measured
+  `125.25`. Next: the engine's run at the spectrum campaign 136's tan beta fixes.
 - **92. Likelihoods against the baselines.** Deliverable: for each numerical prediction the likelihood of the measured
   value under the frame and under the Standard Model with the standard cosmology, with the parameter choices and the
   configurations rejected along the way counted.
@@ -249,6 +241,9 @@ The sources are opened in
   `KEYSTONE1_AMEND1.md`, `KEYSTONE1_READ.md`. Owed: the counts it owes to campaign 127.
 - **130. Rank one against the join.** Rank one puts the Dirac mass of the heavy state at `104.6` GeV; the join's inputs give `172.4`
   to `243.8` GeV. RANK-JOIN-1 is frozen (`RANK_JOIN1_STAKE.md`): the two statements differ on one coupling, `0.601` against `1.1785`, and the join holds only if the washout strength solved with the horizon lies between `2.0245` and `4.0490`. Deliverable: the walk root bound to campaign 127's walk lane by amendment, then the run.
+  The engine's closed loop with rank one's unified coupling `y_U(tan beta)` lands on the measured horizon at tan beta
+  `51.9` with `K = 2.86` (`TABLE_ROWS2_RESULTS.md`), inside the join's band; RANK-JOIN-1 reads it at tan beta 50 as
+  frozen. Next: the walk root on the GPU kernel's mode lane, then the run.
 - **131. What breaks rank one.** The two light families get their masses from whatever breaks rank one inside the
   frame. The keystone lists nine candidates (B1 to B9) and four ninefold readings (N-a to N-d) and prefers none.
   Deliverable: each staked on the driven and read walk with a placed read, smallest decisive first, with the
@@ -281,10 +276,13 @@ The sources are opened in
   with the mirror reading of the fourth; (e) the lepton mixing from the copies against the rule's patterns.
   Campaign 130 gains a lead noticed after its freeze: four times the keystone's washout, `2.979`, lies inside the
   join's band.
-  Done 2026-12-07 on the engine (`conformance/unify/TABLE_ROWS2_RESULTS.md`, branch `frame/join-tb52`): (c) the loop
-  closes on the measured horizon at tan beta `51.9`, with `K = 2.86`, lightest `2.24` meV, sum `61.37` meV as outputs, the
-  top then `178.5` GeV (owed: one tan beta for all three); (b) the two-loop run from `M_U = 1.353e16` GeV with `alpha_em`
-  alone gives `alpha_s = 0.11793`, `sin^2 theta_W = 0.23165`. Still owed: (a), (d), (e).
+  Run on the engine (`conformance/unify/TABLE_ROWS2_RESULTS.md`): (c) the loop closes on the measured horizon at tan
+  beta `51.9`, with `K = 2.86`, lightest `2.24` meV, sum `61.37` meV as outputs; the top is then `178.5` GeV, and over
+  partner scales 0.5 to 5 TeV and bottom thresholds 0 to 0.3 the top fixes `y_U` at `0.562` to `0.582` against the
+  loop's `0.669`, so one tan beta for both runs through the joining relation's pieces (the cell width, the reader's
+  coefficient, the Dirac coupling of campaign 130); (b) the two-loop run from `M_U = 1.353e16` GeV with `alpha_em` alone
+  gives `alpha_s = 0.11793`, `sin^2 theta_W = 0.23165`. Next: (a), whose observable for the cost of holding a word is the
+  research lead's call, then its stake; (d); (e); and one tan beta for the join and the top.
 
 - **137. The reading of the sixteen, forced by the walk.** FRAME-SIXTEEN-1 shows the walk's eight read moments at
   thirds of the unit (within `0.02 %`), and paper 5 proves that, read a chosen way, five bits under one parity are one
@@ -294,7 +292,7 @@ The sources are opened in
   readings consistent with it, or the full list of readings it allows. The lead is `GENERATIONS1_RESULTS.md`: the
   three-axis walk's 8 Weyl nodes group as `1 + 3 + 3 + 1` under a symmetric step, from the walk and not from a reading.
   Staked first: which walk observable would carry the second weak bit and its parity, and the branches.
-  Done 2026-12-07 (`conformance/omega/SIXTEEN_FORCED1_RESULTS.md`, branch `frame/join-tb52`): the reading is forced.
+  Run (`conformance/omega/SIXTEEN_FORCED1_RESULTS.md`): the reading is forced.
   Colour = the node's corner bits (6 of 96 identifications give the walk's charges, the colour relabellings); with
   the beat as the first weak bit, 1 of 65,536 second weak bits gives the generation, the beat against the quasi-energy
   (split walk) or the chirality (symmetric step), whose parity the walk fixes. The draft stake went to blind review,
@@ -312,8 +310,10 @@ The sources are opened in
   Derived 2026-12-07 (`conformance/omega/ANTIPARTICLE_FRAME1_NOTE.md`, branch `docs/steelman-keystone`): with each step's
   generator CPT-invariant and the bath in a CPT-invariant state, the conjugated inverse of travel-then-read is
   read-then-travel with the same read (Lean `antiparticle_frame`; checked on a finite system with a bath to `1e-16`; a
-  T-odd read breaks it). Premise (c) follows from CPT applied within a frame. Owed: the two-sector walk on the dilated
-  read against the toy's numbers.
+  T-odd read breaks it). Premise (c) follows from CPT applied within a frame. Run (`ANTIPARTICLE_FRAME1_RUN.md`): with
+  the read written as a CPT-invariant reversible step and a fresh bath each frame, the antilepton's frame built as
+  `Theta W^-1 Theta^-1` reads with the same step before the travel, exactly, and the two-sector walk built that way
+  reproduces the banked net per decay at its three points and every frame rate to `1.6e-9`. Done.
 ### The speed of light
 
 - **44. LORENTZ2: the term that sets `kappa = 0`.** No member of the photon family on its stable interval gives the
@@ -345,8 +345,9 @@ The sources are opened in
   main; stage 0 (all gates green, 2,048 worlds counted); stage 1C, the first resolution on every one of the 801
   listed kind C worlds, run with no error and the control's spread inside its bar; stage NU, the seven lists that
   differ from frame to frame, read: all seven break the alike directions above both bars, so Family 8 fires
-  UNIFORM-FORCED and the uniform cuts are the whole census. Owed: the second resolution on both kinds and the third
-  on the test set, on the GPU kernel (campaign 126); then the read. No other family has been read.
+  UNIFORM-FORCED and the uniform cuts are the whole census. Amendment L2 (`WORLDS_CENSUS1_AMEND_L2.md`, branch `worlds/census-run`): every remaining band integral runs on the
+  GPU-native kernel, with gate G-L2 (iv) checking the instrument's level-1 lines. Next: the remaining gates (G-FIT),
+  the second resolution on both kinds and the third on the test set; then the read.
 
 - **132. The lattice's orientation, and the highest energies (FRAME-ORIENT-1, UHECR-1).** The walk's dispersion has
   no odd orders and no dispersion along the axes; its first departure is the fourth cubic harmonic, never a
@@ -363,15 +364,17 @@ Three targets a bench could read, each run on the walk first. The stakes are mod
 about any sample of material.
 
 - **110. The drive: the local operation that turns the speed limit, and the wall of a faster region.** DRIFT-1
-  (`conformance/omega/DRIFT1_STAKE.md`; results part 1 on branch `omega/drift1`): turned a fraction further along
-  one direction, the walk's speed limit on that direction is one plus that fraction, and 300 patterns each cover
-  more ground per frame, `0.091683` to `0.666550` of light's speed per unit of turn, with momentum unchanged.
-  DRIFT-2 (stake frozen on branch `omega/drift2`, `conformance/omega/DRIFT2_STAKE.md`) names the local operations:
-  whole extra hops, with sharp fronts in steps of a sixth of a cell per frame; a smooth local turn, with speed
-  limit one plus the fraction and a soft front; and a region whose hops are twice as long or that ticks twice per
-  outside tick, an exact rearrangement of one lattice. Deliverable: the fronts inside and outside the region, the
-  reflection at its plain wall, and whether a wall in the stated family reflects less than `0.01`. Bench target
-  one: a region that signals cross faster than its surroundings. Owed: DRIFT-1's packet arm, DRIFT-2's run.
+  (`conformance/omega/DRIFT1_STAKE.md`; branch `omega/drift1`): turned a fraction further along one direction, the
+  walk's speed limit on that direction is one plus that fraction, and 300 patterns each cover more ground per frame,
+  `0.091683` to `0.666550` of light's speed per unit of turn, with momentum unchanged. DRIFT-2 (`DRIFT2_STAKE.md`,
+  amendments 1 to 5, branch `omega/drift2-run`) is read on two gate sets. The line arm (`DRIFT2_RESULTS_LINE.md`):
+  on-site operations give a hard front of exactly one cell per frame (O-ONE, as derived); wider hops move fronts at
+  exactly `7/6`, `5/3`, `2` and `3` cells per frame with nothing beyond them; the smooth turn moves the bulk at
+  `1 + lambda` with a soft front, and the speed inside a driven region is `1 + lambda` to six figures. The ramp arm
+  (`DRIFT2_RESULTS_RAMP.md`), its gates green after amendments 4 and 5: the walk's reflection against ramp time differs
+  from the textbook's exact-chirp matching at 2,770 grid points inside the reachable window (BENCH-DIFFERS), so the
+  rise times, strengths and differences are the bench proposal. Next: the switched-line bench, the board's SPICE
+  prediction against the walk's (campaign 133); DRIFT-1's packet arm.
 - **111. The time boundary and the ramp curve.** Switched on everywhere at once, the turn sends part of a matter
   pattern back along its own path and none of light's; a ramp of three beats is already too slow to reflect
   (DRIFT-1 results part 1). DRIFT-2 sections 13 to 20 stake the whole curve of reflection against ramp length, its
@@ -399,12 +402,15 @@ about any sample of material.
   lifted on 2026-12-07; the bench file is a diagnostic until the ramp gates are green.
 - **133. The driven region on the bench (ARRAY-DRIVE-1).** `Drive.lean` drives the interior of a region, not only its
   edges, and the walk has no clock, so a demonstration need not be fast. ARRAY-DRIVE-1
-  (`conformance/omega/ARRAY_DRIVE1_STAKE.md`) stakes what a driven array would show at long wavelengths with
-  overlapping waves. Amendment 1 (2026-12-07, on the research lead's direction, before any run): the stated
-  expectation is a response front on the chip and the slab's change in kind (faster across the driven block, a
-  reflection from it, and neither from the walls alone or a far drive); the drafter's expectation of no front is
-  kept beside it with its reasons. A YES is evidence for the frame's drive in a physical medium and a NO counts
-  against it. Deliverable: the chip run itself, pilot first; it does not wait on the kernel's driven tier.
+  (`conformance/omega/ARRAY_DRIVE1_STAKE.md`, amendments 1 to 6, branch `omega/array-drive1-run`) runs the drive on
+  the GPU itself. The pilot reads NOWAVE on the wall timer: its 1024 ns step carries only a beat between loop periods
+  (spread `0.60 %`). The chip's streaming multiprocessors run in lockstep pairs, so the card has 38 sensors, and the
+  cycle counter is the way in (amendment 5, the harmonic read D8). The walk medium on the chip (amendment 6): in lockstep
+  mode it is bit-exact with its twin and the driven slab is crossed in 128 ticks against 176 undriven (interior alone
+  156, walls alone 157, a far block 176); free-running, it races, wrong in 65 % of cells with no drive, scaled by the
+  load imbalance. `ChipLimits.lean` proves that one clock gives one onset and that neighbour-only reads keep the
+  light cone. Next: the switched-line bench (the hardware is the research lead's): the board's SPICE prediction
+  against the walk's, its stake and its design.
 
 ### Cosmology and the horizon
 

@@ -43,7 +43,7 @@ squares with the join.
 - **Point 3.** Largest relative spread of the first-order rate inside one `g` value: `2.514e-2` at place 0,
   `3.133e-2` at place 2 (second order `2.170` and `5.356`).
 - **AS3** (taste multiplicity): not printed.
-- **Lines Q, M and N** are in the stake, as descriptions. Line M's tension stands: rank one gives a Dirac mass
+- **Lines Q, M and N** are in the stake, as descriptions. Line N's tension stands: rank one gives a Dirac mass
   of 104.6 GeV where the join uses 205.1 GeV and the band is 172 to 244 GeV.
 - **Amendments this reading rests on.** MOVING-READ-1 amendments 1 (the wrap pair's plane; the plant scale) and
   2 (AS1 at `L = 12`), and KEYSTONE-1 amendment 1. All three were written after a run was seen, each committed

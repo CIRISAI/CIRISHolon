@@ -1,8 +1,8 @@
 // L2G3, the record (SPEC_L2.md section 9): every row a source made (l2_runs/L2G3_<source>_<row>.json, written by
 // l2run.mjs or the lane) against the printed values of route R and Part 1, at the bars derived from their printed
 // precision: X_j within 1e-10, PV_j within 1e-8, the volume of F within 1e-8 of 4.95968318, the dropped core within 1e-9
-// of its three printed digits, the quadrupole integrals below 1e-10, and the counts the directions returned.
-// usage: node gatel2_record.mjs <source> [--plant lp10|lp11|lp11green]
+// of its three printed digits as frozen (also read under SPEC_L2_AMEND_R7: half the printed third-digit unit + 5e-10), the quadrupole integrals below 1e-10, and the counts the directions returned.
+// usage: node gatel2_record.mjs <source> [--plant lp10|lp11|lp11green|lp18] [--frozen]
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +11,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const src = process.argv[2] ?? 'kernel';
 const pi = process.argv.indexOf('--plant');
 const plant = pi >= 0 ? process.argv[pi + 1] : null;
+const frozen = process.argv.includes('--frozen');
+// SPEC_L2_AMEND_R7: the core bar of a value printed as d.dd x 10^e
+const coreBar = (v) => (frozen ? 1e-9 : 0.5 * 10 ** (Math.floor(Math.log10(Math.abs(v))) - 2) + 5e-10);
 
 // printed values: conformance/unify/lorentz3c_runs/route_r/routeR_L{2,3,4}.txt (P) and beat_survey2/part1/<w>_L{2,3}.txt
 const REC = {
@@ -39,16 +42,19 @@ for (const row of rows) {
   const want = REC[row];
   const dx = x.map((v, j) => Math.abs(v - want.x[j]));
   const dpv = r.pv.map((v, j) => Math.abs(v - want.pv[j]));
-  const dcore = r.core.map((v, j) => Math.abs(v - want.core[j]));
+  const core = [...r.core];
+  if (plant === 'lp18') core[0] += 10 ** (Math.floor(Math.log10(Math.abs(want.core[0]))) - 2);
+  const dcore = core.map((v, j) => Math.abs(v - want.core[j]));
+  const coreOk = dcore.every((d, j) => d <= coreBar(want.core[j]));
   const dvol = Math.abs(r.vol - VOL);
   const quad = Math.max(...r.quad.map(Math.abs));
   const counts = r.points === want.points && r.dirs === r.ndir && r.dirs_with_wrong_count === 0;
-  const good = Math.max(...dx) <= 1e-10 && Math.max(...dpv) <= 1e-8 && Math.max(...dcore) <= 1e-9 && dvol <= 1e-8 && quad < 1e-10 && counts;
+  const good = Math.max(...dx) <= 1e-10 && Math.max(...dpv) <= 1e-8 && coreOk && dvol <= 1e-8 && quad < 1e-10 && counts;
   ok &&= good;
   console.log(`  ${row.padEnd(6)} ${good ? 'PASS' : 'FAIL'}  X ${x.map((v) => v.toFixed(13)).join(' ')}  |dX| ${Math.max(...dx).toExponential(2)} (1e-10)` +
     `  |dPV| ${Math.max(...dpv).toExponential(2)} (1e-8)  vol ${r.vol.toFixed(10)} (|d| ${dvol.toExponential(2)})` +
-    `  core |d| ${Math.max(...dcore).toExponential(2)} (1e-9)  quad ${quad.toExponential(2)}  points ${r.points}${counts ? '' : ' COUNT WRONG'}`);
+    `  core |d| ${Math.max(...dcore).toExponential(2)} (${frozen ? '1e-9 frozen' : 'R7: ' + want.core.map(coreBar).map((b) => b.toExponential(1)).join(',')})  quad ${quad.toExponential(2)}  points ${r.points}${counts ? '' : ' COUNT WRONG'}`);
 }
 if (missing) ok = false;
-console.log(`GATE L2G3 ${src}${plant ? ` (plant ${plant})` : ''} ${ok ? 'PASS' : 'FAIL'}`);
+console.log(`GATE L2G3 ${src}${frozen ? ' (as frozen)' : ' (under SPEC_L2_AMEND_R7)'}${plant ? ` (plant ${plant})` : ''} ${ok ? 'PASS' : 'FAIL'}`);
 process.exit(ok ? 0 : 1);

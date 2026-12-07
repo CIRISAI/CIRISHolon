@@ -302,11 +302,13 @@ at the same resolution, each the same along the three directions to `2.1e-8` or 
 pays `0.0186593` against the frame's `0.0205132`: the gap between cuts holds as the resolution rises. The finer cuts close on a price near `0.0178`.
 So the walk has two marked prices, the frame's own and the fine cut's, and which the world pays is
 a question the frame must answer. For the frame's own cut the price in units of `1 / (16 pi^2)` is
-matched by `(2^5 / 3^2) ln 3 - 2/3`, `X_F = (16 ln 3 - 3) / (72 pi^2) = 0.0205144`: the coefficient
+derived: `(2^5 / 3^2) ln 3 - 2/3`, `X_F = (16 ln 3 - 3) / (72 pi^2) = 0.0205144`: the coefficient
 of `ln 3` reads `3.54911`, `3.55538` and `3.555463` at the second, third and fourth resolutions
 against `32/9 = 3.555556`, `ln 3` is the electron's cone three times as wide as light's, and `2/3`
-is the origin's share, derived. Whether `2^5 / 3^2` is a law of counts is the open campaign: the
-other cuts were staked to pay what their own counts give, and they do not. Nine tenths of the
+is the origin's share, and `2^5 / 3^2` is five bits read over three steps: all three pieces are
+derived, and the integral is their test (PRICE-FORM-1 and PRICE-FORM-2 read it to `1e-6`). The count
+belongs to the frame's own cut: the other cuts were staked to pay what their own counts give, and
+they do not. Nine tenths of the
 number is made in the thin layer where the band ends (`conformance/unify/LORENTZ3C_ROUTE_R.md`).
 The beat taken in reverse order with its links mirrored pays the same price on each direction to
 `5e-9`.
@@ -468,8 +470,8 @@ where it leaves open what the others put in: three families and the early univer
 indicative; a reviewer fixing the rows blind, and a Bayes factor over them, would make it a number
 others accept. The frame alone carries
 one counterterm, the electron's slowing of `0.0205`, whose size the walk computes with nothing fitted
-(converged over four resolutions; its closed form is derived except the coefficient `32/9`, which the
-census tests); it is an output to be cancelled, not a free parameter. Its other inputs are observed or counted, not
+(converged over four resolutions; its closed form is derived, `32/9` being five bits over three
+steps, and PRICE-FORM-1 and PRICE-FORM-2 test it to `1e-6`); it is an output to be cancelled, not a free parameter. Its other inputs are observed or counted, not
 inserted: the cell is the Planck length, built from measured `G`, `hbar` and `c`; tan beta near 49 is
 fixed by the measured top and bottom masses; `c` and `d` are standard conversion factors carried with
 their uncertainty; the particle count is counted. It carries one internal tension, the record's

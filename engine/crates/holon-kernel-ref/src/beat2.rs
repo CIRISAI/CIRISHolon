@@ -35,9 +35,47 @@ pub enum RefPlant {
     AsinBad,
     /// LP17: the coefficient `S1` of L1's sine moved by `1e-12` relative (kernel mode).
     S1Shift,
+    /// JP1 (SPEC_L2_AMEND3 section 6), the referee's side: `fac` multiplied before the clamp.
+    FacBeforeClamp,
+    /// JP4: the table weight `wg[0]` for `n = 10` raised by one ulp.
+    Wg10Ulp,
+    /// JP12: the inner rule reading the constant `1e-6` for every `rmin_k`.
+    InnerRmin6,
+    /// JP13: the inner weight formed `(0.5 (b - a)) (wg_q ((r r) r))`.
+    InnerWeightAssoc,
+    /// JP8: calibration channel 0 without its second term (kernel and referee alike).
+    CalC1First,
+    /// JP9: calibration channel 1's `dq` with the factor `9.0` written `3.0` (kernel and referee alike).
+    CalDq3,
 }
 
 pub const RMIN: f64 = 1e-6;
+/// The inner cutoffs of SPEC_L2_AMEND3 section 1, `rmin_k = 3, 4, 5, 6` (the decimal literals `1e-k`).
+pub const RMINS: [f64; 4] = [1e-3, 1e-4, 1e-5, 1e-6];
+/// The stencil factors `2^-fac_k`, `fac_k = 0, 1, 2, 3` (exact).
+pub const FACS: [f64; 4] = [1.0, 0.5, 0.25, 0.125];
+/// The Gauss orders the rule accepts (SPEC_L2 section 3 and amendment 3 section 1).
+pub const NGS: [usize; 7] = [4, 5, 6, 8, 10, 12, 16];
+
+/// The Gauss-Legendre bits of `n = 10, 12, 16` as `pinl2.rs` wrote them into `engine/kernel/src/c1_table_l2.wat` (the
+/// referee's kernel mode reads the table, SPEC_L2_AMEND3 section 2). Panics if the table does not hold them.
+fn table_gl(n: usize) -> (Vec<f64>, Vec<f64>) {
+    use std::sync::OnceLock;
+    static TAB: OnceLock<String> = OnceLock::new();
+    let t = TAB.get_or_init(|| {
+        let p = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../kernel/src/c1_table_l2.wat");
+        std::fs::read_to_string(&p).unwrap_or_default()
+    });
+    let get = |name: &str| -> f64 {
+        let key = format!("(global ${name} f64 ");
+        let line = t.lines().find(|l| l.starts_with(&key)).unwrap_or_else(|| panic!("c1_table_l2.wat has no {name}"));
+        let h = line.rsplit("bits 0x").next().unwrap().trim();
+        f64::from_bits(u64::from_str_radix(h, 16).unwrap())
+    };
+    let x = (0..n).map(|q| get(&format!("L2_GX{n}_{q}"))).collect();
+    let w = (0..n).map(|q| get(&format!("L2_GW{n}_{q}"))).collect();
+    (x, w)
+}
 /// fdlibm's `pi_lo`.
 pub const PI_LO: f64 = 1.2246467991473532e-16;
 pub const PIO2: f64 = f64::from_bits(0x3FF921FB54442D18);
@@ -124,7 +162,7 @@ pub struct Sub {
     pub frame: usize,
 }
 
-/// The six settings of the point set (SPEC_L2 section 3).
+/// The eight settings of the point set (SPEC_L2 section 3; amendment 3 section 1 adds `rmin_k` and `fac_k`).
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Rule {
     pub m_dir: usize,
@@ -133,9 +171,20 @@ pub struct Rule {
     pub ng_in: usize,
     pub m_w: usize,
     pub ng_w: usize,
+    pub rmin_k: i32,
+    pub fac_k: i32,
 }
 
 impl Rule {
+    /// `l2_rule`'s six settings, with `rmin_k = 6`, `fac_k = 0`.
+    pub fn six(m_dir: usize, ng_dir: usize, panel: f64, ng_in: usize, m_w: usize, ng_w: usize) -> Rule {
+        Rule { m_dir, ng_dir, panel, ng_in, m_w, ng_w, rmin_k: 6, fac_k: 0 }
+    }
+    /// All eight settings (`l2_rule2`).
+    #[allow(clippy::too_many_arguments)]
+    pub fn eight(m_dir: usize, ng_dir: usize, panel: f64, ng_in: usize, m_w: usize, ng_w: usize, rmin_k: i32, fac_k: i32) -> Rule {
+        Rule { m_dir, ng_dir, panel, ng_in, m_w, ng_w, rmin_k, fac_k }
+    }
     /// The named level `k = 1 .. 6`.
     pub fn level(k: i32) -> Option<Rule> {
         let (m, ng, panel) = match k {
@@ -147,7 +196,7 @@ impl Rule {
             6 => (21, 6, 0.25),
             _ => return None,
         };
-        Some(Rule { m_dir: m, ng_dir: ng, panel, ng_in: ng, m_w: m, ng_w: ng })
+        Some(Rule::six(m, ng, panel, ng, m, ng))
     }
 }
 
@@ -181,6 +230,11 @@ pub struct Beat2 {
     pub ed_w: Vec<f64>,
     pub npan: usize,
     pub refusals: i32,
+    /// the rule's `rmin`, `u0 = ln(rmin)`, the tag threshold `8.0 rmin` and `fac` (SPEC_L2_AMEND3 section 1)
+    pub rmin: f64,
+    pub u0: f64,
+    pub tag_r: f64,
+    pub fac: f64,
 }
 
 /// Everything one point gives (SPEC_L2 `l2_point`, plus the stencil scales of L2G2(b)).
@@ -217,6 +271,10 @@ impl Beat2 {
             ed_w: Vec::new(),
             npan: 0,
             refusals: 0,
+            rmin: RMIN,
+            u0: 0.0,
+            tag_r: 8.0 * RMIN,
+            fac: 1.0,
         };
         assert_eq!(b.world(0, 0, 0), 1);
         assert_eq!(b.level(1), 1);
@@ -326,8 +384,13 @@ impl Beat2 {
 
     /// The Gauss–Legendre table: the instrument's bits (LP8 raises `wg[0]` of `n = 5` by one ulp).
     pub fn gl(&self, n: usize) -> (Vec<f64>, Vec<f64>) {
-        let (x, mut w) = gauss_legendre(n);
+        // n = 4, 5, 6, 8: the instrument's function in both modes (L2 as built). n = 10, 12, 16 (amendment 3): platform
+        // mode calls it, kernel mode reads the table its bits were written to.
+        let (x, mut w) = if n <= 8 || self.trig == Trig::Platform { gauss_legendre(n) } else { table_gl(n) };
         if self.plant == RefPlant::WgUlp && n == 5 {
+            w[0] = f64::from_bits(w[0].to_bits() + 1);
+        }
+        if self.plant == RefPlant::Wg10Ulp && n == 10 {
             w[0] = f64::from_bits(w[0].to_bits() + 1);
         }
         (x, w)
@@ -343,22 +406,29 @@ impl Beat2 {
         }
     }
 
-    /// `l2_rule`: the six settings (accepting SPEC_L2 section 5's bounds).
+    /// `l2_rule2`: the eight settings (SPEC_L2_AMEND3 section 1). `l2_rule` is this with `rmin_k = 6`, `fac_k = 0`.
+    pub fn rule2(&mut self, r: Rule) -> i32 {
+        self.rule(r)
+    }
+    /// `l2_rule` / `l2_rule2`: the rule's settings (accepting SPEC_L2 section 5's bounds and amendment 3's).
     pub fn rule(&mut self, r: Rule) -> i32 {
-        let ngs = [4usize, 5, 6, 8];
         let panels = [1.0, 0.5, 0.25, 0.125];
         let ok = (1..=24).contains(&r.m_dir)
             && (1..=24).contains(&r.m_w)
-            && ngs.contains(&r.ng_dir)
-            && ngs.contains(&r.ng_in)
-            && ngs.contains(&r.ng_w)
-            && panels.contains(&r.panel);
+            && NGS.contains(&r.ng_dir)
+            && NGS.contains(&r.ng_in)
+            && NGS.contains(&r.ng_w)
+            && panels.contains(&r.panel)
+            && (3..=6).contains(&r.rmin_k)
+            && (0..=3).contains(&r.fac_k);
         if !ok {
             self.refusals += 1;
             return 0;
         }
         let l = 2 * (r.m_dir + 1) * r.ng_dir;
-        let u0 = RMIN.ln();
+        let rmin = RMINS[(r.rmin_k - 3) as usize];
+        // u0: the platform's bits of ln(1e-k) (kernel mode reads the same bits from the table)
+        let u0 = if self.plant == RefPlant::InnerRmin6 { RMIN.ln() } else { rmin.ln() };
         let u1 = 0.0f64; // ln(R_IN) = ln(1.0)
         let npan = ((u1 - u0) / r.panel).ceil() as usize;
         if l > 512 || npan * r.ng_in > 1024 {
@@ -386,7 +456,11 @@ impl Beat2 {
             for q in 0..r.ng_in {
                 let u = 0.5 * (xi[q] + 1.0) * (b - a) + a;
                 let rr = self.exp(u);
-                rin.push((rr, 0.5 * (b - a) * wi[q] * rr * rr * rr));
+                if self.plant == RefPlant::InnerWeightAssoc {
+                    rin.push((rr, (0.5 * (b - a)) * (wi[q] * ((rr * rr) * rr))));
+                } else {
+                    rin.push((rr, 0.5 * (b - a) * wi[q] * rr * rr * rr));
+                }
             }
         }
         self.rule = r;
@@ -394,6 +468,10 @@ impl Beat2 {
         self.rin = rin;
         self.ed_w = dyadic(r.m_w);
         self.npan = npan;
+        self.rmin = rmin;
+        self.u0 = u0;
+        self.tag_r = 8.0 * rmin;
+        self.fac = FACS[r.fac_k as usize];
         1
     }
 
@@ -633,8 +711,9 @@ impl Beat2 {
 
     // ------------------------------------------------------------------ route R (lorentz3c_formula.rs)
 
-    /// `steps(ctx, l, 1.0)`.
+    /// `steps(ctx, l, fac)` with the rule's `fac` (SPEC_L2_AMEND3 section 1: the product after the clamp).
     pub fn steps(&self, l: [f64; 3]) -> (f64, f64) {
+        let fac = self.fac;
         let nn = self.nfr as f64;
         let wb = nn * self.photon(l);
         let m = self.walk_matrix([-l[0], -l[1], -l[2]]);
@@ -642,11 +721,14 @@ impl Beat2 {
         let vn = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
         let t = wb + self.omega_of(m);
         let rho = t.min(2.0 * PI - t).max(0.0);
-        let hz = (0.01 * rho).clamp(1e-13, 0.02) * 1.0;
-        let hp = (0.01 * vn.min(rho)).clamp(1e-12, 0.02) * 1.0;
+        if self.plant == RefPlant::FacBeforeClamp {
+            return ((0.01 * rho * fac).clamp(1e-13, 0.02), (0.01 * vn.min(rho) * fac).clamp(1e-12, 0.02));
+        }
+        let hz = (0.01 * rho).clamp(1e-13, 0.02) * fac;
+        let hp = (0.01 * vn.min(rho)).clamp(1e-12, 0.02) * fac;
         (hz, hp)
     }
-    /// `derivative(ctx, l, 1.0)` and `g_all`, plus the stencil scales.
+    /// `derivative(ctx, l, fac)` and `g_all`, plus the stencil scales.
     pub fn point(&self, l: [f64; 3]) -> PointOut {
         let (hz, hp) = self.steps(l);
         let bdiv = self.j;
@@ -714,7 +796,7 @@ impl Beat2 {
         let (n, wo) = self.direction(d);
         let mut out = Vec::with_capacity(self.nrad());
         for &(r, wr) in &self.rin {
-            out.push(([r * n[0], r * n[1], r * n[2]], wo * wr, if r < 8e-6 { 1 } else { 0 }));
+            out.push(([r * n[0], r * n[1], r * n[2]], wo * wr, if r < self.tag_r { 1 } else { 0 }));
         }
         let rf = self.fold(n);
         if !rf.is_finite() {
@@ -757,6 +839,84 @@ impl Beat2 {
             }
         }
         (part, pts.len() as i64)
+    }
+    /// Direction `d`'s `u`, `v` (the `uw` nodes) and `nn = sqrt((1 + u u) + v v)`.
+    pub fn direction_uv(&self, d: usize) -> (f64, f64, f64) {
+        let l = self.uw.len();
+        let u = self.uw[(d / l) % l].0;
+        let v = self.uw[d % l].0;
+        (u, v, (1.0 + u * u + v * v).sqrt())
+    }
+    /// The eight calibration integrands at one point (SPEC_L2_AMEND3 section 3's table, in its operation order).
+    #[allow(clippy::too_many_arguments)]
+    pub fn cal_point(&self, l: [f64; 3], x: f64, t: f64, rf: f64, u: f64, v: f64, nn: f64) -> [f64; 8] {
+        let jac = ((nn * nn) * nn) / ((((rf * rf) * rf) * t) * t);
+        let au = u.abs();
+        let av = v.abs();
+        let pj = PI / 3.0;
+        let y = (x + au) + av;
+        let z = (1.0 + au) + av;
+        let c0 = if self.plant == RefPlant::CalC1First { (1.0 / (y * y)) * jac } else { (1.0 / (y * y) - 1.0 / (z * z)) * jac };
+        let s2 = u * u + v * v;
+        let nine = if self.plant == RefPlant::CalDq3 { 3.0 } else { 9.0 };
+        let e = (9.0 * (x * x) + s2).sqrt();
+        let lam = e + 2.0 * x;
+        let rho = (x * x + s2).sqrt();
+        let dq = 1.0 / (lam * rho) - (x * (((nine * x) / e + 2.0) * rho + lam * (x / rho))) / ((lam * rho) * (lam * rho));
+        let kd = ((3.0 * (t * t)) * x) / (lam * rho) - ((t * t) * t) * dq;
+        let c1 = kd * jac;
+        let c2 = (1.0 / (x * x + s2) - 1.0 / (1.0 + s2)) * jac;
+        let c3 = c0 + 1e-3 * (1.0 / ((y * y) * y.sqrt()) - 1.0 / ((z * z) * z.sqrt())) * jac;
+        let r2 = l[0] * l[0] + l[1] * l[1] + l[2] * l[2];
+        let d2 = (l[0] - pj) * (l[0] - pj) + l[1] * l[1] + l[2] * l[2];
+        [c0, c1, c2, c3, 1.0, 1.0 / (r2 + 0.01), 1.0 / d2, 0.0]
+    }
+    /// `l2_cal_dir(d)`: the eight test integrands summed over direction `d`'s points in `l2_dir`'s order and weights
+    /// (SPEC_L2_AMEND3 section 3). Returns CAL and the points summed (-1 refused, -2 no fold).
+    pub fn cal_dir(&mut self, d: i64) -> ([f64; 8], i64) {
+        if d < 0 || d as usize >= self.ndir() {
+            self.refusals += 1;
+            return ([0.0; 8], -1);
+        }
+        let d = d as usize;
+        let (n, wo) = self.direction(d);
+        let (u, v, nn) = self.direction_uv(d);
+        let rf = self.fold(n);
+        if !rf.is_finite() {
+            return ([0.0; 8], -2);
+        }
+        let mut cal = [0.0f64; 8];
+        let mut count = 0i64;
+        let add = |cal: &mut [f64; 8], w: f64, val: [f64; 8]| {
+            for k in 0..8 {
+                cal[k] += w * val[k];
+            }
+        };
+        for &(r, wr) in &self.rin {
+            let w = wo * wr;
+            let l = [r * n[0], r * n[1], r * n[2]];
+            let t = r / rf;
+            let x = 1.0 - t;
+            add(&mut cal, w, self.cal_point(l, x, t, rf, u, v, nn));
+            count += 1;
+        }
+        let (xg, wg) = self.gl(self.rule.ng_w);
+        let len = rf - self.r_in;
+        let ed = &self.ed_w;
+        for i in 0..ed.len() - 1 {
+            let (a, b) = (ed[i] * len, ed[i + 1] * len);
+            for q in 0..self.rule.ng_w {
+                let xa = 0.5 * (xg[q] + 1.0) * (b - a) + a;
+                let r = rf - xa;
+                let w = wo * 0.5 * (b - a) * wg[q] * r * r;
+                let l = [r * n[0], r * n[1], r * n[2]];
+                let t = r / rf;
+                let x = xa / rf;
+                add(&mut cal, w, self.cal_point(l, x, t, rf, u, v, nn));
+                count += 1;
+            }
+        }
+        (cal, count)
     }
     /// `l2_vol_dir(d)`: channel 3 with no integrand (`vol = vol + w 1.0`).
     pub fn vol_dir(&mut self, d: i64) -> f64 {

@@ -1,0 +1,11 @@
+A0 the record: run by `cargo test` (holon-kernel-ref tests/kernel4_ref.rs), not here
+A1 bits: PASS  (acuity4(0), acuity4(1) and fence4 against the Mirror(exp_k) pins)
+A2 the tables: PASS  (kernel half; every knot against PotentialTable is the referee's; exp_k differs from the host's exp at 3 of 4101 arguments, max 1 ulp)
+A3 ACUITY-B held: PASS
+A4 conservation: PASS
+A5 fine meets coarse: PASS
+A6 closure, the fence: PASS
+A7 one holon per composite: PASS
+A8 regime: PASS  (imports=0 pages=499->499; the validator flags are build.sh's; S0's, S1's, S2's and S3's gates are run separately)
+S4 kernel gates: 8/8
+A9 cost: wasm_bytes=138603 acuity4_run_ms=201

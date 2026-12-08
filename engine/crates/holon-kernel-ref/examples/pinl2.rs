@@ -15,7 +15,7 @@
 //! them after each `l2_rule` / `l2_level`).
 
 use holon_kernel_ref::beat2::scripts::{point_points, sigma_points, special_points, G, SEED, W};
-use holon_kernel_ref::beat2::{Beat2, RefPlant, Rule, Trig, CUT_POINTS, PIO2, PI_LO};
+use holon_kernel_ref::beat2::{dyadic, Beat2, RefPlant, Rule, Trig, CUT_POINTS, PIO2, PI_LO, RMINS};
 use holon_unify::lorentz::gauss_legendre;
 use std::f64::consts::PI;
 use std::fmt::Write as _;
@@ -50,6 +50,21 @@ fn table() -> String {
     }
     let ln = 1e-6f64.ln();
     writeln!(s, "(global $L2_LNRMIN f64 (f64.const {})) ;; bits 0x{:016x}", wat_hex(ln), ln.to_bits()).unwrap();
+    // SPEC_L2_AMEND3 section 1: the Gauss-Legendre bits for n = 10, 12, 16; ln(1e-k) (the platform's bits) and the
+    // decimal literals 1e-k, k = 3, 4, 5, 6
+    for n in [10usize, 12, 16] {
+        let (x, w) = gauss_legendre(n);
+        for q in 0..n {
+            writeln!(s, "(global $L2_GX{n}_{q} f64 (f64.const {})) ;; bits 0x{:016x}", wat_hex(x[q]), x[q].to_bits()).unwrap();
+            writeln!(s, "(global $L2_GW{n}_{q} f64 (f64.const {})) ;; bits 0x{:016x}", wat_hex(w[q]), w[q].to_bits()).unwrap();
+        }
+    }
+    for (i, r) in RMINS.iter().enumerate() {
+        let k = i + 3;
+        let ln = r.ln();
+        writeln!(s, "(global $L2_RMIN{k} f64 (f64.const {})) ;; bits 0x{:016x}", wat_hex(*r), r.to_bits()).unwrap();
+        writeln!(s, "(global $L2_LNRMIN{k} f64 (f64.const {})) ;; bits 0x{:016x}", wat_hex(ln), ln.to_bits()).unwrap();
+    }
     writeln!(s, "(global $L2_PI f64 (f64.const {})) ;; bits 0x{:016x}", wat_hex(PI), PI.to_bits()).unwrap();
     writeln!(s, "(global $L2_PIO2 f64 (f64.const {})) ;; bits 0x{:016x}", wat_hex(PIO2), PIO2.to_bits()).unwrap();
     writeln!(s, "(global $L2_PILO f64 (f64.const {})) ;; bits 0x{:016x}", wat_hex(PI_LO), PI_LO.to_bits()).unwrap();
@@ -115,14 +130,24 @@ fn par<T: Send, F: Fn(usize) -> T + Sync>(n: usize, f: F) -> Vec<T> {
 }
 
 fn main() {
-    let here = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../kernel");
-    std::fs::write(here.join("src/c1_table_l2.wat"), table()).unwrap();
+    // plants (SPEC_L2_AMEND3 JP13): L2_REF_PLANT names a referee plant and L2_PINS_DIR the directory the pins go to
+    // (the table is then not rewritten)
+    let pins_dir = std::env::var("L2_PINS_DIR").ok();
+    let here_k = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../kernel");
+    if pins_dir.is_none() {
+        std::fs::write(here_k.join("src/c1_table_l2.wat"), table()).unwrap();
+    }
+    let here = pins_dir.map(std::path::PathBuf::from).unwrap_or(here_k);
     if std::env::args().nth(1).as_deref() == Some("table") {
         println!("wrote src/c1_table_l2.wat");
         return;
     }
+    if std::env::args().nth(1).as_deref() == Some("j") {
+        joint(&here);
+        return;
+    }
     let mut o = Out { calls: Vec::new() };
-    let mut b = Beat2::with_plant(Trig::Kernel, RefPlant::None);
+    let mut b = Beat2::with_plant(Trig::Kernel, ref_plant());
 
     // trig
     let mut g = G::new(SEED);
@@ -224,9 +249,9 @@ fn main() {
         ("l2_world", vec![n(2), n(1), n(1)], Box::new(|b: &mut Beat2| b.world(2, 1, 1))),
         ("l2_level", vec![n(0)], Box::new(|b: &mut Beat2| b.level(0))),
         ("l2_level", vec![n(7)], Box::new(|b: &mut Beat2| b.level(7))),
-        ("l2_rule", vec![n(25), n(6), h(0.25), n(6), n(15), n(6)], Box::new(|b: &mut Beat2| b.rule(Rule { m_dir: 25, ng_dir: 6, panel: 0.25, ng_in: 6, m_w: 15, ng_w: 6 }))),
-        ("l2_rule", vec![n(15), n(7), h(0.25), n(6), n(15), n(6)], Box::new(|b: &mut Beat2| b.rule(Rule { m_dir: 15, ng_dir: 7, panel: 0.25, ng_in: 6, m_w: 15, ng_w: 6 }))),
-        ("l2_rule", vec![n(15), n(6), h(0.3), n(6), n(15), n(6)], Box::new(|b: &mut Beat2| b.rule(Rule { m_dir: 15, ng_dir: 6, panel: 0.3, ng_in: 6, m_w: 15, ng_w: 6 }))),
+        ("l2_rule", vec![n(25), n(6), h(0.25), n(6), n(15), n(6)], Box::new(|b: &mut Beat2| b.rule(Rule::six(25, 6, 0.25, 6, 15, 6)))),
+        ("l2_rule", vec![n(15), n(7), h(0.25), n(6), n(15), n(6)], Box::new(|b: &mut Beat2| b.rule(Rule::six(15, 7, 0.25, 6, 15, 6)))),
+        ("l2_rule", vec![n(15), n(6), h(0.3), n(6), n(15), n(6)], Box::new(|b: &mut Beat2| b.rule(Rule::six(15, 6, 0.3, 6, 15, 6)))),
     ];
     for (op, a, f) in calls {
         let r = f(&mut b);
@@ -240,4 +265,313 @@ fn main() {
     let json = format!("{{\"calls\":[\n{}\n]}}\n", o.calls.join(",\n"));
     std::fs::write(here.join("pinsl2.json"), json).unwrap();
     println!("wrote pinsl2.json ({} calls) and src/c1_table_l2.wat", o.calls.len());
+}
+
+// ======================================================================================================================
+// SPEC_L2_AMEND3 section 4: the joint rule's scripts, written to `pinsl2j.json` (usage: `pinl2 j`; the table is written
+// first, so the referee's kernel mode reads the new Gauss bits from it).
+//
+// THE SHAPE OF `pinsl2j.json`: `{ "seed": .., "calls": [ C, .. ] }` as `pinsl2.json`, cut into SEGMENTS: each segment
+// starts with the pseudo-op `{"op": "init"}`, after which the gate takes a fresh kernel and calls `l2_init` (the referee
+// takes a fresh `Beat2`), so segments are independent and may be run in any order. Pseudo-ops added:
+//   `hdr`    the header's rule fields after the last rule call, as strings: m_dir, ng_dir, ng_in, panel (hex), m_w, ng_w,
+//            npan, ndir, nrad, rmin (hex), fac (hex), u0 (hex), tag_r (hex), rmin_k, fac_k;
+//   `tabdig` FNV-1a 64 over the little-endian bytes of UW (`u`, `w_u` pairs, L of them), RIN (`r`, `w_r` pairs,
+//            npan ng_in), ED (m_dir + 2 edges), ED_W (m_w + 2 edges), in that order: `out` = [hex digest];
+//   `gl`     `a` = [n]: the Gauss rule of order n as the kernel holds it, `out` = nodes then weights (hex);
+//   `snap`   the gate snapshots the header [0, 0x100) and UW..ED_W [0x1000, 0x7400); `rule_eq` says the last two
+//            snapshots are equal byte for byte (the `old` script);
+//   `list`   as `pinsl2.json` (taken after a calibration pass: JP14).
+// `l2_cal_dir` calls carry `ret` (the count) and `out` = CAL[0..8].
+
+/// The 48 rules PRICE-FORM-2 names (its stake at c71748fd, "The ladder"), with their names.
+fn rules48() -> Vec<(String, Rule)> {
+    let mut v = Vec::new();
+    let mut put = |name: String, r: Rule| v.push((name, r));
+    for m in [9, 12, 15, 18, 21] {
+        put(format!("A{m}"), Rule::eight(m, 6, 0.25, 6, m, 6, 6, 0));
+    }
+    for m in [9, 12, 15, 18, 21] {
+        put(format!("B{m}"), Rule::eight(m, 8, 0.25, 12, m, 8, 5, 1));
+    }
+    for m in [12, 15, 18, 21] {
+        put(format!("C{m}"), Rule::eight(m, 10, 0.125, 10, m, 10, 5, 2));
+    }
+    for m in [12, 15, 18] {
+        put(format!("Abase{m}"), Rule::eight(m, 6, 0.25, 6, m, 6, 5, 0));
+    }
+    for k in [3, 4] {
+        put(format!("CORE1_0.125_10_r{k}"), Rule::eight(12, 6, 0.125, 10, 12, 6, k, 0));
+    }
+    for k in [3, 4, 5] {
+        put(format!("CORE4_0.125_10_r{k}"), Rule::eight(12, 6, 0.125, 10, 12, 6, k, 2));
+    }
+    for k in [3, 4, 5] {
+        put(format!("CORE4_0.25_16_r{k}"), Rule::eight(12, 6, 0.25, 16, 12, 6, k, 2));
+    }
+    for f in [1, 2, 3] {
+        put(format!("ST_f{f}"), Rule::eight(12, 6, 0.25, 6, 12, 6, 5, f));
+    }
+    for (p, g) in [(0.25, 8), (0.25, 12), (0.25, 16), (0.125, 6), (0.125, 10)] {
+        put(format!("IN_{p}_{g}"), Rule::eight(12, 6, p, g, 12, 6, 5, 0));
+    }
+    for m in [12, 15, 18] {
+        put(format!("DIR8_{m}"), Rule::eight(m, 8, 0.25, 6, m, 6, 5, 0));
+    }
+    for m in [15, 18] {
+        put(format!("DIR10_{m}"), Rule::eight(m, 10, 0.25, 6, m, 6, 5, 0));
+    }
+    for m in [12, 15, 18] {
+        put(format!("W8_{m}"), Rule::eight(m, 6, 0.25, 6, m, 8, 5, 0));
+    }
+    for m in [15, 18] {
+        put(format!("W10_{m}"), Rule::eight(m, 6, 0.25, 6, m, 10, 5, 0));
+    }
+    put("SPLIT_18_15".into(), Rule::eight(18, 6, 0.25, 6, 15, 6, 5, 0));
+    put("SPLIT_15_18".into(), Rule::eight(15, 6, 0.25, 6, 18, 6, 5, 0));
+    put("PF1_coarse".into(), Rule::eight(9, 5, 0.25, 6, 15, 6, 6, 0));
+    put("PF1_refined".into(), Rule::eight(9, 5, 0.125, 8, 15, 8, 6, 0));
+    put("PF1_dir8".into(), Rule::eight(12, 8, 0.25, 6, 12, 6, 6, 0));
+    assert_eq!(v.len(), 48);
+    v
+}
+
+fn ref_plant() -> RefPlant {
+    match std::env::var("L2_REF_PLANT").ok().as_deref() {
+        None | Some("") => RefPlant::None,
+        Some("innerweightassoc") => RefPlant::InnerWeightAssoc,
+        Some("cal1first") => RefPlant::CalC1First,
+        Some("caldq3") => RefPlant::CalDq3,
+        Some(p) => panic!("unknown L2_REF_PLANT {p}"),
+    }
+}
+fn rule_args(r: &Rule) -> Vec<String> {
+    vec![n(r.m_dir as i64), n(r.ng_dir as i64), h(r.panel), n(r.ng_in as i64), n(r.m_w as i64), n(r.ng_w as i64), n(r.rmin_k as i64), n(r.fac_k as i64)]
+}
+fn q(s: impl std::fmt::Display) -> String {
+    format!("\"{s}\"")
+}
+fn hdr(b: &Beat2) -> Vec<String> {
+    let r = b.rule;
+    vec![
+        q(r.m_dir), q(r.ng_dir), q(r.ng_in), h(r.panel), q(r.m_w), q(r.ng_w), q(b.npan), q(b.ndir()), q(b.nrad()),
+        h(b.rmin), h(b.fac), h(b.u0), h(b.tag_r), q(r.rmin_k), q(r.fac_k),
+    ]
+}
+fn fnv(vals: &[f64]) -> String {
+    let mut x: u64 = 0xcbf29ce484222325;
+    for v in vals {
+        for byte in v.to_bits().to_le_bytes() {
+            x ^= byte as u64;
+            x = x.wrapping_mul(0x100000001b3);
+        }
+    }
+    format!("\"0x{x:016x}\"")
+}
+fn tabdig(b: &Beat2) -> String {
+    let mut v = Vec::new();
+    for (u, w) in &b.uw {
+        v.push(*u);
+        v.push(*w);
+    }
+    for (r, w) in &b.rin {
+        v.push(*r);
+        v.push(*w);
+    }
+    v.extend(dyadic(b.rule.m_dir));
+    v.extend(b.ed_w.iter().cloned());
+    fnv(&v)
+}
+fn list_out(b: &Beat2) -> Vec<String> {
+    let mut lo = vec![q(b.list.len()), q(b.runs), q(b.wrapped as i32), q(b.nfr), h(b.j)];
+    for s in &b.list {
+        lo.push(q(s.axis));
+        lo.push(q(s.frame));
+        lo.push(h(s.alpha));
+    }
+    lo
+}
+const WORLDS4: [(&str, i32, i32, i32); 4] = [("P", 0, 0x00, 0), ("d6", 0, 0x08, 0), ("d7", 0, 0x14, 0), ("d9", 0, 0x55, 0)];
+const SEED_J: u64 = 0x4C32_2028;
+
+/// The named direction d* of SPEC_L2 section 10 for a rule (JP11 at the order-10 depth-21 rule, L = 440).
+pub fn d_star(r: &Rule) -> usize {
+    let l = 2 * (r.m_dir + 1) * r.ng_dir;
+    let iu = l / 2 + r.m_dir * r.ng_dir;
+    (l + iu) * l + iu
+}
+
+enum Seg {
+    Rule2,
+    Old,
+    Point2(usize),
+    Dir2(usize, Rule, String),
+    Cal(Rule, String),
+    Refuse2,
+}
+
+fn segment(s: &Seg) -> Vec<String> {
+    let mut o = Out { calls: Vec::new() };
+    o.calls.push("{\"s\":\"init\",\"op\":\"init\",\"a\":[]}".to_string());
+    let mut b = Beat2::with_plant(Trig::Kernel, ref_plant());
+    match s {
+        Seg::Rule2 => {
+            assert_eq!(b.world(0, 0, 0), 1);
+            o.push("rule2", "l2_world", &[n(0), n(0), n(0)], Some(n(1)), None, None);
+            for (_, r) in rules48() {
+                assert_eq!(b.rule2(r), 1);
+                o.push("rule2", "l2_rule2", &rule_args(&r), Some(n(1)), None, None);
+                o.push("rule2", "hdr", &[], None, Some(hdr(&b)), None);
+                o.push("rule2", "tabdig", &[], None, Some(vec![tabdig(&b)]), None);
+                o.push("rule2", "l2_ndir", &[], Some(n(b.ndir() as i64)), None, None);
+                o.push("rule2", "l2_nrad", &[], Some(n(b.nrad() as i64)), None, None);
+            }
+            for g in [10usize, 12, 16] {
+                let (x, w) = b.gl(g);
+                let mut v: Vec<String> = x.iter().map(|x| h(*x)).collect();
+                v.extend(w.iter().map(|x| h(*x)));
+                o.push("rule2", "gl", &[n(g as i64)], None, Some(v), None);
+            }
+        }
+        Seg::Old => {
+            assert_eq!(b.world(0, 0, 0), 1);
+            o.push("old", "l2_world", &[n(0), n(0), n(0)], Some(n(1)), None, None);
+            for k in 1..=6 {
+                let r = Rule::level(k).unwrap();
+                assert_eq!(b.rule2(r), 1);
+                o.push("old", "l2_rule2", &rule_args(&r), Some(n(1)), None, None);
+                o.push("old", "snap", &[], None, None, None);
+                o.push("old", "l2_level", &[n(k as i64)], Some(n(1)), None, None);
+                o.push("old", "snap", &[], None, None, None);
+                o.push("old", "rule_eq", &[], None, None, None);
+                o.push("old", "hdr", &[], None, Some(hdr(&b)), None);
+            }
+        }
+        Seg::Point2(wi) => {
+            let (_, kind, mask, off) = WORLDS4[*wi];
+            assert_eq!(b.world(kind, mask, off), 1);
+            o.push("point2", "l2_world", &[n(kind as i64), n(mask as i64), n(off as i64)], Some(n(1)), None, None);
+            assert_eq!(b.level(1), 1);
+            let mut pts = point_points(&b, SEED, 64);
+            pts.extend(special_points());
+            for fk in 1..=3 {
+                let r = Rule::eight(6, 4, 1.0, 4, 6, 4, 6, fk);
+                assert_eq!(b.rule2(r), 1);
+                o.push("point2", "l2_rule2", &rule_args(&r), Some(n(1)), None, None);
+                let bb = &b;
+                let res: Vec<_> = par(pts.len(), |i| bb.point(pts[i]));
+                for (l, r) in pts.iter().zip(res) {
+                    let mut v: Vec<String> = r.v.iter().map(|x| h(*x)).collect();
+                    v.push(h(r.hz));
+                    v.push(h(r.hp));
+                    o.push("point2", "l2_point", &[h(l[0]), h(l[1]), h(l[2])], None, Some(v), None);
+                }
+            }
+        }
+        Seg::Dir2(..) | Seg::Cal(..) => {
+            let (sname, wi, r) = match s {
+                Seg::Dir2(wi, r, _) => ("dir2", *wi, r),
+                Seg::Cal(r, _) => ("cal", 0, r),
+                _ => unreachable!(),
+            };
+            let (_, kind, mask, off) = WORLDS4[wi];
+            assert_eq!(b.world(kind, mask, off), 1);
+            o.push(sname, "l2_world", &[n(kind as i64), n(mask as i64), n(off as i64)], Some(n(1)), None, None);
+            assert_eq!(b.rule2(*r), 1);
+            o.push(sname, "l2_rule2", &rule_args(r), Some(n(1)), None, None);
+            let mut ds = dirs38(&b);
+            if sname == "dir2" && r.ng_dir == 10 && r.m_dir == 21 {
+                ds.push(d_star(r)); // JP11's named direction (L = 440), read by LJ5
+            }
+            let bb = &b;
+            let full = sname == "dir2";
+            let res: Vec<_> = par(ds.len(), |i| {
+                let mut c = bb.clone();
+                let d = ds[i] as i64;
+                let (cal, kc) = c.cal_dir(d);
+                if full {
+                    let (p, k) = c.dir(d);
+                    let v = c.vol_dir(d);
+                    (Some((p, k, v)), cal, kc)
+                } else {
+                    (None, cal, kc)
+                }
+            });
+            for (d, (pv, cal, kc)) in ds.iter().zip(res) {
+                if let Some((p, k, v)) = pv {
+                    assert_eq!(v.to_bits(), p[3].to_bits(), "vol_dir differs from tot_3 at {d}");
+                    assert_eq!(v.to_bits(), cal[4].to_bits(), "vol_dir differs from CAL channel 4 at {d}");
+                    o.push(sname, "l2_dir", &[n(*d as i64)], Some(n(k)), Some(p.iter().map(|x| h(*x)).collect()), None);
+                    o.push(sname, "l2_vol_dir", &[n(*d as i64)], Some(h(v)), None, None);
+                }
+                o.push(sname, "l2_cal_dir", &[n(*d as i64)], Some(n(kc)), Some(cal.iter().map(|x| h(*x)).collect()), None);
+            }
+            if sname == "cal" {
+                o.push("cal", "list", &[], None, Some(list_out(&b)), None);
+            }
+        }
+        Seg::Refuse2 => {
+            assert_eq!(b.world(0, 0, 0), 1);
+            o.push("refuse2", "l2_world", &[n(0), n(0), n(0)], Some(n(1)), None, None);
+            let bad = [
+                Rule::eight(12, 6, 0.25, 6, 12, 6, 2, 0),
+                Rule::eight(12, 6, 0.25, 6, 12, 6, 7, 0),
+                Rule::eight(12, 6, 0.25, 6, 12, 6, 5, -1),
+                Rule::eight(12, 6, 0.25, 6, 12, 6, 5, 4),
+                Rule::eight(12, 6, 0.25, 7, 12, 6, 5, 0),
+                Rule::eight(21, 16, 0.25, 6, 21, 6, 5, 0),
+                Rule::eight(12, 6, 0.125, 12, 12, 6, 5, 0),
+            ];
+            for r in bad {
+                let ret = b.rule2(r);
+                o.push("refuse2", "l2_rule2", &rule_args(&r), Some(n(ret as i64)), None, Some(b.refusals));
+            }
+            let nd = b.ndir() as i64;
+            for d in [-1, nd] {
+                let (_, k) = b.cal_dir(d);
+                o.push("refuse2", "l2_cal_dir", &[n(d)], Some(n(k)), None, Some(b.refusals));
+            }
+        }
+    }
+    o.calls
+}
+
+fn joint(here: &std::path::Path) {
+    let mut segs = vec![Seg::Rule2, Seg::Old];
+    for wi in 0..4 {
+        segs.push(Seg::Point2(wi));
+    }
+    for (name, r) in rules48() {
+        segs.push(Seg::Dir2(0, r, name));
+    }
+    for (name, r) in rules48() {
+        if name.starts_with('A') && !name.starts_with("Abase") || name.starts_with('B') || name.starts_with('C') && !name.starts_with("CORE") {
+            for wi in 1..4 {
+                segs.push(Seg::Dir2(wi, r, name.clone()));
+            }
+        }
+    }
+    for m in [9usize, 15] {
+        segs.push(Seg::Cal(Rule::eight(m, 6, 0.25, 6, m, 6, 6, 0), format!("A{m}")));
+        segs.push(Seg::Cal(Rule::eight(m, 8, 0.25, 12, m, 8, 5, 1), format!("B{m}")));
+        segs.push(Seg::Cal(Rule::eight(m, 10, 0.125, 10, m, 10, 5, 2), format!("C{m}")));
+    }
+    segs.push(Seg::Refuse2);
+    let mut calls = Vec::new();
+    for (i, s) in segs.iter().enumerate() {
+        let name = match s {
+            Seg::Dir2(wi, _, nm) => format!("dir2 {} {nm}", WORLDS4[*wi].0),
+            Seg::Cal(_, nm) => format!("cal {nm}"),
+            Seg::Point2(wi) => format!("point2 {}", WORLDS4[*wi].0),
+            Seg::Rule2 => "rule2".into(),
+            Seg::Old => "old".into(),
+            Seg::Refuse2 => "refuse2".into(),
+        };
+        eprintln!("segment {i}/{}: {name}", segs.len());
+        calls.extend(segment(s));
+    }
+    let _ = SEED_J; // the seed of the joint scripts' generator: the scripts above draw only through dirs38 / point_points (SEED)
+    let json = format!("{{\"seed\":\"0x4c322028\",\"calls\":[\n{}\n]}}\n", calls.join(",\n"));
+    std::fs::write(here.join("pinsl2j.json"), json).unwrap();
+    println!("wrote pinsl2j.json ({} calls, {} segments) and src/c1_table_l2.wat", calls.len(), segs.len());
 }

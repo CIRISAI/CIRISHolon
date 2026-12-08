@@ -79,7 +79,7 @@ __global__ void kpoint(long long pbase, long long npts, int nd, const long long 
   if (i < nin) {
     r = l2_ld_f64(c, B_RIN + 16u * i);
     w = l2_mul(D.wo, l2_ld_f64(c, B_RIN + 16u * i + 8u));
-    tg = (uint32_t)(r < 8e-6);
+    tg = (uint32_t)(r < l2_ld_f64(c, L2_H2 + 128u));   // SPEC_L2_AMEND3: the tag threshold 8.0 rmin from the header
   } else {
     const uint32_t ngw = l2_ld_i32(c, L2_H2 + 76u);
     const uint32_t k = i - nin, pi = k / ngw, q = k % ngw;
@@ -178,9 +178,19 @@ __global__ void ktrig(int n, const double *arg, double *res, uint8_t *err) {
   const double *a = arg + (size_t)j * 3;
   res[j] = a[0] == 0.0 ? k_b2_asin(c, a[1]) : k_b2_atan2(c, a[1], a[2]);
 }
+// SPEC_L2_AMEND3 section 3: the calibration pass, one thread a direction (the kernel's l2_cal_dir): CAL[8] and the count
+__global__ void kcal(int n, const uint32_t *im, const int32_t *dd, const uint64_t *imgs, double *res, uint8_t *err) {
+  int j = blockIdx.x * blockDim.x + threadIdx.x;
+  if (j >= n) return;
+  Ctx c;
+  l2_ctx_init(c, imgs + (size_t)im[j] * L2_IMG_WORDS, err + j);
+  const int32_t k = (int32_t)k_export_l2_cal_dir(c, (uint32_t)dd[j]);
+  for (int q = 0; q < 8; q++) res[(size_t)j * 9 + q] = l2_f64_of(c.H[88 + q]);
+  res[(size_t)j * 9 + 8] = (double)k;
+}
 __global__ void ktables(uint64_t *o) {
   int j = threadIdx.x;
-  if (j < L2_GL_WORDS) o[j] = L2_GL[j];
+  for (int q = j; q < L2_GL_WORDS; q += blockDim.x) o[q] = L2_GL[q];
   for (int k = j; k < L2_EXP4_WORDS; k += blockDim.x) o[L2_GL_WORDS + k] = L2_EXP4[k];
 }
 
@@ -338,9 +348,9 @@ int main(int argc, char **argv) {
   CK(cudaMemcpyToSymbol(l2_err_any, &ERRS, 4));
   std::vector<uint8_t> outb;
   char json[4096]; json[0] = 0;
-  if (mode == "sigma" || mode == "point" || mode == "fold" || mode == "voldir") {
+  if (mode == "sigma" || mode == "point" || mode == "fold" || mode == "voldir" || mode == "cal") {
     const int na = mode == "sigma" ? 7 : mode == "point" ? 3 : 0;
-    const int nr = mode == "sigma" ? 8 : mode == "point" ? 10 : 1;
+    const int nr = mode == "sigma" ? 8 : mode == "point" ? 10 : mode == "cal" ? 9 : 1;
     std::vector<uint32_t> im(n); std::vector<double> arg((size_t)n * (na > 0 ? na : 1)); std::vector<int32_t> dd(n);
     for (uint32_t j = 0; j < n; j++) {
       im[j] = r.get<uint32_t>();
@@ -356,6 +366,7 @@ int main(int argc, char **argv) {
     const int bs = 64;
     if (mode == "sigma") ksigma<<<(n + bs - 1) / bs, bs>>>(n, d_im, d_arg, imgs_d, d_res, d_err);
     else if (mode == "point") kpt<<<(n + bs - 1) / bs, bs>>>(n, d_im, d_arg, imgs_d, d_res, d_err);
+    else if (mode == "cal") kcal<<<(n + bs - 1) / bs, bs>>>(n, d_im, d_dd, imgs_d, d_res, d_err);
     else kfoldx<<<(n + bs - 1) / bs, bs>>>(n, d_im, d_dd, imgs_d, d_res, d_err, mode == "voldir");
     CK(cudaGetLastError()); CK(cudaDeviceSynchronize());
     read_flags(d_err, n);

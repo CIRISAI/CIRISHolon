@@ -73,9 +73,11 @@ if (!noDevice) {
     return (neg ? 0x8000000000000000n : 0n) | (BigInt(Number(m[3]) + 1023) << 52n) | BigInt('0x' + m[2]);
   };
   const wat = readFileSync(join(KDIR, 'src', 'c1_table_l2.wat'), 'utf8');
-  const gl = new Array(64).fill(0n);
-  for (const m of wat.matchAll(/\(global \$L2_G([XW])(\d)_(\d) f64 \(f64\.const (\S+)\)\)/g)) {
-    gl[{ 4: 0, 5: 1, 6: 2, 8: 3 }[m[2]] * 16 + (m[1] === 'W' ? 8 : 0) + Number(m[3])] = bits(m[4]);
+  // n = 4, 5, 6, 8 at words 0, 16, 32, 48 (8 + 8); SPEC_L2_AMEND3: n = 10, 12, 16 at words 64, 96, 128 (16 + 16)
+  const gl = new Array(160).fill(0n);
+  for (const m of wat.matchAll(/\(global \$L2_G([XW])(\d+)_(\d+) f64 \(f64\.const (\S+)\)\)/g)) {
+    const n = Number(m[2]);
+    gl[{ 4: 0, 5: 16, 6: 32, 8: 48, 10: 64, 12: 96, 16: 128 }[n] + (m[1] === 'W' ? (n > 8 ? 16 : 8) : 0) + Number(m[3])] = bits(m[4]);
   }
   const t4 = readFileSync(join(KDIR, 'src', '98_table4.wat'), 'utf8');
   const seg = [...t4.matchAll(/\(data \(i32\.const 0x1E34000\) "((?:[^"\\]|\\.)*)"\)/g)][0][1];
@@ -88,7 +90,7 @@ if (!noDevice) {
   const want = [...gl, ...exp4];
   let diff = 0, first = -1;
   for (let i = 0; i < Math.max(want.length, dw.length); i++) if (want[i] !== dw[i]) { diff++; if (first < 0) first = i; }
-  say('(v)', diff === 0 && json.gl_words === 64, `${dw.length} device words (GL ${json.gl_words}, EXP4 ${json.exp4_words}) against the fragments' ${want.length}: ${diff} differ${first >= 0 ? ' (first at word ' + first + ')' : ''}`);
+  say('(v)', diff === 0 && json.gl_words === 160, `${dw.length} device words (GL ${json.gl_words}, EXP4 ${json.exp4_words}) against the fragments' ${want.length}: ${diff} differ${first >= 0 ? ' (first at word ' + first + ')' : ''}`);
 }
 const ok = Object.values(res).every(Boolean);
 console.log(`GATE L2G4-GPU ${ok ? 'PASS' : 'FAIL'}`);

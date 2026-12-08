@@ -1,0 +1,52 @@
+  JP1k: 2 line(s) changed
+PLANT JP1k CAUGHT (red: LJ1 point2;LJ1 dir2;GATE LJ1;)
+   point2 l2_point(0xbf747d136a23ce26,0x3fd6046c4f7f3176,0xbfd540bfdcd17fce): value 0: 0x4001cd47f6126f2e, pinned 0x4001cd47f3d3fe89
+   point2 l2_point(0xbfaaef91ccfe57bb,0xbf9aef91ccfe57bb,0xbfdbe790a2801e65): value 0: 0x4005fabb94f259bf, pinned 0x4005fabb93ac6008
+   point2 l2_point(0xbfb39f0365c3b5cc,0x3fe453a9ca0b7234,0xbfc5bcf6929aeb04): value 0: 0x3fe70451dbd2d8cf, pinned 0x3fe70451dbeac7a7
+  JP2: 1 line(s) changed
+PLANT JP2 CAUGHT (red: LJ1 dir2;GATE LJ1;)
+   dir2 l2_dir(0): value 8: 0x0000000000000000, pinned 0xbe45d8fa8527860f
+   dir2 l2_dir(1): value 8: 0x0000000000000000, pinned 0xbe57ff662211add5
+   dir2 l2_dir(159): value 8: 0x0000000000000000, pinned 0xbeb554a0929078de
+  JP3: 1 line(s) changed
+PLANT JP3 CAUGHT (red: LJ1 rule2;LJ1 dir2;LJ1 cal;GATE LJ1;GATE LJ5;LJ3b kernel;)
+  LJ3b kernel at rule 9,8,12,0x3fd0000000000000,9,8,56,153600,752,0x3ee4f8b588e368f1,0x3fe0000000000000,0xc02ba18a998fffa0,0x3f14f8b588e368f1,5,1: npan 56, recomputed 47; u0 -13.815510557964274, recom
+  LJ3b kernel at rule 12,8,12,0x3fd0000000000000,12,8,56,259584,776,0x3ee4f8b588e368f1,0x3fe0000000000000,0xc02ba18a998fffa0,0x3f14f8b588e368f1,5,1: npan 56, recomputed 47; u0 -13.815510557964274, rec
+  LJ3b kernel at rule 15,8,12,0x3fd0000000000000,15,8,56,393216,800,0x3ee4f8b588e368f1,0x3fe0000000000000,0xc02ba18a998fffa0,0x3f14f8b588e368f1,5,1: npan 56, recomputed 47; u0 -13.815510557964274, rec
+  JP5: 1 line(s) changed
+PLANT JP5 CAUGHT (red: LJ1 rule2;LJ1 dir2;GATE LJ1;)
+   rule2 hdr(): value 5: 8, pinned 6
+   rule2 l2_nrad(): returned 386, pinned 360
+   rule2 hdr(): value 5: 8, pinned 6
+  JP6: 1 line(s) changed
+PLANT JP6 built at /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/plants-l2j/JP6/k.wasm (LJ2 (c) reads it on the lane)
+  JP7: 1 line(s) changed
+PLANT JP7 CAUGHT (red: LJ1 dir2;LJ1 cal;GATE LJ1;)
+   dir2 l2_cal_dir(0): value 0: 0x3ededf5ac5dfe748, pinned 0x3ededf5ac5dfe738
+   dir2 l2_cal_dir(1): value 0: 0x3ef17cfba22455df, pinned 0x3ef17cfba22455e8
+   dir2 l2_cal_dir(119): value 1: 0x3d50ee24b95a0000, pinned 0x3d50ee24b90c0000
+  JP8k: 1 line(s) changed
+PLANT JP8k CAUGHT (red: LJ1 dir2;LJ1 cal;GATE LJ1;)
+   dir2 l2_cal_dir(0): value 0: 0x3edefd2f7b4b70ff, pinned 0x3ededf5ac5dfe738
+   dir2 l2_cal_dir(1): value 0: 0x3ef18cb1f3529e00, pinned 0x3ef17cfba22455e8
+   dir2 l2_cal_dir(119): value 0: 0x3ee312f2902de9b5, pinned 0x3ed91e231fa8a639
+  JP9k: 1 line(s) changed
+PLANT JP9k CAUGHT (red: LJ1 dir2;LJ1 cal;GATE LJ1;)
+   dir2 l2_cal_dir(0): value 1: 0xbeb81bed145c3bdf, pinned 0xbdd1e3008dff6d00
+   dir2 l2_cal_dir(1): value 1: 0xbecb432b575c258a, pinned 0xbde2e9273e567d00
+   dir2 l2_cal_dir(119): value 1: 0xbe9e3ca35e2fbee4, pinned 0x3d50ee24b90c0000
+  JP10: 10 line(s) changed
+PLANT JP10 CAUGHT (red: LJ1 rule2;LJ1 dir2;LJ1 cal;GATE LJ1;)
+   rule2 tabdig(): value 0: 0x4c95c323493b5112, pinned 0x702f8eedc2a38fc3
+   rule2 tabdig(): value 0: 0xfdace7872d4cfee6, pinned 0x829f8758bfc48d9f
+   rule2 tabdig(): value 0: 0xc7a7e94bb5b869a2, pinned 0x0ba7228b356224f3
+  JP11k: 1 line(s) changed
+PLANT JP11k CAUGHT (red: LJ1 dir2;GATE LJ1;GATE LJ5;)
+  LJ5 d 383230: tot_3 0x0000000000000000, vol_dir 0x3ef6e84538ddab3d, CAL_4 0x3ef6e84538ddab3d
+  LJ5 d 383230: tot_3 0x0000000000000000, vol_dir 0x3ef6e84538ddab3d, CAL_4 0x3ef6e84538ddab3d
+  LJ5 d 383230: tot_3 0x0000000000000000, vol_dir 0x3ef6e84538ddab3d, CAL_4 0x3ef6e84538ddab3d
+  JP14: 1 line(s) changed
+PLANT JP14 CAUGHT (red: LJ1 dir2;LJ1 cal;GATE LJ1;GATE LJ5;)
+  LJ5 d 0: tot_3 0x3e4702bb48ed9169, vol_dir 0x3e4702bb48ed9169, CAL_4 0x3ed50143629279be
+  LJ5 d 1: tot_3 0x3e5518c0e781735f, vol_dir 0x3e5518c0e781735f, CAL_4 0x3ee6f83cf3997193
+  LJ5 d 119: tot_3 0x3ebc183f5a5ec0ec, vol_dir 0x3ebc183f5a5ec0ec, CAL_4 0x3ed9266b1c30996e

@@ -33,8 +33,14 @@ for (const k of ['--bs', '--shape', '--chunk', '--shards', '--budget']) if (a.in
   if (blocking.length || smi) { console.error('GPU not free (' + (blocking[0] || 'nvidia-smi: ' + smi) + '): resubmit'); process.exit(75); }
 }
 const t0 = performance.now();
-const X = await wasmKernel();
-if (X.l2_world(kind, mask, off) !== 1 || X.l2_level(level) !== 1) throw new Error('refused');
+const X = await wasmKernel(opt('--wasm', join(KDIR, 'kernel.wasm')));
+// SPEC_L2_AMEND3: --rule m,ng,panel,ngi,mw,ngw,rk,fk runs l2_rule2 in place of the level; --prerule (same form) is called
+// with l2_rule2 before the level or rule (LJ2 (c): the level after a fac_k = 2 rule)
+const ruleOf = (s) => s.split(',').map(Number);
+if (X.l2_world(kind, mask, off) !== 1) throw new Error('refused');
+if (opt('--prerule', null) && X.l2_rule2(...ruleOf(opt('--prerule'))) !== 1) throw new Error('prerule refused');
+if (opt('--rule', null)) { if (X.l2_rule2(...ruleOf(opt('--rule'))) !== 1) throw new Error('rule refused'); }
+else if (X.l2_level(level) !== 1) throw new Error('refused');
 const ndir = X.l2_ndir(), nrad = X.l2_nrad();
 const images = new Images();
 images.add(X);
@@ -65,17 +71,20 @@ const agree = json.totals && json.totals[0] ? JSON.stringify(json.totals[0].tot)
 const tp3 = (2 * Math.PI) ** 3, c0 = 1 / (24 * Math.PI * Math.PI);
 const Xc = (pv) => -(pv / tp3 + c0);
 const rec = {
-  kind, mask, off, level, ndir, nrad, dirs: dirsReturned.length, points: counts.reduce((s, c) => s + (c > 0 ? c : 0), 0),
+  kind, mask, off, level, rule: opt('--rule', null), prerule: opt('--prerule', null),
+  header_rule: (() => { const d = new DataView(X.memory.buffer); return [52, 56, 60].map((o) => d.getInt32(H2 + o, true)).concat([d.getFloat64(H2 + 64, true)], [72, 76, 80, 136, 140].map((o) => d.getInt32(H2 + o, true)), [d.getFloat64(H2 + 112, true), d.getFloat64(H2 + 128, true)]); })(),
+  ndir, nrad, dirs: dirsReturned.length, points: counts.reduce((s, c) => s + (c > 0 ? c : 0), 0),
   dirs_with_wrong_count: counts.filter((c) => c !== nrad).length,
   secs: (performance.now() - t0) / 1000, threads: 'gpu',
   tot: totHex,
   pv: [tot[0], tot[1], tot[2]], x: [Xc(tot[0]), Xc(tot[1]), Xc(tot[2])],
   pv_in: [tot[0] - tot[16], tot[1] - tot[17], tot[2] - tot[18]], pv_out: [tot[16], tot[17], tot[18]],
   vol: tot[3], quad: [tot[4], tot[5], tot[6]], core: [tot[8] / 6.39, tot[9] / 6.39, tot[10] / 6.39],
+  device_tot: json.totals && json.totals[0] ? json.totals[0].tot : null,
   gpu: { ...json, totals: undefined, stderr: undefined, host_sum_equals_device_host_sum: agree, opts: passOpts, plant,
     secs_gpu_job: (tg1 - tg0) / 1000 },
   lane_digest: createHash('sha256').update(out).digest('hex'),
-  kernel_digest: createHash('sha256').update(readFileSync(join(KDIR, 'kernel.wasm'))).digest('hex'),
+  kernel_digest: createHash('sha256').update(readFileSync(opt('--wasm', join(KDIR, 'kernel.wasm')))).digest('hex'),
   gpu_digest: createHash('sha256').update(readFileSync(bin)).digest('hex'),
 };
 
@@ -116,6 +125,7 @@ if (!a.includes('--no-audit')) {
   rec.audit.ok = cov && volBad === 0 && quadOk && smpBad === 0;
   rec.void = !rec.audit.ok || json.error_flags !== 0;
 } else rec.void = json.error_flags !== 0;
+if (opt('--parts', null)) writeFileSync(opt('--parts'), out);
 const o = opt('--out', null);
 if (o) writeFileSync(o, JSON.stringify(rec) + '\n');
 console.log(JSON.stringify(rec));

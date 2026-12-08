@@ -1,0 +1,9 @@
+grace-sched: 165505-7c264c queued: holon:L2J LJ4 cal referee, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 165505-7c264c running (cap 5.5 GB, KSM merge on): env L2_THREADS=24 /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/tgt-l2j/release/examples/gatel2j_ref cal4
+instrument: /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-l2/engine/crates/holon-kernel-ref/pf1_instrument/lorentz3c_formula.rs (sha256 08336cb0acd1023bccda03dd770240fbf09ee413156b214d2d4f6449610349b6; db68ef3e's blob 08336cb0acd1023bccda03dd770240fbf09ee413156b214d2d4f6449610349b6: equal)
+LJ4 cal m = 9: channel 6 6.719864131764 (record 6.719864131756, diff 8.29e-12, bar 1e-10) channel 4 4.9596831808 (diff 1.10e-13, bar 1e-9)  PASS
+LJ4 cal m = 12: channel 6 6.719985124969 (record 6.719985124956, diff 1.31e-11, bar 1e-10) channel 4 4.9596831808 (diff 1.10e-13, bar 1e-9)  PASS
+LJ4 cal m = 15: channel 6 6.720000248349 (record 6.720000248328, diff 2.14e-11, bar 1e-10) channel 4 4.9596831808 (diff 1.09e-13, bar 1e-9)  PASS
+LJ4 cal m = 18: channel 6 6.720002138760 (record 6.720002138725, diff 3.48e-11, bar 1e-10) channel 4 4.9596831808 (diff 1.09e-13, bar 1e-9)  PASS
+LJ4 calibration rows (referee, kernel mode) PASS
+grace-sched: 165505-7c264c done: rc 0, 1 s, need 0.03 GB (memory.peak 0.03, estimate 4)

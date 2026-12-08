@@ -429,6 +429,10 @@ NDEV void n_point(Ctx &c, double l0, double l1, double l2) {
     hp = l2_mul(nk(NK_C01), x);
     if (hp < nk(NK_E12)) hp = nk(NK_E12);
     if (hp > nk(NK_C02)) hp = nk(NK_C02);
+    // SPEC_L2_AMEND3: times the rule's fac (header +112), the product after the clamp
+    const double fac = l2_ld_f64(c, L2_H2 + 112u);
+    hz = l2_mul(hz, fac);
+    hp = l2_mul(hp, fac);
   }
   n_shared(c, W, q);
   const double bdiv = l2_ld_f64(c, L2_H2 + 32u);

@@ -1,0 +1,14 @@
+LJ2c level 2: l2_rule2(.., 6, 0) and l2_level(2) after a fac_k = 2 rule: 24 totals equal in bits; audits true, true; header [9,5,5,0.5,9,5,28,6,0,1,0.000008]
+LJ2c level 3: l2_rule2(.., 6, 0) and l2_level(3) after a fac_k = 2 rule: 24 totals equal in bits; audits true, true; header [12,6,6,0.25,12,6,56,6,0,1,0.000008]
+LJ2c level 4: l2_rule2(.., 6, 0) and l2_level(4) after a fac_k = 2 rule: 24 totals equal in bits; audits true, true; header [15,6,6,0.25,15,6,56,6,0,1,0.000008]
+GATE LJ2c PASS
+PLANT JP6 CAUGHT (LJ2c level 2: totals differ; planted header fac_k 2, fac 0.25)
+LJ4 arm coarse 9,5,0.25,6,15,6,6,0: PV -6.1368170089, -6.1368169530, -6.1368165756; minus the record -3.79e-11, 2.63e-11, 1.26e-11 (bar 1e-8); audit true  PASS
+LJ4 arm refined 9,5,0.125,8,15,8,6,0: PV -6.1369249016, -6.1369240452, -6.1369237415; minus the record 4.31e-11, 7.57e-12, 2.00e-11 (bar 1e-8); audit true  PASS
+LJ4 arm dir8 12,8,0.25,6,12,6,6,0: PV -6.1354771591, -6.1354771637, -6.1354768253; minus the record -1.19e-11, 5.07e-12, -1.34e-11 (bar 1e-8); audit true  PASS
+LJ4 cal m = 9: channel 6 6.719864131764 (record 6.719864131756, 8.29e-12), channel 4 4.9596831808 (1.10e-13)  PASS
+LJ4 cal m = 12: channel 6 6.719985124969 (record 6.719985124956, 1.31e-11), channel 4 4.9596831808 (1.10e-13)  PASS
+LJ4 cal m = 15: channel 6 6.720000248349 (record 6.720000248328, 2.14e-11), channel 4 4.9596831808 (1.09e-13)  PASS
+LJ4 cal m = 18: channel 6 6.720002138760 (record 6.720002138725, 3.48e-11), channel 4 4.9596831808 (1.09e-13)  PASS
+LJ4 arms and calibration rows (lane) PASS
+LJ7 lane: channel 0 13.808739477308 (rel 2.74e-11), channel 1 3.094e-11, channel 2 30.696496888810 (rel 3.13e-11)  PASS

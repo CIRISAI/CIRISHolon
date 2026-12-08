@@ -1,0 +1,25 @@
+L2G1 list   PASS  66 calls
+L2G1 point  PASS  22 calls
+L2G1 dir    PASS  24 calls
+L2G1 rule   PASS  7 calls
+L2G1 refuse PASS  6 calls
+GATE L2G1 PASS
+L2G4 regime (kernel side): PASS imports 0, pages 499 before, 499 after
+LJ2b after a calibration pass: PASS
+---JP14
+  list: list differs: ["15","3","0","3","0x4008000000000000","0","0","0x3fe0000000000000","0","0","0x3fe0000000000000","1","0","0x3ff0000000000000","0","0","0x3fe0000000000000","2","0","0x3fe0000000000000","1","1","0x3fe00
+  list: list differs: ["18","3","0","3","0x4008000000000000","0","0","0x3fe0000000000000","0","0","0x3fe0000000000000","1","0","0x3fe0000000000000","1","0","0x3fe0000000000000","0","0","0x3fe0000000000000","2","0","0x3fe00
+  list: list differs: ["21","3","0","3","0x4008000000000000","0","0","0x3fe0000000000000","0","0","0x3fe0000000000000","1","0","0x3fd0000000000000","1","0","0x3fe0000000000000","1","0","0x3fd0000000000000","0","0","0x3fe00
+  list: list differs: ["27","3","0","3","0x4008000000000000","0","0","0x3fd0000000000000","2","0","0x3fd0000000000000","0","0","0x3fe0000000000000","1","0","0x3fd0000000000000","1","0","0x3fe0000000000000","1","0","0x3fd00
+  list: list differs: ["18","3","0","3","0x4008000000000000","0","0","0x3fd0000000000000","2","0","0x3fd0000000000000","0","0","0x3fe0000000000000","1","0","0x3ff0000000000000","0","0","0x3fe0000000000000","2","0","0x3fe00
+L2G1 list   FAIL  66 calls, 20 differ
+L2G1 point  PASS  22 calls
+L2G1 dir    PASS  24 calls
+L2G1 rule   PASS  7 calls
+L2G1 refuse PASS  6 calls
+  failing (script:kind/mask/offset): list:0/0/0 list:0/8/0 list:0/20/0 list:0/85/0 list:0/1/0 list:0/64/0 list:0/42/0 list:0/127/0 list:0/0/4 list:0/8/3 list:0/85/8 list:0/127/11 list:1/0/4 list:1/8/5 list:1/20/2 list:1/85/7 list:1/127/13 list:2/1/0 list:2/64/0 list:2/127/0
+GATE L2G1 FAIL
+L2G4 regime (kernel side): PASS imports 0, pages 499 before, 499 after
+LJ2b after a calibration pass: FAIL
+---JP14 cal-then-list
+LJ1 cal      FAIL  246 calls, 234 differ

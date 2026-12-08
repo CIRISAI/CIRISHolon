@@ -29,7 +29,7 @@
 #define L2_WORK1   0x1F26940u                 // the highest WORK byte c0_beat2.wat names: M_WP + 37 x 64
 #define L2_WWORDS  ((L2_WORK1 - L2_WORK0) / 8u)
 #define L2_GL0     (0x1F1D400u + 0x200u)      // $S_C + 0x200: the GL table $b2_glfill writes
-#define L2_GL1     (L2_GL0 + 512u)
+#define L2_GL1     (L2_GL0 + 1280u)           // SPEC_L2_AMEND3: n = 10, 12, 16 at $S_C + 0x400 .. + 0x700
 #define L2_HWORDS  96u                        // [H2, H2 + 0x300): header, OUT, PART, private to the instance
 #define L2_LOW_BYTES 0x100u                   // [0, 0x100): the WASM kernel's low memory, carried with the image
 #define L2_IMG_WORDS ((L2_IMG_END - L2_H2) / 8u + L2_LOW_BYTES / 8u)

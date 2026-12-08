@@ -1,0 +1,22 @@
+grace-sched: 165435-c4788d queued: holon:L2J LJ3b, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 165435-c4788d running (cap 5.5 GB, KSM merge on): sh -c cargo build --release -p holon-kernel-ref --example gatel2j_ref 2>&1 | grep -E '^error' -A5; L2_THREADS=24 /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpa
+instrument: /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-l2/engine/crates/holon-kernel-ref/pf1_instrument/lorentz3c_formula.rs (sha256 08336cb0acd1023bccda03dd770240fbf09ee413156b214d2d4f6449610349b6; db68ef3e's blob 08336cb0acd1023bccda03dd770240fbf09ee413156b214d2d4f6449610349b6: equal)
+LJ3b           B9 at depth 6 (rmin 1e-5): npan 47 (recomputed 47); vol 4.959683180807087 - vol(rmin 1e-6, panel 0.25) 4.959683180807091 - (4 pi/3)(1e-18 - rmin^3) = -2.563e-16  PASS
+LJ3b          C12 at depth 6 (rmin 1e-5): npan 93 (recomputed 93); vol 4.959683180807031 - vol(rmin 1e-6, panel 0.25) 4.959683180807034 - (4 pi/3)(1e-18 - rmin^3) = 6.319e-16  PASS
+LJ3b      Abase12 at depth 6 (rmin 1e-5): npan 47 (recomputed 47); vol 4.959683180800106 - vol(rmin 1e-6, panel 0.25) 4.959683180800110 - (4 pi/3)(1e-18 - rmin^3) = -2.563e-16  PASS
+LJ3b     CORE1_r3 at depth 6 (rmin 1e-3): npan 56 (recomputed 56); vol 4.959683176611299 - vol(rmin 1e-6, panel 0.25) 4.959683180800089 - (4 pi/3)(1e-18 - rmin^3) = 4.411e-16  PASS
+LJ3b     CORE1_r4 at depth 6 (rmin 1e-4): npan 74 (recomputed 74); vol 4.959683180795901 - vol(rmin 1e-6, panel 0.25) 4.959683180800089 - (4 pi/3)(1e-18 - rmin^3) = 1.025e-15  PASS
+LJ3b    CORE4a_r5 at depth 6 (rmin 1e-5): npan 93 (recomputed 93); vol 4.959683180800085 - vol(rmin 1e-6, panel 0.25) 4.959683180800089 - (4 pi/3)(1e-18 - rmin^3) = 6.319e-16  PASS
+LJ3b    CORE4b_r3 at depth 6 (rmin 1e-3): npan 28 (recomputed 28); vol 4.959683176611309 - vol(rmin 1e-6, panel 0.25) 4.959683180800099 - (4 pi/3)(1e-18 - rmin^3) = 4.411e-16  PASS
+LJ3b    CORE4b_r4 at depth 6 (rmin 1e-4): npan 37 (recomputed 37); vol 4.959683180795910 - vol(rmin 1e-6, panel 0.25) 4.959683180800099 - (4 pi/3)(1e-18 - rmin^3) = 1.366e-16  PASS
+LJ3b    CORE4b_r5 at depth 6 (rmin 1e-5): npan 47 (recomputed 47); vol 4.959683180800095 - vol(rmin 1e-6, panel 0.25) 4.959683180800099 - (4 pi/3)(1e-18 - rmin^3) = 6.319e-16  PASS
+LJ3b    IN_0.25_8 at depth 6 (rmin 1e-5): npan 47 (recomputed 47); vol 4.959683180800107 - vol(rmin 1e-6, panel 0.25) 4.959683180800111 - (4 pi/3)(1e-18 - rmin^3) = 6.319e-16  PASS
+LJ3b   IN_0.25_12 at depth 6 (rmin 1e-5): npan 47 (recomputed 47); vol 4.959683180800088 - vol(rmin 1e-6, panel 0.25) 4.959683180800092 - (4 pi/3)(1e-18 - rmin^3) = -2.563e-16  PASS
+LJ3b   IN_0.125_6 at depth 6 (rmin 1e-5): npan 93 (recomputed 93); vol 4.959683180800106 - vol(rmin 1e-6, panel 0.125) 4.959683180800110 - (4 pi/3)(1e-18 - rmin^3) = -2.563e-16  PASS
+LJ3b      DIR8_12 at depth 6 (rmin 1e-5): npan 47 (recomputed 47); vol 4.959683180807104 - vol(rmin 1e-6, panel 0.25) 4.959683180807108 - (4 pi/3)(1e-18 - rmin^3) = 6.319e-16  PASS
+LJ3b     DIR10_15 at depth 6 (rmin 1e-5): npan 47 (recomputed 47); vol 4.959683180807055 - vol(rmin 1e-6, panel 0.25) 4.959683180807059 - (4 pi/3)(1e-18 - rmin^3) = -2.563e-16  PASS
+LJ3b        W8_12 at depth 6 (rmin 1e-5): npan 47 (recomputed 47); vol 4.959683180800106 - vol(rmin 1e-6, panel 0.25) 4.959683180800110 - (4 pi/3)(1e-18 - rmin^3) = -2.563e-16  PASS
+LJ3b       W10_15 at depth 6 (rmin 1e-5): npan 47 (recomputed 47); vol 4.959683180800102 - vol(rmin 1e-6, panel 0.25) 4.959683180800107 - (4 pi/3)(1e-18 - rmin^3) = -2.563e-16  PASS
+LJ3b channels 0..3 kernel mode against platform mode: worst 0.000e0 of max(1,|v|) (bar 1e-13); 912 of 912 values equal in bits  PASS
+GATE LJ3b PASS
+grace-sched: 165435-c4788d done: rc 0, 6 s, need 0.18 GB (memory.peak 0.29, estimate 4)

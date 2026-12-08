@@ -359,6 +359,8 @@ fn main() {
                 let mut at = s.find("\"nodes\":").expect("no nodes in the dump");
                 let (mut worst_ii, mut worst_origin, mut worst_flav) = (0.0f64, 0.0f64, 0.0f64);
                 let (mut n3_min, mut n4_lo, mut n4_hi, mut n5_max) = (f64::INFINITY, f64::INFINITY, 0.0f64, 0.0f64);
+                let mut origin_rows: Vec<String> = Vec::new();
+                let mut origin_pos = 0usize;
                 let mut fail_ii: Option<String> = None;
                 for (k, &d) in SCRIPT_AXES.iter().enumerate() {
                     let n = [rows.axes[k][1], 0.0, rows.axes[k][2]];
@@ -383,6 +385,19 @@ fn main() {
                             }
                         }
                         worst_origin = worst_origin.max(rates[0].abs());
+                        // reported only (the lead, 2026-12-07: WA4 (iii)'s blind side, fixed by amendment 2): the origin's rate with the sign
+                        // of the kept eigenvalue beside it, read as n^T D n / (n . n) on the kernel's columns; a positive one sends
+                        // slowest_rate to its bracket's end
+                        {
+                            let mut c = [0.0; 9];
+                            c.copy_from_slice(&cols[0..9]);
+                            let dm = m_minus_i(&c);
+                            let mut q = 0.0;
+                            for a in 0..3 { for b in 0..3 { q += n[a] * dm[a][b] * n[b]; } }
+                            let nn = n[0] * n[0] + n[2] * n[2];
+                            origin_rows.push(format!("{}deg h{}/512: rate {:.3e}, kept {:+.3e} ({})", d, (h * 512.0).round(), rates[0], q / nn, if q > 0.0 { "positive" } else if q < 0.0 { "negative" } else { "zero" }));
+                            if q > 0.0 { origin_pos += 1; }
+                        }
                         // the dump's "after" state: flav_digest, rent_digest, then f[i][0..3] ...
                         let f0 = [after[2], after[3], after[4]];
                         for q in 0..3 {
@@ -402,7 +417,7 @@ fn main() {
                     }
                 }
                 rep.put("WA4ii", fail_ii.is_none(), format!("states 1..44, kernel rate against walk_delta: worst {:.3e} = {:.2} u (bar 8 u){}", worst_ii, worst_ii / U, fail_ii.map(|s| format!("; {}", s)).unwrap_or_default()));
-                rep.put("WA4iii", worst_origin <= 1e-15 && worst_flav <= 1e-14, format!("origin rate at most {:.3e} (bar 1e-15); its FLAV after 1,000 beats within {:.3e} of n (bar 1e-14)", worst_origin, worst_flav));
+                rep.put("WA4iii", worst_origin <= 1e-15 && worst_flav <= 1e-14, format!("origin rate at most {:.3e} (bar 1e-15); its FLAV after 1,000 beats within {:.3e} of n (bar 1e-14); reported: the kept eigenvalue positive at {} of {} points [{}]", worst_origin, worst_flav, origin_pos, origin_rows.len(), origin_rows.join("; ")));
                 let ok4 = n3_min > 700.0 && n4_lo >= 15.0 && n4_hi <= 17.0 && n5_max < 2.1e-3;
                 rep.put("WA4iv", ok4, format!("N3 ratio at least {:.1} (bar 700); N4 in [{:.4}, {:.4}] (bar [15, 17]); N5 spread at most {:.3e} (bar 2.1e-3)", n3_min, n4_lo, n4_hi, n5_max));
             }

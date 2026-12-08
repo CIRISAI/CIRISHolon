@@ -31,7 +31,10 @@ fn extra_flags(stem: &str) -> &'static [&'static str] {
         "lanes_sigma" | "vec" | "mps_blocks" => &["-fmad=false"],
         // the WC lane (kernel/SPEC_WC.md section 7): L2's flags; WP7 builds it with -fmad=true
         "wc" => {
-            if std::env::var("WC_PLANT_FMAD").is_ok() {
+            if std::env::var("WC_PLANT_AXIS").is_ok() {
+                // WC amendment 1, WA-P8: the lane reads the axis from its compiled constant
+                &["-fmad=false", "-prec-div=true", "-prec-sqrt=true", "-DWC_PLANT_AXIS"]
+            } else if std::env::var("WC_PLANT_FMAD").is_ok() {
                 &["-fmad=true", "-prec-div=true", "-prec-sqrt=true"]
             } else {
                 &["-fmad=false", "-prec-div=true", "-prec-sqrt=true"]
@@ -45,6 +48,7 @@ fn main() {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR"));
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-env-changed=WC_PLANT_FMAD");
+    println!("cargo:rerun-if-env-changed=WC_PLANT_AXIS");
 
     let nvcc = std::env::var("NVCC").unwrap_or_else(|_| "nvcc".to_string());
     let have_nvcc = Command::new(&nvcc)

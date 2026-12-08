@@ -48,6 +48,8 @@ pub const UNIT_BAR: f64 = f64::from_bits(0x3CC0_0000_0000_0000);
 pub const PLANT_A1_SWAP: u32 = 101;
 pub const PLANT_A1_DOT_N2: u32 = 104;
 pub const PLANT_A1_TRANSPOSE: u32 = 105;
+/// WA-P6 on the referee (WA2 (iii), read once p_modes_scaled is bound): the width scale applied to delta(t), not h(t).
+pub const PLANT_A1_SCALE_DELTA: u32 = 106;
 
 /// How the host forms an axis's bits (amendment 1, section 1, binding): `chi = d * PI / 180.0`, `(chi.sin(), chi.cos())`,
 /// in platform mode.
@@ -527,7 +529,11 @@ impl Words {
             let x1 = (self.t + 1) as f64 / tf;
             let h1 = if self.t + 1 >= self.t_n as i64 { 0.0 } else { 2.0 / tf * (1.5 - x1) };
             // amendment 1: the width scale, left operand s (s = 1.0 changes no bit)
-            (2.0 / tf * (1.0 + x), self.ws * (2.0 / tf * (1.5 - x)), self.ws * h1)
+            if self.plant == PLANT_A1_SCALE_DELTA {
+                (self.ws * (2.0 / tf * (1.0 + x)), 2.0 / tf * (1.5 - x), h1)
+            } else {
+                (2.0 / tf * (1.0 + x), self.ws * (2.0 / tf * (1.5 - x)), self.ws * h1)
+            }
         } else {
             (0.0, 0.0, 0.0)
         };

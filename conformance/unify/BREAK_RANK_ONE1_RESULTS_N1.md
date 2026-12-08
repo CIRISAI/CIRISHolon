@@ -38,7 +38,7 @@ The stage script refuses any other digest. These are the digests it ran with:
 | G-PIN | `(1.194707e-1, <= z_R, <= z_R)` on 1,296 of 1,296 modes; the unread classes reach at most `4.579e-13`, against `z_R = 1.364e-11`. 192 of 192 referee series (kernel mode) equal lane R's bit for bit. | carrier X (amendment 1): 1,152 of 1,152 modes fail, CONVICTED. The plant's per-mode range of `|a(h)|` prints as NaN to NaN: on X the unread classes' fit is not a number, and every mode fails |
 | G-SCHED | D7a and D7b give `0, 2, 1`, one step every `N` beats, at all five `N`; D8 gives `{0, 1}`, and `2 sigma` is an integer at every application | drift dropped: CONVICTED |
 | G-ARITH | 6 of 6 lines agree to seven figures between the host and the referee | class sequence `0, 1, 2`: CONVICTED |
-| G-B2 | green | CONVICTED |
+| G-B2 | B2 closed by count. Classes moved: the screw 0 of 3, the reversal 2 of 3, the one-cell shift 3 of 3 | one-half-cell hop: 3 of 3, CONVICTED |
 
 G-ORDER's plant waits for D8 (amendment 1).
 

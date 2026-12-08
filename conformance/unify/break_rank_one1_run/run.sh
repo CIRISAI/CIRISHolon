@@ -1,7 +1,7 @@
 #!/bin/bash
 # BREAK-RANK-ONE-1 (campaign 131), the smallest decisive run, on lane R's certified WebAssembly kernel (no device), under amendment 1
 # (2458a2e8): the gates in the stake's order, each plant convicted before the next, then D7a at N = 1.
-# usage: run.sh <stage> <br1ref binary> <data dir> [<schedule name> <N>]     stages: digests floor oct pin hostgates d7a; d7 (any D7a_N*, D7b_N*)
+# usage: run.sh <stage> <br1ref binary> <data dir> [<schedule name> <N>]     stages: digests floor oct pin hostgates d7a; d7 (any D7a_N*, D7b_N*); gplant gorder d8 (amendment 2)
 # Every stage refuses to run unless the four files carry the digests amendment 1 binds (and the kernel its certified sha256).
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -13,7 +13,16 @@ chk "$HERE/tools/br1_host.mjs" 668aeb8aa13153a7683ee4dc68023d22d879c1e685eab2579
 chk "$HERE/tools/mr1_run.mjs" ce93adcee940dda89e36ceec2a69a739daed45d7f90212992dd7d6b068cea5be
 chk "$HERE/tools/kernel.wasm" 6e83934a1fb0c82e52572140909dfb31a3201d021282488598ba3eb85d090481
 SRC_BR1REF=58ae47ebd30e3e641930f33f0123e8dfa80b00fcfba155271ad9cc7dfa889b33
-echo "br1ref built from br1ref.rs sha256 $SRC_BR1REF (49f61e95); binary sha256 $(sha256sum "$BR" | cut -c1-64)"
+case "$ST" in gplant|gorder|d8)
+  # amendment 2 (b6356fae): br1ref.rs at e8cb077c (the x read on answer kernel), gorder.mjs bound; the three above unchanged
+  SRC_BR1REF=de978231e1b87dff1999c0b480778863e7e0e6cc3d82789d2b07339efc31de67
+  chk "$HERE/tools/gorder.mjs" 7cfd306b51647177185674ef0f817eb4012bc846b1318406d82f1e0c98825967 ;;
+esac
+case "$ST" in d8)
+  [ -n "${D8READ_SHA:-}" ] || { echo "REFUSED: d8read.mjs is not bound by an amendment (set D8READ_SHA to the bound digest)"; exit 2; }
+  chk "$HERE/tools/d8read.mjs" "$D8READ_SHA" ;;
+esac
+echo "br1ref built from br1ref.rs sha256 $SRC_BR1REF; binary sha256 $(sha256sum "$BR" | cut -c1-64)"
 HOST="node $HERE/tools/br1_host.mjs"
 LANE() { rm -f "$2"; node "$HERE/tools/mr1_run.mjs" "$1" "$2" $T "$HERE/tools/kernel.wasm" || { echo "LANE RED"; exit 1; }; }
 H3=0.00390625,0.001953125,0.0009765625
@@ -49,5 +58,22 @@ case "$ST" in
     [ -s "$D/$NM.txt" ] || { echo "no schedule $NM"; exit 2; }
     "$BR" emit 12 "$D/$NM.txt" $H3 "$D/$NM.req" && LANE "$D/$NM.req" "$D/$NM.tab"
     $HOST d7 "$D/$NM.tab" "$NM" "$NN" ;;
+  gplant)
+    # amendment 2 step 1: G-ORDER's plant at L = 12, 512 beats, h, on the referee in kernel mode; convicted when the comparison is red
+    $HOST sched "$D/sched.txt" && node "$HERE/tools/gorder.mjs" sched 12 512 "$D/gorder_sched.txt" "$D/sched.txt" || exit 1
+    grep "^D8P_" "$D/gorder_sched.txt" > "$D/gplant.txt"
+    "$BR" emit 12 "$D/gplant.txt" 0.00390625 "$D/gplant.req" && rm -f "$D/gplant.tab" && "$BR" answer kernel "$D/gplant.req" "$D/gplant.tab" $T || exit 1
+    node "$HERE/tools/gorder.mjs" cmp "$D/gplant.tab" D8P_AB D8P_BA --plant ;;
+  gorder)
+    # amendment 2 step 2: G-ORDER on the lane, D8_AB against D8_BA at L = 12, 512 beats, h
+    $HOST sched "$D/sched.txt" && node "$HERE/tools/gorder.mjs" sched 12 512 "$D/gorder_sched.txt" "$D/sched.txt" || exit 1
+    grep -E "^D8_(AB|BA) " "$D/gorder_sched.txt" > "$D/gorder.txt"
+    "$BR" emit 12 "$D/gorder.txt" 0.00390625 "$D/gorder.req" && LANE "$D/gorder.req" "$D/gorder.tab"
+    node "$HERE/tools/gorder.mjs" cmp "$D/gorder.tab" D8_AB D8_BA ;;
+  d8)
+    # amendment 2 step 3: D8 on the lane at h, h/2, h/4, read by d8read.mjs (bound by its own amendment)
+    $HOST sched "$D/sched.txt" && grep "^D8 " "$D/sched.txt" > "$D/D8.txt"
+    "$BR" emit 12 "$D/D8.txt" $H3 "$D/D8.req" && LANE "$D/D8.req" "$D/D8.tab"
+    node "$HERE/tools/d8read.mjs" "$D/D8.tab" D8 ;;
   *) echo "stage?"; exit 2 ;;
 esac

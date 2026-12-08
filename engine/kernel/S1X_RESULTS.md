@@ -328,3 +328,5 @@ The XG5 numbers of step 5 (ratio 5.30) were read with throttle flags set during 
 count. XG5 is therefore **not read**, rather than read and missed. Lane M's letter is still (b): section 9's (b) is "XG5's staked bar
 missed", and it is not shown met. What a clean read needs is the card below its slowdown point for ten seconds at full load, such as
 a cooler room, a raised fan curve or a lower power limit set by the lead. That is the lead's call.
+
+**Lane M under SPEC_S1X amendment 1 (`d4e99e73`): letter (a).** XG5 is reported and decides no letter (not read cleanly: this card sets its slowdown flag near 70 C under any load; the figure taken under that flag is 5.30, a lower bound on the card's unthrottled ratio), and every bit gate is green and every plant caught.

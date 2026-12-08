@@ -23,12 +23,20 @@ PROVED.
                           as it was by `K0` and sent to zero by `K1`. Its rate
                           is zero. Of the three classes the read's own is the
                           only one it can give a rate: rates `(Γ, 0, 0)`.
+  * `one_class_the_read`  The class read of `CIRISHolon.Read`, placed on the
+                          sites of one class, leaves every state of the other
+                          two classes exactly as it was, for every axis and keep.
+  * `plane_in_one_class_from_frame`
+                          The same offsets read off the walk's frame: three
+                          times the hops already taken, `18` a frame.
   * `plane_in_one_class`  On the tripled lattice the read plane's offsets,
                           doubled, are `0, 3, 6, 12, 15` and rise by `18` a
                           frame: always a multiple of three, so the plane stays
                           in one class at every place and every beat (T2).
 -/
 import Mathlib.Tactic
+import CIRISHolon.Read
+import CIRISHolon.StraightLine
 
 namespace CIRISHolon.OneClass
 
@@ -80,6 +88,26 @@ theorem one_class_read [Zero V] (cls : Site → Fin 3) (c0 : Fin 3) (S : Set Sit
   have hz : ∀ x, x ∈ S → ψ x = 0 := fun x hx => hψ x (by rw [hS x hx]; exact fun h => hc h.symm)
   exact ⟨untouched_off k0 S h0off h00 ψ hz, killed_off k1 S h1off h10 ψ hz⟩
 
+/-- The class read placed on the sites of `S`: the read there, nothing elsewhere. -/
+noncomputable def placed (S : Set Site) (n : Read.Vec) (e : ℝ) : Site → Read.Vec → Read.Vec := by
+  classical exact fun x v => if x ∈ S then Read.read n e v else v
+
+/-- **One class, for the class read.** The read of `CIRISHolon.Read`, placed on
+    sites of the class `c0`, leaves every state on another class exactly as it
+    was, whatever its axis `n` and keep `e`. -/
+theorem one_class_the_read (cls : Site → Fin 3) (c0 : Fin 3) (S : Set Site)
+    (hS : ∀ x, x ∈ S → cls x = c0) (n : Read.Vec) (e : ℝ)
+    (c : Fin 3) (hc : c ≠ c0) (ψ : Site → Read.Vec) (hψ : ∀ x, cls x ≠ c → ψ x = 0) :
+    onSite (placed S n e) ψ = ψ := by
+  classical
+  have hz : ∀ x, x ∈ S → ψ x = 0 := fun x hx => hψ x (by rw [hS x hx]; exact fun h => hc h.symm)
+  refine untouched_off (placed S n e) S ?_ ?_ ψ hz
+  · intro x hx v
+    simp [placed, hx]
+  · intro x
+    funext i
+    by_cases hx : x ∈ S <;> simp [placed, hx, Read.read, Read.dot]
+
 /-- **T2, the plane stays in one class.** On the tripled lattice the plane's
     offsets after the sub-steps of a frame are `0, 1.5, 3, 6, 7.5` and rise by `9`
     a frame. Doubled, every one is a multiple of three, at every frame. -/
@@ -88,5 +116,27 @@ theorem plane_in_one_class :
   intro t ht n
   simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at ht
   rcases ht with rfl | rfl | rfl | rfl | rfl <;> omega
+
+/-- The plane's offsets on the tripled lattice, doubled, at the five sub-steps of
+    frame `r`, taken from the frame itself. The plane `x₁ + x₂ + x₃ = σ` moves by every
+    hop, along whichever axis, so before sub-step `i` it has moved by the sizes of the
+    hops already taken; a hop of `s` half-cells is `3 s / 2` fine cells, `3 s` doubled. -/
+def planeOffsets (r : Fin 3) : List ℕ :=
+  (List.range 5).map fun i =>
+    3 * (((StraightLine.frame r).take i).map StraightLine.SubStep.size).sum
+
+/-- **T2, from the frame.** The plane's offsets are `0, 3, 6, 12, 15` in every frame
+    of the beat, they rise by `3 × 6 = 18` a frame, and every offset at every frame
+    is a multiple of three: the plane stays in one class, read off the walk's own
+    frame and not from a hand list. -/
+theorem plane_in_one_class_from_frame :
+    (∀ r : Fin 3, planeOffsets r = [0, 3, 6, 12, 15]) ∧
+    (∀ r : Fin 3, 3 * ((StraightLine.frame r).map StraightLine.SubStep.size).sum = 18) ∧
+    (∀ r : Fin 3, ∀ t ∈ planeOffsets r, ∀ n : ℕ, (t + 18 * n) % 3 = 0) := by
+  refine ⟨by decide, by decide, ?_⟩
+  intro r t ht n
+  simp only [planeOffsets, List.mem_map] at ht
+  obtain ⟨i, _, rfl⟩ := ht
+  omega
 
 end CIRISHolon.OneClass

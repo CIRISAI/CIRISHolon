@@ -3,6 +3,7 @@
  "realised": "For a realised certificate, bound is the consumer's budget, the bound the check tests, and realised is the exact value measured on the run cited, so the margin shows; for a floor the claim is that the realised value is at least the bound, for the other kinds at most. For a price, bound is the price. The budget is never a claim about the budget: it is the bound the check tests (the Constitution session, CC 2.6.1).",
  "names": {
   "0971a75a351812b834aa0bfb37efc29d58bcd714cc72310ed28f388b6cb11891": "standard/registry/sandbox.crystal.json",
+  "0b845614fe8abb3aea69897fc47efe4c9f32e267d771b3cfb802963d369be984": "standard/registry/ladder.what_a_read_does.json",
   "0c8b65e9b600748b6363bf7296723236fa6817daccc7c9eee73ed828cec2db18": "conformance/replace1/OBJECTIVE1_RESULTS.md",
   "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98": "standard/registry/ours.cut.json",
   "15bf5e92676260b27a8ece683555e77a3dd65672e844589d949a8dde299dd1e9": "conformance/water_observatory/SLOW2_RESULTS.md",
@@ -32,6 +33,7 @@
   "4f02d75b8cec14efb367447fdeb94a42fb77bd9cb3f13ca1a013540d93594f7c": "standard/registry/ladder.baryon.json",
   "51a785401839813ef987b2e2b31be2fd4e7c9b721d7abc889a0442664fea855f": "engine/crates/holon-baryo/src/two_sector.rs",
   "52141c78d115ad7a708c7768d2c0797bda42365b850572f2ae8aacd92104dcdd": "standard/registry/ladder.cosmic_web.json",
+  "527b2649e3eb19f2abeb06058c8e745a1fc41c7b82948dc49cb1aaf86105e59e": "standard/registry/ladder.three_phase_beat.json",
   "5391ab703a4ab021145c272dcaaea9aac2f382ecd478fb714fe2954d6af3a1e5": "standard/registry/ladder.drop.json",
   "5ab7fc2d2c463585599af389f918db9a72588d28b61c40ead8c2c491b48d2073": "conformance/baryo/overshoot1/CONST_TAU_PRED.md",
   "5eb42e0246dd29c872b2f71102da6f98d6de5920ec3b925f01c4e62c138a78a4": "standard/registry/sectors.order_parameter.json",
@@ -51,7 +53,6 @@
   "9ae7f46aa85b9912b1c5b8d1dc28c8e5cb44aecc1f8b5b90d637f728a42b0013": "engine/crates/holon-baryo/src/walk.rs",
   "9b64c1a841e56c689b2f037224f5baa4fba5737559d197f9606094b5d66998c4": "engine/crates/holon-baryo/examples/const_tau.rs",
   "9b747d03f1e23e8906f3a1e1e7458f7aa427e00deb67f3a3756bc65c2062056c": "engine/crates/holon-baryo/examples/frame_coeff.rs",
-  "9c0ac26c5b56bf3d0fc520a071f2a238258fa9405af1574649703bb0845cad23": "standard/registry/ladder.three_phase_beat.json",
   "a2e2b9eca34d09331e1709b9523244300b8d7baa774ec38d0a12b237893f9303": "standard/registry/twin.ocean_and_atmosphere.json",
   "a483fb1983b740f962beff53c41be2ffa776fcc23ffb5cfaea24c0bb2a51f8db": "standard/registry/cosmos.frame_walk.json",
   "a4afcc59a59fb8d3631b4ba7ecbd410c1bea94af629456b4d6edd3a717e97702": "standard/registry/sandbox.grain.json",

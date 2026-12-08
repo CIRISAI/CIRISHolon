@@ -41,4 +41,6 @@ import CIRISHolon.OffsetWalk
 import CIRISHolon.Forced
 import CIRISHolon.Read
 import CIRISHolon.OneClass
+import CIRISHolon.Ripples
+import CIRISHolon.ReadEdges
 import CIRISHolon.Tower

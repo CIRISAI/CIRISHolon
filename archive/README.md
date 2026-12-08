@@ -100,3 +100,11 @@ result as written on the day.
 | `CLAUDE.md` | the working rules before "The maximal" was written in | `CLAUDE.md` |
 | `README.md` | the front page that called the frame unproven, its findings convergent with "nothing yet new", and its cosmology a wager | `README.md` |
 | `STANCE.md` | the stance with its positions called wagers, the cosmological rung "no instrument yet" and the count of new at zero | `STANCE.md` |
+| `FRAME.md` | the plain-words account before it was built around the read: no section on what a read does, the thing defined last, three families absent | `FRAME.md` |
+
+## 2026-12-08
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman as a tower of seven papers numbered by the old papers, with the keystone carried inside other sections, before it was arranged as the tower of one walk and one read, floors 0 to 14 | `STEELMAN.md` |
+| `PHILOLOGY_BACKPASS.md` | the backpass of the tower of seven papers, before the read was the ground: no entries for the keep, the class, the floors, the first frame or the words of the debt, and the read's share called its strength | `PHILOLOGY_BACKPASS.md` |

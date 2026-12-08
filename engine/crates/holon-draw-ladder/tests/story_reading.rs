@@ -46,13 +46,12 @@ const SUPPLEMENT: &[(&str, &str)] = &[
     ("tenth", "plain_number: 'about seven tenths' (a share under one)"),
     ("billion", "plain_number: 'about three billion'"),
     ("trillion", "plain_number: 'about two trillion'"),
-    ("particle", "FRAME.md scene 3: 'At a read, it is a particle'"),
+    ("fade", "FRAME.md scene 3: 'What lies across it fades a little, every read'"),
     ("mass", "FRAME.md scene 4: 'That is what mass is'"),
     ("halves", "FRAME.md scene 5: 'the two halves'"),
     ("planet", "FRAME.md scene 5: 'the stars, the planets, and us'"),
     ("nature", "FRAME.md scene 6: 'nature's forces'"),
     ("force", "FRAME.md scene 6: 'three of nature's forces'"),
-    ("strength", "FRAME.md scene 6: 'the same strength'"),
     ("steady", "FRAME.md scene 6: 'keeps the count steady'"),
     ("neighbour", "FRAME.md scene 7: 'neighbouring cells'"),
     ("magnetism", "FRAME.md scene 7: 'electricity and magnetism'"),
@@ -65,7 +64,7 @@ const SUPPLEMENT: &[(&str, &str)] = &[
 
 /// Names a chip may credit (the people whose result it is). Proper nouns, not words.
 const NAMES: &[&str] = &[
-    "Weyl", "Yang", "Mills", "Friedmann", "Bekenstein", "Gibbons", "Hawking", "Feynman", "Coleman", "Mandelstam", "Mori", "Zwanzig", "Zeno effect", "Jacobson", "Schulman", "D'Ariano", "Perinotti",
+    "Weyl", "Yang", "Mills", "Friedmann", "Bekenstein", "Gibbons", "Hawking", "Feynman", "Coleman", "Mandelstam", "Mori", "Zwanzig", "Zeno effect", "Kraus", "Stinespring", "Zurek", "Jacobson", "Schulman", "D'Ariano", "Perinotti",
 ];
 
 fn list() -> HashSet<String> {

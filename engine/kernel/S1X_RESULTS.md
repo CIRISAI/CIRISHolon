@@ -178,7 +178,7 @@ because L1's structural-zero rule needs every sign of zero shown to be the same.
 thread may use more registers. Both kernels are in XG6. A faster build (the specialised turn product, with its proof) is owed.
 
 **Departures and notes, step 5.**
-- At 14:3x a compute process of another session (`build_native/l2gpu`) was on the device when the first M2 XG6 run started; the run
+- A compute process of another session (`build_native/l2gpu`) was on the device when the first M2 XG6 run started; the run
   lasted about 20 s. It was reported to the lead at once. Every device script now imports `gate_s1x/gpu_guard.mjs`, which refuses to
   start (exit 75) when any other compute process is present, and `gate_s1x/when_gpu_free.sh` waits for a free device before
   submitting. All step 5 device records in `s1x_runs/` are from runs after the guard.
@@ -188,3 +188,44 @@ thread may use more registers. Both kernels are in XG6. A faster build (the spec
 - XG2(b)'s bars where the contract's list is silent: an output whose bar is not finite (`s = 0` at the edge script's `k = 0`) is
   compared by class and counted; two equal infinities differ by nothing.
 - The device kernel's leaves are inlined (`SX_INLINE=all`, a code placement only; XG6 and the PTX gate read that build).
+
+## Step 6. XG3(1), the first record: DRIFT-1 part 1 through the kernel: GREEN
+
+The moved host (`drift1x`) ran `modes` and `tb` at lattice 32 and 16 with `--backend table:<T>`. Every call it makes to a function of
+section 2 is a record. The records it could not find were run on the kernel (`gate_s1x/table_run.mjs`) and the host was run again. Two
+passes converged: 850,850 distinct records in 63 LAMS groups, 0 refused, and the final passes made no request
+(`gate_s1x/xg3_1.sh`). The same 850,850 records run on the device lane give the kernel's bits exactly (`gate_s1x/table_device.mjs`),
+so the host prints the same lines from the device.
+
+| file | lines | byte-equal | differ, within their bars | red |
+|---|---|---|---|---|
+| `modes_L32` | 265 | 202 | 63 | 0 |
+| `modes_L16` | 265 | 202 | 63 | 0 |
+| `tb_L32` | 14 | 14 | 0 | 0 |
+| `tb_L16` | 14 | 14 | 0 | 0 |
+
+No word differs: every branch name, count and pair is equal, so no edge of the edge rule arises and no row waits on the campaign. The 63
+lines that differ are of three rows only:
+- (ii) exact: largest `|d|` = 1.0e-10 (bar `e_D(256)` = 1.0e-7);
+- (ii) adiabatic: largest `|d|` = 8.3e-16 (the eps-odd part of profile S, class R, bar 1e-12);
+- (v) per axis and profile: `D exact` 2.96e-12 and its eps-odd part 2.44e-12 (class R, bar `e_D(N)` >= 6.4e-9); `D adiabatic` 5.3e-15
+  (bar 1e-12); `D_tot`, `p_minus` and `W` equal.
+
+The test applied (`gate_s1x/xg3_1_judge.mjs`) is `|kernel printed - banked| <= e_row`, which implies the contract's
+`|kernel - banked| <= u/2 + e_row`. The BRANCH lines, every VALUES line of the time-boundary set, and every (i), (iii), (iv), (v)
+reference, sudden turn-on and `BRANCH Z` and `TB3` number are byte-equal.
+
+| plant | read | verdict |
+|---|---|---|
+| XP12 (`run` reading `p_minus` against band +) | under the planted kernel the campaign's own gate G-0 goes red; the record is `BRANCH gates: B0` with no VALUES lines | CAUGHT |
+| XP18 (`R_k` largest at 0.05, `1.766714e-2`, handed in for 0.025) | red | CAUGHT |
+| XP19 (one class-V value moved by twice its bar) | red; moved by a tenth of its remaining margin it stays green, as required | CAUGHT |
+
+Records: `s1x_runs/step6/` (the kernel's VALUES and BRANCH lines, the comparisons, the judgements, `summary.txt` with the table's
+digest; the table itself, 377 MB, is not committed).
+
+**Departures and notes, step 6.**
+- The judge holds the bars of the rows that differ here ((ii), (iii), (v) per axis and profile, the time-boundary `R_k`). Every other
+  row would be red on any difference, which is stricter than section 8. No such row differed.
+- The moved host's gates call some bound functions directly; those calls went to the kernel too. The gates' calls inside the
+  frozen crate's unbound functions (`c1c2_check`, the walker, `lambdas`) stay the frozen crate's (step 2's note).

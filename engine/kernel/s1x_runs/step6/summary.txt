@@ -1,0 +1,5 @@
+table: 850850 records, sha256 e1e5b9ee2b078182b6a5d73b540a0a549c644a423c7324c398f637d9fd6b2a9e (not committed: 377M); kernel.wasm 36f539a719a56204474263a021ceb7642ecef6cd8abee061f20b5ff40b61f733
+XG3(1) device: 850850 table records in 63 LAMS groups run on the device; 0 differ from the kernel -> GREEN
+XP12 via XG3(1): the campaign's gate G-0 red under the planted kernel; the record holds 'BRANCH gates (set modes): B0, instrument fault, red: G-0 eps = 0' and no VALUES lines -> XG3(1) RED: CAUGHT
+XP18 (R_k largest at 0.05, 1.766714e-2, handed in for 0.025): XG3(1) RED: CAUGHT
+XP19 (the eps-odd max of (ii) S nc 256 eps 0.0125 exact all axes moved by twice its bar e_D(256)): XG3(1) RED: CAUGHT; moved by a tenth of its remaining margin: XG3(1) GREEN, as required

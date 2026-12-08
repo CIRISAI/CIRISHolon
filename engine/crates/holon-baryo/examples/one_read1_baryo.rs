@@ -13,7 +13,6 @@
 use holon_baryo::two_sector::*;
 use holon_baryo::walk::*;
 use holon_closure::frame::washout_k;
-use holon_closure::held_reads::richardson;
 use holon_closure::one_read::{self, CMat};
 
 struct Rng(u64);
@@ -689,7 +688,7 @@ fn r1_point(p: f64, kap: f64, kk: f64) {
 
 /// G3, G7's `p` edges and section 8's excess at one floor-3 point: the net per decay (ER against RE) at every rung of the frame ladder
 /// (`edges_geo(n)`), through the instrument (`two_sector_ticks`), the carrier form, the operator form with its derived bound, and the
-/// dilated walk; the excess coefficient `n x net` and its three-point Richardson on rungs 128, 256, 512.
+/// dilated walk; the excess coefficient `lim n x net` by the record's own extrapolation (`bias_scan`'s `a_lim`: `2 f(512) - f(256)`).
 fn excess_point(kk: f64, p: f64, kap: f64) {
     let s = source(kk);
     println!("=== excess at K = {}, p = {}, kappa = {}: net per decay over FRAME_LADDER", kk, p, kap);
@@ -710,8 +709,13 @@ fn excess_point(kk: f64, p: f64, kap: f64) {
         c_op.push(nf * o);
         c_dil.push(nf * dil);
     }
-    let r = |v: &[f64]| richardson(&v[3..6]);
-    println!("  n x net, Richardson on 128, 256, 512: instrument {:+.10e}; operator {:+.10e}; dilated {:+.10e}", r(&c_inst), r(&c_op), r(&c_dil));
+    // the record's own extrapolation: two_sector.rs `bias_scan`'s `a_lim`, R = 2 f(n) - f(n/2) on f = n x net, the last rungs 256, 512;
+    // its error |R(512) - R(256)|
+    let r = |v: &[f64]| (2.0 * v[5] - v[4], ((2.0 * v[5] - v[4]) - (2.0 * v[4] - v[3])).abs());
+    let rec = bias_scan(&s, p, &[kap], &FRAME_LADDER)[0].a_lim;
+    let ((ri, ei), (ro, eo), (rd, ed)) = (r(&c_inst), r(&c_op), r(&c_dil));
+    println!("  lim n x net (bias_scan's a_lim, R = 2 f(512) - f(256)): record's function {:+.10e}; instrument {:+.10e} (err {:.2e}; bits equal to the record's: {}); operator {:+.10e} (err {:.2e}); dilated {:+.10e} (err {:.2e})",
+        rec, ri, ei, ri.to_bits() == rec.to_bits(), ro, eo, rd, ed);
 }
 
 fn main() {

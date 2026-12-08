@@ -7,6 +7,7 @@
 //!     one_read1 g8      G8 covariance: floor 1's read-outs at (chi, phi = 1 rad) against (chi, 0); only the relative differences print
 //!     one_read1 g9      G9 the node law: the walk's slowest |f|^2 rate against the exact 3x3 eigenvalue; N4's ratios
 //!     one_read1 plants  the landing values of P2, P3, P5, P6, P9 (P4 is lane R's)
+//!     one_read1 g0l12   G0 (iii) at L = 12 under amendment 4's derived bar, and plant A4-P1
 //!     one_read1 upkeep <chi_deg> <h> [delta a] [--staked]                section 8's upkeep and G7's origin at one point (RUN_PLAN.md)
 //!     one_read1 share <chi_deg|diag> <s> [--selfcheck] [--staked]         R2, G6 (e) and G7's chi = 0 row at one point
 //!     one_read1 lane4 <diag|e3|110|122> <h> <eta> <eps> <d> [n] [--staked]  floor 4's class sweep and campaign 131 at one point
@@ -18,7 +19,7 @@ use holon_closure::moving_read;
 use holon_closure::one_read::{self, CMat};
 use std::f64::consts::PI;
 
-const TH: usize = 8;
+const TH: usize = 4;
 const GRID_CHI_DEG: [f64; 6] = [15.0, 30.0, 45.0, 60.0, 75.0, 90.0];
 
 // ---- a fixed pseudo-random stream (no dependency) ----
@@ -1507,9 +1508,9 @@ fn share_point(n: [f64; 3], label: &str, s: f64, selfcheck: bool) {
 
 /// Floor 4 at one point through the instrument order (`Block::read`, Channel::A), section 7's class sweep and section 8's campaign 131:
 /// spin axis `n0`, width `h`, a width ramp `h_t = h (1 + eta t/512)`, the axis turned off `n0` by `eps t` per beat about
-/// `(1, -1, 0)/sqrt 2`, the plane's speed `d`. The rates are the record's (`rate_fit` 64..512 at `h` and `h/2`, first order by
+/// `w` (`(1, -1, 0)/sqrt 2`, or with `--turn 112` the control `(1, 1, -2)/sqrt 6`, ONE-READ-1 amendment 4), the plane's speed `d`. The rates are the record's (`rate_fit` 64..512 at `h` and `h/2`, first order by
 /// Richardson). `nmodes` takes the first modes off the cone in index order (0 = all).
-fn lane4_point(n0: [f64; 3], label: &str, h: f64, eta: f64, eps: f64, d: f64, nmodes: usize) {
+fn lane4_point(n0: [f64; 3], label: &str, h: f64, eta: f64, eps: f64, d: f64, nmodes: usize, w: [f64; 3]) {
     use moving_read::{Block, Carrier, Plane, C};
     let l = 12usize;
     let zero = 3.543173e-13;
@@ -1526,7 +1527,6 @@ fn lane4_point(n0: [f64; 3], label: &str, h: f64, eta: f64, eps: f64, d: f64, nm
         modes.truncate(nmodes);
     }
     let m3 = 2 * l / 3;
-    let w = [std::f64::consts::FRAC_1_SQRT_2, -std::f64::consts::FRAC_1_SQRT_2, 0.0];
     let turned = |t: usize| -> [f64; 3] {
         let th = eps * t as f64;
         let (sn, c) = th.sin_cos();
@@ -1534,7 +1534,7 @@ fn lane4_point(n0: [f64; 3], label: &str, h: f64, eta: f64, eps: f64, d: f64, nm
         let wd = dot3(w, n0);
         [0, 1, 2].map(|i| n0[i] * c + wxn[i] * sn + w[i] * wd * (1.0 - c))
     };
-    println!("=== floor 4 at axis {}, h = {:e}, eta = {}, eps = {}, d = {}: {} modes off the cone, L = 12, place 0, Channel::A (instrument order)", label, h, eta, eps, d, modes.len());
+    println!("=== floor 4 at axis {}, h = {:e}, eta = {}, eps = {} about ({:.6}, {:.6}, {:.6}), d = {}: {} modes off the cone, L = 12, place 0, Channel::A (instrument order)", label, h, eta, eps, w[0], w[1], w[2], d, modes.len());
     let res = par_map(&modes, TH, |k| {
         let mut blk = Block::new(l, *k, subs.clone(), 0, n0);
         let u = blk.band_plus().unwrap();
@@ -1597,6 +1597,83 @@ fn axis_named(s: &str) -> ([f64; 3], &'static str) {
     }
 }
 
+/// ONE-READ-1 amendment 4, item 4: G0 (iii) at `L = 12` (V-C, place 0, the diagonal axis), 200 drawn states, seed `0x0e_0e_ad_12`;
+/// one application of Channel::A against `kraus(P_on s_n, 2 e^-h - 1)`, `|diff|_F / |rho|_F` against `B(n, h) = E_K(n, h) + 4 u`.
+/// `plant`: A4-P1, `kraus`'s `c0` taken as `c0 + 1e-9` in the `kraus` copy only.
+fn g0_l12(plant: bool) -> bool {
+    use moving_read::{Block, Carrier};
+    let u = f64::EPSILON / 2.0;
+    let l = 12usize;
+    let mut rng = Rng(0x0e_0e_ad_12);
+    let n_axis = moving_read::diag();
+    let sig_n = n_axis[2].abs() + (n_axis[0] * n_axis[0] + n_axis[1] * n_axis[1]).sqrt();
+    let s2 = sig_n * sig_n;
+    let subs = Carrier::Vc { start: 0 }.subs();
+    let bound = |n: usize, h: f64| -> f64 {
+        let g = 2f64.sqrt() * (n as f64 + 2.0) * u;
+        let x = (-h).exp();
+        let (c0, s1) = (1.0 - x.sqrt(), (1.0 - x).sqrt());
+        2.0 * g * (1.0 + c0 * s2).powi(2) + 2.0 * g * s1 * s1 * s2 + 2.0 * c0 * s2 * (g + 12.0 * u) * (1.0 + c0 * s2) + 20.0 * u + 4.0 * u
+    };
+    let sn = one_read::pauli_dot(n_axis);
+    let (mut worst, mut ratios, mut at_rec) = (0.0f64, Vec::new(), 0usize);
+    let h_rec = 2.0 / 512.0;
+    for draw in 0..200 {
+        let k = [2.0 * PI * rng.next(), 2.0 * PI * rng.next(), 2.0 * PI * rng.next()];
+        let sigma = (l as f64) * 3.0 * rng.next();
+        let hd = 1.0 / 512.0 + 3.0 / 512.0 * rng.next();
+        let h = if draw % 4 == 0 { at_rec += 1; h_rec } else { hd };
+        let blk = Block::new(l, k, subs.clone(), 0, n_axis);
+        let dim = blk.dim();
+        let mut gm = CMat::zeros(dim);
+        for v in gm.a.iter_mut() {
+            *v = [rng.next() - 0.5, rng.next() - 0.5];
+        }
+        let mut rho = gm.mul(&gm.dag());
+        let tr = rho.trace()[0];
+        rho = rho.scale([1.0 / tr, 0.0]);
+        let mut ra: Vec<moving_read::C> = rho.a.iter().map(|x| moving_read::C::new(x[0], x[1])).collect();
+        blk.read(&mut ra, moving_read::Channel::A, sigma, h);
+        let phi = blk.phi(sigma);
+        let mut a_on = CMat::zeros(dim);
+        for i in 0..phi.len() {
+            for j in 0..phi.len() {
+                let pij = phi[i] * phi[j].conj();
+                for s in 0..2 {
+                    for t in 0..2 {
+                        let v = sn.at(s, t);
+                        a_on.set(2 * i + s, 2 * j + t, [pij.re * v[0] - pij.im * v[1], pij.re * v[1] + pij.im * v[0]]);
+                    }
+                }
+            }
+        }
+        let e = 2.0 * (-h).exp() - 1.0;
+        let mut kk = one_read::kraus(&a_on, e).expect("kraus refused channel (a)'s generator");
+        if plant {
+            // K0 = I - c0 A A rebuilt with c0 + 1e-9: K0 + (-(1e-9)) A A
+            let a2 = a_on.mul(&a_on);
+            kk[0] = kk[0].add(&a2.scale([-1e-9, 0.0]));
+        }
+        let sa = one_read::apply(&kk, &rho);
+        let (mut d2, mut r2) = (0.0f64, 0.0f64);
+        for (x, y) in ra.iter().zip(sa.a.iter()) {
+            d2 += (x.re - y[0]).powi(2) + (x.im - y[1]).powi(2);
+        }
+        for y in rho.a.iter() {
+            r2 += y[0] * y[0] + y[1] * y[1];
+        }
+        let ratio = (d2.sqrt() / r2.sqrt()) / bound(dim, h);
+        worst = worst.max(ratio);
+        ratios.push(ratio);
+        println!("  draw {:>3}: h = {:.9e}, sigma = {:.6}, |rho|_F = {:.4e}, ratio to B {:.4e}", draw, h, sigma, r2.sqrt(), ratio);
+    }
+    ratios.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    println!("=== G0 (iii) at L = 12 (amendment 4, item 4){}: 200 drawn states, {} at h = 2/512; B(48, 2/512) = {:.3e} ({:.1} u)",
+        if plant { ", PLANT A4-P1 (c0 + 1e-9 in kraus only)" } else { "" }, at_rec, bound(48, h_rec), bound(48, h_rec) / u);
+    println!("  |Channel::A - kraus|_F / |rho|_F over B(n, h): median {:.3e}, largest {:.3e} (bar 1)", ratios[100], worst);
+    gate(if plant { "G0 (iii) L = 12 under A4-P1 (must be RED)" } else { "G0 (iii) L = 12" }, worst <= 1.0)
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let what = args.get(1).map(|s| s.as_str()).unwrap_or("all");
@@ -1623,6 +1700,12 @@ fn main() {
     if what == "records" {
         records();
     }
+    if what == "g0l12" {
+        ok &= g0_l12(false);
+        let caught = !g0_l12(true);
+        println!("  A4-P1 caught: {}", caught);
+        ok &= caught;
+    }
     if what == "upkeep" {
         let (chi, h) = (arg_f(2), arg_f(3));
         let (delta, a) = if std::env::args().len() > 5 && !std::env::args().nth(4).unwrap().starts_with("--") { (arg_f(4), arg_f(5)) } else { (0.02, 0.01) };
@@ -1646,14 +1729,17 @@ fn main() {
     if what == "lane4" {
         let (n0, label) = axis_named(&std::env::args().nth(2).expect("axis"));
         let (h, eta, eps, d) = (arg_f(3), arg_f(4), arg_f(5), arg_f(6));
-        let nmodes = std::env::args().nth(7).filter(|a| !a.starts_with("--")).map(|x| x.parse().expect("nmodes")).unwrap_or(0);
+        let nmodes = std::env::args().nth(7).filter(|a| !a.starts_with("--") && a != "112").map(|x| x.parse().expect("nmodes")).unwrap_or(0);
         let hs = [1.0 / 512.0, 2.0 / 512.0, 4.0 / 512.0, 16.0 / 512.0];
         let is_diag = label.starts_with("(1,1,1)");
         let class = eta == 0.0 && eps == 0.0 && d == 3.0 && in_set(h, &hs);
         let c131 = is_diag && h == 2.0 / 512.0
             && ((eps == 0.0 && d == 3.0 && (eta == 0.1 || eta == 0.5)) || (eta == 0.0 && d == 3.0 && (eps == 1e-3 || eps == 1e-2)) || (eta == 0.0 && eps == 0.0 && (d == 0.0 || d == 2.0)));
         refuse_on_grid("lane4", class || c131);
-        lane4_point(n0, label, h, eta, eps, d, nmodes);
+        let r2 = std::f64::consts::FRAC_1_SQRT_2;
+        let r6 = 1.0 / 6f64.sqrt();
+        let w = if std::env::args().any(|a| a == "--turn") && std::env::args().any(|a| a == "112") { [r6, r6, -2.0 * r6] } else { [r2, -r2, 0.0] };
+        lane4_point(n0, label, h, eta, eps, d, nmodes, w);
     }
     if what == "g9diag" {
         g9diag();

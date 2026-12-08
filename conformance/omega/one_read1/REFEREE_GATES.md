@@ -41,3 +41,15 @@ Two facts for the tiers, found here:
   108, largest `8.0e-15`: the round trip rewrites the kept part's bits. So the carriers read through `apply_flavour` (bit for bit
   `read_vec`, 0 of 3000 components differ) and `apply_sector` (bit for bit `readop`, 0 of 6000), each checked against `bloch` within
   `1e-15`. P8's clean line now reads `0` exactly.
+
+## After amendments 1 to 4 (2026-12-07, CPU, through `grace-sched`, at most 4 threads)
+
+| gate | read | file |
+|---|---|---|
+| G9, the 35 nodes | PASS: worst `2.716e-14` relative over 6 angles x 3 widths (bar `1e-12`) | `g9_amend1.txt` |
+| G9, N4 under amendment 1's bar `max(1e-12 Gamma, 16 u beta)` | PASS: largest read `0.226` of the bar; plant A1-P1 (axis mis-normalised by `1e-9`) at `2.252e6` times the bar, clean at most `0.135` (`chi = 60°`), `kraus` refuses the plant's axis | `g9_amend1.txt` |
+| G0 (iii) at `L = 12` under amendment 4's `B(n, h) = E_K(n, h) + 4 u` (`168.2 u = 1.867e-14` at `h = 2/512`) | PASS: 200 draws (50 at `h = 2/512`), seed `0x0e_0e_ad_12`, every draw printed; `|Channel::A - kraus|_F / |rho|_F` over `B`: median `1.406e-2`, largest `1.740e-2`, smallest `1.19e-2` | `g0_l12.txt` |
+| plant A4-P1 (`c0 + 1e-9` in the `kraus` copy only) | caught: every draw red, ratio `1.33e4` to `2.36e4` (median `1.90e4`), above the derived order of `3,000` | `g0_l12.txt` |
+| `excess` harness on `bias_scan`'s `a_lim` (amendment 4, item 3), off the grid at `K = 17`, `p = 0.4`, `kappa = 0.7` | the harness's `2 f(512) - f(256)` equals `bias_scan`'s `a_lim` in every bit (`-2.8938457888e-3`, err `6.22e-7`); operator `-2.8938457897e-3`, dilated `-2.8938457889e-3`; carrier bits equal the instrument at all six rungs | `excess_offgrid_alim.txt` |
+
+G0 (iii) at `L = 2` to `4` stands as read (`8.3e-17` against the frozen `1e-15`).

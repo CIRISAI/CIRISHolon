@@ -3,7 +3,7 @@
 ;; view_w 40 i32, state 44 i32, bank_t 48 i64, mark_count 56 i32, ledger_count 60 i32,
 ;; budget_marks 64 i32, budget_work 68 i32, exact_t 72 i32.
 
-(memory (export "memory") 497 497)
+(memory (export "memory") 509 509)
 
 (global $WIDTH   i32 (i32.const 601))
 (global $HALF    i32 (i32.const 300))
@@ -89,3 +89,9 @@
 ;; images 32 i32, mode 36 i32, t0 40, t1 48, tol 56, nslab 64, mind 68, maxd 72, refusals 76, boxes 80 i64,
 ;; capped 88 i64, OUT 0x100 (8 f64), WORK 0x200..0x2000, STACK 0x2000..0x10000 (128-byte records).
 (global $HEADL1 i32 (i32.const 0x1F00000))
+
+;; SPEC_WC section 4: the WC tier (the sixteen words held on the walk), pages 499 to 508 (pages 497 and 498 are
+;; left for L2, whichever is joined second rebases). Header from $HEADWC: carrier 0 i32, nstate 4 i32, flags 8 i32,
+;; T 12 i32, t 16 i64, delta 24 f64, h 32 f64, a 40 f64, refusals 48 i32. META 0x100, FLAV 0x8100 (SoA), BANK 0x20100,
+;; RENT 0x38100, TRIG 0x40100 (64 bytes a state), E 0x80100, WORK 0x89000 (the table copy GT and scratch).
+(global $HEADWC i32 (i32.const 0x1F30000))

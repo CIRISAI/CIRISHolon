@@ -18,6 +18,9 @@ pub mod links2;
 pub mod loop1;
 pub mod nucleus3;
 pub mod read1r;
+// WC (kernel/SPEC_WC.md) uses L1's sincos and S4's exp in kernel mode, so it is under the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod words;
 
 use holon_closure::walk::Walk;
 use holon_draw::{Instance, Kind};

@@ -121,11 +121,24 @@ The sources are opened in
   (`4.7e-7`, `0.020 %`, `1.6e-9`, `1.2e-8` with 1,296 of 1,296 modes, `9.6e-6`; `conformance/omega/one_read1/` on
   `omega/one-read1-run`). Four amendments, each committed alone before any tier read, give every bar a derivation
   from rounding and name which form reads which row on which tier (`ONE_READ1_AMEND1.md` to `ONE_READ1_AMEND4.md`).
-  The tiers, every contract frozen after a blind review: the block lane R (`kernel/s1x-build`: steps 1 to 5
-  certified, the keystone's record reproduced on the kernel, amendment 5 adds the read through the shared Kraus form);
-  the two-sector tier TS (`kernel/ts-build`, building); WC's axis, table carrier and width scale (`kernel/wc-build`:
-  steps 1 to 4 certified) and its operator-form read kind (amendment 2). Next: the three outcome letters, each
-  tier's host for the stake's rows (`one_read1/RUN_PLAN.md`), then the read.
+  Every referee gate is green with its plant convicted (`one_read1/REFEREE_GATES.md`, `c97b2d4b`): the last three
+  are G9 under amendment 1 (nodes `2.7e-14` against `1e-12`), G0 (iii) at floor 4's own size (`L = 12`, largest
+  `0.017` of the derived bar over 200 draws) and the excess read on the banked record's own extrapolation, bit-equal
+  off the grid. The tiers, every contract frozen after a blind review:
+  - **WC** (`kernel/wc-build`): amendment 1 is certified with the GPU lane, outcome (a), with the width scale
+    (`engine/kernel/WC_A1_RESULTS.md`, `f1265311`). The kernel takes its read axis from the header, carries any
+    host-written table of up to 128 modes and 4,096 states, and scales the moving read's width, in the referee's
+    bits and the lane's: the pin file's 1,156,876 bytes regenerate byte for byte on the kernel and on the device,
+    10,368 reads are bit-equal at three width scales, and 14 of 14 kernel plants, 4 of 4 referee plants and the
+    lane's plant are convicted. Amendment 2, the operator-form read kind, is building as one certified step.
+  - **Lane R** (`kernel/s1x-build`): steps 1 to 5 certified; step 6's kernel reproduces the keystone's and the
+    moving read's records under amendment 4, and its device run is in progress. Amendment 5 (`b360cf02`) adds the
+    read through the shared Kraus form, `sxr_kread`. Amendment 6 (`845d1195`) adds the read's axis per beat,
+    `sxr_axis`, for the turned-axis line of campaign 131: seven gates, every bar exact, ten of thirteen plants
+    landed on the referee in kernel mode off every staked point and three landed at named build steps.
+  - **TS** (`kernel/ts-build`): step 1 certified (`944b21c6`); the referee step is building.
+  Next: lane R's and TS's outcome letters, the amendment steps, each tier's host for the stake's rows
+  (`one_read1/RUN_PLAN.md`, section 6), then the read.
 - **80. The heavy states from a late start.** Deliverable: the walk started at a bath temperature of `4.8e15` GeV with
   no heavy states present, and the excess it leaves (with campaign 74). The excess is fixed near one-eighth of the
   heavy mass.
@@ -279,7 +292,8 @@ The sources are opened in
   Amendment 1 (`BREAK_RANK_ONE1_AMEND1.md`, committed alone) binds the referee stage, the host and the lane's runner
   by digest and gives G-PIN a plant a block can hold. The three host gates are green with their plants convicted, and
   the stage is bit for bit with the referee on 3,240 requests off the campaign's point. The run starts at lane R's
-  outcome letter, on branch `unify/break-rank-one1-run`. Three candidates are closed on paper from committed records
+  outcome letter, on branch `unify/break-rank-one1-run`. Its turned-axis line reads through lane R's `sxr_axis`
+  (SPEC_S1X amendment 6, frozen at `845d1195` on `kernel/s1x-build`). Three candidates are closed on paper from committed records
   (B1 at the front speed, B2, B3). Later:
   the fine step, a copy split below the read's rate, and the fate of the two uncoupled heavy copies.
 - **135. The quark mixing.** The frame has no free parameter, so the mixing angles and the CP phase of the quarks

@@ -146,7 +146,7 @@ fn pct(mut r: Vec<f64>, q: f64) -> f64 {
     if r.is_empty() {
         return 0.0;
     }
-    r.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    r.sort_by(|a, b| a.total_cmp(b));
     let i = ((r.len() as f64 - 1.0) * q).round() as usize;
     r[i]
 }
@@ -188,7 +188,7 @@ fn main() {
     for s in &scripts {
         for b in &s.batches {
             let mut ratios = Vec::new();
-            let (mut over, mut nbranch, mut nan_bad, mut n) = (0usize, 0usize, 0usize, 0usize);
+            let (mut over, mut nbranch, mut nan_bad, mut n, mut nundef) = (0usize, 0usize, 0usize, 0usize, 0usize);
             let mut s_min = f64::INFINITY;
             let mut first = None;
             for (ri, r) in b.recs.iter().enumerate() {
@@ -220,7 +220,17 @@ fn main() {
                         }
                         continue;
                     }
-                    let rr = (x - y).abs() / bar;
+                    if !bar.is_finite() {
+                        // the bar is undefined where s = 0 (the jets and velocities divide by it): compared by class, counted
+                        nundef += 1;
+                        continue;
+                    }
+                    // equal values (infinities of one sign included) differ by nothing
+                    let rr = if x == y { 0.0 } else { (x - y).abs() / bar };
+                    if rr.is_nan() {
+                        nan_bad += 1;
+                        continue;
+                    }
                     ratios.push(rr);
                     if rr > 1.0 && !branch {
                         over += 1;
@@ -232,7 +242,7 @@ fn main() {
             }
             let mx = ratios.iter().cloned().fold(0.0, f64::max);
             println!(
-                "XG2(b) {} fn {}: {} records, ratio to bar median {:.3e} 99.9% {:.3e} largest {:.3e}; over the bar {}; NaN in one mode only {}; at a branch (counted) {}; smallest s {:.4}{}",
+                "XG2(b) {} fn {}: {} records, ratio to bar median {:.3e} 99.9% {:.3e} largest {:.3e}; over the bar {}; NaN in one mode only {}; at a branch (counted) {}; outputs with no finite bar (s = 0, by class) {}; smallest s {:.4}{}",
                 s.name,
                 b.f,
                 n,
@@ -242,6 +252,7 @@ fn main() {
                 over,
                 nan_bad,
                 nbranch,
+                nundef,
                 s_min,
                 first.map(|x| format!(" (first: {})", x)).unwrap_or_default()
             );

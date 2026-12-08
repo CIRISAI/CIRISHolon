@@ -15,6 +15,18 @@
 #define NI 16
 #define NO 48
 #define RW 17
+#define RIN r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10], r[11], r[12], r[13], r[14], r[15], r[16], (uint32_t)lams_n
+#define S32(s) s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8], s[9], s[10], s[11], s[12], s[13], s[14], s[15], \
+  s[16], s[17], s[18], s[19], s[20], s[21], s[22], s[23], s[24], s[25], s[26], s[27], s[28], s[29], s[30], s[31]
+#define P32(s) &s[0], &s[1], &s[2], &s[3], &s[4], &s[5], &s[6], &s[7], &s[8], &s[9], &s[10], &s[11], &s[12], &s[13], &s[14], &s[15], \
+  &s[16], &s[17], &s[18], &s[19], &s[20], &s[21], &s[22], &s[23], &s[24], &s[25], &s[26], &s[27], &s[28], &s[29], &s[30], &s[31]
+#define PO(n) PO_##n
+#define PO_1 &o[0]
+#define PO_3 &o[0], &o[1], &o[2]
+#define PO_6 PO_3, &o[3], &o[4], &o[5]
+#define PO_12 PO_6, &o[6], &o[7], &o[8], &o[9], &o[10], &o[11]
+#define PO_16 PO_12, &o[12], &o[13], &o[14], &o[15]
+#define PO_30 PO_16, &o[16], &o[17], &o[18], &o[19], &o[20], &o[21], &o[22], &o[23], &o[24], &o[25], &o[26], &o[27], &o[28], &o[29]
 
 // The record loop: the kernel's $sxm_rec, without the memory: every output +0, the function's leaf, O47 from `refused`; a thread
 // flag (a guarded truncation or `unreachable` in a leaf) refuses the record as section 2 refuses it.
@@ -27,12 +39,49 @@ __global__ void __launch_bounds__(1024) sxm_launch(long long base, long long n, 
     for (int j = 0; j < NO; j++) o[j] = 0.0;
     uint32_t fl = 0u, ref = 1u;
     int fn = (int)r[0];
-    (void)lams;
     switch (fn) {
       case 1: sx_sxm_r1(fl, r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10], r[11], r[12], r[13], r[14], r[15], r[16],
                         (uint32_t)lams_n, &o[0], &o[1], &o[2], &o[3], &o[4], &ref); break;
       case 2: sx_sxm_r2(fl, r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10], r[11], r[12], r[13], r[14], r[15], r[16],
                         (uint32_t)lams_n, &o[0], &o[1], &o[2], &o[3], &o[4], &ref); break;
+      case 3: sx_sxm_r3(fl, RIN, PO(16), &ref); break;
+      case 4: sx_sxm_r4(fl, RIN, PO(30), &ref); break;
+      case 5: sx_sxm_r5(fl, RIN, PO(3), &ref); break;
+      case 6: sx_sxm_r6(fl, RIN, PO(3), &ref); break;
+      case 7: sx_sxm_r7(fl, RIN, PO(6), &ref); break;
+      case 9: sx_sxm_r9(fl, RIN, PO(12), &ref); break;
+      case 11: sx_sxm_r11(fl, RIN, PO(1), &ref); break;
+      case 12: sx_sxm_r12(fl, RIN, PO(1), &ref); break;
+      case 13: sx_sxm_r13(fl, RIN, PO(3), &ref); break;
+      case 8: {
+        // init, the beats over LAMS[off .. off + cnt), the end: as the kernel's record loop
+        uint32_t a = 0u, off = 0u, cnt = 0u, x = 0u; double k0, k1, k2, w0, w1, w2, d0 = 0.0, d1 = 0.0, d2 = 0.0;
+        sx_sxm_r8_init(fl, RIN, &ref, &k0, &k1, &k2, &a, &off, &cnt, &w0, &w1, &w2);
+        for (int t = 0; t < (int)cnt; t++) {
+          double l = lams[off + t];
+          sx_sx_adia_beat(fl, k0, k1, k2, a, l, w0, w1, w2, d0, d1, d2, &d0, &d1, &d2, &x);
+          ref |= x;
+        }
+        o[0] = d0; o[1] = d1; o[2] = d2;
+        break;
+      }
+      case 10: {
+        uint32_t a = 0u, off = 0u, cnt = 0u, x = 0u; double k0, k1, k2, le, h0, h1, h2, h3;
+        double s[32], nx[32];
+        sx_sxm_r10_init(fl, RIN, &ref, &k0, &k1, &k2, &a, &off, &cnt, &le, &h0, &h1, &h2, &h3);
+        for (int j = 0; j < 32; j++) s[j] = 0.0;
+        s[0] = 1.0; s[6] = 1.0; // U = M2_ID; dU = 0
+        for (int t = 0; t < (int)cnt; t++) {
+          double l = lams[off + t];
+          sx_sx_run_beat(fl, k0, k1, k2, a, l, S32(s), P32(nx), &x); // returns dU[0], dU[1], dU[2], U
+          for (int j = 0; j < 8; j++) s[j] = nx[24 + j];
+          for (int j = 0; j < 24; j++) s[8 + j] = nx[j];
+          ref |= x;
+        }
+        sx_sx_run_end(fl, k0, k1, k2, a, le, h0, h1, h2, h3, S32(s), &o[0], &o[1], &o[2], &o[3], &x);
+        ref |= x;
+        break;
+      }
       // the trig script on the device: the kernel's exports sx_acos (I0) and sx_atan2 (I0, I1), O0
       case 101: o[0] = sx_sx_acos(fl, r[1]); ref = 0u; break;
       case 102: o[0] = sx_sx_atan2(fl, r[1], r[2]); ref = 0u; break;

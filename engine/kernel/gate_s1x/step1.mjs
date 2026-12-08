@@ -3,6 +3,7 @@
 // The device's bits must equal the kernel's (WebAssembly, V8) at three launch shapes and twice over; the PTX build
 // gate (rule 1); plants XP22 (fused multiply-add on) and XP26 (round for nearest) must turn it red.
 // usage: node gate_s1x/step1.mjs <outdir>     (run through grace-sched; writes <outdir>/step1_record.json and .txt)
+import './gpu_guard.mjs';
 import { readFileSync, writeFileSync, mkdirSync, symlinkSync, readdirSync, existsSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname, resolve } from 'node:path';

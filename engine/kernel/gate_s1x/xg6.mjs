@@ -3,6 +3,7 @@
 // (blocks of 64, 256, 1024; grids of 1, 127, the largest), with the records split over 1, 2 and 5 launches, the same launch twice, and
 // the momenta formed on the device equal to the momenta handed in. The PTX build gate of rule 1 is part of it.
 // usage: node gate_s1x/xg6.mjs <outdir> [--plant XP22|XP26|XP25] [--fns 1,2,...]    exit 0 green, 1 red
+import './gpu_guard.mjs';
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname, resolve } from 'node:path';
@@ -29,7 +30,7 @@ const isNaNbits = (b) => (b & 0x7ff0000000000000n) === 0x7ff0000000000000n && (b
 const log = []; const say = (s) => { console.log(s); log.push(s); };
 
 // ---- build the device lane
-const roots = [...fns.map((f) => 'sxm_r' + f), 'sx_acos', 'sx_atan2'].join(',');
+const roots = [...fns.flatMap((f) => (f === 8 ? ['sxm_r8_init', 'sx_adia_beat'] : f === 10 ? ['sxm_r10_init', 'sx_run_beat', 'sx_run_end'] : ['sxm_r' + f])), 'sx_acos', 'sx_atan2'].join(',');
 const devDir = join(outDir, 'dev' + (plant ? '_' + plant : ''));
 const blog = execFileSync('bash', [join(gpudir, 'build.sh'), 'sxm', wasm, roots, devDir, ...(plant && plant !== 'XP25' ? ['--plant', plant] : [])]).toString();
 const kv = Object.fromEntries(blog.split('\n').flatMap((l) => (/^ptx_f64_arith=/.test(l) ? l.split(' ') : [l])).filter((l) => /^[a-z_0-9]+=/.test(l)).map((l) => [l.split('=')[0], l.slice(l.indexOf('=') + 1)]));

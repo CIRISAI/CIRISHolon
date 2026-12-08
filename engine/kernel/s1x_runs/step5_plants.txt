@@ -1,0 +1,10 @@
+control: GREEN (XG1 GREEN)
+PLANT XP9 (the frame formed mul(mul(mul(mul(a, b), c), b), a) (the shared $sx_frame that driven's frame_d calls)): CAUGHT -- XG1 mode fn 1: 1024 records, digest DIFFERS, 0/4 pinned records equal, ret 1024/1024, refused 0/0 (first: record 0 O0 kernel 3fefffaa0f4b69e1 referee 3fefffaa1bb35b3a) | XG1 mode fn 2: 1024 records, digest
+PLANT XP10 (omega_of formed as sx_acos(w)): CAUGHT -- XG1 mode fn 1: 1024 records, digest DIFFERS, 1/4 pinned records equal, ret 1024/1024, refused 0/0 (first: record 0 O4 kernel 3f82891ef2b9c72d referee 3f82891ef2ba0bcd) | XG1 mode fn 2: 1024 records, digest DIFFERS, 1/4 pinned records equal, ret 1024/1024, refused 0/0 (first: 
+PLANT XP11 (driven scaling only the half-angle sub-steps (DRIFT-1's fault 1)): CAUGHT -- XG1 mode fn 2: 1024 records, digest DIFFERS, 0/4 pinned records equal, ret 1024/1024, refused 0/0 (first: record 0 O0 kernel 3fefffd8cf8fa0e3 referee 3fefffd8a0955358) | XG1 mode fn 9: 1024 records, digest DIFFERS, 0/4 pinned records equal, 
+PLANT XP12 (run reading p_minus against band + (fault 21's twin)): CAUGHT -- XG1 mode fn 10: 1024 records, digest DIFFERS, 0/4 pinned records equal, ret 1024/1024, refused 0/0 (first: record 0 O3 kernel 3f77883a61a2b958 referee 3fefd0ef8b3cbad3) | XG1 edge fn 10: 36 records, digest DIFFERS, 6/36 pinned records equal, ret 36/36, 
+PLANT XP13 (jets with f3 = -(1 + u0 u0) / s^5): CAUGHT -- XG1 mode fn 4: 1024 records, digest DIFFERS, 0/4 pinned records equal, ret 1024/1024, refused 0/0 (first: record 0 O11 kernel c0137d01c731f5ea referee c0126b3ef8e686a2) | XG1 mode fn 7: 1024 records, digest DIFFERS, 0/4 pinned records equal, ret 1024/1024, refused 0/0 (fi
+PLANT XP14 (the record refused at |x| >= 64 let through to l1_sincos): CAUGHT -- XG1 refuse: 6/19 calls as pinned (first: {"op":"batch","f":1,"n":5,"want":3}) | XG1 RED: refuse
+PLANT XP20a (an import): CAUGHT -- Node.js v20.20.2
+PLANT XP20b (a memory.grow in a dead function): CAUGHT -- XG1 RED: regime
+plants: 0 missed

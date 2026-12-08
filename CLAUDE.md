@@ -96,6 +96,7 @@ Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength, a
 
 ## How a campaign runs
 
+0. **Read the spine first.** Before drafting a stake, read the Lean spine's step for its subject (`lean/CIRISHolon/StraightLine.lean` steps 1 to 12, `Forced.lean`, `Locks.lean`, `Drive.lean`) and put the theorem in the brief of any drafting agent. A stake does not test what the spine proves, it reads the object the spine names (the closed group of three colours, never the lone word), and a hypothesis on a spine theorem (`Phi k ≠ 0`) marks the case the run looks at. The `witness:` line names the step. The audit refuses a stake that skips this (M-SPINE-UNREAD; the word-cost stakes of 2026-12-07 are why).
 1. **Stake first.** Write the stake (carrier, views, gates, plants, kills, branches, the bar) and commit it alone, before any code. Thresholds sit on table cell edges; exactly one branch fires per line.
 2. **Review once.** One adversarial review of the stake by a fresh agent, fixes applied in one pass, then freeze. The reviewer's numerical checks stay off the staked parameter point.
 3. **Instrument.** On the kernel: every campaign names its kernel tier, hand-written WebAssembly, native on the GPU and bit for bit with the referee. Rust is the referee, not the instrument. No Python campaign scripts in the repository; Node `.mjs` and bash are fine for hosts and harnesses.

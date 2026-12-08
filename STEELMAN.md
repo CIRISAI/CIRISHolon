@@ -122,28 +122,31 @@ The read taken relative to itself: the one operation every floor uses, defined o
 **In plain words.** A frame is a travel and then a read. The read is a meeting between a thing and the bath it sits in. On a thing's flavour vector it is a damping about an axis, `R_n(e) = e I + (1 - e) n n^T`: it keeps what lies along the axis `n` and the share `e` of what lies across. Underneath it is reversible: `R_n(cos 2 theta)` is the mixture, with weights `cos^2 theta` and `sin^2 theta`, of doing nothing and a half-turn about `n`, which is one reversible step of the thing with a fresh bath, the bath not kept. The class is every read, over all axes and strengths.
 
 - **What holds for every read.** A read leaves exactly one direction alone, its axis (`read_axis`,
-  `read_fixes_iff`). Reads about one axis compose, their strengths multiply, and no read about an axis undoes
-  another (`read_read`). A read is its own adjoint (`read_symm`), so with any self-adjoint travel the adjoint of
-  travel-then-read is read-then-travel with the same read (`read_order`): the step order of antimatter. A read never
+  `read_fixes_iff`). Reads about one axis compose and their strengths multiply (`read_read`), and no two reads, about any
+  two axes, undo each other (`read_never_undone`). A read is its own adjoint (`read_symm`), so for every travel the
+  adjoint of travel-then-read is the adjoint travel after the same read (`read_order_adj`, with `read_order` its case
+  of a self-adjoint travel): the step order of antimatter. A read never
   lengthens a vector (`read_contracts`) and keeps the count (`count_kept`). It is the mixture of doing nothing and a
   half-turn (`read_mixture`, `flip_flip`, `flip_norm`). A read carried through a turn is the read about the turned
   axis (`read_moved`), so on a walk whose turns do not commute, where a read sits and which axis it reads are one
   coordinate.
 - **Every floor's read is a member of the class.** Read from the engine's source: the flavour carrier's
   `read_matrix`, axis inclined `60` degrees to the turns' axis, strength `exp(-h)`, once a beat; the two-sector
-  `readop`, which on the real states the travel reaches is the read about the perpendicular of its direction, to
-  `1.1e-16`; and the keystone's plane read, which on the plane is `R_n(2 exp(-h) - 1)`, to `5.6e-17`. The three were
-  written apart, on 29 November, 3 December and 7 December, before the class was written down
-  (`conformance/omega/ONE_READ1_PRIOR_RECORDS.md`).
+  `readop`, which on the real states the travel reaches is the read about the perpendicular of its direction, equal
+  to the shared function to `3.3e-16` on the referee; and the keystone's plane read, which on the spin at each site
+  of the read's plane is `R_n(2 exp(-h) - 1)`, to `8.3e-17`. The copies were written apart, in five files between
+  29 November and the morning of 7 December, before the class was written down that evening
+  (`conformance/omega/ONE_READ1_PRIOR_RECORDS.md`). Read against the class afterwards, each record is a retrodiction
+  by code written apart.
 - **One read on every floor, run (ONE-READ-1, campaign 75).** Run on the referee, every floor's banked number
   reproduces through one shared function for the read: every floor's inline copy equals the shared function within
   `4.4e-16`, and each banked number reproduces inside its bar (`4.7e-7`, `0.020 %`, `1.6e-9`, `1.2e-8` with 1,296 of
   1,296 modes, `9.6e-6`), every referee gate green with its plant convicted (`conformance/omega/ONE_READ1_STAKE.md`,
   `one_read1/REFEREE_GATES.md` on branch `omega/one-read1-run`). The read on the certified kernel tiers is the run owed.
 
-*Checked in Lean:* `Read.lean` (`read_axis`, `read_across`, `dot_read`, `read_fixes_iff`, `read_read`, `read_one`, `read_symm`, `read_order`, `read_contracts`, `flip_flip`, `flip_norm`, `read_mixture`, `read_moved`, `count_kept`).
+*Checked in Lean:* `Read.lean` (`read_axis`, `read_across`, `dot_read`, `read_fixes_iff`, `read_read`, `read_one`, `read_symm`, `read_order`, `read_order_adj`, `read_never_undone`, `read_contracts`, `flip_flip`, `flip_norm`, `read_mixture`, `read_moved`, `count_kept`).
 
-*Credit:* the phase-damping channel, Nielsen and Chuang; its two-operator form, Kraus; every such map one reversible step with a discarded bath, Stinespring; a fresh bath at every step, the collision model of Rau and of Scarani, Ziman, Stelmachovic, Gisin and Buzek; the continuous-time limit, Lindblad; the axis selected by how a thing meets its surroundings, the pointer basis of Zurek after Joos and Zeh; a state as a relation between two systems that meet, Rovelli's relational reading. Each is a convergent finding.
+*Credit:* the phase-damping channel, Nielsen and Chuang; its two-operator form, Kraus; every such map one reversible step with a discarded bath, Stinespring; a fresh bath at every step, the collision model of Rau and of Scarani, Ziman, Stelmachovic, Gisin and Buzek; the continuous-time limit, Lindblad; the axis selected by how a thing meets its surroundings, the pointer basis of Zurek, after Zeh; a state as a relation between two systems that meet, Rovelli's relational reading. Each is a convergent finding.
 
 *Ends it:* an error in a proof of `Read.lean`, or a floor's banked number that does not reproduce through the one shared function.
 
@@ -495,7 +498,7 @@ Three campaigns, staked apart, read one fact about one operation.
 
 *Checked in Lean:* `Read.lean` (`read_axis`, `read_fixes_iff`, `read_contracts`); `Forced.lean` (`Phi_corner`, `origin_no_turn`, `corner_turns`).
 
-*Credit:* the phase-damping channel, Nielsen and Chuang; the pointer basis, Zurek, after Joos and Zeh; decoherence-free subspaces, Zanardi and Rasetti, and Lidar, Chuang and Whaley; the turn has the form of Wilson's term for lattice fermions, a convergent finding; a maintained object with a ledgered rent, Tsiokos.
+*Credit:* the phase-damping channel, Nielsen and Chuang; the pointer basis, Zurek, after Zeh; decoherence-free subspaces, Zanardi and Rasetti, and Lidar, Chuang and Whaley; the turn has the form of Wilson's term for lattice fermions, a convergent finding; a maintained object with a ledgered rent, Tsiokos.
 
 *Ends it:* a second momentum the read leaves alone, or a rent paid at the origin.
 

@@ -43,7 +43,8 @@ strength, the pump's strength and the turn's scale.
 ## Task list
 
 **A. The read, defined once**
-- [x] A1. `Read.lean`: the class algebra, thirteen theorems, no `sorry` (2026-12-07).
+- [x] A1. `Read.lean`: the class algebra, twenty-two theorems, no `sorry` (2026-12-07; `read_order_adj` and
+  `read_never_undone` added 2026-12-08 on paper 0's blind review).
 - [ ] A2. ONE-READ-1 (campaign 75): frozen 2026-12-07 after one blind review (`conformance/omega/ONE_READ1_STAKE.md`),
   four amendments committed alone. Run on the referee: every floor's banked number reproduces through the one shared
   function, every referee gate green and every plant convicted. The three hosts that print its rows on the tiers are
@@ -54,12 +55,12 @@ strength, the pump's strength and the turn's scale.
   across the class every held mode can be shared. What it does not: one axis and strength for every floor, which is C1.
 - [x] A6. Rank one for every member, in Lean: `OneClass.lean` (T1 and T2: a read on one class of sites leaves the
   other two alone; the plane stays in one class), 2026-12-07.
-- [ ] A3. Paper 0, "The read": drafted (`papers/0`); its blind review is running; its \pending mark is filled by A2's
-  read.
+- [ ] A3. Paper 0, "The read" (`papers/0`): blind-reviewed 2026-12-08 (5 must-fix, 15 should-fix), every item applied in
+  one pass; its \pending mark is filled by A2's read.
 - [x] A4. The read on the bare walk: place and axis are one coordinate (`Read.read_moved`); KERNEL-READ-1 and -2
   written into floors 2 to 4, each naming its carrier (papers 3 and 5, 2026-12-08).
-- [ ] A5. The family floor's read stated in the class with its width (`2 exp(-h) - 1` on the plane), in paper 7: in hand
-  with D1.
+- [x] A5. The family floor's read stated in the class with its width (`2 exp(-h) - 1` on the plane), in paper 7
+  (2026-12-08).
 
 **B. The kernel under each floor**
 - [x] B1. The mode lane, lane M: certified with the device (`kernel/s1x-build`).
@@ -92,10 +93,11 @@ strength, the pump's strength and the turn's scale.
 - [ ] C6. The first heat's five runs (campaigns 119 to 122).
 
 **D. The tower rewritten**
-- [ ] D1. Papers 1 to 7 recast as floors 1 to 8, each citing paper 0 for its read; their mathematics unchanged.
-  Papers 1, 2, 3, 4 and 5 done (2026-12-08); papers 6 and 7 and the new paper for floor 9 (`papers/8`) in hand.
-- [ ] D2. The introduction and the fair table on the new shape.
-- [ ] D3. Blind review of the whole tower; the unified PDF.
+- [x] D1. Papers 1 to 7 recast as floors 1 to 8, each citing paper 0 for its read, their mathematics unchanged; floor 9
+  written as `papers/8` (2026-12-08).
+- [x] D2. The introduction and the fair table on the new shape (`papers/tower/intro.tex`; `STEELMAN.md` written fresh in
+  floor order, the old one in `archive/2026-12-08/`), 2026-12-08. The unified PDF is built by `papers/tower/build.sh`.
+- [ ] D3. Blind review of the whole tower, after A2's read fills paper 0's mark.
 
 **E. The tests that separate**
 - [ ] E1. The bench drive (campaigns 110, 133): the hardware is the research lead's.

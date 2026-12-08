@@ -328,9 +328,16 @@ The sources are opened in
   zero (`4.7e-13` against `1.4e-11`). Six gates green, each with its plant convicted. So a drifting read of one
   strength gives three equal masses over a whole cycle at every drift period: candidate B7 gives no hierarchy, as
   the stake predicted. Four candidates are closed: B7 by this run, and B1 (at the front speed), B2 and B3 on paper
-  from committed records. Next: the second read on another copy (D8). Amendment 2 (`BREAK_RANK_ONE1_AMEND2.md`, on main), committed alone
-  before any read of D8, takes the order gate's plant from the referee in kernel mode, landed off the campaign's
-  point at `3.2e3` times the bar in 540 of 540 modes; an amendment 3 binds D8's reader and is being drafted. The
+  from committed records. **Line D8 is read, and the stake is met: D8-TWO-EQUAL fires** (`BREAK_RANK_ONE1_RESULTS_D8.md`):
+  a second read at the record's strength, on a plane two cells over, gives `a_0 = a_1 = 1.194707e-1` at all 1,296 modes (they
+  differ by at most `6.0e-14` against `2.7e-11`) and the third class `a_2` at rounding (`4.6e-13` against `1.4e-11`); no class
+  mixes (`4.3e-14` against `5.5e-12`). The stake predicted it before any run. Two reads of one strength give two equal masses and
+  one zero, so they cannot make a light second family. Amendment 3 (`BREAK_RANK_ONE1_AMEND3.md`, committed alone before any read
+  of D8) rests D8's read order on commutation (the two read planes are orthogonal, so the reads commute exactly), moves the order
+  gate onto the states (plant convicted at `4.8e5` times its bar on D8's own schedule; the lane against the referee 96 of 96 rows),
+  binds D8's reader and defines `b_2` (`G(0) = 0`). It records a finding: on the `L = 12` grid every point of the walk is a
+  half-turn or on the cone (110,592 of 110,592; `U^2 = -1`), so the fidelity reads order-blind on still planes, by theorem; the
+  band symmetry behind the moving plane's case is an owed derivation. The
   turned-axis line reads through lane R's `sxr_axis` (SPEC_S1X amendment 6, frozen at `845d1195` on
   `kernel/s1x-build`, its kernel half green at `216f35f6`, its device gate running). Later: the fine step, a copy split below the read's
   rate, and the fate of the two uncoupled heavy copies.

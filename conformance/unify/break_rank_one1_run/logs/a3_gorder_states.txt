@@ -1,0 +1,20 @@
+grace-sched: 142437-164492 queued: holon:BR1 A3 step 2 gorder states on the lane (WASM, 4 threads), peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 142437-164492 running (cap 3.5 GB, KSM merge on): nice -n 19 bash run.sh gorder /home/emoore/CIRISHolon/.claude/tgt-s1x/release/examples/br1ref /home/emoore/CIRISHolon/.claude/br1_data
+digest 668aeb8aa13153a7683ee4dc68023d22d879c1e685eab25790fee52a6d4230fc  br1_host.mjs
+digest ce93adcee940dda89e36ceec2a69a739daed45d7f90212992dd7d6b068cea5be  mr1_run.mjs
+digest 6e83934a1fb0c82e52572140909dfb31a3201d021282488598ba3eb85d090481  kernel.wasm
+digest 8f99359308043cb346ef8448bf57bb37d7d7dc94afb0d4b356cdf53aecef3eed  gorder_state.mjs
+digest 07ccb8c3534ba1beb1d783c6ea0ebda63a29eceabd19de2c93c158463cd0009c  gorder_lane.mjs
+digest 246d9c43b3f7843cbcaf961dae781addb9d623dcb8f45dd1e1883759bfbb5494  d8read.mjs
+br1ref built from br1ref.rs sha256 8b2382d748a1b66466324f47705ef848e70b50707dd2a3c1244985635a0f608b; binary sha256 ac9f98b8c3712ced8195ed475be86a45daf2a5ccf0040f88799b5d5582c5eec6
+br1_host sched: 12 schedules of 512 beats written
+gorder_state pairs: D8's X equals the host's D8 line, token for token
+gorder_state pairs: L 12, 512 beats, D8 D8P SC SP
+br1ref emito: L 12, 1296 modes, 3888 requests
+gorder_lane: 3888 of 3888 O requests answered on /home/emoore/CIRISHolon/.claude/wt-br1/conformance/unify/break_rank_one1_run/tools/kernel.wasm
+br1ref answer kernel: 96 requests
+G-ORDER (states) bits: 96 of 96 referee rows (kernel mode) equal to the lane's, word for word
+G-ORDER (states) D8, L 12: 3888 requests, 1990656 beats; largest ||RHO_X - RHO_Y||_F 2.8622e-16 at 0|469|1 beat 511 (5.4636e-7 z_G, z_G = 2 n z_W = 5.2387e-10); over z_G at 0 beats in 0 modes; the first beat's in [2.0370e-23, 1.3222e-19], against the order term's bound a beat 4 |x.n| |x x n| tp^2 w = 3.5825e-6
+G-ORDER (states) D8: GREEN
+G-ORDER (states) bits rc 0, gate rc 0
+grace-sched: 142437-164492 done: rc 0, 143 s, need 0.18 GB (memory.peak 0.33, estimate 2)

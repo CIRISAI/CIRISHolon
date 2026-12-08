@@ -1,0 +1,56 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>holon-draw SURFACE referee, WebGPU</title>
+<canvas id="c" width="256" height="256"></canvas>
+<script type="module">
+// The clear surface and sky on the WebGPU backend: the same scenes as test-surface.html, drawn by draw-webgpu.js
+// into a texture of its own (one sample, so a pixel is the shader's own) and read back with a copy.
+import { createDrawerWebGPU } from './draw-webgpu.js';
+import { runReferee } from './surface-scene.js';
+const q = new URLSearchParams(location.search);
+const canvas = document.getElementById('c');
+try {
+  if (!navigator.gpu) throw new Error('no navigator.gpu');
+  const adapter = await navigator.gpu.requestAdapter();
+  if (!adapter) throw new Error('no WebGPU adapter');
+  const device = await adapter.requestDevice();
+  const errors = [];
+  device.addEventListener('uncapturederror', (e) => errors.push(e.error.message));
+  const ctx = canvas.getContext('webgpu');
+  const format = navigator.gpu.getPreferredCanvasFormat();
+  ctx.configure({ device, format, alphaMode: 'opaque', usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC });
+  const fx = await (await fetch('surface_ref.json')).json();
+  const drawer = await createDrawerWebGPU(device, { format, sampleCount: 1 });
+  const [w, h] = fx.viewport;
+  const bgra = format.startsWith('bgra');
+  const rowBytes = Math.ceil(w * 4 / 256) * 256;
+  const buf = device.createBuffer({ size: rowBytes * h, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ });
+  const tex = device.createTexture({ size: [w, h], format, usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC });
+  const backend = {
+    draw(batches, vp, opts) {
+      drawer.draw(batches, vp, { ...opts, target: tex, clear: [fx.clear[0], fx.clear[1], fx.clear[2], 1] });
+    },
+    async read() {
+      const enc = device.createCommandEncoder();
+      enc.copyTextureToBuffer({ texture: tex }, { buffer: buf, bytesPerRow: rowBytes }, [w, h]);
+      device.queue.submit([enc.finish()]);
+      await buf.mapAsync(GPUMapMode.READ);
+      const raw = new Uint8Array(buf.getMappedRange()), out = new Uint8Array(w * h * 4);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const s = y * rowBytes + x * 4, d = (y * w + x) * 4;
+          out[d] = raw[s + (bgra ? 2 : 0)]; out[d + 1] = raw[s + 1]; out[d + 2] = raw[s + (bgra ? 0 : 2)]; out[d + 3] = raw[s + 3];
+        }
+      }
+      buf.unmap();
+      return out;
+    },
+  };
+  const r = await runReferee(fx, backend, q.get('plant'));
+  r.backend = 'webgpu'; r.errors = errors; r.adapter = (adapter.info && (adapter.info.description || adapter.info.architecture)) || '';
+  document.body.dataset.surface = JSON.stringify(r);
+} catch (e) {
+  document.body.dataset.error = String(e && e.message || e);
+}
+document.body.dataset.ready = '1';
+</script>

@@ -93,6 +93,13 @@
 //     aligned slot as before), the terminator applied by fn globe() on fsBody's colour, and its
 //     varying (glb) exists in every world pipeline. It is refused with shadows all the same, so a
 //     host's draw() throws on both backends alike.
+//   - SURFACE (draw.js's SURFACE; written once as src/shade.rs). A batch's sky is in the SAME Draw slot as the
+//     globe's numbers, which a batch with a surface cannot have (draw() throws on both): gsun = zenith rgb and
+//     absorb b; gcen = horizon rgb and the sun's power (0: no sun); gk = ground rgb and f0; gd = the sun's unit
+//     direction and absorb r; glimb = the sun's rgb and absorb g; and mode.w = 1 says a surface is on (the
+//     globe is then off whatever gsun.w holds). The thickness rides in the varying glb.x. fn surfaceFx() is the
+//     port of the GLSL fragment code, applied to the colour fsBody and globe() gave, in `fs` only (a surface is
+//     refused with blend 'multiply'). It is refused with shadows, as the globe is, so both backends throw alike.
 //   - BATCH MATRIX (draw.js's). A batch's own `vp` and `pixelsPerUnit` are written into a FRAME
 //     slot of its own (struct Frame: the matrix, the eye derived from it, its pixels per unit;
 //     the light, viewport, origin and shadow numbers copied from the call's), one slot per run of
@@ -122,7 +129,7 @@
 //
 // Not handled, as in draw.js: a `vp` that mirrors the picture flips winding.
 
-import { KIND, INSTANCE_BYTES, PARAMS_NEUTRAL, GLYPH_GLSL, checkGlobe } from './draw.js';
+import { KIND, INSTANCE_BYTES, PARAMS_NEUTRAL, GLYPH_GLSL, checkGlobe, checkSurface } from './draw.js';
 export {
   KIND, INSTANCE_BYTES, PARAM, PARAMS_NEUTRAL, COLOUR, VARIANT_CASING, VARIANT_ROUND, VARIANT_ORIENT,
   VARIANT_PRISM_TOP, PRISM, PRISM_FLAT, PRISM_GABLE_X, PRISM_GABLE_Y, PRISM_HIPPED, PRISM_SHED, PRISM_PYRAMID, PRISM_COURTYARD,
@@ -391,7 +398,10 @@ fn ppuAt(w: f32) -> f32 {
   o.n = n;
   o.v = normalize(F.eye.xyz - p * F.eye.w);
   o.glb = vec2f(0.0);
-  if (D.gsun.w > 0.5) {
+  if (D.mode.w > 0.5) {
+    // SURFACE: the thickness the mark carries (a triangle's angle, a box's or prism's size.z, a sphere's or rod's diameter)
+    o.glb = vec2f(select(select(2.0 * a.i_size.x, a.i_size.z, kc > 4.5 && kc < 5.5), a.i_angle, tri), 0.0);
+  } else if (D.gsun.w > 0.5) {
     var gn = p - D.gcen.xyz;
     let gl = length(gn);
     if (gl > 1e-30) { gn = gn / gl; } else { gn = vec3f(0.0, 0.0, 1.0); }
@@ -614,7 +624,7 @@ ${shadow ? `  var shf = 1.0;
 // GLOBE (draw.js's), on what the mark's own drawing gave.
 fn globe(c0: vec4f, i: VOut) -> vec4f {
   var c = c0;
-  if (D.gsun.w > 0.5) {
+  if (D.gsun.w > 0.5 && D.mode.w < 0.5) {
     let day = smoothstep(D.gd.x, D.gd.y, i.glb.x);
     c = vec4f(c.rgb * mix(D.gk.x, D.gk.y, day * mix(1.0, max(i.glb.x, 0.0), D.gd.z)), c.a);
     var ga = mix(D.gk.z, D.gk.w, day);
@@ -623,8 +633,41 @@ fn globe(c0: vec4f, i: VOut) -> vec4f {
   }
   return c;
 }
+// SURFACE (draw.js's, at the top; src/shade.rs is the reference): the sky looking along d.
+fn hd_sky(d: vec3f) -> vec3f {
+  var c: vec3f;
+  if (d.z >= 0.0) {
+    let u = min(d.z, 1.0);
+    c = mix(D.gcen.xyz, D.gsun.xyz, u * (2.0 - u));
+  } else {
+    c = mix(D.gcen.xyz, D.gk.xyz, clamp(-2.0 * d.z, 0.0, 1.0));
+  }
+  if (D.gcen.w > 0.0) { c = c + D.glimb.xyz * pow(max(dot(d, D.gd.xyz), 0.0), D.gcen.w); }
+  return min(c, vec3f(1.0));
+}
+fn surfaceFx(c: vec4f, i: VOut, ff: bool) -> vec4f {
+  if (D.mode.w < 0.5 || i.mat > 2.5) { return c; }
+  var n = normalize(i.n);
+  if (!ff) { n = -n; }
+  let v = normalize(i.v);
+  let sd = dot(n, v);
+  let q = 1.0 - clamp(sd, 0.0, 1.0);
+  let q2 = q * q;
+  let m5 = q2 * q2 * q;
+  let sr = hd_sky(2.0 * sd * n - v);
+  if (i.mat > 1.5) {
+    let f = i.c.rgb + (vec3f(1.0) - i.c.rgb) * m5;
+    return vec4f(f * sr + (vec3f(1.0) - f) * c.rgb, c.a);
+  }
+  let st = exp(-vec3f(D.gd.w, D.glimb.w, D.gsun.w) * i.glb.x);
+  let tm = (st.x + st.y + st.z) / 3.0;
+  let fr = D.gk.w + (1.0 - D.gk.w) * m5;
+  let sa = fr + (1.0 - fr) * (1.0 - tm);
+  let col = min((fr * sr + (1.0 - fr) * (vec3f(1.0) - st) * c.rgb) / max(sa, 1e-4), vec3f(1.0));
+  return vec4f(col, c.a * sa);
+}
 @fragment fn fs(i: VOut, @builtin(front_facing) ff: bool) -> @location(0) vec4f {
-  return globe(fsBody(i, ff), i);
+  return surfaceFx(globe(fsBody(i, ff), i), i, ff);
 }
 // BLEND 'multiply': 2 x destination x mix(0.5, source rgb, source alpha); the pipeline does the 2 x destination
 @fragment fn fsm(i: VOut, @builtin(front_facing) ff: bool) -> @location(0) vec4f {
@@ -1679,7 +1722,7 @@ export async function createDrawerWebGPU(device, options) {
 
   // Write a Draw slot; returns its byte offset. `cmpParams` counts what draw.js would upload.
   let uNext = 0;
-  function drawSlot(params, o, mx, my, kc, sw, shade0, shade1, shade2, shade3, g) {
+  function drawSlot(params, o, mx, my, kc, sw, shade0, shade1, shade2, shade3, g, sf) {
     const base = uNext * alignF;
     uNext++;
     const src = params || PARAMS_NEUTRAL;
@@ -1693,8 +1736,16 @@ export async function createDrawerWebGPU(device, options) {
     ustage[base + 32] = o ? o[0] : 0; ustage[base + 33] = o ? o[1] : 0; ustage[base + 34] = o ? o[2] : 0; ustage[base + 35] = 0;
     ustage[base + 36] = mx; ustage[base + 37] = my; ustage[base + 38] = kc; ustage[base + 39] = sw;
     ustage[base + 40] = shade0; ustage[base + 41] = shade1; ustage[base + 42] = shade2; ustage[base + 43] = shade3;
-    // GLOBE (draw.js's setGlobe): gsun, gcen, gk, gd, glimb
-    if (g) {
+    // GLOBE (draw.js's setGlobe): gsun, gcen, gk, gd, glimb; or SURFACE (the header's layout) in the same floats
+    if (sf) {
+      const s = sf.sky, sun = s.sun, l = sun ? Math.hypot(sun.dir[0], sun.dir[1], sun.dir[2]) : 1;
+      ustage[base + 39] = 1;
+      ustage[base + 44] = s.zenith[0]; ustage[base + 45] = s.zenith[1]; ustage[base + 46] = s.zenith[2]; ustage[base + 47] = sf.absorb[2];
+      ustage[base + 48] = s.horizon[0]; ustage[base + 49] = s.horizon[1]; ustage[base + 50] = s.horizon[2]; ustage[base + 51] = sun ? sun.power : 0;
+      ustage[base + 52] = s.ground[0]; ustage[base + 53] = s.ground[1]; ustage[base + 54] = s.ground[2]; ustage[base + 55] = sf.f0;
+      ustage[base + 56] = sun ? sun.dir[0] / l : 0; ustage[base + 57] = sun ? sun.dir[1] / l : 0; ustage[base + 58] = sun ? sun.dir[2] / l : 0; ustage[base + 59] = sf.absorb[0];
+      ustage[base + 60] = sun ? sun.rgb[0] : 0; ustage[base + 61] = sun ? sun.rgb[1] : 0; ustage[base + 62] = sun ? sun.rgb[2] : 0; ustage[base + 63] = sf.absorb[1];
+    } else if (g) {
       const sn = g.sun, sl = Math.hypot(sn[0], sn[1], sn[2]), c = g.centre, d = g.day, r = g.rgb, a = g.alpha, l = g.limb;
       ustage[base + 44] = sn[0] / sl; ustage[base + 45] = sn[1] / sl; ustage[base + 46] = sn[2] / sl; ustage[base + 47] = 1;
       ustage[base + 48] = c ? c[0] : 0; ustage[base + 49] = c ? c[1] : 0; ustage[base + 50] = c ? c[2] : 0; ustage[base + 51] = 0;
@@ -1726,6 +1777,7 @@ export async function createDrawerWebGPU(device, options) {
     if (bl !== undefined && bl !== 'alpha' && bl !== 'add' && bl !== 'multiply') {
       throw new Error('holon-draw: batch ' + i + ' has blend ' + JSON.stringify(bl) + ': a batch\'s blend is \'alpha\' (the default), \'add\' or \'multiply\'');
     }
+    checkSurface(b, i, wantShadow);
     if (b.screen === true) return;
     checkGlobe(b.globe, i, wantShadow);
     const m = b.vp;
@@ -2021,7 +2073,7 @@ export async function createDrawerWebGPU(device, options) {
           if (resEntry) pass.setVertexBuffer(1, resEntry.buf, sl.off);
           else if (wAt[i] === -2) pass.setVertexBuffer(1, handles[b.handle].buf, (b.first | 0) * INSTANCE_BYTES);
           else pass.setVertexBuffer(1, instBuf[s.kind], sl ? wAt[i] + sl.off : wAt[i]);
-          dynOff[1] = drawSlot(b.params, b.offset, s.mx, s.my, s.kc, 0, s.lit || flatLit ? 1 : 0, ambient, spec, rim, shadowsOn ? null : b.globe);
+          dynOff[1] = drawSlot(b.params, b.offset, s.mx, s.my, s.kc, 0, s.lit || flatLit ? 1 : 0, ambient, spec, rim, shadowsOn ? null : b.globe, shadowsOn ? null : b.surface);
           pass.setBindGroup(0, uniBG, dynOff);
           pass.drawIndexed(s.mesh.n, cnt);
           st.drawCalls++; st.instances += cnt;

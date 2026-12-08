@@ -46,6 +46,7 @@ pub mod abi;
 pub mod alloc;
 pub mod digest;
 pub mod ladder;
+pub mod shade;
 pub mod twin;
 pub mod ui;
 

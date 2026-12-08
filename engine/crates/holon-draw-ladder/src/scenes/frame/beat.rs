@@ -13,9 +13,9 @@ use crate::{Label, Overlay, Scene};
 use holon_draw::ladder::Status;
 use holon_draw::{Instance, Kind, Tile, PARAM_FLOOR};
 
-/// Zoom span of the 3-phase braid rung: sits cleanly between the counted gap (`GAP_TOP = -19.5`)
+/// Zoom span of the 3-phase braid rung: sits between the read's rung (`-19.5 .. -18.8`, scene 3)
 /// and the quark sea (`-18.0`), right where matter coalesces from the vacuum.
-pub const BEAT_LO: f64 = super::GAP_TOP; // -19.5
+pub const BEAT_LO: f64 = super::read::READ_HI; // -18.8
 pub const BEAT_HI: f64 = -18.0;
 /// `log10` of the scene's unit in metres (`1e-16 m`).
 pub const BEAT_UNIT: i32 = -16;

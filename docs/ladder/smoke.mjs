@@ -143,7 +143,12 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
     }
     const distinct = new Set(lines).size;
     check(`scene ${n}: the live line is never empty and never long`, lines.every((x) => x.trim().length > 0 && x.length <= 96), lines.find((x) => !x.trim() || x.length > 96));
-    if ([1, 2, 11, 12].includes(n)) check(`scene ${n}: the live line changes across the hold (${distinct} lines in ${hold} s)`, distinct >= Math.floor(hold), `${distinct}`);
+    if ([1, 2, 3, 11, 12].includes(n)) check(`scene ${n}: the live line changes across the hold (${distinct} lines in ${hold} s)`, distinct >= Math.floor(hold), `${distinct}`);
+    if (n === 3) {
+      check("scene 3: the line runs through held, let go and held again, beat by beat", lines.some((x) => /^Beat \d+ · held · \d+% held · [0-9.]+% paid this beat$/.test(x)) && lines.some((x) => /^Beat \d+ · let go \d+ beats? ago · \d+% is left, nothing is paid$/.test(x)) && lines.some((x) => /^Beat \d+ · held again · /.test(x)), JSON.stringify(lines.filter((x, k) => k % 12 === 0)));
+      check("scene 3: the picture names its line, the ball and the pattern that never turns", ["the line the read looks along", "kept", "never turns"].every((x) => pictureLabels().includes(x)), JSON.stringify(pictureLabels()));
+      check("scene 3: its control is the card's button", str(w.hl_control_label()) === "Hold it or let it go");
+    }
     if (n === 1) check("scene 1: the line counts frames, and the light is as many cells out", lines.every((x) => { const m = x.match(/^Frame (\d+) · the light is (\d+) cells? out$/); return m && m[1] === m[2]; }), lines[3]);
     if (n === 2) {
       check("scene 2: the view zooms out all the way through the hold", zs.every((x, k) => k === 0 || x > zs[k - 1]) && zs[zs.length - 1] - zs[0] > 14, `${zs[0]} to ${zs[zs.length - 1]}`);
@@ -173,7 +178,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
 }
 
 // ---- 3 and 4. the engine's own caption (a host's): every scene told, its sentences, its counts
-check("the story tells scenes 1, 2, 6, 9, 10, 11 and 12", JSON.stringify(told) === "[1,2,6,9,10,11,12]", JSON.stringify(told));
+check("the story tells scenes 1, 2, 3, 6, 9, 10, 11 and 12", JSON.stringify(told) === "[1,2,3,6,9,10,11,12]", JSON.stringify(told));
 for (let i = 0; i < told.length; i++) {
   const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
   view(z, yaw, pitch);

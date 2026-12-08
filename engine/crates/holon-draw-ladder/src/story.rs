@@ -193,7 +193,7 @@ pub static SCENES: [StoryScene; 12] = [
     StoryScene {
         n: 3,
         name: "what a read does",
-        built: false,
+        built: true,
         sentences: &[
             "In the first half, things travel.",
             "In the second half, things are read.",
@@ -217,7 +217,7 @@ pub static SCENES: [StoryScene; 12] = [
             "COMPUTED AS YOU WATCH. The engine's own held state (holon_closure::held_reads, the instrument of conformance/omega/RENT_CUT1_RESULTS.md): each beat every pattern turns, is read about one axis, and is pumped back toward it. Held, the state settles at 0.113704892949 and costs 7.873 % of itself a beat. With the pump cut it falls to half in 41 beats. The pattern that does not turn sits on the axis, no read moves it, and it costs nothing (conformance/unify/WORD_COST_RESULTS.md).",
             "WHOSE RESULTS THESE ARE. A damping that keeps one axis and shrinks the plane across it is the phase-damping channel; its two-operator form is Kraus's; that it is one reversible step with a partner that is then let go is Stinespring's theorem; a fresh partner at every step is the collision model of Rau and of Scarani, Ziman, Stelmachovic, Gisin and Buzek; that the axis kept is chosen by how a thing meets its surroundings is Zurek's pointer basis, after Joos and Zeh; that a state is a relation between two things that meet, with no observer outside, is Rovelli's. The paper is papers/0/the_read.tex.",
         ],
-        home: (-19.0, 0.72, 0.36),
+        home: (-19.05, 0.72, 0.36),
     },
     StoryScene {
         n: 4,

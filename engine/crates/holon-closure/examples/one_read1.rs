@@ -7,6 +7,9 @@
 //!     one_read1 g8      G8 covariance: floor 1's read-outs at (chi, phi = 1 rad) against (chi, 0); only the relative differences print
 //!     one_read1 g9      G9 the node law: the walk's slowest |f|^2 rate against the exact 3x3 eigenvalue; N4's ratios
 //!     one_read1 plants  the landing values of P2, P3, P5, P6, P9 (P4 is lane R's)
+//!     one_read1 upkeep <chi_deg> <h> [delta a] [--staked]                section 8's upkeep and G7's origin at one point (RUN_PLAN.md)
+//!     one_read1 share <chi_deg|diag> <s> [--selfcheck] [--staked]         R2, G6 (e) and G7's chi = 0 row at one point
+//!     one_read1 lane4 <diag|e3|110|122> <h> <eta> <eps> <d> [n] [--staked]  floor 4's class sweep and campaign 131 at one point
 //!
 //! Every read below goes through `holon_closure::one_read`. Plain text records, one fact per line, a final GATE line per family.
 use holon_closure::held_charge::*;
@@ -658,16 +661,25 @@ fn read_with(form: Form, f: &mut [f64; 3], n: &[f64; 3], h: f64) {
 /// RENT-CUT-1 on HALF16, one read at place 0, `delta = h = 0.02`, `a = 0.01`, in `Held::beat`'s order (`Held::with_groups`'s segments:
 /// a turn by `delta x 0` before the read, by `delta x cum(15)` after it). Returns `(rho_ss, rent/rho_ss, half, tenth, hundredth)`.
 fn rentcut(form: Form) -> (f64, f64, usize, usize, usize) {
+    upkeep_at(form, &half16_ks(), chi_axis(), DELTA, HREAD, 0.01)
+}
+
+fn half16_ks() -> Vec<[f64; 3]> {
     let lat = Lattice::HalfOffset16;
-    let nm = lat.n_modes();
-    let n = chi_axis();
-    let a = 0.01;
-    let trig: Vec<[(f64, f64); 2]> = (0..nm)
-        .map(|idx| {
-            let g = gvec(lat.k_of(mode_m(idx, lat.l())));
+    (0..lat.n_modes()).map(|idx| lat.k_of(mode_m(idx, lat.l()))).collect()
+}
+
+/// The upkeep at one point: one read at place 0 per beat on the modes `ks`, axis `n`, turn `delta`, width `h`, pump `a`; `rentcut`'s
+/// operations in its order (RUN_PLAN.md: section 8's upkeep, G7's origin with `ks = [0, 0, 0]`).
+fn upkeep_at(form: Form, ks: &[[f64; 3]], n: [f64; 3], delta: f64, h: f64, a: f64) -> (f64, f64, usize, usize, usize) {
+    let nm = ks.len();
+    let trig: Vec<[(f64, f64); 2]> = ks
+        .iter()
+        .map(|k| {
+            let g = gvec(*k);
             let c0 = cum(&g, 0.0);
             let segs = [c0 - 0.0, cum(&g, 15.0) - c0];
-            segs.map(|s| { let th = DELTA * s; (th.cos(), th.sin()) })
+            segs.map(|s| { let th = delta * s; (th.cos(), th.sin()) })
         })
         .collect();
     let mut f = vec![n; nm];
@@ -681,7 +693,7 @@ fn rentcut(form: Form) -> (f64, f64, usize, usize, usize) {
                 v[0] = c * x - s * y;
                 v[1] = s * x + c * y;
                 if si < 1 {
-                    read_with(form, &mut v, &n, HREAD);
+                    read_with(form, &mut v, &n, h);
                 }
             }
             let bef = v[0] * n[0] + v[1] * n[1] + v[2] * n[2];
@@ -1354,6 +1366,237 @@ fn g4amend2() {
     println!("  plant A2-P3 (an untouched class + 2 x 3.543e-13, on the instrument's rates): (Gamma, 0, 0) on {} of {}", n_plant3, modes.len());
 }
 
+// =====================================================================================================================
+// RUN_PLAN harnesses (conformance/omega/one_read1/RUN_PLAN.md): the referee's side of floors 1, 4 and 5's sweep rows, one grid point
+// per call. A point on the stake's staked grid (section 7), a section 8 point or a gate edge is refused without `--staked`: no staked
+// row is read before its tier is certified.
+// =====================================================================================================================
+fn staked_ok() -> bool {
+    std::env::args().any(|a| a == "--staked")
+}
+fn in_set(x: f64, set: &[f64]) -> bool {
+    set.iter().any(|v| x == *v)
+}
+fn refuse_on_grid(name: &str, on: bool) {
+    if on && !staked_ok() {
+        eprintln!("{}: the point is on the stake's grid, a section 8 point or a gate edge; refused without --staked (RUN_PLAN.md)", name);
+        std::process::exit(3);
+    }
+}
+fn arg_f(i: usize) -> f64 {
+    std::env::args().nth(i).unwrap_or_else(|| panic!("argument {} missing", i)).parse().expect("a number")
+}
+const GRID_H1: [f64; 5] = [0.005, 0.01, 0.02, 0.04, 0.08];
+const GRID_S: [f64; 3] = [0.5, 1.0, 2.0];
+
+/// Section 8's upkeep (HALF16 place 0) and G7's origin row at one `(chi, h, delta, a)`, both forms.
+fn upkeep_point(chi_deg: f64, h: f64, delta: f64, a: f64) {
+    let n = axis(chi_deg.to_radians(), 0.0);
+    println!("=== upkeep at chi = {} deg, h = {}, delta = {}, a = {} (HALF16, one read at place 0)", chi_deg, h, delta, a);
+    let ks = half16_ks();
+    for (form, name) in [(Form::Carrier, "carrier (apply_flavour)"), (Form::Operator, "operator (bloch)")] {
+        let (rho, rr, half, tenth, hund) = upkeep_at(form, &ks, n, delta, h, a);
+        let (orho, orr, _, _, _) = upkeep_at(form, &[[0.0, 0.0, 0.0]], n, delta, h, a);
+        let orent = orr * orho;
+        println!("  {}: rho_ss {:.16}; rent/rho_ss {:.14}; half, tenth, hundredth {}, {}, {}; the origin: rent {:.3e} (G7 bar 1e-15), |rho_ss - 1| {:.3e} (bar 1e-14)",
+            name, rho, rr, half, tenth, hund, orent.abs(), (orho - 1.0).abs());
+    }
+}
+
+/// HELD-CHARGE-1's shares with the width scaled by `s` (`p_modes_scaled`), on `share_modes`'s ladders and in its order.
+struct ShS {
+    d15: Vec<f64>,
+    d15_1: Vec<f64>,
+    f: Vec<Vec<f64>>,
+    rem: Vec<Vec<f64>>,
+}
+fn share_scaled(ks: &[[f64; 3]], places: &[f64], n: [f64; 3], s: f64) -> ShS {
+    let lad = Ladder::staked();
+    let mut ts: Vec<usize> = lad.t1.iter().chain(lad.t2.iter()).cloned().collect();
+    ts.sort();
+    ts.dedup();
+    let mut all = vec![0.0];
+    all.extend_from_slice(places);
+    all.push(15.0);
+    let tabs: Vec<Vec<Vec<f64>>> = ts
+        .iter()
+        .map(|&t| {
+            let p = p_modes_scaled(ks, &all, t, NO_DRIVE, n, s, TH);
+            p.iter().map(|row| (1..all.len()).map(|i| t as f64 * (row[i] - row[0])).collect()).collect()
+        })
+        .collect();
+    let at = |t: usize| ts.iter().position(|x| *x == t).unwrap();
+    let np = places.len();
+    let comb = |tl: &[usize], m: usize, pi: usize| -> f64 {
+        let v: Vec<f64> = tl.iter().map(|&t| tabs[at(t)][m][pi]).collect();
+        richardson(&v)
+    };
+    let nm = ks.len();
+    let mut o = ShS { d15: vec![0.0; nm], d15_1: vec![0.0; nm], f: vec![vec![0.0; np]; nm], rem: vec![vec![0.0; np]; nm] };
+    for m in 0..nm {
+        o.d15[m] = comb(&lad.t2, m, np);
+        o.d15_1[m] = comb(&lad.t1, m, np);
+        for pi in 0..np {
+            o.f[m][pi] = comb(&lad.t2, m, pi) / o.d15[m];
+            o.rem[m][pi] = (o.f[m][pi] - comb(&lad.t1, m, pi) / o.d15_1[m]).abs();
+        }
+    }
+    o
+}
+
+/// R2, G6 (e) and G7's `chi = 0` row at one `(axis, s)` on the 108 held modes, places 1 to 14. `selfcheck` also compares
+/// `share_scaled` at `s = 1` with `share_modes` bit for bit.
+fn share_point(n: [f64; 3], label: &str, s: f64, selfcheck: bool) {
+    const BAR_WORDS: f64 = 2e-6; // HELD-CHARGE-1's G-THM: bar = max(2e-6, 10 rem)
+    let list = held_list(32, Plant::None, TH);
+    let ks: Vec<[f64; 3]> = list.iter().map(|h| h.k).collect();
+    let pl: Vec<f64> = (1..=14).map(|p| p as f64).collect();
+    let sh = share_scaled(&ks, &pl, n, s);
+    println!("=== share at {}, s = {}: {} held modes, places 1 to 14, ladders 512..2048 and 1024..4096", label, s, ks.len());
+    if selfcheck {
+        assert!(s == 1.0, "the self-check is at s = 1");
+        let r = share_modes(&ks, &pl, &Ladder::staked(), NO_DRIVE, n, TH, Plant::None);
+        let mut diff = 0usize;
+        for m in 0..ks.len() {
+            diff += (r.d15[m].to_bits() != sh.d15[m].to_bits()) as usize + (r.d15_1[m].to_bits() != sh.d15_1[m].to_bits()) as usize;
+            for pi in 0..pl.len() {
+                diff += (r.f[m][pi].to_bits() != sh.f[m][pi].to_bits()) as usize + (r.rem[m][pi].to_bits() != sh.rem[m][pi].to_bits()) as usize;
+            }
+        }
+        println!("  self-check: share_scaled at s = 1 against share_modes: {} of {} values differ in any bit", diff, ks.len() * (2 + 2 * pl.len()));
+    }
+    let mean_abs = sh.d15.iter().map(|x| x.abs()).sum::<f64>() / ks.len() as f64;
+    let (mut n_share, mut n_edge, mut n_ii, mut n_i, mut worst) = (0usize, 0usize, 0usize, 0usize, 0.0f64);
+    let mut shareable = vec![false; ks.len()];
+    for (m, k) in ks.iter().enumerate() {
+        if (sh.d15[m] - sh.d15_1[m]).abs() < sh.d15[m].abs() / 100.0 {
+            shareable[m] = true;
+            n_share += 1;
+            let g = gvec(*k);
+            let phi: f64 = g.iter().sum();
+            let mut bad = false;
+            for (pi, p) in pl.iter().enumerate() {
+                let r = (sh.f[m][pi] - cum(&g, *p) / phi).abs() / BAR_WORDS.max(10.0 * sh.rem[m][pi]);
+                worst = worst.max(r);
+                bad |= r > 1.0;
+            }
+            n_i += bad as usize;
+        } else if sh.d15[m].abs() < mean_abs / 100.0 {
+            n_edge += 1;
+        } else {
+            n_ii += 1;
+        }
+    }
+    let orbs = orbits(&list, sigma_cyc);
+    let (mut no, mut w5, mut w10) = (0usize, 0.0f64, 0.0f64);
+    for o in &orbs {
+        if o.open || !o.members.iter().all(|&m| shareable[m]) {
+            continue;
+        }
+        no += 1;
+        let fo = |pi: usize| o.members.iter().map(|&m| sh.f[m][pi]).sum::<f64>() / o.members.len() as f64;
+        w5 = w5.max((fo(4) - 1.0 / 3.0).abs());
+        w10 = w10.max((fo(9) - 2.0 / 3.0).abs());
+    }
+    let dmax = sh.d15.iter().fold(0.0f64, |a, x| a.max(x.abs()));
+    println!("  shareable {}; not shareable at the edge (|D_k(15)| below 1 % of the mean |D| {:.4e}) {}; R2 (ii) {}; R2 (i), shareable failing F_k = cum/Phi at max(2e-6, 10 rem): {} (worst ratio {:.3e})",
+        n_share, mean_abs, n_edge, n_ii, n_i, worst);
+    println!("  closed orbits all shareable {} of {}; per orbit |F_O(5) - 1/3| at most {:.3e}, |F_O(10) - 2/3| at most {:.3e}; largest |D_k(15)| {:.3e} (G7 at chi = 0: bar 1e-12)",
+        no, orbs.len(), w5, w10, dmax);
+}
+
+/// Floor 4 at one point through the instrument order (`Block::read`, Channel::A), section 7's class sweep and section 8's campaign 131:
+/// spin axis `n0`, width `h`, a width ramp `h_t = h (1 + eta t/512)`, the axis turned off `n0` by `eps t` per beat about
+/// `(1, -1, 0)/sqrt 2`, the plane's speed `d`. The rates are the record's (`rate_fit` 64..512 at `h` and `h/2`, first order by
+/// Richardson). `nmodes` takes the first modes off the cone in index order (0 = all).
+fn lane4_point(n0: [f64; 3], label: &str, h: f64, eta: f64, eps: f64, d: f64, nmodes: usize) {
+    use moving_read::{Block, Carrier, Plane, C};
+    let l = 12usize;
+    let zero = 3.543173e-13;
+    let subs = Carrier::Vc { start: 0 }.subs();
+    let plane = Plane { c: 0.0, d };
+    let mut modes: Vec<[f64; 3]> = (0..l * l * l)
+        .map(|i| mode_k(i, l))
+        .filter(|k| {
+            let q = beat_from_n(&subs, *k, 0.0);
+            dot3([q[1], q[2], q[3]], [q[1], q[2], q[3]]).sqrt() > CONE_BAR
+        })
+        .collect();
+    if nmodes > 0 {
+        modes.truncate(nmodes);
+    }
+    let m3 = 2 * l / 3;
+    let w = [std::f64::consts::FRAC_1_SQRT_2, -std::f64::consts::FRAC_1_SQRT_2, 0.0];
+    let turned = |t: usize| -> [f64; 3] {
+        let th = eps * t as f64;
+        let (sn, c) = th.sin_cos();
+        let wxn = [w[1] * n0[2] - w[2] * n0[1], w[2] * n0[0] - w[0] * n0[2], w[0] * n0[1] - w[1] * n0[0]];
+        let wd = dot3(w, n0);
+        [0, 1, 2].map(|i| n0[i] * c + wxn[i] * sn + w[i] * wd * (1.0 - c))
+    };
+    println!("=== floor 4 at axis {}, h = {:e}, eta = {}, eps = {}, d = {}: {} modes off the cone, L = 12, place 0, Channel::A (instrument order)", label, h, eta, eps, d, modes.len());
+    let res = par_map(&modes, TH, |k| {
+        let mut blk = Block::new(l, *k, subs.clone(), 0, n0);
+        let u = blk.band_plus().unwrap();
+        let mut out = [0.0f64; 3];
+        for lc in 0..3 {
+            let mut psi = vec![C::ZERO; blk.dim()];
+            for r in 0..3 {
+                let ph = C::cis(-2.0 * PI / 3.0 * (lc * r) as f64);
+                let qi = (r * m3) % blk.qs.len();
+                psi[2 * qi] += ph * u[0];
+                psi[2 * qi + 1] += ph * u[1];
+            }
+            let nn = moving_read::vnorm(&psi);
+            for x in psi.iter_mut() {
+                *x = x.scale(1.0 / nn);
+            }
+            let mut series = |hh: f64| -> Vec<f64> {
+                let mut rho = blk.pure_vec(&psi);
+                let mut f = Vec::with_capacity(512);
+                for b in 0..512 {
+                    let nb = if eps == 0.0 { n0 } else { turned(b) };
+                    blk.n_axis = nb;
+                    blk.sn = moving_read::pauli_dot(nb);
+                    let sigma = plane.sigma(&blk.subs, blk.place, b, blk.l);
+                    let hb = if eta == 0.0 { hh } else { hh * (1.0 + eta * b as f64 / 512.0) };
+                    blk.read(&mut rho, moving_read::Channel::A, sigma, hb);
+                    blk.walk(&mut rho);
+                    f.push(blk.fidelity_vec(&rho, &psi));
+                }
+                f
+            };
+            let g_h = moving_read::rate_fit(&series(h), 64, 512);
+            let g_h2 = moving_read::rate_fit(&series(h / 2.0), 64, 512);
+            out[lc] = (4.0 * g_h2 - g_h) / h;
+        }
+        out
+    });
+    let mut lo = [f64::INFINITY; 3];
+    let mut hi = [0.0f64; 3];
+    for r in &res {
+        for c in 0..3 {
+            lo[c] = lo[c].min(r[c].abs());
+            hi[c] = hi[c].max(r[c].abs());
+        }
+    }
+    let ncls: Vec<usize> = (0..3).map(|c| res.iter().filter(|r| (0..3).filter(|x| *x != c).all(|x| r[x].abs() <= zero) && r[c].abs() > zero).count()).collect();
+    for c in 0..3 {
+        println!("  class {}: |Gamma| in [{:.9e}, {:.9e}]; modes with this class alone above the zero bar 3.543e-13: {}", c, lo[c], hi[c], ncls[c]);
+    }
+}
+
+fn axis_named(s: &str) -> ([f64; 3], &'static str) {
+    let r3 = 3f64.sqrt();
+    match s {
+        "diag" => ([1.0 / r3, 1.0 / r3, 1.0 / r3], "(1,1,1)/sqrt3"),
+        "e3" => ([0.0, 0.0, 1.0], "e_3"),
+        "110" => ([std::f64::consts::FRAC_1_SQRT_2, std::f64::consts::FRAC_1_SQRT_2, 0.0], "(1,1,0)/sqrt2"),
+        "122" => ([1.0 / 3.0, 2.0 / 3.0, 2.0 / 3.0], "(1,2,2)/3"),
+        _ => panic!("axis: diag, e3, 110 or 122"),
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let what = args.get(1).map(|s| s.as_str()).unwrap_or("all");
@@ -1379,6 +1622,38 @@ fn main() {
     }
     if what == "records" {
         records();
+    }
+    if what == "upkeep" {
+        let (chi, h) = (arg_f(2), arg_f(3));
+        let (delta, a) = if std::env::args().len() > 5 && !std::env::args().nth(4).unwrap().starts_with("--") { (arg_f(4), arg_f(5)) } else { (0.02, 0.01) };
+        let grid = in_set(chi, &GRID_CHI_DEG) && in_set(h, &GRID_H1) && delta == 0.02 && a == 0.01;
+        let beside = chi == 60.0 && h == 0.02 && ((delta == 0.02 && (a == 0.005 || a == 0.02)) || (a == 0.01 && (delta == 0.01 || delta == 0.04)));
+        refuse_on_grid("upkeep", grid || beside);
+        upkeep_point(chi, h, delta, a);
+    }
+    if what == "share" {
+        let which = std::env::args().nth(2).expect("chi in degrees, or diag");
+        let s = arg_f(3);
+        let (n, label, on) = if which == "diag" {
+            (moving_read::diag(), "the diagonal".to_string(), s == 1.0)
+        } else {
+            let chi: f64 = which.parse().expect("chi");
+            (axis(chi.to_radians(), 0.0), format!("chi = {} deg", chi), (in_set(chi, &GRID_CHI_DEG) && in_set(s, &GRID_S)) || chi == 0.0)
+        };
+        refuse_on_grid("share", on);
+        share_point(n, &label, s, std::env::args().any(|a| a == "--selfcheck"));
+    }
+    if what == "lane4" {
+        let (n0, label) = axis_named(&std::env::args().nth(2).expect("axis"));
+        let (h, eta, eps, d) = (arg_f(3), arg_f(4), arg_f(5), arg_f(6));
+        let nmodes = std::env::args().nth(7).filter(|a| !a.starts_with("--")).map(|x| x.parse().expect("nmodes")).unwrap_or(0);
+        let hs = [1.0 / 512.0, 2.0 / 512.0, 4.0 / 512.0, 16.0 / 512.0];
+        let is_diag = label.starts_with("(1,1,1)");
+        let class = eta == 0.0 && eps == 0.0 && d == 3.0 && in_set(h, &hs);
+        let c131 = is_diag && h == 2.0 / 512.0
+            && ((eps == 0.0 && d == 3.0 && (eta == 0.1 || eta == 0.5)) || (eta == 0.0 && d == 3.0 && (eps == 1e-3 || eps == 1e-2)) || (eta == 0.0 && eps == 0.0 && (d == 0.0 || d == 2.0)));
+        refuse_on_grid("lane4", class || c131);
+        lane4_point(n0, label, h, eta, eps, d, nmodes);
     }
     if what == "g9diag" {
         g9diag();

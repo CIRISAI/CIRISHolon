@@ -5,12 +5,15 @@
 //!                              walk.rs's rop (an extra copy, reported) against the shared path
 //!     one_read1_baryo exact    the stake's EXACT rows on this carrier (G2's offset-1 equality, G3's A4, G7's p edges)
 //!     one_read1_baryo plants   P1, P7, P8, P10
+//!     one_read1_baryo r1 <p> <kappa> [K] [--staked]       R1 and section 8's unit X at one floor-2 point (RUN_PLAN.md)
+//!     one_read1_baryo excess <K> <p> <kappa> [--staked]   G3, G7's p edges and section 8's excess at one floor-3 point
 //!
 //! The shared path: `(A, B, X) -> u = (X, 0, (A - B)/2)`, `u -> one_read::bloch(n, e) u` with `n = (s2, 0, -c2)`, then back.
 //! P8 and P10 run off the grid (`K = 17`); P1 at the three banked points of G3; P7 at `kappa = 2 x 0.0358`.
 use holon_baryo::two_sector::*;
 use holon_baryo::walk::*;
 use holon_closure::frame::washout_k;
+use holon_closure::held_reads::richardson;
 use holon_closure::one_read::{self, CMat};
 
 struct Rng(u64);
@@ -627,6 +630,90 @@ fn plants() {
     }
 }
 
+// =====================================================================================================================
+// RUN_PLAN harnesses (conformance/omega/one_read1/RUN_PLAN.md): the referee's side of floors 2 and 3's sweep rows, one grid point per
+// call. A point on the stake's staked grid (section 7) or a G7 edge row is refused without `--staked`: no staked row is read before its
+// tier is certified. Every read through the shared path: the carrier form (`apply_sector`, the instrument's order) and the operator
+// form (`bloch`) beside it.
+// =====================================================================================================================
+fn staked_ok() -> bool {
+    std::env::args().any(|a| a == "--staked")
+}
+fn in_set(x: f64, set: &[f64]) -> bool {
+    set.iter().any(|v| x == *v)
+}
+fn refuse_on_grid(name: &str, on: bool) {
+    if on && !staked_ok() {
+        eprintln!("{}: the point is on the stake's grid or a gate edge; refused without --staked (RUN_PLAN.md)", name);
+        std::process::exit(3);
+    }
+}
+fn arg_f(i: usize) -> f64 {
+    std::env::args().nth(i).unwrap_or_else(|| panic!("argument {} missing", i)).parse().expect("a number")
+}
+const GRID_P: [f64; 6] = [0.05, 0.15, 0.3, 0.5, 0.7, 0.85];
+const GRID_KAPPA2: [f64; 3] = [0.00895, 0.0358, 0.1432];
+const GRID_KAPPA3: [f64; 3] = [0.5, 1.0, 3.0];
+const GRID_K3: [f64; 3] = [10.0, 30.0, 100.0];
+
+/// R1 and section 8's unit `X` at one floor-2 point: the eight read moments' excess over the unit, FRAME-SIXTEEN-1's rungs 32, 64, 128
+/// (`edges_tau(3n)`), `K` the record's washout unless given. Prints both forms, the worst departure from the offsets and `|X|`.
+fn r1_point(p: f64, kap: f64, kk: f64) {
+    let s = source(kk);
+    let rungs: Vec<(f64, Ticks)> = [32.0, 64.0, 128.0].iter().map(|&n| (n, Ticks::new(&s, &edges_tau(3.0 * n, Z0, Z1)))).collect();
+    println!("=== R1 at p = {}, kappa = {}, K = {:.6} (rungs 32, 64, 128): excess over the unit at the eight read moments", p, kap, kk);
+    for (rd, name) in [(Rd::Carrier, "carrier (apply_sector)"), (Rd::Operator, "operator (bloch)")] {
+        let refs: Vec<f64> = rungs.iter().map(|(_, t)| walk16(t, 3, 0, p, kap, rd).0).collect();
+        let a = |j: usize, b: usize| -> f64 {
+            let f: Vec<f64> = rungs.iter().enumerate().map(|(i, (n, t))| SOURCE_SHARE * n * (walk16(t, j, b, p, kap, rd).0 - refs[i]) / t.decays).collect();
+            2.0 * f[2] - f[1]
+        };
+        let x = a(0, 0);
+        let (mut worst, mut line) = (0.0f64, String::new());
+        for b in 0..2 {
+            for j in (0..4).rev() {
+                let off = b as f64 + (3 - j) as f64 / 3.0;
+                let v = a(j, b);
+                if off == 0.0 {
+                    line += &format!(" 0:{:+.3e}", v);
+                    continue;
+                }
+                let r = v / x;
+                worst = worst.max((r / off - 1.0).abs());
+                line += &format!(" {:.4}:{:.7}", off, r);
+            }
+        }
+        println!("  {}: unit X {:+.9e} (|X| > 1e-12: {}); excess/unit by offset{}; worst departure {:.4} % (bar 0.2 %)", name, x, x.abs() > 1e-12, line, 100.0 * worst);
+    }
+}
+
+/// G3, G7's `p` edges and section 8's excess at one floor-3 point: the net per decay (ER against RE) at every rung of the frame ladder
+/// (`edges_geo(n)`), through the instrument (`two_sector_ticks`), the carrier form, the operator form with its derived bound, and the
+/// dilated walk; the excess coefficient `n x net` and its three-point Richardson on rungs 128, 256, 512.
+fn excess_point(kk: f64, p: f64, kap: f64) {
+    let s = source(kk);
+    println!("=== excess at K = {}, p = {}, kappa = {}: net per decay over FRAME_LADDER", kk, p, kap);
+    let (mut c_inst, mut c_op, mut c_dil) = (vec![], vec![], vec![]);
+    for &nf in FRAME_LADDER.iter() {
+        let t = Ticks::new(&s, &edges_geo(nf, 0.0));
+        let inst = two_sector_ticks(&t, p, kap, Order::ER, Order::RE, true, true).net_per_decay;
+        let net = |rd: Rd| -> (f64, f64) {
+            let (l, a) = (walk_sector(&t, p, kap, false, rd), walk_sector(&t, p, kap, true, rd));
+            ((l.0 - a.0) / t.decays, (tb_bound(&l) + tb_bound(&a)) / t.decays)
+        };
+        let (c, cb) = net(Rd::Carrier);
+        let (o, _) = net(Rd::Operator);
+        let dil = (walk_dilated(&t, p, kap, false) - walk_dilated(&t, p, kap, true)) / t.decays;
+        println!("  n {}: instrument {:+.12e}; carrier bits equal: {}; operator {:+.12e} (|op - carrier| {:.2e}, bound {:.2e}); dilated {:+.12e} (against the instrument {:.2e} relative)",
+            nf, inst, c.to_bits() == inst.to_bits(), o, (o - c).abs(), cb, dil, if inst != 0.0 { ((dil - inst) / inst).abs() } else { (dil - inst).abs() });
+        c_inst.push(nf * inst);
+        c_op.push(nf * o);
+        c_dil.push(nf * dil);
+    }
+    let r = |v: &[f64]| richardson(&v[3..6]);
+    println!("  n x net, Richardson on 128, 256, 512: instrument {:+.10e}; operator {:+.10e}; dilated {:+.10e}", r(&c_inst), r(&c_op), r(&c_dil));
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     match args.get(1).map(|s| s.as_str()).unwrap_or("all") {
@@ -639,6 +726,20 @@ fn main() {
             exact_rows();
         }
         "records" => records(),
+        "r1" => {
+            let (p, kap) = (arg_f(2), arg_f(3));
+            let kk = match std::env::args().nth(4).filter(|a| a != "--staked") {
+                Some(x) => x.parse().expect("K"),
+                None => washout_k(2.24, 228.75, 0.9996, 2.0, 174.0).unwrap(),
+            };
+            refuse_on_grid("r1", in_set(p, &GRID_P) && in_set(kap, &GRID_KAPPA2));
+            r1_point(p, kap, kk);
+        }
+        "excess" => {
+            let (kk, p, kap) = (arg_f(2), arg_f(3), arg_f(4));
+            refuse_on_grid("excess", (in_set(p, &GRID_P) || p == 0.0 || p == 1.0) && in_set(kap, &GRID_KAPPA3) && in_set(kk, &GRID_K3));
+            excess_point(kk, p, kap);
+        }
         _ => {
             let ok = g0();
             println!("REFEREE GATES (two-sector g0): {}", if ok { "PASS" } else { "RED" });

@@ -1,0 +1,9 @@
+grace-sched: 004343-9e56d6 queued: holon:WC-A2 full gates, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 004343-9e56d6 waits: 4 jobs running, the most this box runs at once
+grace-sched: 004343-9e56d6 running (cap 5.5 GB, KSM merge on): nice -n 19 node gatewcb.mjs --dump /home/emoore/CIRISHolon/.claude/drafts/wc_amend2/kernel_dump_final.json
+WB0: PASS  gatewc {"WCG1":true,"WCG3":true,"WCG4":true,"WCG5":true,"WCG6":true}; gatewc_kind0 {"WCG1":true,"WCG3":true,"WCG4":true,"WCG5":true,"WCG6":true} (wc_kind(0) inserted after 123 wc_init calls); gatewca {"WA1":true,"WA6":true}; gatewca_kind0 {"WA1":true,"WA6":true} (wc_kind(0) inserted after 76 wc_init calls); c1_table_wc.wat 65fc32f2 (the earlier pins' sha256 lines: regimewca.sh)
+WB1: PASS  sections equal to pinswcb.json: matrices (15966 chars), held_k1 (366252 chars), held_k0 (366252 chars), moving_k1 (69220 chars), moving_k0 (69220 chars), columns_k1 (122249 chars), columns_k0 (122249 chars), origin (7529 chars), after_init (3090 chars), refuse (532 chars); the whole file byte for byte (23.0 s)
+WB2host: PASS  12 moving runs, 3072 beats: BM1 before beat t equals BM0 before beat t + 1 for t < T - 1, BM1 before beat T - 1 is I
+WB5: PASS  imports 0, memory.grow 0, pages before 509 after 509, declared 509 509 (the earlier tiers: regimewca.sh)
+WC amendment 2 kernel (bmats plant 0): 4 of 4 gates green
+grace-sched: 004343-9e56d6 done: rc 0, 49 s, need 0.1 GB (memory.peak 0.1, estimate 4)

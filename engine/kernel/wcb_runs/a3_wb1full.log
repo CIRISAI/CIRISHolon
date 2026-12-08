@@ -1,0 +1,6 @@
+grace-sched: 080725-b75207 queued: holon:WC-A3 WB1 full, peak 3 GB (declared), cap 4.5 GB, low
+grace-sched: 080725-b75207 running (cap 4.5 GB, KSM merge on): nice -n 19 node gatewcc.mjs --json
+WB1full: PASS  sections equal to pinswcc.json: matrices (585579 chars), held (212445 chars), moving (191945 chars); the whole file byte for byte; 24 held and 36 moving runs on 3078 matrices (7.8 s)
+WC amendment 3 kernel (bmats plant 0): 1 of 1 gates green
+{"WB1full":true}
+grace-sched: 080725-b75207 done: rc 0, 8 s, need 0.03 GB (memory.peak 0.03, estimate 3)

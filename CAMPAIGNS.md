@@ -131,14 +131,17 @@ The sources are opened in
     bits and the lane's: the pin file's 1,156,876 bytes regenerate byte for byte on the kernel and on the device,
     10,368 reads are bit-equal at three width scales, and 14 of 14 kernel plants, 4 of 4 referee plants and the
     lane's plant are convicted. Amendment 2, the operator-form read kind, is building as one certified step.
-  - **Lane R** (`kernel/s1x-build`): steps 1 to 5 certified; step 6's kernel reproduces the keystone's and the
-    moving read's records under amendment 4, and its device run is in progress. Amendment 5 (`b360cf02`) adds the
+  - **Lane R** (`kernel/s1x-build`): certified with the device, outcome (a) (`engine/kernel/S1X_RESULTS.md`,
+    `7123266b`). It is a block lane in WebAssembly and on the GPU, bit for bit with its referee: the moving read's
+    15,904 records read through the kernel as the record prints them, every one equal on the device bit for bit,
+    with the printouts byte-identical, and every plant of the bit gates and the device gates is caught. Amendment 5
+    (`b360cf02`), building, adds the
     read through the shared Kraus form, `sxr_kread`. Amendment 6 (`845d1195`) adds the read's axis per beat,
     `sxr_axis`, for the turned-axis line of campaign 131: seven gates, every bar exact, ten of thirteen plants
     landed on the referee in kernel mode off every staked point and three landed at named build steps.
   - **TS** (`kernel/ts-build`): step 1 certified (`944b21c6`); the referee step is building.
-  Next: lane R's and TS's outcome letters, the amendment steps, each tier's host for the stake's rows
-  (`one_read1/RUN_PLAN.md`, section 6), then the read.
+  Next: TS's outcome letter, the three amendment steps (WC 2, lane R 5 and 6), each tier's host for the stake's
+  rows (`one_read1/RUN_PLAN.md`, section 6), then the read.
 - **80. The heavy states from a late start.** Deliverable: the walk started at a bath temperature of `4.8e15` GeV with
   no heavy states present, and the excess it leaves (with campaign 74). The excess is fixed near one-eighth of the
   heavy mass.
@@ -291,8 +294,9 @@ The sources are opened in
   for the second read. Smallest run: the drifting plane at `N = 1` on the keystone's own box, on kernel lane R.
   Amendment 1 (`BREAK_RANK_ONE1_AMEND1.md`, committed alone) binds the referee stage, the host and the lane's runner
   by digest and gives G-PIN a plant a block can hold. The three host gates are green with their plants convicted, and
-  the stage is bit for bit with the referee on 3,240 requests off the campaign's point. The run starts at lane R's
-  outcome letter, on branch `unify/break-rank-one1-run`. Its turned-axis line reads through lane R's `sxr_axis`
+  the stage is bit for bit with the referee on 3,240 requests off the campaign's point. Lane R's outcome letter is
+  in, (a), certified with the device (`7123266b` on `kernel/s1x-build`), and the run is started on branch
+  `unify/break-rank-one1-run`: the drifting plane at `N = 1`, gates first. Its turned-axis line reads through lane R's `sxr_axis`
   (SPEC_S1X amendment 6, frozen at `845d1195` on `kernel/s1x-build`). Three candidates are closed on paper from committed records
   (B1 at the front speed, B2, B3). Later:
   the fine step, a copy split below the read's rate, and the fate of the two uncoupled heavy copies.

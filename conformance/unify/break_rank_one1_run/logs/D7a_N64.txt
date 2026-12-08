@@ -8,3 +8,13 @@ br1ref built from br1ref.rs sha256 58ae47ebd30e3e641930f33f0123e8dfa80b00fcfba15
 br1_host sched: 12 schedules of 512 beats written
 br1ref emit: carrier V-C; 1296 of 1296 modes with a band +
 br1ref emit: 1296 modes, 11664 requests
+mr1_run: 11664 of 11664 records answered on /home/emoore/CIRISHolon/.claude/wt-br1/conformance/unify/break_rank_one1_run/tools/kernel.wasm
+== D7a_N64: V-C L = 12, place 0, c = 0, d = +3, the plane one cell further every 64 beat(s); h = 2/512, h/2, h/4; 512 beats, fit 64..512
+dose slopes sigma_l(N) 0.337843 0.337843 0.324314; predictions ell sigma_l 4.047076e-2 4.047076e-2 3.885016e-2; z_R 1.3642e-11, z_W 5.4570e-12
+class 0: a(h) in [4.046237e-2, 4.046237e-2]; A in [4.0470754e-2, 4.0470754e-2] against 4.0470755e-2; largest |A - ell sigma| 7.292e-10; largest residual r 8.389e-6; smallest margin (r + 3 z_R) - |A - ell sigma| 8.388e-6
+class 1: a(h) in [4.046818e-2, 4.046818e-2]; A in [4.0470767e-2, 4.0470767e-2] against 4.0470755e-2; largest |A - ell sigma| 1.155e-8; largest residual r 2.585e-6; smallest margin (r + 3 z_R) - |A - ell sigma| 2.573e-6
+class 2: a(h) in [3.884551e-2, 3.884551e-2]; A in [3.8850166e-2, 3.8850166e-2] against 3.8850156e-2; largest |A - ell sigma| 9.757e-9; largest residual r 4.652e-6; smallest margin (r + 3 z_R) - |A - ell sigma| 4.642e-6
+modes 1296; leakage: largest lambda_{l l'} 3.037e-14 (z_W 5.457e-12), 0 above; beside: spread max_l a_l / min_l a_l - 1 up to 4.177e-2
+misses: 0
+BRANCH D7a_N64: on the dose law at this N and plane (D7-DOSE needs both planes at all five N)
+grace-sched: 005541-633aa8 done: rc 0, 196 s, need 0.38 GB (memory.peak 0.5, estimate 4)

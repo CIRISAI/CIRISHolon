@@ -1,0 +1,20 @@
+grace-sched: 012304-d224e4 queued: holon:c131 D7b_N64, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 012304-d224e4 waits: memory: needs 5.5 GB for its cap and 4.0 GB plus the 6 GB floor for its expected peak, 7.3 GB projected free once running jobs reach their peaks
+grace-sched: 012304-d224e4 running (cap 5.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/wt-br1/conformance/unify/break_rank_one1_run/run.sh d7 /home/emoore/CIRISHolon/.claude/tgt-br1/release/examples/br1ref /home/emoore/CIRISHolon/.claude/br1_da
+digest 668aeb8aa13153a7683ee4dc68023d22d879c1e685eab25790fee52a6d4230fc  br1_host.mjs
+digest ce93adcee940dda89e36ceec2a69a739daed45d7f90212992dd7d6b068cea5be  mr1_run.mjs
+digest 6e83934a1fb0c82e52572140909dfb31a3201d021282488598ba3eb85d090481  kernel.wasm
+br1ref built from br1ref.rs sha256 58ae47ebd30e3e641930f33f0123e8dfa80b00fcfba155271ad9cc7dfa889b33 (49f61e95); binary sha256 ee82a41f8477b50f99ebb73103ad54b3839c01d26198df6a89466eb870ea69c8
+br1_host sched: 12 schedules of 512 beats written
+br1ref emit: carrier V-C; 1296 of 1296 modes with a band +
+br1ref emit: 1296 modes, 11664 requests
+mr1_run: 11664 of 11664 records answered on /home/emoore/CIRISHolon/.claude/wt-br1/conformance/unify/break_rank_one1_run/tools/kernel.wasm
+== D7b_N64: V-C L = 12, place 0, c = 0, d = +3, the plane one cell further every 64 beat(s); h = 2/512, h/2, h/4; 512 beats, fit 64..512
+dose slopes sigma_l(N) 0.337843 0.337843 0.324314; predictions ell sigma_l 4.047076e-2 4.047076e-2 3.885016e-2; z_R 1.3642e-11, z_W 5.4570e-12
+class 0: a(h) in [4.046164e-2, 4.046403e-2]; A in [4.0470820e-2, 4.0471187e-2] against 4.0470755e-2; largest |A - ell sigma| 4.316e-7; largest residual r 9.177e-6; smallest margin (r + 3 z_R) - |A - ell sigma| 6.729e-6
+class 1: a(h) in [4.044061e-2, 4.046048e-2]; A in [4.0470392e-2, 4.0470779e-2] against 4.0470755e-2; largest |A - ell sigma| 3.626e-7; largest residual r 2.978e-5; smallest margin (r + 3 z_R) - |A - ell sigma| 1.027e-5
+class 2: a(h) in [3.883159e-2, 3.884231e-2]; A in [3.8850099e-2, 3.8850207e-2] against 3.8850156e-2; largest |A - ell sigma| 5.722e-8; largest residual r 1.851e-5; smallest margin (r + 3 z_R) - |A - ell sigma| 7.850e-6
+modes 1296; leakage: largest lambda_{l l'} 3.072e-14 (z_W 5.457e-12), 0 above; beside: spread max_l a_l / min_l a_l - 1 up to 4.204e-2
+misses: 0
+BRANCH D7b_N64: on the dose law at this N and plane (D7-DOSE needs both planes at all five N)
+grace-sched: 012304-d224e4 done: rc 0, 165 s, need 0.38 GB (memory.peak 0.63, estimate 4)

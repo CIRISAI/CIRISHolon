@@ -146,7 +146,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
     if ([1, 2, 3, 11, 12].includes(n)) check(`scene ${n}: the live line changes across the hold (${distinct} lines in ${hold} s)`, distinct >= Math.floor(hold), `${distinct}`);
     if (n === 3) {
       check("scene 3: the line runs through held, let go and held again, beat by beat", lines.some((x) => /^Beat \d+ · held · \d+% held · [0-9.]+% paid this beat$/.test(x)) && lines.some((x) => /^Beat \d+ · let go \d+ beats? ago · \d+% is left, nothing is paid$/.test(x)) && lines.some((x) => /^Beat \d+ · held again · /.test(x)), JSON.stringify(lines.filter((x, k) => k % 12 === 0)));
-      check("scene 3: the picture names its line, the ball and the pattern that never turns", ["the line the read looks along", "kept", "never turns"].every((x) => pictureLabels().includes(x)), JSON.stringify(pictureLabels()));
+      check("scene 3: the picture names its line, the ball, the arrow, the cloud and the pattern that never turns", ["the line the read looks along", "how much there is", "held", "on the line, never turns"].every((x) => pictureLabels().includes(x)) && ["off the line", "fading"].some((x) => pictureLabels().includes(x)), JSON.stringify(pictureLabels()));
       check("scene 3: its control is the card's button", str(w.hl_control_label()) === "Hold it or let it go");
     }
     if (n === 1) check("scene 1: the line counts frames, and the light is as many cells out", lines.every((x) => { const m = x.match(/^Frame (\d+) · the light is (\d+) cells? out$/); return m && m[1] === m[2]; }), lines[3]);

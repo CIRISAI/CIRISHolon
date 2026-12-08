@@ -65,6 +65,51 @@ fn let_go_it_falls_to_half_at_beat_41() {
     assert_ne!(kb, Some(41), "the pump left on still fell to half at 41");
 }
 
+/// The share k beats after the cut, and the count the live line gives with it, for each k asked.
+fn cut_curve(r: &mut Read, ks: &[u64]) -> Vec<(u64, f64, String)> {
+    r.begin(3);
+    let mut out = Vec::new();
+    for _ in 0..(HELD_BEATS + LET_GO_BEATS) {
+        r.step_beat();
+        if r.phase() != Phase::LetGo {
+            continue;
+        }
+        // the engine's own count of beats since the cut, not the scene's
+        let k = r.beats() - HELD_BEATS;
+        if ks.contains(&k) {
+            out.push((k, r.share(), r.line_text()));
+        }
+    }
+    out
+}
+
+#[test]
+fn let_go_the_share_and_its_count_are_the_records_cut_curve() {
+    let rec = rent_run(Lattice::HalfOffset16, Reads::One(Place(0.0)), None, 0.01, 0.01, 0.0);
+    let ks = [1u64, 9, 10, 41, 50];
+    let check = |r: &mut Read| -> Result<(), String> {
+        for (k, share, line) in cut_curve(r, &ks) {
+            let want = rec.share(k as usize);
+            eprintln!("k = {k}: scene {share:.10}, record {want:.10}; line {line:?}");
+            if (share - want).abs() > 1e-9 {
+                return Err(format!("k = {k}: share {share} against the record's {want}"));
+            }
+            let says = format!("let go {k} beat{} ago · {:.0}% is left", if k == 1 { "" } else { "s" }, 100.0 * want);
+            if !line.contains(&says) {
+                return Err(format!("k = {k}: the line {line:?} does not say {says:?}"));
+            }
+        }
+        Ok(())
+    };
+    let mut r = Read::new();
+    if let Err(e) = check(&mut r) {
+        panic!("{e}");
+    }
+    // plant: the count of beats since the cut off by one
+    let mut bad = Read::with(ReadParams { count_off: 1, ..ReadParams::default() });
+    assert!(check(&mut bad).is_err(), "a count off by one passed");
+}
+
 fn off_line(f: [f64; 3], n: [f64; 3]) -> f64 {
     let d = dot3(f, n);
     let c = [f[0] - d * n[0], f[1] - d * n[1], f[2] - d * n[2]];
@@ -246,4 +291,69 @@ fn read_scene_frame_cost() {
     let mut lens: Vec<f64> = s.iter().map(|f| dot3(*f, *f).sqrt()).collect();
     lens.sort_by(|a, b| a.partial_cmp(b).unwrap());
     println!("drawn |f|: min {:.3} median {:.3} max {:.3}", lens[0], lens[lens.len() / 2], lens[lens.len() - 1]);
+}
+
+/// The windows the scene is looked at in: width, height, device pixel ratio, the dock's height.
+const WINDOWS: [(f64, f64, f64, f64); 3] = [(1280.0, 800.0, 1.0, 204.0), (390.0, 844.0, 1.0, 244.0), (412.0 * 2.625, 915.0 * 2.625, 2.625, 250.0 * 2.625)];
+
+#[test]
+fn the_whole_picture_and_its_words_fit_the_window_above_the_dock_and_keep_clear_of_each_other() {
+    use holon_draw::ui::FakeText;
+    for (w, h, dpr, dock) in WINDOWS {
+        let mut l = Ladder::standard(Band { z_lo: 0.0, z_hi: 0.0, clamp: false });
+        l.inset = dock;
+        let home = story::scene(3).home;
+        let i = (0..l.story_len()).find(|&i| l.story_home(i).0 == 3).unwrap();
+        l.story_begin(i);
+        let mut t = 0.0f64;
+        let mut extent = [f64::MAX, f64::MAX, f64::MIN, f64::MIN];
+        while t < 30.0 {
+            l.advance(0.05);
+            t += 0.05;
+            if ((t * 20.0).round() as i64) % 20 != 0 {
+                continue;
+            }
+            let pass = l.passes(home.0, home.1, home.2, w, h, dpr, t).into_iter().next().expect("scene 3 is drawn");
+            assert_eq!(l.rungs[pass.rung].name, "what a read does");
+            let unit = l.rungs[pass.rung].unit;
+            let mut view = holon_draw_ladder::view::View::new(pass.camera.focus, home.1, home.2, w, h, 10f64.powf(home.0 - unit as f64), dpr, 1.0);
+            view.inset_bottom = dock;
+            for tile in l.scenes[pass.rung].tiles_in(home.0, t, 1.0, &view) {
+                for m in &tile.marks {
+                    let ends = if matches!(m.kind, holon_draw::Kind::Rod | holon_draw::Kind::Line) { vec![m.pos, m.aux] } else { vec![m.pos] };
+                    for e in ends {
+                        let s = pass.camera.project([0, 1, 2].map(|k| tile.origin[k] + e[k] as f64)).expect("in front of the eye");
+                        extent = [extent[0].min(s[0]), extent[1].min(s[1]), extent[2].max(s[0]), extent[3].max(s[1])];
+                        assert!(s[0] >= 0.0 && s[0] <= w && s[1] >= 0.0 && s[1] <= h - dock, "{w}x{h} at {t:.1} s: a mark at {s:?} is outside the window above the dock");
+                    }
+                }
+            }
+            // the words: one style, inside the window, none running into another
+            let mut ft = FakeText { dpr: dpr as f32, placed: 0 };
+            let mut ui = holon_draw::ui::Ui::new(&mut ft, dpr as f32);
+            let mut boxes: Vec<(String, [f64; 4])> = Vec::new();
+            for (_, o) in l.overlays(home.0, home.1, home.2, w, h, dpr) {
+                for lab in &o.labels {
+                    assert_eq!(lab.style, holon_draw::ui::HEADING, "{:?}", lab.text);
+                    let tw = ui.measure(&lab.text, lab.style) as f64;
+                    let x = lab.x as f64 - if lab.align == 0 { 0.5 * tw } else if lab.align > 0 { tw } else { 0.0 };
+                    boxes.push((lab.text.clone(), [x, lab.y as f64, x + tw, lab.y as f64 + ui.line(lab.style) as f64]));
+                }
+            }
+            let names: Vec<&str> = boxes.iter().map(|b| b.0.as_str()).collect();
+            for want in ["on the line, never turns", "how much there is", "the line the read looks along", "held"] {
+                assert!(names.contains(&want), "{w}x{h} at {t:.1} s: {names:?}");
+            }
+            assert!(names.contains(&"off the line") || names.contains(&"fading"));
+            for (k, (name, r)) in boxes.iter().enumerate() {
+                assert!(r[0] >= 0.0 && r[2] <= w && r[1] >= 0.0 && r[3] <= h - dock, "{w}x{h} at {t:.1} s: {name:?} at {r:?} is outside the window above the dock");
+                for (other, q) in &boxes[k + 1..] {
+                    assert!(!(r[0] < q[2] && q[0] < r[2] && r[1] < q[3] && q[1] < r[3]), "{w}x{h} at {t:.1} s: {name:?} {r:?} runs into {other:?} {q:?}");
+                }
+            }
+        }
+        eprintln!("{w}x{h}: the picture spans {:.0} to {:.0} across, {:.0} to {:.0} down (free window {w} by {})", extent[0], extent[2], extent[1], extent[3], h - dock);
+        // and it is not a speck: the picture spans at least half the free window's shorter way
+        assert!((extent[2] - extent[0]).max(extent[3] - extent[1]) > 0.5 * w.min(h - dock), "{w}x{h}: {extent:?}");
+    }
 }

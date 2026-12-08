@@ -78,11 +78,13 @@ pub struct ReadParams {
     pub along: f64,
     /// The pump stays on when the scene lets go.
     pub pump_in_cut: bool,
+    /// Added to the count of beats since the cut (0: the count is the engine's).
+    pub count_off: i64,
 }
 
 impl Default for ReadParams {
     fn default() -> Self {
-        ReadParams { h: HREAD, a: PUMP_A, tilt: 0.0, along: 1.0, pump_in_cut: false }
+        ReadParams { h: HREAD, a: PUMP_A, tilt: 0.0, along: 1.0, pump_in_cut: false, count_off: 0 }
     }
 }
 
@@ -267,7 +269,7 @@ impl Read {
     }
     /// Beats since the pump was last cut, while it is off.
     pub fn since_cut(&self) -> Option<u64> {
-        self.live.as_ref().filter(|l| !l.pumped).and_then(|l| l.cut_at.map(|c| l.beat - c))
+        self.live.as_ref().filter(|l| !l.pumped).and_then(|l| l.cut_at.map(|c| (l.beat - c).saturating_add_signed(self.p.count_off)))
     }
     /// The phase of the latest beat run.
     pub fn phase(&self) -> Phase {
@@ -349,7 +351,8 @@ impl Read {
         (self.elapsed * BEATS_PER_S - b).clamp(0.0, 1.0)
     }
 
-    fn line_text(&self) -> String {
+    /// The live line: the beat, the phase and the share, all read from the one state after its latest beat.
+    pub fn line_text(&self) -> String {
         let b = self.beats();
         let pct = |x: f64| format!("{:.0}%", 100.0 * x);
         match (self.phase(), self.since_cut()) {
@@ -363,7 +366,41 @@ impl Read {
         [(r * v[0]) as f32, (r * v[1]) as f32, (r * v[2]) as f32]
     }
 
-    /// Every mark of the picture at the scene's clock: a pure function of the state and the clock.
+    /// The picture's scale in a window: 1 where the whole drawn rod (and the words at its ends)
+    /// fits the free part of the window about the origin, less where it does not (a phone).
+    /// The picture is of flavour vectors, which have no size in metres, so this moves no number.
+    pub fn fit(&self, view: &View) -> f64 {
+        let d = view.dpr;
+        let Some(o) = view.project([0.0; 3]) else { return 1.0 };
+        let (mut dx, mut dy) = (0.0f64, 0.0f64);
+        for s in [-1.0, 1.0] {
+            let e = self.at(self.line, s * ROD_HALF);
+            if let Some(p) = view.project([e[0] as f64, e[1] as f64, e[2] as f64]) {
+                dx = dx.max((p[0] - o[0]).abs());
+                dy = dy.max((p[1] - o[1]).abs());
+            }
+        }
+        let half_w = 0.5 * (view.width - view.inset_right) - 16.0 * d;
+        let half_h = 0.5 * (view.height - view.inset_bottom) - 34.0 * d;
+        let k = (half_w / dx.max(1e-9)).min(half_h / dy.max(1e-9));
+        k.clamp(0.05, 1.0)
+    }
+
+    /// Every mark of the picture at the scene's clock and scale `k`: a pure function of the state, the clock and the scale.
+    pub fn marks_at(&self, k: f64) -> (Vec<Instance>, Vec<Instance>) {
+        let (mut a, mut b) = self.marks();
+        let k = k as f32;
+        for m in a.iter_mut().chain(b.iter_mut()) {
+            for q in 0..3 {
+                m.pos[q] *= k;
+                m.aux[q] *= k;
+            }
+            m.size[0] *= k;
+        }
+        (a, b)
+    }
+
+    /// Every mark of the picture at the scene's clock, at scale 1.
     pub fn marks(&self) -> (Vec<Instance>, Vec<Instance>) {
         let u = self.beat_fraction();
         let ln = self.line;
@@ -385,11 +422,11 @@ impl Read {
         // the arrow: the share the state holds, along the line
         let share = self.share().clamp(0.0, 1.5);
         let tip = self.at(ln, ARROW_L * share);
-        let mut arrow = Instance::new(Kind::Rod, [0.0; 3], [0.009, 0.0, 0.0]).colour([AMBER[0], AMBER[1], AMBER[2], 255]);
+        let mut arrow = Instance::new(Kind::Rod, [0.0; 3], [0.0045, 0.0, 0.0]).colour([AMBER[0], AMBER[1], AMBER[2], 255]);
         arrow.aux = tip;
         arrow.variant = VARIANT_GLOW;
         solid.push(arrow);
-        let mut head = Instance::new(Kind::Sphere, tip, [0.016, 0.0, 0.0]).colour([AMBER[0], AMBER[1], AMBER[2], 255]);
+        let mut head = Instance::new(Kind::Sphere, tip, [0.009, 0.0, 0.0]).colour([AMBER[0], AMBER[1], AMBER[2], 255]);
         head.variant = VARIANT_GLOW;
         solid.push(head);
 
@@ -409,10 +446,10 @@ impl Read {
 
         // the one that never turns: on the line, marked with a ring
         let still = self.at(self.mote_at(DRAWN, u), FLAVOUR_R);
-        let mut s = Instance::new(Kind::Sphere, still, [0.016, 0.0, 0.0]).colour([PHASE_RGB[0][0], PHASE_RGB[0][1], PHASE_RGB[0][2], 255]);
+        let mut s = Instance::new(Kind::Sphere, still, [0.012, 0.0, 0.0]).colour([PHASE_RGB[0][0], PHASE_RGB[0][1], PHASE_RGB[0][2], 255]);
         s.variant = VARIANT_GLOW;
         solid.push(s);
-        push_ring(&mut thin, still, 0.03, 0.0035, [AMBER[0], AMBER[1], AMBER[2], 220], 24);
+        push_ring(&mut thin, still, 0.024, 0.0030, [AMBER[0], AMBER[1], AMBER[2], 220], 24);
         (solid, thin)
     }
 }
@@ -483,25 +520,68 @@ impl Scene for Read {
     }
     fn overlay(&self, _z: f64, view: &View) -> Overlay {
         let d = view.dpr as f32;
-        let proj = |p: [f32; 3]| view.project([p[0] as f64, p[1] as f64, p[2] as f64]).map(|[x, y]| [x as f32, y as f32]);
-        let mut labels = Vec::new();
-        let mut put = |p: [f32; 3], text: &str, dy: f32, style: u8, c: [u8; 3], a: u8| {
-            if let Some([x, y]) = proj(p) {
-                let pad = 80.0 * d;
-                labels.push(Label { text: text.into(), x: x.clamp(pad, (view.width as f32 - pad).max(pad)), y: y + dy * d, align: 0, style, colour: [c[0], c[1], c[2], a] });
+        let k = self.fit(view) as f32;
+        let (w, h) = ((view.width - view.inset_right) as f32, (view.height - view.inset_bottom) as f32);
+        let proj = |p: [f32; 3]| view.project([(k * p[0]) as f64, (k * p[1]) as f64, (k * p[2]) as f64]).map(|[x, y]| [x as f32, y as f32]);
+        let Some([ox, _]) = proj([0.0; 3]) else { return Overlay::default() };
+        // one style for every word on the picture: the heading's small capitals
+        let style = holon_draw::ui::HEADING;
+        let char_w = 0.72 * 11.0 * d;
+        let line_h = 15.0 * d;
+        let mut labels: Vec<Label> = Vec::new();
+        let mut boxes: Vec<[f32; 4]> = Vec::new();
+        // `side`: -1 the word ends left of its point, 1 it starts right of it, 0 it is placed by where the point lies
+        let mut put = |p: [f32; 3], text: &str, side: i8, dy: f32, c: [u8; 3]| {
+            let Some([x, y]) = proj(p) else { return };
+            let tw = char_w * text.chars().count() as f32;
+            // a word at the picture's edge runs inward
+            let (x, align): (f32, i8) = match side {
+                -1 => (x - 22.0 * d, 1),
+                1 => (x + 14.0 * d, -1),
+                _ => (x, if x > ox + 0.25 * tw { 1 } else if x < ox - 0.25 * tw { -1 } else { 0 }),
+            };
+            let left = |x: f32| match align {
+                1 => x - tw,
+                0 => x - 0.5 * tw,
+                _ => x,
+            };
+            let mut lx = left(x).clamp(4.0 * d, (w - 4.0 * d - tw).max(4.0 * d));
+            let mut ty = (y + dy * d).clamp(4.0 * d, h - line_h - 4.0 * d);
+            // keep clear of the words already placed: step down, then up, a line at a time
+            let meets = |b: [f32; 4], q: &[f32; 4]| b[0] < q[2] && q[0] < b[2] && b[1] < q[3] && q[1] < b[3];
+            'try_: for step in [0.0f32, 1.0, -1.0, 2.0, -2.0, 3.0, -3.0] {
+                let t = (ty + step * (line_h + 2.0 * d)).clamp(4.0 * d, h - line_h - 4.0 * d);
+                let bx = [lx, t, lx + tw, t + line_h];
+                if !boxes.iter().any(|q| meets(bx, q)) {
+                    ty = t;
+                    break 'try_;
+                }
             }
+            lx = lx.max(0.0);
+            boxes.push([lx, ty, lx + tw, ty + line_h]);
+            labels.push(Label { text: text.into(), x: lx, y: ty, align: -1, style, colour: [c[0], c[1], c[2], 235] });
         };
         let ln = self.line;
-        put(self.at(ln, ROD_HALF + 0.03), "the line the read looks along", -22.0, 1, BONE, 235);
-        put([0.0, 0.0, -0.03], "kept", 10.0, 0, BONE, 200);
-        let still = self.at(self.mote_at(DRAWN, self.beat_fraction()), FLAVOUR_R);
-        put(still, "never turns", 14.0, 0, AMBER, 230);
-        let fading = self.live.as_ref().is_some_and(|l| !l.pumped);
-        // over the cloud of motes: the tip the farthest from the line, so the word sits on the motes
         let u = self.beat_fraction();
+        let fading = self.live.as_ref().is_some_and(|l| !l.pumped);
+        let still = self.at(self.mote_at(DRAWN, u), FLAVOUR_R);
+        put(still, "on the line, never turns", 0, -30.0, AMBER);
+        put([0.0; 3], "how much there is", 0, 16.0, BONE);
+        put(self.at(ln, -ROD_HALF), "the line the read looks along", 0, 12.0, BONE);
+        // the arrow's word sits beside its tip, on the side away from the cloud
+        put(self.at(ln, ARROW_L * self.share().clamp(0.0, 1.5)), "held", -1, -7.0, AMBER);
+        // over the cloud of motes: the tip the farthest from the line, so the word sits on the motes
         let far = (0..DRAWN).map(|j| self.mote_at(j, u)).max_by(|a, b| off(*a, ln).total_cmp(&off(*b, ln))).unwrap_or(ln);
-        put(self.at(far, FLAVOUR_R), if fading { "fading" } else { "held" }, -26.0, 1, if fading { PHASE_RGB[2] } else { SAGE }, 235);
+        put(self.at(far, FLAVOUR_R), if fading { "fading" } else { "off the line" }, 0, -28.0, if fading { PHASE_RGB[2] } else { SAGE });
         Overlay { marks: Vec::new(), labels }
+    }
+    fn tiles_in(&mut self, _z: f64, _clock: f64, alpha: f64, view: &View) -> Vec<Tile> {
+        let (solid, thin) = self.marks_at(self.fit(view));
+        let mut t1 = faded(tile(611, 0, solid), alpha);
+        t1.params[PARAM_FLOOR] = 0.6;
+        let mut t2 = faded(tile(612, 1, thin), alpha);
+        t2.params[PARAM_FLOOR] = 0.6;
+        vec![t1, t2]
     }
     fn tiles(&mut self, _z: f64, _clock: f64, alpha: f64) -> Vec<Tile> {
         let (solid, thin) = self.marks();

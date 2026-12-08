@@ -359,7 +359,8 @@ fn dd_sqrt(a: Dd) -> Dd {
 fn walk_delta(k: [f64; 3], n: [f64; 3], delta: f64, h: f64) -> M3 {
     // the read's D through the shared path's cancellation-free form (first run used bloch(n, e) - I and lost digits near the
     // origin: g9_first_harness_fault.txt)
-    let mut d = one_read::bloch_minus_identity(n, -(-h).exp_m1());
+    // beta = 1.0 - e, e the exponential the instruments form (ONE-READ-1 amendment 1; the first runs used -expm1(-h))
+    let mut d = one_read::bloch_minus_identity(n, 1.0 - (-h).exp());
     let g = gvec(k);
     for s in 0..15 {
         let t = delta * g[s];
@@ -461,6 +462,105 @@ fn nodes() -> Vec<[f64; 3]> {
         .collect()
 }
 
+/// Diagnostic for the amendment: near the origin, the walk's rate against the exact cubic, beside the read matrix's own leak along its
+/// axis `n . D_R n` (zero in exact arithmetic) and the axis's `n . n - 1`, both read in double-double from the f64 bits.
+fn g9diag() {
+    println!("=== G9 diagnostic: N4's momenta; beta = 1.0 - e (e = exp(-h)), the walk with D_R = bloch_minus_identity(n, beta)");
+    let dirs = [[1.0, 0.0, 0.0], [1.0 / 2f64.sqrt(), 1.0 / 2f64.sqrt(), 0.0], [1.0 / 3f64.sqrt(); 3]];
+    for d in GRID_CHI_DEG {
+        let chi = d * PI / 180.0;
+        let n = axis(chi, 0.0);
+        let nn = dd_add(dd_add(dd_mul((n[0], 0.0), (n[0], 0.0)), dd_mul((n[1], 0.0), (n[1], 0.0))), dd_add(dd_mul((n[2], 0.0), (n[2], 0.0)), (-1.0, 0.0)));
+        for hn in [1.0f64, 2.0, 4.0] {
+            let h = hn / 512.0;
+            let beta = 1.0 - (-h as f64).exp();
+            let dr = one_read::bloch_minus_identity(n, beta);
+            let mut leak: Dd = (0.0, 0.0);
+            for i in 0..3 {
+                for j in 0..3 {
+                    leak = dd_add(leak, dd_mul(dd_mul((n[i], 0.0), (dr[i][j], 0.0)), (n[j], 0.0)));
+                }
+            }
+            let floor = 2.0 * (leak.0 + leak.1).abs();
+            let delta = 1.5 * h;
+            let mut line = String::new();
+            for e in dirs {
+                for q in [0.05, 0.1] {
+                    let k = e.map(|x| x * q);
+                    let mut dw = one_read::bloch_minus_identity(n, beta);
+                    let g = gvec(k);
+                    for s in 0..15 {
+                        let t = delta * g[s];
+                        let (c1, sn) = (-2.0 * (t / 2.0).sin().powi(2), t.sin());
+                        let ds = [[c1, -sn, 0.0], [sn, c1, 0.0], [0.0, 0.0, 0.0]];
+                        let prod = mm(&ds, &dw);
+                        for i in 0..3 {
+                            for j in 0..3 {
+                                dw[i][j] = ds[i][j] + dw[i][j] + prod[i][j];
+                            }
+                        }
+                    }
+                    let w = slowest_rate(&dw);
+                    let x = gamma(delta * g.iter().sum::<f64>(), h, chi.sin().powi(2));
+                    line += &format!(" [{:.2e} abs {:.1e}]", w, (w - x).abs());
+                }
+            }
+            println!("  chi {:>4.1} h {}/512: n.n-1 {:.1e}; n.D_R.n {:.2e}, floor 2|n.D_R.n| {:.2e}; rate [value, |walk - exact|] per direction and q:{}", d, hn, nn.0 + nn.1, leak.0 + leak.1, floor, line);
+        }
+    }
+}
+
+/// Amendment 1's plant on G9's N4: the read's axis mis-normalised by `1e-9` (`n -> (1 + 1e-9) n`), its `D_R = -beta (I - n n^T)` built
+/// around `kraus`'s unit-axis refusal. Landing: the largest `|walk - exact|` over N4's momenta against the amended bar `16 eps beta`.
+fn plant_axis_norm() {
+    println!("=== A1-P1 the axis mis-normalised by 1e-9 (N4's momenta, chi = 15 deg and 60 deg, h = 2/512)");
+    let dirs = [[1.0, 0.0, 0.0], [1.0 / 2f64.sqrt(), 1.0 / 2f64.sqrt(), 0.0], [1.0 / 3f64.sqrt(); 3]];
+    for d in [15.0f64, 60.0] {
+        let chi = d * PI / 180.0;
+        let n0 = axis(chi, 0.0);
+        let n = n0.map(|x| x * (1.0 + 1e-9));
+        let h = 2.0f64 / 512.0;
+        let beta = 1.0 - (-h).exp();
+        let delta = 1.5 * h;
+        let bar = 16.0 * f64::EPSILON / 2.0 * beta;
+        let (mut worst, mut clean) = (0.0f64, 0.0f64);
+        for e in dirs {
+            for q in [0.05, 0.1] {
+                let k = e.map(|x| x * q);
+                let g = gvec(k);
+                let exact = gamma(delta * g.iter().sum::<f64>(), h, chi.sin().powi(2));
+                for (plant, slot) in [(true, &mut worst), (false, &mut clean)] {
+                    let mut dw = [[0.0; 3]; 3];
+                    if plant {
+                        for i in 0..3 {
+                            for j in 0..3 {
+                                dw[i][j] = -beta * ((if i == j { 1.0 } else { 0.0 }) - n[i] * n[j]);
+                            }
+                        }
+                    } else {
+                        dw = one_read::bloch_minus_identity(n0, beta);
+                    }
+                    for s in 0..15 {
+                        let t = delta * g[s];
+                        let (c1, sn) = (-2.0 * (t / 2.0).sin().powi(2), t.sin());
+                        let ds = [[c1, -sn, 0.0], [sn, c1, 0.0], [0.0, 0.0, 0.0]];
+                        let prod = mm(&ds, &dw);
+                        for i in 0..3 {
+                            for j in 0..3 {
+                                dw[i][j] = ds[i][j] + dw[i][j] + prod[i][j];
+                            }
+                        }
+                    }
+                    let w = slowest_rate(&dw);
+                    let lim = bar.max(1e-12 * exact);
+                    *slot = slot.max((w - exact).abs() / lim);
+                }
+            }
+        }
+        println!("  chi {} deg: largest |walk - exact| over the amended bar max(1e-12 Gamma, 16 eps beta): plant {:.3e}, clean {:.3e}; kraus refuses the plant's axis: {}", d, worst, clean, one_read::kraus(&one_read::pauli_dot(n), 0.5).is_err());
+    }
+}
+
 fn g9() -> bool {
     let src = include_str!("nodes_read1.rs");
     let pin = include_str!("one_read1.rs");
@@ -497,15 +597,20 @@ fn g9() -> bool {
             println!("  chi = {:>4.1} deg, h = {}/512: worst relative difference over 35 nodes {:.3e}", d, hn, wl);
         }
     }
-    println!("=== G9, N4: Gamma(0.1 e)/Gamma(0.05 e) from the walk against the exact cubic, three directions");
+    println!("=== G9, N4 (amendment 1): each walk rate within max(1e-12 Gamma, 16 u beta) of the exact cubic, u = 2^-53, beta = 1.0 - e;");
+    println!("    the ratio Gamma(0.1 e)/Gamma(0.05 e) within the sum of the two relative bars");
     let dirs = [[1.0, 0.0, 0.0], [1.0 / 2f64.sqrt(), 1.0 / 2f64.sqrt(), 0.0], [1.0 / 3f64.sqrt(); 3]];
-    let mut wn4 = 0.0f64;
+    let u = f64::EPSILON / 2.0;
+    let (mut wn4, mut n4_ok) = (0.0f64, true);
     for d in GRID_CHI_DEG {
         let chi = d * PI / 180.0;
         let n = axis(chi, 0.0);
-        for hn in [1.0, 2.0, 4.0] {
+        let nn = dd_add(dd_add(dd_mul((n[0], 0.0), (n[0], 0.0)), dd_mul((n[1], 0.0), (n[1], 0.0))), dd_add(dd_mul((n[2], 0.0), (n[2], 0.0)), (-1.0, 0.0)));
+        for hn in [1.0f64, 2.0, 4.0] {
             let h = hn / 512.0;
             let delta = 1.5 * h;
+            let beta = 1.0 - (-h).exp();
+            let floor = 16.0 * u * beta;
             let mut line = String::new();
             for e in dirs {
                 let at = |q: f64| -> (f64, f64) {
@@ -513,15 +618,19 @@ fn g9() -> bool {
                     (slowest_rate(&walk_delta(k, n, delta, h)), gamma(delta * gvec(k).iter().sum::<f64>(), h, chi.sin().powi(2)))
                 };
                 let ((w1, x1), (w2, x2)) = (at(0.1), at(0.05));
+                let (l1, l2) = (floor.max(1e-12 * x1), floor.max(1e-12 * x2));
+                let (r1, r2) = ((w1 - x1).abs() / l1, (w2 - x2).abs() / l2);
                 let rel = ((w1 / w2) / (x1 / x2) - 1.0).abs();
-                wn4 = wn4.max(rel);
-                line += &format!(" {:.3e}", rel);
+                let rbar = l1 / x1 + l2 / x2;
+                n4_ok &= r1 <= 1.0 && r2 <= 1.0 && rel <= rbar;
+                wn4 = wn4.max(r1).max(r2).max(rel / rbar);
+                line += &format!(" [rates/bar {:.2e} {:.2e}; ratio {:.2e} of bar {:.2e}]", r1, r2, rel, rbar);
             }
-            println!("  chi = {:>4.1} deg, h = {}/512: relative difference of the ratio, three directions:{}", d, hn, line);
+            println!("  chi = {:>4.1} deg (n.n - 1 = {:.1e} in double-double), h = {}/512 (16 u beta = {:.3e}):{}", d, nn.0 + nn.1, hn, floor, line);
         }
     }
-    println!("  worst over the nodes {:.3e}; over N4 {:.3e} (bar 1e-12)", worst, wn4);
-    gate("G9", pinned && turning.len() == 35 && worst <= 1e-12 && wn4 <= 1e-12)
+    println!("  worst over the nodes {:.3e} relative (bar 1e-12); N4's largest read over its amended bar {:.3e} (bar 1)", worst, wn4);
+    gate("G9", pinned && turning.len() == 35 && worst <= 1e-12 && n4_ok)
 }
 
 // =====================================================================================================================
@@ -577,6 +686,10 @@ fn main() {
     }
     if what == "g6" || what == "all" {
         ok &= g6();
+    }
+    if what == "g9diag" {
+        g9diag();
+        plant_axis_norm();
     }
     if what == "g9" || what == "all" {
         ok &= g9();

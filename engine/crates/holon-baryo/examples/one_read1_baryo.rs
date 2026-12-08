@@ -39,6 +39,29 @@ fn shared_read_bloch(y: &mut [f64; 3], p: f64, e: f64) {
     *y = [half + u[2], half - u[2], u[0]];
 }
 
+/// The same map through `one_read::bloch_minus_identity` with `beta = 1.0 - e`: `u -> u + D u`, then back to `(A, B, X)`.
+fn shared_read_delta(y: &mut [f64; 3], p: f64, e: f64) {
+    let s2 = 2.0 * (p * (1.0 - p)).sqrt();
+    let c2 = 2.0 * p - 1.0;
+    let d = one_read::bloch_minus_identity([s2, 0.0, -c2], 1.0 - e);
+    let u = [y[2], 0.0, 0.5 * (y[0] - y[1])];
+    let du = one_read::read_bloch(&d, u);
+    let half = 0.5 * (y[0] + y[1]);
+    let uz = u[2] + du[2];
+    *y = [half + uz, half - uz, u[0] + du[0]];
+}
+
+/// Amendment 1's plant on G7's `p` edges: at `p = 1` the read's axis tilted off the edge by `s2` (`1e-12`, `1e-8`, `1e-6`).
+fn plant_offdiag_read(y: &mut [f64; 3], _p: f64, e: f64) {
+    one_read::apply_sector(y, 1e-12, 1.0, e);
+}
+fn plant_offdiag_read_8(y: &mut [f64; 3], _p: f64, e: f64) {
+    one_read::apply_sector(y, 1e-8, 1.0, e);
+}
+fn plant_offdiag_read_6(y: &mut [f64; 3], _p: f64, e: f64) {
+    one_read::apply_sector(y, 1e-6, 1.0, e);
+}
+
 /// The plant of P8: at `p = 1` the read keeps the coherence and damps the population difference: `apply_sector` with the axis turned
 /// to `x` (`s2 = 1`, `c2 = 0`).
 fn plant_p8_read(y: &mut [f64; 3], e: f64) {
@@ -214,8 +237,9 @@ fn exact_rows() -> bool {
         let t = Ticks::new(&s, &edges_tau(3.0 * n, Z0, Z1));
         let d = trace16_with(&t, 0, 0, 0.5, 0.0358, 0.0, shared_read) - trace16_with(&t, 3, 1, 0.5, 0.0358, 0.0, shared_read);
         let db = trace16_with(&t, 0, 0, 0.5, 0.0358, 0.0, shared_read_bloch) - trace16_with(&t, 3, 1, 0.5, 0.0358, 0.0, shared_read_bloch);
+        let dd = trace16_with(&t, 0, 0, 0.5, 0.0358, 0.0, shared_read_delta) - trace16_with(&t, 3, 1, 0.5, 0.0358, 0.0, shared_read_delta);
         ok &= d == 0.0;
-        println!("  rung {}: apply_sector {:e}; bloch round trip {:e}", n, d, db);
+        println!("  rung {}: apply_sector {:e}; bloch round trip {:e}; bloch_minus_identity round trip {:e}", n, d, db, dd);
     }
     println!("=== G3's A4: every read width set to the mean, p = 0.5, kappa = 0.0358, edges_tau(64), net per decay ER - RE");
     let t = Ticks::new(&s, &edges_tau(64.0, Z0, Z1));
@@ -224,10 +248,13 @@ fn exact_rows() -> bool {
     let rec = two_sector_ticks(&flat, 0.5, 0.0358, Order::ER, Order::RE, true, true).net_per_decay;
     let a4 = (sector_trace(&flat, 0.5, 0.0358, false, shared_read) - sector_trace(&flat, 0.5, 0.0358, true, shared_read)) / flat.decays;
     let a4b = (sector_trace(&flat, 0.5, 0.0358, false, shared_read_bloch) - sector_trace(&flat, 0.5, 0.0358, true, shared_read_bloch)) / flat.decays;
+    let a4d = (sector_trace(&flat, 0.5, 0.0358, false, shared_read_delta) - sector_trace(&flat, 0.5, 0.0358, true, shared_read_delta)) / flat.decays;
     ok &= a4 == 0.0;
-    println!("  the record's instrument {:e}; apply_sector {:e}; bloch round trip {:e}", rec, a4, a4b);
+    println!("  the record's instrument {:e}; apply_sector {:e}; bloch round trip {:e}; bloch_minus_identity round trip {:e}", rec, a4, a4b, a4d);
     println!("=== G7's p edges: p = 0 and 1, K in (10, 30, 100), kappa in (0.5, 1, 3), the frame ladder 16 to 512: net per decay ER - RE");
     let (mut nonzero, mut nonzero_b, mut worst_b, mut cases) = (0usize, 0usize, 0.0f64, 0usize);
+    let (mut nonzero_d, mut worst_d, mut plant_min, mut plant_max) = (0usize, 0.0f64, f64::INFINITY, 0.0f64);
+    let (mut tilt_min, mut tilt_max, mut tilt_zero) = ([f64::INFINITY; 2], [0.0f64; 2], [0usize; 2]);
     for kk in [10.0, 30.0, 100.0] {
         let s = source(kk);
         for &nf in FRAME_LADDER.iter() {
@@ -240,12 +267,25 @@ fn exact_rows() -> bool {
                     nonzero += (n != 0.0) as usize;
                     nonzero_b += (nb != 0.0) as usize;
                     worst_b = worst_b.max(nb.abs());
+                    let nd = (sector_trace(&t, p, kap, false, shared_read_delta) - sector_trace(&t, p, kap, true, shared_read_delta)) / t.decays;
+                    nonzero_d += (nd != 0.0) as usize;
+                    worst_d = worst_d.max(nd.abs());
+                    let np = (sector_trace(&t, p, kap, false, plant_offdiag_read) - sector_trace(&t, p, kap, true, plant_offdiag_read)) / t.decays;
+                    plant_min = plant_min.min(np.abs());
+                    plant_max = plant_max.max(np.abs());
+                    for (i, rd) in [plant_offdiag_read_8 as fn(&mut [f64; 3], f64, f64), plant_offdiag_read_6].iter().enumerate() {
+                        let v = ((sector_trace(&t, p, kap, false, *rd) - sector_trace(&t, p, kap, true, *rd)) / t.decays).abs();
+                        tilt_min[i] = tilt_min[i].min(v);
+                        tilt_max[i] = tilt_max[i].max(v);
+                        tilt_zero[i] += (v == 0.0) as usize;
+                    }
                 }
             }
         }
     }
     ok &= nonzero == 0;
-    println!("  {} cases: apply_sector nonzero in {}; bloch round trip nonzero in {}, largest |net| {:e}", cases, nonzero, nonzero_b, worst_b);
+    println!("  {} cases: apply_sector nonzero in {}; bloch round trip nonzero in {}, largest |net| {:e}; bloch_minus_identity round trip nonzero in {}, largest {:e}", cases, nonzero, nonzero_b, worst_b, nonzero_d, worst_d);
+    println!("  the axis tilted off the edge (apply_sector, s2): 1e-12: |net| from {:e} to {:e}; 1e-8: from {:e} to {:e}, zero in {}; 1e-6: from {:e} to {:e}, zero in {} (of {} cases)", plant_min, plant_max, tilt_min[0], tilt_max[0], tilt_zero[0], tilt_min[1], tilt_max[1], tilt_zero[1], cases);
     gate("EXACT rows on the two-sector carrier through the shared path", ok)
 }
 

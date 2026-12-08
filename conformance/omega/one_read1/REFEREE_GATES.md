@@ -30,9 +30,11 @@ Harness faults found and fixed before the gates were read, first outputs kept:
   `3.7e-13`, N4 `1.5e-9`); `bloch_minus_identity(n, 1 - e)`, the same Kraus form written for `R - I`, gives the numbers above.
 
 Two facts for the tiers, found here:
-- N4's residual is the axis's own rounding: `n = (sin chi, 0, cos chi)` has `n . n = 1` only to `1e-16`, so the walk's read leaks
-  `beta (1 - n . n)` along `n`, about `4e-19` a beat against a slowest rate of about `6e-8` at `chi = 15°`, `|q| = 0.05`: a relative
-  `7e-12`. The `1e-12` bar sits below what the axis's representation carries at `15°` and `30°`.
+- N4's residual is the rounding of the read's own matrix entries, not the axis's norm (a first reading here said the axis's norm;
+  `amend1_g9diag.txt` corrects it): `n . n` rounds to exactly `1` in f64 at all six grid angles, and `D_R = -beta (I - n n^T)` carries
+  a few `u beta` in each entry, which fixes the near-origin rate only to a few `u beta` (`|Gamma_walk - Gamma_exact|` up to `2.0e-18`
+  where the rates are `6e-8` to `6e-5`). Amendment 1 (`../ONE_READ1_AMEND1.md`, drafted) sets N4's bar to
+  `max(1e-12 Gamma, 16 u beta)` per rate.
 - The EXACT rows on the two-sector carrier (G2's offset-1 equality, G3's A4, G7's `p` edges) hold bit for bit through the shared
   path's carrier form `apply_sector` (`baryo_exact.txt`: G2 `0` on the three rungs, A4 `0`, the `p` edges `0` in 108 of 108 cases).
   Through a Bloch round trip (`bloch`, then back to `(A, B, X)`) G2 and A4 still read `0`, and the `p` edges read nonzero in 94 of

@@ -104,10 +104,20 @@ The sources are opened in
   or bounded, and the counterexample (a Hadamard step with dephasing) run. Records so far: the identity holds for
   any stepped chain with a commuting family of reads whose start is unchanged by a read and whose result is unchanged
   by a final read; the proof is to be written out, with one chain outside the class run beside one inside it.
-- **75. What a read is, in the engine and in the frame.** Deliverable: one definition both use, with the place where
-  a record becomes irreversible stated, or the two named as different objects. Records so far: in the engine a read
-  multiplies the flavour coherence by `exp(-kappa h)` and leaves the trace, about `2e-6` per frame at the staked
-  point; the definition is to be stated in FRAME.md beside "at a read a particle".
+- **75. What a read is: one read on every floor (ONE-READ-1).** A read is a damping about an axis,
+  `R_n(e) = e I + (1 - e) n n^T`, reversible underneath (a mixture of doing nothing and a half-turn; one step of a
+  thing with a fresh bath). `lean/CIRISHolon/Read.lean` proves what holds for every member of the class: it leaves
+  exactly its axis alone, composes and never undoes, is its own adjoint, gives antimatter's step order with any
+  self-adjoint travel, never lengthens a vector, keeps the count, and carried through a turn is the read about the
+  turned axis. Read from the source, every floor's read is a member: the flavour carrier's `read_matrix`, the
+  two-sector `readop` (on the real states the travel reaches), the keystone's plane read (at `2 exp(-h) - 1`), and
+  the origin left alone by all of them. ONE-READ-1 (`conformance/omega/ONE_READ1_STAKE.md`, frozen 2026-12-07 after
+  one blind review) reproduces each floor's banked number through one shared function and measures, across a fixed
+  grid of axes and strengths, the read moments at large strength and how far every held mode can be shared. The
+  floors share the operation; one axis and one strength for every floor is the first frame's question (campaign
+  117). The opening paper of the new tower is `papers/0`; the plan and its task list are
+  `papers/tower/NEW_TOWER.md`. Next: the tiers the reads run on (WC's axis setter, a carrier of the 36 nodes, a tier
+  for the two-sector walk, the block lane R, which is frozen and building), then the read.
 - **80. The heavy states from a late start.** Deliverable: the walk started at a bath temperature of `4.8e15` GeV with
   no heavy states present, and the excess it leaves (with campaign 74). The excess is fixed near one-eighth of the
   heavy mass.

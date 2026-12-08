@@ -1,0 +1,7 @@
+4e24b0164e63e95b86b0ac24d0f4d278faae3567610a13bddb929d9a057bfb2d  src/held_reads.rs  engine/crates/holon-closure/src/held_reads.rs
+b09054d68778834cd27048c5aaabb6bcf168ab37bdeea7a4612da2abcf391753  src/moving_read.rs  engine/crates/holon-closure/src/moving_read.rs
+4ebadd3469b4572111330aaa1f3cb62170ce1ade85a1ee0a6f3eb89dde3bd098  examples/moving_read1.rs  engine/crates/holon-closure/src/bin/moving_read1.rs
+285f8a32b8889f95b50f5b589e2781297691aed364f17aa659a446946e141927  bound/engine/crates/holon-closure/src/lib.rs  engine/crates/holon-closure/src/lib.rs
+de84b1075dc30d8f14c5a08e23a92aeb8f51604755a62dbd23920310150fe24d  bound/engine/crates/holon-closure/Cargo.toml  engine/crates/holon-closure/Cargo.toml
+23de83168fe5254e40aea5d315126510c6dae2c92d100f2e0738213f9953c9c7  bound/engine/Cargo.lock  engine/Cargo.lock
+abaf1f54eb1196edc91456db701d18cca13b1e636cd04acaafe872dbf500e2f2  bound/engine/rust-toolchain.toml  engine/rust-toolchain.toml

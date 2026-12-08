@@ -22,3 +22,4 @@ holon-render = { path = "../holon-render" }
 # only. Its library is named holon_closure, so it is renamed here; it never meets the workspace's holon-closure by name.
 [dev-dependencies]
 drift1_frozen = { package = "holon-drift1-frozen", path = "../../kernel/frozen/drift1" }
+mr1_frozen = { package = "holon-moving-read1-frozen", path = "../../kernel/frozen/moving_read1" }

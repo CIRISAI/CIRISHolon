@@ -1,0 +1,8 @@
+glibc: ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39; toolchain: rustc 1.95.0 (59807616e 2026-04-14); binary sha256 1685c908e42d6207629e08b72bddffeab59a52b9c8eae211a10b7eccb1018670
+MR1_PHI=3.543173e-15
+XR3(0) g0 (g0.txt, 14 lines): byte for byte (0 s)
+XR3(0) gates (gates.txt, 44 lines): byte for byte (2 s)
+XR3(0) read-a12 (read-a_L12.txt, 5 lines): byte for byte (15 s)
+XR3(0) read-b (read-b.txt.gz, 1557 lines): byte for byte (26 s)
+XR3(0) barx (barx.txt, 19 lines): byte for byte (5 s)
+XR3(0) GREEN

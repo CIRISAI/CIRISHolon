@@ -330,3 +330,30 @@ missed", and it is not shown met. What a clean read needs is the card below its 
 a cooler room, a raised fan curve or a lower power limit set by the lead. That is the lead's call.
 
 **Lane M under SPEC_S1X amendment 1 (`d4e99e73`): letter (a).** XG5 is reported and decides no letter (not read cleanly: this card sets its slowdown flag near 70 C under any load; the figure taken under that flag is 5.30, a lower bound on the card's unthrottled ratio), and every bit gate is green and every plant caught.
+
+# Lane R (the block lane), under SPEC_S1X amendment 2 (`a8079d1a`)
+
+## Step R1. The frozen crate, the referee `walkr` in two modes, XR2 (a), XR3(0): GREEN
+
+The frozen crate `frozen/moving_read1/` holds MOVING-READ-1's instrument at `0c74eddc`:
+- `src/held_reads.rs` (`4e24b016…`) and `src/moving_read.rs` (`b09054d6…`);
+- the record's driver as `examples/moving_read1.rs` (`4ebadd34…`);
+- the build files under `bound/`;
+- `DIGESTS`.
+
+It is its own workspace, excluded from the engine's. The referee is `holon-kernel-ref/src/walkr/`: the bound functions moved source
+for source with lane M's `Mode`; kernel mode differs in closed-list entries (1) (`sin`, `cos`, `exp`) and (5) (the phase reduced in
+integers). The exports' bookkeeping and section 6's scripts are in `walkr/record.rs`.
+
+| gate or plant | read | verdict |
+|---|---|---|
+| digests (section 1) | 7 of 7 equal to amendment 2 and to `0c74eddc` | GREEN |
+| XR2 (a), platform mode against the frozen instrument | block script 792 calls, read script 2,792 calls (every call the referee accepts): 0 differ | GREEN |
+| XR3(0) | `g0.txt`, `gates.txt`, `read-a_L12.txt`, `read-b.txt.gz` (1,557 lines), `barx.txt`: byte for byte, threads 4, `MR1_PHI` as `g0` prints it | GREEN |
+| XR-P8 (platform mode reducing the phase in integers) | XR2 (a) red: 510 read-script calls differ | CAUGHT |
+| XR-P9 (one character of a frozen file changed) | the digest red | CAUGHT |
+
+Reported: `read-a.txt` (`L = 6`) is not in XR3(0)'s list. Its header was printed by the driver before `8c3b34b3`, so the frozen
+driver prints one more phrase on that line ("(box per MOVING_READ1_AMEND2)"); its four other lines are byte-equal. The driver's
+later stages read the floor from the environment (`MR1_PHI`), which `xr3_0.sh` takes from `g0.txt` as printed (`3.543173e-15`).
+Records: `s1x_runs/lane_r/step1_*`.

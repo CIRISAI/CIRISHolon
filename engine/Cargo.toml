@@ -173,6 +173,8 @@ exclude = [
   "crates/h3ere2-eval",
   # SPEC_S1X section 4: the frozen crate of DRIFT-1's instrument, its own workspace (built with --manifest-path).
   "kernel/frozen/drift1",
+  # SPEC_S1X amendment 2: the frozen crate of MOVING-READ-1's instrument (lane R), its own workspace.
+  "kernel/frozen/moving_read1",
 ]
 
 # Consolidated from holon-swarm's and holon-mesh's own (now-removed) `[profile.release]`

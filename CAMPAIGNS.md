@@ -513,7 +513,9 @@ about any sample of material.
   (`FIRST_HEAT2_STAKE.md`, `_D0_RULING.md`, `_AMEND1.md`, `_RESULTS.md`): the frame's ladder is fixed in proper
   time; an empty start on comoving frames leaves nothing; a non-thermal source is out at one Planck length and
   unpriced at the measured width; the two lighter heavy states fall short by `580` and `10.8`. So the excess is made
-  by the heaviest state from the walk's first frame. Owed: campaign 134.
+  by the heaviest state from the walk's first frame. Owed: campaign 134; and the turned start of RIPPLES-1's C4 (the
+  speed limit turned at the first frame, step 10), which RIPPLES-2 stakes: the turn that puts the CMB pivot inside
+  the walk's light cone, and the ladder built causally under it (`stake/ripples2`, drafting).
 - **118. The heavy spectrum, and the neutrino masses with it.** The three light masses and the three heavy states are
   one spectrum through the seesaw. Records so far: `conformance/omega/NU_GAPS1_STAKE.md` (frozen: the ratio of the
   gaps `33.3610`, read against the first result at 0.5 % precision). Deliverable: the light masses derived from the
@@ -541,6 +543,14 @@ about any sample of material.
   the baryon isocurvature from any variation of the start, against the CMB's per-cent limit; the walk's tensor
   spectrum in place of the bound it does not satisfy the assumptions of; the relic gravitons of a bath near the
   Planck temperature (`Delta N_eff` near `0.01`), as a prediction (with campaigns 55 and 117).
+  RIPPLES-1 is frozen (`conformance/omega/RIPPLES1_STAKE.md`, one blind review in two parts, audit ADMITTED). Derived
+  before any run: Pauli exclusion caps every Gaussian fermion state of the walk at white noise, `Delta^2_zeta(k*) <=
+  1e-74` against `2.1e-9` (`Ripples.lean`: `pauli_cap_every_k`, `delta_sq_cap`); only the spread between blocks
+  escapes the cap (`mixture_split`, `spread_nonneg`), and C6, the object's ladder of closed views, supplies it, flat
+  at the pivot's tier to `2e-26` by the closure price's forced fixed point under P-LADDER, P-DELTA-N, P-PRICE and
+  P-FACTOR; the log-ripple of period `ln 3` excludes sharp blocks (`0.281`, 83 times Planck 2018 X's 95 % top) and
+  allows only a window broad in `ln k` (`5.3e-4`); baryon isocurvature `14` and `58` times under the limit. Next:
+  the instrument's lane bound by amendment, then gates and the reads; RIPPLES-2 (the ladder built under C4's turn).
 - **134. The first heat, the arms still to run.** FIRST-HEAT-2's remaining arms are read
   (`FIRST_HEAT2_RESULTS_PART2.md`): the walk started at its own first frame gives the record's excess, apart by
   `1.4e-5` and `3.8e-5` against a bar of `1e-3` (A2); the first frame is at `1.72e18` and `9.2e17` GeV (A1); a

@@ -7,10 +7,11 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 UNIT="$1"; WASM="$(realpath "$2")"; ROOTS="$3"; OUT="$(realpath -m "$4")"; shift 4
 PLANT=""; [ "${1:-}" = "--plant" ] && PLANT="$2"
-FMAD=false; { [ "$PLANT" = "XP22" ] || [ "$PLANT" = "XR-P13" ]; } && FMAD=true
+FMAD=false; { [ "$PLANT" = "XP22" ] || [ "$PLANT" = "XR-P13" ] || [ "$PLANT" = "XK-P9" ]; } && FMAD=true
 DEFS=""; [ "$PLANT" = "XP25" ] && DEFS="-DPLANT_XP25"; [ "$PLANT" = "XR-P16" ] && DEFS="-DPLANT_XRP16"
 case ",$ROOTS," in *,x0_op,*) DEFS="$DEFS -DSXR_X0";; esac
 case ",$ROOTS," in *,xr_div,*) DEFS="$DEFS -DSXR_DIV";; esac
+case ",$ROOTS," in *,sxr_kread_s,*) DEFS="$DEFS -DSXR_KREAD";; esac
 SLOTARG=""; [ "$UNIT" = sxr ] && SLOTARG="--slot"
 case ",$ROOTS," in *,sxm_r20,*) DEFS="$DEFS -DSXM_AMEND2";; esac
 case ",$ROOTS," in *,sxm_r22_init,*) DEFS="$DEFS -DSXM_A22";; esac

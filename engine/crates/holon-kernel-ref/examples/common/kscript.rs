@@ -16,6 +16,8 @@ pub const KH: [f64; 2] = [3.0 / 512.0, 5.0 / 512.0];
 
 /// the host's weights from `h`, by `kraus`'s two expressions, with the kernel's `exp`
 pub fn k_weights(h: f64) -> (f64, f64) {
+    // plant XK-P4 (amendment 5): the host writes the weights of h/2 at a call whose h is h
+    let h = if holon_kernel_ref::walkx::trig::planted("XK-P4") { h / 2.0 } else { h };
     let e = 2.0 * exp(Mode::Kernel, -h) - 1.0;
     (1.0 - ((1.0 + e) / 2.0).sqrt(), ((1.0 - e) / 2.0).sqrt())
 }

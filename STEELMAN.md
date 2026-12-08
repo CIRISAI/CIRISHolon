@@ -432,7 +432,7 @@ that confirm that content confirm the frame as much as the others.
 | neutrino mass values | measured | measured | partly: all three stated with no neutrino measurement, `2.24`, `8.96`, `50.17` meV; the form `1 / g^2` from the moving read and the seesaw; the choice of the three patterns owed |
 | matter over antimatter | open | partly: mechanism, size fitted by a CP phase | partly: mechanism with no CP phase, and antimatter's opposite step order derived from CPT; the loop closes on the measured horizon at tan beta `51.9`, giving `K = 2.86`, the lightest neutrino `2.24` meV and the sum `61.37` meV as outputs |
 | dark energy | measured | measured | derived: `Lambda x cell area = 3 / N^2`, share `(n / N)^2 = 0.685`, `w = -1`; a fixed core and a priced record |
-| dark matter | open | partly: a candidate | derived: the complete sixteen, balanced in every charge, one for each baryon; dark to baryon `16/3 = 5.333` (measured `5.364 +- 0.065`) |
+| dark matter | open | partly: a candidate | derived: the complete sixteen, balanced in every charge, one for each baryon; dark to baryon `16/3`, the sixteen's group-read squared charge against the proton's, a theorem and a run on the walk (`5.3333`, pull `-0.47` against the measured `5.364 +- 0.065`); the mass reading is a campaign (139) |
 | proton stability | derived (an accidental symmetry) | assumed (must be arranged) | derived (stable at tree level behind the wall) |
 | the early universe and its ripples | measured | measured | open (the first frame owes them) |
 
@@ -475,11 +475,15 @@ Worked by hand from pieces already on the record (`conformance/unify/TABLE_ROWS1
 
 - **Dark matter is the complete sixteen.** A baryon is a closed set of three words; the sixteen words of a
   generation together are the larger closed set, with charge and `B - L` each summing to exactly zero. Nothing
-  reads it but gravity. A word of a closed set is a third of a proton, `312.8` MeV, so a sixteen is `5.004` GeV,
-  and with one sixteen for each baryon the dark matter is `16/3 = 5.333` of the baryons: measured
-  `5.364 +- 0.065`. The squared charges of the sixteen also sum to `16/3`. It predicts no direct-detection
-  signal at any mass and one ratio at every epoch. Its two premises are runs: equal cost per word in a closed
-  set, and one sixteen for each baryon (campaign 136).
+  reads it but gravity. Read as a group, a closed set holds exact thirds, and the sixteen's summed squared
+  charge is `16/3` of the proton's: a theorem (`lean/CIRISHolon/Forced.lean`, `squared_charge`, on Step 3's
+  thirds) and a run on the walk (`5.3333`, pull `-0.47` against the measured `5.364 +- 0.065`;
+  `conformance/unify/WORD_COST_RESULTS.md`). With one sixteen for each baryon the dark matter is
+  `16/3 = 5.333` of the baryons. It predicts no direct-detection signal at any mass and one ratio at every
+  epoch. The mass reading is a campaign (139): the walk's upkeep puts the neutron at the proton's cost and the
+  fourteen turning words within `3.05 %` of one another, with the electron and the neutrino on the one corner
+  that does not turn (`origin_no_turn`); the observable that gives a closed set's mass, the ratio and the
+  neutron together, is its run. One sixteen for each baryon is campaign 136's.
 - **The matter of the universe is one measured number.** From `eta = 6.10e-10` alone: baryon density
   `0.02232`, dark density `0.11905`, matter `0.14137`, matter and radiation equal at `1 + z = 3379`; measured
   `0.02237(15)`, `0.1200(12)`, `0.1430(11)`, `3402(26)`. The standard model of cosmology measures four numbers

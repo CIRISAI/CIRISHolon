@@ -294,9 +294,22 @@ The sources are opened in
   cost (`1` against `1.0014`) with the fourteen paid words within `3.05 %` of one another, the electron and the
   neutrino holding at zero rent on the corner that does not turn, a ratio of `4.6192`; in the moving mode the beat
   sector shifts a held word's share by exactly one unit, the sign map's `b` measured on the walk. The shared COMPARE
-  reads CMP-SPLIT: the group-read squared charge carries the ratio and the upkeep carries the neutron. Next: the
-  observable that carries both, staked (the mass of a closed set on the walk); (d); (e); and one tan beta for the
-  join and the top.
+  reads CMP-SPLIT: the group-read squared charge carries the ratio and the upkeep carries the neutron. The fair table's row reads `16/3` as the
+  group-read squared charge, a theorem (`lean/CIRISHolon/Forced.lean`) and a run (ruled 2026-12-07); the records are
+  on main, the tier's code on branch `kernel/wc-build`. Next: campaign 139; (d); (e); and one tan beta for the join
+  and the top.
+
+- **139. The mass of a closed set.** The dark ratio is carried by the sixteen's group-read squared charge (`16/3`,
+  a theorem and a run) and the neutron by the walk's upkeep (`1`); no one observable on the record gives both.
+  Squared charge is not a baryon's mass: it makes the neutron `2/3` of a proton (`Forced.lean`, `squared_charge`).
+  The upkeep is not the dark ratio: it reads `4.6192`, because the electron and the neutrino sit on the one corner
+  that does not turn (`origin_no_turn`) and hold at zero rent, while the fourteen turning words cost the same to
+  `3.05 %` and closing a set adds `5.5 %` a paid word (`conformance/unify/WORD_COST_RESULTS.md`). Deliverable: the
+  walk observable that is a closed set's mass, giving `16/3` for the sixteen over the proton and `1` for the neutron
+  over the proton together, or the proof that the record holds none and what the walk must add. The leads: what a
+  word on the corner that does not turn costs to hold when its closed set is held; the moving read, where the beat
+  sector shifts a held share by exactly one unit; the cross terms of a closed set. Staked after the spine is read
+  (`StraightLine.lean` Step 3, `Forced.lean`), on the certified tier WC.
 
 ### The speed of light
 

@@ -126,6 +126,10 @@ jobs:
       # ladder (the ladder half runs inside ci-gates.sh when its crate is in scope).
       - name: Declarations (registry, vectors)
         run: python3 ../standard/tools/holonc.py --check --vectors
+      # The claims ledger (papers/tower/CLAIMS.tsv) against the papers, STEELMAN.md, CLAUDE.md and
+      # lean/CIRISHolon: its plants first, then the gate. Stdlib Python, no cargo.
+      - name: Claims ledger (plants, then the gate)
+        run: python3 ../Audit/claims_audit.py --self-test && python3 ../Audit/claims_audit.py
       - name: Install WebAssembly targets
         if: needs.scope.outputs.affected != 'NONE'
         run: rustup target add wasm32-unknown-unknown wasm32-wasip1

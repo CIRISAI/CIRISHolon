@@ -40,4 +40,5 @@ import CIRISHolon.ChipLimits
 import CIRISHolon.OffsetWalk
 import CIRISHolon.Forced
 import CIRISHolon.Read
+import CIRISHolon.OneClass
 import CIRISHolon.Tower

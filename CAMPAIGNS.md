@@ -792,6 +792,20 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
   Eight gates green, eleven of eleven plants convicted. BARRINGTON-3, the walk with no outside hand (an autonomous
   spatial walk, Raussendorf's quantum cellular automaton, a time-independent three-particle NAND walk), is drafted
   (`f1df67f1`) with its blind review in (`0f2de316`, seven fixes before it freezes); the fixes are in progress.
+  Next in the line, BARRINGTON-2 to the kernel (B2-BRIDGE): B2 is its own tier on its own carrier, the spin space
+  `(C^2)^(n+1)` with position dropped, on `omega/barrington2` (7 ahead of main, 54 behind). The bridge shows that
+  the certified kernel, tiers S0 to S4, realizes B2's generators through its own transitions under one stated
+  encoding, or names the smallest explicit extension it needs. Its run, stake first: freeze the S0 to S4 baseline
+  (commit, pins, results); bring B2 forward onto current main as an isolated module, not a merge of the old branch
+  and not copied into the S fragments; write the operator correspondence for the single-thing frame `U(k)`, the
+  reversible read `U_read(n, g)`, the contact `K(g)` and the controlled frames `W(a)`, `W(x)`, `W(y)`, `W(c)`;
+  derive the coupling from the kernel's own read or its two-walker scattering, since B2's exact arm sits at
+  `g = pi/4` by choice; then a three-way differential read, the S0 to S4 kernel, B2's tier and the QVM, on the same
+  encoded states and observables, exact where the arithmetic allows and with derived bounds elsewhere. The QVM is
+  one of the independent implementations the kernel's own interaction algebra is checked against, not the place B2
+  is added. Kills: a generator with no kernel realization under the encoding names the extension; a coupling the
+  kernel cannot reach names the gap. BARRINGTON-3 then carries what the bridge leaves outside: the clock, the pair
+  routing and position-space contact.
   Then the line's last two parts: where the walk sits among the complexity classes, and what it says on P and NP,
   each tested against relativization, natural proofs and algebrization.
 

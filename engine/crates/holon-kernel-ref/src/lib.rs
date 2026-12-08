@@ -24,6 +24,11 @@ pub mod walkx;
 // S1X amendment 2 (lane R): the block lane referee.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod walkr;
+// SPEC_TS: the two-sector tier referee (platform and kernel modes); its kernel mode reads atom4's exponential, so the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod two_sector;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod two_sector_scripts;
 
 use holon_closure::walk::Walk;
 use holon_draw::{Instance, Kind};

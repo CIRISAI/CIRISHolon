@@ -270,7 +270,7 @@ let q4note = '';
 // ---- Q7 ----------------------------------------------------------------
 if (importCount !== 0) fail('Q7', `module declares ${importCount} imports`);
 const pagesAfter = mem.buffer.byteLength / 65536;
-if (pagesBefore !== 525 || pagesAfter !== 525) fail('Q7', `memory pages before=${pagesBefore} after=${pagesAfter}, want 525`);
+if (pagesBefore !== 910 || pagesAfter !== 910) fail('Q7', `memory pages before=${pagesBefore} after=${pagesAfter}, want 910`);
 
 // ---- report ------------------------------------------------------------
 const notes = {

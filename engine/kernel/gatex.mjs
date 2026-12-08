@@ -1,5 +1,5 @@
 // SPEC_S1X XG1 (bits): every pin of section 6 (pinsx.json, written by holon-kernel-ref's pinx.rs in kernel mode) from the kernel equals
-// the referee's; and XG4's regime lines (no import, memory 525 525 before and after, the tier's exports present).
+// the referee's; and XG4's regime lines (no import, memory 910 910 before and after, the tier's exports present).
 // usage: node gatex.mjs [kernel.wasm] [pinsx.json]      exit 0 green, 1 red; one line per check.
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -123,8 +123,8 @@ const pagesAfter = mem.buffer.byteLength / 65536;
 const printed = execFileSync('wasm-tools', ['print', wasmPath], { maxBuffer: 1 << 28 }).toString();
 const nGrow = (printed.match(/memory\.grow/g) || []).length;
 const memLine = (printed.match(/\(memory \(;0;\)[^\n]*/) || [''])[0];
-const reg = imports.length === 0 && pagesBefore === 525 && pagesAfter === 525 && nGrow === 0 && /525 525/.test(memLine);
-say(`XG4 regime (this tier): imports ${imports.length}, memory.grow ${nGrow}, ${memLine.trim()}, memory ${pagesBefore} -> ${pagesAfter} pages (want 525)`);
+const reg = imports.length === 0 && pagesBefore === 910 && pagesAfter === 910 && nGrow === 0 && /910 910/.test(memLine);
+say(`XG4 regime (this tier): imports ${imports.length}, memory.grow ${nGrow}, ${memLine.trim()}, memory ${pagesBefore} -> ${pagesAfter} pages (want 910)`);
 if (!reg) bad.push('regime');
 say(bad.length ? `XG1 RED: ${bad.join('; ')}` : 'XG1 GREEN');
 process.exit(bad.length ? 1 : 0);

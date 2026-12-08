@@ -175,6 +175,8 @@ exclude = [
   "kernel/frozen/drift1",
   # SPEC_S1X amendment 2: the frozen crate of MOVING-READ-1's instrument (lane R), its own workspace.
   "kernel/frozen/moving_read1",
+  # SPEC_TS section 1: the three frozen crates of the two-sector instrument and the shared read, each its own workspace.
+  "kernel/frozen/two_sector1",
 ]
 
 # Consolidated from holon-swarm's and holon-mesh's own (now-removed) `[profile.release]`

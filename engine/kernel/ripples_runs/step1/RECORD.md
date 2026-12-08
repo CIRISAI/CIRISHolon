@@ -32,14 +32,17 @@ sha256 `38f27f931caf205010f588208a8834626e9fe543f4c434adca08e43eda0e06dc`.
 - XC-P5 (the transform's `c1` and `c2` exchanged): XC2 (F) RED (`1.478` relative against the direct sum). Caught.
 - XD-P2 (`KTAB` with `P_1^+-` conjugated): XD2 RED (28 entries differ from the exact build; KBLD against KTAB RED; the turn
   clause 28 differ). Caught.
-- XC-P4 (Jacobi's `A_kp` update with `e` in place of its conjugate): `gatec_ref` exits `101`. The planted rotation gives NaN
-  eigenvalues and the gate panics sorting them (`gatec_ref.rs` line 95, `partial_cmp(..).unwrap()`) before XC2 (J) prints its
-  line, so the plant stops the gate but no `XC2 RED` line is written. **This is a fault in the gate:** XC2 (J) must count a
-  non-finite eigenvalue as a red row. The fix (a NaN-safe comparison and a RED row for a non-finite eigenvalue) is owed,
-  committed alone with a note saying what was seen here, before the rerun of XC-P4. No bar moves.
+- XC-P4 (Jacobi's `A_kp` update with `e` in place of its conjugate): on the initial run (`f4430742`), the planted rotation gave
+  NaN eigenvalues and `gatec_ref` panicked at `gatec_ref.rs:95` (`partial_cmp(..).unwrap()`, exit `101`) before XC2 (J) printed.
+  Gate fix committed alone at `52f7c67f` (check finiteness first, sort with `f64::total_cmp`, count and print non-finite
+  eigenvalues as RED rows; no bar or green result changed). Rerun through `grace-sched`: unplanted gates GREEN and line-for-line
+  identical to `gates_none.log`, both pin SHA-256 digests unchanged; XC-P4 turns XC2 (J) RED (73 RED rows of 147, largest finite
+  diff `7.024e-1`, largest diff/bar `1.275e10`, 1 non-finite eigenvalue at `L=144 R=64 axis=0 state=2 rule=0 drop=-1 (72,3)`
+  sweeps 64; `XC2 RED`, exit `1`). Caught. XC-P3 (`XC0 RED`), XC-P5 (`XC2 RED`) and XD-P2 (`XD2 RED`) rerun on the fixed gate
+  all convict with the same numbers.
 
-Step 1's outcome: every gate GREEN on the unplanted referee; three of four plants caught by their gate's RED line; XC-P4 stopped
-by a panic of the gate, the gate's fix owed. Step 1 is not certified until XC-P4 is rerun on the fixed gate.
+Step 1's outcome: **CERTIFIED.** Every gate GREEN on the unplanted referee (identical after `52f7c67f`), and all four plants
+(XC-P3, XC-P4, XC-P5, XD-P2) caught by their gate's RED line.
 
 ## The binding reading of XC2 (T)'s bar
 

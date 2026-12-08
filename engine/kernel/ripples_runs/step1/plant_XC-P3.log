@@ -18,7 +18,7 @@ warning: value assigned to `last_delta` is never read
 warning: value assigned to `theta` is never read
    --> crates/holon-chem/src/heitler_london.rs:695:10
     |
-695 |     let (mut theta, mut x, mut res) = (0.0f64, vec![0.0f64; n], f64::INFINITY);
+695 |     let (mut theta, mut x, mut res) = (0.0f64, vec![0.0f64; n], f64::IN...
     |          ^^^^^^^^^
     |
     = help: maybe it is overwritten before being read?
@@ -26,7 +26,7 @@ warning: value assigned to `theta` is never read
 warning: value assigned to `x` is never read
    --> crates/holon-chem/src/heitler_london.rs:695:21
     |
-695 |     let (mut theta, mut x, mut res) = (0.0f64, vec![0.0f64; n], f64::INFINITY);
+695 |     let (mut theta, mut x, mut res) = (0.0f64, vec![0.0f64; n], f64::IN...
     |                     ^^^^^
     |
     = help: maybe it is overwritten before being read?
@@ -34,7 +34,7 @@ warning: value assigned to `x` is never read
 warning: value assigned to `res` is never read
    --> crates/holon-chem/src/heitler_london.rs:695:28
     |
-695 |     let (mut theta, mut x, mut res) = (0.0f64, vec![0.0f64; n], f64::INFINITY);
+695 |     let (mut theta, mut x, mut res) = (0.0f64, vec![0.0f64; n], f64::IN...
     |                            ^^^^^^^
     |
     = help: maybe it is overwritten before being read?
@@ -58,16 +58,16 @@ warning: value assigned to `monomers` is never read
 warning: variable `cA` should have a snake case name
    --> crates/holon-chem/src/heitler_london.rs:853:13
     |
-853 |         let cA = st.sa.sol.vector[ja * spa.strides[0] + ka * spa.strides[1]];
-    |             ^^ help: convert the identifier to snake case: `c_a`
+853 | ...   let cA = st.sa.sol.vector[ja * spa.strides[0] + ka * spa.strides[...
+    |           ^^ help: convert the identifier to snake case: `c_a`
     |
     = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
 
 warning: variable `cB` should have a snake case name
    --> crates/holon-chem/src/heitler_london.rs:854:13
     |
-854 |         let cB = st.sb.sol.vector[jb * spb.strides[0] + kb * spb.strides[1]];
-    |             ^^ help: convert the identifier to snake case: `c_b`
+854 | ...   let cB = st.sb.sol.vector[jb * spb.strides[0] + kb * spb.strides[...
+    |           ^^ help: convert the identifier to snake case: `c_b`
 
 warning: function pointer comparisons do not produce meaningful results since their addresses are not guaranteed to be unique
    --> crates/holon-chem/src/tower.rs:357:5

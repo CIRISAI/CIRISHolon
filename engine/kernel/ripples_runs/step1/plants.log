@@ -1,9 +1,215 @@
-grace-sched: 143011-231bf0 queued: holon:RIPPLES lane C step1 plants, peak 4 GB (declared), cap 5.5 GB, low
-grace-sched: 143011-231bf0 waits: 4 jobs running, the most this box runs at once
-grace-sched: 143011-231bf0 running (cap 5.5 GB, KSM merge on): bash kernel/ripples_runs/step1/plants_step1.sh
+grace-sched: 153020-66ab07 queued: holon:ripples lanes step1 plants, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 153020-66ab07 running (cap 3.5 GB, KSM merge on): bash -c 
+set -u
+T=/home/emoore/CIRISHolon/.claude/wt-ripples-lanes/target
+D=kernel/ripples_runs/step1
+for P in XC-P4 XC-P3 XC-P5 XD-P2; do
+  {
+    RUSTC_WRAPPER= CARGO_TARGET_DIR="$T" CARGO_BUILD_JOBS
+XC-P4 caught (XC2 RED)
 XC-P3 caught (XC0 RED)
-XC-P4 NOT caught
 XC-P5 caught (XC2 RED)
 XD-P2 caught (XD2 RED)
+warning: value assigned to `last_delta` is never read
+   --> crates/holon-chem/src/density_embed.rs:254:26
+    |
+254 |     let mut last_delta = f64::INFINITY;
+    |                          ^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `theta` is never read
+   --> crates/holon-chem/src/heitler_london.rs:695:10
+    |
+695 |     let (mut theta, mut x, mut res) = (0.0f64, vec![0.0f64; n], f64::IN...
+    |          ^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `x` is never read
+   --> crates/holon-chem/src/heitler_london.rs:695:21
+    |
+695 |     let (mut theta, mut x, mut res) = (0.0f64, vec![0.0f64; n], f64::IN...
+    |                     ^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `res` is never read
+   --> crates/holon-chem/src/heitler_london.rs:695:28
+    |
+695 |     let (mut theta, mut x, mut res) = (0.0f64, vec![0.0f64; n], f64::IN...
+    |                            ^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `last_delta` is never read
+  --> crates/holon-chem/src/seam.rs:55:26
+   |
+55 |     let mut last_delta = f64::INFINITY;
+   |                          ^^^^^^^^^^^^^
+   |
+   = help: maybe it is overwritten before being read?
+
+warning: value assigned to `monomers` is never read
+  --> crates/holon-chem/src/seam.rs:56:24
+   |
+56 |     let mut monomers = Vec::new();
+   |                        ^^^^^^^^^^
+   |
+   = help: maybe it is overwritten before being read?
+
+warning: variable `cA` should have a snake case name
+   --> crates/holon-chem/src/heitler_london.rs:853:13
+    |
+853 | ...   let cA = st.sa.sol.vector[ja * spa.strides[0] + ka * spa.strides[...
+    |           ^^ help: convert the identifier to snake case: `c_a`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: variable `cB` should have a snake case name
+   --> crates/holon-chem/src/heitler_london.rs:854:13
+    |
+854 | ...   let cB = st.sb.sol.vector[jb * spb.strides[0] + kb * spb.strides[...
+    |           ^^ help: convert the identifier to snake case: `c_b`
+
+warning: function pointer comparisons do not produce meaningful results since their addresses are not guaranteed to be unique
+   --> crates/holon-chem/src/tower.rs:357:5
+    |
+355 | #[derive(Clone, Debug, PartialEq)]
+    |                        --------- in this derive macro expansion
+356 | pub struct ClassicalPotentialOp {
+357 |     pub pair_energy_fn: Option<fn(r: f64) -> f64>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: the address of the same function can vary between different codegen units
+    = note: furthermore, different functions could have the same address after being merged together
+    = note: for more information visit <https://doc.rust-lang.org/nightly/core/ptr/fn.fn_addr_eq.html>
+    = note: `#[warn(unpredictable_function_pointer_comparisons)]` on by default
+
+warning: function pointer comparisons do not produce meaningful results since their addresses are not guaranteed to be unique
+   --> crates/holon-chem/src/tower.rs:480:5
+    |
+478 | #[derive(Clone, Debug, PartialEq)]
+    |                        --------- in this derive macro expansion
+479 | pub struct RingPolymerOp {
+480 |     pub pair_energy_fn: Option<fn(r: f64) -> f64>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: the address of the same function can vary between different codegen units
+    = note: furthermore, different functions could have the same address after being merged together
+    = note: for more information visit <https://doc.rust-lang.org/nightly/core/ptr/fn.fn_addr_eq.html>
+
+warning: unused variable: `d`
+   --> crates/holon/src/cyclo.rs:180:13
+    |
+180 |         let d = self.c.len();
+    |             ^ help: if this is intentional, prefix it with an underscore: `_d`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `R_GAS_SI` is never used
+  --> crates/holon-render/src/km_world.rs:48:7
+   |
+48 | const R_GAS_SI: f64 = 8.314_462_618; // J / (mol * K)
+   |       ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `P_ATM_PA` is never used
+  --> crates/holon-render/src/km_world.rs:49:7
+   |
+49 | const P_ATM_PA: f64 = 101_325.0; // Pa / atm
+   |       ^^^^^^^^
+
+warning: unused import: `holon_baryo::walk::*`
+ --> kernel/frozen/two_sector1/spans/src/x_dilated.rs:2:5
+  |
+2 | use holon_baryo::walk::*;
+  |     ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `holon_baryo::walk::*`
+ --> kernel/frozen/two_sector1/spans/src/x_sixteen.rs:2:5
+  |
+2 | use holon_baryo::walk::*;
+  |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `holon_baryo::walk::*`
+ --> kernel/frozen/two_sector1/spans/src/x_words.rs:2:5
+  |
+2 | use holon_baryo::walk::*;
+  |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `pl`
+   --> crates/holon-unify/src/lorentz.rs:962:9
+    |
+962 |     let pl = add3(p, l);
+    |         ^^ help: if this is intentional, prefix it with an underscore: `_pl`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/holon-unify/src/masses.rs:181:9
+    |
+181 |     let mut seg = |a: &mut f64, lm: &mut f64, from: f64, to: f64, nf: f64| {
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable pattern
+   --> crates/holon-unify/src/boundary.rs:484:13
+    |
+484 |             Err(e) => Err(e),
+    |             ^^^^^^ no value can reach this
+    |
+note: multiple earlier patterns match some of the same values
+   --> crates/holon-unify/src/boundary.rs:484:13
+    |
+480 |             Err(Refuse::OutOfRange(_)) => Ok(1.0),
+    |             -------------------------- matches some of the same values
+...
+483 |             Err(Refuse::NotFinite(_)) => Ok(1.0),
+    |             ------------------------- matches some of the same values
+484 |             Err(e) => Err(e),
+    |             ^^^^^^ collectively making this unreachable
+    = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: unnecessary parentheses around assigned value
+   --> crates/holon-kernel-ref/src/loop1.rs:481:17
+    |
+481 |         let q = ((((sa[0] + sa[1]) + sa[2]) - (((sa[0] * sa[1]) + (sa[0] * sa[2])) + (sa[1] * sa[2]))) + ((sa[0] * sa[1]) * sa[2]));
+    |                 ^                                                                                                                 ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+481 -         let q = ((((sa[0] + sa[1]) + sa[2]) - (((sa[0] * sa[1]) + (sa[0] * sa[2])) + (sa[1] * sa[2]))) + ((sa[0] * sa[1]) * sa[2]));
+481 +         let q = (((sa[0] + sa[1]) + sa[2]) - (((sa[0] * sa[1]) + (sa[0] * sa[2])) + (sa[1] * sa[2]))) + ((sa[0] * sa[1]) * sa[2]);
+    |
+
+warning: unnecessary parentheses around assigned value
+   --> crates/holon-kernel-ref/src/loop1.rs:605:29
+    |
+605 |                     let w = (((((k.gw[i] * k.gw[j]) * k.gw[kk]) * h[0]) * h[1]) * h[2]);
+    |                             ^                                                         ^
+    |
+help: remove these parentheses
+    |
+605 -                     let w = (((((k.gw[i] * k.gw[j]) * k.gw[kk]) * h[0]) * h[1]) * h[2]);
+605 +                     let w = ((((k.gw[i] * k.gw[j]) * k.gw[kk]) * h[0]) * h[1]) * h[2];
+    |
+
+warning: unused import: `beat_from_n`
+ --> crates/holon-kernel-ref/src/walkr/record.rs:5:13
+  |
+5 | use super::{beat_from_n, block_vec, clear_refused, take_refused, Block, Channel, Mode, C};
+  |             ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
 rebuilt unplanted
-grace-sched: 143011-231bf0 done: rc 0, 79 s, need 0.53 GB (memory.peak 1.15, estimate 4)
+grace-sched: 153020-66ab07 done: rc 0, 55 s, need 0.54 GB (memory.peak 0.92, estimate 2)

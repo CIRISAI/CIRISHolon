@@ -600,3 +600,52 @@ the referee is built with `S1X_PLANT=XK-P5` and read by `gatek_tol`, platform mo
 - **XK3 turns red when read past that refusal.** Using `kraus`'s arithmetic without its checks, 861 of 1,920 applications are over
   the bar. The largest is `7.27` times `X3 |RHO|_F`, and the fidelity's largest is `23.0` times. The review's scaling put it at
   about 8 times.
+
+### Amendment 5: the device (XK4): GREEN
+
+The device lane carries `OP_KREAD = 19`, translated from the fragment's `$sxr_kread_s`. It is one launch, and one thread owns the
+block's slot. The host pins the scratch (`OP_PINSCR = 22`) and `RHO` in full (`OP_PINRHOFULL = 23`); amendment 6 holds 20 and 21.
+
+The build is PTX `c91ada04…`, leaves `7272cc51…`, from kernel `7a6214de`. The PTX gate is green: 1,621 f64 operations, all
+`.rn`, and no `fma` or `mad` on f64.
+
+All 13,312 calls of stage `k` (kread 6,702, beside 6,582, krefuse 28) equal the kernel's bit for bit at all six launch shapes, and
+the first shape's two runs are byte-identical.
+
+The run was made in slices, because the 83 C watchdog stopped the first whole run after 80 seconds. There were 7 slices of one to
+four segments, each slice at the seven shape runs, each run its own device job started at or below 75 C. The watchdog stopped 6
+of the 49 runs, and each passed on its rerun. No temperature mark was moved. The record is `s1x_runs/amend5/xk4_slices.txt`.
+
+### Amendment 5: the plants: every one caught
+
+| plant | gate | read |
+|---|---|---|
+| XK-P1 (`K0`'s weight `+c0`) | XK1 and XK6 | XK1: kread 4,186 of 6,702 as pinned, the first difference at the first scratch pin; XK6 red |
+| XK-P2 (`dag` without the conjugate) | XK1 | kread 4,579 of 6,702 as pinned |
+| XK-P3 (`K0.mul(RHO)`'s `k` falling) | XK1 | kread 4,841 of 6,702 as pinned |
+| XK-P4 (the host's weights of `h/2`) | XK1 | The unplanted kernel against the planted writer's pins: kread 4,198 of 6,702 as pinned |
+| XK-P5 (`C1` moved `1e-8`, kernel mode) | XK3 | 861 of 1,920 applications over `X3 \|RHO\|_F`; the largest is `7.27` times, the fidelity's largest `23.0` times |
+| XK-P6 (the device's `A.mul(A)` with `k` falling) | XK4 | 339 of 2,762 calls differ on slice 0:2, the first at the first scratch pin |
+| XK-P7 (an import; a `memory.grow` in a dead function) | XK5 | Both caught: the import fails instantiation, and the regime line turns red |
+| XK-P8 (`Y` written over `RHO` before `Z`) | XK1 | kread 4,550 of 6,702 as pinned |
+| XK-P9 (the device built with `-fmad=true`) | XK4 (the PTX gate) | 270 `fma.rn.f64` and 1,076 f64 operations without `.rn`: RED |
+
+The controls, the unplanted copy through the same scripts, are green. The kernel plants are in
+`s1x_runs/amend5/plants_kernel.txt`.
+
+**What convicts XK-P5.** XK3 convicts it, on its own read. At every application, XK3 compares platform-mode `kread` with planted
+kernel-mode `kread` on the same state. Both sides use `kraus`'s arithmetic: `K0 = I + A2 (-c0)` and `K1 = A s1`, then `apply`. The
+read takes that arithmetic without `kraus`'s refusal checks, so the comparison is the gate's comparison and nothing else. It is
+over the bar at 861 of 1,920 applications.
+
+`kraus`'s own projector check also refuses the planted `A`, at `|A2 A2 - A2| = 1.205e-11` against its `1e-12`. That is a second
+conviction, independent of XK3. The plant's conviction does not rest on it.
+
+## Amendment 5's outcome: (a), certified with the device
+
+XK0, XK1, XK3, XK4, XK5 and XK6 are green, and every plant from XK-P1 to XK-P9 is caught. XK2 is printed: platform-mode `kread` is
+`one_read::apply(&one_read::kraus(&A, e)?, &RHO)` by construction.
+
+Lane R now reads through `sxr_kread` on the kernel (`7a6214de`) and on the device, bit for bit with the referee. On the kernel,
+the two operation orders, `kread` and `Block::read`, agree within `4.1e-2` of `t E_R` after `t` periods (XK6), off ONE-READ-1's
+staked points. ONE-READ-1's G4-op is read on this tier.

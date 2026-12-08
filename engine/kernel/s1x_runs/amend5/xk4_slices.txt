@@ -1,0 +1,168 @@
+build: ptx_gate=GREEN; ptx_f64_arith=1621 ptx_f64_without_rn=0 ptx_fma_mad_rcp_approx=0; ptx_allowed: int_mad_lo_hi=31 rcp_rn_f64=6 div_one_sites=3 (amendment 3); ptx c91ada04f879e4c72fd9132dd6d96e70a293b49b62e967b06ef1f9322a154ed9; leaves 7272cc5115496a81cf23f49d585399d55001d72012dc8eb17988c524508eb17c; wasm 7a6214de8c4accbfddfb90930a930ce4e3977d5f864faac030c981bd49f1cf6c; Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 ; driver 580.142; plant none
+build: ptx_forms: mad.lo.s32 31; rcp.rn.f64 6; 
+XK4 build GREEN
+[0:4 s0 try 1]   shape (block 64, grid 1, 1 launch): kread 5380/5380; 0 differ
+[0:4 s0 try 1] XK4 GREEN
+[0:4 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 115, max temperature 81 C, thermal/power throttle flags during the run 0x24
+[0:4 s1 try 1]   shape (block 128, grid largest, 1 launch): kread 5380/5380; 0 differ
+[0:4 s1 try 1] XK4 GREEN
+[0:4 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 115, max temperature 80 C, thermal/power throttle flags during the run 0x24
+[0:4 s2 try 1]   shape (block 256, grid 127, 1 launch): kread 5380/5380; 0 differ
+[0:4 s2 try 1] XK4 GREEN
+[0:4 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 114, max temperature 80 C, thermal/power throttle flags during the run 0x24
+[0:4 s3 try 1]   shape (block 1024, grid largest, 1 launch): kread 5380/5380; 0 differ
+[0:4 s3 try 1] XK4 GREEN
+[0:4 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 114, max temperature 80 C, thermal/power throttle flags during the run 0x24
+[0:4 s4 try 1]   shape (block 256, grid largest, 2 launches): kread 5380/5380; 0 differ
+[0:4 s4 try 1] XK4 GREEN
+[0:4 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 115, max temperature 80 C, thermal/power throttle flags during the run 0x24
+[0:4 s5 try 1]   shape (block 128, grid largest, 5 launches): kread 5380/5380; 0 differ
+[0:4 s5 try 1] XK4 GREEN
+[0:4 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 211, max temperature 81 C, thermal/power throttle flags during the run 0x24
+[0:4 s6 try 1]   shape (block 64, grid 1, 1 launch): kread 5380/5380; 0 differ
+[0:4 s6 try 1] XK4 GREEN
+[0:4 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 117, max temperature 81 C, thermal/power throttle flags during the run 0x24
+[0:4] twice: byte-identical
+[4:5 s0 try 1] GPU_RUN STOP at 83 C: the run is stopped
+[4:5 s0 try 1] GPU_RUN mode bit attempt 1: rc 143, samples 231, max temperature 83 C, thermal/power throttle flags during the run 0x24
+[4:5 s0 try 2]   shape (block 64, grid 1, 1 launch): kread 661/661; 0 differ
+[4:5 s0 try 2] XK4 GREEN
+[4:5 s0 try 2] GPU_RUN mode bit attempt 1: rc 0, samples 279, max temperature 82 C, thermal/power throttle flags during the run 0x0
+[4:5 s1 try 1]   shape (block 128, grid largest, 1 launch): kread 661/661; 0 differ
+[4:5 s1 try 1] XK4 GREEN
+[4:5 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 279, max temperature 82 C, thermal/power throttle flags during the run 0x0
+[4:5 s2 try 1]   shape (block 256, grid 127, 1 launch): kread 661/661; 0 differ
+[4:5 s2 try 1] XK4 GREEN
+[4:5 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 282, max temperature 82 C, thermal/power throttle flags during the run 0x0
+[4:5 s3 try 1]   shape (block 1024, grid largest, 1 launch): kread 661/661; 0 differ
+[4:5 s3 try 1] XK4 GREEN
+[4:5 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 279, max temperature 82 C, thermal/power throttle flags during the run 0x0
+[4:5 s4 try 1] GPU_RUN STOP at 83 C: the run is stopped
+[4:5 s4 try 1] GPU_RUN mode bit attempt 1: rc 143, samples 195, max temperature 83 C, thermal/power throttle flags during the run 0x24
+[4:5 s4 try 2] GPU_RUN STOP at 83 C: the run is stopped
+[4:5 s4 try 2] GPU_RUN mode bit attempt 1: rc 143, samples 215, max temperature 83 C, thermal/power throttle flags during the run 0x24
+[4:5 s4 try 3]   shape (block 256, grid largest, 2 launches): kread 661/661; 0 differ
+[4:5 s4 try 3] XK4 GREEN
+[4:5 s4 try 3] GPU_RUN mode bit attempt 1: rc 0, samples 278, max temperature 82 C, thermal/power throttle flags during the run 0x24
+[4:5 s5 try 1] GPU_RUN STOP at 83 C: the run is stopped
+[4:5 s5 try 1] GPU_RUN mode bit attempt 1: rc 143, samples 266, max temperature 83 C, thermal/power throttle flags during the run 0x24
+[4:5 s5 try 2]   shape (block 128, grid largest, 5 launches): kread 661/661; 0 differ
+[4:5 s5 try 2] XK4 GREEN
+[4:5 s5 try 2] GPU_RUN mode bit attempt 1: rc 0, samples 280, max temperature 82 C, thermal/power throttle flags during the run 0x24
+[4:5 s6 try 1]   shape (block 64, grid 1, 1 launch): kread 661/661; 0 differ
+[4:5 s6 try 1] XK4 GREEN
+[4:5 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 280, max temperature 82 C, thermal/power throttle flags during the run 0x24
+[4:5] twice: byte-identical
+[5:6 s0 try 1]   shape (block 64, grid 1, 1 launch): kread 661/661; 0 differ
+[5:6 s0 try 1] XK4 GREEN
+[5:6 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 275, max temperature 82 C, thermal/power throttle flags during the run 0x0
+[5:6 s1 try 1]   shape (block 128, grid largest, 1 launch): kread 661/661; 0 differ
+[5:6 s1 try 1] XK4 GREEN
+[5:6 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 274, max temperature 81 C, thermal/power throttle flags during the run 0x24
+[5:6 s2 try 1]   shape (block 256, grid 127, 1 launch): kread 661/661; 0 differ
+[5:6 s2 try 1] XK4 GREEN
+[5:6 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 272, max temperature 78 C, thermal/power throttle flags during the run 0x24
+[5:6 s3 try 1] GPU_RUN STOP at 83 C: the run is stopped
+[5:6 s3 try 1] GPU_RUN mode bit attempt 1: rc 143, samples 246, max temperature 83 C, thermal/power throttle flags during the run 0x24
+[5:6 s3 try 2]   shape (block 1024, grid largest, 1 launch): kread 661/661; 0 differ
+[5:6 s3 try 2] XK4 GREEN
+[5:6 s3 try 2] GPU_RUN mode bit attempt 1: rc 0, samples 274, max temperature 82 C, thermal/power throttle flags during the run 0x0
+[5:6 s4 try 1]   shape (block 256, grid largest, 2 launches): kread 661/661; 0 differ
+[5:6 s4 try 1] XK4 GREEN
+[5:6 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 274, max temperature 82 C, thermal/power throttle flags during the run 0x24
+[5:6 s5 try 1]   shape (block 128, grid largest, 5 launches): kread 661/661; 0 differ
+[5:6 s5 try 1] XK4 GREEN
+[5:6 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 274, max temperature 81 C, thermal/power throttle flags during the run 0x0
+[5:6 s6 try 1]   shape (block 64, grid 1, 1 launch): kread 661/661; 0 differ
+[5:6 s6 try 1] XK4 GREEN
+[5:6 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 274, max temperature 82 C, thermal/power throttle flags during the run 0x24
+[5:6] twice: byte-identical
+[6:10 s0 try 1]   shape (block 64, grid 1, 1 launch): beside 5284/5284; 0 differ
+[6:10 s0 try 1] XK4 GREEN
+[6:10 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 77 C, thermal/power throttle flags during the run 0x24
+[6:10 s1 try 1]   shape (block 128, grid largest, 1 launch): beside 5284/5284; 0 differ
+[6:10 s1 try 1] XK4 GREEN
+[6:10 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[6:10 s2 try 1]   shape (block 256, grid 127, 1 launch): beside 5284/5284; 0 differ
+[6:10 s2 try 1] XK4 GREEN
+[6:10 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 77 C, thermal/power throttle flags during the run 0x0
+[6:10 s3 try 1]   shape (block 1024, grid largest, 1 launch): beside 5284/5284; 0 differ
+[6:10 s3 try 1] XK4 GREEN
+[6:10 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x0
+[6:10 s4 try 1]   shape (block 256, grid largest, 2 launches): beside 5284/5284; 0 differ
+[6:10 s4 try 1] XK4 GREEN
+[6:10 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 77 C, thermal/power throttle flags during the run 0x24
+[6:10 s5 try 1]   shape (block 128, grid largest, 5 launches): beside 5284/5284; 0 differ
+[6:10 s5 try 1] XK4 GREEN
+[6:10 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 13, max temperature 78 C, thermal/power throttle flags during the run 0x0
+[6:10 s6 try 1]   shape (block 64, grid 1, 1 launch): beside 5284/5284; 0 differ
+[6:10 s6 try 1] XK4 GREEN
+[6:10 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x0
+[6:10] twice: byte-identical
+[10:11 s0 try 1]   shape (block 64, grid 1, 1 launch): beside 649/649; 0 differ
+[10:11 s0 try 1] XK4 GREEN
+[10:11 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[10:11 s1 try 1]   shape (block 128, grid largest, 1 launch): beside 649/649; 0 differ
+[10:11 s1 try 1] XK4 GREEN
+[10:11 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[10:11 s2 try 1]   shape (block 256, grid 127, 1 launch): beside 649/649; 0 differ
+[10:11 s2 try 1] XK4 GREEN
+[10:11 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 74 C, thermal/power throttle flags during the run 0x24
+[10:11 s3 try 1]   shape (block 1024, grid largest, 1 launch): beside 649/649; 0 differ
+[10:11 s3 try 1] XK4 GREEN
+[10:11 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[10:11 s4 try 1]   shape (block 256, grid largest, 2 launches): beside 649/649; 0 differ
+[10:11 s4 try 1] XK4 GREEN
+[10:11 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[10:11 s5 try 1]   shape (block 128, grid largest, 5 launches): beside 649/649; 0 differ
+[10:11 s5 try 1] XK4 GREEN
+[10:11 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[10:11 s6 try 1]   shape (block 64, grid 1, 1 launch): beside 649/649; 0 differ
+[10:11 s6 try 1] XK4 GREEN
+[10:11 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[10:11] twice: byte-identical
+[11:12 s0 try 1]   shape (block 64, grid 1, 1 launch): beside 649/649; 0 differ
+[11:12 s0 try 1] XK4 GREEN
+[11:12 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[11:12 s1 try 1]   shape (block 128, grid largest, 1 launch): beside 649/649; 0 differ
+[11:12 s1 try 1] XK4 GREEN
+[11:12 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[11:12 s2 try 1]   shape (block 256, grid 127, 1 launch): beside 649/649; 0 differ
+[11:12 s2 try 1] XK4 GREEN
+[11:12 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[11:12 s3 try 1]   shape (block 1024, grid largest, 1 launch): beside 649/649; 0 differ
+[11:12 s3 try 1] XK4 GREEN
+[11:12 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[11:12 s4 try 1]   shape (block 256, grid largest, 2 launches): beside 649/649; 0 differ
+[11:12 s4 try 1] XK4 GREEN
+[11:12 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[11:12 s5 try 1]   shape (block 128, grid largest, 5 launches): beside 649/649; 0 differ
+[11:12 s5 try 1] XK4 GREEN
+[11:12 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[11:12 s6 try 1]   shape (block 64, grid 1, 1 launch): beside 649/649; 0 differ
+[11:12 s6 try 1] XK4 GREEN
+[11:12 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[11:12] twice: byte-identical
+[12:13 s0 try 1]   shape (block 64, grid 1, 1 launch): krefuse 28/28; 0 differ
+[12:13 s0 try 1] XK4 GREEN
+[12:13 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 4, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[12:13 s1 try 1]   shape (block 128, grid largest, 1 launch): krefuse 28/28; 0 differ
+[12:13 s1 try 1] XK4 GREEN
+[12:13 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 4, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[12:13 s2 try 1]   shape (block 256, grid 127, 1 launch): krefuse 28/28; 0 differ
+[12:13 s2 try 1] XK4 GREEN
+[12:13 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 5, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[12:13 s3 try 1]   shape (block 1024, grid largest, 1 launch): krefuse 28/28; 0 differ
+[12:13 s3 try 1] XK4 GREEN
+[12:13 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 5, max temperature 74 C, thermal/power throttle flags during the run 0x0
+[12:13 s4 try 1]   shape (block 256, grid largest, 2 launches): krefuse 28/28; 0 differ
+[12:13 s4 try 1] XK4 GREEN
+[12:13 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 5, max temperature 75 C, thermal/power throttle flags during the run 0x0
+[12:13 s5 try 1]   shape (block 128, grid largest, 5 launches): krefuse 28/28; 0 differ
+[12:13 s5 try 1] XK4 GREEN
+[12:13 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 4, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[12:13 s6 try 1]   shape (block 64, grid 1, 1 launch): krefuse 28/28; 0 differ
+[12:13 s6 try 1] XK4 GREEN
+[12:13 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 5, max temperature 74 C, thermal/power throttle flags during the run 0x0
+[12:13] twice: byte-identical
+done

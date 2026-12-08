@@ -1,0 +1,16 @@
+unit=sxr
+plant=none
+inline=all
+nvcc_flags=-O3 -fmad=false -prec-div=true -prec-sqrt=true -arch=sm_89 -Xcompiler -fno-fast-math,-ffp-contract=off
+wasm_sha256=7a6214de8c4accbfddfb90930a930ce4e3977d5f864faac030c981bd49f1cf6c
+leaves_sha256=7272cc5115496a81cf23f49d585399d55001d72012dc8eb17988c524508eb17c
+ptx_sha256=c91ada04f879e4c72fd9132dd6d96e70a293b49b62e967b06ef1f9322a154ed9
+bin_sha256=26d345f7a56092c94cc400a39b0d69f5cc5dfce466d7487890faeb83a9bb8539
+nvcc=Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 
+driver=580.142
+ptx_f64_arith=1621 ptx_f64_without_rn=0 ptx_fma_mad_rcp_approx=0
+ptx_allowed: int_mad_lo_hi=31 rcp_rn_f64=6 div_one_sites=3 (amendment 3)
+ptx_forms: mad.lo.s32 31; rcp.rn.f64 6; 
+ptx_gate=GREEN
+translated 61 functions (sxr_kread_s, k_mul, k_at, sx_cmul, k_v, r_phi, r_phi_set, l1_sincos, r_refuse, k_ok, r_fin, r_sig_ok, f187, f186, a_exp, sxr_branch_s, r_ent, r_bq, r_vec, r_sn, r_tp, sxr_fid_out_s, r_fid, sxr_deriv_s, r_deriv_g, r_out, r_sxs, r_m2mul, r_blk, r_rho, r_deriv_a, r_axpy, r_sp, r_pent, r_sent, r_t2, r_ps, r_zero, r_ch_ok, r_read_a3, r_read_a2, r_m2add, r_m2scale, r_mst, sxr_read_l1, r_read_g, r_blk_store, r_read_a, sxr_fid_s, sxr_walk_s, sxr_rho_set_s, sxr_pure_s, sxr_block_s, r_copy64, r_bq_one, r_beat, sx_mul, sx_rot, sx_sc, sx_pick, sxr_subs_s), 8602 statements
+div_one_sites=3

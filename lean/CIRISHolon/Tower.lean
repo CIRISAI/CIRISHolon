@@ -357,6 +357,22 @@ theorem three_families :
   ⟨fun cls c0 S hS n e c hc ψ hψ => OneClass.one_class_the_read cls c0 S hS n e c hc ψ hψ,
     OneClass.plane_in_one_class, Locks.J_is_read, Locks.J_sq⟩
 
+/-- **Floor 7b. Rank one on every class.** On the read's class `l` the rate matrix
+    on the three copies is `(Γ/3) ω^(l(a-b))`. For every `l` and every `Γ ≠ 0` it has
+    rank exactly one, its one nonzero rate `Γ` on the class vector; on the read's own
+    class it is `Γ/3` times the all-ones matrix. The plane's offsets are read off the
+    walk's frame.
+    Proofs: `Locks.rate_rank_one`, `Locks.rate_class_vector`, `Locks.rate_zero`,
+    `OneClass.plane_in_one_class_from_frame`. -/
+theorem rank_one_every_class (Γ : ℂ) (hΓ : Γ ≠ 0) (l : ℕ) :
+    (Locks.rate Γ l).rank = 1 ∧
+    (Locks.rate Γ l).mulVec (fun a => Locks.omega ^ (l * a.val))
+      = (fun a => Γ * Locks.omega ^ (l * a.val)) ∧
+    Locks.rate Γ 0 = (fun a b => Γ / 3 * ((Locks.J a b : ℚ) : ℂ)) ∧
+    (∀ r : Fin 3, OneClass.planeOffsets r = [0, 3, 6, 12, 15]) :=
+  ⟨Locks.rate_rank_one Γ hΓ l, Locks.rate_class_vector Γ l, Locks.rate_zero Γ,
+    OneClass.plane_in_one_class_from_frame.1⟩
+
 /-! ## Floor 8. The read relative to the cut it reads from: our world
 
 Picture: the same dance, counted in more and smaller steps. Every way of cutting

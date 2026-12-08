@@ -94,9 +94,10 @@ and on **the walk's first frame** (campaign 117).
   no element of order three). A read that meets a pattern periodically and damps it weakly gives rates
   in the ratio `1 : 2.0005 : 4.74`, the square roots of the measured masses, from the meeting
   interval alone. The keystone's read, a plane keeping the walk's front speed, gives `(Gamma, 0, 0)`
-  and not those ratios; the lead now sits in campaign 131 as the drifting plane.
+  and not those ratios. Campaign 131's first line read the drifting plane: it shares the one mass by the time the read
+  spends on each copy and gives no hierarchy, so the lead is its next line, the order of two reads.
 
-## The ground: what stands whether or not the walk does
+## What stands whether or not the walk does
 
 - **A thing is what closes.** Closure as the definition of a thing is proved. A water molecule
   passed a closure test staked before the instrument existed (`893.8` fs against `834` fs, 0 of
@@ -375,9 +376,12 @@ energy share today is `0.6849`.
 
 ## Floor 7: three copies and one read
 
-The read taken relative to the three copies: one read gives exactly one of three copies a mass, for every axis and
-strength of the read. It rests on `OneClass.one_class_read` and `OneClass.plane_in_one_class`, with the all-ones
-algebra `Locks.J_sq`.
+The read taken relative to the three copies: one read gives exactly one of three copies a mass. For every axis and
+strength of the read the other two copies take none: that is proved (`OneClass.one_class_read`, the plane's offsets
+staying in one class by `OneClass.plane_in_one_class`, with the all-ones algebra `Locks.J_sq`). The read's own copy
+takes `Gamma_1 = 1.194707e-1` on 1,296 of 1,296 modes: that is staked and read.
+
+*Paper 7. Drafted on the keystone's reading (`papers/7`); its two campaigns, 130 and 131, are frozen.*
 
 The keystone is read (campaign 129): on a walk three times finer there are three identical copies of
 every word, and one read gives exactly one of the three a mass (rates `(Gamma, 0, 0)` on 1,296 of 1,296
@@ -499,8 +503,6 @@ Three campaigns, staked apart, read one fact about one operation.
 
 Floors 10 to 14, each with its campaigns in "The tower". Below, the unified theory and the wall across the fifth
 direction, each part labelled by the sized floor it belongs to.
-
-*Paper 7. Drafted on the keystone's reading (`papers/7`); its two campaigns, 130 and 131, are frozen.*
 
 *Floor 14.* **The picture.** A long hallway with a wall at the far end. The hallway is one more direction than the three we walk in, and the wall is the edge of the sky. Far back down the hallway, where matter was made, the three forces are one strength. The smallest room in the building is a cell, and each cell on the wall keeps one mark.
 

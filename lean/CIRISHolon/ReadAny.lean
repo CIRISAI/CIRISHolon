@@ -28,6 +28,9 @@ PROVED, for every orthonormal family `s` (any number of directions, any space):
                           travel-then-read is the adjoint travel after the same
                           read, for every travel.
   * `readSpan_fixes_iff`  For `e ≠ 1` the read fixes exactly the span.
+  * `readSpan_along`, `readAbout_along`
+                          Along its span the read changes nothing, about a centre
+                          as well.
   * `readSpan_contracts`  For `0 ≤ e ≤ 1` it never lengthens a vector.
   * `readSpan_moved`      Carried through a linear isometry, the read over `s` is
                           the read over the carried span: moving a read is
@@ -172,6 +175,13 @@ theorem readSpan_span {m : ℕ} {s : Fin m → E} (hs : Orthonormal ℝ s) (e : 
   rw [← add_smul]
   simp
 
+/-- **Along its span the read changes nothing**: `P_S (R(e) x) = P_S x`. -/
+theorem readSpan_along {m : ℕ} {s : Fin m → E} (hs : Orthonormal ℝ s) (e : ℝ) (x : E) :
+    proj s (readSpan s e x) = proj s x := by
+  simp only [readSpan, proj_add, proj_smul, proj_proj hs]
+  rw [← add_smul]
+  simp
+
 /-- **A read never lengthens a vector**, for `0 ≤ e ≤ 1`. -/
 theorem readSpan_contracts {m : ℕ} {s : Fin m → E} (hs : Orthonormal ℝ s) (e : ℝ)
     (h0 : 0 ≤ e) (h1 : e ≤ 1) (x : E) :
@@ -224,6 +234,12 @@ theorem readAbout_read {m : ℕ} (c : E) {s : Fin m → E} (hs : Orthonormal ℝ
     (x : E) : readAbout c s e (readAbout c s e' x) = readAbout c s (e * e') x := by
   simp only [readAbout, add_sub_cancel_left]
   rw [readSpan_read hs]
+
+/-- About a centre, along the span the read changes nothing. -/
+theorem readAbout_along {m : ℕ} (c : E) {s : Fin m → E} (hs : Orthonormal ℝ s) (e : ℝ)
+    (x : E) : proj s (readAbout c s e x - c) = proj s (x - c) := by
+  simp only [readAbout, add_sub_cancel_left]
+  exact readSpan_along hs e (x - c)
 
 /-- **A read about a centre never moves a point further from it**, for `0 ≤ e ≤ 1`. -/
 theorem readAbout_contracts {m : ℕ} (c : E) {s : Fin m → E} (hs : Orthonormal ℝ s) (e : ℝ)

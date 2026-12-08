@@ -1,0 +1,17 @@
+# SPEC_TS section 1, frozen crate 1: holon-closure's `frame`, `held_reads` and `one_read` verbatim at 8f96b5c4 (see ../DIGESTS).
+# Its own `[workspace]`; `kernel/frozen/two_sector1` is in engine/Cargo.toml's `exclude`. The library is named holon_closure so
+# the bound examples compile verbatim; the package has its own name.
+[package]
+name = "holon-ts-closure-frozen"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[lib]
+name = "holon_closure"
+path = "src/lib.rs"
+
+[dependencies]
+
+[workspace]

@@ -1,0 +1,18 @@
+# SPEC_TS section 1, frozen crate 3: the examples' private functions, each bound line span verbatim, followed by `pub fn` wrappers
+# that only call the spanned functions (see ../DIGESTS for each span's digest and its source lines).
+[package]
+name = "holon-ts-spans-frozen"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[lib]
+name = "holon_ts_spans"
+path = "src/lib.rs"
+
+[dependencies]
+holon_baryo = { package = "holon-ts-baryo-frozen", path = "../baryo" }
+holon_closure = { package = "holon-ts-closure-frozen", path = "../closure" }
+
+[workspace]

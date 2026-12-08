@@ -38,8 +38,8 @@ const plants = {
   'XC-P11': ['the float reduction stopped after one pass (ruling 3)', 'gatec', [[C, edit(
     '(br_if $done (i32.ge_s (local.get $n) (i32.const 32)))', '(br_if $done (i32.ge_s (local.get $n) (i32.const 1)))')]]],
   'XD-P1': ['the string product right-multiplied (A_1 A_2 ...)', 'gated', [[D, edit(
-    '(call $sc_m2mul (call $sd_tab (local.get $t) (local.get $r) (local.get $c)) (local.get $m) (local.get $q))',
-    '(call $sc_m2mul (local.get $m) (call $sd_tab (local.get $t) (local.get $r) (local.get $c)) (local.get $q))')]]],
+    '(call $sc_m2mul (local.get $e) (local.get $m) (local.get $q))',
+    '(call $sc_m2mul (local.get $m) (local.get $e) (local.get $q))')]]],
   'XD-P5': ['SEED written 0x5249505045533532 (ruling 2)', 'gated', [[D, edit('(global $SD_SEED  i64 (i64.const 0x524950504C455332))', '(global $SD_SEED  i64 (i64.const 0x5249505045533532))')]]],
   'XD-P6': ['the finaliser constant 0xBF58476D1CE4E5B9 written 0xBF58476D1CE4E5B8 in 01_splitmix.wat (ruling 2)', 'gated', [['01_splitmix.wat', edit('(i64.const 0xBF58476D1CE4E5B9)', '(i64.const 0xBF58476D1CE4E5B8)')]]],
   'XD-P7': ["spec's lattice sine through $l1_sincos without $sx_sc's guard (ruling 3)", 'gated', [[D, edit(

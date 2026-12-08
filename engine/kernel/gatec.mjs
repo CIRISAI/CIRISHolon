@@ -14,6 +14,11 @@ const pinsPath = process.argv[3] || join(here, 'pinsc.json');
 const pins = JSON.parse(readFileSync(pinsPath, 'utf8'));
 const mod = new WebAssembly.Module(readFileSync(wasmPath));
 const imports = WebAssembly.Module.imports(mod);
+if (imports.length) {
+  console.log(`XC1 regime: imports ${imports.length} (${imports.map((i) => i.module + '.' + i.name).join(', ')}), want 0`);
+  console.log('XC1 RED: regime');
+  process.exit(1);
+}
 const inst = new WebAssembly.Instance(mod, {});
 const K = inst.exports;
 const mem = K.memory;

@@ -9,6 +9,11 @@
 
 use std::f64::consts::PI;
 
+/// `one_read::read_bloch`'s order (amendment 2, section 1): `((B_q0 f0) + (B_q1 f1)) + (B_q2 f2)`, from the old `f`.
+fn read_bloch(b: &[[f64; 3]; 3], f: [f64; 3]) -> [f64; 3] {
+    [0, 1, 2].map(|i| b[i][0] * f[0] + b[i][1] * f[1] + b[i][2] * f[2])
+}
+
 pub const MAXS: usize = 4096;
 /// SPEC_WC section 1: `N0`, the double with bits `0x3FEBB67AE8584CAA`.
 pub const N0: f64 = f64::from_bits(0x3FEB_B67A_E858_4CAA);
@@ -50,6 +55,8 @@ pub const PLANT_A1_DOT_N2: u32 = 104;
 pub const PLANT_A1_TRANSPOSE: u32 = 105;
 /// WA-P6 on the referee (WA2 (iii), read once p_modes_scaled is bound): the width scale applied to delta(t), not h(t).
 pub const PLANT_A1_SCALE_DELTA: u32 = 106;
+/// SPEC_WC amendment 2, WB-P2 (in the fragment and the referee together): in the moving mode `b = 0` states read `BM1`.
+pub const PLANT_A2_B0_READS_BM1: u32 = 202;
 
 /// How the host forms an axis's bits (amendment 1, section 1, binding): `chi = d * PI / 180.0`, `(chi.sin(), chi.cos())`,
 /// in platform mode.
@@ -166,6 +173,10 @@ pub struct Words {
     pub gtab: Vec<f64>,
     pub mtab: Vec<i32>,
     pub meta_mode: Vec<i32>,
+    /// Amendment 2: `rkind` `@104`, `bcount` `@108`, `BM0` and `BM1` (nine f64 each, row-major; kept by `wc_init`).
+    pub rkind: i32,
+    pub bcount: i32,
+    pub bm: [f64; 18],
 }
 
 impl Words {
@@ -197,6 +208,9 @@ impl Words {
             mcount: 0,
             tab_nmodes: 0,
             tab_nstate: 0,
+            rkind: 0,
+            bcount: 0,
+            bm: [0.0; 18],
             gtab: vec![0.0; TAB_MODES * 15],
             mtab: vec![0; MAXS],
             meta_mode: vec![0; MAXS],
@@ -209,7 +223,8 @@ impl Words {
             Trig::Kernel => crate::loop1::sincos(x),
         }
     }
-    fn exp(&self, x: f64) -> f64 {
+    /// The mode's `exp` (kernel mode: S4's `atom4`; platform: Rust's), as the beat forms `e` (amendment 2 forms `B` from it).
+    pub fn exp(&self, x: f64) -> f64 {
         match self.trig {
             Trig::Platform => x.exp(),
             Trig::Kernel => crate::atom4::exp_k(x),
@@ -314,6 +329,9 @@ impl Words {
         self.mcount = 0;
         self.tab_nmodes = 0;
         self.tab_nstate = 0;
+        // amendment 2: header bytes 0x68 .. 0x6F zeroed; BM0 and BM1 kept
+        self.rkind = 0;
+        self.bcount = 0;
     }
 
     fn refuse(&mut self) -> i32 {
@@ -342,6 +360,7 @@ impl Words {
             self.rent[i] = 0.0;
             self.set_trig(i);
         }
+        self.bcount = 0;
         1
     }
 
@@ -362,6 +381,7 @@ impl Words {
             self.rent[i] = 0.0;
         }
         self.t = 0;
+        self.bcount = 0;
         1
     }
 
@@ -414,7 +434,48 @@ impl Words {
             return self.refuse();
         }
         self.ws = s;
+        self.bcount = 0;
         1
+    }
+
+    /// `wc_kind(k)` (amendment 2).
+    pub fn kind(&mut self, k: i32) -> i32 {
+        if !(0..=1).contains(&k) {
+            return self.refuse();
+        }
+        self.rkind = k;
+        self.bcount = 0;
+        1
+    }
+
+    /// `wc_bmat(slot, q, x)` (amendment 2): entries in order, slot 0's nine then slot 1's.
+    pub fn bmat(&mut self, slot: i32, q: i32, x: f64) -> i32 {
+        if self.rkind != 1 || !(0..=1).contains(&slot) || !(0..=8).contains(&q) || slot * 9 + q != self.bcount || !(x.abs() < f64::INFINITY) || x.abs() > 1.0 {
+            return self.refuse();
+        }
+        self.bm[(slot * 9 + q) as usize] = x;
+        self.bcount += 1;
+        1
+    }
+
+    /// The moving mode's widths before beat `t` as the beat forms them (amendment 1's scale first): `(ht, ht1)`.
+    pub fn moving_widths(&self) -> (f64, f64) {
+        let tf = self.t_n as f64;
+        let x = self.t as f64 / tf;
+        let x1 = (self.t + 1) as f64 / tf;
+        let h1 = if self.t + 1 >= self.t_n as i64 { 0.0 } else { 2.0 / tf * (1.5 - x1) };
+        (self.ws * (2.0 / tf * (1.5 - x)), self.ws * h1)
+    }
+
+    /// Header bytes `0x0 .. 0x6F` and `BM0`, `BM1` (144 bytes): amendment 2's state digest (B6).
+    pub fn header_a2_bytes(&self) -> Vec<u8> {
+        let mut b = self.header_bytes();
+        b.extend_from_slice(&self.rkind.to_le_bytes());
+        b.extend_from_slice(&self.bcount.to_le_bytes());
+        for x in self.bm.iter() {
+            b.extend_from_slice(&x.to_le_bytes());
+        }
+        b
     }
 
     /// `wc_fset(i, f0, f1, f2)`.
@@ -470,6 +531,7 @@ impl Words {
         self.a = a;
         self.flags = flags;
         self.t_n = t_n;
+        self.bcount = 0;
         self.t = 0;
         if self.carrier >= 0 {
             for i in 0..self.nstate {
@@ -523,6 +585,13 @@ impl Words {
     pub fn beat(&mut self, pump: i32) -> f64 {
         let a = if pump == 1 { self.a } else { 0.0 };
         let moving = self.flags & 1 == 1;
+        // amendment 2: kind 1 needs its matrices; a refused beat changes nothing
+        if self.rkind == 1 && (if moving { self.bcount != 18 || self.t >= self.t_n as i64 } else { self.bcount < 9 }) {
+            self.refusals += 1;
+            return 0.0;
+        }
+        let bm0: [[f64; 3]; 3] = [[self.bm[0], self.bm[1], self.bm[2]], [self.bm[3], self.bm[4], self.bm[5]], [self.bm[6], self.bm[7], self.bm[8]]];
+        let bm1: [[f64; 3]; 3] = [[self.bm[9], self.bm[10], self.bm[11]], [self.bm[12], self.bm[13], self.bm[14]], [self.bm[15], self.bm[16], self.bm[17]]];
         let tf = self.t_n as f64;
         let (dl_t, h_t, h_t1) = if moving {
             let x = self.t as f64 / tf;
@@ -552,11 +621,17 @@ impl Words {
                 let p = Self::places(self.rmask[i])[0];
                 let before = if p >= 15 { pre[15] } else { pre[p] + 0.0 * (dl_t * g[p]) };
                 let after = if self.plant == 10 && p < 15 { pre[15] - pre[p + 1] } else { pre[15] - before };
-                let hb = if self.carrier == CORNERS && i % 2 == 1 { h_t1 } else { h_t };
-                let e = self.exp(-hb);
+                let b1 = self.carrier == CORNERS && i % 2 == 1;
                 let (s1, c1) = self.sincos(before);
                 Self::rotate_z(&mut f, c1, s1);
-                self.read_vec(&mut f, e);
+                if self.rkind == 1 {
+                    let use1 = b1 || self.plant == PLANT_A2_B0_READS_BM1;
+                    f = read_bloch(if use1 { &bm1 } else { &bm0 }, f);
+                } else {
+                    let hb = if b1 { h_t1 } else { h_t };
+                    let e = self.exp(-hb);
+                    self.read_vec(&mut f, e);
+                }
                 let (s2, c2) = self.sincos(after);
                 Self::rotate_z(&mut f, c2, s2);
                 // the moving mode carries no pump (SPEC section 1)
@@ -571,7 +646,11 @@ impl Words {
                 for si in 0..=npos {
                     Self::rotate_z(&mut f, tc[si].0, tc[si].1);
                     if si < npos {
-                        self.read_vec(&mut f, e);
+                        if self.rkind == 1 {
+                            f = read_bloch(&bm0, f);
+                        } else {
+                            self.read_vec(&mut f, e);
+                        }
                         if self.plant == 2 && si == 0 {
                             b0 = self.dot(&f);
                             self.pump(&mut f, a);
@@ -592,6 +671,9 @@ impl Words {
             total += self.rent[i];
         }
         self.t += 1;
+        if self.rkind == 1 && moving {
+            self.bcount = 0;
+        }
         total
     }
 

@@ -19,6 +19,9 @@
 ;; amendment 1: carrier 3's GTAB (128 x 15 f64, row-major by mode) and MTAB (i32 per state)
 (global $WCGTAB i32 (i32.const 0x1FBA000))
 (global $WCMTAB i32 (i32.const 0x1FBDC00))
+;; amendment 2: the two read matrices, nine f64 each, row-major (BM0 at HEADWC + 0x91C00, BM1 at + 0x91C48)
+(global $WCBM0 i32 (i32.const 0x1FC1C00))
+(global $WCBM1 i32 (i32.const 0x1FC1C48))
 
 ;; ---- the sub-step list: frame f = s / 5 uses the axis order (f, f+1, f+2) mod 3 as a b c b a; size 2 in the middle
 (func $wc_axis (param $s i32) (result i32)
@@ -125,7 +128,7 @@
   (local $k i32)
   (block $done
     (loop $l
-      (br_if $done (i32.ge_u (local.get $k) (i32.const 0x68)))
+      (br_if $done (i32.ge_u (local.get $k) (i32.const 0x70)))
       (i32.store8 (i32.add (global.get $HEADWC) (local.get $k)) (i32.const 0))
       (local.set $k (i32.add (local.get $k) (i32.const 1)))
       (br $l)))
@@ -217,6 +220,8 @@
       (local.set $i (i32.add (local.get $i) (i32.const 1)))
       (br $l)))
   (i64.store offset=16 (global.get $HEADWC) (i64.const 0))
+  ;; amendment 2: an accepted setter clears the matrix slots' count
+  (i32.store offset=108 (global.get $HEADWC) (i32.const 0))
   (i32.const 1))
 
 ;; wc_table(nmodes, nstate): declares carrier 3's table and clears its counters; no beat runs on a table being rewritten
@@ -294,6 +299,8 @@
               (i32.or (f64.le (local.get $s) (f64.const 0.0)) (f64.gt (local.get $s) (f64.const 4.0))))
     (then (return (call $wc_no))))
   (f64.store offset=88 (global.get $HEADWC) (local.get $s))
+  ;; amendment 2: an accepted setter clears the matrix slots' count
+  (i32.store offset=108 (global.get $HEADWC) (i32.const 0))
   (i32.const 1))
 
 (func (export "wc_carrier") (param $kind i32) (result i32)
@@ -332,6 +339,8 @@
       (call $wc_settrig (local.get $i))
       (local.set $i (i32.add (local.get $i) (i32.const 1)))
       (br $l)))
+  ;; amendment 2: an accepted setter clears the matrix slots' count
+  (i32.store offset=108 (global.get $HEADWC) (i32.const 0))
   (i32.const 1))
 
 (func (export "wc_params") (param $delta f64) (param $h f64) (param $a f64) (param $flags i32) (param $T i32) (result i32)
@@ -354,6 +363,8 @@
   (i32.store offset=12 (global.get $HEADWC) (local.get $T))
   (i64.store offset=16 (global.get $HEADWC) (i64.const 0))
   (call $wc_trig_all)
+  ;; amendment 2: an accepted setter clears the matrix slots' count
+  (i32.store offset=108 (global.get $HEADWC) (i32.const 0))
   (i32.const 1))
 
 (func (export "wc_reads") (param $lo i32) (param $hi i32) (param $mask i32) (result i32)
@@ -387,6 +398,34 @@
     (f64.add (f64.mul (local.get $f0) (local.get $n0)) (f64.mul (local.get $f1) (f64.const 0.0)))
     (f64.mul (local.get $f2) (local.get $n2))))
 
+;; amendment 2, kind 1: row q of B applied to the old f, in one_read::read_bloch's order ((B_q0 f0) + (B_q1 f1)) + (B_q2 f2)
+(func $wc_brow (param $b i32) (param $q i32) (param $f0 f64) (param $f1 f64) (param $f2 f64) (result f64)
+  (local $r i32)
+  (local.set $r (i32.add (local.get $b) (i32.mul (local.get $q) (i32.const 24))))
+  (f64.add (f64.add (f64.mul (f64.load offset=0 (local.get $r)) (local.get $f0))
+                    (f64.mul (f64.load offset=8 (local.get $r)) (local.get $f1)))
+           (f64.mul (f64.load offset=16 (local.get $r)) (local.get $f2))))
+
+;; wc_kind(k): the read kind (0 the instrument order, 1 the host-written matrix); clears the slots' count
+(func (export "wc_kind") (param $k i32) (result i32)
+  (if (i32.gt_u (local.get $k) (i32.const 1)) (then (return (call $wc_no))))
+  (i32.store offset=104 (global.get $HEADWC) (local.get $k))
+  (i32.store offset=108 (global.get $HEADWC) (i32.const 0))
+  (i32.const 1))
+
+;; wc_bmat(slot, q, x): entry q (row-major) of BM<slot> <- x's bits, in order (slot 0's nine, then slot 1's)
+(func (export "wc_bmat") (param $slot i32) (param $q i32) (param $x f64) (result i32)
+  (if (i32.or
+        (i32.or (i32.ne (i32.load offset=104 (global.get $HEADWC)) (i32.const 1))
+                (i32.or (i32.gt_u (local.get $slot) (i32.const 1)) (i32.gt_u (local.get $q) (i32.const 8))))
+        (i32.or (i32.ne (i32.add (i32.mul (local.get $slot) (i32.const 9)) (local.get $q)) (i32.load offset=108 (global.get $HEADWC)))
+                (i32.or (i32.eqz (f64.lt (f64.abs (local.get $x)) (f64.const inf)))
+                        (f64.gt (f64.abs (local.get $x)) (f64.const 1.0)))))
+    (then (return (call $wc_no))))
+  (f64.store (i32.add (global.get $WCBM0) (i32.shl (i32.add (i32.mul (local.get $slot) (i32.const 9)) (local.get $q)) (i32.const 3))) (local.get $x))
+  (i32.store offset=108 (global.get $HEADWC) (i32.add (i32.load offset=108 (global.get $HEADWC)) (i32.const 1)))
+  (i32.const 1))
+
 (func (export "wc_beat") (param $pump i32) (result f64)
   (local $i i32) (local $ns i32) (local $o i32) (local $f0 f64) (local $f1 f64) (local $f2 f64)
   (local $x f64) (local $y f64) (local $c f64) (local $s f64) (local $d f64) (local $e f64)
@@ -394,9 +433,18 @@
   (local $total f64) (local $moving i32) (local $tf f64) (local $dl f64) (local $ht f64) (local $ht1 f64)
   (local $t i64) (local $xt f64) (local $x1 f64) (local $sub i32) (local $p i32) (local $before f64) (local $after f64)
   (local $r f64)
-  (local $n0 f64) (local $n2 f64)
+  (local $n0 f64) (local $n2 f64) (local $rk i32) (local $bm i32) (local $g0 f64) (local $g1 f64)
   (local.set $n0 (f64.load offset=64 (global.get $HEADWC))) (local.set $n2 (f64.load offset=72 (global.get $HEADWC)))
   (local.set $ns (i32.load offset=4 (global.get $HEADWC)))
+  ;; amendment 2: kind 1 needs its matrices (stationary: BM0 written; moving: both, and t < T); refused, nothing changes
+  (local.set $rk (i32.load offset=104 (global.get $HEADWC)))
+  (if (i32.eq (local.get $rk) (i32.const 1))
+    (then
+      (if (if (result i32) (i32.and (i32.load offset=8 (global.get $HEADWC)) (i32.const 1))
+            (then (i32.or (i32.ne (i32.load offset=108 (global.get $HEADWC)) (i32.const 18))
+                          (i64.ge_s (i64.load offset=16 (global.get $HEADWC)) (i64.extend_i32_s (i32.load offset=12 (global.get $HEADWC))))))
+            (else (i32.lt_s (i32.load offset=108 (global.get $HEADWC)) (i32.const 9))))
+        (then (drop (call $wc_no)) (return (f64.const 0.0))))))
   (local.set $a (select (f64.load offset=40 (global.get $HEADWC)) (f64.const 0.0) (i32.eq (local.get $pump) (i32.const 1))))
   (local.set $moving (i32.and (i32.load offset=8 (global.get $HEADWC)) (i32.const 1)))
   (local.set $t (i64.load offset=16 (global.get $HEADWC)))
@@ -443,21 +491,33 @@
               (f64.add (f64.load (i32.add (global.get $WCPRE) (i32.shl (local.get $p) (i32.const 3))))
                 (f64.mul (f64.const 0.0) (f64.mul (local.get $dl) (call $wc_g (local.get $i) (local.get $p))))))))
           (local.set $after (f64.sub (f64.load offset=120 (global.get $WCPRE)) (local.get $before)))
-          (local.set $e (call $a_exp (f64.neg
-            (select (local.get $ht1) (local.get $ht)
-              (i32.and (i32.eq (i32.load offset=0 (global.get $HEADWC)) (i32.const 1)) (i32.and (local.get $i) (i32.const 1)))))))
+          (if (i32.eqz (local.get $rk))
+            (then
+              (local.set $e (call $a_exp (f64.neg
+                (select (local.get $ht1) (local.get $ht)
+                  (i32.and (i32.eq (i32.load offset=0 (global.get $HEADWC)) (i32.const 1)) (i32.and (local.get $i) (i32.const 1)))))))))
           (call $l1_sincos (local.get $before))
           (local.set $c) (local.set $s)
           (local.set $x (local.get $f0)) (local.set $y (local.get $f1))
           (local.set $f0 (f64.sub (f64.mul (local.get $c) (local.get $x)) (f64.mul (local.get $s) (local.get $y))))
           (local.set $f1 (f64.add (f64.mul (local.get $s) (local.get $x)) (f64.mul (local.get $c) (local.get $y))))
+          (if (i32.eqz (local.get $rk))
+            (then
           (local.set $d (call $wc_dot (local.get $f0) (local.get $f1) (local.get $f2)))
           (local.set $f0 (f64.add (f64.mul (local.get $n0) (local.get $d))
             (f64.mul (local.get $e) (f64.sub (local.get $f0) (f64.mul (local.get $n0) (local.get $d))))))
           (local.set $f1 (f64.add (f64.mul (f64.const 0.0) (local.get $d))
             (f64.mul (local.get $e) (f64.sub (local.get $f1) (f64.mul (f64.const 0.0) (local.get $d))))))
           (local.set $f2 (f64.add (f64.mul (local.get $n2) (local.get $d))
-            (f64.mul (local.get $e) (f64.sub (local.get $f2) (f64.mul (local.get $n2) (local.get $d))))))
+            (f64.mul (local.get $e) (f64.sub (local.get $f2) (f64.mul (local.get $n2) (local.get $d)))))))
+            (else
+              ;; amendment 2, kind 1: b = 1 states (CORNERS' odd states) read BM1, every other BM0
+              (local.set $bm (select (global.get $WCBM1) (global.get $WCBM0)
+                (i32.and (i32.eq (i32.load offset=0 (global.get $HEADWC)) (i32.const 1)) (i32.and (local.get $i) (i32.const 1)))))
+              (local.set $g0 (call $wc_brow (local.get $bm) (i32.const 0) (local.get $f0) (local.get $f1) (local.get $f2)))
+              (local.set $g1 (call $wc_brow (local.get $bm) (i32.const 1) (local.get $f0) (local.get $f1) (local.get $f2)))
+              (local.set $f2 (call $wc_brow (local.get $bm) (i32.const 2) (local.get $f0) (local.get $f1) (local.get $f2)))
+              (local.set $f0 (local.get $g0)) (local.set $f1 (local.get $g1))))
           (call $l1_sincos (local.get $after))
           (local.set $c) (local.set $s)
           (local.set $x (local.get $f0)) (local.set $y (local.get $f1))
@@ -477,13 +537,21 @@
               (local.set $f0 (f64.sub (f64.mul (local.get $c) (local.get $x)) (f64.mul (local.get $s) (local.get $y))))
               (local.set $f1 (f64.add (f64.mul (local.get $s) (local.get $x)) (f64.mul (local.get $c) (local.get $y))))
               (br_if $sd (i32.ge_u (local.get $si) (local.get $npos)))
+              (if (i32.eqz (local.get $rk))
+                (then
               (local.set $d (call $wc_dot (local.get $f0) (local.get $f1) (local.get $f2)))
               (local.set $f0 (f64.add (f64.mul (local.get $n0) (local.get $d))
                 (f64.mul (local.get $e) (f64.sub (local.get $f0) (f64.mul (local.get $n0) (local.get $d))))))
               (local.set $f1 (f64.add (f64.mul (f64.const 0.0) (local.get $d))
                 (f64.mul (local.get $e) (f64.sub (local.get $f1) (f64.mul (f64.const 0.0) (local.get $d))))))
               (local.set $f2 (f64.add (f64.mul (local.get $n2) (local.get $d))
-                (f64.mul (local.get $e) (f64.sub (local.get $f2) (f64.mul (local.get $n2) (local.get $d))))))
+                (f64.mul (local.get $e) (f64.sub (local.get $f2) (f64.mul (local.get $n2) (local.get $d)))))))
+                (else
+                  ;; amendment 2, kind 1: every state reads BM0
+                  (local.set $g0 (call $wc_brow (global.get $WCBM0) (i32.const 0) (local.get $f0) (local.get $f1) (local.get $f2)))
+                  (local.set $g1 (call $wc_brow (global.get $WCBM0) (i32.const 1) (local.get $f0) (local.get $f1) (local.get $f2)))
+                  (local.set $f2 (call $wc_brow (global.get $WCBM0) (i32.const 2) (local.get $f0) (local.get $f1) (local.get $f2)))
+                  (local.set $f0 (local.get $g0)) (local.set $f1 (local.get $g1))))
               (local.set $si (i32.add (local.get $si) (i32.const 1)))
               (br $sl)))
           (local.set $bef (call $wc_dot (local.get $f0) (local.get $f1) (local.get $f2)))
@@ -501,6 +569,9 @@
       (local.set $i (i32.add (local.get $i) (i32.const 1)))
       (br $l)))
   (i64.store offset=16 (global.get $HEADWC) (i64.add (local.get $t) (i64.const 1)))
+  ;; amendment 2: a moving kind 1 beat uses its eighteen entries once
+  (if (i32.and (i32.eq (local.get $rk) (i32.const 1)) (local.get $moving))
+    (then (i32.store offset=108 (global.get $HEADWC) (i32.const 0))))
   (local.get $total))
 
 (func (export "wc_rho") (param $lo i32) (param $hi i32) (result f64)

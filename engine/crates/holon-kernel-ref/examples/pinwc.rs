@@ -9,6 +9,10 @@
 //!   and writes `kernel/pinswca.json` (`words_pins_a1::pins_a1_json` on the referee in kernel mode). With `--plant 9`
 //!   (WA-P9) the planted rows are written only to `--rows-out`, never to the committed file, and the digest refusal is
 //!   reported, not enforced.
+//! - SPEC_WC amendment 2 (section 4): `pinwc --stage a2 [--plant N] [--out path] [--bmats-out path]` reads `kernel/wca_rows.json`,
+//!   forms every matrix the host writes (`one_read::bloch(n, e)`, `e` in each mode) into `kernel/bmats_a2.json`, and writes
+//!   `kernel/pinswcb.json` (`words_pins_a2::pins_a2_json` on the referee in kernel mode). The host plants 4, 5, 11 and 13 change
+//!   only the matrices and write them only to `--bmats-out`; the referee plant 202 (WB-P2) writes its pins only to `--out`.
 //! - `pinwc --stage record --out path` writes the frozen scripts' pins with `wc_axis(N0, N2)` and `wc_wscale(1.0)` inserted
 //!   after every `wc_init` (WA3).
 
@@ -72,6 +76,29 @@ fn main() {
         let js = pins_a1_json(&|| referee(plant), &rows);
         std::fs::write(&out, js).expect("write pins");
         eprintln!("pinwc a1: wrote {} (plant {})", out, plant);
+        return;
+    }
+    if stage == "a2" {
+        use holon_kernel_ref::words_pins_a2::{pins_a2_json, Bmats};
+        let rows = Rows::from_json(&std::fs::read_to_string(kernel_dir("wca_rows.json")).expect("wca_rows.json"));
+        assert!(k_digest(&rows.nodes_k) == NODES45_DIGEST && k_digest(&rows.held_k) == HELD108_DIGEST, "pinwc a2: a k digest differs");
+        let host_plant = [4u32, 5, 11, 13].contains(&plant);
+        let bm = Bmats::form(&rows, if host_plant { plant } else { 0 });
+        let bmats_out = arg(&args, "--bmats-out");
+        if plant != 0 && bmats_out.is_none() && host_plant {
+            eprintln!("pinwc a2: a host plant writes its matrices only to --bmats-out");
+            std::process::exit(2);
+        }
+        std::fs::write(bmats_out.unwrap_or_else(|| kernel_dir("bmats_a2.json")), bm.to_json()).expect("write bmats");
+        let out = arg(&args, "--out");
+        if plant != 0 && out.is_none() {
+            eprintln!("pinwc a2: a planted run writes its pins only to --out");
+            std::process::exit(2);
+        }
+        let out = out.unwrap_or_else(|| kernel_dir("pinswcb.json"));
+        let js = pins_a2_json(&|| referee(if host_plant { 0 } else { plant }), &rows, &bm, true);
+        std::fs::write(&out, js).expect("write pins");
+        eprintln!("pinwc a2: wrote {} (plant {})", out, plant);
         return;
     }
     if stage == "record" {

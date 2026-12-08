@@ -165,8 +165,14 @@ The sources are opened in
   Lane R's read stopped once on 2026-12-08 (exit -6 after 21,480 s): the host's heap grew by a V8 sliced-string
   hold on each session's output, about 1 MiB per session. The host fix is committed alone (`aee25593` on
   `omega/one-read1-hosts`, 9 of 9 host gates and plants green, the dry run 249,363 calls with 0 differing), the
-  resume gate reproduces sessions 1940 to 1943 bit for bit (4 of 4), and the staked read is running again
-  (log `conformance/omega/ONE_READ1_LANE_R_LOG.md`).
+  resume gate reproduces sessions 1940 to 1943 bit for bit (4 of 4). **Lane R's rows are read** on its certified
+  kernel (`7a6214de`; `one_read1/tier_R.txt`, `08204c7e` on `omega/one-read1-hosts`): 3,564 sessions and
+  263,315,448 calls, every return equal to the referee's bit for bit. G4, G4-op and G6 (d) pass: the read's class
+  carries `(Gamma, 0, 0)` on 1,296 of 1,296 modes at `Gamma_1 = 0.1194707` (within `1.2e-8` of the banked value).
+  Floor 4 reads rank one on three copies at all 16 of its points (four axes by four widths): one class carries
+  `Gamma` from `0.102` to `0.125` on every mode, the other two stay at most `9.2e-13`, under the kernel's zero
+  bar (`1.7e-12` to `2.7e-11`) at every point, as the theorem says. Campaign 131's rows (i) and (iii) are reported;
+  row (ii), the turned axis, waits on SPEC_S1X amendment 6's letter (log `conformance/omega/ONE_READ1_LANE_R_LOG.md`).
   Next: lane R's rows, WC's rows on kernel `6fe2bdea`, TS's kernel, device steps and letter,
   each tier's rows as its letters land, then the stake's branches, read once.
 - **80. The heavy states from a late start.** Deliverable: the walk started at a bath temperature of `4.8e15` GeV with

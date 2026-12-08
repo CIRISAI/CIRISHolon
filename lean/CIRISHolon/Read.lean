@@ -111,14 +111,6 @@ theorem read_symm (n : Vec) (e : ℝ) (v w : Vec) :
   simp only [dot, read]
   ring
 
-/-- **The step order of antimatter, for the whole class.** With any self-adjoint
-    travel `T`, the adjoint of travel-then-read is read-then-travel, with the
-    same read. -/
-theorem read_order (n : Vec) (e : ℝ) (T : Vec → Vec)
-    (hT : ∀ v w, dot (T v) w = dot v (T w)) (v w : Vec) :
-    dot (read n e (T v)) w = dot v (T (read n e w)) := by
-  rw [read_symm, hT]
-
 /-- **The other order, for every travel.** For any travel `T` with adjoint `T'`,
     the adjoint of travel-then-read is the adjoint travel after the same read:
     `(R T)' = T' R`. No condition on the travel or on the axis. `read_order` is
@@ -127,6 +119,14 @@ theorem read_order_adj (n : Vec) (e : ℝ) (T T' : Vec → Vec)
     (hT : ∀ v w, dot (T v) w = dot v (T' w)) (v w : Vec) :
     dot (read n e (T v)) w = dot v (T' (read n e w)) := by
   rw [read_symm, hT]
+
+/-- **The step order of antimatter, for the whole class.** With any self-adjoint
+    travel `T`, the adjoint of travel-then-read is read-then-travel, with the
+    same read: the case `T' = T` of `read_order_adj`. -/
+theorem read_order (n : Vec) (e : ℝ) (T : Vec → Vec)
+    (hT : ∀ v w, dot (T v) w = dot v (T w)) (v w : Vec) :
+    dot (read n e (T v)) w = dot v (T (read n e w)) :=
+  read_order_adj n e T T hT v w
 
 /-- **What a read leaves alone.** For `e ≠ 1` the vectors a read fixes are
     exactly those along its axis. -/

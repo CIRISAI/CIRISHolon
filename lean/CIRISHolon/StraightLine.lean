@@ -100,6 +100,12 @@ The exact counts behind the keystone and the locks of 2026-12-07 (three copies
 and one read is rank one; the sixteen's charge sums and `16/3`; `2^5 / 3^2`;
 the neutrino rule's `1 : 4 : (3 + sqrt 3)^2`) are in `CIRISHolon/Locks.lean`.
 
+The read of `CIRISHolon.Read` is a member of what the steps call a read: taken
+at every site it has reach zero (`siteRead_reach`) and step 5 holds for it with
+the along-axis part as the count (`no_change_no_matter_read`). The step order of
+step 4 is `CIRISHolon.Locks.frame_reversed`, of which `Read.read_order` is the
+form on vectors.
+
 Reused: `CIRISHolon.Object.Closed` and `CIRISHolon.Object.Held` (steps 11, 12).
 -/
 import Mathlib.Algebra.Star.Basic
@@ -111,6 +117,7 @@ import Mathlib.Data.Real.Sqrt
 import Mathlib.Dynamics.PeriodicPts
 import Mathlib.Tactic
 import CIRISHolon.Object
+import CIRISHolon.Locks
 -- import CIRISHolon.Drive  (the full step 10: the faster region)
 
 namespace CIRISHolon.StraightLine
@@ -709,10 +716,12 @@ theorem frame_read_backward (S : Spin V) (r : Fin 3) (R : Equiv.Perm (Site → V
 
 /-- The two-sector form: when travel and read are each their own adjoint, the
     adjoint of read-after-travel is travel-after-read
-    (`conformance/omega/FRAME_DERIVE1_RESULTS.md`, part A). -/
+    (`conformance/omega/FRAME_DERIVE1_RESULTS.md`, part A). It is
+    `CIRISHolon.Locks.frame_reversed` with the adjoint as the order-reversing map;
+    for the class read on vectors it is `CIRISHolon.Read.read_order`. -/
 theorem adjoint_of_travel_then_read {A : Type} [Mul A] [StarMul A] (T R : A)
-    (hT : star T = T) (hR : star R = R) : star (R * T) = T * R := by
-  rw [star_mul, hT, hR]
+    (hT : star T = T) (hR : star R = R) : star (R * T) = T * R :=
+  CIRISHolon.Locks.frame_reversed star (fun a b => star_mul a b) T R hT hR
 
 /-- What anyone can observe: every particle has an antiparticle.
 What is proved here: the travel of a frame is undone by its own mirror image, so
@@ -2087,6 +2096,51 @@ def Step12Least : Prop :=
 
 theorem step12_five_is_least : Step12Least :=
   ⟨five_is_least, frame_five_least, frame_length, cut_at_least_five⟩
+
+/-! ## The read on the walk
+
+The read of `CIRISHolon.Read`, taken at every site, is one of the reads the
+steps allow. It acts at one site, so it moves nothing: reach zero, as in steps 1
+and 10. It keeps the part of each value along its axis, so a read that does not
+change leaves the two sectors of step 5 with the same along-axis part at every
+frame, from any start that lies along the axis. -/
+
+/-- The class read, taken at every site. -/
+def siteRead (n : Read.Vec) (e : ℝ) (ψ : Site → Read.Vec) : Site → Read.Vec :=
+  fun x => Read.read n e (ψ x)
+
+/-- **The read moves nothing.** It has reach zero. -/
+theorem siteRead_reach (n : Read.Vec) (e : ℝ) : Reach (siteRead n e) (fun _ => 0) :=
+  reach_onsite (fun _ v => Read.read n e v)
+
+/-- The part of a state along the read's axis, site by site. -/
+def alongAxis (n : Read.Vec) (ψ : Site → Read.Vec) : Site → ℝ := fun x => Read.dot n (ψ x)
+
+/-- The read keeps the along-axis part (`Read.dot_read`, site by site). -/
+theorem alongAxis_siteRead (n : Read.Vec) (hn : Read.dot n n = 1) (e : ℝ)
+    (ψ : Site → Read.Vec) : alongAxis n (siteRead n e ψ) = alongAxis n ψ := by
+  funext x
+  exact Read.dot_read n hn e (ψ x)
+
+/-- A state whose every value lies along the axis is left alone by the read
+    (`Read.read_fixes_iff`, site by site). -/
+theorem siteRead_fixes (n : Read.Vec) (e : ℝ) (ψ : Site → Read.Vec)
+    (h : ∀ x i, ψ x i = Read.dot n (ψ x) * n i) : siteRead n e ψ = ψ := by
+  funext x i
+  have hi := h x i
+  simp only [siteRead, Read.read]
+  linear_combination (e - 1) * hi
+
+/-- **No change, no matter, for the class read.** On the walk with any spin rule,
+    a read of the class that does not change from frame to frame leaves the
+    matter and antimatter sectors with the same along-axis part at every frame,
+    from every start that lies along the axis: step 5 for every member. -/
+theorem no_change_no_matter_read (S : Spin Read.Vec) (n : Read.Vec) (hn : Read.dot n n = 1)
+    (e : ℝ) (ψ0 : Site → Read.Vec) (h0 : ∀ x i, ψ0 x i = Read.dot n (ψ0 x) * n i) (k : ℕ) :
+    alongAxis n (matterRun (walkFrame S) (fun _ => siteRead n e) ψ0 k)
+      = alongAxis n (antiRun (walkFrame S) (fun _ => siteRead n e) ψ0 k) :=
+  no_change_no_matter (walkFrame S) (siteRead n e) ψ0 (alongAxis n)
+    (siteRead_fixes n e ψ0 h0) (alongAxis_siteRead n hn e) k
 
 /-! ## The straight line -/
 

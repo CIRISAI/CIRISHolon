@@ -49,8 +49,9 @@ fn rows(out: &str) {
     }
     // the diagonal (1,1,1)/sqrt 3 in its polar form (A2: the result depends on the axis through chi only): n2 its z bits,
     // n0 the norm of its x, y bits
-    let r3 = 1.0 / 3f64.sqrt();
-    put("diag", "staked: G6 (e), the diagonal, polar form", (r3 * r3 + r3 * r3).sqrt(), r3);
+    // ONE-READ-1 amendment 5, item 2: n2 = diag()[2]; n0 = sqrt(d0 d0 + d1 d1) from diag()'s own bits (platform mode)
+    let dg = holon_closure::moving_read::diag();
+    put("diag", "staked: G6 (e), the diagonal, polar form (amendment 5, item 2)", (dg[0] * dg[0] + dg[1] * dg[1]).sqrt(), dg[2]);
     for d in [22.0, 37.0, 67.0] {
         let (n0, n2) = axis_bits(d);
         put(&format!("dry{}", d), "dry: SPEC_WC amendment 1's script axis (axis_bits)", n0, n2);
@@ -190,6 +191,61 @@ fn rates(path: &str) {
     println!("{{\"rates\":[{}],\"k0\":\"{}\"}}", out.iter().map(|x| format!("\"{}\"", x)).collect::<Vec<_>>().join(","), hx(k0));
 }
 
+/// HELD-CHARGE-1's shares with the width scaled by `s` on `share_modes`'s ladders (`one_read1.rs`'s `share_scaled`, term for term):
+/// `F_k(p)` at places 1 to 14 for every held mode.
+fn shares(ks: &[[f64; 3]], n: [f64; 3], s: f64) -> Vec<Vec<f64>> {
+    use holon_closure::held_charge::{p_modes_scaled, Ladder};
+    use holon_closure::held_reads::{richardson, NO_DRIVE};
+    let places: Vec<f64> = (1..=14).map(|p| p as f64).collect();
+    let lad = Ladder::staked();
+    let mut ts: Vec<usize> = lad.t1.iter().chain(lad.t2.iter()).cloned().collect();
+    ts.sort();
+    ts.dedup();
+    let mut all = vec![0.0];
+    all.extend_from_slice(&places);
+    all.push(15.0);
+    let tabs: Vec<Vec<Vec<f64>>> = ts
+        .iter()
+        .map(|&t| {
+            let p = p_modes_scaled(ks, &all, t, NO_DRIVE, n, s, 4);
+            p.iter().map(|row| (1..all.len()).map(|i| t as f64 * (row[i] - row[0])).collect()).collect()
+        })
+        .collect();
+    let at = |t: usize| ts.iter().position(|x| *x == t).unwrap();
+    let np = places.len();
+    let comb = |tl: &[usize], m: usize, pi: usize| -> f64 { richardson(&tl.iter().map(|&t| tabs[at(t)][m][pi]).collect::<Vec<f64>>()) };
+    (0..ks.len()).map(|m| { let d15 = comb(&lad.t2, m, np); (0..np).map(|pi| comb(&lad.t2, m, pi) / d15).collect() }).collect()
+}
+
+/// ONE-READ-1 amendment 5, item 2: printed beside G6 (e), not a row. The referee's largest |F_full - F_polar| over HELD108 and places
+/// 1 to 14, between the full axis and its polar form (`--full a,b,c`, decimal; the polar form is `(sqrt(a a + b b), 0, c)` from its
+/// bits). `--diag` takes `moving_read::diag()` as the full axis. ONE-READ-1's staked G6 (e) point (the diagonal at s = 1) is refused
+/// without --staked.
+fn diagshare(args: &[String]) {
+    let s: f64 = arg(args, "--s").expect("--s").parse().unwrap();
+    let full: [f64; 3] = if args.iter().any(|a| a == "--diag") {
+        if s == 1.0 && !args.iter().any(|a| a == "--staked") {
+            eprintln!("oneread_wc_ref diagshare: the diagonal at s = 1 is G6 (e)'s staked point; refused without --staked");
+            std::process::exit(3);
+        }
+        holon_closure::moving_read::diag()
+    } else {
+        let v: Vec<f64> = arg(args, "--full").expect("--full or --diag").split(',').map(|x| x.parse().unwrap()).collect();
+        [v[0], v[1], v[2]]
+    };
+    let polar = [(full[0] * full[0] + full[1] * full[1]).sqrt(), 0.0, full[2]];
+    let ks: Vec<[f64; 3]> = held_list(32, Plant::None, 4).iter().map(|h| h.k).collect();
+    let (a, b) = (shares(&ks, full, s), shares(&ks, polar, s));
+    let mut worst = 0.0f64;
+    for m in 0..ks.len() {
+        for pi in 0..14 {
+            worst = worst.max((a[m][pi] - b[m][pi]).abs());
+        }
+    }
+    println!("{{\"full\":[\"{}\",\"{}\",\"{}\"],\"polar\":[\"{}\",\"{}\"],\"s\":{},\"modes\":{},\"largest\":\"{}\",\"largest_dec\":{:e}}}",
+        hx(full[0]), hx(full[1]), hx(full[2]), hx(polar[0]), hx(polar[2]), s, ks.len(), hx(worst), worst);
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     match args.get(1).map(|s| s.as_str()) {
@@ -199,6 +255,7 @@ fn main() {
                 std::process::exit(1);
             }
         }
+        Some("diagshare") => diagshare(&args),
         Some("rates") => rates(&arg(&args, "--cols").expect("--cols")),
         _ => {
             eprintln!("usage: oneread_wc_ref rows [--out p] | replay --log p | rates --cols p");

@@ -20,6 +20,7 @@
 //
 // usage: node oneread_wc.mjs --ref <oneread_wc_ref binary> [--dry | --staked --lead-word <text>] [--kernel kernel.wasm]
 //        [--rows oneread_wc_rows.json] [--logs <dir for the call logs>] [--out <record dir>] [--only G1,G5,...]
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, openSync, writeSync, closeSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
@@ -38,6 +39,14 @@ if (STAKED && !LEAD_WORD) {
 const REF = opt('--ref');
 if (!REF) { console.error('oneread_wc: --ref <oneread_wc_ref binary> is required (the referee replay and the node rates)'); process.exit(2); }
 const wasmPath = opt('--kernel', join(here, 'kernel.wasm'));
+// ONE-READ-1 amendment 5, item 3: WC's rows on WC's own certified kernel, bound by sha256 (amendment 1's letter at f1265311);
+// any other digest is refused before any call. The rows that wait on WC amendment 2 bind its letter's digest when it is committed.
+const WC_DIGEST = '539bbb3a0b38d6cd1d6ef6aa1ef57037650cfafc0d37506a22ab0c4185bd480d';
+const KDIGEST = createHash('sha256').update(readFileSync(wasmPath)).digest('hex');
+if (KDIGEST !== WC_DIGEST) {
+  console.error(`oneread_wc: kernel ${wasmPath} has sha256 ${KDIGEST}; WC's certified kernel (amendment 1's letter, f1265311) is ${WC_DIGEST}; refused (ONE-READ-1 amendment 5, item 3)`);
+  process.exit(4);
+}
 const ourRows = JSON.parse(readFileSync(opt('--rows', join(here, 'oneread_wc_rows.json')), 'utf8'));
 const wcRows = JSON.parse(readFileSync(join(here, 'wca_rows.json'), 'utf8'));
 const outDir = opt('--out', join(here, '../../conformance/omega/one_read1'));
@@ -292,7 +301,10 @@ function share(w, label, s) {
 const WC_STAND = { delta: 0.02, h: 0.02, a: 0.01 };
 const P = STAKED
   ? {
-      g1: 'record', g5: { label: 'record', delta: 3 / 512, h: 2 / 512 }, g5c: 'record',
+      g1: 'record', g5: { label: 'record', delta: 3 / 512, h: 2 / 512 },
+      // amendment 5, item 1: G5's CORNERS rows on the stake's grid line (six angles x five rent widths, delta 0.02, a 0.01)
+      g5c: GRID_CHI.flatMap((c) => GRID_H.map((h) => [`grid${c}`, { delta: 0.02, h, a: 0.01 }])),
+      g6eBeside: ['--diag', '--s', '1', '--staked'],
       g6e: [['grid60', 1], ['diag', 1]],
       g7share: GRID_S.map((s) => ['grid0', s]), g7up: GRID_H.map((h) => ['grid0', h]),
       r2: GRID_CHI.flatMap((c) => GRID_S.map((s) => [`grid${c}`, s])),
@@ -301,7 +313,10 @@ const P = STAKED
         .concat([0.01, 0.04].map((dl) => ['grid60', { delta: dl, h: 0.02, a: 0.01 }])),
     }
   : {
-      g1: 'dry22', g5: { label: 'dry37', delta: 4.5 / 512, h: 3 / 512 }, g5c: 'dry22',
+      g1: 'dry22', g5: { label: 'dry37', delta: 4.5 / 512, h: 3 / 512 },
+      g5c: ['dry22', 'dry67'].flatMap((l) => [3 / 512, 0.03].map((h) => [l, { delta: 0.02, h, a: 0.01 }])),
+      // off the diagonal and off s = 1: the axis at polar 22 deg, azimuth 1 rad, against its polar form
+      g6eBeside: ['--full', [Math.sin(22 * Math.PI / 180) * Math.cos(1), Math.sin(22 * Math.PI / 180) * Math.sin(1), Math.cos(22 * Math.PI / 180)].join(','), '--s', '0.7'],
       g6e: [['dry22', 0.7], ['dry67', 1.3]],
       g7share: [], g7up: [['dry67', 3 / 512]],
       r2: [],
@@ -311,11 +326,12 @@ const P = STAKED
 // ------------------------------------------------------------------------------------------------ run and print, in the stake's order
 const OUT = [];
 const say = (s = '') => { OUT.push(s); console.log(s); };
-const J = { mode: STAKED ? 'staked' : 'dry', lead_word: LEAD_WORD ?? null, kernel: wasmPath, rows: {}, unbuilt: [] };
+const J = { kernel_sha256: KDIGEST, mode: STAKED ? 'staked' : 'dry', lead_word: LEAD_WORD ?? null, kernel: wasmPath, rows: {}, unbuilt: [] };
 const want = (id) => !ONLY || ONLY.has(id);
 const e = (x) => (x === null || x === undefined ? 'n/a' : Math.abs(x) < 1e-3 || Math.abs(x) >= 1e4 ? x.toExponential(4) : x.toPrecision(10));
 const verdict = (ok) => (STAKED ? (ok ? 'PASS' : 'FAIL') : 'dry: not judged');
 say(`=== ONE-READ-1 on WC (kernel ${wasmPath}), mode ${STAKED ? 'STAKED, lead word: ' + LEAD_WORD : 'DRY: off the stake\'s grid; no stake row is read; values are not stake rows'}`);
+say(`kernel sha256 ${KDIGEST} (WC, amendment 1's letter at f1265311; ONE-READ-1 amendment 5, item 3)`);
 
 if (want('G1')) {
   const w = engine('g1');
@@ -337,7 +353,7 @@ say(`G1-op (${A1} 2b; ${A2} section 3): UNBUILT, waits on WC amendment 2 (kind 1
 if (want('G5')) {
   const w = engine('g5');
   const r = nodeRows(w, P.g5.label, P.g5);
-  const cs = [1, S3].map((m) => corners(w, P.g5c, WC_STAND, m));
+  const cs = [1, S3].map((m) => P.g5c.map(([label, pt]) => ({ label, pt, ...corners(w, label, pt, m) })));
   w.close();
   const rec = recordLines();
   let worstRate = 0;
@@ -349,9 +365,13 @@ if (want('G5')) {
   say(`  N3: smallest of 35 over the q = 0.05 mean ${e(r.n3)} | bar ${BAR.g5_n3.cite} | ${verdict(r.n3 > BAR.g5_n3.v)}`);
   say(`  N4: ratios ${r.n4.map(e).join(', ')} | bar ${BAR.g5_n4.cite} | ${verdict(r.n4.every((x) => x >= BAR.g5_n4.lo && x <= BAR.g5_n4.hi))}`);
   say(`  N5: spread ${e(r.n5)} | bar ${BAR.g5_n5.cite} | ${verdict(r.n5 < BAR.g5_n5.v)}`);
-  cs.forEach((c, k) => {
-    const ok = [0, 1].every((i) => Math.abs(c.rent[i]) < BAR.g5_corners.rent && Math.abs(c.rho[i] - 1) < BAR.g5_corners.rho);
-    say(`  CORNERS ${k ? '{0, 5, 10}' : '{0}'} at axis ${P.g5c}, delta = h = 0.02, a = 0.01 (WC's standing point; the stake does not name G5's CORNERS point): states 0, 1 rent ${e(c.rent[0])}, ${e(c.rent[1])}; |rho_ss - 1| ${e(c.rho[0] - 1)}, ${e(c.rho[1] - 1)} | bar ${BAR.g5_corners.cite} | ${verdict(ok)}`);
+  cs.forEach((runs, k) => {
+    let nOk = 0, wr = 0, wh = 0;
+    for (const c of runs) {
+      nOk += [0, 1].filter((i) => Math.abs(c.rent[i]) < BAR.g5_corners.rent && Math.abs(c.rho[i] - 1) < BAR.g5_corners.rho).length;
+      wr = Math.max(wr, Math.abs(c.rent[0]), Math.abs(c.rent[1])); wh = Math.max(wh, Math.abs(c.rho[0] - 1), Math.abs(c.rho[1] - 1));
+    }
+    say(`  CORNERS ${k ? '{0, 5, 10}' : '{0}'} over ${runs.length} runs (${STAKED ? "the stake's grid line, amendment 5 item 1" : 'dry axes and widths'}): states 0 and 1 within both bars in ${nOk} of ${2 * runs.length}; largest |rent| ${e(wr)}, largest |rho_ss - 1| ${e(wh)} | bar ${BAR.g5_corners.cite} | ${verdict(nOk === 2 * runs.length)}`);
   });
   J.rows.G5 = { axis: P.g5.label, rates: r.rate.map(hex), k0: r.k0, gamma0: r.gamma0, n1: [r.zero, r.gmin, r.atMin], n3: r.n3, n4: r.n4, n5: r.n5, worstRate, corners: cs };
 }
@@ -372,6 +392,10 @@ if (want('G6e')) {
     say(`  ${shareLine(label, s, r)} | bar ${BAR.g6e.cite}: every shareable mode within it | ${verdict(r.nI === 0)}`);
     J.rows[`G6e ${label} ${s}`] = r;
   }
+  // amendment 5, item 2: beside the row, not a row
+  const ds = JSON.parse(execFileSync(REF, ['diagshare', ...P.g6eBeside], { encoding: 'utf8', maxBuffer: 1 << 26 }));
+  say(`  beside, not a row (amendment 5, item 2): the referee's largest |F_full - F_polar| over ${ds.modes} modes and places 1 to 14, s = ${ds.s}: ${e(ds.largest_dec)}`);
+  J.rows.G6eBeside = ds;
 }
 if (want('G7')) {
   say(`G7 (${ST} section 6)`);

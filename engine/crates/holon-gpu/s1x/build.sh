@@ -10,20 +10,27 @@ PLANT=""; [ "${1:-}" = "--plant" ] && PLANT="$2"
 FMAD=false; { [ "$PLANT" = "XP22" ] || [ "$PLANT" = "XR-P13" ]; } && FMAD=true
 DEFS=""; [ "$PLANT" = "XP25" ] && DEFS="-DPLANT_XP25"; [ "$PLANT" = "XR-P16" ] && DEFS="-DPLANT_XRP16"
 case ",$ROOTS," in *,x0_op,*) DEFS="$DEFS -DSXR_X0";; esac
+case ",$ROOTS," in *,xr_div,*) DEFS="$DEFS -DSXR_DIV";; esac
 SLOTARG=""; [ "$UNIT" = sxr ] && SLOTARG="--slot"
 case ",$ROOTS," in *,sxm_r20,*) DEFS="$DEFS -DSXM_AMEND2";; esac
 case ",$ROOTS," in *,sxm_r22_init,*) DEFS="$DEFS -DSXM_A22";; esac
 mkdir -p "$OUT/keep"
-TPLANT=""; case "$PLANT" in XP26) TPLANT=XP26;; XR-P15) TPLANT=XP26;; XR-P17|XR-P18|XR-P20) TPLANT=$PLANT;; esac
+TPLANT=""; case "$PLANT" in XP26) TPLANT=XP26;; XR-P15) TPLANT=XP26;; XR-P17|XR-P18|XR-P20|XR-P21|XR-P22) TPLANT=$PLANT;; esac
 node "$HERE/translate.mjs" "$WASM" "$OUT/${UNIT}_leaves.cuh" "$ROOTS" $SLOTARG ${TPLANT:+--plant $TPLANT} > "$OUT/translate.log"
 cp "$HERE/$UNIT.cu" "$OUT/"
 FLAGS="-O3 -fmad=$FMAD -prec-div=true -prec-sqrt=true -arch=sm_89 -Xcompiler -fno-fast-math,-ffp-contract=off"
 cd "$OUT"
 nvcc $FLAGS $DEFS -Xptxas -v --keep --keep-dir keep -o "$UNIT" "$UNIT.cu" > nvcc.log 2>&1 || { cat nvcc.log; exit 1; }
 cp "keep/$UNIT.ptx" "$UNIT.ptx"
-# rule 1: every f64 add/sub/mul/div/sqrt carries .rn; no fma, mad, rcp or .approx anywhere
+# rule 1 (amendment 3): every f64 add/sub/mul/div/sqrt carries .rn. Banned anywhere: floating-point fma or mad, any .approx, rcp
+# without .rn. Allowed and counted: integer mad.lo and mad.hi; rcp.rn.f64 only if the leaves divide the constant 1.0 (div_one_sites).
 bad_rn=$(grep -E '^\s*(add|sub|mul|div|sqrt)(\.[a-z0-9]+)*\.f64' "$UNIT.ptx" | grep -vcE '^\s*(add|sub|mul|div|sqrt)\.rn\.f64' || true)
-bad_op=$(grep -cE '\b(fma|mad|rcp)\.|\.approx' "$UNIT.ptx" || true)
+all_op=$(grep -oE '\b(fma|mad|rcp)\.[a-z0-9.]+|\.approx' "$UNIT.ptx" || true)
+n_madint=$(echo "$all_op" | grep -cE '^mad\.(lo|hi)\.(s|u)(16|32|64)$' || true)
+n_rcprn=$(echo "$all_op" | grep -cE '^rcp\.rn\.f64$' || true)
+div_one=$(grep -oE '^div_one_sites=[0-9]+' "$OUT/translate.log" | cut -d= -f2); div_one=${div_one:-0}
+bad_op=$(echo "$all_op" | grep -vE '^mad\.(lo|hi)\.(s|u)(16|32|64)$|^rcp\.rn\.f64$' | grep -c . || true)
+[ "$n_rcprn" != 0 ] && [ "$div_one" = 0 ] && bad_op=$((bad_op + n_rcprn))
 n_f64=$(grep -cE '^\s*(add|sub|mul|div|sqrt)(\.[a-z0-9]+)*\.f64' "$UNIT.ptx" || true)
 ptx_gate=GREEN; { [ "$bad_rn" != 0 ] || [ "$bad_op" != 0 ]; } && ptx_gate=RED
 {
@@ -38,6 +45,8 @@ ptx_gate=GREEN; { [ "$bad_rn" != 0 ] || [ "$bad_op" != 0 ]; } && ptx_gate=RED
   echo "nvcc=$(nvcc --version | tail -2 | tr '\n' ' ')"
   echo "driver=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -1)"
   echo "ptx_f64_arith=$n_f64 ptx_f64_without_rn=$bad_rn ptx_fma_mad_rcp_approx=$bad_op"
+  echo "ptx_allowed: int_mad_lo_hi=$n_madint rcp_rn_f64=$n_rcprn div_one_sites=$div_one (amendment 3)"
+  echo "ptx_forms: $(echo "$all_op" | grep . | sort | uniq -c | awk '{printf "%s %s; ", $2, $1}')"
   echo "ptx_gate=$ptx_gate"
   cat translate.log
 } > build.log

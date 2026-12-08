@@ -241,7 +241,7 @@ function translate(f) {
       case 'local.get': { const n = rest.replace(/^\$/, ''); fresh(localTy[n] || refuse('local ' + n), vname(n), localTag[n] || undefined); break; }
       case 'local.set': case 'local.tee': {
         const n = rest.replace(/^\$/, ''); const v = stack[stack.length - 1];
-        const was = n in localTag ? localTag[n] : null; const now = (v && v.tag) || '';
+        const was = n in localTag ? localTag[n] : null; const now = (v && v.tag && v.tag !== 'ONE') ? v.tag : '';
         if (was !== null && was !== now) refuse(`local ${n} set from two address classes in ${f.name}`);
         localTag[n] = now;
         if (op === 'local.set') emit(`${vname(n)} = ${pop(localTy[n])};`); else emit(`${vname(n)} = ${v.n};`);
@@ -257,13 +257,20 @@ function translate(f) {
         else refuse('global init ' + g.op);
         break;
       }
-      case 'f64.const': fresh('f64', cHex(f64bits(rest))); break;
+      case 'f64.const': { const bb = f64bits(rest); fresh('f64', cHex(bb), bb === 0x3ff0000000000000n ? 'ONE' : undefined); break; }
       case 'i32.const': fresh('i32', `${BigInt.asUintN(32, BigInt(rest))}u`); break;
       case 'i64.const': fresh('i64', `0x${BigInt.asUintN(64, BigInt(rest)).toString(16)}ull`); break;
       case 'f64.add': bin('f64', '+'); break;
       case 'f64.sub': bin('f64', '-'); break;
       case 'f64.mul': bin('f64', '*'); break;
-      case 'f64.div': bin('f64', '/'); break;
+      case 'f64.div': {
+        // amendment 3: the divisions of the constant 1.0 are counted (the PTX gate allows rcp.rn.f64 only if there is one)
+        const one = (stack[stack.length - 2] || {}).tag === 'ONE';
+        if (one) divOne++;
+        if (plant === 'XR-P21' && one && f.name === 'xr_div') { const b = pop('f64'); pop('f64'); const n = 't' + (tn++); declare('f64', n); emit(`asm("rcp.approx.ftz.f64 %0, %1;" : "=d"(${n}) : "d"(${b}));`); stack.push({ n, t: 'f64' }); break; }
+        if (plant === 'XR-P22' && !one && f.name === 'xr_div') { const b = pop('f64'); const a = pop('f64'); fresh('f64', `${a} * __drcp_rn(${b})`); break; }
+        bin('f64', '/'); break;
+      }
       case 'f64.sqrt': fresh('f64', `sqrt(${pop('f64')})`); break;
       case 'f64.abs': fresh('f64', `fabs(${pop('f64')})`); break;
       case 'f64.neg': fresh('f64', `-${pop('f64')}`); break;
@@ -434,6 +441,7 @@ if (SLOT) {
 for (const n of reach) parts.push(signature(funcs[n]) + ';');
 for (const r of rootList.split(',')) if (r.startsWith('export:')) parts.push(`#define SX_EXPORT_${r.slice(7).replace(/[^A-Za-z0-9_]/g, '_')} ${cname(resolveRoot(r))}`);
 let count = 0;
+let divOne = 0;
 for (const n of reach) {
   const body = translate(funcs[n]);
   count += body.length;
@@ -443,3 +451,4 @@ for (const n of reach) {
 }
 writeFileSync(outPath, parts.join('\n') + '\n');
 console.log(`translated ${reach.length} functions (${reach.join(', ')}), ${count} statements`);
+console.log(`div_one_sites=${divOne}`);

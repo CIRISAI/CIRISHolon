@@ -6,6 +6,7 @@
 // usage: sxr calls <in.txt> <out.txt> <block> <grid|0> <launches>      section 6's scripts, split in segments, one block each
 //        sxr x0 <nblk> <nops> <seed> <out.bin> <block> <grid|0> <launches>   gate XR0 (gate build only, -DSXR_X0)
 //        sxr exp <in.bin> <out.bin> <block> <grid|0>                     gate XR0e: $a_exp at each argument
+//        sxr div <in.bin> <out.bin> <block> <grid|0>                     gate XR0r (amendment 3; gate build only, -DSXR_DIV)
 //        sxr bench <L> <nblk> <min_seconds> <block> <seed>              XR5: one period of V-C, channel A, h = 2/512
 #include <cstdio>
 #include <cstdlib>
@@ -271,8 +272,37 @@ static int x0_mode(int argc, char **argv) {
   CK(cudaMemcpy(r.data(), dr, 8 * nblk * nops, cudaMemcpyDeviceToHost)); CK(cudaMemcpy(fl.data(), dfl, nblk * nops, cudaMemcpyDeviceToHost));
   FILE *fo = fopen(argv[5], "wb"); if (!fo) return 2;
   fwrite(r.data(), 8, r.size(), fo); fwrite(fl.data(), 1, fl.size(), fo);
-  for (long long b = 0; b < nblk; b++) { CK(cudaMemcpy(img.data(), ds + b * SLOT, SLOT, cudaMemcpyDeviceToHost)); uint64_t h = fnv(img.data(), img.size()); fwrite(&h, 8, 1, fo); }
+  for (long long b = 0; b < nblk; b++) { CK(cudaMemcpy(img.data(), ds + b * SLOT, SLOT, cudaMemcpyDeviceToHost)); fwrite(img.data(), 8, img.size(), fo); }
   fclose(fo);
+  return 0;
+}
+#endif
+
+#ifdef SXR_DIV
+// ---- XR0r (amendment 3): the leaf $xr_div at each (x, y, k)
+__global__ void __launch_bounds__(1024) xr_div_launch(long long n, const uint64_t *in, uint64_t *out, int *fl) {
+  long long stride = (long long)gridDim.x * blockDim.x;
+  for (long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+    double x, y; memcpy(&x, &in[3 * i], 8); memcpy(&y, &in[3 * i + 1], 8);
+    uint32_t f = 0u; double r = sx_xr_div(f, nullptr, x, y, (uint32_t)in[3 * i + 2]);
+    uint64_t u; memcpy(&u, &r, 8); out[i] = u; fl[i] = (int)f;
+  }
+}
+static int div_mode(int argc, char **argv) {
+  if (argc < 6) return 2;
+  FILE *fi = fopen(argv[2], "rb"); if (!fi) return 2;
+  fseek(fi, 0, SEEK_END); long long n = ftell(fi) / 24; fseek(fi, 0, SEEK_SET);
+  std::vector<uint64_t> in(3 * n), out(n); std::vector<int> fl(n);
+  if ((long long)fread(in.data(), 24, n, fi) != n) return 2; fclose(fi);
+  int block = atoi(argv[4]); long long grid = atoll(argv[5]);
+  uint64_t *din, *dout; int *df;
+  CK(cudaMalloc(&din, 24 * n)); CK(cudaMalloc(&dout, 8 * n)); CK(cudaMalloc(&df, 4 * n));
+  CK(cudaMemcpy(din, in.data(), 24 * n, cudaMemcpyHostToDevice));
+  long long g = grid == 0 ? (n + block - 1) / block : grid;
+  xr_div_launch<<<(unsigned)g, block>>>(n, din, dout, df); CK(cudaGetLastError()); CK(cudaDeviceSynchronize());
+  CK(cudaMemcpy(out.data(), dout, 8 * n, cudaMemcpyDeviceToHost)); CK(cudaMemcpy(fl.data(), df, 4 * n, cudaMemcpyDeviceToHost));
+  for (long long i = 0; i < n; i++) if (fl[i]) out[i] = 0xdeadull;
+  FILE *fo = fopen(argv[3], "wb"); if (!fo) return 2; fwrite(out.data(), 8, n, fo); fclose(fo);
   return 0;
 }
 #endif
@@ -283,6 +313,9 @@ int main(int argc, char **argv) {
   if (!strcmp(argv[1], "exp")) return exp_mode(argc, argv);
 #ifdef SXR_X0
   if (!strcmp(argv[1], "x0")) return x0_mode(argc, argv);
+#endif
+#ifdef SXR_DIV
+  if (!strcmp(argv[1], "div")) return div_mode(argc, argv);
 #endif
   fprintf(stderr, "sxr: unknown mode %s\n", argv[1]); return 2;
 }

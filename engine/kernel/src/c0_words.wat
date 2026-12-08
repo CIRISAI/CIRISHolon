@@ -16,6 +16,9 @@
 (global $WCE    i32 (i32.const 0x1FB0100))
 (global $WCGT   i32 (i32.const 0x1FB9000))
 (global $WCPRE  i32 (i32.const 0x1FB9300))
+;; amendment 1: carrier 3's GTAB (128 x 15 f64, row-major by mode) and MTAB (i32 per state)
+(global $WCGTAB i32 (i32.const 0x1FBA000))
+(global $WCMTAB i32 (i32.const 0x1FBDC00))
 
 ;; ---- the sub-step list: frame f = s / 5 uses the axis order (f, f+1, f+2) mod 3 as a b c b a; size 2 in the middle
 (func $wc_axis (param $s i32) (result i32)
@@ -32,6 +35,11 @@
 (func $wc_g (param $i i32) (param $s i32) (result f64)
   (local $kind i32) (local $a i32) (local $c i32) (local $m i32) (local $idx i32)
   (local.set $kind (i32.load offset=0 (global.get $HEADWC)))
+  ;; amendment 1, kind 3: the host-written row of the state's mode (META), GTAB[mode * 15 + s]
+  (if (i32.eq (local.get $kind) (i32.const 3))
+    (then (return (f64.load (i32.add (global.get $WCGTAB)
+      (i32.shl (i32.add (i32.mul (i32.load (i32.add (global.get $WCMETA) (i32.shl (local.get $i) (i32.const 3)))) (i32.const 15))
+                        (local.get $s)) (i32.const 3)))))))
   (local.set $a (call $wc_axis (local.get $s)))
   (local.set $c (call $wc_size (local.get $s)))
   (if (i32.eqz (local.get $kind))
@@ -211,15 +219,92 @@
   (i64.store offset=16 (global.get $HEADWC) (i64.const 0))
   (i32.const 1))
 
+;; wc_table(nmodes, nstate): declares carrier 3's table and clears its counters; no beat runs on a table being rewritten
+(func (export "wc_table") (param $nmodes i32) (param $nstate i32) (result i32)
+  (if (i32.or
+        (i32.or (i32.lt_s (local.get $nmodes) (i32.const 1)) (i32.gt_s (local.get $nmodes) (i32.const 128)))
+        (i32.or (i32.lt_s (local.get $nstate) (i32.const 1)) (i32.gt_s (local.get $nstate) (i32.const 4096))))
+    (then (return (call $wc_no))))
+  (i32.store offset=96 (global.get $HEADWC) (local.get $nmodes))
+  (i32.store offset=100 (global.get $HEADWC) (local.get $nstate))
+  (i32.store offset=80 (global.get $HEADWC) (i32.const 0))
+  (i32.store offset=84 (global.get $HEADWC) (i32.const 0))
+  (if (i32.eq (i32.load offset=0 (global.get $HEADWC)) (i32.const 3))
+    (then (i32.store offset=4 (global.get $HEADWC) (i32.const 0))))
+  (i32.const 1))
+
+;; wc_gtab(m, s_idx, g): GTAB[m * 15 + s_idx] <- g, the slots in row-major order
+(func (export "wc_gtab") (param $m i32) (param $sx i32) (param $g f64) (result i32)
+  (local $nm i32) (local $slot i32)
+  (local.set $nm (i32.load offset=96 (global.get $HEADWC)))
+  (local.set $slot (i32.add (i32.mul (local.get $m) (i32.const 15)) (local.get $sx)))
+  (if (i32.or
+        (i32.or
+          (i32.or (i32.eqz (local.get $nm))
+                  (i32.or (i32.lt_s (local.get $m) (i32.const 0)) (i32.ge_s (local.get $m) (local.get $nm))))
+          (i32.or (i32.or (i32.lt_s (local.get $sx) (i32.const 0)) (i32.ge_s (local.get $sx) (i32.const 15)))
+                  (i32.ne (local.get $slot) (i32.load offset=80 (global.get $HEADWC)))))
+        (i32.or (i32.eqz (f64.lt (f64.abs (local.get $g)) (f64.const inf)))
+                (i32.or (f64.lt (local.get $g) (f64.const 0.0)) (f64.gt (local.get $g) (f64.const 2.0)))))
+    (then (return (call $wc_no))))
+  (f64.store (i32.add (global.get $WCGTAB) (i32.shl (local.get $slot) (i32.const 3))) (local.get $g))
+  (i32.store offset=80 (global.get $HEADWC) (i32.add (i32.load offset=80 (global.get $HEADWC)) (i32.const 1)))
+  (i32.const 1))
+
+;; wc_mode(i, m): MTAB[i] <- m, the states in rising order
+(func (export "wc_mode") (param $i i32) (param $m i32) (result i32)
+  (local $nm i32)
+  (local.set $nm (i32.load offset=96 (global.get $HEADWC)))
+  (if (i32.or
+        (i32.or (i32.eqz (local.get $nm)) (i32.ne (local.get $i) (i32.load offset=84 (global.get $HEADWC))))
+        (i32.or
+          (i32.or (i32.lt_s (local.get $i) (i32.const 0)) (i32.ge_s (local.get $i) (i32.load offset=100 (global.get $HEADWC))))
+          (i32.or (i32.lt_s (local.get $m) (i32.const 0)) (i32.ge_s (local.get $m) (local.get $nm)))))
+    (then (return (call $wc_no))))
+  (i32.store (i32.add (global.get $WCMTAB) (i32.shl (local.get $i) (i32.const 2))) (local.get $m))
+  (i32.store offset=84 (global.get $HEADWC) (i32.add (i32.load offset=84 (global.get $HEADWC)) (i32.const 1)))
+  (i32.const 1))
+
+;; wc_fset(i, f0, f1, f2): FLAV of state i
+(func (export "wc_fset") (param $i i32) (param $f0 f64) (param $f1 f64) (param $f2 f64) (result i32)
+  (local $o i32)
+  (if (i32.or
+        (i32.or (i32.lt_s (local.get $i) (i32.const 0)) (i32.ge_s (local.get $i) (i32.load offset=4 (global.get $HEADWC))))
+        (i32.or (i32.eqz (f64.lt (f64.abs (local.get $f0)) (f64.const inf)))
+                (i32.or (i32.eqz (f64.lt (f64.abs (local.get $f1)) (f64.const inf)))
+                        (i32.eqz (f64.lt (f64.abs (local.get $f2)) (f64.const inf))))))
+    (then (return (call $wc_no))))
+  (local.set $o (i32.shl (local.get $i) (i32.const 3)))
+  (f64.store (i32.add (global.get $WCF0) (local.get $o)) (local.get $f0))
+  (f64.store (i32.add (global.get $WCF1) (local.get $o)) (local.get $f1))
+  (f64.store (i32.add (global.get $WCF2) (local.get $o)) (local.get $f2))
+  (i32.const 1))
+
+;; wc_flav(i, q): component q of state i's FLAV; refused, 0.0
+(func (export "wc_flav") (param $i i32) (param $q i32) (result f64)
+  (if (i32.or
+        (i32.or (i32.lt_s (local.get $i) (i32.const 0)) (i32.ge_s (local.get $i) (i32.load offset=4 (global.get $HEADWC))))
+        (i32.or (i32.lt_s (local.get $q) (i32.const 0)) (i32.gt_s (local.get $q) (i32.const 2))))
+    (then (drop (call $wc_no)) (return (f64.const 0.0))))
+  (f64.load (i32.add (i32.add (global.get $WCF0) (i32.shl (local.get $q) (i32.const 15))) (i32.shl (local.get $i) (i32.const 3)))))
+
 (func (export "wc_carrier") (param $kind i32) (result i32)
   (local $ns i32) (local $i i32) (local $o i32) (local $n0 f64) (local $n2 f64)
   (local.set $n0 (f64.load offset=64 (global.get $HEADWC))) (local.set $n2 (f64.load offset=72 (global.get $HEADWC)))
-  (if (i32.or (i32.lt_s (local.get $kind) (i32.const 0)) (i32.gt_s (local.get $kind) (i32.const 2)))
+  (if (i32.or (i32.lt_s (local.get $kind) (i32.const 0)) (i32.gt_s (local.get $kind) (i32.const 3)))
     (then
       (i32.store offset=48 (global.get $HEADWC) (i32.add (i32.load offset=48 (global.get $HEADWC)) (i32.const 1)))
       (return (i32.const 0))))
-  (local.set $ns (select (i32.const 4096) (select (i32.const 16) (i32.const 12) (i32.eq (local.get $kind) (i32.const 1)))
-    (i32.eqz (local.get $kind))))
+  ;; amendment 1, kind 3: refused with no wc_table since wc_init, a g missing or a state unmapped
+  (if (i32.and (i32.eq (local.get $kind) (i32.const 3))
+        (i32.or (i32.or (i32.eqz (i32.load offset=96 (global.get $HEADWC)))
+                        (i32.ne (i32.load offset=80 (global.get $HEADWC)) (i32.mul (i32.const 15) (i32.load offset=96 (global.get $HEADWC)))))
+                (i32.ne (i32.load offset=84 (global.get $HEADWC)) (i32.load offset=100 (global.get $HEADWC)))))
+    (then (return (call $wc_no))))
+  (local.set $ns (select (i32.load offset=100 (global.get $HEADWC))
+    (select (i32.const 4096) (select (i32.const 16) (i32.const 12) (i32.eq (local.get $kind) (i32.const 1)))
+      (i32.eqz (local.get $kind)))
+    (i32.eq (local.get $kind) (i32.const 3))))
   (i32.store offset=0 (global.get $HEADWC) (local.get $kind))
   (i32.store offset=4 (global.get $HEADWC) (local.get $ns))
   (i64.store offset=16 (global.get $HEADWC) (i64.const 0))
@@ -232,7 +317,9 @@
       (f64.store (i32.add (global.get $WCF2) (local.get $o)) (local.get $n2))
       (f64.store (i32.add (global.get $WCRENT) (local.get $o)) (f64.const 0.0))
       (i32.store offset=0 (i32.add (global.get $WCMETA) (local.get $o))
-        (select (i32.shr_u (local.get $i) (i32.const 1)) (local.get $i) (i32.eq (local.get $kind) (i32.const 1))))
+        (if (result i32) (i32.eq (local.get $kind) (i32.const 3))
+          (then (i32.load (i32.add (global.get $WCMTAB) (i32.shl (local.get $i) (i32.const 2)))))
+          (else (select (i32.shr_u (local.get $i) (i32.const 1)) (local.get $i) (i32.eq (local.get $kind) (i32.const 1))))))
       (i32.store offset=4 (i32.add (global.get $WCMETA) (local.get $o)) (i32.const 1))
       (call $wc_settrig (local.get $i))
       (local.set $i (i32.add (local.get $i) (i32.const 1)))

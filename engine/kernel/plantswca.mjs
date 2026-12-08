@@ -41,6 +41,13 @@ const PLANTS = [
   ['WA-P7', ['WA3'], (s) => {
     rep(s, C0, '  (f64.store offset=64 (global.get $HEADWC) (global.get $WC_N0))\n  (f64.store offset=72 (global.get $HEADWC) (global.get $WC_N2))\n', '', '(func (export "wc_init")');
   }],
+  ['WA-P5', ['WA1'], (s) => rep(s, C0,
+    '(i32.shl (i32.add (i32.mul (i32.load (i32.add (global.get $WCMETA) (i32.shl (local.get $i) (i32.const 3)))) (i32.const 15))\n                        (local.get $s)) (i32.const 3))',
+    '(i32.shl (i32.add (i32.mul (local.get $s) (i32.load offset=96 (global.get $HEADWC)))\n                        (i32.load (i32.add (global.get $WCMETA) (i32.shl (local.get $i) (i32.const 3))))) (i32.const 3))', '(func $wc_g')],
+  ['WA-P10', ['WA1'], (s) => rep(s, C0, '(i32.store (i32.add (global.get $WCMTAB) (i32.shl (local.get $i) (i32.const 2))) (local.get $m))',
+    '(i32.store (i32.add (global.get $WCMETA) (i32.shl (local.get $i) (i32.const 3))) (local.get $m))', '(func (export "wc_mode")')],
+  // WA-P9: NODES45's approach states with the q = 0.1 slot at 0.12, through pinwc's planted rows, the kernel and gatewca_ref
+  ['WA-P9', ['WA4iv'], null],
   ['WA-P12', ['WA1'], (s) => {
     rep(s, C0, `      (f64.store (i32.add (global.get $WCB0) (local.get $o)) (local.get $n0))
       (f64.store (i32.add (global.get $WCB1) (local.get $o)) (f64.const 0.0))
@@ -55,6 +62,25 @@ const PLANTS = [
   ['WA-P14b', ['WA6'], (s) => rep(s, C0, ';; c0_words.wat', '(func $plant_dead (drop (memory.grow (i32.const 1))))\n;; c0_words.wat')],
 ];
 
+function plantP9() {
+  const ex = join(process.env.CARGO_TARGET_DIR ?? '', 'release', 'examples');
+  const dir = join(here, 'build', 'plantwca_WA-P9');
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  const rowsP = join(dir, 'rows.json'), pinsP = join(dir, 'pins.json'), dumpP = join(dir, 'dump.json');
+  const a = spawnSync(join(ex, 'pinwc'), ['--stage', 'a1', '--plant', '9', '--rows-out', rowsP, '--out', pinsP], { encoding: 'utf8' });
+  const g = spawnSync('node', [join(here, 'gatewca.mjs'), join(here, 'kernel.wasm'), join(here, 'pinswca.json'), '--rows', rowsP, '--dump', dumpP, '--json', '--skip=WA3,WA7'], { encoding: 'utf8', maxBuffer: 1 << 28 });
+  const r = spawnSync(join(ex, 'gatewca_ref'), ['--rows', rowsP, '--cols', dumpP, '--only', 'WA4'], { encoding: 'utf8' });
+  const last = (r.stdout || '').trim().split('\n').pop();
+  let js = {};
+  try { js = JSON.parse(last); } catch { return { red: {}, note: 'gatewca_ref did not finish: ' + (r.stderr || r.stdout).slice(-300) }; }
+  const red = Object.fromEntries(Object.entries(js).map(([k, v]) => [k, !v]));
+  const gl = (g.stdout || '').trim().split('\n').pop();
+  try { for (const [k, v] of Object.entries(JSON.parse(gl))) red[k] = !v; } catch { /* the kernel host's verdict is reported only */ }
+  const detail = [(a.stderr || '').split('\n').find((l) => l.includes('plant 9')) ?? '', ...(r.stdout || '').split('\n').filter((l) => /^WA4(iv|rec)/.test(l))].join(' | ');
+  return { red, note: '', detail };
+}
+
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 let caught = 0, total = 0;
 const lines = [];
@@ -65,9 +91,10 @@ for (const [name, gates, edit] of PLANTS) {
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   cpSync(join(here, 'src'), join(dir, 'src'), { recursive: true });
-  let red = {}, note = '', detail = '';
-  try {
-    edit(join(dir, 'src'));
+  let red = {}, note = "", detail = "";
+  if (edit === null) { ({ red, note, detail } = plantP9()); }
+  else try {
+    edit(join(dir, "src"));
     execFileSync(join(here, 'build.sh'), [join(dir, 'src'), join(dir, 'kernel.wasm')], { stdio: 'pipe' });
     const skip = gates.includes('WA3') ? '--skip=WA7' : '--skip=WA3,WA7';
     const r = spawnSync('node', [join(here, 'gatewca.mjs'), join(dir, 'kernel.wasm'), join(here, 'pinswca.json'), '--json', skip], { encoding: 'utf8', maxBuffer: 1 << 28 });

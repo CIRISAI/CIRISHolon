@@ -21,6 +21,8 @@ frames old. That is 13.8 billion years.
 
 ## Every frame has two halves
 
+Each frame, things travel and are then read.
+
 In the first half, things travel. A thing that is traveling spreads out like a wave.
 
 In the second half, things are read. A read gathers a thing into one place.
@@ -37,7 +39,7 @@ look, and on which way you are looking. The look itself is always the same act.
 A read is that look. A read is a meeting: one thing takes a mark from another.
 
 A read looks along one line. What lies along that line is kept whole. What lies across it fades a
-little, every read. Read after read, only that one line is left alone.
+little. That happens at every read. Read after read, only that one line is left alone.
 
 A read never changes how much of a thing there is. It only pulls the thing toward the line.
 
@@ -46,7 +48,8 @@ Reads add up and never undo. Two reads along one line are one stronger read.
 Under every read is a step that could be run backward, shared by the thing and whatever met it.
 The fading is what is left when the other side's share is not kept.
 
-Holding a pattern off the line costs a share of it every beat. Let go, and it fades. One pattern
+To stay off the line, a pattern pays every beat. Holding it there costs a share of it. Let go, and
+it fades. One pattern
 never turns at all. It sits on the line, no read moves it, and it costs nothing to hold.
 
 The frame has one read. Every part of this page is that read, met a different way:
@@ -64,13 +67,13 @@ everything that is read gets written down: the writing is the record.
 
 ## What a thing is
 
-What lasts through travel and read is a thing.
+What lasts is a thing. It has to last through both halves of every frame, the travel and the read.
 
 A holon is a whole thing: a view of the world that traveling never splits. An atom is one.
 A drop of water is one. You are one. The universe, taken all at once, is one too, and its
 record is the horizon.
 
-Every picture after this one is a thing and its reads. From far away, you only need a few facts
+Every picture after this is a thing and its reads. From far away, you only need a few facts
 about a thing. Those few facts are what a read keeps.
 
 ## What mass is
@@ -116,7 +119,7 @@ the same wave, each one a third of a turn behind the last.
 A thing's electric charge is where in the beat it is read. A read can come after none, one,
 two or all three frames. That is why charge comes in thirds.
 
-No single thing holds a third on its own. Three read together hold it exactly.
+No single thing holds a third. Three read together hold it exactly.
 
 Quarks come in three colours. A colour is which of the three frames a quark rides.
 
@@ -132,14 +135,16 @@ the walk's own is the only one that gives this set.
 
 ## The three forces were one
 
+The engine ran nature's three forces back, and they meet.
+
 At that same heat, three of nature's forces have the same strength. They are the force
 that holds atoms together, the force that makes some atoms break apart, and the force that
 holds the centre of an atom together. The engine ran all three back to that moment, and
 they meet.
 
 The pieces of matter also fit. Each kind of particle carries charges. The engine searched
-every way the charges could be handed out. The pattern nature uses is the smallest one that
-keeps the count of things steady, with one particle carrying all three kinds of charge.
+every way the charges could be handed out. Nature uses the smallest pattern that keeps the count steady. In
+it, one particle carries all three kinds of charge.
 
 ## Why forces exist
 

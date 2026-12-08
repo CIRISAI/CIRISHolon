@@ -1,7 +1,7 @@
 #!/bin/bash
 # BREAK-RANK-ONE-1 (campaign 131), the smallest decisive run, on lane R's certified WebAssembly kernel (no device), under amendment 1
 # (2458a2e8): the gates in the stake's order, each plant convicted before the next, then D7a at N = 1.
-# usage: run.sh <stage> <br1ref binary> <data dir>     stages: digests floor oct pin hostgates d7a
+# usage: run.sh <stage> <br1ref binary> <data dir> [<schedule name> <N>]     stages: digests floor oct pin hostgates d7a; d7 (any D7a_N*, D7b_N*)
 # Every stage refuses to run unless the four files carry the digests amendment 1 binds (and the kernel its certified sha256).
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -43,5 +43,11 @@ case "$ST" in
     $HOST sched "$D/sched.txt" && grep '^D7a_N1 ' "$D/sched.txt" > "$D/d7a1.txt"
     "$BR" emit 12 "$D/d7a1.txt" $H3 "$D/d7a1.req" && LANE "$D/d7a1.req" "$D/d7a1.tab"
     $HOST d7 "$D/d7a1.tab" D7a_N1 1 ;;
+  d7)
+    NM="$4"; NN="$5"
+    $HOST sched "$D/sched.txt" && grep "^$NM " "$D/sched.txt" > "$D/$NM.txt"
+    [ -s "$D/$NM.txt" ] || { echo "no schedule $NM"; exit 2; }
+    "$BR" emit 12 "$D/$NM.txt" $H3 "$D/$NM.req" && LANE "$D/$NM.req" "$D/$NM.tab"
+    $HOST d7 "$D/$NM.tab" "$NM" "$NN" ;;
   *) echo "stage?"; exit 2 ;;
 esac

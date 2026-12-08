@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Every S1X device run (the lead's rules, 2026-12-07): through the scheduler; inside it the one device lock
+# (flock /home/emoore/CIRISHolon/.claude/gpu.lock); refuse to start if another compute process is present once the lock is held; do
+# not start above 75 C (bit runs) or 70 C (timed runs), wait for the card; stop at 85 C. A timed run samples temperature and throttle
+# reasons every 200 ms; a run with a thermal or power flag set during it (0x4 sw power cap, 0x8 hw slowdown, 0x20 sw thermal, 0x40 hw
+# thermal, 0x80 hw power brake) does not count: the card settles and the run is made again, up to 8 times; the attempts are printed.
+# usage: gpu_run.sh bit|timed <kind> <timeout_s> -- <cmd ...>
+MODE="$1"; KIND="$2"; TO="$3"; shift 4
+LOCK=/home/emoore/CIRISHolon/.claude/gpu.lock
+LIM=75; [ "$MODE" = timed ] && LIM=70
+inner() {
+  local tries=0
+  while :; do
+    tries=$((tries+1))
+    while [ -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ] || [ "$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader)" -gt $LIM ]; do sleep 15; done
+    local smp; smp=$(mktemp)
+    nvidia-smi --query-gpu=timestamp,temperature.gpu,clocks_throttle_reasons.active --format=csv,noheader -lms 200 > "$smp" &
+    local spid=$!
+    "$@"; local rc=$?
+    kill "$spid"; wait "$spid" 2>/dev/null
+    local tmax flags
+    tmax=$(awk -F', ' '{if ($2+0>m) m=$2+0} END {print m+0}' "$smp")
+    flags=0; while IFS=", " read -r _ts _t f; do flags=$(( flags | (f & 0xEC) )); done < <(awk -F', ' '{print $1", "$2", "$3}' "$smp" | sed "s/^[^,]*, //;s/ //g;s/,/ /" | awk '{print "x", $1, $2}'); flags=$(printf "0x%x" $flags)
+    echo "GPU_RUN mode $MODE attempt $tries: rc $rc, samples $(wc -l < "$smp"), max temperature $tmax C, thermal/power throttle flags during the run $flags"
+    rm -f "$smp"
+    [ "$tmax" -ge 85 ] && { echo "GPU_RUN STOP: the card reached $tmax C"; return 99; }
+    if [ "$MODE" = timed ] && [ "$flags" != 0x0 ] && [ $tries -lt 8 ]; then echo "GPU_RUN timed run does not count (flags $flags); settling and running again"; continue; fi
+    return $rc
+  done
+}
+export -f inner; export MODE LIM
+while :; do
+  ~/.local/bin/grace-sched run --owner holon --kind "$KIND" --peak 6 --priority low --timeout "$TO" --wait 86400 -- \
+    flock -w 86400 "$LOCK" bash -c 'inner "$@"' _ "$@"
+  rc=$?
+  [ $rc = 75 ] || exit $rc
+  sleep 30
+done

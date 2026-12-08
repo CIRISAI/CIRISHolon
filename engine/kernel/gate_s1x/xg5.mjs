@@ -15,7 +15,9 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const [devDir, tgt, outFile] = process.argv.slice(2).map((p) => resolve(p));
 const sched = (kind, cmd, peak = 2) => spawnSync(join(process.env.HOME, '.local/bin/grace-sched'), ['run', '--owner', 'holon', '--kind', kind, '--peak', String(peak), '--priority', 'low', '--timeout', '1800', '--wait', '86400', '--', ...cmd], { encoding: 'utf8' });
-const dev = (kind, args) => spawnSync(join(here, 'when_gpu_free.sh'), [kind, '1800', '--', join(devDir, 'sxm'), 'bench', join(devDir, 'workload.txt'), ...args.map(String)], { encoding: 'utf8' });
+// every device pass through gpu_run.sh: the scheduler, the one device lock, the start at or below 70 C, and a pass with a thermal or
+// power throttle flag set during it made again (its attempts are printed into the record)
+const dev = (kind, args) => { const r = spawnSync(join(here, 'gpu_run.sh'), ['timed', kind, '1800', '--', join(devDir, 'sxm'), 'bench', join(devDir, 'workload.txt'), ...args.map(String)], { encoding: 'utf8' }); for (const l of (r.stdout || '').split('\n')) if (l.startsWith('GPU_RUN')) say('  ' + l); return r; };
 const rate = (out) => { const m = (out || '').match(/beats_per_second ([0-9.e+-]+)/); if (!m) throw new Error('no rate in: ' + out); return Number(m[1]); };
 const log = []; const say = (s) => { console.log(s); log.push(s); };
 const smi = () => execFileSync('nvidia-smi', ['--query-gpu=name,memory.used,memory.total,temperature.gpu,utilization.gpu,clocks_throttle_reasons.active', '--format=csv,noheader']).toString().trim();

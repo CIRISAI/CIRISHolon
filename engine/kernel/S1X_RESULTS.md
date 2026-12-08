@@ -307,3 +307,24 @@ What (b) allows (section 9):
 
 What is owed for (a): a faster device build. The open route is the turn's structural zeros (a 12-operation product in place of 28,
 with L1's sign-of-zero proof). XG1 and XG6 hold whatever it changes.
+
+## After step 8: the lead's device rules, and XG5 under them (not read)
+
+The lead's rules reached this run after step 8. A device run now takes one lock (`flock` on `.claude/gpu.lock`, inside the
+scheduler), refuses to start if another compute process is present, and does not start above 75 C. It stops at 85 C. A timed read
+starts at or below 70 C and counts only with no thermal or power throttle flag during it. `gate_s1x/gpu_run.sh` does all of this:
+it samples temperature and throttle reasons every 200 ms and records each attempt.
+
+Every device run of steps 1 to 8 was made before these rules. Their temperatures and throttle reasons, where recorded, are in their
+records (`0x24` at the end of several bit runs, at 70 to 74 C). By the lead's ruling the bit gates stand: bits certify.
+
+**XG5 under the rules could not be read on this card.** On the rerun, the saturation read's two-second passes at one record set
+`0x24` (software power cap and software thermal slowdown) on 7 of 8 attempts, at 72 to 74 C peak, and the eighth came clean. At two
+records the first attempt flagged at a 70 C peak. Its software thermal slowdown sets at about 70 to 72 C even at the lightest load,
+and the card idles at 68 to 71 C. So the ten-second full-load passes of the staked read cannot run without a flag. The rerun was
+stopped by exact PID (`s1x_runs/step8_xg5_rerun_stopped.txt`).
+
+The XG5 numbers of step 5 (ratio 5.30) were read with throttle flags set during the device passes. Under the lead's rule they do not
+count. XG5 is therefore **not read**, rather than read and missed. Lane M's letter is still (b): section 9's (b) is "XG5's staked bar
+missed", and it is not shown met. What a clean read needs is the card below its slowdown point for ten seconds at full load, such as
+a cooler room, a raised fan curve or a lower power limit set by the lead. That is the lead's call.

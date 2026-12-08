@@ -31,6 +31,7 @@ import CIRISHolon.StraightLine
 import CIRISHolon.OffsetWalk
 import CIRISHolon.Forced
 import CIRISHolon.Ripples
+import CIRISHolon.ReadEdges
 
 namespace CIRISHolon.Tower
 
@@ -382,6 +383,26 @@ theorem costs_nothing (n : Read.Vec) (e : ℝ) (he : e ≠ 1) (v : Read.Vec) :
     (Read.read n e v = v ↔ ∀ i, v i = Read.dot n v * n i) ∧
     Phi (Forced.corner fun _ => false) = 0 :=
   ⟨Read.read_fixes_iff n e he v, Forced.origin_no_turn⟩
+
+/-- **Floor 9b. The turn vanishes at the origin and nowhere else; a mode is left
+    alone exactly when its turn closes.** The whole turn of a beat is zero exactly
+    where every cosine is one. A read about an axis not along the turn's gives back
+    its axis after a turn by `θ` exactly when `θ` is a whole number of turns.
+    Proofs: `StraightLine.Phi_eq_zero_iff`, `ReadEdges.read_rot_fixed_iff`. -/
+theorem left_alone_exactly (k : Axis → ℝ) (n : Read.Vec) (hn : Read.dot n n = 1)
+    (h2 : n 2 ^ 2 < 1) (e θ : ℝ) :
+    (Phi k = 0 ↔ ∀ a, cos (k a) = 1) ∧
+    (Read.read n e (ReadEdges.rotZ θ n) = n ↔ ∃ m : ℤ, (m : ℝ) * (2 * π) = θ) :=
+  ⟨Phi_eq_zero_iff k, ReadEdges.read_rot_fixed_iff n hn h2 e θ⟩
+
+/-- **Floor 9c. Exactly one momentum left alone.** With the beat's turn `δ Φ(k)` and
+    `30 δ < 2π`, the read about an inclined axis gives back its axis exactly at the
+    origin of the zone; anywhere else, with `e² < 1`, it shrinks it.
+    Proofs: `ReadEdges.left_alone_iff_origin`, `ReadEdges.read_rot_shrinks`. -/
+theorem one_momentum_left_alone (n : Read.Vec) (hn : Read.dot n n = 1) (h2 : n 2 ^ 2 < 1)
+    (e δ : ℝ) (hδ : 0 < δ) (hδ' : δ * 30 < 2 * π) (k : Axis → ℝ) :
+    Read.read n e (ReadEdges.rotZ (δ * Phi k) n) = n ↔ ∀ a, cos (k a) = 1 :=
+  ReadEdges.left_alone_iff_origin n hn h2 e δ hδ hδ' k
 
 /-! ## The ripples: what the first frame owes the sky (campaign 122)
 

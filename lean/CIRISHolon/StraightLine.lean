@@ -1280,6 +1280,48 @@ theorem Phi_eq (k : Axis → ℝ) :
   simp only [Phi, cum_fifteen, Real.cos_two_mul]
   ring
 
+/-- **The turn is never negative** (paper 3, Prop held): each axis adds
+    `4 (1 - cos) + 2 (1 - cos²)`, and both parts are at least zero. -/
+theorem Phi_nonneg (k : Axis → ℝ) : 0 ≤ Phi k := by
+  rw [Phi_eq]
+  have b0 := Real.cos_le_one (k 0)
+  have b1 := Real.cos_le_one (k 1)
+  have b2 := Real.cos_le_one (k 2)
+  have q0 := Real.cos_sq_le_one (k 0)
+  have q1 := Real.cos_sq_le_one (k 1)
+  have q2 := Real.cos_sq_le_one (k 2)
+  linarith
+
+/-- The turn of one beat is at most `30`: each axis adds at most `4 · 2 + 2 · 1`. -/
+theorem Phi_le_thirty (k : Axis → ℝ) : Phi k ≤ 30 := by
+  rw [Phi_eq]
+  have b0 := Real.neg_one_le_cos (k 0)
+  have b1 := Real.neg_one_le_cos (k 1)
+  have b2 := Real.neg_one_le_cos (k 2)
+  have q0 := sq_nonneg (Real.cos (k 0))
+  have q1 := sq_nonneg (Real.cos (k 1))
+  have q2 := sq_nonneg (Real.cos (k 2))
+  linarith
+
+/-- **The turn vanishes exactly where every cosine is one** (paper 8, Thm (b)): at the
+    origin of the zone and nowhere else. Each axis adds `4 (1 - cos) + 2 (1 - cos²)`,
+    two parts that are never negative and vanish together exactly at `cos = 1`. -/
+theorem Phi_eq_zero_iff (k : Axis → ℝ) : Phi k = 0 ↔ ∀ a, Real.cos (k a) = 1 := by
+  rw [Phi_eq]
+  have b0 := Real.cos_le_one (k 0)
+  have b1 := Real.cos_le_one (k 1)
+  have b2 := Real.cos_le_one (k 2)
+  have q0 := Real.cos_sq_le_one (k 0)
+  have q1 := Real.cos_sq_le_one (k 1)
+  have q2 := Real.cos_sq_le_one (k 2)
+  constructor
+  · intro h a
+    fin_cases a <;> simp <;> linarith
+  · intro h
+    rw [h 0, h 1, h 2]
+    norm_num
+
+
 /-- **Where a lone word holds a third** (with `a_i = 1 - cos k_i` and
     `d_i = 1 - cos 2k_i`): after one frame the word has done `2a₀ + 2a₁ + d₂` of a
     beat's `4(a₀ + a₁ + a₂) + (d₀ + d₁ + d₂)`, so it holds exactly a third on the

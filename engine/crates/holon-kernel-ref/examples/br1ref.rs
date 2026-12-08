@@ -8,7 +8,8 @@
 //!   <spec> = L k0 k1 k2 place ax0 ax1 ax2 nsubs (axis size) x nsubs                      (every f64 as the hex of its bits)
 //!   B <spec> <ch> <h> <beats> <psi: 2n> <m> <v_1 .. v_m: 2n each> <g> <i_1 .. i_g> <reads: one token a beat, sigma2[,sigma2]>
 //!     rho = pure_vec(psi); every beat: each read of the token (channel ch at h), then the walk; answer: per beat
-//!     sum_{i in g} fidelity_vec(rho, v_i), then fidelity_vec(rho, v_j) after the last beat for j = 1 .. m
+//!     sum_{i in g} fidelity_vec(rho, v_i), then fidelity_vec(rho, v_j) after the last beat for j = 1 .. m. On `answer kernel`
+//!     only, a read written `<sigma2>x` is taken with spin axis e_1 (G-ORDER's plant, BREAK-RANK-ONE-1 amendment 2)
 //!   D <spec> <ch> <sigma2> <psi: 2n>        answer: fidelity_vec(read_deriv(pure_vec(psi), ch, sigma2/2), psi)
 //!   R <spec> <ch> <sigma2> <h> <rho: 2n^2>  answer: read(rho, ch, sigma2/2, h)
 //!
@@ -180,7 +181,7 @@ fn answer_kernel(line: &str) -> String {
     let ax = [r.f(), r.f(), r.f()];
     let ns = r.u();
     let subs: Vec<(usize, f64)> = (0..ns).map(|_| (r.f() as usize, r.f())).collect();
-    let blk = WB::new(Mode::Kernel, l, k, subs, place, ax);
+    let mut blk = WB::new(Mode::Kernel, l, k, subs, place, ax);
     let n = blk.dim();
     let cc = |v: Vec<(f64, f64)>| -> Vec<WC> { v.into_iter().map(|(a, b)| WC::new(a, b)).collect() };
     let out: Vec<f64> = match kind {
@@ -197,7 +198,17 @@ fn answer_kernel(line: &str) -> String {
             let mut o = Vec::with_capacity(beats + m);
             for _ in 0..beats {
                 for s2 in r.w().split(',') {
-                    blk.read(&mut rho, ch, s2.parse().unwrap(), h);
+                    // G-ORDER's plant (BREAK-RANK-ONE-1 amendment 2), on this referee only: a read written `<sigma2>x` is taken with
+                    // the spin axis e_1, set in place on the block before it and the base axis set back after it
+                    // (walkr's `Block::set_axis`, SPEC_S1X amendment 6, as one_read1.rs's lane4_point turns the axis)
+                    match s2.strip_suffix('x') {
+                        Some(p) => {
+                            blk.set_axis([1.0, 0.0, 0.0]);
+                            blk.read(&mut rho, ch, p.parse().unwrap(), h);
+                            blk.set_axis(ax);
+                        }
+                        None => blk.read(&mut rho, ch, s2.parse().unwrap(), h),
+                    }
                 }
                 blk.walk(&mut rho);
                 o.push(gi.iter().map(|&i| blk.fidelity_vec(&rho, &vs[i])).sum());

@@ -16,7 +16,11 @@ inner() {
     local smp; smp=$(mktemp)
     nvidia-smi --query-gpu=timestamp,temperature.gpu,clocks_throttle_reasons.active --format=csv,noheader -lms 200 > "$smp" &
     local spid=$!
-    "$@"; local rc=$?
+    "$@" & local cpid=$!
+    # the 83 C rule: the run is stopped (by its exact PID) if the card reaches 83 C during it
+    ( while kill -0 $cpid 2>/dev/null; do t=$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader); if [ "$t" -ge 83 ]; then echo "GPU_RUN STOP at $t C: the run is stopped"; kill $cpid; fi; sleep 1; done ) & local wpid=$!
+    wait $cpid; local rc=$?
+    kill $wpid 2>/dev/null; wait $wpid 2>/dev/null
     kill "$spid"; wait "$spid" 2>/dev/null
     local tmax flags
     tmax=$(awk -F', ' '{if ($2+0>m) m=$2+0} END {print m+0}' "$smp")

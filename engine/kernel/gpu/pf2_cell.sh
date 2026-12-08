@@ -12,16 +12,17 @@ mkdir -p "$D"; OUTF=$D/$C.json
 [ -s "$OUTF" ] && { echo "$W $C on disk"; exit 0; }
 case $W in P|Pgold) M=0;; d6) M=8;; d7) M=20;; d9) M=85;; esac
 BIN=build_native/l2gpu
+export PF2_PAUSE=${PF2_PAUSE:-82:72}
 while :; do
   if [ "$MODE" = cal ]; then
     ~/.local/bin/grace-sched run --owner holon --kind "l2gpu PRICE-FORM-2 $W cal $C slice 0" --peak 2 --priority low --timeout 14400 --wait 86400 -- \
       ./pf2_job.sh "$D/$C.therm.txt" node calrun.mjs 0 $M 0 $RULE --bin $BIN --out "$OUTF.tmp" > /dev/null
   elif [ "$MODE" = level ]; then
     ~/.local/bin/grace-sched run --owner holon --kind "l2gpu PRICE-FORM-2 $W $C slice 0" --peak 2 --priority low --timeout 14400 --wait 86400 -- \
-      ./pf2_job.sh "$D/$C.therm.txt" env L2GPU_BIN=$BIN node l2gpu_run.mjs 0 $M 0 $RULE --seed $(date +%s) --out "$OUTF.tmp" > /dev/null
+      ./pf2_job.sh "$D/$C.therm.txt" env L2GPU_BIN=$BIN node l2gpu_run.mjs 0 $M 0 $RULE --budget 365000000 --seed $(date +%s) --out "$OUTF.tmp" > /dev/null
   else
     ~/.local/bin/grace-sched run --owner holon --kind "l2gpu PRICE-FORM-2 $W $C slice 0" --peak 2 --priority low --timeout 14400 --wait 86400 -- \
-      ./pf2_job.sh "$D/$C.therm.txt" env L2GPU_BIN=$BIN node l2gpu_run.mjs 0 $M 0 0 --rule $RULE --seed $(date +%s) --out "$OUTF.tmp" > /dev/null
+      ./pf2_job.sh "$D/$C.therm.txt" env L2GPU_BIN=$BIN node l2gpu_run.mjs 0 $M 0 0 --rule $RULE --budget 365000000 --seed $(date +%s) --out "$OUTF.tmp" > /dev/null
   fi
   rc=$?
   [ $rc -eq 75 ] && { sleep 90; continue; }

@@ -1,0 +1,38 @@
+A. weights: over 1000000 h in (0, ln 2], c0 != the instrument's c in 0; s1 != sqrt(2p) in 0
+   XK-P4's planted c0 differs from kraus's in 0 of 1000000
+   h = 0.005859375: c0 = 0.0029254001534599894, s1 = 0.07643456247576857, (1 - c0)^2 + s1^2 - 1 = 0.000e+0 (0.00 u)
+   h = 0.009765625: c0 = 0.0048709109499369685, s1 = 0.09858040437324057, (1 - c0)^2 + s1^2 - 1 = -1.110e-16 (-1.00 u)
+   largest |(1 - c0)^2 + s1^2 - 1| over 1000000 h: 2.00 u
+B. 96 (L, axis, sigma2, mode) cases: entries where X != X^dag in value: A 0, K0 0, K1 0; K1 vs K1^dag in bits (signed zeros) 6224
+C. XK-P1 +c0: RHO parts differing in bits at periods 1, 2, 16: 343755 of 480384; records with any difference 48 of 48
+C. XK-P2 K1 for K1^dag: RHO parts differing in bits at periods 1, 2, 16: 0 of 480384; records with any difference 0 of 48
+C. XK-P3 skip dropped: RHO parts differing in bits at periods 1, 2, 16: 0 of 480384; records with any difference 0 of 48
+C. XK-P6 A.mul(A) k falling: RHO parts differing in bits at periods 1, 2, 16: 194831 of 480384; records with any difference 48 of 48
+C. XK-P8 Y over RHO first: RHO parts differing in bits at periods 1, 2, 16: 480167 of 480384; records with any difference 48 of 48
+   XK-P6: A2 parts differing in bits 2650 of 10752 (L = 4, 8, 16, one sigma2)
+D. XK3 kread: largest ratio to 1.4e-14 T on RHO parts 7.930e-3 (L = 16); on fidelities 5.948e-3
+D. XK3 kread with XK-P5 (C1 moved): largest ratio to 1.4e-14 T on RHO parts 1.586e-2 (L = 16); on fidelities 1.850e-2
+D. XK3 read: largest ratio to 1.4e-14 T on RHO parts 7.930e-3 (L = 4); on fidelities 1.322e-2
+D. XK3 read with XK-P5 (C1 moved): largest ratio to 1.4e-14 T on RHO parts 7.930e-3 (L = 4); on fidelities 1.322e-2
+E. L = 4 (n = 16): |kread - Block::read| one application, pure 1.00 u, mixed (relative to max|rho|) 4.89 u; per period over 16: 0.88 u; fidelity per period 1.33 u; derived one-application bound 58.4 u = 6.48e-15; G0 (iii)'s 1e-15 = 9.01 u
+E. L = 8 (n = 32): |kread - Block::read| one application, pure 1.25 u, mixed (relative to max|rho|) 8.09 u; per period over 16: 0.69 u; fidelity per period 1.33 u; derived one-application bound 106.7 u = 1.18e-14; G0 (iii)'s 1e-15 = 9.01 u
+E. L = 9 (n = 36): |kread - Block::read| one application, pure 1.00 u, mixed (relative to max|rho|) 5.76 u; per period over 16: 1.25 u; fidelity per period 2.50 u; derived one-application bound 118.8 u = 1.32e-14; G0 (iii)'s 1e-15 = 9.01 u
+E. L = 16 (n = 64): |kread - Block::read| one application, pure 2.00 u, mixed (relative to max|rho|) 11.73 u; per period over 16: 0.88 u; fidelity per period 2.00 u; derived one-application bound 203.4 u = 2.26e-14; G0 (iii)'s 1e-15 = 9.01 u
+F. V-C place 0, d = +1, L = 4: 2 sigma not an integer at 0 of 16 periods
+F. V-C place 0, d = +1, L = 8: 2 sigma not an integer at 0 of 16 periods
+F. V-C place 0, d = +1, L = 16: 2 sigma not an integer at 0 of 16 periods
+F. V-C place 1, d = +1, L = 4: 2 sigma not an integer at 0 of 16 periods
+F. V-C place 1, d = +1, L = 8: 2 sigma not an integer at 0 of 16 periods
+F. V-C place 1, d = +1, L = 16: 2 sigma not an integer at 0 of 16 periods
+F. V-C place 2, d = +1, L = 4: 2 sigma not an integer at 0 of 16 periods
+F. V-C place 2, d = +1, L = 8: 2 sigma not an integer at 0 of 16 periods
+F. V-C place 2, d = +1, L = 16: 2 sigma not an integer at 0 of 16 periods
+F. frame place 0, d = +1, L = 4: 2 sigma not an integer at 0 of 16 periods
+F. frame place 0, d = +1, L = 8: 2 sigma not an integer at 0 of 16 periods
+F. frame place 0, d = +1, L = 16: 2 sigma not an integer at 0 of 16 periods
+F. frame place 1, d = +1, L = 4: 2 sigma not an integer at 16 of 16 periods (first b = 0: 2 sigma = 0.3333333333333333)
+F. frame place 1, d = +1, L = 8: 2 sigma not an integer at 16 of 16 periods (first b = 0: 2 sigma = 0.3333333333333333)
+F. frame place 1, d = +1, L = 16: 2 sigma not an integer at 16 of 16 periods (first b = 0: 2 sigma = 0.3333333333333333)
+F. frame place 2, d = +1, L = 4: 2 sigma not an integer at 16 of 16 periods (first b = 0: 2 sigma = 0.6666666666666666)
+F. frame place 2, d = +1, L = 8: 2 sigma not an integer at 16 of 16 periods (first b = 0: 2 sigma = 0.6666666666666666)
+F. frame place 2, d = +1, L = 16: 2 sigma not an integer at 16 of 16 periods (first b = 0: 2 sigma = 0.6666666666666666)

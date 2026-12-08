@@ -7,7 +7,9 @@
 # usage: gpu_run.sh bit|timed <kind> <timeout_s> -- <cmd ...>
 MODE="$1"; KIND="$2"; TO="$3"; shift 4
 LOCK=/home/emoore/CIRISHolon/.claude/gpu.lock
-LIM=75; [ "$MODE" = timed ] && LIM=70
+LIM=75; { [ "$MODE" = timed ] || [ "$MODE" = timed1 ]; } && LIM=70
+# timed1: a timed run started at or below 70 C, made once; its throttle flags are reported (the figure is then a lower bound,
+# amendment 1), not retried
 inner() {
   local tries=0
   while :; do

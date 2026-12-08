@@ -1,0 +1,14 @@
+grace-sched: 212506-df99d3 queued: holon:S1X-R XR0r XR-P22, peak 6 GB (declared), cap 7.5 GB, low
+grace-sched: 212506-df99d3 running (cap 7.5 GB, KSM merge on): flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ node gate_s1x/xr0.mjs /home/emoore/CIRISHolon/.claude/tgt-s1x/xr0 xr0r --plant XR-P22
+build: ptx_gate=GREEN; ptx_f64_arith=1463 ptx_f64_without_rn=0 ptx_fma_mad_rcp_approx=0; ptx_allowed: int_mad_lo_hi=10 rcp_rn_f64=15 div_one_sites=4 (amendment 3); ptx 5e5edbdf26fa8bf94104ebbcabe05fee27a5a2f85684a89b258ed0d237ad91ca; leaves 3237e68b2388551eb4b12e5057e48a1ed5c5b309df498db7c47985677fc82a84; wasm 4096c825109dd34f8474ea08ea8771420d5861317a40441b592a5fe131234c12; Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 ; driver 580.142; plant XR-P22
+build: ptx_forms: mad.lo.s32 10; rcp.rn.f64 15; 
+XR0r: 4194304 arguments (2027330 of 1.0 / x, 2166974 of x / y)
+  shape (block 64, grid 1): 4194304 arguments, 413031 differ (first: k 1 x 0x0000000000000000 y 0x0000000000000001: device 0xfff8000000000000 kernel 0x0000000000000000)
+  shape (block 128, grid largest): 4194304 arguments, 413031 differ (first: k 1 x 0x0000000000000000 y 0x0000000000000001: device 0xfff8000000000000 kernel 0x0000000000000000)
+  shape (block 256, grid 127): 4194304 arguments, 413031 differ (first: k 1 x 0x0000000000000000 y 0x0000000000000001: device 0xfff8000000000000 kernel 0x0000000000000000)
+  shape (block 1024, grid largest): 4194304 arguments, 413031 differ (first: k 1 x 0x0000000000000000 y 0x0000000000000001: device 0xfff8000000000000 kernel 0x0000000000000000)
+  shape (block 64, grid 1): 4194304 arguments, 413031 differ (first: k 1 x 0x0000000000000000 y 0x0000000000000001: device 0xfff8000000000000 kernel 0x0000000000000000)
+  twice: 0 differ between the two runs of the first shape
+XR0R RED: XR0r bits
+GPU_RUN mode bit attempt 1: rc 1, samples 58, max temperature 75 C, thermal/power throttle flags during the run 0x24
+grace-sched: 212506-df99d3 done: rc 1, 27 s, need 1.5 GB (memory.peak 1.69, estimate 6)

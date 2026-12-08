@@ -430,3 +430,173 @@ since the row has no `i64` form. On the new kernel `6e83934a…0481`, XR1 is gre
 - Every f64 `add`, `sub`, `mul`, `div` and `sqrt` carries `.rn`: 1,458 of them, none without.
 
 No device run was made. Record: `s1x_runs/lane_r/step4_ptx_gate_red.log` and `step4_ptx_gate_red_lines.txt`.
+
+## Step R4: the device lane, under amendment 3 (6f8d6801); XR0r, XR0, XR0e, XR6 and the PTX gate green; XR-P13 to XR-P18 and XR-P20 to XR-P22 caught
+
+Amendment 3 was committed alone at `6f8d6801`, before any device run of lane R. It reads rule 1 as a rule about floating-point
+rounding: integer `mad.lo` and `mad.hi` are allowed and counted, and `rcp.rn.f64` is allowed only where the text divides 1.0.
+The PTX gate in `build.sh` now prints these counts. `translate.mjs` counts the divisions of the constant 1.0
+(`div_one_sites`). Lane M's leaves are still byte-identical when translated without `--slot`.
+
+Production build: kernel `6e83934a…0481`, leaves `d1746710…ac7e`, PTX `4a444cec…befe`, nvcc 12.0 V12.0.140, driver 580.142.
+Its PTX has 1,457 f64 `add`, `sub`, `mul`, `div` and `sqrt` operations, all `.rn`, plus 5 `rcp.rn.f64` (3 sites of 1.0
+divided by a value) and 10 `mad.lo.s32`. There is nothing else from the banned list.
+
+| gate | result |
+|---|---|
+| PTX build gate (rule 1, amendment 3) | PASS in every unplanted build: production, XR0's gate build and XR0e's |
+| XR0r (amendment 3): `rcp.rn.f64` and `x / y` against the kernel's `f64.div` | PASS: 4,194,304 arguments (2,027,330 of `1.0 / x`, 2,166,974 of `x / y`). They include the lane's operands `2L` (`L` = 1 to 32) with neighbours, its quotients, subnormal operands and results, and `+-0`, `+-inf` and NaN. 0 differ at shapes (64, 1), (128, largest), (256, 127) and (1024, largest); the same launch twice is identical. |
+| XR0, the slot row | PASS: 64 drawn slots, 4,194,304 operations in two launches (the second reads entries the first stored). Every form lane R uses is exercised: `f64` at offsets 0 to 56, `i32` at 0 to 36, and `+=`. 0 operations differ, and all 65,153 guard operations (out of range and misaligned) set the flag. All 64 final slots are byte-equal to the kernel's at all six shapes, with blocks split over 1, 2 and 5 launches, and twice. |
+| XR0e, `$a_exp` | PASS: 9,046,428 arguments: `2^22` over `[-2^-3, 0]`, `2^22` over `[-708, 0]`, the 4,101 S4 sweep pins, `-708`, `-707.5`, `-0` and `+0`, and 5 around each of the 130,743 `nearest` boundaries. 0 differ at four shapes and twice. At the S4 trap argument the kernel traps and the device sets the flag. |
+| XR6, the device's bits | PASS: section 6's four scripts in 33 segments, 5,540 calls, blocks of mixed `L` (4, 5, 10, 14, and 33 in the refuse script). Trig 1,928/1,928, block 792/792, read 2,792/2,792 and refuse 28/28 at all six shapes (1, 2 and 5 launches); the two runs are byte-identical. |
+
+| plant | gate | result |
+|---|---|---|
+| XR-P13 (`-fmad=true`) | PTX gate; XR6 | caught: PTX gate red (244 `fma.rn.f64`); 1,736 calls differ at every shape |
+| XR-P14 (channel A's `2L` terms summed in falling order, device copy only) | XR6 | caught: 362 read calls differ at every shape |
+| XR-P15 (`round` for `nearest`) | XR6 (trig) | caught: 24 trig calls differ; the PTX gate is also red (14 f64 ops without `.rn`) |
+| XR-P16 (the launch's largest `L` for every block) | XR6 | caught: 1,412, 1,322 and 1,286 calls differ with 1, 2 and 5 launches |
+| XR-P17 (a store crossing into the next slot) | XR0 | caught: 166,536 operations and all 64 slots differ; the two runs differ too |
+| XR-P18 (the slot guard dropped) | XR0 (refuse lines) | caught: 65,153 of 65,153 guard operations without the flag |
+| XR-P20 (one `EXP4` entry moved one ulp) | XR0e | caught: 38,735 arguments differ by one ulp |
+| XR-P21 (`rcp.approx.ftz.f64`) | XR0r; PTX gate | caught: PTX gate red; 2,010,695 arguments differ |
+| XR-P22 (`x / y` as `x * rcp.rn(y)`) | XR0r | caught: 413,031 arguments differ. The first printed is `x = +0`, `y = 2^-1074`: the device gives NaN, the kernel `+0`. |
+
+Thermal: every device run went through `gpu_run.sh` and the lock. Peak temperature was 81 C. The slowdown flag 0x24 was set,
+as amendment 1 records for this card; it does not bear on bit gates. Departures: none beyond step R4's fragment changes
+already recorded above. Runs: `s1x_runs/lane_r/step4_*.txt`.
+
+## Step R5: XR5, speed, reported (decides no letter)
+
+The pinned workload is one period (`read`, `walk`, `fidelity_vec`) of V-C (start 0), place 0, channel A, `h = 2/512`, `sigma = 0`.
+Blocks use drawn `k`, with the same splitmix64 draws on both sides, in ten-second passes. The instrument is the frozen crate's
+`Block` through its `par_map` on 16 threads (`examples/xr5_inst.rs`). The machine's load average was 8.8 at the time, from other
+jobs. The device is the production build (PTX `4a444cec…`, the one XR6 certified), `sxr bench`, 64 threads a block, channel A in
+its three launches. Device runs used `gpu_run.sh timed1`: started at or below 70 C, made once, throttle flags reported.
+
+| workload | instrument (block-periods/s) | device (block-periods/s) | device / instrument |
+|---|---|---|---|
+| `L = 32`, 256 blocks | | 6.39e3 | |
+| `L = 32`, 1,024 blocks | | 2.12e4 | |
+| **`L = 32`, 4,096 blocks (pinned)** | **8.20e4** | **5.70e4** | **0.69** |
+| `L = 32`, 8,192 blocks | | 5.27e4 | |
+| `L = 32`, 12,000 blocks | | 4.48e4 | |
+| `L = 12`, 1,296 (MOVING-READ-1's modes) | 5.48e5 | 2.22e5 | 0.40 |
+| `L = 12`, 12,960 (campaign 131: 1,296 x 5 x 2) | 5.46e5 | 4.16e5 | 0.76 |
+
+- **Saturation.** The device peaks at 4,096 blocks in flight; the cap on this card is 13,797. One thread owns a block, so beyond
+  that point the rate falls as each pass carries more 1.1 MB slots.
+- **The appendix's expectation (5 to 11) is printed and not staked.** On this lane, one thread a block, it is not met.
+- **Thermal.** The slowdown flag (0x24, and 0x4 in the saturation run) was set in every timed run, so each device figure is a
+  lower bound, as amendment 1 records for lane M. The saturation run was stopped by the 83 C watchdog at 84 C, after its five
+  `L = 32` points. The two `L = 12` points were then made separately, each started at or below 70 C, with peaks of 76 C and 75 C.
+
+Runs are in `s1x_runs/lane_r/step5_xr5_inst.txt` and `step5_xr5_dev.txt`.
+
+## Step R6: XR3 (1) on MOVING-READ-1's rows, under amendment 4 (193f9142): the kernel GREEN, the device in progress
+
+**On the WebAssembly kernel** (`kernel.wasm` `6e83934a…`), through the moved host `mr1x` and the runner `mr1_run.mjs`: 15,904
+requests (read-a 11,664, read-b 4,240), every call accepted, no refusal.
+
+- **Every class-V and class-E row prints identical to the record** (`read-a_L12.txt`, the `SUMMARY` lines and items 4 and 5 of
+  `read-b.txt.gz`, at `06285766`). So `|kernel - printed| <= 0.5u` on every class-V row, without using `e_row`. The rows are:
+  - AS1 (i) and (ii);
+  - `Gamma_1` in `[1.194707e-1, 1.194707e-1]`;
+  - both places' `first/f` ranges, deviations, spared counts, pattern dependence, `g` groups and spreads, and `Gamma_1 L`
+    ranges;
+  - items 4 and 5: the four classes, both frozen-triple lines, and the fourth state `1.546489e-2`, above.
+- **Class R.**
+  - AS1 (i): `1.555e-18`, ratio `4.4e-6` to the bare bar, against `bar + e_row = 3.823e-13`.
+  - AS1 (iii)'s unread classes: **`4.579e-13`, 1.292 times the bare bar `3.543e-13`**, against `bar + e_row = 3.484e-11`
+    (`e_row = 3.448e-11`). The count is **1296 of 1296 under the class-R rule**, and 1289 of 1296 under the bare bar (printed
+    beside). The record read `3.248e-13` at 92 %, and the referee through `kraus` `3.341e-13` at 94 %.
+  - The two edge rows decided by a zero bar ("spared", at both places) both read 0 under the class-R rule, as the record does.
+- **Beside, not rows:** line B's per-mode table lines. 104 of 1,536 differ in the last digits, by at most `3.50e-11` in
+  `first/f`, against that row's bar of `1.134e-9`.
+- **The bars, from the kernel's own series** (printed as `XR3BAR`):
+  - `e_first / f = 1.134e-9` at `L = 16` and `2.237e-9` at `L = 32`;
+  - the triple's ratio bars `9.07e-9` (first order) and up to `2.86e-5` (second order);
+  - the triple count's margin `13.6` and up.
+- **Plants:**
+  - XR-P23 (Richardson `2 G(h/2) - G(h)`) moves `Gamma_1` to `5.337721e-3` against the printed `1.194707e-1`, so the row is
+    red: **caught**.
+  - XR-P24 (unread classes lifted to twice `bar + e_row`) gives 0 of 1296 at `6.967e-11`, above `3.484e-11`, so the row and
+    the count are red: **caught**.
+
+Runs are in `s1x_runs/lane_r/step6_kernel_read-a.txt`, `step6_kernel_read-b.txt.gz` and `step6_plants.txt`.
+
+### Step R6 on the device: GREEN
+
+All 15,904 records of the kernel's run went through the device lane, one segment a record, at `sxr` PTX `4a444cec` (the XR6 build).
+Every one equals the kernel's answer bit for bit: the fidelity series and `PHI` word for word, and `RHO` by the device's FNV
+digest against the digest of the kernel's words. Every call was accepted, with no flag and no refusal. The host printed both stages
+from the device's table (its `R` answers carry the kernel's words, admitted only where the digests were equal). The printouts are
+**byte-identical to the kernel's**, so every row, bar and plant of XR3 (1) reads the same on the device.
+
+**Thermal.** The run was made in three parts. The 83 C watchdog stopped the first at 14,336 records and the second at 392, every
+record before each stop equal. The last 1,176 were run in 12 slices of 98, each started at or below 75 C, and every slice was
+equal. No temperature mark was moved. Log: `s1x_runs/lane_r/step6_device.txt`.
+
+## Step R7: campaign 131's referee stage, written and bound by digest: DONE
+
+The referee stage `holon-kernel-ref/examples/br1ref.rs`, its Node host `gate_s1x/br1_host.mjs` and the lane's runner
+`gate_s1x/mr1_run.mjs` are bound by sha256 at `49f61e95` by BREAK-RANK-ONE-1 amendment 1 (`2458a2e8` on main, merged
+`bcf9b277`). The same amendment replaces G-PIN's plant, which could not be built, with carrier X.
+
+The checks off the campaign's point were:
+- `L = 9`, 8 beats: 3,240 `B` and `D` requests bit-equal between the WebAssembly kernel and walkr's kernel mode, and within
+  `5.44e-15` of the frozen referee.
+- Carrier X: 1,620 requests, bit-equal between the same two.
+
+The campaign's gates belong to the campaign.
+
+## Lane R's outcome: (a), certified with the device
+
+Read under amendment 2, section 9, with amendments 3 and 4:
+
+- **Bits:**
+  - XR1 green: trig 1928, block 792, read 2792 and refuse 28, every call as pinned.
+  - XR2 (a) green, and XR2 (b) green with its largest ratio `4.76e-2`.
+  - XR3(0) green; XR3 (1) green on the kernel and on the device (step R6); XR4 green.
+  - Every plant of XR1 to XR4 caught: XR-P1 to P10, P12, P19, P23 and P24.
+- **The device:**
+  - The PTX gate green under amendment 3.
+  - XR0, XR0e (9,046,428 arguments), XR0r (0 of `2^22` differing) and XR6 (5,540 calls, six shapes, twice) green.
+  - XR-P13 to P18 and P20 to P22 caught.
+- **Speed (XR5), reported, deciding no letter:** the device runs at 0.69 times the instrument on the pinned workload, and 0.40 and
+  0.76 at the campaigns' counts. These are lower bounds under the slowdown flag.
+
+**Outcome (a).** Lane R is a certified block lane, WebAssembly and device, bit for bit with its referee. MOVING-READ-1's rows read
+through it as the record prints them. AS1 (iii)'s unread classes sit at `4.579e-13` on the lane (the class-R rule; 1.292 times
+the bare bar). Campaign 131 runs on it as its stake names it.
+
+## SPEC_S1X amendment 5 (`sxr_kread`): the kernel half
+
+`one_read.rs` is brought unchanged (blob `b2884909`) with its module line. The referee's `kread` runs in both modes, and the
+fragment's `sxr_kread` is `src/d2_kreadx.wat`. The kernel is `kernel.wasm` `7a6214de…f1cf6c`, 184,711 bytes. Stage `k`'s pins are
+`pinsrk.json` (`b66c883a…`): kread 6,702 calls, beside 6,582 and krefuse 28. `kraus` refused at no `(sigma2, h)` of the scripts, and
+the host's `2 sigma == sigma2` check held at every call.
+
+| gate | read |
+|---|---|
+| XK0 | Every earlier pin and table file regenerated byte-identical: xr4.sh's whole list, `pinsr.json` and `d5_table_s1x_r.wat`. None changed in git; XR1 green on this kernel (`s1x_runs/amend5/xk0_xk5.txt`). |
+| XK1 | 6,702 + 6,582 + 28 calls as pinned. The `h = 0` row: 12 of 12 leave `RHO` unchanged in every bit but the sign of zeros. |
+| XK2 | Printed: platform-mode `kread` is `one_read::apply(&one_read::kraus(&A, e)?, &RHO)` by construction. |
+| XK3 | 1,920 applications. The ratio to `X3 |RHO|_F` has median `7.27e-6`, 99.9th percentile `4.61e-3` and largest `4.65e-3`; the fidelity's largest is `7.64e-3`. |
+| XK5 | No import and no `memory.grow`; 525 pages before and after. |
+| XK6 | 1,920 periods. The ratio to `t E_R |RHO_0|_F` has median `3.20e-3`, 99.9th percentile `3.10e-2` and largest `4.14e-2`. |
+
+The gates print section 5's table and reproduce it to its last digit: `X3 = 134.0 u`, `276.2 u`, `434.4 u` and `442.2 u`.
+
+During the first XK0 pass, a load spike briefly sent one speed line red: L1's LG5 read 1,463 ns against a 1,000 ns bar. It
+passes on the certified kernel `6e83934a` and on this kernel, alternately: 791, 778, 855 and 876 ns. XK0 itself is pins only.
+The rerun is green throughout.
+
+**XK-P5's landing, computed on the referee before any plant is read.** The plant is `C1` moved `1e-8` relative in kernel mode;
+the referee is built with `S1X_PLANT=XK-P5` and read by `gatek_tol`, platform mode against planted kernel mode. Two things fire:
+
+- **`kraus` refuses the planted kernel-mode `A`.** At the first call, `|A2 A2 - A2|` reaches `1.205e-11` against its `1e-12` bar, so
+  under this plant `pinr` stage `k` stops with a printed line.
+- **XK3 turns red when read past that refusal.** Using `kraus`'s arithmetic without its checks, 861 of 1,920 applications are over
+  the bar. The largest is `7.27` times `X3 |RHO|_F`, and the fidelity's largest is `23.0` times. The review's scaling put it at
+  about 8 times.

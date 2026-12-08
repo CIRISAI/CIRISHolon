@@ -6,7 +6,8 @@
 // usage: sxr calls <in.txt> <out.txt> <block> <grid|0> <launches>      section 6's scripts, split in segments, one block each
 //        sxr x0 <nblk> <nops> <seed> <out.bin> <block> <grid|0> <launches>   gate XR0 (gate build only, -DSXR_X0)
 //        sxr exp <in.bin> <out.bin> <block> <grid|0>                     gate XR0e: $a_exp at each argument
-//        sxr bench <L> <nblk> <min_seconds> <block> <seed>              XR5: one period of V-C, channel A, h = 2/512
+//        sxr div <in.bin> <out.bin> <block> <grid|0>                     gate XR0r (amendment 3; gate build only, -DSXR_DIV)
+//        sxr bench <L> <nblk> <min_seconds> <block> <subs.txt>          XR5: one period of V-C, channel A, h = 2/512 (reported)
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -22,7 +23,11 @@ static const uint32_t HEADR = 0x1FC0000u;
 static const size_t SLOT = 0x110000;
 
 enum { OP_SUBS, OP_BLOCK, OP_VEC, OP_PURE, OP_RHOSET, OP_WALK, OP_READ, OP_FID, OP_DERIV, OP_FIDOUT, OP_BRANCH,
-       OP_PINRHO, OP_PINOUT, OP_PINBQ, OP_PINPHI, OP_PINVEC, OP_EXP, OP_SIN, OP_COS, OP_NONE = -1 };
+       OP_PINRHO, OP_PINOUT, OP_PINBQ, OP_PINPHI, OP_PINVEC, OP_EXP, OP_SIN, OP_COS,
+       // amendment 5: sxr_kread, one launch (i0 = sigma2, f[0] = c0, f[1] = s1); 20 and 21 are amendment 6's OP_AXIS and OP_PINAX
+       OP_KREAD = 19,
+       // the host's pins of stage k: the scratch (A, K0, K1) digested, RHO in full
+       OP_PINSCR = 22, OP_PINRHOFULL = 23, OP_NONE = -1 };
 struct Call { int op, i0, i1; double f[6]; };
 
 // one call, launch 1 of a round; launches 2 and 3 carry channel A's read on (acc = launch 1 accepted it)
@@ -60,6 +65,9 @@ __global__ void __launch_bounds__(1024) sxr_launch(int phase, long long lo, long
         case OP_EXP: rf = sx_a_exp(fl, sl, c.f[0]); break;
         case OP_SIN: rf = SX_EXPORT_l1_sin(fl, sl, c.f[0]); break;
         case OP_COS: rf = SX_EXPORT_l1_cos(fl, sl, c.f[0]); break;
+#ifdef SXR_KREAD
+        case OP_KREAD: ri = (int)sx_sxr_kread_s(fl, sl, HEADR, (uint32_t)c.i0, c.f[0], c.f[1]); break;
+#endif
         default: break; // host-side calls (VEC, pins) and SUBS's data: nothing on the device
       }
       resi[b] = ri; resf[b] = rf; flag[b] = (int)fl;
@@ -151,9 +159,12 @@ static int calls_mode(int argc, char **argv) {
         case OP_PINBQ: { if (H32(s, 28)) { auto w = W(s, 0x1000, 8 * (size_t)nq); res = hx(fnv(w.data(), w.size())); } else res = "0"; break; }
         case OP_PINPHI: { auto w = W(s, 0x2000, 2 * (size_t)nq); for (size_t i = 0; i < w.size(); i++) { if (i) res += " "; res += hx(w[i]); } break; }
         case OP_PINVEC: { auto w = W(s, 0x3000, 2 * (size_t)n); for (size_t i = 0; i < w.size(); i++) { if (i) res += " "; res += hx(canon(w[i])); } break; }
+        case OP_PINSCR: { size_t m = 2 * (size_t)n * n; auto a = W(s, 0x90000, m), k0 = W(s, 0xA0000, m), k1 = W(s, 0xB0000, m);
+          a.insert(a.end(), k0.begin(), k0.end()); a.insert(a.end(), k1.begin(), k1.end()); res = hx(fnv(a.data(), a.size())); break; }
+        case OP_PINRHOFULL: { auto w = W(s, 0x10000, 2 * (size_t)n * n); for (size_t i = 0; i < w.size(); i++) { if (i) res += " "; res += hx(canon(w[i])); } break; }
         default: res = std::to_string(hri[s]); break;
       }
-      bool dev = !(c.op == OP_VEC || (c.op >= OP_PINRHO && c.op <= OP_PINVEC));
+      bool dev = !(c.op == OP_VEC || (c.op >= OP_PINRHO && c.op <= OP_PINVEC) || c.op == OP_PINSCR || c.op == OP_PINRHOFULL);
       if (dev && hfl[s]) res = "FLAG";
       out[s].push_back(res + "\t" + std::to_string(H32(s, 4)));
     }
@@ -271,18 +282,111 @@ static int x0_mode(int argc, char **argv) {
   CK(cudaMemcpy(r.data(), dr, 8 * nblk * nops, cudaMemcpyDeviceToHost)); CK(cudaMemcpy(fl.data(), dfl, nblk * nops, cudaMemcpyDeviceToHost));
   FILE *fo = fopen(argv[5], "wb"); if (!fo) return 2;
   fwrite(r.data(), 8, r.size(), fo); fwrite(fl.data(), 1, fl.size(), fo);
-  for (long long b = 0; b < nblk; b++) { CK(cudaMemcpy(img.data(), ds + b * SLOT, SLOT, cudaMemcpyDeviceToHost)); uint64_t h = fnv(img.data(), img.size()); fwrite(&h, 8, 1, fo); }
+  for (long long b = 0; b < nblk; b++) { CK(cudaMemcpy(img.data(), ds + b * SLOT, SLOT, cudaMemcpyDeviceToHost)); fwrite(img.data(), 8, img.size(), fo); }
   fclose(fo);
   return 0;
 }
 #endif
 
+#ifdef SXR_DIV
+// ---- XR0r (amendment 3): the leaf $xr_div at each (x, y, k)
+__global__ void __launch_bounds__(1024) xr_div_launch(long long n, const uint64_t *in, uint64_t *out, int *fl) {
+  long long stride = (long long)gridDim.x * blockDim.x;
+  for (long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+    double x, y; memcpy(&x, &in[3 * i], 8); memcpy(&y, &in[3 * i + 1], 8);
+    uint32_t f = 0u; double r = sx_xr_div(f, nullptr, x, y, (uint32_t)in[3 * i + 2]);
+    uint64_t u; memcpy(&u, &r, 8); out[i] = u; fl[i] = (int)f;
+  }
+}
+static int div_mode(int argc, char **argv) {
+  if (argc < 6) return 2;
+  FILE *fi = fopen(argv[2], "rb"); if (!fi) return 2;
+  fseek(fi, 0, SEEK_END); long long n = ftell(fi) / 24; fseek(fi, 0, SEEK_SET);
+  std::vector<uint64_t> in(3 * n), out(n); std::vector<int> fl(n);
+  if ((long long)fread(in.data(), 24, n, fi) != n) return 2; fclose(fi);
+  int block = atoi(argv[4]); long long grid = atoll(argv[5]);
+  uint64_t *din, *dout; int *df;
+  CK(cudaMalloc(&din, 24 * n)); CK(cudaMalloc(&dout, 8 * n)); CK(cudaMalloc(&df, 4 * n));
+  CK(cudaMemcpy(din, in.data(), 24 * n, cudaMemcpyHostToDevice));
+  long long g = grid == 0 ? (n + block - 1) / block : grid;
+  xr_div_launch<<<(unsigned)g, block>>>(n, din, dout, df); CK(cudaGetLastError()); CK(cudaDeviceSynchronize());
+  CK(cudaMemcpy(out.data(), dout, 8 * n, cudaMemcpyDeviceToHost)); CK(cudaMemcpy(fl.data(), df, 4 * n, cudaMemcpyDeviceToHost));
+  for (long long i = 0; i < n; i++) if (fl[i]) out[i] = 0xdeadull;
+  FILE *fo = fopen(argv[3], "wb"); if (!fo) return 2; fwrite(out.data(), 8, n, fo); fclose(fo);
+  return 0;
+}
+#endif
+
+// ---- XR5 (reported): the pinned workload. sxr bench <L> <nblk> <min_seconds> <block> <subs.txt>; subs.txt: nsubs, then 2 nsubs hex words
+static uint64_t sm64h(uint64_t x) { x += 0x9e3779b97f4a7c15ull; x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ull; x = (x ^ (x >> 27)) * 0x94d049bb133111ebull; return x ^ (x >> 31); }
+static int bench_mode(int argc, char **argv) {
+  if (argc < 7) return 2;
+  int L = atoi(argv[2]); long long nblk = atoll(argv[3]); double mins = atof(argv[4]); int block = atoi(argv[5]);
+  FILE *fs_ = fopen(argv[6], "r"); if (!fs_) return 2;
+  int nsubs; if (fscanf(fs_, "%d", &nsubs) != 1) return 2;
+  std::vector<uint64_t> sw(2 * nsubs); for (auto &w : sw) { unsigned long long u; if (fscanf(fs_, "%llx", &u) != 1) return 2; w = u; } fclose(fs_);
+  size_t fr, tot; CK(cudaMemGetInfo(&fr, &tot));
+  long long cap = (long long)((fr - (1ull << 30)) / SLOT);
+  if (nblk > cap) { fprintf(stderr, "bench: %lld blocks over the in-flight cap %lld\n", nblk, cap); return 4; }
+  uint8_t *ds; Call *dc; int *dri, *dfl; double *drf;
+  CK(cudaMalloc(&ds, SLOT * nblk)); CK(cudaMemset(ds, 0, SLOT * nblk));
+  CK(cudaMalloc(&dc, sizeof(Call) * nblk)); CK(cudaMalloc(&dri, 4 * nblk)); CK(cudaMalloc(&drf, 8 * nblk)); CK(cudaMalloc(&dfl, 4 * nblk));
+  double one = 1.0;
+  for (long long b = 0; b < nblk; b++) {
+    CK(cudaMemcpy(ds + b * SLOT + 0x100, sw.data(), 8 * sw.size(), cudaMemcpyHostToDevice));
+    CK(cudaMemcpy(ds + b * SLOT + 0x3000, &one, 8, cudaMemcpyHostToDevice));
+  }
+  std::vector<Call> hc(nblk);
+  auto run = [&](int op, int phases) {
+    CK(cudaMemcpy(dc, hc.data(), sizeof(Call) * nblk, cudaMemcpyHostToDevice));
+    long long g = (nblk + block - 1) / block;
+    for (int ph = 1; ph <= phases; ph++) { sxr_launch<<<(unsigned)g, block>>>(ph, 0, nblk, ds, dc, dri, drf, dfl, 0); CK(cudaGetLastError()); }
+    (void)op;
+  };
+  auto set = [&](int op, int i0, int i1, std::vector<double> f, bool perk) {
+    for (long long b = 0; b < nblk; b++) {
+      Call c; c.op = op; c.i0 = i0; c.i1 = i1; for (int k = 0; k < 6; k++) c.f[k] = k < (int)f.size() ? f[k] : 0.0;
+      if (perk) for (int j = 0; j < 3; j++) c.f[j] = (double)(sm64h(0x53582026ull ^ ((uint64_t)b << 8) ^ (uint64_t)j) >> 11) / (double)(1ull << 53) * 2.0 * 3.141592653589793;
+      hc[b] = c;
+    }
+  };
+  set(OP_SUBS, nsubs, 0, {}, false); run(OP_SUBS, 1);
+  set(OP_BLOCK, L, 0, {0, 0, 0, 0.0, 0.0, 1.0}, true); run(OP_BLOCK, 1);
+  set(OP_PURE, 0, 0, {}, false); run(OP_PURE, 1);
+  CK(cudaDeviceSynchronize());
+  int ref; CK(cudaMemcpy(&ref, ds + 4, 4, cudaMemcpyDeviceToHost));
+  std::vector<Call> cr(nblk), cw(nblk), cf(nblk);
+  set(OP_READ, 0, 0, {2.0 / 512.0}, false); cr = hc; set(OP_WALK, 0, 0, {}, false); cw = hc; set(OP_FID, 0, 0, {}, false); cf = hc;
+  Call *dcr, *dcw, *dcf;
+  CK(cudaMalloc(&dcr, sizeof(Call) * nblk)); CK(cudaMalloc(&dcw, sizeof(Call) * nblk)); CK(cudaMalloc(&dcf, sizeof(Call) * nblk));
+  CK(cudaMemcpy(dcr, cr.data(), sizeof(Call) * nblk, cudaMemcpyHostToDevice)); CK(cudaMemcpy(dcw, cw.data(), sizeof(Call) * nblk, cudaMemcpyHostToDevice));
+  CK(cudaMemcpy(dcf, cf.data(), sizeof(Call) * nblk, cudaMemcpyHostToDevice));
+  long long g = (nblk + block - 1) / block;
+  auto t0 = std::chrono::steady_clock::now(); long long passes = 0; double dt = 0;
+  while (dt < mins) {
+    for (int ph = 1; ph <= 3; ph++) sxr_launch<<<(unsigned)g, block>>>(ph, 0, nblk, ds, dcr, dri, drf, dfl, 0);
+    sxr_launch<<<(unsigned)g, block>>>(1, 0, nblk, ds, dcw, dri, drf, dfl, 0);
+    sxr_launch<<<(unsigned)g, block>>>(1, 0, nblk, ds, dcf, dri, drf, dfl, 0);
+    CK(cudaGetLastError()); CK(cudaDeviceSynchronize());
+    passes++; dt = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+  }
+  std::vector<int> fl(nblk); CK(cudaMemcpy(fl.data(), dfl, 4 * nblk, cudaMemcpyDeviceToHost));
+  long long nfl = 0; for (int x : fl) nfl += x != 0;
+  printf("sxr_bench L %d blocks %lld block %d passes %lld seconds %.3f rate %.4e block-periods/s (setup refusals in block 0: %d; flagged blocks %lld; in-flight cap %lld)\n",
+         L, nblk, block, passes, dt, (double)nblk * passes / dt, ref, nfl, cap);
+  return 0;
+}
+
 int main(int argc, char **argv) {
   if (argc < 2) { fprintf(stderr, "usage: sxr calls|x0|exp ...\n"); return 2; }
   if (!strcmp(argv[1], "calls")) return calls_mode(argc, argv);
   if (!strcmp(argv[1], "exp")) return exp_mode(argc, argv);
+  if (!strcmp(argv[1], "bench")) return bench_mode(argc, argv);
 #ifdef SXR_X0
   if (!strcmp(argv[1], "x0")) return x0_mode(argc, argv);
+#endif
+#ifdef SXR_DIV
+  if (!strcmp(argv[1], "div")) return div_mode(argc, argv);
 #endif
   fprintf(stderr, "sxr: unknown mode %s\n", argv[1]); return 2;
 }

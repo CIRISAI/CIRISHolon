@@ -1,0 +1,15 @@
+grace-sched: 212951-8432dc queued: holon:S1X-R XR0e XR-P20, peak 6 GB (declared), cap 7.5 GB, low
+grace-sched: 212951-8432dc running (cap 7.5 GB, KSM merge on): flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ node gate_s1x/xr0.mjs /home/emoore/CIRISHolon/.claude/tgt-s1x/xr0 xr0e --plant XR-P20
+build: ptx_gate=GREEN; ptx_f64_arith=1457 ptx_f64_without_rn=0 ptx_fma_mad_rcp_approx=0; ptx_allowed: int_mad_lo_hi=10 rcp_rn_f64=5 div_one_sites=3 (amendment 3); ptx 7ff123e0a3cd7961a0cef83580960cb35164810ef0f7f4151e1e08ce3b457bc9; leaves 6a708aeae25f022332b4a5f319e1bbbb2b85dd40efe0c9c61154b833c6526ffd; wasm 6e83934a1fb0c82e52572140909dfb31a3201d021282488598ba3eb85d090481; Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 ; driver 580.142; plant XR-P20
+build: ptx_forms: mad.lo.s32 10; rcp.rn.f64 5; 
+XR0e: 9046428 arguments (2^22 over [-2^-3, 0], 2^22 over [-708, 0], 4101 S4 sweep pins, 4 edges, 5 around each of 130743 nearest boundaries); N/ln2 = 184.6649652337873
+  shape (block 64, grid 1): 9046428 arguments, 38735 differ (first: x 0xc06c8c922e605d6f: device 0x2b569bb4dad2228f kernel 0x2b569bb4dad2228e)
+  shape (block 128, grid largest): 9046428 arguments, 38735 differ (first: x 0xc06c8c922e605d6f: device 0x2b569bb4dad2228f kernel 0x2b569bb4dad2228e)
+  shape (block 256, grid 127): 9046428 arguments, 38735 differ (first: x 0xc06c8c922e605d6f: device 0x2b569bb4dad2228f kernel 0x2b569bb4dad2228e)
+  shape (block 1024, grid largest): 9046428 arguments, 38735 differ (first: x 0xc06c8c922e605d6f: device 0x2b569bb4dad2228f kernel 0x2b569bb4dad2228e)
+  shape (block 64, grid 1): 9046428 arguments, 38735 differ (first: x 0xc06c8c922e605d6f: device 0x2b569bb4dad2228f kernel 0x2b569bb4dad2228e)
+  twice: 0 differ between the two runs of the first shape
+  the S4 trap argument 0x40862c0000000000: kernel traps, device sets the flag
+XR0E RED: XR0e bits
+GPU_RUN mode bit attempt 1: rc 1, samples 93, max temperature 77 C, thermal/power throttle flags during the run 0x24
+grace-sched: 212951-8432dc done: rc 1, 109 s, need 2.46 GB (memory.peak 2.68, estimate 6)

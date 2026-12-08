@@ -44,10 +44,10 @@ pub enum Mode {
 
 /// `l1_sincos` (SPEC_L1 section 1) as `loop1::sincos`, with plant XP17's one line (L1's `C1` moved by `1e-12` relative).
 pub fn l1_sincos(x: f64) -> (f64, f64) {
-    if !planted("XP17") {
+    if !planted("XP17") && !planted("XK-P5") {
         return loop1::sincos(x);
     }
-    let c1 = loop1::constant("C1") * (1.0 + 1e-12);
+    let c1 = loop1::constant("C1") * (1.0 + if planted("XK-P5") { 1e-8 } else { 1e-12 }); // XK-P5 (amendment 5): 1e-8
     let invpio2 = loop1::constant("INVPIO2");
     let (pio2_1, pio2_1t) = (loop1::constant("PIO2_1"), loop1::constant("PIO2_1T"));
     let s = ["S1", "S2", "S3", "S4", "S5", "S6"].map(loop1::constant);

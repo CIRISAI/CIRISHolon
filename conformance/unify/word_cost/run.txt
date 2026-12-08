@@ -1,0 +1,98 @@
+=== G2, RENT-CUT-1 on the uncoupled limit (WC HALF16, mask {0}, this driver)
+rho_ss 0.1137048929493  rent/rho_ss 0.078734306  H1 1.39e-17 H2 5.72e-17 H3 1.10e-12 H4 1.39e-17  half 41  -> G2 PASS
+
+=== WORD-COST-1: upkeep, runs A (own place) and S (shared read {0,5,10}), CORNERS, kernel
+state c b |n| Q    r^A (own place)           r^S (shared)              rho_ss^S        H2^S      H3^S      half^S  held_reads r^S
+ 0   0 0  0  -1.000     0.000000000000000e+0     0.000000000000000e+0  1.000000000000  0.0e+0  3.1e-11     -1  0.000000000000000e+0
+ 1   0 1  0   0.000     0.000000000000000e+0     0.000000000000000e+0  1.000000000000  0.0e+0  3.1e-11     -1  0.000000000000000e+0
+ 2   1 0  1  -0.667     8.916497140558435e-3     9.267466374221878e-3  0.082520828952  1.7e-18  8.3e-15      5  9.267466374221878e-3
+ 3   1 1  1   0.333     8.916497140558435e-3     9.267466374221878e-3  0.082520828952  1.7e-18  8.3e-15      5  9.267466374221878e-3
+ 4   2 0  1  -0.667     8.916049292226030e-3     9.267931757527798e-3  0.082474756005  6.9e-18  3.6e-14      5  9.267931757527798e-3
+ 5   2 1  1   0.333     8.916049292226030e-3     9.267931757527798e-3  0.082474756005  6.9e-18  3.6e-14      5  9.267931757527798e-3
+ 6   3 0  2  -0.333     9.010462588779411e-3     9.508660193714588e-3  0.058642640822  0.0e+0  8.9e-14      4  9.508660193714588e-3
+ 7   3 1  2   0.667     9.010462588779411e-3     9.508660193714588e-3  0.058642640822  0.0e+0  8.9e-14      4  9.508660193714588e-3
+ 8   4 0  1  -0.667     8.916049292226030e-3     9.267931757527798e-3  0.082474756005  6.9e-18  1.0e-14      5  9.267931757527798e-3
+ 9   4 1  1   0.333     8.916049292226030e-3     9.267931757527798e-3  0.082474756005  6.9e-18  1.0e-14      5  9.267931757527798e-3
+10   5 0  2  -0.333     9.010462588779411e-3     9.508660193714581e-3  0.058642640822  1.7e-18  2.1e-14      4  9.508660193714581e-3
+11   5 1  2   0.667     9.010462588779411e-3     9.508660193714581e-3  0.058642640822  1.7e-18  2.1e-14      4  9.508660193714581e-3
+12   6 0  2  -0.333     9.010801027124274e-3     9.508780051064425e-3  0.058630774945  6.9e-18  9.9e-14      4  9.508780051064425e-3
+13   6 1  2   0.667     9.010801027124274e-3     9.508780051064425e-3  0.058630774945  6.9e-18  9.9e-14      4  9.508780051064425e-3
+14   7 0  3   0.000     9.028482474813068e-3     9.554671256291239e-3  0.054087545627  1.9e-17  2.0e-13      4  9.554671256291239e-3
+15   7 1  3   1.000     9.028482474813068e-3     9.554671256291239e-3  0.054087545627  1.9e-17  2.0e-13      4  9.554671256291239e-3
+C_p 2.852610043849359e-2  C_n 2.852610043849359e-2  C_16 1.317682031681246e-1
+R1 = C_16/C_p = 4.6192 (4.619215425264169)   N1 = C_n/C_p = 1   |R1 - 14/3| = 0.0475   R1 in run A = 4.6470
+cross terms X_p 1.4944e-3  X_n 1.4944e-3  X_16 6.1506e-3  (per paid word in the proton: 4.981e-4, 5.528 %)
+free words: [0, 1]   spread of the 14 paid words: 3.051 %
+gates: G1 see SPEC_WC outcome (WC_RESULTS.md); G2 PASS; G3 PASS; G4 PASS; G5 PASS; G6 PASS; G7 PASS; G8 PASS
+word map (ninths): sum Q 0/9, sum Q^2 432/81, proton 9/9 and 81/81, neutron 0/9 and 54/81
+plants: (i) complement map -> G6: RED (caught); (ii) b=1 width 2h (WP4) -> G4: RED (caught); (iii) a_pred 0.011 -> G3: RED (caught); (iii) worst H3: 7.41e-3; (iv) set cost as mean -> G7: RED (caught); (v) state 12 at {0} in run S -> G8: RED (caught); (vi) half-offset corner table (WP5) -> G5: RED (caught); (vi) r_0: 9.526e-3
+WORD-COST-1 branch: B3
+
+=== G3 (WORD-COST-2 and -3), the thirds lattice-wide (HALF16, moving mode, T = 256, 512, 1024, three-point)
+F(5) 0.333333525  F(10) 0.666666250  (two-point 0.333129, 0.666519)  -> G3 PASS
+
+=== WORD-COST-2: each corner's own share (CORNERS b = 0 states, moving mode)
+ladder T = 256, 512, 1024: delta_F = 8.269e-6
+c |n| p   F_c(p) measured   cum/Phi     |diff|      bar_F      D_c(15)
+1 1   0    0.000000000   0.000000  0.00e+0  2.00e-6  -1.9580e-1
+1 1   5    0.500000168   0.500000  1.68e-7  2.00e-3  -1.9580e-1
+1 1  10    0.500000168   0.500000  1.68e-7  2.00e-3  -1.9580e-1
+1 1  15    1.000000000   1.000000  0.00e+0  2.00e-6  -1.9580e-1
+2 1   0    0.000000000   0.000000  0.00e+0  2.00e-6  -1.9580e-1
+2 1   5    0.500000168   0.500000  1.68e-7  2.00e-3  -1.9580e-1
+2 1  10    1.000000000   1.000000  0.00e+0  2.00e-6  -1.9580e-1
+2 1  15    1.000000000   1.000000  0.00e+0  2.00e-6  -1.9580e-1
+3 2   0    0.000000000   0.000000  0.00e+0  2.00e-6  9.0162e-2
+3 2   5    0.499991731   0.500000  8.27e-6  3.99e-2  9.0162e-2
+3 2  10    0.749995569   0.750000  4.43e-6  2.88e-2  9.0162e-2
+3 2  15    1.000000000   1.000000  0.00e+0  2.00e-6  9.0162e-2
+4 1   0    0.000000000   0.000000  0.00e+0  2.00e-6  -1.9580e-1
+4 1   5    0.000000000   0.000000  0.00e+0  2.00e-6  -1.9580e-1
+4 1  10    0.500000168   0.500000  1.68e-7  2.00e-3  -1.9580e-1
+4 1  15    1.000000000   1.000000  0.00e+0  2.00e-6  -1.9580e-1
+5 2   0    0.000000000   0.000000  0.00e+0  2.00e-6  9.0162e-2
+5 2   5    0.250005468   0.250000  5.47e-6  3.20e-2  9.0162e-2
+5 2  10    0.499991731   0.500000  8.27e-6  3.99e-2  9.0162e-2
+5 2  15    1.000000000   1.000000  0.00e+0  2.00e-6  9.0162e-2
+6 2   0    0.000000000   0.000000  0.00e+0  2.00e-6  9.0162e-2
+6 2   5    0.250005468   0.250000  5.47e-6  3.20e-2  9.0162e-2
+6 2  10    0.749995569   0.750000  4.43e-6  2.88e-2  9.0162e-2
+6 2  15    1.000000000   1.000000  0.00e+0  2.00e-6  9.0162e-2
+7 3   0    0.000000000   0.000000  0.00e+0  2.00e-6  1.7598e-1
+7 3   5    0.333339382   0.333333  6.05e-6  5.90e-2  1.7598e-1
+7 3  10    0.666666467   0.666667  2.00e-7  5.47e-2  1.7598e-1
+7 3  15    1.000000000   1.000000  0.00e+0  2.00e-6  1.7598e-1
+S_16 5.75 (without the origin 4.75)  S_p by placement of the d (on 6, 5, 3): 0.875, 0.875, 1.375  mean 1.0416666666666667  S_n by placement of the u (on 3, 5, 6): 0.375, 0.875, 0.875  mean 0.7083333333333334
+R2 = 5.52 (5.5200)  by placement 6.5714, 6.5714, 4.1818  mean of ratios 5.7749  without the origin 4.5600  N2 = 0.6799999999999999  u_2 = 27.4 delta_F = 2.266e-4  
+the beat sector in motion (reported): 1,0: -0.9998  1,5: -1.0000  1,10: -1.0000  1,15: -1.0000  2,0: -0.9998  2,5: -1.0000  2,10: -1.0000  2,15: -1.0000  3,0: -1.0021  3,5: -1.0004  3,10: -1.0001  3,15: -1.0000  4,0: -0.9998  4,5: -0.9998  4,10: -1.0000  4,15: -1.0000  5,0: -1.0021  5,5: -1.0011  5,10: -1.0004  5,15: -1.0000  6,0: -1.0021  6,5: -1.0011  6,10: -1.0001  6,15: -1.0000  7,0: -0.9963  7,5: -0.9989  7,10: -0.9998  7,15: -1.0000
+group means (G7): |n|=2 at 5: 0.333334223; |n|=1 at 10: 0.666666779
+gates: G1 see SPEC_WC outcome; G2 PASS; G3 PASS; G4 PASS; G5 PASS; G6 PASS; G7 PASS
+plants: (i) read before p+1 -> G3: RED (caught); (i) F: 0.399437; (ii) history held still -> G3: RED (caught); (ii) history held still -> G5: RED (caught); (ii) F(5): 2.0460e+6; (iii) two-point as three-point -> G3: RED (caught); (iv) Phi over the first frame -> G4: RED (caught); (v) complement map -> G6: RED (caught); (vi) WP10 -> G4: RED (caught)
+WORD-COST-2 branch: B3
+
+=== WORD-COST-3 (a): each closed set read as one group
+ladder T = 256, 512, 1024: F_O2(5) 0.333334223  F_O1(10) 0.666666779  delta_O 8.893e-7
+G_p 1.0000000000000002  G_n 0.6666666666666667  G_16 5.333333333333334  R_A 5.333333333333333 (5.3333)  N_A 0.6666666666666666  u_A 2.648e-5  G6 worst relative 4.83e-14
+
+=== WORD-COST-3 (b) and (c): the group-held upkeep, counted per word
+rows (H_X, Fr, H_X/Fr, paper 5's sum m, sum rent/rho_ss):
+  one  9.0108010271e-3   1  9.010801e-3  2  8.348691e-2
+  p    2.8526100438e-2   3  9.508700e-3  6  4.864724e-1
+  n    2.8526100438e-2   3  9.508700e-3  6  4.864724e-1
+  all  1.3176820317e-1  16  8.235513e-3  24  2.000350e+0
+spread of H_X/Fr over the four rows: 14.044 %   H_16/H_p 4.6192  H_n/H_p 1
+AXIS32 p0: a0 m1 r=2.2777e-4 rho=0.977451  a0 m2 r=2.5558e-3 rho=0.746971  a0 m3 r=5.8602e-3 rho=0.419836  a0 m4 r=7.5857e-3 rho=0.249012  a1 m1 r=2.2777e-4 rho=0.977451  a1 m2 r=2.5558e-3 rho=0.746971  a1 m3 r=5.8602e-3 rho=0.419836  a1 m4 r=7.5857e-3 rho=0.249012  a2 m1 r=2.2777e-4 rho=0.977451  a2 m2 r=2.5558e-3 rho=0.746971  a2 m3 r=5.8602e-3 rho=0.419836  a2 m4 r=7.5857e-3 rho=0.249012
+AXIS32 s: a0 m1 r=9.9197e-5 rho=0.990180  a0 m2 r=1.3183e-3 rho=0.869484  a0 m3 r=4.0942e-3 rho=0.594674  a0 m4 r=6.5034e-3 rho=0.356165  a1 m1 r=9.9196e-5 rho=0.990180  a1 m2 r=1.3183e-3 rho=0.869486  a1 m3 r=4.0942e-3 rho=0.594678  a1 m4 r=6.5033e-3 rho=0.356172  a2 m1 r=9.9196e-5 rho=0.990180  a2 m2 r=1.3183e-3 rho=0.869486  a2 m3 r=4.0942e-3 rho=0.594678  a2 m4 r=6.5033e-3 rho=0.356172
+turn per beat theta(m), axis 0: 3.0596e-3, 1.1948e-2, 2.5829e-2, 4.3431e-2; ratios r(m)/r(1) (s): 1.000/13.290/41.274/65.560  1.000/13.290/41.274/65.561  1.000/13.290/41.274/65.561
+gates: G1 see SPEC_WC outcome; G2 PASS; G3 PASS; G4 PASS; G5 PASS; G6 PASS; G7 PASS; G8 PASS; G9 PASS; G10 PASS; G11 (i) PASS; G11 (ii) reported, falling {0,5,10} PASS; G11 (ii) reported, falling {0} PASS
+plants: (i) one member alone -> G5: RED (caught); (i) F: 0.250005; (ii) swap for the cycle -> G4: RED (caught); (iii) weighted 1,1,2 -> G6: RED (caught); (iv) hold as mean RENT -> G7: RED (caught); (v) history held still -> G3: RED (caught); (v) history held still -> G5: RED (caught); (v) F_O2(5), rem: Infinity, Infinity; (vi) complement map -> G9: RED (caught); (vii) a group counted as one frame -> G10: RED (caught); (vii) Fr(p): 1; (viii) lone corner as three frames -> G10: RED (caught); (ix) a turn at the origin -> G11 (i): RED (caught); (ix) r_0: 9.267e-3; (x) AXIS32 m reversed -> G11 (ii): RED (caught)
+WORD-COST-3 lines: A A1; B B3; C C2
+
+=== COMPARE
+U1  R 4.6192  u 0.00e+0  z -11.46  ratio not consistent  N 1.0000  |N - 1.0014| 0.0014  neutron consistent
+Q2  R 5.5200  u 2.27e-4  z 2.40  ratio not consistent  N 0.6800  |N - 1.0014| 0.3214  neutron not consistent
+Q3  R 5.3333  u 2.65e-5  z -0.47  ratio consistent  N 0.6667  |N - 1.0014| 0.3347  neutron not consistent
+U3  R 4.6192  u 0.00e+0  z -11.46  ratio not consistent  N 1.0000  |N - 1.0014| 0.0014  neutron consistent
+F3  R 4.6192  u 0.00e+0  z -11.46  ratio not consistent  N 1.0000  |N - 1.0014| 0.0014  neutron consistent
+readings (one observable counted once): [U1=U3=F3: ratio no, neutron yes] [Q2: ratio no, neutron no] [Q3: ratio yes, neutron no]
+COMPARE outcome: CMP-SPLIT

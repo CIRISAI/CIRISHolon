@@ -209,6 +209,15 @@ noncomputable def gapRatio : ℝ := ((12 + 6 * Real.sqrt 3) ^ 2 - 1) / (4 ^ 2 - 
 theorem gapRatio_eq : gapRatio = ((12 + 6 * Real.sqrt 3) ^ 2 - 1) / 15 := by
   unfold gapRatio; norm_num
 
+/-- **The gap ratio, bounded.** `33.36 < ((12 + 6 sqrt 3)^2 - 1) / 15 < 33.362`. -/
+theorem gapRatio_bounds : 33.36 < gapRatio ∧ gapRatio < 33.362 := by
+  have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have h0 : 0 ≤ Real.sqrt 3 := Real.sqrt_nonneg 3
+  have lo : (1.73195 : ℝ) < Real.sqrt 3 := by nlinarith
+  have hi : Real.sqrt 3 < (1.7321 : ℝ) := by nlinarith
+  rw [gapRatio_eq]
+  constructor <;> nlinarith
+
 /-! ## 6. The antiparticle's frame (campaign 138)
 
 A frame is a travel `F` then a read `U`: `U * F`. Taking an antiparticle as the particle run backward and

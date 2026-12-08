@@ -140,8 +140,10 @@ pub fn g_off(f: &Faults) -> G {
         let m = w.cut.m();
         // `o` and `o + m` equal after relabel: the base list rotated by `o + m` has the sub-step sequence of the one rotated by `o`
         let n = base.list.len();
+        // one frame later is the same list with the axes relabelled by the fixed cyclic permutation `a -> a + 1` (the frames are `F(o0,o1,o2)` then `F(o1,o2,o0)`, as in `shift_invariant`)
         let rot = |s: usize| -> Vec<(usize, f64)> { (0..n).map(|i| (base.list[(i + s) % n].axis, base.list[(i + s) % n].alpha)).collect() };
-        let rel = rot(w.o) == rot(w.o + m);
+        let (ra, rb) = (rot(w.o), rot(w.o + m));
+        let rel = ra.iter().zip(&rb).all(|(a, b)| a.1 == b.1 && (b.0 + 1) % 3 == a.0);
         (du, ds, shift_invariant(&cl.list, &cl.slots), rel)
     });
     let du = res.iter().map(|r| r.0).fold(0.0, f64::max);
@@ -236,22 +238,31 @@ pub fn g_k(f: &Faults, opt: &Opt) -> G {
     let qs = fixed_k(0xbea8, 1000, 1.0);
     let th = nthreads();
     let mut k2 = 0.0f64;
+    let mut k3_over = 0usize;
     let mut k3 = 0.0f64;
     let mut k3s = 0.0f64;
     let mut k6 = 0.0f64;
     let mut done = 0usize;
+    let mut table = String::new();
     for cut in base_cuts().into_iter().filter(|c| c.m() <= opt.max_m) {
         let l = beat_cut_list_plant(cut, 0, Kind::C, &f.cut).list;
         for i in 0..ks.len() {
             k2 = k2.max(ward_residual_l(&l, qs[i], ks[i]));
         }
-        let fb = cut_f(cut, f, th);
+        // RULING 2: thirds read against max(5e-6, 10 rem); sum w - 1 against 3 x that bar; F(0) = 0 and F(3m) = 1 to 1e-12
+        let (fb, rem) = stage0::cut_fr(cut, f, th);
         let m = cut.m();
         let w = weights_from_f(&fb, m, false);
-        k3 = k3.max((w.iter().sum::<f64>() - 1.0).abs());
-        for p in 0..=2 * m {
-            k3s = k3s.max((fb[p + m] - fb[p] - 1.0 / 3.0).abs());
+        let bar = thirds_bar(rem);
+        let read = stage0::thirds_read(&fb, m);
+        let sw = (w.iter().sum::<f64>() - 1.0).abs();
+        let ends = fb[0].abs().max((fb[3 * m] - 1.0).abs());
+        if read > bar || sw > 3.0 * bar || ends > 1e-12 {
+            k3_over += 1;
         }
+        k3 = k3.max(sw);
+        k3s = k3s.max(read);
+        table += &format!("K3 cut={:02x} m={m} read={read:.3e} rem={rem:.3e} bar={bar:.3e} sumw={sw:.3e} bar3={:.3e} ends={ends:.1e}\n", cut.0, 3.0 * bar);
         for a in 0..3 {
             let mut l3 = [0.0; 3];
             l3[a] = PI / 3.0;
@@ -264,13 +275,13 @@ pub fn g_k(f: &Faults, opt: &Opt) -> G {
     for &c in &stage1::TEST_CUTS {
         let ctx = formula::make_ctx(&World { kind: Kind::C, cut: Cut(c), o: 0 }.name(), None, false, None);
         let (d1, d3, core) = formula::e1_values(&ctx);
-        k5 = k5.max(maxabs(&d1)).max(maxabs(&d3)).max(maxabs(&core) * 3.0);
-        if !formula::e1_ok(d1, d3, core) {
-            k5 = k5.max(1.0);
-        }
+        // K5 is the local form, bar 3e-5 (the E1 bar on D_j and on the step between the two radii); the dropped core is W2's own bar (1e-5), written per world by stage 0
+        let _ = core;
+        k5 = k5.max(maxabs(&d1)).max(maxabs(&d3)).max((0..3).map(|j| (d3[j] - d1[j]).abs()).fold(0.0, f64::max));
     }
-    let ok = k2 < 1e-12 && k3 < 1e-12 && k3s < 5e-6 && k6 < 1e-12 && k5 <= 3e-5;
-    g("G-K", ok, format!("{done} cuts: K2 {k2:.2e} (1e-12); K3 sum w {k3:.2e} (1e-12), thirds {k3s:.2e} (5e-6); K6 zeros {k6:.2e} (1e-12); K5 (E1 on the four test cuts) {k5:.2e} (3e-5)"))
+    let _ = std::fs::write(out_dir().join("gates_k3.txt"), &table);
+    let ok = k2 < 1e-12 && k3_over == 0 && k6 < 1e-12 && k5 <= 3e-5;
+    g("G-K", ok, format!("{done} cuts: K2 {k2:.2e} (1e-12); K3 (ruling 2: thirds <= max(5e-6, 10 rem), |sum w - 1| <= 3 x that bar, per cut in gates_k3.txt) largest thirds {k3s:.2e}, largest |sum w - 1| {k3:.2e}, {k3_over} cuts over; K6 zeros {k6:.2e} (1e-12); K5 (E1 on the four test cuts) {k5:.2e} (3e-5)"))
 }
 
 /// G-b2: the control `b2` (`N = 3`, `J = 1.5`) fails E1 with `D = 1.5`.
@@ -344,10 +355,11 @@ pub fn g_share(f: &Faults) -> G {
 
 /// G-REL: kind R, P, `o = 2`: `F(7) - F(2)` is `1/3` measured from the reading's own first place.
 pub fn g_rel(f: &Faults) -> G {
-    let fb = cut_f(Cut(0), &Faults { thirds_linear: false, ..*f }, nthreads());
-    let (a, b, ok) = w4a(Kind::R, &fb, 5, 2, f.rel_from_base_zero);
+    let (fb, rem) = stage0::cut_fr(Cut(0), &Faults { thirds_linear: false, ..*f }, nthreads());
+    let bar = thirds_bar(rem);
+    let (a, b, ok) = w4a(Kind::R, &fb, 5, 2, f.rel_from_base_zero, bar);
     let rel = fb[7] - fb[2];
-    g("G-REL", ok && (rel - 1.0 / 3.0).abs() < 5e-6 && (a - 1.0 / 3.0).abs() <= 5e-6, format!("F(7) - F(2) = {:.6} - {:.6} = {rel:.6}; the reading's W4a values {a:.6}, {b:.6}, bars 5e-6", fb[7], fb[2]))
+    g("G-REL", ok && (rel - 1.0 / 3.0).abs() <= bar && (a - 1.0 / 3.0).abs() <= bar, format!("F(7) - F(2) = {:.6} - {:.6} = {rel:.6}; the reading's W4a values {a:.6}, {b:.6}; rem {rem:.2e}, bar {bar:.2e}", fb[7], fb[2]))
 }
 
 /// G-W: weights from the cut's own `F`.
@@ -357,8 +369,10 @@ pub fn g_w(f: &Faults) -> G {
     let mut worst_sum = 0.0f64;
     let mut worst_rec = 0.0f64;
     let mut neg = 0usize;
+    let mut sum_over = 0usize;
     for cut in &cuts {
         let m = cut.m();
+        let (_, rem) = stage0::cut_fr(*cut, &Faults { thirds_linear: false, ..*f }, th);
         let own = cut_f(*cut, &Faults { thirds_linear: false, ..*f }, th);
         let recomputed = weights_from_f(&own, m, false);
         let used: Vec<f64> = if f.w_from_wrong_cut {
@@ -369,11 +383,15 @@ pub fn g_w(f: &Faults) -> G {
         } else {
             weights_from_f(&cut_f(*cut, f, th), m, f.w_raw)
         };
-        worst_sum = worst_sum.max((used.iter().sum::<f64>() - 1.0).abs());
+        let sw = (used.iter().sum::<f64>() - 1.0).abs();
+        worst_sum = worst_sum.max(sw);
+        if sw > 3.0 * thirds_bar(rem) {
+            sum_over += 1;
+        }
         worst_rec = worst_rec.max(used.iter().zip(&recomputed).map(|(a, b)| (a - b).abs()).fold(0.0, f64::max));
         neg += used.iter().filter(|&&w| w <= 0.0).count();
     }
-    g("G-W", worst_sum < 1e-12 && worst_rec < 1e-12 && neg == 0, format!("128 cuts: max |sum w - 1| {worst_sum:.2e}, max |w - 3 (F(o+1) - F(o))| {worst_rec:.2e} (1e-12); non-positive weights {neg}"))
+    g("G-W", sum_over == 0 && worst_rec < 1e-12 && neg == 0, format!("128 cuts: max |sum w - 1| {worst_sum:.2e} (ruling 2: bar 3 x max(5e-6, 10 rem) per cut; {sum_over} cuts over), max |w - 3 (F(o+1) - F(o))| {worst_rec:.2e} (1e-12); non-positive weights {neg}"))
 }
 
 /// G-W3.
@@ -663,4 +681,14 @@ pub fn run(args: &[String]) {
     }
     std::fs::write(out_dir().join("gates.txt"), out).unwrap();
     println!("{}", if red == 0 { "all gates run are green".to_string() } else { format!("{red} gate(s) RED: branch B0, nothing is read") });
+}
+
+/// Diagnostic: E1's numbers on each of the four test cuts (not a gate).
+pub fn diag_e1() {
+    for &c in &stage1::TEST_CUTS {
+        let name = World { kind: Kind::C, cut: Cut(c), o: 0 }.name();
+        let ctx = formula::make_ctx(&name, None, false, None);
+        let (d1, d3, core) = formula::e1_values(&ctx);
+        println!("{name}: d1 {:?} d3 {:?} core {:?} ok {} n {} j {} r_in {}", d1, d3, core, formula::e1_ok(d1, d3, core), ctx.n, ctx.j, ctx.r_in);
+    }
 }

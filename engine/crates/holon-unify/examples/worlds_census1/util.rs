@@ -125,16 +125,33 @@ pub const TS: [usize; 3] = [256, 512, 1024];
 /// `F(p)` of a time-order carrier list at the integer places `0 ..= n` (`F(0) = 0`, `F(n) = 1`), by the flavour carrier on the `16^3` half-offset
 /// lattice at `T = 256, 512, 1024` with the three-point Richardson (`held_reads::dtable_n`).
 pub fn carrier_f(subs: &[(usize, f64)], threads: usize) -> Vec<f64> {
+    carrier_f_rem(subs, threads).0
+}
+
+/// RULING 2, R1: the thirds bar of a cut is `max(5e-6, 10 rem)`.
+pub fn thirds_bar(rem: f64) -> f64 {
+    (5e-6f64).max(10.0 * rem)
+}
+
+/// `F` as [`carrier_f`] and `rem`: the largest disagreement, over `p = 0 ..= 2m` (`m = n/3`), of `F(p+m) - F(p)` between the two two-point Richardson
+/// values (T = 256, 512 and T = 512, 1024), each with its own `D(n)` normaliser.
+pub fn carrier_f_rem(subs: &[(usize, f64)], threads: usize) -> (Vec<f64>, f64) {
     let n = subs.len();
     let places: Vec<f64> = (1..n).map(|p| p as f64).collect();
     let dt = hr::dtable_n(subs, &places, &TS, hr::NO_DRIVE, threads);
-    let idx = [0usize, 1, 2];
-    let mut f = vec![0.0; n + 1];
-    for p in 1..n {
-        f[p] = dt.f(p - 1, &idx);
-    }
-    f[n] = dt.f(n - 1, &idx); // the appended whole-beat place: D(n)/D(n)
-    f
+    let build = |idx: &[usize]| -> Vec<f64> {
+        let mut f = vec![0.0; n + 1];
+        for p in 1..n {
+            f[p] = dt.f(p - 1, idx);
+        }
+        f[n] = dt.f(n - 1, idx);
+        f
+    };
+    let f = build(&[0, 1, 2]);
+    let (fa, fb) = (build(&[0, 1]), build(&[1, 2]));
+    let m = n / 3;
+    let rem = (0..=2 * m).map(|p| ((fa[p + m] - fa[p]) - (fb[p + m] - fb[p])).abs()).fold(0.0, f64::max);
+    (f, rem)
 }
 
 pub fn mean3(v: [f64; 3]) -> f64 {

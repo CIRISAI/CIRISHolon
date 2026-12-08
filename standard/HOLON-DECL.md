@@ -562,7 +562,7 @@ is realised. Rows fold per (signer, holon, view, consumer, kind) and never acros
 
 **Placement.** A row MAY be placed at any `cohort_scope` of CC 2.1: `self`, `family`,
 `community`, `affiliations`, `species`, `biosphere` or `federation` (CC 3.1.11 on the
-Constitution's rc23 branch at `dd6f7e7b`, the payload table at `4ed77136`; not yet tagged).
+Constitution's tag `v1.0-rc23`, commit `c9e0360c`).
 `cohort_scope` is REQUIRED on every row and has no default: a row without it, or with a value
 outside the seven, is refused `edition2_payload_invalid` with the detail `cohort_scope`. A row
 carries `community_id` exactly when its scope is `community` or `affiliations`, and `family_id`

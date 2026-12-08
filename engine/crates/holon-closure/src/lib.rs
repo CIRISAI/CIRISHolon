@@ -101,3 +101,4 @@ pub mod walk3;
 pub mod held_reads;
 pub mod held_charge;
 pub mod one_read;
+pub mod moving_read;

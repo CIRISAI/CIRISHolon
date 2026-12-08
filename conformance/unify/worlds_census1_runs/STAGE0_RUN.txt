@@ -1,0 +1,66 @@
+GATE G-COUNT PASS cuts [1, 8, 29, 64, 99, 120, 127, 128]; kind C [5, 47, 194, 474, 789, 999, 1076, 1088]; kind R new [4, 39, 165, 410, 690, 879, 949, 960]; edges 294; pairs 2142; palindromic 16 11 8 (0 s)
+GATE G-LIST PASS 0 cuts off the form []; banked lists equal entry for entry: 00:= 08:= 14:= 55:= (0 s)
+GATE G-U PASS max |U_cut - U_P| over 128 cuts and 1000 k: 2.14e-15 at cut 7b (bar 1e-14) (0 s)
+GATE G-OFF PASS 2048 worlds: max |U_o - V^-1 U V| 1.92e-15 (bar 1e-14), max |s_o - s_P| 1.89e-15 (bar 1e-13); not shift-invariant 0; o and o+m unequal 0 (0 s)
+GATE G-SLOTS PASS 2048 worlds: 0 with slots off the rule []; the two kinds differ at o = 0 in 0 cuts (0 s)
+GATE G-WRAP PASS 789 kind R worlds (m <= 9): max frame-resolved Ward residual 1.81e-15 (bar 1e-12); 0 lists whose frame count is not 3 [] (0 s)
+GATE G-V PASS 127 cuts: least block-summed vertex difference 3.138e-3 at 41 (bar > 1e-3); largest at q = 1e-6 3.65e-14 (bar < 1e-9) (0 s)
+GATE G-K PASS 128 cuts: K2 2.58e-15 (1e-12); K3 (ruling 2: thirds <= max(5e-6, 10 rem), |sum w - 1| <= 3 x that bar, per cut in gates_k3.txt) largest thirds 5.65e-5, largest |sum w - 1| 8.02e-5, 0 cuts over; K6 zeros 3.61e-16 (1e-12); K5 (E1 on the four test cuts) 7.09e-8 (3e-5) (144 s)
+R_IN scan: first-fold radius over the probe and 6000 Fibonacci rays in [2.049574, 2.720699] (0 rays without a zero below 2 pi); R_IN = 0.9 x min = 1.844617
+GATE G-b2 PASS b2: D_j(1e-5) = [1.50000041919931, 1.500000397813784, 1.5000003677099847] (max |D| 1.5000, predicted 1.5); E1 fails, as it must (1 s)
+GATE G-L1 SKIP band integral not run (--cheap) (0 s)
+GATE G-Part1 SKIP band integrals not run (--cheap) (0 s)
+GATE G-SHARE PASS F(5), F(10) = 0.333334, 0.666666; F(2), F(3), F(4) = 0.132209, 0.201126, 0.267230 (2e-6); F(0), F(15) end error 0.0e0; max |F(p) + F(15-p) - 1| 5.31e-7 (2e-6); old SUBS bit for bit: true (1 s)
+GATE G-REL PASS F(7) - F(2) = 0.465541 - 0.132209 = 0.333333; the reading's W4a values 0.333333, 0.666666; rem 1.53e-4, bar 1.53e-3 (0 s)
+GATE G-W PASS 128 cuts: max |sum w - 1| 8.02e-5 (ruling 2: bar 3 x max(5e-6, 10 rem) per cut; 0 cuts over), max |w - 3 (F(o+1) - F(o))| 0.00e0 (1e-12); non-positive weights 0 (0 s)
+GATE G-W3 PASS P (5, 5) (5, 5); d6 (5, 6) (5, 6); PP (8, 5) (8, 5) (0 s)
+GATE G-SPEED PASS P: max |v_a| 1.000000000 (1 to 1e-6); period-3 |v| range 0.324082 .. 0.511443 over 72 modes (0.324082 .. 0.511443, 1e-6) (0 s)
+GATE G-SPEED-ALL PASS 2048 worlds: max |v_a| 1.000000000 (<= 1 + 1e-6, attained to 1e-6), max |max - 1| at the axis waves 6.55e-12; 0 outside the bar (42 s)
+GATE G-HELD PASS P diagonal read, per place [0, 12, 20, 20, 12, 0, 12, 20, 20, 12, 0, 12, 20, 20, 12]; 108 distinct modes (108) (0 s)
+GATE G-HELD-OFF PASS P at o = 1: free modes of the diagonal read at its first word place (matrix place 1): 12 (12) (0 s)
+GATE G-Z PASS |Z| = 16 (the same for 8 worlds: true); holds k = 0 and the three pi modes: true; outside Z 32752 + Z 16 = 32768 (the modes of Z are not counted) (0 s)
+GATE G-OVERLAP PASS sin theta between cuts at offset 0: max 1.07e-14 (1e-13); P vs negated P: max 0.0e0, shared 1.0000 (must be 1); P vs rotated 0.3 rad: shared 0.00000 (< 0.01); Z never counted shared: true (0 s)
+GATE G-REFINE PASS 12gate FAIL lines: 0
+== stage0
+cut 66 (m = 9): 17 worlds, 50 s
+cut 69 (m = 9): 17 worlds, 48 s
+cut 6a (m = 9): 17 worlds, 50 s
+cut 6c (m = 9): 17 worlds, 48 s
+cut 71 (m = 9): 17 worlds, 48 s
+cut 72 (m = 9): 17 worlds, 50 s
+cut 74 (m = 9): 17 worlds, 48 s
+cut 78 (m = 9): 17 worlds, 48 s
+cut 1f (m = 10): 19 worlds, 70 s
+cut 2f (m = 10): 19 worlds, 68 s
+cut 37 (m = 10): 19 worlds, 68 s
+cut 3b (m = 10): 19 worlds, 67 s
+cut 3d (m = 10): 19 worlds, 69 s
+cut 3e (m = 10): 19 worlds, 71 s
+cut 4f (m = 10): 19 worlds, 68 s
+cut 57 (m = 10): 19 worlds, 67 s
+cut 5b (m = 10): 19 worlds, 67 s
+cut 5d (m = 10): 19 worlds, 70 s
+cut 5e (m = 10): 19 worlds, 68 s
+cut 67 (m = 10): 19 worlds, 68 s
+cut 6b (m = 10): 19 worlds, 68 s
+cut 6d (m = 10): 19 worlds, 66 s
+cut 6e (m = 10): 19 worlds, 70 s
+cut 73 (m = 10): 19 worlds, 76 s
+cut 75 (m = 10): 19 worlds, 69 s
+cut 76 (m = 10): 19 worlds, 70 s
+cut 79 (m = 10): 19 worlds, 67 s
+cut 7a (m = 10): 19 worlds, 68 s
+cut 7c (m = 10): 19 worlds, 69 s
+cut 3f (m = 11): 21 worlds, 94 s
+cut 5f (m = 11): 21 worlds, 94 s
+cut 6f (m = 11): 21 worlds, 92 s
+cut 77 (m = 11): 21 worlds, 92 s
+cut 7b (m = 11): 21 worlds, 92 s
+cut 7d (m = 11): 21 worlds, 92 s
+cut 7e (m = 11): 21 worlds, 94 s
+cut 7f (m = 12): 23 worlds, 127 s
+overlap: 789 worlds, 16 s, outside Z 32752, |Z| 16; A_all 90 (S90 90), A_P 368 (S368 360)
+shift_invariant over 2^21 masks: 128 pass (Q2: 128)
+stage 0 record: 2048 worlds (all present: true); W1a 2048, W2 1690, W4a 2048, W4b 768, W5 2048, B 1690
+stage0 rc 0
+grace-sched: 114158-789907 done: rc 0, 6172 s, need 0.52 GB (memory.peak 0.77, estimate 4)

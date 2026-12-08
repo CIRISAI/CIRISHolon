@@ -514,6 +514,14 @@ pub fn p_modes_plant(ks: &[[f64; 3]], places: &[f64], t_n: usize, d: Drive, n: [
     par_map(ks, threads, |k| p_one_mode(*k, places, &sched, d, n, plant))
 }
 
+/// `p_modes` with the read's width scaled: `dial_sched`'s width `2.0 / tf * (1.5 - x)` becomes `s * (2.0 / tf * (1.5 - x))`, left operand
+/// `s`; every other bit is `p_modes`'s. At `s = 1.0` the product is exact, so the result is `p_modes`'s bit for bit. The referee of WC's
+/// width scale (SPEC_WC amendment 1, section 5; the kernel's `ht <- s * ht`).
+pub fn p_modes_scaled(ks: &[[f64; 3]], places: &[f64], t_n: usize, d: Drive, n: [f64; 3], s: f64, threads: usize) -> Vec<Vec<f64>> {
+    let sched: Vec<(f64, f64, f64)> = dial_sched(t_n, d).into_iter().map(|(delta, h, boost)| (delta, s * h, boost)).collect();
+    par_map(ks, threads, |k| p_one_mode(*k, places, &sched, d, n, Plant::None))
+}
+
 /// `P_k` at integer `j` by the step-by-step loop (stake: for a list of momenta; the reference of G-REF).
 pub fn p_sequential_modes(ks: &[[f64; 3]], j: usize, t_n: usize, d: Drive, n: [f64; 3], threads: usize) -> Vec<f64> {
     let sched = dial_sched(t_n, d);
@@ -888,6 +896,26 @@ mod tests {
         assert_eq!(nb.iter().map(|h| h.places.len()).sum::<usize>() + l[0].places.len(), l.iter().map(|h| h.places.len()).sum::<usize>());
         let (a, b) = (held_list(16, Plant::None, TH), held_list(16, Plant::Lat16Scale, TH));
         assert!(a.iter().zip(b.iter()).any(|(x, y)| (x.k[0] - y.k[0]).abs() > 1e-9 || (x.k[1] - y.k[1]).abs() > 1e-9));
+    }
+
+    #[test]
+    fn held_charge_p_modes_scaled_at_one_is_p_modes_bit_for_bit() {
+        // the 108 held modes of the 32 lattice (SPEC_WC amendment 1's HELD108), every integer place, T = 256, off the axis of record
+        let ks: Vec<[f64; 3]> = held_list(32, Plant::None, TH).iter().map(|h| h.k).collect();
+        let pl: Vec<f64> = (0..=15).map(|p| p as f64).collect();
+        let chi = 22.0 * PI / 180.0;
+        let n = [chi.sin(), 0.0, chi.cos()];
+        let a = p_modes(&ks, &pl, 256, NO_DRIVE, n, TH);
+        let b = p_modes_scaled(&ks, &pl, 256, NO_DRIVE, n, 1.0, TH);
+        assert_eq!(ks.len(), 108);
+        for (x, y) in a.iter().zip(b.iter()) {
+            for (u, v) in x.iter().zip(y.iter()) {
+                assert_eq!(u.to_bits(), v.to_bits());
+            }
+        }
+        // s != 1 moves every mode (the width scale reaches the read)
+        let c = p_modes_scaled(&ks, &pl, 256, NO_DRIVE, n, 1.3, TH);
+        assert!(a.iter().zip(c.iter()).all(|(x, y)| x.iter().zip(y.iter()).any(|(u, v)| u.to_bits() != v.to_bits())));
     }
 
     #[test]

@@ -9,6 +9,7 @@
 #[cfg(not(target_arch = "wasm32"))]
 pub mod atom4;
 pub mod coarse;
+pub mod draw;
 pub mod exact;
 pub mod exact3;
 pub mod kernel3;

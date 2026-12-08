@@ -3,7 +3,7 @@
 ;; view_w 40 i32, state 44 i32, bank_t 48 i64, mark_count 56 i32, ledger_count 60 i32,
 ;; budget_marks 64 i32, budget_work 68 i32, exact_t 72 i32.
 
-(memory (export "memory") 497 497)
+(memory (export "memory") 550 550)
 
 (global $WIDTH   i32 (i32.const 601))
 (global $HALF    i32 (i32.const 300))
@@ -89,3 +89,11 @@
 ;; images 32 i32, mode 36 i32, t0 40, t1 48, tol 56, nslab 64, mind 68, maxd 72, refusals 76, boxes 80 i64,
 ;; capped 88 i64, OUT 0x100 (8 f64), WORK 0x200..0x2000, STACK 0x2000..0x10000 (128-byte records).
 (global $HEADL1 i32 (i32.const 0x1F00000))
+
+;; DRAW_ABI section 4: the draw buffer (tier-independent). DRAWBUF is 65536 records of 52 bytes
+;; (0x340000 bytes, 0x1F10000 .. 0x2250000); DRAWTAB is up to 64 rows of 24 bytes (0x600) with the
+;; 0x200-byte kind-partition scratch at +0x600 (cnt +0x000, start +0x080, fill +0x100; R11); the
+;; region is rounded to 0x2260000. The state (count, rows, taken, counters, cap) is in the mutable
+;; globals of b8_draw.wat, not in the memory image.
+(global $DRAWBUF i32 (i32.const 0x1F10000))
+(global $DRAWTAB i32 (i32.const 0x2250000))

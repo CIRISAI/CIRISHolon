@@ -13,6 +13,8 @@
 //!   forms every matrix the host writes (`one_read::bloch(n, e)`, `e` in each mode) into `kernel/bmats_a2.json`, and writes
 //!   `kernel/pinswcb.json` (`words_pins_a2::pins_a2_json` on the referee in kernel mode). The host plants 4, 5, 11 and 13 change
 //!   only the matrices and write them only to `--bmats-out`; the referee plant 202 (WB-P2) writes its pins only to `--out`.
+//! - SPEC_WC amendment 3 (sections 1, 2): `pinwc --stage a3 [--plant N] [--out path] [--bmats-out path]` forms the matrices of
+//!   "full" (platform mode) into `kernel/bmats_a3.json` and writes `kernel/pinswcc.json` (`words_pins_a3::pins_a3_json`, kernel mode).
 //! - `pinwc --stage record --out path` writes the frozen scripts' pins with `wc_axis(N0, N2)` and `wc_wscale(1.0)` inserted
 //!   after every `wc_init` (WA3).
 
@@ -76,6 +78,32 @@ fn main() {
         let js = pins_a1_json(&|| referee(plant), &rows);
         std::fs::write(&out, js).expect("write pins");
         eprintln!("pinwc a1: wrote {} (plant {})", out, plant);
+        return;
+    }
+    if stage == "a3" {
+        // SPEC_WC amendment 3 (section 1, 2): the matrices of "full" into kernel/bmats_a3.json and its pins into kernel/pinswcc.json.
+        // Host plants 31 (WB-P3b) and 33 (WB-P13 on full) change only the matrices and write them only to --bmats-out; the referee
+        // plant 203 (WB-P3) writes its pins only to --out; plant 38 (WB-P8c) writes the pins into kernel/pinswcb.json.
+        use holon_kernel_ref::words_pins_a3::{pins_a3_json, Bmats3, PLANT_C13_LATE, PLANT_C3B_AXES, PLANT_C8C_OVERWRITE};
+        let rows = Rows::from_json(&std::fs::read_to_string(kernel_dir("wca_rows.json")).expect("wca_rows.json"));
+        let host_plant = plant == PLANT_C3B_AXES || plant == PLANT_C13_LATE;
+        let bm = Bmats3::form(&rows, if host_plant { plant } else { 0 });
+        let bmats_out = arg(&args, "--bmats-out");
+        if host_plant && bmats_out.is_none() {
+            eprintln!("pinwc a3: a host plant writes its matrices only to --bmats-out");
+            std::process::exit(2);
+        }
+        std::fs::write(bmats_out.unwrap_or_else(|| kernel_dir("bmats_a3.json")), bm.to_json()).expect("write bmats3");
+        let out = arg(&args, "--out");
+        if plant != 0 && plant != PLANT_C8C_OVERWRITE && out.is_none() {
+            eprintln!("pinwc a3: a planted run writes its pins only to --out");
+            std::process::exit(2);
+        }
+        let out = if plant == PLANT_C8C_OVERWRITE { kernel_dir("pinswcb.json") } else { out.unwrap_or_else(|| kernel_dir("pinswcc.json")) };
+        let rp = if plant == 203 { 203 } else { 0 };
+        let js = pins_a3_json(&|| referee(rp), &rows, &bm);
+        std::fs::write(&out, js).expect("write pins");
+        eprintln!("pinwc a3: wrote {} (plant {})", out, plant);
         return;
     }
     if stage == "a2" {

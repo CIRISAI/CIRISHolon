@@ -10,8 +10,35 @@
 use std::f64::consts::PI;
 
 /// `one_read::read_bloch`'s order (amendment 2, section 1): `((B_q0 f0) + (B_q1 f1)) + (B_q2 f2)`, from the old `f`.
-fn read_bloch(b: &[[f64; 3]; 3], f: [f64; 3]) -> [f64; 3] {
-    [0, 1, 2].map(|i| b[i][0] * f[0] + b[i][1] * f[1] + b[i][2] * f[2])
+/// `regroup` is SPEC_WC amendment 3's referee plant (`PLANT_A3_REGROUP`): `(B_q0 f0) + ((B_q1 f1) + (B_q2 f2))`. When
+/// [`GROUPING_COUNT`] holds a count, both groupings are formed and the applications whose bits differ are counted (amendment 3,
+/// section 4, the landing's rerun); the result is the same bits either way.
+fn read_bloch(b: &[[f64; 3]; 3], f: [f64; 3], regroup: bool, slot1: bool) -> [f64; 3] {
+    let a = [0, 1, 2].map(|i| b[i][0] * f[0] + b[i][1] * f[1] + b[i][2] * f[2]);
+    let counting = GROUPING_COUNT.with(|c| c.get().is_some());
+    if !regroup && !counting {
+        return a;
+    }
+    let g = [0, 1, 2].map(|i| b[i][0] * f[0] + (b[i][1] * f[1] + b[i][2] * f[2]));
+    if counting {
+        let diff = (0..3).any(|i| a[i].to_bits() != g[i].to_bits()) as u64;
+        GROUPING_COUNT.with(|c| {
+            let mut v = c.get().unwrap();
+            v[0] += 1;
+            v[1] += diff;
+            if slot1 {
+                v[2] += 1;
+                v[3] += diff;
+            }
+            c.set(Some(v));
+        });
+    }
+    if regroup { g } else { a }
+}
+
+thread_local! {
+    /// Amendment 3's landing count, off unless set: `[applications, of them differing, applications on BM1, of them differing]`.
+    pub static GROUPING_COUNT: std::cell::Cell<Option<[u64; 4]>> = const { std::cell::Cell::new(None) };
 }
 
 pub const MAXS: usize = 4096;
@@ -57,6 +84,8 @@ pub const PLANT_A1_TRANSPOSE: u32 = 105;
 pub const PLANT_A1_SCALE_DELTA: u32 = 106;
 /// SPEC_WC amendment 2, WB-P2 (in the fragment and the referee together): in the moving mode `b = 0` states read `BM1`.
 pub const PLANT_A2_B0_READS_BM1: u32 = 202;
+/// SPEC_WC amendment 3, the referee's WB-P3: the application's sum regrouped, at both read sites and both slots.
+pub const PLANT_A3_REGROUP: u32 = 203;
 
 /// How the host forms an axis's bits (amendment 1, section 1, binding): `chi = d * PI / 180.0`, `(chi.sin(), chi.cos())`,
 /// in platform mode.
@@ -626,7 +655,7 @@ impl Words {
                 Self::rotate_z(&mut f, c1, s1);
                 if self.rkind == 1 {
                     let use1 = b1 || self.plant == PLANT_A2_B0_READS_BM1;
-                    f = read_bloch(if use1 { &bm1 } else { &bm0 }, f);
+                    f = read_bloch(if use1 { &bm1 } else { &bm0 }, f, self.plant == PLANT_A3_REGROUP, use1);
                 } else {
                     let hb = if b1 { h_t1 } else { h_t };
                     let e = self.exp(-hb);
@@ -647,7 +676,7 @@ impl Words {
                     Self::rotate_z(&mut f, tc[si].0, tc[si].1);
                     if si < npos {
                         if self.rkind == 1 {
-                            f = read_bloch(&bm0, f);
+                            f = read_bloch(&bm0, f, self.plant == PLANT_A3_REGROUP, false);
                         } else {
                             self.read_vec(&mut f, e);
                         }

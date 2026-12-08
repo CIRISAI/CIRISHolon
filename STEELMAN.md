@@ -222,7 +222,7 @@ share itself, for every pattern read. Their charges, given the walk, are derived
 **Holding costs.** What a thing is depends on when it is read, and a reading that is not the
 walk's own is kept only by paying for it each beat.
 
-*Checked in Lean:* `StraightLine.lean`, steps 2, 3 and 9 (the beat is carried to itself by the turn; exact thirds; the charge between reads).
+*Checked in Lean:* `StraightLine.lean`, steps 2, 3 and 9 (the beat is carried to itself by the turn; exact thirds; the charge between reads). `Forced.lean`: at the walk's eight corners the turn is `8` for each `pi`, so the origin alone does not turn; the other seven hold exact thirds as a group, and no lone member does (`1/2`, `1/2`, `0`). The closed group is the object.
 
 *Credit:* three orderings as three colours, Harari (1979) and Bilson-Thompson (2005); three-phase power, Tesla and Dolivo-Dobrovolsky.
 
@@ -318,7 +318,7 @@ The beat taken in reverse order with its links mirrored pays the same price on e
   an identity of the walk. Nothing in the sixteen is read off the charges. The code is Baez and Huerta's and the
   spinor construction Wilczek and Zee's: a convergent finding, now reached from the walk.
 
-*Checked in Lean:* `StraightLine.lean`, step 6 (sixteen words, grouped 1, 3, 3, 1; the charge sums vanish).
+*Checked in Lean:* `StraightLine.lean`, step 6 (sixteen words, grouped 1, 3, 3, 1; the charge sums vanish). `Forced.lean`: the reading forced (a word is allowed exactly when its fifth bit is the beat read against the corner's parity; all 65,536 assignments of that bit walked, one gives a generation), the charge is the walk's, and summed squared charge makes the sixteen `16/3` of the proton.
 
 *Run:* `engine/crates/holon-unify/examples/sixteen_forced.rs` (exact).
 
@@ -369,7 +369,7 @@ energy share today is `0.6849`.
   direction the washout does not touch, Engelhard, Grossman, Nardi and Nir (hep-ph/0612187); sign
   effects from an empty start, Nardi, Nir, Roulet and Racker (hep-ph/0601084).
 
-*Checked in Lean:* `StraightLine.lean`, steps 4 and 5 (the frame read backward is the mirror walk; no change, no excess).
+*Checked in Lean:* `StraightLine.lean`, steps 4 and 5 (the frame read backward is the mirror walk; no change, no excess). `Locks.lean`, `antiparticle_frame`: antimatter's step order from CPT within a frame.
 
 *Credit:* antiparticles as particles run backward, Stueckelberg and Feynman; leptogenesis, Fukugita and Yanagida.
 
@@ -540,6 +540,12 @@ energy with `w = -1`; Majorana neutrinos.
   limit along that direction is one plus that fraction; 300 patterns each cover more ground per frame,
   `0.091683` to `0.666550` of light's speed per unit of turn, with momentum unchanged
   (`conformance/omega/DRIFT1_STAKE.md`; `lean/CIRISHolon/Drive.lean`; campaigns 110 to 112).
+  Read on the walk since (DRIFT-2, `conformance/omega/DRIFT2_RESULTS_LINE.md` and `DRIFT2_RESULTS_RAMP.md` on branch
+  `omega/drift2-run`): on-site operations leave the front at exactly one cell per frame; whole extra hops move it at
+  exactly `7/6`, `5/3`, `2` and `3` cells per frame with nothing beyond, the four values `Drive.lean` proves
+  (`undriven_extra_doubled`, `four_extra_and_tripled`); a smooth turn moves the bulk at `1 + lambda`; and the walk's
+  reflection against ramp time differs from the textbook's at 2,770 points, which is the bench proposal. On a chip
+  the walk in lockstep crosses a driven slab in 128 ticks against 176 (`ChipLimits.lean` for what one clock allows).
 - **The drive, staked and partly read.** DRIFT-2 names the local operations that turn the walk and the wall of
   a faster region. Its mode arm is read: the staked number lands in its window at both lattices (`0.092932` in
   `0.088` to `0.096`; `0.088289` in `0.083` to `0.092`), a hit, and three statements come out as derived. Its line

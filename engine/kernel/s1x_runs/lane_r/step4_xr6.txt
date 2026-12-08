@@ -1,0 +1,16 @@
+grace-sched: 213257-cf5ede queued: holon:S1X-R XR6, peak 0.5 GB (learned (7 runs, below the declared 6)), cap 7.5 GB, low, small (half the floor)
+grace-sched: 213257-cf5ede running (cap 7.5 GB, KSM merge on): flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ node gate_s1x/xr6.mjs /home/emoore/CIRISHolon/.claude/tgt-s1x/xr6
+build: ptx_gate=GREEN; ptx_f64_arith=1457 ptx_f64_without_rn=0 ptx_fma_mad_rcp_approx=0; ptx_allowed: int_mad_lo_hi=10 rcp_rn_f64=5 div_one_sites=3 (amendment 3); ptx 4a444ceca57375f2fea5164e165325b402062cea75b4bea8f5f7da2ec97ebefe; leaves d1746710e021d8c12e4f2ff7db6378cee38e877aaa8cba158d4d9c79ab68ac7e; wasm 6e83934a1fb0c82e52572140909dfb31a3201d021282488598ba3eb85d090481; Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 ; driver 580.142; plant none
+build: ptx_forms: mad.lo.s32 10; rcp.rn.f64 5; 
+XR6: 33 segments (trig, block, read, refuse), 5540 calls; L per segment 4, 5, 10, 14, 33
+  shape (block 64, grid 1, 1 launch): trig 1928/1928, block 792/792, read 2792/2792, refuse 28/28; 0 differ
+  shape (block 128, grid largest, 1 launch): trig 1928/1928, block 792/792, read 2792/2792, refuse 28/28; 0 differ
+  shape (block 256, grid 127, 1 launch): trig 1928/1928, block 792/792, read 2792/2792, refuse 28/28; 0 differ
+  shape (block 1024, grid largest, 1 launch): trig 1928/1928, block 792/792, read 2792/2792, refuse 28/28; 0 differ
+  shape (block 256, grid largest, 2 launches): trig 1928/1928, block 792/792, read 2792/2792, refuse 28/28; 0 differ
+  shape (block 128, grid largest, 5 launches): trig 1928/1928, block 792/792, read 2792/2792, refuse 28/28; 0 differ
+  shape (block 64, grid 1, 1 launch): trig 1928/1928, block 792/792, read 2792/2792, refuse 28/28; 0 differ
+  twice: the first shape's two runs are byte-identical
+XR6 GREEN
+GPU_RUN mode bit attempt 1: rc 0, samples 157, max temperature 77 C, thermal/power throttle flags during the run 0x24
+grace-sched: 213257-cf5ede done: rc 0, 32 s, need 0.2 GB (memory.peak 0.26, estimate 0.5)

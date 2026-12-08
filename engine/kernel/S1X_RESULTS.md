@@ -430,3 +430,38 @@ since the row has no `i64` form. On the new kernel `6e83934a…0481`, XR1 is gre
 - Every f64 `add`, `sub`, `mul`, `div` and `sqrt` carries `.rn`: 1,458 of them, none without.
 
 No device run was made. Record: `s1x_runs/lane_r/step4_ptx_gate_red.log` and `step4_ptx_gate_red_lines.txt`.
+
+## Step R4: the device lane, under amendment 3 (6f8d6801); XR0r, XR0, XR0e, XR6 and the PTX gate green; XR-P13 to XR-P18 and XR-P20 to XR-P22 caught
+
+Amendment 3 was committed alone at `6f8d6801`, before any device run of lane R. It reads rule 1 as a rule about floating-point
+rounding: integer `mad.lo` and `mad.hi` are allowed and counted, and `rcp.rn.f64` is allowed only where the text divides 1.0.
+The PTX gate in `build.sh` now prints these counts. `translate.mjs` counts the divisions of the constant 1.0
+(`div_one_sites`). Lane M's leaves are still byte-identical when translated without `--slot`.
+
+Production build: kernel `6e83934a…0481`, leaves `d1746710…ac7e`, PTX `4a444cec…befe`, nvcc 12.0 V12.0.140, driver 580.142.
+Its PTX has 1,457 f64 `add`, `sub`, `mul`, `div` and `sqrt` operations, all `.rn`, plus 5 `rcp.rn.f64` (3 sites of 1.0
+divided by a value) and 10 `mad.lo.s32`. There is nothing else from the banned list.
+
+| gate | result |
+|---|---|
+| PTX build gate (rule 1, amendment 3) | PASS in every unplanted build: production, XR0's gate build and XR0e's |
+| XR0r (amendment 3): `rcp.rn.f64` and `x / y` against the kernel's `f64.div` | PASS: 4,194,304 arguments (2,027,330 of `1.0 / x`, 2,166,974 of `x / y`). They include the lane's operands `2L` (`L` = 1 to 32) with neighbours, its quotients, subnormal operands and results, and `+-0`, `+-inf` and NaN. 0 differ at shapes (64, 1), (128, largest), (256, 127) and (1024, largest); the same launch twice is identical. |
+| XR0, the slot row | PASS: 64 drawn slots, 4,194,304 operations in two launches (the second reads entries the first stored). Every form lane R uses is exercised: `f64` at offsets 0 to 56, `i32` at 0 to 36, and `+=`. 0 operations differ, and all 65,153 guard operations (out of range and misaligned) set the flag. All 64 final slots are byte-equal to the kernel's at all six shapes, with blocks split over 1, 2 and 5 launches, and twice. |
+| XR0e, `$a_exp` | PASS: 9,046,428 arguments: `2^22` over `[-2^-3, 0]`, `2^22` over `[-708, 0]`, the 4,101 S4 sweep pins, `-708`, `-707.5`, `-0` and `+0`, and 5 around each of the 130,743 `nearest` boundaries. 0 differ at four shapes and twice. At the S4 trap argument the kernel traps and the device sets the flag. |
+| XR6, the device's bits | PASS: section 6's four scripts in 33 segments, 5,540 calls, blocks of mixed `L` (4, 5, 10, 14, and 33 in the refuse script). Trig 1,928/1,928, block 792/792, read 2,792/2,792 and refuse 28/28 at all six shapes (1, 2 and 5 launches); the two runs are byte-identical. |
+
+| plant | gate | result |
+|---|---|---|
+| XR-P13 (`-fmad=true`) | PTX gate; XR6 | caught: PTX gate red (244 `fma.rn.f64`); 1,736 calls differ at every shape |
+| XR-P14 (channel A's `2L` terms summed in falling order, device copy only) | XR6 | caught: 362 read calls differ at every shape |
+| XR-P15 (`round` for `nearest`) | XR6 (trig) | caught: 24 trig calls differ; the PTX gate is also red (14 f64 ops without `.rn`) |
+| XR-P16 (the launch's largest `L` for every block) | XR6 | caught: 1,412, 1,322 and 1,286 calls differ with 1, 2 and 5 launches |
+| XR-P17 (a store crossing into the next slot) | XR0 | caught: 166,536 operations and all 64 slots differ; the two runs differ too |
+| XR-P18 (the slot guard dropped) | XR0 (refuse lines) | caught: 65,153 of 65,153 guard operations without the flag |
+| XR-P20 (one `EXP4` entry moved one ulp) | XR0e | caught: 38,735 arguments differ by one ulp |
+| XR-P21 (`rcp.approx.ftz.f64`) | XR0r; PTX gate | caught: PTX gate red; 2,010,695 arguments differ |
+| XR-P22 (`x / y` as `x * rcp.rn(y)`) | XR0r | caught: 413,031 arguments differ. The first printed is `x = +0`, `y = 2^-1074`: the device gives NaN, the kernel `+0`. |
+
+Thermal: every device run went through `gpu_run.sh` and the lock. Peak temperature was 81 C. The slowdown flag 0x24 was set,
+as amendment 1 records for this card; it does not bear on bit gates. Departures: none beyond step R4's fragment changes
+already recorded above. Runs: `s1x_runs/lane_r/step4_*.txt`.

@@ -1,0 +1,585 @@
+//! ONE-READ-1: the referee's gates (`conformance/omega/ONE_READ1_STAKE.md`, frozen 2026-12-07; section 5's table assigns
+//! G0, G8, G9, G6 (a) and (b) and the plants' landing checks to the referee). The holon-baryo half (the two-sector copies and
+//! plants P1, P7, P8, P10) is `holon-baryo/examples/one_read1_baryo.rs`.
+//!
+//!     one_read1 g0      G0 (i), (ii) for this crate's copies, (iii) channel (a) of MOVING-READ-1
+//!     one_read1 g6      G6 (a) the corner orbit shares in exact Q(sqrt2); G6 (b) the Forced table, the census search, squared charge, R_A
+//!     one_read1 g8      G8 covariance: floor 1's read-outs at (chi, phi = 1 rad) against (chi, 0); only the relative differences print
+//!     one_read1 g9      G9 the node law: the walk's slowest |f|^2 rate against the exact 3x3 eigenvalue; N4's ratios
+//!     one_read1 plants  the landing values of P2, P3, P5, P6, P9 (P4 is lane R's)
+//!
+//! Every read below goes through `holon_closure::one_read`. Plain text records, one fact per line, a final GATE line per family.
+use holon_closure::held_charge::*;
+use holon_closure::held_reads::*;
+use holon_closure::moving_read;
+use holon_closure::one_read::{self, CMat};
+use std::f64::consts::PI;
+
+const TH: usize = 8;
+const GRID_CHI_DEG: [f64; 6] = [15.0, 30.0, 45.0, 60.0, 75.0, 90.0];
+
+// ---- a fixed pseudo-random stream (no dependency) ----
+struct Rng(u64);
+impl Rng {
+    fn next(&mut self) -> f64 {
+        self.0 = self.0.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        ((self.0 >> 11) as f64) / ((1u64 << 53) as f64)
+    }
+    fn unit(&mut self) -> [f64; 3] {
+        loop {
+            let v = [2.0 * self.next() - 1.0, 2.0 * self.next() - 1.0, 2.0 * self.next() - 1.0];
+            let r = dot3(v, v).sqrt();
+            if r > 0.1 && r < 1.0 {
+                return v.map(|x| x / r);
+            }
+        }
+    }
+}
+
+fn axis(chi: f64, phi: f64) -> [f64; 3] {
+    [chi.sin() * phi.cos(), chi.sin() * phi.sin(), chi.cos()]
+}
+
+fn gate(name: &str, ok: bool) -> bool {
+    println!("GATE {}: {}", name, if ok { "PASS" } else { "RED" });
+    ok
+}
+
+// =====================================================================================================================
+// G0
+// =====================================================================================================================
+fn g0() -> bool {
+    let mut rng = Rng(0x0e_0e_ad_01);
+    println!("=== G0 (i): bloch(n, e) against read_matrix(n, e), 10^4 random (n, e), e in (0, 1)");
+    let (mut w, mut wd) = (0.0f64, 0.0f64);
+    for _ in 0..10_000 {
+        let (n, e) = (rng.unit(), rng.next());
+        let (b, r) = (one_read::bloch(n, e), read_matrix(n, e));
+        let dm = one_read::bloch_minus_identity(n, 1.0 - e);
+        for i in 0..3 {
+            for j in 0..3 {
+                w = w.max((b[i][j] - r[i][j]).abs());
+                wd = wd.max((dm[i][j] + if i == j { 1.0 } else { 0.0 } - r[i][j]).abs());
+            }
+        }
+    }
+    println!("  worst |bloch - read_matrix| {:.3e}; worst |(bloch_minus_identity + I) - read_matrix| {:.3e} (bar 1e-15)", w, wd);
+    let ok_i = w <= 1e-15 && wd <= 1e-15;
+
+    println!("=== G0 (ii): this crate's inline copies against the shared path, 10^3 random states each");
+    // read_vec (Held::beat, p_places, held_charge's p_one_mode, p_seq_one, p_comb_one)
+    let mut wv = 0.0f64;
+    for _ in 0..1000 {
+        let (n, e) = (rng.unit(), rng.next());
+        let f0 = [2.0 * rng.next() - 1.0, 2.0 * rng.next() - 1.0, 2.0 * rng.next() - 1.0];
+        let mut f = f0;
+        one_read::inline_read_vec(&mut f, &n, e);
+        let g = one_read::read_bloch(&one_read::bloch(n, e), f0);
+        for q in 0..3 {
+            wv = wv.max((f[q] - g[q]).abs());
+        }
+    }
+    println!("  read_vec: worst {:.3e} (bar 1e-15)", wv);
+    // persists and predict_persists, one beat: overlap (1 + r . r_free)/2, r = M (read n), r_free = M n
+    let (mut wp, mut wpp) = (0.0f64, 0.0f64);
+    for _ in 0..1000 {
+        let n = rng.unit();
+        let h = 0.5 * rng.next() + 1e-3;
+        let k = [2.0 * PI * rng.next(), 2.0 * PI * rng.next(), 2.0 * PI * rng.next()];
+        let place = (15.0 * rng.next()).floor();
+        // each copy is compared with the shared read inside its OWN rotation: persists builds the beat by the quaternion formula,
+        // predict_persists by Rodrigues (first run of this harness used the quaternion matrix for both: g0_first_harness_fault.txt)
+        let rd = one_read::read_bloch(&one_read::bloch(n, (-h).exp()), n);
+        let shared_with = |m: &M3| { let (r, rf) = (mv(m, rd), mv(m, n)); 0.5 * (1.0 + dot3(r, rf)) };
+        let q = beat_from(k, place);
+        wp = wp.max((persists(k, place, n, h, 1) - shared_with(&rot_matrix_quat(q))).abs());
+        wpp = wpp.max((predict_persists(k, place, n, h, 1) - shared_with(&rot_matrix_axis_angle(q))).abs());
+    }
+    println!("  persists: worst {:.3e}; predict_persists: worst {:.3e} (bar 1e-15)", wp, wpp);
+    // held_charge's three loops call read_vec itself: checked as text
+    let hc = include_str!("../src/held_charge.rs");
+    let calls = ["read_vec(&mut f[pi], &n, e);", "read_vec(&mut f, &n, (-h).exp());", "read_vec(&mut f[ci], &n, (-(wf * h)).exp());"];
+    let all_calls = calls.iter().all(|c| hc.contains(c));
+    println!("  held_charge's p_one_mode, p_seq_one, p_comb_one call read_vec (text): {}", all_calls);
+    let ok_ii = wv <= 1e-15 && wp <= 1e-15 && wpp <= 1e-15 && all_calls;
+
+    println!("=== G0 (iii): MOVING-READ-1's channel (a) on the plane against kraus(P_on s_n, 2 exp(-h) - 1); Channel::Global against kraus(I (x) s_n, exp(-h))");
+    let n_axis = moving_read::diag();
+    let (mut wa, mut wg) = (0.0f64, 0.0f64);
+    for trial in 0..200 {
+        let l = 2 + trial % 3;
+        let k = [2.0 * PI * rng.next(), 2.0 * PI * rng.next(), 2.0 * PI * rng.next()];
+        let blk = moving_read::Block::new(l, k, SUBS.to_vec(), trial % 5, n_axis);
+        let dim = blk.dim();
+        let sigma = (l as f64) * 3.0 * rng.next();
+        let h = 0.3 * rng.next() + 1e-3;
+        // a random density matrix: G G^dag / tr
+        let mut gm = CMat::zeros(dim);
+        for v in gm.a.iter_mut() {
+            *v = [rng.next() - 0.5, rng.next() - 0.5];
+        }
+        let mut rho = gm.mul(&gm.dag());
+        let tr = rho.trace()[0];
+        rho = rho.scale([1.0 / tr, 0.0]);
+        // the record's channel, on its own representation
+        let to_mr = |m: &CMat| -> Vec<moving_read::C> { m.a.iter().map(|x| moving_read::C::new(x[0], x[1])).collect() };
+        let from_mr = |v: &[moving_read::C]| -> CMat { CMat { n: dim, a: v.iter().map(|c| [c.re, c.im]).collect() } };
+        let mut ra = to_mr(&rho);
+        blk.read(&mut ra, moving_read::Channel::A, sigma, h);
+        let mut rg = to_mr(&rho);
+        blk.read(&mut rg, moving_read::Channel::Global, sigma, h);
+        // the shared path: A = |phi><phi| (x) s_n, and I (x) s_n
+        let phi = blk.phi(sigma);
+        let sn = one_read::pauli_dot(n_axis);
+        let (mut a_on, mut a_all) = (CMat::zeros(dim), CMat::zeros(dim));
+        for i in 0..phi.len() {
+            for j in 0..phi.len() {
+                let pij = phi[i] * phi[j].conj();
+                for s in 0..2 {
+                    for t in 0..2 {
+                        let v = sn.at(s, t);
+                        a_on.set(2 * i + s, 2 * j + t, [pij.re * v[0] - pij.im * v[1], pij.re * v[1] + pij.im * v[0]]);
+                        if i == j {
+                            a_all.set(2 * i + s, 2 * j + t, v);
+                        }
+                    }
+                }
+            }
+        }
+        let e = (-h).exp();
+        let sa = one_read::apply(&one_read::kraus(&a_on, 2.0 * e - 1.0).unwrap(), &rho);
+        let sg = one_read::apply(&one_read::kraus(&a_all, e).unwrap(), &rho);
+        wa = wa.max(from_mr(&ra).max_diff(&sa));
+        wg = wg.max(from_mr(&rg).max_diff(&sg));
+    }
+    println!("  Channel::A against kraus(P_on s_n, 2 e^-h - 1): worst {:.3e} (bar 1e-15); Channel::Global against kraus(I (x) s_n, e^-h): worst {:.3e} (reported)", wa, wg);
+    let ok_iii = wa <= 1e-15;
+    gate("G0 (i)", ok_i) & gate("G0 (ii) [this crate's copies]", ok_ii) & gate("G0 (iii)", ok_iii)
+}
+
+// =====================================================================================================================
+// G6 (a), (b)
+// =====================================================================================================================
+fn g6() -> bool {
+    println!("=== G6 (a): the corner orbit shares from cum, exact in Q(sqrt2)");
+    let corner = |c: usize| -> [usize; 3] { [0, 1, 2].map(|a| if c >> a & 1 == 1 { 16 } else { 0 }) };
+    let mut ok_a = true;
+    let mut fo = vec![[Qs2::ZERO; 4]; 8];
+    for c in 1..8 {
+        let k0 = corner(c);
+        let (k1, k2) = (sigma_cyc(k0), sigma_cyc(sigma_cyc(k0)));
+        let phi = cum_exact(k0, 15).unwrap();
+        let three = Qs2::int(3).mul(phi);
+        for (i, p) in [0usize, 5, 10, 15].iter().enumerate() {
+            let s = cum_exact(k0, *p).unwrap().add(cum_exact(k1, *p).unwrap()).add(cum_exact(k2, *p).unwrap());
+            fo[c][i] = s.div(three);
+        }
+        let want = [Qs2::ZERO, Qs2::new(1, 0, 3), Qs2::new(2, 0, 3), Qs2::int(1)];
+        let hit = (0..4).all(|i| fo[c][i] == want[i]);
+        ok_a &= hit;
+        println!("  corner {} (bits {:03b}): Phi = {}; F_O(0, 5, 10, 15) = {}, {}, {}, {}: {}", c, c, phi.show(), fo[c][0].show(), fo[c][1].show(), fo[c][2].show(), fo[c][3].show(), if hit { "exact" } else { "OFF" });
+    }
+    println!("  origin: Phi = {} (the edge; G7)", cum_exact([0, 0, 0], 15).unwrap().show());
+
+    println!("=== G6 (b): Forced's table, the census search over 65,536, the squared charge, R_A from (a)'s shares");
+    // Forced.lean, verbatim definitions
+    let sg = |b: bool| -> i64 { if b { 1 } else { -1 } };
+    type State = (bool, bool, bool, bool);
+    let odd = |s: State| s.0 ^ (s.1 ^ s.2);
+    let forced_bit = |s: State| !(s.3 ^ odd(s));
+    let step_sum = |s: State| sg(s.0) + sg(s.1) + sg(s.2);
+    let charge6 = |s: State, w2: bool| -> i64 { let _ = w2; 3 * sg(s.3) + step_sum(s) };
+    let isospin4 = |s: State, w2: bool| sg(s.3) - sg(w2);
+    let hyper12 = |s: State, w2: bool| 3 * sg(s.3) + 3 * sg(w2) + 2 * step_sum(s);
+    let allowed = |s: State, w2: bool| sg(s.0) * sg(s.1) * sg(s.2) * sg(s.3) * sg(w2) == 1;
+    let bin = |s: State, w2: bool| -> u32 { (25 * ((isospin4(s, w2) + 2) / 2) + (hyper12(s, w2) + 12)) as u32 };
+    let state_at = |i: usize| -> State { (i & 1 == 1, i >> 1 & 1 == 1, i >> 2 & 1 == 1, i >> 3 & 1 == 1) };
+    let table: [(u32, u32, bool); 16] = [(6, 25, true), (10, 29, false), (10, 29, false), (14, 33, true), (10, 29, false), (14, 33, true), (14, 33, true), (18, 37, false), (37, 56, false), (41, 60, true), (41, 60, true), (45, 64, false), (41, 60, true), (45, 64, false), (45, 64, false), (49, 68, true)];
+    let table_eq = (0..16).all(|i| { let s = state_at(i); (bin(s, true), bin(s, false), forced_bit(s)) == table[i] });
+    let forced_iff = (0..16).all(|i| { let s = state_at(i); [true, false].iter().all(|&w2| allowed(s, w2) == (w2 == forced_bit(s))) });
+    let census = |bits: u32| -> Vec<u32> { let mut v: Vec<u32> = (0..16).map(|i| if bits >> i & 1 == 1 { table[i].0 } else { table[i].1 }).collect(); v.sort(); v };
+    let forced_bits: u32 = (0..16).fold(0, |acc, i| acc | ((table[i].2 as u32) << i));
+    let target = census(forced_bits);
+    let hits: Vec<u32> = (0..65536u32).filter(|&b| census(b) == target).collect();
+    println!("  table equals the states' own numbers: {}; forced_iff: {}; assignments with one generation's census: {} of 65,536, the forced one: {}", table_eq, forced_iff, hits.len(), hits == vec![forced_bits]);
+    // squared charge over the 32 parity-allowed words, the proton, the neutron (units 1/36)
+    let mut sq16 = 0i64;
+    for i in 0..16 {
+        for w2 in [true, false] {
+            if allowed(state_at(i), w2) {
+                sq16 += charge6(state_at(i), w2).pow(2);
+            }
+        }
+    }
+    let up = |c: usize| -> State { (c != 0, c != 1, c != 2, true) };
+    let down = |c: usize| -> State { (c != 0, c != 1, c != 2, false) };
+    let q6 = |s: State| charge6(s, forced_bit(s));
+    let (sqp, sqn) = (q6(up(0)).pow(2) + q6(up(1)).pow(2) + q6(down(2)).pow(2), q6(up(0)).pow(2) + q6(down(1)).pow(2) + q6(down(2)).pow(2));
+    println!("  squared charge (1/36): sixteen {} (192), proton {} (36), neutron {} (24)", sq16, sqp, sqn);
+    // R_A: each forced word's charge from its corner's orbit share at place 5 |n|: Q = b + F_O - 1
+    let share_of = |s: State| -> Qs2 {
+        let c = (s.0 as usize) | (s.1 as usize) << 1 | (s.2 as usize) << 2;
+        let m = (s.0 as usize) + (s.1 as usize) + (s.2 as usize);
+        if c == 0 { Qs2::ZERO } else { fo[c][m] }
+    };
+    let qa = |s: State| -> Qs2 { Qs2::int(s.3 as i128).add(share_of(s)).sub(Qs2::int(1)) };
+    let mut g16 = Qs2::ZERO;
+    for i in 0..16 {
+        let q = qa(state_at(i));
+        g16 = g16.add(q.mul(q));
+    }
+    let gp = [up(0), up(1), down(2)].iter().fold(Qs2::ZERO, |a, s| a.add(qa(*s).mul(qa(*s))));
+    let gn = [up(0), down(1), down(2)].iter().fold(Qs2::ZERO, |a, s| a.add(qa(*s).mul(qa(*s))));
+    let ra = g16.div(gp);
+    println!("  from the shares: G_16 = {}, G_p = {}, G_n = {}, R_A = {} (16/3), N_A = {} (2/3)", g16.show(), gp.show(), gn.show(), ra.show(), gn.div(gp).show());
+    let ok_b = table_eq && forced_iff && hits == vec![forced_bits] && sq16 == 192 && sqp == 36 && sqn == 24 && ra == Qs2::new(16, 0, 3) && gn.div(gp) == Qs2::new(2, 0, 3);
+    gate("G6 (a)", ok_a) & gate("G6 (b)", ok_b)
+}
+
+// =====================================================================================================================
+// G8
+// =====================================================================================================================
+/// RENT-CUT-1's held run at axis `n` (HALF16, place 0, delta = h = 0.02, a = 0.01, 4000 held beats): `(rho_ss, rent/rho_ss)`.
+fn held_at(n: [f64; 3]) -> (f64, f64) {
+    let lat = Lattice::HalfOffset16;
+    let bits = vec![1u32; lat.n_modes()];
+    let mut w = Held::with_groups(lat, DELTA, HREAD, Reads::One(Place(0.0)), bits, 1, None);
+    w.n = n;
+    w.f = vec![n; lat.n_modes()];
+    w.recompute();
+    let mut rent = 0.0;
+    for _ in 0..4000 {
+        rent = w.beat(Pump::Linear(0.01));
+    }
+    (w.rho(), rent / w.rho())
+}
+
+fn g8() -> bool {
+    println!("=== G8: floor 1's read-outs at (chi, phi = 1 rad) against (chi, 0); relative differences only (the values are section 8's, read on the tier)");
+    let mut worst = 0.0f64;
+    for d in GRID_CHI_DEG {
+        let chi = d * PI / 180.0;
+        let (r0, u0) = held_at(axis(chi, 0.0));
+        let (r1, u1) = held_at(axis(chi, 1.0));
+        let (dr, du) = (((r1 - r0) / r0).abs(), ((u1 - u0) / u0).abs());
+        worst = worst.max(dr).max(du);
+        println!("  chi = {:>4.1} deg: |d rho_ss|/rho_ss {:.3e}, |d (rent/rho)|/(rent/rho) {:.3e}", d, dr, du);
+    }
+    println!("  worst {:.3e} (bar 1e-13)", worst);
+    gate("G8", worst <= 1e-13)
+}
+
+// =====================================================================================================================
+// G9
+// =====================================================================================================================
+// NODES-READ-1's closed form, copied verbatim (pinned below against the example's text).
+fn gamma(phi: f64, h: f64, s: f64) -> f64 {
+    let eps = (-h).exp();
+    let beta = -(-h).exp_m1();
+    let sig = 2.0 * (phi / 2.0).sin().powi(2); // 1 - cos(phi)
+    let p0 = beta * (1.0 + eps) * s * sig;
+    let a2 = 2.0 * beta + sig * (2.0 * eps + beta * s);
+    let d1 = beta * beta + sig * (2.0 * eps + (2.0 + eps) * beta * s);
+    let e1 = 1.0 + 2.0 * eps - sig * (2.0 * eps + beta * s);
+    let g = |u: f64| ((u - a2) * u + d1) * u - p0;
+    // the largest real root lambda = 1 - u, the smallest u: scan up from below it, then bisect
+    let u1 = if p0 == 0.0 {
+        0.0
+    } else {
+        let mut lo = 0.0f64;
+        let mut hi = 1e-3 * p0 / d1;
+        let mut guard = 0;
+        while g(hi) < 0.0 && guard < 20000 {
+            lo = hi;
+            hi *= 1.01;
+            guard += 1;
+        }
+        for _ in 0..200 {
+            let mid = 0.5 * (lo + hi);
+            if g(mid) < 0.0 { lo = mid } else { hi = mid }
+        }
+        0.5 * (lo + hi)
+    };
+    let lam = 1.0 - u1;
+    let g_real = -2.0 * (-u1).ln_1p();
+    // the other two roots: lambda^2 + b lambda + c0, with product eps^2 / lam
+    let b = lam - e1;
+    let c0 = eps * eps / lam;
+    let disc = b * b - 4.0 * c0;
+    let g_pair = if disc < 0.0 {
+        2.0 * h + (-u1).ln_1p() // modulus squared is c0
+    } else {
+        let r = 0.5 * (b.abs() + disc.sqrt());
+        -2.0 * r.ln()
+    };
+    g_real.min(g_pair)
+}
+
+type Dd = (f64, f64);
+fn dd_two_sum(a: f64, b: f64) -> Dd {
+    let s = a + b;
+    let bb = s - a;
+    (s, (a - (s - bb)) + (b - bb))
+}
+fn dd_add(a: Dd, b: Dd) -> Dd {
+    let (s, e) = dd_two_sum(a.0, b.0);
+    let e = e + a.1 + b.1;
+    let hi = s + e;
+    (hi, e - (hi - s))
+}
+fn dd_neg(a: Dd) -> Dd {
+    (-a.0, -a.1)
+}
+fn dd_mul(a: Dd, b: Dd) -> Dd {
+    let p = a.0 * b.0;
+    let e = a.0.mul_add(b.0, -p) + a.0 * b.1 + a.1 * b.0;
+    let hi = p + e;
+    (hi, e - (hi - p))
+}
+fn dd_sqrt(a: Dd) -> Dd {
+    if a.0 <= 0.0 {
+        return (0.0, 0.0);
+    }
+    let x = a.0.sqrt();
+    let r = dd_add(a, dd_neg(dd_mul((x, 0.0), (x, 0.0))));
+    dd_add((x, 0.0), (r.0 / (2.0 * x), 0.0))
+}
+
+/// The walk's beat at a node, written as `M = I + D` with `D` carried directly (cancellation-free): the read at place 0 through the
+/// shared path (`D_R = bloch_minus_identity(n, 1 - e)`), then the fifteen flavour turns about z by `delta g_s(k)`, each `I + D_s` with
+/// `D_s = [[-2 sin^2(t/2), -sin t, 0], [sin t, -2 sin^2(t/2), 0], [0, 0, 0]]`; `(I + A)(I + B) = I + (A + B + A B)`.
+fn walk_delta(k: [f64; 3], n: [f64; 3], delta: f64, h: f64) -> M3 {
+    // the read's D through the shared path's cancellation-free form (first run used bloch(n, e) - I and lost digits near the
+    // origin: g9_first_harness_fault.txt)
+    let mut d = one_read::bloch_minus_identity(n, -(-h).exp_m1());
+    let g = gvec(k);
+    for s in 0..15 {
+        let t = delta * g[s];
+        let (c1, sn) = (-2.0 * (t / 2.0).sin().powi(2), t.sin());
+        let ds = [[c1, -sn, 0.0], [sn, c1, 0.0], [0.0, 0.0, 0.0]];
+        let prod = mm(&ds, &d);
+        for i in 0..3 {
+            for j in 0..3 {
+                d[i][j] = ds[i][j] + d[i][j] + prod[i][j];
+            }
+        }
+    }
+    d
+}
+
+/// The slowest `|f|^2` rate per beat of `I + D`, from the eigenvalues `mu` of `D` (characteristic polynomial and roots in double-double):
+/// a real `mu` decays `|f|^2` at `-2 ln(1 + mu)`; a pair at `-ln((1 + re)^2 + im^2) = -ln(1 + s + pr)` with `s = mu + mu*`, `pr = |mu|^2`.
+fn slowest_rate(d: &M3) -> f64 {
+    let e = |i: usize, j: usize| -> Dd { (d[i][j], 0.0) };
+    let minor = |a: Dd, dd: Dd, b: Dd, c: Dd| dd_add(dd_mul(a, dd), dd_neg(dd_mul(b, c)));
+    let c2 = dd_add(dd_add(e(0, 0), e(1, 1)), e(2, 2));
+    let c1 = dd_add(dd_add(minor(e(0, 0), e(1, 1), e(0, 1), e(1, 0)), minor(e(0, 0), e(2, 2), e(0, 2), e(2, 0))), minor(e(1, 1), e(2, 2), e(1, 2), e(2, 1)));
+    let c0 = dd_add(
+        dd_add(dd_mul(e(0, 0), minor(e(1, 1), e(2, 2), e(1, 2), e(2, 1))), dd_neg(dd_mul(e(0, 1), minor(e(1, 0), e(2, 2), e(1, 2), e(2, 0))))),
+        dd_mul(e(0, 2), minor(e(1, 0), e(2, 1), e(1, 1), e(2, 0))),
+    );
+    let p = |x: Dd| dd_add(dd_mul(dd_add(dd_mul(dd_add(x, dd_neg(c2)), x), c1), x), dd_neg(c0));
+    // the real root nearest 0 from below: every eigenvalue of D has real part in [-2, 0]; p(0) = -c0 >= 0 side is checked by sign
+    let (mut lo, mut hi): (Dd, Dd) = ((-2.5, 0.0), (1e-300, 0.0));
+    let plo = p(lo);
+    let sgn = |v: Dd| v.0 > 0.0 || (v.0 == 0.0 && v.1 > 0.0);
+    let slo = sgn(plo);
+    for _ in 0..200 {
+        let s = dd_add(lo, hi);
+        let mid = (0.5 * s.0, 0.5 * s.1);
+        if sgn(p(mid)) == slo { lo = mid } else { hi = mid }
+    }
+    let s2 = dd_add(lo, hi);
+    let r: Dd = (0.5 * s2.0, 0.5 * s2.1);
+    let ssum = dd_add(c2, dd_neg(r));
+    let pr = dd_add(c1, dd_neg(dd_mul(r, ssum)));
+    let disc = dd_add(dd_mul(ssum, ssum), dd_neg(dd_mul((4.0, 0.0), pr)));
+    let rate_real = |mu: Dd| -2.0 * (mu.0 + mu.1).ln_1p();
+    let mut rates = vec![rate_real(r)];
+    if disc.0 < 0.0 {
+        let x = dd_add(ssum, pr);
+        rates.push(-(x.0 + x.1).ln_1p());
+    } else {
+        let sq = dd_sqrt(disc);
+        let (a, b) = (dd_add(ssum, sq), dd_add(ssum, dd_neg(sq)));
+        rates.push(rate_real((0.5 * a.0, 0.5 * a.1)));
+        rates.push(rate_real((0.5 * b.0, 0.5 * b.1)));
+    }
+    rates.into_iter().fold(f64::INFINITY, f64::min)
+}
+
+/// Beat P's nodes, refined by Newton from NODES-READ-1's printed `k/pi` (`NODES_READ1_RUN.txt`), on `beat(true, k)`'s vector part.
+fn nodes() -> Vec<[f64; 3]> {
+    let printed: [[f64; 3]; 36] = [
+        [0.0, 0.0, 0.0], [0.0, 0.0, 1.666667], [0.0, 1.666667, 0.0], [1.666667, 0.0, 0.0], [0.333333, 0.0, 0.0], [0.0, 0.0, 0.333333],
+        [0.0, 0.333333, 0.0], [0.212071, 1.787929, 0.212071], [0.212071, 0.212071, 1.787929], [1.787929, 0.212071, 0.212071],
+        [1.787929, 1.787929, 1.787929], [0.0, 1.333333, 0.0], [0.0, 0.0, 1.333333], [0.0, 0.666667, 0.0], [0.0, 0.0, 0.666667],
+        [0.666667, 0.0, 0.0], [1.333333, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 1.0], [1.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0], [1.5, 0.5, 1.5], [0.5, 0.5, 0.5], [0.5, 1.5, 0.5], [0.5, 1.5, 1.5], [0.5, 0.5, 1.5], [1.5, 0.5, 0.5],
+        [1.5, 1.5, 0.5], [1.5, 1.5, 1.5], [0.787929, 1.212071, 0.787929], [0.787929, 0.787929, 1.212071], [1.212071, 0.787929, 0.787929],
+        [1.212071, 1.212071, 1.212071], [1.0, 1.0, 1.0],
+    ];
+    let v_of = |k: [f64; 3]| { let u = beat(true, k); [u[1], u[2], u[3]] };
+    printed
+        .iter()
+        .map(|p| {
+            let mut k = p.map(|x| x * PI);
+            for _ in 0..60 {
+                let v = v_of(k);
+                if dot3(v, v).sqrt() < 1e-15 {
+                    break;
+                }
+                let hh = 1e-7;
+                let mut j = [[0.0; 3]; 3];
+                for a in 0..3 {
+                    let (mut kp, mut km) = (k, k);
+                    kp[a] += hh;
+                    km[a] -= hh;
+                    let (vp, vm) = (v_of(kp), v_of(km));
+                    for i in 0..3 {
+                        j[i][a] = (vp[i] - vm[i]) / (2.0 * hh);
+                    }
+                }
+                if det3(&j).abs() < 1e-14 {
+                    break;
+                }
+                let dk = mv(&inv3(&j), v);
+                for a in 0..3 {
+                    k[a] -= dk[a];
+                }
+            }
+            k
+        })
+        .collect()
+}
+
+fn g9() -> bool {
+    let src = include_str!("nodes_read1.rs");
+    let pin = include_str!("one_read1.rs");
+    let body = |s: &str| -> String {
+        let a = s.find("fn gamma(phi: f64, h: f64, s: f64) -> f64 {").unwrap();
+        let b = a + s[a..].find("\n}\n").unwrap();
+        s[a..b].to_string()
+    };
+    let pinned = body(src) == body(pin);
+    println!("=== G9: the walk's slowest |f|^2 rate (I + D through the shared read, eigenvalues in double-double) against NODES-READ-1's exact cubic");
+    println!("  gamma() is NODES-READ-1's, text identical: {}", pinned);
+    let ks = nodes();
+    let gs: Vec<f64> = ks.iter().map(|k| gvec(*k).iter().sum::<f64>()).collect();
+    let resid = ks.iter().map(|k| { let u = beat(true, *k); (u[1] * u[1] + u[2] * u[2] + u[3] * u[3]).sqrt() }).fold(0.0f64, f64::max);
+    let turning: Vec<usize> = (0..36).filter(|&i| gs[i] > 1e-9).collect();
+    let mut gsorted: Vec<f64> = turning.iter().map(|&i| gs[i]).collect();
+    gsorted.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    gsorted.dedup_by(|a, b| (*a - *b).abs() < 1e-9);
+    println!("  36 nodes, largest |v| {:.2e}; turning nodes {}; their G: {:?}", resid, turning.len(), gsorted.iter().map(|g| format!("{:.9}", g)).collect::<Vec<_>>());
+    let mut worst = 0.0f64;
+    for d in GRID_CHI_DEG {
+        let chi = d * PI / 180.0;
+        let n = axis(chi, 0.0);
+        for hn in [1.0, 2.0, 4.0] {
+            let h = hn / 512.0;
+            let delta = 1.5 * h;
+            let mut wl = 0.0f64;
+            for &i in &turning {
+                let walk = slowest_rate(&walk_delta(ks[i], n, delta, h));
+                let exact = gamma(delta * gs[i], h, chi.sin().powi(2));
+                wl = wl.max(((walk - exact) / exact).abs());
+            }
+            worst = worst.max(wl);
+            println!("  chi = {:>4.1} deg, h = {}/512: worst relative difference over 35 nodes {:.3e}", d, hn, wl);
+        }
+    }
+    println!("=== G9, N4: Gamma(0.1 e)/Gamma(0.05 e) from the walk against the exact cubic, three directions");
+    let dirs = [[1.0, 0.0, 0.0], [1.0 / 2f64.sqrt(), 1.0 / 2f64.sqrt(), 0.0], [1.0 / 3f64.sqrt(); 3]];
+    let mut wn4 = 0.0f64;
+    for d in GRID_CHI_DEG {
+        let chi = d * PI / 180.0;
+        let n = axis(chi, 0.0);
+        for hn in [1.0, 2.0, 4.0] {
+            let h = hn / 512.0;
+            let delta = 1.5 * h;
+            let mut line = String::new();
+            for e in dirs {
+                let at = |q: f64| -> (f64, f64) {
+                    let k = e.map(|x| x * q);
+                    (slowest_rate(&walk_delta(k, n, delta, h)), gamma(delta * gvec(k).iter().sum::<f64>(), h, chi.sin().powi(2)))
+                };
+                let ((w1, x1), (w2, x2)) = (at(0.1), at(0.05));
+                let rel = ((w1 / w2) / (x1 / x2) - 1.0).abs();
+                wn4 = wn4.max(rel);
+                line += &format!(" {:.3e}", rel);
+            }
+            println!("  chi = {:>4.1} deg, h = {}/512: relative difference of the ratio, three directions:{}", d, hn, line);
+        }
+    }
+    println!("  worst over the nodes {:.3e}; over N4 {:.3e} (bar 1e-12)", worst, wn4);
+    gate("G9", pinned && turning.len() == 35 && worst <= 1e-12 && wn4 <= 1e-12)
+}
+
+// =====================================================================================================================
+// plants
+// =====================================================================================================================
+fn plants() {
+    println!("=== P2 the kept axis damped, diag(e, e, 0.97), at a mode that does not turn (f = n): loss per read");
+    let n = chi_axis();
+    let e = (-HREAD).exp();
+    let clean = one_read::read_bloch(&one_read::bloch(n, e), n);
+    let clean_loss = -(dot3(clean, n)).ln();
+    println!("  shared read: f . n after one read {:.17}, rate {:.3e} per read (G7's bar 1e-15); plant: rate {:.6} per read (lands at 0.0305)", dot3(clean, n), clean_loss.abs(), -(0.97f64).ln());
+
+    println!("=== P3 the pump substituted for the read: the image of f = 0");
+    let z = one_read::read_bloch(&one_read::bloch(n, e), [0.0; 3]);
+    let pz = n.map(|x| 0.01 * x);
+    println!("  shared read sends 0 to |.| = {:.1e}; the plant (a = 0.01) sends it to |a n| = {:.6} (lands at 0.01): G0 (i) red by {:.6}", dot3(z, z).sqrt(), dot3(pz, pz).sqrt(), dot3(pz, pz).sqrt());
+
+    println!("=== P5 floor 1's axis at chi = 61 deg in the gate path (HALF16, place 0, RENT-CUT-1's run)");
+    let (r61, _) = held_at(axis(61.0 * PI / 180.0, 0.0));
+    println!("  rho_ss at 61 deg {:.12}; off 0.113704892949 by {:.3e} (G1's bar 1e-12)", r61, (r61 - 0.113704892949).abs());
+
+    println!("=== P6 the read one sub-step late: the lattice share at place 6, three-point on T = 256, 512, 1024");
+    let (_d15, f6) = shares(Place(6.0), NO_DRIVE, &[256, 512, 1024], TH);
+    println!("  F(6) = {:.6} (WORD-COST-2's plant (i): 0.3994) against G1's F(5) = 0.333334 within 2e-6: off by {:.4}", f6, (f6 - 0.333334).abs());
+
+    println!("=== P9 WidthByPlace on the 108 held modes at the banked view (chi = 60 deg, s = 1), HELD-CHARGE-1's staked ladder");
+    let list = held_list(32, Plant::None, TH);
+    let ks: Vec<[f64; 3]> = list.iter().map(|m| m.k).collect();
+    let pl: Vec<f64> = (1..=14).map(|p| p as f64).collect();
+    let sh = share_modes(&ks, &pl, &Ladder::staked(), NO_DRIVE, chi_axis(), TH, Plant::WidthByPlace);
+    let not_sh: Vec<usize> = (0..ks.len()).filter(|&m| !sh.shareable(m)).collect();
+    let mean_abs = sh.d15.iter().map(|x| x.abs()).sum::<f64>() / ks.len() as f64;
+    let big = not_sh.iter().filter(|&&m| sh.d15[m].abs() >= 0.01 * mean_abs).count();
+    println!("  held modes {}; not shareable {}; of those with |D_k(15)| >= 1% of the mean |D|: {} (R2 (ii) fires when this is nonzero)", ks.len(), not_sh.len(), big);
+    let tabs = dtable_modes(&ks[..4], &[], &[512, 1024, 2048, 4096], NO_DRIVE, chi_axis(), TH, Plant::WidthByPlace);
+    for m in 0..4 {
+        println!("  mode {}: D_k(15) at T = 512, 1024, 2048, 4096: {:.4e} {:.4e} {:.4e} {:.4e}", m, tabs[0][m][0], tabs[1][m][0], tabs[2][m][0], tabs[3][m][0]);
+    }
+    let clean = dtable_modes(&ks[..4], &[], &[512, 1024, 2048, 4096], NO_DRIVE, chi_axis(), TH, Plant::None);
+    for m in 0..4 {
+        println!("  mode {} clean: D_k(15) at T = 512, 1024, 2048, 4096: {:.4e} {:.4e} {:.4e} {:.4e}", m, clean[0][m][0], clean[1][m][0], clean[2][m][0], clean[3][m][0]);
+    }
+    println!("=== P4 is lane R's (Gamma_1 at L = 12); not run here");
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    let what = args.get(1).map(|s| s.as_str()).unwrap_or("all");
+    let mut ok = true;
+    if what == "g0" || what == "all" {
+        ok &= g0();
+    }
+    if what == "g6" || what == "all" {
+        ok &= g6();
+    }
+    if what == "g9" || what == "all" {
+        ok &= g9();
+    }
+    if what == "g8" || what == "all" {
+        ok &= g8();
+    }
+    if what == "plants" || what == "all" {
+        plants();
+    }
+    if what != "plants" {
+        println!("REFEREE GATES ({}): {}", what, if ok { "PASS" } else { "RED" });
+    }
+}

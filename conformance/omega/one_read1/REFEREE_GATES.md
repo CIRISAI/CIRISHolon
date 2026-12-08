@@ -1,0 +1,37 @@
+# ONE-READ-1, the referee's gates (stake `../ONE_READ1_STAKE.md`, frozen 2026-12-07)
+
+Run 2026-12-07 on the CPU, through `grace-sched`. Code: `engine/crates/holon-closure/src/one_read.rs` (the shared path: `kraus`,
+`bloch`, `bloch_minus_identity`, `dilation`, `reduce`), `examples/one_read1.rs`, `holon-baryo/examples/one_read1_baryo.rs`.
+`src/moving_read.rs` is MOVING-READ-1's instrument brought unchanged from `omega/moving-read1-run` (06285766) so that G0 (iii)
+reads channel (a) as it stands.
+
+| gate | read | file |
+|---|---|---|
+| G0 (i) | PASS: `bloch` against `read_matrix` `5.7e-16`; `bloch_minus_identity + I` against `read_matrix` `3.5e-16` (bar `1e-15`) | `g0.txt` |
+| G0 (ii), flavour copies | PASS: `read_vec` `4.4e-16`, `persists` `2.2e-16`, `predict_persists` `4.4e-16`; held_charge's three loops call `read_vec` (text) | `g0.txt` |
+| G0 (ii), two-sector copies | PASS: `sector_walk`'s readop `3.3e-16`; frame_sixteen's and frame_words' reads `2.2e-16` (text-pinned); walk.rs's rop `2.2e-16` (an extra copy, reported) | `baryo_g0.txt` |
+| G0 (iii) | PASS: channel (a) against `kraus(P_on s_n, 2 e^-h - 1)` `8.3e-17`; `Channel::Global` against `kraus(I (x) s_n, e^-h)` `5.6e-17` | `g0.txt` |
+| G6 (a) | PASS, EXACT: the seven turning corners' orbit shares `0, 1/3, 2/3, 1` in `Q(sqrt 2)` | `g6.txt` |
+| G6 (b) | PASS, EXACT: Forced's table; 1 of 65,536 assignments gives one generation's census, the forced one; squared charge `192, 36, 24`; `R_A = 16/3`, `N_A = 2/3` from the shares | `g6.txt` |
+| G8 | PASS: worst `1.1e-14` relative over the six grid angles (bar `1e-13`); the values themselves are not printed | `g8.txt` |
+| G9, the 35 nodes | `4.9e-15` relative worst over 6 angles x 3 widths (bar `1e-12`) | `g9.txt` |
+| G9, N4 | **RED**: `5.8e-12` relative worst (bar `1e-12`); at `chi = 45°` to `90°` within `1.3e-12`, at `15°` and `30°` up to `5.8e-12` | `g9.txt` |
+
+Plants' landing values (`plants.txt`, `baryo_plants.txt`): P1 the identity `0.097` to `0.406` over the 18 cases (clean `0`);
+P2 `0.030459` per read (clean `1.1e-16`); P3 `0.01`; P5 `rho_ss` `0.106609703822` at `61°`, off by `7.1e-3`; P6 `F(6) = 0.399437`;
+P7 `A_phys(10|01)` `+2.084197e-3` at `2 kappa`, off by `0.81` relative; P8 `-3.3882e-5` (clean `-4.4e-16`); P9 108 of 108 held modes
+not shareable, all with `|D_k(15)|` above `1 %` of the mean, `D_k(15)` doubling with `T` (`-16.2, -32.2, -64.2, -128.3` against clean
+`-0.331, -0.332, -0.333, -0.333`); P10 `98.857 %` (clean `0.107 %`). P4 is lane R's.
+
+Harness faults found and fixed before the gates were read, first outputs kept:
+- `g0_first_harness_fault.txt`: `predict_persists` was compared inside the quaternion rotation matrix, though it builds its own by
+  Rodrigues (`2.7e-15`); compared inside its own rotation it reads `4.4e-16`.
+- `g9_first_harness_fault.txt`: the walk's read was taken as `bloch(n, e) - I`, which loses digits far below the width (nodes
+  `3.7e-13`, N4 `1.5e-9`); `bloch_minus_identity(n, 1 - e)`, the same Kraus form written for `R - I`, gives the numbers above.
+
+Two facts for the tiers, found here:
+- N4's residual is the axis's own rounding: `n = (sin chi, 0, cos chi)` has `n . n = 1` only to `1e-16`, so the walk's read leaks
+  `beta (1 - n . n)` along `n`, about `4e-19` a beat against a slowest rate of about `6e-8` at `chi = 15°`, `|q| = 0.05`: a relative
+  `7e-12`. The `1e-12` bar sits below what the axis's representation carries at `15°` and `30°`.
+- Through the shared path at `p = 1` the net per decay reads `-4.4e-16`, not `0` (P8's clean line): `bloch(-z, e)` built from the
+  Kraus form is diagonal only to rounding, so read and travel commute only to rounding. G7's `p` edge is staked EXACT.

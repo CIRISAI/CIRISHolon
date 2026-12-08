@@ -37,7 +37,7 @@ The results are these.
 \end{enumerate}
 Figure~\ref{f:diag} shows the second and third results along the body diagonal.
 
-\paragraph{What kind of evidence.} Every numbered statement is proved in the text. In addition, the inequality of Theorem~\ref{t:bound} and its equality case are machine-checked in Lean~4, and the trace formula and the conjugations are checked in exact arithmetic at $32^3$ grid momenta (Section~\ref{s:verify}). A few floating-point readings are quoted and marked \emph{computed}. The scope is the kinematics of a specified family of unitary matrices; no claim is made about any physical system.
+\paragraph{What kind of evidence.} Every numbered statement is proved in the text. In addition, the inequality of Theorem~\ref{t:bound} and its equality case are machine-checked in Lean~4, and the trace formula and the conjugations are checked in exact arithmetic at $32^3$ grid momenta (Section~\ref{s:verify}). A few floating-point readings are quoted and marked \emph{computed}. The scope is the kinematics of a specified family of unitary matrices.
 
 
 
@@ -234,7 +234,7 @@ $\tr U_{-d}(k)=\tr U_d(-k_1,k_2,k_3)$ at $d=\tfrac18,\tfrac14$ & 0 at each
 \end{center}
 Two deliberate faults were planted at $d=\tfrac14$ to test the instrument: the formula with its sign turned, and the builder with $B_+$ and $B_-$ exchanged. Each fails at $27{,}900$ points, the number ($30\cdot31\cdot30$) at which $s_1s_3\sin(k_2/2)\ne0$, so both are detected; this shows the check can fail, and is not an independent verification.
 
-The \emph{computed} items of Sections~\ref{s:fail} and~\ref{s:aniso} (the grid maxima and the small-$k$ readings) are floating-point readings of the run and are not proved.
+The \emph{computed} items of Sections~\ref{s:fail} and~\ref{s:aniso} (the grid maxima and the small-$k$ readings) are floating-point readings of the run.
 
 \section*{Disclosure}
 AI-assisted research by a non-physicist, stated openly.

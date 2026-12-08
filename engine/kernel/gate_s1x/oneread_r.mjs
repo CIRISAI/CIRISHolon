@@ -26,10 +26,11 @@
 //
 // usage: node oneread_r.mjs --ref <oneread_r_ref binary> [--dry | --staked --lead-word <text>] [--kernel <wasm> | --referee]
 //        [--only G4,G4op,F4,C131] [--modes N] [--chunk M] [--logs <dir>] [--out <record dir>]
-import { readFileSync, writeFileSync, mkdirSync, unlinkSync } from 'node:fs';
+//        [--resume] [--tmp <dir>] [--verify-sessions <lo>-<hi>]
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, unlinkSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { gzipSync } from 'node:zlib';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -48,9 +49,13 @@ const REFEREE_ONLY = argv.includes('--referee');
 const WASM = REFEREE_ONLY ? null : opt('--kernel', join(here, '..', 'kernel.wasm'));
 const ONLY = opt('--only') ? new Set(opt('--only').split(',')) : null;
 const CHUNK = +opt('--chunk', '8');
+const RESUME = argv.includes('--resume');
+const VERIFY_ARG = opt('--verify-sessions');
+const VERIFY = VERIFY_ARG ? (() => { const m = /^(\d+)-(\d+)$/.exec(VERIFY_ARG); if (!m) { console.error('oneread_r: --verify-sessions expects <lo>-<hi>'); process.exit(2); } return { lo: +m[1], hi: +m[2], verified: 0 }; })() : null;
 const logDir = opt('--logs', join(here, '..', 'build', 'oneread_r_logs'));
 const outDir = opt('--out', join(here, '../../../conformance/omega/one_read1'));
-for (const d of [logDir, outDir]) mkdirSync(d, { recursive: true });
+const tmpDir = opt('--tmp', logDir);
+for (const d of [logDir, outDir, tmpDir]) mkdirSync(d, { recursive: true });
 // ONE-READ-1 amendment 5, item 3: lane R's rows on lane R's own certified kernel, bound by sha256. The rows that need nothing past
 // SPEC_S1X amendment 5 on its letter's kernel (a6237fef); campaign 131 (ii) on amendment 6's letter's, bound when that letter is
 // committed (none yet: (ii) is refused). Any other digest is refused before any call (exit 4).
@@ -106,15 +111,18 @@ function guard(p) {
 }
 
 // ------------------------------------------------------------------------------------------------ the referee's inputs
-const preps = {};
+let prepKey = null, prepVal = null;
 function prep(p, eps = 0, w = null) {
   guard(p);
   const key = JSON.stringify([p.l, p.place, p.d, p.axis, p.modes, eps, w]);
-  if (key in preps) return preps[key];
+  if (key === prepKey) return prepVal;
+  prepKey = null; prepVal = null;
   const args = ['prep', '--l', String(p.l), '--place', String(p.place), '--d', String(p.d), '--axis', p.axis.join(','), '--modes', String(p.modes)];
   if (eps) args.push('--eps', String(eps), '--turn', w.join(','));
   if (STAKED) args.push('--staked');
-  return (preps[key] = JSON.parse(ref(args)));
+  prepVal = JSON.parse(ref(args));
+  prepKey = key;
+  return prepVal;
 }
 const weights = {};
 function wts(h) {
@@ -125,6 +133,20 @@ function wts(h) {
 // ------------------------------------------------------------------------------------------------ the engine: a session of calls
 // lane R's slot (SPEC_S1X amendment 2, section 3): HR = 0x1FC0000; SUBS at HR + 0x100, VEC at HR + 0x3000
 const HR = 0x1FC0000;
+// Detach a substring from V8's parent string (prevents SlicedString from retaining megabyte stdout buffers across sessions).
+const detach = (s) => Buffer.from(s, 'utf8').toString('utf8');
+const runsFile = join(tmpDir, `${STAKED ? 'tier_R' : 'host_r_dry'}_runs_${process.pid}.jsonl`);
+if (!VERIFY) writeFileSync(runsFile, '');
+let runCount = 0, runCalls = 0, runDiffer = 0, runRefused = 0, runAllOk = true;
+const badRuns = [];
+function recordRun(r) {
+  appendFileSync(runsFile, JSON.stringify(r) + '\n');
+  runCount++;
+  runCalls += r.calls;
+  if (r.differ !== null) runDiffer += r.differ;
+  runRefused += r.refused;
+  if (!r.ok) { runAllOk = false; badRuns.push(r); }
+}
 function stop(r) {
   const base = STAKED ? 'tier_R' : 'host_r_dry';
   const t = [`=== ONE-READ-1 on lane R: STOPPED by the replay check before any row was printed (ONE_READ1_AMEND5.md item 6); nothing computed is a row`,
@@ -135,7 +157,13 @@ function stop(r) {
 }
 let SEQ = 0;
 class Session {
-  constructor(name) { this.name = `${String(++SEQ).padStart(4, '0')}_${name}`; this.lines = []; this.res = []; this.K = MOD ? new WebAssembly.Instance(MOD, {}).exports : null; }
+  constructor(sname, tryResume) {
+    this.name = sname;
+    this.resuming = tryResume && MOD !== null && existsSync(join(logDir, this.name + '.log.gz'));
+    this.lines = [];
+    this.fits = new Map();
+    this.K = (MOD && !this.resuming) ? new WebAssembly.Instance(MOD, {}).exports : null;
+  }
   put(addr, words) { const d = new DataView(this.K.memory.buffer); words.forEach((w, i) => d.setBigUint64(addr + 8 * i, BigInt(w), true)); }
   // one call: written to the log; on the kernel, executed now and its return logged beside it
   c(line, kfn) {
@@ -153,40 +181,139 @@ class Session {
   walk() { return this.c('walk', (K) => K.sxr_walk()); }
   fid() { return this.c('fid', (K) => hex(K.sxr_fid())); }
   fit() { return this.c('fit', null); }
+  verifyAgainstDisk() {
+    this.c('refusals', (K) => K.sx_refusals());
+    const freshBuf = Buffer.from(this.lines.join('\n') + '\n', 'utf8');
+    this.lines = null;
+    this.K = null;
+    const gzPath = join(logDir, this.name + '.log.gz');
+    const rawPath = join(logDir, this.name + '.log');
+    let diskBuf, src;
+    if (existsSync(gzPath)) { diskBuf = gunzipSync(readFileSync(gzPath)); src = this.name + '.log.gz'; }
+    else if (existsSync(rawPath)) { diskBuf = readFileSync(rawPath); src = this.name + '.log'; }
+    else throw new Error(`verify ${this.name}: neither ${gzPath} nor ${rawPath} exists`);
+    const freshSha = createHash('sha256').update(freshBuf).digest('hex');
+    const diskSha = createHash('sha256').update(diskBuf).digest('hex');
+    const match = Buffer.compare(freshBuf, diskBuf) === 0;
+    process.stderr.write(`verify ${this.name}: fresh ${freshBuf.length} B sha256 ${freshSha} vs ${src} ${diskBuf.length} B sha256 ${diskSha} -> ${match ? 'MATCH' : 'MISMATCH'}\n`);
+    if (!match) {
+      let off = 0;
+      const lim = Math.min(freshBuf.length, diskBuf.length);
+      while (off < lim && freshBuf[off] === diskBuf[off]) off++;
+      console.error(`verify ${this.name}: FIRST BYTE MISMATCH at offset ${off}`);
+      process.exit(1);
+    }
+    return { name: this.name, bytes: freshBuf.length, sha256: freshSha, src };
+  }
   exec() {
     this.c('refusals', (K) => K.sx_refusals());
-    const path = join(logDir, this.name + '.log');
-    writeFileSync(path, this.lines.join('\n') + '\n');
+    const nCalls = this.lines.length;
+    const isKernel = MOD !== null;
+    let replayPath, sha256, cleanupTmp = false;
+    if (this.resuming) {
+      const gzPath = join(logDir, this.name + '.log.gz');
+      const raw = gunzipSync(readFileSync(gzPath));
+      sha256 = createHash('sha256').update(raw).digest('hex');
+      const text = raw.toString('utf8');
+      const diskLines = text.endsWith('\n') ? text.slice(0, -1).split('\n') : text.split('\n');
+      if (diskLines.length !== nCalls) {
+        throw new Error(`resume ${this.name}: disk log has ${diskLines.length} lines, expected ${nCalls}`);
+      }
+      for (let i = 0; i < nCalls; i++) {
+        const dl = diskLines[i];
+        const eq = dl.indexOf(' = ');
+        const lhs = eq >= 0 ? dl.slice(0, eq) : dl;
+        if (lhs !== this.lines[i]) {
+          throw new Error(`resume ${this.name}: call ${i + 1} mismatch: disk "${lhs.slice(0, 60)}" vs expected "${this.lines[i].slice(0, 60)}"`);
+        }
+        if (this.lines[i] !== 'fit' && eq < 0) {
+          throw new Error(`resume ${this.name}: call ${i + 1} missing kernel return in disk log`);
+        }
+      }
+      this.lines = null;
+      replayPath = join(tmpDir, this.name + '.resume.log');
+      writeFileSync(replayPath, raw);
+      cleanupTmp = true;
+    } else {
+      const path = join(logDir, this.name + '.log');
+      const raw = Buffer.from(this.lines.join('\n') + '\n', 'utf8');
+      this.lines = null;
+      this.K = null;
+      sha256 = createHash('sha256').update(raw).digest('hex');
+      writeFileSync(path, raw);
+      replayPath = path;
+    }
     let out, ok = true;
-    try { out = ref(['run', '--log', path, '--check']); } catch (e) { out = String(e.stdout ?? ''); ok = false; }
-    const rows = out.trim().split('\n');
-    const tail = rows.filter((l) => l.startsWith('replay:') || l.startsWith('  call'));
-    this.res = rows.filter((l) => !l.startsWith('replay:') && !l.startsWith('  call')).map((l) => l.slice(l.indexOf(' = ') + 3));
-    if (this.res.length !== this.lines.length) throw new Error(`${this.name}: the referee returned ${this.res.length} of ${this.lines.length}`);
-    const refused = Number(this.res[this.res.length - 1]);
-    const differ = this.K ? +(/; (\d+) returns differ/.exec(tail[0]) ?? [0, -1])[1] : 0;
+    try {
+      out = ref(['run', '--log', replayPath, '--check']);
+    } catch (e) {
+      out = String(e.stdout ?? '');
+      ok = false;
+    } finally {
+      if (cleanupTmp && existsSync(replayPath)) unlinkSync(replayPath);
+    }
+    const tail = [];
+    let resIdx = 0;
+    let lastVal = '';
+    const trimmed = out.trim();
+    let pos = 0;
+    while (pos <= trimmed.length) {
+      const nl = trimmed.indexOf('\n', pos);
+      const end = nl === -1 ? trimmed.length : nl;
+      const line = trimmed.slice(pos, end);
+      if (line.startsWith('replay:') || line.startsWith('  call')) {
+        tail.push(detach(line));
+      } else if (line.length > 0) {
+        const eq = line.indexOf(' = ');
+        const val = eq >= 0 ? line.slice(eq + 3) : line;
+        if (line.startsWith('fit = ')) {
+          const sp = val.indexOf(' ');
+          this.fits.set(resIdx, { g: fromHex(val.slice(0, sp)), eg: fromHex(val.slice(sp + 1)) });
+        }
+        if (resIdx === nCalls - 1) lastVal = detach(val);
+        resIdx++;
+      }
+      if (nl === -1) break;
+      pos = nl + 1;
+    }
+    out = null;
+    if (resIdx !== nCalls) throw new Error(`${this.name}: the referee returned ${resIdx} of ${nCalls}`);
+    const refused = Number(lastVal);
+    const differ = isKernel ? +(/; (\d+) returns differ/.exec(tail[0] ?? '') ?? [0, -1])[1] : 0;
     ok &&= refused === 0 && differ === 0;
-    // the log's sha256 (uncompressed), then the log kept gzipped beside it
-    const raw = readFileSync(path);
-    const sha256 = createHash('sha256').update(raw).digest('hex');
-    writeFileSync(path + '.gz', gzipSync(raw, { level: 9 }));
-    unlinkSync(path);
-    const r = { name: this.name, calls: this.lines.length, refused, differ: this.K ? differ : null, ok, tail, log: this.name + '.log', sha256 };
-    process.stderr.write(`session ${r.name}: ${r.calls} calls, refused ${refused}, differ ${r.differ}, sha256 ${sha256}\n`);
+    if (!this.resuming) {
+      const raw = readFileSync(replayPath);
+      writeFileSync(replayPath + '.gz', gzipSync(raw, { level: 9 }));
+      unlinkSync(replayPath);
+    }
+    const r = { name: this.name, calls: nCalls, refused, differ: isKernel ? differ : null, ok, tail, log: this.name + '.log', sha256 };
+    process.stderr.write(`session ${r.name}: ${r.calls} calls, refused ${refused}, differ ${r.differ}, sha256 ${sha256}${this.resuming ? ' (resumed)' : ''}\n`);
     // ONE-READ-1 amendment 5, item 6: a return differing in any bit, or a refusal, stops the read before any row is printed
     if (!ok) stop(r);
     return r;
   }
-  fitOf(i) { const [g, eg] = this.res[i].split(' '); return { g: fromHex(g), eg: fromHex(eg) }; }
+  fitOf(i) {
+    const v = this.fits.get(i);
+    if (!v) throw new Error(`${this.name}: missing fit result at call ${i}`);
+    return v;
+  }
 }
 
 // one point's class rates: per mode, per class, Gamma = (4 G(h/2) - G(h)) / h through the read (`kread`: false) or sxr_kread;
 // the width per beat `hOf(hh, b)`, the axis per beat from P.axes when given
 function rates(P, h, { kread = false, hOf = (hh) => hh, label }) {
   const out = [];
-  const runs = [];
   for (let m0 = 0; m0 < P.modes.length; m0 += CHUNK) {
-    const s = new Session(label);
+    const seq = ++SEQ;
+    const sname = `${String(seq).padStart(4, '0')}_${label}`;
+    if (VERIFY) {
+      if (seq < VERIFY.lo) continue;
+      if (seq > VERIFY.hi) {
+        console.log(`verify ${VERIFY.lo}..${VERIFY.hi}: ${VERIFY.verified} sessions matched bit for bit`);
+        process.exit(0);
+      }
+    }
+    const s = new Session(sname, RESUME && !VERIFY);
     s.subs(P);
     const at = [];
     for (const md of P.modes.slice(m0, m0 + CHUNK)) {
@@ -210,11 +337,21 @@ function rates(P, h, { kread = false, hOf = (hh) => hh, label }) {
       }
       at.push(cls);
     }
+    if (VERIFY) {
+      s.verifyAgainstDisk();
+      VERIFY.verified++;
+      if (seq === VERIFY.hi) {
+        console.log(`verify ${VERIFY.lo}..${VERIFY.hi}: ${VERIFY.verified} sessions matched bit for bit`);
+        process.exit(0);
+      }
+      continue;
+    }
     const r = s.exec();
-    runs.push(r);
+    recordRun(r);
     for (const cls of at) out.push(cls.map(([i1, i2]) => { const a = s.fitOf(i1), b = s.fitOf(i2); return { G: (4 * b.g - a.g) / h, ef: (4 * b.eg + a.eg) / h }; }));
+    s.fits.clear();
   }
-  return { out, runs };
+  return { out };
 }
 const zeroBar = (P, h) => (MOD ? BAR.zR.f(P.n, h) : BAR.zeroRef.v);
 function classCount(rs, rc, z) {
@@ -252,25 +389,31 @@ if (ON_A5 && (want('G4') || want('G4op'))) {
   const P = prep(B);
   const z = zeroBar(P, B.h);
   ins = rates(P, B.h, { label: 'g4' });
-  J.runs.push(...ins.runs);
-  const c = classCount(ins.out, P.read_class, z);
-  say(`G4 (${ST} section 6), the read's class ${P.read_class}, ${ins.out.length} modes: (Gamma, 0, 0) on ${c.n1} of ${ins.out.length}; Gamma_1 in [${e(c.gmin)}, ${e(c.gmax)}]; |Gamma_1 - 1.194707e-1| at most ${e(Math.max(Math.abs(c.gmin - BAR.g4.banked), Math.abs(c.gmax - BAR.g4.banked)))} | bar ${BAR.g4.cite} | ${verdict(c.n1 === ins.out.length && Math.max(Math.abs(c.gmin - BAR.g4.banked), Math.abs(c.gmax - BAR.g4.banked)) <= BAR.g4.v)}`);
-  say(`  the untouched classes at most ${e(c.zmax)}; zero bar ${e(z)} (${MOD ? BAR.zR.cite : BAR.zeroRef.cite}); ratio to z_R ${e(c.zmax / BAR.zR.f(P.n, B.h))}, to 3.543e-13 ${e(c.zmax / BAR.zeroRef.v)}`);
-  J.rows.G4 = { read_class: P.read_class, ...c, z };
+  if (!VERIFY) {
+    const c = classCount(ins.out, P.read_class, z);
+    say(`G4 (${ST} section 6), the read's class ${P.read_class}, ${ins.out.length} modes: (Gamma, 0, 0) on ${c.n1} of ${ins.out.length}; Gamma_1 in [${e(c.gmin)}, ${e(c.gmax)}]; |Gamma_1 - 1.194707e-1| at most ${e(Math.max(Math.abs(c.gmin - BAR.g4.banked), Math.abs(c.gmax - BAR.g4.banked)))} | bar ${BAR.g4.cite} | ${verdict(c.n1 === ins.out.length && Math.max(Math.abs(c.gmin - BAR.g4.banked), Math.abs(c.gmax - BAR.g4.banked)) <= BAR.g4.v)}`);
+    say(`  the untouched classes at most ${e(c.zmax)}; zero bar ${e(z)} (${MOD ? BAR.zR.cite : BAR.zeroRef.cite}); ratio to z_R ${e(c.zmax / BAR.zR.f(P.n, B.h))}, to 3.543e-13 ${e(c.zmax / BAR.zeroRef.v)}`);
+    J.rows.G4 = { read_class: P.read_class, ...c, z };
+  }
   if (want('G4op')) {
     const op = rates(P, B.h, { kread: true, label: 'g4op' });
-    J.runs.push(...op.runs);
-    const co = classCount(op.out, P.read_class, z);
-    let dmax = 0, efmax = 0, worst = 0, bankedOk = true;
-    op.out.forEach((r, m) => {
-      const d = Math.abs(r[P.read_class].G - ins.out[m][P.read_class].G), ef = r[P.read_class].ef;
-      dmax = Math.max(dmax, d); efmax = Math.max(efmax, ef); worst = Math.max(worst, d / ef);
-      bankedOk &&= Math.abs(r[P.read_class].G - BAR.g4.banked) <= ef + BAR.g4.v;
-    });
-    say(`G4-op (${A2} (d2)), sxr_kread: (Gamma, 0, 0) on ${co.n1} of ${op.out.length}; Gamma_1 in [${e(co.gmin)}, ${e(co.gmax)}]; |op - instrument| at most ${e(dmax)}, e_first at most ${e(efmax)}, largest ratio ${e(worst)} | bar ${BAR.g4op.cite} | ${verdict(worst <= 1 && bankedOk && co.n1 === op.out.length)}`);
-    J.rows.G4op = { ...co, dmax, efmax, worst, bankedOk };
+    if (!VERIFY) {
+      const co = classCount(op.out, P.read_class, z);
+      let dmax = 0, efmax = 0, worst = 0, bankedOk = true;
+      op.out.forEach((r, m) => {
+        const d = Math.abs(r[P.read_class].G - ins.out[m][P.read_class].G), ef = r[P.read_class].ef;
+        dmax = Math.max(dmax, d); efmax = Math.max(efmax, ef); worst = Math.max(worst, d / ef);
+        bankedOk &&= Math.abs(r[P.read_class].G - BAR.g4.banked) <= ef + BAR.g4.v;
+      });
+      say(`G4-op (${A2} (d2)), sxr_kread: (Gamma, 0, 0) on ${co.n1} of ${op.out.length}; Gamma_1 in [${e(co.gmin)}, ${e(co.gmax)}]; |op - instrument| at most ${e(dmax)}, e_first at most ${e(efmax)}, largest ratio ${e(worst)} | bar ${BAR.g4op.cite} | ${verdict(worst <= 1 && bankedOk && co.n1 === op.out.length)}`);
+      J.rows.G4op = { ...co, dmax, efmax, worst, bankedOk };
+    }
   }
-  say(`G6 (d) (${ST} section 6): the untouched classes at most ${e(c.zmax)} against ${e(z)} | bar ${BAR.g6d.cite} | ${verdict(c.zmax <= z)}`);
+  if (!VERIFY) {
+    const c = J.rows.G4;
+    say(`G6 (d) (${ST} section 6): the untouched classes at most ${e(c.zmax)} against ${e(z)} | bar ${BAR.g6d.cite} | ${verdict(c.zmax <= z)}`);
+  }
+  ins = null;
 }
 if (ON_A5 && want('F4')) {
   say(`Section 7, floor 4's class (${BAR.f4.cite})`);
@@ -279,11 +422,12 @@ if (ON_A5 && want('F4')) {
     const P = prep(p);
     const z = zeroBar(P, h);
     const r = rates(P, h, { label: `f4_${axis.map((x) => x.toFixed(3)).join('_')}_${h * 512}` });
-    J.runs.push(...r.runs);
-    const pc = perClass(r.out, z);
-    const c = classCount(r.out, P.read_class, z);
-    say(`  axis (${axis.map((x) => x.toFixed(6)).join(', ')}), h ${h * 512}/512: ${pc.map((q, k) => `class ${k} |Gamma| in [${e(q.lo)}, ${e(q.hi)}], alone above the bar on ${q.alone}`).join('; ')}; zero bar ${e(z)} | ${verdict(c.n1 === r.out.length)}`);
-    J.rows[`F4 ${axis.join(',')} ${h}`] = { pc, ...c, z };
+    if (!VERIFY) {
+      const pc = perClass(r.out, z);
+      const c = classCount(r.out, P.read_class, z);
+      say(`  axis (${axis.map((x) => x.toFixed(6)).join(', ')}), h ${h * 512}/512: ${pc.map((q, k) => `class ${k} |Gamma| in [${e(q.lo)}, ${e(q.hi)}], alone above the bar on ${q.alone}`).join('; ')}; zero bar ${e(z)} | ${verdict(c.n1 === r.out.length)}`);
+      J.rows[`F4 ${axis.join(',')} ${h}`] = { pc, ...c, z };
+    }
   }
 }
 if (want('C131')) {
@@ -293,10 +437,11 @@ if (want('C131')) {
   const z = zeroBar(P0, B.h);
   for (const eta of a5 ? PT.etas : []) {
     const r = rates(P0, B.h, { hOf: (hh, b) => hh * (1.0 + (eta * b) / 512.0), label: `c131i_${eta}` });
-    J.runs.push(...r.runs);
-    const pc = perClass(r.out, z);
-    say(`  (i) eta ${eta}: ${pc.map((q, k) => `class ${k} |Gamma| in [${e(q.lo)}, ${e(q.hi)}], alone ${q.alone}`).join('; ')}`);
-    J.rows[`C131 i ${eta}`] = pc;
+    if (!VERIFY) {
+      const pc = perClass(r.out, z);
+      say(`  (i) eta ${eta}: ${pc.map((q, k) => `class ${k} |Gamma| in [${e(q.lo)}, ${e(q.hi)}], alone ${q.alone}`).join('; ')}`);
+      J.rows[`C131 i ${eta}`] = pc;
+    }
   }
   for (const [eps, w, tag] of PT.turns) {
     if (!HAVE_AXIS) {
@@ -306,32 +451,39 @@ if (want('C131')) {
     }
     const P = prep(B, eps, w);
     const r = rates(P, B.h, { label: `c131ii_${tag}_${eps}` });
-    J.runs.push(...r.runs);
-    const pc = perClass(r.out, z);
-    say(`  (ii) eps ${eps} about (${w.map((x) => x.toFixed(6)).join(', ')}) (${tag}): ${pc.map((q, k) => `class ${k} |Gamma| in [${e(q.lo)}, ${e(q.hi)}], alone ${q.alone}`).join('; ')}`);
-    J.rows[`C131 ii ${tag} ${eps}`] = pc;
+    if (!VERIFY) {
+      const pc = perClass(r.out, z);
+      say(`  (ii) eps ${eps} about (${w.map((x) => x.toFixed(6)).join(', ')}) (${tag}): ${pc.map((q, k) => `class ${k} |Gamma| in [${e(q.lo)}, ${e(q.hi)}], alone ${q.alone}`).join('; ')}`);
+      J.rows[`C131 ii ${tag} ${eps}`] = pc;
+    }
   }
   for (const d of a5 ? PT.ds : []) {
     let P;
     try { P = prep({ ...B, d }); } catch (err) { say(`  (iii) d ${d}: the referee refused the point (${String(err.stderr ?? err).trim().split('\n')[0]})`); continue; }
     const zz = zeroBar(P, B.h);
     const r = rates(P, B.h, { label: `c131iii_${d}` });
-    J.runs.push(...r.runs);
-    const pc = perClass(r.out, zz);
-    say(`  (iii) d ${d}, the read's class ${P.read_class}: ${pc.map((q, k) => `class ${k} |Gamma| in [${e(q.lo)}, ${e(q.hi)}], alone ${q.alone}`).join('; ')}`);
-    J.rows[`C131 iii ${d}`] = pc;
+    if (!VERIFY) {
+      const pc = perClass(r.out, zz);
+      say(`  (iii) d ${d}, the read's class ${P.read_class}: ${pc.map((q, k) => `class ${k} |Gamma| in [${e(q.lo)}, ${e(q.hi)}], alone ${q.alone}`).join('; ')}`);
+      J.rows[`C131 iii ${d}`] = pc;
+    }
   }
 }
 
+if (VERIFY) {
+  console.error(`verify ${VERIFY.lo}..${VERIFY.hi}: reached end of schedule after ${VERIFY.verified} sessions (last SEQ ${SEQ})`);
+  process.exit(1);
+}
+
 say(`=== the calls`);
-const calls = J.runs.reduce((a, r) => a + r.calls, 0);
-const ok = J.runs.every((r) => r.ok);
-say(`  ${J.runs.length} sessions, ${calls} calls${MOD ? `; replayed on ApiR (kernel mode): ${J.runs.reduce((a, r) => a + r.differ, 0)} returns differ in any bit` : ''}; refused ${J.runs.reduce((a, r) => a + r.refused, 0)}`);
-for (const r of J.runs.filter((r) => !r.ok)) say(`  ${r.name}: ${r.tail.join(' | ')}`);
-say(`calls: ${ok ? (MOD ? 'every call accepted, every return equal to the referee\'s bit for bit' : 'every call accepted') : 'a call refused, or a return differs from the referee'}`);
+say(`  ${runCount} sessions, ${runCalls} calls${MOD ? `; replayed on ApiR (kernel mode): ${runDiffer} returns differ in any bit` : ''}; refused ${runRefused}`);
+for (const r of badRuns) say(`  ${r.name}: ${r.tail.join(' | ')}`);
+say(`calls: ${runAllOk ? (MOD ? 'every call accepted, every return equal to the referee\'s bit for bit' : 'every call accepted') : 'a call refused, or a return differs from the referee'}`);
 if (J.unbuilt.length) say(`unbuilt: ${J.unbuilt.join('; ')}`);
 const base = STAKED ? 'tier_R' : 'host_r_dry';
 console.log(OUT.join('\n'));
 writeFileSync(join(outDir, base + '.txt'), OUT.join('\n') + '\n');
+J.runs = readFileSync(runsFile, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
 writeFileSync(join(outDir, base + '.json'), JSON.stringify(J, null, 1) + '\n');
-process.exit(ok ? 0 : 1);
+if (existsSync(runsFile)) unlinkSync(runsFile);
+process.exit(runAllOk ? 0 : 1);

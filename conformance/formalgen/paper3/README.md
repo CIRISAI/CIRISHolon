@@ -22,6 +22,7 @@ So the share read after one frame is Phi / 3 Phi = 1/3, and after two frames 2 P
 - Accepted on the first attempt: `result.json` reads `accepted: true`, `mathematics: passed`, `source_review: true`.
 - Lean: 117 theorems and 176 declarations compile with zero errors, using only `propext`, `Classical.choice` and `Quot.sound`. The first generated proofs left 21 theorems unproved; FormalGen's repair agent closed them in two rounds, with every definition and theorem statement byte-for-byte unchanged.
 - Main theorem: `candidate_equals_reference`. The eight-map composition (encode shifts, local turns, cycled frames, first frame, second frame, beat, read phase, orbit shares) equals the frozen reference on the certified domain.
+- Corollary: `study/attempt_01/shares_are_thirds.lean` is the certificate with one theorem added, `shares_are_thirds`: on the certified domain the composed shares after one and two frames are exactly 1/3 and 2/3. Its proof is four lines from `defined_reference` and `candidate_equals_reference` (`field_simp`, `ring`), and it uses only the same three axioms.
 - Both source reviews found zero issues: 10 of 10 relations, 14 of 14 pieces of evidence, 4 of 4 scales and 10 of 10 conditions supported.
 
 ## Files
@@ -29,6 +30,7 @@ So the share read after one frame is Phi / 3 Phi = 1/3, and after two frames 2 P
 | file | what |
 |---|---|
 | `study/attempt_01/certificate.lean` | the accepted Lean certificate (the second repair) |
+| `study/attempt_01/shares_are_thirds.lean` | the certificate with the corollary `shares_are_thirds` added (the shares are 1/3 and 2/3) |
 | `study/attempt_01/verification.json` | FormalGen's verification record: compiler output, axiom audit, repair record |
 | `study/attempt_01/audit.json` | the review of the composition against the paper |
 | `study/reference_audit.json` | the review of the physical reference against the paper |

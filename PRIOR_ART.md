@@ -179,6 +179,14 @@ its `README.md`.
   media", Advanced Photonics 4, 014002 (2022) (not read).
 - **Unified models.** Slansky, Phys. Rep. 79, 1 (1981); Martin and Vaughn, for the two-loop
   coefficients; the theorem of Nanopoulos and Weinberg (`CAMPAIGNS.md`, owed at its source).
+- **An independent check of paper 3.** Marom and Buehler, "FormalGen: Agentic formalization and
+  verification of physical mechanisms for compositional design", arXiv:2611.41809 (2026); the tool at
+  commit 84c9d2a5 (Apache-2.0). Run on paper 3's PDF alone with `openai/gpt-6-astra`, never shown our
+  Lean: it rebuilt the beat's thirds as a composition of 8 maps, proved in Lean 4 that it equals its
+  frozen reference on the zone without the origin (117 theorems, standard axioms only), proved
+  `Phi > 0` there, and both of its reviews against the paper found no discrepancy; accepted on the
+  first attempt (`conformance/formalgen/paper3/`; paper 3, Section 8). Read: the tool's README,
+  workflow and verification pages and the code of the stages run; the arXiv paper not opened.
 - **The simulator's machinery** is credited row by row in "The exact simulator" below.
 
 ## Bounds and data tested against

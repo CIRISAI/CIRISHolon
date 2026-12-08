@@ -1,7 +1,10 @@
 # The frame
 
-This page says what the frame proposes, in plain words. Every number on it comes from the engine
-in this repository. The records are listed at the end.
+This page says what the frame proposes, in plain words. It is about one thing: a read. Every
+part of the story is that one read, met at a different size. Every number on the page comes from
+the engine in this repository. The records are listed at the end.
+
+The page before this one is kept whole in `archive/2026-12-07/FRAME.md`.
 
 ## Space and time come in pieces
 
@@ -25,6 +28,51 @@ In the second half, things are read. A read gathers a thing into one place.
 So a wave and a particle are not two kinds of thing. They are the two halves of every
 frame. Between reads, a thing is a wave. At a read, it is a particle.
 
+## What a read does
+
+Picture a lighthouse. The lamp turns, and once every turn someone looks at it. Between looks the
+beam could be anywhere. At a look it is somewhere. What you see depends on when in the turn you
+look, and on which way you are looking. The look itself is always the same act.
+
+A read is that look. A read is a meeting: one thing takes a mark from another.
+
+A read looks along one line. What lies along that line is kept whole. What lies across it fades a
+little, every read. Read after read, only that one line is left alone.
+
+A read never changes how much of a thing there is. It only pulls the thing toward the line.
+
+Reads add up and never undo. Two reads along one line are one stronger read.
+
+Under every read is a step that could be run backward, shared by the thing and whatever met it.
+The fading is what is left when the other side's share is not kept.
+
+Holding a pattern off the line costs a share of it every beat. Let go, and it fades. One pattern
+never turns at all. It sits on the line, no read moves it, and it costs nothing to hold.
+
+The frame has one read. Every part of this page is that read, met a different way:
+
+- Where in the beat a thing is read is its charge.
+- Three colours read together hold exact thirds. No single one does.
+- Read before the travel in place of after it, matter becomes antimatter.
+- Read on one of three copies, it gives that one a mass.
+
+Each of these four is a theorem, checked by machine (`lean/CIRISHolon/`). They hold however
+strong the read is. The strength sets how big each number is. It does not set what is true.
+
+Two more follow the same read up the sizes. What lasts through travel and read is a thing. And
+everything that is read gets written down: the writing is the record.
+
+## What a thing is
+
+What lasts through travel and read is a thing.
+
+A holon is a whole thing: a view of the world that traveling never splits. An atom is one.
+A drop of water is one. You are one. The universe, taken all at once, is one too, and its
+record is the horizon.
+
+Every picture after this one is a thing and its reads. From far away, you only need a few facts
+about a thing. Those few facts are what a read keeps.
+
 ## What mass is
 
 Left alone, light keeps going the same way. It does not turn around on its own.
@@ -32,10 +80,14 @@ Left alone, light keeps going the same way. It does not turn around on its own.
 Matter turns around. The more often a thing turns around, the heavier it is. That is what
 mass is, in the frame.
 
+The walk holds three copies of every piece of matter. One read gives exactly one of the three a
+mass. That is why matter comes in three families, with one heavy.
+
 ## Why there is something and not nothing
 
-Matter does the two halves in one order. Antimatter, its mirror twin, does them in the
-other order.
+Matter does the two halves in one order: it travels, and then it is read. Antimatter, its mirror
+twin, does them in the other order: it is read, and then it travels. It is the same read both
+times.
 
 Most of the time the order makes no difference at all. The engine measured this: when
 every read is as strong as the one before it, the two orders give exactly the same answer.
@@ -64,6 +116,8 @@ the same wave, each one a third of a turn behind the last.
 A thing's electric charge is where in the beat it is read. A read can come after none, one,
 two or all three frames. That is why charge comes in thirds.
 
+No single thing holds a third on its own. Three read together hold it exactly.
+
 Quarks come in three colours. A colour is which of the three frames a quark rides.
 
 When three wires carry equal loads, nothing flows in the return wire. In the same way, three
@@ -72,6 +126,9 @@ the ones we see.
 
 Swap two wires and a motor turns backward. Read the beat backward and matter becomes
 antimatter.
+
+Read this way, matter comes as a set of sixteen pieces. Of 65,536 ways to read the last mark,
+the walk's own is the only one that gives this set.
 
 ## The three forces were one
 
@@ -119,12 +176,6 @@ twice the size we measure in the sky.
 So the smallest thing, one frame, and the biggest thing, the edge of the universe, are
 parts of one story.
 
-## What a thing is
-
-A holon is a whole thing: a view of the world that traveling never splits. An atom is one.
-A drop of water is one. You are one. The universe, taken all at once, is one too, and its
-record is the horizon.
-
 ## What to look for
 
 The frame says what experiments will find:
@@ -160,6 +211,12 @@ The frame says what experiments will find:
 | The beat, turned one place | the same beat, to 3.3e-16 | `conformance/omega/BEAT_CYCLE1_RESULTS.md` |
 | A read after one or two of the three frames | 0.333334 and 0.666666 of a whole-beat read | `conformance/omega/DIAL2_RESULTS.md` |
 | One of each colour, under an uneven push | charge moves 0.00003; three of one colour, 0.011 | `conformance/omega/COLOUR1_RESULTS.md` |
+| What a read leaves alone | one line and no other; proved for every read of the kind | `lean/CIRISHolon/Read.lean` |
+| Holding a pattern off the line | 7.873 % of itself every beat; let go, half is left after 41 beats | `conformance/omega/RENT_CUT1_RESULTS.md` |
+| The pattern that never turns | costs nothing to hold; the other fourteen words cost the same to 3.05 % | `conformance/unify/WORD_COST_RESULTS.md` |
+| Thirds belong to the group | 36 of 36 groups of three hold exact thirds; 0 of 108 single patterns do | `conformance/omega/HELD_CHARGE1_RESULTS.md` |
+| Read before the travel in place of after | the mirror walk, to 1.6e-9 | `conformance/omega/ANTIPARTICLE_FRAME1_RUN.md` |
+| One read on three copies | one of three given a mass, on 1,296 of 1,296 patterns | `conformance/unify/KEYSTONE1_READ.md` |
 
 The origin of matter was measured in a model of how matter began, run in this repository's
 engine.

@@ -47,6 +47,8 @@ const SUPPLEMENT: &[(&str, &str)] = &[
     ("billion", "plain_number: 'about three billion'"),
     ("trillion", "plain_number: 'about two trillion'"),
     ("particle", "FRAME.md scene 3: 'At a read, it is a particle'"),
+    ("fade", "FRAME.md scene 3: 'What lies across it fades a little, every read'"),
+    ("pattern", "FRAME.md scene 3: 'Holding a pattern off the line' (STEELMAN.md's word for what is held)"),
     ("mass", "FRAME.md scene 4: 'That is what mass is'"),
     ("halves", "FRAME.md scene 5: 'the two halves'"),
     ("planet", "FRAME.md scene 5: 'the stars, the planets, and us'"),
@@ -65,7 +67,7 @@ const SUPPLEMENT: &[(&str, &str)] = &[
 
 /// Names a chip may credit (the people whose result it is). Proper nouns, not words.
 const NAMES: &[&str] = &[
-    "Weyl", "Yang", "Mills", "Friedmann", "Bekenstein", "Gibbons", "Hawking", "Feynman", "Coleman", "Mandelstam", "Mori", "Zwanzig", "Zeno effect", "Jacobson", "Schulman", "D'Ariano", "Perinotti",
+    "Weyl", "Yang", "Mills", "Friedmann", "Bekenstein", "Gibbons", "Hawking", "Feynman", "Coleman", "Mandelstam", "Mori", "Zwanzig", "Zeno effect", "Kraus", "Stinespring", "Zurek", "Jacobson", "Schulman", "D'Ariano", "Perinotti",
 ];
 
 fn list() -> HashSet<String> {
@@ -308,6 +310,7 @@ fn the_end_sentence_is_framemds_last_and_the_end_labels_are_the_three_controls()
                 "The horizon has room for a fixed amount of writing.", "The universe, taken all at once, is one too.", "It grows toward a final size and never passes it.", "Gravity comes from the same counting.", "The little bit of left-over matter sets how big the horizon grows.",
                 "Its answer is less than twice the size we measure in the sky.", "The written part is what scientists call dark energy.", "That is why light has one speed, and why nothing goes faster.", "A holon is a whole thing: a view of the world that traveling never splits.", "It is also why electric charge comes in whole steps.",
                 "Time moves in tiny steps called frames.", "Light moves one cell every frame, and nothing goes faster.",
+                "When the universe was at its hottest, three of nature's forces had the same strength.",
                 "It is written at the horizon, the edge of what we can ever see.", "That writing is the record, and it is what scientists call dark energy.",
                 "The horizon still grows toward a final size, and the record is never erased.",
             ].contains(s);

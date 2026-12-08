@@ -6,7 +6,8 @@ flavour vector `v` it is a damping about an axis `n`:
 
     read n e v = e v + (1 - e) (n . v) n,     n . n = 1,   0 <= e <= 1.
 
-It keeps the part of `v` along `n` and keeps the share `e` of what lies across.
+It keeps the part of `v` along `n` and keeps the share `e` of what lies across:
+`e` is the read's keep, and a stronger read keeps less.
 Every floor of the tower uses a read of this form (`conformance/omega`,
 ONE-READ-1). This file proves what holds for every member of the class, with no
 choice of axis or strength.
@@ -18,9 +19,9 @@ PROVED, for every unit axis `n`:
   * `dot_read`           The part along the axis is kept exactly.
   * `read_fixes_iff`     For `e ≠ 1`, the vectors a read leaves alone are exactly
                          those along its axis: one direction, and no other.
-  * `read_read`          Two reads about one axis are one read, the strengths
+  * `read_read`          Two reads about one axis are one read, the keeps
                          multiplied: reads compose, and never undo.
-  * `read_one`           The read of strength `1` does nothing.
+  * `read_one`           The read with keep `1` does nothing.
   * `read_symm`          A read is its own adjoint.
   * `read_order_adj`     For every travel `T` with adjoint `T'`, the adjoint of
                          travel-then-read is the adjoint travel after THE SAME
@@ -31,14 +32,14 @@ PROVED, for every unit axis `n`:
   * `read_contracts`     A read never lengthens a vector.
   * `read_fixes_all`, `read_keeps_all`
                          A read that fixes every vector, or keeps every length,
-                         has strength `1`.
-  * `read_never_undone`  No read of strength in `[0, 1]` is undone by another
+                         has keep `1`.
+  * `read_never_undone`  No read with keep in `[0, 1]` is undone by another
                          read, about the same axis or any other, unless both
-                         have strength `1`.
+                         have keep `1`.
   * `flip_flip`, `flip_norm`
                          The half-turn about the axis is its own inverse and
                          keeps every length: it is reversible.
-  * `read_mixture`       The read of strength `cos 2θ` is the mixture, with
+  * `read_mixture`       The read with keep `cos 2θ` is the mixture, with
                          weights `cos² θ` and `sin² θ`, of doing nothing and the
                          half-turn about the axis. Underneath, a read is
                          reversible steps; the damping is what is left when the
@@ -89,7 +90,7 @@ theorem dot_read (n : Vec) (hn : dot n n = 1) (e : ℝ) (v : Vec) :
   rw [h, hn]
   ring
 
-/-- **Reads compose.** Two reads about one axis are one read, the strengths multiplied. -/
+/-- **Reads compose.** Two reads about one axis are one read, the keeps multiplied. -/
 theorem read_read (n : Vec) (hn : dot n n = 1) (e e' : ℝ) (v : Vec) :
     read n e (read n e' v) = read n (e * e') v := by
   funext i
@@ -99,7 +100,7 @@ theorem read_read (n : Vec) (hn : dot n n = 1) (e e' : ℝ) (v : Vec) :
   simp only [read]
   ring
 
-/-- The read of strength `1` does nothing. -/
+/-- The read with keep `1` does nothing. -/
 theorem read_one (n v : Vec) : read n 1 v = v := by
   funext i
   simp [read]
@@ -180,7 +181,7 @@ theorem dot_unit (n : Vec) (i : Fin 3) : dot n (unit i) = n i := by
 theorem unit_dot_unit (i : Fin 3) : dot (unit i) (unit i) = 1 := by
   fin_cases i <;> simp [dot, unit]
 
-/-- A read that fixes every vector has strength `1`. -/
+/-- A read that fixes every vector has keep `1`. -/
 theorem read_fixes_all (n : Vec) (hn : dot n n = 1) (e : ℝ)
     (h : ∀ v, read n e v = v) : e = 1 := by
   have hc : ∀ i, e + (1 - e) * n i * n i = 1 := by
@@ -194,7 +195,7 @@ theorem read_fixes_all (n : Vec) (hn : dot n n = 1) (e : ℝ)
   simp only [dot] at hn
   linear_combination (h0 + h1 + h2 - (1 - e) * hn) / 2
 
-/-- A read that keeps every length has strength `1`, for `0 ≤ e`. -/
+/-- A read that keeps every length has keep `1`, for `0 ≤ e`. -/
 theorem read_keeps_all (n : Vec) (hn : dot n n = 1) (e : ℝ) (h0 : 0 ≤ e)
     (h : ∀ v, dot (read n e v) (read n e v) = dot v v) : e = 1 := by
   have hform : ∀ v, dot (read n e v) (read n e v)
@@ -216,7 +217,7 @@ theorem read_keeps_all (n : Vec) (hn : dot n n = 1) (e : ℝ) (h0 : 0 ≤ e)
   nlinarith [hsq]
 
 /-- **Reads never undo.** If a read about `n` followed by a read about `m`, each
-    of strength in `[0, 1]`, gives back every vector, both strengths are `1`: no
+    with keep in `[0, 1]`, gives back every vector, both keeps are `1`: no
     read of the class is undone by another, about the same axis or any other.
     Each read is a contraction (`read_contracts`), so the first must keep every
     length, and a read that keeps every length is no read. -/
@@ -256,7 +257,7 @@ theorem flip_norm (n : Vec) (hn : dot n n = 1) (v : Vec) :
   rw [h, hn]
   ring
 
-/-- **A read is a mixture of reversible steps.** The read of strength `cos 2θ`
+/-- **A read is a mixture of reversible steps.** The read with keep `cos 2θ`
     is doing nothing with weight `cos² θ` and the half-turn about the axis with
     weight `sin² θ`. -/
 theorem read_mixture (n v : Vec) (θ : ℝ) :

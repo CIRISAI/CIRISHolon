@@ -69,7 +69,18 @@ asserts moved to 910 in section 3's 15 scripts and in the three S1X scripts merg
 
 **LG5.** L1's speed line read 1,128 ns against its 1,000 ns bar at load average 12 to 14. Under the research lead's ruling of
 2026-12-07 ("forget performance targets"; SPEC_WC.md line 251 on main), a speed line is reported and decides nothing. Its quiet
-rerun, on base `ef961e52`'s kernel and the joined kernel alternately, follows as a printed line.
+rerun (grace-sched 110114-023533, 2026-12-08, load average 9.3, the two kernels alternately, twice) printed:
+
+```
+base ef961e52  LG5 speed: PASS (one image 777 ns per l1_point, bar 1000 ns; four images 3217 ns)
+joined (TS)    LG5 speed: PASS (one image 768 ns per l1_point, bar 1000 ns; four images 3191 ns)
+base ef961e52  LG5 speed: PASS (one image 798 ns per l1_point, bar 1000 ns; four images 3225 ns)
+joined (TS)    LG5 speed: PASS (one image 819 ns per l1_point, bar 1000 ns; four images 3616 ns)
+```
+
+The joined kernel reads 768 and 819 ns against the base's 777 and 798 ns: the same speed, under the bar. (gatel1.mjs's other lines
+read FAIL on the base kernel only because this tree's page assertion is 910 and the base has 525; on the joined kernel every L1 line
+reads PASS.)
 
 **TP20** (the referee's kernel mode, entry D's `sn` from `sqrt(0.5 (1 + e))`, which must turn TSG3 red) is step 5's referee plant.
 It is read next, with TSG8.

@@ -28,6 +28,15 @@
 //   i32/i64 rem and div -> on the C types, a zero divisor (and div_s's overflow) sets the flag and returns, as WebAssembly traps;
 //     rem_s by -1 is 0, as WebAssembly defines it.
 //   Without --slot the output is byte for byte what it was (lane M's leaves).
+// SPEC_TS amendment 1, with --ts (refused together with --slot): TS's rows, in this order for each load or store:
+//   1. a load tagged EXP4: lane R's const-array row, unchanged;
+//   2. f64.load only, tested at run time on the wrapped address: d = addr + offset - TS_OM (0x20E0000); if d < 0x1800000 it reads
+//      tb[(d >> 23) * MAXF + ((d & 0x7FFFFF) >> 3)] (t 0 OM, 1 SV, 2 H), guarded by d & 7 == 0 and e < len + 15;
+//   3. every other load or store: the TS slot row, sl[e] with e = addr + offset - HEADTS (0x20D0000), guarded by e < 0x1000 and
+//      alignment. Hidden parameters after fl: uint8_t *sl, const double *tb, uint32_t len, passed down every call.
+//   Plants (--plant): TP15 a store at offset 0 of tsx_op's f64 store written into the next walk's slot; TP16 the table row's e
+//   guard dropped; TP25 the table row's len read from the slot's m; TP26 the slot guard at 0x110000; TP27 the table row's d & 7
+//   test dropped.
 // usage: node translate.mjs <kernel.wasm> <out.cuh> <root>[,<root>...] [--slot] [--plant XP26|XR-P17|XR-P18|XR-P20]
 // A root is a function name ($ omitted) or `export:<name>`.
 import { writeFileSync, readFileSync } from 'node:fs';
@@ -36,6 +45,9 @@ import { execFileSync } from 'node:child_process';
 const args = process.argv.slice(2);
 const plant = args.includes('--plant') ? args[args.indexOf('--plant') + 1] : '';
 const SLOT = args.includes('--slot');
+const TS = args.includes('--ts');
+if (TS && SLOT) { console.error('translator refused: --ts together with --slot'); process.exit(2); }
+const HEADTS = 0x20D0000, TS_OM = 0x20E0000, TS_SLOT = 0x1000, TS_MAXF = 1048576, TS_R = 15;
 const [wasmPath, outPath, rootList] = args;
 const HEADR = 0x1FC0000, SLOT_BYTES = 0x110000;
 // the named read-only tables lane R reads: name -> byte length (EXP4: 64 bytes of constants, then 128 rows of (T, Tlo))
@@ -155,7 +167,7 @@ const CT = { i32: 'uint32_t', i64: 'uint64_t', f64: 'double' };
 const cname = (n) => 'sx_' + n.replace(/[^A-Za-z0-9_]/g, '_');
 const vname = (n) => 'v_' + n.replace(/[^A-Za-z0-9_]/g, '_');
 function signature(f) {
-  const ps = ['uint32_t &fl', ...(SLOT ? ['uint8_t *sl'] : []), ...f.params.map((p) => `${CT[p.type] || refuse('param type ' + p.type)} ${vname(p.name)}`)];
+  const ps = ['uint32_t &fl', ...(SLOT ? ['uint8_t *sl'] : TS ? ['uint8_t *sl', 'const double *tb', 'uint32_t len'] : []), ...f.params.map((p) => `${CT[p.type] || refuse('param type ' + p.type)} ${vname(p.name)}`)];
   let rt = 'void';
   if (f.results.length === 1) rt = CT[f.results[0]];
   else f.results.forEach((t, i) => ps.push(`${CT[t]} *o${i}`));
@@ -250,7 +262,7 @@ function translate(f) {
       case 'global.get': {
         const g = globals[rest.replace(/^\$/, '')] || refuse('global ' + rest);
         if (g.mut) refuse('mutable global ' + rest);
-        if (SLOT && TABLES[rest.replace(/^\$/, '')] !== undefined && g.op === 'i32.const') { fresh('i32', `${BigInt.asUintN(32, BigInt(g.val))}u`, rest.replace(/^\$/, '')); break; }
+        if ((SLOT || TS) && TABLES[rest.replace(/^\$/, '')] !== undefined && g.op === 'i32.const') { fresh('i32', `${BigInt.asUintN(32, BigInt(g.val))}u`, rest.replace(/^\$/, '')); break; }
         if (g.op === 'f64.const') fresh('f64', cHex(f64bits(g.val)));
         else if (g.op === 'i32.const') fresh('i32', `${BigInt.asUintN(32, BigInt(g.val))}u`);
         else if (g.op === 'i64.const') fresh('i64', `0x${BigInt.asUintN(64, BigInt(g.val)).toString(16)}ull`);
@@ -338,7 +350,7 @@ function translate(f) {
       case 'return': doReturn(); dead = true; break;
       case 'unreachable': emit(`fl = 1u; ${retStmt()}`); dead = true; break;
       case 'f64.load': case 'i32.load': case 'f64.store': case 'i32.store': {
-        if (!SLOT) refuse(`${ins} (in ${f.name})`);
+        if (!SLOT && !TS) refuse(`${ins} (in ${f.name})`);
         const om = rest.match(/offset=(\d+)/); const off = om ? Number(om[1]) : 0;
         if (/align=/.test(rest) && !/^(offset=\d+\s*)?(align=(8|4))?$/.test(rest.trim())) refuse('load/store form ' + ins);
         const isF = op.startsWith('f64'); const st = op.endsWith('store'); const w = isF ? 8 : 4;
@@ -352,6 +364,36 @@ function translate(f) {
           emit(`${e} = (uint32_t)(${a.n} + ${off}u - ${base}u);`);
           emit(`if (!(${e} < ${TABLES[a.tag]}u && (${e} & 7u) == 0u)) { fl = 1u; ${retStmt()} }`);
           fresh('f64', `__longlong_as_double((long long)TAB_${a.tag}[${e} >> 3])`);
+          break;
+        }
+        if (TS) {
+          const slotRow = (dst) => {
+            emit(`${e} = (uint32_t)(${a.n} + ${off}u - ${HEADTS}u);`);
+            emit(`if (!(${e} < ${plant === 'TP26' ? '0x110000' : TS_SLOT}u && (${e} & ${w - 1}u) == 0u)) { fl = 1u; ${retStmt()} }`);
+            const P = isF ? 'long long' : 'uint32_t'; const sh = isF ? 3 : 2;
+            if (st) {
+              const rhs = isF ? `__double_as_longlong(${val})` : val;
+              if (plant === 'TP15' && f.name === 'tsx_op' && isF && off === 0) emit(`((${P} *)(sl + ${TS_SLOT}u))[${e} >> ${sh}] = ${rhs};`);
+              else emit(`((${P} *)sl)[${e} >> ${sh}] = ${rhs};`);
+            } else emit(`${dst} = ${isF ? `__longlong_as_double(((const long long *)sl)[${e} >> 3])` : `((const uint32_t *)sl)[${e} >> 2]`};`);
+          };
+          if (st) { slotRow(null); break; }
+          const v = 't' + (tn++); declare(isF ? 'f64' : 'i32', v);
+          if (isF) {
+            const d = 't' + (tn++); declare('i32', d);
+            emit(`${d} = (uint32_t)(${a.n} + ${off}u - ${TS_OM}u);`);
+            emit(`if (${d} < 0x1800000u) {`);
+            const lenx = plant === 'TP25' ? '((const uint32_t *)sl)[0]' : 'len';
+            const g1 = plant === 'TP27' ? '' : `(${d} & 7u) == 0u`;
+            const g2 = plant === 'TP16' ? '' : `((${d} & 0x7fffffu) >> 3) < ${lenx} + ${TS_R}u`;
+            const g = [g1, g2].filter((x) => x).join(' && ');
+            if (g) emit(`  if (!(${g})) { fl = 1u; ${retStmt()} }`);
+            emit(`  ${v} = tb[(${d} >> 23) * ${TS_MAXF}u + ((${d} & 0x7fffffu) >> 3)];`);
+            emit('} else {');
+            slotRow(v);
+            emit('}');
+          } else slotRow(v);
+          stack.push({ n: v, t: isF ? 'f64' : 'i32' });
           break;
         }
         emit(`${e} = (uint32_t)(${a.n} + ${off}u - ${HEADR}u);`);
@@ -371,10 +413,10 @@ function translate(f) {
         const a = callee.params.map(() => null);
         for (let i = callee.params.length - 1; i >= 0; i--) a[i] = pop(callee.params[i].type);
         if (callee.results.length === 1) {
-          const n = fresh(callee.results[0], `${cname(callee.name)}(${['fl', ...(SLOT ? ['sl'] : []), ...a].join(', ')})`); void n;
+          const n = fresh(callee.results[0], `${cname(callee.name)}(${['fl', ...(SLOT ? ['sl'] : TS ? ['sl', 'tb', 'len'] : []), ...a].join(', ')})`); void n;
         } else {
           const outs = callee.results.map((t) => { const n = 't' + (tn++); declare(t, n); return { n, t }; });
-          emit(`${cname(callee.name)}(${['fl', ...(SLOT ? ['sl'] : []), ...a, ...outs.map((o) => '&' + o.n)].join(', ')});`);
+          emit(`${cname(callee.name)}(${['fl', ...(SLOT ? ['sl'] : TS ? ['sl', 'tb', 'len'] : []), ...a, ...outs.map((o) => '&' + o.n)].join(', ')});`);
           outs.forEach((o) => stack.push(o));
         }
         emit(`if (fl) ${retStmt()}`);
@@ -399,7 +441,7 @@ function translate(f) {
           }
           break;
         }
-        if (SLOT && (m = op.match(/^(i32|i64)\.(rem|div)_([su])$/))) {
+        if ((SLOT || TS) && (m = op.match(/^(i32|i64)\.(rem|div)_([su])$/))) {
           const t = m[1]; const b = pop(t); const a = pop(t); const S = sgn[t]; const U = CT[t];
           emit(`if (${b} == 0) { fl = 1u; ${retStmt()} }`);
           const minv = t === 'i32' ? '0x80000000u' : '0x8000000000000000ull'; const m1 = t === 'i32' ? '0xffffffffu' : '0xffffffffffffffffull';
@@ -426,7 +468,7 @@ const parts = [
   '#include <stdint.h>',
   '#include <math_constants.h>',
 ];
-if (SLOT) {
+if (SLOT || TS) {
   const KM = new WebAssembly.Instance(new WebAssembly.Module(readFileSync(wasmPath)), {}).exports;
   for (const [name, len] of Object.entries(TABLES)) {
     if (!globals[name]) continue;

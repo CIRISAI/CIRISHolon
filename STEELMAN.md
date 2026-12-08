@@ -119,10 +119,10 @@ The read taken relative to itself: the one operation every floor uses, defined o
 
 **The picture.** A lighthouse turns, and once a turn it is looked at. Between looks the beam is everywhere it could be; at a look it is somewhere. What you record depends on when in the turn you look, on what you look along, and on whether you look before the lamp has moved or after. The look itself is always the same act.
 
-**In plain words.** A frame is a travel and then a read. The read is a meeting between a thing and the bath it sits in. On a thing's flavour vector it is a damping about an axis, `R_n(e) = e I + (1 - e) n n^T`: it keeps what lies along the axis `n` and the share `e` of what lies across. Underneath it is reversible: `R_n(cos 2 theta)` is the mixture, with weights `cos^2 theta` and `sin^2 theta`, of doing nothing and a half-turn about `n`, which is one reversible step of the thing with a fresh bath, the bath not kept. The class is every read, over all axes and strengths.
+**In plain words.** A frame is a travel and then a read. The read is a meeting between a thing and the bath it sits in. On a thing's flavour vector it is a damping about an axis, `R_n(e) = e I + (1 - e) n n^T`: it keeps what lies along the axis `n` and the share `e` of what lies across, its keep; a stronger read keeps less. Underneath it is reversible: `R_n(cos 2 theta)` is the mixture, with weights `cos^2 theta` and `sin^2 theta`, of doing nothing and a half-turn about `n`, which is one reversible step of the thing with a fresh bath, the bath not kept. The class is every read, over all axes and strengths.
 
 - **What holds for every read.** A read leaves exactly one direction alone, its axis (`read_axis`,
-  `read_fixes_iff`). Reads about one axis compose and their strengths multiply (`read_read`), and no two reads, about any
+  `read_fixes_iff`). Reads about one axis compose and their keeps multiply (`read_read`), and no two reads, about any
   two axes, undo each other (`read_never_undone`). A read is its own adjoint (`read_symm`), so for every travel the
   adjoint of travel-then-read is the adjoint travel after the same read (`read_order_adj`, with `read_order` its case
   of a self-adjoint travel): the step order of antimatter. A read never
@@ -131,7 +131,7 @@ The read taken relative to itself: the one operation every floor uses, defined o
   axis (`read_moved`), so on a walk whose turns do not commute, where a read sits and which axis it reads are one
   coordinate.
 - **Every floor's read is a member of the class.** Read from the engine's source: the flavour carrier's
-  `read_matrix`, axis inclined `60` degrees to the turns' axis, strength `exp(-h)`, once a beat; the two-sector
+  `read_matrix`, axis inclined `60` degrees to the turns' axis, keep `exp(-h)`, once a beat; the two-sector
   `readop`, which on the real states the travel reaches is the read about the perpendicular of its direction, equal
   to the shared function to `3.3e-16` on the referee; and the keystone's plane read, which on the spin at each site
   of the read's plane is `R_n(2 exp(-h) - 1)`, to `8.3e-17`. The copies were written apart, in five files between
@@ -472,7 +472,7 @@ The beat taken in reverse order with its links mirrored pays the same price on e
 
 *Paper 8. Drafted (`papers/8`).*
 
-The read taken relative to the momentum it leaves alone. It rests on two theorems: a read of strength other than
+The read taken relative to the momentum it leaves alone. It rests on two theorems: a read with keep other than
 one fixes exactly the vectors along its axis (`Read.read_fixes_iff`), and the origin of the momentum zone does not
 turn over a beat (`Forced.origin_no_turn`).
 

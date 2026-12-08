@@ -107,3 +107,4 @@ result as written on the day.
 | file | what it was | where its subject is stated now |
 |---|---|---|
 | `STEELMAN.md` | the steelman as a tower of seven papers numbered by the old papers, with the keystone carried inside other sections, before it was arranged as the tower of one walk and one read, floors 0 to 14 | `STEELMAN.md` |
+| `PHILOLOGY_BACKPASS.md` | the backpass of the tower of seven papers, before the read was the ground: no entries for the keep, the class, the floors, the first frame or the words of the debt, and the read's share called its strength | `PHILOLOGY_BACKPASS.md` |

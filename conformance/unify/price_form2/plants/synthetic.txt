@@ -1,0 +1,12 @@
+PLANT P7 reads as stated  IS-32/9 I_hat - I* 9.01e-13 E_A 1.437e-8
+PLANT P6 reads as stated  NOT-32/9 A_hat 3.5554630 delta/E_A 6440.3
+PLANT P8 reads as stated  NOT-PINNED E_A 2.000e-6 delta 1.986e-6 gates true
+PLANT P9 reads as stated  NOT-PINNED red ["M-ORDER", "M-MODE", "M-TRIPLE", "M-ROW"]
+PLANT P10 reads as stated  NOT-PINNED red ["M-ROW"] in_AB -3.000e-5 in_BC -3.000e-5
+PLANT P13 reads as stated  NOT-PINNED s_ax 2.0000e-6 E_A 1.560e-6
+PLANT P15 (1.5 E_A) reads as stated  NOT-PINNED delta/E_A 1.500 gates green true
+PLANT P15 (2.5 E_A) reads as stated  NOT-32/9 delta/E_A 2.500 gates green true
+PLANT P16 reads as stated  M-CORE false ratios 9.9651 10.8669; |K - K'| 6.100e-7 against max(E_core 2.464e-9, nu)
+PLANT P18 reads as stated  NOT-PINNED A: 0.124995 0.124999 in; B: 0.124995 0.124999 in; C: 0.200000 0.200000 OUT; 
+PLANT P17 reads as stated  G-ORDER false
+synthetic plants missed: 0

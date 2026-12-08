@@ -1,0 +1,8 @@
+grace-sched: 193627-272ddd queued: holon:PF2 LJ1-GPU rebuilt binary, peak 3 GB (declared), cap 4.5 GB, low
+grace-sched: 193627-272ddd running (cap 4.5 GB, KSM merge on): ./pf2_job.sh ../../../conformance/unify/price_form2/gates/LJ1_gpu_native_rebuilt.therm.txt node gatel2j_gpu.mjs --bin build_native/l2gpu
+LJ1-GPU point  PASS  852 calls, 852 bit-equal to the referee's pin, 852 to the WASM kernel, error flags 0
+LJ1-GPU dir    PASS  3424 calls, 3424 bit-equal to the referee's pin, 3424 to the WASM kernel, error flags 0
+LJ1-GPU voldir PASS  3424 calls, 3424 bit-equal to the referee's pin, 3424 to the WASM kernel, error flags 0
+LJ1-GPU cal    PASS  3652 calls, 3652 bit-equal to the referee's pin, 3652 to the WASM kernel, error flags 0
+GATE LJ1-GPU (per direction, every lane value of the joint scripts) PASS
+grace-sched: 193627-272ddd done: rc 0, 221 s, need 0.4 GB (memory.peak 0.84, estimate 3)

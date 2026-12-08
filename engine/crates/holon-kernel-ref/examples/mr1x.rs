@@ -203,6 +203,7 @@ fn stage_read_b(lane: &Lane, threads: usize) {
         let mut r1: Vec<f64> = Vec::new();
         let mut dev: f64 = 0.0;
         let mut spared = 0;
+        let mut spared_r = 0;
         let (mut e1max, mut e2max) = (0.0f64, 0.0f64);
         for (k, ((r, e1, e2), c2, g, per)) in modes.iter().zip(&res) {
             let m = k.map(|x| (x * l as f64 / (2.0 * PI)).round() as i64);
@@ -211,6 +212,9 @@ fn stage_read_b(lane: &Lane, threads: usize) {
             dev = dev.max((x - (1.0 - f * c2)).abs());
             if r.first.abs() <= zero {
                 spared += 1;
+            }
+            if r.first.abs() <= zero + *e1 {
+                spared_r += 1;
             }
             e1max = e1max.max(*e1);
             e2max = e2max.max(*e2);
@@ -242,6 +246,7 @@ fn stage_read_b(lane: &Lane, threads: usize) {
         println!("SUMMARY place {}: {} distinct g values; largest relative spread inside one g value: first order {:.3e}, second order {:.3e}", place, groups.len(), s1, s2);
         println!("SUMMARY place {}: Gamma_1 L = {:.6e} .. {:.6e}", place, mn * f * l as f64, mx * f * l as f64);
         let ex = e1max / f;
+        println!("XR3BAR read-b place {} spared by the class-R rule (|first| <= zero + e_first): {}", place, spared_r);
         println!("XR3BAR read-b place {} first/f {:.3e} dev {:.3e} dep1 {:.3e} dep2 {:.3e} s1 {:.3e} s2 {:.3e} GammaL {:.3e} spared_margin {:.3e}",
                  place, ex, ex, e_ratio(mx - mn, 2.0 * ex, mx, ex), e_ratio(smax - smin, 2.0 * e2max, sabs, e2max),
                  spread_e(&|x| (x.0, x.2)), spread_e(&|x| (x.1, x.3)), e1max * l as f64,
@@ -379,6 +384,10 @@ fn stage_read_a(lane: &Lane, threads: usize, l: usize) {
             }
             let rx = rates_lane(lane, &blk, &psi, Channel::A, plane, H);
             out[lc] = rx.r.first;
+            if plant("XR-P24") && lc as i64 != read_class {
+                // plant XR-P24 (amendment 4): the unread classes' Gamma_1 lifted to twice bar + e_row
+                out[lc] = 2.0 * (100.0 * phi + rx.e1);
+            }
             eout[lc] = rx.e1;
         }
         let n = blk.dim();
@@ -413,6 +422,7 @@ fn stage_read_a(lane: &Lane, threads: usize, l: usize) {
     let (mut gmin, mut gmax) = (f64::INFINITY, 0.0f64);
     let mut zmax: f64 = 0.0;
     let (mut emain, mut eone_margin) = (0.0f64, f64::INFINITY);
+    let (mut n_one_r, mut zr_val, mut zr_e) = (0usize, 0.0f64, 0.0f64);
     for (r, cov, off, e) in &res {
         covw = covw.max(*cov);
         offmin = offmin.min(*off);
@@ -426,12 +436,25 @@ fn stage_read_a(lane: &Lane, threads: usize, l: usize) {
         gmax = gmax.max(main);
         zmax = zmax.max(others[0].abs()).max(others[1].abs());
         emain = emain.max(e[read_class as usize]);
+        // amendment 4's class-R rule: each unread class within zero + its own e_first; the read class above distinct + e_first
+        let oth: Vec<usize> = (0..3).filter(|c| *c as i64 != read_class).collect();
+        if main > distinct + e[read_class as usize] && oth.iter().all(|&c| r[c].abs() <= zero + e[c]) {
+            n_one_r += 1;
+        }
+        for &c in &oth {
+            if r[c].abs() > zr_val {
+                zr_val = r[c].abs();
+                zr_e = e[c];
+            }
+        }
         eone_margin = eone_margin.min(main - distinct - e[read_class as usize]);
     }
     println!("modes off the cone: {}; the plane's class 2 sigma mod 3 = {}", modes.len(), read_class);
     println!("AS1 (i): max ||R(F rho F^dag) - F R(rho) F^dag|| / ||rho|| = {:.3e} (zero bar {:.3e}) -> {}", covw, zero, covw <= zero);
     println!("AS1 (ii): smallest copy-basis off-diagonal |<copy|P_on|copy'>| = {:.6e} (f = {:.6e}; distinct bar {:.3e}) -> {}", offmin, 1.0 / (2.0 * l as f64), distinct, offmin > distinct);
     println!("AS1 (iii): modes with class rates (Gamma, 0, 0): {} of {}; read class Gamma_1 in [{:.6e}, {:.6e}]; largest |Gamma_1| of the other two classes {:.3e}", n_one, modes.len(), gmin, gmax, zmax);
+    println!("XR3BAR read-a (iii) count by the class-R rule {} of {}; largest unread |Gamma_1| {:.3e}, bare bar {:.3e}, ratio {:.3}, e_row {:.3e}, bar + e_row {:.3e}", n_one_r, modes.len(), zr_val, zero, zr_val / zero, zr_e, zero + zr_e);
+    println!("XR3BAR read-a (i) value {:.3e}, bare bar {:.3e}, ratio {:.3e}, e_row 2.8e-14, bar + e_row {:.3e}", covw, zero, covw / zero, zero + 2.8e-14);
     println!("XR3BAR read-a (ii) {:.3e} (iii) Gamma_1 {:.3e} main_margin {:.3e}", 16.0 * f64::EPSILON / 2.0 * (1.0 / (2.0 * l as f64)) * 2.0, emain, eone_margin);
 }
 

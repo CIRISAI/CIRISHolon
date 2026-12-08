@@ -13,6 +13,7 @@ PROVED.
   * `f_le_one`         `f ≤ 1` on the cube.
   * `f_eq_one_iff`     `f = 1` on the cube exactly when two coordinates are 1.
   * `speed_sq_le_one`  the bound in the variables of the cube.
+  * `speed_sq_cube`    the speed in the momenta is the cube's quotient, once.
   * `speed_bound`      the bound for the momenta: for all real `k₁ k₂ k₃` with
                        `(cos k₁ cos k₂ cos k₃)² ≠ 1`, the speed squared is at
                        most one.
@@ -105,6 +106,27 @@ theorem speed_sq_le_one {x y z : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) (hy0 : 0 �
   have := f_le_one hx0 hx1 hy0 hy1 hz1
   linarith
 
+/-- **The speed in the momenta is the cube's quotient.** With `sin² k = 1 - cos² k`
+on each axis, the squared group velocity is `num x y z / (1 - x y z)` at
+`x, y, z = cos² k₁, cos² k₂, cos² k₃`. -/
+theorem speed_sq_cube (k₁ k₂ k₃ : ℝ) :
+    ((Real.sin k₁ * Real.cos k₂ * Real.cos k₃) ^ 2
+      + (Real.cos k₁ * Real.sin k₂ * Real.cos k₃) ^ 2
+      + (Real.cos k₁ * Real.cos k₂ * Real.sin k₃) ^ 2)
+      / (1 - (Real.cos k₁ * Real.cos k₂ * Real.cos k₃) ^ 2)
+    = num (Real.cos k₁ ^ 2) (Real.cos k₂ ^ 2) (Real.cos k₃ ^ 2)
+      / (1 - Real.cos k₁ ^ 2 * Real.cos k₂ ^ 2 * Real.cos k₃ ^ 2) := by
+  have s1 : Real.sin k₁ ^ 2 = 1 - Real.cos k₁ ^ 2 := by
+    have := Real.sin_sq_add_cos_sq k₁; linarith
+  have s2 : Real.sin k₂ ^ 2 = 1 - Real.cos k₂ ^ 2 := by
+    have := Real.sin_sq_add_cos_sq k₂; linarith
+  have s3 : Real.sin k₃ ^ 2 = 1 - Real.cos k₃ ^ 2 := by
+    have := Real.sin_sq_add_cos_sq k₃; linarith
+  congr 1
+  · unfold num
+    rw [← s1, ← s2, ← s3]; ring
+  · ring
+
 /-- The isotropic speed bound. For real momenta with `(cos k₁ cos k₂ cos k₃)² ≠ 1`, the squared
 group velocity of `cos ω = cos k₁ cos k₂ cos k₃` is at most one. -/
 theorem speed_bound (k₁ k₂ k₃ : ℝ)
@@ -113,21 +135,9 @@ theorem speed_bound (k₁ k₂ k₃ : ℝ)
       + (Real.cos k₁ * Real.sin k₂ * Real.cos k₃) ^ 2
       + (Real.cos k₁ * Real.cos k₂ * Real.sin k₃) ^ 2)
       / (1 - (Real.cos k₁ * Real.cos k₂ * Real.cos k₃) ^ 2) ≤ 1 := by
-  have s1 : Real.sin k₁ ^ 2 = 1 - Real.cos k₁ ^ 2 := by
-    have := Real.sin_sq_add_cos_sq k₁; linarith
-  have s2 : Real.sin k₂ ^ 2 = 1 - Real.cos k₂ ^ 2 := by
-    have := Real.sin_sq_add_cos_sq k₂; linarith
-  have s3 : Real.sin k₃ ^ 2 = 1 - Real.cos k₃ ^ 2 := by
-    have := Real.sin_sq_add_cos_sq k₃; linarith
-  have hn : (Real.sin k₁ * Real.cos k₂ * Real.cos k₃) ^ 2
-      + (Real.cos k₁ * Real.sin k₂ * Real.cos k₃) ^ 2
-      + (Real.cos k₁ * Real.cos k₂ * Real.sin k₃) ^ 2
-      = num (Real.cos k₁ ^ 2) (Real.cos k₂ ^ 2) (Real.cos k₃ ^ 2) := by
-    unfold num
-    rw [← s1, ← s2, ← s3]; ring
   have hd : (Real.cos k₁ * Real.cos k₂ * Real.cos k₃) ^ 2
       = Real.cos k₁ ^ 2 * Real.cos k₂ ^ 2 * Real.cos k₃ ^ 2 := by ring
-  rw [hn, hd]
+  rw [speed_sq_cube]
   rw [hd] at h
   exact speed_sq_le_one (sq_nonneg _) (Real.cos_sq_le_one k₁) (sq_nonneg _)
     (Real.cos_sq_le_one k₂) (sq_nonneg _) (Real.cos_sq_le_one k₃) h

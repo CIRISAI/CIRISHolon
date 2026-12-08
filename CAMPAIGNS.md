@@ -477,7 +477,12 @@ about any sample of material.
   (R-FAST, as staked); the wall's reflection is not the time boundary's (W-OFF, a miss, factors 26 to 111);
   retracing, the inside momentum line and the fixed-energy line are B0 on one slow pattern. The slab, echo and
   ramp arms wait on a second repair amendment and the long run of one gate. The holds on the bench lines were
-  lifted on 2026-12-07; the bench file is a diagnostic until the ramp gates are green.
+  lifted on 2026-12-07; the bench file is a diagnostic until the ramp gates are green. The run is on main with its
+  records (`DRIFT2_RESULTS*.md`, rulings and amendments 1 to 5). The first-order ramp law's unit test now checks the
+  remainder's order (`p > 3/2` between `eps/2` and `eps`; the remainder is `C eps^2` with `C(1) = |A| v_a^2`, read `0.147`
+  against `0.150`), with a plant at `±2 %` convicted. A ruling is owed on G-RAMP1's `M2` bar away from its 300 held
+  pairs: at long wave and with the gap near `2 pi` the second-order remainder reads `3.7` to `6.9` times `M2 eps^2 / 2`,
+  because `M2` omits the eigenvector projection; the staked read on the held pairs stands (worst `0.185` of its bar).
 - **133. The driven region on the bench (ARRAY-DRIVE-1).** `Drive.lean` drives the interior of a region, not only its
   edges, and the walk has no clock, so a demonstration need not be fast. ARRAY-DRIVE-1
   (`conformance/omega/ARRAY_DRIVE1_STAKE.md`, amendments 1 to 6, branch `omega/array-drive1-run`) runs the drive on

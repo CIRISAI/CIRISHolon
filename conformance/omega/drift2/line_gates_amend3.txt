@@ -1,0 +1,71 @@
+grace-sched: 093136-7d6b5a queued: holon:drift2 line gates, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 093136-7d6b5a waits: memory: needs 3.5 GB for its cap and 2.0 GB plus the 6 GB floor for its expected peak, 4.1 GB projected free once running jobs reach their peaks
+grace-sched: 093136-7d6b5a waits: the critical server:rel062: cargo build --bin is waiting for memory; nothing lower takes memory until it starts (a light job passes once its kind has 3 measured runs that end before it could start)
+grace-sched: 093136-7d6b5a waits: memory: needs 3.5 GB for its cap and 2.0 GB plus the 6 GB floor for its expected peak, 7.4 GB projected free once running jobs reach their peaks
+grace-sched: 093136-7d6b5a running (cap 3.5 GB, KSM merge on): /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/target-drift2/release/examples/drift2 gates --set line
+DRIFT-2 gates threads 8 ring 2048 cells grid 64 frames 63 lattice 32 seeds 64 evals 2000
+GATE G-EPS PASS read 5 bad 0: eps 1e-2 front 1 want 1; eps 1e-5 front 2.5 want 2.5; eps 1e-9 front 4.5 want 4.5; eps 1e-12 front 6 want 6; hard front 4.5 want 4.5 (bar exact)
+GATE G-RED PASS read 36 bad 0: referee vs Walker 1.30e-17, (a) worst 4.41e-15, (b) worst 2.08e-15  (bar 1e-12)
+GATE G-DENSE PASS read 22 bad 0: N block Jacobi vs Taylor 3.33e-16 (1e-13), unitary 6.66e-16 (1e-13); outside bit for bit true; undriven dense 1.1e-16 unitary 6.7e-16; N slab dense 5.6e-16 unitary 2.0e-15; G_4^flat dense 2.2e-16 unitary 1.3e-15; K_2 dense 2.2e-16 unitary 1.7e-3; O2 dense 3.3e-16 unitary 1.1e-15; S2 beat dense 4.4e-16 unitary 2.2e-15; S2T beat dense 1.2e-15 unitary 2.9e-15; WH-A beat dense 3.9e-16 unitary 1.6e-15; WH-B beat dense 6.7e-16 unitary 2.7e-15 (bar 1e-12 dense, 1e-13 unitary and block)
+GATE G-FLUX PASS read 10004 bad 0: 10^4 random bijections (window 64, swaps of reach 4): F constant and 0, worst spread 0; naive shift injective-free true norm change 1.175e-2 (> 1e-3); S2 plain-rule hop norm change 1.6e-15 (1e-13) (bar exact; naive > 1e-3)
+mask N 0 w 0 133.5 s
+GATE G-UNI PASS read 41 bad 0: unitary candidates worst |norm - 1| 4.07e-15; K_R worst |norm - prod| 7.55e-15  (bar 1e-12)
+GATE G-RK PASS read 4 bad 0: K_{L/2} ring taps vs N, one beat, max weight difference 5.77e-15 (bar 1e-12)
+front WH-A 6.0 s
+front WH-B 8.3 s
+GATE G-WH PASS read 22 bad 0: WH-A: norm dev 1.8e-15; beyond 73.5 cells 0e0; weight at 7.00 cells (N=6) 1.564e-2; axis |v|-R_a 2.2e-16 sign mismatches 0 negatives 1; symbol vs line 1.8e-13; zone sup lattice 1.166666666666667 random 1.166054525853714 axis-wave 1.166666666677983 (R_a 1.166666666666667); WH-B: norm dev 2.0e-15; beyond 105.0 cells 0e0; weight at 10.00 cells (N=6) 1.564e-2; axis |v|-R_a 6.7e-16 sign mismatches 0 negatives 2; symbol vs line 8.3e-14; zone sup lattice 1.666666666666668 random 1.666461293901720 axis-wave 1.666666666678817 (R_a 1.666666666666667) (bar norm 1e-12, beyond 0.0, at 6 R_a > 1e-12, |v_a| 1e-9, symbol 1e-12, sup R_a (1 + 1e-12))
+front undriven 5.8 s
+front K_1 lam=0.0125 9.9 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_1 lam=0.0125: at 8 = 1.3776108014668034e-23, five-tap product squared 3.91852225258955e-22, ratio 0.035156
+front K_2 lam=0.0125 11.0 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_2 lam=0.0125: at 13 = 1.2955169142196154e-26, five-tap product squared 3.6849685142644947e-25, ratio 0.035157
+front K_4 lam=0.0125 13.6 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_4 lam=0.0125: at 23 = 1.2416378893568366e-29, five-tap product squared 3.531549217276556e-28, ratio 0.035158
+front K_8 lam=0.0125 29.0 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_8 lam=0.0125: at 43 = 1.2014308222195114e-32, five-tap product squared 3.416547180026395e-31, ratio 0.035165
+front K_1 lam=0.025 14.1 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_1 lam=0.025: at 8 = 1.5173020977088186e-20, five-tap product squared 4.315865099806287e-19, ratio 0.035156
+front K_2 lam=0.025 13.3 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_2 lam=0.025: at 13 = 1.373383685461304e-23, five-tap product squared 3.9064532273538284e-22, ratio 0.035157
+front K_4 lam=0.025 17.9 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_4 lam=0.025: at 23 = 1.2915870581717844e-26, five-tap product squared 3.673618833153938e-25, ratio 0.035158
+front K_8 lam=0.025 26.8 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_8 lam=0.025: at 43 = 1.2380458180176839e-29, five-tap product squared 3.520672066688385e-28, ratio 0.035165
+front K_1 lam=0.05 14.1 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_1 lam=0.05: at 8 = 1.7899156023712297e-17, five-tap product squared 5.09129670202559e-16, ratio 0.035156
+front K_2 lam=0.05 14.6 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_2 lam=0.05: at 13 = 1.498703339250543e-20, five-tap product squared 4.2629135025185464e-19, ratio 0.035157
+front K_4 lam=0.05 17.6 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_4 lam=0.05: at 23 = 1.3565964510164874e-23, five-tap product squared 3.8585247278908797e-22, ratio 0.035158
+front K_8 lam=0.05 27.8 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_8 lam=0.05: at 43 = 1.2759788838635865e-26, five-tap product squared 3.628546992273057e-25, ratio 0.035165
+front D_2 lam=1 8.0 s
+front D_3 lam=2 7.9 s
+front O1 eps=0.0125 12.1 s
+front O2 eps=0.0125 16.8 s
+front O3 eps=0.0125 14.3 s
+front O4 eps=0.0125 15.0 s
+front O1 eps=0.025 12.3 s
+front O2 eps=0.025 13.8 s
+front O3 eps=0.025 10.7 s
+front O4 eps=0.025 9.8 s
+front O1 eps=0.05 10.5 s
+front O2 eps=0.05 10.4 s
+front O3 eps=0.05 10.4 s
+front O4 eps=0.05 10.2 s
+front S2 outside 9.1 s
+GATE G-CONE PASS read 30 bad 0:  (bar beyond N R_a exactly 0.0; at 3 R_a (N = 3) above 0.0 for K_R (amendment 3, A3-1), above 1e-12 for the others)
+GATE G-K-LINE PASS read 4 bad 0: slab = whole row (G_4^flat, G_8^flat, lam 0.05; a packet and a random state on the whole ring), 64 beats, max change of |psi(k)|^2 7.88e-15 (bar 1e-11)
+GATE G-PKT0-LINE PASS read 9 bad 0: free packet, 64 beats, |moved - 3 N_c sum w v| worst 1.90e-12 cells (bar 5e-6 cells)
+GATE G-WRAP-LINE PASS read 3600 bad 0: free packets from the wall runs' start, 400 beats, box 2048 cells: max weight within one cell of the seam 5.08e-22 (bar 1e-9)
+GATE G-WR-WINDOW PASS read 9 bad 0: slab off: reflected-window weight at the read, worst 0.00e0 (bar 1e-9)
+mask N 0 w 8 169.4 s
+mask Flat 4 w 0 0.0 s
+mask Flat 4 w 8 0.0 s
+mask Flat 8 w 0 0.0 s
+mask Flat 8 w 8 0.0 s
+GATE G-WALL0 PASS read 18 bad 0: lam = 0 wall runs (N, G_4^flat, G_8^flat; w 0, 8; three axes; 60 beats) against the free run, bit for bit (bar bit for bit)
+GATES set line green: 13 gates
+seconds 763.4
+PEAK resident memory of this run: 76168 kB
+grace-sched: 093136-7d6b5a done: rc 0, 763 s, need 0.07 GB (memory.peak 0.07, estimate 2)

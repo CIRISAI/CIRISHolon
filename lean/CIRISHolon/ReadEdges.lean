@@ -143,3 +143,23 @@ theorem left_alone_iff_origin (n : Vec) (hn : dot n n = 1) (h2 : n 2 ^ 2 < 1) (e
     exact (mul_eq_zero.mp hz).resolve_left hδ.ne'
   · intro hP
     exact ⟨0, by rw [hP]; simp⟩
+
+/-! ## The antimatter order needs the axis in the real plane -/
+
+/-- The axis's matrix `n · σ = n_x σ_x + n_y σ_y + n_z σ_z`. -/
+noncomputable def pauli (n : Vec) : Matrix (Fin 2) (Fin 2) ℂ :=
+  Matrix.of fun i j =>
+    if i = 0 then (if j = 0 then (n 2 : ℂ) else (n 0 : ℂ) - (n 1 : ℂ) * Complex.I)
+    else (if j = 0 then (n 0 : ℂ) + (n 1 : ℂ) * Complex.I else -(n 2 : ℂ))
+
+/-- **Conjugation fixes the axis's matrix exactly when `n_y = 0`.** -/
+theorem conj_pauli_iff (n : Vec) : (pauli n).map star = pauli n ↔ n 1 = 0 := by
+  constructor
+  · intro h
+    have h01 := congrArg Complex.im (congrFun (congrFun h 0) 1)
+    simp [pauli] at h01
+    first | exact h01 | linarith
+  · intro h
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      first | simp [pauli, h] | (apply Complex.ext <;> simp [pauli, h])

@@ -300,6 +300,13 @@ theorem antimatter_order :
   ⟨fun n e T T' hT v w => Read.read_order_adj n e T T' hT v w,
     fun theta F U hF hU => Locks.antiparticle_frame theta F U hF hU⟩
 
+/-- **Floor 5c. The antimatter order needs the axis in the real plane.** The axis's
+    matrix `n · σ` is fixed by conjugation exactly when `n_y = 0`.
+    Proof: `ReadEdges.conj_pauli_iff`. -/
+theorem antimatter_axis (n : Read.Vec) :
+    (ReadEdges.pauli n).map star = ReadEdges.pauli n ↔ n 1 = 0 :=
+  ReadEdges.conj_pauli_iff n
+
 /-! ## Floor 6. The read relative to the other sector: matter over antimatter
 
 Picture: two runners on the same track, one reading the map before each step and

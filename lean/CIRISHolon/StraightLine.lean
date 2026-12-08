@@ -118,6 +118,7 @@ import Mathlib.Dynamics.PeriodicPts
 import Mathlib.Tactic
 import CIRISHolon.Object
 import CIRISHolon.Locks
+import CIRISHolon.OffsetWalk
 -- import CIRISHolon.Drive  (the full step 10: the faster region)
 
 namespace CIRISHolon.StraightLine
@@ -1270,6 +1271,56 @@ theorem step8_speeds : Step8 := by
     exact cos_three_quarter_sq
   · rw [lat_zero]
     exact cos_zero_sq
+
+/-- **The walk's speed is never more than light's.** The squares of the three
+    velocity components, each the slope of the frame's phase along its axis, sum to
+    at most one wherever the phase turns (`OffsetWalk.speed_bound`). -/
+theorem walk_speed_le_one (k : Axis → ℝ)
+    (h : (Real.cos (k 0) * Real.cos (k 1) * Real.cos (k 2)) ^ 2 ≠ 1) :
+    vel (k 0) (Real.cos (k 1) * Real.cos (k 2)) ^ 2
+      + vel (k 1) (Real.cos (k 0) * Real.cos (k 2)) ^ 2
+      + vel (k 2) (Real.cos (k 0) * Real.cos (k 1)) ^ 2 ≤ 1 := by
+  set c0 := Real.cos (k 0)
+  set c1 := Real.cos (k 1)
+  set c2 := Real.cos (k 2)
+  have a0 : c0 ^ 2 ≤ 1 := Real.cos_sq_le_one _
+  have a1 : c1 ^ 2 ≤ 1 := Real.cos_sq_le_one _
+  have a2 : c2 ^ 2 ≤ 1 := Real.cos_sq_le_one _
+  have hp : (c0 * c1 * c2) ^ 2 ≤ 1 := by
+    have e : (c0 * c1 * c2) ^ 2 = c0 ^ 2 * c1 ^ 2 * c2 ^ 2 := by ring
+    have h01 : c0 ^ 2 * c1 ^ 2 ≤ 1 := by
+      nlinarith [mul_nonneg (sub_nonneg.2 a0) (sq_nonneg c1), sq_nonneg c0]
+    rw [e]
+    nlinarith [mul_nonneg (sub_nonneg.2 h01) (sq_nonneg c2), sq_nonneg c2]
+  have d0 : (c0 * (c1 * c2)) ^ 2 = (c0 * c1 * c2) ^ 2 := by ring
+  have d1 : (c1 * (c0 * c2)) ^ 2 = (c0 * c1 * c2) ^ 2 := by ring
+  have d2 : (c2 * (c0 * c1)) ^ 2 = (c0 * c1 * c2) ^ 2 := by ring
+  have hnn : 0 ≤ 1 - (c0 * c1 * c2) ^ 2 := by linarith
+  rw [vel_sq _ _ (by rw [d0]; exact hnn), vel_sq _ _ (by rw [d1]; exact hnn),
+    vel_sq _ _ (by rw [d2]; exact hnn), d0, d1, d2]
+  have hb := OffsetWalk.speed_bound (k 0) (k 1) (k 2) h
+  have s0 : Real.sin (k 0) ^ 2 = 1 - c0 ^ 2 := Real.sin_sq _
+  have s1 : Real.sin (k 1) ^ 2 = 1 - c1 ^ 2 := Real.sin_sq _
+  have s2 : Real.sin (k 2) ^ 2 = 1 - c2 ^ 2 := Real.sin_sq _
+  have hsame : (Real.sin (k 0) * c1 * c2) ^ 2 + (c0 * Real.sin (k 1) * c2) ^ 2
+      + (c0 * c1 * Real.sin (k 2)) ^ 2
+      = (1 - c0 ^ 2) * (c1 * c2) ^ 2 + (1 - c1 ^ 2) * (c0 * c2) ^ 2
+        + (1 - c2 ^ 2) * (c0 * c1) ^ 2 := by
+    rw [← s0, ← s1, ← s2]; ring
+  rw [hsame] at hb
+  rw [div_add_div_same, div_add_div_same]
+  exact hb
+
+/-- **The modes of period 4 (paper 2, Prop. speeds (c) and t:rest).** Where one
+    cosine vanishes, the frame's phase is a quarter turn and the velocity lies along
+    that axis with square `(c_a c_b)²`; where two vanish, the wave is at rest. -/
+theorem period_four_speed (x y z : ℝ) (hz : Real.cos z = 0) :
+    vel x (Real.cos y * Real.cos z) = 0 ∧ vel y (Real.cos x * Real.cos z) = 0 ∧
+    vel z (Real.cos x * Real.cos y) ^ 2 = (Real.cos x * Real.cos y) ^ 2 ∧
+    (Real.cos x = 0 → vel z (Real.cos x * Real.cos y) = 0) := by
+  refine ⟨by simp [vel, hz], by simp [vel, hz], ?_, fun hx => by simp [vel, hx]⟩
+  rw [vel_sq _ _ (by rw [hz]; norm_num), hz]
+  simp
 
 /-! ## Step 9. Charge is where in the beat you are read. -/
 

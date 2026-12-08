@@ -151,6 +151,17 @@ theorem eight_return_times :
     Proofs: `StraightLine.step7_returns`, `step8_speeds`. -/
 theorem what_comes_back : Step7 ∧ Step8 := ⟨step7_returns, step8_speeds⟩
 
+/-- **Floor 1e. The walk's own velocity never beats light.** The three components of
+    the velocity, each the slope of the frame's phase, have squares summing to at most
+    one. Where one cosine vanishes the wave moves along that axis at `|c_a c_b|`; where
+    two vanish it is at rest.
+    Proofs: `StraightLine.walk_speed_le_one`, `StraightLine.period_four_speed`. -/
+theorem walk_speed (k : Axis → ℝ)
+    (h : (cos (k 0) * cos (k 1) * cos (k 2)) ^ 2 ≠ 1) :
+    vel (k 0) (cos (k 1) * cos (k 2)) ^ 2 + vel (k 1) (cos (k 0) * cos (k 2)) ^ 2
+      + vel (k 2) (cos (k 0) * cos (k 1)) ^ 2 ≤ 1 :=
+  walk_speed_le_one k h
+
 /-! ## Floor 2. The read relative to the beat: charge in thirds
 
 Picture: three-phase power. Three wires, each a third of a turn behind the last.

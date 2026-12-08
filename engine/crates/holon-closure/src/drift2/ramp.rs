@@ -1,4 +1,4 @@
-//! Sections 13 to 17: the ramp curve at mode level (eBelow `|x| = 0.5` the Maclaurin series, its tail summed smallest first (the alternating terms cancel by at most `e^{x^2} < 1.3`)act product of beats, per-beat and per-sub-step drive), the four ramp shapes and their
+//! Sections 13 to 17: the ramp curve at mode level (exact product of beats, per-beat and per-sub-step drive), the four ramp shapes and their
 //! transforms, the first-order law, the long-wave patterns, the Floquet vertices and the textbook model of a switched uniform medium.
 use super::modes::*;
 use super::plant;
@@ -625,15 +625,44 @@ mod tests {
         }
     }
 
+    /// One read of A12's first-order law against the exact product, LIN, per-beat drive, the first-order law scaled by `scale` (1 is the
+    /// law; the plant is `1.02` or `0.98`). Returns the residual `|sqrt(R) - scale eps |A| |F||` at `eps` and its order `p`, the exponent
+    /// of the residual between `eps / 2` and `eps`.
+    ///
+    /// The law's own remainder is second order: `|sqrt(R) - eps |A| |F|| = C(tau) eps^2 (1 + O(eps))`. At `tau = 1` (one beat, the sudden
+    /// overlap `|<u_-(eps)|u_+(0)>|`) `C(1)` is the curvature of the eigenvector path, A11's first-order correction `-eps v_a^2` relative,
+    /// `C(1) = |A| v_a^2` at long wave. An error in the law itself, `scale != 1`, leaves a first-order residual `|scale - 1| eps |A| |F|`.
+    /// `p = 2 + log2(C(eps) / C(eps / 2))` and `p = 1` are the two cases; the bar is their midpoint `3/2`, which correct code crosses only if
+    /// `C` falls by `1 - 2^{-1/2} = 29 %` between `eps / 2` and `eps`. (The example `drift2_first_order_remainder` reads `C` over
+    /// `eps = 0.001 .. 0.032`: at this pattern it moves by at most 15 % per doubling, at `tau = 9`.)
+    fn first_order_read(k: [f64; 3], a: usize, tau: f64, eps: f64, scale: f64) -> (f64, f64) {
+        let om = gap_of(k);
+        let res = |e: f64| (ramp_r(k, a, Shape::Lin, tau, e).sqrt() - scale * e * a_abs(k, a) * f_abs(Shape::Lin, tau, om)).abs();
+        let (r1, r2) = (res(eps), res(eps / 2.0));
+        (r1, (r1 / r2).log2())
+    }
+
+    /// The first-order ramp law (A12) leaves a second-order remainder against the exact product, at a pattern off the held set.
     #[test]
     fn first_order_matches_exact() {
         let k = [0.31, 0.12, -0.22];
         let eps = 0.0125;
-        let om = gap_of(k);
         for tau in [1.0f64, 4.0, 9.0] {
-            let r = ramp_r(k, 0, Shape::Lin, tau, eps).sqrt();
-            let f = eps * a_abs(k, 0) * f_abs(Shape::Lin, tau, om);
-            assert!((r - f).abs() < 1e-3 * eps.max(f), "{} {} {}", tau, r, f);
+            let (res, p) = first_order_read(k, 0, tau, eps, 1.0);
+            assert!(p > 1.5, "tau {} residual {:e} order {}", tau, res, p);
+        }
+    }
+
+    /// Plant: the first-order law off by 2 % either way. The read convicts it at every `tau`.
+    #[test]
+    fn first_order_plant_convicted() {
+        let k = [0.31, 0.12, -0.22];
+        let eps = 0.0125;
+        for scale in [1.02, 0.98] {
+            for tau in [1.0f64, 4.0, 9.0] {
+                let (res, p) = first_order_read(k, 0, tau, eps, scale);
+                assert!(p <= 1.5, "plant {} not convicted at tau {}: residual {:e} order {}", scale, tau, res, p);
+            }
         }
     }
 }

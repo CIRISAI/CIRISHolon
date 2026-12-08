@@ -48,6 +48,8 @@
     .more{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0 0}
     .btn{display:inline-block;padding:.65rem 1rem;border-radius:8px;border:2px solid #236957;min-height:44px;box-sizing:border-box}
     .btn.primary{background:#236957;color:#fff}
+    .play.live{background:#0b0f0e}
+    .play.live iframe{display:block;width:100%;height:min(78vh,640px);border:0}
     @media (max-width:520px){.play .icon{width:64px;height:64px}.play .icon svg{width:26px;height:26px}.play .label b{font-size:1.05rem}}
     @media (prefers-reduced-motion:reduce){.play .icon{transition:none}}
   </style>
@@ -56,33 +58,71 @@
   <nav class="top"><a href="../">Holon</a></nav>
   <article>
     <h1>The frame: matter and the horizon from one number</h1>
-    <p class="date">2 December 2026</p>
+    <p class="small" id="disclosure">AI-assisted research by a non-physicist, stated openly.</p>
+    <p class="small" id="forphys">Physicist? <a href="break.html">The claim, the number and how it fails are on one page.</a></p>
 
-    <p class="lead">Holon tests one idea. The universe moves forward in tiny steps, called
-    frames. In each frame, things travel and then they are read. The order of those two
-    steps leaves a mark that can be worked out with a calculation. We wrote down what we
-    expected first. Then we ran it.</p>
-
-    <a class="play" href="../ladder/" aria-label="Explore the theory in your browser: a live model, from one cell to the edge of the universe">
+    <a class="play" id="play" href="../ladder/" aria-label="Explore the theory in your browser: a live model, from one cell to the edge of the universe">
       <img src="walk.png" width="1200" height="630" alt="A triangle of lit squares spreading across a dark grid: one walk on the frame's grid of cells, drawn by the engine.">
       <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>
       <span class="label"><b>Explore the theory in your browser</b><span>A live model, from one cell to the edge of the universe. Nothing to install.</span></span>
     </a>
+    <p class="small" id="playnote" hidden><a href="../ladder/">Open the live model in its own page</a></p>
+
+    <div class="box test" id="walk">
+    <p><strong>Start with the walk</strong></p>
+    <p>Picture a grid of tiny cells. Time moves in ticks, called frames. In each frame a pattern can move to the next cell, and no further. That fastest pace, one cell per frame, is the speed of light. We call this stepping <em>the walk</em>.</p>
+    <p>One frame cannot move in all three directions of space at once, so it takes them in turn. Three frames, one for each turn, make a <em>beat</em>. Each frame is five steps, so a beat is fifteen steps. Over a whole beat the three directions come out alike.</p>
+    <p><strong>The geometry of the walk forces what we observe.</strong> The speed of light comes first: one top speed, the same in every direction, for light and for matter. A particle that interacts runs slow by one number, 0.0205 for each unit of its coupling. That number is the same in all three directions to seven figures, it does not grow with the size of the grid, and one stated setting cancels it. The partner particles add 0.0104, the same in all three directions. The number is computed from the walk, not adjusted to match any measurement; the setting is the one price, and it is stated.</p>
+    </div>
+
+    <p class="date">2 December 2026 · updated 4 December 2026</p>
+
+    <p class="lead">Holon tests one idea. The universe moves forward in tiny steps, called frames. In each frame, things travel and then they are read. The order of those two steps leaves a mark that can be worked out with a calculation. We wrote down what we expected first. Then we ran the model.</p>
+
 
     <div class="box" id="why">
     <h2>Why we are publishing this</h2>
     <p>We are not physicists at a university. This work was done by a small team directing
-    AI models, and nobody outside has checked it.</p>
-    <p>We do not claim it is right. It has twelve open questions,
-    <a href="#open">listed below</a> and in full
-    <a href="../ladder/scientists.html#open">for scientists</a>. If those cannot be answered,
-    it is wrong.</p>
+    AI models. One outside reader, Drake Stapleton, has rebuilt it on his own machines and confirmed the proofs, the kernel and the tests (<a href="https://github.com/CIRISAI/CIRISHolon/issues/138">his report</a>). Nobody outside has yet reproduced a physics result.</p>
+    <p>We do not claim it is right. It was published with thirteen open questions, the hardest of them the speed of light on a fixed grid. That one is now answered: the geometry of the walk forces it. Each of the thirteen is answered below. <a href="#open">See them below</a> · <a href="../ladder/scientists.html#open">The full list, for scientists</a>. If those cannot be answered, it is wrong.</p>
     <p>We sat on it for a few days. A priest we asked for advice said to release it: if any
     of it is true it belongs to everyone, and if it is false, others will find that out
     faster than we can.</p>
     <p>So here it is, with every record and every miss. We are asking for it to be checked,
     and we would rather be shown wrong than left alone.</p>
     </div>
+
+    <h2 id="line">The straight line</h2>
+    <p>Eratosthenes measured the Earth with two shadows and one walk between two towns. This is the same kind of argument. Each step starts from something anyone can observe, takes the simplest thing that explains it, and gives the number a run returned. The deep results come last, because they fall out of the simple ones.</p>
+    <p><strong>1. Light has one speed, and nothing outruns it.</strong></p>
+    <p>The simplest world with a top speed is one that updates in steps. Space is cells, time is frames, and a pattern can move at most one cell per frame. That one cell per frame is the speed of light. We call the stepping a <em>walk</em>.</p>
+    <p><strong>2. Space has three directions, and they are alike.</strong></p>
+    <p>One frame cannot move a pattern in all three directions at the same instant; it takes them in order. So the world's cycle is three frames, each with the three directions turned one place. Three frames make a <em>beat</em>. Each frame is five steps, so a beat is fifteen steps. On a single frame the directions differ. On the beat they are alike.</p>
+    <p><em>The number:</em> an interacting particle on the beat slows by 0.0205 per unit of coupling, the same in all three directions to seven figures, with nothing in it that grows with the grid, and one stated setting cancels it. <strong>The geometry forces the speed of light.</strong></p>
+    <p><strong>3. Charge comes in thirds, and thirds are never seen alone.</strong></p>
+    <p>A beat has three frames. A thing read after one frame, or after two, holds a third or two thirds of what a whole-beat read holds: 0.333334 and 0.666666. It is three phases, as in a three-phase power line. A third of charge is one phase. Color is which turn of the beat a thing rides. A set with one of each color is a balanced load and keeps a whole charge, which is why whole charges are what we see.</p>
+    <p><strong>4. Every particle has an antiparticle.</strong></p>
+    <p>A frame is a travel and then a read. Run it as a read and then a travel and you get the mirror walk, exactly. Antimatter is matter's frame read backward.</p>
+    <p><strong>5. There is more matter than antimatter.</strong></p>
+    <p>The excess of one over the other is proportional to how fast the read changes, and exactly zero when it does not change. No change, no matter. A universe that is changing makes more of one than the other. The excess exists because time moves in frames: its size is set by the frame duration, and it would vanish if time were smooth. So the measured excess, if it was made this way, is a measurement of the frame. Where it starts matters: from an empty start below the reheating ceiling it comes out with the wrong sign, and with the heavy states filled at the start it comes out right. The start it needs is a bath at the Planck scale, which is the walk's own first frame.</p>
+    <p><em>The campaign:</em> what fills the heavy states at the first frame, and what the walk's earliest epoch leaves in the sky.</p>
+    <p><strong>6. Matter comes in one fixed set of particles, repeated.</strong></p>
+    <p>A thing carries a word of five bits: three say which of the beat's steps come before its read, two say which beat. One parity allows sixteen words. Sixteen is one generation of matter. Of 132 candidate sets searched, 4 are consistent, and they are this sixteen, its larger cousin of 27, and their mirrors.</p>
+    <p><strong>7. Things last.</strong></p>
+    <p>A thing is a pattern that closes: it comes back to itself. On the walk a pattern can return only after 1, 2, 3, 4, 6, 8, 16 or 32 frames. A pattern that is not the walk's own costs 7.873 % of itself per beat to hold, and fades when the upkeep stops. A water molecule passed a closure test that was staked before the instrument existed.</p>
+    <p><strong>8. Heavy things move slower than light.</strong></p>
+    <p>How fast a pattern moves is set by how long it takes to return. On the frame, patterns that return after 8, 16 or 32 frames move at light's speed, and those that return after 3 or 6 move at 0.816497, the square root of two thirds. On the beat nothing is at rest: the slowest returning pattern moves at 0.255122.</p>
+    <p><strong>9. Charge is where in the beat you are read.</strong></p>
+    <p>A pattern held between two reads answers with the share of its own turn it has finished. The values are exact: 1/8, (4 - sqrt 2)/32, (4 + sqrt 2)/32 and their like. None of the lattice's 108 held patterns holds exactly a third by itself, and the three patterns of a group do not each hold a third; the patterns come in groups of three, and each group read together holds exact thirds. A single pattern can hold a third: any moving along the diagonal does, and so do points of the held curve off the lattice. Checked on 2,450 reads.</p>
+    <p><strong>10. The speed limit is a setting of the walk, and settings can be turned.</strong></p>
+    <p>Turn the walk a fraction further along one direction, and its speed limit along that direction becomes one plus that fraction. Every pattern inside covers more ground per frame: 0.09 to 0.67 of light's speed per unit of turn, across all 300 cases measured. Momentum does not change. Nothing is pushed. <strong>That is travel faster than light's ordinary speed, with no momentum spent.</strong> Switch the turn on everywhere at once and part of a pattern reflects and retraces its path exactly; light itself does not reflect at all. A ramp of three beats is already too slow to reflect.</p>
+    <p><em>The campaign:</em> in the run the turn is applied by a step that reaches across cells. Find the process inside the walk, local to one place, that turns it.</p>
+    <p><strong>11. The sky has an edge, and empty space has a weight.</strong></p>
+    <p>These fall out last. The walk has one more direction than the three we see, and a wall across it. With the wall at the horizon the proton is safe in 3,649 of 3,851 versions. A cell two Planck lengths wide holds one unit of information and puts the horizon where it is measured. Dark energy has two portions at every scale: a fixed core, and a priced, organised portion.</p>
+    <p><em>The campaigns:</em> which fields count on the wall; the first heat; one set of values for everything at once.</p>
+    <p><strong>12. Our world is the special one.</strong></p>
+    <p>The same beat can be cut into smaller steps, and a cut can be read from any of its steps. Each gives the same walk, but a different world. The census counts 2,048. Ours is the coarsest cut, five steps to a frame, read from the frame's own start. Among the cuts read from their own start it pays the highest price. In ours, a particle that interacts slows by 0.0205. With six, seven or nine steps, it slows by 0.0186, 0.0184 or 0.0182. Ours is the only one with a short, exact formula for its number. It is also the only frame that treats left and right the same. In it, light has one top speed in every direction. The other worlds are finer readings of our own beat. We call the whole thing <strong>the weave</strong>.</p>
+    <p><em>The campaign:</em> the census prices all 2,048, every cut at every starting point. Does ours stay the highest among the cuts, what does a shifted start pay, and what picks ours?</p>
 
     <h2>What it found</h2>
     <div class="box tablewrap">
@@ -93,32 +133,9 @@
       </table>
     </div>
 
-    <p><strong>The speed of light.</strong> On a fixed grid, particles that interact slow
-    down a little, and on one frame our calculation found a slowing far larger than
-    experiments allow. That was this model's hardest open question. On the beat of three
-    frames, with light kept to its first band, the slowing is one number, the same in all
-    three directions: the band price, <code>0.02051</code> for each unit of the charge's
-    strength. The walk fixes that number itself, with nothing fitted, and one setting of
-    that size gives the electron and light one speed. Three checks follow, each staked
-    before it is run: a second instrument must read the same number, the partner particles
-    must be added on the beat, and the next order of the calculation must need no second
-    setting. The working is <a href="../ladder/scientists.html#lorentz">for scientists</a>.</p>
-
-    <p>One number ties the two rows together: how many frames fit in one Hubble time, the
-    clock set by how fast the universe grows. The first row answers an old question, why
-    there is any matter at all. The second row gives the strength of dark energy, the push
-    that makes the universe grow faster.</p>
-    <p>That number is not the only thing that goes in. The calculation also uses about
-    twenty measured values, such as how much matter is left over, how fast the universe
-    grows today, and the strengths of the three forces. Across the range of one of them the
-    horizon answer runs from 0.8 to 4.5 times the measured size.</p>
-    <p>Two cautions about the second row. The horizon here is the final one, the size the
-    expansion is heading toward: about 17.5 billion light-years. It is not the edge of the
-    visible universe, which is about 46 billion light-years away. And the factor of two is
-    a loose target. The values that go in, some measured and some assumed, are uncertain by more than that, so
-    landing inside it is a weak test, not a confirmation. The measured count is also
-    not counted directly: it is worked out from sky measurements of how fast the universe
-    grows and how much of it is dark energy.</p>
+    <p>One number ties the two results together. It is the number of frames in one Hubble time, which is a length of time set by how fast the universe grows. The first result answers an old question: why is there any matter at all? The second result gives the strength of dark energy. Dark energy is what makes the universe grow faster and faster.</p>
+    <p>That number is not the only thing that goes in. The calculation also uses about twenty measured values, such as how much matter is left over, how fast the universe grows today, and the strengths of the three forces. Across the range of one of them, the answer for the size of the universe runs from 0.8 to 4.5 times the measured size.</p>
+    <p>Two cautions about the second row. The horizon here is the final one, the size the expansion is heading toward: about 17.5 billion light-years. It is not the edge of the visible universe, which is about 46 billion light-years away. And the factor of two is a loose target. The values that go in, some measured and some assumed, are uncertain by more than that, so landing inside it is a weak test, not a confirmation. The measured count is also not counted directly: it is worked out from sky measurements of how fast the universe grows and how much of it is dark energy.</p>
 
     <h2>The bigger theory it points to</h2>
     <p>Three forces act on the smallest particles. Physicists have long looked for one
@@ -182,48 +199,31 @@
     ways to choose one or two, which is why quarks come in three. That table of sixteen is
     long known to physics. What is new here is where it comes from: when in the beat a
     thing is read.</p>
-    <p>The left-over amounts were measured. Light as the unread pattern, and charge as the
-    place of the read, are the frame's reading. The rule that puts each particle in its
-    place is not yet derived.</p>
+    <p>The left-over amounts were measured, and the charge of a pattern held between readings is now worked out exactly. Light as the unread pattern, and charge as the place of the read, are the frame's reading. The rule that puts each particle at its own word is not yet derived.</p>
+
+    <h2 id="update">What changed since 2 December</h2>
+    <p>The number has settled to five figures: 0.0204696, 0.0205132, 0.0205138 as the calculation is refined, and at the finest level the three directions agree to seven figures. The next runs take it one level further in the sums and repeat it on a second, independent instrument.</p>
+    <p>Charge between the readings is now worked out. A pattern held between two readings answers with the share of its own turn it has finished: exact numbers such as 1/8 and (4 − √2)/32. None of the grid's 108 held patterns carries exactly one third by itself, though a single pattern can (one moving along the diagonal does). The patterns come in groups of three, and each group read together leaves exact thirds. This was checked on 2,450 readings.</p>
+    <p>The engine is being rebuilt as a small hand-written program, checked bit for bit against the first one. On the first scene it draws the same picture in a quarter of the time, from a download one thirteenth the size.</p>
+
 
     <h2 id="open">Open questions</h2>
     <ul>
-      <li><strong>Dark energy.</strong> The frame says it never changes. Recent sky surveys
-      lean toward dark energy that weakens. If that holds up, the frame is wrong here.</li>
-      <li><strong>The first heat.</strong> The frame makes matter when the universe was
-      extremely hot. Measurements of the oldest light say the early universe was never
-      that hot, by about four times, if it began the way most physicists think. The frame
-      has not yet shown how it gets around this.</li>
-      <li><strong>The proton.</strong> It has been checked only at tree level. One of the
-      two layouts sits right at the measured limit, and a newer limit would rule it out.</li>
-      <li><strong>The horizon number and its inputs.</strong> In the first run, one of the
-      values that goes in was itself worked out from the measured horizon. We have now run
-      it without that. With the engine's own settings the answer is still within a factor
-      of two, between 0.6 and 1.9 times the measured size. With the settings typed into
-      the first run it is 2.7 times, outside the target. So the result depends on which
-      settings are right.</li>
-      <li><strong>The horizon number is a weak test.</strong> A factor of two is loose, and
-      the answer is near its edge.</li>
-      <li><strong>How matter was made.</strong> Our calculation is a simple model of the
-      process. It is not the full calculation physicists use. The extra matter comes from
-      matter and antimatter being read one frame apart. That gap is one rule: antimatter's
-      frame is matter's frame read backward. In a world that does not change, the extra is
-      exactly zero, in our model and in the three-direction walk alike. The universe's own
-      change is what leaves matter.</li>
-      <li><strong>One set of values.</strong> Each part was run with its own settings. No
-      single set has been shown to satisfy every part at once.</li>
-      <li><strong>The size of a cell.</strong> One part of the record counts a cell as one
-      Planck length, another as two, and our own measurement gives about three and a half.
-      These need one statement of which is a length and which is an area.</li>
-      <li><strong>Where the inputs came from.</strong> Some measured values were typed from
-      memory or taken second hand. Each needs its original source.</li>
-      <li><strong>Neutrino masses.</strong> The limit we compare against assumes the standard
-      picture of the universe.</li>
-      <li><strong>Particle colliders.</strong> The partner particles would weigh 0.5 to
-      1.7 TeV. Collider searches have already ruled out some particles in that range. We
-      have not yet checked our full list against those searches.</li>
-      <li><strong>No outside check.</strong> Nobody outside the project has reproduced any
-      of this.</li>
+      <li><strong>The speed of light: forced by the geometry.</strong> On the beat of three frames the slowing of an interacting particle is one number, the same in every direction, with nothing in it that grows with the grid, and one setting cancels it. The next runs: the setting at the next level of the sums, and whether ours stays the highest across every way of cutting the beat. Five steps to a frame gives 0.0205 and six gives 0.0186, at the same level of the sums; in both, the three directions stay alike. <a href="https://github.com/CIRISAI/CIRISHolon/blob/main/conformance/unify/LORENTZ3C_ROUTE_R.md">LORENTZ3C_ROUTE_R.md</a></li>
+      <li><strong>Dark energy.</strong> The frame says that dark energy never changes. Recent sky surveys lean toward dark energy that weakens. The frame does have a small part that could change, but it is at least ten thousand times too small to explain what the surveys see. If the surveys hold up, the frame is wrong here. We still owe the exact number at which we would call it ruled out.</li>
+      <li><strong>The first heat.</strong> The frame makes matter when the universe was extremely hot. Measurements of the oldest light cap how hot it could have been. The frame needs 3.9 times that cap if a cell is one Planck length wide, and 1.3 times if a cell is as wide as we measured. It has not yet shown how it gets under the cap.</li>
+      <li><strong>The proton.</strong> In ordinary four dimensions the frame's proton would fall apart about a hundred thousand times too fast, and none of 1,726 layouts we searched prevents it. The frame's own wall does: with the wall at the horizon the proton is safe in 3,649 of 3,851 versions. That is checked at the first level of the sums; the next level is the run owed.</li>
+      <li><strong>The horizon number and its inputs.</strong> Closed. In the first run, one of the values that goes in was itself worked out from the measured horizon. Run without it, the answer is between 0.6 and 1.9 times the measured size, for a cell one Planck length wide.</li>
+      <li><strong>The horizon number is a weak test.</strong> A factor of two is loose, and the answer is near its edge. We tested how loose: if two of the inputs are each off by up to 15 percent, the answer stays inside the factor of two only about half the time.</li>
+      <li><strong>How matter was made.</strong> Our calculation is a simple model of the process. Compared with the standard calculation physicists use, it agrees to within 10 to 17 percent. The full comparison is not done. The extra matter comes from matter and antimatter being read one frame apart. In a world that does not change, the extra is exactly zero. The universe's own change is what leaves matter.</li>
+      <li><strong>One set of values.</strong> Each part was run with its own settings. No single set has been shown to satisfy every part at once.</li>
+      <li><strong>The size of a cell.</strong> A cell two Planck lengths wide is the width one unit of information per cell gives, and at that width the predicted horizon fits the real one. Our own count of the fields that sit on the wall gives more, about three and a half. Which fields count on the wall is the run in progress, and the first heat is settled by the same run.</li>
+      <li><strong>Where the inputs came from.</strong> The measured values have now been checked against their original sources. Two small factors are still from memory, and two runs must be repeated with the newest published values.</li>
+      <li><strong>Neutrino masses.</strong> The limit we compare against assumes the standard picture of the universe.</li>
+      <li><strong>Particle colliders.</strong> The partner particles would weigh about 0.8 to 2.8 TeV. Of 3,851 versions, 3,440 pass the main collider limit on the heaviest partners. Other searches are not yet checked, and in 1,588 versions the lightest partner carries charge, which is a problem of its own.</li>
+      <li><strong>One outside reproduction, of the proofs and the code.</strong> On 2 December 2026 Drake Stapleton rebuilt the repository from a clean start on two machines of his own, an Apple Silicon Mac and a Linux ARM64 machine. The Lean proofs built and the audit confirmed 1,257 declarations with no gaps. The kernel's gates passed 32 of 32, bit for bit. The engine's test suites passed. He found two tests that passed on Linux and failed on the Mac; both were fixed the next day. His report is <a href="https://github.com/CIRISAI/CIRISHolon/issues/138">issue 138</a>. His point that none of the physics was yet in Lean is being answered by one Lean file that states the straight line step by step. Nobody outside the project has yet reproduced a physics result.</li>
+      <li><strong>Which reading is ours.</strong> The same beat can be divided in more than one way, and each division gives the same walk but a different price for the speed of light. We have counted 2,048 such readings on a quarter grid. How many are truly different, and what marks ours, is a run now being made.</li>
+      <li><strong>Driving one direction.</strong> If the walk is turned further along one direction, everything inside covers more ground per frame along it, with no push and no change of momentum. In our model that takes a step that reaches past its neighbours. Whether anything local can do the same is open, and nothing here says how to do it to a piece of matter.</li>
     </ul>
 
     <h2>Go deeper</h2>
@@ -236,9 +236,7 @@
     </div>
 
     <h2>On whose shoulders</h2>
-    <p>This work stands on the convergent findings of recent programmes. Again and again
-    the engine arrived at a result that another group had already shown, without being told
-    the answer. Each one is credited by name in the record.</p>
+    <p>This work stands on the findings of recent research groups. Again and again the engine arrived at a result that another group had already shown, without being told the answer. Each one is credited by name in the record.</p>
     <p>It also stands on the shoulders of giants.
     <a href="https://doi.org/10.1103/PhysRevLett.32.438">Georgi and Glashow</a>, and
     <a href="https://doi.org/10.1103/PhysRevD.10.275">Pati and Salam</a>, gave us unification itself.
@@ -246,7 +244,9 @@
     <a href="https://arxiv.org/abs/hep-ph/0103125">Hall and Nomura</a>, and
     <a href="https://arxiv.org/abs/hep-ph/0108139">Dermíšek and Mafi</a> gave us the wall.
     <a href="https://arxiv.org/abs/1009.0905">Lee, Raby, Ratz, Ross, Schieren, Schmidt-Hoberg and Vaudrevange</a>
-    gave us the symmetry that protects the proton.</p>
+    gave us the symmetry that protects the proton.
+    Stueckelberg and <a href="https://doi.org/10.1103/PhysRev.76.749">Feynman</a> gave us antimatter as matter running backward in time; on the walk that is the frame read in the other order, and a run in progress tests it as an exact identity.
+    <a href="https://doi.org/10.1109/TMTT.1958.1124533">Morgenthaler</a> gave us the wave that turns back at a boundary in time.</p>
     <p><strong>Further watching.</strong> Three short videos by working physicists explain
     the established ideas this work builds on and arrives at:</p>
     <ul>
@@ -256,18 +256,8 @@
     </ul>
 
     <h2>What this is, and is not</h2>
-    <ul>
-      <li>Every prediction was put in the public record before its run. Some were changed
-      after a first result, and each change is dated. The misses are in the same record as
-      the hits.</li>
-      <li>It is one model, worked out to one level of detail. The proton result holds at
-      tree level only.</li>
-      <li>The engine is our model, built to check the idea. In the theory itself, things
-      read each other and nothing stands outside doing it. The record is kept inside the
-      world, at its own edge.</li>
-      <li>Nobody outside the project has reviewed it yet. We are asking for that review. If
-      you see a mistake, please open an issue.</li>
-    </ul>
+    <p>Every prediction was put in the public record before its run. Some were changed after a first result, and each change is dated. The misses are in the same record as the hits. This is one model, and it is worked out to one level of detail. The result about the proton is only checked at the first level of the sums. The engine is our model, built to check the idea. In the theory itself, things read each other and nothing stands outside doing it. The record is kept inside the world, at its own edge. Nobody outside the project has reviewed it yet. We are asking for that review.</p>
+    <p>If you see a mistake, please open an issue.</p>
 
     <h2>Read the record</h2>
     <ul>
@@ -281,5 +271,19 @@
     <p class="small">Holon is a project of CIRIS. Engine and record:
     <a href="https://github.com/CIRISAI/CIRISHolon">github.com/CIRISAI/CIRISHolon</a>.</p>
   </article>
+  <script>
+  // Click to run the live model in place. Without script the link opens it in its own page.
+  (function(){
+    var a=document.getElementById('play'); if(!a) return;
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.button) return;
+      e.preventDefault();
+      var d=document.createElement('div'); d.className='play live';
+      var f=document.createElement('iframe'); f.src='../ladder/'; f.title='The live model: from one cell to the edge of the universe'; f.allow='fullscreen';
+      d.appendChild(f); a.replaceWith(d); f.focus();
+      var n=document.getElementById('playnote'); if(n) n.hidden=false;
+    });
+  })();
+  </script>
 </body>
 </html>

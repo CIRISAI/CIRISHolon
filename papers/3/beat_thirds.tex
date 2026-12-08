@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{pgfplots}\pgfplotsset{compat=1.16}
+\usepackage{xurl}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cum}{\operatorname{cum}}
+\begin{document}
+\title{Three frames with the axes cycled: the beat of the palindromic walk, exact thirds, and the turn fraction between steps}
+\author{Eric Moore\\ Independent researcher}
+\date{6 December 2026}
+\maketitle
+
+\begin{abstract}
+Dimensionally split schemes treat the lattice directions unequally within one step, and running the step again with the directions permuted is a standard way to restore their equivalence. For the palindromic split-step walk we study the product of three frames with the axes cycled, the \emph{beat}, and an additive bookkeeping quantity on its fifteen sub-steps whose fractions come out exact. The construction stands on four independent results, credited first: the walk, its band and its speed bound are Cedzich, Joye, Werner and Werner's; cycling the order of the directional sweeps from step to step is Strang's device, used over three directions by Ryu, Jones and Frank; the family of cyclically shifted starts of one step is the time frames of Asb\'oth and Obuse; and three orderings as three colours is Harari's and Shupe's. Cycling the axes carries the beat to itself with its first frame moved to the end, so the beat at the cycled momentum is unitarily conjugate to the beat at the original one. Its half-trace is, with $c_j=\cos k_j$, $\gamma=c_1c_2c_3$, $e_1=\sum c_j$, $e_2=\sum_{i<j}c_ic_j$ and $\tau=\sin k_1\sin k_2\sin k_3$,
+\[\tfrac12\tr P=\gamma^3-\gamma\,(1-\gamma)\,(e_1+e_2)+\tau\,(1-\gamma)^2 ,\]
+which is invariant under every permutation of the axes and every even change of signs, a group of order 24 that is the whole of its symmetry among the 48 signed permutations of the axes, and equals $\cos 3k$ on the axes. We list 36 momenta where the beat is $\pm1$ and prove that they are; that there are no others is a computed result. To each sub-step we attach the turn $g=1-\cos(\text{its full rotation angle})$, and to each place $p$ of the beat the turn fraction $F_k(p)$, the share of the whole-beat turn done before place $p$. For every momentum with nonzero turn, the three cyclically permuted copies read together after one frame and after two hold exactly $1/3$ and $2/3$ of their whole-beat total. These thirds are forced by the count of three alike frames alone: the identity holds for any per-step score that depends only on the step's size and its momentum component, and with the score 1 every single wave holds exactly a third. The walk decides only how the third is shared out among the three copies, and that is what is specific to the turn $1-\cos$. A single copy need not hold a third: at three waves held along the diagonal the fractions after two sub-steps are $1/8$, $(4-2^{1/2})/32$ and $(4+2^{1/2})/32$, after one frame they are irrational, and every fraction on the grid $(\pi/4)\Z^3$ lies in $\Q(2^{1/2})$. The held condition cuts out a curve of momenta, on which the fraction after one frame does pass through $1/3$. Its lattice points on $k=2\pi n/32$ number 108, in 36 cyclic orbits of three, and none of the 108 has fraction $1/3$ after one frame (computed, exact); the same 108 are found at $L=16,24,48,64$, and none at $L=20$. Weighting the turns of one axis by $1+\epsilon$ moves the three frame shares of an orbit by exactly $+z,+z,-2z$, the $-2z$ falling on the frame in which that axis takes the double step; weighting all axes alike moves nothing. In the series this note is floors 2 and 3 of one argument: the read of the opening note \cite{Paper0} taken relative to the beat, where the programme reads the turn fraction as charge, and relative to the closed group of three copies, where it reads the copies as colours.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{Place in the tower.} The notes of this series are the floors of one argument, one walk and one read \cite{Paper0}. The read is defined once there, as the class $R_n(e)=e\,I+(1-e)\,nn^{T}$ on a flavour vector, a damping about an axis $n$ of strength $e$ (\path{lean/CIRISHolon/Read.lean}). This note is two floors. Floor~2 is the read taken relative to the beat: what falls out is that a read at a place holds the share of its own turn a wave has finished at that place, and that the three copies read together hold exact thirds (Theorem~\ref{t:thirds}; \texttt{step3\_thirds} and \texttt{step9\_charge\_between\_reads} of \path{lean/CIRISHolon/StraightLine.lean}). Floor~3 is the read taken relative to the closed group of three copies: the group holds $\tfrac13$ and $\tfrac23$ at every corner that turns, and no lone member does (\texttt{corner\_thirds}, \texttt{corner\_alone} of \path{lean/CIRISHolon/Forced.lean}; Section~\ref{s:reading}). Directly below stands floor~1, the travel alone, which gives one cell per frame and the returning modes \cite{Paper1,Paper2}; directly above stands floor~4, the read relative to the node it meets, which gives the sixteen \cite{Paper5}. The \emph{read at place $p$} of this note is a place in the beat's schedule; the operation taken there is the member $R_n(e)$ of the class on the flavour vector each mode carries, with its axis inclined $60^\circ$ to the turns' axis and strength $e=\exp(-h)$, once a beat after $p$ of the fifteen sub-steps \cite[Section~4]{Paper0}. The turn $g$ of a sub-step sets the angle by which that sub-step advances the flavour vector about the turns' axis (\path{conformance/omega/KERNEL_READ2_STAKE.md}).
+
+\paragraph{The picture.} Hold a cube by two opposite corners and rotate it a third of the way round, about the line through those corners. It looks the same, but the three directions have swapped places: east--west has become north--south, north--south has become up--down, and up--down has become east--west. One frame of the walk gives the three directions different jobs (its spectrum is symmetric; its bookkeeping is not), so do a frame, rotate the cube, do the frame again, rotate, and do it once more. After three frames the cube is back where it started and every direction has done every job once. That is a beat. Now give each step a fixed score, the same rule for every step, and keep a tally of the scores as the beat goes on; the score used in this paper is $1-\cos$ of the angle by which the step rotates, and the paper calls it the turn. Take a wave and two copies of it: the same wave with its three directions renamed once, and renamed twice, the way the cube's rotation renames them. Stop the tally after one frame and add the three copies' tallies together: you have exactly a third of what the beat gives them in full; after two frames, exactly two thirds. This needs nothing but three frames that are alike up to renaming, whatever the score. What the walk decides is how that third is shared out: a single copy on its own need not hold a third, and the values it does hold are worked out below. The rest of the paper states and proves this.
+
+\paragraph{The walk and the beat in two sentences, and the words used.} The walk moves a two-component wave over a cubic lattice by one-direction shifts, each carrying the two eigencomponents of one Pauli matrix opposite ways; one \emph{frame} is the five shifts along directions $0,1,2,1,0$ of sizes half, half, one, half, half a cell, and in momentum space it is a $2\times2$ unitary matrix, which is all this note uses. The \emph{beat} is three frames in a row with the three directions renamed cyclically between them, fifteen shifts in all. A \emph{momentum} (or wave) is a vector $k$, and its two cyclic renamings are its \emph{copies}; the three form an \emph{orbit}. A \emph{place} is a position $0,\dots,15$ in the list of shifts, and a \emph{read} at place $p$ is a stop after $p$ shifts. The \emph{turn} is the score $1-\cos$ of a shift, the \emph{tally} its running sum, and the \emph{fraction} (or share) the tally over its whole-beat total. A \emph{node} is a momentum where the beat is $\pm1$. \emph{Held} is defined in Section~\ref{s:held}.
+
+\paragraph{Whose results these are.} Four results that the beat is built from were reached by others, independently of this work and before it; we count each as a strength of the construction. (1) \emph{The walk is Cedzich, Joye, Werner and Werner's} \cite{CJWW}: their eq.~(5.15) is the frame $\Lambda_{012}$ up to a relabelling of axes and a fixed spin rotation, with the band $\cos\omega=c_0c_1c_2$ (their eq.~5.16) and the bound $|\nabla\omega|\le1$ (eq.~5.17) \cite{Paper2}. (2) \emph{Cycling the sweep order is standard}: Strang's symmetrisation \cite{Strang} is the basic case, and Ryu, Jones and Frank permute the directional passes ``to maintain second-order accuracy'' \cite{RJF}; the palindromic frame over three directions is eq.~(A1) of Fillion-Gourdeau, MacLean and Laflamme \cite{FGML}, and the split-step walk is Kitagawa, Rudner, Berg and Demler's \cite{KRBD}. (3) \emph{The beat started at place $p$ is a time frame} in the sense of Asb\'oth and Obuse \cite{AO}: the cyclically shifted step operators of one walk, all conjugate \cite{HLW}. (4) \emph{Three orderings as three colours} is Harari's \cite{Harari} and Shupe's \cite{Shupe}; the three cyclic copies of a beat are three orderings of one frame, and Theorem~\ref{t:thirds} is their counting in this setting (Section~\ref{s:reading}). What this note adds is what the cycle does on this walk: the beat's closed form and nodes, the exact thirds for every score, the values a single copy holds, and the $+z,+z,-2z$ law.
+
+Split-step quantum walks are products of one-direction steps and are used as lattice schemes for the Weyl and Dirac equations \cite{BB,FGML,DP,ANF}. One such step treats the directions unequally: in the palindromic frame $ABCBA$ the first two directions take two half-steps and the third one whole step. Here we keep the palindromic frame and permute the three axes cyclically, three frames to a beat. The returning modes of the frame, and as computed results those of the beat, were counted in \cite{Paper2}.
+
+The results are these.
+\begin{enumerate}
+\item \textbf{The beat} (Lemma~\ref{l:shift}, Theorem~\ref{t:beat}). Cycling the axes carries the beat's word of fifteen sub-steps to itself with its first frame moved to the end. So $P(\rho k)$ is conjugate to $P(k)$, and more precisely the beat started at place $p$ is carried to the beat at the cycled momentum started at place $p+5$. Its half-trace has the closed form above, and among the signed permutations of the axes its symmetries form the group $T_d$ of order 24, where the frame's half-trace $c_1c_2c_3$ has all 48 signed permutations. The beat is $\pm1$ at 36 listed momenta (Proposition~\ref{p:nodes}).
+\item \textbf{Exact thirds} (Theorem~\ref{t:thirds}). For every $k$ with $\Phi(k)\neq0$, the three cyclic copies read together at places 5 and 10 hold exactly $1/3$ and $2/3$. This is forced by the three alike frames alone and holds for any per-step score that depends only on the step's size and momentum component; with the score 1 every single wave holds exactly a third.
+\item \textbf{A single copy need not hold a third} (Propositions~\ref{p:held} and~\ref{p:values}). This is the part that is specific to the turn $1-\cos$: how the walk shares the third out among the three copies. Explicit values in $\Q(2^{1/2})$ at three held waves; the held momenta form a curve, and the census of its 108 points on the lattice $L=32$, in 36 orbits, none with fraction $\frac13$ after one frame (computed, Table~\ref{tab:F5}).
+\item \textbf{Even and uneven weightings} (Proposition~\ref{p:dial}). The $+z,+z,-2z$ law, exactly, for an orbit.
+\end{enumerate}
+
+\paragraph{What kind of evidence.} Every numbered statement is proved in the text, except where a part is marked \emph{computed}. Computed items are read from runs recorded in \url{https://github.com/CIRISAI/CIRISHolon} at commit \path{875d5fc1}, and each one we use was recomputed independently for this note (Section~\ref{s:verify}). Parts of three statements are also proved in Lean~4 in \path{lean/CIRISHolon/StraightLine.lean} of that repository (quoted in Appendix~\ref{a:lean}). Of Lemma~\ref{l:shift}, only the first claim, that raising every axis by one carries the list of sub-steps to itself with the first block moved to the end (\texttt{beat\_turn}); the conjugations and the equivalence of $P(\rho k)$ and $P(k)$ are proved in the text only. Of Theorem~\ref{t:thirds}, only the case $q=0$ for the turn: the orbit shares $0,\tfrac13,\tfrac23,1$ at places $0,5,10,15$ and the three single shares at place 5 summing to one (\texttt{orbitShare\_five}, \texttt{orbitShare\_ten}, \texttt{colours\_make\_a\_whole}); the identity for every $q$ and for any per-step score is proved in the text only. Of Proposition~\ref{p:values}, the shares at place 2 and that none of the shares at place 5 equals $\tfrac13$ (\texttt{step9\_charge\_between\_reads}). The scope is a specified family of unitary matrices and a specified bookkeeping quantity on them.
+
+\section{Setting}
+
+We use the Pauli matrices $\sigma_0,\sigma_1,\sigma_2$, indexed by the axis $a\in\Z/3$ (the axes $1,2,3$ of \cite{Paper1,Paper2} and of the abstract are here $0,1,2$, as in the code and the Lean file), and write $c_j=\cos k_j$, $s_j=\sin k_j$ for $k=(k_0,k_1,k_2)\in\R^3$. A \emph{sub-step} is a pair $(a,n)$, an axis and a size $n\in\{1,2\}$ in half-cells, with the matrix $e^{-\ii nk_a\sigma_a/2}$.
+
+\paragraph{Frames and the beat.} The frame with axis order $(a,b,c)$ is
+\[\Lambda_{abc}(k)=e^{-\ii k_a\sigma_a/2}\,e^{-\ii k_b\sigma_b/2}\,e^{-\ii k_c\sigma_c}\,e^{-\ii k_b\sigma_b/2}\,e^{-\ii k_a\sigma_a/2},\]
+the sub-steps $(a,1),(b,1),(c,2),(b,1),(a,1)$; $\Lambda_{012}$ is the walk $U=ABCBA$ of \cite{Paper1,Paper2}, which is the walk of \cite[eq.~(5.15)]{CJWW}. A sub-step of size $n$ shifts the two $\sigma_a$-eigencomponents by $n$ half-cells in opposite senses along axis $a$; $k$ is the momentum conjugate to position in cells, and the zone is $k$ modulo $2\pi$ in each component. The \emph{beat} is
+\[P(k)=\Lambda_{201}(k)\,\Lambda_{120}(k)\,\Lambda_{012}(k),\]
+with $\Lambda_{012}$ acting first. In time order its fifteen sub-steps $(a_s,n_s)$, $s=0,\dots,14$, are
+\[(0,1),(1,1),(2,2),(1,1),(0,1)\;\big|\;(1,1),(2,1),(0,2),(2,1),(1,1)\;\big|\;(2,1),(0,1),(1,2),(0,1),(2,1),\]
+and we write $T_s(k)=e^{-\ii n_sk_{a_s}\sigma_{a_s}/2}$, so $P=T_{14}\cdots T_1T_0$. A \emph{place} is an integer $p$; a read at place $p$ falls after the first $p$ sub-steps. Places $0,5,10,15$ are the frame boundaries. For the started beat below, and in the held condition of Section~\ref{s:held}, places are taken modulo 15; for the tallies of Section~\ref{s:thirds} they run over $0,\dots,15$ and are not reduced. The beat started at place $p$ is
+\[P_p(k)=T_{p-1}\cdots T_0\,T_{14}\cdots T_p=W_p\,P\,W_p^{-1},\qquad W_p=T_{p-1}\cdots T_0 ,\]
+so $P_0=P$. All these matrices lie in $SU(2)$; for $M\in SU(2)$ we write $M=m_0-\ii\,\mathbf m\cdot\boldsymbol\sigma$ with $m_0^2+|\mathbf m|^2=1$, and call $\mathbf m/|\mathbf m|$ the \emph{axis} of $M$ when $\mathbf m\neq0$. This is the quaternion $m_0+\mathbf m$, and the product of matrices is the product of quaternions.
+
+\paragraph{The cycle.} Let $\rho(k_0,k_1,k_2)=(k_2,k_0,k_1)$ (the map \texttt{sigma} of the Lean file), so $(\rho k)_{a+1}=k_a$, and let $V=\frac12\bigl(1-\ii(\sigma_0+\sigma_1+\sigma_2)\bigr)$. Then $V\sigma_aV^\dagger=\sigma_{a+1}$: $V$ is the rotation by a third of a turn about $(1,1,1)$, which permutes the axes cyclically. It acts on axes by the rotation $R$ of $\R^3$ with $Re_a=e_{a+1}$, and $R$ fixes $d=(1,1,1)/3^{1/2}$.
+
+\section{The beat}
+
+\begin{lemma}[the shift]\label{l:shift}
+For every $s$ (indices modulo 15, axes modulo 3), $a_{s+5}=a_s+1$ and $n_{s+5}=n_s$. Consequently
+\[V\,T_s(k)\,V^\dagger=T_{s+5}(\rho k),\qquad V\,P_p(k)\,V^\dagger=P_{p+5}(\rho k),\qquad P(\rho k)=W\,V\,P(k)\,V^\dagger\,W^{-1},\]
+with $W=\Lambda_{012}(\rho k)^{-1}$. Each axis takes four sub-steps of size 1 and one of size 2 in the beat, while in the frame $\Lambda_{012}$ axes 0 and 1 take two of size 1 and axis 2 one of size 2.
+\end{lemma}
+\begin{proof}
+The first claim is read off the list: the second block is the first with every axis raised by one, and the third is the second with every axis raised by one, and raising the third block gives the first. Then $VT_s(k)V^\dagger=e^{-\ii n_sk_{a_s}\sigma_{a_s+1}/2}$, and the sub-step $s+5$ has axis $a_s+1$, size $n_s$ and momentum component $(\rho k)_{a_s+1}=k_{a_s}$. Conjugating the product $P_p(k)=T_{p+14}\cdots T_p$ factor by factor gives $T_{p+19}(\rho k)\cdots T_{p+5}(\rho k)=P_{p+5}(\rho k)$. For $p=0$ this is $VP(k)V^\dagger=P_5(\rho k)$, and at the momentum $\rho k$, $P_5=W_5PW_5^{-1}$ with $W_5=T_4\cdots T_0=\Lambda_{012}(\rho k)$; solving for $P(\rho k)$ gives the third identity. The hop counts are read off the list.
+\end{proof}
+
+So cycling the axes is a symmetry of the beat but not of a frame: $V\Lambda_{012}(k)V^\dagger=\Lambda_{120}(\rho k)$, which differs from $\Lambda_{012}(\rho k)$ in general. (The spectra of $\Lambda_{012}(k)$ and $\Lambda_{012}(\rho k)$ agree anyway, since $\tfrac12\tr \Lambda_{012}=c_0c_1c_2$ is symmetric; what the frame lacks is the covariance, and with it the equal treatment of the axes in the bookkeeping of Section~\ref{s:thirds}.)
+
+\begin{theorem}[the beat's half-trace]\label{t:beat}
+Let $\gamma=c_0c_1c_2$, $e_1=c_0+c_1+c_2$, $e_2=c_0c_1+c_0c_2+c_1c_2$ and $\tau=s_0s_1s_2$. Then
+\begin{equation}
+\tfrac12\tr P(k)=\gamma^3-\gamma\,(1-\gamma)\,(e_1+e_2)+\tau\,(1-\gamma)^2 .
+\label{eq:s}
+\end{equation}
+Equivalently $\tfrac12\tr P=\gamma+(1-\gamma)\bigl(\tau(1-\gamma)-\gamma\,\Gamma\bigr)$ with $\Gamma=(1+c_0)(1+c_1)(1+c_2)$. Consequently:
+\begin{enumerate}
+\item[(a)] $\tfrac12\tr P$ is invariant under every permutation of $(k_0,k_1,k_2)$ and under changing the signs of two of them. Changing the sign of one, or of all three, changes it by $-2\tau(1-\gamma)^2$. Of the 48 signed permutations of the axes exactly these 24 (the group $T_d$) leave it invariant, whereas $\tfrac12\tr \Lambda_{012}=\gamma$ is invariant under all 48. (\emph{Computed}: of the 384 maps $k\mapsto Dk+\pi t$ with $D$ a signed permutation and $t\in\{0,1\}^3$, only these 24, with $t=0$, leave it invariant.)
+\item[(b)] On an axis, $k=k_ae_a$, $P(k)=e^{-3\ii k_a\sigma_a}$ and $\tfrac12\tr P=\cos 3k_a$.
+\item[(c)] $P(-k)=\bigl(\Lambda_{012}(k)\Lambda_{120}(k)\Lambda_{201}(k)\bigr)^{-1}$, the inverse of the beat with its frames in the opposite order.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By \cite{Paper1} (or by multiplying out, using that Pauli matrices of different axes anticommute), $\Lambda_{abc}=c_ac_bc_c-\ii\,\mathbf u\cdot\boldsymbol\sigma$ with $u_a=c_bc_cs_a$, $u_b=c_cs_b$, $u_c=s_c$. So all three frames have real part $\gamma$, and their vector parts are
+\[\mathbf u^{(1)}=(c_1c_2s_0,\ c_2s_1,\ s_2),\quad \mathbf u^{(2)}=(s_0,\ c_0c_2s_1,\ c_0s_2),\quad \mathbf u^{(3)}=(c_1s_0,\ s_1,\ c_0c_1s_2)\]
+for $\Lambda_{012}$, $\Lambda_{120}$, $\Lambda_{201}$. For quaternions the real part of $q_3q_2q_1$ is $a_1a_2a_3-a_1\,\mathbf u^{(3)}\!\cdot\mathbf u^{(2)}-a_3\,\mathbf u^{(2)}\!\cdot\mathbf u^{(1)}-a_2\,\mathbf u^{(3)}\!\cdot\mathbf u^{(1)}-\det[\mathbf u^{(3)};\mathbf u^{(2)};\mathbf u^{(1)}]$. Taking $s_0,s_1,s_2$ out of the three columns,
+\[\det[\mathbf u^{(3)};\mathbf u^{(2)};\mathbf u^{(1)}]=\tau\det\begin{pmatrix}c_1&1&c_0c_1\\1&c_0c_2&c_0\\c_1c_2&c_2&1\end{pmatrix}=\tau\,\bigl(-(1-\gamma)+\gamma(1-\gamma)\bigr)=-\tau(1-\gamma)^2 .\]
+The three dot products add to $s_0^2\,c_1(1+c_2+c_1c_2)+s_1^2\,c_2(1+c_0+c_0c_2)+s_2^2\,c_0(1+c_1+c_0c_1)$, and with $s_j^2=1-c_j^2$ this equals $(1-\gamma)(e_1+e_2)$, as one sees by expanding both sides as polynomials in $c_0,c_1,c_2$. This proves \eqref{eq:s}. The second form follows from $\Gamma=1+e_1+e_2+\gamma$.
+
+(a) $\gamma$, $e_1$, $e_2$ are symmetric in the $c_j$, and $\tau$ is symmetric in the $s_j$; a sign change of $k_j$ fixes $c_j$ and changes the sign of $s_j$. Every signed permutation outside these 24 is one of the 24 composed with one odd sign change, so it changes $\tfrac12\tr P$ by $-2\tau(1-\gamma)^2$, which is not identically zero (at $k=(\pi/2,\pi/2,\pi/2)$ it is $-2$). So exactly the 24 are symmetries. They are all permutations together with the even sign changes: the group contains reflections (the transpositions) but not $-1$, and it is $T_d$, the symmetry group of the tetrahedron with vertices $(1,1,1)$, $(1,-1,-1)$, $(-1,1,-1)$, $(-1,-1,1)$.
+(b) On the axis the other momenta vanish, every sub-step commutes with every other, and the sizes of the sub-steps on axis $a$ add to $4\cdot1+2=6$ (Lemma~\ref{l:shift}), so the product is $e^{-6\ii k_a\sigma_a/2}=e^{-3\ii k_a\sigma_a}$. Also \eqref{eq:s} with $\gamma=c$, $e_1=c+2$, $e_2=2c+1$, $\tau=0$ gives $4c^3-3c$.
+(c) $\Lambda_{abc}(-k)=\Lambda_{abc}(k)^{-1}$ because $\Lambda_{abc}$ is a palindrome of factors $e^{-\ii\theta\sigma_a}$.
+\end{proof}
+
+\begin{proposition}[nodes]\label{p:nodes}
+$P(k)=\pm1$ at the following 36 momenta modulo $2\pi$: the 8 points of $\{0,\pi\}^3$, with $P=(-1)^{\#\pi}$; the 8 points $(\pm\pi/2,\pm\pi/2,\pm\pi/2)$, with $P=s_0s_1s_2$; the 12 points $(n\pi/3)e_a$, $n\in\{1,2,4,5\}$, with $P=\cos(n\pi)$; and the 8 points $\epsilon\,\theta$ and $\epsilon\,(\pi-\theta)$, where $\epsilon\in\{\pm1\}^3$ has $\epsilon_0\epsilon_1\epsilon_2=-1$ and $\theta\in(0,\pi/2)$ has $\sin\theta=\cos^2\theta=(5^{1/2}-1)/2$, with $P=-1$. That there are no other momenta with $P(k)=\pm1$ is \emph{computed}.
+\end{proposition}
+\begin{proof}
+In $SU(2)$, $P=\pm1$ iff $\tfrac12\tr P=\pm1$. On $\{0,\pi\}^3$, $\tau=0$ and $\gamma=\pm1$; if $\gamma=1$, \eqref{eq:s} gives 1, and if $\gamma=-1$ then one or three of the $c_j$ are $-1$, so $e_1+e_2=0$ and \eqref{eq:s} gives $-1$. At $(\pm\pi/2)^3$, $\gamma=e_1=e_2=0$ and \eqref{eq:s} gives $\tau$. On the axes use Theorem~\ref{t:beat}(b). At $\epsilon\theta$ put $t=\sin\theta$, so $c_j=c=\cos\theta$, $c^2=t$, $t^2=1-t$ and $\tau=-t^3$; then $\gamma=c^3$, $e_1=3c$, $e_2=3t$, and \eqref{eq:s} reduces, using $c^2=t$ and $t^2=1-t$, to $-1$. At $\epsilon(\pi-\theta)$ every $c_j$ is $-c$ and $\tau$ is unchanged, and the same reduction gives $-1$.
+\end{proof}
+
+The completeness part rests on a primary decomposition over $\Q$ of the ideal of the vector part of $P$ (26 zero-dimensional primes with 36 real points, and one curve with no real point; the data are in Appendix~\ref{a:nodes}) and on two point searches; our own multistart search (Section~\ref{s:verify}) finds the same 36 and no others. The signs are $+1$ at 14 nodes and $-1$ at 22. By contrast $\Lambda_{012}=\pm1$ only on $\{0,\pi\}^3$, since $\gamma=\pm1$ forces every $c_j=\pm1$. Under $T_d$ the 36 fall into 10 orbits of sizes $1,6,6,3,3,1,4,4,4,4$.
+
+\section{The turn fraction and exact thirds}\label{s:thirds}
+
+\begin{definition}
+The \emph{turn} of sub-step $s$ at momentum $k$ is
+\[g_s(k)=1-\tfrac12\tr\bigl(T_s(k)^2\bigr)=1-\cos(n_sk_{a_s}),\]
+one minus the cosine of the full rotation angle $n_sk_{a_s}$ of $T_s$ acting on $\R^3$ (not the half-angle $n_sk_{a_s}/2$ of its exponent); equivalently $g_s=2\sin^2(n_sk_{a_s}/2)$. For a place $p\in\{0,\dots,15\}$, not reduced modulo 15, put $\cum_k(p)=\sum_{s<p}g_s(k)$ and $\Phi(k)=\cum_k(15)$. When $\Phi(k)\neq0$ the \emph{turn fraction} at place $p$ is $F_k(p)=\cum_k(p)/\Phi(k)$.
+\end{definition}
+
+Since $1-\cos2x=2(1-\cos^2x)$,
+\begin{equation}
+\Phi(k)=4\sum_j(1-c_j)+2\sum_j(1-c_j^2)\ \ge 0,
+\label{eq:Phi}
+\end{equation}
+with equality iff every $c_j=1$, that is iff $k\in(2\pi\Z)^3$. So $\Phi\neq0$ at every momentum other than the origin of the zone. In Lean, \texttt{Phi\_nonneg} and \texttt{Phi\_eq\_zero\_iff} of \path{lean/CIRISHolon/StraightLine.lean} (repository commit \path{aa6970d0}) state that $\Phi\ge0$ and that $\Phi=0$ exactly when every $\cos k_a=1$; the independent reconstruction of Section~\ref{s:verify} proves $\Phi>0$ on the zone without its origin. By Lemma~\ref{l:shift}, $g$ depends only on the conjugacy class of $T_s$, and
+\begin{equation}
+g_{s+5}(\rho k)=g_s(k)\quad\text{for all }s,\qquad\text{hence}\qquad \Phi(\rho k)=\Phi(k).
+\label{eq:gshift}
+\end{equation}
+
+\begin{theorem}[exact thirds]\label{t:thirds}
+For every $k$ and every place $q\in\{0,\dots,5\}$ and $m\in\{0,1,2\}$,
+\[\sum_{j=0}^{2}\cum_{\rho^jk}(5m+q)=m\,\Phi(k)+\sum_{j=0}^{2}\cum_{\rho^jk}(q).\]
+In particular, if $\Phi(k)\neq0$, the \emph{orbit share}
+\[F_O(p)=\frac{\cum_k(p)+\cum_{\rho k}(p)+\cum_{\rho^2k}(p)}{3\,\Phi(k)}\]
+takes the values $0,\ \tfrac13,\ \tfrac23,\ 1$ at $p=0,5,10,15$, and $F_k(5)+F_{\rho k}(5)+F_{\rho^2k}(5)=1$.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:gshift}, $g_s(\rho^jk)=g_{s-5j}(k)$. Hence $\sum_j\cum_{\rho^jk}(p)=\sum_{s<p}h_s$ with $h_s=\sum_{j=0}^2g_{s-5j}(k)$, which depends only on $s$ modulo 5. A block of five consecutive places contributes $\sum_{r=0}^4h_r=\Phi(k)$, since the $15$ terms $g_{r-5j}$ are all the $g_s$. This gives the identity, and with $q=0$ the values $F_O(5m)=m/3$. The last claim is $\sum_j\cum_{\rho^jk}(5)=\Phi(k)$ divided by $\Phi(k)=\Phi(\rho^jk)$.
+\end{proof}
+
+\paragraph{The thirds are forced by the block count.} The proof uses nothing about $g$ except \eqref{eq:gshift}, which holds for any per-step score $g_s(k)=w(n_s,k_{a_s})$ that depends only on the step's size and its momentum component. Summed over the orbit, the first frames of $k,\rho k,\rho^2k$ are the three frames of $k$, so the orbit holds a third at place 5 whatever is counted. With the score $w=1$ (counting sub-steps) every single momentum has $F_k(5)=5/15=\tfrac13$. So the thirds need nothing but three frames that are alike up to renaming the axes; what the walk decides, and what is specific to the turn $1-\cos$, is how the third is shared out among the three copies, which is the subject of the next section. The same argument gives fractions $m/N$ for any word of $N$ blocks that a symmetry of order $N$ shifts by one block.
+
+\section{Held waves: a single copy need not hold a third}\label{s:held}
+
+The read direction of interest is the diagonal $d=(1,1,1)/3^{1/2}$, the axis of the rotation that cycles the axes.
+
+\begin{definition}
+A momentum $k$ is \emph{held at place $p$} if $P_p(k)\neq\pm1$ and the axis of $P_p(k)$ is $\pm d$.
+\end{definition}
+
+The axis of $P_p=W_pPW_p^{-1}$ is the axis of $P$ rotated by the rotation of $\R^3$ that $W_p$ induces, so this is a condition on the beat's eigenvectors as the start of the beat moves through its fifteen places. Why this condition: a matrix of $SU(2)$ other than $\pm1$ has axis $\pm d$ exactly when it commutes with $V$. So $k$ is held at $p$ exactly when $P_p(k)\neq\pm1$ and $VP_p(k)V^\dagger=P_p(k)$, which by Lemma~\ref{l:shift} says $P_{p+5}(\rho k)=P_p(k)$: read at that place, the beat of the wave and the beat of its cyclic copy, started one frame later, are the same matrix and not merely conjugate. The held momenta are those at which the cycle is an exact symmetry of the started beat.
+
+\begin{proposition}\label{p:held}
+(a) $k$ is held at $p$ iff $\rho k$ is held at $p+5$. So the set of held momenta is a union of $\rho$-orbits, and in any $\rho$-invariant set of momenta (the cubic lattice is one) the number held at $p$ depends only on $p$ modulo 5.
+(b) If $k\in(\pi/4)\Z^3$ and $k\notin(2\pi\Z)^3$, then every $g_s(k)$, $\cum_k(p)$, $\Phi(k)$ and $F_k(p)$ lies in $\Q(2^{1/2})$.
+(c) (\emph{computed}) On the lattice $k=2\pi n/32$, $n\in\{0,\dots,31\}^3$, exactly 108 momenta are held at some place. They all lie in $(\pi/4)\Z^3$. None is held at $p=0,5,10$, and $12,20,20,12$ are held at each single place $p\equiv1,2,3,4\pmod5$ (so $3(12+20+20+12)=192$ incidences). They form 36 orbits of three under $\rho$. Of them 36 are held at exactly one place: 8, 2 and 2 at each place $p\equiv2$, $3$ and $4\pmod5$ respectively (in all 24, 6 and 6), and none at a place $p\equiv1$; 60 are held at two places and 12 at three. At 54 of them $\tfrac12\tr P=\tfrac12$ and at 54 it is $-\tfrac12$, so $P$ has order 6 or 3.
+\end{proposition}
+\begin{proof}
+(a) By Lemma~\ref{l:shift}, $P_{p+5}(\rho k)=VP_p(k)V^\dagger$, whose axis is $R$ applied to the axis of $P_p(k)$, and $Rd=d$; also $P_{p+5}(\rho k)=\pm1$ iff $P_p(k)=\pm1$.
+(b) For $k_a\in(\pi/4)\Z$, $\cos k_a\in\{0,\pm1,\pm2^{-1/2}\}$ and $\cos2k_a\in\{0,\pm1\}$, and $\Phi(k)\neq0$ by \eqref{eq:Phi}.
+\end{proof}
+
+The census (c) was recomputed in floating point over all $32^3$ momenta, where every momentum not held has $\sin$ of its angle to $d$ at least $2.19\times10^{-3}$ against the threshold $10^{-9}$, and then exactly in $\Q(2^{1/2})$ on the grid $(\pi/4)\Z^3$, where the axis of $P_p$ is $R(W_p)$ applied to the vector part of $P$ and both have entries in $\Q(2^{1/2})$ (Section~\ref{s:verify}).
+
+\paragraph{The held set is a curve; (c) counts its lattice points.} Being held at a place is two equations on three unknowns, and in the continuum its solutions form curves. Three facts about them (\emph{computed}; the examples are a referee's, refined to 40 digits and reproduced by us). First, off the lattice there are momenta held at place 0, for instance $k_a=(2,\,-1.83368169330,\,-1.89551396277)$. Second, the fraction after one frame passes through $\frac13$ on the curve: with
+\begin{align*}k_b/\pi&=(0.0237027873280,\ 1.6852081983090,\ -0.1745752219205),\\ k_c/\pi&=(0.678291610959,\ -0.940793722071,\ 1.216676348659),\end{align*}
+$k_b$ is held at place 2 and $k_c$ at place 1, each with $F_k(5)=\frac13$ to 40 digits. Third, every diagonal momentum $k=(t,t,t)$ has $\rho k=k$, so $F_k(5)=\frac13$ by Theorem~\ref{t:thirds} itself. So ``a single copy need not hold a third'' is the general statement, and the absence of $\frac13$ in (c) and Table~\ref{tab:F5} is a property of the 108 lattice points. The lattice points are the same 108, all on $(\pi/4)\Z^3$ with the same counts per place, at $L=16$, $24$, $32$, $48$ and $64$, and there are none at $L=20$ (floating point, our run). Which points $2\pi n/L$ lie on the curve for general $L$ is not determined here.
+
+\begin{proposition}[three held waves]\label{p:values}
+Let $A=(\pi/4,\pi/2,-\pi/4)$, $B=(\pi/2,\pi/4,3\pi/4)$ and $C=(\pi/2,-3\pi/4,-\pi/4)$. Then
+\[\Phi(A)=16-4\cdot2^{1/2},\qquad\Phi(B)=\Phi(C)=16,\]
+\[F_A(2)=\tfrac18,\qquad F_B(2)=\frac{4-2^{1/2}}{32},\qquad F_C(2)=\frac{4+2^{1/2}}{32},\]
+\[F_A(5)=\frac{18+2^{1/2}}{56},\qquad F_B(5)=\frac{5-2^{1/2}}{16},\qquad F_C(5)=\frac{5+2^{1/2}}{16}.\]
+None of $F_A(5)$, $F_B(5)$, $F_C(5)$ equals $\tfrac13$. (\emph{Computed}: each of $A$, $B$, $C$ is held at place 2 and at no other place.)
+\end{proposition}
+\begin{proof}
+Write $r=2^{-1/2}$. At $A$, $(c_0,c_1,c_2)=(r,0,r)$ and $(\cos2k_0,\cos2k_1,\cos2k_2)=(0,-1,0)$. The first frame's turns, on the sub-steps $(0,1),(1,1),(2,2),(1,1),(0,1)$, are $1-r,\,1,\,1,\,1,\,1-r$, so $\cum_A(2)=2-r$ and $\cum_A(5)=5-2r$, and \eqref{eq:Phi} gives $\Phi(A)=4(3-2r)+2\cdot2=16-8r$. Then $F_A(2)=(2-r)/(8(2-r))=1/8$ and $F_A(5)=(5-2r)/(16-8r)=(5-2^{1/2})(16+4\cdot2^{1/2})/224=(18+2^{1/2})/56$. At $B$, $c=(0,r,-r)$ and $\cos2k=(-1,0,0)$: the turns are $1,\,1-r,\,1,\,1-r,\,1$ and $\Phi(B)=4\cdot3+2\cdot2=16$. At $C$, $c=(0,-r,r)$, $\cos2k=(-1,0,0)$: the turns are $1,\,1+r,\,1,\,1+r,\,1$ and $\Phi(C)=16$. Each value at place 5 is irrational, so none is $\tfrac13$.
+\end{proof}
+
+By Theorem~\ref{t:thirds}, each of $A,B,C$ is nevertheless one member of an orbit whose three members together hold exactly $\tfrac13$ at place 5. In lattice indices ($k=2\pi n/32$) the three waves are $n=(4,8,28)$, $(8,4,12)$ and $(8,20,28)$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{l|c}
+$F_k(5)$ & number of the 108 held momenta\\\hline
+$3/8$ & 16\\
+$(5\pm2^{1/2})/16$ & 16 each\\
+$(18\pm2^{1/2})/56$ & 12 each\\
+$(10\pm2^{1/2})/28$ & 6 each\\
+$2/9$ & 4\\
+$(7\pm2^{1/2})/18$ & 4 each\\
+$(59\pm5\cdot2^{1/2})/146$ & 4 each\\
+$(14\pm5\cdot2^{1/2})/73$ & 2 each
+\end{tabular}
+
+\medskip
+\begin{tabular}{c|l}
+place & $F_k(p)$ of the one-place momenta held there\\\hline
+2 & $1/8$, $(4-2^{1/2})/32$, $(4+2^{1/2})/32$\\
+3 & $(6-2^{1/2})/32$, $(6+2^{1/2})/32$\\
+4 & $(8-2^{1/2})/32$, $(8+2^{1/2})/32$
+\end{tabular}
+\caption{\emph{Computed}, exact in $\Q(2^{1/2})$. Top: the turn fraction after one frame at the 108 held momenta of the lattice $L=32$; none is $1/3$. Bottom: the fractions at the place where a one-place momentum of the first frame is held. Every orbit of three gives exactly $1/3$ at place 5 (Theorem~\ref{t:thirds}).}
+\label{tab:F5}
+\end{table}
+
+\section{Even and uneven weightings}
+
+Fix an axis $b$ and a real $\epsilon\neq-3$, and weight the turns of axis $b$: $g^\epsilon_s=(1+\epsilon\,[a_s=b])\,g_s$, with $\cum^\epsilon$ and $\Phi^\epsilon$ formed from $g^\epsilon$. For an orbit $O=\{k,\rho k,\rho^2k\}$ with $\Phi(k)\neq0$ define the frame shares
+\[S^\epsilon_m=\frac{\sum_{j=0}^2\bigl(\cum^\epsilon_{\rho^jk}(5m+5)-\cum^\epsilon_{\rho^jk}(5m)\bigr)}{\sum_{j=0}^2\Phi^\epsilon(\rho^jk)},\qquad m=0,1,2,\]
+so that $S^0_m=\tfrac13$ by Theorem~\ref{t:thirds}. Frame $m$ gives the double step to axis $m+2$ (mod 3).
+
+\begin{proposition}[the $+z,+z,-2z$ law]\label{p:dial}
+With $Y_1=\sum_j(1-c_j)$ and $Y_2=\sum_j(1-\cos2k_j)$,
+\begin{align*}
+S^\epsilon_m&=\tfrac13+z\quad\text{for the two frames in which $b$ takes single steps},\\
+S^\epsilon_m&=\tfrac13-2z\quad\text{for the frame in which $b$ takes the double step},
+\end{align*}
+\[z=\frac{\epsilon\,(2Y_1-Y_2)}{3\,\Phi(k)\,(3+\epsilon)}=-\frac{2\epsilon\sum_jc_j(1-c_j)}{3\,\Phi(k)\,(3+\epsilon)},\]
+exactly, for every $\epsilon\neq-3$; $z$ does not depend on $b$. For any combination over several orbits with weights $\lambda_O$ fixed independently of $\epsilon$, numerator and denominator summed separately, the shares move by $+Z,+Z,-2Z$ with the same assignment of frames, for a number $Z$ that again does not depend on $b$. Weighting all three axes by $1+\epsilon$ leaves every $F_k(p)$ of every single momentum unchanged.
+\end{proposition}
+\begin{proof}
+As in Theorem~\ref{t:thirds}, the numerator of $S^\epsilon_m$ is $\sum_{r=0}^4(1+\epsilon[a_{5m+r}=b])\,h_r$, with $h_r=\sum_jg_{r+5j}(k)$. By the list of sub-steps, $h_0=h_1=h_3=h_4=Y_1$ (each axis once at size 1) and $h_2=Y_2$; note $\Phi=4Y_1+Y_2$. In the frame where $b$ has the double step it occupies position 2, so the numerator is $\Phi+\epsilon Y_2$. In each other frame $b$ occupies positions $\{0,4\}$ or $\{1,3\}$, so the numerator is $\Phi+2\epsilon Y_1$. The denominator is the sum of the three numerators, $(3+\epsilon)\Phi$. Hence $S^\epsilon_m-\tfrac13=\epsilon(3x_m-\Phi)/(3\Phi(3+\epsilon))$ with $x_m=Y_2$ or $2Y_1$, and $3Y_2-\Phi=2(Y_2-2Y_1)$, $6Y_1-\Phi=2Y_1-Y_2$. The second form of $z$ uses $1-\cos2k_j=2(1-c_j)(1+c_j)$. For a combination over orbits the denominator is $(3+\epsilon)\sum_O\lambda_O\Phi_O$ and the numerators move by $\epsilon\sum_O\lambda_OY_{2,O}$ or $2\epsilon\sum_O\lambda_OY_{1,O}$, and the same computation applies with $\Phi,Y_1,Y_2$ replaced by these sums. The even weighting multiplies every $g_s$ by $1+\epsilon$ and cancels in each ratio.
+\end{proof}
+
+For a single momentum the pattern fails: at $A$ of Proposition~\ref{p:values}, weighting axis 0 moves the three frame shares at first order by $\epsilon\,(27-37\cdot2^{1/2})/1568$, $\epsilon\,(-29+47\cdot2^{1/2})/1568$ and $\epsilon\,(2-10\cdot2^{1/2})/1568$, which sum to zero but are not in the ratio $1:1:-2$.
+
+\section{The programme's reading: a convergent finding, not used above}\label{s:reading}
+
+The programme from which these notes come reads the turn fraction at a place as an electric charge and the three members of a $\rho$-orbit as three colours, so that Theorem~\ref{t:thirds} says that sets with one of each colour carry charges in exact thirds. Three orderings of one triple as three colour states, with charge a count in thirds, is Harari's \cite{Harari} and Shupe's \cite{Shupe} identification ($TTV$, $TVT$, $VTT$), reached there from constituents and here from the cyclic copies of a beat; Bilson-Thompson \cite{BT} gave their model a topological form. We record the agreement as a convergent finding and credit it. The thirds of Theorem~\ref{t:thirds} are forced by the count of three alike blocks, for any score, so they single out no physical quantity by themselves; no statement of Sections~2--6 uses the reading, and each is about the matrices $T_s$, $P$ and the numbers $g_s$. The walk forces the reading: with the corners of its eight Weyl nodes as the colour bits and the beat as the first weak bit, exactly one of the $65{,}536$ assignments of the second weak bit gives a generation, the beat read against the node's quasi-energy, and the walk's charges select the colour bits, $6$ of $96$ (the companion note on the sixteen \cite{Paper5}, and \path{omega/SIXTEEN_FORCED1_RESULTS.md}). At the walk's eight corners the thirds are checked in Lean (\path{lean/CIRISHolon/Forced.lean}): a corner's whole turn in one beat is $8$ for each momentum equal to $\pi$, so the origin alone does not turn (\texttt{origin\_no\_turn}); at the other seven corners the three copies read together hold exactly $\tfrac13$ and $\tfrac23$ (\texttt{corner\_thirds}); and the members of the one-$\pi$ group, each read alone, hold $\tfrac12$, $\tfrac12$ and $0$ (\texttt{corner\_alone}). The closed group is the object, never the lone copy. On the programme's kernel the corner groups read $0.333334$ and $0.666667$, and in the moving read the beat sector shifts a held share by exactly one unit (\path{unify/WORD_COST_RESULTS.md}). That group read was taken on the kernel's own state: on the kernel's tier WC each of the sixteen words is a state with its own flavour vector, at its corner and in its beat sector (\path{engine/kernel/SPEC_WC.md}), the flavour carrier of floor~2 held on the kernel.
+
+\paragraph{The carrier, and the read on the bare walk.} Where a read sits and which axis it reads are one coordinate. For any step $W$ that is linear and keeps the inner product, $W R_n(e)=R_{Wn}(e)\,W$ (\texttt{read\_moved} of \path{lean/CIRISHolon/Read.lean}; \cite[Proposition~1]{Paper0}), so a read about $n$ placed after a partial walk $W$ is the read about $W^{-1}n$ placed before it. Two staked runs read this on the three-axis walk. KERNEL-READ-1 read it on the bare walk, with the read acting on the spinor's own Bloch vector, where the sub-steps turn about three axes that do not commute: a read placed inside the beat damps along an axis the earlier sub-steps have turned, and so is a different read. In the beat $S_1S_2S_3$ read along the diagonal, $T$ times the change of the read-out is $-29.40711269$ at placements 1 and 2 and $-1.1\times10^{-13}$ at placement 3; placements related by the beat's mirror agree exactly; and a read moved by one whole beat changes nothing, to $10^{-13}$ (32{,}768 modes on $L=32$, read widths summing to 2 over $T=64,128,256$ frames, Richardson on the last two; \path{conformance/omega/KERNEL_READ1_RESULTS.md}). KERNEL-READ-2 read it on the flavour vector carried per mode beside the spinor, where every turn shares one axis, so moving the read turns its axis round that axis and leaves its inclination: on the beat symmetric in the three axes, a read placed after one or two of the axis steps holds $0.333338$ and $0.666683$ of a read after all three, thirds to $0.0025\%$, as staked (turn per beat $\Phi=6$, 4{,}096 modes on $L=16$, axis inclined $60^\circ$, widths $h_t=(2/T)(1.5-t/T)$, $T=128,256,512$, Richardson on the last two; at $\Phi=5$ and $4$ the pairs are $0.333337$, $0.666679$ and $0.333345$, $0.666683$; \path{conformance/omega/KERNEL_READ2_RESULTS.md}). On the same carrier the kernel's present frame order and sizes, $S_1S_2S_3S_2S_1$ with sizes $1,1,2,1,1$, put the four placements at $0.217343$, $0.434718$, $0.566283$, $0.783180$: that beat is its own mirror and is not symmetric in the axes, axes 1 and 2 carrying $0.434$ each and the double step on axis 3 carrying $0.132$. The carrier of floors~2 and~3 is the flavour vector: on it, moving a read moves its axis round the turns' axis and changes nothing that depends on the axis's inclination alone \cite[Section~2]{Paper0}.
+
+\section{Verification}\label{s:verify}
+
+The records cited are in \url{https://github.com/CIRISAI/CIRISHolon} at commit \path{875d5fc1} (Appendix~\ref{a:records}). Independently of the Rust runs, the following scripts (Python; in the folder \path{checks/} of the archive of this note, DOI to be assigned) were run. (i) The quaternion product of the fifteen sub-steps equals the closed forms of the frames and \eqref{eq:s}, symbolically, and at 200 random momenta to $10^{-13}$; the symmetries of Theorem~\ref{t:beat}(a) were checked symbolically. (ii) The identities of Lemma~\ref{l:shift} hold at 100 random momenta and all 15 places to $7\times10^{-16}$, and $V\Lambda_{012}(k)V^\dagger-\Lambda_{012}(\rho k)$ does not vanish. (iii) A multistart minimisation of $1-(\tfrac12\tr P)^2$ from $16^3$ starting points found exactly the 36 nodes of Proposition~\ref{p:nodes}, and the off-axis values $-1$ were confirmed symbolically. (iv) The held census of Proposition~\ref{p:held}(c) at all $32^3$ momenta in floating point, and on $(\pi/4)\Z^3$ in exact $\Q(2^{1/2})$ arithmetic: the same 108 momenta, place counts, orbits, place-set sizes and half-traces, no member with $F_k(5)=\tfrac13$, all 36 orbits exactly at $\tfrac13$ and $\tfrac23$, Table~\ref{tab:F5}, and the values of Proposition~\ref{p:values}. (v) The 384 maps $k\mapsto Dk+\pi t$ of Theorem~\ref{t:beat}(a) at 40 random momenta. (vi) Theorem~\ref{t:thirds} and Proposition~\ref{p:dial} symbolically in the variables $c_j$, $\cos2k_j$, $\epsilon$, for each driven axis. (vii) The held census in floating point at $L=16,20,24,48,64$, and the three continuum examples of Section~\ref{s:held}.
+
+\paragraph{An independent reconstruction.} FormalGen, Marom and Buehler's tool for rebuilding the mechanism of a paper as a composition of maps checked in Lean~4 \cite{FormalGen}, was run on this note's PDF alone, with the model \texttt{openai/gpt-6-astra}, and was never shown the Lean files of this programme. It rebuilt the beat's mechanism as a composition of 8 maps: from the momentum $k=2\pi t$, through the turns of the sub-steps, the frame turns of the three copies and their tallies after one and two frames, to the orbit shares. It proved in Lean that the composition equals the reference it froze from this note, for every $t\in[-\tfrac12,\tfrac12]^3$ other than the origin: 117 theorems, which use only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Among them it proved $\Phi>0$ on that domain (\texttt{repair\_sine\_sum\_pos}). A four-line corollary added to its certificate, \texttt{shares\_are\_thirds}, states that the orbit shares after one and two frames are exactly $\tfrac13$ and $\tfrac23$ there. Both of its reviews against this note, of its physical reference and of its composition, found no discrepancy across 10 relations, 14 evidence items, 4 scales and 10 conditions. It read the thirds as a property of the group of three copies, as this note does (Theorem~\ref{t:thirds}), and it accepted the composition on its first attempt. The certificate, the reviews and the run's record are in \path{conformance/formalgen/paper3/} of the repository. We credit FormalGen with an independent check of Section~\ref{s:thirds}.
+
+\section{Prior work and conclusion}
+
+\paragraph{Prior work, and what was read.} The credits are those of the Introduction: the walk, band and bound \cite{CJWW}; the permuted sweep order \cite{Strang,RJF}; the palindromic frame \cite{FGML}; the split-step walk \cite{KRBD}; time frames \cite{AO} and the conjugacy of the cyclic rotations of a composition \cite{HLW}; lattice Weyl and Dirac walks \cite{BB,DP,ANF}, and isotropic ones built from a lattice symmetry group \cite{BDP}. The order 3 of the cycle is one of the rotation orders allowed by the crystallographic restriction, and it is the rotation of the cube about a body diagonal. We found no earlier statement of the closed form \eqref{eq:s} of the cycled product, the identity of Theorem~\ref{t:thirds} for this walk, or the $+z,+z,-2z$ law of Proposition~\ref{p:dial} stated elsewhere. \emph{Read:} \cite{CJWW}, Section~5.4; \cite{RJF}, Section~2.3; \cite{Harari}; \cite{FGML} and \cite{BB} in the parts used. \emph{Abstract only:} \cite{BT,BDP}. \emph{Not opened, cited by title and bibliographic record:} \cite{Strang,KRBD,AO,HLW,DP,ANF,Shupe}.
+
+\paragraph{Conclusion.} Proved: the shift of the beat under the cycle and its conjugation (Lemma~\ref{l:shift}); the closed form of the beat's half-trace and its symmetry group of order 24 (Theorem~\ref{t:beat}); 36 nodes (Proposition~\ref{p:nodes}); exact thirds for every orbit (Theorem~\ref{t:thirds}); the cyclic structure of the held set and the field $\Q(2^{1/2})$ (Proposition~\ref{p:held}(a,b)); exact irrational fractions at three held waves (Proposition~\ref{p:values}); the $+z,+z,-2z$ law for orbits under a fixed-weight perturbation (Proposition~\ref{p:dial}). Computed: that the 36 nodes are all; that the held set is a curve on which $F_k(5)$ passes through $\tfrac13$; the census of its 108 points on the lattice $L=32$ (and $16,24,48,64$) in 36 orbits, none with fraction $\tfrac13$ after one frame. Not determined here: which lattice points $2\pi n/L$ lie on the held curve for every $L$.
+
+\appendix
+\section{Data for the computed claims, and records}
+\paragraph{The 36 nodes.}\label{a:nodes} In the variables $C_j=\cos k_j$, $S_j=\sin k_j$ the ideal is generated by the three components of the vector part of $P$ (polynomials, by the closed form of the frames in the proof of Theorem~\ref{t:beat}) and $C_j^2+S_j^2-1$, $j=0,1,2$. Its primary decomposition over $\Q$ (Singular, \texttt{primdecGTZ}; record \path{conformance/unify/lorentz3c_runs/geometry/NODES.md}, not rerun for this note) has 26 zero-dimensional primes, whose real points are the 36 of Proposition~\ref{p:nodes}, and one prime of dimension one, on which $C_1(C_2+1)=C_2(C_0+1)=C_0(C_1+1)=-1$. That curve has no real point: with $f(c)=-1/(1+c)$ it reads $C_1=f(C_2)$, $C_2=f(C_0)$; a real $C_1\ge-1$ forces $C_2\ge0$, while $C_2=f(C_0)<0$ for every real $C_0>-1$. We checked numerically that the vector part of $P$ vanishes on this curve at complex points.
+
+\paragraph{The Lean statements.}\label{a:lean} With \texttt{sigma} the map $\rho$, \texttt{share k p} the fraction $F_k(p)$ and \texttt{orbitShare k p} the orbit share $F_O(p)$, the statements cited in Section~1 are, verbatim:
+{\footnotesize\begin{verbatim}
+theorem beat_turn : beat.map turn = frame 1 ++ frame 2 ++ frame 0
+theorem orbitShare_five (k : Axis -> R) (hk : Phi k != 0) : orbitShare k 5 = 1 / 3
+theorem orbitShare_ten (k : Axis -> R) (hk : Phi k != 0) : orbitShare k 10 = 2 / 3
+theorem colours_make_a_whole (k : Axis -> R) (hk : Phi k != 0) :
+    share k 5 + share (sigma k) 5 + share (sigma (sigma k)) 5 = 1
+def Step9 : Prop :=
+  share modeA 2 = 1 / 8 /\ share modeB 2 = (4 - Real.sqrt 2) / 32 /\
+  share modeC 2 = (4 + Real.sqrt 2) / 32 /\
+  (share modeA 5 != 1 / 3 /\ share modeB 5 != 1 / 3 /\ share modeC 5 != 1 / 3) /\
+  (forall k : Axis -> R, Phi k != 0 -> orbitShare k 5 = 1 / 3 /\ orbitShare k 10 = 2 / 3)
+theorem step9_charge_between_reads : Step9
+\end{verbatim}}
+\noindent(Unicode symbols written in ASCII: \texttt{R} for the reals, \texttt{!=}, \texttt{->}, \verb|/\|, \texttt{forall}.) The theorem names carry the programme's reading (Section~\ref{s:reading}); the statements do not depend on it.
+
+\paragraph{Records of the wider programme (not checkable from this note).}\label{a:records} Under \path{conformance/omega/} at the cited commit: the held census is \path{HELD_READS1_RESULTS.md} and \path{HELD_READS1B_RESULTS.md}, the fractions \path{HELD_CHARGE1_RESULTS.md}, the node searches \path{BEAT_CYCLE1_RESULTS.md}; the turn is \texttt{gvec}, \texttt{cum} in \path{engine/crates/holon-closure/src/held_reads.rs}. In \path{DIAL2_RESULTS.md} and \path{COLOUR1_RESULTS.md} the pattern of Proposition~\ref{p:dial} was \emph{measured} for a different perturbation, a periodically modulated drive on the turns of one axis acting on a dissipative carrier whose lattice average weights each momentum by a function of its own $\Phi$: the double-step frame moved by $-2$ times the other two to $0.2\%$, the two single-step frames agreed to $0.4\%$, the response was linear in strength, and driving the three axes alike moved the shares by $9\times10^{-6}$. Proposition~\ref{p:dial} is the static, fixed-weight version of that law; the measured law is its dynamic form, where the weights change with the perturbed $\Phi^\epsilon$ across an orbit, and its derivation is a campaign's run.
+
+\section*{Disclosure}
+AI-assisted research by a non-physicist, stated openly.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Paper0} E.~Moore, The read, paper~0 of this series, repository path \path{papers/0/the_read.pdf} (2026).
+\bibitem{Paper1} E.~Moore, The spherical-cone walk of Cedzich, Joye, Werner and Werner as a palindromic split step, and its offset family: where the isotropic speed bound holds, in preparation (2026).
+\bibitem{Paper2} E.~Moore, Returning modes of the palindromic split-step walk on a periodic lattice: periods, census, speeds and rest, in preparation (2026).
+\bibitem{Paper5} E.~Moore, Five bits of timing on a three-frame beat: one generation of matter as a word, in preparation (2026).
+\bibitem{CJWW} C.~Cedzich, A.~Joye, A.~H.~Werner, R.~F.~Werner, Exponential tail estimates for quantum lattice dynamics, \emph{Ann.\ Henri Poincar\'e} \textbf{27}, 2843--2870 (2026; online 2025), arXiv:2408.02108.
+\bibitem{FGML} F.~Fillion-Gourdeau, S.~MacLean, R.~Laflamme, Algorithm for the solution of the Dirac equation on digital quantum computers, \emph{Phys.\ Rev.\ A} \textbf{95}, 042343 (2017), arXiv:1611.05484.
+\bibitem{BB} I.~Bialynicki-Birula, Weyl, Dirac, and Maxwell equations on a lattice as unitary cellular automata, \emph{Phys.\ Rev.\ D} \textbf{49}, 6920 (1994), arXiv:hep-th/9304070.
+\bibitem{Strang} G.~Strang, On the construction and comparison of difference schemes, \emph{SIAM J.\ Numer.\ Anal.} \textbf{5}, 506 (1968).
+\bibitem{RJF} D.~Ryu, T.~W.~Jones, A.~Frank, Numerical magnetohydrodynamics in astrophysics: algorithm and tests for multi-dimensional flow, \emph{Astrophys.\ J.} \textbf{452}, 785 (1995), arXiv:astro-ph/9505073, Section~2.3.
+\bibitem{BDP} A.~Bisio, G.~M.~D'Ariano, P.~Perinotti, Special relativity in a discrete quantum universe, \emph{Phys.\ Rev.\ A} \textbf{94}, 042120 (2016), arXiv:1503.01017.
+\bibitem{Harari} H.~Harari, A schematic model of quarks and leptons, SLAC-PUB-2310 (1979); \emph{Phys.\ Lett.\ B} \textbf{86}, 83--86 (1979).
+\bibitem{Shupe} M.~A.~Shupe, A composite model of leptons and quarks, \emph{Phys.\ Lett.\ B} \textbf{86}, 87--92 (1979).
+\bibitem{BT} S.~O.~Bilson-Thompson, A topological model of composite preons, arXiv:hep-ph/0503213 (2005).
+\bibitem{AO} J.~K.~Asb\'oth, H.~Obuse, Bulk-boundary correspondence for chiral symmetric quantum walks, \emph{Phys.\ Rev.\ B} \textbf{88}, 121406(R) (2013), arXiv:1303.1199.
+\bibitem{HLW} E.~Hairer, C.~Lubich, G.~Wanner, \emph{Geometric Numerical Integration}, 2nd ed., Springer Series in Computational Mathematics 31, Springer (2006).
+\bibitem{KRBD} T.~Kitagawa, M.~S.~Rudner, E.~Berg, E.~Demler, Exploring topological phases with quantum walks, \emph{Phys.\ Rev.\ A} \textbf{82}, 033429 (2010).
+\bibitem{DP} G.~M.~D'Ariano, P.~Perinotti, Derivation of the Dirac equation from principles of information processing, \emph{Phys.\ Rev.\ A} \textbf{90}, 062106 (2014).
+\bibitem{ANF} P.~Arrighi, V.~Nesme, M.~Forets, The Dirac equation as a quantum walk: higher dimensions, observational convergence, \emph{J.\ Phys.\ A} \textbf{47}, 465302 (2014), arXiv:1307.3524.
+\bibitem{FormalGen} L.~Marom, M.~J.~Buehler, FormalGen: Agentic formalization and verification of physical mechanisms for compositional design, arXiv:2611.41809 (2026).
+\end{thebibliography}
+\end{document}

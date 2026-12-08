@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "ladder.nucleus",
   "name": "inside the atom: the nucleus",
   "plain": "Hydrogen. The nucleus is a DECLARED input of this repository (TIERS.md, the nucleus row: Z, mass, spin, charge radius; nothing here computes it): one proton, drawn at its charge radius, 0.84 fm (CODATA). The cloud is 6000 dots drawn from a seed with the textbook 1s density exp(-2r/a0)/(pi a0^3), a0 = 52.9 pm; it thins to nothing because the atom is that empty. The dots' size and the ring that marks where the proton is are not physical.",
@@ -42,8 +42,13 @@
   "views": [
     {
       "id": "picture",
-      "reads": "the rung's marks at the zoom's metres per pixel",
-      "consumers": [
+      "reads": "the rung's marks at the zoom's metres per pixel"
+    }
+  ],
+  "reads": [
+    {
+      "id": "picture/holon_draw",
+      "readers": [
         {
           "id": "holon_draw",
           "kind": "renderer",
@@ -51,14 +56,22 @@
             "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
             "bound": 1.0,
             "unit": "px"
-          }
+          },
+          "reads": [
+            "picture"
+          ]
         }
-      ]
+      ],
+      "joint": {
+        "is": "single"
+      }
     }
   ],
-  "certificate": {
-    "kind": "none"
-  },
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "draw": {
     "rung": "inside the atom: the nucleus",
     "marks": [

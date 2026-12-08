@@ -1,0 +1,42 @@
+{
+  "expect": ["stake_unscored_as_measured"],
+  "declarations": [
+    {
+      "spec": "ciris/hsl/0",
+      "statement": "cut",
+      "id": "ours",
+      "name": "ours",
+      "plain": "The context these declarations were written in. It fixes nothing a checker can compare.",
+      "kind": "frame",
+      "default": true,
+      "source": [{"path": "standard/vectors/fixture/record.txt"}]
+    },
+    {
+      "spec": "ciris/hsl/0",
+      "statement": "stake",
+      "id": "v.stake",
+      "name": "a vector stake",
+      "plain": "A claim frozen before its run, made to be checked.",
+      "stake": {"path": "standard/vectors/fixture/record.txt", "digest": {"alg": "sha-256", "value": "2ef465caa982d323351b90e6d501fb79375cb07fffddaa4326a062fce6f03c97"}},
+      "frozen_at": "2026-12-01",
+      "branches": [{"id": "low", "line": "1", "says": "the effect is under the bound"}, {"id": "high", "line": "1", "says": "the effect is over the bound"}, {"id": "flat", "line": "2", "says": "the effect does not depend on the setting"}],
+      "state": "not_scored"
+    },
+    {
+      "spec": "ciris/hsl/0",
+      "id": "v.base",
+      "name": "a vector",
+      "plain": "A declaration made to be checked.",
+      "status": "measured",
+      "standing": "rung",
+      "carrier": {"state": "one number"},
+      "step": {"kind": "static"},
+      "below": [],
+      "source": [{"path": "standard/vectors/fixture/record.txt"}],
+      "views": [{"id": "reading", "reads": "the number"}],
+      "reads": [{"id": "reading/momentum", "readers": [{"id": "momentum", "kind": "law", "stated": {"path": "standard/vectors/fixture/law.txt"}, "budget": {"quantity": "defect", "bound": 0.05, "unit": "relative"}, "reads": ["reading"]}], "joint": {"is": "single"}}],
+      "certificates": [{"kind": "bound", "for": {"read": "reading/momentum", "of": "reader", "reader": "momentum"}, "bound": {"value": 0.01, "unit": "relative"}, "basis": "price", "evidence": [{"path": "standard/vectors/fixture/record.txt", "digest": {"alg": "sha-256", "value": "2ef465caa982d323351b90e6d501fb79375cb07fffddaa4326a062fce6f03c97"}}], "stake": "v.stake"}],
+      "regime": "the regime it was declared in"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "expect": ["joint_unstated", "order_missing", "position_unresolved"],
+  "declarations": [
+    {
+      "spec": "ciris/hsl/0",
+      "statement": "cut",
+      "id": "beat.three",
+      "name": "the beat in threes",
+      "plain": "The fifteen places of the beat, taken in groups that are read together.",
+      "kind": "grouping",
+      "cycles": [{"id": "beat", "length": 15, "unit": "step"}],
+      "groups": {"cycle": "beat", "parts": [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12], [13, 14, 15]]},
+      "definition": [{"path": "standard/vectors/fixture/law.txt", "digest": {"alg": "sha-256", "value": "0cd0f09f0d572274d30c613b20ef9a737f984c9f4e347821fe753ee831878063"}}]
+    },
+    {
+      "spec": "ciris/hsl/0",
+      "id": "v.base",
+      "name": "a vector",
+      "plain": "A declaration made to be checked.",
+      "status": "declared",
+      "standing": "rung",
+      "carrier": {"state": "one number"},
+      "step": {"kind": "static"},
+      "below": [],
+      "source": [{"path": "standard/vectors/fixture/record.txt"}],
+      "views": [{"id": "reading", "reads": "the number"}],
+      "reads": [{"id": "reading/pair", "cut": "beat.three", "readers": [{"id": "screen", "kind": "renderer", "budget": {"quantity": "position", "bound": 1.0, "unit": "px"}, "reads": ["reading"], "position": {"cycle": "beat", "at": 16}}, {"id": "momentum", "kind": "law", "stated": {"path": "standard/vectors/fixture/law.txt"}, "budget": {"quantity": "defect", "bound": 0.05, "unit": "relative"}, "reads": ["reading"]}], "joint": {"is": "single"}}],
+      "certificates": [{"kind": "none"}]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "twin.ocean_and_atmosphere",
   "name": "the twin's ocean and atmosphere layer",
   "plain": "The CEWP twin's globe layer for the ocean's colour, the sun's glint and the atmosphere's limb: one shader, with colours and glint chosen for looks. The twin's own claims ledger records it as claim layer-illustration, class MODEL, 'labelled decoration'.",
@@ -26,18 +26,31 @@
   "views": [
     {
       "id": "picture",
-      "reads": "colour drawn over and around the globe",
-      "consumers": [
-        {
-          "id": "twin_page",
-          "kind": "renderer"
-        }
-      ]
+      "reads": "colour drawn over and around the globe"
     }
   ],
-  "certificate": {
-    "kind": "none"
-  },
+  "reads": [
+    {
+      "id": "picture/twin_page",
+      "readers": [
+        {
+          "id": "twin_page",
+          "kind": "renderer",
+          "reads": [
+            "picture"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "draw": {
     "marks": [],
     "label": "decoration, no data"

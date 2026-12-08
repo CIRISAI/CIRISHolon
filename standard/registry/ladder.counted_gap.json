@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "ladder.counted_gap",
   "name": "the counted gap",
   "plain": "Computed live and drawn in 3D: nothing on this record is worked out between one cell and the first rung that is (the one-space-dimension chain, at about 1e-18 m), so this rung only counts. The thread of light is the walk of the rung below, still running (its cloud, its braid and its reach, one cell per frame in every direction), seen from further and further away until it is a point. The faint rings and the dots at their corners are ten, a hundred, a thousand cells out and so ten, a hundred, a thousand frames of light, each drawn while it is wide enough to see. The counts of cells and of frames across the view are the engine's (holon-closure, frame::cells and frame::frames). Nothing is drawn of the vacuum between that the record does not have. Where the first horizon's scene lands it will take part of this stretch.",
@@ -26,8 +26,13 @@
   "views": [
     {
       "id": "picture",
-      "reads": "the rung's marks at the zoom's metres per pixel",
-      "consumers": [
+      "reads": "the rung's marks at the zoom's metres per pixel"
+    }
+  ],
+  "reads": [
+    {
+      "id": "picture/holon_draw",
+      "readers": [
         {
           "id": "holon_draw",
           "kind": "renderer",
@@ -35,14 +40,22 @@
             "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
             "bound": 1.0,
             "unit": "px"
-          }
+          },
+          "reads": [
+            "picture"
+          ]
         }
-      ]
+      ],
+      "joint": {
+        "is": "single"
+      }
     }
   ],
-  "certificate": {
-    "kind": "none"
-  },
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "draw": {
     "rung": "the counted gap",
     "marks": [

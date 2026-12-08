@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "sectors.hbond_network",
   "name": "the hydrogen-bond network",
   "plain": "The web of hydrogen bonds between water molecules. It has its own memory, and the law for how molecules move does not need it.",
@@ -35,8 +35,13 @@
   "views": [
     {
       "id": "bond_counts",
-      "reads": "the per-molecule bond counts",
-      "consumers": [
+      "reads": "the per-molecule bond counts"
+    }
+  ],
+  "reads": [
+    {
+      "id": "bond_counts/momentum_law_50fs",
+      "readers": [
         {
           "id": "momentum_law_50fs",
           "kind": "target",
@@ -48,7 +53,58 @@
             "quantity": "the held-out R² the bond counts add to predicting the change of a molecule's velocity over 50 fs, beyond the velocity itself; the budget is REPLACE-1 G2's β",
             "bound": 0.02,
             "unit": "relative"
-          }
+          },
+          "reads": [
+            "bond_counts"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "bond_counts/own_block",
+      "readers": [
+        {
+          "id": "own_block",
+          "kind": "target",
+          "stated": {
+            "path": "conformance/water_observatory/TSCAN_HBOND_SEARCH_RESULTS.md",
+            "quote": "| S2 bond–velocity cross-block at 5 fs (`< 0.2`) | **0.007, MET** | **0.007, MET** |"
+          },
+          "budget": {
+            "quantity": "the bond–velocity cross-block at 5 fs: how much of the bond block's motion is the velocity's; the bar is the record's stake S2, `< 0.2`",
+            "bound": 0.2,
+            "unit": "relative"
+          },
+          "reads": [
+            "bond_counts"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "momentum_law_50fs",
+          "kind": "target",
+          "stated": {
+            "path": "conformance/replace1/REPLACE1_RESULTS.md",
+            "quote": "(`Δv_com` over 50 fs, velocity kept, molecule folds)"
+          },
+          "budget": {
+            "quantity": "the held-out R² the bond counts add to predicting the change of a molecule's velocity over 50 fs, beyond the velocity itself; the budget is REPLACE-1 G2's β",
+            "bound": 0.02,
+            "unit": "relative"
+          },
+          "reads": [
+            "bond_counts"
+          ]
         },
         {
           "id": "own_block",
@@ -61,36 +117,54 @@
             "quantity": "the bond–velocity cross-block at 5 fs: how much of the bond block's motion is the velocity's; the bar is the record's stake S2, `< 0.2`",
             "bound": 0.2,
             "unit": "relative"
-          }
+          },
+          "reads": [
+            "bond_counts"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "all-atom walks of 128 waters at 299 K, 396 K and a 5 ps walk from 294 K. The closure is the record's S2 at 5 fs; the price is against the momentum change over 50 fs. A derived model of water",
+  "certificates": [
+    {
+      "kind": "closure",
+      "for": {
+        "read": "bond_counts/own_block",
+        "of": "reader",
+        "reader": "own_block"
+      },
+      "bound": {
+        "value": 0.007,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "conformance/water_observatory/TSCAN_HBOND_SEARCH_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "f6aef8612d6f8ec57a00a7adfa8a2868af5895983a059196e1dc59a30c1f2ebd"
+          },
+          "quote": "| S2 bond–velocity cross-block at 5 fs (`< 0.2`) | **0.007, MET** | **0.007, MET** |"
+        },
+        {
+          "path": "conformance/water_observatory/TSCAN_HBOND_SEARCH_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "f6aef8612d6f8ec57a00a7adfa8a2868af5895983a059196e1dc59a30c1f2ebd"
+          },
+          "quote": "S2 MET again, harder: bond–velocity cross-block `0.002` at 5 fs"
         }
       ]
     }
   ],
-  "regime": "all-atom walks of 128 waters at 299 K, 396 K and a 5 ps walk from 294 K. The closure is the record's S2 at 5 fs; the price is against the momentum change over 50 fs. A derived model of water",
-  "certificate": {
-    "kind": "closure",
-    "for": {
-      "view": "bond_counts",
-      "consumer": "own_block"
-    },
-    "bound": {
-      "value": 0.007,
-      "unit": "relative"
-    },
-    "basis": "realised",
-    "evidence": [
-      {
-        "path": "conformance/water_observatory/TSCAN_HBOND_SEARCH_RESULTS.md",
-        "sha256": "f6aef8612d6f8ec57a00a7adfa8a2868af5895983a059196e1dc59a30c1f2ebd",
-        "quote": "| S2 bond–velocity cross-block at 5 fs (`< 0.2`) | **0.007, MET** | **0.007, MET** |"
-      },
-      {
-        "path": "conformance/water_observatory/TSCAN_HBOND_SEARCH_RESULTS.md",
-        "sha256": "f6aef8612d6f8ec57a00a7adfa8a2868af5895983a059196e1dc59a30c1f2ebd",
-        "quote": "S2 MET again, harder: bond–velocity cross-block `0.002` at 5 fs"
-      }
-    ]
-  },
   "tested_against": [
     "momentum_law_50fs"
   ],
@@ -106,8 +180,8 @@
   ],
   "price": {
     "for": {
-      "view": "bond_counts",
-      "consumer": "momentum_law_50fs"
+      "read": "bond_counts/momentum_law_50fs",
+      "reader": "momentum_law_50fs"
     },
     "value": 0.0,
     "null": [
@@ -119,12 +193,18 @@
     "evidence": [
       {
         "path": "conformance/replace1/REPLACE1_RESULTS.md",
-        "sha256": "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6",
+        "digest": {
+          "alg": "sha-256",
+          "value": "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6"
+        },
         "quote": "| `molsearch2_5ps` | `0.3988` (`0.399`) | `+0.0000` (`+0.000`) | `−0.0002 / −0.0001` |"
       },
       {
         "path": "conformance/water_observatory/TSCAN_HBOND_SEARCH_RESULTS.md",
-        "sha256": "f6aef8612d6f8ec57a00a7adfa8a2868af5895983a059196e1dc59a30c1f2ebd",
+        "digest": {
+          "alg": "sha-256",
+          "value": "f6aef8612d6f8ec57a00a7adfa8a2868af5895983a059196e1dc59a30c1f2ebd"
+        },
         "quote": "the bonds' increment to predicting the momentum change beyond the velocity itself is `+0.000` (velocity alone `0.399`)"
       }
     ]

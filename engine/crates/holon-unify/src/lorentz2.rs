@@ -301,3 +301,41 @@ pub fn big_b_y(j: usize, mu: f64, closing: Closing, o: &YOpts, tol: f64) -> (f64
     let b = C::I * sj * C::new(1.0 / vj, 0.0);
     (b.re, b.im)
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// LORENTZ-3D addition (LORENTZ3D_STAKE.md section 7): the same loop at a COMPLEX fugacity, for GY-R2
+// ---------------------------------------------------------------------------------------------------------------------
+
+/// [`pole_coeffs`] at a complex fugacity `z` (the arithmetic is the same; `zn` stays real).
+pub fn pole_coeffs_c(z: C, om: f64, lu: C, ll: C, zn: f64, closing: Closing, swap: bool) -> (C, C) {
+    let n = 1.0 / (2.0 * om.sin());
+    let a = z * C::exp_i(om);
+    let b = z * C::exp_i(-om);
+    let (pu_pole, pl_pole) = if swap { (b, a) } else { (a, b) };
+    let cu = (pu_pole - lu).inv().scale(zn * n);
+    let cl = match closing {
+        Closing::Inside => (pl_pole - ll).inv().scale(zn * n),
+        Closing::Outside => {
+            let t = (a - ll).inv().scale(n) + (C::I * z) * ((ll - a) * (ll - b)).inv();
+            t.scale(zn)
+        }
+    };
+    (cu, cl)
+}
+
+/// [`sigma_y`] (loop plus contact) at the complex fugacity `z` (frame fugacity of the single frame): `sigma_y_c(z, ..)` with `z` real
+/// equals `sigma_y(z, ..)`. Used by LORENTZ-3D's GY-R2, `G1_b(Z) = (1/3) z^-2 sum_{r^3 = 1} r G1_f(z r)`.
+pub fn sigma_y_c(z: C, p: [f64; 3], l: [f64; 3], closing: Closing, o: &YOpts) -> M2 {
+    let k = [p[0] - l[0], p[1] - l[1], p[2] - l[2]];
+    let om = omega(k);
+    let zl = if o.z_one { 1.0 } else { photon_z(l) };
+    let (mut v, s) = photino_vs(l, o.photino_electron);
+    if o.eps {
+        v = [-v[0], -v[1], -v[2]];
+    }
+    let bd = band_vs(v, s);
+    let (cu, cl) = pole_coeffs_c(z, om, bd.lu, bd.ll, o.sel_sign * zl, closing, o.swap_pole);
+    let tm = bd.pu.sc(cu).add(bd.pl.sc(cl));
+    let m = if o.after { su2(v, s).mul(tm).mul(frame(p)) } else { tm };
+    m.sc(C::new(-o.coupling2, 0.0)).add(sigma_y_contact(p, l, o))
+}

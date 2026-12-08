@@ -1,6 +1,6 @@
 # How this was done: the line from the CIRIS Covenant to Holon
 
-Written 3 December 2026 from the git histories of the repositories named below and from the
+Written 4 December 2026 (second writing that day) from the git histories of the repositories named below and from the
 papers' own records. Every dated statement carries the repository and the commit it rests on.
 Where the record does not show something, this says so. Misses, corrections and withdrawn claims
 are in the line with the results, because they are how the work moved.
@@ -25,7 +25,10 @@ agrees with it.
 | July to August 2026 | An outside review; eighteen defects confirmed; the paper corrected in the open | RATCHET, Zenodo |
 | August 2026 | Holon: an engine in which each level of detail is a certified view of the one below | CIRISHolon |
 | November 2026 | A draw engine; a declaration standard; the frame; Internet-Drafts | CIRISHolon, CIRISConstitution |
-| December 2026 | A hand-written WebAssembly kernel, refereed bit for bit | CIRISHolon |
+| 1 December 2026 | A hand-written WebAssembly kernel, refereed bit for bit | CIRISHolon |
+| 2 December 2026 | An outside reproduction of the proofs, the kernel and the engine's tests | CIRISHolon issue 138 |
+| 3 December 2026 | The speed of light: one number on three directions, forced by the geometry of the walk | CIRISHolon |
+| 4 December 2026 | The straight line, ending at the weave; the drive, and its first values | CIRISHolon |
 
 ## 1. The agent and the Covenant (2025)
 
@@ -169,7 +172,7 @@ referee and its kill, before the instrument that tests it exists.
   (`CIRISConstitution@b9a3fe3`): the part of the Constitution that decides what signed
   statements mean, "stated as one function and proved" (`CIRISKernel@37476f4`).
 
-## 8. Holon (August 2026 to now)
+## 8. Holon (August 2026 to 4 December 2026)
 
 - **26 August 2026.** The first commit: "the object as engineering contract, verified"
   (`CIRISHolon@d3993c83`). A holon is a component that is a whole and a part at once. A level of
@@ -209,6 +212,79 @@ referee and its kill, before the instrument that tests it exists.
   in one evening (`CIRISHolon@96fe3b15` to `@88bd57ee`).
 - **2 December 2026.** `STEELMAN.md`: the case at full strength in three layers, each with what
   would end it (`CIRISHolon@3aff4746`).
+- **2 December 2026. An outside reproduction.** Drake Stapleton, answering the page's call for
+  outside review, rebuilds the repository from a clean start at `CIRISHolon@4e0f4b42` on two
+  machines of his own, an Apple Silicon Mac and a Linux ARM64 machine, and files the result as
+  [issue 138](https://github.com/CIRISAI/CIRISHolon/issues/138). The Lean library builds across
+  2,540 jobs and the axiom audit confirms 1,257 declarations with no gaps and only the three
+  standard axioms. The kernel's gates pass 32 of 32, bit-exact on 131,072 values. The engine's
+  suites pass: 80 of 80, 226 of 226 and 34 of 34. Two tests that pass on Linux fail on the Mac,
+  from floating-point differences; both bars are corrected the next day (`@fb011fa9`). He
+  confirms by his own arithmetic how strongly the joining result depends on its inputs, and he
+  writes that the Lean proves the abstract contract while none of the physics is formalised.
+  That last point is the one the straight line's Lean file, begun on 4 December, sets out to
+  answer. His report also carries his own run of a staked board; that stake is blind, so that
+  part was not read here. The reproduction covers the repository as it stood on 2 December. The
+  results of 3 and 4 December came after it.
+- **3 December 2026.** The speed of light. On a grid the three directions are not alike, and an
+  interacting particle should show it. The beat, three frames with the directions turned one
+  place, is read at one loop with no regulator: the particle slows by `0.02051` per unit of
+  coupling, one number on all three directions (`CIRISHolon@a57d1a6c`). The reversed beat pays the
+  same price (`@e63487f9`). The same day the speed of each returning pattern is staked alone and
+  read: patterns that return after 8, 16 or 32 frames move at light's speed, those that return
+  after 3 or 6 at the square root of two thirds (`@6f49019d`, `@92859afa`). Patterns held between
+  two reads are staked and found: 108 of them, free between the words and none at them
+  (`@31f9c6b2`, `@fa45399e`).
+- **4 December 2026, before dawn.** The charge of a held pattern is the share of its own turn it
+  has finished, exact: `1/8`, `(4 - sqrt 2)/32`, `(4 + sqrt 2)/32`. None of the lattice's 108 held patterns holds a
+  third by itself; the groups of three do (`CIRISHolon@99d41da9`, `@f5fc591d`). The beat is cut in other
+  places and the price changes with the cut while the directions stay alike: `0.020470`,
+  `0.018619`, `0.018403`, `0.018175` (`@d9473c49`). Every cut and offset of the beat is then
+  staked as a census: the same walk, read as 2,048 different worlds on the grid searched
+  (`@7618568d`).
+- **4 December 2026, morning. The drive.** The question is put plainly: if the speed limit is a
+  setting of the walk, what happens when the setting is turned? The stake is frozen alone, with
+  its theorems (`CIRISHolon@c6f60d37`, `@737eeee6`). Turn the walk a fraction further along one
+  direction and the limit on that direction becomes one plus that fraction. The first values, 17
+  of 17 gates green at two lattice sizes: every one of 300 patterns covers more ground per frame,
+  by `0.091683` to `0.666550` of light's speed per unit of turn, with its momentum unchanged.
+  Switched on everywhere at once, the turn reflects part of a pattern back along its own path;
+  light itself does not reflect at all; a ramp of three beats is already too slow to reflect
+  (branch `omega/drift1`, `CIRISHolon@fafcfe74`). Four of the stake's twelve predictions were not
+  met and are in that record with the eight that were.
+- **The jump.** The stake says what the drive is in real space, and it is not a push. A turn by
+  one plus a fraction is a hop of one cell and that fraction more. At a twentieth of a cell the
+  extra hop puts `0.9959` of the amplitude on the cell it aims at and the rest along the row,
+  falling off with distance (`conformance/omega/DRIFT1_STAKE.md`). Nothing accelerates. The
+  pattern is where it was, and then it is further on. A whole extra cell has no spread at all.
+- **4 December 2026, midday. The straight line and the weave.** The case is written from the
+  ground up in twelve steps, each starting from something anyone can observe, in the manner of
+  Eratosthenes and his two shadows: light has one speed; space has three directions and they are
+  alike; charge comes in thirds; and so on, to the speed limit as a setting and the sky's edge
+  (`CIRISHolon@935358bb`). Its last step names the larger thing: the same beat can be cut in more
+  than one way, every cut is the same walk and a different world, and this reality is one of
+  them. The larger process is called the weave. An outside review received that day asks first
+  for the speed of light; the page answers it with the beat, and the public wording is fixed:
+  the geometry of the walk forces what is observed (`@f1c4e5b2`). Two questions are called open,
+  the neutrino masses and the temperatures.
+- **4 December 2026, afternoon.** What a read is, is staked alone: inside the walk the only
+  thing that touches the amplitudes is the coin, and the read is applied from outside; seven
+  candidate rules are to be scored against the read the engine has banked (branch `omega/read1`,
+  `CIRISHolon@f266b48e`). The draft of the next drive stake carried a lemma saying that no region
+  of one lattice can run faster than its surroundings. The reviewer briefed to break it did: a
+  slab whose hops are twice as long, with a rule at its walls, is an exact rearrangement of the
+  same lattice; signals cross it at two cells per frame against one outside; momentum holds
+  inside and the walls take the difference. The lemma is gone and the slab is an arm of the
+  stake. The price found so far is a wall that reflects about a sixth of what arrives. Whether a
+  wall can be built that reflects nothing is the question the stake asks. That review and stake
+  are not yet in the repository; the staked run is owed.
+- **4 December 2026, later. The Holon Situation Language.** The declaration format is renamed
+  and extended. A claim now names its cut, the context it was made in, by digest. A read names a
+  set of readers and their order, and must say what the set holds that no member holds: the
+  joint. A stake is a statement of its own, frozen before its run. The reason is the physics of
+  the same week: content can be held by a set and by no member of it, so nothing about a set is
+  read from silence. The 67 declarations convert by one rule and each answers as before
+  (`standard/HSL-DRAFT.md`, spec string `ciris/hsl/0`, not frozen).
 
 **Two dark-energy positions stand on the record, and they disagree.** The July registration bets
 on a dark energy that thaws. Holon's frame says it never changes. DESI's third release decides
@@ -230,8 +306,10 @@ In CIRISConstitution, `ietf/`:
 
 In CIRISHolon, `ietf/`:
 
-- *The Holon Declaration: Declaring Certified Views Between Levels of a Multi-Scale Model*,
-  `draft-moore-ciris-holon-decl-00`, 2 December 2026. Not submitted; the format is not frozen.
+- *The Holon Situation Language*, `draft-moore-ciris-hsl-00`, 4 December 2026. Not submitted;
+  the format is not frozen. It replaces *The Holon Declaration*,
+  `draft-moore-ciris-holon-decl-00` of 2 December, which was never submitted
+  (`archive/2026-12-04h/ietf/`).
 
 ## 10. The method, as it grew
 
@@ -263,7 +341,8 @@ the questions, the stakes, the rulings on what stands, and every act that leaves
 - Why a fourth record of *Coherence Collapse Analysis*, `21326851`, was deposited on 12 July 2026.
   The repository calls it an accident; the record still stands.
 - The results of two registered simulation bets (5 and 6), which the record does not report.
-- The issue threads the commits cite, which were not read.
+- The issue threads the commits cite, which were not read, except issue 138, read on 4 December
+  apart from its section on a blind stake.
 
 ## Scale, 3 December 2026
 
@@ -279,3 +358,7 @@ the questions, the stakes, the rulings on what stands, and every act that leaves
 | CIRISKernel | 13 November 2026 | 94 on main |
 
 Holon holds 2,866 conformance records, 105 listed campaigns, 37 Lean files and 66 declarations.
+
+One day later, on 4 December 2026, CIRISHolon stands at 2,627 commits on main, 3,544 conformance
+records, 110 listed campaigns, 37 Lean files and 67 declarations. The other rows were not
+recounted.

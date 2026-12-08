@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "ladder.three_phase_beat",
   "name": "the three phase beat",
   "plain": "Three spatial phase threads emerge from the vacuum, twist 120 degrees apart into a 3D braid, pass through a read ring, and tether to the sixteen even-parity five-bit words of one generation (FRAME-SIXTEEN-1, DIAL-2, COLOUR-1).",
@@ -15,8 +15,8 @@
   },
   "below": [
     {
-      "id": "ladder.counted_gap",
-      "relation": "theory_change"
+      "id": "ladder.what_a_read_does",
+      "relation": "context"
     }
   ],
   "source": [
@@ -36,8 +36,13 @@
   "views": [
     {
       "id": "picture",
-      "reads": "the rung's marks at the zoom's metres per pixel",
-      "consumers": [
+      "reads": "the rung's marks at the zoom's metres per pixel"
+    }
+  ],
+  "reads": [
+    {
+      "id": "picture/holon_draw",
+      "readers": [
         {
           "id": "holon_draw",
           "kind": "renderer",
@@ -45,14 +50,22 @@
             "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
             "bound": 1.0,
             "unit": "px"
-          }
+          },
+          "reads": [
+            "picture"
+          ]
         }
-      ]
+      ],
+      "joint": {
+        "is": "single"
+      }
     }
   ],
-  "certificate": {
-    "kind": "none"
-  },
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "draw": {
     "rung": "the three phase beat",
     "marks": [
@@ -62,7 +75,7 @@
       "sphere"
     ],
     "span_z": [
-      -19.5,
+      -18.8,
       -18
     ],
     "join_below": "cut",

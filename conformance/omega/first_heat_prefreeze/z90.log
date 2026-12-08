@@ -1,0 +1,9 @@
+K=11.43: zero-start z90=3.932 z99=2.846
+K=55.25: zero-start z90=6.569 z99=5.787
+M=1.877e+16 zB=3.96: sum m^2=2.6030e-03 eV^2, exponent omega/zB (M/1e10)(mbar)^2 = 229.4
+M=1.877e+16 zB=8.59: sum m^2=2.6030e-03 eV^2, exponent omega/zB (M/1e10)(mbar)^2 = 105.8
+M=6.427e+15 zB=3.96: sum m^2=2.6030e-03 eV^2, exponent omega/zB (M/1e10)(mbar)^2 = 78.6
+M=6.427e+15 zB=8.59: sum m^2=2.6030e-03 eV^2, exponent omega/zB (M/1e10)(mbar)^2 = 36.2
+M=1.200e+16 zB=3.96: sum m^2=2.6030e-03 eV^2, exponent omega/zB (M/1e10)(mbar)^2 = 146.7
+M=1.200e+16 zB=8.59: sum m^2=2.6030e-03 eV^2, exponent omega/zB (M/1e10)(mbar)^2 = 67.6
+Y_eq_rel 0.0018206992334538982 rho_N/rho_R per unit per z (x2 sneutrino) 0.004855197955877062

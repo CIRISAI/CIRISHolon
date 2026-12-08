@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "ladder.horizon",
   "name": "the horizon",
   "plain": "The edge of what can ever be seen, drawn from the frame's own arithmetic (holon-closure, frame.rs): the Hubble horizon is n cells across now and approaches N = 1.026e61 cells, from H0 = 67.4 km/s/Mpc and a dark-energy share of 0.685 taken as the registry's inputs (conformance/omega/FRAME_SUMMARY.txt). The solid circle is the edge we can see, the horizon, seen from above and growing on the engine's clock; the dashed circle is its final size; each is named on the picture, and the bar under them is time from the start to far ahead with now marked on it. The rung below, the cosmic web, is kept inside the circles, bright inside the edge. The horizon's entropy is the Record's capacity in nats (a quarter of its area in cell areas), and the share of the dashed circle's area inside the edge is the share of it written, (n over N) squared, which is also dark energy's share of the density. The curve is the flat matter-plus-constant solution with radiation neglected: Friedmann's, with the horizon-entropy reading of Gibbons and Hawking. Reading that share as the Record written is the project's. Past the split a second dashed circle is the final size the frame's own walk gives (conformance/omega/FRAME_JOIN1_RESULTS.md). This repository does not test the cosmology; its cosmological rung is a wager (TIERS.md section 4).",
@@ -26,8 +26,13 @@
   "views": [
     {
       "id": "picture",
-      "reads": "the rung's marks at the zoom's metres per pixel",
-      "consumers": [
+      "reads": "the rung's marks at the zoom's metres per pixel"
+    }
+  ],
+  "reads": [
+    {
+      "id": "picture/holon_draw",
+      "readers": [
         {
           "id": "holon_draw",
           "kind": "renderer",
@@ -35,14 +40,22 @@
             "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
             "bound": 1.0,
             "unit": "px"
-          }
+          },
+          "reads": [
+            "picture"
+          ]
         }
-      ]
+      ],
+      "joint": {
+        "is": "single"
+      }
     }
   ],
-  "certificate": {
-    "kind": "none"
-  },
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "draw": {
     "rung": "the horizon",
     "marks": [

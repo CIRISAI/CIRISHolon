@@ -1,3 +1,4 @@
-# The Holon Internet-Draft, a suite of one. Each row is a draft and the revision this tree releases.
+# The Holon Situation Language, a suite of one. Each row is a draft and the revision this tree releases.
 name	rev	status	branch	depends	owns
-draft-moore-ciris-holon-decl	00	in-tree	main	-	the holon declaration: its members, closed vocabularies, checks and answers
+draft-moore-ciris-hsl	00	in-tree	main	-	the Holon Situation Language: its five statements (thing, cut, read, certificate, stake), closed vocabularies, checks and answers
+draft-moore-ciris-holon-decl	00	superseded	main	-	never submitted; superseded by draft-moore-ciris-hsl

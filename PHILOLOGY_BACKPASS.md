@@ -1,10 +1,248 @@
-# The philological backpass: the frame's words, re-read
+# The philological backpass: the words of the tower, re-read
 
-Each public word of the frame: what the word itself has meant, what the record supports, and whether
-the wording stays. Verdicts: KEEP (the word says what the record says), GLOSS (keep the word, add
-the sentence that fixes its sense), AMEND (the wording changes). The record is secular: it says what
-was staked and what was measured, and takes no position on why there is a world. The earlier
-backpass is `archive/2026-12-02/PHILOLOGY_BACKPASS.md`.
+Each public word of the tower and of the frame: what the word itself has meant, what the record
+supports, and whether the wording stays. Verdicts: KEEP (the word says what the record says), GLOSS
+(keep the word, add the sentence that fixes its sense), AMEND (the wording changes). The aim of
+this pass is that a reader with no physics can follow each floor of `STEELMAN.md` and say it back.
+The record is secular: it says what was written down and what was measured, and takes no position
+on why there is a world.
+
+This pass re-reads the words after the tower was rebuilt on 2026-12-08 as one walk and one read:
+the read is the ground, ten forced floors stand on it in nine papers (`papers/0` to `papers/8`),
+and five sized floors above them are campaigns. It adds the words of the read, the words of the
+tower's new shape, the words of the debt the first frame owes the sky, and the words of the
+method. Its one new finding is a word that ran against its sense: the read's share was called its
+strength, so that the strongest read had strength zero. The earlier backpasses are
+`archive/2026-12-06/PHILOLOGY_BACKPASS.md` and `archive/2026-12-08/PHILOLOGY_BACKPASS.md`.
+
+## The words of the ground: the read
+
+**READ.** Old English *rǣdan*: to counsel, to make out, to solve; *riddle* is the same root. Latin
+*legere* is both to gather and to read. A read is a meeting between a thing and the bath it sits
+in: on a thing's flavour vector, a damping about an axis, `R_n(e) = e I + (1 - e) n n^T`. Paper 0
+proves twenty-two theorems for every read at once (`lean/CIRISHolon/Read.lean`). It is the change
+of the read, and nothing else, that leaves matter. **GLOSS:** "things read each other"; "the
+reader" is "the read".
+
+**THE KEEP.** Late Old English *cēpan*: to seize, to hold, to watch over. A *keep* is also the
+innermost tower of a castle, the part that holds when the rest falls (English from the 1580s). A
+read keeps what lies along its axis whole and keeps the share `e` of what lies across. **AMEND:**
+`e` is the read's *keep*. A keep of 1 is no read; a keep near 0 leaves only the axis; two reads
+about one axis multiply their keeps. Until this pass `e` was called the read's "strength", so that
+"a read of strength 1 does nothing" and "the strongest read has strength 0": the word ran against
+its own sense, and it collided with the other use, "the read's strength changes", where more meant
+more. The two now part cleanly.
+
+**STRENGTH.** Old English *strengþu*, from *strang*. More strength does more. **KEEP**, for the
+read's rate, `kappa` in paper 0 and in the law of step order: a stronger read keeps less, and in a
+frame of width `h` the keep is `e = exp(-kappa h)`. "Whatever its axis or strength" stays as it
+is: over all reads, every strength and every keep are the same set.
+
+**AXIS.** Latin *axis*, the axle a wheel turns on. The one direction a read leaves alone, and the
+only one (`read_fixes_iff`). **KEEP.**
+
+**CLASS.** Latin *classis*: the divisions in which the Roman people were called up, then a fleet,
+then any set of like things. The class is every read, over all axes and keeps: one kind of
+operation. **GLOSS:** "one kind of operation, proved once for all its members".
+
+**BATH.** Old English *bæþ*, of a family of words for warming. What a thing sits in and meets at
+every frame; underneath, a read is one reversible step of the thing with a fresh bath, the bath not
+kept (`read_mixture`). **KEEP**, with "the warm surroundings" on plain pages.
+
+**DAMP.** Middle Low German *damp*, a vapour, a smoke; to damp a fire is to choke it. A read
+damps what lies across its axis. **KEEP.**
+
+**COHERENCE.** Latin *cohaerere*, to stick together. The part of a state that holds two
+possibilities together, the part a read damps. **KEEP** in the papers; on plain pages "what holds
+the two together".
+
+**ADJOINT, CHANNEL.** Latin *adiungere*, to join to; *canalis*, a pipe. Paper 0's words for the
+read run backward (`read_order_adj`) and for a map of states. **KEEP** in the papers, off the
+plain pages: there the adjoint is "the mirror image" and the channel is "the read".
+
+**TRAVEL.** Old French *travailler*, to toil. The half of the frame in which a thing works its way
+outward. **KEEP.**
+
+## The words of the tower
+
+**TOWER.** Latin *turris*. **AMEND:** the tower is one walk and one read. Its ground is the walk,
+the first frame and the read; ten forced floors, 0 to 9, stand on it in nine papers, and the
+sized floors, 10 to 14, are campaigns. "A tower of seven papers" is the tower as it stood before
+2026-12-08 and stays in the archive. A floor is never called finished before its paper is written.
+
+**GROUND.** Old English *grund*: the bottom, the earth underfoot. What the floors stand on and does
+not stand on anything in the tower. **KEEP.**
+
+**FLOOR.** Old English *flōr*. One level, holding one result, reached only through the floors
+below it. **KEEP**, numbered as in `STEELMAN.md`; a floor names what the read is taken relative to.
+
+**SIZE.** Old French *sise*, short for *assise*, a sitting, an ordinance: a size was first a rate
+fixed by decree, then the measure itself. The sized floors are where amounts are fixed, and the
+first frame fixes them. **GLOSS:** "what exists is forced; how much is sized".
+
+**FORCED.** Latin *fortis*, strong, through Old French *forcer*. A result the walk gives by itself.
+**GEOMETRY.** Greek *geōmetria*, the measuring of the earth: the word was made for what
+Eratosthenes did with two shadows. "Forced by the geometry" is the public wording. **KEEP.**
+
+**DERIVE.** Latin *derivare*, to lead a stream off from its source, *de* and *rivus*. A derived
+result is water led from the spring, and the record names the channel it ran down. **RUN.** Old
+English *rinnan*, to flow. A run is the engine letting the walk flow. **KEEP** both, with
+*forced*, as the three words in order of strength.
+
+**PROOF.** Latin *probare*, to test, to find good. The proof of the pudding is the test of it. A
+proof here is a test anyone can run again: by hand, by a short program, or by Lean. **GLOSS:**
+say which of the three each time. **THEOREM**, Greek *theōrēma*, is "a thing looked at": a
+statement set out so that it can be seen to be true.
+
+**CHECK.** Persian *shāh*, the king, through chess: "check" was the call that the king is under
+attack, then any stop, then a test. A machine check is a stop that only a correct proof passes.
+**KEEP.**
+
+**CREDIT.** Latin *credere*, to trust. To give credit is to say whose work one trusts and stands
+on. **KEEP**, on every floor: arriving where another has been is a convergent finding, and the
+other is named.
+
+## The words of the debt: the first frame and the sky
+
+**FIRST.** Old English *fyrst*, foremost. The first frame is the walk's own start: at
+`1.72e18` GeV for a cell one Planck length wide, and started there the walk gives the record's
+excess, apart by `1.4e-5` against a bar of `1e-3`. **KEEP.** **HEAT**, Old English *hǣtu*: "the
+first heat" is the bath the walk starts in. **KEEP.**
+
+**OWE.** Old English *āgan*, to have, to possess; *own* and *owe* are one word that parted. To owe
+was first to have, then to have something that is another's, then to have to pay it. What the
+record owes it already holds as a debt with a name and a campaign, not as a fault. **KEEP**, as the
+only word for what is open. **DEBT.** Latin *debitum*, from *debere*, *de* and *habere*: to hold
+something from someone. Middle English wrote *dette*; scribes put the Latin *b* back. **PAY.** Old
+French *paier*, from Latin *pacare*, to bring to peace; in Medieval Latin, to satisfy a creditor. A
+debt paid is a peace made with the one it was owed to; here that is the sky. **KEEP** both.
+
+**VIABLE.** French *viable*, from *vie*: of a newborn, able to live. **AMEND:** the scientists
+page said the model was "not viable as physics" until the first frame's debt was answered. A debt
+is not a death. The page now says it is the largest debt and is being paid (2026-12-08).
+
+**RIPPLE.** English from the late 1600s, origin uncertain. The small differences from place to
+place in the early universe, seen in the CMB. **PERTURBATION**, Latin *perturbare*, to throw into
+disorder, from *turba*, a crowd, a turmoil. **GLOSS:** "the ripples" on plain pages; the ripples
+are an order the first frame carries, not a disorder thrown on it.
+
+**SPECTRUM.** Latin *spectrum*, an appearance, an image; Newton's word, in the 1670s, for the band
+of colours. The spread of the ripples' power over sizes. **SCALE.** Latin *scala*, a ladder, a
+flight of steps: the ladder page climbs the scales of the world. **TILT.** Middle English
+*tilten*, to push over. The spectrum of the ripples is nearly level across scales and tilted a
+little, `n_s = 0.9649`. **GLOSS:** "ripples of nearly the same size at every scale, slightly
+larger at the larger scales".
+
+**ADIABATIC.** Greek *adiabatos*, not to be passed through. Heat does not cross the wall of an
+adiabatic box; in the sky, adiabatic ripples are those in which every kind of stuff rippled
+together. **GLOSS:** "everything rippled together". **ISOCURVATURE**, Greek *isos*, equal, and
+*curvature*: one kind of stuff rippling against another while the total stays level. Off the
+plain pages.
+
+**AREA.** Latin *area*: a level open space, a threshing floor. The frame counts information by
+the area of a region's boundary, one unit to a cell of it. **KEEP.**
+
+## The words of the method
+
+**STAKE.** Old English *staca*, a pointed post. To stake a claim was to drive posts round it before
+anyone dug. The wager sense is from the 1500s, by a route not settled. A stake is a claim marked
+out and committed before the run. **KEEP.**
+
+**AMEND.** Latin *emendare*, to take the fault out, *ex* and *menda*. An amendment takes a fault
+out of a stake, committed alone, saying what was already seen. **KEEP.**
+
+**GATE.** Old English *geat*, a gap, an opening. A gate lets a read through only when the
+instrument is right. **PLANT.** Latin *planta*, a cutting set in the ground; later, a thing set
+in place to be found. Every gate has a planted fault it must catch. **KEEP** both.
+
+**KERNEL.** Old English *cyrnel*, a little corn, a seed. The hand-written core the instruments run
+on. **REFEREE**, from *refer*, Latin *referre*, to carry back: the one a question is carried back
+to. Rust is the referee. **TIER**, French *tire*, a row, a rank. **KEEP** all three.
+
+**WITNESS.** Old English *witnes*, knowledge, testimony, from *witan*, to know. A stake's
+`witness:` line names the step of the spine it stands on. **KEEP.**
+
+**HIT, MISS.** *Hit* is late Old English from Old Norse *hitta*, to come upon, to meet with.
+*Miss* is Old English *missan*, to fail to meet. A hit is a meeting: with what the stake said, or
+with what another programme found first. **KEEP**, as the maximal rules: a convergent finding is a
+hit. Misses go to history.
+
+**CONVERGE.** Late Latin *convergere*, to lean together. Two roads that lean together meet. **KEEP.**
+
+**RETRODICTION.** Latin *retro*, backward, and *dicere*, to say: a saying of what already
+happened, by code that was not written to say it. Paper 0's records are retrodictions by code
+written apart. **KEEP**, in the papers.
+
+**CAMPAIGN.** Latin *campania*, level country, from *campus*, a field: the season an army spent in
+the field. A campaign is a debt being paid in the field. **KEEP.**
+
+## The words of the walk
+
+**WALK.** Old English *wealcan*, to roll or toss; by 1200, to go on foot. Pearson asked about the
+"random walk" in 1905, and the quantum walk is Aharonov, Davidovich and Zagury's (1993). A walk is
+going by steps, and that is all the record means: everything moves by steps, one cell at a time.
+**KEEP.** On plain pages say "the stepping" once, then "the walk".
+
+**STEP.** Old English *stæpe*, a pace. A frame is five steps along the directions in the order
+1, 2, 3, 2, 1. **AMEND:** "sub-step" becomes "step" on plain pages; a frame is "five steps", a beat
+"fifteen steps". The records keep "sub-step".
+
+**PALINDROME.** Greek *palin*, back again, and *dromos*, a running: a running back. English since
+the 1620s for a line that reads the same both ways. The frame's steps read 1, 2, 3, 2, 1 either
+way. **GLOSS:** "the mirror order: 1, 2, 3, 2, 1". The mirror order is Fillion-Gourdeau, MacLean
+and Laflamme's, and the papers say so.
+
+**OFFSET.** *Off* and *set*: a setting-off, since the 1550s; in surveying, a short distance
+measured sideways from the main line. Here it is how far the two middle steps are from equal.
+**GLOSS:** "the two middle steps made unequal".
+
+**SPEED.** Old English *spēd*: success, getting on well, as in "Godspeed". Quickness is the later
+sense. The top speed of the walk is one cell per frame. **KEEP.** For "group velocity" say "how
+fast a pattern moves"; for "isotropic" say "the same in every direction".
+
+**CLOCK.** Medieval Latin *clocca*, a bell: a clock was first the bell that struck the hours. The
+record's "clock" is how far a pattern's phase turns in one frame, written `w` or `omega`.
+**GLOSS:** "how far it turns each frame"; "dispersion" stays in the papers and off the plain pages.
+
+**BOUND.** Old French *bodne*, a boundary stone. A bound is a line that is never crossed.
+**KEEP**, as "limit" on plain pages: "nothing passes one cell per frame".
+
+**RETURN.** Old French *retorner*, to turn back. A pattern returns when it is again exactly what
+it was. **KEEP.** "Period" (Greek *periodos*, a going round) is glossed "how many frames until it
+comes back".
+
+**REST.** Old English *ræst*: a bed, and also a measure of distance, the stretch after which one
+rests. A pattern at rest stays where it is and still turns. **KEEP**, with "it turns a quarter
+each frame".
+
+**PRICE.** Latin *pretium*, worth, reward. The price is what an interacting particle pays in
+speed: `0.0205` for each unit of coupling. **KEEP.** "Dear" (Old English *dēore*, precious,
+costly) is the right old word for a high price. **AMEND:** "ours pays the highest price" becomes
+"among the cuts read from their own start, ours pays the highest price".
+
+**CUT.** Middle English *cutten*, of unsure origin. To cut a beat is to divide the same motion
+into more, smaller steps. The walk does not change; the count of steps does. **KEEP**, with
+"coarsest" (from *course*, the ordinary run of things) glossed "fewest steps".
+
+**WORLD.** Old English *weorold*: *wer*, man, and *ald*, age. The age of man, then all that is.
+Each cut read from each of its steps is counted as a world; ours is the coarsest cut read from its
+own start. **GLOSS:** ours is "the special one". Never "one of many", never "what is left over".
+
+**WEAVE.** Old English *wefan*. Threads crossed over and under to make one cloth. The three
+directions pass over one another like a three-strand braid, and all the cuts are the one cloth.
+**KEEP**, as the last word of the line, never the first.
+
+**SMUDGE.** Fifteenth-century English, to smear or soil; origin unknown. One step smears a dot both
+ways along one direction, one part forward and one part back. It is the plain word for what a
+step does to a pattern. **KEEP**, on plain pages, in place of "shift" or "conditional shift".
+
+**ROTATE.** Latin *rota*, a wheel. A third of a turn about the line through two opposite corners of
+a cube swaps the three directions. That rotation is what joins three frames into a beat. **KEEP.**
+
+**MIRROR.** Latin *mirari*, to wonder at, to look at. A mirror image is the same thing with left and
+right exchanged. The frame's steps, 1, 2, 3, 2, 1, are their own mirror image; a frame run backward
+is the mirror walk; a walk with unequal middle steps has a hand, as a glove does. **KEEP**: say
+"mirror image", never "parity" or "adjoint", on plain pages.
 
 ## The picture at the centre: three phases
 
@@ -57,7 +295,7 @@ frame of the three before the read: shares `0.333334` and `0.666666`. **KEEP.**
 
 **CHARGE.** Late Latin *carricare*, to load a cart. A load a thing carries with it. In the frame
 the load is where in the beat a thing is read: after none, one, two or all three phases.
-**KEEP**, as the frame's reading, the wager stated beside it.
+**KEEP**, as the frame's reading.
 
 **COLOUR.** Latin *color*, akin to *celare*, to cover: the surface a thing shows. Physicists
 borrowed the word in the 1970s because three colours of light together make white. In the frame a
@@ -79,21 +317,12 @@ reading the bits as timing. **KEEP**, with the credit.
 
 ## The standing words
 
-**READ.** Old English *rǣdan*: to counsel, to make out, to solve; *riddle* is the same root. Latin
-*legere* is both to gather and to read. A read in the record is a meeting in which one thing takes
-a mark from another; in the walk it is the damping of a coherence at a rate set by a coupling.
-ABSORB-1 adds: it is the change of the read, and nothing else, that leaves matter. **GLOSS:**
-"things read each other"; "the reader" is "the read".
-
 **RECORD.** Latin *recordari*, to bring back to the heart. What is kept and can be brought back.
 Its place is the horizon, Greek *horizōn kyklos*, the bounding circle. **KEEP**, with "kept inside
 the world, at its edge".
 
 **CELL.** Latin *cella*, a small room. Hooke took it for the rooms in cork in 1665. A cell is the
 smallest place. **KEEP.**
-
-**TRAVEL.** Old French *travailler*, to toil. The half of the frame in which a thing works its way
-outward. **KEEP.**
 
 **LIGHT, MATTER.** *Materia* is timber, building stuff, from *mater*. Matter is what turns around
 and is read; light is what goes on unread. **KEEP.**
@@ -139,10 +368,13 @@ and makes no claim about them.
 
 ## Where the wording changed
 
-- `FRAME.md`: a section, "Three frames make a beat"; "hidden beat" is "hidden clock"; the closing
-  section says the frame is the world's own step.
-- `engine/crates/holon-draw-ladder/src/story.rs`: the three captions that quote those sentences.
-- The predictions page glossary: entries for *Beat* and *Colour*; *Handover* follows the frame page.
-- For scientists: one sentence in the paragraph on charge.
-- `STEELMAN.md`: the claim names the three phases.
-- For the spiritual: the line on the world's own beat.
+- The read's share `e` is its *keep*, and *strength* is its rate, wherever a number is tied to
+  either: paper 0 (the definition, Theorem 1 (c), the plane read, the forced paragraph), papers 7
+  and 8, the tower's introduction, `STEELMAN.md` floor 0 and floor 9, the scientists page's
+  section on the read, and the comments of `lean/CIRISHolon/Read.lean` (no statement or proof
+  changed).
+- Paper 0's abstract counts the notes that follow it as eight.
+- `CLAUDE.md` and `OBJECT.md`: the tower is one walk and one read, ten forced floors in nine papers.
+- The scientists page: the first open question is the largest debt, being paid now (RIPPLES-1,
+  campaign 122), in place of "not viable as physics".
+- Plain pages: "the ripples" for perturbations; "everything rippled together" for adiabatic.

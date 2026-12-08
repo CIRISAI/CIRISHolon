@@ -1,0 +1,2 @@
+FIRST-HEAT-1 gates green (G1 to G6 clean, G1 to G6 plants convict; G7 runs in read)
+binary 75c5c1f17e2ddf7b

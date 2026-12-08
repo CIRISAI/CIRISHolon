@@ -1,0 +1,17 @@
+{
+  "expect": ["stake_branch_unresolved"],
+  "declarations": [
+    {
+      "spec": "ciris/hsl/0",
+      "statement": "stake",
+      "id": "v.stake",
+      "name": "a vector stake",
+      "plain": "A claim frozen before its run, made to be checked.",
+      "stake": {"path": "standard/vectors/fixture/record.txt", "digest": {"alg": "sha-256", "value": "2ef465caa982d323351b90e6d501fb79375cb07fffddaa4326a062fce6f03c97"}},
+      "frozen_at": "2026-12-01",
+      "branches": [{"id": "low", "line": "1", "says": "the effect is under the bound"}, {"id": "high", "line": "1", "says": "the effect is over the bound"}, {"id": "flat", "line": "2", "says": "the effect does not depend on the setting"}],
+      "state": "scored",
+      "read": {"branches": ["unnamed"], "at": "2026-12-03", "evidence": [{"path": "standard/vectors/fixture/record.txt", "digest": {"alg": "sha-256", "value": "2ef465caa982d323351b90e6d501fb79375cb07fffddaa4326a062fce6f03c97"}}]}
+    }
+  ]
+}

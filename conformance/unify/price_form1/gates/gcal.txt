@@ -1,0 +1,7 @@
+  G-CAL m =  9 (ng 6, inner panel 0.25, wedge depth 9): 86400 directions, 34214400 points, 0 s: Int 1/|l - (pi/3) e_0|^2 = 6.719864131756  volume 4.9596831808
+  G-CAL m = 12 (ng 6, inner panel 0.25, wedge depth 12): 146016 directions, 60450624 points, 0 s: Int 1/|l - (pi/3) e_0|^2 = 6.719985124956  volume 4.9596831808
+  G-CAL m = 15 (ng 6, inner panel 0.25, wedge depth 15): 221184 directions, 95551488 points, 1 s: Int 1/|l - (pi/3) e_0|^2 = 6.720000248328  volume 4.9596831808
+  G-CAL m = 18 (ng 6, inner panel 0.25, wedge depth 18): 311904 directions, 140356800 points, 1 s: Int 1/|l - (pi/3) e_0|^2 = 6.720002138725  volume 4.9596831808
+  route R's record: level 3 (m = 12) 6.719985125, level 4 (m = 15) 6.720000248
+GATE G-CAL PASS ran; q = 0.124994 (d(12,15)/d(9,12)); Aitken on m = 9, 12, 15 lands at 6.720002408683, its correction +2.160e-6; m = 18 value 6.720002138725; |landing - m18| = 2.700e-7; geometric in m: YES
+PF GCAL 6.71986413175630304e0 6.71998512495586819e0 6.72000024832798726e0 6.72000213872469754e0 1

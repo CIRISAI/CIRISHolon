@@ -299,7 +299,12 @@ pub fn substeps(k: [f64; 3]) -> [(usize, f64); 15] {
 
 /// `(i, f)` with `place = i + f`, `0 <= f < 1`, the place taken mod 15 (so place 15 is place 0 for the cyclic product).
 pub fn split_place(place: f64) -> (usize, f64) {
-    let x = place.rem_euclid(15.0);
+    split_place_n(place, 15)
+}
+
+/// [`split_place`] for a list of `n` sub-steps: the place is taken mod `n`.
+pub fn split_place_n(place: f64, n: usize) -> (usize, f64) {
+    let x = place.rem_euclid(n as f64);
     let mut i = x.floor() as usize;
     let mut f = x - i as f64;
     if f < 1e-12 {
@@ -308,25 +313,34 @@ pub fn split_place(place: f64) -> (usize, f64) {
         f = 0.0;
         i += 1;
     }
-    (i % 15, f)
+    (i % n, f)
 }
 
 /// Stake section 3: the product of the fifteen sub-step quaternions rotated to start at `place` (a real place splits one rotation exactly).
 /// The state is read at `place`, then walks the rest of the beat and the beginning of the next up to `place` again.
 pub fn beat_from(k: [f64; 3], place: f64) -> Q {
-    let s = substeps(k);
-    let (i, f) = split_place(place);
+    beat_from_n(&SUBS, k, place)
+}
+
+/// [`beat_from`] for a sub-step list of any length (WORLDS-CENSUS-1): `subs` is the list in TIME order as `(axis, size)`, `size = 2 alpha`
+/// (the carrier's own form, `SUBS` for beat P), the half-angle of a sub-step is `k_a size / 2` (for P's sizes 1 and 2 this is `k_a / 2` and `k_a`
+/// exactly). The place is taken mod `subs.len()`.
+pub fn beat_from_n(subs: &[(usize, f64)], k: [f64; 3], place: f64) -> Q {
+    let n = subs.len();
+    let h = |t: (usize, f64)| -> (usize, f64) { (t.0, k[t.0] * t.1 / 2.0) };
+    let (i, f) = split_place_n(place, n);
     let mut acc: Q = [1.0, 0.0, 0.0, 0.0];
     if f > 0.0 {
-        acc = mul(rot(s[i].0, (1.0 - f) * s[i].1), acc);
-        for j in 1..15 {
-            let t = s[(i + j) % 15];
+        let si = h(subs[i]);
+        acc = mul(rot(si.0, (1.0 - f) * si.1), acc);
+        for j in 1..n {
+            let t = h(subs[(i + j) % n]);
             acc = mul(rot(t.0, t.1), acc);
         }
-        acc = mul(rot(s[i].0, f * s[i].1), acc);
+        acc = mul(rot(si.0, f * si.1), acc);
     } else {
-        for j in 0..15 {
-            let t = s[(i + j) % 15];
+        for j in 0..n {
+            let t = h(subs[(i + j) % n]);
             acc = mul(rot(t.0, t.1), acc);
         }
     }
@@ -364,7 +378,12 @@ pub fn sin_theta(q: Q, n: [f64; 3]) -> Option<f64> {
 
 /// Stake section 3 `free_set`: the Bloch axis is parallel to the read axis `n` to `1e-9` at every listed place (and the mode is not on the cone).
 pub fn free_along(k: [f64; 3], places: &[f64], n: [f64; 3]) -> bool {
-    places.iter().all(|p| match sin_theta(beat_from(k, *p), n) {
+    free_along_n(&SUBS, k, places, n)
+}
+
+/// [`free_along`] for a time-order sub-step list of any length.
+pub fn free_along_n(subs: &[(usize, f64)], k: [f64; 3], places: &[f64], n: [f64; 3]) -> bool {
+    places.iter().all(|p| match sin_theta(beat_from_n(subs, k, *p), n) {
         Some(s) => s < FREE_BAR,
         None => false,
     })
@@ -478,6 +497,11 @@ struct Partial {
 
 /// Geometry only (no persistence): every mode of the `l`-lattice, every listed place, every read.
 pub fn survey_free(l: usize, reads: &[[f64; 3]], places: &[f64], threads: usize) -> FreeTable {
+    survey_free_n(&SUBS, l, reads, places, threads)
+}
+
+/// [`survey_free`] for a time-order sub-step list of any length (places taken mod its length).
+pub fn survey_free_n(subs: &[(usize, f64)], l: usize, reads: &[[f64; 3]], places: &[f64], threads: usize) -> FreeTable {
     let nm = l * l * l;
     let rs = reads.len();
     let ps = places.len();
@@ -487,7 +511,7 @@ pub fn survey_free(l: usize, reads: &[[f64; 3]], places: &[f64], threads: usize)
         for idx in lo..hi {
             let k = mode_k(idx, l);
             for (pi, pl) in places.iter().enumerate() {
-                let q = beat_from(k, *pl);
+                let q = beat_from_n(subs, k, *pl);
                 for (ri, n) in reads.iter().enumerate() {
                     match sin_theta(q, *n) {
                         None => {
@@ -754,16 +778,25 @@ impl Lattice {
 
 /// `g_s(k) = 1 - cos(c k_a)` of the fifteen sub-steps.
 pub fn gvec(k: [f64; 3]) -> [f64; 15] {
+    let v = gvec_n(&SUBS, k);
     let mut g = [0.0; 15];
-    for (s, (a, c)) in SUBS.iter().enumerate() {
-        g[s] = 1.0 - (c * k[*a]).cos();
-    }
+    g.copy_from_slice(&v);
     g
+}
+
+/// [`gvec`] for a time-order sub-step list of any length.
+pub fn gvec_n(subs: &[(usize, f64)], k: [f64; 3]) -> Vec<f64> {
+    subs.iter().map(|(a, c)| 1.0 - (c * k[*a]).cos()).collect()
 }
 
 /// Sum of the first `place` sub-step weights; a real place takes the fraction of one sub-step; `place >= 15` is the whole beat.
 pub fn cum(g: &[f64; 15], place: f64) -> f64 {
-    if place >= 15.0 {
+    cum_n(&g[..], place)
+}
+
+/// [`cum`] for any length: `place >= g.len()` is the whole beat.
+pub fn cum_n(g: &[f64], place: f64) -> f64 {
+    if place >= g.len() as f64 {
         return g.iter().sum();
     }
     let i = place.floor() as usize;
@@ -1458,33 +1491,41 @@ pub(crate) fn dial_sched(t_n: usize, d: Drive) -> Vec<(f64, f64, f64)> {
 /// `P(p)`: the mean `f . n` after `T` frames, the read after `p` sub-steps of every frame; a real `p` splits one turn exactly. All turns commute
 /// (one axis), so each frame is one rotation before the read and one after.
 pub fn p_places(places: &[f64], t_n: usize, d: Drive, threads: usize) -> Vec<f64> {
+    p_places_n(&SUBS, places, t_n, d, threads)
+}
+
+/// [`p_places`] for a time-order sub-step list of any length (`(axis, size)`; the flavour carrier turns by `(axis, 2 alpha)`). A place at or past
+/// `subs.len()` is the whole beat.
+pub fn p_places_n(subs: &[(usize, f64)], places: &[f64], t_n: usize, d: Drive, threads: usize) -> Vec<f64> {
     let n = chi_axis();
+    let ns = subs.len();
+    let nsf = ns as f64;
     let sched = dial_sched(t_n, d);
     let nm = DL * DL * DL;
     let parts = chunks(nm, threads * 4);
     let pr = par_map(&parts, threads, |&(lo, hi)| {
         let mut acc = vec![0.0f64; places.len()];
+        let mut pre = vec![0.0f64; ns + 1];
+        let mut th = vec![0.0f64; ns];
         for idx in lo..hi {
             let m = mode_m(idx, DL);
             let k = m.map(|x| 2.0 * PI * (x as f64 + 0.5) / DL as f64);
-            let g = gvec(k);
+            let g = gvec_n(subs, k);
             let mut f = vec![n; places.len()];
             for &(delta, h, boost) in &sched {
                 let e = (-h).exp();
-                let mut pre = [0.0f64; 16];
-                let mut th = [0.0f64; 15];
-                for s in 0..15 {
-                    th[s] = delta * g[s] * if d.axes[SUBS[s].0] { boost } else { 1.0 };
+                for s in 0..ns {
+                    th[s] = delta * g[s] * if d.axes[subs[s].0] { boost } else { 1.0 };
                     pre[s + 1] = pre[s] + th[s];
                 }
                 for (pi, pl) in places.iter().enumerate() {
-                    let before = if *pl >= 15.0 {
-                        pre[15]
+                    let before = if *pl >= nsf {
+                        pre[ns]
                     } else {
                         let i = pl.floor() as usize;
                         pre[i] + (pl - i as f64) * th[i]
                     };
-                    let after = pre[15] - before;
+                    let after = pre[ns] - before;
                     let (s1, c1) = before.sin_cos();
                     rotate_z(&mut f[pi], c1, s1);
                     read_vec(&mut f[pi], &n, e);
@@ -1541,9 +1582,14 @@ pub fn p_sequential(j: usize, t_n: usize, d: Drive, threads: usize) -> f64 {
 
 /// `T (P(p) - P(0))` at each place.
 pub fn d_places(places: &[f64], t_n: usize, d: Drive, threads: usize) -> Vec<f64> {
+    d_places_n(&SUBS, places, t_n, d, threads)
+}
+
+/// [`d_places`] for a time-order sub-step list of any length.
+pub fn d_places_n(subs: &[(usize, f64)], places: &[f64], t_n: usize, d: Drive, threads: usize) -> Vec<f64> {
     let mut all = vec![0.0];
     all.extend_from_slice(places);
-    let p = p_places(&all, t_n, d, threads);
+    let p = p_places_n(subs, &all, t_n, d, threads);
     (1..all.len()).map(|i| t_n as f64 * (p[i] - p[0])).collect()
 }
 
@@ -1556,9 +1602,14 @@ pub struct DTable {
 }
 
 pub fn dtable(places: &[f64], ts: &[usize], d: Drive, threads: usize) -> DTable {
+    dtable_n(&SUBS, places, ts, d, threads)
+}
+
+/// [`dtable`] for a time-order sub-step list of any length: the last place is the whole beat (`subs.len()`).
+pub fn dtable_n(subs: &[(usize, f64)], places: &[f64], ts: &[usize], d: Drive, threads: usize) -> DTable {
     let mut pl = places.to_vec();
-    pl.push(15.0);
-    let dd = ts.iter().map(|t| d_places(&pl, *t, d, threads)).collect();
+    pl.push(subs.len() as f64);
+    let dd = ts.iter().map(|t| d_places_n(subs, &pl, *t, d, threads)).collect();
     DTable { places: places.to_vec(), ts: ts.to_vec(), d: dd }
 }
 
@@ -1588,7 +1639,12 @@ impl DTable {
 
 /// Stake section 3 `shares`: `(D(15), F(place))` by Richardson on `ts`.
 pub fn shares(place: Place, drive: Drive, ts: &[usize], threads: usize) -> (f64, f64) {
-    let t = dtable(&[place.0], ts, drive, threads);
+    shares_n(&SUBS, place, drive, ts, threads)
+}
+
+/// [`shares`] for a time-order sub-step list of any length.
+pub fn shares_n(subs: &[(usize, f64)], place: Place, drive: Drive, ts: &[usize], threads: usize) -> (f64, f64) {
+    let t = dtable_n(subs, &[place.0], ts, drive, threads);
     let idx: Vec<usize> = (0..ts.len()).collect();
     let (d15, dp) = t.dd(0, &idx);
     (d15, dp / d15)
@@ -1626,6 +1682,419 @@ pub fn g9(l: usize, cut: bool, threads: usize) -> (f64, f64) {
         (w, e15)
     });
     rs.iter().fold((0.0, 0.0), |a, b| (a.0.max(b.0), a.1.max(b.1)))
+}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// WORLDS-CENSUS-1: lists of any length, the rotations of a matrix-order list, the class Z, the overlap of two readings, the scans
+// (stake `conformance/unify/WORLDS_CENSUS1_STAKE.md`, "Code owed" 3). Nothing here prints; the caller applies the stake's bars.
+// ------------------------------------------------------------------------------------------------------------------------------
+
+/// The list-to-carrier bridge (a pure function). A MATRIX-order list of `(axis, alpha)` (entry 0 leftmost = latest in time, the form of
+/// `holon_unify::lorentz3::Sub`) becomes the carrier's TIME-order `(axis, 2 alpha)` list: reversed, sizes doubled. For beat P it is `SUBS`.
+pub fn subs_from_matrix_list(list: &[(usize, f64)]) -> Vec<(usize, f64)> {
+    list.iter().rev().map(|&(a, alpha)| (a, 2.0 * alpha)).collect()
+}
+
+/// The quaternion of a matrix-order list at `k`: the product `rot(a_0, alpha_0 k) rot(a_1, alpha_1 k) ...` (the matrix product, same order).
+pub fn matrix_list_quat(list: &[(usize, f64)], k: [f64; 3]) -> Q {
+    let mut acc: Q = [1.0, 0.0, 0.0, 0.0];
+    for &(a, alpha) in list {
+        acc = mul(acc, rot(a, alpha * k[a]));
+    }
+    acc
+}
+
+/// The quaternions of every rotation of a matrix-order list at `k`: entry `p` is the product `list[p..] list[..p]` (the survey's reading of a place
+/// `p` of a list: the beat as the electron sees it when read there). Prefix and suffix products, linear cost.
+pub fn rotation_quats(list: &[(usize, f64)], k: [f64; 3]) -> Vec<Q> {
+    let n = list.len();
+    let qs: Vec<Q> = list.iter().map(|&(a, alpha)| rot(a, alpha * k[a])).collect();
+    let mut pre = vec![[1.0, 0.0, 0.0, 0.0]; n + 1];
+    for i in 0..n {
+        pre[i + 1] = mul(pre[i], qs[i]);
+    }
+    let mut suf = vec![[1.0, 0.0, 0.0, 0.0]; n + 1];
+    for i in (0..n).rev() {
+        suf[i] = mul(qs[i], suf[i + 1]);
+    }
+    (0..n).map(|p| mul(suf[p], pre[p])).collect()
+}
+
+/// The survey of HELD-READS-1 on every rotation of a matrix-order list (`places` are the integers `0 .. n-1`, a place `p` read as the start of the
+/// product `list[p..] list[..p]`): per read and place the ascending free modes; `miss` the nearest miss; `cone` the modes with `|v| < CONE_BAR`.
+pub fn survey_rotations(list: &[(usize, f64)], l: usize, reads: &[[f64; 3]], threads: usize) -> FreeTable {
+    let nm = l * l * l;
+    let n = list.len();
+    let rs = reads.len();
+    let parts = chunks(nm, threads * 4);
+    let partials = par_map(&parts, threads, |&(lo, hi)| {
+        let mut p = Partial { free: vec![vec![Vec::new(); n]; rs], miss: vec![vec![f64::INFINITY; n]; rs], cone: 0 };
+        for idx in lo..hi {
+            let k = mode_k(idx, l);
+            let q = rotation_quats(list, k);
+            for (pi, qp) in q.iter().enumerate() {
+                for (ri, nd) in reads.iter().enumerate() {
+                    match sin_theta(*qp, *nd) {
+                        None => {
+                            if pi == 0 && ri == 0 {
+                                p.cone += 1;
+                            }
+                        }
+                        Some(s) => {
+                            if s < FREE_BAR {
+                                p.free[ri][pi].push(idx as u32);
+                            } else if s < p.miss[ri][pi] {
+                                p.miss[ri][pi] = s;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        p
+    });
+    let places: Vec<f64> = (0..n).map(|p| p as f64).collect();
+    let mut t = FreeTable { l, places, reads: reads.to_vec(), free: vec![vec![Vec::new(); n]; rs], miss: vec![vec![f64::INFINITY; n]; rs], cone: 0 };
+    for p in partials {
+        t.cone += p.cone;
+        for ri in 0..rs {
+            for pi in 0..n {
+                t.free[ri][pi].extend_from_slice(&p.free[ri][pi]);
+                if p.miss[ri][pi] < t.miss[ri][pi] {
+                    t.miss[ri][pi] = p.miss[ri][pi];
+                }
+            }
+        }
+    }
+    t
+}
+
+/// The reads of the free-mode survey: `e_1, e_2, e_3`, `(1,1,1)/sqrt3`, and the two generic reads (HELD-READS-1's six).
+pub fn census_reads() -> Vec<(&'static str, [f64; 3])> {
+    let s3 = 1.0 / 3.0f64.sqrt();
+    vec![
+        ("e_1", [1.0, 0.0, 0.0]),
+        ("e_2", [0.0, 1.0, 0.0]),
+        ("e_3", [0.0, 0.0, 1.0]),
+        ("diag", [s3, s3, s3]),
+        ("g_1", unit3([1.0, 2.0, 3.0])),
+        ("g_2", unit3([3.0, -1.0, 2.0])),
+    ]
+}
+
+/// The class Z: the modes of `U` with `|v| < Z_BAR` (the identity and minus the identity: no Bloch axis).
+pub const Z_BAR: f64 = 1e-6;
+
+/// The Bloch axis (a unit vector, a LINE: the sign is arbitrary) of a quaternion, `None` in the class Z.
+pub fn bloch_axis(q: Q) -> Option<[f64; 3]> {
+    let v = [q[1], q[2], q[3]];
+    let vn = dot3(v, v).sqrt();
+    if vn < Z_BAR {
+        None
+    } else {
+        Some([v[0] / vn, v[1] / vn, v[2] / vn])
+    }
+}
+
+/// `sin theta = |n_a x n_b|`, the angle between two axis LINES.
+pub fn sin_axes(a: [f64; 3], b: [f64; 3]) -> f64 {
+    let c = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    dot3(c, c).sqrt()
+}
+
+/// How the overlap compares two axes (the plants of the stake act here).
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum OverlapMode {
+    /// the stake's measure: the angle between lines, shared when `sin theta <= FREE_BAR`
+    Lines,
+    /// plant 16 `overlap_signed`: `n . n'` not the line (an axis and its negative are different)
+    Signed,
+    /// plant 17 `overlap_all`: the shared tolerance is 1
+    TolAll,
+    /// plant 28 `z_as_axis`: the axis of a mode in Z is a fixed vector, so such modes are counted as shared
+    ZAsAxis,
+}
+
+/// A transform applied to a world's axes before they are compared (the controls of G-OVERLAP).
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum AxisXf {
+    None,
+    /// every `n` negated (the same lines)
+    Negate,
+    /// every `n` rotated by `angle` about the unit vector `axis`
+    Rotate { axis: [f64; 3], angle: f64 },
+}
+
+fn rotate_axis(n: [f64; 3], ax: [f64; 3], th: f64) -> [f64; 3] {
+    let (s, c) = th.sin_cos();
+    let d = dot3(ax, n);
+    let cr = [ax[1] * n[2] - ax[2] * n[1], ax[2] * n[0] - ax[0] * n[2], ax[0] * n[1] - ax[1] * n[0]];
+    [n[0] * c + cr[0] * s + ax[0] * d * (1.0 - c), n[1] * c + cr[1] * s + ax[1] * d * (1.0 - c), n[2] * c + cr[2] * s + ax[2] * d * (1.0 - c)]
+}
+
+/// The result of the overlap survey over `nw` worlds on the `l`-lattice. Pair `(a, b)`, `a < b`, is at `pair_index(nw, a, b)`.
+pub struct Overlap {
+    pub nw: usize,
+    pub l: usize,
+    /// modes outside Z (the denominator of every fraction; Z is the same set for every world, `z_consistent` says so)
+    pub outside_z: usize,
+    pub z_modes: Vec<u32>,
+    pub z_consistent: bool,
+    /// per pair: modes shared (`sin theta <= bar`), the sum and the maximum of `sin theta` over the modes outside Z
+    pub shared: Vec<u32>,
+    pub sum: Vec<f64>,
+    pub max: Vec<f64>,
+    /// per group of worlds: the modes (indices) outside Z shared by ALL pairs of the group
+    pub group_shared: Vec<Vec<u32>>,
+}
+
+pub fn pair_index(nw: usize, a: usize, b: usize) -> usize {
+    a * (2 * nw - a - 1) / 2 + (b - a - 1)
+}
+
+impl Overlap {
+    pub fn frac(&self, a: usize, b: usize) -> f64 {
+        self.shared[pair_index(self.nw, a, b)] as f64 / self.outside_z.max(1) as f64
+    }
+    pub fn mean(&self, a: usize, b: usize) -> f64 {
+        self.sum[pair_index(self.nw, a, b)] / self.outside_z.max(1) as f64
+    }
+    pub fn maxsin(&self, a: usize, b: usize) -> f64 {
+        self.max[pair_index(self.nw, a, b)]
+    }
+}
+
+/// Overlap of `lists` (matrix-order `(axis, alpha)`, each read as its own product at `k`) on the `l`-lattice: for every mode, the Bloch axis of each
+/// world (with its `AxisXf`), then every pair. `groups` are index sets of worlds; the result carries, per group, the modes outside Z shared by all
+/// pairs of the group. `bar` is `FREE_BAR` (`1e-9`) in the stake.
+pub fn overlap_survey(lists: &[Vec<(usize, f64)>], xf: &[AxisXf], groups: &[Vec<usize>], l: usize, bar: f64, mode: OverlapMode, threads: usize) -> Overlap {
+    let nw = lists.len();
+    assert_eq!(xf.len(), nw);
+    let npair = nw * nw.saturating_sub(1) / 2;
+    let nm = l * l * l;
+    let mut in_group = vec![vec![false; nw]; groups.len()];
+    for (g, set) in groups.iter().enumerate() {
+        for &w in set {
+            in_group[g][w] = true;
+        }
+    }
+    let parts = chunks(nm, threads * 4);
+    struct Part {
+        shared: Vec<u32>,
+        sum: Vec<f64>,
+        max: Vec<f64>,
+        outside: usize,
+        z: Vec<u32>,
+        z_bad: bool,
+        gs: Vec<Vec<u32>>,
+    }
+    let fixed = [0.0, 0.0, 1.0];
+    let res = par_map(&parts, threads, |&(lo, hi)| {
+        let mut p = Part { shared: vec![0; npair], sum: vec![0.0; npair], max: vec![0.0; npair], outside: 0, z: Vec::new(), z_bad: false, gs: vec![Vec::new(); groups.len()] };
+        let mut axes: Vec<Option<[f64; 3]>> = vec![None; nw];
+        for idx in lo..hi {
+            let k = mode_k(idx, l);
+            let mut nz = 0usize;
+            for w in 0..nw {
+                let q = matrix_list_quat(&lists[w], k);
+                axes[w] = bloch_axis(q).map(|n| match xf[w] {
+                    AxisXf::None => n,
+                    AxisXf::Negate => [-n[0], -n[1], -n[2]],
+                    AxisXf::Rotate { axis, angle } => rotate_axis(n, axis, angle),
+                });
+                if axes[w].is_none() {
+                    nz += 1;
+                }
+            }
+            if nz == nw && mode != OverlapMode::ZAsAxis {
+                p.z.push(idx as u32);
+                continue;
+            }
+            if nz != 0 && nz != nw {
+                p.z_bad = true;
+            }
+            if mode == OverlapMode::ZAsAxis {
+                if nz == nw {
+                    p.z.push(idx as u32);
+                }
+                for w in 0..nw {
+                    if axes[w].is_none() {
+                        axes[w] = Some(fixed);
+                    }
+                }
+            } else if nz != 0 {
+                continue;
+            }
+            p.outside += 1;
+            let mut ok = vec![true; groups.len()];
+            for a in 0..nw {
+                let na = axes[a].unwrap();
+                for b in a + 1..nw {
+                    let nb = axes[b].unwrap();
+                    let s = match mode {
+                        OverlapMode::Signed => {
+                            if dot3(na, nb) > 0.0 { sin_axes(na, nb) } else { 1.0 }
+                        }
+                        _ => sin_axes(na, nb),
+                    };
+                    let tol = if mode == OverlapMode::TolAll { 1.0 } else { bar };
+                    let pi = pair_index(nw, a, b);
+                    if s <= tol {
+                        p.shared[pi] += 1;
+                    } else {
+                        for g in 0..groups.len() {
+                            if in_group[g][a] && in_group[g][b] {
+                                ok[g] = false;
+                            }
+                        }
+                    }
+                    p.sum[pi] += s;
+                    if s > p.max[pi] {
+                        p.max[pi] = s;
+                    }
+                }
+            }
+            for g in 0..groups.len() {
+                if ok[g] {
+                    p.gs[g].push(idx as u32);
+                }
+            }
+        }
+        p
+    });
+    let mut out = Overlap { nw, l, outside_z: 0, z_modes: Vec::new(), z_consistent: true, shared: vec![0; npair], sum: vec![0.0; npair], max: vec![0.0; npair], group_shared: vec![Vec::new(); groups.len()] };
+    for p in res {
+        out.outside_z += p.outside;
+        out.z_modes.extend_from_slice(&p.z);
+        out.z_consistent &= !p.z_bad;
+        for i in 0..npair {
+            out.shared[i] += p.shared[i];
+            out.sum[i] += p.sum[i];
+            if p.max[i] > out.max[i] {
+                out.max[i] = p.max[i];
+            }
+        }
+        for g in 0..groups.len() {
+            out.group_shared[g].extend_from_slice(&p.gs[g]);
+        }
+    }
+    out
+}
+
+/// `S90`: the modes of the `l`-lattice with at most one nonzero momentum index (`3 (l-1) + 1` of them), minus those in `z`.
+pub fn set_s90(l: usize, z: &[u32]) -> Vec<u32> {
+    (0..l * l * l)
+        .filter(|&i| mode_m(i, l).iter().filter(|&&x| x != 0).count() <= 1)
+        .map(|i| i as u32)
+        .filter(|i| !z.contains(i))
+        .collect()
+}
+
+/// `S368`: the modes with at least two momentum components in `{0, pi}` (`3 * 4 l - 3 * 8 + 8` of them on an even `l`), minus those in `z`.
+pub fn set_s368(l: usize, z: &[u32]) -> Vec<u32> {
+    let half = l / 2;
+    (0..l * l * l)
+        .filter(|&i| mode_m(i, l).iter().filter(|&&x| x == 0 || x == half).count() >= 2)
+        .map(|i| i as u32)
+        .filter(|i| !z.contains(i))
+        .collect()
+}
+
+// ---- the three scans of Family 9 (stake: "The scan for a structure not listed")
+
+/// A flag raised by a scan: `(scan letter, column, detail)`.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ScanFlag {
+    pub scan: char,
+    pub column: String,
+    pub detail: String,
+}
+
+/// Scan A, constant column. `spread = max - min`; the column is "constant" (never divided) when `spread <= 1e-12`. Otherwise if `|mean| > 1e-9` the
+/// relative spread is flagged when at most `1e-6`; if `|mean| <= 1e-9` the absolute spread is flagged when below `1e-9`. A constant column is flagged.
+/// The caller leaves the excluded columns out of `cols`.
+pub fn scan_a(cols: &[(String, Vec<f64>)]) -> Vec<ScanFlag> {
+    let mut out = Vec::new();
+    for (name, v) in cols {
+        if v.is_empty() {
+            continue;
+        }
+        let mx = v.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
+        let mn = v.iter().cloned().fold(f64::INFINITY, f64::min);
+        let spread = mx - mn;
+        let mean = v.iter().sum::<f64>() / v.len() as f64;
+        if spread <= 1e-12 {
+            out.push(ScanFlag { scan: 'A', column: name.clone(), detail: format!("constant {mean:.12e}") });
+        } else if mean.abs() > 1e-9 {
+            let rel = spread / mean.abs();
+            if rel <= 1e-6 {
+                out.push(ScanFlag { scan: 'A', column: name.clone(), detail: format!("relative spread {rel:.3e}") });
+            }
+        } else if spread < 1e-9 {
+            out.push(ScanFlag { scan: 'A', column: name.clone(), detail: format!("absolute spread {spread:.3e} about zero") });
+        }
+    }
+    out
+}
+
+fn median(v: &mut Vec<f64>) -> f64 {
+    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    let n = v.len();
+    if n % 2 == 1 { v[n / 2] } else { 0.5 * (v[n / 2 - 1] + v[n / 2]) }
+}
+
+/// Scan B, lone row. `s_rest` is the spread of the column over all rows but one; a row is lone when it differs from the median of the others by more
+/// than `100 s_rest` if `s_rest > 1e-12`, and by more than `1e-6` if `s_rest <= 1e-12` (reported as "rest constant"). `skip` names the columns of the
+/// other families, which are not scanned. `div0_plant` is plant 29 `scan_div0`: the rule divides by the rest's spread, so a constant rest divides by zero.
+pub fn scan_b(cols: &[(String, Vec<f64>)], row_names: &[String], skip: &[&str], div0_plant: bool) -> Vec<ScanFlag> {
+    let mut out = Vec::new();
+    for (name, v) in cols {
+        if skip.contains(&name.as_str()) || v.len() < 3 {
+            continue;
+        }
+        for r in 0..v.len() {
+            let mut rest: Vec<f64> = v.iter().enumerate().filter(|(i, _)| *i != r).map(|(_, x)| *x).collect();
+            let mx = rest.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
+            let mn = rest.iter().cloned().fold(f64::INFINITY, f64::min);
+            let s_rest = mx - mn;
+            let med = median(&mut rest);
+            let dev = (v[r] - med).abs();
+            let label = row_names.get(r).cloned().unwrap_or_else(|| r.to_string());
+            if div0_plant {
+                // the fault: the ratio is formed whatever the rest's spread is
+                let ratio = dev / s_rest;
+                if !ratio.is_finite() || ratio > 100.0 {
+                    out.push(ScanFlag { scan: 'B', column: name.clone(), detail: format!("row {label}: ratio {ratio}") });
+                }
+            } else if s_rest > 1e-12 {
+                if dev > 100.0 * s_rest {
+                    out.push(ScanFlag { scan: 'B', column: name.clone(), detail: format!("row {label}: |x - median| {dev:.3e} > 100 x rest spread {s_rest:.3e}") });
+                }
+            } else if dev > 1e-6 {
+                out.push(ScanFlag { scan: 'B', column: name.clone(), detail: format!("row {label}: rest constant, |x - median| {dev:.3e}") });
+            }
+        }
+    }
+    out
+}
+
+/// Scan C, constant row-sum: each set of count columns (`sets[i] = (name, columns)`, every column one value per world) whose per-world sum is the
+/// same for every world (spread `<= 1e-12`) is flagged.
+pub fn scan_c(sets: &[(String, Vec<Vec<f64>>)]) -> Vec<ScanFlag> {
+    let mut out = Vec::new();
+    for (name, cols) in sets {
+        if cols.is_empty() || cols[0].is_empty() {
+            continue;
+        }
+        let nw = cols[0].len();
+        let sums: Vec<f64> = (0..nw).map(|w| cols.iter().map(|c| c[w]).sum()).collect();
+        let mx = sums.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
+        let mn = sums.iter().cloned().fold(f64::INFINITY, f64::min);
+        if mx - mn <= 1e-12 {
+            out.push(ScanFlag { scan: 'C', column: name.clone(), detail: format!("per-world sum constant {mx}") });
+        }
+    }
+    out
 }
 
 // ------------------------------------------------------------------------------------------------------------------------------
@@ -1889,4 +2358,277 @@ pub fn spectrum(lat: Lattice, positions: &[f64], threads: usize) -> Vec<[f64; 3]
         (lo..hi).map(|idx| eig_moduli(&beat_matrix(&gvec(lat.k_of(mode_m(idx, l))), positions, DELTA, HREAD, None, n))).collect::<Vec<[f64; 3]>>()
     });
     rs.into_iter().flatten().collect()
+}
+
+#[cfg(test)]
+mod census_tests {
+    //! WORLDS-CENSUS-1: the generalised code keeps beat P's numbers bit for bit (the old bodies are copied here from before the change and compared
+    //! with `to_bits`), and the bridge, the rotations, the survey, the overlap and the scans behave as the stake says on small cases.
+    use super::*;
+
+    fn old_beat_from(k: [f64; 3], place: f64) -> Q {
+        let s = substeps(k);
+        let (i, f) = {
+            let x = place.rem_euclid(15.0);
+            let mut i = x.floor() as usize;
+            let mut f = x - i as f64;
+            if f < 1e-12 {
+                f = 0.0;
+            } else if f > 1.0 - 1e-12 {
+                f = 0.0;
+                i += 1;
+            }
+            (i % 15, f)
+        };
+        let mut acc: Q = [1.0, 0.0, 0.0, 0.0];
+        if f > 0.0 {
+            acc = mul(rot(s[i].0, (1.0 - f) * s[i].1), acc);
+            for j in 1..15 {
+                let t = s[(i + j) % 15];
+                acc = mul(rot(t.0, t.1), acc);
+            }
+            acc = mul(rot(s[i].0, f * s[i].1), acc);
+        } else {
+            for j in 0..15 {
+                let t = s[(i + j) % 15];
+                acc = mul(rot(t.0, t.1), acc);
+            }
+        }
+        acc
+    }
+    fn old_gvec(k: [f64; 3]) -> [f64; 15] {
+        let mut g = [0.0; 15];
+        for (s, (a, c)) in SUBS.iter().enumerate() {
+            g[s] = 1.0 - (c * k[*a]).cos();
+        }
+        g
+    }
+    fn old_cum(g: &[f64; 15], place: f64) -> f64 {
+        if place >= 15.0 {
+            return g.iter().sum();
+        }
+        let i = place.floor() as usize;
+        let f = place - i as f64;
+        g[..i].iter().sum::<f64>() + f * g[i]
+    }
+    /// the body of `p_places` before the generalisation
+    fn old_p_places(places: &[f64], t_n: usize, d: Drive, threads: usize) -> Vec<f64> {
+        let n = chi_axis();
+        let sched = dial_sched(t_n, d);
+        let nm = DL * DL * DL;
+        let parts = chunks(nm, threads * 4);
+        let pr = par_map(&parts, threads, |&(lo, hi)| {
+            let mut acc = vec![0.0f64; places.len()];
+            for idx in lo..hi {
+                let m = mode_m(idx, DL);
+                let k = m.map(|x| 2.0 * PI * (x as f64 + 0.5) / DL as f64);
+                let g = old_gvec(k);
+                let mut f = vec![n; places.len()];
+                for &(delta, h, boost) in &sched {
+                    let e = (-h).exp();
+                    let mut pre = [0.0f64; 16];
+                    let mut th = [0.0f64; 15];
+                    for s in 0..15 {
+                        th[s] = delta * g[s] * if d.axes[SUBS[s].0] { boost } else { 1.0 };
+                        pre[s + 1] = pre[s] + th[s];
+                    }
+                    for (pi, pl) in places.iter().enumerate() {
+                        let before = if *pl >= 15.0 {
+                            pre[15]
+                        } else {
+                            let i = pl.floor() as usize;
+                            pre[i] + (pl - i as f64) * th[i]
+                        };
+                        let after = pre[15] - before;
+                        let (s1, c1) = before.sin_cos();
+                        rotate_z(&mut f[pi], c1, s1);
+                        read_vec(&mut f[pi], &n, e);
+                        let (s2, c2) = after.sin_cos();
+                        rotate_z(&mut f[pi], c2, s2);
+                    }
+                }
+                for pi in 0..places.len() {
+                    acc[pi] += f[pi][0] * n[0] + f[pi][1] * n[1] + f[pi][2] * n[2];
+                }
+            }
+            acc
+        });
+        let mut out = vec![0.0; places.len()];
+        for a in pr {
+            for i in 0..places.len() {
+                out[i] += a[i];
+            }
+        }
+        out.iter().map(|x| x / nm as f64).collect()
+    }
+
+    #[test]
+    fn p_wrappers_are_bit_for_bit_the_old_code() {
+        let l = 8;
+        for idx in 0..l * l * l {
+            let k = mode_k(idx, l);
+            for place in [0.0, 1.0, 2.5, 7.25, 14.0, 14.75, 15.0, 16.0] {
+                let (a, b) = (beat_from(k, place), old_beat_from(k, place));
+                for i in 0..4 {
+                    assert_eq!(a[i].to_bits(), b[i].to_bits(), "beat_from {idx} {place}");
+                }
+            }
+            let (ga, gb) = (gvec(k), old_gvec(k));
+            for i in 0..15 {
+                assert_eq!(ga[i].to_bits(), gb[i].to_bits());
+            }
+            for place in [0.0, 3.0, 4.5, 15.0, 20.0] {
+                assert_eq!(cum(&ga, place).to_bits(), old_cum(&gb, place).to_bits());
+            }
+        }
+        for d in [NO_DRIVE, Drive { eps: 0.1, axes: [true, false, false], swing: Some((2.0, 0.3)) }] {
+            let pl = [0.0, 2.0, 7.5, 15.0];
+            let (a, b) = (p_places(&pl, 8, d, 2), old_p_places(&pl, 8, d, 2));
+            for i in 0..pl.len() {
+                assert_eq!(a[i].to_bits(), b[i].to_bits(), "p_places {i}");
+            }
+        }
+    }
+
+    fn p_matrix() -> Vec<(usize, f64)> {
+        let mut v = Vec::new();
+        for o in [[2usize, 0, 1], [1, 2, 0], [0, 1, 2]] {
+            for (a, w) in [(o[0], 0.5), (o[1], 0.5), (o[2], 1.0), (o[1], 0.5), (o[0], 0.5)] {
+                v.push((a, w));
+            }
+        }
+        v
+    }
+
+    #[test]
+    fn the_bridge_of_beat_p_is_subs() {
+        assert_eq!(subs_from_matrix_list(&p_matrix()), SUBS.to_vec());
+    }
+
+    #[test]
+    fn rotations_of_p_are_the_walks_quaternion_at_every_place() {
+        let l = p_matrix();
+        let k = [0.4, -1.1, 2.3];
+        let q = rotation_quats(&l, k);
+        assert_eq!(q.len(), 15);
+        let full = beat(true, k);
+        for i in 0..4 {
+            assert!((q[0][i] - full[i]).abs() < 1e-13);
+        }
+        // a rotation has the same omega as the beat
+        for p in 0..15 {
+            assert!((omega_of(q[p]) - omega_of(full)).abs() < 1e-12);
+        }
+        // matrix place p is the time place (15 - p) mod 15 of the carrier list
+        let subs = subs_from_matrix_list(&l);
+        for p in 0..15 {
+            let t = beat_from_n(&subs, k, ((15 - p) % 15) as f64);
+            for i in 0..4 {
+                assert!((q[p][i] - t[i]).abs() < 1e-12, "place {p}");
+            }
+        }
+    }
+
+    #[test]
+    fn survey_on_p_has_the_banked_free_counts() {
+        let l = p_matrix();
+        let reads: Vec<[f64; 3]> = census_reads().into_iter().map(|(_, n)| n).collect();
+        let t = survey_rotations(&l, 32, &reads, 4);
+        let diag: Vec<usize> = (0..15).map(|p| t.free[3][p].len()).collect();
+        assert_eq!(diag, vec![0, 12, 20, 20, 12, 0, 12, 20, 20, 12, 0, 12, 20, 20, 12]);
+        let mut all: Vec<u32> = (0..15).flat_map(|p| t.free[3][p].iter().cloned()).collect();
+        all.sort();
+        all.dedup();
+        // the survey in the carrier's own time order gives the same sets at the mirrored places
+        let subs = subs_from_matrix_list(&l);
+        let tt = survey_free_n(&subs, 32, &reads[3..4], &(0..15).map(|p| p as f64).collect::<Vec<_>>(), 4);
+        for p in 0..15 {
+            assert_eq!(t.free[3][p], tt.free[0][(15 - p) % 15], "place {p}");
+        }
+    }
+
+    #[test]
+    fn z_class_has_the_origin_and_the_three_pi_waves() {
+        let l = p_matrix();
+        let ov = overlap_survey(&[l.clone(), l.clone()], &[AxisXf::None, AxisXf::None], &[vec![0, 1]], 32, FREE_BAR, OverlapMode::Lines, 4);
+        for m in [[0, 0, 0], [16, 0, 0], [0, 16, 0], [0, 0, 16]] {
+            let idx = (m[0] * 32 + m[1]) * 32 + m[2];
+            assert!(ov.z_modes.contains(&(idx as u32)), "{m:?}");
+        }
+        assert!(ov.z_consistent);
+        assert_eq!(ov.outside_z + ov.z_modes.len(), 32768);
+        assert_eq!(ov.shared[0] as usize, ov.outside_z);
+        assert!(ov.maxsin(0, 1) < 1e-13);
+        // S90 and S368 are shared by the pair, as sets (an axis wave has its axis on a line)
+        let s90 = set_s90(32, &ov.z_modes);
+        assert_eq!(s90.len() + ov.z_modes.iter().filter(|&&i| mode_m(i as usize, 32).iter().filter(|&&x| x != 0).count() <= 1).count(), 3 * 31 + 1);
+        let s368 = set_s368(32, &[]);
+        assert_eq!(s368.len(), 3 * 128 - 3 * 8 + 8);
+    }
+
+    #[test]
+    fn overlap_controls() {
+        let l = p_matrix();
+        let two = [l.clone(), l.clone()];
+        let run = |xf: [AxisXf; 2], mode: OverlapMode| overlap_survey(&two, &xf, &[], 16, FREE_BAR, mode, 2);
+        // the pair (P, P with every axis negated): lines, not vectors, so sin theta = 0
+        let neg = run([AxisXf::None, AxisXf::Negate], OverlapMode::Lines);
+        assert_eq!(neg.shared[0] as usize, neg.outside_z);
+        // plant 16: the signed comparison does not see them as one
+        let sgn = run([AxisXf::None, AxisXf::Negate], OverlapMode::Signed);
+        assert_eq!(sgn.shared[0], 0);
+        // the control rotated by 0.3 rad about (1,2,3)/sqrt14 shares fewer than 1%
+        let rotd = run([AxisXf::None, AxisXf::Rotate { axis: unit3([1.0, 2.0, 3.0]), angle: 0.3 }], OverlapMode::Lines);
+        assert!((rotd.shared[0] as f64) < 0.01 * rotd.outside_z as f64);
+        // plant 17: tolerance 1 shares everything
+        let all = run([AxisXf::None, AxisXf::Rotate { axis: unit3([1.0, 2.0, 3.0]), angle: 0.3 }], OverlapMode::TolAll);
+        assert_eq!(all.shared[0] as usize, all.outside_z);
+        // plant 28: Z counted as shared (the denominator then holds the Z modes too)
+        let zz = run([AxisXf::None, AxisXf::Rotate { axis: unit3([1.0, 2.0, 3.0]), angle: 0.3 }], OverlapMode::ZAsAxis);
+        assert!(zz.shared[0] >= rotd.shared[0] + 4);
+    }
+
+    #[test]
+    fn scans_on_a_synthetic_record() {
+        let rows: Vec<String> = (0..6).map(|i| format!("w{i}")).collect();
+        let cols = vec![
+            ("const".to_string(), vec![0.3; 6]),
+            ("moves".to_string(), vec![0.1, 0.2, 0.3, 0.4, 0.5, 0.6]),
+            ("rest_const_lone".to_string(), vec![1.0, 1.0, 1.0, 1.0, 1.0, 1.5]),
+            ("zero_mean".to_string(), vec![1e-11, -1e-11, 0.0, 1e-11, 0.0, -1e-11]),
+        ];
+        let a = scan_a(&cols);
+        let names: Vec<&str> = a.iter().map(|f| f.column.as_str()).collect();
+        assert!(names.contains(&"const"));
+        assert!(!names.contains(&"moves"));
+        assert!(names.contains(&"zero_mean"));
+        let b = scan_b(&cols, &rows, &[], false);
+        assert!(b.iter().any(|f| f.column == "rest_const_lone" && f.detail.contains("rest constant") && f.detail.starts_with("row w5")));
+        assert!(!b.iter().any(|f| f.column == "moves"));
+        // plant 29: dividing by the rest's spread flags the constant column's every row or gives NaN
+        let b0 = scan_b(&cols, &rows, &[], true);
+        assert!(b0.iter().any(|f| f.column == "const"));
+        // scan C
+        let sets = vec![("sum_const".to_string(), vec![vec![1.0, 2.0, 3.0], vec![2.0, 1.0, 0.0]]), ("sum_moves".to_string(), vec![vec![1.0, 2.0, 3.0], vec![2.0, 2.0, 0.0]])];
+        let c = scan_c(&sets);
+        assert_eq!(c.len(), 1);
+        assert_eq!(c[0].column, "sum_const");
+    }
+
+    #[test]
+    fn shares_n_on_p_equals_shares() {
+        let ts = [16usize, 32];
+        let (d1, f1) = shares(Place(2.0), NO_DRIVE, &ts, 2);
+        let (d2, f2) = shares_n(&SUBS, Place(2.0), NO_DRIVE, &ts, 2);
+        assert_eq!((d1.to_bits(), f1.to_bits()), (d2.to_bits(), f2.to_bits()));
+        // a doubled list (P twice) has the whole turn twice as long, and F is symmetric about the middle
+        let mut pp = SUBS.to_vec();
+        pp.extend_from_slice(&SUBS);
+        let t3 = [256usize, 512, 1024];
+        let t = dtable_n(&pp, &[10.0, 15.0], &t3, NO_DRIVE, 2);
+        let f10 = t.f(0, &[0, 1, 2]);
+        let f15 = t.f(1, &[0, 1, 2]);
+        assert!((f15 - 0.5).abs() < 1e-4, "{f15}");
+        assert!(f10 > 0.2 && f10 < 0.4, "{f10}");
+    }
 }

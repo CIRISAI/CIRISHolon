@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "ladder.neighbourhood",
   "name": "the solar neighbourhood",
   "plain": "Computed live: twenty-nine stars and the Sun move as particles in the Milky Way's gravity (the engine's model of its disc, bulge and halo, 230 km/s round at the Sun), thousands of years of their time to each second of yours. They start from the catalogue: directions and distances (Hipparcos and RECONS, rounded to 0.01 degrees and three figures), proper motions and radial velocities (Hipparcos and Gaia, rounded), and the Sun's own motion among them (Schoenrich, Binney and Dehnen 2010), all entered by hand; each star stands on a stem from the plane, with rings at 1, 10 and 100 light years, and its tail is the path of its last few seconds. The Oort cloud's fifteen hundred comets move by Kepler's exact solution about the Sun; where they start (2,000 to 100,000 au, thermal eccentricities, random orientations) is an illustration, because the cloud has never been observed. Neptune's orbit and the edge of the Sun's wind where Voyager 1 crossed it (121 au) are measured. Star sizes are not to scale.",
@@ -44,8 +44,13 @@
   "views": [
     {
       "id": "picture",
-      "reads": "the rung's marks at the zoom's metres per pixel",
-      "consumers": [
+      "reads": "the rung's marks at the zoom's metres per pixel"
+    }
+  ],
+  "reads": [
+    {
+      "id": "picture/holon_draw",
+      "readers": [
         {
           "id": "holon_draw",
           "kind": "renderer",
@@ -53,14 +58,22 @@
             "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
             "bound": 1,
             "unit": "px"
-          }
+          },
+          "reads": [
+            "picture"
+          ]
         }
-      ]
+      ],
+      "joint": {
+        "is": "single"
+      }
     }
   ],
-  "certificate": {
-    "kind": "none"
-  },
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "draw": {
     "rung": "the solar neighbourhood",
     "marks": [

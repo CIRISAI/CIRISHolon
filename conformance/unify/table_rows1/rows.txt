@@ -1,0 +1,20 @@
+rho_L^(1/4) = 2.2404 meV ; M* = v_u^2/m = 1.3529e+16 GeV
+M_U 1.080e+16 1/alpha_U 24.773 sin2 0.23392 alpha_s(1 loop) 0.1075
+M_U 1.353e+16 1/alpha_U 24.612 sin2 0.23294 alpha_s(1 loop) 0.1107
+M_U 1.494e+16 1/alpha_U 24.541 sin2 0.23251 alpha_s(1 loop) 0.1122
+M_U 1.860e+16 1/alpha_U 24.384 sin2 0.23155 alpha_s(1 loop) 0.1156
+two-loop shifted to M_U 1.080e+16 sin2 0.23263 alpha_s 0.1143
+two-loop shifted to M_U 1.353e+16 sin2 0.23165 alpha_s 0.1179
+two-loop shifted to M_U 1.860e+16 sin2 0.23027 alpha_s 0.1235
+m_t 163.5 M_S 833 m_h 118.9
+m_t 163.5 M_S 1500 m_h 127.4
+m_t 163.5 M_S 2764 m_h 135.8
+m_t 172.6 M_S 833 m_h 123.7
+m_t 172.6 M_S 1500 m_h 133.9
+m_t 172.6 M_S 2764 m_h 143.7
+d21 0.0000741 m = 2.24 8.89 49.77 sum 60.91 meV
+d21 0.0000749 m = 2.24 8.94 50.04 sum 61.22 meV
+d21 0.0000753 m = 2.24 8.96 50.17 sum 61.37 meV
+m2/m1 needed 3.990  m3/m1 22.33
+dark/baryon measured 5.364 +- 0.065 ; equal-number mass 5.033 GeV; two unread copies, mass each 2.517 GeV
+matter share 1-(n/N)^2 = 0.315

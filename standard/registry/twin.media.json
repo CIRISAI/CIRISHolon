@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "twin.media",
   "name": "the twin's layer media",
   "plain": "Globe layer: one generated room call (four homes, six phones joining and leaving, two hard-NAT phones relayed through a home that leaves at 30 s), one relay tree per publisher, the tree repairing, and per-second legs attached, wire rate and sessions stalled; over the call the median and slowest audio resume gaps, the median video resume gap, and the sessions whose video never resumed split into receivers that left first and real cases. Every figure MODEL.",
@@ -22,18 +22,31 @@
   "views": [
     {
       "id": "picture",
-      "reads": "what the layer draws on the twin's page",
-      "consumers": [
-        {
-          "id": "twin_page",
-          "kind": "renderer"
-        }
-      ]
+      "reads": "what the layer draws on the twin's page"
     }
   ],
-  "certificate": {
-    "kind": "none"
-  },
+  "reads": [
+    {
+      "id": "picture/twin_page",
+      "readers": [
+        {
+          "id": "twin_page",
+          "kind": "renderer",
+          "reads": [
+            "picture"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "not_claimed": [
     "The twin's ledger classes this claim MODEL. Here that is `simulated`: the output of the twin's simulation over its own stated inputs, which are themselves MODEL.",
     "Nothing in this repository computes or checks it. Its engine is the twin's, not held here, so this declaration waits. Its standing is `rung` for want of a better word: a layer is not a scale.",

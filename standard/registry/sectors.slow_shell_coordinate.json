@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "sectors.slow_shell_coordinate",
   "name": "the VAMPnet's slow shell-geometry coordinate",
   "plain": "A slow coordinate of a molecule's shell of neighbours that a learned search found. It carries a sliver more than the hand-made order parameter, under the bar SLOW-2 set for it.",
@@ -31,8 +31,13 @@
   "views": [
     {
       "id": "learned_coordinate",
-      "reads": "the VAMPnet's first coordinate, per molecule",
-      "consumers": [
+      "reads": "the VAMPnet's first coordinate, per molecule"
+    }
+  ],
+  "reads": [
+    {
+      "id": "learned_coordinate/beyond_velocity_and_q",
+      "readers": [
         {
           "id": "beyond_velocity_and_q",
           "kind": "target",
@@ -44,9 +49,15 @@
             "quantity": "the held-out R² a learned dictionary adds beyond velocity and q; the bar is SLOW-2's own stake C2, `≥ +0.02`. A stake's bar, not a law and not the removability gate's budget",
             "bound": 0.02,
             "unit": "relative"
-          }
+          },
+          "reads": [
+            "learned_coordinate"
+          ]
         }
-      ]
+      ],
+      "joint": {
+        "is": "single"
+      }
     }
   ],
   "regime": "SLOW-1's walks: the rigid operator, 250 waters, 50 ps at 20 fs; trained on 293 K seeds 0 and 1, read on held-out seed 2",
@@ -60,13 +71,15 @@
     "This increment was read by SLOW-2's own held-out search, not by the removability gate.",
     "One held-out seed."
   ],
-  "certificate": {
-    "kind": "none"
-  },
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "price": {
     "for": {
-      "view": "learned_coordinate",
-      "consumer": "beyond_velocity_and_q"
+      "read": "learned_coordinate/beyond_velocity_and_q",
+      "reader": "beyond_velocity_and_q"
     },
     "value": 0.0128,
     "unit": "relative",
@@ -74,7 +87,10 @@
     "evidence": [
       {
         "path": "conformance/water_observatory/SLOW2_RESULTS.md",
-        "sha256": "15bf5e92676260b27a8ece683555e77a3dd65672e844589d949a8dde299dd1e9",
+        "digest": {
+          "alg": "sha-256",
+          "value": "15bf5e92676260b27a8ece683555e77a3dd65672e844589d949a8dde299dd1e9"
+        },
         "quote": "best is **D (VAMPnet): +0.0128** [+0.0121, +0.0139]; PS-2 −0.0005; 400 K +0.0007"
       }
     ]

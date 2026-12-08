@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "air",
   "name": "the air",
   "plain": "The atmosphere as a holon: a column of gas whose density falls with height, read by anything that looks through it as how much light is lost along a ray and how much sunlight is scattered into it.",
@@ -26,23 +26,17 @@
   "views": [
     {
       "id": "transmittance",
-      "reads": "the fraction of light that survives a ray, per wavelength: exp(-optical depth)",
-      "consumers": [
-        {
-          "id": "holon_draw",
-          "kind": "renderer",
-          "budget": {
-            "quantity": "numerical error of the drawn value against the SAME model's single-scattering integral evaluated exactly, after a stated display transform",
-            "bound": 1.0,
-            "unit": "level"
-          }
-        }
-      ]
+      "reads": "the fraction of light that survives a ray, per wavelength: exp(-optical depth)"
     },
     {
       "id": "inscatter",
-      "reads": "sunlight scattered into a ray, per wavelength (single scattering)",
-      "consumers": [
+      "reads": "sunlight scattered into a ray, per wavelength (single scattering)"
+    }
+  ],
+  "reads": [
+    {
+      "id": "transmittance/holon_draw",
+      "readers": [
         {
           "id": "holon_draw",
           "kind": "renderer",
@@ -50,15 +44,43 @@
             "quantity": "numerical error of the drawn value against the SAME model's single-scattering integral evaluated exactly, after a stated display transform",
             "bound": 1.0,
             "unit": "level"
-          }
+          },
+          "reads": [
+            "transmittance"
+          ]
         }
-      ]
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "inscatter/holon_draw",
+      "readers": [
+        {
+          "id": "holon_draw",
+          "kind": "renderer",
+          "budget": {
+            "quantity": "numerical error of the drawn value against the SAME model's single-scattering integral evaluated exactly, after a stated display transform",
+            "bound": 1.0,
+            "unit": "level"
+          },
+          "reads": [
+            "inscatter"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
     }
   ],
   "regime": "single scattering by air molecules only; a clear sky (no cloud, no aerosol, no ozone absorption); view rays from outside the atmosphere or from the ground; 440 to 680 nm",
-  "certificate": {
-    "kind": "none"
-  },
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "not_claimed": [
     "The budget is numerical: it bounds the drawing against the model, not the model against the real sky.",
     "Multiple scattering, clouds, aerosols, refraction and ozone are outside the regime.",

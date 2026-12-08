@@ -1,0 +1,14 @@
+{
+  "spec": "ciris/hsl/0",
+  "statement": "cut",
+  "id": "ours",
+  "name": "ours",
+  "plain": "The context every declaration of this register was written in before cuts were named. It fixes nothing a checker can compare.",
+  "kind": "frame",
+  "default": true,
+  "source": [
+    {
+      "path": "standard/HSL-DRAFT.md"
+    }
+  ]
+}

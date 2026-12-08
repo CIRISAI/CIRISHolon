@@ -34,5 +34,77 @@ repository as it stood before the first sweep.
 |---|---|---|
 | `STEELMAN.md` | the steelman with the band price read as counts of the beat, before the reads between the words and the cuts of the beat were run | `STEELMAN.md` |
 
+## 2026-12-04b
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with the reads between the words and the cuts of the beat, before the charge between the words was derived and the speed of light was stated as locked | `STEELMAN.md` |
+
+## 2026-12-04c
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with the charge between the words and the speed of light locked at one loop, before it answered the thirteen public questions one by one | `STEELMAN.md` |
+
+## 2026-12-04d
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `LINEAGE.md` | the history as written on 3 December, from `docs/history/`, before 4 December was added: the drive, the jump, the straight line and the weave | `docs/history/LINEAGE.md` |
+
+## 2026-12-04e
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `LINEAGE.md` | the history with 3 and 4 December, from `docs/history/`, before the outside reproduction of 2 December (issue 138) was added | `docs/history/LINEAGE.md` |
+
+## 2026-12-04f
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman answering the thirteen public questions, before the outside reader of question 12 was named | `STEELMAN.md` |
+
+## 2026-12-04g
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `PRIOR_ART.md` | the prior-art record through the search of 2 December, before the section of 4 December on the mirror walk, the time boundary and the cone | `PRIOR_ART.md` |
+
+## 2026-12-04h
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `CLAUDE.md` | the working guide while `standard/` was named the holon declaration standard | `CLAUDE.md` |
+| `docs/history/LINEAGE.md` | the history before the Holon Situation Language was named and its draft written | `docs/history/LINEAGE.md` |
+| `ietf/draft-moore-ciris-holon-decl*` | the Internet-Draft of the holon declaration, source and the built -00 in four forms; never submitted | `ietf/draft-moore-ciris-hsl.md` |
+
 Run records are not here. They stay in `conformance/`, each with its stake, its output and its
 result as written on the day.
+
+## 2026-12-06
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman in three layers, before it was arranged as a tower of seven papers | `STEELMAN.md` |
+| `PHILOLOGY_BACKPASS.md` | the backpass on the words of the beat, before the words of the seven papers were read | `PHILOLOGY_BACKPASS.md` |
+
+## 2026-12-07
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `CAMPAIGNS.md` | campaigns 1 to 106 with every status note and result section | `CAMPAIGNS.md` |
+| `PRIOR_ART.md` | the prior-art record through the search of 2 December, before the section of 4 December on the mirror walk, the time boundary and the cone | `PRIOR_ART.md` |
+| `PRIOR_ART.md` | the prior-art record as six dated sweeps, before every credit was put in one place by class with the convergent findings in one table | `PRIOR_ART.md` |
+| `CAMPAIGNS.md` | campaigns 1 to 118, before the campaigns the blind reports on papers 3 and 6 opened | `CAMPAIGNS.md` |
+| `STEELMAN.md` | the steelman before the keystone was read, with the fair table in the words "input" and "postulated" and the frame at 11.5 of 18 | `STEELMAN.md` |
+| `CLAUDE.md` | the working rules before "The maximal" was written in | `CLAUDE.md` |
+| `README.md` | the front page that called the frame unproven, its findings convergent with "nothing yet new", and its cosmology a wager | `README.md` |
+| `STANCE.md` | the stance with its positions called wagers, the cosmological rung "no instrument yet" and the count of new at zero | `STANCE.md` |
+| `FRAME.md` | the plain-words account before it was built around the read: no section on what a read does, the thing defined last, three families absent | `FRAME.md` |
+
+## 2026-12-08
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman as a tower of seven papers numbered by the old papers, with the keystone carried inside other sections, before it was arranged as the tower of one walk and one read, floors 0 to 14 | `STEELMAN.md` |
+| `PHILOLOGY_BACKPASS.md` | the backpass of the tower of seven papers, before the read was the ground: no entries for the keep, the class, the floors, the first frame or the words of the debt, and the read's share called its strength | `PHILOLOGY_BACKPASS.md` |

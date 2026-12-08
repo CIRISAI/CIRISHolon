@@ -1,0 +1,12 @@
+== control
+|a_0 - a_1| up to 0.000e+0 (2 z_R 2.728e-11), over at 0 modes; |a_2| up to 0.000e+0 (z_R 1.364e-11), over at 0 modes
+B3's read, beside (class 2, deciding nothing): G(h) in [0.000e+0, 0.000e+0]; b_2 in [0.000e+0, 0.000e+0] (z_b 4.191e-9, largest |b_2| / z_b 0.000e+0); 1 - F_2(512) in [0.000e+0, 0.000e+0]
+BRANCH D8: D8-TWO-EQUAL
+== third
+|a_0 - a_1| up to 0.000e+0 (2 z_R 2.728e-11), over at 0 modes; |a_2| up to 1.364e-9 (z_R 1.364e-11), over at 1296 modes
+B3's read, beside (class 2, deciding nothing): G(h) in [5.329e-12, 5.329e-12]; b_2 in [5.360e-16, 5.360e-16] (z_b 4.191e-9, largest |b_2| / z_b 1.279e-7); 1 - F_2(512) in [2.728e-9, 2.728e-9]
+BRANCH D8: D8-THIRD-MOVES
+== unequal
+|a_0 - a_1| up to 1.364e-9 (2 z_R 2.728e-11), over at 1296 modes; |a_2| up to 0.000e+0 (z_R 1.364e-11), over at 0 modes
+B3's read, beside (class 2, deciding nothing): G(h) in [0.000e+0, 0.000e+0]; b_2 in [0.000e+0, 0.000e+0] (z_b 4.191e-9, largest |b_2| / z_b 0.000e+0); 1 - F_2(512) in [0.000e+0, 0.000e+0]
+BRANCH D8: D8-TWO-UNEQUAL

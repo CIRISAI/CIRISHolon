@@ -1056,6 +1056,9 @@ dependencies = [
 [[package]]
 name = "holon-unify"
 version = "0.1.0"
+dependencies = [
+ "holon-closure",
+]
 
 [[package]]
 name = "holon-zx"

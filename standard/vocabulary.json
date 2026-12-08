@@ -67,7 +67,11 @@
     "bits",
     "seconds",
     "metres",
-    "count"
+    "count",
+    "tokens",
+    "beats",
+    "half_cells",
+    "nats"
   ],
   "certificate": {
     "closure": "The commuting square v o T = h o v for the named consumer, exactly or within its bound (lean/CIRISHolon/Object.lean, Tier.lean; the statistical form in StatClosure.lean).",
@@ -104,11 +108,62 @@
     "pending": "Every check held, but something cited is not held here, or it stands on a declaration that is pending. Never counted as holds.",
     "fails": "One or more checks failed. The reason is the sorted set of their tokens."
   },
+  "statement": {
+    "thing": "A holon, declared as in ciris/holon-decl/0 with the changes of ciris/hsl/0. The member `statement` MAY be absent: an object with no `statement` is a thing.",
+    "cut": "The context a claim is made in, a file of its own, named by digest (HSL-DRAFT Section 4.2).",
+    "stake": "A claim frozen before its run, a file of its own (HSL-DRAFT Section 4.5)."
+  },
+  "cut_kind": {
+    "grouping": "The places of a named cycle, grouped in order into what is read together. Owes: cycles, groups whose parts hold each place of the cycle exactly once and in rising order, and definition.",
+    "policy": "A version of a rule that says which reader is shown which source. Owes: version, and definition with a digest.",
+    "frame": "A context stated in words. Owes: a source. It fixes nothing a checker can compare."
+  },
+  "order_among": {
+    "sequence": "The readers read, or are shown, one after another. Owes: sequence, a list holding each reader's id exactly once.",
+    "together": "The readers are shown at one step, and none sees what another made of it.",
+    "any": "The order was varied and what is read does not depend on it. Owes: evidence.",
+    "not_stated": "Nobody recorded the order. Owes: a joint that is not_measured."
+  },
+  "order_step": {
+    "after_step": "The read falls after the holon's step: a travel, then a read.",
+    "before_step": "The read falls before the holon's step: a read, then a travel."
+  },
+  "joint": {
+    "single": "The read has one reader, on purpose. Owes: exactly one reader.",
+    "held": "The set holds something no member holds. Owes: holds, measured_by and evidence.",
+    "nothing": "It was measured, and the set holds nothing beyond its members. Owes: measured_by and evidence.",
+    "not_measured": "Nobody measured it. The read cannot stand as a tier, and no certificate may be for the set."
+  },
+  "acts": {
+    "none": "The reader changes nothing.",
+    "elsewhere": "The reader changes something, and not what it is shown.",
+    "shown": "The reader can alter what it is shown. A closure certificate is not for it, nor for a set that holds it."
+  },
+  "for_of": {
+    "reader": "The certificate is for one reader of the read, and is compared with that reader's budget.",
+    "set": "The certificate is for the readers together, and is compared with the read's own budget. Requires a read of two or more readers whose joint is held or nothing."
+  },
+  "reach": {
+    "cone": "Within one `per` of time, nothing below further than `size` affects this holon's reading. Owes: a basis, a file of the repository that shows the bound.",
+    "unbounded": "No such bound: any part of the holon below can affect the reading in one step. It claims no locality.",
+    "not_stated": "The declarer has not said. An entry with no reach reads as not_stated, and no check takes it for a cone."
+  },
+  "exact_field": {
+    "q": "coefficients [a]: the value a / denominator.",
+    "q_sqrt2": "coefficients [a, b]: the value (a + b sqrt 2) / denominator."
+  },
+  "stake_state": {
+    "not_scored": "Frozen, and no branch has been read here. Carries no read member.",
+    "scored": "The run was made and its branches read. Owes: read, with the branches (each one of the stake's own, at most one per line), the date, and evidence."
+  },
+  "digest_alg": {
+    "sha-256": "64 lower-case hexadecimal digits. The name of SHA-256 in the IANA Named Information Hash Algorithm Registry (RFC 6920)."
+  },
   "window": {
     "not_measured": "the range of budgets over which the carried set does not change has not been measured"
   },
   "reason": {
-    "spec_unknown": "A. spec is not ciris/holon-decl/0.",
+    "spec_unknown": "A. spec is neither ciris/hsl/0 nor, until the freeze, ciris/holon-decl/0.",
     "member_missing": "A. A required member is absent.",
     "member_unexpected": "A. A member this version does not define, at any depth.",
     "type_wrong": "A. A member has the wrong type or form: an empty string, a negative or non-finite bound, a list too short, a malformed sha256 or date.",
@@ -126,13 +181,13 @@
     "simulated_not_computed": "B. status is simulated and step.kind is not computed.",
     "engine_missing": "B. A computed step does not name exactly one engine (a file of the repository, or an external one); or another kind of step names one.",
     "medium_without_view": "B. standing is medium and no view is declared.",
-    "view_without_consumer": "B. A view names no consumer.",
-    "consumer_conflict": "B. One consumer id has two kinds in two views.",
+    "view_without_consumer": "B. A view that names no consumer (ciris/holon-decl/0); or, under ciris/hsl/0, a view that no reader of any read of the thing reads or is kept from.",
+    "consumer_conflict": "B. One consumer id has two kinds in two views (ciris/holon-decl/0); or, under ciris/hsl/0, one reader id has two kinds in two reads of one thing.",
     "consumer_unresolved": "B. A tier_above consumer names no declared holon standing on this one; or a law consumer cites no file where the law is stated.",
-    "consumer_without_budget": "B. The consumer a certificate is for states no budget.",
+    "consumer_without_budget": "B. The consumer a certificate is for states no budget; or, under ciris/hsl/0, the reader a certificate is for states none, or a certificate is for a set whose read states none.",
     "budget_unit_mismatch": "B. A renderer's budget is in neither px nor level.",
     "certificate_owed": "B. status is measured and certificate.kind is none.",
-    "certificate_unbound": "B. A certificate does not name a view and consumer of this holon, its bound, and whether that is a price or a realised cost; or kind is none and it carries those members.",
+    "certificate_unbound": "B. A certificate does not name a view and consumer of this holon (under ciris/hsl/0: a read of this holon, whether it is for a reader or the set, and the reader where it is for one), its bound, and whether that is a price or a realised cost; or kind is none and it carries those members.",
     "certificate_exceeds_budget": "B. The certificate's bound is in another unit than the consumer's budget, or looser than it (for a floor, below it).",
     "illustration_certified": "B. status is illustration and certificate.kind is not none.",
     "illustration_undrawn": "B. status is illustration and there is no draw view, so no label says it is one.",
@@ -140,12 +195,12 @@
     "scene_certificate_incomplete": "B. A scene certificate lacks its section law, its transport cost, or the frozen reference sample.",
     "evidence_missing": "B. A certificate names no evidence.",
     "evidence_not_found": "B. Evidence names a path that is not a file of the repository (absolute paths, '..' and directories are not).",
-    "evidence_digest": "B. Evidence carries a sha256 that is not the file's.",
-    "evidence_undigested": "B. A measured holon cites a file as evidence with no sha256.",
+    "evidence_digest": "B. Evidence carries a digest (a sha256 member, or under ciris/hsl/0 a digest object) that is not the file's.",
+    "evidence_undigested": "B. A measured holon cites a file as evidence with no digest; or, under ciris/hsl/0, a cut's definition cites a file with no digest.",
     "gate_not_found": "B. Evidence names a gate that engine/ci-gates.sh does not contain.",
     "regime_missing": "B. A certificate with no regime.",
     "tier_uncertified": "B. A tier or a sector whose certificate is not a closure certificate.",
-    "tier_uncarried": "B. A tier's carried_by is not a consumer of its views, or is not the consumer its price is for.",
+    "tier_uncarried": "B. A tier's carried_by is not a consumer of its views (under ciris/hsl/0: a reader of its reads), or is not the consumer its price is for.",
     "carried_not_tier": "B. carried_by on a holon that is not a tier.",
     "sector_untested": "B. A sector does not list the consumers it was tested against; or another standing lists them.",
     "fade_across_theories": "B. draw joins below by fade across a theory_change.",
@@ -166,7 +221,36 @@
     "source_not_record": "B. A measured recorded row cites, with words, only the file its row is quoted from.",
     "self_cited": "B. A declaration of the register cites the register or the known answers' fixtures.",
     "bound_negative": "B. A certificate's bound is below zero.",
-    "specification_unbacked": "B. A view's specification is not proved or model_checked, or carries no check run as evidence."
+    "specification_unbacked": "B. A view's specification is not proved or model_checked, or carries no check run as evidence.",
+    "digest_alg_unregistered": "A. A digest's alg is not a registered word (the one registered word is sha-256). A token of its own, so that a party can tell \"I do not hold this algorithm\" from \"this word is misspelt\".",
+    "cut_missing": "B. A read names no cut and the register declares no default.",
+    "cut_unresolved": "B. A read, a shares_with or an item of evidence names a cut id that no cut statement carries, or one that fails.",
+    "cut_default_conflict": "B. Two cuts of one register say default: true.",
+    "cut_groups_malformed": "B. A grouping cut's groups names a cycle the cut does not declare, or its parts do not hold each place exactly once in rising order.",
+    "cut_mismatch": "B. An item of evidence states a cut other than the cut of the read its certificate or price is for.",
+    "read_without_readers": "B. A read's readers is empty, or one id occurs twice in it.",
+    "read_view_unresolved": "B. A reader's reads or drops names a view no declared thing carries, or lists one view as both read and kept from it.",
+    "position_unresolved": "B. A reader's position names a cycle the read's cut does not declare, or a place outside it.",
+    "reader_alters_shown": "B. A closure certificate is for a reader with acts shown, or for a set that holds one.",
+    "order_missing": "B. A read of two or more readers states no order.",
+    "order_unresolved": "B. A sequence names an id that is not a reader of the read, leaves one out, or names one twice; or among is not sequence and a sequence is given.",
+    "order_unbacked": "B. among is any and no evidence is cited; or among is not_stated and the joint is not not_measured.",
+    "joint_unstated": "B. A read of two or more readers says single.",
+    "joint_without_set": "B. A read of one reader says held, nothing or not_measured.",
+    "joint_unbacked": "B. A joint is held with no holds, or held or nothing with no measured_by or no evidence; or it is single or not_measured and carries those members.",
+    "joint_not_measured_as_tier": "B. A tier's closure certificate or its price is for a read whose joint is not_measured.",
+    "joint_account_unresolved": "B. A joint's accounted_by names an id no declared thing carries, or the joint is not held.",
+    "readers_not_read_together": "B. The reads of one thing under one cut name two or more distinct readers, and no read of the thing under that cut holds them all.",
+    "certificate_joint_unmeasured": "B. A certificate is for the set of a read whose joint is single or not_measured.",
+    "certificate_duplicate": "B. Two certificates of one thing have one kind and one for.",
+    "exact_enclosure_wrong": "B. An exact value does not lie in its enclosure, or lo is above hi.",
+    "reach_unbacked": "B. A cone reach cites no file of the repository as its basis.",
+    "stake_unresolved": "B. A certificate or a price names a stake id that no stake statement carries, or one that fails; or a stake's for names a holon or a read that no declaration carries.",
+    "stake_file_unmatched": "B. A stake's or an amendment's path is not a file of the repository, or its digest is not the file's.",
+    "stake_branch_unresolved": "B. A scored stake reads a branch it did not name, or two branches of one line.",
+    "stake_state_contradicts": "B. A stake is scored with no read, or not_scored with one.",
+    "stake_read_before_freeze": "B. A stake's read, or an amendment, is dated before frozen_at.",
+    "stake_unscored_as_measured": "B. A certificate or a price of a measured thing, or one whose basis is realised, names a stake that is not_scored."
   },
   "reason_needs": {
     "_": "What a party must hold to run the check. blob: the declaration alone. set: the declarations it names. repository: the declarer's files, so on the wire it is the declarer's attestation and not a verified fact, until the file travels by digest.",
@@ -228,7 +312,36 @@
     "self_cited": "blob",
     "quote_fragment": "repository",
     "source_not_record": "blob",
-    "specification_unbacked": "blob"
+    "specification_unbacked": "blob",
+    "digest_alg_unregistered": "blob",
+    "read_without_readers": "blob",
+    "reader_alters_shown": "blob",
+    "order_missing": "blob",
+    "order_unresolved": "blob",
+    "order_unbacked": "blob",
+    "joint_unstated": "blob",
+    "joint_without_set": "blob",
+    "joint_unbacked": "blob",
+    "joint_not_measured_as_tier": "blob",
+    "certificate_joint_unmeasured": "blob",
+    "certificate_duplicate": "blob",
+    "exact_enclosure_wrong": "blob",
+    "readers_not_read_together": "blob",
+    "cut_groups_malformed": "blob",
+    "stake_branch_unresolved": "blob",
+    "stake_state_contradicts": "blob",
+    "stake_read_before_freeze": "blob",
+    "joint_account_unresolved": "set",
+    "cut_missing": "set",
+    "cut_unresolved": "set",
+    "cut_default_conflict": "set",
+    "cut_mismatch": "set",
+    "read_view_unresolved": "set",
+    "position_unresolved": "set",
+    "stake_unresolved": "set",
+    "stake_unscored_as_measured": "set",
+    "reach_unbacked": "repository",
+    "stake_file_unmatched": "repository"
   },
   "price_reading": {
     "carried": "The price, less two of its standard errors, is above the consumer's budget, and no null reaches the budget.",

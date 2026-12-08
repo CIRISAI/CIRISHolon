@@ -1,5 +1,5 @@
 {
-  "spec": "ciris/holon-decl/0",
+  "spec": "ciris/hsl/0",
   "id": "qvm.bit_planes",
   "name": "classical bit-planes",
   "plain": "A quantum circuit that only permutes or phases basis states, carried as plain bits.",
@@ -19,9 +19,12 @@
     }
   ],
   "views": [],
-  "certificate": {
-    "kind": "none"
-  },
+  "reads": [],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
   "row": {
     "path": "TIERS.md",
     "quote": "| classical bit-planes | permutation and diagonal circuits | everything else, refused by name | BANKED |"

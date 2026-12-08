@@ -139,7 +139,9 @@ The sources are opened in
     read through the shared Kraus form, `sxr_kread`. Amendment 6 (`845d1195`) adds the read's axis per beat,
     `sxr_axis`, for the turned-axis line of campaign 131: seven gates, every bar exact, ten of thirteen plants
     landed on the referee in kernel mode off every staked point and three landed at named build steps.
-  - **TS** (`kernel/ts-build`): step 1 certified (`944b21c6`); the referee step is building.
+  - **TS** (`kernel/ts-build`): steps 1 and 2 certified (`219764a9`): the referee reproduces the frozen instrument
+    with 0 differences, its bars are met at `2.2e-4` of the bar, and three plants are caught. The kernel step is
+    building.
   Next: TS's outcome letter, the three amendment steps (WC 2, lane R 5 and 6), each tier's host for the stake's
   rows (`one_read1/RUN_PLAN.md`, section 6), then the read.
 - **80. The heavy states from a late start.** Deliverable: the walk started at a bath temperature of `4.8e15` GeV with
@@ -288,7 +290,7 @@ The sources are opened in
   frame. The keystone lists nine candidates (B1 to B9) and four ninefold readings (N-a to N-d) and prefers none.
   Deliverable: each staked on the driven and read walk with a placed read, smallest decisive first, with the
   measured mass ratios and mixing angles set beside each.
-  BREAK-RANK-ONE-1 is frozen (2026-12-07, `conformance/unify/BREAK_RANK_ONE1_STAKE.md`), not run: a read plane that
+  BREAK-RANK-ONE-1 is frozen (2026-12-07, `conformance/unify/BREAK_RANK_ONE1_STAKE.md`): a read plane that
   drifts one cell every `N` beats, at `N = 1, 8, 64, 256, 512`, and a second read on another copy. Predicted: three
   equal rates for `N` up to 18, three unequal rates from 19 to 511, rank one from 512; two equal rates and one zero
   for the second read. Smallest run: the drifting plane at `N = 1` on the keystone's own box, on kernel lane R.
@@ -296,17 +298,20 @@ The sources are opened in
   by digest and gives G-PIN a plant a block can hold. The three host gates are green with their plants convicted, and
   the stage is bit for bit with the referee on 3,240 requests off the campaign's point. Lane R's outcome letter is
   in, (a), certified with the device (`7123266b` on `kernel/s1x-build`), and the run is on branch
-  `unify/break-rank-one1-run`. **The first read is in, and the stake is met** (`BREAK_RANK_ONE1_RESULTS_N1.md`,
-  `aaa8258e`): with the plane drifting one cell every beat, all 1,296 modes give three equal long-time masses, each
-  a third of the single read's, `3.9920e-2` to `3.9930e-2` against the staked `3.9930e-2` (dose slopes `0.333330`,
-  `0.333330`, `0.333340`, fixed before any run), 0 misses over 512 beats at three strengths, with no mixing between
-  the copies (`2.7e-14` against a floor of `5.5e-12`). Six gates green, each with its plant convicted. A read that
-  moves fast shares its mass equally among the three copies; rank one is what a read that stays put gives. Running
-  next, in the stake's order: `N = 8, 64, 256, 512`, where the staircase predicts the three rates part, then the
-  second plane and the second read. Its turned-axis line reads through lane R's `sxr_axis`
-  (SPEC_S1X amendment 6, frozen at `845d1195` on `kernel/s1x-build`). Three candidates are closed on paper from committed records
-  (B1 at the front speed, B2, B3). Later:
-  the fine step, a copy split below the read's rate, and the fate of the two uncoupled heavy copies.
+  `unify/break-rank-one1-run`. **Line D7 is read, and the stake is met: D7-DOSE fires**
+  (`BREAK_RANK_ONE1_RESULTS_D7.md`, `0f80817a`). A read whose plane drifts one cell every `N` beats was run on both
+  planes at `N = 1, 8, 64, 256, 512`: ten runs, 1,296 modes each, three strengths, 512 beats, 0 misses. Each copy's
+  mass is the single read's mass times the share of the window the read spends on that copy, to six figures: shares
+  `0.333330, 0.333330, 0.333340` at `N = 1`; `0.337843, 0.337843, 0.324314` at 64; `0.393819, 0, 0.606181` at 256;
+  `1, 0, 0` at 512, where every mode reads the keystone's `1.194707e-1`. The shares were fixed in the stake before
+  any run. No copy mixes with another (`4.9e-14` against a floor of `5.5e-12`), and every untouched copy stays at
+  zero (`4.7e-13` against `1.4e-11`). Six gates green, each with its plant convicted. So a drifting read of one
+  strength gives three equal masses over a whole cycle at every drift period: candidate B7 gives no hierarchy, as
+  the stake predicted. Four candidates are closed: B7 by this run, and B1 (at the front speed), B2 and B3 on paper
+  from committed records. Next: the second read on another copy (D8), whose order gate takes its plant from the
+  referee in kernel mode under amendment 2; the turned-axis line reads through lane R's `sxr_axis` (SPEC_S1X
+  amendment 6, frozen at `845d1195` on `kernel/s1x-build`). Later: the fine step, a copy split below the read's
+  rate, and the fate of the two uncoupled heavy copies.
 - **135. The quark mixing.** The frame has no free parameter, so the mixing angles and the CP phase of the quarks
   are owed as a derivation; nothing on the record computes them. At rank one, up and down are aligned because it is
   the same read, so the mixing is zero until rank one is broken: the mixing is a property of the breaking, read

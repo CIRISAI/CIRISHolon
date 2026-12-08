@@ -1,0 +1,4 @@
+WA1: PASS  sections equal to pinswca.json: axes (366249 chars), nodes (178636 chars), axis_clears (2666 chars), imitation (560867 chars), over (1765 chars); not read at this build step: b8 (export wc_wscale absent); held (export wc_wscale absent); moving_scaled (export wc_wscale absent); refuse (export wc_wscale absent) (7.4 s)
+WA3: skipped
+WA6: PASS  imports 0, memory.grow 0, pages before 509 after 509, declared 509 509 (the earlier tiers: regimewca.sh)
+WC amendment 1 kernel: 2 of 2 gates green

@@ -33,8 +33,8 @@ const plants = [
     '(local.set $fl (i32.load offset=48 (global.get $HEAD1R)))',
     '(local.set $fl (i32.or (i32.load offset=48 (global.get $HEAD1R)) (i32.const 1)))']]],
   ['math_import', 'R6', [['00_memory.wat',
-    '(memory (export "memory") 497 497)',
-    '(import "Math" "sin" (func (param f64) (result f64)))\n(memory (export "memory") 497 497)']]],
+    '(memory (export "memory") 509 509)',
+    '(import "Math" "sin" (func (param f64) (result f64)))\n(memory (export "memory") 509 509)']]],
 ];
 
 const count = (s, sub) => s.split(sub).length - 1;

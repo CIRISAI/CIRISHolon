@@ -22,13 +22,24 @@ use std::process::Command;
 /// Every kernel translation unit, by stem. NAMED rather than globbed: a glob would compile
 /// whatever happened to be in the directory, so a stray file becomes a build input and a
 /// deleted one stops being checked without anything saying so.
-const KERNELS: [&str; 4] = ["fold", "lanes_sigma", "vec", "mps_blocks"];
+const KERNELS: [&str; 5] = ["fold", "lanes_sigma", "vec", "mps_blocks", "wc"];
 
 /// Per-kernel flags. `lanes_sigma` is the transliteration of a host body and is gated
 /// bit-identical to it, so fused multiply-add — which the host never performs — is off.
 fn extra_flags(stem: &str) -> &'static [&'static str] {
     match stem {
         "lanes_sigma" | "vec" | "mps_blocks" => &["-fmad=false"],
+        // the WC lane (kernel/SPEC_WC.md section 7): L2's flags; WP7 builds it with -fmad=true
+        "wc" => {
+            if std::env::var("WC_PLANT_AXIS").is_ok() {
+                // WC amendment 1, WA-P8: the lane reads the axis from its compiled constant
+                &["-fmad=false", "-prec-div=true", "-prec-sqrt=true", "-DWC_PLANT_AXIS"]
+            } else if std::env::var("WC_PLANT_FMAD").is_ok() {
+                &["-fmad=true", "-prec-div=true", "-prec-sqrt=true"]
+            } else {
+                &["-fmad=false", "-prec-div=true", "-prec-sqrt=true"]
+            }
+        }
         _ => &[],
     }
 }
@@ -36,6 +47,8 @@ fn extra_flags(stem: &str) -> &'static [&'static str] {
 fn main() {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR"));
     println!("cargo:rerun-if-changed=build.rs");
+    println!("cargo:rerun-if-env-changed=WC_PLANT_FMAD");
+    println!("cargo:rerun-if-env-changed=WC_PLANT_AXIS");
 
     let nvcc = std::env::var("NVCC").unwrap_or_else(|_| "nvcc".to_string());
     let have_nvcc = Command::new(&nvcc)

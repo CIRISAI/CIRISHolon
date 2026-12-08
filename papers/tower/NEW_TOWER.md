@@ -24,7 +24,7 @@ axis, reversible underneath. What a thing is, is how it stands to the read.
 | 4 | the node it meets | the sixteen, its weak charge and its parity | 5 | proved (`Forced.reading_forced`, 1 of 65,536) |
 | 5 | the travel's order | antimatter | 6 | proved (`Read.read_order`, `Locks.antiparticle_frame`), run to `1.6e-9` |
 | 6 | the other sector | matter over antimatter exists | 6 | proved (step 5), read |
-| 7 | the three copies | three families, one heavy | 7 | proved (`Locks.J_sq`), staked and read on 1,296 of 1,296 modes |
+| 7 | the three copies | three families, one heavy | 7 | proved on paper for every read diagonal in position on one class of sites (MOVING-READ-1, T1 and T2); the all-ones algebra in Lean (`Locks.J_sq`); staked and read on 1,296 of 1,296 modes |
 | 8 | the cut it reads from | our world among 2,048; the price of light's speed | 4 | proved (step 12); the price computed to six resolutions |
 | 9 | the momentum it leaves alone | the leptons that cost nothing to hold | new | proved (`Read.read_fixes_iff`, `Forced.origin_no_turn`), read three ways |
 
@@ -43,8 +43,12 @@ strength, the pump's strength and the turn's scale.
 
 **A. The read, defined once**
 - [x] A1. `Read.lean`: the class algebra, thirteen theorems, no `sorry` (2026-12-07).
-- [ ] A2. ONE-READ-1 (campaign 75): the stake is drafted; blind review, freeze, run. H1: every floor's read is a
-  member. H2: every forced result holds across the class. The sizes are reported.
+- [ ] A2. ONE-READ-1 (campaign 75): drafted and blind-reviewed (2026-12-07); the review's five must-fix items being
+  applied, then freeze. What it establishes: one operation on every floor, by one shared function. What it
+  measures: the read moments at large strength, and how far across the class every held mode can be shared. What
+  it does not: one axis and strength for every floor, which is C1.
+- [ ] A6. Rank one for every member, in Lean: MOVING-READ-1's T1 and T2 (a read diagonal in position on one class of
+  sites) formalised, so floor 7's row is machine-checked like the others.
 - [ ] A3. Paper 0, "The read": drafted (`papers/0`); blind review; its \pending marks filled by A2's read.
 - [ ] A4. The read on the bare walk: place and axis are one coordinate (`Read.read_moved`); KERNEL-READ-1 and -2
   written into floors 2 to 4 so each names its carrier.

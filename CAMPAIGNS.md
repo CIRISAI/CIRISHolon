@@ -76,8 +76,10 @@ The sources are opened in
   native layout the lane, with no speed gate. It has run PRICE-FORM-1's fifth and sixth resolutions (campaign 128).
   Amendment 3 (`SPEC_L2_AMEND3.md`, committed alone): the joint point rule (eight settings, the stencil factor, the
   inner cutoff, a calibration pass with exact integrals), seven gates and fifteen plants, which PRICE-FORM-2 needs;
-  the build is running on the referee, the WASM kernel and the native GPU kernel. Next: amendment 3's outcome, then
-  the census's band integrals (campaign 113) and the mode lane for campaigns 130, 131 and 135.
+  certified with outcome (g) on the referee, the WASM kernel and the native GPU kernel (`L2J_RESULTS.md`, `676ec4e1`).
+  The tier WC (`engine/kernel/SPEC_WC.md`, on main; built and certified on branch `kernel/wc-build`, `WC_RESULTS.md`)
+  holds the sixteen words with the pump and the rent, bit for bit with the referee and the lane. Next: PRICE-FORM-2's
+  grid (campaign 128), the census's band integrals (campaign 113) and the mode lane (campaign 127).
 - **127. The driven and read walk on the kernel (S1X).** The mode lane's contract is on branch `kernel/spec-s1x`.
   Deliverable: step 1, the device bit proof on functions the kernel already holds; then the drive, the read at a
   place and the box lanes, each a contract first. DRIFT-2's amended arms and the owed counts of campaign 129 run
@@ -226,8 +228,12 @@ The sources are opened in
   `3.5553841`, `3.5554629`, `3.5554702`, `3.5554758` at the third to sixth resolutions against `3.5555556`; branch
   **NOT-PINNED** (`32/9` at `0.997` of the error `8.5e-5` in `A`, level 4 also inside), with a slower step appearing
   at level 6 (`q' = 0.76`). The error is dominated by the point rule's radial correction. PRICE-FORM-2 (frozen
-  2026-12-07, `c71748fd`) takes every setting of the point rule to its limit and decides at `1e-6`. Owed: the kernel's
-  joint point rule, built and certified, then PRICE-FORM-2's grid on the GPU.
+  2026-12-07, `c71748fd`) takes every setting of the point rule to its limit and decides at `1e-6`. The kernel's joint
+  point rule is certified on the WASM kernel and the GPU-native lane (`engine/kernel/L2J_RESULTS.md`, branch
+  `kernel/l2-build`, `676ec4e1`: outcome (g), 15 of 15 plants caught). PRICE-FORM-2's order gate reads row A, which is
+  PRICE-FORM-1's record, and the step ratio there is `0.758` against the staked `1/8`, so the grid's read is which
+  setting of the point rule carries the slow approach. Next: PRICE-FORM-2's grid on the GPU, its records committed
+  as they are produced, then the amendment that takes that setting to its limit.
 - **129. The keystone: three copies and one read (KEYSTONE-1).** Two runs read together. THREE-FAMILIES-1 is read:
   every staked count holds and the outcome is T, 27 identical cosets; the screw is colour, no second threefold
   exists with a constant matrix, and the three-times-finer walk holds three identical copies with the same charges.
@@ -281,39 +287,17 @@ The sources are opened in
   partner scales 0.5 to 5 TeV and bottom thresholds 0 to 0.3 the top fixes `y_U` at `0.562` to `0.582` against the
   loop's `0.669`, so one tan beta for both runs through the joining relation's pieces (the cell width, the reader's
   coefficient, the Dirac coupling of campaign 130); (b) the two-loop run from `M_U = 1.353e16` GeV with `alpha_em` alone
-  gives `alpha_s = 0.11793`, `sin^2 theta_W = 0.23165`. Next: (a), whose observable for the cost of holding a word is the
-  research lead's call, then its stake; (d); (e); and one tan beta for the join and the top.
+  gives `alpha_s = 0.11793`, `sin^2 theta_W = 0.23165`. (a) is run (`conformance/unify/WORD_COST1_STAKE.md`, `WORD_COST2_STAKE.md`, `WORD_COST3_STAKE.md`, frozen on main after two
+  blind reviews; results `WORD_COST_RESULTS.md` on branch `kernel/wc-build`, on the certified tier WC): read as one
+  group, each closed set holds exact thirds on the walk and the sixteen's squared charge is `16/3` of the proton's
+  (`5.3333` against the measured `5.364 +- 0.065`, pull `-0.47`); the walk's upkeep puts the neutron at the proton's
+  cost (`1` against `1.0014`) with the fourteen paid words within `3.05 %` of one another, the electron and the
+  neutrino holding at zero rent on the corner that does not turn, a ratio of `4.6192`; in the moving mode the beat
+  sector shifts a held word's share by exactly one unit, the sign map's `b` measured on the walk. The shared COMPARE
+  reads CMP-SPLIT: the group-read squared charge carries the ratio and the upkeep carries the neutron. Next: the
+  observable that carries both, staked (the mass of a closed set on the walk); (d); (e); and one tan beta for the
+  join and the top.
 
-- **137. The reading of the sixteen, forced by the walk.** FRAME-SIXTEEN-1 shows the walk's eight read moments at
-  thirds of the unit (within `0.02 %`), and paper 5 proves that, read a chosen way, five bits under one parity are one
-  generation, anomaly-free. The reading is chosen: the frame bits as complements of the colour bits, a third of charge
-  per frame with a unit of one beat, weak isospin on the beat bits, and the parity rule. The record says so: "the rule
-  is read off the charges, not yet forced by the walk". Deliverable: from the walk alone, that these are the only
-  readings consistent with it, or the full list of readings it allows. The lead is `GENERATIONS1_RESULTS.md`: the
-  three-axis walk's 8 Weyl nodes group as `1 + 3 + 3 + 1` under a symmetric step, from the walk and not from a reading.
-  Staked first: which walk observable would carry the second weak bit and its parity, and the branches.
-  Run (`conformance/omega/SIXTEEN_FORCED1_RESULTS.md`): the reading is forced.
-  Colour = the node's corner bits (6 of 96 identifications give the walk's charges, the colour relabellings); with
-  the beat as the first weak bit, 1 of 65,536 second weak bits gives the generation, the beat against the quasi-energy
-  (split walk) or the chirality (symmetric step), whose parity the walk fixes. The draft stake went to blind review,
-  which showed its uniqueness is arithmetic; it was run as a derivation.
-- **138. Antileptons take the other order: premise (c) from the walk.** Paper 6's excess needs three premises; the
-  third, that leptons take travel-then-read and antileptons read-then-travel inside each frame, carries all of the
-  toy's C and CP violation and is stated there as a premise. What is proved (`StraightLine.lean` step 4, paper 6
-  Theorem 1) is that the inverse of travel-then-read is the mirror of read-then-travel **with the read inverted**; for a
-  damping read that is anti-damping, while the toy runs both sectors forward with the same damping read. The gap is the
-  read. The route to close it: a read that damps is a reversible read of the system with a bath, traced over the bath;
-  run the inverse on the system alone, with the bath's own arrow kept (as an antiparticle forward in time is the
-  particle backward, Feynman and Stueckelberg), and see whether the antiparticle's frame becomes read-then-travel with
-  the same damping. Deliverable: that statement proved for a dilated read (Lean, finite), and the two-sector walk run
-  on the dilated read with the bath explicit, against the toy's numbers. Staked first, with the branch where it fails.
-  Derived 2026-12-07 (`conformance/omega/ANTIPARTICLE_FRAME1_NOTE.md`, branch `docs/steelman-keystone`): with each step's
-  generator CPT-invariant and the bath in a CPT-invariant state, the conjugated inverse of travel-then-read is
-  read-then-travel with the same read (Lean `antiparticle_frame`; checked on a finite system with a bath to `1e-16`; a
-  T-odd read breaks it). Premise (c) follows from CPT applied within a frame. Run (`ANTIPARTICLE_FRAME1_RUN.md`): with
-  the read written as a CPT-invariant reversible step and a fresh bath each frame, the antilepton's frame built as
-  `Theta W^-1 Theta^-1` reads with the same step before the travel, exactly, and the two-sector walk built that way
-  reproduces the banked net per decay at its three points and every frame rate to `1.6e-9`. Done.
 ### The speed of light
 
 - **44. LORENTZ2: the term that sets `kappa = 0`.** No member of the photon family on its stable interval gives the
@@ -626,7 +610,8 @@ about any sample of material.
 ### Banked work, by branch (2026-12-07)
 
 Every worktree's uncommitted work is snapshotted under `refs/bank/2026-12-07/<branch>` by `tools/bank_worktrees.sh`;
-the branch itself is untouched. Read one with `git show refs/bank/2026-12-07/<branch> --stat`. Nothing is pushed.
+the branch itself is untouched. Read one with `git show refs/bank/2026-12-07/<branch> --stat`. The branches named
+below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the remote; the bank refs are local.
 
 | campaign | branch | what the branch or its bank ref holds |
 |---|---|---|
@@ -637,7 +622,8 @@ the branch itself is untouched. Read one with `git show refs/bank/2026-12-07/<br
 | 126, the kernel on the GPU | `kernel/l2-build`, `kernel/l2-wasm-gates` | the port, the native layout and their records; the WebAssembly tier's owed gates and lessons |
 | 127, the driven walk on the kernel | `kernel/spec-s1x` | the mode lane's frozen contract; a first start on its frozen crate |
 | 129 to 131, 135, the keystone | `unify/keystone1-read`, `frame/three-families1-instrument` | the reading, its ruling, RANK-JOIN-1 and BREAK-RANK-ONE-1 frozen |
-| 133, the drive on a chip | `omega/array-drive1-run` | the stake, amendment 1, and the instrument (written, not yet built or run) |
+| 133, the drive on a chip | `omega/array-drive1-run` | the stake, amendments 1 to 6, the instrument built and run (the pilot, the 38 sensors, the walk medium), `ChipLimits.lean` on main |
+| 136 (a), the cost of a word | `kernel/wc-build` | the tier WC built and certified, the three WORD-COST runs and their COMPARE |
 | 136, the fair table's rows | `docs/steelman-keystone` | `STEELMAN.md`, `CLAUDE.md`, `conformance/unify/TABLE_ROWS1_NOTE.md`, `lean/CIRISHolon/Locks.lean`, `tools/bank_worktrees.sh` |
 | the seven papers | `papers/drafts-2026-12-07` | sources, PDFs, check scripts, the open drafts |
 | this list | `docs/credits-2026-12-07` | `CAMPAIGNS.md` as it stands |
@@ -734,3 +720,5 @@ the branch itself is untouched. Read one with `git show refs/bank/2026-12-07/<br
 | LORENTZ-1R | The logarithm in the electron's one-loop speed is a law of the vertex, `G = 2 (1 - K_j)` | `conformance/unify/LORENTZ1R_RESULTS.md` |
 | LORENTZ-3C, reversed | The reversed beat with mirrored links pays the forward beat's price on each direction | `conformance/unify/LORENTZ3C_REVERSED_RESULTS.md` |
 | L1, amendment 1 | The kernel's photon takes `e^{i w}` from the product of cosines, bit for bit with the referee | `engine/kernel/L1_AMEND1_RESULTS.md` |
+| 137 | The reading of the sixteen, forced by the walk: colour from the corners of the eight nodes (6 of 96), the second weak bit the beat against the quasi-energy (1 of 65,536), the parity an identity of the walk | `conformance/omega/SIXTEEN_FORCED1_RESULTS.md` |
+| 138 | Antileptons take the other order: derived from CPT within a frame (Lean `antiparticle_frame`) and run with the bath explicit, reproducing the two-sector walk to `1.6e-9` | `conformance/omega/ANTIPARTICLE_FRAME1_NOTE.md`, `ANTIPARTICLE_FRAME1_RUN.md` |

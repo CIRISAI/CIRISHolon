@@ -1,0 +1,30 @@
+grace-sched: 213225-7fc5bc queued: holon:ONE-READ records flavour, peak 3 GB (declared), cap 4.5 GB, low
+grace-sched: 213225-7fc5bc running (cap 4.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-oneread/release/examples/one_read1 records
+=== G1, RENT-CUT-1 (HALF16, place 0, delta = h = 0.02, a = 0.01): banked rho_ss 0.113704892949, rent/rho 0.07873, half 41, tenth 153, hundredth 340
+  instrument (rent_run): rho_ss 1.137048929493396e-1 rent/rho 7.873430594392e-2 half Some(41) tenth Some(153) hundredth Some(340)
+  carrier form (apply_flavour): rho_ss 1.137048929493396e-1 rent/rho 7.873430594392e-2 half 41 tenth 153 hundredth 340
+  operator form (bloch): rho_ss 1.137048929493394e-1 rent/rho 7.873430594392e-2 half 41 tenth 153 hundredth 340
+  plant: operator form, width off by 1e-9: rho_ss 1.137048928954615e-1 rent/rho 7.873430598601e-2 half 41 tenth 153 hundredth 340
+  derived bound, operator against carrier: |d rho_ss| <= sqrt3 E/a = 6.153e-13; |d rent/rho| <= sqrt3 E (1 + r/a)/rho = 4.802e-13 (E = 32 u)
+  operator - carrier: rho_ss 1.665e-16, rent/rho 2.498e-16; plant - carrier: rho_ss 5.388e-11, rent/rho 4.209e-11
+=== G1, HELD-READS-1's thirds (HALF16, T = 256, 512, 1024, three-point): banked F(5) = 0.333334, F(10) = 0.666666
+  instrument (shares): F(5) 0.333333525409 F(10) 0.666666249866
+  carrier form (apply_flavour): F(5) 0.333333525415 F(10) 0.666666249866 (D(15) -8.817190205e-2)
+  operator form (bloch): F(5) 0.333333525405 F(10) 0.666666249866 (D(15) -8.817190205e-2)
+  plant: operator form, width off by 1e-9: F(5) 0.333333525417 F(10) 0.666666249862 (D(15) -8.817190201e-2)
+  derived bound: |d D| <= 2 sqrt3 E (T1^2/3 + 2 T2^2 + 8/3 T3^2) = 4.113e-8; |d F(5)| <= 6.220e-7, |d F(10)| <= 7.775e-7
+  operator - carrier: F(5) 9.431e-12 F(10) 1.728e-13; plant - carrier: F(5) 1.923e-12 F(10) 4.355e-12
+=== G5, NODES-READ-1 at its standing point (chi = 60 deg, delta = 3/512, h = 2/512): banked Gamma by G
+  G =  3.500000: banked 4.8895e-3; exact cubic 4.8895311236e-3; carrier 4.8895311236e-3; operator 4.8895311236e-3 (|op - carrier| 2.22e-16); plant 4.8895311285e-3
+  G =  4.857980: banked 4.8863e-3; exact cubic 4.8862803073e-3; carrier 4.8862803073e-3; operator 4.8862803073e-3 (|op - carrier| 2.23e-16); plant 4.8862803122e-3
+  G =  7.500000: banked 4.8843e-3; exact cubic 4.8842619064e-3; carrier 4.8842619064e-3; operator 4.8842619064e-3 (|op - carrier| 2.23e-16); plant 4.8842619113e-3
+  G =  8.000000: banked 4.8841e-3; exact cubic 4.8840858974e-3; carrier 4.8840858974e-3; operator 4.8840858974e-3 (|op - carrier| 2.23e-16); plant 4.8840859023e-3
+  G = 16.000000: banked 4.8831e-3; exact cubic 4.8831296320e-3; carrier 4.8831296320e-3; operator 4.8831296320e-3 (|op - carrier| 2.21e-16); plant 4.8831296369e-3
+  G = 18.000000: banked 4.8831e-3; exact cubic 4.8830628494e-3; carrier 4.8830628494e-3; operator 4.8830628494e-3 (|op - carrier| 2.23e-16); plant 4.8830628543e-3
+  G = 23.725613: banked 4.8830e-3; exact cubic 4.8829561761e-3; carrier 4.8829561761e-3; operator 4.8829561761e-3 (|op - carrier| 2.32e-16); plant 4.8829561810e-3
+  G = 24.000000: banked 4.8830e-3; exact cubic 4.8829528877e-3; carrier 4.8829528877e-3; operator 4.8829528877e-3 (|op - carrier| 2.20e-16); plant 4.8829528926e-3
+  origin (G = 0.0e0): operator rate 1.556e-60, carrier rate 3.290e-17
+  operator form: N1 nodes with G < 1e-12: 1; N3 smallest of 35 over the q = 0.05 mean 3705.7 (banked 3705.7, bar > 700); N4 ratios 15.9770 16.0020 16.0104 (banked 15.977 16.002 16.010, bar [15, 17]); N5 spread 6.94e-4 (banked 6.9e-4, bar < 2.1e-3)
+  derived bound on a node rate, operator against carrier: 2 sqrt3 E = 1.231e-14; worst |op - carrier| 2.316e-16; worst |plant - carrier| 4.903e-12; worst |op - banked|/banked 9.648e-6 (banked printed to 5 figures)
+REFEREE GATES (records): PASS
+grace-sched: 213225-7fc5bc done: rc 0, 173 s, need 0 GB (memory.peak 0, estimate 3)

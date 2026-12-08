@@ -634,6 +634,335 @@ fn g9() -> bool {
 }
 
 // =====================================================================================================================
+// =====================================================================================================================
+// G1 and G5 at the records' own points (the referee's reads; the tier reads follow)
+// =====================================================================================================================
+#[derive(Clone, Copy, PartialEq)]
+enum Form {
+    /// the instrument's own operation order: `one_read::apply_flavour` (bit for bit `read_vec`)
+    Carrier,
+    /// the operator form: `one_read::bloch(n, e)` applied to the vector
+    Operator,
+    /// amendment 1's plant: the operator form with the width off by 1e-9 (`h -> h (1 + 1e-9)`)
+    OperatorWidthPlant,
+}
+
+fn read_with(form: Form, f: &mut [f64; 3], n: &[f64; 3], h: f64) {
+    match form {
+        Form::Carrier => one_read::apply_flavour(f, n, (-h).exp()),
+        Form::Operator => *f = one_read::read_bloch(&one_read::bloch(*n, (-h).exp()), *f),
+        Form::OperatorWidthPlant => *f = one_read::read_bloch(&one_read::bloch(*n, (-(h * (1.0 + 1e-9))).exp()), *f),
+    }
+}
+
+/// RENT-CUT-1 on HALF16, one read at place 0, `delta = h = 0.02`, `a = 0.01`, in `Held::beat`'s order (`Held::with_groups`'s segments:
+/// a turn by `delta x 0` before the read, by `delta x cum(15)` after it). Returns `(rho_ss, rent/rho_ss, half, tenth, hundredth)`.
+fn rentcut(form: Form) -> (f64, f64, usize, usize, usize) {
+    let lat = Lattice::HalfOffset16;
+    let nm = lat.n_modes();
+    let n = chi_axis();
+    let a = 0.01;
+    let trig: Vec<[(f64, f64); 2]> = (0..nm)
+        .map(|idx| {
+            let g = gvec(lat.k_of(mode_m(idx, lat.l())));
+            let c0 = cum(&g, 0.0);
+            let segs = [c0 - 0.0, cum(&g, 15.0) - c0];
+            segs.map(|s| { let th = DELTA * s; (th.cos(), th.sin()) })
+        })
+        .collect();
+    let mut f = vec![n; nm];
+    let beat = |f: &mut Vec<[f64; 3]>, pump: f64| -> (f64, f64) {
+        let (mut sa, mut sb) = (0.0, 0.0);
+        for i in 0..nm {
+            let mut v = f[i];
+            for si in 0..2 {
+                let (c, s) = trig[i][si];
+                let (x, y) = (v[0], v[1]);
+                v[0] = c * x - s * y;
+                v[1] = s * x + c * y;
+                if si < 1 {
+                    read_with(form, &mut v, &n, HREAD);
+                }
+            }
+            let bef = v[0] * n[0] + v[1] * n[1] + v[2] * n[2];
+            for q in 0..3 {
+                v[q] += pump * (n[q] - v[q]);
+            }
+            let aft = v[0] * n[0] + v[1] * n[1] + v[2] * n[2];
+            f[i] = v;
+            sa += aft;
+            sb += bef;
+        }
+        (sa / nm as f64, (sa - sb) / nm as f64)
+    };
+    let (mut rho, mut rent) = (0.0, 0.0);
+    for _ in 0..4000 {
+        let (r, u) = beat(&mut f, a);
+        rho = r;
+        rent = u;
+    }
+    let (mut half, mut tenth, mut hund) = (0, 0, 0);
+    for t in 1..=5000 {
+        let (r, _) = beat(&mut f, 0.0);
+        if half == 0 && r <= 0.5 * rho { half = t; }
+        if tenth == 0 && r <= 0.1 * rho { tenth = t; }
+        if hund == 0 && r <= 0.01 * rho { hund = t; }
+    }
+    (rho, rent / rho, half, tenth, hund)
+}
+
+/// HELD-READS-1's thirds: the lattice share `F(p) = D(p)/D(15)`, `D = T (P(p) - P(0))`, Richardson on `T = 256, 512, 1024`, in
+/// `p_places_n`'s order (one sum over the 4,096 modes in rising index).
+fn thirds(form: Form) -> (f64, f64, f64) {
+    let n = chi_axis();
+    let places: [f64; 4] = [0.0, 5.0, 10.0, 15.0];
+    let ts = [256usize, 512, 1024];
+    let mut d = vec![[0.0f64; 3]; 3];
+    for (ti, &t_n) in ts.iter().enumerate() {
+        let tf = t_n as f64;
+        let mut acc = [0.0f64; 4];
+        for idx in 0..4096 {
+            let m = mode_m(idx, 16);
+            let k = m.map(|x| 2.0 * PI * (x as f64 + 0.5) / 16.0);
+            let g = gvec_n(&SUBS, k);
+            let mut f = vec![n; 4];
+            for t in 0..t_n {
+                let x = t as f64 / tf;
+                let (delta, h) = (2.0 / tf * (1.0 + x), 2.0 / tf * (1.5 - x));
+                let mut pre = [0.0f64; 16];
+                let mut th = [0.0f64; 15];
+                for s in 0..15 {
+                    th[s] = delta * g[s] * 1.0;
+                    pre[s + 1] = pre[s] + th[s];
+                }
+                for (pi, pl) in places.iter().enumerate() {
+                    let before = if *pl >= 15.0 { pre[15] } else { let i = pl.floor() as usize; pre[i] + (pl - i as f64) * th[i] };
+                    let after = pre[15] - before;
+                    let (s1, c1) = before.sin_cos();
+                    let (x0, y0) = (f[pi][0], f[pi][1]);
+                    f[pi][0] = c1 * x0 - s1 * y0;
+                    f[pi][1] = s1 * x0 + c1 * y0;
+                    read_with(form, &mut f[pi], &n, h);
+                    let (s2, c2) = after.sin_cos();
+                    let (x0, y0) = (f[pi][0], f[pi][1]);
+                    f[pi][0] = c2 * x0 - s2 * y0;
+                    f[pi][1] = s2 * x0 + c2 * y0;
+                }
+            }
+            for pi in 0..4 {
+                acc[pi] += f[pi][0] * n[0] + f[pi][1] * n[1] + f[pi][2] * n[2];
+            }
+        }
+        let p: Vec<f64> = acc.iter().map(|x| x / 4096.0).collect();
+        for pi in 0..3 {
+            d[ti][pi] = tf * (p[pi + 1] - p[0]);
+        }
+    }
+    let r = |pi: usize| richardson(&[d[0][pi], d[1][pi], d[2][pi]]);
+    (r(0) / r(2), r(1) / r(2), r(2))
+}
+
+/// NODES-READ-1 at its standing point (`chi = 60 deg`, `delta = 3/512`, `h = 2/512`, one read a beat): the beat map's columns from the
+/// basis vectors (read at place 0, then the fifteen turns by `delta g_s`), and the slowest `|f|^2` rate of `M`.
+fn node_rate(form: Form, k: [f64; 3], delta: f64, h: f64) -> f64 {
+    let n = chi_axis();
+    let g = gvec(k);
+    let mut m = [[0.0f64; 3]; 3];
+    for j in 0..3 {
+        let mut v = [0.0f64; 3];
+        v[j] = 1.0;
+        read_with(form, &mut v, &n, h);
+        for s in 0..15 {
+            let (sn, c) = (delta * g[s]).sin_cos();
+            let (x, y) = (v[0], v[1]);
+            v[0] = c * x - sn * y;
+            v[1] = sn * x + c * y;
+        }
+        for i in 0..3 {
+            m[i][j] = v[i];
+        }
+    }
+    let mut d = m;
+    for i in 0..3 {
+        d[i][i] -= 1.0;
+    }
+    slowest_rate(&d)
+}
+
+// =====================================================================================================================
+// G4: MOVING-READ-1's AS1 at L = 12 with channel (a) through the shared path (`kraus(P_on s_n, 2 e^-h - 1)`), the record's procedure
+// (`moving_read1.rs` `stage_read_a`, `rates`, `fidelity_series`, `rate_fit`), every other step the record's own
+// =====================================================================================================================
+fn g4() {
+    use moving_read::{Block, Carrier, Plane, C};
+    let l = 12usize;
+    let h: f64 = 2.0 / 512.0;
+    let zero = 3.543173e-13; // the record's zero bar: 100 x G0's floor 3.543173e-15 (KEYSTONE1_READ.md)
+    let subs = Carrier::Vc { start: 0 }.subs();
+    let plane = Plane { c: 0.0, d: 3.0 };
+    let modes: Vec<[f64; 3]> = (0..l * l * l)
+        .map(|i| mode_k(i, l))
+        .filter(|k| {
+            let q = beat_from_n(&subs, *k, 0.0);
+            dot3([q[1], q[2], q[3]], [q[1], q[2], q[3]]).sqrt() > CONE_BAR
+        })
+        .collect();
+    let m3 = 2 * l / 3;
+    let sigma0 = plane.sigma(&subs, 0, 0, l);
+    let read_class = ((2.0 * sigma0).round() as i64).rem_euclid(3) as usize;
+    // the Kraus pairs depend only on sigma and the width: built once per distinct (sigma, h), shared by every mode
+    let proto = Block::new(l, [0.1, 0.2, 0.3], subs.clone(), 0, moving_read::diag());
+    let dim = proto.dim();
+    let sn = one_read::pauli_dot(moving_read::diag());
+    let mut cache: std::collections::BTreeMap<(u64, u64), [CMat; 2]> = std::collections::BTreeMap::new();
+    for b in 0..512 {
+        let sg = plane.sigma(&subs, 0, b, l);
+        for hh in [h, h / 2.0] {
+            cache.entry((sg.to_bits(), hh.to_bits())).or_insert_with(|| {
+                let phi = proto.phi(sg);
+                let mut a_on = CMat::zeros(dim);
+                for i in 0..phi.len() {
+                    for j in 0..phi.len() {
+                        let pij = phi[i] * phi[j].conj();
+                        for s in 0..2 {
+                            for t in 0..2 {
+                                let v = sn.at(s, t);
+                                a_on.set(2 * i + s, 2 * j + t, [pij.re * v[0] - pij.im * v[1], pij.re * v[1] + pij.im * v[0]]);
+                            }
+                        }
+                    }
+                }
+                one_read::kraus(&a_on, 2.0 * (-hh).exp() - 1.0).expect("kraus refused channel (a)'s generator")
+            });
+        }
+    }
+    println!("=== G4: AS1 at L = 12, place 0, d = +3, channel (a) through kraus(P_on s_n, 2 e^-h - 1); {} distinct Kraus pairs", cache.len());
+    let fid_series = |blk: &Block, psi: &[C], hh: f64| -> Vec<f64> {
+        let mut rho = blk.pure_vec(psi);
+        let mut out = Vec::with_capacity(512);
+        for b in 0..512 {
+            let sg = plane.sigma(&blk.subs, blk.place, b, blk.l);
+            let k = &cache[&(sg.to_bits(), hh.to_bits())];
+            let r = CMat { n: dim, a: rho.iter().map(|c| [c.re, c.im]).collect() };
+            let r = one_read::apply(k, &r);
+            rho = r.a.iter().map(|x| C::new(x[0], x[1])).collect();
+            blk.walk(&mut rho);
+            out.push(blk.fidelity_vec(&rho, psi));
+        }
+        out
+    };
+    let res = par_map(&modes, TH, |k| {
+        let blk = Block::new(l, *k, subs.clone(), 0, moving_read::diag());
+        let u = blk.band_plus().unwrap();
+        let mut out = [0.0f64; 3];
+        for lc in 0..3 {
+            let mut psi = vec![C::ZERO; blk.dim()];
+            for r in 0..3 {
+                let ph = C::cis(-2.0 * PI / 3.0 * (lc * r) as f64);
+                let qi = (r * m3) % blk.qs.len();
+                psi[2 * qi] += ph * u[0];
+                psi[2 * qi + 1] += ph * u[1];
+            }
+            let nn = moving_read::vnorm(&psi);
+            for x in psi.iter_mut() {
+                *x = x.scale(1.0 / nn);
+            }
+            let g_h = moving_read::rate_fit(&fid_series(&blk, &psi, h), 64, 512);
+            let g_h2 = moving_read::rate_fit(&fid_series(&blk, &psi, h / 2.0), 64, 512);
+            out[lc] = (4.0 * g_h2 - g_h) / h;
+        }
+        out
+    });
+    let (mut n_one, mut gmin, mut gmax, mut zmax) = (0usize, f64::INFINITY, 0.0f64, 0.0f64);
+    for r in &res {
+        let others: Vec<f64> = (0..3).filter(|c| *c != read_class).map(|c| r[c]).collect();
+        let main = r[read_class];
+        if main > zero && others.iter().all(|x| x.abs() <= zero) && (others[0] - others[1]).abs() <= zero {
+            n_one += 1;
+        }
+        gmin = gmin.min(main);
+        gmax = gmax.max(main);
+        zmax = zmax.max(others[0].abs()).max(others[1].abs());
+    }
+    println!("  modes off the cone {}; the read's class {}", modes.len(), read_class);
+    println!("  AS1 (iii) through kraus: (Gamma, 0, 0) on {} of {}; Gamma_1 in [{:.9e}, {:.9e}]; largest |Gamma| of the other two classes {:.3e}", n_one, modes.len(), gmin, gmax, zmax);
+    println!("  banked: 1296 of 1296; Gamma_1 1.194707e-1 (printed to 7 figures; stake G4 bar 5e-8 absolute); others at most 3.248e-13 (bar 3.543e-13)");
+    println!("  |Gamma_1 - 1.194707e-1|: {:.3e} to {:.3e}", (gmin - 1.194707e-1).abs(), (gmax - 1.194707e-1).abs());
+}
+
+fn records() {
+    let u = f64::EPSILON / 2.0;
+    let ef = 32.0 * u; // one application of either form: per component, relative to max |f| (section 2 of amendment 1)
+    let s3 = 3f64.sqrt();
+    println!("=== G1, RENT-CUT-1 (HALF16, place 0, delta = h = 0.02, a = 0.01): banked rho_ss 0.113704892949, rent/rho 0.07873, half 41, tenth 153, hundredth 340");
+    let lat = Lattice::HalfOffset16;
+    let inst = rent_run(lat, Reads::One(Place(0.0)), None, 0.01, 0.01, 0.0);
+    println!("  instrument (rent_run): rho_ss {:.15e} rent/rho {:.12e} half {:?} tenth {:?} hundredth {:?}", inst.rho_ss, inst.rent_frac(), inst.fall_to(0.5), inst.fall_to(0.1), inst.fall_to(0.01));
+    let rows = [(Form::Carrier, "carrier form (apply_flavour)"), (Form::Operator, "operator form (bloch)"), (Form::OperatorWidthPlant, "plant: operator form, width off by 1e-9")];
+    let mut got = vec![];
+    for (fm, name) in rows {
+        let r = rentcut(fm);
+        println!("  {}: rho_ss {:.15e} rent/rho {:.12e} half {} tenth {} hundredth {}", name, r.0, r.1, r.2, r.3, r.4);
+        got.push(r);
+    }
+    let a = 0.01;
+    let b_rho = s3 * ef / a;
+    let b_frac = s3 * ef * (1.0 + got[0].1 / a) / got[0].0;
+    println!("  derived bound, operator against carrier: |d rho_ss| <= sqrt3 E/a = {:.3e}; |d rent/rho| <= sqrt3 E (1 + r/a)/rho = {:.3e} (E = 32 u)", b_rho, b_frac);
+    println!("  operator - carrier: rho_ss {:.3e}, rent/rho {:.3e}; plant - carrier: rho_ss {:.3e}, rent/rho {:.3e}", (got[1].0 - got[0].0).abs(), (got[1].1 - got[0].1).abs(), (got[2].0 - got[0].0).abs(), (got[2].1 - got[0].1).abs());
+
+    println!("=== G1, HELD-READS-1's thirds (HALF16, T = 256, 512, 1024, three-point): banked F(5) = 0.333334, F(10) = 0.666666");
+    let (_, f5i) = shares(Place(5.0), NO_DRIVE, &[256, 512, 1024], TH);
+    let (_, f10i) = shares(Place(10.0), NO_DRIVE, &[256, 512, 1024], TH);
+    println!("  instrument (shares): F(5) {:.12} F(10) {:.12}", f5i, f10i);
+    let mut th3 = vec![];
+    for (fm, name) in rows {
+        let r = thirds(fm);
+        println!("  {}: F(5) {:.12} F(10) {:.12} (D(15) {:.9e})", name, r.0, r.1, r.2);
+        th3.push(r);
+    }
+    let dd = 2.0 * s3 * ef * (256f64.powi(2) / 3.0 + 2.0 * 512f64.powi(2) + 8.0 / 3.0 * 1024f64.powi(2));
+    let d15 = th3[0].2.abs();
+    let bf5 = (dd + th3[0].0.abs() * dd) / d15;
+    let bf10 = (dd + th3[0].1.abs() * dd) / d15;
+    println!("  derived bound: |d D| <= 2 sqrt3 E (T1^2/3 + 2 T2^2 + 8/3 T3^2) = {:.3e}; |d F(5)| <= {:.3e}, |d F(10)| <= {:.3e}", dd, bf5, bf10);
+    println!("  operator - carrier: F(5) {:.3e} F(10) {:.3e}; plant - carrier: F(5) {:.3e} F(10) {:.3e}", (th3[1].0 - th3[0].0).abs(), (th3[1].1 - th3[0].1).abs(), (th3[2].0 - th3[0].0).abs(), (th3[2].1 - th3[0].1).abs());
+
+    println!("=== G5, NODES-READ-1 at its standing point (chi = 60 deg, delta = 3/512, h = 2/512): banked Gamma by G");
+    let banked = [(3.5, 4.8895e-3), (4.857980, 4.8863e-3), (7.5, 4.8843e-3), (8.0, 4.8841e-3), (16.0, 4.8831e-3), (18.0, 4.8831e-3), (23.725613, 4.8830e-3), (24.0, 4.8830e-3)];
+    let ks = nodes();
+    let (delta, h) = (3.0 / 512.0, 2.0 / 512.0);
+    let gs: Vec<f64> = ks.iter().map(|k| gvec(*k).iter().sum::<f64>()).collect();
+    let bnode = 2.0 * s3 * ef;
+    let (mut wo, mut wp, mut wb) = (0.0f64, 0.0f64, 0.0f64);
+    for (gb, gam) in banked {
+        let i = (0..36).find(|&i| (gs[i] - gb).abs() < 1e-5).unwrap();
+        let (c, o, p) = (node_rate(Form::Carrier, ks[i], delta, h), node_rate(Form::Operator, ks[i], delta, h), node_rate(Form::OperatorWidthPlant, ks[i], delta, h));
+        let ex = gamma(delta * gs[i], h, 0.75);
+        wo = wo.max((o - c).abs());
+        wp = wp.max((p - c).abs());
+        wb = wb.max(((o - gam) / gam).abs());
+        println!("  G = {:>9.6}: banked {:.4e}; exact cubic {:.10e}; carrier {:.10e}; operator {:.10e} (|op - carrier| {:.2e}); plant {:.10e}", gs[i], gam, ex, c, o, (o - c).abs(), p);
+    }
+    let origin = node_rate(Form::Operator, ks[0], delta, h);
+    println!("  origin (G = {:.1e}): operator rate {:.3e}, carrier rate {:.3e}", gs[0], origin, node_rate(Form::Carrier, ks[0], delta, h));
+    let dirs = [[1.0, 0.0, 0.0], [1.0 / 2f64.sqrt(), 1.0 / 2f64.sqrt(), 0.0], [1.0 / 3f64.sqrt(); 3]];
+    let mut line = String::new();
+    let mut g05 = vec![];
+    for e in dirs {
+        let at = |q: f64| node_rate(Form::Operator, e.map(|x| x * q), delta, h);
+        let (r1, r2) = (at(0.1), at(0.05));
+        g05.push(r2);
+        line += &format!(" {:.4}", r1 / r2);
+    }
+    let mean = g05.iter().sum::<f64>() / 3.0;
+    let spread = (g05.iter().cloned().fold(f64::MIN, f64::max) - g05.iter().cloned().fold(f64::MAX, f64::min)) / mean;
+    let min35 = (1..36).map(|i| node_rate(Form::Operator, ks[i], delta, h)).fold(f64::INFINITY, f64::min);
+    println!("  operator form: N1 nodes with G < 1e-12: {}; N3 smallest of 35 over the q = 0.05 mean {:.1} (banked 3705.7, bar > 700); N4 ratios{} (banked 15.977 16.002 16.010, bar [15, 17]); N5 spread {:.2e} (banked 6.9e-4, bar < 2.1e-3)",
+        gs.iter().filter(|g| **g < 1e-12).count(), min35 / mean, line, spread);
+    println!("  derived bound on a node rate, operator against carrier: 2 sqrt3 E = {:.3e}; worst |op - carrier| {:.3e}; worst |plant - carrier| {:.3e}; worst |op - banked|/banked {:.3e} (banked printed to 5 figures)", bnode, wo, wp, wb);
+}
+
 // plants
 // =====================================================================================================================
 fn plants() {
@@ -686,6 +1015,12 @@ fn main() {
     }
     if what == "g6" || what == "all" {
         ok &= g6();
+    }
+    if what == "g4" {
+        g4();
+    }
+    if what == "records" {
+        records();
     }
     if what == "g9diag" {
         g9diag();

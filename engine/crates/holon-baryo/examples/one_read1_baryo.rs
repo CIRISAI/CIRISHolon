@@ -289,6 +289,266 @@ fn exact_rows() -> bool {
     gate("EXACT rows on the two-sector carrier through the shared path", ok)
 }
 
+// =====================================================================================================================
+// G2 and G3 at the records' own points (the referee's reads; the tier reads follow)
+// =====================================================================================================================
+#[derive(Clone, Copy, PartialEq)]
+enum Rd {
+    /// the instrument's order: `one_read::apply_sector` (bit for bit `readop`)
+    Carrier,
+    /// the operator form: `one_read::bloch` around the section-3 map `(A, B, X) -> u -> (A, B, X)`
+    Operator,
+    /// amendment 1's plant: the operator form with the width off by 1e-9 (`kappa h -> kappa h (1 + 1e-9)`)
+    OperatorWidthPlant,
+    /// the same plant at 1e-3, for the rows whose derived bound a 1e-9 width cannot reach
+    OperatorWidthPlantMilli,
+}
+
+fn rd_apply(rd: Rd, y: &mut [f64; 3], p: f64, kap: f64, hh: f64) {
+    match rd {
+        Rd::Carrier => shared_read(y, p, (-kap * hh).exp()),
+        Rd::Operator => shared_read_bloch(y, p, (-kap * hh).exp()),
+        Rd::OperatorWidthPlant => shared_read_bloch(y, p, (-(kap * hh * (1.0 + 1e-9))).exp()),
+        Rd::OperatorWidthPlantMilli => shared_read_bloch(y, p, (-(kap * hh * (1.0 + 1e-3))).exp()),
+    }
+}
+
+/// A trace and its bookkeeping for the bound: `(trace, reads, max |component|)`.
+type Tb = (f64, usize, f64);
+fn ymax(y: &[f64; 3], m: f64) -> f64 {
+    m.max(y[0].abs()).max(y[1].abs()).max(y[2].abs())
+}
+
+fn walk16(t: &Ticks, j: usize, b: usize, p: f64, kap: f64, rd: Rd) -> Tb {
+    let eq = N_EQ_PER_FLAVOUR;
+    let m = t.h.len();
+    let width = |k: usize| -> f64 { if k < m { t.h[k..(k + 3).min(m)].iter().sum() } else { 0.0 } };
+    let (mut y, mut nr, mut ym) = ([eq, eq, 0.0f64], 0usize, eq);
+    let mut k = 0;
+    while k < m {
+        let q = 3.min(m - k);
+        let w = width(k + 3 * b);
+        let at = j.min(q);
+        for i in 0..q {
+            if i == at {
+                rd_apply(rd, &mut y, p, kap, w);
+                nr += 1;
+            }
+            evolve(&mut y, t.om[k + i], t.sv[k + i]);
+            ym = ymax(&y, ym);
+        }
+        if at == q {
+            rd_apply(rd, &mut y, p, kap, w);
+            nr += 1;
+        }
+        ym = ymax(&y, ym);
+        k += q;
+    }
+    (y[0] + y[1] - 2.0 * eq, nr, ym)
+}
+
+fn walk_words(t: &Ticks, word: &[u8], kap: f64, rd: Rd) -> Tb {
+    let eq = N_EQ_PER_FLAVOUR;
+    let m = t.h.len();
+    let set: Vec<usize> = word.iter().enumerate().filter(|(_, &b)| b == 1).map(|(j, _)| j).collect();
+    let (mut y, mut nr, mut ym) = ([eq, eq, 0.0f64], 0usize, eq);
+    for k in 0..m {
+        evolve(&mut y, t.om[k], t.sv[k]);
+        if !set.is_empty() {
+            let hh = set.iter().map(|&j| if k + j < m { t.h[k + j] } else { 0.0 }).sum::<f64>() / set.len() as f64;
+            rd_apply(rd, &mut y, 0.5, kap, hh);
+            nr += 1;
+        }
+        ym = ymax(&y, ym);
+    }
+    (y[0] + y[1] - 2.0 * eq, nr, ym)
+}
+
+fn walk_sector(t: &Ticks, p: f64, kap: f64, read_first: bool, rd: Rd) -> Tb {
+    let (mut y, mut ym) = ([N_EQ_PER_FLAVOUR, N_EQ_PER_FLAVOUR, 0.0], N_EQ_PER_FLAVOUR);
+    for k in 0..t.h.len() {
+        if read_first {
+            rd_apply(rd, &mut y, p, kap, t.h[k]);
+            evolve(&mut y, t.om[k], t.sv[k]);
+        } else {
+            evolve(&mut y, t.om[k], t.sv[k]);
+            rd_apply(rd, &mut y, p, kap, t.h[k]);
+        }
+        ym = ymax(&y, ym);
+    }
+    (y[0] + y[1] - 2.0 * N_EQ_PER_FLAVOUR, t.h.len(), ym)
+}
+
+/// The dilated walk through `one_read::dilation` and `reduce` (the antilepton's read is `Theta U^-1 Theta^-1`, equal to `U` here: G6 (c)).
+fn walk_dilated(t: &Ticks, p: f64, kap: f64, read_first: bool) -> f64 {
+    let s2 = 2.0 * (p * (1.0 - p)).sqrt();
+    let c2 = 2.0 * p - 1.0;
+    let eq = N_EQ_PER_FLAVOUR;
+    let a = one_read::pauli_dot([s2, 0.0, -c2]);
+    let mut nm = CMat::zeros(2);
+    nm.a = vec![[eq, 0.0], [0.0, 0.0], [0.0, 0.0], [eq, 0.0]];
+    for k in 0..t.h.len() {
+        let theta = 0.5 * (-kap * t.h[k]).exp().acos();
+        let u = one_read::dilation(&a, theta);
+        let ev = |n: &mut CMat| {
+            let om = t.om[k];
+            let a00 = n.at(0, 0);
+            n.set(0, 0, [eq + (a00[0] - eq) * (-om).exp() + t.sv[k], a00[1]]);
+            let x = n.at(0, 1);
+            n.set(0, 1, [x[0] * (-0.5 * om).exp(), x[1] * (-0.5 * om).exp()]);
+            let x = n.at(0, 1);
+            n.set(1, 0, [x[0], -x[1]]);
+        };
+        if read_first {
+            nm = one_read::reduce(&u, &nm);
+            ev(&mut nm);
+        } else {
+            ev(&mut nm);
+            nm = one_read::reduce(&u, &nm);
+        }
+    }
+    nm.at(0, 0)[0] + nm.at(1, 1)[0] - 2.0 * eq
+}
+
+/// The bound on one trace's difference between two forms: `6 E N Y`, `E = 64 u` per application (amendment 1, section 2).
+fn tb_bound(x: &Tb) -> f64 {
+    6.0 * 64.0 * (f64::EPSILON / 2.0) * x.1 as f64 * x.2
+}
+
+fn records() {
+    let forms = [(Rd::Carrier, "carrier"), (Rd::Operator, "operator"), (Rd::OperatorWidthPlant, "plant")];
+    let forms4 = [(Rd::Carrier, "carrier"), (Rd::Operator, "operator"), (Rd::OperatorWidthPlant, "plant"), (Rd::OperatorWidthPlantMilli, "plant at 1e-3")];
+    let kk = washout_k(2.24, 228.75, 0.9996, 2.0, 174.0).unwrap();
+    let s = source(kk);
+    println!("=== G2, FRAME-SIXTEEN-1's eight read moments (P = 0.5, KAPPA = 0.0358, K = {:.4}, rungs 32, 64, 128): excess over the unit", kk);
+    let banked = [(0usize, 2usize, 0.33330), (0, 1, 0.66664), (0, 0, 1.00000), (1, 3, 1.00000), (1, 2, 1.33330), (1, 1, 1.66650), (1, 0, 1.99960)];
+    let rungs: Vec<(f64, Ticks)> = [32.0, 64.0, 128.0].iter().map(|&n| (n, Ticks::new(&s, &edges_tau(3.0 * n, Z0, Z1)))).collect();
+    let mut vals: Vec<Vec<f64>> = vec![];
+    let mut bnds: Vec<f64> = vec![];
+    for (rd, _) in forms {
+        let refs: Vec<Tb> = rungs.iter().map(|(_, t)| walk16(t, 3, 0, 0.5, 0.0358, rd)).collect();
+        let a_of = |j: usize, b: usize| -> (f64, f64) {
+            let mut f = [0.0; 3];
+            let mut df = [0.0; 3];
+            for (i, (n, t)) in rungs.iter().enumerate() {
+                let x = walk16(t, j, b, 0.5, 0.0358, rd);
+                f[i] = SOURCE_SHARE * n * (x.0 - refs[i].0) / t.decays;
+                df[i] = SOURCE_SHARE * n * (tb_bound(&x) + tb_bound(&refs[i])) / t.decays;
+            }
+            (2.0 * f[2] - f[1], 2.0 * df[2] + df[1])
+        };
+        let (x, dx) = a_of(0, 0);
+        let mut v = vec![];
+        for &(b, j, _) in &banked {
+            let (a, da) = a_of(j, b);
+            let r = a / x;
+            v.push(r);
+            if rd == Rd::Carrier {
+                bnds.push((da + r.abs() * dx) / x.abs());
+            }
+        }
+        vals.push(v);
+    }
+    for (i, &(b, j, bk)) in banked.iter().enumerate() {
+        let off = b as f64 + (3 - j) as f64 / 3.0;
+        println!("  b = {}, j = {} (offset {:.4}): banked {:.5}; carrier {:.9}; operator {:.9}; |op - carrier| {:.2e} (derived bound {:.2e}); plant - carrier {:.2e}; |op/offset - 1| {:.3} % (bar 0.2 %)",
+            b, j, off, bk, vals[0][i], vals[1][i], (vals[1][i] - vals[0][i]).abs(), bnds[i], (vals[2][i] - vals[0][i]).abs(), 100.0 * (vals[1][i] / off - 1.0).abs());
+    }
+
+    println!("=== G2, FRAME-WORDS-1 (P = 0.5, KAPPA = 0.0358, rungs 32, 64, 128 at edges_tau(n)): A_phys(10|01) banked +1.152116e-3; the printed ratios");
+    let wr: Vec<(f64, Ticks)> = [32.0, 64.0, 128.0].iter().map(|&n| (n, Ticks::new(&s, &edges_tau(n, Z0, Z1)))).collect();
+    let bits = |w: &str| -> Vec<u8> { w.bytes().map(|b| b - b'0').collect() };
+    let pairs_a = [("10", "01", 1.000000), ("01", "10", -1.000000), ("10", "11", 0.500000), ("11", "01", 0.500000), ("11", "10", -0.500000), ("01", "11", -0.500000)];
+    let pairs_b = [("0100", 1.00000), ("0010", 1.99960), ("0001", 2.99806), ("1100", 0.50000), ("1001", 1.49902), ("0110", 1.49980), ("1111", 1.49941)];
+    for (rd, name) in forms {
+        let a = |l: &str, r: &str| -> (f64, f64) {
+            let mut f = [0.0; 3];
+            let mut df = [0.0; 3];
+            for (i, (n, t)) in wr.iter().enumerate() {
+                let (xl, xr) = (walk_words(t, &bits(l), 0.0358, rd), walk_words(t, &bits(r), 0.0358, rd));
+                f[i] = SOURCE_SHARE * n * (xl.0 - xr.0) / t.decays;
+                df[i] = SOURCE_SHARE * n * (tb_bound(&xl) + tb_bound(&xr)) / t.decays;
+            }
+            (2.0 * f[2] - f[1], 2.0 * df[2] + df[1])
+        };
+        let (x, dx) = a("10", "01");
+        let mut line = format!("  {}: A_phys(10|01) {:+.9e} (|over banked - 1| {:.2e}, bar 1e-4; derived bound on A {:.2e}); A over 10|01:", name, x, (x / 1.152116e-3 - 1.0).abs(), dx);
+        for (l, r, bk) in pairs_a {
+            let (v, _) = a(l, r);
+            line += &format!(" {}|{} {:+.6} ({:+.6})", l, r, v / x, bk);
+        }
+        println!("{}", line);
+        let (u1, du) = a("1000", "0100");
+        let unit = -u1;
+        let mut line = format!("    B over X' (X' {:+.6e}, bound {:.2e}):", unit, du);
+        for (w, bk) in pairs_b {
+            let (v, _) = a(w, "1000");
+            line += &format!(" {} {:.5} ({:.5})", w, v / unit, bk);
+        }
+        println!("{}", line);
+    }
+
+    println!("=== G3, the two-sector walk's three banked points at every frame rate (dilated_read.txt: toy net per decay, ER against RE)");
+    let banked3: [[f64; 6]; 3] = [
+        [-2.7511823428e-4, -1.3327358473e-4, -6.6097238800e-5, -3.2981054302e-5, -1.6482077429e-5, -8.2399820698e-6],
+        [1.0693355483e-4, 5.6606161044e-5, 2.8698945013e-5, 1.4399044041e-5, 7.2057030401e-6, 3.6036054811e-6],
+        [-7.9279687240e-5, -3.9131228359e-5, -1.9496951560e-5, -9.7396220392e-6, -4.8686244744e-6, -2.4340902080e-6],
+    ];
+    let banked_dil: [[f64; 6]; 3] = [
+        [-2.7511823428e-4, -1.3327358473e-4, -6.6097238801e-5, -3.2981054304e-5, -1.6482077429e-5, -8.2399820660e-6],
+        [1.0693355483e-4, 5.6606161045e-5, 2.8698945012e-5, 1.4399044039e-5, 7.2057030412e-6, 3.6036054869e-6],
+        [-7.9279687240e-5, -3.9131228358e-5, -1.9496951560e-5, -9.7396220392e-6, -4.8686244729e-6, -2.4340902096e-6],
+    ];
+    let points: [(f64, f64, f64); 3] = [(10.0, 0.5, 1.0), (30.0, 0.3, 3.0), (100.0, 0.15, 0.5)];
+    let (mut w_inst_bank, mut w_op, mut w_op_bound, mut w_plant_ratio, mut w_dil, mut w_dil_bank) = (0.0f64, 0.0f64, 0.0f64, f64::INFINITY, 0.0f64, 0.0f64);
+    let mut w_milli = f64::INFINITY;
+    for (pi, &(kk, p, kap)) in points.iter().enumerate() {
+        let s = source(kk);
+        for (ni, &nf) in FRAME_LADDER.iter().enumerate() {
+            let t = Ticks::new(&s, &edges_geo(nf, 0.0));
+            let inst = two_sector_ticks(&t, p, kap, Order::ER, Order::RE, true, true).net_per_decay;
+            let net = |rd: Rd| -> (f64, f64) {
+                let (l, a) = (walk_sector(&t, p, kap, false, rd), walk_sector(&t, p, kap, true, rd));
+                ((l.0 - a.0) / t.decays, (tb_bound(&l) + tb_bound(&a)) / t.decays)
+            };
+            let (c, cb) = net(Rd::Carrier);
+            let (o, _) = net(Rd::Operator);
+            let (pl, _) = net(Rd::OperatorWidthPlant);
+            let (plm, _) = net(Rd::OperatorWidthPlantMilli);
+            w_milli = w_milli.min((plm - c).abs() / cb);
+            let dil = (walk_dilated(&t, p, kap, false) - walk_dilated(&t, p, kap, true)) / t.decays;
+            assert!(c.to_bits() == inst.to_bits(), "the carrier form left the instrument's bits");
+            w_inst_bank = w_inst_bank.max(((inst - banked3[pi][ni]) / banked3[pi][ni]).abs());
+            w_op = w_op.max((o - c).abs() / cb);
+            w_op_bound = w_op_bound.max(cb / c.abs());
+            w_plant_ratio = w_plant_ratio.min((pl - c).abs() / cb);
+            w_dil = w_dil.max(((dil - inst) / inst).abs());
+            w_dil_bank = w_dil_bank.max(((dil - banked_dil[pi][ni]) / banked_dil[pi][ni]).abs());
+            println!("  K {} p {} kappa {} n {}: banked {:+.10e}; instrument = carrier {:+.10e}; operator {:+.10e} (|op - carrier| {:.2e}, derived bound {:.2e}); plant - carrier {:.2e}; dilated {:+.10e}",
+                kk, p, kap, nf, banked3[pi][ni], c, o, (o - c).abs(), cb, (pl - c).abs(), dil);
+        }
+    }
+    println!("  worst: instrument against banked {:.2e} relative (printed to 11 figures); operator against carrier {:.3e} of the derived bound (largest bound {:.2e} relative); plant against carrier at least {:.3e} of the bound; dilated against the instrument {:.2e} relative (stake G3 bar 1.6e-8); dilated against the banked dilated {:.2e}",
+        w_inst_bank, w_op, w_op_bound, w_plant_ratio, w_dil, w_dil_bank);
+    println!("  the plant at 1e-3: against carrier at least {:.3e} of the derived bound over the 18 cases", w_milli);
+
+    println!("=== G3, FRAME-DERIVE-1's A4 and A5 (p = 0.5, kappa = 0.0358, edges_tau(64)): banked A4 0.0; A5 -4.390388e-9 against +3.602721e-5");
+    let t = Ticks::new(&s, &edges_tau(64.0, Z0, Z1));
+    let mean = t.h.iter().sum::<f64>() / t.h.len() as f64;
+    let flat = Ticks { om: t.om.clone(), sv: t.sv.clone(), h: vec![mean; t.h.len()], decays: t.decays };
+    let mut hr = t.h.clone();
+    hr.reverse();
+    let rev = Ticks { om: t.om.clone(), sv: t.sv.clone(), h: hr, decays: t.decays };
+    for (rd, name) in forms4 {
+        let net = |tt: &Ticks| -> (f64, f64) {
+            let (l, a) = (walk_sector(tt, 0.5, 0.0358, false, rd), walk_sector(tt, 0.5, 0.0358, true, rd));
+            ((l.0 - a.0) / tt.decays, (tb_bound(&l) + tb_bound(&a)) / tt.decays)
+        };
+        let ((fw, fb), (a4, a4b), (a5, a5b)) = (net(&t), net(&flat), net(&rev));
+        println!("  {}: forward {:+.6e} (bound {:.2e}); A4 {:+e} (bound {:.2e}); A5 {:+.6e} (bound {:.2e})", name, fw, fb, a4, a4b, a5, a5b);
+    }
+}
+
 fn plants() {
     println!("=== P1 a T-odd generator, t = 0.3 on sigma_y: |Theta U^-1 Theta^-1 - U| over every frame, at G3's three banked points and six rungs");
     let points: [(f64, f64, f64); 3] = [(10.0, 0.5, 1.0), (30.0, 0.3, 3.0), (100.0, 0.15, 0.5)];
@@ -378,6 +638,7 @@ fn main() {
         "exact" => {
             exact_rows();
         }
+        "records" => records(),
         _ => {
             let ok = g0();
             println!("REFEREE GATES (two-sector g0): {}", if ok { "PASS" } else { "RED" });

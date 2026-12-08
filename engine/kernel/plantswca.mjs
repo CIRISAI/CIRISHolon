@@ -48,6 +48,10 @@ const PLANTS = [
     '(i32.store (i32.add (global.get $WCMETA) (i32.shl (local.get $i) (i32.const 3))) (local.get $m))', '(func (export "wc_mode")')],
   // WA-P9: NODES45's approach states with the q = 0.1 slot at 0.12, through pinwc's planted rows, the kernel and gatewca_ref
   ['WA-P9', ['WA4iv'], null],
+  ['WA-P6', ['WA1'], (s) => rep(s, C0,
+    '(local.set $ht (f64.mul (f64.load offset=88 (global.get $HEADWC)) (local.get $ht)))\n      (local.set $ht1 (f64.mul (f64.load offset=88 (global.get $HEADWC)) (local.get $ht1)))',
+    '(local.set $dl (f64.mul (f64.load offset=88 (global.get $HEADWC)) (local.get $dl)))', '(func (export "wc_beat")')],
+  ['WA-P11', ['WA1'], (s) => rep(s, C0, '\n      (local.set $ht1 (f64.mul (f64.load offset=88 (global.get $HEADWC)) (local.get $ht1)))', '', '(func (export "wc_beat")')],
   ['WA-P12', ['WA1'], (s) => {
     rep(s, C0, `      (f64.store (i32.add (global.get $WCB0) (local.get $o)) (local.get $n0))
       (f64.store (i32.add (global.get $WCB1) (local.get $o)) (f64.const 0.0))

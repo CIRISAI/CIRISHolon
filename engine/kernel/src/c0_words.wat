@@ -288,6 +288,14 @@
     (then (drop (call $wc_no)) (return (f64.const 0.0))))
   (f64.load (i32.add (i32.add (global.get $WCF0) (i32.shl (local.get $q) (i32.const 15))) (i32.shl (local.get $i) (i32.const 3)))))
 
+;; wc_wscale(s): the moving mode's width scale, read at the next beat; clears nothing
+(func (export "wc_wscale") (param $s f64) (result i32)
+  (if (i32.or (i32.eqz (f64.lt (f64.abs (local.get $s)) (f64.const inf)))
+              (i32.or (f64.le (local.get $s) (f64.const 0.0)) (f64.gt (local.get $s) (f64.const 4.0))))
+    (then (return (call $wc_no))))
+  (f64.store offset=88 (global.get $HEADWC) (local.get $s))
+  (i32.const 1))
+
 (func (export "wc_carrier") (param $kind i32) (result i32)
   (local $ns i32) (local $i i32) (local $o i32) (local $n0 f64) (local $n2 f64)
   (local.set $n0 (f64.load offset=64 (global.get $HEADWC))) (local.set $n2 (f64.load offset=72 (global.get $HEADWC)))
@@ -403,7 +411,10 @@
         (if (result f64) (i64.ge_s (i64.add (local.get $t) (i64.const 1))
                                    (i64.extend_i32_s (i32.load offset=12 (global.get $HEADWC))))
           (then (f64.const 0.0))
-          (else (f64.mul (f64.div (f64.const 2.0) (local.get $tf)) (f64.sub (f64.const 1.5) (local.get $x1))))))))
+          (else (f64.mul (f64.div (f64.const 2.0) (local.get $tf)) (f64.sub (f64.const 1.5) (local.get $x1))))))
+      ;; amendment 1: the width scale s (header @88), left operand; s = 1.0 changes no bit
+      (local.set $ht (f64.mul (f64.load offset=88 (global.get $HEADWC)) (local.get $ht)))
+      (local.set $ht1 (f64.mul (f64.load offset=88 (global.get $HEADWC)) (local.get $ht1)))))
   (local.set $total (f64.const 0.0))
   (block $done
     (loop $l

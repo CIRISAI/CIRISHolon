@@ -47,6 +47,10 @@ PROVED.
      `locks_table_is_the_walks`
                           The hand table of `CIRISHolon.Locks` carries the walk's
                           own charge sum and squared charge.
+  5. `forced_is_generation`, `reading_forced_sm`
+                          The forced reading gives exactly one Standard Model
+                          generation's `(4 T3, 12 Y)`, written by hand (`smGen`),
+                          and it is the only reading that does.
 
 NOT IN THIS FILE. The upkeep of a held word (a run: `4.6192` for the sixteen
 over the proton, the electron and the neutrino holding at zero rent on the
@@ -304,5 +308,73 @@ theorem locks_table_is_the_walks :
         = ((∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), charge6 w ^ 2 : ℤ) : ℚ) / 36 := by
   rw [Locks.sixteen_charge, Locks.sixteen_charge_sq, charge_sums_vanish.1, squared_charge.1]
   norm_num
+
+/-! ## 5. The sixteen against the Standard Model, and its three encodings -/
+
+/-- The weak isospin (`4 T3`) and hypercharge (`12 Y`) of the sixteen states, the
+    state `i` given the second weak bit `bs[i]`. -/
+def qnList (bs : List Bool) : List (ℤ × ℤ) :=
+  ((List.range 16).zip bs).map fun ib =>
+    (isospin4 (wordOf (stateAt ib.1) ib.2), hyper12 (wordOf (stateAt ib.1) ib.2))
+
+/-- **One generation of the Standard Model**, written by hand from the textbook
+    table, not from the walk: `(4 T3, 12 Y)` of the left-handed fields and of the
+    conjugates of the right-handed ones, with `Q = T3 + Y`. The quark doublet in
+    three colours, the up and down antiquarks in three colours, the lepton
+    doublet, the positron, the antineutrino. -/
+def smGen : Multiset (ℤ × ℤ) :=
+  ↑([(2, 2), (2, 2), (2, 2), (-2, 2), (-2, 2), (-2, 2),
+    (0, -8), (0, -8), (0, -8), (0, 4), (0, 4), (0, 4),
+    (2, -6), (-2, -6), (0, 12), (0, 0)] : List (ℤ × ℤ))
+
+set_option maxRecDepth 100000 in
+/-- **The forced reading is one generation.** The walk's forced assignment gives
+    the sixteen states exactly the Standard Model generation's weak isospins and
+    hypercharges, with multiplicity. -/
+theorem forced_is_generation : (qnList (forcedL table) : Multiset (ℤ × ℤ)) = smGen := by
+  decide
+
+/-- The code the census gives a pair `(4 T3, 12 Y)`. -/
+def qnCode (p : ℤ × ℤ) : ℕ := 17 ^ (25 * ((p.1 + 2) / 2).toNat + (p.2 + 12).toNat)
+
+theorem censusL_map (is : List ℕ) (bs : List Bool) :
+    censusL (is.map fun i => (bin (stateAt i) true, bin (stateAt i) false, forcedBit (stateAt i))) bs
+      = ((is.zip bs).map fun ib => qnCode
+          (isospin4 (wordOf (stateAt ib.1) ib.2), hyper12 (wordOf (stateAt ib.1) ib.2))).sum := by
+  induction is generalizing bs with
+  | nil => cases bs <;> rfl
+  | cons i is ih =>
+    cases bs with
+    | nil => rfl
+    | cons b bs =>
+      simp only [List.map_cons, List.zip_cons_cons, List.sum_cons, censusL, ih]
+      cases b <;> rfl
+
+/-- The census of an assignment is the sum of the codes of its sixteen pairs. -/
+theorem censusL_eq (bs : List Bool) : censusL table bs = ((qnList bs).map qnCode).sum := by
+  rw [table_eq, censusL_map, qnList, List.map_map]
+  rfl
+
+/-- **The reading is forced, against the Standard Model.** Of the 65,536 ways to give
+    the sixteen states a second weak bit, the only one whose weak isospins and
+    hypercharges are one Standard Model generation, `smGen`, written by hand, is the
+    forced one. -/
+theorem reading_forced_sm (bs : List Bool) (hl : bs.length = 16)
+    (h : (qnList bs : Multiset (ℤ × ℤ)) = smGen) : bs = forcedL table := by
+  apply reading_forced bs hl
+  rw [censusL_eq, ← target_eq, censusL_eq]
+  have := congrArg (fun m : Multiset (ℤ × ℤ) => (m.map qnCode).sum)
+    (h.trans forced_is_generation.symm)
+  simpa using this
+
+set_option maxRecDepth 100000 in
+/-- **The forced states are the allowed words.** The sixteen states with their
+    forced second weak bit are exactly the sixteen words of `StraightLine`'s parity
+    rule, each once. -/
+theorem forced_words_are_allowed :
+    ((List.range 16).map fun i => wordOf (stateAt i) (forcedBit (stateAt i))).toFinset
+      = Finset.univ.filter (fun w : Word => Allowed w) ∧
+    ((List.range 16).map fun i => wordOf (stateAt i) (forcedBit (stateAt i))).Nodup := by
+  decide
 
 end CIRISHolon.Forced

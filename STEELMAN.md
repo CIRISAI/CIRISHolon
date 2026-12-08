@@ -423,7 +423,7 @@ that confirm that content confirm the frame as much as the others.
 | one generation's hypercharges | measured | derived | derived (forced by the walk: colour from the node's corners, the parity from its quasi-energy; 1 reading of 65,536, every one walked in Lean) |
 | charge in thirds | open | derived | derived (three alike frames; held by the closed group and never the lone word, proved in Lean at every corner that turns and read on the walk at `0.333334`, `0.666667`) |
 | antiparticles | derived | derived | derived (the frame read backward; the step order forced by CPT, proved in Lean and run to `1.6e-9`) |
-| three families | measured | measured | derived (three copies of every word; one read makes one heavy, staked and read on 1,296 of 1,296 modes; rank one in Lean) |
+| three families | measured | measured | derived (three copies of every word; one read makes one heavy, for every axis and strength of the read, proved in Lean; staked and read on 1,296 of 1,296 modes) |
 | gauge couplings | 3 measured | 2 measured, the third derived | partly: 1 measured, two derived, the meeting scale `1.353e16` GeV from the horizon and the Higgs value (`sin^2 theta_W = 0.2317`, `alpha_s = 0.1179`) |
 | top and bottom masses | measured | derived from tau | derived from tau |
 | other fermion masses, quark mixing, Higgs | measured (free parameters) | partly: the Higgs bracketed by the partners; the rest measured | partly: the Higgs bracketed, `118.9` to `135.8` GeV over the partner window (measured `125.25`); the light families and the mixing owed as derivations (campaigns 88, 131, 135) |

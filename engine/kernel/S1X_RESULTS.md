@@ -114,3 +114,28 @@ Kernel `kernel.wasm` `240c722d…` (123,931 bytes). The gates and plants of earl
   take the quaternion bar; `u1`, `u2` of the jets take `1e-13 max(1, |value|)`; fn 8 (a sum of `T` velocity differences times 3) takes
   `6 T e_v` with `e_v = 1e-13 / s`, the (ii) row's form.
 - The plants of earlier tiers that name the page count were edited, not rerun.
+
+## Step 4. M1 on the device: GREEN
+
+The record functions are now leaves too (`$sxm_r1`, `$sxm_r2`: inputs and `lams_n` in, outputs and `refused` out), so the kernel's
+record loop and the device's (`holon-gpu/s1x/sxm.cu`, hand-written: the loop over records and the launch) only load, call and store.
+The translator took 25 functions (`sxm_r1`, `sxm_r2`, `sx_acos`, `sx_atan2` and everything they reach). XG1 was read again on the
+rebuilt kernel (`kernel.wasm` `b083eb50…`): green (`s1x_runs/step4_xg1.txt`).
+
+| gate or plant | read | verdict |
+|---|---|---|
+| PTX build gate | 144 f64 operations, all `.rn`; no `fma`, `mad`, `rcp`, `.approx` | GREEN |
+| XG6 trig (8,211: `sx_acos`, `sx_atan2`, their specials) | 0 differ at 64x1, 256x127, 1024x(largest), split over 2 and 5 launches; twice the same | GREEN |
+| XG6 mode (2,048), edge (72), refuse (10) | 0 differ at every shape and split; twice the same | GREEN |
+| XG6 momenta formed on the device against handed in (mode and edge, `I0..2 = r n`, `I3 = 1`) | 0 differ | GREEN |
+| XP22 (fused multiply-add on) | PTX gate red (29 fused, 79 without `.rn`); 1,940 of 2,048 mode records differ, and trig, edge, refuse | CAUGHT |
+| XP26 (`round` for `f64.nearest`) | PTX gate red (one `add.rz`); 8 edge records differ (the faces at `k_a = pi`, where `x * INVPIO2` is a half-integer) | CAUGHT |
+
+Device build: PTX `face0b97…`, leaves `b835d178…`. `nvidia-smi` again showed throttle reasons `0x24` at the end of the run (`0x1` at
+the start). Records: `s1x_runs/step4_*`.
+
+**Departures from the letter, step 4.**
+- The device kernel carries `__launch_bounds__(1024)` so that blocks of 1,024 threads launch at all (without it the launch is refused
+  for registers); registers spill to local memory, which changes no operation.
+- Two pseudo-functions of the device loop, 101 and 102, call the kernel's exports `sx_acos` and `sx_atan2` so the trig script runs on
+  the device; they exist only in the device's hand-written loop.

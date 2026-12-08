@@ -302,6 +302,51 @@
   (call $sx_omega_of (local.get $q0) (local.get $q1) (local.get $q2) (local.get $q3))
   (local.get $bad))
 
+;; ---- the record leaves: one per function, inputs I0 .. I15 and lams_n in, the function's outputs and `refused` (i32) out; a
+;; refused record returns every output +0. The record loop below and the device's loop only load, call and store.
+
+;; a = I4 where it is an integer in {0, 1, 2}, else 0 (where the function reads a, $sxm_valid has checked it)
+(func $sxm_a (param $i4 f64) (result i32)
+  (if (result i32) (call $sx_int_in (local.get $i4) (f64.const 0.0) (f64.const 2.0))
+    (then (i32.trunc_f64_s (local.get $i4)))
+    (else (i32.const 0))))
+
+;; fn 1: O0..4
+(func $sxm_r1 (param $i0 f64) (param $i1 f64) (param $i2 f64) (param $i3 f64) (param $i4 f64) (param $i5 f64) (param $i6 f64)
+              (param $i7 f64) (param $i8 f64) (param $i9 f64) (param $i10 f64) (param $i11 f64) (param $i12 f64) (param $i13 f64)
+              (param $i14 f64) (param $i15 f64) (param $lams_n i32) (result f64 f64 f64 f64 f64 i32)
+  (local $k0 f64) (local $k1 f64) (local $k2 f64)
+  (local $o0 f64) (local $o1 f64) (local $o2 f64) (local $o3 f64) (local $o4 f64) (local $bad i32)
+  (if (i32.eqz (call $sxm_valid (i32.const 1) (local.get $i0) (local.get $i1) (local.get $i2) (local.get $i3) (local.get $i4)
+        (local.get $i5) (local.get $i6) (local.get $i7) (local.get $i8) (local.get $i9) (local.get $i10) (local.get $i11)
+        (local.get $i12) (local.get $i13) (local.get $i14) (local.get $i15) (local.get $lams_n)))
+    (then (return (f64.const 0) (f64.const 0) (f64.const 0) (f64.const 0) (f64.const 0) (i32.const 1))))
+  (call $sxm_k (local.get $i0) (local.get $i1) (local.get $i2) (local.get $i3))
+  (local.set $k2) (local.set $k1) (local.set $k0)
+  (call $sxm_f1 (local.get $k0) (local.get $k1) (local.get $k2) (call $sxm_a (local.get $i6)))
+  (local.set $bad) (local.set $o4) (local.set $o3) (local.set $o2) (local.set $o1) (local.set $o0)
+  (if (local.get $bad)
+    (then (return (f64.const 0) (f64.const 0) (f64.const 0) (f64.const 0) (f64.const 0) (i32.const 1))))
+  (local.get $o0) (local.get $o1) (local.get $o2) (local.get $o3) (local.get $o4) (i32.const 0))
+
+;; fn 2: O0..4
+(func $sxm_r2 (param $i0 f64) (param $i1 f64) (param $i2 f64) (param $i3 f64) (param $i4 f64) (param $i5 f64) (param $i6 f64)
+              (param $i7 f64) (param $i8 f64) (param $i9 f64) (param $i10 f64) (param $i11 f64) (param $i12 f64) (param $i13 f64)
+              (param $i14 f64) (param $i15 f64) (param $lams_n i32) (result f64 f64 f64 f64 f64 i32)
+  (local $k0 f64) (local $k1 f64) (local $k2 f64)
+  (local $o0 f64) (local $o1 f64) (local $o2 f64) (local $o3 f64) (local $o4 f64) (local $bad i32)
+  (if (i32.eqz (call $sxm_valid (i32.const 2) (local.get $i0) (local.get $i1) (local.get $i2) (local.get $i3) (local.get $i4)
+        (local.get $i5) (local.get $i6) (local.get $i7) (local.get $i8) (local.get $i9) (local.get $i10) (local.get $i11)
+        (local.get $i12) (local.get $i13) (local.get $i14) (local.get $i15) (local.get $lams_n)))
+    (then (return (f64.const 0) (f64.const 0) (f64.const 0) (f64.const 0) (f64.const 0) (i32.const 1))))
+  (call $sxm_k (local.get $i0) (local.get $i1) (local.get $i2) (local.get $i3))
+  (local.set $k2) (local.set $k1) (local.set $k0)
+  (call $sxm_f2 (local.get $k0) (local.get $k1) (local.get $k2) (call $sxm_a (local.get $i4)) (local.get $i5))
+  (local.set $bad) (local.set $o4) (local.set $o3) (local.set $o2) (local.set $o1) (local.set $o0)
+  (if (local.get $bad)
+    (then (return (f64.const 0) (f64.const 0) (f64.const 0) (f64.const 0) (f64.const 0) (i32.const 1))))
+  (local.get $o0) (local.get $o1) (local.get $o2) (local.get $o3) (local.get $o4) (i32.const 0))
+
 ;; ---------------------------------------------------------------------------------------------
 ;; the record loop and the exports (the only code here that reads or writes memory)
 
@@ -310,59 +355,46 @@
 (func $sx_out (param $rec i32) (param $j i32) (param $v f64)
   (f64.store (i32.add (i32.add (local.get $rec) (i32.const 128)) (i32.shl (local.get $j) (i32.const 3))) (local.get $v)))
 
-;; one record at address $rec: 1 if not refused
+;; one record at address $rec: every output +0, then the function's outputs and O47; 1 if not refused
 (func $sxm_rec (param $fn i32) (param $rec i32) (result i32)
-  (local $j i32) (local $k0 f64) (local $k1 f64) (local $k2 f64) (local $a i32) (local $bad i32)
+  (local $j i32) (local $ref i32)
   (local $o0 f64) (local $o1 f64) (local $o2 f64) (local $o3 f64) (local $o4 f64)
-  ;; every output +0 first
   (local.set $j (i32.const 0))
   (loop $z
     (call $sx_out (local.get $rec) (local.get $j) (f64.const 0.0))
     (local.set $j (i32.add (local.get $j) (i32.const 1)))
     (br_if $z (i32.lt_u (local.get $j) (i32.const 48))))
-  (if (i32.eqz
-        (call $sxm_valid (local.get $fn)
-          (call $sx_in (local.get $rec) (i32.const 0)) (call $sx_in (local.get $rec) (i32.const 1))
-          (call $sx_in (local.get $rec) (i32.const 2)) (call $sx_in (local.get $rec) (i32.const 3))
-          (call $sx_in (local.get $rec) (i32.const 4)) (call $sx_in (local.get $rec) (i32.const 5))
-          (call $sx_in (local.get $rec) (i32.const 6)) (call $sx_in (local.get $rec) (i32.const 7))
-          (call $sx_in (local.get $rec) (i32.const 8)) (call $sx_in (local.get $rec) (i32.const 9))
-          (call $sx_in (local.get $rec) (i32.const 10)) (call $sx_in (local.get $rec) (i32.const 11))
-          (call $sx_in (local.get $rec) (i32.const 12)) (call $sx_in (local.get $rec) (i32.const 13))
-          (call $sx_in (local.get $rec) (i32.const 14)) (call $sx_in (local.get $rec) (i32.const 15))
-          (i32.load offset=20 (global.get $HEADX))))
-    (then
-      (call $sx_out (local.get $rec) (i32.const 47) (f64.const 1.0))
-      (return (i32.const 0))))
-  (call $sxm_k (call $sx_in (local.get $rec) (i32.const 0)) (call $sx_in (local.get $rec) (i32.const 1))
-               (call $sx_in (local.get $rec) (i32.const 2)) (call $sx_in (local.get $rec) (i32.const 3)))
-  (local.set $k2) (local.set $k1) (local.set $k0)
-  ;; a = I4 where it is an integer in {0, 1, 2} (checked by $sxm_valid where the function reads it), else 0
-  (if (call $sx_int_in (call $sx_in (local.get $rec) (i32.const 4)) (f64.const 0.0) (f64.const 2.0))
-    (then (local.set $a (i32.trunc_f64_s (call $sx_in (local.get $rec) (i32.const 4))))))
   (block $done
     (if (i32.eq (local.get $fn) (i32.const 1))
       (then
-        (call $sxm_f1 (local.get $k0) (local.get $k1) (local.get $k2)
-                      (i32.trunc_f64_s (call $sx_in (local.get $rec) (i32.const 6))))
-        (local.set $bad) (local.set $o4) (local.set $o3) (local.set $o2) (local.set $o1) (local.set $o0)
+        (call $sxm_r1
+          (call $sx_in (local.get $rec) (i32.const 0)) (call $sx_in (local.get $rec) (i32.const 1)) (call $sx_in (local.get $rec) (i32.const 2))
+          (call $sx_in (local.get $rec) (i32.const 3)) (call $sx_in (local.get $rec) (i32.const 4)) (call $sx_in (local.get $rec) (i32.const 5))
+          (call $sx_in (local.get $rec) (i32.const 6)) (call $sx_in (local.get $rec) (i32.const 7)) (call $sx_in (local.get $rec) (i32.const 8))
+          (call $sx_in (local.get $rec) (i32.const 9)) (call $sx_in (local.get $rec) (i32.const 10)) (call $sx_in (local.get $rec) (i32.const 11))
+          (call $sx_in (local.get $rec) (i32.const 12)) (call $sx_in (local.get $rec) (i32.const 13)) (call $sx_in (local.get $rec) (i32.const 14))
+          (call $sx_in (local.get $rec) (i32.const 15)) (i32.load offset=20 (global.get $HEADX)))
+        (local.set $ref) (local.set $o4) (local.set $o3) (local.set $o2) (local.set $o1) (local.set $o0)
         (br $done)))
     (if (i32.eq (local.get $fn) (i32.const 2))
       (then
-        (call $sxm_f2 (local.get $k0) (local.get $k1) (local.get $k2) (local.get $a) (call $sx_in (local.get $rec) (i32.const 5)))
-        (local.set $bad) (local.set $o4) (local.set $o3) (local.set $o2) (local.set $o1) (local.set $o0)
+        (call $sxm_r2
+          (call $sx_in (local.get $rec) (i32.const 0)) (call $sx_in (local.get $rec) (i32.const 1)) (call $sx_in (local.get $rec) (i32.const 2))
+          (call $sx_in (local.get $rec) (i32.const 3)) (call $sx_in (local.get $rec) (i32.const 4)) (call $sx_in (local.get $rec) (i32.const 5))
+          (call $sx_in (local.get $rec) (i32.const 6)) (call $sx_in (local.get $rec) (i32.const 7)) (call $sx_in (local.get $rec) (i32.const 8))
+          (call $sx_in (local.get $rec) (i32.const 9)) (call $sx_in (local.get $rec) (i32.const 10)) (call $sx_in (local.get $rec) (i32.const 11))
+          (call $sx_in (local.get $rec) (i32.const 12)) (call $sx_in (local.get $rec) (i32.const 13)) (call $sx_in (local.get $rec) (i32.const 14))
+          (call $sx_in (local.get $rec) (i32.const 15)) (i32.load offset=20 (global.get $HEADX)))
+        (local.set $ref) (local.set $o4) (local.set $o3) (local.set $o2) (local.set $o1) (local.set $o0)
         (br $done)))
     (unreachable))
-  (if (local.get $bad)
-    (then
-      (call $sx_out (local.get $rec) (i32.const 47) (f64.const 1.0))
-      (return (i32.const 0))))
   (call $sx_out (local.get $rec) (i32.const 0) (local.get $o0))
   (call $sx_out (local.get $rec) (i32.const 1) (local.get $o1))
   (call $sx_out (local.get $rec) (i32.const 2) (local.get $o2))
   (call $sx_out (local.get $rec) (i32.const 3) (local.get $o3))
   (call $sx_out (local.get $rec) (i32.const 4) (local.get $o4))
-  (i32.const 1))
+  (call $sx_out (local.get $rec) (i32.const 47) (select (f64.const 1.0) (f64.const 0.0) (local.get $ref)))
+  (i32.eqz (local.get $ref)))
 
 ;; the functions this build holds
 (func $sxm_known (param $fn i32) (result i32)

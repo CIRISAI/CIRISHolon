@@ -476,3 +476,201 @@ XK4 build GREEN
 [S1X-A6 R6 s063 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 37, max temperature 79 C, thermal/power throttle flags during the run 0x24
 [S1X-A6 R6 s064 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
 [S1X-A6 R6 s064 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 38, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s065 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s065 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 42, max temperature 80 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s066 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s066 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 42, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s067 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s067 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 41, max temperature 79 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s068 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s068 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 41, max temperature 79 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s069 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s069 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 40, max temperature 79 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s070 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s070 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 40, max temperature 80 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s071 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s071 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 42, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s072 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s072 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 42, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s073 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s073 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 39, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s074 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s074 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 48 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s075 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s075 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 46, max temperature 56 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s076 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s076 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 42, max temperature 57 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s077 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s077 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 58 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s078 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s078 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 58 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s079 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s079 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 59 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s080 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s080 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 42, max temperature 59 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s081 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s081 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 42, max temperature 60 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s082 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s082 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 42, max temperature 60 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s083 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s083 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 42, max temperature 61 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s084 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s084 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 61 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s085 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s085 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 61 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s086 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s086 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 61 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s087 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s087 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 45, max temperature 62 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s088 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s088 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 62 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s089 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s089 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 62 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s090 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s090 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 62 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s091 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s091 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 44, max temperature 63 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s092 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s092 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 63 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s093 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s093 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 63 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s094 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s094 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 63 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s095 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s095 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 63 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s096 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s096 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 44, max temperature 63 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s097 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s097 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 63 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s098 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s098 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 63 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s099 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s099 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 64 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s100 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s100 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 64 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s101 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s101 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 44, max temperature 64 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s102 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s102 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 64 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s103 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s103 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 64 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s104 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s104 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 64 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s105 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s105 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 44, max temperature 64 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s106 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s106 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 44, max temperature 64 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s107 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s107 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 45, max temperature 64 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s108 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s108 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 44, max temperature 64 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s109 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s109 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 44, max temperature 64 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s110 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s110 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 65 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s111 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s111 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 44, max temperature 65 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s112 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s112 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 65 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s113 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s113 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 65 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s114 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s114 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 43, max temperature 65 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s115 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s115 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 44, max temperature 65 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s116 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s116 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 46, max temperature 65 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s117 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s117 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 49, max temperature 65 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s118 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s118 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 47, max temperature 65 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s119 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s119 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 63, max temperature 66 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s120 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s120 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 58, max temperature 66 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s121 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s121 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 61, max temperature 61 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s122 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s122 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 59, max temperature 62 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s123 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s123 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 57, max temperature 63 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s124 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s124 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 61, max temperature 63 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s125 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s125 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 58, max temperature 64 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s126 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s126 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 57, max temperature 64 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s127 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s127 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 57, max temperature 64 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s128 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s128 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 57, max temperature 65 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s129 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s129 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 56, max temperature 65 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s130 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s130 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 56, max temperature 65 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s131 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s131 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 56, max temperature 65 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s132 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s132 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 56, max temperature 66 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s133 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s133 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 55, max temperature 66 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s134 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s134 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 56, max temperature 66 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s135 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s135 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 56, max temperature 66 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s136 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s136 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 56, max temperature 66 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s137 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s137 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 56, max temperature 66 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s138 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s138 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 58, max temperature 66 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s139 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s139 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 58, max temperature 66 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s140 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s140 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 57, max temperature 66 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s141 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s141 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 56, max temperature 66 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s142 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s142 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 57, max temperature 67 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s143 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s143 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 58, max temperature 67 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s144 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s144 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 57, max temperature 67 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s145 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s145 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 57, max temperature 67 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s146 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s146 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 56, max temperature 67 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s147 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s147 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 57, max temperature 67 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s148 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s148 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 57, max temperature 67 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s149 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s149 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 57, max temperature 67 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s150 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s150 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 137, max temperature 68 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s151 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s151 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 143, max temperature 68 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s152 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s152 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 144, max temperature 68 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s153 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s153 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 142, max temperature 69 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s154 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s154 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 146, max temperature 69 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s155 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s155 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 143, max temperature 69 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s156 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s156 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 144, max temperature 69 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s157 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s157 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 145, max temperature 70 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s158 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s158 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 147, max temperature 70 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s159 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s159 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 144, max temperature 70 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s160 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s160 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 144, max temperature 70 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s161 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s161 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 144, max temperature 70 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s162 try 1] XR3 (1) device: 28 records; 28 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s162 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 91, max temperature 70 C, thermal/power throttle flags during the run 0x24
+R6 on the new build: 15904 device records written
+done

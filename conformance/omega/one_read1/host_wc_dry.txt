@@ -1,0 +1,43 @@
+=== ONE-READ-1 on WC (kernel /home/emoore/CIRISHolon/.claude/wt-oneread/engine/kernel/kernel.wasm), mode DRY: off the stake's grid; no stake row is read; values are not stake rows
+G1 (ONE_READ1_STAKE.md section 6), axis dry22, HALF16 place 0, delta = h = 0.02, a = 0.01
+  rho_ss 0.6792461662 | bar ONE_READ1_STAKE.md section 6, G1: rho_ss = 0.113704892949 within 1e-12 | dry: not judged
+  rent/rho_ss 0.004769902102 | bar ONE_READ1_STAKE.md section 6, G1: |rent/rho_ss - 0.07873| < 5e-6 | dry: not judged
+  half 249 (tenth 832, hundredth 1699) | bar ONE_READ1_STAKE.md section 6, G1: half at beat 41 | dry: not judged
+  F(5) 0.3333336254 | bar ONE_READ1_STAKE.md section 6, G1: F(5) = 0.333334 within 2e-6 | dry: not judged
+  F(10) 0.6666666438 | bar ONE_READ1_STAKE.md section 6, G1: F(10) = 0.666666 within 2e-6 | dry: not judged
+  WC against Held bit for bit at chi = 60 deg (WCG2's bars): the tier's own gate, WA2 (i) in WC_A1_RESULTS.md (f1265311); not re-read by this host
+G1-op (ONE_READ1_AMEND1.md 2b; ONE_READ1_AMEND2.md section 3): UNBUILT, waits on WC amendment 2 (kind 1: wc_kind, wc_bmat), not certified at f1265311
+G5 (ONE_READ1_STAKE.md section 6), axis dry37, delta = 4.5/512, h = 3/512, NODES45, mask {0}, no pump
+  N1: 1 node(s) with G < 1e-12; smallest other G 3.499999999999999 at 6 nodes | bar ONE_READ1_STAKE.md section 6, G5 (NODES-READ-1 N1): 1 node with G = 0; smallest other 3.5 at 6 nodes; G and its count read at half a unit in the record's last printed figure (NODES_READ1_RUN.txt prints G to 6 decimals), the rule of ONE_READ1_AMEND2.md section 4 | dry: not judged
+  N2 (the origin): K 4.0442e-17 (0.364 u), |Gamma| 4.0442e-17 | bar ONE_READ1_AMEND2.md section 1: K and |Gamma| at 6 u = 6.661e-16 (kind 0), for h <= 5/512 | dry: not judged
+  the node rates of states 1 to 35 against the record's lines: worst |rate - record| 7.0794e-4 | bar ONE_READ1_AMEND2.md section 4: the node rates against the record's lines, half a unit in the fifth printed figure, 5e-8 absolute (NODES_READ1_RUN.txt) | dry: not judged
+  N3: smallest of 35 over the q = 0.05 mean 4381.781476 | bar ONE_READ1_STAKE.md section 6, G5 (N3): smallest of the 35 over the q = 0.05 mean above 700; ONE_READ1_AMEND2.md section 4 | dry: not judged
+  N4: ratios 15.93525769, 15.96013907, 15.96844212 | bar ONE_READ1_STAKE.md section 6, G5 (N4): ratios in [15, 17] | dry: not judged
+  N5: spread 6.9434e-4 | bar ONE_READ1_STAKE.md section 6, G5 (N5): spread below 2.1e-3 | dry: not judged
+  CORNERS {0} at axis dry22, delta = h = 0.02, a = 0.01 (WC's standing point; the stake does not name G5's CORNERS point): states 0, 1 rent 0.0000e+0, 0.0000e+0; |rho_ss - 1| 0.0000e+0, 0.0000e+0 | bar ONE_READ1_STAKE.md section 6, G5: WC CORNERS states 0 and 1, rent below 1e-15, |rho_ss - 1| < 1e-14; kind 0 runs (ONE_READ1_AMEND2.md section 4) | dry: not judged
+  CORNERS {0, 5, 10} at axis dry22, delta = h = 0.02, a = 0.01 (WC's standing point; the stake does not name G5's CORNERS point): states 0, 1 rent 0.0000e+0, 0.0000e+0; |rho_ss - 1| 0.0000e+0, 0.0000e+0 | bar ONE_READ1_STAKE.md section 6, G5: WC CORNERS states 0 and 1, rent below 1e-15, |rho_ss - 1| < 1e-14; kind 0 runs (ONE_READ1_AMEND2.md section 4) | dry: not judged
+G5-op, N2 at 129 u (ONE_READ1_AMEND2.md sections 1 and 3): UNBUILT, waits on WC amendment 2 (kind 1)
+G6 (e) (ONE_READ1_STAKE.md section 6; ONE_READ1_AMEND4.md item 1), HELD108, places 1 to 14, ladders 512..2048 and 1024..4096
+  dry22, s = 0.7: shareable 108; edge (below 1 % of the mean |D| 0.1230029208) 0; R2 (ii) 0; R2 (i) 0 (worst ratio to the bar 0.01471956743); closed orbits all shareable 36 of 36; per orbit |F_O(5) - 1/3| <= 1.1345e-7, |F_O(10) - 2/3| <= 8.8129e-8; largest |D_k(15)| 0.1819850820 | bar ONE_READ1_STAKE.md section 6, G6 (e); ONE_READ1_AMEND4.md item 1: places 1 to 14, G-THM's bar max(2e-6, 10 rem) (held_charge1.rs bar_of): every shareable mode within it | dry: not judged
+  dry67, s = 1.3: shareable 108; edge (below 1 % of the mean |D| 0.1735129001) 0; R2 (ii) 0; R2 (i) 0 (worst ratio to the bar 0.02776100664); closed orbits all shareable 36 of 36; per orbit |F_O(5) - 1/3| <= 2.5683e-7, |F_O(10) - 2/3| <= 1.0287e-6; largest |D_k(15)| 0.2994116481 | bar ONE_READ1_STAKE.md section 6, G6 (e); ONE_READ1_AMEND4.md item 1: places 1 to 14, G-THM's bar max(2e-6, 10 rem) (held_charge1.rs bar_of): every shareable mode within it | dry: not judged
+G7 (ONE_READ1_STAKE.md section 6)
+  dry67, h = 0.005859375: largest |rent| over the HALF16 modes 0.009016829843 | bar ONE_READ1_STAKE.md section 6, G7: chi = 0, rent below 1e-15 at every mode | dry: not judged
+  the origin at every (chi, h): read with section 8's CORNERS runs below (states 0 and 1) | bar ONE_READ1_STAKE.md section 6, G7: the origin at every (chi, h), rent below 1e-15, |rho_ss - 1| < 1e-14
+R2 (ONE_READ1_STAKE.md section 7), HELD108, at every (chi, s) of the grid
+  dry: the procedure is G6 (e)'s, read above at the dry points; R2's count is that line's shareable, edge, (i) and (ii)
+Section 8 (ONE_READ1_STAKE.md section 8: reported, no outcome staked): the upkeep rent/rho_ss on HALF16 place 0 and on CORNERS {0}, {0, 5, 10}; G7's origin; campaign 139
+  dry67, h = 0.005859375, delta = 0.02, a = 0.01: HALF16 rent/rho_ss 0.08049790516 (rho_ss 0.1114915126, half 121); CORNERS {0} rent/rho over the sixteen 0.03556763369, {0, 5, 10} 0.04354483234; campaign 139 under {0, 5, 10}: C_p 0.02821202276, C_n 0.02821202276, C_16 0.1311853508, R1 4.649980328, N1 1.000000000
+  G7, the origin (CORNERS states 0 and 1, both masks) over these points: largest |rent| 0.0000e+0, largest |rho_ss - 1| 0.0000e+0 | bar ONE_READ1_STAKE.md section 6, G7: the origin at every (chi, h), rent below 1e-15, |rho_ss - 1| < 1e-14 | dry: not judged
+  ONE_READ1_STAKE.md section 8, campaign 139: C_p, C_n, C_16, R1 = C_16/C_p, N1 = C_n/C_p under {0, 5, 10} on CORNERS; reported, no outcome staked
+  the operator form beside the upkeep: UNBUILT, waits on WC amendment 2 (kind 1)
+=== the call logs against WC's referee (oneread_wc_ref replay: Words, kernel mode, every return bit for bit)
+  g1: replay /home/emoore/CIRISHolon/.claude/oneread_wc_logs/g1.log: 49355 calls on Words (kernel mode); 0 returns differ in any bit
+  g5: replay /home/emoore/CIRISHolon/.claude/oneread_wc_logs/g5.log: 598779 calls on Words (kernel mode); 0 returns differ in any bit
+  share_dry22_0.7: replay /home/emoore/CIRISHolon/.claude/oneread_wc_logs/share_dry22_0.7.log: 34920 calls on Words (kernel mode); 0 returns differ in any bit
+  share_dry67_1.3: replay /home/emoore/CIRISHolon/.claude/oneread_wc_logs/share_dry67_1.3.log: 34920 calls on Words (kernel mode); 0 returns differ in any bit
+  g7_up_dry67_0.005859375: replay /home/emoore/CIRISHolon/.claude/oneread_wc_logs/g7_up_dry67_0.005859375.log: 46211 calls on Words (kernel mode); 0 returns differ in any bit
+  s8_dry67_0.005859375_0.02_0.01: replay /home/emoore/CIRISHolon/.claude/oneread_wc_logs/s8_dry67_0.005859375_0.02_0.01.log: 639625 calls on Words (kernel mode); 0 returns differ in any bit
+replay: every return equal on the referee
+unbuilt: G1-op: WC amendment 2 (wc_kind(1), wc_bmat) (ONE_READ1_AMEND2.md section 3)
+unbuilt: G5-op and N2 at 129 u: WC amendment 2 (kind 1) (ONE_READ1_AMEND2.md sections 1 and 3)
+unbuilt: section 8, the operator form beside the upkeep: WC amendment 2 (kind 1) (ONE_READ1_AMEND2.md section 3; RUN_PLAN.md section 2 ("C, O beside"))

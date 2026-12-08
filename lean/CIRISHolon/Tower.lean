@@ -250,6 +250,28 @@ theorem sixteen_reading_forced :
       bs = Forced.forcedL Forced.table) :=
   ⟨step6_sixteen, Forced.forced_iff, Forced.reading_forced⟩
 
+/-- **Floor 4c. The sixteen is one Standard Model generation, and squared charge
+    gives `16/3`.** The forced reading gives exactly a generation's weak isospins and
+    hypercharges, written by hand from the textbook table, and it is the only reading
+    that does. The three encodings of the sixteen (the allowed words, the forced
+    states, the hand table of `Locks`) carry one multiset of charges. Summed squared
+    charge, in units of `1/36`, is `192` for the sixteen and `36` for the proton: the
+    sixteen is `16/3` of the proton, the dark ratio.
+    Proofs: `Forced.forced_is_generation`, `Forced.reading_forced_sm`,
+    `Forced.sixteen_encodings_agree`, `Forced.squared_charge`. -/
+theorem sixteen_is_a_generation :
+    (Forced.qnList (Forced.forcedL Forced.table) : Multiset (ℤ × ℤ)) = Forced.smGen ∧
+    (∀ bs : List Bool, bs.length = 16 →
+      (Forced.qnList bs : Multiset (ℤ × ℤ)) = Forced.smGen → bs = Forced.forcedL Forced.table) ∧
+    ((Finset.univ.filter (fun w : Word => Allowed w)).val.map fun w => (charge6 w : ℚ) / 6)
+      = (Forced.locksCharges : Multiset ℚ) ∧
+    ((∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), charge6 w ^ 2) = 192 ∧
+      charge6 (Forced.up 0) ^ 2 + charge6 (Forced.up 1) ^ 2 + charge6 (Forced.down 2) ^ 2 = 36 ∧
+      charge6 (Forced.up 0) ^ 2 + charge6 (Forced.down 1) ^ 2 + charge6 (Forced.down 2) ^ 2 = 24) ∧
+    (192 : ℚ) / 36 = 16 / 3 :=
+  ⟨Forced.forced_is_generation, Forced.reading_forced_sm, Forced.sixteen_encodings_agree,
+    Forced.squared_charge, Forced.dark_ratio_and_neutron.1⟩
+
 /-! ## Floor 5. The read relative to the travel's order: antimatter
 
 Picture: film one frame and play it backward. Forward, the frame is a travel and

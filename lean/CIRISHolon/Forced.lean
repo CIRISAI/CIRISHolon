@@ -51,6 +51,9 @@ PROVED.
                           The forced reading gives exactly one Standard Model
                           generation's `(4 T3, 12 Y)`, written by hand (`smGen`),
                           and it is the only reading that does.
+     `sixteen_encodings_agree`
+                          The allowed words and the hand table of `Locks` carry
+                          one multiset of charges.
 
 NOT IN THIS FILE. The upkeep of a held word (a run: `4.6192` for the sixteen
 over the proton, the electron and the neutrino holding at zero rent on the
@@ -376,5 +379,17 @@ theorem forced_words_are_allowed :
       = Finset.univ.filter (fun w : Word => Allowed w) ∧
     ((List.range 16).map fun i => wordOf (stateAt i) (forcedBit (stateAt i))).Nodup := by
   decide
+
+/-- The charges of `Locks.sixteen`, each repeated by its count. -/
+def locksCharges : List ℚ := Locks.sixteen.flatMap fun w => List.replicate w.1.num.toNat w.2.1
+
+set_option maxRecDepth 100000 in
+/-- **The three encodings of the sixteen agree.** The charges of the allowed words,
+    the charges of the forced states (`forced_words_are_allowed`) and the hand table
+    `Locks.sixteen` are one multiset of sixteen charges. -/
+theorem sixteen_encodings_agree :
+    ((Finset.univ.filter (fun w : Word => Allowed w)).val.map fun w => (charge6 w : ℚ) / 6)
+      = (locksCharges : Multiset ℚ) := by
+  decide!
 
 end CIRISHolon.Forced

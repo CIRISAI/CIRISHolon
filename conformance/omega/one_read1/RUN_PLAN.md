@@ -1,6 +1,7 @@
 # ONE-READ-1, the run plan (checklist)
 
-Stake `../ONE_READ1_STAKE.md`; amendment 1 `../ONE_READ1_AMEND1.md`; amendment 2 `../ONE_READ1_AMEND2.md` (025662c4). Written
+Stake `../ONE_READ1_STAKE.md`; amendment 1 `../ONE_READ1_AMEND1.md`; amendment 2 `../ONE_READ1_AMEND2.md` (025662c4); amendment 3 `../ONE_READ1_AMEND3.md`
+(e82d8d6b). Every bar below is taken from these four committed files. Written
 2026-12-07 on `omega/one-read1-run`, before any staked row is read on a tier. Every build, gate and run goes through `grace-sched`,
 one at a time; GPU runs inside `flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock`.
 
@@ -16,7 +17,7 @@ referee's point harnesses refuse a point on the stake's grid, a section 8 point 
 | WC kind 1 (`bloch`, host-written `BM0`, `BM1`) | SPEC_WC amendment 2 frozen at 47763e9c; build owed | the kind selector, `bcount`, WA4 (iii) in both kinds |
 | TS kinds 0, 1, 4 | SPEC_TS frozen at 8b8c76ff; step 1 of 8 built (944b21c6) | `ts_frames`, `ts_params`, `ts_sector`, `ts_net`, `ts_sixteen`, `ts_word`; kind 0 at step 3, kind 4 at step 5, kind 1 at step 6 |
 | lane R `sxr_read` (instrument order) | `kernel/s1x-build`: XR3 (1) green under SPEC_S1X amendment 4 (193f9142, 2ff393f3); letter owed | `sxr_read` at `L = 12`, V-C, place 0; the axis and the width per call; the plane's `d` |
-| lane R `sxr_kread` (`kraus`) | SPEC_S1X amendment 5 drafted, in blind review | `sxr_kread(sigma2, c0, s1)` |
+| lane R `sxr_kread` (`kraus`) | SPEC_S1X amendment 5: blind review applied, to be committed alone by the lead | `sxr_kread(sigma2, c0, s1)` |
 | the referee | `holon-closure`, `holon-baryo` on this branch | none |
 
 ## 2. Every row
@@ -33,8 +34,8 @@ Form: **C** carrier form (`apply_flavour`, `apply_sector`, `Block::read`; the in
 | G2-op | O | TS kind 1 | read: `records` | owed |
 | G3 CPT identity, dilated net, A4, A5 | C; Dil for the identity | TS kind 0 and kind 4, `ts_net` | read: `records`, `exact`, `plants` (P1) | owed |
 | G3-op | O | TS kind 1 | read: `records` | owed |
-| G4 AS1 (iii), `Gamma_1`, untouched classes (bar `3.543e-13` referee, `z_R` kernel) | C (`Block::read`) | lane R `sxr_read` | read: `g4amend2` | `mr1_run.mjs` reads AS1 for MOVING-READ-1; the ONE-READ row is owed |
-| G4-op | O (`kraus`) | lane R `sxr_kread`; the referee until certified | read: `g4`, `g4amend2` | owed |
+| G4 AS1 (iii) `1296 of 1296`, `Gamma_1` within `5e-8`, untouched classes `<= 3.543e-13` on the referee, `<= z_R = 1.3642e-11` on the kernel and device (amendment 3) | C (`Block::read`) | lane R `sxr_read` | read: `g4amend2` | `mr1_run.mjs` reads AS1 for MOVING-READ-1; the ONE-READ row is owed |
+| G4-op, `Gamma_1` against the instrument within `e_first`, against the banked value within `e_first + 5e-8` (amendment 2 (d2)) | O (`kraus`) | lane R `sxr_kread` (SPEC_S1X amendment 5; XK6 is its tier comparison off the point); the referee until certified | read: `g4`, `g4amend2` | owed |
 | G5 N1, N3 to N5, the eight node rates, CORNERS states 0 and 1 | C | WC kind 0, TABLE | read: `records` | owed |
 | G5 N2 the origin, `K` at `6 u` | C | WC kind 0 | read: `amend2` | owed |
 | G5-op, N2 at `129 u` | O | WC kind 1 | read: `amend2` | owed |
@@ -67,7 +68,17 @@ the instrument order on 24 modes.
 - Campaign 131 (ii) does not name the plane of the turn; the harness turns the axis about `(1, -1, 0)/sqrt 2`. (i) takes `T_b = 512`.
 - Section 8's excess: "Richardson over the frame ladder"; the harness takes `n x net` three-point on rungs 128, 256, 512.
 
-## 4. The gate order and what each letter must say
+## 4. Derivations corrected, bars unchanged
+
+- **Amendment 2 (d2)'s `E_R`.** It takes `| |P| |_2 = (sum |phi_i|)^2 = 24`, the sum of `|P|`'s entries; `| |P| |_2 = 1`. With the
+  right norm the `K0` term is `2.015 gamma` and the `K1` term `0.015 gamma`, and one period's total is `200 u` at `n = 48`,
+  `h = 2/512`, below the committed `E_R = 256 u`, which stands. The corrected derivation is SPEC_S1X amendment 5, section 5
+  (found by that amendment's blind review).
+- **G0 (iii)'s `1e-15`** was read on the referee at `L = 2` to `4` (worst `8.3e-17`). It is not derived there or at larger `L`:
+  one application's derived bound is about `52 u` at `L = 4` and `168 u = 1.87e-14` at `L = 12`. Amendment 2 (d1) cites G0 (iii)
+  as floor 4's evidence at `L = 12`; that citation is put to the lead for a ruling before any floor 4 read.
+
+## 5. The gate order and what each letter must say
 
 1. The referee's gates: G0, G6 (a), (b), G8 read and PASS; G9 under amendment 1 owed.
 2. Plants on the referee: P1 to P3, P5 to P10, A1-P1 to A1-P4, A2-P1 to A2-P5 landed. P4 lands on lane R.

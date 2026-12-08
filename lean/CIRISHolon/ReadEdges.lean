@@ -163,3 +163,52 @@ theorem conj_pauli_iff (n : Vec) : (pauli n).map star = pauli n ↔ n 1 = 0 := b
     ext i j
     fin_cases i <;> fin_cases j <;>
       first | simp [pauli, h] | (apply Complex.ext <;> simp [pauli, h])
+
+/-! ## The read is a mixture of two reversible steps on the state -/
+
+/-- The state with Bloch vector `v`, doubled: `1 + v · σ`. -/
+noncomputable def bloch2 (v : Vec) : Matrix (Fin 2) (Fin 2) ℂ := 1 + pauli v
+
+/-- **The Kraus form of the read** (paper 0, after Thm 1 (g)). Doing nothing with
+    weight `p` and conjugating by the axis's matrix `n · σ` with weight `1 - p` sends
+    the state of Bloch vector `v` to the state of Bloch vector `read n (2p - 1) v`:
+    the read with keep `c² - s²` is the channel with Kraus operators `c · 1` and
+    `s · (n · σ)`, `c² = p`, `s² = 1 - p`. -/
+theorem read_kraus (n v : Vec) (hn : dot n n = 1) (p : ℝ) :
+    (p : ℂ) • bloch2 v + ((1 - p : ℝ) : ℂ) • (pauli n * bloch2 v * pauli n)
+      = bloch2 (read n (2 * p - 1) v) := by
+  simp only [dot] at hn
+  ext i j
+  fin_cases i <;> fin_cases j
+  · apply Complex.ext
+    · simp [bloch2, pauli, Read.read, dot, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
+        first | linear_combination ((1 - p) * (1 - v 2)) * hn | linear_combination (-((1 - p) * (1 - v 2))) * hn | ring
+    · simp [bloch2, pauli, Read.read, dot, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
+        first | exact Or.inr (by ring1) | ring1 | simp
+  · apply Complex.ext
+    · simp [bloch2, pauli, Read.read, dot, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
+        first | linear_combination ((1 - p) * (-v 0)) * hn | linear_combination (-((1 - p) * (-v 0))) * hn | ring
+    · simp [bloch2, pauli, Read.read, dot, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
+        first | linear_combination ((1 - p) * v 1) * hn | linear_combination (-((1 - p) * v 1)) * hn | ring
+  · apply Complex.ext
+    · simp [bloch2, pauli, Read.read, dot, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
+        first | linear_combination ((1 - p) * (-v 0)) * hn | linear_combination (-((1 - p) * (-v 0))) * hn | ring
+    · simp [bloch2, pauli, Read.read, dot, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
+        first | linear_combination ((1 - p) * (-v 1)) * hn | linear_combination (-((1 - p) * (-v 1))) * hn | ring
+  · apply Complex.ext
+    · simp [bloch2, pauli, Read.read, dot, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
+        first | linear_combination ((1 - p) * (1 + v 2)) * hn | linear_combination (-((1 - p) * (1 + v 2))) * hn | ring
+    · simp [bloch2, pauli, Read.read, dot, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
+        first | exact Or.inr (by ring1) | ring1 | simp
+
+/-- **The two Kraus weights as a turn** (paper 0, the qubit form): with Kraus
+    operators `cos θ · 1` and `sin θ · (n · σ)`, the state's Bloch vector is read
+    about `n` with keep `cos 2θ`. -/
+theorem kraus_bloch (n v : Vec) (hn : dot n n = 1) (θ : ℝ) :
+    ((Real.cos θ ^ 2 : ℝ) : ℂ) • bloch2 v
+        + ((Real.sin θ ^ 2 : ℝ) : ℂ) • (pauli n * bloch2 v * pauli n)
+      = bloch2 (read n (Real.cos (2 * θ)) v) := by
+  rw [Real.sin_sq, Real.cos_two_mul]
+  exact read_kraus n v hn (Real.cos θ ^ 2)
+
+end CIRISHolon.ReadEdges

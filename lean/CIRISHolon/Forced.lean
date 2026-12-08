@@ -24,6 +24,9 @@ PROVED.
      `corner_alone_two_pi`, `corner_alone_all`
                           The two-`π` corners hold `1/2`, `1/4`, `1/4`; at every
                           corner with one or two `π`s a lone word misses `1/3`.
+     `colour_bits_six_of_96`
+                          Of the 96 ways to read a state as frame and beat bits,
+                          six (the axis orders) give the walk's charges.
   3. `forced_iff`         With the corner bits as the three step bits and the beat
                           bit as the first weak bit, a word is allowed exactly
                           when its second weak bit is the beat read against the
@@ -268,6 +271,28 @@ theorem reading_forced (bs : List Bool) (hl : bs.length = 16)
     (h : censusL table bs = target) : bs = forcedL table :=
   (search_spec table 0 true search_all bs (by rw [hl]; rfl) (by rw [Nat.zero_add]; exact h)).2
 
+/-- An identification of a walk state with a word's three frame bits and its beat
+    bit: an axis order `σ`, a complement on each frame bit, a flip of the beat bit. -/
+abbrev Ident := Equiv.Perm (Fin 3) × (Fin 3 → Bool) × Bool
+
+/-- Six times the charge a state gets under an identification. -/
+def identCharge6 (x : Ident) (s : State) : ℤ :=
+  let n : Fin 3 → Bool := fun i => match i with | 0 => s.1 | 1 => s.2.1 | 2 => s.2.2.1
+  charge6 (xor (n (x.1 0)) (x.2.1 0), xor (n (x.1 1)) (x.2.1 1), xor (n (x.1 2)) (x.2.1 2),
+    xor s.2.2.2 x.2.2, false)
+
+set_option maxRecDepth 100000 in
+/-- **Six of ninety-six** (paper 5, What the walk forces (i)). Of the 96 ways to read a
+    state's corner and sector as three frame bits and a beat bit, exactly six give
+    every one of the sixteen states the walk's read-moment charge `b + |n|/3 - 1`:
+    the six axis orders, with no complement and no flip. -/
+theorem colour_bits_six_of_96 :
+    Fintype.card Ident = 96 ∧
+    (Finset.univ.filter fun x : Ident => ∀ s : State,
+      identCharge6 x s = 6 * (s.2.2.2.toNat : ℤ)
+        + 2 * ((s.1.toNat + s.2.1.toNat + s.2.2.1.toNat : ℕ) : ℤ) - 6).card = 6 := by
+  decide
+
 /-! ## 4. Squared charge: the sixteen, the proton, the neutron -/
 
 /-- The up word of a colour (`m = 2`, beat bit on): charge `2/3`. -/
@@ -289,6 +314,12 @@ theorem squared_charge :
     (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), charge6 w ^ 2) = 192 ∧
     charge6 (up 0) ^ 2 + charge6 (up 1) ^ 2 + charge6 (down 2) ^ 2 = 36 ∧
     charge6 (up 0) ^ 2 + charge6 (down 1) ^ 2 + charge6 (down 2) ^ 2 = 24 := by
+  decide
+
+/-- **The squared weak isospin of the sixteen** (paper 5, Thm gen (d)): in units of
+    `1/16`, the sixteen's `T3²` sums to `32`, so `Σ T3² = 2`. -/
+theorem isospin_sq_sum :
+    (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), isospin4 w ^ 2) = 32 := by
   decide
 
 /-- **The dark ratio and the neutron, as squared charge.** The sixteen is `16/3`

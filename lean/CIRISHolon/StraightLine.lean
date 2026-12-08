@@ -590,6 +590,35 @@ theorem orbitShare_fifteen (k : Axis → ℝ) (hk : Phi k ≠ 0) : orbitShare k 
   have h3 : 3 * Phi k ≠ 0 := mul_ne_zero (by norm_num) hk
   rw [orbitShare, orbit_fifteen, div_self h3]
 
+/-- The beat as one list of fifteen sub-steps. -/
+theorem beat_list : beat = ([⟨0, 1⟩, ⟨1, 1⟩, ⟨2, 2⟩, ⟨1, 1⟩, ⟨0, 1⟩,
+      ⟨1, 1⟩, ⟨2, 1⟩, ⟨0, 2⟩, ⟨2, 1⟩, ⟨1, 1⟩,
+      ⟨2, 1⟩, ⟨0, 1⟩, ⟨1, 2⟩, ⟨0, 1⟩, ⟨2, 1⟩] : List SubStep) := rfl
+
+/-- The score of a wave read at place `p`, for any per-step score `w` that depends
+    only on the step's size and the wave's momentum along the step's axis. -/
+def cumW (w : ℕ → ℝ → ℝ) (k : Axis → ℝ) (p : ℕ) : ℝ :=
+  ((beat.take p).map fun s => w s.size (k s.axis)).sum
+
+/-- The turn is one such score: `w n x = 1 - cos (n x)`. -/
+theorem cum_eq_cumW (k : Axis → ℝ) (p : ℕ) :
+    cum k p = cumW (fun n x => 1 - Real.cos ((n : ℝ) * x)) k p := by
+  unfold cum cumW
+  congr 2
+
+/-- **The thirds at every place, for every score** (paper 3, Thm exact thirds and
+    the paragraph after it). For every per-step score that depends only on the
+    step's size and the wave's momentum along its axis, every place `q ≤ 5` and every
+    `m ≤ 2`, the three colours read together at `5 m + q` hold `m` whole beats more
+    than at `q`. The thirds come from the block count alone. -/
+theorem thirds_every_place (w : ℕ → ℝ → ℝ) (k : Axis → ℝ) :
+    ∀ q ≤ 5, ∀ m ≤ 2,
+      cumW w k (5 * m + q) + cumW w (sigma k) (5 * m + q) + cumW w (sigma (sigma k)) (5 * m + q)
+        = m * cumW w k 15 + (cumW w k q + cumW w (sigma k) q + cumW w (sigma (sigma k)) q) := by
+  intro q hq m hm
+  interval_cases q <;> interval_cases m <;>
+    simp [cumW, beat_list, sigma_zero, sigma_one, sigma_two] <;> ring
+
 /-- One of each colour keeps a whole charge. -/
 theorem colours_make_a_whole (k : Axis → ℝ) (hk : Phi k ≠ 0) :
     share k 5 + share (sigma k) 5 + share (sigma (sigma k)) 5 = 1 := by
@@ -1759,6 +1788,16 @@ theorem offset_closed (S : Spin V) (v w : List SubStep) :
   ⟨run S (w ++ v), offset_conjugate S v w⟩
 
 theorem cut_count : Fintype.card Cut = 128 := by simp
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 4000000 in
+/-- **The shift lemma, for every cut** (paper 4, Lemma shift). For each of the 128
+    cuts, turning the axes one place carries each cut frame to the next, and the cut
+    beat to itself with its first frame moved to the end. -/
+theorem cut_turn :
+    ∀ c : Cut, (∀ r : Fin 3, (cutFrame c r).map turn = cutFrame c (r + 1)) ∧
+      (cutBeat c).map turn = cutFrame c 1 ++ cutFrame c 2 ++ cutFrame c 0 := by
+  decide
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in

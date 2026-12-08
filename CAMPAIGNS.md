@@ -130,8 +130,11 @@ The sources are opened in
     host-written table of up to 128 modes and 4,096 states, and scales the moving read's width, in the referee's
     bits and the lane's: the pin file's 1,156,876 bytes regenerate byte for byte on the kernel and on the device,
     10,368 reads are bit-equal at three width scales, and 14 of 14 kernel plants, 4 of 4 referee plants and the
-    lane's plant are convicted. Amendment 2, the operator-form read kind, is built (`55bd3404`): every gate green, 14 of 15 plants caught, and
-    the fifteenth restaked by amendment 3 (below).
+    lane's plant are convicted. Amendment 2, the operator-form read kind, is certified with the lane, outcome (a)
+    (`engine/kernel/WC_A2_RESULTS.md`, `1fb73fe3`), read with amendment 3: the kernel reads a flavour vector through
+    any host-written 3 x 3 matrix in the referee's bits and the lane's, on 3,142 matrices of amendment 2 and 3,078 of
+    amendment 3 with all nine entries nonzero, where the other grouping of the sum rounds differently in 56 % of held
+    reads; every gate green, every plant caught, the landing's rerun exact; kernel `6fe2bdea`.
   - **Lane R** (`kernel/s1x-build`): certified with the device, outcome (a) (`engine/kernel/S1X_RESULTS.md`,
     `7123266b`). It is a block lane in WebAssembly and on the GPU, bit for bit with its referee: the moving read's
     15,904 records read through the kernel as the record prints them, every one equal on the device bit for bit,
@@ -154,10 +157,9 @@ The sources are opened in
   `0.7832` are KERNEL-READ-2's beat K row). **The read has begun: lane R's rows are being read on its certified
   kernel** (about 260 million calls, each replayed on the referee before a row is printed; its call logs kept
   outside git under `ONE_READ1_RULING_LOGS.md` on `omega/one-read1-hosts`). WC's amendment 3
-  (`SPEC_WC_AMEND3.md`, `69bb24a6`) restakes amendment 2's one uncaught plant on matrices with all nine entries
-  nonzero, landed on the referee (the two groupings differ in 56.37 % of held applications; planted pins differ in
-  60 of 60 runs), and is building. TS's kernel is built and its pins written; its kernel gates are running.
-  Next: lane R's rows and its amendment 6 letter, WC's amendment 2 letter, TS's kernel, device steps and letter,
+  (`SPEC_WC_AMEND3.md`, `69bb24a6`) restaked amendment 2's one uncaught plant on matrices with all nine entries
+  nonzero, and it is caught on the kernel and on the lane; WC's letter is in, (a). TS's kernel is built and its pins written; its kernel gates are running.
+  Next: lane R's rows and its amendment 6 letter, WC's rows on kernel `6fe2bdea`, TS's kernel, device steps and letter,
   each tier's rows as its letters land, then the stake's branches, read once.
 - **80. The heavy states from a late start.** Deliverable: the walk started at a bath temperature of `4.8e15` GeV with
   no heavy states present, and the excess it leaves (with campaign 74). The excess is fixed near one-eighth of the

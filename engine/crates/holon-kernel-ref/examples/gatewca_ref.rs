@@ -8,7 +8,10 @@
 #[path = "words_nodes.rs"]
 mod words_nodes;
 
-use holon_closure::held_charge::p_modes;
+use holon_closure::held_charge::{p_modes, p_modes_scaled};
+/// SPEC_WC_AMEND1_BIND.md: p_modes_scaled at held_charge.rs blob b9c79533 (commit 500be23e); the referee refuses another digest
+const HELD_CHARGE_SRC: &str = include_str!("../../holon-closure/src/held_charge.rs");
+const HELD_CHARGE_BLOB: &str = "b9c79533395c79523db74abf110086054e499365";
 use holon_closure::held_reads::{beat_matrix, chi_axis, gvec, Comb, Held, Lattice, Place, Pump, Reads, M3, NO_DRIVE};
 use holon_kernel_ref::words::{axis_bits, mode_m, nstate, Trig, Words, CORNERS, HALF16, AXIS32, TABLE};
 use holon_kernel_ref::words_pins_a1::{held_modes, k_digest, load_table, Rows, AXIS_ONE, HELD108_DIGEST, HELD_AXES, NODES45_DIGEST, NODE_H, RECORD_AXIS, SCRIPT_AXES, T_MOVE};
@@ -283,10 +286,15 @@ fn main() {
         }
         rep.put("WA2ii", fail_ii.is_none(), format!("{} state-beats of carrier 3 against CORNERS, AXIS32, HALF16 in every FLAV and RENT bit (held and moving); g rows equal gvec(k) (by construction): {}; k digests NODES45 {:016x}, HELD108 {:016x}{}", cmp_ii, g_ok, dn, dh, fail_ii.map(|s| format!("; {}", s)).unwrap_or_default()));
 
-        // ---- WA2 (iii): HELD108 in the moving mode at s = 1.0 against held_charge::p_modes per mode and place (EXACT)
+        // ---- WA2 (iii): HELD108 in the moving mode at s = 1.0 against held_charge::p_modes, at s = 0.7, 1.3 against p_modes_scaled (bound), per mode and place (EXACT)
         let mut fail_iii: Option<String> = None;
+        let hc_blob = words_nodes::git_blob_id(HELD_CHARGE_SRC);
+        if hc_blob != HELD_CHARGE_BLOB {
+            fail_iii = Some(format!("held_charge.rs blob {} differs from the bound {}: refused", hc_blob, HELD_CHARGE_BLOB));
+        }
         let places: Vec<f64> = (0..16).map(|p| p as f64).collect();
-        for &d in HELD_AXES.iter() {
+        let mut reads_iii = 0usize;
+        if fail_iii.is_none() { for &s in [1.0f64, 0.7, 1.3].iter() { for &d in HELD_AXES.iter() {
             let (n0, n2) = rows.axis(d);
             let mut w = platform(plant);
             w.axis(n0, n2);
@@ -296,21 +304,22 @@ fn main() {
             for i in 0..w.nstate {
                 w.reads(i as i32, i as i32 + 1, 1 << (i % 16));
             }
-            w.wscale(1.0);
+            assert_eq!(w.wscale(s), 1);
             for _ in 0..T_MOVE {
                 w.beat(0);
             }
-            let pm = p_modes(&rows.held_k, &places, T_MOVE as usize, NO_DRIVE, [n0, 0.0, n2], 4);
+            let pm = if s == 1.0 { p_modes(&rows.held_k, &places, T_MOVE as usize, NO_DRIVE, [n0, 0.0, n2], 4) } else { p_modes_scaled(&rows.held_k, &places, T_MOVE as usize, NO_DRIVE, [n0, 0.0, n2], s, 4) };
             for m in 0..108 {
                 for p in 0..16 {
                     let r = w.rho(16 * m + p, 16 * m + p + 1);
+                    reads_iii += 1;
                     if r.to_bits() != pm[m][p].to_bits() && fail_iii.is_none() {
-                        fail_iii = Some(format!("d {} mode {} place {}: {:e} vs p_modes {:e}", d, m, p, r, pm[m][p]));
+                        fail_iii = Some(format!("s {} d {} mode {} place {}: {:e} vs p_modes(_scaled) {:e}", s, d, m, p, r, pm[m][p]));
                     }
                 }
             }
-        }
-        rep.put("WA2iii", fail_iii.is_none(), format!("HELD108 at s = 1.0, axes {:?}: 2 x 1,728 reads against p_modes bit for bit; at s = 0.7, 1.3: not yet bound (p_modes_scaled){}", HELD_AXES, fail_iii.map(|s| format!("; {}", s)).unwrap_or_default()));
+        } } }
+        rep.put("WA2iii", fail_iii.is_none(), format!("HELD108 at s = 1.0, 0.7, 1.3, axes {:?}: {} reads against p_modes (s = 1) and p_modes_scaled (held_charge.rs blob {}, bound {}) bit for bit{}", HELD_AXES, reads_iii, hc_blob, HELD_CHARGE_BLOB, fail_iii.map(|s| format!("; {}", s)).unwrap_or_default()));
 
         // ---- WA2 (iv): NODES45's three columns within 1e-14 absolute of beat_matrix per entry
         let mut worst_iv = 0.0f64;

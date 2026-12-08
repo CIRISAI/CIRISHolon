@@ -21,6 +21,7 @@ AI-assisted research by a non-physicist, stated openly.
 -/
 import CIRISHolon.StraightLine
 import CIRISHolon.OffsetWalk
+import CIRISHolon.Forced
 
 namespace CIRISHolon.Tower
 
@@ -217,8 +218,9 @@ That leaves exactly sixteen settings out of thirty-two. -/
     the one frame before it, and the start phase matches each (shifted by one
     for the colour); the word records it
     exactly when the count is 1 or 2, which is why those come in threes. The
-    fourth mark is the beat. The fifth is fixed by the rule and carries the weak
-    isospin with the fourth. The record (`FRAME_SIXTEEN1_RESULTS.md`) counts
+    fourth mark is the beat. The fifth is the beat read against the quasi-energy
+    of the walk's node, and it carries the weak isospin with the fourth: the
+    rule is the walk's own (`sixteen_reading_forced` below). The record (`FRAME_SIXTEEN1_RESULTS.md`) counts
     `j = 3 - stepCount`: it calls the opposite marks "before the read", and the
     charges come out the same.
     What Lean checks of the charges: the sum of the charges and four anomaly
@@ -237,6 +239,32 @@ theorem sixteen : Fintype.card {w : Word // Allowed w} = 16 := sixteen_words
 
 theorem sixteen_grouped_and_cancelling : Step6 := step6_sixteen
 
+/-- **The reading of the sixteen is forced by the walk.** The three marks are
+    the corner bits of the walk's eight nodes and the fourth is the beat. A word
+    passes the rule exactly when its fifth mark is the beat read against the
+    corner's parity, which is the node's quasi-energy; and of the 65,536 ways to
+    set the fifth mark on the sixteen states, exactly one gives a generation's
+    weak isospin and hypercharge (campaign 137,
+    `conformance/omega/SIXTEEN_FORCED1_RESULTS.md`). -/
+theorem sixteen_reading_forced :
+    (∀ (s : Forced.State) (w2 : Bool),
+      Allowed (Forced.wordOf s w2) ↔ w2 = Forced.forcedBit s) ∧
+    (∀ bs : List Bool, bs.length = 16 → Forced.censusL Forced.table bs = Forced.target →
+      bs = Forced.forcedL Forced.table) :=
+  ⟨Forced.forced_iff, Forced.reading_forced⟩
+
+/-- **Thirds at every corner that turns, and never in a lone word.** At seven of
+    the walk's eight corners the three colours read together hold exactly `1/3`
+    and `2/3`; the origin does not turn. Summed squared charge makes the sixteen
+    `16/3` of the proton and the neutron `2/3` of it (campaign 136 (a),
+    `conformance/unify/WORD_COST_RESULTS.md`). -/
+theorem corner_thirds_and_squared_charge :
+    (∀ n : Axis → Bool, Forced.pis n ≠ 0 →
+      orbitShare (Forced.corner n) 5 = 1 / 3 ∧ orbitShare (Forced.corner n) 10 = 2 / 3) ∧
+    Phi (Forced.corner fun _ => false) = 0 ∧
+    ((192 : ℚ) / 36 = 16 / 3 ∧ (24 : ℚ) / 36 = 2 / 3) :=
+  ⟨Forced.corner_thirds, Forced.origin_no_turn, Forced.dark_ratio_and_neutron⟩
+
 /-! ## Floor 6. Matter over antimatter
 
 Picture: film one frame of the walk and play the film backward: what you see is
@@ -244,6 +272,9 @@ the mirror walk. If the scene is changing while it is filmed, forward and
 backward no longer match, and the difference is where an excess of matter can
 come from. What is proved here is the still case: if nothing changes, they match
 and there is no excess.
+
+Which order antimatter takes is in Lean: `CIRISHolon.Locks.antiparticle_frame`
+(campaign 138), from CPT within a frame, and run to `1.6e-9`.
 
 What the runs add (not in Lean; paper 6 and its records). The premise: frames
 are physical, one per cell time, so the difference between the two orders, the
@@ -284,9 +315,11 @@ A cell is the smallest room you can have. -/
     exactly one unit, and only that width does. The energy inside the sky's edge
     equals that edge's heat. A part that never changes, read together with a
     part that is carried along, is still carried along.
-    Also on this floor, and not in Lean: the heavy spectrum (campaign 118), whose
-    keystone is why there are three families (campaign 36; its stake,
-    THREE-FAMILIES-1, is frozen and not yet run); the frozen neutrino prediction
+    Also on this floor: the heavy spectrum (campaign 118), whose keystone is
+    read (campaign 129: three identical copies and one read, rank one, in Lean
+    as `CIRISHolon.Locks.J_sq`); run on the engine, the excess, the horizon and
+    the neutrinos close together at tan beta `51.9`
+    (`conformance/unify/TABLE_ROWS2_RESULTS.md`); the frozen neutrino prediction
     NU-GAPS-1, a ratio of the mass gaps of 33.3610; and the derivation of the
     light masses from the walk (NU-DERIVE-1), an open campaign.
     Credit: the boundary in place of the triplet, Kawamura, and Hall and Nomura;

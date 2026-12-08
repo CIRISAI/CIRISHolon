@@ -30,6 +30,14 @@ PROVED.
                                undriven front. Doubled hops give 12, which is 2.
   * `front_in_sixths`          The front per beat is a whole number of half-cells,
                                so no hard front lies strictly between 6 and 7.
+  * `four_extra_and_tripled`   An extra half-cell hop after each of the four
+                               single hops gives 10, which is 5/3 of the undriven
+                               front. Tripled hops give 18, which is 3. With
+                               `undriven_extra_doubled` these are the four whole-
+                               hop fronts DRIFT-2 read on the walk: exactly 7/6,
+                               5/3, 2 and 3 cells per frame, the weight beyond
+                               each exactly zero
+                               (`conformance/omega/DRIFT2_RESULTS_LINE.md`).
   * `naive_slab_not_injective`, `naive_slab_not_surjective`
                                A spin-preserving shift whose hop length is 1
                                outside a slab and 2 inside it has a clash and a
@@ -116,9 +124,16 @@ SCOPE.
     `0 ≤ z ≤ b - a`.
 
 NOT IN THIS FILE. Amplitudes, the on-site rotations of the walk, group
-velocity, and the reflection at the wall. What fraction of a packet the wall
-reflects is the staked run DRIFT-2. This file proves the carrier exists and
-that its front is twice the outside front; DRIFT-2 measures what the wall costs.
+velocity, and the reflection at the wall. This file proves the carrier exists
+and that its front is twice the outside front. DRIFT-2 read the rest on the
+walk (`conformance/omega/DRIFT2_RESULTS_LINE.md`, `DRIFT2_RESULTS_RAMP.md`):
+on-site operations leave the front at exactly one cell per frame, as
+`onsite_front_zero` proves; the whole-hop fronts land exactly where
+`whole_hop_front` puts them; a smooth turn of strength `lambda` moves the bulk at
+`1 + lambda`, and the speed inside a driven region is `1 + lambda` to six
+figures; and the walk's reflection against ramp time differs from the
+textbook's at 2,770 points of the reachable window, which is the bench
+proposal. The limits of a single clock on a chip are `CIRISHolon.ChipLimits`.
 -/
 import Mathlib.Data.Int.Interval
 import Mathlib.Data.Fintype.Prod
@@ -343,6 +358,27 @@ theorem undriven_extra_doubled :
   refine ⟨h6, h7, h12, ?_, ?_⟩
   · rw [h6, h7]; norm_num
   · rw [h6, h12]; norm_num
+
+/-- An extra half-cell hop after each of the four single hops (DRIFT-2's WH-B). -/
+def fourExtraBeat : List ℕ := [1, 1, 1, 1, 1, 1, 1, 1, 2]
+
+/-- Every hop tripled (DRIFT-2's `D_3`). -/
+def tripledBeat : List ℕ := [3, 3, 3, 3, 6]
+
+/-- **The other two whole-hop fronts.** Four extra half-cell hops make the beat
+spend 10 half-cells, 5/3 of the undriven front. Tripled hops make it 18, exactly
+three times. DRIFT-2's line arm read all four whole-hop fronts on the walk at
+exactly these values, with nothing beyond them. -/
+theorem four_extra_and_tripled :
+    fourExtraBeat.sum = 10 ∧ tripledBeat.sum = 18 ∧
+    (fourExtraBeat.sum : ℚ) / undrivenBeat.sum = 5 / 3 ∧
+    (tripledBeat.sum : ℚ) / undrivenBeat.sum = 3 := by
+  have h6 : undrivenBeat.sum = 6 := by decide
+  have h10 : fourExtraBeat.sum = 10 := by decide
+  have h18 : tripledBeat.sum = 18 := by decide
+  refine ⟨h10, h18, ?_, ?_⟩
+  · rw [h6, h10]; norm_num
+  · rw [h6, h18]; norm_num
 
 /-- **Steps of 1/6.** The front per beat of any whole-hop beat is a whole number
 of half-cells. A front above the undriven 6 is at least 7, so no hard front lies

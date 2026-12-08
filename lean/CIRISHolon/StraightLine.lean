@@ -602,7 +602,14 @@ which paper 3's Remark says the paper does not rely on.
 The number, measured: a read after one and after two of the beat's three frames
 holds `0.333334` and `0.666666` of a whole-beat read (record:
 `conformance/omega/BEAT_CYCLE1_RESULTS.md`; gate G-W of
-`conformance/omega/held_charge1/exact_32.txt`). -/
+`conformance/omega/held_charge1/exact_32.txt`).
+The object is the closed group, never the lone word. The hypothesis `Phi k ≠ 0`
+leaves out exactly one of the walk's eight corners, the origin, which does not
+turn (`CIRISHolon.Forced.origin_no_turn`); at the other seven the thirds hold
+(`corner_thirds`) and no single member holds one (`corner_alone`). On the kernel
+the corner groups read `0.333334` and `0.666667`
+(`conformance/unify/WORD_COST_RESULTS.md`, line A). A stake about charge or cost
+reads the group. -/
 def Step3 : Prop :=
   ∀ k : Axis → ℝ, Phi k ≠ 0 →
     orbitShare k 0 = 0 ∧ orbitShare k 5 = 1 / 3 ∧ orbitShare k 10 = 2 / 3 ∧
@@ -713,7 +720,12 @@ the inverse of travel-then-read is the mirror image of read-then-travel, on both
 sides, for every spin rule and every invertible read; and for self-adjoint steps
 the adjoint of read-after-travel is travel-after-read.
 The number, measured: the engine's antimatter frame equals the adjoint of its
-matter frame to `1.1e-19` (record: `conformance/omega/FRAME_DERIVE1_RESULTS.md`). -/
+matter frame to `1.1e-19` (record: `conformance/omega/FRAME_DERIVE1_RESULTS.md`).
+Which order antimatter takes is forced by CPT: with each step's generator and
+the bath's state CPT-invariant, the antiparticle's frame is the same read taken
+before the travel (`CIRISHolon.Locks.antiparticle_frame`), and the two-sector
+walk built that way reproduces the record to `1.6e-9`
+(`conformance/omega/ANTIPARTICLE_FRAME1_RUN.md`). -/
 def Step4 : Prop :=
   (∀ (V : Type) [AddCommGroup V] (S : Spin V) (r : Fin 3) (R : Equiv.Perm (Site → V)),
     (∀ ψ, mirrored (readThenTravel S r (mirrored ⇑R.symm)) (travelThenRead S r ⇑R ψ) = ψ) ∧
@@ -800,9 +812,10 @@ theorem step5_no_change_no_matter : Step5 := by
     exactly when the count is 1 or 2 (paper 5; colour is the one frame after the
     read, anticolour the one frame before it, and the start phase matches each,
     with a shift of one for the colour). The
-    fourth is the beat bit. The fifth has no timing meaning: it is fixed by the
-    parity and carries the weak isospin with the fourth. `true` is the sign
-    plus. The record (`FRAME_SIXTEEN1_RESULTS.md`) counts `j = 3 - stepCount`,
+    fourth is the beat bit. The fifth is the beat read against the quasi-energy
+    of the walk's node (`CIRISHolon.Forced.forced_iff`): the parity is the walk's
+    identity between a corner's parity and its quasi-energy, and it carries the
+    weak isospin with the fourth. `true` is the sign plus. The record (`FRAME_SIXTEEN1_RESULTS.md`) counts `j = 3 - stepCount`,
     so the record and this file call opposite bits "before the read"; the
     charges agree. -/
 abbrev Word := Bool × Bool × Bool × Bool × Bool
@@ -873,7 +886,11 @@ coloured words are exactly zero.
 The number, measured: the walk leaves excesses at `0, 1/3, 2/3, 1, 1, 4/3, 5/3,
 2` of the unit, each within `0.02 %` (record:
 `conformance/omega/FRAME_SIXTEEN1_RESULTS.md`); of 132 candidate sets searched, 4
-are consistent (record: `conformance/unify/GROUP1_RESULTS.md`). -/
+are consistent (record: `conformance/unify/GROUP1_RESULTS.md`).
+The reading is forced by the walk (`CIRISHolon.Forced`): the three step bits are
+the corner bits of its eight nodes, the first weak bit is the beat, and of the
+65,536 ways to set the second weak bit exactly one gives a generation
+(`reading_forced`; record: `conformance/omega/SIXTEEN_FORCED1_RESULTS.md`). -/
 def Step6 : Prop :=
   Fintype.card {w : Word // Allowed w} = 16 ∧
   (∀ (b : Bool) (j : Fin 4),
@@ -1409,8 +1426,10 @@ one axis has front `6 + d` along it and `6` across: one more gives `7` against
 The number, measured: every pattern inside covers `0.09` to `0.67` of light's
 speed more per unit of turn, across all 300 cases, with no momentum spent
 (stated in `CLAUDE.md`, step 10). The faster region with walls is
-`CIRISHolon.Drive`; the process inside the walk that turns it is that step's
-campaign. -/
+`CIRISHolon.Drive`. The local operations that turn it are read on the walk
+(DRIFT-2, `conformance/omega/DRIFT2_RESULTS_LINE.md`): whole extra hops move the
+front at exactly `7/6`, `5/3`, `2` and `3` cells per frame, and a smooth local
+turn of strength `lambda` moves the bulk at `1 + lambda`. -/
 def Step10 : Prop :=
   ∀ (V : Type) [AddCommGroup V] (S : Spin V),
     (∀ (a : Axis) (n : ℤ), Function.Bijective (hop S a n)) ∧

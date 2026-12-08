@@ -1,0 +1,256 @@
+/-
+CIRISHolon.Forced: what the walk forces at its eight corners.
+
+The walk's Weyl nodes sit at the corners of the zone, each momentum `0` or `π`
+(`conformance/unify/GENERATIONS1_RESULTS.md`). With `k = 2 h` the same `k` enters
+the frame's phase (`frameCos`, through `wave_frame_re`) and the charge carrier's
+turn (`gturn`), so one definition of a corner serves both.
+
+PROVED.
+
+  1. `corner_phase`       At a corner the cosine of the frame's phase is `+1` for an
+                          even number of `π`s and `-1` for an odd number: the
+                          quasi-energy is `π` exactly at odd corner parity.
+  2. `Phi_corner`         A corner's whole turn in one beat is `8` for each `π`.
+     `origin_no_turn`     The origin does not turn. It is the one corner outside
+                          Step 3's hypothesis `Phi k ≠ 0`.
+     `corner_thirds`      At every other corner the three colours read together
+                          hold exactly `1/3` and `2/3` (Step 3 applied).
+     `corner_alone`       Read alone, the members of the one-`π` group hold
+                          `1/2`, `1/2`, `0` after one frame: no single one holds a
+                          third. The closed group is the object, not the lone word.
+  3. `forced_iff`         With the corner bits as the three step bits and the beat
+                          bit as the first weak bit, a word is allowed exactly
+                          when its second weak bit is the beat read against the
+                          corner's parity. The parity rule of Step 6 is the
+                          walk's identity between corner parity and quasi-energy.
+     `forced_charge`      The forced word's charge is the walk's read-moment
+                          charge `b + |n|/3 - 1`.
+     `reading_forced`     Of the 65,536 ways to give the sixteen states a second
+                          weak bit, exactly one gives one generation's weak
+                          isospin and hypercharge, and it is the forced one;
+                          every one of them is walked by `search`
+                          (`conformance/omega/SIXTEEN_FORCED1_RESULTS.md`).
+  4. `squared_charge`     Summed squared charge, in units of `1/36`: the sixteen
+                          `192`, the proton `36`, the neutron `24`. So the
+                          sixteen is `16/3` of the proton and the neutron `2/3`
+                          of it: squared charge gives the dark ratio and cannot
+                          be a baryon's mass
+                          (`conformance/unify/WORD_COST_RESULTS.md`, COMPARE).
+     `third_per_word`     The sixteen's mean squared charge is `1/3` a word, and
+                          so is the proton's.
+
+NOT IN THIS FILE. The upkeep of a held word (a run: `4.6192` for the sixteen
+over the proton, the electron and the neutrino holding at zero rent on the
+corner that does not turn), and which walk observable is the mass of a closed
+set. `origin_no_turn` is why the upkeep reads zero there.
+-/
+import CIRISHolon.StraightLine
+
+namespace CIRISHolon.Forced
+
+open CIRISHolon.StraightLine
+
+/-! ## 1. The corners and their phase -/
+
+/-- A corner of the zone: each momentum `0` or `π`. -/
+noncomputable def corner (n : Axis → Bool) : Axis → ℝ := fun a => if n a then Real.pi else 0
+
+/-- How many of a corner's momenta are `π`. -/
+def pis (n : Axis → Bool) : ℕ := (n 0).toNat + (n 1).toNat + (n 2).toNat
+
+/-- **The quasi-energy at a corner.** The cosine of the frame's phase is `(-1)^|n|`:
+    quasi-energy `0` at an even corner, `π` at an odd one. -/
+theorem corner_phase (n : Axis → Bool) :
+    frameCos (corner n 0) (corner n 1) (corner n 2) = (-1 : ℝ) ^ pis n := by
+  simp only [frameCos, corner, pis]
+  cases n 0 <;> cases n 1 <;> cases n 2 <;> simp [Real.cos_pi] <;> norm_num
+
+/-! ## 2. The turn at a corner, and the thirds -/
+
+/-- **A corner turns `8` for each `π`.** -/
+theorem Phi_corner (n : Axis → Bool) : Phi (corner n) = 8 * (pis n : ℝ) := by
+  rw [Phi_eq]
+  simp only [corner, pis]
+  cases n 0 <;> cases n 1 <;> cases n 2 <;> simp [Real.cos_pi] <;> norm_num
+
+/-- **The origin does not turn.** -/
+theorem origin_no_turn : Phi (corner fun _ => false) = 0 := by
+  rw [Phi_corner]; simp [pis]
+
+/-- Every corner but the origin turns. -/
+theorem corner_turns (n : Axis → Bool) (h : pis n ≠ 0) : Phi (corner n) ≠ 0 := by
+  rw [Phi_corner]
+  have : (pis n : ℝ) ≠ 0 := by exact_mod_cast h
+  positivity
+
+/-- **Thirds at every corner that turns.** The three colours read together hold
+    exactly `1/3` after one frame and `2/3` after two. -/
+theorem corner_thirds (n : Axis → Bool) (h : pis n ≠ 0) :
+    orbitShare (corner n) 5 = 1 / 3 ∧ orbitShare (corner n) 10 = 2 / 3 :=
+  ⟨orbitShare_five _ (corner_turns n h), orbitShare_ten _ (corner_turns n h)⟩
+
+/-- The corner with `π` on one axis only. -/
+def oneAt (a : Axis) : Axis → Bool := fun b => decide (b = a)
+
+/-- **No single member holds the third.** The three corners with one `π`, each
+    read alone after one frame, hold `1/2`, `1/2` and `0`; their mean is the
+    group's `1/3`. -/
+theorem corner_alone :
+    share (corner (oneAt 0)) 5 = 1 / 2 ∧ share (corner (oneAt 1)) 5 = 1 / 2 ∧
+    share (corner (oneAt 2)) 5 = 0 := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+  · unfold share
+    rw [cum_five, Phi_corner]
+    simp [corner, oneAt, pis, Real.cos_pi]
+    try norm_num
+
+/-! ## 3. The reading of the sixteen -/
+
+/-- A state of the walk: the three corner bits and the beat bit. -/
+abbrev State := Bool × Bool × Bool × Bool
+
+/-- The corner's parity: `true` when the quasi-energy is `π` (`corner_phase`). -/
+def odd (s : State) : Bool := xor s.1 (xor s.2.1 s.2.2.1)
+
+/-- The second weak bit the walk gives: the beat read against the parity. -/
+def forcedBit (s : State) : Bool := !(xor s.2.2.2 (odd s))
+
+/-- The word of a state with a given second weak bit: the corner bits are the
+    three step bits and the beat bit is the first weak bit. -/
+def wordOf (s : State) (w2 : Bool) : Word := (s.1, s.2.1, s.2.2.1, s.2.2.2, w2)
+
+/-- **The parity rule is the walk's.** A state's word is allowed exactly when its
+    second weak bit is the forced one. -/
+theorem forced_iff : ∀ (s : State) (w2 : Bool), Allowed (wordOf s w2) ↔ w2 = forcedBit s := by
+  decide
+
+/-- **The charge is the walk's.** Six times the forced word's charge is
+    `6 b + 2 |n| - 6`: the read-moment charge `b + |n|/3 - 1`. -/
+theorem forced_charge : ∀ s : State,
+    charge6 (wordOf s (forcedBit s)) =
+      6 * (s.2.2.2.toNat : ℤ) + 2 * ((s.1.toNat + s.2.1.toNat + s.2.2.1.toNat : ℕ) : ℤ) - 6 := by
+  decide
+
+/-- The sixteen states in a fixed order: state `i` has corner bits the low three
+    bits of `i` and beat bit the fourth. -/
+def stateAt (i : ℕ) : State := (i.testBit 0, i.testBit 1, i.testBit 2, i.testBit 3)
+
+/-- The weak isospin and hypercharge of a state's word, as one number:
+    `25 (isospin4 + 2) / 2 + (hyper12 + 12)`. Distinct pairs get distinct numbers. -/
+def bin (s : State) (w2 : Bool) : ℕ :=
+  25 * ((isospin4 (wordOf s w2) + 2) / 2).toNat + (hyper12 (wordOf s w2) + 12).toNat
+
+/-- For each of the sixteen states in order: its number with the second weak bit
+    on, with it off, and its forced bit. -/
+def table : List (ℕ × ℕ × Bool) :=
+  [(6, 25, true), (10, 29, false), (10, 29, false), (14, 33, true), (10, 29, false),
+   (14, 33, true), (14, 33, true), (18, 37, false), (37, 56, false), (41, 60, true),
+   (41, 60, true), (45, 64, false), (41, 60, true), (45, 64, false), (45, 64, false),
+   (49, 68, true)]
+
+/-- The table is the states' own numbers and forced bits. -/
+theorem table_eq :
+    table = (List.range 16).map
+      (fun i => (bin (stateAt i) true, bin (stateAt i) false, forcedBit (stateAt i))) := by
+  decide
+
+/-- The census of an assignment: each state adds `17 ^` its number. Sixteen states,
+    base seventeen: two assignments have the same census exactly when their words
+    carry the same weak isospin and hypercharge with the same multiplicities. -/
+def censusL : List (ℕ × ℕ × Bool) → List Bool → ℕ
+  | (t, f, _) :: ws, b :: bs => 17 ^ (if b then t else f) + censusL ws bs
+  | _, _ => 0
+
+/-- The forced assignment. -/
+def forcedL (ws : List (ℕ × ℕ × Bool)) : List Bool := ws.map (fun w => w.2.2)
+
+/-- The census of one generation, as the forced assignment gives it. -/
+def target : ℕ :=
+  16821015962606962206074713159384913289224451293208196023279953122117833756473616
+
+theorem target_eq : censusL table (forcedL table) = target := by decide
+
+/-- Walk every assignment, state by state: true when every assignment that
+    reaches the generation's census is the forced one. -/
+def search : List (ℕ × ℕ × Bool) → ℕ → Bool → Bool
+  | [], acc, same => acc != target || same
+  | (t, f, fb) :: ws, acc, same =>
+      search ws (acc + 17 ^ t) (same && fb) && search ws (acc + 17 ^ f) (same && !fb)
+
+theorem search_spec : ∀ (ws : List (ℕ × ℕ × Bool)) (acc : ℕ) (same : Bool),
+    search ws acc same = true → ∀ bs : List Bool, bs.length = ws.length →
+      acc + censusL ws bs = target → same = true ∧ bs = forcedL ws
+  | [], acc, same, h, bs, hl, hc => by
+    have hb : bs = [] := List.length_eq_zero.mp (by simpa using hl)
+    subst hb
+    simp only [censusL, Nat.add_zero] at hc
+    simp only [search, Bool.or_eq_true, bne_iff_ne, ne_eq] at h
+    rcases h with h | h
+    · exact absurd hc h
+    · exact ⟨h, rfl⟩
+  | (t, f, fb) :: ws, acc, same, h, bs, hl, hc => by
+    match bs, hl, hc with
+    | [], hl, _ => simp at hl
+    | b :: bs', hl, hc =>
+      simp only [search, Bool.and_eq_true] at h
+      have hl' : bs'.length = ws.length := by simpa using hl
+      cases b with
+      | true =>
+        have hc' : (acc + 17 ^ t) + censusL ws bs' = target := by
+          simpa [censusL, Nat.add_assoc] using hc
+        obtain ⟨hs, hb⟩ := search_spec ws _ _ h.1 bs' hl' hc'
+        simp only [Bool.and_eq_true] at hs
+        exact ⟨hs.1, by rw [hb]; simp [forcedL, hs.2]⟩
+      | false =>
+        have hc' : (acc + 17 ^ f) + censusL ws bs' = target := by
+          simpa [censusL, Nat.add_assoc] using hc
+        obtain ⟨hs, hb⟩ := search_spec ws _ _ h.2 bs' hl' hc'
+        simp only [Bool.and_eq_true, Bool.not_eq_true'] at hs
+        exact ⟨hs.1, by rw [hb]; simp [forcedL, hs.2]⟩
+
+set_option maxRecDepth 1000000 in
+theorem search_all : search table 0 true = true := by decide!
+
+/-- **The reading is forced.** Of the 65,536 ways to give the sixteen states a
+    second weak bit, the only one whose words carry one generation's weak isospin
+    and hypercharge, counted with multiplicity, is the forced one
+    (`conformance/omega/SIXTEEN_FORCED1_RESULTS.md`). -/
+theorem reading_forced (bs : List Bool) (hl : bs.length = 16)
+    (h : censusL table bs = target) : bs = forcedL table :=
+  (search_spec table 0 true search_all bs (by rw [hl]; rfl) (by rw [Nat.zero_add]; exact h)).2
+
+/-! ## 4. Squared charge: the sixteen, the proton, the neutron -/
+
+/-- The up word of a colour (`m = 2`, beat bit on): charge `2/3`. -/
+def up (c : Fin 3) : Word :=
+  wordOf (c ≠ 0, c ≠ 1, c ≠ 2, true) (forcedBit (c ≠ 0, c ≠ 1, c ≠ 2, true))
+
+/-- The down word of a colour (`m = 2`, beat bit off): charge `-1/3`. -/
+def down (c : Fin 3) : Word :=
+  wordOf (c ≠ 0, c ≠ 1, c ≠ 2, false) (forcedBit (c ≠ 0, c ≠ 1, c ≠ 2, false))
+
+theorem up_down_charge : ∀ c : Fin 3, charge6 (up c) = 4 ∧ charge6 (down c) = -2 := by
+  decide
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 4000000 in
+/-- **Squared charge**, in units of `1/36`: the sixteen `192`; a proton (two ups
+    and a down, one of each colour) `36`; a neutron `24`. -/
+theorem squared_charge :
+    (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), charge6 w ^ 2) = 192 ∧
+    charge6 (up 0) ^ 2 + charge6 (up 1) ^ 2 + charge6 (down 2) ^ 2 = 36 ∧
+    charge6 (up 0) ^ 2 + charge6 (down 1) ^ 2 + charge6 (down 2) ^ 2 = 24 := by
+  decide
+
+/-- **The dark ratio and the neutron, as squared charge.** The sixteen is `16/3`
+    of the proton; the neutron is `2/3` of it. -/
+theorem dark_ratio_and_neutron : (192 : ℚ) / 36 = 16 / 3 ∧ (24 : ℚ) / 36 = 2 / 3 := by
+  norm_num
+
+/-- **A third a word.** The sixteen's mean squared charge is `1/3` a word, and
+    the proton's three words have the same mean. -/
+theorem third_per_word : (192 : ℚ) / 36 / 16 = 1 / 3 ∧ (36 : ℚ) / 36 / 3 = 1 / 3 := by
+  norm_num
+
+end CIRISHolon.Forced

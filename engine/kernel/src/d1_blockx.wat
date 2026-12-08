@@ -134,7 +134,7 @@
   (local.set $e (i32.add (local.get $p) (local.get $bytes)))
   (block $d (loop $l
     (br_if $d (i32.ge_u (local.get $p) (local.get $e)))
-    (i64.store (local.get $p) (i64.const 0))
+    (f64.store (local.get $p) (f64.const 0.0))
     (local.set $p (i32.add (local.get $p) (i32.const 8)))
     (br $l))))
 
@@ -184,7 +184,7 @@
 (func $r_copy64 (param $d i32) (param $src i32)
   (local $j i32)
   (loop $l
-    (i64.store (i32.add (local.get $d) (local.get $j)) (i64.load (i32.add (local.get $src) (local.get $j))))
+    (f64.store (i32.add (local.get $d) (local.get $j)) (f64.load (i32.add (local.get $src) (local.get $j))))
     (local.set $j (i32.add (local.get $j) (i32.const 8)))
     (br_if $l (i32.lt_u (local.get $j) (i32.const 64)))))
 
@@ -389,8 +389,6 @@
   (local.set $n (i32.load offset=16 (local.get $s)))
   (local.set $nq (i32.load offset=12 (local.get $s)))
   (call $r_phi_set (local.get $s) (local.get $sigma2))
-  (local.set $tp (call $r_tp (local.get $h)))
-  (local.set $c (f64.sub (f64.const 1.0) (f64.sqrt (f64.sub (f64.const 1.0) (local.get $tp)))))
   ;; A[s][col] = sum_i conj(phi_i) rho[(2i + s) n + col]
   (local.set $si (i32.const 0))
   (loop $ls
@@ -432,7 +430,15 @@
       (local.set $si (i32.add (local.get $si) (i32.const 1)))
       (br_if $ls2 (i32.lt_s (local.get $si) (i32.const 2))))
     (local.set $row (i32.add (local.get $row) (i32.const 1)))
-    (br_if $lr (i32.lt_s (local.get $row) (local.get $n))))
+    (br_if $lr (i32.lt_s (local.get $row) (local.get $n)))))
+
+;; channel A, launch 2: M[s][t] and core = m2_add(m2_scale(M, (c c, 0)), m2_scale(sn M sn, (tp, 0))), core kept at T1 (8 f64)
+(func $r_read_a2 (param $s i32) (param $h f64)
+  (local $tp f64) (local $c f64) (local $p i32)
+  (local $m0 f64) (local $m1 f64) (local $m2 f64) (local $m3 f64) (local $m4 f64) (local $m5 f64) (local $m6 f64) (local $m7 f64)
+  (local $k0 f64) (local $k1 f64) (local $k2 f64) (local $k3 f64) (local $k4 f64) (local $k5 f64) (local $k6 f64) (local $k7 f64)
+  (local.set $tp (call $r_tp (local.get $h)))
+  (local.set $c (f64.sub (f64.const 1.0) (f64.sqrt (f64.sub (f64.const 1.0) (local.get $tp)))))
   ;; M[s][t] = sum_j A[s n + 2j + t] phi_j
   (call $r_mst (local.get $s) (i32.const 0) (i32.const 0)) (call $r_mst (local.get $s) (i32.const 0) (i32.const 1))
   (call $r_mst (local.get $s) (i32.const 1) (i32.const 0)) (call $r_mst (local.get $s) (i32.const 1) (i32.const 1))
@@ -444,6 +450,28 @@
     (call $r_m2scale (call $r_sxs (local.get $s) (local.get $m0) (local.get $m1) (local.get $m2) (local.get $m3) (local.get $m4) (local.get $m5) (local.get $m6) (local.get $m7))
                      (local.get $tp)))
   (local.set $k7) (local.set $k6) (local.set $k5) (local.set $k4) (local.set $k3) (local.set $k2) (local.set $k1) (local.set $k0)
+  (local.set $p (i32.add (local.get $s) (i32.const 0x90000)))
+  (f64.store offset=0 (local.get $p) (local.get $k0)) (f64.store offset=8 (local.get $p) (local.get $k1))
+  (f64.store offset=16 (local.get $p) (local.get $k2)) (f64.store offset=24 (local.get $p) (local.get $k3))
+  (f64.store offset=32 (local.get $p) (local.get $k4)) (f64.store offset=40 (local.get $p) (local.get $k5))
+  (f64.store offset=48 (local.get $p) (local.get $k6)) (f64.store offset=56 (local.get $p) (local.get $k7)))
+
+;; channel A, launch 3: rho[r][col] = (rho - (pr + rp).scale(c)) + ppp, core read from T1
+(func $r_read_a3 (param $s i32) (param $h f64)
+  (local $n i32) (local $nq i32) (local $i i32) (local $j i32) (local $si i32) (local $t i32) (local $col i32) (local $r i32)
+  (local $tp f64) (local $c f64) (local $p i32) (local $q i32)
+  (local $k0 f64) (local $k1 f64) (local $k2 f64) (local $k3 f64) (local $k4 f64) (local $k5 f64) (local $k6 f64) (local $k7 f64)
+  (local $pir f64) (local $pii f64) (local $pjr f64) (local $pji f64)
+  (local $prr f64) (local $pri f64) (local $rpr f64) (local $rpi f64) (local $qr f64) (local $qi f64) (local $er f64) (local $ei f64)
+  (local.set $n (i32.load offset=16 (local.get $s)))
+  (local.set $nq (i32.load offset=12 (local.get $s)))
+  (local.set $tp (call $r_tp (local.get $h)))
+  (local.set $c (f64.sub (f64.const 1.0) (f64.sqrt (f64.sub (f64.const 1.0) (local.get $tp)))))
+  (local.set $p (i32.add (local.get $s) (i32.const 0x90000)))
+  (local.set $k0 (f64.load offset=0 (local.get $p))) (local.set $k1 (f64.load offset=8 (local.get $p)))
+  (local.set $k2 (f64.load offset=16 (local.get $p))) (local.set $k3 (f64.load offset=24 (local.get $p)))
+  (local.set $k4 (f64.load offset=32 (local.get $p))) (local.set $k5 (f64.load offset=40 (local.get $p)))
+  (local.set $k6 (f64.load offset=48 (local.get $p))) (local.set $k7 (f64.load offset=56 (local.get $p)))
   ;; rho[r][col] = (rho - (pr + rp).scale(c)) + ppp
   (local.set $i (i32.const 0))
   (loop $ei1
@@ -529,15 +557,23 @@
     (local.set $i (i32.add (local.get $i) (i32.const 1)))
     (br_if $li (i32.lt_s (local.get $i) (local.get $nq)))))
 
-(func $sxr_read_s (param $s i32) (param $ch i32) (param $sigma2 i32) (param $h f64) (result i32)
+;; sxr_read's first launch: the checks, out_ok, then channel A's launch 1 or the whole Global / Diluted read. Returns 1 if accepted.
+(func $sxr_read_l1 (param $s i32) (param $ch i32) (param $sigma2 i32) (param $h f64) (result i32)
   (if (i32.eqz (call $r_ch_ok (local.get $ch))) (then (return (call $r_refuse (local.get $s)))))
   (if (i32.or (i32.eqz (i32.load offset=28 (local.get $s))) (i32.eqz (i32.load offset=32 (local.get $s)))) (then (return (call $r_refuse (local.get $s)))))
   (if (i32.eqz (i32.and (call $r_fin (local.get $h)) (f64.ge (local.get $h) (f64.const 0.0)))) (then (return (call $r_refuse (local.get $s)))))
   (if (i32.and (i32.eqz (local.get $ch)) (i32.eqz (call $r_sig_ok (local.get $sigma2)))) (then (return (call $r_refuse (local.get $s)))))
+  (i32.store offset=36 (local.get $s) (i32.const 0))
   (if (i32.eqz (local.get $ch))
     (then (call $r_read_a (local.get $s) (local.get $sigma2) (local.get $h)))
     (else (call $r_read_g (local.get $s) (local.get $ch) (local.get $h))))
-  (i32.store offset=36 (local.get $s) (i32.const 0))
+  (i32.const 1))
+
+;; sxr_read: channel A is three launches on the device (section 5); here they run in turn
+(func $sxr_read_s (param $s i32) (param $ch i32) (param $sigma2 i32) (param $h f64) (result i32)
+  (if (i32.eqz (call $sxr_read_l1 (local.get $s) (local.get $ch) (local.get $sigma2) (local.get $h))) (then (return (i32.const 0))))
+  (if (i32.eqz (local.get $ch))
+    (then (call $r_read_a2 (local.get $s) (local.get $h)) (call $r_read_a3 (local.get $s) (local.get $h))))
   (i32.const 1))
 
 ;; P's entry (r, c): phi_i conj(phi_j) on equal spins (r = 2i + s, c = 2j + s), +0 off them

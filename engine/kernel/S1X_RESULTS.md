@@ -409,3 +409,24 @@ This step uses the same kernel as step R2 (`00eb556f…b73a`).
 | XR-P19 (`sxr_fid_out` reading `RHO`) | XR1 read (`sxr_fid_out`) | caught: 2,768 of 2,792 |
 
 Departures: none. Runs are in `s1x_runs/lane_r/step3_*.txt`.
+
+## Step R4 (in progress): the device lane; the PTX gate red as written (rule 1), stopped and reported
+
+Built so far:
+- `translate.mjs --slot` adds the slot row and section 5's read-only table row (EXP4, a `__device__` constant array read from
+  the built kernel). Without `--slot` its output is byte-identical to before (lane M's leaves were checked by `cmp`).
+- `sxr.cu`: modes `calls` (XR6), `x0` (XR0) and `exp` (XR0e).
+- The gate leaf `gate_s1x/xr0/e0_slot_gate.wat`.
+- `build.sh` accepts the `sxr` unit and lane R's plants.
+
+The fragment changed only where section 5's row requires it. Channel A's read is now three functions, one per launch
+(`sxr_read_l1`, `r_read_a2`, `r_read_a3`), and `core` is carried in `T1`. `r_zero` and `r_copy64` use `f64` loads and stores,
+since the row has no `i64` form. On the new kernel `6e83934a…0481`, XR1 is green (all four scripts) and XR4 is green.
+
+**The PTX build gate (rule 1) is red as written.** The XR0 gate build emits 5 `rcp.rn.f64` and 10 `mad.lo.s32`.
+- The `rcp.rn.f64` are NVVM's form of `1.0 / x` under `-prec-div=true`. Lane R has that form where amendment 2 binds it:
+  `sf = sqrt(1.0 / (2.0 f64(L)))` and the Diluted weight `1/(2L)`.
+- The `mad.lo.s32` are integer address arithmetic (`row * n + col`).
+- Every f64 `add`, `sub`, `mul`, `div` and `sqrt` carries `.rn`: 1,458 of them, none without.
+
+No device run was made. Record: `s1x_runs/lane_r/step4_ptx_gate_red.log` and `step4_ptx_gate_red_lines.txt`.

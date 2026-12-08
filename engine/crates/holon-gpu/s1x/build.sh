@@ -1,18 +1,21 @@
 #!/usr/bin/env bash
 # SPEC_S1X section 5: build a device lane. Translate the kernel's leaves, compile with the one compiler and its flags,
 # gate the emitted PTX (rule 1), log digests and versions.
-# usage: build.sh <unit: step1|sxm> <kernel.wasm> <roots> <outdir> [--plant XP22|XP26|...]
+# usage: build.sh <unit: step1|sxm|sxr> <kernel.wasm> <roots> <outdir> [--plant XP22|XP26|XR-P13|XR-P15|XR-P16|XR-P17|XR-P18|XR-P20|...]
+# unit sxr (SPEC_S1X amendment 2, lane R): the leaves are translated with --slot (the slot row); roots with x0_op make XR0's gate build.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 UNIT="$1"; WASM="$(realpath "$2")"; ROOTS="$3"; OUT="$(realpath -m "$4")"; shift 4
 PLANT=""; [ "${1:-}" = "--plant" ] && PLANT="$2"
-FMAD=false; [ "$PLANT" = "XP22" ] && FMAD=true
-DEFS=""; [ "$PLANT" = "XP25" ] && DEFS="-DPLANT_XP25"
+FMAD=false; { [ "$PLANT" = "XP22" ] || [ "$PLANT" = "XR-P13" ]; } && FMAD=true
+DEFS=""; [ "$PLANT" = "XP25" ] && DEFS="-DPLANT_XP25"; [ "$PLANT" = "XR-P16" ] && DEFS="-DPLANT_XRP16"
+case ",$ROOTS," in *,x0_op,*) DEFS="$DEFS -DSXR_X0";; esac
+SLOTARG=""; [ "$UNIT" = sxr ] && SLOTARG="--slot"
 case ",$ROOTS," in *,sxm_r20,*) DEFS="$DEFS -DSXM_AMEND2";; esac
 case ",$ROOTS," in *,sxm_r22_init,*) DEFS="$DEFS -DSXM_A22";; esac
 mkdir -p "$OUT/keep"
-TPLANT=""; case "$PLANT" in XP26) TPLANT=XP26;; esac
-node "$HERE/translate.mjs" "$WASM" "$OUT/${UNIT}_leaves.cuh" "$ROOTS" ${TPLANT:+--plant $TPLANT} > "$OUT/translate.log"
+TPLANT=""; case "$PLANT" in XP26) TPLANT=XP26;; XR-P15) TPLANT=XP26;; XR-P17|XR-P18|XR-P20) TPLANT=$PLANT;; esac
+node "$HERE/translate.mjs" "$WASM" "$OUT/${UNIT}_leaves.cuh" "$ROOTS" $SLOTARG ${TPLANT:+--plant $TPLANT} > "$OUT/translate.log"
 cp "$HERE/$UNIT.cu" "$OUT/"
 FLAGS="-O3 -fmad=$FMAD -prec-div=true -prec-sqrt=true -arch=sm_89 -Xcompiler -fno-fast-math,-ffp-contract=off"
 cd "$OUT"

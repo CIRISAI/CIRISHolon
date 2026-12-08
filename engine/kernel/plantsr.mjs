@@ -29,8 +29,8 @@ const plants = {
     '(local.set $r (i32.rem_s (i32.mul (local.get $m) (local.get $sigma2)) (local.get $two_l)))\n    (if (i32.lt_s (local.get $r) (i32.const 0)) (then (local.set $r (i32.add (local.get $r) (local.get $two_l)))))',
     '(local.set $r (i32.rem_s (i32.mul (local.get $m) (local.get $sigma2)) (local.get $l)))\n    (if (i32.lt_s (local.get $r) (i32.const 0)) (then (local.set $r (i32.add (local.get $r) (local.get $l)))))')]]],
   'XR-P4': ["read's c = 1 - sqrt(1 - 2p) taken as sqrt(2p)", 'gater', 'read', [[R, edit(
-    '(call $r_tp (local.get $h)))\n  (local.set $c (f64.sub (f64.const 1.0) (f64.sqrt (f64.sub (f64.const 1.0) (local.get $tp)))))\n  ;; A[s][col]',
-    '(call $r_tp (local.get $h)))\n  (local.set $c (f64.sqrt (local.get $tp)))\n  ;; A[s][col]')]]],
+    '(local.set $c (f64.sub (f64.const 1.0) (f64.sqrt (f64.sub (f64.const 1.0) (local.get $tp)))))\n  (local.set $p (i32.add (local.get $s) (i32.const 0x90000)))\n  (local.set $k0',
+    '(local.set $c (f64.sqrt (local.get $tp)))\n  (local.set $p (i32.add (local.get $s) (i32.const 0x90000)))\n  (local.set $k0')]]],
   'XR-P5': ['branch 1 without s_n', 'gater', 'read', [[R, edit(
     '(call $sx_cmul (f64.load (local.get $p)) (f64.load offset=8 (local.get $p)) (local.get $s0r) (local.get $s0i))',
     '(call $sx_cmul (f64.load (local.get $p)) (f64.load offset=8 (local.get $p)) (local.get $a0r) (local.get $a0i))'), ],

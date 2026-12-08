@@ -23,12 +23,16 @@ PROVED.
                           as it was by `K0` and sent to zero by `K1`. Its rate
                           is zero. Of the three classes the read's own is the
                           only one it can give a rate: rates `(Γ, 0, 0)`.
+  * `one_class_the_read`  The class read of `CIRISHolon.Read`, placed on the
+                          sites of one class, leaves every state of the other
+                          two classes exactly as it was, for every axis and keep.
   * `plane_in_one_class`  On the tripled lattice the read plane's offsets,
                           doubled, are `0, 3, 6, 12, 15` and rise by `18` a
                           frame: always a multiple of three, so the plane stays
                           in one class at every place and every beat (T2).
 -/
 import Mathlib.Tactic
+import CIRISHolon.Read
 
 namespace CIRISHolon.OneClass
 
@@ -79,6 +83,26 @@ theorem one_class_read [Zero V] (cls : Site → Fin 3) (c0 : Fin 3) (S : Set Sit
     onSite k0 ψ = ψ ∧ onSite k1 ψ = fun _ => 0 := by
   have hz : ∀ x, x ∈ S → ψ x = 0 := fun x hx => hψ x (by rw [hS x hx]; exact fun h => hc h.symm)
   exact ⟨untouched_off k0 S h0off h00 ψ hz, killed_off k1 S h1off h10 ψ hz⟩
+
+/-- The class read placed on the sites of `S`: the read there, nothing elsewhere. -/
+noncomputable def placed (S : Set Site) (n : Read.Vec) (e : ℝ) : Site → Read.Vec → Read.Vec := by
+  classical exact fun x v => if x ∈ S then Read.read n e v else v
+
+/-- **One class, for the class read.** The read of `CIRISHolon.Read`, placed on
+    sites of the class `c0`, leaves every state on another class exactly as it
+    was, whatever its axis `n` and keep `e`. -/
+theorem one_class_the_read (cls : Site → Fin 3) (c0 : Fin 3) (S : Set Site)
+    (hS : ∀ x, x ∈ S → cls x = c0) (n : Read.Vec) (e : ℝ)
+    (c : Fin 3) (hc : c ≠ c0) (ψ : Site → Read.Vec) (hψ : ∀ x, cls x ≠ c → ψ x = 0) :
+    onSite (placed S n e) ψ = ψ := by
+  classical
+  have hz : ∀ x, x ∈ S → ψ x = 0 := fun x hx => hψ x (by rw [hS x hx]; exact fun h => hc h.symm)
+  refine untouched_off (placed S n e) S ?_ ?_ ψ hz
+  · intro x hx v
+    simp [placed, hx]
+  · intro x
+    funext i
+    by_cases hx : x ∈ S <;> simp [placed, hx, Read.read, Read.dot]
 
 /-- **T2, the plane stays in one class.** On the tripled lattice the plane's
     offsets after the sub-steps of a frame are `0, 1.5, 3, 6, 7.5` and rise by `9`

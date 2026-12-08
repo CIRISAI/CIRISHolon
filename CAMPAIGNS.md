@@ -295,8 +295,15 @@ The sources are opened in
   Amendment 1 (`BREAK_RANK_ONE1_AMEND1.md`, committed alone) binds the referee stage, the host and the lane's runner
   by digest and gives G-PIN a plant a block can hold. The three host gates are green with their plants convicted, and
   the stage is bit for bit with the referee on 3,240 requests off the campaign's point. Lane R's outcome letter is
-  in, (a), certified with the device (`7123266b` on `kernel/s1x-build`), and the run is started on branch
-  `unify/break-rank-one1-run`: the drifting plane at `N = 1`, gates first. Its turned-axis line reads through lane R's `sxr_axis`
+  in, (a), certified with the device (`7123266b` on `kernel/s1x-build`), and the run is on branch
+  `unify/break-rank-one1-run`. **The first read is in, and the stake is met** (`BREAK_RANK_ONE1_RESULTS_N1.md`,
+  `aaa8258e`): with the plane drifting one cell every beat, all 1,296 modes give three equal long-time masses, each
+  a third of the single read's, `3.9920e-2` to `3.9930e-2` against the staked `3.9930e-2` (dose slopes `0.333330`,
+  `0.333330`, `0.333340`, fixed before any run), 0 misses over 512 beats at three strengths, with no mixing between
+  the copies (`2.7e-14` against a floor of `5.5e-12`). Six gates green, each with its plant convicted. A read that
+  moves fast shares its mass equally among the three copies; rank one is what a read that stays put gives. Running
+  next, in the stake's order: `N = 8, 64, 256, 512`, where the staircase predicts the three rates part, then the
+  second plane and the second read. Its turned-axis line reads through lane R's `sxr_axis`
   (SPEC_S1X amendment 6, frozen at `845d1195` on `kernel/s1x-build`). Three candidates are closed on paper from committed records
   (B1 at the front speed, B2, B3). Later:
   the fine step, a copy split below the read's rate, and the fate of the two uncoupled heavy copies.

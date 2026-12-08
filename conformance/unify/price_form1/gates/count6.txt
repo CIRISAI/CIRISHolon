@@ -1,0 +1,2 @@
+GATE G-COUNT6 PASS level 6 Spec { m_dir: 21, ng_dir: 6, panel: 0.25, ng_in: 6, m_wedge: 21, ng_wedge: 6, drop_cell: false, shift_u: false }: 418176 directions (want 418176), 468 radial points per direction (want 468), 195706368 points (want 195706368); volume 4.9596831808
+PF GATE G-COUNT6 PASS

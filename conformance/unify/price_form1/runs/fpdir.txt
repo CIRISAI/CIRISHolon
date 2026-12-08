@@ -1,0 +1,12 @@
+  arm FPdir-ng8: Spec { m_dir: 12, ng_dir: 8, panel: 0.25, ng_in: 6, m_wedge: 12, ng_wedge: 6, drop_cell: false, shift_u: false }
+    259584 directions, 107467776 points, 3445 s; PV_j -6.1354771591 -6.1354771637 -6.1354768253 (mean -6.1354770494); X_j +0.0205131031 +0.0205131031 +0.0205131018; volume 4.9596831808; quadrupole -8.48e-11 -6.10e-11 -5.76e-11; core -4.90e-7
+PF ARM FPdir-ng8 107467776 -6.13547715911486780e0 -6.13547716369712148e0 -6.13547682531631988e0
+  arm FPdir-ng6: Spec { m_dir: 12, ng_dir: 6, panel: 0.25, ng_in: 6, m_wedge: 12, ng_wedge: 6, drop_cell: false, shift_u: false }
+    146016 directions, 60450624 points, 2113 s; PV_j -6.1355135115 -6.1355123082 -6.1355120920 (mean -6.1355126372); X_j +0.0205132497 +0.0205132448 +0.0205132440; volume 4.9596831808; quadrupole -1.66e-11 -3.45e-11 -3.97e-11; core -6.85e-7
+PF ARM FPdir-ng6 60450624 -6.13551351150759672e0 -6.13551230815592330e0 -6.13551209198711334e0
+  D_dir (ng 8 - ng 6) per axis +3.635e-5 +3.514e-5 +3.527e-5; axis mean +3.558784e-5; the ng 6 arm against banked level 3: +1.646e-11 (mean)
+PF DDIR 3.55878407747312053e-5
+
+real	92m37.753s
+user	712m46.453s
+sys	0m1.748s

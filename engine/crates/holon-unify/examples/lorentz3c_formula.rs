@@ -4,10 +4,11 @@
 //!   rg1 [name]                  g_j at 100 fixed LCG points (and the derivative self-check at 10 of them)
 //!   pt [name]                   stdin lines `l0 l1 l2 z p0 p1 p2` -> the 8 half-trace numbers (Re, Im of (1/2)tr(sigma_i Sigma), i = 0..3) at %.17e
 //!   test [name]                 G-F and G-test (`gates <name> --only G-F,G-test`)
-//!   run <1|2|3|4> [name]        the formula: PV integral, X_j, volume of F, the quadrupole consistency integral, the dropped-core estimate, E2 (and G-P on P)
+//!   run <1|2|3|4|5> [name]      the formula (level 5: PRICE-FORM-1): PV integral, X_j, volume of F, the quadrupole consistency integral, the dropped-core estimate, E2 (and G-P on P)
 //!   gates <name> [--only G-L,G-D,...] [--pchange x]   every gate of BEAT_SURVEY2_STAKE.md for the beat, `GATE <tag> PASS|FAIL <detail>` lines
 //!   table <dir>                 reads <name>_L<level>.txt (the `run` output) and <name>_gates.txt (the `gates` output) from <dir>: outcomes and the branch
 //!   ladder <mu> <level> [name]  the finite-regulator consistency check
+//!   price <sub>                 PRICE-FORM-1's main test: gates, plants, G-CAL, FP, FP-dir and the read (see the section's header)
 //! Any mode takes `--plant <name>` (BEAT_SURVEY2_CODE_NOTES.md lists them). The words `rev` and `mirror` of amendment 4 still work.
 //!
 //! BEAT-SURVEY-2 generalisation. `N = frame_blocks(list).len()`, `J` = the per-axis sum of `alpha` (asserted equal on the axes) replace the
@@ -66,6 +67,16 @@ pub struct Plants {
     pub split_bad: bool,
     pub split_merge: bool,
     pub table_frames: bool,
+    // PRICE-FORM-1 plants (stake, "Plants for the main test"; amendment 1 section 3): M1 one direction cell dropped at level 5; M2 level(5) on the
+    // catch-all; M3 level 5's wedge depth left at 15; M4 level 5's u edges misnumbered; M5 dir_rule's catch-all (18, 6); M6 an FP path that
+    // ignores the decoupled settings; P11 the census's plant 11 (X_1 raised by 2e-7 at level 5, read by G-AX5)
+    pub pf_m1: bool,
+    pub pf_m2: bool,
+    pub pf_m3: bool,
+    pub pf_m4: bool,
+    pub pf_m5: bool,
+    pub pf_m6: bool,
+    pub pf_p11: bool,
 }
 pub const PLANT_NAMES: [&str; 11] = ["broken_reversal", "control_covariant", "vj3", "div3", "steps_n3", "rin1", "cut112", "cap06", "split_bad", "split_merge", "table_frames"];
 pub fn plants_from(name: Option<&str>) -> Plants {
@@ -83,7 +94,14 @@ pub fn plants_from(name: Option<&str>) -> Plants {
         Some("split_bad") => p.split_bad = true,
         Some("split_merge") => p.split_merge = true,
         Some("table_frames") => p.table_frames = true,
-        Some(x) => panic!("unknown plant {x}; known: {:?}", PLANT_NAMES),
+        Some("M1") => p.pf_m1 = true,
+        Some("M2") => p.pf_m2 = true,
+        Some("M3") => p.pf_m3 = true,
+        Some("M4") => p.pf_m4 = true,
+        Some("M5") => p.pf_m5 = true,
+        Some("M6") => p.pf_m6 = true,
+        Some("P11") => p.pf_p11 = true,
+        Some(x) => panic!("unknown plant {x}; known: {:?} and the PRICE-FORM-1 plants M1 to M6, P11", PLANT_NAMES),
     }
     p
 }
@@ -469,8 +487,20 @@ pub fn level(k: usize) -> Lv {
         1 => Lv { nth: 12, panel: 1.0, ng: 8, nw: 6, npr: 6, npx: 8, npphi: 16 },
         2 => Lv { nth: 18, panel: 0.5, ng: 8, nw: 8, npr: 8, npx: 12, npphi: 24 },
         3 => Lv { nth: 26, panel: 0.25, ng: 8, nw: 10, npr: 10, npx: 16, npphi: 32 },
+        // PRICE-FORM-1 level 5 (stake, "Level 5, defined now"): the key `nth 42` maps to dyadic depth `m = 18`, `ng 6` in `dir_m_ng`;
+        // inner panel 0.25 and `R_IN` as at levels 3 and 4. Levels 3, 4, 5 are one sequence in `m = 12, 15, 18`.
+        5 => Lv { nth: 42, panel: 0.25, ng: 8, nw: 10, npr: 10, npx: 16, npphi: 32 },
+        // PRICE-FORM-1 level 6 (amendment 1 (b), unconditional by amendment 2): `nth 50` -> `m = 21`, `ng 6`
+        6 => Lv { nth: 50, panel: 0.25, ng: 8, nw: 10, npr: 10, npx: 16, npphi: 32 },
         _ => Lv { nth: 34, panel: 0.25, ng: 8, nw: 10, npr: 10, npx: 16, npphi: 32 },
     }
+}
+/// `level` with the PRICE-FORM-1 plant M2: `level(5)` left on the catch-all (level 4's rule, the code before the stake).
+pub fn level_pl(k: usize, pl: &Plants) -> Lv {
+    if pl.pf_m2 && k == 5 {
+        return level(4);
+    }
+    level(k)
 }
 pub fn sphere_rule(nth: usize) -> Vec<([f64; 3], f64)> {
     let (x, w) = gauss_legendre(nth);
@@ -501,37 +531,72 @@ pub struct Rule {
     xg: Vec<f64>,
     wg: Vec<f64>,
 }
-pub fn dir_rule(lv: &Lv) -> Rule {
-    let (m, ng) = match lv.nth {
+/// The direction rule's `(dyadic depth m, Gauss order ng)` by `nth`. PRICE-FORM-1 adds the key 42 (level 5, `m = 18`). The plant M5
+/// edits the catch-all to `(18, 6)`, so level 4 silently becomes level 5 (G-OLD convicts it).
+pub fn dir_m_ng(nth: usize, catch18: bool) -> (usize, usize) {
+    match nth {
         12 => (6usize, 4usize),
         18 => (9, 5),
         26 => (12, 6),
-        _ => (15, 6),
-    };
+        42 => (18, 6),
+        50 => (21, 6),
+        _ => {
+            if catch18 { (18, 6) } else { (15, 6) }
+        }
+    }
+}
+pub fn dir_rule(lv: &Lv) -> Rule {
+    let (m, ng) = dir_m_ng(lv.nth, false);
+    dir_rule_mn(m, ng, false, false)
+}
+/// One-dimensional graded rule on [-1, 1] with dyadic depth `m`, order `ng`: `(node, weight, panel lower edge, panel upper edge)`, the edges unsigned.
+/// The plant M4 misnumbers the edges `2^-i` (i >= 1) as `2^-(i+1)` (same count, every inner panel shifted by one).
+pub fn rule_1d(m: usize, ng: usize, shift: bool) -> Vec<(f64, f64, f64, f64)> {
     let (xg, wg) = gauss_legendre(ng);
-    let ed = dyadic(m);
-    // one-dimensional graded rule on [-1, 1]
-    let mut uw: Vec<(f64, f64)> = Vec::new();
+    let mut ed = dyadic(m);
+    if shift {
+        let k = ed.len();
+        for e in ed.iter_mut().take(k - 1).skip(1) {
+            *e *= 0.5;
+        }
+    }
+    let mut uw = Vec::new();
     for sg in [-1.0, 1.0] {
         for i in 0..ed.len() - 1 {
             let (a, b) = (ed[i], ed[i + 1]);
             for q in 0..ng {
-                uw.push((sg * (0.5 * (xg[q] + 1.0) * (b - a) + a), 0.5 * (b - a) * wg[q]));
+                uw.push((sg * (0.5 * (xg[q] + 1.0) * (b - a) + a), 0.5 * (b - a) * wg[q], a, b));
             }
         }
     }
+    uw
+}
+/// The direction on the pyramid `(a, sg)` at `(u, v)` and its solid-angle weight (the formula of the rule, shared with G-SUB).
+pub fn pyramid_dir(a: usize, sg: f64, u: f64, wu: f64, v: f64, wv: f64) -> ([f64; 3], f64) {
+    let mut e = [0.0; 3];
+    e[a] = sg;
+    e[(a + 1) % 3] = u;
+    e[(a + 2) % 3] = v;
+    let nn = (1.0 + u * u + v * v).sqrt();
+    ([e[0] / nn, e[1] / nn, e[2] / nn], wu * wv / (nn * nn * nn))
+}
+/// The direction rule at depth `m`, order `ng`. `drop_cell` is the plant M1 (the panel pair `u, v in [1/2, 1]` on the pyramid `+e_0` left out);
+/// `shift_u` is the plant M4 (the `u` edges misnumbered; `v` keeps the true edges).
+pub fn dir_rule_mn(m: usize, ng: usize, drop_cell: bool, shift_u: bool) -> Rule {
+    let (xg, wg) = gauss_legendre(ng);
+    let ed = dyadic(m);
+    let uw = rule_1d(m, ng, shift_u);
+    let vw = rule_1d(m, ng, false);
     let dirs: Vec<([f64; 3], f64)> = {
         let mut d = Vec::new();
         for a in 0..3 {
             for sg in [-1.0, 1.0] {
-                for &(u, wu) in &uw {
-                    for &(v, wv) in &uw {
-                        let mut e = [0.0; 3];
-                        e[a] = sg;
-                        e[(a + 1) % 3] = u;
-                        e[(a + 2) % 3] = v;
-                        let nn = (1.0 + u * u + v * v).sqrt();
-                        d.push(([e[0] / nn, e[1] / nn, e[2] / nn], wu * wv / (nn * nn * nn)));
+                for &(u, wu, ua, _) in &uw {
+                    for &(v, wv, va, _) in &vw {
+                        if drop_cell && a == 0 && sg > 0.0 && u > 0.0 && v > 0.0 && ua == 0.5 && va == 0.5 {
+                            continue;
+                        }
+                        d.push(pyramid_dir(a, sg, u, wu, v, wv));
                     }
                 }
             }
@@ -541,16 +606,40 @@ pub fn dir_rule(lv: &Lv) -> Rule {
     Rule { dirs, ed, xg, wg }
 }
 
-/// The point set (the lead's rule, replacing the partition-of-unity patches, which did not pass gate B). Directions on the six
-/// pyramids of the cube, `n ~ sigma e_a + u e_b + v e_c`, `u, v` in [-1, 1], `dOmega = du dv / |e|^3`, panels dyadic toward `u = 0` and
-/// `v = 0` on both sides (so toward the six axis directions, where the boundary points sit); the rule is invariant under the cube's group,
-/// so every l = 2 harmonic sums to zero on a shell. Radius: `r < R_IN` on log panels common to all directions (the quadrupole cancels
-/// shell by shell); `R_IN < r < R(n)` on panels dyadic toward the fold (these points carry `tag` 2). Gauss-Legendre on every panel.
-pub fn gen_points(ctx: &Ctx, lv: &Lv) -> Vec<Pt> {
-    let Rule { dirs, ed, xg, wg } = dir_rule(lv);
-    // inner radial rule in u = ln r
-    let (u0, u1) = (RMIN.ln(), ctx.r_in.ln());
-    let npan = ((u1 - u0) / lv.panel).ceil() as usize;
+/// The point set's settings, the direction rule and the radial rules decoupled (PRICE-FORM-1, code owed for FP and FP-dir).
+/// `spec_of` couples them as `gen_points` always did: one `ng` (from the direction rule) for the direction panels, the inner log panels and the
+/// wedge panels, and the wedge's dyadic depth equal to the directions'.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Spec {
+    pub m_dir: usize,
+    pub ng_dir: usize,
+    pub panel: f64,
+    pub ng_in: usize,
+    pub m_wedge: usize,
+    pub ng_wedge: usize,
+    /// plant M1
+    pub drop_cell: bool,
+    /// plant M4
+    pub shift_u: bool,
+}
+pub fn spec_of(lv: &Lv, pl: &Plants) -> Spec {
+    let (m, ng) = dir_m_ng(lv.nth, pl.pf_m5);
+    // plant M3: at level 5 the wedge's depth left at 15 while the directions go to 18
+    let m_wedge = if pl.pf_m3 && m == 18 { 15 } else { m };
+    Spec { m_dir: m, ng_dir: ng, panel: lv.panel, ng_in: ng, m_wedge, ng_wedge: ng, drop_cell: pl.pf_m1 && m == 18, shift_u: pl.pf_m4 && m == 18 }
+}
+/// A decoupled spec (FP, FP-dir, G-FP, G-CAL). The plant M6 ignores the decoupling: radial `ng` and wedge depth from the direction rule.
+pub fn spec_dec(m_dir: usize, ng_dir: usize, panel: f64, ng_in: usize, m_wedge: usize, ng_wedge: usize, pl: &Plants) -> Spec {
+    if pl.pf_m6 {
+        return Spec { m_dir, ng_dir, panel, ng_in: ng_dir, m_wedge: m_dir, ng_wedge: ng_dir, drop_cell: false, shift_u: false };
+    }
+    Spec { m_dir, ng_dir, panel, ng_in, m_wedge, ng_wedge, drop_cell: false, shift_u: false }
+}
+/// The inner radial rule in `u = ln r` from `RMIN` to `R_IN`: `(r, weight r^3 du)`.
+pub fn inner_rule(r_in: f64, panel: f64, ng: usize) -> Vec<(f64, f64)> {
+    let (xg, wg) = gauss_legendre(ng);
+    let (u0, u1) = (RMIN.ln(), r_in.ln());
+    let npan = ((u1 - u0) / panel).ceil() as usize;
     let mut rin: Vec<(f64, f64)> = Vec::new();
     for ip in 0..npan {
         let a = u0 + (u1 - u0) * ip as f64 / npan as f64;
@@ -561,32 +650,105 @@ pub fn gen_points(ctx: &Ctx, lv: &Lv) -> Vec<Pt> {
             rin.push((r, 0.5 * (b - a) * wg[q] * r * r * r));
         }
     }
+    rin
+}
+/// The radial rules of a spec: the inner rule, the wedge's dyadic edges and its Gauss rule.
+pub struct Radial {
+    pub rin: Vec<(f64, f64)>,
+    pub ed: Vec<f64>,
+    pub xg: Vec<f64>,
+    pub wg: Vec<f64>,
+}
+pub fn radial_of(ctx: &Ctx, s: &Spec) -> Radial {
+    let (xg, wg) = gauss_legendre(s.ng_wedge);
+    Radial { rin: inner_rule(ctx.r_in, s.panel, s.ng_in), ed: dyadic(s.m_wedge), xg, wg }
+}
+/// Every point on the ray `n` (solid-angle weight `wo`): the inner shells, then the wedge toward the fold. `gen_points` and the streaming sum both use it.
+pub fn ray_points(ctx: &Ctx, n: [f64; 3], wo: f64, rd: &Radial, emit: &mut dyn FnMut(Pt)) {
+    for &(r, wr) in rd.rin.iter() {
+        emit(Pt { l: [r * n[0], r * n[1], r * n[2]], w: wo * wr, tag: if r < 8e-6 { 1 } else { 0 } });
+    }
+    let rf = fold_radius(ctx, n);
+    assert!(rf.is_finite(), "gen_points: the fold search returned NaN on the ray {n:?} (R_IN {}, scan steps {})", ctx.r_in, ctx.scan_steps);
+    let len = rf - ctx.r_in;
+    let ed = &rd.ed;
+    for i in 0..ed.len() - 1 {
+        let (a, b) = (ed[i] * len, ed[i + 1] * len);
+        for q in 0..rd.xg.len() {
+            let x = 0.5 * (rd.xg[q] + 1.0) * (b - a) + a;
+            let r = rf - x;
+            emit(Pt { l: [r * n[0], r * n[1], r * n[2]], w: wo * 0.5 * (b - a) * rd.wg[q] * r * r, tag: 2 });
+        }
+    }
+}
+/// The point set of a spec, held in memory (as `gen_points` always held it).
+pub fn gen_points_spec(ctx: &Ctx, s: &Spec) -> Vec<Pt> {
+    let dirs = dir_rule_mn(s.m_dir, s.ng_dir, s.drop_cell, s.shift_u).dirs;
+    let rd = radial_of(ctx, s);
     let chunk = ((dirs.len() + nthreads() - 1) / nthreads()).max(1);
     let mut parts: Vec<Vec<Pt>> = (0..dirs.len().div_ceil(chunk)).map(|_| Vec::new()).collect();
     std::thread::scope(|sc| {
         for (ch, out) in dirs.chunks(chunk).zip(parts.iter_mut()) {
-            let (rin, ed, xg, wg) = (&rin, &ed, &xg, &wg);
+            let rd = &rd;
             sc.spawn(move || {
                 for &(n, wo) in ch {
-                    for &(r, wr) in rin.iter() {
-                        out.push(Pt { l: [r * n[0], r * n[1], r * n[2]], w: wo * wr, tag: if r < 8e-6 { 1 } else { 0 } });
-                    }
-                    let rf = fold_radius(ctx, n);
-                    assert!(rf.is_finite(), "gen_points: the fold search returned NaN on the ray {n:?} (R_IN {}, scan steps {})", ctx.r_in, ctx.scan_steps);
-                    let len = rf - ctx.r_in;
-                    for i in 0..ed.len() - 1 {
-                        let (a, b) = (ed[i] * len, ed[i + 1] * len);
-                        for q in 0..xg.len() {
-                            let x = 0.5 * (xg[q] + 1.0) * (b - a) + a;
-                            let r = rf - x;
-                            out.push(Pt { l: [r * n[0], r * n[1], r * n[2]], w: wo * 0.5 * (b - a) * wg[q] * r * r, tag: 2 });
-                        }
-                    }
+                    ray_points(ctx, n, wo, rd, &mut |p| out.push(p));
                 }
             });
         }
     });
     parts.into_iter().flatten().collect()
+}
+/// The point set of a spec summed as it is generated (nothing held): `(total, tag-1 part, tag-2 part, number of points, number of directions)`.
+pub fn stream_sum(ctx: &Ctx, s: &Spec, f: &(dyn Fn([f64; 3], u8) -> [f64; 8] + Sync)) -> ([f64; 8], [f64; 8], [f64; 8], usize, usize) {
+    let dirs = dir_rule_mn(s.m_dir, s.ng_dir, s.drop_cell, s.shift_u).dirs;
+    let rd = radial_of(ctx, s);
+    let chunk = ((dirs.len() + nthreads() - 1) / nthreads()).max(1);
+    let mut res = vec![([0.0f64; 8], [0.0f64; 8], [0.0f64; 8], 0usize); dirs.len().div_ceil(chunk)];
+    std::thread::scope(|sc| {
+        for (ch, out) in dirs.chunks(chunk).zip(res.iter_mut()) {
+            let rd = &rd;
+            sc.spawn(move || {
+                let (mut tot, mut inn, mut shell, mut np) = ([0.0f64; 8], [0.0f64; 8], [0.0f64; 8], 0usize);
+                for &(n, wo) in ch {
+                    ray_points(ctx, n, wo, rd, &mut |p| {
+                        let v = f(p.l, p.tag);
+                        for k in 0..8 {
+                            tot[k] += p.w * v[k];
+                            if p.tag == 1 {
+                                inn[k] += p.w * v[k];
+                            }
+                            if p.tag == 2 {
+                                shell[k] += p.w * v[k];
+                            }
+                        }
+                        np += 1;
+                    });
+                }
+                *out = (tot, inn, shell, np);
+            });
+        }
+    });
+    let (mut tot, mut inn, mut shell, mut np) = ([0.0f64; 8], [0.0f64; 8], [0.0f64; 8], 0usize);
+    for (t, i, o, n) in res {
+        for k in 0..8 {
+            tot[k] += t[k];
+            inn[k] += i[k];
+            shell[k] += o[k];
+        }
+        np += n;
+    }
+    (tot, inn, shell, np, dirs.len())
+}
+
+/// The point set (the lead's rule, replacing the partition-of-unity patches, which did not pass gate B). Directions on the six
+/// pyramids of the cube, `n ~ sigma e_a + u e_b + v e_c`, `u, v` in [-1, 1], `dOmega = du dv / |e|^3`, panels dyadic toward `u = 0` and
+/// `v = 0` on both sides (so toward the six axis directions, where the boundary points sit); the rule is invariant under the cube's group,
+/// so every l = 2 harmonic sums to zero on a shell. Radius: `r < R_IN` on log panels common to all directions (the quadrupole cancels
+/// shell by shell); `R_IN < r < R(n)` on panels dyadic toward the fold (these points carry `tag` 2). Gauss-Legendre on every panel.
+pub fn gen_points(ctx: &Ctx, lv: &Lv) -> Vec<Pt> {
+    // PRICE-FORM-1: the body moved into `ray_points` / `gen_points_spec` with the rules coupled exactly as before (`spec_of`); G-OLD checks it
+    gen_points_spec(ctx, &spec_of(lv, &ctx.pl))
 }
 
 #[allow(dead_code)]
@@ -911,7 +1073,7 @@ pub struct RunOut {
 
 pub fn run_core(ctx: &Ctx, lev: usize) -> RunOut {
     let t0 = std::time::Instant::now();
-    let lv = level(lev);
+    let lv = level_pl(lev, &ctx.pl);
     let pts = gen_points(ctx, &lv);
     let f = |l: [f64; 3]| -> [f64; 8] {
         let g = g_all(ctx, l);
@@ -950,6 +1112,9 @@ pub fn run(ctx: &Ctx, lev: usize) -> [f64; 3] {
     println!("  volume of F {:.8}   quadrupole integral over F (expect 0 to rounding; at b2 the N = J form is wrong, so a failure there is the plant) {:+.3e} {:+.3e} {:+.3e}", r.vol, r.quad[0], r.quad[1], r.quad[2]);
     println!("  dropped core estimate (shell [{:.1e}, 8e-6] / 6.39): {:+.2e} {:+.2e} {:+.2e} in the PV integral", RMIN, r.core[0], r.core[1], r.core[2]);
     println!("  PV_in (r < R_IN) {:+.10} {:+.10} {:+.10}   PV_out (fold shell) {:+.10} {:+.10} {:+.10}", r.pv_in[0], r.pv_in[1], r.pv_in[2], r.pv_out[0], r.pv_out[1], r.pv_out[2]);
+    // PRICE-FORM-1: the machine line `price read` parses (full precision): level, points, PV_j, X_j, core_j, volume, quadrupole_j
+    println!("PF RUN {lev} {} {:.17e} {:.17e} {:.17e} {:.17e} {:.17e} {:.17e} {:.17e} {:.17e} {:.17e} {:.17e} {:.17e} {:.17e} {:.17e}", r.npts,
+        r.pv[0], r.pv[1], r.pv[2], x[0], x[1], x[2], r.core[0], r.core[1], r.core[2], r.vol, r.quad[0], r.quad[1], r.quad[2]);
     // E2: the three axes alike
     let spread = x.iter().cloned().fold(f64::NEG_INFINITY, f64::max) - x.iter().cloned().fold(f64::INFINITY, f64::min);
     let win = x_window(&ctx.name);
@@ -2087,6 +2252,335 @@ pub fn make_ctx(name: &str, plant: Option<&str>, mirror: bool, pchange: Option<f
     ctx
 }
 
+// ================================================================ PRICE-FORM-1, the main test (PRICE_FORM1_STAKE.md with PRICE_FORM1_AMEND1.md)
+//
+// `price <sub> [--plant M1..M6|P11]`. Every gate prints `GATE <tag> PASS|FAIL <detail>` and a machine line `PF ...` that `price read <dir>` parses.
+//   gold          G-OLD's half that is not a run: the point counts of levels 1 to 4 through the production path (level 2's X is `run 2`'s G-P)
+//   count6        level 6's counts (amendment 2: level 6 is unconditional)
+//   count5        G-COUNT5: level 5's directions, radial points per direction and points; the volume of F on level 5's points (G-F5's volume, geometry only)
+//   sub           G-SUB: 10,000 level-4 points from the shared panels found among level 5's points, same position and weight, same integrand
+//   gfp [counts]  G-FP: the decoupled path at level 2's settings against level 2's banked X_j (1e-9); the four arms' point counts
+//   gcal          G-CAL: the boundary peak 1/|l - (pi/3) e_0|^2 at m = 9, 12, 15, 18 (ng 6, inner panel 0.25), Aitken on 9, 12, 15 against 18
+//   fp            FP, the radial arm (level 2's directions; level 4's radial rules against refined ones): D_FP
+//   fpdir         FP-dir, the direction arm (m = 12; direction ng 6 against ng 8; level 4's inner rule, wedge depth 12 ng 6): D_dir
+//   read <dir>    every gate from the records in <dir>, G-MODE, then the branch (holon_unify::price_form1::read_main); no branch without level 6
+
+pub const PF_COUNTS_OLD: [usize; 4] = [1_580_544, 11_400_000, 60_450_624, 95_551_488];
+pub const PF_DIRS5: usize = 311_904;
+pub const PF_RADIAL5: usize = 450;
+pub const PF_POINTS5: usize = 140_356_800;
+pub const PF_DIRS6: usize = 418_176;
+pub const PF_RADIAL6: usize = 468;
+pub const PF_POINTS6: usize = 195_706_368;
+pub const PF_VOL_F: f64 = 4.95968318;
+
+fn pf_integrand(ctx: &Ctx) -> impl Fn([f64; 3], u8) -> [f64; 8] + Sync + '_ {
+    move |l: [f64; 3], _tag: u8| -> [f64; 8] {
+        let g = g_all(ctx, l);
+        let r2 = l[0] * l[0] + l[1] * l[1] + l[2] * l[2];
+        let r5 = r2 * r2 * r2.sqrt();
+        let q = |j: usize| 0.25 * (r2 - 3.0 * l[j] * l[j]) / r5;
+        [g[0], g[1], g[2], 1.0, q(0), q(1), q(2), 0.0]
+    }
+}
+fn pf_ones(_l: [f64; 3], _t: u8) -> [f64; 8] {
+    [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+/// `(points, directions, volume)` of a spec, nothing held
+pub fn pf_geometry(ctx: &Ctx, s: &Spec) -> (usize, usize, f64) {
+    let (tot, _, _, np, nd) = stream_sum(ctx, s, &pf_ones);
+    (np, nd, tot[0])
+}
+/// One band integral on a spec, streamed: `(PV_j, points, seconds)`; prints the arm and its `PF ARM` line.
+pub fn pf_arm(ctx: &Ctx, tag: &str, s: &Spec) -> ([f64; 3], usize) {
+    let t0 = std::time::Instant::now();
+    let f = pf_integrand(ctx);
+    let (tot, inn, _, np, nd) = stream_sum(ctx, s, &f);
+    let pv = [tot[0], tot[1], tot[2]];
+    let x = [x_of_pv(pv[0]), x_of_pv(pv[1]), x_of_pv(pv[2])];
+    println!("  arm {tag}: {s:?}");
+    println!("    {nd} directions, {np} points, {:.0} s; PV_j {:+.10} {:+.10} {:+.10} (mean {:+.10}); X_j {:+.10} {:+.10} {:+.10}; volume {:.10}; quadrupole {:+.2e} {:+.2e} {:+.2e}; core {:+.2e}",
+        t0.elapsed().as_secs_f64(), pv[0], pv[1], pv[2], (pv[0] + pv[1] + pv[2]) / 3.0, x[0], x[1], x[2], tot[3], tot[4], tot[5], tot[6], (inn[0] + inn[1] + inn[2]) / 3.0 / 6.39);
+    println!("PF ARM {tag} {np} {:.17e} {:.17e} {:.17e}", pv[0], pv[1], pv[2]);
+    (pv, np)
+}
+
+pub fn pf_gold(ctx: &Ctx) {
+    let mut ok = true;
+    let mut det = String::new();
+    for k in 1..=4usize {
+        let lv = level_pl(k, &ctx.pl);
+        let s = spec_of(&lv, &ctx.pl);
+        let (np, nd, vol) = pf_geometry(ctx, &s);
+        let want = PF_COUNTS_OLD[k - 1];
+        ok &= np == want;
+        det += &format!("level {k} (nth {}, m {}, ng {}): {np} points (want {want}), {nd} directions, volume {vol:.10}; ", lv.nth, s.m_dir, s.ng_dir);
+    }
+    for (nth, want) in [(12usize, (6usize, 4usize)), (18, (9, 5)), (26, (12, 6)), (34, (15, 6))] {
+        let got = dir_m_ng(nth, ctx.pl.pf_m5);
+        ok &= got == want;
+        det += &format!("dir_rule nth {nth} -> {got:?} (want {want:?}); ");
+    }
+    println!("GATE G-OLD-COUNTS {} {det}(level 2's X_j against the banked values is `run 2`'s G-P line)", if ok { "PASS" } else { "FAIL" });
+    println!("PF GATE G-OLD-COUNTS {}", if ok { "PASS" } else { "FAIL" });
+}
+
+pub fn pf_count5(ctx: &Ctx) {
+    let lv = level_pl(5, &ctx.pl);
+    let s = spec_of(&lv, &ctx.pl);
+    let (np, nd, vol) = pf_geometry(ctx, &s);
+    let per = if nd > 0 && np % nd == 0 { np / nd } else { 0 };
+    let ok = nd == PF_DIRS5 && per == PF_RADIAL5 && np == PF_POINTS5;
+    println!("GATE G-COUNT5 {} level 5 {s:?}: {nd} directions (want {PF_DIRS5}), {per} radial points per direction (want {PF_RADIAL5}; 0 = not constant), {np} points (want {PF_POINTS5})", if ok { "PASS" } else { "FAIL" });
+    println!("PF GATE G-COUNT5 {}", if ok { "PASS" } else { "FAIL" });
+    let vok = (vol - PF_VOL_F).abs() <= 1e-8;
+    println!("GATE G-F5-VOLUME-GEOMETRY {} volume of F on level 5's points {vol:.10} (want {PF_VOL_F} to 1e-8; the run's own volume is read from `run 5`)", if vok { "PASS" } else { "FAIL" });
+}
+
+/// Level 6's counts (amendment 1 (b)): `418,176` directions x `468` radial points = `195,706,368`.
+pub fn pf_count6(ctx: &Ctx) {
+    let s = spec_of(&level_pl(6, &ctx.pl), &ctx.pl);
+    let (np, nd, vol) = pf_geometry(ctx, &s);
+    let per = if nd > 0 && np % nd == 0 { np / nd } else { 0 };
+    let ok = nd == PF_DIRS6 && per == PF_RADIAL6 && np == PF_POINTS6;
+    println!("GATE G-COUNT6 {} level 6 {s:?}: {nd} directions (want {PF_DIRS6}), {per} radial points per direction (want {PF_RADIAL6}), {np} points (want {PF_POINTS6}); volume {vol:.10}", if ok { "PASS" } else { "FAIL" });
+    println!("PF GATE G-COUNT6 {}", if ok { "PASS" } else { "FAIL" });
+}
+
+pub fn pf_sub(ctx: &Ctx) {
+    let s4 = spec_of(&level(4), &Plants::default());
+    let s5 = spec_of(&level_pl(5, &ctx.pl), &ctx.pl);
+    let cut = 0.5f64.powi(15);
+    let u4 = rule_1d(s4.m_dir, s4.ng_dir, false);
+    let u5 = rule_1d(s5.m_dir, s5.ng_dir, s5.shift_u);
+    let v5 = rule_1d(s5.m_dir, s5.ng_dir, false);
+    let shared: Vec<usize> = (0..u4.len()).filter(|&i| u4[i].2 >= cut).collect();
+    let rd4 = radial_of(ctx, &s4);
+    let rd5 = radial_of(ctx, &s5);
+    let nin = rd4.rin.len();
+    let ngw = rd4.xg.len();
+    // radial indices on shared panels: every inner point, and the wedge panels whose lower edge is at least 2^-15 of the wedge
+    let mut rad: Vec<usize> = (0..nin).collect();
+    for i in 0..rd4.ed.len() - 1 {
+        if rd4.ed[i] >= cut {
+            for q in 0..ngw {
+                rad.push(nin + i * ngw + q);
+            }
+        }
+    }
+    let mut g = Lcg(0x5ab5);
+    let samples: Vec<(usize, f64, usize, usize, usize)> = (0..10_000)
+        .map(|_| {
+            let a = ((g.u() * 3.0) as usize).min(2);
+            let sg = if g.u() < 0.5 { -1.0 } else { 1.0 };
+            let iu = shared[((g.u() * shared.len() as f64) as usize).min(shared.len() - 1)];
+            let iv = shared[((g.u() * shared.len() as f64) as usize).min(shared.len() - 1)];
+            let ir = rad[((g.u() * rad.len() as f64) as usize).min(rad.len() - 1)];
+            (a, sg, iu, iv, ir)
+        })
+        .collect();
+    let rel = |x: f64, y: f64| (x - y).abs() / x.abs().max(y.abs()).max(1e-300);
+    let find = |t: &[(f64, f64, f64, f64)], x: f64, w: f64| t.iter().find(|e| rel(e.0, x) <= 1e-15 && rel(e.1, w) <= 1e-15).map(|e| (e.0, e.1));
+    let chunk = samples.len().div_ceil(nthreads());
+    let mut res = vec![(0usize, 0usize, 0.0f64, 0.0f64, 0.0f64); samples.len().div_ceil(chunk)];
+    std::thread::scope(|sc| {
+        for (ch, out) in samples.chunks(chunk).zip(res.iter_mut()) {
+            let (u4, u5, v5, rd4, rd5) = (&u4, &u5, &v5, &rd4, &rd5);
+            sc.spawn(move || {
+                let (mut miss_dir, mut miss_pt, mut wpos, mut wwt, mut wg) = (0usize, 0usize, 0.0f64, 0.0f64, 0.0f64);
+                for &(a, sg, iu, iv, ir) in ch {
+                    let (n4, wo4) = pyramid_dir(a, sg, u4[iu].0, u4[iu].1, u4[iv].0, u4[iv].1);
+                    let mut p4: Vec<Pt> = Vec::new();
+                    ray_points(ctx, n4, wo4, rd4, &mut |p| p4.push(p));
+                    let p = &p4[ir];
+                    let (fu, fv) = (find(u5, u4[iu].0, u4[iu].1), find(v5, u4[iv].0, u4[iv].1));
+                    let (Some((uu, wu)), Some((vv, wv))) = (fu, fv) else {
+                        miss_dir += 1;
+                        continue;
+                    };
+                    let (n5, wo5) = pyramid_dir(a, sg, uu, wu, vv, wv);
+                    let mut p5: Vec<Pt> = Vec::new();
+                    ray_points(ctx, n5, wo5, rd5, &mut |q| p5.push(q));
+                    let nl = nrm3(p.l);
+                    let hit = p5.iter().find(|q| nrm3([q.l[0] - p.l[0], q.l[1] - p.l[1], q.l[2] - p.l[2]]) <= 1e-15 * nl && rel(q.w, p.w) <= 1e-15);
+                    match hit {
+                        None => miss_pt += 1,
+                        Some(q) => {
+                            wpos = wpos.max(nrm3([q.l[0] - p.l[0], q.l[1] - p.l[1], q.l[2] - p.l[2]]) / nl);
+                            wwt = wwt.max(rel(q.w, p.w));
+                            let (ga, gb) = (g_all(ctx, p.l), g_all(ctx, q.l));
+                            let sc_ = ga.iter().chain(gb.iter()).fold(0.0f64, |m, x| m.max(x.abs())).max(1e-300);
+                            wg = wg.max((0..3).map(|j| (ga[j] - gb[j]).abs() / sc_).fold(0.0, f64::max));
+                        }
+                    }
+                }
+                *out = (miss_dir, miss_pt, wpos, wwt, wg);
+            });
+        }
+    });
+    let (md, mp, wp, ww, wgr) = res.iter().fold((0, 0, 0.0f64, 0.0f64, 0.0f64), |a, r| (a.0 + r.0, a.1 + r.1, a.2.max(r.2), a.3.max(r.3), a.4.max(r.4)));
+    let ok = md == 0 && mp == 0 && wp <= 1e-15 && ww <= 1e-15 && wgr <= 1e-12;
+    println!("GATE G-SUB {} 10000 level-4 points (seed 0x5ab5; {} shared u-nodes of {}, {} shared radial indices of {}) against level 5 {s5:?}: direction not found {md}, point not found {mp}; worst relative position {wp:.1e}, weight {ww:.1e} (bars 1e-15); worst integrand difference {wgr:.1e} (bar 1e-12)",
+        if ok { "PASS" } else { "FAIL" }, shared.len(), u4.len(), rad.len(), nin + (rd4.ed.len() - 1) * ngw);
+    println!("PF GATE G-SUB {}", if ok { "PASS" } else { "FAIL" });
+}
+
+/// The four arms' specs (stake, FP and FP-dir), through `spec_dec` (so the plant M6 reaches them).
+pub fn pf_arm_specs(pl: &Plants) -> [(&'static str, Spec, usize); 4] {
+    [
+        ("FP-coarse", spec_dec(9, 5, 0.25, 6, 15, 6, pl), 25_920_000),
+        ("FP-refined", spec_dec(9, 5, 0.125, 8, 15, 8, pl), 60_960_000),
+        ("FPdir-ng8", spec_dec(12, 8, 0.25, 6, 12, 6, pl), 107_467_776),
+        ("FPdir-ng6", spec_dec(12, 6, 0.25, 6, 12, 6, pl), 60_450_624),
+    ]
+}
+pub fn pf_gfp(ctx: &Ctx, counts_only: bool) {
+    let mut ok = true;
+    let mut det = String::new();
+    for (tag, s, want) in pf_arm_specs(&ctx.pl) {
+        let (np, nd, _) = pf_geometry(ctx, &s);
+        ok &= np == want;
+        det += &format!("{tag} {np} points, {nd} directions (want {want}); ");
+    }
+    if !counts_only {
+        let s2 = spec_dec(9, 5, 0.5, 5, 9, 5, &ctx.pl);
+        let (pv, np) = pf_arm(ctx, "G-FP-level2", &s2);
+        let b = BANKED_P[0].1;
+        let dev = (0..3).map(|j| (x_of_pv(pv[j]) - b[j]).abs()).fold(0.0, f64::max);
+        ok &= dev < 1e-9 && np == PF_COUNTS_OLD[1];
+        det += &format!("decoupled path at level 2's settings: {np} points, max |X_j - banked| {dev:.3e} (bar 1e-9)");
+    } else {
+        det += "decoupled path at level 2's settings: not run (counts only)";
+    }
+    println!("GATE G-FP {} {det}", if ok { "PASS" } else { "FAIL" });
+    println!("PF GATE G-FP {}", if ok { "PASS" } else { "FAIL" });
+}
+
+pub fn pf_gcal(ctx: &Ctx) {
+    let pj = PI / ctx.j;
+    let f = move |l: [f64; 3], _t: u8| -> [f64; 8] {
+        let d2 = (l[0] - pj).powi(2) + l[1] * l[1] + l[2] * l[2];
+        [1.0 / d2, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    };
+    let mut v = [0.0f64; 4];
+    for (i, m) in [9usize, 12, 15, 18].into_iter().enumerate() {
+        let s = spec_dec(m, 6, 0.25, 6, m, 6, &ctx.pl);
+        let t0 = std::time::Instant::now();
+        let (tot, _, _, np, nd) = stream_sum(ctx, &s, &f);
+        v[i] = tot[0];
+        println!("  G-CAL m = {m:2} (ng 6, inner panel 0.25, wedge depth {m}): {nd} directions, {np} points, {:.0} s: Int 1/|l - (pi/3) e_0|^2 = {:.12}  volume {:.10}", t0.elapsed().as_secs_f64(), tot[0], tot[1]);
+    }
+    let (q, land, corr, geo) = holon_unify::price_form1::gcal(v[0], v[1], v[2], v[3]);
+    println!("  route R's record: level 3 (m = 12) 6.719985125, level 4 (m = 15) 6.720000248");
+    println!("GATE G-CAL PASS ran; q = {q:.6} (d(12,15)/d(9,12)); Aitken on m = 9, 12, 15 lands at {land:.12}, its correction {corr:+.3e}; m = 18 value {:.12}; |landing - m18| = {:.3e}; geometric in m: {}",
+        v[3], (land - v[3]).abs(), if geo { "YES" } else { "NO (the main test reads NOT-PINNED)" });
+    println!("PF GCAL {:.17e} {:.17e} {:.17e} {:.17e} {}", v[0], v[1], v[2], v[3], if geo { 1 } else { 0 });
+}
+
+pub fn pf_fp(ctx: &Ctx) {
+    let sp = pf_arm_specs(&ctx.pl);
+    let (c, _) = pf_arm(ctx, sp[0].0, &sp[0].1);
+    let (r, _) = pf_arm(ctx, sp[1].0, &sp[1].1);
+    let d = [r[0] - c[0], r[1] - c[1], r[2] - c[2]];
+    println!("  D_FP (refined - coarse) per axis {:+.3e} {:+.3e} {:+.3e}; axis mean {:+.6e}", d[0], d[1], d[2], (d[0] + d[1] + d[2]) / 3.0);
+    println!("PF DFP {:.17e}", (d[0] + d[1] + d[2]) / 3.0);
+}
+pub fn pf_fpdir(ctx: &Ctx) {
+    let sp = pf_arm_specs(&ctx.pl);
+    let (a8, _) = pf_arm(ctx, sp[2].0, &sp[2].1);
+    let (a6, _) = pf_arm(ctx, sp[3].0, &sp[3].1);
+    let d = [a8[0] - a6[0], a8[1] - a6[1], a8[2] - a6[2]];
+    println!("  D_dir (ng 8 - ng 6) per axis {:+.3e} {:+.3e} {:+.3e}; axis mean {:+.6e}; the ng 6 arm against banked level 3: {:+.3e} (mean)",
+        d[0], d[1], d[2], (d[0] + d[1] + d[2]) / 3.0, (a6[0] + a6[1] + a6[2]) / 3.0 - holon_unify::price_form1::i3_banked());
+    println!("PF DDIR {:.17e}", (d[0] + d[1] + d[2]) / 3.0);
+}
+
+/// `price read <dir>`: every `PF` line of the `.txt` files in `<dir>`, the gates, the branch.
+pub fn pf_read(dir: &std::path::Path, pl: &Plants) {
+    use holon_unify::price_form1 as pf;
+    let mut lines: Vec<String> = Vec::new();
+    let mut files: Vec<_> = std::fs::read_dir(dir).expect("price read <dir>").filter_map(|e| e.ok()).map(|e| e.path()).filter(|p| p.extension().map_or(false, |x| x == "txt")).collect();
+    files.sort();
+    for p in &files {
+        for l in std::fs::read_to_string(p).unwrap_or_default().lines() {
+            if l.starts_with("PF ") {
+                lines.push(l.to_string());
+            }
+        }
+    }
+    let nums = |l: &str, skip: usize| -> Vec<f64> { l.split_whitespace().skip(skip).filter_map(|w| w.parse().ok()).collect() };
+    let gate = |tag: &str| lines.iter().filter(|l| l.starts_with(&format!("PF GATE {tag} "))).last().map(|l| l.ends_with("PASS"));
+    let run = |lev: usize| lines.iter().filter(|l| l.starts_with(&format!("PF RUN {lev} "))).last().map(|l| nums(l, 3));
+    let one = |key: &str| lines.iter().filter(|l| l.starts_with(&format!("PF {key} "))).last().map(|l| nums(l, 2));
+    let mut green = true;
+    let mut put = |tag: &str, ok: Option<bool>, det: String| {
+        let st = match ok { Some(true) => "PASS", Some(false) => "FAIL", None => "MISSING" };
+        if ok != Some(true) {
+            green = false;
+        }
+        println!("GATE {tag} {st} {det}");
+    };
+    // G-OLD: the counts (`price gold`) and level 2's X_j against the banked values (`run 2`)
+    let r2 = run(2);
+    let g2 = r2.as_ref().map(|v| (0..3).map(|j| (v[4 + j] - BANKED_P[0].1[j]).abs()).fold(0.0, f64::max));
+    let gold = gate("G-OLD-COUNTS").and_then(|c| g2.map(|d| c && d < 1e-9 && r2.as_ref().unwrap()[0] as usize == PF_COUNTS_OLD[1]));
+    put("G-OLD", gold, format!("counts {:?}; level 2 max |X_j - banked| {:?} (bar 1e-9)", gate("G-OLD-COUNTS"), g2));
+    let r5 = run(5);
+    let c5ok = gate("G-COUNT5").and_then(|c| r5.as_ref().map(|v| c && v[0] as usize == PF_POINTS5));
+    put("G-COUNT5", c5ok, format!("count5 {:?}; run 5 points {:?}", gate("G-COUNT5"), r5.as_ref().map(|v| v[0] as usize)));
+    put("G-SUB", gate("G-SUB"), String::new());
+    let f5 = r5.as_ref().map(|v| (v[10] - PF_VOL_F).abs() <= 1e-8 && v[11..14].iter().all(|q| q.abs() < 1e-10));
+    put("G-F5", f5, format!("run 5 volume {:?}, quadrupole {:?} (bars 1e-8, 1e-10; the derivative self-check is printed in the run record)", r5.as_ref().map(|v| v[10]), r5.as_ref().map(|v| [v[11], v[12], v[13]])));
+    let x5 = r5.as_ref().map(|v| {
+        let mut x = [v[4], v[5], v[6]];
+        if pl.pf_p11 {
+            x[1] += 2e-7;
+        }
+        x
+    });
+    put("G-AX5", x5.map(|x| pf::spread3(x) < 1e-7), format!("level 5 X_j {:?}, spread {:?} (bar 1e-7){}", x5, x5.map(pf::spread3), if pl.pf_p11 { " [plant P11: X_1 raised by 2e-7]" } else { "" }));
+    put("G-FP", gate("G-FP"), String::new());
+    let gc = one("GCAL");
+    put("G-CAL", gc.as_ref().map(|_| true), format!("ran: {:?}", gc));
+    let gcal_geo = gc.as_ref().map_or(false, |v| v[4] == 1.0);
+    let r6 = run(6);
+    let c6ok = gate("G-COUNT6").and_then(|c| r6.as_ref().map(|v| c && v[0] as usize == PF_POINTS6));
+    put("G-COUNT6", c6ok, format!("count6 {:?}; run 6 points {:?}", gate("G-COUNT6"), r6.as_ref().map(|v| v[0] as usize)));
+    if r6.is_none() {
+        println!("level 6 is not in the records: amendment 2 holds the main test's branch until level 6 and G-MODE are in; nothing is read");
+        return;
+    }
+    let pv6 = r6.as_ref().map(|v| [v[1], v[2], v[3]]).unwrap();
+    let (dfp, ddir) = (one("DFP").map(|v| v[0]), one("DDIR").map(|v| v[0]));
+    if dfp.is_none() || ddir.is_none() || r5.is_none() {
+        println!("records incomplete: D_FP {dfp:?}, D_dir {ddir:?}, level 5 {}; the branch is NOT READ", if r5.is_some() { "present" } else { "missing" });
+        green = false;
+    }
+    let pv5 = r5.as_ref().map(|v| [v[1], v[2], v[3]]).unwrap_or([f64::NAN; 3]);
+    let core5 = r5.as_ref().map(|v| [v[7], v[8], v[9]]).unwrap_or([f64::NAN; 3]);
+    let m = pf::MainIn {
+        i3: pf::i3_banked(),
+        i4: pf::i4_banked(),
+        i5: pf::mean3(pv5),
+        i6: pf::mean3(pv6),
+        d_fp: dfp.unwrap_or(f64::NAN),
+        d_dir: ddir.unwrap_or(f64::NAN),
+        s5: pf::spread3(pv5),
+        c5: pf::mean3(core5),
+        gates_green: green,
+        gcal_geometric: gcal_geo,
+    };
+    let o = pf::read_main(&m);
+    println!("I3 {:.10}  I4 {:.10}  I5 {:.10}  I6 {:.10}   (axis means of the PV integral; I3, I4 banked)", m.i3, m.i4, m.i5, m.i6);
+    println!("d34 {:+.6e}  d45 {:+.6e}  q {:.6}", o.d34, o.d45, o.q);
+    println!("I_inf {:.10}  A_inf {:.7}   (I* {:.10}, A* = 32/9 = {:.7})", o.i_inf, o.a_inf, pf::i_star(), 32.0 / 9.0);
+    println!("E {:.4e} in I ({:.4e} in A) = extrapolation {:.4e} + |D_FP| {:.4e} + |D_dir| {:.4e} + s5 {:.4e} + |c5| {:.4e}", o.e, 0.57948 * o.e, o.terms[0], o.terms[1], o.terms[2], o.terms[3], o.terms[4]);
+    println!("delta = |I_inf - I*| {:.4e}   delta4 = |I_inf - I4| {:.4e}   (delta/E {:.3}, delta4/E {:.3})", o.delta, o.delta4, o.delta / o.e, o.delta4 / o.e);
+    println!("GATE G-MODE {} q' = d56/d45 {:.6}; Aitken (4,5,6) {:.10} against Aitken (3,4,5) {:.10}: |difference| {:.4e} (bar E {:.4e})", if o.gmode_ok { "PASS" } else { "FAIL" }, o.q6, o.i_inf456, o.i_inf, o.mode_diff, o.e);
+    println!("the second instrument ({}): {:?}", pf::SECOND_INSTRUMENT_LABEL, pf::SECOND_INSTRUMENT_QUOTED);
+    println!("BRANCH {}{}", o.branch.name(), match o.why { 1 => " (q outside (0, 1))", 2 => " (delta <= E and delta4 <= E)", 3 => " (G-CAL not geometric in m)", 4 => " (G-MODE failed)", _ => "" });
+}
+
 pub fn main() {
     let a: Vec<String> = std::env::args().collect();
     let mode = a.get(1).map(|s| s.as_str()).unwrap_or("").to_string();
@@ -2157,7 +2651,19 @@ pub fn main() {
             run(&ctx, lev);
         }
         "ladder" => ladder(&ctx, nums[0].parse().unwrap(), nums[1].parse().unwrap()),
-        _ => eprintln!("modes: rg1 pt test run <1|2|3|4> gates <name> table <dir> ladder <mu> <level>   [name] [--plant <name>] [--only tags] [--pchange x]"),
+        "price" => match nums.first().map(|s| s.as_str()).unwrap_or("") {
+            "gold" => pf_gold(&ctx),
+            "count5" => pf_count5(&ctx),
+            "count6" => pf_count6(&ctx),
+            "sub" => pf_sub(&ctx),
+            "gfp" => pf_gfp(&ctx, nums.iter().any(|w| w.as_str() == "counts")),
+            "gcal" => pf_gcal(&ctx),
+            "fp" => pf_fp(&ctx),
+            "fpdir" => pf_fpdir(&ctx),
+            "read" => pf_read(std::path::Path::new(nums.get(1).expect("price read <dir>").as_str()), &ctx.pl),
+            _ => eprintln!("price <gold|count5|count6|sub|gfp [counts]|gcal|fp|fpdir|read <dir>> [--plant M1..M6|P11]"),
+        },
+        _ => eprintln!("modes: rg1 pt test run <1|2|3|4|5> price <sub> gates <name> table <dir> ladder <mu> <level>   [name] [--plant <name>] [--only tags] [--pchange x]"),
     }
 }
 
@@ -2225,6 +2731,30 @@ mod tests {
     fn table_frames_plant_breaks_the_p_row() {
         let c = classes_of(&beat_params("P").unwrap(), true);
         assert!(c.len() > 1);
+    }
+    /// PRICE-FORM-1: the coupled spec of levels 1 to 5, the direction counts `6 (2 (m+1) ng)^2`, the plants M1, M2, M3, M4, M5, M6 on the structure.
+    #[test]
+    fn price_form1_specs() {
+        let d = Plants::default();
+        for (k, m, ng, panel, ndir) in [(1usize, 6usize, 4usize, 1.0, 18_816usize), (2, 9, 5, 0.5, 60_000), (3, 12, 6, 0.25, 146_016), (4, 15, 6, 0.25, 221_184), (5, 18, 6, 0.25, 311_904), (6, 21, 6, 0.25, 418_176)] {
+            let s = spec_of(&level(k), &d);
+            assert_eq!((s.m_dir, s.ng_dir, s.ng_in, s.m_wedge, s.ng_wedge, s.panel), (m, ng, ng, m, ng, panel), "level {k}");
+            assert_eq!(dir_rule_mn(m, ng, false, false).dirs.len(), ndir, "level {k}");
+            assert_eq!(rule_1d(m, ng, false).len(), 2 * (m + 1) * ng);
+        }
+        assert_eq!(dir_rule_mn(18, 6, true, false).dirs.len(), 311_904 - 36);
+        assert_eq!(rule_1d(18, 6, true).len(), rule_1d(18, 6, false).len());
+        let pl = |n: &str| plants_from(Some(n));
+        assert_eq!(spec_of(&level_pl(5, &pl("M2")), &pl("M2")).m_dir, 15);
+        assert_eq!(spec_of(&level(5), &pl("M3")).m_wedge, 15);
+        assert!(spec_of(&level(5), &pl("M4")).shift_u && !spec_of(&level(4), &pl("M4")).shift_u);
+        assert_eq!(spec_of(&level(4), &pl("M5")).m_dir, 18);
+        assert_eq!(spec_dec(9, 5, 0.125, 8, 15, 8, &pl("M6")).ng_in, 5);
+        assert_eq!(spec_dec(9, 5, 0.125, 8, 15, 8, &d).ng_in, 8);
+        // the inner rule: 56 x 6 at panel 0.25, 111 x 8 at panel 0.125, 28 x 5 at panel 0.5
+        assert_eq!(inner_rule(1.0, 0.25, 6).len(), 336);
+        assert_eq!(inner_rule(1.0, 0.125, 8).len(), 888);
+        assert_eq!(inner_rule(1.0, 0.5, 5).len(), 140);
     }
     #[test]
     fn patch_radii_scale() {

@@ -96,6 +96,16 @@ temperature. The measured numbers stay in the records and are quoted in each
 step's comment, never assumed. What each step leaves to a run is named there in
 one clause.
 
+The exact counts behind the keystone and the locks of 2026-12-07 (three copies
+and one read is rank one; the sixteen's charge sums and `16/3`; `2^5 / 3^2`;
+the neutrino rule's `1 : 4 : (3 + sqrt 3)^2`) are in `CIRISHolon/Locks.lean`.
+
+The read of `CIRISHolon.Read` is a member of what the steps call a read: taken
+at every site it has reach zero (`siteRead_reach`) and step 5 holds for it with
+the along-axis part as the count (`no_change_no_matter_read`). The step order of
+step 4 is `CIRISHolon.Locks.frame_reversed`, of which `Read.read_order` is the
+form on vectors.
+
 Reused: `CIRISHolon.Object.Closed` and `CIRISHolon.Object.Held` (steps 11, 12).
 -/
 import Mathlib.Algebra.Star.Basic
@@ -107,6 +117,7 @@ import Mathlib.Data.Real.Sqrt
 import Mathlib.Dynamics.PeriodicPts
 import Mathlib.Tactic
 import CIRISHolon.Object
+import CIRISHolon.Locks
 -- import CIRISHolon.Drive  (the full step 10: the faster region)
 
 namespace CIRISHolon.StraightLine
@@ -451,7 +462,12 @@ theorem step2_three_frames_one_beat : Step2 :=
   ⟨beat_length, frame_length, frame_turn, beat_turn, frame_not_turned, frame_axes_differ,
     beat_axes_alike⟩
 
-/-! ## Step 3. Charge comes in thirds, and thirds are never seen alone. -/
+/-! ## Step 3. Charge comes in thirds, and thirds are never seen alone.
+
+What is proved under this heading: the three modes of an orbit read together hold
+exact thirds, and the three modes of the record's orbit do not each hold a third.
+A single copy can hold a third: diagonal momenta do, and so do points of the held
+curve. -/
 
 /-- The turn of the charge carrier at one sub-step, for a wave of momentum `k`
     per half-cell: `1 - cos (size * k_axis)`
@@ -593,7 +609,14 @@ which paper 3's Remark says the paper does not rely on.
 The number, measured: a read after one and after two of the beat's three frames
 holds `0.333334` and `0.666666` of a whole-beat read (record:
 `conformance/omega/BEAT_CYCLE1_RESULTS.md`; gate G-W of
-`conformance/omega/held_charge1/exact_32.txt`). -/
+`conformance/omega/held_charge1/exact_32.txt`).
+The object is the closed group, never the lone word. The hypothesis `Phi k ≠ 0`
+leaves out exactly one of the walk's eight corners, the origin, which does not
+turn (`CIRISHolon.Forced.origin_no_turn`); at the other seven the thirds hold
+(`corner_thirds`) and no single member holds one (`corner_alone`). On the kernel
+the corner groups read `0.333334` and `0.666667`
+(`conformance/unify/WORD_COST_RESULTS.md`, line A). A stake about charge or cost
+reads the group. -/
 def Step3 : Prop :=
   ∀ k : Axis → ℝ, Phi k ≠ 0 →
     orbitShare k 0 = 0 ∧ orbitShare k 5 = 1 / 3 ∧ orbitShare k 10 = 2 / 3 ∧
@@ -693,10 +716,12 @@ theorem frame_read_backward (S : Spin V) (r : Fin 3) (R : Equiv.Perm (Site → V
 
 /-- The two-sector form: when travel and read are each their own adjoint, the
     adjoint of read-after-travel is travel-after-read
-    (`conformance/omega/FRAME_DERIVE1_RESULTS.md`, part A). -/
+    (`conformance/omega/FRAME_DERIVE1_RESULTS.md`, part A). It is
+    `CIRISHolon.Locks.frame_reversed` with the adjoint as the order-reversing map;
+    for the class read on vectors it is `CIRISHolon.Read.read_order`. -/
 theorem adjoint_of_travel_then_read {A : Type} [Mul A] [StarMul A] (T R : A)
-    (hT : star T = T) (hR : star R = R) : star (R * T) = T * R := by
-  rw [star_mul, hT, hR]
+    (hT : star T = T) (hR : star R = R) : star (R * T) = T * R :=
+  CIRISHolon.Locks.frame_reversed star (fun a b => star_mul a b) T R hT hR
 
 /-- What anyone can observe: every particle has an antiparticle.
 What is proved here: the travel of a frame is undone by its own mirror image, so
@@ -704,7 +729,12 @@ the inverse of travel-then-read is the mirror image of read-then-travel, on both
 sides, for every spin rule and every invertible read; and for self-adjoint steps
 the adjoint of read-after-travel is travel-after-read.
 The number, measured: the engine's antimatter frame equals the adjoint of its
-matter frame to `1.1e-19` (record: `conformance/omega/FRAME_DERIVE1_RESULTS.md`). -/
+matter frame to `1.1e-19` (record: `conformance/omega/FRAME_DERIVE1_RESULTS.md`).
+Which order antimatter takes is forced by CPT: with each step's generator and
+the bath's state CPT-invariant, the antiparticle's frame is the same read taken
+before the travel (`CIRISHolon.Locks.antiparticle_frame`), and the two-sector
+walk built that way reproduces the record to `1.6e-9`
+(`conformance/omega/ANTIPARTICLE_FRAME1_RUN.md`). -/
 def Step4 : Prop :=
   (∀ (V : Type) [AddCommGroup V] (S : Spin V) (r : Fin 3) (R : Equiv.Perm (Site → V)),
     (∀ ψ, mirrored (readThenTravel S r (mirrored ⇑R.symm)) (travelThenRead S r ⇑R ψ) = ψ) ∧
@@ -788,10 +818,13 @@ theorem step5_no_change_no_matter : Step5 := by
 
 /-- A word of five bits. The first three say which of the beat's three frames
     come before the read: a start phase and a count, the start phase recorded
-    exactly when the count is 1 or 2 (paper 5; colour is the start phase). The
-    fourth is the beat bit. The fifth has no timing meaning: it is fixed by the
-    parity and carries the weak isospin with the fourth. `true` is the sign
-    plus. The record (`FRAME_SIXTEEN1_RESULTS.md`) counts `j = 3 - stepCount`,
+    exactly when the count is 1 or 2 (paper 5; colour is the one frame after the
+    read, anticolour the one frame before it, and the start phase matches each,
+    with a shift of one for the colour). The
+    fourth is the beat bit. The fifth is the beat read against the quasi-energy
+    of the walk's node (`CIRISHolon.Forced.forced_iff`): the parity is the walk's
+    identity between a corner's parity and its quasi-energy, and it carries the
+    weak isospin with the fourth. `true` is the sign plus. The record (`FRAME_SIXTEEN1_RESULTS.md`) counts `j = 3 - stepCount`,
     so the record and this file call opposite bits "before the read"; the
     charges agree. -/
 abbrev Word := Bool × Bool × Bool × Bool × Bool
@@ -812,7 +845,8 @@ def stepSum (w : Word) : ℤ := sg w.1 + sg w.2.1 + sg w.2.2.1
 
 /-- Six times the electric charge: `Q = w1 + (s1 + s2 + s3)/3` with signs of a
     half (`conformance/omega/FRAME_SIXTEEN1_RESULTS.md`, S2). In bits this is
-    `b + m/3 - 1`, the read time minus one beat: Baez and Huerta's charge with
+    `b + m/3 - 1`, the read time minus one beat: the charge of Baez and Huerta's code
+    (their Table 4; written as a formula by Hamilton and McMaken, eq. 5) with
     each colour bit complemented, the `-1` a centring (paper 5, Props. 2 and 5).
     The record's S1 writes it `b - j/3` with `j = 3 - stepCount`. -/
 def charge6 (w : Word) : ℤ := 3 * sg w.2.2.2.1 + stepSum w
@@ -861,7 +895,11 @@ coloured words are exactly zero.
 The number, measured: the walk leaves excesses at `0, 1/3, 2/3, 1, 1, 4/3, 5/3,
 2` of the unit, each within `0.02 %` (record:
 `conformance/omega/FRAME_SIXTEEN1_RESULTS.md`); of 132 candidate sets searched, 4
-are consistent (record: `conformance/unify/GROUP1_RESULTS.md`). -/
+are consistent (record: `conformance/unify/GROUP1_RESULTS.md`).
+The reading is forced by the walk (`CIRISHolon.Forced`): the three step bits are
+the corner bits of its eight nodes, the first weak bit is the beat, and of the
+65,536 ways to set the second weak bit exactly one gives a generation
+(`reading_forced`; record: `conformance/omega/SIXTEEN_FORCED1_RESULTS.md`). -/
 def Step6 : Prop :=
   Fintype.card {w : Word // Allowed w} = 16 ∧
   (∀ (b : Bool) (j : Fin 4),
@@ -1333,7 +1371,9 @@ theorem share_modeC_five : share modeC 5 = (5 + Real.sqrt 2) / 16 := by
     Real.cos_pi_div_two, Real.cos_pi_div_four, cos_three_quarter]
   linear_combination (-1 / 32 : ℝ) * sqrt_two_sq
 
-/-- **No single pattern holds a third at a word.** -/
+/-- **The three modes of the record's orbit do not each hold a third at a word.**
+    A single copy can: diagonal momenta, and points of the held curve. (The
+    theorem's name is older than this wording; renaming it is owed with a build.) -/
 theorem no_single_third :
     share modeA 5 ≠ 1 / 3 ∧ share modeB 5 ≠ 1 / 3 ∧ share modeC 5 ≠ 1 / 3 := by
   have h1 := one_lt_sqrt_two
@@ -1395,8 +1435,10 @@ one axis has front `6 + d` along it and `6` across: one more gives `7` against
 The number, measured: every pattern inside covers `0.09` to `0.67` of light's
 speed more per unit of turn, across all 300 cases, with no momentum spent
 (stated in `CLAUDE.md`, step 10). The faster region with walls is
-`CIRISHolon.Drive`; the process inside the walk that turns it is that step's
-campaign. -/
+`CIRISHolon.Drive`. The local operations that turn it are read on the walk
+(DRIFT-2, `conformance/omega/DRIFT2_RESULTS_LINE.md`): whole extra hops move the
+front at exactly `7/6`, `5/3`, `2` and `3` cells per frame, and a smooth local
+turn of strength `lambda` moves the bulk at `1 + lambda`. -/
 def Step10 : Prop :=
   ∀ (V : Type) [AddCommGroup V] (S : Spin V),
     (∀ (a : Axis) (n : ℤ), Function.Bijective (hop S a n)) ∧
@@ -2054,6 +2096,51 @@ def Step12Least : Prop :=
 
 theorem step12_five_is_least : Step12Least :=
   ⟨five_is_least, frame_five_least, frame_length, cut_at_least_five⟩
+
+/-! ## The read on the walk
+
+The read of `CIRISHolon.Read`, taken at every site, is one of the reads the
+steps allow. It acts at one site, so it moves nothing: reach zero, as in steps 1
+and 10. It keeps the part of each value along its axis, so a read that does not
+change leaves the two sectors of step 5 with the same along-axis part at every
+frame, from any start that lies along the axis. -/
+
+/-- The class read, taken at every site. -/
+def siteRead (n : Read.Vec) (e : ℝ) (ψ : Site → Read.Vec) : Site → Read.Vec :=
+  fun x => Read.read n e (ψ x)
+
+/-- **The read moves nothing.** It has reach zero. -/
+theorem siteRead_reach (n : Read.Vec) (e : ℝ) : Reach (siteRead n e) (fun _ => 0) :=
+  reach_onsite (fun _ v => Read.read n e v)
+
+/-- The part of a state along the read's axis, site by site. -/
+def alongAxis (n : Read.Vec) (ψ : Site → Read.Vec) : Site → ℝ := fun x => Read.dot n (ψ x)
+
+/-- The read keeps the along-axis part (`Read.dot_read`, site by site). -/
+theorem alongAxis_siteRead (n : Read.Vec) (hn : Read.dot n n = 1) (e : ℝ)
+    (ψ : Site → Read.Vec) : alongAxis n (siteRead n e ψ) = alongAxis n ψ := by
+  funext x
+  exact Read.dot_read n hn e (ψ x)
+
+/-- A state whose every value lies along the axis is left alone by the read
+    (`Read.read_fixes_iff`, site by site). -/
+theorem siteRead_fixes (n : Read.Vec) (e : ℝ) (ψ : Site → Read.Vec)
+    (h : ∀ x i, ψ x i = Read.dot n (ψ x) * n i) : siteRead n e ψ = ψ := by
+  funext x i
+  have hi := h x i
+  simp only [siteRead, Read.read]
+  linear_combination (e - 1) * hi
+
+/-- **No change, no matter, for the class read.** On the walk with any spin rule,
+    a read of the class that does not change from frame to frame leaves the
+    matter and antimatter sectors with the same along-axis part at every frame,
+    from every start that lies along the axis: step 5 for every member. -/
+theorem no_change_no_matter_read (S : Spin Read.Vec) (n : Read.Vec) (hn : Read.dot n n = 1)
+    (e : ℝ) (ψ0 : Site → Read.Vec) (h0 : ∀ x i, ψ0 x i = Read.dot n (ψ0 x) * n i) (k : ℕ) :
+    alongAxis n (matterRun (walkFrame S) (fun _ => siteRead n e) ψ0 k)
+      = alongAxis n (antiRun (walkFrame S) (fun _ => siteRead n e) ψ0 k) :=
+  no_change_no_matter (walkFrame S) (siteRead n e) ψ0 (alongAxis n)
+    (siteRead_fixes n e ψ0 h0) (alongAxis_siteRead n hn e) k
 
 /-! ## The straight line -/
 

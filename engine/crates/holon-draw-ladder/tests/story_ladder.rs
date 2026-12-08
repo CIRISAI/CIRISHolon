@@ -114,8 +114,8 @@ fn every_scene_has_a_sentence_a_standing_and_named_readouts() {
         }
         seen.push(n);
     }
-    // stage 1 tells these: one cell (1), the gap (2), the three-phase beat (6), atoms and molecules (9), the tiers between (10), the record (11), the smallest and the biggest (12)
-    assert_eq!(seen, [1, 2, 6, 9, 10, 11, 12]);
+    // stage 1 tells these: one cell (1), the gap (2), what a read does (3), the three-phase beat (6), atoms and molecules (9), the tiers between (10), the record (11), the smallest and the biggest (12)
+    assert_eq!(seen, [1, 2, 3, 6, 9, 10, 11, 12]);
     for r in l.rungs.clone() {
         let z = 0.5 * (r.z_lo + r.z_hi);
         let got = l.readouts(z, 1000.0);

@@ -119,6 +119,11 @@ CONTACT = {
     # forward-only rule below admits it by precedence (its results document carries the
     # contact). Verified against every freeze and amendment in the tree: zero newly refused.
     "expected to hold": "M-EMPTY-SECTOR", "binding at the start": "M-EMPTY-SECTOR",
+    # --- 2026-12-07: the word-cost stakes read each word alone and staked a group read of the
+    # thirds that StraightLine.lean Step 3 already proves. Armed on the phrases a stake of that
+    # shape uses; narrow on purpose.
+    "per word": "M-SPINE-UNREAD", "word by word": "M-SPINE-UNREAD", "own share": "M-SPINE-UNREAD",
+    "read alone": "M-SPINE-UNREAD", "read as one group": "M-SPINE-UNREAD",
     # --- 2026-09-05: FIELD-7's transferred contact term had no inner wall below its data and
     # the arms fell into the hole while the lens read f = 1. Armed on the phrases a freeze
     # that transfers an attraction uses; FIELD7_PREREG.md is the instance, admitted by

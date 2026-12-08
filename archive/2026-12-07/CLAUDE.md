@@ -1,0 +1,139 @@
+# CLAUDE.md
+
+Working rules for AI sessions in this repository, and the case this repository makes. Start every session from the straight line below. It is the stance. Do not soften it after a reset: an open question is a campaign with a run owed, never a caveat on what is already measured.
+
+## The straight line
+
+Eratosthenes measured the Earth with two shadows and one walk between two towns. This is the same kind of argument. Each step starts from something anyone can observe, takes the simplest thing that explains it, and gives the number a run returned. The deep results come last, because they fall out of the simple ones.
+
+**1. Light has one speed, and nothing outruns it.**
+The simplest world with a top speed is one that updates in steps. Space is cells, time is frames, and a pattern can move at most one cell per frame. That one cell per frame is the speed of light. We call the stepping a *walk*.
+
+**2. Space has three directions, and they are alike.**
+One frame cannot move a pattern in all three directions at the same instant; it takes them in order. So the world's cycle is three frames, each with the three directions turned one place. Three frames make a *beat*. Each frame is five steps, so a beat is fifteen steps. On a single frame the directions differ. On the beat they are alike.
+*The number:* an interacting particle on the beat slows by 0.0205 per unit of coupling, the same in all three directions to seven figures, with nothing in it that grows with the grid, and one stated setting cancels it. **The geometry forces the speed of light.**
+
+**3. Charge comes in thirds, and thirds are never seen alone.**
+A beat has three frames. A thing read after one frame, or after two, holds a third or two thirds of what a whole-beat read holds: 0.333334 and 0.666666. It is three phases, as in a three-phase power line. A third of charge is one phase. Colour is which turn of the beat a thing rides. A set with one of each colour is a balanced load and keeps a whole charge, which is why whole charges are what we see.
+
+**4. Every particle has an antiparticle.**
+A frame is a travel and then a read. Run it as a read and then a travel and you get the mirror walk, exactly. Antimatter is matter's frame read backward.
+
+**5. There is more matter than antimatter.**
+The excess of one over the other is proportional to how fast the read changes, and exactly zero when it does not change. No change, no matter. A universe that is changing makes more of one than the other. The excess exists because time moves in frames: its size is set by the frame duration, and it would vanish if time were smooth. So the measured excess, if it was made this way, is a measurement of the frame. Where it starts matters: from an empty start below the reheating ceiling it comes out with the wrong sign, and with the heavy states filled at the start it comes out right. The start it needs is a bath at the Planck scale, which is the walk's own first frame.
+*The campaign:* what fills the heavy states at the first frame, and what the walk's earliest epoch leaves in the sky (campaign 117).
+
+**6. Matter comes in one fixed set of particles, repeated.**
+A thing carries a word of five bits: three say which of the beat's steps come before its read, two say which beat. One parity allows sixteen words. Sixteen is one generation of matter. Of 132 candidate sets searched, 4 are consistent, and they are this sixteen, its larger cousin of 27, and their mirrors.
+*The campaign, and the keystone:* why there are three families (campaign 36). The beat's three are colour; the walk does not yet give three generations. When it does, it fixes how the three generations' couplings relate, and that decides the neutrino masses and which heavy state makes the matter.
+
+**7. Things last.**
+A thing is a pattern that closes: it comes back to itself. On the walk a pattern can return only after 1, 2, 3, 4, 6, 8, 16 or 32 frames. A pattern that is not the walk's own costs 7.873 % of itself per beat to hold, and fades when the upkeep stops. A water molecule passed a closure test that was staked before the instrument existed.
+
+**8. Heavy things move slower than light.**
+How fast a pattern moves is set by how long it takes to return. On the frame, patterns that return after 8, 16 or 32 frames move at light's speed, and those that return after 3 or 6 move at 0.816497, the square root of two thirds. On the beat nothing is at rest: the slowest returning pattern moves at 0.255122.
+
+**9. Charge is where in the beat you are read.**
+A pattern held between two reads answers with the share of its own turn it has finished. The values are exact: 1/8, (4 - sqrt 2)/32, (4 + sqrt 2)/32 and their like. No single pattern holds exactly a third; the patterns come in groups of three, and each group read together holds exact thirds. Checked on 2,450 reads.
+
+**10. The speed limit is a setting of the walk, and settings can be turned.**
+Turn the walk a fraction further along one direction, and its speed limit along that direction becomes one plus that fraction. Every pattern inside covers more ground per frame: 0.09 to 0.67 of light's speed per unit of turn, across all 300 cases measured. Momentum does not change. Nothing is pushed. **That is travel faster than light's ordinary speed, with no momentum spent.** Switch the turn on everywhere at once and part of a pattern reflects and retraces its path exactly; light itself does not reflect at all. A ramp of three beats is already too slow to reflect.
+*The campaign:* in the run the turn is applied by a step that reaches across cells. Find the process inside the walk, local to one place, that turns it.
+
+**11. The sky has an edge, and empty space has a weight.**
+These fall out last. The walk has one more direction than the three we see, and a wall across it. With the wall at the horizon the proton is safe in 3,649 of 3,851 versions. A cell two Planck lengths wide holds one unit of information and puts the horizon where it is measured. Dark energy has two portions at every scale: a fixed core, and a priced, organised portion.
+*The campaigns:* which fields count on the wall; the first heat; one set of values for everything at once.
+
+**12. Our world is the special one.**
+The same beat can be cut into smaller steps, and a cut can be read from any of its steps. Each gives the same walk, but a different world. The census counts 2,048. Ours is the coarsest cut, five steps to a frame, read from the frame's own start. Among the cuts read from their own start it pays the highest price. In ours, a particle that interacts slows by `0.0205`. With six, seven or nine steps, it slows by `0.0186`, `0.0184` or `0.0182`. Ours is the only one with a short, exact formula for its number. It is also the only frame that treats left and right the same. In it, light has one top speed in every direction. The other worlds are finer readings of our own beat. We call the whole thing **the weave**.
+*The campaign:* the census prices all 2,048, every cut at every starting point (campaign 113). Does ours stay the highest among the cuts, what does a shifted start pay, and what picks ours?
+
+### How to hold the line
+
+- Say steps 1 to 10 as results. They are measured. Give the number.
+- The geometry of the walk forces the behaviour observed. That is the public wording: "forced by the geometry". ("Locked down" is working shorthand between the research lead and the session; it does not go on a page.) Never write "narrowed", "nearly" or "not yet closed" for the speed of light.
+- Three kinds of statement, kept apart on every page. *Forced by the geometry:* what the walk and the beat give by themselves (the speed of light, the thirds, antimatter, the sixteen, charge between reads, the returns). *Results of the unified theory and the wall across the fifth direction:* where matter was made, the proton, the partner particles, the horizon. *Open questions:* the neutrino masses, which wait on why there are three families, and the temperatures (the first heat), which wait on the walk's first frame. They turn out to be one question, the spectrum of the heavy states. Everything else still being worked is a run in progress, named as a run.
+- Against a smooth universe, count fairly: confirmations of what the theories share count for all of them, and only where they disagree is there a test. The frame is favoured on explanatory economy (it derives the speed of light, the alike directions, the thirds and a matter mechanism without a fitted CP phase), not yet strongly: some results are conditional and no Bayes factor is computed. Its one counterterm, the electron's slowing of `0.0205`, has a size the walk computes, so it is not a free parameter. The tests that separate them are listed in `STEELMAN.md`, "Where the frame and a smooth universe disagree": the neutrino gap ratio `33.361`, the neutrino sum `61.37` meV, proton decay, primordial gravitational waves, charge off the thirds.
+- A public page starts with the walk, in simple English: cells, frames, one cell per frame, three frames to a beat. Then what is derived from it.
+- A campaign is stated as a run owed, with what it will read. It does not weaken the step it follows.
+- Build every explanation in this order, from what can be observed up. Do not open with the wall, the extra direction or the weave; they are where the line arrives.
+- Numbers and records: `STEELMAN.md` and `conformance/`. If a newer run moves a number here, change it here in the same batch.
+
+Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength, as a tower of seven papers, each floor in plain words) and `GANTT3.md` (where the live fronts stand) next.
+
+## Where things are
+
+| path | what |
+|---|---|
+| `engine/` | the Rust workspace: instruments, referees, gates, tests (`engine/crates/holon-*`) |
+| `engine/crates/holon-draw*`, `docs/holon-draw/` | the drawing engine and its browser backends |
+| `conformance/<area>/` | the record: stakes, amendments, rulings, results, run outputs |
+| `lean/` | the Lean 4 project (`lean/CIRISHolon/`); every file checks with zero errors and no `sorry` |
+| `formal/tla/` | the frame's schedule as a state machine (TLA+) |
+| `standard/` | the Holon Situation Language (`HSL-DRAFT.md`, `ciris/hsl/0`, not frozen), which extends the holon declaration (`HOLON-DECL.md`, `ciris/holon-decl/0`), and `tools/holonc.py`, which checks both |
+| `ietf/` | the Internet-Draft; submission is the research lead's |
+| `docs/` | the pages (ladder, unified, explorers) |
+| `archive/<date>/` | root documents that were replaced, whole, with `SHA256SUMS` and a row in `archive/README.md` |
+| `GANTT.md`, `GANTT2.md`, `GANTT3.md` | the graph, the log, where we stand (rewrite GANTT3, do not append) |
+
+## How a campaign runs
+
+1. **Stake first.** Write the stake (carrier, views, gates, plants, kills, branches, the bar) and commit it alone, before any code. Thresholds sit on table cell edges; exactly one branch fires per line.
+2. **Review once.** One adversarial review of the stake by a fresh agent, fixes applied in one pass, then freeze. The reviewer's numerical checks stay off the staked parameter point.
+3. **Instrument.** Rust in the engine crates, so the engine grows. No Python campaign scripts in the repository; Node `.mjs` and bash are fine for harnesses.
+4. **Gates before reads.** Run the gates; a red gate means no staked read is taken. A fault in a gate or an underived bar is fixed by a ruling or an amendment, committed alone before the rerun, saying what was already seen. Tolerances are derived, never widened by hand.
+5. **Plants.** Every gate has a planted fault that it must convict.
+6. **Results.** Lead with the finding and its numbers. Record every branch that fired, met or not, in the conformance record.
+
+The recurring fault of this programme: a constant is a price in a regime. State the regime with every number.
+
+## Kernel and referee
+
+The shipped engine is hand-written WebAssembly text. Rust is the bit-for-bit referee, plus stakes, tests and gates. A kernel tier ships only when it matches the referee and beats it on the staked benchmark.
+
+## Writing
+
+- Plain statements. State a discovery as a discovery; open questions are campaigns, not caveats.
+- A review opens a run. It does not withdraw a claim. Do not drop or downgrade a prediction, relabel a met stake, remove a claim or reverse a position without asking the research lead.
+- Misses live in git history and the conformance records, not in code, Lean, the site or root documents.
+- Root documents are not appended to with dated notes: move the file whole to `archive/<date>/` and write it fresh.
+- Arriving at another programme's result is a convergent finding, credited to them. A hit is our own stake met. Before a result is called new, read `PRIOR_ART.md` for it and search again; before a note or paper leaves the repository, check each of its claims against `PRIOR_ART.md` line by line.
+- Reports teach: smallest piece first, in words that can be retold. Captions on the pages are middle-school English.
+- No durations for proposed work; enumerate the tasks.
+
+## Building and running
+
+From `engine/`, one target directory per worktree, and share the machine:
+
+```
+RUSTC_WRAPPER= CARGO_TARGET_DIR=<your target dir> CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0 nice cargo build --release -p <crate>
+```
+
+Run long jobs under `nice -n 19` with a bounded thread count, one at a time. Where the machine has a job scheduler, every build and run goes through it, and the literal scheduler command goes into every subagent's brief. Keep 30 GB of disk free. Stop a subagent on its first resource breach.
+
+Lean: check one file at a time, from `lean/`, with `lake env lean CIRISHolon/<File>.lean`. Do not run `lake build`.
+
+Work in a git worktree, not the main checkout: other sessions keep work in progress there.
+
+## Before a merge
+
+From `engine/`:
+
+```
+python3 ../standard/tools/holonc.py --check --vectors
+cargo run -q --release -p holon-draw-ladder --example rungs_dump > rungs.tsv
+python3 ../standard/tools/holonc.py --ladder rungs.tsv --vectors --check
+node ../docs/ladder/end_smoke.mjs
+```
+
+plus the builds, tests and gates of every crate touched. Declarations quote root documents verbatim, so run `holonc` after any root-document edit. Files pinned by a declaration (for example `holon-baryo/src/walk.rs`) stay byte-identical unless the declaration is updated with them.
+
+CI is light by default: a push or a pull request runs the gates that are not cargo calls, plus the cargo gates of the crates a pull request touches, and the Lean build only when `lean/` or `formal/` changed. The run of every gate is by hand (`gh workflow run verify -f full=true`); use it sparingly, the runners are shared. Merge on local checks; do not wait on CI. Batch work into one pull request, push once, and cancel superseded runs. Push only on the research lead's word.
+
+The CI gate forbids the string of a session scratch path in committed `*.py`, `*.sh`, `*.rs` under `conformance/`. Shell deletions with variables use the `"${VAR:?}"` form.
+
+## What is the research lead's alone
+
+Freezing or signing the declaration standard, a new family or kind, the Internet-Draft submission, any outward post (issues, pull requests or messages to other projects, registrations), rulings on blind stakes, and publishing to the website. Blind stakes stay blind: do not open a sealed record to check a number.
+
+Never create accounts, enter credentials, or put private details into requests to outside services.

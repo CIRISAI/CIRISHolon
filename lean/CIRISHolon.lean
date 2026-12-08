@@ -35,5 +35,11 @@ import CIRISHolon.SceneCharge
 import CIRISHolon.SceneRhythm
 import CIRISHolon.Drive
 import CIRISHolon.StraightLine
+import CIRISHolon.Locks
+import CIRISHolon.ChipLimits
 import CIRISHolon.OffsetWalk
+import CIRISHolon.Forced
+import CIRISHolon.Read
+import CIRISHolon.OneClass
+import CIRISHolon.Ripples
 import CIRISHolon.Tower

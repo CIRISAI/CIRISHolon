@@ -1,0 +1,3 @@
+GATE G-COUNT5 FAIL level 5 Spec { m_dir: 15, ng_dir: 6, panel: 0.25, ng_in: 6, m_wedge: 15, ng_wedge: 6, drop_cell: false, shift_u: false }: 221184 directions (want 311904), 432 radial points per direction (want 450; 0 = not constant), 95551488 points (want 140356800)
+PF GATE G-COUNT5 FAIL
+GATE G-F5-VOLUME-GEOMETRY PASS volume of F on level 5's points 4.9596831808 (want 4.95968318 to 1e-8; the run's own volume is read from `run 5`)

@@ -1,0 +1,6 @@
+engine's own unification (two measured couplings): M_U 1.4938e16 1/alpha_U 25.1789
+  check: 1/alpha_em 127.9583 sin2 0.23124 alpha_s 0.11959 y_U 0.6006
+M_U 1.4938e16: 1/alpha_U 25.1761 1/alpha_em 127.9510 sin2 theta_W 0.23123 (measured 0.23122) alpha_s 0.11963 (measured 0.1180) y_U 0.6007
+M_U 1.3530e16: 1/alpha_U 25.2511 1/alpha_em 127.9510 sin2 theta_W 0.23165 (measured 0.23122) alpha_s 0.11793 (measured 0.1180) y_U 0.5987
+M_U 1.0800e16: 1/alpha_U 25.4216 1/alpha_em 127.9510 sin2 theta_W 0.23261 (measured 0.23122) alpha_s 0.11423 (measured 0.1180) y_U 0.5944
+M_U 1.8600e16: 1/alpha_U 25.0099 1/alpha_em 127.9510 sin2 theta_W 0.23030 (measured 0.23122) alpha_s 0.12359 (measured 0.1180) y_U 0.6053

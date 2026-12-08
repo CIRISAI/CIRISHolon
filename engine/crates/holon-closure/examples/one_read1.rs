@@ -1674,6 +1674,111 @@ fn g0_l12(plant: bool) -> bool {
     gate(if plant { "G0 (iii) L = 12 under A4-P1 (must be RED)" } else { "G0 (iii) L = 12" }, worst <= 1.0)
 }
 
+/// Scratch for SPEC_S1X amendment 6 (draft): the read's axis per beat on lane R, landed on the referee (platform mode, the instrument's
+/// `Block` mutated in place as `lane4_point` does), off every staked point: `L = 9`, place 1, V-C, `d = +1`, `h = 3/512`, 64 periods,
+/// `eps = 3e-3` about `(0, 1, -1)/sqrt 2`, the first three modes off the cone, the three class states. Prints, per plant, the first
+/// period whose RHO differs in any bit from the clean path, the largest |dF| over the periods and `|dRHO|_F` at the last period.
+fn axis6_scratch() {
+    use moving_read::{Block, Carrier, Plane, C};
+    let l = 9usize;
+    let (h, eps, periods) = (3.0 / 512.0, 3e-3, 64usize);
+    let subs = Carrier::Vc { start: 0 }.subs();
+    let plane = Plane { c: 0.0, d: 1.0 };
+    let n0 = moving_read::diag();
+    let r2 = std::f64::consts::FRAC_1_SQRT_2;
+    let w = [0.0, r2, -r2];
+    let turned = |t: f64| -> [f64; 3] {
+        let th = eps * t;
+        let (sn, c) = th.sin_cos();
+        let wxn = [w[1] * n0[2] - w[2] * n0[1], w[2] * n0[0] - w[0] * n0[2], w[0] * n0[1] - w[1] * n0[0]];
+        let wd = dot3(w, n0);
+        [0, 1, 2].map(|i| n0[i] * c + wxn[i] * sn + w[i] * wd * (1.0 - c))
+    };
+    let modes: Vec<[f64; 3]> = (0..l * l * l)
+        .map(|i| mode_k(i, l))
+        .filter(|k| {
+            let q = beat_from_n(&subs, *k, 1.0);
+            dot3([q[1], q[2], q[3]], [q[1], q[2], q[3]]).sqrt() > CONE_BAR
+        })
+        .take(3)
+        .collect();
+    // axis schedule per plant: Some(axis) is written before the read of beat b; None leaves the block's axis as it is
+    let sched = |plant: &str, b: usize| -> Option<[f64; 3]> {
+        match plant {
+            "clean" => Some(turned(b as f64)),
+            "not_turned" => if b == 32 { None } else { Some(turned(b as f64)) },
+            "sign" => Some(turned(-(b as f64))),
+            "off_by_one" => Some(turned((b + 1) as f64)),
+            "eps0_axis" => Some(n0),
+            "eps0_plain" => None,
+            _ => Some(turned(b as f64)),
+        }
+    };
+    let run = |k: [f64; 3], lc: usize, plant: &str| -> (Vec<Vec<C>>, Vec<f64>) {
+        let mut blk = Block::new(l, k, subs.clone(), 1, n0);
+        let u = blk.band_plus().unwrap();
+        let m3 = 2 * l / 3;
+        let mut psi = vec![C::ZERO; blk.dim()];
+        for r in 0..3 {
+            let ph = C::cis(-2.0 * PI / 3.0 * (lc * r) as f64);
+            let qi = (r * m3) % blk.qs.len();
+            psi[2 * qi] += ph * u[0];
+            psi[2 * qi + 1] += ph * u[1];
+        }
+        let nn = moving_read::vnorm(&psi);
+        for x in psi.iter_mut() {
+            *x = x.scale(1.0 / nn);
+        }
+        let mut rho = blk.pure_vec(&psi);
+        let (mut rhos, mut fs) = (vec![], vec![]);
+        for b in 0..periods {
+            if let Some(nb) = sched(plant, b) {
+                blk.n_axis = nb;
+                blk.sn = moving_read::pauli_dot(nb);
+                if plant == "zero_rho" {
+                    for x in rho.iter_mut() {
+                        *x = C::ZERO;
+                    }
+                }
+            }
+            let sigma = plane.sigma(&blk.subs, blk.place, b, blk.l);
+            blk.read(&mut rho, moving_read::Channel::A, sigma, h);
+            blk.walk(&mut rho);
+            fs.push(blk.fidelity_vec(&rho, &psi));
+            rhos.push(rho.clone());
+        }
+        (rhos, fs)
+    };
+    println!("=== SPEC_S1X amendment 6 scratch: L = 9, place 1, d = +1, h = 3/512, 64 periods, eps = 3e-3 about (0,1,-1)/sqrt2; 3 modes x 3 class states");
+    let diff = |a: &(Vec<Vec<C>>, Vec<f64>), b: &(Vec<Vec<C>>, Vec<f64>)| -> (Option<usize>, f64, f64) {
+        let mut first = None;
+        let mut df = 0.0f64;
+        for t in 0..periods {
+            let same = a.0[t].iter().zip(b.0[t].iter()).all(|(x, y)| x.re.to_bits() == y.re.to_bits() && x.im.to_bits() == y.im.to_bits());
+            if !same && first.is_none() {
+                first = Some(t);
+            }
+            df = df.max((a.1[t] - b.1[t]).abs());
+        }
+        let fro = a.0[periods - 1].iter().zip(b.0[periods - 1].iter()).map(|(x, y)| (x.re - y.re).powi(2) + (x.im - y.im).powi(2)).sum::<f64>().sqrt();
+        (first, df, fro)
+    };
+    for (mi, k) in modes.iter().enumerate() {
+        for lc in 0..3 {
+            let clean = run(*k, lc, "clean");
+            let e0a = run(*k, lc, "eps0_axis");
+            let e0p = run(*k, lc, "eps0_plain");
+            let (f0, d0, r0) = diff(&e0a, &e0p);
+            let mut line = format!("  mode {} class {}: eps = 0, axis written every beat against no write: first differing period {:?}, |dF| {:.3e}, |dRHO|_F {:.3e};", mi, lc, f0, d0, r0);
+            for plant in ["not_turned", "sign", "off_by_one", "zero_rho"] {
+                let (f, d, r) = diff(&run(*k, lc, plant), &clean);
+                line += &format!(" {}: first {:?}, |dF| {:.3e}, |dRHO|_F {:.3e};", plant, f, d, r);
+            }
+            println!("{}", line);
+        }
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let what = args.get(1).map(|s| s.as_str()).unwrap_or("all");
@@ -1699,6 +1804,9 @@ fn main() {
     }
     if what == "records" {
         records();
+    }
+    if what == "axis6" {
+        axis6_scratch();
     }
     if what == "g0l12" {
         ok &= g0_l12(false);

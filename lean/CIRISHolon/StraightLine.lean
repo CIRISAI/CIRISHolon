@@ -1445,6 +1445,36 @@ theorem sigma_fixed_lone_third (k : Axis → ℝ) (h : sigma k = k) (hk : Phi k 
   rw [← h1, h0]
   ring
 
+/-- The momentum `(0, 0, π/2)`, on the walk's own `π/4` grid (`32`-lattice
+    `m = (0, 0, 8)`). -/
+noncomputable def kHalf : Axis → ℝ := fun a => if a = 2 then Real.pi / 2 else 0
+
+/-- **A lone word off the diagonal that holds exactly a third.** At `(0, 0, π/2)`,
+    whose colour group has three members, the whole turn is `6` and one word read
+    alone holds `2` after one frame and `4` after two: exactly `1/3` and `2/3`. It
+    lies on the surface of `lone_third_iff`, and it is not one of the 108 held
+    patterns of `conformance/omega/HELD_CHARGE1_RESULTS.md`. -/
+theorem lone_third_off_diagonal :
+    sigma kHalf ≠ kHalf ∧ Phi kHalf = 6 ∧ share kHalf 5 = 1 / 3 ∧ share kHalf 10 = 2 / 3 := by
+  have e0 : kHalf 0 = 0 := by simp [kHalf]
+  have e1 : kHalf 1 = 0 := by simp [kHalf]
+  have e2 : kHalf 2 = Real.pi / 2 := by simp [kHalf]
+  have h2 : Real.cos (2 * (Real.pi / 2)) = -1 := by
+    rw [show 2 * (Real.pi / 2) = Real.pi by ring]
+    exact Real.cos_pi
+  have hP : Phi kHalf = 6 := by
+    rw [Phi_eq, e0, e1, e2, Real.cos_zero, Real.cos_pi_div_two]
+    norm_num
+  refine ⟨?_, hP, ?_, ?_⟩
+  · intro h
+    have h0 := congrFun h 0
+    rw [sigma_zero, e2, e0] at h0
+    linarith [Real.pi_pos]
+  · rw [share, hP, cum_five, e0, e1, e2, h2, Real.cos_zero]
+    norm_num
+  · rw [share, hP, cum_ten, e0, e1, e2, h2, mul_zero, Real.cos_zero, Real.cos_pi_div_two]
+    norm_num
+
 /-- The wave of lattice indices `[4, 8, 28]`
     (`conformance/omega/held_charge1/exact_32.txt`, mode 5). -/
 def modeA : Axis → ℝ

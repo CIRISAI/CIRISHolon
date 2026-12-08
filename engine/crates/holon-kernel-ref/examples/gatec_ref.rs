@@ -86,23 +86,37 @@ fn xc2_j() -> bool {
     let mut worst_ratio = 0.0f64;
     let mut worst_diff = 0.0f64;
     let mut cases = 0;
+    let mut nonfinite = 0usize;
     let mut run = |l: i64, r: i64, axis: usize, state: u32, rule: i32, drop: i64, mb: i64, mc: i64, par: &Par| {
         let (a, n) = rc::chain_matrix(&Kernel, l, r, axis, false, state, rule, par, mb, mc, drop);
         let re: Vec<f64> = a.iter().map(|z| z.0).collect();
         let im: Vec<f64> = a.iter().map(|z| z.1).collect();
         let mut aj: Vec<C> = a.clone();
         let (mut ev, sw, nj) = rc::jacobi_herm(&mut aj, n);
-        ev.sort_by(|x, y| x.partial_cmp(y).unwrap());
         let eq = eig_herm(&re, &im, n);
+        let finite = ev.iter().all(|x| x.is_finite()) && eq.iter().all(|x| x.is_finite());
+        ev.sort_by(f64::total_cmp);
         let nf = n as f64;
         let bar = (8.0 * nj as f64 + (2.0 * nf - 2.0) * (8.0 * nf + 8.0) + 8.0 * 200.0 * (2.0 * nf) * (2.0 * nf)) * u * nf.sqrt();
-        let d = ev.iter().zip(eq.iter()).map(|(x, y)| (x - y).abs()).fold(0.0, f64::max);
+        let d = if finite {
+            ev.iter().zip(eq.iter()).map(|(x, y)| (x - y).abs()).fold(0.0, f64::max)
+        } else {
+            f64::NAN
+        };
         cases += 1;
-        worst_diff = worst_diff.max(d);
-        worst_ratio = worst_ratio.max(d / bar);
-        if d > bar || sw >= 64 || ev.len() != eq.len() {
+        if finite {
+            worst_diff = worst_diff.max(d);
+            worst_ratio = worst_ratio.max(d / bar);
+        } else {
+            nonfinite += 1;
+        }
+        if !finite || d > bar || sw >= 64 || ev.len() != eq.len() {
             ok = false;
-            println!("  RED L={l} R={r} axis={axis} state={state} rule={rule} drop={drop} ({mb},{mc}): diff {d:.3e} bar {bar:.3e} sweeps {sw}");
+            if !finite {
+                println!("  RED L={l} R={r} axis={axis} state={state} rule={rule} drop={drop} ({mb},{mc}): non-finite eigenvalue bar {bar:.3e} sweeps {sw}");
+            } else {
+                println!("  RED L={l} R={r} axis={axis} state={state} rule={rule} drop={drop} ({mb},{mc}): diff {d:.3e} bar {bar:.3e} sweeps {sw}");
+            }
         }
     };
     for &r in &[3i64, 8] {
@@ -122,7 +136,11 @@ fn xc2_j() -> bool {
     for &(mb, mc) in &[(0i64, 0i64), (37, 101), (72, 3)] {
         run(144, 64, 0, 2, 0, -1, mb, mc, &Par::default());
     }
-    println!("XC2 (J) Jacobi against cell.rs eig_herm on {cases} chain matrices (n up to 128): largest difference {worst_diff:.3e}, largest diff/bar {worst_ratio:.3e}  {}", if ok { "GREEN" } else { "RED" });
+    if nonfinite > 0 {
+        println!("XC2 (J) Jacobi against cell.rs eig_herm on {cases} chain matrices (n up to 128): largest difference {worst_diff:.3e}, largest diff/bar {worst_ratio:.3e}, {nonfinite} non-finite  {}", if ok { "GREEN" } else { "RED" });
+    } else {
+        println!("XC2 (J) Jacobi against cell.rs eig_herm on {cases} chain matrices (n up to 128): largest difference {worst_diff:.3e}, largest diff/bar {worst_ratio:.3e}  {}", if ok { "GREEN" } else { "RED" });
+    }
     ok
 }
 

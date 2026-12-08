@@ -144,7 +144,10 @@ The sources are opened in
     shapes, run twice and byte-identical; nine of nine plants caught). ONE-READ-1's operator-form row of floor 4
     is read on it. Amendment 6 (`845d1195`) adds the read's axis per beat,
     `sxr_axis`, for the turned-axis line of campaign 131: seven gates, every bar exact, ten of thirteen plants
-    landed on the referee in kernel mode off every staked point and three landed at named build steps.
+    landed on the referee in kernel mode off every staked point and three landed at named build steps. Amendment 6 is
+    certified with the device, outcome (a) (`dc3ee788`, kernel `c2e47b50`): XA0 to XA6 green; stage a's 17,063 calls
+    and amendment 5's 13,312 bit for bit with the kernel at six launch shapes; R6's 15,904 records of 15,904; XA-P6d
+    convicted on the device (193 of 658 calls differ) and every kernel plant XA-P1 to XA-P12 caught.
   - **TS** (`kernel/ts-build`): steps 1 and 2 certified (`219764a9`): the referee reproduces the frozen instrument
     with 0 differences, its bars are met at `2.2e-4` of the bar, and three plants are caught. The kernel step is
     building.
@@ -159,7 +162,7 @@ The sources are opened in
   outside git under `ONE_READ1_RULING_LOGS.md` on `omega/one-read1-hosts`). WC's amendment 3
   (`SPEC_WC_AMEND3.md`, `69bb24a6`) restaked amendment 2's one uncaught plant on matrices with all nine entries
   nonzero, and it is caught on the kernel and on the lane; WC's letter is in, (a). TS's kernel is built and its pins written; its kernel gates are running.
-  Next: lane R's rows and its amendment 6 letter, WC's rows on kernel `6fe2bdea`, TS's kernel, device steps and letter,
+  Next: lane R's rows, WC's rows on kernel `6fe2bdea`, TS's kernel, device steps and letter,
   each tier's rows as its letters land, then the stake's branches, read once.
 - **80. The heavy states from a late start.** Deliverable: the walk started at a bath temperature of `4.8e15` GeV with
   no heavy states present, and the excess it leaves (with campaign 74). The excess is fixed near one-eighth of the

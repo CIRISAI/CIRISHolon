@@ -19,7 +19,7 @@ const plant = args.includes('--plant') ? args[args.indexOf('--plant') + 1] : '';
 const want = args.includes('--scripts') ? args[args.indexOf('--scripts') + 1].split(',') : ['trig', 'block', 'read', 'refuse'];
 mkdirSync(outDir, { recursive: true });
 const say = (s) => console.log(s);
-const ROOTS_R = 'sxr_subs_s,sxr_block_s,sxr_pure_s,sxr_rho_set_s,sxr_walk_s,sxr_fid_s,sxr_read_l1,r_read_a2,r_read_a3,sxr_deriv_s,sxr_fid_out_s,sxr_branch_s,a_exp,export:l1_sin,export:l1_cos';
+const ROOTS_R = 'sxr_subs_s,sxr_block_s,sxr_pure_s,sxr_rho_set_s,sxr_walk_s,sxr_fid_s,sxr_read_l1,r_read_a2,r_read_a3,sxr_deriv_s,sxr_fid_out_s,sxr_branch_s,a_exp,export:l1_sin,export:l1_cos,sxr_kread_s,sxr_axis_s'; // amendment 6: the regenerated leaves (XA4)
 const SHAPES = [[64, 1, 1], [128, 0, 1], [256, 127, 1], [1024, 0, 1], [256, 0, 2], [128, 0, 5]];
 const wasm = join(kdir, 'kernel.wasm');
 

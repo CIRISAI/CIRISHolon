@@ -26,6 +26,8 @@ enum { OP_SUBS, OP_BLOCK, OP_VEC, OP_PURE, OP_RHOSET, OP_WALK, OP_READ, OP_FID, 
        OP_PINRHO, OP_PINOUT, OP_PINBQ, OP_PINPHI, OP_PINVEC, OP_EXP, OP_SIN, OP_COS,
        // amendment 5: sxr_kread, one launch (i0 = sigma2, f[0] = c0, f[1] = s1); 20 and 21 are amendment 6's OP_AXIS and OP_PINAX
        OP_KREAD = 19,
+       // amendment 6: sxr_axis, one launch phase (f[0..2] = n0, n1, n2); the host op pinax
+       OP_AXIS = 20, OP_PINAX = 21,
        // the host's pins of stage k: the scratch (A, K0, K1) digested, RHO in full
        OP_PINSCR = 22, OP_PINRHOFULL = 23, OP_NONE = -1 };
 struct Call { int op, i0, i1; double f[6]; };
@@ -67,6 +69,13 @@ __global__ void __launch_bounds__(1024) sxr_launch(int phase, long long lo, long
         case OP_COS: rf = SX_EXPORT_l1_cos(fl, sl, c.f[0]); break;
 #ifdef SXR_KREAD
         case OP_KREAD: ri = (int)sx_sxr_kread_s(fl, sl, HEADR, (uint32_t)c.i0, c.f[0], c.f[1]); break;
+#endif
+#ifdef SXR_AXIS
+#ifdef PLANT_XAP6D
+        case OP_AXIS: ri = (int)sx_sxr_axis_s(fl, sl, HEADR, c.f[0], c.f[2], c.f[1]); break; // plant XA-P6d: n1 stored at 56, n2 at 48
+#else
+        case OP_AXIS: ri = (int)sx_sxr_axis_s(fl, sl, HEADR, c.f[0], c.f[1], c.f[2]); break;
+#endif
 #endif
         default: break; // host-side calls (VEC, pins) and SUBS's data: nothing on the device
       }
@@ -161,10 +170,11 @@ static int calls_mode(int argc, char **argv) {
         case OP_PINVEC: { auto w = W(s, 0x3000, 2 * (size_t)n); for (size_t i = 0; i < w.size(); i++) { if (i) res += " "; res += hx(canon(w[i])); } break; }
         case OP_PINSCR: { size_t m = 2 * (size_t)n * n; auto a = W(s, 0x90000, m), k0 = W(s, 0xA0000, m), k1 = W(s, 0xB0000, m);
           a.insert(a.end(), k0.begin(), k0.end()); a.insert(a.end(), k1.begin(), k1.end()); res = hx(fnv(a.data(), a.size())); break; }
+        case OP_PINAX: { if (H32(s, 28)) { auto w = W(s, 40, 3); char b[64]; snprintf(b, sizeof b, "%016llx %016llx %016llx", (unsigned long long)w[0], (unsigned long long)w[1], (unsigned long long)w[2]); res = b; } else res = "0"; break; }
         case OP_PINRHOFULL: { auto w = W(s, 0x10000, 2 * (size_t)n * n); for (size_t i = 0; i < w.size(); i++) { if (i) res += " "; res += hx(canon(w[i])); } break; }
         default: res = std::to_string(hri[s]); break;
       }
-      bool dev = !(c.op == OP_VEC || (c.op >= OP_PINRHO && c.op <= OP_PINVEC) || c.op == OP_PINSCR || c.op == OP_PINRHOFULL);
+      bool dev = !(c.op == OP_VEC || (c.op >= OP_PINRHO && c.op <= OP_PINVEC) || c.op == OP_PINSCR || c.op == OP_PINRHOFULL || c.op == OP_PINAX);
       if (dev && hfl[s]) res = "FLAG";
       out[s].push_back(res + "\t" + std::to_string(H32(s, 4)));
     }

@@ -1,0 +1,5 @@
+grace-sched: 153323-c5e51e queued: holon:ripples lanes step2 build wasm, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 153323-c5e51e running (cap 2.5 GB, KSM merge on): bash engine/kernel/build.sh engine/kernel/src engine/kernel/kernel.wasm
+size_bytes=227695
+imports=0
+grace-sched: 153323-c5e51e done: rc 0, 0 s, need 0 GB (memory.peak 0.01, estimate 1)

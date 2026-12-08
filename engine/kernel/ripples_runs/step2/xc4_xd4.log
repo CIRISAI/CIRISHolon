@@ -1,0 +1,287 @@
+grace-sched: 153426-d3cdfe queued: holon:ripples lanes step2 XC4 XD4, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 153426-d3cdfe running (cap 5.5 GB, KSM merge on): bash -c 
+set -u
+T=/home/emoore/CIRISHolon/.claude/wt-ripples-lanes/target
+cd engine
+RUSTC_WRAPPER= CARGO_TARGET_DIR="$T" CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0 nice -n 19 cargo build -q --release -p h
+warning: unused variable: `d`
+   --> crates/holon/src/cyclo.rs:180:13
+    |
+180 |         let d = self.c.len();
+    |             ^ help: if this is intentional, prefix it with an underscore: `_d`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `last_delta` is never read
+   --> crates/holon-chem/src/density_embed.rs:254:26
+    |
+254 |     let mut last_delta = f64::INFINITY;
+    |                          ^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `theta` is never read
+   --> crates/holon-chem/src/heitler_london.rs:695:10
+    |
+695 |     let (mut theta, mut x, mut res) = (0.0f64, vec![0.0f64; n], f64::IN...
+    |          ^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `x` is never read
+   --> crates/holon-chem/src/heitler_london.rs:695:21
+    |
+695 |     let (mut theta, mut x, mut res) = (0.0f64, vec![0.0f64; n], f64::IN...
+    |                     ^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `res` is never read
+   --> crates/holon-chem/src/heitler_london.rs:695:28
+    |
+695 |     let (mut theta, mut x, mut res) = (0.0f64, vec![0.0f64; n], f64::IN...
+    |                            ^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `last_delta` is never read
+  --> crates/holon-chem/src/seam.rs:55:26
+   |
+55 |     let mut last_delta = f64::INFINITY;
+   |                          ^^^^^^^^^^^^^
+   |
+   = help: maybe it is overwritten before being read?
+
+warning: value assigned to `monomers` is never read
+  --> crates/holon-chem/src/seam.rs:56:24
+   |
+56 |     let mut monomers = Vec::new();
+   |                        ^^^^^^^^^^
+   |
+   = help: maybe it is overwritten before being read?
+
+warning: variable `cA` should have a snake case name
+   --> crates/holon-chem/src/heitler_london.rs:853:13
+    |
+853 | ...   let cA = st.sa.sol.vector[ja * spa.strides[0] + ka * spa.strides[...
+    |           ^^ help: convert the identifier to snake case: `c_a`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: variable `cB` should have a snake case name
+   --> crates/holon-chem/src/heitler_london.rs:854:13
+    |
+854 | ...   let cB = st.sb.sol.vector[jb * spb.strides[0] + kb * spb.strides[...
+    |           ^^ help: convert the identifier to snake case: `c_b`
+
+warning: function pointer comparisons do not produce meaningful results since their addresses are not guaranteed to be unique
+   --> crates/holon-chem/src/tower.rs:357:5
+    |
+355 | #[derive(Clone, Debug, PartialEq)]
+    |                        --------- in this derive macro expansion
+356 | pub struct ClassicalPotentialOp {
+357 |     pub pair_energy_fn: Option<fn(r: f64) -> f64>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: the address of the same function can vary between different codegen units
+    = note: furthermore, different functions could have the same address after being merged together
+    = note: for more information visit <https://doc.rust-lang.org/nightly/core/ptr/fn.fn_addr_eq.html>
+    = note: `#[warn(unpredictable_function_pointer_comparisons)]` on by default
+
+warning: function pointer comparisons do not produce meaningful results since their addresses are not guaranteed to be unique
+   --> crates/holon-chem/src/tower.rs:480:5
+    |
+478 | #[derive(Clone, Debug, PartialEq)]
+    |                        --------- in this derive macro expansion
+479 | pub struct RingPolymerOp {
+480 |     pub pair_energy_fn: Option<fn(r: f64) -> f64>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: the address of the same function can vary between different codegen units
+    = note: furthermore, different functions could have the same address after being merged together
+    = note: for more information visit <https://doc.rust-lang.org/nightly/core/ptr/fn.fn_addr_eq.html>
+
+warning: constant `R_GAS_SI` is never used
+  --> crates/holon-render/src/km_world.rs:48:7
+   |
+48 | const R_GAS_SI: f64 = 8.314_462_618; // J / (mol * K)
+   |       ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `P_ATM_PA` is never used
+  --> crates/holon-render/src/km_world.rs:49:7
+   |
+49 | const P_ATM_PA: f64 = 101_325.0; // Pa / atm
+   |       ^^^^^^^^
+
+warning: unused variable: `pl`
+   --> crates/holon-unify/src/lorentz.rs:962:9
+    |
+962 |     let pl = add3(p, l);
+    |         ^^ help: if this is intentional, prefix it with an underscore: `_pl`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/holon-unify/src/masses.rs:181:9
+    |
+181 |     let mut seg = |a: &mut f64, lm: &mut f64, from: f64, to: f64, nf: f64| {
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable pattern
+   --> crates/holon-unify/src/boundary.rs:484:13
+    |
+484 |             Err(e) => Err(e),
+    |             ^^^^^^ no value can reach this
+    |
+note: multiple earlier patterns match some of the same values
+   --> crates/holon-unify/src/boundary.rs:484:13
+    |
+480 |             Err(Refuse::OutOfRange(_)) => Ok(1.0),
+    |             -------------------------- matches some of the same values
+...
+483 |             Err(Refuse::NotFinite(_)) => Ok(1.0),
+    |             ------------------------- matches some of the same values
+484 |             Err(e) => Err(e),
+    |             ^^^^^^ collectively making this unreachable
+    = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `holon_baryo::walk::*`
+ --> kernel/frozen/two_sector1/spans/src/x_dilated.rs:2:5
+  |
+2 | use holon_baryo::walk::*;
+  |     ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `holon_baryo::walk::*`
+ --> kernel/frozen/two_sector1/spans/src/x_sixteen.rs:2:5
+  |
+2 | use holon_baryo::walk::*;
+  |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `holon_baryo::walk::*`
+ --> kernel/frozen/two_sector1/spans/src/x_words.rs:2:5
+  |
+2 | use holon_baryo::walk::*;
+  |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: unnecessary parentheses around assigned value
+   --> crates/holon-kernel-ref/src/loop1.rs:481:17
+    |
+481 |         let q = ((((sa[0] + sa[1]) + sa[2]) - (((sa[0] * sa[1]) + (sa[0] * sa[2])) + (sa[1] * sa[2]))) + ((sa[0] * sa[1]) * sa[2]));
+    |                 ^                                                                                                                 ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+481 -         let q = ((((sa[0] + sa[1]) + sa[2]) - (((sa[0] * sa[1]) + (sa[0] * sa[2])) + (sa[1] * sa[2]))) + ((sa[0] * sa[1]) * sa[2]));
+481 +         let q = (((sa[0] + sa[1]) + sa[2]) - (((sa[0] * sa[1]) + (sa[0] * sa[2])) + (sa[1] * sa[2]))) + ((sa[0] * sa[1]) * sa[2]);
+    |
+
+warning: unnecessary parentheses around assigned value
+   --> crates/holon-kernel-ref/src/loop1.rs:605:29
+    |
+605 |                     let w = (((((k.gw[i] * k.gw[j]) * k.gw[kk]) * h[0]) * h[1]) * h[2]);
+    |                             ^                                                         ^
+    |
+help: remove these parentheses
+    |
+605 -                     let w = (((((k.gw[i] * k.gw[j]) * k.gw[kk]) * h[0]) * h[1]) * h[2]);
+605 +                     let w = ((((k.gw[i] * k.gw[j]) * k.gw[kk]) * h[0]) * h[1]) * h[2];
+    |
+
+warning: unused import: `beat_from_n`
+ --> crates/holon-kernel-ref/src/walkr/record.rs:5:13
+  |
+5 | use super::{beat_from_n, block_vec, clear_refused, take_refused, Block, Channel, Mode, C};
+  |             ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+XK0 (xr4) (xg4) pins pins.sha256 pins.json: byte-identical
+XK0 (xr4) (xg4) pins pins1r.sha256 src/a1_table1r.wat: byte-identical
+XK0 (xr4) (xg4) pins pins1r.sha256 pins1r.json: byte-identical
+XK0 (xr4) (xg4) pins pins2.sha256 pins2.json: byte-identical
+XK0 (xr4) (xg4) pins pins2.sha256 src/91_table2.wat: byte-identical
+XK0 (xr4) (xg4) pins pins3.sha256 pins3.json: byte-identical
+XK0 (xr4) (xg4) pins pins3.sha256 src/61_table3.wat: byte-identical
+XK0 (xr4) (xg4) pins pins3n.sha256 pins3n.json: byte-identical
+XK0 (xr4) (xg4) pins pins3n.sha256 src/96_table3n.wat: byte-identical
+XK0 (xr4) (xg4) pins pins3p.sha256 src/62_table3p.wat: byte-identical
+XK0 (xr4) (xg4) pins pins3p.sha256 pins3p.json: byte-identical
+XK0 (xr4) (xg4) pins pins4.sha256 pins4.json: byte-identical
+XK0 (xr4) (xg4) pins pins4.sha256 src/98_table4.wat: byte-identical
+XK0 (xr4) (xg4) pins pinsl1.sha256 pinsl1.json: byte-identical
+XK0 (xr4) (xg4) pins pinsl1.sha256 src/b1_table_l1.wat: byte-identical
+XK0 (xr4) (xg4) regenerated committed pins and tables changed in git: 0
+XK0 (xr4) (xg4) kernel.wasm sha256 86a2e2dcc469ea647ca24b9d92e99db0070a10307d921a87e6198c588c69e39d
+XK0 (xr4) (xg4) gate gate.mjs: rc 0; K8 kernel: size_bytes=227695 min_mean_frame1_ms=0.006624 (straight, a=0.9, 20 repeats)
+XK0 (xr4) (xg4) gate gate1r.mjs: rc 0; S1R: 6 of 6 gates green
+XK0 (xr4) (xg4) gate gate2.mjs: rc 0; G9 cost: wasm_bytes=227695 us_per_g_frame1=1.5 (straight2(1), best of 5)
+XK0 (xr4) (xg4) gate gate3.mjs: rc 0; J8 cost: wasm_bytes=227695 us_per_w3_frame1=2087.4 (straight3, best of 5) us_per_w3_frame1_marks_suppressed=2005.7 (w3_set_budget(1, 262144))
+XK0 (xr4) (xg4) gate gate3n.mjs: rc 0; N8 cost: wasm_bytes=227695
+XK0 (xr4) (xg4) gate gate3p.mjs: rc 1; Q8 original fine m2 at frame 12: 91.52936660, 92.07732699, 93.01650106 spread=0.016248; equal to pins.orig12_m2 by bits
+XK0 (xr4) (xg4) gate gate3p.mjs: in its recorded state (branch (b): Q5 red, the line equal to S1P_RESULTS.md's)
+XK0 (xr4) (xg4) gate gate4.mjs: rc 0; A9 cost: wasm_bytes=227695 acuity4_run_ms=228
+XK0 (xr4) (xg4) gate gatel1.mjs: rc 0; L1 kernel gates: PASS
+XK0 (xr4) (xg4) gate gatex.mjs: rc 0; XG1 GREEN
+XK0 (xr4) (xg4) GREEN
+XK0 (xr4) pins pinsx.sha256 pinsx.json: byte-identical
+XK0 (xr4) pins pinsx.sha256 src/d4_table_s1x.wat: byte-identical
+XK0 (xr4) lane M's pins and table changed in git: 0
+XK0 (xr4) regime: imports 0, memory.grow 0, (memory (export "memory") 950 950)
+XK0 (xr4) GREEN
+XK0 pinsr.json regenerated: byte-identical with git (01bd126a)
+XK0 src/d5_table_s1x_r.wat regenerated: byte-identical with git (79616609)
+XK0 earlier pins, sha256 files and tables changed in git: 2
+XK0 (lane R on this kernel) XR1 trig: 1928 calls, 1928 as pinned
+XK0 (lane R on this kernel) XR1 block: 792 calls, 792 as pinned
+XK0 (lane R on this kernel) XR1 read: 2792 calls, 2792 as pinned
+XK0 (lane R on this kernel) XR1 refuse: 28 calls, 28 as pinned
+XK0 (lane R on this kernel) XR4 regime (this lane): memory 950 pages (want 950)
+XK0 (lane R on this kernel) XR1 GREEN
+XK5 regime: imports 0, memory.grow 0, pages before/after and module imports: 950 950 0
+XK5 GREEN
+XK0 RED
+=== gatek.mjs (lane R amend 5) ===
+XK1 kread: 6702 calls, 6702 as pinned
+XK1 the h = 0 row: 12 rows, 12 with RHO unchanged in every bit but the sign of zeros
+XK1 beside: 6582 calls, 6582 as pinned
+XK1 krefuse: 28 calls, 28 as pinned
+XK6: 1920 periods; ratio to t E_R |RHO_0|_F: median 3.196e-3, 99.9th 3.104e-2, largest 4.138e-2 (n 12 h 0.005859 period 1 |d| 1.110e-16 bar 1.073e-14); 0 over
+GREEN
+=== gatea.mjs (lane R amend 6) ===
+XA1: 5886 calls, 5886 as pinned
+XA3: 17 calls, 17 as pinned
+XA6: 468 calls, 468 as pinned
+XA2: eps = 0, sxr_axis(n0) every beat against no sxr_axis: 2340 and 2340 pins, 0 differ
+GREEN
+=== gatets.mjs (TS) ===
+node:fs:573
+  return binding.open(
+                 ^
+
+Error: ENOTDIR: not a directory, open 'kernel.wasm/k0_geo4.bin'
+    at Object.openSync (node:fs:573:18)
+    at readFileSync (node:fs:452:35)
+    at table (file:///home/emoore/CIRISHolon/.claude/wt-ripples-lanes/engine/kernel/gatets.mjs:57:15)
+    at file:///home/emoore/CIRISHolon/.claude/wt-ripples-lanes/engine/kernel/gatets.mjs:69:15
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  errno: -20,
+  code: 'ENOTDIR',
+  syscall: 'open',
+  path: 'kernel.wasm/k0_geo4.bin'
+}
+
+Node.js v20.20.2
+SUMMARY rc: xk0=1 gatek=0 gatea=0 gatets=1
+grace-sched: 153426-d3cdfe done: rc 0, 55 s, need 0.2 GB (memory.peak 1.3, estimate 4)

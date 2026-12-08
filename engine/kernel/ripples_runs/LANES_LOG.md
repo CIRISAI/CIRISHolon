@@ -1,0 +1,7 @@
+# RIPPLES lanes log
+
+- step A.1-A.3 (gate fix XC2 J): 52f7c67f — non-finite eigenvalues in XC2 (J) counted and printed as RED rows, sorted with f64::total_cmp; no bar or green result changed.
+- step A.4-A.5 (step 1 certified): 000be707 — unplanted gates GREEN identical to gates_none.log (pinsc.json 306213934a82..., pinsd.json 38f27f931caf...); XC-P4 XC2 (J) RED (73/147 RED rows, 1 non-finite, max diff/bar 1.275e10, exit 1); XC-P3 XC0 RED (61 ulp); XC-P5 XC2 (F) RED (1.478e0 rel); XD-P2 XD2 RED (28 differ).
+- step B (XC0t & XC-P10): pending commit — XC0t GREEN (16/16 .cuh sha256-equal vs fd2de602..., 3/3 refusals); XC-P10 caught (XC0t RED, 2/16 equal, 14/14 lane R --slot outputs differ).
+- step B (XC1, XD1, XC4, XD4): pending commit — 950-page kernel.wasm (86a2e2dc..., 227,695 B, 0 imports); XC1 GREEN (POW3 81/81, c-band 5,152, c-term 116,452, c-scalar 512, c-r6 12,841, c-ladder 348, c-mellin 534, c-ln 8,201 [XC0 exact], refuse 12, exports 298/298, export refusals 14/14); XD1 GREEN (KTAB 864/864, KBLD exact, d-kernel 384, d-sum 2,498, d-spec 768, d-draw 10,240, refuse 7, exports 9/9, export refusals 8/8); XC4/XD4 GREEN (all earlier pins/tables byte-identical, S0..L1/lane M/lane R amend 5 & 6/TS GATETS all GREEN at 950 pages).
+- step B (gate/harness fix): 78f39c97 — gatec.mjs/gated.mjs check imports before WebAssembly.Instance (clean XC1/XD1 RED: regime); plantscd.mjs XD-P1 anchor updated to d7_digitx.wat line 268.

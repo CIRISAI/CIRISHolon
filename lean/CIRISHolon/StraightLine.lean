@@ -465,9 +465,9 @@ theorem step2_three_frames_one_beat : Step2 :=
 /-! ## Step 3. Charge comes in thirds, and thirds are never seen alone.
 
 What is proved under this heading: the three modes of an orbit read together hold
-exact thirds, and the three modes of the record's orbit do not each hold a third.
-A single copy can hold a third: diagonal momenta do, and so do points of the held
-curve. -/
+exact thirds at every momentum that turns. A lone word holds a third only on the
+surface of `lone_third_iff`, which contains the diagonal the colour turn fixes,
+where the word is its own group. -/
 
 /-- The turn of the charge carrier at one sub-step, for a wave of momentum `k`
     per half-cell: `1 - cos (size * k_axis)`
@@ -610,10 +610,14 @@ The number, measured: a read after one and after two of the beat's three frames
 holds `0.333334` and `0.666666` of a whole-beat read (record:
 `conformance/omega/BEAT_CYCLE1_RESULTS.md`; gate G-W of
 `conformance/omega/held_charge1/exact_32.txt`).
-The object is the closed group, never the lone word. The hypothesis `Phi k ≠ 0`
-leaves out exactly one of the walk's eight corners, the origin, which does not
-turn (`CIRISHolon.Forced.origin_no_turn`); at the other seven the thirds hold
-(`corner_thirds`) and no single member holds one (`corner_alone`). On the kernel
+The closed group of three holds exact thirds at every momentum that turns
+(`orbitShare_five`). A lone word holds a third only on the surface of
+`lone_third_iff`, which contains the diagonal the colour turn fixes, where the word
+is its own group (`sigma_fixed_lone_third`). None of the 108 patterns the diagonal
+read holds lies on it (`conformance/omega/HELD_CHARGE1_RESULTS.md`, 0 of 108). The
+hypothesis `Phi k ≠ 0` leaves out exactly one of the walk's eight corners, the
+origin, which does not turn (`CIRISHolon.Forced.origin_no_turn`); at the other
+seven the thirds hold (`corner_thirds`). On the kernel
 the corner groups read `0.333334` and `0.666667`
 (`conformance/unify/WORD_COST_RESULTS.md`, line A). A stake about charge or cost
 reads the group. -/
@@ -1274,6 +1278,36 @@ theorem Phi_eq (k : Axis → ℝ) :
     Phi k = 4 * ((1 - Real.cos (k 0)) + (1 - Real.cos (k 1)) + (1 - Real.cos (k 2)))
       + 2 * ((1 - Real.cos (k 0) ^ 2) + (1 - Real.cos (k 1) ^ 2) + (1 - Real.cos (k 2) ^ 2)) := by
   simp only [Phi, cum_fifteen, Real.cos_two_mul]
+  ring
+
+/-- **Where a lone word holds a third** (with `a_i = 1 - cos k_i` and
+    `d_i = 1 - cos 2k_i`): after one frame the word has done `2a₀ + 2a₁ + d₂` of a
+    beat's `4(a₀ + a₁ + a₂) + (d₀ + d₁ + d₂)`, so it holds exactly a third on the
+    surface `2a₀ + 2a₁ - 4a₂ + 2d₂ - d₀ - d₁ = 0`. The closed group of three holds a
+    third everywhere (`orbitShare_five`). -/
+theorem lone_third_iff (k : Axis → ℝ) (hk : Phi k ≠ 0) :
+    share k 5 = 1 / 3 ↔
+      2 * (1 - Real.cos (k 0)) + 2 * (1 - Real.cos (k 1)) - 4 * (1 - Real.cos (k 2))
+        + 2 * (1 - Real.cos (2 * k 2)) - (1 - Real.cos (2 * k 0))
+        - (1 - Real.cos (2 * k 1)) = 0 := by
+  have hP : Phi k = 4 * ((1 - Real.cos (k 0)) + (1 - Real.cos (k 1)) + (1 - Real.cos (k 2)))
+      + ((1 - Real.cos (2 * k 0)) + (1 - Real.cos (2 * k 1)) + (1 - Real.cos (2 * k 2))) := by
+    rw [Phi_eq, Real.cos_two_mul, Real.cos_two_mul, Real.cos_two_mul]
+    ring
+  rw [share, div_eq_iff hk, cum_five, hP]
+  constructor <;> intro h <;> linarith
+
+/-- **A momentum the colour turn fixes is its own closed group, so its lone word is
+    the group.** On the diagonal `k₀ = k₁ = k₂`, which `sigma` carries to itself, the
+    three colours are one word, and that word holds exactly a third after one frame. -/
+theorem sigma_fixed_lone_third (k : Axis → ℝ) (h : sigma k = k) (hk : Phi k ≠ 0) :
+    share k 5 = 1 / 3 := by
+  rw [lone_third_iff k hk]
+  have h0 := congrFun h 0
+  have h1 := congrFun h 1
+  rw [sigma_zero] at h0
+  rw [sigma_one] at h1
+  rw [← h1, h0]
   ring
 
 /-- The wave of lattice indices `[4, 8, 28]`

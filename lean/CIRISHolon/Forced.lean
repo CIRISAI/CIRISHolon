@@ -19,6 +19,11 @@ PROVED.
      `corner_alone`       Read alone, the members of the one-`π` group hold
                           `1/2`, `1/2`, `0` after one frame: no single one holds a
                           third. The closed group is the object, not the lone word.
+     `all_pi_lone_third`  At the all-`π` corner, which `sigma` fixes, the lone
+                          word is its own group and holds `1/3`.
+     `corner_alone_two_pi`, `corner_alone_all`
+                          The two-`π` corners hold `1/2`, `1/4`, `1/4`; at every
+                          corner with one or two `π`s a lone word misses `1/3`.
   3. `forced_iff`         With the corner bits as the three step bits and the beat
                           bit as the first weak bit, a word is allowed exactly
                           when its second weak bit is the beat read against the
@@ -107,6 +112,39 @@ theorem corner_alone :
     rw [cum_five, Phi_corner]
     simp [corner, oneAt, pis, Real.cos_pi]
     try norm_num
+
+/-- **The all-`π` corner: a lone word holds exactly a third.** At the corner with
+    `π` on every axis, which `sigma` carries to itself, one word read alone after one
+    frame holds `cum 5 = 8` of `Phi = 24`: exactly `1/3`. There the group of three
+    colours is three copies of one word. -/
+theorem all_pi_lone_third : share (corner fun _ => true) 5 = 1 / 3 := by
+  unfold share
+  rw [cum_five, Phi_corner]
+  simp [corner, pis, Real.cos_pi]
+  norm_num
+
+/-- **The two-`π` corners, read alone.** After one frame the three corners with two
+    `π`s hold `1/2`, `1/4` and `1/4`; their mean is the group's `1/3`. -/
+theorem corner_alone_two_pi :
+    share (corner fun a => decide (a ≠ 2)) 5 = 1 / 2 ∧
+    share (corner fun a => decide (a ≠ 1)) 5 = 1 / 4 ∧
+    share (corner fun a => decide (a ≠ 0)) 5 = 1 / 4 := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+  · unfold share
+    rw [cum_five, Phi_corner]
+    simp [corner, pis, Real.cos_pi]
+    try norm_num
+
+/-- **No lone word holds a third at a corner whose colours are three.** At every
+    corner with one or two `π`s, the corners whose `sigma`-orbit has three members,
+    a word read alone after one frame does not hold `1/3`. -/
+theorem corner_alone_all (n : Axis → Bool) (h : pis n = 1 ∨ pis n = 2) :
+    share (corner n) 5 ≠ 1 / 3 := by
+  unfold share
+  rw [cum_five, Phi_corner]
+  simp only [corner, pis] at h ⊢
+  revert h
+  cases n 0 <;> cases n 1 <;> cases n 2 <;> intro h <;> simp [Real.cos_pi] at h ⊢ <;> norm_num
 
 /-! ## 3. The reading of the sixteen -/
 

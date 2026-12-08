@@ -181,12 +181,17 @@ theorem beat_and_thirds : Step2 ∧ Step3 ∧ Step9 :=
 
 Picture: three friends who each carry part of a load. Weigh the three together and
 the load is exactly a third of the whole. Weigh one alone and it is a half, or a
-half, or nothing. -/
+half, or nothing. Only when the three friends are one person does one alone carry
+a third. -/
 
-/-- **Floor 3. Thirds at every corner that turns, and never in a lone word.** At
-    seven of the walk's eight corners the three colours read together hold exactly
-    `1/3` and `2/3`. Read alone, the three one-`π` corners hold `1/2`, `1/2` and
-    `0`. The closed group is the object.
+/-- **Floor 3. Thirds in the closed group.** At seven of the walk's eight corners
+    the three colours read together hold exactly `1/3` and `2/3`. Read alone, the
+    three one-`π` corners hold `1/2`, `1/2` and `0`. The closed group of three holds
+    exact thirds at every momentum that turns (`orbitShare_five`). A lone word holds
+    a third only on the surface of `lone_third_iff`, which contains the diagonal the
+    colour turn fixes, where the word is its own group. None of the 108 patterns the
+    diagonal read holds lies on it (`conformance/omega/HELD_CHARGE1_RESULTS.md`,
+    0 of 108).
     Proofs: `Forced.corner_thirds`, `Forced.corner_alone`. -/
 theorem colour :
     (∀ n : Axis → Bool, Forced.pis n ≠ 0 →
@@ -195,6 +200,25 @@ theorem colour :
       share (Forced.corner (Forced.oneAt 1)) 5 = 1 / 2 ∧
       share (Forced.corner (Forced.oneAt 2)) 5 = 0) :=
   ⟨Forced.corner_thirds, Forced.corner_alone⟩
+
+/-- **Floor 3b. Where a lone word holds a third.** After one frame a lone word holds
+    exactly a third on the surface `2a₀ + 2a₁ - 4a₂ + 2d₂ - d₀ - d₁ = 0`
+    (`a_i = 1 - cos k_i`, `d_i = 1 - cos 2k_i`). It contains the diagonal the colour
+    turn fixes, where the word is its own group; the all-`π` corner lies on it. The
+    corners with one or two `π`s, whose groups have three members, lie off it.
+    Proofs: `StraightLine.lone_third_iff`, `StraightLine.sigma_fixed_lone_third`,
+    `Forced.all_pi_lone_third`, `Forced.corner_alone_two_pi`,
+    `Forced.corner_alone_all`. -/
+theorem lone_word (k : Axis → ℝ) (hk : Phi k ≠ 0) :
+    (share k 5 = 1 / 3 ↔
+      2 * (1 - cos (k 0)) + 2 * (1 - cos (k 1)) - 4 * (1 - cos (k 2))
+        + 2 * (1 - cos (2 * k 2)) - (1 - cos (2 * k 0)) - (1 - cos (2 * k 1)) = 0) ∧
+    (sigma k = k → share k 5 = 1 / 3) ∧
+    share (Forced.corner fun _ => true) 5 = 1 / 3 ∧
+    (∀ n : Axis → Bool, Forced.pis n = 1 ∨ Forced.pis n = 2 →
+      share (Forced.corner n) 5 ≠ 1 / 3) :=
+  ⟨lone_third_iff k hk, fun h => sigma_fixed_lone_third k h hk, Forced.all_pi_lone_third,
+    Forced.corner_alone_all⟩
 
 /-! ## Floor 4. The read relative to the node it meets: the sixteen
 

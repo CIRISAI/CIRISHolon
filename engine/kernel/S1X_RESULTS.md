@@ -41,3 +41,41 @@ here.
   Negative edge arguments of `sqrt` other than `-0` are left out (their result is NaN, which section 10 excludes).
 - `div` edge pairs whose quotient is NaN (`0/0`, `inf/inf`) are left out by the same rule.
 - The gate build's leaves are named `g_sqrt`, `g_div`, and `$atan` is exported as `g_atan`.
+
+## Step 2. The frozen crate, the two modes, XG2(a), XG3(0): GREEN
+
+The frozen crate `frozen/drift1/` is the bank snapshot's (`refs/bank/2026-12-07/kernel/spec-s1x`), checked file by file before use:
+every file of section 1's table has the digest section 1 gives and equals `git show 10559da8:<path>`, and `git branch -r --contains
+10559da8` names `origin/omega/drift1` (FG1). Its own `Cargo.toml` and `lib.rs` hold only the four modules; `engine/Cargo.toml` excludes
+it. The referee is `holon-kernel-ref/src/walkx/` (`trig.rs` the mode switch, `quat.rs` and `drift.rs` the bound functions moved source
+for source, `record.rs` section 2's record and its refusals, `scripts.rs` section 6's scripts and the exports' bookkeeping). The moved
+host is `holon-kernel-ref/examples/drift1x/` (`main.rs` is `drift1.rs` with its imports, a `--backend` switch and a request file
+changed, nothing else; `bx.rs` answers every call to a bound function from the chosen backend).
+
+| gate or plant | read | verdict |
+|---|---|---|
+| FG1 / XG2(a) digests | 9 of 9 files equal to section 1 and to `10559da8` | GREEN |
+| XG2(a) bits, platform mode against the frozen crate | mode script 13 x 1,024 records, edge script 13 x 36, schedule script 3 x 48: 0 differ | GREEN |
+| XG3(0), frozen crate | `modes` and `tb` at lattice 32 and 16: 265 + 265 + 14 + 14 VALUES and BRANCH lines, byte for byte | GREEN |
+| XG3(0), the moved host with the referee in platform mode | the same 558 lines, byte for byte | GREEN |
+| XP15 (platform mode calling the kernel's sine in `rot`) | XG2(a) red on every function of the mode script | CAUGHT |
+| XP16 (one character of `src/drift.rs` changed in a copy) | XG2(a) red on the digest | CAUGHT |
+| XP19b (one character of one VALUES line changed) | XG3(0) red | CAUGHT |
+
+Reported: `beat` with `p = 1` against `driven` with `lambda = 0`: 1,024 of 1,024 equal in bits (nothing depends on it). This
+machine: glibc 2.39, rustc 1.95.0. Records: `s1x_runs/step2_xg2a.txt`, `step2_xg3_0.txt`, `step2_plants.txt`.
+
+**Departures from the letter, step 2.**
+- **NaN outputs.** At the edge script's `k = 0` (and wherever `|u| = 0` or `s = 0`) the instrument's own functions return NaN (`eig_plus`
+  divides by `|u| = 0`; the jets divide by `s = 0`): 324 NaN outputs over the edge script's 13 functions. Two NaNs of different sign
+  bits occur (fn 9 at `k = 0`: `0xfff8…` against `0x7ff8…`, the same source compiled in two crates). XG2(a) counts a NaN against a NaN
+  as equal, by section 10's rule that NaN results are outside every bit comparison, and prints the count. SPEC.md section 2 says no
+  routine may return or store a NaN; section 2 of SPEC_S1X lists no refusal for an output that is NaN. This is a gap in the contract;
+  the kernel (step 3 on) stores what the bound order computes, NaN included, unless the research lead rules otherwise.
+- `l2_atan2` at `y = -0` (which `sx_atan2` passes on, "`-0` included") follows fdlibm's quadrant word as L2's built `$b2_atan2` does
+  (`-0` for `x >= +0`, `-PI` for `x <= -0`); SPEC_L2's text names only `y >= +0`. On `y >= +0` the two are the same.
+- The section 6 scripts' choices the contract leaves open are written in `scripts.rs` (the mode script's per-function draws, the
+  edge script's points `0.7 e_a`, the faces with the other components `0.4`, `-0.9`, the strengths `0` and `0.35`).
+- The moved host reads host arithmetic from the frozen crate (the held patterns, the schedules, the campaign's gates and the
+  functions section 2 does not bind, such as `c1c2_check` and the walker); every direct call to a function of section 2 goes through
+  `bx`. Inside the frozen crate's unbound functions, calls to bound functions stay the frozen crate's.

@@ -17,3 +17,8 @@ holon-chem = { path = "../holon-chem" }
 # `generate_table`, and the referee's Mirror is compared against `Sim`, so holon-render is a
 # path dependency here (it carries no optional features and nothing depends on this crate).
 holon-render = { path = "../holon-render" }
+
+# SPEC_S1X section 4: the frozen crate of DRIFT-1's instrument (its own workspace, excluded from the engine's), for XG2(a) and XG3(0)
+# only. Its library is named holon_closure, so it is renamed here; it never meets the workspace's holon-closure by name.
+[dev-dependencies]
+drift1_frozen = { package = "holon-drift1-frozen", path = "../../kernel/frozen/drift1" }

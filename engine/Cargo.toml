@@ -171,6 +171,8 @@ exclude = [
   "crates/wasm-probe",
   "crates/ciris-sim-component",
   "crates/h3ere2-eval",
+  # SPEC_S1X section 4: the frozen crate of DRIFT-1's instrument, its own workspace (built with --manifest-path).
+  "kernel/frozen/drift1",
 ]
 
 # Consolidated from holon-swarm's and holon-mesh's own (now-removed) `[profile.release]`

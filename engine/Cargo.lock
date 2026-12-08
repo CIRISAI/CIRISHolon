@@ -943,6 +943,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "holon-drift1-frozen"
+version = "0.1.0"
+
+[[package]]
 name = "holon-kernel-cmp"
 version = "0.1.0"
 dependencies = [
@@ -956,6 +960,7 @@ dependencies = [
  "holon-chem",
  "holon-closure",
  "holon-draw",
+ "holon-drift1-frozen",
  "holon-render",
  "holon-unify",
 ]

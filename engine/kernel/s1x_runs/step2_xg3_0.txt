@@ -1,0 +1,17 @@
+glibc: ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39
+toolchain: rustc 1.95.0 (59807616e 2026-04-14)
+frozen drift1 binary sha256: 29e2115a79e597c50f5be447535e0bbc36cc710cb12a37562bd8faa8f9cdea86
+drift1x binary sha256: eceb781e5a53f46e53f6f6d98e7d418615aeacf0c8e986e12bf16eae80d79d34
+XG3(0) frozen   modes L32: 265 VALUES/BRANCH lines, equal
+XG3(0) host/platform modes L32: equal
+XG3(0) host/frozen modes L32: equal
+XG3(0) frozen   modes L16: 265 VALUES/BRANCH lines, equal
+XG3(0) host/platform modes L16: equal
+XG3(0) host/frozen modes L16: equal
+XG3(0) frozen   tb L32: 14 VALUES/BRANCH lines, equal
+XG3(0) host/platform tb L32: equal
+XG3(0) host/frozen tb L32: equal
+XG3(0) frozen   tb L16: 14 VALUES/BRANCH lines, equal
+XG3(0) host/platform tb L16: equal
+XG3(0) host/frozen tb L16: equal
+XG3(0) GREEN

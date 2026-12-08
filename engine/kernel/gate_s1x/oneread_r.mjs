@@ -28,6 +28,7 @@
 //        [--only G4,G4op,F4,C131] [--modes N] [--chunk M] [--logs <dir>] [--out <record dir>]
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -49,10 +50,22 @@ const CHUNK = +opt('--chunk', '8');
 const logDir = opt('--logs', join(here, '..', 'build', 'oneread_r_logs'));
 const outDir = opt('--out', join(here, '../../../conformance/omega/one_read1'));
 for (const d of [logDir, outDir]) mkdirSync(d, { recursive: true });
+// ONE-READ-1 amendment 5, item 3: lane R's rows on lane R's own certified kernel, bound by sha256. The rows that need nothing past
+// SPEC_S1X amendment 5 on its letter's kernel (a6237fef); campaign 131 (ii) on amendment 6's letter's, bound when that letter is
+// committed (none yet: (ii) is refused). Any other digest is refused before any call (exit 4).
+const LANE_R_A5 = '7a6214de8c4accbfddfb90930a930ce4e3977d5f864faac030c981bd49f1cf6c';
+const LANE_R_A6 = null;
+const KDIGEST = WASM ? createHash('sha256').update(readFileSync(WASM)).digest('hex') : null;
+if (WASM && KDIGEST !== LANE_R_A5 && KDIGEST !== LANE_R_A6) {
+  console.error(`oneread_r: kernel ${WASM} has sha256 ${KDIGEST}; lane R's certified kernel is ${LANE_R_A5} (SPEC_S1X amendment 5's letter, a6237fef)${LANE_R_A6 ? ' or ' + LANE_R_A6 : ''}; refused (ONE-READ-1 amendment 5, item 3)`);
+  process.exit(4);
+}
 const MOD = WASM ? new WebAssembly.Module(readFileSync(WASM)) : null;
 const KEXP = MOD ? new Set(WebAssembly.Module.exports(MOD).map((e) => e.name)) : new Set();
 if (MOD) for (const fn of ['sxr_subs', 'sxr_block', 'sxr_pure', 'sxr_walk', 'sxr_read', 'sxr_kread', 'sxr_fid', 'sx_refusals']) if (!KEXP.has(fn)) throw new Error(`the kernel has no ${fn}`);
-const HAVE_AXIS = MOD ? KEXP.has('sxr_axis') : false;
+// (ii) only on amendment 6's letter's kernel (item 3); the rows that need nothing past amendment 5 only on amendment 5's
+const HAVE_AXIS = MOD ? KEXP.has('sxr_axis') && LANE_R_A6 !== null && KDIGEST === LANE_R_A6 : false;
+const ON_A5 = !MOD || KDIGEST === LANE_R_A5;
 
 const f64bits = (x) => { const d = new DataView(new ArrayBuffer(8)); d.setFloat64(0, x, true); return d.getBigUint64(0, true); };
 const hex = (x) => '0x' + f64bits(x).toString(16).padStart(16, '0');
@@ -205,16 +218,18 @@ function perClass(rs, z) {
 // ------------------------------------------------------------------------------------------------ run and print, in the stake's order
 const OUT = [];
 const say = (t = '') => { OUT.push(t); console.log(t); };
-const J = { mode: STAKED ? 'staked' : 'dry', engine: MOD ? 'kernel, replayed on ApiR (kernel mode)' : 'referee (ApiR, kernel mode)', lead_word: LEAD_WORD ?? null, rows: {}, runs: [], unbuilt: [] };
+const J = { kernel_sha256: KDIGEST, mode: STAKED ? 'staked' : 'dry', engine: MOD ? 'kernel, replayed on ApiR (kernel mode)' : 'referee (ApiR, kernel mode)', lead_word: LEAD_WORD ?? null, rows: {}, runs: [], unbuilt: [] };
 const want = (id) => !ONLY || ONLY.has(id);
 const e = (x) => (x === 0 ? '0' : Math.abs(x) < 1e-3 || Math.abs(x) >= 1e4 ? x.toExponential(6) : x.toPrecision(10));
 const verdict = (ok) => (STAKED ? (ok ? 'PASS' : 'FAIL') : 'dry: not judged');
 const B = PT.base;
 say(`=== ONE-READ-1 on lane R, engine ${J.engine}, mode ${STAKED ? 'STAKED, lead word: ' + LEAD_WORD : "DRY: amendments 5's and 6's off-point; no stake row is read; values are not stake rows"}`);
+say(`kernel: ${MOD ? 'sha256 ' + KDIGEST : 'none (the referee engine)'}; bound: amendment 5's letter ${LANE_R_A5}; amendment 6's letter ${LANE_R_A6 ?? 'not committed'} (ONE_READ1_AMEND5.md item 3)`);
 say(`point: L ${B.l}, V-C, place ${B.place}, d ${B.d}, axis (${B.axis.map((x) => x.toFixed(6)).join(', ')}), h ${B.h * 512}/512, ${B.modes || 'all'} modes off the cone`);
 
 let ins = null;
-if (want('G4') || want('G4op')) {
+if (!ON_A5) say(`G4, G4-op, G6 (d), floor 4, campaign 131 (i) and (iii): REFUSED on this kernel; they are read on amendment 5's letter's kernel (ONE_READ1_AMEND5.md item 3)`);
+if (ON_A5 && (want('G4') || want('G4op'))) {
   const P = prep(B);
   const z = zeroBar(P, B.h);
   ins = rates(P, B.h, { label: 'g4' });
@@ -238,7 +253,7 @@ if (want('G4') || want('G4op')) {
   }
   say(`G6 (d) (${ST} section 6): the untouched classes at most ${e(c.zmax)} against ${e(z)} | bar ${BAR.g6d.cite} | ${verdict(c.zmax <= z)}`);
 }
-if (want('F4')) {
+if (ON_A5 && want('F4')) {
   say(`Section 7, floor 4's class (${BAR.f4.cite})`);
   for (const axis of PT.sweep.axes) for (const h of PT.sweep.hs) {
     const p = { ...B, axis };
@@ -253,10 +268,11 @@ if (want('F4')) {
   }
 }
 if (want('C131')) {
+  const a5 = ON_A5;
   say(`Section 8, campaign 131 (${BAR.c131.cite})`);
   const P0 = prep(B);
   const z = zeroBar(P0, B.h);
-  for (const eta of PT.etas) {
+  for (const eta of a5 ? PT.etas : []) {
     const r = rates(P0, B.h, { hOf: (hh, b) => hh * (1.0 + (eta * b) / 512.0), label: `c131i_${eta}` });
     J.runs.push(...r.runs);
     const pc = perClass(r.out, z);
@@ -265,7 +281,7 @@ if (want('C131')) {
   }
   for (const [eps, w, tag] of PT.turns) {
     if (!HAVE_AXIS) {
-      say(`  (ii) eps ${eps} about (${w.map((x) => x.toFixed(6)).join(', ')}) (${tag}): UNBUILT, sxr_axis (SPEC_S1X amendment 6, frozen at 845d1195) is not in the kernel or ApiR; the calls are written (axis per beat from the referee's turned(t))`);
+      say(`  (ii) eps ${eps} about (${w.map((x) => x.toFixed(6)).join(', ')}) (${tag}): NOT READ: it is read only on SPEC_S1X amendment 6's letter's kernel (ONE_READ1_AMEND5.md item 3; the build is at 216f35f6, the letter not committed), and ApiR::sxr_axis is not on this branch; the calls are written (axis per beat from the referee's turned(t))`);
       J.unbuilt.push(`campaign 131 (ii) ${tag} eps ${eps}`);
       continue;
     }
@@ -276,7 +292,7 @@ if (want('C131')) {
     say(`  (ii) eps ${eps} about (${w.map((x) => x.toFixed(6)).join(', ')}) (${tag}): ${pc.map((q, k) => `class ${k} |Gamma| in [${e(q.lo)}, ${e(q.hi)}], alone ${q.alone}`).join('; ')}`);
     J.rows[`C131 ii ${tag} ${eps}`] = pc;
   }
-  for (const d of PT.ds) {
+  for (const d of a5 ? PT.ds : []) {
     let P;
     try { P = prep({ ...B, d }); } catch (err) { say(`  (iii) d ${d}: the referee refused the point (${String(err.stderr ?? err).trim().split('\n')[0]})`); continue; }
     const zz = zeroBar(P, B.h);

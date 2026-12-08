@@ -1,4 +1,5 @@
 {
+ "kernel_sha256": "7a6214de8c4accbfddfb90930a930ce4e3977d5f864faac030c981bd49f1cf6c",
  "mode": "dry",
  "engine": "kernel, replayed on ApiR (kernel mode)",
  "lead_word": null,

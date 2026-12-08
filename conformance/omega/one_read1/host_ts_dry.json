@@ -1,4 +1,5 @@
 {
+ "kernel_sha256": null,
  "mode": "dry",
  "engine": "referee (Ts, kernel mode)",
  "plant": null,
@@ -134,11 +135,15 @@
  "runs": [
   {
    "ok": true,
-   "out": "98 calls on Ts (kernel mode), 0 refused"
+   "out": "122 calls on Ts (kernel mode), 0 refused"
   },
   {
    "ok": true,
    "out": "98 calls on Ts (kernel mode), 0 refused"
+  },
+  {
+   "ok": true,
+   "out": "23 calls on Ts (kernel mode), 0 refused"
   },
   {
    "ok": true,
@@ -146,11 +151,7 @@
   },
   {
    "ok": true,
-   "out": "17 calls on Ts (kernel mode), 0 refused"
-  },
-  {
-   "ok": true,
-   "out": "98 calls on Ts (kernel mode), 0 refused"
+   "out": "104 calls on Ts (kernel mode), 0 refused"
   },
   {
    "ok": true,
@@ -158,19 +159,19 @@
   },
   {
    "ok": true,
-   "out": "50 calls on Ts (kernel mode), 0 refused"
+   "out": "56 calls on Ts (kernel mode), 0 refused"
   },
   {
    "ok": true,
-   "out": "50 calls on Ts (kernel mode), 0 refused"
+   "out": "56 calls on Ts (kernel mode), 0 refused"
   },
   {
    "ok": true,
-   "out": "98 calls on Ts (kernel mode), 0 refused"
+   "out": "122 calls on Ts (kernel mode), 0 refused"
   },
   {
    "ok": true,
-   "out": "74 calls on Ts (kernel mode), 0 refused"
+   "out": "80 calls on Ts (kernel mode), 0 refused"
   }
  ],
  "unbuilt": [],

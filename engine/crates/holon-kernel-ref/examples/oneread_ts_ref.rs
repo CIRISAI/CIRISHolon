@@ -10,12 +10,15 @@
 //! - `run --log <file> [--platform]`: a call log on TS's referee (`two_sector.rs`, `Ts`, kernel mode unless `--platform`), in
 //!   order; prints one line per call, `<call> = <return>`, f64 as `0x` bits. `table <file>` loads a table file into `OM`, `SV`,
 //!   `H` (the host's write); `out0` and `out1` print the record's 16 slots. With `--check`, the log's own returns are compared bit
-//!   for bit and the count of differences is printed (exit 1 if any).
+//!   for bit and the count of differences is printed (exit 1 if any). `bound` (no kernel return; the referee's alone) prints, for
+//!   the last walk call if it ran kind 0, ONE-READ-1 amendment 2 section 2's bound `6 Y (E N_r + 12 u N_t)`, `E = 64 u`, per walk
+//!   (two for `ts_net`), with `Y` the largest absolute component over the walk's kind-0 reads (`Ts::reads`, before and after each)
+//!   and its final state, `N_r` the reads, `N_t` the frames `m` (ONE-READ-1 amendment 5, item 5): `b1 b2 Y N_r N_t`.
 #![allow(dead_code)]
 #[path = "tsframes.rs"]
 mod tsframes;
 
-use holon_kernel_ref::two_sector::{Mode, Ts};
+use holon_kernel_ref::two_sector::{slot, Mode, ReadRecord, Ts};
 use holon_kernel_ref::two_sector_scripts::{fnv, Edges, Table, TableSpec, Variant};
 use ts_baryo::two_sector::{N_EQ_PER_FLAVOUR, SOURCE_SHARE};
 use ts_baryo::walk::FRAME_LADDER;
@@ -91,6 +94,20 @@ fn run(a: &[String]) -> bool {
     let mut ts = Ts::new(mode);
     let (mut n, mut bad) = (0usize, 0usize);
     let mut first = Vec::new();
+    // the last walk call's kind-0 bound inputs, per walk: (Y, N_r)
+    let mut last: Vec<(f64, usize)> = Vec::new();
+    let summarise = |recs: &[ReadRecord], fin: &[f64; 16]| -> (f64, usize) {
+        let mut y = N_EQ_PER_FLAVOUR;
+        for (b, _, a) in recs {
+            for v in b.iter().chain(a.iter()) {
+                y = y.max(v.abs());
+            }
+        }
+        for k in [slot::N00RE, slot::N01RE, slot::N11RE] {
+            y = y.max(fin[k].abs());
+        }
+        (y, recs.len())
+    };
     for line in text.lines() {
         if line.is_empty() || line.starts_with('#') {
             continue;
@@ -102,6 +119,10 @@ fn run(a: &[String]) -> bool {
         let v: Vec<&str> = lhs.split(' ').collect();
         let i = |k: usize| -> i32 { v[k].parse().expect("i32") };
         let f = |k: usize| -> f64 { fx(v[k]) };
+        let walk = matches!(v[0], "ts_sector" | "ts_net" | "ts_sixteen" | "ts_word");
+        if walk {
+            ts.reads = Some(Vec::new());
+        }
         let got: String = match v[0] {
             "table" => {
                 let (m, d) = load(&mut ts, v[1]);
@@ -118,10 +139,35 @@ fn run(a: &[String]) -> bool {
             "ts_sixteen" => hx(ts.ts_sixteen(i(1), i(2))),
             "ts_word" => hx(ts.ts_word(i(1))),
             "ts_refusals" => ts.ts_refusals().to_string(),
+            "bound" => {
+                if last.is_empty() {
+                    "none".into()
+                } else {
+                    let u = f64::EPSILON / 2.0;
+                    let nt = ts.m as f64;
+                    let b: Vec<f64> = last.iter().map(|(y, nr)| 6.0 * y * (64.0 * u * *nr as f64 + 12.0 * u * nt)).collect();
+                    let ymax = last.iter().fold(0.0f64, |a, x| a.max(x.0));
+                    let nr = last.iter().map(|x| x.1).max().unwrap();
+                    format!("{} {} {} {} {}", hx(b[0]), hx(*b.get(1).unwrap_or(&0.0)), hx(ymax), nr, ts.m)
+                }
+            }
             "out0" => ts.out0.iter().map(|x| hx(*x)).collect::<Vec<_>>().join(" "),
             "out1" => ts.out1.iter().map(|x| hx(*x)).collect::<Vec<_>>().join(" "),
             c => panic!("unknown call {}", c),
         };
+        if walk {
+            let recs = ts.reads.take().unwrap_or_default();
+            last.clear();
+            if ts.kind == 0 && !recs.is_empty() {
+                if v[0] == "ts_net" {
+                    let h = recs.len() / 2;
+                    last.push(summarise(&recs[..h], &ts.out0));
+                    last.push(summarise(&recs[h..], &ts.out1));
+                } else {
+                    last.push(summarise(&recs, &ts.out0));
+                }
+            }
+        }
         n += 1;
         if check {
             if let Some(w) = want {
@@ -132,9 +178,8 @@ fn run(a: &[String]) -> bool {
                     }
                 }
             }
-        } else {
-            println!("{} = {}", lhs, got);
         }
+        println!("{} = {}", &lhs[..lhs.find(' ').unwrap_or(lhs.len())], got);
     }
     if check {
         println!("replay: {} calls on Ts ({:?} mode); {} returns differ in any bit", n, mode, bad);

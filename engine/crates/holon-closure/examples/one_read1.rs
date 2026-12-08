@@ -68,18 +68,26 @@ fn g0() -> bool {
 
     println!("=== G0 (ii): this crate's inline copies against the shared path, 10^3 random states each");
     // read_vec (Held::beat, p_places, held_charge's p_one_mode, p_seq_one, p_comb_one)
-    let mut wv = 0.0f64;
+    let (mut wv, mut wfl, mut bits_fl) = (0.0f64, 0.0f64, 0usize);
     for _ in 0..1000 {
         let (n, e) = (rng.unit(), rng.next());
         let f0 = [2.0 * rng.next() - 1.0, 2.0 * rng.next() - 1.0, 2.0 * rng.next() - 1.0];
         let mut f = f0;
         one_read::inline_read_vec(&mut f, &n, e);
         let g = one_read::read_bloch(&one_read::bloch(n, e), f0);
+        let mut a = f0;
+        one_read::apply_flavour(&mut a, &n, e);
         for q in 0..3 {
             wv = wv.max((f[q] - g[q]).abs());
+            wfl = wfl.max((a[q] - g[q]).abs());
+            if a[q].to_bits() != f[q].to_bits() {
+                bits_fl += 1;
+            }
         }
     }
-    println!("  read_vec: worst {:.3e} (bar 1e-15)", wv);
+    println!("  read_vec: worst {:.3e} against bloch (bar 1e-15); apply_flavour against bloch {:.3e}; apply_flavour against read_vec: {} of 3000 components differ in any bit", wv, wfl, bits_fl);
+    let wv = wv.max(wfl);
+    let wv = if bits_fl == 0 { wv } else { f64::INFINITY };
     // persists and predict_persists, one beat: overlap (1 + r . r_free)/2, r = M (read n), r_free = M n
     let (mut wp, mut wpp) = (0.0f64, 0.0f64);
     for _ in 0..1000 {

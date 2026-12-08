@@ -12,6 +12,11 @@
 //! - **Dilation** ([`dilation`], [`reduce`]): `U = exp(-i theta A (x) sigma_x)` on the system and a fresh bath in `|0>`,
 //!   `cos 2 theta = e`; traced over the bath it gives the same `K0`, `K1` (`CIRISHolon.Read.read_mixture`).
 //!
+//! - **Carrier forms** ([`apply_flavour`], [`apply_sector`]): the same map applied in each carrier's own operation order, so that a
+//!   carrier calling it keeps its bits (the flavour vector's `read_vec`; the two-sector state's `readop`). G0 checks each bit for bit
+//!   against the copy it replaces and within `1e-15` against [`bloch`].
+//! - [`bloch_minus_identity`]: `R_n(e) - I` from the same Kraus form with `beta = 1 - e` given, for rates far below the width.
+//!
 //! Std only. Nothing here prints.
 
 use crate::held_reads::M3;
@@ -180,6 +185,30 @@ pub fn bloch_minus_identity(n: [f64; 3], beta: f64) -> M3 {
         }
     }
     d
+}
+
+/// THE READ on a flavour vector, in the carrier's own operation order (`held_reads::read_vec`'s, so a carrier that calls it keeps its
+/// bits): the kept part `n (f . n)` is formed once and the read multiplies only what lies across it, `f -> n d + e (f - n d)`.
+/// Its map is `bloch(n, e)` (G0 (ii) checks both: bit for bit against `read_vec`, and against `bloch` within `1e-15`).
+pub fn apply_flavour(f: &mut [f64; 3], n: &[f64; 3], e: f64) {
+    let d = f[0] * n[0] + f[1] * n[1] + f[2] * n[2];
+    for q in 0..3 {
+        f[q] = n[q] * d + e * (f[q] - n[q] * d);
+    }
+}
+
+/// THE READ on a two-sector state `y = (A, B, X)` (the `(p, perp)` density matrix), in the carrier's own operation order
+/// (`two_sector::sector_walk`'s `readop`): the damped component `c = m . u` along `m = (x: c2, z: s2)` is formed once and the read
+/// adds `(e - 1) c` along it, leaving every bit of the kept part alone. Its map on `u = (X, 0, (A - B)/2)` is `bloch(n, e)` with
+/// `n = (s2, 0, -c2)` on states with no `y` part. Because the kept part is never rewritten, the exact rows the stake stakes on this
+/// carrier (G2's offset-1 equality, G3's A4, G7's `p` edges) hold bit for bit, as the record's own instrument makes them.
+pub fn apply_sector(y: &mut [f64; 3], s2: f64, c2: f64, e: f64) {
+    let vec3 = [s2, -s2, c2];
+    let c = 0.5 * s2 * (y[0] - y[1]) + c2 * y[2];
+    let f = (e - 1.0) * c;
+    for j in 0..3 {
+        y[j] += f * vec3[j];
+    }
 }
 
 /// The read on a Bloch vector through the Bloch form.

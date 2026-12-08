@@ -445,11 +445,11 @@ What is proved here: the beat is fifteen sub-steps; turning the axes one place
 carries each frame to the next and the beat to itself with its first frame moved
 to the end; a single frame is not carried to itself; on one frame the axes get
 different hops and on the beat each gets the same.
-The number, measured: an interacting particle on the beat slows by `0.02051` per
-unit of coupling, the same along the three directions to `6e-9`, a counterterm
-whose size the walk computes, converged over four resolutions, its closed form
-derived except the coefficient `32/9` (record:
-`conformance/unify/LORENTZ3C_ROUTE_R.md`). -/
+The number, computed: an interacting particle on the beat slows by `0.0205139`
+per unit of coupling, the same along the three directions to `6e-9`, converged
+over six resolutions; the closed form `(16 ln 3 - 3) / (72 π²) = 0.0205144` lies
+within the sixth resolution's error and is decided at `1e-6` by PRICE-FORM-2
+(record: `conformance/unify/LORENTZ3C_ROUTE_R.md`). -/
 def Step2 : Prop :=
   beat.length = 15 ∧ (∀ r : Fin 3, (frame r).length = 5) ∧
   (∀ r : Fin 3, (frame r).map turn = frame (r + 1)) ∧

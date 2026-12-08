@@ -80,7 +80,7 @@ The sources are opened in
   The tier WC (`engine/kernel/SPEC_WC.md`, on main; built and certified on branch `kernel/wc-build`, `WC_RESULTS.md`)
   holds the sixteen words with the pump and the rent, bit for bit with the referee and the lane. Next: PRICE-FORM-2's
   grid (campaign 128), the census's band integrals (campaign 113) and the mode lane (campaign 127).
-- **127. The driven and read walk on the kernel (S1X).** The mode lane's contract is on branch `kernel/spec-s1x`.
+- **127. The driven and read walk on the kernel (S1X).** The mode lane's contract is `engine/kernel/SPEC_S1X.md`, on main.
   Deliverable: step 1, the device bit proof on functions the kernel already holds; then the drive, the read at a
   place and the box lanes, each a contract first. DRIFT-2's amended arms and the owed counts of campaign 129 run
   here, with Rust as the bit referee and no standalone instrument.
@@ -416,7 +416,7 @@ The sources are opened in
   main; stage 0 (all gates green, 2,048 worlds counted); stage 1C, the first resolution on every one of the 801
   listed kind C worlds, run with no error and the control's spread inside its bar; stage NU, the seven lists that
   differ from frame to frame, read: all seven break the alike directions above both bars, so Family 8 fires
-  UNIFORM-FORCED and the uniform cuts are the whole census. Amendment L2 (`WORLDS_CENSUS1_AMEND_L2.md`, branch `worlds/census-run`): every remaining band integral runs on the
+  UNIFORM-FORCED and the uniform cuts are the whole census. Amendment L2 (`WORLDS_CENSUS1_AMEND_L2.md`, on main with ruling 2 and the stage 0 record): every remaining band integral runs on the
   GPU-native kernel, with gate G-L2 (iv) checking the instrument's level-1 lines. Next: the remaining gates (G-FIT),
   the second resolution on both kinds and the third on the test set; then the read.
 
@@ -435,7 +435,7 @@ Three targets a bench could read, each run on the walk first. The stakes are mod
 about any sample of material.
 
 - **110. The drive: the local operation that turns the speed limit, and the wall of a faster region.** DRIFT-1
-  (`conformance/omega/DRIFT1_STAKE.md`; branch `omega/drift1`): turned a fraction further along one direction, the
+  (`conformance/omega/DRIFT1_STAKE.md`, ruling 1 and results part 1, on main): turned a fraction further along one direction, the
   walk's speed limit on that direction is one plus that fraction, and 300 patterns each cover more ground per frame,
   `0.091683` to `0.666550` of light's speed per unit of turn, with momentum unchanged. DRIFT-2 (`DRIFT2_STAKE.md`,
   amendments 1 to 5, branch `omega/drift2-run`) is read on two gate sets. The line arm (`DRIFT2_RESULTS_LINE.md`):
@@ -731,21 +731,20 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 |---|---|---|
 | 110 to 112, the drive | `omega/drift2-run` | DRIFT-2's instrument, amendments 1 to 3, rulings, the mode-arm read, the line gates green; the fronts and wall reads in the bank ref until read |
 | 110 to 112 | `omega/drift2-amend`, `omega/drift2-line`, `omega/drift2-slab` | the three arms' earlier run records |
-| 113, the census | `worlds/census-run` | the level-1 bands file |
-| 117, the first heat | `frame/first-heat2-instrument`, `frame/first-heat1-amend1` | FIRST-HEAT-3 frozen with its sources; rerun tables of FIRST-HEAT-1 |
+| 113, the census | `worlds/census-run` | ruling 2, the stage 0 record and amendment L2 on main; the level-1 bands file in the bank ref |
+| 117, the first heat | `frame/first-heat1-amend1` | rerun tables of FIRST-HEAT-1 (FIRST-HEAT-2 part 2 and FIRST-HEAT-3 with its sources are on main) |
 | 126, the kernel on the GPU | `kernel/l2-build`, `kernel/l2-wasm-gates` | the port, the native layout and their records; the WebAssembly tier's owed gates and lessons |
-| 127, the driven walk on the kernel | `kernel/spec-s1x` | the mode lane's frozen contract; a first start on its frozen crate |
-| 129 to 131, 135, the keystone | `unify/keystone1-read`, `frame/three-families1-instrument` | the reading, its ruling, RANK-JOIN-1 and BREAK-RANK-ONE-1 frozen |
+| 127, the driven walk on the kernel | `kernel/s1x-build` | the build on the mode lane's frozen contract (`SPEC_S1X.md`, on main) |
+| 129 to 131, 135, the keystone | `unify/keystone1-read` | the reading, its ruling, RANK-JOIN-1 and BREAK-RANK-ONE-1 frozen (THREE-FAMILIES-1 and MOVING-READ-1 records are on main) |
 | 133, the drive on a chip | `omega/array-drive1-run` | the stake, amendments 1 to 6, the instrument built and run (the pilot, the 38 sensors, the walk medium), `ChipLimits.lean` on main |
 | 136 (a), the cost of a word | `kernel/wc-build` | the tier WC built and certified, the three WORD-COST runs and their COMPARE |
 | 136, the fair table's rows | `docs/steelman-keystone` | `STEELMAN.md`, `CLAUDE.md`, `conformance/unify/TABLE_ROWS1_NOTE.md`, `lean/CIRISHolon/Locks.lean`, `tools/bank_worktrees.sh` |
 | the seven papers | `papers/drafts-2026-12-07` | sources, PDFs, check scripts, the open drafts |
 | this list | `docs/credits-2026-12-07` | `CAMPAIGNS.md` as it stands |
 | frame orientation | `omega/frame-orient1-run` | the instrument, in the bank ref |
-| the nucleus | `nucleus/path` | stake drafts and reviews, in the bank ref |
+| the nucleus | `nucleus/path` | HADRON3D-G's draft 3 on main; further drafts and reviews in the bank ref |
 | kernel tiers | `kernel/draw-abi`, `kernel/d1`, `scaffold/s5`, `scaffold/q0` | work in progress, in the bank refs |
-| unification | `unify/cell`, `unify/masses`, `unify/weak`, `unify/mesons-mps`, `explore/3c` | work in progress, in the bank refs |
-| the pin of the Constitution's tag | `standard/pin-cc-rc23` | one line of `standard/HOLON-DECL.md` |
+| unification | `unify/mesons-mps`, `explore/3c` | work in progress, in the bank refs (CELL1B, MASSES1B, WEAK-1 and WEAK-1B stakes and the weak module are on main) |
 
 ### Held
 

@@ -20,6 +20,8 @@ holon-render = { path = "../holon-render" }
 # SPEC_TS section 1: the frozen holon-closure (frame, held_reads, one_read at 8f96b5c4), its own workspace. The referee's kind 1, 2
 # and 4 reads call its one_read directly; renamed so it never meets the workspace's holon-closure by name.
 ts_closure = { package = "holon-ts-closure-frozen", path = "../../kernel/frozen/two_sector1/closure" }
+# SPEC_GOLDWORM section 7: RATCHET's trace engine at d60123e7, vendored byte-identical; the referee imports its public leaves.
+trace_engine = { path = "../../vendor/trace_engine" }
 
 # SPEC_S1X section 4: the frozen crate of DRIFT-1's instrument (its own workspace, excluded from the engine's), for XG2(a) and XG3(0)
 # only. Its library is named holon_closure, so it is renamed here; it never meets the workspace's holon-closure by name.

@@ -11,6 +11,7 @@ pub mod atom4;
 pub mod coarse;
 pub mod exact;
 pub mod exact3;
+pub mod goldworm;
 pub mod kernel3;
 pub mod links2;
 // L1 (kernel/SPEC_L1.md) uses atom4's exponential, so it is under the same cfg.

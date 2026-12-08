@@ -967,6 +967,7 @@ dependencies = [
  "holon-ts-closure-frozen",
  "holon-ts-spans-frozen",
  "holon-unify",
+ "trace_engine",
 ]
 
 [[package]]
@@ -2484,6 +2485,10 @@ checksum = "1d38ac1cf9b95face32296c0a3ede1fdc270627c9d9c02a7274dd6d960dc4d56"
 dependencies = [
  "winnow",
 ]
+
+[[package]]
+name = "trace_engine"
+version = "0.0.1"
 
 [[package]]
 name = "tracing"

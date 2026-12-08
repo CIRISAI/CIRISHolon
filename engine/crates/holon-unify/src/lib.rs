@@ -57,3 +57,6 @@ pub mod split;
 pub mod triplet;
 
 pub mod boundary;
+
+// RIPPLES lanes ruling 2: the one SplitMix64 (lane D, lane GW, the ladder's trace).
+pub mod splitmix;

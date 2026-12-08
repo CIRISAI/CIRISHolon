@@ -1,0 +1,45 @@
+referee plant: none
+GW-SM row: at(0, 1) = e220a8397b1dcdaf (published 0xE220A8397B1DCDAF): equal
+GW-SM row: at(0, 2) = 6e789e6aa1b965f4 (published 0x6E789E6AA1B965F4): equal
+GW-SM row: at(key, 1) against lib.rs's splitmix(key) on every gw-hash key: 0 of 36864 differ
+GW-SM (referee half) EXACT
+paper GWP1: 36782 of 36864 terms change atom or sign (section 19: 36,782)
+paper GWP4: 18374 of 36864 terms carry a minus sign (section 19: 18,374)
+paper unit (0, 0, 0): -175 -65 -142 +45
+paper unit (0, 1, 0): -184 +175 -162 -27
+paper unit (5, 1, 767): -114 +141 -7 -95
+core S32: q 32, atoms 192, 1209216 floats, sha256 3068d47c9243e4250246270486f2707410cb6752ab4a8868443915012ad8a755
+GW2 row S32/T1: 0 of 65536 logits differ
+GW2 row S32/T2: 0 of 65536 logits differ
+GW-RD row (a) S32/T2: 0 of 3328 norm inputs where the norm on the read differs from lib.rs's ln
+GW2 row S32/T3: 0 of 65536 logits differ
+GW2 row S32/T4: 0 of 51200 logits differ
+core S16: q 16, atoms 192, 1098624 floats, sha256 cded2338b57afb0d029f89e3e643fd77d5b4d2d9edb3dd26e6bdf56d7b22643c
+GW2 row S16/T1: 0 of 65536 logits differ
+GW2 row S16/T2: 0 of 65536 logits differ
+GW2 row S16/T3: 0 of 65536 logits differ
+GW2 row S16/T4: 0 of 51200 logits differ
+core S64: q 64, atoms 192, 1430400 floats, sha256 58874f3a784ec410687b77ef0870df0efa599ee8b722a254b4c421e850ba75e9
+GW2 row S64/T1: 0 of 65536 logits differ
+GW2 row S64/T2: 0 of 65536 logits differ
+GW-RD row (a) S64/T2: 0 of 3328 norm inputs where the norm on the read differs from lib.rs's ln
+GW2 row S64/T3: 0 of 65536 logits differ
+GW2 row S64/T4: 0 of 51200 logits differ
+core S32P: q 32, atoms 61, 1158912 floats, sha256 f70749124a835ab72ffc6f912ec30ad24d19a64c53df0bf566fb7b224a08b144
+GW2 row S32P/T1: 0 of 65536 logits differ
+GW2 row S32P/T2: 0 of 65536 logits differ
+GW2 row S32P/T3: 0 of 65536 logits differ
+GW2 row S32P/T4: 0 of 51200 logits differ
+GW2 EXACT: 0 of 991232 logits differ (Gw::step_states against Engine::step, 4 cores x T1..T4)
+GW-RD row (b): read_axis_f64 against held_reads::read_vec at width 3: 0 of 4096 axes differ (7386 drawn, 3290 rejected)
+GW-RD EXACT: 0 red of 10752 (13 norms x 256 steps x 2 cores, and 4096 axes)
+count GWP3: 250 of 256 S32/T1 step-0 logits change
+count GWP3b: 248 of 256 S32/T1 step-0 logits change
+count GWP10: 251 of 256 S32/T1 step-0 logits change
+count GWP12: 253 of 256 S32/T1 step-0 logits change
+count GWP12, GWP12r: 12 of 13 S32/T1 step-0 norm means change (the read normalised against lib.rs's m)
+check: the read's along part equals lib.rs's m on 13 of 13 step-0 norm inputs
+count GWP3b: 5453 of 9216 S32 codes change with the term order 3, 2, 1, 0
+check: code_form in lib.rs's order equals Engine::trace on 9216 of 9216 S32 codes
+unit (0, 0, 0) on S32: be9e6137 3ea4eb0d 3cdaf630 3d3977c0
+step 1 referee gates: GW-SM (referee half) EXACT, GW2 EXACT, GW-RD EXACT

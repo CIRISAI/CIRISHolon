@@ -80,7 +80,7 @@ The sources are opened in
   The tier WC (`engine/kernel/SPEC_WC.md`, on main; built and certified on branch `kernel/wc-build`, `WC_RESULTS.md`)
   holds the sixteen words with the pump and the rent, bit for bit with the referee and the lane. Next: PRICE-FORM-2's
   grid (campaign 128), the census's band integrals (campaign 113) and the mode lane (campaign 127).
-- **127. The driven and read walk on the kernel (S1X).** The mode lane's contract is on branch `kernel/spec-s1x`.
+- **127. The driven and read walk on the kernel (S1X).** The mode lane's contract is `engine/kernel/SPEC_S1X.md`, on main.
   Deliverable: step 1, the device bit proof on functions the kernel already holds; then the drive, the read at a
   place and the box lanes, each a contract first. DRIFT-2's amended arms and the owed counts of campaign 129 run
   here, with Rust as the bit referee and no standalone instrument.
@@ -144,7 +144,10 @@ The sources are opened in
     shapes, run twice and byte-identical; nine of nine plants caught). ONE-READ-1's operator-form row of floor 4
     is read on it. Amendment 6 (`845d1195`) adds the read's axis per beat,
     `sxr_axis`, for the turned-axis line of campaign 131: seven gates, every bar exact, ten of thirteen plants
-    landed on the referee in kernel mode off every staked point and three landed at named build steps.
+    landed on the referee in kernel mode off every staked point and three landed at named build steps. Amendment 6 is
+    certified with the device, outcome (a) (`dc3ee788`, kernel `c2e47b50`): XA0 to XA6 green; stage a's 17,063 calls
+    and amendment 5's 13,312 bit for bit with the kernel at six launch shapes; R6's 15,904 records of 15,904; XA-P6d
+    convicted on the device (193 of 658 calls differ) and every kernel plant XA-P1 to XA-P12 caught.
   - **TS** (`kernel/ts-build`): steps 1 and 2 certified (`219764a9`): the referee reproduces the frozen instrument
     with 0 differences, its bars are met at `2.2e-4` of the bar, and three plants are caught. The kernel step is
     building.
@@ -159,7 +162,7 @@ The sources are opened in
   outside git under `ONE_READ1_RULING_LOGS.md` on `omega/one-read1-hosts`). WC's amendment 3
   (`SPEC_WC_AMEND3.md`, `69bb24a6`) restaked amendment 2's one uncaught plant on matrices with all nine entries
   nonzero, and it is caught on the kernel and on the lane; WC's letter is in, (a). TS's kernel is built and its pins written; its kernel gates are running.
-  Next: lane R's rows and its amendment 6 letter, WC's rows on kernel `6fe2bdea`, TS's kernel, device steps and letter,
+  Next: lane R's rows, WC's rows on kernel `6fe2bdea`, TS's kernel, device steps and letter,
   each tier's rows as its letters land, then the stake's branches, read once.
 - **80. The heavy states from a late start.** Deliverable: the walk started at a bath temperature of `4.8e15` GeV with
   no heavy states present, and the excess it leaves (with campaign 74). The excess is fixed near one-eighth of the
@@ -325,9 +328,16 @@ The sources are opened in
   zero (`4.7e-13` against `1.4e-11`). Six gates green, each with its plant convicted. So a drifting read of one
   strength gives three equal masses over a whole cycle at every drift period: candidate B7 gives no hierarchy, as
   the stake predicted. Four candidates are closed: B7 by this run, and B1 (at the front speed), B2 and B3 on paper
-  from committed records. Next: the second read on another copy (D8). Amendment 2 (`BREAK_RANK_ONE1_AMEND2.md`, on main), committed alone
-  before any read of D8, takes the order gate's plant from the referee in kernel mode, landed off the campaign's
-  point at `3.2e3` times the bar in 540 of 540 modes; an amendment 3 binds D8's reader and is being drafted. The
+  from committed records. **Line D8 is read, and the stake is met: D8-TWO-EQUAL fires** (`BREAK_RANK_ONE1_RESULTS_D8.md`):
+  a second read at the record's strength, on a plane two cells over, gives `a_0 = a_1 = 1.194707e-1` at all 1,296 modes (they
+  differ by at most `6.0e-14` against `2.7e-11`) and the third class `a_2` at rounding (`4.6e-13` against `1.4e-11`); no class
+  mixes (`4.3e-14` against `5.5e-12`). The stake predicted it before any run. Two reads of one strength give two equal masses and
+  one zero, so they cannot make a light second family. Amendment 3 (`BREAK_RANK_ONE1_AMEND3.md`, committed alone before any read
+  of D8) rests D8's read order on commutation (the two read planes are orthogonal, so the reads commute exactly), moves the order
+  gate onto the states (plant convicted at `4.8e5` times its bar on D8's own schedule; the lane against the referee 96 of 96 rows),
+  binds D8's reader and defines `b_2` (`G(0) = 0`). It records a finding: on the `L = 12` grid every point of the walk is a
+  half-turn or on the cone (110,592 of 110,592; `U^2 = -1`), so the fidelity reads order-blind on still planes, by theorem; the
+  band symmetry behind the moving plane's case is an owed derivation. The
   turned-axis line reads through lane R's `sxr_axis` (SPEC_S1X amendment 6, frozen at `845d1195` on
   `kernel/s1x-build`, its kernel half green at `216f35f6`, its device gate running). Later: the fine step, a copy split below the read's
   rate, and the fate of the two uncoupled heavy copies.
@@ -413,7 +423,7 @@ The sources are opened in
   main; stage 0 (all gates green, 2,048 worlds counted); stage 1C, the first resolution on every one of the 801
   listed kind C worlds, run with no error and the control's spread inside its bar; stage NU, the seven lists that
   differ from frame to frame, read: all seven break the alike directions above both bars, so Family 8 fires
-  UNIFORM-FORCED and the uniform cuts are the whole census. Amendment L2 (`WORLDS_CENSUS1_AMEND_L2.md`, branch `worlds/census-run`): every remaining band integral runs on the
+  UNIFORM-FORCED and the uniform cuts are the whole census. Amendment L2 (`WORLDS_CENSUS1_AMEND_L2.md`, on main with ruling 2 and the stage 0 record): every remaining band integral runs on the
   GPU-native kernel, with gate G-L2 (iv) checking the instrument's level-1 lines. Next: the remaining gates (G-FIT),
   the second resolution on both kinds and the third on the test set; then the read.
 
@@ -432,7 +442,7 @@ Three targets a bench could read, each run on the walk first. The stakes are mod
 about any sample of material.
 
 - **110. The drive: the local operation that turns the speed limit, and the wall of a faster region.** DRIFT-1
-  (`conformance/omega/DRIFT1_STAKE.md`; branch `omega/drift1`): turned a fraction further along one direction, the
+  (`conformance/omega/DRIFT1_STAKE.md`, ruling 1 and results part 1, on main): turned a fraction further along one direction, the
   walk's speed limit on that direction is one plus that fraction, and 300 patterns each cover more ground per frame,
   `0.091683` to `0.666550` of light's speed per unit of turn, with momentum unchanged. DRIFT-2 (`DRIFT2_STAKE.md`,
   amendments 1 to 5, branch `omega/drift2-run`) is read on two gate sets. The line arm (`DRIFT2_RESULTS_LINE.md`):
@@ -467,7 +477,12 @@ about any sample of material.
   (R-FAST, as staked); the wall's reflection is not the time boundary's (W-OFF, a miss, factors 26 to 111);
   retracing, the inside momentum line and the fixed-energy line are B0 on one slow pattern. The slab, echo and
   ramp arms wait on a second repair amendment and the long run of one gate. The holds on the bench lines were
-  lifted on 2026-12-07; the bench file is a diagnostic until the ramp gates are green.
+  lifted on 2026-12-07; the bench file is a diagnostic until the ramp gates are green. The run is on main with its
+  records (`DRIFT2_RESULTS*.md`, rulings and amendments 1 to 5). The first-order ramp law's unit test now checks the
+  remainder's order (`p > 3/2` between `eps/2` and `eps`; the remainder is `C eps^2` with `C(1) = |A| v_a^2`, read `0.147`
+  against `0.150`), with a plant at `±2 %` convicted. A ruling is owed on G-RAMP1's `M2` bar away from its 300 held
+  pairs: at long wave and with the gap near `2 pi` the second-order remainder reads `3.7` to `6.9` times `M2 eps^2 / 2`,
+  because `M2` omits the eigenvector projection; the staked read on the held pairs stands (worst `0.185` of its bar).
 - **133. The driven region on the bench (ARRAY-DRIVE-1).** `Drive.lean` drives the interior of a region, not only its
   edges, and the walk has no clock, so a demonstration need not be fast. ARRAY-DRIVE-1
   (`conformance/omega/ARRAY_DRIVE1_STAKE.md`, amendments 1 to 6, branch `omega/array-drive1-run`) runs the drive on
@@ -728,21 +743,20 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 |---|---|---|
 | 110 to 112, the drive | `omega/drift2-run` | DRIFT-2's instrument, amendments 1 to 3, rulings, the mode-arm read, the line gates green; the fronts and wall reads in the bank ref until read |
 | 110 to 112 | `omega/drift2-amend`, `omega/drift2-line`, `omega/drift2-slab` | the three arms' earlier run records |
-| 113, the census | `worlds/census-run` | the level-1 bands file |
-| 117, the first heat | `frame/first-heat2-instrument`, `frame/first-heat1-amend1` | FIRST-HEAT-3 frozen with its sources; rerun tables of FIRST-HEAT-1 |
+| 113, the census | `worlds/census-run` | ruling 2, the stage 0 record and amendment L2 on main; the level-1 bands file in the bank ref |
+| 117, the first heat | `frame/first-heat1-amend1` | rerun tables of FIRST-HEAT-1 (FIRST-HEAT-2 part 2 and FIRST-HEAT-3 with its sources are on main) |
 | 126, the kernel on the GPU | `kernel/l2-build`, `kernel/l2-wasm-gates` | the port, the native layout and their records; the WebAssembly tier's owed gates and lessons |
-| 127, the driven walk on the kernel | `kernel/spec-s1x` | the mode lane's frozen contract; a first start on its frozen crate |
-| 129 to 131, 135, the keystone | `unify/keystone1-read`, `frame/three-families1-instrument` | the reading, its ruling, RANK-JOIN-1 and BREAK-RANK-ONE-1 frozen |
+| 127, the driven walk on the kernel | `kernel/s1x-build` | the build on the mode lane's frozen contract (`SPEC_S1X.md`, on main) |
+| 129 to 131, 135, the keystone | `unify/keystone1-read` | the reading, its ruling, RANK-JOIN-1 and BREAK-RANK-ONE-1 frozen (THREE-FAMILIES-1 and MOVING-READ-1 records are on main) |
 | 133, the drive on a chip | `omega/array-drive1-run` | the stake, amendments 1 to 6, the instrument built and run (the pilot, the 38 sensors, the walk medium), `ChipLimits.lean` on main |
 | 136 (a), the cost of a word | `kernel/wc-build` | the tier WC built and certified, the three WORD-COST runs and their COMPARE |
 | 136, the fair table's rows | `docs/steelman-keystone` | `STEELMAN.md`, `CLAUDE.md`, `conformance/unify/TABLE_ROWS1_NOTE.md`, `lean/CIRISHolon/Locks.lean`, `tools/bank_worktrees.sh` |
 | the seven papers | `papers/drafts-2026-12-07` | sources, PDFs, check scripts, the open drafts |
 | this list | `docs/credits-2026-12-07` | `CAMPAIGNS.md` as it stands |
 | frame orientation | `omega/frame-orient1-run` | the instrument, in the bank ref |
-| the nucleus | `nucleus/path` | stake drafts and reviews, in the bank ref |
+| the nucleus | `nucleus/path` | HADRON3D-G's draft 3 on main; further drafts and reviews in the bank ref |
 | kernel tiers | `kernel/draw-abi`, `kernel/d1`, `scaffold/s5`, `scaffold/q0` | work in progress, in the bank refs |
-| unification | `unify/cell`, `unify/masses`, `unify/weak`, `unify/mesons-mps`, `explore/3c` | work in progress, in the bank refs |
-| the pin of the Constitution's tag | `standard/pin-cc-rc23` | one line of `standard/HOLON-DECL.md` |
+| unification | `unify/mesons-mps`, `explore/3c` | work in progress, in the bank refs (CELL1B, MASSES1B, WEAK-1 and WEAK-1B stakes and the weak module are on main) |
 
 ### Held
 

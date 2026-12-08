@@ -1,0 +1,16 @@
+L 9 mode 7 random(-1)
+  the adjoint identity F_AB(t; s, U) = F_BA(t; rev s, U dag) at t = 8, 32, 64: largest difference 4.441e-16
+L 9 mode 7 random(-2)
+  the adjoint identity F_AB(t; s, U) = F_BA(t; rev s, U dag) at t = 8, 32, 64: largest difference 8.882e-16
+L 9 mode 300 random(-1)
+  the adjoint identity F_AB(t; s, U) = F_BA(t; rev s, U dag) at t = 8, 32, 64: largest difference 9.992e-16
+L 9 mode 300 random(-2)
+  the adjoint identity F_AB(t; s, U) = F_BA(t; rev s, U dag) at t = 8, 32, 64: largest difference 4.441e-16
+L 12 mode 7 random(-1)
+  the adjoint identity F_AB(t; s, U) = F_BA(t; rev s, U dag) at t = 8, 32, 64: largest difference 3.331e-16
+L 12 mode 7 random(-2)
+  the adjoint identity F_AB(t; s, U) = F_BA(t; rev s, U dag) at t = 8, 32, 64: largest difference 8.882e-16
+L 12 mode 300 random(-1)
+  the adjoint identity F_AB(t; s, U) = F_BA(t; rev s, U dag) at t = 8, 32, 64: largest difference 6.661e-16
+L 12 mode 300 random(-2)
+  the adjoint identity F_AB(t; s, U) = F_BA(t; rev s, U dag) at t = 8, 32, 64: largest difference 4.441e-16

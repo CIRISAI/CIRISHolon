@@ -1,0 +1,437 @@
+DRIFT-2 table threads 8 ring 2048 cells grid 64 frames 63 lattice 32 seeds 64 evals 2000
+GATE G-A PASS read 108 bad 0: lattice 32: counts [0, 12, 20, 20, 12, 0, 12, 20, 20, 12, 0, 12, 20, 20, 12]; distinct 108; one-place [0, 0, 8, 2, 2, 0, 0, 8, 2, 2, 0, 0, 8, 2, 2]; by places [36, 60, 12]; m32 multiples of 4 true; orbits 36 (size 3 true); edge pairs 24; non-edge pairs 300 (bar DRIFT-1 counts; 300 non-edge pairs)
+GATE G-X PASS read 108 bad 0: lattice 32 against 16: same m32 and places true, same lifted momenta true (bar identical)
+GATE G-REP PASS read 25272 bad 0: worst component difference 9.992e-16; counts <=1e-15 25272, (1e-15,2.2e-15] 0, (2.2e-15, 8.8e-15] 0, above 0 (bar 1e-15 (stake section 7 as written; its derivation 20 x 1.1e-16 x 4 = 8.8e-15))
+GATE G-GP FAIL read 49191 bad 126: failing points 126 [rect_1 k=-3.140826 d=5.8e-13; rect_1 k=-3.137758 d=2.3e-13; rect_1 k=+3.134690 d=1.3e-13; rect_1 k=+3.137758 d=2.3e-13; rect_1 k=+3.140826 d=1.2e-12; rect_2 k=-3.140826 d=5.8e-13; rect_2 k=-3.137758 d=2.3e-13; rect_2 k=+3.134690 d=1.3e-13; rect_2 k=+3.137758 d=2.3e-13; rect_2 k=+3.140826 d=1.2e-12; rect_4 k=-3.140826 d=1.7e-12; rect_4 k=-3.137758 d=2.3e-13]; closed form against sum 4.047e-12; |g(0)|,|g(pi)| 1.959e-15; |int_0^pi g'| 2.069e-15; flat Taylor 3.331e-16; gamma_R(1,2,4,8) = 2.000000, 2.666667, 3.657143, 5.092152 (bar 1e-13, 1e-13, 1e-13, 1e-12)
+GATE G-AX PASS read 477 bad 0: worst |v_fd - s(1 + lam g')| 3.166e-10; worst ||v| - (1 + lam g')| 2.352e-10; sign mismatches 0; negative reads 120; s at pi/2 all -1 true; s at 3pi/4 all +1 true; excluded 3 [D_2 k_a=1.5708 a=0; D_2 k_a=1.5708 a=1; D_2 k_a=1.5708 a=2] (bar 1e-9; at least one negative sign; s(pi/2) = -1, s(3pi/4) = +1)
+GATE G-C1 PASS read 3900 bad 0: N growth 1.0 c1 3.41e-8/1.0e-5 c2 1.71e-5/2.0e-5; flat_1 growth 1.0 c1 3.16e-8/1.0e-5 c2 1.60e-5/2.0e-5; flat_2 growth 1.7 c1 3.44e-8/1.7e-5 c2 1.85e-5/3.4e-5; flat_4 growth 2.7 c1 3.72e-8/2.7e-5 c2 1.80e-5/5.4e-5; flat_8 growth 4.1 c1 3.36e-8/4.1e-5 c2 1.57e-5/8.2e-5; rect_1 growth 2.0 c1 6.81e-8/2.0e-5 c2 1.90e-5/4.0e-5; rect_2 growth 4.0 c1 9.33e-8/4.0e-5 c2 1.83e-5/8.0e-5; rect_4 growth 8.0 c1 3.36e-8/8.0e-5 c2 2.08e-5/1.6e-4; rect_8 growth 16.0 c1 4.64e-8/1.6e-4 c2 1.86e-5/3.2e-4; fej_1 growth 1.0 c1 3.16e-8/1.0e-5 c2 1.60e-5/2.0e-5; fej_2 growth 2.0 c1 3.58e-8/2.0e-5 c2 2.21e-5/4.0e-5; fej_4 growth 4.0 c1 3.57e-8/4.0e-5 c2 1.75e-5/8.0e-5; fej_8 growth 8.0 c1 4.55e-8/8.0e-5 c2 1.86e-5/1.6e-4 (bar 1e-5 and 2e-5 times the growth of the kind)
+GATE G-EDGE PASS read 26292 bad 0: lattice 32: odd part 1.887e-15; Delta(1), Delta(2) 1.166e-15; max |Delta(0.5)| 2.0000e0; max |sin(omega) v_a| on the plane 0.3947; qualifying modes (> 0.1) 1716; ratio to first order in [0.99903, 1.00043] (bar 1e-14; 1e-14; > 1e-3; [0.99, 1.01]; count > 0)
+GATE G-DBL PASS read 196614 bad 0: lattice 32: symbol against q_P(S_a k) 6.661e-16; line map against q_P(S_a k) 5.718e-15; D_2 axis 1 front 126 (want 126); D_2 axis 2 front 126 (want 126); D_2 axis 3 front 126 (want 126); D_3 axis 1 front 189 (want 189); D_3 axis 2 front 189 (want 189); D_3 axis 3 front 189 (want 189) (bar 1e-12; front (1 + lambda) N exactly)
+GATE G-LIPS-R PASS read 1000000 bad 0: 1000 circuits x 1000 points, ranges 1 to 4; worst |omega'|/d 0.999678229523982; excluded at band touching 0 (bar |omega'| <= d (1 + 1e-12))
+GATE G-CUT PASS read 4626216 bad 0: 128 cuts: max |U_cut - U_P| 1.776e-15, max |v| 1.000000000000; offsets: 0x14+1: |dw| 6.66e-16 |dv| 2.22e-16 |U_off-U| 1.999; 0x14+4: |dw| 8.88e-16 |dv| 2.22e-16 |U_off-U| 1.999; 0x14+9: |dw| 6.66e-16 |dv| 2.22e-16 |U_off-U| 1.992; 0x00+1: |dw| 5.55e-16 |dv| 0.00e0 |U_off-U| 1.999; 0x00+4: |dw| 5.55e-16 |dv| 0.00e0 |U_off-U| 1.999; 0x00+9: |dw| 5.55e-16 |dv| 0.00e0 |U_off-U| 1.961; 0x7f+1: |dw| 8.88e-16 |dv| 0.00e0 |U_off-U| 1.375; 0x7f+4: |dw| 8.88e-16 |dv| 0.00e0 |U_off-U| 1.999; 0x7f+9: |dw| 8.88e-16 |dv| 0.00e0 |U_off-U| 1.999 (bar 1e-13; 1 + 1e-6; 1e-13; 1e-13)
+GATE G-O1 PASS read 294948 bad 0: axis wave worst ||v_a| - 1| with fold sign 2.138e-10 (excluded at the fold 0); max |v_b| over the lattice 1.000000001 (bar 1e-9; 1 + 1e-6)
+GATE G-P1 PASS read 16 bad 0: R=1 lam=0.0125 deficit 4.025781e-4 series 4.030838e-4 ratio 0.998745 window [0.99789,0.99883]; R=1 lam=0.025 deficit 1.604257e-3 series 1.612335e-3 ratio 0.994990 window [0.99156,0.99531]; R=1 lam=0.05 deficit 6.320940e-3 series 6.449341e-3 ratio 0.980091 window [0.96625,0.98125]; R=1 c = 8.029, 8.016, 7.964; R=2 lam=0.0125 deficit 2.464479e-4 series 2.468338e-4 ratio 0.998437 window [0.99789,0.99883]; R=2 lam=0.025 deficit 9.811721e-4 series 9.873352e-4 ratio 0.993758 window [0.99156,0.99531]; R=2 lam=0.05 deficit 3.851461e-3 series 3.949341e-3 ratio 0.975216 window [0.96625,0.98125]; R=2 c = 10.006, 9.987, 9.914; R=4 lam=0.0125 deficit 1.380716e-4 series 1.383268e-4 ratio 0.998155 window [0.99789,0.99883]; R=4 lam=0.025 deficit 5.492323e-4 series 5.533074e-4 ratio 0.992635 window [0.99156,0.99531]; R=4 lam=0.05 deficit 2.148547e-3 series 2.213230e-3 ratio 0.970775 window [0.96625,0.98125]; R=4 c = 11.807, 11.784, 11.690; R=8 lam=0.0125 deficit 7.329355e-5 series 7.344501e-5 ratio 0.997938 window [0.99789,0.99883]; R=8 lam=0.025 deficit 2.913617e-4 series 2.937800e-4 ratio 0.991768 window [0.99156,0.99531]; R=8 lam=0.05 deficit 1.136747e-3 series 1.175120e-3 ratio 0.967345 window [0.96625,0.98125]; R=8 c = 13.198, 13.171, 13.062 (bar [1 - 13.5 lam^2, 1 - 7.5 lam^2]; c within 5 %)
+GATE G-ETA PASS read 16388 bad 0: eta against finite difference 2.480e-7; eta_bar against zone mean 7.772e-16; eta_bar(1,2,4,8) = -1.2899, -0.7899, -0.4426, -0.2350 (bar 1e-3; 1e-12)
+GATE G-A6 PASS read 11700 bad 0: omega(phi(k')) - omega(k) 8.882e-16; v_in against the slab band's finite difference 3.864e-11 (step 1e-5) (bar 1e-12; 1e-9)
+GATES set modes RED: G-GP (branch B0, nothing is read)
+DIAGNOSTIC: gate set modes is RED (G-GP); everything below is NOT A READ (branch B0), printed only so a ruling has numbers
+== B1 edge table (lattice 32) ==
+B1 lam +0.0125 max |Delta| 9.293206e-2 at axis 1 (k_b, k_c) = (0.9817, 0.9817); max |sin(omega) v_a| 0.3947; modes above 0.1: 1716
+B1 lam +0.025 max |Delta| 1.855183e-1 at axis 1 (k_b, k_c) = (2.1598, 2.1598); max |sin(omega) v_a| 0.3947; modes above 0.1: 1716
+B1 lam +0.05 max |Delta| 3.682831e-1 at axis 2 (k_b, k_c) = (0.9817, 0.9817); max |sin(omega) v_a| 0.3947; modes above 0.1: 1716
+B1 lam -0.0125 max |Delta| 9.293206e-2 at axis 1 (k_b, k_c) = (2.1598, 2.1598); max |sin(omega) v_a| 0.3947; modes above 0.1: 1716
+B1 lam -0.025 max |Delta| 1.855183e-1 at axis 2 (k_b, k_c) = (2.1598, 2.1598); max |sin(omega) v_a| 0.3947; modes above 0.1: 1716
+B1 lam -0.05 max |Delta| 3.682831e-1 at axis 1 (k_b, k_c) = (0.9817, 0.9817); max |sin(omega) v_a| 0.3947; modes above 0.1: 1716
+B1 lam +0.5 max |Delta| 2.000000e0 at axis 1 (k_b, k_c) = (1.5708, 1.5708); max |sin(omega) v_a| 0.3947; modes above 0.1: 1716
+B1 lam +1 max |Delta| 7.771561e-16 at axis 2 (k_b, k_c) = (0.5890, 2.1598); max |sin(omega) v_a| 0.3947; modes above 0.1: 1716
+B1 lam +2 max |Delta| 1.165734e-15 at axis 3 (k_b, k_c) = (0.9817, 0.9817); max |sin(omega) v_a| 0.3947; modes above 0.1: 1716
+B1 edge pair m32 [4, 12, 16] axis 3 Delta(0.0125) -9.830094e-3 law -9.817477e-3 ratio 1.001285 sin(omega) v_a +0.0417
+B1 edge pair m32 [4, 16, 12] axis 2 Delta(0.0125) -9.830094e-3 law -9.817477e-3 ratio 1.001285 sin(omega) v_a +0.0417
+B1 edge pair m32 [4, 16, 28] axis 2 Delta(0.0125) +8.828919e-2 law +8.835729e-2 ratio 0.999229 sin(omega) v_a -0.3750
+B1 edge pair m32 [4, 28, 16] axis 3 Delta(0.0125) +8.828919e-2 law +8.835729e-2 ratio 0.999229 sin(omega) v_a -0.3750
+B1 edge pair m32 [12, 4, 16] axis 3 Delta(0.0125) -9.830094e-3 law -9.817477e-3 ratio 1.001285 sin(omega) v_a +0.0417
+B1 edge pair m32 [12, 16, 4] axis 2 Delta(0.0125) -9.830094e-3 law -9.817477e-3 ratio 1.001285 sin(omega) v_a +0.0417
+B1 edge pair m32 [12, 16, 20] axis 2 Delta(0.0125) +8.828919e-2 law +8.835729e-2 ratio 0.999229 sin(omega) v_a -0.3750
+B1 edge pair m32 [12, 20, 16] axis 3 Delta(0.0125) +8.828919e-2 law +8.835729e-2 ratio 0.999229 sin(omega) v_a -0.3750
+B1 edge pair m32 [16, 4, 12] axis 1 Delta(0.0125) -9.830094e-3 law -9.817477e-3 ratio 1.001285 sin(omega) v_a +0.0417
+B1 edge pair m32 [16, 4, 28] axis 1 Delta(0.0125) +8.828919e-2 law +8.835729e-2 ratio 0.999229 sin(omega) v_a -0.3750
+B1 edge pair m32 [16, 12, 4] axis 1 Delta(0.0125) -9.830094e-3 law -9.817477e-3 ratio 1.001285 sin(omega) v_a +0.0417
+B1 edge pair m32 [16, 12, 20] axis 1 Delta(0.0125) +8.828919e-2 law +8.835729e-2 ratio 0.999229 sin(omega) v_a -0.3750
+B1 edge pair m32 [16, 20, 12] axis 1 Delta(0.0125) +8.828919e-2 law +8.835729e-2 ratio 0.999229 sin(omega) v_a -0.3750
+B1 edge pair m32 [16, 20, 28] axis 1 Delta(0.0125) -9.830094e-3 law -9.817477e-3 ratio 1.001285 sin(omega) v_a +0.0417
+B1 edge pair m32 [16, 28, 4] axis 1 Delta(0.0125) +8.828919e-2 law +8.835729e-2 ratio 0.999229 sin(omega) v_a -0.3750
+B1 edge pair m32 [16, 28, 20] axis 1 Delta(0.0125) -9.830094e-3 law -9.817477e-3 ratio 1.001285 sin(omega) v_a +0.0417
+B1 edge pair m32 [20, 12, 16] axis 3 Delta(0.0125) +8.828919e-2 law +8.835729e-2 ratio 0.999229 sin(omega) v_a -0.3750
+B1 edge pair m32 [20, 16, 12] axis 2 Delta(0.0125) +8.828919e-2 law +8.835729e-2 ratio 0.999229 sin(omega) v_a -0.3750
+B1 edge pair m32 [20, 16, 28] axis 2 Delta(0.0125) -9.830094e-3 law -9.817477e-3 ratio 1.001285 sin(omega) v_a +0.0417
+B1 edge pair m32 [20, 28, 16] axis 3 Delta(0.0125) -9.830094e-3 law -9.817477e-3 ratio 1.001285 sin(omega) v_a +0.0417
+B1 edge pair m32 [28, 4, 16] axis 3 Delta(0.0125) +8.828919e-2 law +8.835729e-2 ratio 0.999229 sin(omega) v_a -0.3750
+B1 edge pair m32 [28, 16, 4] axis 2 Delta(0.0125) +8.828919e-2 law +8.835729e-2 ratio 0.999229 sin(omega) v_a -0.3750
+B1 edge pair m32 [28, 16, 20] axis 2 Delta(0.0125) -9.830094e-3 law -9.817477e-3 ratio 1.001285 sin(omega) v_a +0.0417
+B1 edge pair m32 [28, 20, 16] axis 3 Delta(0.0125) -9.830094e-3 law -9.817477e-3 ratio 1.001285 sin(omega) v_a +0.0417
+P9 lattice 32: max |Delta| at lambda 0.0125 = 0.092932 (window [0.088, 0.096]: inside)
+BRANCH X: X-NONE (max |Delta| above 1e-3 at all three ladder strengths)
+BRANCH Q: Q-WHOLE (G-DBL green; max |Delta(0.5)| = 2.0000e0)
+== B2 axis ladder ==
+B2 N j1 slope-1/lam +1.0000 folded v_a(0.05) +1.050000 | j2 slope-1/lam +1.0000 folded v_a(0.05) -1.050000 | j3 slope-1/lam +1.0000 folded v_a(0.05) +1.050000 | j4 slope-1/lam +1.0000 folded v_a(0.05) -0.000000 | g'(0.3) = 1.0000
+B2 flat_1 j1 slope-1/lam +0.7071 folded v_a(0.05) +1.035355 | j2 slope-1/lam +0.0000 folded v_a(0.05) -1.000000 | j3 slope-1/lam -0.7071 folded v_a(0.05) +0.964645 | j4 slope-1/lam -1.0000 folded v_a(0.05) +0.000000 | g'(0.3) = 0.9553
+B2 flat_2 j1 slope-1/lam +0.9428 folded v_a(0.05) +1.047140 | j2 slope-1/lam +0.3333 folded v_a(0.05) -1.016667 | j3 slope-1/lam -0.9428 folded v_a(0.05) +0.952860 | j4 slope-1/lam -1.6667 folded v_a(0.05) +0.000000 | g'(0.3) = 0.9987
+B2 flat_4 j1 slope-1/lam +0.9983 folded v_a(0.05) +1.049916 | j2 slope-1/lam +0.7714 folded v_a(0.05) -1.038571 | j3 slope-1/lam -0.9412 folded v_a(0.05) +0.952941 | j4 slope-1/lam -2.6571 folded v_a(0.05) +0.000000 | g'(0.3) = 1.0000
+B2 flat_8 j1 slope-1/lam +1.0000 folded v_a(0.05) +1.050000 | j2 slope-1/lam +0.9801 folded v_a(0.05) -1.049005 | j3 slope-1/lam -0.4347 folded v_a(0.05) +0.978267 | j4 slope-1/lam -4.0922 folded v_a(0.05) +0.000000 | g'(0.3) = 1.0000
+B2 rect_1 j1 slope-1/lam +1.4142 folded v_a(0.05) +1.070711 | j2 slope-1/lam +0.0000 folded v_a(0.05) -1.000000 | j3 slope-1/lam -1.4142 folded v_a(0.05) +0.929289 | j4 slope-1/lam -2.0000 folded v_a(0.05) +0.000000 | g'(0.3) = 1.9107
+B2 rect_2 j1 slope-1/lam +1.4142 folded v_a(0.05) +1.070711 | j2 slope-1/lam +2.0000 folded v_a(0.05) -1.100000 | j3 slope-1/lam -1.4142 folded v_a(0.05) +0.929289 | j4 slope-1/lam -4.0000 folded v_a(0.05) +0.000000 | g'(0.3) = 0.2600
+B2 rect_4 j1 slope-1/lam +2.0000 folded v_a(0.05) +1.100000 | j2 slope-1/lam -0.0000 folded v_a(0.05) -1.000000 | j3 slope-1/lam +2.0000 folded v_a(0.05) +1.100000 | j4 slope-1/lam -8.0000 folded v_a(0.05) +0.000000 | g'(0.3) = 0.7785
+B2 rect_8 j1 slope-1/lam -0.0000 folded v_a(0.05) +1.000000 | j2 slope-1/lam -0.0000 folded v_a(0.05) -1.000000 | j3 slope-1/lam -0.0000 folded v_a(0.05) +1.000000 | j4 slope-1/lam -16.0000 folded v_a(0.05) +0.000000 | g'(0.3) = 1.8395
+B2 fej_1 j1 slope-1/lam +0.7071 folded v_a(0.05) +1.035355 | j2 slope-1/lam +0.0000 folded v_a(0.05) -1.000000 | j3 slope-1/lam -0.7071 folded v_a(0.05) +0.964645 | j4 slope-1/lam -1.0000 folded v_a(0.05) +0.000000 | g'(0.3) = 0.9553
+B2 fej_2 j1 slope-1/lam +0.9428 folded v_a(0.05) +1.047140 | j2 slope-1/lam +0.6667 folded v_a(0.05) -1.033333 | j3 slope-1/lam -0.9428 folded v_a(0.05) +0.952860 | j4 slope-1/lam -2.0000 folded v_a(0.05) +0.000000 | g'(0.3) = 0.7236
+B2 fej_4 j1 slope-1/lam +0.9657 folded v_a(0.05) +1.048284 | j2 slope-1/lam +0.8000 folded v_a(0.05) -1.040000 | j3 slope-1/lam -0.1657 folded v_a(0.05) +0.991716 | j4 slope-1/lam -4.0000 folded v_a(0.05) +0.000000 | g'(0.3) = 0.8905
+B2 fej_8 j1 slope-1/lam +0.8889 folded v_a(0.05) +1.044444 | j2 slope-1/lam +0.8889 folded v_a(0.05) -1.044444 | j3 slope-1/lam +0.8889 folded v_a(0.05) +1.044444 | j4 slope-1/lam -8.0000 folded v_a(0.05) +0.000000 | g'(0.3) = 0.9945
+== B3 held-pattern response (c1 of G against DRIFT-1's c1, along the driven axis) ==
+B3 flat_1: pairs with c1^G.vhat >= 0.9 c1^N.vhat 48/300; pairs with g' < 0 (negative rescale part) 54; c1_a ratio to DRIFT-1 in [-0.292, 2.065]
+B3 flat_2: pairs with c1^G.vhat >= 0.9 c1^N.vhat 84/300; pairs with g' < 0 (negative rescale part) 54; c1_a ratio to DRIFT-1 in [-0.079, 2.948]
+B3 flat_4: pairs with c1^G.vhat >= 0.9 c1^N.vhat 114/300; pairs with g' < 0 (negative rescale part) 54; c1_a ratio to DRIFT-1 in [0.045, 3.500]
+B3 flat_8: pairs with c1^G.vhat >= 0.9 c1^N.vhat 123/300; pairs with g' < 0 (negative rescale part) 54; c1_a ratio to DRIFT-1 in [0.356, 3.125]
+B3 rect_1: pairs with c1^G.vhat >= 0.9 c1^N.vhat 90/300; pairs with g' < 0 (negative rescale part) 54; c1_a ratio to DRIFT-1 in [-0.584, 4.129]
+B3 rect_2: pairs with c1^G.vhat >= 0.9 c1^N.vhat 168/300; pairs with g' < 0 (negative rescale part) 54; c1_a ratio to DRIFT-1 in [0.076, 5.297]
+B3 rect_4: pairs with c1^G.vhat >= 0.9 c1^N.vhat 216/300; pairs with g' < 0 (negative rescale part) 45; c1_a ratio to DRIFT-1 in [-0.389, 2.959]
+B3 rect_8: pairs with c1^G.vhat >= 0.9 c1^N.vhat 9/300; pairs with g' < 0 (negative rescale part) 153; c1_a ratio to DRIFT-1 in [-1.027, 2.415]
+B3 fej_1: pairs with c1^G.vhat >= 0.9 c1^N.vhat 48/300; pairs with g' < 0 (negative rescale part) 54; c1_a ratio to DRIFT-1 in [-0.292, 2.065]
+B3 fej_2: pairs with c1^G.vhat >= 0.9 c1^N.vhat 84/300; pairs with g' < 0 (negative rescale part) 54; c1_a ratio to DRIFT-1 in [-0.036, 3.142]
+B3 fej_4: pairs with c1^G.vhat >= 0.9 c1^N.vhat 114/300; pairs with g' < 0 (negative rescale part) 54; c1_a ratio to DRIFT-1 in [0.433, 2.533]
+B3 fej_8: pairs with c1^G.vhat >= 0.9 c1^N.vhat 132/300; pairs with g' < 0 (negative rescale part) 0; c1_a ratio to DRIFT-1 in [0.839, 0.935]
+B3 banked row m32 [4, 8, 20] axis 2: k_a 1.5708 v_a -0.288675 H_aa -0.240563 DRIFT-1 c1_a -0.666550; flat R=1 c1_a -0.2406 (0.361 of DRIFT-1); flat R=2 c1_a -0.4170 (0.626 of DRIFT-1); flat R=4 c1_a -0.5893 (0.884 of DRIFT-1); flat R=8 c1_a -0.6603 (0.991 of DRIFT-1)
+B3 banked row m32 [4, 8, 28] axis 1: k_a 0.7854 v_a +0.192450 H_aa -0.128300 DRIFT-1 c1_a +0.091683; flat R=1 c1_a +0.0454 (0.495 of DRIFT-1); flat R=2 c1_a +0.0819 (0.893 of DRIFT-1); flat R=4 c1_a +0.0914 (0.997 of DRIFT-1); flat R=8 c1_a +0.0917 (1.000 of DRIFT-1)
+== B4 K_R ==
+B4 R=1 eta_bar -1.2899 hard front per beat 8 cells, per frame 2.667, after 63 frames 168
+B4 R=2 eta_bar -0.7899 hard front per beat 13 cells, per frame 4.333, after 63 frames 273
+B4 R=4 eta_bar -0.4426 hard front per beat 23 cells, per frame 7.667, after 63 frames 483
+B4 R=8 eta_bar -0.2350 hard front per beat 43 cells, per frame 14.333, after 63 frames 903
+== B5 O family (O1 at mode level) ==
+B5 O1 eps 0.0125: largest change of |v_a| per unit eps over the 300 pairs 9.039e-1
+B5 O1 eps 0.025: largest change of |v_a| per unit eps over the 300 pairs 9.193e-1
+B5 O1 eps 0.05: largest change of |v_a| per unit eps over the 300 pairs 9.486e-1
+== B6 D_m ==
+B6 D_2: symbol against q_P(S_a k) at (0.4,-0.7,1.1) 2.220e-16; hard front 2 cells per frame (G-DBL reads it on the line)
+B6 D_3: symbol against q_P(S_a k) at (0.4,-0.7,1.1) 2.220e-16; hard front 3 cells per frame (G-DBL reads it on the line)
+== B7 cuts: see G-CUT's line (128 cuts, offsets 1, 4, 9 of 0x14, 0x00, 0x7f) ==
+BRANCH CUT: CUT-SAME (G-CUT green: every cut at 1e-13 and |v| <= 1 + 1e-6, every offset |omega_off - omega| < 1e-13)
+== B8 the weight of the truncated kernel ==
+B8 R=1 lam=0.0125 exact deficit 4.025781e-4 series 4.030838e-4 ratio 0.998745
+B8 R=1 lam=0.025 exact deficit 1.604257e-3 series 1.612335e-3 ratio 0.994990
+B8 R=1 lam=0.05 exact deficit 6.320940e-3 series 6.449341e-3 ratio 0.980091
+B8 R=2 lam=0.0125 exact deficit 2.464479e-4 series 2.468338e-4 ratio 0.998437
+B8 R=2 lam=0.025 exact deficit 9.811721e-4 series 9.873352e-4 ratio 0.993758
+B8 R=2 lam=0.05 exact deficit 3.851461e-3 series 3.949341e-3 ratio 0.975216
+B8 R=4 lam=0.0125 exact deficit 1.380716e-4 series 1.383268e-4 ratio 0.998155
+B8 R=4 lam=0.025 exact deficit 5.492323e-4 series 5.533074e-4 ratio 0.992635
+B8 R=4 lam=0.05 exact deficit 2.148547e-3 series 2.213230e-3 ratio 0.970775
+B8 R=8 lam=0.0125 exact deficit 7.329355e-5 series 7.344501e-5 ratio 0.997938
+B8 R=8 lam=0.025 exact deficit 2.913617e-4 series 2.937800e-4 ratio 0.991768
+B8 R=8 lam=0.05 exact deficit 1.136747e-3 series 1.175120e-3 ratio 0.967345
+BRANCH N: N-AS-DERIVED (G-P1 green at all four R and the lambda^2 scaling)
+== B10 whole-hop table, mode level (fronts on the line are the line arm's) ==
+B10 WH-A: range per frame 1.166667; axis wave v_a(0.3000) +1.166666667 v_a(0.7854) +1.166666667
+B10 WH-B: range per frame 1.666667; axis wave v_a(0.3000) +1.666666667 v_a(0.7854) -1.666666667
+B10 D_2: range per frame 2.000000; axis wave v_a(0.3000) +2.000000000 v_a(0.7854) -2.000000000
+B10 D_3: range per frame 3.000000; axis wave v_a(0.3000) +3.000000000 v_a(0.7854) +3.000000000
+== P6 / line L: G_8^flat against N on the non-edge pairs with |j_a| <= 2 ==
+P6 max |c1^G - c1^N| = 0.01091 over 192 pairs (bar 0.03); max |H_ab| over the held pairs 0.5421
+BRANCH L: L-KEEPS
+== P8 mode-level ratio (fixed energy)/(fixed momentum) of the along-axis gain at the packet patterns' rows ==
+P8 period3 m32 [4, 4, 24] axis 1: v_a +0.192450 k_a H_aa -0.100767 ratio 2.0991
+P8 period3 m32 [4, 4, 24] axis 2: v_a +0.192450 k_a H_aa -0.100767 ratio 2.0991
+P8 period3 m32 [4, 4, 24] axis 3: v_a +0.175940 k_a H_aa -0.814036 ratio -0.2757
+P8 period6 m32 [4, 4, 8] axis 1: v_a -0.192450 k_a H_aa +0.100767 ratio 2.0991
+P8 period6 m32 [4, 4, 8] axis 2: v_a -0.192450 k_a H_aa +0.100767 ratio 2.0991
+P8 period6 m32 [4, 4, 8] axis 3: v_a -0.560841 k_a H_aa +0.176342 ratio 1.4586
+P8 three-place m32 [4, 4, 8] axis 1: v_a -0.192450 k_a H_aa +0.100767 ratio 2.0991
+P8 three-place m32 [4, 4, 8] axis 2: v_a -0.192450 k_a H_aa +0.100767 ratio 2.0991
+P8 three-place m32 [4, 4, 8] axis 3: v_a -0.560841 k_a H_aa +0.176342 ratio 1.4586
+P8 banked m32 [4, 8, 20] axis 2: ratio 0.4331
+P8 banked m32 [4, 8, 28] axis 1: ratio 2.0991
+== G-A6 root table (undriven outside walk; reflected root nearest k_a with the opposite velocity) ==
+A6 m32 [4, 4, 8] axis 1 k_a +0.7854 v_inc -0.19245 roots 2 refl k'' +2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 4, 8] axis 2 k_a +0.7854 v_inc -0.19245 roots 2 refl k'' +2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 4, 8] axis 3 k_a +1.5708 v_inc -0.56084 roots 2 refl k'' +2.50765 v'' +0.58334 dk 0.9369 |v''|/|v| 1.040124 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (+1.9400,-0.5318,+1) (-0.9466,-0.6433,-1)
+A6 m32 [4, 4, 24] axis 1 k_a +0.7854 v_inc +0.19245 roots 2 refl k'' +2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 4, 24] axis 2 k_a +0.7854 v_inc +0.19245 roots 2 refl k'' +2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 4, 24] axis 3 k_a -1.5708 v_inc +0.17594 roots 3 refl k'' -2.16717 v'' -0.16680 dk 0.5964 |v''|/|v| 0.948057 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (+2.5076,+1.1667,+1) (-2.1672,+0.3336,-1) (+0.9132,+0.9091,-1)
+A6 m32 [4, 8, 4] axis 1 k_a +0.7854 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 8, 4] axis 2 k_a +1.5708 v_inc -0.56084 roots 1 refl k'' +2.50765 v'' +0.58334 dk 0.9369 |v''|/|v| 1.040124 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (+1.9400,-0.5318,+1) (-0.9466,-0.6433,-1)
+A6 m32 [4, 8, 4] axis 3 k_a +0.7854 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 8, 12] axis 1 k_a +0.7854 v_inc -0.19245 roots 1 refl k'' +2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 8, 12] axis 2 k_a +1.5708 v_inc +0.09623 roots 2 refl k'' +2.64998 v'' -0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band 
+A6 m32 [4, 8, 12] axis 3 k_a +2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [4, 8, 20] axis 1 k_a +0.7854 v_inc +0.19245 roots 2 refl k'' +2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band (-0.7854,+0.3849,+1)
+A6 m32 [4, 8, 20] axis 2 k_a +1.5708 v_inc -0.28868 roots 2 refl k'' +0.66186 v'' +0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (-1.5708,-0.1925,+1) (+3.1416,-0.0962,+1) (+0.6619,-0.6597,-1)
+A6 m32 [4, 8, 20] axis 3 k_a -2.3562 v_inc +0.19245 roots 2 refl k'' -0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band (+2.3562,+0.3849,+1) (-0.7854,+0.3849,-1)
+A6 m32 [4, 8, 28] axis 1 k_a +0.7854 v_inc +0.19245 roots 2 refl k'' +2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 8, 28] axis 2 k_a +1.5708 v_inc -0.17594 roots 3 refl k'' +2.16717 v'' +0.16680 dk 0.5964 |v''|/|v| 0.948057 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (-2.5076,-1.1667,+1) (-0.9132,-0.9091,-1) (+2.1672,-0.3336,-1)
+A6 m32 [4, 8, 28] axis 3 k_a -0.7854 v_inc -0.19245 roots 2 refl k'' -2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [4, 12, 8] axis 1 k_a +0.7854 v_inc -0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 12, 8] axis 2 k_a +2.3562 v_inc +0.19245 roots 2 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [4, 12, 8] axis 3 k_a +1.5708 v_inc +0.09623 roots 3 refl k'' +2.64998 v'' -0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band 
+A6 m32 [4, 12, 16] axis 1 k_a +0.7854 v_inc +0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 12, 16] axis 2 k_a +2.3562 v_inc -0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [4, 12, 24] axis 1 k_a +0.7854 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band (+2.3562,+0.3849,-1)
+A6 m32 [4, 12, 24] axis 2 k_a +2.3562 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band (+0.7854,-0.3849,-1)
+A6 m32 [4, 12, 24] axis 3 k_a -1.5708 v_inc +0.28868 roots 1 refl k'' -0.66186 v'' -0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (-0.6619,+0.6597,-1)
+A6 m32 [4, 16, 12] axis 1 k_a +0.7854 v_inc +0.19245 roots 1 refl k'' -0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 16, 12] axis 3 k_a +2.3562 v_inc -0.19245 roots 1 refl k'' -2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [4, 16, 28] axis 1 k_a +0.7854 v_inc -0.19245 roots 1 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 16, 28] axis 3 k_a -0.7854 v_inc +0.19245 roots 1 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [4, 20, 8] axis 1 k_a +0.7854 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band (+2.3562,+0.3849,-1)
+A6 m32 [4, 20, 8] axis 2 k_a -2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (-0.7854,+0.3849,-1)
+A6 m32 [4, 20, 8] axis 3 k_a +1.5708 v_inc -0.28868 roots 1 refl k'' +0.66186 v'' +0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (+0.6619,-0.6597,-1)
+A6 m32 [4, 20, 24] axis 1 k_a +0.7854 v_inc -0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 20, 24] axis 2 k_a -2.3562 v_inc -0.19245 roots 2 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [4, 20, 24] axis 3 k_a -1.5708 v_inc -0.09623 roots 3 refl k'' -2.64998 v'' +0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band 
+A6 m32 [4, 24, 4] axis 1 k_a +0.7854 v_inc +0.19245 roots 2 refl k'' +2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 24, 4] axis 2 k_a -1.5708 v_inc +0.17594 roots 3 refl k'' -2.16717 v'' -0.16680 dk 0.5964 |v''|/|v| 0.948057 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (+2.5076,+1.1667,+1) (-2.1672,+0.3336,-1) (+0.9132,+0.9091,-1)
+A6 m32 [4, 24, 4] axis 3 k_a +0.7854 v_inc +0.19245 roots 2 refl k'' +2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 24, 12] axis 1 k_a +0.7854 v_inc +0.19245 roots 2 refl k'' +2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band (-0.7854,+0.3849,+1)
+A6 m32 [4, 24, 12] axis 2 k_a -1.5708 v_inc +0.28868 roots 2 refl k'' -0.66186 v'' -0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (-3.1416,+0.0962,+1) (+1.5708,+0.1925,+1) (-0.6619,+0.6597,-1)
+A6 m32 [4, 24, 12] axis 3 k_a +2.3562 v_inc -0.19245 roots 2 refl k'' +0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band (-2.3562,-0.3849,+1) (+0.7854,-0.3849,-1)
+A6 m32 [4, 24, 20] axis 1 k_a +0.7854 v_inc -0.19245 roots 1 refl k'' +2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 24, 20] axis 2 k_a -1.5708 v_inc -0.09623 roots 2 refl k'' -2.64998 v'' +0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band 
+A6 m32 [4, 24, 20] axis 3 k_a -2.3562 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [4, 24, 28] axis 1 k_a +0.7854 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 24, 28] axis 2 k_a -1.5708 v_inc +0.56084 roots 1 refl k'' -2.50765 v'' -0.58334 dk 0.9369 |v''|/|v| 1.040124 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (-1.9400,+0.5318,+1) (+0.9466,+0.6433,-1)
+A6 m32 [4, 24, 28] axis 3 k_a -0.7854 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [4, 28, 8] axis 1 k_a +0.7854 v_inc +0.19245 roots 2 refl k'' +2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 28, 8] axis 2 k_a -0.7854 v_inc -0.19245 roots 2 refl k'' -2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [4, 28, 8] axis 3 k_a +1.5708 v_inc -0.17594 roots 3 refl k'' +2.16717 v'' +0.16680 dk 0.5964 |v''|/|v| 0.948057 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (-2.5076,-1.1667,+1) (-0.9132,-0.9091,-1) (+2.1672,-0.3336,-1)
+A6 m32 [4, 28, 16] axis 1 k_a +0.7854 v_inc -0.19245 roots 1 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 28, 16] axis 2 k_a -0.7854 v_inc +0.19245 roots 1 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [4, 28, 24] axis 1 k_a +0.7854 v_inc -0.19245 roots 2 refl k'' +2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [4, 28, 24] axis 2 k_a -0.7854 v_inc +0.19245 roots 2 refl k'' -2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [4, 28, 24] axis 3 k_a -1.5708 v_inc +0.56084 roots 2 refl k'' -2.50765 v'' -0.58334 dk 0.9369 |v''|/|v| 1.040124 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (-1.9400,+0.5318,+1) (+0.9466,+0.6433,-1)
+A6 m32 [8, 4, 4] axis 1 k_a +1.5708 v_inc -0.56084 roots 1 refl k'' +2.50765 v'' +0.58334 dk 0.9369 |v''|/|v| 1.040124 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (+1.9400,-0.5318,+1) (-0.9466,-0.6433,-1)
+A6 m32 [8, 4, 4] axis 2 k_a +0.7854 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [8, 4, 4] axis 3 k_a +0.7854 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [8, 4, 12] axis 1 k_a +1.5708 v_inc +0.09623 roots 3 refl k'' +2.64998 v'' -0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band 
+A6 m32 [8, 4, 12] axis 2 k_a +0.7854 v_inc -0.19245 roots 2 refl k'' +2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [8, 4, 12] axis 3 k_a +2.3562 v_inc +0.19245 roots 2 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [8, 4, 20] axis 1 k_a +1.5708 v_inc -0.28868 roots 1 refl k'' +0.66186 v'' +0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (+0.6619,-0.6597,-1)
+A6 m32 [8, 4, 20] axis 2 k_a +0.7854 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band (+2.3562,+0.3849,-1)
+A6 m32 [8, 4, 20] axis 3 k_a -2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (-0.7854,+0.3849,-1)
+A6 m32 [8, 4, 28] axis 1 k_a +1.5708 v_inc -0.17594 roots 3 refl k'' +2.16717 v'' +0.16680 dk 0.5964 |v''|/|v| 0.948057 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (-2.5076,-1.1667,+1) (-0.9132,-0.9091,-1) (+2.1672,-0.3336,-1)
+A6 m32 [8, 4, 28] axis 2 k_a +0.7854 v_inc +0.19245 roots 2 refl k'' +2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [8, 4, 28] axis 3 k_a -0.7854 v_inc -0.19245 roots 2 refl k'' -2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [8, 12, 4] axis 1 k_a +1.5708 v_inc +0.09623 roots 4 refl k'' +2.64998 v'' -0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band 
+A6 m32 [8, 12, 4] axis 2 k_a +2.3562 v_inc +0.19245 roots 2 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [8, 12, 4] axis 3 k_a +0.7854 v_inc -0.19245 roots 2 refl k'' +2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [8, 12, 20] axis 1 k_a +1.5708 v_inc +0.36839 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.7854 -2.3562 | S2T same-band 
+A6 m32 [8, 12, 20] axis 2 k_a +2.3562 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band (+0.7854,-0.3849,-1)
+A6 m32 [8, 12, 20] axis 3 k_a -2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (-0.7854,+0.3849,-1)
+A6 m32 [8, 12, 28] axis 1 k_a +1.5708 v_inc -0.28868 roots 1 refl k'' +0.66186 v'' +0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (+0.6619,-0.6597,-1)
+A6 m32 [8, 12, 28] axis 2 k_a +2.3562 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band (+0.7854,-0.3849,-1)
+A6 m32 [8, 12, 28] axis 3 k_a -0.7854 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.3927 +2.7489 | S2T same-band (-2.3562,-0.3849,-1)
+A6 m32 [8, 20, 4] axis 1 k_a +1.5708 v_inc -0.28868 roots 1 refl k'' +0.66186 v'' +0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (+0.6619,-0.6597,-1)
+A6 m32 [8, 20, 4] axis 2 k_a -2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (-0.7854,+0.3849,-1)
+A6 m32 [8, 20, 4] axis 3 k_a +0.7854 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band (+2.3562,+0.3849,-1)
+A6 m32 [8, 20, 12] axis 1 k_a +1.5708 v_inc +0.36839 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.7854 -2.3562 | S2T same-band 
+A6 m32 [8, 20, 12] axis 2 k_a -2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (-0.7854,+0.3849,-1)
+A6 m32 [8, 20, 12] axis 3 k_a +2.3562 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band (+0.7854,-0.3849,-1)
+A6 m32 [8, 20, 20] axis 1 k_a +1.5708 v_inc -0.01651 roots 2 refl k'' +1.77821 v'' +0.02147 dk 0.2074 |v''|/|v| 1.300613 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (-2.7496,-0.8937,-1)
+A6 m32 [8, 20, 20] axis 2 k_a -2.3562 v_inc -0.19245 roots 2 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [8, 20, 20] axis 3 k_a -2.3562 v_inc -0.19245 roots 2 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [8, 20, 28] axis 1 k_a +1.5708 v_inc +0.09623 roots 4 refl k'' +2.64998 v'' -0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band 
+A6 m32 [8, 20, 28] axis 2 k_a -2.3562 v_inc -0.19245 roots 2 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [8, 20, 28] axis 3 k_a -0.7854 v_inc +0.19245 roots 2 refl k'' -2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [8, 28, 4] axis 1 k_a +1.5708 v_inc -0.17594 roots 3 refl k'' +2.16717 v'' +0.16680 dk 0.5964 |v''|/|v| 0.948057 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (-2.5076,-1.1667,+1) (-0.9132,-0.9091,-1) (+2.1672,-0.3336,-1)
+A6 m32 [8, 28, 4] axis 2 k_a -0.7854 v_inc -0.19245 roots 2 refl k'' -2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [8, 28, 4] axis 3 k_a +0.7854 v_inc +0.19245 roots 2 refl k'' +2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [8, 28, 12] axis 1 k_a +1.5708 v_inc -0.28868 roots 1 refl k'' +0.66186 v'' +0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (+0.6619,-0.6597,-1)
+A6 m32 [8, 28, 12] axis 2 k_a -0.7854 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.3927 +2.7489 | S2T same-band (-2.3562,-0.3849,-1)
+A6 m32 [8, 28, 12] axis 3 k_a +2.3562 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band (+0.7854,-0.3849,-1)
+A6 m32 [8, 28, 20] axis 1 k_a +1.5708 v_inc +0.09623 roots 3 refl k'' +2.64998 v'' -0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band 
+A6 m32 [8, 28, 20] axis 2 k_a -0.7854 v_inc +0.19245 roots 2 refl k'' -2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [8, 28, 20] axis 3 k_a -2.3562 v_inc -0.19245 roots 2 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [12, 4, 8] axis 1 k_a +2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [12, 4, 8] axis 2 k_a +0.7854 v_inc -0.19245 roots 1 refl k'' +2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [12, 4, 8] axis 3 k_a +1.5708 v_inc +0.09623 roots 2 refl k'' +2.64998 v'' -0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band 
+A6 m32 [12, 4, 16] axis 1 k_a +2.3562 v_inc -0.19245 roots 1 refl k'' -2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [12, 4, 16] axis 2 k_a +0.7854 v_inc +0.19245 roots 1 refl k'' -0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [12, 4, 24] axis 1 k_a +2.3562 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band (+0.7854,-0.3849,-1)
+A6 m32 [12, 4, 24] axis 2 k_a +0.7854 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band (+2.3562,+0.3849,-1)
+A6 m32 [12, 4, 24] axis 3 k_a -1.5708 v_inc +0.28868 roots 1 refl k'' -0.66186 v'' -0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (-0.6619,+0.6597,-1)
+A6 m32 [12, 8, 4] axis 1 k_a +2.3562 v_inc +0.19245 roots 2 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [12, 8, 4] axis 2 k_a +1.5708 v_inc +0.09623 roots 4 refl k'' +2.64998 v'' -0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band 
+A6 m32 [12, 8, 4] axis 3 k_a +0.7854 v_inc -0.19245 roots 2 refl k'' +2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [12, 8, 20] axis 1 k_a +2.3562 v_inc -0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band (-2.3562,-0.3849,+1) (+0.7854,-0.3849,-1)
+A6 m32 [12, 8, 20] axis 2 k_a +1.5708 v_inc +0.36839 roots 2 refl k'' +3.14159 v'' -0.43301 dk 1.5708 |v''|/|v| 1.175417 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (-1.5708,+0.0330,+1)
+A6 m32 [12, 8, 20] axis 3 k_a -2.3562 v_inc +0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (+2.3562,+0.3849,+1) (-0.7854,+0.3849,-1)
+A6 m32 [12, 8, 28] axis 1 k_a +2.3562 v_inc -0.19245 roots 2 refl k'' +0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [12, 8, 28] axis 2 k_a +1.5708 v_inc -0.28868 roots 2 refl k'' +0.66186 v'' +0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (+0.6619,-0.6597,-1)
+A6 m32 [12, 8, 28] axis 3 k_a -0.7854 v_inc -0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [12, 16, 4] axis 1 k_a +2.3562 v_inc -0.19245 roots 1 refl k'' -2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [12, 16, 4] axis 3 k_a +0.7854 v_inc +0.19245 roots 1 refl k'' -0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [12, 16, 20] axis 1 k_a +2.3562 v_inc +0.19245 roots 2 refl k'' -2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [12, 16, 20] axis 3 k_a -2.3562 v_inc -0.19245 roots 2 refl k'' +2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [12, 20, 8] axis 1 k_a +2.3562 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band (-2.3562,-0.3849,+1) (+0.7854,-0.3849,-1)
+A6 m32 [12, 20, 8] axis 2 k_a -2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (+2.3562,+0.3849,+1) (-0.7854,+0.3849,-1)
+A6 m32 [12, 20, 8] axis 3 k_a +1.5708 v_inc +0.36839 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (-1.5708,+0.0330,+1)
+A6 m32 [12, 20, 16] axis 1 k_a +2.3562 v_inc +0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [12, 20, 16] axis 2 k_a -2.3562 v_inc -0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [12, 20, 24] axis 1 k_a +2.3562 v_inc +0.19245 roots 1 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [12, 20, 24] axis 2 k_a -2.3562 v_inc -0.19245 roots 1 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [12, 20, 24] axis 3 k_a -1.5708 v_inc +0.01651 roots 1 refl k'' -1.77821 v'' -0.02147 dk 0.2074 |v''|/|v| 1.300613 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (+2.7496,+0.8937,-1)
+A6 m32 [12, 24, 4] axis 1 k_a +2.3562 v_inc -0.19245 roots 2 refl k'' +0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [12, 24, 4] axis 2 k_a -1.5708 v_inc +0.28868 roots 2 refl k'' -0.66186 v'' -0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (-0.6619,+0.6597,-1)
+A6 m32 [12, 24, 4] axis 3 k_a +0.7854 v_inc +0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [12, 24, 20] axis 1 k_a +2.3562 v_inc +0.19245 roots 1 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [12, 24, 20] axis 2 k_a -1.5708 v_inc +0.01651 roots 1 refl k'' -1.77821 v'' -0.02147 dk 0.2074 |v''|/|v| 1.300613 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (+2.7496,+0.8937,-1)
+A6 m32 [12, 24, 20] axis 3 k_a -2.3562 v_inc -0.19245 roots 1 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [12, 24, 28] axis 1 k_a +2.3562 v_inc +0.19245 roots 2 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [12, 24, 28] axis 2 k_a -1.5708 v_inc -0.09623 roots 4 refl k'' -2.64998 v'' +0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band 
+A6 m32 [12, 24, 28] axis 3 k_a -0.7854 v_inc +0.19245 roots 2 refl k'' -2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [12, 28, 8] axis 1 k_a +2.3562 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band (+0.7854,-0.3849,-1)
+A6 m32 [12, 28, 8] axis 2 k_a -0.7854 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.3927 +2.7489 | S2T same-band (-2.3562,-0.3849,-1)
+A6 m32 [12, 28, 8] axis 3 k_a +1.5708 v_inc -0.28868 roots 1 refl k'' +0.66186 v'' +0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (+0.6619,-0.6597,-1)
+A6 m32 [12, 28, 24] axis 1 k_a +2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [12, 28, 24] axis 2 k_a -0.7854 v_inc +0.19245 roots 1 refl k'' -2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [12, 28, 24] axis 3 k_a -1.5708 v_inc -0.09623 roots 2 refl k'' -2.64998 v'' +0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band 
+A6 m32 [16, 4, 12] axis 2 k_a +0.7854 v_inc +0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [16, 4, 12] axis 3 k_a +2.3562 v_inc -0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [16, 4, 28] axis 2 k_a +0.7854 v_inc -0.19245 roots 1 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [16, 4, 28] axis 3 k_a -0.7854 v_inc +0.19245 roots 1 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [16, 12, 4] axis 2 k_a +2.3562 v_inc -0.19245 roots 2 refl k'' -2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [16, 12, 4] axis 3 k_a +0.7854 v_inc +0.19245 roots 2 refl k'' -0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [16, 12, 20] axis 2 k_a +2.3562 v_inc +0.19245 roots 1 refl k'' -2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [16, 12, 20] axis 3 k_a -2.3562 v_inc -0.19245 roots 1 refl k'' +2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [16, 20, 12] axis 2 k_a -2.3562 v_inc -0.19245 roots 1 refl k'' +2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [16, 20, 12] axis 3 k_a +2.3562 v_inc +0.19245 roots 1 refl k'' -2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [16, 20, 28] axis 2 k_a -2.3562 v_inc +0.19245 roots 2 refl k'' +2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [16, 20, 28] axis 3 k_a -0.7854 v_inc -0.19245 roots 2 refl k'' +0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [16, 28, 4] axis 2 k_a -0.7854 v_inc +0.19245 roots 1 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [16, 28, 4] axis 3 k_a +0.7854 v_inc -0.19245 roots 1 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [16, 28, 20] axis 2 k_a -0.7854 v_inc -0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [16, 28, 20] axis 3 k_a -2.3562 v_inc +0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [20, 4, 8] axis 1 k_a -2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (-0.7854,+0.3849,-1)
+A6 m32 [20, 4, 8] axis 2 k_a +0.7854 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band (+2.3562,+0.3849,-1)
+A6 m32 [20, 4, 8] axis 3 k_a +1.5708 v_inc -0.28868 roots 1 refl k'' +0.66186 v'' +0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (+0.6619,-0.6597,-1)
+A6 m32 [20, 4, 24] axis 1 k_a -2.3562 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [20, 4, 24] axis 2 k_a +0.7854 v_inc -0.19245 roots 1 refl k'' +2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [20, 4, 24] axis 3 k_a -1.5708 v_inc -0.09623 roots 2 refl k'' -2.64998 v'' +0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band 
+A6 m32 [20, 8, 4] axis 1 k_a -2.3562 v_inc +0.19245 roots 2 refl k'' -0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [20, 8, 4] axis 2 k_a +1.5708 v_inc -0.28868 roots 2 refl k'' +0.66186 v'' +0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (+0.6619,-0.6597,-1)
+A6 m32 [20, 8, 4] axis 3 k_a +0.7854 v_inc +0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [20, 8, 12] axis 1 k_a -2.3562 v_inc +0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (+2.3562,+0.3849,+1) (-0.7854,+0.3849,-1)
+A6 m32 [20, 8, 12] axis 2 k_a +1.5708 v_inc +0.36839 roots 2 refl k'' +3.14159 v'' -0.43301 dk 1.5708 |v''|/|v| 1.175417 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (-1.5708,+0.0330,+1)
+A6 m32 [20, 8, 12] axis 3 k_a +2.3562 v_inc -0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band (-2.3562,-0.3849,+1) (+0.7854,-0.3849,-1)
+A6 m32 [20, 8, 20] axis 1 k_a -2.3562 v_inc -0.19245 roots 1 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [20, 8, 20] axis 2 k_a +1.5708 v_inc -0.01651 roots 1 refl k'' +1.77821 v'' +0.02147 dk 0.2074 |v''|/|v| 1.300613 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (-2.7496,-0.8937,-1)
+A6 m32 [20, 8, 20] axis 3 k_a -2.3562 v_inc -0.19245 roots 1 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [20, 8, 28] axis 1 k_a -2.3562 v_inc -0.19245 roots 2 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [20, 8, 28] axis 2 k_a +1.5708 v_inc +0.09623 roots 4 refl k'' +2.64998 v'' -0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band 
+A6 m32 [20, 8, 28] axis 3 k_a -0.7854 v_inc +0.19245 roots 2 refl k'' -2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [20, 12, 8] axis 1 k_a -2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (+2.3562,+0.3849,+1) (-0.7854,+0.3849,-1)
+A6 m32 [20, 12, 8] axis 2 k_a +2.3562 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band (-2.3562,-0.3849,+1) (+0.7854,-0.3849,-1)
+A6 m32 [20, 12, 8] axis 3 k_a +1.5708 v_inc +0.36839 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (-1.5708,+0.0330,+1)
+A6 m32 [20, 12, 16] axis 1 k_a -2.3562 v_inc -0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [20, 12, 16] axis 2 k_a +2.3562 v_inc +0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [20, 12, 24] axis 1 k_a -2.3562 v_inc -0.19245 roots 1 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [20, 12, 24] axis 2 k_a +2.3562 v_inc +0.19245 roots 1 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [20, 12, 24] axis 3 k_a -1.5708 v_inc +0.01651 roots 1 refl k'' -1.77821 v'' -0.02147 dk 0.2074 |v''|/|v| 1.300613 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (+2.7496,+0.8937,-1)
+A6 m32 [20, 16, 12] axis 1 k_a -2.3562 v_inc -0.19245 roots 2 refl k'' +2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [20, 16, 12] axis 3 k_a +2.3562 v_inc +0.19245 roots 2 refl k'' -2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [20, 16, 28] axis 1 k_a -2.3562 v_inc +0.19245 roots 1 refl k'' +2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [20, 16, 28] axis 3 k_a -0.7854 v_inc -0.19245 roots 1 refl k'' +0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [20, 20, 8] axis 1 k_a -2.3562 v_inc -0.19245 roots 1 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [20, 20, 8] axis 2 k_a -2.3562 v_inc -0.19245 roots 1 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [20, 20, 8] axis 3 k_a +1.5708 v_inc -0.01651 roots 1 refl k'' +1.77821 v'' +0.02147 dk 0.2074 |v''|/|v| 1.300613 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (-2.7496,-0.8937,-1)
+A6 m32 [20, 20, 24] axis 1 k_a -2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (+2.3562,+0.3849,+1) (-0.7854,+0.3849,-1)
+A6 m32 [20, 20, 24] axis 2 k_a -2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (+2.3562,+0.3849,+1) (-0.7854,+0.3849,-1)
+A6 m32 [20, 20, 24] axis 3 k_a -1.5708 v_inc -0.36839 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (+1.5708,-0.0330,+1)
+A6 m32 [20, 24, 4] axis 1 k_a -2.3562 v_inc -0.19245 roots 2 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [20, 24, 4] axis 2 k_a -1.5708 v_inc -0.09623 roots 4 refl k'' -2.64998 v'' +0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band 
+A6 m32 [20, 24, 4] axis 3 k_a +0.7854 v_inc -0.19245 roots 2 refl k'' +2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [20, 24, 12] axis 1 k_a -2.3562 v_inc -0.19245 roots 1 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [20, 24, 12] axis 2 k_a -1.5708 v_inc +0.01651 roots 1 refl k'' -1.77821 v'' -0.02147 dk 0.2074 |v''|/|v| 1.300613 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (+2.7496,+0.8937,-1)
+A6 m32 [20, 24, 12] axis 3 k_a +2.3562 v_inc +0.19245 roots 1 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [20, 24, 20] axis 1 k_a -2.3562 v_inc +0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (+2.3562,+0.3849,+1) (-0.7854,+0.3849,-1)
+A6 m32 [20, 24, 20] axis 2 k_a -1.5708 v_inc -0.36839 roots 2 refl k'' -3.14159 v'' +0.43301 dk 1.5708 |v''|/|v| 1.175417 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (+1.5708,-0.0330,+1)
+A6 m32 [20, 24, 20] axis 3 k_a -2.3562 v_inc +0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (+2.3562,+0.3849,+1) (-0.7854,+0.3849,-1)
+A6 m32 [20, 24, 28] axis 1 k_a -2.3562 v_inc +0.19245 roots 2 refl k'' -0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [20, 24, 28] axis 2 k_a -1.5708 v_inc +0.28868 roots 2 refl k'' -0.66186 v'' -0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (-0.6619,+0.6597,-1)
+A6 m32 [20, 24, 28] axis 3 k_a -0.7854 v_inc -0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [20, 28, 8] axis 1 k_a -2.3562 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [20, 28, 8] axis 2 k_a -0.7854 v_inc +0.19245 roots 1 refl k'' -2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [20, 28, 8] axis 3 k_a +1.5708 v_inc +0.09623 roots 2 refl k'' +2.64998 v'' -0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band 
+A6 m32 [20, 28, 16] axis 1 k_a -2.3562 v_inc +0.19245 roots 1 refl k'' +2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [20, 28, 16] axis 2 k_a -0.7854 v_inc -0.19245 roots 1 refl k'' +0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [20, 28, 24] axis 1 k_a -2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (-0.7854,+0.3849,-1)
+A6 m32 [20, 28, 24] axis 2 k_a -0.7854 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.3927 +2.7489 | S2T same-band (-2.3562,-0.3849,-1)
+A6 m32 [20, 28, 24] axis 3 k_a -1.5708 v_inc +0.28868 roots 1 refl k'' -0.66186 v'' -0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (-0.6619,+0.6597,-1)
+A6 m32 [24, 4, 4] axis 1 k_a -1.5708 v_inc +0.17594 roots 3 refl k'' -2.16717 v'' -0.16680 dk 0.5964 |v''|/|v| 0.948057 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (+2.5076,+1.1667,+1) (-2.1672,+0.3336,-1) (+0.9132,+0.9091,-1)
+A6 m32 [24, 4, 4] axis 2 k_a +0.7854 v_inc +0.19245 roots 2 refl k'' +2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [24, 4, 4] axis 3 k_a +0.7854 v_inc +0.19245 roots 2 refl k'' +2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [24, 4, 12] axis 1 k_a -1.5708 v_inc +0.28868 roots 1 refl k'' -0.66186 v'' -0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (-0.6619,+0.6597,-1)
+A6 m32 [24, 4, 12] axis 2 k_a +0.7854 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band (+2.3562,+0.3849,-1)
+A6 m32 [24, 4, 12] axis 3 k_a +2.3562 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band (+0.7854,-0.3849,-1)
+A6 m32 [24, 4, 20] axis 1 k_a -1.5708 v_inc -0.09623 roots 3 refl k'' -2.64998 v'' +0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band 
+A6 m32 [24, 4, 20] axis 2 k_a +0.7854 v_inc -0.19245 roots 2 refl k'' +2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [24, 4, 20] axis 3 k_a -2.3562 v_inc -0.19245 roots 2 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [24, 4, 28] axis 1 k_a -1.5708 v_inc +0.56084 roots 1 refl k'' -2.50765 v'' -0.58334 dk 0.9369 |v''|/|v| 1.040124 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (-1.9400,+0.5318,+1) (+0.9466,+0.6433,-1)
+A6 m32 [24, 4, 28] axis 2 k_a +0.7854 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [24, 4, 28] axis 3 k_a -0.7854 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [24, 12, 4] axis 1 k_a -1.5708 v_inc +0.28868 roots 1 refl k'' -0.66186 v'' -0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (-0.6619,+0.6597,-1)
+A6 m32 [24, 12, 4] axis 2 k_a +2.3562 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band (+0.7854,-0.3849,-1)
+A6 m32 [24, 12, 4] axis 3 k_a +0.7854 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band (+2.3562,+0.3849,-1)
+A6 m32 [24, 12, 20] axis 1 k_a -1.5708 v_inc +0.01651 roots 2 refl k'' -1.77821 v'' -0.02147 dk 0.2074 |v''|/|v| 1.300613 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (+2.7496,+0.8937,-1)
+A6 m32 [24, 12, 20] axis 2 k_a +2.3562 v_inc +0.19245 roots 2 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [24, 12, 20] axis 3 k_a -2.3562 v_inc -0.19245 roots 2 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [24, 12, 28] axis 1 k_a -1.5708 v_inc -0.09623 roots 4 refl k'' -2.64998 v'' +0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band 
+A6 m32 [24, 12, 28] axis 2 k_a +2.3562 v_inc +0.19245 roots 2 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [24, 12, 28] axis 3 k_a -0.7854 v_inc +0.19245 roots 2 refl k'' -2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [24, 20, 4] axis 1 k_a -1.5708 v_inc -0.09623 roots 4 refl k'' -2.64998 v'' +0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band 
+A6 m32 [24, 20, 4] axis 2 k_a -2.3562 v_inc -0.19245 roots 2 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [24, 20, 4] axis 3 k_a +0.7854 v_inc -0.19245 roots 2 refl k'' +2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [24, 20, 12] axis 1 k_a -1.5708 v_inc +0.01651 roots 2 refl k'' -1.77821 v'' -0.02147 dk 0.2074 |v''|/|v| 1.300613 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (+2.7496,+0.8937,-1)
+A6 m32 [24, 20, 12] axis 2 k_a -2.3562 v_inc -0.19245 roots 2 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [24, 20, 12] axis 3 k_a +2.3562 v_inc +0.19245 roots 2 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [24, 20, 20] axis 1 k_a -1.5708 v_inc -0.36839 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.7854 +2.3562 | S2T same-band 
+A6 m32 [24, 20, 20] axis 2 k_a -2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (-0.7854,+0.3849,-1)
+A6 m32 [24, 20, 20] axis 3 k_a -2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (-0.7854,+0.3849,-1)
+A6 m32 [24, 20, 28] axis 1 k_a -1.5708 v_inc +0.28868 roots 1 refl k'' -0.66186 v'' -0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (-0.6619,+0.6597,-1)
+A6 m32 [24, 20, 28] axis 2 k_a -2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (-0.7854,+0.3849,-1)
+A6 m32 [24, 20, 28] axis 3 k_a -0.7854 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.3927 +2.7489 | S2T same-band (-2.3562,-0.3849,-1)
+A6 m32 [24, 28, 4] axis 1 k_a -1.5708 v_inc +0.56084 roots 1 refl k'' -2.50765 v'' -0.58334 dk 0.9369 |v''|/|v| 1.040124 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (-1.9400,+0.5318,+1) (+0.9466,+0.6433,-1)
+A6 m32 [24, 28, 4] axis 2 k_a -0.7854 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [24, 28, 4] axis 3 k_a +0.7854 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [24, 28, 12] axis 1 k_a -1.5708 v_inc -0.09623 roots 3 refl k'' -2.64998 v'' +0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band 
+A6 m32 [24, 28, 12] axis 2 k_a -0.7854 v_inc +0.19245 roots 2 refl k'' -2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [24, 28, 12] axis 3 k_a +2.3562 v_inc +0.19245 roots 2 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [24, 28, 20] axis 1 k_a -1.5708 v_inc +0.28868 roots 1 refl k'' -0.66186 v'' -0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (-0.6619,+0.6597,-1)
+A6 m32 [24, 28, 20] axis 2 k_a -0.7854 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.3927 +2.7489 | S2T same-band (-2.3562,-0.3849,-1)
+A6 m32 [24, 28, 20] axis 3 k_a -2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (-0.7854,+0.3849,-1)
+A6 m32 [28, 4, 8] axis 1 k_a -0.7854 v_inc -0.19245 roots 2 refl k'' -2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [28, 4, 8] axis 2 k_a +0.7854 v_inc +0.19245 roots 2 refl k'' +2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [28, 4, 8] axis 3 k_a +1.5708 v_inc -0.17594 roots 3 refl k'' +2.16717 v'' +0.16680 dk 0.5964 |v''|/|v| 0.948057 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (-2.5076,-1.1667,+1) (-0.9132,-0.9091,-1) (+2.1672,-0.3336,-1)
+A6 m32 [28, 4, 16] axis 1 k_a -0.7854 v_inc +0.19245 roots 1 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [28, 4, 16] axis 2 k_a +0.7854 v_inc -0.19245 roots 1 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [28, 4, 24] axis 1 k_a -0.7854 v_inc +0.19245 roots 2 refl k'' -2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [28, 4, 24] axis 2 k_a +0.7854 v_inc -0.19245 roots 2 refl k'' +2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [28, 4, 24] axis 3 k_a -1.5708 v_inc +0.56084 roots 2 refl k'' -2.50765 v'' -0.58334 dk 0.9369 |v''|/|v| 1.040124 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (-1.9400,+0.5318,+1) (+0.9466,+0.6433,-1)
+A6 m32 [28, 8, 4] axis 1 k_a -0.7854 v_inc -0.19245 roots 2 refl k'' -2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [28, 8, 4] axis 2 k_a +1.5708 v_inc -0.17594 roots 3 refl k'' +2.16717 v'' +0.16680 dk 0.5964 |v''|/|v| 0.948057 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (-2.5076,-1.1667,+1) (-0.9132,-0.9091,-1) (+2.1672,-0.3336,-1)
+A6 m32 [28, 8, 4] axis 3 k_a +0.7854 v_inc +0.19245 roots 2 refl k'' +2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [28, 8, 12] axis 1 k_a -0.7854 v_inc -0.19245 roots 2 refl k'' -2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band (+0.7854,-0.3849,+1)
+A6 m32 [28, 8, 12] axis 2 k_a +1.5708 v_inc -0.28868 roots 2 refl k'' +0.66186 v'' +0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (-1.5708,-0.1925,+1) (+3.1416,-0.0962,+1) (+0.6619,-0.6597,-1)
+A6 m32 [28, 8, 12] axis 3 k_a +2.3562 v_inc -0.19245 roots 2 refl k'' +0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band (-2.3562,-0.3849,+1) (+0.7854,-0.3849,-1)
+A6 m32 [28, 8, 20] axis 1 k_a -0.7854 v_inc +0.19245 roots 1 refl k'' -2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [28, 8, 20] axis 2 k_a +1.5708 v_inc +0.09623 roots 2 refl k'' +2.64998 v'' -0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band 
+A6 m32 [28, 8, 20] axis 3 k_a -2.3562 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [28, 12, 8] axis 1 k_a -0.7854 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.3927 +2.7489 | S2T same-band (-2.3562,-0.3849,-1)
+A6 m32 [28, 12, 8] axis 2 k_a +2.3562 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band (+0.7854,-0.3849,-1)
+A6 m32 [28, 12, 8] axis 3 k_a +1.5708 v_inc -0.28868 roots 1 refl k'' +0.66186 v'' +0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band (+0.6619,-0.6597,-1)
+A6 m32 [28, 12, 24] axis 1 k_a -0.7854 v_inc +0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [28, 12, 24] axis 2 k_a +2.3562 v_inc +0.19245 roots 2 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [28, 12, 24] axis 3 k_a -1.5708 v_inc -0.09623 roots 3 refl k'' -2.64998 v'' +0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band 
+A6 m32 [28, 16, 4] axis 1 k_a -0.7854 v_inc +0.19245 roots 1 refl k'' +0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [28, 16, 4] axis 3 k_a +0.7854 v_inc -0.19245 roots 1 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [28, 16, 20] axis 1 k_a -0.7854 v_inc -0.19245 roots 1 refl k'' +0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [28, 16, 20] axis 3 k_a -2.3562 v_inc +0.19245 roots 1 refl k'' +2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [28, 20, 8] axis 1 k_a -0.7854 v_inc +0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [28, 20, 8] axis 2 k_a -2.3562 v_inc -0.19245 roots 2 refl k'' -0.78540 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [28, 20, 8] axis 3 k_a +1.5708 v_inc +0.09623 roots 3 refl k'' +2.64998 v'' -0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots +0.7854 -2.3562 | S2T same-band 
+A6 m32 [28, 20, 16] axis 1 k_a -0.7854 v_inc -0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [28, 20, 16] axis 2 k_a -2.3562 v_inc +0.19245 roots 1 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band 
+A6 m32 [28, 20, 24] axis 1 k_a -0.7854 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.3927 +2.7489 | S2T same-band (-2.3562,-0.3849,-1)
+A6 m32 [28, 20, 24] axis 2 k_a -2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -1.1781 +1.9635 | S2T same-band (-0.7854,+0.3849,-1)
+A6 m32 [28, 20, 24] axis 3 k_a -1.5708 v_inc +0.28868 roots 1 refl k'' -0.66186 v'' -0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (-0.6619,+0.6597,-1)
+A6 m32 [28, 24, 4] axis 1 k_a -0.7854 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [28, 24, 4] axis 2 k_a -1.5708 v_inc +0.56084 roots 1 refl k'' -2.50765 v'' -0.58334 dk 0.9369 |v''|/|v| 1.040124 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (-1.9400,+0.5318,+1) (+0.9466,+0.6433,-1)
+A6 m32 [28, 24, 4] axis 3 k_a +0.7854 v_inc -0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +0.3927 -2.7489 | S2T same-band 
+A6 m32 [28, 24, 12] axis 1 k_a -0.7854 v_inc +0.19245 roots 1 refl k'' -2.35619 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band 
+A6 m32 [28, 24, 12] axis 2 k_a -1.5708 v_inc -0.09623 roots 2 refl k'' -2.64998 v'' +0.03556 dk 1.0792 |v''|/|v| 0.369601 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band 
+A6 m32 [28, 24, 12] axis 3 k_a +2.3562 v_inc +0.19245 roots 0 refl k'' NaN v'' NaN dk NaN |v''|/|v| NaN retrace false | S2 roots +1.1781 -1.9635 | S2T same-band 
+A6 m32 [28, 24, 20] axis 1 k_a -0.7854 v_inc -0.19245 roots 2 refl k'' -2.35619 v'' +0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -0.3927 +2.7489 | S2T same-band (+0.7854,-0.3849,+1)
+A6 m32 [28, 24, 20] axis 2 k_a -1.5708 v_inc +0.28868 roots 2 refl k'' -0.66186 v'' -0.32985 dk 0.9089 |v''|/|v| 1.142622 retrace false | S2 roots -0.7854 +2.3562 | S2T same-band (-3.1416,+0.0962,+1) (+1.5708,+0.1925,+1) (-0.6619,+0.6597,-1)
+A6 m32 [28, 24, 20] axis 3 k_a -2.3562 v_inc +0.19245 roots 2 refl k'' -0.78540 v'' -0.19245 dk 1.5708 |v''|/|v| 1.000000 retrace true | S2 roots -1.1781 +1.9635 | S2T same-band (+2.3562,+0.3849,+1) (-0.7854,+0.3849,-1)
+P5 table fraction axis 1: retrace 43/100 = 0.430; omega even in k_a at 16 pairs
+P5 table fraction axis 2: retrace 41/100 = 0.410; omega even in k_a at 16 pairs
+P5 table fraction axis 3: retrace 42/100 = 0.420; omega even in k_a at 16 pairs
+seconds 26.9
+PEAK resident memory of this run: 8796 kB

@@ -1,0 +1,566 @@
+{
+  "mechanism": "The requested observable is the source-defined, orbit-normalized share of the read after one frame, p=5, and two frames, p=10. Its inputs are momentum k, its two cyclic copies, equal aggregation of those copies, and the read placement p. The beat's axis order and step sizes are prescribed. The selected realization uses the auxiliary flavour vector, not the spinor's own Bloch vector: each spinor sub-step supplies the score g=1−cos(full rotation angle), which drives a flavour rotation about one fixed internal axis; a linear attenuating read is inserted once per beat. The read strength, axis and initial states specify this carrier's dynamics, but not the normalized turn fraction. Cycling momentum shifts the score schedule by one five-step frame. Consequently, across the three copies, each frame contributes exactly one whole-beat turn Φ, while their combined total is 3Φ. The shares are therefore exactly 1/3 and 2/3 whenever Φ>0. This is an exact statement about the prescribed read-progress observable in an ideal momentum-mode model, not a universal ratio of attenuation amplitudes or a universal single-copy fraction.",
+  "scales": [
+    {
+      "id": "S_lattice",
+      "name": "Cubic-lattice momentum mode and individual conditional shift",
+      "mechanisms": [
+        "A two-component spinor undergoes opposite translations of the two eigencomponents of the selected Pauli matrix.",
+        "The sub-step's full rotation angle determines its nonnegative turn score."
+      ],
+      "evidence": [
+        "E_step",
+        "E_turn"
+      ]
+    },
+    {
+      "id": "S_word",
+      "name": "Five-sub-step frame and fifteen-sub-step beat",
+      "mechanisms": [
+        "The palindromic frame assigns two half-cell steps to two axes and one full-cell step to the third.",
+        "Three cyclically reordered frames give every axis four size-one sub-steps and one size-two sub-step.",
+        "The ordered spinor product and the additive turn history are retained as distinct quantities."
+      ],
+      "evidence": [
+        "E_word",
+        "E_counts",
+        "E_cycle"
+      ]
+    },
+    {
+      "id": "S_flavour",
+      "name": "Per-mode internal flavour carrier and placed read",
+      "mechanisms": [
+        "Turn scores prescribe rotations about one common internal axis.",
+        "The read preserves the flavour component along its axis and attenuates the perpendicular component.",
+        "The post-read vector persists into subsequent beats; moving the read changes its effective axis relative to the beginning of the beat."
+      ],
+      "evidence": [
+        "E_carrier",
+        "E_rotation",
+        "E_read",
+        "E_state"
+      ]
+    },
+    {
+      "id": "S_orbit",
+      "name": "Three-copy cyclic aggregation and normalized readout",
+      "mechanisms": [
+        "The copies are k, ρk and ρ²k, aggregated with equal weight.",
+        "Their score schedules differ by five-place cyclic shifts.",
+        "Summing their accumulated turns before normalization produces exact thirds at frame boundaries."
+      ],
+      "evidence": [
+        "E_cycle",
+        "E_thirds"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "R_step",
+      "scale_ids": [
+        "S_lattice"
+      ],
+      "statement": "Local conditional-translation law and momentum convention. Each spinor sub-step is unitary; its two Pauli eigencomponents translate in opposite directions.",
+      "expression": "k_a=a_lat q_a; Δx_s=±(n_s a_lat/2)e_{a_s}; T_s(k)=exp[−i n_s k_{a_s} σ_{a_s}/2]; ψ_{s+1}=T_s(k)ψ_s; T_s†T_s=I₂.",
+      "variables": {
+        "a_lat": "Physical cell length; m. Its numerical value is unnecessary for the requested dimensionless shares.",
+        "q_a": "Physical spatial wavevector component; m⁻¹.",
+        "k_a": "Dimensionless Bloch momentum component, represented modulo 2π; radians, dimensionless.",
+        "a_s": "Axis of sub-step s, in {0,1,2}; dimensionless index.",
+        "n_s": "Sub-step size in half-cell units, in {1,2}; dimensionless count.",
+        "e_a": "Cartesian unit vector along lattice axis a; dimensionless.",
+        "Δx_s": "Conditional displacement of a Pauli eigencomponent; m.",
+        "σ_a": "The three Pauli matrices, indexed here by 0,1,2; dimensionless. σ_0 here is not the identity.",
+        "T_s": "Two-component sub-step propagator; dimensionless.",
+        "ψ_s": "Normalized spinor for the selected momentum mode; dimensionless."
+      },
+      "evidence": [
+        "E_step"
+      ]
+    },
+    {
+      "id": "R_beat",
+      "scale_ids": [
+        "S_lattice",
+        "S_word"
+      ],
+      "statement": "The temporal geometry is the actual palindromic word, with cyclically advanced axes between frames. Noncommuting spinor operations remain ordered.",
+      "expression": "For m=0,1,2, the time-ordered frame word is ((m,1),(m+1,1),(m+2,2),(m+1,1),(m,1)), with axes modulo 3. Λ_m=T_{5m+4}⋯T_{5m}; P=Λ₂Λ₁Λ₀=T₁₄⋯T₀, with Λ₀ acting first.",
+      "variables": {
+        "m": "Frame index within one beat; dimensionless.",
+        "s": "Sub-step index, 0 through 14; dimensionless.",
+        "T_s": "Local propagator from R_step; dimensionless.",
+        "Λ_m": "Five-sub-step frame propagator; dimensionless SU(2) matrix.",
+        "P": "Full three-frame spinor propagator; dimensionless SU(2) matrix."
+      },
+      "evidence": [
+        "E_word"
+      ]
+    },
+    {
+      "id": "R_turn",
+      "scale_ids": [
+        "S_lattice",
+        "S_word"
+      ],
+      "statement": "The source prescribes a local turn score, its additive history, and its whole-beat total. This score is not the net rotation angle of the noncommuting spinor product.",
+      "expression": "g_s(k)=1−(1/2)tr[T_s(k)²]=1−cos(n_s k_{a_s})=2sin²(n_s k_{a_s}/2); C_k(0)=0; C_k(p+1)=C_k(p)+g_p(k); Φ(k)=C_k(15).",
+      "variables": {
+        "g_s": "Turn score of one sub-step; dimensionless, between 0 and 2.",
+        "T_s": "Spinor sub-step propagator; dimensionless.",
+        "n_s k_{a_s}": "Full rotation angle associated with T_s, rather than its exponent's half-angle; radians, dimensionless.",
+        "C_k(p)": "Accumulated turn before place p; the source's cum_k(p); dimensionless.",
+        "Φ(k)": "Whole-beat turn; dimensionless.",
+        "p": "Read or tally place, an integer from 0 through 15, not reduced modulo 15."
+      },
+      "evidence": [
+        "E_turn"
+      ]
+    },
+    {
+      "id": "R_flavour",
+      "scale_ids": [
+        "S_lattice",
+        "S_flavour",
+        "S_word"
+      ],
+      "statement": "Implement the source's turn-driven auxiliary carrier by common-axis rotations. A common angular calibration is retained symbolically; it cancels from the requested share.",
+      "expression": "θ_s(k)=κg_s(k); Q_u(θ)=exp(θ[u]×)=cosθ I₃+(1−cosθ)uuᵀ+sinθ[u]×; f_{s+1}=Q_u(θ_s)f_s between reads; φ_k(p)=Σ_{s<p}θ_s=κC_k(p).",
+      "variables": {
+        "f_s": "Internal flavour vector carried beside the spinor; normalized dimensionless coordinates in R³.",
+        "u": "Fixed unit axis of all flavour turns; dimensionless.",
+        "[u]×": "Cross-product operator, [u]×v=u×v; dimensionless.",
+        "Q_u": "Proper orthogonal rotation of the flavour vector; dimensionless.",
+        "κ": "Common conversion from turn score to flavour angle; radians per unit score, dimensionless in SI.",
+        "θ_s": "Flavour phase increment of sub-step s; radians.",
+        "φ_k(p)": "Unwrapped flavour phase accumulated before place p; radians.",
+        "C_k(p)": "Accumulated turn from R_turn; dimensionless.",
+        "g_s": "Prescribed input score from the spinor sub-step; dimensionless."
+      },
+      "evidence": [
+        "E_carrier",
+        "E_calibration",
+        "E_rotation"
+      ]
+    },
+    {
+      "id": "R_read",
+      "scale_ids": [
+        "S_flavour"
+      ],
+      "statement": "The selected read is the source's linear attenuator, applied once per beat. It retains the parallel component and damps the perpendicular component without renormalizing the vector.",
+      "expression": "η=exp(−h); R_n(η)=ηI₃+(1−η)nnᵀ; |n|=|u|=1; n·u=cos60°=1/2; f⁺=R_n(η)f⁻=f⁻_∥+ηf⁻_⊥; |f⁺|²=|f⁻_∥|²+η²|f⁻_⊥|².",
+      "variables": {
+        "n": "Unit read axis in flavour space; dimensionless.",
+        "u": "Common flavour-turn axis; dimensionless.",
+        "h": "Specified nonnegative integrated damping strength for one read; dimensionless.",
+        "η": "Attenuation factor, called e in the source; dimensionless.",
+        "R_n": "Read operator on the flavour vector; dimensionless.",
+        "f⁻": "Flavour state immediately before the read; dimensionless.",
+        "f⁺": "Flavour state immediately after the read; dimensionless.",
+        "f⁻_∥": "Projection nnᵀf⁻ along the read axis; dimensionless.",
+        "f⁻_⊥": "Projection (I₃−nnᵀ)f⁻ perpendicular to the read axis; dimensionless."
+      },
+      "evidence": [
+        "E_read",
+        "E_state"
+      ]
+    },
+    {
+      "id": "R_state",
+      "scale_ids": [
+        "S_word",
+        "S_flavour"
+      ],
+      "statement": "The ordered operations close the full per-mode state evolution, including dissipative memory. Moving the read is an exact change of its effective axis, not removal of the read.",
+      "expression": "B_{k,p}=Q_u(κ[Φ(k)−C_k(p)]) R_n(η) Q_u(κC_k(p)); (ψ_{k,b+1},f_{k,b+1})=(P(k)ψ_{k,b},B_{k,p}f_{k,b}). With n_eff(k,p)=Q_u(−κC_k(p))n, B_{k,p}=Q_u(κΦ(k))R_{n_eff(k,p)}(η), because Q R_n(η)=R_{Qn}(η)Q.",
+      "variables": {
+        "B_{k,p}": "Complete flavour propagator for a beat with one read after p sub-steps; dimensionless.",
+        "P(k)": "Complete spinor propagator from R_beat; dimensionless.",
+        "b": "Beat number; dimensionless discrete-time index.",
+        "ψ_{k,0}": "Supplied initial spinor; dimensionless.",
+        "f_{k,0}": "Supplied initial flavour state; dimensionless.",
+        "n_eff": "Read axis transported back to the beginning of the beat; dimensionless.",
+        "Q_u": "Common-axis flavour rotation; dimensionless.",
+        "κC_k(p)": "Pre-read flavour phase; radians.",
+        "κΦ(k)": "Total free flavour rotation per beat; radians.",
+        "η": "Read attenuation factor; dimensionless."
+      },
+      "evidence": [
+        "E_state",
+        "E_model"
+      ]
+    },
+    {
+      "id": "R_cycle",
+      "scale_ids": [
+        "S_lattice",
+        "S_word",
+        "S_orbit"
+      ],
+      "statement": "Prepare or evaluate the three cyclic copies with equal aggregation weight. The combined momentum and schedule transformation preserves each corresponding local score.",
+      "expression": "ρ(k₀,k₁,k₂)=(k₂,k₀,k₁); O=(k,ρk,ρ²k); V=[I₂−i(σ₀+σ₁+σ₂)]/2; Vσ_aV†=σ_{a+1}; VT_s(k)V†=T_{s+5}(ρk); g_{s+5}(ρk)=g_s(k); Φ(ρk)=Φ(k).",
+      "variables": {
+        "ρ": "Order-three permutation of momentum components; dimensionless map.",
+        "O": "Three labelled cyclic copies, aggregated equally; not a coherent sum of spinor amplitudes.",
+        "V": "SU(2) rotation implementing the cyclic permutation of Pauli axes; dimensionless.",
+        "σ_a": "Pauli matrices; dimensionless.",
+        "s+5": "Sub-step index shifted by one frame, modulo 15.",
+        "g_s": "Sub-step turn score; dimensionless.",
+        "Φ": "Whole-beat turn; dimensionless."
+      },
+      "evidence": [
+        "E_cycle",
+        "E_thirds"
+      ]
+    },
+    {
+      "id": "R_frame_totals",
+      "scale_ids": [
+        "S_word",
+        "S_orbit"
+      ],
+      "statement": "The half-step/full-step distinction is retained explicitly in each frame's turn. Counting all three frames gives the positive normalization required by the readout.",
+      "expression": "A_m(k)=2(1−cos k_m)+2(1−cos k_{m+1})+[1−cos(2k_{m+2})]; Φ(k)=Σ_{m=0}²A_m(k)=4Σ_{a=0}²(1−c_a)+2Σ_{a=0}²(1−c_a²), where c_a=cos k_a. Thus Φ(k)>0 except at k∈(2πZ)³. Also A_m(ρ^j k)=A_{m−j}(k), with frame indices modulo 3.",
+      "variables": {
+        "A_m": "Turn accumulated during frame m; dimensionless.",
+        "m": "Frame index 0,1,2; dimensionless.",
+        "j": "Copy index 0,1,2; dimensionless.",
+        "k_a": "Dimensionless momentum component.",
+        "c_a": "Cosine of k_a; dimensionless.",
+        "Φ": "Whole-beat turn; dimensionless."
+      },
+      "evidence": [
+        "E_counts",
+        "E_cycle"
+      ]
+    },
+    {
+      "id": "R_share",
+      "scale_ids": [
+        "S_flavour",
+        "S_word",
+        "S_orbit"
+      ],
+      "statement": "Define the requested share using accumulated turn, as in the source. In the selected carrier this is also the fraction of the unwrapped azimuthal displacement of the transported read axis. It is not defined as a fraction of norm loss.",
+      "expression": "Δϑ_k(p)=−κC_k(p); F_k(p)=C_k(p)/Φ(k)=Δϑ_k(p)/Δϑ_k(15); F_O(p)=[Σ_{j=0}²C_{ρ^j k}(p)]/[Σ_{j=0}²Φ(ρ^j k)]=[Σ_{j=0}²C_{ρ^j k}(p)]/[3Φ(k)]=(1/3)Σ_{j=0}²F_{ρ^j k}(p).",
+      "variables": {
+        "Δϑ_k(p)": "Unwrapped azimuthal displacement of n_eff relative to its position at p=0; radians.",
+        "κ": "Common turn-to-angle calibration; radians per unit score.",
+        "C_k(p)": "Pre-read accumulated turn; dimensionless.",
+        "Φ(k)": "Whole-beat normalization, required to be nonzero; dimensionless.",
+        "F_k(p)": "Single-copy turn-normalized read share; dimensionless.",
+        "F_O(p)": "Orbit-normalized read share requested here; dimensionless.",
+        "p": "Common read placement for the three copies; dimensionless integer."
+      },
+      "evidence": [
+        "E_turn",
+        "E_state",
+        "E_thirds"
+      ]
+    },
+    {
+      "id": "R_thirds",
+      "scale_ids": [
+        "S_word",
+        "S_orbit"
+      ],
+      "statement": "Each frame contributes the same amount after aggregation over the three cyclic copies. Normalization gives the requested response exactly.",
+      "expression": "Σ_{j=0}²A_m(ρ^j k)=Φ(k). Therefore Σ_{j=0}²C_{ρ^j k}(5M)=MΦ(k) and F_O(5M)=M/3 for M=0,1,2,3. In particular, F_O(5)=1/3 and F_O(10)=2/3.",
+      "variables": {
+        "m": "One frame index; dimensionless.",
+        "M": "Number of completed frames; dimensionless integer.",
+        "A_m": "Frame turn from R_frame_totals; dimensionless.",
+        "C_k": "Accumulated turn; dimensionless.",
+        "Φ": "Whole-beat turn of one copy; dimensionless.",
+        "F_O": "Orbit-normalized share; dimensionless."
+      },
+      "evidence": [
+        "E_thirds"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Orbit-normalized share read after one frame, F_O(5)=1/3",
+      "unit": "1",
+      "relation_ids": [
+        "R_share",
+        "R_thirds"
+      ]
+    },
+    {
+      "name": "Orbit-normalized share read after two frames, F_O(10)=2/3",
+      "unit": "1",
+      "relation_ids": [
+        "R_share",
+        "R_thirds"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "C_geometry",
+      "statement": "The realization is the homogeneous bulk momentum-mode model printed in the source. Momentum is constant during the beat; there are no boundaries that scatter modes or external forces that change k. A finite periodic cube restricts the inputs to k=2πn/L but does not change the derivation. No continuum, small-momentum or speed approximation is required.",
+      "evidence": [
+        "E_step",
+        "E_model"
+      ]
+    },
+    {
+      "id": "C_carrier",
+      "statement": "The implemented read acts on an auxiliary flavour vector with a common turn axis u. That internal axis is not automatically the spatial body diagonal used elsewhere to define held spinors. A read on the spinor's own Bloch vector is a different realization: its sub-steps rotate about noncommuting axes, so the flavour phase reduction used here cannot simply be transferred to it.",
+      "evidence": [
+        "E_carrier",
+        "E_alternative"
+      ]
+    },
+    {
+      "id": "C_calibration",
+      "statement": "The prose turn-to-flavour coupling is implemented as θ_s=κg_s with the same positive κ for every sub-step and copy. This is an explicit common linear calibration, not a fitted material constant or a consequence of spinor unitarity. Its value is unnecessary for the fractions. The score g itself is retained; it is not replaced by the easier alternative of counting sub-steps.",
+      "evidence": [
+        "E_carrier",
+        "E_calibration",
+        "E_turn"
+      ]
+    },
+    {
+      "id": "C_read_protocol",
+      "statement": "The selected read has a fixed unit axis inclined 60° to u and fixed h≥0. Choosing p=5 or p=10 selects the position of one read per beat; it does not insert two attenuators into one beat. At h=0 the carrier operation is the identity, although the prescribed turn share remains mathematically defined.",
+      "evidence": [
+        "E_read",
+        "E_state"
+      ]
+    },
+    {
+      "id": "C_closure_memory",
+      "statement": "The initial spinor and flavour vector, fixed momentum, word, axes, κ and h close the discrete state map. Rotations preserve norm; the read contracts the perpendicular flavour component. The resulting vector, including its changed norm, is retained between beats. No reset, renormalization, inter-mode interaction or feedback from flavour damping to k, T_s or g_s is added. The turn counter supplements these constitutive maps rather than replacing them.",
+      "evidence": [
+        "E_rotation",
+        "E_read",
+        "E_state",
+        "E_model"
+      ]
+    },
+    {
+      "id": "C_domain_and_history",
+      "statement": "The normalized shares require Φ(k)>0; the zone origin has zero turn and no defined fraction. Tally places run from 0 to 15 without reduction modulo 15. The phase interpretation uses the unwrapped scheduled history: a final rotation or read matrix alone does not retain the number of complete phase windings.",
+      "evidence": [
+        "E_turn",
+        "E_counts",
+        "E_state"
+      ]
+    },
+    {
+      "id": "C_aggregation",
+      "statement": "Exact thirds apply to the equally aggregated cyclic copies, or to ensembles assigning a common weight within each complete orbit. They do not generally apply to one copy, unequal copy weights or arbitrary scalar detector averages. If ρk=k, the three labelled copies coincide and the same formula reduces to the single-copy result. No held-wave or node restriction is needed.",
+      "evidence": [
+        "E_thirds"
+      ]
+    },
+    {
+      "id": "C_observable_scope",
+      "statement": "The requested share is the defined accumulated-turn fraction, with a phase-progress interpretation on the selected carrier. Neither R_n nor the counting theorem establishes that a measured attenuation amplitude, dissipated norm or electric charge equals this fraction. Charge/colour identifications and the separately reported driven, state-weighted kernel response are not required relations for this observable.",
+      "evidence": [
+        "E_turn",
+        "E_scope",
+        "E_state"
+      ]
+    },
+    {
+      "id": "C_category",
+      "statement": "The preservation claim is algebraic in the category of C3-sets and equivariant maps: k carries the action ρ, the fifteen-entry score vector carries the five-place cyclic shift, and k↦(g_0,…,g_14) is equivariant. The orbit-summed normalized readout is invariant and has the stated boundary values. The local flavour maps compose as linear maps. No autonomous dynamics for F, no dynamical reduction of the spinor to its score, and no continuous-time morphism satisfying a derivative identity are asserted.",
+      "evidence": [
+        "E_cycle",
+        "E_thirds",
+        "E_state"
+      ]
+    },
+    {
+      "id": "C_evidence_scope",
+      "statement": "The products, norm relations and counting identities are exact within the declared conditional model. This reconstruction does not require the held-mode census, numerical kernel runs or a claim of experimental realization. Mathematical closure and exact fractions do not by themselves establish the programme's physical interpretation.",
+      "evidence": [
+        "E_thirds",
+        "E_scope"
+      ]
+    }
+  ],
+  "evidence": {
+    "E_step": {
+      "basis": "printed",
+      "source_id": "primary",
+      "quote": "A sub-step of size n shifts the two σa -eigencomponents by n half-cells in\nopposite senses along axis a;",
+      "law": "Section 2, PDF p.4: conditional shifts have matrix exp(−inkaσa/2), with momentum conjugate to cell position and a 2π zone.",
+      "derivation": "Writing physical wavevector q in inverse metres gives k=a_lat q. Hermiticity of each Pauli matrix makes the printed exponential unitary.",
+      "assumptions": [
+        "A fixed cell-length convention and a fixed representative of the momentum zone are used."
+      ],
+      "applicability": "Local bulk momentum-mode kinematics; no physical duration or numerical lattice spacing is inferred."
+    },
+    "E_word": {
+      "basis": "printed",
+      "source_id": "primary",
+      "quote": "The beat is three frames in a row with the three directions renamed cyclically between\nthem, fifteen shifts in all.",
+      "law": "Sections 1–2, PDF pp.2 and 4: palindromic frame word and P=Λ201Λ120Λ012, with Λ012 acting first.",
+      "derivation": "The indexed frame word in R_beat is a compact transcription of the printed fifteen sub-steps.",
+      "assumptions": [
+        "Matrix products act rightmost first; axes are indexed modulo three."
+      ],
+      "applicability": "The prescribed three-frame beat, not a single palindromic frame or a reordered commuting approximation."
+    },
+    "E_turn": {
+      "basis": "printed",
+      "source_id": "primary",
+      "quote": "one minus the cosine of the full rotation angle ns kas of Ts acting on R3",
+      "law": "Definition 1, PDF p.6: g_s=1−tr(T_s²)/2, cum_k(p)=Σ_{s<p}g_s, Φ=cum_k(15), and F_k(p)=cum_k(p)/Φ when Φ≠0.",
+      "derivation": "The SU(2) exponential has tr(T_s²)=2cos(n_s k_{a_s}); the additive recurrence is the printed running sum written locally.",
+      "assumptions": [
+        "The score is the printed 1−cos rule.",
+        "Cumulative places are not reduced modulo fifteen."
+      ],
+      "applicability": "The defined bookkeeping/read-progress observable; not a net spinor rotation or a detector-amplitude law."
+    },
+    "E_counts": {
+      "basis": "derived",
+      "source_id": "primary",
+      "quote": "Each axis takes four sub-steps of size 1 and one of size 2 in the beat",
+      "law": "Frame and whole-beat turn balance, using Lemma 1 and Definition 1, PDF pp.4–6.",
+      "derivation": "A frame contains two size-one turns for each of its first two axes and one size-two turn for its third. Summing the three frames gives 4Σ(1−cos k_a)+Σ(1−cos2k_a). Using 1−cos2k=2(1−cos²k) gives R_frame_totals. Every summand is nonnegative, and the size-one terms vanish simultaneously only when every cos k_a=1.",
+      "assumptions": [
+        "The exact printed word and score are used."
+      ],
+      "applicability": "All momenta; division by the total additionally requires nonzero turn."
+    },
+    "E_carrier": {
+      "basis": "printed",
+      "source_id": "primary",
+      "quote": "The turn g of a sub-step sets the angle by which that sub-step advances the flavour vector about\nthe turns’ axis",
+      "law": "Section 1, PDF p.2, and Section 7, PDF pp.10–11: each mode carries an auxiliary flavour vector whose turn-driven rotations share one axis.",
+      "derivation": "This supplies the feed-forward coupling from the prescribed sub-step score to the separate flavour carrier. It does not identify that carrier with the spinor's Bloch vector.",
+      "assumptions": [
+        "The auxiliary common-axis realization is selected."
+      ],
+      "applicability": "The read mechanism described for the flavour carrier, rather than the separate bare-walk comparison."
+    },
+    "E_calibration": {
+      "basis": "assumed",
+      "source_id": null,
+      "quote": "",
+      "law": "Uniform linear conversion θ_s=κg_s from prescribed turn score to flavour phase.",
+      "derivation": "This makes the source's prose coupling explicit while leaving an overall angular calibration symbolic. Because both partial and total phase contain the same κ, their ratio is independent of its numerical value.",
+      "assumptions": [
+        "κ is positive and constant across sub-steps, momenta and cyclic copies.",
+        "Flavour coordinates are represented dimensionlessly."
+      ],
+      "applicability": "Conditional closure of the selected carrier and its phase interpretation. No material calibration or experimental verification is claimed."
+    },
+    "E_rotation": {
+      "basis": "standard_law",
+      "source_id": null,
+      "quote": "",
+      "law": "Rodrigues' rotation formula and the fixed-axis SO(3) composition law.",
+      "derivation": "For unit u, the skew operator [u]× generates Q_u(θ). Skew-symmetry gives Q_uᵀQ_u=I. Since all increments use the same generator, Q_u(θ₂)Q_u(θ₁)=Q_u(θ₁+θ₂), so the free partial flavour rotation is Q_u(κC_k(p)).",
+      "assumptions": [
+        "The internal axis u is fixed.",
+        "Between reads the carrier undergoes only the prescribed rotations."
+      ],
+      "applicability": "Common-axis flavour kinematics. It does not replace the ordered three-axis SU(2) spinor product."
+    },
+    "E_read": {
+      "basis": "printed",
+      "source_id": "primary",
+      "quote": "Rn (e) = e I + (1 − e) nnT on a flavour\nvector, a damping about an axis n of strength e",
+      "law": "Section 1, PDF p.2: the read class R_n(e), with e=exp(−h), read axis inclined 60° to the turns' axis, applied once per beat after p sub-steps.",
+      "derivation": "The notation η in the reconstruction translates the source's attenuation parameter e without assigning it electric-charge units.",
+      "assumptions": [
+        "n is a unit axis.",
+        "h≥0 is used for a passive attenuator."
+      ],
+      "applicability": "A specified discrete read operation; no continuous-time damping rate or pulse-shape law is required for the requested boundary shares."
+    },
+    "E_state": {
+      "basis": "derived",
+      "source_id": "primary",
+      "quote": "For any step W that is linear and keeps the inner product, W Rn (e) = RW n (e) W",
+      "law": "Closure and read relocation from the printed read operator and the identity in Section 7, PDF p.10.",
+      "derivation": "With Π=nnᵀ, Π²=Π gives R_n=Π+η(I−Π), proving the parallel/perpendicular law and norm contraction. Chronological composition gives a free prefix rotation, the read, and a free suffix rotation. For orthogonal Q, QnnᵀQᵀ=(Qn)(Qn)ᵀ, giving Q R_n=R_{Qn}Q. Moving the prefix through the read produces n_eff=Q_u(−κC)n and the full map B in R_state. Its azimuthal displacement is −κC on an unwrapped history.",
+      "assumptions": [
+        "The read is applied once at the chosen place.",
+        "All flavour turns share the fixed axis.",
+        "No state reset or additional relaxation is inserted."
+      ],
+      "applicability": "Finite-dimensional state closure for the selected carrier. Axis relocation does not imply proportionality between cumulative phase and an arbitrary measured read signal."
+    },
+    "E_cycle": {
+      "basis": "printed",
+      "source_id": "primary",
+      "quote": "For every s (indices modulo 15, axes modulo 3), as+5 = as +1 and ns+5 = ns .",
+      "law": "Lemma 1, PDF pp.4–5: cyclic axis relabelling shifts the beat word by one frame and VT_s(k)V†=T_{s+5}(ρk). Equation (3), PDF p.6, gives the corresponding score covariance.",
+      "derivation": "The relabelled momentum component satisfies (ρk)_{a+1}=k_a. Conjugation relabels the Pauli axis, and trace invariance then preserves g. Summing the shifted score list preserves Φ.",
+      "assumptions": [
+        "Both the momentum and the schedule index are transformed.",
+        "The score rule is identical for every axis."
+      ],
+      "applicability": "Exact cyclic covariance; it does not assert that a fixed single frame is unchanged by cycling its axes."
+    },
+    "E_thirds": {
+      "basis": "derived",
+      "source_id": "primary",
+      "quote": "Summed over the orbit, the first frames of k, ρk, ρ2 k are the three frames\nof k",
+      "law": "Reconstruction of Theorem 2, PDF pp.6–7: exact orbit-normalized thirds at the frame boundaries.",
+      "derivation": "For fixed frame m, A_m(ρ^j k)=A_{m−j}(k), so the three copies contribute A_0+A_1+A_2=Φ. M completed frames therefore contribute MΦ, while the three complete beats contribute 3Φ. Division gives M/3. Equivalently, the momentum-to-score map is equivariant for the C3 action and the five-place score shift; orbit summation is invariant. The sum of the three single-copy fractions is 1 after one frame and 2 after two, whereas their orbit-normalized average is 1/3 and 2/3.",
+      "assumptions": [
+        "The copies have equal aggregation weight.",
+        "Φ(k)>0 for normalized shares.",
+        "All copies use the same score law and corresponding beat schedule."
+      ],
+      "applicability": "All nonzero-turn momenta, not only held waves or lattice nodes. This is an algebraic readout result, not a dynamical reduction theorem."
+    },
+    "E_model": {
+      "basis": "assumed",
+      "source_id": null,
+      "quote": "",
+      "law": "Ideal open-loop, independent-mode closure with specified initial states and scheduled local maps.",
+      "derivation": "Treat k, the beat word, read placement, axes, κ and h as prescribed inputs. The spinor propagator and flavour propagator then determine the next state uniquely, including the effect of each read. The score and tally are computed from those prescribed inputs rather than from an unspecified detector response.",
+      "assumptions": [
+        "No boundary scattering, inter-mode coupling or external force changes momentum.",
+        "No carrier back-reaction changes the walk or score.",
+        "No unprinted resetting, renormalization or dissipative process is added."
+      ],
+      "applicability": "A conditional mathematical realization of the source mechanism, not a claim about a particular fabricated system."
+    },
+    "E_alternative": {
+      "basis": "printed",
+      "source_id": "primary",
+      "quote": "where the sub-steps turn about three axes that do not commute",
+      "law": "Section 7, PDF p.10, distinguishes the bare-spinor Bloch-vector read from the common-axis auxiliary flavour read.",
+      "derivation": "The noncommuting bare-spinor rotations cannot be replaced by an additive scalar flavour phase. That alternative would require its own ordered read dynamics and operational output definition.",
+      "assumptions": [],
+      "applicability": "Explains the realization choice; the alternative is not counted as implemented coverage."
+    },
+    "E_scope": {
+      "basis": "printed",
+      "source_id": "primary",
+      "quote": "The thirds of Theorem 2 are forced by the count of three alike blocks, for any score, so they\nsingle out no physical quantity by themselves;",
+      "law": "Section 7, PDF p.10: the charge/colour programme is not used in the mathematical results of Sections 2–6.",
+      "derivation": "An exact counting identity establishes the defined normalized score. Assigning an additional physical observable to it requires a separate identification or measurement law.",
+      "assumptions": [],
+      "applicability": "Limits the scientific claim without removing the implemented flavour-carrier or turn-fraction mechanism."
+    }
+  },
+  "gaps": [
+    {
+      "id": "G_operational_extension",
+      "missing_relation": "No required relation is missing for the source-defined F_O. An additional operational functional mapping the evolving flavour state and read operation to a measured scalar would be needed if 'share read' were instead intended to mean a detector amplitude, attenuation loss or electric charge.",
+      "scale_ids": [
+        "S_flavour",
+        "S_orbit"
+      ],
+      "attempted_completion": "R_read and R_state close the vector dynamics, and read relocation gives the phase-progress interpretation. They do not establish that an arbitrary scalar detector output is proportional to C_k(p). Such proportionality has not been assumed.",
+      "search_query": "Retrieve Moore, The read, papers/0/the_read.pdf, especially Section 4, together with conformance/omega/KERNEL_READ2_STAKE.md and KERNEL_READ2_RESULTS.md: identify the scalar read-out functional, state preparation, normalization and any proved relation to cum_k(p)/Phi(k).",
+      "blocking": false
+    }
+  ]
+}

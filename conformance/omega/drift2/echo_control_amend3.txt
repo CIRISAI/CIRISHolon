@@ -1,0 +1,20 @@
+grace-sched: 093136-960457 queued: holon:drift2 line gates, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 093136-960457 waits: memory: needs 3.5 GB for its cap and 2.0 GB plus the 6 GB floor for its expected peak, 4.1 GB projected free once running jobs reach their peaks
+grace-sched: 093136-960457 waits: the critical server:rel062: cargo build --bin is waiting for memory; nothing lower takes memory until it starts (a light job passes once its kind has 3 measured runs that end before it could start)
+grace-sched: 093136-960457 waits: memory: needs 3.5 GB for its cap and 2.0 GB plus the 6 GB floor for its expected peak, 7.5 GB projected free once running jobs reach their peaks
+grace-sched: 093136-960457 running (cap 3.5 GB, KSM merge on): /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/target-drift2/release/examples/drift2 gates --only G-ECHO-CONTROL
+DRIFT-2 gates threads 8 ring 2048 cells grid 64 frames 63 lattice 32 seeds 64 evals 2000
+PRINT G-ECHO-CONTROL (b) delta axis 1 n=3: slab-site weight at sub-steps 0..=180 (largest over lines): 0e0 x181
+PRINT G-ECHO-CONTROL (b) delta axis 1 n=8: slab-site weight at sub-steps 0..=480 (largest over lines): 0e0 x481
+PRINT G-ECHO-CONTROL (b) delta axis 1 n=14: slab-site weight at sub-steps 0..=840 (largest over lines): 0e0 x841
+PRINT G-ECHO-CONTROL (b) delta axis 2 n=3: slab-site weight at sub-steps 0..=180 (largest over lines): 0e0 x181
+PRINT G-ECHO-CONTROL (b) delta axis 2 n=8: slab-site weight at sub-steps 0..=480 (largest over lines): 0e0 x481
+PRINT G-ECHO-CONTROL (b) delta axis 2 n=14: slab-site weight at sub-steps 0..=840 (largest over lines): 0e0 x841
+PRINT G-ECHO-CONTROL (b) delta axis 3 n=3: slab-site weight at sub-steps 0..=180 (largest over lines): 0e0 x181
+PRINT G-ECHO-CONTROL (b) delta axis 3 n=8: slab-site weight at sub-steps 0..=480 (largest over lines): 0e0 x481
+PRINT G-ECHO-CONTROL (b) delta axis 3 n=14: slab-site weight at sub-steps 0..=840 (largest over lines): 0e0 x841
+GATE G-ECHO-CONTROL FAIL read 63 bad 54: delta axis 1 n=3: (a) bit-diff lines 0 (b) slab-site max 0e0 over 181 sub-steps (c) F_ctl 7.328e-2 1-w_ext 9.947e-1; delta axis 1 n=8: (a) bit-diff lines 0 (b) slab-site max 0e0 over 481 sub-steps (c) F_ctl 3.353e-2 1-w_ext 9.980e-1; delta axis 1 n=14: (a) bit-diff lines 0 (b) slab-site max 0e0 over 841 sub-steps (c) F_ctl 1.839e-2 1-w_ext 9.987e-1; delta axis 2 n=3: (a) bit-diff lines 0 (b) slab-site max 0e0 over 181 sub-steps (c) F_ctl 7.625e-2 1-w_ext 9.945e-1; delta axis 2 n=8: (a) bit-diff lines 0 (b) slab-site max 0e0 over 481 sub-steps (c) F_ctl 3.117e-2 1-w_ext 9.980e-1; delta axis 2 n=14: (a) bit-diff lines 0 (b) slab-site max 0e0 over 841 sub-steps (c) F_ctl 1.779e-2 1-w_ext 9.987e-1; delta axis 3 n=3: (a) bit-diff lines 0 (b) slab-site max 0e0 over 181 sub-steps (c) F_ctl 8.474e-2 1-w_ext 9.947e-1; delta axis 3 n=8: (a) bit-diff lines 0 (b) slab-site max 0e0 over 481 sub-steps (c) F_ctl 3.263e-2 1-w_ext 9.980e-1; delta axis 3 n=14: (a) bit-diff lines 0 (b) slab-site max 0e0 over 841 sub-steps (c) F_ctl 1.924e-2 1-w_ext 9.987e-1; packets on psi_0 as written: 54 of 54 fail (a) or (b) (largest diff 2.06e-11, largest slab-site weight 4.23e-20) (bar amendment 3 A3-2: (a) bit for bit 0.0, (b) slab-site weight 0.0 at every sub-step, (c) delta F_ctl <= 1 - w_ext; touch weight not gated)
+GATES set all RED: G-ECHO-CONTROL (branch B0, nothing is read)
+seconds 61.9
+PEAK resident memory of this run: 19312 kB
+grace-sched: 093136-960457 done: rc 0, 62 s, need 0.02 GB (memory.peak 0.02, estimate 2)

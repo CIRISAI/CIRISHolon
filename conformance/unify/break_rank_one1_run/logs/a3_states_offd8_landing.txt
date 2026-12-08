@@ -1,0 +1,15 @@
+br1ref emito: L 9, 540 modes, 3240 requests
+br1ref answer kernel: 3240 requests
+G-ORDER (states) SC, L 9: 1620 requests, 829440 beats; largest ||RHO_X - RHO_Y||_F 4.4151e-15 at 0|440|2 beat 476 (1.4983e-5 z_G, z_G = 2 n z_W = 2.9468e-10); over z_G at 0 beats in 0 modes; the first beat's in [1.8617e-23, 3.8821e-18], against the order term's bound a beat 4 |x.n| |x x n| tp^2 w = 4.7767e-6
+G-ORDER (states) SC: GREEN
+G-ORDER (states) SP, L 9: 1620 requests, 829440 beats; largest ||RHO_X - RHO_Y||_F 1.5186e-4 at 0|230|0 beat 411 (5.1535e+5 z_G, z_G = 2 n z_W = 2.9468e-10); over z_G at 276480 beats in 540 modes; the first beat's in [7.2320e-24, 3.2851e-6], against the order term's bound a beat 4 |x.n| |x x n| tp^2 w = 4.7767e-6
+G-ORDER (states) plant SP: CONVICTED (5.153e+5 z_G, the floor 10 z_G)
+br1ref emito: L 12, 1296 modes, 7776 requests
+br1ref answer kernel: 7776 requests
+G-ORDER (states) SC, L 12: 3888 requests, 1990656 beats; largest ||RHO_X - RHO_Y||_F 2.3966e-16 at 0|504|1 beat 511 (4.5749e-7 z_G, z_G = 2 n z_W = 5.2387e-10); over z_G at 0 beats in 0 modes; the first beat's in [2.0370e-23, 1.3222e-19], against the order term's bound a beat 4 |x.n| |x x n| tp^2 w = 3.5825e-6
+G-ORDER (states) SC: GREEN
+G-ORDER (states) SP, L 12: 3888 requests, 1990656 beats; largest ||RHO_X - RHO_Y||_F 1.3076e-4 at 0|1294|0 beat 235 (2.4960e+5 z_G, z_G = 2 n z_W = 5.2387e-10); over z_G at 663552 beats in 1296 modes; the first beat's in [1.1366e-23, 2.5332e-6], against the order term's bound a beat 4 |x.n| |x x n| tp^2 w = 3.5825e-6
+G-ORDER (states) plant SP: CONVICTED (2.496e+5 z_G, the floor 10 z_G)
+gorder_lane: 96 of 96 O requests answered on /home/emoore/CIRISHolon/.claude/wt-br1/conformance/unify/break_rank_one1_run/tools/kernel.wasm
+br1ref answer kernel: 96 requests
+G-ORDER (states) bits: 96 of 96 referee rows (kernel mode) equal to the lane's, word for word

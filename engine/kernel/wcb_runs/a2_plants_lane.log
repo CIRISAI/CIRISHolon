@@ -1,0 +1,5 @@
+planted PTX: a2220946981eff74 against the unplanted 1536b21cfb074ec4
+GPU_RUN start at 74 C
+WB4: FAIL (lane pins 1142601 bytes against kernel/pinswcb.json 1142601 bytes; equal byte for byte: false; first difference at byte 766703: lane …eat":1,"ret":"0x0000000000000000","state":{"flav_digest":"0x1ffc8827bdcd354d","rent_digest":"0x8421ae126c7ced25","f":[["… pins …eat":1,"ret":"0x0000000000000000","state":{"flav_digest":"0xdc4503d6a122b3cd","rent_digest":"0x8421ae126c7ced25","f":[["…)
+GPU_RUN rc 1, max temperature 77 C, pauses 0
+WB-P7: named WB4; RED (caught)

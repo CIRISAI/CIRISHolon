@@ -1,0 +1,77 @@
+grace-sched: 080153-13ec47 queued: holon:WC-A3 WB2 full and landing rerun, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 080153-13ec47 running (cap 5.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-wc/release/examples/gatewcc_ref
+WB2full_i: PASS  3078 of 3078 matrices equal bloch(n, e) re-formed from the file's axis bits, h and s (platform mode, the kernel's ht schedule); 0 differ
+WB2full_ii: PASS  3072 of 3078 matrices with nine nonzero entries; 6 lists end with BM1 = I (bar: 3072 of 3078, the 6 BM1 = I excepted)
+WB2full_iii: PASS  6 moving lists: BM1 before beat t equals BM0 before beat t + 1 for t < T - 1, BM1 before beat T - 1 is I
+    B. held   A1 (0.48, 0.6, 0.64) h 0.03 carrier HALF16 mask 1: 16793600 applications, 9262494 differ; planted pins differ: true
+    B. held   A1 (0.48, 0.6, 0.64) h 0.03 carrier HALF16 mask 1057: 50380800 applications, 26475826 differ; planted pins differ: true
+    B. held   A1 (0.48, 0.6, 0.64) h 0.03 carrier 3 (half128) mask 1: 524800 applications, 256119 differ; planted pins differ: true
+    B. held   A1 (0.48, 0.6, 0.64) h 0.03 carrier 3 (half128) mask 1057: 1574400 applications, 801036 differ; planted pins differ: true
+    B. held   A1 (0.48, 0.6, 0.64) h 0.1 carrier HALF16 mask 1: 16793600 applications, 7273551 differ; planted pins differ: true
+    B. held   A1 (0.48, 0.6, 0.64) h 0.1 carrier HALF16 mask 1057: 50380800 applications, 24272758 differ; planted pins differ: true
+    B. held   A1 (0.48, 0.6, 0.64) h 0.1 carrier 3 (half128) mask 1: 524800 applications, 227094 differ; planted pins differ: true
+    B. held   A1 (0.48, 0.6, 0.64) h 0.1 carrier 3 (half128) mask 1057: 1574400 applications, 642591 differ; planted pins differ: true
+    B. held   A2 (2/7, -3/7, 6/7) h 0.03 carrier HALF16 mask 1: 16793600 applications, 9009055 differ; planted pins differ: true
+    B. held   A2 (2/7, -3/7, 6/7) h 0.03 carrier HALF16 mask 1057: 50380800 applications, 23921130 differ; planted pins differ: true
+    B. held   A2 (2/7, -3/7, 6/7) h 0.03 carrier 3 (half128) mask 1: 524800 applications, 305755 differ; planted pins differ: true
+    B. held   A2 (2/7, -3/7, 6/7) h 0.03 carrier 3 (half128) mask 1057: 1574400 applications, 817549 differ; planted pins differ: true
+    B. held   A2 (2/7, -3/7, 6/7) h 0.1 carrier HALF16 mask 1: 16793600 applications, 9427281 differ; planted pins differ: true
+    B. held   A2 (2/7, -3/7, 6/7) h 0.1 carrier HALF16 mask 1057: 50380800 applications, 31892604 differ; planted pins differ: true
+    B. held   A2 (2/7, -3/7, 6/7) h 0.1 carrier 3 (half128) mask 1: 524800 applications, 295825 differ; planted pins differ: true
+    B. held   A2 (2/7, -3/7, 6/7) h 0.1 carrier 3 (half128) mask 1057: 1574400 applications, 859135 differ; planted pins differ: true
+    B. held   A3 (1/9, 4/9, -8/9) h 0.03 carrier HALF16 mask 1: 16793600 applications, 10869531 differ; planted pins differ: true
+    B. held   A3 (1/9, 4/9, -8/9) h 0.03 carrier HALF16 mask 1057: 50380800 applications, 37301718 differ; planted pins differ: true
+    B. held   A3 (1/9, 4/9, -8/9) h 0.03 carrier 3 (half128) mask 1: 524800 applications, 328302 differ; planted pins differ: true
+    B. held   A3 (1/9, 4/9, -8/9) h 0.03 carrier 3 (half128) mask 1057: 1574400 applications, 949431 differ; planted pins differ: true
+    B. held   A3 (1/9, 4/9, -8/9) h 0.1 carrier HALF16 mask 1: 16793600 applications, 10570898 differ; planted pins differ: true
+    B. held   A3 (1/9, 4/9, -8/9) h 0.1 carrier HALF16 mask 1057: 50380800 applications, 27326287 differ; planted pins differ: true
+    B. held   A3 (1/9, 4/9, -8/9) h 0.1 carrier 3 (half128) mask 1: 524800 applications, 324922 differ; planted pins differ: true
+    B. held   A3 (1/9, 4/9, -8/9) h 0.1 carrier 3 (half128) mask 1057: 1574400 applications, 867310 differ; planted pins differ: true
+    B. moving A1 (0.48, 0.6, 0.64) s 0.7 carrier HALF16 mask 1: 1048576 applications, 461458 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A1 (0.48, 0.6, 0.64) s 0.7 carrier HALF16 mask 32: 1048576 applications, 469071 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A1 (0.48, 0.6, 0.64) s 0.7 carrier HALF16 mask 1024: 1048576 applications, 469079 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A1 (0.48, 0.6, 0.64) s 0.7 carrier HALF16 mask 32768: 1048576 applications, 466894 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A1 (0.48, 0.6, 0.64) s 0.7 carrier 3 (half128) mask 1: 32768 applications, 14465 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A1 (0.48, 0.6, 0.64) s 0.7 carrier CORNERS mask 1: 4096 applications, 1802 differ (on BM1: 870 of 2048); planted pins differ: true
+    B. moving A1 (0.48, 0.6, 0.64) s 0.7 CORNERS b = 1 states: 80 of 120 pinned FLAV entries differ, planted against unplanted
+    B. moving A1 (0.48, 0.6, 0.64) s 1.3 carrier HALF16 mask 1: 1048576 applications, 473692 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A1 (0.48, 0.6, 0.64) s 1.3 carrier HALF16 mask 32: 1048576 applications, 476808 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A1 (0.48, 0.6, 0.64) s 1.3 carrier HALF16 mask 1024: 1048576 applications, 474664 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A1 (0.48, 0.6, 0.64) s 1.3 carrier HALF16 mask 32768: 1048576 applications, 478996 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A1 (0.48, 0.6, 0.64) s 1.3 carrier 3 (half128) mask 1: 32768 applications, 14884 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A1 (0.48, 0.6, 0.64) s 1.3 carrier CORNERS mask 1: 4096 applications, 1759 differ (on BM1: 891 of 2048); planted pins differ: true
+    B. moving A1 (0.48, 0.6, 0.64) s 1.3 CORNERS b = 1 states: 58 of 120 pinned FLAV entries differ, planted against unplanted
+    B. moving A2 (2/7, -3/7, 6/7) s 0.7 carrier HALF16 mask 1: 1048576 applications, 467758 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A2 (2/7, -3/7, 6/7) s 0.7 carrier HALF16 mask 32: 1048576 applications, 469127 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A2 (2/7, -3/7, 6/7) s 0.7 carrier HALF16 mask 1024: 1048576 applications, 470846 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A2 (2/7, -3/7, 6/7) s 0.7 carrier HALF16 mask 32768: 1048576 applications, 461831 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A2 (2/7, -3/7, 6/7) s 0.7 carrier 3 (half128) mask 1: 32768 applications, 14658 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A2 (2/7, -3/7, 6/7) s 0.7 carrier CORNERS mask 1: 4096 applications, 1838 differ (on BM1: 910 of 2048); planted pins differ: true
+    B. moving A2 (2/7, -3/7, 6/7) s 0.7 CORNERS b = 1 states: 62 of 120 pinned FLAV entries differ, planted against unplanted
+    B. moving A2 (2/7, -3/7, 6/7) s 1.3 carrier HALF16 mask 1: 1048576 applications, 485233 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A2 (2/7, -3/7, 6/7) s 1.3 carrier HALF16 mask 32: 1048576 applications, 484693 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A2 (2/7, -3/7, 6/7) s 1.3 carrier HALF16 mask 1024: 1048576 applications, 484218 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A2 (2/7, -3/7, 6/7) s 1.3 carrier HALF16 mask 32768: 1048576 applications, 484334 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A2 (2/7, -3/7, 6/7) s 1.3 carrier 3 (half128) mask 1: 32768 applications, 15058 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A2 (2/7, -3/7, 6/7) s 1.3 carrier CORNERS mask 1: 4096 applications, 2004 differ (on BM1: 1019 of 2048); planted pins differ: true
+    B. moving A2 (2/7, -3/7, 6/7) s 1.3 CORNERS b = 1 states: 68 of 120 pinned FLAV entries differ, planted against unplanted
+    B. moving A3 (1/9, 4/9, -8/9) s 0.7 carrier HALF16 mask 1: 1048576 applications, 470671 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A3 (1/9, 4/9, -8/9) s 0.7 carrier HALF16 mask 32: 1048576 applications, 471814 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A3 (1/9, 4/9, -8/9) s 0.7 carrier HALF16 mask 1024: 1048576 applications, 469234 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A3 (1/9, 4/9, -8/9) s 0.7 carrier HALF16 mask 32768: 1048576 applications, 468286 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A3 (1/9, 4/9, -8/9) s 0.7 carrier 3 (half128) mask 1: 32768 applications, 14600 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A3 (1/9, 4/9, -8/9) s 0.7 carrier CORNERS mask 1: 4096 applications, 1797 differ (on BM1: 894 of 2048); planted pins differ: true
+    B. moving A3 (1/9, 4/9, -8/9) s 0.7 CORNERS b = 1 states: 58 of 120 pinned FLAV entries differ, planted against unplanted
+    B. moving A3 (1/9, 4/9, -8/9) s 1.3 carrier HALF16 mask 1: 1048576 applications, 475178 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A3 (1/9, 4/9, -8/9) s 1.3 carrier HALF16 mask 32: 1048576 applications, 480539 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A3 (1/9, 4/9, -8/9) s 1.3 carrier HALF16 mask 1024: 1048576 applications, 482088 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A3 (1/9, 4/9, -8/9) s 1.3 carrier HALF16 mask 32768: 1048576 applications, 477754 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A3 (1/9, 4/9, -8/9) s 1.3 carrier 3 (half128) mask 1: 32768 applications, 14852 differ (on BM1: 0 of 0); planted pins differ: true
+    B. moving A3 (1/9, 4/9, -8/9) s 1.3 carrier CORNERS mask 1: 4096 applications, 1803 differ (on BM1: 888 of 2048); planted pins differ: true
+    B. moving A3 (1/9, 4/9, -8/9) s 1.3 CORNERS b = 1 states: 60 of 120 pinned FLAV entries differ, planted against unplanted
+    B. held total: 415641600 applications, 234278202 differ (56.3654 %); planted pins differ in 24 of 24 runs
+    B. moving total: 25387008 applications, 11473786 differ (45.1955 %); planted pins differ in 36 of 36 runs
+    B. moving on BM1 (CORNERS' b = 1 states): 12288 applications, 5472 differ (44.5312 %); runs with a b = 1 pin that differs: 6 of 6
+LANDING: PASS  69 lines against the landing taken before the freeze (wcc_landing.txt); equal line for line: true (16.6 s)
+{"WB2full_i":true,"WB2full_ii":true,"WB2full_iii":true,"LANDING":true}
+grace-sched: 080153-13ec47 done: rc 0, 17 s, need 0 GB (memory.peak 0, estimate 4)

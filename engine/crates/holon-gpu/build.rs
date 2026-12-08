@@ -31,7 +31,10 @@ fn extra_flags(stem: &str) -> &'static [&'static str] {
         "lanes_sigma" | "vec" | "mps_blocks" => &["-fmad=false"],
         // the WC lane (kernel/SPEC_WC.md section 7): L2's flags; WP7 builds it with -fmad=true
         "wc" => {
-            if std::env::var("WC_PLANT_AXIS").is_ok() {
+            if std::env::var("WC_PLANT_B0").is_ok() {
+                // WC amendment 2, WB-P7: the lane reading BM0 for b = 1 states
+                &["-fmad=false", "-prec-div=true", "-prec-sqrt=true", "-DWC_PLANT_B0"]
+            } else if std::env::var("WC_PLANT_AXIS").is_ok() {
                 // WC amendment 1, WA-P8: the lane reads the axis from its compiled constant
                 &["-fmad=false", "-prec-div=true", "-prec-sqrt=true", "-DWC_PLANT_AXIS"]
             } else if std::env::var("WC_PLANT_FMAD").is_ok() {
@@ -49,6 +52,10 @@ fn main() {
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-env-changed=WC_PLANT_FMAD");
     println!("cargo:rerun-if-env-changed=WC_PLANT_AXIS");
+    println!("cargo:rerun-if-env-changed=WC_PLANT_B0");
+    // WC amendment 3, WB-P3L: the lane built from an edited copy of wc.cu (the committed wc.cu is not touched; the PTX written
+    // is kernels/wc.ptx, and the plant harness rebuilds unplanted and checks it back)
+    println!("cargo:rerun-if-env-changed=WC_CU_SRC");
 
     let nvcc = std::env::var("NVCC").unwrap_or_else(|_| "nvcc".to_string());
     let have_nvcc = Command::new(&nvcc)
@@ -58,7 +65,10 @@ fn main() {
         .unwrap_or(false);
 
     for stem in KERNELS {
-        let cu = dir.join(format!("kernels/{stem}.cu"));
+        let cu = match (stem, std::env::var("WC_CU_SRC")) {
+            ("wc", Ok(src)) => std::path::PathBuf::from(src),
+            _ => dir.join(format!("kernels/{stem}.cu")),
+        };
         let ptx = dir.join(format!("kernels/{stem}.ptx"));
         println!("cargo:rerun-if-changed={}", cu.display());
         compile_or_check(&nvcc, have_nvcc, stem, &cu, &ptx);

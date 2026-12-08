@@ -1,0 +1,8 @@
+grace-sched: 080741-3912a1 queued: holon:WC-A3 WB-P3 kernel plant, peak 3 GB (declared), cap 4.5 GB, low
+grace-sched: 080741-3912a1 waits: memory: needs 4.5 GB for its cap and 3.0 GB plus the 6 GB floor for its expected peak, 5.3 GB projected free once running jobs reach their peaks
+grace-sched: 080741-3912a1 waits: memory: needs 4.5 GB for its cap and 3.0 GB plus the 6 GB floor for its expected peak, -0.0 GB projected free once running jobs reach their peaks
+grace-sched: 080741-3912a1 running (cap 4.5 GB, KSM merge on): env CARGO_TARGET_DIR=/home/emoore/CIRISHolon/.claude/target-wc nice -n 19 node plantswcc.mjs WB-P3
+WB-P3: named WB1full; RED (caught); red gates: WB1full
+    WB1full: FAIL section held differs at char 966: kernel …f3b91b2d","rent_all":"0x3ff4403f0d7c7ede"}},{"beat":2,"state":{"flav_digest":"0xd7581224e39811f7","rent_digest":"0x83363957bd5179c7","f":[["… pins …f3b91b2d","rent_all":"0x3ff4403f0d7c7ede"}},{"beat":2,"state":{"flav_digest":"0x060caade50879796
+WC amendment 3 plants: 1 of 1 caught
+grace-sched: 080741-3912a1 done: rc 0, 8 s, need 0.03 GB (memory.peak 0.04, estimate 3)

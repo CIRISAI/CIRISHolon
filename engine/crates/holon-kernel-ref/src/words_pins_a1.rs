@@ -229,7 +229,7 @@ pub fn held_modes() -> Vec<i32> {
 
 /// The stationary beat script of SPEC_WC section 8 on the engine as it stands (FLAV after beats 1, 2, 10, 100, 4,000 with
 /// the pump on, 100 off, then `wc_load` and `wc_push(1.0)`), with the set reads on CORNERS.
-fn beat_script<E: WordsEngineA1>(w: &mut E, full: bool, sets: bool) -> (Vec<String>, Vec<String>, String) {
+pub(crate) fn beat_script<E: WordsEngineA1>(w: &mut E, full: bool, sets: bool) -> (Vec<String>, Vec<String>, String) {
     let mut rows = Vec::new();
     let mut rets = Vec::new();
     for b in 1..=4000usize {
@@ -258,7 +258,7 @@ fn beat_script<E: WordsEngineA1>(w: &mut E, full: bool, sets: bool) -> (Vec<Stri
 }
 
 /// The moving script: `T_MOVE` beats, pins at beats 1, 2, 10, 100 and 256.
-fn moving_script<E: WordsEngineA1>(w: &mut E, sets: bool) -> Vec<String> {
+pub(crate) fn moving_script<E: WordsEngineA1>(w: &mut E, sets: bool) -> Vec<String> {
     let mut rows = Vec::new();
     for b in 1..=T_MOVE as usize {
         let r = w.beat(0);
@@ -289,7 +289,7 @@ fn rho_states<E: WordsEngineA1>(w: &E) -> String {
     format!("{{\"rho_digest\":{},\"rho_first\":[{}],\"flav_digest\":{}}}", hd(fnv(FNV0, &b)), first.join(","), hd(fnv(FNV0, &flav_bytes(w))))
 }
 
-fn held_setup<E: WordsEngineA1>(w: &mut E, rows: &Rows, d: f64) {
+pub(crate) fn held_setup<E: WordsEngineA1>(w: &mut E, rows: &Rows, d: f64) {
     let (n0, n2) = rows.axis(d);
     w.init();
     assert_eq!(w.axis(n0, n2), 1);

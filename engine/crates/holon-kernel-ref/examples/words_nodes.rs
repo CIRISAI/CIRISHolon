@@ -99,6 +99,20 @@ pub fn rate(d: &M3) -> f64 {
 pub fn walk(k: [f64; 3], n: [f64; 3], delta: f64, h: f64) -> M3 {
     walk_delta(k, n, delta, h)
 }
+/// SPEC_WC amendment 2, section 4 (B1): `K = 2 |n^T D n| / (n . n)` from `D`'s and `n`'s bits, beside the pinned `slowest_rate`:
+/// `sum_i sum_j n_i n_j D_ij` in double-double, `i` then `j` rising, each product by TwoProduct (`dd_mul`'s fused multiply-add),
+/// `n . n` the same way, the quotient of the two leading parts rounded once, doubled, in magnitude.
+pub fn kept_k(d: &M3, n: [f64; 3]) -> f64 {
+    let mut acc: Dd = (0.0, 0.0);
+    let mut nn: Dd = (0.0, 0.0);
+    for i in 0..3 {
+        for j in 0..3 {
+            acc = dd_add(acc, dd_mul(dd_mul((n[i], 0.0), (n[j], 0.0)), (d[i][j], 0.0)));
+        }
+        nn = dd_add(nn, dd_mul((n[i], 0.0), (n[i], 0.0)));
+    }
+    2.0 * (acc.0 / nn.0).abs()
+}
 
 // ---- copied from one_read1.rs at f5b14484, text identical (text_pins) ----
 

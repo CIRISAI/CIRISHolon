@@ -8,6 +8,7 @@ use cudarc::nvrtc::Ptx;
 use holon_kernel_ref::words::{n_axis, nstate, table16, table2, table32, CORNERS, TABLE, TAB_MODES, UNIT_BAR};
 use holon_kernel_ref::words_pins::{pins_json, WordsEngine};
 use holon_kernel_ref::words_pins_a1::{pins_a1_json, Rows, WordsEngineA1};
+use holon_kernel_ref::words_pins_a2::{pins_a2_json, Bmats, WordsEngineA2};
 use std::sync::Arc;
 
 const PTX: &str = include_str!("../../kernels/wc.ptx");
@@ -81,6 +82,10 @@ struct GpuWords {
     mtab: Vec<i32>,
     mode: Vec<i32>,
     dmode: CudaSlice<i32>,
+    // amendment 2 (SPEC_WC_AMEND2.md, B7): rkind, bcount and BM0, BM1 on the host, passed at every launch
+    rkind: i32,
+    bcount: i32,
+    bm: [f64; 18],
     dmask: CudaSlice<i32>,
     dtrig: CudaSlice<f64>,
     de: CudaSlice<f64>,
@@ -100,6 +105,7 @@ impl GpuWords {
             ws: 1.0, gcount: 0, mcount: 0, tab_nmodes: 0, tab_nstate: 0,
             gtab: vec![0.0; 15 * TAB_MODES], mtab: vec![0; MAXS], mode: vec![0; MAXS],
             dmode: s.alloc_zeros::<i32>(MAXS).unwrap(),
+            rkind: 0, bcount: 0, bm: [0.0; 18],
             dmask: s.alloc_zeros::<i32>(MAXS).unwrap(),
             dtrig: s.alloc_zeros::<f64>(8 * MAXS).unwrap(),
             de: s.alloc_zeros::<f64>(MAXS).unwrap(),
@@ -158,6 +164,8 @@ impl WordsEngine for GpuWords {
         self.n = n_axis();
         self.ws = 1.0;
         (self.gcount, self.mcount, self.tab_nmodes, self.tab_nstate) = (0, 0, 0, 0);
+        // amendment 2: header bytes 0x68 .. 0x6F zeroed; BM0 and BM1 kept
+        (self.rkind, self.bcount) = (0, 0);
     }
     fn params(&mut self, delta: f64, h: f64, a: f64, flags: i32, t_n: i32) -> i32 {
         let ok = delta > 0.0 && delta < 1.0 && h > 0.0 && h < 1.0 && a >= 0.0 && a < 1.0 && (0..=1).contains(&flags) && (flags == 0 || t_n >= 1);
@@ -167,6 +175,7 @@ impl WordsEngine for GpuWords {
         }
         (self.delta, self.h, self.a, self.flags, self.t_n, self.t) = (delta, h, a, flags, t_n, 0);
         self.trig_all();
+        self.bcount = 0;
         1
     }
     fn set_carrier(&mut self, kind: i32) -> i32 {
@@ -202,6 +211,7 @@ impl WordsEngine for GpuWords {
         s.synchronize().unwrap();
         self.upload_f();
         self.trig_all();
+        self.bcount = 0;
         1
     }
     fn reads(&mut self, lo: i32, hi: i32, mask: i32) -> i32 {
@@ -219,6 +229,12 @@ impl WordsEngine for GpuWords {
     fn beat(&mut self, pump: i32) -> f64 {
         let a = if pump == 1 { self.a } else { 0.0 };
         let moving = self.flags & 1;
+        // amendment 2: kind 1 needs its matrices; a refused beat changes nothing
+        if self.rkind == 1 && (if moving == 1 { self.bcount != 18 || self.t >= self.t_n as i64 } else { self.bcount < 9 }) {
+            self.refusals += 1;
+            return 0.0;
+        }
+        let (rk, bm) = (self.rkind, self.bm);
         let tf = self.t_n as f64;
         let (dl, ht, ht1) = if moving == 1 {
             let x = self.t as f64 / tf;
@@ -239,7 +255,11 @@ impl WordsEngine for GpuWords {
             let mut b = s.launch_builder(&d.beatf);
             b.arg(&d.k).arg(&d.ex).arg(&d.gt).arg(&self.dmode).arg(&kind).arg(&ns).arg(&self.dmask).arg(&self.dtrig).arg(&self.de)
                 .arg(f0).arg(f1).arg(f2).arg(&mut self.drent).arg(&a).arg(&moving).arg(&dl).arg(&ht).arg(&ht1)
-                .arg(&n0).arg(&n2).arg(&ws);
+                .arg(&rk);
+            for x in bm.iter() {
+                b.arg(x);
+            }
+            b.arg(&n0).arg(&n2).arg(&ws);
             unsafe { b.launch(cfg).expect("wc_beat") };
         }
         let mut v = vec![0.0f64; MAXS];
@@ -253,6 +273,9 @@ impl WordsEngine for GpuWords {
         s.memcpy_dtoh(&self.drent, &mut self.rent).unwrap();
         s.synchronize().unwrap();
         self.t += 1;
+        if self.rkind == 1 && moving == 1 {
+            self.bcount = 0;
+        }
         let mut total = 0.0;
         for i in 0..self.ns {
             total += self.rent[i];
@@ -354,6 +377,7 @@ impl WordsEngineA1 for GpuWords {
             self.rent[i] = 0.0;
         }
         self.t = 0;
+        self.bcount = 0;
         1
     }
     fn table(&mut self, nmodes: i32, nstate: i32) -> i32 {
@@ -393,6 +417,7 @@ impl WordsEngineA1 for GpuWords {
             return 0;
         }
         self.ws = s;
+        self.bcount = 0;
         1
     }
     fn fset(&mut self, i: i32, f0: f64, f1: f64, f2: f64) -> i32 {
@@ -446,6 +471,38 @@ impl WordsEngineA1 for GpuWords {
     }
 }
 
+/// Amendment 2's exports on the lane: host logic mirrored from the kernel (B7).
+impl WordsEngineA2 for GpuWords {
+    fn kind(&mut self, k: i32) -> i32 {
+        if !(0..=1).contains(&k) {
+            self.refusals += 1;
+            return 0;
+        }
+        (self.rkind, self.bcount) = (k, 0);
+        1
+    }
+    fn bmat(&mut self, slot: i32, q: i32, x: f64) -> i32 {
+        if self.rkind != 1 || !(0..=1).contains(&slot) || !(0..=8).contains(&q) || slot * 9 + q != self.bcount || !(x.abs() < f64::INFINITY) || x.abs() > 1.0 {
+            self.refusals += 1;
+            return 0;
+        }
+        self.bm[(slot * 9 + q) as usize] = x;
+        self.bcount += 1;
+        1
+    }
+    fn t_now(&self) -> i64 { self.t }
+    fn bcount(&self) -> i32 { self.bcount }
+    fn header_a2(&self) -> Vec<u8> {
+        let mut b = self.header();
+        b.extend_from_slice(&self.rkind.to_le_bytes());
+        b.extend_from_slice(&self.bcount.to_le_bytes());
+        for x in self.bm.iter() {
+            b.extend_from_slice(&x.to_le_bytes());
+        }
+        b
+    }
+}
+
 fn sha256_file(
 p: &str) -> String {
     std::process::Command::new("sha256sum").arg(p).output().map(|o| String::from_utf8_lossy(&o.stdout).split_whitespace().next().unwrap_or("?").to_string()).unwrap_or_else(|_| "?".into())
@@ -481,6 +538,34 @@ fn main() {
                 first.map(|p| format!("; first difference at byte {}: lane …{}… pins …{}…", p, &js[p.saturating_sub(60)..(p + 60).min(js.len())], &want[p.saturating_sub(60)..(p + 60).min(want.len())])).unwrap_or_default());
             std::process::exit(if same { 0 } else { 1 });
         }
+        Some("pinsb") => {
+            // WB4 (SPEC_WC_AMEND2.md): section 5's pin scripts on the lane, from the referee's matrices
+            let out = args.get(2).cloned().unwrap_or_else(|| "pinswcb_lane.json".into());
+            let rows = Rows::from_json(&std::fs::read_to_string(format!("{}/wca_rows.json", kroot)).expect("wca_rows.json"));
+            let bm = Bmats::from_json(&std::fs::read_to_string(format!("{}/bmats_a2.json", kroot)).expect("bmats_a2.json"));
+            let js = pins_a2_json(&|| GpuWords::new(d.clone()), &rows, &bm, true);
+            std::fs::write(&out, &js).expect("write");
+            let want = std::fs::read_to_string(format!("{}/pinswcb.json", kroot)).expect("pinswcb.json");
+            let same = want == js;
+            let first = want.bytes().zip(js.bytes()).position(|(a, b)| a != b);
+            println!("WB4: {} (lane pins {} bytes against kernel/pinswcb.json {} bytes; equal byte for byte: {}{})", if same { "PASS" } else { "FAIL" }, js.len(), want.len(), same,
+                first.map(|p| format!("; first difference at byte {}: lane …{}… pins …{}…", p, &js[p.saturating_sub(60)..(p + 60).min(js.len())], &want[p.saturating_sub(60)..(p + 60).min(want.len())])).unwrap_or_default());
+            std::process::exit(if same { 0 } else { 1 });
+        }
+        Some("pinsc") => {
+            // WB4 (full) (SPEC_WC_AMEND3.md section 3): the section "full" on the lane, from the referee's matrices
+            let out = args.get(2).cloned().unwrap_or_else(|| "pinswcc_lane.json".into());
+            let rows = Rows::from_json(&std::fs::read_to_string(format!("{}/wca_rows.json", kroot)).expect("wca_rows.json"));
+            let bm = holon_kernel_ref::words_pins_a3::Bmats3::from_json(&std::fs::read_to_string(format!("{}/bmats_a3.json", kroot)).expect("bmats_a3.json"));
+            let js = holon_kernel_ref::words_pins_a3::pins_a3_json(&|| GpuWords::new(d.clone()), &rows, &bm);
+            std::fs::write(&out, &js).expect("write");
+            let want = std::fs::read_to_string(format!("{}/pinswcc.json", kroot)).expect("pinswcc.json");
+            let same = want == js;
+            let first = want.bytes().zip(js.bytes()).position(|(a, b)| a != b);
+            println!("WB4full: {} (lane pins {} bytes against kernel/pinswcc.json {} bytes; equal byte for byte: {}{})", if same { "PASS" } else { "FAIL" }, js.len(), want.len(), same,
+                first.map(|p| format!("; first difference at byte {}: lane …{}… pins …{}…", p, &js[p.saturating_sub(60)..(p + 60).min(js.len())], &want[p.saturating_sub(60)..(p + 60).min(want.len())])).unwrap_or_default());
+            std::process::exit(if same { 0 } else { 1 });
+        }
         Some("speed") => {
             let mut w = GpuWords::new(d.clone());
             w.params(0.02, 0.02, 0.01, 0, 1);
@@ -506,6 +591,6 @@ fn main() {
                 println!("lane run {}: {}", name, r.join(" "));
             }
         }
-        _ => eprintln!("usage: wcgpu pins <out.json> | pinsa1 <out.json> | speed | stake"),
+        _ => eprintln!("usage: wcgpu pins <out.json> | pinsa1 <out.json> | pinsb <out.json> | pinsc <out.json> | speed | stake"),
     }
 }

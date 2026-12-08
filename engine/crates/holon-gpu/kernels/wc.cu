@@ -9,6 +9,8 @@
 // amendment 1 (engine/kernel/SPEC_WC_AMEND1.md, WA5): n0, n2 and s are kernel arguments; kind 3 reads GTAB (constant
 // memory, 128 x 15, row-major by mode) at the state's mode (META, copied from MTAB on the host at wc_carrier(3)).
 // WA-P8 (built with -DWC_PLANT_AXIS): the lane reads the axis from its compiled constant (K[15], K[16]) instead.
+// amendment 2 (engine/kernel/SPEC_WC_AMEND2.md, B7): after ht1 the launch passes rkind and BM0[0..9], BM1[0..9]; kind 1 replaces
+// the read by f <- B f in one_read::read_bloch's order. WB-P7 (built with -DWC_PLANT_B0): b = 1 states read BM0.
 // gt: the 46 g values (HALF16 16 (c-1) + m; CORNERS 32 + 2 (c-1) + m; AXIS32 36 + 5 (c-1) + m)
 
 __device__ __forceinline__ void l1_sincos(const double *K, double x, double *sn, double *cs) {
@@ -68,6 +70,11 @@ __device__ __forceinline__ double wc_cum(const double *gt, const int *mode, int 
     return s;
 }
 
+// amendment 2, kind 1: row q of B (row-major) on the old f, ((B_q0 f0) + (B_q1 f1)) + (B_q2 f2)
+__device__ __forceinline__ double wc_brow(const double *b, int q, double f0, double f1, double f2) {
+    return (b[3 * q] * f0 + b[3 * q + 1] * f1) + b[3 * q + 2] * f2;
+}
+
 __device__ __forceinline__ double wc_dot(double n0, double n2, double f0, double f1, double f2) {
     return (f0 * n0 + f1 * 0.0) + f2 * n2;
 }
@@ -105,7 +112,12 @@ extern "C" __global__ void wc_settrig(const double *K, const double *E, const do
 extern "C" __global__ void wc_beat(const double *K, const double *E, const double *gt, const int *mode, int kind, int ns, const int *mask,
                                    const double *trig, const double *ev, double *f0a, double *f1a, double *f2a,
                                    double *rent, double a, int moving, double dl, double ht, double ht1,
+                                   int rkind,
+                                   double p0, double p1, double p2, double p3, double p4, double p5, double p6, double p7, double p8,
+                                   double q0, double q1, double q2, double q3, double q4, double q5, double q6, double q7, double q8,
                                    double n0, double n2, double s) {
+    const double bm0[9] = {p0, p1, p2, p3, p4, p5, p6, p7, p8};
+    const double bm1[9] = {q0, q1, q2, q3, q4, q5, q6, q7, q8};
 #ifdef WC_PLANT_AXIS
     n0 = K[15]; n2 = K[16];
 #endif
@@ -122,16 +134,27 @@ extern "C" __global__ void wc_beat(const double *K, const double *E, const doubl
         double after = pre[15] - before;
         // amendment 1: the width scale, left operand, as the kernel's ht <- s * ht, ht1 <- s * ht1
         double hs = s * ht, hs1 = s * ht1;
-        double e = a_exp(E, -((kind == 1 && (i & 1)) ? hs1 : hs));
         double sn, cs, x, y, d;
         l1_sincos(K, before, &sn, &cs);
         x = f0; y = f1;
         f0 = cs * x - sn * y;
         f1 = sn * x + cs * y;
-        d = wc_dot(n0, n2, f0, f1, f2);
-        f0 = n0 * d + e * (f0 - n0 * d);
-        f1 = 0.0 * d + e * (f1 - 0.0 * d);
-        f2 = n2 * d + e * (f2 - n2 * d);
+        if (rkind == 0) {
+            double e = a_exp(E, -((kind == 1 && (i & 1)) ? hs1 : hs));
+            d = wc_dot(n0, n2, f0, f1, f2);
+            f0 = n0 * d + e * (f0 - n0 * d);
+            f1 = 0.0 * d + e * (f1 - 0.0 * d);
+            f2 = n2 * d + e * (f2 - n2 * d);
+        } else {
+#ifdef WC_PLANT_B0
+            const double *b = bm0;
+#else
+            const double *b = (kind == 1 && (i & 1)) ? bm1 : bm0;
+#endif
+            double g0 = wc_brow(b, 0, f0, f1, f2), g1 = wc_brow(b, 1, f0, f1, f2);
+            f2 = wc_brow(b, 2, f0, f1, f2);
+            f0 = g0; f1 = g1;
+        }
         l1_sincos(K, after, &sn, &cs);
         x = f0; y = f1;
         f0 = cs * x - sn * y;
@@ -147,10 +170,16 @@ extern "C" __global__ void wc_beat(const double *K, const double *E, const doubl
             f0 = c * x - s * y;
             f1 = s * x + c * y;
             if (si >= npos) break;
-            double d = wc_dot(n0, n2, f0, f1, f2);
-            f0 = n0 * d + e * (f0 - n0 * d);
-            f1 = 0.0 * d + e * (f1 - 0.0 * d);
-            f2 = n2 * d + e * (f2 - n2 * d);
+            if (rkind == 0) {
+                double d = wc_dot(n0, n2, f0, f1, f2);
+                f0 = n0 * d + e * (f0 - n0 * d);
+                f1 = 0.0 * d + e * (f1 - 0.0 * d);
+                f2 = n2 * d + e * (f2 - n2 * d);
+            } else {
+                double g0 = wc_brow(bm0, 0, f0, f1, f2), g1 = wc_brow(bm0, 1, f0, f1, f2);
+                f2 = wc_brow(bm0, 2, f0, f1, f2);
+                f0 = g0; f1 = g1;
+            }
         }
         bef = wc_dot(n0, n2, f0, f1, f2);
         f0 = f0 + a * (n0 - f0);

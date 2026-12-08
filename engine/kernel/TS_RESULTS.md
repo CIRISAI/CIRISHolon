@@ -75,3 +75,13 @@ rerun, on base `ef961e52`'s kernel and the joined kernel alternately, follows as
 It is read next, with TSG8.
 
 Steps 3, 4 and 6 are certified on these reads, and step 5 is certified when TP20 is caught.
+
+## Step 7: TSG8, the kernel's half (reported, decides nothing)
+
+One scheduler job (`TS TSG8`), load average 9, the capacity table `cap_tau384` (`m = 691,200`), kind 0 ER, one thread, at
+`p = 0.4`, `kappa = 1.3` (off the grid), best of 20 after one warm-up:
+- the instrument's `sector_walk` (`holon-kernel-ref/examples/tsg8_ref.rs`): 11.715 ms, 16.95 ns per frame-step;
+- the kernel's `ts_sector` (`kernel/tsg8.mjs`, Node 20): 18.188 ms, 26.31 ns per frame-step.
+
+The two runs return the same excess (0.2843715510209135). Under the ruling of 2026-12-07, this line is reported and decides
+nothing. The lane's half is read at step 8.

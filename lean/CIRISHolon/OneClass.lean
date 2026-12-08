@@ -26,6 +26,9 @@ PROVED.
   * `one_class_the_read`  The class read of `CIRISHolon.Read`, placed on the
                           sites of one class, leaves every state of the other
                           two classes exactly as it was, for every axis and keep.
+  * `plane_in_one_class_from_frame`
+                          The same offsets read off the walk's frame: three
+                          times the hops already taken, `18` a frame.
   * `plane_in_one_class`  On the tripled lattice the read plane's offsets,
                           doubled, are `0, 3, 6, 12, 15` and rise by `18` a
                           frame: always a multiple of three, so the plane stays
@@ -33,6 +36,7 @@ PROVED.
 -/
 import Mathlib.Tactic
 import CIRISHolon.Read
+import CIRISHolon.StraightLine
 
 namespace CIRISHolon.OneClass
 
@@ -112,5 +116,27 @@ theorem plane_in_one_class :
   intro t ht n
   simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at ht
   rcases ht with rfl | rfl | rfl | rfl | rfl <;> omega
+
+/-- The plane's offsets on the tripled lattice, doubled, at the five sub-steps of
+    frame `r`, taken from the frame itself. The plane `x₁ + x₂ + x₃ = σ` moves by every
+    hop, along whichever axis, so before sub-step `i` it has moved by the sizes of the
+    hops already taken; a hop of `s` half-cells is `3 s / 2` fine cells, `3 s` doubled. -/
+def planeOffsets (r : Fin 3) : List ℕ :=
+  (List.range 5).map fun i =>
+    3 * (((StraightLine.frame r).take i).map StraightLine.SubStep.size).sum
+
+/-- **T2, from the frame.** The plane's offsets are `0, 3, 6, 12, 15` in every frame
+    of the beat, they rise by `3 × 6 = 18` a frame, and every offset at every frame
+    is a multiple of three: the plane stays in one class, read off the walk's own
+    frame and not from a hand list. -/
+theorem plane_in_one_class_from_frame :
+    (∀ r : Fin 3, planeOffsets r = [0, 3, 6, 12, 15]) ∧
+    (∀ r : Fin 3, 3 * ((StraightLine.frame r).map StraightLine.SubStep.size).sum = 18) ∧
+    (∀ r : Fin 3, ∀ t ∈ planeOffsets r, ∀ n : ℕ, (t + 18 * n) % 3 = 0) := by
+  refine ⟨by decide, by decide, ?_⟩
+  intro r t ht n
+  simp only [planeOffsets, List.mem_map] at ht
+  obtain ⟨i, _, rfl⟩ := ht
+  omega
 
 end CIRISHolon.OneClass

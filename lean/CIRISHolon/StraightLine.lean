@@ -118,6 +118,8 @@ import Mathlib.Dynamics.PeriodicPts
 import Mathlib.Tactic
 import CIRISHolon.Object
 import CIRISHolon.Locks
+import CIRISHolon.OffsetWalk
+import CIRISHolon.Drive
 -- import CIRISHolon.Drive  (the full step 10: the faster region)
 
 namespace CIRISHolon.StraightLine
@@ -444,11 +446,11 @@ What is proved here: the beat is fifteen sub-steps; turning the axes one place
 carries each frame to the next and the beat to itself with its first frame moved
 to the end; a single frame is not carried to itself; on one frame the axes get
 different hops and on the beat each gets the same.
-The number, measured: an interacting particle on the beat slows by `0.02051` per
-unit of coupling, the same along the three directions to `6e-9`, a counterterm
-whose size the walk computes, converged over four resolutions, its closed form
-derived except the coefficient `32/9` (record:
-`conformance/unify/LORENTZ3C_ROUTE_R.md`). -/
+The number, computed: an interacting particle on the beat slows by `0.0205139`
+per unit of coupling, the same along the three directions to `6e-9`, converged
+over six resolutions; the closed form `(16 ln 3 - 3) / (72 π²) = 0.0205144` lies
+within the sixth resolution's error and is decided at `1e-6` by PRICE-FORM-2
+(record: `conformance/unify/LORENTZ3C_ROUTE_R.md`). -/
 def Step2 : Prop :=
   beat.length = 15 ∧ (∀ r : Fin 3, (frame r).length = 5) ∧
   (∀ r : Fin 3, (frame r).map turn = frame (r + 1)) ∧
@@ -465,9 +467,9 @@ theorem step2_three_frames_one_beat : Step2 :=
 /-! ## Step 3. Charge comes in thirds, and thirds are never seen alone.
 
 What is proved under this heading: the three modes of an orbit read together hold
-exact thirds, and the three modes of the record's orbit do not each hold a third.
-A single copy can hold a third: diagonal momenta do, and so do points of the held
-curve. -/
+exact thirds at every momentum that turns. A lone word holds a third only on the
+surface of `lone_third_iff`, which contains the diagonal the colour turn fixes,
+where the word is its own group. -/
 
 /-- The turn of the charge carrier at one sub-step, for a wave of momentum `k`
     per half-cell: `1 - cos (size * k_axis)`
@@ -588,6 +590,35 @@ theorem orbitShare_fifteen (k : Axis → ℝ) (hk : Phi k ≠ 0) : orbitShare k 
   have h3 : 3 * Phi k ≠ 0 := mul_ne_zero (by norm_num) hk
   rw [orbitShare, orbit_fifteen, div_self h3]
 
+/-- The beat as one list of fifteen sub-steps. -/
+theorem beat_list : beat = ([⟨0, 1⟩, ⟨1, 1⟩, ⟨2, 2⟩, ⟨1, 1⟩, ⟨0, 1⟩,
+      ⟨1, 1⟩, ⟨2, 1⟩, ⟨0, 2⟩, ⟨2, 1⟩, ⟨1, 1⟩,
+      ⟨2, 1⟩, ⟨0, 1⟩, ⟨1, 2⟩, ⟨0, 1⟩, ⟨2, 1⟩] : List SubStep) := rfl
+
+/-- The score of a wave read at place `p`, for any per-step score `w` that depends
+    only on the step's size and the wave's momentum along the step's axis. -/
+def cumW (w : ℕ → ℝ → ℝ) (k : Axis → ℝ) (p : ℕ) : ℝ :=
+  ((beat.take p).map fun s => w s.size (k s.axis)).sum
+
+/-- The turn is one such score: `w n x = 1 - cos (n x)`. -/
+theorem cum_eq_cumW (k : Axis → ℝ) (p : ℕ) :
+    cum k p = cumW (fun n x => 1 - Real.cos ((n : ℝ) * x)) k p := by
+  unfold cum cumW
+  congr 2
+
+/-- **The thirds at every place, for every score** (paper 3, Thm exact thirds and
+    the paragraph after it). For every per-step score that depends only on the
+    step's size and the wave's momentum along its axis, every place `q ≤ 5` and every
+    `m ≤ 2`, the three colours read together at `5 m + q` hold `m` whole beats more
+    than at `q`. The thirds come from the block count alone. -/
+theorem thirds_every_place (w : ℕ → ℝ → ℝ) (k : Axis → ℝ) :
+    ∀ q ≤ 5, ∀ m ≤ 2,
+      cumW w k (5 * m + q) + cumW w (sigma k) (5 * m + q) + cumW w (sigma (sigma k)) (5 * m + q)
+        = m * cumW w k 15 + (cumW w k q + cumW w (sigma k) q + cumW w (sigma (sigma k)) q) := by
+  intro q hq m hm
+  interval_cases q <;> interval_cases m <;>
+    simp [cumW, beat_list, sigma_zero, sigma_one, sigma_two] <;> ring
+
 /-- One of each colour keeps a whole charge. -/
 theorem colours_make_a_whole (k : Axis → ℝ) (hk : Phi k ≠ 0) :
     share k 5 + share (sigma k) 5 + share (sigma (sigma k)) 5 = 1 := by
@@ -610,10 +641,14 @@ The number, measured: a read after one and after two of the beat's three frames
 holds `0.333334` and `0.666666` of a whole-beat read (record:
 `conformance/omega/BEAT_CYCLE1_RESULTS.md`; gate G-W of
 `conformance/omega/held_charge1/exact_32.txt`).
-The object is the closed group, never the lone word. The hypothesis `Phi k ≠ 0`
-leaves out exactly one of the walk's eight corners, the origin, which does not
-turn (`CIRISHolon.Forced.origin_no_turn`); at the other seven the thirds hold
-(`corner_thirds`) and no single member holds one (`corner_alone`). On the kernel
+The closed group of three holds exact thirds at every momentum that turns
+(`orbitShare_five`). A lone word holds a third only on the surface of
+`lone_third_iff`, which contains the diagonal the colour turn fixes, where the word
+is its own group (`sigma_fixed_lone_third`). None of the 108 patterns the diagonal
+read holds lies on it (`conformance/omega/HELD_CHARGE1_RESULTS.md`, 0 of 108). The
+hypothesis `Phi k ≠ 0` leaves out exactly one of the walk's eight corners, the
+origin, which does not turn (`CIRISHolon.Forced.origin_no_turn`); at the other
+seven the thirds hold (`corner_thirds`). On the kernel
 the corner groups read `0.333334` and `0.666667`
 (`conformance/unify/WORD_COST_RESULTS.md`, line A). A stake about charge or cost
 reads the group. -/
@@ -1267,6 +1302,68 @@ theorem step8_speeds : Step8 := by
   · rw [lat_zero]
     exact cos_zero_sq
 
+/-- **The walk's speed is never more than light's.** The squares of the three
+    velocity components, each the slope of the frame's phase along its axis, sum to
+    at most one wherever the phase turns (`OffsetWalk.speed_bound`). -/
+theorem walk_speed_le_one (k : Axis → ℝ)
+    (h : (Real.cos (k 0) * Real.cos (k 1) * Real.cos (k 2)) ^ 2 ≠ 1) :
+    vel (k 0) (Real.cos (k 1) * Real.cos (k 2)) ^ 2
+      + vel (k 1) (Real.cos (k 0) * Real.cos (k 2)) ^ 2
+      + vel (k 2) (Real.cos (k 0) * Real.cos (k 1)) ^ 2 ≤ 1 := by
+  set c0 := Real.cos (k 0)
+  set c1 := Real.cos (k 1)
+  set c2 := Real.cos (k 2)
+  have a0 : c0 ^ 2 ≤ 1 := Real.cos_sq_le_one _
+  have a1 : c1 ^ 2 ≤ 1 := Real.cos_sq_le_one _
+  have a2 : c2 ^ 2 ≤ 1 := Real.cos_sq_le_one _
+  have hp : (c0 * c1 * c2) ^ 2 ≤ 1 := by
+    have e : (c0 * c1 * c2) ^ 2 = c0 ^ 2 * c1 ^ 2 * c2 ^ 2 := by ring
+    have h01 : c0 ^ 2 * c1 ^ 2 ≤ 1 := by
+      nlinarith [mul_nonneg (sub_nonneg.2 a0) (sq_nonneg c1), sq_nonneg c0]
+    rw [e]
+    nlinarith [mul_nonneg (sub_nonneg.2 h01) (sq_nonneg c2), sq_nonneg c2]
+  have d0 : (c0 * (c1 * c2)) ^ 2 = (c0 * c1 * c2) ^ 2 := by ring
+  have d1 : (c1 * (c0 * c2)) ^ 2 = (c0 * c1 * c2) ^ 2 := by ring
+  have d2 : (c2 * (c0 * c1)) ^ 2 = (c0 * c1 * c2) ^ 2 := by ring
+  have hnn : 0 ≤ 1 - (c0 * c1 * c2) ^ 2 := by linarith
+  rw [vel_sq _ _ (by rw [d0]; exact hnn), vel_sq _ _ (by rw [d1]; exact hnn),
+    vel_sq _ _ (by rw [d2]; exact hnn), d0, d1, d2]
+  have hb := OffsetWalk.speed_bound (k 0) (k 1) (k 2) h
+  have s0 : Real.sin (k 0) ^ 2 = 1 - c0 ^ 2 := Real.sin_sq _
+  have s1 : Real.sin (k 1) ^ 2 = 1 - c1 ^ 2 := Real.sin_sq _
+  have s2 : Real.sin (k 2) ^ 2 = 1 - c2 ^ 2 := Real.sin_sq _
+  have hsame : (Real.sin (k 0) * c1 * c2) ^ 2 + (c0 * Real.sin (k 1) * c2) ^ 2
+      + (c0 * c1 * Real.sin (k 2)) ^ 2
+      = (1 - c0 ^ 2) * (c1 * c2) ^ 2 + (1 - c1 ^ 2) * (c0 * c2) ^ 2
+        + (1 - c2 ^ 2) * (c0 * c1) ^ 2 := by
+    rw [← s0, ← s1, ← s2]; ring
+  rw [hsame] at hb
+  rw [div_add_div_same, div_add_div_same]
+  exact hb
+
+/-- **The modes of period 4 (paper 2, Prop. speeds (c) and t:rest).** Where one
+    cosine vanishes, the frame's phase is a quarter turn and the velocity lies along
+    that axis with square `(c_a c_b)²`; where two vanish, the wave is at rest. -/
+theorem period_four_speed (x y z : ℝ) (hz : Real.cos z = 0) :
+    vel x (Real.cos y * Real.cos z) = 0 ∧ vel y (Real.cos x * Real.cos z) = 0 ∧
+    vel z (Real.cos x * Real.cos y) ^ 2 = (Real.cos x * Real.cos y) ^ 2 ∧
+    (Real.cos x = 0 → vel z (Real.cos x * Real.cos y) = 0) := by
+  refine ⟨by simp [vel, hz], by simp [vel, hz], ?_, fun hx => by simp [vel, hx]⟩
+  rw [vel_sq _ _ (by rw [hz]; norm_num), hz]
+  simp
+
+/-- **Charge is where in the beat a word is read** (paper 0, the floor 2 row). For
+    every momentum that turns, a word's charge in sixths is six times its beat bit,
+    plus the share its group of three colours holds at the word's read place (five
+    sub-steps per frame before the read), minus one beat: `Q = b + F_O(5 m) - 1`. -/
+theorem charge_is_read_place (k : Axis → ℝ) (hk : Phi k ≠ 0) (w : Word) :
+    (charge6 w : ℝ) =
+      6 * ((w.2.2.2.1.toNat : ℝ) + orbitShare k (5 * stepCount w) - 1) := by
+  rcases w with ⟨s1, s2, s3, b, w2⟩
+  cases s1 <;> cases s2 <;> cases s3 <;> cases b <;>
+    simp [charge6, stepSum, sg, stepCount, orbitShare_zero, orbitShare_five k hk,
+      orbitShare_ten k hk, orbitShare_fifteen k hk] <;> norm_num
+
 /-! ## Step 9. Charge is where in the beat you are read. -/
 
 /-- The whole turn, with the double hops written through the single cosine. -/
@@ -1275,6 +1372,108 @@ theorem Phi_eq (k : Axis → ℝ) :
       + 2 * ((1 - Real.cos (k 0) ^ 2) + (1 - Real.cos (k 1) ^ 2) + (1 - Real.cos (k 2) ^ 2)) := by
   simp only [Phi, cum_fifteen, Real.cos_two_mul]
   ring
+
+/-- **The turn is never negative** (paper 3, Prop held): each axis adds
+    `4 (1 - cos) + 2 (1 - cos²)`, and both parts are at least zero. -/
+theorem Phi_nonneg (k : Axis → ℝ) : 0 ≤ Phi k := by
+  rw [Phi_eq]
+  have b0 := Real.cos_le_one (k 0)
+  have b1 := Real.cos_le_one (k 1)
+  have b2 := Real.cos_le_one (k 2)
+  have q0 := Real.cos_sq_le_one (k 0)
+  have q1 := Real.cos_sq_le_one (k 1)
+  have q2 := Real.cos_sq_le_one (k 2)
+  linarith
+
+/-- The turn of one beat is at most `30`: each axis adds at most `4 · 2 + 2 · 1`. -/
+theorem Phi_le_thirty (k : Axis → ℝ) : Phi k ≤ 30 := by
+  rw [Phi_eq]
+  have b0 := Real.neg_one_le_cos (k 0)
+  have b1 := Real.neg_one_le_cos (k 1)
+  have b2 := Real.neg_one_le_cos (k 2)
+  have q0 := sq_nonneg (Real.cos (k 0))
+  have q1 := sq_nonneg (Real.cos (k 1))
+  have q2 := sq_nonneg (Real.cos (k 2))
+  linarith
+
+/-- **The turn vanishes exactly where every cosine is one** (paper 8, Thm (b)): at the
+    origin of the zone and nowhere else. Each axis adds `4 (1 - cos) + 2 (1 - cos²)`,
+    two parts that are never negative and vanish together exactly at `cos = 1`. -/
+theorem Phi_eq_zero_iff (k : Axis → ℝ) : Phi k = 0 ↔ ∀ a, Real.cos (k a) = 1 := by
+  rw [Phi_eq]
+  have b0 := Real.cos_le_one (k 0)
+  have b1 := Real.cos_le_one (k 1)
+  have b2 := Real.cos_le_one (k 2)
+  have q0 := Real.cos_sq_le_one (k 0)
+  have q1 := Real.cos_sq_le_one (k 1)
+  have q2 := Real.cos_sq_le_one (k 2)
+  constructor
+  · intro h a
+    fin_cases a <;> simp <;> linarith
+  · intro h
+    rw [h 0, h 1, h 2]
+    norm_num
+
+
+/-- **Where a lone word holds a third** (with `a_i = 1 - cos k_i` and
+    `d_i = 1 - cos 2k_i`): after one frame the word has done `2a₀ + 2a₁ + d₂` of a
+    beat's `4(a₀ + a₁ + a₂) + (d₀ + d₁ + d₂)`, so it holds exactly a third on the
+    surface `2a₀ + 2a₁ - 4a₂ + 2d₂ - d₀ - d₁ = 0`. The closed group of three holds a
+    third everywhere (`orbitShare_five`). -/
+theorem lone_third_iff (k : Axis → ℝ) (hk : Phi k ≠ 0) :
+    share k 5 = 1 / 3 ↔
+      2 * (1 - Real.cos (k 0)) + 2 * (1 - Real.cos (k 1)) - 4 * (1 - Real.cos (k 2))
+        + 2 * (1 - Real.cos (2 * k 2)) - (1 - Real.cos (2 * k 0))
+        - (1 - Real.cos (2 * k 1)) = 0 := by
+  have hP : Phi k = 4 * ((1 - Real.cos (k 0)) + (1 - Real.cos (k 1)) + (1 - Real.cos (k 2)))
+      + ((1 - Real.cos (2 * k 0)) + (1 - Real.cos (2 * k 1)) + (1 - Real.cos (2 * k 2))) := by
+    rw [Phi_eq, Real.cos_two_mul, Real.cos_two_mul, Real.cos_two_mul]
+    ring
+  rw [share, div_eq_iff hk, cum_five, hP]
+  constructor <;> intro h <;> linarith
+
+/-- **A momentum the colour turn fixes is its own closed group, so its lone word is
+    the group.** On the diagonal `k₀ = k₁ = k₂`, which `sigma` carries to itself, the
+    three colours are one word, and that word holds exactly a third after one frame. -/
+theorem sigma_fixed_lone_third (k : Axis → ℝ) (h : sigma k = k) (hk : Phi k ≠ 0) :
+    share k 5 = 1 / 3 := by
+  rw [lone_third_iff k hk]
+  have h0 := congrFun h 0
+  have h1 := congrFun h 1
+  rw [sigma_zero] at h0
+  rw [sigma_one] at h1
+  rw [← h1, h0]
+  ring
+
+/-- The momentum `(0, 0, π/2)`, on the walk's own `π/4` grid (`32`-lattice
+    `m = (0, 0, 8)`). -/
+noncomputable def kHalf : Axis → ℝ := fun a => if a = 2 then Real.pi / 2 else 0
+
+/-- **A lone word off the diagonal that holds exactly a third.** At `(0, 0, π/2)`,
+    whose colour group has three members, the whole turn is `6` and one word read
+    alone holds `2` after one frame and `4` after two: exactly `1/3` and `2/3`. It
+    lies on the surface of `lone_third_iff`, and it is not one of the 108 held
+    patterns of `conformance/omega/HELD_CHARGE1_RESULTS.md`. -/
+theorem lone_third_off_diagonal :
+    sigma kHalf ≠ kHalf ∧ Phi kHalf = 6 ∧ share kHalf 5 = 1 / 3 ∧ share kHalf 10 = 2 / 3 := by
+  have e0 : kHalf 0 = 0 := by simp [kHalf]
+  have e1 : kHalf 1 = 0 := by simp [kHalf]
+  have e2 : kHalf 2 = Real.pi / 2 := by simp [kHalf]
+  have h2 : Real.cos (2 * (Real.pi / 2)) = -1 := by
+    rw [show 2 * (Real.pi / 2) = Real.pi by ring]
+    exact Real.cos_pi
+  have hP : Phi kHalf = 6 := by
+    rw [Phi_eq, e0, e1, e2, Real.cos_zero, Real.cos_pi_div_two]
+    norm_num
+  refine ⟨?_, hP, ?_, ?_⟩
+  · intro h
+    have h0 := congrFun h 0
+    rw [sigma_zero, e2, e0] at h0
+    linarith [Real.pi_pos]
+  · rw [share, hP, cum_five, e0, e1, e2, h2, Real.cos_zero]
+    norm_num
+  · rw [share, hP, cum_ten, e0, e1, e2, h2, mul_zero, Real.cos_zero, Real.cos_pi_div_two]
+    norm_num
 
 /-- The wave of lattice indices `[4, 8, 28]`
     (`conformance/omega/held_charge1/exact_32.txt`, mode 5). -/
@@ -1631,6 +1830,16 @@ theorem offset_closed (S : Spin V) (v w : List SubStep) :
   ⟨run S (w ++ v), offset_conjugate S v w⟩
 
 theorem cut_count : Fintype.card Cut = 128 := by simp
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 4000000 in
+/-- **The shift lemma, for every cut** (paper 4, Lemma shift). For each of the 128
+    cuts, turning the axes one place carries each cut frame to the next, and the cut
+    beat to itself with its first frame moved to the end. -/
+theorem cut_turn :
+    ∀ c : Cut, (∀ r : Fin 3, (cutFrame c r).map turn = cutFrame c (r + 1)) ∧
+      (cutBeat c).map turn = cutFrame c 1 ++ cutFrame c 2 ++ cutFrame c 0 := by
+  decide
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2096,6 +2305,22 @@ def Step12Least : Prop :=
 
 theorem step12_five_is_least : Step12Least :=
   ⟨five_is_least, frame_five_least, frame_length, cut_at_least_five⟩
+
+/-- **The drive's beats are the walk's.** Along each axis the beat's hops are
+    `CIRISHolon.Drive.undrivenBeat` (four of one half-cell and one of two), the
+    beat turned one half-cell further along that axis has the hops of
+    `Drive.extraBeat`, and the beat cut finer has those of `Drive.doubledBeat`, each
+    up to order; the front along the axis, `span`, is each list's total: `6`, `7`,
+    `12`. So `Drive.whole_hop_front` is the front of the walk's own beat. -/
+theorem drive_beats_are_the_walks :
+    ∀ a : Axis,
+      (hopsOn beat a).Perm CIRISHolon.Drive.undrivenBeat ∧
+      (hopsOn (driven a 1) a).Perm CIRISHolon.Drive.extraBeat ∧
+      (hopsOn (fine beat) a).Perm CIRISHolon.Drive.doubledBeat ∧
+      span beat a = CIRISHolon.Drive.undrivenBeat.sum ∧
+      span (driven a 1) a = CIRISHolon.Drive.extraBeat.sum ∧
+      span (fine beat) a = CIRISHolon.Drive.doubledBeat.sum := by
+  decide
 
 /-! ## The read on the walk
 

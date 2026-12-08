@@ -19,6 +19,14 @@ PROVED.
      `corner_alone`       Read alone, the members of the one-`π` group hold
                           `1/2`, `1/2`, `0` after one frame: no single one holds a
                           third. The closed group is the object, not the lone word.
+     `all_pi_lone_third`  At the all-`π` corner, which `sigma` fixes, the lone
+                          word is its own group and holds `1/3`.
+     `corner_alone_two_pi`, `corner_alone_all`
+                          The two-`π` corners hold `1/2`, `1/4`, `1/4`; at every
+                          corner with one or two `π`s a lone word misses `1/3`.
+     `colour_bits_six_of_96`
+                          Of the 96 ways to read a state as frame and beat bits,
+                          six (the axis orders) give the walk's charges.
   3. `forced_iff`         With the corner bits as the three step bits and the beat
                           bit as the first weak bit, a word is allowed exactly
                           when its second weak bit is the beat read against the
@@ -42,6 +50,16 @@ PROVED.
      `locks_table_is_the_walks`
                           The hand table of `CIRISHolon.Locks` carries the walk's
                           own charge sum and squared charge.
+     `squared_charge_group_read`
+                          The same `192`, with each charge read as its group's
+                          share at the read place.
+  5. `forced_is_generation`, `reading_forced_sm`
+                          The forced reading gives exactly one Standard Model
+                          generation's `(4 T3, 12 Y)`, written by hand (`smGen`),
+                          and it is the only reading that does.
+     `sixteen_encodings_agree`
+                          The allowed words and the hand table of `Locks` carry
+                          one multiset of charges.
 
 NOT IN THIS FILE. The upkeep of a held word (a run: `4.6192` for the sixteen
 over the proton, the electron and the neutrino holding at zero rent on the
@@ -107,6 +125,39 @@ theorem corner_alone :
     rw [cum_five, Phi_corner]
     simp [corner, oneAt, pis, Real.cos_pi]
     try norm_num
+
+/-- **The all-`π` corner: a lone word holds exactly a third.** At the corner with
+    `π` on every axis, which `sigma` carries to itself, one word read alone after one
+    frame holds `cum 5 = 8` of `Phi = 24`: exactly `1/3`. There the group of three
+    colours is three copies of one word. -/
+theorem all_pi_lone_third : share (corner fun _ => true) 5 = 1 / 3 := by
+  unfold share
+  rw [cum_five, Phi_corner]
+  simp [corner, pis, Real.cos_pi]
+  norm_num
+
+/-- **The two-`π` corners, read alone.** After one frame the three corners with two
+    `π`s hold `1/2`, `1/4` and `1/4`; their mean is the group's `1/3`. -/
+theorem corner_alone_two_pi :
+    share (corner fun a => decide (a ≠ 2)) 5 = 1 / 2 ∧
+    share (corner fun a => decide (a ≠ 1)) 5 = 1 / 4 ∧
+    share (corner fun a => decide (a ≠ 0)) 5 = 1 / 4 := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+  · unfold share
+    rw [cum_five, Phi_corner]
+    simp [corner, pis, Real.cos_pi]
+    try norm_num
+
+/-- **No lone word holds a third at a corner whose colours are three.** At every
+    corner with one or two `π`s, the corners whose `sigma`-orbit has three members,
+    a word read alone after one frame does not hold `1/3`. -/
+theorem corner_alone_all (n : Axis → Bool) (h : pis n = 1 ∨ pis n = 2) :
+    share (corner n) 5 ≠ 1 / 3 := by
+  unfold share
+  rw [cum_five, Phi_corner]
+  simp only [corner, pis] at h ⊢
+  revert h
+  cases n 0 <;> cases n 1 <;> cases n 2 <;> intro h <;> simp [Real.cos_pi] at h ⊢ <;> norm_num
 
 /-! ## 3. The reading of the sixteen -/
 
@@ -223,6 +274,28 @@ theorem reading_forced (bs : List Bool) (hl : bs.length = 16)
     (h : censusL table bs = target) : bs = forcedL table :=
   (search_spec table 0 true search_all bs (by rw [hl]; rfl) (by rw [Nat.zero_add]; exact h)).2
 
+/-- An identification of a walk state with a word's three frame bits and its beat
+    bit: an axis order `σ`, a complement on each frame bit, a flip of the beat bit. -/
+abbrev Ident := Equiv.Perm (Fin 3) × (Fin 3 → Bool) × Bool
+
+/-- Six times the charge a state gets under an identification. -/
+def identCharge6 (x : Ident) (s : State) : ℤ :=
+  let n : Fin 3 → Bool := fun i => match i with | 0 => s.1 | 1 => s.2.1 | 2 => s.2.2.1
+  charge6 (xor (n (x.1 0)) (x.2.1 0), xor (n (x.1 1)) (x.2.1 1), xor (n (x.1 2)) (x.2.1 2),
+    xor s.2.2.2 x.2.2, false)
+
+set_option maxRecDepth 100000 in
+/-- **Six of ninety-six** (paper 5, What the walk forces (i)). Of the 96 ways to read a
+    state's corner and sector as three frame bits and a beat bit, exactly six give
+    every one of the sixteen states the walk's read-moment charge `b + |n|/3 - 1`:
+    the six axis orders, with no complement and no flip. -/
+theorem colour_bits_six_of_96 :
+    Fintype.card Ident = 96 ∧
+    (Finset.univ.filter fun x : Ident => ∀ s : State,
+      identCharge6 x s = 6 * (s.2.2.2.toNat : ℤ)
+        + 2 * ((s.1.toNat + s.2.1.toNat + s.2.2.1.toNat : ℕ) : ℤ) - 6).card = 6 := by
+  decide
+
 /-! ## 4. Squared charge: the sixteen, the proton, the neutron -/
 
 /-- The up word of a colour (`m = 2`, beat bit on): charge `2/3`. -/
@@ -246,6 +319,12 @@ theorem squared_charge :
     charge6 (up 0) ^ 2 + charge6 (down 1) ^ 2 + charge6 (down 2) ^ 2 = 24 := by
   decide
 
+/-- **The squared weak isospin of the sixteen** (paper 5, Thm gen (d)): in units of
+    `1/16`, the sixteen's `T3²` sums to `32`, so `Σ T3² = 2`. -/
+theorem isospin_sq_sum :
+    (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), isospin4 w ^ 2) = 32 := by
+  decide
+
 /-- **The dark ratio and the neutron, as squared charge.** The sixteen is `16/3`
     of the proton; the neutron is `2/3` of it. -/
 theorem dark_ratio_and_neutron : (192 : ℚ) / 36 = 16 / 3 ∧ (24 : ℚ) / 36 = 2 / 3 := by
@@ -266,5 +345,98 @@ theorem locks_table_is_the_walks :
         = ((∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), charge6 w ^ 2 : ℤ) : ℚ) / 36 := by
   rw [Locks.sixteen_charge, Locks.sixteen_charge_sq, charge_sums_vanish.1, squared_charge.1]
   norm_num
+
+/-- **The sixteen's squared charge, read as groups.** Writing each word's charge as
+    its beat bit plus its group's share at the read place minus one
+    (`charge_is_read_place`), the sixteen's summed squared charge in units of `1/36`
+    is `192`, at every momentum that turns: `16/3` of the proton's `36`. -/
+theorem squared_charge_group_read (k : Axis → ℝ) (hk : Phi k ≠ 0) :
+    (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w),
+      (6 * ((w.2.2.2.1.toNat : ℝ) + orbitShare k (5 * stepCount w) - 1)) ^ 2) = 192 := by
+  have hw : ∀ w : Word,
+      (6 * ((w.2.2.2.1.toNat : ℝ) + orbitShare k (5 * stepCount w) - 1)) ^ 2
+        = ((charge6 w : ℤ) : ℝ) ^ 2 := fun w => by rw [charge_is_read_place k hk w]
+  simp_rw [hw]
+  exact_mod_cast squared_charge.1
+
+/-! ## 5. The sixteen against the Standard Model, and its three encodings -/
+
+/-- The weak isospin (`4 T3`) and hypercharge (`12 Y`) of the sixteen states, the
+    state `i` given the second weak bit `bs[i]`. -/
+def qnList (bs : List Bool) : List (ℤ × ℤ) :=
+  ((List.range 16).zip bs).map fun ib =>
+    (isospin4 (wordOf (stateAt ib.1) ib.2), hyper12 (wordOf (stateAt ib.1) ib.2))
+
+/-- **One generation of the Standard Model**, written by hand from the textbook
+    table, not from the walk: `(4 T3, 12 Y)` of the left-handed fields and of the
+    conjugates of the right-handed ones, with `Q = T3 + Y`. The quark doublet in
+    three colours, the up and down antiquarks in three colours, the lepton
+    doublet, the positron, the antineutrino. -/
+def smGen : Multiset (ℤ × ℤ) :=
+  ↑([(2, 2), (2, 2), (2, 2), (-2, 2), (-2, 2), (-2, 2),
+    (0, -8), (0, -8), (0, -8), (0, 4), (0, 4), (0, 4),
+    (2, -6), (-2, -6), (0, 12), (0, 0)] : List (ℤ × ℤ))
+
+set_option maxRecDepth 100000 in
+/-- **The forced reading is one generation.** The walk's forced assignment gives
+    the sixteen states exactly the Standard Model generation's weak isospins and
+    hypercharges, with multiplicity. -/
+theorem forced_is_generation : (qnList (forcedL table) : Multiset (ℤ × ℤ)) = smGen := by
+  decide
+
+/-- The code the census gives a pair `(4 T3, 12 Y)`. -/
+def qnCode (p : ℤ × ℤ) : ℕ := 17 ^ (25 * ((p.1 + 2) / 2).toNat + (p.2 + 12).toNat)
+
+theorem censusL_map (is : List ℕ) (bs : List Bool) :
+    censusL (is.map fun i => (bin (stateAt i) true, bin (stateAt i) false, forcedBit (stateAt i))) bs
+      = ((is.zip bs).map fun ib => qnCode
+          (isospin4 (wordOf (stateAt ib.1) ib.2), hyper12 (wordOf (stateAt ib.1) ib.2))).sum := by
+  induction is generalizing bs with
+  | nil => cases bs <;> rfl
+  | cons i is ih =>
+    cases bs with
+    | nil => rfl
+    | cons b bs =>
+      simp only [List.map_cons, List.zip_cons_cons, List.sum_cons, censusL, ih]
+      cases b <;> rfl
+
+/-- The census of an assignment is the sum of the codes of its sixteen pairs. -/
+theorem censusL_eq (bs : List Bool) : censusL table bs = ((qnList bs).map qnCode).sum := by
+  rw [table_eq, censusL_map, qnList, List.map_map]
+  rfl
+
+/-- **The reading is forced, against the Standard Model.** Of the 65,536 ways to give
+    the sixteen states a second weak bit, the only one whose weak isospins and
+    hypercharges are one Standard Model generation, `smGen`, written by hand, is the
+    forced one. -/
+theorem reading_forced_sm (bs : List Bool) (hl : bs.length = 16)
+    (h : (qnList bs : Multiset (ℤ × ℤ)) = smGen) : bs = forcedL table := by
+  apply reading_forced bs hl
+  rw [censusL_eq, ← target_eq, censusL_eq]
+  have := congrArg (fun m : Multiset (ℤ × ℤ) => (m.map qnCode).sum)
+    (h.trans forced_is_generation.symm)
+  simpa using this
+
+set_option maxRecDepth 100000 in
+/-- **The forced states are the allowed words.** The sixteen states with their
+    forced second weak bit are exactly the sixteen words of `StraightLine`'s parity
+    rule, each once. -/
+theorem forced_words_are_allowed :
+    ((List.range 16).map fun i => wordOf (stateAt i) (forcedBit (stateAt i))).toFinset
+      = Finset.univ.filter (fun w : Word => Allowed w) ∧
+    ((List.range 16).map fun i => wordOf (stateAt i) (forcedBit (stateAt i))).Nodup := by
+  decide
+
+/-- The charges of `Locks.sixteen`, each repeated by its count. -/
+def locksCharges : List ℚ := Locks.sixteen.flatMap fun w => List.replicate w.1.num.toNat w.2.1
+
+set_option maxRecDepth 100000 in
+/-- **The three encodings of the sixteen agree.** The charges of the allowed words,
+    the charges of the forced states (`forced_words_are_allowed`) and the hand table
+    `Locks.sixteen` are one multiset of sixteen charges. -/
+theorem sixteen_encodings_agree :
+    ((Finset.univ.filter (fun w : Word => Allowed w)).val.map fun w => (charge6 w : ℚ) / 6)
+      = (locksCharges : Multiset ℚ) := by
+  decide!
 
 end CIRISHolon.Forced

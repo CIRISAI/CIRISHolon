@@ -1,0 +1,5 @@
+XG2(e) step 7 host plant P28 referee plant none
+XG2(e) platform G-SHIFT (a): fn 21 against fn 20 worst 4.441e-15 (bar 1e-9); on the axis (|v_a^2 - 1| <= 4.4e-16) |O0 - eps| worst 2.134e-16 (bar 1e-12); at 0.01 |O0 - eps v_a^2| / 2 eps^2 worst 0.072 (bar 1); sign of O0 against eps: 0 of 118 differ -> green
+XG2(e) kernel G-SHIFT (a): fn 21 against fn 20 worst 4.441e-15 (bar 1e-9); on the axis (|v_a^2 - 1| <= 4.4e-16) |O0 - eps| worst 2.134e-16 (bar 1e-12); at 0.01 |O0 - eps v_a^2| / 2 eps^2 worst 0.072 (bar 1); sign of O0 against eps: 0 of 118 differ -> green
+XG2(e) host G-SHIFT (d): the textbook's phase rate after a sudden step (M1) against w0 (1 + eps), at 46 points x 8 bench strengths (18 points with w0 1.6 >= pi not read), worst relative 7.061e0 (bar 1e-12) -> RED
+XG2(e) RED: G-SHIFT (d)

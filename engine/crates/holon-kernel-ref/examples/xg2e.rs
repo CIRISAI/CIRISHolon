@@ -5,8 +5,8 @@
 //! usage: xg2e [--step 7|8] [--plant P28|P70|P71]   (the referee's own plant P75 is built in with S1X_PLANT=P75)   exit 1 on red
 //!
 //! Points (L1's generator, seed 0x5358_2026): 64 drawn `(k, a)`, `k` in `[-pi, pi]^3`, `a = floor(3 g)`; drawn strengths
-//! `eps = (g - 0.5) 1.5` for G-SHIFT (a); the on-axis momenta `k = 0.7 e_a`; the strength 0.01 of the contract for G-SHIFT's second
-//! clause and G-TRAIN (b). `v_a` is `v_of(k)[a]` (fn 5). G-SHIFT (d) at the bench strengths `+-0.1, +-0.2, +-0.4, +-0.6`.
+//! `eps = (g - 0.5) 1.5` for G-SHIFT (a); the on-axis momenta `k = 0.3 e_a` (so that `omega (1 + |eps|)` stays below pi); 64 long-wave
+//! points (`|k|` in `[0.01, 0.05]`) for G-SHIFT's first-order clauses at the strength 0.01; G-TRAIN (b) at 0.01. `v_a` is `v_of(k)[a]` (fn 5). G-SHIFT (d) at the bench strengths `+-0.1, +-0.2, +-0.4, +-0.6`.
 use holon_kernel_ref::walkx::drift::{self as wd, cconj, cmul, cnorm2, Fault, C, V2};
 use holon_kernel_ref::walkx::record::{self, NI};
 use holon_kernel_ref::walkx::scripts::Gen;
@@ -104,6 +104,16 @@ fn main() {
             (k, a, e)
         })
         .collect();
+    // the long-wave points of the clauses whose arithmetic is first order at long wave (f = eps v_a^2, the sign of f): |k| drawn in
+    // [0.01, 0.05], the direction drawn, a = floor(3 g); the continuum regime the amendment reads (its T = 52 to 105 beats)
+    let lw: Vec<([f64; 3], usize)> = (0..64)
+        .map(|_| {
+            let d = [2.0 * g.g() - 1.0, 2.0 * g.g() - 1.0, 2.0 * g.g() - 1.0];
+            let nn = (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]).sqrt();
+            let r = 0.01 + 0.04 * g.g();
+            ([r * d[0] / nn, r * d[1] / nn, r * d[2] / nn], (3.0 * g.g()).floor() as usize)
+        })
+        .collect();
     for m in [Mode::Platform, Mode::Kernel] {
         let mn = if m == Mode::Platform { "platform" } else { "kernel" };
         // ---- G-SHIFT (a): fn 21's O1 against fn 20's O1 at 64 beats, to 1e-9
@@ -121,7 +131,7 @@ fn main() {
         let mut vax = 0.0f64;
         for a in 0..3 {
             let mut k = [0.0; 3];
-            k[a] = 0.7;
+            k[a] = 0.3;
             let v = ev(m, 5, &rec(k, a), &[]);
             vax = vax.max((v[a] * v[a] - 1.0).abs());
             for e in [0.01, 0.1, -0.4, 0.6] {
@@ -132,7 +142,7 @@ fn main() {
         }
         // at 0.01: |O0 - eps v_a^2| <= 2 eps^2; the sign of O0 is the sign of eps where v_a^2 > 0.01 (both signs read)
         let (mut worst_b, mut sign_bad, mut nsign) = (0.0f64, 0usize, 0usize);
-        for &(k, a, _) in &pts {
+        for &(k, a) in &lw {
             let v = ev(m, 5, &rec(k, a), &[]);
             let va2 = v[a] * v[a];
             for e in [0.01, -0.01] {

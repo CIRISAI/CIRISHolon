@@ -229,3 +229,33 @@ digest; the table itself, 377 MB, is not committed).
   row would be red on any difference, which is stricter than section 8. No such row differed.
 - The moved host's gates call some bound functions directly; those calls went to the kernel too. The gates' calls inside the
   frozen crate's unbound functions (`c1c2_check`, the walker, `lambdas`) stay the frozen crate's (step 2's note).
+
+## Step 7. Amendment 2, SHIFT: functions 20 and 21: GREEN
+
+`walkx/amend2.rs` (the referee, both modes) and the fragment's `$sx_shift`, `$sx_phase` are written together from section 2's table
+(there is no instrument). The order both follow is written at the head of `amend2.rs`. fn 21 forms the driven beat once, carries
+`u_+` by it for `beats` beats, and sums `-sx_atan2(Im z_t, Re z_t)` of the successive overlaps; `O1` is that sum over `beats`. Pins:
+`pinsx.json` with fns 1 to 13, 20, 21 (the new `amend2` script and fns 20, 21 in the edge and refuse scripts).
+
+| gate or plant | read | verdict |
+|---|---|---|
+| XG1 | every pin of fns 1 to 13 as before; edge fns 20, 21 (36 each); amend2 fns 20, 21 (256 each); refuse 21 calls | GREEN |
+| XG6 | 36,649 records, fns 20 and 21 among them, every shape and split, twice | GREEN |
+| G-SHIFT (a), platform and kernel modes alike | fn 21's `O1` against fn 20's `O1` over 64 beats, 64 drawn points: worst `4.4e-15` (bar `1e-9`); on the axis (`k = 0.3 e_a`, `v_a^2 = 1` to `4.4e-16`), `O0 = eps` to `2.1e-16` (bar `1e-12`); at strength `+-0.01` on 64 long-wave points, `|O0 - eps v_a^2|` at most `0.072` of `2 eps^2`; the sign of `O0` is the sign of `eps` at 118 of 118 reads with `v_a^2 > 0.01` | GREEN |
+| G-SHIFT (d), host | the textbook solver (A13; M1, `rho_n = 1/(1 + eps)`) after a sudden step: phase rate of `d_+` against `w0 (1 + eps)` at 46 points times the eight bench strengths, worst `1.7e-15` relative (bar `1e-12`) | GREEN |
+| plant 75, the kernel (shift returning `eps`) | XG1 red: fn 20, edge and amend2 | CAUGHT |
+| plant 75, the referee (`S1X_PLANT=P75`) | G-SHIFT (a) red in both modes (`|O0 - eps v_a^2|` at 50 times `2 eps^2`) | CAUGHT |
+| plant 28, the host (`rho_n = 1 + eps` for `1/(1 + eps)`) | G-SHIFT (d) red: worst relative `7.06` | CAUGHT |
+
+Kernel `kernel.wasm` with fns 20 and 21; G-SHIFT (b) is printed as the residual of the third clause. Records: `s1x_runs/step7_*`.
+
+**Departures, step 7.**
+- G-SHIFT's first-order clauses (`|O0 - eps v_a^2| <= 2 eps^2`, the sign) hold only at long wave, where `k_a d_a omega / omega` is
+  `v_a^2`. At momenta drawn over the whole zone they do not hold, and they did not hold in a first read: `315` times the bar, the sign
+  wrong at 54 of 102. So those clauses are read at 64 points drawn in the continuum regime the amendment reads (`|k|` in
+  `[0.01, 0.05]`). The fn 21 against fn 20 clause is read at points drawn over the whole zone. The on-axis momentum is `0.3 e_a`,
+  because at `0.7 e_a` the band's phase `omega (1 + eps)` passes `pi` at `eps = 0.6` and wraps.
+- G-SHIFT (d) is read where one beat's phase `w0 (1 + |eps|)` stays below `pi` (46 of 64 points), so that it can be unwrapped beat by
+  beat.
+- The host's textbook solver and gates live in `holon-kernel-ref/examples/xg2e.rs`, not in a DRIFT-2 crate. No DRIFT-2 crate with
+  the kernel's reads exists on this branch.

@@ -39,6 +39,8 @@ const plants = {
   XP17k: ['L1\'s C1 moved by 1e-12 relative in the fragment (the kernel half of XP17; XG1 against the planted referee\'s pins)', 'gatex-pins', [[TL1,
     (s) => { const r = /\(global \$L1_C1 f64 \(f64\.const 0x1\.555555555554cp-5\)\)/g; const k = (s.match(r) || []).length; if (k !== 1) return k;
       return s.replace(r, '(global $L1_C1 f64 (f64.const C1PLANT))'); }]]],
+  P75: ['amendment 2 plant 75: shift returning eps (the kernel)', 'gatex', [[MX,
+    edit('(f64.sub (f64.div (local.get $we) (local.get $w0)) (f64.const 1.0))', '(local.get $eps)')]]],
   XP20a: ['an import', 'gatex', [[MEM, edit('(memory (export "memory") 508 508)', '(import "Math" "sin" (func $plant_sin (param f64) (result f64)))\n(memory (export "memory") 508 508)')]]],
   XP20b: ['a memory.grow in a dead function', 'gatex', [[MX, edit('(func $sx_refusals (export "sx_refusals") (result i32)', '(func $plant_grow (result i32) (memory.grow (i32.const 1)))\n(func $sx_refusals (export "sx_refusals") (result i32)')]]],
 };

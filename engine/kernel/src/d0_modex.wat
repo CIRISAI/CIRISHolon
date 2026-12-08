@@ -764,7 +764,7 @@
   (local.get $bad))
 
 ;; ---------------------------------------------------------------------------------------------
-;; M2: the straight-line sections (beat_grad, the jets, c1c2), the record leaves of fns 3 to 13 (typed by gate_s1x/author_unrolled.mjs)
+;; M2: the straight-line sections (beat_grad, the jets, c1c2), the record leaves of fns 3 to 13 and 20 to 22 (typed by gate_s1x/author_unrolled.mjs)
 
 ;; drift::beat_grad(k): (prefix[15], dq[0], dq[1], dq[2]) and bad. Straight line (typed by gate_s1x/author_unrolled.mjs).
 ;; th_s = c_s k[ax_s] (c_s = SUBS[s].1 / 2, from the table); one l1_sincos per distinct (axis, c).
@@ -2211,6 +2211,41 @@
   (if (local.get $bad) (then (return (f64.const 0) (f64.const 0) (f64.const 0) (i32.const 1))))
   (local.get $o0) (local.get $o1) (local.get $o2) (i32.const 0))
 
+;; fn 20: the record leaf (O0..2, refused)
+(func $sxm_r20 (param $i0 f64) (param $i1 f64) (param $i2 f64) (param $i3 f64) (param $i4 f64) (param $i5 f64) (param $i6 f64) (param $i7 f64) (param $i8 f64) (param $i9 f64) (param $i10 f64) (param $i11 f64) (param $i12 f64) (param $i13 f64) (param $i14 f64) (param $i15 f64) (param $lams_n i32) (result f64 f64 f64 i32)
+  (local $k0 f64) (local $k1 f64) (local $k2 f64) (local $a i32) (local $bad i32) (local $o0 f64) (local $o1 f64) (local $o2 f64)
+  (if (i32.eqz (call $sxm_valid (i32.const 20) (local.get $i0) (local.get $i1) (local.get $i2) (local.get $i3) (local.get $i4) (local.get $i5) (local.get $i6) (local.get $i7) (local.get $i8) (local.get $i9) (local.get $i10) (local.get $i11) (local.get $i12) (local.get $i13) (local.get $i14) (local.get $i15) (local.get $lams_n)))
+    (then (return (f64.const 0) (f64.const 0) (f64.const 0) (i32.const 1))))
+  (call $sxm_k (local.get $i0) (local.get $i1) (local.get $i2) (local.get $i3)) (local.set $k2) (local.set $k1) (local.set $k0)
+  (local.set $a (call $sxm_a (local.get $i4)))
+  (call $sx_shift (local.get $k0) (local.get $k1) (local.get $k2) (local.get $a) (local.get $i5))
+  (local.set $bad) (local.set $o2) (local.set $o1) (local.set $o0)
+  (if (local.get $bad) (then (return (f64.const 0) (f64.const 0) (f64.const 0) (i32.const 1))))
+  (local.get $o0) (local.get $o1) (local.get $o2) (i32.const 0))
+
+;; fn 21: the record leaf (O0..2, refused)
+(func $sxm_r21 (param $i0 f64) (param $i1 f64) (param $i2 f64) (param $i3 f64) (param $i4 f64) (param $i5 f64) (param $i6 f64) (param $i7 f64) (param $i8 f64) (param $i9 f64) (param $i10 f64) (param $i11 f64) (param $i12 f64) (param $i13 f64) (param $i14 f64) (param $i15 f64) (param $lams_n i32) (result f64 f64 f64 i32)
+  (local $k0 f64) (local $k1 f64) (local $k2 f64) (local $a i32) (local $bad i32) (local $o0 f64) (local $o1 f64) (local $o2 f64)
+  (if (i32.eqz (call $sxm_valid (i32.const 21) (local.get $i0) (local.get $i1) (local.get $i2) (local.get $i3) (local.get $i4) (local.get $i5) (local.get $i6) (local.get $i7) (local.get $i8) (local.get $i9) (local.get $i10) (local.get $i11) (local.get $i12) (local.get $i13) (local.get $i14) (local.get $i15) (local.get $lams_n)))
+    (then (return (f64.const 0) (f64.const 0) (f64.const 0) (i32.const 1))))
+  (call $sxm_k (local.get $i0) (local.get $i1) (local.get $i2) (local.get $i3)) (local.set $k2) (local.set $k1) (local.set $k0)
+  (local.set $a (call $sxm_a (local.get $i4)))
+  (call $sx_phase (local.get $k0) (local.get $k1) (local.get $k2) (local.get $a) (local.get $i5) (i32.trunc_f64_s (local.get $i6)))
+  (local.set $bad) (local.set $o2) (local.set $o1) (local.set $o0)
+  (if (local.get $bad) (then (return (f64.const 0) (f64.const 0) (f64.const 0) (i32.const 1))))
+  (local.get $o0) (local.get $o1) (local.get $o2) (i32.const 0))
+
+;; fn 22 init: (refused, k0, k1, k2, a, offset, count, lam_end, psi = eig_plus(beat_driven(k, a, lam_start)))
+(func $sxm_r22_init (param $i0 f64) (param $i1 f64) (param $i2 f64) (param $i3 f64) (param $i4 f64) (param $i5 f64) (param $i6 f64) (param $i7 f64) (param $i8 f64) (param $i9 f64) (param $i10 f64) (param $i11 f64) (param $i12 f64) (param $i13 f64) (param $i14 f64) (param $i15 f64) (param $lams_n i32) (result i32 f64 f64 f64 i32 i32 i32 f64 f64 f64 f64 f64)
+  (local $k0 f64) (local $k1 f64) (local $k2 f64) (local $a i32) (local $h0 f64) (local $h1 f64) (local $h2 f64) (local $h3 f64) (local $bad i32)
+  (if (i32.eqz (call $sxm_valid (i32.const 22) (local.get $i0) (local.get $i1) (local.get $i2) (local.get $i3) (local.get $i4) (local.get $i5) (local.get $i6) (local.get $i7) (local.get $i8) (local.get $i9) (local.get $i10) (local.get $i11) (local.get $i12) (local.get $i13) (local.get $i14) (local.get $i15) (local.get $lams_n)))
+    (then (return (i32.const 1) (f64.const 0) (f64.const 0) (f64.const 0) (i32.const 0) (i32.const 0) (i32.const 0) (f64.const 0) (f64.const 0) (f64.const 0) (f64.const 0) (f64.const 0))))
+  (call $sxm_k (local.get $i0) (local.get $i1) (local.get $i2) (local.get $i3)) (local.set $k2) (local.set $k1) (local.set $k0)
+  (local.set $a (call $sxm_a (local.get $i4)))
+  (call $sx_eig_bd (local.get $k0) (local.get $k1) (local.get $k2) (local.get $a) (local.get $i6)) (local.set $bad) (local.set $h3) (local.set $h2) (local.set $h1) (local.set $h0)
+  (local.get $bad) (local.get $k0) (local.get $k1) (local.get $k2) (local.get $a) (i32.trunc_f64_s (local.get $i8)) (i32.trunc_f64_s (local.get $i9)) (local.get $i7)
+  (local.get $h0) (local.get $h1) (local.get $h2) (local.get $h3))
+
 ;; fn 8 init: (refused, k0, k1, k2, a, offset, count, v0 = v_of(k))
 (func $sxm_r8_init (param $i0 f64) (param $i1 f64) (param $i2 f64) (param $i3 f64) (param $i4 f64) (param $i5 f64) (param $i6 f64) (param $i7 f64) (param $i8 f64) (param $i9 f64) (param $i10 f64) (param $i11 f64) (param $i12 f64) (param $i13 f64) (param $i14 f64) (param $i15 f64) (param $lams_n i32) (result i32 f64 f64 f64 i32 i32 i32 f64 f64 f64)
   (local $k0 f64) (local $k1 f64) (local $k2 f64) (local $v0 f64) (local $v1 f64) (local $v2 f64) (local $bad i32)
@@ -2232,6 +2267,83 @@
   (local.get $bad) (local.get $k0) (local.get $k1) (local.get $k2) (local.get $a) (i32.trunc_f64_s (local.get $i8)) (i32.trunc_f64_s (local.get $i9)) (local.get $i7)
   (local.get $h0) (local.get $h1) (local.get $h2) (local.get $h3))
 
+
+;; ---------------------------------------------------------------------------------------------
+;; DRIFT-2 amendment 2's mode arms (functions 20 to 22): the order of holon-kernel-ref walkx/amend2.rs, written with it
+
+;; the norm of a 2-vector: sqrt(cnorm2(v0) + cnorm2(v1))
+(func $sx_norm2v (param $v0 f64) (param $v1 f64) (param $v2 f64) (param $v3 f64) (result f64)
+  (f64.sqrt (f64.add (call $sx_cnorm2 (local.get $v0) (local.get $v1)) (call $sx_cnorm2 (local.get $v2) (local.get $v3)))))
+
+;; fn 20: w_e = omega_of(beat_driven(k, a, eps)), w_0 = omega_of(beat_driven(k, a, 0)); (w_e / w_0 - 1, w_e, w_0); and bad
+(func $sx_shift (param $k0 f64) (param $k1 f64) (param $k2 f64) (param $a i32) (param $eps f64) (result f64 f64 f64 i32)
+  (local $q0 f64) (local $q1 f64) (local $q2 f64) (local $q3 f64) (local $bad i32) (local $x i32) (local $we f64) (local $w0 f64)
+  (call $sx_beat_driven (local.get $k0) (local.get $k1) (local.get $k2) (local.get $a) (local.get $eps))
+  (local.set $bad) (local.set $q3) (local.set $q2) (local.set $q1) (local.set $q0)
+  (local.set $we (call $sx_omega_of (local.get $q0) (local.get $q1) (local.get $q2) (local.get $q3)))
+  (call $sx_beat_driven (local.get $k0) (local.get $k1) (local.get $k2) (local.get $a) (f64.const 0.0))
+  (local.set $x) (local.set $q3) (local.set $q2) (local.set $q1) (local.set $q0)
+  (local.set $bad (i32.or (local.get $bad) (local.get $x)))
+  (local.set $w0 (call $sx_omega_of (local.get $q0) (local.get $q1) (local.get $q2) (local.get $q3)))
+  (f64.sub (f64.div (local.get $we) (local.get $w0)) (f64.const 1.0))
+  (local.get $we) (local.get $w0) (local.get $bad))
+
+;; fn 21: q = beat_driven(k, a, eps) once; psi = eig_plus(q), B = mat_of_q(q); per beat psi' = B psi, z = <psi|psi'>,
+;; s <- s + (-sx_atan2(Im z, Re z)); (s, s / beats, the norm of the last psi); and bad
+(func $sx_phase (param $k0 f64) (param $k1 f64) (param $k2 f64) (param $a i32) (param $eps f64) (param $beats i32) (result f64 f64 f64 i32)
+  (local $q0 f64) (local $q1 f64) (local $q2 f64) (local $q3 f64) (local $bad i32)
+  (local $b0 f64) (local $b1 f64) (local $b2 f64) (local $b3 f64) (local $b4 f64) (local $b5 f64) (local $b6 f64) (local $b7 f64)
+  (local $p0 f64) (local $p1 f64) (local $p2 f64) (local $p3 f64)
+  (local $n0 f64) (local $n1 f64) (local $n2 f64) (local $n3 f64)
+  (local $zr f64) (local $zi f64) (local $s f64) (local $t i32)
+  (call $sx_beat_driven (local.get $k0) (local.get $k1) (local.get $k2) (local.get $a) (local.get $eps))
+  (local.set $bad) (local.set $q3) (local.set $q2) (local.set $q1) (local.set $q0)
+  (call $sx_matq (local.get $q0) (local.get $q1) (local.get $q2) (local.get $q3))
+  (local.set $b7) (local.set $b6) (local.set $b5) (local.set $b4) (local.set $b3) (local.set $b2) (local.set $b1) (local.set $b0)
+  (call $sx_eig (local.get $q0) (local.get $q1) (local.get $q2) (local.get $q3))
+  (local.set $p3) (local.set $p2) (local.set $p1) (local.set $p0)
+  (local.set $s (f64.const 0.0))
+  (local.set $t (i32.const 0))
+  (block $out
+    (loop $beat
+      (br_if $out (i32.ge_s (local.get $t) (local.get $beats)))
+      (call $sx_m2apply (local.get $b0) (local.get $b1) (local.get $b2) (local.get $b3) (local.get $b4) (local.get $b5) (local.get $b6) (local.get $b7)
+                        (local.get $p0) (local.get $p1) (local.get $p2) (local.get $p3))
+      (local.set $n3) (local.set $n2) (local.set $n1) (local.set $n0)
+      (call $sx_vdot (local.get $p0) (local.get $p1) (local.get $p2) (local.get $p3) (local.get $n0) (local.get $n1) (local.get $n2) (local.get $n3))
+      (local.set $zi) (local.set $zr)
+      (local.set $s (f64.add (local.get $s) (f64.neg (call $sx_atan2 (local.get $zi) (local.get $zr)))))
+      (local.set $p0 (local.get $n0)) (local.set $p1 (local.get $n1)) (local.set $p2 (local.get $n2)) (local.set $p3 (local.get $n3))
+      (local.set $t (i32.add (local.get $t) (i32.const 1)))
+      (br $beat)))
+  (local.get $s)
+  (f64.div (local.get $s) (f64.convert_i32_s (local.get $beats)))
+  (call $sx_norm2v (local.get $p0) (local.get $p1) (local.get $p2) (local.get $p3))
+  (local.get $bad))
+
+;; fn 22's beat: psi' = m2apply(mat_of_q(beat_driven(k, a, l)), psi); and bad
+(func $sx_train_beat (param $k0 f64) (param $k1 f64) (param $k2 f64) (param $a i32) (param $l f64)
+                     (param $p0 f64) (param $p1 f64) (param $p2 f64) (param $p3 f64) (result f64 f64 f64 f64 i32)
+  (local $q0 f64) (local $q1 f64) (local $q2 f64) (local $q3 f64) (local $bad i32)
+  (call $sx_beat_driven (local.get $k0) (local.get $k1) (local.get $k2) (local.get $a) (local.get $l))
+  (local.set $bad) (local.set $q3) (local.set $q2) (local.set $q1) (local.set $q0)
+  (call $sx_m2apply (call $sx_matq (local.get $q0) (local.get $q1) (local.get $q2) (local.get $q3))
+                    (local.get $p0) (local.get $p1) (local.get $p2) (local.get $p3))
+  (local.get $bad))
+
+;; fn 22's end: o = <perp(eig_plus(beat_driven(k, a, lam_end))) | psi>; (Re o, Im o, cnorm2(o), the norm of psi); and bad
+(func $sx_train_end (param $k0 f64) (param $k1 f64) (param $k2 f64) (param $a i32) (param $le f64)
+                    (param $p0 f64) (param $p1 f64) (param $p2 f64) (param $p3 f64) (result f64 f64 f64 f64 i32)
+  (local $u0 f64) (local $u1 f64) (local $u2 f64) (local $u3 f64) (local $bad i32) (local $or f64) (local $oi f64)
+  (call $sx_eig_bd (local.get $k0) (local.get $k1) (local.get $k2) (local.get $a) (local.get $le))
+  (local.set $bad) (local.set $u3) (local.set $u2) (local.set $u1) (local.set $u0)
+  (call $sx_vdot (call $sx_perp (local.get $u0) (local.get $u1) (local.get $u2) (local.get $u3))
+                 (local.get $p0) (local.get $p1) (local.get $p2) (local.get $p3))
+  (local.set $oi) (local.set $or)
+  (local.get $or) (local.get $oi)
+  (call $sx_cnorm2 (local.get $or) (local.get $oi))
+  (call $sx_norm2v (local.get $p0) (local.get $p1) (local.get $p2) (local.get $p3))
+  (local.get $bad))
 
 ;; ---------------------------------------------------------------------------------------------
 ;; the record loop and the exports (the only code here that reads or writes memory)
@@ -2394,6 +2506,22 @@
         (call $sx_out (local.get $rec) (i32.const 1) (local.get $o1))
         (call $sx_out (local.get $rec) (i32.const 2) (local.get $o2))
         (br $done)))
+    (if (i32.eq (local.get $fn) (i32.const 20))
+      (then
+        (call $sxm_r20 (call $sx_in (local.get $rec) (i32.const 0)) (call $sx_in (local.get $rec) (i32.const 1)) (call $sx_in (local.get $rec) (i32.const 2)) (call $sx_in (local.get $rec) (i32.const 3)) (call $sx_in (local.get $rec) (i32.const 4)) (call $sx_in (local.get $rec) (i32.const 5)) (call $sx_in (local.get $rec) (i32.const 6)) (call $sx_in (local.get $rec) (i32.const 7)) (call $sx_in (local.get $rec) (i32.const 8)) (call $sx_in (local.get $rec) (i32.const 9)) (call $sx_in (local.get $rec) (i32.const 10)) (call $sx_in (local.get $rec) (i32.const 11)) (call $sx_in (local.get $rec) (i32.const 12)) (call $sx_in (local.get $rec) (i32.const 13)) (call $sx_in (local.get $rec) (i32.const 14)) (call $sx_in (local.get $rec) (i32.const 15)) (i32.load offset=20 (global.get $HEADX)))
+        (local.set $ref) (local.set $o2) (local.set $o1) (local.set $o0)
+        (call $sx_out (local.get $rec) (i32.const 0) (local.get $o0))
+        (call $sx_out (local.get $rec) (i32.const 1) (local.get $o1))
+        (call $sx_out (local.get $rec) (i32.const 2) (local.get $o2))
+        (br $done)))
+    (if (i32.eq (local.get $fn) (i32.const 21))
+      (then
+        (call $sxm_r21 (call $sx_in (local.get $rec) (i32.const 0)) (call $sx_in (local.get $rec) (i32.const 1)) (call $sx_in (local.get $rec) (i32.const 2)) (call $sx_in (local.get $rec) (i32.const 3)) (call $sx_in (local.get $rec) (i32.const 4)) (call $sx_in (local.get $rec) (i32.const 5)) (call $sx_in (local.get $rec) (i32.const 6)) (call $sx_in (local.get $rec) (i32.const 7)) (call $sx_in (local.get $rec) (i32.const 8)) (call $sx_in (local.get $rec) (i32.const 9)) (call $sx_in (local.get $rec) (i32.const 10)) (call $sx_in (local.get $rec) (i32.const 11)) (call $sx_in (local.get $rec) (i32.const 12)) (call $sx_in (local.get $rec) (i32.const 13)) (call $sx_in (local.get $rec) (i32.const 14)) (call $sx_in (local.get $rec) (i32.const 15)) (i32.load offset=20 (global.get $HEADX)))
+        (local.set $ref) (local.set $o2) (local.set $o1) (local.set $o0)
+        (call $sx_out (local.get $rec) (i32.const 0) (local.get $o0))
+        (call $sx_out (local.get $rec) (i32.const 1) (local.get $o1))
+        (call $sx_out (local.get $rec) (i32.const 2) (local.get $o2))
+        (br $done)))
     (if (i32.eq (local.get $fn) (i32.const 8))
       (then
         (call $sxm_r8_init (call $sx_in (local.get $rec) (i32.const 0)) (call $sx_in (local.get $rec) (i32.const 1)) (call $sx_in (local.get $rec) (i32.const 2)) (call $sx_in (local.get $rec) (i32.const 3)) (call $sx_in (local.get $rec) (i32.const 4)) (call $sx_in (local.get $rec) (i32.const 5)) (call $sx_in (local.get $rec) (i32.const 6)) (call $sx_in (local.get $rec) (i32.const 7)) (call $sx_in (local.get $rec) (i32.const 8)) (call $sx_in (local.get $rec) (i32.const 9)) (call $sx_in (local.get $rec) (i32.const 10)) (call $sx_in (local.get $rec) (i32.const 11)) (call $sx_in (local.get $rec) (i32.const 12)) (call $sx_in (local.get $rec) (i32.const 13)) (call $sx_in (local.get $rec) (i32.const 14)) (call $sx_in (local.get $rec) (i32.const 15)) (i32.load offset=20 (global.get $HEADX)))
@@ -2468,6 +2596,29 @@
           (call $sx_out (local.get $rec) (i32.const 3) (local.get $o3))
         ))
         (br $done)))
+    (if (i32.eq (local.get $fn) (i32.const 22))
+      (then
+        (call $sxm_r22_init (call $sx_in (local.get $rec) (i32.const 0)) (call $sx_in (local.get $rec) (i32.const 1)) (call $sx_in (local.get $rec) (i32.const 2)) (call $sx_in (local.get $rec) (i32.const 3)) (call $sx_in (local.get $rec) (i32.const 4)) (call $sx_in (local.get $rec) (i32.const 5)) (call $sx_in (local.get $rec) (i32.const 6)) (call $sx_in (local.get $rec) (i32.const 7)) (call $sx_in (local.get $rec) (i32.const 8)) (call $sx_in (local.get $rec) (i32.const 9)) (call $sx_in (local.get $rec) (i32.const 10)) (call $sx_in (local.get $rec) (i32.const 11)) (call $sx_in (local.get $rec) (i32.const 12)) (call $sx_in (local.get $rec) (i32.const 13)) (call $sx_in (local.get $rec) (i32.const 14)) (call $sx_in (local.get $rec) (i32.const 15)) (i32.load offset=20 (global.get $HEADX)))
+        (local.set $h3) (local.set $h2) (local.set $h1) (local.set $h0) (local.set $le) (local.set $cnt) (local.set $off) (local.set $a) (local.set $k2) (local.set $k1) (local.set $k0) (local.set $ref)
+        (local.set $t (i32.const 0))
+        (block $e22 (loop $b22
+          (br_if $e22 (i32.ge_s (local.get $t) (local.get $cnt)))
+          (local.set $l (f64.load (i32.add (global.get $SX_LAMS) (i32.shl (i32.add (local.get $off) (local.get $t)) (i32.const 3)))))
+          (call $sx_train_beat (local.get $k0) (local.get $k1) (local.get $k2) (local.get $a) (local.get $l) (local.get $h0) (local.get $h1) (local.get $h2) (local.get $h3))
+          (local.set $x) (local.set $h3) (local.set $h2) (local.set $h1) (local.set $h0)
+          (local.set $ref (i32.or (local.get $ref) (local.get $x)))
+          (local.set $t (i32.add (local.get $t) (i32.const 1)))
+          (br $b22)))
+        (call $sx_train_end (local.get $k0) (local.get $k1) (local.get $k2) (local.get $a) (local.get $le) (local.get $h0) (local.get $h1) (local.get $h2) (local.get $h3))
+        (local.set $x) (local.set $o3) (local.set $o2) (local.set $o1) (local.set $o0)
+        (local.set $ref (i32.or (local.get $ref) (local.get $x)))
+        (if (i32.eqz (local.get $ref)) (then
+          (call $sx_out (local.get $rec) (i32.const 0) (local.get $o0))
+          (call $sx_out (local.get $rec) (i32.const 1) (local.get $o1))
+          (call $sx_out (local.get $rec) (i32.const 2) (local.get $o2))
+          (call $sx_out (local.get $rec) (i32.const 3) (local.get $o3))
+        ))
+        (br $done)))
     (unreachable))
   (if (local.get $ref) (then
     (local.set $j (i32.const 0))
@@ -2482,7 +2633,9 @@
 
 ;; the functions this build holds
 (func $sxm_known (param $fn i32) (result i32)
-  (i32.and (i32.ge_s (local.get $fn) (i32.const 1)) (i32.le_s (local.get $fn) (i32.const 13))))
+  ;; functions 1 to 13 and amendment 2's 20 and 21 (step 7)
+  (i32.or (i32.and (i32.ge_s (local.get $fn) (i32.const 1)) (i32.le_s (local.get $fn) (i32.const 13)))
+          (i32.and (i32.ge_s (local.get $fn) (i32.const 20)) (i32.le_s (local.get $fn) (i32.const 21)))))
 
 (func $sx_init (export "sx_init")
   (local $p i32)

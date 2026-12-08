@@ -216,7 +216,7 @@ function checkN6(script, call) {
 // ---- N7 ------------------------------------------------------------------
 if (importCount !== 0) fail('N7', `module declares ${importCount} imports`);
 const pagesAfter = mem.buffer.byteLength / 65536;
-if (pagesBefore !== 508 || pagesAfter !== 508) fail('N7', `memory pages before=${pagesBefore} after=${pagesAfter}, want 508`);
+if (pagesBefore !== 525 || pagesAfter !== 525) fail('N7', `memory pages before=${pagesBefore} after=${pagesAfter}, want 525`);
 
 // ---- report ----------------------------------------------------------------
 const notes = {

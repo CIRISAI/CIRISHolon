@@ -2685,4 +2685,5 @@
   (local.get $good))
 
 (func $sx_refusals (export "sx_refusals") (result i32)
-  (i32.load offset=4 (global.get $HEADX)))
+  ;; lane M's refusals and lane R's refusals_r (amendment 2 section 2)
+  (i32.add (i32.load offset=4 (global.get $HEADX)) (i32.load offset=4 (global.get $HEADR))))

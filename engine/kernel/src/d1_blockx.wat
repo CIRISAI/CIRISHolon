@@ -1,0 +1,792 @@
+;; d1_blockx.wat -- SPEC_S1X amendment 2, lane R: the block lane. Hand-written against the frozen contract (a8079d1a).
+;; Every function computes with the operations, operands and order of the instrument function it names (MOVING-READ-1's
+;; moving_read.rs and held_reads.rs's beat_from_n at 0c74eddc), with closed-list entries (1) (l1_sincos, $a_exp) and (5) (the phase
+;; reduced in integers) in place of the platform's. The referee is holon-kernel-ref's walkr in kernel mode.
+;;
+;; Every function that touches the block takes its slot's base $s (on this kernel the region at $HEADR; on the device the block's
+;; own slot, section 5's added row). Header (offsets from $s): ready 0, refusals_r 4, L 8, nq 12, n 16, nsubs 20, place 24,
+;; block_ok 28, state_ok 32, out_ok 36 (i32); the read axis n0 40, n1 48, n2 56 (f64). SUBS 0x100 (45 x (axis f64, size f64));
+;; BQ 0x1000 (64 x 8 f64: m00 re im, m01 re im, m10 re im, m11 re im); PHI 0x2000 (64 complex); VEC 0x3000 (128 complex);
+;; A 0x4000, BM 0x5000 (2 n complex each); RHO 0x10000, OUT 0x50000, T1 0x90000, T2 0xD0000 (n x n complex each, row-major).
+;; A complex is (re, im), 16 bytes.
+
+(global $HEADR i32 (i32.const 0x1FC0000))
+
+;; ---------------------------------------------------------------------------------------------
+;; addresses
+
+(func $r_rho (param $s i32) (param $r i32) (param $c i32) (result i32)
+  (i32.add (i32.add (local.get $s) (i32.const 0x10000))
+    (i32.shl (i32.add (i32.mul (local.get $r) (i32.load offset=16 (local.get $s))) (local.get $c)) (i32.const 4))))
+(func $r_out (param $s i32) (param $r i32) (param $c i32) (result i32)
+  (i32.add (i32.add (local.get $s) (i32.const 0x50000))
+    (i32.shl (i32.add (i32.mul (local.get $r) (i32.load offset=16 (local.get $s))) (local.get $c)) (i32.const 4))))
+(func $r_t1 (param $s i32) (param $r i32) (param $c i32) (result i32)
+  (i32.add (i32.add (local.get $s) (i32.const 0x90000))
+    (i32.shl (i32.add (i32.mul (local.get $r) (i32.load offset=16 (local.get $s))) (local.get $c)) (i32.const 4))))
+(func $r_t2 (param $s i32) (param $r i32) (param $c i32) (result i32)
+  (i32.add (i32.add (local.get $s) (i32.const 0xD0000))
+    (i32.shl (i32.add (i32.mul (local.get $r) (i32.load offset=16 (local.get $s))) (local.get $c)) (i32.const 4))))
+(func $r_vec (param $s i32) (param $i i32) (result i32)
+  (i32.add (i32.add (local.get $s) (i32.const 0x3000)) (i32.shl (local.get $i) (i32.const 4))))
+(func $r_phi (param $s i32) (param $i i32) (result i32)
+  (i32.add (i32.add (local.get $s) (i32.const 0x2000)) (i32.shl (local.get $i) (i32.const 4))))
+(func $r_bq (param $s i32) (param $i i32) (result i32)
+  (i32.add (i32.add (local.get $s) (i32.const 0x1000)) (i32.shl (local.get $i) (i32.const 6))))
+
+(func $r_refuse (param $s i32) (result i32)
+  (i32.store offset=4 (local.get $s) (i32.add (i32.load offset=4 (local.get $s)) (i32.const 1)))
+  (i32.const 0))
+
+;; finite: x - x == 0
+(func $r_fin (param $x f64) (result i32)
+  (f64.eq (f64.sub (local.get $x) (local.get $x)) (f64.const 0.0)))
+
+;; ---------------------------------------------------------------------------------------------
+;; complex 2 by 2 algebra (moving_read.rs: C's Mul and Add, m2_mul, m2_dag)
+
+;; m2_mul(a, b): r[i][j] = a[i][0] b[0][j] + a[i][1] b[1][j]
+(func $r_m2mul (param $a0 f64) (param $a1 f64) (param $a2 f64) (param $a3 f64) (param $a4 f64) (param $a5 f64) (param $a6 f64) (param $a7 f64)
+               (param $b0 f64) (param $b1 f64) (param $b2 f64) (param $b3 f64) (param $b4 f64) (param $b5 f64) (param $b6 f64) (param $b7 f64)
+               (result f64 f64 f64 f64 f64 f64 f64 f64)
+  (call $r_ent (local.get $a0) (local.get $a1) (local.get $b0) (local.get $b1) (local.get $a2) (local.get $a3) (local.get $b4) (local.get $b5))
+  (call $r_ent (local.get $a0) (local.get $a1) (local.get $b2) (local.get $b3) (local.get $a2) (local.get $a3) (local.get $b6) (local.get $b7))
+  (call $r_ent (local.get $a4) (local.get $a5) (local.get $b0) (local.get $b1) (local.get $a6) (local.get $a7) (local.get $b4) (local.get $b5))
+  (call $r_ent (local.get $a4) (local.get $a5) (local.get $b2) (local.get $b3) (local.get $a6) (local.get $a7) (local.get $b6) (local.get $b7)))
+
+;; x y + z w (C's Mul twice, then Add)
+(func $r_ent (param $xr f64) (param $xi f64) (param $yr f64) (param $yi f64) (param $zr f64) (param $zi f64) (param $wr f64) (param $wi f64)
+             (result f64 f64)
+  (local $pr f64) (local $pi f64) (local $qr f64) (local $qi f64)
+  (call $sx_cmul (local.get $xr) (local.get $xi) (local.get $yr) (local.get $yi)) (local.set $pi) (local.set $pr)
+  (call $sx_cmul (local.get $zr) (local.get $zi) (local.get $wr) (local.get $wi)) (local.set $qi) (local.set $qr)
+  (f64.add (local.get $pr) (local.get $qr))
+  (f64.add (local.get $pi) (local.get $qi)))
+
+;; ---------------------------------------------------------------------------------------------
+;; sxr_subs: declare SUBS[0 .. n)
+
+(func $sxr_subs_s (param $s i32) (param $n i32) (result i32)
+  (local $i i32) (local $ax f64) (local $sz f64) (local $p i32)
+  (if (i32.or (i32.lt_s (local.get $n) (i32.const 1)) (i32.gt_s (local.get $n) (i32.const 45)))
+    (then (return (call $r_refuse (local.get $s)))))
+  (block $bad
+    (loop $l
+      (local.set $p (i32.add (i32.add (local.get $s) (i32.const 0x100)) (i32.shl (local.get $i) (i32.const 4))))
+      (local.set $ax (f64.load (local.get $p)))
+      (local.set $sz (f64.load offset=8 (local.get $p)))
+      (br_if $bad (i32.eqz (i32.or (f64.eq (local.get $ax) (f64.const 0.0))
+                              (i32.or (f64.eq (local.get $ax) (f64.const 1.0)) (f64.eq (local.get $ax) (f64.const 2.0))))))
+      (br_if $bad (i32.eqz (i32.and (call $r_fin (local.get $sz)) (f64.gt (local.get $sz) (f64.const 0.0)))))
+      (local.set $i (i32.add (local.get $i) (i32.const 1)))
+      (br_if $l (i32.lt_s (local.get $i) (local.get $n))))
+    (i32.store offset=20 (local.get $s) (local.get $n))
+    (i32.store offset=28 (local.get $s) (i32.const 0))
+    (i32.store offset=32 (local.get $s) (i32.const 0))
+    (i32.store offset=36 (local.get $s) (i32.const 0))
+    (return (i32.const 1)))
+  (call $r_refuse (local.get $s)))
+
+;; ---------------------------------------------------------------------------------------------
+;; sxr_block: B_q = su2(beat_from_n(subs, k + q (1,1,1), place)), q = 2 pi m / L, m = 0 .. 2L - 1 (Block::new)
+
+;; beat_from_n at an integer place (split_place_n: i = place, f = +0): acc = 1; acc = mul(rot(ax, (kq_ax size) / 2), acc) over
+;; subs[(place + j) mod n], j = 0 .. n - 1; and bad.
+(func $r_beat (param $s i32) (param $k0 f64) (param $k1 f64) (param $k2 f64) (result f64 f64 f64 f64 i32)
+  (local $n i32) (local $j i32) (local $p i32) (local $ax i32) (local $th f64)
+  (local $a0 f64) (local $a1 f64) (local $a2 f64) (local $a3 f64)
+  (local $t0 f64) (local $t1 f64) (local $t2 f64) (local $t3 f64) (local $bad i32) (local $x i32)
+  (local.set $n (i32.load offset=20 (local.get $s)))
+  (local.set $a0 (f64.const 1.0))
+  (loop $l
+    (local.set $p (i32.add (i32.add (local.get $s) (i32.const 0x100))
+      (i32.shl (i32.rem_u (i32.add (i32.load offset=24 (local.get $s)) (local.get $j)) (local.get $n)) (i32.const 4))))
+    (local.set $ax (i32.trunc_f64_s (f64.load (local.get $p))))
+    ;; k[t.0] * t.1 / 2.0
+    (local.set $th (f64.div (f64.mul (call $sx_pick (local.get $k0) (local.get $k1) (local.get $k2) (local.get $ax))
+                                     (f64.load offset=8 (local.get $p))) (f64.const 2.0)))
+    (call $sx_rot (local.get $ax) (local.get $th))
+    (local.set $x) (local.set $t3) (local.set $t2) (local.set $t1) (local.set $t0)
+    (local.set $bad (i32.or (local.get $bad) (local.get $x)))
+    (call $sx_mul (local.get $t0) (local.get $t1) (local.get $t2) (local.get $t3) (local.get $a0) (local.get $a1) (local.get $a2) (local.get $a3))
+    (local.set $a3) (local.set $a2) (local.set $a1) (local.set $a0)
+    (local.set $j (i32.add (local.get $j) (i32.const 1)))
+    (br_if $l (i32.lt_s (local.get $j) (local.get $n))))
+  (local.get $a0) (local.get $a1) (local.get $a2) (local.get $a3) (local.get $bad))
+
+;; B_m into the slot's T1 area (a scratch; BQ changes only when every B_q is good); returns bad
+(func $r_bq_one (param $s i32) (param $m i32) (param $k0 f64) (param $k1 f64) (param $k2 f64) (param $l i32) (result i32)
+  (local $q f64) (local $w f64) (local $x f64) (local $y f64) (local $z f64) (local $bad i32) (local $p i32)
+  ;; 2.0 * PI * m as f64 / l as f64
+  (local.set $q (f64.div (f64.mul (global.get $SX_TWO_PI) (f64.convert_i32_s (local.get $m))) (f64.convert_i32_s (local.get $l))))
+  (call $r_beat (local.get $s) (f64.add (local.get $k0) (local.get $q)) (f64.add (local.get $k1) (local.get $q)) (f64.add (local.get $k2) (local.get $q)))
+  (local.set $bad) (local.set $z) (local.set $y) (local.set $x) (local.set $w)
+  ;; su2: [[(w, -z), (-y, -x)], [(y, -x), (w, z)]]
+  (local.set $p (i32.add (i32.add (local.get $s) (i32.const 0x90000)) (i32.shl (local.get $m) (i32.const 6))))
+  (f64.store offset=0 (local.get $p) (local.get $w)) (f64.store offset=8 (local.get $p) (f64.neg (local.get $z)))
+  (f64.store offset=16 (local.get $p) (f64.neg (local.get $y))) (f64.store offset=24 (local.get $p) (f64.neg (local.get $x)))
+  (f64.store offset=32 (local.get $p) (local.get $y)) (f64.store offset=40 (local.get $p) (f64.neg (local.get $x)))
+  (f64.store offset=48 (local.get $p) (local.get $w)) (f64.store offset=56 (local.get $p) (local.get $z))
+  (local.get $bad))
+
+(func $r_zero (param $p i32) (param $bytes i32)
+  (local $e i32)
+  (local.set $e (i32.add (local.get $p) (local.get $bytes)))
+  (block $d (loop $l
+    (br_if $d (i32.ge_u (local.get $p) (local.get $e)))
+    (i64.store (local.get $p) (i64.const 0))
+    (local.set $p (i32.add (local.get $p) (i32.const 8)))
+    (br $l))))
+
+(func $sxr_block_s (param $s i32) (param $l i32) (param $k0 f64) (param $k1 f64) (param $k2 f64) (param $place i32)
+                   (param $n0 f64) (param $n1 f64) (param $n2 f64) (result i32)
+  (local $m i32) (local $bad i32) (local $n i32) (local $i i32)
+  (if (i32.eqz (i32.load offset=20 (local.get $s))) (then (return (call $r_refuse (local.get $s)))))
+  (if (i32.or (i32.lt_s (local.get $l) (i32.const 1)) (i32.gt_s (local.get $l) (i32.const 32))) (then (return (call $r_refuse (local.get $s)))))
+  (if (i32.or (i32.lt_s (local.get $place) (i32.const 0)) (i32.ge_s (local.get $place) (i32.load offset=20 (local.get $s))))
+    (then (return (call $r_refuse (local.get $s)))))
+  (if (i32.eqz (i32.and (i32.and (i32.and (call $r_fin (local.get $k0)) (call $r_fin (local.get $k1))) (i32.and (call $r_fin (local.get $k2)) (call $r_fin (local.get $n0))))
+                        (i32.and (call $r_fin (local.get $n1)) (call $r_fin (local.get $n2)))))
+    (then (return (call $r_refuse (local.get $s)))))
+  ;; the place is read by $r_beat from the header: store it first, restore it if the block is refused
+  (local.set $i (i32.load offset=24 (local.get $s)))
+  (i32.store offset=24 (local.get $s) (local.get $place))
+  (loop $q
+    (local.set $bad (i32.or (local.get $bad) (call $r_bq_one (local.get $s) (local.get $m) (local.get $k0) (local.get $k1) (local.get $k2) (local.get $l))))
+    (local.set $m (i32.add (local.get $m) (i32.const 1)))
+    (br_if $q (i32.lt_s (local.get $m) (i32.mul (i32.const 2) (local.get $l)))))
+  (if (local.get $bad)
+    (then
+      (i32.store offset=24 (local.get $s) (local.get $i))
+      (return (call $r_refuse (local.get $s)))))
+  ;; commit: BQ, the header, cleared RHO, VEC, OUT over the new dimension
+  (local.set $m (i32.const 0))
+  (loop $c
+    (call $r_copy64 (call $r_bq (local.get $s) (local.get $m))
+                    (i32.add (i32.add (local.get $s) (i32.const 0x90000)) (i32.shl (local.get $m) (i32.const 6))))
+    (local.set $m (i32.add (local.get $m) (i32.const 1)))
+    (br_if $c (i32.lt_s (local.get $m) (i32.mul (i32.const 2) (local.get $l)))))
+  (local.set $n (i32.mul (i32.const 4) (local.get $l)))
+  (i32.store offset=8 (local.get $s) (local.get $l))
+  (i32.store offset=12 (local.get $s) (i32.mul (i32.const 2) (local.get $l)))
+  (i32.store offset=16 (local.get $s) (local.get $n))
+  (f64.store offset=40 (local.get $s) (local.get $n0))
+  (f64.store offset=48 (local.get $s) (local.get $n1))
+  (f64.store offset=56 (local.get $s) (local.get $n2))
+  (call $r_zero (i32.add (local.get $s) (i32.const 0x10000)) (i32.shl (i32.mul (local.get $n) (local.get $n)) (i32.const 4)))
+  (call $r_zero (i32.add (local.get $s) (i32.const 0x3000)) (i32.shl (local.get $n) (i32.const 4)))
+  (call $r_zero (i32.add (local.get $s) (i32.const 0x50000)) (i32.shl (i32.mul (local.get $n) (local.get $n)) (i32.const 4)))
+  (i32.store offset=28 (local.get $s) (i32.const 1))
+  (i32.store offset=32 (local.get $s) (i32.const 0))
+  (i32.store offset=36 (local.get $s) (i32.const 0))
+  (i32.const 1))
+
+(func $r_copy64 (param $d i32) (param $src i32)
+  (local $j i32)
+  (loop $l
+    (i64.store (i32.add (local.get $d) (local.get $j)) (i64.load (i32.add (local.get $src) (local.get $j))))
+    (local.set $j (i32.add (local.get $j) (i32.const 8)))
+    (br_if $l (i32.lt_u (local.get $j) (i32.const 64)))))
+
+;; ---------------------------------------------------------------------------------------------
+;; the state
+
+;; pure_vec: rho[i][j] = psi[i] * conj(psi[j])
+(func $sxr_pure_s (param $s i32) (result i32)
+  (local $n i32) (local $i i32) (local $j i32) (local $pi i32) (local $pj i32) (local $p i32) (local $re f64) (local $im f64)
+  (if (i32.eqz (i32.load offset=28 (local.get $s))) (then (return (call $r_refuse (local.get $s)))))
+  (local.set $n (i32.load offset=16 (local.get $s)))
+  (loop $li
+    (local.set $pi (call $r_vec (local.get $s) (local.get $i)))
+    (local.set $j (i32.const 0))
+    (loop $lj
+      (local.set $pj (call $r_vec (local.get $s) (local.get $j)))
+      (local.set $p (call $r_rho (local.get $s) (local.get $i) (local.get $j)))
+      (call $sx_cmul (f64.load (local.get $pi)) (f64.load offset=8 (local.get $pi))
+                     (f64.load (local.get $pj)) (f64.neg (f64.load offset=8 (local.get $pj))))
+      (local.set $im) (local.set $re)
+      (f64.store (local.get $p) (local.get $re))
+      (f64.store offset=8 (local.get $p) (local.get $im))
+      (local.set $j (i32.add (local.get $j) (i32.const 1)))
+      (br_if $lj (i32.lt_s (local.get $j) (local.get $n))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br_if $li (i32.lt_s (local.get $i) (local.get $n))))
+  (i32.store offset=32 (local.get $s) (i32.const 1))
+  (i32.store offset=36 (local.get $s) (i32.const 0))
+  (i32.const 1))
+
+(func $sxr_rho_set_s (param $s i32) (result i32)
+  (if (i32.eqz (i32.load offset=28 (local.get $s))) (then (return (call $r_refuse (local.get $s)))))
+  (i32.store offset=32 (local.get $s) (i32.const 1))
+  (i32.store offset=36 (local.get $s) (i32.const 0))
+  (i32.const 1))
+
+;; walk: rho_ij <- (B_i blk) B_j^dag, i then j rising
+(func $sxr_walk_s (param $s i32) (result i32)
+  (local $nq i32) (local $i i32) (local $j i32) (local $bi i32) (local $bj i32)
+  (local $x0 f64) (local $x1 f64) (local $x2 f64) (local $x3 f64) (local $x4 f64) (local $x5 f64) (local $x6 f64) (local $x7 f64)
+  (if (i32.or (i32.eqz (i32.load offset=28 (local.get $s))) (i32.eqz (i32.load offset=32 (local.get $s))))
+    (then (return (call $r_refuse (local.get $s)))))
+  (local.set $nq (i32.load offset=12 (local.get $s)))
+  (loop $li
+    (local.set $bi (call $r_bq (local.get $s) (local.get $i)))
+    (local.set $j (i32.const 0))
+    (loop $lj
+      (local.set $bj (call $r_bq (local.get $s) (local.get $j)))
+      ;; B_i blk
+      (call $r_m2mul
+        (f64.load offset=0 (local.get $bi)) (f64.load offset=8 (local.get $bi)) (f64.load offset=16 (local.get $bi)) (f64.load offset=24 (local.get $bi))
+        (f64.load offset=32 (local.get $bi)) (f64.load offset=40 (local.get $bi)) (f64.load offset=48 (local.get $bi)) (f64.load offset=56 (local.get $bi))
+        (call $r_blk (local.get $s) (local.get $i) (local.get $j)))
+      (local.set $x7) (local.set $x6) (local.set $x5) (local.set $x4) (local.set $x3) (local.set $x2) (local.set $x1) (local.set $x0)
+      ;; (.) B_j^dag; m2_dag(b) = [[conj b00, conj b10], [conj b01, conj b11]]
+      (call $r_m2mul (local.get $x0) (local.get $x1) (local.get $x2) (local.get $x3) (local.get $x4) (local.get $x5) (local.get $x6) (local.get $x7)
+        (f64.load offset=0 (local.get $bj)) (f64.neg (f64.load offset=8 (local.get $bj)))
+        (f64.load offset=32 (local.get $bj)) (f64.neg (f64.load offset=40 (local.get $bj)))
+        (f64.load offset=16 (local.get $bj)) (f64.neg (f64.load offset=24 (local.get $bj)))
+        (f64.load offset=48 (local.get $bj)) (f64.neg (f64.load offset=56 (local.get $bj))))
+      (call $r_blk_store (local.get $s) (local.get $i) (local.get $j))
+      (local.set $j (i32.add (local.get $j) (i32.const 1)))
+      (br_if $lj (i32.lt_s (local.get $j) (local.get $nq))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br_if $li (i32.lt_s (local.get $i) (local.get $nq))))
+  (i32.store offset=36 (local.get $s) (i32.const 0))
+  (i32.const 1))
+
+;; the 2 by 2 block (2i + s, 2j + t) of RHO as 8 values
+(func $r_blk (param $s i32) (param $i i32) (param $j i32) (result f64 f64 f64 f64 f64 f64 f64 f64)
+  (local $p i32) (local $q i32)
+  (local.set $p (call $r_rho (local.get $s) (i32.shl (local.get $i) (i32.const 1)) (i32.shl (local.get $j) (i32.const 1))))
+  (local.set $q (call $r_rho (local.get $s) (i32.add (i32.shl (local.get $i) (i32.const 1)) (i32.const 1)) (i32.shl (local.get $j) (i32.const 1))))
+  (f64.load offset=0 (local.get $p)) (f64.load offset=8 (local.get $p)) (f64.load offset=16 (local.get $p)) (f64.load offset=24 (local.get $p))
+  (f64.load offset=0 (local.get $q)) (f64.load offset=8 (local.get $q)) (f64.load offset=16 (local.get $q)) (f64.load offset=24 (local.get $q)))
+
+(func $r_blk_store (param $x0 f64) (param $x1 f64) (param $x2 f64) (param $x3 f64) (param $x4 f64) (param $x5 f64) (param $x6 f64) (param $x7 f64)
+                   (param $s i32) (param $i i32) (param $j i32)
+  (local $p i32) (local $q i32)
+  (local.set $p (call $r_rho (local.get $s) (i32.shl (local.get $i) (i32.const 1)) (i32.shl (local.get $j) (i32.const 1))))
+  (local.set $q (call $r_rho (local.get $s) (i32.add (i32.shl (local.get $i) (i32.const 1)) (i32.const 1)) (i32.shl (local.get $j) (i32.const 1))))
+  (f64.store offset=0 (local.get $p) (local.get $x0)) (f64.store offset=8 (local.get $p) (local.get $x1))
+  (f64.store offset=16 (local.get $p) (local.get $x2)) (f64.store offset=24 (local.get $p) (local.get $x3))
+  (f64.store offset=0 (local.get $q) (local.get $x4)) (f64.store offset=8 (local.get $q) (local.get $x5))
+  (f64.store offset=16 (local.get $q) (local.get $x6)) (f64.store offset=24 (local.get $q) (local.get $x7)))
+
+;; fidelity_vec over a matrix at $mat (RHO or OUT): acc = 0; for i with psi_i != 0: row = sum_j m[i][j] psi_j; acc += conj(psi_i) row
+(func $r_fid (param $s i32) (param $mat i32) (result f64)
+  (local $n i32) (local $i i32) (local $j i32) (local $pi i32) (local $pj i32) (local $pm i32)
+  (local $ar f64) (local $ai f64) (local $rr f64) (local $ri f64) (local $tr f64) (local $ti f64)
+  (local.set $n (i32.load offset=16 (local.get $s)))
+  (loop $li
+    (local.set $pi (call $r_vec (local.get $s) (local.get $i)))
+    (if (i32.eqz (i32.and (f64.eq (f64.load (local.get $pi)) (f64.const 0.0)) (f64.eq (f64.load offset=8 (local.get $pi)) (f64.const 0.0))))
+      (then
+        (local.set $rr (f64.const 0.0)) (local.set $ri (f64.const 0.0))
+        (local.set $j (i32.const 0))
+        (loop $lj
+          (local.set $pj (call $r_vec (local.get $s) (local.get $j)))
+          (local.set $pm (i32.add (local.get $mat) (i32.shl (i32.add (i32.mul (local.get $i) (local.get $n)) (local.get $j)) (i32.const 4))))
+          (call $sx_cmul (f64.load (local.get $pm)) (f64.load offset=8 (local.get $pm)) (f64.load (local.get $pj)) (f64.load offset=8 (local.get $pj)))
+          (local.set $ti) (local.set $tr)
+          (local.set $rr (f64.add (local.get $rr) (local.get $tr)))
+          (local.set $ri (f64.add (local.get $ri) (local.get $ti)))
+          (local.set $j (i32.add (local.get $j) (i32.const 1)))
+          (br_if $lj (i32.lt_s (local.get $j) (local.get $n))))
+        (call $sx_cmul (f64.load (local.get $pi)) (f64.neg (f64.load offset=8 (local.get $pi))) (local.get $rr) (local.get $ri))
+        (local.set $ti) (local.set $tr)
+        (local.set $ar (f64.add (local.get $ar) (local.get $tr)))
+        (local.set $ai (f64.add (local.get $ai) (local.get $ti)))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br_if $li (i32.lt_s (local.get $i) (local.get $n))))
+  (local.get $ar))
+
+(func $sxr_fid_s (param $s i32) (result f64)
+  (if (i32.or (i32.eqz (i32.load offset=28 (local.get $s))) (i32.eqz (i32.load offset=32 (local.get $s))))
+    (then (drop (call $r_refuse (local.get $s))) (return (f64.const -1.0))))
+  (call $r_fid (local.get $s) (i32.add (local.get $s) (i32.const 0x10000))))
+
+;; ---------------------------------------------------------------------------------------------
+;; the exports on this kernel's one slot
+
+(func (export "sxr_subs") (param $n i32) (result i32) (call $sxr_subs_s (global.get $HEADR) (local.get $n)))
+(func (export "sxr_block") (param $l i32) (param $k0 f64) (param $k1 f64) (param $k2 f64) (param $place i32)
+                           (param $n0 f64) (param $n1 f64) (param $n2 f64) (result i32)
+  (call $sxr_block_s (global.get $HEADR) (local.get $l) (local.get $k0) (local.get $k1) (local.get $k2) (local.get $place)
+                     (local.get $n0) (local.get $n1) (local.get $n2)))
+(func (export "sxr_pure") (result i32) (call $sxr_pure_s (global.get $HEADR)))
+(func (export "sxr_rho_set") (result i32) (call $sxr_rho_set_s (global.get $HEADR)))
+(func (export "sxr_walk") (result i32) (call $sxr_walk_s (global.get $HEADR)))
+(func (export "sxr_fid") (result f64) (call $sxr_fid_s (global.get $HEADR)))
+
+;; ---------------------------------------------------------------------------------------------
+;; step 3: the read, its derivative, the fidelity of OUT, one Kraus branch
+
+;; PHI <- phi(sigma2): r = (m sigma2) rem_euclid 2L (i32); x = -((TWO_PI f64(r)) / f64(2L)); (s, c) = l1_sincos(x);
+;; sf = sqrt(1.0 / (2.0 f64(L))); phi_m = (c sf, s sf)
+(func $r_phi_set (param $s i32) (param $sigma2 i32)
+  (local $l i32) (local $two_l i32) (local $m i32) (local $r i32) (local $x f64) (local $sn f64) (local $cs f64) (local $sf f64) (local $p i32)
+  (local.set $l (i32.load offset=8 (local.get $s)))
+  (local.set $two_l (i32.shl (local.get $l) (i32.const 1)))
+  (local.set $sf (f64.sqrt (f64.div (f64.const 1.0) (f64.mul (f64.const 2.0) (f64.convert_i32_s (local.get $l))))))
+  (loop $lm
+    (local.set $r (i32.rem_s (i32.mul (local.get $m) (local.get $sigma2)) (local.get $two_l)))
+    (if (i32.lt_s (local.get $r) (i32.const 0)) (then (local.set $r (i32.add (local.get $r) (local.get $two_l)))))
+    (local.set $x (f64.neg (f64.div (f64.mul (global.get $SX_TWO_PI) (f64.convert_i32_s (local.get $r))) (f64.convert_i32_s (local.get $two_l)))))
+    (call $l1_sincos (local.get $x))
+    (local.set $cs) (local.set $sn)
+    (local.set $p (call $r_phi (local.get $s) (local.get $m)))
+    (f64.store (local.get $p) (f64.mul (local.get $cs) (local.get $sf)))
+    (f64.store offset=8 (local.get $p) (f64.mul (local.get $sn) (local.get $sf)))
+    (local.set $m (i32.add (local.get $m) (i32.const 1)))
+    (br_if $lm (i32.lt_s (local.get $m) (local.get $two_l)))))
+
+;; tp = two_p(h) = 1.0 - exp(-h)
+(func $r_tp (param $h f64) (result f64)
+  (f64.sub (f64.const 1.0) (call $a_exp (f64.neg (local.get $h)))))
+
+;; s_n entry (s, t) = pauli_dot(n): [[(n2, 0), (n0, -n1)], [(n0, n1), (-n2, 0)]]
+(func $r_sn (param $s i32) (result f64 f64 f64 f64 f64 f64 f64 f64)
+  (f64.load offset=56 (local.get $s)) (f64.const 0.0)
+  (f64.load offset=40 (local.get $s)) (f64.neg (f64.load offset=48 (local.get $s)))
+  (f64.load offset=40 (local.get $s)) (f64.load offset=48 (local.get $s))
+  (f64.neg (f64.load offset=56 (local.get $s))) (f64.const 0.0))
+
+;; m2_scale(a, (x, 0)): each entry a * (x, 0) by C's Mul
+(func $r_m2scale (param $a0 f64) (param $a1 f64) (param $a2 f64) (param $a3 f64) (param $a4 f64) (param $a5 f64) (param $a6 f64) (param $a7 f64)
+                 (param $x f64) (result f64 f64 f64 f64 f64 f64 f64 f64)
+  (call $sx_cmul (local.get $a0) (local.get $a1) (local.get $x) (f64.const 0.0))
+  (call $sx_cmul (local.get $a2) (local.get $a3) (local.get $x) (f64.const 0.0))
+  (call $sx_cmul (local.get $a4) (local.get $a5) (local.get $x) (f64.const 0.0))
+  (call $sx_cmul (local.get $a6) (local.get $a7) (local.get $x) (f64.const 0.0)))
+
+;; s_n blk s_n (m2_mul(m2_mul(sn, blk), sn))
+(func $r_sxs (param $s i32) (param $b0 f64) (param $b1 f64) (param $b2 f64) (param $b3 f64) (param $b4 f64) (param $b5 f64) (param $b6 f64) (param $b7 f64)
+             (result f64 f64 f64 f64 f64 f64 f64 f64)
+  (local $x0 f64) (local $x1 f64) (local $x2 f64) (local $x3 f64) (local $x4 f64) (local $x5 f64) (local $x6 f64) (local $x7 f64)
+  (call $r_m2mul (call $r_sn (local.get $s)) (local.get $b0) (local.get $b1) (local.get $b2) (local.get $b3) (local.get $b4) (local.get $b5) (local.get $b6) (local.get $b7))
+  (local.set $x7) (local.set $x6) (local.set $x5) (local.set $x4) (local.set $x3) (local.set $x2) (local.set $x1) (local.set $x0)
+  (call $r_m2mul (local.get $x0) (local.get $x1) (local.get $x2) (local.get $x3) (local.get $x4) (local.get $x5) (local.get $x6) (local.get $x7) (call $r_sn (local.get $s))))
+
+;; m2_add
+(func $r_m2add (param $a0 f64) (param $a1 f64) (param $a2 f64) (param $a3 f64) (param $a4 f64) (param $a5 f64) (param $a6 f64) (param $a7 f64)
+               (param $b0 f64) (param $b1 f64) (param $b2 f64) (param $b3 f64) (param $b4 f64) (param $b5 f64) (param $b6 f64) (param $b7 f64)
+               (result f64 f64 f64 f64 f64 f64 f64 f64)
+  (f64.add (local.get $a0) (local.get $b0)) (f64.add (local.get $a1) (local.get $b1)) (f64.add (local.get $a2) (local.get $b2)) (f64.add (local.get $a3) (local.get $b3))
+  (f64.add (local.get $a4) (local.get $b4)) (f64.add (local.get $a5) (local.get $b5)) (f64.add (local.get $a6) (local.get $b6)) (f64.add (local.get $a7) (local.get $b7)))
+
+(func $r_ch_ok (param $ch i32) (result i32)
+  (i32.and (i32.ge_s (local.get $ch) (i32.const 0)) (i32.le_s (local.get $ch) (i32.const 2))))
+(func $r_sig_ok (param $sigma2 i32) (result i32)
+  (i32.and (i32.ge_s (local.get $sigma2) (i32.const -16777216)) (i32.le_s (local.get $sigma2) (i32.const 16777216))))
+
+;; Block::read, channel A
+(func $r_read_a (param $s i32) (param $sigma2 i32) (param $h f64)
+  (local $n i32) (local $nq i32) (local $i i32) (local $j i32) (local $si i32) (local $t i32) (local $col i32) (local $row i32) (local $r i32)
+  (local $tp f64) (local $c f64) (local $ar f64) (local $ai f64) (local $xr f64) (local $xi f64) (local $p i32) (local $q i32)
+  (local $m0 f64) (local $m1 f64) (local $m2 f64) (local $m3 f64) (local $m4 f64) (local $m5 f64) (local $m6 f64) (local $m7 f64)
+  (local $k0 f64) (local $k1 f64) (local $k2 f64) (local $k3 f64) (local $k4 f64) (local $k5 f64) (local $k6 f64) (local $k7 f64)
+  (local $pir f64) (local $pii f64) (local $pjr f64) (local $pji f64)
+  (local $prr f64) (local $pri f64) (local $rpr f64) (local $rpi f64) (local $qr f64) (local $qi f64) (local $er f64) (local $ei f64)
+  (local.set $n (i32.load offset=16 (local.get $s)))
+  (local.set $nq (i32.load offset=12 (local.get $s)))
+  (call $r_phi_set (local.get $s) (local.get $sigma2))
+  (local.set $tp (call $r_tp (local.get $h)))
+  (local.set $c (f64.sub (f64.const 1.0) (f64.sqrt (f64.sub (f64.const 1.0) (local.get $tp)))))
+  ;; A[s][col] = sum_i conj(phi_i) rho[(2i + s) n + col]
+  (local.set $si (i32.const 0))
+  (loop $ls
+    (local.set $col (i32.const 0))
+    (loop $lc
+      (local.set $ar (f64.const 0.0)) (local.set $ai (f64.const 0.0))
+      (local.set $i (i32.const 0))
+      (loop $li
+        (local.set $p (call $r_phi (local.get $s) (local.get $i)))
+        (local.set $q (call $r_rho (local.get $s) (i32.add (i32.shl (local.get $i) (i32.const 1)) (local.get $si)) (local.get $col)))
+        (call $sx_cmul (f64.load (local.get $p)) (f64.neg (f64.load offset=8 (local.get $p))) (f64.load (local.get $q)) (f64.load offset=8 (local.get $q)))
+        (local.set $xi) (local.set $xr)
+        (local.set $ar (f64.add (local.get $ar) (local.get $xr))) (local.set $ai (f64.add (local.get $ai) (local.get $xi)))
+        (local.set $i (i32.add (local.get $i) (i32.const 1)))
+        (br_if $li (i32.lt_s (local.get $i) (local.get $nq))))
+      (local.set $p (i32.add (i32.add (local.get $s) (i32.const 0x4000)) (i32.shl (i32.add (i32.mul (local.get $si) (local.get $n)) (local.get $col)) (i32.const 4))))
+      (f64.store (local.get $p) (local.get $ar)) (f64.store offset=8 (local.get $p) (local.get $ai))
+      (local.set $col (i32.add (local.get $col) (i32.const 1)))
+      (br_if $lc (i32.lt_s (local.get $col) (local.get $n))))
+    (local.set $si (i32.add (local.get $si) (i32.const 1)))
+    (br_if $ls (i32.lt_s (local.get $si) (i32.const 2))))
+  ;; BM[row 2 + s] = sum_j rho[row n + 2j + s] phi_j
+  (local.set $row (i32.const 0))
+  (loop $lr
+    (local.set $si (i32.const 0))
+    (loop $ls2
+      (local.set $ar (f64.const 0.0)) (local.set $ai (f64.const 0.0))
+      (local.set $j (i32.const 0))
+      (loop $lj
+        (local.set $p (call $r_phi (local.get $s) (local.get $j)))
+        (local.set $q (call $r_rho (local.get $s) (local.get $row) (i32.add (i32.shl (local.get $j) (i32.const 1)) (local.get $si))))
+        (call $sx_cmul (f64.load (local.get $q)) (f64.load offset=8 (local.get $q)) (f64.load (local.get $p)) (f64.load offset=8 (local.get $p)))
+        (local.set $xi) (local.set $xr)
+        (local.set $ar (f64.add (local.get $ar) (local.get $xr))) (local.set $ai (f64.add (local.get $ai) (local.get $xi)))
+        (local.set $j (i32.add (local.get $j) (i32.const 1)))
+        (br_if $lj (i32.lt_s (local.get $j) (local.get $nq))))
+      (local.set $p (i32.add (i32.add (local.get $s) (i32.const 0x5000)) (i32.shl (i32.add (i32.shl (local.get $row) (i32.const 1)) (local.get $si)) (i32.const 4))))
+      (f64.store (local.get $p) (local.get $ar)) (f64.store offset=8 (local.get $p) (local.get $ai))
+      (local.set $si (i32.add (local.get $si) (i32.const 1)))
+      (br_if $ls2 (i32.lt_s (local.get $si) (i32.const 2))))
+    (local.set $row (i32.add (local.get $row) (i32.const 1)))
+    (br_if $lr (i32.lt_s (local.get $row) (local.get $n))))
+  ;; M[s][t] = sum_j A[s n + 2j + t] phi_j
+  (call $r_mst (local.get $s) (i32.const 0) (i32.const 0)) (call $r_mst (local.get $s) (i32.const 0) (i32.const 1))
+  (call $r_mst (local.get $s) (i32.const 1) (i32.const 0)) (call $r_mst (local.get $s) (i32.const 1) (i32.const 1))
+  (local.set $m7) (local.set $m6) (local.set $m5) (local.set $m4) (local.set $m3) (local.set $m2) (local.set $m1) (local.set $m0)
+  ;; core = m2_add(m2_scale(M, (c c, 0)), m2_scale(sn M sn, (tp, 0)))
+  (call $r_m2add
+    (call $r_m2scale (local.get $m0) (local.get $m1) (local.get $m2) (local.get $m3) (local.get $m4) (local.get $m5) (local.get $m6) (local.get $m7)
+                     (f64.mul (local.get $c) (local.get $c)))
+    (call $r_m2scale (call $r_sxs (local.get $s) (local.get $m0) (local.get $m1) (local.get $m2) (local.get $m3) (local.get $m4) (local.get $m5) (local.get $m6) (local.get $m7))
+                     (local.get $tp)))
+  (local.set $k7) (local.set $k6) (local.set $k5) (local.set $k4) (local.set $k3) (local.set $k2) (local.set $k1) (local.set $k0)
+  ;; rho[r][col] = (rho - (pr + rp).scale(c)) + ppp
+  (local.set $i (i32.const 0))
+  (loop $ei1
+    (local.set $p (call $r_phi (local.get $s) (local.get $i)))
+    (local.set $pir (f64.load (local.get $p))) (local.set $pii (f64.load offset=8 (local.get $p)))
+    (local.set $si (i32.const 0))
+    (loop $es
+      (local.set $r (i32.add (i32.shl (local.get $i) (i32.const 1)) (local.get $si)))
+      (local.set $j (i32.const 0))
+      (loop $ej
+        (local.set $p (call $r_phi (local.get $s) (local.get $j)))
+        (local.set $pjr (f64.load (local.get $p))) (local.set $pji (f64.neg (f64.load offset=8 (local.get $p))))
+        (local.set $t (i32.const 0))
+        (loop $et
+          (local.set $col (i32.add (i32.shl (local.get $j) (i32.const 1)) (local.get $t)))
+          ;; pr = phi_i * A[s n + col]
+          (local.set $p (i32.add (i32.add (local.get $s) (i32.const 0x4000)) (i32.shl (i32.add (i32.mul (local.get $si) (local.get $n)) (local.get $col)) (i32.const 4))))
+          (call $sx_cmul (local.get $pir) (local.get $pii) (f64.load (local.get $p)) (f64.load offset=8 (local.get $p)))
+          (local.set $pri) (local.set $prr)
+          ;; rp = BM[r 2 + t] * conj(phi_j)
+          (local.set $p (i32.add (i32.add (local.get $s) (i32.const 0x5000)) (i32.shl (i32.add (i32.shl (local.get $r) (i32.const 1)) (local.get $t)) (i32.const 4))))
+          (call $sx_cmul (f64.load (local.get $p)) (f64.load offset=8 (local.get $p)) (local.get $pjr) (local.get $pji))
+          (local.set $rpi) (local.set $rpr)
+          ;; ppp = (phi_i * core[s][t]) * conj(phi_j)
+          (call $sx_cmul (local.get $pir) (local.get $pii)
+            (select (select (local.get $k0) (local.get $k2) (i32.eqz (local.get $t))) (select (local.get $k4) (local.get $k6) (i32.eqz (local.get $t))) (i32.eqz (local.get $si)))
+            (select (select (local.get $k1) (local.get $k3) (i32.eqz (local.get $t))) (select (local.get $k5) (local.get $k7) (i32.eqz (local.get $t))) (i32.eqz (local.get $si))))
+          (local.set $qi) (local.set $qr)
+          (call $sx_cmul (local.get $qr) (local.get $qi) (local.get $pjr) (local.get $pji))
+          (local.set $ei) (local.set $er)
+          (local.set $q (call $r_rho (local.get $s) (local.get $r) (local.get $col)))
+          (f64.store (local.get $q) (f64.add (f64.sub (f64.load (local.get $q)) (f64.mul (f64.add (local.get $prr) (local.get $rpr)) (local.get $c))) (local.get $er)))
+          (f64.store offset=8 (local.get $q) (f64.add (f64.sub (f64.load offset=8 (local.get $q)) (f64.mul (f64.add (local.get $pri) (local.get $rpi)) (local.get $c))) (local.get $ei)))
+          (local.set $t (i32.add (local.get $t) (i32.const 1)))
+          (br_if $et (i32.lt_s (local.get $t) (i32.const 2))))
+        (local.set $j (i32.add (local.get $j) (i32.const 1)))
+        (br_if $ej (i32.lt_s (local.get $j) (local.get $nq))))
+      (local.set $si (i32.add (local.get $si) (i32.const 1)))
+      (br_if $es (i32.lt_s (local.get $si) (i32.const 2))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br_if $ei1 (i32.lt_s (local.get $i) (local.get $nq)))))
+
+;; M[s][t] = sum_j A[s n + 2j + t] * phi_j
+(func $r_mst (param $s i32) (param $si i32) (param $t i32) (result f64 f64)
+  (local $n i32) (local $nq i32) (local $j i32) (local $p i32) (local $q i32) (local $ar f64) (local $ai f64) (local $xr f64) (local $xi f64)
+  (local.set $n (i32.load offset=16 (local.get $s)))
+  (local.set $nq (i32.load offset=12 (local.get $s)))
+  (loop $l
+    (local.set $p (i32.add (i32.add (local.get $s) (i32.const 0x4000)) (i32.shl (i32.add (i32.mul (local.get $si) (local.get $n)) (i32.add (i32.shl (local.get $j) (i32.const 1)) (local.get $t))) (i32.const 4))))
+    (local.set $q (call $r_phi (local.get $s) (local.get $j)))
+    (call $sx_cmul (f64.load (local.get $p)) (f64.load offset=8 (local.get $p)) (f64.load (local.get $q)) (f64.load offset=8 (local.get $q)))
+    (local.set $xi) (local.set $xr)
+    (local.set $ar (f64.add (local.get $ar) (local.get $xr))) (local.set $ai (f64.add (local.get $ai) (local.get $xi)))
+    (local.set $j (i32.add (local.get $j) (i32.const 1)))
+    (br_if $l (i32.lt_s (local.get $j) (local.get $nq))))
+  (local.get $ar) (local.get $ai))
+
+;; Block::read, Global and Diluted: out = m2_add(m2_scale(blk, 1 - w), m2_scale(g, w)), g = m2_add(m2_scale(blk, al), m2_scale(sn blk sn, be))
+(func $r_read_g (param $s i32) (param $ch i32) (param $h f64)
+  (local $nq i32) (local $i i32) (local $j i32) (local $e f64) (local $al f64) (local $be f64) (local $w f64)
+  (local $b0 f64) (local $b1 f64) (local $b2 f64) (local $b3 f64) (local $b4 f64) (local $b5 f64) (local $b6 f64) (local $b7 f64)
+  (local $g0 f64) (local $g1 f64) (local $g2 f64) (local $g3 f64) (local $g4 f64) (local $g5 f64) (local $g6 f64) (local $g7 f64)
+  (local.set $nq (i32.load offset=12 (local.get $s)))
+  (local.set $e (call $a_exp (f64.neg (local.get $h))))
+  (local.set $al (f64.div (f64.add (f64.const 1.0) (local.get $e)) (f64.const 2.0)))
+  (local.set $be (f64.div (f64.sub (f64.const 1.0) (local.get $e)) (f64.const 2.0)))
+  (local.set $w (select (f64.const 1.0) (f64.div (f64.const 1.0) (f64.mul (f64.const 2.0) (f64.convert_i32_s (i32.load offset=8 (local.get $s))))) (i32.eq (local.get $ch) (i32.const 1))))
+  (loop $li
+    (local.set $j (i32.const 0))
+    (loop $lj
+      (call $r_blk (local.get $s) (local.get $i) (local.get $j))
+      (local.set $b7) (local.set $b6) (local.set $b5) (local.set $b4) (local.set $b3) (local.set $b2) (local.set $b1) (local.set $b0)
+      (call $r_m2add
+        (call $r_m2scale (local.get $b0) (local.get $b1) (local.get $b2) (local.get $b3) (local.get $b4) (local.get $b5) (local.get $b6) (local.get $b7) (local.get $al))
+        (call $r_m2scale (call $r_sxs (local.get $s) (local.get $b0) (local.get $b1) (local.get $b2) (local.get $b3) (local.get $b4) (local.get $b5) (local.get $b6) (local.get $b7)) (local.get $be)))
+      (local.set $g7) (local.set $g6) (local.set $g5) (local.set $g4) (local.set $g3) (local.set $g2) (local.set $g1) (local.set $g0)
+      (call $r_m2add
+        (call $r_m2scale (local.get $b0) (local.get $b1) (local.get $b2) (local.get $b3) (local.get $b4) (local.get $b5) (local.get $b6) (local.get $b7) (f64.sub (f64.const 1.0) (local.get $w)))
+        (call $r_m2scale (local.get $g0) (local.get $g1) (local.get $g2) (local.get $g3) (local.get $g4) (local.get $g5) (local.get $g6) (local.get $g7) (local.get $w)))
+      (call $r_blk_store (local.get $s) (local.get $i) (local.get $j))
+      (local.set $j (i32.add (local.get $j) (i32.const 1)))
+      (br_if $lj (i32.lt_s (local.get $j) (local.get $nq))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br_if $li (i32.lt_s (local.get $i) (local.get $nq)))))
+
+(func $sxr_read_s (param $s i32) (param $ch i32) (param $sigma2 i32) (param $h f64) (result i32)
+  (if (i32.eqz (call $r_ch_ok (local.get $ch))) (then (return (call $r_refuse (local.get $s)))))
+  (if (i32.or (i32.eqz (i32.load offset=28 (local.get $s))) (i32.eqz (i32.load offset=32 (local.get $s)))) (then (return (call $r_refuse (local.get $s)))))
+  (if (i32.eqz (i32.and (call $r_fin (local.get $h)) (f64.ge (local.get $h) (f64.const 0.0)))) (then (return (call $r_refuse (local.get $s)))))
+  (if (i32.and (i32.eqz (local.get $ch)) (i32.eqz (call $r_sig_ok (local.get $sigma2)))) (then (return (call $r_refuse (local.get $s)))))
+  (if (i32.eqz (local.get $ch))
+    (then (call $r_read_a (local.get $s) (local.get $sigma2) (local.get $h)))
+    (else (call $r_read_g (local.get $s) (local.get $ch) (local.get $h))))
+  (i32.store offset=36 (local.get $s) (i32.const 0))
+  (i32.const 1))
+
+;; P's entry (r, c): phi_i conj(phi_j) on equal spins (r = 2i + s, c = 2j + s), +0 off them
+(func $r_pent (param $s i32) (param $r i32) (param $c i32) (result f64 f64)
+  (local $p i32) (local $q i32)
+  (if (i32.ne (i32.and (local.get $r) (i32.const 1)) (i32.and (local.get $c) (i32.const 1))) (then (return (f64.const 0.0) (f64.const 0.0))))
+  (local.set $p (call $r_phi (local.get $s) (i32.shr_u (local.get $r) (i32.const 1))))
+  (local.set $q (call $r_phi (local.get $s) (i32.shr_u (local.get $c) (i32.const 1))))
+  (call $sx_cmul (f64.load (local.get $p)) (f64.load offset=8 (local.get $p)) (f64.load (local.get $q)) (f64.neg (f64.load offset=8 (local.get $q)))))
+
+;; sfull's entry (r, c): sn[s][t] where r = 2i + s, c = 2i + t; +0 elsewhere
+(func $r_sent (param $s i32) (param $r i32) (param $c i32) (result f64 f64)
+  (local $a0 f64) (local $a1 f64) (local $a2 f64) (local $a3 f64) (local $a4 f64) (local $a5 f64) (local $a6 f64) (local $a7 f64) (local $st i32)
+  (if (i32.ne (i32.shr_u (local.get $r) (i32.const 1)) (i32.shr_u (local.get $c) (i32.const 1))) (then (return (f64.const 0.0) (f64.const 0.0))))
+  (call $r_sn (local.get $s))
+  (local.set $a7) (local.set $a6) (local.set $a5) (local.set $a4) (local.set $a3) (local.set $a2) (local.set $a1) (local.set $a0)
+  (local.set $st (i32.or (i32.shl (i32.and (local.get $r) (i32.const 1)) (i32.const 1)) (i32.and (local.get $c) (i32.const 1))))
+  (select (select (local.get $a0) (local.get $a2) (i32.eqz (local.get $st))) (select (local.get $a4) (local.get $a6) (i32.eq (local.get $st) (i32.const 2))) (i32.lt_u (local.get $st) (i32.const 2)))
+  (select (select (local.get $a1) (local.get $a3) (i32.eqz (local.get $st))) (select (local.get $a5) (local.get $a7) (i32.eq (local.get $st) (i32.const 2))) (i32.lt_u (local.get $st) (i32.const 2))))
+
+;; PS entry (i, k) = sum_m p[i][m] sfull[m][k], the skip on p's entry; SP entry (k, j) = sum_m sfull[k][m] p[m][j], the skip on sfull's
+(func $r_ps (param $s i32) (param $i i32) (param $k i32) (result f64 f64)
+  (local $n i32) (local $m i32) (local $xr f64) (local $xi f64) (local $yr f64) (local $yi f64) (local $ar f64) (local $ai f64)
+  (local.set $n (i32.load offset=16 (local.get $s)))
+  (loop $l
+    (call $r_pent (local.get $s) (local.get $i) (local.get $m)) (local.set $xi) (local.set $xr)
+    (if (i32.eqz (i32.and (f64.eq (local.get $xr) (f64.const 0.0)) (f64.eq (local.get $xi) (f64.const 0.0))))
+      (then
+        (call $r_sent (local.get $s) (local.get $m) (local.get $k)) (local.set $yi) (local.set $yr)
+        (call $sx_cmul (local.get $xr) (local.get $xi) (local.get $yr) (local.get $yi)) (local.set $yi) (local.set $yr)
+        (local.set $ar (f64.add (local.get $ar) (local.get $yr))) (local.set $ai (f64.add (local.get $ai) (local.get $yi)))))
+    (local.set $m (i32.add (local.get $m) (i32.const 1)))
+    (br_if $l (i32.lt_s (local.get $m) (local.get $n))))
+  (local.get $ar) (local.get $ai))
+(func $r_sp (param $s i32) (param $k i32) (param $j i32) (result f64 f64)
+  (local $n i32) (local $m i32) (local $xr f64) (local $xi f64) (local $yr f64) (local $yi f64) (local $ar f64) (local $ai f64)
+  (local.set $n (i32.load offset=16 (local.get $s)))
+  (loop $l
+    (call $r_sent (local.get $s) (local.get $k) (local.get $m)) (local.set $xi) (local.set $xr)
+    (if (i32.eqz (i32.and (f64.eq (local.get $xr) (f64.const 0.0)) (f64.eq (local.get $xi) (f64.const 0.0))))
+      (then
+        (call $r_pent (local.get $s) (local.get $m) (local.get $j)) (local.set $yi) (local.set $yr)
+        (call $sx_cmul (local.get $xr) (local.get $xi) (local.get $yr) (local.get $yi)) (local.set $yi) (local.set $yr)
+        (local.set $ar (f64.add (local.get $ar) (local.get $yr))) (local.set $ai (f64.add (local.get $ai) (local.get $yi)))))
+    (local.set $m (i32.add (local.get $m) (i32.const 1)))
+    (br_if $l (i32.lt_s (local.get $m) (local.get $n))))
+  (local.get $ar) (local.get $ai))
+
+;; dst += x * (row of a matrix): for j: dst[i][j] += x * y(kk, j). kind 0: y = RHO; kind 1: y = P (r_pent); kind 2: y = SP (r_sp)
+(func $r_axpy (param $s i32) (param $dst i32) (param $i i32) (param $kk i32) (param $xr f64) (param $xi f64) (param $kind i32)
+  (local $n i32) (local $j i32) (local $yr f64) (local $yi f64) (local $p i32) (local $tr f64) (local $ti f64)
+  (local.set $n (i32.load offset=16 (local.get $s)))
+  (loop $l
+    (if (i32.eqz (local.get $kind))
+      (then (local.set $p (call $r_rho (local.get $s) (local.get $kk) (local.get $j))) (local.set $yr (f64.load (local.get $p))) (local.set $yi (f64.load offset=8 (local.get $p))))
+      (else (if (i32.eq (local.get $kind) (i32.const 1))
+        (then (call $r_pent (local.get $s) (local.get $kk) (local.get $j)) (local.set $yi) (local.set $yr))
+        (else (call $r_sp (local.get $s) (local.get $kk) (local.get $j)) (local.set $yi) (local.set $yr)))))
+    (call $sx_cmul (local.get $xr) (local.get $xi) (local.get $yr) (local.get $yi)) (local.set $ti) (local.set $tr)
+    (local.set $p (i32.add (local.get $dst) (i32.shl (i32.add (i32.mul (local.get $i) (local.get $n)) (local.get $j)) (i32.const 4))))
+    (f64.store (local.get $p) (f64.add (f64.load (local.get $p)) (local.get $tr)))
+    (f64.store offset=8 (local.get $p) (f64.add (f64.load offset=8 (local.get $p)) (local.get $ti)))
+    (local.set $j (i32.add (local.get $j) (i32.const 1)))
+    (br_if $l (i32.lt_s (local.get $j) (local.get $n)))))
+
+;; Block::read_deriv, channel A, by section 3's schedule
+(func $r_deriv_a (param $s i32) (param $sigma2 i32)
+  (local $n i32) (local $i i32) (local $kk i32) (local $xr f64) (local $xi f64) (local $p i32) (local $q i32) (local $bytes i32)
+  (local $t1 i32) (local $t2 i32) (local $out i32)
+  (local.set $n (i32.load offset=16 (local.get $s)))
+  (local.set $t1 (i32.add (local.get $s) (i32.const 0x90000)))
+  (local.set $t2 (i32.add (local.get $s) (i32.const 0xD0000)))
+  (local.set $out (i32.add (local.get $s) (i32.const 0x50000)))
+  (local.set $bytes (i32.shl (i32.mul (local.get $n) (local.get $n)) (i32.const 4)))
+  (call $r_phi_set (local.get $s) (local.get $sigma2))
+  (call $r_zero (local.get $t1) (local.get $bytes))
+  (call $r_zero (local.get $t2) (local.get $bytes))
+  (call $r_zero (local.get $out) (local.get $bytes))
+  ;; 1. T1 = P rho (skip on P's entry); T2 = rho P (skip on rho's entry)
+  (loop $a1
+    (local.set $kk (i32.const 0))
+    (loop $a2
+      (call $r_pent (local.get $s) (local.get $i) (local.get $kk)) (local.set $xi) (local.set $xr)
+      (if (i32.eqz (i32.and (f64.eq (local.get $xr) (f64.const 0.0)) (f64.eq (local.get $xi) (f64.const 0.0))))
+        (then (call $r_axpy (local.get $s) (local.get $t1) (local.get $i) (local.get $kk) (local.get $xr) (local.get $xi) (i32.const 0))))
+      (local.set $p (call $r_rho (local.get $s) (local.get $i) (local.get $kk)))
+      (local.set $xr (f64.load (local.get $p))) (local.set $xi (f64.load offset=8 (local.get $p)))
+      (if (i32.eqz (i32.and (f64.eq (local.get $xr) (f64.const 0.0)) (f64.eq (local.get $xi) (f64.const 0.0))))
+        (then (call $r_axpy (local.get $s) (local.get $t2) (local.get $i) (local.get $kk) (local.get $xr) (local.get $xi) (i32.const 1))))
+      (local.set $kk (i32.add (local.get $kk) (i32.const 1)))
+      (br_if $a2 (i32.lt_s (local.get $kk) (local.get $n))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br_if $a1 (i32.lt_s (local.get $i) (local.get $n))))
+  ;; 2. T1 = T1 + T2
+  (local.set $i (i32.const 0))
+  (loop $b
+    (local.set $p (i32.add (local.get $t1) (i32.shl (local.get $i) (i32.const 3))))
+    (f64.store (local.get $p) (f64.add (f64.load (local.get $p)) (f64.load (i32.add (local.get $t2) (i32.shl (local.get $i) (i32.const 3))))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br_if $b (i32.lt_s (local.get $i) (i32.shl (i32.mul (local.get $n) (local.get $n)) (i32.const 1)))))
+  ;; 3. T2 = (P S) rho, the skip on PS's entry
+  (call $r_zero (local.get $t2) (local.get $bytes))
+  (local.set $i (i32.const 0))
+  (loop $c1
+    (local.set $kk (i32.const 0))
+    (loop $c2
+      (call $r_ps (local.get $s) (local.get $i) (local.get $kk)) (local.set $xi) (local.set $xr)
+      (if (i32.eqz (i32.and (f64.eq (local.get $xr) (f64.const 0.0)) (f64.eq (local.get $xi) (f64.const 0.0))))
+        (then (call $r_axpy (local.get $s) (local.get $t2) (local.get $i) (local.get $kk) (local.get $xr) (local.get $xi) (i32.const 0))))
+      (local.set $kk (i32.add (local.get $kk) (i32.const 1)))
+      (br_if $c2 (i32.lt_s (local.get $kk) (local.get $n))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br_if $c1 (i32.lt_s (local.get $i) (local.get $n))))
+  ;; 4. OUT = T2 (S P), the skip on T2's entry
+  (local.set $i (i32.const 0))
+  (loop $d1
+    (local.set $kk (i32.const 0))
+    (loop $d2
+      (local.set $p (call $r_t2 (local.get $s) (local.get $i) (local.get $kk)))
+      (local.set $xr (f64.load (local.get $p))) (local.set $xi (f64.load offset=8 (local.get $p)))
+      (if (i32.eqz (i32.and (f64.eq (local.get $xr) (f64.const 0.0)) (f64.eq (local.get $xi) (f64.const 0.0))))
+        (then (call $r_axpy (local.get $s) (local.get $out) (local.get $i) (local.get $kk) (local.get $xr) (local.get $xi) (i32.const 2))))
+      (local.set $kk (i32.add (local.get $kk) (i32.const 1)))
+      (br_if $d2 (i32.lt_s (local.get $kk) (local.get $n))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br_if $d1 (i32.lt_s (local.get $i) (local.get $n))))
+  ;; 5. OUT = OUT - T1.scale(0.5)
+  (local.set $i (i32.const 0))
+  (loop $e
+    (local.set $p (i32.add (local.get $out) (i32.shl (local.get $i) (i32.const 3))))
+    (f64.store (local.get $p) (f64.sub (f64.load (local.get $p)) (f64.mul (f64.load (i32.add (local.get $t1) (i32.shl (local.get $i) (i32.const 3)))) (f64.const 0.5))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br_if $e (i32.lt_s (local.get $i) (i32.shl (i32.mul (local.get $n) (local.get $n)) (i32.const 1))))))
+
+;; Block::read_deriv, Global and Diluted: out[(2i+s)][(2j+t)] = (ss[s][t] - blk[s][t]).scale(0.5 w)
+(func $r_deriv_g (param $s i32) (param $ch i32)
+  (local $nq i32) (local $i i32) (local $j i32) (local $w f64) (local $hw f64) (local $p i32) (local $q i32)
+  (local $b0 f64) (local $b1 f64) (local $b2 f64) (local $b3 f64) (local $b4 f64) (local $b5 f64) (local $b6 f64) (local $b7 f64)
+  (local $x0 f64) (local $x1 f64) (local $x2 f64) (local $x3 f64) (local $x4 f64) (local $x5 f64) (local $x6 f64) (local $x7 f64)
+  (local.set $nq (i32.load offset=12 (local.get $s)))
+  (local.set $w (select (f64.const 1.0) (f64.div (f64.const 1.0) (f64.mul (f64.const 2.0) (f64.convert_i32_s (i32.load offset=8 (local.get $s))))) (i32.eq (local.get $ch) (i32.const 1))))
+  (local.set $hw (f64.mul (f64.const 0.5) (local.get $w)))
+  (loop $li
+    (local.set $j (i32.const 0))
+    (loop $lj
+      (call $r_blk (local.get $s) (local.get $i) (local.get $j))
+      (local.set $b7) (local.set $b6) (local.set $b5) (local.set $b4) (local.set $b3) (local.set $b2) (local.set $b1) (local.set $b0)
+      (call $r_sxs (local.get $s) (local.get $b0) (local.get $b1) (local.get $b2) (local.get $b3) (local.get $b4) (local.get $b5) (local.get $b6) (local.get $b7))
+      (local.set $x7) (local.set $x6) (local.set $x5) (local.set $x4) (local.set $x3) (local.set $x2) (local.set $x1) (local.set $x0)
+      (local.set $p (call $r_out (local.get $s) (i32.shl (local.get $i) (i32.const 1)) (i32.shl (local.get $j) (i32.const 1))))
+      (local.set $q (call $r_out (local.get $s) (i32.add (i32.shl (local.get $i) (i32.const 1)) (i32.const 1)) (i32.shl (local.get $j) (i32.const 1))))
+      (f64.store offset=0 (local.get $p) (f64.mul (f64.sub (local.get $x0) (local.get $b0)) (local.get $hw)))
+      (f64.store offset=8 (local.get $p) (f64.mul (f64.sub (local.get $x1) (local.get $b1)) (local.get $hw)))
+      (f64.store offset=16 (local.get $p) (f64.mul (f64.sub (local.get $x2) (local.get $b2)) (local.get $hw)))
+      (f64.store offset=24 (local.get $p) (f64.mul (f64.sub (local.get $x3) (local.get $b3)) (local.get $hw)))
+      (f64.store offset=0 (local.get $q) (f64.mul (f64.sub (local.get $x4) (local.get $b4)) (local.get $hw)))
+      (f64.store offset=8 (local.get $q) (f64.mul (f64.sub (local.get $x5) (local.get $b5)) (local.get $hw)))
+      (f64.store offset=16 (local.get $q) (f64.mul (f64.sub (local.get $x6) (local.get $b6)) (local.get $hw)))
+      (f64.store offset=24 (local.get $q) (f64.mul (f64.sub (local.get $x7) (local.get $b7)) (local.get $hw)))
+      (local.set $j (i32.add (local.get $j) (i32.const 1)))
+      (br_if $lj (i32.lt_s (local.get $j) (local.get $nq))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br_if $li (i32.lt_s (local.get $i) (local.get $nq)))))
+
+(func $sxr_deriv_s (param $s i32) (param $ch i32) (param $sigma2 i32) (result i32)
+  (if (i32.eqz (call $r_ch_ok (local.get $ch))) (then (return (call $r_refuse (local.get $s)))))
+  (if (i32.or (i32.eqz (i32.load offset=28 (local.get $s))) (i32.eqz (i32.load offset=32 (local.get $s)))) (then (return (call $r_refuse (local.get $s)))))
+  (if (i32.and (i32.eqz (local.get $ch)) (i32.eqz (call $r_sig_ok (local.get $sigma2)))) (then (return (call $r_refuse (local.get $s)))))
+  (if (i32.eqz (local.get $ch))
+    (then (call $r_deriv_a (local.get $s) (local.get $sigma2)))
+    (else (call $r_deriv_g (local.get $s) (local.get $ch))))
+  (i32.store offset=36 (local.get $s) (i32.const 1))
+  (i32.const 1))
+
+(func $sxr_fid_out_s (param $s i32) (result f64)
+  (if (i32.or (i32.eqz (i32.load offset=28 (local.get $s))) (i32.eqz (i32.load offset=36 (local.get $s))))
+    (then (drop (call $r_refuse (local.get $s))) (return (f64.const -1.0))))
+  (call $r_fid (local.get $s) (i32.add (local.get $s) (i32.const 0x50000))))
+
+;; Block::kraus_period_vec on VEC, in place: a = (phi^dag (x) I) v first; then each pair from its own old entries and a; then B_j
+(func $sxr_branch_s (param $s i32) (param $i i32) (param $sigma2 i32) (param $h f64) (result i32)
+  (local $nq i32) (local $j i32) (local $tp f64) (local $c f64) (local $st f64) (local $p i32) (local $q i32)
+  (local $a0r f64) (local $a0i f64) (local $a1r f64) (local $a1i f64) (local $xr f64) (local $xi f64)
+  (local $s0r f64) (local $s0i f64) (local $s1r f64) (local $s1i f64) (local $o0r f64) (local $o0i f64) (local $o1r f64) (local $o1i f64)
+  (local $n0 f64) (local $n1 f64) (local $n2 f64) (local $n3 f64) (local $n4 f64) (local $n5 f64) (local $n6 f64) (local $n7 f64)
+  (if (i32.eqz (i32.load offset=28 (local.get $s))) (then (return (call $r_refuse (local.get $s)))))
+  (if (i32.eqz (i32.or (i32.eqz (local.get $i)) (i32.eq (local.get $i) (i32.const 1)))) (then (return (call $r_refuse (local.get $s)))))
+  (if (i32.eqz (i32.and (call $r_fin (local.get $h)) (f64.ge (local.get $h) (f64.const 0.0)))) (then (return (call $r_refuse (local.get $s)))))
+  (if (i32.eqz (call $r_sig_ok (local.get $sigma2))) (then (return (call $r_refuse (local.get $s)))))
+  (local.set $nq (i32.load offset=12 (local.get $s)))
+  (local.set $tp (call $r_tp (local.get $h)))
+  (call $r_phi_set (local.get $s) (local.get $sigma2))
+  (loop $la
+    (local.set $p (call $r_phi (local.get $s) (local.get $j)))
+    (local.set $q (call $r_vec (local.get $s) (i32.shl (local.get $j) (i32.const 1))))
+    (call $sx_cmul (f64.load (local.get $p)) (f64.neg (f64.load offset=8 (local.get $p))) (f64.load (local.get $q)) (f64.load offset=8 (local.get $q)))
+    (local.set $xi) (local.set $xr)
+    (local.set $a0r (f64.add (local.get $a0r) (local.get $xr))) (local.set $a0i (f64.add (local.get $a0i) (local.get $xi)))
+    (call $sx_cmul (f64.load (local.get $p)) (f64.neg (f64.load offset=8 (local.get $p))) (f64.load offset=16 (local.get $q)) (f64.load offset=24 (local.get $q)))
+    (local.set $xi) (local.set $xr)
+    (local.set $a1r (f64.add (local.get $a1r) (local.get $xr))) (local.set $a1i (f64.add (local.get $a1i) (local.get $xi)))
+    (local.set $j (i32.add (local.get $j) (i32.const 1)))
+    (br_if $la (i32.lt_s (local.get $j) (local.get $nq))))
+  (local.set $c (f64.sub (f64.const 1.0) (f64.sqrt (f64.sub (f64.const 1.0) (local.get $tp)))))
+  (local.set $st (f64.sqrt (local.get $tp)))
+  (call $r_sn (local.get $s))
+  (local.set $n7) (local.set $n6) (local.set $n5) (local.set $n4) (local.set $n3) (local.set $n2) (local.set $n1) (local.set $n0)
+  ;; sa = [sn00 a0 + sn01 a1, sn10 a0 + sn11 a1]
+  (call $r_ent (local.get $n0) (local.get $n1) (local.get $a0r) (local.get $a0i) (local.get $n2) (local.get $n3) (local.get $a1r) (local.get $a1i))
+  (local.set $s0i) (local.set $s0r)
+  (call $r_ent (local.get $n4) (local.get $n5) (local.get $a0r) (local.get $a0i) (local.get $n6) (local.get $n7) (local.get $a1r) (local.get $a1i))
+  (local.set $s1i) (local.set $s1r)
+  (local.set $j (i32.const 0))
+  (loop $lb
+    (local.set $p (call $r_phi (local.get $s) (local.get $j)))
+    (local.set $q (call $r_vec (local.get $s) (i32.shl (local.get $j) (i32.const 1))))
+    (if (i32.eqz (local.get $i))
+      (then
+        ;; out = v - (phi_j a_s).scale(c)
+        (call $sx_cmul (f64.load (local.get $p)) (f64.load offset=8 (local.get $p)) (local.get $a0r) (local.get $a0i)) (local.set $xi) (local.set $xr)
+        (local.set $o0r (f64.sub (f64.load (local.get $q)) (f64.mul (local.get $xr) (local.get $c))))
+        (local.set $o0i (f64.sub (f64.load offset=8 (local.get $q)) (f64.mul (local.get $xi) (local.get $c))))
+        (call $sx_cmul (f64.load (local.get $p)) (f64.load offset=8 (local.get $p)) (local.get $a1r) (local.get $a1i)) (local.set $xi) (local.set $xr)
+        (local.set $o1r (f64.sub (f64.load offset=16 (local.get $q)) (f64.mul (local.get $xr) (local.get $c))))
+        (local.set $o1i (f64.sub (f64.load offset=24 (local.get $q)) (f64.mul (local.get $xi) (local.get $c)))))
+      (else
+        ;; out = (phi_j sa_s).scale(sqrt(tp))
+        (call $sx_cmul (f64.load (local.get $p)) (f64.load offset=8 (local.get $p)) (local.get $s0r) (local.get $s0i)) (local.set $xi) (local.set $xr)
+        (local.set $o0r (f64.mul (local.get $xr) (local.get $st))) (local.set $o0i (f64.mul (local.get $xi) (local.get $st)))
+        (call $sx_cmul (f64.load (local.get $p)) (f64.load offset=8 (local.get $p)) (local.get $s1r) (local.get $s1i)) (local.set $xi) (local.set $xr)
+        (local.set $o1r (f64.mul (local.get $xr) (local.get $st))) (local.set $o1i (f64.mul (local.get $xi) (local.get $st)))))
+    ;; B_j x: (b00 x0 + b01 x1, b10 x0 + b11 x1)
+    (local.set $p (call $r_bq (local.get $s) (local.get $j)))
+    (call $r_ent (f64.load offset=0 (local.get $p)) (f64.load offset=8 (local.get $p)) (local.get $o0r) (local.get $o0i)
+                 (f64.load offset=16 (local.get $p)) (f64.load offset=24 (local.get $p)) (local.get $o1r) (local.get $o1i))
+    (local.set $xi) (local.set $xr)
+    (call $r_ent (f64.load offset=32 (local.get $p)) (f64.load offset=40 (local.get $p)) (local.get $o0r) (local.get $o0i)
+                 (f64.load offset=48 (local.get $p)) (f64.load offset=56 (local.get $p)) (local.get $o1r) (local.get $o1i))
+    (local.set $o1i) (local.set $o1r)
+    (f64.store offset=0 (local.get $q) (local.get $xr)) (f64.store offset=8 (local.get $q) (local.get $xi))
+    (f64.store offset=16 (local.get $q) (local.get $o1r)) (f64.store offset=24 (local.get $q) (local.get $o1i))
+    (local.set $j (i32.add (local.get $j) (i32.const 1)))
+    (br_if $lb (i32.lt_s (local.get $j) (local.get $nq))))
+  (i32.const 1))
+
+(func (export "sxr_read") (param $ch i32) (param $sigma2 i32) (param $h f64) (result i32)
+  (call $sxr_read_s (global.get $HEADR) (local.get $ch) (local.get $sigma2) (local.get $h)))
+(func (export "sxr_deriv") (param $ch i32) (param $sigma2 i32) (result i32)
+  (call $sxr_deriv_s (global.get $HEADR) (local.get $ch) (local.get $sigma2)))
+(func (export "sxr_fid_out") (result f64) (call $sxr_fid_out_s (global.get $HEADR)))
+(func (export "sxr_branch") (param $i i32) (param $sigma2 i32) (param $h f64) (result i32)
+  (call $sxr_branch_s (global.get $HEADR) (local.get $i) (local.get $sigma2) (local.get $h)))

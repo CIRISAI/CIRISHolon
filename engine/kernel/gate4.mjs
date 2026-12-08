@@ -367,7 +367,7 @@ runs.forEach((r, c) => {
 // ---- A8 -------------------------------------------------------------------------
 if (importCount !== 0) fail('A8', `module declares ${importCount} imports`);
 const pagesAfter = mem.buffer.byteLength / 65536;
-if (pagesBefore !== 508 || pagesAfter !== 508) fail('A8', `memory pages before=${pagesBefore} after=${pagesAfter}, want 508`);
+if (pagesBefore !== 525 || pagesAfter !== 525) fail('A8', `memory pages before=${pagesBefore} after=${pagesAfter}, want 525`);
 if (ledgerCount() > 255) fail('A8', `ledger_count=${ledgerCount()} reached the trap`);
 
 // ---- report -------------------------------------------------------------------

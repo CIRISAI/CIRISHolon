@@ -524,3 +524,48 @@ requests (read-a 11,664, read-b 4,240), every call accepted, no refusal.
     the count are red: **caught**.
 
 Runs are in `s1x_runs/lane_r/step6_kernel_read-a.txt`, `step6_kernel_read-b.txt.gz` and `step6_plants.txt`.
+
+### Step R6 on the device: GREEN
+
+All 15,904 records of the kernel's run went through the device lane, one segment a record, at `sxr` PTX `4a444cec` (the XR6 build).
+Every one equals the kernel's answer bit for bit: the fidelity series and `PHI` word for word, and `RHO` by the device's FNV
+digest against the digest of the kernel's words. Every call was accepted, with no flag and no refusal. The host printed both stages
+from the device's table (its `R` answers carry the kernel's words, admitted only where the digests were equal). The printouts are
+**byte-identical to the kernel's**, so every row, bar and plant of XR3 (1) reads the same on the device.
+
+**Thermal.** The run was made in three parts. The 83 C watchdog stopped the first at 14,336 records and the second at 392, every
+record before each stop equal. The last 1,176 were run in 12 slices of 98, each started at or below 75 C, and every slice was
+equal. No temperature mark was moved. Log: `s1x_runs/lane_r/step6_device.txt`.
+
+## Step R7: campaign 131's referee stage, written and bound by digest: DONE
+
+The referee stage `holon-kernel-ref/examples/br1ref.rs`, its Node host `gate_s1x/br1_host.mjs` and the lane's runner
+`gate_s1x/mr1_run.mjs` are bound by sha256 at `49f61e95` by BREAK-RANK-ONE-1 amendment 1 (`2458a2e8` on main, merged
+`bcf9b277`). The same amendment replaces G-PIN's plant, which could not be built, with carrier X.
+
+The checks off the campaign's point were:
+- `L = 9`, 8 beats: 3,240 `B` and `D` requests bit-equal between the WebAssembly kernel and walkr's kernel mode, and within
+  `5.44e-15` of the frozen referee.
+- Carrier X: 1,620 requests, bit-equal between the same two.
+
+The campaign's gates belong to the campaign.
+
+## Lane R's outcome: (a), certified with the device
+
+Read under amendment 2, section 9, with amendments 3 and 4:
+
+- **Bits:**
+  - XR1 green: trig 1928, block 792, read 2792 and refuse 28, every call as pinned.
+  - XR2 (a) green, and XR2 (b) green with its largest ratio `4.76e-2`.
+  - XR3(0) green; XR3 (1) green on the kernel and on the device (step R6); XR4 green.
+  - Every plant of XR1 to XR4 caught: XR-P1 to P10, P12, P19, P23 and P24.
+- **The device:**
+  - The PTX gate green under amendment 3.
+  - XR0, XR0e (9,046,428 arguments), XR0r (0 of `2^22` differing) and XR6 (5,540 calls, six shapes, twice) green.
+  - XR-P13 to P18 and P20 to P22 caught.
+- **Speed (XR5), reported, deciding no letter:** the device runs at 0.69 times the instrument on the pinned workload, and 0.40 and
+  0.76 at the campaigns' counts. These are lower bounds under the slowdown flag.
+
+**Outcome (a).** Lane R is a certified block lane, WebAssembly and device, bit for bit with its referee. MOVING-READ-1's rows read
+through it as the record prints them. AS1 (iii)'s unread classes sit at `4.579e-13` on the lane (the class-R rule; 1.292 times
+the bare bar). Campaign 131 runs on it as its stake names it.

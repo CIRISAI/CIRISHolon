@@ -1,12 +1,13 @@
 unit=sxm
 plant=none
+inline=all
 nvcc_flags=-O3 -fmad=false -prec-div=true -prec-sqrt=true -arch=sm_89 -Xcompiler -fno-fast-math,-ffp-contract=off
 wasm_sha256=36f539a719a56204474263a021ceb7642ecef6cd8abee061f20b5ff40b61f733
-leaves_sha256=e6bb97d8f577de2088355623674366fb85e2825874b338a765440534d8a402c3
-ptx_sha256=cdc687586a53041614dbbdc64c281377eea4e66fddfefac3557a2a9a40baaca4
-bin_sha256=0c9f15bbaa2df4d147aca129745007d3a396d42e67921a36de43d7c28e8b049c
+leaves_sha256=3b107ceea1469ac27fcc2e5c630f1d34dc3ff411f1d894baba92b32904b99489
+ptx_sha256=c0660800f24e72d546312076a40e095aaf9febc5576fb4f40e3dc144e0164975
+bin_sha256=9fbb566d01b4848d39bef497615c8ac4d1b9d6a1b3f9e91f17691749677dfc57
 nvcc=Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 
 driver=580.142
-ptx_f64_arith=1104 ptx_f64_without_rn=0 ptx_fma_mad_rcp_approx=0
+ptx_f64_arith=91874 ptx_f64_without_rn=0 ptx_fma_mad_rcp_approx=0
 ptx_gate=GREEN
 translated 68 functions (sx_atan2, sx_atan2p, atan, sx_acos, sxm_r13, sx_bandvel, sx_bv1, sx_vdot, sx_cmul, sx_m2apply, sx_matq, sx_perp, sx_eig, sx_bgrad, sx_mul, sx_sc, l1_sincos, sx_scaled, sxm_a, sx_int_in, sxm_k, sxm_valid, sx_finite, sxm_r12, sx_rk0, sx_cnorm2, sx_fixg, sx_eig_bd, sx_beat_driven, sx_beat3, sx_frame_d, sx_frame, sx_rot, sx_pick, sxm_r11, sx_rk, sx_run_end, sx_run_beat, sx_m2mul, sx_mm_ent, sx_run_du, sx_m2add, sxm_r10_init, sxm_r9, sx_eig9, sx_adia_beat, sx_vdriven, sx_vof, sx_gb, sxm_r8_init, sxm_r7, sx_c1c2, sx_jets, sx_jets_tail, sx_qj2, sx_qj0, sx_qj1, sxm_r6, sxm_r5, sxm_r4, sxm_r3, sxm_r2, sxm_f2, sx_omega_of, sxm_r1, sxm_f1, sx_beat, sx_frame_k), 25752 statements

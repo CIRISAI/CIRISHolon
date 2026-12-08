@@ -5,7 +5,7 @@
 //! Numbers are written as lower-case hexadecimal bit patterns without padding (`0` is `+0`).
 use holon_kernel_ref::walkx::quat::SUBS;
 use holon_kernel_ref::walkx::record::{self, NI, NO};
-use holon_kernel_ref::walkx::scripts::{edge_script, fnv, mode_script, refuse_records, schedule_script, Api, Gen, Script};
+use holon_kernel_ref::walkx::scripts::{amend2_script, edge_script, fnv, mode_script, refuse_records, schedule_script, Api, Gen, Script};
 use holon_kernel_ref::walkx::trig::{self, sx_acos, sx_atan2, Mode, PIO2_B, PI_B, PI_LO};
 use std::fmt::Write as _;
 
@@ -76,7 +76,12 @@ fn main() {
         writeln!(j, "  \"atan2_special\": [{}]}},", st.iter().map(|&(y, x)| format!("[\"{}\",\"{}\",\"{}\"]", hx(y), hx(x), hx(sx_atan2(y, x)))).collect::<Vec<_>>().join(",")).unwrap();
     }
     // the record scripts
-    let scripts: Vec<Script> = vec![mode_script(&fns), edge_script(&fns), schedule_script(&fns)];
+    // the mode script is functions 1 to 13 (section 6); the amend2 script is written when fn 20, 21 or 22 is held
+    let fm: Vec<u32> = fns.iter().cloned().filter(|&f| f <= 13).collect();
+    let mut scripts: Vec<Script> = vec![mode_script(&fm), edge_script(&fns), schedule_script(&fns)];
+    if fns.iter().any(|&f| f >= 20) {
+        scripts.push(amend2_script(&fns));
+    }
     j += " \"scripts\": [\n";
     let ns = scripts.len();
     for (si, s) in scripts.iter().enumerate() {

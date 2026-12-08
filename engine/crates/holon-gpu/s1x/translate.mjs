@@ -145,7 +145,8 @@ function signature(f) {
   let rt = 'void';
   if (f.results.length === 1) rt = CT[f.results[0]];
   else f.results.forEach((t, i) => ps.push(`${CT[t]} *o${i}`));
-  return `__device__ __noinline__ ${rt} ${cname(f.name)}(${ps.join(', ')})`;
+  // SX_INLINE: the placement of code only (every operation is the same); SX_INLINE=all marks every leaf __forceinline__
+  return `__device__ ${process.env.SX_INLINE === 'all' ? '__forceinline__' : '__noinline__'} ${rt} ${cname(f.name)}(${ps.join(', ')})`;
 }
 function refuse(what) { throw new Error('translator refused: ' + what); }
 const zeroOf = (t) => (t === 'f64' ? '0.0' : '0u');

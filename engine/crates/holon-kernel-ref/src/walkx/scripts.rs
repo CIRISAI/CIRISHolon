@@ -143,7 +143,15 @@ pub fn edge_script(fns: &[u32]) -> Script {
                     }
                     match f {
                         1 => r[6] = vi as f64,
-                        2 | 6 | 9 | 12 => r[5] = lam,
+                        2 | 6 | 9 | 12 | 20 => r[5] = lam,
+                        21 => {
+                            r[5] = lam;
+                            r[6] = 4.0;
+                        }
+                        22 => {
+                            r[7] = lam;
+                            r[9] = 4.0;
+                        }
                         8 => {
                             r[9] = 4.0;
                         }
@@ -319,4 +327,87 @@ impl Api {
         self.last_count = count;
         (count - nref, outs)
     }
+}
+
+/// `amend2` (section 6): fns 20 and 21 at 256 drawn `(k, a, eps)` (`k` in `[-pi, pi]^3`, `r = 1`, `a = floor(3 g)`,
+/// `eps = (g - 0.5) 1.5`), fn 21 over 64 beats; fn 22 on four alternating schedules of drawn spacing (`Delta = 1 + floor(32 g)`
+/// beats, strength `eps` drawn, `N = 8, 7, 8, 7` boundaries: the `N - 1` intervals alternate `eps, 0, eps, ..`, the train starts in the
+/// undriven band and is read against the band in force after boundary `N`), 16 drawn `(k, a)` each; fn 22 with an empty range
+/// (`lam_start = 0`, `lam_end = eps`) at 64 drawn points, and fn 11 at `tau = 0` at the same points (G-TRAIN (a)).
+pub fn amend2_script(fns: &[u32]) -> Script {
+    let mut g = Gen::new();
+    let draw_k = |g: &mut Gen| [(2.0 * g.g() - 1.0) * PI, (2.0 * g.g() - 1.0) * PI, (2.0 * g.g() - 1.0) * PI];
+    let mut batches = Vec::new();
+    let mut lams = Vec::new();
+    for f in [20u32, 21] {
+        let mut recs = Vec::new();
+        for _ in 0..256 {
+            let k = draw_k(&mut g);
+            let mut r = rec();
+            r[0..3].copy_from_slice(&k);
+            r[3] = 1.0;
+            r[4] = (3.0 * g.g()).floor();
+            r[5] = (g.g() - 0.5) * 1.5;
+            if f == 21 {
+                r[6] = 64.0;
+            }
+            recs.push(r);
+        }
+        if fns.contains(&f) {
+            batches.push(Batch { f, recs });
+        }
+    }
+    let mut recs22 = Vec::new();
+    for (si, nb) in [8usize, 7, 8, 7].into_iter().enumerate() {
+        let delta = 1 + (32.0 * g.g()).floor() as usize;
+        let eps = (g.g() - 0.5) * 1.5;
+        let off = lams.len();
+        for j in 1..nb {
+            let s = if j % 2 == 1 { eps } else { 0.0 };
+            for _ in 0..delta {
+                lams.push(s);
+            }
+        }
+        let cnt = lams.len() - off;
+        let _ = si;
+        for _ in 0..16 {
+            let k = draw_k(&mut g);
+            let mut r = rec();
+            r[0..3].copy_from_slice(&k);
+            r[3] = 1.0;
+            r[4] = (3.0 * g.g()).floor();
+            r[6] = 0.0;
+            r[7] = if nb % 2 == 1 { eps } else { 0.0 };
+            r[8] = off as f64;
+            r[9] = cnt as f64;
+            recs22.push(r);
+        }
+    }
+    let mut e22 = Vec::new();
+    let mut e11 = Vec::new();
+    for _ in 0..64 {
+        let k = draw_k(&mut g);
+        let a = (3.0 * g.g()).floor();
+        let eps = (g.g() - 0.5) * 1.5;
+        let mut r = rec();
+        r[0..3].copy_from_slice(&k);
+        r[3] = 1.0;
+        r[4] = a;
+        r[6] = 0.0;
+        r[7] = eps;
+        e22.push(r);
+        let mut r = rec();
+        r[0..3].copy_from_slice(&k);
+        r[3] = 1.0;
+        r[4] = a;
+        r[5] = eps;
+        r[6] = 0.0;
+        e11.push(r);
+    }
+    if fns.contains(&22) {
+        batches.push(Batch { f: 22, recs: recs22 });
+        batches.push(Batch { f: 22, recs: e22 });
+        batches.push(Batch { f: 11, recs: e11 });
+    }
+    Script { name: "amend2", lams, batches, full: true }
 }

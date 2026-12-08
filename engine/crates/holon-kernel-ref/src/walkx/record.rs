@@ -11,8 +11,8 @@ pub type Out = [f64; NO];
 /// The function numbers of section 2's table that this build holds.
 pub const FNS_M1: [u32; 2] = [1, 2];
 pub const FNS_M2: [u32; 11] = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
-/// Amendment 2's functions 20 to 22 (steps 7 and 8); empty until built.
-pub const FNS_A2: &[u32] = &[];
+/// Amendment 2's functions 20 to 22 (steps 7 and 8).
+pub const FNS_A2: &[u32] = &[20, 21, 22];
 
 /// The jets in the order of fn 4's outputs.
 pub struct Jets {

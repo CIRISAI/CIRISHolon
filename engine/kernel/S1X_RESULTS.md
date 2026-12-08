@@ -139,3 +139,52 @@ the start). Records: `s1x_runs/step4_*`.
   for registers); registers spill to local memory, which changes no operation.
 - Two pseudo-functions of the device loop, 101 and 102, call the kernel's exports `sx_acos` and `sx_atan2` so the trig script runs on
   the device; they exist only in the device's hand-written loop.
+
+## Step 5. M2: functions 3 to 13, kernel and device: bits GREEN, XG5 RED (the staked ratio missed)
+
+Functions 3 to 13 are in `src/d0_modex.wat` (`kernel.wasm` `36f539a7…`, 170,569 bytes). Leaves cannot load or store, so `beat_grad`'s
+fifteen sub-steps, the jets' products and the record loop are straight-line code over locals. They were typed once with an authoring
+aid, `gate_s1x/author_unrolled.mjs` (committed for the record; it is not a build step). Functions 8 and 10 are split into an init leaf,
+a beat leaf and an end leaf; the record loop (kernel and device alike) carries the state across the LAMS range. Pins: `pinsx.json`
+(fns 1 to 13).
+
+| gate or plant | read | verdict |
+|---|---|---|
+| XG1 | trig; mode 13 x 1,024; edge 13 x 36; schedule fns 8, 10, 11 x 48; refuse 19 calls: every pin equal | GREEN |
+| XG2(a) | the frozen crate against platform mode, all 13 functions, every script: 0 differ (NaN against NaN by class) | GREEN |
+| XG2(b) | kernel mode against platform mode: no output over its bar; largest ratio to bar `6.2e-2` (fn 4, mode); edge points at a branch counted, not failed | GREEN |
+| XG4 | earlier pins byte-identical; earlier gates in their recorded state; regime | GREEN |
+| XG6 | 35,983 records (trig, mode, edge, schedule, refuse, momenta handed in): 0 differ at 64x1, 128x(largest), 256x127, 1024x(largest), split over 2 and 5 launches, twice | GREEN |
+| PTX gate | 91,874 f64 operations, all `.rn`, no `fma`, `mad`, `rcp`, `.approx` | GREEN |
+| XP12 (`run` reading `p_minus` against band +) | XG1 red: fn 10 | CAUGHT |
+| XP13 (`jets` with `f3 = -(1 + u0 u0) / s^5`) | XG1 red: fns 4, 7 | CAUGHT |
+| XP9, XP10, XP11, XP14, XP20 (again, on the M2 kernel) | XG1 / XG4 red | CAUGHT |
+| XP22 (fused multiply-add) | PTX gate red; 12,971 of 13,312 mode records differ | CAUGHT |
+| XP25 (the launch's largest beat count for every record) | XG6 schedule red | CAUGHT |
+| XP26 (`round` for `nearest`) | PTX gate red; 61 edge records differ | CAUGHT |
+| **XG5 saturation** | throughput doubles with records in flight to 8,192 (one block of 128 per SM pair), then flat: `1.09e8` beats a second, 2,301 times one record's | scales |
+| **XG5 staked** (five alternations, ten-second passes) | device median `1.067e8`, instrument median `2.014e7` beats a second: **ratio 5.30, staked at least 10** | **RED** |
+
+Printed beside XG5: fn 11 at `tau = 64` 7.50; at DRIFT-1's own 1,044 records the device is 0.71 of the instrument (the card is not
+full); one WebAssembly thread `1.85e6` beats a second against one instrument thread `1.88e6` (0.99), `3.1e4` beats of an exact run in a
+16.7 ms frame. The instrument's five passes ran `2.37e7`, `2.14e7`, `2.01e7`, `1.43e7`, `1.41e7` (other jobs shared the box during the
+last two; `grace-sched status` is in the record at start and end); the device's `1.08e8` to `1.05e8`.
+
+Why the ratio is 5.3 and not 12: the instrument runs at `2.0e7` to `2.4e7` beats a second on 16 threads, at or above the contract's
+high estimate (`2e7`). The device lane runs the kernel's general quaternion product (28 operations) everywhere. The contract's count
+of about 1,700 operations a beat assumed the 12-operation product with a turn's two structural zeros. The kernel does not use it,
+because L1's structural-zero rule needs every sign of zero shown to be the same. With 255 registers a thread the state of
+`exact_run` still spills (18.9 KB of spill stores). The production kernel is the same code with `__launch_bounds__(128)`, so a
+thread may use more registers. Both kernels are in XG6. A faster build (the specialised turn product, with its proof) is owed.
+
+**Departures and notes, step 5.**
+- At 14:3x a compute process of another session (`build_native/l2gpu`) was on the device when the first M2 XG6 run started; the run
+  lasted about 20 s. It was reported to the lead at once. Every device script now imports `gate_s1x/gpu_guard.mjs`, which refuses to
+  start (exit 75) when any other compute process is present, and `gate_s1x/when_gpu_free.sh` waits for a free device before
+  submitting. All step 5 device records in `s1x_runs/` are from runs after the guard.
+- The straight-line sections of the fragment were typed by `author_unrolled.mjs`; the jets' and `sjmul`'s pair lists leave out the
+  pairs whose factor is a structural `+0`, whose products (`+-0`) cannot change any sum's bits (a sum that starts at `+0` is never
+  `-0`; XG1 holds it on every pin).
+- XG2(b)'s bars where the contract's list is silent: an output whose bar is not finite (`s = 0` at the edge script's `k = 0`) is
+  compared by class and counted; two equal infinities differ by nothing.
+- The device kernel's leaves are inlined (`SX_INLINE=all`, a code placement only; XG6 and the PTX gate read that build).

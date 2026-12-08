@@ -305,7 +305,7 @@ pub fn band_velocity(k: [f64; 3], a: usize, lam: f64, plus: bool) -> [f64; 3] {
     }
 }
 
-/// Load a table: lines `fn in0 .. in15 | lams.. | out0 .. out47`, every number as 16 hex digits.
+/// Load a table: lines `fn in0 .. in15 | lams.. | out0 ..`, every number as hexadecimal bits (trailing +0 outputs may be left out).
 pub fn load_table(path: &str) -> Table {
     let mut map = HashMap::new();
     let mut omega = HashMap::new();
@@ -324,8 +324,9 @@ pub fn load_table(path: &str) -> Table {
             }
             let lams: Vec<f64> = parts[1].split_whitespace().map(h).collect();
             let outs: Vec<f64> = parts[2].split_whitespace().map(h).collect();
+            // trailing +0 outputs may be left out
             let mut o = [0.0; NO];
-            o.copy_from_slice(&outs[..NO]);
+            o[..outs.len().min(NO)].copy_from_slice(&outs[..outs.len().min(NO)]);
             if (f == 1 || f == 2) && o[NO - 1] == 0.0 {
                 omega.insert([o[0], o[1], o[2], o[3]].map(|x| x.to_bits()), o[4]);
             }

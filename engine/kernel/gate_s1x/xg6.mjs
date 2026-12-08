@@ -29,12 +29,13 @@ const bitsOf = (x) => { dvb.setFloat64(0, x, true); return dvb.getBigUint64(0, t
 const isNaNbits = (b) => (b & 0x7ff0000000000000n) === 0x7ff0000000000000n && (b & 0xfffffffffffffn) !== 0n;
 const log = []; const say = (s) => { console.log(s); log.push(s); };
 
-// ---- build the device lane
-const roots = [...fns.flatMap((f) => (f === 8 ? ['sxm_r8_init', 'sx_adia_beat'] : f === 10 ? ['sxm_r10_init', 'sx_run_beat', 'sx_run_end'] : ['sxm_r' + f])), 'sx_acos', 'sx_atan2'].join(',');
+// ---- build the device lane (the production build: every leaf inlined, SX_INLINE=all; a choice of code placement only)
+process.env.SX_INLINE = process.env.SX_INLINE || 'all';
+const roots = [...fns.flatMap((f) => (f === 8 ? ['sxm_r8_init', 'sx_adia_beat'] : f === 10 ? ['sxm_r10_init', 'sx_run_beat', 'sx_run_end'] : f === 22 ? ['sxm_r22_init', 'sx_train_beat', 'sx_train_end'] : ['sxm_r' + f])), 'sx_acos', 'sx_atan2'].join(',');
 const devDir = join(outDir, 'dev' + (plant ? '_' + plant : ''));
-const blog = execFileSync('bash', [join(gpudir, 'build.sh'), 'sxm', wasm, roots, devDir, ...(plant && plant !== 'XP25' ? ['--plant', plant] : [])]).toString();
+const blog = execFileSync('bash', [join(gpudir, 'build.sh'), 'sxm', wasm, roots, devDir, ...(plant ? ['--plant', plant] : [])]).toString();
 const kv = Object.fromEntries(blog.split('\n').flatMap((l) => (/^ptx_f64_arith=/.test(l) ? l.split(' ') : [l])).filter((l) => /^[a-z_0-9]+=/.test(l)).map((l) => [l.split('=')[0], l.slice(l.indexOf('=') + 1)]));
-say(`build: ptx_gate=${kv.ptx_gate} (${kv.ptx_f64_arith} f64 ops, ${kv.ptx_f64_without_rn} without .rn, ${kv.ptx_fma_mad_rcp_approx} fma/mad/rcp/approx); ptx ${kv.ptx_sha256}; leaves ${kv.leaves_sha256}; wasm ${kv.wasm_sha256}; ${kv.nvcc}; driver ${kv.driver}; plant ${plant || 'none'}`);
+say(`build: inline=${kv.inline} ptx_gate=${kv.ptx_gate} (${kv.ptx_f64_arith} f64 ops, ${kv.ptx_f64_without_rn} without .rn, ${kv.ptx_fma_mad_rcp_approx} fma/mad/rcp/approx); ptx ${kv.ptx_sha256}; leaves ${kv.leaves_sha256}; wasm ${kv.wasm_sha256}; ${kv.nvcc}; driver ${kv.driver}; plant ${plant || 'none'}`);
 say((blog.split('\n').find((l) => l.startsWith('translated')) || '').slice(0, 200));
 let red = kv.ptx_gate !== 'GREEN' ? ['PTX gate'] : [];
 
@@ -133,7 +134,8 @@ for (const s of scripts) {
   const ker = kernelRun(s.lams, s.recs);
   const lines = [];
   let bad = 0;
-  const shapes = [[64, 1, 1], [256, 127, 1], [1024, 0, 1], [256, 0, 2], [256, 0, 5]];
+  // blocks <= 128 run the production kernel (launch bounds 128), larger blocks the 1,024-bound kernel
+  const shapes = [[64, 1, 1], [128, 0, 1], [256, 127, 1], [1024, 0, 1], [256, 0, 2], [128, 0, 5]];
   let first;
   for (const [b, g, L] of shapes) {
     const d = deviceRun(inPath, s.recs.length, b, g, L, 1)[0];

@@ -7,12 +7,16 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 UNIT="$1"; WASM="$(realpath "$2")"; ROOTS="$3"; OUT="$(realpath -m "$4")"; shift 4
 PLANT=""; [ "${1:-}" = "--plant" ] && PLANT="$2"
 FMAD=false; [ "$PLANT" = "XP22" ] && FMAD=true
+DEFS=""; [ "$PLANT" = "XP25" ] && DEFS="-DPLANT_XP25"
+case ",$ROOTS," in *,sxm_r20,*) DEFS="$DEFS -DSXM_AMEND2";; esac
+case ",$ROOTS," in *,sxm_r22_init,*) DEFS="$DEFS -DSXM_A22";; esac
 mkdir -p "$OUT/keep"
-node "$HERE/translate.mjs" "$WASM" "$OUT/${UNIT}_leaves.cuh" "$ROOTS" ${PLANT:+--plant $PLANT} > "$OUT/translate.log"
+TPLANT=""; case "$PLANT" in XP26) TPLANT=XP26;; esac
+node "$HERE/translate.mjs" "$WASM" "$OUT/${UNIT}_leaves.cuh" "$ROOTS" ${TPLANT:+--plant $TPLANT} > "$OUT/translate.log"
 cp "$HERE/$UNIT.cu" "$OUT/"
 FLAGS="-O3 -fmad=$FMAD -prec-div=true -prec-sqrt=true -arch=sm_89 -Xcompiler -fno-fast-math,-ffp-contract=off"
 cd "$OUT"
-nvcc $FLAGS --keep --keep-dir keep -o "$UNIT" "$UNIT.cu" > nvcc.log 2>&1 || { cat nvcc.log; exit 1; }
+nvcc $FLAGS $DEFS -Xptxas -v --keep --keep-dir keep -o "$UNIT" "$UNIT.cu" > nvcc.log 2>&1 || { cat nvcc.log; exit 1; }
 cp "keep/$UNIT.ptx" "$UNIT.ptx"
 # rule 1: every f64 add/sub/mul/div/sqrt carries .rn; no fma, mad, rcp or .approx anywhere
 bad_rn=$(grep -E '^\s*(add|sub|mul|div|sqrt)(\.[a-z0-9]+)*\.f64' "$UNIT.ptx" | grep -vcE '^\s*(add|sub|mul|div|sqrt)\.rn\.f64' || true)
@@ -22,6 +26,7 @@ ptx_gate=GREEN; { [ "$bad_rn" != 0 ] || [ "$bad_op" != 0 ]; } && ptx_gate=RED
 {
   echo "unit=$UNIT"
   echo "plant=${PLANT:-none}"
+  echo "inline=${SX_INLINE:-none}"
   echo "nvcc_flags=$FLAGS"
   echo "wasm_sha256=$(sha256sum "$WASM" | cut -d' ' -f1)"
   echo "leaves_sha256=$(sha256sum "${UNIT}_leaves.cuh" | cut -d' ' -f1)"

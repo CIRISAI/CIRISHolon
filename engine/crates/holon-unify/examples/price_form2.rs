@@ -355,9 +355,17 @@ fn read(dir: &str, partial: bool) {
         for (ch, nm) in [(4, "R1 volume"), (5, "R2 1/(r^2+0.01)"), (6, "R3 1/|l-(pi/3)e0|^2")] {
             for r in ["A", "B", "C"] {
                 let v = |m: i32| cal_cells[ch][&format!("{r}{m}")][0];
+                // amendment 1: R(15,18) against R(18,21) within E_T from depths up to 18; the raw I(21) printed, feeds nothing
                 let (r1518, i21, r1821, et, d_raw, d_r) = heldout(v(12), v(15), v(18), v(21));
-                println!("HELDOUT {nm} row {r}: R(15,18) {r1518:.12} I(21) {i21:.12} R(18,21) {r1821:.12} E_T18 {et:.3e} |R-I21| {d_raw:.3e} ({}) |R-R(18,21)| {d_r:.3e} ({})",
-                    if d_raw <= et { "in" } else { "OUT" }, if d_r <= et { "in" } else { "OUT" });
+                let ok = d_r <= et;
+                gcal_ok &= ok;
+                println!("HELDOUT {nm} row {r}: R(15,18) {r1518:.12} R(18,21) {r1821:.12} E_T18 {et:.3e} |R(15,18)-R(18,21)| {d_r:.3e} {}  (printed only: I(21) {i21:.12}, |R(15,18)-I(21)| {d_raw:.3e})",
+                    if ok { "PASS" } else { "RED" });
+                if ch == 6 {
+                    // P19: the depth-21 channel-6 total shifted by 1e-7 must turn the clause red
+                    let (_, _, _, et19, _, d19) = heldout(v(12), v(15), v(18), v(21) + 1e-7);
+                    println!("PLANT P19 row {r}: |R(15,18)-R(18,21)| {d19:.3e} against E_T18 {et19:.3e}: {}", if d19 > et19 { "G-CAL2 red, reads as stated" } else { "MISSED" });
+                }
             }
         }
     }

@@ -1,0 +1,1848 @@
+{
+  "objects": [
+    {
+      "name": "BulkModeInputs",
+      "scale": "Homogeneous cubic-lattice momentum mode; initial states of three labelled cyclic copies",
+      "fields": {
+        "t0": "1",
+        "t1": "1",
+        "t2": "1",
+        "psi0_r0": "1",
+        "psi0_i0": "1",
+        "psi0_r1": "1",
+        "psi0_i1": "1",
+        "psi1_r0": "1",
+        "psi1_i0": "1",
+        "psi1_r1": "1",
+        "psi1_i1": "1",
+        "psi2_r0": "1",
+        "psi2_i0": "1",
+        "psi2_r1": "1",
+        "psi2_i1": "1",
+        "f0x": "1",
+        "f0y": "1",
+        "f0z": "1",
+        "f1x": "1",
+        "f1y": "1",
+        "f1z": "1",
+        "f2x": "1",
+        "f2y": "1",
+        "f2z": "1"
+      },
+      "bounds": {
+        "t0": [
+          -0.5,
+          0.5
+        ],
+        "t1": [
+          -0.5,
+          0.5
+        ],
+        "t2": [
+          -0.5,
+          0.5
+        ],
+        "psi0_r0": [
+          -1,
+          1
+        ],
+        "psi0_i0": [
+          -1,
+          1
+        ],
+        "psi0_r1": [
+          -1,
+          1
+        ],
+        "psi0_i1": [
+          -1,
+          1
+        ],
+        "psi1_r0": [
+          -1,
+          1
+        ],
+        "psi1_i0": [
+          -1,
+          1
+        ],
+        "psi1_r1": [
+          -1,
+          1
+        ],
+        "psi1_i1": [
+          -1,
+          1
+        ],
+        "psi2_r0": [
+          -1,
+          1
+        ],
+        "psi2_i0": [
+          -1,
+          1
+        ],
+        "psi2_r1": [
+          -1,
+          1
+        ],
+        "psi2_i1": [
+          -1,
+          1
+        ],
+        "f0x": [
+          "-inf",
+          "inf"
+        ],
+        "f0y": [
+          "-inf",
+          "inf"
+        ],
+        "f0z": [
+          "-inf",
+          "inf"
+        ],
+        "f1x": [
+          "-inf",
+          "inf"
+        ],
+        "f1y": [
+          "-inf",
+          "inf"
+        ],
+        "f1z": [
+          "-inf",
+          "inf"
+        ],
+        "f2x": [
+          "-inf",
+          "inf"
+        ],
+        "f2y": [
+          "-inf",
+          "inf"
+        ],
+        "f2z": [
+          "-inf",
+          "inf"
+        ]
+      },
+      "conditions": [
+        "t0**2+t1**2+t2**2 > 0",
+        "psi0_r0**2+psi0_i0**2+psi0_r1**2+psi0_i1**2 == 1",
+        "psi1_r0**2+psi1_i0**2+psi1_r1**2+psi1_i1**2 == 1",
+        "psi2_r0**2+psi2_i0**2+psi2_r1**2+psi2_i1**2 == 1"
+      ]
+    },
+    {
+      "name": "ConditionalShiftData",
+      "scale": "Individual conditional translations and their real SU(2) coefficients, with initial states carried",
+      "fields": {
+        "hc0": "1",
+        "hs0": "1",
+        "hc1": "1",
+        "hs1": "1",
+        "hc2": "1",
+        "hs2": "1",
+        "dx_half": "m",
+        "dx_full": "m",
+        "psi0_r0": "1",
+        "psi0_i0": "1",
+        "psi0_r1": "1",
+        "psi0_i1": "1",
+        "psi1_r0": "1",
+        "psi1_i0": "1",
+        "psi1_r1": "1",
+        "psi1_i1": "1",
+        "psi2_r0": "1",
+        "psi2_i0": "1",
+        "psi2_r1": "1",
+        "psi2_i1": "1",
+        "f0x": "1",
+        "f0y": "1",
+        "f0z": "1",
+        "f1x": "1",
+        "f1y": "1",
+        "f1z": "1",
+        "f2x": "1",
+        "f2y": "1",
+        "f2z": "1"
+      },
+      "bounds": {
+        "hc0": [
+          0,
+          1
+        ],
+        "hs0": [
+          -1,
+          1
+        ],
+        "hc1": [
+          0,
+          1
+        ],
+        "hs1": [
+          -1,
+          1
+        ],
+        "hc2": [
+          0,
+          1
+        ],
+        "hs2": [
+          -1,
+          1
+        ],
+        "dx_half": [
+          0,
+          "inf"
+        ],
+        "dx_full": [
+          0,
+          "inf"
+        ],
+        "psi0_r0": [
+          -1,
+          1
+        ],
+        "psi0_i0": [
+          -1,
+          1
+        ],
+        "psi0_r1": [
+          -1,
+          1
+        ],
+        "psi0_i1": [
+          -1,
+          1
+        ],
+        "psi1_r0": [
+          -1,
+          1
+        ],
+        "psi1_i0": [
+          -1,
+          1
+        ],
+        "psi1_r1": [
+          -1,
+          1
+        ],
+        "psi1_i1": [
+          -1,
+          1
+        ],
+        "psi2_r0": [
+          -1,
+          1
+        ],
+        "psi2_i0": [
+          -1,
+          1
+        ],
+        "psi2_r1": [
+          -1,
+          1
+        ],
+        "psi2_i1": [
+          -1,
+          1
+        ],
+        "f0x": [
+          "-inf",
+          "inf"
+        ],
+        "f0y": [
+          "-inf",
+          "inf"
+        ],
+        "f0z": [
+          "-inf",
+          "inf"
+        ],
+        "f1x": [
+          "-inf",
+          "inf"
+        ],
+        "f1y": [
+          "-inf",
+          "inf"
+        ],
+        "f1z": [
+          "-inf",
+          "inf"
+        ],
+        "f2x": [
+          "-inf",
+          "inf"
+        ],
+        "f2y": [
+          "-inf",
+          "inf"
+        ],
+        "f2z": [
+          "-inf",
+          "inf"
+        ]
+      },
+      "conditions": [
+        "hc0**2+hs0**2 == 1",
+        "hc1**2+hs1**2 == 1",
+        "hc2**2+hs2**2 == 1",
+        "hs0**2+hs1**2+hs2**2 > 0",
+        "2*dx_half == a_lat",
+        "dx_full == a_lat",
+        "psi0_r0**2+psi0_i0**2+psi0_r1**2+psi0_i1**2 == 1",
+        "psi1_r0**2+psi1_i0**2+psi1_r1**2+psi1_i1**2 == 1",
+        "psi2_r0**2+psi2_i0**2+psi2_r1**2+psi2_i1**2 == 1"
+      ]
+    },
+    {
+      "name": "LocalTurnData",
+      "scale": "Local full-angle trigonometric data and distinct size-one and size-two turn scores",
+      "fields": {
+        "c0": "1",
+        "s0": "1",
+        "c1": "1",
+        "s1": "1",
+        "c2": "1",
+        "s2": "1",
+        "g10": "1",
+        "g11": "1",
+        "g12": "1",
+        "g20": "1",
+        "g21": "1",
+        "g22": "1",
+        "psi0_r0": "1",
+        "psi0_i0": "1",
+        "psi0_r1": "1",
+        "psi0_i1": "1",
+        "psi1_r0": "1",
+        "psi1_i0": "1",
+        "psi1_r1": "1",
+        "psi1_i1": "1",
+        "psi2_r0": "1",
+        "psi2_i0": "1",
+        "psi2_r1": "1",
+        "psi2_i1": "1",
+        "f0x": "1",
+        "f0y": "1",
+        "f0z": "1",
+        "f1x": "1",
+        "f1y": "1",
+        "f1z": "1",
+        "f2x": "1",
+        "f2y": "1",
+        "f2z": "1"
+      },
+      "bounds": {
+        "c0": [
+          -1,
+          1
+        ],
+        "s0": [
+          -1,
+          1
+        ],
+        "c1": [
+          -1,
+          1
+        ],
+        "s1": [
+          -1,
+          1
+        ],
+        "c2": [
+          -1,
+          1
+        ],
+        "s2": [
+          -1,
+          1
+        ],
+        "g10": [
+          0,
+          2
+        ],
+        "g11": [
+          0,
+          2
+        ],
+        "g12": [
+          0,
+          2
+        ],
+        "g20": [
+          0,
+          2
+        ],
+        "g21": [
+          0,
+          2
+        ],
+        "g22": [
+          0,
+          2
+        ],
+        "psi0_r0": [
+          -1,
+          1
+        ],
+        "psi0_i0": [
+          -1,
+          1
+        ],
+        "psi0_r1": [
+          -1,
+          1
+        ],
+        "psi0_i1": [
+          -1,
+          1
+        ],
+        "psi1_r0": [
+          -1,
+          1
+        ],
+        "psi1_i0": [
+          -1,
+          1
+        ],
+        "psi1_r1": [
+          -1,
+          1
+        ],
+        "psi1_i1": [
+          -1,
+          1
+        ],
+        "psi2_r0": [
+          -1,
+          1
+        ],
+        "psi2_i0": [
+          -1,
+          1
+        ],
+        "psi2_r1": [
+          -1,
+          1
+        ],
+        "psi2_i1": [
+          -1,
+          1
+        ],
+        "f0x": [
+          "-inf",
+          "inf"
+        ],
+        "f0y": [
+          "-inf",
+          "inf"
+        ],
+        "f0z": [
+          "-inf",
+          "inf"
+        ],
+        "f1x": [
+          "-inf",
+          "inf"
+        ],
+        "f1y": [
+          "-inf",
+          "inf"
+        ],
+        "f1z": [
+          "-inf",
+          "inf"
+        ],
+        "f2x": [
+          "-inf",
+          "inf"
+        ],
+        "f2y": [
+          "-inf",
+          "inf"
+        ],
+        "f2z": [
+          "-inf",
+          "inf"
+        ]
+      },
+      "conditions": [
+        "c0**2+s0**2 == 1",
+        "c1**2+s1**2 == 1",
+        "c2**2+s2**2 == 1",
+        "g10 == 1-c0",
+        "g11 == 1-c1",
+        "g12 == 1-c2",
+        "g20 == 2*s0**2",
+        "g21 == 2*s1**2",
+        "g22 == 2*s2**2",
+        "g10+g11+g12 > 0",
+        "psi0_r0**2+psi0_i0**2+psi0_r1**2+psi0_i1**2 == 1",
+        "psi1_r0**2+psi1_i0**2+psi1_r1**2+psi1_i1**2 == 1",
+        "psi2_r0**2+psi2_i0**2+psi2_r1**2+psi2_i1**2 == 1"
+      ]
+    },
+    {
+      "name": "CycledFrameData",
+      "scale": "Three prescribed five-sub-step frames; primitive frame turns and incoming states",
+      "fields": {
+        "c0": "1",
+        "s0": "1",
+        "c1": "1",
+        "s1": "1",
+        "c2": "1",
+        "s2": "1",
+        "A0": "1",
+        "A1": "1",
+        "A2": "1",
+        "Phi": "1",
+        "psi0_r0": "1",
+        "psi0_i0": "1",
+        "psi0_r1": "1",
+        "psi0_i1": "1",
+        "psi1_r0": "1",
+        "psi1_i0": "1",
+        "psi1_r1": "1",
+        "psi1_i1": "1",
+        "psi2_r0": "1",
+        "psi2_i0": "1",
+        "psi2_r1": "1",
+        "psi2_i1": "1",
+        "f0x": "1",
+        "f0y": "1",
+        "f0z": "1",
+        "f1x": "1",
+        "f1y": "1",
+        "f1z": "1",
+        "f2x": "1",
+        "f2y": "1",
+        "f2z": "1"
+      },
+      "bounds": {
+        "c0": [
+          -1,
+          1
+        ],
+        "s0": [
+          -1,
+          1
+        ],
+        "c1": [
+          -1,
+          1
+        ],
+        "s1": [
+          -1,
+          1
+        ],
+        "c2": [
+          -1,
+          1
+        ],
+        "s2": [
+          -1,
+          1
+        ],
+        "A0": [
+          0,
+          10
+        ],
+        "A1": [
+          0,
+          10
+        ],
+        "A2": [
+          0,
+          10
+        ],
+        "Phi": [
+          0,
+          24
+        ],
+        "psi0_r0": [
+          -1,
+          1
+        ],
+        "psi0_i0": [
+          -1,
+          1
+        ],
+        "psi0_r1": [
+          -1,
+          1
+        ],
+        "psi0_i1": [
+          -1,
+          1
+        ],
+        "psi1_r0": [
+          -1,
+          1
+        ],
+        "psi1_i0": [
+          -1,
+          1
+        ],
+        "psi1_r1": [
+          -1,
+          1
+        ],
+        "psi1_i1": [
+          -1,
+          1
+        ],
+        "psi2_r0": [
+          -1,
+          1
+        ],
+        "psi2_i0": [
+          -1,
+          1
+        ],
+        "psi2_r1": [
+          -1,
+          1
+        ],
+        "psi2_i1": [
+          -1,
+          1
+        ],
+        "f0x": [
+          "-inf",
+          "inf"
+        ],
+        "f0y": [
+          "-inf",
+          "inf"
+        ],
+        "f0z": [
+          "-inf",
+          "inf"
+        ],
+        "f1x": [
+          "-inf",
+          "inf"
+        ],
+        "f1y": [
+          "-inf",
+          "inf"
+        ],
+        "f1z": [
+          "-inf",
+          "inf"
+        ],
+        "f2x": [
+          "-inf",
+          "inf"
+        ],
+        "f2y": [
+          "-inf",
+          "inf"
+        ],
+        "f2z": [
+          "-inf",
+          "inf"
+        ]
+      },
+      "conditions": [
+        "c0**2+s0**2 == 1",
+        "c1**2+s1**2 == 1",
+        "c2**2+s2**2 == 1",
+        "A0 == 2*(1-c0)+2*(1-c1)+2*s2**2",
+        "A1 == 2*(1-c1)+2*(1-c2)+2*s0**2",
+        "A2 == 2*(1-c2)+2*(1-c0)+2*s1**2",
+        "Phi == A0+A1+A2",
+        "Phi > 0",
+        "psi0_r0**2+psi0_i0**2+psi0_r1**2+psi0_i1**2 == 1",
+        "psi1_r0**2+psi1_i0**2+psi1_r1**2+psi1_i1**2 == 1",
+        "psi2_r0**2+psi2_i0**2+psi2_r1**2+psi2_i1**2 == 1"
+      ]
+    },
+    {
+      "name": "FirstFrameBoundary",
+      "scale": "State and accumulated turn after sub-step five, including the read if selected here",
+      "fields": {
+        "c0": "1",
+        "s0": "1",
+        "c1": "1",
+        "s1": "1",
+        "c2": "1",
+        "s2": "1",
+        "A0": "1",
+        "A1": "1",
+        "A2": "1",
+        "Phi": "1",
+        "C0_5": "1",
+        "C1_5": "1",
+        "C2_5": "1",
+        "psi0_r0": "1",
+        "psi0_i0": "1",
+        "psi0_r1": "1",
+        "psi0_i1": "1",
+        "psi1_r0": "1",
+        "psi1_i0": "1",
+        "psi1_r1": "1",
+        "psi1_i1": "1",
+        "psi2_r0": "1",
+        "psi2_i0": "1",
+        "psi2_r1": "1",
+        "psi2_i1": "1",
+        "f0x": "1",
+        "f0y": "1",
+        "f0z": "1",
+        "f1x": "1",
+        "f1y": "1",
+        "f1z": "1",
+        "f2x": "1",
+        "f2y": "1",
+        "f2z": "1"
+      },
+      "bounds": {
+        "c0": [
+          -1,
+          1
+        ],
+        "s0": [
+          -1,
+          1
+        ],
+        "c1": [
+          -1,
+          1
+        ],
+        "s1": [
+          -1,
+          1
+        ],
+        "c2": [
+          -1,
+          1
+        ],
+        "s2": [
+          -1,
+          1
+        ],
+        "A0": [
+          0,
+          10
+        ],
+        "A1": [
+          0,
+          10
+        ],
+        "A2": [
+          0,
+          10
+        ],
+        "Phi": [
+          0,
+          24
+        ],
+        "C0_5": [
+          0,
+          10
+        ],
+        "C1_5": [
+          0,
+          10
+        ],
+        "C2_5": [
+          0,
+          10
+        ],
+        "psi0_r0": [
+          -1,
+          1
+        ],
+        "psi0_i0": [
+          -1,
+          1
+        ],
+        "psi0_r1": [
+          -1,
+          1
+        ],
+        "psi0_i1": [
+          -1,
+          1
+        ],
+        "psi1_r0": [
+          -1,
+          1
+        ],
+        "psi1_i0": [
+          -1,
+          1
+        ],
+        "psi1_r1": [
+          -1,
+          1
+        ],
+        "psi1_i1": [
+          -1,
+          1
+        ],
+        "psi2_r0": [
+          -1,
+          1
+        ],
+        "psi2_i0": [
+          -1,
+          1
+        ],
+        "psi2_r1": [
+          -1,
+          1
+        ],
+        "psi2_i1": [
+          -1,
+          1
+        ],
+        "f0x": [
+          "-inf",
+          "inf"
+        ],
+        "f0y": [
+          "-inf",
+          "inf"
+        ],
+        "f0z": [
+          "-inf",
+          "inf"
+        ],
+        "f1x": [
+          "-inf",
+          "inf"
+        ],
+        "f1y": [
+          "-inf",
+          "inf"
+        ],
+        "f1z": [
+          "-inf",
+          "inf"
+        ],
+        "f2x": [
+          "-inf",
+          "inf"
+        ],
+        "f2y": [
+          "-inf",
+          "inf"
+        ],
+        "f2z": [
+          "-inf",
+          "inf"
+        ]
+      },
+      "conditions": [
+        "c0**2+s0**2 == 1",
+        "c1**2+s1**2 == 1",
+        "c2**2+s2**2 == 1",
+        "A0 == 2*(1-c0)+2*(1-c1)+2*s2**2",
+        "A1 == 2*(1-c1)+2*(1-c2)+2*s0**2",
+        "A2 == 2*(1-c2)+2*(1-c0)+2*s1**2",
+        "Phi == A0+A1+A2",
+        "Phi > 0",
+        "C0_5 == A0",
+        "C1_5 == A2",
+        "C2_5 == A1",
+        "psi0_r0**2+psi0_i0**2+psi0_r1**2+psi0_i1**2 == 1",
+        "psi1_r0**2+psi1_i0**2+psi1_r1**2+psi1_i1**2 == 1",
+        "psi2_r0**2+psi2_i0**2+psi2_r1**2+psi2_i1**2 == 1"
+      ]
+    },
+    {
+      "name": "SecondFrameBoundary",
+      "scale": "State and accumulated turn after sub-step ten, including the read if selected here",
+      "fields": {
+        "c0": "1",
+        "s0": "1",
+        "c1": "1",
+        "s1": "1",
+        "c2": "1",
+        "s2": "1",
+        "A0": "1",
+        "A1": "1",
+        "A2": "1",
+        "Phi": "1",
+        "C0_5": "1",
+        "C1_5": "1",
+        "C2_5": "1",
+        "C0_10": "1",
+        "C1_10": "1",
+        "C2_10": "1",
+        "psi0_r0": "1",
+        "psi0_i0": "1",
+        "psi0_r1": "1",
+        "psi0_i1": "1",
+        "psi1_r0": "1",
+        "psi1_i0": "1",
+        "psi1_r1": "1",
+        "psi1_i1": "1",
+        "psi2_r0": "1",
+        "psi2_i0": "1",
+        "psi2_r1": "1",
+        "psi2_i1": "1",
+        "f0x": "1",
+        "f0y": "1",
+        "f0z": "1",
+        "f1x": "1",
+        "f1y": "1",
+        "f1z": "1",
+        "f2x": "1",
+        "f2y": "1",
+        "f2z": "1"
+      },
+      "bounds": {
+        "c0": [
+          -1,
+          1
+        ],
+        "s0": [
+          -1,
+          1
+        ],
+        "c1": [
+          -1,
+          1
+        ],
+        "s1": [
+          -1,
+          1
+        ],
+        "c2": [
+          -1,
+          1
+        ],
+        "s2": [
+          -1,
+          1
+        ],
+        "A0": [
+          0,
+          10
+        ],
+        "A1": [
+          0,
+          10
+        ],
+        "A2": [
+          0,
+          10
+        ],
+        "Phi": [
+          0,
+          24
+        ],
+        "C0_5": [
+          0,
+          10
+        ],
+        "C1_5": [
+          0,
+          10
+        ],
+        "C2_5": [
+          0,
+          10
+        ],
+        "C0_10": [
+          0,
+          20
+        ],
+        "C1_10": [
+          0,
+          20
+        ],
+        "C2_10": [
+          0,
+          20
+        ],
+        "psi0_r0": [
+          -1,
+          1
+        ],
+        "psi0_i0": [
+          -1,
+          1
+        ],
+        "psi0_r1": [
+          -1,
+          1
+        ],
+        "psi0_i1": [
+          -1,
+          1
+        ],
+        "psi1_r0": [
+          -1,
+          1
+        ],
+        "psi1_i0": [
+          -1,
+          1
+        ],
+        "psi1_r1": [
+          -1,
+          1
+        ],
+        "psi1_i1": [
+          -1,
+          1
+        ],
+        "psi2_r0": [
+          -1,
+          1
+        ],
+        "psi2_i0": [
+          -1,
+          1
+        ],
+        "psi2_r1": [
+          -1,
+          1
+        ],
+        "psi2_i1": [
+          -1,
+          1
+        ],
+        "f0x": [
+          "-inf",
+          "inf"
+        ],
+        "f0y": [
+          "-inf",
+          "inf"
+        ],
+        "f0z": [
+          "-inf",
+          "inf"
+        ],
+        "f1x": [
+          "-inf",
+          "inf"
+        ],
+        "f1y": [
+          "-inf",
+          "inf"
+        ],
+        "f1z": [
+          "-inf",
+          "inf"
+        ],
+        "f2x": [
+          "-inf",
+          "inf"
+        ],
+        "f2y": [
+          "-inf",
+          "inf"
+        ],
+        "f2z": [
+          "-inf",
+          "inf"
+        ]
+      },
+      "conditions": [
+        "c0**2+s0**2 == 1",
+        "c1**2+s1**2 == 1",
+        "c2**2+s2**2 == 1",
+        "A0 == 2*(1-c0)+2*(1-c1)+2*s2**2",
+        "A1 == 2*(1-c1)+2*(1-c2)+2*s0**2",
+        "A2 == 2*(1-c2)+2*(1-c0)+2*s1**2",
+        "Phi == A0+A1+A2",
+        "Phi > 0",
+        "C0_5 == A0",
+        "C1_5 == A2",
+        "C2_5 == A1",
+        "C0_10 == C0_5+A1",
+        "C1_10 == C1_5+A0",
+        "C2_10 == C2_5+A2",
+        "psi0_r0**2+psi0_i0**2+psi0_r1**2+psi0_i1**2 == 1",
+        "psi1_r0**2+psi1_i0**2+psi1_r1**2+psi1_i1**2 == 1",
+        "psi2_r0**2+psi2_i0**2+psi2_r1**2+psi2_i1**2 == 1"
+      ]
+    },
+    {
+      "name": "BeatState",
+      "scale": "Completed fifteen-sub-step beat; persistent spinor and attenuated flavour states",
+      "fields": {
+        "c0": "1",
+        "s0": "1",
+        "c1": "1",
+        "s1": "1",
+        "c2": "1",
+        "s2": "1",
+        "A0": "1",
+        "A1": "1",
+        "A2": "1",
+        "Phi": "1",
+        "C0_5": "1",
+        "C1_5": "1",
+        "C2_5": "1",
+        "C0_10": "1",
+        "C1_10": "1",
+        "C2_10": "1",
+        "psi0_r0": "1",
+        "psi0_i0": "1",
+        "psi0_r1": "1",
+        "psi0_i1": "1",
+        "psi1_r0": "1",
+        "psi1_i0": "1",
+        "psi1_r1": "1",
+        "psi1_i1": "1",
+        "psi2_r0": "1",
+        "psi2_i0": "1",
+        "psi2_r1": "1",
+        "psi2_i1": "1",
+        "f0x": "1",
+        "f0y": "1",
+        "f0z": "1",
+        "f1x": "1",
+        "f1y": "1",
+        "f1z": "1",
+        "f2x": "1",
+        "f2y": "1",
+        "f2z": "1"
+      },
+      "bounds": {
+        "c0": [
+          -1,
+          1
+        ],
+        "s0": [
+          -1,
+          1
+        ],
+        "c1": [
+          -1,
+          1
+        ],
+        "s1": [
+          -1,
+          1
+        ],
+        "c2": [
+          -1,
+          1
+        ],
+        "s2": [
+          -1,
+          1
+        ],
+        "A0": [
+          0,
+          10
+        ],
+        "A1": [
+          0,
+          10
+        ],
+        "A2": [
+          0,
+          10
+        ],
+        "Phi": [
+          0,
+          24
+        ],
+        "C0_5": [
+          0,
+          10
+        ],
+        "C1_5": [
+          0,
+          10
+        ],
+        "C2_5": [
+          0,
+          10
+        ],
+        "C0_10": [
+          0,
+          20
+        ],
+        "C1_10": [
+          0,
+          20
+        ],
+        "C2_10": [
+          0,
+          20
+        ],
+        "psi0_r0": [
+          -1,
+          1
+        ],
+        "psi0_i0": [
+          -1,
+          1
+        ],
+        "psi0_r1": [
+          -1,
+          1
+        ],
+        "psi0_i1": [
+          -1,
+          1
+        ],
+        "psi1_r0": [
+          -1,
+          1
+        ],
+        "psi1_i0": [
+          -1,
+          1
+        ],
+        "psi1_r1": [
+          -1,
+          1
+        ],
+        "psi1_i1": [
+          -1,
+          1
+        ],
+        "psi2_r0": [
+          -1,
+          1
+        ],
+        "psi2_i0": [
+          -1,
+          1
+        ],
+        "psi2_r1": [
+          -1,
+          1
+        ],
+        "psi2_i1": [
+          -1,
+          1
+        ],
+        "f0x": [
+          "-inf",
+          "inf"
+        ],
+        "f0y": [
+          "-inf",
+          "inf"
+        ],
+        "f0z": [
+          "-inf",
+          "inf"
+        ],
+        "f1x": [
+          "-inf",
+          "inf"
+        ],
+        "f1y": [
+          "-inf",
+          "inf"
+        ],
+        "f1z": [
+          "-inf",
+          "inf"
+        ],
+        "f2x": [
+          "-inf",
+          "inf"
+        ],
+        "f2y": [
+          "-inf",
+          "inf"
+        ],
+        "f2z": [
+          "-inf",
+          "inf"
+        ]
+      },
+      "conditions": [
+        "c0**2+s0**2 == 1",
+        "c1**2+s1**2 == 1",
+        "c2**2+s2**2 == 1",
+        "A0 == 2*(1-c0)+2*(1-c1)+2*s2**2",
+        "A1 == 2*(1-c1)+2*(1-c2)+2*s0**2",
+        "A2 == 2*(1-c2)+2*(1-c0)+2*s1**2",
+        "Phi == A0+A1+A2",
+        "Phi > 0",
+        "C0_5 == A0",
+        "C1_5 == A2",
+        "C2_5 == A1",
+        "C0_10 == C0_5+A1",
+        "C1_10 == C1_5+A0",
+        "C2_10 == C2_5+A2",
+        "C0_10+A2 == Phi",
+        "C1_10+A1 == Phi",
+        "C2_10+A0 == Phi",
+        "psi0_r0**2+psi0_i0**2+psi0_r1**2+psi0_i1**2 == 1",
+        "psi1_r0**2+psi1_i0**2+psi1_r1**2+psi1_i1**2 == 1",
+        "psi2_r0**2+psi2_i0**2+psi2_r1**2+psi2_i1**2 == 1"
+      ]
+    },
+    {
+      "name": "ReadPhaseAndOrbitBalance",
+      "scale": "Product of persistent state, transported-read phase data and equal-copy additive balance",
+      "fields": {
+        "c0": "1",
+        "s0": "1",
+        "c1": "1",
+        "s1": "1",
+        "c2": "1",
+        "s2": "1",
+        "A0": "1",
+        "A1": "1",
+        "A2": "1",
+        "Phi": "1",
+        "C0_5": "1",
+        "C1_5": "1",
+        "C2_5": "1",
+        "C0_10": "1",
+        "C1_10": "1",
+        "C2_10": "1",
+        "theta0": "1",
+        "theta1": "1",
+        "theta2": "1",
+        "theta_total": "1",
+        "N5": "1",
+        "N10": "1",
+        "D": "1",
+        "psi0_r0": "1",
+        "psi0_i0": "1",
+        "psi0_r1": "1",
+        "psi0_i1": "1",
+        "psi1_r0": "1",
+        "psi1_i0": "1",
+        "psi1_r1": "1",
+        "psi1_i1": "1",
+        "psi2_r0": "1",
+        "psi2_i0": "1",
+        "psi2_r1": "1",
+        "psi2_i1": "1",
+        "f0x": "1",
+        "f0y": "1",
+        "f0z": "1",
+        "f1x": "1",
+        "f1y": "1",
+        "f1z": "1",
+        "f2x": "1",
+        "f2y": "1",
+        "f2z": "1"
+      },
+      "bounds": {
+        "c0": [
+          -1,
+          1
+        ],
+        "s0": [
+          -1,
+          1
+        ],
+        "c1": [
+          -1,
+          1
+        ],
+        "s1": [
+          -1,
+          1
+        ],
+        "c2": [
+          -1,
+          1
+        ],
+        "s2": [
+          -1,
+          1
+        ],
+        "A0": [
+          0,
+          10
+        ],
+        "A1": [
+          0,
+          10
+        ],
+        "A2": [
+          0,
+          10
+        ],
+        "Phi": [
+          0,
+          24
+        ],
+        "C0_5": [
+          0,
+          10
+        ],
+        "C1_5": [
+          0,
+          10
+        ],
+        "C2_5": [
+          0,
+          10
+        ],
+        "C0_10": [
+          0,
+          20
+        ],
+        "C1_10": [
+          0,
+          20
+        ],
+        "C2_10": [
+          0,
+          20
+        ],
+        "theta0": [
+          0,
+          "inf"
+        ],
+        "theta1": [
+          0,
+          "inf"
+        ],
+        "theta2": [
+          0,
+          "inf"
+        ],
+        "theta_total": [
+          0,
+          "inf"
+        ],
+        "N5": [
+          0,
+          24
+        ],
+        "N10": [
+          0,
+          48
+        ],
+        "D": [
+          0,
+          72
+        ],
+        "psi0_r0": [
+          -1,
+          1
+        ],
+        "psi0_i0": [
+          -1,
+          1
+        ],
+        "psi0_r1": [
+          -1,
+          1
+        ],
+        "psi0_i1": [
+          -1,
+          1
+        ],
+        "psi1_r0": [
+          -1,
+          1
+        ],
+        "psi1_i0": [
+          -1,
+          1
+        ],
+        "psi1_r1": [
+          -1,
+          1
+        ],
+        "psi1_i1": [
+          -1,
+          1
+        ],
+        "psi2_r0": [
+          -1,
+          1
+        ],
+        "psi2_i0": [
+          -1,
+          1
+        ],
+        "psi2_r1": [
+          -1,
+          1
+        ],
+        "psi2_i1": [
+          -1,
+          1
+        ],
+        "f0x": [
+          "-inf",
+          "inf"
+        ],
+        "f0y": [
+          "-inf",
+          "inf"
+        ],
+        "f0z": [
+          "-inf",
+          "inf"
+        ],
+        "f1x": [
+          "-inf",
+          "inf"
+        ],
+        "f1y": [
+          "-inf",
+          "inf"
+        ],
+        "f1z": [
+          "-inf",
+          "inf"
+        ],
+        "f2x": [
+          "-inf",
+          "inf"
+        ],
+        "f2y": [
+          "-inf",
+          "inf"
+        ],
+        "f2z": [
+          "-inf",
+          "inf"
+        ]
+      },
+      "conditions": [
+        "c0**2+s0**2 == 1",
+        "c1**2+s1**2 == 1",
+        "c2**2+s2**2 == 1",
+        "A0 == 2*(1-c0)+2*(1-c1)+2*s2**2",
+        "A1 == 2*(1-c1)+2*(1-c2)+2*s0**2",
+        "A2 == 2*(1-c2)+2*(1-c0)+2*s1**2",
+        "Phi == A0+A1+A2",
+        "Phi > 0",
+        "C0_5 == A0",
+        "C1_5 == A2",
+        "C2_5 == A1",
+        "C0_10 == C0_5+A1",
+        "C1_10 == C1_5+A0",
+        "C2_10 == C2_5+A2",
+        "theta0 == kappa*((1-read_choice)*C0_5+read_choice*C0_10)",
+        "theta1 == kappa*((1-read_choice)*C1_5+read_choice*C1_10)",
+        "theta2 == kappa*((1-read_choice)*C2_5+read_choice*C2_10)",
+        "theta_total == kappa*Phi",
+        "theta_total > 0",
+        "theta0 <= theta_total",
+        "theta1 <= theta_total",
+        "theta2 <= theta_total",
+        "N5 == C0_5+C1_5+C2_5",
+        "N10 == C0_10+C1_10+C2_10",
+        "D == 3*Phi",
+        "D > 0",
+        "psi0_r0**2+psi0_i0**2+psi0_r1**2+psi0_i1**2 == 1",
+        "psi1_r0**2+psi1_i0**2+psi1_r1**2+psi1_i1**2 == 1",
+        "psi2_r0**2+psi2_i0**2+psi2_r1**2+psi2_i1**2 == 1"
+      ]
+    },
+    {
+      "name": "OrbitShares",
+      "scale": "Normalized read-progress observable with its momentum and primitive balance data retained",
+      "fields": {
+        "c0": "1",
+        "s0": "1",
+        "c1": "1",
+        "s1": "1",
+        "c2": "1",
+        "s2": "1",
+        "A0": "1",
+        "A1": "1",
+        "A2": "1",
+        "Phi": "1",
+        "N5": "1",
+        "N10": "1",
+        "D": "1",
+        "F5": "1",
+        "F10": "1"
+      },
+      "bounds": {
+        "c0": [
+          -1,
+          1
+        ],
+        "s0": [
+          -1,
+          1
+        ],
+        "c1": [
+          -1,
+          1
+        ],
+        "s1": [
+          -1,
+          1
+        ],
+        "c2": [
+          -1,
+          1
+        ],
+        "s2": [
+          -1,
+          1
+        ],
+        "A0": [
+          0,
+          10
+        ],
+        "A1": [
+          0,
+          10
+        ],
+        "A2": [
+          0,
+          10
+        ],
+        "Phi": [
+          0,
+          24
+        ],
+        "N5": [
+          0,
+          24
+        ],
+        "N10": [
+          0,
+          48
+        ],
+        "D": [
+          0,
+          72
+        ],
+        "F5": [
+          0,
+          1
+        ],
+        "F10": [
+          0,
+          1
+        ]
+      },
+      "conditions": [
+        "c0**2+s0**2 == 1",
+        "c1**2+s1**2 == 1",
+        "c2**2+s2**2 == 1",
+        "A0 == 2*(1-c0)+2*(1-c1)+2*s2**2",
+        "A1 == 2*(1-c1)+2*(1-c2)+2*s0**2",
+        "A2 == 2*(1-c2)+2*(1-c0)+2*s1**2",
+        "Phi == A0+A1+A2",
+        "Phi > 0",
+        "N5 == Phi",
+        "N10 == 2*Phi",
+        "D == 3*Phi",
+        "D > 0",
+        "D*F5 == N5",
+        "D*F10 == N10"
+      ]
+    }
+  ],
+  "params": {
+    "a_lat": {
+      "unit": "m",
+      "bounds": [
+        0,
+        "inf"
+      ]
+    },
+    "kappa": {
+      "unit": "1",
+      "bounds": [
+        0,
+        "inf"
+      ]
+    },
+    "h": {
+      "unit": "1",
+      "bounds": [
+        0,
+        "inf"
+      ]
+    },
+    "read_choice": {
+      "unit": "1",
+      "bounds": [
+        0,
+        1
+      ]
+    }
+  },
+  "conditions": [
+    "a_lat > 0",
+    "kappa > 0",
+    "h >= 0",
+    "read_choice*(read_choice-1) == 0"
+  ],
+  "src": "BulkModeInputs",
+  "dst": "OrbitShares",
+  "outputs": {
+    "c0": "cos(2*pi*t0)",
+    "s0": "sin(2*pi*t0)",
+    "c1": "cos(2*pi*t1)",
+    "s1": "sin(2*pi*t1)",
+    "c2": "cos(2*pi*t2)",
+    "s2": "sin(2*pi*t2)",
+    "A0": "2*(1-cos(2*pi*t0))+2*(1-cos(2*pi*t1))+(1-cos(4*pi*t2))",
+    "A1": "2*(1-cos(2*pi*t1))+2*(1-cos(2*pi*t2))+(1-cos(4*pi*t0))",
+    "A2": "2*(1-cos(2*pi*t2))+2*(1-cos(2*pi*t0))+(1-cos(4*pi*t1))",
+    "Phi": "4*(3-cos(2*pi*t0)-cos(2*pi*t1)-cos(2*pi*t2))+2*(3-cos(2*pi*t0)**2-cos(2*pi*t1)**2-cos(2*pi*t2)**2)",
+    "N5": "4*(3-cos(2*pi*t0)-cos(2*pi*t1)-cos(2*pi*t2))+2*(3-cos(2*pi*t0)**2-cos(2*pi*t1)**2-cos(2*pi*t2)**2)",
+    "N10": "2*(4*(3-cos(2*pi*t0)-cos(2*pi*t1)-cos(2*pi*t2))+2*(3-cos(2*pi*t0)**2-cos(2*pi*t1)**2-cos(2*pi*t2)**2))",
+    "D": "3*(4*(3-cos(2*pi*t0)-cos(2*pi*t1)-cos(2*pi*t2))+2*(3-cos(2*pi*t0)**2-cos(2*pi*t1)**2-cos(2*pi*t2)**2))",
+    "F5": "(4*(3-cos(2*pi*t0)-cos(2*pi*t1)-cos(2*pi*t2))+2*(3-cos(2*pi*t0)**2-cos(2*pi*t1)**2-cos(2*pi*t2)**2))/(3*(4*(3-cos(2*pi*t0)-cos(2*pi*t1)-cos(2*pi*t2))+2*(3-cos(2*pi*t0)**2-cos(2*pi*t1)**2-cos(2*pi*t2)**2)))",
+    "F10": "2*(4*(3-cos(2*pi*t0)-cos(2*pi*t1)-cos(2*pi*t2))+2*(3-cos(2*pi*t0)**2-cos(2*pi*t1)**2-cos(2*pi*t2)**2))/(3*(4*(3-cos(2*pi*t0)-cos(2*pi*t1)-cos(2*pi*t2))+2*(3-cos(2*pi*t0)**2-cos(2*pi*t1)**2-cos(2*pi*t2)**2)))"
+  },
+  "required_objects": [
+    "BulkModeInputs",
+    "ConditionalShiftData",
+    "LocalTurnData",
+    "CycledFrameData",
+    "FirstFrameBoundary",
+    "SecondFrameBoundary",
+    "BeatState",
+    "ReadPhaseAndOrbitBalance",
+    "OrbitShares"
+  ],
+  "required_maps": [],
+  "assumptions": [
+    "The requested observables are F5 and F10, the source-defined equal-orbit accumulated-turn fractions after five and ten sub-steps. The other terminal fields retain the physical inputs and additive balance underlying these two fractions; they are not additional target observables.",
+    "The selected finite expansion is exactly one beat containing three frames and fifteen prescribed sub-steps. FirstFrameBoundary, SecondFrameBoundary and BeatState name its successive frame levels. This is an exact finite unrolling of a discrete state evolution, not a static equilibrium approximation or a continuous-time differential equation.",
+    "Momentum coordinates are t_a=k_a/(2*pi), with k_a=2*pi*t_a and physical wavevector q_a=2*pi*t_a/a_lat. The closed bounds on t_a represent a principal momentum zone. Opposite zone faces may represent the same physical momentum. The condition t0**2+t1**2+t2**2>0 excludes precisely the zero-turn origin in this zone, not held modes, nodes, diagonal momenta or another physically relevant subset.",
+    "The bulk mode is homogeneous and momentum is fixed during the beat. No boundary scattering, external force, inter-mode interaction or feedback from flavour damping to momentum, sub-step operators or scores is included. A periodic finite lattice may select a subset of these inputs, but no lattice-size restriction is required for the result.",
+    "The three labelled momentum copies are (k0,k1,k2), (k2,k0,k1) and (k1,k2,k0). Copy labels on psi and f refer to these three inputs. Their supplied internal states may be independent: the turn observable does not weight copies by those states. Aggregation assigns equal weight to the three labels, including when their momenta coincide. No coherent sum of spinor amplitudes is taken.",
+    "All spinor coordinates are real and imaginary parts: copy j represents the complex pair (psi_j_r0+i*psi_j_i0, psi_j_r1+i*psi_j_i1). Their stated unit-norm conditions are intrinsic state-domain invariants. Flavour coordinates are dimensionless real vector coordinates, not necessarily unit length. In particular, a read does not renormalize them.",
+    "For the auxiliary flavour space, a fixed orthonormal coordinate choice sets the common turn axis to (0,0,1) and the read axis to (sqrt(3)/2,0,1/2). This is a coordinate choice, not an alignment of flavour space with the spatial Pauli axes. Any pair of unit internal axes with dot product 1/2 has this representation after a common proper rotation of axes and flavour states.",
+    "The map from BulkModeInputs to ConditionalShiftData assigns hc0=cos(pi*t0), hs0=sin(pi*t0), hc1=cos(pi*t1), hs1=sin(pi*t1), hc2=cos(pi*t2), hs2=sin(pi*t2), dx_half=a_lat/2 and dx_full=a_lat, and carries every state coordinate identically. Thus the circle conditions are justified trigonometric coordinates, not freely chosen substitutes for trigonometry. Their nonnegative half-angle cosines follow from the declared principal-zone bounds.",
+    "For axis a, the size-one local SU(2) operator has quaternion scalar hc_a and vector hs_a along that Pauli axis. The size-two operator has scalar hc_a**2-hs_a**2 and vector 2*hc_a*hs_a along that axis. These are the real representations of the source's exponential with half-angle n*k_a/2. The two Pauli eigencomponents translate by opposite displacements of magnitude dx_half or dx_full. The local circle identity makes each operator unitary. This is R_step, as printed in primary Section 2, PDF page 4.",
+    "The next coordinate conversion assigns c_a=hc_a**2-hs_a**2 and s_a=2*hc_a*hs_a. It carries all state coordinates without evolving them. LocalTurnData assigns the six scores explicitly: size one gives 1-c_a; size two gives 2*s_a**2. The latter follows from 1-cos(2*k_a)=2*sin(k_a)**2. These are the source's full-rotation-angle scores, not its exponent half-angles and not a net rotation angle of a frame or beat.",
+    "The local tally rule is C_next=C_current+g for every sub-step, starting at zero for a beat-relative tally. The free flavour-angle increment is kappa*g. The common positive linear calibration kappa is the accepted reference's explicit modelling condition; it is not a fitted material value or a consequence of spinor unitarity. Its value cancels from the requested normalized phase-progress fractions.",
+    "The actual chronological word is ((0,1),(1,1),(2,2),(1,1),(0,1),(1,1),(2,1),(0,2),(2,1),(1,1),(2,1),(0,1),(1,2),(0,1),(2,1)). Matrix products act rightmost first. Consequently P=Lambda2*Lambda1*Lambda0. No commuting approximation is made on the spinor branch.",
+    "CycledFrameData is computed from LocalTurnData by A0=2*g10+2*g11+g22, A1=2*g11+2*g12+g20, A2=2*g12+2*g10+g21 and Phi=A0+A1+A2, while carrying the full-angle trigonometric data and every state coordinate. Dropping the redundant six score coordinates here loses no local contribution: they remain recoverable as 1-c_a and 2*s_a**2.",
+    "The frame-turn formula gives Phi=4*((1-c0)+(1-c1)+(1-c2))+2*((1-c0**2)+(1-c1**2)+(1-c2**2)). Each axis contributes 8-2*(c_a+1)**2, so 0<Phi<=24 on the declared domain. A frame contains five scores bounded by two, giving A_m<=10. The bounds on all cumulative and aggregate turns follow from these counts, rather than numerical fitting.",
+    "Exact compilation of each palindromic frame uses the Pauli anticommutation law. Write its quaternion as (w,x,y,z), with w=c0*c1*c2. For copy zero, the vector coefficients of frames zero, one and two respectively are (c1*c2*s0,c2*s1,s2), (s0,c0*c2*s1,c0*s2), and (c1*s0,s1,c0*c1*s2), as derived in primary Theorem 1, PDF page 5. For copy one replace (c0,s0,c1,s1,c2,s2) by (c2,s2,c0,s0,c1,s1); for copy two replace them by (c1,s1,c2,s2,c0,s0). These substitutions explicitly specify all nine frame operators without identifying the noncommuting operations with a scalar score.",
+    "The real component action of a frame quaternion (w,x,y,z) on a spinor (r0,i0,r1,i1) is r0_next=w*r0+z*i0-y*r1+x*i1, i0_next=w*i0-z*r0-y*i1-x*r1, r1_next=y*r0+x*i0+w*r1-z*i1, and i1_next=y*i0-x*r0+w*i1+z*r1. Here w,x,y,z and r0,i0,r1,i1 are local placeholders for the preceding, explicitly specified frame coefficients and the chosen copy's state fields. Applying this rule with the appropriate frame at each named boundary retains the full ordered spinor product. The tally does not replace this constitutive action.",
+    "The common-axis flavour rotation of angle a has the explicit component law x_next=cos(a)*x-sin(a)*y, y_next=sin(a)*x+cos(a)*y, z_next=z. The local angle a is kappa*g. Multiplication of two such matrices and the sine and cosine addition formulas give the exact angle-addition law. Therefore a complete free frame uses kappa times that frame's additive turn; this compilation is exact because these flavour rotations, unlike the spinor rotations, share one fixed axis.",
+    "For a read attenuation eta, the chosen internal coordinates give the explicit constitutive law x_next=((3+eta)/4)*x+(sqrt(3)*(1-eta)/4)*z, y_next=eta*y, and z_next=(sqrt(3)*(1-eta)/4)*x+((1+3*eta)/4)*z. The specified value is eta=exp(-h). This is the printed operator eta*I+(1-eta)*n*n_transpose in components, not an unspecified detector response.",
+    "The read preserves the component along n and multiplies the perpendicular vector by eta. The projection identity implies squared norm after the read equals squared parallel norm before it plus eta**2 times squared perpendicular norm before it. Rotations preserve norm. Thus the read is passive for h>=0, and the changed vector, including its norm, is retained. No energy interpretation of this dimensionless norm is added.",
+    "read_choice=0 selects one read after place five; read_choice=1 selects one read after place ten. To represent both alternatives algebraically without Piecewise, the attenuation used at the first boundary is read_choice+(1-read_choice)*exp(-h), and at the second boundary it is (1-read_choice)+read_choice*exp(-h). Exactly one is exp(-h) and the other is one. These are one selected read and an identity operation, not two attenuating reads.",
+    "CycledFrameData to FirstFrameBoundary applies the copy-specific frame-zero spinor operator, rotates the three flavour vectors by kappa*A0, kappa*A2 and kappa*A1 respectively, and then applies the first-boundary attenuation. It carries c0,s0,c1,s1,c2,s2,A0,A1,A2,Phi unchanged and assigns C0_5=A0, C1_5=A2, C2_5=A1. Every target field is thereby determined by the preceding fields and shared parameters.",
+    "FirstFrameBoundary to SecondFrameBoundary applies the copy-specific frame-one spinor operator, rotates the flavour vectors by kappa*A1, kappa*A0 and kappa*A2 respectively, and then applies the second-boundary attenuation. All existing scalar data are carried identically. The new histories are C0_10=C0_5+A1, C1_10=C1_5+A0 and C2_10=C2_5+A2.",
+    "SecondFrameBoundary to BeatState applies the copy-specific frame-two spinor operator and rotates the flavour vectors by kappa*A2, kappa*A1 and kappa*A0 respectively, without another read. All scalar history and control data are carried identically. The complete turn of each copy is Phi. The resulting state vectors are the actual next-beat state, not an integrator substituted for the local laws.",
+    "Successive beats retain the discrete recurrence (psi_next,f_next)=(P*psi_current,B*f_current), with P the ordered three-frame product. BeatState supplies the incoming state coordinates for the next instance of CycledFrameData; fixed momentum and frame data are retained. Only the beat-relative tally origin is restarted, not either physical state. This recurrence is retained as a stateful boundary condition; the present static verification path expands one beat and does not invent time derivatives.",
+    "BeatState to ReadPhaseAndOrbitBalance is an identity carry on all existing fields, augmented by the displayed algebraic definitions of theta0,theta1,theta2,theta_total,N5,N10,D. For copy j, theta_j is the unwrapped prefix angle at the selected read and theta_total-theta_j is the suffix angle. The complete flavour operator is the explicit common-axis rotation through the suffix angle, followed on its right by the explicit read operator, followed on its right by the prefix rotation. This preserves the chronological placement of the attenuator.",
+    "For any selected prefix angle a, moving the read to the start transports its axis to (sqrt(3)*cos(a)/2,-sqrt(3)*sin(a)/2,1/2). The complete flavour operator therefore also equals the total free rotation followed on its right by a read about this transported axis. This equivalence follows by inserting the inverse prefix rotation and using orthogonality to conjugate n*n_transpose. Its azimuthal change is -a on the retained unwrapped history, while its inclination remains sixty degrees. No independent sine or cosine fields for a are introduced.",
+    "All state-bearing objects declare admissible current states rather than storing a redundant pair of initial and current states. Their norm conditions are intrinsic. For finite real h the read has positive eigenvalues 1,exp(-h),exp(-h); it is invertible on the unrestricted real flavour-vector space. The spinor maps are unitary. Thus these declared snapshot domains do not rely on hidden reachability constraints among stored state coordinates. All redundant scalar coordinates, including frame turns, histories and phases, have their defining algebraic invariants explicitly included.",
+    "The cyclic covariance is the source's simultaneous momentum permutation and five-place schedule shift. The implementing spin rotation has quaternion (1/2,1/2,1/2,1/2), so it cycles the Pauli axes. Trace invariance preserves the local score. The frame-turn lists for the three copies are consequently (A0,A1,A2), (A2,A0,A1), and (A1,A2,A0). Each column sums to Phi; no frame of a single copy is assumed to equal Phi/3.",
+    "The terminal expressions were derived independently from the local word and this cyclic count: N5=A0+A1+A2=Phi, N10=(A0+A1)+(A2+A0)+(A1+A2)=2*Phi, and D=3*Phi. Substituting k_a=2*pi*t_a and the exact double-angle identity gives the root expressions in outputs. Therefore F5=N5/D=1/3 and F10=N10/D=2/3. All original denominators are nonzero because a_lat>0, kappa>0 and Phi>0; h=0 remains allowed.",
+    "The physical diagram has parallel ordered-spinor, common-axis-flavour and additive-history branches. The declared sequential objects are product interfaces carrying those branches and the required controls, not a claim that one branch physically causes the others. Unchanged fields use identity carries. The BeatState state port has the next-beat memory return described above. The final map to OrbitShares is only the requested readout projection after the full state branch has been represented; it does not erase or reset the physical memory. It retains momentum and primitive turn balances, rather than inserting a constant-only intermediate interface.",
+    "The static category is sets with the displayed admissible real-coordinate domains and total functions on those domains; product interfaces implement parallel composition. On the momentum-to-score subdiagram the additional preservation claim is C3 equivariance for momentum cycling and the five-place score shift. Orbit summation and normalization give an invariant readout. The state operators compose as parameter-dependent real-linear maps. No autonomous dynamics for F5 or F10, no dynamical morphism from the spinor to its score, and no continuous-time derivative identity are asserted.",
+    "This model uses the auxiliary flavour carrier selected in the accepted reference, not a read on the spinor's own Bloch vector. No small-momentum, continuum, homogenization, equilibrium, energy-storage or material-fit law is required by this source-defined observable. The charge and colour programme, held-mode census, node catalogue and separately driven state-weighted kernel response are outside the requested mechanism. Algebraic consistency and exact thirds do not establish those additional interpretations or experimental agreement."
+  ],
+  "physical_relation_coverage": {
+    "R_step": [
+      "BulkModeInputs",
+      "ConditionalShiftData",
+      "LocalTurnData",
+      "FirstFrameBoundary",
+      "SecondFrameBoundary",
+      "BeatState"
+    ],
+    "R_beat": [
+      "ConditionalShiftData",
+      "CycledFrameData",
+      "FirstFrameBoundary",
+      "SecondFrameBoundary",
+      "BeatState"
+    ],
+    "R_turn": [
+      "ConditionalShiftData",
+      "LocalTurnData",
+      "CycledFrameData",
+      "FirstFrameBoundary",
+      "SecondFrameBoundary",
+      "BeatState"
+    ],
+    "R_flavour": [
+      "LocalTurnData",
+      "CycledFrameData",
+      "FirstFrameBoundary",
+      "SecondFrameBoundary",
+      "BeatState",
+      "ReadPhaseAndOrbitBalance"
+    ],
+    "R_read": [
+      "FirstFrameBoundary",
+      "SecondFrameBoundary",
+      "BeatState",
+      "ReadPhaseAndOrbitBalance"
+    ],
+    "R_state": [
+      "BulkModeInputs",
+      "CycledFrameData",
+      "FirstFrameBoundary",
+      "SecondFrameBoundary",
+      "BeatState",
+      "ReadPhaseAndOrbitBalance"
+    ],
+    "R_cycle": [
+      "BulkModeInputs",
+      "ConditionalShiftData",
+      "LocalTurnData",
+      "CycledFrameData",
+      "FirstFrameBoundary",
+      "SecondFrameBoundary",
+      "ReadPhaseAndOrbitBalance"
+    ],
+    "R_frame_totals": [
+      "LocalTurnData",
+      "CycledFrameData",
+      "FirstFrameBoundary",
+      "SecondFrameBoundary",
+      "BeatState",
+      "OrbitShares"
+    ],
+    "R_share": [
+      "ReadPhaseAndOrbitBalance",
+      "OrbitShares"
+    ],
+    "R_thirds": [
+      "CycledFrameData",
+      "FirstFrameBoundary",
+      "SecondFrameBoundary",
+      "ReadPhaseAndOrbitBalance",
+      "OrbitShares"
+    ]
+  },
+  "gaps": [
+    {
+      "subject": "Operational detector amplitude, attenuation loss or electric charge",
+      "reason": "No required relation is missing for the defined accumulated-turn shares. The read operator and state recurrence do not establish that another measured scalar equals these shares. Such an extension would require a separate operational functional and normalization, which are intentionally not introduced here.",
+      "kind": "scope_note"
+    },
+    {
+      "subject": "Static readout versus persistent dynamics",
+      "reason": "The typed path is an exact one-beat unrolling with explicit current states and a retained next-beat recurrence. OrbitShares is a readout interface, not a replacement state space for the walk and carrier. No indefinite-time evolution, stationary state or autonomous evolution of the fractions is claimed.",
+      "kind": "scope_note"
+    },
+    {
+      "subject": "Conditional angular calibration",
+      "reason": "The common positive law theta=kappa*g is the accepted reference's explicit conditional realization of the prose turn-to-flavour coupling. kappa remains symbolic. Its numerical calibration is unnecessary for the requested fractions, and no fitted or experimentally established value is asserted.",
+      "kind": "scope_note"
+    }
+  ],
+  "path": [
+    "encode_conditional_shifts",
+    "derive_local_turns",
+    "assemble_cycled_frames",
+    "advance_first_frame",
+    "advance_second_frame",
+    "complete_beat",
+    "form_read_phase_and_orbit_balance",
+    "normalize_orbit_shares"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "goal": "State the mechanism by which the walk's three-frame beat carries exact thirds of the read, its inputs, and the response to derive: the share read after one and two frames of the beat.",
+  "llm_model": "openai/gpt-6-astra",
+  "required_representation": null,
+  "pdf": "/tmp/claude-1000/s/194484402520/scratchpad/fgrun/pdfs/beat_thirds.pdf",
+  "pdf_sha256": "5c51e167dcdb74d81f97d145bf96e850b9cb3f913913f86fb3e951f53165af9e"
+}

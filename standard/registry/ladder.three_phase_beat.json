@@ -15,8 +15,8 @@
   },
   "below": [
     {
-      "id": "ladder.counted_gap",
-      "relation": "theory_change"
+      "id": "ladder.what_a_read_does",
+      "relation": "context"
     }
   ],
   "source": [
@@ -75,7 +75,7 @@
       "sphere"
     ],
     "span_z": [
-      -19.5,
+      -18.8,
       -18
     ],
     "join_below": "cut",

@@ -13,7 +13,7 @@ cd "$K"
 for f in pinsr.json src/d5_table_s1x_r.wat; do
   if git diff --quiet -- "$f"; then echo "XK0 $f regenerated: byte-identical with git ($(git rev-parse --short HEAD:engine/kernel/$f))"; else echo "XK0 $f: DIFFERS"; red=1; fi
 done
-ch=$(git status --porcelain -- 'pins*.json' 'pins*.sha256' 'src/*table*.wat' | grep -v 'pinsrk\.' | wc -l)
+ch=$(git status --porcelain -- 'pins*.json' 'pins*.sha256' 'src/*table*.wat' | grep -vE 'pinsr[ka]\.' | wc -l)
 echo "XK0 earlier pins, sha256 files and tables changed in git: $ch"; [ "$ch" = 0 ] || red=1
 node "$K/gater.mjs" "$K/kernel.wasm" "$K/pinsr.json" | sed 's/^/XK0 (lane R on this kernel) /' || red=1
 imp=$(cat src/*.wat | grep -c "(import"); grow=$(cat src/*.wat | grep -v "^ *;;" | grep -c "memory.grow")

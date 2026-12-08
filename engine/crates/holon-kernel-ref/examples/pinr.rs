@@ -4,6 +4,8 @@
 //!        pinr [--kernel-dir <path>] --scripts k     (amendment 5's stage `k`: writes `pinsrk.json` and `pinsrk.sha256`, never `pinsr.json`)
 #[path = "common/kscript.rs"]
 mod kscript;
+#[path = "common/ascript.rs"]
+mod ascript;
 use holon_kernel_ref::walkr::record::{block_script, read_script, refuse_script, run, trig_script, Call, Res};
 use holon_kernel_ref::walkr::{Mode, C};
 use holon_kernel_ref::walkx::trig;
@@ -39,6 +41,8 @@ pub fn call_json(c: &Call) -> String {
         Call::Kread(s, c0, s1, h) => format!("[\"kread\",{},\"{}\",\"{}\",\"{}\"]", s, hx(*c0), hx(*s1), hx(*h)),
         Call::PinScr => "[\"pinscr\"]".into(),
         Call::PinRhoFull => "[\"pinrhofull\"]".into(),
+        Call::Axis(n) => format!("[\"axis\",\"{:016x}\",\"{:016x}\",\"{:016x}\"]", n[0].to_bits(), n[1].to_bits(), n[2].to_bits()),
+        Call::PinAx => "[\"pinax\"]".into(),
     }
 }
 pub fn res_json(r: &Res) -> String {
@@ -46,6 +50,7 @@ pub fn res_json(r: &Res) -> String {
         Res::I(i) => format!("{}", i),
         Res::F(b) | Res::D(b) => format!("\"{:x}\"", b),
         Res::Bits(v) => format!("\"{}\"", v.iter().map(|b| format!("{:x}", b)).collect::<Vec<_>>().join(" ")),
+        Res::S(x) => format!("\"{}\"", x),
     }
 }
 
@@ -57,6 +62,10 @@ fn main() {
         std::process::exit(2);
     }
     let want: Vec<String> = args.iter().position(|a| a == "--scripts").map(|i| args[i + 1].split(',').map(String::from).collect()).unwrap_or_else(|| vec!["trig".into(), "block".into(), "read".into(), "refuse".into()]);
+    if want.iter().any(|w| w == "a") {
+        stage_a(&kdir);
+        return;
+    }
     if want.iter().any(|w| w == "k") {
         stage_k(&kdir);
         return;
@@ -110,4 +119,31 @@ fn stage_k(kdir: &str) {
     j += " ]\n}\n";
     std::fs::write(format!("{}/pinsrk.json", kdir), &j).unwrap();
     eprintln!("pinr: wrote {}/pinsrk.json ({} bytes)", kdir, j.len());
+}
+
+/// amendment 6, stage `a`: the turn script, the kread line on a copy, the two eps = 0 paths and the refuse script, with section 2's
+/// plant bits marked as plant inputs (never read by a gate's clean line). Writes `pinsra.json`, never `pinsr.json` or `pinsrk.json`.
+fn stage_a(kdir: &str) {
+    let all: Vec<(&str, Vec<Call>)> = vec![
+        ("turn", ascript::turn_script()),
+        ("akread", ascript::akread_script()),
+        ("eps0axis", ascript::eps0_script(true)),
+        ("eps0plain", ascript::eps0_script(false)),
+        ("arefuse", ascript::arefuse_script()),
+    ];
+    let mut j = String::from("{\n \"scripts\": [\n");
+    let k = all.len();
+    for (si, (name, calls)) in all.iter().enumerate() {
+        let res = run(Mode::Kernel, calls);
+        writeln!(j, "  {{\"name\": \"{}\", \"calls\": [", name).unwrap();
+        let n = calls.len();
+        for (i, (c, (r, rf))) in calls.iter().zip(res.iter()).enumerate() {
+            writeln!(j, "   [{}, {}, {}]{}", call_json(c), res_json(r), rf, if i + 1 < n { "," } else { "" }).unwrap();
+        }
+        writeln!(j, "  ]}}{}", if si + 1 < k { "," } else { "" }).unwrap();
+        eprintln!("pinr stage a: {} {} calls", name, n);
+    }
+    j += &format!(" ],\n \"plant_inputs\": {}\n}}\n", ascript::plant_bits());
+    std::fs::write(format!("{}/pinsra.json", kdir), &j).unwrap();
+    eprintln!("pinr: wrote {}/pinsra.json ({} bytes)", kdir, j.len());
 }

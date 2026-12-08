@@ -1,0 +1,56 @@
+grace-sched: 074938-d9a855 queued: holon:S1X-A6 XA0 XA5, peak 6 GB (declared), cap 7.5 GB, low
+grace-sched: 074938-d9a855 running (cap 7.5 GB, KSM merge on): bash gate_s1x/xa0.sh /home/emoore/CIRISHolon/.claude/tgt-s1x
+XA0 (xk0) (xr4) (xg4) pins pins.sha256 pins.json: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins1r.sha256 src/a1_table1r.wat: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins1r.sha256 pins1r.json: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins2.sha256 pins2.json: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins2.sha256 src/91_table2.wat: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins3.sha256 pins3.json: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins3.sha256 src/61_table3.wat: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins3n.sha256 pins3n.json: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins3n.sha256 src/96_table3n.wat: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins3p.sha256 src/62_table3p.wat: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins3p.sha256 pins3p.json: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins4.sha256 pins4.json: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins4.sha256 src/98_table4.wat: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pinsl1.sha256 pinsl1.json: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pinsl1.sha256 src/b1_table_l1.wat: byte-identical
+XA0 (xk0) (xr4) (xg4) regenerated committed pins and tables changed in git: 0
+XA0 (xk0) (xr4) (xg4) kernel.wasm sha256 c2e47b50e4a8f8f1c08c69c3264b9803445fe1c45b1aa3f4a334fd6d08bb1502
+XA0 (xk0) (xr4) (xg4) gate gate.mjs: rc 0; K8 kernel: size_bytes=184869 min_mean_frame1_ms=0.005396 (straight, a=0.9, 20 repeats)
+XA0 (xk0) (xr4) (xg4) gate gate1r.mjs: rc 0; S1R: 6 of 6 gates green
+XA0 (xk0) (xr4) (xg4) gate gate2.mjs: rc 0; G9 cost: wasm_bytes=184869 us_per_g_frame1=1.2 (straight2(1), best of 5)
+XA0 (xk0) (xr4) (xg4) gate gate3.mjs: rc 0; J8 cost: wasm_bytes=184869 us_per_w3_frame1=1773.9 (straight3, best of 5) us_per_w3_frame1_marks_suppressed=1698.5 (w3_set_budget(1, 262144))
+XA0 (xk0) (xr4) (xg4) gate gate3n.mjs: rc 0; N8 cost: wasm_bytes=184869
+XA0 (xk0) (xr4) (xg4) gate gate3p.mjs: rc 1; Q8 original fine m2 at frame 12: 91.52936660, 92.07732699, 93.01650106 spread=0.016248; equal to pins.orig12_m2 by bits
+XA0 (xk0) (xr4) (xg4) gate gate3p.mjs: in its recorded state (branch (b): Q5 red, the line equal to S1P_RESULTS.md's)
+XA0 (xk0) (xr4) (xg4) gate gate4.mjs: rc 0; A9 cost: wasm_bytes=184869 acuity4_run_ms=188
+XA0 (xk0) (xr4) (xg4) gate gatel1.mjs: rc 0; L1 kernel gates: PASS
+XA0 (xk0) (xr4) (xg4) gate gatex.mjs: rc 0; XG1 GREEN
+XA0 (xk0) (xr4) (xg4) GREEN
+XA0 (xk0) (xr4) pins pinsx.sha256 pinsx.json: byte-identical
+XA0 (xk0) (xr4) pins pinsx.sha256 src/d4_table_s1x.wat: byte-identical
+XA0 (xk0) (xr4) lane M's pins and table changed in git: 0
+XA0 (xk0) (xr4) regime: imports 0, memory.grow 0, (memory (export "memory") 525 525)
+XA0 (xk0) (xr4) GREEN
+XA0 (xk0) pinsr.json regenerated: byte-identical with git (01bd126a)
+XA0 (xk0) src/d5_table_s1x_r.wat regenerated: byte-identical with git (79616609)
+XA0 (xk0) earlier pins, sha256 files and tables changed in git: 0
+XA0 (xk0) (lane R on this kernel) XR1 trig: 1928 calls, 1928 as pinned
+XA0 (xk0) (lane R on this kernel) XR1 block: 792 calls, 792 as pinned
+XA0 (xk0) (lane R on this kernel) XR1 read: 2792 calls, 2792 as pinned
+XA0 (xk0) (lane R on this kernel) XR1 refuse: 28 calls, 28 as pinned
+XA0 (xk0) (lane R on this kernel) XR4 regime (this lane): memory 525 pages (want 525)
+XA0 (xk0) (lane R on this kernel) XR1 GREEN
+XA5 regime: imports 0, memory.grow 0, pages before/after and module imports: 525 525 0
+XA5 GREEN
+XA0 (xk0) GREEN
+XA0 pins pinsrk.sha256 pinsrk.json: byte-identical
+XA0 pinsrk.json and pinsrk.sha256 unchanged in git
+XA0 (amendment 5 on this kernel) XK1 kread: 6702 calls, 6702 as pinned
+XA0 (amendment 5 on this kernel) XK1 the h = 0 row: 12 rows, 12 with RHO unchanged in every bit but the sign of zeros
+XA0 (amendment 5 on this kernel) XK1 beside: 6582 calls, 6582 as pinned
+XA0 (amendment 5 on this kernel) XK1 krefuse: 28 calls, 28 as pinned
+XA0 (amendment 5 on this kernel) GREEN (xk1)
+XA0 GREEN
+grace-sched: 074938-d9a855 done: rc 0, 32 s, need 0.07 GB (memory.peak 0.09, estimate 6)

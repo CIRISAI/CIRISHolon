@@ -14,6 +14,8 @@
 //!
 //! usage:
 //!   br1ref answer <frozen|kernel> <requests> <table> <threads>
+//!   br1ref emit <L> <schedules> <h-list> <out> [x]   (x: carrier X, V-C with sub-step 0 at its original size, the frozen
+//!       driver's `bad[0].1 /= 3.0`; G-PIN's plant by BREAK-RANK-ONE-1 amendment 1; class vectors on X's own band +; keys `X_<name>`)
 //!   br1ref emit <L> <schedules> <h-list> <out>   schedules: lines `<name> <token x beats>`; h-list: `h,h/2,h/4` as decimals
 //!       for every schedule, h and mode (AS1's modes off the cone on V-C) and class start psi_l: one B request keyed
 //!       `<name>|<hi>|<mode>|<l>`, vectors psi_0, psi_1, psi_2, the series of psi_l
@@ -250,24 +252,33 @@ fn main() {
             let l: usize = a[2].parse().unwrap();
             let scheds = std::fs::read_to_string(&a[3]).unwrap();
             let hs: Vec<f64> = a[4].split(',').map(|x| x.parse().unwrap()).collect();
-            let subs = Carrier::Vc { start: 0 }.subs();
+            let carrier_x = a.get(6).map(|x| x == "x").unwrap_or(false);
+            let mut subs = Carrier::Vc { start: 0 }.subs();
+            if carrier_x {
+                subs[0].1 /= 3.0;
+            }
             let modes = vc_modes(l);
-            let vecs: Vec<(String, [Vec<C>; 3])> = modes
+            // AS1's modes by index; on carrier X a mode whose period is on the cone (no band +) is skipped and counted
+            let vecs: Vec<(usize, String, [Vec<C>; 3])> = modes
                 .iter()
-                .map(|k| {
+                .enumerate()
+                .filter_map(|(mi, k)| {
                     let blk = Block::new(l, *k, subs.clone(), 0, mr::diag());
-                    (spec(l, *k, 0, mr::diag(), &subs), [class_vec(&blk, 0), class_vec(&blk, 1), class_vec(&blk, 2)])
+                    blk.band_plus()?;
+                    Some((mi, spec(l, *k, 0, mr::diag(), &subs), [class_vec(&blk, 0), class_vec(&blk, 1), class_vec(&blk, 2)]))
                 })
                 .collect();
+            println!("br1ref emit: carrier {}; {} of {} modes with a band +", if carrier_x { "X" } else { "V-C" }, vecs.len(), modes.len());
+            let pre = if carrier_x { "X_" } else { "" };
             let mut f = std::fs::File::create(&a[5]).unwrap();
             let mut count = 0;
             for line in scheds.lines().filter(|x| !x.is_empty()) {
                 let (name, toks) = line.split_once(' ').unwrap();
                 let beats = toks.split(' ').count();
                 for (hi, h) in hs.iter().enumerate() {
-                    for (mi, (sp, v)) in vecs.iter().enumerate() {
+                    for (mi, sp, v) in vecs.iter() {
                         for lc in 0..3 {
-                            writeln!(f, "{}|{}|{}|{} B {} 0 {} {} {} 3 {} {} {} 1 {} {}", name, hi, mi, lc, sp, hx(*h), beats, cvec(&v[lc]), cvec(&v[0]), cvec(&v[1]), cvec(&v[2]), lc, toks).unwrap();
+                            writeln!(f, "{}{}|{}|{}|{} B {} 0 {} {} {} 3 {} {} {} 1 {} {}", pre, name, hi, mi, lc, sp, hx(*h), beats, cvec(&v[lc]), cvec(&v[0]), cvec(&v[1]), cvec(&v[2]), lc, toks).unwrap();
                             count += 1;
                         }
                     }

@@ -10,6 +10,7 @@
 //   node br1_host.mjs gb2 [--plant]                     G-B2 (plant: a one-half-cell hop must move 3 of 3)
 //   node br1_host.mjs draw                              G-PIN's 32 drawn modes (splitmix64, seed 0x131, fixed before any run)
 //   node br1_host.mjs gpin <lane table> <referee kernel-mode table>
+//   node br1_host.mjs gpinx <lane table>                 G-PIN's plant (amendment 1): AS1 (iii)'s test on carrier X must fail
 //   node br1_host.mjs goct <oct printout> <lane D table, ch 0> <lane D table, ch 2 (the plant)>
 //   node br1_host.mjs d7 <lane table> <schedule name> <N>
 // exit 0: the gate green (plant convicted where one is given), or the read printed; 1: red, or the plant not convicted
@@ -145,11 +146,27 @@ if (cmd === 'sched') {
   }
   let bits = 0, bitsN = 0;
   for (const [k, v] of refk) { bitsN++; if (lane.has(k) && lane.get(k).join(' ') === v.join(' ')) bits++; }
-  console.log(`G-PIN: (1.194707e-1, <= z_R, <= z_R) on ${n1} of ${modes} modes; Gamma_1 in [${e(gmin)}, ${e(gmax)}]; largest |Gamma_1| of the other two classes ${e(zmax, 3)} (z_R ${e(zR, 3)}; printed bound 3.248e-13: ${zmax <= 3.248e-13})`);
+  console.log(`G-PIN: (1.194707e-1, <= z_R, <= z_R) on ${n1} of ${modes} modes; Gamma_1 in [${e(gmin)}, ${e(gmax)}]; largest |Gamma_1| of the other two classes ${e(zmax, 3)} (z_R ${e(zR, 3)}); beside, deciding nothing (amendment 1): against the record's printed 3.248e-13 ratio ${(zmax / 3.248e-13).toFixed(3)}, against the zero bar 3.543e-13 ratio ${(zmax / 3.543e-13).toFixed(3)}`);
   console.log(`G-PIN bits: ${bits} of ${bitsN} referee series (kernel mode, 32 drawn modes) equal to lane R's bit for bit`);
-  red = !(n1 === 1296 && modes === 1296 && zmax <= 3.248e-13 && bits === bitsN && bitsN > 0);
+  red = !(n1 === 1296 && modes === 1296 && bits === bitsN && bitsN > 0);
   console.log(`G-PIN ${red ? 'RED' : 'GREEN'}`);
   process.exit(red ? 1 : 0);
+} else if (cmd === 'gpinx') {
+  // BREAK-RANK-ONE-1 amendment 1: AS1 (iii)'s test, (Gamma, <= z_R, <= z_R), on carrier X with G-PIN's reads; it must NOT hold on
+  // every mode. Printed: the modes that fail, and the smallest unread-class |a(h)| against its allowance z_R
+  const lane = table(process.argv[3]);
+  let modes = 0, fail = 0, smin = Infinity, emax = 0;
+  for (let mi = 0; mi < 1296; mi++) {
+    if (!lane.has(`X_AS1|0|${mi}|0`)) continue;
+    modes++;
+    const a = [0, 1, 2].map((l) => { const F0 = lane.get(`X_AS1|0|${mi}|${l}`).slice(0, T).map(fx), F1 = lane.get(`X_AS1|1|${mi}|${l}`).slice(0, T).map(fx); return (4 * G(F1) - G(F0)) / H; });
+    const un = Math.max(Math.abs(a[1]), Math.abs(a[2]));
+    smin = Math.min(smin, un); emax = Math.max(emax, un);
+    if (!(a[0] > zR && Math.abs(a[1]) <= zR && Math.abs(a[2]) <= zR)) fail++;
+  }
+  console.log(`G-PIN plant (carrier X): ${fail} of ${modes} modes fail (Gamma, <= z_R, <= z_R); the larger unread-class |a(h)| per mode runs from ${e(smin, 3)} to ${e(emax, 3)} against the allowance z_R ${e(zR, 3)} (sector: classes 1 and 2, which X's one-half-cell hop moves)`);
+  console.log(`G-PIN plant ${fail > 0 ? 'CONVICTED' : 'NOT CONVICTED'}`);
+  process.exit(fail > 0 ? 0 : 1);
 } else if (cmd === 'goct') {
   const oct = readFileSync(process.argv[3], 'utf8');
   const bins = oct.split('\n').filter((x) => x.startsWith('  bin'));

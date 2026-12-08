@@ -1,0 +1,7 @@
+XG2(b) referee plant: none
+XG2(b) trig: sx_acos worst 4.441e-16, sx_atan2 worst 4.441e-16 (bar 1e-15) green
+XG2(b) mode fn 1: 1024 records, ratio to bar median 0.000e0 99.9% 5.551e-3 largest 6.661e-3; over the bar 0; NaN in one mode only 0; at a branch (counted) 0; smallest s inf
+XG2(b) mode fn 2: 1024 records, ratio to bar median 0.000e0 99.9% 6.661e-3 largest 1.110e-2; over the bar 0; NaN in one mode only 0; at a branch (counted) 0; smallest s inf
+XG2(b) edge fn 1: 36 records, ratio to bar median 0.000e0 99.9% 2.037e-3 largest 2.037e-3; over the bar 0; NaN in one mode only 0; at a branch (counted) 0; smallest s inf
+XG2(b) edge fn 2: 36 records, ratio to bar median 0.000e0 99.9% 2.037e-3 largest 2.037e-3; over the bar 0; NaN in one mode only 0; at a branch (counted) 0; smallest s inf
+XG2(b) GREEN

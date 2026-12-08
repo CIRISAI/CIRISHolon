@@ -189,6 +189,14 @@ theorem thirds (k : Axis → ℝ) (hk : Phi k ≠ 0) :
 theorem beat_and_thirds : Step2 ∧ Step3 ∧ Step9 :=
   ⟨step2_three_frames_one_beat, step3_thirds, step9_charge_between_reads⟩
 
+/-- **Floor 2c. Charge is where in the beat a word is read.** For every momentum
+    that turns, a word's charge is its beat bit plus the share its group holds at the
+    word's read place, minus one beat.
+    Proof: `StraightLine.charge_is_read_place`. -/
+theorem charge_is_where_read (k : Axis → ℝ) (hk : Phi k ≠ 0) (w : Word) :
+    (charge6 w : ℝ) = 6 * ((w.2.2.2.1.toNat : ℝ) + orbitShare k (5 * stepCount w) - 1) :=
+  charge_is_read_place k hk w
+
 /-! ## Floor 3. The read relative to the closed group: colour
 
 Picture: three friends who each carry part of a load. Weigh the three together and

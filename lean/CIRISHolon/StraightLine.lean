@@ -1352,6 +1352,18 @@ theorem period_four_speed (x y z : ℝ) (hz : Real.cos z = 0) :
   rw [vel_sq _ _ (by rw [hz]; norm_num), hz]
   simp
 
+/-- **Charge is where in the beat a word is read** (paper 0, the floor 2 row). For
+    every momentum that turns, a word's charge in sixths is six times its beat bit,
+    plus the share its group of three colours holds at the word's read place (five
+    sub-steps per frame before the read), minus one beat: `Q = b + F_O(5 m) - 1`. -/
+theorem charge_is_read_place (k : Axis → ℝ) (hk : Phi k ≠ 0) (w : Word) :
+    (charge6 w : ℝ) =
+      6 * ((w.2.2.2.1.toNat : ℝ) + orbitShare k (5 * stepCount w) - 1) := by
+  rcases w with ⟨s1, s2, s3, b, w2⟩
+  cases s1 <;> cases s2 <;> cases s3 <;> cases b <;>
+    simp [charge6, stepSum, sg, stepCount, orbitShare_zero, orbitShare_five k hk,
+      orbitShare_ten k hk, orbitShare_fifteen k hk] <;> norm_num
+
 /-! ## Step 9. Charge is where in the beat you are read. -/
 
 /-- The whole turn, with the double hops written through the single cosine. -/

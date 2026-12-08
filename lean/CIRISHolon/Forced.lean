@@ -50,6 +50,9 @@ PROVED.
      `locks_table_is_the_walks`
                           The hand table of `CIRISHolon.Locks` carries the walk's
                           own charge sum and squared charge.
+     `squared_charge_group_read`
+                          The same `192`, with each charge read as its group's
+                          share at the read place.
   5. `forced_is_generation`, `reading_forced_sm`
                           The forced reading gives exactly one Standard Model
                           generation's `(4 T3, 12 Y)`, written by hand (`smGen`),
@@ -342,6 +345,19 @@ theorem locks_table_is_the_walks :
         = ((∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), charge6 w ^ 2 : ℤ) : ℚ) / 36 := by
   rw [Locks.sixteen_charge, Locks.sixteen_charge_sq, charge_sums_vanish.1, squared_charge.1]
   norm_num
+
+/-- **The sixteen's squared charge, read as groups.** Writing each word's charge as
+    its beat bit plus its group's share at the read place minus one
+    (`charge_is_read_place`), the sixteen's summed squared charge in units of `1/36`
+    is `192`, at every momentum that turns: `16/3` of the proton's `36`. -/
+theorem squared_charge_group_read (k : Axis → ℝ) (hk : Phi k ≠ 0) :
+    (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w),
+      (6 * ((w.2.2.2.1.toNat : ℝ) + orbitShare k (5 * stepCount w) - 1)) ^ 2) = 192 := by
+  have hw : ∀ w : Word,
+      (6 * ((w.2.2.2.1.toNat : ℝ) + orbitShare k (5 * stepCount w) - 1)) ^ 2
+        = ((charge6 w : ℤ) : ℝ) ^ 2 := fun w => by rw [charge_is_read_place k hk w]
+  simp_rw [hw]
+  exact_mod_cast squared_charge.1
 
 /-! ## 5. The sixteen against the Standard Model, and its three encodings -/
 

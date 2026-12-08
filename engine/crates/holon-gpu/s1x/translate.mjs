@@ -28,7 +28,12 @@
 //   i32/i64 rem and div -> on the C types, a zero divisor (and div_s's overflow) sets the flag and returns, as WebAssembly traps;
 //     rem_s by -1 is 0, as WebAssembly defines it.
 //   Without --slot the output is byte for byte what it was (lane M's leaves).
-// usage: node translate.mjs <kernel.wasm> <out.cuh> <root>[,<root>...] [--slot] [--plant XP26|XR-P17|XR-P18|XR-P20]
+// SPEC_S1X amendment 7 (lanes C and D): two arguments to the slot row, --slot-base (default 0x1FC0000, lane R's HEADR) and
+//   --slot-bytes (default 0x110000); a load or store between them goes to the thread's own slot, under amendment 2's guard. Two
+//   named read-only tables join EXP4: SC_POW3 (81 f64) and SD_KTAB (864 f64), both data segments. A table is emitted only when a
+//   translated leaf reads it, so with neither argument given the output is byte for byte what it was (gate XC0t). --slot-base and
+//   --slot-bytes need --slot, and --slot-base is refused together with --ts.
+// usage: node translate.mjs <kernel.wasm> <out.cuh> <root>[,<root>...] [--slot [--slot-base <a>] [--slot-bytes <n>]] [--plant XP26|XR-P17|XR-P18|XR-P20]
 // A root is a function name ($ omitted) or `export:<name>`.
 import { writeFileSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -37,9 +42,17 @@ const args = process.argv.slice(2);
 const plant = args.includes('--plant') ? args[args.indexOf('--plant') + 1] : '';
 const SLOT = args.includes('--slot');
 const [wasmPath, outPath, rootList] = args;
-const HEADR = 0x1FC0000, SLOT_BYTES = 0x110000;
-// the named read-only tables lane R reads: name -> byte length (EXP4: 64 bytes of constants, then 128 rows of (T, Tlo))
-const TABLES = { EXP4: 64 + 128 * 16 };
+const argOf = (k, d) => (args.includes(k) ? Number(args[args.indexOf(k) + 1]) : d);
+if ((args.includes('--slot-base') || args.includes('--slot-bytes')) && !SLOT) { console.error('refused: --slot-base and --slot-bytes need --slot'); process.exit(2); }
+if (args.includes('--slot-base') && args.includes('--ts')) { console.error('refused: --slot-base with --ts'); process.exit(2); }
+const HEADR = argOf('--slot-base', 0x1FC0000), SLOT_BYTES = argOf('--slot-bytes', 0x110000);
+if (!Number.isInteger(HEADR) || !Number.isInteger(SLOT_BYTES) || HEADR < 0 || SLOT_BYTES <= 0 || HEADR % 8 || SLOT_BYTES % 8 || HEADR + SLOT_BYTES > 2 ** 32) {
+  console.error('refused: a bad --slot-base or --slot-bytes'); process.exit(2);
+}
+// the named read-only tables: name -> byte length (EXP4, lane R: 64 bytes of constants, then 128 rows of (T, Tlo); SC_POW3, lane C:
+// 3^i for i in [-40, 40]; SD_KTAB, lane D: the frame kernel, both rules, 2 x 3 x 18 entries of 8 f64)
+const TABLES = { EXP4: 64 + 128 * 16, SC_POW3: 81 * 8, SD_KTAB: 2 * 3 * 18 * 8 * 8 };
+const usedTables = new Set();
 if (!wasmPath || !outPath || !rootList) { console.error('usage: translate.mjs <kernel.wasm> <out.cuh> <roots>'); process.exit(2); }
 const text = execFileSync('wasm-tools', ['print', wasmPath], { maxBuffer: 1 << 28 }).toString();
 const lines = text.split('\n');
@@ -250,7 +263,7 @@ function translate(f) {
       case 'global.get': {
         const g = globals[rest.replace(/^\$/, '')] || refuse('global ' + rest);
         if (g.mut) refuse('mutable global ' + rest);
-        if (SLOT && TABLES[rest.replace(/^\$/, '')] !== undefined && g.op === 'i32.const') { fresh('i32', `${BigInt.asUintN(32, BigInt(g.val))}u`, rest.replace(/^\$/, '')); break; }
+        if (SLOT && TABLES[rest.replace(/^\$/, '')] !== undefined && g.op === 'i32.const') { usedTables.add(rest.replace(/^\$/, '')); fresh('i32', `${BigInt.asUintN(32, BigInt(g.val))}u`, rest.replace(/^\$/, '')); break; }
         if (g.op === 'f64.const') fresh('f64', cHex(f64bits(g.val)));
         else if (g.op === 'i32.const') fresh('i32', `${BigInt.asUintN(32, BigInt(g.val))}u`);
         else if (g.op === 'i64.const') fresh('i64', `0x${BigInt.asUintN(64, BigInt(g.val)).toString(16)}ull`);
@@ -426,10 +439,20 @@ const parts = [
   '#include <stdint.h>',
   '#include <math_constants.h>',
 ];
+let count = 0;
+let divOne = 0;
+const bodies = [];
+for (const n of reach) {
+  const body = translate(funcs[n]);
+  count += body.length;
+  const f = funcs[n];
+  const decl = f.locals.map((l) => `  ${CT[l.type] || refuse('local type ' + l.type)} ${vname(l.name)} = ${zeroOf(l.type)};`);
+  bodies.push(signature(f) + ' {', ...decl, ...body, '}');
+}
 if (SLOT) {
   const KM = new WebAssembly.Instance(new WebAssembly.Module(readFileSync(wasmPath)), {}).exports;
   for (const [name, len] of Object.entries(TABLES)) {
-    if (!globals[name]) continue;
+    if (!globals[name] || !usedTables.has(name)) continue;
     const base = Number(BigInt.asUintN(32, BigInt(globals[name].val)));
     const dv = new DataView(KM.memory.buffer, base, len);
     const w = []; for (let i = 0; i < len / 8; i++) w.push(dv.getBigUint64(8 * i, true));
@@ -440,15 +463,7 @@ if (SLOT) {
 }
 for (const n of reach) parts.push(signature(funcs[n]) + ';');
 for (const r of rootList.split(',')) if (r.startsWith('export:')) parts.push(`#define SX_EXPORT_${r.slice(7).replace(/[^A-Za-z0-9_]/g, '_')} ${cname(resolveRoot(r))}`);
-let count = 0;
-let divOne = 0;
-for (const n of reach) {
-  const body = translate(funcs[n]);
-  count += body.length;
-  const f = funcs[n];
-  const decl = f.locals.map((l) => `  ${CT[l.type] || refuse('local type ' + l.type)} ${vname(l.name)} = ${zeroOf(l.type)};`);
-  parts.push(signature(f) + ' {', ...decl, ...body, '}');
-}
+parts.push(...bodies);
 writeFileSync(outPath, parts.join('\n') + '\n');
 console.log(`translated ${reach.length} functions (${reach.join(', ')}), ${count} statements`);
 console.log(`div_one_sites=${divOne}`);

@@ -36,6 +36,25 @@ pub enum Trig {
 pub const HALF16: i32 = 0;
 pub const CORNERS: i32 = 1;
 pub const AXIS32: i32 = 2;
+/// SPEC_WC amendment 1, carrier 3: the host-written table (`wc_table`, `wc_gtab`, `wc_mode`).
+pub const TABLE: i32 = 3;
+/// Amendment 1's table sizes: GTAB `128 x 15` f64, MTAB `4096` i32.
+pub const TAB_MODES: usize = 128;
+/// `0x1p-51`, the unit check's bar on `(n0 n0 + n2 n2) - 1` (amendment 1, section 4).
+pub const UNIT_BAR: f64 = f64::from_bits(0x3CC0_0000_0000_0000);
+
+/// Amendment 1's referee plants (the frozen plants keep their numbers 1 to 10): the axis stores exchanged (WA-P1),
+/// the dot and the read keeping the record's `n2` (WA-P4), carrier 3's `g` read transposed (WA-P5).
+pub const PLANT_A1_SWAP: u32 = 101;
+pub const PLANT_A1_DOT_N2: u32 = 104;
+pub const PLANT_A1_TRANSPOSE: u32 = 105;
+
+/// How the host forms an axis's bits (amendment 1, section 1, binding): `chi = d * PI / 180.0`, `(chi.sin(), chi.cos())`,
+/// in platform mode.
+pub fn axis_bits(d: f64) -> (f64, f64) {
+    let chi = d * PI / 180.0;
+    (chi.sin(), chi.cos())
+}
 
 /// `G16[c-1][m] = 1.0 - cos(c k)`, `k = (2.0 * PI * (m as f64 + 0.5)) / 16.0` (`Lattice::HalfOffset16::k_of`).
 pub fn table16() -> [[f64; 16]; 2] {
@@ -90,12 +109,14 @@ pub fn mode_m(kind: i32, i: usize) -> [usize; 3] {
             let c = i / 2;
             [c & 1, (c >> 1) & 1, (c >> 2) & 1]
         }
-        _ => {
+        AXIS32 => {
             let (a, m) = (i / 4, i % 4 + 1);
             let mut v = [0usize; 3];
             v[a] = m;
             v
         }
+        // carrier 3 has no lattice index: its rows are host-written
+        _ => [0, 0, 0],
     }
 }
 
@@ -127,10 +148,22 @@ pub struct Words {
     /// `(c_i, s_i)` of up to 4 segments, then `e`, per state (stationary mode).
     pub trigc: Vec<[(f64, f64); 4]>,
     pub e: Vec<f64>,
-    n: [f64; 3],
+    /// The read axis, header `@64` (`n0`) and `@72` (`n2`); `n[1]` is the literal `+0.0` (amendment 1, section 1).
+    pub n: [f64; 3],
     t16: [[f64; 16]; 2],
     t2: [[f64; 2]; 2],
     t32: [[f64; 5]; 2],
+    /// Amendment 1: the moving mode's width scale `s` (header `@88`, default `1.0`).
+    pub ws: f64,
+    /// Amendment 1: `gcount` `@80`, `mcount` `@84`, `tab_nmodes` `@96`, `tab_nstate` `@100`.
+    pub gcount: i32,
+    pub mcount: i32,
+    pub tab_nmodes: i32,
+    pub tab_nstate: i32,
+    /// GTAB (`128 x 15`, row-major by mode), MTAB (i32 per state), META's `mode` per state.
+    pub gtab: Vec<f64>,
+    pub mtab: Vec<i32>,
+    pub meta_mode: Vec<i32>,
 }
 
 impl Words {
@@ -157,6 +190,14 @@ impl Words {
             t16: table16(),
             t2: table2(),
             t32: table32(),
+            ws: 1.0,
+            gcount: 0,
+            mcount: 0,
+            tab_nmodes: 0,
+            tab_nstate: 0,
+            gtab: vec![0.0; TAB_MODES * 15],
+            mtab: vec![0; MAXS],
+            meta_mode: vec![0; MAXS],
         }
     }
 
@@ -188,7 +229,15 @@ impl Words {
                         self.t2[c - 1][m[*ax]]
                     }
                 }
-                _ => self.t32[c - 1][m[*ax]],
+                AXIS32 => self.t32[c - 1][m[*ax]],
+                _ => {
+                    let mode = self.meta_mode[i] as usize;
+                    if self.plant == PLANT_A1_TRANSPOSE {
+                        self.gtab[s * self.tab_nmodes as usize + mode]
+                    } else {
+                        self.gtab[mode * 15 + s]
+                    }
+                }
             };
         }
         g
@@ -245,25 +294,167 @@ impl Words {
         }
     }
 
+    /// `wc_init` (amendment 1, section 4): the header's bytes `0x0 .. 0x67` zeroed, then the record's axis bits at `@64`, `@72`
+    /// and `1.0` at `@88`. Memory outside the header (FLAV, BANK, RENT, TRIG, META, GTAB, MTAB) is the kernel's and is kept.
     pub fn init(&mut self) {
-        *self = Words { trig: self.trig, plant: self.plant, ..Words::new(self.trig) };
+        self.carrier = -1;
+        self.nstate = 0;
+        self.flags = 0;
+        self.t_n = 0;
+        self.t = 0;
+        self.delta = 0.0;
+        self.h = 0.0;
+        self.a = 0.0;
+        self.refusals = 0;
+        self.n = n_axis();
+        self.ws = 1.0;
+        self.gcount = 0;
+        self.mcount = 0;
+        self.tab_nmodes = 0;
+        self.tab_nstate = 0;
+    }
+
+    fn refuse(&mut self) -> i32 {
+        self.refusals += 1;
+        0
     }
 
     pub fn set_carrier(&mut self, kind: i32) -> i32 {
-        if !(0..=2).contains(&kind) {
-            self.refusals += 1;
-            return 0;
+        if !(0..=3).contains(&kind) {
+            return self.refuse();
+        }
+        if kind == TABLE && (self.tab_nmodes == 0 || self.gcount != 15 * self.tab_nmodes || self.mcount != self.tab_nstate) {
+            return self.refuse();
         }
         self.carrier = kind;
-        self.nstate = nstate(kind);
+        self.nstate = if kind == TABLE { self.tab_nstate as usize } else { nstate(kind) };
         self.t = 0;
         for i in 0..self.nstate {
+            self.meta_mode[i] = match kind {
+                TABLE => self.mtab[i],
+                CORNERS => (i >> 1) as i32,
+                _ => i as i32,
+            };
             self.f[i] = self.n;
             self.rmask[i] = 1;
             self.rent[i] = 0.0;
             self.set_trig(i);
         }
         1
+    }
+
+    /// `wc_axis(n0, n2)` (amendment 1, section 4).
+    pub fn axis(&mut self, n0: f64, n2: f64) -> i32 {
+        let fin = |x: f64| x.abs() < f64::INFINITY;
+        if !fin(n0) || !fin(n2) || n0 < 0.0 || n0 > 1.0 || n2.abs() > 1.0 {
+            return self.refuse();
+        }
+        let r = (n0 * n0 + n2 * n2) - 1.0;
+        if r.abs() > UNIT_BAR {
+            return self.refuse();
+        }
+        self.n = if self.plant == PLANT_A1_SWAP { [n2, 0.0, n0] } else { [n0, 0.0, n2] };
+        for i in 0..self.nstate {
+            self.f[i] = self.n;
+            self.bank[i] = self.n;
+            self.rent[i] = 0.0;
+        }
+        self.t = 0;
+        1
+    }
+
+    /// `wc_table(nmodes, nstate)`.
+    pub fn table(&mut self, nmodes: i32, nstate: i32) -> i32 {
+        if !(1..=TAB_MODES as i32).contains(&nmodes) || !(1..=MAXS as i32).contains(&nstate) {
+            return self.refuse();
+        }
+        self.tab_nmodes = nmodes;
+        self.tab_nstate = nstate;
+        self.gcount = 0;
+        self.mcount = 0;
+        if self.carrier == TABLE {
+            self.nstate = 0;
+        }
+        1
+    }
+
+    /// `wc_gtab(m, s_idx, g)`: row-major, slot `m * 15 + s_idx` must be the next.
+    pub fn gtab_set(&mut self, m: i32, s_idx: i32, g: f64) -> i32 {
+        if self.tab_nmodes == 0
+            || m < 0
+            || m >= self.tab_nmodes
+            || !(0..15).contains(&s_idx)
+            || m * 15 + s_idx != self.gcount
+            || !(g.abs() < f64::INFINITY)
+            || g < 0.0
+            || g > 2.0
+        {
+            return self.refuse();
+        }
+        self.gtab[(m * 15 + s_idx) as usize] = g;
+        self.gcount += 1;
+        1
+    }
+
+    /// `wc_mode(i, m)`: states in rising order.
+    pub fn mode_set(&mut self, i: i32, m: i32) -> i32 {
+        if self.tab_nmodes == 0 || i != self.mcount || i < 0 || i >= self.tab_nstate || m < 0 || m >= self.tab_nmodes {
+            return self.refuse();
+        }
+        self.mtab[i as usize] = m;
+        self.mcount += 1;
+        1
+    }
+
+    /// `wc_wscale(s)`.
+    pub fn wscale(&mut self, s: f64) -> i32 {
+        if !(s.abs() < f64::INFINITY) || s <= 0.0 || s > 4.0 {
+            return self.refuse();
+        }
+        self.ws = s;
+        1
+    }
+
+    /// `wc_fset(i, f0, f1, f2)`.
+    pub fn fset(&mut self, i: i32, f0: f64, f1: f64, f2: f64) -> i32 {
+        let fin = |x: f64| x.abs() < f64::INFINITY;
+        if i < 0 || i as usize >= self.nstate || !fin(f0) || !fin(f1) || !fin(f2) {
+            return self.refuse();
+        }
+        self.f[i as usize] = [f0, f1, f2];
+        1
+    }
+
+    /// `wc_flav(i, q)`.
+    pub fn flav(&mut self, i: i32, q: i32) -> f64 {
+        if i < 0 || i as usize >= self.nstate || !(0..3).contains(&q) {
+            self.refusals += 1;
+            return 0.0;
+        }
+        self.f[i as usize][q as usize]
+    }
+
+    /// The header's bytes `0x0 .. 0x67` as the kernel lays them out (amendment 1, section 3).
+    pub fn header_bytes(&self) -> Vec<u8> {
+        let mut b = vec![0u8; 0x68];
+        let put = |b: &mut Vec<u8>, at: usize, x: &[u8]| b[at..at + x.len()].copy_from_slice(x);
+        put(&mut b, 0, &self.carrier.max(0).to_le_bytes());
+        put(&mut b, 4, &(self.nstate as i32).to_le_bytes());
+        put(&mut b, 8, &self.flags.to_le_bytes());
+        put(&mut b, 12, &self.t_n.to_le_bytes());
+        put(&mut b, 16, &self.t.to_le_bytes());
+        put(&mut b, 24, &self.delta.to_le_bytes());
+        put(&mut b, 32, &self.h.to_le_bytes());
+        put(&mut b, 40, &self.a.to_le_bytes());
+        put(&mut b, 48, &self.refusals.to_le_bytes());
+        put(&mut b, 64, &self.n[0].to_le_bytes());
+        put(&mut b, 72, &self.n[2].to_le_bytes());
+        put(&mut b, 80, &self.gcount.to_le_bytes());
+        put(&mut b, 84, &self.mcount.to_le_bytes());
+        put(&mut b, 88, &self.ws.to_le_bytes());
+        put(&mut b, 96, &self.tab_nmodes.to_le_bytes());
+        put(&mut b, 100, &self.tab_nstate.to_le_bytes());
+        b
     }
 
     pub fn params(&mut self, delta: f64, h: f64, a: f64, flags: i32, t_n: i32) -> i32 {
@@ -301,7 +492,8 @@ impl Words {
 
     #[inline]
     fn dot(&self, f: &[f64; 3]) -> f64 {
-        f[0] * self.n[0] + f[1] * self.n[1] + f[2] * self.n[2]
+        let n2 = if self.plant == PLANT_A1_DOT_N2 { n_axis()[2] } else { self.n[2] };
+        f[0] * self.n[0] + f[1] * self.n[1] + f[2] * n2
     }
     #[inline]
     fn rotate_z(f: &mut [f64; 3], c: f64, s: f64) {
@@ -312,7 +504,8 @@ impl Words {
     #[inline]
     fn read_vec(&self, f: &mut [f64; 3], e: f64) {
         let n = self.n;
-        let d = f[0] * n[0] + f[1] * n[1] + f[2] * n[2];
+        // the kernel forms the read's d with $wc_dot
+        let d = self.dot(f);
         for q in 0..3 {
             f[q] = n[q] * d + e * (f[q] - n[q] * d);
         }
@@ -333,7 +526,8 @@ impl Words {
             let x = self.t as f64 / tf;
             let x1 = (self.t + 1) as f64 / tf;
             let h1 = if self.t + 1 >= self.t_n as i64 { 0.0 } else { 2.0 / tf * (1.5 - x1) };
-            (2.0 / tf * (1.0 + x), 2.0 / tf * (1.5 - x), h1)
+            // amendment 1: the width scale, left operand s (s = 1.0 changes no bit)
+            (2.0 / tf * (1.0 + x), self.ws * (2.0 / tf * (1.5 - x)), self.ws * h1)
         } else {
             (0.0, 0.0, 0.0)
         };

@@ -23,6 +23,8 @@ pub mod read1r;
 pub mod words;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod words_pins;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod words_pins_a1;
 
 use holon_closure::walk::Walk;
 use holon_draw::{Instance, Kind};

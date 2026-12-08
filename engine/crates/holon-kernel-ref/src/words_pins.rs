@@ -46,8 +46,8 @@ impl WordsEngine for Words {
     fn e(&self, i: usize) -> f64 { self.e[i] }
 }
 
-const FNV0: u64 = 0xcbf2_9ce4_8422_2325;
-fn fnv(mut h: u64, bytes: &[u8]) -> u64 {
+pub const FNV0: u64 = 0xcbf2_9ce4_8422_2325;
+pub fn fnv(mut h: u64, bytes: &[u8]) -> u64 {
     for &b in bytes {
         h = (h ^ b as u64).wrapping_mul(0x0000_0100_0000_01b3);
     }
@@ -56,7 +56,7 @@ fn fnv(mut h: u64, bytes: &[u8]) -> u64 {
 pub fn hx(x: f64) -> String {
     format!("\"0x{:016x}\"", x.to_bits())
 }
-fn hd(x: u64) -> String {
+pub fn hd(x: u64) -> String {
     format!("\"0x{:016x}\"", x)
 }
 pub fn wat_f64(x: f64) -> String {
@@ -117,7 +117,7 @@ pub fn table_wat() -> String {
     s
 }
 
-fn flav_bytes<E: WordsEngine>(w: &E) -> Vec<u8> {
+pub fn flav_bytes<E: WordsEngine>(w: &E) -> Vec<u8> {
     let mut b = Vec::new();
     for q in 0..3 {
         for i in 0..w.nstate() {
@@ -126,7 +126,7 @@ fn flav_bytes<E: WordsEngine>(w: &E) -> Vec<u8> {
     }
     b
 }
-fn rent_bytes<E: WordsEngine>(w: &E) -> Vec<u8> {
+pub fn rent_bytes<E: WordsEngine>(w: &E) -> Vec<u8> {
     let mut b = Vec::new();
     for i in 0..w.nstate() {
         b.extend_from_slice(&w.rent(i).to_le_bytes());
@@ -143,7 +143,7 @@ fn trig_bytes<E: WordsEngine>(w: &E, i: usize) -> Vec<u8> {
     b
 }
 /// Full state as hex arrays (small carriers) or digest plus the first 8 states (HALF16).
-fn state_json<E: WordsEngine>(w: &E, full: bool) -> String {
+pub fn state_json<E: WordsEngine>(w: &E, full: bool) -> String {
     let fl = flav_bytes(w);
     let rb = rent_bytes(w);
     let mut s = format!("{{\"flav_digest\":{},\"rent_digest\":{}", hd(fnv(FNV0, &fl)), hd(fnv(FNV0, &rb)));
@@ -160,7 +160,7 @@ fn state_json<E: WordsEngine>(w: &E, full: bool) -> String {
 /// (b = 0 states), the origin pair, the 14 paid states.
 pub const SETS: [i32; 7] = [0x1880, 0x1480, 0xFFFF, 0x0114, 0x1440, 0x0003, 0xFFFC];
 
-fn sets_json<E: WordsEngine>(w: &mut E) -> String {
+pub fn sets_json<E: WordsEngine>(w: &mut E) -> String {
     let rs: Vec<String> = SETS.iter().map(|b| hx(w.rent_set(*b))).collect();
     let ps: Vec<String> = SETS.iter().map(|b| hx(w.rho_set(*b))).collect();
     format!("\"rent_set\":[{}],\"rho_set\":[{}]", rs.join(","), ps.join(","))

@@ -388,3 +388,24 @@ Departures:
 - `gater.mjs` starts each script on a fresh instance, just as the referee starts each on a fresh `ApiR`.
 
 Runs are in `s1x_runs/lane_r/step2_*.txt`.
+
+## Step R3: the read (A, Global, Diluted), its derivative, the fidelity of OUT, one branch; XR1 (read, refuse), XR2 (b)
+
+This step uses the same kernel as step R2 (`00eb556f…b73a`).
+
+| gate | result |
+|---|---|
+| XR1 read | PASS: 2,792 of 2,792 calls as pinned, refusal counts equal |
+| XR1 refuse | PASS: 28 of 28 |
+| XR2 (b) | PASS: on the read script's 1,256 reads, the largest ratio to the bar is 4.76e-2 (step R2's run, same kernel and referee) |
+
+| plant | gate | result |
+|---|---|---|
+| XR-P1 (`walk` with `B_j` for `B_j^dag`) | XR1 read | caught: 1,584 of 2,792 as pinned |
+| XR-P2 (`phi` with `+ i q sigma`; the planted `x` is `|x|`, which is `-x` since `r >= 0`) | XR1 read | caught: 2,232 of 2,792 |
+| XR-P4 (`c` taken as `sqrt(2p)`) | XR1 read | caught: 1,984 of 2,792 |
+| XR-P5 (branch 1 without `s_n`) | XR1 read (`sxr_branch`) | caught: 2,768 of 2,792 |
+| XR-P6 (`read_deriv`'s `0.5` dropped, A and Global/Diluted alike) | XR1 read (`sxr_deriv`) | caught: 2,744 of 2,792 |
+| XR-P19 (`sxr_fid_out` reading `RHO`) | XR1 read (`sxr_fid_out`) | caught: 2,768 of 2,792 |
+
+Departures: none. Runs are in `s1x_runs/lane_r/step3_*.txt`.

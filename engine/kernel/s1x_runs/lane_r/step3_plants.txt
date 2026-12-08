@@ -1,0 +1,8 @@
+control: GREEN (XR1 GREEN)
+PLANT XR-P1 (walk with B_j in place of B_j^dag): CAUGHT -- XR1 read: 2792 calls, 1584 as pinned (first: call 6 ["pinrho"]: kernel bf1923b5df5ce3c5 referee dee1234b9b5803b6; refusals 0/0) | XR1 RED: read
+PLANT XR-P2 (phi with + i q sigma): CAUGHT -- XR1 read: 2792 calls, 2232 as pinned (first: call 10 ["pinrho"]: kernel a339ffebf260c3c0 referee 789a6be9d2de750b; refusals 0/0) | XR1 RED: read
+PLANT XR-P4 (read's c = 1 - sqrt(1 - 2p) taken as sqrt(2p)): CAUGHT -- XR1 read: 2792 calls, 1984 as pinned (first: call 6 ["pinrho"]: kernel 9701c45efa7f1942 referee dee1234b9b5803b6; refusals 0/0) | XR1 RED: read
+PLANT XR-P5 (branch 1 without s_n): CAUGHT -- XR1 read: 2792 calls, 2768 as pinned (first: call 44 ["pinvec"]: kernel bf7860ba3951a11d 3f86a0fe6ff5dbe4 bf7b30 referee bf7e79c484e1cf1b 3f781477d1694278 3f77bd; refusals 0/0) | XR1 RED: read
+PLANT XR-P6 (read_deriv's 0.5 dropped): CAUGHT -- XR1 read: 2792 calls, 2744 as pinned (first: call 37 ["pinout"]: kernel 4510e037bc48d081 referee ba37ff66057c6665; refusals 0/0) | XR1 RED: read
+PLANT XR-P19 (sxr_fid_out reading RHO in place of OUT): CAUGHT -- XR1 read: 2792 calls, 2768 as pinned (first: call 38 ["fidout"]: kernel 3fb8f770c587eabd referee 3f7f48a818246f4e; refusals 0/0) | XR1 RED: read
+plants: 0 missed

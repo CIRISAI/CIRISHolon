@@ -146,6 +146,7 @@ pub enum Channel {
 }
 
 /// One block (the instrument's `Block`), in one mode.
+#[derive(Clone)]
 pub struct Block {
     pub mode: Mode,
     pub l: usize,
@@ -235,6 +236,42 @@ impl Block {
                 rho[(2 * i + 1) * n + 2 * j + 1] = r[1][1];
             }
         }
+    }
+    /// SPEC_S1X amendment 5, step 2: `A[2i + s][2j + t] = (PHI_i conj(PHI_j)) v_st`, `v = pauli_dot(n)`, as `one_read`'s `CMat`.
+    pub fn kread_a(&self, sigma2: i32) -> holon_closure::one_read::CMat {
+        let phi = self.phi(sigma2);
+        let n = self.dim();
+        let nq = self.qs.len();
+        let v = pauli_dot(self.n_axis);
+        let mut a = holon_closure::one_read::CMat::zeros(n);
+        for i in 0..nq {
+            for s in 0..2 {
+                for j in 0..nq {
+                    for t in 0..2 {
+                        let p = phi[i] * phi[j].conj();
+                        let x = p * v[s][t];
+                        a.a[(2 * i + s) * n + 2 * j + t] = [x.re, x.im];
+                    }
+                }
+            }
+        }
+        a
+    }
+    /// SPEC_S1X amendment 5, section 3: `one_read::apply(&one_read::kraus(&A, e)?, &RHO)`, `e = 2.0 * exp(-h) - 1.0` with the mode's
+    /// `exp`. Returns `(A, [K0, K1])` (the scratch the kernel leaves at `T1`), or `kraus`'s refusal.
+    #[allow(clippy::type_complexity)]
+    pub fn kread(&self, rho: &mut [C], sigma2: i32, h: f64) -> Result<(holon_closure::one_read::CMat, [holon_closure::one_read::CMat; 2]), holon_closure::one_read::Refusal> {
+        use holon_closure::one_read::{apply, kraus, CMat};
+        let n = self.dim();
+        let a = self.kread_a(sigma2);
+        let e = 2.0 * exp(self.mode, -h) - 1.0;
+        let k = kraus(&a, e)?;
+        let r = CMat { n, a: rho.iter().map(|c| [c.re, c.im]).collect() };
+        let o = apply(&k, &r);
+        for (x, y) in rho.iter_mut().zip(&o.a) {
+            *x = C::new(y[0], y[1]);
+        }
+        Ok((a, k))
     }
     pub fn read(&self, rho: &mut [C], ch: Channel, sigma2: i32, h: f64) {
         let n = self.dim();

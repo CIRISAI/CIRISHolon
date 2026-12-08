@@ -8,6 +8,10 @@ use std::f64::consts::PI;
 
 pub const MAX_SUBS: usize = 45;
 pub const SIGMA2_MAX: i64 = 1 << 24;
+/// amendment 5: the ends of `kraus`'s domain (`e >= 0`), and the pair's derived bar `4 u`
+pub const C0MAX: f64 = 0.2928932188134524;
+pub const S1MAX: f64 = 0.7071067811865476;
+pub const PAIR_BAR: f64 = 4.0 * (1.0 / 9007199254740992.0);
 
 pub struct ApiR {
     pub mode: Mode,
@@ -23,11 +27,13 @@ pub struct ApiR {
     pub state_ok: bool,
     pub out_ok: bool,
     pub refusals: i32,
+    /// amendment 5: the scratch an accepted `sxr_kread` leaves (`A`, `K0`, `K1`), for `PinScr`
+    pub scratch: Vec<C>,
 }
 
 impl ApiR {
     pub fn new(mode: Mode) -> ApiR {
-        ApiR { mode, subs_mem: vec![(0.0, 0.0); MAX_SUBS], subs: None, block: None, n: 0, rho: vec![], vec: vec![], out: vec![], phi: vec![], state_ok: false, out_ok: false, refusals: 0 }
+        ApiR { mode, subs_mem: vec![(0.0, 0.0); MAX_SUBS], subs: None, block: None, n: 0, rho: vec![], vec: vec![], out: vec![], phi: vec![], state_ok: false, out_ok: false, refusals: 0, scratch: vec![] }
     }
     fn refuse_i(&mut self) -> i32 {
         self.refusals += 1;
@@ -128,6 +134,36 @@ impl ApiR {
         self.out_ok = false;
         1
     }
+    /// SPEC_S1X amendment 5: `sxr_kread(sigma2, c0, s1)`. The refusals are the kernel's, on the host's weights; an accepted call is
+    /// computed from `kraus`'s own weights at `h` (so a wrong host weight shows in XK1). A `kraus` refusal stops the script.
+    pub fn sxr_kread(&mut self, sigma2: i32, c0: f64, s1: f64, h: f64) -> i32 {
+        if self.block.is_none() || !self.state_ok {
+            return self.refuse_i();
+        }
+        let b = self.block.as_ref().unwrap();
+        if b.l > 16 || (sigma2 as i64).abs() > SIGMA2_MAX {
+            return self.refuse_i();
+        }
+        if !(c0.is_finite() && c0 >= 0.0 && c0 <= C0MAX) || !(s1.is_finite() && s1 >= 0.0 && s1 <= S1MAX) {
+            return self.refuse_i();
+        }
+        let t = (1.0 - c0) * (1.0 - c0) + s1 * s1 - 1.0;
+        if t.abs() > PAIR_BAR {
+            return self.refuse_i();
+        }
+        self.phi = b.phi(sigma2);
+        match b.kread(&mut self.rho, sigma2, h) {
+            Ok((a, k)) => {
+                self.scratch = a.a.iter().chain(k[0].a.iter()).chain(k[1].a.iter()).map(|x| C::new(x[0], x[1])).collect();
+            }
+            Err(r) => panic!("kraus refused at sigma2 {} h {}: {:?}; the script stops", sigma2, h, r),
+        }
+        self.out_ok = false;
+        1
+    }
+    pub fn scratch_digest(&self) -> u64 {
+        fnv(self.scratch.iter().flat_map(|c| [canon(c.re), canon(c.im)]))
+    }
     pub fn sxr_fid(&mut self) -> f64 {
         if self.block.is_none() || !self.state_ok {
             self.refusals += 1;
@@ -221,6 +257,11 @@ pub enum Call {
     Exp(f64),
     Sin(f64),
     Cos(f64),
+    /// amendment 5: `sxr_kread(sigma2, c0, s1)`, with the `h` the weights were formed from recorded beside
+    Kread(i32, f64, f64, f64),
+    /// amendment 5: the scratch digest (`A`, `K0`, `K1`) and `RHO` in full
+    PinScr,
+    PinRhoFull,
 }
 
 pub const SCRIPT_L: [i32; 4] = [4, 5, 10, 14];
@@ -463,6 +504,9 @@ pub fn run(mode: Mode, script: &[Call]) -> Vec<(Res, i32)> {
             Call::Exp(x) => Res::F(super::exp(mode, *x).to_bits()),
             Call::Sin(x) => Res::F(mode.sin_cos(*x).0.to_bits()),
             Call::Cos(x) => Res::F(mode.sin_cos(*x).1.to_bits()),
+            Call::Kread(s, c0, s1, h) => Res::I(api.sxr_kread(*s, *c0, *s1, *h)),
+            Call::PinScr => Res::D(api.scratch_digest()),
+            Call::PinRhoFull => Res::Bits(api.rho.iter().flat_map(|c| [canon(c.re).to_bits(), canon(c.im).to_bits()]).collect()),
         };
         out.push((r, api.refusals));
     }

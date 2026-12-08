@@ -1032,6 +1032,121 @@ fn plants() {
     println!("=== P4 is lane R's (Gamma_1 at L = 12); not run here");
 }
 
+// =====================================================================================================================
+// For amendment 2: G5's origin row (N2) read through a beat map, as a tier builds it: three beats from the basis vectors, the read at
+// place 0 in the carrier order (WC kind 0) or as the one matrix `bloch(n, e)` (WC kind 1), then fifteen turns by `delta x 0`.
+// =====================================================================================================================
+fn origin_map(kind: u8, n: [f64; 3], delta: f64, h: f64) -> M3 {
+    let e = (-h).exp();
+    let b = one_read::bloch(n, e);
+    let mut m = [[0.0f64; 3]; 3];
+    for j in 0..3 {
+        let mut v = [0.0f64; 3];
+        v[j] = 1.0;
+        match kind {
+            0 => one_read::apply_flavour(&mut v, &n, e),
+            1 => v = one_read::read_bloch(&b, v),
+            _ => {
+                // plant A2-P1: the kept term n_q d shrunk by 2^-48 (first term of read_vec's line only)
+                let d = v[0] * n[0] + v[1] * n[1] + v[2] * n[2];
+                let k = 1.0 - (2.0f64).powi(-48);
+                for q in 0..3 {
+                    v[q] = n[q] * (d * k) + e * (v[q] - n[q] * d);
+                }
+            }
+        }
+        for _s in 0..15 {
+            let (sn, c) = (delta * 0.0f64).sin_cos();
+            let (x, y) = (v[0], v[1]);
+            v[0] = c * x - sn * y;
+            v[1] = sn * x + c * y;
+        }
+        for i in 0..3 {
+            m[i][j] = v[i];
+        }
+    }
+    m
+}
+
+fn amend2() {
+    let u = (2.0f64).powi(-53);
+    println!("=== amendment 2 (a): G5's origin rate (NODES-READ-1's N2) through a beat map; u = 2^-53 = {:.4e}; bar 6 u = {:.4e}", u, 6.0 * u);
+    println!("  the row's read: K = 2 |n^T D n| / (n.n) in double-double from D's bits (the kept eigenvalue to first order, either sign), and Gamma = slowest_rate(D)");
+    println!("  derived bound, kind 0: K <= 2 [(1 + 6 a b + beta (a^2 + b^2)) u + beta |1 - n.n|] (a = n0^2, b = n2^2), bar 6 u; kind 1: K <= 2 [2 E + beta |1 - n.n|], E = 32 u, bar 129 u = {:.4e}", 129.0 * u);
+    let mut pts: Vec<(f64, f64, &str)> = vec![(60.0, 2.0 / 512.0, "record's point")];
+    for d in [7.0, 22.0, 37.0, 52.0, 67.0, 83.0, 89.5] {
+        for hh in [3.0 / 512.0, 5.0 / 512.0] {
+            pts.push((d, hh, "off the grid"));
+        }
+    }
+    let (mut worst_c, mut worst_ratio_bound, mut worst_entry, mut least_plant, mut worst_k1): (f64, f64, f64, f64, f64) = (0.0, 0.0, 0.0, f64::INFINITY, 0.0);
+    for (d, h, tag) in pts {
+        let chi = d * PI / 180.0;
+        let n = [chi.sin(), 0.0, chi.cos()];
+        let delta = 1.5 * h;
+        let e = (-h).exp();
+        let beta = 1.0 - e;
+        let (a, b) = (n[0] * n[0], n[2] * n[2]);
+        // |1 - n.n| in double-double from the bits
+        let nn = dd_add(dd_mul((n[0], 0.0), (n[0], 0.0)), dd_mul((n[2], 0.0), (n[2], 0.0)));
+        let dn = dd_add(nn, (-1.0, 0.0));
+        let bound = 2.0 * ((1.0 + 6.0 * a * b + beta * (a * a + b * b)) * u + beta * (dn.0 + dn.1).abs());
+        // the f64 dot in the kernel's order: (n0 n0 + 0 * 0) + n2 n2
+        let dot = (n[0] * n[0] + n[1] * n[1]) + n[2] * n[2];
+        let mut line = format!("  {:>5.1} deg, h = {}/512, {}: beta {:.6e}; n.n (f64, kernel order) == 1: {}; bound {:.3e} ({:.2} u)", d, h * 512.0, tag, beta, dot == 1.0, bound, bound / u);
+        for kind in 0..3u8 {
+            let m = origin_map(kind, n, delta, h);
+            let mut dmat = m;
+            for i in 0..3 {
+                dmat[i][i] -= 1.0;
+            }
+            let rate = slowest_rate(&dmat);
+            // the kept eigenvalue's first-order value n^T D n / |n|^2, in double-double
+            let mut rq: Dd = (0.0, 0.0);
+            for i in 0..3 {
+                for j in 0..3 {
+                    rq = dd_add(rq, dd_mul(dd_mul((n[i], 0.0), (n[j], 0.0)), (dmat[i][j], 0.0)));
+                }
+            }
+            let mu = (rq.0 + rq.1) / (nn.0 + nn.1);
+            if kind == 0 {
+                // entries against the exact map e I + (1 - e) n n^T built from the bits, in double-double
+                let mut emax: f64 = 0.0;
+                for i in 0..3 {
+                    for j in 0..3 {
+                        let nij = dd_mul((n[i], 0.0), (n[j], 0.0));
+                        let ex = dd_add(dd_mul((beta, 0.0), nij), (if i == j { e } else { 0.0 }, 0.0));
+                        // (1 - e) n n^T + e I: beta = 1 - e is exact in f64 (Sterbenz)
+                        let diff = dd_add((m[i][j], 0.0), dd_neg(ex));
+                        emax = emax.max((diff.0 + diff.1).abs());
+                    }
+                }
+                worst_entry = worst_entry.max(emax / u);
+                worst_c = worst_c.max((2.0 * mu).abs().max(rate.abs()));
+                worst_ratio_bound = worst_ratio_bound.max(bound / (6.0 * u));
+                line += &format!("\n      kind 0 (carrier order): K {:.3e} ({:.3} of 6 u, mu {:+.3e}); Gamma {:+.3e}; largest entry error {:.2} u", (2.0 * mu).abs(), (2.0 * mu).abs() / (6.0 * u), mu, rate, emax / u);
+            } else if kind == 1 {
+                worst_k1 = worst_k1.max((2.0 * mu).abs().max(rate.abs()));
+                line += &format!("\n      kind 1 (bloch matrix):  K {:.3e} ({:.4} of 129 u, mu {:+.3e}); Gamma {:+.3e}", (2.0 * mu).abs(), (2.0 * mu).abs() / (129.0 * u), mu, rate);
+            } else {
+                least_plant = least_plant.min((2.0 * mu).abs().min(rate.abs()) / (6.0 * u));
+                line += &format!("\n      plant A2-P1 (kept term x (1 - 2^-48)): K {:.3e} = {:.2} x the bar 6 u; Gamma {:+.3e} = {:.2} x", (2.0 * mu).abs(), (2.0 * mu).abs() / (6.0 * u), rate, rate.abs() / (6.0 * u));
+            }
+        }
+        println!("{}", line);
+    }
+    println!("  kind 0: worst of K and |Gamma| {:.3e} = {:.3} of 6 u; worst derived bound {:.3} of 6 u; worst entry error {:.2} u", worst_c, worst_c / (6.0 * u), worst_ratio_bound, worst_entry);
+    println!("  kind 1: worst of K and |Gamma| {:.3e} = {:.4} of 129 u", worst_k1, worst_k1 / (129.0 * u));
+    println!("  plant A2-P1: K and Gamma land at least {:.2} x the bar 6 u", least_plant);
+    println!("  slowest_rate's bracket ends at +1e-300: where mu > 0 its Gamma reads 1.556e-60 (the bracket's end), so K is read beside it");
+    println!("  the six grid angles, the f64 dot in the kernel's order (no rate read):");
+    for d in GRID_CHI_DEG {
+        let chi = d * PI / 180.0;
+        let n = [chi.sin(), 0.0, chi.cos()];
+        println!("    {:>4.0} deg: (n0 n0 + 0 0) + n2 n2 == 1.0: {}", d, (n[0] * n[0] + n[1] * n[1]) + n[2] * n[2] == 1.0);
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let what = args.get(1).map(|s| s.as_str()).unwrap_or("all");
@@ -1044,6 +1159,9 @@ fn main() {
     }
     if what == "g4" {
         g4();
+    }
+    if what == "amend2" {
+        amend2();
     }
     if what == "kdigest" {
         kdigest();

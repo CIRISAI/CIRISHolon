@@ -72,5 +72,23 @@
       60 deg: (n0 n0 + 0 0) + n2 n2 == 1.0: true
       75 deg: (n0 n0 + 0 0) + n2 n2 == 1.0: true
       90 deg: (n0 n0 + 0 0) + n2 n2 == 1.0: true
+=== amendment 2, plants A2-P5 (kind 0, kept term grown by 2^-48) and A2-P4 (kind 1, B x (1 + 2^-45)) at the origin
+   60.0 deg, h = 2/512: A2-P5 K 7.052e-15 (10.59 x 6 u), Gamma +1.556e-60; A2-P4 K 5.709e-14 (3.99 x 129 u)
+    7.0 deg, h = 3/512: A2-P5 K 6.904e-15 (10.36 x 6 u), Gamma +1.556e-60; A2-P4 K 5.654e-14 (3.95 x 129 u)
+    7.0 deg, h = 5/512: A2-P5 K 7.086e-15 (10.64 x 6 u), Gamma +1.556e-60; A2-P4 K 5.672e-14 (3.96 x 129 u)
+   22.0 deg, h = 3/512: A2-P5 K 7.085e-15 (10.64 x 6 u), Gamma +1.556e-60; A2-P4 K 5.673e-14 (3.96 x 129 u)
+   22.0 deg, h = 5/512: A2-P5 K 7.003e-15 (10.51 x 6 u), Gamma +1.556e-60; A2-P4 K 5.670e-14 (3.96 x 129 u)
+   37.0 deg, h = 3/512: A2-P5 K 7.180e-15 (10.78 x 6 u), Gamma +1.556e-60; A2-P4 K 5.655e-14 (3.95 x 129 u)
+   37.0 deg, h = 5/512: A2-P5 K 7.243e-15 (10.87 x 6 u), Gamma +1.556e-60; A2-P4 K 5.658e-14 (3.95 x 129 u)
+   52.0 deg, h = 3/512: A2-P5 K 7.210e-15 (10.82 x 6 u), Gamma +1.556e-60; A2-P4 K 5.656e-14 (3.95 x 129 u)
+   52.0 deg, h = 5/512: A2-P5 K 7.177e-15 (10.77 x 6 u), Gamma +1.556e-60; A2-P4 K 5.658e-14 (3.95 x 129 u)
+   67.0 deg, h = 3/512: A2-P5 K 7.001e-15 (10.51 x 6 u), Gamma +1.556e-60; A2-P4 K 5.661e-14 (3.95 x 129 u)
+   67.0 deg, h = 5/512: A2-P5 K 7.153e-15 (10.74 x 6 u), Gamma +1.556e-60; A2-P4 K 5.675e-14 (3.96 x 129 u)
+   83.0 deg, h = 3/512: A2-P5 K 6.900e-15 (10.36 x 6 u), Gamma +1.556e-60; A2-P4 K 5.654e-14 (3.95 x 129 u)
+   83.0 deg, h = 5/512: A2-P5 K 7.083e-15 (10.63 x 6 u), Gamma +1.556e-60; A2-P4 K 5.672e-14 (3.96 x 129 u)
+   89.5 deg, h = 3/512: A2-P5 K 7.141e-15 (10.72 x 6 u), Gamma +1.556e-60; A2-P4 K 5.666e-14 (3.96 x 129 u)
+   89.5 deg, h = 5/512: A2-P5 K 7.070e-15 (10.61 x 6 u), Gamma +1.556e-60; A2-P4 K 5.659e-14 (3.95 x 129 u)
+  A2-P5: K at 10.36 to 10.87 x 6 u; largest |Gamma| 1.556e-60 (the bracket's end where mu > 0)
+  A2-P4: K at 3.95 to 3.99 x 129 u; largest |entry| of the planted B 0.999999555
 REFEREE GATES (amend2): PASS
-grace-sched: 215258-51f097 done: rc 0, 2 s, need 0.18 GB (memory.peak 0.21, estimate 4)
+grace-sched: 221349-0f6f2e done: rc 0, 4 s, need 0.2 GB (memory.peak 0.22, estimate 4)

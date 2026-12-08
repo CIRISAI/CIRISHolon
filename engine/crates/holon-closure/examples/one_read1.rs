@@ -1046,6 +1046,20 @@ fn origin_map(kind: u8, n: [f64; 3], delta: f64, h: f64) -> M3 {
         match kind {
             0 => one_read::apply_flavour(&mut v, &n, e),
             1 => v = one_read::read_bloch(&b, v),
+            3 => {
+                // plant A2-P5: the kept term n_q d grown by 2^-48 (the blind side of slowest_rate's bracket)
+                let d = v[0] * n[0] + v[1] * n[1] + v[2] * n[2];
+                let k = 1.0 + (2.0f64).powi(-48);
+                for q in 0..3 {
+                    v[q] = n[q] * (d * k) + e * (v[q] - n[q] * d);
+                }
+            }
+            4 => {
+                // plant A2-P4: kind 1's host-written B multiplied by (1 + 2^-45) entry by entry
+                let k = 1.0 + (2.0f64).powi(-45);
+                let bp = b.map(|r| r.map(|x| x * k));
+                v = one_read::read_bloch(&bp, v);
+            }
             _ => {
                 // plant A2-P1: the kept term n_q d shrunk by 2^-48 (first term of read_vec's line only)
                 let d = v[0] * n[0] + v[1] * n[1] + v[2] * n[2];
@@ -1066,6 +1080,48 @@ fn origin_map(kind: u8, n: [f64; 3], delta: f64, h: f64) -> M3 {
         }
     }
     m
+}
+
+fn amend2_plants() {
+    let u = (2.0f64).powi(-53);
+    println!("=== amendment 2, plants A2-P5 (kind 0, kept term grown by 2^-48) and A2-P4 (kind 1, B x (1 + 2^-45)) at the origin");
+    let (mut p5min, mut p5max, mut p5g, mut p4min, mut p4max, mut bmax): (f64, f64, f64, f64, f64, f64) = (f64::INFINITY, 0.0, 0.0, f64::INFINITY, 0.0, 0.0);
+    let mut pts: Vec<(f64, f64)> = vec![(60.0, 2.0 / 512.0)];
+    for d in [7.0, 22.0, 37.0, 52.0, 67.0, 83.0, 89.5] {
+        for hh in [3.0 / 512.0, 5.0 / 512.0] {
+            pts.push((d, hh));
+        }
+    }
+    for (d, h) in pts {
+        let chi = d * PI / 180.0;
+        let n = [chi.sin(), 0.0, chi.cos()];
+        let nn = dd_add(dd_mul((n[0], 0.0), (n[0], 0.0)), dd_mul((n[2], 0.0), (n[2], 0.0)));
+        let kq = |m: M3| -> (f64, f64) {
+            let mut dm = m;
+            for i in 0..3 {
+                dm[i][i] -= 1.0;
+            }
+            let mut rq: Dd = (0.0, 0.0);
+            for i in 0..3 {
+                for j in 0..3 {
+                    rq = dd_add(rq, dd_mul(dd_mul((n[i], 0.0), (n[j], 0.0)), (dm[i][j], 0.0)));
+                }
+            }
+            (2.0 * ((rq.0 + rq.1) / (nn.0 + nn.1)).abs(), slowest_rate(&dm))
+        };
+        let (k5, g5) = kq(origin_map(3, n, 1.5 * h, h));
+        let (k4, _) = kq(origin_map(4, n, 1.5 * h, h));
+        let bb = one_read::bloch(n, (-h).exp());
+        bmax = bmax.max(bb.iter().flatten().map(|x| (x * (1.0 + (2.0f64).powi(-45))).abs()).fold(0.0, f64::max));
+        p5min = p5min.min(k5 / (6.0 * u));
+        p5max = p5max.max(k5 / (6.0 * u));
+        p5g = p5g.max(g5.abs());
+        p4min = p4min.min(k4 / (129.0 * u));
+        p4max = p4max.max(k4 / (129.0 * u));
+        println!("  {:>5.1} deg, h = {}/512: A2-P5 K {:.3e} ({:.2} x 6 u), Gamma {:+.3e}; A2-P4 K {:.3e} ({:.2} x 129 u)", d, h * 512.0, k5, k5 / (6.0 * u), g5, k4, k4 / (129.0 * u));
+    }
+    println!("  A2-P5: K at {:.2} to {:.2} x 6 u; largest |Gamma| {:.3e} (the bracket's end where mu > 0)", p5min, p5max, p5g);
+    println!("  A2-P4: K at {:.2} to {:.2} x 129 u; largest |entry| of the planted B {:.9}", p4min, p4max, bmax);
 }
 
 fn amend2() {
@@ -1147,6 +1203,157 @@ fn amend2() {
     }
 }
 
+// =====================================================================================================================
+// For amendment 2, section 5: G4 through the instrument's order (Block::read, Channel::A) and through kraus side by side at AS1's
+// point, the derived operator-against-instrument bound computed per mode from the operator form's own series, plant A2-P2 (the
+// operator form's width h (1 + 1e-6)) and plant A2-P3 (an untouched class's residue lifted to twice the allowance)
+// =====================================================================================================================
+fn g4amend2() {
+    use moving_read::{Block, Carrier, Plane, C};
+    let u = f64::EPSILON / 2.0;
+    let l = 12usize;
+    let h: f64 = 2.0 / 512.0;
+    let zero = 3.543173e-13;
+    let er = 256.0 * u; // one application of either form, Frobenius, per unit ||rho||_F (amendment 2, section 5)
+    let subs = Carrier::Vc { start: 0 }.subs();
+    let plane = Plane { c: 0.0, d: 3.0 };
+    let modes: Vec<[f64; 3]> = (0..l * l * l)
+        .map(|i| mode_k(i, l))
+        .filter(|k| {
+            let q = beat_from_n(&subs, *k, 0.0);
+            dot3([q[1], q[2], q[3]], [q[1], q[2], q[3]]).sqrt() > CONE_BAR
+        })
+        .collect();
+    let m3 = 2 * l / 3;
+    let sigma0 = plane.sigma(&subs, 0, 0, l);
+    let read_class = ((2.0 * sigma0).round() as i64).rem_euclid(3) as usize;
+    let proto = Block::new(l, [0.1, 0.2, 0.3], subs.clone(), 0, moving_read::diag());
+    let dim = proto.dim();
+    let sn = one_read::pauli_dot(moving_read::diag());
+    let mut cache: std::collections::BTreeMap<(u64, u64), [CMat; 2]> = std::collections::BTreeMap::new();
+    for b in 0..512 {
+        let sg = plane.sigma(&subs, 0, b, l);
+        for hh in [h, h / 2.0, h * (1.0 + 1e-6), h / 2.0 * (1.0 + 1e-6)] {
+            cache.entry((sg.to_bits(), hh.to_bits())).or_insert_with(|| {
+                let phi = proto.phi(sg);
+                let mut a_on = CMat::zeros(dim);
+                for i in 0..phi.len() {
+                    for j in 0..phi.len() {
+                        let pij = phi[i] * phi[j].conj();
+                        for s in 0..2 {
+                            for t in 0..2 {
+                                let v = sn.at(s, t);
+                                a_on.set(2 * i + s, 2 * j + t, [pij.re * v[0] - pij.im * v[1], pij.re * v[1] + pij.im * v[0]]);
+                            }
+                        }
+                    }
+                }
+                one_read::kraus(&a_on, 2.0 * (-hh).exp() - 1.0).expect("kraus refused channel (a)'s generator")
+            });
+        }
+    }
+    println!("=== amendment 2, section 5: G4 at AS1's point (L = 12, place 0, d = +3), dim {}, {} sites; E_R = 256 u = {:.3e}", dim, dim / 2, er);
+    let op_series = |blk: &Block, psi: &[C], hh: f64| -> Vec<f64> {
+        let mut rho = blk.pure_vec(psi);
+        let mut out = Vec::with_capacity(512);
+        for b in 0..512 {
+            let sg = plane.sigma(&blk.subs, blk.place, b, blk.l);
+            let k = &cache[&(sg.to_bits(), hh.to_bits())];
+            let r = CMat { n: dim, a: rho.iter().map(|c| [c.re, c.im]).collect() };
+            let r = one_read::apply(k, &r);
+            rho = r.a.iter().map(|x| C::new(x[0], x[1])).collect();
+            blk.walk(&mut rho);
+            out.push(blk.fidelity_vec(&rho, psi));
+        }
+        out
+    };
+    // the fit's bound from a series: e_G = sum_t |w_t| t E_R / (F_t - t E_R), t = 64 .. 512
+    let eg = |f: &[f64]| -> f64 {
+        let n = 449.0;
+        let (sx, sxx): (f64, f64) = (64..=512).fold((0.0, 0.0), |a, t| (a.0 + t as f64, a.1 + (t * t) as f64));
+        let den = n * sxx - sx * sx;
+        (64..=512usize).map(|t| {
+            let w = ((n * t as f64 - sx) / den).abs();
+            let d = t as f64 * er;
+            assert!(f[t - 1] > d, "series too small for the bound");
+            w * d / (f[t - 1] - d)
+        }).sum()
+    };
+    // per mode: [class] -> (instrument first, operator first, plant first, bound on |op - instrument|)
+    let res = par_map(&modes, TH, |k| {
+        let blk = Block::new(l, *k, subs.clone(), 0, moving_read::diag());
+        let uu = blk.band_plus().unwrap();
+        let mut out = [[0.0f64; 4]; 3];
+        for lc in 0..3 {
+            let mut psi = vec![C::ZERO; blk.dim()];
+            for r in 0..3 {
+                let ph = C::cis(-2.0 * PI / 3.0 * (lc * r) as f64);
+                let qi = (r * m3) % blk.qs.len();
+                psi[2 * qi] += ph * uu[0];
+                psi[2 * qi + 1] += ph * uu[1];
+            }
+            let nn = moving_read::vnorm(&psi);
+            for x in psi.iter_mut() {
+                *x = x.scale(1.0 / nn);
+            }
+            let ins = moving_read::rates(&blk, &psi, moving_read::Channel::A, plane, h);
+            let (s1, s2) = (op_series(&blk, &psi, h), op_series(&blk, &psi, h / 2.0));
+            let (g1, g2) = (moving_read::rate_fit(&s1, 64, 512), moving_read::rate_fit(&s2, 64, 512));
+            let (p1, p2) = (moving_read::rate_fit(&op_series(&blk, &psi, h * (1.0 + 1e-6)), 64, 512), moving_read::rate_fit(&op_series(&blk, &psi, h / 2.0 * (1.0 + 1e-6)), 64, 512));
+            out[lc] = [ins.first, (4.0 * g2 - g1) / h, (4.0 * p2 - p1) / h, (4.0 * eg(&s2) + eg(&s1)) / h];
+        }
+        out
+    });
+    let mut w = [0.0f64; 8]; // max |op-ins| read class, max bound read class, max |op-ins| zero classes, max bound zero classes, zero max ins, zero max op, plant shift min, plant shift / bound min
+    w[6] = f64::INFINITY;
+    w[7] = f64::INFINITY;
+    let (mut gmin_i, mut gmax_i, mut gmin_o, mut gmax_o) = (f64::INFINITY, 0.0f64, f64::INFINITY, 0.0f64);
+    let (mut n_ins, mut n_op, mut n_plant3) = (0usize, 0usize, 0usize);
+    let allowance = zero; // on the referee the row stays as frozen
+    for r in &res {
+        let count = |v: [f64; 3]| {
+            let others: Vec<f64> = (0..3).filter(|c| *c != read_class).map(|c| v[c]).collect();
+            v[read_class] > zero && others.iter().all(|x| x.abs() <= zero) && (others[0] - others[1]).abs() <= zero
+        };
+        let ins = [r[0][0], r[1][0], r[2][0]];
+        let op = [r[0][1], r[1][1], r[2][1]];
+        n_ins += count(ins) as usize;
+        n_op += count(op) as usize;
+        // plant A2-P3: the first untouched class's residue lifted to twice the allowance
+        let mut pl = ins;
+        let zc = (0..3).find(|c| *c != read_class).unwrap();
+        pl[zc] = pl[zc] + 2.0 * allowance;
+        n_plant3 += count(pl) as usize;
+        for c in 0..3 {
+            let d = (r[c][1] - r[c][0]).abs();
+            if c == read_class {
+                w[0] = w[0].max(d);
+                w[1] = w[1].max(r[c][3]);
+                let shift = (r[c][2] - r[c][1]).abs();
+                w[6] = w[6].min(shift);
+                w[7] = w[7].min(shift / r[c][3]);
+            } else {
+                w[2] = w[2].max(d);
+                w[3] = w[3].max(r[c][3]);
+                w[4] = w[4].max(r[c][0].abs());
+                w[5] = w[5].max(r[c][1].abs());
+            }
+        }
+        gmin_i = gmin_i.min(ins[read_class]);
+        gmax_i = gmax_i.max(ins[read_class]);
+        gmin_o = gmin_o.min(op[read_class]);
+        gmax_o = gmax_o.max(op[read_class]);
+    }
+    println!("  modes off the cone {}; the read's class {}", modes.len(), read_class);
+    println!("  instrument (Block::read, Channel::A): (Gamma, 0, 0) on {} of {}; Gamma_1 in [{:.9e}, {:.9e}]; untouched classes at most {:.3e} ({:.3} of the zero bar)", n_ins, modes.len(), gmin_i, gmax_i, w[4], w[4] / zero);
+    println!("  operator (kraus):                     (Gamma, 0, 0) on {} of {}; Gamma_1 in [{:.9e}, {:.9e}]; untouched classes at most {:.3e} ({:.3} of the zero bar)", n_op, modes.len(), gmin_o, gmax_o, w[5], w[5] / zero);
+    println!("  Gamma_1 against banked 1.194707e-1: instrument {:.3e}, operator {:.3e}", (gmax_i - 1.194707e-1).abs().max((gmin_i - 1.194707e-1).abs()), (gmax_o - 1.194707e-1).abs().max((gmin_o - 1.194707e-1).abs()));
+    println!("  read class: largest |op - instrument| {:.3e}; largest derived bound e_first {:.3e} (ratio {:.2e})", w[0], w[1], w[0] / w[1]);
+    println!("  untouched classes: largest |op - instrument| {:.3e}; largest derived bound {:.3e}", w[2], w[3]);
+    println!("  plant A2-P2 (operator width h (1 + 1e-6)): Gamma_1 moves at least {:.3e} on every mode, at least {:.1} x its bound; against banked + bound: {}", w[6], w[7], if w[6] > 5e-8 + w[1] { "red" } else { "green" });
+    println!("  plant A2-P3 (an untouched class + 2 x 3.543e-13, on the instrument's rates): (Gamma, 0, 0) on {} of {}", n_plant3, modes.len());
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let what = args.get(1).map(|s| s.as_str()).unwrap_or("all");
@@ -1160,8 +1367,12 @@ fn main() {
     if what == "g4" {
         g4();
     }
+    if what == "g4amend2" {
+        g4amend2();
+    }
     if what == "amend2" {
         amend2();
+        amend2_plants();
     }
     if what == "kdigest" {
         kdigest();

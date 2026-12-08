@@ -100,3 +100,4 @@ result as written on the day.
 | `CLAUDE.md` | the working rules before "The maximal" was written in | `CLAUDE.md` |
 | `README.md` | the front page that called the frame unproven, its findings convergent with "nothing yet new", and its cosmology a wager | `README.md` |
 | `STANCE.md` | the stance with its positions called wagers, the cosmological rung "no instrument yet" and the count of new at zero | `STANCE.md` |
+| `FRAME.md` | the plain-words account before it was built around the read: no section on what a read does, the thing defined last, three families absent | `FRAME.md` |

@@ -1,0 +1,84 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "ladder.what_a_read_does",
+  "name": "what a read does",
+  "plain": "The engine's own held state (holon_closure::held_reads::Held, RENT-CUT-1's row): 4,096 patterns read about one axis, turned and pumped each beat; held it settles at 0.113704892949 and pays 7.873 % a beat; cut, it falls to half at beat 41.",
+  "status": "simulated",
+  "standing": "rung",
+  "carrier": {
+    "state": "a count, drawn as a ball, and the flavour vectors of the held state's patterns about it; one axis through the ball, the line the read looks along; the pattern that does not turn, on that line",
+    "unit_log10_m": -16
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/read.rs"
+  },
+  "below": [
+    {
+      "id": "ladder.counted_gap",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "lean/CIRISHolon/Read.lean",
+      "note": "the read, defined once: the axis is left alone and is the only direction left alone; reads about one axis compose; the count is kept"
+    },
+    {
+      "path": "conformance/omega/RENT_CUT1_RESULTS.md",
+      "note": "a held state settles at 0.113704892949 and loses half in 41 beats when the pump is cut"
+    },
+    {
+      "path": "conformance/unify/WORD_COST_RESULTS.md",
+      "note": "the words on the origin, which does not turn, cost nothing to hold"
+    }
+  ],
+  "views": [
+    {
+      "id": "picture",
+      "reads": "the rung's marks at the zoom's metres per pixel"
+    }
+  ],
+  "reads": [
+    {
+      "id": "picture/holon_draw",
+      "readers": [
+        {
+          "id": "holon_draw",
+          "kind": "renderer",
+          "budget": {
+            "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
+            "bound": 1.0,
+            "unit": "px"
+          },
+          "reads": [
+            "picture"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
+  "draw": {
+    "rung": "what a read does",
+    "marks": [
+      "line",
+      "rod",
+      "sphere"
+    ],
+    "span_z": [
+      -19.5,
+      -18.8
+    ],
+    "join_below": "cut",
+    "join_above": "cut",
+    "label": "simulated live"
+  }
+}

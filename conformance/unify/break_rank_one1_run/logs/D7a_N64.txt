@@ -1,0 +1,10 @@
+grace-sched: 005541-633aa8 queued: holon:c131 D7a_N64, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 005541-633aa8 waits: memory: needs 5.5 GB for its cap and 4.0 GB plus the 6 GB floor for its expected peak, 6.5 GB projected free once running jobs reach their peaks
+grace-sched: 005541-633aa8 running (cap 5.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/wt-br1/conformance/unify/break_rank_one1_run/run.sh d7 /home/emoore/CIRISHolon/.claude/tgt-br1/release/examples/br1ref /home/emoore/CIRISHolon/.claude/br1_da
+digest 668aeb8aa13153a7683ee4dc68023d22d879c1e685eab25790fee52a6d4230fc  br1_host.mjs
+digest ce93adcee940dda89e36ceec2a69a739daed45d7f90212992dd7d6b068cea5be  mr1_run.mjs
+digest 6e83934a1fb0c82e52572140909dfb31a3201d021282488598ba3eb85d090481  kernel.wasm
+br1ref built from br1ref.rs sha256 58ae47ebd30e3e641930f33f0123e8dfa80b00fcfba155271ad9cc7dfa889b33 (49f61e95); binary sha256 ee82a41f8477b50f99ebb73103ad54b3839c01d26198df6a89466eb870ea69c8
+br1_host sched: 12 schedules of 512 beats written
+br1ref emit: carrier V-C; 1296 of 1296 modes with a band +
+br1ref emit: 1296 modes, 11664 requests

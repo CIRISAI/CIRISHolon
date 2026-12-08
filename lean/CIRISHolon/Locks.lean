@@ -8,7 +8,9 @@ world is stated in the steelman and is the business of a run, not of this file.
 
   1. Three copies and one read: the all-ones matrix on three copies is rank
      one. It sends the even vector to three times itself and every vector with
-     zero sum to zero, and it is three times a projector.
+     zero sum to zero, and it is three times a projector. It is three times the
+     read of `CIRISHolon.Read` with keep `0` about the even axis (`J_is_read`), so
+     its algebra is the class's: `read_axis` and `read_across` at keep `0`.
   2. The sixteen as charges: sixteen words; the charge and `B - L` each sum to
      zero; the squared charge and the squared `B - L` each sum to `16/3`; the
      squared baryon number sums to `4/3`.
@@ -23,6 +25,7 @@ import Mathlib.Data.Real.Sqrt
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic
+import CIRISHolon.Read
 
 namespace CIRISHolon.Locks
 
@@ -49,6 +52,27 @@ theorem J_zero_sum (v : Fin 3 → ℚ) (h : v 0 + v 1 + v 2 = 0) : J.mulVec v = 
     `3, 0, 0`. -/
 theorem J_sq : J * J = (3 : ℚ) • J := by
   funext i j; simp [J, Matrix.mul_apply, Fin.sum_univ_three]
+
+/-- The even axis, one part on each copy, of length one. -/
+noncomputable def evenAxis : Read.Vec := fun _ => 1 / Real.sqrt 3
+
+theorem evenAxis_unit : Read.dot evenAxis evenAxis = 1 := by
+  have h3 : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
+  have hne : Real.sqrt 3 ≠ 0 := by positivity
+  simp only [Read.dot, evenAxis]
+  field_simp
+  linarith
+
+/-- **The all-ones matrix is a read.** On three copies, `J` is three times the
+    read with keep `0` about the even axis: the one read of the keystone is a
+    member of the class of `CIRISHolon.Read`. -/
+theorem J_is_read (v : Fin 3 → ℚ) (i : Fin 3) :
+    ((J.mulVec v i : ℚ) : ℝ) = 3 * Read.read evenAxis 0 (fun j => (v j : ℝ)) i := by
+  have h3 : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
+  have hne : Real.sqrt 3 ≠ 0 := by positivity
+  simp only [J, Matrix.mulVec, dotProduct, Fin.sum_univ_three, Read.read, Read.dot, evenAxis]
+  push_cast
+  field_simp
 
 /-! ## 2. The sixteen as charges -/
 
@@ -143,7 +167,7 @@ theorem inv_conj_reverses {G : Type*} [Group G] (theta : G →* G) (a b : G) :
 /-- The antiparticle's frame: if `theta F⁻¹ = F` and `theta U⁻¹ = U` (each step's generator invariant), the
 conjugated inverse of travel-then-read is read-then-travel. -/
 theorem antiparticle_frame {G : Type*} [Group G] (theta : G →* G) (F U : G)
-    (hF : theta F⁻¹ = F) (hU : theta U⁻¹ = U) : theta (U * F)⁻¹ = F * U := by
-  rw [inv_conj_reverses, hF, hU]
+    (hF : theta F⁻¹ = F) (hU : theta U⁻¹ = U) : theta (U * F)⁻¹ = F * U :=
+  frame_reversed (fun X => theta X⁻¹) (inv_conj_reverses theta) F U hF hU
 
 end CIRISHolon.Locks

@@ -39,6 +39,9 @@ PROVED.
                           (`conformance/unify/WORD_COST_RESULTS.md`, COMPARE).
      `third_per_word`     The sixteen's mean squared charge is `1/3` a word, and
                           so is the proton's.
+     `locks_table_is_the_walks`
+                          The hand table of `CIRISHolon.Locks` carries the walk's
+                          own charge sum and squared charge.
 
 NOT IN THIS FILE. The upkeep of a held word (a run: `4.6192` for the sixteen
 over the proton, the electron and the neutrino holding at zero rent on the
@@ -251,6 +254,17 @@ theorem dark_ratio_and_neutron : (192 : ℚ) / 36 = 16 / 3 ∧ (24 : ℚ) / 36 =
 /-- **A third a word.** The sixteen's mean squared charge is `1/3` a word, and
     the proton's three words have the same mean. -/
 theorem third_per_word : (192 : ℚ) / 36 / 16 = 1 / 3 ∧ (36 : ℚ) / 36 / 3 = 1 / 3 := by
+  norm_num
+
+/-- **The hand table is the walk's words.** The sixteen's charges written by hand
+    in `CIRISHolon.Locks` (`sixteen`) sum and square-sum to the walk's own words:
+    charge `0` (in units of `1/6`) and squared charge `16/3` (in units of `1/36`). -/
+theorem locks_table_is_the_walks :
+    Locks.total (fun q _ _ => q)
+        = ((∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), charge6 w : ℤ) : ℚ) / 6 ∧
+    Locks.total (fun q _ _ => q * q)
+        = ((∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), charge6 w ^ 2 : ℤ) : ℚ) / 36 := by
+  rw [Locks.sixteen_charge, Locks.sixteen_charge_sq, charge_sums_vanish.1, squared_charge.1]
   norm_num
 
 end CIRISHolon.Forced

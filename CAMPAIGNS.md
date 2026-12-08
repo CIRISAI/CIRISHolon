@@ -559,8 +559,15 @@ about any sample of material.
   (`RIPPLES2_STAKE.md`): a carried turn needs at least `91` frames of doubling, a CONVERGENT FINDING with Barrow's
   horizon condition and Albrecht and Magueijo's 30 orders; under a tripling turn and a first-frame grid the read's
   fixed point makes the ladder flat to 26 places at the pivot, its own sharp cube rings (`0.281`), and only W-ROOT
-  passes (`5.3e-4`); a tilt from frame delay is killed by arithmetic (`+0.032` against `-0.0351`). Owed: the size,
-  RIPPLES-3 (the doubling history the walk can carry), and the lane D instrument bound by amendment.
+  passes (`5.3e-4`); a tilt from frame delay is killed by arithmetic (`+0.032` against `-0.0351`). RIPPLES-1
+  amendment 2 (#320) puts C-7's range at `ln x` from `-10` to `10` and corrects C-3's slab variance; no branch moves.
+  RIPPLES-3 is frozen (`RIPPLES3_STAKE.md`, with `RIPPLES3_FIG28_COLUMNS.tsv`): under the doubling history the walk
+  can carry, factor-2 blocks reach a flat fixed point (`|s*| <= 2.0e-3`); its ring at `omega = 9.065` excludes the
+  sharp and Gaussian windows and passes W-POISSON and W-ROOT; factor-3 blocks wander with `j log2 3`, and W-ROOT is
+  excluded at tone `(2,1)` on a stated reason; the slow tones are the convergents of `log2 3`, a CONVERGENT FINDING
+  with Lapidus and van Frankenhuijsen's nonlattice strings and Neunhäuserer's exponential-step walks. The Fig. 28
+  raster re-read by the exact-colour rule moved no frozen bar. Owed: the size; the lanes (C and D, SPEC_S1X_AMEND7
+  in review on `kernel/ripples-lanes`) and their gates; then the reads.
 - **134. The first heat, the arms still to run.** FIRST-HEAT-2's remaining arms are read
   (`FIRST_HEAT2_RESULTS_PART2.md`): the walk started at its own first frame gives the record's excess, apart by
   `1.4e-5` and `3.8e-5` against a bar of `1e-3` (A2); the first frame is at `1.72e18` and `9.2e17` GeV (A1); a

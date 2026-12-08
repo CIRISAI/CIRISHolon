@@ -1,0 +1,2 @@
+XP21 (1): ratio with the instrument's time as the device's 1.00 -> CAUGHT (red)
+XP21 (2): saturation read fed one record's throughput: saturates at 1, 1.0 times one record's -> CAUGHT ("does not scale", red)

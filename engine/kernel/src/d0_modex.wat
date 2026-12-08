@@ -2633,9 +2633,9 @@
 
 ;; the functions this build holds
 (func $sxm_known (param $fn i32) (result i32)
-  ;; functions 1 to 13 and amendment 2's 20 and 21 (step 7)
+  ;; functions 1 to 13 and amendment 2's 20 to 22 (steps 7 and 8)
   (i32.or (i32.and (i32.ge_s (local.get $fn) (i32.const 1)) (i32.le_s (local.get $fn) (i32.const 13)))
-          (i32.and (i32.ge_s (local.get $fn) (i32.const 20)) (i32.le_s (local.get $fn) (i32.const 21)))))
+          (i32.and (i32.ge_s (local.get $fn) (i32.const 20)) (i32.le_s (local.get $fn) (i32.const 22)))))
 
 (func $sx_init (export "sx_init")
   (local $p i32)

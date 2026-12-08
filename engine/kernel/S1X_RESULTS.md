@@ -259,3 +259,51 @@ Kernel `kernel.wasm` with fns 20 and 21; G-SHIFT (b) is printed as the residual 
   beat.
 - The host's textbook solver and gates live in `holon-kernel-ref/examples/xg2e.rs`, not in a DRIFT-2 crate. No DRIFT-2 crate with
   the kernel's reads exists on this branch.
+
+## Step 8. Amendment 2, TRAIN and BENCH-POS: function 22: GREEN
+
+fn 22 carries `u_+(k; lam_start)` by the beats of a LAMS range and reads `<u_-(lam_end)|psi>`. In the kernel and on the device it is an
+init, a beat and an end leaf, as fn 10 is. Pins: `pinsx.json` with fns 1 to 13, 20 to 22.
+
+| gate or plant | read | verdict |
+|---|---|---|
+| XG1 | every pin; fn 22 in the edge (36), schedule (48), amend2 (64 trains on four alternating schedules, 64 with an empty range) and refuse scripts; 22 refuse calls | GREEN |
+| XG6 | 36,967 records, every shape and split, twice; PTX gate 101,796 f64 operations, all `.rn` | GREEN |
+| XG4 | earlier pins byte-identical, earlier gates in their recorded state, no import, `(memory 508 508)` | GREEN |
+| G-TRAIN (a), both modes | fn 22 with no beat against fn 11 at `tau = 0`: 0 of 64 differ in bits | GREEN |
+| G-TRAIN (b), both modes | 256 trains (64 points, `N = 1, 2, 4, 8`, `Delta = T/4` rounded) at 0.01: the walk's complex amplitude into `u_-` against the first-order phasor at the staked whole-beat boundaries, worst 0.059 of the residual | GREEN |
+| G-TRAIN (d), both modes | the norm of `psi` within `e_amp(T)` of 1: worst 0.068 of the bar | GREEN |
+| G-TRAIN (c), host | textbook trains (M1, tuned spacing `T_bar/4`, `|eps| = 0.4, 0.6`, `N <= 8`): the invariant `|d_+|^2 - |d_-|^2` equals the product of the step factors to `1.8e-15` relative; `R_text < 1/2` at 512 of 512 | GREEN |
+| plant 70 (the walk's boundaries at `T/2` where `T/4` is staked) | G-TRAIN (b) red: 45,033 times the residual | CAUGHT |
+| plant 71 (the textbook fraction as `|d_-|^2/|d_+|^2`) | G-TRAIN (c) red: `R_text >= 1/2` at 137 of 512 | CAUGHT |
+| plant 28 (again, on the step 8 build) | G-SHIFT (d) red | CAUGHT |
+| XP21 (the speed gate fed the instrument's time as the device's; the saturation read fed one instance's throughput) | ratio 1.00, red; "does not scale", red (`gate_s1x/xp21.mjs` on XG5's record) | CAUGHT |
+
+XG3(1) read again on the final kernel (`kernel.wasm` `35fa0825…`): all 850,850 records of the step 6 table give the same outputs as
+the kernel that made the record (`s1x_runs/step8_xg3_1_recheck.txt`).
+
+**Departures, step 8.**
+- G-TRAIN (b)'s residual: the amendment writes `1.3 M2 N^2 eps^2/2`, with `M2` the DRIFT-2 engine's per-pattern second-order element.
+  No S1X function computes `M2`. The bar used is the same Dyson bound with the first-order couplings in its place:
+  `1.3 (sum_j |c_j|)^2 / 2`, where `c_j` is each boundary's exact `<u_-(after)|u_+(before)>`. The first-order phasor takes the exact
+  band overlaps and the walk's own `omega` in each interval, at the staked whole-beat spacing.
+- BENCH-POS and PB1 are reads of the campaign, made when the arm runs (section 2: fn 22 over the four shapes' schedules at
+  `eps = +0.4, +0.6`). This build makes no campaign read.
+
+## Lane M's outcome: (b), certified with the device, speed owed
+
+Read in section 9's order:
+- **(d), not.** XG1, XG2 (a), (b), (e), XG3(0), XG3(1) and XG4 are green. XP9 to XP20 (XP19b included), 75 and 70 are caught.
+- **(c), not.** XG6 is green, and XP22, XP25 and XP26 are caught.
+- **(b), yes.** XG5's staked bar is missed: the device makes `1.07e8` beats a second against the instrument's `2.01e7` on 16 threads,
+  a ratio of 5.30 against the staked 10. The lane scales (saturated at 8,192 records, 2,301 times one record's throughput), and XP21
+  is caught.
+
+What (b) allows (section 9):
+- Amendment 2's SHIFT, TRAIN and BENCH-POS arms have no Rust instrument. They may be read on the certified WebAssembly kernel, and on
+  the device with each run's bits checked against the kernel (every record `s0 + 1009 i`).
+- DRIFT-1's mode arms keep their Rust instrument: they move to the kernel only at (a).
+- The banked DRIFT-1 part 1 results may carry the line "reproduced on S1X to the classes of XG3" (step 6).
+
+What is owed for (a): a faster device build. The open route is the turn's structural zeros (a 12-operation product in place of 28,
+with L1's sign-of-zero proof). XG1 and XG6 hold whatever it changes.

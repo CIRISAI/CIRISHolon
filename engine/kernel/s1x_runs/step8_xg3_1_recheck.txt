@@ -1,0 +1,1 @@
+final kernel against the step-6 table: 850850 records, 0 differ (kernel 35fa0825707d85d904e3572d162ade22c703fb181f49bebbd2918a166749d17c)

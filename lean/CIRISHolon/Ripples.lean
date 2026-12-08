@@ -45,8 +45,9 @@ exclusion.
 NOT IN THIS FILE.
   * The band-basis form of the quasi-free two-point function is the standard
     Wick (quasi-free) identity. It is used here and not proved here.
-  * The cap at the CMB pivot, about `1e-81` against the measured `2.1e-9`, is
-    arithmetic on this bound, in `conformance/omega/RIPPLES1_STAKE.md`.
+  * The cap at the CMB pivot is arithmetic on this bound, far below the
+    measured `2.1e-9`; the figures are in `conformance/omega/RIPPLES1_STAKE.md`
+    and `RIPPLES1_AMEND1.md`.
   * Whether the walk's first frame holds the classical spread between blocks
     (the ladder) is owed to campaign 122.
 -/

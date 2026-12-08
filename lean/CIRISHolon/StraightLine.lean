@@ -119,6 +119,7 @@ import Mathlib.Tactic
 import CIRISHolon.Object
 import CIRISHolon.Locks
 import CIRISHolon.OffsetWalk
+import CIRISHolon.Drive
 -- import CIRISHolon.Drive  (the full step 10: the faster region)
 
 namespace CIRISHolon.StraightLine
@@ -2223,6 +2224,22 @@ def Step12Least : Prop :=
 
 theorem step12_five_is_least : Step12Least :=
   ⟨five_is_least, frame_five_least, frame_length, cut_at_least_five⟩
+
+/-- **The drive's beats are the walk's.** Along each axis the beat's hops are
+    `CIRISHolon.Drive.undrivenBeat` (four of one half-cell and one of two), the
+    beat turned one half-cell further along that axis has the hops of
+    `Drive.extraBeat`, and the beat cut finer has those of `Drive.doubledBeat`, each
+    up to order; the front along the axis, `span`, is each list's total: `6`, `7`,
+    `12`. So `Drive.whole_hop_front` is the front of the walk's own beat. -/
+theorem drive_beats_are_the_walks :
+    ∀ a : Axis,
+      (hopsOn beat a).Perm CIRISHolon.Drive.undrivenBeat ∧
+      (hopsOn (driven a 1) a).Perm CIRISHolon.Drive.extraBeat ∧
+      (hopsOn (fine beat) a).Perm CIRISHolon.Drive.doubledBeat ∧
+      span beat a = CIRISHolon.Drive.undrivenBeat.sum ∧
+      span (driven a 1) a = CIRISHolon.Drive.extraBeat.sum ∧
+      span (fine beat) a = CIRISHolon.Drive.doubledBeat.sum := by
+  decide
 
 /-! ## The read on the walk
 

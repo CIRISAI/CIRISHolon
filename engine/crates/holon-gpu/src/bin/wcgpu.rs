@@ -552,6 +552,20 @@ fn main() {
                 first.map(|p| format!("; first difference at byte {}: lane …{}… pins …{}…", p, &js[p.saturating_sub(60)..(p + 60).min(js.len())], &want[p.saturating_sub(60)..(p + 60).min(want.len())])).unwrap_or_default());
             std::process::exit(if same { 0 } else { 1 });
         }
+        Some("pinsc") => {
+            // WB4 (full) (SPEC_WC_AMEND3.md section 3): the section "full" on the lane, from the referee's matrices
+            let out = args.get(2).cloned().unwrap_or_else(|| "pinswcc_lane.json".into());
+            let rows = Rows::from_json(&std::fs::read_to_string(format!("{}/wca_rows.json", kroot)).expect("wca_rows.json"));
+            let bm = holon_kernel_ref::words_pins_a3::Bmats3::from_json(&std::fs::read_to_string(format!("{}/bmats_a3.json", kroot)).expect("bmats_a3.json"));
+            let js = holon_kernel_ref::words_pins_a3::pins_a3_json(&|| GpuWords::new(d.clone()), &rows, &bm);
+            std::fs::write(&out, &js).expect("write");
+            let want = std::fs::read_to_string(format!("{}/pinswcc.json", kroot)).expect("pinswcc.json");
+            let same = want == js;
+            let first = want.bytes().zip(js.bytes()).position(|(a, b)| a != b);
+            println!("WB4full: {} (lane pins {} bytes against kernel/pinswcc.json {} bytes; equal byte for byte: {}{})", if same { "PASS" } else { "FAIL" }, js.len(), want.len(), same,
+                first.map(|p| format!("; first difference at byte {}: lane …{}… pins …{}…", p, &js[p.saturating_sub(60)..(p + 60).min(js.len())], &want[p.saturating_sub(60)..(p + 60).min(want.len())])).unwrap_or_default());
+            std::process::exit(if same { 0 } else { 1 });
+        }
         Some("speed") => {
             let mut w = GpuWords::new(d.clone());
             w.params(0.02, 0.02, 0.01, 0, 1);
@@ -577,6 +591,6 @@ fn main() {
                 println!("lane run {}: {}", name, r.join(" "));
             }
         }
-        _ => eprintln!("usage: wcgpu pins <out.json> | pinsa1 <out.json> | pinsb <out.json> | speed | stake"),
+        _ => eprintln!("usage: wcgpu pins <out.json> | pinsa1 <out.json> | pinsb <out.json> | pinsc <out.json> | speed | stake"),
     }
 }

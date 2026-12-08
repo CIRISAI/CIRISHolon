@@ -116,8 +116,16 @@ The sources are opened in
   grid of axes and strengths, the read moments at large strength and how far every held mode can be shared. The
   floors share the operation; one axis and one strength for every floor is the first frame's question (campaign
   117). The opening paper of the new tower is `papers/0`; the plan and its task list are
-  `papers/tower/NEW_TOWER.md`. Next: the tiers the reads run on (WC's axis setter, a carrier of the 36 nodes, a tier
-  for the two-sector walk, the block lane R, which is frozen and building), then the read.
+  `papers/tower/NEW_TOWER.md`. On the referee the read is run: every floor's inline copy equals the one shared
+  function within `4.4e-16`, and each floor's banked number reproduces through the operator form inside its bar
+  (`4.7e-7`, `0.020 %`, `1.6e-9`, `1.2e-8` with 1,296 of 1,296 modes, `9.6e-6`; `conformance/omega/one_read1/` on
+  `omega/one-read1-run`). Four amendments, each committed alone before any tier read, give every bar a derivation
+  from rounding and name which form reads which row on which tier (`ONE_READ1_AMEND1.md` to `ONE_READ1_AMEND4.md`).
+  The tiers, every contract frozen after a blind review: the block lane R (`kernel/s1x-build`: steps 1 to 5
+  certified, the keystone's record reproduced on the kernel, amendment 5 adds the read through the shared Kraus form);
+  the two-sector tier TS (`kernel/ts-build`, building); WC's axis, table carrier and width scale (`kernel/wc-build`:
+  steps 1 to 4 certified) and its operator-form read kind (amendment 2). Next: the three outcome letters, each
+  tier's host for the stake's rows (`one_read1/RUN_PLAN.md`), then the read.
 - **80. The heavy states from a late start.** Deliverable: the walk started at a bath temperature of `4.8e15` GeV with
   no heavy states present, and the excess it leaves (with campaign 74). The excess is fixed near one-eighth of the
   heavy mass.
@@ -267,8 +275,12 @@ The sources are opened in
   BREAK-RANK-ONE-1 is frozen (2026-12-07, `conformance/unify/BREAK_RANK_ONE1_STAKE.md`), not run: a read plane that
   drifts one cell every `N` beats, at `N = 1, 8, 64, 256, 512`, and a second read on another copy. Predicted: three
   equal rates for `N` up to 18, three unequal rates from 19 to 511, rank one from 512; two equal rates and one zero
-  for the second read. Smallest run: the drifting plane at `N = 1` on the keystone's own box. It waits on kernel
-  lane R. Three candidates are closed on paper from committed records (B1 at the front speed, B2, B3). Later:
+  for the second read. Smallest run: the drifting plane at `N = 1` on the keystone's own box, on kernel lane R.
+  Amendment 1 (`BREAK_RANK_ONE1_AMEND1.md`, committed alone) binds the referee stage, the host and the lane's runner
+  by digest and gives G-PIN a plant a block can hold. The three host gates are green with their plants convicted, and
+  the stage is bit for bit with the referee on 3,240 requests off the campaign's point. The run starts at lane R's
+  outcome letter, on branch `unify/break-rank-one1-run`. Three candidates are closed on paper from committed records
+  (B1 at the front speed, B2, B3). Later:
   the fine step, a copy split below the read's rate, and the fate of the two uncoupled heavy copies.
 - **135. The quark mixing.** The frame has no free parameter, so the mixing angles and the CP phase of the quarks
   are owed as a derivation; nothing on the record computes them. At rank one, up and down are aligned because it is

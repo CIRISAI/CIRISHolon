@@ -1,0 +1,9 @@
+grace-sched: 143011-231bf0 queued: holon:RIPPLES lane C step1 plants, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 143011-231bf0 waits: 4 jobs running, the most this box runs at once
+grace-sched: 143011-231bf0 running (cap 5.5 GB, KSM merge on): bash kernel/ripples_runs/step1/plants_step1.sh
+XC-P3 caught (XC0 RED)
+XC-P4 NOT caught
+XC-P5 caught (XC2 RED)
+XD-P2 caught (XD2 RED)
+rebuilt unplanted
+grace-sched: 143011-231bf0 done: rc 0, 79 s, need 0.53 GB (memory.peak 1.15, estimate 4)

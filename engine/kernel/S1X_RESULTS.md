@@ -492,3 +492,35 @@ its three launches. Device runs used `gpu_run.sh timed1`: started at or below 70
   `L = 32` points. The two `L = 12` points were then made separately, each started at or below 70 C, with peaks of 76 C and 75 C.
 
 Runs are in `s1x_runs/lane_r/step5_xr5_inst.txt` and `step5_xr5_dev.txt`.
+
+## Step R6: XR3 (1) on MOVING-READ-1's rows, under amendment 4 (193f9142): the kernel GREEN, the device in progress
+
+**On the WebAssembly kernel** (`kernel.wasm` `6e83934a…`), through the moved host `mr1x` and the runner `mr1_run.mjs`: 15,904
+requests (read-a 11,664, read-b 4,240), every call accepted, no refusal.
+
+- **Every class-V and class-E row prints identical to the record** (`read-a_L12.txt`, the `SUMMARY` lines and items 4 and 5 of
+  `read-b.txt.gz`, at `06285766`). So `|kernel - printed| <= 0.5u` on every class-V row, without using `e_row`. The rows are:
+  - AS1 (i) and (ii);
+  - `Gamma_1` in `[1.194707e-1, 1.194707e-1]`;
+  - both places' `first/f` ranges, deviations, spared counts, pattern dependence, `g` groups and spreads, and `Gamma_1 L`
+    ranges;
+  - items 4 and 5: the four classes, both frozen-triple lines, and the fourth state `1.546489e-2`, above.
+- **Class R.**
+  - AS1 (i): `1.555e-18`, ratio `4.4e-6` to the bare bar, against `bar + e_row = 3.823e-13`.
+  - AS1 (iii)'s unread classes: **`4.579e-13`, 1.292 times the bare bar `3.543e-13`**, against `bar + e_row = 3.484e-11`
+    (`e_row = 3.448e-11`). The count is **1296 of 1296 under the class-R rule**, and 1289 of 1296 under the bare bar (printed
+    beside). The record read `3.248e-13` at 92 %, and the referee through `kraus` `3.341e-13` at 94 %.
+  - The two edge rows decided by a zero bar ("spared", at both places) both read 0 under the class-R rule, as the record does.
+- **Beside, not rows:** line B's per-mode table lines. 104 of 1,536 differ in the last digits, by at most `3.50e-11` in
+  `first/f`, against that row's bar of `1.134e-9`.
+- **The bars, from the kernel's own series** (printed as `XR3BAR`):
+  - `e_first / f = 1.134e-9` at `L = 16` and `2.237e-9` at `L = 32`;
+  - the triple's ratio bars `9.07e-9` (first order) and up to `2.86e-5` (second order);
+  - the triple count's margin `13.6` and up.
+- **Plants:**
+  - XR-P23 (Richardson `2 G(h/2) - G(h)`) moves `Gamma_1` to `5.337721e-3` against the printed `1.194707e-1`, so the row is
+    red: **caught**.
+  - XR-P24 (unread classes lifted to twice `bar + e_row`) gives 0 of 1296 at `6.967e-11`, above `3.484e-11`, so the row and
+    the count are red: **caught**.
+
+Runs are in `s1x_runs/lane_r/step6_kernel_read-a.txt`, `step6_kernel_read-b.txt.gz` and `step6_plants.txt`.

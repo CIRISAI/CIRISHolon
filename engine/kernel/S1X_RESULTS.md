@@ -465,3 +465,30 @@ divided by a value) and 10 `mad.lo.s32`. There is nothing else from the banned l
 Thermal: every device run went through `gpu_run.sh` and the lock. Peak temperature was 81 C. The slowdown flag 0x24 was set,
 as amendment 1 records for this card; it does not bear on bit gates. Departures: none beyond step R4's fragment changes
 already recorded above. Runs: `s1x_runs/lane_r/step4_*.txt`.
+
+## Step R5: XR5, speed, reported (decides no letter)
+
+The pinned workload is one period (`read`, `walk`, `fidelity_vec`) of V-C (start 0), place 0, channel A, `h = 2/512`, `sigma = 0`.
+Blocks use drawn `k`, with the same splitmix64 draws on both sides, in ten-second passes. The instrument is the frozen crate's
+`Block` through its `par_map` on 16 threads (`examples/xr5_inst.rs`). The machine's load average was 8.8 at the time, from other
+jobs. The device is the production build (PTX `4a444cec…`, the one XR6 certified), `sxr bench`, 64 threads a block, channel A in
+its three launches. Device runs used `gpu_run.sh timed1`: started at or below 70 C, made once, throttle flags reported.
+
+| workload | instrument (block-periods/s) | device (block-periods/s) | device / instrument |
+|---|---|---|---|
+| `L = 32`, 256 blocks | | 6.39e3 | |
+| `L = 32`, 1,024 blocks | | 2.12e4 | |
+| **`L = 32`, 4,096 blocks (pinned)** | **8.20e4** | **5.70e4** | **0.69** |
+| `L = 32`, 8,192 blocks | | 5.27e4 | |
+| `L = 32`, 12,000 blocks | | 4.48e4 | |
+| `L = 12`, 1,296 (MOVING-READ-1's modes) | 5.48e5 | 2.22e5 | 0.40 |
+| `L = 12`, 12,960 (campaign 131: 1,296 x 5 x 2) | 5.46e5 | 4.16e5 | 0.76 |
+
+- **Saturation.** The device peaks at 4,096 blocks in flight; the cap on this card is 13,797. One thread owns a block, so beyond
+  that point the rate falls as each pass carries more 1.1 MB slots.
+- **The appendix's expectation (5 to 11) is printed and not staked.** On this lane, one thread a block, it is not met.
+- **Thermal.** The slowdown flag (0x24, and 0x4 in the saturation run) was set in every timed run, so each device figure is a
+  lower bound, as amendment 1 records for lane M. The saturation run was stopped by the 83 C watchdog at 84 C, after its five
+  `L = 32` points. The two `L = 12` points were then made separately, each started at or below 70 C, with peaks of 76 C and 75 C.
+
+Runs are in `s1x_runs/lane_r/step5_xr5_inst.txt` and `step5_xr5_dev.txt`.

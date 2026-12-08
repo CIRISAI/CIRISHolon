@@ -135,14 +135,16 @@ The sources are opened in
     `7123266b`). It is a block lane in WebAssembly and on the GPU, bit for bit with its referee: the moving read's
     15,904 records read through the kernel as the record prints them, every one equal on the device bit for bit,
     with the printouts byte-identical, and every plant of the bit gates and the device gates is caught. Amendment 5
-    (`b360cf02`), building, adds the
-    read through the shared Kraus form, `sxr_kread`. Amendment 6 (`845d1195`) adds the read's axis per beat,
+    is certified with the device, outcome (a) (`a6237fef`): the lane reads through the shared Kraus form,
+    `sxr_kread`, on the kernel and on the GPU bit for bit with the referee (13,312 device calls at six launch
+    shapes, run twice and byte-identical; nine of nine plants caught). ONE-READ-1's operator-form row of floor 4
+    is read on it. Amendment 6 (`845d1195`) adds the read's axis per beat,
     `sxr_axis`, for the turned-axis line of campaign 131: seven gates, every bar exact, ten of thirteen plants
     landed on the referee in kernel mode off every staked point and three landed at named build steps.
   - **TS** (`kernel/ts-build`): steps 1 and 2 certified (`219764a9`): the referee reproduces the frozen instrument
     with 0 differences, its bars are met at `2.2e-4` of the bar, and three plants are caught. The kernel step is
     building.
-  Next: TS's outcome letter, the three amendment steps (WC 2, lane R 5 and 6), each tier's host for the stake's
+  Next: TS's outcome letter, the two amendment steps left (WC 2, lane R 6), each tier's host for the stake's
   rows (`one_read1/RUN_PLAN.md`, section 6), then the read.
 - **80. The heavy states from a late start.** Deliverable: the walk started at a bath temperature of `4.8e15` GeV with
   no heavy states present, and the excess it leaves (with campaign 74). The excess is fixed near one-eighth of the

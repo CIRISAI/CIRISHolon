@@ -363,7 +363,9 @@ if (!SKIP.has('WB1')) {
   let off = head.length;
   if (pinsText.slice(0, off) !== head) fail('WB1', 'header differs');
   for (const name of ORDER) {
-    const got = SECTIONS[name]();
+    // a script the kernel refuses part way (a call the script must have accepted) is WB1 red, not a stopped gate
+    let got;
+    try { got = SECTIONS[name](); } catch (e) { fail('WB1', `section ${name}: the kernel's script stopped: ${e.message}`); read.push(`${name} (stopped)`); break; }
     mine.push(got);
     const want = pinsText.slice(off, off + got.length);
     off += got.length;

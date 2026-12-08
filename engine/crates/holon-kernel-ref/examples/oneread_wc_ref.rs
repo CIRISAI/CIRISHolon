@@ -11,6 +11,8 @@
 //! - `rates --cols <path>`: the beat map's slowest rate per NODES45 state through the text-pinned `slowest_rate`
 //!   (`words_nodes.rs`, SPEC_WC amendment 1, section 2) and the origin's `K = 2 |n^T D n| / (n . n)` in double-double
 //!   (ONE-READ-1 amendment 2, section 1), from the kernel's columns. Pure arithmetic on the host's bits.
+//! - `bmats --n0 x --n2 x (--h x | --moving T --s x)`: the matrices WC's kind 1 reads (SPEC_WC amendment 2, section 1), formed
+//!   as `words_pins_a2::Bmats::form` forms them in kernel mode; the host writes them through `wc_bmat` and never forms one.
 #![allow(clippy::needless_range_loop)]
 #[path = "words_nodes.rs"]
 mod words_nodes;
@@ -117,6 +119,8 @@ fn replay(path: &str) -> bool {
             "wc_save" => { w.save(); "-".into() }
             "wc_load" => { w.load(); "-".into() }
             "wc_refusals" => w.refusals.to_string(),
+            "wc_kind" => w.kind(i(0)).to_string(),
+            "wc_bmat" => w.bmat(i(0), i(1), f(2)).to_string(),
             _ => panic!("unknown call {}", name),
         };
         n += 1;
@@ -246,6 +250,34 @@ fn diagshare(args: &[String]) {
         hx(full[0]), hx(full[1]), hx(full[2]), hx(polar[0]), hx(polar[2]), s, ks.len(), hx(worst), worst);
 }
 
+/// WC amendment 2, section 1: the matrices kind 1 reads, `one_read::bloch(n, e)` with `n = (n0, +0.0, n2)` from the host's axis
+/// bits and `e` the kernel's `exp` (`Words`, kernel mode) as the kernel forms the width, the path of `words_pins_a2::Bmats::form`.
+/// Stationary (`--h x`): `{"bm0": [9]}`, `e = exp(-h)`. Moving (`--moving T --s x`): `{"moving": [[18] per beat t in 0 .. T]}`,
+/// `BM0 = bloch(n, exp(-ht(t)))`, `BM1 = bloch(n, exp(-ht1(t)))`, the widths after the scale (`Words::moving_widths`).
+fn bmats(args: &[String]) {
+    let n0 = fx(&arg(args, "--n0").expect("--n0"));
+    let n2 = fx(&arg(args, "--n2").expect("--n2"));
+    let n = [n0, 0.0, n2];
+    let flat = |b: M3| b.iter().flat_map(|r| r.iter().map(|x| format!("\"{}\"", hx(*x)))).collect::<Vec<_>>().join(",");
+    let mut w = Words::new(Trig::Kernel);
+    if let Some(h) = arg(args, "--h") {
+        let e = w.exp(-fx(&h));
+        println!("{{\"bm0\":[{}]}}", flat(holon_closure::one_read::bloch(n, e)));
+        return;
+    }
+    let t_n: i32 = arg(args, "--moving").expect("--h or --moving").parse().expect("T");
+    w.t_n = t_n;
+    w.ws = fx(&arg(args, "--s").expect("--s"));
+    let mut v = Vec::new();
+    for t in 0..t_n as i64 {
+        w.t = t;
+        let (ht, ht1) = w.moving_widths();
+        let (b0, b1) = (holon_closure::one_read::bloch(n, w.exp(-ht)), holon_closure::one_read::bloch(n, w.exp(-ht1)));
+        v.push(format!("[{},{}]", flat(b0), flat(b1)));
+    }
+    println!("{{\"moving\":[{}]}}", v.join(","));
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     match args.get(1).map(|s| s.as_str()) {
@@ -257,8 +289,9 @@ fn main() {
         }
         Some("diagshare") => diagshare(&args),
         Some("rates") => rates(&arg(&args, "--cols").expect("--cols")),
+        Some("bmats") => bmats(&args),
         _ => {
-            eprintln!("usage: oneread_wc_ref rows [--out p] | replay --log p | rates --cols p");
+            eprintln!("usage: oneread_wc_ref rows [--out p] | replay --log p | rates --cols p | bmats --n0 x --n2 x (--h x | --moving T --s x)");
             std::process::exit(2);
         }
     }

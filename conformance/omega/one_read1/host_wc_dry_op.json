@@ -1,0 +1,188 @@
+{
+ "pass": "op",
+ "kernel_sha256": "6fe2bdea1fb6065e066af32f7a619c9dc76b053cf0f4b3bcd61c799878f368b8",
+ "mode": "dry",
+ "lead_word": null,
+ "kernel": "kernel.wasm",
+ "rows": {
+  "G1-op": {
+   "axis": "dry22",
+   "rho_ss": 0.6792461661556126,
+   "frac": 0.004769902101821551,
+   "half": 249,
+   "tenth": 832,
+   "hund": 1699,
+   "h1": 0,
+   "h2": 1.14361645153771e-15,
+   "h3": 1.4450551866218575e-11,
+   "h4": 9.880984919163893e-15,
+   "maxRent": null,
+   "f5": 0.33333362541580497,
+   "f10": 0.6666666437837906,
+   "d15": -0.17808050694332184
+  },
+  "G5-op": {
+   "eight": [
+    {
+     "G": 3.5,
+     "state": 1,
+     "op": "0x3f7120af47a678be",
+     "carrier": "0x3f7120af47a677be",
+     "banked": 0.0048895
+    },
+    {
+     "G": 4.85798,
+     "state": 7,
+     "op": "0x3f71405caff5be7d",
+     "carrier": "0x3f71405caff5bd7c",
+     "banked": 0.0048863
+    },
+    {
+     "G": 7.5,
+     "state": 11,
+     "op": "0x3f71542e49bd278d",
+     "carrier": "0x3f71542e49bd268c",
+     "banked": 0.0048843
+    },
+    {
+     "G": 8,
+     "state": 17,
+     "op": "0x3f7155ea1aeb8f10",
+     "carrier": "0x3f7155ea1aeb8e0f",
+     "banked": 0.0048841
+    },
+    {
+     "G": 16,
+     "state": 20,
+     "op": "0x3f715f594160a255",
+     "carrier": "0x3f715f594160a155",
+     "banked": 0.0048831
+    },
+    {
+     "G": 18,
+     "state": 23,
+     "op": "0x3f7160022a5fcec4",
+     "carrier": "0x3f7160022a5fcdc4",
+     "banked": 0.0048831
+    },
+    {
+     "G": 23.725613,
+     "state": 31,
+     "op": "0x3f71611008d83fae",
+     "carrier": "0x3f71611008d83ead",
+     "banked": 0.004883
+    },
+    {
+     "G": 24,
+     "state": 35,
+     "op": "0x3f7161185ae62f35",
+     "carrier": "0x3f7161185ae62e35",
+     "banked": 0.004883
+    }
+   ],
+   "wCar": 2.229119666630197e-16,
+   "wRec": 0.00070793882842397,
+   "k0": 2.2329982602224997e-16,
+   "gamma0": 2.2329982602224997e-16,
+   "rates": [
+    "0x3cb017279d3199c6",
+    "0x3f7120af47a678be",
+    "0x3f7120af47a678be",
+    "0x3f7120af47a678be",
+    "0x3f7120af47a678be",
+    "0x3f7120af47a678be",
+    "0x3f7120af47a678be",
+    "0x3f71405caff5be7d",
+    "0x3f71405caff5be7d",
+    "0x3f71405caff5be7d",
+    "0x3f71405caff5be7d",
+    "0x3f71542e49bd278d",
+    "0x3f71542e49bd278d",
+    "0x3f71542e49bd278d",
+    "0x3f71542e49bd278d",
+    "0x3f71542e49bd278d",
+    "0x3f71542e49bd278d",
+    "0x3f7155ea1aeb8f10",
+    "0x3f7155ea1aeb8f10",
+    "0x3f7155ea1aeb8f10",
+    "0x3f715f594160a255",
+    "0x3f715f594160a255",
+    "0x3f715f594160a255",
+    "0x3f7160022a5fcec4",
+    "0x3f7160022a5fcec4",
+    "0x3f7160022a5fcec4",
+    "0x3f7160022a5fcec4",
+    "0x3f7160022a5fcec4",
+    "0x3f7160022a5fcec4",
+    "0x3f7160022a5fcec4",
+    "0x3f7160022a5fcec4",
+    "0x3f71611008d83fae",
+    "0x3f71611008d83fae",
+    "0x3f71611008d83fae",
+    "0x3f71611008d83fae",
+    "0x3f7161185ae62f35",
+    "0x3eb0010dc710da55",
+    "0x3eefe0f377a2a7da",
+    "0x3f2eff238981d1f7",
+    "0x3eb0033024207432",
+    "0x3eeff1f3906231a8",
+    "0x3f2f405525972520",
+    "0x3eb003e654077afe",
+    "0x3eeff7a05d19c653",
+    "0x3f2f562f883304c9"
+   ]
+  },
+  "S8 dry67 0.005859375 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.11149151258730394,
+    "frac": 0.08049790515812709,
+    "half": 121,
+    "tenth": 444,
+    "hund": 911,
+    "h1": 2.7755575615628914e-17,
+    "h2": 3.608224830031759e-16,
+    "h3": 1.3307185214861406e-12,
+    "h4": 9.43689570931383e-16,
+    "maxRent": null
+   }
+  }
+ },
+ "unbuilt": [],
+ "carrier": {
+  "path": "/home/emoore/CIRISHolon/.claude/wt-oneread/conformance/omega/one_read1/host_wc_dry_kind0.json",
+  "sha256": "ea97d150894a105fe5e5b4eae7ed70518503d3e2a3609b7e0d3432398a9036f5"
+ },
+ "runs": [
+  {
+   "name": "g1op",
+   "calls": 178402,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_wc_dry_logs/op/g1op.log.gz",
+   "sha256": "394d28df146e5dcba9ad51382f3878f40d605bfb74be17f0cf7315030b2897af",
+   "gz_bytes": 565388
+  },
+  {
+   "name": "g5op",
+   "calls": 1280,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_wc_dry_logs/op/g5op.log.gz",
+   "sha256": "65a5f7c787da0281df178b76517e3c887783c62fd94d0d968f46770843bc5143",
+   "gz_bytes": 5262
+  },
+  {
+   "name": "s8op_dry67_0.005859375_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_wc_dry_logs/op/s8op_dry67_0.005859375_0.02_0.01.log.gz",
+   "sha256": "97787f23d11a355b78a11e6dd5d1f4992961817fe395e1ce902ee9ff405d9e37",
+   "gz_bytes": 122221
+  }
+ ],
+ "replay_ok": true
+}

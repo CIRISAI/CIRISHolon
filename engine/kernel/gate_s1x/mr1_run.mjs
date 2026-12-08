@@ -3,6 +3,7 @@
 // table. Requests:
 //   S <spec> <ch> <h> <beats> <psi: 2n words> <sigma2 x beats>   VEC <- psi, sxr_pure; per period sxr_read, sxr_walk, sxr_fid
 //   R <spec> <ch> <sigma2> <h> <rho: 2n^2 words>                 RHO <- rho, sxr_rho_set, sxr_read; RHO read back
+//   B, D: campaign 131's requests, as holon-kernel-ref/examples/br1ref.rs states them
 //   P <spec> <sigma2> <h>                                         VEC <- e_0, sxr_pure, sxr_read(A); PHI read back (2 nq words)
 //   <spec> = L k0 k1 k2 place ax0 ax1 ax2 nsubs (axis size) x nsubs
 // Any refused call, or a refusal count above zero at the record's end, stops the runner red: no answer is written for it.
@@ -49,6 +50,32 @@ function compute(MOD, line) {
       out[b] = bits(K.sxr_fid());
     }
     i += beats;
+  } else if (kind === 'B') {
+    // campaign 131's request (holon-kernel-ref/examples/br1ref.rs): every beat each read of the token, then the walk; the
+    // series of sum_{i in g} <v_i| rho |v_i>, then <v_j| rho |v_j> after the last beat
+    const ch = +t[i++], h = f64(t[i++]), beats = +t[i++];
+    const psi = t.slice(i, i + 2 * n); i += 2 * n;
+    const m = +t[i++];
+    const vs = []; for (let j = 0; j < m; j++) { vs.push(t.slice(i, i + 2 * n)); i += 2 * n; }
+    const g = +t[i++]; const gi = t.slice(i, i + g).map(Number); i += g;
+    put(HR + 0x3000, psi);
+    ok(K.sxr_pure(), 'sxr_pure');
+    out = [];
+    for (let b = 0; b < beats; b++) {
+      for (const s2 of t[i + b].split(',')) ok(K.sxr_read(ch, +s2, h), 'sxr_read');
+      ok(K.sxr_walk(), 'sxr_walk');
+      let acc = 0;
+      for (const j of gi) { put(HR + 0x3000, vs[j]); acc += K.sxr_fid(); }
+      out.push(bits(acc));
+    }
+    i += beats;
+    for (const v of vs) { put(HR + 0x3000, v); out.push(bits(K.sxr_fid())); }
+  } else if (kind === 'D') {
+    const ch = +t[i++], s2 = +t[i++];
+    put(HR + 0x3000, t.slice(i, i + 2 * n)); i += 2 * n;
+    ok(K.sxr_pure(), 'sxr_pure');
+    ok(K.sxr_deriv(ch, s2), 'sxr_deriv');
+    out = [bits(K.sxr_fid_out())];
   } else if (kind === 'R') {
     const ch = +t[i++], s2 = +t[i++], h = f64(t[i++]);
     put(HR + 0x10000, t.slice(i, i + 2 * n * n)); i += 2 * n * n;

@@ -43,8 +43,10 @@ strength, the pump's strength and the turn's scale.
 
 **A. The read, defined once**
 - [x] A1. `Read.lean`: the class algebra, thirteen theorems, no `sorry` (2026-12-07).
-- [ ] A2. ONE-READ-1 (campaign 75): frozen 2026-12-07 after one blind review (`conformance/omega/ONE_READ1_STAKE.md`);
-  its tiers are being certified (B3 to B5), then the read. What it establishes: one operation on every floor, by one shared function. What it
+- [ ] A2. ONE-READ-1 (campaign 75): frozen 2026-12-07 after one blind review (`conformance/omega/ONE_READ1_STAKE.md`),
+  four amendments committed alone (every bar derived from rounding; which form reads which row on which tier). Run on
+  the referee: every floor's banked number reproduces through the one shared function. Its tiers are being certified
+  (B3 to B5), then the read on them. What it establishes: one operation on every floor, by one shared function. What it
   measures: the read moments at large strength, and how far across the class every held mode can be shared. What
   it does not: one axis and strength for every floor, which is C1.
 - [x] A6. Rank one for every member, in Lean: `OneClass.lean` (T1 and T2: a read on one class of sites leaves the
@@ -57,9 +59,14 @@ strength, the pump's strength and the turn's scale.
 **B. The kernel under each floor**
 - [x] B1. The mode lane, lane M: certified with the device (`kernel/s1x-build`).
 - [x] B2. The tier WC: certified (`kernel/wc-build`).
-- [ ] B3. The block lane, lane R: contract drafted; blind review, freeze, build. It carries floor 7 and campaign 131.
-- [ ] B4. WC's axis setter and a carrier of the 36 nodes (floors 2, 3 and 9 across the class).
-- [ ] B5. A tier for the two-sector walk (floors 4 to 6).
+- [ ] B3. The block lane, lane R: frozen after blind review; steps 1 to 5 certified and the keystone's record
+  reproduced on the kernel; its letter, then amendment 5's step (the read through the shared Kraus form). It carries
+  floor 7 and campaign 131.
+- [ ] B4. WC's axis setter, table carrier (the 36 nodes, the 108 held modes) and width scale: amendment 1 frozen
+  after blind review, steps 1 to 4 certified; amendment 2 (the operator-form read kind) frozen, built after
+  amendment 1's letter (floors 2, 3 and 9 across the class).
+- [ ] B5. A tier for the two-sector walk, TS: frozen after blind review (`SPEC_TS.md` on `kernel/ts-build`), five
+  read kinds, building (floors 4 to 6).
 - [ ] B6. The kernel tiers joined on one branch and merged (L2, the joint rule, WC, S1X each sit on their own).
 
 **C. The sized floors**

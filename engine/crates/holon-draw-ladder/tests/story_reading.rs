@@ -48,7 +48,6 @@ const SUPPLEMENT: &[(&str, &str)] = &[
     ("trillion", "plain_number: 'about two trillion'"),
     ("particle", "FRAME.md scene 3: 'At a read, it is a particle'"),
     ("fade", "FRAME.md scene 3: 'What lies across it fades a little, every read'"),
-    ("pattern", "FRAME.md scene 3: 'Holding a pattern off the line' (STEELMAN.md's word for what is held)"),
     ("mass", "FRAME.md scene 4: 'That is what mass is'"),
     ("halves", "FRAME.md scene 5: 'the two halves'"),
     ("planet", "FRAME.md scene 5: 'the stars, the planets, and us'"),

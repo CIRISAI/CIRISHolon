@@ -24,6 +24,17 @@ PROVED:
   * `half_turn`, `on_cone`, `beat_unit`
                         A unit quaternion with `q0 = 0` squares to `-1` with `B† = -B`; one with
                         `|q0| = 1` is `±1`; every beat is a unit quaternion.
+  * `beatVC_L12_period`, `beatVC_L12_reflect`
+                        At a half-turn of the `L = 12` grid the beat repeats two cells along
+                        `(1, 1, 1)`, so the beat at copy `-j` is the beat at copy `j`.
+  * `walk_reflect`, `plane_reflect`, `copies_reflect`
+                        The copy reflection `j ↦ -j` commutes with the walk, takes the plane
+                        `σ` to `-σ`, and fixes the class start on copies `0, 8, 16`.
+  * `fidelity_symmetry`, `kraus_conj`
+                        A map that keeps the inner product, fixes the start and carries plane
+                        `p` to plane `neg p` gives the same fidelity along `s` and `neg s`;
+                        conjugation carries each Kraus term. With the reflection this is N:
+                        `F(s) = F(-s)` at `L = 12`.
   * `beatVC_L9`         At `L = 9` the point `m = (0, 1, 1)` has `q0 = 5/32`: neither.
   * `fidelity_adjoint`  For read channels that are their own adjoints and a start the walk and
                         its adjoint fix, `F_AB(s; W) = F_BA(rev s; W†)`: both reads in one order
@@ -121,6 +132,7 @@ structure Q (d : ℤ) where
   i : ℤ√d
   j : ℤ√d
   k : ℤ√d
+  deriving DecidableEq
 
 /-- Hamilton's product. -/
 def Q.mul {d : ℤ} (p q : Q d) : Q d :=
@@ -383,6 +395,118 @@ theorem block_L12 (m : Fin 3 → ℤ) (h : (beatVC (grid 12 m)).re = 0) (j : ℤ
     star (beatVC (grid 12 (fun a => m a + j))) = -beatVC (grid 12 (fun a => m a + j)) :=
   half_turn _ (beat_unit _) (beatVC_L12_copies m h j)
 
+/-! ## `L = 12`: the beat repeats every two cells along the diagonal at a half-turn -/
+
+/-- What the kernel checks at a residue: either the three components share a parity, or the
+    model beat two cells further along `(1, 1, 1)` is the same. -/
+def PerOK (a b c : Fin 8) : Prop :=
+  ((a : ℕ) % 2 = (b : ℕ) % 2 ∧ (b : ℕ) % 2 = (c : ℕ) % 2) ∨
+  beatZ12 ![(a : ℤ) + 2, (b : ℤ) + 2, (c : ℤ) + 2] = beatZ12 ![(a : ℤ), b, c]
+
+noncomputable instance (a b c : Fin 8) : Decidable (PerOK a b c) := by
+  unfold PerOK; infer_instance
+
+theorem per12_0 : ∀ b c : Fin 8, PerOK 0 b c := by decide!
+theorem per12_1 : ∀ b c : Fin 8, PerOK 1 b c := by decide!
+theorem per12_2 : ∀ b c : Fin 8, PerOK 2 b c := by decide!
+theorem per12_3 : ∀ b c : Fin 8, PerOK 3 b c := by decide!
+theorem per12_4 : ∀ b c : Fin 8, PerOK 4 b c := by decide!
+theorem per12_5 : ∀ b c : Fin 8, PerOK 5 b c := by decide!
+theorem per12_6 : ∀ b c : Fin 8, PerOK 6 b c := by decide!
+theorem per12_7 : ∀ b c : Fin 8, PerOK 7 b c := by decide!
+
+theorem per12 (a b c : Fin 8) : PerOK a b c := by
+  fin_cases a
+  · exact per12_0 b c
+  · exact per12_1 b c
+  · exact per12_2 b c
+  · exact per12_3 b c
+  · exact per12_4 b c
+  · exact per12_5 b c
+  · exact per12_6 b c
+  · exact per12_7 b c
+
+theorem sameParity_shift (m : Fin 3 → ℤ) (j : ℤ) :
+    SameParity (fun i => m i + j) ↔ SameParity m := by
+  simp only [SameParity]
+  omega
+
+theorem beatZ12_period (m : Fin 3 → ℤ) (h : ¬SameParity m) :
+    beatZ12 (fun i => m i + 2) = beatZ12 m := by
+  have hp := per12 (fin8 (m 0)) (fin8 (m 1)) (fin8 (m 2))
+  rw [sameParity_iff] at h
+  rcases hp with hp | hp
+  · exact absurd hp h
+  set v : Fin 3 → ℤ := ![((fin8 (m 0) : ℕ) : ℤ) + 2, ((fin8 (m 1) : ℕ) : ℤ) + 2,
+    ((fin8 (m 2) : ℕ) : ℤ) + 2] with hv
+  have e1 : beatZ12 (fun i => m i + 2) = beatZ12 v := by
+    rw [← beatZ12_mod (fun i => m i + 2), ← beatZ12_mod v]
+    congr 1
+    funext i
+    have h0 := fin8_val (m 0)
+    have h1 := fin8_val (m 1)
+    have h2 := fin8_val (m 2)
+    fin_cases i <;> simp [hv] <;> omega
+  rw [e1, hp, ← beatZ12_mod m, residue_vec]
+
+/-- **At `L = 12` the beat at a half-turn repeats two cells along the diagonal.** -/
+theorem beatVC_L12_period (m : Fin 3 → ℤ) (h : ¬SameParity m) :
+    beatVC (grid 12 (fun i => m i + 2)) = beatVC (grid 12 m) := by
+  rw [beat_model, beat_model, beatZ12_period m h]
+
+theorem beatVC_L12_period_nat (m : Fin 3 → ℤ) (h : ¬SameParity m) (n : ℕ) :
+    beatVC (grid 12 (fun i => m i + 2 * n)) = beatVC (grid 12 m) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have hn : ¬SameParity (fun i => m i + 2 * n) := by rwa [sameParity_shift]
+    have e : (fun i => m i + 2 * ((n + 1 : ℕ) : ℤ)) = fun i => (m i + 2 * n) + 2 := by
+      funext i; push_cast; ring
+    rw [e, beatVC_L12_period _ hn, ih]
+
+/-- **The copy reflection.** At `L = 12`, at a half-turn, the beat at copy `-j` is the beat at
+    copy `j`. -/
+theorem beatVC_L12_reflect (m : Fin 3 → ℤ) (h : ¬SameParity m) (j : ℤ) :
+    beatVC (grid 12 (fun i => m i - j)) = beatVC (grid 12 (fun i => m i + j)) := by
+  obtain ⟨n, rfl | rfl⟩ := Int.eq_nat_or_neg j
+  · have h' : ¬SameParity (fun i => m i - n) := by
+      rw [show (fun i => m i - (n : ℤ)) = fun i => m i + -(n : ℤ) by funext i; ring,
+        sameParity_shift]; exact h
+    rw [show (fun i => m i + (n : ℤ)) = fun i => (m i - n) + 2 * n by funext i; ring,
+      beatVC_L12_period_nat _ h' n]
+  · have h' : ¬SameParity (fun i => m i + -(n : ℤ)) := by rwa [sameParity_shift]
+    rw [show (fun i => m i - -(n : ℤ)) = fun i => (m i + -(n : ℤ)) + 2 * n by funext i; ring,
+      beatVC_L12_period_nat _ h' n]
+
+/-- The walk on a field of spinors over the copies: at copy `j` the beat at `m + j (1, 1, 1)`,
+    acting on the left (spinors as quaternions). -/
+noncomputable def walkCopies (m : Fin 3 → ℤ) (x : ℤ → ℍ[ℝ]) (j : ℤ) : ℍ[ℝ] :=
+  beatVC (grid 12 (fun i => m i + j)) * x j
+
+/-- The copy reflection `j ↦ -j`. -/
+def reflect {α : Type*} (x : ℤ → α) (j : ℤ) : α := x (-j)
+
+/-- **The copy reflection commutes with the walk** at every half-turn of the `L = 12` grid. -/
+theorem walk_reflect (m : Fin 3 → ℤ) (h : ¬SameParity m) (x : ℤ → ℍ[ℝ]) :
+    walkCopies m (reflect x) = reflect (walkCopies m x) := by
+  funext j
+  simp only [walkCopies, reflect]
+  rw [show (fun i => m i + -j) = fun i => m i - j by funext i; ring, beatVC_L12_reflect m h j]
+
+/-- **The copy reflection takes the plane `σ` to the plane `-σ`**:
+    `φ_σ(-j) = φ_{-σ}(j)` for `φ_σ(j) = e^{-i π j σ / L}`. -/
+theorem plane_reflect (L : ℝ) (σ j : ℤ) :
+    Complex.exp (-(π * ((-j : ℤ) : ℂ) * σ / L) * Complex.I) =
+      Complex.exp (-(π * (j : ℂ) * ((-σ : ℤ) : ℂ) / L) * Complex.I) := by
+  congr 1
+  push_cast
+  ring
+
+/-- The class start, one spinor on the copies `0`, `8`, `16` of the twenty-four, is fixed by
+    the reflection: `-8 ≡ 16` and `-16 ≡ 8` mod 24. -/
+theorem copies_reflect (r : ℤ) : (-(8 * r)) % 24 = (8 * ((-r) % 3)) % 24 := by
+  omega
+
 /-! ## `L = 9`: a point that is neither -/
 
 /-- `√3` read in `ℝ`. -/
@@ -536,6 +660,31 @@ theorem order_blind_static (A B : P → V → V) (W : V → V)
       ⟪ρ, run (beatBA A B W) (List.replicate n p) ρ⟫ := by
   rw [order_blind_reversed A B W hA hB hW ρ hρ, List.reverse_replicate]
 
+/-- **A symmetry of the schedule.** A map `S` that keeps the inner product, fixes the start and
+    carries each beat on plane `p` to the beat on plane `neg p` gives the same fidelity along
+    `s` and along `s` with every plane sent through `neg`. -/
+theorem fidelity_symmetry (step : P → V → V) (S : V → V) (neg : P → P)
+    (hS : ∀ x y, ⟪S x, S y⟫ = ⟪x, y⟫) (hcomm : ∀ p x, S (step p x) = step (neg p) (S x))
+    (ρ : V) (hρ : S ρ = ρ) (s : List P) :
+    ⟪ρ, run step s ρ⟫ = ⟪ρ, run step (s.map neg) ρ⟫ := by
+  have key : ∀ (l : List P) (x : V), S (run step l x) = run step (l.map neg) (S x) := by
+    intro l
+    induction l with
+    | nil => intro x; rfl
+    | cons p l ih => intro x; simp only [run, List.map_cons]; rw [ih, hcomm]
+  calc ⟪ρ, run step s ρ⟫ = ⟪S ρ, S (run step s ρ)⟫ := (hS _ _).symm
+    _ = ⟪ρ, run step (s.map neg) ρ⟫ := by rw [key, hρ]
+
 end Adjoint
+
+/-- **Conjugation carries a Kraus term.** In any ring with a star, if `R K = K' R` then
+    conjugating `K ρ K†` by `R` gives `K'` acting on the conjugated `ρ`. -/
+theorem kraus_conj {R : Type*} [Ring R] [StarRing R] (G K K' ρ : R) (h : G * K = K' * G) :
+    G * (K * ρ * star K) * star G = K' * (G * ρ * star G) * star K' := by
+  have hs : star K * star G = star G * star K' := by
+    rw [← star_mul, h, star_mul]
+  calc G * (K * ρ * star K) * star G = (G * K) * ρ * (star K * star G) := by noncomm_ring
+    _ = (K' * G) * ρ * (star G * star K') := by rw [h, hs]
+    _ = K' * (G * ρ * star G) * star K' := by noncomm_ring
 
 end CIRISHolon.OrderBlind

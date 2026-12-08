@@ -179,7 +179,9 @@
    "ok": true,
    "tail": [
     "replay: 27707 calls on ApiR (kernel mode); 0 returns differ in any bit"
-   ]
+   ],
+   "log": "0001_g4.log",
+   "sha256": "b7578f544c6d4dcc518867bed84d3dbc7ee86076b34ed4bb76d575b870cecdbe"
   },
   {
    "name": "0002_g4op",
@@ -189,7 +191,9 @@
    "ok": true,
    "tail": [
     "replay: 27707 calls on ApiR (kernel mode); 0 returns differ in any bit"
-   ]
+   ],
+   "log": "0002_g4op.log",
+   "sha256": "d0ba13574d29983b201f5b7ee15196fac37fead6559ce4f5b289f028ed3676b4"
   },
   {
    "name": "0003_f4_0.600_0.000_0.800_3",
@@ -199,7 +203,9 @@
    "ok": true,
    "tail": [
     "replay: 27707 calls on ApiR (kernel mode); 0 returns differ in any bit"
-   ]
+   ],
+   "log": "0003_f4_0.600_0.000_0.800_3.log",
+   "sha256": "3d1a840b6084006bac5916bcaf78f6647b04994490a2a5dabf2a4790b78d4b41"
   },
   {
    "name": "0004_f4_0.600_0.000_0.800_5",
@@ -209,7 +215,9 @@
    "ok": true,
    "tail": [
     "replay: 27707 calls on ApiR (kernel mode); 0 returns differ in any bit"
-   ]
+   ],
+   "log": "0004_f4_0.600_0.000_0.800_5.log",
+   "sha256": "48516d6a6f7f0bae71b410f2660c4345ceadd202868ce3945030ad3a5f04d37f"
   },
   {
    "name": "0005_f4_0.667_0.667_0.333_3",
@@ -219,7 +227,9 @@
    "ok": true,
    "tail": [
     "replay: 27707 calls on ApiR (kernel mode); 0 returns differ in any bit"
-   ]
+   ],
+   "log": "0005_f4_0.667_0.667_0.333_3.log",
+   "sha256": "49c1567c39fdc766cbc3a3eb5fd835dcadbff6572d89f8331b03798205e76cef"
   },
   {
    "name": "0006_f4_0.667_0.667_0.333_5",
@@ -229,7 +239,9 @@
    "ok": true,
    "tail": [
     "replay: 27707 calls on ApiR (kernel mode); 0 returns differ in any bit"
-   ]
+   ],
+   "log": "0006_f4_0.667_0.667_0.333_5.log",
+   "sha256": "2705cc972db900c370250b3f8ebe0e2a8f42fee46f3131a8efa88fdbc2416cc4"
   },
   {
    "name": "0007_c131i_0.3",
@@ -239,7 +251,9 @@
    "ok": true,
    "tail": [
     "replay: 27707 calls on ApiR (kernel mode); 0 returns differ in any bit"
-   ]
+   ],
+   "log": "0007_c131i_0.3.log",
+   "sha256": "55e3dcc13d5b3648522febfc98dbcbf9e94354a9512994462362e8a7a88a3a22"
   },
   {
    "name": "0008_c131iii_0",
@@ -249,7 +263,9 @@
    "ok": true,
    "tail": [
     "replay: 27707 calls on ApiR (kernel mode); 0 returns differ in any bit"
-   ]
+   ],
+   "log": "0008_c131iii_0.log",
+   "sha256": "7ad80f6890c3904a989eabb4ce5e8377755d7d4d4f775b99adaa716762355a1a"
   },
   {
    "name": "0009_c131iii_1",
@@ -259,7 +275,9 @@
    "ok": true,
    "tail": [
     "replay: 27707 calls on ApiR (kernel mode); 0 returns differ in any bit"
-   ]
+   ],
+   "log": "0009_c131iii_1.log",
+   "sha256": "b7578f544c6d4dcc518867bed84d3dbc7ee86076b34ed4bb76d575b870cecdbe"
   }
  ],
  "unbuilt": [

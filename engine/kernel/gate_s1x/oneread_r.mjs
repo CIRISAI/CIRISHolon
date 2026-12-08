@@ -26,9 +26,10 @@
 //
 // usage: node oneread_r.mjs --ref <oneread_r_ref binary> [--dry | --staked --lead-word <text>] [--kernel <wasm> | --referee]
 //        [--only G4,G4op,F4,C131] [--modes N] [--chunk M] [--logs <dir>] [--out <record dir>]
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, unlinkSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -124,6 +125,14 @@ function wts(h) {
 // ------------------------------------------------------------------------------------------------ the engine: a session of calls
 // lane R's slot (SPEC_S1X amendment 2, section 3): HR = 0x1FC0000; SUBS at HR + 0x100, VEC at HR + 0x3000
 const HR = 0x1FC0000;
+function stop(r) {
+  const base = STAKED ? 'tier_R' : 'host_r_dry';
+  const t = [`=== ONE-READ-1 on lane R: STOPPED by the replay check before any row was printed (ONE_READ1_AMEND5.md item 6); nothing computed is a row`,
+    `kernel sha256 ${KDIGEST}; session ${r.name}: ${r.calls} calls, refused ${r.refused}, returns differing ${r.differ}; log sha256 ${r.sha256}`, ...r.tail];
+  console.log(t.join('\n'));
+  writeFileSync(join(outDir, base + '_STOP.txt'), t.join('\n') + '\n');
+  process.exit(1);
+}
 let SEQ = 0;
 class Session {
   constructor(name) { this.name = `${String(++SEQ).padStart(4, '0')}_${name}`; this.lines = []; this.res = []; this.K = MOD ? new WebAssembly.Instance(MOD, {}).exports : null; }
@@ -157,7 +166,16 @@ class Session {
     const refused = Number(this.res[this.res.length - 1]);
     const differ = this.K ? +(/; (\d+) returns differ/.exec(tail[0]) ?? [0, -1])[1] : 0;
     ok &&= refused === 0 && differ === 0;
-    return { name: this.name, calls: this.lines.length, refused, differ: this.K ? differ : null, ok, tail };
+    // the log's sha256 (uncompressed), then the log kept gzipped beside it
+    const raw = readFileSync(path);
+    const sha256 = createHash('sha256').update(raw).digest('hex');
+    writeFileSync(path + '.gz', gzipSync(raw, { level: 9 }));
+    unlinkSync(path);
+    const r = { name: this.name, calls: this.lines.length, refused, differ: this.K ? differ : null, ok, tail, log: this.name + '.log', sha256 };
+    process.stderr.write(`session ${r.name}: ${r.calls} calls, refused ${refused}, differ ${r.differ}, sha256 ${sha256}\n`);
+    // ONE-READ-1 amendment 5, item 6: a return differing in any bit, or a refusal, stops the read before any row is printed
+    if (!ok) stop(r);
+    return r;
   }
   fitOf(i) { const [g, eg] = this.res[i].split(' '); return { g: fromHex(g), eg: fromHex(eg) }; }
 }
@@ -217,7 +235,8 @@ function perClass(rs, z) {
 
 // ------------------------------------------------------------------------------------------------ run and print, in the stake's order
 const OUT = [];
-const say = (t = '') => { OUT.push(t); console.log(t); };
+// rows are held until every session's replay has passed (amendment 5, item 6); a stop prints no row
+const say = (t = '') => { OUT.push(t); };
 const J = { kernel_sha256: KDIGEST, mode: STAKED ? 'staked' : 'dry', engine: MOD ? 'kernel, replayed on ApiR (kernel mode)' : 'referee (ApiR, kernel mode)', lead_word: LEAD_WORD ?? null, rows: {}, runs: [], unbuilt: [] };
 const want = (id) => !ONLY || ONLY.has(id);
 const e = (x) => (x === 0 ? '0' : Math.abs(x) < 1e-3 || Math.abs(x) >= 1e4 ? x.toExponential(6) : x.toPrecision(10));
@@ -311,7 +330,8 @@ say(`  ${J.runs.length} sessions, ${calls} calls${MOD ? `; replayed on ApiR (ker
 for (const r of J.runs.filter((r) => !r.ok)) say(`  ${r.name}: ${r.tail.join(' | ')}`);
 say(`calls: ${ok ? (MOD ? 'every call accepted, every return equal to the referee\'s bit for bit' : 'every call accepted') : 'a call refused, or a return differs from the referee'}`);
 if (J.unbuilt.length) say(`unbuilt: ${J.unbuilt.join('; ')}`);
-const base = STAKED ? 'tier_r' : 'host_r_dry';
+const base = STAKED ? 'tier_R' : 'host_r_dry';
+console.log(OUT.join('\n'));
 writeFileSync(join(outDir, base + '.txt'), OUT.join('\n') + '\n');
 writeFileSync(join(outDir, base + '.json'), JSON.stringify(J, null, 1) + '\n');
 process.exit(ok ? 0 : 1);

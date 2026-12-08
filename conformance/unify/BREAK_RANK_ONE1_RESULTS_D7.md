@@ -62,3 +62,31 @@ zero.
 
 The `d7` stage's header line prints D7a's plane description (`c = 0, d = +3`) for D7b too. The schedule a D7b run reads is the
 one named on its `BRANCH` line, taken from `sched.txt`, which G-SCHED checks.
+
+## B3's read, beside: the all-orders `G(h)` of every untouched class
+
+The stake lists among D7's reads, beside the branches, the all-orders `G(h)` of every untouched class (B3's read). The `d7`
+command did not print it. It is printed here on 2026-12-08 by `tools/d7b3.mjs` (sha256
+`0942ac71e92b6180c1f6e9025b21de9451b71b27d804e936632b1b1eb2cdd62d`, at `31c30084`), whose fit is `br1_host.mjs`'s `rate_fit`
+copied unchanged, at `h = 2/512`, from the lane tables line D7's runs wrote. Those tables are 102 MB each and are not in git; they
+are named by sha256:
+
+| table | sha256 |
+|---|---|
+| `D7a_N256.tab` | `0ed1c994d6cedbfe671264a1dcd0b0946372062de5d85bb83aa3db413ad6b3c8` |
+| `D7a_N512.tab` | `8152cf306cd7ba9ece091d9d4f6daa34b8b843e370baed01a7fd97acaa6c8469` |
+| `D7b_N256.tab` | `7af1c2238da9627d261d7a79de1c4c242de3145431e9def2893981194e284b41` |
+| `D7b_N512.tab` | `c6881fe0c385985e0dc44a1dd28af4feec73420c94d7c3288fd1ef2b0e9672e2` |
+
+| plane, `N` | untouched class | `G(h)` over 1,296 modes | largest `\|G(h)\|` |
+|---|---|---|---|
+| D7a, 256 | 1 | `[-6.037e-16, 3.616e-16]` | `6.037e-16` |
+| D7a, 512 | 1 | `[-5.981e-16, 3.606e-16]` | `5.981e-16` |
+| D7a, 512 | 2 | `[-5.981e-16, 3.588e-16]` | `5.981e-16` |
+| D7b, 256 | 1 | `[-6.013e-16, 3.604e-16]` | `6.013e-16` |
+| D7b, 512 | 1 | `[-5.969e-16, 3.638e-16]` | `5.969e-16` |
+| D7b, 512 | 2 | `[-5.965e-16, 3.588e-16]` | `5.965e-16` |
+
+The untouched classes take no rate at any order to the size of a fitted slope's rounding: every all-orders `G(h)` is under
+`6.1e-16`, which is `n eps = 1.07e-14` times `0.057`. B3's "at any order" holds on the computer on both planes. This read is beside;
+it decides nothing.

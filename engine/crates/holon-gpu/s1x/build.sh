@@ -12,6 +12,8 @@ DEFS=""; [ "$PLANT" = "XP25" ] && DEFS="-DPLANT_XP25"; [ "$PLANT" = "XR-P16" ] &
 case ",$ROOTS," in *,x0_op,*) DEFS="$DEFS -DSXR_X0";; esac
 case ",$ROOTS," in *,xr_div,*) DEFS="$DEFS -DSXR_DIV";; esac
 case ",$ROOTS," in *,sxr_kread_s,*) DEFS="$DEFS -DSXR_KREAD";; esac
+case ",$ROOTS," in *,sxr_axis_s,*) DEFS="$DEFS -DSXR_AXIS";; esac
+[ "$PLANT" = "XA-P6d" ] && DEFS="$DEFS -DPLANT_XAP6D"
 SLOTARG=""; [ "$UNIT" = sxr ] && SLOTARG="--slot"
 case ",$ROOTS," in *,sxm_r20,*) DEFS="$DEFS -DSXM_AMEND2";; esac
 case ",$ROOTS," in *,sxm_r22_init,*) DEFS="$DEFS -DSXM_A22";; esac

@@ -2,6 +2,8 @@
 // equals the kernel's (WebAssembly, run here), call by call, with the same refusal count after each call; and the PTX build gate.
 // XK4's harness (xr6.mjs) with OP_KREAD = 19 and the host's pins of the scratch and of RHO in full. The scripts are cut into segments at
 // each sxr_subs (krefuse kept whole), one block each; six launch shapes, the first twice.
+// amendment 6 (XA4): with SXR_PINS=a the scripts are pinsra.json's (turn, akread, eps0axis, eps0plain, arefuse); the device carries
+// OP_AXIS = 20 and the host op OP_PINAX = 21; the roots include sxr_axis_s. --plant XA-P6d builds the device with OP_AXIS's n1 and n2 swapped.
 // usage: node gate_s1x/xk4.mjs <outdir> [--plant XK-P6|XK-P9] [--shapes 1]   exit 0 green, 1 red
 //        slices (the 83 C watchdog): --build-only; then --nobuild --segs <lo>:<hi> --shape <k> (k in 0..6; 6 is shape 0 again), which
 //        writes <devdir>/out_s<k>_<lo>_<hi>.txt; the twice check is a byte compare of out_s0 and out_s6 of each slice
@@ -17,14 +19,14 @@ const gpudir = resolve(kdir, '../crates/holon-gpu/s1x');
 const args = process.argv.slice(2);
 const outDir = resolve(args[0]);
 const plant = args.includes('--plant') ? args[args.indexOf('--plant') + 1] : '';
-const want = ['kread', 'beside', 'krefuse'];
+const want = process.env.SXR_PINS === 'a' ? ['turn', 'akread', 'eps0axis', 'eps0plain', 'arefuse'] : ['kread', 'beside', 'krefuse'];
 const nshapes = args.includes('--shapes') ? Number(args[args.indexOf('--shapes') + 1]) : 6;
 const buildOnly = args.includes('--build-only'), noBuild = args.includes('--nobuild');
 const segArg = args.includes('--segs') ? args[args.indexOf('--segs') + 1].split(':').map(Number) : null;
 const oneShape = args.includes('--shape') ? Number(args[args.indexOf('--shape') + 1]) : null;
 mkdirSync(outDir, { recursive: true });
 const say = (s) => console.log(s);
-const ROOTS_R = 'sxr_subs_s,sxr_block_s,sxr_pure_s,sxr_rho_set_s,sxr_walk_s,sxr_fid_s,sxr_read_l1,r_read_a2,r_read_a3,sxr_deriv_s,sxr_fid_out_s,sxr_branch_s,a_exp,export:l1_sin,export:l1_cos,sxr_kread_s';
+const ROOTS_R = 'sxr_subs_s,sxr_block_s,sxr_pure_s,sxr_rho_set_s,sxr_walk_s,sxr_fid_s,sxr_read_l1,r_read_a2,r_read_a3,sxr_deriv_s,sxr_fid_out_s,sxr_branch_s,a_exp,export:l1_sin,export:l1_cos,sxr_kread_s,sxr_axis_s';
 const SHAPES = [[64, 1, 1], [128, 0, 1], [256, 127, 1], [1024, 0, 1], [256, 0, 2], [128, 0, 5]];
 const wasm = join(kdir, 'kernel.wasm');
 
@@ -60,17 +62,17 @@ say(`build: ${(blog.match(/^ptx_forms:.*$/m) || [''])[0]}`);
 const red = kv.ptx_gate !== 'GREEN' ? ['the PTX gate'] : [];
 
 // ---- the segments
-const pins = JSON.parse(readFileSync(join(kdir, 'pinsrk.json'), 'utf8'));
+const pins = JSON.parse(readFileSync(join(kdir, process.env.SXR_PINS === 'a' ? 'pinsra.json' : 'pinsrk.json'), 'utf8'));
 const segs = [];
 for (const s of pins.scripts) {
   if (!want.includes(s.name)) continue;
   let cur = null;
   for (const [call] of s.calls) {
-    if (!cur || (call[0] === 'subs' && s.name !== 'krefuse' && cur.calls.length)) { cur = { script: s.name, calls: [] }; segs.push(cur); }
+    if (!cur || (call[0] === 'subs' && s.name !== 'krefuse' && s.name !== 'arefuse' && cur.calls.length)) { cur = { script: s.name, calls: [] }; segs.push(cur); }
     cur.calls.push(call);
   }
 }
-const OPS = { subs: 0, block: 1, vec: 2, pure: 3, rhoset: 4, walk: 5, read: 6, fid: 7, deriv: 8, fidout: 9, branch: 10, pinrho: 11, pinout: 12, pinbq: 13, pinphi: 14, pinvec: 15, exp: 16, sin: 17, cos: 18, kread: 19, pinscr: 22, pinrhofull: 23 };
+const OPS = { subs: 0, block: 1, vec: 2, pure: 3, rhoset: 4, walk: 5, read: 6, fid: 7, deriv: 8, fidout: 9, branch: 10, pinrho: 11, pinout: 12, pinbq: 13, pinphi: 14, pinvec: 15, exp: 16, sin: 17, cos: 18, kread: 19, axis: 20, pinax: 21, pinscr: 22, pinrhofull: 23 };
 const parse = (s) => (s === '' ? [] : s.split(' '));
 const enc = (c) => {
   const [op, ...a] = c; let i0 = 0, i1 = 0, f = [];
@@ -82,6 +84,7 @@ const enc = (c) => {
     case 'deriv': i0 = a[0]; i1 = a[1]; break;
     case 'exp': case 'sin': case 'cos': f = [a[0]]; break;
     case 'kread': i0 = a[0]; f = [a[1], a[2]]; break;
+    case 'axis': f = [a[0], a[1], a[2]]; break;
   }
   if (OPS[op] === undefined) throw new Error('op ' + op);
   return `${OPS[op]} ${i0} ${i1} ${f.length}${f.length ? ' ' + f.join(' ') : ''}`;
@@ -134,6 +137,8 @@ for (const s of segs) {
       case 'sin': r = bitsF(K.l1_sin(f64(a[0]))).toString(16); break;
       case 'cos': r = bitsF(K.l1_cos(f64(a[0]))).toString(16); break;
       case 'kread': r = K.sxr_kread(a[0], f64(a[1]), f64(a[2])); break;
+      case 'axis': r = K.sxr_axis(f64(a[0]), f64(a[1]), f64(a[2])); break;
+      case 'pinax': r = hdr(28) ? r64(HR + 40, 3).map((x) => x.toString(16).padStart(16, '0')).join(' ') : '0'; break;
       case 'pinscr': r = fnv([...r64(HR + 0x90000, 2 * n * n), ...r64(HR + 0xA0000, 2 * n * n), ...r64(HR + 0xB0000, 2 * n * n)]).toString(16); break;
       case 'pinrhofull': r = r64(HR + 0x10000, 2 * n * n).map((x) => canon(x).toString(16)).join(' '); break;
     }

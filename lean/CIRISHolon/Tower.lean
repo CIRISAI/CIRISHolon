@@ -21,6 +21,7 @@ AI-assisted research by a non-physicist, stated openly.
 -/
 import CIRISHolon.StraightLine
 import CIRISHolon.OffsetWalk
+import CIRISHolon.Forced
 
 namespace CIRISHolon.Tower
 
@@ -54,8 +55,9 @@ def speedSquared (k₁ k₂ k₃ : ℝ) : ℝ :=
 /-- **Floor 1b. No wave is faster than one cell per frame, in any direction.** The
     frame turns a wave by an amount set by the three cosines multiplied together.
     From that, the wave's speed squared is never more than one.
-    Credit: this clock and its speed bound are Cedzich, Joye, Werner and Werner
-    (2024). -/
+    Credit: this walk, its clock and its speed bound are Cedzich, Joye, Werner
+    and Werner (2024, their eq. 5.15); so is the contrast with the one-pass
+    walk, which runs faster along a diagonal (their eqs. 5.12 to 5.14). -/
 theorem never_faster_than_one (k₁ k₂ k₃ : ℝ)
     (h : (cos k₁ * cos k₂ * cos k₃) ^ 2 ≠ 1) : speedSquared k₁ k₂ k₃ ≤ 1 :=
   OffsetWalk.speed_bound k₁ k₂ k₃ h
@@ -63,7 +65,8 @@ theorem never_faster_than_one (k₁ k₂ k₃ : ℝ)
 /-- **Floor 1c. Top speed is reached only straight along two still directions.**
     The speed is exactly one when, for two of the three directions, the cosine
     squared is one, that is, the wave does not turn at all (or turns by whole
-    half-turns) along those two. This equality set is new here (paper 1, Thm 1). -/
+    half-turns) along those two. Cedzich and coauthors give the points where all
+    three are still; this full equality set is new here (paper 1, Thm 1). -/
 theorem top_speed_exactly_when (k₁ k₂ k₃ : ℝ)
     (h : (cos k₁ * cos k₂ * cos k₃) ^ 2 ≠ 1) :
     speedSquared k₁ k₂ k₃ = 1 ↔
@@ -156,7 +159,7 @@ theorem beat_treats_directions_alike :
     Credit: changing the order of the directions from step to step is Strang
     (1968) and Ryu, Jones and Frank (1995); the frame is Fillion-Gourdeau,
     MacLean and Laflamme (2017); three orderings as three colours is Harari
-    (1979), with a braided form in Bilson-Thompson (2005). -/
+    (1979) and Shupe (1979), with a braided form in Bilson-Thompson (2005). -/
 theorem thirds (k : Axis → ℝ) (hk : Phi k ≠ 0) :
     orbitShare k 5 = 1 / 3 ∧ orbitShare k 10 = 2 / 3 :=
   ⟨orbitShare_five k hk, orbitShare_ten k hk⟩
@@ -211,10 +214,13 @@ That leaves exactly sixteen settings out of thirty-two. -/
     group as 1, 3, 3, 1. (Step 6.)
     How to read the marks (paper 5). The three marks are a start phase and a
     count: the frame the thing's beat starts on, and how many frames come before
-    the read (`stepCount`). Colour is the start phase; the word records it
+    the read (`stepCount`). Colour is the one frame after the read, anticolour
+    the one frame before it, and the start phase matches each (shifted by one
+    for the colour); the word records it
     exactly when the count is 1 or 2, which is why those come in threes. The
-    fourth mark is the beat. The fifth is fixed by the rule and carries the weak
-    isospin with the fourth. The record (`FRAME_SIXTEEN1_RESULTS.md`) counts
+    fourth mark is the beat. The fifth is the beat read against the quasi-energy
+    of the walk's node, and it carries the weak isospin with the fourth: the
+    rule is the walk's own (`sixteen_reading_forced` below). The record (`FRAME_SIXTEEN1_RESULTS.md`) counts
     `j = 3 - stepCount`: it calls the opposite marks "before the read", and the
     charges come out the same.
     What Lean checks of the charges: the sum of the charges and four anomaly
@@ -223,13 +229,41 @@ That leaves exactly sixteen settings out of thirty-two. -/
     paper 5's by hand. The zero is a choice, not a result: the charge is the
     read time plus a constant, and the constant, minus one, is a centring,
     minus the mean read time (paper 5, Prop. 5).
-    Credit: five signs for the spinor of SO(10), Wilczek and Zee; one generation
-    in it, Georgi, and Fritzsch and Minkowski; the five-bit code and the charge
-    formula, Baez and Huerta; charge as a count over three, Furey, Harari and
-    Shupe. -/
+    Credit: five signs for the spinor of SO(10), Wilczek and Zee, and Mohapatra
+    and Sakita; one generation in it, Georgi, and Fritzsch and Minkowski; the
+    five-bit code, Baez and Huerta; the charge formula in bits, Hamilton and
+    McMaken (it follows from Baez and Huerta's table); charge as a count over
+    three, Furey, Harari and Shupe, whose table is the half with the beat bit
+    on. -/
 theorem sixteen : Fintype.card {w : Word // Allowed w} = 16 := sixteen_words
 
 theorem sixteen_grouped_and_cancelling : Step6 := step6_sixteen
+
+/-- **The reading of the sixteen is forced by the walk.** The three marks are
+    the corner bits of the walk's eight nodes and the fourth is the beat. A word
+    passes the rule exactly when its fifth mark is the beat read against the
+    corner's parity, which is the node's quasi-energy; and of the 65,536 ways to
+    set the fifth mark on the sixteen states, exactly one gives a generation's
+    weak isospin and hypercharge (campaign 137,
+    `conformance/omega/SIXTEEN_FORCED1_RESULTS.md`). -/
+theorem sixteen_reading_forced :
+    (∀ (s : Forced.State) (w2 : Bool),
+      Allowed (Forced.wordOf s w2) ↔ w2 = Forced.forcedBit s) ∧
+    (∀ bs : List Bool, bs.length = 16 → Forced.censusL Forced.table bs = Forced.target →
+      bs = Forced.forcedL Forced.table) :=
+  ⟨Forced.forced_iff, Forced.reading_forced⟩
+
+/-- **Thirds at every corner that turns, and never in a lone word.** At seven of
+    the walk's eight corners the three colours read together hold exactly `1/3`
+    and `2/3`; the origin does not turn. Summed squared charge makes the sixteen
+    `16/3` of the proton and the neutron `2/3` of it (campaign 136 (a),
+    `conformance/unify/WORD_COST_RESULTS.md`). -/
+theorem corner_thirds_and_squared_charge :
+    (∀ n : Axis → Bool, Forced.pis n ≠ 0 →
+      orbitShare (Forced.corner n) 5 = 1 / 3 ∧ orbitShare (Forced.corner n) 10 = 2 / 3) ∧
+    Phi (Forced.corner fun _ => false) = 0 ∧
+    ((192 : ℚ) / 36 = 16 / 3 ∧ (24 : ℚ) / 36 = 2 / 3) :=
+  ⟨Forced.corner_thirds, Forced.origin_no_turn, Forced.dark_ratio_and_neutron⟩
 
 /-! ## Floor 6. Matter over antimatter
 
@@ -238,6 +272,9 @@ the mirror walk. If the scene is changing while it is filmed, forward and
 backward no longer match, and the difference is where an excess of matter can
 come from. What is proved here is the still case: if nothing changes, they match
 and there is no excess.
+
+Which order antimatter takes is in Lean: `CIRISHolon.Locks.antiparticle_frame`
+(campaign 138), from CPT within a frame, and run to `1.6e-9`.
 
 What the runs add (not in Lean; paper 6 and its records). The premise: frames
 are physical, one per cell time, so the difference between the two orders, the
@@ -259,8 +296,9 @@ walk's first frame (campaign 117). -/
     alone (the hypotheses of Step 5), any excess of matter must come from a read
     that changes.
     Credit: antiparticles as particles run backward in time, Stueckelberg and
-    Feynman; the two orders, Lie and Trotter, and Strang; the conditions for an
-    excess, Sakharov; leptogenesis, Fukugita and Yanagida. Convergent finding:
+    Feynman; the two orders, Lie and Trotter, Strang and Suzuki; the conditions
+    for an excess, Sakharov; leptogenesis, Fukugita and Yanagida; an excess with
+    no CP phase in the decays, Cohen and Kaplan. Convergent finding:
     a start kept through a direction the washout does not touch is Engelhard,
     Grossman, Nardi and Nir, and Bertuzzo, Di Bari and Marzola. -/
 theorem backward_is_mirror : Step4 := step4_frame_read_backward
@@ -277,9 +315,11 @@ A cell is the smallest room you can have. -/
     exactly one unit, and only that width does. The energy inside the sky's edge
     equals that edge's heat. A part that never changes, read together with a
     part that is carried along, is still carried along.
-    Also on this floor, and not in Lean: the heavy spectrum (campaign 118), whose
-    keystone is why there are three families (campaign 36; its stake,
-    THREE-FAMILIES-1, is frozen and not yet run); the frozen neutrino prediction
+    Also on this floor: the heavy spectrum (campaign 118), whose keystone is
+    read (campaign 129: three identical copies and one read, rank one, in Lean
+    as `CIRISHolon.Locks.J_sq`); run on the engine, the excess, the horizon and
+    the neutrinos close together at tan beta `51.9`
+    (`conformance/unify/TABLE_ROWS2_RESULTS.md`); the frozen neutrino prediction
     NU-GAPS-1, a ratio of the mass gaps of 33.3610; and the derivation of the
     light masses from the walk (NU-DERIVE-1), an open campaign.
     Credit: the boundary in place of the triplet, Kawamura, and Hall and Nomura;

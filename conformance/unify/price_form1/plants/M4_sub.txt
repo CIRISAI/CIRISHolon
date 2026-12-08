@@ -1,0 +1,2 @@
+GATE G-SUB FAIL 10000 level-4 points (seed 0x5ab5; 180 shared u-nodes of 192, 426 shared radial indices of 432) against level 5 Spec { m_dir: 18, ng_dir: 6, panel: 0.25, ng_in: 6, m_wedge: 18, ng_wedge: 6, drop_cell: false, shift_u: true }: direction not found 1344, point not found 0; worst relative position 0.0e0, weight 0.0e0 (bars 1e-15); worst integrand difference 0.0e0 (bar 1e-12)
+PF GATE G-SUB FAIL

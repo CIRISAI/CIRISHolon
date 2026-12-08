@@ -1,0 +1,17 @@
+grace-sched: 163400-a0c2ab queued: holon:PRICE-FORM-1 read, peak 1 GB (declared), cap 2.5 GB, low
+grace-sched: 163400-a0c2ab running (cap 2.5 GB, KSM merge on): node read.mjs P_L3.json P_L4.json P_L5.json P_L6.json
+I3..I6 (axis means): -6.1355126372, -6.1356486230, -6.1356612647, -6.1356708506
+d34 -1.35986e-4 d45 -1.26417e-5 d56 -9.58585e-6; q = d45/d34 0.09296; q' = d56/d45 0.75827
+Aitken (3,4,5): I_inf -6.1356625604, A_inf 3.5554710; Aitken (4,5,6): I_inf -6.1357009199, A_inf 3.5554932
+E = 1.4637e-4 (in A 8.4818e-5): extrapolation 1.296e-6, |D_FP| 1.074e-4, |D_dir| 3.559e-5, s5 1.420e-6, |c5| 6.851e-7
+I* (32/9) -6.1358085248; delta = |I_inf - I*| 1.4596e-4; delta4 = |I_inf - I4| 1.3937e-5
+GATE G-COUNT5 (311,904 directions, 140,356,800 points): PASS
+GATE level 6 count (418,176 directions, 195,706,368 points): PASS
+GATE G-F5 volume to 1e-8: PASS
+GATE G-F5 quadrupole below 1e-10: PASS
+GATE G-AX5 axis spread of X below 1e-7: PASS
+GATE G-L2 (iii) audit green on levels 5 and 6: PASS
+G-MODE: |Aitken(4,5,6) - Aitken(3,4,5)| 3.836e-5 against E 1.464e-4, q' 0.7583 in (0,1): PASS
+printed beside, not used: the second instrument's quoted values -6.14191, -6.13887, -6.13734 ("quoted in the record, run record not on main")
+BRANCH: NOT-PINNED
+grace-sched: 163400-a0c2ab done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 1)

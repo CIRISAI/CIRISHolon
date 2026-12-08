@@ -18,11 +18,14 @@ When the universe was very young, every reading was different from the last. So 
 and antimatter came out slightly different. A little matter was left over. That left-over
 matter is the stars, the planets and us.
 
-## Why nobody saw it before
+## Why this was not read as physics before
 
-Scientists usually treat time as smooth, not as steps. They shrink the steps until the
-steps disappear. When they do that, this difference disappears too. Keep the steps, and the
-difference is still there. It is the left-over matter.
+The difference itself is well known. Anyone who splits a smooth change into steps gets it:
+do two things in one order, then in the other, and the answers differ a little. Lie, Trotter
+and Strang worked this out long ago, and it is their result. But scientists usually treat time
+as smooth, so they shrink the steps until the steps disappear, and the difference disappears
+too. It is treated as an error to be removed. What is ours is to take the steps as real. Keep
+the steps, and the difference is still there. It is the left-over matter.
 
 ## How we know it is real
 

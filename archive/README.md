@@ -87,3 +87,16 @@ result as written on the day.
 |---|---|---|
 | `STEELMAN.md` | the steelman in three layers, before it was arranged as a tower of seven papers | `STEELMAN.md` |
 | `PHILOLOGY_BACKPASS.md` | the backpass on the words of the beat, before the words of the seven papers were read | `PHILOLOGY_BACKPASS.md` |
+
+## 2026-12-07
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `CAMPAIGNS.md` | campaigns 1 to 106 with every status note and result section | `CAMPAIGNS.md` |
+| `PRIOR_ART.md` | the prior-art record through the search of 2 December, before the section of 4 December on the mirror walk, the time boundary and the cone | `PRIOR_ART.md` |
+| `PRIOR_ART.md` | the prior-art record as six dated sweeps, before every credit was put in one place by class with the convergent findings in one table | `PRIOR_ART.md` |
+| `CAMPAIGNS.md` | campaigns 1 to 118, before the campaigns the blind reports on papers 3 and 6 opened | `CAMPAIGNS.md` |
+| `STEELMAN.md` | the steelman before the keystone was read, with the fair table in the words "input" and "postulated" and the frame at 11.5 of 18 | `STEELMAN.md` |
+| `CLAUDE.md` | the working rules before "The maximal" was written in | `CLAUDE.md` |
+| `README.md` | the front page that called the frame unproven, its findings convergent with "nothing yet new", and its cosmology a wager | `README.md` |
+| `STANCE.md` | the stance with its positions called wagers, the cosmological rung "no instrument yet" and the count of new at zero | `STANCE.md` |

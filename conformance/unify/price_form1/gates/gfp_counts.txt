@@ -1,0 +1,2 @@
+GATE G-FP PASS FP-coarse 25920000 points, 60000 directions (want 25920000); FP-refined 60960000 points, 60000 directions (want 60960000); FPdir-ng8 107467776 points, 259584 directions (want 107467776); FPdir-ng6 60450624 points, 146016 directions (want 60450624); decoupled path at level 2's settings: not run (counts only)
+PF GATE G-FP PASS

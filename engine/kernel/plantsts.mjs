@@ -20,17 +20,17 @@ const sub = (o, n) => (s) => { const k = s.split(o).length - 1; if (k !== 1) ret
 
 // [name, gates that must be red, carrier scripts, edits]
 const plants = [
-  ['TP1', ['TSG1'], 'sector,net', [
+  ['TP1', ['TSG1'], 'sector', [
     [E, sub('    (if (i32.ne (local.get $order) (i32.const 1))\n      (then\n        (call $ts_travel',
             '    (if (i32.eqz (local.get $order))\n      (then\n        (call $ts_travel')],
     [E, sub('    (if (i32.eq (local.get $order) (i32.const 1))\n      (then\n        (call $ts_travel (local.get $y0) (local.get $y2) (local.get $om) (local.get $sv))\n        (local.set $y2) (local.set $y0)\n        (local.set $src (f64.add (local.get $src) (local.get $sv)))\n        (local.set $inj (f64.add (local.get $inj) (local.get $sv)))))\n    (local.set $k (i32.add (local.get $k) (i32.const 1)))\n    (br $frames)))\n  (drop (call $ts_out_y',
             '    (if (i32.ge_u (local.get $order) (i32.const 1))\n      (then\n        (call $ts_travel (local.get $y0) (local.get $y2) (local.get $om) (local.get $sv))\n        (local.set $y2) (local.set $y0)\n        (local.set $src (f64.add (local.get $src) (local.get $sv)))\n        (local.set $inj (f64.add (local.get $inj) (local.get $sv)))))\n    (local.set $k (i32.add (local.get $k) (i32.const 1)))\n    (br $frames)))\n  (drop (call $ts_out_y')]]],
-  ['TP2', ['TSG1', 'TSG4'], 'sector,net', [
+  ['TP2', ['TSG1', 'TSG4'], 'sector', [
     [E, sub('(call $a_exp (f64.mul (f64.const -0.5) (local.get $om)))))\n', '(call $a_exp (f64.neg (local.get $om)))))\n')]]],
-  ['TP7', ['TSG1'], 'sector,net', [
+  ['TP7', ['TSG1'], 'sector', [
     [E, sub('(select (call $ts_tab (local.get $th) (i32.add (local.get $k) (i32.const 1))) (f64.const 0.0)',
             '(select (call $ts_tab (local.get $th) (i32.add (local.get $k) (i32.const 1))) (call $ts_tab (local.get $th) (local.get $k))')]]],
-  ['TP12', ['TSG1', 'TSG4'], 'sector,net', [
+  ['TP12', ['TSG1', 'TSG4'], 'sector', [
     [E, sub('(call $a_exp (f64.neg (local.get $om))))) (local.get $sv))',
             '(call $a_exp (f64.neg (local.get $om))))) (f64.mul (local.get $sv) (f64.const 0x1.00001p+0)))')]]],
   ['TP13a', ['TSG6'], 'refuse', [

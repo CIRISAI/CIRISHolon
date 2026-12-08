@@ -32,3 +32,46 @@ at step 3 on the kernel's records).
 | TP21 | caught: one format width in the FRAME-SIXTEEN-1 printer; TSG2 (b) red, 1 of 9 lines differs |
 
 Step 2 is certified.
+
+## Steps 3 to 6: the WebAssembly kernel, bit for bit with the referee on all five read kinds
+
+`src/e0_two_sector.wat` was written whole: kinds 0 to 4, `ts_sixteen` and `ts_word`. Each step's gates and plants were then read
+on it in the contract's order, and every gate read below covers all of steps 3 to 6. Memory is `(memory 910 910)`. The page
+asserts moved to 910 in section 3's 15 scripts and in the three S1X scripts merged at the step 2 boundary (`mr1_run.mjs`,
+`xk0.sh`, `plantsk.mjs`): `kernel/s1x-build` at `ef961e52`, merged as `4eea9a21`. `pints.rs` writes `pinsts.json` and
+`ts_calls/*.calls` from the referee in kernel mode. `gatets.mjs` replays them on the kernel (TSG1, TSG5 and TSG6's module lines),
+`gatets_ref 4=` reads TSG4 from the kernel's own records, and `plantsts.mjs` and `gate_ts/plant_tp8.sh` run the plants.
+
+| gate | read |
+|---|---|
+| TSG1 | GREEN. All 19 table files match their pinned `m` and digest. Every digest equals its pin: sector 8,399 calls `5d899c01476155e5`, net 9,653 `11711fca63e6fcea`, sixteen 991 `1c4795b1fda0ac95`, words 1,963 `f0d7c7222426d092`, refuse 100 `ba02ac106b2b0835` |
+| TSG3 | GREEN, read at step 2 on every kind (largest 2.23e-4 of the bar) |
+| TSG4 | GREEN, the kernel's records against the frozen instrument called directly (77 s). Largest ratio to the bar: kind 0 `ts_sector` 3.08e-5 (2,508 values), kind 0 `ts_net` 0 (1,045), kind 1 1.54e-4 (418), kind 2 1.54e-5 (418), kind 3 2.23e-4 (1,254), kind 4 2.23e-4 (1,254), `ts_word(0b1)` against `sector_walk(ER)` 0 (36) |
+| TSG5 | GREEN, every row holds: same order in both sectors gives `+-0`, 3,971/3,971; `net(ER, RE) + net(RE, ER) == 0`, 1,881/1,881; kind 0 at `kappa = 0`, 95/95; kind 0 with `read = 0`, 627/627; kind 0 at `p = 0, 1`, 190/190; `ts_sixteen(0, 0) == ts_sixteen(3, 1)`, 36/36; kinds 3 and 4 at `t_odd = 0`, `worst = 0`, 2,508/2,508 |
+| TSG6 | Module lines: 0 imports, 0 `memory.grow`, `(memory 910 910)`, 910 pages before and after. XK0 on the joined kernel: every earlier pin and table byte-identical (XG4's 15 files, lane M's `pinsx`, lane R's `pinsr` and `d5` table), 0 changed in git; gates `gate`, `1r`, `2`, `3`, `3n`, `4` and `x` at rc 0, `3p` in its recorded branch (b), lane R's XR1 5,540/5,540 calls as pinned, XK5 green. L1's LG5 speed line read 1,128 ns against its 1,000 ns bar, which is staked on a quiet machine, at load average 12 to 14; see the LG5 line below |
+
+| plant | read |
+|---|---|
+| TP1 ER's read before its travel | caught, TSG1 red |
+| TP2 `X` decayed by `E1` | caught, TSG1 and TSG4 red |
+| TP3 sixteen's width from group `k + b` | caught, TSG1 red (TSG5's sixteen row red with it) |
+| TP4 words' mean over `count + 1` | caught, TSG1 red |
+| TP5 words' widths in falling `j` | caught, TSG1 red |
+| TP6 kind 3's `UA` without `conj` | caught, TSG1 and TSG5 red |
+| TP7 Sym's last width `H[m-1]` | caught, TSG1 red |
+| TP8 the referee's kernel mode on Rust `exp` | caught: its pins differ from the true kernel's on sector, TSG1 red |
+| TP12 the source times `1 + 2^-20` | caught, TSG1 and TSG4 red |
+| TP13 an import; apart, a `memory.grow` | both caught, TSG6 red |
+| TP19 a refused f64 export returning `+0.0` | caught, TSG1 red (45 of 100 refuse calls) |
+| TP22 kind 1's `u_z` without the `0.5` | caught, TSG1 red |
+| TP23 kind 2's absolute `A = half + du[2]` | caught, TSG1 red |
+| TP24 a refused `ts_frames` leaving `frames_ok` set | caught under ruling 1 (`conformance/omega/ONE_READ1_TS_RULING1.md`): its first read trapped in `$a_exp` on the NaN width and the harness printed no red line. With the harness fix, TSG1 is red on exactly the refuse script's last call (1 of 100) |
+
+**LG5.** L1's speed line read 1,128 ns against its 1,000 ns bar at load average 12 to 14. Under the research lead's ruling of
+2026-12-07 ("forget performance targets"; SPEC_WC.md line 251 on main), a speed line is reported and decides nothing. Its quiet
+rerun, on base `ef961e52`'s kernel and the joined kernel alternately, follows as a printed line.
+
+**TP20** (the referee's kernel mode, entry D's `sn` from `sqrt(0.5 (1 + e))`, which must turn TSG3 red) is step 5's referee plant.
+It is read next, with TSG8.
+
+Steps 3, 4 and 6 are certified on these reads, and step 5 is certified when TP20 is caught.

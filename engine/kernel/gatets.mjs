@@ -82,14 +82,18 @@ function record(ret, isI32) {
   r.push(isI32 ? 1n : 0n);
   return r;
 }
+// a call that traps gives no record of its own: it is recorded as a trap (a record no referee writes) and turns TSG1 red
+const TRAP = 0x7ff4dead7ff4deadn;
 function run(lines) {
   const recs = [];
+  const traps = [];
   const ctx = [];
   let cur = null, prm = null;
   const u8 = () => new Uint8Array(mem.buffer);
   for (const line of lines) {
     const a = line.split(' ');
     let ret = 0, i32 = true;
+    try {
     switch (a[0]) {
       case 'I': K.ts_init(); break;
       case 'T': {
@@ -110,10 +114,17 @@ function run(lines) {
       case 'D': ret = K.ts_word(+a[1]); i32 = false; break;
       default: throw new Error('bad call line ' + line);
     }
+    } catch (e) {
+      if (!(e instanceof WebAssembly.RuntimeError)) throw e;
+      traps.push(`${line}: ${e.message}`);
+      recs.push(Array(NREC).fill(TRAP));
+      ctx.push({ a, prm, table: cur });
+      continue;
+    }
     recs.push(record(ret, i32));
     ctx.push({ a, prm, table: cur });
   }
-  return { recs, ctx };
+  return { recs, ctx, traps };
 }
 
 // ---- TSG1 and TSG5 per script
@@ -123,7 +134,7 @@ const t5row = (k, ok, what) => { t5[k][0]++; if (!ok) { t5[k][1]++; if (!t5first
 for (const name of names) {
   const t0 = Date.now();
   const lines = readFileSync(join(callsDir, name + '.calls'), 'utf8').split('\n').filter((l) => l.length);
-  const { recs, ctx } = run(lines);
+  const { recs, ctx, traps } = run(lines);
   const pin = pins.scripts[name];
   const d = fnv(recs.flat()).toString(16).padStart(16, '0');
   let firstOk = true;
@@ -144,7 +155,8 @@ for (const name of names) {
     }
     where += `; ${nd} of ${recs.length} calls differ`;
   }
-  const ok = d === pin.digest && firstOk && recs.length === pin.calls;
+  const ok = d === pin.digest && firstOk && recs.length === pin.calls && traps.length === 0;
+  if (traps.length) say(`TSG1 ${name}: ${traps.length} calls trapped on the kernel; first: ${traps[0]}`);
   say(`TSG1 ${name}: ${recs.length} calls, digest ${d} ${ok ? 'equals' : 'DIFFERS from'} the pin ${pin.digest}${firstOk ? '' : ', first records differ'}${where} (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
   if (!ok) bad.push('TSG1 ' + name);
   if (outDir) {
@@ -157,7 +169,7 @@ for (const name of names) {
   const f = (r, o, s) => r[1 + 16 * o + s];
   for (let i = 0; i < recs.length; i++) {
     const { a, prm } = ctx[i], r = recs[i];
-    if (!prm || r[0] === 0xfff0000000000000n) continue;
+    if (!prm || r[0] === 0xfff0000000000000n || r[0] === TRAP) continue;
     const what = `${name} call ${i} (${lines[i]})`;
     if (a[0] === 'N') {
       const lo = +a[1], ao = +a[2];

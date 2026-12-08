@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xurl}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\begin{document}
+\title{What the read leaves alone:\\ the momentum that does not turn, and the two words that cost nothing to hold}
+\author{Eric Moore\\ Independent researcher}
+\date{8 December 2026}
+\maketitle
+
+\begin{abstract}
+A read of the class of paper~0, $R_n(e)=e\,I+(1-e)\,nn^{T}$ with $e\ne1$, leaves exactly one direction alone, its axis. On the programme's walk a beat turns a mode's flavour vector about one axis by an amount set by its momentum, and the read is inclined to that axis. We prove that a mode is left alone by the beat and its read exactly when its turn over a beat is a whole number of revolutions; that the turn vanishes at the origin of the momentum zone and nowhere else, and at no other corner of the zone; that a state held there by a pump costs nothing; and that a state at any momentum that turns pays a positive rent every beat. The fact was read three times, by campaigns staked apart. On beat P's 36 nodes the turn vanishes at the origin alone, the smallest other being $3.5$, and the read removes nothing there while the other 35 decay at $1.25h$ per beat. On the held flavour carrier the origin keeps modulus $1.000000000000000$ at every place of the beat among $32{,}768$ modes whose largest other modulus is $0.999644817217$, and a held state with no origin pays $7.873\%$ of itself a beat and halves in 41 beats when its upkeep stops. On the sixteen words of a generation, held on the programme's certified kernel, the two words on the origin corner, the electron's and the neutrino's, cost nothing to hold, and the fourteen others pay within $3.05\%$ of one another. This is floor 9 of the tower: the read relative to the momentum it leaves alone.
+\end{abstract}
+
+\section{Place in the tower}
+
+This note is floor 9 of a tower whose ground is one walk and one read. The read is defined once in paper~0 \cite{Paper0}: a meeting between a thing and the bath it sits in, which on a thing's flavour vector is the damping $R_n(e)$ about an axis $n$, keeping what lies along $n$ and the share $e$ of what lies across. Floor 9 is the read taken relative to the momentum it leaves alone. It rests on two theorems: for $e\ne1$ the vectors a read fixes are exactly those along its axis (\texttt{Read.read\_fixes\_iff}), and the origin of the zone does not turn (\texttt{Forced.origin\_no\_turn}). What falls out is a single momentum that costs nothing to hold, and on it the two words of the sixteen that sit there, the electron's and the neutrino's. Below this floor stand floor 8, the cut the read is taken from \cite{Paper4}, and floors 2 to 4, where the same flavour carrier gives the thirds, colour and the sixteen \cite{Paper3,Paper5}. Above it stand the sized floors: the masses and what breaks rank one \cite{Paper7}, and the mass of a closed set.
+
+The read of this floor is the member of paper~0's class written in the programme's flavour carrier: axis $n=(\sin60^\circ,0,\cos60^\circ)$, inclined $60^\circ$ to the axis of the turns, strength $e=\exp(-h)$, once a beat: paper~0's table of each floor's read gives this floor the read of the thirds \cite[Section~4]{Paper0}.
+
+\paragraph{Whose results these are.} That a dephasing leaves alone exactly the states along its axis is the phase-damping channel \cite{NC}; that the states an environment leaves alone are selected by how a thing meets it is Zurek's pointer basis \cite{Zurek81,Zurek82}, after Zeh \cite{Zeh}, with Joos and Zeh \cite{JZ} and Zurek's review \cite{Zurek}; that a state on which the noise acts trivially is not decohered at all is the decoherence-free subspace of Zanardi and Rasetti \cite{ZR} and of Lidar, Chuang and Whaley \cite{LCW}. The turn $\sum_a[4(1-\cos k_a)+(1-\cos2k_a)]$, zero only at $k=0$, has the form of Wilson's term for lattice fermions \cite{Wilson}, a convergent finding. A maintained object with a ledgered rent is Tsiokos's \cite{Tsiokos}. Each is an independent arrival and counts as support. What this note adds is the floor: one theorem for the class on the walk's own turn, and the three staked reads of it.
+
+\section{The theorem}\label{s:theorem}
+
+\paragraph{The carrier.} A mode of momentum $k$ carries a flavour vector $f\in\R^3$. Each of the beat's fifteen sub-steps, of size $c$ along axis $a$, turns $f$ about the flavour axis $z$ by $\delta\,g(c\,k_a)$ with $g(x)=1-\cos x$; the turns commute, so over a beat $f$ is turned by $\delta\,\Phi(k)$, with
+\[
+\Phi(k)=\sum_{a}\big[4(1-\cos k_a)+2(1-\cos^2k_a)\big]
+\]
+(\texttt{StraightLine.Phi}, \texttt{Phi\_eq}; $k$ per half-cell). Once a beat the read $R_n(e)$ acts, with $n$ inclined to $z$ and $0<e<1$. Write $M_k=R_n(e)\,T_k$ for the beat, $T_k$ the turn by $\delta\Phi(k)$ about $z$. The \emph{pump} $f\mapsto f+a(n-f)$, $0<a<1$, holds a state against the read; it is affine and so is not a read \cite{Paper0}. The held quantity is $\rho=f\cdot n$, and the \emph{rent} of a beat is what the pump adds, $a(1-\rho)$ \cite{rec}, RENT-CUT-1.
+
+\begin{theorem}[what the read leaves alone]\label{t:main}
+Let $n$ be a unit vector with $0<|n\cdot z|<1$, and $0<e<1$.
+\begin{enumerate}
+\item[(a)] $M_kn=n$ exactly when $\delta\Phi(k)\in2\pi\Z$. Otherwise $|M_kn|<1$.
+\item[(b)] $\Phi(k)=0$ exactly when every $k_a\in2\pi\Z$: at the origin of the zone and nowhere else. At a corner of the zone, each $k_a$ equal to $0$ or $\pi$, $\Phi$ is $8$ for each $\pi$, so the origin is the one corner that does not turn.
+\item[(c)] A state at a momentum with $\delta\Phi(k)\in2\pi\Z$, started at $f=n$ and pumped, stays at $f=n$ and pays rent $0$ at every beat, for every $a$, $e$ and $\delta$. A state at a momentum with $\delta\Phi(k)\notin2\pi\Z$ settles, under the pump, at $\rho_{\rm ss}<1$ and pays the rent $a(1-\rho_{\rm ss})>0$ every beat.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) If $\delta\Phi\in2\pi\Z$ then $T_k=I$ and $R_n(e)n=n$ (\texttt{Read.read\_axis}). If not, $T_kn\ne n$, because $n$ has a component across $z$; and $T_kn\ne-n$, because the turn keeps $n\cdot z\ne0$. So $v=T_kn$ is a unit vector not along $n$. From $|R_n(e)v|^2=e^2|v|^2+(1-e^2)(n\cdot v)^2$ and $(n\cdot v)^2<|v|^2$ for $v$ not along $n$, $|M_kn|<1$; equivalently, by \texttt{Read.read\_fixes\_iff}, the read does not fix $v$, and it never lengthens (\texttt{Read.read\_contracts}).
+(b) Each term $4(1-\cos k_a)+2(1-\cos^2k_a)$ is a sum of two non-negative parts that vanish together exactly when $\cos k_a=1$. The corner values are \texttt{Forced.Phi\_corner}; \texttt{Forced.origin\_no\_turn} and \texttt{Forced.corner\_turns} are the two halves of the last sentence.
+(c) With $f=n$ and $M_kn=n$ the pump adds $a(n-n)=0$, so $f$ stays $n$ and $\rho=1$. Otherwise a pumped beat is $f\mapsto(1-a)M_kf+an$, whose fixed point is $f_{\rm ss}=a\sum_{j\ge0}((1-a)M_k)^jn$, so $\rho_{\rm ss}=a\sum_j(1-a)^j\,n\cdot M_k^jn$ \cite{rec}. Since $M_k$ never lengthens and $|M_kn|<1$, $n\cdot M_k^jn<1$ for every $j\ge1$, and $\rho_{\rm ss}<a\sum_j(1-a)^j=1$.
+\end{proof}
+
+Parts (a) and (b) are paper~0's Theorem~1(a), (b) and (f), read on the walk's own turn. The statement holds for every member of the class with an axis inclined to the turns' axis; a read along $z$ itself commutes with every turn and reads nothing, which is the class's edge paper~0 names. At the origin every turn is the identity, so the read leaves the state alone at every place of the beat and under every schedule of reads. In the runs below $\delta$ is small enough that $\delta\Phi<2\pi$ across the zone, so the origin is the only momentum the read leaves alone.
+
+\section{The three reads}\label{s:reads}
+
+Each read below was staked before its run, with its gates and planted faults, and each number is given in its own regime.
+
+\subsection{The thirty-six nodes (NODES-READ-1)}
+
+\emph{Carrier.} The read model of the programme's flavour turn, evaluated on the 36 nodes of beat P (the zeros of the beat's vector part), at the history's means $\delta=3/512$, $h=2/512$, and again at $10\delta$; one read a beat about $n$, strength $e^{-h}$ \cite{rec}, campaign 100.
+
+\emph{Result, branch B5, all staked lines hold.} The turn $\Phi$ vanishes at the origin and at no other node; the smallest other is $3.500000000$, at exactly six nodes. The read's rate is $\Gamma=0$ at the origin, at the standing values and at $10\delta$. At each of the other 35 nodes the flavour coherence $|f|^2$ decays at $1.25h$ per beat, half-lives $141.8$ to $142.0$ beats. The smallest rate of the 35 is $3705.7$ times the rate at the origin's neighbourhood $|q|=0.05$ (staked above 700), and $36.64$ times at $10\delta$ (staked above 7). Near the origin $\Gamma$ goes as $|q|^4$: $\Gamma(0.1)/\Gamma(0.05)=15.977$, $16.002$, $16.010$ in three directions, the same in every direction to $6.9\times10^{-4}$. The origin is the node with speeds $(1,1,1)$. Two planted faults were convicted: the law $g=\sin^2$ leaves the eight corners unturned, and a read along $z$ damps nothing. The stake was met: a hit.
+
+\subsection{The held carrier (HELD-READS-1 and RENT-CUT-1)}
+
+\emph{Carrier.} The same flavour turn and read, with $\delta=h=0.02$, the read about $n$ at the frame's start, and the pump at $a=0.01$, on two lattices: the half-offset lattice of $4{,}096$ modes, $k_a=2\pi(m_a+\tfrac12)/16$, which holds no origin, and the full lattice of $32{,}768$ modes, $k_a=2\pi m_a/32$, which holds it \cite{rec}: RENT-CUT-1 (campaign 104) and HELD-READS-1.
+
+\emph{The price off the axis (RENT-CUT-1, branch B2).} On the half-offset lattice the held state settles at $\rho_{\rm ss}=0.113704892949$ and pays $7.873\%$ of itself every beat. The decay after the pump stops was predicted, before the cut, from the held state's response to a push; prediction and decay agree to $1.1\times10^{-12}$ over 500 beats, and the first beat's loss equals the rent to $1.2\times10^{-17}$. The state halves in 41 beats, falls to a tenth at 153 and a hundredth at 340, and ends at a last rate of $3.567\times10^{-3}$ per beat. Its three plants (a pump that depends on the state, an upkeep $10\%$ off in the prediction, a history that moves) each broke the prediction.
+
+\emph{The axis left alone (HELD-READS-1, line D3).} On the full lattice the beat with its read leaves the origin at modulus $1.000000000000000$ (staked $1$ to $10^{-14}$) at every place of the beat, $p=0$ to $15$, and every other mode below it: the largest modulus off the origin is $0.999644817217$, a gap of $3.552\times10^{-4}$ (staked at least $10^{-8}$). On the half-offset lattice, which has no origin, the largest modulus is $0.996439288$, the record's slowest rate $\exp(-3.567\times10^{-3})$. After a cut the full lattice's last rate is $0$: the origin's share stays. The gate reproducing RENT-CUT-1 inside the same instrument is green ($\rho_{\rm ss}$, $7.873\%$, the half at 41).
+
+\subsection{The sixteen words (WORD-COST-1, -2, -3)}
+
+\emph{Carrier.} The certified kernel tier WC, on its corners carrier: the eight corners of the zone, each with its beat sector $b$, are the sixteen words of a generation with $Q=b+|n|/3-1$, $|n|$ the number of $\pi$s \cite{Paper5}. The origin corner carries the electron ($b=0$, $Q=-1$) and the neutrino ($b=1$, $Q=0$). Each word is held with $\delta=h=0.02$, $a=0.01$, by RENT-CUT-1's protocol of $4{,}000$ held beats, in run A at its own place and in run S under the shared read $\{0,5,10\}$ of a closed set \cite{rec}, campaign 136~(a).
+
+\emph{Result, branch B3, free leptons, staked before the run.} The free words are exactly the electron's and the neutrino's: rent $0$ and $\rho_{\rm ss}=1$, in both runs (gate G5). The fourteen words on corners that turn pay an absolute rent, under the shared read, of $9.2675\times10^{-3}$ to $9.5547\times10^{-3}$ per beat, within $3.051\%$ of one another. The kernel's rents equal the referee's bit for bit at every corner, and the uncoupled limit reproduces RENT-CUT-1 (rent over $\rho_{\rm ss}$ $0.078734306$, half at 41). Two plants convict the free corner: the half-offset table at the corners makes the origin pay ($r_0=9.5\times10^{-3}$), and a turn put at the origin does too ($r_0=9.3\times10^{-3}$). Approaching the origin along an axis, the rent falls toward $0$: under $\{0,5,10\}$ it reads $1$, $13.29$, $41.27$, $65.56$ times $r(1)=9.92\times10^{-5}$ at $k=2\pi m/32$, $m=1$ to $4$, on every axis, with turns $3.06\times10^{-3}$ to $4.34\times10^{-2}$ rad a beat. The stake was met: a hit.
+
+So on the corners carrier, the read relative to the momentum it leaves alone gives this: the electron's and the neutrino's words cost nothing to hold, under each word's own read and under the shared read of any closed set, and every other word of the generation pays every beat. With two words free, the upkeep of the sixteen over the proton's three is $4.6192$, just under $14/3$, while the squared charge read on each closed set as one group gives $16/3$ (\texttt{Forced.squared\_charge}) \cite{rec}.
+
+\section{What is owed}
+
+Each is a campaign of the programme \cite{rec}. Campaign 100b: the turning law $g=1-\cos$ derived from the walk's own travel and read, staked before the derivation is compared, with Wilson's term opened and credited. Campaign 139: the walk observable that is a closed set's mass, whose first lead is what a word on the corner that does not turn costs when its closed set is held. Campaign 131: what breaks rank one, which gives the light families, the electron's among them, their masses \cite{Paper7}. Campaign 104: the rent-cut with noise, the response measured from fluctuations. Campaign 75 with the tier WC's second amendment: floor 9 read across the class, at other axes and strengths, through one shared function for the read.
+
+\section{Verification}
+
+\emph{Lean.} From \path{lean/}, each file checked alone with \texttt{lake env lean}: \path{CIRISHolon/Read.lean} (\texttt{read\_axis}, \texttt{read\_fixes\_iff}, \texttt{read\_contracts}), \path{CIRISHolon/StraightLine.lean} (\texttt{Phi}, \texttt{Phi\_eq}), \path{CIRISHolon/Forced.lean} (\texttt{Phi\_corner}, \texttt{origin\_no\_turn}, \texttt{corner\_turns}, \texttt{squared\_charge}); each checks with no errors and no \texttt{sorry}. Theorem~\ref{t:main}(a) and (c) are proved in the text from those lemmas and RENT-CUT-1's closed form.
+
+\emph{Records} (repository \cite{rec}, paths under \path{conformance/}). NODES-READ-1: \path{omega/NODES_READ1_STAKE.md} (\path{a5ab82fb}, frozen before the run), \path{_RESULTS.md}, \path{_RUN.txt}; instrument \path{engine/crates/holon-closure/examples/nodes_read1.rs}, run as \texttt{cargo run --release -p holon-closure --example nodes\_read1}. RENT-CUT-1: \path{omega/RENT_CUT1_STAKE.md} (\path{c0cfbb88}), \path{_RESULTS.md}, \path{_RUN.txt}; instrument \path{examples/rent_cut1.rs}. HELD-READS-1: \path{omega/HELD_READS1_STAKE.md} (\path{31f9c6b2}), instrument committed before the run (\path{98348475}), \path{_RESULTS.md}, \path{_RUN.txt}, run as \texttt{held\_reads1 32 --threads 4}; line D3 is in \path{_RUN.txt}. WORD-COST-1, -2, -3: \path{unify/WORD_COST1_STAKE.md} (\path{c4e9643c}), \path{WORD_COST2_STAKE.md} (\path{a70bc459}), \path{WORD_COST3_STAKE.md} (\path{522c365f}), each frozen and committed alone before any code; \path{unify/WORD_COST_RESULTS.md}, outputs in \path{unify/word_cost/}; driver \path{engine/kernel/wordcost.mjs} on the tier WC (\path{engine/kernel/SPEC_WC.md}, outcome (a), \path{WC_RESULTS.md}), on branch \path{kernel/wc-build}.
+
+\section*{Disclosure}
+AI-assisted research by a non-physicist, stated openly.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Paper0} E.~Moore, The read: one operation on a stepped walk, and what it forces, paper~0 of this series, repository path \path{papers/0/the_read.pdf} (2026).
+\bibitem{Paper3} E.~Moore, Three frames with the axes cycled: the beat of the palindromic walk, exact thirds, and the turn fraction between steps, in preparation (2026).
+\bibitem{Paper4} E.~Moore, The interacting walk on the beat: a one-loop slowing of $0.0205$, alike in three directions, its closed form, and the readings of one braid, in preparation (2026).
+\bibitem{Paper5} E.~Moore, Five bits of timing on a three-frame beat: one generation of matter as a word, in preparation (2026).
+\bibitem{Paper7} E.~Moore, Three copies of every word and one read: the democratic mass matrix on a tripled walk, in preparation (2026).
+\bibitem{rec} CIRISHolon repository, \url{https://github.com/CIRISAI/CIRISHolon}: \path{conformance/omega/} and \path{conformance/unify/}, records and commits named in the text; campaigns as numbered in \path{CAMPAIGNS.md}.
+\bibitem{NC} M.~A.~Nielsen and I.~L.~Chuang, \emph{Quantum Computation and Quantum Information}, Cambridge University Press (2000), Section~8.3.
+\bibitem{Zeh} H.~D.~Zeh, On the interpretation of measurement in quantum theory, \emph{Found.\ Phys.} \textbf{1}, 69 (1970).
+\bibitem{Zurek81} W.~H.~Zurek, Pointer basis of quantum apparatus: into what mixture does the wave packet collapse?, \emph{Phys.\ Rev.\ D} \textbf{24}, 1516 (1981).
+\bibitem{Zurek82} W.~H.~Zurek, Environment-induced superselection rules, \emph{Phys.\ Rev.\ D} \textbf{26}, 1862 (1982).
+\bibitem{Zurek} W.~H.~Zurek, Decoherence, einselection, and the quantum origins of the classical, \emph{Rev.\ Mod.\ Phys.} \textbf{75}, 715 (2003).
+\bibitem{JZ} E.~Joos and H.~D.~Zeh, The emergence of classical properties through interaction with the environment, \emph{Z.\ Phys.\ B} \textbf{59}, 223 (1985).
+\bibitem{ZR} P.~Zanardi and M.~Rasetti, Noiseless quantum codes, \emph{Phys.\ Rev.\ Lett.} \textbf{79}, 3306 (1997).
+\bibitem{LCW} D.~A.~Lidar, I.~L.~Chuang and K.~B.~Whaley, Decoherence-free subspaces for quantum computation, \emph{Phys.\ Rev.\ Lett.} \textbf{81}, 2594 (1998).
+\bibitem{Wilson} K.~G.~Wilson, Quarks and strings on a lattice, in \emph{New Phenomena in Subnuclear Physics}, ed.\ A.~Zichichi, Plenum, New York (1977), Part~A, p.~69.
+\bibitem{Tsiokos} Tsiokos, Six Birds: foundations of emergence calculus, arXiv:2602.00134 (2026).
+\end{thebibliography}
+\end{document}

@@ -22,11 +22,19 @@ PROVED, for every unit axis `n`:
                          multiplied: reads compose, and never undo.
   * `read_one`           The read of strength `1` does nothing.
   * `read_symm`          A read is its own adjoint.
-  * `read_order`         With any self-adjoint travel, the adjoint of
-                         travel-then-read is read-then-travel WITH THE SAME READ.
-                         This is the step order of antimatter, for the whole
-                         class (`Locks.antiparticle_frame` is the group form).
+  * `read_order_adj`     For every travel `T` with adjoint `T'`, the adjoint of
+                         travel-then-read is the adjoint travel after THE SAME
+                         READ: `(R T)' = T' R`. This is the step order of
+                         antimatter, for the whole class and every travel
+                         (`Locks.antiparticle_frame` is the group form).
+  * `read_order`         Its case `T' = T`, a self-adjoint travel.
   * `read_contracts`     A read never lengthens a vector.
+  * `read_fixes_all`, `read_keeps_all`
+                         A read that fixes every vector, or keeps every length,
+                         has strength `1`.
+  * `read_never_undone`  No read of strength in `[0, 1]` is undone by another
+                         read, about the same axis or any other, unless both
+                         have strength `1`.
   * `flip_flip`, `flip_norm`
                          The half-turn about the axis is its own inverse and
                          keeps every length: it is reversible.
@@ -110,6 +118,15 @@ theorem read_order (n : Vec) (e : ℝ) (T : Vec → Vec)
     dot (read n e (T v)) w = dot v (T (read n e w)) := by
   rw [read_symm, hT]
 
+/-- **The other order, for every travel.** For any travel `T` with adjoint `T'`,
+    the adjoint of travel-then-read is the adjoint travel after the same read:
+    `(R T)' = T' R`. No condition on the travel or on the axis. `read_order` is
+    its case `T' = T`. -/
+theorem read_order_adj (n : Vec) (e : ℝ) (T T' : Vec → Vec)
+    (hT : ∀ v w, dot (T v) w = dot v (T' w)) (v w : Vec) :
+    dot (read n e (T v)) w = dot v (T' (read n e w)) := by
+  rw [read_symm, hT]
+
 /-- **What a read leaves alone.** For `e ≠ 1` the vectors a read fixes are
     exactly those along its axis. -/
 theorem read_fixes_iff (n : Vec) (e : ℝ) (he : e ≠ 1) (v : Vec) :
@@ -151,6 +168,73 @@ theorem read_contracts (n : Vec) (hn : dot n n = 1) (e : ℝ) (h0 : 0 ≤ e) (h1
   rw [h, hn]
   have he2 : 0 ≤ 1 - e ^ 2 := by nlinarith
   nlinarith [mul_nonneg he2 hc]
+
+/-- The unit vector along the `i`-th direction. -/
+def unit (i : Fin 3) : Vec := fun j => if j = i then 1 else 0
+
+theorem unit_self (i : Fin 3) : unit i i = 1 := by simp [unit]
+
+theorem dot_unit (n : Vec) (i : Fin 3) : dot n (unit i) = n i := by
+  fin_cases i <;> simp [dot, unit]
+
+theorem unit_dot_unit (i : Fin 3) : dot (unit i) (unit i) = 1 := by
+  fin_cases i <;> simp [dot, unit]
+
+/-- A read that fixes every vector has strength `1`. -/
+theorem read_fixes_all (n : Vec) (hn : dot n n = 1) (e : ℝ)
+    (h : ∀ v, read n e v = v) : e = 1 := by
+  have hc : ∀ i, e + (1 - e) * n i * n i = 1 := by
+    intro i
+    have hi := congrFun (h (unit i)) i
+    simp only [read, dot_unit, unit_self] at hi
+    linarith
+  have h0 := hc 0
+  have h1 := hc 1
+  have h2 := hc 2
+  simp only [dot] at hn
+  linear_combination (h0 + h1 + h2 - (1 - e) * hn) / 2
+
+/-- A read that keeps every length has strength `1`, for `0 ≤ e`. -/
+theorem read_keeps_all (n : Vec) (hn : dot n n = 1) (e : ℝ) (h0 : 0 ≤ e)
+    (h : ∀ v, dot (read n e v) (read n e v) = dot v v) : e = 1 := by
+  have hform : ∀ v, dot (read n e v) (read n e v)
+      = e ^ 2 * dot v v + (2 * e * (1 - e) + (1 - e) ^ 2 * dot n n) * dot n v ^ 2 := by
+    intro v
+    simp only [dot, read]
+    ring
+  have hc : ∀ i, e ^ 2 + (1 - e ^ 2) * n i ^ 2 = 1 := by
+    intro i
+    have hi := h (unit i)
+    rw [hform, hn, unit_dot_unit, dot_unit] at hi
+    linear_combination hi
+  have k0 := hc 0
+  have k1 := hc 1
+  have k2 := hc 2
+  simp only [dot] at hn
+  have hsq : e ^ 2 = 1 := by
+    linear_combination (k0 + k1 + k2 - (1 - e ^ 2) * hn) / 2
+  nlinarith [hsq]
+
+/-- **Reads never undo.** If a read about `n` followed by a read about `m`, each
+    of strength in `[0, 1]`, gives back every vector, both strengths are `1`: no
+    read of the class is undone by another, about the same axis or any other.
+    Each read is a contraction (`read_contracts`), so the first must keep every
+    length, and a read that keeps every length is no read. -/
+theorem read_never_undone (n m : Vec) (hn : dot n n = 1) (hm : dot m m = 1)
+    (e e' : ℝ) (he0 : 0 ≤ e) (he1 : e ≤ 1) (he0' : 0 ≤ e') (he1' : e' ≤ 1)
+    (h : ∀ v, read m e' (read n e v) = v) : e = 1 ∧ e' = 1 := by
+  have hkeep : ∀ v, dot (read n e v) (read n e v) = dot v v := by
+    intro v
+    have a := read_contracts n hn e he0 he1 v
+    have b := read_contracts m hm e' he0' he1' (read n e v)
+    rw [h v] at b
+    linarith
+  have he : e = 1 := read_keeps_all n hn e he0 hkeep
+  refine ⟨he, read_fixes_all m hm e' ?_⟩
+  intro v
+  have := h v
+  rw [he, read_one] at this
+  exact this
 
 /-- The half-turn is its own inverse. -/
 theorem flip_flip (n : Vec) (hn : dot n n = 1) (v : Vec) : flip n (flip n v) = v := by

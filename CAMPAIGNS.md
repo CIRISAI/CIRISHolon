@@ -130,7 +130,8 @@ The sources are opened in
     host-written table of up to 128 modes and 4,096 states, and scales the moving read's width, in the referee's
     bits and the lane's: the pin file's 1,156,876 bytes regenerate byte for byte on the kernel and on the device,
     10,368 reads are bit-equal at three width scales, and 14 of 14 kernel plants, 4 of 4 referee plants and the
-    lane's plant are convicted. Amendment 2, the operator-form read kind, is building as one certified step.
+    lane's plant are convicted. Amendment 2, the operator-form read kind, is built (`55bd3404`): every gate green, 14 of 15 plants caught, and
+    the fifteenth restaked by amendment 3 (below).
   - **Lane R** (`kernel/s1x-build`): certified with the device, outcome (a) (`engine/kernel/S1X_RESULTS.md`,
     `7123266b`). It is a block lane in WebAssembly and on the GPU, bit for bit with its referee: the moving read's
     15,904 records read through the kernel as the record prints them, every one equal on the device bit for bit,
@@ -144,8 +145,20 @@ The sources are opened in
   - **TS** (`kernel/ts-build`): steps 1 and 2 certified (`219764a9`): the referee reproduces the frozen instrument
     with 0 differences, its bars are met at `2.2e-4` of the bar, and three plants are caught. The kernel step is
     building.
-  Next: TS's outcome letter, the two amendment steps left (WC 2, lane R 6), each tier's host for the stake's
-  rows (`one_read1/RUN_PLAN.md`, section 6), then the read.
+  The three hosts that print the stake's rows are written and dry-run off every staked point (WC: 1,403,810 calls
+  replayed on the referee, 0 differing; lane R: 249,363, 0 differing; TS on its referee; `omega/one-read1-run`
+  `1983a96d`, `omega/one-read1-hosts` `51ddc6b0`). Amendment 5 (`ONE_READ1_AMEND5.md`, on main), committed alone
+  before any tier read, fixes the hosts' five choices, binds each tier's rows to that tier's own certified kernel
+  by sha256, fixes the order of the read (tier by tier as each letter lands, each output committed before the
+  next, the branches read once) and corrects one citation in a scope note (the four placements `0.2173` to
+  `0.7832` are KERNEL-READ-2's beat K row). **The read has begun: lane R's rows are being read on its certified
+  kernel** (about 260 million calls, each replayed on the referee before a row is printed; its call logs kept
+  outside git under `ONE_READ1_RULING_LOGS.md` on `omega/one-read1-hosts`). WC's amendment 3
+  (`SPEC_WC_AMEND3.md`, `69bb24a6`) restakes amendment 2's one uncaught plant on matrices with all nine entries
+  nonzero, landed on the referee (the two groupings differ in 56.37 % of held applications; planted pins differ in
+  60 of 60 runs), and is building. TS's kernel is built and its pins written; its kernel gates are running.
+  Next: lane R's rows and its amendment 6 letter, WC's amendment 2 letter, TS's kernel, device steps and letter,
+  each tier's rows as its letters land, then the stake's branches, read once.
 - **80. The heavy states from a late start.** Deliverable: the walk started at a bath temperature of `4.8e15` GeV with
   no heavy states present, and the excess it leaves (with campaign 74). The excess is fixed near one-eighth of the
   heavy mass.
@@ -310,9 +323,11 @@ The sources are opened in
   zero (`4.7e-13` against `1.4e-11`). Six gates green, each with its plant convicted. So a drifting read of one
   strength gives three equal masses over a whole cycle at every drift period: candidate B7 gives no hierarchy, as
   the stake predicted. Four candidates are closed: B7 by this run, and B1 (at the front speed), B2 and B3 on paper
-  from committed records. Next: the second read on another copy (D8), whose order gate takes its plant from the
-  referee in kernel mode under amendment 2; the turned-axis line reads through lane R's `sxr_axis` (SPEC_S1X
-  amendment 6, frozen at `845d1195` on `kernel/s1x-build`). Later: the fine step, a copy split below the read's
+  from committed records. Next: the second read on another copy (D8). Amendment 2 (`BREAK_RANK_ONE1_AMEND2.md`, on main), committed alone
+  before any read of D8, takes the order gate's plant from the referee in kernel mode, landed off the campaign's
+  point at `3.2e3` times the bar in 540 of 540 modes; an amendment 3 binds D8's reader and is being drafted. The
+  turned-axis line reads through lane R's `sxr_axis` (SPEC_S1X amendment 6, frozen at `845d1195` on
+  `kernel/s1x-build`, its kernel half green at `216f35f6`, its device gate running). Later: the fine step, a copy split below the read's
   rate, and the fate of the two uncoupled heavy copies.
 - **135. The quark mixing.** The frame has no free parameter, so the mixing angles and the CP phase of the quarks
   are owed as a derivation; nothing on the record computes them. At rank one, up and down are aligned because it is

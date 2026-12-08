@@ -890,6 +890,32 @@ fn g4() {
     println!("  |Gamma_1 - 1.194707e-1|: {:.3e} to {:.3e}", (gmin - 1.194707e-1).abs(), (gmax - 1.194707e-1).abs());
 }
 
+/// WC amendment 1's binding of its `k` lists: FNV-1a 64 over the f64 bits (little-endian bytes) of NODES45's and HELD108's `k`
+/// triples in state order.
+fn kdigest() {
+    let fnv = |ks: &[[f64; 3]]| -> u64 {
+        let mut h: u64 = 0xcbf29ce484222325;
+        for k in ks {
+            for x in k {
+                for b in x.to_bits().to_le_bytes() {
+                    h ^= b as u64;
+                    h = h.wrapping_mul(0x100000001b3);
+                }
+            }
+        }
+        h
+    };
+    let mut n45 = nodes();
+    let dirs = [[1.0, 0.0, 0.0], [1.0 / 2f64.sqrt(), 1.0 / 2f64.sqrt(), 0.0], [1.0 / 3f64.sqrt(); 3]];
+    for e in dirs {
+        for q in [0.05, 0.1, 0.2] {
+            n45.push(e.map(|x| x * q));
+        }
+    }
+    let h108: Vec<[f64; 3]> = held_list(32, Plant::None, TH).iter().map(|m| m.k).collect();
+    println!("NODES45 k digest {:016x} ({} triples); HELD108 k digest {:016x} ({} triples)", fnv(&n45), n45.len(), fnv(&h108), h108.len());
+}
+
 fn records() {
     let u = f64::EPSILON / 2.0;
     let ef = 32.0 * u; // one application of either form: per component, relative to max |f| (section 2 of amendment 1)
@@ -1018,6 +1044,9 @@ fn main() {
     }
     if what == "g4" {
         g4();
+    }
+    if what == "kdigest" {
+        kdigest();
     }
     if what == "records" {
         records();

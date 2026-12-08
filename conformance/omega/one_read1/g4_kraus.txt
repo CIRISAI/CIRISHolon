@@ -1,0 +1,9 @@
+grace-sched: 214010-b742d6 queued: holon:ONE-READ g4 kraus, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 214010-b742d6 running (cap 5.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-oneread/release/examples/one_read1 g4
+=== G4: AS1 at L = 12, place 0, d = +3, channel (a) through kraus(P_on s_n, 2 e^-h - 1); 8 distinct Kraus pairs
+  modes off the cone 1296; the read's class 0
+  AS1 (iii) through kraus: (Gamma, 0, 0) on 1296 of 1296; Gamma_1 in [1.194707120e-1, 1.194707120e-1]; largest |Gamma| of the other two classes 3.341e-13
+  banked: 1296 of 1296; Gamma_1 1.194707e-1 (printed to 7 figures; stake G4 bar 5e-8 absolute); others at most 3.248e-13 (bar 3.543e-13)
+  |Gamma_1 - 1.194707e-1|: 1.197e-8 to 1.197e-8
+REFEREE GATES (g4): PASS
+grace-sched: 214010-b742d6 done: rc 0, 222 s, need 0 GB (memory.peak 0.01, estimate 4)

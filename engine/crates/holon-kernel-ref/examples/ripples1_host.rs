@@ -1773,6 +1773,19 @@ fn main() {
             for r in &ar {
                 w.extend(r.iter().map(|x| x.to_bits()));
             }
+            // ruling 5: the same first 2^10 summands of every pinned bsum family at block size four, 256 records each
+            let mut r5: Vec<[f64; 16]> = Vec::new();
+            for r in &recs {
+                for blk in 0..256 {
+                    let mut x = *r;
+                    x[15] = 2.0 + 64.0 * blk as f64;
+                    r5.push(x);
+                }
+            }
+            w.extend([1u64, 0, 3, r5.len() as u64]);
+            for r in &r5 {
+                w.extend(r.iter().map(|x| x.to_bits()));
+            }
             let b: Vec<u8> = w.iter().flat_map(|x| x.to_le_bytes()).collect();
             std::fs::write(&a[2], b).unwrap();
             println!("ripples1_host bitjobs: {} bsum pins, {} absum pins", recs.len(), ar.len());
@@ -1907,6 +1920,28 @@ fn main() {
             let ok = eval_log(&a[2], &mut log, &mut out);
             print!("{out}");
             std::process::exit(if ok { 0 } else { 1 });
+        }
+        Some("ruling5") => {
+            // ruling 5, RIPPLES-1: per pinned family, the referee's count of the 256 aligned groups of its first 2^10 summands that
+            // round differently under (s0 + (s1 + s2)) + s3; and, given the comparator's differing records of the planted device,
+            // whether G-BIT turns red on an added pin of every family whose count is not zero
+            let pow3 = rc::pow3_table();
+            let jobs = words(&a[2]);
+            let n0 = jobs[3] as usize;
+            let fam: Vec<[f64; 16]> = (0..n0).map(|i| { let mut r = [0.0; 16]; for j in 0..16 { r[j] = f64::from_bits(jobs[4 + 16 * i + j]); } r }).collect();
+            let differ: std::collections::HashSet<usize> = a.get(3).map(|f| std::fs::read_to_string(f).unwrap().lines().filter_map(|l| l.trim().parse().ok()).collect()).unwrap_or_default();
+            let n_alias = jobs[4 + 16 * n0 + 3] as usize;
+            let base5 = n0 + n_alias; // the added records' first index in the comparator's order
+            let (mut nonzero, mut convicted, mut differ_b10) = (0usize, 0usize, 0usize);
+            for (fi, r) in fam.iter().enumerate() {
+                let t: Vec<f64> = (0..1024).map(|i| { let mut x = *r; x[15] = 0.0 + 64.0 * i as f64; eval_c(&Kernel, 3, &x, &pow3).unwrap()[0] }).collect();
+                let cnt = (0..256).filter(|g| { let (a0, a1, a2, a3) = (t[4 * g], t[4 * g + 1], t[4 * g + 2], t[4 * g + 3]); ((a0 + a1) + (a2 + a3)).to_bits() != ((a0 + (a1 + a2)) + a3).to_bits() }).count();
+                let red = (0..256).any(|b| differ.contains(&(base5 + 256 * fi + b)));
+                if differ.contains(&fi) { differ_b10 += 1; }
+                if cnt > 0 { nonzero += 1; if red { convicted += 1; } }
+                println!("family {fi} (L {} d {},{},{} p {} state {} vertex {}): {cnt} of 256 groups round differently; added pins red: {red}", r[0], r[4], r[5], r[6], r[7], r[8], r[9]);
+            }
+            println!("ruling 5, RIPPLES-1: {} families, {nonzero} with a nonzero count, {convicted} of them red on an added pin; the 2^10 pins red on {differ_b10} families (control): G-BIT-P {}", fam.len(), if nonzero == 0 { "MISSED (every count zero)" } else if convicted == nonzero { "CAUGHT" } else { "MISSED" });
         }
         Some("replay") => std::process::exit(if replay(&a[2], &a[3], threads) { 0 } else { 1 }),
         _ => {

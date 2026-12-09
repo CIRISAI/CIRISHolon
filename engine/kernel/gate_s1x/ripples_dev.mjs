@@ -1,6 +1,6 @@
 // G-BIT for the RIPPLES hosts (RIPPLES-1 G-BIT, RIPPLES-2 G-BIT; ruling 1 item 2 for G-BIT-P): every record of a job file (tag 1
 // batches of one lane) run on the device unit and on the certified kernel, equal in all 48 outputs and with no guard flag, EXACT.
-// usage: node ripples_dev.mjs <jobs.bin> <device binary> <C|D> <workdir> [block grid launches]
+// usage: node ripples_dev.mjs <jobs.bin> <device binary> <C|D> <workdir> [block grid launches] [--differ-out <file>]
 // The device call itself runs inside engine/kernel/gate_s1x/gpu_run.sh (the scheduler and the device lock): this script is
 // invoked as that command.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -10,7 +10,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const [jobsPath, devBin, laneS, work, blk = '256', grid = '0', launches = '1'] = process.argv.slice(2);
+const pos = process.argv.slice(2).filter((x, i, a) => !x.startsWith('--') && !(i > 0 && a[i - 1] === '--differ-out'));
+const [jobsPath, devBin, laneS, work, blk = '256', grid = '0', launches = '1'] = pos;
 const lane = laneS === 'C' ? 0 : 1;
 mkdirSync(work, { recursive: true });
 const wasm = readFileSync(join(here, '..', 'kernel.wasm'));
@@ -64,6 +65,8 @@ recs.forEach(([fn], i) => {
   if (O[49 * i + 48] !== 0n) flags++;
   if (!same) { differ++; byFn[f][1]++; }
 });
+const di = process.argv.indexOf('--differ-out');
+if (di > 0) { const L = []; recs.forEach((_, i) => { let d = false; for (let j = 0; j < 48; j++) if (O[49 * i + j] !== kout[i][j]) d = true; if (d) L.push(i); }); writeFileSync(process.argv[di + 1], L.join('\n') + '\n'); }
 console.log(`G-BIT lane ${laneS}: ${recs.length} records, ${differ} differ from the kernel in bits, ${flags} guard flags; by fn ${JSON.stringify(byFn)}; device ${devBin}`);
 console.log(differ === 0 && flags === 0 ? 'G-BIT GREEN' : 'G-BIT RED');
 process.exit(differ === 0 && flags === 0 ? 0 : 1);

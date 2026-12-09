@@ -5,7 +5,9 @@
 // audit), s0 = FNV-1a of the spec's base record mod 1009. The Rust referee then replays every block (ripples1_host replay) before
 // any row is formed. Nothing here forms a slope or a branch.
 //
-// usage: node ripples_po.mjs <specs.tsv> <outdir> (--device <sxc binary> | --kernel) [--chunk <records>]
+// usage: node ripples_po.mjs <specs.tsv> <outdir> (--device <sxc binary> | --kernel | --finish) [--chunk <records>]
+//   --device runs only the device chunks (the step inside gpu_run.sh's lock) and leaves them in <outdir>/chunk_*.bin;
+//   --finish (outside the lock) reads the chunks, runs the kernel audit and the sxc_pairsum combination, writes the outputs.
 //   specs.tsv: tag L d0 d1 d2 p state vertex rule par0 par1 par2 skip0   (tab separated; '#' lines ignored)
 //   writes <outdir>/blocks.bin (per spec in order: nblk x (O0, O1) as u64) and <outdir>/results.tsv
 //   On the device this script runs inside engine/kernel/gate_s1x/gpu_run.sh (the scheduler and the device lock).
@@ -20,8 +22,9 @@ const argv = process.argv.slice(2);
 const opt = (n, d) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : d; };
 const [specPath, outDir] = argv;
 const DEV = opt('--device');
+const FINISH = argv.includes('--finish');
 const CH = +opt('--chunk', String(1 << 18));
-if (!DEV && !argv.includes('--kernel')) { console.error('ripples_po: --device <sxc> or --kernel'); process.exit(2); }
+if (!DEV && !FINISH && !argv.includes('--kernel')) { console.error('ripples_po: --device <sxc>, --kernel or --finish'); process.exit(2); }
 mkdirSync(outDir, { recursive: true });
 const wasm = readFileSync(join(here, '..', 'kernel.wasm'));
 const CERT = '60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9';
@@ -79,7 +82,7 @@ function pairsumAll(vals) {
 const res = specs.map((s) => ({ o0: new BigUint64Array(s.nblk), o1: new BigUint64Array(s.nblk) }));
 let badDev = 0, flags = 0;
 const t0 = Date.now();
-if (DEV) {
+if (DEV || FINISH) {
   // all records of all specs, in order, in chunks of CH
   const total = specs.reduce((a, s) => a + s.nblk, 0);
   let si = 0, bi = 0;
@@ -101,6 +104,9 @@ if (DEV) {
     if (existsSync(cpath)) {
       const cb = readFileSync(cpath);
       O = new BigUint64Array(cb.buffer, cb.byteOffset, cb.length / 8);
+    } else if (FINISH) {
+      console.error(`ripples_po --finish: chunk ${c0 / CH} is missing; run --device first`);
+      process.exit(3);
     } else {
       const fin = join(outDir, 'dev_in.bin'), fout = join(outDir, 'dev_out.bin');
       writeFileSync(fin, new Uint8Array(inb.buffer));
@@ -128,6 +134,10 @@ if (DEV) {
     }
     process.stderr.write(`ripples_po: device chunk ${c0 / CH + 1} of ${Math.ceil(total / CH)} (${m} records), ${((Date.now() - t0) / 1000).toFixed(0)} s\n`);
   }
+  if (DEV) {
+    console.log(`ripples_po --device: ${total} records in ${Math.ceil(total / CH)} chunks, device nonzero outputs ${badDev}, guard flags ${flags}, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+    process.exit(badDev === 0 && flags === 0 ? 0 : 1);
+  }
 } else {
   specs.forEach((s, si) => {
     const out = kernelRecs(Array.from({ length: s.nblk }, (_, b) => rec(s, b)));
@@ -140,7 +150,7 @@ const lines = ['#tag\tL\td\tp\tstate\tvertex\trule\tpar\tskip0\tS\tP\tnblk\tfnv_
 specs.forEach((s, si) => {
   const r = res[si];
   let aud = 0, adiff = 0;
-  if (DEV) {
+  if (FINISH) {
     const s0 = Number(fnvWords(s.base.map(bitsOf)) % 1009n);
     const idx = [];
     for (let b = s0; b < s.nblk; b += 1009) idx.push(b);
@@ -158,5 +168,5 @@ specs.forEach((s, si) => {
 closeSync(fd);
 writeFileSync(join(outDir, 'results.tsv'), lines.join('\n') + '\n');
 for (const f of readdirSync(outDir)) if (/^chunk_\d+\.bin$/.test(f)) unlinkSync(join(outDir, f));
-console.log(`ripples_po: ${specs.length} specs, ${res.reduce((a, r) => a + r.o0.length, 0)} records on ${DEV ? 'the device' : 'the kernel'}, device nonzero outputs ${badDev}, guard flags ${flags}, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+console.log(`ripples_po: ${specs.length} specs, ${res.reduce((a, r) => a + r.o0.length, 0)} records on ${FINISH ? 'the device' : 'the kernel'}, device nonzero outputs ${badDev}, guard flags ${flags}, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 process.exit(badDev === 0 && flags === 0 ? 0 : 1);

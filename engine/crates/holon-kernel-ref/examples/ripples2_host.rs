@@ -552,6 +552,19 @@ fn main() {
         std::process::exit(2);
     }
     let (mode, phase, file) = (a[1].as_str(), a[2].as_str(), a[3].as_str());
+    if mode == "ruling5" {
+        // ruling 5, RIPPLES-2: the referee's count of the j = 3 tree's groups that round differently; G-BIT-P convicts when the
+        // planted device's differing records (the comparator's list, file) include an added pin (the last 256 records)
+        let t = rd::kernel_table(0);
+        let (terms, _, _, _) = rd::dsum_terms(&t, 3, 3, 0, 1024);
+        let cnt = (0..256).filter(|g| { let x = &terms[4 * g..4 * g + 4]; ((x[0] + x[1]) + (x[2] + x[3])).to_bits() != ((x[0] + (x[1] + x[2])) + x[3]).to_bits() }).count();
+        let total: usize = phase.parse().unwrap();
+        let d: Vec<usize> = std::fs::read_to_string(file).unwrap().lines().filter_map(|l| l.trim().parse().ok()).collect();
+        let added = d.iter().filter(|&&i| i >= total - 256).count();
+        let old = d.iter().filter(|&&i| i < total - 256).count();
+        println!("ruling 5, RIPPLES-2: the j = 3 tree, {cnt} of 256 groups round differently; the planted device differs on {added} of the 256 added pins and on {old} of the {} other pins (control): G-BIT-P {}", total - 256, if cnt == 0 { "MISSED (count zero)" } else if added > 0 { "CAUGHT" } else { "MISSED" });
+        return;
+    }
     let raw = arg(&a, "--raw").map(|p| read_raw(&p));
     let qread = |r: &Raw| -> Vec<f64> { r.p.iter().map(|&p| p * (1.0 - p)).collect() };
     let pctl_q = |r: &Raw| -> Vec<f64> { r.pctl.iter().map(|&p| p * (1.0 - p)).collect() };
@@ -692,6 +705,8 @@ fn main() {
             for j in 1..6u32 {
                 jobs.push(Job::Batch { lane: 1, f: 4, recs: vec![rec(&[0.0, j as f64, r.p[j as usize - 1], 0.0, 1024.0, 0.0])] });
             }
+            // ruling 5: the j = 3 tree's first 2^10 strings at block size four, 256 records
+            jobs.push(Job::Batch { lane: 1, f: 2, recs: (0..256).map(|b| rec(&[3.0, 3.0, 0.0, 0.0, b as f64, 2.0])).collect() });
         }
         "branches" | "p-h1" | "p-a1" => {}
         _ => {

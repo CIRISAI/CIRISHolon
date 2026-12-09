@@ -398,6 +398,10 @@ The sources are opened in
   PRICE-FORM-1's record, and the step ratio there is `0.758` against the staked `1/8`, so the grid's read is which
   setting of the point rule carries the slow approach. Next: PRICE-FORM-2's grid on the GPU, its records committed
   as they are produced, then the amendment that takes that setting to its limit.
+  The stake and its amendment 1 are on main (2026-12-09). WORKLOADS-1 read the grid's launches: the host's round
+  trip is `0.03 %` of a launch of 8,192 records, and splitting those records over 2, 4 or 16 launches loses `49 %`,
+  `75 %` and `94 %` of the card, so the grid runs at 8,192 records a launch or more. Owed before the grid: the
+  stake's misfits amendment.
 - **129. The keystone: three copies and one read (KEYSTONE-1).** Two runs read together. THREE-FAMILIES-1 is read:
   every staked count holds and the outcome is T, 27 identical cosets; the screw is colour, no second threefold
   exists with a constant matrix, and the three-times-finer walk holds three identical copies with the same charges.
@@ -478,6 +482,10 @@ The sources are opened in
   turned-axis line reads through lane R's `sxr_axis` (SPEC_S1X amendment 6, frozen at `845d1195` on
   `kernel/s1x-build`, its kernel half green at `216f35f6`, its device gate running). Later: the fine step, a copy split below the read's
   rate, and the fate of the two uncoupled heavy copies.
+  **The three is forced** (2026-12-09, `conformance/unify/FORCED_THREE.md`, `lean/CIRISHolon/ForcedThree.lean`): a
+  frame moves the front three cells along colour's axis, one for each direction; a step of three cells is a lattice
+  three times finer (the frame at mode `3k` is the driven frame at three); and on that walk each class of sites
+  carries an exact copy of the walk. The keystone's factor three is the walk's own.
 - **135. The quark mixing.** The frame has no free parameter, so the mixing angles and the CP phase of the quarks
   are owed as a derivation; nothing on the record computes them. At rank one, up and down are aligned because it is
   the same read, so the mixing is zero until rank one is broken: the mixing is a property of the breaking, read
@@ -534,6 +542,19 @@ The sources are opened in
 
 ### The speed of light
 
+- **140. Where batching the walk's steps pays (WORKLOADS-1).** Read 2026-12-09
+  (`conformance/omega/WORKLOADS1_RESULTS.md`; stake frozen after one blind review, seven gates and seven plants, every
+  timing a median with its spread). The ceiling of a gain is the share of a step spent on exchange, record or launch.
+  Keeping every bit of the answer: the box lane spends `87 %` to `94 %` of a frame on its per-frame checkpoint, and
+  its halo refresh is `0.1 %` to `0.5 %`, so the gain is in the checkpoint's cadence and not in a deeper halo; the
+  chip instrument's record is `21 %` to `27 %`; launches split below the card's saturation lose `49 %` to `94 %`;
+  the vector, fold and two-site kernels spend `13 %` to `57 %` on the round trip to the host; the mesh's halo
+  exchange is `19 %` to `29 %`. Changing the answer by a stated approximation: the water runs spend `89 %` to
+  `99.6 %` in the three-body force. The driven slab's extra step costs `0.20` to `0.28` of a plain tick on one CPU
+  core with the whole ring driven and the ring inside its first cache, `1.26` to `1.65` when the ring is larger than
+  that cache, and `1.07` to `1.40` on the GPU lanes. Every gain here is batching in time, credited
+  (`PRIOR_ART.md` C50, C52 to C54). Next: the box lane's checkpoint at a stated cadence, by amendment to its
+  contract when the lane is bound.
 - **44. LORENTZ2: the term that sets `kappa = 0`.** No member of the photon family on its stable interval gives the
   electron and the photon one limiting speed at one loop; which term the frame's own rules allow does? Deliverable:
   a counterterm the frame allows, or a coupling of the fermion's hop to the record, staked with its `kappa` before
@@ -669,6 +690,9 @@ about any sample of material.
   its control; the echo against the fired share; the transmitted weight with the rotated control); then the
   switched-line bench (the hardware is the research lead's): the board's SPICE prediction against the walk's, its
   stake and its design.
+  WORKLOADS-1 (below, campaign 140) read the chip's record at `21 %` to `27 %` of a plain tick's cycles, and the
+  driven slab's extra step on other machines: `0.20` to `0.28` of a plain tick on a CPU core when the ring fits its
+  first cache, and above `1` on the GPU lanes.
 
 ### Cosmology and the horizon
 

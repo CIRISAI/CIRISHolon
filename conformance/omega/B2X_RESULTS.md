@@ -46,6 +46,26 @@ closed forms, at eight widths.
 
 K-GATE, K-STALE, K-COUNT: passed. Every count equals the count its gate states.
 
+**B2-BRIDGE's gate B0 on this kernel** (`B2_BRIDGE_AMEND2.md`, `f8bd76ce`, the lead session's ruling, kept by the research
+lead; run `B2_BRIDGE_B0_RUN.txt`). B0a, the part that never moves, is GREEN on the X2 kernel and joins XG0: 18 of 18
+digests EXACT (the pins json files, `pins.sha256`, `pins3n.sha256`, the S0 to S4, S1P and S1R results, `b2/b2.wasm`,
+`b2/85_barrington2.wat`), B2 isolated from `src/`, and the kernel gates B0 runs pass. P-B0a (one bit of a copy of `b2.wasm`)
+is CONVICTED. B0b, the part recorded per kernel, printed on both kernels:
+
+| file | lanes kernel as forked (`4978dce7`) | with X2 built in (`d08ca92b`) |
+|---|---|---|
+| `kernel.wasm` | `60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9` | `889e70220bd08b8998a05e8ca3a7f2b8928ed5d0101e5f012b69bc241feee40d` |
+| `pins3.sha256` | `b8c64ebc45c353aa...` | `b8c64ebc45c353aa...` |
+| `pins1r.sha256` | `9257ac6e64d896f6...` | `9257ac6e64d896f6...` |
+| `pins3p.sha256` | `c6a258de98db7a4a...` | `c6a258de98db7a4a...` |
+| `pins2.sha256` | `c099fffaedfaa3a0...` | `c099fffaedfaa3a0...` |
+| `pins4.sha256` | `69f6d3abfd65acd2...` | `69f6d3abfd65acd2...` |
+| `pinsl1.sha256` | `f3811d550847d235...` | `f3811d550847d235...` |
+
+The six sums files are unchanged on this fork; their pins json and table source lines verify on disk, 12 of 12, and P-B0b
+(one hex digit changed in a copy) is CONVICTED. Their `kernel.wasm` line reads `35fa0825...`, written at lane M's steps; it is
+rewritten once, at the join of the forks, by the join's own record.
+
 ## Lines
 
 **LX2: LX2-CARRIED.** The 128 columns are 8 widths x 4 generators x 4 basis probes.

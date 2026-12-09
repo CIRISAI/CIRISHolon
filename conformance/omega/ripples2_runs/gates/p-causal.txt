@@ -1,0 +1,8 @@
+ripples_run: kernel 60a466815a693614..., 90 calls, 10240 records, 0 refused, 0.0 s
+plant run: not replayed (a plant is not a read)
+log sha256 9d987aaa023186032e5f449822f77b5893946235366b62f410c11756205d213c, kernel sha256 60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9
+G-CAUSAL W-SHARP (planted: tier 3 read at frame 6) RED: tiers 3 .. 5 carry zero variance: false; Delta^2 at the period's ends 5.949742e-3, 8.458641e-2 against tiers 1 and 2 alone 4.284783e-4, 1.077807e-2 (relative 9.28e-1, 8.73e-1; bar 1e-10); the closed form's slope 2.9355 (edge 1.5)
+G-CAUSAL W-GAUSS (planted: tier 3 read at frame 6) RED: tiers 3 .. 5 carry zero variance: false; Delta^2 at the period's ends 1.156847e-1, 2.032749e-1 against tiers 1 and 2 alone 1.730323e-2, 2.023789e-1 (relative 8.50e-1, 4.41e-3; bar 1e-10); the closed form's slope 2.2385 (edge 1.5)
+G-CAUSAL W-POISSON (planted: tier 3 read at frame 6) RED: tiers 3 .. 5 carry zero variance: false; Delta^2 at the period's ends 2.488387e-2, 1.237175e-1 against tiers 1 and 2 alone 3.087552e-3, 4.400155e-2 (relative 8.76e-1, 6.44e-1; bar 1e-10); the closed form's slope 2.4184 (edge 1.5)
+G-CAUSAL W-ROOT (planted: tier 3 read at frame 6) RED: tiers 3 .. 5 carry zero variance: false; Delta^2 at the period's ends 2.018134e-4, 2.719721e-3 against tiers 1 and 2 alone 2.018050e-5, 3.606489e-4 (relative 9.00e-1, 8.67e-1; bar 1e-10); the closed form's slope 2.6244 (edge 1.5)
+G-CAUSAL W-TOPHAT (planted: tier 3 read at frame 6) RED: tiers 3 .. 5 carry zero variance: false; Delta^2 at the period's ends 6.435200e-3, 1.737504e-1 against tiers 1 and 2 alone 4.322734e-4, 1.167138e-2 (relative 9.33e-1, 9.33e-1; bar 1e-10); the closed form's slope 3.0000 (edge 1.5)

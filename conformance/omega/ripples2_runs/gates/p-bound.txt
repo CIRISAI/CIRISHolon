@@ -1,0 +1,4 @@
+ripples_run: kernel 60a466815a693614..., 8 calls, 3 records, 0 refused, 0.5 s
+plant run: not replayed (a plant is not a read)
+log sha256 9cea24bb7d81b54a6c3b1c7abf9496e667f74cae9da8729843c2d231d1b762e6, kernel sha256 60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9
+G-BOUND (planted: the turn removed, base 1) RED: p_4 0.044062, p_5 0.016550 against 1/6; the plant convicts when RED

@@ -674,6 +674,25 @@ fn main() {
                 }
             }
         }
+        "bit" => {
+            // G-BIT's pins (the stake): the digit sums for j = 1 .. 4 in full and the first 2^10 strings of j = 5 (blocks of 2^10,
+            // the device's largest b), the spectrum at 64 momenta per window (both forms), the first 2^10 draws of each tier
+            let r = raw.as_ref().expect("--raw");
+            for j in 1..=5u32 {
+                let blocks = if j == 5 { 1 } else { 18u64.pow(j).div_ceil(1024) };
+                jobs.push(Job::Batch { lane: 1, f: 2, recs: (0..blocks).map(|b| rec(&[j as f64, 3.0, 0.0, 0.0, b as f64, 10.0])).collect() });
+            }
+            let q = qread(r);
+            let n = dirs1024()[517];
+            for form in [0u32, 1] {
+                for w in 0..NWIN {
+                    jobs.push(Job::Batch { lane: 1, f: 3, recs: (0..64).map(|i| spec_rec(w, form, kper(i), n, &q, -1)).collect() });
+                }
+            }
+            for j in 1..6u32 {
+                jobs.push(Job::Batch { lane: 1, f: 4, recs: vec![rec(&[0.0, j as f64, r.p[j as usize - 1], 0.0, 1024.0, 0.0])] });
+            }
+        }
         "branches" | "p-h1" | "p-a1" => {}
         _ => {
             eprintln!("unknown phase {phase}");

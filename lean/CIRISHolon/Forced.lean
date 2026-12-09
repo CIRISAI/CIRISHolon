@@ -459,4 +459,162 @@ theorem sixteen_encodings_agree :
       = (locksCharges : Multiset ℚ) := by
   decide!
 
+/-! ## Paper 5's remaining finite statements -/
+
+/-- The number of weak bits on, paper 5's `n = w₁ + w₂`. -/
+def weakCount (w : Word) : ℕ := w.2.2.2.1.toNat + w.2.2.2.2.toNat
+
+/-- **Every pattern of frames before a read is a run from a start** (paper 5,
+    Lemma l:interval). `frameRun p m` is the set of the `m` frames from `p` on, cyclically. -/
+def frameRun (p : Fin 3) (m : Fin 4) : Fin 3 → Bool := fun i => decide ((i - p : Fin 3).val < m.val)
+
+set_option maxRecDepth 100000 in
+theorem pattern_is_run :
+    (∀ s : Fin 3 → Bool, ∃ p : Fin 3, ∃ m : Fin 4, frameRun p m = s ∧
+      m.val = (s 0).toNat + (s 1).toNat + (s 2).toNat) ∧
+    (∀ (p p' : Fin 3) (m : Fin 4), (m = 1 ∨ m = 2) → frameRun p m = frameRun p' m → p = p') ∧
+    (∀ p : Fin 3, frameRun p 0 = frameRun 0 0 ∧ frameRun p 3 = frameRun 0 3) ∧
+    (∀ (p : Fin 3) (m : Fin 4) (i : Fin 3), frameRun (p + 1) m i = frameRun p m (i - 1)) := by
+  refine ⟨by decide, by decide, by decide, by decide⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 4000000 in
+/-- **The charge of Baez and Huerta's code** (paper 5, Prop. p:bh). With
+    `(u, d, r, g, b) = (w₁, w₂, 1 - s₁, 1 - s₂, 1 - s₃)`, six times the charge is
+    `6 u - 2 (r + g + b)`, and a word is allowed exactly when its grade `(3 - m) + n` is
+    even. -/
+theorem bh_charge :
+    (∀ w : Word, charge6 w = 6 * (w.2.2.2.1.toNat : ℤ)
+      - 2 * ((1 - (w.1.toNat : ℤ)) + (1 - (w.2.1.toNat : ℤ)) + (1 - (w.2.2.1.toNat : ℤ)))) ∧
+    (∀ w : Word, Allowed w ↔ Even ((3 - stepCount w) + weakCount w)) := by
+  refine ⟨by decide, by decide⟩
+
+/-- Sum over the allowed words of a real function, written out. -/
+theorem sum_allowed (f : Word → ℝ) :
+    (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), f w) =
+      ∑ w : Word, if Allowed w then f w else 0 := by
+  rw [Finset.sum_filter]
+
+/-- **One condition for the abelian anomalies** (paper 5, Prop. p:affine). For
+    `Y = α m + β n + γ` and `L = 3 α + 2 β + 2 γ`: `Σ Y = 8 L`, over the doublets `4 L`,
+    over the coloured words `6 L`, and `L = 0` gives `Σ Y³ = 0`; so (A1) to (A4) hold
+    together exactly when `L = 0`. -/
+theorem anomalies_affine (α β γ : ℝ) :
+    let Y : Word → ℝ := fun w => α * (stepCount w : ℝ) + β * (weakCount w : ℝ) + γ
+    let L := 3 * α + 2 * β + 2 * γ
+    (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Y w) = 8 * L ∧
+    (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w ∧ isospin4 w ≠ 0), Y w) = 4 * L ∧
+    (∑ w ∈ Finset.univ.filter
+      (fun w : Word => Allowed w ∧ stepCount w ≠ 0 ∧ stepCount w ≠ 3), Y w) = 6 * L ∧
+    (L = 0 → (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Y w ^ 3) = 0) ∧
+    (((∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Y w ^ 3) = 0 ∧
+      (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Y w) = 0 ∧
+      (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w ∧ isospin4 w ≠ 0), Y w) = 0 ∧
+      (∑ w ∈ Finset.univ.filter
+        (fun w : Word => Allowed w ∧ stepCount w ≠ 0 ∧ stepCount w ≠ 3), Y w) = 0) ↔ L = 0) := by
+  intro Y L
+  have h1 : (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Y w) = 8 * L := by
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, Y, L, stepCount,
+      weakCount, Allowed, sg, isospin4]
+    norm_num
+    ring
+  have h2 : (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w ∧ isospin4 w ≠ 0), Y w)
+      = 4 * L := by
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, Y, L, stepCount,
+      weakCount, Allowed, sg, isospin4]
+    norm_num
+    ring
+  have h3 : (∑ w ∈ Finset.univ.filter
+      (fun w : Word => Allowed w ∧ stepCount w ≠ 0 ∧ stepCount w ≠ 3), Y w) = 6 * L := by
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, Y, L, stepCount,
+      weakCount, Allowed, sg, isospin4]
+    norm_num
+    ring
+  have h4 : L = 0 → (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Y w ^ 3) = 0 := by
+    intro hL
+    have hγ : γ = -(3 * α + 2 * β) / 2 := by simp only [L] at hL; linarith
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, Y, stepCount,
+      weakCount, Allowed, sg, isospin4]
+    norm_num
+    rw [hγ]
+    ring
+  refine ⟨h1, h2, h3, h4, ?_, ?_⟩
+  · rintro ⟨-, hs, -, -⟩
+    rw [h1] at hs
+    linarith
+  · intro hL
+    exact ⟨h4 hL, by rw [h1, hL]; ring, by rw [h2, hL]; ring, by rw [h3, hL]; ring⟩
+
+/-- **The constant is a centring** (paper 5, Prop. p:centre). With `Q_c = b + m/3 + c` and
+    `Y_c = m/3 + n/2 + c`: `Σ Q_c = Σ Y_c = 16 (c + 1)`, the doublet and coloured sums of
+    `Y_c` are `8 (c + 1)` and `12 (c + 1)`, `Σ Y_c³ = 2 (c + 1) (8 (c + 1)² + 5)`, the mean
+    read time is `1`, and each of (A1) to (A4) alone holds exactly when `c = -1`. -/
+theorem centring (c : ℝ) :
+    let Q : Word → ℝ := fun w => (w.2.2.2.1.toNat : ℝ) + (stepCount w : ℝ) / 3 + c
+    let Y : Word → ℝ := fun w => (stepCount w : ℝ) / 3 + (weakCount w : ℝ) / 2 + c
+    (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Q w) = 16 * (c + 1) ∧
+    (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Y w) = 16 * (c + 1) ∧
+    (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w ∧ isospin4 w ≠ 0), Y w)
+      = 8 * (c + 1) ∧
+    (∑ w ∈ Finset.univ.filter
+      (fun w : Word => Allowed w ∧ stepCount w ≠ 0 ∧ stepCount w ≠ 3), Y w) = 12 * (c + 1) ∧
+    (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Y w ^ 3)
+      = 2 * (c + 1) * (8 * (c + 1) ^ 2 + 5) ∧
+    (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w),
+      ((w.2.2.2.1.toNat : ℝ) + (stepCount w : ℝ) / 3)) / 16 = 1 ∧
+    ((∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Y w ^ 3) = 0 ↔ c = -1) ∧
+    ((∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Y w) = 0 ↔ c = -1) ∧
+    ((∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w ∧ isospin4 w ≠ 0), Y w) = 0
+      ↔ c = -1) ∧
+    ((∑ w ∈ Finset.univ.filter
+      (fun w : Word => Allowed w ∧ stepCount w ≠ 0 ∧ stepCount w ≠ 3), Y w) = 0 ↔ c = -1) := by
+  intro Q Y
+  have hQ : (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Q w) = 16 * (c + 1) := by
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, Q, stepCount,
+      Allowed, sg]
+    norm_num
+    ring
+  have hY : (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Y w) = 16 * (c + 1) := by
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, Y, stepCount,
+      weakCount, Allowed, sg]
+    norm_num
+    ring
+  have hD : (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w ∧ isospin4 w ≠ 0), Y w)
+      = 8 * (c + 1) := by
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, Y, stepCount,
+      weakCount, Allowed, sg, isospin4]
+    norm_num
+    ring
+  have hC : (∑ w ∈ Finset.univ.filter
+      (fun w : Word => Allowed w ∧ stepCount w ≠ 0 ∧ stepCount w ≠ 3), Y w) = 12 * (c + 1) := by
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, Y, stepCount,
+      weakCount, Allowed, sg]
+    norm_num
+    ring
+  have hY3 : (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Y w ^ 3)
+      = 2 * (c + 1) * (8 * (c + 1) ^ 2 + 5) := by
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, Y, stepCount,
+      weakCount, Allowed, sg]
+    norm_num
+    ring
+  have ht : (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w),
+      ((w.2.2.2.1.toNat : ℝ) + (stepCount w : ℝ) / 3)) / 16 = 1 := by
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, stepCount,
+      Allowed, sg]
+    norm_num
+  refine ⟨hQ, hY, hD, hC, hY3, ht, ?_, ?_, ?_, ?_⟩
+  · rw [hY3]
+    constructor
+    · intro h
+      have hpos : 0 < 8 * (c + 1) ^ 2 + 5 := by positivity
+      rcases mul_eq_zero.mp h with h' | h'
+      · rcases mul_eq_zero.mp h' with h'' | h''
+        · norm_num at h''
+        · linarith
+      · linarith
+    · intro h; rw [h]; ring
+  · rw [hY]; constructor <;> intro h <;> [linarith; (rw [h]; ring)]
+  · rw [hD]; constructor <;> intro h <;> [linarith; (rw [h]; ring)]
+  · rw [hC]; constructor <;> intro h <;> [linarith; (rw [h]; ring)]
+
 end CIRISHolon.Forced

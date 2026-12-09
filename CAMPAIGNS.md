@@ -601,8 +601,31 @@ about any sample of material.
   mode it is bit-exact with its twin and the driven slab is crossed in 128 ticks against 176 undriven (interior alone
   156, walls alone 157, a far block 176); free-running, it races, wrong in 65 % of cells with no drive, scaled by the
   load imbalance. `ChipLimits.lean` proves that one clock gives one onset and that neighbour-only reads keep the
-  light cone. Next: the switched-line bench (the hardware is the research lead's): the board's SPICE prediction
-  against the walk's, its stake and its design.
+  light cone.
+  Amendments 7 and 8 (2026-12-09, branch `omega/array-drive1-run`, record
+  `conformance/omega/array_drive1/discover/DIAL_FIRST.md`; every read is discovery under amendment 2 and counts as zero
+  until restaked). The earlier medium's wall between a driven block and the rest was not a bijection (it read one
+  publication twice and dropped another, and the weight drifted by up to `0.17`); medium W2 builds the block as
+  `Drive.lean`'s `mTickEquiv`, and on the card it is bit-equal to its twin in every arm with the weight within `1.7e-14`
+  of `1`. Mode DIAL keeps the exchange exact and lets the chip's own waits, above their medians, choose which boundary
+  cells take a half-turn: 378 unplanted captures, every gate green, eleven plants caught, the card against an
+  independently written referee 0 differing. Forced by the cone and shown on the card: the front arrives 8 ticks sooner
+  for each driven position at two steps a tick (574 with nothing driven, 287 with the whole path), 191 at three steps
+  and 143 at four, at every dial setting. What the drive costs in the chip's own time: a tick with a driven block takes
+  `1.81` plain ticks and each further step `0.81`; the front arrives sooner in chip cycles once 32 of the 36 positions
+  on its path are driven (a tie at 32, `0.975` at 33), in `0.902` of the undriven time with the whole path at two steps
+  and `0.852` at four (A-CROSS-32 and B-CONSTANT, as predicted). The extra step's cost falls with the cells a position
+  holds where a rise was predicted (C-FLAT; `0.807` at 4 cells, `0.675` at 64): the record of the weights is written once
+  a tick, so the gain is the tick's fixed work shared over more steps. The echo: 200 steps forward and 200 backward
+  return the weight to the source cell within `8.9e-15` of `1` on the card; with the chip's half-turns on the longest
+  1 % of waits `0.85` to `0.87` returns, on the longest 10 % `0.01` to `0.10`, and what returns is what the same number
+  of half-turns placed at random lets return (D-OTHER; a convergent finding with the Loschmidt echo). The chip's fired
+  sets do not repeat (overlap 0 to 15 %); in the far-block arm they come in runs, and the walk passes two to three times
+  the weight the random controls pass.
+  Next: the three restakes the record names (the chip-time ratio at four steps with the record written every step as
+  its control; the echo against the fired share; the transmitted weight with the rotated control); then the
+  switched-line bench (the hardware is the research lead's): the board's SPICE prediction against the walk's, its
+  stake and its design.
 
 ### Cosmology and the horizon
 

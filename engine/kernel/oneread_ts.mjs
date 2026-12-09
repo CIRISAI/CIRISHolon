@@ -38,9 +38,9 @@ const REF = opt('--ref');
 if (!REF) { console.error('oneread_ts: --ref <oneread_ts_ref binary> is required'); process.exit(2); }
 const KERNEL = opt('--kernel');
 const PLANT = opt('--plant');
-// ONE-READ-1 amendment 5, item 3: TS's rows on TS's own certified kernel, bound by sha256 to TS's letter. The letter is not
-// committed when this is written, so no digest is bound and every kernel is refused (exit 4) until it is.
-const TS_DIGEST = null;
+// ONE-READ-1 amendment 5, item 3: TS's rows on TS's own certified kernel, bound by sha256 to TS's letter. The letter
+// is (c) at ee333f04 on kernel/ts-build (one_read1/LETTERS.md): ONE-READ-1 reads TS on this kernel.
+const TS_DIGEST = '06805289f41893112783271144a4a70871bec4987170d4c1d6a8219a36e95a24';
 const KDIGEST = KERNEL ? createHash('sha256').update(readFileSync(KERNEL)).digest('hex') : null;
 if (KERNEL && KDIGEST !== TS_DIGEST) {
   console.error(`oneread_ts: kernel ${KERNEL} has sha256 ${KDIGEST}; ${TS_DIGEST ? "TS's certified kernel is " + TS_DIGEST : "TS's letter is not committed, so no TS kernel digest is bound"}; refused (ONE-READ-1 amendment 5, item 3)`);

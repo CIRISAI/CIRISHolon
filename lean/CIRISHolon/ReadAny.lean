@@ -54,9 +54,16 @@ PROVED, for every orthonormal family `s` (any number of directions, any space):
   * `readMat_mulVec`, `readMat_three`, `read_three`
                           The matrix `e I + (1 - e) n nᵀ` acts as the read, and
                           at `d = 3` it is `Read.read`.
+  * `dot_unit_axis`, `readMat_unnormalised`, `read_unnormalised_three`,
+    `norm_unit_axis`, `read_unnormalised`
+                          The read about an unnormalised axis `a ≠ 0`, as the
+                          kernel computes it (`engine/kernel/SPEC_GOLDWORM.md`):
+                          `a / |a|` is a unit axis, and the read about it is
+                          `e v + (1 - e) ((a · v) / (a · a)) a`.
 -/
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Data.Matrix.Mul
+import Mathlib.LinearAlgebra.Matrix.DotProduct
 import CIRISHolon.Read
 
 namespace CIRISHolon.ReadAny
@@ -370,5 +377,64 @@ theorem read_three (n v : Fin 3 → ℝ) (e : ℝ) :
       (read ((WithLp.equiv 2 (Fin 3 → ℝ)).symm n) e ((WithLp.equiv 2 (Fin 3 → ℝ)).symm v)) := by
   funext i
   simp [Read.read, Read.dot, read, PiLp.inner_apply, Fin.sum_univ_three]
+
+/-! ## The read about an unnormalised axis
+
+The kernel computes the read from an axis `a` that is not normalised
+(`engine/kernel/SPEC_GOLDWORM.md`, the owed lemma beside the theorems of this file): for
+`a ≠ 0` the axis is `a / |a|`, a unit axis by construction, and the read about it is
+`e v + (1 - e) ((a · v) / (a · a)) a`. -/
+
+/-- `a · a > 0` for every `a ≠ 0`. -/
+theorem dot_self_pos {d : ℕ} (a : Fin d → ℝ) (ha : a ≠ 0) : 0 < Matrix.dotProduct a a := by
+  have h0 : 0 ≤ Matrix.dotProduct a a :=
+    Finset.sum_nonneg (fun i _ => mul_self_nonneg (a i))
+  rcases h0.lt_or_eq with h | h
+  · exact h
+  · exact absurd (Matrix.dotProduct_self_eq_zero.mp h.symm) ha
+
+/-- **`a / |a|` is a unit axis**, the hypothesis `hn : dot n n = 1` of the read's laws. -/
+theorem dot_unit_axis {d : ℕ} (a : Fin d → ℝ) (ha : a ≠ 0) :
+    Matrix.dotProduct ((Real.sqrt (Matrix.dotProduct a a))⁻¹ • a)
+      ((Real.sqrt (Matrix.dotProduct a a))⁻¹ • a) = 1 := by
+  have hpos := dot_self_pos a ha
+  rw [Matrix.smul_dotProduct, Matrix.dotProduct_smul, smul_eq_mul, smul_eq_mul, ← mul_assoc,
+    ← mul_inv, Real.mul_self_sqrt hpos.le, inv_mul_cancel₀ hpos.ne']
+
+/-- **The read about an unnormalised axis, as the kernel computes it.** For `a ≠ 0`,
+`R_{a/|a|}(e) v = e v + (1 - e) ((a · v) / (a · a)) a`. -/
+theorem readMat_unnormalised {d : ℕ} (a : Fin d → ℝ) (ha : a ≠ 0) (e : ℝ) (v : Fin d → ℝ) :
+    (readMat ((Real.sqrt (Matrix.dotProduct a a))⁻¹ • a) e).mulVec v
+      = fun i => e * v i + (1 - e) * (Matrix.dotProduct a v / Matrix.dotProduct a a) * a i := by
+  have hpos := dot_self_pos a ha
+  have hinv : (Real.sqrt (Matrix.dotProduct a a))⁻¹ * (Real.sqrt (Matrix.dotProduct a a))⁻¹
+      = (Matrix.dotProduct a a)⁻¹ := by
+    rw [← mul_inv, Real.mul_self_sqrt hpos.le]
+  rw [readMat_mulVec]
+  funext i
+  rw [Matrix.smul_dotProduct, smul_eq_mul, Pi.smul_apply, smul_eq_mul, div_eq_mul_inv, ← hinv]
+  ring
+
+/-- At width 3: the three-vector read `Read.read` about `a / |a|` in the kernel's form. -/
+theorem read_unnormalised_three (a : Fin 3 → ℝ) (ha : a ≠ 0) (e : ℝ) (v : Fin 3 → ℝ) :
+    Read.read ((Real.sqrt (Read.dot a a))⁻¹ • a) e v
+      = fun i => e * v i + (1 - e) * (Read.dot a v / Read.dot a a) * a i := by
+  rw [readMat_three, dot_three, dot_three, readMat_unnormalised a ha]
+
+/-- In any real inner product space: `‖a‖⁻¹ • a` is a unit axis for `a ≠ 0`. -/
+theorem norm_unit_axis (a : E) (ha : a ≠ 0) : ‖‖a‖⁻¹ • a‖ = 1 := by
+  rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.mpr ha)]
+
+/-- **The read about an unnormalised axis, in any real inner product space.**
+`read (a / ‖a‖) e x = e x + (1 - e) (⟪a, x⟫ / ⟪a, a⟫) a`. For `a ≠ 0` the axis is a unit
+axis (`norm_unit_axis`); the identity itself holds for every `a`, both sides being `e x` at
+`a = 0`. -/
+theorem read_unnormalised (a : E) (e : ℝ) (x : E) :
+    read (‖a‖⁻¹ • a) e x = e • x + ((1 - e) * (⟪a, x⟫ / ⟪a, a⟫)) • a := by
+  have hs : (1 - e) * (‖a‖⁻¹ * ⟪a, x⟫) * ‖a‖⁻¹ = (1 - e) * (⟪a, x⟫ / ‖a‖ ^ 2) := by
+    rw [div_eq_mul_inv, sq, mul_inv]
+    ring
+  unfold read
+  rw [real_inner_smul_left, smul_smul, real_inner_self_eq_norm_sq, hs]
 
 end CIRISHolon.ReadAny

@@ -41,6 +41,18 @@ PROVED.
   * `frame_period_32_mul`       The same for every whole multiple of 32.
   * `driven_frame_mod_32`       The driven frame is the undriven frame at
                                 `(m₁ k₁ mod 32, m₂ k₂ mod 32, m₃ k₃ mod 32)`.
+  * `walk_adds`, `walk_period32`
+                                The walk's own turns satisfy both hypotheses:
+                                `walkTurn a j = cos (π j / 32) + sin (π j / 32) e_a`
+                                in the unit quaternions (`StraightLine.rot` at the
+                                angle `π j / 32`) add their angles, and satisfy
+                                `Period32` with `z = -1`.
+  * `walk_frame_period_32`, `walk_driven_frame_mod_32`
+                                The period-32 lemmas on the walk's own turns.
+  * `walk_z_ne_one`, `walk_frame_ne_one`, `walk_turns_noncommuting`
+                                The instance is not trivial: `-1 ≠ 1`, the frame at
+                                mode `(1, 0, 0)` is not `1`, and the turns on axes
+                                0 and 1 do not commute.
 
 Run: DRIVE-PROGRAM-1 (`conformance/omega/DRIVE_PROGRAM1_RESULTS.md`), gate G4,
 524,288 of 524,288 on the kernel tier, bit for bit with its referee.
@@ -50,6 +62,8 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Algebra.Group.Commute.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 namespace CIRISHolon.Drive
 
@@ -214,5 +228,144 @@ theorem driven_frame_mod_32 {turn : Fin 3 → ℤ → G} (h : AddsAngles turn) {
     linarith
   conv_lhs => rw [e (m₁ * k₁), e (m₂ * k₂), e (m₃ * k₃)]
   exact frame_period_32_mul h p _ _ _ _ _ _
+
+/-! ## The walk's own turns satisfy `Period32`
+
+The lemmas above hold in any group. Here is the group and the turns of the walk: the unit
+quaternions, with `turn a j = cos (π j / 32) + sin (π j / 32) e_a` about the axis `e_a`
+(`e_0 = i`, `e_1 = j`, `e_2 = k`). Its components are those of `StraightLine.rot a (π j / 32)`,
+and the product of quaternions is `StraightLine.tmul` term for term; as a 2 by 2 unitary it is
+`exp(-i (π j / 32) σ_a)`. The central element is `z = -1`, the turn by a half circle. -/
+
+open Quaternion Real
+
+/-- The turn by angle `θ` about axis `a`, as a quaternion. -/
+noncomputable def qrot : Fin 3 → ℝ → ℍ[ℝ]
+  | ⟨0, _⟩, θ => QuaternionAlgebra.mk (Real.cos θ) (Real.sin θ) 0 0
+  | ⟨1, _⟩, θ => QuaternionAlgebra.mk (Real.cos θ) 0 (Real.sin θ) 0
+  | ⟨2, _⟩, θ => QuaternionAlgebra.mk (Real.cos θ) 0 0 (Real.sin θ)
+
+theorem qrot_x (θ : ℝ) : qrot 0 θ = QuaternionAlgebra.mk (Real.cos θ) (Real.sin θ) 0 0 := rfl
+theorem qrot_y (θ : ℝ) : qrot 1 θ = QuaternionAlgebra.mk (Real.cos θ) 0 (Real.sin θ) 0 := rfl
+theorem qrot_z (θ : ℝ) : qrot 2 θ = QuaternionAlgebra.mk (Real.cos θ) 0 0 (Real.sin θ) := rfl
+
+/-- Turns about one axis add their angles. -/
+theorem qrot_add : ∀ (a : Fin 3) (x y : ℝ), qrot a x * qrot a y = qrot a (x + y)
+  | ⟨0, _⟩, x, y => by
+    ext <;> simp only [qrot, Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ,
+      Quaternion.mul_imK, Real.cos_add, Real.sin_add] <;> ring
+  | ⟨1, _⟩, x, y => by
+    ext <;> simp only [qrot, Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ,
+      Quaternion.mul_imK, Real.cos_add, Real.sin_add] <;> ring
+  | ⟨2, _⟩, x, y => by
+    ext <;> simp only [qrot, Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ,
+      Quaternion.mul_imK, Real.cos_add, Real.sin_add] <;> ring
+
+/-- The turn by nothing is the identity. -/
+theorem qrot_zero : ∀ a : Fin 3, qrot a 0 = 1
+  | ⟨0, _⟩ => by ext <;> simp [qrot]
+  | ⟨1, _⟩ => by ext <;> simp [qrot]
+  | ⟨2, _⟩ => by ext <;> simp [qrot]
+
+/-- The turn by a half circle is `-1`. -/
+theorem qrot_pi : ∀ a : Fin 3, qrot a π = -1
+  | ⟨0, _⟩ => by ext <;> simp [qrot]
+  | ⟨1, _⟩ => by ext <;> simp [qrot]
+  | ⟨2, _⟩ => by ext <;> simp [qrot]
+
+/-- The turn by a whole circle is the identity. -/
+theorem qrot_two_pi : ∀ a : Fin 3, qrot a (2 * π) = 1
+  | ⟨0, _⟩ => by ext <;> simp [qrot]
+  | ⟨1, _⟩ => by ext <;> simp [qrot]
+  | ⟨2, _⟩ => by ext <;> simp [qrot]
+
+/-- The turn as a unit: its inverse is the turn by the opposite angle. -/
+noncomputable def qturn (a : Fin 3) (θ : ℝ) : (ℍ[ℝ])ˣ :=
+  ⟨qrot a θ, qrot a (-θ), by rw [qrot_add, add_neg_cancel, qrot_zero],
+    by rw [qrot_add, neg_add_cancel, qrot_zero]⟩
+
+/-- **The walk's turns**: the turn on axis `a` by `j` steps of `π / 32`. -/
+noncomputable def walkTurn (a : Fin 3) (j : ℤ) : (ℍ[ℝ])ˣ := qturn a (π * j / 32)
+
+theorem walkTurn_val (a : Fin 3) (j : ℤ) : (walkTurn a j : ℍ[ℝ]) = qrot a (π * j / 32) := rfl
+
+/-- The walk's turns add their angles. -/
+theorem walk_adds : AddsAngles walkTurn := by
+  intro a i j
+  apply Units.ext
+  rw [Units.val_mul, walkTurn_val, walkTurn_val, walkTurn_val, qrot_add]
+  congr 1
+  push_cast
+  ring
+
+/-- **The walk's turns satisfy `Period32` with `z = -1`.** A turn by 32 steps on axes 0 and 1
+is `-1`, central and of square one, and a turn by 64 steps on axis 2 is the identity. -/
+theorem walk_period32 : Period32 walkTurn (-1) where
+  central := fun g => Units.ext (by simp)
+  square := Units.ext (by simp)
+  outer := by
+    apply Units.ext
+    rw [walkTurn_val, Units.val_neg, Units.val_one]
+    have e : π * ((32 : ℤ) : ℝ) / 32 = π := by push_cast; ring
+    rw [e, qrot_pi]
+  middle := by
+    apply Units.ext
+    rw [walkTurn_val, Units.val_neg, Units.val_one]
+    have e : π * ((32 : ℤ) : ℝ) / 32 = π := by push_cast; ring
+    rw [e, qrot_pi]
+  inner := by
+    apply Units.ext
+    rw [walkTurn_val, Units.val_one]
+    have e : π * ((64 : ℤ) : ℝ) / 32 = 2 * π := by push_cast; ring
+    rw [e, qrot_two_pi]
+
+/-- **The walk's frame has period 32 in each mode**, the lemma above on the walk's own turns. -/
+theorem walk_frame_period_32 (t₁ t₂ t₃ : ℤ) :
+    frame walkTurn (t₁ + 32) t₂ t₃ = frame walkTurn t₁ t₂ t₃ ∧
+    frame walkTurn t₁ (t₂ + 32) t₃ = frame walkTurn t₁ t₂ t₃ ∧
+    frame walkTurn t₁ t₂ (t₃ + 32) = frame walkTurn t₁ t₂ t₃ :=
+  frame_period_32 walk_adds walk_period32 t₁ t₂ t₃
+
+/-- **The walk's driven frame is its undriven frame at the multiplied mode mod 32.** -/
+theorem walk_driven_frame_mod_32 (m₁ m₂ m₃ k₁ k₂ k₃ : ℤ) :
+    driven walkTurn m₁ m₂ m₃ k₁ k₂ k₃
+      = frame walkTurn ((m₁ * k₁) % 32) ((m₂ * k₂) % 32) ((m₃ * k₃) % 32) :=
+  driven_frame_mod_32 walk_adds walk_period32 m₁ m₂ m₃ k₁ k₂ k₃
+
+/-- The instance is not the trivial group: the central element `-1` is not `1`. -/
+theorem walk_z_ne_one : (-1 : (ℍ[ℝ])ˣ) ≠ 1 := by
+  intro h
+  have := congrArg (fun u : (ℍ[ℝ])ˣ => (u : ℍ[ℝ]).re) h
+  norm_num at this
+
+/-- The frame is not constant: at the mode `(1, 0, 0)` it is the turn by `π / 16` about
+axis 0, not `1`. -/
+theorem walk_frame_ne_one : frame walkTurn 1 0 0 ≠ 1 := by
+  have e : frame walkTurn 1 0 0 = walkTurn 0 2 := by
+    unfold frame
+    rw [mul_zero, turn_zero walk_adds 1, turn_zero walk_adds 2]
+    simp only [mul_one]
+    rw [← walk_adds 0 1 1]
+    rfl
+  rw [e]
+  intro h
+  have h' := congrArg (fun u : (ℍ[ℝ])ˣ => (u : ℍ[ℝ]).imI) h
+  simp only [walkTurn_val, Units.val_one, Quaternion.one_imI, qrot_x] at h'
+  have hs : 0 < Real.sin (π * ((2 : ℤ) : ℝ) / 32) := by
+    apply Real.sin_pos_of_pos_of_lt_pi
+    · push_cast; positivity
+    · push_cast; nlinarith [Real.pi_pos]
+  exact hs.ne' h'
+
+/-- The turns on axes 0 and 1 do not commute, so the palindrome's order is seen: the
+instance is not abelian. -/
+theorem walk_turns_noncommuting :
+    walkTurn 0 16 * walkTurn 1 16 ≠ walkTurn 1 16 * walkTurn 0 16 := by
+  intro h
+  have h' := congrArg (fun u : (ℍ[ℝ])ˣ => (u : ℍ[ℝ]).imK) h
+  simp only [Units.val_mul, walkTurn_val, Quaternion.mul_imK, qrot_x, qrot_y] at h'
+  have e : π * ((16 : ℤ) : ℝ) / 32 = π / 2 := by push_cast; ring
+  rw [e, Real.sin_pi_div_two, Real.cos_pi_div_two] at h'
+  norm_num at h'
 
 end CIRISHolon.Drive

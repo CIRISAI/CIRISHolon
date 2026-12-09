@@ -19,11 +19,11 @@ axis, reversible underneath. What a thing is, is how it stands to the read.
 | floor | the read, relative to | what falls out | paper today | how it stands |
 |---|---|---|---|---|
 | 0 | itself | the class and its algebra | 0, new | proved (`lean/CIRISHolon/Read.lean`) |
-| 1 | nothing: the travel alone | the speed of light; what comes back, and how fast | 1, 2 | proved (`StraightLine.lean` steps 1, 7, 8; `OffsetWalk.lean`) |
+| 1 | nothing: the travel alone | the speed of light; what comes back, and how fast | 1, 2 | proved (`StraightLine.lean` steps 1, 7, 8; `OffsetWalk.lean`; `Periods.periods_32`, the census on the 32-lattice) |
 | 2 | the beat | charge in thirds; charge is when you are read | 3 | proved (steps 3, 9), read on the walk |
-| 3 | the closed group | colour; thirds are never seen alone | 3 | proved (`Forced.corner_thirds`, `corner_alone`), read on the kernel |
+| 3 | the closed group | colour; thirds are never seen alone | 3 | proved (`Forced.corner_thirds`, `corner_alone`; `HeldPatterns.held_patterns_thirds`, the 108 held patterns), read on the kernel |
 | 4 | the node it meets | the sixteen, its weak charge and its parity | 5 | proved (`Forced.reading_forced`, 1 of 65,536) |
-| 5 | the travel's order | antimatter | 6 | proved (`Read.read_order`, `Locks.antiparticle_frame`), run to `1.6e-9` |
+| 5 | the travel's order | antimatter | 6 | proved (`Read.read_order`, `Locks.antiparticle_frame`; `Antiparticle.cpt_readUnitary_iff`, `antiparticle_frame_channel`), run to `1.6e-9` |
 | 6 | the other sector | matter over antimatter exists | 6 | proved (step 5), read |
 | 7 | the three copies | three families, one heavy | 7 | proved for every read on one class of sites (`OneClass.one_class_read`, `plane_in_one_class`; the all-ones algebra `Locks.J_sq`); staked and read on 1,296 of 1,296 modes |
 | 8 | the cut it reads from | our world among 2,048; the price of light's speed | 4 | proved (step 12); the price computed to six resolutions |
@@ -91,7 +91,9 @@ strength, the pump's strength and the turn's scale.
 - [ ] C3. What breaks rank one, then the mixing and the neutrino patterns (campaigns 131, 135, 136 (d), (e)).
   Campaign 131's line D7 is read and its stake met: a read whose plane drifts gives each copy the single read's mass
   times its share of the window, on 1,296 of 1,296 modes in ten runs, so the drifting read is closed as the breaker
-  (four candidates closed). Next its line D8, the order of two reads.
+  (four candidates closed). Line D8, the order of two reads, is read and its stake met (D8-TWO-EQUAL: two reads of one
+  strength give two equal masses and one zero). At `L = 12` the order of the reads is blind by theorem
+  (`OrderBlind.lean`: every mode a half-turn or on the cone; F(s) = F(-s) by the copy reflection, `N_L12`).
 - [ ] C4. One tan beta for the join and the top (campaign 136).
 - [ ] C5. `32/9`: PRICE-FORM-2's grid, running (campaign 128).
 - [ ] C6. The first heat's five runs (campaigns 119 to 122).

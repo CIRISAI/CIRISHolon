@@ -50,7 +50,11 @@ strength, the pump's strength and the turn's scale.
   function, every referee gate green and every plant convicted. The three hosts that print its rows on the tiers are
   written and dry-run off every staked point (WC: 1,403,810 calls replayed on the referee, 0 differing; lane R:
   249,363, 0 differing; TS: on its referee). Amendment 5 (each tier's rows on its own certified kernel, bound by
-  digest; the order of the read, tier by tier) is drafted, then the read on the tiers. What it establishes: one
+  digest; the order of the read, tier by tier) is committed. Lane R's rows are read (2026-12-08, `tier_R.txt`,
+  `08204c7e` on `omega/one-read1-hosts`): 263,315,448 calls, 0 differing from the referee; G4, G4-op and G6 (d)
+  pass; floor 4 rank one on three copies at 16 of 16 points. Owed for A2: WC's rows (after B4's letter), TS's rows
+  (after B5's letter), lane R's row 8 (ii) (after amendment 6's letter), then the stake's branches, read once.
+  What it establishes: one
   operation on every floor, by one shared function. What it measures: the read moments at large strength, and how far
   across the class every held mode can be shared. What it does not: one axis and strength for every floor, which is C1.
 - [x] A6. Rank one for every member, in Lean: `OneClass.lean` (T1 and T2: a read on one class of sites leaves the

@@ -39,8 +39,8 @@ if (!REF) { console.error('oneread_ts: --ref <oneread_ts_ref binary> is required
 const KERNEL = opt('--kernel');
 const PLANT = opt('--plant');
 let A5P2_DONE = false;
-// ONE-READ-1 amendment 5, item 3: TS's rows on TS's own certified kernel, bound by sha256 to TS's letter. The letter
-// is (c) at ee333f04 on kernel/ts-build (one_read1/LETTERS.md): ONE-READ-1 reads TS on this kernel.
+// ONE-READ-1 amendment 7, section 2.2: TS's rows on TS's certified kernel, bound by sha256 in one_read1/TS_NOT_D.md (TS's
+// outcome (d) excluded; checked by oneread_ts_notd.sh). TS's letter, (a) or (c), moves no row (amendment 7, section 2.3).
 const TS_DIGEST = '06805289f41893112783271144a4a70871bec4987170d4c1d6a8219a36e95a24';
 const KDIGEST = KERNEL ? createHash('sha256').update(readFileSync(KERNEL)).digest('hex') : null;
 if (KERNEL && KDIGEST !== TS_DIGEST) {

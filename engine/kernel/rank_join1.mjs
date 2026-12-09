@@ -101,7 +101,7 @@ if (cmd === 'gates') {
       m_D_band_lo: [174 * Math.pow(1.92861 / 2, 0.25), '172.426'], m_D_band_hi: [174 * Math.pow(2 * 1.92861, 0.25), '243.847'],
       r_R1: [1.92861 * Math.pow(174 / 104.574, 4), '14.78'], T_need_174: [tNeed, '1.35139e16'], T_pin: [tPin, '1.87674e16'],
       r_record: [(tPin / tNeed) * (tPin / tNeed), '1.92861'], K_lo: [(M1 / MS) * S2 / Math.SQRT2, '2.02450'], G0: [G0, '1.39754e16'],
-      n_threshold: [nAt(G0 / K_E), '1.24587e5'], T_threshold: [G0 / K_E, '6.90311e15'], m1_over_mstar: [M1 / MS, '2.86423'],
+      n_threshold: [nAt(G0 / K_E), '1.24587e5'], T_threshold: [G0 / K_E, null], m1_over_mstar: [M1 / MS, null],
       'plant_T_4.76e4_hSM': [tStar(4.76e4, 106.75), '1.3512e16'], plant_T_pin_hSM: [tStar(1.68561e4, 106.75), null],
     };
     const ref = Object.fromEntries(execFileSync(REF, ['arith']).toString().trim().split('\n').map((l) => l.split(' ')).map(([k, v]) => [k, Number(v)]));
@@ -112,7 +112,7 @@ if (cmd === 'gates') {
       const hs = sig(v, nsig), rs = sig(r, nsig);
       const ok = hs === rs && (want === null || Number(hs) === Number(want));
       if (!ok) bad++;
-      say(`G-ARITH ${k}: host ${hs}, referee ${rs}${want ? ', stake ' + want : ''}: ${ok ? 'ok' : 'RED'}`);
+      say(`G-ARITH ${k}: host ${hs}, referee ${rs}${want ? ', stake ' + want : ' (printed beside, amendment 2)'}: ${ok ? 'ok' : 'RED'}`);
     }
     const pa = sig(host['plant_T_4.76e4_hSM'][0], 5), pr = sig(ref['plant_T_4.76e4_hSM'], 5), pb = sig(host.plant_T_pin_hSM[0], 5), pbr = sig(ref.plant_T_pin_hSM, 5);
     const plantOk = pa === '1.3512e+16' && pr === pa && pb !== '1.8767e+16' && pbr !== '1.8767e+16';

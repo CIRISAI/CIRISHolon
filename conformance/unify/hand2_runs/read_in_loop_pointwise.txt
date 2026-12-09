@@ -1,0 +1,10 @@
+C1  read off against HAND-1's integrand, 20 points x 4 fields: largest relative difference 3.17e-16  ok
+C2  two unturned things, 20 read strengths: |S - 1 / (1 - z)| at most 2.76e-15  ok
+C3  the closed form against 4,000 beats summed, 10 cases: largest difference 7.99e-15  ok
+C4  the record's standing read (delta = 3/512, h = 2/512): a pair at one of the 35 nodes lasts 69.02 to 80.58 beats in all; at the origin the sum has no end (real part 0.500 beside z = 1)  ok
+    times h: 0.2696 to 0.3148
+C4  delta = 0.06, h = 0.04: a pair at one of the 35 nodes lasts 7.19 to 8.31 beats in all; at the origin the sum has no end (real part 0.500 beside z = 1)  ok
+    times h: 0.2875 to 0.3325
+C4  delta = 0.12, h = 0.08: a pair at one of the 35 nodes lasts 3.86 to 4.40 beats in all; at the origin the sum has no end (real part 0.500 beside z = 1)  ok
+    times h: 0.3088 to 0.3518
+ALL POINTWISE CHECKS GREEN

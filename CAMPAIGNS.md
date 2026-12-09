@@ -747,6 +747,12 @@ about any sample of material.
   cosmology: `64.2` meV (DESI DR2 with the CMB, arXiv:2503.14738) and, later, `59.2` meV with the CMB and `65.4` meV
   with DES-Dovekie added (arXiv:2607.27410). Deliverable: the frame's perturbations computed, and the bound the
   prediction is read against stated with its reason.
+  Read, the background half (COSMO-POINT-1, 2026-12-09, branch `stake/hand1`, `conformance/unify/COSMO_POINT1_RESULTS.md`):
+  the frame's point, the baryon count, dark matter at `16/3` of it, the horizon, its three neutrinos and `w = -1`, with
+  nothing fitted to distances, stands `Dchi2 = 3.753` above the survey's own fit of its 13 distances, `p = 0.153`:
+  outcome FITS, 8 gates green, 8 plants caught. With the errors of its two measured numbers left out it is `16.712`.
+  The galaxy bins from redshift `0.3` to `0.9` carry the difference. Owed: the perturbations, the survey's later
+  Lyman-alpha values, the CMB's acoustic angle at the point.
 - **59. One joint scan.** Is there one point that meets the couplings, the spectrum, the wall and the joining relation
   together, and what does J1 read there? Deliverable: the threshold and the boundary at the same point, in one row.
   Records so far: at tan beta 48.9 the join gives `r = 1.6000` with the engine's tau Yukawa `0.5673` and `2.2898`

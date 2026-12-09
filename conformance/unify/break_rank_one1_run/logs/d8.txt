@@ -1,0 +1,25 @@
+grace-sched: 142710-66e49b queued: holon:BR1 A3 step 3 D8 on the lane at h,h/2,h/4 (WASM, 4 threads), peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 142710-66e49b running (cap 3.5 GB, KSM merge on): nice -n 19 bash run.sh d8 /home/emoore/CIRISHolon/.claude/tgt-s1x/release/examples/br1ref /home/emoore/CIRISHolon/.claude/br1_data
+digest 668aeb8aa13153a7683ee4dc68023d22d879c1e685eab25790fee52a6d4230fc  br1_host.mjs
+digest ce93adcee940dda89e36ceec2a69a739daed45d7f90212992dd7d6b068cea5be  mr1_run.mjs
+digest 6e83934a1fb0c82e52572140909dfb31a3201d021282488598ba3eb85d090481  kernel.wasm
+digest 8f99359308043cb346ef8448bf57bb37d7d7dc94afb0d4b356cdf53aecef3eed  gorder_state.mjs
+digest 07ccb8c3534ba1beb1d783c6ea0ebda63a29eceabd19de2c93c158463cd0009c  gorder_lane.mjs
+digest 246d9c43b3f7843cbcaf961dae781addb9d623dcb8f45dd1e1883759bfbb5494  d8read.mjs
+br1ref built from br1ref.rs sha256 8b2382d748a1b66466324f47705ef848e70b50707dd2a3c1244985635a0f608b; binary sha256 ac9f98b8c3712ced8195ed475be86a45daf2a5ccf0040f88799b5d5582c5eec6
+br1_host sched: 12 schedules of 512 beats written
+br1ref emit: carrier V-C; 1296 of 1296 modes with a band +
+br1ref emit: 1296 modes, 11664 requests
+mr1_run: 11664 of 11664 records answered on /home/emoore/CIRISHolon/.claude/wt-br1/conformance/unify/break_rank_one1_run/tools/kernel.wasm
+== D8: V-C L = 12, place 0; read A (C3's plane, class 0), read B (plane A + 2 cells, class 1), then walk; h = 2/512, h/2, h/4; 512 beats, fit 64..512
+ell 1.1979167e-1; z_R 1.3642e-11, z_W 5.4570e-12; equality bar 2 z_R 2.7285e-11
+a_0 in [1.194707e-1, 1.194707e-1]
+a_1 in [1.194707e-1, 1.194707e-1]
+a_2 in [-4.592354e-13, 2.759222e-13]
+A_0 in [1.1978444e-1, 1.1978444e-1] against ell 1.1979167e-1; r_0 in [3.137e-4, 3.137e-4]; smallest margin (r + 3 z_R) - |A - ell| 3.065e-4
+A_1 in [1.1978444e-1, 1.1978444e-1] against ell 1.1979167e-1; r_1 in [3.137e-4, 3.137e-4]; smallest margin (r + 3 z_R) - |A - ell| 3.065e-4
+|a_0 - a_1| up to 6.020e-14 (2 z_R 2.728e-11), over at 0 modes; |a_2| up to 4.592e-13 (z_R 1.364e-11), over at 0 modes
+B3's read, beside (class 2, deciding nothing): G(h) in [-5.993e-16, 3.704e-16]; b_2 in [-4.721e-11, 7.829e-11] (z_b 4.191e-9, largest |b_2| / z_b 1.868e-2); 1 - F_2(512) in [-3.082e-13, 1.894e-13]
+modes 1296; leakage: largest lambda_{l l'} 4.283e-14 (z_W 5.457e-12), 0 above; dose bar met on 2592 of 2592 (mode, class) pairs
+BRANCH D8: D8-TWO-EQUAL
+grace-sched: 142710-66e49b done: rc 0, 269 s, need 0.38 GB (memory.peak 0.51, estimate 2)

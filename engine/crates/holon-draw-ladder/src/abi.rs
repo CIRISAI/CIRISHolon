@@ -373,7 +373,7 @@ pub extern "C" fn hl_story_len() -> u32 {
     with(0, |s| s.ladder.story_len() as u32)
 }
 
-/// The number (1 to 11) of the `i`th scene told.
+/// The number (1 to 13) of the `i`th scene told, in the order told.
 #[no_mangle]
 pub extern "C" fn hl_story_scene(i: u32) -> u32 {
     with(0, |s| s.ladder.story_home(i as usize).0 as u32)

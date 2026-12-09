@@ -87,3 +87,24 @@ result as written on the day.
 |---|---|---|
 | `STEELMAN.md` | the steelman in three layers, before it was arranged as a tower of seven papers | `STEELMAN.md` |
 | `PHILOLOGY_BACKPASS.md` | the backpass on the words of the beat, before the words of the seven papers were read | `PHILOLOGY_BACKPASS.md` |
+
+## 2026-12-07
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `CAMPAIGNS.md` | campaigns 1 to 106 with every status note and result section | `CAMPAIGNS.md` |
+| `PRIOR_ART.md` | the prior-art record through the search of 2 December, before the section of 4 December on the mirror walk, the time boundary and the cone | `PRIOR_ART.md` |
+| `PRIOR_ART.md` | the prior-art record as six dated sweeps, before every credit was put in one place by class with the convergent findings in one table | `PRIOR_ART.md` |
+| `CAMPAIGNS.md` | campaigns 1 to 118, before the campaigns the blind reports on papers 3 and 6 opened | `CAMPAIGNS.md` |
+| `STEELMAN.md` | the steelman before the keystone was read, with the fair table in the words "input" and "postulated" and the frame at 11.5 of 18 | `STEELMAN.md` |
+| `CLAUDE.md` | the working rules before "The maximal" was written in | `CLAUDE.md` |
+| `README.md` | the front page that called the frame unproven, its findings convergent with "nothing yet new", and its cosmology a wager | `README.md` |
+| `STANCE.md` | the stance with its positions called wagers, the cosmological rung "no instrument yet" and the count of new at zero | `STANCE.md` |
+| `FRAME.md` | the plain-words account before it was built around the read: no section on what a read does, the thing defined last, three families absent | `FRAME.md` |
+
+## 2026-12-08
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman as a tower of seven papers numbered by the old papers, with the keystone carried inside other sections, before it was arranged as the tower of one walk and one read, floors 0 to 14 | `STEELMAN.md` |
+| `PHILOLOGY_BACKPASS.md` | the backpass of the tower of seven papers, before the read was the ground: no entries for the keep, the class, the floors, the first frame or the words of the debt, and the read's share called its strength | `PHILOLOGY_BACKPASS.md` |

@@ -114,8 +114,8 @@ fn every_scene_has_a_sentence_a_standing_and_named_readouts() {
         }
         seen.push(n);
     }
-    // stage 1 tells these: one cell (1), the gap (2), the three-phase beat (6), atoms and molecules (9), the tiers between (10), the record (11), the smallest and the biggest (12)
-    assert_eq!(seen, [1, 2, 6, 9, 10, 11, 12]);
+    // stage 1 tells these: one cell (1), the first frame (13), the gap (2), what a read does (3), the three-phase beat (6), atoms and molecules (9), the tiers between (10), the record (11), the smallest and the biggest (12)
+    assert_eq!(seen, [1, 13, 2, 3, 6, 9, 10, 11, 12]);
     for r in l.rungs.clone() {
         let z = 0.5 * (r.z_lo + r.z_hi);
         let got = l.readouts(z, 1000.0);
@@ -324,7 +324,7 @@ fn the_counted_gap_is_a_zoom_whose_count_of_cells_climbs() {
     let hold = l.story_hold(i);
     assert_eq!(hold, GAP_RUN_S, "the gap is held for as long as its journey takes");
     let (z0, z1, _) = l.story_travel(i).expect("scene 2 is a journey");
-    assert_eq!(z0, holon_draw_ladder::scenes::frame::GRID_TOP, "it starts where scene 1 hands over");
+    assert_eq!(z0, holon_draw_ladder::scenes::frame::FIRST_TOP, "it starts where the first frame's rung hands over");
     assert!(z1 - z0 > 14.0 && z1 < holon_draw_ladder::scenes::frame::GAP_TOP, "and ends short of the first computed rung: {z0} to {z1}");
     assert_eq!((l.story_zoom(i, 0.0), l.story_zoom(i, hold), l.story_zoom(i, 2.0 * hold)), (z0, z1, z1));
     let home = story::scene(2).home;
@@ -347,8 +347,8 @@ fn the_counted_gap_is_a_zoom_whose_count_of_cells_climbs() {
         last = Some((z, cells, line));
         t += 0.25;
     }
-    // every other scene told is held at its home
-    for j in (0..l.story_len()).filter(|&j| j != i) {
+    // every other scene told is held at its home, but the first frame (13), a journey of its own (tests/story_first.rs)
+    for j in (0..l.story_len()).filter(|&j| j != i && l.story_home(j).0 != 13) {
         assert_eq!((l.story_travel(j), l.story_zoom(j, 3.0)), (None, l.story_home(j).1));
     }
 }

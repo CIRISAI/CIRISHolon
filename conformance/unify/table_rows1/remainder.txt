@@ -1,0 +1,10 @@
+join closes (r = 1) at tan beta 52.26 (straight line in ln r), 51.83 (parabola through the three points)
+fast, against the read     g 2.0000  mass 1.0000
+period 3 or 6, against     g 1.5774  mass 1.6077
+at rest                    g 1.0000  mass 4.0000
+period 3 or 6, with        g 0.4226  mass 22.3923
+fast, with the read        g 0.0000  mass unbounded
+heavy direction (1,1,1)/sqrt3: each copy holds 0.3333 of the heavy family
+democratic mixing (Fritzsch and Xing): sin^2 theta_23 = 2/3 = 0.6667  sin^2 theta_12 = 1/2, theta_13 = 0 ; measured 0.561(15) or 0.45, 0.307(12), 0.0220(6)
+quarks: up and down read by the same read, mixing matrix = identity; measured angles 0.2250, 0.0418, 0.0037
+4 x 0.74466 = 2.9786  band 2.02450 to 4.04901 ; twice 104.574 = 209.148 GeV, band 172.426 to 243.847, join 205.050

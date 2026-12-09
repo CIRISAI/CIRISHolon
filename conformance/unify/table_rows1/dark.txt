@@ -1,0 +1,4 @@
+words 16  sum Q 0.000000000000  sum (B-L) 0.000000000000  sum Q^2 5.333333333333334  sum (B-L)^2 5.333333333333333
+dark/baryon = 16/3 = 5.3333  unit mass 16 m_p/3 = 5.0041 GeV ; one word = 312.8 MeV
+measured 5.364 +- 0.065  pull -0.48 sigma ; baryon share of matter 3/19 = 0.1579  measured 0.1571
+Omega_b h^2 from eta 0.02231 -> Omega_m h^2 0.14130  N = 1.0231e+61  Omega_Lambda = 0.6889  Omega_m = 0.3111

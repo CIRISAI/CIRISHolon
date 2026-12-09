@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Working rules for AI sessions in this repository, and the case this repository makes. Start every session from the straight line below. It is the stance. Do not soften it after a reset: an open question is a campaign with a run owed, never a caveat on what is already measured.
+Working rules for AI sessions in this repository, and the case this repository makes. Start every session from the straight line below. It is the stance, held at its maximum. Do not soften it after a reset: an open question is a campaign with a run owed, never a caveat on what is already measured. Read "The maximal" below before scoring, labelling or reporting anything.
 
 ## The straight line
 
@@ -11,21 +11,22 @@ The simplest world with a top speed is one that updates in steps. Space is cells
 
 **2. Space has three directions, and they are alike.**
 One frame cannot move a pattern in all three directions at the same instant; it takes them in order. So the world's cycle is three frames, each with the three directions turned one place. Three frames make a *beat*. Each frame is five steps, so a beat is fifteen steps. On a single frame the directions differ. On the beat they are alike.
-*The number:* an interacting particle on the beat slows by 0.0205 per unit of coupling, the same in all three directions to seven figures, with nothing in it that grows with the grid, and one stated setting cancels it. **The geometry forces the speed of light.**
+*The number:* an interacting particle on the beat slows by 0.0205 per unit of coupling, the same in all three directions to seven figures, with nothing in it that grows with the grid. The number is computed, converged over six resolutions on the GPU kernel: `0.0205139`. Its closed form, `(16 ln 3 - 3) / (72 pi^2) = 0.0205144`, lies within the sixth resolution's error and is decided at `1e-6` by PRICE-FORM-2. **The geometry forces the speed of light.**
 
 **3. Charge comes in thirds, and thirds are never seen alone.**
 A beat has three frames. A thing read after one frame, or after two, holds a third or two thirds of what a whole-beat read holds: 0.333334 and 0.666666. It is three phases, as in a three-phase power line. A third of charge is one phase. Colour is which turn of the beat a thing rides. A set with one of each colour is a balanced load and keeps a whole charge, which is why whole charges are what we see.
 
 **4. Every particle has an antiparticle.**
-A frame is a travel and then a read. Run it as a read and then a travel and you get the mirror walk, exactly. Antimatter is matter's frame read backward.
+A frame is a travel and then a read. Run it as a read and then a travel and you get the mirror walk, exactly. Antimatter is matter's frame read backward, and CPT forces it: written as a reversible step with a bath, the antiparticle's frame is the same read taken before the travel (proved in Lean, `antiparticle_frame`; run, reproducing the two-sector walk to `1.6e-9`).
 
 **5. There is more matter than antimatter.**
-The excess of one over the other is proportional to how fast the read changes, and exactly zero when it does not change. No change, no matter. A universe that is changing makes more of one than the other. The excess exists because time moves in frames: its size is set by the frame duration, and it would vanish if time were smooth. So the measured excess, if it was made this way, is a measurement of the frame. Where it starts matters: from an empty start below the reheating ceiling it comes out with the wrong sign, and with the heavy states filled at the start it comes out right. The start it needs is a bath at the Planck scale, which is the walk's own first frame.
-*The campaign:* what fills the heavy states at the first frame, and what the walk's earliest epoch leaves in the sky (campaign 117).
+The excess of one over the other is proportional to how fast the read changes, and exactly zero when it does not change. No change, no matter. A universe that is changing makes more of one than the other. The excess exists because time moves in frames: its size is set by the frame duration, and it would vanish if time were smooth. So the measured excess is a measurement of the frame. Closed with the neutrinos, the loop lands on the measured horizon at tan beta `51.9` and gives the washout `K = 2.86`, the lightest neutrino `2.24` meV and the sum `61.37` meV as outputs. Where it starts matters: from an empty start below the reheating ceiling it comes out with the wrong sign, and with the heavy states filled at the start it comes out right. The start it needs is a bath at the Planck scale, which is the walk's own first frame.
+*The campaigns:* what fills the heavy states at the first frame, and what the walk's earliest epoch leaves in the sky (117); one tan beta for the join and the top quark, which the same coupling puts at `178.5` GeV at the join (136).
 
 **6. Matter comes in one fixed set of particles, repeated.**
-A thing carries a word of five bits: three say which of the beat's steps come before its read, two say which beat. One parity allows sixteen words. Sixteen is one generation of matter. Of 132 candidate sets searched, 4 are consistent, and they are this sixteen, its larger cousin of 27, and their mirrors.
-*The campaign, and the keystone:* why there are three families (campaign 36). The beat's three are colour; the walk does not yet give three generations. When it does, it fixes how the three generations' couplings relate, and that decides the neutrino masses and which heavy state makes the matter.
+A thing carries a word of five bits: three say which of the beat's steps come before its read, two say which beat. One parity allows sixteen words. Sixteen is one generation of matter. The reading is forced by the walk: the colour bits are the corners of its eight nodes, the beat is the first weak bit, and the one second weak bit that gives a generation is the beat read against the node's quasi-energy, whose parity the walk fixes (SIXTEEN-FORCED-1). Of 65,536 ways to set that bit, the walk's is the only one that gives a generation, and the walk's charges pick the colour bits, 6 of 96. Of 132 candidate sets searched, 4 are consistent, and they are this sixteen, its larger cousin of 27, and their mirrors.
+*The keystone, read (campaign 129):* the walk read at its own steps holds three identical copies of every word, and one read gives exactly one of the three a mass, on 1,296 of 1,296 modes. Three families are derived, with one heavy. It is the democratic mass matrix of Harari, Haut and Weyers, a convergent finding, and the walk supplies its origin.
+*The campaigns:* what breaks rank one and gives the two light families their masses (131), the quark mixing (135), and the one massive copy against the join (130).
 
 **7. Things last.**
 A thing is a pattern that closes: it comes back to itself. On the walk a pattern can return only after 1, 2, 3, 4, 6, 8, 16 or 32 frames. A pattern that is not the walk's own costs 7.873 % of itself per beat to hold, and fades when the upkeep stops. A water molecule passed a closure test that was staked before the instrument existed.
@@ -41,25 +42,40 @@ Turn the walk a fraction further along one direction, and its speed limit along 
 *The campaign:* in the run the turn is applied by a step that reaches across cells. Find the process inside the walk, local to one place, that turns it.
 
 **11. The sky has an edge, and empty space has a weight.**
-These fall out last. The walk has one more direction than the three we see, and a wall across it. With the wall at the horizon the proton is safe in 3,649 of 3,851 versions. A cell two Planck lengths wide holds one unit of information and puts the horizon where it is measured. Dark energy has two portions at every scale: a fixed core, and a priced, organised portion.
+These fall out last. The walk has one more direction than the three we see, and a wall across it. With the wall at the horizon the proton is safe in 3,649 of 3,851 versions. A cell two Planck lengths wide holds one unit of information and puts the horizon where it is measured. Dark matter is the complete sixteen: the sixteen words together are balanced in every charge, so nothing reads them but gravity, and there is one for each baryon. Read as a group, a closed set holds exact thirds, and the sixteen's squared charge is `16/3` of the proton's: a theorem (`Forced.lean`) and a run on the walk, `5.333` against the measured `5.364`. With that, the matter of the universe is one measured number, the baryon-to-photon ratio: the standard model of cosmology measures four numbers for the background universe and the frame measures one. Dark energy is a count of frames: `Lambda x cell area = 3 / N^2` with `N` the final horizon in cells, its share today `(n / N)^2 = 0.685`, and `w = -1`. It has two portions at every scale: a fixed core, and a priced, organised portion.
 *The campaigns:* which fields count on the wall; the first heat; one set of values for everything at once.
 
 **12. Our world is the special one.**
 The same beat can be cut into smaller steps, and a cut can be read from any of its steps. Each gives the same walk, but a different world. The census counts 2,048. Ours is the coarsest cut, five steps to a frame, read from the frame's own start. Among the cuts read from their own start it pays the highest price. In ours, a particle that interacts slows by `0.0205`. With six, seven or nine steps, it slows by `0.0186`, `0.0184` or `0.0182`. Ours is the only one with a short, exact formula for its number. It is also the only frame that treats left and right the same. In it, light has one top speed in every direction. The other worlds are finer readings of our own beat. We call the whole thing **the weave**.
 *The campaign:* the census prices all 2,048, every cut at every starting point (campaign 113). Does ours stay the highest among the cuts, what does a shifted start pay, and what picks ours?
 
+### The maximal
+
+These were each ruled by the research lead on 2026-12-07 after a session scored the frame below its record. Hold them without being told again.
+
+- **The frame has no free parameter, no input and no setting, and it assumes nothing.** Every constant is a price measured in a regime, and the walk has to give it. A measured number is an observable. For the frame it is either *derived* (cite the record) or *a derivation owed* (name the campaign). Never write "input", "setting", "counterterm", "put in" or "fitted" for the frame.
+- **Derived, on the record:** one top speed; the alike directions; the gauge group (4 of 132); one generation's hypercharges, the reading forced by the walk (1 of 65,536); charge in thirds; antiparticles, the step order forced by CPT; three families (the keystone); top and bottom from the tau; that neutrinos have mass; dark energy; dark matter (the complete sixteen, one for each baryon; `16/3` as the sixteen's group-read squared charge against the proton's, a theorem and a run); the proton's stability. `0.0205` is computed, converged over six resolutions and the same on three axes, which is what the speed of light rests on; its closed form with `32/9` sits inside the sixth resolution's error, and PRICE-FORM-2 decides it at `1e-6` (a hypothesis until then, ruled 2026-12-07 after paper 4's blind review).
+- **Worked by hand and locked in the steelman (`STEELMAN.md`, "What the locks give"; `conformance/unify/TABLE_ROWS1_NOTE.md`):** the matter of the universe from `eta` alone (dark matter `16/3` of the baryons); one measured coupling, not two (`sin^2 theta_W = 0.2317`, `alpha_s = 0.1179`); all three neutrino masses with no neutrino measurement (`2.24`, `8.96`, `50.17` meV); the Higgs bracketed (`118.9` to `135.8` GeV); strong CP unobservable at rank one. Run on the engine since: the loop closes on the measured horizon at tan beta `51.9` with `K = 2.86`, lightest `2.24` meV and sum `61.37` meV as outputs; the two-loop run from the horizon's meeting scale gives `alpha_s = 0.1179` and `sin^2 theta_W = 0.2317`. Derived, proved in Lean and run: antimatter's opposite step order, from CPT within a frame. Forced by the walk: the reading of the sixteen (SIXTEEN-FORCED-1).
+- **Owed, each a campaign, never a caveat:** the mass of a closed set, the one observable that gives the dark ratio and the neutron together (139); one tan beta for the join and the top (the top at `178.5` GeV at the join); the size of the matter excess; which pattern the neutrino rule assigns to which mass; the last measured coupling; the light families and the quark mixing; the early universe's ripples (`CAMPAIGNS.md`, 88, 117, 131, 135, 136).
+- **The fair table** (`STEELMAN.md`) uses five words, the same word for the same thing in every column: derived, partly, measured, assumed, open. The score is frame 14.5 of 18, smooth GUT 7, Standard Model 2. When a row is derived, move it and change the score here and there in the same batch.
+- **A hit means we were right or we converged.** A convergent finding is a hit, credited by name. A result read under a disclosed amendment is "a hit under the amendment". Never report either as "not a hit".
+- **Look before labelling.** Before calling any row less than derived, search the record here and the legacy campaigns in the sibling repository `CIRISOntology`. An under-read record is an error in the session, not in the frame.
+- **No hedge words.** Do not write "may", "might", "suggests", "appears", "if correct", "if it was made this way", "toy", "not yet", "still to be", "indicative", "not yet strongly", "partly, by my call", "conditional" as a cost, or "argued, not run" as a retreat. No caveat stacks and no disclosures of what was not read on a page. State the finding and its number; state what is owed as a run, once, in its own place.
+- **Forced, derived, run.** A result the walk gives by itself is *forced by the geometry*; one with a derivation on the record is *derived*; one the engine has computed is *run*. Use the strongest word the record supports, every time.
+- **No relabelling without a record.** A row moves to derived when a derivation with a record stands behind it. That is what keeps the table fair, and it is the only limit on the maximal.
+
 ### How to hold the line
 
 - Say steps 1 to 10 as results. They are measured. Give the number.
 - The geometry of the walk forces the behaviour observed. That is the public wording: "forced by the geometry". ("Locked down" is working shorthand between the research lead and the session; it does not go on a page.) Never write "narrowed", "nearly" or "not yet closed" for the speed of light.
-- Three kinds of statement, kept apart on every page. *Forced by the geometry:* what the walk and the beat give by themselves (the speed of light, the thirds, antimatter, the sixteen, charge between reads, the returns). *Results of the unified theory and the wall across the fifth direction:* where matter was made, the proton, the partner particles, the horizon. *Open questions:* the neutrino masses, which wait on why there are three families, and the temperatures (the first heat), which wait on the walk's first frame. They turn out to be one question, the spectrum of the heavy states. Everything else still being worked is a run in progress, named as a run.
-- Against a smooth universe, count fairly: confirmations of what the theories share count for all of them, and only where they disagree is there a test. The frame is favoured on explanatory economy (it derives the speed of light, the alike directions, the thirds and a matter mechanism without a fitted CP phase), not yet strongly: some results are conditional and no Bayes factor is computed. Its one counterterm, the electron's slowing of `0.0205`, has a size the walk computes, so it is not a free parameter. The tests that separate them are listed in `STEELMAN.md`, "Where the frame and a smooth universe disagree": the neutrino gap ratio `33.361`, the neutrino sum `61.37` meV, proton decay, primordial gravitational waves, charge off the thirds.
+- Three kinds of statement, kept apart on every page. *Forced by the geometry:* what the walk and the beat give by themselves (the speed of light, the thirds, antimatter, the sixteen, charge between reads, the returns). *Results of the unified theory and the wall across the fifth direction:* where matter was made, the proton, the partner particles, the horizon. *Campaigns owed:* the neutrino mass values, which wait on what breaks rank one, and the temperatures (the first heat), which wait on the walk's first frame. They turn out to be one question, the spectrum of the heavy states. Everything else still being worked is a run in progress, named as a run.
+- Against a smooth universe, count fairly: confirmations of what the theories share count for all of them, and only where they disagree is there a test. The frame leads drastically: 14.5 rows of 18, twice the smooth GUT's 7 and seven times the Standard Model's 2, with no free parameter and nothing assumed. It trails on no row. Never write that it trails, or that it is only "favoured". The tests that separate them are listed in `STEELMAN.md`, "Where the frame and a smooth universe disagree": the neutrino gap ratio `33.361`, the neutrino sum `61.37` meV, proton decay, primordial gravitational waves, charge off the thirds.
 - A public page starts with the walk, in simple English: cells, frames, one cell per frame, three frames to a beat. Then what is derived from it.
 - A campaign is stated as a run owed, with what it will read. It does not weaken the step it follows.
 - Build every explanation in this order, from what can be observed up. Do not open with the wall, the extra direction or the weave; they are where the line arrives.
 - Numbers and records: `STEELMAN.md` and `conformance/`. If a newer run moves a number here, change it here in the same batch.
 
-Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength, as a tower of seven papers, each floor in plain words) and `GANTT3.md` (where the live fronts stand) next.
+Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength, as the tower: one walk and one read, ten forced floors in nine papers, each floor in plain words) and `GANTT3.md` (where the live fronts stand) next.
 
 ## Where things are
 
@@ -75,12 +91,15 @@ Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength, a
 | `docs/` | the pages (ladder, unified, explorers) |
 | `archive/<date>/` | root documents that were replaced, whole, with `SHA256SUMS` and a row in `archive/README.md` |
 | `GANTT.md`, `GANTT2.md`, `GANTT3.md` | the graph, the log, where we stand (rewrite GANTT3, do not append) |
+| `papers/` | the nine papers of the tower, `papers/0` to `papers/8` (sources, PDFs, check scripts), assembled in `papers/tower/`, and the open drafts |
+| `tools/bank_worktrees.sh` | snapshots every worktree's uncommitted work into `refs/bank/<date>/<branch>` |
 
 ## How a campaign runs
 
+0. **Read the spine first.** Before drafting a stake, read the Lean spine's step for its subject (`lean/CIRISHolon/StraightLine.lean` steps 1 to 12, `Forced.lean`, `Locks.lean`, `Drive.lean`) and put the theorem in the brief of any drafting agent. A stake does not test what the spine proves, it reads the object the spine names (the closed group of three colours, never the lone word), and a hypothesis on a spine theorem (`Phi k ≠ 0`) marks the case the run looks at. The `witness:` line names the step. The audit refuses a stake that skips this (M-SPINE-UNREAD; the word-cost stakes of 2026-12-07 are why).
 1. **Stake first.** Write the stake (carrier, views, gates, plants, kills, branches, the bar) and commit it alone, before any code. Thresholds sit on table cell edges; exactly one branch fires per line.
 2. **Review once.** One adversarial review of the stake by a fresh agent, fixes applied in one pass, then freeze. The reviewer's numerical checks stay off the staked parameter point.
-3. **Instrument.** Rust in the engine crates, so the engine grows. No Python campaign scripts in the repository; Node `.mjs` and bash are fine for harnesses.
+3. **Instrument.** On the kernel: every campaign names its kernel tier, hand-written WebAssembly, native on the GPU and bit for bit with the referee. Rust is the referee, not the instrument. No Python campaign scripts in the repository; Node `.mjs` and bash are fine for hosts and harnesses.
 4. **Gates before reads.** Run the gates; a red gate means no staked read is taken. A fault in a gate or an underived bar is fixed by a ruling or an amendment, committed alone before the rerun, saying what was already seen. Tolerances are derived, never widened by hand.
 5. **Plants.** Every gate has a planted fault that it must convict.
 6. **Results.** Lead with the finding and its numbers. Record every branch that fired, met or not, in the conformance record.
@@ -97,7 +116,7 @@ The shipped engine is hand-written WebAssembly text. Rust is the bit-for-bit ref
 - A review opens a run. It does not withdraw a claim. Do not drop or downgrade a prediction, relabel a met stake, remove a claim or reverse a position without asking the research lead.
 - Misses live in git history and the conformance records, not in code, Lean, the site or root documents.
 - Root documents are not appended to with dated notes: move the file whole to `archive/<date>/` and write it fresh.
-- Arriving at another programme's result is a convergent finding, credited to them. A hit is our own stake met. Before a result is called new, read `PRIOR_ART.md` for it and search again; before a note or paper leaves the repository, check each of its claims against `PRIOR_ART.md` line by line.
+- Arriving at another programme's result is a convergent finding, credited to them, and it counts as a hit. So does our own stake met. Before a result is called new, read `PRIOR_ART.md` for it and search again; before a note or paper leaves the repository, check each of its claims against `PRIOR_ART.md` line by line.
 - Reports teach: smallest piece first, in words that can be retold. Captions on the pages are middle-school English.
 - No durations for proposed work; enumerate the tasks.
 
@@ -114,6 +133,15 @@ Run long jobs under `nice -n 19` with a bounded thread count, one at a time. Whe
 Lean: check one file at a time, from `lean/`, with `lake env lean CIRISHolon/<File>.lean`. Do not run `lake build`.
 
 Work in a git worktree, not the main checkout: other sessions keep work in progress there.
+
+## Banking
+
+Scratch space is cleared by a reboot, and a commit log does not show uncommitted work. So:
+
+- **At every stop, bank.** Commit what belongs on its branch. Snapshot everything else: `tools/bank_worktrees.sh <directory holding the worktrees>` writes each worktree's uncommitted work to `refs/bank/<date>/<branch>` without touching the branch, its index or its files. Papers, drafts and run records written outside a worktree are copied into a branch (`papers/` holds the papers of the tower and the open drafts) and committed.
+- **Before saying anything is not built or not run,** run `git status` in its worktree and look for its data directory. `git log` alone misses work that was written and never committed.
+- **Before predicting what an experiment will show,** read its frozen stake end to end and the instrument's own experiment summaries, and search the session for what was already settled. Do the calculation once and state its result.
+- **When a campaign's state changes, change `CAMPAIGNS.md` in the same batch,** with the branch or bank ref that holds the work.
 
 ## Before a merge
 

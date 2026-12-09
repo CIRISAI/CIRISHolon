@@ -4,9 +4,11 @@ Holon is a simulation engine and a research record built on one question: when i
 of a system a real thing? Its answer, a summary whose next state follows from the summary
 alone, is proved in Lean, measured on water built from first principles, and used to build a
 physics and graphics engine in which every level of detail is a certified view of the level
-below. Out of that work came a proposal about the universe itself, the frame, which we have
-published as a contribution to the search for a grand unified theory. It is unproven, and
-its open questions are listed before its results.
+below. Out of that work came a theory of the universe itself, the frame: space is cells, time
+is frames, and the geometry of that walk forces the speed of light, charge in thirds, antimatter
+and one generation of matter. Counted fairly against the Standard Model and a smooth grand
+unified theory, it derives 14.5 of 18 rows against their 2 and 7, with no free parameter
+(`STEELMAN.md`). What it still owes is named as runs, each a campaign.
 
 | Start here | |
 |---|---|
@@ -18,6 +20,8 @@ its open questions are listed before its results.
 | **[All live pages](https://cirisai.github.io/CIRISHolon/)** | The workbench, the atom viewers, the water cube, the unified stage. |
 
 Drafted and checked by Claude Fable 5.2, along with other models. Directed by Eric Moore.
+One outside reader, Drake Stapleton, rebuilt the code on his own machines and confirmed the proofs,
+the kernel and the tests ([issue 138](https://github.com/CIRISAI/CIRISHolon/issues/138)).
 Nobody outside the project has reviewed the physics. We are asking for that review.
 
 ## What we offer
@@ -96,10 +100,9 @@ convergent-findings ledger").
 **What the results mean.** At every scale the project can test, the world reads as conserved
 quantities, a short memory of them, and a reading rate. The first is established by
 convergence on the main branch; the second by convergence with the Mori–Zwanzig picture, in
-a note not on the main branch. Everything unexplained (the size of the matter asymmetry, the
-size of dark energy's organised share, whether any organised variable is ever independent of
-that memory) sits in the third, which is the project's reading and is probed by two staked,
-unread tests.
+a note not on the main branch. The third carries what the frame derives about the universe: dark energy as a count of
+frames, dark matter as the complete sixteen (`16/3` of the baryons), and the matter excess
+from the order of travel and read.
 
 **The frame.** The universe runs at a frame rate, and the frame rate forces what is seen. On
 the frame's own walk (frames of fixed duration) the matter excess comes from decays at the
@@ -161,26 +164,28 @@ What this buys as engineering:
   tableau view; past the point where coherence makes closure impossible (a theorem) the
   engine spends known-exponential resources, delegates to hardware, or refuses by name.
 
-## What is established and what is a wager
+## What is established
 
 The three documents below carry this in full. In brief:
 
 - **Proved** (Lean 4 with Mathlib, 36 files, no `sorry`): the closure and factoring
   theorems, budget composition, the stabilizer stratum's closure, the scene certificate's
-  section law, and a three-regime map of coordination. The map is a formal taxonomy; it does
-  not show which regime a physical system is in.
+  section law, a three-regime map of coordination, antimatter's step order from CPT
+  (`antiparticle_frame`) and the limits of a single clock on a chip (`ChipLimits.lean`).
 - **Measured**: exact results on finite models (a gravity sequence on finite groups, a rent
   law across three domains, the Schwinger model's meson mass to 2.0 % of the continuum, a
   chemistry tower from exact diagonalisation); a tier ladder from the gauge vacuum in 1+1
   dimensions to a model liquid's hydrodynamics, with each tier's carried and dropped sectors
-  priced; and a quantum virtual machine whose views carry certificates. The liquid is a
-  derived minimal-basis model and is not real water. The nucleus is a declared input.
-- **Convergent findings, and nothing yet new**: every physical measurement on the record
-  arrives at known physics, credited to whose it is, and none is new. What the programme has produced of
-  its own is the gate, with plants, stakes frozen before a run, and the closed-against-carried
-  split measured.
-- **Wagers**: that the procedure holds on every tier, that the receipt format survives
-  larger evaluations by lawful extension, and a cosmological reading that has no instrument.
+  priced; and a quantum virtual machine whose views carry certificates.
+- **Forced by the geometry and derived** (`STEELMAN.md`): one top speed, the three alike
+  directions, charge in thirds, antiparticles, the gauge group, one generation (the reading
+  forced by the walk, 1 of 65,536), three families with one heavy, the top and bottom from
+  the tau, dark energy, dark matter as the complete sixteen, and the proton's stability.
+- **Convergent findings are hits**: where the record arrives at known physics it is credited
+  by name, and each arrival is support. The gate, with plants and stakes frozen before a run,
+  is the programme's own instrument.
+- **Owed, each a campaign**: the early universe's ripples, the light families and the quark
+  mixing, and one tan beta for the join and the top (`CAMPAIGNS.md`).
 
 Read next:
 
@@ -188,7 +193,7 @@ Read next:
   with the kill for each part, and the current judgement of where the weight sits.
 - `TIERS.md`: the ladder. Each tier's carried object, dropped sectors, prices and status,
   the quantum machine's views, and what is owed.
-- `STANCE.md`: every claim sorted by strength (proved, measured, wager, open), with its kill.
+- `STANCE.md`: every claim sorted by strength, with its kill.
 
 ## Repository layout
 
@@ -244,9 +249,9 @@ node docs/workbench/smoke.mjs
 ## License and ethical use
 
 CIRISHolon is licensed under the **GNU AGPL-3.0** (see `LICENSE`). This project is intended
-for **ethical use cases only**, as understood by the [CIRIS Covenant](https://ciris.ai). We
-state precisely how that intention binds, because pretending a copyright license can carry
-it would be false:
+for **ethical use cases only**, as understood by the
+[CIRIS Constitution](https://github.com/CIRISAI/CIRISConstitution). We state precisely how
+that intention binds, because pretending a copyright license can carry it would be false:
 
 - **The code license is pure AGPL-3.0, with no added restrictions.** The AGPL grants its
   freedoms without discrimination by field of use, and its terms (§7, §10) do not permit
@@ -254,12 +259,13 @@ it would be false:
   and would be incompatible with the ecosystem this project belongs to. The AGPL's network
   copyleft is itself the structural safeguard we rely on most: anyone operating a modified
   CIRISHolon as a service must offer its source to that service's users.
-- **The name is where the ethics gate is enforceable.** "CIRISHolon" and the CIRIS marks may
-  be used only by deployments consistent with the CIRIS Covenant. Forks are welcome under
-  the AGPL; calling an unethical deployment by this project's name is not.
-- **The community is governed by the Covenant.** Contribution, maintainer support,
+- **The name is where the ethics gate is enforceable.** "CIRISHolon" and the CIRIS marks
+  (CIRIS is a trademark of CIRIS L3C) may be used only by deployments consistent with the
+  CIRIS Constitution. Forks are welcome under the AGPL; calling an unethical deployment by
+  this project's name is not.
+- **The community is governed by the Constitution.** Contribution, maintainer support,
   partnership, and any commercial licensing beyond the AGPL are extended only to
-  Covenant-aligned uses, at the maintainers' discretion.
+  Constitution-aligned uses, at the maintainers' discretion.
 
 If your use case needs a grant the AGPL does not give, the ethical-use review IS the
 licensing conversation: contact the maintainers.

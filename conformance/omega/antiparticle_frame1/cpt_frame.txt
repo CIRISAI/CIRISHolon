@@ -1,0 +1,2 @@
+CPT-invariant generators (real symmetric): |Theta W^-1 Theta^-1 - (F x 1)U| = 1.14e-16; antilepton frame's reduced map against F.R: 1.12e-16; lepton R.F against antilepton F.R: 1.68e-2; unitarity |W W^+ - 1| 8.9e-16
+plant: read generator with a T-odd part (imaginary antisymmetric, size 0.3): |Theta W^-1 Theta^-1 - (F x 1)U| = 3.11e-1; antilepton frame's reduced map against F.R: 7.27e-2; lepton R.F against antilepton F.R: 3.69e-2; unitarity |W W^+ - 1| 1.3e-15

@@ -1,0 +1,16 @@
+grace-sched: 134428-2ae4b9 queued: holon:BR1 A2 step 1 gplant (referee, 4 threads), peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 134428-2ae4b9 running (cap 5.5 GB, KSM merge on): nice -n 19 bash run.sh gplant /home/emoore/CIRISHolon/.claude/tgt-s1x/release/examples/br1ref /home/emoore/CIRISHolon/.claude/br1_data
+digest 668aeb8aa13153a7683ee4dc68023d22d879c1e685eab25790fee52a6d4230fc  br1_host.mjs
+digest ce93adcee940dda89e36ceec2a69a739daed45d7f90212992dd7d6b068cea5be  mr1_run.mjs
+digest 6e83934a1fb0c82e52572140909dfb31a3201d021282488598ba3eb85d090481  kernel.wasm
+digest 7cfd306b51647177185674ef0f817eb4012bc846b1318406d82f1e0c98825967  gorder.mjs
+br1ref built from br1ref.rs sha256 de978231e1b87dff1999c0b480778863e7e0e6cc3d82789d2b07339efc31de67; binary sha256 8af969c5c3179dff18ee22342c036fa19beca4530ca60dbc32079bfd281ff3b9
+br1_host sched: 12 schedules of 512 beats written
+gorder sched: D8_AB equals the host's D8 line, token for token
+gorder sched: L 12, 512 beats, 4 schedules
+br1ref emit: carrier V-C; 1296 of 1296 modes with a band +
+br1ref emit: 1296 modes, 7776 requests
+br1ref answer kernel: 7776 requests
+G-ORDER D8P_AB against D8P_BA: 3888 pairs, 1990656 beats; largest |difference| 8.8818e-15 (1.6276e-3 z_W, at 0|218|0 beat 215); nonzero at 623877 beats in 1296 modes; over z_W = 5.4570e-12 at 0 beats in 0 modes
+G-ORDER plant: NOT CONVICTED
+grace-sched: 134428-2ae4b9 done: rc 1, 43 s, need 0.14 GB (memory.peak 0.35, estimate 4)

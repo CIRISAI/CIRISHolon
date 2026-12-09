@@ -1,0 +1,19 @@
+== R-c3 and bar X (sphere: 2000 Fibonacci points; orientations: 20000 Fibonacci points; j <= 8)
+  T2K: Dm2_32 = 2.494 +- 0.0495; a_2 = -0.4999, a_4 = +0.3749
+  NOvA: Dm2_32 = 2.41 +- 0.07; a_2 = +0.1017, a_4 = -0.4253
+  Daya Bay: Dm2_32 = 2.466 +- 0.06; a_2 = +0.2668, a_4 = -0.0805
+  Super-K atm: Dm2_32 = 2.4 +- 0.08; a_2 = +0.0000, a_4 = +0.0000
+  IceCube: uniform reference a_2 = -0.0192, a_4 = +0.0143; vertical a_2 = +1.0000; random+single-bin shapes 432 (a_2 from -0.4998 to +0.9518)
+  isotropic chi^2 (uniform reference) = 2.5963 for 4 degrees of freedom
+  plant S1 (0.5 P2 + 0.5 P4): max |r_2| = 4.9993e-1, max |r_j>=1| = 4.9993e-1; least-excluding weighting: min Delta chi^2 = 1.110 (segment 1.110), excluded fraction = 0.8428 (segment 0.8431); vertical corner: min Delta chi^2 = 64.855, excluded = 1.0000
+  plant S1' (1.25 P2 + 1.25 P4): max |r_2| = 1.2498e0, max |r_j>=1| = 1.2498e0; least-excluding weighting: min Delta chi^2 = 12.663 (segment 12.664), excluded fraction = 1.0000 (segment 1.0000); vertical corner: min Delta chi^2 = 483.481, excluded = 1.0000
+  plant S1 at the vertical corner: FIRES (min Delta chi^2 64.85); plant S1' at the least-excluding weighting: FIRES (min 12.66)
+  R-c3 place 0 L = 16: max |r_2| = 8.3372e-2, max |r_j>=1| = 8.3372e-2; least-excluding weighting: min Delta chi^2 = -1.621 (segment -1.621), excluded fraction = 0.0000 (segment 0.0000); vertical corner: min Delta chi^2 = -1.578, excluded = 0.2255
+    -> j>=1 above zero bar: true; kill (min >= 9): false; excluded >= 1% at least-excluding: false (0.0000); vertical 0.2255
+  R-c3 place 0 L = 32: max |r_2| = 4.1643e-2, max |r_j>=1| = 4.1643e-2; least-excluding weighting: min Delta chi^2 = -1.629 (segment -1.629), excluded fraction = 0.0000 (segment 0.0000); vertical corner: min Delta chi^2 = -1.591, excluded = 0.0000
+    -> j>=1 above zero bar: true; kill (min >= 9): false; excluded >= 1% at least-excluding: false (0.0000); vertical 0.0000
+  R-c3 place 2 L = 16: max |r_2| = 8.3372e-2, max |r_j>=1| = 8.3372e-2; least-excluding weighting: min Delta chi^2 = -1.621 (segment -1.621), excluded fraction = 0.0000 (segment 0.0000); vertical corner: min Delta chi^2 = -1.578, excluded = 0.2255
+    -> j>=1 above zero bar: true; kill (min >= 9): false; excluded >= 1% at least-excluding: false (0.0000); vertical 0.2255
+  R-c3 place 2 L = 32: max |r_2| = 4.1643e-2, max |r_j>=1| = 4.1643e-2; least-excluding weighting: min Delta chi^2 = -1.629 (segment -1.629), excluded fraction = 0.0000 (segment 0.0000); vertical corner: min Delta chi^2 = -1.591, excluded = 0.0000
+    -> j>=1 above zero bar: true; kill (min >= 9): false; excluded >= 1% at least-excluding: false (0.0000); vertical 0.0000
+  near-node spin axis at p = [0.48, -0.6, 0.64]: [0.47999999999971815, -0.599999999999152, 0.6400000000010065]

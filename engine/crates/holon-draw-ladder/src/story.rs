@@ -155,8 +155,10 @@ const FLAT: f64 = std::f64::consts::FRAC_PI_2;
 /// rephrased into a new claim), then the rungs that keep their places on the zoom. Beat 7 of
 /// `FRAME.md` (the record) and 8 (the smallest and the biggest) are scenes 11 and 12; the rungs
 /// between them (atoms and molecules, the tiers) are scenes 9 and 10; the counted gap, which
-/// `FRAME.md` has no section for, is scene 2.
-pub static SCENES: [StoryScene; 12] = [
+/// `FRAME.md` has no section for, is scene 2. Scene 13, the first frame (the object's ladder of
+/// blocks, from the frozen RIPPLES-1 and RIPPLES-2), has no section in `FRAME.md` either; it is
+/// numbered last and told second, between one cell and the counted gap ([`TOLD`]).
+pub static SCENES: [StoryScene; 13] = [
     StoryScene {
         n: 1,
         name: "space and time come in pieces",
@@ -192,21 +194,28 @@ pub static SCENES: [StoryScene; 12] = [
     },
     StoryScene {
         n: 3,
-        name: "every frame has two halves",
-        built: false,
+        name: "what a read does",
+        built: true,
         sentences: &[
-            "In the first half, things travel.",
-            "A thing that is traveling spreads out like a wave.",
-            "In the second half, things are read.",
-            "A read gathers a thing into one place.",
-            "Between reads, a thing is a wave.",
-            "At a read, it is a particle.",
+            "Each frame, things travel and are then read.",
+            "A read looks along one line.",
+            "What lies along that line is kept whole.",
+            "What lies across it fades a little.",
+            "To stay off the line, a pattern pays every beat.",
+            "Let go, and it fades.",
+            "What lasts is a thing.",
+            "Every picture after this is a thing and its reads.",
         ],
-        chips: &[Chip::OthersFirst],
-        credit: "the quantum Zeno effect",
-        control: Some("How often it is read"),
-        fine: &["The walk with a reader added. Each dot is one seeded draw at a read; the spread is over all draws."],
-        home: (-19.0, -FLAT, 1.2),
+        chips: &[Chip::Measured, Chip::OthersFirst],
+        credit: "Kraus, Stinespring and Zurek",
+        control: Some("Hold it or let it go"),
+        fine: &[
+            "THE READ, DEFINED ONCE. On a thing's flavour vector v a read about the unit axis n of strength e is e v + (1 - e)(n . v) n: it keeps the part along n and the share e of what lies across. Proved for every axis and strength, with no errors and no sorry, in lean/CIRISHolon/Read.lean: the axis is left alone and is the only direction left alone (read_axis, read_fixes_iff), reads about one axis compose and never undo (read_read), the count is never changed (count_kept), and the read of strength cos 2 theta is the mixture of doing nothing and a half-turn about the axis (read_mixture), so underneath a read is a reversible step whose other half is not kept.",
+            "ONE READ ON EVERY FLOOR. Charge is where in the beat a thing is read (StraightLine.lean steps 6 and 9); three colours read together hold exact thirds and no lone member does (step 3; conformance/omega/HELD_CHARGE1_RESULTS.md, 36 of 36 groups, 0 of 108 single patterns); antimatter is the same read taken before the travel (Locks.lean, antiparticle_frame; run to 1.6e-9, conformance/omega/ANTIPARTICLE_FRAME1_RUN.md); one read gives exactly one of three copies a mass (conformance/unify/KEYSTONE1_READ.md, 1,296 of 1,296 modes). Between reads a thing is a wave and at a read it is a particle; a read is a meeting in which one thing takes a mark from another (FRAME.md).",
+            "COMPUTED AS YOU WATCH. The engine's own held state (holon_closure::held_reads, the instrument of conformance/omega/RENT_CUT1_RESULTS.md): each beat every pattern turns, is read about one axis, and is pumped back toward it. Held, the state settles at 0.113704892949 and costs 7.873 % of itself a beat. With the pump cut it falls to half in 41 beats. The pattern that does not turn sits on the axis, no read moves it, and it costs nothing (conformance/unify/WORD_COST_RESULTS.md).",
+            "WHOSE RESULTS THESE ARE. A damping that keeps one axis and shrinks the plane across it is the phase-damping channel; its two-operator form is Kraus's; that it is one reversible step with a partner that is then let go is Stinespring's theorem; a fresh partner at every step is the collision model of Rau and of Scarani, Ziman, Stelmachovic, Gisin and Buzek; that the axis kept is chosen by how a thing meets its surroundings is Zurek's pointer basis, after Joos and Zeh; that a state is a relation between two things that meet, with no observer outside, is Rovelli's. The paper is papers/0/the_read.tex.",
+        ],
+        home: (-19.05, 0.72, 0.36),
     },
     StoryScene {
         n: 4,
@@ -232,6 +241,7 @@ pub static SCENES: [StoryScene; 12] = [
         sentences: &[
             "Matter does the two halves in one order.",
             "Antimatter, its mirror twin, does them in the other order.",
+            "It is the same read both times.",
             "Most of the time the order makes no difference at all.",
             "The order matters only when the reads are changing from one frame to the next.",
             "When the universe was very young, every read was different from the last.",
@@ -253,11 +263,12 @@ pub static SCENES: [StoryScene; 12] = [
         built: true,
         sentences: &[
             "Three frames make one beat.",
+            "A thing's electric charge is where in the beat it is read.",
             "That is why charge comes in thirds.",
-            "At that same heat, three of nature's forces have the same strength.",
-            "The engine ran all three back to that moment, and they meet.",
-            "The pieces of matter also fit.",
-            "The pattern nature uses is the smallest one that keeps the count steady.",
+            "No single thing holds a third.",
+            "Three read together hold it exactly.",
+            "The engine ran nature's three forces back, and they meet.",
+            "Nature uses the smallest pattern that keeps the count steady.",
         ],
         chips: &[Chip::Measured, Chip::OurClaim],
         credit: "",
@@ -291,6 +302,7 @@ pub static SCENES: [StoryScene; 12] = [
         name: "what a thing is",
         built: false,
         sentences: &[
+            "What lasts through travel and read is a thing.",
             "A holon is a whole thing: a view of the world that traveling never splits.",
             "An atom is one.",
             "A drop of water is one.",
@@ -310,6 +322,7 @@ pub static SCENES: [StoryScene; 12] = [
         sentences: &[
             "Atoms stick together and make molecules.",
             "From far away, you only need a few facts about each one.",
+            "Those few facts are what a read keeps.",
             "Atoms are too small to see too.",
             "We draw each one as a ball at its true size.",
         ],
@@ -368,7 +381,47 @@ pub static SCENES: [StoryScene; 12] = [
         ],
         home: (24.0, -FLAT, 1.5),
     },
+    StoryScene {
+        n: 13,
+        name: "the first frame",
+        built: true,
+        sentences: &[
+            "At the first frame, cells group into blocks, each three times wider.",
+            "Once light crosses a block, it gets a small push, up or down.",
+            "The pushes add up to clouds, the same at every size.",
+            "A smooth start gives only fine noise, too fine to grow stars.",
+            "These clouds seed the ripples we see in the sky.",
+        ],
+        chips: &[Chip::OurClaim, Chip::OthersFirst],
+        credit: "Harrison and Zel'dovich",
+        control: Some("Sharp or soft blocks"),
+        fine: &[
+            "THE OBJECT, AS STAKED (conformance/omega/RIPPLES1_STAKE.md, candidate C6 and line R; RIPPLES2_STAKE.md, line L; both frozen). The first frame's state is a ladder of nested blocks: tier j is a cube 3^j cells on a side, each the union of 27 blocks of the tier below. Under the tripling turn (RIPPLES-2's premise P-TRIPLE) light's reach after frame n is (3^n - 1)/2 cells, the half side of a tier-n block, so tier j closes at frame j. When a block's own cone has closed over it, it is read once and carries one push, up or down, the same size at every tier (P-READ, P-SIZE). The sky's ripple field is the sum of every tier's pushes.",
+            "COMPUTED AS YOU WATCH. One realisation, seeded (SplitMix64; holon-draw-ladder scenes/frame/first.rs): the pushes are pure functions of the seed, the tier and the block. The slab is one slice through the cubes; each square is the exact mean of the field over its cells, a tier finer than a square entering as the mean of its pushes over it. Frames 5 to 7 are told while the view pulls back three times wider a frame, so the newest tier stands the same size on the screen. Relative units: one push is one unit.",
+            "FORCED. Every tier adds the same amount: the closure price runs to a fixed point, eps_j -> eps_infinity + O(3^-j), forced by the light cone (RIPPLES-1, 'What the spine forces'). So the strength per factor of three in size is flat: the spectrum of Harrison and of Zel'dovich, a convergent finding, written in real space; the equal-weight-per-octave mechanism of 1/f noise (Dutta and Horn), and Kadanoff's blocks with a fixed point in Wilson's sense. DERIVED: the factor 3 from the beat's three directions (RIPPLES1_AMEND1.md).",
+            "DERIVED, PROVED IN LEAN (lean/CIRISHolon/Ripples.lean, pauli_cap_every_k, delta_sq_cap). A smooth (quasi-free) state of the walk is capped by Pauli exclusion at white noise at every scale: at the CMB pivot at most 2.5e-77 of curvature power against the measured 2.1e-9. Only the spread between blocks escapes the cap (mixture_split). The right half draws white noise with the same shake per cell as the ladder's seven tiers; its strength falls as size cubed.",
+            "DERIVED (RIPPLES-1 line R). A ladder with one factor leaves a wiggle in ln k at omega = 2 pi / ln 3 = 5.719; its first harmonic is 0.281 for sharp cubes, 0.184 for W-GAUSS, 0.0265 for W-POISSON and 5.3e-4 for W-ROOT, against the top of Planck's 95 % region, 0.0034 (Planck 2018 X, Fig. 28). PREDICTED: only W-ROOT is allowed. The soft blocks drawn are W-ROOT's: in space a cusped centre with a power-law tail (a Laplace mixture of Poisson kernels), not a blurred cube; its share of each tier peaks 36 times below the block's size. The strip's curves are the engine's sums of these windows (holon-draw-ladder first::Spectrum): they give the closed forms' 0.184, 0.0265 and 5.3e-4, and 0.27 and 0.11 for the cube's first two harmonics, its directions averaged by Gauss-Legendre on the octant.",
+            "OWED (campaign 122). The ripples' true size (2.1e-9 measured; one coefficient for every tier), whether the blocks are independent (P-GRID), and their shape (the per-block read). No staked read of RIPPLES-1 or RIPPLES-2 has been taken.",
+        ],
+        home: (crate::scenes::frame::first::Z_HOME, -FLAT, 1.5),
+    },
 ];
+
+/// The order the story tells its scenes in: the first frame (13) between one cell (1) and the
+/// counted gap (2), then the rest by number.
+pub const TOLD: [u8; 13] = [1, 13, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+/// Where scene `n` stands in [`TOLD`].
+pub fn told_rank(n: u8) -> usize {
+    TOLD.iter().position(|&x| x == n).unwrap_or(TOLD.len())
+}
+
+/// How long the story on rails holds scene `n` to be read: three seconds to look, then a quarter
+/// of a second a word (about 240 words a minute), and never under six.
+pub fn reading_hold(n: u8) -> f64 {
+    let words: usize = scene(n).sentences.iter().map(|s| s.split_whitespace().count()).sum();
+    (3.0 + 0.25 * words as f64).max(6.0)
+}
 
 /// The sentence the story ends on, above the end panel's buttons (`FRAME.md`, the last section's
 /// last sentence, word for word). It is the one sentence longer than fifteen words, which the
@@ -377,9 +430,9 @@ pub const END_SENTENCE: &str = "So the smallest thing, one frame, and the bigges
 /// The end panel's three controls, in words: two links to pages and one to start again.
 pub const END_LABELS: [&str; 3] = ["Predictions", "For scientists", "Start again"];
 
-/// The scene numbered `n` (1 to 12).
+/// The scene numbered `n` (1 to 13).
 pub fn scene(n: u8) -> &'static StoryScene {
-    &SCENES[(n as usize).clamp(1, 12) - 1]
+    &SCENES[(n as usize).clamp(1, SCENES.len()) - 1]
 }
 
 // ---------------------------------------------------------------------------------------

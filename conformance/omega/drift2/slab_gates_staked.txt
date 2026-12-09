@@ -1,0 +1,158 @@
+DRIFT-2 gates threads 4 ring 2048 cells grid 64 frames 63 lattice 32 seeds 64 evals 2000
+GATE G-SLAB-BIJ PASS read 70 bad 0: S2 z=1: 4 members, 2 states reassigned per sub-step (1 per wall); S2T z=1: bijection, 2 reflected states, all flip sector; S2 z=2: 64 members, 4 states reassigned per sub-step (2 per wall); S2T z=2: bijection, 4 reflected states, all flip sector (bar no hole, no clash; 2z moved per sub-step (z per wall), each changes sector)
+GATE G-SLAB-FLUX PASS read 16384 bad 0: S2 z=1: deep +2/-2, outside +1/-1, walls [-2:+1/-1 -1:+1/-1 0:+1/-1 1:+1/-1 2:+2/-2 -2:+2/-2 -1:+1/-1 0:+1/-1 1:+1/-1 2:+1/-1]; S2T z=1: deep +2/-2, outside +1/-1, walls [-2:+1/-1 -1:+1/-1 0:+1/-1 1:+2/-2 2:+2/-2 -2:+2/-2 -1:+2/-2 0:+1/-1 1:+1/-1 2:+1/-1]; S2 z=2: deep +4/-4, outside +2/-2, walls [-4:+2/-2 -3:+2/-2 -2:+2/-2 -1:+2/-2 0:+2/-2 1:+2/-2 2:+2/-2 3:+3/-3 4:+4/-4 -4:+4/-4 -3:+3/-3 -2:+2/-2 -1:+2/-2 0:+2/-2 1:+2/-2 2:+2/-2 3:+2/-2 4:+2/-2]; S2T z=2: deep +4/-4, outside +2/-2, walls [-4:+2/-2 -3:+2/-2 -2:+2/-2 -1:+2/-2 0:+2/-2 1:+3/-3 2:+4/-4 3:+4/-4 4:+4/-4 -4:+4/-4 -3:+4/-4 -2:+4/-4 -1:+3/-3 0:+2/-2 1:+2/-2 2:+2/-2 3:+2/-2 4:+2/-2] (bar net 0 at every cut; C+/C- = +-2z deep inside, +-z outside, per sub-step (S2T: full and slab sub-step summed))
+GATE G-SLAB-UNI PASS read 24 bad 0: random fields, 3 axes x 4 lines: S2 |norm-1| 1.75e-14 (21 frames) 4.91e-14 (63); S2T 2.18e-14 (21) 6.46e-14 (63); inside+outside = norm (bar S2 1e-13, 1e-13; S2T 1e-13, 2e-13)
+GATE G-SLAB-IN PASS read 126 bad 0: axis 1: S2 vs D_2 0 sites differ (max 0.0e0); S2T vs free twice 0 differ (max 0.0e0); axis 2: S2 vs D_2 0 sites differ (max 0.0e0); S2T vs free twice 0 differ (max 0.0e0); axis 3: S2 vs D_2 0 sites differ (max 0.0e0); S2T vs free twice 0 differ (max 0.0e0) (bar bit for bit at every check N = 3..63)
+GATE G-SLAB-OUT PASS read 126 bad 0: axis 1 S2: 0 sites differ from the free walk; axis 1 S2T: 0 sites differ from the free walk; axis 2 S2: 0 sites differ from the free walk; axis 2 S2T: 0 sites differ from the free walk; axis 3 S2: 0 sites differ from the free walk; axis 3 S2T: 0 sites differ from the free walk (bar bit for bit equal to the free undriven walk)
+GATE G-FRONT-READ PASS read 254 bad 0: synthetic 10 half-cells: 5; synthetic 9 half-cells: 4.5 (bar synthetic radius exact; S2, S2T front 2N inside and N outside exactly at N = 3..63)
+DIAGNOSTIC BEGIN (printed from inside G-COMB; not a read if any slab gate is red; G-COMB red)
+== B11 slab fronts: delta start inside at cell 1120 (slab centre), outside at cell 500; slab cells [800, 1440); hard front (cells) at N = 3..63 frames; weight beyond m N
+FRONT axis 1 S2 in   fronts [6 12 18 24 30 36 42 48 54 60 66 72 78 84 90 96 102 108 114 120 126] weight beyond 2N max 0e0 norm N=21 1.000000000000003 N=63 1.000000000000029
+FRONT axis 1 S2T in  fronts [6 12 18 24 30 36 42 48 54 60 66 72 78 84 90 96 102 108 114 120 126] weight beyond 2N max 0e0 norm N=21 1.000000000000012 N=63 1.000000000000059
+FRONT axis 1 S2 out  fronts [3 6 9 12 15 18 21 24 27 30 33 36 39 42 45 48 51 54 57 60 63] weight beyond 1N max 0e0 norm N=21 1.000000000000003 N=63 1.000000000000029
+FRONT axis 1 S2T out fronts [3 6 9 12 15 18 21 24 27 30 33 36 39 42 45 48 51 54 57 60 63] weight beyond 1N max 0e0 norm N=21 1.000000000000003 N=63 1.000000000000029
+FRONT axis 2 S2 in   fronts [6 12 18 24 30 36 42 48 54 60 66 72 78 84 90 96 102 108 114 120 126] weight beyond 2N max 0e0 norm N=21 1.000000000000003 N=63 1.000000000000029
+FRONT axis 2 S2T in  fronts [6 12 18 24 30 36 42 48 54 60 66 72 78 84 90 96 102 108 114 120 126] weight beyond 2N max 0e0 norm N=21 1.000000000000012 N=63 1.000000000000058
+FRONT axis 2 S2 out  fronts [3 6 9 12 15 18 21 24 27 30 33 36 39 42 45 48 51 54 57 60 63] weight beyond 1N max 0e0 norm N=21 1.000000000000003 N=63 1.000000000000029
+FRONT axis 2 S2T out fronts [3 6 9 12 15 18 21 24 27 30 33 36 39 42 45 48 51 54 57 60 63] weight beyond 1N max 0e0 norm N=21 1.000000000000003 N=63 1.000000000000029
+FRONT axis 3 S2 in   fronts [6 12 18 24 30 36 42 48 54 60 66 72 78 84 90 96 102 108 114 120 126] weight beyond 2N max 0e0 norm N=21 1.000000000000000 N=63 1.000000000000001
+FRONT axis 3 S2T in  fronts [6 12 18 24 30 36 42 48 54 60 66 72 78 84 90 96 102 108 114 120 126] weight beyond 2N max 0e0 norm N=21 1.000000000000000 N=63 1.000000000000002
+FRONT axis 3 S2 out  fronts [3 6 9 12 15 18 21 24 27 30 33 36 39 42 45 48 51 54 57 60 63] weight beyond 1N max 0e0 norm N=21 1.000000000000000 N=63 1.000000000000001
+FRONT axis 3 S2T out fronts [3 6 9 12 15 18 21 24 27 30 33 36 39 42 45 48 51 54 57 60 63] weight beyond 1N max 0e0 norm N=21 1.000000000000000 N=63 1.000000000000001
+LINE S-FRONT: S-EXACT (252 checks read, 0 off; P15: inside 2N, outside N, exact; weight beyond exactly 0)
+== B11 flux (net and per-sector, per sub-step)
+G-SLAB-BIJ: read 70 bad 0: S2 z=1: 4 members, 2 states reassigned per sub-step (1 per wall); S2T z=1: bijection, 2 reflected states, all flip sector; S2 z=2: 64 members, 4 states reassigned per sub-step (2 per wall); S2T z=2: bijection, 4 reflected states, all flip sector
+G-SLAB-FLUX: read 16384 bad 0: S2 z=1: deep +2/-2, outside +1/-1, walls [-2:+1/-1 -1:+1/-1 0:+1/-1 1:+1/-1 2:+2/-2 -2:+2/-2 -1:+1/-1 0:+1/-1 1:+1/-1 2:+1/-1]; S2T z=1: deep +2/-2, outside +1/-1, walls [-2:+1/-1 -1:+1/-1 0:+1/-1 1:+2/-2 2:+2/-2 -2:+2/-2 -1:+2/-2 0:+1/-1 1:+1/-1 2:+1/-1]; S2 z=2: deep +4/-4, outside +2/-2, walls [-4:+2/-2 -3:+2/-2 -2:+2/-2 -1:+2/-2 0:+2/-2 1:+2/-2 2:+2/-2 3:+3/-3 4:+4/-4 -4:+4/-4 -3:+3/-3 -2:+2/-2 -1:+2/-2 0:+2/-2 1:+2/-2 2:+2/-2 3:+2/-2 4:+2/-2]; S2T z=2: deep +4/-4, outside +2/-2, walls [-4:+2/-2 -3:+2/-2 -2:+2/-2 -1:+2/-2 0:+2/-2 1:+3/-3 2:+4/-4 3:+4/-4 4:+4/-4 -4:+4/-4 -3:+4/-4 -2:+4/-4 -1:+3/-3 0:+2/-2 1:+2/-2 2:+2/-2 3:+2/-2 4:+2/-2]
+G-SLAB-UNI: read 24 bad 0: random fields, 3 axes x 4 lines: S2 |norm-1| 1.75e-14 (21 frames) 4.91e-14 (63); S2T 2.18e-14 (21) 6.46e-14 (63); inside+outside = norm
+== slab wall runs (plain rule): packet start cell 600 (left-movers at the mirror image), sigma_k = 2 pi/256, reads at t1 (centre 200 cells inside), t1b (400), t2 (transmitted centre 200 cells beyond the far wall)
+WALL period3 m32 [4, 4, 24] axis 1 S2  dir +1 v_out 0.192450 v_in 0.384900 t1 520 t1b 694 t2 1248 R_near 0.688038 (free-run read 7.08e-7) inside 0.311962 T_first 0.176182 (all beyond 0.176182) R_far 0.435243 norm_dev 1.5e-12 seam 3.0e-22
+   root k' +0.392699 band +1 v +0.384900 weight 4.538609e-1 mean k +0.392332 (k - root -3.67e-4)
+   root k' -2.748894 band +1 v +0.384900 weight 5.461390e-1 mean k -2.749261 (k - root -3.67e-4)
+   comb/roots sum 0.999999864 other-band share 2.750e-8 centre speed +0.384934 weighted band speed +0.384934 rel -5.42e-7 free speed +0.192373 ratio 2.000979
+   near-wall layer (40 cells inside) weight at t1 1.5436e-5 at t1b 1.2538e-18; inside roots, all, weight > 1e-6: +0.3927/+1:4.539e-1 -2.7489/+1:5.461e-1
+WALL period3 m32 [4, 4, 24] axis 1 S2T dir +1 v_out 0.192450 v_in 0.384900 t1 520 t1b 694 t2 1248 R_near 0.333624 (free-run read 7.08e-7) inside 0.666376 T_first 0.444087 (all beyond 0.444087) R_far 0.333578 norm_dev 2.0e-12 seam 3.0e-22
+   comb/roots sum 0.000000000 other-band share 5.000e-1 centre speed +0.384797 weighted band speed +0.384797 rel -6.95e-7 free speed +0.192373 ratio 2.000266
+   near-wall layer (40 cells inside) weight at t1 3.4951e-5 at t1b 2.0979e-18; inside roots, all, weight > 1e-6: 
+WALL period3 m32 [4, 4, 24] axis 2 S2  dir +1 v_out 0.192450 v_in 0.384900 t1 520 t1b 694 t2 1248 R_near 0.522600 (free-run read 7.11e-7) inside 0.477400 T_first 0.007471 (all beyond 0.007471) R_far 0.984351 norm_dev 1.5e-12 seam 2.9e-22
+   root k' +0.392699 band +1 v +0.384900 weight 9.631658e-1 mean k +0.392234 (k - root -4.65e-4)
+   root k' -2.748894 band +1 v +0.384900 weight 3.683385e-2 mean k -2.749224 (k - root -3.30e-4)
+   comb/roots sum 0.999999664 other-band share 1.467e-7 centre speed +0.384982 weighted band speed +0.384982 rel -4.35e-7 free speed +0.192373 ratio 2.001227
+   near-wall layer (40 cells inside) weight at t1 2.9464e-5 at t1b 3.0653e-18; inside roots, all, weight > 1e-6: +0.3927/+1:9.632e-1 -2.7489/+1:3.683e-2
+WALL period3 m32 [4, 4, 24] axis 2 S2T dir +1 v_out 0.192450 v_in 0.384900 t1 520 t1b 694 t2 1248 R_near 0.305726 (free-run read 7.11e-7) inside 0.694274 T_first 0.271338 (all beyond 0.271338) R_far 0.609177 norm_dev 2.1e-12 seam 2.9e-22
+   comb/roots sum 0.000000000 other-band share 4.184e-1 centre speed +0.384798 weighted band speed +0.384799 rel -6.81e-7 free speed +0.192373 ratio 2.000274
+   near-wall layer (40 cells inside) weight at t1 3.5856e-5 at t1b 2.1119e-18; inside roots, all, weight > 1e-6: 
+WALL period3 m32 [4, 4, 24] axis 3 S2  dir +1 v_out 0.175940 v_in 0.351881 t1 569 t1b 759 t2 1365 R_near 0.658209 (free-run read 4.59e-4) inside 0.331623 T_first 0.059609 (all beyond 0.181728) R_far 0.825598 norm_dev 3.3e-13 seam 1.6e-3
+   root k' -0.785398 band +1 v +0.351881 weight 2.644037e-1 mean k -0.782272 (k - root +3.13e-3)
+   root k' +2.356194 band +1 v +0.351881 weight 9.742268e-2 mean k +2.358898 (k - root +2.70e-3)
+   comb/roots sum 0.361826381 other-band share 3.303e-4 centre speed +0.050799 weighted band speed +0.648154 rel -9.22e-1 free speed +0.175712 ratio 0.289102
+   near-wall layer (40 cells inside) weight at t1 4.4785e-4 at t1b 8.0272e-4; inside roots, all, weight > 1e-6: -1.0836/+1:7.734e-3 -1.0836/-1:2.700e-5 +2.0580/+1:7.336e-4 +2.0580/-1:1.643e-5 -0.7854/+1:2.644e-1 -0.7854/-1:1.936e-5 +2.3562/+1:9.742e-2 +2.3562/-1:1.983e-5 +0.4566/+1:2.187e-3 +0.4566/-1:1.704e-5 -2.6850/+1:1.069e-2 -2.6850/-1:2.612e-5
+WALL period3 m32 [4, 4, 24] axis 3 S2T dir +1 v_out 0.175940 v_in 1.166687 t1 437 t1b 495 t2 941 R_near 0.621094 (free-run read 1.23e-1) inside 0.378889 T_first 0.140491 (all beyond 0.196483) R_far 0.629220 norm_dev 2.7e-13 seam 1.3e-3
+   root k' +2.507648 band +1 v +1.166687 weight 1.410560e-1 mean k +2.508484 (k - root +8.36e-4)
+   root k' -2.167168 band -1 v +0.333603 weight 1.299559e-1 mean k -2.163919 (k - root +3.25e-3)
+   root k' +0.913203 band -1 v +0.909131 weight 7.256282e-1 mean k +0.914361 (k - root +1.16e-3)
+   comb/roots sum 0.996640181 other-band share 8.583e-1 centre speed +0.713858 weighted band speed +0.869060 rel -1.79e-1 free speed +0.175712 ratio 4.062647
+   near-wall layer (40 cells inside) weight at t1 3.6267e-2 at t1b 6.9497e-3; inside roots, all, weight > 1e-6: 
+WALL period6 m32 [4, 4, 8] axis 1 S2  dir -1 v_out 0.192450 v_in 0.384900 t1 520 t1b 694 t2 1248 R_near 0.573349 (free-run read 7.99e-7) inside 0.426651 T_first 0.011829 (all beyond 0.011888) R_far 0.972274 norm_dev 1.5e-12 seam 2.0e-5
+   root k' +0.392699 band +1 v -0.384900 weight 8.951902e-1 mean k +0.392360 (k - root -3.39e-4)
+   root k' -2.748894 band +1 v -0.384900 weight 1.048097e-1 mean k -2.748902 (k - root -8.84e-6)
+   comb/roots sum 0.999999848 other-band share 2.774e-8 centre speed -0.384902 weighted band speed -0.384902 rel -7.05e-7 free speed -0.192373 ratio 2.000811
+   near-wall layer (40 cells inside) weight at t1 2.4289e-5 at t1b 2.3222e-18; inside roots, all, weight > 1e-6: +0.3927/+1:8.952e-1 -2.7489/+1:1.048e-1
+WALL period6 m32 [4, 4, 8] axis 1 S2T dir -1 v_out 0.192450 v_in 0.384900 t1 520 t1b 694 t2 1248 R_near 1.000000 (free-run read 7.99e-7) inside 0.000000 T_first 0.000000 (all beyond 0.000070) R_far NaN norm_dev 1.5e-12 seam 2.4e-5
+   comb/roots sum 0.000000000 other-band share 5.000e-1 centre speed -0.540486 weighted band speed +0.013498 rel -4.10e1 free speed -0.192373 ratio 2.809578
+   near-wall layer (40 cells inside) weight at t1 1.3275e-7 at t1b 5.0918e-21; inside roots, all, weight > 1e-6: 
+WALL period6 m32 [4, 4, 8] axis 2 S2  dir -1 v_out 0.192450 v_in 0.384900 t1 520 t1b 694 t2 1248 R_near 0.468536 (free-run read 8.02e-7) inside 0.531464 T_first 0.221674 (all beyond 0.221720) R_far 0.582899 norm_dev 1.5e-12 seam 1.5e-5
+   root k' +0.392699 band +1 v -0.384900 weight 1.709584e-1 mean k +0.392391 (k - root -3.08e-4)
+   root k' -2.748894 band +1 v -0.384900 weight 8.290414e-1 mean k -2.749380 (k - root -4.87e-4)
+   comb/roots sum 0.999999716 other-band share 8.842e-8 centre speed -0.384980 weighted band speed -0.384980 rel -6.29e-7 free speed -0.192373 ratio 2.001217
+   near-wall layer (40 cells inside) weight at t1 3.1947e-5 at t1b 3.2955e-18; inside roots, all, weight > 1e-6: +0.3927/+1:1.710e-1 -2.7489/+1:8.290e-1
+WALL period6 m32 [4, 4, 8] axis 2 S2T dir -1 v_out 0.192450 v_in 0.384900 t1 520 t1b 694 t2 1248 R_near 1.000000 (free-run read 8.02e-7) inside 0.000000 T_first 0.000000 (all beyond 0.000089) R_far NaN norm_dev 1.5e-12 seam 3.0e-5
+   comb/roots sum 0.000000000 other-band share 5.141e-1 centre speed -0.561967 weighted band speed +0.013576 rel -4.24e1 free speed -0.192373 ratio 2.921241
+   near-wall layer (40 cells inside) weight at t1 1.7371e-7 at t1b 5.1907e-21; inside roots, all, weight > 1e-6: 
+WALL period6 m32 [4, 4, 8] axis 3 S2  dir -1 v_out 0.560841 v_in 1.121681 t1 179 t1b 239 t2 428 R_near 0.051782 (free-run read 2.45e-7) inside 0.948218 T_first 0.329632 (all beyond 0.329655) R_far 0.652367 norm_dev 1.0e-13 seam 7.3e-6
+   root k' +0.785398 band +1 v -1.121681 weight 6.201037e-1 mean k +0.785142 (k - root -2.56e-4)
+   root k' -2.356194 band +1 v -1.121681 weight 3.798960e-1 mean k -2.356285 (k - root -9.10e-5)
+   comb/roots sum 0.999999795 other-band share 9.348e-8 centre speed -1.120829 weighted band speed -1.120829 rel -3.65e-8 free speed -0.560368 ratio 2.000166
+   near-wall layer (40 cells inside) weight at t1 4.0339e-5 at t1b 1.5007e-20; inside roots, all, weight > 1e-6: +0.7854/+1:6.201e-1 -2.3562/+1:3.799e-1
+WALL period6 m32 [4, 4, 8] axis 3 S2T dir -1 v_out 0.560841 v_in 0.531798 t1 245 t1b 371 t2 639 R_near 0.706323 (free-run read 8.17e-20) inside 0.293677 T_first 0.146526 (all beyond 0.853014) R_far 0.501063 norm_dev 1.9e-13 seam 2.6e-2
+   root k' +1.939957 band +1 v -0.531798 weight 4.215019e-1 mean k +1.934913 (k - root -5.04e-3)
+   root k' -0.946616 band -1 v -0.643294 weight 5.784698e-1 mean k -0.944942 (k - root +1.67e-3)
+   comb/roots sum 0.999971734 other-band share 5.785e-1 centre speed -0.599389 weighted band speed -0.602544 rel -5.24e-3 free speed -0.560368 ratio 1.069635
+   near-wall layer (40 cells inside) weight at t1 6.8155e-5 at t1b 7.6714e-6; inside roots, all, weight > 1e-6: 
+WALL three-place m32 [4, 4, 8] axis 1 S2  dir -1 v_out 0.192450 v_in 0.384900 t1 520 t1b 694 t2 1248 R_near 0.573349 (free-run read 7.99e-7) inside 0.426651 T_first 0.011829 (all beyond 0.011888) R_far 0.972274 norm_dev 1.5e-12 seam 2.0e-5
+   root k' +0.392699 band +1 v -0.384900 weight 8.951902e-1 mean k +0.392360 (k - root -3.39e-4)
+   root k' -2.748894 band +1 v -0.384900 weight 1.048097e-1 mean k -2.748902 (k - root -8.84e-6)
+   comb/roots sum 0.999999848 other-band share 2.774e-8 centre speed -0.384902 weighted band speed -0.384902 rel -7.05e-7 free speed -0.192373 ratio 2.000811
+   near-wall layer (40 cells inside) weight at t1 2.4289e-5 at t1b 2.3222e-18; inside roots, all, weight > 1e-6: +0.3927/+1:8.952e-1 -2.7489/+1:1.048e-1
+WALL three-place m32 [4, 4, 8] axis 1 S2T dir -1 v_out 0.192450 v_in 0.384900 t1 520 t1b 694 t2 1248 R_near 1.000000 (free-run read 7.99e-7) inside 0.000000 T_first 0.000000 (all beyond 0.000070) R_far NaN norm_dev 1.5e-12 seam 2.4e-5
+   comb/roots sum 0.000000000 other-band share 5.000e-1 centre speed -0.540486 weighted band speed +0.013498 rel -4.10e1 free speed -0.192373 ratio 2.809578
+   near-wall layer (40 cells inside) weight at t1 1.3275e-7 at t1b 5.0918e-21; inside roots, all, weight > 1e-6: 
+WALL three-place m32 [4, 4, 8] axis 2 S2  dir -1 v_out 0.192450 v_in 0.384900 t1 520 t1b 694 t2 1248 R_near 0.468536 (free-run read 8.02e-7) inside 0.531464 T_first 0.221674 (all beyond 0.221720) R_far 0.582899 norm_dev 1.5e-12 seam 1.5e-5
+   root k' +0.392699 band +1 v -0.384900 weight 1.709584e-1 mean k +0.392391 (k - root -3.08e-4)
+   root k' -2.748894 band +1 v -0.384900 weight 8.290414e-1 mean k -2.749380 (k - root -4.87e-4)
+   comb/roots sum 0.999999716 other-band share 8.842e-8 centre speed -0.384980 weighted band speed -0.384980 rel -6.29e-7 free speed -0.192373 ratio 2.001217
+   near-wall layer (40 cells inside) weight at t1 3.1947e-5 at t1b 3.2955e-18; inside roots, all, weight > 1e-6: +0.3927/+1:1.710e-1 -2.7489/+1:8.290e-1
+WALL three-place m32 [4, 4, 8] axis 2 S2T dir -1 v_out 0.192450 v_in 0.384900 t1 520 t1b 694 t2 1248 R_near 1.000000 (free-run read 8.02e-7) inside 0.000000 T_first 0.000000 (all beyond 0.000089) R_far NaN norm_dev 1.5e-12 seam 3.0e-5
+   comb/roots sum 0.000000000 other-band share 5.141e-1 centre speed -0.561967 weighted band speed +0.013576 rel -4.24e1 free speed -0.192373 ratio 2.921241
+   near-wall layer (40 cells inside) weight at t1 1.7371e-7 at t1b 5.1907e-21; inside roots, all, weight > 1e-6: 
+WALL three-place m32 [4, 4, 8] axis 3 S2  dir -1 v_out 0.560841 v_in 1.121681 t1 179 t1b 239 t2 428 R_near 0.051782 (free-run read 2.45e-7) inside 0.948218 T_first 0.329632 (all beyond 0.329655) R_far 0.652367 norm_dev 1.0e-13 seam 7.3e-6
+   root k' +0.785398 band +1 v -1.121681 weight 6.201037e-1 mean k +0.785142 (k - root -2.56e-4)
+   root k' -2.356194 band +1 v -1.121681 weight 3.798960e-1 mean k -2.356285 (k - root -9.10e-5)
+   comb/roots sum 0.999999795 other-band share 9.348e-8 centre speed -1.120829 weighted band speed -1.120829 rel -3.65e-8 free speed -0.560368 ratio 2.000166
+   near-wall layer (40 cells inside) weight at t1 4.0339e-5 at t1b 1.5007e-20; inside roots, all, weight > 1e-6: +0.7854/+1:6.201e-1 -2.3562/+1:3.799e-1
+WALL three-place m32 [4, 4, 8] axis 3 S2T dir -1 v_out 0.560841 v_in 0.531798 t1 245 t1b 371 t2 639 R_near 0.706323 (free-run read 8.17e-20) inside 0.293677 T_first 0.146526 (all beyond 0.853014) R_far 0.501063 norm_dev 1.9e-13 seam 2.6e-2
+   root k' +1.939957 band +1 v -0.531798 weight 4.215019e-1 mean k +1.934913 (k - root -5.04e-3)
+   root k' -0.946616 band -1 v -0.643294 weight 5.784698e-1 mean k -0.944942 (k - root +1.67e-3)
+   comb/roots sum 0.999971734 other-band share 5.785e-1 centre speed -0.599389 weighted band speed -0.602544 rel -5.24e-3 free speed -0.560368 ratio 1.069635
+   near-wall layer (40 cells inside) weight at t1 6.8155e-5 at t1b 7.6714e-6; inside roots, all, weight > 1e-6: 
+== bulk packets (prepared inside at the slab mode, the slab's spinor, slab centre, centre moved 200 cells)
+BULK period3 m32 [4, 4, 24] axis 1 S2 k' +0.392699 band +1 beats 174 centre speed +0.384282 weighted band speed +0.384282 rel -6.45e-9 weight in slab 0.999999990361
+BULK period3 m32 [4, 4, 24] axis 1 S2 k' -2.748894 band +1 beats 174 centre speed +0.384282 weighted band speed +0.384282 rel -3.20e-9 weight in slab 0.999999995918
+BULK period3 m32 [4, 4, 24] axis 2 S2 k' +0.392699 band +1 beats 174 centre speed +0.384282 weighted band speed +0.384282 rel -6.44e-9 weight in slab 0.999999990402
+BULK period3 m32 [4, 4, 24] axis 2 S2 k' -2.748894 band +1 beats 174 centre speed +0.384282 weighted band speed +0.384282 rel -5.62e-9 weight in slab 0.999999991834
+BULK period3 m32 [4, 4, 24] axis 3 S2 k' -0.785398 band +1 beats 191 centre speed +0.350052 weighted band speed +0.350066 rel -3.93e-5 weight in slab 0.999967660606
+BULK period3 m32 [4, 4, 24] axis 3 S2 k' +2.356194 band +1 beats 191 centre speed +0.350049 weighted band speed +0.350066 rel -4.95e-5 weight in slab 0.999941976107
+BULK period3 m32 [4, 4, 24] axis 3 S2T k' +2.507648 band +1 beats 58 centre speed +1.165612 weighted band speed +1.165612 rel -1.10e-9 weight in slab 0.999999998503
+BULK period6 m32 [4, 4, 8] axis 1 S2 k' +0.392699 band +1 beats 174 centre speed -0.384282 weighted band speed -0.384282 rel -2.74e-9 weight in slab 0.999999996496
+BULK period6 m32 [4, 4, 8] axis 1 S2 k' -2.748894 band +1 beats 174 centre speed -0.384282 weighted band speed -0.384282 rel -6.02e-9 weight in slab 0.999999990826
+BULK period6 m32 [4, 4, 8] axis 2 S2 k' +0.392699 band +1 beats 174 centre speed -0.384282 weighted band speed -0.384282 rel -4.59e-9 weight in slab 0.999999993444
+BULK period6 m32 [4, 4, 8] axis 2 S2 k' -2.748894 band +1 beats 174 centre speed -0.384282 weighted band speed -0.384282 rel -6.24e-9 weight in slab 0.999999990473
+BULK period6 m32 [4, 4, 8] axis 3 S2 k' +0.785398 band +1 beats 60 centre speed -1.117833 weighted band speed -1.117833 rel -4.45e-9 weight in slab 0.999999993116
+BULK period6 m32 [4, 4, 8] axis 3 S2 k' -2.356194 band +1 beats 60 centre speed -1.117833 weighted band speed -1.117833 rel -2.88e-9 weight in slab 0.999999995852
+BULK period6 m32 [4, 4, 8] axis 3 S2T k' +1.939957 band +1 beats 127 centre speed -0.525245 weighted band speed -0.525656 rel -7.81e-4 weight in slab 0.998872491986
+BULK three-place m32 [4, 4, 8] axis 1 S2 k' +0.392699 band +1 beats 174 centre speed -0.384282 weighted band speed -0.384282 rel -2.74e-9 weight in slab 0.999999996496
+BULK three-place m32 [4, 4, 8] axis 1 S2 k' -2.748894 band +1 beats 174 centre speed -0.384282 weighted band speed -0.384282 rel -6.02e-9 weight in slab 0.999999990826
+BULK three-place m32 [4, 4, 8] axis 2 S2 k' +0.392699 band +1 beats 174 centre speed -0.384282 weighted band speed -0.384282 rel -4.59e-9 weight in slab 0.999999993444
+BULK three-place m32 [4, 4, 8] axis 2 S2 k' -2.748894 band +1 beats 174 centre speed -0.384282 weighted band speed -0.384282 rel -6.24e-9 weight in slab 0.999999990473
+BULK three-place m32 [4, 4, 8] axis 3 S2 k' +0.785398 band +1 beats 60 centre speed -1.117833 weighted band speed -1.117833 rel -4.45e-9 weight in slab 0.999999993116
+BULK three-place m32 [4, 4, 8] axis 3 S2 k' -2.356194 band +1 beats 60 centre speed -1.117833 weighted band speed -1.117833 rel -2.88e-9 weight in slab 0.999999995852
+BULK three-place m32 [4, 4, 8] axis 3 S2T k' +1.939957 band +1 beats 127 centre speed -0.525245 weighted band speed -0.525656 rel -7.81e-4 weight in slab 0.998872491986
+LINE SM: SM-OFF (B0) (60 reads; period3 ax3 S2 P16 rel -9.22e-1; period3 ax3 S2 P17 root -0.7854 off +3.13e-3; period3 ax3 S2 P17 root +2.3562 off +2.70e-3; period3 ax3 S2T P16 rel -1.79e-1; period3 ax3 S2T P17 root +2.5076 off +8.36e-4; period6 ax1 S2T P16 rel -4.10e1; period6 ax2 S2T P16 rel -4.24e1; period6 ax3 S2T P16 rel -5.24e-3; period6 ax3 S2T P17 root +1.9400 off -5.04e-3; three-place ax1 S2T P16 rel -4.10e1; three-place ax2 S2T P16 rel -4.24e1; three-place ax3 S2T P16 rel -5.24e-3; three-place ax3 S2T P17 root +1.9400 off -5.04e-3)
+LINE WR: WR-OUTSIDE (36 reads; outside [1/12, 1/2]: period3 ax1 S2 R_near 0.6880; period3 ax2 S2 R_near 0.5226; period3 ax2 S2 R_far 0.9844; period3 ax2 S2T R_far 0.6092; period3 ax3 S2 R_near 0.6582; period3 ax3 S2 R_far 0.8256; period3 ax3 S2T R_near 0.6211; period3 ax3 S2T R_far 0.6292; period6 ax1 S2 R_near 0.5733; period6 ax1 S2 R_far 0.9723; period6 ax1 S2T R_near 1.0000; period6 ax1 S2T R_far NaN; period6 ax2 S2 R_far 0.5829; period6 ax2 S2T R_near 1.0000; period6 ax2 S2T R_far NaN; period6 ax3 S2 R_near 0.0518; period6 ax3 S2 R_far 0.6524; period6 ax3 S2T R_near 0.7063; period6 ax3 S2T R_far 0.5011; three-place ax1 S2 R_near 0.5733; three-place ax1 S2 R_far 0.9723; three-place ax1 S2T R_near 1.0000; three-place ax1 S2T R_far NaN; three-place ax2 S2 R_far 0.5829; three-place ax2 S2T R_near 1.0000; three-place ax2 S2T R_far NaN; three-place ax3 S2 R_near 0.0518; three-place ax3 S2 R_far 0.6524; three-place ax3 S2T R_near 0.7063; three-place ax3 S2T R_far 0.5011)
+== line WALL: family (i) exhaustively (V = 1, graded wall identity), objective on the reduced ring 512 cells, slab (176, 336) cells, sigma_k = 2 pi/256
+SEARCH(i) period3 m32 [4, 4, 24] axis 1 reduced-ring: near plain 0.68778 best 0.10227 (member ((0, 0), (2, 1))) range [0.10227, 0.73560] free tail 3.16e-4; far plain 0.60377 best 0.36219 (member ((0, 0), (1, 0))) range [0.36219, 0.60377]
+SEARCH(i) period3 m32 [4, 4, 24] axis 2 reduced-ring: near plain 0.52234 best 0.13435 (member ((1, 0), (2, 1))) range [0.13435, 0.74145] free tail 3.17e-4; far plain 0.72672 best 0.57503 (member ((0, 0), (1, 1))) range [0.57503, 0.86522]
+SEARCH(i) period3 m32 [4, 4, 24] axis 3 reduced-ring: near plain 0.59756 best 0.41206 (member ((1, 0), (0, 1))) range [0.41206, 0.70605] free tail 2.21e-3; far plain 0.87346 best 0.77693 (member ((1, 0), (2, 1))) range [0.77693, 0.88722]
+SEARCH(i) period6 m32 [4, 4, 8] axis 1 reduced-ring: near plain 0.57311 best 0.24250 (member ((1, 0), (0, 0))) range [0.24250, 0.69980] free tail 3.45e-4; far plain 0.77878 best 0.42869 (member ((0, 0), (1, 0))) range [0.42869, 0.96176]
+SEARCH(i) period6 m32 [4, 4, 8] axis 2 reduced-ring: near plain 0.46838 best 0.46838 (member ((0, 0), (0, 0))) range [0.46838, 0.84296] free tail 3.46e-4; far plain 0.79305 best 0.50618 (member ((0, 0), (0, 1))) range [0.50618, 0.97885]
+SEARCH(i) period6 m32 [4, 4, 8] axis 3 reduced-ring: near plain 0.05175 best 0.02277 (member ((1, 0), (2, 0))) range [0.02277, 0.51528] free tail 2.30e-4; far plain 0.42251 best 0.31332 (member ((0, 0), (2, 0))) range [0.31332, 0.96522]
+SEARCH(i) three-place m32 [4, 4, 8] axis 1 reduced-ring: near plain 0.57311 best 0.24250 (member ((1, 0), (0, 0))) range [0.24250, 0.69980] free tail 3.45e-4; far plain 0.77878 best 0.42869 (member ((0, 0), (1, 0))) range [0.42869, 0.96176]
+SEARCH(i) three-place m32 [4, 4, 8] axis 2 reduced-ring: near plain 0.46838 best 0.46838 (member ((0, 0), (0, 0))) range [0.46838, 0.84296] free tail 3.46e-4; far plain 0.79305 best 0.50618 (member ((0, 0), (0, 1))) range [0.50618, 0.97885]
+SEARCH(i) three-place m32 [4, 4, 8] axis 3 reduced-ring: near plain 0.05175 best 0.02277 (member ((1, 0), (2, 0))) range [0.02277, 0.51528] free tail 2.30e-4; far plain 0.42251 best 0.31332 (member ((0, 0), (2, 0))) range [0.31332, 0.96522]
+== confirmation of the best family-(i) member per pair at the staked box (ring 2048 cells, slab (800, 1440)), plain rule beside
+CONFIRM period3 m32 [4, 4, 24] axis 1 best (i) member at w = 2 (graded identity): R_near 0.102294 R_far 0.880085 not clean
+CONFIRM period3 m32 [4, 4, 24] axis 2 best (i) member at w = 2 (graded identity): R_near 0.134366 R_far 0.950577 not clean
+CONFIRM period3 m32 [4, 4, 24] axis 3 best (i) member at w = 2 (graded identity): R_near 0.388689 R_far 0.836426 not clean
+CONFIRM period6 m32 [4, 4, 8] axis 1 best (i) member at w = 2 (graded identity): R_near 0.242561 R_far 0.834931 not clean
+CONFIRM period6 m32 [4, 4, 8] axis 2 best (i) member at w = 2 (graded identity): R_near 0.468536 R_far 0.585524 not clean
+CONFIRM period6 m32 [4, 4, 8] axis 3 best (i) member at w = 2 (graded identity): R_near 0.022546 R_far 0.614969 not clean
+CONFIRM three-place m32 [4, 4, 8] axis 1 best (i) member at w = 2 (graded identity): R_near 0.242561 R_far 0.834931 not clean
+CONFIRM three-place m32 [4, 4, 8] axis 2 best (i) member at w = 2 (graded identity): R_near 0.468536 R_far 0.585524 not clean
+CONFIRM three-place m32 [4, 4, 8] axis 3 best (i) member at w = 2 (graded identity): R_near 0.022546 R_far 0.614969 not clean
+TIMING family (i): 288 evaluations in 2.0 s at 4 threads: 0.0284 s per evaluation per thread; the staked (ii)+(iii) search is 6.912e6 evaluations: 13.6 hours at 4 threads
+LINE WALL: NOT READ (0 of 9 pairs clean by family (i); the staked (ii)+(iii) simplex search was not run: estimate above)
+DIAGNOSTIC END
+GATE G-COMB FAIL read 9 bad 1: S2 inside packets, comb windows +-8 sigma_k summed over the windowed inside weight minus 1: worst 6.38e-1 [period3 ax1 -1.36e-7 (v_out 0.1925, inside 0.3120, roots +0.3927:4.539e-1@+0.39233 -2.7489:5.461e-1@-2.74926), period3 ax2 -3.36e-7 (v_out 0.1925, inside 0.4774, roots +0.3927:9.632e-1@+0.39223 -2.7489:3.683e-2@-2.74922), period3 ax3 m32 [4, 4, 24] k [0.7853981633974483, 0.7853981633974483, -1.5707963267948966] dir 1 t1 569 R_near 0.6582 free 4.59e-4 speed_in 0.0508 band_speed 0.6482 other-band 3.303e-4; all inside roots (k' band weight v): -1.0836 +1 7.734e-3 -0.3336; -1.0836 -1 2.700e-5 +0.3336; +2.0580 +1 7.336e-4 -0.3336; +2.0580 -1 1.643e-5 +0.3336; -0.7854 +1 2.644e-1 +0.3519; -0.7854 -1 1.936e-5 -0.3519; +2.3562 +1 9.742e-2 +0.3519; +2.3562 -1 1.983e-5 -0.3519; +0.4566 +1 2.187e-3 -0.9091; +0.4566 -1 1.704e-5 +0.9091; -2.6850 +1 1.069e-2 -0.9091; -2.6850 -1 2.612e-5 +0.9091, period3 ax3 -6.38e-1 (v_out 0.1759, inside 0.3316, roots -0.7854:2.644e-1@-0.78227 +2.3562:9.742e-2@+2.35890), period6 ax1 -1.52e-7 (v_out 0.1925, inside 0.4267, roots +0.3927:8.952e-1@+0.39236 -2.7489:1.048e-1@-2.74890), period6 ax2 -2.84e-7 (v_out 0.1925, inside 0.5315, roots +0.3927:1.710e-1@+0.39239 -2.7489:8.290e-1@-2.74938), period6 ax3 -2.05e-7 (v_out 0.5608, inside 0.9482, roots +0.7854:6.201e-1@+0.78514 -2.3562:3.799e-1@-2.35629), three-place ax1 -1.52e-7 (v_out 0.1925, inside 0.4267, roots +0.3927:8.952e-1@+0.39236 -2.7489:1.048e-1@-2.74890), three-place ax2 -2.84e-7 (v_out 0.1925, inside 0.5315, roots +0.3927:1.710e-1@+0.39239 -2.7489:8.290e-1@-2.74938), three-place ax3 -2.05e-7 (v_out 0.5608, inside 0.9482, roots +0.7854:6.201e-1@+0.78514 -2.3562:3.799e-1@-2.35629)] (bar 1e-6)
+GATE G-WALLFAM PASS read 24 bad 0: 24 random members (w = 0, 2, 8): worst |V^+V - 1| 4.44e-16, all rules bijections, worst |norm - 1| after 63 frames 3.97e-14 (bar V^+V 1e-15 per site; norm 1e-13; bijection)
+GATES set slab RED: G-COMB (branch B0, nothing is read)
+seconds 598.5
+PEAK resident memory of this run: 29648 kB

@@ -161,6 +161,17 @@ assert_standard_axioms CIRISHolon.OffsetWalk.speed_bound
 assert_no_sorry CIRISHolon.Tower.top_speed_exactly_when
 assert_no_sorry CIRISHolon.Tower.tower
 assert_standard_axioms CIRISHolon.Tower.tower
+assert_no_sorry CIRISHolon.HeldPatterns.held_patterns_thirds
+assert_standard_axioms CIRISHolon.HeldPatterns.held_patterns_thirds
+assert_no_sorry CIRISHolon.Periods.periods_32
+assert_standard_axioms CIRISHolon.Periods.periods_32
+assert_no_sorry CIRISHolon.Antiparticle.cpt_readUnitary_iff
+assert_no_sorry CIRISHolon.Antiparticle.dilatedRead_bloch
+assert_no_sorry CIRISHolon.Antiparticle.antiparticle_frame_dilated
+assert_no_sorry CIRISHolon.Antiparticle.antiparticle_frame_channel
+assert_standard_axioms CIRISHolon.Antiparticle.antiparticle_frame_channel
+assert_no_sorry CIRISHolon.OrderBlind.N_L12
+assert_standard_axioms CIRISHolon.OrderBlind.N_L12
 
 end Gate
 

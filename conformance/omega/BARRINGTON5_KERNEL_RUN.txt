@@ -1,0 +1,148 @@
+BARRINGTON-5 amendment 1 (1219d529): lines N1 to N3 on kernel tier B5 -- raw run, 2026-12-09
+Worktree branch omega/barrington-kernel. Tier: engine/kernel/b5/{00_trig,10_b5_exact,20_b5_float,88_barrington5}.wat -> b5.wasm
+Pins: cargo run --release -p holon-kernel-ref --example pinb5 > b5_pins.json (R, T platform, T kernel; K1, K2)
+Gate: node engine/kernel/gate_barrington5.mjs b5_pins.json
+
+=== pinb5 (Rust side): digests, K1, K2, kernel-minus-platform fields ===
+record R                  T_platform         T_kernel          
+D0     a36eb55d9f160260   a36eb55d9f160260   a36eb55d9f160260  
+D1     280fc71ba34d1cfb   280fc71ba34d1cfb   77580594f9bd6b3d  
+D2     cfa8310806a80a16   cfa8310806a80a16   cfa8310806a80a16  
+D3     03dfa040854c250b   03dfa040854c250b   03dfa040854c250b  
+P-D0a  3d8791b047c5fba4   3d8791b047c5fba4   3d8791b047c5fba4  
+P-D0b  1cca7487ef49d156   1cca7487ef49d156   1cca7487ef49d156  
+P-D1a  4a2ed72460fdc0bb   4a2ed72460fdc0bb   9977159db76e0efd  
+P-D1b  9b8b621121b2804d   9b8b621121b2804d   c565495fd3b4cf8b  
+P-D2a  a11e7a6debcd05d7   a11e7a6debcd05d7   a11e7a6debcd05d7  
+P-D2b  248ffcfa9fe33ace   248ffcfa9fe33ace   248ffcfa9fe33ace  
+P-D3   ceb95791a2c13c47   ceb95791a2c13c47   ceb95791a2c13c47  
+N1     aa0336e74300f4c9   aa0336e74300f4c9   aa0336e74300f4c9  
+N2     31c92b59b511d6cf   31c92b59b511d6cf   5ccaeb5f9f3472e8  
+N3     d9c134f41aeb3354   d9c134f41aeb3354   d9c134f41aeb3354  
+branch_recorded {'N1': 1, 'N2': 1, 'N3': 1}
+K1 {'verdict': 'GREEN', 'differing': []}
+P_K1 CONVICTED
+K2a {'verdict': 'GREEN', 'listed': 23551, 'sin': 10013, 'cos': 10013, 'atan': 0, 'acos': 3521, 'exp': 1, 'log2': 3, 'sincos_wide_left_to_K2b': 0, 'worst_sincos_abs': 1.1102230246251565e-16, 'worst_ulp': 1.0}
+K2b {'verdict': 'GREEN', 'modes': 32768, 'differing': 0}
+P_K2 {'verdict': 'CONVICTED', 'worst_sincos_abs': 8.881784197001252e-16, 'worst_ulp': 1.0}
+kernel minus platform, fields whose bits differ:
+   D1 tr2_sum platform -49152.00000000001 kernel -49152.0 diff 7.275957614183426e-12
+   D1 tr2_err platform 7.275957614183426e-12 kernel 0.0 diff -7.275957614183426e-12
+   P-D1a tr2_sum platform -49152.00000000001 kernel -49152.0 diff 7.275957614183426e-12
+   P-D1a tr2_err platform 7.275957614183426e-12 kernel 0.0 diff -7.275957614183426e-12
+   P-D1b tr2_sum platform -1.176836406102666e-14 kernel -1.4432899320127035e-14 diff -2.6645352591003757e-15
+   N2 max_u96_err platform 6.661338147750975e-14 kernel 6.528111384796021e-14 diff -1.3322676295495315e-15
+   N2 traces[T=1].tr_sum platform -1.176836406102666e-14 kernel -1.4432899320127035e-14 diff -2.6645352591003757e-15
+   N2 traces[T=1].err platform 1.176836406102666e-14 kernel 1.4432899320127035e-14 diff 2.6645352591003757e-15
+   N2 traces[T=2].tr_sum platform -49152.00000000001 kernel -49152.0 diff 7.275957614183426e-12
+   N2 traces[T=2].err platform 7.275957614183426e-12 kernel 0.0 diff -7.275957614183426e-12
+   N2 traces[T=3].tr_sum platform 6.261657858885883e-14 kernel 5.062616992290714e-14 diff -1.199040866595169e-14
+   N2 traces[T=3].err platform 6.261657858885883e-14 kernel 5.062616992290714e-14 diff -1.199040866595169e-14
+   N2 traces[T=4].tr_sum platform 27648.000000000004 kernel 27648.0 diff -3.637978807091713e-12
+   N2 traces[T=4].err platform 3.637978807091713e-12 kernel 0.0 diff -3.637978807091713e-12
+   N2 traces[T=6].tr_sum platform -19967.999999999996 kernel -19967.999999999993 diff 3.637978807091713e-12
+   N2 traces[T=6].err platform 3.637978807091713e-12 kernel 7.275957614183426e-12 diff 3.637978807091713e-12
+   N2 traces[T=8].tr_sum platform 15851.999999999984 kernel 15851.999999999982 diff -1.8189894035458565e-12
+   N2 traces[T=8].err platform 1.6370904631912708e-11 kernel 1.8189894035458565e-11 diff 1.8189894035458565e-12
+   N2 traces[T=12].tr_sum platform 11422.874999999989 kernel 11422.874999999987 diff -1.8189894035458565e-12
+   N2 traces[T=12].err platform 1.0913936421275139e-11 kernel 1.2732925824820995e-11 diff 1.8189894035458565e-12
+   N2 traces[T=16].tr_sum platform 9032.163757324215 kernel 9032.163757324211 diff -3.637978807091713e-12
+   N2 traces[T=16].err platform 3.637978807091713e-12 kernel 7.275957614183426e-12 diff 3.637978807091713e-12
+
+=== gate_barrington5.mjs (tier side) ===
+K0  tier is a tier: 27206 B, imports=0, regime valid=true -> GREEN
+P-K0 one import added: imports=1 -> K0 RED -> CONVICTED
+K1  T(platform) = R on 14 records: GREEN (differing: [])
+P-K1 N1 record, bit 0 of its first f64 word flipped: CONVICTED
+K2(a) 23551 listed (sin 10013, cos 10013, acos 3521, exp 1, log2 3): worst |sin/cos| diff 1.1102230246251565e-16 (bar 4e-16), worst 1 ulp (bar 4) -> GREEN
+K2(b) census periods kernel vs platform: 0 of 32768 differ -> GREEN
+P-K2 one cosine moved 8 ulp: worst 8.881784197001252e-16 -> CONVICTED
+K3 [D0   ] tier=a36eb55d9f160260 T_kernel=a36eb55d9f160260 R=a36eb55d9f160260 EXACT (0.32 s)
+K3 [D1   ] tier=77580594f9bd6b3d T_kernel=77580594f9bd6b3d R=280fc71ba34d1cfb EXACT (0.05 s)
+K3 [D2   ] tier=cfa8310806a80a16 T_kernel=cfa8310806a80a16 R=cfa8310806a80a16 EXACT (0.00 s)
+K3 [D3   ] tier=03dfa040854c250b T_kernel=03dfa040854c250b R=03dfa040854c250b EXACT (0.00 s)
+K3 [P-D0a] tier=3d8791b047c5fba4 T_kernel=3d8791b047c5fba4 R=3d8791b047c5fba4 EXACT (0.32 s)
+K3 [P-D0b] tier=1cca7487ef49d156 T_kernel=1cca7487ef49d156 R=1cca7487ef49d156 EXACT (0.31 s)
+K3 [P-D1a] tier=9977159db76e0efd T_kernel=9977159db76e0efd R=4a2ed72460fdc0bb EXACT (0.04 s)
+K3 [P-D1b] tier=c565495fd3b4cf8b T_kernel=c565495fd3b4cf8b R=9b8b621121b2804d EXACT (0.04 s)
+K3 [P-D2a] tier=a11e7a6debcd05d7 T_kernel=a11e7a6debcd05d7 R=a11e7a6debcd05d7 EXACT (0.00 s)
+K3 [P-D2b] tier=248ffcfa9fe33ace T_kernel=248ffcfa9fe33ace R=248ffcfa9fe33ace EXACT (0.00 s)
+K3 [P-D3 ] tier=ceb95791a2c13c47 T_kernel=ceb95791a2c13c47 R=ceb95791a2c13c47 EXACT (0.00 s)
+K3 [N1   ] tier=aa0336e74300f4c9 T_kernel=aa0336e74300f4c9 R=aa0336e74300f4c9 EXACT (0.33 s)
+K3 [N2   ] tier=5ccaeb5f9f3472e8 T_kernel=5ccaeb5f9f3472e8 R=31c92b59b511d6cf EXACT (0.06 s)
+K3 [N3   ] tier=d9c134f41aeb3354 T_kernel=d9c134f41aeb3354 R=d9c134f41aeb3354 EXACT (0.10 s)
+K3  tier = T(kernel) on 14 records: GREEN (0 differing digests)
+P-K3a bit 0 of byte 8 of the RENT-CUT-1 state buffer flipped, N1 re-formed: aa0336e74300f4c9 vs aa0336e74300f4c9 -> FAILED (the flip leaves N1 bit for bit)
+P-K3b checked i64 traps: add=true mul=true -> CONVICTED
+D0 on the tier: GREEN (rent.rho_ss=0.11370489294933955, rent.upkeep_frac=0.07873430594392519, rent.first_beat_loss_err=2.7755575615628914e-17, bennett.unitary_err=0, bennett.truth_ok=8, bennett.s_vn_bits=1.6017132519074586e-16)
+D1 on the tier: GREEN (counts_ok=1, disagree=0, tr2_sum=-49152, tr2_err=0)
+D2 on the tier: GREEN (q8_order=8, o2_order=48, nand2_len=91, nand2_ok=16, s4_is_zero=1)
+D3 on the tier: GREEN (unitary_err=4.440892098500626e-16, amp_s0=1.0000000000000002, amp_s1=0.8750000000000002, err_s0=2.220446049250313e-16, err_s1=2.220446049250313e-16)
+P-D0a on the tier: CONVICTED (bennett.s_vn_bits=1.5)
+P-D0b on the tier: CONVICTED (rent.rho_ss=1.5250655688362037e-9)
+P-D1a on the tier: CONVICTED (counts_ok=0, disagree=96)
+P-D1b on the tier: CONVICTED (tr2_sum=-1.4432899320127035e-14, tr2_err=49152)
+P-D2a on the tier: CONVICTED (s4_is_zero=0, s4_3x3_e13=1)
+P-D2b on the tier: CONVICTED (nand2_ok=9)
+P-D3 on the tier: CONVICTED (amp_s0=0.25000000000000006, amp_s1=-0.25000000000000006, err_s0=0.75, err_s1=1.125)
+Stake gates on the tier: 4/4 GREEN, 7/7 plants CONVICTED
+K-GATE (K0-K3 GREEN, P-K0..P-K3b CONVICTED, stake K-GATE on the tier): NOT PASSED -> lines NOT READ on the tier
+LINE N1: NOT READ
+LINE N2: NOT READ
+LINE N3: NOT READ
+N1 on the tier: rent.rho_ss=0.11370489294933955, rent.rent=0.008952475828794562, rent.upkeep_frac=0.07873430594392519, rent.rho_cut1=0.10475241712054499, rent.first_beat_loss_err=2.7755575615628914e-17, rent.ratio_100_10=10.000000000000004, rent.ratio_1000_100=10.000000000000002, bennett_rev.s_vn_bits=1.6017132519074586e-16, bennett_no_uncomp.s_vn_bits=1.5
+N2 on the tier: census_disagree=0, returning_count=6208, max_up_err=1.63202784619898e-14, min_uq_lt_p=0.19509032201611456, max_u96_err=6.528111384796021e-14, traces[T=2].tr_sum=-49152, traces[T=8].err=1.8189894035458565e-11, traces[T=16].tr_sum=9032.163757324211, oracles[n=8].born_gap=0.01556396484375
+N3 on the tier: q8_depth1_neg_id=24, q8_depth1_pos_id=40, q8_depth2_id=4096, q8_order3_count=0, o2_g3_comm_id=4, nand_rows[d=3].len=379, nand_rows[d=3].ok=256, s4_walk_is_zero=1
+gate exit code: 1
+
+=== P-K3a probe (which flips of the steady-state buffer reach N1's record) ===
+mode 0 steady state f = [ 0.7032783174441014, 0.21567615278684393, 0.44407542448460413 ]
+flip byte 8 bit 0: final-state bytes differing=0, record words differing=[]
+flip byte 15 bit 0: final-state bytes differing=13, record words differing=[0,4,5,6,7,8,9,10]
+flip byte 0 bit 0: final-state bytes differing=1, record words differing=[]
+flip byte 14 bit 7: final-state bytes differing=13, record words differing=[0,4,5,6,7,8,9,10]
+
+================ RERUN UNDER AMENDMENT 2 (c07bf015): fresh pinb5 pins, b5.wasm rebuilt byte-identical ================
+K0  tier is a tier: 27206 B, imports=0, regime valid=true -> GREEN
+P-K0 one import added: imports=1 -> K0 RED -> CONVICTED
+K1  T(platform) = R on 14 records: GREEN (differing: [])
+P-K1 N1 record, bit 0 of its first f64 word flipped: CONVICTED
+K2(a) 23551 listed (sin 10013, cos 10013, acos 3521, exp 1, log2 3): worst |sin/cos| diff 1.1102230246251565e-16 (bar 4e-16), worst 1 ulp (bar 4) -> GREEN
+K2(b) census periods kernel vs platform: 0 of 32768 differ -> GREEN
+P-K2 one cosine moved 8 ulp: worst 8.881784197001252e-16 -> CONVICTED
+K3 [D0   ] tier=a36eb55d9f160260 T_kernel=a36eb55d9f160260 R=a36eb55d9f160260 EXACT (0.45 s)
+K3 [D1   ] tier=77580594f9bd6b3d T_kernel=77580594f9bd6b3d R=280fc71ba34d1cfb EXACT (0.06 s)
+K3 [D2   ] tier=cfa8310806a80a16 T_kernel=cfa8310806a80a16 R=cfa8310806a80a16 EXACT (0.00 s)
+K3 [D3   ] tier=03dfa040854c250b T_kernel=03dfa040854c250b R=03dfa040854c250b EXACT (0.00 s)
+K3 [P-D0a] tier=3d8791b047c5fba4 T_kernel=3d8791b047c5fba4 R=3d8791b047c5fba4 EXACT (0.46 s)
+K3 [P-D0b] tier=1cca7487ef49d156 T_kernel=1cca7487ef49d156 R=1cca7487ef49d156 EXACT (0.43 s)
+K3 [P-D1a] tier=9977159db76e0efd T_kernel=9977159db76e0efd R=4a2ed72460fdc0bb EXACT (0.06 s)
+K3 [P-D1b] tier=c565495fd3b4cf8b T_kernel=c565495fd3b4cf8b R=9b8b621121b2804d EXACT (0.06 s)
+K3 [P-D2a] tier=a11e7a6debcd05d7 T_kernel=a11e7a6debcd05d7 R=a11e7a6debcd05d7 EXACT (0.00 s)
+K3 [P-D2b] tier=248ffcfa9fe33ace T_kernel=248ffcfa9fe33ace R=248ffcfa9fe33ace EXACT (0.00 s)
+K3 [P-D3 ] tier=ceb95791a2c13c47 T_kernel=ceb95791a2c13c47 R=ceb95791a2c13c47 EXACT (0.00 s)
+K3 [N1   ] tier=aa0336e74300f4c9 T_kernel=aa0336e74300f4c9 R=aa0336e74300f4c9 EXACT (0.42 s)
+K3 [N2   ] tier=5ccaeb5f9f3472e8 T_kernel=5ccaeb5f9f3472e8 R=31c92b59b511d6cf EXACT (0.08 s)
+K3 [N3   ] tier=d9c134f41aeb3354 T_kernel=d9c134f41aeb3354 R=d9c134f41aeb3354 EXACT (0.13 s)
+K3  tier = T(kernel) on 14 records: GREEN (0 differing digests)
+P-K3a (amendment 2) lowest exponent bit of mode 0's f_0 flipped (f_0 0.7032783174441014 -> 1.4065566348882028; carrier |f_0| > 1e-6: true), N1 re-formed: 12eb49c76e8cb3b8 vs aa0336e74300f4c9 -> CONVICTED
+P-K3b checked i64 traps: add=true mul=true -> CONVICTED
+D0 on the tier: GREEN (rent.rho_ss=0.11370489294933955, rent.upkeep_frac=0.07873430594392519, rent.first_beat_loss_err=2.7755575615628914e-17, bennett.unitary_err=0, bennett.truth_ok=8, bennett.s_vn_bits=1.6017132519074586e-16)
+D1 on the tier: GREEN (counts_ok=1, disagree=0, tr2_sum=-49152, tr2_err=0)
+D2 on the tier: GREEN (q8_order=8, o2_order=48, nand2_len=91, nand2_ok=16, s4_is_zero=1)
+D3 on the tier: GREEN (unitary_err=4.440892098500626e-16, amp_s0=1.0000000000000002, amp_s1=0.8750000000000002, err_s0=2.220446049250313e-16, err_s1=2.220446049250313e-16)
+P-D0a on the tier: CONVICTED (bennett.s_vn_bits=1.5)
+P-D0b on the tier: CONVICTED (rent.rho_ss=1.5250655688362037e-9)
+P-D1a on the tier: CONVICTED (counts_ok=0, disagree=96)
+P-D1b on the tier: CONVICTED (tr2_sum=-1.4432899320127035e-14, tr2_err=49152)
+P-D2a on the tier: CONVICTED (s4_is_zero=0, s4_3x3_e13=1)
+P-D2b on the tier: CONVICTED (nand2_ok=9)
+P-D3 on the tier: CONVICTED (amp_s0=0.25000000000000006, amp_s1=-0.25000000000000006, err_s0=0.75, err_s1=1.125)
+Stake gates on the tier: 4/4 GREEN, 7/7 plants CONVICTED
+K-GATE (K0-K3 GREEN, P-K0..P-K3b CONVICTED, stake K-GATE on the tier): PASSED
+LINE N1: tier branch word=1 (N1-PHYSICAL-UPKEEP-NOT-NP), recorded N1-PHYSICAL-UPKEEP-NOT-NP -> N1-TIER-SAME
+LINE N2: tier branch word=1 (N2-SINGLE-P-MULTI-BQP-NOT-SHARPP), recorded N2-SINGLE-P-MULTI-BQP-NOT-SHARPP -> N2-TIER-SAME
+LINE N3: tier branch word=1 (N3-SUB-NC1-AND-PI2-BARRIER), recorded N3-SUB-NC1-AND-PI2-BARRIER -> N3-TIER-SAME
+N1 on the tier: rent.rho_ss=0.11370489294933955, rent.rent=0.008952475828794562, rent.upkeep_frac=0.07873430594392519, rent.rho_cut1=0.10475241712054499, rent.first_beat_loss_err=2.7755575615628914e-17, rent.ratio_100_10=10.000000000000004, rent.ratio_1000_100=10.000000000000002, bennett_rev.s_vn_bits=1.6017132519074586e-16, bennett_no_uncomp.s_vn_bits=1.5
+N2 on the tier: census_disagree=0, returning_count=6208, max_up_err=1.63202784619898e-14, min_uq_lt_p=0.19509032201611456, max_u96_err=6.528111384796021e-14, traces[T=2].tr_sum=-49152, traces[T=8].err=1.8189894035458565e-11, traces[T=16].tr_sum=9032.163757324211, oracles[n=8].born_gap=0.01556396484375
+N3 on the tier: q8_depth1_neg_id=24, q8_depth1_pos_id=40, q8_depth2_id=4096, q8_order3_count=0, o2_g3_comm_id=4, nand_rows[d=3].len=379, nand_rows[d=3].ok=256, s4_walk_is_zero=1

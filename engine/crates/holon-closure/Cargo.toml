@@ -28,3 +28,4 @@ description = "The closure as an engine type: an object is a lossy view the dyna
 [dev-dependencies]
 holon-lens = { path = "../holon-lens" }
 holon = { path = "../holon" }
+holon-qasm = { path = "../holon-qasm" }

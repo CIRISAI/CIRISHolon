@@ -1,0 +1,10 @@
+grace-sched: 002527-93ae8c queued: holon:c131 digests, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 002527-93ae8c waits: the critical server:CIRISServer-065: cargo test --lib is waiting for memory; nothing lower takes memory until it starts (a light job passes once its kind has 3 measured runs that end before it could start)
+grace-sched: 002527-93ae8c waits: the critical persist:persist-commit-hook-small is waiting for memory; nothing lower takes memory until it starts (a light job passes once its kind has 3 measured runs that end before it could start)
+grace-sched: 002527-93ae8c waits: memory: needs 5.5 GB for its cap and 4.0 GB plus the 6 GB floor for its expected peak, 6.8 GB projected free once running jobs reach their peaks
+grace-sched: 002527-93ae8c running (cap 5.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/wt-br1/conformance/unify/break_rank_one1_run/run.sh digests /home/emoore/CIRISHolon/.claude/tgt-br1/release/examples/br1ref /home/emoore/CIRISHolon/.claude/b
+digest 668aeb8aa13153a7683ee4dc68023d22d879c1e685eab25790fee52a6d4230fc  br1_host.mjs
+digest ce93adcee940dda89e36ceec2a69a739daed45d7f90212992dd7d6b068cea5be  mr1_run.mjs
+digest 6e83934a1fb0c82e52572140909dfb31a3201d021282488598ba3eb85d090481  kernel.wasm
+br1ref built from br1ref.rs sha256 58ae47ebd30e3e641930f33f0123e8dfa80b00fcfba155271ad9cc7dfa889b33 (49f61e95); binary sha256 ee82a41f8477b50f99ebb73103ad54b3839c01d26198df6a89466eb870ea69c8
+grace-sched: 002527-93ae8c done: rc 0, 0 s, need 0 GB (memory.peak 0.08, estimate 4)

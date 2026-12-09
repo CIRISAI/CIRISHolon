@@ -1,0 +1,7 @@
+br1ref emit: carrier V-C; 1296 of 1296 modes with a band +
+br1ref emit: 1296 modes, 7776 requests
+br1ref answer kernel: 7776 requests
+G-ORDER C_AB against C_BA: 3888 pairs, 1990656 beats; largest |difference| 4.7740e-15 (8.7484e-4 z_W, at 0|817|0 beat 392); nonzero at 625421 beats in 1296 modes; over z_W = 5.4570e-12 at 0 beats in 0 modes
+G-ORDER plant: NOT CONVICTED
+
+[exited with code 0]

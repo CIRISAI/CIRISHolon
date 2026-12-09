@@ -1,0 +1,9 @@
+# RIPPLES-3 step 5 (i), lane D-W on the joined kernel (amendment 1 item 6): g-cone
+jobs: engine/kernel/gate_s1x/ripples3_jobs.mjs g-cone; log sha256 5a534f5ef3b855c2906d525b549547cddc279c7a210675fc8509635ced0cf32a, kernel sha256 4134a5bc22149e92f0d6bae7974aef9c8c194e584f9e33e4fec87b585955e4ed, host sha256 32d93bc4290c43a013af35e2c8d6ebf32c0fa348e78c58f657b347e8a2b57ede
+RIPPLES3 REPLAY: EQUAL (10 calls)
+  G-CONE f = 1: the weight beyond the reach 2^f - 1 = 1, on the cube padded by one: sum TB = 0e0 (EXACT 0)  ok
+  G-CONE f = 2: the weight beyond the reach 2^f - 1 = 3, on the cube padded by one: sum TB = 0e0 (EXACT 0)  ok
+  G-CONE f = 3: the weight beyond the reach 2^f - 1 = 7, on the cube padded by one: sum TB = 0e0 (EXACT 0)  ok
+  G-CONE f = 4: the weight beyond the reach 2^f - 1 = 15, on the cube padded by one: sum TB = 0e0 (EXACT 0)  ok
+  G-CONE f = 5: the weight beyond the reach 2^f - 1 = 31, on the cube padded by one: sum TB = 0e0 (EXACT 0)  ok
+G-CONE GREEN

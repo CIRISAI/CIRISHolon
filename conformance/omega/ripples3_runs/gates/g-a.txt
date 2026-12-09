@@ -1,0 +1,7 @@
+  G-A A_s ln 2, the factor-2 ladder's per-tier variance: 1.4549159320e-9 -> 1.455e-9 against the printed 1.455e-9 (4 figures)  ok
+  G-A A_s ln 3, the factor-3 ladder's: 2.3059871939e-9 -> 2.306e-9 against the printed 2.306e-9 (4 figures)  ok
+  G-A the read frame log2(K1 / 2) (a = 1): 8.9115018862e1 -> 8.91e1 against the printed 8.91e1 (3 figures)  ok
+  G-A the read frame (a = 3.53): 8.8205184770e1 -> 8.82e1 against the printed 8.82e1 (3 figures)  ok
+  G-A the factor-2 pivot tier's closing frame log2 K1 (a = 1): 9.0115018862e1 -> 9.01e1 against the printed 9.01e1 (3 figures)  ok
+  G-A log2 K1 (a = 3.53): 8.9205184770e1 -> 8.92e1 against the printed 8.92e1 (3 figures)  ok
+G-A GREEN

@@ -1,0 +1,38 @@
+  G-TIERS 2^(f_j + 1) >= b^j + 1 > 2^(f_j) in whole numbers for j = 1 .. 60, b = 2 (f_j = j) and b = 3 (f_j = ceil(j log2 3) - 1), EXACT  ok
+  G-TIERS phi_j = frac(j log2 3) against -log2(2^f_j / 3^j) for j = 1 .. 60: largest difference 1.266e-14 (bar 1e-12)  ok
+  G-TIERS s_j = 2^f_j / 3^j lies in (1/2, 1) for j = 1 .. 60  ok
+  G-TIERS j = 1: f_j = 1 against the printed 1  ok
+  G-TIERS j = 1: phi_j: 0.5849625007 -> 0.585 against the printed 0.585 (3 places)  ok
+  G-TIERS j = 1: s_j = 2^(-phi_j): 0.6666666667 -> 0.667 against the printed 0.667 (3 places)  ok
+  G-TIERS j = 2: f_j = 3 against the printed 3  ok
+  G-TIERS j = 2: phi_j: 0.1699250014 -> 0.170 against the printed 0.170 (3 places)  ok
+  G-TIERS j = 2: s_j = 2^(-phi_j): 0.8888888889 -> 0.889 against the printed 0.889 (3 places)  ok
+  G-TIERS j = 3: f_j = 4 against the printed 4  ok
+  G-TIERS j = 3: phi_j: 0.7548875022 -> 0.755 against the printed 0.755 (3 places)  ok
+  G-TIERS j = 3: s_j = 2^(-phi_j): 0.5925925926 -> 0.593 against the printed 0.593 (3 places)  ok
+  G-TIERS j = 4: f_j = 6 against the printed 6  ok
+  G-TIERS j = 4: phi_j: 0.3398500029 -> 0.340 against the printed 0.340 (3 places)  ok
+  G-TIERS j = 4: s_j = 2^(-phi_j): 0.7901234568 -> 0.790 against the printed 0.790 (3 places)  ok
+  G-TIERS j = 5: f_j = 7 against the printed 7  ok
+  G-TIERS j = 5: phi_j: 0.9248125036 -> 0.925 against the printed 0.925 (3 places)  ok
+  G-TIERS j = 5: s_j = 2^(-phi_j): 0.5267489712 -> 0.527 against the printed 0.527 (3 places)  ok
+  G-TIERS j = 6: f_j = 9 against the printed 9  ok
+  G-TIERS j = 6: phi_j: 0.5097750043 -> 0.510 against the printed 0.510 (3 places)  ok
+  G-TIERS j = 6: s_j = 2^(-phi_j): 0.7023319616 -> 0.702 against the printed 0.702 (3 places)  ok
+  G-TIERS j = 7: f_j = 11 against the printed 11  ok
+  G-TIERS j = 7: phi_j: 0.0947375050 -> 0.095 against the printed 0.095 (3 places)  ok
+  G-TIERS j = 7: s_j = 2^(-phi_j): 0.9364426155 -> 0.936 against the printed 0.936 (3 places)  ok
+  G-TIERS j = 56: f_j = 88 against the printed 88  ok
+  G-TIERS j = 56: phi_j: 0.7579000404 -> 0.758 against the printed 0.758 (3 places)  ok
+  G-TIERS j = 56: s_j = 2^(-phi_j): 0.5913564719 -> 0.591 against the printed 0.591 (3 places)  ok
+  G-TIERS j = 57: f_j = 90 against the printed 90  ok
+  G-TIERS j = 57: phi_j: 0.3428625411 -> 0.343 against the printed 0.343 (3 places)  ok
+  G-TIERS j = 57: s_j = 2^(-phi_j): 0.7884752958 -> 0.788 against the printed 0.789 (3 places)  RED
+  G-TIERS log_3 K1 (a = 1): 56.8562466437 -> 56.86 against the printed 56.86 (2 places)  ok
+  G-TIERS log2 K1 (a = 1): 90.1150188620 -> 90.12 against the printed 90.12 (2 places)  ok
+  G-TIERS frac(log2 K1) (a = 1): 0.1150188620 -> 0.115 against the printed 0.115 (3 places)  ok
+  G-TIERS log_3 K1 (a = 3.53): 56.2822052444 -> 56.28 against the printed 56.28 (2 places)  ok
+  G-TIERS log2 K1 (a = 3.53): 89.2051847702 -> 89.21 against the printed 89.21 (2 places)  ok
+  G-TIERS frac(log2 K1) (a = 3.53): 0.2051847702 -> 0.205 against the printed 0.205 (3 places)  ok
+G-TIERS RED
+g-tiers RED: stopped there, no plant run

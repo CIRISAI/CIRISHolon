@@ -2,7 +2,8 @@
 // batches of one lane) run on the device unit and on the certified kernel, equal in all 48 outputs and with no guard flag, EXACT.
 // usage: node ripples_dev.mjs <jobs.bin> <device binary> <C|D> <workdir> [block grid launches] [--differ-out <file>]
 // The device call itself runs inside engine/kernel/gate_s1x/gpu_run.sh (the scheduler and the device lock): this script is
-// invoked as that command.
+// invoked as that command. With --prep it forms the kernel's outputs and the device's input outside the lock and exits; the device
+// binary then runs alone inside the lock (<device> rec in.bin out.bin <block> <grid> <launches> 1); --cmp compares outside it.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -37,6 +38,12 @@ while (p < J.length) {
 }
 // the kernel
 const kout = [];
+const split = process.argv.includes('--prep') ? 'prep' : process.argv.includes('--cmp') ? 'cmp' : '';
+if (split === 'cmp') {
+  const kb = readFileSync(join(work, 'kout.bin'));
+  const KB = new BigUint64Array(kb.buffer.slice(kb.byteOffset, kb.byteOffset + kb.length));
+  for (let i = 0; i < recs.length; i++) kout.push(KB.slice(48 * i, 48 * i + 48));
+} else
 for (let c0 = 0; c0 < recs.length;) {
   const fn = recs[c0][0];
   let m = 0;
@@ -48,12 +55,18 @@ for (let c0 = 0; c0 < recs.length;) {
   for (let i = 0; i < m; i++) kout.push(BigUint64Array.from({ length: 48 }, (_, j) => dv2.getBigUint64(io + 512 * i + 128 + 8 * j, true)));
   c0 += m;
 }
+if (split === 'prep') {
+  const KB = new BigUint64Array(48 * recs.length);
+  kout.forEach((o, i) => KB.set(o, 48 * i));
+  writeFileSync(join(work, 'kout.bin'), new Uint8Array(KB.buffer));
+}
 // the device
 const inb = new BigUint64Array(1 + 17 * recs.length);
 inb[0] = BigInt(recs.length);
 recs.forEach(([fn, r], i) => { inb[1 + 17 * i] = fn; inb.set(r, 2 + 17 * i); });
 writeFileSync(join(work, 'in.bin'), new Uint8Array(inb.buffer));
-execFileSync(devBin, ['rec', join(work, 'in.bin'), join(work, 'out.bin'), blk, grid, launches, '1'], { stdio: 'inherit' });
+if (split === 'prep') { console.log(`ripples_dev prep: ${recs.length} records; kernel outputs and the device input in ${work}`); process.exit(0); }
+if (split === '') execFileSync(devBin, ['rec', join(work, 'in.bin'), join(work, 'out.bin'), blk, grid, launches, '1'], { stdio: 'inherit' });
 const ob = readFileSync(join(work, 'out.bin'));
 const O = new BigUint64Array(ob.buffer, ob.byteOffset, ob.length / 8);
 let differ = 0, flags = 0;

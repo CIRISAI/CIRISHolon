@@ -26,7 +26,7 @@ const plants = {
     const t = one('(call $k_mul (local.get $s) (local.get $lp) (local.get $k0) (i32.add (local.get $s) (i32.const 0x10000)) (i32.const 0))',
       '(call $k_mul_rev (local.get $s) (local.get $lp) (local.get $k0) (i32.add (local.get $s) (i32.const 0x10000)) (i32.const 0))')(s);
     return typeof t === 'number' ? t : t + '\n' + rev(s); }]]],
-  'XK-P7a': ['an import', ['XK5'], [[MEM, one('(memory (export "memory") 910 910)', '(import "Math" "sin" (func $plant_sin (param f64) (result f64)))\n(memory (export "memory") 910 910)')]]],
+  'XK-P7a': ['an import', ['XK5'], [[MEM, one('(memory (export "memory") 950 950)', '(import "Math" "sin" (func $plant_sin (param f64) (result f64)))\n(memory (export "memory") 950 950)')]]],
   'XK-P7b': ['a memory.grow in a dead function', ['XK5'], [[K, one('(func $k_at ', '(func $plant_grow (result i32) (memory.grow (i32.const 1)))\n(func $k_at ')]]],
   'XK-P8': ['Y written over RHO before Z is formed', ['XK1'], [[K, one('(local.set $y (local.get $t2))', '(local.set $y (i32.add (local.get $s) (i32.const 0x10000)))')]]],
 };
@@ -49,7 +49,7 @@ function regime(wasm, dir) {
   const grow = src.split('\n').filter((l) => !/^\s*;;/.test(l) && l.includes('memory.grow')).length;
   let pages = 'not instantiated';
   try { const i = new WebAssembly.Instance(new WebAssembly.Module(fs.readFileSync(wasm)), {}); pages = i.exports.memory.buffer.byteLength / 65536; } catch (e) { pages = 'instantiation fails: ' + e.message.slice(0, 60); }
-  const ok = imp === 0 && grow === 0 && pages === 910;
+  const ok = imp === 0 && grow === 0 && pages === 950;
   return { ok, line: `imports ${imp}, memory.grow ${grow}, pages ${pages}` };
 }
 const gate = (wasm, pins, only) => spawnSync('node', [join(here, 'gatek.mjs'), wasm, pins, ...(only ? ['--only', only] : [])], { encoding: 'utf8', timeout: 7200000 });

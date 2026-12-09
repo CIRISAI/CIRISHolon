@@ -1,0 +1,27 @@
+grace-sched: 153303-2c0dfd queued: holon:ripples lanes step2 xc0t, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 153303-2c0dfd running (cap 2.5 GB, KSM merge on): node engine/kernel/ripples_runs/step2/xc0t.mjs /tmp/claude-1000/s/194484402520/scratchpad/agy-rl/work/xc0t_none
+XC0t baseline translate.mjs sha256 fd2de602948945213e74659224a26f29ae8f7a9732561d3e51bd6c8996759cbe (want fd2de602...)
+XC0t amended  translate.mjs sha256 112cfc20087662ad9482114d467170e772d4f54a91b6ea8e790522860992f60d
+XC0t certified kernel.wasm  sha256 9bd72640a6f7299a6cc4356953eb3626b2741e9323f253fecf7af67dbc57cbbd
+  GREEN laneM default: 8af0e9d4b5c7e75f
+  GREEN laneM XP26: 185704ec616f3623
+  GREEN laneR_a2 default: 84007207f44a2fa2
+  GREEN laneR_a2 XP26: c513fc1d988003fc
+  GREEN laneR_a2 XR-P18: 4502723e66c6e6c4
+  GREEN laneR_a2 XR-P20: 2476a363efb89532
+  GREEN laneR_a6 default: 758e44217c474e4e
+  GREEN laneR_a6 XP26: 7980fe7dd9719eaf
+  GREEN laneR_a6 XR-P18: 230e0613e3ad1134
+  GREEN laneR_a6 XR-P20: 2b5e3bd699e44de4
+  GREEN laneR_xr0 default: e1ba9f1410adc22f
+  GREEN laneR_xr0 XR-P17: 412ec58c23aa2d16
+  GREEN laneR_xr0 XR-P18: 552fd5836c826df3
+  GREEN laneR_xr0 XR-P20: c3f42632b57cb092
+  GREEN laneR_xr0 XR-P21: 648bce4e74b03b80
+  GREEN laneR_xr0 XR-P22: 8c6b36789a2cf35f
+  GREEN refuse --slot-base with --ts: rc 2 (refused: --slot-base with --ts)
+  GREEN refuse --slot-base without --slot: rc 2 (refused: --slot-base and --slot-bytes need --slot)
+  GREEN refuse --slot-bytes without --slot: rc 2 (refused: --slot-base and --slot-bytes need --slot)
+XC0t summary: 16/16 .cuh sha256-equal, 3/3 refusals
+XC0t GREEN
+grace-sched: 153303-2c0dfd done: rc 0, 5 s, need 0.03 GB (memory.peak 0.07, estimate 1)

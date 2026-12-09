@@ -1,0 +1,13 @@
+build: ptx_gate=RED; ptx_f64_arith=126 ptx_f64_without_rn=116 ptx_fma_mad_rcp_approx=27; ptx_allowed: int_mad_lo_hi=2 rcp_rn_f64=0 div_one_sites=0 (amendment 3); ptx 2e4f9256209af267f4dce6c88a23c75604cdcfd09a2a2a59adba93345748b674; leaves 87b1f32b913b5420192d0ce9910b46cb19d77cbd441462b01a7e9634b2eb3221; wasm 60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9; Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 ; driver 580.142; plant XD-P3
+build: ptx_forms: fma.rn.f64 27; mad.lo.s32 2; 
+device at start: NVIDIA GeForce RTX 4090 Laptop GPU, 15 MiB, 64, 0x0000000000000001
+XD6 d-kernel: 384 records (192 src=1 refused on device); 64x1/1L: diff=184; 256x127/1L: diff=184; 1024xlargest/1L: diff=184; 256xlargest/2L: diff=184; 256xlargest/5L: diff=184; twice: identical (first: record 0 (fn 1, src1=false) O0: device bfe68c5ee855a993 want bfe68c5ee855a992 (fl 0))
+XD6 d-sum: 2498 records (4 src=1 refused on device); 64x1/1L: diff=0; 256x127/1L: diff=0; 1024xlargest/1L: diff=0; 256xlargest/2L: diff=0; 256xlargest/5L: diff=0; twice: identical
+XD6 d-spec: 768 records (0 src=1 refused on device); 64x1/1L: diff=2; 256x127/1L: diff=2; 1024xlargest/1L: diff=2; 256xlargest/2L: diff=2; 256xlargest/5L: diff=2; twice: identical (first: record 37 (fn 3, src1=false) O0: device 406400218fb1b537 want 406400218fb1b539 (fl 0))
+XD6 d-draw: 10240 records (0 src=1 refused on device); 64x1/1L: diff=0; 256x127/1L: diff=0; 1024xlargest/1L: diff=0; 256xlargest/2L: diff=0; 256xlargest/5L: diff=0; twice: identical
+XD6 refuse: 7 records (0 src=1 refused on device); 64x1/1L: diff=0; 256x127/1L: diff=0; 1024xlargest/1L: diff=0; 256xlargest/2L: diff=0; 256xlargest/5L: diff=0; twice: identical
+XD6 kernel-only note (section 5): sxd_kernel, sxd_coh, sxd_pctl run on kernel only (certified in XD1).
+device at end: NVIDIA GeForce RTX 4090 Laptop GPU, 15 MiB, 67, 0x0000000000000024
+XD6 RED: PTX gate; d-kernel; d-spec
+EXIT=1
+GPU_RUN mode bit attempt 1: rc 0, samples 39, max temperature 67 C, thermal/power throttle flags during the run 0x24

@@ -18,10 +18,15 @@ inner() {
     local smp; smp=$(mktemp)
     nvidia-smi --query-gpu=timestamp,temperature.gpu,clocks_throttle_reasons.active --format=csv,noheader -lms 200 > "$smp" &
     local spid=$!
-    "$@" & local cpid=$!
-    # the 83 C rule: the run is stopped (by its exact PID) if the card reaches 83 C during it
-    ( while kill -0 $cpid 2>/dev/null; do t=$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader); if [ "$t" -ge 83 ]; then echo "GPU_RUN STOP at $t C: the run is stopped"; kill $cpid; fi; sleep 1; done ) & local wpid=$!
+    # the run gets its own session, so its process group id is its PID and a stop reaches every process it started
+    # (2026-12-09: a stop that killed only the direct child left a harness and its device child running at 82 to 83 C)
+    setsid "$@" & local cpid=$!
+    # the 83 C rule: the whole run is stopped (its process group, by its exact id) if the card reaches 83 C during it;
+    # the 85 C rule: it is killed outright
+    ( while kill -0 -- -$cpid 2>/dev/null; do t=$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader); if [ "$t" -ge 85 ]; then echo "GPU_RUN KILL at $t C: the run is killed"; kill -KILL -- -$cpid 2>/dev/null; elif [ "$t" -ge 83 ]; then echo "GPU_RUN STOP at $t C: the run is stopped"; kill -TERM -- -$cpid 2>/dev/null; fi; sleep 1; done ) & local wpid=$!
     wait $cpid; local rc=$?
+    # nothing of the run outlives it: any process still in its group is ended before the lock is released
+    if kill -0 -- -$cpid 2>/dev/null; then kill -TERM -- -$cpid 2>/dev/null; sleep 5; kill -KILL -- -$cpid 2>/dev/null; echo "GPU_RUN: processes left by the run were ended"; fi
     kill $wpid 2>/dev/null; wait $wpid 2>/dev/null
     kill "$spid"; wait "$spid" 2>/dev/null
     local tmax flags

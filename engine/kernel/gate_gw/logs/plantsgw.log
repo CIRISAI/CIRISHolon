@@ -1,0 +1,79 @@
+plant GWP1 (a one-bit change in a hash constant (0xBF58476D1CE4E5B9 written 0xBF58476D1CE4E5B8)) on gategw: CAUGHT; 39 red rows
+  GW1 RED row: gw-logits S32/T1: 256 steps, sha256 c63059bc0c8140eec28baa58e9762a3edef31616dcb73aefc19fb4b3e2f17165, referee 0d516a674984b866f7dd803a4d29fcfda4af0fdb529f62823cded51b09570836
+  GW1 RED row: gw-logits S32/T1: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S32/T2: 256 steps, sha256 714e7f3656e850c77be586516e31efed13c817584d16c1a133ce40818b6c4e42, referee be3b9838cefe0f21565f5bb796a945d22c75852e61275a9c3f80f7b895cb3c41
+  GW1 RED row: gw-logits S32/T2: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S32/T3: 256 steps, sha256 a0cb1114aa572a6fbd0eb3f8e77ffed7b3b087d1f9cd319496e4f4fd7407d9dd, referee 5c3e5bc353984efdf7e3e9298d7e3c50115486831bb7ea4ca45a0fda5aecc279
+  GW1 RED row: gw-logits S32/T3: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S32/T4: 200 steps, sha256 52468c0509d34a738ca4fdf1aa20d667ddbbb6d1cddb0f4c83e70eb8bc896b06, referee 3f519cf2aaebdc432ea6724329602ead90c9c2d3b6059490cb0e97a4ba6a4204
+  GW1 RED row: gw-logits S32/T4: the logits at steps 0, 127, 199 in hex
+  GW1 RED row: gw-logits S16/T1: 256 steps, sha256 1c09df9b3b6fdc9ec1f6389e902b2d0f98d8813edac94d504dc1b763a8cea6e6, referee bd09dfeac1a2d23f73d4a1dfc1bd79383dc07195531fc4799c2923c513310053
+  GW1 RED row: gw-logits S16/T1: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S16/T2: 256 steps, sha256 e70eb10273cddda5cb931b7cda0e37b51218ec30b1b23370819b32ae9d9a4142, referee a2ed1c8ff6db13e6715ec4234840f7e17f8b19c53174ba4cd5a898616740ca43
+  GW1 RED row: gw-logits S16/T2: the logits at steps 0, 127, 255 in hex
+plant GWP2 (one atom index off by one: idx = (h rem_u atoms) + 1) on gategw: CAUGHT; 36 red rows
+  GW1 RED row: gw-logits S32/T1: 256 steps, sha256 40531fe7432b1573033f73e8365652671c1c51eff0ee39e0adc4f04201302bfd, referee 0d516a674984b866f7dd803a4d29fcfda4af0fdb529f62823cded51b09570836
+  GW1 RED row: gw-logits S32/T1: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S32/T2: 256 steps, sha256 5fd3946e5f5d2ab5a3d0d4b7b58cf64a9a3e17977804c03146cfec264c0b0a86, referee be3b9838cefe0f21565f5bb796a945d22c75852e61275a9c3f80f7b895cb3c41
+  GW1 RED row: gw-logits S32/T2: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S32/T3: 256 steps, sha256 8112d9cb2cb6741bfadaf3680e3eb60fc01773d8726a6d7040000dbc987c0f9d, referee 5c3e5bc353984efdf7e3e9298d7e3c50115486831bb7ea4ca45a0fda5aecc279
+  GW1 RED row: gw-logits S32/T3: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S32/T4: 200 steps, sha256 884a8bc282a2f01081664129d8b747ad126990b0024a3064b5f1dd06a0a19536, referee 3f519cf2aaebdc432ea6724329602ead90c9c2d3b6059490cb0e97a4ba6a4204
+  GW1 RED row: gw-logits S32/T4: the logits at steps 0, 127, 199 in hex
+  GW1 RED row: gw-logits S16/T1: 256 steps, sha256 4e8013f501e25273ce2882b3b4100b7395dc2b989f5be02fb295c998d268bae6, referee bd09dfeac1a2d23f73d4a1dfc1bd79383dc07195531fc4799c2923c513310053
+  GW1 RED row: gw-logits S16/T1: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S16/T2: 256 steps, sha256 47f99574f6f31881a79fa1be7e9aa297a98772639d2c64e3356220c42684f6df, referee a2ed1c8ff6db13e6715ec4234840f7e17f8b19c53174ba4cd5a898616740ca43
+  GW1 RED row: gw-logits S16/T2: the logits at steps 0, 127, 255 in hex
+plant GWP3 (a reordered sum: $osum_dot_f32 from index n - 1 down to 0) on gategw: CAUGHT; 35 red rows
+  GW1 RED row: gw-logits S32/T1: 256 steps, sha256 c579bbdf545c0183586a80422f3156075164cede0af36cb4f54ae9e9c949ae36, referee 0d516a674984b866f7dd803a4d29fcfda4af0fdb529f62823cded51b09570836
+  GW1 RED row: gw-logits S32/T1: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S32/T2: 256 steps, sha256 19bf0b9c20ac3da779ca1e3d969a305d09ae8ee5f0d0547d627b42f1d9a17b90, referee be3b9838cefe0f21565f5bb796a945d22c75852e61275a9c3f80f7b895cb3c41
+  GW1 RED row: gw-logits S32/T2: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S32/T3: 256 steps, sha256 06b53e8910d9df6ae93a7bba920b1eb2555372dcafd05a46c8f028cd303c69a8, referee 5c3e5bc353984efdf7e3e9298d7e3c50115486831bb7ea4ca45a0fda5aecc279
+  GW1 RED row: gw-logits S32/T3: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S32/T4: 200 steps, sha256 1d303bb766a032eda1bbad0b7d5f19b460c6de4e448ac50e994a6134e8adb14b, referee 3f519cf2aaebdc432ea6724329602ead90c9c2d3b6059490cb0e97a4ba6a4204
+  GW1 RED row: gw-logits S32/T4: the logits at steps 0, 127, 199 in hex
+  GW1 RED row: gw-logits S16/T1: 256 steps, sha256 724a41af71eeab08a57b37691ca5f543b78b7758a0333ff2ba5d12d6969b4547, referee bd09dfeac1a2d23f73d4a1dfc1bd79383dc07195531fc4799c2923c513310053
+  GW1 RED row: gw-logits S16/T1: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S16/T2: 256 steps, sha256 5f114dfb5f09b2e34305214d345251e1dbbe65fe094693378b277e783af027ce, referee a2ed1c8ff6db13e6715ec4234840f7e17f8b19c53174ba4cd5a898616740ca43
+  GW1 RED row: gw-logits S16/T2: the logits at steps 0, 127, 255 in hex
+plant GWP3b (CODE's j loop run 3, 2, 1, 0) on gategw: CAUGHT; 4 red rows
+  GW1 RED row: gw-codes S32: 9216 codes, 0 refused, sha256 c8bfe0b7bb70539cf00645906587e01d3dea70fa03c5d4364a782196b4c185fa
+  GW1 RED row: gw-codes S32: (0, 0, 0), (0, 1, 0), (5, 1, 767) in hex
+  GW1 RED row: gw-codes S32P: 9216 codes, 0 refused, sha256 e4cde1c77f0e9e37730fa372ec3fb408a99e1cb5a392c6f49bab5be3c8d957d8
+  GW1 RED row: gw-codes S32P: (0, 0, 0), (0, 1, 0), (5, 1, 767) in hex
+plant GWP4 (a dropped sign bit: $trace_term_f32's negation removed) on gategw: CAUGHT; 36 red rows
+  GW1 RED row: gw-logits S32/T1: 256 steps, sha256 0836690684d48f7e8c41bfb4fd015eb2e064847be80b98822a12b20230e06bcb, referee 0d516a674984b866f7dd803a4d29fcfda4af0fdb529f62823cded51b09570836
+  GW1 RED row: gw-logits S32/T1: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S32/T2: 256 steps, sha256 5c70561a5f34fdf3b27b19eb770bda16125ca2058debfccfac9ab48a5531c173, referee be3b9838cefe0f21565f5bb796a945d22c75852e61275a9c3f80f7b895cb3c41
+  GW1 RED row: gw-logits S32/T2: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S32/T3: 256 steps, sha256 3e65a20ef0f3d33bb17d1de3bb0da573bc9e328f212056374cc8b463498812cf, referee 5c3e5bc353984efdf7e3e9298d7e3c50115486831bb7ea4ca45a0fda5aecc279
+  GW1 RED row: gw-logits S32/T3: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S32/T4: 200 steps, sha256 c39d0066ae58b0261cea65776fe2853d4eb064a640ed2b51b36962f6f33600e4, referee 3f519cf2aaebdc432ea6724329602ead90c9c2d3b6059490cb0e97a4ba6a4204
+  GW1 RED row: gw-logits S32/T4: the logits at steps 0, 127, 199 in hex
+  GW1 RED row: gw-logits S16/T1: 256 steps, sha256 ff475917a9c11ff7eb07070a1eedcecab2f7ddfdfb151ed1ac0cf89796700459, referee bd09dfeac1a2d23f73d4a1dfc1bd79383dc07195531fc4799c2923c513310053
+  GW1 RED row: gw-logits S16/T1: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S16/T2: 256 steps, sha256 853f9da6d92df14a71d3508e6cd6950ebbb7bcb1544c6188d84e71fe8379fc6e, referee a2ed1c8ff6db13e6715ec4234840f7e17f8b19c53174ba4cd5a898616740ca43
+  GW1 RED row: gw-logits S16/T2: the logits at steps 0, 127, 255 in hex
+plant GWP7a (an import) on gw4: CAUGHT; 1 red rows
+  GW4 RED row: imports 1
+plant GWP7b (a memory.grow in a dead function) on gw4: CAUGHT; 2 red rows
+  GW4 RED row: memory.grow 1
+  GW4 RED row: 39 GW functions, 1868 instructions, 1 outside section 6's list: gw_plant_grow: memory.grow x1
+plant GWP9 (gw_step's pos = 256 refusal removed) on gategw: CAUGHT; 2 red rows
+  GW5 RED row: gw-refuse 29: kernel {"call":"gw_step(0) at pos 256","ret":1,"refusals":27,"why":9}, referee {"call":"gw_step(0) at pos 256","ret":0,"refusals":28,"why":3}
+  GW5 RED row: gw-refuse: 34 rows (return, refusals, why), 1 differ from the referee's 34
+plant GWP12 (the read normalised: n = a / sqrt(a . a), d = f . n) on gategw: CAUGHT; 34 red rows
+  GW1 RED row: gw-logits S32/T1: 256 steps, sha256 3a83ad48f52f453c4c0f12978b1723e0ad6a0ba4d7dd865abdd0b6b0f5b75bbf, referee 0d516a674984b866f7dd803a4d29fcfda4af0fdb529f62823cded51b09570836
+  GW1 RED row: gw-logits S32/T1: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S32/T2: 256 steps, sha256 54aa54f428b3ca7fa56d36af12914cf638d2eefe01739f90e3030d05fa00369f, referee be3b9838cefe0f21565f5bb796a945d22c75852e61275a9c3f80f7b895cb3c41
+  GW1 RED row: gw-logits S32/T2: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S32/T3: 256 steps, sha256 218e9325b16ac483d9b0274072481bd0108f5a67a31e3f3f733dc4b405489ff0, referee 5c3e5bc353984efdf7e3e9298d7e3c50115486831bb7ea4ca45a0fda5aecc279
+  GW1 RED row: gw-logits S32/T3: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S32/T4: 200 steps, sha256 9e3f61fb45d576e6fc2707ea5376716924e5ebea407c6554747966888ee87586, referee 3f519cf2aaebdc432ea6724329602ead90c9c2d3b6059490cb0e97a4ba6a4204
+  GW1 RED row: gw-logits S32/T4: the logits at steps 0, 127, 199 in hex
+  GW1 RED row: gw-logits S16/T1: 256 steps, sha256 e5c3132aa9972323a1aa4c411ee0521b115763d448dcf28c81ba9ce468253059, referee bd09dfeac1a2d23f73d4a1dfc1bd79383dc07195531fc4799c2923c513310053
+  GW1 RED row: gw-logits S16/T1: the logits at steps 0, 127, 255 in hex
+  GW1 RED row: gw-logits S16/T2: 256 steps, sha256 fd211d596fbaa088e67c0863e89999f54a847f43a177941ed268d1abfd47de39, referee a2ed1c8ff6db13e6715ec4234840f7e17f8b19c53174ba4cd5a898616740ca43
+  GW1 RED row: gw-logits S16/T2: the logits at steps 0, 127, 255 in hex
+plantsgw: every plant caught

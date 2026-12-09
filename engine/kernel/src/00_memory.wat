@@ -3,7 +3,11 @@
 ;; view_w 40 i32, state 44 i32, bank_t 48 i64, mark_count 56 i32, ledger_count 60 i32,
 ;; budget_marks 64 i32, budget_work 68 i32, exact_t 72 i32.
 
-(memory (export "memory") 950 950)
+(memory (export "memory") 1206 1206)
+
+;; SPEC_GOLDWORM section 5: lane GW at pages 1078 to 1205 (SPEC_TRACE's reservation is 950 to 1077). Every GW address is
+;; $HEADGW plus a constant; the standalone gw.wasm carries 00_memory_gw.wat in place of this file, with $HEADGW = 0x10000.
+(global $HEADGW i32 (i32.const 0x4360000))
 
 (global $WIDTH   i32 (i32.const 601))
 (global $HALF    i32 (i32.const 300))

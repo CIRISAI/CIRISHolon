@@ -16,6 +16,11 @@ WAT="build/$(basename "$OUT" .wasm).wat"
 shopt -s nullglob
 frags=("$SRC"/*.wat)
 [ "${#frags[@]}" -gt 0 ] || { echo "build.sh: no .wat fragments in $SRC" >&2; exit 2; }
+# SPEC_GOLDWORM section 5: 00_memory_gw.wat is the standalone gw.wasm's memory fragment; where 00_memory.wat is present
+# (the joined kernel) it is left out, so the joined module is the same text it was before the file existed.
+if [ -f "$SRC/00_memory.wat" ]; then
+  kept=(); for f in "${frags[@]}"; do [ "$(basename "$f")" = 00_memory_gw.wat ] || kept+=("$f"); done; frags=("${kept[@]}")
+fi
 
 {
   echo '(module'

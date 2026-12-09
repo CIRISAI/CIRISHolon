@@ -1,0 +1,114 @@
+grace-sched: 113327-260acd queued: holon:GOLDWORM lane step3 GW4 earlier lanes, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 113327-260acd running (cap 5.5 GB, KSM merge on): env RUSTC_WRAPPER= CARGO_TARGET_DIR=/home/emoore/CIRISHolon/.claude/target-goldworm CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0 nice -n 19 bash gate_gw/step3_join.sh /tmp/claude-1000/s/194484402520/scratch
+size_bytes=233201
+imports=0
+size_bytes=5518
+imports=0
+kernel.wasm sha256 56f255def12449fe90380b6c679fe9935b36ca018ad804cbb9880ca782145c89; gw.wasm sha256 319939cf24901a455ad4d87ce4cda6444ae80c9194be1417806e786475e2a9c6
+XA0 (xk0) (xr4) (xg4) pins pins.sha256 pins.json: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins1r.sha256 src/a1_table1r.wat: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins1r.sha256 pins1r.json: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins2.sha256 pins2.json: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins2.sha256 src/91_table2.wat: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins3.sha256 pins3.json: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins3.sha256 src/61_table3.wat: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins3n.sha256 pins3n.json: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins3n.sha256 src/96_table3n.wat: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins3p.sha256 src/62_table3p.wat: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins3p.sha256 pins3p.json: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins4.sha256 pins4.json: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pins4.sha256 src/98_table4.wat: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pinsl1.sha256 pinsl1.json: byte-identical
+XA0 (xk0) (xr4) (xg4) pins pinsl1.sha256 src/b1_table_l1.wat: byte-identical
+XA0 (xk0) (xr4) (xg4) regenerated committed pins and tables changed in git: 0
+XA0 (xk0) (xr4) (xg4) kernel.wasm sha256 56f255def12449fe90380b6c679fe9935b36ca018ad804cbb9880ca782145c89
+XA0 (xk0) (xr4) (xg4) gate gate.mjs: rc 0; K8 kernel: size_bytes=233201 min_mean_frame1_ms=0.005631 (straight, a=0.9, 20 repeats)
+XA0 (xk0) (xr4) (xg4) gate gate1r.mjs: rc 0; S1R: 6 of 6 gates green
+XA0 (xk0) (xr4) (xg4) gate gate2.mjs: rc 0; G9 cost: wasm_bytes=233201 us_per_g_frame1=1.3 (straight2(1), best of 5)
+XA0 (xk0) (xr4) (xg4) gate gate3.mjs: rc 0; J8 cost: wasm_bytes=233201 us_per_w3_frame1=1793.4 (straight3, best of 5) us_per_w3_frame1_marks_suppressed=1726.0 (w3_set_budget(1, 262144))
+XA0 (xk0) (xr4) (xg4) gate gate3n.mjs: rc 0; N8 cost: wasm_bytes=233201
+XA0 (xk0) (xr4) (xg4) gate gate3p.mjs: rc 1; Q8 original fine m2 at frame 12: 91.52936660, 92.07732699, 93.01650106 spread=0.016248; equal to pins.orig12_m2 by bits
+XA0 (xk0) (xr4) (xg4) gate gate3p.mjs: in its recorded state (branch (b): Q5 red, the line equal to S1P_RESULTS.md's)
+XA0 (xk0) (xr4) (xg4) gate gate4.mjs: rc 0; A9 cost: wasm_bytes=233201 acuity4_run_ms=200
+XA0 (xk0) (xr4) (xg4) gate gatel1.mjs: rc 0; L1 kernel gates: PASS
+XA0 (xk0) (xr4) (xg4) gate gatex.mjs: rc 0; XG1 GREEN
+XA0 (xk0) (xr4) (xg4) GREEN
+XA0 (xk0) (xr4) pins pinsx.sha256 pinsx.json: byte-identical
+XA0 (xk0) (xr4) pins pinsx.sha256 src/d4_table_s1x.wat: byte-identical
+XA0 (xk0) (xr4) lane M's pins and table changed in git: 0
+XA0 (xk0) (xr4) regime: imports 0, memory.grow 0, (memory (export "memory") 1206 1206)
+XA0 (xk0) (xr4) GREEN
+XA0 (xk0) pinr (default scripts) failed
+XA0 (xk0) pinsr.json regenerated: byte-identical with git (01bd126a)
+XA0 (xk0) src/d5_table_s1x_r.wat regenerated: byte-identical with git (79616609)
+XA0 (xk0) earlier pins, sha256 files and tables changed in git: 0
+XA0 (xk0) (lane R on this kernel) XR1 trig: 1928 calls, 1928 as pinned
+XA0 (xk0) (lane R on this kernel) XR1 block: 792 calls, 792 as pinned
+XA0 (xk0) (lane R on this kernel) XR1 read: 2792 calls, 2792 as pinned
+XA0 (xk0) (lane R on this kernel) XR1 refuse: 28 calls, 28 as pinned
+XA0 (xk0) (lane R on this kernel) XR4 regime (this lane): memory 1206 pages (want 1206)
+XA0 (xk0) (lane R on this kernel) XR1 GREEN
+XA5 regime: imports 0, memory.grow 0, pages before/after and module imports: 1206 1206 0
+XA5 GREEN
+XA0 (xk0) RED
+XA0 pinr stage k failed
+XA0 pins pinsrk.sha256 pinsrk.json: byte-identical
+XA0 pinsrk.json and pinsrk.sha256 unchanged in git
+XA0 (amendment 5 on this kernel) XK1 kread: 6702 calls, 6702 as pinned
+XA0 (amendment 5 on this kernel) XK1 the h = 0 row: 12 rows, 12 with RHO unchanged in every bit but the sign of zeros
+XA0 (amendment 5 on this kernel) XK1 beside: 6582 calls, 6582 as pinned
+XA0 (amendment 5 on this kernel) XK1 krefuse: 28 calls, 28 as pinned
+XA0 (amendment 5 on this kernel) GREEN (xk1)
+XA0 RED
+amendment 6 pins pinsra.sha256 pinsra.json: byte-identical
+amendment 6 on this kernel: XA1: 5886 calls, 5886 as pinned
+amendment 6 on this kernel: XA3: 17 calls, 17 as pinned
+amendment 6 on this kernel: XA6: 468 calls, 468 as pinned
+amendment 6 on this kernel: XA2: eps = 0, sxr_axis(n0) every beat against no sxr_axis: 2340 and 2340 pins, 0 differ
+amendment 6 on this kernel: GREEN
+TS on this kernel: TSG1 tables: 19/19 table files match their pinned m and digest
+TS on this kernel: TSG1 sector: 8399 calls, digest 5d899c01476155e5 equals the pin 5d899c01476155e5 (105.3 s)
+TS on this kernel: TSG1 net: 9653 calls, digest 11711fca63e6fcea equals the pin 11711fca63e6fcea (413.2 s)
+TS on this kernel: TSG1 sixteen: 991 calls, digest 1c4795b1fda0ac95 equals the pin 1c4795b1fda0ac95 (15.8 s)
+TS on this kernel: TSG1 words: 1963 calls, digest f0d7c7222426d092 equals the pin f0d7c7222426d092 (101.3 s)
+TS on this kernel: TSG1 refuse: 100 calls, digest ba02ac106b2b0835 equals the pin ba02ac106b2b0835 (0.0 s)
+TS on this kernel: TSG5 the same order in both sectors gives net +-0: 3971/3971 hold
+TS on this kernel: TSG5 net(ER, RE) + net(RE, ER) == 0: 1881/1881 hold
+TS on this kernel: TSG5 kind 0 at kappa = 0: net +-0: 95/95 hold
+TS on this kernel: TSG5 kind 0 with read = 0: net +-0: 627/627 hold
+TS on this kernel: TSG5 kind 0 at p = 0 and p = 1: A and B equal in both sectors, net +-0: 190/190 hold
+TS on this kernel: TSG5 ts_sixteen(0, 0) == ts_sixteen(3, 1): 36/36 hold
+TS on this kernel: TSG5 kinds 3 and 4 at t_odd = 0: worst = 0: 2508/2508 hold
+TS on this kernel: TSG6 module: imports 0, memory.grow 0, (memory (;0;) 1206 1206), memory 1206 -> 1206 pages (want 1206)
+TS on this kernel: GATETS GREEN (sector net sixteen words refuse)
+lane C on this kernel: XC1 POW3: 81/81 entries equal in bits
+lane C on this kernel: XC1 c-band: 41/41 calls equal (5152 records)
+lane C on this kernel: XC1 c-term: 1015/1015 calls equal (116452 records)
+lane C on this kernel: XC1 c-scalar: 4/4 calls equal (512 records)
+lane C on this kernel: XC1 c-r6: 261/261 calls equal (12841 records)
+lane C on this kernel: XC1 c-ladder: 5/5 calls equal (348 records)
+lane C on this kernel: XC1 c-mellin: 6/6 calls equal (534 records)
+lane C on this kernel: XC1 c-ln: 65/65 calls equal (8201 records)
+lane C on this kernel: XC1 refuse: 12/12 calls equal (12 records)
+lane C on this kernel: XC1 export pairsum: 14/14 equal
+lane C on this kernel: XC1 export slab: 8/8 equal
+lane C on this kernel: XC1 export chain: 147/147 equal
+lane C on this kernel: XC1 export fft: 1/1 equal
+lane C on this kernel: XC1 export line: 128/128 equal
+lane C on this kernel: XC1 refuse (exports): 14/14 refused as the contract says
+lane C on this kernel: XC1 regime: imports 0, memory.grow 0, (memory (;0;) 1206 1206), memory 1206 -> 1206 pages (want 1206), exports 8/8
+lane C on this kernel: XC1 GREEN
+lane D on this kernel: XD1 KTAB: 864/864 entries equal in bits (both rules)
+lane D on this kernel: XD1 KBLD: sxd_kernel(0) digest 9f90b0ce707227a5/9f90b0ce707227a5, sxd_kernel(1) digest 6f93861e16d81ca5/6f93861e16d81ca5
+lane D on this kernel: XD1 d-kernel: 3/3 calls equal (384 records)
+lane D on this kernel: XD1 d-sum: 38/38 calls equal (2498 records)
+lane D on this kernel: XD1 d-spec: 6/6 calls equal (768 records)
+lane D on this kernel: XD1 d-draw: 80/80 calls equal (10240 records)
+lane D on this kernel: XD1 refuse: 7/7 calls equal (7 records)
+lane D on this kernel: XD1 exports (coh, pctl): 9/9 equal
+lane D on this kernel: XD1 refuse (exports): 8/8 refused as the contract says
+lane D on this kernel: XD1 regime: imports 0, memory.grow 0, (memory (;0;) 1206 1206), memory 1206 -> 1206 pages (want 1206), exports 6/6
+lane D on this kernel: XD1 GREEN
+earlier pins, sha256 files, tables and call files changed in git: 0
+GW4 earlier lanes RED
+grace-sched: 113327-260acd done: rc 1, 1106 s, need 0.57 GB (memory.peak 2.1, estimate 4)

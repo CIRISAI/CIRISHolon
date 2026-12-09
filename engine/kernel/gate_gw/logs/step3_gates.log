@@ -1,0 +1,49 @@
+grace-sched: 121119-b708db queued: holon:GOLDWORM lane step3 gates+plants, peak 3 GB (declared), cap 4.5 GB, low
+grace-sched: 121119-b708db running (cap 4.5 GB, KSM merge on): nice -n 19 bash gate_gw/step3_gates.sh /home/emoore/CIRISHolon/.claude/gw-scratch/data /tmp/claude-1000/s/194484402520/scratchpad/sub-gw/s3
+kernel.wasm sha256 56f255def12449fe90380b6c679fe9935b36ca018ad804cbb9880ca782145c89, 233201 bytes; gw.wasm sha256 319939cf24901a455ad4d87ce4cda6444ae80c9194be1417806e786475e2a9c6, 5518 bytes
+kernel.wasm: GW4 module EXACT
+gw.wasm: GW4 module EXACT
+GW-SM row: kernel half: the stream seeded at 0 gives e220a8397b1dcdaf (published 0xE220A8397B1DCDAF; key (0, 0, 0, 0) is 0, so h_0 is $sm64_at(0, 1))
+GW5 row: S32 on T1 after gw_reset: 256 steps, none refused
+GW5 row: H-W: the overflow core on T1 refused at step 65 with why 5 (section 9: 65, why 5)
+GW5 row: gw-refuse: 34 rows (return, refusals, why), 0 differ from the referee's 34
+GW4 row: H-W module: imports 0, memory 1206 pages at instantiation, 1206 after every run on 25 instances (want 1206)
+speed (decides nothing): H-W S32 on T2, 2.639 ms per byte (2639343 ns), node v20.20.2
+GW (H-W): 61 rows, 0 red
+GW EXACT
+GW-SM row: kernel half: the stream seeded at 0 gives e220a8397b1dcdaf (published 0xE220A8397B1DCDAF; key (0, 0, 0, 0) is 0, so h_0 is $sm64_at(0, 1))
+GW5 row: S32 on T1 after gw_reset: 256 steps, none refused
+GW5 row: H-S: the overflow core on T1 refused at step 65 with why 5 (section 9: 65, why 5)
+GW5 row: gw-refuse: 34 rows (return, refusals, why), 0 differ from the referee's 34
+GW4 row: H-S module: imports 0, memory 126 pages at instantiation, 126 after every run on 25 instances (want 126)
+speed (decides nothing): H-S S32 on T2, 2.679 ms per byte (2679096 ns), node v20.20.2
+GW (H-S): 61 rows, 0 red
+GW EXACT
+GW3 row: S32/T1 R-N R-W H-R H-W H-S equal, sha256 0d516a674984b866f7dd803a4d29fcfda4af0fdb529f62823cded51b09570836
+GW3 row: S32/T2 R-N R-W H-R H-W H-S equal, sha256 be3b9838cefe0f21565f5bb796a945d22c75852e61275a9c3f80f7b895cb3c41
+GW3 row: S32/T3 R-N R-W H-R H-W H-S equal, sha256 5c3e5bc353984efdf7e3e9298d7e3c50115486831bb7ea4ca45a0fda5aecc279
+GW3 row: S32/T4 R-N R-W H-R H-W H-S equal, sha256 3f519cf2aaebdc432ea6724329602ead90c9c2d3b6059490cb0e97a4ba6a4204
+GW3 row: S16/T1 R-N R-W H-R H-W H-S equal, sha256 bd09dfeac1a2d23f73d4a1dfc1bd79383dc07195531fc4799c2923c513310053
+GW3 row: S16/T2 R-N R-W H-R H-W H-S equal, sha256 a2ed1c8ff6db13e6715ec4234840f7e17f8b19c53174ba4cd5a898616740ca43
+GW3 row: S16/T3 R-N R-W H-R H-W H-S equal, sha256 611b51b9b2bceff6f74cad5dd4ce87c72d614f251a544cbb3e952887cbde8fa0
+GW3 row: S16/T4 R-N R-W H-R H-W H-S equal, sha256 cc2e88201bd84f09b166c7f532dfedb6ee60654ee5ad1981478d29b66a85ff97
+GW3 row: S64/T1 R-N R-W H-R H-W H-S equal, sha256 74586116f549e3eeca510b7217d32cdc1ee4b1cbbf359205e85d96a1ab436bc5
+GW3 row: S64/T2 R-N R-W H-R H-W H-S equal, sha256 127cc265d65361da23420a0e4dd91006f8f0fde6dc658ab2f8b3720372538742
+GW3 row: S64/T3 R-N R-W H-R H-W H-S equal, sha256 151fc5436120bcca7206f635368f12246e6cc0c5545cc015a085d98b707394e4
+GW3 row: S64/T4 R-N R-W H-R H-W H-S equal, sha256 d724ebfcdcdc870387c92291e856e55b569a0e0674b981237fe5e3e35dc764c6
+GW3 row: S32P/T1 R-N R-W H-R H-W H-S equal, sha256 54afbb8f59fc31980a32aea811d4caa420d8af9a3843f9873f25a3b908dc622d
+GW3 row: S32P/T2 R-N R-W H-R H-W H-S equal, sha256 d84e28d30dd816df7f54e0f6b78e8f9c68f1f72d32e3cb5c45197f5221670ea8
+GW3 row: S32P/T3 R-N R-W H-R H-W H-S equal, sha256 6ff602f8c680e34f4c50cc700762cdcc95f9f214ac48f3f4f1ea79e28554e47e
+GW3 row: S32P/T4 R-N R-W H-R H-W H-S equal, sha256 c3b784fd2cc8417a3520815ff9bf1b287257c4c867cdff3078bcc0515336e743
+plant GWP1 (a one-bit change in a hash constant (0xBF58476D1CE4E5B9 written 0xBF58476D1CE4E5B8)) on gategw: CAUGHT; 39 red rows
+plant GWP2 (one atom index off by one: idx = (h rem_u atoms) + 1) on gategw: CAUGHT; 36 red rows
+plant GWP3 (a reordered sum: $osum_dot_f32 from index n - 1 down to 0) on gategw: CAUGHT; 35 red rows
+plant GWP3b (CODE's j loop run 3, 2, 1, 0) on gategw: CAUGHT; 4 red rows
+plant GWP4 (a dropped sign bit: $trace_term_f32's negation removed) on gategw: CAUGHT; 36 red rows
+plant GWP7a (an import) on gw4: CAUGHT; 1 red rows
+plant GWP7b (a memory.grow in a dead function) on gw4: CAUGHT; 2 red rows
+plant GWP9 (gw_step's pos = 256 refusal removed) on gategw: CAUGHT; 2 red rows
+plant GWP12 (the read normalised: n = a / sqrt(a . a), d = f . n) on gategw: CAUGHT; 34 red rows
+plantsgw: every plant caught
+step 3 kernel gates EXACT, every plant caught
+grace-sched: 121119-b708db done: rc 0, 77 s, need 0.23 GB (memory.peak 0.26, estimate 3)

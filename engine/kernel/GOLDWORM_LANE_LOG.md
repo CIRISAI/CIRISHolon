@@ -31,6 +31,3 @@ One line per step: date, step, commit, result in numbers.
   certified lane's pins regenerated (GW4), `gw4.sh` (the instruction list), `plantsgw.mjs` (GWP1 to GWP4, GWP3b, GWP7, GWP9,
   GWP12), the device runs of step 4.
 
-LINE STATUS: BLOCKED. Disk at 28 GB free against the 30 GB floor (`df -h /`, 2026-12-09); the rules stop the line at the
-first resource breach. Question for the research lead: free disk above 30 GB (other lines' old target directories; the
-scheduler names them as its remedy), then this line resumes at step 3's GW1 from the bank ref above.

@@ -1,0 +1,17 @@
+kernel.wasm 488faa8aaea2e4f77d7a1d5f323349764bf65ac4e775610dcfe15e13c33ebf35; K = 2.864; cell at z_s = Z0 (thermal), rungs 32, 64, 128 (decays 1.0); row 3's bar 6.636e-8
+G-A a = 1 row 1 (kernel against the referee in kernel mode, three nets and A): equal; A = +1.1526611e-3 (3f52e29c67ba0000)
+G-A a = 1 row 2 (the referee in platform mode): A_th +1.1526611e-3 against the record +1.1526611e-3; its bits equal the frozen instrument's (rich_on on two_sector_ticks): ok
+G-A a = 1 row 3 (kernel against the record within the bar): |A_kernel - A_platform| = 0.000e+0, 0.000e+0 of the bar: ok; beside: the kernel's string +1.1526611e-3 equals the record's
+G-A a = 1 row 4 (the true cell's Richardson order in [0.98, 1.05]): order 1.0011, e 5.227e-4: ok
+G-A a = 1 plant N_i = 0 at Z0: kernel A -2.7193110e-3, |A - A_th| = 3.872e-3 (5.84e+4 of the bar): convicts
+G-A a = 1 control (empty start at the record's late z0): kernel -1.8988103e-5, platform -1.8988103e-5 against the record's A_late -1.8988103e-5; |kernel - platform| 0.00e+0 of the bar
+G-A a = 1 plant ladder built at 32, 64, 256 labelled 32, 64, 128: order 1.5011: convicts
+G-A a = 3.53 row 1 (kernel against the referee in kernel mode, three nets and A): equal; A = +2.7844839e-3 (3f66cf7c6a1ac000)
+G-A a = 3.53 row 2 (the referee in platform mode): A_th +2.7844839e-3 against the record +2.7844839e-3; its bits equal the frozen instrument's (rich_on on two_sector_ticks): ok
+G-A a = 3.53 row 3 (kernel against the record within the bar): |A_kernel - A_platform| = 0.000e+0, 0.000e+0 of the bar: ok; beside: the kernel's string +2.7844839e-3 equals the record's
+G-A a = 3.53 row 4 (the true cell's Richardson order in [0.98, 1.05]): order 1.0010, e 5.030e-4: ok
+G-A a = 3.53 plant N_i = 0 at Z0: kernel A -6.4239781e-3, |A - A_th| = 9.208e-3 (1.39e+5 of the bar): convicts
+G-A a = 3.53 control (empty start at the record's late z0): kernel -1.4450308e-3, platform -1.4450308e-3 against the record's A_late -1.4450308e-3; |kernel - platform| 0.00e+0 of the bar
+G-A a = 3.53 plant ladder built at 32, 64, 256 labelled 32, 64, 128: order 1.5011: convicts
+G-A row 1 (both widths): GREEN
+G-A GREEN

@@ -31,3 +31,10 @@ One line per step: date, step, commit, result in numbers.
   certified lane's pins regenerated (GW4), `gw4.sh` (the instruction list), `plantsgw.mjs` (GWP1 to GWP4, GWP3b, GWP7, GWP9,
   GWP12), the device runs of step 4.
 
+- 2026-12-09: the BLOCKED status above was lifted: disk back to 38 GB (the lead cleared other lines' build caches); the line
+  resumed at step 3's GW1.
+- 2026-12-09, step 3, `65953260` (jobs `115215-9ee831` and `121119-b708db`, rc 0): GW1 EXACT on H-W and H-S (61 rows each,
+  0 red); GW3 on H-W, H-S: 16 of 16 pins equal to R-N, R-W, H-R; GW5 34 of 34 refuse rows, overflow refused at 65; GW-SM kernel
+  half; GW4 EXACT (module: 0 imports, 0 `memory.grow`, 1206 and 126 pages, 1,866 instructions on the list; earlier lanes: 21
+  pin files byte-identical, 0 changed in git, every earlier gate green or in its recorded state). Plants GWP1, GWP2, GWP3,
+  GWP3b, GWP4, GWP7a, GWP7b, GWP9, GWP12 caught. Record: `gate_gw/STEP3_RECORD.md`.

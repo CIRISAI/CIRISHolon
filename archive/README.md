@@ -123,3 +123,9 @@ result as written on the day.
 |---|---|---|
 | `CLAUDE.md` | the working guide as written on the morning of 9 December, with a section on that day's experiments and a paragraph of history | `CLAUDE.md` |
 | `STEELMAN.md` | the steelman before its table's rows each named their owed edge and its sentences on the thirds, the keystone, the join and the read on the kernel were brought to the record | `STEELMAN.md` |
+
+## 2026-12-09c
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with the neutrino sum ended by any 95 % bound under `60.6` meV in two combinations, and a changing `w` without its number | `STEELMAN.md`, "What would end the frame"; `conformance/unify/COSMOLOGY_THRESHOLDS_RULINGS.md` |

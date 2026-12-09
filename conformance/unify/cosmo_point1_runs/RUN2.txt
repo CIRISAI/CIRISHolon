@@ -1,0 +1,36 @@
+G-C1   family G on D: Omega_m = 0.29718, h r_d = 101.548 Mpc (published 0.2975, 101.54)  ok
+P-C1   ratios at z = 0.51 exchanged: Omega_m = 0.45000, h r_d = 88.848  caught
+P-C2   w = -0.9: Omega_m = 0.29727, h r_d = 99.518  caught
+G-C6   point F: h = 0.673208, share = 0.686579, Omega_m = 0.313367, m1 = 2.240357 meV, omega_nu = 0.0006607  ok
+P-C7   omega_c = 5.364 omega_b: h = 0.673716  caught
+G-C2   orders 64 and 128: largest relative difference 7.60e-16  ok
+P-C3   order 4 against 128: 2.13e-5  caught
+G-C3   host and referee: largest relative difference 2.53e-16  ok
+P-C4   referee's neutrinos massless against the host: 2.04e-3  caught
+G-C4   (a) 1.83e-7  (b) 2.22e-5  (c) omega_nu over sum / 93.14 eV = 1.00269  ok
+P-C8   lightest neutrino's momentum dropped: (c) = 1.00140  caught
+G-C5a  the formula at its reference: 147.0500000000  ok
+P-C5   exponent of omega_bc with the opposite sign: 143.8153 at omega_bc = 0.13  caught
+G-C5b  the formula at point P: 147.219 Mpc against 147.09  ok
+G-C7   point F on family G's surface (Omega_m = 0.31330, h r_d = 99.302): largest relative difference 9.97e-6  ok
+P-C6   data equal to the model: chi2 = 0.0e0; one error on the Lyman-alpha bin's first entry: 1.22767062 against 1.22767062  caught
+ALL GATES GREEN, ALL PLANTS CAUGHT
+READ   point F on the graded covariance: chi2_F = 14.035; family G's minimum 10.282 (Omega_m = 0.2971, h r_d = 101.56)
+READ   Dchi2_F = 3.753 on 2 degrees of freedom, p_F = 0.153156
+       not graded: chi2_F on 13 degrees of freedom, p = 0.37142; with the survey's covariance alone chi2_F = 26.994, Dchi2 = 16.712, p = 2.350e-4
+       not graded: chi2_Z = 14.675 (massless neutrinos), chi2_P = 14.362 (the CMB's 2018 point), on the graded covariance; with the survey's alone 30.687 and 27.659
+       the 13 pulls at point F, (data - model) / the survey's error:
+         z = 0.295  D_V/r_d  data 7.9417  model 8.0438  pull -1.34
+         z = 0.510  D_M/r_d  data 13.5876  model 13.4799  pull +0.64
+         z = 0.510  D_H/r_d  data 21.8629  model 22.7197  pull -2.00
+         z = 0.706  D_M/r_d  data 17.3507  model 17.6772  pull -1.81
+         z = 0.706  D_H/r_d  data 19.4553  model 20.1584  pull -2.11
+         z = 0.934  D_M/r_d  data 21.5756  model 21.9696  pull -2.44
+         z = 0.934  D_H/r_d  data 17.6415  model 17.5650  pull +0.38
+         z = 1.321  D_M/r_d  data 27.6009  model 28.0563  pull -1.40
+         z = 1.321  D_H/r_d  data 14.1760  model 14.0666  pull +0.49
+         z = 1.484  D_M/r_d  data 30.5119  model 30.2507  pull +0.34
+         z = 1.484  D_H/r_d  data 12.8170  model 12.8829  pull -0.13
+         z = 2.330  D_H/r_d  data 8.6315  model 8.6204  pull +0.11
+         z = 2.330  D_M/r_d  data 38.9890  model 39.1611  pull -0.32
+OUTCOME 2: FITS

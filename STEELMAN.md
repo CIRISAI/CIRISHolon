@@ -675,7 +675,7 @@ is owed comes to six edges. A campaign is a run owed; it does not weaken the row
 | | the frame | a smooth theory | the test |
 |---|---|---|---|
 | ratio of the neutrino mass gaps | `33.361`, frozen (NU-GAPS-1) | any value, fitted | the first result at 0.5 % precision |
-| lightest neutrino and the sum | `2.24` meV, sum `61.37` meV | from 0; sum from `58.8` meV | cosmology's sum bound, now at `59` to `65` meV |
+| lightest neutrino and the sum | `2.24` meV, sum `61.37` meV | from 0; sum from `58.8` meV | a fit with the measured gaps held that resolves the `2.6` meV between them; today's bounds, `56.5` to `65.4` meV, have a width near `30` |
 | proton decay | stable at tree level behind the wall | supersymmetric SO(10): `p -> K+ nu-bar` near `1e34` years | Hyper-Kamiokande, DUNE; a sighting counts against the frame |
 | primordial gravitational waves | a hot first frame: `r` near zero unless the epoch is squeezed | inflation: typically `1e-3` to `1e-2` | LiteBIRD, CMB-S4; a detection counts against the frame's start as written |
 | charge off the thirds | only on things in motion, at one of 27 exact shares | never | fractional-charge searches |
@@ -743,12 +743,20 @@ energy with `w = -1`; Majorana neutrinos.
   off the thirds seen in motion must be one of their 27 exact shares, or the mean of two or three
   of them, and move in their range of speeds.
 - **The neutrino.** The two neutral words are one moment of the walk, so the neutrino is its own
-  antiparticle. An inverted ordering, a measured sum outside `60.6` to `62.1` meV, an upper
-  bound below `60.6` meV in two independent combinations of data, or a neutrino shown to differ
-  from its antiparticle ends the join. Of three published bounds one, `59.2` meV, is below the
-  range today and two, `64.2` and `65.4` meV, are above it.
-- **Dark energy that changes.** The frame has `w = -1`. An evolving `w` established in two
-  independent combinations ends it.
+  antiparticle. An inverted ordering, a measured sum outside `60.6` to `62.1` meV, or a neutrino
+  shown to differ from its antiparticle ends the join. The sum is the `58.75` meV the two measured
+  gaps give every theory, with the frame's lightest neutrino on top. A fit excludes it when, with
+  the gaps held, it puts the sum outside that range at 5 sigma in each of two independent
+  combinations of data, the standard a changing `w` is held to. A bound that also excludes
+  `58.75` meV presses every theory alike. Of the survey collaboration's four bounds with the sum
+  free down to zero, `56.5` and `59.2` meV are below the range and `64.2` and `65.4` meV above it;
+  each has a width near `30` meV, on which `61.37` and `58.75` stand `0.09` sigma apart. Read as
+  one point with nothing fitted, the frame's cosmology fits the survey's 13 distances at
+  `p = 0.153` (`conformance/unify/COSMO_POINT1_RESULTS.md`).
+- **Dark energy that changes.** The frame has `w = -1`. An evolving `w` established at 5 sigma in
+  each of two independent combinations of data, by the lower of the collaboration's figure and a
+  published re-analysis, ends it. Two combinations are independent when a data set differs on at
+  least one side. It stands at `2.7` to `3.2` sigma.
 - **What it runs from.** The excess needs the heavy states filled at a start at the Planck scale, the
   walk's first frame. If the walk's earliest epoch, once written, gives gravitational waves or
   large-scale ripples the CMB excludes, the mechanism has no start (campaign 117).
@@ -771,7 +779,7 @@ newest record. A question that is still open is a campaign, named with what it m
 | | question | where it stands | what is owed |
 |---|---|---|---|
 | 1 | The speed of light | On the beat, with light in its first band, the interacting electron's slowing is one number, `0.0205138`, alike in the three directions, with no regulator in it, and one setting cancels it. The partners add `0.0103790`, also alike (`LORENTZ3C_ROUTE_R.md`, `LORENTZ3D_PROGRESS.md`). On the single frame the slowing was `kappa = -3.063` and not alike. | The setting derived, not put in; one setting holding at two loops; the second instrument's ladder; which cut of the beat is ours (`0.0205` for five sub-steps, `0.0187` for six). |
-| 2 | Dark energy | `w = -1`. The record's organised portion is 4 to 12 orders too small to make the surveys' hint (`TIERS.md`, "Two portions"). | The number at which the frame counts as ruled out, written before the next survey release. |
+| 2 | Dark energy | `w = -1`. The record's organised portion is 4 to 12 orders too small to make the surveys' hint (`TIERS.md`, "Two portions"). The frame counts as ruled out by a changing `w` at 5 sigma in each of two independent combinations; the hint stands at `2.7` to `3.2`. | A size of the organised portion forced before it is read (`TIERS.md`). |
 | 3 | The proton | In four dimensions the proton lives `6.6e26` years, `1.4e5` short of the bound, and no four-dimensional layout keeps the one symmetry that forbids the decay (0 of 1,726). A boundary at the horizon removes the triplet: 3,649 of 3,851 spectra solve and the proton is stable at tree level on the horizon wall (`TRIPLET_C1_RESULTS.md`). | The boundary route beyond tree level. |
 | 4 | The first heat | The origin of matter sits at `3.91` times the reheating bound for a cell of one Planck length and `1.34` times at the measured width of `3.53` (`CELL_WIDTH1_RESULTS.md`). From an empty bath at that bound the excess reverses sign on the fixed-duration frames (`FIRST_HEAT1_RESULTS.md`). | What puts the heavy states in equilibrium at the start (campaign 117); the walk's own gravitational waves (campaign 55). |
 | 5 | The horizon's inputs | Closed. With the measured horizon out of the inputs the loop gives `1.8899`, `1.4512` and `0.6367` of the measured horizon at tan beta `48.9`, `50`, `55` (`FRAME_CHECKS1_RESULTS.md`). | See 9. |
@@ -780,7 +788,7 @@ newest record. A question that is still open is a campaign, named with what it m
 | 8 | One set of values | One table, run as the joint scan. | The joint scan with the Higgs mass, heavy-Higgs and rare-B limits, relic density and gravitino bound (campaigns 59, 73). |
 | 9 | The size of a cell | Measured: `3.25` to `3.71` Planck lengths, central `3.53` (`CELL1_RESULTS.md`). The horizon range of question 5 is for a width of one. At `3.53` the predicted horizon is `0.2262` of the measured one; a width near two fits it. | Which length is the cell: one statement that fits the horizon, the temperature and the measurement together. |
 | 10 | Where the inputs came from | Inputs and limits opened at their primary sources (`sources/SOURCES1.md`, `SOURCES2.md`). | Reruns on the newest neutrino fit and tau mass (campaign 64); two factors still from memory. |
-| 11 | Neutrino masses | The sum is `60.6` to `62.1` meV. Of three published bounds one, `59.2` meV, is below it and two are above. | The bound recomputed with the frame's own perturbations (campaign 58). |
+| 11 | Neutrino masses | The sum is `60.6` to `62.1` meV, `61.37` at the join; the floor every theory shares is `58.75`. Of the collaboration's four bounds two, `56.5` and `59.2` meV, are below the range and two above. The frame's background as one point fits the survey's distances at `p = 0.153` (`COSMO_POINT1_RESULTS.md`). | The bound recomputed with the frame's own perturbations (campaign 58). |
 | 12 | No outside check | One outside reader, Drake Stapleton, rebuilt the code on his own machines on 2 December 2026 (issue 138) and confirmed the proofs (1,257 declarations), the kernel's gates (32 of 32) and the engine's tests (306). | A physics result reproduced by someone outside. |
 | 13 | Particle colliders | Of 3,851 spectra, 3,440 pass the coloured-partner cut and 2,263 have a neutral lightest partner; the window is `833` to `2,764` GeV (`ONE_CONTENT1_RESULTS.md`). | Heavy-Higgs searches, the 1,588 spectra with a charged lightest partner, the Higgs mass, relic density. |
 

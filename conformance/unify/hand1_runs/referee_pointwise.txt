@@ -1,0 +1,10 @@
+FRAME  list code against lorentz.rs, 20 points x 4 fields: largest difference 6.661e-16  ok
+G-H1b  shift on three equal frames over the single frame's, 20 points x 3 fields: 3.000000000 to 3.000000000  ok
+P-H8   shift on three equal frames over the single frame's, 20 points x 3 fields: 2.284007315 to 3.048763228  caught
+G-H2   Ward residuals, 20 points x 3 lists: 1.34e-15 and 5.99e-16  ok
+P-H3   one insertion dropped: the gate's statistic, the largest residual, 3.55e-1  caught
+G-H0   triple : maps of 383 under which the integrand is odd, for the 9 (field, q axis) pairs: [64, 32, 64, 32, 32, 32, 32, 32, 32]
+G-H0   control: maps of 383 under which the integrand is odd, for the 9 (field, q axis) pairs: [0, 0, 0, 0, 0, 0, 0, 0, 0]
+G-H0   beat   : maps of 383 under which the integrand is odd, for the 9 (field, q axis) pairs: [0, 0, 0, 0, 0, 0, 0, 0, 0]
+G-H0   reverse: maps of 383 under which the integrand is odd, for the 9 (field, q axis) pairs: [0, 0, 0, 0, 0, 0, 0, 0, 0]
+ALL POINTWISE CHECKS GREEN

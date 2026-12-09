@@ -161,6 +161,23 @@ impl ApiR {
         self.out_ok = false;
         1
     }
+    /// SPEC_S1X amendment 6: `sxr_axis(n0, n1, n2)`. Refused (nothing changed) with no block or a component not finite; else the
+    /// block's axis set in place and `out_ok <- false`.
+    pub fn sxr_axis(&mut self, n: [f64; 3]) -> i32 {
+        if self.block.is_none() || n.iter().any(|x| !x.is_finite()) {
+            return self.refuse_i();
+        }
+        self.block.as_mut().unwrap().set_axis(n);
+        self.out_ok = false;
+        1
+    }
+    /// amendment 6's `pinax`: "0" with no block, else the axis's three f64 as 16 hex digits each
+    pub fn pinax(&self) -> String {
+        match &self.block {
+            Some(b) => format!("{:016x} {:016x} {:016x}", b.n_axis[0].to_bits(), b.n_axis[1].to_bits(), b.n_axis[2].to_bits()),
+            None => "0".into(),
+        }
+    }
     pub fn scratch_digest(&self) -> u64 {
         fnv(self.scratch.iter().flat_map(|c| [canon(c.re), canon(c.im)]))
     }
@@ -262,6 +279,9 @@ pub enum Call {
     /// amendment 5: the scratch digest (`A`, `K0`, `K1`) and `RHO` in full
     PinScr,
     PinRhoFull,
+    /// amendment 6: `sxr_axis(n0, n1, n2)`, and the axis pinned
+    Axis([f64; 3]),
+    PinAx,
 }
 
 pub const SCRIPT_L: [i32; 4] = [4, 5, 10, 14];
@@ -467,6 +487,7 @@ pub enum Res {
     F(u64),
     D(u64),
     Bits(Vec<u64>),
+    S(String),
 }
 
 /// Run a script on the referee in `mode`; returns one `Res` per call, and the refusal count after each call.
@@ -506,6 +527,8 @@ pub fn run(mode: Mode, script: &[Call]) -> Vec<(Res, i32)> {
             Call::Cos(x) => Res::F(mode.sin_cos(*x).1.to_bits()),
             Call::Kread(s, c0, s1, h) => Res::I(api.sxr_kread(*s, *c0, *s1, *h)),
             Call::PinScr => Res::D(api.scratch_digest()),
+            Call::Axis(n) => Res::I(api.sxr_axis(*n)),
+            Call::PinAx => Res::S(api.pinax()),
             Call::PinRhoFull => Res::Bits(api.rho.iter().flat_map(|c| [canon(c.re).to_bits(), canon(c.im).to_bits()]).collect()),
         };
         out.push((r, api.refusals));

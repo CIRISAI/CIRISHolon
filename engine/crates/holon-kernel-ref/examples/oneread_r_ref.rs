@@ -202,10 +202,7 @@ fn run(a: &[String]) -> bool {
                 assert!(series.len() >= 512, "fit over {} beats; the window is 64 to 512", series.len());
                 format!("{} {}", hx(mr::rate_fit(&series, 64, 512)), hx(e_g(&series)))
             }
-            "axis" => {
-                eprintln!("oneread_r_ref run: `axis` is SPEC_S1X amendment 6's sxr_axis; ApiR::sxr_axis is not built on this branch (amendment 6's build is owed)");
-                std::process::exit(5);
-            }
+            "axis" => api.sxr_axis([f(1), f(2), f(3)]).to_string(),
             c => panic!("unknown call {}", c),
         };
         n += 1;

@@ -237,6 +237,11 @@ impl Block {
             }
         }
     }
+    /// SPEC_S1X amendment 6: the read's axis set in place, `n_axis <- n`, `sn <- pauli_dot(n)`, in both modes; `B_q` untouched.
+    pub fn set_axis(&mut self, n: [f64; 3]) {
+        self.n_axis = n;
+        self.sn = pauli_dot(n);
+    }
     /// SPEC_S1X amendment 5, step 2: `A[2i + s][2j + t] = (PHI_i conj(PHI_j)) v_st`, `v = pauli_dot(n)`, as `one_read`'s `CMat`.
     pub fn kread_a(&self, sigma2: i32) -> holon_closure::one_read::CMat {
         let phi = self.phi(sigma2);

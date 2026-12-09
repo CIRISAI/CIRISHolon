@@ -80,3 +80,17 @@ this line's brief: RIPPLES-3's lane reads are a BLOCKED question for the researc
   timings, the carrier table's continuum reproduction (planted ladders), the pins' undecoded `p_1` and `p^ctl`. No staked read.
   Two readings in them the lead can rule otherwise: RIPPLES-1's seven reads each decided by its least favourable sub-read; and
   RIPPLES-2's G-LADDER third clause read in two parts (the printed W-ROOT figures are rounded to two places, `3.8e-3` off).
+- 2026-12-09, step 3, the hosts: `engine/kernel/gate_s1x/ripples_run.mjs` (the kernel runner, job file in, call log out),
+  `engine/crates/holon-kernel-ref/examples/ripples_ref.rs` (the referee replay, every call in kernel mode, bit for bit),
+  `ripples2_host.rs` (RIPPLES-2's prep, gates and branches), `ripples2_gates.sh` (the harness), `ripples_dev.mjs` (G-BIT,
+  the device against the kernel). Committed `c43aab03`, `4341413f`.
+- 2026-12-09, RIPPLES-2 step 6 (i), `c43aab03`: G-KERNEL, G-MOVER, G-WIN, G-ISO, G-LADDER (20 rows), G-CONE (read frames,
+  keys), G-H1, G-A1 GREEN; replay EQUAL on 2,312,997 records; 10 of 10 plants caught. Host faults fixed before the gate was
+  read as green, the same log re-read: the printed-figure comparison rounded by multiply-and-divide (`1.2699999999999999e53`
+  against `1.27e53`) and one row compared at 2 figures for the printed `1.26`; no bar moved.
+- 2026-12-09, RIPPLES-2 step 6 (ii), `5768bf2f`, committed alone: `p_1 .. p_5` and `p^ctl` raw bits; replay EQUAL.
+- 2026-12-09, RIPPLES-2 step 6 (iii), `4341413f`: G-BOUND, G-CONE weight, G-DRAW (9 tiers, within 2.61 SE, 0 collisions),
+  G-CAUSAL (5 windows exact), G-BIT (757 pins, 0 differ) GREEN; G-BOUND-P, G-DRAW-P, G-CAUSAL-P caught. **G-BIT-P MISSED**
+  (M-CONTROL-CANNOT-FAIL): 28 of 256 re-associated groups round differently, each below one ulp of the `2^10` block sum
+  (certified and planted block 0 both `0.019571933902352286`); at `b = 2` it shows. Lane C has the same structure (off point:
+  block sums equal in 5 of 6 families). Ruling 5 proposed to the lead (pins at `b = 2`); RIPPLES-2's reads wait on it.

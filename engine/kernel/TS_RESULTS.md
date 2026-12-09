@@ -106,3 +106,37 @@ One scheduler job (`TS TSG8`), load average 9, the capacity table `cap_tau384` (
 
 The two runs return the same excess (0.2843715510209135). Under the ruling of 2026-12-07, this line is reported and decides
 nothing. The lane's half is read at step 8.
+
+## Step 8: the device (amendment 1), in progress
+
+The code is at `c86f6dfb`: translator `crates/holon-gpu/s1x/translate.mjs` sha256 `687380ec…` (with `--ts`), `crates/holon-gpu/ts/tsd.cu`
+`dbafb167…`, `gate_ts/build_tsd.sh`, `tsg0.mjs`, `tsg7.mjs`, `tsgh.mjs`, `ts_gpu.sh`. Builds (CUDA 12.0.140, driver 580.142,
+`-O3 -fmad=false -prec-div=true -prec-sqrt=true -arch=sm_89`, host `-fno-fast-math,-ffp-contract=off`):
+
+| build | kernel.wasm | leaves | PTX | binary | PTX gate |
+|---|---|---|---|---|---|
+| main | `06805289…` (the certified kernel) | `25e4ec53…` (35 functions, 5,847 statements) | `541240f4…` | `a8c3b087…` | GREEN: 236 f64 operations, all `.rn`; no `fma`, `mad` on f64, `rcp` or `.approx`; one `mad.lo.s32` |
+| gate (TSG0) | `8cad8b94…` (the certified kernel plus `gate_ts/tsg0/f0_ts_gate.wat`'s probes) | `fadcbb7b…` (42 functions) | `826fcec7…` | `d5bc3b67…` | GREEN: 238 f64 operations, all `.rn` |
+
+`TAB_EXP4` in the `--ts` output equals the `--slot` output's (sha256 `80c60823…` both), as amendment 1 asks.
+
+| gate | read |
+|---|---|
+| TSGH (ruling 2's host line) | GREEN: `m = 1,048,562` refused, `m = 1,048,561` admitted (grace-sched 120145-6a65bd) |
+| TSG0t | GREEN: 70 translations by the translator at `ef961e52` (`fd2de602…`) and the amended one on lane R's certified kernel and TS's `06805289…`, every lane M and lane R root list and every existing `--plant`: 56 `.cuh` and logs sha256-equal, 14 refused by both, 0 differ; `--ts` with `--slot` refused (120145-6a65bd) |
+| TSG0 | GREEN (grace-sched 081235-178a9d, card at most 60 C). Two table sets (`k0_tau8`, `len` 14,400, sha256 `fefb15cf…`; `k1_geo16`, `len` 140, `2afb504a…`); 4,096 walks, 4,214,784 ops: 2,048 slot walks of 1,024 drawn ops over 42 offset forms and `+=`, 2,048 table walks of 1,024 drawn table loads; 16,384 flag lines; 4,096 must-equal lines at `OM`'s and `SV`'s `e = MAXF`. At blocks of 64, 256 and 1,024, grids of 1, 127 and the largest, 1, 2 and 5 launches, twice (18 runs): 0 ops differ, 0 flag lines without the flag, 0 of 4,096 slots differ, the padding slot untouched, the tables read back equal |
+| TSG0e | GREEN (the same job): 9,046,429 arguments (2^22 over `[-64, 0]`, 2^22 over `[-708, 0]`, 4,101 S4 sweep pins, 4 edges, 5 around each of 130,743 `nearest` boundaries, S4's trap argument last); 0 differ at three shapes, twice; the trap argument traps on the kernel |
+| TSG7 | the kernel's records: all five scripts' digests equal their pins (sector 8,399 calls, net 9,653, sixteen 991, words 1,963, refuse 100); 16,332 walk records over 29 table sets. Pass 1 at block 64, the largest grid, 1 launch: **0 of 16,332 walks differ, 0 flagged, tables read back equal** (408.5 s). The remaining runs are below |
+
+**The 83 C stops.** In the first TSG7 job (grace-sched 081318-b069ef), the card reached 83 C during the second run and
+`gpu_run.sh` stopped it (rc 143). Its stop kills its direct child only. The harness's `node` and its `tsd` kept running outside the
+device lock at 82 to 83 C until they were killed by exact PID about seven minutes later; 85 C was not reached. A second job started
+at 60 C was stopped at 83 C again. A stopped run is not a read. Since then each TSG7 run is its own scheduler job and lock hold,
+started only with the card at or below 58 C and the CPU package at or below 72 C, in its own process group so the stop takes the
+whole group, with the kernel's records reused from 081318-b069ef's replay (pins equal). These are host-side measures; no gate, bar,
+pin or kernel line moves.
+
+**Device plants built** (grace-sched 081320-244eeb): TP15, TP16, TP25, TP26, TP27, TP28 on the gate build; TP14, TP17, TP18 on the
+main build. **TP14 is caught at the PTX gate**: with `-fmad=true` the PTX holds 29 `fma.rn.f64` and 160 f64 operations without `.rn`,
+PTX gate RED. TP17's `TAB_EXP4` in the `--ts` output differs from `--slot`'s (`16a8fbb0…` against `80c60823…`). The plants' gate
+reads follow.

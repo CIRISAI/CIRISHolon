@@ -1,7 +1,7 @@
 // SPEC_S1X amendment 7 section 8, step 2: the kernel's plants of lanes C and D. Each is a one-line edit to a copy of src/, the kernel is
 // rebuilt, and the named gate is run on it; it must exit non-zero ("caught"). The unplanted copy is built and gated first and must be
 // green (the control).
-// usage: node plantscd.mjs [XC-P1,XC-P2,XC-P6a,XC-P6b,XC-P11,XD-P1,XD-P4,XD-P5,XD-P6,XD-P7]   (writes build/plantcd_<name>/ and build/plantcd_<name>.wasm)
+// usage: node plantscd.mjs [XC-P1,XC-P2,XC-P6a,XC-P6b,XC-P11,XD-P1a,XD-P1b,XD-P1c,XD-P4,XD-P5,XD-P6,XD-P7]   (writes build/plantcd_<name>/ and build/plantcd_<name>.wasm; XD-P1 kept as control per ruling 4)
 import fs from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -37,9 +37,22 @@ const plants = {
   'XC-P6b': ['a memory.grow in a dead function', 'gatec', [[C, edit('(func $sxc_refuse', '(func $plant_grow (result i32) (memory.grow (i32.const 1)))\n(func $sxc_refuse')]]],
   'XC-P11': ['the float reduction stopped after one pass (ruling 3)', 'gatec', [[C, edit(
     '(br_if $done (i32.ge_s (local.get $n) (i32.const 32)))', '(br_if $done (i32.ge_s (local.get $n) (i32.const 1)))')]]],
-  'XD-P1': ['the string product right-multiplied (A_1 A_2 ...)', 'gated', [[D, edit(
+  'XD-P1': ['the string product right-multiplied (A_1 A_2 ...; control per ruling 4)', 'gated', [[D, edit(
     '(call $sc_m2mul (local.get $e) (local.get $m) (local.get $q))',
     '(call $sc_m2mul (local.get $m) (local.get $e) (local.get $q))')]]],
+  'XD-P1a': ["dsum frame orientation fixed at r = 0 (ruling 4)", 'gated', [[D, edit(
+    '(local.set $r (i32.rem_u (local.get $fr) (i32.const 3)))',
+    '(local.set $r (i32.const 0))')]]],
+  'XD-P1b': ["dsum non-reversing swap A_j ... A_2 A_0 A_1 (ruling 4)", 'gated', [[D, edit(
+    '(call $sc_m2mul (local.get $e) (local.get $m) (local.get $q))',
+    '(if (i32.eq (local.get $fr) (i32.const 1)) (then (call $sc_m2mul (local.get $m) (local.get $e) (local.get $q))) (else (call $sc_m2mul (local.get $e) (local.get $m) (local.get $q))))')]]],
+  'XD-P1c': ["sxd_coh right-multiplied A^(n-1)(D - d) A_{r_n}(d) (ruling 4)", 'gated', [[D, edit(
+    `(call $sc_m2mul (i32.add (global.get $HEADD) (i32.const 0xCC0))
+                                    (call $sd_coh_at (local.get $cur) (local.get $k) (local.get $e0) (local.get $e1) (local.get $e2))
+                                    (local.get $prod))`,
+    `(call $sc_m2mul (call $sd_coh_at (local.get $cur) (local.get $k) (local.get $e0) (local.get $e1) (local.get $e2))
+                                    (i32.add (global.get $HEADD) (i32.const 0xCC0))
+                                    (local.get $prod))`)]]],
   'XD-P5': ['SEED written 0x5249505045533532 (ruling 2)', 'gated', [[D, edit('(global $SD_SEED  i64 (i64.const 0x524950504C455332))', '(global $SD_SEED  i64 (i64.const 0x5249505045533532))')]]],
   'XD-P6': ['the finaliser constant 0xBF58476D1CE4E5B9 written 0xBF58476D1CE4E5B8 in 01_splitmix.wat (ruling 2)', 'gated', [['01_splitmix.wat', edit('(i64.const 0xBF58476D1CE4E5B9)', '(i64.const 0xBF58476D1CE4E5B8)')]]],
   'XD-P7': ["spec's lattice sine through $l1_sincos without $sx_sc's guard (ruling 3)", 'gated', [[D, edit(
@@ -65,7 +78,8 @@ function build(name, edits) {
   return { out };
 }
 const gateArgs = (gate, wasm) => (gate === 'gatec' ? [join(here, 'gatec.mjs'), wasm, join(here, 'pinsc.json')] : [join(here, 'gated.mjs'), wasm, join(here, 'pinsd.json')]);
-const which = (process.argv[2] || Object.keys(plants).join(',')).split(',');
+const gating = Object.keys(plants).filter((k) => k !== 'XD-P1');
+const which = (process.argv[2] || gating.join(',')).split(',');
 const ctl = build('control', []);
 for (const gate of ['gatec', 'gated']) {
   const c = spawnSync('node', gateArgs(gate, ctl.out), { encoding: 'utf8', timeout: 3600000 });

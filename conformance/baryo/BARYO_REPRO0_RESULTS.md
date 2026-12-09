@@ -122,7 +122,7 @@ T5's own verdict is unchanged by this campaign whatever the outcome: the framewo
 solve the matter/antimatter asymmetry and adds nothing to its size. Run 2 reproduces T5's
 arithmetic with a second instrument; it proves, derives and reproduces no baryogenesis.
 
-**Outcome, by the frozen rules: (a) REPRODUCED.** Every staked block reproduces with 0
+**Outcome, by the frozen rules: (V) REPRODUCED.** Every staked block reproduces with 0
 mismatches and 0 VOID; every plant fires; nothing disagrees, so the disagreement protocol is
 not entered. Run 1 stays on the record above as (U).
 

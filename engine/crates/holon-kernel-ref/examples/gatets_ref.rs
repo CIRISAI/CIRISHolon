@@ -472,7 +472,8 @@ fn pct(v: &mut Vec<f64>, q: f64) -> f64 {
     if v.is_empty() {
         return 0.0;
     }
-    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    // TS ruling 3: total_cmp orders every value, NaN included
+    v.sort_by(|a, b| a.total_cmp(b));
     v[((v.len() - 1) as f64 * q).round() as usize]
 }
 
@@ -532,9 +533,12 @@ fn tsg3(tabs: &mut dyn FnMut(&str) -> Rc<Table>, red: &mut Vec<String>) {
     keys.sort();
     for k in keys {
         let v = cls.get_mut(k).unwrap();
+        // TS ruling 3: a ratio that is not finite is over the bar
+        let nonfin = v.iter().filter(|x| !x.is_finite()).count();
         let (n, med, p999, max) = (v.len(), pct(v, 0.5), pct(v, 0.999), pct(v, 1.0));
-        println!("TSG3 {}: {} values; ratio to the bar: median {:.3e}, 99.9th {:.3e}, largest {:.3e} ({})", k, n, med, p999, max, if max <= 1.0 { "within" } else { "OVER" });
-        if max > 1.0 || n == 0 {
+        let ok = max <= 1.0 && nonfin == 0;
+        println!("TSG3 {}: {} values; ratio to the bar: median {:.3e}, 99.9th {:.3e}, largest {:.3e}; not finite {} ({})", k, n, med, p999, max, nonfin, if ok { "within" } else { "OVER" });
+        if !ok || n == 0 {
             red.push(format!("TSG3 {}", k));
         }
     }
@@ -559,9 +563,14 @@ fn load_recs(dir: &str, name: &str) -> Vec<Vec<u64>> {
 fn tsg4(tabs: &mut dyn FnMut(&str) -> Rc<Table>, kdir: &str, red: &mut Vec<String>) {
     let specs = sc::tables();
     let mut cls: HashMap<String, (usize, f64, String)> = HashMap::new();
+    // TS ruling 3: the ratios that are not finite, per class
+    let mut nonfin: HashMap<String, usize> = HashMap::new();
     let mut note = |key: &str, ratio: f64, what: &dyn Fn() -> String| {
         let e = cls.entry(key.to_string()).or_insert((0, 0.0, String::new()));
         e.0 += 1;
+        if !ratio.is_finite() {
+            *nonfin.entry(key.to_string()).or_insert(0) += 1;
+        }
         if !(ratio <= e.1) {
             e.1 = ratio;
             e.2 = what();
@@ -628,8 +637,10 @@ fn tsg4(tabs: &mut dyn FnMut(&str) -> Rc<Table>, kdir: &str, red: &mut Vec<Strin
     keys.sort();
     for k in keys {
         let (n, max, what) = &cls[&k];
-        println!("TSG4 {}: {} values; largest ratio to the bar {:.3e} ({}){}", k, n, max, if *max <= 1.0 { "within" } else { "OVER" }, if *max > 1.0 { format!(" at {}", what) } else { String::new() });
-        if *max > 1.0 || *n == 0 {
+        let nf = nonfin.get(&k).copied().unwrap_or(0);
+        let ok = *max <= 1.0 && nf == 0;
+        println!("TSG4 {}: {} values; largest ratio to the bar {:.3e}; not finite {} ({}){}", k, n, max, nf, if ok { "within" } else { "OVER" }, if !ok { format!(" at {}", what) } else { String::new() });
+        if !ok || *n == 0 {
             red.push(format!("TSG4 {}", k));
         }
     }

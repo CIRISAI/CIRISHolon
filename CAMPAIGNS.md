@@ -185,8 +185,22 @@ The sources are opened in
   showed that the device runner ended only its direct child; the runner now stops the run's whole process group.
   The letters in are bound (`52bd1e2b` on `omega/one-read1-hosts`: WC amendment 2, S1X amendment 6), and lane R's
   turned-axis read is on the hosts branch, dry at an off-point: 73,846 calls, 0 differing (`5519b1bf`).
-  Next: TSG7's remaining passes, TS's last device steps and its letter; WC's rows on kernel `6fe2bdea`; lane R's
-  row (ii); TS's rows; then the stake's branches, read once.
+  **WC's rows are read** on its two certified kernels (`fadc5bf9` and `9c461d56` on `omega/one-read1-hosts`;
+  `one_read1/tier_WC_kind0.txt`, `tier_WC_op.txt`). Kind 0, on kernel `539bbb3a`: 123 sessions and 40,722,592 calls,
+  none refused and none differing from the referee in any bit; 24 of 24 rows pass (G1, G5 with CORNERS 120 of 120,
+  N2, G6 (e), G7 at `chi = 0` and the origin); R2 reads 108 of 108 modes shareable at 18 of 18 points and neither of
+  its conditions fires; the upkeep at the record's point reads `rent/rho_ss = 0.07873430594`. The operator pass, on
+  kernel `6fe2bdea`: 36 sessions and 1,611,966 calls, 0 differing; 7 of 7 rows pass, the operator form against the
+  carrier at `1.67e-16` on `rho_ss` (bar `8.076e-13`). The kind 0 pass's first start stopped after 62 sessions on a
+  file missing from the host's working copy, with no row printed; it was run again whole, the 62 sessions equal
+  digest for digest, and the stop is in the tiers log.
+  Amendment 7 (`ONE_READ1_AMEND7.md`, on main, ruled by the lead on 2026-12-09, frozen after one blind review) takes
+  the device off the path: TS's rows are read on TS's certified kernel `06805289` once its outcome "not certified"
+  is excluded by a binding of its six kernel gates and nineteen kernel plants, and the branches are read once no
+  tier can be "not certified". The record is fixed at the binding. TS's letter, (a) or (c), is reported when its
+  device steps end and moves no row.
+  Next: lane R's row (ii), running; TS's binding (`one_read1/TS_NOT_D.md`), its check and five plants; TS's rows;
+  then the stake's branches, read once. TSG7's remaining passes run for TS's letter as the card allows.
 - **80. The heavy states from a late start.** Deliverable: the walk started at a bath temperature of `4.8e15` GeV with
   no heavy states present, and the excess it leaves (with campaign 74). The excess is fixed near one-eighth of the
   heavy mass.
@@ -305,7 +319,9 @@ The sources are opened in
   sums files that carry its digest; the 18 digests of tier pins, results and the B2 tier are unchanged. By the
   lead session's ruling, B2-BRIDGE amendment 2 makes those 18 the gate on every kernel and records the kernel's
   own digest per kernel; it is committed alone on the branch before the gate runs.
-  Owed: the extension's gates XG0 to XG9 and its two lines; the line's place in the tower.
+  The extension's referee is written and its fragment built into the forked kernel (`d08ca92b`: `c0_x2.wat`,
+  233,639 B, 0 imports), with XG1 green on 550 of 550 pins at the first build.
+  Owed: the rest of XG0 to XG9 with their plants and the two lines; the line's place in the tower.
 
 ### Unification and the spectrum
 
@@ -373,9 +389,12 @@ The sources are opened in
   C and D at `4978dce7`): `SPEC_S1X_AMEND8.md` is frozen after one blind review (`cc49ef9e`; its amendment 1,
   `e33ab3b4`, masks one reprinted line whose source moved), step 1 is certified (the frozen source crate, 5 digests
   and 7 spans equal to git; `7688bc1a`) and step 2 is certified (the referee in two modes, 12,170 calls pinned,
-  every row bit for bit; `3bc08d67`). Lane W holds pages 1206 to 1783. Next: the kernel fragment and its gates,
-  the device tier and the letter; then RANK-JOIN-1's binding amendment, G-PIN and the one root that decides, at
-  `K = 2.02450`; FIRST-HEAT-3's A2 cell uses the lane unchanged (campaign 134).
+  every row bit for bit; `3bc08d67`). Step 3, the kernel fragment, is certified (`a18f5f19`): the lane walks through
+  TS's certified walk, the kernel is 1,784 pages with lane W on pages 1206 to 1783, all 12,170 pinned calls are bit
+  for bit, every earlier pin regenerates byte-identical, and twelve plants are caught. Both bindings are frozen after
+  one blind review: RANK-JOIN-1 amendment 1 (`fcd2e8ea`) and FIRST-HEAT-3 amendment 1 (`dd5e02b4`). Next: step 4, the
+  device tier, running, and the letter; then G-PIN and the one root that decides RANK-JOIN-1, at `K = 2.02450`, and
+  FIRST-HEAT-3's A2 cell on the same lane (campaign 134).
 - **131. What breaks rank one.** The two light families get their masses from whatever breaks rank one inside the
   frame. The keystone lists nine candidates (B1 to B9) and four ninefold readings (N-a to N-d) and prefers none.
   Deliverable: each staked on the driven and read walk with a placed read, smallest decisive first, with the
@@ -675,14 +694,19 @@ about any sample of material.
   G-DRAW (9 tiers within `2.61` standard errors) and G-BIT (757 pins, 0 differing); the walk's raw digit sums are
   committed alone before any host reads them (`5768bf2f`). G-BIT's plant could not fail on pins that sum `2^10`
   terms: 28 of 256 re-associated groups of four round differently, each under one ulp of the block's sum. Ruling 5,
-  the lead session's, adds the same terms read four at a time to G-BIT's pins in both stakes, and the plant must
-  convict there; it is committed alone on the branch before the reruns.
-  RIPPLES-1's line C4 reads C4-OWED as staked: RIPPLES-2's line H rules out a turn the record has read (3 cells a
-  frame reaches 53 cells in 91 frames against `1.34e27`) and names the turn's local process as owed to step 10's
-  campaign, with its number, 91 frames of doubling. RIPPLES-3's lines S2, S3, R2 and R3 need lane D-W, the doubling
-  extension of lane D: its contract is `SPEC_S1X` amendment 9, built on the same branch from page 1785. Owed:
-  ruling 5's reruns and the reads of RIPPLES-1 and RIPPLES-2; D-W's contract, build and letter, then RIPPLES-3's
-  lane reads; the size.
+  the lead session's (`RIPPLES_LANES_RULING5.md`, `1d9d5e1a`, committed alone), adds the same terms read four at a
+  time to G-BIT's pins in both stakes, and the plant must convict there; the referee counts 28 of 256 groups in
+  RIPPLES-2's tree and 1,197 of 1,440 families in RIPPLES-1 that round differently. RIPPLES-1's gates so far: XC6
+  again, G-BIT, G-I, G-AN, G-R, G-R6 and the ladder's nesting green, each with its plant caught, G-PAULI's among
+  them. RIPPLES-1's line C4 reads C4-OWED as staked: RIPPLES-2's line H rules out a turn the record has read (3
+  cells a frame reaches 53 cells in 91 frames against `1.34e27`) and names the turn's local process as owed to step
+  10's campaign, with its number, 91 frames of doubling. The size stays owed to campaign 117, with a target from
+  the reads: the raw `p_5 = 0.548675` asks each read outcome for about `9.65e-5` e-folds of curvature. Lane D-W,
+  the doubling extension of lane D for RIPPLES-3's lines S2, S3, R2 and R3, has its contract frozen after one blind
+  review (`SPEC_S1X_AMEND9.md`, `71f3c7ad`, from page 1785) and its step 1, the referee and pins, certified
+  (`16edcdfc`). Owed: ruling 5's reruns and the reads of RIPPLES-1 and RIPPLES-2; D-W's kernel, device tier and
+  letter, then RIPPLES-3's lane reads; the size. RIPPLES-1's long device reads (line P at `L = 1024` and `2048`,
+  `1.7e12` summands; the slab spectra, `8.8e11`; the capacity chains, 29.5 million) are held for the lead's word.
 - **134. The first heat, the arms still to run.** FIRST-HEAT-2's remaining arms are read
   (`FIRST_HEAT2_RESULTS_PART2.md`): the walk started at its own first frame gives the record's excess, apart by
   `1.4e-5` and `3.8e-5` against a bar of `1e-3` (A2); the first frame is at `1.72e18` and `9.2e17` GeV (A1); a

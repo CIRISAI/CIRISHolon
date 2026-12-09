@@ -697,6 +697,40 @@ about any sample of material.
 
 ### Cosmology and the horizon
 
+  Amendments 9 to 12 (2026-12-09, branch `omega/array-drive1-run`, record
+  `conformance/omega/array_drive1/discover/PUMP_FIRST.md`; discovery under amendment 2). The read through the cycle
+  counter is made, and the chip's answer is not on it: a work unit is `27,079` cycles on every SM, so the answer is
+  the clock's rate against the global timer. A load switched on half the chip moves the one clock of the whole chip
+  `25` to `29 %` at drives from 1 to 4 Hz, between `2,360` and about `1,487 MHz`, the whole way between its two
+  levels, while a step's mean power stays at `54` to `63 W` under an enforced limit of `55 W`; the 36 sensors agree to
+  `0.007 rad` in phase wherever the line is `1 %` or more (`ChipLimits.uniform_onset`). The answer carries a cadence
+  of `50.02 Hz` (a tick of `19.99 ms`, from 308 lines): 411 of 452 lines are the drive's multiples or those shifted
+  by one to three times the cadence, most of the rest by fifths and tenths of it, and thirds and fifteenths do not
+  appear. Near the cadence the line at the drive falls to its floor (`0.05 %` at `49.35 Hz`) and the clock's largest
+  line sits at the difference of the two. Switched every 30 to 70 ms the load does `11 %` more work at `4 %` more
+  power than switched slowly. This is the card's power limit at work (the driver lowers the clocks), read as the
+  images of sampling, and the stake's section 12 forecast it; the stake's line BUILD has not been run in its own
+  protocol, and these reads show no pump. `ChipClosure.lean` holds the arithmetic of two rhythms with an exact ratio
+  and of a drive's cost (at `0.81` a step the front never arrives in less than `0.81` of the undriven time; Amdahl's
+  law). A review of 2026-12-09 corrected the record before it was landed (amendments 9 and 10, correction 1). Owed,
+  each committed before its captures: the tongue, the gain, the other bands, the ladder of locks, the pump on the
+  clock's slow turn at low strength (amendment 12), the repeat of the work read, the reader's corrections.
+  Amendment 13 (record `array_drive1/discover/DRIVE_SKIP_BACK.md`): skip beside drive, and both backward, on the card
+  bit for bit against a referee written from `Drive.lean`'s site maps (18 arms, 0 differing). Skip and drive reach
+  the end at the same tick; the skipped path is crossed in `0.550` of the undriven time, in cycles and on the global
+  timer, against `0.877` for the drive at two steps a tick; a driven line, a skipped line and the `m = -1` region in
+  its wall form return within `1.1e-14`; a block at 0 steps passes exactly nothing, and at `-1` and `-2` the front
+  arrives at ticks 572 and 509. Two of its plants were inert on the gate named for them and were replaced
+  (correction 2).
+  Amendment 14 (record `array_drive1/discover/MEDIUM_FRONT.md`): the chip as a medium. A change in one block's tick
+  crosses the walk's chain in order (rank correlation `1.0000` in 15 of 15 fresh captures) at `1.03` to `1.11` ticks
+  a site, exactly one site a tick on one side of a middle block, about `110,000` to `118,000` sites a second whatever the
+  block's pace, against the chain's own `122,070`; nothing driven, nothing crosses; a skipped block carries the walk's front
+  as fast as a driven one and holds its neighbours back by a tenth of a tick. Whether anything crosses ahead of one
+  site a tick was read and not assumed: the staked line fired on a two-state behaviour between captures that does
+  not follow the drive (7 of 20 captures on each side in a rerun, medians `0.03 %` apart), and is owed again with the
+  median as its statistic. The chain's handshake is the kernel's: the front is the top speed of a medium laid on the
+  chip.
 - **19. Gravity's strength.** Deliverable: the strength measured on the walk and set against `M_Pl`, bar committed
   first.
 - **25. The reader's supersymmetric coefficient and the neutrino splittings.** Deliverable: FRAME-JOIN-1 repeated
@@ -984,7 +1018,7 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 | 126, the kernel on the GPU | `kernel/l2-build`, `kernel/l2-wasm-gates` | the port, the native layout and their records; the WebAssembly tier's owed gates and lessons |
 | 127, the driven walk on the kernel | `kernel/s1x-build` | the build on the mode lane's frozen contract (`SPEC_S1X.md`, on main) |
 | 129 to 131, 135, the keystone | `unify/keystone1-read` | the reading, its ruling, RANK-JOIN-1 and BREAK-RANK-ONE-1 frozen (THREE-FAMILIES-1 and MOVING-READ-1 records are on main) |
-| 133, the drive on a chip | `omega/array-drive1-run` | the stake, amendments 1 to 6, the instrument built and run (the pilot, the 38 sensors, the walk medium), `ChipLimits.lean` on main |
+| 133, the drive on a chip | `omega/array-drive1-run` | the stake, amendments 1 to 14, the instrument built and run (the pilot, the 38 sensors, the walk medium, the dial, the pump sweep's first band, drive and skip forward and backward, the slowdown front), `ChipLimits.lean` and `ChipClosure.lean` on main |
 | 136 (a), the cost of a word | `kernel/wc-build` | the tier WC built and certified, the three WORD-COST runs and their COMPARE |
 | 136, the fair table's rows | `docs/steelman-keystone` | `STEELMAN.md`, `CLAUDE.md`, `conformance/unify/TABLE_ROWS1_NOTE.md`, `lean/CIRISHolon/Locks.lean`, `tools/bank_worktrees.sh` |
 | the seven papers | `papers/drafts-2026-12-07` | sources, PDFs, check scripts, the open drafts |

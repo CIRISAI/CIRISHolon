@@ -40,6 +40,7 @@ import CIRISHolon.ForcedThree
 import CIRISHolon.StraightLine
 import CIRISHolon.Locks
 import CIRISHolon.ChipLimits
+import CIRISHolon.ChipClosure
 import CIRISHolon.OffsetWalk
 import CIRISHolon.Forced
 import CIRISHolon.Read

@@ -128,7 +128,7 @@ path; G0 (iii) PASS at `L = 2` to `4` (`8.3e-17`) and at `L = 12` under amendmen
 
 | branch | condition | read |
 |---|---|---|
-| NOT-READ | a tier needed by R1, R2, G9 or section 8 not certified bit for bit | does not fire: WC (amendments 1 and 2, (a)), TS (letter (c): the kernel certified, ONE-READ-1 reads on it), lane R (amendments 5 and 6, (a)); G9 on the referee |
+| NOT-READ | a tier needed by R1, R2, G9 or section 8 not certified bit for bit | does not fire: WC (amendments 1 and 2, (a)), TS (outcome (d) excluded by `TS_NOT_D.md`, amendment 7), lane R (amendments 5 and 6, (a)); G9 on the referee |
 | SPLIT | G0 (ii) red for exactly one inline copy | does not fire: G0 (ii) green for every copy |
 | FAULT | any gate red, or a plant failing | does not fire: G0 to G9 green; P1 to P3 and P5 to P10 land on the referee (`REFEREE_GATES.md`), P4 on lane R (SPEC_S1X amendment 4); A5-P1 refused on every host, A5-P2 stops the TS host before any row |
 | CLASS-BROKEN | R1 fails at a grid point, or R2 (i) or (ii) fires | does not fire: R1 holds at 18 of 18; R2 fires neither at 18 of 18 |
@@ -149,7 +149,31 @@ degrees.
   tier's json, a manifest of the gzipped files beside it. On TS, three of the G3 ladder sessions share their names with section 8
   sessions, whose logs were written over theirs; the three logs' sha256 and counts stand in `tier_ts.json`, and the host regenerates
   them from the certified kernel.
-- **TS's letter is (c).** SPEC_TS's device plant TP17 moved `TAB_EXP4[45]`, which is row 18's low word (ulp `7.7e-33`), so it reaches
-  no returned bit and TSG0e stayed green (`kernel/ts-build`, `TS_RESULTS.md`). TS's kernel is certified (TSG1 to TSG6 green, every
-  kernel and referee plant caught) and ONE-READ-1 reads TS on it, as (c) provides. A restake of TP17 is the research lead's.
+- **TS's letter is (c), written on a void plant, pending a ruling.** SPEC_TS's device plant TP17 moved `TAB_EXP4[45]`, which is
+  row 18's low word (ulp `7.7e-33`), so it reaches no returned bit and cannot convict (`kernel/ts-build`, `TS_RESULTS.md`). The lead
+  session puts its replacement to the research lead; TS's letter is read again once TSG7's passes are in. Under amendment 7 the
+  letter moves no row of ONE-READ-1.
 - **The first frame owes** which `(chi, e)`, `delta`, `a` and `K` it gives: campaign 117.
+
+## The order of TS's read
+
+Amendment 7 was frozen on main at 10:01 on 2026-12-09. It says TS's rows are read once a binding, `one_read1/TS_NOT_D.md`, shows on
+the record that TS cannot be "not certified", and the branches once no tier can be. The lead session's messages about it reached the
+tiers line late. So TS's staked read (11:22, `201b67f0`) and the branch read (`c365fa37`) were made under amendment 5's older rule
+instead: TS's letter (c) was committed (`ee333f04`) and bound (`26b41ce6`) before the read, but amendment 7's binding was not yet
+written. No row was read twice.
+
+The lead session ruled (`ONE_READ1_RULING_ORDER.md`, `dba4015c`, committed alone): no reread; complete amendment 7's checks now,
+and the reads count only if every check comes out as required. They did:
+- TSG6's XR4 and XG4, read again on TS's kernel `06805289…` (`09a0f1d7` on `kernel/ts-build`): XK0, XR4, XG4 and XK5 GREEN, every
+  earlier pin byte-identical. The first XK0 had read RED through L1's speed line alone.
+- The binding `TS_NOT_D.md` and its check (`7b3a717d`, committed alone): 32 lines of `TS_RESULTS.md` at `09a0f1d7`, the kernel
+  `06805289…` and the referee `57521ac9…`. The check passes on the bound commit.
+- The five plants (`a26590d8`): A7-P1a (TP20 absent at `d21e1c04`), A7-P1b (a TSG3 RED line), A7-P1c (TSG5 changed to RED), A7-P1d
+  (TP7 changed to missed) and A7-P2 (the kernel `7a6214de…` at `dbb02888`) each make the check exit 1 and name what it planted.
+- TSGH on ONE-READ-1's TS host is green (`m = 1,048,562` refused, `1,048,561` admitted), its plant TP29 turns it red, and A5-P1 is
+  refused (exit 4).
+
+Every check came out as required, so TS's rows at `201b67f0` and the branch read stand as read. Every line the binding
+holds existed before the read except TSG6's XK0, read again after it; XK0 is a step 3 gate on the kernel and touches no point of
+ONE-READ-1.

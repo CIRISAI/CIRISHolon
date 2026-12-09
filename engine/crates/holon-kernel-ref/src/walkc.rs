@@ -413,9 +413,6 @@ fn out_d<T: Tx>(tx: &T, f: u32, inp: &[f64; NI], tabs: &TablesD, device: bool) -
             let q: Vec<f64> = (0..nt).map(|i| fin(inp[9 + i])).collect::<Option<Vec<f64>>>()?;
             let pt = int_in(inp[14], -1, 6)?;
             let xth = fin(inp[15])?;
-            if !(k.abs() <= 8.0) {
-                return None;
-            }
             let (p, d2) = rd::spec(tx, win, form, &q, j0, nw, k, nv, xth, TWO_PI2, if pt < 0 { None } else { Some(pt as u32) });
             o[0] = p;
             o[1] = d2;

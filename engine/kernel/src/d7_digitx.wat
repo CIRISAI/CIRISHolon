@@ -569,7 +569,6 @@
             (br_if $lq (i32.lt_s (local.get $i) (local.get $nt))))
           (br_if $refuse (i32.eqz (call $sx_int_in (call $sx_in (local.get $rec) (i32.const 14)) (f64.const -1) (f64.const 6))))
           (br_if $refuse (i32.eqz (call $sx_finite (call $sx_in (local.get $rec) (i32.const 15)))))
-          (br_if $refuse (i32.eqz (f64.le (f64.abs (call $sx_in (local.get $rec) (i32.const 2))) (f64.const 8.0))))
           (call $sd_spec (i32.wrap_i64 (call $sc_ii (local.get $rec) (i32.const 0))) (i32.wrap_i64 (call $sc_ii (local.get $rec) (i32.const 1)))
                          (i32.add (local.get $rec) (i32.const 72)) (local.get $nt) (i32.wrap_i64 (call $sc_ii (local.get $rec) (i32.const 8)))
                          (call $sx_in (local.get $rec) (i32.const 6)) (call $sx_in (local.get $rec) (i32.const 2))

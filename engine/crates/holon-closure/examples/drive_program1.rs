@@ -737,6 +737,69 @@ fn reads(o: &mut Out) {
     o.kv("reads_seconds", format!("{:.1}", t0.elapsed().as_secs_f64()));
 }
 
+/// Section 6, reported: the NAND trees from start (4,4,4) on BARRINGTON-1's 8-grid triple (its NOT condition and the
+/// reach of `c` were read in L2b), and the transverse modes whose undriven cones have holes.
+fn reported(o: &mut Out) {
+    let k4 = [4i64, 4, 4];
+    let (a, x) = (driven(k4, [0, 2, 1]), driven(k4, [3, 1, 1]));
+    let b = x.mul(&a).mul(&x.dagger());
+    let c = commutator(&a, &b);
+    let mut mc = None;
+    'f: for m0 in -3..=4i64 {
+        for m1 in -3..=4i64 {
+            for m2 in -3..=4i64 {
+                if driven(k4, [m0, m1, m2]) == c {
+                    mc = Some([m0, m1, m2]);
+                    break 'f;
+                }
+            }
+        }
+    }
+    let mc = mc.expect("c is a reachable frame (L2b)");
+    o.ks("n8_c_setting", &format!("{:?}", mc));
+    let st = [[0, 0, 0], [0, 2, 1], [0, -2, -1], [3, 1, 1], [-3, -1, -1], [0, 0, 2], [0, 0, -2], mc, [-mc[0], -mc[1], -mc[2]]];
+    let tab: Vec<M8> = st.iter().map(|m| driven(k4, *m).narrow::<8>().expect("in Z[zeta^4]")).collect();
+    let c8 = c.narrow::<8>().unwrap();
+    let id8 = M8::id();
+    let mut right = 0u64;
+    let mut n = 0u64;
+    for d in 1..=3u32 {
+        let p = PARTS.nand_tree(d, 0);
+        let mut ds = Vec::new();
+        for w in 0..(1u64 << (1 << d)) {
+            let v = run(&p, &tab, w);
+            right += (v == if nand_tree_value(d, 0, w) { c8 } else { id8 }) as u64;
+            n += 1;
+            ds.push(mx_digest(&v));
+        }
+        o.ks(&format!("n8_d{d}"), &hex(list_digest(&ds)));
+    }
+    o.kv("n8_values_right", right);
+    o.kv("n8_inputs", n);
+    let mut hm = Vec::new();
+    for i in 0..1024i64 {
+        let (t2, t3) = (i / 32, i % 32);
+        let fs = line_run(1, t2, t3, 8, Plant::None);
+        let mut short = false;
+        let mut hole = false;
+        for (ti, f) in fs.iter().enumerate() {
+            let t = ti as i64 + 1;
+            if !f.nonzero(2 * t) || !f.nonzero(-2 * t) {
+                short = true;
+            }
+            for y in ((-2 * t + 2)..=(2 * t - 2)).step_by(2) {
+                if !f.nonzero(y) {
+                    hole = true;
+                }
+            }
+        }
+        if hole && !short {
+            hm.push(format!("({t2},{t3})"));
+        }
+    }
+    o.ks("census_hole_modes", &hm.join(" "));
+}
+
 fn main() {
     let what = std::env::args().nth(1).unwrap_or_default();
     let mut o = Out(String::from("{"));
@@ -744,8 +807,9 @@ fn main() {
     match what.as_str() {
         "gates" => gates(&mut o),
         "reads" => reads(&mut o),
+        "reported" => reported(&mut o),
         _ => {
-            eprintln!("usage: drive_program1 <gates|reads>");
+            eprintln!("usage: drive_program1 <gates|reads|reported>");
             std::process::exit(2);
         }
     }

@@ -504,8 +504,48 @@ if (isMainThread) {
     const { out, lines } = await reads(ref, a2 ?? wasmDefault, nworkers);
     console.log(JSON.stringify(out, null, 1));
     for (const [l, b] of Object.entries(lines)) console.log(`${l} ${b}`);
+  } else if (mode === 'reported') {
+    // section 6: the NAND trees from (4,4,4) on BARRINGTON-1's 8-grid triple, and the census's hole modes
+    const ref = JSON.parse(readFileSync(a1, 'utf8'));
+    const wasm = a2 ?? wasmDefault;
+    const { X } = await load(wasm);
+    X.dp_l2b_class(4, 4, 4, -3, 4, 0);
+    X.dp_triple();
+    const cd = new DataView(X.memory.buffer).getBigUint64(DIG + 24, true);
+    let mc = null;
+    for (let m0 = -3; m0 <= 4 && !mc; m0++) for (let m1 = -3; m1 <= 4 && !mc; m1++) for (let m2 = -3; m2 <= 4 && !mc; m2++) {
+      if (BigInt.asUintN(64, X.dp_driven_digest(4, 4, 4, m0, m1, m2)) === cd) mc = [m0, m1, m2];
+    }
+    const out = { n8_c_setting: `[${mc.join(', ')}]` };
+    const st = [[0, 0, 0], [0, 2, 1], [0, -2, -1], [3, 1, 1], [-3, -1, -1], [0, 0, 2], [0, 0, -2], mc, mc.map((v) => -v)];
+    const k4 = [4, 4, 4];
+    const leaf = await runProgram(wasm, k4, 0, st, [1n, 0n], 1); // depth 0: the leaf alone gives c and 1
+    const [dc, di] = leaf.digs.map((d) => BigInt.asUintN(64, d));
+    let right = 0, n = 0;
+    for (let d = 1; d <= 3; d++) {
+      const inputs = Array.from({ length: 2 ** (2 ** d) }, (_, i) => BigInt(i));
+      const r = await runProgram(wasm, k4, d, st, inputs, 1);
+      r.digs.forEach((g, i) => { n++; if (BigInt.asUintN(64, g) === (nandValue(d, 0, inputs[i]) ? dc : di)) right++; });
+      out[`n8_d${d}`] = hex(listDigest(r.digs));
+    }
+    out.n8_values_right = right;
+    out.n8_inputs = n;
+    const hm = [];
+    for (let i = 0; i < 1024; i++) {
+      X.dp_line_start();
+      let short = false, hole = false;
+      for (let t = 1; t <= 8; t++) {
+        X.dp_line_frame(1, i >> 5, i & 31);
+        if (!X.dp_field_nonzero(2 * t) || !X.dp_field_nonzero(-2 * t)) short = true;
+        for (let y = -2 * t + 2; y <= 2 * t - 2; y += 2) if (!X.dp_field_nonzero(y)) hole = true;
+      }
+      if (hole && !short) hm.push(`(${i >> 5},${i & 31})`);
+    }
+    out.census_hole_modes = hm.join(' ');
+    out.differing_from_referee = Object.keys(out).filter((k) => out[k] !== ref[k]);
+    console.log(JSON.stringify(out, null, 1));
   } else {
-    console.error('usage: gate_drive_program1.mjs gates|plant|reads ...');
+    console.error('usage: gate_drive_program1.mjs gates|plant|reads|reported ...');
     process.exit(2);
   }
 }

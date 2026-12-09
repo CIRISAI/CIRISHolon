@@ -69,3 +69,14 @@ this line's brief: RIPPLES-3's lane reads are a BLOCKED question for the researc
 
 - 2026-12-09, step 1 (the table above), commit below: 3 stakes, 2 amendments, 4 rulings, the lane contract and the spine read;
   RIPPLES-1 and RIPPLES-2 bound to certified lanes C and D; RIPPLES-3 needs lane D-W, unbound (BLOCKED question).
+- 2026-12-09, measurement off every staked point (scratch): device `sxc` 2.5e7 summands/s (`6.7e7` in `2.67 s`, `L = 2046`,
+  `Delta = (9,0,0)`, C1 `E` beat); kernel 1.65e6/s/thread; referee (kernel mode) 3.0e6/s/thread. Rebuilt `sxc` PTX equals the
+  certified `364f20c5...` once nvcc's path hash is normalised (`5f322d18...` both); `sxd` PTX `b5a66e70...` equal as built.
+  Line P's read set at `L = 2048` is about 17 GPU hours; C-3's slab spectra about 10 more.
+- 2026-12-09, step 2, the binding amendments. Drafts committed alone: RIPPLES-1 amendment 3 `81a43050`, RIPPLES-2 amendment 1
+  `a3aec961` (audit ADMITTED). Blind reviews committed alone: `67dca8e1` (6 must-fix, 7 should-fix), `f6ff2d81` (7 must-fix, 7
+  should-fix), both FREEZE AFTER FIXES. Frozen, fixes applied in one pass, audit ADMITTED, committed alone: RIPPLES-1 amendment 3
+  `36fd32a1`, RIPPLES-2 amendment 1 `6886d992`. Already seen when written: the lanes' certification numbers, the off-point
+  timings, the carrier table's continuum reproduction (planted ladders), the pins' undecoded `p_1` and `p^ctl`. No staked read.
+  Two readings in them the lead can rule otherwise: RIPPLES-1's seven reads each decided by its least favourable sub-read; and
+  RIPPLES-2's G-LADDER third clause read in two parts (the printed W-ROOT figures are rounded to two places, `3.8e-3` off).

@@ -8,7 +8,7 @@
 #   run_blocks.sh null 1 233    # NULL blocks 1..233
 set -u
 PHASE=$1; FIRST=$2; LAST=$3
-BIN=${ARRAY_DRIVE1_BIN:-/tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-array/engine/crates/holon-gpu/target/release/array-drive1}
+BIN=${ARRAY_DRIVE1_BIN:?set ARRAY_DRIVE1_BIN to the array-drive binary}
 GS=$HOME/.local/bin/grace-sched
 DATA=${ARRAY_DRIVE1_DATA:-$HOME/.local/share/holon/array_drive1}
 LOG=$DATA/${PHASE}_blocks.log

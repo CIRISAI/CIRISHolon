@@ -173,6 +173,10 @@ SCORE household is generated under 20 seeds from its own state and urban type.
 - D1 was killed in BUILDGEN-1 on a split by state. Passing it on a random half is a
   weaker statement and is labelled as a check of form.
 - Billed and modelled energy; material is not form or colour.
+- The twin holds neither the survey's climate zone nor its urban type. The zone has left
+  the key; the urban type has not. Until a crosswalk from the twin's density class to the
+  survey's urban type is certified, a caller from the twin has no key to this
+  generator's `urban` argument (`BUILDGEN2_REVIEW.md`, should-fix).
 
 ## Branches
 

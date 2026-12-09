@@ -74,8 +74,8 @@ strength, the pump's strength and the turn's scale.
   across the class every held mode can be shared. What it does not: one axis and strength for every floor, which is C1.
 - [x] A6. Rank one for every member, in Lean: `OneClass.lean` (T1 and T2: a read on one class of sites leaves the
   other two alone; the plane stays in one class), 2026-12-07.
-- [ ] A3. Paper 0, "The read" (`papers/0`): blind-reviewed 2026-12-08 (5 must-fix, 15 should-fix), every item applied in
-  one pass; its \pending mark is filled by A2's read.
+- [x] A3. Paper 0, "The read" (`papers/0`): blind-reviewed 2026-12-08 (5 must-fix, 15 should-fix), every item applied in
+  one pass; its mark is filled from A2's read (2026-12-09): branch ONE, 353,508,704 calls on five kernels, none differing.
 - [x] A4. The read on the bare walk: place and axis are one coordinate (`Read.read_moved`); KERNEL-READ-1 and -2
   written into floors 2 to 4, each naming its carrier (papers 3 and 5, 2026-12-08).
 - [x] A5. The family floor's read stated in the class with its width (`2 exp(-h) - 1` on the plane), in paper 7

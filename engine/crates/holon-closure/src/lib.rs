@@ -103,5 +103,6 @@ pub mod held_charge;
 pub mod moving_read;
 pub mod drift;
 pub mod barrington2_ref;
+pub mod barrington3_ref;
 pub mod b2_bridge_ref;
 pub mod drift2;

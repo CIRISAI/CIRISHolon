@@ -50,7 +50,7 @@ The results are these.
 \item \textbf{Even and uneven weightings} (Proposition~\ref{p:dial}). The $+z,+z,-2z$ law, exactly, for an orbit.
 \end{enumerate}
 
-\paragraph{What kind of evidence.} Every numbered statement is proved in the text, except where a part is marked \emph{computed}. Computed items are read from runs recorded in \url{https://github.com/CIRISAI/CIRISHolon} at commit \path{875d5fc1}, and each one we use was recomputed independently for this note (Section~\ref{s:verify}). Parts of three statements are also proved in Lean~4 in \path{lean/CIRISHolon/StraightLine.lean} of that repository (quoted in Appendix~\ref{a:lean}). Of Lemma~\ref{l:shift}, only the first claim, that raising every axis by one carries the list of sub-steps to itself with the first block moved to the end (\texttt{beat\_turn}); the conjugations and the equivalence of $P(\rho k)$ and $P(k)$ are proved in the text only. Of Theorem~\ref{t:thirds}, only the case $q=0$ for the turn: the orbit shares $0,\tfrac13,\tfrac23,1$ at places $0,5,10,15$ and the three single shares at place 5 summing to one (\texttt{orbitShare\_five}, \texttt{orbitShare\_ten}, \texttt{colours\_make\_a\_whole}); the identity for every $q$ and for any per-step score is proved in the text only. Of Proposition~\ref{p:values}, the shares at place 2 and that none of the shares at place 5 equals $\tfrac13$ (\texttt{step9\_charge\_between\_reads}). The scope is a specified family of unitary matrices and a specified bookkeeping quantity on them.
+\paragraph{What kind of evidence.} Every numbered statement is proved in the text, except where a part is marked \emph{computed}. Computed items are read from runs recorded in \url{https://github.com/CIRISAI/CIRISHolon} at commit \path{875d5fc1}, and each one we use was recomputed independently for this note (Section~\ref{s:verify}). Parts of three statements are also proved in Lean~4 in \path{lean/CIRISHolon/StraightLine.lean} of that repository, and the held census on the grid $(\pi/4)\Z^3$ with its shares in \path{lean/CIRISHolon/HeldPatterns.lean} (both quoted in Appendix~\ref{a:lean}). Of Lemma~\ref{l:shift}, only the first claim, that raising every axis by one carries the list of sub-steps to itself with the first block moved to the end (\texttt{beat\_turn}); the conjugations and the equivalence of $P(\rho k)$ and $P(k)$ are proved in the text only. Of Theorem~\ref{t:thirds}, only the case $q=0$ for the turn: the orbit shares $0,\tfrac13,\tfrac23,1$ at places $0,5,10,15$ and the three single shares at place 5 summing to one (\texttt{orbitShare\_five}, \texttt{orbitShare\_ten}, \texttt{colours\_make\_a\_whole}); the identity for every $q$ and for any per-step score is proved in the text only. Of Proposition~\ref{p:values}, the shares at place 2 and that none of the shares at place 5 equals $\tfrac13$ (\texttt{step9\_charge\_between\_reads}). The scope is a specified family of unitary matrices and a specified bookkeeping quantity on them.
 
 \section{Setting}
 
@@ -160,7 +160,7 @@ The axis of $P_p=W_pPW_p^{-1}$ is the axis of $P$ rotated by the rotation of $\R
 \begin{proposition}\label{p:held}
 (a) $k$ is held at $p$ iff $\rho k$ is held at $p+5$. So the set of held momenta is a union of $\rho$-orbits, and in any $\rho$-invariant set of momenta (the cubic lattice is one) the number held at $p$ depends only on $p$ modulo 5.
 (b) If $k\in(\pi/4)\Z^3$ and $k\notin(2\pi\Z)^3$, then every $g_s(k)$, $\cum_k(p)$, $\Phi(k)$ and $F_k(p)$ lies in $\Q(2^{1/2})$.
-(c) (\emph{computed}) On the lattice $k=2\pi n/32$, $n\in\{0,\dots,31\}^3$, exactly 108 momenta are held at some place. They all lie in $(\pi/4)\Z^3$. None is held at $p=0,5,10$, and $12,20,20,12$ are held at each single place $p\equiv1,2,3,4\pmod5$ (so $3(12+20+20+12)=192$ incidences). They form 36 orbits of three under $\rho$. Of them 36 are held at exactly one place: 8, 2 and 2 at each place $p\equiv2$, $3$ and $4\pmod5$ respectively (in all 24, 6 and 6), and none at a place $p\equiv1$; 60 are held at two places and 12 at three. At 54 of them $\tfrac12\tr P=\tfrac12$ and at 54 it is $-\tfrac12$, so $P$ has order 6 or 3.
+(c) (\emph{computed}) On the lattice $k=2\pi n/32$, $n\in\{0,\dots,31\}^3$, exactly 108 momenta are held at some place. They all lie in $(\pi/4)\Z^3$. On that grid the count 108, the count at each place, the exact form of every share and the absence of $\tfrac13$ at place 5 and of $\tfrac23$ at place 10 for each held momentum are proved in the Lean~4 kernel (\texttt{held\_patterns\_thirds}, Appendix~\ref{a:lean}); that no held momentum of the $32$-lattice lies off that grid is the computed part. None is held at $p=0,5,10$, and $12,20,20,12$ are held at each single place $p\equiv1,2,3,4\pmod5$ (so $3(12+20+20+12)=192$ incidences). They form 36 orbits of three under $\rho$. Of them 36 are held at exactly one place: 8, 2 and 2 at each place $p\equiv2$, $3$ and $4\pmod5$ respectively (in all 24, 6 and 6), and none at a place $p\equiv1$; 60 are held at two places and 12 at three. At 54 of them $\tfrac12\tr P=\tfrac12$ and at 54 it is $-\tfrac12$, so $P$ has order 6 or 3.
 \end{proposition}
 \begin{proof}
 (a) By Lemma~\ref{l:shift}, $P_{p+5}(\rho k)=VP_p(k)V^\dagger$, whose axis is $R$ applied to the axis of $P_p(k)$, and $Rd=d$; also $P_{p+5}(\rho k)=\pm1$ iff $P_p(k)=\pm1$.
@@ -268,6 +268,15 @@ def Step9 : Prop :=
   (share modeA 5 != 1 / 3 /\ share modeB 5 != 1 / 3 /\ share modeC 5 != 1 / 3) /\
   (forall k : Axis -> R, Phi k != 0 -> orbitShare k 5 = 1 / 3 /\ orbitShare k 10 = 2 / 3)
 theorem step9_charge_between_reads : Step9
+-- HeldPatterns.lean (grid8: the momenta (pi/4) n, n in (Fin 8)^3)
+theorem held_patterns_thirds :
+    (#{t | Held (grid8 (vec8 t))} = 108) /\ (forall p, #{t | HeldAt (grid8 (vec8 t)) p} = expectedPlaceCount p) /\
+    (forall j, Held (grid8 j) ->
+      (forall p, exists a b c : Z, c != 0 /\ share (grid8 j) p = (a + b * Real.sqrt 2) / c) /\
+      sigma (grid8 j) != grid8 j /\ Held (sigma (grid8 j)) /\
+      share (grid8 j) 5 != 1 / 3 /\ share (grid8 j) 10 != 2 / 3 /\
+      orbitShare (grid8 j) 5 = 1 / 3 /\ orbitShare (grid8 j) 10 = 2 / 3) /\
+    not Held kHalf
 \end{verbatim}}
 \noindent(Unicode symbols written in ASCII: \texttt{R} for the reals, \texttt{!=}, \texttt{->}, \verb|/\|, \texttt{forall}.) The theorem names carry the programme's reading (Section~\ref{s:reading}); the statements do not depend on it.
 

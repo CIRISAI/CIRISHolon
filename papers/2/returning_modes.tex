@@ -228,7 +228,7 @@ never & 26{,}560 & all other modes & $0.064657$ to $0.990253$ & (\emph{computed}
 On the lattice $k_j=2\pi n_j/32$ the periods that occur are exactly $1$, $2$, $3$, $4$, $6$, $8$, $16$, $32$, with $4$, $4$, $48$, $5{,}768$, $48$, $48$, $96$, $192$ modes. In all $6{,}208$ of the $32{,}768$ modes return and $26{,}560$ never return.
 \end{corollary}
 \begin{proof}
-Theorem~\ref{t:dyadic} with $e=5$: $32^3-30^3=5{,}768$, and $3\cdot2^{f+1}=48,96,192$ for $f=3,4,5$.
+Theorem~\ref{t:dyadic} with $e=5$: $32^3-30^3=5{,}768$, and $3\cdot2^{f+1}=48,96,192$ for $f=3,4,5$. The corollary is also checked in the Lean~4 kernel, by reduction over an exact model of $\Z[\zeta_{32}]$ with no appeal to compiled evaluation (\texttt{periods\_32} in \path{lean/CIRISHolon/Periods.lean}, which states it as the counts $4,4,48,5{,}768,48,48,96,192$ at the eight periods and zero at every other; the period criterion of Section~2 is \texttt{phase\_period\_iff} there).
 \end{proof}
 
 \begin{remark}[projective periods]

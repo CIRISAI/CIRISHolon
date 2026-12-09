@@ -48,6 +48,7 @@
   "year_lag": "file_latest_year (2024, the latest year with an intensity for at least half the file's countries) less the row's year, on a place's latest row: -1 means the place has 2025 (94 countries and territories), 0 means 2024 is its latest (99), positive means older (16). A one-year map must filter on year, not on 'latest'",
   "provisional": "empty on every row: the file has no column marking an estimated year, so a 2025 value may be an estimate and this table cannot say",
   "small_system": "generation under 1 TWh in that year (50 countries and territories); on a dataset row that carries it, trust_reason names it",
+  "grouping": "on a row with place_kind = region: geographic, political or economic, as fixed in grid1/BEFORE_THE_PARSE.md. Only geographic groupings and EU-27 are offered to a map as areas; the political and economic groupings (AU, ASEAN, G20, G7, OECD) overlap countries and are not drawn as areas",
   "trust_B_dataset": "the rows with read = dataset and the rows read on Ember's pages are both rated B; the dataset rows are the better read (the file itself, against a fetch tool's extraction of a page). small_system, not the grade, marks a place whose figure can rest on imputed data"
  },
  "grid1_readings": {

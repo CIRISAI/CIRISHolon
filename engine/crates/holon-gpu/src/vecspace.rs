@@ -122,7 +122,8 @@ impl DeviceSpace {
         let n = a.len();
         let nb = Self::nblocks(n);
         self.ensure_partials(nb);
-        let t0 = self.stream.record_event(None)?;
+        let tf = Some(cudarc::driver::sys::CUevent_flags::CU_EVENT_DEFAULT);
+        let t0 = self.stream.record_event(tf)?;
         {
             let mut p = self.partials.borrow_mut();
             let nn = n as i64;
@@ -140,7 +141,7 @@ impl DeviceSpace {
             let cfg = cudarc::driver::LaunchConfig { grid_dim: (1, 1, 1), block_dim: (MAX_M as u32 + 1, 1, 1), shared_mem_bytes: 0 };
             unsafe { b.launch(cfg)? };
         }
-        let t1 = self.stream.record_event(None)?;
+        let t1 = self.stream.record_event(tf)?;
         let out = self.out.borrow();
         let mut host = vec![0.0f64; MAX_M + 1];
         self.stream.memcpy_dtoh(&*out, &mut host)?;
@@ -157,24 +158,25 @@ impl DeviceSpace {
         self.stream.synchronize()?;
         let tw0 = std::time::Instant::now();
         let mut kern_ms = 0.0f64;
+        let tf = Some(cudarc::driver::sys::CUevent_flags::CU_EVENT_DEFAULT);
         if sync_each {
             for _ in 0..reps {
-                let e0 = self.stream.record_event(None)?;
+                let e0 = self.stream.record_event(tf)?;
                 let mut lb = self.stream.launch_builder(&self.f_axpy);
                 lb.arg(&a).arg(x).arg(&mut *y).arg(&n);
                 unsafe { lb.launch(grid_for(n))? };
-                let e1 = self.stream.record_event(None)?;
+                let e1 = self.stream.record_event(tf)?;
                 self.stream.synchronize()?;
                 kern_ms += e0.elapsed_ms(&e1)? as f64;
             }
         } else {
-            let e0 = self.stream.record_event(None)?;
+            let e0 = self.stream.record_event(tf)?;
             for _ in 0..reps {
                 let mut lb = self.stream.launch_builder(&self.f_axpy);
                 lb.arg(&a).arg(x).arg(&mut *y).arg(&n);
                 unsafe { lb.launch(grid_for(n))? };
             }
-            let e1 = self.stream.record_event(None)?;
+            let e1 = self.stream.record_event(tf)?;
             self.stream.synchronize()?;
             kern_ms = e0.elapsed_ms(&e1)? as f64;
         }

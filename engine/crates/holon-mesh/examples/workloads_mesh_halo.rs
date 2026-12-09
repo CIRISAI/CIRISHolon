@@ -22,10 +22,13 @@ fn main() {
     let spec_p6 = MeshSpec::new(g_p6, 2, 2)
         .with_colours_per_exchange(2)
         .with_mutation(Mutation::HaloOneShallowerThanHorizon);
-    let p6_res = compare_to_reference(spec_p6, steps, Some(threads)).unwrap();
+    let p6_res = compare_to_reference(spec_p6, steps, Some(threads));
+    let convicted = match &p6_res {
+        Err(_) | Ok(Err(_)) => true,
+        Ok(Ok(())) => false,
+    };
     println!(
-        "P6_MESH_PLANT grid=32x32 n=2 mutation=HaloOneShallowerThanHorizon convicted={}",
-        p6_res.is_err()
+        "P6_MESH_PLANT grid=32x32 n=2 mutation=HaloOneShallowerThanHorizon convicted={convicted} detail={p6_res:?}"
     );
 
     for &(w, h) in &[(32usize, 32usize), (128, 128)] {

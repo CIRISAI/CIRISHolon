@@ -175,7 +175,8 @@ impl GpuTwoSite {
         s.memcpy_htod(psi, &mut p.psi)?;
         s.memset_zeros(&mut p.out)?;
         let (chi_l, chi_r, nlb, nrb, max_rb) = (p.chi_l as i32, p.chi_r as i32, p.nlb as i32, p.nrb as i32, p.max_rb as i32);
-        let t0 = s.record_event(None)?;
+        let tf = Some(cudarc::driver::sys::CUevent_flags::CU_EVENT_DEFAULT);
+        let t0 = s.record_event(tf)?;
         {
             let nr = p.nr as i32;
             let total = (p.nr * p.chi_l * 4 * p.max_rb) as i64;
@@ -216,7 +217,7 @@ impl GpuTwoSite {
                 .arg(&p.t3_off);
             unsafe { b.launch(grid_for(total))? };
         }
-        let t1 = s.record_event(None)?;
+        let t1 = s.record_event(tf)?;
         let mut out = vec![0.0; n];
         s.memcpy_dtoh(&p.out, &mut out)?;
         t1.synchronize()?;

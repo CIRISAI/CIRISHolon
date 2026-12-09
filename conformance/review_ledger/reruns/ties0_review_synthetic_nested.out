@@ -1,0 +1,7 @@
+# ties0/review_synthetic_nested.py, rerun 2026-12-09, python3 3.12.3 numpy 2.4.0
+Traceback (most recent call last):
+  File "/home/emoore/CIRISHolon/.claude/wt-ledger-c/conformance/scene/ties0/review_synthetic_nested.py", line 2, in <module>
+    src=open('t2_nest.py').read().split("for conv in 'AB':")[0]
+        ^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 't2_nest.py'
+# exit 1

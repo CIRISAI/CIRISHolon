@@ -2,7 +2,9 @@
 
 *A second reader attacked `TIES0_PREREG_DRAFT.md`. No data fetched or opened. One
 documentation page read (the index's methodology note). Synthetic scripts, single-threaded
-(`ties0/review_synthetic_centroid.py`, `_nested.py`). The author's condensation; the draft
+(`ties0/review_synthetic_centroid.py`, `_nested.py`; `_nested.py` and the second pass's
+script open the reviewer's scratch `t2_nest.py` and `t2b_nest.py`, which were not kept, so
+only `_centroid.py` reruns; its numbers are recorded below). The author's condensation; the draft
 is kept as written and marked.*
 
 **Verdict.** The carrier stands. The bands, the strata, three of the stakes and the label

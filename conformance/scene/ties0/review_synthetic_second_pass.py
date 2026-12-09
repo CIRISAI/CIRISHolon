@@ -1,3 +1,5 @@
+# Needs the reviewer's scratch scripts t2_nest.py and t2b_nest.py, which were not kept: this
+# file does not run as committed. Its outputs are recorded in TIES0_REVIEW.md, second pass.
 import numpy as np
 a=open('t2_nest.py').read().split("for conv in 'AB':")[0]
 b=open('t2b_nest.py').read().split("exec(src)")[1].split("for conv in 'AB':")[0]

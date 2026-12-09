@@ -59,8 +59,40 @@ Light's response is a third reading of the same count. With all 36 cones counted
 (HAND-1, amendment 1); with the origin's alone the electric and magnetic logarithms are `+1` and `+1` and cancel.
 The 35 that make light's speed run are the 35 that pay rent.
 
-**The read owed, for the first row:** light's response on the beat with the read on. A cone that decays at a rate
-`Gamma` stops adding to a logarithm below `q` of that order, so the forecast form is a deficit with no logarithm
-below the rent's scale and a term of `-0.92 ln(1 / Gamma)` in it from the 35. Whether that deficit is the
-electron's `X_F`, at the walk's own read strength, is the stake to write. HAND-1's read on the kernel stays as
-staked: it is the same response with the read off.
+## The count under the read, from the record's own rate
+
+`hand2_runs/count_under_read.txt` (`engine/crates/holon-unify/examples/hand3_count.rs`). The read's rate at each
+node is NODES-READ-1's routine, copied unchanged; the cones' weights are HAND-1 amendment 1's. A cone is counted by
+the share of it left after the read's history, `exp(-Gamma T)`. That link is this note's. It is not on the record.
+
+| the read | share left of each of the 35 cones | electric, magnetic (cones) | `L` |
+|---|---|---|---|
+| off | `1` | `-222.93`, `-4.36` | `-1.845477` |
+| the record's standing read, `h T = 2` | `0.0818` to `0.0821` | `-17.33`, `+0.56` | `-0.151053` |
+| `h T = 4` | `0.0067` | `-0.50`, `+0.96` | `-0.012364` |
+| `h T = 8` | `0.000045` | `+0.9900`, `+0.9998` | `-0.000083` |
+| `h T = 16` | `0` to 6 figures | `+1.0000`, `+1.0000` | `0` to 6 figures |
+
+- The 35 all decay at `1.25 h` a beat, so one number carries it: `L = -1.8456 exp(-1.25 h T)`.
+- At the record's standing read the logarithm is 12 times smaller and still `16,000` times HAND-1's edge.
+- It falls under that edge at `h T = 9.8`.
+
+## Why this is a note and not a stake
+
+Two things stand between this and a staked read of light's response with the read on.
+
+1. **A read that scales every mode by one factor a beat changes nothing in light's response.** The response is a
+   second-order shift of the walk's eigenvalues, which depends on their ratios; a common factor cancels. The first
+   model tried here, each mode's matrix times its surviving modulus, leaves the logarithm exactly where it was
+   wherever the modulus is flat, which is at all 35 nodes.
+2. **The record's read acts on a flavour vector of each mode. How it enters the walk's two-component loop, and how
+   it meets a link, is not on the record.** Counting a cone by its surviving share is one reading; it gives the
+   table above. A share that varies with momentum also has to move with the link, or a uniform field stops being
+   pure gauge.
+
+That missing statement is the hand as `STEELMAN.md` words it: the contact whose kick is proportional to the
+thing's own mode (`ForcedThree.kick_proportional_is_turn`).
+
+**The read owed, for the first row:** light's response on the beat with the read on, once the read's contact with
+the loop is written from the walk. HAND-1's read on the kernel stays as staked: it is the same response with the
+read off, the first line of the table above.

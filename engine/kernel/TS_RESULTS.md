@@ -195,3 +195,8 @@ output is `ts_runs/tsg6_xk0_rerun_2026-12-09.txt`):
 
 `XK0 GREEN`. The speed line LG5 passed on this quiet run; under the research lead's ruling of 2026-12-07 it is reported and decides
 nothing in either run.
+
+**2026-12-09, the letter's standing.** The letter (c) above is written on a void plant: TP17, as built, moves a word that reaches no
+returned bit, so it cannot convict. The lead session puts its replacement (a table entry whose change reaches a returned bit) to the
+research lead; the letter is read again once TSG7's 18 runs are in. Under ONE-READ-1 amendment 7, TS's outcome (d) is excluded by
+`one_read1/TS_NOT_D.md` (bound to `09a0f1d7`), and the letter moves no row of ONE-READ-1.

@@ -908,6 +908,141 @@ theorem no_change_no_matter {Y Z : Type} (E : ℕ → Y → Y) (R : Y → Y) (y0
   shifted_reads_same_count E (fun _ => R) (fun _ => R) y0 tr h0 (fun _ => rfl)
     (fun _ y => htr y) n
 
+/-! ### The ladder rescaling and the net's linearity (paper 6, Cor. c:geo, Prop. p:lin) -/
+
+/-- Two runs whose reads agree on the first `n` frames agree at frame `n`. -/
+theorem matterRun_congr {Y : Type} (E Rd Rd' : ℕ → Y → Y) (y0 : Y) (n : ℕ)
+    (h : ∀ k, k < n → Rd k = Rd' k) : matterRun E Rd y0 n = matterRun E Rd' y0 n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    show Rd n (E n (matterRun E Rd y0 n)) = Rd' n (E n (matterRun E Rd' y0 n))
+    rw [ih (fun k hk => h k (Nat.lt_succ_of_lt hk)), h n (Nat.lt_succ_self n)]
+
+/-- **The ladder rescaling** (paper 6, Cor. c:geo). Reads `Rf λ` that keep the count `t`,
+    widths `h`, rate `κ`, and the first read fixing the start. (a) The read-first run with
+    widths `h₀, h₁, …` and the travel-first run with widths `h₁, h₂, …` hold the same count.
+    (b) If the widths grow by `q` over the first `N` frames, `h (k + 1) = q h k` for
+    `k + 2 ≤ N`, the read-first run at rate `κ` and the travel-first run at rate `q κ` hold
+    the same count at frame `N`. (c) Equal widths: the two orders hold the same count. -/
+theorem ladder_rescaling {Y Z : Type} (E : ℕ → Y → Y) (Rf : ℝ → Y → Y) (t : Y → Z)
+    (κ : ℝ) (h : ℕ → ℝ) (y0 : Y) (hfix : Rf (κ * h 0) y0 = y0)
+    (hkeep : ∀ l y, t (Rf l y) = t y) :
+    (∀ n, t (antiRun E (fun k => Rf (κ * h k)) y0 n)
+        = t (matterRun E (fun k => Rf (κ * h (k + 1))) y0 n)) ∧
+    (∀ (q : ℝ) (N : ℕ), (∀ k, k + 2 ≤ N → h (k + 1) = q * h k) →
+      t (antiRun E (fun k => Rf (κ * h k)) y0 N)
+        = t (matterRun E (fun k => Rf (q * κ * h k)) y0 N)) ∧
+    (∀ N, (∀ k, k + 2 ≤ N → h (k + 1) = h k) →
+      t (antiRun E (fun k => Rf (κ * h k)) y0 N)
+        = t (matterRun E (fun k => Rf (κ * h k)) y0 N)) := by
+  have ha : ∀ n, t (antiRun E (fun k => Rf (κ * h k)) y0 n)
+      = t (matterRun E (fun k => Rf (κ * h (k + 1))) y0 n) := fun n =>
+    (shifted_reads_same_count E (fun k => Rf (κ * h (k + 1))) (fun k => Rf (κ * h k)) y0 t
+      hfix (fun _ => rfl) (fun _ y => hkeep _ y) n).symm
+  have hb : ∀ (q : ℝ) (N : ℕ), (∀ k, k + 2 ≤ N → h (k + 1) = q * h k) →
+      t (antiRun E (fun k => Rf (κ * h k)) y0 N)
+        = t (matterRun E (fun k => Rf (q * κ * h k)) y0 N) := by
+    intro q N hq
+    rw [ha N]
+    cases N with
+    | zero => rfl
+    | succ m =>
+      show t (Rf _ (E m (matterRun E _ y0 m))) = t (Rf _ (E m (matterRun E _ y0 m)))
+      rw [hkeep, hkeep]
+      congr 2
+      apply matterRun_congr
+      intro k hk
+      show Rf (κ * h (k + 1)) = Rf (q * κ * h k)
+      rw [hq k (by omega)]
+      ring_nf
+  refine ⟨ha, hb, fun N hN => ?_⟩
+  have := hb 1 N (fun k hk => by rw [hN k hk, one_mul])
+  simpa using this
+
+/-- The maps `f k, f (k + 1), …, f (n - 1)` applied in order. -/
+def chain {Y : Type} (f : ℕ → Y → Y) (k : ℕ) : ℕ → Y → Y
+  | 0, y => y
+  | n + 1, y => if k ≤ n then f n (chain f k n y) else y
+
+theorem chain_le {Y : Type} (f : ℕ → Y → Y) (k : ℕ) :
+    ∀ n y, n ≤ k → chain f k n y = y
+  | 0, _, _ => rfl
+  | n + 1, y, hn => by
+    show (if k ≤ n then f n (chain f k n y) else y) = y
+    rw [if_neg (by omega)]
+
+theorem chain_succ {Y : Type} (f : ℕ → Y → Y) (k n : ℕ) (y : Y) (hk : k ≤ n) :
+    chain f k (n + 1) y = f n (chain f k n y) := by
+  show (if k ≤ n then f n (chain f k n y) else y) = _
+  rw [if_pos hk]
+
+section NetLinear
+
+variable {Y : Type} [AddCommGroup Y] [Module ℝ Y]
+
+/-- The travel-first run with affine travels `E_k y = L_k y + s_k e₁`, linear reads `R_k`,
+    from `0`, is `Σ_k s_k R_{n-1} L_{n-1} ⋯ R_{k+1} L_{k+1} R_k e₁`. -/
+theorem matterRun_affine (L R : ℕ → Y →ₗ[ℝ] Y) (s : ℕ → ℝ) (e₁ : Y) (n : ℕ) :
+    matterRun (fun k y => L k y + s k • e₁) (fun k => R k) 0 n
+      = ∑ k ∈ Finset.range n, s k • chain (fun j y => R j (L j y)) (k + 1) n (R k e₁) := by
+  induction n with
+  | zero => simp [matterRun]
+  | succ n ih =>
+    show R n (L n (matterRun _ _ 0 n) + s n • e₁) = _
+    rw [ih, Finset.sum_range_succ, chain_le _ _ _ _ (le_refl _), map_add, map_sum, map_sum,
+      map_smul]
+    congr 1
+    refine Finset.sum_congr rfl (fun k hk => ?_)
+    have hk' : k + 1 ≤ n := Nat.succ_le_of_lt (Finset.mem_range.mp hk)
+    rw [map_smul, map_smul, chain_succ _ _ _ _ hk']
+
+/-- The read-first run from `0` is `Σ_k s_k L_{n-1} R_{n-1} ⋯ L_{k+1} R_{k+1} e₁`. -/
+theorem antiRun_affine (L R : ℕ → Y →ₗ[ℝ] Y) (s : ℕ → ℝ) (e₁ : Y) (n : ℕ) :
+    antiRun (fun k y => L k y + s k • e₁) (fun k => R k) 0 n
+      = ∑ k ∈ Finset.range n, s k • chain (fun j y => L j (R j y)) (k + 1) n e₁ := by
+  induction n with
+  | zero => simp [antiRun]
+  | succ n ih =>
+    show L n (R n (antiRun _ _ 0 n)) + s n • e₁ = _
+    rw [ih, Finset.sum_range_succ, chain_le _ _ _ _ (le_refl _), map_sum, map_sum]
+    congr 1
+    refine Finset.sum_congr rfl (fun k hk => ?_)
+    have hk' : k + 1 ≤ n := Nat.succ_le_of_lt (Finset.mem_range.mp hk)
+    rw [map_smul, map_smul, chain_succ _ _ _ _ hk']
+
+/-- **The net is linear in the source history** (paper 6, Prop. p:lin). With affine travels,
+    linear reads and a linear count `t`, from `0`, the travel-first minus read-first count
+    at frame `N` is `Σ_k s_k ν_k`, with the kernel `ν_k` built from the reads, the linear
+    parts and the frames alone; and if `Σ s_k = 0` it is `Σ s_k (ν_k - ν̄)` for any `ν̄`. -/
+theorem net_linear (L R : ℕ → Y →ₗ[ℝ] Y) (s : ℕ → ℝ) (e₁ : Y) (t : Y →ₗ[ℝ] ℝ) (N : ℕ) :
+    let ν : ℕ → ℝ := fun k => t (chain (fun j y => R j (L j y)) (k + 1) N (R k e₁))
+      - t (chain (fun j y => L j (R j y)) (k + 1) N e₁)
+    (t (matterRun (fun k y => L k y + s k • e₁) (fun k => R k) 0 N)
+        - t (antiRun (fun k y => L k y + s k • e₁) (fun k => R k) 0 N)
+      = ∑ k ∈ Finset.range N, s k * ν k) ∧
+    (∀ νbar : ℝ, (∑ k ∈ Finset.range N, s k) = 0 →
+      t (matterRun (fun k y => L k y + s k • e₁) (fun k => R k) 0 N)
+        - t (antiRun (fun k y => L k y + s k • e₁) (fun k => R k) 0 N)
+      = ∑ k ∈ Finset.range N, s k * (ν k - νbar)) := by
+  intro ν
+  have h : t (matterRun (fun k y => L k y + s k • e₁) (fun k => R k) 0 N)
+        - t (antiRun (fun k y => L k y + s k • e₁) (fun k => R k) 0 N)
+      = ∑ k ∈ Finset.range N, s k * ν k := by
+    rw [matterRun_affine, antiRun_affine, map_sum, map_sum, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl (fun k _ => ?_)
+    simp only [map_smul, smul_eq_mul, ν]
+    ring
+  refine ⟨h, fun νbar hs => ?_⟩
+  rw [h]
+  have : ∑ k ∈ Finset.range N, s k * (ν k - νbar)
+      = ∑ k ∈ Finset.range N, s k * ν k - (∑ k ∈ Finset.range N, s k) * νbar := by
+    rw [Finset.sum_mul, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl (fun k _ => by ring)
+  rw [this, hs, zero_mul, sub_zero]
+
+end NetLinear
+
 /-- The travel of frame number `n` of the walk. -/
 def walkFrame (S : Spin V) (n : ℕ) : (Site → V) → (Site → V) := run S (frame (frameOf n))
 
@@ -1847,6 +1982,15 @@ theorem two_portions {X A B : Type} (T : X → X) (s : X → A) (o : X → B)
   refine ⟨fun p => (p.1, h p.2), ?_⟩
   funext x
   exact Prod.ext (congrFun hs x) (congrFun hh x)
+
+/-- **Dark energy as a count of frames, the algebra** (CLAUDE.md step 11). Taking the de Sitter
+    relations as the definitions, `Λ = 3 / R∞²` for a final horizon of `N` cells of width `ℓ`
+    and the share `Ω_Λ = Λ / (3 H²)` with today's Hubble radius `1 / H` of `n` cells:
+    `Λ ℓ² = 3 / N²` and `Ω_Λ = (n / N)²`. -/
+theorem lambda_cell_area (ℓ N n : ℝ) (hℓ : ℓ ≠ 0) (hN : N ≠ 0) :
+    (3 / (N * ℓ) ^ 2) * ℓ ^ 2 = 3 / N ^ 2 ∧
+    (3 / (N * ℓ) ^ 2) / (3 * (1 / (n * ℓ)) ^ 2) = (n / N) ^ 2 := by
+  constructor <;> field_simp <;> ring
 
 /-- What anyone can observe: the sky has an edge, and empty space has a weight.
 What is proved here: a cell `2 sqrt k` Planck lengths wide holds `k` nats; a

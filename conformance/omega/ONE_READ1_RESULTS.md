@@ -177,3 +177,8 @@ and the reads count only if every check comes out as required. They did:
 Every check came out as required, so TS's rows at `201b67f0` and the branch read stand as read. Every line the binding
 holds existed before the read except TSG6's XK0, read again after it; XK0 is a step 3 gate on the kernel and touches no point of
 ONE-READ-1.
+
+**Read again in order (2026-12-09, `one_read1/TS_REREAD.md`).** With the binding's check passing first, TS's rows were
+read twice more on kernel `06805289`. The first of the two, under the first read's lead word, is byte-identical to the
+read above; the second, under a lead word naming amendment 7, equals it but for that line. 98 sessions, 8,110 calls, 0
+differing; 12 of 12 rows pass. TS's rows and branch ONE stand on a read made in amendment 7's order.

@@ -1,7 +1,7 @@
 // SPEC_S1X amendment 7, XC1 (bits): every pin of lane C (pinsc.json, written by holon-kernel-ref's pinc.rs in kernel mode) from the
 // kernel equals the referee's: the record scripts (each call's outputs' FNV-1a digest, its refusal count and its first record), POW3
 // in full, and the exports (pairsum, slab, chain, the cube and the line); the contract's refusals (section 6); and the regime
-// (no import, memory 950 950 before and after, the lane's exports present).
+// (no import, memory 5788 5788 before and after, the lane's exports present).
 // usage: node gatec.mjs [kernel.wasm] [pinsc.json]      exit 0 green, 1 red; one line per check.
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -172,8 +172,8 @@ const nGrow = (printed.match(/memory\.grow/g) || []).length;
 const memLine = (printed.match(/\(memory \(;0;\)[^\n]*/) || [''])[0];
 const want = ['sxc_init', 'sxc_refusals', 'sxc_batch', 'sxc_pairsum', 'sxc_slab', 'sxc_chain', 'sxc_fft', 'sxc_line'];
 const missing = want.filter((n) => typeof K[n] !== 'function');
-const reg = imports.length === 0 && pagesBefore === 950 && pagesAfter === 950 && nGrow === 0 && /950 950/.test(memLine) && missing.length === 0;
-say(`XC1 regime: imports ${imports.length}, memory.grow ${nGrow}, ${memLine.trim()}, memory ${pagesBefore} -> ${pagesAfter} pages (want 950), exports ${want.length - missing.length}/${want.length}`);
+const reg = imports.length === 0 && pagesBefore === 5788 && pagesAfter === 5788 && nGrow === 0 && /5788 5788/.test(memLine) && missing.length === 0;
+say(`XC1 regime: imports ${imports.length}, memory.grow ${nGrow}, ${memLine.trim()}, memory ${pagesBefore} -> ${pagesAfter} pages (want 5788), exports ${want.length - missing.length}/${want.length}`);
 if (!reg) bad.push('regime');
 say(bad.length ? `XC1 RED: ${bad.join('; ')}` : 'XC1 GREEN');
 process.exit(bad.length ? 1 : 0);

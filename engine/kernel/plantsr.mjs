@@ -46,7 +46,7 @@ const plants = {
   'XR-P10k': ["l1_sincos's C1 moved 1e-12 relative in the fragment (the kernel half; XR1 against the planted referee's pins)", 'gater-pins', 'trig,block,read', [[TL1,
     (s) => { const r = /\(global \$L1_C1 f64 \(f64\.const 0x1\.555555555554cp-5\)\)/g; const k = (s.match(r) || []).length; if (k !== 1) return k;
       return s.replace(r, '(global $L1_C1 f64 (f64.const C1PLANT))'); }]]],
-  'XR-P12a': ['an import', 'gatex', '', [[MEM, edit('(memory (export "memory") 950 950)', '(import "Math" "sin" (func $plant_sin (param f64) (result f64)))\n(memory (export "memory") 950 950)')]]],
+  'XR-P12a': ['an import', 'gatex', '', [[MEM, edit('(memory (export "memory") 5788 5788)', '(import "Math" "sin" (func $plant_sin (param f64) (result f64)))\n(memory (export "memory") 5788 5788)')]]],
   'XR-P12b': ['a memory.grow in a dead function', 'gatex', '', [[R, edit('(func $r_refuse (param $s i32) (result i32)', '(func $plant_grow (result i32) (memory.grow (i32.const 1)))\n(func $r_refuse (param $s i32) (result i32)')]]],
   'XR-P19': ['sxr_fid_out reading RHO in place of OUT', 'gater', 'read', [[R, edit(
     '(call $r_fid (local.get $s) (i32.add (local.get $s) (i32.const 0x50000))))', '(call $r_fid (local.get $s) (i32.add (local.get $s) (i32.const 0x10000))))')]]],

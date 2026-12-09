@@ -19,8 +19,10 @@ const DEV = opt('--device');
 const CH = +opt('--chunk', '65536');
 mkdirSync(outDir, { recursive: true });
 const wasm = readFileSync(join(here, '..', 'kernel.wasm'));
-const CERT = '60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9';
-if (createHash('sha256').update(wasm).digest('hex') !== CERT) { console.error('ripples_chain: the kernel is not the certified one'); process.exit(4); }
+// the certified 950-page kernel, and the joined 5788-page kernel of amendment 9 (XW0: every earlier pin byte-identical on it)
+const CERTS = ['60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9', '4134a5bc22149e92f0d6bae7974aef9c8c194e584f9e33e4fec87b585955e4ed'];
+const CERT = CERTS[0];
+if (!CERTS.includes(createHash('sha256').update(wasm).digest('hex'))) { console.error('ripples_chain: the kernel is not the certified one'); process.exit(4); }
 const K = new WebAssembly.Instance(new WebAssembly.Module(wasm), {}).exports;
 K.sxc_init();
 const HEADC = 0x38E0000, PAIR = HEADC + 0x4000;

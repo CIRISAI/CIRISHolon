@@ -1,0 +1,14 @@
+XW1 doubling: 6 digests, 0 moment sets, 8192 sites (0 differ): equal
+XW1 doubling-r1: 6 digests, 0 moment sets, 8192 sites (0 differ): equal
+XW1 doubling-r2: 6 digests, 0 moment sets, 8192 sites (0 differ): equal
+XW1 doubling-pad: 5 digests, 0 moment sets, 8192 sites (0 differ): equal
+XW1 tripling: 4 digests, 4 moment sets, 8192 sites (0 differ): equal
+XW1 unit: 6 digests, 6 moment sets, 8192 sites (0 differ): equal
+XW1 mover: 6 digests, 6 moment sets, 8192 sites (0 differ): equal
+XW1 tblp: 4 digests, 0 moment sets, 8192 sites (0 differ): equal
+XW1 offpoint-r0: 6 digests, 6 moment sets, 8192 sites (0 differ), mom_next: equal
+XW1 offpoint-r1: 6 digests, 6 moment sets, 8192 sites (0 differ), mom_next: equal
+XW1 offpoint-r2: 6 digests, 6 moment sets, 8192 sites (0 differ), mom_next: equal
+XW1 refuse: 18/18 refused as the contract says
+XW1 regime: imports 0, memory 5788 -> 5788 pages (want 5788), exports 11/11
+XW1 GREEN

@@ -14,7 +14,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const CERT = '60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9';
+// the certified 950-page kernel, and the joined 5788-page kernel of amendment 9 (XW0: every earlier pin byte-identical on it)
+const CERTS = ['60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9', '4134a5bc22149e92f0d6bae7974aef9c8c194e584f9e33e4fec87b585955e4ed'];
+const CERT = CERTS[0];
 const L = 729, NK = L * L * L;
 const P64 = 0x100000001b3n, M64 = 0xffffffffffffffffn;
 
@@ -24,7 +26,7 @@ if (isMainThread) {
   const [kind, spl, outPath] = argv;
   const W = +opt('--workers', '12'), R = +opt('--ranges', '729'), ONLY = +opt('--only', String(R));
   const wasm = readFileSync(join(here, '..', 'kernel.wasm'));
-  if (createHash('sha256').update(wasm).digest('hex') !== CERT) { console.error('ripples_sweep: the kernel is not the certified one'); process.exit(4); }
+  if (!CERTS.includes(createHash('sha256').update(wasm).digest('hex'))) { console.error('ripples_sweep: the kernel is not the certified one'); process.exit(4); }
   if (kind !== 'ladsharp') { console.error('ripples_sweep: unknown kind'); process.exit(2); }
   // ranges of k: R equal ranges (729 by default: one m2 plane each)
   const ranges = Array.from({ length: R }, (_, r) => [Math.floor((NK * r) / R), Math.floor((NK * (r + 1)) / R)]);

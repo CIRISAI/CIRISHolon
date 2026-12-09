@@ -41,7 +41,7 @@ const plants = {
       return s.replace(r, '(global $L1_C1 f64 (f64.const C1PLANT))'); }]]],
   P75: ['amendment 2 plant 75: shift returning eps (the kernel)', 'gatex', [[MX,
     edit('(f64.sub (f64.div (local.get $we) (local.get $w0)) (f64.const 1.0))', '(local.get $eps)')]]],
-  XP20a: ['an import', 'gatex', [[MEM, edit('(memory (export "memory") 950 950)', '(import "Math" "sin" (func $plant_sin (param f64) (result f64)))\n(memory (export "memory") 950 950)')]]],
+  XP20a: ['an import', 'gatex', [[MEM, edit('(memory (export "memory") 5788 5788)', '(import "Math" "sin" (func $plant_sin (param f64) (result f64)))\n(memory (export "memory") 5788 5788)')]]],
   XP20b: ['a memory.grow in a dead function', 'gatex', [[MX, edit('(func $sx_refusals (export "sx_refusals") (result i32)', '(func $plant_grow (result i32) (memory.grow (i32.const 1)))\n(func $sx_refusals (export "sx_refusals") (result i32)')]]],
 };
 

@@ -23,10 +23,12 @@ const argv = process.argv.slice(2);
 const opt = (n, d) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : d; };
 const [jobsPath, logPath] = argv;
 const wasmPath = opt('--kernel', join(here, '..', 'kernel.wasm'));
-const CERT = '60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9';
+// the certified 950-page kernel, and the joined 5788-page kernel of amendment 9 (XW0: every earlier pin byte-identical on it)
+const CERTS = ['60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9', '4134a5bc22149e92f0d6bae7974aef9c8c194e584f9e33e4fec87b585955e4ed'];
+const CERT = CERTS[0];
 const wasmBytes = readFileSync(wasmPath);
 const digest = createHash('sha256').update(wasmBytes).digest('hex');
-if (digest !== CERT && !argv.includes('--plant-ok')) {
+if (!CERTS.includes(digest) && !argv.includes('--plant-ok')) {
   console.error(`ripples_run: kernel ${wasmPath} sha256 ${digest} is not the certified ${CERT}; refused`);
   process.exit(4);
 }

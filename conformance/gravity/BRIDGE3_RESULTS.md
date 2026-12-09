@@ -46,3 +46,13 @@ theorem), BRIDGE-3 clean — five frozen campaigns, every fire diagnosed,
 every fix derived before its instrument, plants firing at every
 iteration. The fence, final and unchanged: a finite D4 toy — the smallest
 exact instance of the bridge, with the SU(2) ladder named and waiting.
+
+*[Annotation 2026-12-09: the external review of the BRIDGE record read this rung one notch
+stronger than measured, in three ways: the geometry-to-matter operator `G_p` was applied
+after `T` (a conditioned probe, `MISFITS.md` M-COND-PROBE); the pump was controlled by a
+gauge-neutral qubit, so the matter was a spectator (`GRAVITY_BRIDGE5_PREREG.md` R2); and the
+locality control was inert by symmetry, not by distance (M-HOMOG). Each became a gate in
+`GRAVITY_BRIDGE5_PREREG.md` (R1 to R3), and all three were earned together on one
+endogenous Floquet step of an exact Z3 gauge theory in LOCAL-2B (`LOCAL2_RESULTS.md`,
+"ALL GATES PASS, both plants fire"). The text above is kept as written because a record is
+a history.]*

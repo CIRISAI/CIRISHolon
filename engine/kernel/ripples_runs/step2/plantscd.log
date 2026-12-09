@@ -1,3 +1,5 @@
+grace-sched: 200841-a7ad94 queued: holon:ripples lanes step2 plantscd, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 200841-a7ad94 running (cap 3.5 GB, KSM merge on): node engine/kernel/plantscd.mjs
 control gatec: GREEN (XC1 GREEN)
 control gated: GREEN (XD1 GREEN)
 PLANT XC-P1 (the cascade combining the final stack from the bottom up): CAUGHT -- XC1 c-r6: 246/261 calls equal (12841 records) (first: fn 6: digest 98e667473c334489/4b1b10dd9e4ddde9, refused 0/0, first record O2 kernel 3fd5585f97a0b1a7 referee 3fd5585f97a0b1a6) | XC1 c-ladder: 3/5 calls equal (348 records) (first: fn 8: digest 444cb64a5428163d/5062cc78aeda2523, refused 0/0)
@@ -8,6 +10,7 @@ PLANT XC-P11 (the float reduction stopped after one pass (ruling 3)): CAUGHT -- 
 PLANT XD-P1 (the string product right-multiplied (A_1 A_2 ...)): MISSED -- 
 PLANT XD-P5 (SEED written 0x5249505045533532 (ruling 2)): CAUGHT -- XD1 d-draw: 0/80 calls equal (10240 records) (first: fn 4: digest f6074f118c0fdf25/0d29e21813398cb8, refused 0/0, first record O0 kernel 3ff0000000000000 referee 0000000000000000) | XD1 RED: d-draw
 PLANT XD-P6 (the finaliser constant 0xBF58476D1CE4E5B9 written 0xBF58476D1CE4E5B8 in 01_splitmix.wat (ruling 2)): CAUGHT -- XD1 d-draw: 0/80 calls equal (10240 records) (first: fn 4: digest 0d13cee39a7568b8/0d29e21813398cb8, refused 0/0, first record O0 kernel 3ff0000000000000 referee 0000000000000000) | XD1 RED: d-draw
-PLANT XD-P7 (spec's lattice sine through $l1_sincos without $sx_sc's guard (ruling 3)): MISSED -- 
+PLANT XD-P7 (spec's lattice sine through $l1_sincos without $sx_sc's guard (ruling 3)): CAUGHT -- XD1 refuse: 6/7 calls equal (7 records) (first: fn 3: TRAP RuntimeError: unreachable) | XD1 RED: refuse
 PLANT XD-P4 (an import): CAUGHT -- XD1 RED: regime
-plants: 2 missed
+plants: 1 missed
+grace-sched: 200841-a7ad94 done: rc 1, 21 s, need 0.08 GB (memory.peak 0.11, estimate 2)

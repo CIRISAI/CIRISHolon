@@ -18,3 +18,19 @@ One line per step: date, step, commit, result in numbers.
   (3,817,472 logits); RATCHET's `wasm_vs_native.mjs` `"bit_differences":0` on 20 of 20 runs; `T4` tail equals `T1` head on
   every producer and core; RATCHET's posted `S32`/`T2` digest `be3b9838...3c41` equal. GWP10 caught (16 of 16 pins differ).
   H-R's `pinsgw.json` and `pinsgw.sha256` written. Record: `gate_gw/STEP2_RECORD.md`.
+- 2026-12-09, step 3, merge `5f126445`: `kernel/ripples-lanes` at `4978dce7` merged (one conflict, `holon-unify/src/lib.rs`,
+  both sides' modules kept); `01_splitmix.wat` arrives from lane D.
+- 2026-12-09, step 3 in progress, banked at `refs/bank/2026-12-09/kernel/goldworm` (`cc17efd2`), not gated, off the branch:
+  `src/g0_goldworm.wat` (the six primitives, GW's functions, section 6's exports), `00_memory.wat` at `(memory 1206 1206)`
+  with `$HEADGW = 0x4360000`, `src/00_memory_gw.wat` (126 pages, `$HEADGW = 0x10000`), `build.sh` leaving
+  `00_memory_gw.wat` out of the joined build, `build_gw.sh`, `gategw.mjs` (GW1 on every pin, the kernel halves of GW4, GW5,
+  GW-SM). The joined module parses and validates (233,201 bytes, 0 imports); no gate has run on it.
+- 2026-12-09: disk at 29 GB free when GW1's first trial was submitted, then 28 GB (the floor is 30 GB; this lane's data is
+  55 MB, other lines are writing). The scheduler held the trial on its own disk floor; it never started and was withdrawn
+  (PID 2850329). Owed next on step 3, once disk is above 30 GB: GW1 on H-W and H-S, the page-count scripts to 1206, every
+  certified lane's pins regenerated (GW4), `gw4.sh` (the instruction list), `plantsgw.mjs` (GWP1 to GWP4, GWP3b, GWP7, GWP9,
+  GWP12), the device runs of step 4.
+
+LINE STATUS: BLOCKED. Disk at 28 GB free against the 30 GB floor (`df -h /`, 2026-12-09); the rules stop the line at the
+first resource breach. Question for the research lead: free disk above 30 GB (other lines' old target directories; the
+scheduler names them as its remedy), then this line resumes at step 3's GW1 from the bank ref above.

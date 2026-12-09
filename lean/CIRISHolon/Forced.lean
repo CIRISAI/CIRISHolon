@@ -111,6 +111,26 @@ theorem corner_thirds (n : Axis → Bool) (h : pis n ≠ 0) :
     orbitShare (corner n) 5 = 1 / 3 ∧ orbitShare (corner n) 10 = 2 / 3 :=
   ⟨orbitShare_five _ (corner_turns n h), orbitShare_ten _ (corner_turns n h)⟩
 
+/-- Every corner but the origin has a momentum `π`. -/
+theorem pis_ne_zero_of_ne (n : Axis → Bool) (hn : n ≠ fun _ => false) : pis n ≠ 0 := by
+  intro h
+  apply hn
+  unfold pis at h
+  have h0 : n 0 = false := by cases e : n 0 <;> simp_all
+  have h1 : n 1 = false := by cases e : n 1 <;> simp_all
+  have h2 : n 2 = false := by cases e : n 2 <;> simp_all
+  funext a
+  fin_cases a
+  · exact h0
+  · exact h1
+  · exact h2
+
+/-- **The hypothesis of `corner_thirds` is met on seven of the walk's eight nodes**: every
+    corner but the origin holds a third after one frame and two thirds after two. -/
+theorem corner_thirds_seven (n : Axis → Bool) (hn : n ≠ fun _ => false) :
+    orbitShare (corner n) 5 = 1 / 3 ∧ orbitShare (corner n) 10 = 2 / 3 :=
+  corner_thirds n (pis_ne_zero_of_ne n hn)
+
 /-- The corner with `π` on one axis only. -/
 def oneAt (a : Axis) : Axis → Bool := fun b => decide (b = a)
 

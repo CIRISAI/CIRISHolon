@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPEC_S1X amendment 2 (lane R) XR4: the regime (no import, no memory.grow, (memory 950 950)) and every earlier pin byte-identical:
+# SPEC_S1X amendment 2 (lane R) XR4: the regime (no import, no memory.grow, (memory 1784 1784)) and every earlier pin byte-identical:
 # xg4.sh's whole list (every earlier tier's pins regenerated and every earlier gate green on the joined kernel, gatex.mjs with
 # lane M's regime moved to 525 pages), then lane M's own pins (pinx) regenerated and compared with pinsx.sha256 and git.
 # usage: xr4.sh <target_dir>
@@ -21,5 +21,5 @@ ch=$(git status --porcelain -- pinsx.json src/d4_table_s1x.wat | wc -l)
 echo "XR4 lane M's pins and table changed in git: $ch"; [ "$ch" = 0 ] || red=1
 imp=$(cat src/*.wat | grep -c "(import"); grow=$(cat src/*.wat | grep -v "^ *;;" | grep -c "memory.grow")
 echo "XR4 regime: imports $imp, memory.grow $grow, $(grep -o '(memory (export "memory") [0-9]* [0-9]*)' src/00_memory.wat)"
-[ "$imp" = 0 ] && [ "$grow" = 0 ] && grep -q '950 950' src/00_memory.wat || red=1
+[ "$imp" = 0 ] && [ "$grow" = 0 ] && grep -q '1784 1784' src/00_memory.wat || red=1
 if [ $red = 0 ]; then echo "XR4 GREEN"; else echo "XR4 RED"; exit 1; fi

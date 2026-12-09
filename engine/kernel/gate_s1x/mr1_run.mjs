@@ -92,7 +92,7 @@ function compute(MOD, line) {
   } else throw new Error('unknown request ' + kind);
   if (i !== t.length) throw new Error(`request ${kind} has ${t.length - i} words left over`);
   if (K.sx_refusals() !== 0) throw new Error(`refusals ${K.sx_refusals()}`);
-  if (K.memory.buffer.byteLength / 65536 !== 950) throw new Error('memory not 950 pages');
+  if (K.memory.buffer.byteLength / 65536 !== 1784) throw new Error('memory not 1784 pages');
   return key + ' ' + out.join(' ');
 }
 

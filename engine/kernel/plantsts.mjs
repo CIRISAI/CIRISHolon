@@ -34,7 +34,7 @@ const plants = [
     [E, sub('(call $a_exp (f64.neg (local.get $om))))) (local.get $sv))',
             '(call $a_exp (f64.neg (local.get $om))))) (f64.mul (local.get $sv) (f64.const 0x1.00001p+0)))')]]],
   ['TP13a', ['TSG6'], 'refuse', [
-    [M, sub('(memory (export "memory") 950 950)', '(import "Math" "exp" (func $plant_exp (param f64) (result f64)))\n(memory (export "memory") 950 950)')]]],
+    [M, sub('(memory (export "memory") 1785 1785)', '(import "Math" "exp" (func $plant_exp (param f64) (result f64)))\n(memory (export "memory") 1785 1785)')]]],
   ['TP13b', ['TSG6'], 'refuse', [
     [E, sub('(func $ts_refuse_i (result i32)', '(func $plant_grow (drop (memory.grow (i32.const 0))))\n(func $ts_refuse_i (result i32)')]]],
   ['TP19', ['TSG1'], 'refuse', [

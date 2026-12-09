@@ -1,4 +1,4 @@
-// SPEC_TS TSG1 (bits), TSG5 (identities on the kernel) and TSG6's module lines (no import, no memory.grow, memory 950 950
+// SPEC_TS TSG1 (bits), TSG5 (identities on the kernel) and TSG6's module lines (no import, no memory.grow, memory 1785 1785
 // before and after). Replays ts_calls/<script>.calls on kernel.wasm with tsframes' table files and compares every record with
 // pinsts.json (written by holon-kernel-ref's pints.rs in kernel mode).
 // usage: node gatets.mjs <tables_dir> [--wasm kernel.wasm] [--pins pinsts.json] [--scripts sector,net,sixteen,words,refuse]
@@ -225,8 +225,8 @@ const printed = execFileSync('wasm-tools', ['print', wasmPath], { maxBuffer: 1 <
 const nGrow = (printed.match(/memory\.grow/g) || []).length;
 const memLine = (printed.match(/\(memory \(;0;\)[^\n]*/) || [''])[0];
 const pagesAfter = mem.buffer.byteLength / 65536;
-const reg = imports.length === 0 && pagesBefore === 950 && pagesAfter === 950 && /950 950/.test(memLine) && nGrow === 0;
-say(`TSG6 module: imports ${imports.length}, memory.grow ${nGrow}, ${memLine.trim()}, memory ${pagesBefore} -> ${pagesAfter} pages (want 950)`);
+const reg = imports.length === 0 && pagesBefore === 1785 && pagesAfter === 1785 && /1785 1785/.test(memLine) && nGrow === 0;
+say(`TSG6 module: imports ${imports.length}, memory.grow ${nGrow}, ${memLine.trim()}, memory ${pagesBefore} -> ${pagesAfter} pages (want 1785)`);
 if (!reg) bad.push('TSG6 module');
 
 say(bad.length ? `GATETS RED: ${bad.join('; ')}` : `GATETS GREEN (${names.join(' ')})`);

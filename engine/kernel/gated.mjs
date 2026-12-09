@@ -1,7 +1,7 @@
 // SPEC_S1X amendment 7, XD1 (bits): every pin of lane D (pinsd.json, written by holon-kernel-ref's pind.rs in kernel mode) from the
 // kernel equals the referee's: KTAB in full (both rules, a data segment), KBLD after sxd_kernel(0) and the planted build after
 // sxd_kernel(1) (digests), the record scripts, the coherent kernels A^(4) and A^(6) (digests of COH) and p^ctl; the contract's
-// refusals; and the regime (no import, memory 950 950, the lane's exports present).
+// refusals; and the regime (no import, memory 1785 1785, the lane's exports present).
 // usage: node gated.mjs [kernel.wasm] [pinsd.json]      exit 0 green, 1 red; one line per check.
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -136,8 +136,8 @@ const nGrow = (printed.match(/memory\.grow/g) || []).length;
 const memLine = (printed.match(/\(memory \(;0;\)[^\n]*/) || [''])[0];
 const want = ['sxd_init', 'sxd_refusals', 'sxd_batch', 'sxd_kernel', 'sxd_coh', 'sxd_pctl'];
 const missing = want.filter((n) => typeof K[n] !== 'function');
-const reg = imports.length === 0 && pagesBefore === 950 && pagesAfter === 950 && nGrow === 0 && /950 950/.test(memLine) && missing.length === 0;
-say(`XD1 regime: imports ${imports.length}, memory.grow ${nGrow}, ${memLine.trim()}, memory ${pagesBefore} -> ${pagesAfter} pages (want 950), exports ${want.length - missing.length}/${want.length}`);
+const reg = imports.length === 0 && pagesBefore === 1785 && pagesAfter === 1785 && nGrow === 0 && /1785 1785/.test(memLine) && missing.length === 0;
+say(`XD1 regime: imports ${imports.length}, memory.grow ${nGrow}, ${memLine.trim()}, memory ${pagesBefore} -> ${pagesAfter} pages (want 1785), exports ${want.length - missing.length}/${want.length}`);
 if (!reg) bad.push('regime');
 say(bad.length ? `XD1 RED: ${bad.join('; ')}` : 'XD1 GREEN');
 process.exit(bad.length ? 1 : 0);

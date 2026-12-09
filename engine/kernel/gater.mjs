@@ -77,7 +77,7 @@ for (const s of pins.scripts) {
   if (bad) red.push(s.name);
 }
 const mem = K.memory.buffer.byteLength / 65536;
-console.log(`XR4 regime (this lane): memory ${mem} pages (want 950)`);
-if (mem !== 950) red.push('regime');
+console.log(`XR4 regime (this lane): memory ${mem} pages (want 1785)`);
+if (mem !== 1785) red.push('regime');
 console.log(red.length ? `XR1 RED: ${red.join('; ')}` : 'XR1 GREEN');
 process.exit(red.length ? 1 : 0);

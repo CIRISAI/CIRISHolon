@@ -71,10 +71,10 @@
     ],
     "span_z": [
       -38,
-      -34.5
+      -35.45
     ],
     "join_below": "none",
-    "join_above": "fade",
+    "join_above": "cut",
     "label": "simulated live"
   }
 }

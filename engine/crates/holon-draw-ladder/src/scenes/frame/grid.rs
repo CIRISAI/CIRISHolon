@@ -742,6 +742,11 @@ impl Scene for Grid {
     fn span(&self) -> (f64, f64) {
         (-38.0, super::GRID_TOP)
     }
+    /// The boundary with the first frame is a cut: a walk of one cell and a slab of blocks are two
+    /// pictures at the same size, and nothing is between them to fade.
+    fn cut_above(&self) -> bool {
+        true
+    }
     fn story(&self) -> &'static [u8] {
         &[1]
     }
@@ -962,10 +967,15 @@ impl Scene for Gap {
         Status::Simulated
     }
     fn source(&self) -> &'static str {
-        "Computed live and drawn in 3D: nothing on this record is worked out between one cell and the first rung that is (the one-space-dimension chain, at about 1e-18 m), so this rung only counts. The thread of light is the walk of the rung below, still running (its cloud, its braid and its reach, one cell per frame in every direction), seen from further and further away until it is a point. The faint rings and the dots at their corners are ten, a hundred, a thousand cells out and so ten, a hundred, a thousand frames of light, each drawn while it is wide enough to see. The counts of cells and of frames across the view are the engine's (holon-closure, frame::cells and frame::frames). Nothing is drawn of the vacuum between that the record does not have. Where the first horizon's scene lands it will take part of this stretch."
+        "Computed live and drawn in 3D: nothing on this record is worked out between one cell and the first rung that is (the one-space-dimension chain, at about 1e-18 m), so this rung only counts. The thread of light is the walk of one cell, one frame, still running (its cloud, its braid and its reach, one cell per frame in every direction), seen from further and further away until it is a point. The faint rings and the dots at their corners are ten, a hundred, a thousand cells out and so ten, a hundred, a thousand frames of light, each drawn while it is wide enough to see. The counts of cells and of frames across the view are the engine's (holon-closure, frame::cells and frame::frames). Nothing is drawn of the vacuum between that the record does not have. The first frame's rung, below, takes the start of this stretch."
     }
     fn span(&self) -> (f64, f64) {
-        (super::GRID_TOP, super::GAP_TOP)
+        (super::FIRST_TOP, super::GAP_TOP)
+    }
+    /// The boundary with the first frame is a cut: the first frame is a slab of blocks, this a
+    /// thread of light, and nothing is between them to fade.
+    fn cut_below(&self) -> bool {
+        true
     }
     /// The boundary with the first computed rung is a cut: between a count and a theory there is
     /// nothing to fade.
@@ -982,9 +992,9 @@ impl Scene for Gap {
     fn action_line(&self, z: f64, width_px: f64) -> Option<String> {
         Some(story::cells_line(z, width_px))
     }
-    /// The scene is the zoom: from where scene 1 hands over to just short of the first computed rung.
+    /// The scene is the zoom: from where the first frame's rung hands over to just short of the first computed rung.
     fn travel(&self) -> Option<(f64, f64, f64)> {
-        Some((super::GRID_TOP, super::GAP_TOP - 0.1, GAP_RUN_S))
+        Some((super::FIRST_TOP, super::GAP_TOP - 0.1, GAP_RUN_S))
     }
     fn tiles(&mut self, z: f64, clock: f64, alpha: f64) -> Vec<Tile> {
         let home = story::scene(2).home;

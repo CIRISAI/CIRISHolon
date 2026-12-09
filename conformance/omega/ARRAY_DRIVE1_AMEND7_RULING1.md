@@ -5,7 +5,8 @@ reported to the research lead, who may overrule it. **No gate, bar, arm or read 
 
 witness: none (a ruling on one plant's tick and on which gate a check capture is read by; it states no Lean claim).
 
-misfits: M-CONTROL-CANNOT-FAIL, M-PLANT-OBS, M-PLANT-SECTOR.
+misfits: M-CONTROL-CANNOT-FAIL, M-PLANT-OBS, M-PLANT-SECTOR, M-PARITY-PROTECT. M-PARITY-PROTECT is this ruling's subject
+in small: the cells of one parity are empty at a given tick, so anything read or planted there reads a constant.
 
 ## What was already seen
 

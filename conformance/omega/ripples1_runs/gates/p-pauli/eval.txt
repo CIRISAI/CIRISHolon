@@ -1,0 +1,5 @@
+  G-PAULI red row: p-pauli L 512 d [2, 0, 0] state 6 vertex 0 P -1.5e0
+  G-PAULI red row: p-pauli L 512 d [2, 2, 0] state 6 vertex 0 P -1.5e0
+  G-PAULI red row: p-pauli L 512 d [2, 2, 2] state 6 vertex 0 P -1.5e0
+G-PAULI RED: 0 of 3 P_O in [0, 2 ||V||^2] within 1e-12 relative
+(G-PAULI-P: state 6, C = 1.5 I; P = [-1.5, -1.5, -1.5]; the plant convicts when RED)

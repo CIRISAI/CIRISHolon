@@ -1,0 +1,17 @@
+G-C1   family G on D: Omega_m = 0.29718, h r_d = 101.548 Mpc (published 0.2975, 101.54)  ok
+P-C1   ratios at z = 0.51 exchanged: Omega_m = 0.45000, h r_d = 88.848  caught
+P-C2   w = -0.9: Omega_m = 0.29727, h r_d = 99.518  caught
+G-C6   point F: h = 0.673209, share = 0.686579, Omega_m = 0.313366, m1 = 2.240357 meV, omega_nu = 0.0006607  RED
+P-C7   omega_c = 5.364 omega_b: h = 0.673717  caught
+G-C2   orders 64 and 128: largest relative difference 7.05e-16  ok
+P-C3   order 4 against 128: 2.13e-5  caught
+G-C3   host and referee: largest relative difference 3.95e-16  ok
+P-C4   referee's neutrinos massless against the host: 2.04e-3  caught
+G-C4   (a) 1.83e-7  (b) 2.22e-5  (c) omega_nu over sum / 93.14 eV = 1.00269  ok
+P-C8   lightest neutrino's momentum dropped: (c) = 1.00141  caught
+G-C5a  the formula at its reference: 147.0500000000  ok
+P-C5   exponent of omega_bc with the opposite sign: 143.8153 at omega_bc = 0.13  caught
+G-C5b  the formula at point P: 147.219 Mpc against 147.09  ok
+G-C7   point F on family G's surface (Omega_m = 0.31330, h r_d = 99.302): largest relative difference 9.99e-6  ok
+P-C6   data equal to the model: chi2 = 0.0e0; one error on the Lyman-alpha bin's first entry: 1.22767062 against 1.22767062  caught
+OUTCOME 1: NOT READ

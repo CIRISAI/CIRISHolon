@@ -82,10 +82,20 @@ The joined kernel reads 768 and 819 ns against the base's 777 and 798 ns: the sa
 read FAIL on the base kernel only because this tree's page assertion is 910 and the base has 525; on the joined kernel every L1 line
 reads PASS.)
 
-**TP20** (the referee's kernel mode, entry D's `sn` from `sqrt(0.5 (1 + e))`, which must turn TSG3 red) is step 5's referee plant.
-It is read next, with TSG8.
+**TP20** (the referee's kernel mode, entry D's `sn` from `sqrt(0.5 (1 + e))`, which must turn TSG3 red): **caught**, under TS
+ruling 3 (`conformance/omega/ONE_READ1_TS_RULING3.md`, `9e78d310`, committed alone; the harness fix `dfb6f17f`,
+`gatets_ref.rs` sha256 `4b101088…`). Its first run (grace-sched 110156-bb8acc) died in `pct`'s `partial_cmp` on a NaN ratio
+after printing the kinds 0 to 2 line, so the harness printed no red line; ruling 3 reads a ratio that is not finite as over the
+bar. The reruns after the fix's commit (grace-sched 011224-250c1d, 1,446 s, rc 0; raw output
+`conformance/omega/ONE_READ1_TS_STEP5_AFTER_COMMIT.log` on `omega/one-read1-hosts` at `64af56ac`):
 
-Steps 3, 4 and 6 are certified on these reads, and step 5 is certified when TP20 is caught.
+| run | read |
+|---|---|
+| true referee, TSG3 | GREEN. Kinds 0 to 2: 11,478 values, largest ratio to the bar 1.542e-4. Kinds 3 and 4: 12,540 values, largest 2.232e-4. Nets: 7,733 values, largest 7.710e-5. Not finite: 0 in every class. 0 calls refused in one mode only |
+| true referee, TSG4 (the kernel's records) | GREEN. Kind 0 `ts_sector` 3.084e-5 (2,508), `ts_net` 0 (1,045), kind 1 1.542e-4 (418), kind 2 1.542e-5 (418), kind 3 2.232e-4 (1,254), kind 4 2.232e-4 (1,254), `ts_word(0b1)` 0 (36). Not finite: 0 |
+| TP20, TSG3 | RED, caught. Kinds 3 and 4: 7,260 of 12,540 ratios not finite. Nets: 2,904 of 7,733 not finite. Kinds 0 to 2 unchanged (1.542e-4), as the plant touches entry D only |
+
+Steps 3 to 6 are certified on these reads.
 
 ## Step 7: TSG8, the kernel's half (reported, decides nothing)
 

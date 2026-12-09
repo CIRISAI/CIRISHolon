@@ -465,6 +465,8 @@ fn main() {
         row[0] = B0;
         if blockp { for k in 0..n - 1 { row[1 + k] = inv[k]; } }
     } } }
+    // plants P18 and P19 (amendment 13, correction 2): the card's backward ticks are the plain step backward only
+    if plant == 18 || plant == 19 { for p in 0..NPOS { let row = &mut prog_card[(NPOS + p) * MS..(NPOS + p + 1) * MS]; for k in 0..MS { row[k] = 0; } row[0] = B0; } }
     let e = |x: cudarc::driver::DriverError| format!("{x:?}");
     let ctx = CudaContext::new(0).expect("context");
     let st = ctx.default_stream();
@@ -527,7 +529,7 @@ fn main() {
     let wall = arm.p0 * C;
     let sector = match plant {
         12 | 13 => (0..T).filter(|&t| wall < NCELL && (tw.rec[t * NCELL + wall] != 0.0 || tw.rec[t * NCELL + wall + 1] != 0.0)).count(),
-        14 => arm.e2 - arm.e1,
+        14 | 18 | 19 => arm.e2 - arm.e1,
         15 => (arm.e1..arm.e2).filter(|&t| tw.rec[t * NCELL + wall] != 0.0 || tw.rec[t * NCELL + wall + 1] != 0.0).count(),
         _ => 0 };
     let g_bits = dw == 0 && da == 0;

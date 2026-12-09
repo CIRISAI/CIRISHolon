@@ -27,6 +27,11 @@ Three statements, each short.
                                 The three placings are one to one and together cover every site
                                 once: the classes are the copies, and there are three.
 
+  * `kick_proportional_is_turn` A contact kicks a thing from mode `k` to `k + d`. The frame it then
+                                feels is the driven frame at setting `m` exactly when the kick is
+                                proportional to its own mode, `d = (m - 1) k`. So a contact turns the
+                                walk when, and only as far as, its kick is proportional to the mode.
+
 The cut of the beat in time and the tripling of the cells in space are one statement
 (`Drive.driven_frame_scaled_mode`), and its three is the walk's own: three directions, one cell each
 a frame.
@@ -105,5 +110,18 @@ theorem every_site_in_a_class (p : Drive.Site) :
   refine Prod.ext ?_ rfl
   show 3 * (y / 3) + y % 3 = y
   exact Int.ediv_add_emod y 3
+
+/-! ### The hand: when a contact is a turn -/
+
+/-- **A kick proportional to the mode is a turn.** A thing kicked from mode `k` to `k + (m - 1) k`
+feels the frame a thing at mode `k` feels under the drive at setting `m`. -/
+theorem kick_proportional_is_turn {turn : Fin 3 → ℤ → G} (h : Drive.AddsAngles turn)
+    (m₁ m₂ m₃ k₁ k₂ k₃ : ℤ) :
+    Drive.frame turn (k₁ + (m₁ - 1) * k₁) (k₂ + (m₂ - 1) * k₂) (k₃ + (m₃ - 1) * k₃)
+      = Drive.driven turn m₁ m₂ m₃ k₁ k₂ k₃ := by
+  have e₁ : k₁ + (m₁ - 1) * k₁ = m₁ * k₁ := by ring
+  have e₂ : k₂ + (m₂ - 1) * k₂ = m₂ * k₂ := by ring
+  have e₃ : k₃ + (m₃ - 1) * k₃ = m₃ * k₃ := by ring
+  rw [e₁, e₂, e₃, Drive.driven_frame_scaled_mode h]
 
 end CIRISHolon.ForcedThree

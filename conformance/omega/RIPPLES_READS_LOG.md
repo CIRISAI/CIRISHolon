@@ -1,0 +1,71 @@
+# RIPPLES reads log (branch `omega/ripples-reads`, from `kernel/ripples-lanes` at `4978dce7`)
+
+One line per step: the date, the step, the commit, the result in numbers. Read first on every resume.
+
+Kernel of record: `engine/kernel/kernel.wasm` sha256 `60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9`
+(950 pages, 227,674 B, 0 imports); device units `sxc` (PTX `364f20c5...`) and `sxd` (PTX `b5a66e70...`); lanes C and D
+certified (a) with the device (`S1X_RESULTS.md`, `engine/kernel/ripples_runs/LANES_LOG.md`).
+
+## Step 1: which line of which stake is read on which lane, and what each stake binds before its build or run
+
+Read in full before this table: `RIPPLES1_STAKE.md`, `RIPPLES1_AMEND1.md`, `RIPPLES1_AMEND2.md`, `RIPPLES2_STAKE.md`,
+`RIPPLES3_STAKE.md`, `RIPPLES_LANES_RULING1.md` to `RULING4.md` (each byte-identical to `origin/main`), `SPEC_S1X_AMEND7.md`,
+`S1X_RESULTS.md` (lanes C and D), `LANES_LOG.md`, `lean/CIRISHolon/Ripples.lean`. No staked read has been taken.
+
+### RIPPLES-1 (lane C; host arithmetic in Rust)
+
+| line | what is read | lane and task | gates first |
+|---|---|---|---|
+| F, C0 to C3 | `P_O(k)` of C0, C1, C2 on `n` and `E`; printed as confirming the Pauli cap | C, C-1 and C-2 (`band`, `term`, `bsum`, `pairsum`) | G-C0, G-PAULI, G-SUM, G-AN, G-AN-SUM, G-FS, G-BIT |
+| F, C6 | `eps_j`, `j = 1 .. 6`, both `kappa`, three `d`, four windows, on the beat; transferred by line T | C, C-6 (`alias`, `absum`, `price`) | G-C6, G-C6-NEST, G-R6, then `eps_j` committed alone, then G-R6-FIX on those bits |
+| F, C7 | `+1`, a closed form | host | none |
+| P | Fourier slopes `s_d` of C1 and C2 on `n` and `E`, frame and beat, `L` in `{512, 1024, 2048}`, `m` in `{L/256 .. L/32}` and doubles, three `d` | C, C-2 | as line F |
+| P (printed), C3 | slab variances and `alpha_s` (C-3, `L` 256 and 512, `R` 4 to 64, two windows); capacity of entanglement (C-4, C1 and C2, both carriers, three axes) | C, C-3 (`sxc_slab`), C-4 (`sxc_chain`) | G-SLAB, G-CAP, G0-P3 |
+| T, densities | the form `s_0 + p / ln(1/k) + r k^2` over the four windows | host on line P's bits | as line P |
+| T, C6 | `s_j = -log_3(g(eps_(j+1)) / g(eps_j))`, both P-PRICE forms | host on the committed `eps_j` | G-R6-FIX |
+| I | `f_i`, the bound on `c_z`, the conversions | host on the record (`FIRST_HEAT1_RESULTS.md`, `FIRST_HEAT2_RESULTS_PART2.md`, Planck 2018 X) | G-I |
+| R | `A_1`, `A_2` per window at factors 3 and 9 (6 printed); W-SHARP's `g_4` at `J - j* = 1 .. 5` | C, C-7 (`prof`, `mel`, `ladpt`) | G-R |
+| C4 | the record's turn at the first frame | host statement | none |
+
+Bound before its build: lane C, by `SPEC_S1X_AMEND7.md` (`61b5b149`), with rulings 1 and 3: done and certified (a) at `4978dce7`.
+Bound before its run: amendment 7 section 10 steps 4 (the gates), 5 (`eps_j` committed alone, then G-R6-FIX), and the reads
+protocol (raw outputs committed alone before the host reads them). Not bound by any document on the record: the host's
+procedures listed under "Open for the binding amendment" below.
+
+### RIPPLES-2 (lane D, with lane C's C-7 and `ladpt`; host arithmetic in Rust)
+
+| line | what is read | lane and task | gates first |
+|---|---|---|---|
+| H | `K1`, the cover frames, the doubling history frame by frame | host | G-H1 |
+| L (five windows) | `p_1 .. p_5` (digit sums); the control's `p^ctl`; the ensemble spectrum and carrier readouts at `J = 5, 6`; the realised outcomes; `A_1(W)` on the long ladder at `s_*` | D, D-1, D-1b, D-2, D-3, D-4 (`ucheck`, `dsum`, `sxd_coh`, `sxd_pctl`, `spec`, `draw`); C, C-7 | G-KERNEL, G-MOVER, G-CONE, G-BOUND, G-DRAW, G-LADDER, G-WIN, G-ISO, G-CAUSAL, G-BIT |
+| A-TILT | P-CLOCK's pivot tilt against the measured tilt | host | G-A1 |
+| A-SIZE | the amplitude | host, on `p_5` | G-A1 |
+
+Bound before its build: lane D, by `SPEC_S1X_AMEND7.md`, rulings 1, 2 and 4: done and certified (a) at `4978dce7`. Bound before
+its run: amendment 7 section 10 step 6 and the reads protocol. Not bound: the host procedures listed below.
+
+### RIPPLES-3 (lane D-W, with lane C's C-7; host arithmetic in Rust)
+
+| line | what is read | lane and task | gates first |
+|---|---|---|---|
+| S2, S3, R2, R3 | the moments `E_1, E_2, E_3` at `f = 1 .. 7` of the doubling walk's coherent recursion | **D-W**, W-1 and W-2 (unbound, unbuilt) | G-H, G-TIERS, G-KERNEL, G-UNITAL, G-CONE, G-MOVER, G-TRIPLE, G-SYM, G-CONV, G-FIG, G-FOURIER, G-TONE, G-SLOPE, G-A, G-BIT |
+| R2, R3 (W-SHARP) | `A_W` at the tones | C, C-7 | G-R (RIPPLES-1) |
+| A-SIZE | the amplitude | host | G-A |
+
+Bound before its build: lane D-W, by an amendment to `SPEC_S1X` committed alone after amendment 7 and before D-W's first build
+step (`RIPPLES3_STAKE.md`, "The kernel tier"; amendment 7's header names it owed). **Not written.** It is a kernel change, outside
+this line's brief: RIPPLES-3's lane reads are a BLOCKED question for the research lead.
+
+### Open for the binding amendment (the stakes and amendment 7 leave these to the host)
+
+- RIPPLES-1: which `L` and window carry the decided slope (`W_R` at `L = 2048`, with `e_L` and `e_W` as staked); line T's fit
+  (the `k` each window stands for when its slope is a mean over `d`, the fit's method, the residual's norm); which carrier and
+  width decide line P (the reads are taken on the frame and on the beat, at `a = 1` and `3.53` for C2); line T on C6 per `d`;
+  `alpha_s`'s estimator (G0-P3 reads it); G-PAULI's lower edge; G-SUM's carrier.
+- RIPPLES-2: the carrier readouts' definitions (the field slope over the period, the carrier's `A_1`, `g_4`), so that G-LADDER's
+  third clause compares like with like against the printed table; `s_*` as C-7's input.
+
+## Log
+
+- 2026-12-09, step 1 (the table above), commit below: 3 stakes, 2 amendments, 4 rulings, the lane contract and the spine read;
+  RIPPLES-1 and RIPPLES-2 bound to certified lanes C and D; RIPPLES-3 needs lane D-W, unbound (BLOCKED question).

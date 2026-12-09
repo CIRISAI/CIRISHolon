@@ -282,9 +282,17 @@ The sources are opened in
   lie below `NC^1`; every argument from the walk's structure meets relativization, natural proofs and
   algebrization. The line makes no claim on P against NP. An amendment committed alone after the runs answers the
   audit contacts the five stakes did not cite (`BARRINGTON_LINE_AMEND_MISFITS.md`; no stake, gate or read moves).
-  Owed: the three extensions on the kernel, so two things run through its own transitions and the `0.488276` rad
-  is closed; BARRINGTON-4's and -5's lines, read on the exact Rust referee, on a kernel tier; the line's place in
-  the tower.
+  BARRINGTON-4's and -5's lines are now read on kernel tiers (`b4.wasm`, `b5.wasm`, 0 imports; amendments
+  `BARRINGTON4_AMEND1.md`, `BARRINGTON5_AMEND1.md` and `_AMEND2.md`, each committed alone with every number already
+  seen on the referee): 19 of 19 and 14 of 14 records bit for bit with the referee's twin in the kernel's own
+  sine, cosine, arctangent, exponential and logarithm, and the same branch fires on R1 to R6 and N1 to N3
+  (`BARRINGTON4_KERNEL_RESULTS.md`, `BARRINGTON5_KERNEL_RESULTS.md`). Against the unedited referee, 17 of 19 records
+  are equal and two differ in one field through the kernel's sine and cosine (`7.0e-18`, `9.4e-17`). Amendment 2
+  replaced a plant that could not move its line before any line was read. N4 computes nothing and is on no tier.
+  The extension's contract is frozen: `engine/kernel/SPEC_B2X.md` (`dad5233d`, one blind review, 8 must-fix and 13
+  should-fix applied), gates XG0 to XG9 each with a plant, and two lines: the seven generators at `pi/4` three
+  ways, and the coupling carried over 8 widths from `0.297123` rad to `pi/4`.
+  Owed: the extension's build, which waits on the lead's choice of kernel branch; the line's place in the tower.
 
 ### Unification and the spectrum
 

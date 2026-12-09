@@ -1,0 +1,9 @@
+ripples1_host specs p-pauli: 3 specs, 393216 blocks, 4.027e8 summands
+grace-sched: 092405-4130b6 queued: holon:ripples-reads r1 p-pauli, peak 6 GB (declared), cap 7.5 GB, low
+grace-sched: 092405-4130b6 running (cap 7.5 GB, KSM merge on): flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ nice -n 19 node --max-old-space-size=8000 /home/emoore/CIRISHolon/.claude/wt-ripples-reads/engine/kernel/gate_s1x/ripples_p
+ripples_po: 3 specs, 393216 records on the device, device nonzero outputs 0, guard flags 0, 14 s
+GPU_RUN mode bit attempt 1: rc 0, samples 71, max temperature 78 C, thermal/power throttle flags during the run 0x24
+grace-sched: 092405-4130b6 done: rc 0, 1327 s, need 0.28 GB (memory.peak 0.41, estimate 6)
+replay: 3 specs, 393216 blocks (402653184 summands), 0 blocks differ, 0 sums, audits or tags differ: EQUAL
+kernel sha256 60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9
+device f6c3b313436b09e4be6934046edc264a410e62073379d712913d58b17b2f1e79

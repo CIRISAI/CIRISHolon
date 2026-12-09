@@ -1,0 +1,4 @@
+#tag	L	d0	d1	d2	p	state	vertex	rule	par0	par1	par2	skip0
+p-pauli	512	2	0	0	0	6	0	0	0.0	0.0	0.0	0
+p-pauli	512	2	2	0	0	6	0	0	0.0	0.0	0.0	0
+p-pauli	512	2	2	2	0	6	0	0	0.0	0.0	0.0	0

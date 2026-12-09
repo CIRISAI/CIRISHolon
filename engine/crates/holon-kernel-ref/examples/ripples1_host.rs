@@ -146,6 +146,39 @@ pub fn specs(phase: &str) -> Vec<Spec> {
                 v.push(sp("slab-c1n-frame", 512, [0, 0, m], 0, 2, 0, [0.0; 3], 0));
             }
         }
+        // line P's read set (amendment 7 section 10; amendment 3 item 1): C1 and C2 (both widths) on n and E, frame and beat, the
+        // read momenta m in {L/256 .. L/16}, three d, one box per phase
+        "r-p512" | "r-p1024" | "r-p2048" => {
+            let l: i64 = phase[3..].parse().unwrap();
+            for (state, temps) in [(2i64, vec![0.0]), (3, vec![T_A1, T_A353])] {
+                for t in temps {
+                    for vertex in [0, 1] {
+                        for p in [0, 1] {
+                            for m in read_ms(l) {
+                                for d in DIRS {
+                                    v.push(sp(phase, l, md(m, d), p, state, vertex, [temp(t, p), 0.0, 0.0], 0));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        // C-3's slab spectra (amendment 2: P(k_m e_z), every m in [0, L)), C1 and C2, n and E, frame and beat, L = 256 and 512
+        "r-slab256" | "r-slab512" => {
+            let l: i64 = phase[6..].parse().unwrap();
+            for (state, temps) in [(2i64, vec![0.0]), (3, vec![T_A1, T_A353])] {
+                for t in temps {
+                    for vertex in [0, 1] {
+                        for p in [0, 1] {
+                            for m in 0..l {
+                                v.push(sp(phase, l, [0, 0, m], p, state, vertex, [temp(t, p), 0.0, 0.0], 0));
+                            }
+                        }
+                    }
+                }
+            }
+        }
         _ => panic!("unknown phase {phase}"),
     }
     v
@@ -561,6 +594,32 @@ pub fn small_jobs(phase: &str, prev: Option<&str>) -> Vec<Job> {
             }
             jobs.push(Job::Batch { f: 10, recs });
         }
+        "j-g4" => {
+            // line R's anisotropy (amendment 7 section 2.6): the long ladder with top tier i_hi = J - j* = 1 .. 5, i_lo = -40, over one
+            // period, t_k = (k / 64) ln 3, k = 0 .. 63, along (100) and (111); for W-SHARP also the 2e4-direction rule (100 x 200),
+            // its tree per point (sxc_pairsum) for the mean
+            let xth = (6.0 * PI * PI).cbrt();
+            let ln3 = holon_kernel_ref::walkc::LN3;
+            let r3 = 1.0 / 3f64.sqrt();
+            for win in 0..4 {
+                for ihi in 1..=5 {
+                    for k in 0..64 {
+                        let t = (k as f64 / 64.0) * ln3;
+                        let mut recs = vec![r16(&[win as f64, 1.0, 0.0, 0.0, t, 0.0, -40.0, ihi as f64, ln3, xth]), r16(&[win as f64, r3, r3, r3, t, 0.0, -40.0, ihi as f64, ln3, xth])];
+                        if win == 0 {
+                            recs.extend((0..20000).map(|d| {
+                                let n = rc::direction(&Kernel, 100, 200, d);
+                                r16(&[0.0, n[0], n[1], n[2], t, 0.0, -40.0, ihi as f64, ln3, xth])
+                            }));
+                        }
+                        jobs.push(Job::Batch { f: 13, recs });
+                        if win == 0 {
+                            jobs.push(Job::OnOut { id: 1, k: 0, n: 20000, args: vec![20000.0] });
+                        }
+                    }
+                }
+            }
+        }
         _ => panic!("unknown small phase {phase}"),
     }
     jobs
@@ -725,6 +784,22 @@ fn eval_log(phase: &str, log: &mut Log, out: &mut String) -> bool {
                 let g = worst <= 1e-12;
                 ok &= g;
                 let _ = writeln!(out, "G-C6 increments, W-SHARP, s_pl = {spl}{} {}: {msg}the largest relative {worst:.3e} (bar 1e-12)", if phase == "p-nest" { " on G-C6-P" } else { "" }, if g { "GREEN" } else { "RED" });
+            }
+        }
+        "j-g4" => {
+            for win in 0..4 {
+                for ihi in 1..=5 {
+                    let (mut a100, mut a111, mut amean) = (Vec::new(), Vec::new(), Vec::new());
+                    for _ in 0..64 {
+                        let o = log.batch(if win == 0 { 20002 } else { 2 });
+                        a100.push(o[0][0]);
+                        a111.push(o[1][0]);
+                        amean.push(if win == 0 { log.retf() / 20000.0 } else { o[0][0] });
+                    }
+                    let (t100, t111, tm) = (rc::tree(&a100), rc::tree(&a111), rc::tree(&amean));
+                    let g4 = 1.5 * (t100 - t111) / tm;
+                    let _ = writeln!(out, "g_4 {} J - j* = {ihi}: A_100 {t100:.10e}, A_111 {t111:.10e}, A_mean {tm:.10e}: g_4 = {g4:.6e}", WN[win]);
+                }
             }
         }
         _ => panic!("unknown log phase {phase}"),
@@ -1165,6 +1240,21 @@ pub fn chain_groups(phase: &str) -> Vec<Group> {
             }
         }
         "p-cap" => v.push(g("p-cap", 256, 64, 0, 0, 0, 0, 2, 0.3)),
+        // C-4's reads: C1 and C2 (both widths), frame and beat, three axes, L 256 and 512, R 4 .. 64, the stakes' cone rule 0
+        "r-cap256" | "r-cap512" => {
+            let l: i64 = phase[5..].parse().unwrap();
+            for (state, temps) in [(2i64, vec![0.0]), (3, vec![T_A1, T_A353])] {
+                for t in temps {
+                    for p in [0, 1] {
+                        for axis in 0..3 {
+                            for r in [4, 8, 16, 32, 64] {
+                                v.push(g(phase, l, r, axis, p, state, 0, -1, temp(t, p)));
+                            }
+                        }
+                    }
+                }
+            }
+        }
         _ => panic!("unknown chain phase {phase}"),
     }
     v
@@ -1285,6 +1375,344 @@ fn g_cap(rows_path: &str, out: &mut String) -> bool {
     ok &= g2;
     let _ = writeln!(out, "G-CAP C1 {}: the filled band on the frame with cell.rs's band at the cones, L = 512, R = 64: S / (2 L^2) per axis {:?}, mean {mean:.6} against CELL1's 0.4343: relative {rel:.3e} (bar 4e-5)", if g2 { "GREEN" } else { "RED" }, ent.iter().map(|x| format!("{x:.6}")).collect::<Vec<_>>());
     ok
+}
+
+// ------------------------------------------------------------------------------------------------ step 5: the walk's eps_j, G-R6-FIX, line T on C6
+pub struct Series {
+    pub tag: String,
+    pub base: [f64; 16],
+}
+pub fn eps_series() -> Vec<Series> {
+    let mut v = Vec::new();
+    for (ki, kappa) in KAPPAS.iter().enumerate() {
+        for d in DIRS {
+            for win in 0..4 {
+                for j in 1..=6u32 {
+                    let (dh, dz) = dhat(d);
+                    v.push(Series { tag: format!("k{ki}_d{}{}{}_{}", d[0], d[1], d[2], WN[win]), base: [j as f64, *kappa, dh[0], dh[1], dh[2], dz[0], dz[1], dz[2], win as f64, 0.0, 0.0, 10.0, 0.0, 0.0, 0.0, 0.0] });
+                }
+            }
+        }
+    }
+    v
+}
+fn series_nblk(s: &Series) -> usize {
+    let bi = 3usize.pow(s.base[0] as u32);
+    (bi * bi * bi).div_ceil(1024)
+}
+fn eps_replay(dir: &str, threads: usize) -> bool {
+    let series = eps_series();
+    let w = words(&format!("{dir}/blocks.bin"));
+    let res = std::fs::read_to_string(format!("{dir}/results.tsv")).unwrap();
+    let rows: Vec<&str> = res.lines().filter(|l| !l.starts_with('#')).collect();
+    let pow3 = rc::pow3_table();
+    let mut first = vec![0usize];
+    for s in &series {
+        first.push(first.last().unwrap() + series_nblk(s));
+    }
+    let total = *first.last().unwrap();
+    assert_eq!(5 * total, w.len());
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let differ: usize = std::thread::scope(|sc| {
+        let hs: Vec<_> = (0..threads)
+            .map(|_| {
+                let (series, w, first, pow3, next) = (&series, &w, &first, &pow3, &next);
+                sc.spawn(move || {
+                    let mut d = 0usize;
+                    loop {
+                        let g0 = next.fetch_add(4096, std::sync::atomic::Ordering::Relaxed);
+                        if g0 >= total {
+                            break;
+                        }
+                        let mut i = first.partition_point(|&x| x <= g0) - 1;
+                        for g in g0..(g0 + 4096).min(total) {
+                            while first[i + 1] <= g {
+                                i += 1;
+                            }
+                            let mut r = series[i].base;
+                            r[10] = (g - first[i]) as f64;
+                            let o = eval_c(&Kernel, 6, &r, pow3).unwrap();
+                            if (0..5).any(|j| o[j].to_bits() != w[5 * g + j]) || o[47] != 0.0 {
+                                d += 1;
+                            }
+                        }
+                    }
+                    d
+                })
+            })
+            .collect();
+        hs.into_iter().map(|h| h.join().unwrap()).sum()
+    });
+    let mut pdiff = 0usize;
+    let mut out = String::from("#tag\tj\tkappa\td\twin\tW\tS0\tS1\tS2\tS3\teps\tnblk\tfnv_W\taudited\taudit_differ\treplay\n");
+    for (i, s) in series.iter().enumerate() {
+        let t: Vec<f64> = (0..5).map(|j| rc::tree(&(first[i]..first[i + 1]).map(|g| f64::from_bits(w[5 * g + j])).collect::<Vec<_>>())).collect();
+        let mut pr = [0.0; 16];
+        pr[..5].copy_from_slice(&t);
+        let eps = eval_c(&Kernel, 7, &pr, &pow3).unwrap()[0];
+        let f: Vec<&str> = rows[i].split('\t').collect();
+        let hxu = |x: &str| u64::from_str_radix(x.trim_start_matches("0x"), 16).unwrap();
+        if f[0] != s.tag || (0..5).any(|j| t[j].to_bits() != hxu(f[5 + j])) || eps.to_bits() != hxu(f[10]) || f[14] != "0" {
+            pdiff += 1;
+        }
+        let _ = writeln!(out, "{}\tEQUAL", rows[i]);
+    }
+    let ok = differ == 0 && pdiff == 0;
+    println!("eps replay: {} (series, tier) rows, {total} blocks, {differ} blocks differ, {pdiff} trees, prices or audits differ: {}", series.len(), if ok { "EQUAL" } else { "VOID" });
+    if ok {
+        std::fs::write(format!("{dir}/rows.tsv"), out).unwrap();
+    }
+    ok
+}
+pub fn read_eps(path: &str) -> Vec<(String, f64)> {
+    std::fs::read_to_string(path)
+        .unwrap()
+        .lines()
+        .filter(|l| !l.starts_with('#') && l.ends_with("EQUAL"))
+        .map(|l| {
+            let f: Vec<&str> = l.split('\t').collect();
+            (f[0].to_string(), f64::from_bits(u64::from_str_radix(f[10].trim_start_matches("0x"), 16).unwrap()))
+        })
+        .collect()
+}
+/// G-R6-FIX on the committed eps bits (amendment 3 item 4: every one of the 24 series, both contraction clauses), then line T on C6:
+/// `s_j = -log_3(g(eps_(j+1)) / g(eps_j))`, j = 1 .. 5, for g LIN and KRAUS (48 series); T-GEOMETRIC when |s_5| <= |s_4| / 2 on
+/// every series.
+pub struct C6Read {
+    pub fix_green: bool,
+    pub geometric: bool,
+    pub s5_max: f64,
+    pub series: Vec<(String, String, [f64; 5], bool)>, // tag, form, s_1..s_5, NOT READ
+}
+pub fn c6_read(eps_rows: &[(String, f64)], out: &mut String) -> C6Read {
+    let mut fix = true;
+    let mut geo = true;
+    let mut s5_max = 0.0f64;
+    let mut ser = Vec::new();
+    for c in eps_rows.chunks(6) {
+        let tag = c[0].0.clone();
+        let e: Vec<f64> = c.iter().map(|x| x.1).collect();
+        let c1 = (e[4] - e[3]).abs() < (e[3] - e[2]).abs();
+        let c2 = (e[5] - e[4]).abs() < (e[4] - e[3]).abs();
+        fix &= c1 && c2;
+        let _ = writeln!(out, "  eps {tag}: {:?}; |eps_5 - eps_4| < |eps_4 - eps_3|: {c1}; |eps_6 - eps_5| < |eps_5 - eps_4|: {c2}", e.iter().map(|x| format!("{x:.10e}")).collect::<Vec<_>>());
+        for (fname, g) in [("LIN", (|x: f64| x) as fn(f64) -> f64), ("KRAUS", |x: f64| x * (2.0 - x))] {
+            let gs: Vec<f64> = e.iter().map(|&x| g(x)).collect();
+            let mut sj = [0.0; 5];
+            for j in 0..5 {
+                sj[j] = -(gs[j + 1] / gs[j]).ln() / 3f64.ln();
+            }
+            let not_read = e.iter().any(|&x| x <= 0.0) || sj.iter().any(|x| !x.is_finite());
+            if !not_read {
+                geo &= sj[4].abs() <= sj[3].abs() / 2.0;
+                s5_max = s5_max.max(sj[4].abs());
+            }
+            let _ = writeln!(out, "    {fname}: s_1 .. s_5 = {:?}; |s_5| / |s_4| = {:.4}{}", sj.iter().map(|x| format!("{x:.4e}")).collect::<Vec<_>>(), sj[4].abs() / sj[3].abs(), if not_read { "; NOT READ" } else { "" });
+            ser.push((tag.clone(), fname.to_string(), sj, not_read));
+        }
+    }
+    let _ = writeln!(out, "G-R6-FIX {}: the walk's closure price contracts from tier to tier on every one of {} series", if fix { "GREEN" } else { "RED" }, eps_rows.len() / 6);
+    C6Read { fix_green: fix, geometric: geo, s5_max, series: ser }
+}
+
+// ------------------------------------------------------------------------------------------------ RIPPLES-1's branches (amendment 3)
+pub const KSTAR: [f64; 2] = [7.459e-28, 1.401e-27];
+pub const JSTAR: [f64; 2] = [56.86, 56.28];
+/// least squares of four equations in three unknowns by Householder QR (f64), returns (coefficients, residuals)
+fn lsq3(a: [[f64; 3]; 4], b: [f64; 4]) -> ([f64; 3], [f64; 4]) {
+    let (mut r, mut y) = (a, b);
+    for c in 0..3 {
+        let norm = (c..4).map(|i| r[i][c] * r[i][c]).sum::<f64>().sqrt();
+        let alpha = if r[c][c] > 0.0 { -norm } else { norm };
+        let mut v = [0.0; 4];
+        for i in c..4 {
+            v[i] = r[i][c];
+        }
+        v[c] -= alpha;
+        let vn = (c..4).map(|i| v[i] * v[i]).sum::<f64>();
+        if vn == 0.0 {
+            continue;
+        }
+        for k in c..3 {
+            let d = (c..4).map(|i| v[i] * r[i][k]).sum::<f64>() * 2.0 / vn;
+            for i in c..4 {
+                r[i][k] -= d * v[i];
+            }
+        }
+        let d = (c..4).map(|i| v[i] * y[i]).sum::<f64>() * 2.0 / vn;
+        for i in c..4 {
+            y[i] -= d * v[i];
+        }
+    }
+    let mut x = [0.0; 3];
+    for c in (0..3).rev() {
+        x[c] = (y[c] - (c + 1..3).map(|k| r[c][k] * x[k]).sum::<f64>()) / r[c][c];
+    }
+    let res = [0, 1, 2, 3].map(|i| b[i] - (a[i][0] * x[0] + a[i][1] * x[1] + a[i][2] * x[2]));
+    (x, res)
+}
+/// the mean over d of s_d in window (m, 2m) at box L for one family of rows
+fn window_slope(rows: &[&Row], l: i64, m: i64) -> f64 {
+    DIRS.iter().map(|&d| {
+        let a = rows.iter().find(|r| r.l == l && r.d == md(m, d)).expect("row");
+        let b = rows.iter().find(|r| r.l == l && r.d == md(2 * m, d)).expect("row");
+        (delta2(l, b.d, b.pv) / delta2(l, a.d, a.pv)).log2()
+    }).sum::<f64>() / 3.0
+}
+#[derive(Clone, Copy, PartialEq, PartialOrd, Debug)]
+pub enum Row5 { Hit, HitExcluded, Zero, None }
+fn row_of(s: f64, e: f64, adiabatic: bool, allowed: bool) -> (Option<Row5>, bool) {
+    // returns (the sub-read's row, NOT READ)
+    let w = 0.0084 + e;
+    let edges = [0.5, -0.5, -0.0351 + w, -0.0351 - w];
+    let dist = edges.iter().map(|x| (s - x).abs()).fold(f64::INFINITY, f64::min);
+    if e >= dist {
+        return (None, true);
+    }
+    if (s + 0.0351).abs() <= w && e <= 0.0084 {
+        return (Some(if adiabatic && allowed { Row5::Hit } else { Row5::HitExcluded }), false);
+    }
+    if s.abs() <= 0.5 {
+        return (Some(Row5::Zero), false);
+    }
+    (Some(Row5::None), false)
+}
+fn branches(a: &[String], out: &mut String) -> bool {
+    let arg = |n: &str| a.iter().position(|x| x == n).map(|i| a[i + 1].clone());
+    let gates_green = arg("--gates-green").as_deref() == Some("yes");
+    let mut rows: Vec<Row> = Vec::new();
+    for p in ["--p512", "--p1024", "--p2048"] {
+        if let Some(f) = arg(p) {
+            rows.extend(read_rows(&f));
+        }
+    }
+    // line I (host arithmetic; C1 exempt; C2 and C7 thermal, correlated; C6 zero)
+    let li = line_i(false);
+    let i_adiabatic = li.cz[0] <= li.corr && li.cz[1] <= li.corr;
+    let _ = writeln!(out, "BRANCH line I: {} (thermal |S_B / zeta| <= {:.3e} and {:.3e} against {:.3}: {:.0} and {:.0} times under; C6 S_B = 0 exactly; C1 exempt; C0 the control)", if !gates_green { "I-RED" } else if i_adiabatic { "I-ADIABATIC" } else { "I-EXCLUDED" }, li.cz[0], li.cz[1], li.corr, li.corr / li.cz[0], li.corr / li.cz[1]);
+    // line R from C-7 (raw committed) and g_4
+    let mut allowed3 = [false; 4];
+    if let Some(c7) = arg("--c7") {
+        let mut log = read_log(&c7);
+        let v = c7_eval(&mut log, &[0, 1, 2, 3]);
+        for (f, win, rule, aa, _) in &v {
+            if *win == 0 && *rule == 1 {
+                let _ = writeln!(out, "  line R W-SHARP factor {f}, the 8e4 rule (printed): A_1 {:.6e}", aa[1]);
+                continue;
+            }
+            let bar = if *f == 3.0 { 0.0034 } else if *f == 9.0 { 0.0037 } else { 0.0029 };
+            let al = aa[1] <= bar;
+            if *f == 3.0 {
+                allowed3[*win] = al;
+            }
+            let br = if *f == 6.0 { format!("printed against {bar}") } else if al { format!("R-ALLOWED({}, {f})", WN[*win]) } else { format!("R-EXCLUDED({}, {f})", WN[*win]) };
+            let _ = writeln!(out, "BRANCH line R {} factor {f}: {} (A_1 {:.6e} against {bar}, {:.1} times; A_2 {:.6e} printed)", WN[*win], if gates_green { br } else { "R-RED".into() }, aa[1], if al { bar / aa[1] } else { aa[1] / bar }, aa[2]);
+        }
+    }
+    if let Some(g4) = arg("--g4") {
+        let t = std::fs::read_to_string(g4).unwrap();
+        for w in WN {
+            let gs: Vec<f64> = t.lines().filter(|l| l.starts_with(&format!("g_4 {w} "))).map(|l| l.rsplit("g_4 = ").next().unwrap().parse().unwrap()).collect();
+            let cubic = gs.iter().any(|x| x.abs() > 1e-12);
+            let _ = writeln!(out, "BRANCH line R anisotropy {w}: {} (g_4 at J - j* = 1 .. 5: {:?}){}", if !gates_green { "R-RED".to_string() } else if cubic { format!("A-CUBIC({w})") } else { format!("A-ISOTROPIC({w})") }, gs.iter().map(|x| format!("{x:.4e}")).collect::<Vec<_>>(), if cubic { "; its L = 4 bound is owed" } else { "" });
+        }
+    }
+    // line F: C6 (48 series) and C7
+    let mut f_rows: Vec<(String, Option<Row5>)> = Vec::new();
+    if let Some(e) = arg("--eps") {
+        let mut tmp = String::new();
+        let c6 = c6_read(&read_eps(&e), &mut tmp);
+        let _ = writeln!(out, "BRANCH line T (C6): {} (|s_5| <= |s_4| / 2 on every read series; the largest |s_5| {:.4e})", if !gates_green || !c6.fix_green { "T-RED".to_string() } else if c6.geometric { "T-GEOMETRIC".into() } else { "T-HARMONIC".into() }, c6.s5_max);
+        let mut worst: Option<Row5> = None;
+        let mut all_nr = true;
+        for (tag, form, sj, nr) in &c6.series {
+            if *nr {
+                continue;
+            }
+            let win = WN.iter().position(|w| tag.ends_with(w)).unwrap();
+            for wi in 0..2 {
+                let st = if c6.geometric { 1.9e-27 } else { 5.0 * sj[4] / JSTAR[wi] };
+                let (r, nrd) = row_of(st, sj[4].abs(), i_adiabatic, allowed3[win]);
+                let _ = writeln!(out, "  line F C6 {tag} {form} width {}: transferred {st:.4e}, e = |s_5| {:.4e}: {}", wi, sj[4].abs(), if nrd { "NOT READ".to_string() } else { format!("{:?}", r.unwrap()) });
+                if let Some(r) = r {
+                    all_nr = false;
+                    worst = Some(match worst { Some(w) if w > r => w, _ => r });
+                }
+            }
+        }
+        f_rows.push(("C6".into(), if all_nr { None } else { worst }));
+    }
+    f_rows.push(("C7".into(), Some(Row5::None)));
+    let _ = writeln!(out, "  line F C7: s_zeta = +1 (a closed form): None");
+    let lf = line_branch(gates_green, &f_rows);
+    let _ = writeln!(out, "BRANCH line F: {lf} (reads: {})", f_rows.iter().map(|(n, r)| format!("{n} {}", r.map(|x| format!("{x:?}")).unwrap_or("UNREAD".into()))).collect::<Vec<_>>().join(", "));
+    // line P: C1 and C2 on n and E
+    let mut p_rows: Vec<(String, Option<Row5>)> = Vec::new();
+    for (name, state, vertex) in [("C1 n", 2, 0), ("C1 E", 2, 1), ("C2 n", 3, 0), ("C2 E", 3, 1)] {
+        let mut worst: Option<Row5> = None;
+        let mut any = false;
+        for p in [0i64, 1] {
+            for wi in 0..2 {
+                let fam: Vec<&Row> = rows.iter().filter(|r| r.state == state && r.vertex == vertex && r.p == p && (state == 2 || r.par[0] == temp([T_A1, T_A353][wi], p))).collect();
+                if fam.is_empty() {
+                    continue;
+                }
+                let sw = |l: i64, m: i64| window_slope(&fam, l, m);
+                let s_wr = sw(2048, 8);
+                let e_l = (s_wr - sw(1024, 4)).abs();
+                let e_w = (sw(2048, 16) - s_wr).abs();
+                let e = e_l + e_w;
+                let ms = [8i64, 16, 32, 64];
+                let sv: Vec<f64> = ms.iter().map(|&m| sw(2048, m)).collect();
+                let mut am = [[0.0; 3]; 4];
+                for (i, &m) in ms.iter().enumerate() {
+                    let ks: Vec<f64> = DIRS.iter().map(|&d| kmag(2048, md(m, d))).collect();
+                    let x = ks.iter().map(|&k| { let u = (1.0 / k).ln(); (u / (u - 2f64.ln())).ln() / 2f64.ln() }).sum::<f64>() / 3.0;
+                    let y = ks.iter().map(|&k| 3.0 * k * k / (2.0 * 2f64.ln())).sum::<f64>() / 3.0;
+                    am[i] = [1.0, x, y];
+                }
+                let (c, res) = lsq3(am, [sv[0], sv[1], sv[2], sv[3]]);
+                let resid = res.iter().fold(0.0f64, |m, x| m.max(x.abs()));
+                let t_read = resid <= e;
+                let pivots: Vec<usize> = if state == 2 { vec![0, 1] } else { vec![wi] };
+                for pv in pivots {
+                    let ks = KSTAR[pv];
+                    let st = c[0] + c[1] / (1.0 / ks).ln() + c[2] * ks * ks;
+                    let sz = st - 4.0;
+                    let (r, nrd) = if t_read { row_of(sz, e, true, true) } else { (None, true) };
+                    let _ = writeln!(out, "  line P {name} {} {}{}: windows {:?}; e_L {e_l:.3e}, e_W {e_w:.3e}; line T {} (s_0 {:.5}, p {:+.5}, r {:.4}, residual {resid:.3e} against {e:.3e}, the horizon term's sign {}); s_* {st:.5} at k* {ks:e}, s_zeta = s_* - 4 = {sz:.5} (untransferred W_R: {:.5}): {}", if p == 0 { "frame" } else { "beat" }, if state == 3 { format!("a = {} ", ["1", "3.53"][wi]) } else { String::new() }, format!("pivot {}", ["a = 1", "a = 3.53"][pv]), sv.iter().map(|x| format!("{x:.5}")).collect::<Vec<_>>(), if t_read { "T-READ" } else { "T-UNREAD" }, c[0], c[1], c[2], if c[1] >= 0.0 { "+" } else { "-" }, s_wr - 4.0, if nrd { "NOT READ".to_string() } else { format!("{:?}", r.unwrap()) });
+                    if let Some(r) = r {
+                        worst = Some(match worst { Some(w) if w > r => w, _ => r });
+                    }
+                    any = true;
+                }
+            }
+        }
+        if any {
+            p_rows.push((name.into(), worst));
+        }
+    }
+    if !p_rows.is_empty() {
+        let lp = line_branch(gates_green, &p_rows);
+        let _ = writeln!(out, "BRANCH line P: {lp} (reads: {})", p_rows.iter().map(|(n, r)| format!("{n} {}", r.map(|x| format!("{x:?}")).unwrap_or("UNREAD".into()))).collect::<Vec<_>>().join(", "));
+    }
+    let c4 = arg("--c4").unwrap_or("C4-OWED".into());
+    let _ = writeln!(out, "BRANCH C4: {c4}");
+    true
+}
+fn line_branch(green: bool, reads: &[(String, Option<Row5>)]) -> String {
+    if !green {
+        return "RED".into();
+    }
+    for (row, name) in [(Row5::Hit, "HIT"), (Row5::HitExcluded, "HIT-EXCLUDED"), (Row5::Zero, "ZERO")] {
+        if let Some((n, _)) = reads.iter().find(|(_, r)| *r == Some(row)) {
+            return format!("{name}({n}), with {} reads on this line", reads.len());
+        }
+    }
+    if reads.iter().all(|(_, r)| r.is_none()) {
+        return "UNREAD".into();
+    }
+    "NONE".into()
 }
 
 fn main() {
@@ -1415,6 +1843,38 @@ fn main() {
         Some("gcap") => {
             let mut out = String::new();
             let ok = g_cap(&a[2], &mut out);
+            print!("{out}");
+            std::process::exit(if ok { 0 } else { 1 });
+        }
+        Some("eps-series") => {
+            let mut t = String::from("#tag\tj\tkappa\tdh0\tdh1\tdh2\tdz0\tdz1\tdz2\twin\tcar\tm2\n");
+            for s in eps_series() {
+                let b = s.base;
+                let _ = writeln!(t, "{}\t{}\t{:?}\t{:?}\t{:?}\t{:?}\t{}\t{}\t{}\t{}\t{}\t{:?}", s.tag, b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], b[8], b[9], b[13]);
+            }
+            std::fs::write(&a[2], t).unwrap();
+        }
+        Some("eps-replay") => std::process::exit(if eps_replay(&a[2], threads) { 0 } else { 1 }),
+        Some("c6") => {
+            let mut out = String::new();
+            let r = c6_read(&read_eps(&a[2]), &mut out);
+            let _ = writeln!(out, "line T on C6: {} (|s_5| at most {:.4e} over the read series)", if r.geometric { "T-GEOMETRIC" } else { "T-HARMONIC" }, r.s5_max);
+            print!("{out}");
+            std::process::exit(if r.fix_green { 0 } else { 1 });
+        }
+        Some("lsqtest") => {
+            // a check of the solver: an exact linear system, and noisy data against the normal equations' solution
+            let am = [[1.0, 0.30, 0.0012], [1.0, 0.38, 0.0049], [1.0, 0.51, 0.0195], [1.0, 0.78, 0.0781]];
+            let b: [f64; 4] = [0, 1, 2, 3].map(|i| 0.7 - 1.3 * am[i][1] + 4.0 * am[i][2]);
+            let (x, r) = lsq3(am, b);
+            println!("exact: {x:?}, residuals {r:?}");
+            let bn = [b[0] + 1e-3, b[1] - 2e-3, b[2] + 1e-3, b[3] + 0.5e-3];
+            let (x2, r2) = lsq3(am, bn);
+            println!("noisy: {x2:?}, residuals {r2:?}");
+        }
+        Some("branches") => {
+            let mut out = String::new();
+            let ok = branches(&a, &mut out);
             print!("{out}");
             std::process::exit(if ok { 0 } else { 1 });
         }

@@ -94,3 +94,15 @@ this line's brief: RIPPLES-3's lane reads are a BLOCKED question for the researc
   (M-CONTROL-CANNOT-FAIL): 28 of 256 re-associated groups round differently, each below one ulp of the `2^10` block sum
   (certified and planted block 0 both `0.019571933902352286`); at `b = 2` it shows. Lane C has the same structure (off point:
   block sums equal in 5 of 6 families). Ruling 5 proposed to the lead (pins at `b = 2`); RIPPLES-2's reads wait on it.
+- 2026-12-09, RIPPLES-1 step 4 so far (`2e1b352f` and the commit below): XC6 re-run on the rebuilt `sxc` GREEN (144,052 records,
+  0 differ; peak 74 C); G-BIT GREEN (1,728 pins); G-I, G-AN (`4.4e-16`), G-R (`5.6e-13` against `1e-10`), G-R6 (`1.5e-14`),
+  G-C6-NEST and its increments (exact) GREEN; G-I-P, G-AN-P (`0.661`), G-R-P, G-R6-P (`0.36`), G-R6-FIX-P, G-C6-P caught.
+  C-7's raw outputs (line R's read) committed alone at `d4a303fd`. Host faults fixed before any gate was read on them: the
+  R6 plant tested the smallest `|eps|` where the gate reads the largest (re-read on the same log: `3.6e-1`, caught).
+  G-C6's W-SHARP sweep checked on 2 of 729 ranges (digests EQUAL, `3.4e-13` against `1e-12`); the full sweeps and the cube
+  route (`ripples_sweep.mjs`, `ripples_cube.mjs`) stopped and owed a rerun: they held the box's memory and heated the card.
+- 2026-12-09, the device on this machine: the card idles at 80 to 81 C under the box's CPU load and reaches 83 C in about two
+  minutes of full load; `gpu_run.sh` starts a job only at 75 C or below. The first G-C0 run was stopped (9 of 83 chunks) by
+  this line's own over-strict pacing (cool to 72 C); the driver is now resumable per chunk of `2^18` records with pacing 81
+  to 78 C. Device duty under these conditions is well below full: RIPPLES-1's read set (line P at `L = 1024` and `2048`,
+  `1.7e12` summands; C-3 `8.8e11`; C-4 29.5 million chains) is days of device time on this card.

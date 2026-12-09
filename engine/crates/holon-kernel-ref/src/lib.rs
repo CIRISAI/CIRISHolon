@@ -11,6 +11,9 @@ pub mod atom4;
 // L2 (kernel/SPEC_L2.md) uses atom4's exponential and L1's sine and cosine.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod beat2;
+// HAND-1 (kernel/SPEC_HAND1.md) uses L1's sine/cosine and L2's atan2.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod hand1;
 // BARRINGTON-4 and -5 amendment 1: the twins' transcendentals (uses atom4 and loop1).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod bk_trig;

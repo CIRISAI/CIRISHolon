@@ -1,5 +1,5 @@
 import numpy as np
-exec(open('gen.py').read().split('print("row |')[0])
+exec(open('review_synthetic_1.py').read().split('print("row |')[0])
 def merge(n,sz,p):
     out=[];left=n
     while left>0:

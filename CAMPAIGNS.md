@@ -204,8 +204,20 @@ The sources are opened in
   turned by `1e-2` about another direction, each keep rank one on three copies: one class carries `Gamma` from
   `0.11519` to `0.12208` on 1,296 of 1,296 modes, and the other two stay at most `4.58e-13`, under the zero bar
   `1.364e-11`. This is campaign 131's row (ii): turning the read's axis does not break rank one.
-  Next: TS's binding (`one_read1/TS_NOT_D.md`), its check and five plants; TS's rows; then the stake's branches, read
-  once. TSG7's remaining passes run for TS's letter as the card allows.
+  **ONE-READ-1 is read: branch ONE fires** (`conformance/omega/ONE_READ1_RESULTS.md`; `85fc1c0f` on
+  `omega/one-read1-hosts`). Every floor's read is one operation, `R_n(e) = e I + (1 - e) n n^T`, through one shared
+  function, and every forced result of the tower holds across the admissible class: 4,307 sessions and 353,508,704
+  calls on five certified kernels, none refused and none differing from its referee in any bit; every gate G0 to G9
+  green and every plant landing. TS's rows on kernel `06805289`: 12 of 12 pass, and the eight read moments sit on
+  `0, 1/3, 2/3, 1, 1, 4/3, 5/3, 2` at 18 of 18 points within `0.0200 %` (bar `0.2 %`). The thirds through the shared
+  read: `0.3333335254` and `0.6666662499`. TS's rows and the branch were read before amendment 7's binding was written,
+  because the lead session's messages reached the tiers line late; by the lead session's ruling
+  (`ONE_READ1_RULING_ORDER.md`) there was no second read, the binding, its five plants and the host checks were
+  completed afterwards and each came out as required, and the results say so under "The order of TS's read". TS's
+  letter is (c), written on a plant that cannot convict (TP17 moves a table word too small to reach a returned bit);
+  its replacement is the lead's ruling, and under amendment 7 the letter moves no row.
+  Next: TP17's replacement and TSG7's remaining 17 device passes, for TS's letter; paper 0's mark filled from this
+  read; then the blind review of the whole tower.
 - **80. The heavy states from a late start.** Deliverable: the walk started at a bath temperature of `4.8e15` GeV with
   no heavy states present, and the excess it leaves (with campaign 74). The excess is fixed near one-eighth of the
   heavy mass.
@@ -409,8 +421,14 @@ The sources are opened in
   TS's certified walk, the kernel is 1,784 pages with lane W on pages 1206 to 1783, all 12,170 pinned calls are bit
   for bit, every earlier pin regenerates byte-identical, and twelve plants are caught. Both bindings are frozen after
   one blind review: RANK-JOIN-1 amendment 1 (`fcd2e8ea`) and FIRST-HEAT-3 amendment 1 (`dd5e02b4`). Next: step 4, the
-  device tier, running, and the letter; then G-PIN and the one root that decides RANK-JOIN-1, at `K = 2.02450`, and
-  FIRST-HEAT-3's A2 cell on the same lane (campaign 134).
+  device tier, is certified: **lane W has its letter, (a), with the device** (`kernel/lane-w`, kernel `488faa8a`).
+  FIRST-HEAT-3's gate G-A is green on it: the kernel's `A` equals the record's in every bit at both widths
+  (`+1.1526611e-3`, `+2.7844839e-3`). RANK-JOIN-1's gates G-ARITH, G-PIN, G-READER and G-IDENT are green with their
+  plants caught; G-PIN reproduces FRAME-JOIN-1's root bit for bit (`n* = 1.68561e4`, `kappa = 3.58211e-2`,
+  `T* = 1.87674e16`). G-MONO is red: `T*` falls from `2.0676e16` at `K = 2.02450` to `1.8456e16` at `3.4` and rises to
+  `1.8481e16` at `4.04901`, while `K T*` rises at all five points. By the stake's own clause for that check the
+  one-root decision is withdrawn and the grid decides (the lead session's ruling). Next: RANK-JOIN-1's read by the
+  grid.
 - **131. What breaks rank one.** The two light families get their masses from whatever breaks rank one inside the
   frame. The keystone lists nine candidates (B1 to B9) and four ninefold readings (N-a to N-d) and prefers none.
   Deliverable: each staked on the driven and read walk with a placed read, smallest decisive first, with the
@@ -560,8 +578,18 @@ about any sample of material.
   `1 + lambda` with a soft front, and the speed inside a driven region is `1 + lambda` to six figures. The ramp arm
   (`DRIFT2_RESULTS_RAMP.md`), its gates green after amendments 4 and 5: the walk's reflection against ramp time differs
   from the textbook's exact-chirp matching at 2,770 grid points inside the reachable window (BENCH-DIFFERS), so the
-  rise times, strengths and differences are the bench proposal. Next: the switched-line bench, the board's SPICE
-  prediction against the walk's (campaign 133); DRIFT-1's packet arm.
+  rise times, strengths and differences are the bench proposal. DRIVE-PROGRAM-1
+  (`conformance/omega/DRIVE_PROGRAM1_RESULTS.md`, stake frozen after one blind review; tier `engine/kernel/dp1/`, 0
+  imports, bit for bit with its referee; rerun by the lead session, 9 of 9 gates green): the drive is the hand that
+  picks the walk's frames. A thing held at mode `k` and driven by whole hops `m` feels exactly the undriven frame at
+  mode `m k`, its own momentum unchanged, on 524,288 of 524,288 cases; this follows from the frame's definition, and
+  the Lean lemma `driven_frame_scaled_mode` is owed. With the drive's setting as the only input per frame,
+  BARRINGTON-1's NAND trees run exactly: 125,887,462 driven frames, 70,738 of 70,738 values. The start mode fixes the
+  class (the quaternion group, the binary octahedral group, or a dense set), and a thing at rest feels nothing under
+  any setting. The frames the kernel extension reaches by a kick are reached by the drive with no kick, 172,800 of
+  172,800. With hops `M` times as long the front moves exactly `M` cells a frame and the walk is the undriven walk
+  dilated by `M`: the drive buys distance per frame, not inputs per frame. Next: the switched-line bench, the board's
+  SPICE prediction against the walk's (campaign 133); DRIFT-1's packet arm.
 - **111. The time boundary and the ramp curve.** Switched on everywhere at once, the turn sends part of a matter
   pattern back along its own path and none of light's; a ramp of three beats is already too slow to reflect
   (DRIFT-1 results part 1). DRIFT-2 sections 13 to 20 stake the whole curve of reflection against ramp length, its

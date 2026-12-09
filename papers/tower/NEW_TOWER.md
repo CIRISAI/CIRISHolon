@@ -52,7 +52,7 @@ strength, the pump's strength and the turn's scale.
 **A. The read, defined once**
 - [x] A1. `Read.lean`: the class algebra, twenty-two theorems, no `sorry` (2026-12-07; `read_order_adj` and
   `read_never_undone` added 2026-12-08 on paper 0's blind review).
-- [ ] A2. ONE-READ-1 (campaign 75): frozen 2026-12-07 after one blind review (`conformance/omega/ONE_READ1_STAKE.md`),
+- [x] A2. ONE-READ-1 (campaign 75): frozen 2026-12-07 after one blind review (`conformance/omega/ONE_READ1_STAKE.md`),
   four amendments committed alone. Run on the referee: every floor's banked number reproduces through the one shared
   function, every referee gate green and every plant convicted. The three hosts that print its rows on the tiers are
   written and dry-run off every staked point (WC: 1,403,810 calls replayed on the referee, 0 differing; lane R:
@@ -65,7 +65,10 @@ strength, the pump's strength and the turn's scale.
   (`tier_R_a6.txt`): 47,850,588 calls, 0 differing; a turned axis keeps rank one on 1,296 of 1,296 modes. Amendment 7
   (2026-12-09) reads TS's rows on its certified kernel once its six kernel gates and nineteen kernel plants are
   bound, and the branches once no tier can be "not certified"; TS's letter is reported when its device steps end.
-  Owed for A2: TS's binding and its rows, then the stake's branches, read once.
+  TS's rows are read on kernel `06805289` (12 of 12; the read moments on their offsets at 18 of 18 points within
+  `0.0200 %`). **Branch ONE fires** (2026-12-09, `ONE_READ1_RESULTS.md`): 353,508,704 calls on five certified kernels,
+  none differing from its referee in any bit; every gate G0 to G9 green. TS's read was made before amendment 7's
+  binding and stands by a ruling, with the order disclosed in the results.
   What it establishes: one
   operation on every floor, by one shared function. What it measures: the read moments at large strength, and how far
   across the class every held mode can be shared. What it does not: one axis and strength for every floor, which is C1.

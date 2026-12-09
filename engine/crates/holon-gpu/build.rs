@@ -22,13 +22,13 @@ use std::process::Command;
 /// Every kernel translation unit, by stem. NAMED rather than globbed: a glob would compile
 /// whatever happened to be in the directory, so a stray file becomes a build input and a
 /// deleted one stops being checked without anything saying so.
-const KERNELS: [&str; 8] = ["fold", "lanes_sigma", "vec", "mps_blocks", "array_drive", "array_medium", "array_walk", "array_walk2"];
+const KERNELS: [&str; 9] = ["fold", "lanes_sigma", "vec", "mps_blocks", "array_drive", "array_medium", "array_walk", "array_walk2", "array_walk3"];
 
 /// Per-kernel flags. `lanes_sigma` is the transliteration of a host body and is gated
 /// bit-identical to it, so fused multiply-add — which the host never performs — is off.
 fn extra_flags(stem: &str) -> &'static [&'static str] {
     match stem {
-        "lanes_sigma" | "vec" | "mps_blocks" | "array_walk" | "array_walk2" => &["-fmad=false"],
+        "lanes_sigma" | "vec" | "mps_blocks" | "array_walk" | "array_walk2" | "array_walk3" => &["-fmad=false"],
         _ => &[],
     }
 }

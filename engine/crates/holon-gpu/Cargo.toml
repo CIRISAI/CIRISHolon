@@ -81,3 +81,7 @@ path = "src/bin/array-walk1.rs"
 [[bin]]
 name = "array-walk2"
 path = "src/bin/array-walk2.rs"
+
+[[bin]]
+name = "array-walk3"
+path = "src/bin/array-walk3.rs"

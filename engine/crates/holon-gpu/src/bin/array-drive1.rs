@@ -783,6 +783,223 @@ fn growth_ratio(at_half: f64, at_full: f64) -> String {
     format!("{r:.2} times{}", if r > 2.2 { " (faster than proportion)" } else if r < 1.8 { " (slower than proportion)" } else { " (in proportion)" })
 }
 
+
+/// The median with the two middle values averaged.
+fn median2(v: &mut Vec<f64>) -> f64 {
+    v.retain(|x| x.is_finite());
+    if v.is_empty() {
+        return f64::NAN;
+    }
+    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    let n = v.len();
+    if n % 2 == 1 { v[n / 2] } else { 0.5 * (v[n / 2 - 1] + v[n / 2]) }
+}
+
+/// The local peaks of a kept spectrum between `lo` and `hi` Hz that stand at `thr` floors or more: (frequency,
+/// amplitude, floors). A peak's floor is the median of the spectrum from 0.85 to 1.18 of its frequency.
+fn peaks(a: &[f32], df: f64, lo: f64, hi: f64, thr: f64) -> Vec<(f64, f64, f64)> {
+    let n = a.len();
+    let mut out = Vec::new();
+    for i in ((lo / df) as usize).max(3)..((hi / df) as usize).min(n - 2) {
+        if a[i] > a[i - 1] && a[i] >= a[i + 1] {
+            let (w0, w1) = (((i as f64 * 0.85) as usize).max(2), ((i as f64 * 1.18) as usize + 1).min(n - 1));
+            let mut w: Vec<f64> = a[w0..w1].iter().map(|&x| x as f64).collect();
+            let fl = median2(&mut w);
+            if a[i] as f64 > thr * fl {
+                out.push((i as f64 * df, a[i] as f64, a[i] as f64 / fl));
+            }
+        }
+    }
+    out
+}
+
+/// The census of a stored sweep's lines (the clock's mean series): `array-drive1 sweep-census <tag> <cadence Hz> <floors>`.
+/// A line belongs to a family when it lies within 1.5 bins of a member. Families, each taken from what the ones
+/// before it left: whole multiples of the drive (1 to 16); a multiple of the drive (0 to 16) plus or minus one to
+/// three times the cadence; then, among the rest, the drive (or nothing) plus or minus a multiple of a fraction of the
+/// cadence. The chance of each is the share of 40,000 seeded random (drive, frequency) pairs that the same test takes.
+fn sweep_census(tag: &str, cadence: f64, thr: f64) -> i32 {
+    let dir = data_dir().join(format!("sweep/{tag}"));
+    let j = read_json(&dir.join("sweep.json"));
+    let (n_keep, df) = (j["n_keep"].as_u64().unwrap() as usize, j["df_hz"].as_f64().unwrap());
+    let raw = std::fs::read(dir.join("spectra.f32")).unwrap();
+    let spec = |step: usize| -> Vec<f32> {
+        let o = (step * 6 + 5) * n_keep * 4;
+        raw[o..o + n_keep * 4].chunks(4).map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]])).collect()
+    };
+    let steps = j["steps"].as_array().unwrap();
+    let tol = 1.5 * df;
+    let mut lines: Vec<(f64, f64)> = Vec::new(); // (drive, line)
+    let mut drives = Vec::new();
+    for (k, s) in steps.iter().enumerate() {
+        let f = s["f_hz"].as_f64().unwrap_or(0.0);
+        if f == 0.0 {
+            continue;
+        }
+        drives.push(f);
+        for (pf, _, _) in peaks(&spec(k), df, 0.6, 160.0, thr) {
+            lines.push((f, pf));
+        }
+    }
+    let harmonic = |f: f64, pf: f64| (1..=16).any(|m| (m as f64 * f - pf).abs() <= tol);
+    let tick = |c0: f64, f: f64, pf: f64| (0..=16).any(|m| (-3i32..=3).any(|c| c != 0 && ((m as f64 * f + c as f64 * c0).abs() - pf).abs() <= tol));
+    // the cadence, from the lines of the tick family that are not the drive's own multiples: two passes
+    let mut c0 = cadence;
+    let (mut fit_n, mut fit_mad) = (0usize, f64::NAN);
+    for _ in 0..2 {
+        let mut est = Vec::new();
+        for &(f, pf) in &lines {
+            if harmonic(f, pf) {
+                continue;
+            }
+            'found: for m in 0..=16 {
+                for c in -3i32..=3 {
+                    if c == 0 || ((m as f64 * f + c as f64 * c0).abs() - pf).abs() > tol {
+                        continue;
+                    }
+                    for sg in [1.0, -1.0] {
+                        let v = (sg * pf - m as f64 * f) / c as f64;
+                        if (v - c0).abs() < 1.0 {
+                            est.push(v);
+                            break 'found;
+                        }
+                    }
+                }
+            }
+        }
+        fit_n = est.len();
+        let med = median2(&mut est.clone());
+        fit_mad = median2(&mut est.iter().map(|x| (x - med).abs()).collect());
+        c0 = med;
+    }
+    let base = |f: f64, pf: f64| harmonic(f, pf) || tick(c0, f, pf);
+    let n_h = lines.iter().filter(|&&(f, pf)| harmonic(f, pf)).count();
+    let n_t = lines.iter().filter(|&&(f, pf)| !harmonic(f, pf) && tick(c0, f, pf)).count();
+    let rest: Vec<(f64, f64)> = lines.iter().cloned().filter(|&(f, pf)| !base(f, pf)).collect();
+    let mut rng = Rng::derive(SEED, "sweep/census");
+    let draws: Vec<(f64, f64)> = (0..40_000).map(|_| (drives[((rng.uniform() * drives.len() as f64) as usize).min(drives.len() - 1)], 0.6 + rng.uniform() * 159.4)).collect();
+    let ch_h = draws.iter().filter(|&&(f, pf)| harmonic(f, pf)).count() as f64 / draws.len() as f64;
+    let ch_t = draws.iter().filter(|&&(f, pf)| !harmonic(f, pf) && tick(c0, f, pf)).count() as f64 / draws.len() as f64;
+    let drest: Vec<(f64, f64)> = draws.iter().cloned().filter(|&(f, pf)| !base(f, pf)).collect();
+    println!("census of sweep {tag}: {} driven steps, lines of the clock's mean series at {thr} floors or more between 0.6 and 160 Hz: {}", drives.len(), lines.len());
+    println!("  the cadence, from {fit_n} lines that carry it one to three times: {c0:.3} Hz, median absolute deviation {fit_mad:.3} Hz");
+    println!("  whole multiples of the drive (1 to 16): {n_h} (a random frequency: {:.1} %)", 100.0 * ch_h);
+    println!("  a multiple of the drive (0 to 16) plus or minus 1 to 3 times the cadence, not counted above: {n_t} (chance {:.1} %)", 100.0 * ch_t);
+    println!("  left: {} (of the random pairs {:.1} % are left)", rest.len(), 100.0 * drest.len() as f64 / draws.len() as f64);
+    let frac = |name: &str, d: i32, kmax: i32, keep: &dyn Fn(i32) -> bool| {
+        let sub = c0 / d as f64;
+        let hit = |f: f64, pf: f64| (-kmax..=kmax).any(|c| c != 0 && keep(c) && (((f + c as f64 * sub).abs() - pf).abs() <= tol || ((c as f64 * sub).abs() - pf).abs() <= tol));
+        let got = rest.iter().filter(|&&(f, pf)| hit(f, pf)).count();
+        let ch = drest.iter().filter(|&&(f, pf)| hit(f, pf)).count() as f64 / drest.len().max(1) as f64;
+        println!("  of those left, the drive (or nothing) plus or minus {name} of the cadence: {got} of {} (chance {:.1} %, expected {:.1})", rest.len(), 100.0 * ch, ch * rest.len() as f64);
+    };
+    frac("fifths", 5, 16, &|c| c % 5 != 0);
+    frac("odd tenths", 10, 32, &|c| c % 2 != 0);
+    frac("halves (odd)", 2, 6, &|c| c % 2 != 0);
+    frac("thirds", 3, 10, &|c| c % 3 != 0);
+    frac("quarters (odd)", 4, 12, &|c| c % 2 != 0);
+    frac("sevenths", 7, 22, &|c| c % 7 != 0);
+    frac("eighths (odd)", 8, 25, &|c| c % 2 != 0);
+    frac("fifteenths (not fifths or thirds)", 15, 48, &|c| c % 3 != 0 && c % 5 != 0);
+    0
+}
+
+/// How alike the sensors are, and the injectors' work, on a stored sweep: `array-drive1 sweep-sensors <tag>`.
+/// Size: the standard deviation of the 36 sensors' lines at the drive over their median. Phase: the circular standard
+/// deviation of their phases, also as a time (over 2 pi f). Work: the injectors' on-half slices over a step.
+fn sweep_sensors(tag: &str) -> i32 {
+    let dir = data_dir().join(format!("sweep/{tag}"));
+    let j = read_json(&dir.join("sweep.json"));
+    let steps = j["steps"].as_array().unwrap();
+    let text = std::fs::read_to_string(dir.join("lines.tsv")).unwrap();
+    let mut rows = text.lines();
+    let hdr: Vec<&str> = rows.next().unwrap().split('\t').collect();
+    let col = |name: &str| hdr.iter().position(|h| *h == name).unwrap();
+    let (c_step, c_amp, c_ph, c_cyc) = (col("step"), col("rate_f"), col("rate_ph_f"), col("mean_cycles"));
+    let mut per: Vec<Vec<(f64, f64, f64)>> = vec![Vec::new(); steps.len()];
+    for r in rows {
+        let p: Vec<&str> = r.split('\t').collect();
+        let k: usize = p[c_step].parse().unwrap();
+        per[k].push((p[c_amp].parse().unwrap_or(f64::NAN), p[c_ph].parse().unwrap_or(f64::NAN), p[c_cyc].parse().unwrap_or(f64::NAN)));
+    }
+    let mut cyc: Vec<i64> = per.iter().flatten().map(|r| r.2.round() as i64).collect();
+    cyc.sort();
+    cyc.dedup();
+    println!("sensors of sweep {tag}: cycles a work unit over every sensor and step: {:?}", cyc);
+    let mut idx: Vec<usize> = (0..steps.len()).filter(|&k| steps[k]["f_hz"].as_f64().unwrap_or(0.0) > 0.0).collect();
+    idx.sort_by(|&a, &b| steps[a]["f_hz"].as_f64().partial_cmp(&steps[b]["f_hz"].as_f64()).unwrap());
+    println!("   drive      line (median)   size sd/median   phase sd (rad)   as a time");
+    let (mut big_sz, mut big_ph, mut big_t) = (Vec::new(), Vec::new(), Vec::new());
+    for &k in &idx {
+        let f = steps[k]["f_hz"].as_f64().unwrap();
+        let mut amp: Vec<f64> = per[k].iter().map(|r| r.0).collect();
+        let n = amp.len() as f64;
+        let mean = amp.iter().sum::<f64>() / n;
+        let sd = (amp.iter().map(|a| (a - mean).powi(2)).sum::<f64>() / n).sqrt();
+        let med = median2(&mut amp);
+        let (c, s) = (per[k].iter().map(|r| r.1.cos()).sum::<f64>() / n, per[k].iter().map(|r| r.1.sin()).sum::<f64>() / n);
+        let rb = (c * c + s * s).sqrt();
+        let csd = (-2.0 * rb.ln()).max(0.0).sqrt();
+        let us = csd / (2.0 * std::f64::consts::PI * f) * 1e6;
+        println!("{f:8.3}   {:9.4} %   {:9.3} %   {csd:12.5}   {us:8.1} us", 100.0 * med, 100.0 * sd / med);
+        if med >= 0.01 {
+            big_sz.push(100.0 * sd / med);
+            big_ph.push(csd);
+            big_t.push(us);
+        }
+    }
+    let rng_of = |v: &Vec<f64>| (v.iter().cloned().fold(f64::INFINITY, f64::min), v.iter().cloned().fold(f64::NEG_INFINITY, f64::max));
+    println!("over the {} drives whose line is 1 % of the clock or more: size {:.3} to {:.3} %, phase {:.5} to {:.5} rad, as a time {:.1} to {:.1} us",
+        big_sz.len(), rng_of(&big_sz).0, rng_of(&big_sz).1, rng_of(&big_ph).0, rng_of(&big_ph).1, rng_of(&big_t).0, rng_of(&big_t).1);
+    // the injectors' work, a band of drives
+    let secs = j["seconds"].as_f64().unwrap() + 2.0;
+    println!("\nthe injectors' work over a step of {secs} s (the pre-settle and the capture), a band of drives:");
+    println!("   band (Hz)     steps   slices (million)   mean power (W)   slices a joule (sd as a share of the mean)");
+    let bands = [(1.0, 2.5), (2.5, 5.0), (5.0, 7.0), (7.0, 16.0), (16.0, 30.0), (30.0, 65.0)];
+    let work = |lo: f64, hi: f64| -> Vec<(f64, f64, f64)> {
+        idx.iter().filter_map(|&k| {
+            let s = &steps[k];
+            let f = s["f_hz"].as_f64().unwrap();
+            if f < lo || f >= hi { return None; }
+            let (inj, pw) = (s["inj_cycles_total"].as_f64()?, s["power_w"].as_f64()?);
+            Some((inj, pw, inj / (pw * secs)))
+        }).collect()
+    };
+    let mean = |v: &Vec<f64>| v.iter().sum::<f64>() / v.len().max(1) as f64;
+    for (lo, hi) in bands {
+        let w = work(lo, hi);
+        if w.is_empty() { continue; }
+        let (a, b, c): (Vec<f64>, Vec<f64>, Vec<f64>) = (w.iter().map(|x| x.0).collect(), w.iter().map(|x| x.1).collect(), w.iter().map(|x| x.2).collect());
+        let m = mean(&c);
+        let sd = (c.iter().map(|x| (x - m).powi(2)).sum::<f64>() / c.len() as f64).sqrt();
+        println!("   {lo:4.1} to {hi:4.1}   {:5}   {:16.2}   {:14.1}   {:9.0} ({:.1} %)", w.len(), mean(&a) / 1e6, mean(&b), m, 100.0 * sd / m);
+    }
+    // 7 to 16 Hz against 1 to 2.5 Hz: the differences, and a permutation test over the steps of the two bands
+    let (lo, hi) = (work(1.0, 2.5), work(7.0, 16.0));
+    if !lo.is_empty() && !hi.is_empty() {
+        let d = |sel: usize| -> f64 {
+            let g = |w: &Vec<(f64, f64, f64)>| mean(&w.iter().map(|x| [x.0, x.1, x.2][sel]).collect());
+            g(&hi) / g(&lo) - 1.0
+        };
+        let all: Vec<(f64, f64, f64)> = lo.iter().chain(hi.iter()).cloned().collect();
+        let mut rng = Rng::derive(SEED, "sweep/sensors/perm");
+        let trials = 20_000;
+        let mut worse = [0usize; 2];
+        for _ in 0..trials {
+            let mut o: Vec<usize> = (0..all.len()).collect();
+            rng.shuffle(&mut o);
+            for (q, sel) in [0usize, 2].iter().enumerate() {
+                let a = mean(&o[..lo.len()].iter().map(|&i| [all[i].0, all[i].1, all[i].2][*sel]).collect());
+                let b = mean(&o[lo.len()..].iter().map(|&i| [all[i].0, all[i].1, all[i].2][*sel]).collect());
+                if (b / a - 1.0).abs() >= d(*sel).abs() { worse[q] += 1; }
+            }
+        }
+        println!("7 to 16 Hz against 1 to 2.5 Hz: work {:+.1} %, mean power {:+.1} %, work a joule {:+.1} %; a shuffle of the two bands' steps does as well in {:.4} (work) and {:.4} (work a joule) of {trials} draws",
+            100.0 * d(0), 100.0 * d(1), 100.0 * d(2), worse[0] as f64 / trials as f64, worse[1] as f64 / trials as f64);
+    }
+    0
+}
+
 /// The sweep reader's plants, on synthetic series (no card): a line planted at half the drive frequency must come
 /// back in amplitude and phase; the same series without it must read at its floor; a line planted on one sensor only
 /// must not appear on the others.
@@ -1300,6 +1517,8 @@ fn main() {
         Some("sweep") => sweep(&args),
         Some("sweep-plants") => sweep_plants(),
         Some("sweep-read") => sweep_read(&args[2]),
+        Some("sweep-census") => sweep_census(&args[2], args[3].parse().expect("cadence"), args.get(4).and_then(|x| x.parse().ok()).unwrap_or(8.0)),
+        Some("sweep-sensors") => sweep_sensors(&args[2]),
         _ => {
             eprintln!("usage: array-drive1 support | p0-block <n> <attempt> | p0-commit | null-block <n> <attempt>");
             2

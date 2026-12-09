@@ -38,6 +38,7 @@ const REF = opt('--ref');
 if (!REF) { console.error('oneread_ts: --ref <oneread_ts_ref binary> is required'); process.exit(2); }
 const KERNEL = opt('--kernel');
 const PLANT = opt('--plant');
+let A5P2_DONE = false;
 // ONE-READ-1 amendment 5, item 3: TS's rows on TS's own certified kernel, bound by sha256 to TS's letter. The letter
 // is (c) at ee333f04 on kernel/ts-build (one_read1/LETTERS.md): ONE-READ-1 reads TS on this kernel.
 const TS_DIGEST = '06805289f41893112783271144a4a70871bec4987170d4c1d6a8219a36e95a24';
@@ -170,7 +171,19 @@ class Session {
     this.refIdx = this.c('ts_refusals');
     const path = join(logDir, this.name + '.log');
     if (this.kernel) {
-      writeFileSync(path, this.lines.join('\n') + '\n');
+      let text = this.lines.join('\n') + '\n';
+      // ONE-READ-1 amendment 5, plant A5-P2: one return bit flipped in the first operator-form (kind 1) session's log; its replay
+      // check must fail, and the host must then print no row (item 6's stop)
+      if (PLANT === 'A5P2' && !A5P2_DONE && /kind1/.test(this.name)) {
+        const i = this.lines.findIndex((l) => l.startsWith('ts_sixteen ') || l.startsWith('ts_word ') || l.startsWith('ts_net '));
+        const [lhs, ret] = this.lines[i].split(' = ');
+        const flipped = '0x' + (BigInt(ret) ^ 1n).toString(16).padStart(16, '0');
+        const ls = this.lines.slice(); ls[i] = lhs + ' = ' + flipped; text = ls.join('\n') + '\n';
+        A5P2_DONE = true; console.error(`plant A5-P2: session ${this.name} call ${i + 1}: ${ret} -> ${flipped}`);
+      }
+      writeFileSync(path, text);
+      this.sha256 = createHash('sha256').update(text).digest('hex');
+      this.ncalls = this.lines.length;
       let out, done = true;
       try { out = execFileSync(REF, ['run', '--log', path, '--check'], { encoding: 'utf8', maxBuffer: 1 << 30 }); } catch (err) { out = String(err.stdout ?? ''); done = false; }
       const rows = out.trim().split('\n');
@@ -178,7 +191,9 @@ class Session {
       this.res = rows.filter((l) => !l.startsWith('replay:') && !l.startsWith('  call')).map((l) => l.slice(l.indexOf(' = ') + 3));
       if (this.res.length !== this.lines.length) throw new Error('the referee returned ' + this.res.length + ' of ' + this.lines.length);
       this.replayOk = done && / 0 returns differ/.test(tail[0] ?? '') && this.res[this.refIdx] === '0';
-      return { ok: this.replayOk, out: tail.join(' | ') + `; ${this.res[this.refIdx]} refused` };
+      execFileSync('gzip', ['-f', '-n', path]);
+      console.error(`session ${this.name}: ${this.ncalls} calls, replay ${this.replayOk ? 'equal' : 'DIFFERS or refused'}, sha256 ${this.sha256}`);
+      return { ok: this.replayOk, name: this.name, calls: this.ncalls, sha256: this.sha256, log: path + '.gz', out: tail.join(' | ') + `; ${this.res[this.refIdx]} refused` };
     }
     writeFileSync(path, this.lines.join('\n') + '\n');
     const out = execFileSync(REF, ['run', '--log', path], { encoding: 'utf8', maxBuffer: 1 << 30 });
@@ -315,7 +330,8 @@ function opLine(r) {
 }
 // ------------------------------------------------------------------------------------------------ run and print, in the stake's order
 const OUT = [];
-const say = (t = '') => { OUT.push(t); console.log(t); };
+// ONE-READ-1 amendment 5, item 6: rows are held until every session's replay check has passed; then printed and written
+const say = (t = '') => { OUT.push(t); };
 const J = { kernel_sha256: KDIGEST, mode: STAKED ? 'staked' : 'dry', engine: KERNEL ? 'kernel' : 'referee (Ts, kernel mode)', plant: PLANT ?? null, lead_word: LEAD_WORD ?? null, rows: {}, runs: [], unbuilt: [] };
 const want = (id) => !ONLY || ONLY.has(id);
 const e = (x) => (x === null || x === undefined ? 'n/a' : x === 0 ? '0' : Math.abs(x) < 1e-3 || Math.abs(x) >= 1e4 ? x.toExponential(6) : x.toPrecision(10));
@@ -401,15 +417,24 @@ if (want('S8')) {
   say(`  floor 2's unit X: R1's X above, at each (p, kappa)`);
 }
 
-say(`=== the calls on TS's referee`);
 let ok = true;
 for (const r of J.runs) { ok &&= r.ok; }
+const base = STAKED ? 'tier_ts' : KERNEL ? 'host_ts_kernel_dry' : 'host_ts_dry';
+if (!ok) {
+  const bad = J.runs.filter((r) => !r.ok);
+  const t = [`=== ONE-READ-1 on TS: STOPPED by the replay check before any row was printed (ONE_READ1_AMEND5.md item 6); nothing computed is a row${PLANT ? ', plant ' + PLANT : ''}`,
+    `kernel: ${KERNEL ? 'sha256 ' + KDIGEST : 'none'}`, ...bad.map((r) => `  ${r.name ?? '?'}: ${r.out}`)];
+  writeFileSync(join(outDir, base + (PLANT ? '_' + PLANT : '') + '_STOP.txt'), t.join('\n') + '\n');
+  console.log(t.join('\n'));
+  process.exit(1);
+}
+say(`=== the calls on TS's referee`);
 say(`  ${J.runs.length} sessions; ${J.runs.map((r) => r.out).join('; ')}`);
 say(`calls: ${ok ? 'every call accepted (ts_refusals 0 in every session)' + (KERNEL ? ', every return equal to the referee\'s bit for bit' : '') : 'a call refused, or a return differs from the referee'}`);
 const tabs = Object.values(tables).map((t) => `${t.name} m ${t.m} fnv ${t.fnv}`);
 say(`tables (the frozen Ticks::new, Table::to_bytes): ${tabs.join('; ')}`);
 J.tables = tables;
-const base = STAKED ? 'tier_ts' : KERNEL ? 'host_ts_kernel_dry' : 'host_ts_dry';
+for (const l of OUT) console.log(l);
 writeFileSync(join(outDir, base + (PLANT ? '_' + PLANT : '') + '.txt'), OUT.join('\n') + '\n');
 writeFileSync(join(outDir, base + (PLANT ? '_' + PLANT : '') + '.json'), JSON.stringify(J, null, 1) + '\n');
 process.exit(ok ? 0 : 1);

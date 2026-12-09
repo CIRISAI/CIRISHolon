@@ -1,0 +1,322 @@
+{
+ "kernel_sha256": "06805289f41893112783271144a4a70871bec4987170d4c1d6a8219a36e95a24",
+ "mode": "dry",
+ "engine": "kernel",
+ "plant": null,
+ "lead_word": null,
+ "rows": {
+  "G2": {
+   "K": 17,
+   "p": 0.4,
+   "kappa": 0.05,
+   "kind0": {
+    "X": -0.0010380113871740922,
+    "worst": 0.001071491879341302,
+    "off1": [
+     true,
+     true,
+     true
+    ],
+    "A": 0.0010380122079059826
+   },
+   "kind1": {
+    "X": -0.0010380113909399,
+    "worst": 0.0010714941480289841,
+    "A": 0.0010380122065843974
+   }
+  },
+  "G3 17 0.4 0.7": {
+   "0": {
+    "net": [
+     -0.0001874927957407192,
+     -0.00009127146765831859,
+     -0.00004532387389689174,
+     -0.00002262287224251118,
+     -0.000011306546510905547,
+     -0.0000056526579058031
+    ],
+    "aLim": -0.0028938457887505544,
+    "err": 6.21622208345305e-7
+   },
+   "1": {
+    "net": [
+     -0.0001874927957407192,
+     -0.00009127146765787452,
+     -0.00004532387389689174,
+     -0.00002262287224117894,
+     -0.000011306546510017386,
+     -0.000005652657906469222
+    ],
+    "aLim": -0.0028938457896600326,
+    "err": 6.216234020354171e-7
+   },
+   "3": {
+    "net": [
+     -0.0001874927957404972,
+     -0.00009127146765831859,
+     -0.000045323873897779905,
+     -0.000022622872243399346,
+     -0.000011306546510017386,
+     -0.000005652657903360654
+    ],
+    "aLim": -0.0028938457864768593,
+    "err": 6.216205030739642e-7
+   },
+   "4": {
+    "net": [
+     -0.0001874927957404972,
+     -0.00009127146765831859,
+     -0.000045323873897779905,
+     -0.000022622872243399346,
+     -0.000011306546510017386,
+     -0.000005652657903360654
+    ],
+    "aLim": -0.0028938457864768593,
+    "err": 6.216205030739642e-7
+   }
+  },
+  "A45": {
+   "fwd": 0.00003374568191585069,
+   "flat": 0,
+   "rev": -1.6701166695989029e-9,
+   "run": {
+    "ok": true,
+    "name": "a45_K17",
+    "calls": 14,
+    "sha256": "4d51c7fe4e1c85e55aaeec6466a2e71cd0cb31d8fc1bc0eaf241c3ac33fd943d",
+    "log": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/logs/a45_K17.log.gz",
+    "out": "replay: 14 calls on Ts (Kernel mode); 0 returns differ in any bit; 0 refused"
+   }
+  },
+  "G7": {
+   "cases": 12,
+   "nz0": 0,
+   "worst1": 5.7730544303786534e-15
+  },
+  "R1 0.4 0.05": {
+   "X": -0.0010380113871740922,
+   "worst": 0.001071491879341302
+  },
+  "S8 17 0.4 0.7": {
+   "0": {
+    "net": [
+     -0.0001874927957407192,
+     -0.00009127146765831859,
+     -0.00004532387389689174,
+     -0.00002262287224251118,
+     -0.000011306546510905547,
+     -0.0000056526579058031
+    ],
+    "aLim": -0.0028938457887505544,
+    "err": 6.21622208345305e-7
+   },
+   "1": {
+    "net": [
+     -0.0001874927957407192,
+     -0.00009127146765787452,
+     -0.00004532387389689174,
+     -0.00002262287224117894,
+     -0.000011306546510017386,
+     -0.000005652657906469222
+    ],
+    "aLim": -0.0028938457896600326,
+    "err": 6.216234020354171e-7
+   },
+   "4": {
+    "net": [
+     -0.0001874927957404972,
+     -0.00009127146765831859,
+     -0.000045323873897779905,
+     -0.000022622872243399346,
+     -0.000011306546510017386,
+     -0.000005652657903360654
+    ],
+    "aLim": -0.0028938457864768593,
+    "err": 6.216205030739642e-7
+   }
+  }
+ },
+ "runs": [
+  {
+   "ok": true,
+   "name": "sixteen_K17_p0.4_k0.05_kind0",
+   "calls": 122,
+   "sha256": "115bc172dc20611270b67b6539835179101808998559febabf7b46efd444b6df",
+   "log": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/logs/sixteen_K17_p0.4_k0.05_kind0.log.gz",
+   "out": "replay: 122 calls on Ts (Kernel mode); 0 returns differ in any bit; 0 refused"
+  },
+  {
+   "ok": true,
+   "name": "sixteen_K17_p0.4_k0.05_kind1",
+   "calls": 98,
+   "sha256": "e278f443a6a05fecc634a0d1ef72027c34c2c7d6759b1d0c2b030de916c94be2",
+   "log": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/logs/sixteen_K17_p0.4_k0.05_kind1.log.gz",
+   "out": "replay: 98 calls on Ts (Kernel mode); 0 returns differ in any bit; 0 refused"
+  },
+  {
+   "ok": true,
+   "name": "words_K17_p0.4_k0.05_kind0",
+   "calls": 23,
+   "sha256": "590a4fa8f5735c4d1ff37af54276a9bdd975975476a5b5d2657303b666e30182",
+   "log": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/logs/words_K17_p0.4_k0.05_kind0.log.gz",
+   "out": "replay: 23 calls on Ts (Kernel mode); 0 returns differ in any bit; 0 refused"
+  },
+  {
+   "ok": true,
+   "name": "words_K17_p0.4_k0.05_kind1",
+   "calls": 17,
+   "sha256": "53c54925a625f14f0cc8e11e564946ecb9c20f5faa63cf2a632627ab468fe7e7",
+   "log": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/logs/words_K17_p0.4_k0.05_kind1.log.gz",
+   "out": "replay: 17 calls on Ts (Kernel mode); 0 returns differ in any bit; 0 refused"
+  },
+  {
+   "ok": true,
+   "name": "net_K17_p0.4_k0.7",
+   "calls": 104,
+   "sha256": "fac109c81b46bad92c0d5134775ddfb03c67688717ea0f3b5962ee6b7dd48401",
+   "log": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/logs/net_K17_p0.4_k0.7.log.gz",
+   "out": "replay: 104 calls on Ts (Kernel mode); 0 returns differ in any bit; 0 refused"
+  },
+  {
+   "ok": true,
+   "name": "a45_K17",
+   "calls": 14,
+   "sha256": "4d51c7fe4e1c85e55aaeec6466a2e71cd0cb31d8fc1bc0eaf241c3ac33fd943d",
+   "log": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/logs/a45_K17.log.gz",
+   "out": "replay: 14 calls on Ts (Kernel mode); 0 returns differ in any bit; 0 refused"
+  },
+  {
+   "ok": true,
+   "name": "net_K17_p0_k0.7",
+   "calls": 56,
+   "sha256": "4be4c46116a67c375e685a8c90c573fec21ac787e2b3876deaf409ebf6998aba",
+   "log": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/logs/net_K17_p0_k0.7.log.gz",
+   "out": "replay: 56 calls on Ts (Kernel mode); 0 returns differ in any bit; 0 refused"
+  },
+  {
+   "ok": true,
+   "name": "net_K17_p1_k0.7",
+   "calls": 56,
+   "sha256": "a2e4c1b7c04c0dd281df4829d668722e9b20fced66ab1289184db637fdecc80a",
+   "log": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/logs/net_K17_p1_k0.7.log.gz",
+   "out": "replay: 56 calls on Ts (Kernel mode); 0 returns differ in any bit; 0 refused"
+  },
+  {
+   "ok": true,
+   "name": "sixteen_K17_p0.4_k0.05_kind0",
+   "calls": 122,
+   "sha256": "115bc172dc20611270b67b6539835179101808998559febabf7b46efd444b6df",
+   "log": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/logs/sixteen_K17_p0.4_k0.05_kind0.log.gz",
+   "out": "replay: 122 calls on Ts (Kernel mode); 0 returns differ in any bit; 0 refused"
+  },
+  {
+   "ok": true,
+   "name": "net_K17_p0.4_k0.7",
+   "calls": 80,
+   "sha256": "3a64cf1ca3280f45bc5a8cbaeb3502decd92730257393372c64fef4cbf4144f0",
+   "log": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/logs/net_K17_p0.4_k0.7.log.gz",
+   "out": "replay: 80 calls on Ts (Kernel mode); 0 returns differ in any bit; 0 refused"
+  }
+ ],
+ "unbuilt": [],
+ "tables": {
+  "17_tau96_plain": {
+   "name": "17_tau96_plain",
+   "path": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/tables/17_tau96_plain.bin",
+   "m": 172800,
+   "decays": 1.0000182395076995,
+   "fnv": "0cd07443c48a4982"
+  },
+  "17_tau192_plain": {
+   "name": "17_tau192_plain",
+   "path": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/tables/17_tau192_plain.bin",
+   "m": 345600,
+   "decays": 1.0000182395074302,
+   "fnv": "07dce18734519cbf"
+  },
+  "17_tau384_plain": {
+   "name": "17_tau384_plain",
+   "path": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/tables/17_tau384_plain.bin",
+   "m": 691200,
+   "decays": 1.0000182395069503,
+   "fnv": "695310807de497b7"
+  },
+  "17_tau32_plain": {
+   "name": "17_tau32_plain",
+   "path": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/tables/17_tau32_plain.bin",
+   "m": 57600,
+   "decays": 1.0000182395078632,
+   "fnv": "90a5c91132ef267a"
+  },
+  "17_tau64_plain": {
+   "name": "17_tau64_plain",
+   "path": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/tables/17_tau64_plain.bin",
+   "m": 115200,
+   "decays": 1.000018239507773,
+   "fnv": "a66c9409229515f3"
+  },
+  "17_tau128_plain": {
+   "name": "17_tau128_plain",
+   "path": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/tables/17_tau128_plain.bin",
+   "m": 230400,
+   "decays": 1.0000182395076285,
+   "fnv": "64e6a7ee43b45784"
+  },
+  "17_geo16_plain": {
+   "name": "17_geo16_plain",
+   "path": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/tables/17_geo16_plain.bin",
+   "m": 140,
+   "decays": 1.0000182395079509,
+   "fnv": "52fa279b67d626a5"
+  },
+  "17_geo32_plain": {
+   "name": "17_geo32_plain",
+   "path": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/tables/17_geo32_plain.bin",
+   "m": 280,
+   "decays": 1.0000182395079515,
+   "fnv": "05e22ef7ea9f77a0"
+  },
+  "17_geo64_plain": {
+   "name": "17_geo64_plain",
+   "path": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/tables/17_geo64_plain.bin",
+   "m": 558,
+   "decays": 1.0000182395079513,
+   "fnv": "c8c46ddb11bb104e"
+  },
+  "17_geo128_plain": {
+   "name": "17_geo128_plain",
+   "path": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/tables/17_geo128_plain.bin",
+   "m": 1115,
+   "decays": 1.000018239507953,
+   "fnv": "b1887bc30bc3ad06"
+  },
+  "17_geo256_plain": {
+   "name": "17_geo256_plain",
+   "path": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/tables/17_geo256_plain.bin",
+   "m": 2228,
+   "decays": 1.0000182395079504,
+   "fnv": "8dd83d1ca0b362c9"
+  },
+  "17_geo512_plain": {
+   "name": "17_geo512_plain",
+   "path": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/tables/17_geo512_plain.bin",
+   "m": 4455,
+   "decays": 1.0000182395079469,
+   "fnv": "7e24b96de55b6f59"
+  },
+  "17_tau64_flat": {
+   "name": "17_tau64_flat",
+   "path": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/tables/17_tau64_flat.bin",
+   "m": 115200,
+   "decays": 1.000018239507773,
+   "fnv": "86fe63033bf2c9ac"
+  },
+  "17_tau64_reversed": {
+   "name": "17_tau64_reversed",
+   "path": "/tmp/claude-1000/s/194484402520/scratchpad/agy-tiers/work/ts_kdry/tables/17_tau64_reversed.bin",
+   "m": 115200,
+   "decays": 1.000018239507773,
+   "fnv": "049b0741381fcbe7"
+  }
+ }
+}

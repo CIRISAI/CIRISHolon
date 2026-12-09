@@ -1,0 +1,278 @@
+{
+ "kernel_sha256": null,
+ "mode": "dry",
+ "engine": "referee (Ts, kernel mode)",
+ "plant": null,
+ "lead_word": null,
+ "rows": {
+  "G2": {
+   "K": 17,
+   "p": 0.4,
+   "kappa": 0.05,
+   "kind0": {
+    "X": -0.0010380113871740922,
+    "worst": 0.001071491879341302,
+    "off1": [
+     true,
+     true,
+     true
+    ],
+    "A": 0.0010380122079059826
+   },
+   "kind1": {
+    "X": -0.0010380113909399,
+    "worst": 0.0010714941480289841,
+    "A": 0.0010380122065843974
+   }
+  },
+  "G3 17 0.4 0.7": {
+   "0": {
+    "net": [
+     -0.0001874927957407192,
+     -0.00009127146765831859,
+     -0.00004532387389689174,
+     -0.00002262287224251118,
+     -0.000011306546510905547,
+     -0.0000056526579058031
+    ],
+    "aLim": -0.0028938457887505544,
+    "err": 6.21622208345305e-7
+   },
+   "1": {
+    "net": [
+     -0.0001874927957407192,
+     -0.00009127146765787452,
+     -0.00004532387389689174,
+     -0.00002262287224117894,
+     -0.000011306546510017386,
+     -0.000005652657906469222
+    ],
+    "aLim": -0.0028938457896600326,
+    "err": 6.216234020354171e-7
+   },
+   "3": {
+    "net": [
+     -0.0001874927957404972,
+     -0.00009127146765831859,
+     -0.000045323873897779905,
+     -0.000022622872243399346,
+     -0.000011306546510017386,
+     -0.000005652657903360654
+    ],
+    "aLim": -0.0028938457864768593,
+    "err": 6.216205030739642e-7
+   },
+   "4": {
+    "net": [
+     -0.0001874927957404972,
+     -0.00009127146765831859,
+     -0.000045323873897779905,
+     -0.000022622872243399346,
+     -0.000011306546510017386,
+     -0.000005652657903360654
+    ],
+    "aLim": -0.0028938457864768593,
+    "err": 6.216205030739642e-7
+   }
+  },
+  "A45": {
+   "fwd": 0.00003374568191585069,
+   "flat": 0,
+   "rev": -1.6701166695989029e-9,
+   "run": {
+    "ok": true,
+    "out": "14 calls on Ts (kernel mode), 0 refused"
+   }
+  },
+  "G7": {
+   "cases": 12,
+   "nz0": 0,
+   "worst1": 5.7730544303786534e-15
+  },
+  "R1 0.4 0.05": {
+   "X": -0.0010380113871740922,
+   "worst": 0.001071491879341302
+  },
+  "S8 17 0.4 0.7": {
+   "0": {
+    "net": [
+     -0.0001874927957407192,
+     -0.00009127146765831859,
+     -0.00004532387389689174,
+     -0.00002262287224251118,
+     -0.000011306546510905547,
+     -0.0000056526579058031
+    ],
+    "aLim": -0.0028938457887505544,
+    "err": 6.21622208345305e-7
+   },
+   "1": {
+    "net": [
+     -0.0001874927957407192,
+     -0.00009127146765787452,
+     -0.00004532387389689174,
+     -0.00002262287224117894,
+     -0.000011306546510017386,
+     -0.000005652657906469222
+    ],
+    "aLim": -0.0028938457896600326,
+    "err": 6.216234020354171e-7
+   },
+   "4": {
+    "net": [
+     -0.0001874927957404972,
+     -0.00009127146765831859,
+     -0.000045323873897779905,
+     -0.000022622872243399346,
+     -0.000011306546510017386,
+     -0.000005652657903360654
+    ],
+    "aLim": -0.0028938457864768593,
+    "err": 6.216205030739642e-7
+   }
+  }
+ },
+ "runs": [
+  {
+   "ok": true,
+   "out": "122 calls on Ts (kernel mode), 0 refused"
+  },
+  {
+   "ok": true,
+   "out": "98 calls on Ts (kernel mode), 0 refused"
+  },
+  {
+   "ok": true,
+   "out": "23 calls on Ts (kernel mode), 0 refused"
+  },
+  {
+   "ok": true,
+   "out": "17 calls on Ts (kernel mode), 0 refused"
+  },
+  {
+   "ok": true,
+   "out": "104 calls on Ts (kernel mode), 0 refused"
+  },
+  {
+   "ok": true,
+   "out": "14 calls on Ts (kernel mode), 0 refused"
+  },
+  {
+   "ok": true,
+   "out": "56 calls on Ts (kernel mode), 0 refused"
+  },
+  {
+   "ok": true,
+   "out": "56 calls on Ts (kernel mode), 0 refused"
+  },
+  {
+   "ok": true,
+   "out": "122 calls on Ts (kernel mode), 0 refused"
+  },
+  {
+   "ok": true,
+   "out": "80 calls on Ts (kernel mode), 0 refused"
+  }
+ ],
+ "unbuilt": [],
+ "tables": {
+  "17_tau96_plain": {
+   "name": "17_tau96_plain",
+   "path": "/home/emoore/CIRISHolon/.claude/wt-oneread-hosts/engine/kernel/build/oneread_ts_tables/17_tau96_plain.bin",
+   "m": 172800,
+   "decays": 1.0000182395076995,
+   "fnv": "0cd07443c48a4982"
+  },
+  "17_tau192_plain": {
+   "name": "17_tau192_plain",
+   "path": "/home/emoore/CIRISHolon/.claude/wt-oneread-hosts/engine/kernel/build/oneread_ts_tables/17_tau192_plain.bin",
+   "m": 345600,
+   "decays": 1.0000182395074302,
+   "fnv": "07dce18734519cbf"
+  },
+  "17_tau384_plain": {
+   "name": "17_tau384_plain",
+   "path": "/home/emoore/CIRISHolon/.claude/wt-oneread-hosts/engine/kernel/build/oneread_ts_tables/17_tau384_plain.bin",
+   "m": 691200,
+   "decays": 1.0000182395069503,
+   "fnv": "695310807de497b7"
+  },
+  "17_tau32_plain": {
+   "name": "17_tau32_plain",
+   "path": "/home/emoore/CIRISHolon/.claude/wt-oneread-hosts/engine/kernel/build/oneread_ts_tables/17_tau32_plain.bin",
+   "m": 57600,
+   "decays": 1.0000182395078632,
+   "fnv": "90a5c91132ef267a"
+  },
+  "17_tau64_plain": {
+   "name": "17_tau64_plain",
+   "path": "/home/emoore/CIRISHolon/.claude/wt-oneread-hosts/engine/kernel/build/oneread_ts_tables/17_tau64_plain.bin",
+   "m": 115200,
+   "decays": 1.000018239507773,
+   "fnv": "a66c9409229515f3"
+  },
+  "17_tau128_plain": {
+   "name": "17_tau128_plain",
+   "path": "/home/emoore/CIRISHolon/.claude/wt-oneread-hosts/engine/kernel/build/oneread_ts_tables/17_tau128_plain.bin",
+   "m": 230400,
+   "decays": 1.0000182395076285,
+   "fnv": "64e6a7ee43b45784"
+  },
+  "17_geo16_plain": {
+   "name": "17_geo16_plain",
+   "path": "/home/emoore/CIRISHolon/.claude/wt-oneread-hosts/engine/kernel/build/oneread_ts_tables/17_geo16_plain.bin",
+   "m": 140,
+   "decays": 1.0000182395079509,
+   "fnv": "52fa279b67d626a5"
+  },
+  "17_geo32_plain": {
+   "name": "17_geo32_plain",
+   "path": "/home/emoore/CIRISHolon/.claude/wt-oneread-hosts/engine/kernel/build/oneread_ts_tables/17_geo32_plain.bin",
+   "m": 280,
+   "decays": 1.0000182395079515,
+   "fnv": "05e22ef7ea9f77a0"
+  },
+  "17_geo64_plain": {
+   "name": "17_geo64_plain",
+   "path": "/home/emoore/CIRISHolon/.claude/wt-oneread-hosts/engine/kernel/build/oneread_ts_tables/17_geo64_plain.bin",
+   "m": 558,
+   "decays": 1.0000182395079513,
+   "fnv": "c8c46ddb11bb104e"
+  },
+  "17_geo128_plain": {
+   "name": "17_geo128_plain",
+   "path": "/home/emoore/CIRISHolon/.claude/wt-oneread-hosts/engine/kernel/build/oneread_ts_tables/17_geo128_plain.bin",
+   "m": 1115,
+   "decays": 1.000018239507953,
+   "fnv": "b1887bc30bc3ad06"
+  },
+  "17_geo256_plain": {
+   "name": "17_geo256_plain",
+   "path": "/home/emoore/CIRISHolon/.claude/wt-oneread-hosts/engine/kernel/build/oneread_ts_tables/17_geo256_plain.bin",
+   "m": 2228,
+   "decays": 1.0000182395079504,
+   "fnv": "8dd83d1ca0b362c9"
+  },
+  "17_geo512_plain": {
+   "name": "17_geo512_plain",
+   "path": "/home/emoore/CIRISHolon/.claude/wt-oneread-hosts/engine/kernel/build/oneread_ts_tables/17_geo512_plain.bin",
+   "m": 4455,
+   "decays": 1.0000182395079469,
+   "fnv": "7e24b96de55b6f59"
+  },
+  "17_tau64_flat": {
+   "name": "17_tau64_flat",
+   "path": "/home/emoore/CIRISHolon/.claude/wt-oneread-hosts/engine/kernel/build/oneread_ts_tables/17_tau64_flat.bin",
+   "m": 115200,
+   "decays": 1.000018239507773,
+   "fnv": "86fe63033bf2c9ac"
+  },
+  "17_tau64_reversed": {
+   "name": "17_tau64_reversed",
+   "path": "/home/emoore/CIRISHolon/.claude/wt-oneread-hosts/engine/kernel/build/oneread_ts_tables/17_tau64_reversed.bin",
+   "m": 115200,
+   "decays": 1.000018239507773,
+   "fnv": "049b0741381fcbe7"
+  }
+ }
+}

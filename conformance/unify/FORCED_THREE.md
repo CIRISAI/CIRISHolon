@@ -37,6 +37,18 @@ Three records made apart, the keystone, the drive on the kernel and the drive on
 keystone needed the walk with hops three cells long; the drive is that walk; the walk's three directions give the
 three.
 
+## What it does to the rest of what is owed
+
+- **The cell.** The record's measured width, `3.25` to `3.71` Planck lengths, central `3.53`, is the step. Over three
+  it is `1.08` to `1.24`, central `1.18`, against the frame's one Planck length. Three lengths on the record become
+  one statement with one part in twelve owed (campaign 38).
+- **The join.** RANK-JOIN-1 read the coupling that closes the join at the band's edge as `1.731` times rank one's.
+  Its square is `2.996` (`K T* / G0 = 2.9953` at `K = 2.02450`): three, to a part in a thousand. Whether the three
+  copies supply it is owed (campaigns 130, 136).
+- **The hand.** The whole-hop setting is forced at three. What is owed of the drive is the fractional turn for the
+  electron's speed and the local process of step 10, one debt (campaigns 44, 133).
+
 ## Owed
+
 
 The masses of the two light families, and the copies across colour's axis (the ninefold): campaign 131.

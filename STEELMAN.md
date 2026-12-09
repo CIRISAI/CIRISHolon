@@ -568,7 +568,7 @@ that confirm that content confirm the frame as much as the others.
 | neutrino masses exist | 11 | open | derived (seesaw) | derived (seesaw) |
 | neutrino mass values | 11 | measured | measured | partly: all three stated with no neutrino measurement, `2.24`, `8.96`, `50.17` meV; the form `1 / g^2` from the moving read and the seesaw; the choice of the three patterns owed (campaign 118); the gap ratio `33.361` is frozen ahead of its measurement |
 | matter over antimatter | 6, 10 | open | partly: mechanism, size fitted by a CP phase | partly: mechanism with no CP phase, and antimatter's opposite step order derived from CPT; the loop closes on the measured horizon at tan beta `51.9`, giving `K = 2.86`, the lightest neutrino `2.24` meV and the sum `61.37` meV as outputs; owed: one tan beta for the join and the top (campaign 136) and the size from the first frame (campaign 117) |
-| dark energy | 14 | measured | measured | partly: `w = -1`, and dark energy as a count of frames, `Lambda x cell area = 3 / N^2`, share `(n / N)^2 = 0.685`; the count from the join comes to `0.64` to `1.89` of the measured horizon across tan beta `48.9` to `55` at a cell of one Planck length; a fixed core and a priced record; owed: which length is the cell (campaign 38) and one tan beta (campaign 136) |
+| dark energy | 14 | measured | measured | partly: `w = -1`, and dark energy as a count of frames, `Lambda x cell area = 3 / N^2`, share `(n / N)^2 = 0.685`; the count from the join comes to `0.64` to `1.89` of the measured horizon across tan beta `48.9` to `55` at a cell of one Planck length; a fixed core and a priced record; owed: the cell, `1.08` to `1.24` Planck lengths from the measured step over three, against one (campaign 38), and one tan beta (campaign 136) |
 | dark matter | 3, 12 | open | partly: a candidate | partly: a candidate, the complete sixteen, balanced in every charge, one for each baryon; dark to baryon `16/3`, the sixteen's group-read squared charge against the proton's, a theorem and a run on the walk (`5.3333`, pull `-0.47` against the measured `5.364 +- 0.065`); owed: the mass of a closed set, the one observable that gives `16/3` and the neutron together (campaign 139); one sixteen for each baryon is campaign 136's |
 | proton stability | 14 | derived (an accidental symmetry) | assumed (must be arranged) | derived (stable at tree level behind the wall) |
 | the early universe and its ripples | 13 | measured | measured | open (the first frame owes them) |
@@ -658,20 +658,17 @@ Worked by hand from pieces already on the record (`conformance/unify/TABLE_ROWS1
 
 ### The owed edges
 
-Each edge the table and the floors name as owed, with its campaign. A campaign is a run owed; it does not weaken the row it follows.
+Everything in the tower is derived, forced or owed. With the three forced (`conformance/unify/FORCED_THREE.md`), what
+is owed comes to six edges. A campaign is a run owed; it does not weaken the row it follows.
 
-| owed edge | row or floor | campaign |
-|---|---|---|
-| the term that gives the electron and light one speed, derived from the walk; the regulator ladder, the partners' loop, two loops | one top speed; floor 8 | 44 |
-| the price's closed form `32/9` decided at `1e-6` (PRICE-FORM-2) | floor 8 | 128 |
-| what breaks rank one: the two light families' masses, the ninefold, the two uncoupled heavy copies | floor 11 | 131 |
-| one tan beta for the join and the top; the factor `1.731` between rank one's `104.6` GeV and the `181.0` GeV that closes the join | matter over antimatter; floors 10, 11 | 130, 136 |
-| the neutrino rule derived from the walk; which pattern takes which mass | neutrino mass values; floor 11 | 118 |
-| which length is the cell: one statement that fits the horizon, the first heat and the measured width | dark energy; floor 14 | 38 |
-| the mass of a closed set, giving `16/3` and the neutron together; one sixteen for each baryon | dark matter; floor 12 | 139, 136 |
-| the first frame: what fills the heavy states, the size of the excess, the ripples | matter over antimatter, the early universe; floors 10, 13 | 117, 119 to 122 |
-| the other fermion masses, the quark mixing, the Higgs; strong CP kept by what breaks rank one | the table's rows on masses and strong CP | 88, 131, 135 |
-| the chip's reads restaked; the read through the cycle counter; the bench | the drive | 133 |
+| owed edge | what exactly is owed | rows and floors | campaigns |
+|---|---|---|---|
+| **the hand** | what in the walk turns it. The whole-hop setting, three, is forced. Owed is the fractional turn, `0.0205` for each unit of coupling and alike on the three directions, that gives the electron and light one speed, and the local process of step 10; they are one debt. Its tests: the chip's reads restaked, the read through the cycle counter, the bench | one top speed; floor 8; the drive | 44, 133 |
+| **the cell** | the step is three cells, and the measured step is `3.25` to `3.71` Planck lengths, so the cell is `1.08` to `1.24` against one Planck length. Owed is that last part in twelve, from the count of species in the measured width | dark energy; floor 14 | 38 |
+| **equal cost for every word** | a closed set's mass is its count of words, which gives `16/3` and the neutron together, when every word costs the same to hold. Fourteen do, to `3.05 %`. Owed is that the two words on the corner that does not turn pay inside a closed set; and one sixteen for each baryon | dark matter; floor 12 | 139, 136 |
+| **the heavy spectrum** | one question: what breaks rank one. It owes the two light families' masses and the mixing, the copies across colour's axis, the neutrino rule and which pattern takes which mass, strong CP kept, the Higgs, and the join. The join's factor is `1.731` in the coupling, `2.996` in its square: three, to a part in a thousand. Owed is whether the three copies supply it, and one tan beta for the join and the top | three families' light masses; the masses, the neutrino values, strong CP, the matter excess; floors 10, 11 | 131, 130, 136, 118, 135, 88 |
+| **the first frame** | what fills the heavy states at the start, the size of the excess, the ripples | matter over antimatter, the early universe; floors 10, 13 | 117, 119 to 122 |
+| **the price's closed form** | `32/9` decided at `1e-6` (PRICE-FORM-2) | floor 8 | 128 |
 
 ## Where the frame and a smooth universe disagree: the only tests that separate them
 

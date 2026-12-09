@@ -283,7 +283,7 @@ pub extern "C" fn holon_hadron_hop_energy(b: i32) -> f64 {
     expectation(&mut sig, &re, &im)
 }
 
-/// The baryon mass in the Hamer–Kogut units the campaign uses: `(E₁ − E₀) / (2√x)`, from the
+/// The baryon mass in the units of Hamer, Kogut, Crewther and Mazzolini (1982) the campaign uses: `(E₁ − E₀) / (2√x)`, from the
 /// two stored sectors. `NaN` unless both are solved at the SAME `n` and `x` — a mass built
 /// from two different boxes is not a mass, and this returns nothing rather than a number.
 #[no_mangle]

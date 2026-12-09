@@ -63,6 +63,37 @@ below `60.6` meV, whose data differ by one set (the Lyman-alpha full shape).
 **What the text of `STEELMAN.md` says of this is the research lead's**, with the rows it touches (neutrino mass
 values; the loop's closing on the horizon at tan beta `51.9`).
 
+## R4, the bar's fault and its fix (the research lead, 2026-12-09: "So, the bar was wrong. Fix it")
+
+**What had been seen when this was ruled:** every bound above; the clause read as met; the frame's sum excluded at
+about 2 sigma; and COSMO-POINT-1's read (`COSMO_POINT1_RESULTS.md`: the frame's point fits the survey's distances,
+`Dchi2 = 3.753`, `p = 0.153`; `16.712` with the errors of its two measured numbers left out).
+
+**The fault.** The clause ended the join on "an upper bound below `60.6` meV in two independent combinations".
+
+- The edge is the closed loop's sum at tan beta `48.9` (`FRAME_CHECKS1_RESULTS.md`: lightest `1.63` to `2.81` meV
+  and sum `60.59` to `62.12` meV across tan beta `48.9` to `55`). It sits `1.85` meV above `58.75` meV, the sum the
+  two measured gaps give every theory.
+- A 95 % line near `59` meV has a width near `30` meV. On it the frame's `61.37` stands at `2.03` sigma and the
+  floor at `1.94`: `0.09` sigma apart. The clause fired where every theory with the measured gaps is excluded to
+  the same degree, so it tested nothing the frame says that a smooth theory does not.
+- It took a 95 % bound as a measurement, where the companion clause, a changing `w`, reading the same excess in the
+  same data, is held to 5 sigma (R3).
+
+**A correction to what the session told the research lead before the ruling.** The session said the band behind
+the edge was unsourced, quoting `NU_GAPS1_STAKE.md` ("had no source in the record"). The band has a source, the
+closed loop across tan beta, in `FRAME_CHECKS1_RESULTS.md`, four days older than that stake. The first of the two
+faults the session gave was wrong; the fault above is the one that stands.
+
+**The bar as fixed** (`STEELMAN.md`, "What would end the frame"): an inverted ordering, a measured sum outside
+`60.6` to `62.1` meV, or a neutrino shown to differ from its antiparticle ends the join; a fit excludes the sum
+when, with the measured gaps held, it puts it outside that range at 5 sigma in each of two independent
+combinations of data. A bound that also excludes `58.75` meV presses every theory alike.
+
+**Under the fixed bar the clause is not met.** No published fit with the gaps held puts the sum outside the range.
+The 5 sigma is the session's reading of "fix it", taken from R3 so that the two clauses that read one excess are
+held to one standard; the number is the research lead's to change.
+
 ## One bet, not two
 
 With dark energy allowed to change, the sum's bound rises to `166` meV, and the frame cannot take that way out,

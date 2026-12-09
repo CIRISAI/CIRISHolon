@@ -170,6 +170,8 @@ assert_no_sorry CIRISHolon.Antiparticle.dilatedRead_bloch
 assert_no_sorry CIRISHolon.Antiparticle.antiparticle_frame_dilated
 assert_no_sorry CIRISHolon.Antiparticle.antiparticle_frame_channel
 assert_standard_axioms CIRISHolon.Antiparticle.antiparticle_frame_channel
+assert_no_sorry CIRISHolon.OrderBlind.N_L12
+assert_standard_axioms CIRISHolon.OrderBlind.N_L12
 
 end Gate
 

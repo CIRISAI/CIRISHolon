@@ -33,8 +33,12 @@ PROVED:
   * `fidelity_symmetry`, `kraus_conj`
                         A map that keeps the inner product, fixes the start and carries plane
                         `p` to plane `neg p` gives the same fidelity along `s` and `neg s`;
-                        conjugation carries each Kraus term. With the reflection this is N:
-                        `F(s) = F(-s)` at `L = 12`.
+                        conjugation carries each Kraus term.
+  * `N_L12`             **N as one theorem on the concrete 48-dimensional block (`Fin 24 × Fin 2`)**:
+                        instantiating `fidelity_symmetry` with conjugation by the 48-dimensional
+                        copy reflection `reflMat`, `F_BA(s) = F_BA(-s)` and `F_AB(s) = F_AB(-s)`
+                        at `L = 12` for every half-turn mode, any two reads `A`, `B`, the class
+                        start on copies `0, 8, 16`, and any plane schedule `s`.
   * `beatVC_L9`         At `L = 9` the point `m = (0, 1, 1)` has `q0 = 5/32`: neither.
   * `fidelity_adjoint`  For read channels that are their own adjoints and a start the walk and
                         its adjoint fix, `F_AB(s; W) = F_BA(rev s; W†)`: both reads in one order
@@ -54,6 +58,8 @@ import Mathlib.Algebra.Quaternion
 import Mathlib.NumberTheory.Zsqrtd.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.LinearAlgebra.Matrix.Trace
 
 namespace CIRISHolon.OrderBlind
 
@@ -686,5 +692,328 @@ theorem kraus_conj {R : Type*} [Ring R] [StarRing R] (G K K' ρ : R) (h : G * K 
   calc G * (K * ρ * star K) * star G = (G * K) * ρ * (star K * star G) := by noncomm_ring
     _ = (K' * G) * ρ * (star G * star K') := by rw [h, hs]
     _ = K' * (G * ρ * star G) * star K' := by noncomm_ring
+
+/-! ## Concrete 48-dimensional block model at `L = 12` and N as one theorem -/
+
+section Block48
+
+open Matrix
+open scoped RealInnerProductSpace
+
+/-- The 48-dimensional block index at `L = 12`: `24` copies (`Fin 24`) × `2` spin components (`Fin 2`). -/
+abbrev Idx48 := Fin 24 × Fin 2
+
+/-- Operators and density matrices on the 48-dimensional block `ℂ⁴⁸`. -/
+abbrev Mat48 := Matrix Idx48 Idx48 ℂ
+
+/-- The real Hilbert-Schmidt space of `48 × 48` complex matrices, carrying `[InnerProductSpace ℝ]`. -/
+abbrev HS48 := PiLp 2 (fun _ : Idx48 × Idx48 => ℂ)
+
+/-- Embed a `48 × 48` complex matrix into `HS48`. -/
+noncomputable def toHS48 (X : Mat48) : HS48 :=
+  (WithLp.equiv 2 (Idx48 × Idx48 → ℂ)).symm (fun p => X p.1 p.2)
+
+/-- Extract a `48 × 48` complex matrix from `HS48`. -/
+noncomputable def fromHS48 (x : HS48) : Mat48 :=
+  Matrix.of fun a b => (WithLp.equiv 2 (Idx48 × Idx48 → ℂ)) x (a, b)
+
+theorem fromHS48_toHS48 (X : Mat48) : fromHS48 (toHS48 X) = X := by
+  ext a b; rfl
+
+theorem toHS48_fromHS48 (x : HS48) : toHS48 (fromHS48 x) = x := by
+  apply (WithLp.equiv 2 (Idx48 × Idx48 → ℂ)).injective
+  funext ⟨a, b⟩; rfl
+
+/-- The real inner product on `HS48` is the real Hilbert-Schmidt trace `Re Tr(X† Y)`. -/
+theorem inner_toHS48 (X Y : Mat48) :
+    ⟪toHS48 X, toHS48 Y⟫ = (Matrix.trace (Xᴴ * Y)).re := by
+  rw [PiLp.inner_apply, Fintype.sum_prod_type]
+  simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
+    Complex.re_sum, toHS48, WithLp.equiv_symm_pi_apply]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+  rw [Complex.inner, Complex.star_def]
+
+/-- Embed a quaternion `q ∈ ℍ[ℝ]` into `M₂(ℂ)` as `q₀ I - i (q₁ σ_x + q₂ σ_y + q₃ σ_z)`. -/
+noncomputable def quatToSU2 (q : ℍ[ℝ]) : Matrix (Fin 2) (Fin 2) ℂ :=
+  Matrix.of fun i j =>
+    if i = 0 then
+      if j = 0 then (q.re : ℂ) - (q.imK : ℂ) * Complex.I
+      else -(q.imJ : ℂ) - (q.imI : ℂ) * Complex.I
+    else
+      if j = 0 then (q.imJ : ℂ) - (q.imI : ℂ) * Complex.I
+      else (q.re : ℂ) + (q.imK : ℂ) * Complex.I
+
+/-- The 48-dimensional walk unitary at `L = 12` for base momentum `m : Fin 3 → ℤ`:
+    block-diagonal over the 24 copies `j : Fin 24`, with block `quatToSU2 (beatVC (grid 12 (m + j)))`. -/
+noncomputable def walkMat (m : Fin 3 → ℤ) : Mat48 :=
+  Matrix.of fun a b =>
+    if a.1 = b.1 then quatToSU2 (beatVC (grid 12 (fun i => m i + (a.1.val : ℤ)))) a.2 b.2 else 0
+
+/-- The walk channel on `48 × 48` density matrices: `ρ ↦ U ρ U†`. -/
+noncomputable def walkChan (m : Fin 3 → ℤ) (ρ : Mat48) : Mat48 :=
+  walkMat m * ρ * (walkMat m)ᴴ
+
+/-- The 48-dimensional copy reflection unitary `R`: `|j, s⟩ ↦ |-j, s⟩` on `Fin 24 × Fin 2`. -/
+def reflMat : Mat48 :=
+  Matrix.of fun a b => if b.1 = -a.1 ∧ b.2 = a.2 then 1 else 0
+
+theorem reflMat_conjTranspose : reflMatᴴ = reflMat := by
+  ext ⟨j, s⟩ ⟨j', s'⟩
+  have hj : j = -j' ↔ j' = -j := by
+    constructor <;> intro h <;> rw [h, neg_neg]
+  have hs : s = s' ↔ s' = s := eq_comm
+  simp only [Matrix.conjTranspose_apply, reflMat, Matrix.of_apply, hj, hs]
+  split_ifs <;> simp
+
+theorem reflMat_mul_apply (X : Mat48) (j j' : Fin 24) (s s' : Fin 2) :
+    (reflMat * X) (j, s) (j', s') = X (-j, s) (j', s') := by
+  rw [Matrix.mul_apply, Fintype.sum_prod_type]
+  rw [Finset.sum_eq_single (-j)]
+  · rw [Finset.sum_eq_single s]
+    · simp [reflMat]
+    · intro t _ ht; simp [reflMat, ht]
+    · intro h; exact absurd (Finset.mem_univ s) h
+  · intro k _ hk
+    refine Finset.sum_eq_zero fun t _ => ?_
+    simp [reflMat, hk]
+  · intro h; exact absurd (Finset.mem_univ (-j)) h
+
+theorem mul_reflMat_apply (X : Mat48) (j j' : Fin 24) (s s' : Fin 2) :
+    (X * reflMat) (j, s) (j', s') = X (j, s) (-j', s') := by
+  rw [Matrix.mul_apply, Fintype.sum_prod_type]
+  rw [Finset.sum_eq_single (-j')]
+  · rw [Finset.sum_eq_single s']
+    · simp [reflMat]
+    · intro t _ ht; simp [reflMat, Ne.symm ht]
+    · intro h; exact absurd (Finset.mem_univ s') h
+  · intro k _ hk
+    refine Finset.sum_eq_zero fun t _ => ?_
+    have hne : j' ≠ -k := fun h => hk (by rw [h, neg_neg])
+    simp [reflMat, hne]
+  · intro h; exact absurd (Finset.mem_univ (-j')) h
+
+/-- Conjugation by the 48-dimensional copy reflection `R`: `ρ ↦ R ρ R†`. -/
+noncomputable def reflConj (ρ : Mat48) : Mat48 := reflMat * ρ * reflMatᴴ
+
+theorem reflConj_apply (ρ : Mat48) (j j' : Fin 24) (s s' : Fin 2) :
+    reflConj ρ (j, s) (j', s') = ρ (-j, s) (-j', s') := by
+  rw [reflConj, reflMat_conjTranspose, mul_reflMat_apply, reflMat_mul_apply]
+
+private theorem fin24_neg_val : ∀ j : Fin 24, j.val ≠ 0 → (-j : Fin 24).val = 24 - j.val := by
+  decide
+
+/-- At a half-turn of `L = 12`, the beat at copy `(-j : Fin 24)` equals the beat at copy `j`. -/
+theorem beatVC_L12_fin24_neg (m : Fin 3 → ℤ) (hm : ¬SameParity m) (j : Fin 24) :
+    beatVC (grid 12 (fun i => m i + ((-j : Fin 24).val : ℤ))) =
+      beatVC (grid 12 (fun i => m i + (j.val : ℤ))) := by
+  by_cases hj : j.val = 0
+  · have hj0 : j = 0 := Fin.ext hj
+    subst hj0; simp
+  · have hneg : ((-j : Fin 24).val : ℤ) = 24 - (j.val : ℤ) := by
+      have hv := fin24_neg_val j hj
+      omega
+    rw [hneg]
+    have h1 : beatVC (grid 12 (fun i => m i + (24 - (j.val : ℤ)))) =
+        beatVC (grid 12 (fun i => m i - (j.val : ℤ))) := by
+      have hm' : ¬SameParity (fun i => m i - (j.val : ℤ)) := by
+        rw [show (fun i => m i - (j.val : ℤ)) = fun i => m i + -(j.val : ℤ) by funext i; ring,
+          sameParity_shift]
+        exact hm
+      have heq : (fun i => m i + (24 - (j.val : ℤ))) =
+          fun i => (m i - (j.val : ℤ)) + 2 * ((12 : ℕ) : ℤ) := by
+        funext i; push_cast; ring
+      rw [heq, beatVC_L12_period_nat _ hm' 12]
+    rw [h1, beatVC_L12_reflect m hm (j.val : ℤ)]
+
+/-- **The 48-dimensional copy reflection commutes with the walk unitary** at every half-turn of `L = 12`. -/
+theorem reflMat_comm_walkMat (m : Fin 3 → ℤ) (hm : ¬SameParity m) :
+    reflMat * walkMat m = walkMat m * reflMat := by
+  ext ⟨j, s⟩ ⟨j', s'⟩
+  rw [reflMat_mul_apply, mul_reflMat_apply]
+  have heq : (-j = j') ↔ (j = -j') := by
+    constructor
+    · intro h; rw [← neg_neg j, h]
+    · intro h; rw [h, neg_neg]
+  simp only [walkMat, Matrix.of_apply, heq, beatVC_L12_fin24_neg m hm j]
+
+/-- Conjugation by `R` commutes with the 48-dimensional walk channel at every half-turn of `L = 12`. -/
+theorem reflConj_walkChan (m : Fin 3 → ℤ) (hm : ¬SameParity m) (ρ : Mat48) :
+    reflConj (walkChan m ρ) = walkChan m (reflConj ρ) := by
+  unfold reflConj walkChan
+  rw [← Matrix.star_eq_conjTranspose, ← Matrix.star_eq_conjTranspose]
+  exact kraus_conj reflMat (walkMat m) (walkMat m) ρ (reflMat_comm_walkMat m hm)
+
+/-- Plane vector `φ_σ(j) = e^{-i π j σ / 12} / √24` on the 24 copies. -/
+noncomputable def planeVec (σ : ℤ) (j : Fin 24) : ℂ :=
+  Complex.exp (-(π * (j.val : ℂ) * (σ : ℂ) / 12) * Complex.I) / (Real.sqrt 24 : ℂ)
+
+/-- **The copy reflection on `Fin 24` sends plane `σ` to plane `-σ`**: `φ_σ(-j) = φ_{-σ}(j)`. -/
+theorem planeVec_neg (σ : ℤ) (j : Fin 24) : planeVec σ (-j) = planeVec (-σ) j := by
+  unfold planeVec
+  congr 1
+  by_cases hj : j.val = 0
+  · have hj0 : j = 0 := Fin.ext hj
+    subst hj0; simp
+  · have hneg : ((-j : Fin 24).val : ℤ) = 24 - (j.val : ℤ) := by
+      have hv := fin24_neg_val j hj
+      omega
+    have hcast : (((-j : Fin 24).val : ℕ) : ℂ) = 24 - (j.val : ℂ) := by
+      exact_mod_cast hneg
+    rw [hcast]
+    have hexp : -(π * (24 - (j.val : ℂ)) * (σ : ℂ) / 12) * Complex.I =
+        -(π * (j.val : ℂ) * ((-σ : ℤ) : ℂ) / 12) * Complex.I + ((-σ : ℤ) : ℂ) * (2 * π * Complex.I) := by
+      push_cast; ring
+    rw [hexp, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
+
+/-- The plane projector `P_σ = |φ_σ⟩⟨φ_σ| ⊗ I₂` on `ℂ⁴⁸`. -/
+noncomputable def planeProj (σ : ℤ) : Mat48 :=
+  Matrix.of fun a b => if a.2 = b.2 then planeVec σ a.1 * star (planeVec σ b.1) else 0
+
+/-- **The copy reflection conjugates `P_σ` to `P_{-σ}`**: `R P_σ = P_{-σ} R`. -/
+theorem reflMat_planeProj (σ : ℤ) : reflMat * planeProj σ = planeProj (-σ) * reflMat := by
+  ext ⟨j, s⟩ ⟨j', s'⟩
+  rw [reflMat_mul_apply, mul_reflMat_apply]
+  simp only [planeProj, Matrix.of_apply, planeVec_neg σ j, planeVec_neg (-σ) j', neg_neg]
+
+/-- A spin operator `I₂₄ ⊗ S_n` on `ℂ⁴⁸`. -/
+def spinOp (Sn : Matrix (Fin 2) (Fin 2) ℂ) : Mat48 :=
+  Matrix.of fun a b => if a.1 = b.1 then Sn a.2 b.2 else 0
+
+theorem reflMat_comm_spinOp (Sn : Matrix (Fin 2) (Fin 2) ℂ) :
+    reflMat * spinOp Sn = spinOp Sn * reflMat := by
+  ext ⟨j, s⟩ ⟨j', s'⟩
+  rw [reflMat_mul_apply, mul_reflMat_apply]
+  have heq : (-j = j') ↔ (j = -j') := by
+    constructor
+    · intro h; rw [← neg_neg j, h]
+    · intro h; rw [h, neg_neg]
+  simp only [spinOp, Matrix.of_apply, heq]
+
+/-- First Kraus operator of a read on plane `σ`: `K₀ = I - c P_σ`. -/
+noncomputable def readK0 (c : ℝ) (σ : ℤ) : Mat48 :=
+  (1 : Mat48) - (c : ℂ) • planeProj σ
+
+/-- Second Kraus operator of a read on plane `σ`: `K₁ = √tp P_σ (I₂₄ ⊗ S_n)`. -/
+noncomputable def readK1 (tp : ℝ) (Sn : Matrix (Fin 2) (Fin 2) ℂ) (σ : ℤ) : Mat48 :=
+  (Real.sqrt tp : ℂ) • (planeProj σ * spinOp Sn)
+
+/-- The concrete 48-dimensional read channel on plane `σ`:
+    `ρ ↦ K₀ ρ K₀† + K₁ ρ K₁†`. -/
+noncomputable def readChan (c tp : ℝ) (Sn : Matrix (Fin 2) (Fin 2) ℂ) (σ : ℤ) (ρ : Mat48) : Mat48 :=
+  readK0 c σ * ρ * (readK0 c σ)ᴴ + readK1 tp Sn σ * ρ * (readK1 tp Sn σ)ᴴ
+
+theorem reflMat_readK0 (c : ℝ) (σ : ℤ) :
+    reflMat * readK0 c σ = readK0 c (-σ) * reflMat := by
+  unfold readK0
+  simp only [mul_sub, sub_mul, mul_one, one_mul, mul_smul_comm, smul_mul_assoc, reflMat_planeProj]
+
+theorem reflMat_readK1 (tp : ℝ) (Sn : Matrix (Fin 2) (Fin 2) ℂ) (σ : ℤ) :
+    reflMat * readK1 tp Sn σ = readK1 tp Sn (-σ) * reflMat := by
+  unfold readK1
+  simp only [mul_smul_comm, smul_mul_assoc, ← Matrix.mul_assoc, reflMat_planeProj]
+  rw [Matrix.mul_assoc (planeProj (-σ)), reflMat_comm_spinOp, Matrix.mul_assoc]
+
+/-- Conjugation by `R` carries `readChan` on plane `σ` to `readChan` on plane `-σ`. -/
+theorem reflConj_readChan (c tp : ℝ) (Sn : Matrix (Fin 2) (Fin 2) ℂ) (σ : ℤ) (ρ : Mat48) :
+    reflConj (readChan c tp Sn σ ρ) = readChan c tp Sn (-σ) (reflConj ρ) := by
+  unfold reflConj readChan
+  rw [mul_add, add_mul]
+  rw [← Matrix.star_eq_conjTranspose, ← Matrix.star_eq_conjTranspose,
+    ← Matrix.star_eq_conjTranspose, ← Matrix.star_eq_conjTranspose,
+    ← Matrix.star_eq_conjTranspose]
+  rw [kraus_conj reflMat (readK0 c σ) (readK0 c (-σ)) ρ (reflMat_readK0 c σ),
+    kraus_conj reflMat (readK1 tp Sn σ) (readK1 tp Sn (-σ)) ρ (reflMat_readK1 tp Sn σ)]
+
+/-- The class start vector on copies `0, 8, 16` with spinor `χ : Fin 2 → ℂ`. -/
+noncomputable def classVec (χ : Fin 2 → ℂ) : Idx48 → ℂ :=
+  fun a => if a.1 = 0 ∨ a.1 = 8 ∨ a.1 = 16 then χ a.2 / (Real.sqrt 3 : ℂ) else 0
+
+/-- The class start density matrix `|ψ⟩⟨ψ|` on `ℂ⁴⁸`. -/
+noncomputable def classStart (χ : Fin 2 → ℂ) : Mat48 :=
+  Matrix.of fun a b => classVec χ a * star (classVec χ b)
+
+private theorem copies0816_neg :
+    ∀ j : Fin 24, ((-j = 0 ∨ -j = 8 ∨ -j = 16) ↔ (j = 0 ∨ j = 8 ∨ j = 16)) := by decide
+
+/-- **The copy reflection fixes the class start on copies `0, 8, 16`.** -/
+theorem reflConj_classStart (χ : Fin 2 → ℂ) : reflConj (classStart χ) = classStart χ := by
+  ext ⟨j, s⟩ ⟨j', s'⟩
+  rw [reflConj_apply]
+  simp only [classStart, Matrix.of_apply, classVec, copies0816_neg]
+
+/-- Conjugation by `R` preserves the real Hilbert-Schmidt inner product on `HS48`. -/
+theorem inner_reflConj (x y : HS48) :
+    ⟪toHS48 (reflConj (fromHS48 x)), toHS48 (reflConj (fromHS48 y))⟫ = ⟪x, y⟫ := by
+  let e : (Idx48 × Idx48) ≃ (Idx48 × Idx48) :=
+    { toFun := fun p => ((-p.1.1, p.1.2), (-p.2.1, p.2.2))
+      invFun := fun p => ((-p.1.1, p.1.2), (-p.2.1, p.2.2))
+      left_inv := fun ⟨⟨j, s⟩, ⟨j', s'⟩⟩ => by simp
+      right_inv := fun ⟨⟨j, s⟩, ⟨j', s'⟩⟩ => by simp }
+  simp only [PiLp.inner_apply]
+  have hterm : ∀ p : Idx48 × Idx48,
+      ⟪toHS48 (reflConj (fromHS48 x)) p, toHS48 (reflConj (fromHS48 y)) p⟫ =
+      ⟪x (e p), y (e p)⟫ := by
+    rintro ⟨⟨j, s⟩, ⟨j', s'⟩⟩
+    change ⟪reflConj (fromHS48 x) (j, s) (j', s'), reflConj (fromHS48 y) (j, s) (j', s')⟫ = _
+    rw [reflConj_apply, reflConj_apply]
+    rfl
+  simp_rw [hterm]
+  exact Equiv.sum_comp e (fun p => ⟪x p, y p⟫)
+
+/-- Fidelity of a schedule `s : List ℤ` from start `ρ₀` under one-beat map `step`: `Re Tr(ρ₀† ρ_s)`. -/
+noncomputable def fidelity48 (ρ₀ : Mat48) (step : ℤ → Mat48 → Mat48) (s : List ℤ) : ℝ :=
+  (Matrix.trace (ρ₀ᴴ * run step s ρ₀)).re
+
+/-- **N as one theorem on the concrete 48-dimensional block at `L = 12`**, for either read order.
+    At every half-turn mode `m` (`¬SameParity m`), for any two reads `A = readChan cA tpA SnA`
+    and `B = readChan cB tpB SnB` on the 48-dimensional block `ℂ²⁴ ⊗ ℂ²`, the class start
+    `ρ₀ = classStart χ` on copies `0, 8, 16`, and every plane schedule `s : List ℤ`:
+    `F_BA(s) = F_BA(-s)` and `F_AB(s) = F_AB(-s)`.
+    Instantiates `fidelity_symmetry` directly with conjugation by the 48-dimensional copy
+    reflection `reflMat`. -/
+theorem N_L12 (m : Fin 3 → ℤ) (hm : ¬SameParity m)
+    (cA tpA cB tpB : ℝ) (SnA SnB : Matrix (Fin 2) (Fin 2) ℂ)
+    (χ : Fin 2 → ℂ) (s : List ℤ) :
+    let A := readChan cA tpA SnA
+    let B := readChan cB tpB SnB
+    let W := walkChan m
+    let ρ₀ := classStart χ
+    fidelity48 ρ₀ (beatBA A B W) s = fidelity48 ρ₀ (beatBA A B W) (s.map (-·)) ∧
+    fidelity48 ρ₀ (beatAB A B W) s = fidelity48 ρ₀ (beatAB A B W) (s.map (-·)) := by
+  intro A B W ρ₀
+  let S : HS48 → HS48 := fun x => toHS48 (reflConj (fromHS48 x))
+  have hSρ : S (toHS48 ρ₀) = toHS48 ρ₀ := by
+    simp only [S, fromHS48_toHS48, ρ₀, reflConj_classStart]
+  have lift_run : ∀ (step : ℤ → Mat48 → Mat48) (l : List ℤ) (X : Mat48),
+      run (fun p x => toHS48 (step p (fromHS48 x))) l (toHS48 X) = toHS48 (run step l X) := by
+    intro step l
+    induction l with
+    | nil => intro X; rfl
+    | cons p l ih =>
+      intro X
+      simp only [run, fromHS48_toHS48]
+      exact ih (step p X)
+  have hfid : ∀ (step : ℤ → Mat48 → Mat48) (l : List ℤ),
+      fidelity48 ρ₀ step l =
+        ⟪toHS48 ρ₀, run (fun p x => toHS48 (step p (fromHS48 x))) l (toHS48 ρ₀)⟫ := by
+    intro step l
+    rw [lift_run, inner_toHS48]
+    rfl
+  constructor
+  · rw [hfid (beatBA A B W) s, hfid (beatBA A B W) (s.map (-·))]
+    refine fidelity_symmetry (fun p x => toHS48 (beatBA A B W p (fromHS48 x))) S (-·)
+      inner_reflConj ?_ (toHS48 ρ₀) hSρ s
+    intro p x
+    simp only [S, beatBA, fromHS48_toHS48]
+    rw [reflConj_walkChan m hm, reflConj_readChan cA tpA SnA, reflConj_readChan cB tpB SnB]
+  · rw [hfid (beatAB A B W) s, hfid (beatAB A B W) (s.map (-·))]
+    refine fidelity_symmetry (fun p x => toHS48 (beatAB A B W p (fromHS48 x))) S (-·)
+      inner_reflConj ?_ (toHS48 ρ₀) hSρ s
+    intro p x
+    simp only [S, beatAB, fromHS48_toHS48]
+    rw [reflConj_walkChan m hm, reflConj_readChan cB tpB SnB, reflConj_readChan cA tpA SnA]
+
+end Block48
 
 end CIRISHolon.OrderBlind

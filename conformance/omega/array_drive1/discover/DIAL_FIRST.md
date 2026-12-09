@@ -14,10 +14,11 @@ captures.
   amendment 7's arms and in amendment 8's, with the weight inside the line plus the weight gone through the ends within
   `1.7e-14` of `1`. Amendment 6's medium W could not do this: its wall read one publication twice and dropped another,
   and its total drifted by up to `0.17` in the driven arms (amendment 7's review, M1).
-- **Gates.** G-D-SPEC on the CPU: the referee on one array against the twin, 0 differing in 144 cases over fourteen
-  arms and both axes; the hand case at its stated cells. On the card: 482 unplanted captures (19 + 18 D0 + 144 in
-  amendment 7; 18 + 75 + 50 + 54 + the scripted checks in amendment 8), every one with G-D-BITS, G-D-FIRED, G-D-NORM,
-  G-D-CONE, G-D-FRONT and G-D-PLACED green. The card against the referee in 22 scripted captures: 0 differing.
+- **Gates.** G-D-SPEC on the CPU: the referee on one array against the twin, 0 differing in 144 cases over twelve
+  arms and both axes; the hand case at its stated cells. On the card: 378 unplanted captures (19, 18 of D0 and 144 in
+  amendment 7; 18, 75, 50 and 54 in amendment 8), every one with its gates green: G-D-BITS, G-D-FIRED, G-D-NORM and
+  G-D-PLACED on all, G-D-CONE and G-D-FRONT on the forward arms, G-E-RETURN on the echo's SYNC captures. The card
+  against the referee in the scripted captures of both amendments (twelve and ten) and the hand case: 0 differing.
 - **Plants.** P1 to P11 each caught; P4 after ruling 1 of amendment 7 (it was inert by parity at tick 200); P10 as
   ruling 1 of amendment 8 builds it.
 

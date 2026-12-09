@@ -427,8 +427,18 @@ The sources are opened in
   plants caught; G-PIN reproduces FRAME-JOIN-1's root bit for bit (`n* = 1.68561e4`, `kappa = 3.58211e-2`,
   `T* = 1.87674e16`). G-MONO is red: `T*` falls from `2.0676e16` at `K = 2.02450` to `1.8456e16` at `3.4` and rises to
   `1.8481e16` at `4.04901`, while `K T*` rises at all five points. By the stake's own clause for that check the
-  one-root decision is withdrawn and the grid decides (the lead session's ruling). Next: RANK-JOIN-1's read by the
-  grid.
+  one-root decision is withdrawn and the grid decides (the lead session's ruling, amendment 3).
+  **RANK-JOIN-1 is read** (`conformance/unify/RANK_JOIN1_RESULTS.md`; `kernel/lane-w@95270a45`, lane W at letter (a)):
+  **RJ-MISS-HIGH, the forecast branch, decided by the grid.** At `K = 2.02450`, the band's lower edge,
+  `n* = 1.38879e4` against the `1.24587e5` the join needs and `T* = 2.06759e16` GeV against `6.90311e15`; the walk's
+  upper bound, `7.49e4`, is below the need too. `g > 0` at 37 of 37 grid points on `[0.25, 4.04901]`, and `K T*` rises
+  at every step across the band, so the least `g` sits at the band's edge as the stake reasons. Rank one's `104.6` GeV
+  would have to be `181.0` GeV (a factor `1.731`) to close the join at the band's edge at tan beta 50. That value lies
+  inside the join's own band, `172.4` to `243.8` GeV, and `1.4 %` above the top at the join, `178.5` GeV at tan beta
+  `51.9`. The forecast's three figures did not come out: no crossing where `K_x` about `1.46` was forecast, and
+  `n*(2.02450)` is `1.39e4` against `3.4e4`. A convergent finding, credited: Branco, Gonzalez Felipe, Joaquim and
+  Rebelo, and Akhmedov, Frigerio and Smirnov, found that up-type Dirac couplings fall short of the observed excess.
+  Owed: what breaks rank one (campaign 131), and one tan beta for the join and the top (campaign 136).
 - **131. What breaks rank one.** The two light families get their masses from whatever breaks rank one inside the
   frame. The keystone lists nine candidates (B1 to B9) and four ninefold readings (N-a to N-d) and prefers none.
   Deliverable: each staked on the driven and read walk with a placed read, smallest decisive first, with the
@@ -480,6 +490,9 @@ The sources are opened in
   gauge couplings, the Higgs mass (campaign 88), strong CP, and the early universe's ripples (campaign 117).
   Deliverable: per row, the legacy record's chain from the sibling repository checked and completed, or the
   smallest run that completes it, staked first.
+  One tan beta for the join and the top: campaign 130's read prints the coupling that closes the join at the band's
+  edge at tan beta 50, `181.0` GeV, beside the top at the join, `178.5` GeV at tan beta `51.9`
+  (`TABLE_ROWS2_RESULTS.md`); whether one tan beta serves both is this campaign's run.
   Worked by hand on 2026-12-07 (`conformance/unify/TABLE_ROWS1_NOTE.md`, branch `docs/steelman-keystone`): dark
   matter as the complete sixteen, `16/3` of the baryons (`5.333` against `5.364 +- 0.065`); the matter of the universe
   from `eta` alone; one measured coupling with the meeting scale from the horizon; the neutrino rule's form from the
@@ -786,6 +799,11 @@ about any sample of material.
   `3.53`. Deliverable: the tensor mode bound to campaign 127's lanes by amendment, then gates and the run; and E2,
   the Dirac flavour structure that sets the lightest state's washout, which needs a definition of a read that
   gives a Majorana mass, tests of its two premises and a second review before it freezes.
+  FIRST-HEAT-3's amendment 1 is frozen after its blind review (`FIRST_HEAT3_AMEND1.md`), and its gate G-A is green on
+  lane W (`first_heat3_run/GA.txt`, `kernel/lane-w@d4ca1edc`): the kernel's `A` equals the record's in every bit at
+  both widths (`+1.1526611e-3`, `+2.7844839e-3`), orders `1.0011` and `1.0010`, both plants caught. Next for A2: an
+  amendment to `SPEC_S1X_AMEND8`, committed alone, that adds the A2 table builder to lane W; then G-A's rows rerun on
+  that builder's tables, with G-A2x and its step plant.
 
 ### Water, chemistry and the nucleus
 

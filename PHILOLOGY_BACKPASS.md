@@ -20,8 +20,8 @@ ran ahead of its record twice in this programme's history: *faster*, with its co
 
 The history is in `docs/history/LINEAGE.md`. This section is about the words only: where each
 first occurs in the sense the tower uses, by repository and commit, read from the git histories of
-CIRISAgent, RATCHET, coherence-ratchet, CIRISConstitution, CIRISOntology and this repository on
-2026-12-09, and checked against the first-use record `CIRISAI/prior-use`. A bare word is older than
+CIRISAgent, RATCHET, coherence-ratchet, CEWP, CEWPOS, CIRISConstitution, CIRISOntology, CIRISKernel
+and this repository on 2026-12-09, and checked against the first-use record `CIRISAI/prior-use`. A bare word is older than
 its sense in every case; the date is the sense's. Where only the letters were found and the sense
 is another, the row says so.
 
@@ -56,10 +56,24 @@ is another, the row says so.
 
 | word | first in its sense | what it meant there |
 |---|---|---|
+| the corridor | 3 January 2026, `RATCHET@eeda6f68` | "the narrow corridor of sustainable coherence" between chaos and rigidity; the front door of coherence-ratchet until July |
+| the timing strain gauge | 11 January 2026, `RATCHET@77d4988d`; carried into `coherence-ratchet@8942ac1`, 18 May | "a 128-sensor array measuring kernel timing jitter across" one graphics card's die: the first time the programme read a chip's own timing |
 | the ossicle, the array | 10 January 2026, `CIRISOssicle@6d232ad`, `CIRISArray@f4ad779` (prior-use) | coupled oscillators on a GPU read as a timing strain gauge, then arrays of them |
 | the oscillators, tested | 11 January 2026, `RATCHET@79a92497` | the same sensor under null tests: a cross-device correlation of `0.97` found to be an artifact of the algorithm and reported so |
 | the bench bets | 12 July 2026, `coherence-ratchet` (`LINEAGE.md`, section 5) | three bets passed on a substrate driven by real timing jitter, with the note that they "do not by themselves say anything about cosmology" |
 | ARRAY-DRIVE | 6 December 2026, this repository (`@28f36192`, campaign 133) | the walk laid on the array's 38 processor pairs, listening to the same timing |
+
+**The upkeep came from the ledger.**
+
+| word | first in its sense | what it meant there |
+|---|---|---|
+| the rent | 10 July 2026, `coherence-ratchet@a5beb57` (the ledger law) | "the rent tracks the held stock": what is held is paid for while it is held |
+| the rent clause, upkeep | 22 July 2026, `CIRISOntology@8d698d2`, `@d95e432` | a theorem, `Core.Maintenance`; "holding an entry costs continuous upkeep" |
+| hold-while-paid | 30 August 2026, `coherence-ratchet@f3c4002` | the bridge to Holon: "upkeep holds a structure's size exactly", and unpaid it decays. Step 7's `7.873 %` a beat is this word with its number |
+
+**The platforms took the word up as it was made.** The whole word *holon* enters CEWPOS on 31 October 2026
+(`CEWPOS@245585b`), CEWP on 7 November (`CEWP@b61ba61`) and CIRISKernel on 16 November
+(`CIRISKernel@c763ab4`), each naming this repository's engine.
 
 **The walk's words were made here.** The frame as a proposal about the world is of 29 and 30
 November 2026; the beat and its one price on three directions of 3 December; the straight line,

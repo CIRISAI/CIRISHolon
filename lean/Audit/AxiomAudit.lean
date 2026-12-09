@@ -163,6 +163,8 @@ assert_no_sorry CIRISHolon.Tower.tower
 assert_standard_axioms CIRISHolon.Tower.tower
 assert_no_sorry CIRISHolon.HeldPatterns.held_patterns_thirds
 assert_standard_axioms CIRISHolon.HeldPatterns.held_patterns_thirds
+assert_no_sorry CIRISHolon.Periods.periods_32
+assert_standard_axioms CIRISHolon.Periods.periods_32
 
 end Gate
 

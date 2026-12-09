@@ -1,0 +1,1 @@
+- Item 1 (HeldPatterns, SM32/SM215/SM288/P0r3): commit 846f750e | HeldPatterns.lean (peak 5.57 GB), StraightLine.lean (peak 3.16 GB), Tower.lean (peak 0.27 GB) 0 errors, 0 sorry, standard axioms only (188 + 468 + 29 decls); CLAIMS.tsv updated.

@@ -17,6 +17,9 @@ pub mod barrington4k;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod barrington5k;
 pub mod coarse;
+// SPEC_B2X: tier X2's referee (uses loop1 and exact3).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod x2;
 pub mod exact;
 pub mod exact3;
 pub mod kernel3;

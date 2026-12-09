@@ -958,11 +958,13 @@ dependencies = [
 name = "holon-kernel-ref"
 version = "0.1.0"
 dependencies = [
+ "holon",
  "holon-chem",
  "holon-closure",
  "holon-draw",
  "holon-drift1-frozen",
  "holon-moving-read1-frozen",
+ "holon-qasm",
  "holon-render",
  "holon-ts-baryo-frozen",
  "holon-ts-closure-frozen",

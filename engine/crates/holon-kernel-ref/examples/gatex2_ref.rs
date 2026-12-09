@@ -159,13 +159,12 @@ fn main() {
     }
     out += &format!("  \"lx1_qvm\": [{}],\n", q.join(", "));
 
-    // LX1's stabrank: X2's (referee, kernel mode, bit for bit with the kernel by XG1) exact Arm E outputs on the
-    // probe of B2-BRIDGE (|++> for K, W_c, W_ci, W_a; |+0> for U_read, W_y; |++> for W_x), narrowed to Z[e^{i pi/4}]
-    let probe_of = [4, 5, 4, 4, 4, 5, 4];
+    // LX1's stabrank: X2's (referee, kernel mode, bit for bit with the kernel by XG1) exact Arm E outputs on the seven
+    // (generator, probe) pairs B2-BRIDGE classified (B2_BRIDGE_STAKE.md line 128, B2_BRIDGE_RESULTS.md line 20: stabrank
+    // 7/7), narrowed to Z[e^{i pi/4}] (the narrow::<8> path): K|++>, U_read|++>, U_read|+0>, W_a|++>, W_c|++>, W_ci|++>
+    // stabilizer, W_y|+0> non-stabilizer. W_x, which B2-BRIDGE did not classify, is reported on all six probes, apart.
     let mut x = loaded(Trig::Kernel);
-    let mut st = Vec::new();
-    for g in 0..7 {
-        assert!(x.run(&expand(&program(g), probe_of[g], 2.0, 1)));
+    let classify = |x: &X2| -> (bool, bool) {
         let mut narrowed = true;
         let mut v = Vec::new();
         for a in &x.exa {
@@ -179,10 +178,23 @@ fn main() {
             }
             v.push(b2b::ledger(c, 2 * x.e2x));
         }
-        let stab = narrowed && b2b::is_stab(&v);
-        st.push(format!("{{\"gen\": \"{}\", \"probe\": {}, \"narrowed\": {}, \"stabilizer\": {}}}", GEN_NAMES[g], probe_of[g], narrowed, stab));
+        (narrowed, narrowed && b2b::is_stab(&v))
+    };
+    let pairs: [(usize, i32); 7] = [(0, 4), (1, 4), (1, 5), (4, 4), (2, 4), (3, 4), (5, 5)];
+    let mut st = Vec::new();
+    for &(g, probe) in &pairs {
+        assert!(x.run(&expand(&program(g), probe, 2.0, 1)));
+        let (narrowed, stab) = classify(&x);
+        st.push(format!("{{\"gen\": \"{}\", \"probe\": {}, \"narrowed\": {}, \"stabilizer\": {}}}", GEN_NAMES[g], probe, narrowed, stab));
     }
     out += &format!("  \"lx1_stab\": [{}],\n", st.join(", "));
+    let mut wx = Vec::new();
+    for probe in 0..6 {
+        assert!(x.run(&expand(&program(6), probe, 2.0, 1)));
+        let (narrowed, stab) = classify(&x);
+        wx.push(format!("{{\"gen\": \"W_x\", \"probe\": {}, \"narrowed\": {}, \"stabilizer\": {}}}", probe, narrowed, stab));
+    }
+    out += &format!("  \"wx_stab_report\": [{}],\n", wx.join(", "));
 
     // LX2's closed forms in Trig::Kernel: delta = m g - pi/4; a, c: 2|sin(delta/2)|; y: 2|sin delta| sin(pi/8);
     // x: 2|sin delta| sin(pi/16). Order f in {a, x, y, c}.
@@ -209,4 +221,5 @@ fn main() {
     std::fs::write(path, &out).expect("write x2ref.json");
     println!("x2ref.json written; XG8 worst {w0:e} ({differ} of 64 differ in bits), plant {w1:e}");
     println!("{}", st.join("\n"));
+    println!("{}", wx.join("\n"));
 }

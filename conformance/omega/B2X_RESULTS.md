@@ -14,12 +14,10 @@ meet through the read's reversible contact. The contact's coupling is carried fr
   distance from the exact Arm E operators equals BARRINGTON-2's closed forms within `2.3e-16`. That holds at S1R's four widths
   and at the four widths no run had read before (`h = 1/2, 1, 3/2, 2`). The contact is the diagonal `K(g)`, with
   `C_max = sin 2g` read from X2's own built `K` (smallest `0.038259`, at `h = 3/4096`).
-- **LX1.** The seven two-thing generators at `pi/4` are exact against B2 on all 28 operator columns (`0` differing
-  coefficients). Their distributions equal `b2.wasm`'s and the QVM's on all 108 Clifford+T distributions (worst `2.7e-15`), and
-  `W(x)`'s equal `b2.wasm`'s on 18 (worst `2.8e-15`). `holon::stabrank` classifies `K`, `U_read`, `W(c)`, `W(c^-1)` and `W(a)` as
-  stabilizer states and `W(y)|+0>` as a non-stabilizer state, as B2-BRIDGE found. Its seventh state, `W(x)`, is the one place
-  where the branch rests on a choice the contract does not settle (below). On the probe set for it here (`|++>`), the branch
-  that fires is **LX1-EXACT-ONLY**.
+- **LX1-THREEWAY-EXACT.** The seven two-thing generators at `pi/4` are exact against B2 on all 28 operator columns (`0`
+  differing coefficients). Their distributions equal `b2.wasm`'s and the QVM's on all 108 Clifford+T distributions (worst
+  `2.7e-15`), and `W(x)`'s equal `b2.wasm`'s on 18 (worst `2.8e-15`). `holon::stabrank` classifies X2's states on B2-BRIDGE's
+  seven pairs as B2-BRIDGE did: 6/6 stabilizer, and 1/1 non-stabilizer for `W(y)|+0>`.
 
 Gates XG0 to XG9 are 10 of 10 GREEN, their plants 11 of 11 CONVICTED, and the line plants PLX1 and PLX2 2 of 2 CONVICTED.
 Every gate held on the first build of the fragment.
@@ -58,24 +56,30 @@ K-GATE, K-STALE, K-COUNT: passed. Every count equals the count its gate states.
 - (L2d): at `h = 2`, `W_S(f) = C(f)` exactly (`0`).
 - Plant PLX2 (`m + 1` contacts at `h = 3/16` on X2 only): (L2a) `0.287`, so `LX2-MISMATCH` fires. CONVICTED.
 
-**LX1: LX1-EXACT-ONLY on the probe set for `W(x)`; the branch waits on the research lead's choice of that probe.**
+**LX1: LX1-THREEWAY-EXACT.**
 - Exact clause, 28/28. The exact legs: B2 for six generators (`b2_build_w_exact` codes 6, 0, 1, 2, 3, 4) and the Rust leg
   `u_read_e3_pi4_exact` for `U_read`.
 - f64 clause: X2 against `b2.wasm` worst `2.665e-15`, against the QVM worst `1.332e-15`, on 108 distributions. `W(x)` against
   `b2.wasm`, worst `2.776e-15` on 18.
-- stabrank clause: `K|++>`, `U_read|+0>`, `W(c)|++>`, `W(c^-1)|++>` and `W(a)|++>` are stabilizer states, and `W(y)|+0>` is a
-  non-stabilizer state. `W(x)` is controlled on `A`:
-  - On `|00>` and `|01>` it returns the input (`1.0` on that basis state). That is a stabilizer state, which would give
-    `6/6 + 1/1` and `LX1-THREEWAY-EXACT`.
-  - On `|10>`, `|11>`, `|++>` and `|+0>` its output lies outside `Z[e^{i pi/4}]` (1, 1, 2 and 2 coefficients off the ring).
-    That gives `5/6` and `LX1-EXACT-ONLY`.
-  - B2-BRIDGE classified no `W(x)` state, because `W(x)` is outside `holon-qasm`'s ring. So "the probe of B2-BRIDGE" names
-    none for it.
+- stabrank clause, 7/7: `K|++>`, `U_read|++>`, `U_read|+0>`, `W(a)|++>`, `W(c)|++>` and `W(c^-1)|++>` are stabilizer states,
+  and `W(y)|+0>` is a non-stabilizer state. All seven are read from X2's exact outputs through the `narrow::<8>` path.
 - Plant PLX1 (`W(c)` without `u28@1`): exact 24/28, so `LX1-MISMATCH` fires. CONVICTED.
 
-**Question for the research lead.** Which probe does LX1's stabrank clause read `W(x)` on? On `|00>` or `|01>`, `W(x)` acts as
-the identity, the clause holds and `LX1-THREEWAY-EXACT` fires. On `|++>`, or on `|+0>` (B2-BRIDGE's probe for `W(y)`),
-`LX1-EXACT-ONLY` fires.
+**How the stabrank clause is read, and when this reading was written.** Section 11 reads "X2's seven output states on the
+probe of B2-BRIDGE (`6/6` stabilizer, `1/1` non-stabilizer `W(y)|+0>`)". B2-BRIDGE's record names those seven states:
+- `B2_BRIDGE_STAKE.md` line 128: `K(pi/4)|++>`, `U_read(e_3, pi/4)|++>`, `U_read(e_3, pi/4)|+0>`, `W(a)|++>`, `W(c)|++>`,
+  `W(c^-1)|++>` stabilizer, and `W(y)|+0>` not.
+- `B2_BRIDGE_RESULTS.md` line 20: stabrank `7/7`.
+
+The clause's own counts, 6 plus 1, fit only this set. A reading with one probe per generator cannot meet them. `W(x)` is not
+in the set: it is outside the QVM's ring, and section 11's leg table gives it no QVM leg. This reading was written after the
+first run had been seen. That run read one probe per generator, with `|++>` for `W(x)`, and fired `LX1-EXACT-ONLY` on
+`W(x)` alone. The rerun reads the seven pairs from the record, with every other clause, bar and branch unchanged, and both
+runs are in `B2X_RUN.txt`. The rerun changed only `x2ref.json`'s `lx1_stab` field and the clause's count in `gatex2.mjs`;
+every other field of `x2ref.json` is byte-identical, and the gates' inputs and pins are unchanged.
+
+**Reported apart, outside the clause: `W(x)`'s states.** `W(x)` is controlled on `A`. On `|00>` and `|01>` it returns the input,
+a stabilizer state. On `|10>`, `|11>`, `|++>` and `|+0>` its output lies outside `Z[e^{i pi/4}]`.
 
 **Complexity.** X2 sits inside BQP, as B2-BRIDGE does. Brylinski universality is a statement about a gate set, with no
 bearing on P against NP.

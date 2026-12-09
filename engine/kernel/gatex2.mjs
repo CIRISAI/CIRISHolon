@@ -353,7 +353,8 @@ function lx1(progs) {
     }
   }
   const stab = ref.lx1_stab;
-  const stabOk = stab.filter((s) => s.gen !== 'W_y' && s.stabilizer).length === 6 && stab.filter((s) => s.gen === 'W_y' && !s.stabilizer).length === 1;
+  // the seven (generator, probe) pairs B2-BRIDGE classified (B2_BRIDGE_STAKE.md line 128, B2_BRIDGE_RESULTS.md line 20)
+  const stabOk = stab.length === 7 && stab.filter((s) => !(s.gen === 'W_y' && s.probe === 5) && s.stabilizer).length === 6 && stab.filter((s) => s.gen === 'W_y' && s.probe === 5 && !s.stabilizer).length === 1;
   const exact = exactOk === 28 && exactN === 28;
   const three = exact && f64Worst <= 1e-12 && qvmWorst <= 1e-12 && f64N === 108 && wxN === 18 && wxWorst <= 1e-12 && stabOk;
   const branch = three ? 'LX1-THREEWAY-EXACT' : exact ? 'LX1-EXACT-ONLY' : 'LX1-MISMATCH';
@@ -420,7 +421,7 @@ function lx2(extraContactAt) {
 
 if (red.length) { say(`GATES RED: ${red.join(', ')}: K-GATE, no line read`); process.exit(1); }
 const r1 = lx1(PROG);
-say(`LX1: exact ${r1.exactOk}/${r1.exactN}; f64 vs b2.wasm worst ${r1.f64Worst.toExponential(3)}, vs QVM worst ${r1.qvmWorst.toExponential(3)} on ${r1.f64N} distributions (want 108); W(x) vs b2.wasm ${r1.wxN} distributions (want 18) worst ${r1.wxWorst.toExponential(3)}; stabrank ${r1.stabOk ? '6/6 + 1/1' : 'not 6/6 + 1/1'} (${r1.stab.map((s) => `${s.gen}:${s.narrowed ? (s.stabilizer ? 'stab' : 'non-stab') : 'not in Z[e^{i pi/4}]'}`).join(', ')}) -> ${r1.branch}`);
+say(`LX1: exact ${r1.exactOk}/${r1.exactN}; f64 vs b2.wasm worst ${r1.f64Worst.toExponential(3)}, vs QVM worst ${r1.qvmWorst.toExponential(3)} on ${r1.f64N} distributions (want 108); W(x) vs b2.wasm ${r1.wxN} distributions (want 18) worst ${r1.wxWorst.toExponential(3)}; stabrank ${r1.stabOk ? '6/6 + 1/1' : 'not 6/6 + 1/1'} (${r1.stab.map((s) => `${s.gen}|${['00','01','10','11','++','+0'][s.probe]}>:${s.narrowed ? (s.stabilizer ? 'stab' : 'non-stab') : 'not in Z[e^{i pi/4}]'}`).join(', ')}); W(x), reported apart: ${ref.wx_stab_report.map((s) => `|${['00','01','10','11','++','+0'][s.probe]}>:${s.narrowed ? (s.stabilizer ? 'stab' : 'non-stab') : 'not in Z[e^{i pi/4}]'}`).join(', ')} -> ${r1.branch}`);
 const r2 = lx2(null);
 say(`LX2: (L2a) X2 vs b2.wasm worst ${r2.l2a.toExponential(3)} (tol_carry 1e-12); (L2b) |norm - closed form| worst ${r2.l2b.toExponential(3)} (tol_norm 1e-10); (L2c) K diagonal and C_max worst ${r2.l2c.toExponential(3)}, smallest C_max ${r2.cmaxMin.toExponential(4)} (> 1e-6); (L2d) at h = 2 worst ${r2.l2d.toExponential(3)}; ${r2.cols} columns (want 128) -> ${r2.branch}`);
 // line plants

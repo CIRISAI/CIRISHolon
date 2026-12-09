@@ -174,3 +174,19 @@ XG4 plant (t2 written h (not halved)): XG4 RED: keep on |+0> worst 3.429e-1, ali
 XG5 plant (the domain test written h <= 2.5): XG5 RED: 8 calls returned [0, 0, 1, 0, 0, 0, 0, 0], digests unchanged false, refusals 4 (want 5) -> CONVICTED
 XG9 plant (the f64 contact written with +i sg): XG9 RED: f64 arm vs to_f64 of the exact arm after every Arm E generator on six probes, 42 runs (want 42): worst 1.414e+0 (bar 1e-12) -> CONVICTED
 PLANTS: 7/7 CONVICTED
+
+================ RERUN AFTER THE FIRST RUN WAS SEEN: LX1's stabrank clause read on B2-BRIDGE's seven (generator, probe) pairs (B2_BRIDGE_STAKE.md line 128, B2_BRIDGE_RESULTS.md line 20); x2ref.json regenerated, every other field identical; pins unchanged ================
+XG1 GREEN: 550 pins, 0 differing (count 550 of 2 + 126 + 128 + 102 + 128 + 64 = 550)
+XG1 plant (bit 0 of AMP2X's first word after W(y)|+0>, |00> = 0.7071067811865466): 9ad1c3a980dfd400 vs pin 08daa073b284b6d1 -> CONVICTED
+XG2 GREEN: symbols 2 x 2 x 32,768 against frames_exact: side 0 f6f6884fddf7480d vs f6f6884fddf7480d, side 1 cb0d77756c0f7465 vs cb0d77756c0f7465 (EXACT); shifts 450/450 EXACT (count want 450)
+XG3 GREEN: tomography of X2's contact on n_S1R applied to S1R's unread flavours against S1R's read, 16384 modes (want 16,384): worst 3.331e-16 (bar 1e-12)
+XG4 GREEN: keep on |+0> worst 3.331e-16, aligned vs unaligned worst 2.220e-16 (bar 1e-12), 96 runs (want 96); exact U_read(e_3, pi/4) on the six probes 6/6
+XG5 GREEN: 8 calls returned [0, 0, 0, 0, 0, 0, 0, 0], digests unchanged true, refusals 5 (want 5)
+XG8 GREEN: TRIG2X Kernel vs Platform, 64 values: worst 1.1102230246251565e-16 (bar 4e-16), 3 differ in bits
+XG8 plant (COS32[1] moved 8 ulp, referee): worst 8.881784197001252e-16 -> CONVICTED
+XG9 GREEN: f64 arm vs to_f64 of the exact arm after every Arm E generator on six probes, 42 runs (want 42): worst 1.332e-15 (bar 1e-12)
+LX1: exact 28/28; f64 vs b2.wasm worst 2.665e-15, vs QVM worst 1.332e-15 on 108 distributions (want 108); W(x) vs b2.wasm 18 distributions (want 18) worst 2.776e-15; stabrank 6/6 + 1/1 (K|++>:stab, U_read|++>:stab, U_read|+0>:stab, W_a|++>:stab, W_c|++>:stab, W_ci|++>:stab, W_y|+0>:non-stab); W(x), reported apart: |00>:stab, |01>:stab, |10>:not in Z[e^{i pi/4}], |11>:not in Z[e^{i pi/4}], |++>:not in Z[e^{i pi/4}], |+0>:not in Z[e^{i pi/4}] -> LX1-THREEWAY-EXACT
+LX2: (L2a) X2 vs b2.wasm worst 4.774e-15 (tol_carry 1e-12); (L2b) |norm - closed form| worst 2.343e-16 (tol_norm 1e-10); (L2c) K diagonal and C_max worst 6.661e-16, smallest C_max 3.8259e-2 (> 1e-6); (L2d) at h = 2 worst 0.000e+0; 128 columns (want 128) -> LX2-CARRIED
+PLX1 (W(c) without u28@1, host program copy): exact 24/28 -> LX1-MISMATCH -> CONVICTED
+PLX2 (m + 1 contacts at h = 3/16 on X2 only): (L2a) worst 2.865e-1 -> LX2-MISMATCH -> CONVICTED
+LINES: LX1 LX1-THREEWAY-EXACT, LX2 LX2-CARRIED; line plants CONVICTED 2/2

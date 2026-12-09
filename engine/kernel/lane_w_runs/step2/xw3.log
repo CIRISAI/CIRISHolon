@@ -1,0 +1,6 @@
+grace-sched: 090211-039f4d queued: holon:lane W step 2 XW3, peak 0.5 GB (learned (4 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 090211-039f4d running (cap 3.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/tgt-lane-w/release/examples/gatew_ref 3 /tmp/claude-1000/s/194484402520/scratchpad/sub-lanew/wtables .
+XW3 excess, net and A against their bars: 17491 values, median 0.000e0, 99.9th 1.542e-5, largest 6.168e-5; above the bar 0
+XW3 printed, deciding nothing: LNK largest relative difference 4.630e-14; FSCAN 3.094e-7; roots 5.025e-10; solves whose root count differs 0
+XW3 GREEN
+grace-sched: 090211-039f4d done: rc 0, 9 s, need 0.04 GB (memory.peak 0.04, estimate 0.5)

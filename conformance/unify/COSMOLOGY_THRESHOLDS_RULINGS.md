@@ -1,9 +1,8 @@
-# Cosmology's two thresholds: the research lead's rulings of 2026-12-09, and the one still to rule
+# Cosmology's two thresholds: the research lead's rulings of 2026-12-09
 
 `STEELMAN.md` owes two numbers before the next survey release: public question 2 ("the number at which the frame
 counts as ruled out", for dark energy), and what "two independent combinations of data" means in the neutrino
-clause. Three of the four questions are ruled below. `STEELMAN.md` is not changed by this file; its text is the
-research lead's.
+clause. `STEELMAN.md` is not changed by this file; its text is the research lead's.
 
 ## What the frame says, with nothing added
 
@@ -38,20 +37,31 @@ A changing `w` over `w = -1`: `2.7` sigma for the distances with the CMB and `3.
 (arXiv:2607.27410v3, abstract); `3.1` and up to `4.2` sigma in March 2025 (arXiv:2503.14738); `1.1` to `2.3` sigma
 in a re-analysis (arXiv:2508.10514). **Under R3 the clause is not met**, by any figure.
 
-## Still to rule: a bound below the floor
+## The bar as written, and what it reads today
 
-Under R1 and R2 as worded, `59.2` and `56.5` meV are two bounds of the collaboration's own, both below `60.6` meV,
-whose data differ by one set. Whether the neutrino clause is met today turns on this ruling.
+The research lead, 2026-12-09, on counting every bound: "isnt that our actual bar?" It is. The clause in
+`STEELMAN.md` reads "an upper bound below `60.6` meV in two independent combinations of data ... ends the join",
+with no clause for the oscillation floor and no prior named. Reading the bound with the gaps imposed, or setting
+aside a bound under the floor, would each move the bar after the data was seen, and neither is done.
 
-- **(a) One footing.** The frame's sum is read with the measured gaps in it. The bound that is read the same way is
-  the collaboration's with the gaps imposed: a lightest neutrino below `23` meV at 95 % (arXiv:2503.14744, from a
-  search summary, to be opened at the source before it is cited). The clause becomes: a lightest neutrino outside
-  `1.66` to `2.82` meV in two independent combinations ends the join. Today: not met. Cosmology then ends the join
-  only when it resolves a few meV.
-- **(b) Set aside below the floor.** A bound under `58.75` meV excludes every theory with the measured gaps and is
-  recorded as pressure on all columns; a bound from `58.75` to `60.6` meV counts. Today: one counts (`59.2`), one is
-  set aside (`56.5`). One more in the window ends the join.
-- **(c) Count every bound.** Today: met. The join ends.
+**Under R1 and R2 the clause is met today.** `59.2` and `56.5` meV are two bounds of the collaboration's own, both
+below `60.6` meV, whose data differ by one set (the Lyman-alpha full shape).
+
+**The gap, in numbers.**
+
+- The frame's sum is `61.37` meV: `2.17` meV above `59.2` and `4.87` meV above `56.5`.
+- With the measured gaps a sum of `59.2` meV allows a lightest neutrino of at most `0.437` meV. The rule gives
+  `2.24` meV, a factor of `5.1`.
+- A sum of `56.5` meV is below the floor of `58.75` meV and is met by no lightest mass.
+- The rule has no other reading that keeps the gap ratio. Its four patterns (fast against the read `1/4`, at rest
+  `1`, slow with the read `5.598`, slow against it `0.402`) taken three at a time give gap ratios `33.36`, `9.47`,
+  `315.78` and `37.18` against the measured `33.45 +- 0.64`. The one that fits is the staked one, and it fixes the
+  lightest at a quarter of the second, so the sum is `61.37` meV.
+- So the rule meets the measured gap ratio at `0.14` sigma and its sum is excluded at 95 % in two of the
+  collaboration's fits. The same fits put the oscillation floor itself `0.45` meV under their line.
+
+**What the text of `STEELMAN.md` says of this is the research lead's**, with the rows it touches (neutrino mass
+values; the loop's closing on the horizon at tan beta `51.9`).
 
 ## One bet, not two
 

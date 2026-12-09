@@ -697,6 +697,23 @@ about any sample of material.
 
 ### Cosmology and the horizon
 
+  Amendments 9 to 11 (2026-12-09, branch `omega/array-drive1-run`, record
+  `conformance/omega/array_drive1/discover/PUMP_FIRST.md`; discovery under amendment 2). The read through the cycle
+  counter is made. A work unit is `27,079` cycles on every SM, so the chip's answer is the clock's rate against the
+  global timer. A load switched on half the chip moves the one clock of the whole chip `25` to `29 %` at drives from
+  1 to 4 Hz, between `2,360` and `1,487 MHz`, the whole way between its two levels, with the card's power held at
+  `54` to `63 W`; the 36 sensors agree to `0.13 %` in size at those drives and to `0.007 rad` in phase at every drive
+  (`ChipLimits.uniform_onset`: one clock, one onset). The card keeps a tick of `19.99 ms` (`50.020 Hz` from 293
+  lines): 442 of 452 lines are the drive's multiples shifted by whole multiples of the tick, of a fifth of it and of a
+  tenth of it; thirds and fifteenths of the tick do not appear; a drive at the tick is not answered (`0.05 %` at
+  `49.35 Hz`); and a 20 Hz drive is answered over two drive periods, which are five ticks (`ChipClosure.rung_20`; the
+  line at half the drive at 20 and 30 floors in two captures). Timed against the tick, the same power does `11 %` more
+  of the injectors' work. `ChipClosure.lean` proves the return of two rhythms (`joint_return`; `answerPeriods_scale`:
+  only their ratio counts) and the drive's cost law (`arrival_tendsto`, `arrival_ideal`): at `0.81` a step the front
+  never arrives in less than `0.81` of the undriven time, and with a free step it arrives in `1 / m`. Owed, each
+  committed before its captures: the tongue from 18 to 22 Hz, the gain against seven drive strengths, the bands below
+  1 Hz and above 64 Hz, the ladder of locks, the pump on the clock's slow turn at `1.07 Hz`; then the restake of at
+  most three findings on 30 fresh blocks each (amendment 2, section 4), which is the test the hand's edge names.
 - **19. Gravity's strength.** Deliverable: the strength measured on the walk and set against `M_Pl`, bar committed
   first.
 - **25. The reader's supersymmetric coefficient and the neutrino splittings.** Deliverable: FRAME-JOIN-1 repeated
@@ -984,7 +1001,7 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 | 126, the kernel on the GPU | `kernel/l2-build`, `kernel/l2-wasm-gates` | the port, the native layout and their records; the WebAssembly tier's owed gates and lessons |
 | 127, the driven walk on the kernel | `kernel/s1x-build` | the build on the mode lane's frozen contract (`SPEC_S1X.md`, on main) |
 | 129 to 131, 135, the keystone | `unify/keystone1-read` | the reading, its ruling, RANK-JOIN-1 and BREAK-RANK-ONE-1 frozen (THREE-FAMILIES-1 and MOVING-READ-1 records are on main) |
-| 133, the drive on a chip | `omega/array-drive1-run` | the stake, amendments 1 to 6, the instrument built and run (the pilot, the 38 sensors, the walk medium), `ChipLimits.lean` on main |
+| 133, the drive on a chip | `omega/array-drive1-run` | the stake, amendments 1 to 11, the instrument built and run (the pilot, the 38 sensors, the walk medium, the dial, the pump sweep's first band), `ChipLimits.lean` and `ChipClosure.lean` on main |
 | 136 (a), the cost of a word | `kernel/wc-build` | the tier WC built and certified, the three WORD-COST runs and their COMPARE |
 | 136, the fair table's rows | `docs/steelman-keystone` | `STEELMAN.md`, `CLAUDE.md`, `conformance/unify/TABLE_ROWS1_NOTE.md`, `lean/CIRISHolon/Locks.lean`, `tools/bank_worktrees.sh` |
 | the seven papers | `papers/drafts-2026-12-07` | sources, PDFs, check scripts, the open drafts |

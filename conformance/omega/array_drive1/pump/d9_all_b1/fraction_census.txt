@@ -1,0 +1,20 @@
+lines at 8 floors or more: 452
+ the drive's multiples or those plus/minus 1..3 ticks: 411; left: 41
+ drive +- k/5 of the tick (10 Hz)              33 of 41 left (chance 9.8 %, expected 4.0)
+ drive +- odd k/10 of the tick (5 Hz)          18 of 41 left (chance 13.8 %, expected 5.7)
+ drive +- k/3 of the tick (16.7 Hz)             1 of 41 left (chance 5.1 %, expected 2.1)
+ drive +- k/15 of the tick (3.33 Hz), not k/5 or k/3   2 of 41 left (chance 21.1 %, expected 8.7)
+ drive +- k/2 of the tick (25 Hz), odd k        5 of 41 left (chance 2.9 %, expected 1.2)
+ drive +- k/4 of the tick (12.5 Hz), odd k      3 of 41 left (chance 5.2 %, expected 2.1)
+ drive +- k/7 of the tick (7.15 Hz)             2 of 41 left (chance 14.9 %, expected 6.1)
+ drive +- k/8 of the tick (6.25 Hz), odd k      2 of 41 left (chance 10.9 %, expected 4.5)
+lines at 5 floors or more: 983
+ the drive's multiples or those plus/minus 1..3 ticks: 741; left: 242
+ drive +- k/5 of the tick (10 Hz)             150 of 242 left (chance 9.8 %, expected 23.6)
+ drive +- odd k/10 of the tick (5 Hz)         119 of 242 left (chance 13.8 %, expected 33.4)
+ drive +- k/3 of the tick (16.7 Hz)             6 of 242 left (chance 5.1 %, expected 12.2)
+ drive +- k/15 of the tick (3.33 Hz), not k/5 or k/3  19 of 242 left (chance 21.1 %, expected 51.1)
+ drive +- k/2 of the tick (25 Hz), odd k       15 of 242 left (chance 2.9 %, expected 7.0)
+ drive +- k/4 of the tick (12.5 Hz), odd k     12 of 242 left (chance 5.2 %, expected 12.5)
+ drive +- k/7 of the tick (7.15 Hz)            19 of 242 left (chance 14.9 %, expected 36.1)
+ drive +- k/8 of the tick (6.25 Hz), odd k     15 of 242 left (chance 10.9 %, expected 26.4)

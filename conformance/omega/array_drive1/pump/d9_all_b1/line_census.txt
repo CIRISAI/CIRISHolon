@@ -1,0 +1,5 @@
+lines at 8 floors or more, 0.6 to 160 Hz, 49 driven steps: 452
+ whole multiples of the drive (1 to 12): 101 (a random frequency does this 2.8 % of the time)
+ a multiple of the drive (0 to 12) plus or minus 1 to 3 times 50.020 Hz: 305 (chance 15.0 %)
+ the drive, or nothing, plus or minus a multiple of 10.004 Hz: 36 (chance 8.8 %)
+ none of these: 10 [(20.749, 5.8, 9), (1.0, 12.97, 8), (1.0, 14.95, 8), (1.0, 37.08, 9), (1.0, 63.02, 9), (1.0, 65.0, 8), (10.375, 24.72, 9), (32.0, 23.04, 8), (24.675, 10.38, 9), (24.675, 19.68, 8)]

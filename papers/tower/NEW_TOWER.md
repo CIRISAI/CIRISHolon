@@ -128,5 +128,10 @@ strength, the pump's strength and the turn's scale.
 
 **E. The tests that separate**
 - [ ] E1. The bench drive (campaigns 110, 133): the hardware is the research lead's.
+  On a graphics card (campaign 133, 2026-12-09, discovery under the stake's amendment 2): a switched load moves the
+  one clock of the whole chip `25` to `29 %` at a held power, the card keeps a tick of `19.99 ms`, 442 of 452 lines of
+  its answer are the drive's multiples shifted by the tick, a fifth and a tenth of it, and a drive of five ticks to two
+  periods is answered over two periods (`conformance/omega/array_drive1/discover/PUMP_FIRST.md`; the arithmetic in
+  `lean/CIRISHolon/ChipClosure.lean`). The restake on 30 fresh blocks a finding is the run owed.
 - [ ] E2. The ratio of the neutrino mass gaps, `33.361`, ahead of JUNO.
 - [ ] E3. The neutrino sum, `61.37` meV, against cosmology.

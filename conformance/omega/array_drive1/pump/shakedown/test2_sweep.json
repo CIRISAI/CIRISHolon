@@ -1,0 +1,696 @@
+{
+  "arm": "all",
+  "burn_iters": 200,
+  "df_hz": 0.152587890625,
+  "injectors": [
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75
+  ],
+  "n_bins": 60000,
+  "n_fft": 65536,
+  "occupancy": 1.0,
+  "seconds": 6.0,
+  "sensors": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74
+  ],
+  "spectra": "per step, per series (dur, clk, rate): n_fft/2 f32 of the sensors' mean amplitude, then n_fft/2 f32 of the amplitude of the sensors' mean series",
+  "steps": [
+    {
+      "clock_worst_dev": 0.03507522252483507,
+      "clock_worst_sm": 62,
+      "common": [],
+      "cool_wait_s": 0,
+      "coverage": 1.0,
+      "duration_median_ns": 12300.0,
+      "f_hz": 0.0,
+      "inj_cycles_total": 0,
+      "lost": 0,
+      "max_line_over_floor": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "median_line_over_floor": {
+        "order": "per series dur, clk, rate: half, f, 2f, 3f",
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "period_ns": 0,
+      "power_w": 55.42190793812194,
+      "pstate_changed": false,
+      "sensors_not_read": [],
+      "snapshot_after": {
+        "display_active": 0,
+        "energy_mj": 2417284748,
+        "mem_mhz": 9001,
+        "pstate": 0,
+        "sm_mhz": 2265,
+        "temp_c": 75,
+        "throttle_bits": 4
+      },
+      "snapshot_before": {
+        "display_active": 0,
+        "energy_mj": 2416838568,
+        "mem_mhz": 6001,
+        "pstate": 4,
+        "sm_mhz": 1455,
+        "temp_c": 72,
+        "throttle_bits": 36
+      },
+      "step": 0,
+      "temp_after": 75,
+      "temp_before": 72,
+      "throttle_after": 4,
+      "throttle_before": 36,
+      "unplaced": [],
+      "void_clock": true,
+      "void_idle": false
+    },
+    {
+      "clock_worst_dev": 0.1773042732205599,
+      "clock_worst_sm": 48,
+      "common": [
+        {
+          "f": 0.06331533253660654,
+          "half": 0.01641654847478491,
+          "ph_f": -0.8471019310148954,
+          "ph_half": 0.49446143218180116,
+          "series": "dur",
+          "thirds": [
+            {
+              "f": 0.05751611862258737,
+              "half": 0.019003481028779873,
+              "ph_f": -0.8435834258517403,
+              "ph_half": 0.4418975273052248
+            },
+            {
+              "f": 0.06473781104342628,
+              "half": 0.017959388909339003,
+              "ph_f": -0.8575991380527921,
+              "ph_half": 0.506462578646276
+            },
+            {
+              "f": 0.061934366629871965,
+              "half": 0.010431051951157747,
+              "ph_f": -0.8335135599920415,
+              "ph_half": 0.4832236327500076
+            }
+          ]
+        },
+        {
+          "f": 0.0,
+          "half": 0.0,
+          "ph_f": 0.0,
+          "ph_half": 0.0,
+          "series": "clk",
+          "thirds": [
+            {
+              "f": 0.0,
+              "half": 0.0,
+              "ph_f": 0.0,
+              "ph_half": 0.0
+            },
+            {
+              "f": 0.0,
+              "half": 0.0,
+              "ph_f": 0.0,
+              "ph_half": 0.0
+            },
+            {
+              "f": 0.0,
+              "half": 0.0,
+              "ph_f": 0.0,
+              "ph_half": 0.0
+            }
+          ]
+        },
+        {
+          "f": 0.06454630004782176,
+          "half": 0.020727932449527805,
+          "ph_f": 2.2996268996653004,
+          "ph_half": -2.507703243540872,
+          "series": "rate",
+          "thirds": [
+            {
+              "f": 0.06187391013223645,
+              "half": 0.023698823168612007,
+              "ph_f": 2.3056888655332974,
+              "ph_half": -2.532754906162303
+            },
+            {
+              "f": 0.06551735364616758,
+              "half": 0.02222099377502127,
+              "ph_f": 2.289908815537206,
+              "ph_half": -2.498820943869491
+            },
+            {
+              "f": 0.061940428213100265,
+              "half": 0.014407604315437398,
+              "ph_f": 2.308867546413791,
+              "ph_half": -2.5389254105583974
+            }
+          ]
+        }
+      ],
+      "cool_wait_s": 5,
+      "coverage": 1.0,
+      "duration_median_ns": 16400.0,
+      "f_hz": 20.0,
+      "inj_cycles_total": 11697124,
+      "lost": 0,
+      "max_line_over_floor": [
+        24.942549440840914,
+        108.7736933644911,
+        18.452562841166028,
+        4.81157597079052,
+        null,
+        null,
+        null,
+        null,
+        30.46243548742586,
+        105.88230464329077,
+        22.20124200414889,
+        3.34215720251542
+      ],
+      "median_line_over_floor": {
+        "order": "per series dur, clk, rate: half, f, 2f, 3f",
+        "values": [
+          23.38093465121301,
+          99.82971037120706,
+          17.342748151349703,
+          4.5713310231489634,
+          null,
+          null,
+          null,
+          null,
+          28.45187061606491,
+          100.27337010548435,
+          20.343848933177984,
+          3.125879884911585
+        ]
+      },
+      "period_ns": 50000000,
+      "power_w": 56.11170692843211,
+      "pstate_changed": true,
+      "sensors_not_read": [],
+      "snapshot_after": {
+        "display_active": 0,
+        "energy_mj": 2417912281,
+        "mem_mhz": 9001,
+        "pstate": 0,
+        "sm_mhz": 1740,
+        "temp_c": 76,
+        "throttle_bits": 4
+      },
+      "snapshot_before": {
+        "display_active": 0,
+        "energy_mj": 2417460550,
+        "mem_mhz": 6001,
+        "pstate": 4,
+        "sm_mhz": 1455,
+        "temp_c": 72,
+        "throttle_bits": 36
+      },
+      "step": 1,
+      "temp_after": 76,
+      "temp_before": 72,
+      "throttle_after": 4,
+      "throttle_before": 36,
+      "unplaced": [],
+      "void_clock": true,
+      "void_idle": false
+    },
+    {
+      "clock_worst_dev": 0.04001917335736959,
+      "clock_worst_sm": 34,
+      "common": [],
+      "cool_wait_s": 15,
+      "coverage": 1.0,
+      "duration_median_ns": 12300.0,
+      "f_hz": 0.0,
+      "inj_cycles_total": 0,
+      "lost": 0,
+      "max_line_over_floor": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "median_line_over_floor": {
+        "order": "per series dur, clk, rate: half, f, 2f, 3f",
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "period_ns": 0,
+      "power_w": 59.80300272099465,
+      "pstate_changed": true,
+      "sensors_not_read": [],
+      "snapshot_after": {
+        "display_active": 0,
+        "energy_mj": 2418810862,
+        "mem_mhz": 9001,
+        "pstate": 0,
+        "sm_mhz": 2220,
+        "temp_c": 75,
+        "throttle_bits": 4
+      },
+      "snapshot_before": {
+        "display_active": 0,
+        "energy_mj": 2418329426,
+        "mem_mhz": 6001,
+        "pstate": 4,
+        "sm_mhz": 1455,
+        "temp_c": 72,
+        "throttle_bits": 36
+      },
+      "step": 2,
+      "temp_after": 75,
+      "temp_before": 72,
+      "throttle_after": 4,
+      "throttle_before": 36,
+      "unplaced": [],
+      "void_clock": true,
+      "void_idle": false
+    },
+    {
+      "clock_worst_dev": 0.04072879912398112,
+      "clock_worst_sm": 16,
+      "common": [
+        {
+          "f": 5.01094172039179e-6,
+          "half": 0.00012356952154105838,
+          "ph_f": 2.3886235201445465,
+          "ph_half": -0.5090853597964522,
+          "series": "dur",
+          "thirds": [
+            {
+              "f": 0.0001302095846371109,
+              "half": 0.000020038050477273383,
+              "ph_f": 1.0460351731902597,
+              "ph_half": -1.675199279808698
+            },
+            {
+              "f": 0.000025108168984627358,
+              "half": 0.00024793015003999144,
+              "ph_f": -2.6059230058494256,
+              "ph_half": -0.2994984321785921
+            },
+            {
+              "f": 0.00012277421374009927,
+              "half": 0.0000895071785667265,
+              "ph_f": 1.7540743996400459,
+              "ph_half": -1.769306717979607
+            }
+          ]
+        },
+        {
+          "f": 0.0,
+          "half": 0.0,
+          "ph_f": 0.0,
+          "ph_half": 0.0,
+          "series": "clk",
+          "thirds": [
+            {
+              "f": 0.0,
+              "half": 0.0,
+              "ph_f": 0.0,
+              "ph_half": 0.0
+            },
+            {
+              "f": 0.0,
+              "half": 0.0,
+              "ph_f": 0.0,
+              "ph_half": 0.0
+            },
+            {
+              "f": 0.0,
+              "half": 0.0,
+              "ph_f": 0.0,
+              "ph_half": 0.0
+            }
+          ]
+        },
+        {
+          "f": 6.967813276734922e-6,
+          "half": 0.0001199836373394791,
+          "ph_f": -0.7347629120777859,
+          "ph_half": 2.6364233920715407,
+          "series": "rate",
+          "thirds": [
+            {
+              "f": 0.0001240559073116702,
+              "half": 0.00002129145693981607,
+              "ph_f": -2.060498043532873,
+              "ph_half": 1.4723109871528821
+            },
+            {
+              "f": 0.00002434659425649326,
+              "half": 0.0002415455346360301,
+              "ph_f": 0.4114064892283633,
+              "ph_half": 2.852753876762777
+            },
+            {
+              "f": 0.0001213921406824838,
+              "half": 0.0000889829831093045,
+              "ph_f": -1.379283310726006,
+              "ph_half": 1.3332668201770719
+            }
+          ]
+        }
+      ],
+      "cool_wait_s": 5,
+      "coverage": 1.0,
+      "duration_median_ns": 15400.0,
+      "f_hz": 200.0,
+      "inj_cycles_total": 11609482,
+      "lost": 0,
+      "max_line_over_floor": [
+        2.4043202343749255,
+        5.571821121723758,
+        2.0537866205164277,
+        1.962965077631454,
+        null,
+        null,
+        null,
+        null,
+        2.378765045520361,
+        5.543376769759411,
+        2.054141396228143,
+        1.9629275435588105
+      ],
+      "median_line_over_floor": {
+        "order": "per series dur, clk, rate: half, f, 2f, 3f",
+        "values": [
+          1.446880035637557,
+          0.9419822847884207,
+          0.767128112436137,
+          1.3219906170528022,
+          null,
+          null,
+          null,
+          null,
+          1.3915144309017675,
+          0.9407827816588012,
+          0.7923158897595984,
+          1.3133628210437458
+        ]
+      },
+      "period_ns": 5000000,
+      "power_w": 57.35363716201865,
+      "pstate_changed": true,
+      "sensors_not_read": [],
+      "snapshot_after": {
+        "display_active": 0,
+        "energy_mj": 2419447596,
+        "mem_mhz": 9001,
+        "pstate": 0,
+        "sm_mhz": 1740,
+        "temp_c": 76,
+        "throttle_bits": 4
+      },
+      "snapshot_before": {
+        "display_active": 0,
+        "energy_mj": 2418985878,
+        "mem_mhz": 6001,
+        "pstate": 4,
+        "sm_mhz": 1455,
+        "temp_c": 72,
+        "throttle_bits": 36
+      },
+      "step": 3,
+      "temp_after": 76,
+      "temp_before": 72,
+      "throttle_after": 4,
+      "throttle_before": 36,
+      "unplaced": [],
+      "void_clock": true,
+      "void_idle": false
+    },
+    {
+      "clock_worst_dev": 0.3747002737656944,
+      "clock_worst_sm": 14,
+      "common": [
+        {
+          "f": 0.25749380299312186,
+          "half": 0.004166333737564567,
+          "ph_f": 2.453209908110312,
+          "ph_half": -2.8504997746227065,
+          "series": "dur",
+          "thirds": [
+            {
+              "f": 0.24893410166773663,
+              "half": 0.0274423770820777,
+              "ph_f": 2.51667316940452,
+              "ph_half": -2.659082837635011
+            },
+            {
+              "f": 0.25921397811927277,
+              "half": 0.004282292370252749,
+              "ph_f": 2.44122505443532,
+              "ph_half": -2.442982097370711
+            },
+            {
+              "f": 0.26063913035684133,
+              "half": 0.003947445703702617,
+              "ph_f": 2.426180441441651,
+              "ph_half": -3.0077698994318833
+            }
+          ]
+        },
+        {
+          "f": 0.0,
+          "half": 0.0,
+          "ph_f": 0.0,
+          "ph_half": 0.0,
+          "series": "clk",
+          "thirds": [
+            {
+              "f": 0.0,
+              "half": 0.0,
+              "ph_f": 0.0,
+              "ph_half": 0.0
+            },
+            {
+              "f": 0.0,
+              "half": 0.0,
+              "ph_f": 0.0,
+              "ph_half": 0.0
+            },
+            {
+              "f": 0.0,
+              "half": 0.0,
+              "ph_f": 0.0,
+              "ph_half": 0.0
+            }
+          ]
+        },
+        {
+          "f": 0.26422442522144485,
+          "half": 0.004722220051804295,
+          "ph_f": -0.6653848114976841,
+          "ph_half": 0.3295830331195998,
+          "series": "rate",
+          "thirds": [
+            {
+              "f": 0.260012197060561,
+              "half": 0.028275727277070145,
+              "ph_f": -0.6011630279601962,
+              "ph_half": 0.4312952795003439
+            },
+            {
+              "f": 0.26587239261850126,
+              "half": 0.0034337704651063537,
+              "ph_f": -0.6817761141802272,
+              "ph_half": 0.7058521227633221
+            },
+            {
+              "f": 0.26644422005694407,
+              "half": 0.003812860504304514,
+              "ph_f": -0.6912911711466698,
+              "ph_half": 0.08374500001492437
+            }
+          ]
+        }
+      ],
+      "cool_wait_s": 5,
+      "coverage": 1.0,
+      "duration_median_ns": 14400.0,
+      "f_hz": 3.000000003,
+      "inj_cycles_total": 10893720,
+      "lost": 0,
+      "max_line_over_floor": [
+        null,
+        37.28943651431624,
+        3.805129466049156,
+        9.374168487585058,
+        null,
+        null,
+        null,
+        null,
+        null,
+        39.28328667045784,
+        7.379041468710229,
+        8.270887746502728
+      ],
+      "median_line_over_floor": {
+        "order": "per series dur, clk, rate: half, f, 2f, 3f",
+        "values": [
+          null,
+          36.65807902052114,
+          3.634381872669607,
+          9.074682776153375,
+          null,
+          null,
+          null,
+          null,
+          null,
+          38.65440079256399,
+          7.257118120876978,
+          8.092815893755835
+        ]
+      },
+      "period_ns": 333333333,
+      "power_w": 57.23755959049931,
+      "pstate_changed": true,
+      "sensors_not_read": [],
+      "snapshot_after": {
+        "display_active": 0,
+        "energy_mj": 2420087749,
+        "mem_mhz": 9001,
+        "pstate": 0,
+        "sm_mhz": 1440,
+        "temp_c": 76,
+        "throttle_bits": 4
+      },
+      "snapshot_before": {
+        "display_active": 0,
+        "energy_mj": 2419626942,
+        "mem_mhz": 6001,
+        "pstate": 4,
+        "sm_mhz": 1455,
+        "temp_c": 72,
+        "throttle_bits": 36
+      },
+      "step": 4,
+      "temp_after": 76,
+      "temp_before": 72,
+      "throttle_after": 4,
+      "throttle_before": 36,
+      "unplaced": [],
+      "void_clock": true,
+      "void_idle": false
+    }
+  ],
+  "tag": "test2",
+  "work_iters": 4000
+}

@@ -62,7 +62,7 @@ if (!isMainThread) {
   if (!only || only.has('old')) console.log(`GATE LJ2a (the old script) ${ok2a ? 'PASS' : 'FAIL'}`);
   if (!only || only.has('dir2')) console.log(`GATE LJ5 (vol_dir = tot_3 = CAL_4, bits; ${lj5n} directions) ${ok5 ? 'PASS' : 'FAIL'}`);
   if (!only || only.has('rule2')) console.log(`LJ3b kernel side (npan, u0, the inner edges recomputed; ${lj3n} rules at rmin_k 3..5) ${ok3b ? 'PASS' : 'FAIL'}`);
-  console.log(`LJ6 kernel side: imports ${imports}, 499 pages before and after: ${imports === 0 && pagesOk ? 'PASS' : 'FAIL'}`);
+  console.log(`LJ6 kernel side: imports ${imports}, 500 pages before and after: ${imports === 0 && pagesOk ? 'PASS' : 'FAIL'}`);
   process.exit(ok1 && ok5 && ok3b && imports === 0 && pagesOk ? 0 : 1);
 }
 
@@ -150,6 +150,6 @@ async function runSeg(mod, calls) {
       if (got.length !== c.out.length && c.op !== 'l2_dir') fail(c, `length ${got.length}, pinned ${c.out.length}`);
     }
   }
-  R.pagesOk = p0 === 499 && X.memory.buffer.byteLength / 65536 === 499;
+  R.pagesOk = p0 === 500 && X.memory.buffer.byteLength / 65536 === 500;
   return R;
 }

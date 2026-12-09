@@ -193,8 +193,8 @@ console.log(`LG1 ${lg1 ? 'PASS' : 'FAIL'}`);
 const pagesAfter = mem.buffer.byteLength / 65536;
 const lg4Bad = [];
 if (importCount !== 0) lg4Bad.push(`${importCount} imports`);
-if (mem.buffer.byteLength !== 499 * 65536) lg4Bad.push(`memory ${pagesBefore} pages at start, now ${pagesAfter}, want 499`);
-if (pagesBefore !== 499) lg4Bad.push(`memory ${pagesBefore} pages before the scripts, want 499`);
+if (mem.buffer.byteLength !== 500 * 65536) lg4Bad.push(`memory ${pagesBefore} pages at start, now ${pagesAfter}, want 500`);
+if (pagesBefore !== 500) lg4Bad.push(`memory ${pagesBefore} pages before the scripts, want 500`);
 const lg4 = lg4Bad.length === 0;
 console.log(`LG4 regime: ${lg4 ? 'PASS' : 'FAIL'} (imports ${importCount}, memory ${pagesBefore} -> ${pagesAfter} pages${lg4 ? '' : '; ' + lg4Bad.join('; ')})`);
 

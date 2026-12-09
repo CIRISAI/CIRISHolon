@@ -51,7 +51,7 @@ const plants = [
   ['two_tagged_marks_per_row', ['A7','A1'], [[A, sub('(br_if $c (i32.lt_s (local.get $code) (i32.const 0)))',
     '(if (i32.lt_s (local.get $code) (i32.const 0)) (then (local.set $code (i32.const 0))))')]]],
   ['curve_knot_e98_last_bit', ['A2','A1','A3','A5'], [[T, flipByte(2176+8*98)]]],
-  ['one_math_import', ['A8'], [[M, sub('(memory (export "memory") 499 499)', '(import "Math" "exp" (func $plant_exp (param f64) (result f64)))\n(memory (export "memory") 499 499)')]]],
+  ['one_math_import', ['A8'], [[M, sub('(memory (export "memory") 500 500)', '(import "Math" "exp" (func $plant_exp (param f64) (result f64)))\n(memory (export "memory") 500 500)')]]],
   ['skip_pairs_accumulated_still_skipped', ['A1','A3','A4'], [[A, sub('(local.set $acc (i32.const 0))', '(local.set $acc (i32.eqz (local.get $was)))')]]],
   ['declared_bit_cleared_on_slot0_marks', ['A7','A1'], [[A, sub('(local.set $dcl (i32.and (i32.load offset=4 (call $a_slot)) (i32.const 1)))', '(local.set $dcl (i32.const 0))')]]],
 ];

@@ -1,5 +1,5 @@
 // The L2 kernel gates run on the kernel itself (SPEC_L2.md sections 8, 9): L2G1 bits against pinsl2.json (written by the
-// referee in kernel mode, holon-kernel-ref examples/pinl2.rs) and the kernel's half of L2G4 (empty imports, 499 pages
+// referee in kernel mode, holon-kernel-ref examples/pinl2.rs) and the kernel's half of L2G4 (empty imports, 500 pages
 // before and after, no memory.grow in the module text is checked by plantsl2/regime in shell).
 // usage: node gatel2.mjs [path/to/kernel.wasm] [--only script,script]
 import { readFileSync } from 'node:fs';
@@ -86,7 +86,7 @@ const pagesAfter = X.memory.buffer.byteLength / 65536;
 for (const s of Object.keys(seen)) console.log(`L2G1 ${s.padEnd(6)} ${bad[s] ? 'FAIL' : 'PASS'}  ${seen[s]} calls${bad[s] ? `, ${bad[s]} differ` : ''}`);
 const g1 = Object.keys(bad).length === 0;
 if (!g1) console.log(`  failing (script:kind/mask/offset): ${[...badWorlds].join(' ')}`);
-const g4 = imports === 0 && pagesBefore === 499 && pagesAfter === 499;
+const g4 = imports === 0 && pagesBefore === 500 && pagesAfter === 500;
 console.log(`GATE L2G1 ${g1 ? 'PASS' : 'FAIL'}`);
 console.log(`L2G4 regime (kernel side): ${g4 ? 'PASS' : 'FAIL'} imports ${imports}, pages ${pagesBefore} before, ${pagesAfter} after`);
 process.exit(g1 && g4 ? 0 : 1);

@@ -61,6 +61,7 @@ pub mod boundary;
 // SPEC_S1X amendment 7: lanes C and D (RIPPLES-1, RIPPLES-2), the bound referee.
 pub mod ripples_c;
 pub mod ripples_d;
+pub mod ripples_dw;
 
 // RIPPLES lanes ruling 2: the one SplitMix64 (lane D, lane GW, the ladder's trace).
 pub mod splitmix;

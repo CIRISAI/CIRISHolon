@@ -14,7 +14,7 @@ if [ "$MODE" = --kernel ]; then
 else
   bash "$HERE/gpu_run.sh" bit "ripples-reads r1 $PH" 86000 -- nice -n 19 node --max-old-space-size=8000 "$HERE/ripples_po.mjs" "$D/specs.tsv" "$D" --device "${RIPPLES_SXC:?}" 2>&1 | grep -v "device chunk" | tee "$D/lane.txt"
 fi
-~/.local/bin/grace-sched run --owner holon --kind "ripples-reads r1 $PH replay" --peak 6 --priority low --wait 86400 -- nice -n 19 "$B/ripples1_host" replay "$D/specs.tsv" "$D" --threads 12 | tee "$D/replay.txt"
+~/.local/bin/grace-sched run --owner holon --kind "ripples-reads r1 $PH replay" --peak 6 --priority low --wait 86400 -- nice -n 19 "$B/ripples1_host" replay "$D/specs.tsv" "$D" --threads 2 | tee "$D/replay.txt"
 grep -q ": EQUAL" "$D/replay.txt" || { echo "REPLAY VOID: no row is formed"; cp "$D/replay.txt" "$OUT/"; exit 1; }
 cp "$D/specs.tsv" "$D/rows.tsv" "$OUT/"
 { cat "$D/specs.txt" "$D/lane.txt" "$D/replay.txt"; echo "kernel sha256 $(sha256sum "$HERE/../kernel.wasm" | cut -c1-64)"; [ "$MODE" = --kernel ] || echo "device $(sha256sum "$RIPPLES_SXC" | cut -c1-64)"; } > "$OUT/run.txt"

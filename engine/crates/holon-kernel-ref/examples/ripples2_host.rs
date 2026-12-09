@@ -11,6 +11,7 @@
 //!         `reads` (step 6 (iv): the carrier spectra, C-7 at `s_*`, the control's slabs);
 //!         `branches` (step 6 (v): needs only `--raw` and the logs named by `--gates1`, `--gates2`, `--reads`);
 //!         plants: `p-kernel`, `p-mover`, `p-win`, `p-iso`, `p-ladder`, `p-cone`, `p-bound`, `p-draw`, `p-causal` (each run alone).
+//! RIPPLES-3 amendment 1: `g-kernel`, G-KERNEL's jobs alone (RIPPLES-2's gates1 prefix).
 #![allow(clippy::needless_range_loop)]
 use holon_kernel_ref::walkc::{Kernel, Platform, LN3};
 use holon_kernel_ref::walkx::scripts::Gen;
@@ -571,7 +572,7 @@ fn main() {
     let mut jobs: Vec<Job> = Vec::new();
     // ---------------------------------------------------------------- the plans (prep and eval walk the same order)
     match phase {
-        "gates1" | "p-kernel" => {
+        "gates1" | "p-kernel" | "g-kernel" => {
             jobs.push(Job::Export { id: 4, args: vec![if phase == "p-kernel" { 1.0 } else { 0.0 }], mem: vec![] });
             let mut g = Gen::new();
             let mut recs = Vec::new();
@@ -814,7 +815,7 @@ fn eval_phase(phase: &str, log: &mut Log, raw: Option<&Raw>, a: &[String], out: 
         }};
     }
     match phase {
-        "gates1" | "p-kernel" => {
+        "gates1" | "p-kernel" | "g-kernel" => {
             // G-KERNEL: the lane's KBLD (after sxd_kernel), its four clauses; ucheck against lane M's frame matrix
             let (_, rets, mem) = log.ret();
             let kb: Vec<f64> = mem.iter().map(|&b| f64::from_bits(b)).collect();
@@ -891,6 +892,10 @@ fn eval_phase(phase: &str, log: &mut Log, raw: Option<&Raw>, a: &[String], out: 
                 }
             }
             gate!("G-KERNEL the table", bad == 0 && slots && unit && tbad == 0, "the lane's KBLD against the exact build: {bad} of 432 entries differ; 14 nonzero slots in every frame: {slots}; sum A A^dagger = sum A^dagger A = I exactly: {unit}; the turn clause: {tbad} of 54 differ (all EXACT)");
+            if phase == "g-kernel" {
+                // RIPPLES-3 amendment 1 item 6: RIPPLES-2's G-KERNEL, its jobs alone, on the joined kernel
+                return ok;
+            }
             // G-MOVER
             let mut worst = 0.0f64;
             for j in 1..=5u32 {

@@ -1,0 +1,6 @@
+# RIPPLES-3 G-KERNEL (amendment 1 item 6): RIPPLES-2's G-KERNEL, its jobs alone, on the joined kernel
+ripples_run: kernel 4134a5bc22149e92..., 4 calls, 384 records, 0 refused, 0.0 s
+replay: 4 calls (3 batches, 1 exports), 384 records, 0 refused by both, 0 records differ, 0 returns differ: EQUAL
+log sha256 7ce06f9f699d0761161e52fdbb614387f6ee29591665f289c892fd8e877760e5, kernel sha256 4134a5bc22149e92f0d6bae7974aef9c8c194e584f9e33e4fec87b585955e4ed
+G-KERNEL U(q) GREEN: 64 momenta x 3 orientations, both sources: largest |U_A(q) - U(q)| 4.441e-16 (KTAB), 4.441e-16 (KBLD), bar 1e-14
+G-KERNEL the table GREEN: the lane's KBLD against the exact build: 0 of 432 entries differ; 14 nonzero slots in every frame: true; sum A A^dagger = sum A^dagger A = I exactly: true; the turn clause: 0 of 54 differ (all EXACT)

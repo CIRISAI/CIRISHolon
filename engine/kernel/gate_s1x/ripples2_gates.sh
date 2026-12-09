@@ -29,7 +29,7 @@ esac
 "${SCHED[@]}" nice -n 19 node --max-old-space-size=6000 "$HERE/ripples_run.mjs" "$S/$PH.jobs" "$S/$PH.log" --kernel "$KER" "${PLANTOK[@]}" | tee "$S/$PH.run.txt"
 case "$PH" in
   p-*) echo "plant run: not replayed (a plant is not a read)" > "$S/$PH.replay.txt";;
-  *) "${SCHED[@]}" nice -n 19 "$B/ripples_ref" replay "$S/$PH.log" --threads 12 | tee "$S/$PH.replay.txt"; grep -q ": EQUAL" "$S/$PH.replay.txt" || { echo "REPLAY VOID: no row is formed"; exit 1; };;
+  *) "${SCHED[@]}" nice -n 19 "$B/ripples_ref" replay "$S/$PH.log" --threads 2 | tee "$S/$PH.replay.txt"; grep -q ": EQUAL" "$S/$PH.replay.txt" || { echo "REPLAY VOID: no row is formed"; exit 1; };;
 esac
 set +e
 "$B/ripples2_host" eval "$PH" "$S/$PH.log" --out "$S/$PH.eval.txt" "$@" > /dev/null

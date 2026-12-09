@@ -2,8 +2,8 @@
  "reference": "GRID-0 (a table of priors)",
  "version": 4,
  "table": "grid_table.json",
- "bytes": 3467946,
- "sha256": "54f567b6b90bd34f0a8db8f52c81931d2260a8e5fd133f7e9947531eecc4beef",
+ "bytes": 3503696,
+ "sha256": "58b00c9b906da9bd57d5560a083e0efc3141dbd4890571231d9e6abf84175750",
  "rows": 2827,
  "trust": {
   "B": 2694,
@@ -26,7 +26,7 @@
  "licences": "rows read from documents are facts quoted with their sources, each with its licence as read. The 2,556 rows with read = dataset (700 under GRID-1, 1,856 under GRID-1A) are an extract of Ember's database under CC BY 4.0 and are covered by the attribution block, not by 'facts quoted'",
  "holds_no_real_feature": "no person, household or building; places are countries, grid subregions, states and provinces",
  "datasets_not_fetched_needing_approval": "listed in SCOUT_GRID.md; the first (Ember Yearly Electricity Data, CC BY 4.0) would replace most trust-C country rows, the third (EPA eGRID2023 workbooks, public domain) would check the transcribed state rows",
- "changes": "version 2 (2026-11-12): wording only, no value changed. 42 fields carried a drafting mark ('[my reading ...]') that a consumer publishing the text verbatim would show; they now read '(the scout's reading ...)' or '(as summarised; the licence page was not read at source)'. Reported by the twin. Version 3 (2026-11-12): 700 rows added from Ember's yearly electricity data under GRID-1; four kinds of field added to version-2 rows by a frozen rule; no version-2 value changed. Version 4 wording (2026-12-09, GRID1_REVIEW F11): the table's conventions gain `read: dataset`; no row changed.",
+ "changes": "version 2 (2026-11-12): wording only, no value changed. 42 fields carried a drafting mark ('[my reading ...]') that a consumer publishing the text verbatim would show; they now read '(the scout's reading ...)' or '(as summarised; the licence page was not read at source)'. Reported by the twin. Version 3 (2026-11-12): 700 rows added from Ember's yearly electricity data under GRID-1; four kinds of field added to version-2 rows by a frozen rule; no version-2 value changed. Version 4 wording (2026-12-09, GRID1_REVIEW F11): the table's conventions gain `read: dataset`; no row changed. Version 4 wording (2026-12-09, GRID1_REVIEW F13): `trust_reason` names the small-system flag on the 550 dataset rows that carry it; no value, kind or grade changed.",
  "attribution": {
   "creator": "Ember",
   "title": "Yearly electricity data – Global (CSV)",
@@ -47,7 +47,8 @@
   "none_of_these": "says the old value was wrong; no value, kind or trust of a version-2 row changed, and no row rated A carries any",
   "year_lag": "file_latest_year (2024, the latest year with an intensity for at least half the file's countries) less the row's year, on a place's latest row: -1 means the place has 2025 (94 countries and territories), 0 means 2024 is its latest (99), positive means older (16). A one-year map must filter on year, not on 'latest'",
   "provisional": "empty on every row: the file has no column marking an estimated year, so a 2025 value may be an estimate and this table cannot say",
-  "small_system": "generation under 1 TWh in that year (50 countries and territories)"
+  "small_system": "generation under 1 TWh in that year (50 countries and territories); on a dataset row that carries it, trust_reason names it",
+  "trust_B_dataset": "the rows with read = dataset and the rows read on Ember's pages are both rated B; the dataset rows are the better read (the file itself, against a fetch tool's extraction of a page). small_system, not the grade, marks a place whose figure can rest on imputed data"
  },
  "grid1_readings": {
   "R1": "met: 20 of 21 rows read on Ember's pages are within 2 % or 1 g of the file; Latin America differs by 2.0 % (247 on the page, 252.1 in the file under the name 'Latin America and Caribbean')",

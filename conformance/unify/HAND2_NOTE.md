@@ -39,14 +39,28 @@ The electron has a filled band. A cut on it has three readings, and each fails.
 So the origin's cone cannot be isolated by a region of momentum. What isolates it has to remove the 35 slow cones
 from the vacuum itself.
 
-## What this leaves for the hand
+## What this leaves for the hand: the record already names what removes the 35
 
-- HAND-1's read on the kernel stands as staked: it confirms or refutes `L = -1.845477`.
-- The gap in the first row of the fair table is the 35 slow cones in the filled band. The electron's price was read
-  with light held to its first band, which keeps the photon's copies out; nothing on the record keeps the
-  electron's copies out of light's response.
-- The record has one place that removes states from a vacuum by geometry and not by a cut: the wall across the
-  fifth direction (`CLAUDE.md`, step 11; `TRIPLET_C1_RESULTS.md`), with its campaign "which fields count on the
-  wall". Whether the wall keeps the origin's cone and not the other 35 is the question that stake would put.
-  A wall that keeps one cone of a lattice fermion is Kaplan's domain wall (1992); arriving there would be a
-  convergent finding, credited to him.
+The session first wrote here that the wall was "the record's one candidate" and a new question. It is neither. The
+record holds the answer in two places and the owed campaign by name.
+
+- **The read leaves one momentum alone** (NODES-READ-1, campaign 100, met; `STEELMAN.md`, the floor of the read;
+  `Forced.origin_no_turn`, `Read.read_fixes_iff`). On the beat's 36 nodes the read's turn `G(k)` is zero at the
+  origin and at no other; at each of the other 35 the flavour coherence decays at `1.25 h` a beat, half-lives
+  `141.8` to `142.0` beats, the smallest rate `3705.7` times the origin's neighbourhood. A state at the origin
+  costs nothing; a state at any of the 35 pays rent every beat. The turn has the form of Wilson's term for lattice
+  fermions, a convergent finding the steelman already credits.
+- **The wall counts one cone for each field** (CELL1). At `0.05429` nat a cone, 45 fields of one cone give a cell of
+  `3.12` Planck lengths inside the measured `3.25` to `3.71` band's neighbourhood; every field carrying all its
+  cones gives `8.84`, outside it.
+- **The owed campaign is this question**: "which fields count on the wall" (`CLAUDE.md`, step 11; campaign 38).
+
+Light's response is a third reading of the same count. With all 36 cones counted its logarithm is `-1.845477`
+(HAND-1, amendment 1); with the origin's alone the electric and magnetic logarithms are `+1` and `+1` and cancel.
+The 35 that make light's speed run are the 35 that pay rent.
+
+**The read owed, for the first row:** light's response on the beat with the read on. A cone that decays at a rate
+`Gamma` stops adding to a logarithm below `q` of that order, so the forecast form is a deficit with no logarithm
+below the rent's scale and a term of `-0.92 ln(1 / Gamma)` in it from the 35. Whether that deficit is the
+electron's `X_F`, at the walk's own read strength, is the stake to write. HAND-1's read on the kernel stays as
+staked: it is the same response with the read off.

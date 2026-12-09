@@ -1,0 +1,82 @@
+DRIFT-2 sym threads 4 ring 2048 cells grid 64 frames 63 lattice 32 seeds 64 evals 2000
+GATE G-SYM-REL PASS read 1231776 bad 0: S1 4.97e-16, S2 0.00e0, S3a 0.00e0, S3b 0.00e0, S4 s_1 0.00e0, S4 s_2 0.00e0, S4 s_3 0.00e0, S4 V_c 1.54e-15, S7 3.38e-16 (bar 1e-13 each)
+GATE G-SYM-BAND PASS read 136864 bad 0: |cos w(k) - cos w(-k) - 2 Delta_3| 1.55e-15; Delta_3 on the zero set 2.47e-16; max |Delta_3| 1.000000; modes with |Delta_3| > 1e-9: 129734 of 136864 (0.9479); |cos w_T - cos w| 8.88e-16 (bar 1e-13; max |Delta_3| > 1e-3; |cos w_T - cos w| 1e-13 (S2))
+GATE G-SYM-GROUP PASS read 6569472 bad 0: G12 at the bar 12 of 12; count at the bar 24 of 48; beyond G12: ["(+k0,+k2,+k1)", "(-k0,-k2,+k1)", "(-k0,+k2,-k1)", "(+k0,-k2,-k1)", "(+k2,+k1,+k0)", "(-k2,-k1,+k0)", "(-k2,+k1,-k0)", "(+k2,-k1,-k0)", "(+k1,+k0,+k2)", "(-k1,-k0,+k2)", "(-k1,+k0,-k2)", "(+k1,-k0,-k2)"] (bar 1e-13; count >= 12 and all of G12)
+GATE G-SYM-CS PASS read 273728 bad 0: S8 1.57e-15; |cos w_Cs(k) - cos w(tau k)| 8.88e-16; max |C_s(U)(k) - U(-k)| 2.000000 (printed) (bar 1e-13)
+GATE G-SYM-CPT PASS read 136864 bad 0: |Theta Pi[U] - U| 0.00e0; control 0.0e0; driven 0.00e0; |s+.s- + 1| 8.9e-16, |v+ + v-| 0.0e0, helicity diff 0.0e0 (bar 1e-13; control 2.2e-16; 1e-12, 1e-9, 1e-9)
+GATE G-SYM-TABLE PASS read 273728 bad 0: |S(PC_adj) - U| 0.00e0; |S(TP) - S(TC_adj)| 0.00e0 (the full table is printed by `sym`) (bar 1e-13)
+GATES set sym green: 6 gates
+SYM modes 136864 (lattice 32, 16, 1e5 random at seed 0xd21f720261204); max |Delta_3| 1.0000000000
+SYMROW T (antiunitary) D_comm 2.000000e0 D_anti 2.000000e0 D_unit 0.000000e0 [V_(-k0,+k1,+k2) recut 0] D_spec12 2.000000e0 D_spec24 2.000000e0
+SYMROW P (unitary) D_comm 2.000000e0 D_anti 2.000000e0 D_unit 0.000000e0 [V_(-k0,+k1,+k2) recut 0] D_spec12 2.000000e0 D_spec24 2.000000e0
+SYMROW TP (antiunitary) D_comm 2.000000e0 D_anti 0.000000e0 D_unit 0.000000e0 [V_(+k0,+k1,+k2) recut 0] D_spec12 0.000000e0 D_spec24 0.000000e0
+SYMROW C_adj (unitary) D_comm 2.000000e0 D_anti 2.000000e0 D_unit 0.000000e0 [V_(-k0,+k1,+k2) recut 0] D_spec12 2.000000e0 D_spec24 2.000000e0
+SYMROW TC_adj (antiunitary) D_comm 2.000000e0 D_anti 0.000000e0 D_unit 0.000000e0 [V_(+k0,+k1,+k2) recut 0] D_spec12 0.000000e0 D_spec24 0.000000e0
+SYMROW PC_adj (unitary) D_comm 0.000000e0 D_anti 2.000000e0 D_unit 0.000000e0 [V_(+k0,+k1,+k2) recut 0] D_spec12 0.000000e0 D_spec24 0.000000e0
+SYMROW TPC_adj (antiunitary) D_comm 2.000000e0 D_anti 2.000000e0 D_unit 0.000000e0 [V_(-k0,+k1,+k2) recut 0] D_spec12 2.000000e0 D_spec24 2.000000e0
+SYMROW C_s (unitary) D_comm 2.000000e0 D_anti 2.000000e0 D_unit 2.000000e0 [V_(-k0,+k2,+k1) recut 10] D_spec12 5.551115e-16 D_spec24 5.551115e-16
+SYMROW TC_s (antiunitary) D_comm 2.000000e0 D_anti 2.000000e0 D_unit 2.000000e0 [V_(+k0,+k2,+k1) recut 10] D_spec12 2.000000e0 D_spec24 2.000000e0
+SYMROW PC_s (unitary) D_comm 2.000000e0 D_anti 2.000000e0 D_unit 2.000000e0 [V_(+k0,+k2,+k1) recut 10] D_spec12 2.000000e0 D_spec24 2.000000e0
+SYMROW TPC_s (antiunitary) D_comm 2.000000e0 D_anti 2.000000e0 D_unit 2.000000e0 [V_(-k0,+k2,+k1) recut 10] D_spec12 5.551115e-16 D_spec24 5.551115e-16
+SYMROW P_o (unitary) D_comm 2.000000e0 D_anti 2.000000e0 D_unit 3.248707e-16 [V_(-k1,+k0,+k2) recut 5] D_spec12 2.000000e0 D_spec24 2.000000e0
+SYMROW identity (unitary) D_comm 0.000000e0 D_anti 2.000000e0 D_unit 0.000000e0 [V_(+k0,+k1,+k2) recut 0] D_spec12 0.000000e0 D_spec24 0.000000e0
+BRANCH SYM-CHECK CHECK-AS-A
+GROUP (+k0,+k1,+k2) det +1 G12 true mirror false max|cos w(gk) - cos w(k)| 0.000e0
+GROUP (-k0,+k1,+k2) det -1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (+k0,-k1,+k2) det -1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (-k0,-k1,+k2) det +1 G12 true mirror false max|cos w(gk) - cos w(k)| 0.000e0
+GROUP (+k0,+k1,-k2) det -1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (-k0,+k1,-k2) det +1 G12 true mirror false max|cos w(gk) - cos w(k)| 0.000e0
+GROUP (+k0,-k1,-k2) det +1 G12 true mirror false max|cos w(gk) - cos w(k)| 0.000e0
+GROUP (-k0,-k1,-k2) det -1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (+k1,+k2,+k0) det +1 G12 true mirror false max|cos w(gk) - cos w(k)| 8.882e-16
+GROUP (-k1,+k2,+k0) det -1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (+k1,-k2,+k0) det -1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (-k1,-k2,+k0) det +1 G12 true mirror false max|cos w(gk) - cos w(k)| 8.882e-16
+GROUP (+k1,+k2,-k0) det -1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (-k1,+k2,-k0) det +1 G12 true mirror false max|cos w(gk) - cos w(k)| 8.882e-16
+GROUP (+k1,-k2,-k0) det +1 G12 true mirror false max|cos w(gk) - cos w(k)| 8.882e-16
+GROUP (-k1,-k2,-k0) det -1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (+k2,+k0,+k1) det +1 G12 true mirror false max|cos w(gk) - cos w(k)| 8.882e-16
+GROUP (-k2,+k0,+k1) det -1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (+k2,-k0,+k1) det -1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (-k2,-k0,+k1) det +1 G12 true mirror false max|cos w(gk) - cos w(k)| 8.882e-16
+GROUP (+k2,+k0,-k1) det -1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (-k2,+k0,-k1) det +1 G12 true mirror false max|cos w(gk) - cos w(k)| 8.882e-16
+GROUP (+k2,-k0,-k1) det +1 G12 true mirror false max|cos w(gk) - cos w(k)| 8.882e-16
+GROUP (-k2,-k0,-k1) det -1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (+k0,+k2,+k1) det -1 G12 false mirror true max|cos w(gk) - cos w(k)| 9.992e-16
+GROUP (-k0,+k2,+k1) det +1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (+k0,-k2,+k1) det +1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (-k0,-k2,+k1) det -1 G12 false mirror true max|cos w(gk) - cos w(k)| 9.992e-16
+GROUP (+k0,+k2,-k1) det +1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (-k0,+k2,-k1) det -1 G12 false mirror true max|cos w(gk) - cos w(k)| 9.992e-16
+GROUP (+k0,-k2,-k1) det -1 G12 false mirror true max|cos w(gk) - cos w(k)| 9.992e-16
+GROUP (-k0,-k2,-k1) det +1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (+k2,+k1,+k0) det -1 G12 false mirror true max|cos w(gk) - cos w(k)| 7.772e-16
+GROUP (-k2,+k1,+k0) det +1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (+k2,-k1,+k0) det +1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (-k2,-k1,+k0) det -1 G12 false mirror true max|cos w(gk) - cos w(k)| 7.772e-16
+GROUP (+k2,+k1,-k0) det +1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (-k2,+k1,-k0) det -1 G12 false mirror true max|cos w(gk) - cos w(k)| 7.772e-16
+GROUP (+k2,-k1,-k0) det -1 G12 false mirror true max|cos w(gk) - cos w(k)| 7.772e-16
+GROUP (-k2,-k1,-k0) det +1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (+k1,+k0,+k2) det -1 G12 false mirror true max|cos w(gk) - cos w(k)| 8.327e-16
+GROUP (-k1,+k0,+k2) det +1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (+k1,-k0,+k2) det +1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (-k1,-k0,+k2) det -1 G12 false mirror true max|cos w(gk) - cos w(k)| 8.327e-16
+GROUP (+k1,+k0,-k2) det +1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+GROUP (-k1,+k0,-k2) det -1 G12 false mirror true max|cos w(gk) - cos w(k)| 8.327e-16
+GROUP (+k1,-k0,-k2) det -1 G12 false mirror true max|cos w(gk) - cos w(k)| 8.327e-16
+GROUP (-k1,-k0,-k2) det +1 G12 false mirror false max|cos w(gk) - cos w(k)| 2.000e0
+BRANCH SYM-A SYM-24
+SYM-C D_unit(C_s) 2.000000e0 D_spec24(C_s) 5.551e-16 max|C_s(U)(k) - U(-k)| 2.000000e0 (2 max|Delta_3| 2.000000e0) |C_s - C_adj| 2.000000e0
+BRANCH SYM-C C-SPLIT
+SYM-RV frame statement |F_r^-1 - C_adj(F_r)| 4.97e-16; V[U] = U for 12 signed permutations (4 with no re-cut): {"(+k0,+k1,+k2)", "(+k0,-k1,-k2)", "(+k1,+k2,+k0)", "(+k1,-k2,-k0)", "(+k2,+k0,+k1)", "(+k2,-k0,-k1)", "(-k0,+k1,-k2)", "(-k0,-k1,+k2)", "(-k1,+k2,-k0)", "(-k1,-k2,+k0)", "(-k2,+k0,-k1)", "(-k2,-k0,+k1)"}; V[U] = U^-1: []; T(U) = V[C_s(U)]: ["(+k0,+k2,+k1) recut 10", "(-k0,-k2,+k1) recut 10", "(-k0,+k2,-k1) recut 10", "(+k0,-k2,-k1) recut 10", "(+k2,+k1,+k0) recut 5", "(-k2,-k1,+k0) recut 5", "(-k2,+k1,-k0) recut 5", "(+k2,-k1,-k0) recut 5", "(+k1,+k0,+k2) recut 0", "(-k1,-k0,+k2) recut 0", "(-k1,+k0,-k2) recut 0", "(+k1,-k0,-k2) recut 0"]
+BRANCH SYM-RV RV-FIXED-V: [] ["(+k0,+k2,+k1) recut 10", "(-k0,-k2,+k1) recut 10", "(-k0,+k2,-k1) recut 10", "(+k0,-k2,-k1) recut 10", "(+k2,+k1,+k0) recut 5", "(-k2,-k1,+k0) recut 5", "(-k2,+k1,-k0) recut 5", "(+k2,-k1,-k0) recut 5", "(+k1,+k0,+k2) recut 0", "(-k1,-k0,+k2) recut 0", "(-k1,+k0,-k2) recut 0", "(+k1,-k0,-k2) recut 0"]
+TABLE 10.5: held patterns with omega(-k) != omega(k): 84 of 108; non-edge pairs with Delta_3 = 0: 48 of 300 (0.1600); root-table retrace verdict by Delta_3 = 0 / != 0: retrace 36 / 90, no retrace 12 / 162
+TABLE 10.5: the reversed beat's band price max |cos w_T - cos w| 8.88e-16 (S2, bar 1e-13)
+T-CHECK per pattern and place: 1728 reads, 0 patterns with Phi = 0 skipped, largest |F^T(p) - (1 - F(15 - p))| 2.22e-16; the lattice-wide words are not read (held_charge.rs reads no reversed beat; section 9 item 9 allows the per-pattern check from cum)
+BRANCH T-CHECK T-CHECK-MET
+seconds 64.5
+PEAK resident memory of this run: 7676 kB

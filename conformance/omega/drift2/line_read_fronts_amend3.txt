@@ -1,0 +1,160 @@
+grace-sched: 095022-8ff13e queued: holon:drift2 line read fronts, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 095022-8ff13e waits: the critical server:rel062: cargo build --bin is waiting for memory; nothing lower takes memory until it starts (a light job passes once its kind has 3 measured runs that end before it could start)
+grace-sched: 095022-8ff13e waits: memory: needs 3.5 GB for its cap and 2.0 GB plus the 6 GB floor for its expected peak, 1.5 GB projected free once running jobs reach their peaks
+grace-sched: 095022-8ff13e running (cap 3.5 GB, KSM merge on): /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/target-drift2/release/examples/drift2 fronts
+DRIFT-2 fronts threads 8 ring 2048 cells grid 64 frames 63 lattice 32 seeds 64 evals 2000
+GATE G-EPS PASS read 5 bad 0: eps 1e-2 front 1 want 1; eps 1e-5 front 2.5 want 2.5; eps 1e-9 front 4.5 want 4.5; eps 1e-12 front 6 want 6; hard front 4.5 want 4.5 (bar exact)
+GATE G-RED PASS read 36 bad 0: referee vs Walker 1.30e-17, (a) worst 4.41e-15, (b) worst 2.08e-15  (bar 1e-12)
+GATE G-DENSE PASS read 22 bad 0: N block Jacobi vs Taylor 3.33e-16 (1e-13), unitary 6.66e-16 (1e-13); outside bit for bit true; undriven dense 1.1e-16 unitary 6.7e-16; N slab dense 5.6e-16 unitary 2.0e-15; G_4^flat dense 2.2e-16 unitary 1.3e-15; K_2 dense 2.2e-16 unitary 1.7e-3; O2 dense 3.3e-16 unitary 1.1e-15; S2 beat dense 4.4e-16 unitary 2.2e-15; S2T beat dense 1.2e-15 unitary 2.9e-15; WH-A beat dense 3.9e-16 unitary 1.6e-15; WH-B beat dense 6.7e-16 unitary 2.7e-15 (bar 1e-12 dense, 1e-13 unitary and block)
+GATE G-FLUX PASS read 10004 bad 0: 10^4 random bijections (window 64, swaps of reach 4): F constant and 0, worst spread 0; naive shift injective-free true norm change 1.175e-2 (> 1e-3); S2 plain-rule hop norm change 1.6e-15 (1e-13) (bar exact; naive > 1e-3)
+mask N 0 w 0 168.2 s
+GATE G-UNI PASS read 41 bad 0: unitary candidates worst |norm - 1| 4.07e-15; K_R worst |norm - prod| 7.55e-15  (bar 1e-12)
+GATE G-RK PASS read 4 bad 0: K_{L/2} ring taps vs N, one beat, max weight difference 5.77e-15 (bar 1e-12)
+front WH-A 9.1 s
+front WH-B 12.9 s
+GATE G-WH PASS read 22 bad 0: WH-A: norm dev 1.8e-15; beyond 73.5 cells 0e0; weight at 7.00 cells (N=6) 1.564e-2; axis |v|-R_a 2.2e-16 sign mismatches 0 negatives 1; symbol vs line 1.8e-13; zone sup lattice 1.166666666666667 random 1.166054525853714 axis-wave 1.166666666677983 (R_a 1.166666666666667); WH-B: norm dev 2.0e-15; beyond 105.0 cells 0e0; weight at 10.00 cells (N=6) 1.564e-2; axis |v|-R_a 6.7e-16 sign mismatches 0 negatives 2; symbol vs line 8.3e-14; zone sup lattice 1.666666666666668 random 1.666461293901720 axis-wave 1.666666666678817 (R_a 1.666666666666667) (bar norm 1e-12, beyond 0.0, at 6 R_a > 1e-12, |v_a| 1e-9, symbol 1e-12, sup R_a (1 + 1e-12))
+front undriven 8.9 s
+front K_1 lam=0.0125 14.9 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_1 lam=0.0125: at 8 = 1.3776108014668034e-23, five-tap product squared 3.91852225258955e-22, ratio 0.035156
+front K_2 lam=0.0125 13.1 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_2 lam=0.0125: at 13 = 1.2955169142196154e-26, five-tap product squared 3.6849685142644947e-25, ratio 0.035157
+front K_4 lam=0.0125 16.5 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_4 lam=0.0125: at 23 = 1.2416378893568366e-29, five-tap product squared 3.531549217276556e-28, ratio 0.035158
+front K_8 lam=0.0125 24.9 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_8 lam=0.0125: at 43 = 1.2014308222195114e-32, five-tap product squared 3.416547180026395e-31, ratio 0.035165
+front K_1 lam=0.025 11.2 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_1 lam=0.025: at 8 = 1.5173020977088186e-20, five-tap product squared 4.315865099806287e-19, ratio 0.035156
+front K_2 lam=0.025 11.9 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_2 lam=0.025: at 13 = 1.373383685461304e-23, five-tap product squared 3.9064532273538284e-22, ratio 0.035157
+front K_4 lam=0.025 14.3 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_4 lam=0.025: at 23 = 1.2915870581717844e-26, five-tap product squared 3.673618833153938e-25, ratio 0.035158
+front K_8 lam=0.025 21.8 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_8 lam=0.025: at 43 = 1.2380458180176839e-29, five-tap product squared 3.520672066688385e-28, ratio 0.035165
+front K_1 lam=0.05 10.5 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_1 lam=0.05: at 8 = 1.7899156023712297e-17, five-tap product squared 5.09129670202559e-16, ratio 0.035156
+front K_2 lam=0.05 11.0 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_2 lam=0.05: at 13 = 1.498703339250543e-20, five-tap product squared 4.2629135025185464e-19, ratio 0.035157
+front K_4 lam=0.05 13.7 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_4 lam=0.05: at 23 = 1.3565964510164874e-23, five-tap product squared 3.8585247278908797e-22, ratio 0.035158
+front K_8 lam=0.05 20.0 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_8 lam=0.05: at 43 = 1.2759788838635865e-26, five-tap product squared 3.628546992273057e-25, ratio 0.035165
+front D_2 lam=1 6.9 s
+front D_3 lam=2 7.2 s
+front O1 eps=0.0125 9.0 s
+front O2 eps=0.0125 9.0 s
+front O3 eps=0.0125 8.3 s
+front O4 eps=0.0125 8.1 s
+front O1 eps=0.025 8.1 s
+front O2 eps=0.025 7.8 s
+front O3 eps=0.025 8.2 s
+front O4 eps=0.025 8.5 s
+front O1 eps=0.05 8.3 s
+front O2 eps=0.05 8.4 s
+front O3 eps=0.05 8.5 s
+front O4 eps=0.05 8.7 s
+front S2 outside 7.2 s
+GATE G-CONE PASS read 30 bad 0:  (bar beyond N R_a exactly 0.0; at 3 R_a (N = 3) above 0.0 for K_R (amendment 3, A3-1), above 1e-12 for the others)
+GATE G-K-LINE PASS read 4 bad 0: slab = whole row (G_4^flat, G_8^flat, lam 0.05; a packet and a random state on the whole ring), 64 beats, max change of |psi(k)|^2 7.88e-15 (bar 1e-11)
+GATE G-PKT0-LINE PASS read 9 bad 0: free packet, 64 beats, |moved - 3 N_c sum w v| worst 1.90e-12 cells (bar 5e-6 cells)
+GATE G-WRAP-LINE PASS read 3600 bad 0: free packets from the wall runs' start, 400 beats, box 2048 cells: max weight within one cell of the seam 5.08e-22 (bar 1e-9)
+GATE G-WR-WINDOW PASS read 9 bad 0: slab off: reflected-window weight at the read, worst 0.00e0 (bar 1e-9)
+mask N 0 w 8 149.8 s
+mask Flat 4 w 0 0.0 s
+mask Flat 4 w 8 0.0 s
+mask Flat 8 w 0 0.0 s
+mask Flat 8 w 8 0.0 s
+GATE G-WALL0 PASS read 18 bad 0: lam = 0 wall runs (N, G_4^flat, G_8^flat; w 0, 8; three axes; 60 beats) against the free run, bit for bit (bar bit for bit)
+GATES set line green: 13 gates
+FRONTS line axis 0 (stake axis 1), ring 2048 cells, grid 64x64 transverse half-cell momenta, both spin starts, N = 63 frames, delta at the ring centre
+FRONT cols: candidate | hard front cells (per frame) | R_a | weight beyond N R_a | W(400) | eps-fronts 1e-6 1e-9 1e-12 1e-24 (cells) | cone tails d=2 5 10 20 (beyond N R_a + d, R_a = 1 for N, G) | norm after 3 frames | norm after N | bulk speed k=(0.3,0,0) measured / band
+FRONT undriven | 63 (1.000000) | 1.000000 | 0e0 | 0.000000e0 | 63 63 63 63 | 0.000e0 0.000e0 0.000e0 0.000e0 | 1.000000000000000 | 1.000000000000029 | 1.000000 / 1.000000
+front N lam=0.0125 69.8 s
+FRONT N lam=0.0125 | 1024 (16.253968) | none | NaN | 1.026322e-4 | 1015 1024 1024 1024 | 8.245e-4 7.641e-4 6.987e-4 6.006e-4 | 1.000000000000000 | 1.000000000000058 | 1.012500 / 1.012500
+front N lam=0.025 56.9 s
+FRONT N lam=0.025 | 1024 (16.253968) | none | NaN | 2.083157e-4 | 1020 1024 1024 1024 | 1.750e-3 1.545e-3 1.405e-3 1.209e-3 | 1.000000000000000 | 1.000000000000058 | 1.025000 / 1.025000
+front N lam=0.05 50.3 s
+FRONT N lam=0.05 | 1024 (16.253968) | none | NaN | 1.561335e-4 | 1018 1024 1024 1024 | 2.637e-3 1.184e-3 1.060e-3 9.052e-4 | 1.000000000000000 | 1.000000000000058 | 1.050000 / 1.050000
+FRONT K_1 lam=0.0125 | 147 (2.333333) | 2.666667 | 0e0 | 0.000000e0 | 66 68 70 75 | 0.000e0 0.000e0 0.000e0 0.000e0 | 0.999597422638143 | 0.991782076582223 | 1.023885 / 1.023881
+FRONT K_2 lam=0.0125 | 215 (3.412698) | 4.333333 | 0e0 | 0.000000e0 | 67 71 73 82 | 0.000e0 0.000e0 0.000e0 0.000e0 | 0.999753553344774 | 0.995011782461590 | 1.003237 / 1.003251
+FRONT K_4 lam=0.0125 | 344 (5.460317) | 7.666667 | 0e0 | 0.000000e0 | 70 75 81 96 | 0.000e0 0.000e0 0.000e0 0.000e0 | 0.999861930558947 | 0.997228078963258 | 1.009667 / 1.009732
+FRONT K_8 lam=0.0125 | 597 (9.476190) | 14.333333 | 0e0 | 1.129881e-181 | 75 85 95 125 | 0.000e0 0.000e0 0.000e0 0.000e0 | 0.999926710614659 | 0.998538135097020 | 1.022678 / 1.022992
+FRONT K_1 lam=0.025 | 157 (2.492063) | 2.666667 | 0e0 | 0.000000e0 | 68 70 72 78 | 0.000e0 0.000e0 0.000e0 0.000e0 | 0.998395745613333 | 0.969951931178826 | 1.047759 / 1.047751
+FRONT K_2 lam=0.025 | 232 (3.682540) | 4.333333 | 0e0 | 0.000000e0 | 70 74 76 87 | 0.000e0 0.000e0 0.000e0 0.000e0 | 0.999018832831055 | 0.982275261045062 | 1.006480 / 1.006509
+FRONT K_4 lam=0.025 | 375 (5.952381) | 7.666667 | 0e0 | 0.000000e0 | 73 79 86 104 | 0.000e0 0.000e0 0.000e0 0.000e0 | 0.999450776478181 | 0.990428642067684 | 1.019335 / 1.019465
+FRONT K_8 lam=0.025 | 656 (10.412698) | 14.333333 | 0e0 | 2.082464e-153 | 80 92 104 139 | 0.000e0 0.000e0 0.000e0 0.000e0 | 0.999708654912286 | 0.995070742757998 | 1.045349 / 1.045976
+FRONT K_1 lam=0.05 | 167 (2.650794) | 2.666667 | 0e0 | 0.000000e0 | 72 74 77 84 | 0.000e0 0.000e0 0.000e0 0.000e0 | 0.993679071727399 | 0.917936470071420 | 1.095420 / 1.095405
+FRONT K_2 lam=0.05 | 252 (4.000000) | 4.333333 | 0e0 | 0.000000e0 | 74 78 82 95 | 0.000e0 0.000e0 0.000e0 0.000e0 | 0.996148558406844 | 0.959042240553238 | 1.013012 / 1.013069
+FRONT K_4 lam=0.05 | 412 (6.539683) | 7.666667 | 0e0 | 7.900905e-310 | 80 88 94 116 | 0.000e0 0.000e0 0.000e0 0.000e0 | 0.997851487702758 | 0.982167264318950 | 1.038687 / 1.038947
+FRONT K_8 lam=0.05 | 725 (11.507937) | 14.333333 | 0e0 | 1.142323e-125 | 90 106 119 161 | 0.000e0 0.000e0 0.000e0 0.000e0 | 0.998863319439591 | 0.992748002840189 | 1.090638 / 1.091887
+front G_2^flat lam=0.0125 51.2 s
+FRONT G_2^flat lam=0.0125 | 187 (2.968254) | none | NaN | 0.000000e0 | 65 67 69 75 | 1.066e-7 6.634e-12 4.887e-21 9.514e-43 | 1.000000000000000 | 1.000000000000057 | 1.012483 / 1.012483
+front G_4^flat lam=0.0125 96.1 s
+FRONT G_4^flat lam=0.0125 | 243 (3.857143) | none | NaN | 0.000000e0 | 66 68 71 79 | 1.479e-6 3.916e-10 2.065e-16 3.153e-31 | 1.000000000000000 | 1.000000000000057 | 1.012500 / 1.012500
+front G_8^flat lam=0.0125 231.6 s
+FRONT G_8^flat lam=0.0125 | 323 (5.126984) | none | NaN | 0.000000e0 | 66 70 73 85 | 3.420e-6 3.394e-9 5.203e-13 2.642e-23 | 1.000000000000000 | 1.000000000000056 | 1.012500 / 1.012500
+front G_2^flat lam=0.025 70.2 s
+FRONT G_2^flat lam=0.025 | 202 (3.206349) | none | NaN | 0.000000e0 | 66 68 71 78 | 7.619e-6 5.775e-10 1.370e-17 8.547e-37 | 1.000000000000000 | 1.000000000000057 | 1.024965 / 1.024967
+front G_4^flat lam=0.025 147.9 s
+FRONT G_4^flat lam=0.025 | 261 (4.142857) | none | NaN | 0.000000e0 | 67 69 72 82 | 4.505e-6 1.513e-8 4.988e-14 1.047e-26 | 1.000000000000000 | 1.000000000000057 | 1.025000 / 1.025000
+front G_8^flat lam=0.025 293.7 s
+FRONT G_8^flat lam=0.025 | 344 (5.460317) | none | NaN | 0.000000e0 | 67 71 75 87 | 3.454e-6 3.819e-8 1.373e-11 4.561e-21 | 1.000000000000000 | 1.000000000000057 | 1.025000 / 1.025000
+front G_2^flat lam=0.05 83.7 s
+FRONT G_2^flat lam=0.05 | 219 (3.476190) | none | NaN | 0.000000e0 | 68 71 73 81 | 3.532e-4 1.134e-7 1.127e-13 2.803e-28 | 1.000000000000000 | 1.000000000000056 | 1.049931 / 1.049934
+front G_4^flat lam=0.05 114.9 s
+FRONT G_4^flat lam=0.05 | 282 (4.476190) | none | NaN | 0.000000e0 | 69 71 74 86 | 6.055e-4 1.008e-6 1.768e-11 1.102e-22 | 1.000000000000000 | 1.000000000000056 | 1.050000 / 1.050000
+front G_8^flat lam=0.05 279.6 s
+FRONT G_8^flat lam=0.05 | 370 (5.873016) | none | NaN | 0.000000e0 | 68 73 77 92 | 8.344e-4 7.470e-7 8.040e-10 2.954e-17 | 1.000000000000000 | 1.000000000000057 | 1.050000 / 1.050000
+FRONT WH-A | 73.5 (1.166667) | 1.166667 | 0e0 | 0.000000e0 | 73.5 73.5 73.5 73.5 | 0.000e0 0.000e0 0.000e0 0.000e0 | 1.000000000000000 | 1.000000000000038 | 1.166667 / 1.166667
+FRONT WH-B | 105 (1.666667) | 1.666667 | 0e0 | 0.000000e0 | 105 105 105 105 | 0.000e0 0.000e0 0.000e0 0.000e0 | 1.000000000000000 | 1.000000000000055 | 1.666667 / 1.666667
+FRONT D_2 lam=1 | 126 (2.000000) | 2.000000 | 0e0 | 0.000000e0 | 126 126 126 126 | 0.000e0 0.000e0 0.000e0 0.000e0 | 1.000000000000000 | 1.000000000000029 | 2.000000 / 2.000000
+FRONT D_3 lam=2 | 189 (3.000000) | 3.000000 | 0e0 | 0.000000e0 | 189 189 189 189 | 0.000e0 0.000e0 0.000e0 0.000e0 | 1.000000000000000 | 1.000000000000029 | 3.000000 / 3.000000
+FRONT O1 eps=0.0125 | 63 (1.000000) | 1.000000 | 0e0 | 0.000000e0 | 63 63 63 63 | 0.000e0 0.000e0 0.000e0 0.000e0 | 1.000000000000000 | 1.000000000000047 | 1.000000 / 1.000000
+FRONT O2 eps=0.0125 | 63 (1.000000) | 1.000000 | 0e0 | 0.000000e0 | 63 63 63 63 | 0.000e0 0.000e0 0.000e0 0.000e0 | 1.000000000000000 | 1.000000000000027 | 1.000000 / -
+FRONT O3 eps=0.0125 | 63 (1.000000) | 1.000000 | 0e0 | 0.000000e0 | 63 63 63 63 | 0.000e0 0.000e0 0.000e0 0.000e0 | 1.000000000000000 | 1.000000000000047 | 0.999032 / -
+FRONT O4 eps=0.0125 | 63 (1.000000) | 1.000000 | 0e0 | 0.000000e0 | 63 63 63 63 | 0.000e0 0.000e0 0.000e0 0.000e0 | 1.000000000000000 | 1.000000000000027 | 1.000000 / -
+FRONT O1 eps=0.025 | 63 (1.000000) | 1.000000 | 0e0 | 0.000000e0 | 63 63 63 63 | 0.000e0 0.000e0 0.000e0 0.000e0 | 1.000000000000000 | 1.000000000000044 | 1.000000 / 1.000000
+FRONT O2 eps=0.025 | 63 (1.000000) | 1.000000 | 0e0 | 0.000000e0 | 63 63 63 63 | 0.000e0 0.000e0 0.000e0 0.000e0 | 1.000000000000000 | 1.000000000000035 | 1.000000 / -
+FRONT O3 eps=0.025 | 63 (1.000000) | 1.000000 | 0e0 | 0.000000e0 | 63 63 63 63 | 0.000e0 0.000e0 0.000e0 0.000e0 | 1.000000000000000 | 1.000000000000044 | 0.996136 / -
+FRONT O4 eps=0.025 | 63 (1.000000) | 1.000000 | 0e0 | 0.000000e0 | 63 63 63 63 | 0.000e0 0.000e0 0.000e0 0.000e0 | 1.000000000000000 | 1.000000000000035 | 1.000000 / -
+FRONT O1 eps=0.05 | 63 (1.000000) | 1.000000 | 0e0 | 0.000000e0 | 63 63 63 63 | 0.000e0 0.000e0 0.000e0 0.000e0 | 1.000000000000000 | 1.000000000000043 | 1.000000 / 1.000000
+FRONT O2 eps=0.05 | 63 (1.000000) | 1.000000 | 0e0 | 0.000000e0 | 63 63 63 63 | 0.000e0 0.000e0 0.000e0 0.000e0 | 1.000000000000000 | 1.000000000000028 | 1.000000 / -
+FRONT O3 eps=0.05 | 63 (1.000000) | 1.000000 | 0e0 | 0.000000e0 | 63 63 63 63 | 0.000e0 0.000e0 0.000e0 0.000e0 | 1.000000000000000 | 1.000000000000043 | 0.984662 / -
+FRONT O4 eps=0.05 | 63 (1.000000) | 1.000000 | 0e0 | 0.000000e0 | 63 63 63 63 | 0.000e0 0.000e0 0.000e0 0.000e0 | 1.000000000000000 | 1.000000000000028 | 1.000000 / -
+BRANCH F B0 (hard front = N R_a exactly for K_R, WH-A, WH-B, D_2, D_3, O1 to O4, undriven; cuts are the mode arm's): K_1 lam=0.0125, K_2 lam=0.0125, K_4 lam=0.0125, K_8 lam=0.0125, K_1 lam=0.025, K_2 lam=0.025, K_4 lam=0.025, K_8 lam=0.025, K_1 lam=0.05, K_2 lam=0.05, K_4 lam=0.05, K_8 lam=0.05
+BRANCH O (front part) O-ONE (every on-site candidate front exactly 1 cell per frame; max |v_b| is the mode arm's B5/G-O1)
+B10 WH-A front per frame 1.166666667 (range 1.166666667) weight beyond 0e0 norm after 3 frames 1.000000000000000
+B10 WH-B front per frame 1.666666667 (range 1.666666667) weight beyond 0e0 norm after 3 frames 1.000000000000000
+B10 D_2 lam=1 front per frame 2.000000000 (range 2.000000000) weight beyond 0e0 norm after 3 frames 1.000000000000000
+B10 D_3 lam=2 front per frame 3.000000000 (range 3.000000000) weight beyond 0e0 norm after 3 frames 1.000000000000000
+LINE WH (line parts: fronts 7/6, 5/3, 2 per frame, beyond exactly 0.0; the axis-wave |v_a| is G-WH's clause) holds
+P2 N: W(400) at lam 0.05 = 1.561335e-4 (window [1e-6, 1e-3]); at 0.0125 = 1.026322e-4 ([6e-8, 6e-5]); ratio 1.5213 ([14, 18]); at 0.025 = 2.083157e-4
+BRANCH T T-OTHER
+P18 cone tails at d = 10 for G_R^flat R = 2, 4, 8, ladder: max 8.040e-10 (bar 1e-12)
+BRANCH SC SC-OTHER: G_8^flat lam=0.025 1.373e-11, G_4^flat lam=0.05 1.768e-11, G_8^flat lam=0.05 8.040e-10
+B12 N lam=0.0125 cone tails d=2 5 10 20: 8.245e-4 7.641e-4 6.987e-4 6.006e-4
+B12 N lam=0.025 cone tails d=2 5 10 20: 1.750e-3 1.545e-3 1.405e-3 1.209e-3
+B12 N lam=0.05 cone tails d=2 5 10 20: 2.637e-3 1.184e-3 1.060e-3 9.052e-4
+B12 K_1 lam=0.0125 cone tails d=2 5 10 20: 0.000e0 0.000e0 0.000e0 0.000e0
+B12 K_2 lam=0.0125 cone tails d=2 5 10 20: 0.000e0 0.000e0 0.000e0 0.000e0
+B12 K_4 lam=0.0125 cone tails d=2 5 10 20: 0.000e0 0.000e0 0.000e0 0.000e0
+B12 K_8 lam=0.0125 cone tails d=2 5 10 20: 0.000e0 0.000e0 0.000e0 0.000e0
+B12 K_1 lam=0.025 cone tails d=2 5 10 20: 0.000e0 0.000e0 0.000e0 0.000e0
+B12 K_2 lam=0.025 cone tails d=2 5 10 20: 0.000e0 0.000e0 0.000e0 0.000e0
+B12 K_4 lam=0.025 cone tails d=2 5 10 20: 0.000e0 0.000e0 0.000e0 0.000e0
+B12 K_8 lam=0.025 cone tails d=2 5 10 20: 0.000e0 0.000e0 0.000e0 0.000e0
+B12 K_1 lam=0.05 cone tails d=2 5 10 20: 0.000e0 0.000e0 0.000e0 0.000e0
+B12 K_2 lam=0.05 cone tails d=2 5 10 20: 0.000e0 0.000e0 0.000e0 0.000e0
+B12 K_4 lam=0.05 cone tails d=2 5 10 20: 0.000e0 0.000e0 0.000e0 0.000e0
+B12 K_8 lam=0.05 cone tails d=2 5 10 20: 0.000e0 0.000e0 0.000e0 0.000e0
+B12 G_2^flat lam=0.0125 cone tails d=2 5 10 20: 1.066e-7 6.634e-12 4.887e-21 9.514e-43
+B12 G_4^flat lam=0.0125 cone tails d=2 5 10 20: 1.479e-6 3.916e-10 2.065e-16 3.153e-31
+B12 G_8^flat lam=0.0125 cone tails d=2 5 10 20: 3.420e-6 3.394e-9 5.203e-13 2.642e-23
+B12 G_2^flat lam=0.025 cone tails d=2 5 10 20: 7.619e-6 5.775e-10 1.370e-17 8.547e-37
+B12 G_4^flat lam=0.025 cone tails d=2 5 10 20: 4.505e-6 1.513e-8 4.988e-14 1.047e-26
+B12 G_8^flat lam=0.025 cone tails d=2 5 10 20: 3.454e-6 3.819e-8 1.373e-11 4.561e-21
+B12 G_2^flat lam=0.05 cone tails d=2 5 10 20: 3.532e-4 1.134e-7 1.127e-13 2.803e-28
+B12 G_4^flat lam=0.05 cone tails d=2 5 10 20: 6.055e-4 1.008e-6 1.768e-11 1.102e-22
+B12 G_8^flat lam=0.05 cone tails d=2 5 10 20: 8.344e-4 7.470e-7 8.040e-10 2.954e-17
+seconds 2270.3
+PEAK resident memory of this run: 76736 kB
+grace-sched: 095022-8ff13e done: rc 0, 2270 s, need 0.07 GB (memory.peak 0.07, estimate 2)

@@ -162,6 +162,17 @@ The sources are opened in
   outside git under `ONE_READ1_RULING_LOGS.md` on `omega/one-read1-hosts`). WC's amendment 3
   (`SPEC_WC_AMEND3.md`, `69bb24a6`) restaked amendment 2's one uncaught plant on matrices with all nine entries
   nonzero, and it is caught on the kernel and on the lane; WC's letter is in, (a). TS's kernel is built and its pins written; its kernel gates are running.
+  Lane R's read stopped once on 2026-12-08 (exit -6 after 21,480 s): the host's heap grew by a V8 sliced-string
+  hold on each session's output, about 1 MiB per session. The host fix is committed alone (`aee25593` on
+  `omega/one-read1-hosts`, 9 of 9 host gates and plants green, the dry run 249,363 calls with 0 differing), the
+  resume gate reproduces sessions 1940 to 1943 bit for bit (4 of 4). **Lane R's rows are read** on its certified
+  kernel (`7a6214de`; `one_read1/tier_R.txt`, `08204c7e` on `omega/one-read1-hosts`): 3,564 sessions and
+  263,315,448 calls, every return equal to the referee's bit for bit. G4, G4-op and G6 (d) pass: the read's class
+  carries `(Gamma, 0, 0)` on 1,296 of 1,296 modes at `Gamma_1 = 0.1194707` (within `1.2e-8` of the banked value).
+  Floor 4 reads rank one on three copies at all 16 of its points (four axes by four widths): one class carries
+  `Gamma` from `0.102` to `0.125` on every mode, the other two stay at most `9.2e-13`, under the kernel's zero
+  bar (`1.7e-12` to `2.7e-11`) at every point, as the theorem says. Campaign 131's rows (i) and (iii) are reported;
+  row (ii), the turned axis, waits on SPEC_S1X amendment 6's letter (log `conformance/omega/ONE_READ1_LANE_R_LOG.md`).
   Next: lane R's rows, WC's rows on kernel `6fe2bdea`, TS's kernel, device steps and letter,
   each tier's rows as its letters land, then the stake's branches, read once.
 - **80. The heavy states from a late start.** Deliverable: the walk started at a bath temperature of `4.8e15` GeV with
@@ -337,7 +348,11 @@ The sources are opened in
   gate onto the states (plant convicted at `4.8e5` times its bar on D8's own schedule; the lane against the referee 96 of 96 rows),
   binds D8's reader and defines `b_2` (`G(0) = 0`). It records a finding: on the `L = 12` grid every point of the walk is a
   half-turn or on the cone (110,592 of 110,592; `U^2 = -1`), so the fidelity reads order-blind on still planes, by theorem; the
-  band symmetry behind the moving plane's case is an owed derivation. The
+  band symmetry behind the moving plane's case is proved (`lean/CIRISHolon/OrderBlind.lean`, #338): it is the copy
+  reflection `j -> -j`, because at a half-turn of the `L = 12` grid the V-C beat repeats two cells along `(1,1,1)`
+  (kernel-checked at all `8^3` residues), so `F(s) = F(-s)` for either read order, and swapping the read order
+  equals running the schedule backward (`order_blind_reversed`); at `L = 9` the mode `(0,1,1)` has `q0 = 5/32` and
+  the symmetry fails. The
   turned-axis line reads through lane R's `sxr_axis` (SPEC_S1X amendment 6, frozen at `845d1195` on
   `kernel/s1x-build`, its kernel half green at `216f35f6`, its device gate running). Later: the fine step, a copy split below the read's
   rate, and the fate of the two uncoupled heavy copies.
@@ -477,7 +492,12 @@ about any sample of material.
   (R-FAST, as staked); the wall's reflection is not the time boundary's (W-OFF, a miss, factors 26 to 111);
   retracing, the inside momentum line and the fixed-energy line are B0 on one slow pattern. The slab, echo and
   ramp arms wait on a second repair amendment and the long run of one gate. The holds on the bench lines were
-  lifted on 2026-12-07; the bench file is a diagnostic until the ramp gates are green.
+  lifted on 2026-12-07; the bench file is a diagnostic until the ramp gates are green. The run is on main with its
+  records (`DRIFT2_RESULTS*.md`, rulings and amendments 1 to 5). The first-order ramp law's unit test now checks the
+  remainder's order (`p > 3/2` between `eps/2` and `eps`; the remainder is `C eps^2` with `C(1) = |A| v_a^2`, read `0.147`
+  against `0.150`), with a plant at `±2 %` convicted. A ruling is owed on G-RAMP1's `M2` bar away from its 300 held
+  pairs: at long wave and with the gap near `2 pi` the second-order remainder reads `3.7` to `6.9` times `M2 eps^2 / 2`,
+  because `M2` omits the eigenvector projection; the staked read on the held pairs stands (worst `0.185` of its bar).
 - **133. The driven region on the bench (ARRAY-DRIVE-1).** `Drive.lean` drives the interior of a region, not only its
   edges, and the walk has no clock, so a demonstration need not be fast. ARRAY-DRIVE-1
   (`conformance/omega/ARRAY_DRIVE1_STAKE.md`, amendments 1 to 6, branch `omega/array-drive1-run`) runs the drive on
@@ -577,7 +597,12 @@ about any sample of material.
   excluded at tone `(2,1)` on a stated reason; the slow tones are the convergents of `log2 3`, a CONVERGENT FINDING
   with Lapidus and van Frankenhuijsen's nonlattice strings and Neunhäuserer's exponential-step walks. The Fig. 28
   raster re-read by the exact-colour rule moved no frozen bar. Owed: the size; the lanes (C and D, SPEC_S1X_AMEND7
-  in review on `kernel/ripples-lanes`) and their gates; then the reads.
+  on `kernel/ripples-lanes`) and their gates; then the reads. Lanes C and D: step 1 is certified (`000be707`): the
+  XC2 (J) gate fix is committed alone (`52f7c67f`, a non-finite eigenvalue is a red row), the unplanted gates rerun
+  identical, and all four plants convict (XC-P4 with 73 red rows). Step 2 is gating on the 950-page kernel
+  (`86a2e2dc`, 227,695 B, 0 imports): XC0t green 16 of 16 with XC-P10 caught, XC1 and XD1 green, the earlier lanes
+  green; a harness fix is committed alone (`78f39c97`); XC-P6a's rerun, XD-P1 at its new anchor and step 2's
+  record are owed (log `engine/kernel/ripples_runs/LANES_LOG.md`).
 - **134. The first heat, the arms still to run.** FIRST-HEAT-2's remaining arms are read
   (`FIRST_HEAT2_RESULTS_PART2.md`): the walk started at its own first frame gives the record's excess, apart by
   `1.4e-5` and `3.8e-5` against a bar of `1e-3` (A2); the first frame is at `1.72e18` and `9.2e17` GeV (A1); a
@@ -760,8 +785,35 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
   not frozen. Deliverable when taken up: the frozen stake. Records so far: none.
 
 - **The walk as a computer, past BARRINGTON-1.** Two frames that do not commute make an exact AND gate, and frames
-  of the 8-grid and finer run NAND trees to depth 5 (`conformance/omega/BARRINGTON1_RESULTS.md`). Held by the lead:
-  no stake past this is drafted.
+  of the 8-grid and finer run NAND trees to depth 5 (`conformance/omega/BARRINGTON1_RESULTS.md`). The lead lifted
+  the hold for this line on 2026-12-08. BARRINGTON-2 (`BARRINGTON2_STAKE.md`, frozen `ac950742` after one blind
+  review; results `BARRINGTON2_RESULTS.md`, `c8f7505d`, branch `omega/barrington2`) is read on its own WebAssembly
+  tier (`b2.wasm`, 15,451 B, 0 imports, 19 of 19 digests equal to the referee): the record's reversible read
+  `exp(-i g s_3 (x) s_1)` gives an exact controlled frame inside the walk (C1-EXACT); at `g = pi/4` it is a perfect
+  entangler, Makhlin invariants `(0, 1)` exactly, and strictly entangling at every coupling, `C_max = sin 2g`
+  (C2-PERFECT); one thing's `y x y^-1 x` has trace `(2 + sqrt 2)/2`, of infinite order, and with the controlled
+  frame the set is dense in SU(4) (C3-UNIVERSAL), a convergent finding with Brylinski and Brylinski (any entangling
+  two-thing gate with a dense one-thing set is universal) and Boykin et al.'s Clifford+T; one fixed,
+  input-independent gate tape evaluates NAND on 16 of 16 inputs at depth 2 and 256 of 256 at depth 3 (C4-EXACT).
+  Eight gates green, eleven of eleven plants convicted. BARRINGTON-3, the walk with no outside hand (an autonomous
+  spatial walk, Raussendorf's quantum cellular automaton, a time-independent three-particle NAND walk), is drafted
+  (`f1df67f1`) with its blind review in (`0f2de316`, seven fixes before it freezes); the fixes are in progress.
+  Next in the line, BARRINGTON-2 to the kernel (B2-BRIDGE): B2 is its own tier on its own carrier, the spin space
+  `(C^2)^(n+1)` with position dropped, on `omega/barrington2` (7 ahead of main, 54 behind). The bridge shows that
+  the certified kernel, tiers S0 to S4, realizes B2's generators through its own transitions under one stated
+  encoding, or names the smallest explicit extension it needs. Its run, stake first: freeze the S0 to S4 baseline
+  (commit, pins, results); bring B2 forward onto current main as an isolated module, not a merge of the old branch
+  and not copied into the S fragments; write the operator correspondence for the single-thing frame `U(k)`, the
+  reversible read `U_read(n, g)`, the contact `K(g)` and the controlled frames `W(a)`, `W(x)`, `W(y)`, `W(c)`;
+  derive the coupling from the kernel's own read or its two-walker scattering, since B2's exact arm sits at
+  `g = pi/4` by choice; then a three-way differential read, the S0 to S4 kernel, B2's tier and the QVM, on the same
+  encoded states and observables, exact where the arithmetic allows and with derived bounds elsewhere. The QVM is
+  one of the independent implementations the kernel's own interaction algebra is checked against, not the place B2
+  is added. Kills: a generator with no kernel realization under the encoding names the extension; a coupling the
+  kernel cannot reach names the gap. BARRINGTON-3 then carries what the bridge leaves outside: the clock, the pair
+  routing and position-space contact.
+  Then the line's last two parts: where the walk sits among the complexity classes, and what it says on P and NP,
+  each tested against relativization, natural proofs and algebrization.
 
 ## Closed, with their records
 

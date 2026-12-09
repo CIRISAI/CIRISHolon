@@ -1,0 +1,12 @@
+# housegen2/review_synthetic.py, rerun 2026-12-09, python3 3.12.3 numpy 2.4.0
+made-up row: one-person 0.30, mean 2.310, mean of multi-person households 2.871
+target one-person | tilt: mean, multi-person mean, share of 4+ | mixture (multi-person shape fixed): mean, 4+ | mean difference
+      0.20        |   2.857   3.322   0.312   |   2.497   0.206   | +14.4%
+      0.40        |   1.953   2.589   0.099   |   2.123   0.154   | -8.0%
+      0.50        |   1.699   2.399   0.050   |   1.936   0.129   | -12.2%
+      0.60        |   1.505   2.263   0.023   |   1.749   0.103   | -13.9%
+true spread 0.04: raw SD 0.0469; minus binomial 0.0400; minus binomial and count noise 0.0398; household-weighted, minus binomial 0.0402
+true spread 0.07: raw SD 0.0741; minus binomial 0.0700; minus binomial and count noise 0.0699; household-weighted, minus binomial 0.0699
+true spread 0.11: raw SD 0.1119; minus binomial 0.1091; minus binomial and count noise 0.1091; household-weighted, minus binomial 0.1095
+spread falling with tile size: each tile once estimates 0.0928 (truth for that weight 0.0937); by households 0.0714 (truth 0.0715)
+# exit 0

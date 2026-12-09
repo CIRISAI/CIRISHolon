@@ -1,0 +1,81 @@
+grace-sched: 103935-291574 queued: holon:lane W step 4 XW4 final kernel, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 103935-291574 running (cap 5.5 GB, KSM merge on): bash gate_w/xw4.sh /home/emoore/CIRISHolon/.claude/tgt-lane-w /tmp/claude-1000/s/194484402520/scratchpad/sub-lanew
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) pins pins.sha256 pins.json: byte-identical
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) pins pins1r.sha256 src/a1_table1r.wat: byte-identical
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) pins pins1r.sha256 pins1r.json: byte-identical
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) pins pins2.sha256 pins2.json: byte-identical
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) pins pins2.sha256 src/91_table2.wat: byte-identical
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) pins pins3.sha256 pins3.json: byte-identical
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) pins pins3.sha256 src/61_table3.wat: byte-identical
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) pins pins3n.sha256 pins3n.json: byte-identical
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) pins pins3n.sha256 src/96_table3n.wat: byte-identical
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) pins pins3p.sha256 src/62_table3p.wat: byte-identical
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) pins pins3p.sha256 pins3p.json: byte-identical
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) pins pins4.sha256 pins4.json: byte-identical
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) pins pins4.sha256 src/98_table4.wat: byte-identical
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) pins pinsl1.sha256 pinsl1.json: byte-identical
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) pins pinsl1.sha256 src/b1_table_l1.wat: byte-identical
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) regenerated committed pins and tables changed in git: 0
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) kernel.wasm sha256 488faa8aaea2e4f77d7a1d5f323349764bf65ac4e775610dcfe15e13c33ebf35
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) gate gate.mjs: rc 0; K8 kernel: size_bytes=233166 min_mean_frame1_ms=0.007014 (straight, a=0.9, 20 repeats)
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) gate gate1r.mjs: rc 0; S1R: 6 of 6 gates green
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) gate gate2.mjs: rc 0; G9 cost: wasm_bytes=233166 us_per_g_frame1=1.4 (straight2(1), best of 5)
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) gate gate3.mjs: rc 0; J8 cost: wasm_bytes=233166 us_per_w3_frame1=2048.1 (straight3, best of 5) us_per_w3_frame1_marks_suppressed=1959.4 (w3_set_budget(1, 262144))
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) gate gate3n.mjs: rc 0; N8 cost: wasm_bytes=233166
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) gate gate3p.mjs: rc 1; Q8 original fine m2 at frame 12: 91.52936660, 92.07732699, 93.01650106 spread=0.016248; equal to pins.orig12_m2 by bits
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) gate gate3p.mjs: in its recorded state (branch (b): Q5 red, the line equal to S1P_RESULTS.md's)
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) gate gate4.mjs: rc 0; A9 cost: wasm_bytes=233166 acuity4_run_ms=226
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) gate gatel1.mjs: rc 0; L1 kernel gates: PASS
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) gate gatex.mjs: rc 0; XG1 GREEN
+XW4 (xa0) XA0 (xk0) (xr4) (xg4) GREEN
+XW4 (xa0) XA0 (xk0) (xr4) pins pinsx.sha256 pinsx.json: byte-identical
+XW4 (xa0) XA0 (xk0) (xr4) pins pinsx.sha256 src/d4_table_s1x.wat: byte-identical
+XW4 (xa0) XA0 (xk0) (xr4) lane M's pins and table changed in git: 0
+XW4 (xa0) XA0 (xk0) (xr4) regime: imports 0, memory.grow 0, (memory (export "memory") 1784 1784)
+XW4 (xa0) XA0 (xk0) (xr4) GREEN
+XW4 (xa0) XA0 (xk0) pinsr.json regenerated: byte-identical with git (01bd126a)
+XW4 (xa0) XA0 (xk0) src/d5_table_s1x_r.wat regenerated: byte-identical with git (79616609)
+XW4 (xa0) XA0 (xk0) earlier pins, sha256 files and tables changed in git: 0
+XW4 (xa0) XA0 (xk0) (lane R on this kernel) XR1 trig: 1928 calls, 1928 as pinned
+XW4 (xa0) XA0 (xk0) (lane R on this kernel) XR1 block: 792 calls, 792 as pinned
+XW4 (xa0) XA0 (xk0) (lane R on this kernel) XR1 read: 2792 calls, 2792 as pinned
+XW4 (xa0) XA0 (xk0) (lane R on this kernel) XR1 refuse: 28 calls, 28 as pinned
+XW4 (xa0) XA0 (xk0) (lane R on this kernel) XR4 regime (this lane): memory 1784 pages (want 1784)
+XW4 (xa0) XA0 (xk0) (lane R on this kernel) XR1 GREEN
+XW4 (xa0) XA5 regime: imports 0, memory.grow 0, pages before/after and module imports: 1784 1784 0
+XW4 (xa0) XA5 GREEN
+XW4 (xa0) XA0 (xk0) GREEN
+XW4 (xa0) XA0 pins pinsrk.sha256 pinsrk.json: byte-identical
+XW4 (xa0) XA0 pinsrk.json and pinsrk.sha256 unchanged in git
+XW4 (xa0) XA0 (amendment 5 on this kernel) XK1 kread: 6702 calls, 6702 as pinned
+XW4 (xa0) XA0 (amendment 5 on this kernel) XK1 the h = 0 row: 12 rows, 12 with RHO unchanged in every bit but the sign of zeros
+XW4 (xa0) XA0 (amendment 5 on this kernel) XK1 beside: 6582 calls, 6582 as pinned
+XW4 (xa0) XA0 (amendment 5 on this kernel) XK1 krefuse: 28 calls, 28 as pinned
+XW4 (xa0) XA0 (amendment 5 on this kernel) GREEN (xk1)
+XW4 (xa0) XA0 GREEN
+XW4 pinsc.json regenerated: byte-identical with git
+XW4 pinsd.json regenerated: byte-identical with git
+XW4 pinsts.json regenerated: byte-identical with git
+XW4 ts_calls regenerated: byte-identical with git
+XW4 every pin, sha256 file, table and call file changed in git: 0
+XW4 gate gatec.mjs: rc 0; XC1 GREEN
+XW4 gate gated.mjs: rc 0; XD1 GREEN
+XW4 gate gate_s1x/gatek.mjs: rc 0; GREEN
+XW4 gate gate_s1x/gatea.mjs: rc 0; GREEN
+XW4 (gatets) TSG1 tables: 19/19 table files match their pinned m and digest
+XW4 (gatets) TSG1 sector: 8399 calls, digest 5d899c01476155e5 equals the pin 5d899c01476155e5 (113.5 s)
+XW4 (gatets) TSG1 net: 9653 calls, digest 11711fca63e6fcea equals the pin 11711fca63e6fcea (432.6 s)
+XW4 (gatets) TSG1 sixteen: 991 calls, digest 1c4795b1fda0ac95 equals the pin 1c4795b1fda0ac95 (17.1 s)
+XW4 (gatets) TSG1 words: 1963 calls, digest f0d7c7222426d092 equals the pin f0d7c7222426d092 (102.6 s)
+XW4 (gatets) TSG1 refuse: 100 calls, digest ba02ac106b2b0835 equals the pin ba02ac106b2b0835 (0.1 s)
+XW4 (gatets) TSG5 the same order in both sectors gives net +-0: 3971/3971 hold
+XW4 (gatets) TSG5 net(ER, RE) + net(RE, ER) == 0: 1881/1881 hold
+XW4 (gatets) TSG5 kind 0 at kappa = 0: net +-0: 95/95 hold
+XW4 (gatets) TSG5 kind 0 with read = 0: net +-0: 627/627 hold
+XW4 (gatets) TSG5 kind 0 at p = 0 and p = 1: A and B equal in both sectors, net +-0: 190/190 hold
+XW4 (gatets) TSG5 ts_sixteen(0, 0) == ts_sixteen(3, 1): 36/36 hold
+XW4 (gatets) TSG5 kinds 3 and 4 at t_odd = 0: worst = 0: 2508/2508 hold
+XW4 (gatets) TSG6 module: imports 0, memory.grow 0, (memory (;0;) 1784 1784), memory 1784 -> 1784 pages (want 1784)
+XW4 (gatets) GATETS GREEN (sector net sixteen words refuse)
+XW4 GREEN
+grace-sched: 103935-291574 done: rc 0, 1184 s, need 0.29 GB (memory.peak 1.77, estimate 4)

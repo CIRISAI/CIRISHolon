@@ -1,0 +1,11 @@
+grace-sched: 103654-d0a984 queued: holon:lane W step 4 XW6 shape 5, peak 0.5 GB (learned (7 runs, below the declared 6)), cap 7.5 GB, low, small (half the floor)
+grace-sched: 103654-d0a984 running (cap 7.5 GB, KSM merge on): flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ node gate_s1x/xw6.mjs /tmp/claude-1000/s/194484402520/scratchpad/sub-lanew/wtables /tmp/claude-1000/s/194484402520/scratchp
+build: ptx_gate=GREEN; ptx_f64_arith=321 ptx_f64_without_rn=0 ptx_fma_mad_rcp_approx=0; ptx_allowed: int_mad_lo_hi=1 rcp_rn_f64=0 div_one_sites=0 (amendment 3); ptx 270ec233863dc1c8e4802f1849e7b19e316c3294d202febb1d99c0735a810a76; leaves 3855ee45773cc0650badf079e0b7b7f40ab3477d654bffcabdcbc9833eb7c462; wasm 488faa8aaea2e4f77d7a1d5f323349764bf65ac4e775610dcfe15e13c33ebf35; Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 ; driver 580.142; plant none
+build: ptx_forms: mad.lo.s32 1; 
+device at start: NVIDIA GeForce RTX 4090 Laptop GPU, 15 MiB, 73, 0x0000000000000001
+kernel: 11883 WALK records (23 tables), the oracle against the replay's own nets: 11843/11843 equal; 373 region records (GRID 23, SOLVE 176, TAIL 174)
+XW6 11883 WALK and 373 region records: 64x1/1L: walk diff 0, twice identical; region diff 0, twice identical (39.9 s)
+device at end: NVIDIA GeForce RTX 4090 Laptop GPU, 15 MiB, 78, 0x0000000000000000
+XW6 GREEN
+GPU_RUN mode bit attempt 1: rc 0, samples 280, max temperature 78 C, thermal/power throttle flags during the run 0x24
+grace-sched: 103654-d0a984 done: rc 0, 72 s, need 0.33 GB (memory.peak 0.49, estimate 0.5)

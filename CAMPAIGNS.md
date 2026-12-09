@@ -210,10 +210,10 @@ The sources are opened in
   calls on five certified kernels, none refused and none differing from its referee in any bit; every gate G0 to G9
   green and every plant landing. TS's rows on kernel `06805289`: 12 of 12 pass, and the eight read moments sit on
   `0, 1/3, 2/3, 1, 1, 4/3, 5/3, 2` at 18 of 18 points within `0.0200 %` (bar `0.2 %`). The thirds through the shared
-  read: `0.3333335254` and `0.6666662499`. TS's rows and the branch were read before amendment 7's binding was written,
-  because the lead session's messages reached the tiers line late; by the lead session's ruling
-  (`ONE_READ1_RULING_ORDER.md`) there was no second read, the binding, its five plants and the host checks were
-  completed afterwards and each came out as required, and the results say so under "The order of TS's read". TS's
+  read: `0.3333335254` and `0.6666662499`. TS's rows and the branch were first read before amendment 7's binding was written,
+  because the lead session's messages reached the tiers line late. The binding, its five plants and the host checks
+  were then completed and each came out as required, and TS's rows were read again in amendment 7's order, twice
+  (`one_read1/TS_REREAD.md`): the first byte-identical to the first read, the second equal but for its lead word. TS's
   letter is (c), written on a plant that cannot convict (TP17 moves a table word too small to reach a returned bit);
   its replacement is the lead's ruling, and under amendment 7 the letter moves no row.
   Next: TP17's replacement and TSG7's remaining 17 device passes, for TS's letter; paper 0's mark filled from this

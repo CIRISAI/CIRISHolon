@@ -19,3 +19,12 @@ Part A: BARRINGTON-4's and -5's lines on kernel tiers. Part B: the contract for 
 | 2026-12-09 | Part B: all 21 fixes applied in one pass; audit ADMITTED plain, `--survey`, and with the freeze date; frozen, committed alone | `dad5233d` | gates XG0 to XG9 each with a plant; LX1, LX2 with line plants; kills K-GATE, K-STALE, K-COUNT. Build not started: the kernel branch is the lead's call |
 
 LINE STATUS: BLOCKED. Part A is DONE (BARRINGTON-4 R1 to R6 and BARRINGTON-5 N1 to N3 all TIER-SAME on tiers B4 and B5). Part B is frozen and stops at the build, as briefed. Question for the research lead: X2 is a fragment of the certified kernel (it calls `$l1_sincos` and `$atan`, reads XC3, drives S1R's transitions), so building it changes `kernel.wasm`. Which kernel branch does X2 build on, and is B2-BRIDGE's gate B0 pin of main's `kernel.wasm` re-recorded on that kernel (or does B0 stay out of XG0)?
+
+## Part B build, on the lanes kernel (branch `kernel/b2x`, worktree `.claude/wt-b2x`, target `.claude/tgt-b2x`)
+
+| date | step | commit | result |
+|---|---|---|---|
+| 2026-12-09 | the research lead's ruling on SPEC_B2X section 13: "Lanes kernel, just fork the latest and proceed, merkle ftw" | - | X2 builds on `kernel/ripples-lanes` at `4978dce7` |
+| 2026-12-09 | `git merge origin/main` (a merge) | `7ba77338` | no conflict; `engine/kernel/kernel.wasm` (sha256 `60a466815a693614...`) and every file under `engine/kernel/src/` byte-identical to `4978dce7` |
+| 2026-12-09 | B2-BRIDGE B0 against the joined kernel, from the files on disk | - | 7 of 25 digests differ: `kernel.wasm` and six `pins*.sha256` whose one line is a `kernel.wasm` digest (`35fa0825...`, stale against their own branch's kernel); 18 results and sources unchanged. B2-BRIDGE amendment 2 held; question sent to the lead |
+| 2026-12-09 | SPEC_B2X amendment 1 (audit ADMITTED), committed alone | `d7556fba` | `BASE2X = 0x6F80000` (page 1784), `(memory 1785 1785)`, fragment `src/c0_x2.wat`, XG0's list = the joined kernel's own gates (harness `xa0.sh` chain, `gatea`, `gatets`, `gatec`, `gated`), page-count literals 950 -> 1785 in the harness |

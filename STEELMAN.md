@@ -647,8 +647,10 @@ Worked by hand from pieces already on the record (`conformance/unify/TABLE_ROWS1
   `conformance/omega/ANTIPARTICLE_FRAME1_NOTE.md`). That is the step-order premise of the matter mechanism, derived.
 - **The join.** The keystone's coupling and the join's differ by `1.961` in the coupling and `3.845` in the
   washout. The neutrino rule's first two rates stand as `1 : 2`, which is `4` in the washout: four times the
-  keystone's `0.745` is `2.979`, inside the join's band of `2.0245` to `4.0490`. Campaign 130 is frozen and reads
-  it; this line was noticed after the freeze and changes nothing in the stake.
+  keystone's `0.745` is `2.979`, inside the join's band of `2.0245` to `4.0490`. Campaign 130 is read
+  (RANK-JOIN-1, 2026-12-09): at rank one's Dirac mass, `104.6` GeV, the walk's fixed point leaves the join open at 37
+  of 37 grid points, and `181.0` GeV, a factor `1.731`, closes it at the band's edge. What breaks rank one (campaign
+  131) is what that factor sizes.
 
 ## Where the frame and a smooth universe disagree: the only tests that separate them
 
@@ -694,8 +696,11 @@ energy with `w = -1`; Majorana neutrinos.
 - **The drive on a chip.** ARRAY-DRIVE-1 reads a GPU as a medium with a timing sensor on every SM. Its stated
   expectation is a response front and the slab's change in kind, and its third line drives the block at twice one
   of the chip's own measured frequencies (12 to 20 Hz) and reads build-up and phase lock. A yes is the frame's
-  drive seen in a physical medium; a no counts against it. The instrument is written and its pilot is next
-  (campaign 133).
+  drive seen in a physical medium; a no counts against it. The pilot's wall timer could not resolve a front. On
+  2026-12-09 the walk's own rules, with a driven block built from `Drive.lean`, were laid on the card and run
+  exactly: bit-equal to the twin over 378 captures, the echo home within `8.9e-15`, an extra step at `0.81` of a
+  plain tick. That is the walk computed on a classical chip; the staked response of the chip as a medium is not
+  read by it and stays campaign 133's.
 
 ## What would end the frame, each a run or a measurement
 

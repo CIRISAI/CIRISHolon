@@ -118,7 +118,13 @@ strength, the pump's strength and the turn's scale.
   written as `papers/8` (2026-12-08).
 - [x] D2. The introduction and the fair table on the new shape (`papers/tower/intro.tex`; `STEELMAN.md` written fresh in
   floor order, the old one in `archive/2026-12-08/`), 2026-12-08. The unified PDF is built by `papers/tower/build.sh`.
-- [ ] D3. Blind review of the whole tower, after A2's read fills paper 0's mark.
+- [x] D3. Blind review of the whole tower, made 2026-12-09 by a fresh referee (`TOWER_REVIEW_2026-12-09.md`): 24 must-fix,
+  25 should-fix. Its verdict: the mathematics checks; the summary pages (the introduction, `STEELMAN.md`, `CLAUDE.md`)
+  say derived, forced or output where the programme's own records say a choice, a fit made after the data, or a read
+  under an amendment; on one standard for all three columns it scores the fair table 7.5 of 18 for the frame (8.5 to 9
+  on its generous readings) against 7 and 2.
+- [ ] D4. The review's 24 must-fix items, each applied, answered by a run, or ruled by the research lead; then the 25
+  should-fix. How the fair table is scored after it is the research lead's.
 
 **E. The tests that separate**
 - [ ] E1. The bench drive (campaigns 110, 133): the hardware is the research lead's.

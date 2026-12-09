@@ -173,8 +173,13 @@ The sources are opened in
   `Gamma` from `0.102` to `0.125` on every mode, the other two stay at most `9.2e-13`, under the kernel's zero
   bar (`1.7e-12` to `2.7e-11`) at every point, as the theorem says. Campaign 131's rows (i) and (iii) are reported;
   row (ii), the turned axis, waits on SPEC_S1X amendment 6's letter (log `conformance/omega/ONE_READ1_LANE_R_LOG.md`).
-  Next: lane R's rows, WC's rows on kernel `6fe2bdea`, TS's kernel, device steps and letter,
-  each tier's rows as its letters land, then the stake's branches, read once.
+  TS: step 5's planted run TP20 died in the harness on a ratio that is not finite. TS ruling 3, committed alone
+  (`9e78d310` on `kernel/ts-build`), reads such a ratio as over the bar, and its fix is in the harness only
+  (`dfb6f17f`). The reruns after the fix's commit: the true referee's TSG3 and TSG4 green (largest ratio to the bar
+  `2.232e-4`, none not finite), and TP20 caught (7,260 of 12,540 not finite; `64af56ac` on `omega/one-read1-hosts`,
+  log `conformance/omega/ONE_READ1_TIERS_LOG.md`).
+  Next: TS's step 5 written into its results, its device steps and letter; WC's rows on kernel `6fe2bdea`; each
+  tier's rows as its letters land; then the stake's branches, read once.
 - **80. The heavy states from a late start.** Deliverable: the walk started at a bath temperature of `4.8e15` GeV with
   no heavy states present, and the excess it leaves (with campaign 74). The excess is fixed near one-eighth of the
   heavy mass.
@@ -253,6 +258,33 @@ The sources are opened in
   at 20, and none of the 108 has charge `1/3`. Deliverable: which points `2 pi n / L` lie on the curve, proved by
   hand (the statement to prove: they lie on `(pi/4) Z^3`); the census at further sizes written before each is
   counted; the charge along the whole curve. Raised by the blind report on paper 3.
+- **The walk as a computer (the BARRINGTON line), read.** The lead lifted the embargo on 2026-12-09. Six campaigns,
+  each staked, reviewed blind once and frozen alone before its run: 35 of 35 gates green, 46 of 46 plants convicted
+  (`conformance/omega/BARRINGTON_LINE_SUMMARY.md`; rerun on main's kernel at the landing, every gate green). One
+  thing with its frames chosen from outside computes `AC^0[2]` on the 4-grid, `ACC^0[6]` on the axis 8-grid and
+  `NC^1` from the full 8-grid up, NAND trees exact on all 65,536 inputs at depth 4 (BARRINGTON-1, -4; Barrington's
+  theorem, a convergent finding). Two things touching through the read's own reversible form compute `BQP`: an exact
+  controlled frame, a perfect entangler at `g = pi/4` with Makhlin invariants `(0, 1)`, a set dense in SU(4), and one
+  fixed tape that evaluates NAND on 256 of 256 inputs (BARRINGTON-2, on `b2.wasm`, 15,451 B, 0 imports; a convergent
+  finding with Brylinski and Brylinski). B2-BRIDGE reads the certified kernel against B2 and the QVM: tier S1 carries
+  every one-thing frame on 32,768 of 32,768 modes exactly; tier S1R's own read gives the coupling
+  `g = arctan(sqrt(h/2))`, at most `0.297123` rad, `0.488276` rad short of `pi/4`; no tier of S0 to S4 carries two
+  things, and the smallest extension is named, `{E-SHIFT, E-BATH, E-COUP}`; B2 and the QVM agree on 136 of 136
+  distributions (a hit under amendment 1, which replaced three inert plant circuits before any read). BARRINGTON-3
+  takes the outside hand away (`b3.wasm`, 10,609 B, 0 imports): one fixed step repeated is the cluster-state
+  cellular automaton `H^(x L) prod CZ` up to a phase (Raussendorf and Briegel, a convergent finding), and a
+  time-independent three-particle walk on 46,656 states computes NAND exactly on 4 of 4 inputs. BARRINGTON-4 places
+  every resource setting at or below `BQP`: the read is Born measurement and not postselection, the wanted outcome's
+  chance falling as `1/64`, `1/1024`, `1/16384`, so the walk does not reach `PostBQP = PP` (Aaronson); the speed
+  limit bounds any function of `n` cells at `T >= (n^(1/D) - 1)/2` frames. BARRINGTON-5: none of the walk's eight
+  structural facts resolves P against NP. The `7.873 %` upkeep is linear in time and a reversible verifier avoids
+  it with 0 bits erased (Landauer, Bennett); return counting stays in fixed-period classes; commutator depth bounds
+  lie below `NC^1`; every argument from the walk's structure meets relativization, natural proofs and
+  algebrization. The line makes no claim on P against NP. An amendment committed alone after the runs answers the
+  audit contacts the five stakes did not cite (`BARRINGTON_LINE_AMEND_MISFITS.md`; no stake, gate or read moves).
+  Owed: the three extensions on the kernel, so two things run through its own transitions and the `0.488276` rad
+  is closed; BARRINGTON-4's and -5's lines, read on the exact Rust referee, on a kernel tier; the line's place in
+  the tower.
 
 ### Unification and the spectrum
 
@@ -599,10 +631,18 @@ about any sample of material.
   raster re-read by the exact-colour rule moved no frozen bar. Owed: the size; the lanes (C and D, SPEC_S1X_AMEND7
   on `kernel/ripples-lanes`) and their gates; then the reads. Lanes C and D: step 1 is certified (`000be707`): the
   XC2 (J) gate fix is committed alone (`52f7c67f`, a non-finite eigenvalue is a red row), the unplanted gates rerun
-  identical, and all four plants convict (XC-P4 with 73 red rows). Step 2 is gating on the 950-page kernel
-  (`86a2e2dc`, 227,695 B, 0 imports): XC0t green 16 of 16 with XC-P10 caught, XC1 and XD1 green, the earlier lanes
-  green; a harness fix is committed alone (`78f39c97`); XC-P6a's rerun, XD-P1 at its new anchor and step 2's
-  record are owed (log `engine/kernel/ripples_runs/LANES_LOG.md`).
+  identical, and all four plants convict (XC-P4 with 73 red rows). Step 2 is certified on the 950-page kernel
+  (`60a46681`, 227,674 B, 0 imports): XC1, XD1, XC4 and XD4 green with every earlier pin and table byte-identical;
+  lane C's six plants caught. Lane D's plant XD-P1 could not fail: every factor is Hermitian and the string is a
+  palindrome, so the reversed product is the adjoint and the weight is the same bit for bit (0 of 104,976 strings
+  differ at length 4). Ruling 4 (`conformance/omega/RIPPLES_LANES_RULING4.md`, on main; `f6307c3f` on the branch,
+  committed alone) replaces it with three plants, and all three are caught (XD-P1a 9 of 38 calls equal, XD-P1b 31
+  of 38, XD-P1c 7 of 9 exports equal), seven of seven for lane D (`eb87a895`). Step 3, the device, is certified
+  (`4978dce7`): lane C's XC6 green on 144,052 records with 0 differing, lane D's XD6 green on 13,897 records,
+  13,701 bit for bit and 196 refused by both, five shapes each and run twice, the card at 70 C at most; five of
+  five device plants caught. **Lanes C and D are certified with the device, outcome (a)** (`S1X_RESULTS.md` on
+  `kernel/ripples-lanes`; log `engine/kernel/ripples_runs/LANES_LOG.md`). Owed: the size, then the reads on the
+  lanes.
 - **134. The first heat, the arms still to run.** FIRST-HEAT-2's remaining arms are read
   (`FIRST_HEAT2_RESULTS_PART2.md`): the walk started at its own first frame gives the record's excess, apart by
   `1.4e-5` and `3.8e-5` against a bar of `1e-3` (A2); the first frame is at `1.72e18` and `9.2e17` GeV (A1); a
@@ -784,37 +824,6 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
   with what they do resolve, under assumptions fixed beforehand. Held: a stake is drafted and reviewed once, and is
   not frozen. Deliverable when taken up: the frozen stake. Records so far: none.
 
-- **The walk as a computer, past BARRINGTON-1.** Two frames that do not commute make an exact AND gate, and frames
-  of the 8-grid and finer run NAND trees to depth 5 (`conformance/omega/BARRINGTON1_RESULTS.md`). The lead lifted
-  the hold for this line on 2026-12-08. BARRINGTON-2 (`BARRINGTON2_STAKE.md`, frozen `ac950742` after one blind
-  review; results `BARRINGTON2_RESULTS.md`, `c8f7505d`, branch `omega/barrington2`) is read on its own WebAssembly
-  tier (`b2.wasm`, 15,451 B, 0 imports, 19 of 19 digests equal to the referee): the record's reversible read
-  `exp(-i g s_3 (x) s_1)` gives an exact controlled frame inside the walk (C1-EXACT); at `g = pi/4` it is a perfect
-  entangler, Makhlin invariants `(0, 1)` exactly, and strictly entangling at every coupling, `C_max = sin 2g`
-  (C2-PERFECT); one thing's `y x y^-1 x` has trace `(2 + sqrt 2)/2`, of infinite order, and with the controlled
-  frame the set is dense in SU(4) (C3-UNIVERSAL), a convergent finding with Brylinski and Brylinski (any entangling
-  two-thing gate with a dense one-thing set is universal) and Boykin et al.'s Clifford+T; one fixed,
-  input-independent gate tape evaluates NAND on 16 of 16 inputs at depth 2 and 256 of 256 at depth 3 (C4-EXACT).
-  Eight gates green, eleven of eleven plants convicted. BARRINGTON-3, the walk with no outside hand (an autonomous
-  spatial walk, Raussendorf's quantum cellular automaton, a time-independent three-particle NAND walk), is drafted
-  (`f1df67f1`) with its blind review in (`0f2de316`, seven fixes before it freezes); the fixes are in progress.
-  Next in the line, BARRINGTON-2 to the kernel (B2-BRIDGE): B2 is its own tier on its own carrier, the spin space
-  `(C^2)^(n+1)` with position dropped, on `omega/barrington2` (7 ahead of main, 54 behind). The bridge shows that
-  the certified kernel, tiers S0 to S4, realizes B2's generators through its own transitions under one stated
-  encoding, or names the smallest explicit extension it needs. Its run, stake first: freeze the S0 to S4 baseline
-  (commit, pins, results); bring B2 forward onto current main as an isolated module, not a merge of the old branch
-  and not copied into the S fragments; write the operator correspondence for the single-thing frame `U(k)`, the
-  reversible read `U_read(n, g)`, the contact `K(g)` and the controlled frames `W(a)`, `W(x)`, `W(y)`, `W(c)`;
-  derive the coupling from the kernel's own read or its two-walker scattering, since B2's exact arm sits at
-  `g = pi/4` by choice; then a three-way differential read, the S0 to S4 kernel, B2's tier and the QVM, on the same
-  encoded states and observables, exact where the arithmetic allows and with derived bounds elsewhere. The QVM is
-  one of the independent implementations the kernel's own interaction algebra is checked against, not the place B2
-  is added. Kills: a generator with no kernel realization under the encoding names the extension; a coupling the
-  kernel cannot reach names the gap. BARRINGTON-3 then carries what the bridge leaves outside: the clock, the pair
-  routing and position-space contact.
-  Then the line's last two parts: where the walk sits among the complexity classes, and what it says on P and NP,
-  each tested against relativization, natural proofs and algebrization.
-
 ## Closed, with their records
 
 | N | Title | Record |
@@ -883,6 +892,11 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 | 89 | The tau coupling at unification: the engine's `0.5673` is inside the published `0.49` to `0.60` | `conformance/sources/SOURCES2.md` |
 | OFFSET-1 | The palindrome with an offset: the clock gains exactly `- sin k1 sin k3 sin(2 d k2)`; only `d = 0` keeps every speed at or below `1` | `conformance/omega/OFFSET1_RESULTS.md` |
 | BARRINGTON-1 | The commutator of two frames is an AND gate; the 8-grid runs NAND trees, the 4-grid cannot | `conformance/omega/BARRINGTON1_RESULTS.md` |
+| BARRINGTON-2 | The read's reversible form is an exact controlled frame and a perfect entangler; with one thing's frames it is dense in SU(4); a fixed tape runs NAND | `conformance/omega/BARRINGTON2_RESULTS.md` |
+| B2-BRIDGE | The certified kernel carries every one-thing frame; its own read reaches `0.297123` rad, `0.488276` short of `pi/4`; the extension is `{E-SHIFT, E-BATH, E-COUP}`; B2 and the QVM agree on 136 of 136 | `conformance/omega/B2_BRIDGE_RESULTS.md` |
+| BARRINGTON-3 | With no outside hand: one fixed step is the cluster-state cellular automaton; a time-independent three-particle walk computes NAND exactly | `conformance/omega/BARRINGTON3_RESULTS.md` |
+| BARRINGTON-4 | Every resource setting of the walk sits at or below `BQP`; the read is Born measurement, not postselection | `conformance/omega/BARRINGTON4_RESULTS.md` |
+| BARRINGTON-5 | None of the walk's structure resolves P against NP; the three barriers apply | `conformance/omega/BARRINGTON5_RESULTS.md` |
 | PERIOD-SPEEDS-1 | Patterns of period 8, 16, 32 move at light's speed; period 3 and 6 at `sqrt(2/3)` | `conformance/omega/PERIOD_SPEEDS1_RESULTS.md` |
 | HELD-READS-1, 1B | A diagonal read holds free patterns only between the words: 108 modes, 36 at one place, 60 at two, 12 at three | `conformance/omega/HELD_READS1_RESULTS.md`, `HELD_READS1B_RESULTS.md` |
 | HELD-CHARGE-1 | The charge of a held pattern is the fraction of its turn completed at the read | `conformance/omega/HELD_CHARGE1_RESULTS.md` |

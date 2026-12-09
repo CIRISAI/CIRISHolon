@@ -1,0 +1,39 @@
+=== BARRINGTON-3 Rust Referee ===
+GATE G1 (unitarity & norm): GREEN (cage=true, tw4=true, tw6=true, nc4=true, locals=true, traj=true, armS=1.110e-16) | P-G1=CONVICTED (norm2=0.0000)
+GATE G2 (10 Carrier §1 identities): GREEN | P-G2=CONVICTED (||U(8,0,2)-(-i H)||_2=0.390181)
+GATE G3 (Rust checked i64, 0 overflows): GREEN | P-G3=CONVICTED (add=true, mul=true)
+GATE G4 (translation invariance): GREEN (s1=true, cage=true, tw4=true, tw6=true, nc4=true) | P-G4=CONVICTED (s1_x5=true, s2_site0=true)
+GATE G5 (S3 superposition & fidelity): GREEN (lin=true, exact_target=true, F_coh=1.000000) | P-G5=CONVICTED (F_dec=0.250000 exact_1/4=true)
+GATE G6 (3D Walk3 t=12): GREEN (|norm-1|=0.000e0, reach=24, v=[0.158905,0.159856,0.161487], spread=0.002582) | P-G6=CONVICTED (t0_reach=0, t0_m2=0.0)
+PLANT P1 (same-parity S1): CONVICTED -> S1-PRODUCT | leak_e=false cage=(true,true,true) G1_e=1.000000 G2_e=3.000000 arm_s_ok=false rows=["g=0.05:(1.000000,3.000000,0.000000)", "g=0.2:(1.000000,3.000000,0.000000)", "g=0.5:(1.000000,3.000000,0.000000)"]
+PLANT P2 (K=I on S2):      CONVICTED -> S2-MISS | id4=false id6=false stab=false th=false cz=false cz_G=(1.0,3.0)/(1.0,3.0) tw_cliff=true S4_tw=1.000000 nc_cliff=false S4_nc=0.31640625 (81/256=true) M2_nc=1.660150 lands_1^6=true
+PLANT P3 (V_contact=I S3): CONVICTED -> S3-MISS | exact_nand=2/4 zero_leak=false wrong_inputs=[(1, 1)]
+LINE S1: S1-ENTANGLING | leak_e=false cage=(true,true,true) G1_e=0.000000 G2_e=1.000000 arm_s_ok=true rows=["g=0.05:(0.990033,2.980067,0.099833)", "g=0.2:(0.848353,2.696707,0.389418)", "g=0.5:(0.291927,1.583853,0.841471)"]
+LINE S2: S2-CQCA-AND-MAGIC | id4=true id6=true stab=true th=true cz=true cz_G=(0.0,1.0)/(0.0,1.0) tw_cliff=true S4_tw=1.000000 nc_cliff=false S4_nc=0.31640625 (81/256=true) M2_nc=1.660150 lands_1^6=false
+LINE S3: S3-EXACT-NAND | exact_nand=4/4 zero_leak=true wrong_inputs=[]
+Wrote 21 Tier B3 G0 pins to /tmp/b3_pins_2565667.json
+
+G0 [s1_arm_s      ] wasm=6fd6eb94a61ab591 ref=6fd6eb94a61ab591 EXACT
+G0 [s1_cage_t1    ] wasm=08fea1e5f139860d ref=08fea1e5f139860d EXACT
+G0 [s1_cage_t2    ] wasm=7eb079e80d6bcd3d ref=7eb079e80d6bcd3d EXACT
+G0 [s1_cage_t4    ] wasm=be94c35083b6c9c4 ref=be94c35083b6c9c4 EXACT
+G0 [s1_e_00       ] wasm=def1f9b6d0991f3d ref=def1f9b6d0991f3d EXACT
+G0 [s1_e_01       ] wasm=2c1226a661b604c4 ref=2c1226a661b604c4 EXACT
+G0 [s1_e_10       ] wasm=27ee60b5e3c1c2c4 ref=27ee60b5e3c1c2c4 EXACT
+G0 [s1_e_11       ] wasm=29d77978f0e42f3d ref=29d77978f0e42f3d EXACT
+G0 [s2_cluster_l6 ] wasm=24b99e7a818552b7 ref=24b99e7a818552b7 EXACT
+G0 [s2_cz_l6      ] wasm=93d3fe40dda94f06 ref=93d3fe40dda94f06 EXACT
+G0 [s2_th_l4      ] wasm=ddf85c163500c214 ref=ddf85c163500c214 EXACT
+G0 [s2_twalk_l4   ] wasm=5ee3bfcec0bb161a ref=5ee3bfcec0bb161a EXACT
+G0 [s2_twalk_l6   ] wasm=6bcffa0ed4e6a0dd ref=6bcffa0ed4e6a0dd EXACT
+G0 [s2_twalk_nc_s4] wasm=8bc10f7b9ee4269c ref=8bc10f7b9ee4269c EXACT
+G0 [s2_twalk_nc_st] wasm=420f1bb6f08d7146 ref=420f1bb6f08d7146 EXACT
+G0 [s3_00         ] wasm=cd4308461a3b203d ref=cd4308461a3b203d EXACT
+G0 [s3_01         ] wasm=1ac2cac605da403d ref=1ac2cac605da403d EXACT
+G0 [s3_10         ] wasm=6c005115019ba03d ref=6c005115019ba03d EXACT
+G0 [s3_11         ] wasm=b4788f375dfb383d ref=b4788f375dfb383d EXACT
+G0 [s3_plus       ] wasm=99bdf6a482c20784 ref=99bdf6a482c20784 EXACT
+G0 [s3_post_h     ] wasm=bbcf97f7d9e67a7c ref=bbcf97f7d9e67a7c EXACT
+G0 Tier B3 WASM (10609 B, 0 imports) vs Rust referee (21 digests): GREEN (0 differing bits)
+P-G0 (1-bit flip in S3 buffer): flipped=71de6c69f790a3bd vs ref=bbcf97f7d9e67a7c -> CONVICTED
+P-G3 WASM (i64 overflow traps): add=true mul=true -> CONVICTED

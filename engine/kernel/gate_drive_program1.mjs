@@ -239,11 +239,24 @@ async function gates(ref, wasmPath, only) {
   });
   const maxOk = JSON.stringify(maxset) === JSON.stringify([4, 8, 5, 4]);
   // the tier's own values at d = 1 against the formula (a check on the plant's effect too)
-  const d1 = await runProgram(wasmPath, STARTS[0], 1, stTier[0], [0n, 1n, 2n, 3n], 1);
-  const d1ok = d1.flags.every((fl, w) => fl === (nandValue(1, 0, BigInt(w)) ? 1 : 2));
+  // a trap here (or in G6 to G8 below) is G3's: it is caught and read RED, never left to end the run
+  let d1ok = false;
+  try {
+    const d1 = await runProgram(wasmPath, STARTS[0], 1, stTier[0], [0n, 1n, 2n, 3n], 1);
+    d1ok = d1.flags.every((fl, w) => fl === (nandValue(1, 0, BigInt(w)) ? 1 : 2));
+  } catch (e) {
+    R.G3 = { green: false, trap: String(e) };
+  }
   R.G5 = { green: lensOk && setOk && maxOk && ref.g5_c_equal === 20 && d1ok, lengths: lens, settings_ok: setOk, max: maxset,
     referee_c_equal: ref.g5_c_equal, tier_d1_values_right: d1ok };
-  // G6, G7
+  // G6, G7, G8 (a trap is G3's)
+  const lg = trapGuard(() => lineGates(X, ref, R));
+  if (!lg.ok) R.G3 = { green: false, trap: lg.err };
+  if (!R.G3) R.G3 = { green: true, trap: null };
+  R.seconds = (Date.now() - t0) / 1000;
+  return { R, X };
+}
+function lineGates(X, ref, R) {
   const f1 = lineFields(X, 1, 5, 3, 8);
   let norms = 0;
   const g7 = { beyond: true, attained: true, lattice: true, dil: true };
@@ -269,9 +282,6 @@ async function gates(ref, wasmPath, only) {
   const g8n = Number(X.dp_cnt());
   R.G8 = { green: g8n === 32768 && hex(listDigest(g8d)) === ref.g8_digest && ref.g8_equal === 32768, equal: g8n, of: 32768,
     digest_same: hex(listDigest(g8d)) === ref.g8_digest };
-  R.G3 = { green: true, trap: null };
-  R.seconds = (Date.now() - t0) / 1000;
-  return { R, X };
 }
 function gcd32(k) {
   let a = ((k % 32) + 32) % 32, b = 32;

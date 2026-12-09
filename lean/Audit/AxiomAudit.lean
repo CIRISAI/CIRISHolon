@@ -161,6 +161,8 @@ assert_standard_axioms CIRISHolon.OffsetWalk.speed_bound
 assert_no_sorry CIRISHolon.Tower.top_speed_exactly_when
 assert_no_sorry CIRISHolon.Tower.tower
 assert_standard_axioms CIRISHolon.Tower.tower
+assert_no_sorry CIRISHolon.HeldPatterns.held_patterns_thirds
+assert_standard_axioms CIRISHolon.HeldPatterns.held_patterns_thirds
 
 end Gate
 

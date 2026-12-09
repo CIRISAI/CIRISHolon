@@ -230,6 +230,13 @@ theorem thetaGrp_inv_val {ι : Type*} [Fintype ι] [DecidableEq ι]
     (U : Matrix.unitaryGroup ι ℂ) :
     (thetaGrp U⁻¹).1 = thetaOp U.1ᴴ := rfl
 
+/-- **What CPT asks of a unitary.** `Θ U⁻¹ Θ⁻¹ = U` with `Θ = K` holds exactly when the
+    matrix of `U` is symmetric, `Uᵀ = U`. This is the hypothesis `hF` on the travel in
+    `antiparticle_frame_dilated` and `antiparticle_frame_channel`. -/
+theorem cpt_iff_symmetric {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (U : Matrix.unitaryGroup ι ℂ) : thetaGrp U⁻¹ = U ↔ U.1ᵀ = U.1 := by
+  rw [Subtype.ext_iff, thetaGrp_inv_val, thetaOp_conjTranspose_eq_transpose]
+
 /-- **Exact CPT invariance condition for `U(n, θ)`**: `Θ U⁻¹ Θ⁻¹ = U` holds if and only if
     `sin θ = 0` or `n_y = 0`. -/
 theorem cpt_readUnitary_iff_aux (n : Vec) (θ : ℝ) :

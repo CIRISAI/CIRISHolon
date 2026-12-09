@@ -582,8 +582,10 @@ about any sample of material.
   (`conformance/omega/DRIVE_PROGRAM1_RESULTS.md`, stake frozen after one blind review; tier `engine/kernel/dp1/`, 0
   imports, bit for bit with its referee; rerun by the lead session, 9 of 9 gates green): the drive is the hand that
   picks the walk's frames. A thing held at mode `k` and driven by whole hops `m` feels exactly the undriven frame at
-  mode `m k`, its own momentum unchanged, on 524,288 of 524,288 cases; this follows from the frame's definition, and
-  the Lean lemma `driven_frame_scaled_mode` is owed. With the drive's setting as the only input per frame,
+  mode `m k`, its own momentum unchanged, on 524,288 of 524,288 cases; this follows from the frame's definition and
+  is proved in Lean for any group whose turns add their angles (`DriveProgram.lean`, `driven_frame_scaled_mode`, with
+  `frame_period_32` and `driven_frame_mod_32`; a thing at rest feels the identity under every setting,
+  `drive_at_rest`). With the drive's setting as the only input per frame,
   BARRINGTON-1's NAND trees run exactly: 125,887,462 driven frames, 70,738 of 70,738 values. The start mode fixes the
   class (the quaternion group, the binary octahedral group, or a dense set), and a thing at rest feels nothing under
   any setting. The frames the kernel extension reaches by a kick are reached by the drive with no kick, 172,800 of

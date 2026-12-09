@@ -165,6 +165,65 @@ impl GpuTwoSite {
         s.memcpy_dtoh(&p.out, &mut out)?;
         Ok(out)
     }
+
+    /// Additive timing wrapper for WORKLOADS-1: identical to [`Self::apply`] plus CUDA-event
+    /// duration (ms) bracketing the four stage kernels (`q8_stage1..4`) alone, excluding H2D/D2H.
+    pub fn apply_timed(&self, p: &mut DevicePlan, psi: &[f64]) -> Result<(Vec<f64>, f32), FciGpuError> {
+        let n = p.chi_l * 4 * p.chi_r;
+        assert_eq!(psi.len(), n);
+        let s = &self.stream;
+        s.memcpy_htod(psi, &mut p.psi)?;
+        s.memset_zeros(&mut p.out)?;
+        let (chi_l, chi_r, nlb, nrb, max_rb) = (p.chi_l as i32, p.chi_r as i32, p.nlb as i32, p.nrb as i32, p.max_rb as i32);
+        let tf = Some(cudarc::driver::sys::CUevent_flags::CU_EVENT_DEFAULT);
+        let t0 = s.record_event(tf)?;
+        {
+            let nr = p.nr as i32;
+            let total = (p.nr * p.chi_l * 4 * p.max_rb) as i64;
+            let mut b = s.launch_builder(&self.k1);
+            b.arg(&mut p.t1).arg(&p.psi).arg(&nr).arg(&chi_l).arg(&chi_r).arg(&nrb).arg(&max_rb)
+                .arg(&p.l_block_of).arg(&p.cut).arg(&p.r_idx).arg(&p.r_off)
+                .arg(&p.right_map).arg(&p.rtile).arg(&p.rtile_off).arg(&p.t1_off);
+            unsafe { b.launch(grid_for(total))? };
+        }
+        {
+            let d_mid = p.d_mid as i32;
+            let total = (p.d_mid * p.chi_l * 4 * p.max_rb) as i64;
+            let mut b = s.launch_builder(&self.k2);
+            b.arg(&mut p.t2).arg(&p.t1).arg(&d_mid).arg(&chi_l).arg(&nlb).arg(&max_rb)
+                .arg(&p.l_block_of).arg(&p.r_off).arg(&p.t2_rb).arg(&p.t2_off)
+                .arg(&p.t2_contrib_off).arg(&p.t2_contrib_ci).arg(&p.t2_contrib_b).arg(&p.t2_contrib_w)
+                .arg(&p.t1_off);
+            unsafe { b.launch(grid_for(total))? };
+        }
+        {
+            let d_l = p.d_l as i32;
+            let total = (p.d_l * p.chi_l * 4 * p.max_rb) as i64;
+            let mut b = s.launch_builder(&self.k3);
+            b.arg(&mut p.t3).arg(&p.t2).arg(&d_l).arg(&chi_l).arg(&nlb).arg(&max_rb)
+                .arg(&p.l_block_of).arg(&p.r_off).arg(&p.t3_rb).arg(&p.t3_off)
+                .arg(&p.t3_contrib_off).arg(&p.t3_contrib_c1p).arg(&p.t3_contrib_a).arg(&p.t3_contrib_w)
+                .arg(&p.t2_off);
+            unsafe { b.launch(grid_for(total))? };
+        }
+        {
+            let nl = p.nl as i32;
+            let total = (p.chi_l * 4 * p.max_rb) as i64;
+            let mut b = s.launch_builder(&self.k4);
+            b.arg(&mut p.out).arg(&p.t3).arg(&nl).arg(&chi_l).arg(&chi_r).arg(&nlb).arg(&max_rb)
+                .arg(&p.l_block_of).arg(&p.l_pos_of).arg(&p.l_idx).arg(&p.l_off)
+                .arg(&p.r_idx).arg(&p.r_off).arg(&p.cut)
+                .arg(&p.left_chan).arg(&p.left_map).arg(&p.ltile).arg(&p.ltile_off)
+                .arg(&p.t3_off);
+            unsafe { b.launch(grid_for(total))? };
+        }
+        let t1 = s.record_event(tf)?;
+        let mut out = vec![0.0; n];
+        s.memcpy_dtoh(&p.out, &mut out)?;
+        t1.synchronize()?;
+        let ms = t0.elapsed_ms(&t1)?;
+        Ok((out, ms))
+    }
 }
 
 /// An uploaded plan: every table and the slot arrays resident on the card.

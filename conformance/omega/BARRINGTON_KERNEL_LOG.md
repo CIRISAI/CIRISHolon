@@ -43,4 +43,9 @@ LINE STATUS: BLOCKED. Part B's X2 is built, gated (XG0 to XG9 GREEN, 11/11 gate 
 | 2026-12-09 | LX1's stabrank clause read on B2-BRIDGE's seven (generator, probe) pairs, the set its counts name (stake line 128, results line 20); written after the first run (`LX1-EXACT-ONLY` on `W(x)|++>`) was seen | `d0174d96` | stabrank 7/7; **LX1-THREEWAY-EXACT**; `W(x)` reported apart (stabilizer on `|00>`, `|01>`; outside `Z[e^{i pi/4}]` on the other four) |
 | 2026-12-09 | B0 added to `B2X_RESULTS.md`: B0a in XG0, B0b on both kernels | (next) | - |
 
+
+| date | record | commit | result |
+|---|---|---|---|
+| 2026-12-09 | the LX1 harness fix, its rerun and the rewritten results went in together in one commit, `d0174d96`, not as a harness fix committed alone before the rerun; the commit is not rewritten. The first run (one probe per generator, `W(x)|++>`, `LX1-EXACT-ONLY`) and its output are kept in `B2X_RUN.txt`. The lead session checked the two cited lines (B2-BRIDGE stake line 128, results line 20) and reran the kernel gates and both lines independently on `889e7022...`: all GREEN, `LX1-THREEWAY-EXACT`, `LX2-CARRIED`, both line plants convicted. No question remains with the research lead on `W(x)`; the BLOCKED paragraph above (its questions on `W(x)`'s probe and on B0) is answered by this row and by B2-BRIDGE amendment 2, which the research lead kept ("keep", 2026-12-09) | (this commit) | record only |
+
 LINE STATUS: DONE. Part A on main (#350). Part B: contract frozen `dad5233d`, amendment 1 `d7556fba`; X2 built on the lanes kernel, every gate GREEN and every plant convicted; LX1-THREEWAY-EXACT, LX2-CARRIED; B2-BRIDGE amendment 2 `f8bd76ce`, B0 GREEN on the X2 kernel.

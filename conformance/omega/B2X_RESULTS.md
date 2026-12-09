@@ -98,6 +98,12 @@ first run had been seen. That run read one probe per generator, with `|++>` for 
 runs are in `B2X_RUN.txt`. The rerun changed only `x2ref.json`'s `lx1_stab` field and the clause's count in `gatex2.mjs`;
 every other field of `x2ref.json` is byte-identical, and the gates' inputs and pins are unchanged.
 
+**How the fix was committed.** The harness fix, the rerun and these rewritten results went in together in one commit,
+`d0174d96`, not as a harness fix committed alone before the rerun; that commit is not rewritten. The first run's reading and
+its output are kept in `B2X_RUN.txt`. The lead session checked the two cited lines and reran the kernel gates and both lines
+independently on 2026-12-09 (all GREEN, `LX1-THREEWAY-EXACT`, `LX2-CARRIED`, both line plants convicted). No question
+remains with the research lead on `W(x)`.
+
 **Reported apart, outside the clause: `W(x)`'s states.** `W(x)` is controlled on `A`. On `|00>` and `|01>` it returns the input,
 a stabilizer state. On `|10>`, `|11>`, `|++>` and `|+0>` its output lies outside `Z[e^{i pi/4}]`.
 

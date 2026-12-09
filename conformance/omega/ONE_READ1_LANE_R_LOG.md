@@ -5,3 +5,6 @@
 - 2026-12-08 | bit-for-bit resume gate on sessions 1940-1943 (grace-sched 153011-383174) | aee25593 | 4/4 sessions matched bit for bit (1,724,491 B each; sha256 1940 ebe4be74, 1941 7c0e1785, 1942 eba48a16, 1943 74e846c2); 8 s, memory.peak 0.14 GB
 - 2026-12-08 | staked read on lane R's certified kernel (grace-sched 153037-1923a8), outputs committed by the lead's session after agy stopped on its quota | (this commit) | 3,564 sessions, 263,315,448 calls, 0 returns differ from the referee; G4, G4-op, G6 (d) PASS; section 7 floor 4 rank one on three copies at 16 of 16 points; section 8 (i), (iii) read, (ii) not read (amendment 6's letter not committed)
 - 2026-12-08 | correction to 08204c7e's message: the zero bars run 1.705e-12 (h 16/512) to 2.728e-11 (h 1/512), z_R = 5 n eps / h; the untouched classes sit at most 0.034 of the bar at every point. The output files are unchanged | (this commit) |
+- 2026-12-08 | write `ONE_READ1_RESULTS_LANE_R.md` from `tier_R.txt` and `tier_R.json` | (this commit) | recorded 3,564 sessions, 263,315,448 calls, 0 differing; G4, G4-op, G6 (d) PASS; section 7 PASS at 16 of 16 points (`zmax/z_R <= 0.03434`); section 8 (i), (iii) reported, (ii) NOT READ (`unbuilt`); section 10 branch waits on all tiers' letters
+
+LINE STATUS: DONE

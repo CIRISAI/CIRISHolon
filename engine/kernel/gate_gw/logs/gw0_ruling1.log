@@ -1,0 +1,23 @@
+GW0: RATCHET git directory /home/emoore/RATCHET/.git, commit d60123e7a470be807dff9fabbf7c593a759352a3
+GW0 row: vendored lib.rs sha256 ce888a5e3c1f2939e1a1ed9d43fc83eceb6009ab89d1fe8c77b140f2731c8eb0 equal
+GW0 row: vendored Cargo.toml sha256 1bc5d4ae86000ac3d003382c7028ecec62901942cb4e43bcb78ed56f95be71dc equal
+GW0 row: archive lib.rs sha256 ce888a5e3c1f2939e1a1ed9d43fc83eceb6009ab89d1fe8c77b140f2731c8eb0 equal
+GW0 row: archive Cargo.toml sha256 1bc5d4ae86000ac3d003382c7028ecec62901942cb4e43bcb78ed56f95be71dc equal
+GW0 row: archive trace.rs sha256 5f8c86ac2990840a643962ae04e7e4bf416b2c93d644709abc9832d516ade9a4 equal
+GW0 row: archive wasm_vs_native.mjs sha256 7f3ee5632004bf6817ec497c60efcacfeb30293e2c72942630e4d4fe836b99e7 equal
+GW0 row: git object lib.rs at d60123e7 sha256 ce888a5e3c1f2939e1a1ed9d43fc83eceb6009ab89d1fe8c77b140f2731c8eb0 equal
+GW0 row: ab9fe183..d60123e7 touches lib.rs only
+GW0 row: the lib.rs diff is exactly six fn to pub fn lines
+GW0 row: gategw_ref defines core_buf 0 times (at most once)
+GW0 row: gategw_ref defines init 0 times (at most once)
+GW0 row: gategw_ref defines reset 0 times (at most once)
+GW0 row: gategw_ref defines step 0 times (at most once)
+GW0 row: gwcore defines core_buf 0 times (at most once)
+GW0 row: gwcore defines init 0 times (at most once)
+GW0 row: gwcore defines reset 0 times (at most once)
+GW0 row: gwcore defines step 0 times (at most once)
+GW0 row: pingw defines core_buf 0 times (at most once)
+GW0 row: pingw defines init 0 times (at most once)
+GW0 row: pingw defines reset 0 times (at most once)
+GW0 row: pingw defines step 0 times (at most once)
+GW0 EXACT

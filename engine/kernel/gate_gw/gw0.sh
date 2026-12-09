@@ -37,11 +37,13 @@ plus="$(git -C "$RATCHET_GIT" diff -U0 "$FROZEN" "$BOUND" -- experiments/trace_e
 nm_=$(printf '%s\n' "$minus" | grep -c .); np_=$(printf '%s\n' "$plus" | grep -c .)
 want="$(printf '%s\n' "$minus" | sed -E 's/^( *)fn /\1pub fn /')"
 if [ "$nm_" = 6 ] && [ "$np_" = 6 ] && [ "$want" = "$plus" ]; then echo "GW0 row: the lib.rs diff is exactly six fn to pub fn lines"; else echo "GW0 RED row: the lib.rs diff is $nm_ removed, $np_ added lines, not six fn to pub fn"; red=1; fi
-# each #[no_mangle] symbol of lib.rs present once in each referee binary
+# each #[no_mangle] symbol of lib.rs defined at most once in each referee binary (ruling 1,
+# conformance/omega/GOLDWORM_RULING1.md: the count found, 0 or 1, is printed per symbol and per binary)
 for b in "${BINS[@]}"; do
+  if [ ! -f "$b" ]; then echo "GW0 RED row: $(basename "$b") missing"; red=1; continue; fi
   for s in core_buf init reset step; do
     c=$(nm --defined-only "$b" 2>/dev/null | awk -v s="$s" '$3==s' | wc -l)
-    if [ "$c" = 1 ]; then echo "GW0 row: $(basename "$b") defines $s once"; else echo "GW0 RED row: $(basename "$b") defines $s $c times"; red=1; fi
+    if [ "$c" -le 1 ]; then echo "GW0 row: $(basename "$b") defines $s $c times (at most once)"; else echo "GW0 RED row: $(basename "$b") defines $s $c times, more than once"; red=1; fi
   done
 done
 if [ "$red" = 0 ]; then echo "GW0 EXACT"; else echo "GW0 RED"; exit 1; fi

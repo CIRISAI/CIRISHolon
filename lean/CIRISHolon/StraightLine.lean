@@ -116,6 +116,8 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Real.Sqrt
 import Mathlib.Dynamics.PeriodicPts
 import Mathlib.Tactic
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Data.Matrix.Notation
 import CIRISHolon.Object
 import CIRISHolon.Locks
 import CIRISHolon.OffsetWalk
@@ -767,6 +769,86 @@ theorem adjoint_of_travel_then_read {A : Type} [Mul A] [StarMul A] (T R : A)
     (hT : star T = T) (hR : star R = R) : star (R * T) = T * R :=
   CIRISHolon.Locks.frame_reversed star (fun a b => star_mul a b) T R hT hR
 
+/-! ### The adjoint form of the two-sector read (paper 6, Prop. p:adj) -/
+
+/-- `σ = 2 √(p (1 - p))`. -/
+noncomputable def adjSigma (p : ℝ) : ℝ := 2 * Real.sqrt (p * (1 - p))
+/-- `v = (σ, -σ, γ)`, `γ = 2 p - 1`. -/
+noncomputable def adjV (p : ℝ) : Fin 3 → ℝ := ![adjSigma p, -adjSigma p, 2 * p - 1]
+/-- `u = (σ / 2, -σ / 2, γ)`. -/
+noncomputable def adjU (p : ℝ) : Fin 3 → ℝ := ![adjSigma p / 2, -adjSigma p / 2, 2 * p - 1]
+/-- The metric `G = diag(1, 1, 2)`. -/
+def adjG : Matrix (Fin 3) (Fin 3) ℝ := Matrix.diagonal ![1, 1, 2]
+/-- The read `R(λ) = 1 + (e^{-λ} - 1) v uᵀ`. -/
+noncomputable def adjR (p l : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+  1 + (Real.exp (-l) - 1) • Matrix.vecMulVec (adjV p) (adjU p)
+
+theorem adjSigma_sq (p : ℝ) (h0 : 0 ≤ p) (h1 : p ≤ 1) : adjSigma p ^ 2 = 4 * (p * (1 - p)) := by
+  rw [adjSigma, mul_pow, Real.sq_sqrt (mul_nonneg h0 (by linarith))]
+  norm_num
+
+/-- (a) `uᵀ v = 1`. -/
+theorem adj_uv (p : ℝ) (h0 : 0 ≤ p) (h1 : p ≤ 1) :
+    Matrix.dotProduct (adjU p) (adjV p) = 1 := by
+  have hs := adjSigma_sq p h0 h1
+  simp only [Matrix.dotProduct, Fin.sum_univ_three, adjU, adjV, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
+  linear_combination hs
+
+/-- `v uᵀ` is idempotent when `uᵀ v = 1`. -/
+theorem vecMulVec_mul_self {n : ℕ} (v u : Fin n → ℝ) :
+    Matrix.vecMulVec v u * Matrix.vecMulVec v u = Matrix.dotProduct u v • Matrix.vecMulVec v u := by
+  ext i j
+  simp only [Matrix.mul_apply, Matrix.vecMulVec_apply, Matrix.smul_apply, smul_eq_mul,
+    Matrix.dotProduct, Finset.sum_mul]
+  exact Finset.sum_congr rfl (fun k _ => by ring)
+
+/-- (a) The reads compose: `R(λ) R(μ) = R(λ + μ)`, and `R(0) = 1`. -/
+theorem adjR_mul (p : ℝ) (h0 : 0 ≤ p) (h1 : p ≤ 1) (l m : ℝ) :
+    adjR p l * adjR p m = adjR p (l + m) := by
+  have hM : Matrix.vecMulVec (adjV p) (adjU p) * Matrix.vecMulVec (adjV p) (adjU p)
+      = Matrix.vecMulVec (adjV p) (adjU p) := by
+    rw [vecMulVec_mul_self, adj_uv p h0 h1, one_smul]
+  simp only [adjR, add_mul, mul_add, one_mul, mul_one, Matrix.smul_mul, Matrix.mul_smul, hM,
+    smul_smul]
+  rw [neg_add, Real.exp_add, add_assoc, ← add_smul, ← add_smul]
+  congr 1
+  congr 1
+  ring
+
+theorem adjR_zero (p : ℝ) : adjR p 0 = 1 := by
+  simp [adjR]
+
+/-- (b) `G v = 2 u`. -/
+theorem adj_Gv (p : ℝ) : adjG.mulVec (adjV p) = (2 : ℝ) • adjU p := by
+  ext i
+  fin_cases i <;> simp [adjG, adjV, adjU, Matrix.mulVec_diagonal] <;> ring
+
+/-- (b) `R(λ)` is `G`-self-adjoint: `Rᵀ G = G R`. -/
+theorem adjR_self_adjoint (p l : ℝ) : Matrix.transpose (adjR p l) * adjG = adjG * adjR p l := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [adjR, adjG, adjV, adjU, Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal,
+      Matrix.one_apply, Matrix.vecMulVec_apply] <;> ring
+
+/-- (d) The count `t(y) = A + B` is kept by every read. -/
+theorem adjR_keeps_count (p l : ℝ) (y : Fin 3 → ℝ) :
+    (adjR p l).mulVec y 0 + (adjR p l).mulVec y 1 = y 0 + y 1 := by
+  simp [adjR, adjV, adjU, Matrix.mulVec, Matrix.dotProduct, Fin.sum_univ_three,
+    Matrix.add_apply, Matrix.one_apply, Matrix.vecMulVec_apply]
+  ring
+
+/-- (d) The read fixes every `y` with `uᵀ y = 0`, in particular `y = 0`. -/
+theorem adjR_fixes (p l : ℝ) (y : Fin 3 → ℝ) (hy : Matrix.dotProduct (adjU p) y = 0) :
+    (adjR p l).mulVec y = y := by
+  have hM : (Matrix.vecMulVec (adjV p) (adjU p)).mulVec y
+      = fun i => adjV p i * Matrix.dotProduct (adjU p) y := by
+    ext i
+    simp [Matrix.mulVec, Matrix.vecMulVec_apply, Matrix.dotProduct, Finset.mul_sum, mul_assoc]
+  rw [adjR, Matrix.add_mulVec, Matrix.one_mulVec, Matrix.smul_mulVec_assoc, hM, hy]
+  ext i
+  simp
+
 /-- What anyone can observe: every particle has an antiparticle.
 What is proved here: the travel of a frame is undone by its own mirror image, so
 the inverse of travel-then-read is the mirror image of read-then-travel, on both
@@ -929,6 +1011,34 @@ theorem charge_sums_vanish :
     (∑ w ∈ Finset.univ.filter
       (fun w : Word => Allowed w ∧ stepCount w ≠ 0 ∧ stepCount w ≠ 3), hyper12 w) = 0 := by
   decide
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 4000000 in
+/-- **The two anomaly conditions without the hypercharge** (paper 5, Thm. t:gen (c), (A5) and
+    (A6)). (A5): as many allowed words in the colour `3` (step count 2) as in `3̄` (step
+    count 1), six each. (A6): the weak doublets are the eight allowed words with isospin,
+    four doublets of two, an even number. -/
+theorem anomalies_A5_A6 :
+    (Finset.univ.filter (fun w : Word => Allowed w ∧ stepCount w = 2)).card = 6 ∧
+    (Finset.univ.filter (fun w : Word => Allowed w ∧ stepCount w = 1)).card = 6 ∧
+    (Finset.univ.filter (fun w : Word => Allowed w ∧ isospin4 w ≠ 0)).card = 2 * 4 ∧
+    Even 4 := by
+  refine ⟨by decide, by decide, by decide, ⟨2, rfl⟩⟩
+
+/-- Every bit flipped. -/
+def flipWord (w : Word) : Word := (!w.1, !w.2.1, !w.2.2.1, !w.2.2.2.1, !w.2.2.2.2)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 4000000 in
+/-- **The other parity carries the conjugate generation** (paper 5, Prop. p:odd). Flipping
+    every bit maps the allowed words onto the words of the other parity, negates the charge,
+    the weak isospin and the hypercharge, and sends the step count `m` to `3 - m`
+    (`3 ↔ 3̄`). -/
+theorem other_parity :
+    (∀ w : Word, Allowed (flipWord w) ↔ ¬ Allowed w) ∧
+    (∀ w : Word, charge6 (flipWord w) = -charge6 w ∧ isospin4 (flipWord w) = -isospin4 w ∧
+      hyper12 (flipWord w) = -hyper12 w ∧ stepCount (flipWord w) = 3 - stepCount w) := by
+  refine ⟨by decide, by decide⟩
 
 /-- What anyone can observe: matter comes in one fixed set of particles,
 repeated.
@@ -1281,6 +1391,21 @@ theorem vel_axis_sq (x : ℝ) (hx : Real.cos x ^ 2 ≠ 1) : vel x 1 ^ 2 = 1 := b
   simp only [mul_one, one_pow]
   exact div_self hne
 
+/-- **An axis wave moves at speed exactly `1` whatever the sign of the other two cosines.**
+    With `c = cos y cos z` and `c² = 1`, both `c = 1` (`vel_axis_sq`) and `c = -1`. -/
+theorem vel_axis_sq_of_sq (x c : ℝ) (hx : Real.cos x ^ 2 ≠ 1) (hc : c ^ 2 = 1) :
+    vel x c ^ 2 = 1 := by
+  have hle : Real.cos x ^ 2 ≤ 1 := Real.cos_sq_le_one x
+  have hne : 1 - Real.cos x ^ 2 ≠ 0 := sub_ne_zero.mpr (Ne.symm hx)
+  have e : (Real.cos x * c) ^ 2 = Real.cos x ^ 2 := by rw [mul_pow, hc, mul_one]
+  have h0 : 0 ≤ 1 - (Real.cos x * c) ^ 2 := by rw [e]; linarith
+  rw [vel_sq x c h0, e, hc, mul_one]
+  exact div_self hne
+
+/-- The case the other two cosines multiply to `-1`. -/
+theorem vel_axis_sq_neg (x : ℝ) (hx : Real.cos x ^ 2 ≠ 1) : vel x (-1) ^ 2 = 1 :=
+  vel_axis_sq_of_sq x (-1) hx (by norm_num)
+
 /-- What anyone can observe: heavy things move slower than light.
 What is proved here: the speed of a wave along an axis is the slope of the
 frame's phase in the momentum; the waves of period 3 and 6 of step 7 move at
@@ -1537,6 +1662,12 @@ theorem Phi_modeC : Phi modeC = 16 := by
   simp only [modeC_zero, modeC_one, modeC_two, Real.cos_neg, Real.cos_pi_div_two,
     Real.cos_pi_div_four, cos_three_quarter]
   linear_combination (-1 : ℝ) * sqrt_two_sq
+
+/-- **Step 3's hypothesis is met.** The mode `modeB` turns (`Phi = 16`), and its orbit
+    holds a third after one frame and two thirds after two. -/
+theorem step3_met : Phi modeB ≠ 0 ∧ orbitShare modeB 5 = 1 / 3 ∧ orbitShare modeB 10 = 2 / 3 := by
+  have h : Phi modeB ≠ 0 := by rw [Phi_modeB]; norm_num
+  exact ⟨h, orbitShare_five _ h, orbitShare_ten _ h⟩
 
 theorem Phi_modeA_ne : (16 - 4 * Real.sqrt 2 : ℝ) ≠ 0 := by
   have h := sqrt_two_lt_two

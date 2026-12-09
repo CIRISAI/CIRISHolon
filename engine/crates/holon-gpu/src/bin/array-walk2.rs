@@ -231,8 +231,31 @@ fn overlap(a: &[String]) -> i32 {
     0
 }
 
+/// Twin only, outside amendment 7's reads: a capture's own fired events with each (position, side, part)'s sequence
+/// rotated in time by a seeded offset. The runs of consecutive events are kept; their alignment with the walk is not.
+fn rotate(a: &[String]) -> i32 {
+    let ticks = ticks_for(&a[2]); let axis: i32 = if a[3] == "x" { 1 } else { 0 };
+    let fv = std::fs::read(&a[4]).unwrap();
+    let th = 45f64.to_radians(); let (c, s) = (th.cos(), th.sin());
+    let fire0 = |t: usize, k: usize, p: usize, side: usize| fv[idx(t, k, p, side)] != 0;
+    let own = twin(&ticks, c, s, axis, &fire0, false); let ro = reads(&own.rec, &own.right);
+    let mut out: Vec<[f64; 8]> = Vec::new();
+    for seed in 0..8u64 { let mut st = 0xB0A7_0000u64 + seed * 6151; let mut ev = vec![0u8; NEV];
+        for p in 0..NPOS { for side in 0..2 { for k in 0..2 { if !exchanges(&ticks, k, p, side) { continue; }
+            let off = (sm64(&mut st) % T as u64) as usize;
+            for t in 0..T { ev[idx((t + off) % T, k, p, side)] = fv[idx(t, k, p, side)]; }
+        } } }
+        let fr = |t: usize, k: usize, p: usize, side: usize| ev[idx(t, k, p, side)] != 0;
+        let r = twin(&ticks, c, s, axis, &fr, false); out.push(reads(&r.rec, &r.right));
+    }
+    for (i, n) in READ_NAMES.iter().enumerate() { let (lo, hi) = out.iter().fold((f64::INFINITY, f64::NEG_INFINITY), |(lo, hi), r| (lo.min(r[i]), hi.max(r[i])));
+        println!("ROTATE {n}: the capture {:.6e}; rotated {lo:.6e} to {hi:.6e}{}", ro[i], if ro[i] < lo || ro[i] > hi { " OUTSIDE" } else { "" }); }
+    0
+}
+
 fn main() {
     let a: Vec<String> = std::env::args().collect();
+    if a.len() >= 5 && a[1] == "rotate" { std::process::exit(rotate(&a)); }
     if a.len() >= 2 && a[1] == "spec" { std::process::exit(spec()); }
     if a.len() >= 7 && a[1] == "d0" { std::process::exit(d0(&a)); }
     if a.len() >= 5 && a[1] == "overlap" { std::process::exit(overlap(&a)); }

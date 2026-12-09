@@ -1,0 +1,30 @@
+# prereview_check over every file carrying a block, 2026-12-09
+== conformance/baryo/OVERSHOOT1_PREREG.md
+    - the draft names `engine/crates/holon-baryo/examples/overshoot1_run.rs`, which is not in the tree and is not declared in a new_files block (check d) [M-STALE-INSTRUMENT]
+    - the draft names `overshoot1_run.rs`, which is not in the tree and is not declared in a new_files block (check d) [M-STALE-INSTRUMENT]
+    note: branches: 4374 outcomes enumerated over 8 readings; the outcome space is the draft's own declaration and was not checked against its prose
+    note: 46 number(s) with a unit sit in a paragraph that names no existing file and are not in a numbers block: 1.2 K, 3.2 %, 1.9 %, 2.9 %, 0.6 %, 0.9 % ... (reported; refused only under --strict-numbers)
+exit 1
+== conformance/crystal/VACUUM_GAP1_PREREG_DRAFT.md
+PASSED   VACUUM_GAP1_PREREG_DRAFT.md  (its own arithmetic is consistent; this is not a review)
+    note: branches: 648 outcomes enumerated over 7 readings; the outcome space is the draft's own declaration and was not checked against its prose
+    note: 40 number(s) with a unit sit in a paragraph that names no existing file and are not in a numbers block: 0.14 %, 0.476 %, 0.408 %, 0.231 %, 0.178 %, 0.133 % ... (reported; refused only under --strict-numbers)
+exit 0
+== conformance/rank/STABFID6B_PREREG.md
+PASSED   STABFID6B_PREREG.md  (its own arithmetic is consistent; this is not a review)
+    note: branches: 16 outcomes enumerated over 3 readings; the outcome space is the draft's own declaration and was not checked against its prose
+    note: 2 number(s) with a unit sit in a paragraph that names no existing file and are not in a numbers block: 9.4 MB, 1.4 % (reported; refused only under --strict-numbers)
+exit 0
+== conformance/rank/STAB_ALIGN_AMENDMENT_2.md
+PASSED   STAB_ALIGN_AMENDMENT_2.md  (its own arithmetic is consistent; this is not a review)
+    note: branches: 4 outcomes enumerated over 2 readings; the outcome space is the draft's own declaration and was not checked against its prose
+exit 0
+== conformance/replace1/TIER_TREND0_PREREG_DRAFT.md
+PASSED   TIER_TREND0_PREREG_DRAFT.md  (its own arithmetic is consistent; this is not a review)
+    note: branches: 18 outcomes enumerated over 3 readings; the outcome space is the draft's own declaration and was not checked against its prose
+    note: 2 number(s) with a unit sit in a paragraph that names no existing file and are not in a numbers block: 293 K, 400 K (reported; refused only under --strict-numbers)
+exit 0
+== test_prereview_check.py
+pre-review checks exercised: 21  (planted bad drafts: 13)
+
+PASSED: the good draft passes; every planted defect is refused for its own reason; both drafts of 2026-11-23 are refused for what their reviewers found

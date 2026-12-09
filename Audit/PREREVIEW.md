@@ -77,9 +77,13 @@ its own reserve.
 
 ## Not wired into CI yet, on purpose
 
-No draft in the tree carries a block, so a blocking gate today would refuse all of them,
-which is refusing backward. To wire it, forward only, add to `engine/ci-gates.sh` beside
-gate 9c:
+When this was written no draft in the tree carried a block, so a blocking gate would have
+refused all of them, which is refusing backward. On 2026-12-09 five files carry one: four
+pass, and `conformance/baryo/OVERSHOOT1_PREREG.md` is refused on check d (it names
+`examples/overshoot1_run.rs`, not in the tree); the tool's own tests pass
+(`conformance/review_ledger/reruns/prereview_check.out`). The glob below sees only
+`*_PREREG_DRAFT*.md`, so it would not see OVERSHOOT-1, STABFID-6B or the STAB-ALIGN
+amendment. To wire it, forward only, add to `engine/ci-gates.sh` beside gate 9c:
 
 ```
 prev_fail=0; prev_seen=0

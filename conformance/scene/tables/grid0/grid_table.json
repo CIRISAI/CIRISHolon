@@ -4,7 +4,7 @@
   "year": "calendar year of the data; for fiscal-year or rolling-period figures the ending year, with the period in the note",
   "value": "always grams per kWh; original_value holds the figure as published when converted",
   "lb_to_g": 453.59237,
-  "read": "page = read on the publisher's own page or PDF; mirror = a copy not hosted by the publisher; summary = search summary only, not opened",
+  "read": "page = read on the publisher's own page or PDF; mirror = a copy not hosted by the publisher; summary = search summary only, not opened; dataset = read from the publisher's downloadable data file (GRID-1, GRID-1A)",
   "trust": "A = read at source, official or primary, recent; B = read at source but modelled, estimated or older; C = secondhand or summary only"
  },
  "rows": [

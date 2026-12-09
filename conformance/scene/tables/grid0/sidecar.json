@@ -2,8 +2,8 @@
  "reference": "GRID-0 (a table of priors)",
  "version": 4,
  "table": "grid_table.json",
- "bytes": 3467868,
- "sha256": "fd6ed588c8360abfb5c1ab9c55d0c11ae3c71012dc61f282ae674d877afb006f",
+ "bytes": 3467946,
+ "sha256": "54f567b6b90bd34f0a8db8f52c81931d2260a8e5fd133f7e9947531eecc4beef",
  "rows": 2827,
  "trust": {
   "B": 2694,
@@ -26,7 +26,7 @@
  "licences": "rows read from documents are facts quoted with their sources, each with its licence as read. The 2,556 rows with read = dataset (700 under GRID-1, 1,856 under GRID-1A) are an extract of Ember's database under CC BY 4.0 and are covered by the attribution block, not by 'facts quoted'",
  "holds_no_real_feature": "no person, household or building; places are countries, grid subregions, states and provinces",
  "datasets_not_fetched_needing_approval": "listed in SCOUT_GRID.md; the first (Ember Yearly Electricity Data, CC BY 4.0) would replace most trust-C country rows, the third (EPA eGRID2023 workbooks, public domain) would check the transcribed state rows",
- "changes": "version 2 (2026-11-12): wording only, no value changed. 42 fields carried a drafting mark ('[my reading ...]') that a consumer publishing the text verbatim would show; they now read '(the scout's reading ...)' or '(as summarised; the licence page was not read at source)'. Reported by the twin. Version 3 (2026-11-12): 700 rows added from Ember's yearly electricity data under GRID-1; four kinds of field added to version-2 rows by a frozen rule; no version-2 value changed.",
+ "changes": "version 2 (2026-11-12): wording only, no value changed. 42 fields carried a drafting mark ('[my reading ...]') that a consumer publishing the text verbatim would show; they now read '(the scout's reading ...)' or '(as summarised; the licence page was not read at source)'. Reported by the twin. Version 3 (2026-11-12): 700 rows added from Ember's yearly electricity data under GRID-1; four kinds of field added to version-2 rows by a frozen rule; no version-2 value changed. Version 4 wording (2026-12-09, GRID1_REVIEW F11): the table's conventions gain `read: dataset`; no row changed.",
  "attribution": {
   "creator": "Ember",
   "title": "Yearly electricity data – Global (CSV)",

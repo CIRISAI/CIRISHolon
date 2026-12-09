@@ -165,6 +165,11 @@ assert_no_sorry CIRISHolon.HeldPatterns.held_patterns_thirds
 assert_standard_axioms CIRISHolon.HeldPatterns.held_patterns_thirds
 assert_no_sorry CIRISHolon.Periods.periods_32
 assert_standard_axioms CIRISHolon.Periods.periods_32
+assert_no_sorry CIRISHolon.Antiparticle.cpt_readUnitary_iff
+assert_no_sorry CIRISHolon.Antiparticle.dilatedRead_bloch
+assert_no_sorry CIRISHolon.Antiparticle.antiparticle_frame_dilated
+assert_no_sorry CIRISHolon.Antiparticle.antiparticle_frame_channel
+assert_standard_axioms CIRISHolon.Antiparticle.antiparticle_frame_channel
 
 end Gate
 

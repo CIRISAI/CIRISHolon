@@ -3090,6 +3090,112 @@ pub fn polarization_l(list: &[Sub], field: FieldL, axis_q: usize, q: f64, o: &Po
     (c.value[0] / two_pi_3, c.value[1] / two_pi_3, c.boxes, c.capped)
 }
 
+// ---------------------------------------------------------------------------------------------------------------------
+// HAND-3: the read inside light's loop (`conformance/unify/HAND3_STAKE.md`; `lean/CIRISHolon/Contact.lean`)
+// ---------------------------------------------------------------------------------------------------------------------
+
+/// The read's strength: `delta` (the turn of the flavour vector about `z` for each unit of the list's `G`) and `h` (the read keeps
+/// `exp(-h)` of what lies across its axis), with the record's axis at 60 degrees from `z`.
+#[derive(Clone, Copy, Debug)]
+pub struct ReadOn {
+    pub delta: f64,
+    pub h: f64,
+}
+
+/// The list's turn of a mode over one application: `G(k) = sum over sub-steps of 1 - cos(2 alpha k_axis)` (for the beat this is
+/// `StraightLine.Phi`, `sum_a 4 (1 - cos k_a) + (1 - cos 2 k_a)`).
+pub fn turn_g(list: &[Sub], k: [f64; 3]) -> f64 {
+    list.iter().map(|s| 1.0 - (2.0 * s.alpha * k[s.axis]).cos()).sum()
+}
+
+/// One beat on a flavour vector, `Contact.beat`: the turn about `z` by `phi`, then the read about `n` with keep `exp(-h)`
+/// (`holon-closure/examples/nodes_read1.rs`, `mat`, with `chi` = 60 degrees).
+pub fn beat_matrix(phi: f64, h: f64) -> [[f64; 3]; 3] {
+    let chi = std::f64::consts::PI / 3.0;
+    let n = [chi.sin(), 0.0, chi.cos()];
+    let eps = (-h).exp();
+    let (c, s) = (phi.cos(), phi.sin());
+    let rz = [[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]];
+    let mut m = [[0.0f64; 3]; 3];
+    for i in 0..3 {
+        for j in 0..3 {
+            m[i][j] = (0..3).map(|l| ((1.0 - eps) * n[i] * n[l] + if i == l { eps } else { 0.0 }) * rz[l][j]).sum();
+        }
+    }
+    m
+}
+
+/// What a pair keeps, summed over the beats it lasts: `S(z) = sum_{t >= 0} c_1(t) c_2(t) z^t`, `c_i(t) = n . M_i^t n` the share of thing
+/// `i` still along the read's axis after `t` beats. In closed form `S = (n x n) . (1 - z M_1 x M_2)^{-1} (n x n)`, a 9 by 9 solve.
+/// With both things unturned `c = 1` and `S = 1 / (1 - z)`.
+pub fn pair_kept_sum(phi1: f64, phi2: f64, h: f64, z: C) -> C {
+    let chi = std::f64::consts::PI / 3.0;
+    let n = [chi.sin(), 0.0, chi.cos()];
+    let (m1, m2) = (beat_matrix(phi1, h), beat_matrix(phi2, h));
+    let mut a = [[C::ZERO; 10]; 9];
+    for i in 0..3 {
+        for j in 0..3 {
+            for l in 0..3 {
+                for m in 0..3 {
+                    let v = z.scale(-m1[i][l] * m2[j][m]);
+                    a[3 * i + j][3 * l + m] = if i == l && j == m { C::ONE + v } else { v };
+                }
+            }
+            a[3 * i + j][9] = C::new(n[i] * n[j], 0.0);
+        }
+    }
+    for c in 0..9 {
+        let p = (c..9).max_by(|&x, &y| a[x][c].norm2().partial_cmp(&a[y][c].norm2()).unwrap()).unwrap();
+        a.swap(c, p);
+        let d = a[c][c].inv();
+        for l in c..10 {
+            a[c][l] = a[c][l] * d;
+        }
+        for r in 0..9 {
+            if r != c {
+                let f = a[r][c];
+                for l in c..10 {
+                    let t = a[c][l];
+                    a[r][l] = a[r][l] - f * t;
+                }
+            }
+        }
+    }
+    let mut tot = C::ZERO;
+    for i in 0..3 {
+        for j in 0..3 {
+            tot = tot + a[3 * i + j][9].scale(n[i] * n[j]);
+        }
+    }
+    tot
+}
+
+/// HAND-3's integrand: [`pol_integrand_l`] with the read inside the loop. A contact makes two things, a hole at `k` and a particle at
+/// `k +- q`; each is turned and read every beat, and the pair counts at beat `t` by what both still keep. The between-band sum
+/// `1 / (lambda_l(k) - lambda_u(k +- q))` becomes `S(z) / lambda_l(k)` with `z = lambda_u(k +- q) / lambda_l(k)`. The within-band term is
+/// not a pair and is unchanged. With `delta = 0` every `S` is `1 / (1 - z)` and this is `pol_integrand_l`.
+pub fn pol_integrand_read(list: &[Sub], field: FieldL, q: [f64; 3], k: [f64; 3], rd: &ReadOn) -> [f64; 2] {
+    let o = PolPlant::default();
+    let b0 = band_l(list, k);
+    let phi0 = rd.delta * turn_g(list, k);
+    let mut tot = b0.pl.mul(pol_d2(list, field, q, k, &o)).tr();
+    let mut pff = C::ZERO;
+    for sg in [1.0f64, -1.0] {
+        let qs = [sg * q[0], sg * q[1], sg * q[2]];
+        let kq = add3(k, qs);
+        let bq = band_l(list, kq);
+        let out = pol_v1(list, field, qs, k, &o);
+        let back = pol_v1(list, field, neg3(qs), kq, &o);
+        let s = pair_kept_sum(phi0, rd.delta * turn_g(list, kq), rd.h, bq.lu * b0.ll.inv());
+        tot = tot + tr4(b0.pl, back, bq.pu, out) * s * b0.ll.inv();
+        if sg > 0.0 {
+            pff = tr4(b0.pl, back, bq.pl, out) * (b0.ll * bq.ll).inv();
+        }
+    }
+    let r = C::I * b0.ll.inv() * tot - C::I * pff;
+    [r.re, r.im]
+}
+
 #[cfg(test)]
 mod survey2_list_tests {
     //! Structure only (no integrals): sub-step counts, axes and weights per block, the labels in matrix order, the hop weight per axis

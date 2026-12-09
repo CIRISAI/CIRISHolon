@@ -53,3 +53,4 @@ import CIRISHolon.HeldPatterns
 import CIRISHolon.Periods
 import CIRISHolon.OrderBlind
 import CIRISHolon.Tower
+import CIRISHolon.Contact

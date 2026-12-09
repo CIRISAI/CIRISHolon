@@ -1,0 +1,13 @@
+grid 96: the cell holds 2202 points, volume 0.617367 (0.00249 of the zone); all of s > 0 is 0.52128 of the zone; largest |k_a| reached 0.5236 0.5236 0.5236 (pi = 3.1416)
+grid 144: the cell holds 7401 points, volume 0.614812 (0.00248 of the zone); all of s > 0 is 0.52195 of the zone; largest |k_a| reached 0.5236 0.5236 0.5236 (pi = 3.1416)
+grid 192: the cell holds 17602 points, volume 0.616876 (0.00249 of the zone); all of s > 0 is 0.52210 of the zone; largest |k_a| reached 0.5236 0.5236 0.5236 (pi = 3.1416)
+first s = 0 along axis 0: |k| = 0.523599
+first s = 0 along axis 1: |k| = 0.523599
+first s = 0 along axis 2: |k| = 0.523599
+first s = 0 along (1,1,1): |k| = 0.532785
+first s = 0 along (1,1,-1): |k| = 0.532434
+first s = 0 along (1,-1,1): |k| = 0.532434
+first s = 0 along (-1,1,1): |k| = 0.532434
+first s = 0 along (1,1,0): |k| = 0.530343
+node (+0.0000, +0.0000, +0.0000) pi is joined to the origin by a straight line inside s > 0
+1 of 36 nodes are joined to the origin by a straight line inside s > 0; nodes have s = +-1, so none lies on s = 0

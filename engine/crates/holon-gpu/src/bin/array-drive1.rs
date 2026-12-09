@@ -431,10 +431,11 @@ fn sweep(args: &[String]) -> i32 {
     writeln!(tsv).unwrap();
     let mut spec = std::io::BufWriter::new(std::fs::File::create(dir.join("spectra.f32")).unwrap());
     let mut steps = Vec::new();
-    let mut start_mark: u32 = if secs <= 6.5 { 72 } else { 66 };
+    // The price grid's thermal logs: a sustained 55 W load takes the card from 70 C to 73 C in 10 s and to 75 C in 60 s.
+    let mut start_mark: u32 = 72;
     for (k, &(f, occ)) in plan_steps.iter().enumerate() {
-        // the thermal mark: a 6 s step starts at or below 72 C and a longer one at or below 66 C; the mark drops by
-        // 3 C (to no lower than 55 C) each time a step ends at 83 C or above. Nothing polls the card inside a step.
+        // the thermal mark: a step starts at or below 72 C; the mark drops by 3 C (to no lower than 55 C) each time a
+        // step ends at 83 C or above. Nothing polls the card inside a step.
         let mut waited = 0u32;
         while nv.temperature().unwrap_or(0) > start_mark {
             std::thread::sleep(std::time::Duration::from_secs(5));

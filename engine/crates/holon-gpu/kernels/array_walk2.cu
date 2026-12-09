@@ -88,7 +88,7 @@ extern "C" __global__ void __launch_bounds__(1024, 1) walk2_run(
                 const size_t idx = ((size_t)(2 * t + (unsigned)k) * npos + p) * 2 + side;
                 fire[side] = mode == 1 ? (script[idx] != 0) : (w[side] > thr[((size_t)p * 2 + side) * 2 + k]);
                 turn[side] = fire[side];
-                if (plant == 4 && p == 9 && t == 200 && k == 0 && side == 0) { turn[side] = 1; fire[side] = 0; }  // a half-turn not recorded
+                if (plant == 4 && p == 9 && t == 201 && k == 0 && side == 0) { turn[side] = 1; fire[side] = 0; }  // a half-turn not recorded
                 if (plant == 5 && p == 11) turn[side] = 0;                                                        // a recorded event not applied
                 if (plant == 8 && p == 15) fire[side] = 0;                                                        // a fired bit that is not the decision
                 evw[idx] = w[side];

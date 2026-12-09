@@ -371,6 +371,7 @@ fn main() {
     println!("G-D-CONE: weight beyond the reachable cell on the card: {cone_card} entries");
     println!("G-D-FRONT: the card's hard front differs from SYNC's twin at {dfront} of {} ticks up to the arrival at the last cell (tick {arrive}); after it, at {dfront_after}", arrive + 1);
     println!("G-D-PLACED: {placed_n} of {NPOS}; plant P9 (one entry cleared) reads {}", placed_of(&plc9));
+    if plant == 4 { println!("P4 sector: the unplanted SYNC twin's weight at cell 144 after tick 201 is {:.6e}", sy.rec[201 * NCELL + 144]); }
     if !spec3.is_empty() { println!("{spec3}"); }
     println!("hard front: reaches the block at tick {}, its far side at {}, the last cell at {}", o(cross(&hc, b0)), o(cross(&hc, b1)), o(cross(&hc, NCELL - 1)));
     for (i, n) in READ_NAMES.iter().enumerate() {

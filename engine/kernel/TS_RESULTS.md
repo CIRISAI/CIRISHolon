@@ -177,3 +177,21 @@ What is still to be read on the device, and why none of it moves the letter: TSG
 83 C was stopped and is not a read), TP18 on TSG7, and TSG8's lane half. (a) needs TP17 caught; (d) reads TSG1 to TSG6 and the kernel
 and referee plants only. They are read and recorded here as the card allows. The letter moves to (a) only if the research lead
 restakes TP17 and every device gate and plant then reads green and caught.
+
+## TSG6's XR4 and XG4 on the certified kernel, read again (2026-12-09, ONE-READ-1's ruling on the order)
+
+The first XK0 (grace-sched 095446-e840ab, 2026-12-08, `tgt-ts/xk0.log`) printed `XK0 (xr4) (xg4) RED` and `XK0 (xr4) RED`, both
+carried by one line, L1's speed line LG5 (1,128 ns against 1,000 ns at load 12 to 14). The committed record above did not name XR4 or
+XG4. ONE-READ-1 amendment 7 (section 2.2) binds TSG6 part by part, so XK0 was run again on kernel
+`06805289f41893112783271144a4a70871bec4987170d4c1d6a8219a36e95a24` at `378a695f` (grace-sched 113258-bdbec4, load 2.2, 28 s; the
+output is `ts_runs/tsg6_xk0_rerun_2026-12-09.txt`):
+
+| part (SPEC_TS section 9, TSG6) | read |
+|---|---|
+| no import, no `memory.grow`, `(memory 910 910)` before and after | XK5 GREEN: imports 0, `memory.grow` 0, pages 910 before and after, module imports 0 |
+| every earlier tier's gate script in its recorded state on the joined kernel | `gate`, `1r`, `2`, `3`, `3n`, `4`, `l1`, `x` at rc 0 (`L1 kernel gates: PASS`), `3p` in its recorded branch (b) |
+| S1X's XR4 and XG4 green | `XK0 (xr4) (xg4) GREEN` and `XK0 (xr4) GREEN` |
+| every earlier pin byte-identical when regenerated | 14 pin and table files of XG4, lane M's `pinsx.json` and `d4_table_s1x.wat`, lane R's `pinsr.json` and `d5_table_s1x_r.wat`: byte-identical; 0 changed in git; lane R's XR1 5,540 of 5,540 calls as pinned |
+
+`XK0 GREEN`. The speed line LG5 passed on this quiet run; under the research lead's ruling of 2026-12-07 it is reported and decides
+nothing in either run.

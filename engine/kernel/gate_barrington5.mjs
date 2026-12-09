@@ -1,4 +1,4 @@
-// Tier B5 gate host for BARRINGTON-5 amendment 1 (conformance/omega/BARRINGTON5_AMEND1.md, 1219d529).
+// Tier B5 gate host for BARRINGTON-5 amendments 1 and 2 (conformance/omega/BARRINGTON5_AMEND1.md 1219d529, BARRINGTON5_AMEND2.md c07bf015).
 // K0 (+P-K0), K1 and K2 (+P-K1, P-K2, read from pinb5's JSON), K3 (+P-K3a, P-K3b), the stake's gates D0-D3 and plants
 // P-D0a..P-D3 from the tier's own records with the stake's bars, the stake's K-GATE, and one branch per line N1-N3.
 // Usage: node engine/kernel/gate_barrington5.mjs <b5_pins.json> [b5.wasm]
@@ -92,7 +92,7 @@ const runs = [
 const rec = {};
 const dig = {};
 const secs = {};
-let pk3a = false, pk3aDigest = '';
+let pk3a = false, pk3aDigest = '', pk3aF0 = NaN, pk3aF0Flipped = NaN, pk3aCarrier = false;
 for (const [name, fn] of runs) {
   const t0 = performance.now();
   const len = fn();
@@ -100,14 +100,18 @@ for (const [name, fn] of runs) {
   rec[name] = take(len);
   dig[name] = hex64(fnvWords(rec[name]));
   if (name === 'N1') {
-    // P-K3a: bit 0 of byte 8 of the RENT-CUT-1 state buffer (the 4,000-beat steady state), N1's record re-formed from it
+    // P-K3a (BARRINGTON5_AMEND2.md): bit 4 of byte 6 of the RENT-CUT-1 state buffer (the 4,000-beat steady state),
+    // the lowest exponent bit of mode 0's f_0 (the x component, weight sin(pi/3) in the read); N1's record re-formed from it.
     const u8 = new Uint8Array(X.memory.buffer);
     const rsav = X.b5_rsav();
-    u8[rsav + 8] ^= 0x01;
+    pk3aF0 = new Float64Array(X.memory.buffer, rsav, 1)[0];
+    pk3aCarrier = Math.abs(pk3aF0) > 1e-6;
+    u8[rsav + 6] ^= 0x10;
+    pk3aF0Flipped = new Float64Array(X.memory.buffer, rsav, 1)[0];
     const plen = X.b5_n1_from_saved();
     pk3aDigest = hex64(fnvWords(take(plen)));
-    pk3a = pk3aDigest !== pins.T_kernel.N1;
-    u8[rsav + 8] ^= 0x01;
+    pk3a = pk3aCarrier && pk3aDigest !== pins.T_kernel.N1;
+    u8[rsav + 6] ^= 0x10;
   }
 }
 
@@ -120,7 +124,7 @@ for (const name of pins.names) {
 }
 const k3 = k3Diff.length === 0;
 console.log(`K3  tier = T(kernel) on 14 records: ${k3 ? 'GREEN (0 differing digests)' : `RED (${k3Diff.length}: ${k3Diff.join(', ')})`}`);
-console.log(`P-K3a bit 0 of byte 8 of the RENT-CUT-1 state buffer flipped, N1 re-formed: ${pk3aDigest} vs ${pins.T_kernel.N1} -> ${pk3a ? 'CONVICTED' : 'FAILED (the flip leaves N1 bit for bit)'}`);
+console.log(`P-K3a (amendment 2) lowest exponent bit of mode 0's f_0 flipped (f_0 ${pk3aF0} -> ${pk3aF0Flipped}; carrier |f_0| > 1e-6: ${pk3aCarrier}), N1 re-formed: ${pk3aDigest} vs ${pins.T_kernel.N1} -> ${pk3a ? 'CONVICTED' : (pk3aCarrier ? 'FAILED (N1 unchanged)' : 'FAILED (carrier empty)')}`);
 let addTrap = false, mulTrap = false;
 try { X.b5_checked_add(0x7fffffffffffffffn, 1n); } catch (e) { addTrap = e instanceof WebAssembly.RuntimeError; }
 try { X.b5_checked_mul(1n << 32n, 1n << 32n); } catch (e) { mulTrap = e instanceof WebAssembly.RuntimeError; }

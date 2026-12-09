@@ -1,6 +1,6 @@
-# BARRINGTON-5 on kernel tier B5: results of amendment 1
+# BARRINGTON-5 on kernel tier B5: results of amendments 1 and 2
 
-Amendment: `BARRINGTON5_AMEND1.md` (`1219d529`). Stake: `BARRINGTON5_STAKE.md` (FROZEN `9d2e5a8b`). Referee results, not
+Amendments: `BARRINGTON5_AMEND1.md` (`1219d529`), `BARRINGTON5_AMEND2.md` (`c07bf015`, plant P-K3a replaced). Stake: `BARRINGTON5_STAKE.md` (FROZEN `9d2e5a8b`). Referee results, not
 rewritten: `BARRINGTON5_RESULTS.md` (`95871935`). Raw run: `BARRINGTON5_KERNEL_RUN.txt`.
 
 ## Finding
@@ -11,10 +11,12 @@ from the twin in platform mode equal the recorded referee's, 14 of 14. Kernel mo
 of the 32-grid (D1, P-D1a, P-D1b, N2). The largest move is `1.2e-14` on a trace of size `1e4`. Every staked bar sits
 between `1e-12` and `1e-8`, and the tier's verdicts are the referee's: 4 of 4 gates GREEN and 7 of 7 plants CONVICTED.
 
-Of the amendment's own plants, one fails as written. P-K3a flips bit 0 of byte 8 of the steady-state buffer, and N1's
-record comes out bit for bit unchanged. So under the amendment as frozen, the K-GATE does not pass, and lines N1 to N3 are
-**NOT READ** on the tier. This campaign does not resolve that; the question is at the end. The tier's own branch words for N1,
-N2 and N3 are all the stake's top branch, as on the referee. That is shown in the run and is not a read.
+The tier carries all three lines and fires the branch the referee recorded on each: **N1-TIER-SAME, N2-TIER-SAME,
+N3-TIER-SAME**. Under amendment 1 one plant was inert: P-K3a flipped the last bit of mode 0's `y` component, which the read
+axis `n = (sin chi, 0, cos chi)` weighs by zero, and N1's record came out unchanged, so the K-GATE did not pass and no line
+was read. Amendment 2, committed alone with every number already seen, moved the flip to the lowest exponent bit of mode 0's
+`x` component (`f_0 = 0.7033`, weight `sin(pi/3) = 0.866`). On the rerun it convicts (N1's digest `12eb49c76e8cb3b8`
+against `aa0336e74300f4c9`), the K-GATE passes, and the lines are read.
 
 N4, the barrier audit, is a reading of published theorems and computes nothing. It is not a line a tier carries.
 
@@ -35,11 +37,12 @@ N4, the barrier audit, is a reading of published theorems and computes nothing. 
 | K1 | GREEN | T(platform) = R on 14 of 14 records | P-K1: bit 0 of N1's first `f64` word | CONVICTED |
 | K2(a) | GREEN | 23,551 kernel-mode arguments listed (sin 10,013, cos 10,013, acos 3,521, exp 1, log2 3); worst sin/cos difference `1.11e-16` (bar `4e-16`); worst `1.0` ulp (bar `4`) | P-K2: one cosine in `[0.5, 1)` moved 8 ulp | CONVICTED (`8.88e-16 > 4e-16`) |
 | K2(b) | GREEN | census periods, kernel against platform: 0 of 32,768 differ | (P-K2 above) | |
-| K3 | GREEN | tier = T(kernel) on 14 of 14 records (0 differing digests) | P-K3a: bit 0 of byte 8 of the steady-state buffer, N1 re-formed | **FAILED**: N1's digest unchanged (`aa0336e74300f4c9`) |
+| K3 | GREEN | tier = T(kernel) on 14 of 14 records (0 differing digests) | P-K3a, amendment 1: bit 0 of byte 8 of the steady-state buffer, N1 re-formed | FAILED: N1's digest unchanged (`aa0336e74300f4c9`) |
+| | | | P-K3a, amendment 2: bit 4 of byte 6 (lowest exponent bit of mode 0's `f_0`, `0.7032783174441014 -> 1.4065566348882028`; carrier `|f_0| > 1e-6`) | CONVICTED: N1 `12eb49c76e8cb3b8` against `aa0336e74300f4c9` |
 | | | | P-K3b: checked `i64` add and multiply | CONVICTED (both trap) |
 
-Why P-K3a cannot convict. Byte 8 of the steady-state buffer is the last bit of `f[1]` of mode 0, which is `0.2157`, so the
-carrier is nonzero. The flip moves that one value by one ulp. Over the cut beat and the 1,000 held beats N1 forms from that
+Why amendment 1's P-K3a could not convict. Byte 8 of the steady-state buffer is the last bit of `f[1]` of mode 0, which is `0.2157`: nonzero,
+but in the `y` component, which the read weighs by `n_1 = 0`. The flip moves that one value by one ulp. Over the cut beat and the 1,000 held beats N1 forms from that
 state, rounding absorbs the change: the final state is byte for byte the unflipped one, and no record word moves. The probe
 in the run tried four flips. Byte 8 bit 0 and byte 0 bit 0 are erased, with 0 and 1 final-state bytes differing and 0 record
 words moving. Byte 15 bit 0 and byte 14 bit 7 each move 13 final-state bytes and record words 0 and 4 to 10, the branch word
@@ -65,11 +68,11 @@ The stake's own K-GATE holds on the tier: 4 of 4 GREEN and 7 of 7 CONVICTED.
 
 ## Lines N1 to N3
 
-| line | tier digest | T(kernel) | R | branch from the amendment's table |
+| line | tier digest | T(kernel) | R | branch (amendment 1's table, after amendment 2's rerun) |
 |---|---|---|---|---|
-| N1 | `aa0336e74300f4c9` | `aa0336e74300f4c9` | `aa0336e74300f4c9` | NOT READ (K-GATE: P-K3a) |
-| N2 | `5ccaeb5f9f3472e8` | `5ccaeb5f9f3472e8` | `31c92b59b511d6cf` | NOT READ (K-GATE: P-K3a) |
-| N3 | `d9c134f41aeb3354` | `d9c134f41aeb3354` | `d9c134f41aeb3354` | NOT READ (K-GATE: P-K3a) |
+| N1 | `aa0336e74300f4c9` | `aa0336e74300f4c9` | `aa0336e74300f4c9` | **N1-TIER-SAME** |
+| N2 | `5ccaeb5f9f3472e8` | `5ccaeb5f9f3472e8` | `31c92b59b511d6cf` | **N2-TIER-SAME** |
+| N3 | `d9c134f41aeb3354` | `d9c134f41aeb3354` | `d9c134f41aeb3354` | **N3-TIER-SAME** |
 
 N1 and N3 carry the same bits in all three parties: N1's record (RENT-CUT-1's 61,440 rotation angles, `exp(-0.02)`, three
 `log2`s) comes out the same in kernel mode as on the platform, and it is R's own. N2's record
@@ -91,9 +94,9 @@ Each line's branch word on the tier is `1`, the stake's top branch, as recorded 
 The tier's whole run takes 1.6 s in Node (each RENT-CUT-1 run of 5,001 held beats takes 0.3 s). The pin writer takes 12 s in
 Rust for R, T(platform) and T(kernel) together.
 
-## Question for the research lead
+## The two runs
 
-P-K3a as frozen cannot convict, because a one-ulp flip of one mode's state is erased by the held beats. The rules require a
-ruling or an amendment, committed alone and saying what was already seen, before the K-GATE can pass. The probe found
-flips that act: bit 0 of byte 15 of the same buffer, the lowest exponent bit of the same value, moves N1's digest and its
-branch word. Does the lead replace P-K3a with that flip by amendment and rerun the gate, or rule otherwise?
+1. Amendment 1's run: K0 to K3 GREEN, P-K3a FAILED, the K-GATE not passed, no line read (commit `5113435a`).
+2. Amendment 2's run, from fresh pins and a rebuild of `b5.wasm` byte-identical to the committed one: K0, K1, K2(a), K2(b), K3
+   GREEN; P-K0, P-K1, P-K2, P-K3a, P-K3b CONVICTED; D0 to D3 GREEN and P-D0a to P-D3 CONVICTED on the tier; the K-GATE passed;
+   N1, N2, N3 each `TIER-SAME`. The raw output of both runs is in `BARRINGTON5_KERNEL_RUN.txt`.

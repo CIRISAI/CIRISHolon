@@ -1,0 +1,100 @@
+kernel.wasm 488faa8aaea2e4f77d7a1d5f323349764bf65ac4e775610dcfe15e13c33ebf35; LANE W LETTER: (a), certified with the device (kernel 488faa8a, sxw PTX 270ec233), S1X_RESULTS.md "Lane W's outcome".; instrument 9d2bfc20 (frozen crate 2, engine/kernel/frozen/two_sector1/baryo); gates GREEN; FIRST-HEAT-3 G-A GREEN
+G0 = m_D^2 sin^2(beta)/m* = 1.39754e16 (m_D = 104.574, m* = 0.782187 meV); band [2.02450, 4.04901]
+decisive: K = 2.0245000: n* = 1.38879e4, kappa = 3.25146e-2, T* = 2.06759e16 GeV, residual 1.16e-5, roots 1, n_max = 7.4889e4, identity 2.2e-16
+decisive: g(2.02450) = 2.02450 T* - G0 = 2.7883e16; n* >= 1.24587e5: false; T* <= 6.90311e15: false
+grid K = 0.25000000: n* = 1.60639e2, kappa = 3.49692e-3, T* = 1.92246e17 GeV, residual 5.23e-6, roots 1, n_max = 8.0952e3, identity 2.2e-16; g = 3.4086e16
+grid K = 0.27273070: n* = 2.10049e2, kappa = 3.99872e-3, T* = 1.68121e17 GeV, residual 1.31e-5, roots 1, n_max = 9.2521e3, identity 7.8e-16; g = 3.1876e16
+grid K = 0.29752815: n* = 2.73309e2, kappa = 4.56128e-3, T* = 1.47386e17 GeV, residual 1.77e-5, roots 1, n_max = 1.0549e4, identity 0.0e0; g = 2.9876e16
+grid K = 0.32458025: n* = 3.53784e2, kappa = 5.18955e-3, T* = 1.29543e17 GeV, residual 1.77e-5, roots 1, n_max = 1.1998e4, identity 4.4e-16; g = 2.8072e16
+grid K = 0.35409200: n* = 4.55466e2, kappa = 5.88828e-3, T* = 1.14171e17 GeV, residual 1.52e-5, roots 1, n_max = 1.3611e4, identity 2.2e-16; g = 2.6452e16
+grid K = 0.38628704: n* = 5.83018e2, kappa = 6.66195e-3, T* = 1.00912e17 GeV, residual 9.54e-6, roots 1, n_max = 1.5398e4, identity 1.1e-16; g = 2.5005e16
+grid K = 0.42140935: n* = 7.41803e2, kappa = 7.51458e-3, T* = 8.94619e16 GeV, residual 3.48e-7, roots 1, n_max = 1.7369e4, identity 3.3e-16; g = 2.3725e16
+grid K = 0.45972508: n* = 9.37863e2, kappa = 8.44948e-3, T* = 7.95632e16 GeV, residual 1.27e-5, roots 1, n_max = 1.9533e4, identity 3.3e-16; g = 2.2602e16
+grid K = 0.50152458: n* = 1.17786e3, kappa = 9.46906e-3, T* = 7.09963e16 GeV, residual 2.34e-5, roots 1, n_max = 2.1897e4, identity 4.4e-16; g = 2.1631e16
+grid K = 0.54712460: n* = 1.46892e3, kappa = 1.05745e-2, T* = 6.35745e16 GeV, residual 2.31e-5, roots 1, n_max = 2.4465e4, identity 4.4e-16; g = 2.0808e16
+grid K = 0.59687072: n* = 1.81841e3, kappa = 1.17654e-2, T* = 5.71394e16 GeV, residual 8.84e-6, roots 1, n_max = 2.7236e4, identity 4.4e-16; g = 2.0129e16
+grid K = 0.65113988: n* = 2.23390e3, kappa = 1.30404e-2, T* = 5.15526e16 GeV, residual 2.73e-5, roots 1, n_max = 3.0209e4, identity 7.8e-16; g = 1.9593e16
+grid K = 0.71034336: n* = 2.72257e3, kappa = 1.43963e-2, T* = 4.66974e16 GeV, residual 7.81e-6, roots 1, n_max = 3.3374e4, identity 0.0e0; g = 1.9196e16
+grid K = 0.77492978: n* = 3.29052e3, kappa = 1.58268e-2, T* = 4.24766e16 GeV, residual 2.08e-5, roots 1, n_max = 3.6719e4, identity 4.4e-16; g = 1.8941e16
+grid K = 0.84538858: n* = 3.94197e3, kappa = 1.73228e-2, T* = 3.88084e16 GeV, residual 4.47e-6, roots 1, n_max = 4.0224e4, identity 1.1e-16; g = 1.8833e16
+grid K = 0.92225369: n* = 4.67983e3, kappa = 1.88745e-2, T* = 3.56178e16 GeV, residual 1.74e-5, roots 1, n_max = 4.3861e4, identity 2.2e-16; g = 1.8873e16
+grid K = 1.0061076: n* = 5.50421e3, kappa = 2.04695e-2, T* = 3.28424e16 GeV, residual 1.86e-5, roots 1, n_max = 4.7597e4, identity 2.2e-16; g = 1.9068e16
+grid K = 1.0975857: n* = 6.41010e3, kappa = 2.20898e-2, T* = 3.04334e16 GeV, residual 1.77e-5, roots 1, n_max = 5.1389e4, identity 1.1e-16; g = 1.9428e16
+grid K = 1.1973813: n* = 7.39111e3, kappa = 2.37200e-2, T* = 2.83418e16 GeV, residual 5.95e-6, roots 1, n_max = 5.5189e4, identity 3.3e-16; g = 1.9961e16
+grid K = 1.3062506: n* = 8.43375e3, kappa = 2.53379e-2, T* = 2.65321e16 GeV, residual 9.00e-6, roots 1, n_max = 5.8940e4, identity 2.2e-16; g = 2.0682e16
+grid K = 1.4250186: n* = 9.52219e3, kappa = 2.69233e-2, T* = 2.49697e16 GeV, residual 6.99e-6, roots 1, n_max = 6.2580e4, identity 4.4e-16; g = 2.1607e16
+grid K = 1.5545853: n* = 1.06340e4, kappa = 2.84518e-2, T* = 2.36284e16 GeV, residual 1.58e-5, roots 1, n_max = 6.6042e4, identity 1.1e-16; g = 2.2757e16
+grid K = 1.6959326: n* = 1.17461e4, kappa = 2.99025e-2, T* = 2.24820e16 GeV, residual 1.60e-5, roots 1, n_max = 6.9280e4, identity 3.3e-16; g = 2.4153e16
+grid K = 1.8501316: n* = 1.28284e4, kappa = 3.12498e-2, T* = 2.15127e16 GeV, residual 5.85e-6, roots 1, n_max = 7.2231e4, identity 7.8e-16; g = 2.5826e16
+grid K = 2.0183507: n* = 1.38535e4, kappa = 3.24743e-2, T* = 2.07016e16 GeV, residual 1.21e-5, roots 1, n_max = 7.4806e4, identity 0.0e0; g = 2.7808e16
+grid K = 2.0245000: n* = 1.38879e4, kappa = 3.25146e-2, T* = 2.06759e16 GeV, residual 1.16e-5, roots 1, n_max = 7.4889e4, identity 2.2e-16; g = 2.7883e16
+grid K = 2.2018649: n* = 1.47929e4, kappa = 3.35573e-2, T* = 2.00335e16 GeV, residual 1.26e-5, roots 1, n_max = 7.6944e4, identity 5.6e-16; g = 3.0136e16
+grid K = 2.4000000: n* = 1.56111e4, kappa = 3.44728e-2, T* = 1.95014e16 GeV, residual 1.06e-5, roots 1, n_max = 7.8578e4, identity 2.2e-16; g = 3.2828e16
+grid K = 2.4020646: n* = 1.56186e4, kappa = 3.44811e-2, T* = 1.94967e16 GeV, residual 1.05e-5, roots 1, n_max = 7.8592e4, identity 3.3e-16; g = 3.2857e16
+grid K = 2.6204671: n* = 1.63086e4, kappa = 3.52345e-2, T* = 1.90798e16 GeV, residual 1.25e-7, roots 1, n_max = 7.9709e4, identity 2.2e-16; g = 3.6023e16
+grid K = 2.8587274: n* = 1.68462e4, kappa = 3.58105e-2, T* = 1.87729e16 GeV, residual 7.37e-6, roots 1, n_max = 8.0271e4, identity 2.2e-16; g = 3.9691e16
+grid K = 2.8642000: n* = 1.68562e4, kappa = 3.58212e-2, T* = 1.87673e16 GeV, residual 7.48e-6, roots 1, n_max = 8.0277e4, identity 6.7e-16; g = 3.9778e16
+grid K = 3.1186510: n* = 1.72214e4, kappa = 3.62072e-2, T* = 1.85673e16 GeV, residual 1.05e-5, roots 1, n_max = 8.0266e4, identity 5.6e-16; g = 4.3929e16
+grid K = 3.4000000: n* = 1.74307e4, kappa = 3.64265e-2, T* = 1.84555e16 GeV, residual 1.10e-5, roots 1, n_max = 7.9716e4, identity 6.7e-16; g = 4.8773e16
+grid K = 3.4022075: n* = 1.74316e4, kappa = 3.64275e-2, T* = 1.84550e16 GeV, residual 1.10e-5, roots 1, n_max = 7.9711e4, identity 2.2e-16; g = 4.8812e16
+grid K = 3.7115458: n* = 1.74816e4, kappa = 3.64797e-2, T* = 1.84286e16 GeV, residual 1.08e-5, roots 1, n_max = 7.8772e4, identity 0.0e0; g = 5.4423e16
+grid K = 4.0490100: n* = 1.73826e4, kappa = 3.63763e-2, T* = 1.84809e16 GeV, residual 1.04e-5, roots 1, n_max = 7.7358e4, identity 2.2e-16; g = 6.0854e16
+grid: 37 points, 37 read
+beside: K T* decreases from K = 0.250000 to 0.272731
+beside: K T* decreases from K = 0.272731 to 0.297528
+beside: K T* decreases from K = 0.297528 to 0.324580
+beside: K T* decreases from K = 0.324580 to 0.354092
+beside: K T* decreases from K = 0.354092 to 0.386287
+beside: K T* decreases from K = 0.386287 to 0.421409
+beside: K T* decreases from K = 0.421409 to 0.459725
+beside: K T* decreases from K = 0.459725 to 0.501525
+beside: K T* decreases from K = 0.501525 to 0.547125
+beside: K T* decreases from K = 0.547125 to 0.596871
+beside: K T* decreases from K = 0.596871 to 0.651140
+beside: K T* decreases from K = 0.651140 to 0.710343
+beside: K T* decreases from K = 0.710343 to 0.774930
+beside: K T* decreases from K = 0.774930 to 0.845389
+identity at 38 read points: worst relative 7.77e-16 (bar 1e-9): holds
+K T* at K = 0.25000000: 4.80614e16
+K T* at K = 0.27273070: 4.58518e16
+K T* at K = 0.29752815: 4.38514e16
+K T* at K = 0.32458025: 4.20470e16
+K T* at K = 0.35409200: 4.04269e16
+K T* at K = 0.38628704: 3.89808e16
+K T* at K = 0.42140935: 3.77001e16
+K T* at K = 0.45972508: 3.65772e16
+K T* at K = 0.50152458: 3.56064e16
+K T* at K = 0.54712460: 3.47832e16
+K T* at K = 0.59687072: 3.41049e16
+K T* at K = 0.65113988: 3.35680e16
+K T* at K = 0.71034336: 3.31712e16
+K T* at K = 0.77492978: 3.29164e16
+K T* at K = 0.84538858: 3.28081e16
+K T* at K = 0.92225369: 3.28487e16
+K T* at K = 1.0061076: 3.30430e16
+K T* at K = 1.0975857: 3.34032e16
+K T* at K = 1.1973813: 3.39359e16
+K T* at K = 1.3062506: 3.46576e16
+K T* at K = 1.4250186: 3.55823e16
+K T* at K = 1.5545853: 3.67323e16
+K T* at K = 1.6959326: 3.81280e16
+K T* at K = 1.8501316: 3.98014e16
+K T* at K = 2.0183507: 4.17830e16
+K T* at K = 2.0245000: 4.18583e16
+K T* at K = 2.2018649: 4.41110e16
+K T* at K = 2.4000000: 4.68034e16
+K T* at K = 2.4020646: 4.68323e16
+K T* at K = 2.6204671: 4.99981e16
+K T* at K = 2.8587274: 5.36667e16
+K T* at K = 2.8642000: 5.37534e16
+K T* at K = 3.1186510: 5.79048e16
+K T* at K = 3.4000000: 6.27486e16
+K T* at K = 3.4022075: 6.27876e16
+K T* at K = 3.7115458: 6.83985e16
+K T* at K = 4.0490100: 7.48295e16
+K T* across the band [2.02450, 4.04901] (12 read points): increasing at every step; on the whole grid [0.25, 4.04901]: does not rise on [0.250000, 0.272731], [0.272731, 0.297528], [0.297528, 0.324580], [0.324580, 0.354092], [0.354092, 0.386287], [0.386287, 0.421409], [0.421409, 0.459725], [0.459725, 0.501525], [0.501525, 0.547125], [0.547125, 0.596871], [0.596871, 0.651140], [0.651140, 0.710343], [0.710343, 0.774930], [0.774930, 0.845389]
+g's least read value on the band: 2.7883e16 at K = 2.02450
+one-root decision: not taken (amendment 3: G-MONO red); for the record g(2.02450) > 0 (G-MONO red); the grid's reading: RJ-MISS-HIGH
+BRANCH RJ-MISS-HIGH (decided by the grid)
+MISS-HIGH: keeping the join at tan beta 50 needs the coupling raised by (2.02450 m* T*(2.02450)/sin^2 beta)^(1/2)/104.574 = 1.731
+beside, deciding nothing (not the stake's line, which is owed with R7): m_D = 98.71 GeV with the tan beta 50 reader: g's sign changes on the grid nowhere, not bisected

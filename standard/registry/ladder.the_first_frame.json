@@ -1,0 +1,86 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "ladder.the_first_frame",
+  "name": "the first frame",
+  "plain": "The first frame's state as RIPPLES-1 (C6, line R) and RIPPLES-2 (line L) stake it, one seeded realisation computed live: nested blocks of 3^j cells, each read once when the tripling cone closes over it (tier j at frame j) and pushed up or down; the slab is a slice, each square the exact mean of the field over its cells. Every tier adds the same: forced by the closure price's fixed point. Right half: white noise, the most the Pauli cap allows a smooth start (Ripples.lean). The ripples' size is owed (campaign 122).",
+  "status": "simulated",
+  "standing": "rung",
+  "carrier": {
+    "state": "the first frame's state as the frozen ripple stakes give it: nested blocks of 3, 9, 27 and more cells on a side, each read once when light's tripling cone closes over it and pushed up or down, the same size at every tier; drawn as one slice, each square the exact mean of the field over its cells, beside a smooth start's white noise",
+    "unit_log10_m": -35
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/first.rs"
+  },
+  "below": [
+    {
+      "id": "ladder.one_cell",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "conformance/omega/RIPPLES1_STAKE.md",
+      "note": "candidate C6, the ladder of blocks, and line R, the wiggle of each staked window at P-FACTOR 3 (W-SHARP 0.281, W-GAUSS 0.184, W-POISSON 0.0265, W-ROOT 5.3e-4)"
+    },
+    {
+      "path": "conformance/omega/RIPPLES1_AMEND1.md",
+      "note": "the factor 3 from the beat's three directions"
+    },
+    {
+      "path": "conformance/omega/RIPPLES2_STAKE.md",
+      "note": "line L: P-TRIPLE (reach (3^n - 1)/2 after frame n, so tier j closes at frame j), P-READ and P-SIZE (one two-valued push per block, one size every tier)"
+    },
+    {
+      "path": "lean/CIRISHolon/Ripples.lean",
+      "note": "pauli_cap_every_k and delta_sq_cap: a smooth state is capped at white noise; mixture_split: only the spread between blocks escapes the cap"
+    }
+  ],
+  "views": [
+    {
+      "id": "picture",
+      "reads": "the rung's marks at the zoom's metres per pixel"
+    }
+  ],
+  "reads": [
+    {
+      "id": "picture/holon_draw",
+      "readers": [
+        {
+          "id": "holon_draw",
+          "kind": "renderer",
+          "budget": {
+            "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
+            "bound": 1.0,
+            "unit": "px"
+          },
+          "reads": [
+            "picture"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
+  "draw": {
+    "rung": "the first frame",
+    "marks": [
+      "quad"
+    ],
+    "span_z": [
+      -35.45,
+      -33.9
+    ],
+    "join_below": "cut",
+    "join_above": "cut",
+    "label": "simulated live"
+  }
+}

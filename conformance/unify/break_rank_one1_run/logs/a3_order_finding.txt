@@ -1,0 +1,46 @@
+L 12: k over (2 pi / L) Z^3, every component over [0, 8 pi): 110592 points; largest |q0| 1.000e0; points with 1e-12 < |q0| < 1 - 1e-12 (neither a half-turn nor on the cone): 0
+L 9: k over (2 pi / L) Z^3, every component over [0, 8 pi): 46656 points; largest |q0| 1.000e0; points with 1e-12 < |q0| < 1 - 1e-12 (neither a half-turn nor on the cone): 34560
+L 6: k over (2 pi / L) Z^3, every component over [0, 8 pi): 13824 points; largest |q0| 1.000e0; points with 1e-12 < |q0| < 1 - 1e-12 (neither a half-turn nor on the cone): 0
+L 12: 1296 modes off the cone, x 24 copies q: largest |q0| 2.220e-14
+L 9: 540 modes off the cone, x 18 copies q: largest |q0| 1.000e0
+L 12 mode 7 random(-1) x
+  F_BA at beats 8, 32, 63: 9.914564747757426e-1 9.690401771701955e-1 9.408815821238701e-1
+  max |F_AB - F_BA| 1.029e-10; max |F_AB(U) - F_BA(U dag)| 1.029e-10; ||RHO_AB - RHO_BA||_F at the end 2.895e-5
+L 12 mode 7 random(-1) n
+  F_BA at beats 8, 32, 63: 9.914564747757426e-1 9.690401771701955e-1 9.408815821238701e-1
+  max |F_AB - F_BA| 1.029e-10; max |F_AB(U) - F_BA(U dag)| 1.029e-10; ||RHO_AB - RHO_BA||_F at the end 2.895e-5
+L 12 mode 7 random(-1) r
+  F_BA at beats 8, 32, 63: 9.914449990041940e-1 9.689972305065155e-1 9.408815821711527e-1
+  max |F_AB - F_BA| 7.364e-11; max |F_AB(U) - F_BA(U dag)| 7.364e-11; ||RHO_AB - RHO_BA||_F at the end 2.895e-5
+L 12 mode 300 random(-1) x
+  F_BA at beats 8, 32, 63: 9.914564849851563e-1 9.690400926391693e-1 9.408813697426470e-1
+  max |F_AB - F_BA| 9.992e-16; max |F_AB(U) - F_BA(U dag)| 1.110e-15; ||RHO_AB - RHO_BA||_F at the end 9.948e-6
+L 12 mode 300 random(-1) n
+  F_BA at beats 8, 32, 63: 9.914564849851563e-1 9.690400926391693e-1 9.408813697426470e-1
+  max |F_AB - F_BA| 1.110e-15; max |F_AB(U) - F_BA(U dag)| 1.110e-15; ||RHO_AB - RHO_BA||_F at the end 9.948e-6
+L 12 mode 300 random(-1) r
+  F_BA at beats 8, 32, 63: 9.914449957664612e-1 9.689972285925786e-1 9.408813697426468e-1
+  max |F_AB - F_BA| 5.551e-16; max |F_AB(U) - F_BA(U dag)| 5.551e-16; ||RHO_AB - RHO_BA||_F at the end 9.952e-6
+L 12 mode 901 random(-1) x
+  F_BA at beats 8, 32, 63: 9.914569957168557e-1 9.690371587073805e-1 9.408809641921920e-1
+  max |F_AB - F_BA| 1.033e-10; max |F_AB(U) - F_BA(U dag)| 1.033e-10; ||RHO_AB - RHO_BA||_F at the end 2.895e-5
+L 12 mode 901 random(-1) n
+  F_BA at beats 8, 32, 63: 9.914569957168557e-1 9.690371587073805e-1 9.408809641921920e-1
+  max |F_AB - F_BA| 1.033e-10; max |F_AB(U) - F_BA(U dag)| 1.033e-10; ||RHO_AB - RHO_BA||_F at the end 2.895e-5
+L 12 mode 901 random(-1) r
+  F_BA at beats 8, 32, 63: 9.914444826943056e-1 9.689982285677773e-1 9.408809641449571e-1
+  max |F_AB - F_BA| 7.225e-11; max |F_AB(U) - F_BA(U dag)| 7.225e-11; ||RHO_AB - RHO_BA||_F at the end 2.894e-5
+L 9 mode 7 random(-1) x
+  F_BA at beats 8, 32, 63: 9.885850252338699e-1 9.588215212420380e-1 9.219882930528612e-1
+  max |F_AB - F_BA| 2.620e-8; max |F_AB(U) - F_BA(U dag)| 6.751e-5; ||RHO_AB - RHO_BA||_F at the end 1.970e-5
+L 9 mode 7 random(-1) n
+  F_BA at beats 8, 32, 63: 9.885963947016225e-1 9.588865468321566e-1 9.219523126589120e-1
+  max |F_AB - F_BA| 2.252e-8; max |F_AB(U) - F_BA(U dag)| 6.753e-5; ||RHO_AB - RHO_BA||_F at the end 1.963e-5
+L 12 mode 7 static 0
+  max |F_AB - F_BA| 8.882e-16; max |F_AB(U) - F_BA(U dag)| 8.882e-16; ||RHO_AB - RHO_BA||_F at the end 5.510e-5
+L 12 mode 7 AS1
+  max |F_AB - F_BA| 8.882e-16; max |F_AB(U) - F_BA(U dag)| 8.882e-16; ||RHO_AB - RHO_BA||_F at the end 5.101e-5
+L 12 mode 300 static 0
+  max |F_AB - F_BA| 8.882e-16; max |F_AB(U) - F_BA(U dag)| 7.772e-16; ||RHO_AB - RHO_BA||_F at the end 4.502e-5
+L 12 mode 300 AS1
+  max |F_AB - F_BA| 9.992e-16; max |F_AB(U) - F_BA(U dag)| 9.992e-16; ||RHO_AB - RHO_BA||_F at the end 5.101e-5

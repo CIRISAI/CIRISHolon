@@ -1,0 +1,67 @@
+=== BARRINGTON-4: EXACT COMPLEXITY PLACEMENT ACROSS SIX RESOURCE REGIMES ===
+Instrument of record: Rust exact referee (holon_closure::barrington4_ref)
+
+--- PHASE 1: GATES C0-C5 AND PLANTED FAULTS P-C0-P-C5 ---
+Gate C0 (R1 finite-group BFS & unitarity): GREEN (|Q_8|=Some(8), |2O|=Some(48), valid=((true, true, true),(true, true, true)))
+  Plant P-C0 (add x=U(0,0,2) to cap-60 BFS): CONVICTED (o2_order=None)
+Gate C1 (R2 Choi CP & TP at e=29/35): GREEN (tr_err=0.000e0, tp_err=0.000e0, herm_err=0.000e0, min_eig=0.000000e0)
+  Plant P-C1 (non-CP diag(0.5, 1, 1)): CONVICTED (tr_err=0.000e0, tp_err=0.000e0, min_eig=-0.125000)
+Gate C2 (R3 bath POVM & Aaronson n=4): GREEN (z_err=0.000e0, y_err=2.220e-16, pz_err=1.110e-16, P_post_no=0.000000e0, P_post_yes=0.500000)
+  Plant P-C2a (K_1 -> 2 K_1 at g_S1R(16,0)): CONVICTED (z_complete_err=0.257143)
+  Plant P-C2b (drop |0^n> projection at n=4): CONVICTED (P_post_no=0.984615, P_post_yes=0.984615)
+Gate C3 (R4 SU(2) unitarity, det & dispersion trace): GREEN (u_err=6.661e-16, det_err=6.661e-16, tr_err=4.441e-16)
+  Plant P-C3 (drop second S_1(1)): CONVICTED (u_err=6.661e-16, det_err=6.661e-16, tr_err=1.630986)
+Gate C4 (R5 exact i64 J_3 & additive Q_tot=1/3 mult): GREEN (J^2==3J: true, tr=3, v1=[0, 0, 0], v2=[0, 0, 0], mult=2)
+  Plant P-C4 (replace J_3 by 3 I_3): CONVICTED (tr=9, v1=[3, -3, 0], v2=[3, 3, -6])
+Gate C5 (R6 Walk3 norm & reach at T=4): GREEN (norm_err=0.000e0, reach=8 half-cells)
+  Plant P-C5 (freeze Walk3 at T=0): CONVICTED (reach=0 half-cells)
+
+ALL 6 GATES GREEN AND 7/7 PLANTED SUB-FAULTS CONVICTED -> PROCEEDING TO STAKED READS
+
+--- PHASE 2: STAKED READS R1-R6 ---
+LINE R1 (external 1-thing frames):
+  full 4-grid derived series (Q_8, ACC^0[2]): [8, 2, 1]
+  axis-only 8-grid <a,y,u4> derived series (2O, ACC^0[6]): [48, 24, 8, 2, 1]
+  full 8-grid U(4,4,4): tr.e=1, inf_cap60=true
+  32-grid w=y x y^-1 x: tr.e=1, [w, c w c^-1]!=I: true
+  BRANCH: R1-NC1-AND-ACC0
+LINE R2 (walk + read CPTP channel -> BQP):
+  Choi max eig err over e in {0,0.5,29/35,1}: 3.331e-16, min_eig=-2.775558e-17
+  Stinespring 4q partial trace vs 2q mixed max diff: 9.142e-17
+  Trace-distance contraction: 16/16 contracted (16 strictly), max_violation=0.000e0
+  BRANCH: R2-BQP-EXACT
+LINE R3 (read outcomes vs postselection: Born BQP vs PostBQP=PP):
+  Z-basis state-independence max err: 1.110e-16
+  Y-basis POVM exact formula max err: 2.220e-16
+  Aaronson gadget n=4: NO(s=N/2) P_post=0.000e0 P_Born=7.81250000e-3 | YES(s=N/2+1) P_post=0.500000000000 P_Born=1.56250000e-2 (exact=1.56250000e-2, err=1.388e-17)
+  Aaronson gadget n=6: NO(s=N/2) P_post=0.000e0 P_Born=4.88281250e-4 | YES(s=N/2+1) P_post=0.500000000000 P_Born=9.76562500e-4 (exact=9.76562500e-4, err=3.253e-18)
+  Aaronson gadget n=8: NO(s=N/2) P_post=0.000e0 P_Born=3.05175781e-5 | YES(s=N/2+1) P_post=0.500000000000 P_Born=6.10351562e-5 (exact=6.10351562e-5, err=8.538e-19)
+  BRANCH: R3-MEASUREMENT-ONLY-BQP
+LINE R4 (2,048 cuts & coarsest cut -> BQP / <= BQP/poly):
+  64/64 midpoint momenta 5 cyclic starts max conjugacy err: 6.474e-16
+  64/64 midpoint momenta 5 cyclic starts max trace err: 5.551e-16
+  64/64 genuine cuts: F_6 max err=3.511e-16, F_7 max err=3.511e-16
+  BRANCH: R4-BQP-CONSTANT-CUTS
+LINE R5 (rank-1 J_3 & exact thirds -> TC^0 / U(1)^3 / ACC^0[3] / encoded BQP):
+  J_3 exact i64 checks: true
+  Single-particle U(1)^3 comm err=0.000e0, Z_3 order-3 err=1.554e-15, nontrivial=true
+  Additive Q_tot=1/3 mult=2, [U_exch,Q]=0.000e0, [U_ph,Q]=0.000e0, Q_tot,4(logical)-2/3=0.000e0
+  Logical SU(2) density: tr(w_L).e=1, noncomm=true, Makhlin (G1=0:true, G2=1:true)
+  BRANCH: R5-RANK1-TC0-THIRDS-ENCODED-BQP
+LINE R6 (speed-limit light cone vs NC/AC -> Omega(n^(1/D)), QNC^0 at const T):
+  Walk3 (cycle=false, T=4): norm_err=0.000e0, reach=8 half-cells (4 cells)
+  d=1 cells (2d=2 half-cells): ||psi(32,32,32)||_2 = 0.000000000000e0
+  d=2 cells (2d=4 half-cells): ||psi(32,32,32)||_2 = 2.187500000000e-1
+  d=3 cells (2d=6 half-cells): ||psi(32,32,32)||_2 = 0.000000000000e0
+  d=4 cells (2d=8 half-cells): ||psi(32,32,32)||_2 = 7.031250000000e-2
+  d=5 cells (2d=10 half-cells): ||psi(32,32,32)||_2 = 0.000000000000e0
+  d=6 cells (2d=12 half-cells): ||psi(32,32,32)||_2 = 0.000000000000e0
+  BRANCH: R6-LIGHTCONE-POLY-BOUND
+
+=== SUMMARY OF BRANCHES ===
+R1: R1-NC1-AND-ACC0
+R2: R2-BQP-EXACT
+R3: R3-MEASUREMENT-ONLY-BQP
+R4: R4-BQP-CONSTANT-CUTS
+R5: R5-RANK1-TC0-THIRDS-ENCODED-BQP
+R6: R6-LIGHTCONE-POLY-BOUND

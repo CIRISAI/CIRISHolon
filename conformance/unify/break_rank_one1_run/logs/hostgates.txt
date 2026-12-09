@@ -1,0 +1,45 @@
+grace-sched: 004743-b346c6 queued: holon:c131 hostgates, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 004743-b346c6 running (cap 5.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/wt-br1/conformance/unify/break_rank_one1_run/run.sh hostgates /home/emoore/CIRISHolon/.claude/tgt-br1/release/examples/br1ref /home/emoore/CIRISHolon/.claude
+digest 668aeb8aa13153a7683ee4dc68023d22d879c1e685eab25790fee52a6d4230fc  br1_host.mjs
+digest ce93adcee940dda89e36ceec2a69a739daed45d7f90212992dd7d6b068cea5be  mr1_run.mjs
+digest 6e83934a1fb0c82e52572140909dfb31a3201d021282488598ba3eb85d090481  kernel.wasm
+br1ref built from br1ref.rs sha256 58ae47ebd30e3e641930f33f0123e8dfa80b00fcfba155271ad9cc7dfa889b33 (49f61e95); binary sha256 ee82a41f8477b50f99ebb73103ad54b3839c01d26198df6a89466eb870ea69c8
+G-SCHED D7a N = 1: classes 0..23 021021021021021021021021; at 0, 1, 1, 2: 0, 2, 2, 1 -> as staked
+G-SCHED D7a N = 8: classes 0..23 000000002222222211111111; at 7, 8, 15, 16: 0, 2, 2, 1 -> as staked
+G-SCHED D7a N = 64: classes 0..23 000000000000000000000000; at 63, 64, 127, 128: 0, 2, 2, 1 -> as staked
+G-SCHED D7a N = 256: classes 0..23 000000000000000000000000; at 255, 256, 511: 0, 2, 2 -> as staked
+G-SCHED D7a N = 512: classes 0..23 000000000000000000000000; at 511: 0 -> as staked
+G-SCHED D7b N = 1: classes 0..23 021021021021021021021021; at 0, 1, 1, 2: 0, 2, 2, 1 -> as staked
+G-SCHED D7b N = 8: classes 0..23 000000002222222211111111; at 7, 8, 15, 16: 0, 2, 2, 1 -> as staked
+G-SCHED D7b N = 64: classes 0..23 000000000000000000000000; at 63, 64, 127, 128: 0, 2, 2, 1 -> as staked
+G-SCHED D7b N = 256: classes 0..23 000000000000000000000000; at 255, 256, 511: 0, 2, 2 -> as staked
+G-SCHED D7b N = 512: classes 0..23 000000000000000000000000; at 511: 0 -> as staked
+G-SCHED D8: classes {0, 1} at every beat: true; 2 sigma an integer at every application: true (checked at each)
+G-SCHED GREEN
+G-SCHED D7a N = 1: classes 0..23 000000000000000000000000; at 0, 1, 1, 2: 0, 0, 0, 0 -> NOT as staked
+G-SCHED D7a N = 8: classes 0..23 000000000000000000000000; at 7, 8, 15, 16: 0, 0, 0, 0 -> NOT as staked
+G-SCHED D7a N = 64: classes 0..23 000000000000000000000000; at 63, 64, 127, 128: 0, 0, 0, 0 -> NOT as staked
+G-SCHED D7a N = 256: classes 0..23 000000000000000000000000; at 255, 256, 511: 0, 0, 0 -> NOT as staked
+G-SCHED D7a N = 512: classes 0..23 000000000000000000000000; at 511: 0 -> as staked
+G-SCHED D7b N = 1: classes 0..23 000000000000000000000000; at 0, 1, 1, 2: 0, 0, 0, 0 -> NOT as staked
+G-SCHED D7b N = 8: classes 0..23 000000000000000000000000; at 7, 8, 15, 16: 0, 0, 0, 0 -> NOT as staked
+G-SCHED D7b N = 64: classes 0..23 000000000000000000000000; at 63, 64, 127, 128: 0, 0, 0, 0 -> NOT as staked
+G-SCHED D7b N = 256: classes 0..23 000000000000000000000000; at 255, 256, 511: 0, 0, 0 -> NOT as staked
+G-SCHED D7b N = 512: classes 0..23 000000000000000000000000; at 511: 0 -> as staked
+G-SCHED D8: classes {0, 1} at every beat: true; 2 sigma an integer at every application: true (checked at each)
+G-SCHED plant (drift dropped): CONVICTED
+G-ARITH 6 lines, 6 agree to seven figures
+G-ARITH GREEN
+  host:    G-ARITH N 1 sigma 0.333330 0.333340 0.333330 pred 3.9930159e-2 3.9931350e-2 3.9930159e-2
+  referee: G-ARITH N 1 sigma 0.333330 0.333330 0.333340 pred 3.9930159e-2 3.9930159e-2 3.9931350e-2
+  host:    G-ARITH N 8 sigma 0.333482 0.333035 0.333482 pred 3.9948406e-2 3.9894856e-2 3.9948406e-2
+  referee: G-ARITH N 8 sigma 0.333482 0.333482 0.333035 pred 3.9948406e-2 3.9948406e-2 3.9894856e-2
+  host:    G-ARITH N 64 sigma 0.337843 0.324314 0.337843 pred 4.0470755e-2 3.8850156e-2 4.0470755e-2
+  referee: G-ARITH N 64 sigma 0.337843 0.337843 0.324314 pred 4.0470755e-2 4.0470755e-2 3.8850156e-2
+  host:    G-ARITH N 256 sigma 0.393819 0.606181 0.000000 pred 4.7176243e-2 7.2615424e-2 0.0000000e0
+  referee: G-ARITH N 256 sigma 0.393819 0.000000 0.606181 pred 4.7176243e-2 0.0000000e0 7.2615424e-2
+G-ARITH 6 lines, 2 agree to seven figures
+G-ARITH plant (class sequence 0, 1, 2): CONVICTED
+G-B2: classes moved: the screw 0 of 3, the reversal 2 of 3, the one-cell shift 3 of 3; plant (one-half-cell hop) 3 of 3
+G-B2 GREEN: B2 closed by count; plant CONVICTED
+grace-sched: 004743-b346c6 done: rc 0, 1 s, need 0 GB (memory.peak 0.02, estimate 4)

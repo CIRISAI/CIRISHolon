@@ -1,0 +1,202 @@
+grace-sched: 112627-8983c4 queued: holon:ARRAY-DRIVE-1 amend 7 step 4 D0, peak 6 GB (declared), cap 7.5 GB, low
+grace-sched: 112627-8983c4 running (cap 7.5 GB, KSM merge on): flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ bash /home/emoore/.local/share/holon/array_drive1/dial/step4.sh
+### D0 c0 capture 1 (card 62 C before)
+arm c0 axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.008 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 59200 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.532e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 575 ticks up to the arrival at the last cell (tick 574); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+SUM arm=c0 axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.532e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=59200 hf_block=191 hf_far=319 hf_end=574 f12_block=239 f12_far=415 f6_block=253 f6_far=431 left=4.241513e-1 inside=3.919761e-1 beyond=6.077028e-1 half=493 secs=0.008
+### D0 c0 capture 2 (card 62 C before)
+arm c0 axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.008 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 59200 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.532e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 575 ticks up to the arrival at the last cell (tick 574); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+SUM arm=c0 axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.532e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=59200 hf_block=191 hf_far=319 hf_end=574 f12_block=239 f12_far=415 f6_block=253 f6_far=431 left=4.241513e-1 inside=3.919761e-1 beyond=6.077028e-1 half=493 secs=0.008
+### D0 c0 capture 3 (card 62 C before)
+arm c0 axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.008 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 59200 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.532e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 575 ticks up to the arrival at the last cell (tick 574); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+SUM arm=c0 axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.532e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=59200 hf_block=191 hf_far=319 hf_end=574 f12_block=239 f12_far=415 f6_block=253 f6_far=431 left=4.241513e-1 inside=3.919761e-1 beyond=6.077028e-1 half=493 secs=0.008
+D0 arm c0: 75527 positive excesses; Q50 3 Q90 394 Q99 747 max 1633 cycles
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+median L pt 1: - 330 340 350 1029 1037 1033 983 1353 993 339 985 955 1329 950 976 1003 1291 340 331 983 1009 347 356 975 346 1012 1354 967 1008 344 1273 332 984 1319 1298 961 1113
+median R pt 1: 1114 1021 656 680 648 645 641 598 599 614 650 616 595 590 584 601 623 573 653 653 614 626 666 677 601 663 630 601 598 625 661 561 639 607 586 578 596 -
+median L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+median R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+### D0 s capture 1 (card 63 C before)
+arm s axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 70400 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.632e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 511 ticks up to the arrival at the last cell (tick 510); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+SUM arm=s axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.632e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=70400 hf_block=191 hf_far=255 hf_end=510 f12_block=241 f12_far=366 f6_block=255 f6_far=392 left=8.133002e-1 inside=7.562017e-6 beyond=1.377845e-1 half=446 secs=0.013
+### D0 s capture 2 (card 63 C before)
+arm s axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 70400 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.632e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 511 ticks up to the arrival at the last cell (tick 510); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+SUM arm=s axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.632e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=70400 hf_block=191 hf_far=255 hf_end=510 f12_block=241 f12_far=366 f6_block=255 f6_far=392 left=8.133002e-1 inside=7.562017e-6 beyond=1.377845e-1 half=446 secs=0.013
+### D0 s capture 3 (card 63 C before)
+arm s axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 70400 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.632e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 511 ticks up to the arrival at the last cell (tick 510); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+SUM arm=s axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.632e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=70400 hf_block=191 hf_far=255 hf_end=510 f12_block=241 f12_far=366 f6_block=255 f6_far=392 left=8.133002e-1 inside=7.562017e-6 beyond=1.377845e-1 half=446 secs=0.013
+D0 arm s: 89071 positive excesses; Q50 3 Q90 728 Q99 1217 max 2700 cycles
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+median L pt 1: - 330 340 350 335 344 342 333 326 328 338 318 310 317 313 326 335 308 339 331 983 1012 9893 9722 10062 9868 10011 10113 9946 9976 9827 10578 9895 10136 10212 10381 9878 10078
+median R pt 1: 9917 9913 9771 9732 9691 9862 10201 10095 10297 10236 9719 10139 10211 10293 1340 993 1020 1316 652 654 614 626 650 661 601 647 628 601 598 625 645 561 623 608 586 578 596 -
+median L pt 2: - - - - - - - - - - - - - - - 326 335 308 339 331 983 727 - - - - - - - - - - - - - - - -
+median R pt 2: - - - - - - - - - - - - - - 1076 993 1020 1317 653 654 614 - - - - - - - - - - - - - - - - -
+### D0 n capture 1 (card 63 C before)
+arm n axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 64000 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.665e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 543 ticks up to the arrival at the last cell (tick 542); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+SUM arm=n axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.665e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=64000 hf_block=191 hf_far=287 hf_end=542 f12_block=239 f12_far=395 f6_block=253 f6_far=420 left=5.568046e-1 inside=2.596683e-1 beyond=1.359578e-1 half=476 secs=0.013
+### D0 n capture 2 (card 63 C before)
+arm n axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 64000 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.665e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 543 ticks up to the arrival at the last cell (tick 542); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+SUM arm=n axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.665e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=64000 hf_block=191 hf_far=287 hf_end=542 f12_block=239 f12_far=395 f6_block=253 f6_far=420 left=5.568046e-1 inside=2.596683e-1 beyond=1.359578e-1 half=476 secs=0.013
+### D0 n capture 3 (card 63 C before)
+arm n axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 64000 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.665e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 543 ticks up to the arrival at the last cell (tick 542); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+SUM arm=n axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.665e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=64000 hf_block=191 hf_far=287 hf_end=542 f12_block=239 f12_far=395 f6_block=253 f6_far=420 left=5.568046e-1 inside=2.596683e-1 beyond=1.359578e-1 half=476 secs=0.013
+D0 arm n: 81884 positive excesses; Q50 3 Q90 739 Q99 1250 max 3053 cycles
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+median L pt 1: - 331 340 350 335 344 342 333 326 328 338 318 310 316 314 325 335 308 339 1017 9997 9990 9894 9722 10062 9868 10011 10115 9946 9977 9826 10578 9894 10135 10211 10381 9878 10077
+median R pt 1: 9918 9914 9773 9733 9691 9861 10199 10096 10299 10237 9720 10140 10211 10295 10207 9983 1023 1316 653 637 614 626 650 661 601 647 628 601 598 625 645 561 623 608 586 578 596 -
+median L pt 2: - - - - - - - - - - - - - - - - - 308 339 717 - - - - - - - - - - - - - - - - - -
+median R pt 2: - - - - - - - - - - - - - - - - 738 1317 653 - - - - - - - - - - - - - - - - - - -
+### D0 w capture 1 (card 63 C before)
+arm w axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.012 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 62400 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.588e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 543 ticks up to the arrival at the last cell (tick 542); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+SUM arm=w axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.588e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=62400 hf_block=191 hf_far=287 hf_end=542 f12_block=241 f12_far=395 f6_block=255 f6_far=421 left=7.160188e-1 inside=1.004541e-1 beyond=8.754547e-2 half=524 secs=0.012
+### D0 w capture 2 (card 63 C before)
+arm w axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.012 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 62400 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.588e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 543 ticks up to the arrival at the last cell (tick 542); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+SUM arm=w axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.588e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=62400 hf_block=191 hf_far=287 hf_end=542 f12_block=241 f12_far=395 f6_block=255 f6_far=421 left=7.160188e-1 inside=1.004541e-1 beyond=8.754547e-2 half=524 secs=0.012
+### D0 w capture 3 (card 63 C before)
+arm w axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.012 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 62400 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.588e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 543 ticks up to the arrival at the last cell (tick 542); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+SUM arm=w axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.588e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=62400 hf_block=191 hf_far=287 hf_end=542 f12_block=241 f12_far=395 f6_block=255 f6_far=421 left=7.160188e-1 inside=1.004541e-1 beyond=8.754547e-2 half=524 secs=0.012
+D0 arm w: 81182 positive excesses; Q50 3 Q90 751 Q99 1588 max 9222 cycles
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 1 1 1 1 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+median L pt 1: - 330 340 350 335 344 342 333 326 328 338 318 309 316 313 325 336 308 339 331 319 334 8689 8491 8932 8668 8839 9340 9177 8812 8635 9506 8740 8995 9103 9292 8776 8916
+median R pt 1: 8770 8753 8583 8506 8852 8662 9015 9001 9180 9083 8539 8954 9060 9174 601 989 8710 9319 8564 8759 631 643 650 661 602 648 628 601 598 625 645 561 623 608 586 578 596 -
+median L pt 2: - - - - - - - - - - - - - - - 325 - - - - - 334 - - - - - - - - - - - - - - - -
+median R pt 2: - - - - - - - - - - - - - - 707 - - - - - 361 - - - - - - - - - - - - - - - - -
+### D0 f capture 1 (card 63 C before)
+arm f axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 70400 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.610e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 511 ticks up to the arrival at the last cell (tick 510); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+SUM arm=f axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.610e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=70400 hf_block=191 hf_far=319 hf_end=510 f12_block=239 f12_far=415 f6_block=253 f6_far=431 left=4.241513e-1 inside=3.919761e-1 beyond=6.076524e-1 half=493 secs=0.013
+### D0 f capture 2 (card 63 C before)
+arm f axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 70400 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.610e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 511 ticks up to the arrival at the last cell (tick 510); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+SUM arm=f axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.610e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=70400 hf_block=191 hf_far=319 hf_end=510 f12_block=239 f12_far=415 f6_block=253 f6_far=431 left=4.241513e-1 inside=3.919761e-1 beyond=6.076524e-1 half=493 secs=0.013
+### D0 f capture 3 (card 63 C before)
+arm f axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 70400 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.610e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 511 ticks up to the arrival at the last cell (tick 510); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+SUM arm=f axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.610e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=70400 hf_block=191 hf_far=319 hf_end=510 f12_block=239 f12_far=415 f6_block=253 f6_far=431 left=4.241513e-1 inside=3.919761e-1 beyond=6.076524e-1 half=493 secs=0.013
+D0 arm f: 92497 positive excesses; Q50 3 Q90 772 Q99 1583 max 3168 cycles
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2
+median L pt 1: - 330 340 350 335 344 342 333 326 328 338 318 309 316 313 325 335 308 340 330 320 335 346 356 323 345 335 324 317 334 344 302 331 983 1317 949 961 1113
+median R pt 1: 9909 9904 9379 9330 9673 9848 9814 10084 9930 9856 9714 9748 9833 10285 9842 9974 9852 10046 9353 9568 9679 9626 9517 9548 10054 9494 9646 10019 9745 9980 664 1294 640 608 586 579 597 -
+median L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 302 331 983 1317 1296 961 1112
+median R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 763 1294 640 608 586 578 598 -
+### D0 b capture 1 (card 63 C before)
+arm b axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 81600 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.665e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 447 ticks up to the arrival at the last cell (tick 446); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+SUM arm=b axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.665e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=81600 hf_block=191 hf_far=255 hf_end=446 f12_block=241 f12_far=366 f6_block=255 f6_far=392 left=8.133002e-1 inside=7.562017e-6 beyond=1.368315e-1 half=446 secs=0.013
+### D0 b capture 2 (card 63 C before)
+arm b axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 81600 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.665e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 447 ticks up to the arrival at the last cell (tick 446); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+SUM arm=b axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.665e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=81600 hf_block=191 hf_far=255 hf_end=446 f12_block=241 f12_far=366 f6_block=255 f6_far=392 left=8.133002e-1 inside=7.562017e-6 beyond=1.368315e-1 half=446 secs=0.013
+### D0 b capture 3 (card 63 C before)
+arm b axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 81600 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.665e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 447 ticks up to the arrival at the last cell (tick 446); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+SUM arm=b axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.665e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=81600 hf_block=191 hf_far=255 hf_end=446 f12_block=241 f12_far=366 f6_block=255 f6_far=392 left=8.133002e-1 inside=7.562017e-6 beyond=1.368315e-1 half=446 secs=0.013
+D0 arm b: 105603 positive excesses; Q50 3 Q90 732 Q99 9338 max 10262 cycles
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2
+median L pt 1: - 330 340 350 335 344 342 333 326 328 338 319 310 316 314 325 335 308 339 331 983 1012 9892 9720 10061 9867 10008 10106 9927 9583 1035 911 332 983 1319 1296 961 1113
+median R pt 1: 9916 9913 9770 9731 9689 9859 10199 10094 10296 10235 9718 10138 10209 10292 1341 993 1020 1316 652 653 614 626 650 661 601 647 628 602 599 627 648 563 639 608 586 578 597 -
+median L pt 2: - - - - - - - - - - - - - - - 325 335 308 340 331 983 727 - - - - - - - - - 1505 331 984 1318 1298 961 1113
+median R pt 2: - - - - - - - - - - - - - - 1076 993 1020 1317 653 653 615 - - - - - - - - - 367 563 640 608 586 578 597 -
+GPU_RUN mode bit attempt 1: rc 0, samples 19, max temperature 63 C, thermal/power throttle flags during the run 0x24
+grace-sched: 112627-8983c4 done: rc 0, 4 s, need 0.05 GB (memory.peak 0.08, estimate 6)

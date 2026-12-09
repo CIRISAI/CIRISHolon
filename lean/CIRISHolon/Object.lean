@@ -281,6 +281,13 @@ theorem diag_not_closed_under_coherence :
 def Factors {X C D : Type*} (v : X → C) (q : X → D) : Prop :=
   ∃ h : C → D, q = h ∘ v
 
+/-- **Merging never loses sufficiency.** If a view factors the reading, so does that
+    view paired with any other view: read the first half of the pair. -/
+theorem factors_prod_left {X C E D : Type*} {v : X → C} {q : X → D} (s : X → E)
+    (h : Factors v q) : Factors (fun x => (v x, s x)) q := by
+  obtain ⟨g, hg⟩ := h
+  exact ⟨g ∘ Prod.fst, by rw [hg]; rfl⟩
+
 /-- Self-closure is `Factors` with `q = v ∘ T`, definitionally. -/
 theorem closed_iff_factors {X C : Type*} {v : X → C} {T : X → X} :
     Closed v T ↔ Factors v (v ∘ T) := Iff.rfl

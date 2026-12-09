@@ -3094,6 +3094,66 @@ impl Sim {
         }
     }
 
+    /// Additive timing helper for WORKLOADS-1 S5: measures each sector of `compute_forces()` over
+    /// `reps` evaluations on the current configuration without altering `compute_forces()`.
+    /// Returns `(t_total_ms, t_nb_ms, t_pair_ms, t_3body_ms, t_far_ms, t_other_ms)`.
+    pub fn compute_forces_timed(
+        &mut self,
+        reps: usize,
+        plant_3body_rep: usize,
+    ) -> (f64, f64, f64, f64, f64, f64) {
+        let p3 = plant_3body_rep.max(1);
+        // 1. Total end-to-end (exact compute_forces when p3 == 1)
+        let t0 = std::time::Instant::now();
+        for _ in 0..reps {
+            self.compute_forces();
+        }
+        let t_total_ms = t0.elapsed().as_secs_f64() * 1e3 / reps as f64;
+
+        // 2. Each sector timed in a batch of `reps` calls to keep Instant overhead < 1%.
+        self.refresh_slots();
+        let t0 = std::time::Instant::now();
+        for _ in 0..reps {
+            self.rebuild_neighbours();
+        }
+        let t_nb_ms = t0.elapsed().as_secs_f64() * 1e3 / reps as f64;
+
+        let t0 = std::time::Instant::now();
+        for _ in 0..reps {
+            for i in 0..self.n { self.a_pair[i] = (0.0, 0.0, 0.0); }
+            self.accumulate_pairs();
+        }
+        let t_pair_ms = t0.elapsed().as_secs_f64() * 1e3 / reps as f64;
+
+        let t0 = std::time::Instant::now();
+        for _ in 0..(reps * p3) {
+            self.accumulate_three_body();
+        }
+        let t_3body_ms = t0.elapsed().as_secs_f64() * 1e3 / reps as f64;
+
+        let t0 = std::time::Instant::now();
+        for _ in 0..reps {
+            self.accumulate_far();
+        }
+        let t_far_ms = t0.elapsed().as_secs_f64() * 1e3 / reps as f64;
+
+        let t0 = std::time::Instant::now();
+        for _ in 0..reps {
+            let seam_t = self.seam_assign_and_open();
+            self.accumulate_many_body();
+            self.accumulate_field();
+            self.accumulate_seam();
+            if let Some(e_old) = seam_t {
+                self.seam_close_transition(e_old);
+            }
+        }
+        let t_other_ms = t0.elapsed().as_secs_f64() * 1e3 / reps as f64;
+
+        // Restore exact state by running compute_forces() once.
+        self.compute_forces();
+        (t_total_ms, t_nb_ms, t_pair_ms, t_3body_ms, t_far_ms, t_other_ms)
+    }
+
     /// THE PAIR SECTOR — the loop `compute_forces` has always run, moved into its own
     /// method by FIELD-3 so the seam can evaluate it under a previous assignment; the
     /// arithmetic and its order are unchanged.

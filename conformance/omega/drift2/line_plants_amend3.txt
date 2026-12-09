@@ -1,0 +1,45 @@
+grace-sched: 093136-c9f2ac queued: holon:drift2 line gates, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 093136-c9f2ac running (cap 3.5 GB, KSM merge on): /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/target-drift2/release/examples/drift2 plants 5
+DRIFT-2 plants threads 8 ring 2048 cells grid 64 frames 63 lattice 32 seeds 64 evals 2000
+front K_1 lam=0.0125 6.8 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_1 lam=0.0125: at 8 = 0e0, five-tap product squared 3.91852225258955e-22, ratio 0.000000
+front K_2 lam=0.0125 8.1 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_2 lam=0.0125: at 13 = 0e0, five-tap product squared 3.6849685142644947e-25, ratio 0.000000
+front K_4 lam=0.0125 10.3 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_4 lam=0.0125: at 23 = 0e0, five-tap product squared 3.531549217276556e-28, ratio 0.000000
+front K_8 lam=0.0125 18.1 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_8 lam=0.0125: at 43 = 0e0, five-tap product squared 3.416547180026395e-31, ratio 0.000000
+front K_1 lam=0.025 8.3 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_1 lam=0.025: at 8 = 0e0, five-tap product squared 4.315865099806287e-19, ratio 0.000000
+front K_2 lam=0.025 7.5 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_2 lam=0.025: at 13 = 0e0, five-tap product squared 3.9064532273538284e-22, ratio 0.000000
+front K_4 lam=0.025 8.9 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_4 lam=0.025: at 23 = 0e0, five-tap product squared 3.673618833153938e-25, ratio 0.000000
+front K_8 lam=0.025 13.7 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_8 lam=0.025: at 43 = 0e0, five-tap product squared 3.520672066688385e-28, ratio 0.000000
+front K_1 lam=0.05 7.2 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_1 lam=0.05: at 8 = 0e0, five-tap product squared 5.09129670202559e-16, ratio 0.000000
+front K_2 lam=0.05 7.6 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_2 lam=0.05: at 13 = 0e0, five-tap product squared 4.2629135025185464e-19, ratio 0.000000
+front K_4 lam=0.05 9.0 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_4 lam=0.05: at 23 = 0e0, five-tap product squared 3.8585247278908797e-22, ratio 0.000000
+front K_8 lam=0.05 18.3 s
+RECORD G-CONE K_R ratio (not gated, A3-1) K_8 lam=0.05: at 43 = 0e0, five-tap product squared 3.628546992273057e-25, ratio 0.000000
+PLANT 5 taps-in-half-cells CONVICTED by G-CONE (read 12 bad 12: K_1 lam=0.0125: beyond 168 = 0e0, at 8 = 0e0; K_2 lam=0.0125: beyond 273 = 0e0, at 13 = 0e0; K_4 lam=0.0125: beyond 483 = 0e0, at 23 = 0e0; K_8 lam=0.0125: beyond 903 = 0e0, at 43 = 0e0; K_1 lam=0.025: beyond 168 = 0e0, at 8 = 0e0; K_2 lam=0.025: beyond 273 = 0e0, at 13 = 0e0; K_4 lam=0.025: beyond 483 = 0e0, at 23 = 0e0; K_8 lam=0.025: beyond 903 = 0e0, at 43 = 0e0; K_1 lam=0.05: beyond 168 = 0e0, at 8 = 0e0; K_2 lam=0.05: beyond 273 = 0e0, at 13 = 0e0; K_4 lam=0.05: beyond 483 = 0e0, at 23 = 0e0; K_8 lam=0.05: beyond 903 = 0e0, at 43 = 0e0)
+BRANCH plants: every plant convicted by its named check
+seconds 123.7
+PEAK resident memory of this run: 10784 kB
+grace-sched: 093136-c9f2ac done: rc 0, 124 s, need 0.01 GB (memory.peak 0.01, estimate 2)
+grace-sched: 093341-f4bcc8 queued: holon:drift2 line gates, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 093341-f4bcc8 waits: the critical server:rel062: cargo build --bin is waiting for memory; nothing lower takes memory until it starts (a light job passes once its kind has 3 measured runs that end before it could start)
+grace-sched: 093341-f4bcc8 waits: memory: needs 3.5 GB for its cap and 2.0 GB plus the 6 GB floor for its expected peak, 7.5 GB projected free once running jobs reach their peaks
+grace-sched: 093341-f4bcc8 running (cap 3.5 GB, KSM merge on): /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/target-drift2/release/examples/drift2 plants 16
+DRIFT-2 plants threads 8 ring 2048 cells grid 64 frames 63 lattice 32 seeds 64 evals 2000
+front O2 eps=0.0125 6.5 s
+front O2 eps=0.025 6.9 s
+front O2 eps=0.05 6.8 s
+PLANT 16 o2-position-hop CONVICTED by G-CONE (read 3 bad 3: O2 eps=0.0125: beyond 63 = 4.2873611234512235e-2, at 3 = 0e0; O2 eps=0.025: beyond 63 = 4.282476115464404e-2, at 3 = 0e0; O2 eps=0.05: beyond 63 = 4.2631459558837716e-2, at 3 = 0e0)
+BRANCH plants: every plant convicted by its named check
+seconds 20.2
+PEAK resident memory of this run: 11544 kB
+grace-sched: 093341-f4bcc8 done: rc 0, 20 s, need 0.01 GB (memory.peak 0.01, estimate 2)

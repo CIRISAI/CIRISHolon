@@ -1,0 +1,40 @@
+kernel.wasm 488faa8aaea2e4f77d7a1d5f323349764bf65ac4e775610dcfe15e13c33ebf35; LANE W LETTER: (a), certified with the device (kernel 488faa8a, sxw PTX 270ec233), S1X_RESULTS.md "Lane W's outcome".; instrument 9d2bfc20 (frozen crate 2, engine/kernel/frozen/two_sector1/baryo)
+G-ARITH m_D_K: host 104.574, referee 104.574, stake 104.574: ok
+G-ARITH K_1: host 0.74466, referee 0.74466, stake 0.74466: ok
+G-ARITH m_D_J: host 205.050, referee 205.050, stake 205.050: ok
+G-ARITH m_D_band_lo: host 172.426, referee 172.426, stake 172.426: ok
+G-ARITH m_D_band_hi: host 243.847, referee 243.847, stake 243.847: ok
+G-ARITH r_R1: host 14.78, referee 14.78, stake 14.78: ok
+G-ARITH T_need_174: host 1.35139e+16, referee 1.35139e+16, stake 1.35139e16: ok
+G-ARITH T_pin: host 1.87674e+16, referee 1.87674e+16, stake 1.87674e16: ok
+G-ARITH r_record: host 1.92861, referee 1.92861, stake 1.92861: ok
+G-ARITH K_lo: host 2.02450, referee 2.02450, stake 2.02450: ok
+G-ARITH G0: host 1.39754e+16, referee 1.39754e+16, stake 1.39754e16: ok
+G-ARITH n_threshold: host 124587, referee 124587, stake 1.24587e5: ok
+G-ARITH T_threshold: host 6.90312e+15, referee 6.90312e+15, stake 6.90311e15: RED
+G-ARITH m1_over_mstar: host 2.86422, referee 2.86422, stake 2.86423: RED
+G-ARITH plant_T_4.76e4_hSM: host 1.3512e+16, referee 1.3512e+16, stake 1.3512e16: ok
+G-ARITH plant_T_pin_hSM: host 2.27066e+16, referee 2.27066e+16: ok
+G-ARITH plant (g* = 106.75 in T*, h = 17.1511): T(4.76e4) host 1.3512e+16, referee 1.3512e+16; T(1.68561e4) host 2.2707e+16, referee 2.2707e+16 (off 1.8767e16): convicts
+G-PIN K = k1 = washout_k(2.24, 228.75, 0.9996, 2, 174) = 2.8641865924810377 (bits 4006e9daa902c82a)
+G-PIN K = 2.8641866: n* = 1.68561e4, kappa = 3.58211e-2, T* = 1.87674e16 GeV, residual 7.48e-6, roots 1, n_max = 8.0277e4, identity 6.7e-16
+G-PIN table k4006e9daa902c82a_t32: m 57600, sha256 056786c7aa18c46e0ff3a5d2f6491ea20eb329362c0e875558ab815a024613d3, fnv 3daf21d9da85b6de
+G-PIN table k4006e9daa902c82a_t64: m 115200, sha256 3e0725879d511591e619fe825a1bcf250c255653ec46026d45cde891c5b48918, fnv b4612c824ba27d9f
+G-PIN table k4006e9daa902c82a_t128: m 230400, sha256 b1c3935558bbd23518e1c56ef1db9ba08b0c291f2916ca9e3016f6b1ebc69a3f, fnv 7ee90e9d3b102b43
+G-PIN printed: n* 1.68561e4 (1.68561e4), kappa 3.58211e-2 (3.58211e-2), T* 1.8767e16 and 1.87674e16 (1.8767e16, 1.87674e16): ok
+G-PIN bit for bit against the referee in kernel mode (every root, nmax, kstar, amax, imax, the A and FSCAN digests): equal
+G-PIN plant K = 64.2: K = 64.200000: n* = 4.07420e3, kappa = 1.76109e-2, T* = 3.81734e16 GeV, residual 1.23e-5, roots 1, n_max = 2.0224e4, identity 2.2e-16: misses, convicts
+G-READER tan beta 45: K = 2.8641866: n* = 7.30602e3, kappa = 1.46035e-2, T* = 2.85064e16 GeV, residual 1.94e-5, roots 1, n_max = 8.0277e4, identity 2.2e-16; T* 2.8506e16 against 2.8506e16: ok
+G-READER tan beta 55: K = 2.8641866: n* = 4.05537e4, kappa = 1.04014e-1, T* = 1.20995e16 GeV, residual 5.25e-6, roots 1, n_max = 8.0277e4, identity 6.7e-16; T* 1.2099e16 against 1.2099e16: ok
+G-READER 2c: K = 2.8641866: n* = 4.36144e4, kappa = 1.15241e-1, T* = 1.16672e16 GeV, residual 1.79e-5, roots 1, n_max = 8.0277e4, identity 6.7e-16; T* 1.17e16 against 1.17e16 (the record 1.1667e16: 1.1667e16): ok
+G-READER plant c halved: K = 2.8641866: n* = 4.90346e3, kappa = 9.66010e-3, T* = 3.47961e16 GeV, residual 6.38e-6, roots 1, n_max = 8.0277e4, identity 4.4e-16; T* above the primary's: convicts
+G-MONO K = 2.0245000: n* = 1.38879e4, kappa = 3.25146e-2, T* = 2.06759e16 GeV, residual 1.16e-5, roots 1, n_max = 7.4889e4, identity 2.2e-16
+G-MONO K = 2.4000000: n* = 1.56111e4, kappa = 3.44728e-2, T* = 1.95014e16 GeV, residual 1.06e-5, roots 1, n_max = 7.8578e4, identity 2.2e-16
+G-MONO K = 2.8642000: n* = 1.68562e4, kappa = 3.58212e-2, T* = 1.87673e16 GeV, residual 7.48e-6, roots 1, n_max = 8.0277e4, identity 6.7e-16
+G-MONO K = 3.4000000: n* = 1.74307e4, kappa = 3.64265e-2, T* = 1.84555e16 GeV, residual 1.10e-5, roots 1, n_max = 7.9716e4, identity 6.7e-16
+G-MONO K = 4.0490100: n* = 1.73826e4, kappa = 3.63763e-2, T* = 1.84809e16 GeV, residual 1.04e-5, roots 1, n_max = 7.7358e4, identity 2.2e-16
+G-MONO T*(K) non-decreasing over the 5 read points (no-root points 0): RED; n_max(2.02450) = 7.4889e4
+G-IDENT m_D = 205.050/0.9998: K_x = 2.8642257 (prints 2.8642; |K_x/2.8642 - 1| = 8.98e-6), r_x = 0.9992: ok
+G-IDENT identity r_join = sin^4(beta)(m1/m~)^2 at 22 read points: worst relative 7.77e-16 (bar 1e-9): ok
+G-IDENT plant m_D = 174: no sign change (g = 8.112e15, 2.406e16): convicts
+RANK-JOIN-1 GATES RED (G-PIN's first half; its G-A half is FIRST-HEAT-3's): G-ARITH; G-MONO

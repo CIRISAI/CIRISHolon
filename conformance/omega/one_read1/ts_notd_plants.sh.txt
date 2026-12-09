@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# ONE-READ-1 amendment 7's plants A7-P1a to A7-P2 on oneread_ts_notd.sh; TSGH and TP29 on ONE-READ-1's TS host; A5-P1 on the bound host
+set -u
+cd /home/emoore/CIRISHolon/.claude/wt-oneread-hosts/engine/kernel
+P=$(mktemp -d); trap 'rm -rf "${P:?}"' EXIT
+REF=/home/emoore/CIRISHolon/.claude/target-oneread-hosts/release/examples/oneread_ts_ref
+K=/home/emoore/CIRISHolon/.claude/oneread_tier_TS_logs/kernel/ts_06805289.wasm
+echo "hosts HEAD $(git rev-parse --short HEAD); check $(sha256sum oneread_ts_notd.sh | cut -c1-16); host $(sha256sum oneread_ts.mjs | cut -c1-16)"
+echo "== the check on the bound commit"; bash oneread_ts_notd.sh 09a0f1d7; echo "exit=$? (want 0)"
+echo "== A7-P1a: the check at d21e1c04 (TP20 not recorded caught there)"; bash oneread_ts_notd.sh d21e1c04 | grep -E 'RED|TP20'; echo "exit=${PIPESTATUS[0]} (want nonzero, TP20 named)"
+git show 09a0f1d7:engine/kernel/TS_RESULTS.md > $P/bound.md
+awk '{print} /^\| true referee, TSG3 \|/{print "| TSG3 | RED: a planted line (A7-P1b) |"}' $P/bound.md > $P/p1b.md
+echo "== A7-P1b: a line after TSG3's bound line recording TSG3 RED"; bash oneread_ts_notd.sh --file $P/p1b.md | grep -E 'RED|TSG3'; echo "exit=${PIPESTATUS[0]} (want nonzero, TSG3 named)"
+sed '/^| TSG5 | GREEN/s/^| TSG5 | GREEN/| TSG5 | RED/' $P/bound.md > $P/p1c.md
+echo "== A7-P1c: GREEN changed to RED on TSG5's bound line"; bash oneread_ts_notd.sh --file $P/p1c.md | grep -E 'RED|TSG5'; echo "exit=${PIPESTATUS[0]} (want nonzero, TSG5 named)"
+sed '/^| TP7 Sym/s/| caught,/| missed,/' $P/bound.md > $P/p1d.md
+echo "== A7-P1d: caught changed to missed on TP7's bound line"; bash oneread_ts_notd.sh --file $P/p1d.md | grep -E 'RED|TP7'; echo "exit=${PIPESTATUS[0]} (want nonzero, TP7 named)"
+echo "== A7-P2: the check at dbb02888 (kernel 7a6214de)"; bash oneread_ts_notd.sh dbb02888 | grep -E 'RED|kernel:'; echo "exit=${PIPESTATUS[0]} (want nonzero, the kernel's digest named)"
+T=/home/emoore/CIRISHolon/.claude/tgt-ts/tsgh
+echo "== TSGH on ONE-READ-1's TS host"; node oneread_ts.mjs --ref $REF --tsgh $T/tsgh_m1048562.bin $T/tsgh_m1048561.bin --logs $P/l --tables $P/t --out $P/o; echo "exit=$? (want 0)"
+echo "== TP29 on ONE-READ-1's TS host"; node oneread_ts.mjs --ref $REF --plant TP29 --tsgh $T/tsgh_m1048562.bin $T/tsgh_m1048561.bin --logs $P/l --tables $P/t --out $P/o; echo "exit=$? (want 1)"
+cp $K $P/a5p1.wasm; printf '\x01' | dd of=$P/a5p1.wasm bs=1 seek=3000 count=1 conv=notrunc 2>/dev/null
+echo "== A5-P1 on the bound host (one byte of the kernel changed in a copy)"; node oneread_ts.mjs --ref $REF --kernel $P/a5p1.wasm --logs $P/l --tables $P/t --out $P/o 2>&1 | sed "s#$P#<copy>#"; echo "exit=${PIPESTATUS[0]} (want 4)"

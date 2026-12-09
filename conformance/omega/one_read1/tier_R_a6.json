@@ -1,0 +1,5894 @@
+{
+ "kernel_sha256": "c2e47b50e4a8f8f1c08c69c3264b9803445fe1c45b1aa3f4a334fd6d08bb1502",
+ "mode": "staked",
+ "engine": "kernel, replayed on ApiR (kernel mode)",
+ "lead_word": "lane R certified: SPEC_S1X amendment 6's letter (a) with the device at dc3ee788 (kernel c2e47b50); ONE_READ1_AMEND5.md items 3 and 6; bound in one_read1/LETTERS.md (52bd1e2b)",
+ "rows": {
+  "C131 ii turn 0.001": [
+   {
+    "lo": 0.11518541966735614,
+    "hi": 0.12163044117871723,
+    "alone": 1296
+   },
+   {
+    "lo": 0,
+    "hi": 4.578520511308177e-13,
+    "alone": 0
+   },
+   {
+    "lo": 3.466429721599808e-19,
+    "hi": 4.57598029653676e-13,
+    "alone": 0
+   }
+  ],
+  "C131 ii turn 0.01": [
+   {
+    "lo": 0.11715761387651788,
+    "hi": 0.12084220603973232,
+    "alone": 1296
+   },
+   {
+    "lo": 0,
+    "hi": 4.578520511308177e-13,
+    "alone": 0
+   },
+   {
+    "lo": 3.466429721599808e-19,
+    "hi": 4.575966129389201e-13,
+    "alone": 0
+   }
+  ],
+  "C131 ii control 0.01": [
+   {
+    "lo": 0.1183691027335158,
+    "hi": 0.12208241961519564,
+    "alone": 1296
+   },
+   {
+    "lo": 0,
+    "hi": 4.578520511308177e-13,
+    "alone": 0
+   },
+   {
+    "lo": 3.466429721599808e-19,
+    "hi": 4.575966129389201e-13,
+    "alone": 0
+   }
+  ]
+ },
+ "runs": [
+  {
+   "name": "0001_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0001_c131ii_turn_0.001.log",
+   "sha256": "2427dc412ec7d85ea4143a9fc18f098da02f0fa5b6c0c2c8e63646fff5aae767"
+  },
+  {
+   "name": "0002_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0002_c131ii_turn_0.001.log",
+   "sha256": "24102eb58c721be58f38377d9ef01d6aa3fcd450a5ef17e7b1b600f3cd363f1c"
+  },
+  {
+   "name": "0003_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0003_c131ii_turn_0.001.log",
+   "sha256": "d94a116559ef1eb1de552337ed049b3bff983f637f69b41f72f11e6c146a8ea7"
+  },
+  {
+   "name": "0004_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0004_c131ii_turn_0.001.log",
+   "sha256": "885f6c8e4980f8c12e048a06acb42f6963faf61e4e4a98d39adc3d0f2255fb7d"
+  },
+  {
+   "name": "0005_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0005_c131ii_turn_0.001.log",
+   "sha256": "65ca69d8f719f190dfcaaea801e31384daf7fdb1d48321274993d4f5f64a8d62"
+  },
+  {
+   "name": "0006_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0006_c131ii_turn_0.001.log",
+   "sha256": "3d1b97404b18db9dbfc202370ae1cd2cc39cf0d452be66e3068f15557d51f869"
+  },
+  {
+   "name": "0007_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0007_c131ii_turn_0.001.log",
+   "sha256": "fddb427e145a61052f8caeaf3534b9e5ee88b895df7460b5f5fbeaed652d4422"
+  },
+  {
+   "name": "0008_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0008_c131ii_turn_0.001.log",
+   "sha256": "31bbe1c365b0aa4cebd48252dd10c9574112a6c0b6e3f8ecc5d9fefc8a214b24"
+  },
+  {
+   "name": "0009_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0009_c131ii_turn_0.001.log",
+   "sha256": "e08268be507ac55e3ddd33b24553f511dbc7b3cb37c6fd02dba3c9308579ceb8"
+  },
+  {
+   "name": "0010_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0010_c131ii_turn_0.001.log",
+   "sha256": "92b4f15c172942ba6143b17bb6a29fb0248ac4dae6c2ff3f3c8c788901f4a0ed"
+  },
+  {
+   "name": "0011_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0011_c131ii_turn_0.001.log",
+   "sha256": "ffdf3e90e01c9af5447b9106de41161b473bd715dda566f24b3b177c4478b080"
+  },
+  {
+   "name": "0012_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0012_c131ii_turn_0.001.log",
+   "sha256": "79729e57258985f3178e515f35318f46b986401814f542710edf02521d1e1089"
+  },
+  {
+   "name": "0013_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0013_c131ii_turn_0.001.log",
+   "sha256": "b6c46426d3a6b3ee04624cdbfce960919032108a35cafa9e819f04f4c3dc4201"
+  },
+  {
+   "name": "0014_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0014_c131ii_turn_0.001.log",
+   "sha256": "40eaf681e62c46281bebeb2360bf033df884b82ce3bfda2ea481f9ed0b58fd5b"
+  },
+  {
+   "name": "0015_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0015_c131ii_turn_0.001.log",
+   "sha256": "a44afe56e90adf96a79c1e03c62c564c54feebc990ddb6e06e41424090f09973"
+  },
+  {
+   "name": "0016_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0016_c131ii_turn_0.001.log",
+   "sha256": "07fbd67a44f114af780510a475b630e1c774d2a730c486d1b07ea3a1bbc4dadd"
+  },
+  {
+   "name": "0017_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0017_c131ii_turn_0.001.log",
+   "sha256": "fcb16bd5455a40a8bf3a2afc4b19ba46135c413793b98514fe0ad764c42ee4fb"
+  },
+  {
+   "name": "0018_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0018_c131ii_turn_0.001.log",
+   "sha256": "bba094dcf793568d4475eeffa3777269c7d942bfd2ec7ee88aea9e1091a06ee2"
+  },
+  {
+   "name": "0019_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0019_c131ii_turn_0.001.log",
+   "sha256": "1e78dd566cd6b4db2188296f752deff5a95653c5fe777e41d88aa30218c86a7b"
+  },
+  {
+   "name": "0020_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0020_c131ii_turn_0.001.log",
+   "sha256": "d0f255bcaca22357eb0857af27964201b19550e8eac18fe33ca491083ff3c8e4"
+  },
+  {
+   "name": "0021_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0021_c131ii_turn_0.001.log",
+   "sha256": "e024ad22e4fc05f61e60771c04bfbfeabf10f88eb150d93370c2f05006e1e5f6"
+  },
+  {
+   "name": "0022_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0022_c131ii_turn_0.001.log",
+   "sha256": "9dfa285ffcbc718271db97006cb806eef4c749c622077f6b8978e0796137b883"
+  },
+  {
+   "name": "0023_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0023_c131ii_turn_0.001.log",
+   "sha256": "240416c822448c44d853fcfdd7dbcef3aa5c4ed27bfc12cbd35551cf3f482ed8"
+  },
+  {
+   "name": "0024_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0024_c131ii_turn_0.001.log",
+   "sha256": "d73a087b44bc1647d0c8a1e0d0786fa00d27c863105822adebaf855d164b1a81"
+  },
+  {
+   "name": "0025_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0025_c131ii_turn_0.001.log",
+   "sha256": "1ba5f4cb39e9cabcb239311b5a03080f117afd92aef6ec29f8c9ac81855eb4e6"
+  },
+  {
+   "name": "0026_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0026_c131ii_turn_0.001.log",
+   "sha256": "84328aa2f9f02973958f8777c00e981701de941086770984d5ec0e99954b8bf3"
+  },
+  {
+   "name": "0027_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0027_c131ii_turn_0.001.log",
+   "sha256": "7dd16a61188502d8917a925e279696fe3484402d9cc248fabc44fab173a89bc9"
+  },
+  {
+   "name": "0028_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0028_c131ii_turn_0.001.log",
+   "sha256": "7cf90f6a05221a2659a0fb780d8b526eab5e09e6f276a00f7647f404848da071"
+  },
+  {
+   "name": "0029_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0029_c131ii_turn_0.001.log",
+   "sha256": "ed901fc47e85909aec095e1cff50602c6ab5b5be10c97c185512af7bc7c5dac4"
+  },
+  {
+   "name": "0030_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0030_c131ii_turn_0.001.log",
+   "sha256": "0839c12aac94551b9be9867799f0af6d040c4c85bfd1c27fc684ee12302e4b35"
+  },
+  {
+   "name": "0031_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0031_c131ii_turn_0.001.log",
+   "sha256": "5b4b0a012896c36022eeecd3377cf0872a885ce474a020e31d2a544e1dad4177"
+  },
+  {
+   "name": "0032_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0032_c131ii_turn_0.001.log",
+   "sha256": "7fde11bd8774f9d0506a1543bda4f9712d2bd992cd92fb15ac20ba2907ec53f3"
+  },
+  {
+   "name": "0033_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0033_c131ii_turn_0.001.log",
+   "sha256": "8038ead660b40204c59b9655a3ff9f932792dbfd49cf7096e2cd0e8a91940ece"
+  },
+  {
+   "name": "0034_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0034_c131ii_turn_0.001.log",
+   "sha256": "c8c77b1aef0a2a994111eaec0e76b44601bfe1cbd167820dac0d959535a9e642"
+  },
+  {
+   "name": "0035_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0035_c131ii_turn_0.001.log",
+   "sha256": "dcdcf746639fb4f6f9fbfd1f7b341b73a7acdb95075fd951692726c39df69831"
+  },
+  {
+   "name": "0036_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0036_c131ii_turn_0.001.log",
+   "sha256": "e9cd546e618b990befe52553834554f6c4a0a72a51feab5a0006447f32c285c8"
+  },
+  {
+   "name": "0037_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0037_c131ii_turn_0.001.log",
+   "sha256": "7a6a855cc86e62e770096e1261c16228edb627a5941744a01430b05fef9f61dc"
+  },
+  {
+   "name": "0038_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0038_c131ii_turn_0.001.log",
+   "sha256": "b2b7164c35a18dd50fd7b0d061bc82593019c970258a79a7205c07b5aef2b2dc"
+  },
+  {
+   "name": "0039_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0039_c131ii_turn_0.001.log",
+   "sha256": "19bba75ae2f7ed67852faf75ff89b6aaf8ec9160df450995b966852679440d34"
+  },
+  {
+   "name": "0040_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0040_c131ii_turn_0.001.log",
+   "sha256": "abc8f28fbf8ea9bb216c4fe0e8dbf6deb71932739ab13b1c731551fbd421a4e5"
+  },
+  {
+   "name": "0041_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0041_c131ii_turn_0.001.log",
+   "sha256": "688e16bc3b12de580876ac80c61064c4b68d572c7fc14aaec4901f18a4031c90"
+  },
+  {
+   "name": "0042_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0042_c131ii_turn_0.001.log",
+   "sha256": "8a13ccd4f98965853c5cf5ee9ad28370444f8a1db96f965d350d79bf1ba2ed7f"
+  },
+  {
+   "name": "0043_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0043_c131ii_turn_0.001.log",
+   "sha256": "c4de8a89775c63e3bbf85785421a488f14191765c8246438da9cf375d313c755"
+  },
+  {
+   "name": "0044_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0044_c131ii_turn_0.001.log",
+   "sha256": "ce6ec179ed6777716426dc74c9ed7d68ab70b67acac78111ea03b8be9c783c3f"
+  },
+  {
+   "name": "0045_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0045_c131ii_turn_0.001.log",
+   "sha256": "be3b964c46883bbe5b213e234861bcefb6c173fb9956a69100e877915b612a0f"
+  },
+  {
+   "name": "0046_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0046_c131ii_turn_0.001.log",
+   "sha256": "f59306e80fae77c5382f4a754de14fe493812acff21b6b963aea757eb2d6c3d8"
+  },
+  {
+   "name": "0047_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0047_c131ii_turn_0.001.log",
+   "sha256": "309832023215c1c8ed130a81e84f9a9f0f36d14320ba860f45afef488b4aff02"
+  },
+  {
+   "name": "0048_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0048_c131ii_turn_0.001.log",
+   "sha256": "df62ec5db5dc0e08393a5158d1bc90c3f83e0c4a29fd544e94e08ead9f7a98b7"
+  },
+  {
+   "name": "0049_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0049_c131ii_turn_0.001.log",
+   "sha256": "ed9b4e4cab73e389773d95972716acd33af984bf07c82b4fa174237c76dc25a0"
+  },
+  {
+   "name": "0050_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0050_c131ii_turn_0.001.log",
+   "sha256": "0b8a235b616c2b6591e79bc54ff07e3f319aaccdb046eaa662b1c04049c60ac8"
+  },
+  {
+   "name": "0051_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0051_c131ii_turn_0.001.log",
+   "sha256": "fd25ab4d1a4dc1a82d29a1b1ce23d365c1f3abcdfba8809a92ccf247565d300a"
+  },
+  {
+   "name": "0052_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0052_c131ii_turn_0.001.log",
+   "sha256": "b4d38ced2d1451d11afd9ca361f55a637f94ccdc54389d441057e2884f4c6054"
+  },
+  {
+   "name": "0053_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0053_c131ii_turn_0.001.log",
+   "sha256": "e309165f5411c3dbcbc3d7c81d5c0a5f22532a9dc35a4a8cad90da257ae769ae"
+  },
+  {
+   "name": "0054_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0054_c131ii_turn_0.001.log",
+   "sha256": "a4a5a841cac8c5bd6bb1152572428e117e218f49817634b43b9c73507c7ce848"
+  },
+  {
+   "name": "0055_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0055_c131ii_turn_0.001.log",
+   "sha256": "40eaa138fee478043f3c637e6da1208cc0f3ee21090aa7512a42c189ffe8e91b"
+  },
+  {
+   "name": "0056_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0056_c131ii_turn_0.001.log",
+   "sha256": "150ce756bfc0d0252eb6332dc1716d94fdaa2ec053bae040adafdf1926cb2127"
+  },
+  {
+   "name": "0057_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0057_c131ii_turn_0.001.log",
+   "sha256": "29e29d9698c21e4bab7915c9c27d3e5158ad112db023906ef62962efbf86bb8f"
+  },
+  {
+   "name": "0058_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0058_c131ii_turn_0.001.log",
+   "sha256": "0c902576e5f8806e25a6d8da80f4c06308ddab2ce2cf63ca8583de6972251de2"
+  },
+  {
+   "name": "0059_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0059_c131ii_turn_0.001.log",
+   "sha256": "994b56dbb840f65bc5029fbae27e93c0fac95f36fc7b19a787839b24ad71d6a3"
+  },
+  {
+   "name": "0060_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0060_c131ii_turn_0.001.log",
+   "sha256": "c1445ad3fc7493e9d7dc4720830d898c740729367b2951bc3be622d3609ef07c"
+  },
+  {
+   "name": "0061_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0061_c131ii_turn_0.001.log",
+   "sha256": "8061acba0d208894f9b126d424fde8f6514060a60e1b3d9904fa05837434ae38"
+  },
+  {
+   "name": "0062_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0062_c131ii_turn_0.001.log",
+   "sha256": "71fe8e12550f958170750f575199b4235b8606666cc44f95ed2809132dcbd7aa"
+  },
+  {
+   "name": "0063_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0063_c131ii_turn_0.001.log",
+   "sha256": "99482d9a9e7ff86511f1e374a1c15cf208242336c61aa5fef0049f2c3de46973"
+  },
+  {
+   "name": "0064_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0064_c131ii_turn_0.001.log",
+   "sha256": "6c6018d3fc15892ecad77b002910a0c8744883b071a067b258b1a3aab0d34d72"
+  },
+  {
+   "name": "0065_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0065_c131ii_turn_0.001.log",
+   "sha256": "908737d5213fe0c09b27d6a8294ba0182754f86beb09f09b697e08bf9c50c9d8"
+  },
+  {
+   "name": "0066_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0066_c131ii_turn_0.001.log",
+   "sha256": "e1398a1c84ccb6e17570b7bb31a5f946405ce3e436383162a404f27aeee22988"
+  },
+  {
+   "name": "0067_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0067_c131ii_turn_0.001.log",
+   "sha256": "88c4a2b437e3282cdd674b2a19b82d3fb9ef9c066a132623cc0c48cd91e168cc"
+  },
+  {
+   "name": "0068_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0068_c131ii_turn_0.001.log",
+   "sha256": "4454e8e287504edb01803bf6d002e21b63f1fabe66514b61ff8cf855e327604e"
+  },
+  {
+   "name": "0069_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0069_c131ii_turn_0.001.log",
+   "sha256": "864ebaf953cc2f5742f3072d12143f31e8c820e7849486cc983f8787b13d0f84"
+  },
+  {
+   "name": "0070_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0070_c131ii_turn_0.001.log",
+   "sha256": "90991615dc7ea9b212a9d865ecb11001c320d36e4746d72193c6b24e23cb19ae"
+  },
+  {
+   "name": "0071_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0071_c131ii_turn_0.001.log",
+   "sha256": "2afcb6cd09dc91804632742c4f673f9750bd79e99f26e6c6c808fd311e67ef0c"
+  },
+  {
+   "name": "0072_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0072_c131ii_turn_0.001.log",
+   "sha256": "5a960dff09d7705a92a6a9c00ea22183b8f03d1cf967ccf86a9cad9a5adec418"
+  },
+  {
+   "name": "0073_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0073_c131ii_turn_0.001.log",
+   "sha256": "7a5da12c69a5c72710acbaf1f20b67258a2210a6909ca66afd51a46d185128b0"
+  },
+  {
+   "name": "0074_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0074_c131ii_turn_0.001.log",
+   "sha256": "fb6bbb2bab81ff1a20c51994e94662d787025bd582928379654ff9687ff1b2e0"
+  },
+  {
+   "name": "0075_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0075_c131ii_turn_0.001.log",
+   "sha256": "17883a4f08ccb0a2590be1604f27c75fa1fce72f129dab58a0c8affae160f832"
+  },
+  {
+   "name": "0076_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0076_c131ii_turn_0.001.log",
+   "sha256": "c962fb523f79c1b0e040fe80d1fdbcec56028e127a85cfe683e9edc5fe718c1e"
+  },
+  {
+   "name": "0077_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0077_c131ii_turn_0.001.log",
+   "sha256": "fd8ed93249d722a360e1cd2b259699f4e07448578ff868d462ba6a43cdf1f5a5"
+  },
+  {
+   "name": "0078_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0078_c131ii_turn_0.001.log",
+   "sha256": "cb3db7c03915cb09e099a0aa3d573c8ff1b026cae930e008b1a420b9b2794b31"
+  },
+  {
+   "name": "0079_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0079_c131ii_turn_0.001.log",
+   "sha256": "fcf0decf45de5c85e7c91f631741582bb981aad99663e493070a2ecafbfd078f"
+  },
+  {
+   "name": "0080_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0080_c131ii_turn_0.001.log",
+   "sha256": "4e02d853c3a49de31752a77173cae75c4f4e4bf767855a31e538146603fe5c1d"
+  },
+  {
+   "name": "0081_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0081_c131ii_turn_0.001.log",
+   "sha256": "34f11dc2bfb6c9a47454fececbc64d2dfaaee630d27707b8952ade0ab42e3285"
+  },
+  {
+   "name": "0082_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0082_c131ii_turn_0.001.log",
+   "sha256": "fbbe6596c9ea1bb32a42c4c13660056dbb91420362b6ddf3a9afd999683d7e14"
+  },
+  {
+   "name": "0083_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0083_c131ii_turn_0.001.log",
+   "sha256": "9929a05690c1c4dacf98e83612561b69596bf7ab1c4c64bc355bbc6168054656"
+  },
+  {
+   "name": "0084_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0084_c131ii_turn_0.001.log",
+   "sha256": "f6ff36f5a28a5c1ff345709724ab426f83aea9923af6cc7dc433904f5c2e2c3a"
+  },
+  {
+   "name": "0085_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0085_c131ii_turn_0.001.log",
+   "sha256": "ed04cf93d168dba9517443233a429e6950e9ee940545286d5509d7af877b67ab"
+  },
+  {
+   "name": "0086_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0086_c131ii_turn_0.001.log",
+   "sha256": "01d4cfe3a17417979362d72f04bffb2652017dd38047d368ae09fd72be9f8c88"
+  },
+  {
+   "name": "0087_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0087_c131ii_turn_0.001.log",
+   "sha256": "26fe9594f5c4abc352198e7d21e9eb4c210b9168bc63c59c3f1487eced5a4910"
+  },
+  {
+   "name": "0088_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0088_c131ii_turn_0.001.log",
+   "sha256": "5430da94295cf0a732a32fb35c30989fd10968d7ec656e588ff9b3e3d2470a14"
+  },
+  {
+   "name": "0089_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0089_c131ii_turn_0.001.log",
+   "sha256": "4ca963a0ec9fcb3ed5b57006e49beef1c60dfaf3c1276af6603b22a669a4912f"
+  },
+  {
+   "name": "0090_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0090_c131ii_turn_0.001.log",
+   "sha256": "f9ae565ab22dbab83ff4122acb22ba92232abba45d8c65d50b4d1800ce3696ca"
+  },
+  {
+   "name": "0091_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0091_c131ii_turn_0.001.log",
+   "sha256": "3b4a91ebef7567ca2415e1536dfe2725750fd0677a00d6325eeb45a6ad33f3ee"
+  },
+  {
+   "name": "0092_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0092_c131ii_turn_0.001.log",
+   "sha256": "8fd7bc235c20e0cbd999920f66db44a1d074f94f5310ff80e5048494bb54538d"
+  },
+  {
+   "name": "0093_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0093_c131ii_turn_0.001.log",
+   "sha256": "4c3aaf1b64dbcaca59bbcf07e630aa4ea77326a0960a6b9502368e032a584625"
+  },
+  {
+   "name": "0094_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0094_c131ii_turn_0.001.log",
+   "sha256": "6a5d6e01ca080cf7ca5afaee21eed50b0e3ee768931c7b5a1ce3b13483aef329"
+  },
+  {
+   "name": "0095_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0095_c131ii_turn_0.001.log",
+   "sha256": "d7f864b690ed7b19ae48da0eb6f574fd8116b34b7c27f93f448badb9310ef496"
+  },
+  {
+   "name": "0096_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0096_c131ii_turn_0.001.log",
+   "sha256": "5cfe941ff0040b834d2df9ae6acaa0f5fcf69fdd64a6f5c1b6f4e07ef53c35c2"
+  },
+  {
+   "name": "0097_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0097_c131ii_turn_0.001.log",
+   "sha256": "8c32e2c7da54fe78d020b3231702637e0837477cd8f8adb7f3b1a9dd8041e760"
+  },
+  {
+   "name": "0098_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0098_c131ii_turn_0.001.log",
+   "sha256": "ba81191275ef44f2786de286889545525a07b976448285fd814f727cd4193d55"
+  },
+  {
+   "name": "0099_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0099_c131ii_turn_0.001.log",
+   "sha256": "35ee7272990dbf60934c0fee8872ce5693d2e66477b7aba7db4044c01786fae1"
+  },
+  {
+   "name": "0100_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0100_c131ii_turn_0.001.log",
+   "sha256": "f872258e2926b643a89cee9c37ec841092ef42221cbcc898936a3ce625e31f03"
+  },
+  {
+   "name": "0101_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0101_c131ii_turn_0.001.log",
+   "sha256": "41509aee4a25e98fb0d0cad118f4b7c6220dff68e27f92133e84be5ab878f936"
+  },
+  {
+   "name": "0102_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0102_c131ii_turn_0.001.log",
+   "sha256": "2ffca10a5a3bcb50be18fa0e596311bd4e24a34e4b8246eec2c5cc9a3b2099bd"
+  },
+  {
+   "name": "0103_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0103_c131ii_turn_0.001.log",
+   "sha256": "fcfd0ee8fa7a33be91a804e99668df9bf3f5e19432153eae212c1963d7e3fd13"
+  },
+  {
+   "name": "0104_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0104_c131ii_turn_0.001.log",
+   "sha256": "9dfac5cf5240e930d36627a4f52d1c61db52e0ee805d4a431bd1a1e9179179b0"
+  },
+  {
+   "name": "0105_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0105_c131ii_turn_0.001.log",
+   "sha256": "aac282588ef137586f62ca9a47181a31ef41b6225054e33c1a45866a9c32479b"
+  },
+  {
+   "name": "0106_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0106_c131ii_turn_0.001.log",
+   "sha256": "891e4b849054e7c8cd2133748f5bc453b8961487337c29e27f1e2c5eaca7f496"
+  },
+  {
+   "name": "0107_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0107_c131ii_turn_0.001.log",
+   "sha256": "0fd53972ab28134ac994c1b4429f55d92fc380f3637d3f852ef3c405c83417a8"
+  },
+  {
+   "name": "0108_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0108_c131ii_turn_0.001.log",
+   "sha256": "8eeacf09fd528dc62a6fb9d06cd86318f0ca40d3efdfcbac1146dd3e0d17ab0d"
+  },
+  {
+   "name": "0109_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0109_c131ii_turn_0.001.log",
+   "sha256": "d15ccf0c98361ff6b0c4a41fedd9213feb2b0bf30655ba08a1e37902eca5d1f0"
+  },
+  {
+   "name": "0110_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0110_c131ii_turn_0.001.log",
+   "sha256": "6cfaee97f4674e52d517c796a6eb36bd5d3943369c26a2575f9fdfa3a7a8d70f"
+  },
+  {
+   "name": "0111_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0111_c131ii_turn_0.001.log",
+   "sha256": "b51f4713cdb513bad15ee5cd44c59ebf457ced35e8dc3be50f5ee4c768a600d8"
+  },
+  {
+   "name": "0112_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0112_c131ii_turn_0.001.log",
+   "sha256": "359bdfe62fd1223eaa279dbac8c63a6afba8cf04f87cec8c70ff76ad6c36ea5d"
+  },
+  {
+   "name": "0113_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0113_c131ii_turn_0.001.log",
+   "sha256": "8c289abb65071c0cf1008b10afacaf55a5d3040836b1b2f91d6e7003e38f8ea9"
+  },
+  {
+   "name": "0114_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0114_c131ii_turn_0.001.log",
+   "sha256": "feb42d72d6352f9beb83e3c143674f718a1c65974305f5d77632b0fee753c86d"
+  },
+  {
+   "name": "0115_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0115_c131ii_turn_0.001.log",
+   "sha256": "49cd61d6c0040016b3d47ca187451d7c84205d08cb5a7c78ec74d82693eae762"
+  },
+  {
+   "name": "0116_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0116_c131ii_turn_0.001.log",
+   "sha256": "0a02b2a44d5a15acc17dc3a9de4ec26ced215330668bcf79828df66748c72707"
+  },
+  {
+   "name": "0117_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0117_c131ii_turn_0.001.log",
+   "sha256": "abe591b3ecddea8f247c58e0ff55499b19245a90c99bec929525449333f0aa88"
+  },
+  {
+   "name": "0118_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0118_c131ii_turn_0.001.log",
+   "sha256": "9888030aed55303dd3cf5b7c2182dbbca464aea68dbda258e9ecd9db49a329a1"
+  },
+  {
+   "name": "0119_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0119_c131ii_turn_0.001.log",
+   "sha256": "d5078a048c3655b2378c16d75fb752c51bc5149e277b18bca8b6c16a6c1dd23e"
+  },
+  {
+   "name": "0120_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0120_c131ii_turn_0.001.log",
+   "sha256": "5258441ef1e563b3a6971b72c02a2a172988c5de10b96246086da44d6ff4f05f"
+  },
+  {
+   "name": "0121_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0121_c131ii_turn_0.001.log",
+   "sha256": "75a7f97508f399f96af268bf06b38b9b2f7d4da4dfe9b7dd4f325c14aa3ccdf0"
+  },
+  {
+   "name": "0122_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0122_c131ii_turn_0.001.log",
+   "sha256": "b2e2f9f276c53eb4a01733dca9697b871fe0d4dd8ce35970c1fc04ec00e4ffb0"
+  },
+  {
+   "name": "0123_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0123_c131ii_turn_0.001.log",
+   "sha256": "4683fcbe1a638dd6ec1e5c77796ca36ba93b56134f0538052c715e459cfbb8f9"
+  },
+  {
+   "name": "0124_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0124_c131ii_turn_0.001.log",
+   "sha256": "b0e3861f12685cc293bedbbc7ed930f8624f3971f5c686da248567b008da3d9e"
+  },
+  {
+   "name": "0125_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0125_c131ii_turn_0.001.log",
+   "sha256": "ccb780a8a0b3ebff44469fd879b32748700f0d168d42d880016ca6e69e74d706"
+  },
+  {
+   "name": "0126_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0126_c131ii_turn_0.001.log",
+   "sha256": "78a50aefe815c928a9386fe22bf110f97faed08096f448bc990e414c60acc92b"
+  },
+  {
+   "name": "0127_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0127_c131ii_turn_0.001.log",
+   "sha256": "f558d7aab7af33a7336863fab3ac2941d7fbd3ea590f2c2dcb64c8c1d00155bb"
+  },
+  {
+   "name": "0128_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0128_c131ii_turn_0.001.log",
+   "sha256": "8430e677f4d478453406d7b8786c42a83c30109dcdc18c8763b564ad0746cb36"
+  },
+  {
+   "name": "0129_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0129_c131ii_turn_0.001.log",
+   "sha256": "89f5b4e829602e2441c736f17a9b8a658c9cb17eae8fd1e384b6bca7bcc5ee33"
+  },
+  {
+   "name": "0130_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0130_c131ii_turn_0.001.log",
+   "sha256": "92992c853165d2b377c95d513653420db9831d312bb45e813ad6adb070076752"
+  },
+  {
+   "name": "0131_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0131_c131ii_turn_0.001.log",
+   "sha256": "cabd7226b2839969cbd6633561a8e0370b16202d171bf9281557cb8486fc7d27"
+  },
+  {
+   "name": "0132_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0132_c131ii_turn_0.001.log",
+   "sha256": "8627c248c6338658d8c98da27b5a389bf0b12e80c870ff0a0e212b82f423a928"
+  },
+  {
+   "name": "0133_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0133_c131ii_turn_0.001.log",
+   "sha256": "5859b0b5cd7334a5f179c4ee7486679898ba79ef51a793da118c76e67b4fb038"
+  },
+  {
+   "name": "0134_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0134_c131ii_turn_0.001.log",
+   "sha256": "64fc8a4a3362211cd038f8fd5d85e7788f1c7eeee63fd88fb836caaa2add098b"
+  },
+  {
+   "name": "0135_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0135_c131ii_turn_0.001.log",
+   "sha256": "5179ee9fd1fc671e86fb739e182f5896d9aab31a07d21b5f1aaf6b9716e4b127"
+  },
+  {
+   "name": "0136_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0136_c131ii_turn_0.001.log",
+   "sha256": "9d16b5798b720ab5201eba003d091fac9d09aab6a5d0a2d9de203b246d8c1866"
+  },
+  {
+   "name": "0137_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0137_c131ii_turn_0.001.log",
+   "sha256": "b2a4456ca75abdbae8655c2c050d8d929e218c98047c6cdf8d70fbdea763bd23"
+  },
+  {
+   "name": "0138_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0138_c131ii_turn_0.001.log",
+   "sha256": "bf12eba3103ebb3c8d0db99e21be68b4f6f346c7aed67385f4d0dcafbcf3ee29"
+  },
+  {
+   "name": "0139_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0139_c131ii_turn_0.001.log",
+   "sha256": "dbf7a896452c94ebcfc4ae70dd2008809783ae216ccb004c2cd1cec170eed82f"
+  },
+  {
+   "name": "0140_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0140_c131ii_turn_0.001.log",
+   "sha256": "d76ed85d0304f21b4ca51188d12bbc2f80a21a79328722e47abb2bab47714c4d"
+  },
+  {
+   "name": "0141_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0141_c131ii_turn_0.001.log",
+   "sha256": "60818653d77cabb335717edf31c062dd177804a7904d8de1e8d86191ac9eae6b"
+  },
+  {
+   "name": "0142_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0142_c131ii_turn_0.001.log",
+   "sha256": "ce53e5c6fbb9b33a120835ac3c8a563af63b048131d308dea5378caf518d7c64"
+  },
+  {
+   "name": "0143_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0143_c131ii_turn_0.001.log",
+   "sha256": "1d65d74e0b76960d99fe7a2b39af9d37bce025409f0840244fa765ab2d98c5ed"
+  },
+  {
+   "name": "0144_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0144_c131ii_turn_0.001.log",
+   "sha256": "09c1b5ad6e56fd923a36891683cf32c66f17405bc062576b5ab3ff39f1da82ae"
+  },
+  {
+   "name": "0145_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0145_c131ii_turn_0.001.log",
+   "sha256": "d5acb935c2dd6b8f29cf3d212d7cbc77e5e40be87e610fe8e3ec9b03b3e40bc3"
+  },
+  {
+   "name": "0146_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0146_c131ii_turn_0.001.log",
+   "sha256": "577a5d03ab7843438a06406676d7781b1638e3b4b63f553f27765515991057ed"
+  },
+  {
+   "name": "0147_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0147_c131ii_turn_0.001.log",
+   "sha256": "59db264409589806451d6cd8feff585d5895b99902408456ad3a1a97a37c8ff6"
+  },
+  {
+   "name": "0148_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0148_c131ii_turn_0.001.log",
+   "sha256": "1137f259a121946a0ff3a4bd5b131ac487f80da5174a3423525e1f026ff4be43"
+  },
+  {
+   "name": "0149_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0149_c131ii_turn_0.001.log",
+   "sha256": "59d9d1699d798b92677844609bac726d61b706687d9d1542efe0a1db48fa11fe"
+  },
+  {
+   "name": "0150_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0150_c131ii_turn_0.001.log",
+   "sha256": "3a7aea1f6d312f36205a32c7398c92df89e40c3847c3af5461a8eeb8809b94b6"
+  },
+  {
+   "name": "0151_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0151_c131ii_turn_0.001.log",
+   "sha256": "0948eb7f291a183ee25cdd42176e9484d4c02a722510383f99bfc50092ee64ac"
+  },
+  {
+   "name": "0152_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0152_c131ii_turn_0.001.log",
+   "sha256": "d66a1b3517ab97bf4aeac5d9a35be9081e100a402d4c68c0168bb2b0466e6f1b"
+  },
+  {
+   "name": "0153_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0153_c131ii_turn_0.001.log",
+   "sha256": "ac8d505d6a5b43141f73a6abe3e9d412655396393defa13af82bf94f87dc7dc4"
+  },
+  {
+   "name": "0154_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0154_c131ii_turn_0.001.log",
+   "sha256": "16f30f02faeab2023b8aa0b7313dd928f6c97d3ef300ecd5187c16014c98b6f7"
+  },
+  {
+   "name": "0155_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0155_c131ii_turn_0.001.log",
+   "sha256": "01f6064945dda00a592e22ae065f8b072b6ba582389ffe2dff09ed2a4eafebff"
+  },
+  {
+   "name": "0156_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0156_c131ii_turn_0.001.log",
+   "sha256": "21184c6f4df544cfea8c33f563316e9b83cdabfcd32b8b4bcf4655e009366f6d"
+  },
+  {
+   "name": "0157_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0157_c131ii_turn_0.001.log",
+   "sha256": "36d61837c2957cc6d722978dac9abe458c07dec30961f5b715d9d3d97abd8da4"
+  },
+  {
+   "name": "0158_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0158_c131ii_turn_0.001.log",
+   "sha256": "45f12c549f529209e76b5bc75201f06a61521164fdf335d7c0591c77ec581a58"
+  },
+  {
+   "name": "0159_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0159_c131ii_turn_0.001.log",
+   "sha256": "758956962a4bf7eba98d432515f219fd3217bf1adae953ae29e4a7aca51352b2"
+  },
+  {
+   "name": "0160_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0160_c131ii_turn_0.001.log",
+   "sha256": "b39f37a63ddcc6eef63c2dde815e3945dc734497d4bc00d1af2df723310a37e1"
+  },
+  {
+   "name": "0161_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0161_c131ii_turn_0.001.log",
+   "sha256": "7b87b6fb7d5b3d66945a159693c6adfab2a646929f2ea5ae0f83f9e4521dc2e3"
+  },
+  {
+   "name": "0162_c131ii_turn_0.001",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0162_c131ii_turn_0.001.log",
+   "sha256": "79df2523c47150f9cd23f7d08f4ab564244ffe42fa564efe43d696c13a95102c"
+  },
+  {
+   "name": "0163_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0163_c131ii_turn_0.01.log",
+   "sha256": "77166dda0dfb2893c72e86dd295b6ed6defaae1a2803de9d01d421c4ee8d54b9"
+  },
+  {
+   "name": "0164_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0164_c131ii_turn_0.01.log",
+   "sha256": "13715d55686f72650140a06cb115a06c686b0162d4d2574a07d30b80fac3966e"
+  },
+  {
+   "name": "0165_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0165_c131ii_turn_0.01.log",
+   "sha256": "c0f575fcea5ab6935dcefd5defa86525cf6befb34a3432b36429d6c5f8d85814"
+  },
+  {
+   "name": "0166_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0166_c131ii_turn_0.01.log",
+   "sha256": "b060b3903ca3032b7bf25da6326d3b89d708850f19274376fe6364261c17258d"
+  },
+  {
+   "name": "0167_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0167_c131ii_turn_0.01.log",
+   "sha256": "c46bd7d4d3a2f05388bd9a95af91ed2f024905005203ca610b5c94b556693202"
+  },
+  {
+   "name": "0168_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0168_c131ii_turn_0.01.log",
+   "sha256": "f56cb7de4e9db4ae2f126b20d8d57b7eb80078208ebd458a7bd3daaba5a3948c"
+  },
+  {
+   "name": "0169_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0169_c131ii_turn_0.01.log",
+   "sha256": "742ef2b539ab9f920c60ffefb6bd44007b3561eed64987234d13709d44514e14"
+  },
+  {
+   "name": "0170_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0170_c131ii_turn_0.01.log",
+   "sha256": "5b67f49c3c1c15e1068eb56d0f8519b657c2185902d40686de59adf7ae1ff5eb"
+  },
+  {
+   "name": "0171_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0171_c131ii_turn_0.01.log",
+   "sha256": "4ac7b522af6f4234027a169da2151d7c5702d2e6b99b7d56c01d28dc640a0344"
+  },
+  {
+   "name": "0172_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0172_c131ii_turn_0.01.log",
+   "sha256": "29a69ed3f67f355f8877511a845a4e4da655519fd4bb876c2bbc966779e13d76"
+  },
+  {
+   "name": "0173_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0173_c131ii_turn_0.01.log",
+   "sha256": "4b25bf730131266eee04467bf1eb159400c2dc72f12cae260d01098d1e37f946"
+  },
+  {
+   "name": "0174_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0174_c131ii_turn_0.01.log",
+   "sha256": "3c641af3167a2ee33dbe22de03a296a884d439ccd7cdd21a29b58b6c6f829cfa"
+  },
+  {
+   "name": "0175_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0175_c131ii_turn_0.01.log",
+   "sha256": "ce193cd4666f2c07c0b7571e3ec829b379e998080b0c911b29dbc042cb104e2c"
+  },
+  {
+   "name": "0176_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0176_c131ii_turn_0.01.log",
+   "sha256": "7edfb5dc54e613da6cb401df6afa16073899d8d255a3f43c60fe177967212a43"
+  },
+  {
+   "name": "0177_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0177_c131ii_turn_0.01.log",
+   "sha256": "ef06db456971ef473c4a52a123b29a7e38f8b203e4a07c14ff3be89ff1c28a9d"
+  },
+  {
+   "name": "0178_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0178_c131ii_turn_0.01.log",
+   "sha256": "8c8d2eaa4b8273a9ede5004e328767d9554cf1ca7d59f198baf0a784f77c6af0"
+  },
+  {
+   "name": "0179_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0179_c131ii_turn_0.01.log",
+   "sha256": "321a9b7b71ea29a7827ce20787e52d84ca5ed446643e9935a007aa68065fe1c8"
+  },
+  {
+   "name": "0180_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0180_c131ii_turn_0.01.log",
+   "sha256": "2a0a777392b4612d9689e53ea3c4539429ea7791f743af38a969c8ce625abb7e"
+  },
+  {
+   "name": "0181_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0181_c131ii_turn_0.01.log",
+   "sha256": "f4b27aedd0755afb1483bacb529838dc49fb22c47853c51ea3fcf9f1f19dc157"
+  },
+  {
+   "name": "0182_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0182_c131ii_turn_0.01.log",
+   "sha256": "6c8065e4631e7bac664c5cecb51e24ca82f015f3f2d56da121ceff25aab41456"
+  },
+  {
+   "name": "0183_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0183_c131ii_turn_0.01.log",
+   "sha256": "aa2b8bdc7b78808735335fa5988fe4ccf2bd81cc3b5a592dc784eafbbca4fe87"
+  },
+  {
+   "name": "0184_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0184_c131ii_turn_0.01.log",
+   "sha256": "d147ee5e57457e30252e043804484d646624330e72d41619a0ef931e2056c6f7"
+  },
+  {
+   "name": "0185_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0185_c131ii_turn_0.01.log",
+   "sha256": "087c61641ec7bc7cdbe0f850f185a1a1f149aef411c9a4c2a3ce11bb31145269"
+  },
+  {
+   "name": "0186_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0186_c131ii_turn_0.01.log",
+   "sha256": "862e0a1cf807615103590a6a1b9b0a4aeaa103c98ffecc32c9a948434a9ec234"
+  },
+  {
+   "name": "0187_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0187_c131ii_turn_0.01.log",
+   "sha256": "7a286e852cd207263fa68ff74de367f12826d19fec7ddfe0d04b9d938ea6013a"
+  },
+  {
+   "name": "0188_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0188_c131ii_turn_0.01.log",
+   "sha256": "07d117d10543ed29178b8915ba51e0b430a5995ffac88bb956d9b203a869ae4a"
+  },
+  {
+   "name": "0189_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0189_c131ii_turn_0.01.log",
+   "sha256": "10f4c4d9416c8794d30d168add3cd60848ed67c5386deebe5ce6d57fe81bcc05"
+  },
+  {
+   "name": "0190_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0190_c131ii_turn_0.01.log",
+   "sha256": "8e0a246f03ca2f39c4f20efc7489a328943bef17dd311101909b94b2dda175ca"
+  },
+  {
+   "name": "0191_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0191_c131ii_turn_0.01.log",
+   "sha256": "cdd7762be80fc869010411d6a84bb14916629d96dbdb18c6ff6d7936306f27f1"
+  },
+  {
+   "name": "0192_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0192_c131ii_turn_0.01.log",
+   "sha256": "00373420b4d6aae8e67ccae7fcb62f377438c788f3281941a7f970529538524e"
+  },
+  {
+   "name": "0193_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0193_c131ii_turn_0.01.log",
+   "sha256": "2229fc9bb7027469dfaabdd0ed0a1606f2e1411db2d5512ec68d611a7d98b114"
+  },
+  {
+   "name": "0194_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0194_c131ii_turn_0.01.log",
+   "sha256": "ba283ff20db22fc48d9467502ecb0b8094c2998a7debf39f5fe760e29086d07b"
+  },
+  {
+   "name": "0195_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0195_c131ii_turn_0.01.log",
+   "sha256": "14eceac4e85ddabb1271ff1cef12f594c25b8cfb10eac825f3d43775427b659b"
+  },
+  {
+   "name": "0196_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0196_c131ii_turn_0.01.log",
+   "sha256": "90ea5340c5ae3331b3ad88646591cb74f5a8c18bfbe911b2c108775ae15a6f39"
+  },
+  {
+   "name": "0197_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0197_c131ii_turn_0.01.log",
+   "sha256": "2382ec99d1a6e1f3f7bf13a3ab905947f4fdd66c5ee0c4b00feaf1e000525650"
+  },
+  {
+   "name": "0198_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0198_c131ii_turn_0.01.log",
+   "sha256": "a9887c2e08db8551d67309d56a60f76418e9d46b0acca7629144fe866237c0b9"
+  },
+  {
+   "name": "0199_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0199_c131ii_turn_0.01.log",
+   "sha256": "dcbbd88dc22176845f426e0edad83d4caf1192e1799048ed896b0396512b383c"
+  },
+  {
+   "name": "0200_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0200_c131ii_turn_0.01.log",
+   "sha256": "d71607d2ded8216103fc1efcc8c9e312be44a08001eb56a0c357da3636906c76"
+  },
+  {
+   "name": "0201_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0201_c131ii_turn_0.01.log",
+   "sha256": "dd5b49192062528c54fa2853ffea54f6a8a2b2a39051005657bd251a32502445"
+  },
+  {
+   "name": "0202_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0202_c131ii_turn_0.01.log",
+   "sha256": "b88bec3e469a5e9abe05f6de4032af65329250b3c3567cc7e82dbb52fb1fb59c"
+  },
+  {
+   "name": "0203_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0203_c131ii_turn_0.01.log",
+   "sha256": "1b92c3e79501a6f224ca137aa9f12a5794363b6a7b97292eb0b27921296a87ce"
+  },
+  {
+   "name": "0204_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0204_c131ii_turn_0.01.log",
+   "sha256": "d9c8e9a7924830b9322af5e15fb118f9acdbf818c7218ab15cdac7ba1d67e8af"
+  },
+  {
+   "name": "0205_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0205_c131ii_turn_0.01.log",
+   "sha256": "8d1f456a971bda8590e22a43e7fc1caf3b78b1ef90bda4af5c317a856d5dd32c"
+  },
+  {
+   "name": "0206_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0206_c131ii_turn_0.01.log",
+   "sha256": "fbc6e46adbf0cae83635d4a621acf743d2a850ebf3c125874a4fdcefeca312ac"
+  },
+  {
+   "name": "0207_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0207_c131ii_turn_0.01.log",
+   "sha256": "466153a09ecefbe0d37d17ea27d1c006fa54c7d22ff68a4f477d6ff90fe89d32"
+  },
+  {
+   "name": "0208_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0208_c131ii_turn_0.01.log",
+   "sha256": "dfc3bc306abfc7f8206f97a0cfce9182e93ff9e101754e0e5807cc10852cfd16"
+  },
+  {
+   "name": "0209_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0209_c131ii_turn_0.01.log",
+   "sha256": "57ffb5befb4aeea9671776e94970fbfbefddd5b2fdb9dab37a73482d52b2aa27"
+  },
+  {
+   "name": "0210_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0210_c131ii_turn_0.01.log",
+   "sha256": "26781c819deafee47b776d0c1c042b6712ad21823b3b58cbe9f9ed4bd1c13e32"
+  },
+  {
+   "name": "0211_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0211_c131ii_turn_0.01.log",
+   "sha256": "eaa450f02a10b13760eaf530a11f793b3e3986c8ec94d1e64bc33997e02221c2"
+  },
+  {
+   "name": "0212_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0212_c131ii_turn_0.01.log",
+   "sha256": "ceed1a0c1896e0ba139aca2e990f49ff27249d7d85247a6607f3c715f3b15e36"
+  },
+  {
+   "name": "0213_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0213_c131ii_turn_0.01.log",
+   "sha256": "db355cc002a9e7b7d12befcfa60ce26704bcdaead30d76179f62ad97c4a33782"
+  },
+  {
+   "name": "0214_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0214_c131ii_turn_0.01.log",
+   "sha256": "1a13535bcb926dd0fdeba60af7a45b930fcab1c332b228d2ae70018e79706cda"
+  },
+  {
+   "name": "0215_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0215_c131ii_turn_0.01.log",
+   "sha256": "be08d2ed7e6e8bae010de2d6f5a558895e51558334a08380a9016978a93f72b2"
+  },
+  {
+   "name": "0216_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0216_c131ii_turn_0.01.log",
+   "sha256": "28cd77f102c41b7456a32fd13761e4273bb5b3a64a19625d39e26e6c2bb6da61"
+  },
+  {
+   "name": "0217_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0217_c131ii_turn_0.01.log",
+   "sha256": "dd0a18813f03ea4dbaeacfefd4eb3cec3b3ac2cf76734fb7103cef62b0051da9"
+  },
+  {
+   "name": "0218_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0218_c131ii_turn_0.01.log",
+   "sha256": "d0f6d65b17fed0f1e5889f91a3b1584c98f1ba51fa9419a265dfa5b1eeadf895"
+  },
+  {
+   "name": "0219_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0219_c131ii_turn_0.01.log",
+   "sha256": "1ccb923bb414dc6df80840a9928709b519eb7c4a0af65f24a4840cda927e2b37"
+  },
+  {
+   "name": "0220_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0220_c131ii_turn_0.01.log",
+   "sha256": "38ccdcb56171742ed89e7bbbee941a3cf9d807c750a530e2c74f6a309b4193de"
+  },
+  {
+   "name": "0221_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0221_c131ii_turn_0.01.log",
+   "sha256": "67fb7c2884f4d160e31a29c2b1fbd92141ce0c8538e8c4f2a7ef6e2901d7b510"
+  },
+  {
+   "name": "0222_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0222_c131ii_turn_0.01.log",
+   "sha256": "655ce8f51eb3ea98b329c6306a0c21c553fd4482359225783825315e5940f3ae"
+  },
+  {
+   "name": "0223_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0223_c131ii_turn_0.01.log",
+   "sha256": "1a2a8d1cd7c99c2480a1ee858f22aa1da98a6c3c5333b1dc0c0c54e07844ed72"
+  },
+  {
+   "name": "0224_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0224_c131ii_turn_0.01.log",
+   "sha256": "eafeb8c559088931c786d0716d64a6957b458a109f89fb05717559366200973f"
+  },
+  {
+   "name": "0225_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0225_c131ii_turn_0.01.log",
+   "sha256": "2a4b25f37328c97438fd10896b516551828785897abbd90a97116efdffbf08ee"
+  },
+  {
+   "name": "0226_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0226_c131ii_turn_0.01.log",
+   "sha256": "e02ce68c5bec0b4b473fdceaa142d85d12cbdcf43a8b16440a1ffc28a93dd0df"
+  },
+  {
+   "name": "0227_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0227_c131ii_turn_0.01.log",
+   "sha256": "bdb13715fa36f7ad41da7e4f6069816b6002ee4e65b5e2e178d2748b15028d53"
+  },
+  {
+   "name": "0228_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0228_c131ii_turn_0.01.log",
+   "sha256": "c2a477006e52649f36b9b0c820169fc76b6e4ff4a1db02afccf29ecda4449d57"
+  },
+  {
+   "name": "0229_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0229_c131ii_turn_0.01.log",
+   "sha256": "6c5155886ccccf54215372954abfaf36bfeb9c032b1bb75a67f8a3f24f896179"
+  },
+  {
+   "name": "0230_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0230_c131ii_turn_0.01.log",
+   "sha256": "c839b9455a088100b9901327976b0b6a8af741d072a91a6060b3ff0a1b572306"
+  },
+  {
+   "name": "0231_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0231_c131ii_turn_0.01.log",
+   "sha256": "8161f91f6f14307e2707b754c66b220f2d18013d949871e73cfbecf7e603f28e"
+  },
+  {
+   "name": "0232_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0232_c131ii_turn_0.01.log",
+   "sha256": "7f116c6c2b9abdb82d7638f682dc79f724695a491505b96dc9c0e0d3668bdff4"
+  },
+  {
+   "name": "0233_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0233_c131ii_turn_0.01.log",
+   "sha256": "847ca3a2640d1edf05a24c485b331da7a518552dbe2de18ab9e64616274371aa"
+  },
+  {
+   "name": "0234_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0234_c131ii_turn_0.01.log",
+   "sha256": "d563a6be7409ae558887d668c57a5a544c6353c9499567badc76d65ab83f8e61"
+  },
+  {
+   "name": "0235_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0235_c131ii_turn_0.01.log",
+   "sha256": "f19707ac0211411b1ed3841059abc6ecfa687117ad4a08a9df709ec952e38e1f"
+  },
+  {
+   "name": "0236_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0236_c131ii_turn_0.01.log",
+   "sha256": "05464662c5f339856132c11cd17f3a0b13814fb72e42b4b5de57fb8bcf2680c5"
+  },
+  {
+   "name": "0237_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0237_c131ii_turn_0.01.log",
+   "sha256": "05cc80719592b7f8d62c69c4b876d3dd6abe7dcedff16896bd146d80c720ad68"
+  },
+  {
+   "name": "0238_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0238_c131ii_turn_0.01.log",
+   "sha256": "ac3d7f267283d6ebc5460ee2f2b4a361afe3358e8765d1f8ae4111170a0a0712"
+  },
+  {
+   "name": "0239_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0239_c131ii_turn_0.01.log",
+   "sha256": "7a509c0aeb1a66d74b683907cf754066bf4f80eaa21096b6dd56724efa2ff110"
+  },
+  {
+   "name": "0240_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0240_c131ii_turn_0.01.log",
+   "sha256": "51b4ab4c53ae4fc20a7980a9f990f7a90d52c43b8c1fd3f34268cdb7466853ba"
+  },
+  {
+   "name": "0241_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0241_c131ii_turn_0.01.log",
+   "sha256": "85ba71abc1148ee04bc3d2943875f6b167be2dab8e605d980f43bb9622b903e2"
+  },
+  {
+   "name": "0242_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0242_c131ii_turn_0.01.log",
+   "sha256": "78f245aea9542aad9c552165750708ae728c83391723b95d0b646ee33cc4c111"
+  },
+  {
+   "name": "0243_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0243_c131ii_turn_0.01.log",
+   "sha256": "21556d8a5563e32b6f29db765eafc5ae77dfacd66b90ced922097d64feeba620"
+  },
+  {
+   "name": "0244_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0244_c131ii_turn_0.01.log",
+   "sha256": "80495e988c5222fe7b9ee643bb1d49dd67e38003bdf392b6981444b7b768e3f8"
+  },
+  {
+   "name": "0245_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0245_c131ii_turn_0.01.log",
+   "sha256": "fa2593e9bdd3b2f881c44e601cb3112de8b86fe89f6136eaa7857deb4b52d252"
+  },
+  {
+   "name": "0246_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0246_c131ii_turn_0.01.log",
+   "sha256": "473423fbf13bd9dc88e8683e6ae6b76bc3048193283724cf730983c81d55e037"
+  },
+  {
+   "name": "0247_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0247_c131ii_turn_0.01.log",
+   "sha256": "78e6edca94b102fc7ae6b3221780d7c058e868fb62c563732894b1bdd93ad98e"
+  },
+  {
+   "name": "0248_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0248_c131ii_turn_0.01.log",
+   "sha256": "24225ac04d682998ce405ae8c58836d49d3953e87a105d43a1df340127805d02"
+  },
+  {
+   "name": "0249_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0249_c131ii_turn_0.01.log",
+   "sha256": "5ea3bc93f53990b3df832819e948e0add94f930ffb32e23c7dc16271275ddded"
+  },
+  {
+   "name": "0250_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0250_c131ii_turn_0.01.log",
+   "sha256": "77c34ad34d5697f0f4475f78f99fbbcc85a7e63bd9614b60ea8ffb89eed9c55a"
+  },
+  {
+   "name": "0251_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0251_c131ii_turn_0.01.log",
+   "sha256": "1fcfeb8ecad19daae2307d727bf8e5afb1f9816c42159ed5a52eb3494acd397f"
+  },
+  {
+   "name": "0252_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0252_c131ii_turn_0.01.log",
+   "sha256": "5a703ab4448edf7c844a0741565aa44a49a38643f3235e00ab5a21a6b4ee1493"
+  },
+  {
+   "name": "0253_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0253_c131ii_turn_0.01.log",
+   "sha256": "bda25559bd19b4f3fc1a321ef60f6038ec69a0e3bbd8b091328a179cbea37422"
+  },
+  {
+   "name": "0254_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0254_c131ii_turn_0.01.log",
+   "sha256": "df82b2dee0142dc31bafa954ad1946b95160c2e68f1d808d96096b3f8e52bac0"
+  },
+  {
+   "name": "0255_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0255_c131ii_turn_0.01.log",
+   "sha256": "7a221ef40459a34899b2eaab6c577fcf2fe0437ffeb0cfb1647304245d879492"
+  },
+  {
+   "name": "0256_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0256_c131ii_turn_0.01.log",
+   "sha256": "caea88e9d8649d19ca1238aa15d611fb0ad4ba00d9a017cc4663f45057640623"
+  },
+  {
+   "name": "0257_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0257_c131ii_turn_0.01.log",
+   "sha256": "c2b351b616c651d558a10fea706e1e596682eda2d782c2405a70e9c6982be17d"
+  },
+  {
+   "name": "0258_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0258_c131ii_turn_0.01.log",
+   "sha256": "a3bbae6f8a74cc9508258a21ebd5ec19e1d7208f1c358f3f9e5db53c3bcc6cfe"
+  },
+  {
+   "name": "0259_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0259_c131ii_turn_0.01.log",
+   "sha256": "c5d57f93962326a1b4a2fac5047b68d94fb1dfa58746d351d5b35ea857531abf"
+  },
+  {
+   "name": "0260_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0260_c131ii_turn_0.01.log",
+   "sha256": "bdd3287df7c7b3afdbbd799c95607203799406fc2a33692bf70e3cfb7998c943"
+  },
+  {
+   "name": "0261_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0261_c131ii_turn_0.01.log",
+   "sha256": "32294245b4ff8d5baa7c56a051ce41619d942aedacbd832243f2dc93ec6605a0"
+  },
+  {
+   "name": "0262_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0262_c131ii_turn_0.01.log",
+   "sha256": "4ae9a8f2b5e2ab1d33405fa549827029707a150fb91fef84b4b495818b972ad4"
+  },
+  {
+   "name": "0263_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0263_c131ii_turn_0.01.log",
+   "sha256": "4330b8d0a0bea92babcbeef59bd3de6b2cf6e50ee617ad0c6ae41eb8b3311523"
+  },
+  {
+   "name": "0264_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0264_c131ii_turn_0.01.log",
+   "sha256": "33dec009f07f302064dba0c56b9d5e17f8886f396b93031b21dfca89d830789c"
+  },
+  {
+   "name": "0265_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0265_c131ii_turn_0.01.log",
+   "sha256": "908537c5c740184924999ee1451245c0f20d55574eeed0d697e518a8e41a6e1b"
+  },
+  {
+   "name": "0266_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0266_c131ii_turn_0.01.log",
+   "sha256": "b5450b53dfae5a8366213a2c7e3f134a33fe6c0bb5c57b662d54129a2c4bca19"
+  },
+  {
+   "name": "0267_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0267_c131ii_turn_0.01.log",
+   "sha256": "6570aead238711ec5681e710d744624af698a10257ae4984f8f466db8284411d"
+  },
+  {
+   "name": "0268_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0268_c131ii_turn_0.01.log",
+   "sha256": "077d6e4d63e3e98d172c0904b992a730cb9db2dcebe4a371e6503a98d38de81e"
+  },
+  {
+   "name": "0269_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0269_c131ii_turn_0.01.log",
+   "sha256": "83edb5ef33150ebe76dea5b0f8cda99c18aae1434b18bd334658367ce5a1dda3"
+  },
+  {
+   "name": "0270_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0270_c131ii_turn_0.01.log",
+   "sha256": "f17258d401c0fb8748a947135e308f56bcd65da9dac70562f2e92634d75b8141"
+  },
+  {
+   "name": "0271_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0271_c131ii_turn_0.01.log",
+   "sha256": "bb9b51949c540736ce16c0433b1faeef6e7fe6a8500a55dc5800c6b1a1b16d8e"
+  },
+  {
+   "name": "0272_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0272_c131ii_turn_0.01.log",
+   "sha256": "c1a0e024984cb209405e25f7b1c383b53bfb8cc1fd5560b9883ea4e9e1386587"
+  },
+  {
+   "name": "0273_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0273_c131ii_turn_0.01.log",
+   "sha256": "aaf8e5fb709ea6d22825b330f9e6aa19eb79d982adb831ddefbb6fd6027b65e9"
+  },
+  {
+   "name": "0274_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0274_c131ii_turn_0.01.log",
+   "sha256": "6f2c157d3529d6074f2c3a378d517dc1c5807ae5c82cfb7f731562653ac59d7a"
+  },
+  {
+   "name": "0275_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0275_c131ii_turn_0.01.log",
+   "sha256": "7699f9d6d76e714c64787e501edea86062784e4cb2222293b97c7e090f38b9ae"
+  },
+  {
+   "name": "0276_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0276_c131ii_turn_0.01.log",
+   "sha256": "ca929bc4ef805dc5ffd49c5697d621707ac232e52a4f7ee84cc115047e1c49b7"
+  },
+  {
+   "name": "0277_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0277_c131ii_turn_0.01.log",
+   "sha256": "7aee75207e3fad26f3f516bb6ebcbf26e38c9fcdeea1ad02e00d0e59614630e7"
+  },
+  {
+   "name": "0278_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0278_c131ii_turn_0.01.log",
+   "sha256": "9950da830d15f650dc341a2a58617bb5fb9d552b74d46ef0d8e376e6fa292307"
+  },
+  {
+   "name": "0279_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0279_c131ii_turn_0.01.log",
+   "sha256": "1ae7399c8b30c5e017f80ab0a9f66d29f4339906cb8b3beef1630374343e347b"
+  },
+  {
+   "name": "0280_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0280_c131ii_turn_0.01.log",
+   "sha256": "60ef79a9273299ee41e2504a689de2e81553dd022e80150f9bd53f000ca02ac5"
+  },
+  {
+   "name": "0281_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0281_c131ii_turn_0.01.log",
+   "sha256": "5a975a8bae61860bbf653f84d717747f62509aa8004815af060c64c5a56e0e96"
+  },
+  {
+   "name": "0282_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0282_c131ii_turn_0.01.log",
+   "sha256": "72c881d51c1d6e5a85a1f37b3def1f27fb644064a82bf9f0e48cd68a12b3fc90"
+  },
+  {
+   "name": "0283_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0283_c131ii_turn_0.01.log",
+   "sha256": "9e3bd36633cecbda37c0b45f5668a98a417067b6146b7e5f04cc0bc0e29fe503"
+  },
+  {
+   "name": "0284_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0284_c131ii_turn_0.01.log",
+   "sha256": "9e318df09953eb7d97cf72a68a74767d379333fbec800e72b6ca96f834f7f33e"
+  },
+  {
+   "name": "0285_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0285_c131ii_turn_0.01.log",
+   "sha256": "2f079ae5e2d97dd7f411fd37ed48f2599bb818d6034061b87a47f920ca9c231d"
+  },
+  {
+   "name": "0286_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0286_c131ii_turn_0.01.log",
+   "sha256": "fc6fce00699b9c6d230341345f4f687eeb064c82163a9bf0d7c902919a982e47"
+  },
+  {
+   "name": "0287_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0287_c131ii_turn_0.01.log",
+   "sha256": "a71c524c92577b3a02f54cf170ed153665bbcb3ba2522a35200706445b95272e"
+  },
+  {
+   "name": "0288_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0288_c131ii_turn_0.01.log",
+   "sha256": "ba4d8e1fbd2f1d01f88cc9e300dea2391d433bd1f8e19df8a336f02e4a55e213"
+  },
+  {
+   "name": "0289_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0289_c131ii_turn_0.01.log",
+   "sha256": "84bb6231d4aa0d44375b106e1203bbffd70c6e2e164c7f91ef68153146ee12f5"
+  },
+  {
+   "name": "0290_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0290_c131ii_turn_0.01.log",
+   "sha256": "ee05ea9cbb90d228b68c2864910dbfddbc06ad46fb5f7586509a2075d9a9a2cc"
+  },
+  {
+   "name": "0291_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0291_c131ii_turn_0.01.log",
+   "sha256": "153d8b274a610f360b12f5dd5d272276ef054ad92937aac816f8c82997a1a9ad"
+  },
+  {
+   "name": "0292_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0292_c131ii_turn_0.01.log",
+   "sha256": "2d77ddcc310902099dce21cf298767242e105d1f38e78be9808ff61ef60d342a"
+  },
+  {
+   "name": "0293_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0293_c131ii_turn_0.01.log",
+   "sha256": "0ceaa5195d66f5611b03ed1e2ed4b5f2c39ac1a9382640dca23c8a736045e3ef"
+  },
+  {
+   "name": "0294_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0294_c131ii_turn_0.01.log",
+   "sha256": "a6d7c9a2c6aa4e0968dfd9e835b40b49b64255e32a4a67d6cc6ebdc915457fad"
+  },
+  {
+   "name": "0295_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0295_c131ii_turn_0.01.log",
+   "sha256": "da7bb2334f979469010b64a54429913c9f3e3eab71dafcaa34babd6aac8ffa5f"
+  },
+  {
+   "name": "0296_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0296_c131ii_turn_0.01.log",
+   "sha256": "10101283d75fc1d94f33fc3a596f8753dbebf2889ce1794b32967194ab974ad8"
+  },
+  {
+   "name": "0297_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0297_c131ii_turn_0.01.log",
+   "sha256": "763eecd70bca00dcb3c6fbae47779b689d4dbcb3a48264bb1675d2157637021d"
+  },
+  {
+   "name": "0298_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0298_c131ii_turn_0.01.log",
+   "sha256": "7edfe6d5bcea695907d0a01647b5e449d5630f3bbc114a9d93399c4af9664d98"
+  },
+  {
+   "name": "0299_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0299_c131ii_turn_0.01.log",
+   "sha256": "8d4b9e3d372564ba1b10bff98f1431f1d2ff64146b4fbc4dcaf65047d30dddc2"
+  },
+  {
+   "name": "0300_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0300_c131ii_turn_0.01.log",
+   "sha256": "f34b8c957965447b67449b53eae769712feb3852b8a8eb4f77bfbe00f6411eab"
+  },
+  {
+   "name": "0301_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0301_c131ii_turn_0.01.log",
+   "sha256": "ff833bcaf4b08ea12fa975187631ccfe824a8b26bb1cac0130065d394315d76e"
+  },
+  {
+   "name": "0302_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0302_c131ii_turn_0.01.log",
+   "sha256": "4eeb906e9d0f8cf723ee85b184b1283680df09f6296006e886f4226e970f784b"
+  },
+  {
+   "name": "0303_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0303_c131ii_turn_0.01.log",
+   "sha256": "c965fd8101c6fbf7ffa36ebf46921a7c7d9065c8159658f845856014d2e58183"
+  },
+  {
+   "name": "0304_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0304_c131ii_turn_0.01.log",
+   "sha256": "68b1677fb1acec7d96c61eefe29214a6bbbde0b632c26c7f5bfb88c3296acc46"
+  },
+  {
+   "name": "0305_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0305_c131ii_turn_0.01.log",
+   "sha256": "53c8092256d66effa0598846c9ca8f44b2751433ec5a3aaac6b00761f9f0613a"
+  },
+  {
+   "name": "0306_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0306_c131ii_turn_0.01.log",
+   "sha256": "e56fa4f6e3b60e80090dfc9eaed4308577396fd1c0e33b084e78ea188b5a4b75"
+  },
+  {
+   "name": "0307_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0307_c131ii_turn_0.01.log",
+   "sha256": "51da6d672171979c0bf473f62cd7d97699530089ae78eec824168f306cbf7852"
+  },
+  {
+   "name": "0308_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0308_c131ii_turn_0.01.log",
+   "sha256": "365898730d5d606858e7480cfd94381fbafec363eca7eac30416827c4f8e2f02"
+  },
+  {
+   "name": "0309_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0309_c131ii_turn_0.01.log",
+   "sha256": "26ceba868d74162d934f01f6cf2efefca59fbe8816018c2c416c534798da57b2"
+  },
+  {
+   "name": "0310_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0310_c131ii_turn_0.01.log",
+   "sha256": "688f1a396702e1937637ba179c324a0e9efc0593dfe1e0f4ec85343bca112474"
+  },
+  {
+   "name": "0311_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0311_c131ii_turn_0.01.log",
+   "sha256": "b8e0dc661bf338f17adb291dfb2cb973a67229ab3726da6a2ad76e023423d553"
+  },
+  {
+   "name": "0312_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0312_c131ii_turn_0.01.log",
+   "sha256": "b8ce36281a861c162970d63c7817acac069102b6422babb436b461d0c7e96abc"
+  },
+  {
+   "name": "0313_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0313_c131ii_turn_0.01.log",
+   "sha256": "e13fe177878d3a4293052b326c58e06d2a143aaa20b53ebe33139db8f57536eb"
+  },
+  {
+   "name": "0314_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0314_c131ii_turn_0.01.log",
+   "sha256": "1deaaf1d8fadfafb584a853cbf9ec3fea11320300a8aed8df9ecd5ea09304ebf"
+  },
+  {
+   "name": "0315_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0315_c131ii_turn_0.01.log",
+   "sha256": "3a0239ff7053ec858e58fec57fd76557787ec90afab8e61fa194961903acbbdf"
+  },
+  {
+   "name": "0316_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0316_c131ii_turn_0.01.log",
+   "sha256": "36fef9bdd26d46e502580636b77eb3932cc0208cb653eb92ae55809297d0df5e"
+  },
+  {
+   "name": "0317_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0317_c131ii_turn_0.01.log",
+   "sha256": "d811d09f7c5564c1ef83a54c1e5386186f52c9e14d5d44b8d93e53b5f32768eb"
+  },
+  {
+   "name": "0318_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0318_c131ii_turn_0.01.log",
+   "sha256": "0e11ac5169660a0a66456c7672c8c5d3103597510bca28762583c9760bc38be8"
+  },
+  {
+   "name": "0319_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0319_c131ii_turn_0.01.log",
+   "sha256": "efd66d8d514fdcf53ca7cda8cb16121f772900bffcdf6dcd7b5e0d2ab12b3d39"
+  },
+  {
+   "name": "0320_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0320_c131ii_turn_0.01.log",
+   "sha256": "4cb941986e11a367b77a050eda2a908930e13ceb7b041567d84eb892f25e1daf"
+  },
+  {
+   "name": "0321_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0321_c131ii_turn_0.01.log",
+   "sha256": "3f56f47249b6e815838902d5c8d1f474bcbbde1820b6c885e56b43a2633c8773"
+  },
+  {
+   "name": "0322_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0322_c131ii_turn_0.01.log",
+   "sha256": "d610020b8dcadbea64ddd4ca57c895c02cbcbc9575e8deab829f7deca07cca63"
+  },
+  {
+   "name": "0323_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0323_c131ii_turn_0.01.log",
+   "sha256": "9678d69379f6e05410617c4c8caad4dd2a973ceecd18dad0add804988796037b"
+  },
+  {
+   "name": "0324_c131ii_turn_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0324_c131ii_turn_0.01.log",
+   "sha256": "843b30946aa8d1ff36ea33c5fa26638b63310b801c27404f53ac902e377db06a"
+  },
+  {
+   "name": "0325_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0325_c131ii_control_0.01.log",
+   "sha256": "3f85172601a7a9dd51e0e8ab72f0f9a2f43978c6c43b4fbce2242e7ff17d076c"
+  },
+  {
+   "name": "0326_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0326_c131ii_control_0.01.log",
+   "sha256": "ad6dfde29650171d0be3888e5b4c61b3f2e160959f769cae40cffe0bfcb99a88"
+  },
+  {
+   "name": "0327_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0327_c131ii_control_0.01.log",
+   "sha256": "0a455db2ec04e906aee8a40d66235d2896b8c16b68b27c31a19add7dccf3e695"
+  },
+  {
+   "name": "0328_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0328_c131ii_control_0.01.log",
+   "sha256": "e1e32577655aa08d0e6d380cbdb4f672012d0a859e813f7c9faeba7340ddcb1f"
+  },
+  {
+   "name": "0329_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0329_c131ii_control_0.01.log",
+   "sha256": "54b6097adfe1c58ca28efe57475efe8504c7dd20dbc988f6b7562f78462cdb16"
+  },
+  {
+   "name": "0330_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0330_c131ii_control_0.01.log",
+   "sha256": "3e952e0af6233d36fe9a48593bb478d119d085ecc371bbc76317f269d0cb61cf"
+  },
+  {
+   "name": "0331_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0331_c131ii_control_0.01.log",
+   "sha256": "65ce0ab3245c5a0e6bf4d4d6613d38df0133bb4644b8998132aad3f677a10de7"
+  },
+  {
+   "name": "0332_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0332_c131ii_control_0.01.log",
+   "sha256": "2e777b9767938ad4250cbc0c6563b62f158533b8174bb1da9360adb7948d97f8"
+  },
+  {
+   "name": "0333_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0333_c131ii_control_0.01.log",
+   "sha256": "7b6e4eb0e4300159ddabb309c203a5ff41ccb24c1a03c3ac0d11fbd423d51e46"
+  },
+  {
+   "name": "0334_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0334_c131ii_control_0.01.log",
+   "sha256": "7aa2c642f3a1c740d82c0f643dcbcfb27bc87280df8de5890e9d0bdb33ac895e"
+  },
+  {
+   "name": "0335_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0335_c131ii_control_0.01.log",
+   "sha256": "e584db1dd30d0a5d31760ded8c543a81bf329d8aaa93c71d7afecbd9c3aa83be"
+  },
+  {
+   "name": "0336_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0336_c131ii_control_0.01.log",
+   "sha256": "e79c0eb80993a4ec012b6932ae7bbdb3996a07404381613bbf6ba249e5ec81f8"
+  },
+  {
+   "name": "0337_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0337_c131ii_control_0.01.log",
+   "sha256": "7c8f56bb2cb3d2871045be91b5c10b386bb78e66d3b91ccc73e6d3af42f01492"
+  },
+  {
+   "name": "0338_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0338_c131ii_control_0.01.log",
+   "sha256": "9ce6b1e3134fa8d55665b9be7ada79bbec61e26a6d36cd81616672a5e3dd3233"
+  },
+  {
+   "name": "0339_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0339_c131ii_control_0.01.log",
+   "sha256": "32dc9e9c6a015e58c5d2a31ca325211c95508a0fa00d7f25a04b50cafc384aa0"
+  },
+  {
+   "name": "0340_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0340_c131ii_control_0.01.log",
+   "sha256": "3092e110c3b33740ada50ebd059c75678170d1022a309f92b73417337aef4ac5"
+  },
+  {
+   "name": "0341_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0341_c131ii_control_0.01.log",
+   "sha256": "e704cef45ae428ff75a93255e445fdb9e24408070235f892b0be96c4d8f0d754"
+  },
+  {
+   "name": "0342_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0342_c131ii_control_0.01.log",
+   "sha256": "d2b2bb6b63e7987ef3f564ea64f0f526c8279a99c941ee8f71fec390adf96f4c"
+  },
+  {
+   "name": "0343_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0343_c131ii_control_0.01.log",
+   "sha256": "d6d7f327b9526e35c13046cbe2db0a486b19f00bc3c03e97199eb242ebdb2082"
+  },
+  {
+   "name": "0344_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0344_c131ii_control_0.01.log",
+   "sha256": "e6c9f133e7be87976db702febcafeb3a3d81939d4122d4352427104d42531d0d"
+  },
+  {
+   "name": "0345_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0345_c131ii_control_0.01.log",
+   "sha256": "5314fe7361ca570a07feafb0268a2c14f48c7c62444e07b96718fe3dfaa4b7f0"
+  },
+  {
+   "name": "0346_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0346_c131ii_control_0.01.log",
+   "sha256": "ae0b86b199079cf2bb6b89ab25637bb36b5946038d0024705c38de0f3dd08f83"
+  },
+  {
+   "name": "0347_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0347_c131ii_control_0.01.log",
+   "sha256": "a5ac6751e3fa0740749695eb33451b27f1a122fb22159705993e463b08cddfdb"
+  },
+  {
+   "name": "0348_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0348_c131ii_control_0.01.log",
+   "sha256": "246847cd001d1e85823560659515eed44e887558e9a3163454225f80d0cd8386"
+  },
+  {
+   "name": "0349_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0349_c131ii_control_0.01.log",
+   "sha256": "91c963c39b41d79445c7e83bc77524d3a5d538b73ee36e1eff7e9cdfad6536b6"
+  },
+  {
+   "name": "0350_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0350_c131ii_control_0.01.log",
+   "sha256": "99ad81b6a2cc22ba015b998a4bc11f23133aa03812f5de8043d63d16a2e39258"
+  },
+  {
+   "name": "0351_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0351_c131ii_control_0.01.log",
+   "sha256": "bf320d9f20cd783c6e949901dab351da9407aeeb3116b6a2a21ee36c3c765268"
+  },
+  {
+   "name": "0352_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0352_c131ii_control_0.01.log",
+   "sha256": "6484b6ff5f316de038643fdca38ca16c845dd349c2ddcf3e767b44b1284436ee"
+  },
+  {
+   "name": "0353_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0353_c131ii_control_0.01.log",
+   "sha256": "d9a66922d6b99a2e4a8f2939c8fc212a6a2ecfe793bd9793662b35520fee3cea"
+  },
+  {
+   "name": "0354_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0354_c131ii_control_0.01.log",
+   "sha256": "fd14fa68ec24a9b77434e03eb357ab1b70a036ee170b9d44beea608ee7d3cb7d"
+  },
+  {
+   "name": "0355_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0355_c131ii_control_0.01.log",
+   "sha256": "114324ea2e49f9fe13e5d3b4cdffabf1565fbdde56e5671ce7a3e9c98ad1f25b"
+  },
+  {
+   "name": "0356_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0356_c131ii_control_0.01.log",
+   "sha256": "181c27be32851a9198b05861e86e54ca919eadc41eff4cd42b63fb391ede67e3"
+  },
+  {
+   "name": "0357_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0357_c131ii_control_0.01.log",
+   "sha256": "2ca13dfd8c95aa15a4c6ea41e6f42cef27a2220d27e24ae8ce2770145e5cb68a"
+  },
+  {
+   "name": "0358_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0358_c131ii_control_0.01.log",
+   "sha256": "132c858da22120b289026d7bd90e59db09a47a367c211f921c9d483f71a86f7a"
+  },
+  {
+   "name": "0359_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0359_c131ii_control_0.01.log",
+   "sha256": "a69a8c9f7c60deb7ed753af9ce3766beda7a34e6462cc4b69b1c325fe6d675aa"
+  },
+  {
+   "name": "0360_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0360_c131ii_control_0.01.log",
+   "sha256": "487e6a896ff6b8544337164e1bca511170e9e849ba61eaac7e0a35e494950089"
+  },
+  {
+   "name": "0361_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0361_c131ii_control_0.01.log",
+   "sha256": "f3a91a61c6199e1e3d7faab86ef2c0326c1624fbe68c3c27aee2a57ec394ee99"
+  },
+  {
+   "name": "0362_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0362_c131ii_control_0.01.log",
+   "sha256": "99410be38c26ec5aa09bfa993a829ca071e7a2b08a8f2cc616bb987769e6d2d5"
+  },
+  {
+   "name": "0363_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0363_c131ii_control_0.01.log",
+   "sha256": "b3b4c4bf298cabba701e2744e96c3e800526ae335d649ee7e37dd69d2d47fcca"
+  },
+  {
+   "name": "0364_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0364_c131ii_control_0.01.log",
+   "sha256": "5db8bb762bc5fc15e50a55c75a2902e5714b47a5c11ce0bdfc5cf546355c1c9b"
+  },
+  {
+   "name": "0365_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0365_c131ii_control_0.01.log",
+   "sha256": "0b70ebdd9b4ef3db5919a5d9751e5c85a55eebcb3b7bad51630b79549926a037"
+  },
+  {
+   "name": "0366_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0366_c131ii_control_0.01.log",
+   "sha256": "0c3f309cd8bda527cf68dccbea32c5b94b3bacf1ad839f08e4b4c48151bccfd8"
+  },
+  {
+   "name": "0367_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0367_c131ii_control_0.01.log",
+   "sha256": "80e4d94a0dc7226c84a779ec89332270ff3f6724ee4ffae5f62ad79191e2e1cf"
+  },
+  {
+   "name": "0368_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0368_c131ii_control_0.01.log",
+   "sha256": "de14b2c9b8aa1bfe999a8c41de8e770de6a517946f81691fbb44f5c99a34add2"
+  },
+  {
+   "name": "0369_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0369_c131ii_control_0.01.log",
+   "sha256": "54ede34fe80200f4761004ed09102aaa2d50d002bc6a640634d3e3cf6c44da7c"
+  },
+  {
+   "name": "0370_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0370_c131ii_control_0.01.log",
+   "sha256": "d274e3ba9da287226e5e956a2f56b6421fba38c96e14884679724b7d1d589aa8"
+  },
+  {
+   "name": "0371_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0371_c131ii_control_0.01.log",
+   "sha256": "1973d3b5864ef61a85e45e1ff2ed49bcd37b4b68b241b44da159c86c4ea0a42a"
+  },
+  {
+   "name": "0372_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0372_c131ii_control_0.01.log",
+   "sha256": "5df8aa270966c98b1cbd3c0f8fdd22905668023397009c8315baf883195bc6af"
+  },
+  {
+   "name": "0373_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0373_c131ii_control_0.01.log",
+   "sha256": "8a13e19931233cd25a7922c073cf4e0da753d82c8098e93e3031ab0b69e20a73"
+  },
+  {
+   "name": "0374_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0374_c131ii_control_0.01.log",
+   "sha256": "33cba230b0b358f6c9287bc2825e671afc35b87d70e5677a20586653da84f8fe"
+  },
+  {
+   "name": "0375_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0375_c131ii_control_0.01.log",
+   "sha256": "b89c19da4dc8d58cc906ba45b08e71faa6652fcdaa1daf0cfa174d55fa06ab64"
+  },
+  {
+   "name": "0376_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0376_c131ii_control_0.01.log",
+   "sha256": "0aa9690cc09e8fb75995f610dd6061faeb46c0d5d8a10aa82bf43715dd13c5ab"
+  },
+  {
+   "name": "0377_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0377_c131ii_control_0.01.log",
+   "sha256": "5cb9c4e86c65ebb5f4dcf5e5a3a249db3bbf91aa2b14e4c2821eea22642a7bc1"
+  },
+  {
+   "name": "0378_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0378_c131ii_control_0.01.log",
+   "sha256": "50ebbfd2b1ce665fcddcbc44e245938bf4c6a06acac411b1e204f480a8df9296"
+  },
+  {
+   "name": "0379_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0379_c131ii_control_0.01.log",
+   "sha256": "7d48534739fef27d490f15b2bd90ea123ee9581a5d7138ba2f2e15df12c73a82"
+  },
+  {
+   "name": "0380_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0380_c131ii_control_0.01.log",
+   "sha256": "cde652bcac26df5460a3f177fc53d12c7e39d34548877390a9b7c9249757ea93"
+  },
+  {
+   "name": "0381_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0381_c131ii_control_0.01.log",
+   "sha256": "0e5bf9e1e04dd828fa63c5094ba43609df50917ad6966476b11398428015e1a8"
+  },
+  {
+   "name": "0382_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0382_c131ii_control_0.01.log",
+   "sha256": "66b4bfb93116d617780044384af82cec219057f1a57a255e29a7bf7e68278c06"
+  },
+  {
+   "name": "0383_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0383_c131ii_control_0.01.log",
+   "sha256": "f2cec8d197b25598b2af3d10bd6cc0d32bd7e5f9525212600037a690cc41eb2c"
+  },
+  {
+   "name": "0384_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0384_c131ii_control_0.01.log",
+   "sha256": "6208abfa4c3b8e6905b3d64a642e0c4ea7d0a562cc3fe3001f7eda8c2ef52898"
+  },
+  {
+   "name": "0385_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0385_c131ii_control_0.01.log",
+   "sha256": "037c346a91e66ac58c373121a702d678a2b72856ee45202a28ea700aec21ec19"
+  },
+  {
+   "name": "0386_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0386_c131ii_control_0.01.log",
+   "sha256": "00723ac642707de52a326a9c096277d0feb220895521cef3c53b4110a11d427d"
+  },
+  {
+   "name": "0387_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0387_c131ii_control_0.01.log",
+   "sha256": "9b6921b2b6a62cdfbee2e5574728ea37bf29d911dad93e970c62804b14ec5ea8"
+  },
+  {
+   "name": "0388_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0388_c131ii_control_0.01.log",
+   "sha256": "6781b4ab303e3bfe64f379124571d2b9b2cbe9d1e6cec8d103691e0a45a73221"
+  },
+  {
+   "name": "0389_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0389_c131ii_control_0.01.log",
+   "sha256": "9730555eb13aeac600967f55d577d42ba3d206e681194332d2f1879d07166359"
+  },
+  {
+   "name": "0390_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0390_c131ii_control_0.01.log",
+   "sha256": "abd894e37f5c872971041caac64ff348061b9b963f65264d5e9e62c908cb6d7a"
+  },
+  {
+   "name": "0391_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0391_c131ii_control_0.01.log",
+   "sha256": "56ad2b60037a95f39ff1bd9cd645e8f9285ce2fe3403767e60a7ee5e8ab4e7bf"
+  },
+  {
+   "name": "0392_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0392_c131ii_control_0.01.log",
+   "sha256": "12a325d64d365e6ef69991348a981992ec355652060b74c220ef0ea28f21ec57"
+  },
+  {
+   "name": "0393_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0393_c131ii_control_0.01.log",
+   "sha256": "d2dec4654a0af5e06201f4068a2b47e9f02a7f8f752840f08ac5d4ca16650570"
+  },
+  {
+   "name": "0394_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0394_c131ii_control_0.01.log",
+   "sha256": "b70e66c537e7369aea41a407b1f895250a12b2a67ee67470c2ac52ff7ceab15b"
+  },
+  {
+   "name": "0395_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0395_c131ii_control_0.01.log",
+   "sha256": "dbc43e9fcb8eb2e687d68493aaf770f56e58670f56af661804f70270e0c590cf"
+  },
+  {
+   "name": "0396_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0396_c131ii_control_0.01.log",
+   "sha256": "549f7f647d9e822c889cd72df42cb335b2216c8fbf4e972ca8077ecfcddc3cf5"
+  },
+  {
+   "name": "0397_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0397_c131ii_control_0.01.log",
+   "sha256": "89fb9dd487bcd559581fa75a60cd1ba64f9c205b24985ed413e08c0c354c899d"
+  },
+  {
+   "name": "0398_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0398_c131ii_control_0.01.log",
+   "sha256": "09978ab1d3ac4798da6344359183808f5aecdc7ea6b42ae5c2b1eaeb5a284273"
+  },
+  {
+   "name": "0399_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0399_c131ii_control_0.01.log",
+   "sha256": "4afcbf71df59b8b4d7661c25d077c6a84eeaf638f084f6747c569c8cc56eee31"
+  },
+  {
+   "name": "0400_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0400_c131ii_control_0.01.log",
+   "sha256": "cf31b01bd2a2bf867f6f5c3a33b33c3b0d2946b7cde599bf18f18bef737dd2fa"
+  },
+  {
+   "name": "0401_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0401_c131ii_control_0.01.log",
+   "sha256": "0b980bee4450b6e87cfcb6646914960613ca19a3f68eaa82896a0385cd7ed70e"
+  },
+  {
+   "name": "0402_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0402_c131ii_control_0.01.log",
+   "sha256": "dc4705648b0ee25e811b0786f3b1d6baf28a6bc7fb9f866ca773ced4c9b96f6d"
+  },
+  {
+   "name": "0403_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0403_c131ii_control_0.01.log",
+   "sha256": "dfc7afe3ac041134bef4c4bbc6596f39d8dbb49ac37e5ae356a7aa6921ce7d19"
+  },
+  {
+   "name": "0404_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0404_c131ii_control_0.01.log",
+   "sha256": "4588371e3c27818bcb1db0c26e13b2758403e5cb4664b45b95793ed787fe87e8"
+  },
+  {
+   "name": "0405_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0405_c131ii_control_0.01.log",
+   "sha256": "bffffe7db4eb8467a1f9f47a06d38cca14a1a526ed43c361398cf5a6855d938a"
+  },
+  {
+   "name": "0406_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0406_c131ii_control_0.01.log",
+   "sha256": "5fd6ca9a7e362efeb89efc974cd6bdbad4cecfe080565f19675219395bb35530"
+  },
+  {
+   "name": "0407_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0407_c131ii_control_0.01.log",
+   "sha256": "4c02851b2eddebd14c0305f2a39059dba2240471ef104e5cc21f9564d4d71508"
+  },
+  {
+   "name": "0408_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0408_c131ii_control_0.01.log",
+   "sha256": "7f669dbbe7b76a8b5119c4ac46e8c7831c134d3bf4126025f6c96b17802e67b7"
+  },
+  {
+   "name": "0409_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0409_c131ii_control_0.01.log",
+   "sha256": "be3e51889d5fca8d696893ed952581f6dbce5205638072ccf0390981ead2e8fd"
+  },
+  {
+   "name": "0410_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0410_c131ii_control_0.01.log",
+   "sha256": "b9f18469505a256c905030837b302c626473b0f903a2ca3e74cf4ef3406dd6f4"
+  },
+  {
+   "name": "0411_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0411_c131ii_control_0.01.log",
+   "sha256": "a9981df2c7914b9ba88b7dabff652d50351a36af24765ae2ad8317b6df1e51cb"
+  },
+  {
+   "name": "0412_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0412_c131ii_control_0.01.log",
+   "sha256": "04db6706a269b962a131b5f3108f67d7b957d33f53e2f536b6969e2908e1730d"
+  },
+  {
+   "name": "0413_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0413_c131ii_control_0.01.log",
+   "sha256": "4cfa38a0a0d4a76f44be22efa49e154ab8075560cd9f557d313c659a206d7a78"
+  },
+  {
+   "name": "0414_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0414_c131ii_control_0.01.log",
+   "sha256": "882856734c080fc311bcdd74370d42ddfd696bc2abf9d124011decf318551091"
+  },
+  {
+   "name": "0415_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0415_c131ii_control_0.01.log",
+   "sha256": "f8b355522d56ef0ecae89521051dff6a366639041e62392eb8eb0e3caa4c9464"
+  },
+  {
+   "name": "0416_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0416_c131ii_control_0.01.log",
+   "sha256": "731cc497831852c9a873629a392a3797983c188a583a89f3ceda20f9b7cb262b"
+  },
+  {
+   "name": "0417_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0417_c131ii_control_0.01.log",
+   "sha256": "1d9939b486ada2125e5741841ca6094e12234fe22ca89c8c877a46d9583bb607"
+  },
+  {
+   "name": "0418_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0418_c131ii_control_0.01.log",
+   "sha256": "2d4685b3940c38de6418c720b8e53c03b1687bac4db89479c4763f2fa828e44f"
+  },
+  {
+   "name": "0419_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0419_c131ii_control_0.01.log",
+   "sha256": "8e899bdd44b5c36c9d4c9170df85f2db4f4f5d5a4d0d11714e0034f775cb2851"
+  },
+  {
+   "name": "0420_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0420_c131ii_control_0.01.log",
+   "sha256": "056666e0cb501aa0c53dc916f35fc5e8eb3fa01e4b8708520c583273b816683c"
+  },
+  {
+   "name": "0421_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0421_c131ii_control_0.01.log",
+   "sha256": "f56c71f2d3046dfeab4e43e313d007a0e62eba571b5891631c6488489d3b54f5"
+  },
+  {
+   "name": "0422_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0422_c131ii_control_0.01.log",
+   "sha256": "eb7c57d10af77a6cbc0c975e78a1bbc623ce18f619a46c847b0b988262b1bbba"
+  },
+  {
+   "name": "0423_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0423_c131ii_control_0.01.log",
+   "sha256": "881e2077f38e2d1955a4bd4cd2e6386a7aba24be94ba09cc4ec8481734a34546"
+  },
+  {
+   "name": "0424_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0424_c131ii_control_0.01.log",
+   "sha256": "684bdf70fe32ceb8567009e52482d88dfe8a3a1aea03d99ffc03bfd2997ecbe8"
+  },
+  {
+   "name": "0425_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0425_c131ii_control_0.01.log",
+   "sha256": "b66d601a2391d08bd7b452b7c467cfebb26fd2927e46ea803d04947e98a697cf"
+  },
+  {
+   "name": "0426_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0426_c131ii_control_0.01.log",
+   "sha256": "1f219c44a1f850d0c7724632e1d892e2b8b57eb0f2ed21ba9375c44dc0be0927"
+  },
+  {
+   "name": "0427_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0427_c131ii_control_0.01.log",
+   "sha256": "f40ff113515279279fc7b323fb8d6e631610aa628b972acc9cf74bc722795cb6"
+  },
+  {
+   "name": "0428_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0428_c131ii_control_0.01.log",
+   "sha256": "dc649a18e7df95a9ca802cb6ce9b36d117af56658ad9a3a99b2495507e298a35"
+  },
+  {
+   "name": "0429_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0429_c131ii_control_0.01.log",
+   "sha256": "5d7a1e02698e56109d88c835aaaa0a7dfb3e21fa220c1b99d91e35673d96fa87"
+  },
+  {
+   "name": "0430_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0430_c131ii_control_0.01.log",
+   "sha256": "cb54d893aae779952b626e13ec55e2c484aa67bee5d18d19ced21d90df9ea2ba"
+  },
+  {
+   "name": "0431_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0431_c131ii_control_0.01.log",
+   "sha256": "fc380fa88918a33744fd05950efbe490a820d58fcd55f80246889d3be4ee167a"
+  },
+  {
+   "name": "0432_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0432_c131ii_control_0.01.log",
+   "sha256": "f8935e8f8e9e110366625fc628d3373a129dc580f4adf7687973b069fae25919"
+  },
+  {
+   "name": "0433_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0433_c131ii_control_0.01.log",
+   "sha256": "6d05a9401913f3375cd2579c7be23c69a3ba768374a608a39ba52bba99012643"
+  },
+  {
+   "name": "0434_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0434_c131ii_control_0.01.log",
+   "sha256": "f23586f7c033c4c1f620950629ad2f116ba83b59491d6fd5f2be442b86d36e81"
+  },
+  {
+   "name": "0435_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0435_c131ii_control_0.01.log",
+   "sha256": "eedac07cd72eefd0f4203cb9499a8ab338ba09280731df76b86ba17667d72829"
+  },
+  {
+   "name": "0436_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0436_c131ii_control_0.01.log",
+   "sha256": "08cf52d712e10d7f03ddbc6494535e79a158a9af8fc0d580d863ada699329198"
+  },
+  {
+   "name": "0437_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0437_c131ii_control_0.01.log",
+   "sha256": "5a1dd8537585d8ecbfe8df15a0d9d410f31e5cd16c9003eb53aee23ad4c56ff7"
+  },
+  {
+   "name": "0438_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0438_c131ii_control_0.01.log",
+   "sha256": "595f94160c16cf811931a749ca853162596f78a9e3aab4c2a367dae128f06138"
+  },
+  {
+   "name": "0439_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0439_c131ii_control_0.01.log",
+   "sha256": "163994dff67295a9ba8b2642bd8303323e09f97584ffc967c99b7255e6c3ff1c"
+  },
+  {
+   "name": "0440_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0440_c131ii_control_0.01.log",
+   "sha256": "6481afdbabef4e2501807e279c24d7c22aa92c185e32c605a768727494938001"
+  },
+  {
+   "name": "0441_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0441_c131ii_control_0.01.log",
+   "sha256": "c27e794f45eac35027d8b253a795f74470435f0d570d7271fe60d5510f37691b"
+  },
+  {
+   "name": "0442_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0442_c131ii_control_0.01.log",
+   "sha256": "f111724d91169fa9e10932003df54c94a0c5fe50d1f4605e2f87bd0134ceaeeb"
+  },
+  {
+   "name": "0443_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0443_c131ii_control_0.01.log",
+   "sha256": "79ae5ca734f3ed153ee31ffdbdeed3beee0e6a812d1a7e1760609c158168c0b5"
+  },
+  {
+   "name": "0444_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0444_c131ii_control_0.01.log",
+   "sha256": "0fc526b4bf3a50e922a0acd865631f6326725e6fab01b29dc9b484cbf06a8837"
+  },
+  {
+   "name": "0445_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0445_c131ii_control_0.01.log",
+   "sha256": "614f650134203503c13f46804aa04112294f19c2405ba85300c0329a6cd8839a"
+  },
+  {
+   "name": "0446_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0446_c131ii_control_0.01.log",
+   "sha256": "4b73ca899d00ec0a18d1086d6efde1574a1462001120e00c31583fd94ebdbe3a"
+  },
+  {
+   "name": "0447_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0447_c131ii_control_0.01.log",
+   "sha256": "7417a75af7fdba91ca7cc72129476b81f25dcfd42aae1961ddbf25b3a7e35bd9"
+  },
+  {
+   "name": "0448_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0448_c131ii_control_0.01.log",
+   "sha256": "94defadff3792fc56fa1c315030fb34874f09737aaa2430b22d349e0d1777a5f"
+  },
+  {
+   "name": "0449_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0449_c131ii_control_0.01.log",
+   "sha256": "82005de8fe14aabc02efc197bbbcc236f1e9787aba523e3bc5e786f368a845b1"
+  },
+  {
+   "name": "0450_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0450_c131ii_control_0.01.log",
+   "sha256": "08d89ff4dcaacf24e6cb27cbce23115b859c4c91d7b6c6a60f095fc0aa0babe7"
+  },
+  {
+   "name": "0451_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0451_c131ii_control_0.01.log",
+   "sha256": "806fdcc6754adf3ec7bf6963ad0966a977bb9f7e73dfd4af4a025044a3c87fda"
+  },
+  {
+   "name": "0452_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0452_c131ii_control_0.01.log",
+   "sha256": "e4108a5db2217e5abf5a6c0345f82e3102fba02c0a77bbc0e4aaa7259fef01a4"
+  },
+  {
+   "name": "0453_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0453_c131ii_control_0.01.log",
+   "sha256": "32f09bb01d4d117aa5adb7f6969740ccfe925b5bbe121d70fe626d25681b4354"
+  },
+  {
+   "name": "0454_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0454_c131ii_control_0.01.log",
+   "sha256": "182dcdd9ac9ee4ce15c14e45607d2618c47366a83319ccf82b64d455b335ca8a"
+  },
+  {
+   "name": "0455_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0455_c131ii_control_0.01.log",
+   "sha256": "ea5d84631e370ee886eea8d91de2ae87ea844c7110e5294e0fdeb5ec0956c9c5"
+  },
+  {
+   "name": "0456_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0456_c131ii_control_0.01.log",
+   "sha256": "2232deb0301629397c5d743e68ff4c64352f9279a8ec2baddce4a72491f72945"
+  },
+  {
+   "name": "0457_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0457_c131ii_control_0.01.log",
+   "sha256": "ae565ce4d5cb46920c6d0051c0e00660cbabe974e6ae8e5c254a9b5a01c74daa"
+  },
+  {
+   "name": "0458_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0458_c131ii_control_0.01.log",
+   "sha256": "7d5f00226808c7a2e97aa90529107a1c16383e8c5b07b5fa02ae828f6883f614"
+  },
+  {
+   "name": "0459_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0459_c131ii_control_0.01.log",
+   "sha256": "406984fc7bd8c38ba099f5299b0e2d34cc57fdca1975322f12cc1acc84dbc31b"
+  },
+  {
+   "name": "0460_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0460_c131ii_control_0.01.log",
+   "sha256": "65b50dd1ce5095e70506935c7eb211582ba223abf7ee8102ba612e7b16e3dfcb"
+  },
+  {
+   "name": "0461_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0461_c131ii_control_0.01.log",
+   "sha256": "36100e9c605646e56f62d608f6698faed2eae345a3752fc53457c670013d770f"
+  },
+  {
+   "name": "0462_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0462_c131ii_control_0.01.log",
+   "sha256": "c319b47aee705b2584301e88c2552ee84a3ef93a6ae9c2c85e848842fa1230ac"
+  },
+  {
+   "name": "0463_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0463_c131ii_control_0.01.log",
+   "sha256": "24884d827173761f752f03a612cb55b5046d825375386b06fc948ca6f444b0c5"
+  },
+  {
+   "name": "0464_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0464_c131ii_control_0.01.log",
+   "sha256": "e550d4ddab2f7928b10db4cfe0842c2510c326301893dc5020e4f6e2fc089fbe"
+  },
+  {
+   "name": "0465_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0465_c131ii_control_0.01.log",
+   "sha256": "c263ad4bbb317196b015c0782003b53578c5288e6862cd3c981fd4521d1cfae2"
+  },
+  {
+   "name": "0466_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0466_c131ii_control_0.01.log",
+   "sha256": "41a4b3e11c6527245c8ec0abefe95fef090eb1ffb263a97e12cd479ce53e2a94"
+  },
+  {
+   "name": "0467_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0467_c131ii_control_0.01.log",
+   "sha256": "532fc3b155b6b62b65befb48e6bb510e3ed6cb68f336d1da2ee00f2ac5eb187d"
+  },
+  {
+   "name": "0468_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0468_c131ii_control_0.01.log",
+   "sha256": "30845f62a272ec36b3583fcf5c0318b57780f33f72a8361f3916bf93e4560087"
+  },
+  {
+   "name": "0469_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0469_c131ii_control_0.01.log",
+   "sha256": "cfc0e990a0737481e7d6b325ccd2cd17b366dacf974d69e90a042992fae19e67"
+  },
+  {
+   "name": "0470_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0470_c131ii_control_0.01.log",
+   "sha256": "e6261b83eb7785e2fdfc3c5c719d289466c0686009450155f92c21e9bf122c95"
+  },
+  {
+   "name": "0471_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0471_c131ii_control_0.01.log",
+   "sha256": "abcf2c01d65a32f56d50c593bd0e0dd993d392452c250141f4e9f53ec312907e"
+  },
+  {
+   "name": "0472_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0472_c131ii_control_0.01.log",
+   "sha256": "c49c203a4f3019127bb37c3a150ee78cd88e154aa8fc2218bf29760db13d05b9"
+  },
+  {
+   "name": "0473_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0473_c131ii_control_0.01.log",
+   "sha256": "1be632115855436968308bdeae950e54b9bdf8a991b412c49792be12deb27b2b"
+  },
+  {
+   "name": "0474_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0474_c131ii_control_0.01.log",
+   "sha256": "b58189cbc2014e706cb66d3accd37ae8e4f93059272110482b30729493b58560"
+  },
+  {
+   "name": "0475_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0475_c131ii_control_0.01.log",
+   "sha256": "4de94fb9a35fd9c6ddc2ec2d0e0a1b66d59d4413383088f62ed4947d7bcfa537"
+  },
+  {
+   "name": "0476_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0476_c131ii_control_0.01.log",
+   "sha256": "274f8108dd90d49d0da0a61b98ea0a026ea269998f637ff9894140da40fedabe"
+  },
+  {
+   "name": "0477_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0477_c131ii_control_0.01.log",
+   "sha256": "213dfbe932d513c277b0171a1762d6f052eb8fc05fa537696d5ce5c4e93bef63"
+  },
+  {
+   "name": "0478_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0478_c131ii_control_0.01.log",
+   "sha256": "e8c89613f74da414d3f4338cb5c5f0aa5a5da5ead4b5162dbc1248602d855345"
+  },
+  {
+   "name": "0479_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0479_c131ii_control_0.01.log",
+   "sha256": "61b2279c67b689517c2c2febce2d958739f990f00a1db694d958ba3171fbeec3"
+  },
+  {
+   "name": "0480_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0480_c131ii_control_0.01.log",
+   "sha256": "6f77dbb93f95fb28af987850e9130b382160b524144be8b56a573ca90c2ff9d1"
+  },
+  {
+   "name": "0481_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0481_c131ii_control_0.01.log",
+   "sha256": "9bb661c093acc499e23306d1eac8a1f71d94455992dd993958311ee9fecccf18"
+  },
+  {
+   "name": "0482_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0482_c131ii_control_0.01.log",
+   "sha256": "bf707d96ece2d9232ed802957369c3d6a2eb1e96158f1fbdc9f9cb7e092a48f7"
+  },
+  {
+   "name": "0483_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0483_c131ii_control_0.01.log",
+   "sha256": "ee7cef07d35a81c7e31e98082a8ebf940632ffcac61a3ae9c506ef8062777dd2"
+  },
+  {
+   "name": "0484_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0484_c131ii_control_0.01.log",
+   "sha256": "8022efc414a241d021cd23989646e3440bba9d71716227040a07e2450d0b6820"
+  },
+  {
+   "name": "0485_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0485_c131ii_control_0.01.log",
+   "sha256": "609937143d1e6fd324e7c87c564d56846cb44e506a9991b4aeb7d905efdfc86e"
+  },
+  {
+   "name": "0486_c131ii_control_0.01",
+   "calls": 98458,
+   "refused": 0,
+   "differ": 0,
+   "ok": true,
+   "tail": [
+    "replay: 98458 calls on ApiR (kernel mode); 0 returns differ in any bit"
+   ],
+   "log": "0486_c131ii_control_0.01.log",
+   "sha256": "06043566dc83b2693cff14575393cd462179f390500b12bfbc66923f2864ce59"
+  }
+ ],
+ "unbuilt": []
+}

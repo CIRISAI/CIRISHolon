@@ -100,3 +100,32 @@ result as written on the day.
 | `CLAUDE.md` | the working rules before "The maximal" was written in | `CLAUDE.md` |
 | `README.md` | the front page that called the frame unproven, its findings convergent with "nothing yet new", and its cosmology a wager | `README.md` |
 | `STANCE.md` | the stance with its positions called wagers, the cosmological rung "no instrument yet" and the count of new at zero | `STANCE.md` |
+| `FRAME.md` | the plain-words account before it was built around the read: no section on what a read does, the thing defined last, three families absent | `FRAME.md` |
+
+## 2026-12-08
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman as a tower of seven papers numbered by the old papers, with the keystone carried inside other sections, before it was arranged as the tower of one walk and one read, floors 0 to 14 | `STEELMAN.md` |
+| `PHILOLOGY_BACKPASS.md` | the backpass of the tower of seven papers, before the read was the ground: no entries for the keep, the class, the floors, the first frame or the words of the debt, and the read's share called its strength | `PHILOLOGY_BACKPASS.md` |
+
+## 2026-12-09
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `CLAUDE.md` | the working guide and the straight line as they stood before the runs of 9 December: no experiments section, step 10 without the drive as the hand that picks the frames or the chip's numbers, no rule for where a result was made or what a speed is faster than | `CLAUDE.md` |
+| `PHILOLOGY_BACKPASS.md` | the backpass of the tower of one walk and one read, before the words were traced to the repositories they came from and before the words of the drive, the chip and the experiment | `PHILOLOGY_BACKPASS.md` |
+| `LINEAGE.md` | the history through 4 December, from `docs/history/`, before 5 to 9 December were added: the maximal, the tower of one walk and one read, one read on every floor, the drive as the hand that picks the frames, the driven walk on a chip | `docs/history/LINEAGE.md` |
+
+## 2026-12-09b
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `CLAUDE.md` | the working guide as written on the morning of 9 December, with a section on that day's experiments and a paragraph of history | `CLAUDE.md` |
+| `STEELMAN.md` | the steelman before its table's rows each named their owed edge and its sentences on the thirds, the keystone, the join and the read on the kernel were brought to the record | `STEELMAN.md` |
+
+## 2026-12-09c
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with the neutrino sum ended by any 95 % bound under `60.6` meV in two combinations, and a changing `w` without its number | `STEELMAN.md`, "What would end the frame"; `conformance/unify/COSMOLOGY_THRESHOLDS_RULINGS.md` |

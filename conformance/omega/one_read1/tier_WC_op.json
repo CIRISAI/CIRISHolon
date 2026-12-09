@@ -1,0 +1,980 @@
+{
+ "pass": "op",
+ "kernel_sha256": "6fe2bdea1fb6065e066af32f7a619c9dc76b053cf0f4b3bcd61c799878f368b8",
+ "mode": "staked",
+ "lead_word": "WC certified: SPEC_WC amendment 1's letter (a) at f1265311 (kernel 539bbb3a); SPEC_WC amendment 2's letter (a) at 1fb73fe3 (kernel 6fe2bdea); ONE_READ1_AMEND5.md item 6; ONE_READ1_AMEND6.md item 2; bound in one_read1/LETTERS.md (52bd1e2b)",
+ "kernel": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/kernels/wc_a2_1fb73fe3.wasm",
+ "rows": {
+  "G1-op": {
+   "axis": "record",
+   "rho_ss": 0.11370489294933939,
+   "frac": 0.07873430594392501,
+   "half": 41,
+   "tenth": 153,
+   "hund": 340,
+   "h1": 6.938893903907228e-17,
+   "h2": 7.112366251504909e-17,
+   "h3": 1.3081660863063782e-12,
+   "h4": 2.7755575615628914e-17,
+   "maxRent": null,
+   "f5": 0.33333352540503886,
+   "f10": 0.6666662498655723,
+   "d15": -0.08817190204939665
+  },
+  "G5-op": {
+   "eight": [
+    {
+     "G": 3.5,
+     "state": 1,
+     "op": "0x3f74070b844b7b09",
+     "carrier": "0x3f74070b844b7c09",
+     "banked": 0.0048895
+    },
+    {
+     "G": 4.85798,
+     "state": 7,
+     "op": "0x3f7403a2e1e7a72f",
+     "carrier": "0x3f7403a2e1e7a830",
+     "banked": 0.0048863
+    },
+    {
+     "G": 7.5,
+     "state": 11,
+     "op": "0x3f74018512735fd1",
+     "carrier": "0x3f740185127360d3",
+     "banked": 0.0048843
+    },
+    {
+     "G": 8,
+     "state": 17,
+     "op": "0x3f740155d3343107",
+     "carrier": "0x3f740155d3343208",
+     "banked": 0.0048841
+    },
+    {
+     "G": 16,
+     "state": 20,
+     "op": "0x3f7400552124d59c",
+     "carrier": "0x3f7400552124d69c",
+     "banked": 0.0048831
+    },
+    {
+     "G": 18,
+     "state": 23,
+     "op": "0x3f74004333e0c072",
+     "carrier": "0x3f74004333e0c175",
+     "banked": 0.0048831
+    },
+    {
+     "G": 23.725613,
+     "state": 31,
+     "op": "0x3f740026915933e4",
+     "carrier": "0x3f740026915934e8",
+     "banked": 0.004883
+    },
+    {
+     "G": 24,
+     "state": 35,
+     "op": "0x3f740025af5eb5e1",
+     "carrier": "0x3f740025af5eb6e8",
+     "banked": 0.004883
+    }
+   ],
+   "wCar": 2.2811613709095013e-16,
+   "wRec": 4.71122901255297e-8,
+   "k0": 2.221980427729512e-16,
+   "gamma0": 1.5557538194652854e-60,
+   "rates": [
+    "0x3384000000000000",
+    "0x3f74070b844b7b09",
+    "0x3f74070b844b7b09",
+    "0x3f74070b844b7b09",
+    "0x3f74070b844b7b09",
+    "0x3f74070b844b7b09",
+    "0x3f74070b844b7b08",
+    "0x3f7403a2e1e7a72f",
+    "0x3f7403a2e1e7a72f",
+    "0x3f7403a2e1e7a730",
+    "0x3f7403a2e1e7a732",
+    "0x3f74018512735fd1",
+    "0x3f74018512735fd2",
+    "0x3f74018512735fd2",
+    "0x3f74018512735fd2",
+    "0x3f74018512735fd2",
+    "0x3f74018512735fd2",
+    "0x3f740155d3343107",
+    "0x3f740155d3343107",
+    "0x3f740155d3343107",
+    "0x3f7400552124d59c",
+    "0x3f7400552124d59c",
+    "0x3f7400552124d59c",
+    "0x3f74004333e0c072",
+    "0x3f74004333e0c072",
+    "0x3f74004333e0c072",
+    "0x3f74004333e0c072",
+    "0x3f74004333e0c072",
+    "0x3f74004333e0c072",
+    "0x3f74004333e0c072",
+    "0x3f74004333e0c072",
+    "0x3f740026915933e4",
+    "0x3f740026915933e4",
+    "0x3f740026915933e4",
+    "0x3f740026915933e4",
+    "0x3f740025af5eb5e1",
+    "0x3eb6190ef1487664",
+    "0x3ef610ea4fcdadac",
+    "0x3f3666bd69be115f",
+    "0x3eb61c0178e2473f",
+    "0x3ef61cb73b6ccc64",
+    "0x3f36982d1529b1ae",
+    "0x3eb61cfd12cc7efd",
+    "0x3ef620a7abf30f8e",
+    "0x3f36a8c1a488d7df"
+   ]
+  },
+  "S8 grid15 0.005 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.9040483493025373,
+    "frac": 0.0010720760605906563,
+    "half": 2070,
+    "tenth": -1,
+    "hund": -1,
+    "h1": 0,
+    "h2": 4.005693346464945e-15,
+    "h3": 3.976619034062878e-11,
+    "h4": 1.3766765505351941e-14,
+    "maxRent": null
+   }
+  },
+  "S8 grid15 0.01 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.8766203494015351,
+    "frac": 0.0014216634348096998,
+    "half": 1037,
+    "tenth": 3452,
+    "hund": -1,
+    "h1": 0,
+    "h2": 7.660972550782574e-16,
+    "h3": 2.714817259885649e-11,
+    "h4": 1.2434497875801753e-14,
+    "maxRent": null
+   }
+  },
+  "S8 grid15 0.02 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.827482476196873,
+    "frac": 0.002105907134789937,
+    "half": 523,
+    "tenth": 1744,
+    "hund": 3550,
+    "h1": 0,
+    "h2": 2.7133243568622234e-15,
+    "h3": 2.2014057243779916e-12,
+    "h4": 6.217248937900877e-15,
+    "maxRent": null
+   }
+  },
+  "S8 grid15 0.04 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.7483466327259383,
+    "frac": 0.003396759060075151,
+    "half": 268,
+    "tenth": 899,
+    "hund": 1902,
+    "h1": 0,
+    "h2": 5.204170427930421e-17,
+    "h3": 1.9903717562996803e-11,
+    "h4": 4.6629367034256575e-15,
+    "maxRent": null
+   }
+  },
+  "S8 grid15 0.08 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.6442582893088014,
+    "frac": 0.005577500006864697,
+    "half": 145,
+    "tenth": 498,
+    "hund": 1242,
+    "h1": 0,
+    "h2": 5.837344496661956e-16,
+    "h3": 1.999295173860105e-11,
+    "h4": 8.770761894538737e-15,
+    "maxRent": null
+   }
+  },
+  "S8 grid30 0.005 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.6707560306136202,
+    "frac": 0.004958131583887548,
+    "half": 552,
+    "tenth": 1841,
+    "hund": 3684,
+    "h1": 1.1102230246251565e-16,
+    "h2": 7.180020467068005e-15,
+    "h3": 8.323508549068492e-12,
+    "h4": 5.662137425588298e-15,
+    "maxRent": null
+   }
+  },
+  "S8 grid30 0.01 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.6061948204584103,
+    "frac": 0.006561966486898727,
+    "half": 276,
+    "tenth": 923,
+    "hund": 1852,
+    "h1": 0,
+    "h2": 1.5898740657327437e-15,
+    "h3": 4.664907349294367e-12,
+    "h4": 5.662137425588298e-15,
+    "maxRent": null
+   }
+  },
+  "S8 grid30 0.02 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.5108205702518701,
+    "frac": 0.00967307631847292,
+    "half": 139,
+    "tenth": 466,
+    "hund": 958,
+    "h1": 1.1102230246251565e-16,
+    "h2": 4.429616395906777e-15,
+    "h3": 2.8888488823319847e-12,
+    "h4": 5.10702591327572e-15,
+    "maxRent": null
+   }
+  },
+  "S8 grid30 0.04 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.39610156701973476,
+    "frac": 0.015400050591604776,
+    "half": 71,
+    "tenth": 241,
+    "hund": 531,
+    "h1": 5.551115123125783e-17,
+    "h2": 1.0729264698916552e-15,
+    "h3": 1.4466761122378102e-12,
+    "h4": 3.219646771412954e-15,
+    "maxRent": null
+   }
+  },
+  "S8 grid30 0.08 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.29270833365355436,
+    "frac": 0.02440777881842496,
+    "half": 38,
+    "tenth": 135,
+    "hund": 497,
+    "h1": 0,
+    "h2": 1.8474805019152996e-16,
+    "h3": 1.6913640626947668e-12,
+    "h4": 3.2751579226442118e-15,
+    "maxRent": null
+   }
+  },
+  "S8 grid45 0.005 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.4067962919272475,
+    "frac": 0.014729624546998417,
+    "half": 272,
+    "tenth": 917,
+    "hund": 1838,
+    "h1": 4.996003610813204e-16,
+    "h2": 1.4450246554886803e-15,
+    "h3": 2.1560767060613273e-11,
+    "h4": 6.106226635438361e-15,
+    "maxRent": null
+   }
+  },
+  "S8 grid45 0.01 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.34239743589343974,
+    "frac": 0.019399824432557253,
+    "half": 136,
+    "tenth": 459,
+    "hund": 922,
+    "h1": 5.551115123125783e-17,
+    "h2": 7.485331798839923e-16,
+    "h3": 4.243209950072213e-12,
+    "h4": 2.3869795029440866e-15,
+    "maxRent": null
+   }
+  },
+  "S8 grid45 0.02 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.26326738572157876,
+    "frac": 0.02826686472451997,
+    "half": 67,
+    "tenth": 232,
+    "hund": 487,
+    "h1": 2.220446049250313e-16,
+    "h2": 1.4259426972529354e-15,
+    "h3": 1.0984173640093964e-12,
+    "h4": 3.164135620181696e-15,
+    "maxRent": null
+   }
+  },
+  "S8 grid45 0.04 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.18771906577613792,
+    "frac": 0.043708175765363066,
+    "half": 34,
+    "tenth": 120,
+    "hund": 302,
+    "h1": 2.7755575615628914e-17,
+    "h2": 1.861358289723114e-15,
+    "h3": 1.439438845896035e-12,
+    "h4": 3.0531133177191805e-16,
+    "maxRent": null
+   }
+  },
+  "S8 grid45 0.08 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.13520809214357737,
+    "frac": 0.06460613161565446,
+    "half": 17,
+    "tenth": 69,
+    "hund": 687,
+    "h1": 0,
+    "h2": 6.83481049534862e-16,
+    "h3": 3.195165486358231e-14,
+    "h4": 3.0531133177191805e-16,
+    "maxRent": null
+   }
+  },
+  "S8 grid60 0.005 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.19044860506172642,
+    "frac": 0.042936974071865454,
+    "half": 175,
+    "tenth": 605,
+    "hund": 1217,
+    "h1": 2.7755575615628914e-17,
+    "h2": 2.624636619152909e-15,
+    "h3": 3.548671773101475e-12,
+    "h4": 1.7208456881689926e-15,
+    "maxRent": null
+   }
+  },
+  "S8 grid60 0.01 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.1533280815496245,
+    "frac": 0.05577739911746607,
+    "half": 84,
+    "tenth": 298,
+    "hund": 607,
+    "h1": 8.326672684688674e-17,
+    "h2": 1.3652273755937472e-15,
+    "h3": 3.799804654952554e-12,
+    "h4": 9.992007221626409e-16,
+    "maxRent": null
+   }
+  },
+  "S8 grid60 0.02 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.11370489294933939,
+    "frac": 0.07873430594392501,
+    "half": 41,
+    "tenth": 153,
+    "hund": 340,
+    "h1": 6.938893903907228e-17,
+    "h2": 7.112366251504909e-17,
+    "h3": 1.3081660863063782e-12,
+    "h4": 2.7755575615628914e-17,
+    "maxRent": null
+   }
+  },
+  "S8 grid60 0.04 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.08194660494810353,
+    "frac": 0.11316230394851097,
+    "half": 7,
+    "tenth": 79,
+    "hund": 470,
+    "h1": 1.3877787807814457e-17,
+    "h2": 6.522560269672795e-16,
+    "h3": 2.3318673381123034e-13,
+    "h4": 1.3877787807814457e-17,
+    "maxRent": null
+   }
+  },
+  "S8 grid60 0.08 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.06537588930225735,
+    "frac": 0.14440564684570156,
+    "half": 4,
+    "tenth": 46,
+    "hund": 1294,
+    "h1": 0,
+    "h2": 3.5041414214731503e-16,
+    "h3": 1.6855657494763143e-13,
+    "h4": 4.163336342344337e-17,
+    "maxRent": null
+   }
+  },
+  "S8 grid75 0.005 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.05527642131472287,
+    "frac": 0.17263531509448082,
+    "half": 4,
+    "tenth": 430,
+    "hund": 835,
+    "h1": 7.632783294297951e-17,
+    "h2": 5.898059818321144e-16,
+    "h3": 1.3406133841931123e-12,
+    "h4": 1.3877787807814457e-17,
+    "maxRent": null
+   }
+  },
+  "S8 grid75 0.01 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.04567759997320115,
+    "frac": 0.21103604847773233,
+    "half": 3,
+    "tenth": 200,
+    "hund": 427,
+    "h1": 6.938893903907228e-18,
+    "h2": 4.839878497975292e-16,
+    "h3": 1.8363484899906225e-12,
+    "h4": 3.469446951953614e-17,
+    "maxRent": null
+   }
+  },
+  "S8 grid75 0.02 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.03698315401736921,
+    "frac": 0.2630236156749884,
+    "half": 2,
+    "tenth": 4,
+    "hund": 5,
+    "h1": 1.3877787807814457e-17,
+    "h2": 6.054184931159057e-16,
+    "h3": 5.439938592904231e-13,
+    "h4": 0,
+    "maxRent": null
+   }
+  },
+  "S8 grid75 0.04 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.03245581883848992,
+    "frac": 0.30112238411608644,
+    "half": 2,
+    "tenth": 4,
+    "hund": 4,
+    "h1": 6.938893903907228e-18,
+    "h2": 1.8908485888147197e-16,
+    "h3": 2.485533480423019e-15,
+    "h4": 6.938893903907228e-18,
+    "maxRent": null
+   }
+  },
+  "S8 grid75 0.08 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.034653726011847595,
+    "frac": 0.2813830888255163,
+    "half": 2,
+    "tenth": 4,
+    "hund": 5,
+    "h1": 0,
+    "h2": 1.5439038936193583e-16,
+    "h3": 1.2112880143355653e-13,
+    "h4": 3.469446951953614e-17,
+    "maxRent": null
+   }
+  },
+  "S8 grid90 0.005 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.009892212726358691,
+    "frac": 1.0110062366219654,
+    "half": 1,
+    "tenth": 1,
+    "hund": 1,
+    "h1": 4.85722573273506e-17,
+    "h2": 6.418476861114186e-17,
+    "h3": 2.8501203133690645e-13,
+    "h4": 3.469446951953614e-18,
+    "maxRent": null
+   }
+  },
+  "S8 grid90 0.01 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.011161375255549106,
+    "frac": 0.8948958984106066,
+    "half": 1,
+    "tenth": 2,
+    "hund": 2,
+    "h1": 7.632783294297951e-17,
+    "h2": 4.163336342344337e-17,
+    "h3": 2.5146730401118256e-13,
+    "h4": 4.336808689942018e-17,
+    "maxRent": null
+   }
+  },
+  "S8 grid90 0.02 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.013536627142076738,
+    "frac": 0.7360974332034139,
+    "half": 1,
+    "tenth": 2,
+    "hund": 2,
+    "h1": 3.8163916471489756e-17,
+    "h2": 1.2836953722228372e-16,
+    "h3": 2.5187125063559634e-13,
+    "h4": 0,
+    "maxRent": null
+   }
+  },
+  "S8 grid90 0.04 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.01791203201621719,
+    "frac": 0.5538221724761979,
+    "half": 1,
+    "tenth": 2,
+    "hund": 2,
+    "h1": 3.469446951953614e-17,
+    "h2": 8.673617379884035e-18,
+    "h3": 7.802569354509181e-14,
+    "h4": 2.42861286636753e-17,
+    "maxRent": null
+   }
+  },
+  "S8 grid90 0.08 0.02 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.02584273558208469,
+    "frac": 0.38076357422002716,
+    "half": 2,
+    "tenth": 3,
+    "hund": 3,
+    "h1": 6.938893903907228e-18,
+    "h2": 3.2786273695961654e-16,
+    "h3": 4.716517974789891e-14,
+    "h4": 3.8163916471489756e-17,
+    "maxRent": null
+   }
+  },
+  "S8 grid60 0.02 0.02 0.005 op": {
+   "half16_op": {
+    "rho_ss": 0.06967606078602016,
+    "frac": 0.06709613914274264,
+    "half": 42,
+    "tenth": 156,
+    "hund": 357,
+    "h1": 2.7755575615628914e-17,
+    "h2": 8.951173136040325e-16,
+    "h3": 2.8123445412753245e-14,
+    "h4": 3.7470027081099033e-16,
+    "maxRent": null
+   }
+  },
+  "S8 grid60 0.02 0.02 0.02 op": {
+   "half16_op": {
+    "rho_ss": 0.17024525161508627,
+    "frac": 0.0994669173709967,
+    "half": 39,
+    "tenth": 148,
+    "hund": 335,
+    "h1": 0,
+    "h2": 5.516420653606247e-16,
+    "h3": 2.583468672280251e-10,
+    "h4": 6.938893903907228e-16,
+    "maxRent": null
+   }
+  },
+  "S8 grid60 0.02 0.01 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.13249430399755752,
+    "frac": 0.06613630574010171,
+    "half": 10,
+    "tenth": 152,
+    "hund": 486,
+    "h1": 1.3877787807814457e-16,
+    "h2": 1.97758476261356e-16,
+    "h3": 7.046618063361043e-13,
+    "h4": 8.326672684688674e-17,
+    "maxRent": null
+   }
+  },
+  "S8 grid60 0.02 0.04 0.01 op": {
+   "half16_op": {
+    "rho_ss": 0.10767320785594646,
+    "frac": 0.08371072173226116,
+    "half": 43,
+    "tenth": 150,
+    "hund": 304,
+    "h1": 0,
+    "h2": 7.806255641895632e-16,
+    "h3": 7.632095232494238e-13,
+    "h4": 3.3306690738754696e-16,
+    "maxRent": null
+   }
+  }
+ },
+ "unbuilt": [],
+ "carrier": {
+  "path": "/home/emoore/CIRISHolon/.claude/wt-oneread-hosts/conformance/omega/one_read1/tier_WC_kind0.json",
+  "sha256": "8f9972d8c5df7b713887b42aea17eea77ee294ca3aecbc445270597fefc24365"
+ },
+ "runs": [
+  {
+   "name": "g1op",
+   "calls": 178402,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/g1op.log.gz",
+   "sha256": "cbe0313c88665271151aa46d2b2d26500a08a3f16486efca40cd5fbd0b5e281c",
+   "gz_bytes": 546513
+  },
+  {
+   "name": "g5op",
+   "calls": 1280,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/g5op.log.gz",
+   "sha256": "b72b9f42276a00256853850bae79e21fb896144506b41c016e183a098e294831",
+   "gz_bytes": 5238
+  },
+  {
+   "name": "s8op_grid15_0.005_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid15_0.005_0.02_0.01.log.gz",
+   "sha256": "3915b9f64a0ea2a71bfbe022c472ca669df83f02b960ab63f009d9a88d6e2090",
+   "gz_bytes": 145899
+  },
+  {
+   "name": "s8op_grid15_0.01_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid15_0.01_0.02_0.01.log.gz",
+   "sha256": "440f2ca0f54bf8ddfbd9ae530695da0921b00aca54d28c7d231147c37368bfc6",
+   "gz_bytes": 143534
+  },
+  {
+   "name": "s8op_grid15_0.02_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid15_0.02_0.02_0.01.log.gz",
+   "sha256": "39fb74ce8deb23e2a272946eac4445341d54e3ad2b4f668ef04ba4f5f86869f8",
+   "gz_bytes": 136721
+  },
+  {
+   "name": "s8op_grid15_0.04_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid15_0.04_0.02_0.01.log.gz",
+   "sha256": "3e454fa3fa0d151a5559301e45c52d9a668b7f66e184dbefdbf4d570e9e5ca39",
+   "gz_bytes": 129376
+  },
+  {
+   "name": "s8op_grid15_0.08_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid15_0.08_0.02_0.01.log.gz",
+   "sha256": "69a4bd4db7262c66e8903119fb90b8ea4ddddb7ec78bd0f66964b37cd768fd01",
+   "gz_bytes": 126691
+  },
+  {
+   "name": "s8op_grid30_0.005_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid30_0.005_0.02_0.01.log.gz",
+   "sha256": "413e71d355bd7036a8004663687c1b151da68eea7dfda6366ac376340a856d10",
+   "gz_bytes": 140955
+  },
+  {
+   "name": "s8op_grid30_0.01_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid30_0.01_0.02_0.01.log.gz",
+   "sha256": "628ca8cfee7eb83572c3ebf8d55f6d1b3497971111958ac6914ec613e4f7cf58",
+   "gz_bytes": 129508
+  },
+  {
+   "name": "s8op_grid30_0.02_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid30_0.02_0.02_0.01.log.gz",
+   "sha256": "a032a93a19a2d872e7e7337421ccdecd024116de002e4989a366b32ac0ecdc4c",
+   "gz_bytes": 123658
+  },
+  {
+   "name": "s8op_grid30_0.04_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid30_0.04_0.02_0.01.log.gz",
+   "sha256": "b15af6e6e1859de23d02c38d7e51bcd87eafa8ee0abb4a153cbe655af14f3534",
+   "gz_bytes": 120734
+  },
+  {
+   "name": "s8op_grid30_0.08_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid30_0.08_0.02_0.01.log.gz",
+   "sha256": "e6523b352ce4ba54c291eda3567d9855691aa8899101a6078e398b9526e972f9",
+   "gz_bytes": 116396
+  },
+  {
+   "name": "s8op_grid45_0.005_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid45_0.005_0.02_0.01.log.gz",
+   "sha256": "96cd6ae66ff179a0c7c77905b3cb97565751a943728157c70717fd6afb94880e",
+   "gz_bytes": 140551
+  },
+  {
+   "name": "s8op_grid45_0.01_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid45_0.01_0.02_0.01.log.gz",
+   "sha256": "85cbf205da393ae1a7f2bdfb4c8a80434aeb5ff700036dd5124ec124b071b006",
+   "gz_bytes": 122585
+  },
+  {
+   "name": "s8op_grid45_0.02_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid45_0.02_0.02_0.01.log.gz",
+   "sha256": "2fef35f846aa4fa01e6d3dee4f094223561fbccb3c950ec7536d25accc1a6d3a",
+   "gz_bytes": 122199
+  },
+  {
+   "name": "s8op_grid45_0.04_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid45_0.04_0.02_0.01.log.gz",
+   "sha256": "eeb388dd1c0e0592f5398a8828940f629ab8241f7645a58aed898f5dcc3b1634",
+   "gz_bytes": 113104
+  },
+  {
+   "name": "s8op_grid45_0.08_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid45_0.08_0.02_0.01.log.gz",
+   "sha256": "c40d7f931be9d2379f0b71d8db6db2715ac21b20cf1440926b4eda40a7db313d",
+   "gz_bytes": 107287
+  },
+  {
+   "name": "s8op_grid60_0.005_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid60_0.005_0.02_0.01.log.gz",
+   "sha256": "f785495c7849367d00ebd23251034cd98dfaab9ebb7c22f4f57598875ec2ba75",
+   "gz_bytes": 117867
+  },
+  {
+   "name": "s8op_grid60_0.01_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid60_0.01_0.02_0.01.log.gz",
+   "sha256": "28f60b7393e715e419557083d5223883e7b92d5eb56162dabc93fd3cf724aa4b",
+   "gz_bytes": 118500
+  },
+  {
+   "name": "s8op_grid60_0.02_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid60_0.02_0.02_0.01.log.gz",
+   "sha256": "f8c14f28683644e9b256d099183d64fffd63880c7ff0161fcf85c55645e5bffa",
+   "gz_bytes": 110403
+  },
+  {
+   "name": "s8op_grid60_0.04_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid60_0.04_0.02_0.01.log.gz",
+   "sha256": "701a8bcd8dc24b9df09b10ad4fb830cd52029ce46458abe6d77e051b4f76d3a1",
+   "gz_bytes": 119519
+  },
+  {
+   "name": "s8op_grid60_0.08_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid60_0.08_0.02_0.01.log.gz",
+   "sha256": "42b4805116c74de79df7620e07400254e896d79e129824945f80b7329bc3da2d",
+   "gz_bytes": 112047
+  },
+  {
+   "name": "s8op_grid75_0.005_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid75_0.005_0.02_0.01.log.gz",
+   "sha256": "4f4ca6e86d5ce9e145e9a15c84e59ade69174473a4852452d55e61cb992d2758",
+   "gz_bytes": 127679
+  },
+  {
+   "name": "s8op_grid75_0.01_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid75_0.01_0.02_0.01.log.gz",
+   "sha256": "9fa55585b23ddb1947e77994672198718df1472b1544f2a196dd10cca83f49b7",
+   "gz_bytes": 113738
+  },
+  {
+   "name": "s8op_grid75_0.02_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid75_0.02_0.02_0.01.log.gz",
+   "sha256": "98649d00fc0853f0574190c12cb88ee8fcb5b37714b0ab6f91faf03dd1d720b7",
+   "gz_bytes": 101031
+  },
+  {
+   "name": "s8op_grid75_0.04_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid75_0.04_0.02_0.01.log.gz",
+   "sha256": "03333dae1219b3de3b6ec7435aeab03a78dc8a7ab8aa1da90f8d4ab0e69aee47",
+   "gz_bytes": 107685
+  },
+  {
+   "name": "s8op_grid75_0.08_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid75_0.08_0.02_0.01.log.gz",
+   "sha256": "0976b857449ecd705513bfd73887ada2e065f13cd99168d9114f20c620383d16",
+   "gz_bytes": 110933
+  },
+  {
+   "name": "s8op_grid90_0.005_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid90_0.005_0.02_0.01.log.gz",
+   "sha256": "e3e7dcf709274a091d26ae1e90019f94becce3f3ef8bc729c7f2e07853aa4040",
+   "gz_bytes": 131143
+  },
+  {
+   "name": "s8op_grid90_0.01_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid90_0.01_0.02_0.01.log.gz",
+   "sha256": "5644695c177b52adb2715a16ca87c643e15df7f34ef58686d83809d8a9eae8b9",
+   "gz_bytes": 127258
+  },
+  {
+   "name": "s8op_grid90_0.02_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid90_0.02_0.02_0.01.log.gz",
+   "sha256": "57dbb84ab9f5c97936f46c4d43356911fd56a2b918a6d26654b9580ad04ca3eb",
+   "gz_bytes": 110109
+  },
+  {
+   "name": "s8op_grid90_0.04_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid90_0.04_0.02_0.01.log.gz",
+   "sha256": "4c710195fabd5a7604feab8d3c6cbcd62fd74377b60dc801f05871203e4008c4",
+   "gz_bytes": 108790
+  },
+  {
+   "name": "s8op_grid90_0.08_0.02_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid90_0.08_0.02_0.01.log.gz",
+   "sha256": "1fed48f9c88c1e7b1312155b84795cc90239d7918c8943b9e690f15f54e1c8d8",
+   "gz_bytes": 108055
+  },
+  {
+   "name": "s8op_grid60_0.02_0.02_0.005",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid60_0.02_0.02_0.005.log.gz",
+   "sha256": "4a45c8a86f2c4063b10cf86b3b2997aee904867d03ba742e944f6921b14dd914",
+   "gz_bytes": 135577
+  },
+  {
+   "name": "s8op_grid60_0.02_0.02_0.02",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid60_0.02_0.02_0.02.log.gz",
+   "sha256": "8c4088267cf4c67110a13d3cf2a21818da22f1c140a3a30de949a568556ad59a",
+   "gz_bytes": 88025
+  },
+  {
+   "name": "s8op_grid60_0.02_0.01_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid60_0.02_0.01_0.01.log.gz",
+   "sha256": "bb55da4c1afbeae7aa2520c82b9e98e280f440333fb8d8a21411de6b139d12af",
+   "gz_bytes": 123206
+  },
+  {
+   "name": "s8op_grid60_0.02_0.04_0.01",
+   "calls": 42126,
+   "refused": 0,
+   "differ": false,
+   "ok": true,
+   "log": "/home/emoore/CIRISHolon/.claude/oneread_tier_WC_logs/op/s8op_grid60_0.02_0.04_0.01.log.gz",
+   "sha256": "501e0b273485622ac78636bc968ced416046015cde57814047d3e26dafbbc9b8",
+   "gz_bytes": 98115
+  }
+ ],
+ "replay_ok": true
+}

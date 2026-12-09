@@ -1,0 +1,10 @@
+G0 GREEN {"green":true,"imports":0,"validated":true,"isolated":true}
+G1 GREEN {"green":true,"same":18,"of":18,"turns":"2f3de92d899b2fac","frames":"cbcd4ca348280a85"}
+G2 GREEN {"green":true,"unitary":32960,"of":32960}
+G3 GREEN {"green":true,"trap":null}
+G4 GREEN {"green":true,"tier":524288,"referee":524288,"of":524288}
+G5 GREEN {"green":true,"lengths":[1,19,91,379,1531,6139],"settings_ok":true,"max":[4,8,5,4],"referee_c_equal":20,"tier_d1_values_right":true}
+G6 GREEN {"green":true,"norm_two":32,"of":32}
+G7 GREEN {"green":true,"beyond":true,"attained":true,"lattice":true,"dil":true,"digests_same":4,"referee":[true,true,true,true]}
+G8 GREEN {"green":true,"equal":32768,"of":32768,"digest_same":true}
+GATES GREEN 9/9 seconds=8.1

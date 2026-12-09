@@ -2926,6 +2926,170 @@ mod worlds_census_tests {
     }
 }
 
+// ---------------------------------------------------------------------------------------------------------------------
+// HAND-1: the static response of the filled lower band on a list (`conformance/unify/HAND1_STAKE.md`, section 2)
+// ---------------------------------------------------------------------------------------------------------------------
+
+/// The static field of HAND-1: the scalar potential on every frame's time link, or the link `A_a` on every sub-step along `a`.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum FieldL {
+    Phi,
+    A(usize),
+}
+
+/// Switches for HAND-1's plants. All false is the staked integrand.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct PolPlant {
+    /// P-H2: the second-order term of the link left out.
+    pub no_link_d2: bool,
+    /// P-H8: the pairs across frames left out of both second-order terms.
+    pub no_cross_frame: bool,
+    /// P-H3: one sub-step's insertion dropped from the link's first-order vertex (index into the list).
+    pub drop: Option<usize>,
+    /// P-H4: the link on axis `a` read with the vertices of axis `a + 1`.
+    pub shift_axis: bool,
+}
+
+/// First-order vertex of a static scalar field on every frame's time link: `-i` inserted at each clock slot, entries left of the slot at
+/// `k + q`, the rest at `k`. On the single frame it is `lorentz::vertex_phi`.
+pub fn phi_static_vertex_l(list: &[Sub], q: [f64; 3], k: [f64; 3]) -> M2 {
+    let kq = add3(k, q);
+    let mut tot = M2::ZERO;
+    for &i in &slots_from_labels(list) {
+        let mut r = M2::id();
+        for (t, s) in list.iter().enumerate() {
+            r = r.mul(step(s, if t < i { kq[s.axis] } else { k[s.axis] }, 0));
+        }
+        tot = tot.add(r);
+    }
+    tot.sc(C::new(0.0, -1.0))
+}
+
+/// Second-order term (net transfer zero, one pair of modes `+q`, `-q`, unit amplitude) of the static scalar field: `-U(k)` for each slot,
+/// and for every pair of slots `i < i'` and both signs `-1` times the product with `k + sg q` on the entries between them.
+pub fn phi_static_d2_l(list: &[Sub], q: [f64; 3], k: [f64; 3], cross: bool) -> M2 {
+    let slots = slots_from_labels(list);
+    let mut tot = walk_matrix(list, k).sc(C::new(-(slots.len() as f64), 0.0));
+    if !cross {
+        return tot;
+    }
+    for (n, &i) in slots.iter().enumerate() {
+        for &ip in &slots[n + 1..] {
+            for sg in [1.0, -1.0] {
+                let kq = [k[0] + sg * q[0], k[1] + sg * q[1], k[2] + sg * q[2]];
+                let mut r = M2::id();
+                for (t, s) in list.iter().enumerate() {
+                    r = r.mul(step(s, if t >= i && t < ip { kq[s.axis] } else { k[s.axis] }, 0));
+                }
+                tot = tot.sub(r);
+            }
+        }
+    }
+    tot
+}
+
+/// The link's second-order term with only the pairs inside one frame (plant P-H8).
+fn contact_pair_in_frame(list: &[Sub], a: usize, q: [f64; 3], k: [f64; 3]) -> M2 {
+    let n = list.len();
+    let slots: Vec<usize> = (0..n).filter(|&s| list[s].axis == a).collect();
+    let kc: Vec<f64> = list.iter().map(|s| k[s.axis]).collect();
+    let mut tot = M2::ZERO;
+    for &s in &slots {
+        let mut ord = vec![0u8; n];
+        ord[s] = 2;
+        tot = tot.add(prod_with(list, &kc, &ord));
+    }
+    for (i, &s) in slots.iter().enumerate() {
+        for &sp in &slots[i + 1..] {
+            if list[s].frame != list[sp].frame {
+                continue;
+            }
+            for sg in [1.0, -1.0] {
+                let kq = [k[0] + sg * q[0], k[1] + sg * q[1], k[2] + sg * q[2]];
+                let mut c = vec![0.0; n];
+                let mut ord = vec![0u8; n];
+                for t in 0..n {
+                    c[t] = if t < s || t > sp { k[list[t].axis] } else { kq[list[t].axis] };
+                }
+                c[s] = k[a] + 0.5 * sg * q[a];
+                c[sp] = k[a] + 0.5 * sg * q[a];
+                ord[s] = 1;
+                ord[sp] = 1;
+                tot = tot.add(prod_with(list, &c, &ord));
+            }
+        }
+    }
+    tot
+}
+
+fn pol_v1(list: &[Sub], field: FieldL, q: [f64; 3], k: [f64; 3], o: &PolPlant) -> M2 {
+    match field {
+        FieldL::Phi => phi_static_vertex_l(list, q, k),
+        FieldL::A(a) => vertex_spatial_l_opt(list, if o.shift_axis { (a + 1) % 3 } else { a }, q, k, o.drop),
+    }
+}
+
+fn pol_d2(list: &[Sub], field: FieldL, q: [f64; 3], k: [f64; 3], o: &PolPlant) -> M2 {
+    match field {
+        FieldL::Phi => phi_static_d2_l(list, q, k, !o.no_cross_frame),
+        FieldL::A(_) if o.no_link_d2 => M2::ZERO,
+        FieldL::A(a) if o.no_cross_frame => contact_pair_in_frame(list, a, q, k),
+        FieldL::A(a) => contact_pair_l(list, a, q, k),
+    }
+}
+
+fn tr4(a: M2, b: M2, c: M2, d: M2) -> C {
+    a.mul(b).mul(c).mul(d).tr()
+}
+
+/// Integrand of `E2[field, q]` on a list: `lorentz::pol_integrand` with the list's matrix, band, vertices and second-order terms.
+/// Returns (real, imaginary), per unit of `e^2`, before the zone's normalisation.
+pub fn pol_integrand_l(list: &[Sub], field: FieldL, q: [f64; 3], k: [f64; 3], o: &PolPlant) -> [f64; 2] {
+    let b0 = band_l(list, k);
+    let mut tot = b0.pl.mul(pol_d2(list, field, q, k, o)).tr();
+    let mut pff = C::ZERO;
+    for sg in [1.0f64, -1.0] {
+        let qs = [sg * q[0], sg * q[1], sg * q[2]];
+        let kq = add3(k, qs);
+        let bq = band_l(list, kq);
+        let out = pol_v1(list, field, qs, k, o);
+        let back = pol_v1(list, field, neg3(qs), kq, o);
+        tot = tot + tr4(b0.pl, back, bq.pu, out) * (b0.ll - bq.lu).inv();
+        if sg > 0.0 {
+            pff = tr4(b0.pl, back, bq.pl, out) * (b0.ll * bq.ll).inv();
+        }
+    }
+    let r = C::I * b0.ll.inv() * tot - C::I * pff;
+    [r.re, r.im]
+}
+
+/// Second-order shift of the quasi-energy of ONE state of the list (projector `p`, an eigenprojector of the list's matrix at `k`) in the
+/// static field: both bands at `k +- q` are intermediate states. HAND-1's G-H1b compares it on three equal frames with the single frame.
+pub fn state_shift_l(list: &[Sub], p: M2, field: FieldL, q: [f64; 3], k: [f64; 3], o: &PolPlant) -> C {
+    let lam = p.mul(walk_matrix(list, k)).tr();
+    let mut tot = p.mul(pol_d2(list, field, q, k, o)).tr();
+    for sg in [1.0f64, -1.0] {
+        let qs = [sg * q[0], sg * q[1], sg * q[2]];
+        let kq = add3(k, qs);
+        let bq = band_l(list, kq);
+        let out = pol_v1(list, field, qs, k, o);
+        let back = pol_v1(list, field, neg3(qs), kq, o);
+        tot = tot + tr4(p, back, bq.pu, out) * (lam - bq.lu).inv() + tr4(p, back, bq.pl, out) * (lam - bq.ll).inv();
+    }
+    C::I * lam.inv() * tot
+}
+
+/// `E2[field, q e_axis]` of the filled lower band of the list, per unit of `e^2` and per cell, over ONE application of the list (a beat).
+/// `tol` is absolute on the returned value. Returns (value, imaginary part, boxes, capped boxes).
+pub fn polarization_l(list: &[Sub], field: FieldL, axis_q: usize, q: f64, o: &PolPlant, tol: f64) -> (f64, f64, u64, u64) {
+    let mut qv = [0.0; 3];
+    qv[axis_q] = q;
+    let two_pi_3 = (2.0 * std::f64::consts::PI).powi(3);
+    let f = |k: [f64; 3]| pol_integrand_l(list, field, qv, k, o);
+    let c = crate::lorentz::cubature3(&f, tol * two_pi_3, 22);
+    (c.value[0] / two_pi_3, c.value[1] / two_pi_3, c.boxes, c.capped)
+}
+
 #[cfg(test)]
 mod survey2_list_tests {
     //! Structure only (no integrals): sub-step counts, axes and weights per block, the labels in matrix order, the hop weight per axis

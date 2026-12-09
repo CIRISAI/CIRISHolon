@@ -1,0 +1,81 @@
+== build (grace-sched, cargo build --release -p holon-baryo --example first_heat2_a2 --example first_heat2_cosmo)
+   Compiling holon-closure v0.1.0 (/tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-fh2/engine/crates/holon-closure)
+   Compiling holon-baryo v0.1.0 (/tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-fh2/engine/crates/holon-baryo)
+warning: unused variable: `a`
+   --> crates/holon-baryo/examples/first_heat2_a2.rs:374:10
+    |
+374 | fn a2_at(a: f64, z_target: f64, kappa: f64) -> (Late, Rich) {
+    |          ^ help: if this is intentional, prefix it with an underscore: `_a`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `t_max` is never used
+   --> crates/holon-baryo/examples/first_heat2_cosmo.rs:229:4
+    |
+229 | fn t_max(gs: f64) -> f64 {
+    |    ^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `holon-baryo` (example "first_heat2_a2") generated 1 warning (run `cargo fix --example "first_heat2_a2" -p holon-baryo` to apply 1 suggestion)
+warning: `holon-baryo` (example "first_heat2_cosmo") generated 1 warning
+    Finished `release` profile [optimized + debuginfo] target(s) in 6.73s
+
+[exited with code 0]
+== first_heat2_a2 gates
+FIRST-HEAT-2 A2 instrument (examples/first_heat2_a2.rs); stake conformance/omega/FIRST_HEAT2_STAKE.md; rulings draft FIRST_HEAT2_RULINGS2_DRAFT.md
+binary fingerprint (FNV-1a 64 of the executable): d82ebcde5fa4f855
+inputs: K = 2.864, p = 0.5, g* = 228.75, h = 25.1066, record ladder [32.0, 64.0, 128.0] on edges_tau (D0: D-TAU), record grid geomspace(0.01, 60, 8000), log step 1.087575e-3
+
+=== G-A2 (clean)
+G-A2 builder on the grid extended to 0.007008 (327 points prepended), started at Z0 (i_s = 327, z_s = 0.01), N_i = N_eq(Z0) = 0.99997500: source arrays from Z0 equal walk::source bit for bit: true
+G-A2 a = 1 cell, kappa = 0.03582: A (builder) +1.1526610751e-3, A_th (record) +1.1526610751e-3 (printed +1.153e-3: ok); bit for bit: true
+G-A2 a = 3.53 cell, kappa = 0.1046: A (builder) +2.7844839068e-3, A_th (record) +2.7844839068e-3 (printed +2.784e-3: ok); bit for bit: true
+G-A2: pass
+G-A2 clean: GREEN
+
+=== G-A2x (clean)
+G-A2x extension to the a = 3.53 first frame z = 0.007008: 327 points below Z0, lowest 0.00700727; record points kept bit for bit: true; worst |step/record step - 1| below and across Z0: 9.717e-13 (<= 1e-8: true); reaches below the first frame: true
+G-A2x: pass
+G-A2x clean: GREEN
+
+=== PLANT a2-empty ON (G-A2): N_i = 0 at z_s = Z0 in place of N_eq(Z0); must not reproduce A_th bit for bit
+G-A2 builder on the grid extended to 0.007008 (327 points prepended), started at Z0 (i_s = 327, z_s = 0.01), N_i = 0 [plant]: source arrays from Z0 equal walk::source bit for bit: false
+G-A2 a = 1 cell, kappa = 0.03582: A (builder) -2.7193110443e-3, A_th (record) +1.1526610751e-3 (printed +1.153e-3: ok); bit for bit: false
+G-A2 a = 3.53 cell, kappa = 0.1046: A (builder) -6.4239780963e-3, A_th (record) +2.7844839068e-3 (printed +2.784e-3: ok); bit for bit: false
+G-A2: FAIL
+PLANT a2-empty: G-A2 is RED (the plant convicts)
+
+=== PLANT a2x-step2 ON (G-A2x): the grid below Z0 extended at twice the record's step; must fail the step check
+G-A2x extension [plant: twice the step] to the a = 3.53 first frame z = 0.007008: 164 points below Z0, lowest 0.00699965; record points kept bit for bit: true; worst |step/record step - 1| below and across Z0: 1.000e0 (<= 1e-8: false); reaches below the first frame: true
+G-A2x: FAIL
+PLANT a2x-step2: G-A2x is RED (the plant convicts)
+
+=== GATES: clean gates all GREEN; plants all convict
+marker written: gates_green_a2.txt
+== first_heat2_a2 read
+FIRST-HEAT-2 A2 instrument (examples/first_heat2_a2.rs); stake conformance/omega/FIRST_HEAT2_STAKE.md; rulings draft FIRST_HEAT2_RULINGS2_DRAFT.md
+binary fingerprint (FNV-1a 64 of the executable): d82ebcde5fa4f855
+inputs: K = 2.864, p = 0.5, g* = 228.75, h = 25.1066, record ladder [32.0, 64.0, 128.0] on edges_tau (D0: D-TAU), record grid geomspace(0.01, 60, 8000), log step 1.087575e-3
+
+=== A2, the walk from the first frame (stake, candidate A, item 2); B is B-BLOCKED at both widths (recorded at freeze)
+depends on: RULING2-1 (grid below Z0, a = 3.53 only), RULING2-2 (z_s from A1's identity, snapped to the first grid point >= it), RULING2-3 (the cell), RULING2-4 (e as the instrument defines it)
+
+-- width a = 1: M = 1.8767e16 GeV, n' = 1.685678e4, kappa = 0.03582; first frame z_first = sqrt(2a/n') = 0.010893 (stake prints 0.0109)
+  A(Z0), the record's thermal start: +1.1526611e-3 (printed +1.153e-3: ok); order 1.0011, e 5.227e-4 (G6 ok)
+  A(z_s), N_i = N_eq(z_s) = 0.9999703176, z_s = 0.01089717 (grid index 79; on the record's grid): +1.1526444e-3; order 1.0011, e 5.206e-4 (G6 ok)
+  item 2: |A(z_s)/A(Z0) - 1| = 1.4488e-5  vs  e(A(z_s)) + e(A(Z0)) = 5.2063e-4 + 5.2274e-4 = 1.0434e-3: HOLDS
+  nets at n_M = 32, 64, 128: from z_s +7.217143e-5 +3.604355e-5 +1.801592e-5; from Z0 +7.217337e-5 +3.604426e-5 +1.801623e-5
+    BRANCH (a = 1): A-BLOCKED (item 2 holds; B is B-BLOCKED at this width)
+  reported beside (RULING2-2's alternative, the stake's printed z_s = 0.0109): z_s = 0.01090903, A = +1.1526441e-3, |A/A(Z0) - 1| = 1.4692e-5 vs 1.0433e-3: holds
+  the first frame at n_M = 32 spans z = 0.010897 to 0.250237 from z_s, 0.010000 to 0.250200 from Z0
+
+-- width a = 3.53: M = 6.4268e15 GeV, n' = 1.437391e5, kappa = 0.1046; first frame z_first = sqrt(2a/n') = 0.007008 (stake prints 0.007)
+  A(Z0), the record's thermal start: +2.7844839e-3 (printed +2.784e-3: ok); order 1.0010, e 5.030e-4 (G6 ok)
+  A(z_s), N_i = N_eq(z_s) = 0.9999876987, z_s = 0.00701489 (grid index 1; below Z0, on the extended grid [RULING2-1]): +2.7845896e-3; order 1.0011, e 5.098e-4 (G6 ok)
+  item 2: |A(z_s)/A(Z0) - 1| = 3.7960e-5  vs  e(A(z_s)) + e(A(Z0)) = 5.0979e-4 + 5.0302e-4 = 1.0128e-3: HOLDS
+  nets at n_M = 32, 64, 128: from z_s +1.743509e-4 +8.707475e-5 +4.352329e-5; from Z0 +1.743372e-4 +8.706998e-5 +4.352128e-5
+    BRANCH (a = 3.53): A-BLOCKED (item 2 holds; B is B-BLOCKED at this width) [depends on RULING2-1]
+  reported beside (RULING2-2's alternative, the stake's printed z_s = 0.007): z_s = 0.00700727, A = +2.7845898e-3, |A/A(Z0) - 1| = 3.8039e-5 vs 1.0128e-3: holds
+  the first frame at n_M = 32 spans z = 0.007015 to 0.250098 from z_s, 0.010000 to 0.250200 from Z0
+a2 rc 0

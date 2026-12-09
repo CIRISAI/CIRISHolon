@@ -1,13 +1,380 @@
 # The philological backpass: the words of the tower, re-read
 
-Each public word of the seven papers and of the frame: what the word itself has meant, what the
-record supports, and whether the wording stays. Verdicts: KEEP (the word says what the record says),
-GLOSS (keep the word, add the sentence that fixes its sense), AMEND (the wording changes). The aim
-of this pass is that a reader with no physics can follow each floor of `STEELMAN.md` and say it
-back. The record is secular: it says what was written down and what was measured, and takes no
-position on why there is a world. The earlier backpass is `archive/2026-12-06/PHILOLOGY_BACKPASS.md`.
+Each public word of the tower and of the frame: what the word itself has meant, what the record
+supports, and whether the wording stays. Verdicts: KEEP (the word says what the record says), GLOSS
+(keep the word, add the sentence that fixes its sense), AMEND (the wording changes). The aim of
+this pass is that a reader with no physics can follow each floor of `STEELMAN.md` and say it back.
+The record is secular: it says what was written down and what was measured, and takes no position
+on why there is a world.
+
+This pass re-reads the words after the runs of 2026-12-09: the read was taken on every floor and
+found to be one operation (ONE-READ-1), the drive was shown to pick the walk's frames (a theorem
+and a run), and the driven walk and its reverse ran exactly on a chip. It does three things. It
+traces how the tower's words entered the record, from the repositories that came before this one.
+It adds the words of the drive, of the chip and of the experiment. And it re-reads one word that
+ran ahead of its record twice in this programme's history: *faster*, with its cousin
+*super-classical*. The earlier backpasses are `archive/2026-12-06/PHILOLOGY_BACKPASS.md`,
+`archive/2026-12-08/PHILOLOGY_BACKPASS.md` and `archive/2026-12-09/PHILOLOGY_BACKPASS.md`.
+
+## How the words entered the record
+
+The history is in `docs/history/LINEAGE.md`. This section is about the words only: where each
+first occurs in the sense the tower uses, by repository and commit, read from the git histories of
+CIRISAgent, RATCHET, coherence-ratchet, CEWP, CEWPOS, CIRISConstitution, CIRISOntology, CIRISKernel
+and this repository on 2026-12-09, and checked against the first-use record `CIRISAI/prior-use`. A bare word is older than
+its sense in every case; the date is the sense's. Where only the letters were found and the sense
+is another, the row says so.
+
+**The words of the method came first, and they came from the agent and from RATCHET.**
+
+| word | first in its sense | what it meant there |
+|---|---|---|
+| the Covenant | 21 April 2025, `CIRIS-Covenant.github.io@5ac7def` (prior-use) | the text an agent's decisions are checked against |
+| Coherence Ratchet | 31 October 2025, `CIRISAgent@5e90974fb` (prior-use) | each new signed act must stay consistent with the history before it |
+| kill, referee | May 2026, `RATCHET` and `coherence-ratchet` (`LINEAGE.md`, section 10) | what would end a claim, and who decides |
+| prereg | 16 May 2026, `RATCHET@a13c14ca` | a design locked before the run that reads it |
+| the registration | 11 July 2026, `coherence-ratchet@6cf2f78` | nine bets deposited before their data |
+| the maximal stance | 20 to 22 July 2026, `coherence-ratchet@67463c6` ("married maximal"), `CIRISOntology@f8f9011` ("the machine-checked core of the current maximal stance") | the case held at its strongest, every claim carrying what would kill it |
+| convergent art | 25 July 2026, `CIRISOntology@4a89913` | arriving where another programme already stood: credited, and not claimed as new |
+| stake before the instrument | 27 August to 2 September 2026, this repository (`@44231dd1`, `@2f389e75`) | the claim committed alone before the thing that tests it exists |
+
+**The object came from CIRISOntology, and it is older than its name.**
+
+| word | first in its sense | what it meant there |
+|---|---|---|
+| a thing is | 22 July 2026, `CIRISOntology@d214999` | Peirce's three grades: "what a thing is in itself" |
+| witness pair | 19 August 2026, `CIRISOntology@b770d72` | two wholes alike in every part and different as wholes, the founding shape |
+| walkers | 21 August 2026, `CIRISOntology@029b571` | the weighted walkers of a Monte Carlo run on the GPU; the letters of "the walk", another sense |
+| holon | 22 August 2026, `CIRISOntology@1ddcd31` ("Build CIRISHolon Newtonian engine slice") | the engine's unit, a whole that is also a part |
+| the weave | 22 August 2026, `CIRISOntology@e4c3ac8` (the treatise *What the World Is*) | the world as a cloth being woven, with its weavers; a moral sense, three months before step 12 gave the word its count of 2,048 |
+| frame rate | 23 August 2026, `CIRISOntology@c336af9` | the engine's steps a second, "per holon-step": the frame as a step of a simulation |
+| Closed | 24 August 2026, `CIRISOntology@1c883fa` | stepping then summarising equals summarising then stepping |
+| the tower | 27 August 2026, this repository `@fd7b3645` | "the exact-ring tower": the rings `Z[zeta]` over powers of two, in which the drive's frames of 9 December are written |
+| the maximal reading | 1 September 2026, this repository `@f17c344c` | the engine's contract read at its strongest |
+
+**The chip came from the ossicle.**
+
+| word | first in its sense | what it meant there |
+|---|---|---|
+| the corridor | 3 January 2026, `RATCHET@eeda6f68` | "the narrow corridor of sustainable coherence" between chaos and rigidity; the front door of coherence-ratchet until July |
+| the timing strain gauge | 11 January 2026, `RATCHET@77d4988d`; carried into `coherence-ratchet@8942ac1`, 18 May | "a 128-sensor array measuring kernel timing jitter across" one graphics card's die: the first time the programme read a chip's own timing |
+| the ossicle, the array | 10 January 2026, `CIRISOssicle@6d232ad`, `CIRISArray@f4ad779` (prior-use) | coupled oscillators on a GPU read as a timing strain gauge, then arrays of them |
+| the oscillators, tested | 11 January 2026, `RATCHET@79a92497` | the same sensor under null tests: a cross-device correlation of `0.97` found to be an artifact of the algorithm and reported so |
+| the bench bets | 12 July 2026, `coherence-ratchet` (`LINEAGE.md`, section 5) | three bets passed on a substrate driven by real timing jitter, with the note that they "do not by themselves say anything about cosmology" |
+| ARRAY-DRIVE | 6 December 2026, this repository (`@28f36192`, campaign 133) | the walk laid on the array's 38 processor pairs, listening to the same timing |
+
+**The upkeep came from the ledger.**
+
+| word | first in its sense | what it meant there |
+|---|---|---|
+| the rent | 10 July 2026, `coherence-ratchet@a5beb57` (the ledger law) | "the rent tracks the held stock": what is held is paid for while it is held |
+| the rent clause, upkeep | 22 July 2026, `CIRISOntology@8d698d2`, `@d95e432` | a theorem, `Core.Maintenance`; "holding an entry costs continuous upkeep" |
+| hold-while-paid | 30 August 2026, `coherence-ratchet@f3c4002` | the bridge to Holon: "upkeep holds a structure's size exactly", and unpaid it decays. Step 7's `7.873 %` a beat is this word with its number |
+
+**The platforms took the word up as it was made.** The whole word *holon* enters CEWPOS on 31 October 2026
+(`CEWPOS@245585b`), CEWP on 7 November (`CEWP@b61ba61`) and CIRISKernel on 16 November
+(`CIRISKernel@c763ab4`), each naming this repository's engine.
+
+**The walk's words were made here.** The frame as a proposal about the world is of 29 and 30
+November 2026; the beat and its one price on three directions of 3 December; the straight line,
+"forced by the geometry" and the weave as the last step of 4 December (`@935358bb`, `@f1c4e5b2`);
+the maximal as ruled on 7 December (`@ad5f4dc1`); the tower of seven papers on 6 December
+(`@c65abac2`) and of one walk and one read on 8 December, with the keep (`@e833d0e0`). On
+8 December the walk went back the way the method came: RATCHET's design study for the object a
+token's path is builds on "a 1-D quantum walk ... on 601 cells" (`RATCHET@0bb0f097`).
+
+**One word had been here before.** On 25 July 2026 a run in CIRISOntology was written up as the
+"first measured super-classical share". The research lead asked for a convergent-art review before
+the claim was promoted. The review found the physics in the textbooks (Cerf and Adami 1997;
+Horodecki, Oppenheim and Winter 2005; Islam and others 2015; Brydges and others 2019), and the
+phrase was withdrawn the same day, before any change to the stance (`CIRISOntology@4a89913`). The
+run was kept as what it was: "an end-to-end validation of OUR instrument ... against physics never
+in doubt". That sentence is the reading this pass gives the chip runs of 9 December, and the entry
+for FAST below applies it.
+
+## The words of the ground: the read
+
+**READ.** Old English *rǣdan*: to counsel, to make out, to solve; *riddle* is the same root. Latin
+*legere* is both to gather and to read. A read is a meeting between a thing and the bath it sits
+in: on a thing's flavour vector, a damping about an axis, `R_n(e) = e I + (1 - e) n n^T`. Paper 0
+proves twenty-two theorems for every read at once (`lean/CIRISHolon/Read.lean`). It is the change
+of the read, and nothing else, that leaves matter. **GLOSS:** "things read each other"; "the
+reader" is "the read".
+
+**THE KEEP.** Late Old English *cēpan*: to seize, to hold, to watch over. A *keep* is also the
+innermost tower of a castle, the part that holds when the rest falls (English from the 1580s). A
+read keeps what lies along its axis whole and keeps the share `e` of what lies across. **AMEND:**
+`e` is the read's *keep*. A keep of 1 is no read; a keep near 0 leaves only the axis; two reads
+about one axis multiply their keeps. Until this pass `e` was called the read's "strength", so that
+"a read of strength 1 does nothing" and "the strongest read has strength 0": the word ran against
+its own sense, and it collided with the other use, "the read's strength changes", where more meant
+more. The two now part cleanly.
+
+**STRENGTH.** Old English *strengþu*, from *strang*. More strength does more. **KEEP**, for the
+read's rate, `kappa` in paper 0 and in the law of step order: a stronger read keeps less, and in a
+frame of width `h` the keep is `e = exp(-kappa h)`. "Whatever its axis or strength" stays as it
+is: over all reads, every strength and every keep are the same set.
+
+**AXIS.** Latin *axis*, the axle a wheel turns on. The one direction a read leaves alone, and the
+only one (`read_fixes_iff`). **KEEP.**
+
+**CLASS.** Latin *classis*: the divisions in which the Roman people were called up, then a fleet,
+then any set of like things. The class is every read, over all axes and keeps: one kind of
+operation. **GLOSS:** "one kind of operation, proved once for all its members".
+
+**BATH.** Old English *bæþ*, of a family of words for warming. What a thing sits in and meets at
+every frame; underneath, a read is one reversible step of the thing with a fresh bath, the bath not
+kept (`read_mixture`). **KEEP**, with "the warm surroundings" on plain pages.
+
+**DAMP.** Middle Low German *damp*, a vapour, a smoke; to damp a fire is to choke it. A read
+damps what lies across its axis. **KEEP.**
+
+**COHERENCE.** Latin *cohaerere*, to stick together. The part of a state that holds two
+possibilities together, the part a read damps. **KEEP** in the papers; on plain pages "what holds
+the two together".
+
+**ADJOINT, CHANNEL.** Latin *adiungere*, to join to; *canalis*, a pipe. Paper 0's words for the
+read run backward (`read_order_adj`) and for a map of states. **KEEP** in the papers, off the
+plain pages: there the adjoint is "the mirror image" and the channel is "the read".
+
+**TRAVEL.** Old French *travailler*, to toil. The half of the frame in which a thing works its way
+outward. **KEEP.**
 
 ## The words of the tower
+
+**TOWER.** Latin *turris*. **AMEND:** the tower is one walk and one read. Its ground is the walk,
+the first frame and the read; ten forced floors, 0 to 9, stand on it in nine papers, and the
+sized floors, 10 to 14, are campaigns. "A tower of seven papers" is the tower as it stood before
+2026-12-08 and stays in the archive. A floor is never called finished before its paper is written.
+
+**GROUND.** Old English *grund*: the bottom, the earth underfoot. What the floors stand on and does
+not stand on anything in the tower. **KEEP.**
+
+**FLOOR.** Old English *flōr*. One level, holding one result, reached only through the floors
+below it. **KEEP**, numbered as in `STEELMAN.md`; a floor names what the read is taken relative to.
+
+**SIZE.** Old French *sise*, short for *assise*, a sitting, an ordinance: a size was first a rate
+fixed by decree, then the measure itself. The sized floors are where amounts are fixed, and the
+first frame fixes them. **GLOSS:** "what exists is forced; how much is sized".
+
+**FORCED.** Latin *fortis*, strong, through Old French *forcer*. A result the walk gives by itself.
+**GEOMETRY.** Greek *geōmetria*, the measuring of the earth: the word was made for what
+Eratosthenes did with two shadows. "Forced by the geometry" is the public wording. **KEEP.**
+
+**DERIVE.** Latin *derivare*, to lead a stream off from its source, *de* and *rivus*. A derived
+result is water led from the spring, and the record names the channel it ran down. **RUN.** Old
+English *rinnan*, to flow. A run is the engine letting the walk flow. **KEEP** both, with
+*forced*, as the three words in order of strength.
+
+**PROOF.** Latin *probare*, to test, to find good. The proof of the pudding is the test of it. A
+proof here is a test anyone can run again: by hand, by a short program, or by Lean. **GLOSS:**
+say which of the three each time. **THEOREM**, Greek *theōrēma*, is "a thing looked at": a
+statement set out so that it can be seen to be true.
+
+**CHECK.** Persian *shāh*, the king, through chess: "check" was the call that the king is under
+attack, then any stop, then a test. A machine check is a stop that only a correct proof passes.
+**KEEP.**
+
+**CREDIT.** Latin *credere*, to trust. To give credit is to say whose work one trusts and stands
+on. **KEEP**, on every floor: arriving where another has been is a convergent finding, and the
+other is named.
+
+## The words of the debt: the first frame and the sky
+
+**FIRST.** Old English *fyrst*, foremost. The first frame is the walk's own start: at
+`1.72e18` GeV for a cell one Planck length wide, and started there the walk gives the record's
+excess, apart by `1.4e-5` against a bar of `1e-3`. **KEEP.** **HEAT**, Old English *hǣtu*: "the
+first heat" is the bath the walk starts in. **KEEP.**
+
+**OWE.** Old English *āgan*, to have, to possess; *own* and *owe* are one word that parted. To owe
+was first to have, then to have something that is another's, then to have to pay it. What the
+record owes it already holds as a debt with a name and a campaign, not as a fault. **KEEP**, as the
+only word for what is open. **DEBT.** Latin *debitum*, from *debere*, *de* and *habere*: to hold
+something from someone. Middle English wrote *dette*; scribes put the Latin *b* back. **PAY.** Old
+French *paier*, from Latin *pacare*, to bring to peace; in Medieval Latin, to satisfy a creditor. A
+debt paid is a peace made with the one it was owed to; here that is the sky. **KEEP** both.
+
+**VIABLE.** French *viable*, from *vie*: of a newborn, able to live. **AMEND:** the scientists
+page said the model was "not viable as physics" until the first frame's debt was answered. A debt
+is not a death. The page now says it is the largest debt and is being paid (2026-12-08).
+
+**RIPPLE.** English from the late 1600s, origin uncertain. The small differences from place to
+place in the early universe, seen in the CMB. **PERTURBATION**, Latin *perturbare*, to throw into
+disorder, from *turba*, a crowd, a turmoil. **GLOSS:** "the ripples" on plain pages; the ripples
+are an order the first frame carries, not a disorder thrown on it.
+
+**SPECTRUM.** Latin *spectrum*, an appearance, an image; Newton's word, in the 1670s, for the band
+of colours. The spread of the ripples' power over sizes. **SCALE.** Latin *scala*, a ladder, a
+flight of steps: the ladder page climbs the scales of the world. **TILT.** Middle English
+*tilten*, to push over. The spectrum of the ripples is nearly level across scales and tilted a
+little, `n_s = 0.9649`. **GLOSS:** "ripples of nearly the same size at every scale, slightly
+larger at the larger scales".
+
+**ADIABATIC.** Greek *adiabatos*, not to be passed through. Heat does not cross the wall of an
+adiabatic box; in the sky, adiabatic ripples are those in which every kind of stuff rippled
+together. **GLOSS:** "everything rippled together". **ISOCURVATURE**, Greek *isos*, equal, and
+*curvature*: one kind of stuff rippling against another while the total stays level. Off the
+plain pages.
+
+**AREA.** Latin *area*: a level open space, a threshing floor. The frame counts information by
+the area of a region's boundary, one unit to a cell of it. **KEEP.**
+
+## The words of the method
+
+**STAKE.** Old English *staca*, a pointed post. To stake a claim was to drive posts round it before
+anyone dug. The wager sense is from the 1500s, by a route not settled. A stake is a claim marked
+out and committed before the run. **KEEP.**
+
+**AMEND.** Latin *emendare*, to take the fault out, *ex* and *menda*. An amendment takes a fault
+out of a stake, committed alone, saying what was already seen. **KEEP.**
+
+**GATE.** Old English *geat*, a gap, an opening. A gate lets a read through only when the
+instrument is right. **PLANT.** Latin *planta*, a cutting set in the ground; later, a thing set
+in place to be found. Every gate has a planted fault it must catch. **KEEP** both.
+
+**KERNEL.** Old English *cyrnel*, a little corn, a seed. The hand-written core the instruments run
+on. **REFEREE**, from *refer*, Latin *referre*, to carry back: the one a question is carried back
+to. Rust is the referee. **TIER**, French *tire*, a row, a rank. **KEEP** all three.
+
+**WITNESS.** Old English *witnes*, knowledge, testimony, from *witan*, to know. A stake's
+`witness:` line names the step of the spine it stands on. **KEEP.**
+
+**HIT, MISS.** *Hit* is late Old English from Old Norse *hitta*, to come upon, to meet with.
+*Miss* is Old English *missan*, to fail to meet. A hit is a meeting: with what the stake said, or
+with what another programme found first. **KEEP**, as the maximal rules: a convergent finding is a
+hit. Misses go to history.
+
+**CONVERGE.** Late Latin *convergere*, to lean together. Two roads that lean together meet. **KEEP.**
+
+**RETRODICTION.** Latin *retro*, backward, and *dicere*, to say: a saying of what already
+happened, by code that was not written to say it. Paper 0's records are retrodictions by code
+written apart. **KEEP**, in the papers.
+
+**CAMPAIGN.** Latin *campania*, level country, from *campus*, a field: the season an army spent in
+the field. A campaign is a debt being paid in the field. **KEEP.**
+
+## The words of the drive
+
+**DRIVE.** Old English *drīfan*: to urge forward, to push before one, as cattle or a ship before
+the wind. The record's drive pushes nothing. It lengthens the hop: under a drive every hop along
+an axis is `m` times as long, and a thing's own momentum does not change. **GLOSS:** "the drive
+lengthens the hop; nothing is pushed". What the drive does to a thing is now a theorem and a run: a thing at
+mode `k` driven by whole hops `m` feels exactly the undriven frame at mode `m k`, for every walk
+whose turns add their angles (`lean/CIRISHolon/DriveProgram.lean`, `driven_frame_scaled_mode`),
+and for this walk's own frames on 524,288 of 524,288 cases (DRIVE-PROGRAM-1). The drive is the hand that picks the walk's frames.
+
+**HOP.** Old English *hoppian*, to spring. One conditional shift of the walk. **KEEP.**
+
+**SETTING.** From *set*, Old English *settan*, to cause to sit. **GLOSS:** a setting is what an
+outside hand turns in a run: the drive's `m`, the dial's threshold. A constant of the frame is
+never a setting (the maximal); step 10's "the speed limit is a setting of the walk" says that the
+limit follows the hop's length, which a run can turn.
+
+**MODE.** Latin *modus*, a measure, a manner. Which wave a thing is: its momentum on the grid, a
+triple of whole numbers mod 32. **KEEP** in the papers; on plain pages "which wave it is".
+
+**BLOCK, WALL.** *Wall* is Latin *vallum*, a rampart, from *vallus*, a stake: a wall was a row of
+stakes. A driven block is a stretch of the line that takes several steps for each exchange with
+its surroundings; its walls turn back what reaches them, and with that rule the block is an exact
+rearrangement of the same cells (`Drive.lean`, `reflFn`, `mTickEquiv`, `m_tick_slab_perm`).
+**GLOSS:** "the block's walls", always; "the wall" alone is the one across the fifth direction.
+The first medium built for the chip had a wall that read one cell twice and dropped another, and
+its weight drifted by up to `0.17`; its word "lossless" held only with nothing driven
+(`ARRAY_DRIVE1_AMEND7.md`). The medium was rebuilt as the bijection.
+
+**REFLECT.** Latin *reflectere*, to bend back. **ECHO.** Greek *ēkhō*, a sound, and the nymph who
+could only return what was said to her. The walk run `N` steps forward and `N` backward returns
+what it was given: within `8.9e-15` of the whole at `N = 200`, on the chip. The loss of an echo
+under small disturbances is Loschmidt's, studied by Peres (1984) and by Jalabert and Pastawski
+(2001), and the record says so. **KEEP** both.
+
+**REACH.** Old English *rǣcan*, to stretch out the hand. How far one step can carry weight
+(`Drive.lean`, `Reach`, `front_le_reach`); and "the ground's reach", what the walk and the read
+can compute. **CONTACT.** Latin *contingere*, to touch. Two things in contact are one thing
+deciding what happens to another. **PROGRAM.** Greek *programma*, a notice written up in public
+beforehand. A program here is a list of frames chosen from outside. **CLASS**, as above, is also
+the word for a family of problems: one thing with frames chosen from outside computes the class
+`NC^1`, and two things in contact through the read's reversible form compute BQP (BARRINGTON-1 to
+-5). **KEEP** all four.
+
+## The words of the chip
+
+**CHIP.** Old English *cipp*, a small piece cut from wood; a piece of silicon since the 1960s.
+**SILICON.** Latin *silex*, flint; the element was named in 1817. **GLOSS:** "on the chip" names a
+regime, as "on the kernel" does: a run of the walk's rules on a graphics card's processors. A
+graphics card is a classical computer, and the regime is said with every number read on it.
+
+**TICK.** Middle English *tek*, a light touch; the sound of a clock is the later sense. On the chip
+a tick is one round in which the processor pairs publish to their neighbours and take what was
+published. **GLOSS:** a frame is the walk's; a tick is the chip's. A plain tick holds one step of
+the walk. A driven block takes more.
+
+**EXCHANGE.** Old French *eschangier*. The handover between neighbouring pairs, once a tick.
+**WAIT.** Old North French *waitier*, to watch, to lie in wait; kin to *wake* and *watch*. A wait
+is how long a pair watched for its neighbour, counted in the chip's own cycles. **DIAL.** Medieval
+Latin *dialis*, daily, from *dies*: the face of a sundial, then any face with a pointer. In the
+dial runs the chip's own waits, where they run past their median by a set amount, choose which
+boundary cells take a half-turn. **KEEP** all three, with one **AMEND** made in review before any
+run: a draft said "the chip reads the walk". A read is a meeting with a bath, defined on floor 0.
+The chip's waits choose half-turns; whether that is a read is not what was run, and the sentence
+was struck (`ARRAY_DRIVE1_AMEND7_REVIEW.md`).
+
+**BATCH.** Old English *bæcce*, a baking: the loaves that come out of one firing of the oven.
+This is the plain word for what the drive gains in the chip's own time. An extra step inside a
+driven block skips the exchange and the per-tick record, so the oven is fired once for several
+loaves: an extra step costs `0.81` of a plain tick at 16 cells a position, the same at two, three
+and four steps. **CEILING.** Middle English *celing*, the lining of a roof. With the step's cost
+at `0.81`, the driven run can finish in no less than `0.81` of the undriven run's cycles however
+many steps a tick it takes; at four steps it finishes in `0.852`. Stepping a region several times
+for each step of its surroundings is Berger and Oliger's (1984). **KEEP** both.
+
+## The words of the experiment
+
+**EXPERIMENT.** Latin *experiri*, to try, to put to the test; *peril* and *expert* are of the same
+root. An experiment is a trial whose outcome was not known and was staked before it was made.
+**GLOSS:** every experiment is said with its place. *On the kernel*: the walk's rules computed by
+the certified kernel, bit for bit with its referee. *On the chip*: the same rules laid on a
+graphics card's processors and timed in its own cycles. *On the bench*: hardware built to be
+driven (campaign 133; the hardware is the research lead's). *In the sky and in the detector*:
+measurements made by others, against numbers staked here (the neutrino gap ratio `33.361`, the
+sum `61.37` meV, proton decay). The experiments of 9 December are of the first two places.
+
+**EUREKA.** Greek *heurēka*, "I have found", from *heuriskein*. Vitruvius gives it to Archimedes,
+who had found a way to measure the volume of a crown by the water it displaced. The word is for
+finding the way to measure; the crown was weighed afterwards. **KEEP**, in that sense, for
+9 December: the read is one operation on every floor, and the walk runs exactly on a chip, so the
+instrument is found. What is weighed with it is the campaigns.
+
+**FAST.** Old English *fæst*: firm, fixed, as in "hold fast" and "fast asleep". The sense "quick"
+came by way of "running fast", running hard. *Faster* is a comparative, and a comparative with no
+second term says nothing. **AMEND:** wherever the record says *faster*, it says than what, and in
+which place.
+- *In the walk.* With hops `M` times as long the front moves exactly `M` cells a frame against the
+  undriven front's one. Step 10's "faster than light's ordinary speed" is this sentence: the
+  limit of a driven stretch against the limit of the walk around it. Forced.
+- *On the chip.* A run with the whole path driven at four steps a tick brings the front to the
+  last cell in `0.852` of the cycles the same chip takes undriven. Run.
+- *Against another machine.* Nothing was run. Both arms of the chip experiment are one program on
+  one classical chip, and the walk's reach is BQP, whose `n` things cost `2^n` amplitudes on
+  silicon. "Faster than classical computing" has no second term in the record and is not written.
+This is the reading of 25 July 2026 applied again: the chip runs validate the instrument, exactly
+and on hardware, and what they found about cost is convergent art, credited.
+
+**CLASSICAL.** Latin *classicus*, of the first class of citizens: the same root as *class*. In
+computing the word names every machine that is not a quantum one. **KEEP**, in that sense only.
+
+**REPLAY.** *Re-* and *play*. A read on a certified kernel is a replay: made again, it gives the
+same bytes. **AMEND:** where the order of a read is in doubt it is made again in order and the
+bytes compared; a ruling does not stand in for a rerun. ONE-READ-1's rows for the two-sector tier
+were read again in amendment 7's order on 9 December and came out byte for byte
+(`one_read1/TS_REREAD.md`).
+
+**JOIN.** Latin *iungere*, to yoke; *adjoint* is the same root. The join is where the heavy
+state's mass, the washout and the walk's fixed point must agree. Rank one's Dirac mass, `104.6`
+GeV, leaves it open by a factor `1.731`; `181.0` GeV closes it at the band's edge (RANK-JOIN-1).
+**KEEP.**
+
+## The words of the walk
 
 **WALK.** Old English *wealcan*, to roll or toss; by 1200, to go on foot. Pearson asked about the
 "random walk" in 1905, and the quantum walk is Aharonov, Davidovich and Zagury's (1993). A walk is
@@ -75,22 +442,6 @@ right exchanged. The frame's steps, 1, 2, 3, 2, 1, are their own mirror image; a
 is the mirror walk; a walk with unequal middle steps has a hand, as a glove does. **KEEP**: say
 "mirror image", never "parity" or "adjoint", on plain pages.
 
-**TOWER.** Latin *turris*. Seven papers, each standing on the ones below. **KEEP**; a floor is
-never called finished before its paper is written.
-
-**PROOF.** Latin *probare*, to test, to find good. The proof of the pudding is the test of it. A
-proof here is a test anyone can run again: by hand, by a short program, or by Lean. **GLOSS:**
-say which of the three each time. **THEOREM**, Greek *theōrēma*, is "a thing looked at": a
-statement set out so that it can be seen to be true.
-
-**CHECK.** Persian *shāh*, the king, through chess: "check" was the call that the king is under
-attack, then any stop, then a test. A machine check is a stop that only a correct proof passes.
-**KEEP.**
-
-**CREDIT.** Latin *credere*, to trust. To give credit is to say whose work one trusts and stands
-on. **KEEP**, on every floor: arriving where another has been is a convergent finding, and the
-other is named.
-
 ## The picture at the centre: three phases
 
 The world's beat is three frames. Each frame steps along the three directions of space, and one
@@ -142,7 +493,7 @@ frame of the three before the read: shares `0.333334` and `0.666666`. **KEEP.**
 
 **CHARGE.** Late Latin *carricare*, to load a cart. A load a thing carries with it. In the frame
 the load is where in the beat a thing is read: after none, one, two or all three phases.
-**KEEP**, as the frame's reading, the wager stated beside it.
+**KEEP**, as the frame's reading.
 
 **COLOUR.** Latin *color*, akin to *celare*, to cover: the surface a thing shows. Physicists
 borrowed the word in the 1970s because three colours of light together make white. In the frame a
@@ -164,21 +515,12 @@ reading the bits as timing. **KEEP**, with the credit.
 
 ## The standing words
 
-**READ.** Old English *rǣdan*: to counsel, to make out, to solve; *riddle* is the same root. Latin
-*legere* is both to gather and to read. A read in the record is a meeting in which one thing takes
-a mark from another; in the walk it is the damping of a coherence at a rate set by a coupling.
-ABSORB-1 adds: it is the change of the read, and nothing else, that leaves matter. **GLOSS:**
-"things read each other"; "the reader" is "the read".
-
 **RECORD.** Latin *recordari*, to bring back to the heart. What is kept and can be brought back.
 Its place is the horizon, Greek *horizōn kyklos*, the bounding circle. **KEEP**, with "kept inside
 the world, at its edge".
 
 **CELL.** Latin *cella*, a small room. Hooke took it for the rooms in cork in 1665. A cell is the
 smallest place. **KEEP.**
-
-**TRAVEL.** Old French *travailler*, to toil. The half of the frame in which a thing works its way
-outward. **KEEP.**
 
 **LIGHT, MATTER.** *Materia* is timber, building stuff, from *mater*. Matter is what turns around
 and is read; light is what goes on unread. **KEEP.**
@@ -224,10 +566,27 @@ and makes no claim about them.
 
 ## Where the wording changed
 
-- `STEELMAN.md`: written fresh as a tower of seven floors, each opening "In plain words"; the
-  price of the cut says "read from its own start"; the credits for the mirror order and for the
-  clock and its bound are on floor 1.
-- `CLAUDE.md` step 12 and the frame page: "among the cuts read from their own start".
-- `lean/CIRISHolon/StraightLine.lean`: the heading of step 12 follows `CLAUDE.md`.
-- Plain pages: "sub-step" is "step"; "palindrome" is "the mirror order"; "dispersion" is "how far
-  it turns each frame"; "isotropic" is "the same in every direction".
+In this pass:
+- *Faster* carries its second term and its place everywhere. `CLAUDE.md` step 10 keeps its
+  sentence and gains the drive as the hand that picks the frames, with the chip's numbers; its
+  rules name the three places an experiment is made.
+- "No reread" (`ONE_READ1_RULING_ORDER.md`) is replaced by the reread and its comparison
+  (`one_read1/TS_REREAD.md`).
+- "The chip reads the walk" was struck in review before any run; the chip's waits choose
+  half-turns.
+- "Lossless" for the first chip medium holds only with nothing driven; the driven medium is the
+  bijection of `Drive.lean`.
+- "The block's walls" for a driven block; "the wall" alone is the one across the fifth direction.
+- A tick is the chip's and a frame is the walk's.
+
+Carried from the pass of 2026-12-08:
+- The read's share `e` is its *keep*, and *strength* is its rate, wherever a number is tied to
+  either: paper 0 (the definition, Theorem 1 (c), the plane read, the forced paragraph), papers 7
+  and 8, the tower's introduction, `STEELMAN.md` floor 0 and floor 9, the scientists page's
+  section on the read, and the comments of `lean/CIRISHolon/Read.lean` (no statement or proof
+  changed).
+- Paper 0's abstract counts the notes that follow it as eight.
+- `CLAUDE.md` and `OBJECT.md`: the tower is one walk and one read, ten forced floors in nine papers.
+- The scientists page: the first open question is the largest debt, being paid now (RIPPLES-1,
+  campaign 122), in place of "not viable as physics".
+- Plain pages: "the ripples" for perturbations; "everything rippled together" for adiabatic.

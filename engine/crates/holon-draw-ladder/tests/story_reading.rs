@@ -46,13 +46,12 @@ const SUPPLEMENT: &[(&str, &str)] = &[
     ("tenth", "plain_number: 'about seven tenths' (a share under one)"),
     ("billion", "plain_number: 'about three billion'"),
     ("trillion", "plain_number: 'about two trillion'"),
-    ("particle", "FRAME.md scene 3: 'At a read, it is a particle'"),
+    ("fade", "FRAME.md scene 3: 'What lies across it fades a little, every read'"),
     ("mass", "FRAME.md scene 4: 'That is what mass is'"),
     ("halves", "FRAME.md scene 5: 'the two halves'"),
     ("planet", "FRAME.md scene 5: 'the stars, the planets, and us'"),
     ("nature", "FRAME.md scene 6: 'nature's forces'"),
     ("force", "FRAME.md scene 6: 'three of nature's forces'"),
-    ("strength", "FRAME.md scene 6: 'the same strength'"),
     ("steady", "FRAME.md scene 6: 'keeps the count steady'"),
     ("neighbour", "FRAME.md scene 7: 'neighbouring cells'"),
     ("magnetism", "FRAME.md scene 7: 'electricity and magnetism'"),
@@ -61,11 +60,12 @@ const SUPPLEMENT: &[(&str, &str)] = &[
     ("final", "FRAME.md scene 11: 'a final size'"),
     ("gravity", "FRAME.md scene 11: 'Gravity comes from the same counting'"),
     ("prediction", "the end panel's button: 'Predictions'"),
+    ("ripple", "scene 13: 'These clouds seed the ripples we see in the sky' (what the scene is about)"),
 ];
 
 /// Names a chip may credit (the people whose result it is). Proper nouns, not words.
 const NAMES: &[&str] = &[
-    "Weyl", "Yang", "Mills", "Friedmann", "Bekenstein", "Gibbons", "Hawking", "Feynman", "Coleman", "Mandelstam", "Mori", "Zwanzig", "Zeno effect", "Jacobson", "Schulman", "D'Ariano", "Perinotti",
+    "Weyl", "Yang", "Mills", "Harrison", "Zel'dovich", "Friedmann", "Bekenstein", "Gibbons", "Hawking", "Feynman", "Coleman", "Mandelstam", "Mori", "Zwanzig", "Zeno effect", "Kraus", "Stinespring", "Zurek", "Jacobson", "Schulman", "D'Ariano", "Perinotti",
 ];
 
 fn list() -> HashSet<String> {
@@ -212,8 +212,11 @@ fn the_taught_words_are_taught_once_in_their_scene_and_not_before() {
     assert_eq!(TAUGHT.len(), 13);
     let names: Vec<&str> = TAUGHT.iter().map(|t| t.0).collect();
     assert_eq!(names, ["cell", "frame", "travel", "read", "matter", "antimatter", "handover", "holon", "atom", "molecule", "record", "horizon", "dark energy"]);
+    // in the order the story tells its scenes, not their numbers: scene 13 is told second
+    let mut told: Vec<&story::StoryScene> = story::SCENES.iter().collect();
+    told.sort_by_key(|sc| story::told_rank(sc.n));
     for (word, teaches) in TAUGHT {
-        let first = story::SCENES
+        let first = told
             .iter()
             .find(|sc| sc.sentences.iter().any(|s| uses(s, word)))
             .unwrap_or_else(|| panic!("no scene uses {word:?}"));

@@ -111,3 +111,5 @@ into "we applied this": the registry is grep-armed, not advisory.*
 **M-B1**, **M-B2**, **M-B3**, **M-F2**, **M-F3**, **M-F4**: labels of findings in the adversarial reviews of PRICE-FORM-1's main test ("main-test blocker" and "main-test fixable"), cited in `conformance/unify/PRICE_FORM1_STAKE.md` and its amendments 1 and 2.
 
 **M-OWED**: THREE-FAMILIES-1's printed status for its arm M (defined, not run), in `conformance/unify/THREE_FAMILIES1_AMEND1.md` and `three_families_prefreeze/STAKE_PASS3.md`.
+
+**M-ALIGNED**: KEYSTONE-1's branch label for its line M (quark mixing, the heavy directions aligned under the bar), in `conformance/unify/KEYSTONE1_STAKE.md`, frozen 2026-12-07.

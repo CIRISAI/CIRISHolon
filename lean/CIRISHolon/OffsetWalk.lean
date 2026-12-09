@@ -13,11 +13,18 @@ PROVED.
   * `f_le_one`         `f ≤ 1` on the cube.
   * `f_eq_one_iff`     `f = 1` on the cube exactly when two coordinates are 1.
   * `speed_sq_le_one`  the bound in the variables of the cube.
+  * `speed_sq_cube`    the speed in the momenta is the cube's quotient, once.
   * `speed_bound`      the bound for the momenta: for all real `k₁ k₂ k₃` with
                        `(cos k₁ cos k₂ cos k₃)² ≠ 1`, the speed squared is at
                        most one.
   * `speed_eq_one_iff` it equals one exactly when two of the three cosines
                        squared are one.
+  * `three_cylinders`, `three_cylinders_sharp`
+                       at the one-pass end `d = 1/2` (paper 1, Prop. p:cyl),
+                       `F = c₁c₂c₃ - s₁s₂s₃`: each pair of velocity components has
+                       `v_i² + v_j² ≤ 1`, so `|v|² ≤ 3/2`, reached at `(π/4)³`
+                       (`cylinder`: `1 - F² - g₁² - g₂² = (c₁c₂s₃ - s₁s₂c₃)²`;
+                       `Fhalf_slope₁` to `₃`: the `g_i` are `-∂_i F`).
 
 Not here: that the frame's dispersion is `c₁c₂c₃` (`StraightLine`, step 7), and
 that the quotient is the squared gradient of `ω` (`StraightLine.vel_is_slope`
@@ -33,6 +40,7 @@ here: the equality set (`f_eq_one_iff`, `speed_eq_one_iff`; paper 1, Thm 1).
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 namespace CIRISHolon.OffsetWalk
 
@@ -105,6 +113,27 @@ theorem speed_sq_le_one {x y z : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) (hy0 : 0 �
   have := f_le_one hx0 hx1 hy0 hy1 hz1
   linarith
 
+/-- **The speed in the momenta is the cube's quotient.** With `sin² k = 1 - cos² k`
+on each axis, the squared group velocity is `num x y z / (1 - x y z)` at
+`x, y, z = cos² k₁, cos² k₂, cos² k₃`. -/
+theorem speed_sq_cube (k₁ k₂ k₃ : ℝ) :
+    ((Real.sin k₁ * Real.cos k₂ * Real.cos k₃) ^ 2
+      + (Real.cos k₁ * Real.sin k₂ * Real.cos k₃) ^ 2
+      + (Real.cos k₁ * Real.cos k₂ * Real.sin k₃) ^ 2)
+      / (1 - (Real.cos k₁ * Real.cos k₂ * Real.cos k₃) ^ 2)
+    = num (Real.cos k₁ ^ 2) (Real.cos k₂ ^ 2) (Real.cos k₃ ^ 2)
+      / (1 - Real.cos k₁ ^ 2 * Real.cos k₂ ^ 2 * Real.cos k₃ ^ 2) := by
+  have s1 : Real.sin k₁ ^ 2 = 1 - Real.cos k₁ ^ 2 := by
+    have := Real.sin_sq_add_cos_sq k₁; linarith
+  have s2 : Real.sin k₂ ^ 2 = 1 - Real.cos k₂ ^ 2 := by
+    have := Real.sin_sq_add_cos_sq k₂; linarith
+  have s3 : Real.sin k₃ ^ 2 = 1 - Real.cos k₃ ^ 2 := by
+    have := Real.sin_sq_add_cos_sq k₃; linarith
+  congr 1
+  · unfold num
+    rw [← s1, ← s2, ← s3]; ring
+  · ring
+
 /-- The isotropic speed bound. For real momenta with `(cos k₁ cos k₂ cos k₃)² ≠ 1`, the squared
 group velocity of `cos ω = cos k₁ cos k₂ cos k₃` is at most one. -/
 theorem speed_bound (k₁ k₂ k₃ : ℝ)
@@ -113,21 +142,9 @@ theorem speed_bound (k₁ k₂ k₃ : ℝ)
       + (Real.cos k₁ * Real.sin k₂ * Real.cos k₃) ^ 2
       + (Real.cos k₁ * Real.cos k₂ * Real.sin k₃) ^ 2)
       / (1 - (Real.cos k₁ * Real.cos k₂ * Real.cos k₃) ^ 2) ≤ 1 := by
-  have s1 : Real.sin k₁ ^ 2 = 1 - Real.cos k₁ ^ 2 := by
-    have := Real.sin_sq_add_cos_sq k₁; linarith
-  have s2 : Real.sin k₂ ^ 2 = 1 - Real.cos k₂ ^ 2 := by
-    have := Real.sin_sq_add_cos_sq k₂; linarith
-  have s3 : Real.sin k₃ ^ 2 = 1 - Real.cos k₃ ^ 2 := by
-    have := Real.sin_sq_add_cos_sq k₃; linarith
-  have hn : (Real.sin k₁ * Real.cos k₂ * Real.cos k₃) ^ 2
-      + (Real.cos k₁ * Real.sin k₂ * Real.cos k₃) ^ 2
-      + (Real.cos k₁ * Real.cos k₂ * Real.sin k₃) ^ 2
-      = num (Real.cos k₁ ^ 2) (Real.cos k₂ ^ 2) (Real.cos k₃ ^ 2) := by
-    unfold num
-    rw [← s1, ← s2, ← s3]; ring
   have hd : (Real.cos k₁ * Real.cos k₂ * Real.cos k₃) ^ 2
       = Real.cos k₁ ^ 2 * Real.cos k₂ ^ 2 * Real.cos k₃ ^ 2 := by ring
-  rw [hn, hd]
+  rw [speed_sq_cube]
   rw [hd] at h
   exact speed_sq_le_one (sq_nonneg _) (Real.cos_sq_le_one k₁) (sq_nonneg _)
     (Real.cos_sq_le_one k₂) (sq_nonneg _) (Real.cos_sq_le_one k₃) h
@@ -153,5 +170,106 @@ theorem speed_eq_one_iff (k₁ k₂ k₃ : ℝ)
     intro h0; apply h; linarith
   rw [div_eq_one_iff_eq hne, num_eq, ← f_eq_one_iff hx0 hx1 hy0 hy1 hz1]
   constructor <;> intro h' <;> linarith
+
+section ThreeCylinders
+
+open Real
+
+/-! ## The one-pass end `d = 1/2`: three cylinders (paper 1, Prop. p:cyl) -/
+
+/-- The half-trace at the one-pass end: `F = c₁ c₂ c₃ - s₁ s₂ s₃`. -/
+noncomputable def Fhalf (k₁ k₂ k₃ : ℝ) : ℝ := cos k₁ * cos k₂ * cos k₃ - sin k₁ * sin k₂ * sin k₃
+
+/-- The three slopes `-∂_i F` at the one-pass end. -/
+noncomputable def g₁ (a b c : ℝ) : ℝ := sin a * cos b * cos c + cos a * sin b * sin c
+noncomputable def g₂ (a b c : ℝ) : ℝ := cos a * sin b * cos c + sin a * cos b * sin c
+noncomputable def g₃ (a b c : ℝ) : ℝ := cos a * cos b * sin c + sin a * sin b * cos c
+
+/-- **The slopes are the gradient**: `∂_i F = -g_i`. -/
+theorem Fhalf_slope₁ (k₁ k₂ k₃ : ℝ) : HasDerivAt (fun t => Fhalf t k₂ k₃) (-g₁ k₁ k₂ k₃) k₁ := by
+  have h := ((hasDerivAt_cos k₁).mul_const (cos k₂ * cos k₃)).sub
+    ((hasDerivAt_sin k₁).mul_const (sin k₂ * sin k₃))
+  convert h using 1
+  · funext t; simp only [Fhalf]; ring
+  · simp only [g₁]; ring
+
+theorem Fhalf_slope₂ (k₁ k₂ k₃ : ℝ) : HasDerivAt (fun t => Fhalf k₁ t k₃) (-g₂ k₁ k₂ k₃) k₂ := by
+  have h := (((hasDerivAt_cos k₂).const_mul (cos k₁)).mul_const (cos k₃)).sub
+    (((hasDerivAt_sin k₂).const_mul (sin k₁)).mul_const (sin k₃))
+  convert h using 1
+  · simp only [g₂]; ring
+
+theorem Fhalf_slope₃ (k₁ k₂ k₃ : ℝ) : HasDerivAt (fun t => Fhalf k₁ k₂ t) (-g₃ k₁ k₂ k₃) k₃ := by
+  have h := ((hasDerivAt_cos k₃).const_mul (cos k₁ * cos k₂)).sub
+    ((hasDerivAt_sin k₃).const_mul (sin k₁ * sin k₂))
+  convert h using 1
+  · simp only [g₃]; ring
+
+/-- `F` is symmetric in its three momenta. -/
+theorem Fhalf_swap₁₂ (a b c : ℝ) : Fhalf a b c = Fhalf b a c := by unfold Fhalf; ring
+theorem Fhalf_swap₂₃ (a b c : ℝ) : Fhalf a b c = Fhalf a c b := by unfold Fhalf; ring
+
+/-- **One cylinder.** The squared slopes along two axes and the square of `F` sum to at most
+    one: `1 - F² - g₁² - g₂² = (c₁ c₂ s₃ - s₁ s₂ c₃)²`. -/
+theorem cylinder (a b c : ℝ) :
+    1 - Fhalf a b c ^ 2 - (sin a * cos b * cos c + cos a * sin b * sin c) ^ 2
+      - (cos a * sin b * cos c + sin a * cos b * sin c) ^ 2
+      = (cos a * cos b * sin c - sin a * sin b * cos c) ^ 2 := by
+  have ha := sin_sq_add_cos_sq a
+  have hb := sin_sq_add_cos_sq b
+  have hc := sin_sq_add_cos_sq c
+  unfold Fhalf
+  linear_combination (-(sin b ^ 2 + cos b ^ 2) * (cos c ^ 2 + sin c ^ 2)) * ha
+    + (-(cos c ^ 2 + sin c ^ 2)) * hb + (-1 : ℝ) * hc
+
+/-- **Three cylinders** (paper 1, Prop. p:cyl at `d = 1/2`). Where `F² < 1`, with the
+    velocity `v_i = -∂_i F / √(1 - F²)`, each pair has `v_i² + v_j² ≤ 1`; so
+    `|v|² ≤ 3/2`, with equality at `(π/4, π/4, π/4)` (`three_cylinders_sharp`). -/
+theorem three_cylinders (a b c : ℝ) (hF : Fhalf a b c ^ 2 < 1) :
+    (g₁ a b c ^ 2 + g₂ a b c ^ 2) / (1 - Fhalf a b c ^ 2) ≤ 1 ∧
+    (g₁ a b c ^ 2 + g₃ a b c ^ 2) / (1 - Fhalf a b c ^ 2) ≤ 1 ∧
+    (g₂ a b c ^ 2 + g₃ a b c ^ 2) / (1 - Fhalf a b c ^ 2) ≤ 1 ∧
+    (g₁ a b c ^ 2 + g₂ a b c ^ 2 + g₃ a b c ^ 2) / (1 - Fhalf a b c ^ 2) ≤ 3 / 2 := by
+  have hpos : 0 < 1 - Fhalf a b c ^ 2 := by linarith
+  have h12 := cylinder a b c
+  have h13 := cylinder a c b
+  have h23 := cylinder b c a
+  have f13 : Fhalf a c b = Fhalf a b c := by unfold Fhalf; ring
+  have f23 : Fhalf b c a = Fhalf a b c := by unfold Fhalf; ring
+  rw [f13] at h13
+  rw [f23] at h23
+  have e12 : g₁ a b c ^ 2 + g₂ a b c ^ 2 ≤ 1 - Fhalf a b c ^ 2 := by
+    have q : g₁ a b c ^ 2 + g₂ a b c ^ 2 = (sin a * cos b * cos c + cos a * sin b * sin c) ^ 2
+        + (cos a * sin b * cos c + sin a * cos b * sin c) ^ 2 := by simp only [g₁, g₂]
+    have := sq_nonneg (cos a * cos b * sin c - sin a * sin b * cos c)
+    linarith
+  have e13 : g₁ a b c ^ 2 + g₃ a b c ^ 2 ≤ 1 - Fhalf a b c ^ 2 := by
+    have q : g₁ a b c ^ 2 + g₃ a b c ^ 2 = (sin a * cos c * cos b + cos a * sin c * sin b) ^ 2
+        + (cos a * sin c * cos b + sin a * cos c * sin b) ^ 2 := by simp only [g₁, g₃]; ring
+    have := sq_nonneg (cos a * cos c * sin b - sin a * sin c * cos b)
+    linarith
+  have e23 : g₂ a b c ^ 2 + g₃ a b c ^ 2 ≤ 1 - Fhalf a b c ^ 2 := by
+    have q : g₂ a b c ^ 2 + g₃ a b c ^ 2 = (sin b * cos c * cos a + cos b * sin c * sin a) ^ 2
+        + (cos b * sin c * cos a + sin b * cos c * sin a) ^ 2 := by simp only [g₂, g₃]; ring
+    have := sq_nonneg (cos b * cos c * sin a - sin b * sin c * cos a)
+    linarith
+  refine ⟨(div_le_one hpos).mpr e12, (div_le_one hpos).mpr e13, (div_le_one hpos).mpr e23, ?_⟩
+  rw [div_le_iff₀ hpos]
+  linarith
+
+/-- The bound is reached: at `(π/4, π/4, π/4)`, `F = 0` and `|v|² = 3/2`. -/
+theorem three_cylinders_sharp :
+    Fhalf (π / 4) (π / 4) (π / 4) = 0 ∧
+    3 * (sin (π / 4) * cos (π / 4) * cos (π / 4) + cos (π / 4) * sin (π / 4) * sin (π / 4)) ^ 2
+      = 3 / 2 := by
+  have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  refine ⟨?_, ?_⟩
+  · simp only [Fhalf, cos_pi_div_four, sin_pi_div_four]; ring
+  · simp only [cos_pi_div_four, sin_pi_div_four]
+    have : (√2 / 2 * (√2 / 2) * (√2 / 2) + √2 / 2 * (√2 / 2) * (√2 / 2)) ^ 2
+        = (Real.sqrt 2 ^ 2) ^ 3 / 16 := by ring
+    rw [this, h2]; norm_num
+
+end ThreeCylinders
 
 end CIRISHolon.OffsetWalk

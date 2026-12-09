@@ -1,0 +1,239 @@
+{
+  "accepted": true,
+  "complete": true,
+  "categorical_valid": true,
+  "representation": "static_maps",
+  "scope": "Accepted for the source-defined, equally aggregated accumulated-turn shares, not for a detector amplitude or attenuation-loss ratio. The inputs determining these shares are momentum, its cyclic copies, the prescribed fifteen-step word, equal copy weights and the tally placement. The local propagators determine the scores; the scores determine frame turns and cumulative histories; cyclic aggregation gives numerators Φ and 2Φ against denominator 3Φ. Thus F_O(5)=1/3 and F_O(10)=2/3 whenever Φ>0. The auxiliary flavour realization additionally uses specified initial states, a common positive angular calibration, fixed internal axes and one attenuating read per beat. Its ordered state evolution and memory are implemented, although the defined fractions do not depend on the state amplitudes or damping strength. The composition and frozen mathematical reference consistently represent one finite beat by exact discrete maps, not by an equilibrium approximation or a continuous-time reduction. Only the supplied primary PDF supplies paper-specific premises; standard rotation identities do not constitute a second contributing paper. No required corpus completion is identified for this observable. Physical implementation of the conditional turn-to-flavour coupling, and identification with any measured scalar or electric charge, remain unvalidated here. The held-mode census, spectral catalogue, driven state-weighted response and charge/colour interpretation are not required mechanisms for this goal. This assessment uses the supplied text and independent algebraic reasoning, not execution of the repository or a mathematical verifier.",
+  "relation_checks": [
+    {
+      "id": "R_step",
+      "supported": true,
+      "reason": "The printed conditional shift gives T_s=exp(−i n_s k_a σ_a/2), with unitarity following from Hermiticity. Restoring length units gives k=a_lat q and phase q·Δx=±n_s k_a/2. The composition correctly encodes the size-one half-angle as cos(πt_a), sin(πt_a), with k_a=2πt_a. Its displacement coordinates are consistent unit metadata: their absence downstream is justified by cancellation of a_lat at fixed dimensionless momentum, not evidence for an additional scale-transfer mechanism. The principal-zone domain and nonzero-momentum condition preserve the target circle and positivity constraints."
+    },
+    {
+      "id": "R_beat",
+      "supported": true,
+      "reason": "The three frame words reproduce the printed fifteen-step schedule. The nine copy-specific spinor updates agree with the real component action of the stated frame quaternions under the two cyclic momentum substitutions. For example, the first copy-zero vector is (c1*c2*s0,c2*s1,s2), with scalar c0*c1*c2; its squared quaternion norm is one by the three circle identities. The subsequent updates retain Λ₂Λ₁Λ₀ in chronological order. Compiling each palindrome into its exact matrix does not commute or replace the noncommuting spinor operations."
+    },
+    {
+      "id": "R_turn",
+      "supported": true,
+      "reason": "Squaring the local SU(2) propagator gives tr(T_s²)/2=cos(n_s k_a). The composition therefore correctly uses g1a=2*hs_a²=1−c_a and g2a=2*s_a²=1−cos(2k_a). Its frame-boundary histories are exact sums of these local scores, starting from a zero beat-relative tally. Each score lies in [0,2]. Neither the reference nor the implementation substitutes the net spinor rotation for this additive history."
+    },
+    {
+      "id": "R_flavour",
+      "supported": true,
+      "reason": "This is supported as an explicitly conditional implementation of the source's common-axis flavour carrier. The additional law θ_s=κg_s is declared rather than attributed to spinor unitarity. Rodrigues' formula and a shared generator give exact addition of free flavour angles, so the frame rotations by κA_m are valid. The composition's choice u=(0,0,1) is an internal coordinate choice, not an alignment with the spatial Pauli axes. The flavour coordinates undergo actual rotations in the boundary maps rather than merely being passed through."
+    },
+    {
+      "id": "R_read",
+      "supported": true,
+      "reason": "For n=(sqrt(3)/2,0,1/2), the implemented coefficients equal ηI+(1−η)nnᵀ: the diagonal entries are (3+η)/4, η and (1+3η)/4, with x–z entries sqrt(3)(1−η)/4. The binary selector makes exactly one boundary attenuation exp(−h) and the other one. Thus the implementation applies one read after either five or ten steps, not two attenuating reads. For finite h≥0, η lies in (0,1], giving the stated projection and norm-contraction laws without renormalization or a small-h approximation."
+    },
+    {
+      "id": "R_state",
+      "supported": true,
+      "reason": "Chronological composition gives B=Q_u(κ[Φ−C])R_nQ_u(κC). Orthogonal conjugation then gives B=Q_u(κΦ)R_{Q_u(−κC)n}, with the stated negative sign for backward axis transport. The three boundary maps implement this product for every copy. The return map retains the final spinors and full attenuated flavour vectors and removes only the previous beat's relative tallies. Unit spinor domains are preserved; unrestricted finite real flavour coordinates remain admissible. The frozen one-beat hierarchy therefore retains physical memory without inventing a differential equation or replacing a constitutive map with an integrator."
+    },
+    {
+      "id": "R_cycle",
+      "supported": true,
+      "reason": "The simultaneous momentum permutation and five-place schedule shift satisfy (ρk)_{a+1}=k_a and VT_s(k)V†=T_{s+5}(ρk). Trace invariance gives the score covariance and invariant total. The implemented copy frame-turn lists are exactly (A0,A1,A2), (A2,A0,A1) and (A1,A2,A0). Equal labelled aggregation also remains well-defined when all three momenta coincide. Independent supplied spinor or flavour states do not invalidate this score-level covariance because the score is not state-weighted."
+    },
+    {
+      "id": "R_frame_totals",
+      "supported": true,
+      "reason": "The A_m expressions retain two size-one contributions from each of the frame's first two axes and one size-two contribution from its third. Summing gives Φ=4Σ(1−c_a)+2Σ(1−c_a²), vanishing only when every c_a=1. The frozen bounds are valid: A_m≤10, and each axis contributes 8−2(c_a+1)² in [0,8], giving Φ≤24. All cumulative and aggregate bounds follow from these nonnegative sums. The conditions defining A_m and Φ are supplied explicitly, so these coordinates are not unconstrained labels."
+    },
+    {
+      "id": "R_share",
+      "supported": true,
+      "reason": "The orbit normalization is correctly a ratio of summed turns, equivalently the average of the three single-copy fractions because their totals agree. At inclination 60°, the transported read axis has a nonzero transverse component and unwrapped azimuthal displacement −κC. Its partial-to-total displacement ratio is therefore C/Φ for κ>0 and Φ>0. This is scheduled axis-history information, not a phase reconstructed from the final attenuated flavour vector. Projecting the evolved states out of the terminal readout is legitimate for this defined observable; it establishes no norm-loss or detector-amplitude law."
+    },
+    {
+      "id": "R_thirds",
+      "supported": true,
+      "reason": "Each column of the three copy frame-turn lists sums to Φ. Consequently the implemented histories give N5=A0+A2+A1=Φ and N10=(A0+A1)+(A2+A0)+(A1+A2)=2Φ, while D=3Φ>0. Literal substitution into normalization yields 1/3 and 2/3. Applying the double-angle identities also reproduces every retained trigonometric, frame-turn and balance expression in the frozen terminal specification. These equalities follow from the local assignments and word, rather than merely being assumed from the terminal object's constraints."
+    }
+  ],
+  "evidence_checks": [
+    {
+      "id": "E_step",
+      "supported": true,
+      "observed_basis": "printed",
+      "observed_source_id": "primary",
+      "reason": "The quoted span on page 4 directly supports the opposite half-cell translations. The exponential and momentum convention are printed in the same setting. The dimensional restoration k=a_lat q and the unitarity check are derived consequences of those premises, not additional quoted source facts."
+    },
+    {
+      "id": "E_word",
+      "supported": true,
+      "observed_basis": "printed",
+      "observed_source_id": "primary",
+      "reason": "The page-2 quotation supports the cyclic three-frame, fifteen-shift construction. The detailed palindrome, explicit fifteen-step list and rightmost-first beat product are supplied on page 4. Together they support the indexed transcription and ordering used by the composition."
+    },
+    {
+      "id": "E_turn",
+      "supported": true,
+      "observed_basis": "printed",
+      "observed_source_id": "primary",
+      "reason": "Definition 1 on page 6 prints the full-angle score, cumulative sum, total and normalized fraction. The quotation correctly distinguishes the full SO(3) rotation angle from the exponent's half-angle. Rewriting the sum as a local recurrence and evaluating the trace are justified algebraic translations."
+    },
+    {
+      "id": "E_counts",
+      "supported": true,
+      "observed_basis": "derived",
+      "observed_source_id": "primary",
+      "reason": "The quoted count is printed in Lemma 1. The frame balances follow from that count together with the explicit word and score in Moore's Three frames with the axes cycled. The whole-beat expression is also printed as equation (2), but the linked frame-by-frame reconstruction and its domain consequences are deductions from these premises."
+    },
+    {
+      "id": "E_carrier",
+      "supported": true,
+      "observed_basis": "printed",
+      "observed_source_id": "primary",
+      "reason": "The page-2 quotation directly connects each turn score to a flavour rotation. Pages 10–11 explicitly distinguish this auxiliary, common-axis carrier from the spinor's own Bloch vector. The quotation does not independently specify the symbolic common calibration κ; that is appropriately handled by the separate conditional evidence item."
+    },
+    {
+      "id": "E_calibration",
+      "supported": true,
+      "observed_basis": "assumed",
+      "observed_source_id": null,
+      "reason": "Uniform θ_s=κg_s is an explicit modeling condition consistent with the stated turn-driven carrier, not a printed calibration or experimentally established constant. A common positive κ makes the phase-progress interpretation exact and cancels from the requested ratios. This is a justified conditional realization; it does not establish a unique microscopic coupling."
+    },
+    {
+      "id": "E_rotation",
+      "supported": true,
+      "observed_basis": "standard_law",
+      "observed_source_id": null,
+      "reason": "Rodrigues' formula, orthogonality of the exponential of a real skew operator, and fixed-generator angle addition are applicable standard rotation identities. Their application to Q_u(κC) additionally uses the explicitly assumed common calibration and the common-axis carrier printed in Moore's primary paper. They do not justify commuting the spatial spinor rotations."
+    },
+    {
+      "id": "E_read",
+      "supported": true,
+      "observed_basis": "printed",
+      "observed_source_id": "primary",
+      "reason": "The quotation prints the linear read operator on page 2. The same page supplies exp(−h), the 60° inclination and once-per-beat placement. Requiring a unit axis and h≥0 supplies the passive-attenuator regime; the latter is a declared condition rather than an independently measured parameter restriction."
+    },
+    {
+      "id": "E_state",
+      "supported": true,
+      "observed_basis": "derived",
+      "observed_source_id": "primary",
+      "reason": "The page-10 quotation supports orthogonal read relocation. The full beat recurrence, projection norm law and unwrapped-axis interpretation are derived from the read and carrier premises printed in Moore's primary paper, standard rotation algebra, and the declared calibration and no-reset conditions. The quote alone does not assert those complete state equations or proportionality to a measured scalar."
+    },
+    {
+      "id": "E_cycle",
+      "supported": true,
+      "observed_basis": "printed",
+      "observed_source_id": "primary",
+      "reason": "The quoted schedule identities are printed in Lemma 1. Its conjugation identities and equation (3) explicitly supply the corresponding propagator and score covariance. The claim correctly transforms both momentum and schedule position; it does not mistake the first frame for a cyclically invariant operator."
+    },
+    {
+      "id": "E_thirds",
+      "supported": true,
+      "observed_basis": "derived",
+      "observed_source_id": "primary",
+      "reason": "The quotation supplies the essential counting premise. The linked reconstruction follows from the cyclic frame totals and normalization printed in Moore's primary paper; the resulting identity is independently stated there as Theorem 2. The deduction correctly distinguishes the sum of single-copy fractions, 1 or 2, from their normalized orbit average, 1/3 or 2/3."
+    },
+    {
+      "id": "E_model",
+      "supported": true,
+      "observed_basis": "assumed",
+      "observed_source_id": null,
+      "reason": "Independent fixed-momentum modes, prescribed controls, no back-reaction and no additional resets are explicit closure conditions. They are consistent with the source's modewise matrix construction and suffice to define the conditional state evolution. They are not established facts about an unspecified experimental apparatus."
+    },
+    {
+      "id": "E_alternative",
+      "supported": true,
+      "observed_basis": "printed",
+      "observed_source_id": "primary",
+      "reason": "The page-10 quotation explicitly describes noncommuting rotations in the bare-spinor comparison. It supports keeping that realization separate from the auxiliary common-axis flavour model. The reference does not incorrectly transfer the additive flavour phase law to this alternative."
+    },
+    {
+      "id": "E_scope",
+      "supported": true,
+      "observed_basis": "printed",
+      "observed_source_id": "primary",
+      "reason": "The quotation explicitly states that the thirds are forced by block counting and do not select a physical quantity. The surrounding section separates the charge/colour reading from the matrix and bookkeeping results. It supports the stated limit on experimental and particle-physics interpretation."
+    }
+  ],
+  "scale_checks": [
+    {
+      "id": "S_lattice",
+      "covered": true,
+      "reason": "The actual local conditional-shift law enters through half-angle coefficients, full-angle trigonometric data and both distinct local scores. Those scores enter the downstream frame balances and fractions. Physical length units are restored consistently without pretending that an unused lattice-spacing dependence controls a dimensionless ratio. Normalized initial spinors specify preparation within this mathematical mode model."
+    },
+    {
+      "id": "S_word",
+      "covered": true,
+      "reason": "The five-step palindrome, cyclic frame order and full fifteen-step beat are represented by exact operator products and separate additive histories. The first, second and third boundary maps retain the required temporal ordering. The nine frozen interfaces are an algebraic organization of one finite beat, not nine asserted physical scales or an imposed homogenization hierarchy."
+    },
+    {
+      "id": "S_flavour",
+      "covered": true,
+      "reason": "The score-to-angle coupling, common-axis rotations, actual placed attenuator, changed flavour norm and next-beat state return are all implemented. This is more than carrying unused flavour labels. The scalar output nevertheless depends on scheduled history rather than current flavour amplitudes, as required by its definition. The implementation therefore covers the conditional carrier and phase interpretation, not an operational attenuation-response measurement."
+    },
+    {
+      "id": "S_orbit",
+      "covered": true,
+      "reason": "The three cyclic momentum labels have the correct shifted frame-turn histories. Their equal aggregation enters both numerator and denominator before division. Nonzero normalization, coincident-copy cases and the distinction from a coherent amplitude sum are retained. No held-wave restriction, node classification or state-dependent ensemble weighting is needed."
+    }
+  ],
+  "condition_checks": [
+    {
+      "id": "C_geometry",
+      "justified": true,
+      "consequence_if_false": "Momentum-changing forces, scattering boundaries or mode mixing would require additional evolution and could invalidate the fixed-score schedule covariance. Within the stated bulk model, the principal-zone coordinates and a_lat>0 are consistent; a periodic finite lattice merely selects admissible momenta."
+    },
+    {
+      "id": "C_carrier",
+      "justified": true,
+      "consequence_if_false": "Replacing the auxiliary common-axis carrier with the bare-spinor Bloch vector would invalidate the additive flavour-phase reduction and its read-axis interpretation. The source-defined turn-counting theorem would remain a separate algebraic statement."
+    },
+    {
+      "id": "C_calibration",
+      "justified": true,
+      "consequence_if_false": "Without the declared common positive calibration, the frozen angle domains and identification of phase progress with C/Φ need not hold. In particular, κ=0 makes the phase ratio undefined. The accumulated-turn theorem itself does not depend on this calibration."
+    },
+    {
+      "id": "C_read_protocol",
+      "justified": true,
+      "consequence_if_false": "A nonbinary selector would generally implement attenuation at both boundaries instead of the specified one-read protocol. Changing the inclination or allowing h<0 would alter the stated axis interpretation or passivity. At h=0 the implemented read is correctly the identity, while the defined turn shares remain available."
+    },
+    {
+      "id": "C_closure_memory",
+      "justified": true,
+      "consequence_if_false": "Resetting or renormalizing flavour states would change the retained recurrence, while feedback into momentum or scores could change the fractions. The present maps preserve normalized spinors, allow arbitrary finite real flavour vectors and return the actual final states for another beat; only relative tallies restart."
+    },
+    {
+      "id": "C_domain_and_history",
+      "justified": true,
+      "consequence_if_false": "At Φ=0 the normalized fractions are undefined. Reducing tally places or accumulated phases modulo their periods would erase the history required for the phase-progress ratio. The frozen nonzero principal-zone input excludes precisely the zero-turn origin, and the positive total makes all terminal divisions total."
+    },
+    {
+      "id": "C_aggregation",
+      "justified": true,
+      "consequence_if_false": "Unequal weights within a cyclic triplet, incomplete triplets or coherent amplitude aggregation do not generally yield the stated thirds. Equal labelled aggregation also handles fixed points of ρ correctly, reducing there to the corresponding single-copy fraction."
+    },
+    {
+      "id": "C_observable_scope",
+      "justified": true,
+      "consequence_if_false": "Interpreting the result as detector amplitude, dissipated norm or electric charge would require an additional operational functional and normalization. Neither the implemented attenuation map nor the counting identity supplies that relation. It is not required for the observable actually specified here."
+    },
+    {
+      "id": "C_category",
+      "justified": true,
+      "consequence_if_false": "A claim of autonomous reduced dynamics or a continuous-time dynamical morphism would need a different proof, including appropriate state and input maps and a genuine derivative identity. The present claim is valid in sets with total domain-preserving functions for fixed admissible parameters, with C3 equivariance only on the momentum-to-score subdiagram and an invariant normalized readout."
+    },
+    {
+      "id": "C_evidence_scope",
+      "justified": true,
+      "consequence_if_false": "Treating algebraic closure as experimental confirmation, or importing the separate kernel-drive or charge interpretation, would overstate the evidence. The proved counting identities and conditional carrier equations are sufficient for the requested fractions without relying on the numerical census or uninspected companion publications."
+    }
+  ],
+  "issues": [],
+  "stage": "composition",
+  "candidate_sha256": "99f6e9a2ff3a7828f6873587ed0e25a52b4afe8362c97fcb06628ba0ff1c123c",
+  "reference_sha256": "178e36655858943a502ca44decc262bffd2fb83fdc20165b69ea361d2d38a34a",
+  "mathematical_reference_sha256": "bebd5065f3997edb1da50151c1596dc46aff0b85c91b272b5c6a488185ff236b",
+  "sources_sha256": "c6a7dfdef36e82debd0addfa304074687d7a0791b655633df59de5b1d968f52b"
+}

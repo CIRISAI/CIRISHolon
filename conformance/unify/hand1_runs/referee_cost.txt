@@ -1,0 +1,2 @@
+integrand on the 15 sub-steps: 80888 evaluations a second on one thread
+exit 124

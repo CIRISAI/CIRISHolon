@@ -199,6 +199,37 @@ def wordOf (s : State) (w2 : Bool) : Word := (s.1, s.2.1, s.2.2.1, s.2.2.2, w2)
 theorem forced_iff : ∀ (s : State) (w2 : Bool), Allowed (wordOf s w2) ↔ w2 = forcedBit s := by
   decide
 
+/-- The corner of a state: its three corner bits. -/
+def stateCorner (s : State) : Axis → Bool := ![s.1, s.2.1, s.2.2.1]
+
+/-- **The parity is the quasi-energy.** A state's corner is odd exactly when the frame's
+    phase there has cosine `-1`, quasi-energy `π` (joins `odd` to `corner_phase`). -/
+theorem odd_iff_phase (s : State) :
+    odd s = true ↔ frameCos (corner (stateCorner s) 0) (corner (stateCorner s) 1)
+      (corner (stateCorner s) 2) = -1 := by
+  rw [corner_phase]
+  obtain ⟨a, b, c, d⟩ := s
+  cases a <;> cases b <;> cases c <;> simp [odd, pis, stateCorner] <;> norm_num
+
+/-- **The parity rule, read on the walk's quasi-energy.** A state's word is allowed exactly
+    when its second weak bit is the beat read against whether the quasi-energy at its
+    corner is `π`. -/
+theorem forced_iff_phase (s : State) (w2 : Bool) :
+    Allowed (wordOf s w2) ↔ w2 = !(xor s.2.2.2 (decide (frameCos (corner (stateCorner s) 0)
+      (corner (stateCorner s) 1) (corner (stateCorner s) 2) = -1))) := by
+  have h := odd_iff_phase s
+  have e : decide (frameCos (corner (stateCorner s) 0) (corner (stateCorner s) 1)
+      (corner (stateCorner s) 2) = -1) = odd s := by
+    by_cases hc : frameCos (corner (stateCorner s) 0) (corner (stateCorner s) 1)
+        (corner (stateCorner s) 2) = -1
+    · rw [decide_eq_true hc]; exact (h.mpr hc).symm
+    · rw [decide_eq_false hc]
+      cases ho : odd s
+      · rfl
+      · exact absurd (h.mp ho) hc
+  rw [forced_iff, e]
+  rfl
+
 /-- **The charge is the walk's.** Six times the forced word's charge is
     `6 b + 2 |n| - 6`: the read-moment charge `b + |n|/3 - 1`. -/
 theorem forced_charge : ∀ s : State,

@@ -110,6 +110,7 @@ const PTS = STAKED
     };
 
 // ------------------------------------------------------------------------------------------------ tables (the referee writes them)
+const TS_MAXF = 1 << 20, TS_R = 15, TS_BOUND = TS_MAXF - TS_R; // TS ruling 2: 1,048,561
 const tables = {};
 function table(K, edges, n, variant = 'plain') {
   const name = `${K === K_WASHOUT ? 'washout' : K}_${edges}${n}_${variant}`;
@@ -118,6 +119,9 @@ function table(K, edges, n, variant = 'plain') {
   const args = ['table', '--k', K === K_WASHOUT ? 'washout' : String(K), '--edges', edges, '--n', String(n), '--variant', variant, '--out', path];
   if (STAKED) args.push('--staked');
   const r = JSON.parse(execFileSync(REF, args, { encoding: 'utf8' }));
+  // TS ruling 2 (the research lead, 2026-12-08; ONE_READ1_TS_RULING2.md item 3): the instrument's domain is 1 <= m <= MAXF - 15;
+  // a table above it is refused before any kernel call, with a line naming the file and m.
+  if (!(Number.isInteger(r.m) && r.m >= 1 && r.m <= TS_BOUND)) throw new Error(`TS host refused ${path}: m = ${r.m} outside 1 to ${TS_BOUND} (TS ruling 2)`);
   tables[name] = { name, path, m: r.m, decays: fromHex(r.decays), fnv: r.fnv };
   return tables[name];
 }

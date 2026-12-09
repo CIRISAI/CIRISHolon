@@ -467,9 +467,13 @@ theorem step2_three_frames_one_beat : Step2 :=
 /-! ## Step 3. Charge comes in thirds, and thirds are never seen alone.
 
 What is proved under this heading: the three modes of an orbit read together hold
-exact thirds at every momentum that turns. A lone word holds a third only on the
-surface of `lone_third_iff`, which contains the diagonal the colour turn fixes,
-where the word is its own group. -/
+exact thirds at every momentum that turns. Over free modes, a lone word holds a
+third on the surface of `lone_third_iff`, which contains the diagonal the colour
+turn fixes and off-diagonal free modes such as `(0, 0, π/2)`
+(`lone_third_off_diagonal`). Over the 108 held patterns the diagonal read holds on
+the walk's grid, no single held pattern holds `1/3`
+(`CIRISHolon.HeldPatterns.held_no_lone_third`), and every group of three holds exact
+thirds (`CIRISHolon.HeldPatterns.held_group_thirds`). -/
 
 /-- The turn of the charge carrier at one sub-step, for a wave of momentum `k`
     per half-cell: `1 - cos (size * k_axis)`
@@ -642,10 +646,15 @@ holds `0.333334` and `0.666666` of a whole-beat read (record:
 `conformance/omega/BEAT_CYCLE1_RESULTS.md`; gate G-W of
 `conformance/omega/held_charge1/exact_32.txt`).
 The closed group of three holds exact thirds at every momentum that turns
-(`orbitShare_five`). A lone word holds a third only on the surface of
-`lone_third_iff`, which contains the diagonal the colour turn fixes, where the word
-is its own group (`sigma_fixed_lone_third`). None of the 108 patterns the diagonal
-read holds lies on it (`conformance/omega/HELD_CHARGE1_RESULTS.md`, 0 of 108). The
+(`orbitShare_five`). Over free modes, a lone word holds a third on the surface of
+`lone_third_iff`, which contains the diagonal the colour turn fixes
+(`sigma_fixed_lone_third`) and off-diagonal free modes such as `(0, 0, π/2)`
+(`lone_third_off_diagonal`), which is not held
+(`CIRISHolon.HeldPatterns.kHalf_not_held`). Over the 108 patterns the diagonal read
+holds on the walk's grid, 0 of 108 hold `1/3` at a word
+(`CIRISHolon.HeldPatterns.held_no_lone_third`;
+`conformance/omega/HELD_CHARGE1_RESULTS.md`), and every one of the 36 groups of
+three holds exact thirds (`CIRISHolon.HeldPatterns.held_group_thirds`). The
 hypothesis `Phi k ≠ 0` leaves out exactly one of the walk's eight corners, the
 origin, which does not turn (`CIRISHolon.Forced.origin_no_turn`); at the other
 seven the thirds hold (`corner_thirds`). On the kernel

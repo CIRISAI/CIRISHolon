@@ -200,19 +200,22 @@ theorem charge_is_where_read (k : Axis → ℝ) (hk : Phi k ≠ 0) (w : Word) :
 /-! ## Floor 3. The read relative to the closed group: colour
 
 Picture: three friends who each carry part of a load. Weigh the three together and
-the load is exactly a third of the whole. Weigh one alone and it is a half, or a
-half, or nothing. Only when the three friends are one person does one alone carry
-a third. -/
+the load is exactly a third of the whole. For a held pattern on the walk's grid, or
+at the six corners whose groups have three members, weighing one alone never gives a
+third. -/
 
 /-- **Floor 3. Thirds in the closed group.** At seven of the walk's eight corners
     the three colours read together hold exactly `1/3` and `2/3`. Read alone, the
     three one-`π` corners hold `1/2`, `1/2` and `0`. The closed group of three holds
-    exact thirds at every momentum that turns (`orbitShare_five`). A lone word holds
-    a third only on the surface of `lone_third_iff`, which contains the diagonal the
-    colour turn fixes, where the word is its own group. None of the 108 patterns the
-    diagonal read holds lies on it (`conformance/omega/HELD_CHARGE1_RESULTS.md`,
-    0 of 108).
-    Proofs: `Forced.corner_thirds`, `Forced.corner_alone`. -/
+    exact thirds at every momentum that turns (`orbitShare_five`). Over free modes,
+    a lone word holds a third on the surface of `lone_third_iff`, which contains the
+    diagonal the colour turn fixes and off-diagonal free modes such as `(0, 0, π/2)`
+    (`lone_third_off_diagonal`), which is not held (`HeldPatterns.kHalf_not_held`).
+    Over the 108 held patterns the diagonal read holds on the walk's grid, 0 of 108
+    hold `1/3` at a word (`HeldPatterns.held_no_lone_third`), and every one of the
+    36 groups of three holds exact thirds (`HeldPatterns.held_group_thirds`).
+    Proofs: `Forced.corner_thirds`, `Forced.corner_alone`,
+    `HeldPatterns.held_patterns_thirds`. -/
 theorem colour :
     (∀ n : Axis → Bool, Forced.pis n ≠ 0 →
       orbitShare (Forced.corner n) 5 = 1 / 3 ∧ orbitShare (Forced.corner n) 10 = 2 / 3) ∧
@@ -221,14 +224,18 @@ theorem colour :
       share (Forced.corner (Forced.oneAt 2)) 5 = 0) :=
   ⟨Forced.corner_thirds, Forced.corner_alone⟩
 
-/-- **Floor 3b. Where a lone word holds a third.** After one frame a lone word holds
-    exactly a third on the surface `2a₀ + 2a₁ - 4a₂ + 2d₂ - d₀ - d₁ = 0`
-    (`a_i = 1 - cos k_i`, `d_i = 1 - cos 2k_i`). It contains the diagonal the colour
-    turn fixes, where the word is its own group; the all-`π` corner lies on it. The
-    corners with one or two `π`s, whose groups have three members, lie off it.
+/-- **Floor 3b. Where a lone word holds a third.** Over free modes, after one frame
+    a lone word holds exactly a third on the surface
+    `2a₀ + 2a₁ - 4a₂ + 2d₂ - d₀ - d₁ = 0` (`a_i = 1 - cos k_i`, `d_i = 1 - cos 2k_i`),
+    which contains the diagonal the colour turn fixes (including the all-`π` corner)
+    and off-diagonal free modes such as `(0, 0, π/2)` (`lone_third_off_diagonal`).
+    The corners with one or two `π`s, whose groups have three members, lie off it,
+    and none of the 108 held patterns on the walk's grid lies on it
+    (`HeldPatterns.held_no_lone_third`).
     Proofs: `StraightLine.lone_third_iff`, `StraightLine.sigma_fixed_lone_third`,
-    `Forced.all_pi_lone_third`, `Forced.corner_alone_two_pi`,
-    `Forced.corner_alone_all`. -/
+    `StraightLine.lone_third_off_diagonal`, `Forced.all_pi_lone_third`,
+    `Forced.corner_alone_two_pi`, `Forced.corner_alone_all`,
+    `HeldPatterns.held_no_lone_third`. -/
 theorem lone_word (k : Axis → ℝ) (hk : Phi k ≠ 0) :
     (share k 5 = 1 / 3 ↔
       2 * (1 - cos (k 0)) + 2 * (1 - cos (k 1)) - 4 * (1 - cos (k 2))

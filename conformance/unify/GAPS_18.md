@@ -1,0 +1,30 @@
+# The nine rows short of derived: each gap as a number, and the run that decides it
+
+2026-12-09. The research lead's goal for the eight owed runs: 18 of 18, or a clear gap. The fair table stands at
+13 of 18 (9 derived, 8 partly, 1 open; `STEELMAN.md`). This file states, for each of the 9 rows that are not
+derived, what is read, the gap as a number, and the run that closes or fixes it. It scores nothing and moves no
+row. Every figure is from the record named beside it.
+
+| row | read today | the gap | the run |
+|---|---|---|---|
+| one top speed | the electron on the beat slows by `0.0205138` for each unit of `e^2`, alike on three axes to `6e-9`; the partners add `0.0103789` (`LORENTZ3C_ROUTE_R.md`, `LORENTZ3D_PROGRESS.md`) | light's own deficit on the beat has no value on the record. With light at zero the two speeds differ by `1.88e-3` at the measured coupling, against a measured agreement of `1e-15`. The closed form sits `5e-7` from the sixth resolution | HAND-1 (`HAND1_STAKE.md`); PRICE-FORM-2 (128), on the card |
+| gauge couplings | `sin^2 theta_W = 0.2317` against `0.23122`; `alpha_s = 0.1179` against `0.1180 +- 0.0009` (`TABLE_ROWS1_NOTE.md`) | 1 coupling is measured. The two values are a one-loop shift of a run started at another scale. The chain's unit coupling against the engine's own is a factor `3.36` in the lightest neutrino (`0.667` against `2.24` meV), `1.731` in the coupling | the two-loop run from the meeting scale and one coupling alone (130, 136) |
+| other masses, mixing, Higgs | the Higgs bracketed `118.9` to `135.8` GeV, measured `125.25` | the bracket is `16.9` GeV wide. At rank one 2 of 3 families have zero mass and the mixing is zero | what breaks rank one (131), the mixing (135), the Higgs per spectrum (88) |
+| strong CP | unobservable at rank one, exactly | `arg det(M_u M_d) = 0` is shown for 1 massive family of 3; it has to hold after the breaking that gives the other 2 their masses | 131 and 135, as their kill condition |
+| neutrino mass values | `2.24`, `8.96`, `50.17` meV; gap ratio `33.361` against JUNO's `33.45 +- 0.64` | the sum `61.37` meV is `2.17` meV above the collaboration's `59.2` and `4.87` above its `56.5`; the bar as written is met against it (`COSMOLOGY_THRESHOLDS_RULINGS.md`). The lightest is `2.24` meV where `59.2` allows `0.437` | the next release's fixed-dark-energy fit; the choice of the three patterns (118) |
+| matter over antimatter | the loop closes on the measured horizon at tan beta `51.9`, `K = 2.86` (`TABLE_ROWS2_RESULTS.md`) | the top comes out `178.5` GeV against `172.57`, `5.9` GeV; the join wants tan beta `51.9` and the top `48.9`; the one massive copy reads `104.6` GeV against the join's `205.1` (`181.0` closes it at the band's edge); the sign needs the heavy states filled at the start; the loop's sum is the neutrino row's `61.37` | one tan beta (136); the first frame (117) |
+| dark energy | `w = -1`; share `0.685` as a count of frames; a changing `w` stands at `2.7` to `3.2` sigma against the ruled 5 | the count from the join is `0.64` to `1.89` of the measured horizon over tan beta `48.9` to `55`; the cell is `1.08` to `1.24` Planck lengths against 1, the last part in 12 | the cell (38); one tan beta (136) |
+| dark matter | dark to baryon `5.3333` against `5.364 +- 0.065`, pull `-0.47` | a closed set's mass is its count of words when every word costs the same: 14 of 16 do, to `3.05 %`; 2 cost zero alone | the two words inside a closed set (139) |
+| the early universe | nothing read | no number on the record: the spectrum of ripples, the first heat, the gravitational waves | the first frame (117, 119 to 122, 55) |
+
+## One thread
+
+Eight of the nine gaps set two numbers side by side that were read on different footings: the electron on the beat
+and light on the single frame; the join's tan beta and the top's; a unit coupling and the engine's own; a cell of
+one and the measured step; fourteen words and two. Each run above reads both sides on one footing. The ninth, the
+early universe, has no second number.
+
+## Two machines
+
+The one-loop integral on the beat serves the first row (HAND-1, PRICE-FORM-2). The closed loop of the join serves
+the couplings, the neutrino values, the matter excess and dark energy, and through its coupling the heavy spectrum.

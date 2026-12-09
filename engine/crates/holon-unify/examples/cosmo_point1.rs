@@ -5,7 +5,7 @@ use holon_unify::lorentz::gauss_legendre;
 use std::f64::consts::PI;
 
 const MPL: f64 = 1.220890e28;
-const RHOC: f64 = 8.09616e-11;
+const RHOC: f64 = 1.05371e-5 * 1e9 * (1.973269804e-5 * 1.973269804e-5 * 1.973269804e-5);
 const T0: f64 = 2.7255 * 8.617333262e-5;
 const NH: f64 = 1.026028e61;
 const C100: f64 = 2997.92458;

@@ -17,7 +17,7 @@ function gl(n) { // Gauss-Legendre nodes and weights on [-1, 1], as lorentz::gau
   }
   return [x, w];
 }
-const MPL = 1.220890e28, RHOC = 8.09616e-11, T0 = 2.7255 * 8.617333262e-5, NH = 1.026028e61, C100 = 2997.92458;
+const MPL = 1.220890e28, RHOC = 1.05371e-5 * 1e9 * 1.973269804e-5 ** 3, T0 = 2.7255 * 8.617333262e-5, NH = 1.026028e61, C100 = 2997.92458;
 const TNU = Math.cbrt(4 / 11) * T0 * Math.pow(3.044 / 3, 0.25);
 const [XN, WN] = gl(200);
 function rhoNu(m, T) { // one species: T^4 / pi^2 * int_0^60 x^2 sqrt(x^2 + (m/T)^2) / (e^x + 1) dx

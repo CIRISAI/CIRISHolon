@@ -101,7 +101,7 @@ pub trait Scene {
 
     // ---- the story of the frame (stage 1; `story.rs`) ----
 
-    /// The story scenes (1 to 11, `story::SCENES`) this rung tells; none for a rung that only
+    /// The story scenes (1 to 13, `story::SCENES`) this rung tells; none for a rung that only
     /// carries its count of cells and frames.
     fn story(&self) -> &'static [u8] {
         &[]
@@ -137,6 +137,11 @@ pub trait Scene {
     /// the seconds it takes. The story on rails then moves the view along it while the scene is
     /// held ([`Ladder::story_zoom`]). `None`: the scene is held at its home.
     fn travel(&self) -> Option<(f64, f64, f64)> {
+        None
+    }
+    /// The zoom on rails `t` seconds into a journey whose path is not a straight run from
+    /// [`Scene::travel`]'s start to its end (it holds, then moves). `None`: the straight run.
+    fn zoom_at(&self, _t: f64) -> Option<f64> {
         None
     }
     /// The story on rails begins (or begins again) story scene `n` on this rung: a scene whose
@@ -403,7 +408,14 @@ impl Ladder {
         if host >= 1.0 {
             return Vec::new();
         }
-        let live: Vec<(usize, f64)> = visible(&self.rungs, z).into_iter().filter(|(i, _)| self.rungs[*i].z_hi > self.rungs[*i].z_lo).collect();
+        let mut live: Vec<(usize, f64)> = visible(&self.rungs, z).into_iter().filter(|(i, _)| self.rungs[*i].z_hi > self.rungs[*i].z_lo).collect();
+        // at a cut, as in the passes: only the rung whose span holds z writes on the picture
+        if live.len() == 2 && self.cuts.iter().any(|&c| (c - self.rungs[live[1].0].z_lo).abs() < 1e-12) {
+            live.retain(|(i, _)| self.rungs[*i].z_lo <= z && z < self.rungs[*i].z_hi);
+            for l in live.iter_mut() {
+                l.1 = 1.0;
+            }
+        }
         let total: f64 = live.iter().map(|x| x.1).sum::<f64>().max(1e-12);
         live.into_iter()
             .map(|(i, w)| ((1.0 - host) * w / total, self.scenes[i].overlay(z, &self.seen(i, z, yaw, pitch, width, height, dpr).1)))
@@ -480,10 +492,10 @@ impl Ladder {
 
     // ---- the story of the frame ----
 
-    /// The story scenes this ladder tells, in order, with no repeats.
+    /// The story scenes this ladder tells, in the order told ([`story::TOLD`]), with no repeats.
     fn story_scenes(&self) -> Vec<u8> {
         let mut v: Vec<u8> = self.scenes.iter().flat_map(|s| s.story().iter().copied()).collect();
-        v.sort_unstable();
+        v.sort_unstable_by_key(|&n| (story::told_rank(n), n));
         v.dedup();
         v
     }
@@ -540,8 +552,7 @@ impl Ladder {
     /// there to look up, not to wait for.
     pub fn story_hold(&self, i: usize) -> f64 {
         let (n, _) = self.story_home(i);
-        let words: usize = story::scene(n).sentences.iter().map(|s| s.split_whitespace().count()).sum();
-        let read = (3.0 + 0.25 * words as f64).max(6.0);
+        let read = story::reading_hold(n);
         // a scene that is a journey is held for as long as the journey takes
         self.story_travel(i).map_or(read, |t| read.max(t.2))
     }
@@ -564,6 +575,11 @@ impl Ladder {
     /// home, or for a journey the place along it (even in decades, so the count of cells across
     /// the view climbs by the same factor every second).
     pub fn story_zoom(&self, i: usize, t: f64) -> f64 {
+        let (n, _) = self.story_home(i);
+        // a journey that says its own path (it holds, then moves) is taken as it says
+        if let Some(z) = self.scenes.iter().filter(|s| s.story().contains(&n)).find_map(|s| s.zoom_at(t)) {
+            return z;
+        }
         match self.story_travel(i) {
             Some((z0, z1, secs)) if secs > 0.0 => z0 + (z1 - z0) * (t / secs).clamp(0.0, 1.0),
             _ => self.story_home(i).1,

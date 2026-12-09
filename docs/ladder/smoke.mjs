@@ -117,7 +117,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
     const horizon = n === 11 ? ["the edge we can see", "the biggest it will ever get", "now", "now · 13.8 billion years", "start", "far ahead"] : n === 12 ? ["the edge we can see", "measured in the sky", "worked out by the engine", "less than 2×", "now", "now · 13.8 billion years", "start", "far ahead"] : [];
     let own = horizon.concat(pictureLabels());
     check(`scene ${n} on rails: the engine draws no caption, chip, fine print or control over the scene`, captured.every((x) => own.includes(x)), JSON.stringify(captured.filter((x) => !own.includes(x)).slice(0, 3)));
-    if (n >= 11) check(`scene ${n}: its rings and its timeline are named on the picture, with NOW`, ["the edge we can see", n === 11 ? "the biggest it will ever get" : "measured in the sky", "now · 13.8 billion years", "start", "far ahead"].concat(n === 12 ? ["worked out by the engine", "less than 2×"] : []).every((x) => captured.includes(x)), JSON.stringify(captured));
+    if (n === 11 || n === 12) check(`scene ${n}: its rings and its timeline are named on the picture, with NOW`, ["the edge we can see", n === 11 ? "the biggest it will ever get" : "measured in the sky", "now · 13.8 billion years", "start", "far ahead"].concat(n === 12 ? ["worked out by the engine", "less than 2×"] : []).every((x) => captured.includes(x)), JSON.stringify(captured));
     check(`scene ${n} on rails: nothing on the canvas can be picked`, [[100, 700], [500, 400], [950, 700], [950, 300]].every(([x, y]) => w.hl_pick(x, y) === 0));
     // exploring freely: the navigation control and nothing else
     w.hl_overlay(0, 1);
@@ -131,21 +131,25 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
     const hold = w.hl_story_hold(i), beats = [];
     for (let t = 0; t < hold; t += 0.1) beats.push(w.hl_story_beat(i, t));
     check(`scene ${n}: its sentences are shown one at a time, in order, each for a second and a half or more`, beats[0] === 0 && beats[beats.length - 1] === count - 1 && beats.every((b, k) => k === 0 || b === beats[k - 1] || b === beats[k - 1] + 1) && [...Array(count).keys()].every((k) => beats.filter((b) => b === k).length >= 15), JSON.stringify(beats.filter((b, k) => k === 0 || b !== beats[k - 1])));
-    // the live line, played as the page plays the hold: a view and a sixtieth of a second per frame
+    // the live line, played as the page plays the hold: the scene begun (railGo), then a view and a sixtieth of a second per frame
+    w.hl_story_begin(i);
     w.hl_overlay(0, 0);
     w.hl_advance(1 / 60);
-    const lines = [], zs = [], cells = [];
+    const lines = [], zs = [], cells = [], named = new Set();
     for (let f = 0; f / 60 <= hold; f++) {
       const t = f / 60, zt = w.hl_story_zoom(i, t);
       w.hl_view(zt, yaw, pitch, W, H, 1, t);
       w.hl_advance(1 / 60);
-      if (f % 15 === 0) { lines.push(str(w.hl_story_status())); zs.push(zt); cells.push(w.hl_readout_value(0)); }
+      if (f % 15 === 0) { lines.push(str(w.hl_story_status())); zs.push(zt); cells.push(w.hl_readout_value(0)); pictureLabels().forEach((x) => named.add(x)); }
     }
     const distinct = new Set(lines).size;
     check(`scene ${n}: the live line is never empty and never long`, lines.every((x) => x.trim().length > 0 && x.length <= 96), lines.find((x) => !x.trim() || x.length > 96));
-    if ([1, 2, 3, 11, 12].includes(n)) check(`scene ${n}: the live line changes across the hold (${distinct} lines in ${hold} s)`, distinct >= Math.floor(hold), `${distinct}`);
+    if ([1, 2, 3, 11, 12, 13].includes(n)) check(`scene ${n}: the live line changes across the hold (${distinct} lines in ${hold} s)`, distinct >= Math.floor(hold), `${distinct}`);
     if (n === 3) {
-      check("scene 3: the line runs through held, let go and held again, beat by beat", lines.some((x) => /^Beat \d+ · held · \d+% held · [0-9.]+% paid this beat$/.test(x)) && lines.some((x) => /^Beat \d+ · let go \d+ beats? ago · \d+% is left, nothing is paid$/.test(x)) && lines.some((x) => /^Beat \d+ · held again · /.test(x)), JSON.stringify(lines.filter((x, k) => k % 12 === 0)));
+      // begun as the page begins it, the hold shows held and then let go; the cycle runs on to held again
+      const after = [];
+      for (let f = 0; f < 8 * 60; f++) { w.hl_view(z, yaw, pitch, W, H, 1, 0); w.hl_advance(1 / 60); if (f % 15 === 0) after.push(str(w.hl_story_status())); }
+      check("scene 3: the line runs through held, let go and held again, beat by beat", lines.some((x) => /^Beat \d+ · held · \d+% held · [0-9.]+% paid this beat$/.test(x)) && lines.some((x) => /^Beat \d+ · let go \d+ beats? ago · \d+% is left, nothing is paid$/.test(x)) && lines.concat(after).some((x) => /^Beat \d+ · held again · /.test(x)), JSON.stringify(lines.concat(after).filter((x, k) => k % 12 === 0)));
       check("scene 3: the picture names its line, the ball, the arrow, the cloud and the pattern that never turns", ["the line the read looks along", "how much there is", "held", "on the line, never turns"].every((x) => pictureLabels().includes(x)) && ["off the line", "fading"].some((x) => pictureLabels().includes(x)), JSON.stringify(pictureLabels()));
       check("scene 3: its control is the card's button", str(w.hl_control_label()) === "Hold it or let it go");
     }
@@ -153,6 +157,14 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
     if (n === 2) {
       check("scene 2: the view zooms out all the way through the hold", zs.every((x, k) => k === 0 || x > zs[k - 1]) && zs[zs.length - 1] - zs[0] > 14, `${zs[0]} to ${zs[zs.length - 1]}`);
       check("scene 2: the count of cells across the view climbs, and the line says it in the engine's words", cells.every((x, k) => (k === 0 || x > cells[k - 1]) && lines[k] === "Cells across this view: " + str(w.hl_plain_number(x))), lines[5]);
+    } else if (n === 13) {
+      // the first frame holds at home through frame 4, then pulls back three times wider a frame through frame 7
+      const out = 3 * Math.log10(3);
+      check("scene 13: held at home through frame 4, then out by three a frame, and never in", zs[0] === z && zs.every((x, k) => k === 0 || x >= zs[k - 1]) && Math.abs(zs[zs.length - 1] - z - out) < 1e-3 && zs.filter((x) => x === z).length >= 4, `${zs[0]} to ${zs[zs.length - 1]}`);
+      check("scene 13: the line counts the frames, and every frame names how far light reaches", lines.some((x) => /^Frame 0 · /.test(x)) && [1, 2, 3, 4, 5, 6, 7].every((f) => lines.some((x) => x.startsWith(`Frame ${f} · `))), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
+      check("scene 13: the picture names the blocks, the light, both halves and the strip", ["three cells wide", "how far light has gone", "the ladder", "a smooth start", "how much each size adds", "sharp blocks", "soft blocks"].every((x) => named.has(x)), JSON.stringify([...named]));
+      check("scene 13: across the cut, one cell's words are not written on the first frame", !named.has("one beat is three frames") && !named.has("light's limit: one cell per frame"), JSON.stringify([...named]));
+      check("scene 13: its control is the card's button", str(w.hl_control_label()) === "Sharp or soft blocks");
     } else check(`scene ${n}: it is held at its home`, zs.every((x) => x === z));
     if (n === 11) {
       check("scene 11: the line says now at 13.8 billion years, with the share of the record written", lines.includes("13.8 billion years · now · 69% of the record is written"), lines.find((x) => /now/.test(x)));
@@ -178,7 +190,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
 }
 
 // ---- 3 and 4. the engine's own caption (a host's): every scene told, its sentences, its counts
-check("the story tells scenes 1, 2, 3, 6, 9, 10, 11 and 12", JSON.stringify(told) === "[1,2,3,6,9,10,11,12]", JSON.stringify(told));
+check("the story tells scenes 1, 13 (the first frame), 2, 3, 6, 9, 10, 11 and 12", JSON.stringify(told) === "[1,13,2,3,6,9,10,11,12]", JSON.stringify(told));
 for (let i = 0; i < told.length; i++) {
   const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
   view(z, yaw, pitch);

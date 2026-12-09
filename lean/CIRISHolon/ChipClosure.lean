@@ -1,27 +1,28 @@
 /-
-# ChipClosure: a drive and a tick come back together after whole numbers of each
+# ChipClosure: when a drive and a tick come back together, and what a drive can save
 
-ARRAY-DRIVE-1's pump sweep (`conformance/omega/array_drive1/discover/PUMP_FIRST.md`, 2026-12-09) read a graphics
-card whose power is held by a loop with its own tick of `19.99 ms`. A load switched with a second period moved the
-clock of every processor, and the clock answered at the sums and differences of the two rhythms: of 452 lines, 442
-are the drive's multiples shifted by whole multiples of the tick, of a fifth of it and of a tenth of it. At a drive
-of 20 Hz the answer took two drive periods, which are five ticks.
+ARRAY-DRIVE-1's pump sweep (`conformance/omega/array_drive1/discover/PUMP_FIRST.md`, 2026-12-09, discovery under the
+stake's amendment 2) read a graphics card whose clock, under a switched load, carries a cadence of `50.020 Hz`, a
+tick of `19.99 ms`. Of 452 lines in the clock's answer, 101 are whole multiples of the drive, 305 are a multiple of
+the drive plus or minus one to three times that cadence, and 36 are the drive plus or minus a multiple of a fifth
+of it. Those are the images of sampling (Whittaker, Nyquist, Kotelnikov, Shannon; in control loops Hurewicz,
+Linvill, Ragazzini and Zadeh), and the cost law below is Amdahl's.
 
-This file is the arithmetic of that return, and of the drive's cost on the card. It proves nothing about the card;
-it says what a thing with a tick, driven by a second rhythm, must do.
+This file is arithmetic. It proves nothing about the card, and its rungs are what an exact tick of 20 ms would
+give; the card's tick is `19.99 ms`, so on the card the two rhythms come close to these returns and do not meet them.
 
 * `joint_return`: two periodic things read together return after the least common multiple of their periods.
 * `answerPeriods`, `lcm_eq_drive_mul`: that return, counted in drive periods, is `b / gcd a b`.
 * `answerPeriods_scale`: the count depends on the ratio of the two periods alone. The unit drops out.
-* `answerPeriods_eq_one_iff`: the answer takes one drive period exactly when the drive is a whole number of ticks.
-* `tick_phase_not_returned`: before that return the tick's phase has not come back.
-* the rungs: the counts for the drives of the sweep's ladder against a 20 ms tick.
+* `answerPeriods_eq_one_iff`: the return takes one drive period exactly when the drive is a whole number of ticks.
+* `tick_phase_not_returned`: a stretch that is not a whole number of ticks leaves the tick's phase elsewhere.
+* the rungs: the counts for the drives of the sweep's ladder against a tick of exactly 20 ms.
 * `arrival` and its lemmas: a path driven at `m` steps a tick, each step after the first costing `c` of a plain
   tick, is crossed in `(1 + c (m - 1)) / m` of the undriven time. With a free step that is `1 / m`, with no floor.
   With a cost it stays above `c` and falls to `c`: the drive never saves more than `1 - c`.
 
-Witnesses elsewhere: `CIRISHolon.Drive.m_tick_slab_perm` (the region ticks `m` times for every `m`),
-`CIRISHolon.Drive.frame_period_32` (the frame returns after a whole number of turns),
+Beside it in the spine: `CIRISHolon.Drive.m_tick_slab_perm` (a region ticks `m` times for every whole `m`),
+`CIRISHolon.Drive.frame_period_32` (the frame is periodic, period 32, in each mode label),
 `CIRISHolon.ChipLimits.uniform_onset` (one clock gives one onset).
 -/
 import Mathlib.Tactic
@@ -81,8 +82,8 @@ theorem answerPeriods_eq_one_iff (a b : ℕ) (hb : 0 < b) : answerPeriods a b = 
     rw [Nat.gcd_eq_right h]
     exact Nat.div_self hb
 
-/-- Before the common return the tick's phase has not come back: after a stretch that is not a whole number of
-ticks, the tick stands somewhere else. -/
+/-- A stretch that is not a whole number of ticks leaves the tick's phase elsewhere. So after a whole number of
+drive periods short of the common return, the tick's phase has not come back. -/
 theorem tick_phase_not_returned (a b : ℕ) (h : ¬ b ∣ a) :
     ¬ Function.Periodic (fun t : ℤ => t % (b : ℤ)) (a : ℤ) := by
   intro hp
@@ -97,11 +98,11 @@ theorem answer_not_one_period {α : Type*} (g : ℤ → α) (a b : ℕ) (h : ¬ 
   intro hp
   exact tick_phase_not_returned a b h (fun t => congrArg Prod.snd (hp t))
 
-/-! ## The rungs: drives of the sweep's ladder against a tick of 20 ms
+/-! ## The rungs: drives of the sweep's ladder against a tick of exactly 20 ms
 
-Each pair is the drive's period and the tick's in one unit. -/
+Each pair is the drive's period and the tick's in one unit. The card's tick is `19.99 ms`, not 20. -/
 
-/-- 20 Hz: 50 ms against 20 ms, five to two. The answer takes two drive periods (read: a line at 10 Hz). -/
+/-- 20 Hz: 50 ms against 20 ms, five to two. Two drive periods. -/
 theorem rung_20 : answerPeriods 5 2 = 2 := by decide
 /-- 12.5 Hz: 80 ms against 20 ms. One drive period. -/
 theorem rung_12_5 : answerPeriods 4 1 = 1 := by decide
@@ -113,7 +114,7 @@ theorem rung_25 : answerPeriods 2 1 = 1 := by decide
 theorem rung_33_33 : answerPeriods 3 2 = 2 := by decide
 /-- 40 Hz: 25 ms against 20 ms, five to four. Four drive periods. -/
 theorem rung_40 : answerPeriods 5 4 = 4 := by decide
-/-- 50 Hz: the drive is the tick. One drive period, and nothing for the loop to see. -/
+/-- 50 Hz: the drive is the tick. One drive period. -/
 theorem rung_50 : answerPeriods 1 1 = 1 := by decide
 /-- 66.67 Hz: 15 ms against 20 ms, three to four. Four drive periods. -/
 theorem rung_66_67 : answerPeriods 3 4 = 4 := by decide
@@ -124,8 +125,10 @@ theorem rung_100 : answerPeriods 1 2 = 2 := by decide
 
 /-! ## What the drive costs, and how far it can go
 
-On the card (amendment 8 of ARRAY-DRIVE-1) the front crosses a path driven at `m` steps a tick in `574 / m` ticks,
-and a tick with `m` steps costs `1 + c (m - 1)` plain ticks, with `c = 0.81` measured. -/
+On the card (amendment 8 of ARRAY-DRIVE-1, `array_drive1/discover/DIAL_FIRST.md`) the front crosses a path driven
+at `m` steps a tick in 287, 191 and 143 ticks at `m = 2, 3, 4` (574 with nothing driven), and a tick with `m` steps
+costs `1 + c (m - 1)` plain ticks, with `c = 0.81` measured at 16 cells a position (its line B; `0.675` to `0.835`
+at other sizes, its line C). The law is Amdahl's, with `c` the part that does not shrink. -/
 
 /-- The time to cross a path driven at `m` steps a tick, against the undriven time, when each step after the first
 costs `c` of a plain tick. -/
@@ -173,7 +176,8 @@ theorem arrival_tendsto (c : ℝ) : Filter.Tendsto (fun m : ℕ => arrival c m) 
   have := arrival_sub_cost c m hm
   linarith
 
-/-- The card's cost, `0.81`: two steps a tick cross in `0.905` of the undriven time (read `0.9024`). -/
+/-- At a cost of `0.81` (the card at 16 cells a position): two steps a tick cross in `0.905` of the undriven time
+(read `0.9024`). -/
 theorem arrival_card_two : arrival (81 / 100) 2 = 181 / 200 := by unfold arrival; norm_num
 /-- Three steps a tick: `0.8733` (read `0.8692`). -/
 theorem arrival_card_three : arrival (81 / 100) 3 = 131 / 150 := by unfold arrival; norm_num

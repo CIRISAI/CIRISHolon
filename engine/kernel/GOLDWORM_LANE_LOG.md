@@ -14,3 +14,7 @@ One line per step: date, step, commit, result in numbers.
   the four symbols defined 0 times (at most once) in `gategw_ref`, `gwcore`, `pingw`. Plant GW0-step (a copy of `gwcore.rs`
   with a second `#[no_mangle] fn step`) caught: the link refuses it, `rust-lld: error: duplicate symbol: step`. Step 1's
   gates are green on every row.
+- 2026-12-09, step 2 (job `105244-fafef2`, rc 0): GW3 on R-N, R-W, H-R EXACT, 16 of 16 `gw-logits` pins equal by sha256
+  (3,817,472 logits); RATCHET's `wasm_vs_native.mjs` `"bit_differences":0` on 20 of 20 runs; `T4` tail equals `T1` head on
+  every producer and core; RATCHET's posted `S32`/`T2` digest `be3b9838...3c41` equal. GWP10 caught (16 of 16 pins differ).
+  H-R's `pinsgw.json` and `pinsgw.sha256` written. Record: `gate_gw/STEP2_RECORD.md`.

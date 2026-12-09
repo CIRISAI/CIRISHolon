@@ -1,0 +1,32 @@
+gw-logits S32/T1: 256 steps, sha256 d15990857b4678c1a1ae79393d36327c995fe1cce06153175961993b6d327df9
+gw-logits S32/T2: 256 steps, sha256 39d2e7a5bfc679446443ff8b79e571f6575a0325fe9371b83911e9ae123130a7
+gw-state S32/T2: sha256 50c749970d52b619a8549c1534a01916d87bb46abbabe82b901bc0027c9b964b
+gw-logits S32/T3: 256 steps, sha256 aed9016589745b6e2772b388cd59308bf2dc66d9f3ddc20d5c41e07ac7a8e59f
+check S32/T4: steps 100 to 199 equal T1's steps 0 to 99: true
+gw-logits S32/T4: 200 steps, sha256 cfa26fb08e07eb4e906507bb3cc02a3d24c0528e216d0299efeef7814632cbe1
+gw-logits S16/T1: 256 steps, sha256 28ee1602aeb6c3d37f2a76741a62640b6f79fc154725f3df9c973886f4c4498d
+gw-logits S16/T2: 256 steps, sha256 16e649e602ac67c8922c60414ad2b473388e679ff99754e4f276e2f83225bde6
+gw-logits S16/T3: 256 steps, sha256 9976fd6cb012ed8abd9d43744aa5d863c6b5f6d966425685bf527d7343972ed2
+check S16/T4: steps 100 to 199 equal T1's steps 0 to 99: true
+gw-logits S16/T4: 200 steps, sha256 1bc652675b2e89ce4b4e1573aab3240c9b9d54e29f994eab01bd48fecb939130
+gw-logits S64/T1: 256 steps, sha256 1aca4450c804d624e127f8ed0756d821d9e1eb5e8cb5a4e012666da38abe6059
+gw-logits S64/T2: 256 steps, sha256 0abcb99ec48f891a75a7e62cdb75e14fb0a9e4541c0e46142fcdd368f0f5f948
+gw-state S64/T2: sha256 b54bdc5b88054502d80d35713bb31b6093fe4f7e9850003826ec49582d7cad46
+gw-logits S64/T3: 256 steps, sha256 5ee711a0175cf1145776bda99adef434b342efc55468eb16043d227ebc70962a
+check S64/T4: steps 100 to 199 equal T1's steps 0 to 99: true
+gw-logits S64/T4: 200 steps, sha256 3fe1f6a50394733eec1404b4a633ddc1f79ef4694b9955c49e56bb3a47737f9d
+gw-logits S32P/T1: 256 steps, sha256 62d7d5bd44f9f3b97209e28b425376670b14343c381ecc12245f3b0fa782a1a9
+gw-logits S32P/T2: 256 steps, sha256 7dc91d27662ba9f24ca28b34627f0e192f1b6b003fb144dfcf30fbc68a738927
+gw-logits S32P/T3: 256 steps, sha256 f0e45b8b69f47b5fd80b564d8c436942986427b0595c196aa14c5c8dc10a8fcc
+check S32P/T4: steps 100 to 199 equal T1's steps 0 to 99: true
+gw-logits S32P/T4: 200 steps, sha256 d8cc1fe299ba442d55f1ae42a38ee8ece436919b55e6ab92c916fe93104e5c82
+gw-codes S32: 9216 codes, sha256 472f5592ab267be359c41416ed7a76db4273feb15222ae8aa2dee22d82004123
+gw-codes S32P: 9216 codes, sha256 a1940ca1816fecd99001783d9fef516b2e38596c1b140b3fc77b46b39917d51b
+gw-hash: 36864 values, sha256 6965b093eb1013b9ceac7be33e1736c9a5d95c29c959676611f166cc681f573a
+gw-read: 1700 cases, 0 refused, sha256 40e15178ddaa76d6b69c226f5950b4696eb173819325b76f3c242fc5d86be1fb
+gw-leaf: 4110 inputs per leaf, sha256 f9406b413bed191dd9f7633262e125a411d327f1eef3c37c96eb051fdf4dc182
+gw-dot: 15 cases
+gw-refuse: the overflow core refuses at step Some(65) (section 9: 65)
+gw-refuse: 34 rows
+gwdraws.bin: 2839092 bytes, sha256 f883bbb5fa39e6f10b36f5457dadb00fb65fa3148d7a8abe572d01f2296f99c2
+/home/emoore/CIRISHolon/.claude/gw-scratch/data/plant_GWP10/pinsgw.json: sha256 f58480fc0ac65290c19eb07eef3716547fb4b1264c3df17a7311b6d966c1fe7a

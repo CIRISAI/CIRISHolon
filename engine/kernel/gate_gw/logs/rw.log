@@ -1,0 +1,16 @@
+{"producer":"R-W","out":"/home/emoore/CIRISHolon/.claude/gw-scratch/data/rw/gw-logits_S32_T1.f32","steps":256,"bytes":262144}
+{"producer":"R-W","out":"/home/emoore/CIRISHolon/.claude/gw-scratch/data/rw/gw-logits_S32_T2.f32","steps":256,"bytes":262144}
+{"producer":"R-W","out":"/home/emoore/CIRISHolon/.claude/gw-scratch/data/rw/gw-logits_S32_T3.f32","steps":256,"bytes":262144}
+{"producer":"R-W","out":"/home/emoore/CIRISHolon/.claude/gw-scratch/data/rw/gw-logits_S32_T4.f32","steps":200,"bytes":204800}
+{"producer":"R-W","out":"/home/emoore/CIRISHolon/.claude/gw-scratch/data/rw/gw-logits_S16_T1.f32","steps":256,"bytes":262144}
+{"producer":"R-W","out":"/home/emoore/CIRISHolon/.claude/gw-scratch/data/rw/gw-logits_S16_T2.f32","steps":256,"bytes":262144}
+{"producer":"R-W","out":"/home/emoore/CIRISHolon/.claude/gw-scratch/data/rw/gw-logits_S16_T3.f32","steps":256,"bytes":262144}
+{"producer":"R-W","out":"/home/emoore/CIRISHolon/.claude/gw-scratch/data/rw/gw-logits_S16_T4.f32","steps":200,"bytes":204800}
+{"producer":"R-W","out":"/home/emoore/CIRISHolon/.claude/gw-scratch/data/rw/gw-logits_S64_T1.f32","steps":256,"bytes":262144}
+{"producer":"R-W","out":"/home/emoore/CIRISHolon/.claude/gw-scratch/data/rw/gw-logits_S64_T2.f32","steps":256,"bytes":262144}
+{"producer":"R-W","out":"/home/emoore/CIRISHolon/.claude/gw-scratch/data/rw/gw-logits_S64_T3.f32","steps":256,"bytes":262144}
+{"producer":"R-W","out":"/home/emoore/CIRISHolon/.claude/gw-scratch/data/rw/gw-logits_S64_T4.f32","steps":200,"bytes":204800}
+{"producer":"R-W","out":"/home/emoore/CIRISHolon/.claude/gw-scratch/data/rw/gw-logits_S32P_T1.f32","steps":256,"bytes":262144}
+{"producer":"R-W","out":"/home/emoore/CIRISHolon/.claude/gw-scratch/data/rw/gw-logits_S32P_T2.f32","steps":256,"bytes":262144}
+{"producer":"R-W","out":"/home/emoore/CIRISHolon/.claude/gw-scratch/data/rw/gw-logits_S32P_T3.f32","steps":256,"bytes":262144}
+{"producer":"R-W","out":"/home/emoore/CIRISHolon/.claude/gw-scratch/data/rw/gw-logits_S32P_T4.f32","steps":200,"bytes":204800}

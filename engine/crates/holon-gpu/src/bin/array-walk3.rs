@@ -437,6 +437,14 @@ fn early(a: &[String]) -> i32 {
             if se > 0.0 && ((mx - mc) / se).abs() > 3.0 { flagged.push(format!("{p} ({:+.3} %, {:+.1} spreads)", 100.0 * (mx - mc) / mc, (mx - mc) / se)); }
         }
         let m = diffs.iter().sum::<f64>() / diffs.len() as f64;
+        // capture by capture, at position 10: each capture's mean tick over ticks 2 to 17, its median over the captures,
+        // and how many captures stand more than 1 % above the lowest of all
+        let cap = |stem: &str| -> f64 { let d = tick_lengths(&read_u64(&format!("{stem}.{ext}")), 10); d[1..17].iter().sum::<f64>() / 16.0 };
+        let (vc, vx): (Vec<f64>, Vec<f64>) = (c0s.iter().map(|s| cap(s)).collect(), arms.iter().map(|s| cap(s)).collect());
+        let lowest = vc.iter().chain(vx.iter()).cloned().fold(f64::INFINITY, f64::min);
+        let slow = |v: &Vec<f64>| v.iter().filter(|&&q| q > 1.01 * lowest).count();
+        println!("  capture by capture at position 10 on {clock}: c0 median {:.0}, {} of {} captures in the slow state; {} median {:.0}, {} of {} in the slow state; medians differ by {:+.3} %",
+            med(&mut vc.clone()), slow(&vc), vc.len(), a[2], med(&mut vx.clone()), slow(&vx), vx.len(), 100.0 * (med(&mut vx.clone()) / med(&mut vc.clone()) - 1.0));
         println!("early {} against c0 on {clock}: over {} positions and {} captures each, the far positions' tick differs by {m:+.4} % of a tick of {:.0} (mark {mark} %): {}; positions beyond 3 of their own spread: {}",
             a[2], diffs.len(), arms.len(), base / diffs.len() as f64, if m.abs() > mark { "EARLY" } else { "nothing" }, if flagged.is_empty() { "none".to_string() } else { flagged.join(", ") });
     }

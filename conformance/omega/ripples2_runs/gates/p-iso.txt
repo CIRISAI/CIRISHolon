@@ -1,0 +1,4 @@
+ripples_run: kernel 60a466815a693614..., 650 calls, 66690 records, 0 refused, 0.2 s
+plant run: not replayed (a plant is not a read)
+log sha256 f184f7d17617e89e1ff908890190bdf42107bde67e7cd2e1c4d0ed66a76d42da, kernel sha256 60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9
+G-ISO (planted: W-GAUSS on the l1 norm) RED: g_4 3.912776e0; the plant convicts when RED

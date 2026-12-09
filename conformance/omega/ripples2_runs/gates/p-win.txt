@@ -1,0 +1,7 @@
+ripples_run: kernel 60a466815a693614..., 10368 calls, 1280256 records, 0 refused, 9.3 s
+plant run: not replayed (a plant is not a read)
+log sha256 c31dce55d0810a3c0cd5c2a9719da09147caa7544a5361ca5cdeeb7a8f47f652, kernel sha256 60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9
+G-WIN W-GAUSS (planted: s = 1) RED: A_1 9.494820e-2 against the closed form at s = 0 1.839220e-1: relative 4.838e-1; the plant convicts when RED
+G-WIN W-POISSON (planted: s = 1) RED: A_1 8.731533e-3 against the closed form at s = 0 2.645138e-2: relative 6.699e-1; the plant convicts when RED
+G-WIN W-ROOT (planted: s = 1) RED: A_1 7.010393e-5 against the closed form at s = 0 5.302316e-4: relative 8.678e-1; the plant convicts when RED
+G-WIN W-TOPHAT (planted: s = 1) RED: A_1 6.604600e-1 against the closed form at s = 0 9.290412e-1: relative 2.891e-1; the plant convicts when RED

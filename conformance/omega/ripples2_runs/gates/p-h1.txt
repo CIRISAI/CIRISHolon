@@ -1,0 +1,42 @@
+  G-H1 K1 (a = 1): 1.340676e27 -> 1.341e27 against the printed 1.341e27  ok
+  G-H1 K1 (a = 3.53): 2.518901e27 -> 2.519e27 against the printed 7.136e26  RED
+  G-H1 unturned cover frame (a = 1): 4.493528e53 -> 4.49e53 against the printed 4.49e53  ok
+  G-H1 unturned cover frame (a = 3.53): 1.586215e54 -> 1.59e54 against the printed 1.27e53  RED
+  G-H1 lambda held over M = 1e0 (a = 1): 1.340676e27 -> 1.341e27 against the printed 1.341e27  ok
+  G-H1 lambda held over M = 1e0 (a = 3.53): 2.518901e27 -> 2.519e27 against the printed 7.136e26  RED
+  G-H1 lambda held over M = 3e0 (a = 1): 5.868684e26 -> 5.869e26 against the printed 5.869e26  ok
+  G-H1 lambda held over M = 3e0 (a = 3.53): 1.102626e27 -> 1.103e27 against the printed 3.124e26  RED
+  G-H1 lambda held over M = 9.1e1 (a = 1): 7.586957e25 -> 7.587e25 against the printed 7.587e25  ok
+  G-H1 lambda held over M = 9.1e1 (a = 3.53): 1.425460e26 -> 1.425e26 against the printed 4.038e25  RED
+  G-H1 lambda held over M = 5.206e3 (a = 1): 9.385080e24 -> 9.385e24 against the printed 9.385e24  ok
+  G-H1 lambda held over M = 5.206e3 (a = 3.53): 1.763297e25 -> 1.763e25 against the printed 4.995e24  RED
+  G-H1 lambda held over M = 1e10 (a = 1): 6.703427e21 -> 6.703e21 against the printed 6.703e21  ok
+  G-H1 lambda held over M = 1e10 (a = 3.53): 1.259460e22 -> 1.259e22 against the printed 3.568e21  RED
+  G-H1 lambda held over M = 1e40 (a = 1): 6.703377e6 -> 6.703e6 against the printed 6.703e6  ok
+  G-H1 lambda held over M = 1e40 (a = 3.53): 1.259450e7 -> 1.259e7 against the printed 3.568e6  RED
+  G-H1 frames for the pivot, log2 K1 rounded up (a = 1): 9.100000e1 -> 9.1e1 against the printed 9.1e1  ok
+  G-H1 frames for the pivot (a = 3.53): 9.200000e1 -> 9.2e1 against the printed 9e1  RED
+  G-H1 frames for the sky (a = 1): 1.000000e2 -> 1e2 against the printed 1e2  ok
+  G-H1 frames for the sky (a = 3.53): 1.010000e2 -> 1e2 against the printed 9.9e1  RED
+  G-H1 cover frame at top speed 3 (a = 1): 4.992809e52 -> 4.99e52 against the printed 4.99e52  ok
+  G-H1 the doubling history (a = 1):
+    frame 1: half-width 1.0000e0 comoving (1.0000e0 physical), front m = 1.0000e0 (turn lambda = 0.0000e0), the unturned walk, no wall, reach 1.0000e0
+    frame 2: half-width 2.0000e0 comoving (2.8284e0 physical), front m = 1.0000e0 (turn lambda = 0.0000e0), the unturned walk, no wall, reach 1.7071e0
+    frame 3: half-width 2.7071e0 comoving (4.6888e0 physical), front m = 2.0000e0 (turn lambda = 1.0000e0), wall distance m + 2 = 4.0000e0 <= the half-width, reach 2.8618e0
+    frame 4: half-width 3.8618e0 comoving (7.7236e0 physical), front m = 5.0000e0 (turn lambda = 4.0000e0), wall distance m + 2 = 7.0000e0 <= the half-width, reach 5.3618e0
+    frame 5: half-width 6.3618e0 comoving (1.4225e1 physical), front m = 1.2000e1 (turn lambda = 1.1000e1), wall distance m + 2 = 1.4000e1 <= the half-width, reach 1.0728e1
+    frame 6: half-width 1.1728e1 comoving (2.8729e1 physical), front m = 2.6000e1 (turn lambda = 2.5000e1), wall distance m + 2 = 2.8000e1 <= the half-width, reach 2.1343e1
+    frame 10: half-width 1.7335e2 comoving (5.4819e2 physical), front m = 5.4600e2 (turn lambda = 5.4500e2), wall distance m + 2 = 5.4800e2 <= the half-width, reach 3.4501e2
+    frame 20: half-width 1.7677e5 comoving (7.9056e5 physical), front m = 7.9055e5 (turn lambda = 7.9055e5), wall distance m + 2 = 7.9056e5 <= the half-width, reach 3.5355e5
+    frame 30: half-width 1.8102e8 comoving (9.9146e8 physical), front m = 9.9146e8 (turn lambda = 9.9146e8), wall distance m + 2 = 9.9146e8 <= the half-width, reach 3.6203e8
+    frame 40: half-width 1.8536e11 comoving (1.1723e12 physical), front m = 1.1723e12 (turn lambda = 1.1723e12), wall distance m + 2 = 1.1723e12 <= the half-width, reach 3.7072e11
+    frame 50: half-width 1.8981e14 comoving (1.3422e15 physical), front m = 1.3422e15 (turn lambda = 1.3422e15), wall distance m + 2 = 1.3422e15 <= the half-width, reach 3.7962e14
+    frame 60: half-width 1.9436e17 comoving (1.5055e18 physical), front m = 1.5055e18 (turn lambda = 1.5055e18), wall distance m + 2 = 1.5055e18 <= the half-width, reach 3.8873e17
+    frame 70: half-width 1.9903e20 comoving (1.6652e21 physical), front m = 1.6652e21 (turn lambda = 1.6652e21), wall distance m + 2 = 1.6652e21 <= the half-width, reach 3.9806e20
+    frame 80: half-width 2.0381e23 comoving (1.8229e24 physical), front m = 1.8229e24 (turn lambda = 1.8229e24), wall distance m + 2 = 1.8229e24 <= the half-width, reach 4.0761e23
+    frame 90: half-width 2.0870e26 comoving (1.9799e27 physical), front m = 1.9799e27 (turn lambda = 1.9799e27), wall distance m + 2 = 1.9799e27 <= the half-width, reach 4.1739e26
+    frame 92: half-width 8.3479e26 comoving (8.0070e27 physical), front m = 8.0070e27 (turn lambda = 8.0070e27), wall distance m + 2 = 8.0070e27 <= the half-width, reach 1.6696e27
+    covers the pivot at frame 92, below the unturned 4.494e53: true; the wall distance held at every frame: true  ok
+  G-H1 the doubling history (a = 3.53):
+    covers the pivot at frame 93, below the unturned 1.586e54: true; the wall distance held at every frame: true  ok
+G-H1 (planted: K1 with sqrt(a) in the numerator) RED: the plant convicts when RED

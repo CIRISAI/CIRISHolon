@@ -1,0 +1,105 @@
+ripples_run: kernel 60a466815a693614..., 20158 calls, 2282997 records, 0 refused, 16.9 s
+replay: 20158 calls (19103 batches, 1055 exports), 2282997 records, 0 refused by both, 0 records differ, 0 returns differ: EQUAL
+log sha256 c3ca903de58a9e522c64382a179587121e97c002eceaba9f98f391c554ef65bd, kernel sha256 60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9
+G-KERNEL U(q) GREEN: 64 momenta x 3 orientations, both sources: largest |U_A(q) - U(q)| 4.441e-16 (KTAB), 4.441e-16 (KBLD), bar 1e-14
+G-KERNEL the table GREEN: the lane's KBLD against the exact build: 0 of 432 entries differ; 14 nonzero slots in every frame: true; sum A A^dagger = sum A^dagger A = I exactly: true; the turn clause: 0 of 54 differ (all EXACT)
+  G-MOVER j = 1: p_j 0x3fe684bda12f684b (0.703704) against 0.703704
+  G-MOVER j = 2: p_j 0x3fea835609215c5b (0.828532) against 0.828532
+  G-MOVER j = 3: p_j 0x3feb89f4c9e84d84 (0.860590) against 0.860590
+  G-MOVER j = 4: p_j 0x3febd99a9ae3c538 (0.870313) against 0.870313
+  G-MOVER j = 5: p_j 0x3febf34e51588192 (0.873450) against 0.873450
+G-MOVER GREEN: the mover's leak against 1 - ((3^j + 1)/(2 3^j))^3, j = 1 .. 5: largest difference 1.110e-16, bar 1e-12
+G-WIN W-GAUSS GREEN: the long flat ladder's A_1 1.839220e-1 against the closed form 1.839220e-1: relative 3.018e-16, bar 1e-4
+G-WIN W-POISSON GREEN: the long flat ladder's A_1 2.645138e-2 against the closed form 2.645138e-2: relative 7.607e-15, bar 1e-4
+G-WIN W-ROOT GREEN: the long flat ladder's A_1 5.302316e-4 against the closed form 5.302316e-4: relative 4.554e-13, bar 1e-4
+G-WIN W-TOPHAT GREEN: the long flat ladder's A_1 9.294143e-1 against the closed form 9.290412e-1: relative 4.015e-4, bar 1e-3
+G-WIN W-SHARP: the long ladder's A_1 2.859951e-1; against C-7's in gates1b
+G-ISO W-SHARP GREEN: g_4 3.0448351401 against the referee's (platform) 3.0448351401: relative 2.917e-16 (bar 1e-10); against the printed 3.04: 0.0048 (bar 0.03)
+G-ISO W-GAUSS GREEN: g_4 0.000e0, bar 1e-12
+G-ISO W-POISSON GREEN: g_4 0.000e0, bar 1e-12
+G-ISO W-ROOT GREEN: g_4 0.000e0, bar 1e-12
+G-ISO W-TOPHAT GREEN: g_4 0.000e0, bar 1e-12
+G-LADDER s_pl = 0 per-tier slopes GREEN: s_1 .. s_4 = [-0.0, -0.0, -0.0, -0.0], largest departure from s_pl 0.000e0, bar 1e-12
+G-LADDER W-SHARP s_pl = 0 lane against the referee GREEN: every Delta^2 of 66,690 within 9.790e-16 relative, the readouts within 0.000e0 (bar 1e-10; the referee in platform mode)
+G-LADDER W-SHARP s_pl = 0 against the table GREEN: (a) continuum slope 0.05413 A_1 0.27831 round to the printed 0.054 and 0.278: true; (b) lattice slope 0.05496 A_1 0.27810 within 2e-3 of the continuum (8.32e-4, 2.10e-4): true
+G-LADDER W-GAUSS s_pl = 0 lane against the referee GREEN: every Delta^2 of 66,690 within 1.465e-15 relative, the readouts within 0.000e0 (bar 1e-10; the referee in platform mode)
+G-LADDER W-GAUSS s_pl = 0 against the table GREEN: (a) continuum slope -0.00304 A_1 0.18494 round to the printed -0.003 and 0.1849: true; (b) lattice slope -0.00255 A_1 0.18474 within 2e-3 of the continuum (4.96e-4, 2.04e-4): true
+G-LADDER W-POISSON s_pl = 0 lane against the referee GREEN: every Delta^2 of 66,690 within 1.501e-15 relative, the readouts within 0.000e0 (bar 1e-10; the referee in platform mode)
+G-LADDER W-POISSON s_pl = 0 against the table GREEN: (a) continuum slope -0.00061 A_1 0.02661 round to the printed -0.001 and 0.0266: true; (b) lattice slope 0.00010 A_1 0.02640 within 2e-3 of the continuum (7.13e-4, 2.13e-4): true
+G-LADDER W-ROOT s_pl = 0 lane against the referee GREEN: every Delta^2 of 66,690 within 9.447e-16 relative, the readouts within 0.000e0 (bar 1e-10; the referee in platform mode)
+G-LADDER W-ROOT s_pl = 0 against the table GREEN: (a) continuum slope 1.17325 A_1 0.39700 round to the printed 1.17 and 0.397: true; (b) lattice slope 1.17384 A_1 0.39717 within 2e-3 of the continuum (5.94e-4, 1.67e-4): true
+G-LADDER W-TOPHAT s_pl = 0 lane against the referee GREEN: every Delta^2 of 66,690 within 0.000e0 relative, the readouts within 0.000e0 (bar 1e-10; the referee in platform mode)
+G-LADDER W-TOPHAT s_pl = 0 against the table GREEN: (a) continuum slope -0.00004 A_1 0.92944 round to the printed 0 and 0.929: true; (b) lattice slope -0.00004 A_1 0.92944 within 2e-3 of the continuum (0.00e0, 0.00e0): true
+G-LADDER s_pl = 0.5 per-tier slopes GREEN: s_1 .. s_4 = [0.5, 0.4999999999999998, 0.5, 0.5], largest departure from s_pl 2.220e-16, bar 1e-12
+G-LADDER W-SHARP s_pl = 0.5 lane against the referee GREEN: every Delta^2 of 66,690 within 9.928e-16 relative, the readouts within 0.000e0 (bar 1e-10; the referee in platform mode)
+G-LADDER W-SHARP s_pl = 0.5 against the table GREEN: (a) continuum slope 0.51996 A_1 0.12105 round to the printed 0.52 and 0.121: true; (b) lattice slope 0.52079 A_1 0.12108 within 2e-3 of the continuum (8.32e-4, 2.26e-5): true
+G-LADDER W-GAUSS s_pl = 0.5 lane against the referee GREEN: every Delta^2 of 66,690 within 1.248e-15 relative, the readouts within 0.000e0 (bar 1e-10; the referee in platform mode)
+G-LADDER W-GAUSS s_pl = 0.5 against the table GREEN: (a) continuum slope 0.49138 A_1 0.06249 round to the printed 0.491 and 0.062: true; (b) lattice slope 0.49184 A_1 0.06258 within 2e-3 of the continuum (4.58e-4, 8.67e-5): true
+G-LADDER W-POISSON s_pl = 0.5 lane against the referee GREEN: every Delta^2 of 66,690 within 8.265e-16 relative, the readouts within 0.000e0 (bar 1e-10; the referee in platform mode)
+G-LADDER W-POISSON s_pl = 0.5 against the table GREEN: (a) continuum slope 0.49726 A_1 0.16357 round to the printed 0.497 and 0.164: true; (b) lattice slope 0.49787 A_1 0.16377 within 2e-3 of the continuum (6.10e-4, 1.93e-4): true
+G-LADDER W-ROOT s_pl = 0.5 lane against the referee GREEN: every Delta^2 of 66,690 within 1.029e-15 relative, the readouts within 0.000e0 (bar 1e-10; the referee in platform mode)
+G-LADDER W-ROOT s_pl = 0.5 against the table GREEN: (a) continuum slope 1.28704 A_1 0.43246 round to the printed 1.29 and 0.43: true; (b) lattice slope 1.28759 A_1 0.43262 within 2e-3 of the continuum (5.41e-4, 1.56e-4): true
+G-LADDER W-TOPHAT s_pl = 0.5 lane against the referee GREEN: every Delta^2 of 66,690 within 0.000e0 relative, the readouts within 0.000e0 (bar 1e-10; the referee in platform mode)
+G-LADDER W-TOPHAT s_pl = 0.5 against the table GREEN: (a) continuum slope 0.49978 A_1 0.73164 round to the printed 0.5 and 0.732: true; (b) lattice slope 0.49978 A_1 0.73164 within 2e-3 of the continuum (0.00e0, 0.00e0): true
+G-CONE read frames GREEN: tier j read at frame j under P-TRIPLE: (3^f - 1)/2 >= (3^j - 1)/2 for j = 1 .. 5, EXACT
+G-CONE keys GREEN: key = (rho << 48) | (j << 40) | B with rho < 2^8, j < 2^8, B < 2^40: an injection, every key unique, EXACT (the draws' collision counts are read in gates2)
+  G-H1 K1 (a = 1): 1.340676e27 -> 1.341e27 against the printed 1.341e27  ok
+  G-H1 K1 (a = 3.53): 7.135697e26 -> 7.136e26 against the printed 7.136e26  ok
+  G-H1 unturned cover frame (a = 1): 4.493528e53 -> 4.49e53 against the printed 4.49e53  ok
+  G-H1 unturned cover frame (a = 3.53): 1.272954e53 -> 1.27e53 against the printed 1.27e53  ok
+  G-H1 lambda held over M = 1e0 (a = 1): 1.340676e27 -> 1.341e27 against the printed 1.341e27  ok
+  G-H1 lambda held over M = 1e0 (a = 3.53): 7.135697e26 -> 7.136e26 against the printed 7.136e26  ok
+  G-H1 lambda held over M = 3e0 (a = 1): 5.868684e26 -> 5.869e26 against the printed 5.869e26  ok
+  G-H1 lambda held over M = 3e0 (a = 3.53): 3.123585e26 -> 3.124e26 against the printed 3.124e26  ok
+  G-H1 lambda held over M = 9.1e1 (a = 1): 7.586957e25 -> 7.587e25 against the printed 7.587e25  ok
+  G-H1 lambda held over M = 9.1e1 (a = 3.53): 4.038130e25 -> 4.038e25 against the printed 4.038e25  ok
+  G-H1 lambda held over M = 5.206e3 (a = 1): 9.385080e24 -> 9.385e24 against the printed 9.385e24  ok
+  G-H1 lambda held over M = 5.206e3 (a = 3.53): 4.995174e24 -> 4.995e24 against the printed 4.995e24  ok
+  G-H1 lambda held over M = 1e10 (a = 1): 6.703427e21 -> 6.703e21 against the printed 6.703e21  ok
+  G-H1 lambda held over M = 1e10 (a = 3.53): 3.567874e21 -> 3.568e21 against the printed 3.568e21  ok
+  G-H1 lambda held over M = 1e40 (a = 1): 6.703377e6 -> 6.703e6 against the printed 6.703e6  ok
+  G-H1 lambda held over M = 1e40 (a = 3.53): 3.567847e6 -> 3.568e6 against the printed 3.568e6  ok
+  G-H1 frames for the pivot, log2 K1 rounded up (a = 1): 9.100000e1 -> 9.1e1 against the printed 9.1e1  ok
+  G-H1 frames for the pivot (a = 3.53): 9.000000e1 -> 9e1 against the printed 9e1  ok
+  G-H1 frames for the sky (a = 1): 1.000000e2 -> 1e2 against the printed 1e2  ok
+  G-H1 frames for the sky (a = 3.53): 9.900000e1 -> 9.9e1 against the printed 9.9e1  ok
+  G-H1 cover frame at top speed 3 (a = 1): 4.992809e52 -> 4.99e52 against the printed 4.99e52  ok
+  G-H1 the doubling history (a = 1):
+    frame 1: half-width 1.0000e0 comoving (1.0000e0 physical), front m = 1.0000e0 (turn lambda = 0.0000e0), the unturned walk, no wall, reach 1.0000e0
+    frame 2: half-width 2.0000e0 comoving (2.8284e0 physical), front m = 1.0000e0 (turn lambda = 0.0000e0), the unturned walk, no wall, reach 1.7071e0
+    frame 3: half-width 2.7071e0 comoving (4.6888e0 physical), front m = 2.0000e0 (turn lambda = 1.0000e0), wall distance m + 2 = 4.0000e0 <= the half-width, reach 2.8618e0
+    frame 4: half-width 3.8618e0 comoving (7.7236e0 physical), front m = 5.0000e0 (turn lambda = 4.0000e0), wall distance m + 2 = 7.0000e0 <= the half-width, reach 5.3618e0
+    frame 5: half-width 6.3618e0 comoving (1.4225e1 physical), front m = 1.2000e1 (turn lambda = 1.1000e1), wall distance m + 2 = 1.4000e1 <= the half-width, reach 1.0728e1
+    frame 6: half-width 1.1728e1 comoving (2.8729e1 physical), front m = 2.6000e1 (turn lambda = 2.5000e1), wall distance m + 2 = 2.8000e1 <= the half-width, reach 2.1343e1
+    frame 10: half-width 1.7335e2 comoving (5.4819e2 physical), front m = 5.4600e2 (turn lambda = 5.4500e2), wall distance m + 2 = 5.4800e2 <= the half-width, reach 3.4501e2
+    frame 20: half-width 1.7677e5 comoving (7.9056e5 physical), front m = 7.9055e5 (turn lambda = 7.9055e5), wall distance m + 2 = 7.9056e5 <= the half-width, reach 3.5355e5
+    frame 30: half-width 1.8102e8 comoving (9.9146e8 physical), front m = 9.9146e8 (turn lambda = 9.9146e8), wall distance m + 2 = 9.9146e8 <= the half-width, reach 3.6203e8
+    frame 40: half-width 1.8536e11 comoving (1.1723e12 physical), front m = 1.1723e12 (turn lambda = 1.1723e12), wall distance m + 2 = 1.1723e12 <= the half-width, reach 3.7072e11
+    frame 50: half-width 1.8981e14 comoving (1.3422e15 physical), front m = 1.3422e15 (turn lambda = 1.3422e15), wall distance m + 2 = 1.3422e15 <= the half-width, reach 3.7962e14
+    frame 60: half-width 1.9436e17 comoving (1.5055e18 physical), front m = 1.5055e18 (turn lambda = 1.5055e18), wall distance m + 2 = 1.5055e18 <= the half-width, reach 3.8873e17
+    frame 70: half-width 1.9903e20 comoving (1.6652e21 physical), front m = 1.6652e21 (turn lambda = 1.6652e21), wall distance m + 2 = 1.6652e21 <= the half-width, reach 3.9806e20
+    frame 80: half-width 2.0381e23 comoving (1.8229e24 physical), front m = 1.8229e24 (turn lambda = 1.8229e24), wall distance m + 2 = 1.8229e24 <= the half-width, reach 4.0761e23
+    frame 90: half-width 2.0870e26 comoving (1.9799e27 physical), front m = 1.9799e27 (turn lambda = 1.9799e27), wall distance m + 2 = 1.9799e27 <= the half-width, reach 4.1739e26
+    frame 92: half-width 8.3479e26 comoving (8.0070e27 physical), front m = 8.0070e27 (turn lambda = 8.0070e27), wall distance m + 2 = 8.0070e27 <= the half-width, reach 1.6696e27
+    covers the pivot at frame 92, below the unturned 4.494e53: true; the wall distance held at every frame: true  ok
+  G-H1 the doubling history (a = 3.53):
+    covers the pivot at frame 91, below the unturned 1.273e53: true; the wall distance held at every frame: true  ok
+G-H1 GREEN: the record's arithmetic to the printed figures
+  G-A1 A_s ln 3: 2.305987e-9 -> 2.306e-9 against the printed 2.306e-9  ok
+  G-A1 c_P at p = 7/8: 2.635414e-9 -> 2.64e-9 against the printed 2.64e-9  ok
+  G-A1 c_P at p = 1/6: 1.383592e-8 -> 1.38e-8 against the printed 1.38e-8  ok
+  G-A1 u, smallest: 9.604139e-5 -> 9.6e-5 against the printed 9.6e-5  ok
+  G-A1 u, largest: 1.452009e-4 -> 1.452e-4 against the printed 1.452e-4  ok
+  G-A1 n_r, largest: 5.206089e3 -> 5.206e3 against the printed 5.206e3  ok
+  G-A1 n_r, smallest: 3.443504e3 -> 3.444e3 against the printed 3.444e3  ok
+  G-A1 the read frame log2(K1 / 2) (a = 1): 8.911502e1 -> 8.91e1 against the printed 8.91e1  ok
+  G-A1 the read frame (a = 3.53): 8.820518e1 -> 8.82e1 against the printed 8.82e1  ok
+  G-A1 A_s at n_r = 89.1, smallest: 3.134093e-6 -> 3.1e-6 against the printed 3.1e-6  ok
+  G-A1 A_s at n_r = 89.1, largest: 7.163640e-6 -> 7.2e-6 against the printed 7.2e-6  ok
+  G-A1 P-CLOCK carrier term j = 1: 1.261860e0 -> 1.26e0 against the printed 1.26e0  ok
+  G-A1 P-CLOCK carrier term j = 2: 7.381405e-1 -> 7.4e-1 against the printed 7.4e-1  ok
+  G-A1 P-CLOCK carrier term j = 3: 5.237190e-1 -> 5.2e-1 against the printed 5.2e-1  ok
+  G-A1 P-CLOCK carrier term j = 4: 4.062280e-1 -> 4.1e-1 against the printed 4.1e-1  ok
+  G-A1 pivot tilt 2 / ln K1 (a = 1): 3.201897e-2 -> 3.2e-2 against the printed 3.2e-2  ok
+  G-A1 pivot tilt (a = 3.53): 3.234554e-2 -> 3.23e-2 against the printed 3.23e-2  ok
+G-A1 GREEN: line A's arithmetic to the printed figures

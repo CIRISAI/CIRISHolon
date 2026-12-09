@@ -1,0 +1,4 @@
+ripples_run: kernel 60a466815a693614..., 4 calls, 384 records, 0 refused, 0.0 s
+plant run: not replayed (a plant is not a read)
+log sha256 b4781f6c8d4478980f3e2f400e44cc23d827697b54dcddfca1cf9f0453629850, kernel sha256 60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9
+G-KERNEL (planted: sxd_kernel(1), read through source 1) RED: largest |U_A - U| source 0 4.441e-16, source 1 1.990e0 (bar 1e-14); the plant convicts when RED

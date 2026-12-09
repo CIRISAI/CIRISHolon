@@ -14,6 +14,13 @@ axis, reversible underneath. What a thing is, is how it stands to the read.
 
 **The ground.** The walk; the first frame, the bath the walk starts in; the read, where the two meet.
 
+**The ground's reach.** The walk and the read together compute what quantum mechanics computes, and no more. One thing
+with its frames chosen from outside computes `NC^1`: Barrington's theorem, on the walk's own frames. Two things meeting
+through the read's reversible form compute `BQP`: the read at `pi/4` is a perfect entangler, and with one thing's frames
+the set is dense in `SU(4)` (Brylinski and Brylinski). The read is Born measurement, not postselection, so the walk does
+not reach `PostBQP = PP` (Aaronson). The speed limit bounds any function of `n` cells at `T >= (n^(1/D) - 1)/2` frames.
+Record: `conformance/omega/BARRINGTON_LINE_SUMMARY.md`.
+
 **The forced floors.** They hold for every read of the class, whatever its axis or strength.
 
 | floor | the read, relative to | what falls out | paper today | how it stands |
@@ -52,8 +59,13 @@ strength, the pump's strength and the turn's scale.
   249,363, 0 differing; TS: on its referee). Amendment 5 (each tier's rows on its own certified kernel, bound by
   digest; the order of the read, tier by tier) is committed. Lane R's rows are read (2026-12-08, `tier_R.txt`,
   `08204c7e` on `omega/one-read1-hosts`): 263,315,448 calls, 0 differing from the referee; G4, G4-op and G6 (d)
-  pass; floor 4 rank one on three copies at 16 of 16 points. Owed for A2: WC's rows (after B4's letter), TS's rows
-  (after B5's letter), lane R's row 8 (ii) (after amendment 6's letter), then the stake's branches, read once.
+  pass; floor 4 rank one on three copies at 16 of 16 points. WC's rows are read (2026-12-09, `tier_WC_kind0.txt`,
+  `tier_WC_op.txt`): 40,722,592 and 1,611,966 calls, 0 differing; 24 of 24 and 7 of 7 rows pass; 108 of 108 modes
+  shareable at 18 of 18 points; the upkeep at the record's point `0.07873430594`. Lane R's row 8 (ii) is read
+  (`tier_R_a6.txt`): 47,850,588 calls, 0 differing; a turned axis keeps rank one on 1,296 of 1,296 modes. Amendment 7
+  (2026-12-09) reads TS's rows on its certified kernel once its six kernel gates and nineteen kernel plants are
+  bound, and the branches once no tier can be "not certified"; TS's letter is reported when its device steps end.
+  Owed for A2: TS's binding and its rows, then the stake's branches, read once.
   What it establishes: one
   operation on every floor, by one shared function. What it measures: the read moments at large strength, and how far
   across the class every held mode can be shared. What it does not: one axis and strength for every floor, which is C1.

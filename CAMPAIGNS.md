@@ -199,8 +199,13 @@ The sources are opened in
   is excluded by a binding of its six kernel gates and nineteen kernel plants, and the branches are read once no
   tier can be "not certified". The record is fixed at the binding. TS's letter, (a) or (c), is reported when its
   device steps end and moves no row.
-  Next: lane R's row (ii), running; TS's binding (`one_read1/TS_NOT_D.md`), its check and five plants; TS's rows;
-  then the stake's branches, read once. TSG7's remaining passes run for TS's letter as the card allows.
+  **Lane R's turned-axis row is read** on amendment 6's kernel `c2e47b50` (`90931bb1`; `one_read1/tier_R_a6.txt`): 486
+  sessions and 47,850,588 calls, 0 differing. The read about an axis turned by `1e-3` and by `1e-2`, and a control
+  turned by `1e-2` about another direction, each keep rank one on three copies: one class carries `Gamma` from
+  `0.11519` to `0.12208` on 1,296 of 1,296 modes, and the other two stay at most `4.58e-13`, under the zero bar
+  `1.364e-11`. This is campaign 131's row (ii): turning the read's axis does not break rank one.
+  Next: TS's binding (`one_read1/TS_NOT_D.md`), its check and five plants; TS's rows; then the stake's branches, read
+  once. TSG7's remaining passes run for TS's letter as the card allows.
 - **80. The heavy states from a late start.** Deliverable: the walk started at a bath temperature of `4.8e15` GeV with
   no heavy states present, and the excess it leaves (with campaign 74). The excess is fixed near one-eighth of the
   heavy mass.
@@ -321,7 +326,18 @@ The sources are opened in
   own digest per kernel; it is committed alone on the branch before the gate runs.
   The extension's referee is written and its fragment built into the forked kernel (`d08ca92b`: `c0_x2.wat`,
   233,639 B, 0 imports), with XG1 green on 550 of 550 pins at the first build.
-  Owed: the rest of XG0 to XG9 with their plants and the two lines; the line's place in the tower.
+  **The extension is read** (`conformance/omega/B2X_RESULTS.md` on `kernel/b2x`; rerun by the lead session, every
+  kernel gate and both lines green). Two things travel through the certified kernel's own frame, and the contact's
+  coupling is carried from `0.297123` rad to `pi/4`: at eight widths the extension equals the B2 tier within
+  `4.8e-15`, four of them widths no run had read (LX2-CARRIED). The seven two-thing generators at `pi/4` are exact
+  against B2 on 28 of 28 operator columns, and their distributions equal the B2 tier's and the QVM's on 108 of 108
+  (LX1-THREEWAY-EXACT). Gates XG0 to XG9 green, 11 of 11 gate plants and 2 of 2 line plants caught. The first run's
+  harness classified a different seven states than the contract names and fired the weaker branch; the harness was
+  corrected to the contract's seven and rerun, and only the classifier's field moved. The read was not blind: the
+  earlier campaigns had printed what it must equal. The lead kept B2-BRIDGE amendment 2's split of the baseline.
+  The line's reach is in the tower (`papers/tower/NEW_TOWER.md`, "The ground's reach").
+  Owed: the join of the three forks of the lanes' kernel, where the extension's fragment lands beside lane W and
+  lane D-W and the six sums files' kernel line is rewritten once.
 
 ### Unification and the spectrum
 
@@ -694,7 +710,7 @@ about any sample of material.
   G-DRAW (9 tiers within `2.61` standard errors) and G-BIT (757 pins, 0 differing); the walk's raw digit sums are
   committed alone before any host reads them (`5768bf2f`). G-BIT's plant could not fail on pins that sum `2^10`
   terms: 28 of 256 re-associated groups of four round differently, each under one ulp of the block's sum. Ruling 5,
-  the lead session's (`RIPPLES_LANES_RULING5.md`, `1d9d5e1a`, committed alone), adds the same terms read four at a
+  the lead session's and kept by the lead (`RIPPLES_LANES_RULING5.md`, `1d9d5e1a`, committed alone), adds the same terms read four at a
   time to G-BIT's pins in both stakes, and the plant must convict there; the referee counts 28 of 256 groups in
   RIPPLES-2's tree and 1,197 of 1,440 families in RIPPLES-1 that round differently. RIPPLES-1's gates so far: XC6
   again, G-BIT, G-I, G-AN, G-R, G-R6 and the ladder's nesting green, each with its plant caught, G-PAULI's among
@@ -706,7 +722,7 @@ about any sample of material.
   review (`SPEC_S1X_AMEND9.md`, `71f3c7ad`, from page 1785) and its step 1, the referee and pins, certified
   (`16edcdfc`). Owed: ruling 5's reruns and the reads of RIPPLES-1 and RIPPLES-2; D-W's kernel, device tier and
   letter, then RIPPLES-3's lane reads; the size. RIPPLES-1's long device reads (line P at `L = 1024` and `2048`,
-  `1.7e12` summands; the slab spectra, `8.8e11`; the capacity chains, 29.5 million) are held for the lead's word.
+  `1.7e12` summands; the slab spectra, `8.8e11`; the capacity chains, 29.5 million) are held by the lead's word of 2026-12-09.
 - **134. The first heat, the arms still to run.** FIRST-HEAT-2's remaining arms are read
   (`FIRST_HEAT2_RESULTS_PART2.md`): the walk started at its own first frame gives the record's excess, apart by
   `1.4e-5` and `3.8e-5` against a bar of `1e-3` (A2); the first frame is at `1.72e18` and `9.2e17` GeV (A1); a

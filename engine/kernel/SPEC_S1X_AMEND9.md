@@ -17,7 +17,8 @@ the BARRINGTON extension X2 page 1784, SPEC_TRACE and its neighbour pages 950 to
 0x6F90000`**, a fixed address. On this fork pages 950 to 1784 are unused and zero.
 
 misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-DEVICE-CLASS, M-PROVENANCE-OVERREACH, M-FIRST-VIOLATION-ONLY, M-CONTROL-CANNOT-FAIL,
-M-VOLUME-SCALE, M-HOMOG, M-LOOP-BLIND.
+M-VOLUME-SCALE, M-HOMOG, M-LOOP-BLIND, M-IDLE-CALIBRATED-TIMEOUT.
+- **M-IDLE-CALIBRATED-TIMEOUT.** The scheduler's `--timeout` is a per-job limit, not a sensor (as amendment 7 section 10).
 - **M-PLANT-OBS, M-PLANT-SECTOR.** Every plant of sections 7 and 8 names the script or the staked carrier it is read on and the
   sector where it is nonzero; the stake's plants keep the carriers and sectors the stake gives them.
 - **M-CONTROL-CANNOT-FAIL.** G-BIT-P is a re-association read on pins of block size four (rulings 1 item 2 and 5): a commuted pair

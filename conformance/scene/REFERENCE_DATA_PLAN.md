@@ -9,6 +9,12 @@ streamed and discarded; TeleGeography's 41 KB cable list was read; and a fetch t
 figures rest on four assumed rates, none measured. Free disk on the workstation has since
 fallen to 33 GB (97 % used) from the 48 GB it measured.*
 
+*Stale sizing, noted 2026-12-09: the SAMPLED plan below counts 36 classes from the
+STREETREF-1 draft's design. The twin's class rules give 45 classes, and the draft was
+reviewed REDESIGN (`STREETREF1_REVIEW.md`, section 6). A street campaign samples as that
+review's section 5 says, by the tile's own class; the request counts below are to be
+resized from it.*
+
 *Written 2026-11-11. Sizing and planning only. No dataset file was downloaded, no account
 was created, no long computation was run. Sizes were read from publisher listings, bucket
 indexes, manifests and HTTP HEAD responses on 2026-11-11; each carries its source. Where no

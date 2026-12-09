@@ -25,7 +25,9 @@ the chain in the chip's own time, and each position's cycle counter and global t
 | **Q, anything ahead of the front** | **Q-EARLY** by the staked statistic; Q-NOTHING was predicted | below |
 
 **On the global timer** the same order and pace: rank correlation `0.998` to `1.000`, pace `1.04` to `1.08` ticks a
-site.
+site. A plain tick is `8,192 ns` there (the SM clock held at `1,455 MHz` within a capture), so one site a tick is
+`122,070` sites a second, and a pace of `1.03` to `1.11` ticks a site is about `110,000` to `118,000` sites a second,
+whatever the block's own pace (its settled tick is `14,336`, `20,992` and `27,648 ns` at two, three and four steps).
 
 **Plants on the read.** P16, the onsets of one capture shuffled: rank correlation `0.03`, pace `0.02`, so K-NONE. P17,
 a capture with nothing driven read as a driven arm: no onset, so K-NONE.

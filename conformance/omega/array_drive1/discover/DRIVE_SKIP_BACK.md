@@ -39,7 +39,9 @@ skipped whole path and for the drive at two steps a tick, and at tick 510 for bo
 
 A skip block is the plain walk on every second cell: it crosses in half the ticks by taking half the steps a cell,
 and its tick costs about a plain tick, so it crosses in `0.55` of the undriven cycles where the drive, which takes
-every step, crosses in `0.88`.
+every step, crosses in `0.88`. The global timer's records give the same two ratios, `0.877` and `0.550` (`4.72`, `4.14` and
+`2.60 ms` to arrival; the SM clock held at `1,455 MHz` within a capture), read from the kept timer files with a script
+that is not in the repository.
 
 **Line H, backward: H-RETURN, as predicted** (read after P18 and P19 were caught; the first take read the same
 values before G-E-RETURN had a plant that convicts it). The weight at cell 304 after the last tick:

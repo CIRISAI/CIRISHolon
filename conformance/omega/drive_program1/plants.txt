@@ -1,0 +1,11 @@
+P-G0 -> G0 CONVICTED {"green":false,"imports":1,"validated":true,"isolated":true}
+P-G1 -> G1 CONVICTED {"green":false,"same":4,"of":18,"turns":"fd5df754aa84b738","frames":"3d82ff9fa1bb4e45"}
+P-G2 -> G2 CONVICTED {"green":false,"unitary":128,"of":32960}
+P-G3 -> G3 CONVICTED "RuntimeError: unreachable"
+P-G4 -> G4 CONVICTED {"green":false,"tier":120832,"referee":524288,"of":524288}
+P-G5 -> G5 CONVICTED {"green":false,"lengths":[1,19,91,379,1531,6139],"settings_ok":false,"max":[4,8,5,4],"referee_c_equal":20,"tier_d1_values_right":false}
+P-G6 -> G6 CONVICTED {"green":false,"norm_two":0,"of":32}
+P-G7a -> G7 CONVICTED {"green":false,"beyond":false,"attained":false,"lattice":false,"dil":false,"digests_same":0,"referee":[true,true,true,true]}
+P-G7b -> G7 CONVICTED {"green":false,"beyond":true,"attained":true,"lattice":true,"dil":false,"digests_same":1,"referee":[true,true,true,true]}
+P-G8 -> G8 CONVICTED {"green":false,"equal":3068,"of":32768,"digest_same":false}
+PLANTS NOT CONVICTED: 0 of 10

@@ -16,10 +16,22 @@ Three statements, each short.
                                 on all three directions together, carries the same frame: three
                                 copies of every word along colour's axis.
 
+  * `step_three_keeps_class`    A hop three times as long keeps a site's class: its position
+                                modulo three does not change.
+  * `step_three_is_the_walk_on_a_class`
+                                On each class the hop three times as long is the walk's own hop:
+                                placing the walk on the sites `3 y + r` and hopping `3 z` is hopping
+                                `z` and then placing. Each class of sites carries an exact copy of
+                                the walk.
+  * `classPlace_injective`, `every_site_in_a_class`
+                                The three placings are one to one and together cover every site
+                                once: the classes are the copies, and there are three.
+
 The cut of the beat in time and the tripling of the cells in space are one statement
 (`Drive.driven_frame_scaled_mode`), and its three is the walk's own: three directions, one cell each
 a frame.
 -/
+import CIRISHolon.Drive
 import CIRISHolon.DriveProgram
 import CIRISHolon.OneClass
 
@@ -52,5 +64,46 @@ theorem three_copies {turn : Fin 3 → ℤ → G} (h : Drive.AddsAngles turn) {z
     Drive.frame turn (q₁ + (j : ℤ) * 32) (q₂ + (j : ℤ) * 32) (q₃ + (j : ℤ) * 32)
       = Drive.frame turn q₁ q₂ q₃ :=
   Drive.frame_period_32_mul h p q₁ q₂ q₃ j j j
+
+/-! ### The classes are the copies
+
+On the walk's line (`Drive.Site`: a position and a spin sector), with the hop three times as long. -/
+
+/-- The walk placed on class `r`: the site at `y` goes to `3 y + r`. -/
+def classPlace (r : ℤ) (p : Drive.Site) : Drive.Site := (3 * p.1 + r, p.2)
+
+/-- **A hop three times as long keeps the class.** -/
+theorem step_three_keeps_class (z : ℤ) (p : Drive.Site) :
+    (Drive.shiftFn (3 * z) p).1 % 3 = p.1 % 3 := by
+  obtain ⟨y, s⟩ := p
+  cases s <;> simp only [Drive.shiftFn] <;> omega
+
+/-- **Each class carries the walk.** Hopping `3 z` on the placed walk is placing the walk hopped
+by `z`: on each class of sites the walk with a step of three is the walk itself. -/
+theorem step_three_is_the_walk_on_a_class (z r : ℤ) (p : Drive.Site) :
+    Drive.shiftFn (3 * z) (classPlace r p) = classPlace r (Drive.shiftFn z p) := by
+  obtain ⟨y, s⟩ := p
+  cases s <;> simp only [Drive.shiftFn, classPlace] <;>
+    (refine Prod.ext ?_ rfl; show (_ : ℤ) = _; ring)
+
+/-- A placing loses nothing. -/
+theorem classPlace_injective (r : ℤ) : Function.Injective (classPlace r) := by
+  intro p q h
+  obtain ⟨y, s⟩ := p
+  obtain ⟨y', s'⟩ := q
+  simp only [classPlace, Prod.mk.injEq] at h
+  obtain ⟨h1, h2⟩ := h
+  refine Prod.ext ?_ h2
+  show y = y'
+  omega
+
+/-- **Three classes, and every site is in exactly one.** -/
+theorem every_site_in_a_class (p : Drive.Site) :
+    ∃ q : Drive.Site, classPlace (p.1 % 3) q = p ∧ 0 ≤ p.1 % 3 ∧ p.1 % 3 < 3 := by
+  refine ⟨(p.1 / 3, p.2), ?_, Int.emod_nonneg _ (by norm_num), Int.emod_lt_of_pos _ (by norm_num)⟩
+  obtain ⟨y, s⟩ := p
+  refine Prod.ext ?_ rfl
+  show 3 * (y / 3) + y % 3 = y
+  exact Int.ediv_add_emod y 3
 
 end CIRISHolon.ForcedThree

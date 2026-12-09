@@ -18,8 +18,12 @@ walk's own.
 2. **A step of three cells is a lattice three times finer.** A hop three times as long is the sub-step taken three
    times, and the frame it gives is the frame at mode `3 k` (`Drive.driven_frame_scaled_mode`;
    `ForcedThree.tripled_is_driven`). The keystone's tripled walk `U(3k)` is the walk driven at three.
-3. **On that walk every word has three copies along colour's axis** (`ForcedThree.three_copies`), and one read gives
-   exactly one of the three a mass.
+3. **On that walk the classes are the copies.** A hop three times as long keeps a site's class
+   (`ForcedThree.step_three_keeps_class`), and on each class it is the walk's own hop: placing the walk on the sites
+   `3 y + r` and hopping `3 z` is hopping `z` and then placing (`ForcedThree.step_three_is_the_walk_on_a_class`). The
+   three placings are one to one and cover every site once (`classPlace_injective`, `every_site_in_a_class`). So each
+   class of sites carries an exact copy of the walk, every word has three copies along colour's axis
+   (`ForcedThree.three_copies`), and one read, sitting on one class, gives exactly one of the three a mass.
 
 ## The runs, each staked apart
 

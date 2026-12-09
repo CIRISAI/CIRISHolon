@@ -33,31 +33,38 @@ list because the review text is in no ref, scratch folder or transcript found; t
 
 ## Reviews brought into the record in this pass
 
-Twenty-one review texts were in no git ref. Each is now committed alone, verbatim (recovered texts carry one provenance comment
-line, except the two marked byte-exact).
+Twenty-one review texts were in no git ref. Each was committed alone, then moved alone into
+`conformance/review_ledger/sources/`, verbatim; `sources/README.md` (`bf5db732`) gives each file's origin and sha256. Where a
+provenance comment opens a file it is the only line added; SPEC_S1X's and MOVING-READ-1's are byte-exact. The frozen stakes
+that cite `array_review/`, `orient_review/` or the lost `open2/` paths find these texts in `sources/` under the names below.
 
-| review | committed as | commit | source |
+The FIRST-HEAT-3 stake review also reviewed FIRST-HEAT-2's E2 draft, which sits only on the unpushed branch
+`papers/drafts-2026-12-07`. Its E2 half is withheld from `sources/` by rule. The first commit of the file, `d59d3200`, still
+carries the E2 half in this branch's local history; nothing is pushed. Whether to drop that commit before any push is the
+lead session's call.
+
+| review | in `sources/` | commits (added, moved) | from |
 |---|---|---|---|
-| SPEC_S1X (B1-B5, M1-M9, m1-m9, last check L1-L6) | `engine/kernel/s1x_prefreeze/SPEC_S1X_REVIEW.md` | `65bf3da5` | transcript `agent-as1x-review-67ba956f36c06c1a`: heredoc, sed, append; sha256 `b1e753d8a3233618...`, the digest the reviewer printed (byte-exact) |
-| MOVING-READ-1 (three reads) | `conformance/omega/mread_review/MOVING_READ1_REVIEW.md` | `61a72598` | transcript `agent-amread-review-f4634fff931d8d2a`: Write and two appends (byte-exact by construction) |
-| BARRINGTON-1 | `conformance/omega/barrington1_prefreeze/REVIEW.md` | `232b428b` | transcript `agent-aaf646b8ad962c1c6`, final report 2026-12-04T23:41Z |
-| FIRST-HEAT-3 stake (with FIRST-HEAT-2 E2) | `conformance/omega/first_heat3_prefreeze/STAKE_REVIEW.md` | `d59d3200` | transcript `agent-ae43b921a5a872d5c`, final report 2026-12-07T08:12Z |
-| ARRAY-DRIVE-1 stake | `conformance/omega/array_review/ARRAY_DRIVE1_REVIEW.md` (the path the stake cites) | `325d9670` | transcript `aarray-review`, five heredoc writes |
-| FRAME-ORIENT-1 | `conformance/omega/orient_review/FRAME_ORIENT1_REVIEW.md` | `3133ac58` | transcript `aorient-review` |
-| SIXTEEN-FORCED-1 | `conformance/omega/sixteen_forced1/REVIEW.md` | `73d89cbd` | transcript `a56ed4f2f00b951e4` |
-| KERNEL-READ-2 | `conformance/omega/kernel_read2_prefreeze/REVIEW.md` | `e38093e7` | transcript `ae9f282e3f856ba7d` |
-| RIPPLES-1 (both parts) | `conformance/omega/ripples1_prefreeze/REVIEW.md` | `32059771` | lead session scratch `ripples_review/` |
-| RIPPLES-2 | `conformance/omega/ripples2_prefreeze/REVIEW.md` | `a734e274` | scratch `ripples2_review/` |
-| RIPPLES-3 | `conformance/omega/ripples3_prefreeze/REVIEW.md` | `b5984ad1` | scratch `ripples3_review/` |
-| SPEC_S1X amendment 7 (lanes C, D) | `engine/kernel/s1x_amend7_prefreeze/REVIEW.md` | `165d35f5` | scratch `amend7_review/` |
-| SPEC_TS amendment 1, and its draft as reviewed | `engine/kernel/ts_amend1_prefreeze/` | `1a57ea65`, `8fc8c8cb` | scratch `ts_amend_review/`; `.claude/drafts/ts_tier/` |
-| SPEC_L2 (with its last check) | `engine/kernel/l2_prefreeze/SPEC_L2_REVIEW.md` | `68a9e4c3` | transcript `al2-review-2`: Write and append |
-| SPEC_S1P | `engine/kernel/s1p_prefreeze/REVIEW.md` | `ba7a57d9` | transcript `a135da10babad1762` |
-| SPEC_S1R | `engine/kernel/s1r_prefreeze/REVIEW.md` | `9de3970b` | transcript `aa6b010ea13c16db2` |
-| SPEC_L1 (two rounds and an addendum) | `engine/kernel/l1_prefreeze/REPORT.md`, `REPORT_ADDENDUM.md`, `REPORT2.md` | `7e6b65d2` | transcript `ar-l1-745eb290febe3e56` |
-| SPEC_GOLDWORM | `engine/kernel/goldworm_prefreeze/REVIEW.md` | `47d5320e` | transcript `agoldworm-review-fcf11d34423d6250` |
-| SPEC_WC (two blind reviews, with WORD-COST-1 to -3) | `engine/kernel/wc_prefreeze/REVIEW_1.md`, `REVIEW_2.md` | `8d4a4834` | the UNIFY ledger's recovery (`ledger_b/rev_u/`) |
-| SPEC_WC amendment 3, with the drafts it read | `engine/kernel/wc_amend3_prefreeze/` | `4e4b2d21` | untracked `.claude/drafts/wc_amend3/` |
+| SPEC_S1X (B1-B5, M1-M9, m1-m9, last check L1-L6) | `SPEC_S1X_REVIEW.md` | `65bf3da5`, moved `d966b8a1` | byte-exact: sha256 `b1e753d8a3233618...`, the digest the reviewer printed |
+| MOVING-READ-1 (three reads) | `MOVING_READ1_REVIEW.md` | `61a72598`, `bc64e770` | transcript, Write and two appends |
+| BARRINGTON-1 | `BARRINGTON1_REVIEW.md` | `232b428b`, `f2f95c3d` | transcript, final report |
+| FIRST-HEAT-3 stake (its FIRST-HEAT-3 half) | `FIRST_HEAT3_STAKE_REVIEW.md` | `d59d3200`, trimmed and moved `400def5b` | transcript, final report |
+| ARRAY-DRIVE-1 stake | `ARRAY_DRIVE1_REVIEW.md` | `325d9670`, `835b2026` | transcript, five heredoc writes |
+| FRAME-ORIENT-1 | `FRAME_ORIENT1_REVIEW.md` | `3133ac58`, `74863d33` | transcript |
+| SIXTEEN-FORCED-1 | `SIXTEEN_FORCED1_REVIEW.md` | `73d89cbd`, `0e0f7e59` | transcript |
+| KERNEL-READ-2 | `KERNEL_READ2_REVIEW.md` | `e38093e7`, `d6e4b01f` | transcript |
+| RIPPLES-1 (both parts) | `RIPPLES1_STAKE_REVIEW.md` | `32059771`, `87453ee9` | scratch |
+| RIPPLES-2 | `RIPPLES2_STAKE_REVIEW.md` | `a734e274`, `e28003e9` | scratch |
+| RIPPLES-3 | `RIPPLES3_STAKE_REVIEW.md` | `b5984ad1`, `57f8d8cc` | scratch |
+| SPEC_S1X amendment 7 (lanes C, D) | `SPEC_S1X_AMEND7_REVIEW.md` | `165d35f5`, `1434b24d` | scratch |
+| SPEC_TS amendment 1, and its draft as reviewed | `SPEC_TS_AMEND1_REVIEW.md, SPEC_TS_AMEND1_DRAFT.as_reviewed.md` | `1a57ea65`, `8fc8c8cb`, `bf1ba87e`, `8884f2e5` | scratch; `.claude/drafts/ts_tier/` |
+| SPEC_L2 (with its last check) | `SPEC_L2_REVIEW.md` | `68a9e4c3`, `4bc06e1b` | transcript, Write and append |
+| SPEC_S1P | `SPEC_S1P_REVIEW.md` | `ba7a57d9`, `ff4306b3` | transcript |
+| SPEC_S1R | `SPEC_S1R_REVIEW.md` | `9de3970b`, `623b9c9a` | transcript |
+| SPEC_L1 (two rounds and an addendum) | `SPEC_L1_REVIEW_ROUND1.md, _ROUND1_ADDENDUM.md, _ROUND2.md` | `7e6b65d2`, `fd42be84`, `580fb2dc`, `f6b84e41` | transcript |
+| SPEC_GOLDWORM | `SPEC_GOLDWORM_REVIEW.md` | `47d5320e`, `85cc289f` | transcript |
+| SPEC_WC (two blind reviews, with WORD-COST-1 to -3) | `SPEC_WC_REVIEW_1.md, SPEC_WC_REVIEW_2.md` | `8d4a4834`, `b8c15be9`, `1980fc25` | the UNIFY ledger's recovery |
+| SPEC_WC amendment 3, with the drafts it read | `SPEC_WC_AMEND3_REVIEW.md, SPEC_WC_AMEND3.as_reviewed.md, .before_freeze.md` | `4e4b2d21`, `85ce386f`, `0684327c`, `ad829595` | `.claude/drafts/wc_amend3/` |
 
 Still not found anywhere: DRIFT-1's first review (the record names none); the reviews behind the 15 part-C rows above; any
 review of FRAME-CHECKS-1, -DERIVE-1, -JOIN-1, -SIXTEEN-1, -THIRDS-1, -WORDS-1, HELD-READS-1B, NU-DERIVE-1, KERNEL-READ-1 (the
@@ -75,6 +82,31 @@ out of the repository in any case); ARRAY-DRIVE-1 drafts V3 to V7; the SPEC_WC a
 ## Open items, worst first
 
 Each is one row in its part, with its evidence there.
+
+**The open items that touch the tower's floors and its summary pages:**
+
+- **E, `nu_gaps_prefreeze/REVIEW.md`, items 2a, 5d, 6 and 7.5 (NU-GAPS-1, the lead's).**
+  2a: should an amendment record that the identification `m_light = rho_Lambda^(1/4)` was made at `98cae98`, before the rule,
+  and that `rho_Lambda^(1/4) ~ sqrt(Dm2)` was a known coincidence?
+  5d: for two results of one date within 10 % in precision, must H hold on both (and K need the reference result)?
+  6 (K-R3): is R3's tension (the sum bound or `N_eff` applied to a state the stake says exists) recorded as a K branch of the
+  rule, or does it stay an unmet requirement?
+  7.5: should the stake say that J1's ratio `1.929` sits at the edge of its band, so `m1` spreads 25 % from the walk alone?
+- **E, FIRST-HEAT-3 stake review, FH3-M4 (`FIRST_HEAT3_STAKE.md`:283), and E2-M4 (E2 draft, unpushed branch, l.91-92 and
+  l.196-197) (the lead's).** The frozen stake says B-HOT-QUIET "is true by construction of H0 and S-TH; it is not a hit", and
+  the E2 draft says the same of `E2 = 1` under P-CM. Do these stand under the maximal ("A hit means we were right or we
+  converged ... Never report either as 'not a hit'"), or are they reworded by amendment, e.g. "forced by H0 and S-TH; the run
+  checks the walk's discreteness"? E2's should be settled before its second review and freeze.
+- **C, B2-BRIDGE stake, X1 (needs an amendment; part C, A1).** The frozen hand values `g_S1R(16) = 0.297129`,
+  `g_S1R(512) = 0.054116`, `Delta_g = 0.488269` (`B2_BRIDGE_STAKE.md`:102, 118-123, 187) are `0.297123`, `0.054074`,
+  `0.488276` by `atan(sqrt(3/32))`, `atan(sqrt(3/1024))` and `pi/4` minus the first, as `B2_BRIDGE_RUN.txt`:10, 12, 14 print.
+  The branches grade on the formulas; no read moves. The correspondence is fixed (`848282a5`); the stake needs its amendment.
+- **D, `read1_prefreeze/REVIEW_V1.md`, V1 19 (the lead's).** `holon-closure/src/walk.rs`:1 and :90 say "travel, then read";
+  its `step` (:96-103) and `engine/kernel/src/10_walk.wat` apply the coin (the read) first, then the shift (the travel), and
+  `READ1_STAKE.md` section 17 promised a wording-only fix of the header. `CLAUDE.md` step 4: "A frame is a travel and then a
+  read. Run it as a read and then a travel and you get the mirror walk." Which order do the header, the code and step 4 carry?
+
+**All open items, worst first:**
 
 1. **A, `ONE_READ1_AMEND7_REVIEW.md`, M1-M2 as kept. NEEDS AN AMENDMENT (part A, A1).** Amendment 7 section 2.5: "No row is
    read twice, except under an amendment committed alone that says what was seen." TS's rows were read twice more at
@@ -2319,26 +2351,22 @@ Frozen as `FIRST_HEAT3_STAKE.md` (`9889dcef`). Line refs are `origin/main:confor
 | FH3-N3 | W is a fifth lane of S1X, not an amendment inside the four | APPLIED | l.210 |
 | FH3-N4 | credit Gasperini-Giovannini-Veneziano and Bhattacharya-Mohanty-Nautiyal (from memory) | APPLIED | l.329-333; opened at abstract level after the freeze, `FIRST_HEAT3_STEP2_SOURCES.md` ("no number in the stake moves") |
 
-**E2 half.** E2 is FIRST-HEAT-2's arm E2 (campaign 117, candidate E; omega). Its stake is a draft that was never frozen and never
-committed to `conformance/`. It lives only on the unmerged branch `papers/drafts-2026-12-07` (`07c8ac19`; commit `e1cf541b`), as
-`papers/drafts_open/FIRST_HEAT2_E2_STAKE_DRAFT.md` (344 lines; header "DRAFT, reviewed once (verdict: not ready), review applied;
-needs a second review; not frozen"), beside `FIRST_HEAT2_E2_STAKE_DRAFT.as_reviewed.md`. On main, `RANK_JOIN1_STAKE.md` l.91 cites
-"the sibling draft's P-CM". Which `K_1` holds is campaign 130. Line refs are
-`papers/drafts-2026-12-07:papers/drafts_open/FIRST_HEAT2_E2_STAKE_DRAFT.md`.
+**E2 half.** E2 is FIRST-HEAT-2's arm E2 (campaign 117, candidate E; omega). Its stake is a draft, never frozen and never
+committed to `conformance/`; it sits only on the unpushed branch `papers/drafts-2026-12-07` at
+`papers/drafts_open/FIRST_HEAT2_E2_STAKE_DRAFT.md`, beside its `.as_reviewed.md`. By rule, nothing from that branch is quoted
+here: each row cites the draft by path and line only ("source on the unpushed drafts branch"). On main, `RANK_JOIN1_STAKE.md`
+l.91 refers to the draft. Which `K_1` holds is campaign 130.
 
 | item | the item in one sentence | status | evidence |
 |---|---|---|---|
-| E2-M1 (L158-161) | the overlap limits came from linearising; protection needs `p <= 2.30e-3`; at overlap one half, `E2 = 0.50` | APPLIED | l.200-210; review-change 1, l.307-312 |
-| E2-M2 (L39) | "Sum p K" holds only at `p = 1` | APPLIED | l.44-47 "with `p = 1`: `Sum_j K_j <= ... 1.9545e-3`", with the exact single-washer factor beside it |
-| E2-M3 (L61-63) | C-M contradicts KEYSTONE-1 line N (a physical two-way choice); replace it with Premise P-CM | APPLIED | l.66-76 Premise P-CM; the other side is staked as P-PAIR, with gate G-O4 and its own branch column (review-change 3, l.315-320) |
-| E2-M3b (same item) | no operational definition exists of a read that produces a Majorana (`Delta L = 2`) mass | OPEN, NEEDS A RUN | l.77-78 "Open item, stops the freeze"; l.340-344. Owed: a stake defining a read on the walk that produces a `Delta L = 2` mass, then its run reading that Majorana term, before E2 can freeze |
-| E2-M4 (L150) | `E2 = 1` follows from P-CM by construction; add "it is not a hit" | OPEN, THE LEAD'S | applied at l.91-92 and l.196-197 "E2 = 1 follows from P-CM by construction; it is not a hit". Same question as FH3-M4: does "it is not a hit" stand under the maximal, or is it reworded before E2's second review and freeze (for example "E2 = 1 is forced by P-CM; the run decides only whether the two neutral words share one class")? |
-| E2-M5 | `K_1 = 2.864` was picked silently: print a `K_1 = 0.745` column, or name the lead's decision | APPLIED | l.36-40 "Two columns for every K-dependent number ... Which of the two holds is campaign 130; this stake reads both"; l.228-232. The editor's disagreement (`m*` is not K-dependent) is written at l.326-328 |
-| E2-N1 | KEYSTONE's `0.667` meV against `m_D^2/M = 0.583` meV must be accounted for | APPLIED | l.98-103 (`0.667` is MASSES1's seesaw at `M* = 1.35e16` with `R_kappa = 0.824`; ratio `1.145`); the open heavy-mass question is named |
-| E2-N2 | add Nardi-Nir-Roulet-Racker, Abada et al. and Vives | APPLIED | l.282-284 (from memory, to be read) |
-
-E2's verdict "not ready" stands on its record. The draft names a second review as owed (l.344), and scheduling it is the lead's
-call. That second review is not an item of this review.
+| E2-M1 (L158-161) | the overlap limits came from linearising; protection needs `p <= 2.30e-3`; at overlap one half, `E2 = 0.50` | APPLIED | source on the unpushed drafts branch, l.200-210, l.307-312 |
+| E2-M2 (L39) | "Sum p K" holds only at `p = 1` | APPLIED | source on the unpushed drafts branch, l.44-47 |
+| E2-M3 (L61-63) | C-M contradicts KEYSTONE-1 line N (a physical two-way choice); replace it with Premise P-CM | APPLIED | source on the unpushed drafts branch, l.66-76, l.315-320 |
+| E2-M3b (same item) | no operational definition exists of a read that produces a Majorana (`Delta L = 2`) mass | OPEN, NEEDS A RUN | source on the unpushed drafts branch, l.77-78, l.340-344. Owed: a stake that defines a read on the walk producing a `Delta L = 2` mass, then the run that reads the Majorana term |
+| E2-M4 (L150) | `E2 = 1` follows from P-CM by construction; add "it is not a hit" | OPEN, THE LEAD'S | source on the unpushed drafts branch, l.91-92, l.196-197. The draft carries the reviewer's wording. Same question as FH3-M4: does "it is not a hit" stand under the maximal, or is it reworded before E2's second review and freeze? |
+| E2-M5 | `K_1 = 2.864` was picked silently: print a `K_1 = 0.745` column, or name the lead's decision | APPLIED | source on the unpushed drafts branch, l.36-40, l.228-232, l.326-328 |
+| E2-N1 | KEYSTONE's `0.667` meV against `m_D^2/M = 0.583` meV must be accounted for | APPLIED | source on the unpushed drafts branch, l.98-103 |
+| E2-N2 | add Nardi-Nir-Roulet-Racker, Abada et al. and Vives | APPLIED | source on the unpushed drafts branch, l.282-284 |
 
 ### `first_heat3_prefreeze/AMEND1_REVIEW.md` (FIRST-HEAT-3 half) — main, and `kernel/lane-w`: byte-identical
 Reviewed: `FIRST_HEAT3_AMEND1.md` draft `470ed653` (`AMEND1_DRAFT_as_reviewed.md`); frozen `FIRST_HEAT3_AMEND1.md` on main. Verdict:

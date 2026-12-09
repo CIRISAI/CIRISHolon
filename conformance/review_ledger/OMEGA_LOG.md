@@ -14,5 +14,10 @@
   (FIRST_HEAT1_AMEND1_RESULTS cites campaign 117's frozen read), `f308fb0c` (draw.js header comment).
 - 2026-12-09. Ledger `OMEGA.md`: 94 reviews, 1,499 items: 1,403 APPLIED, 33 MOOT, 7 OPEN FIXED NOW, 26 OPEN NEEDS AN AMENDMENT,
   9 OPEN NEEDS A RUN, 21 OPEN THE LEAD'S. No run, no build, no GPU.
+- 2026-12-09. On the lead session's rules: the 21 recovered reviews moved one per commit into
+  `conformance/review_ledger/sources/` (`400def5b` to `ad829595`), with an index of origins and sha256 (`bf5db732`). The
+  FIRST-HEAT-3 stake review keeps its FIRST-HEAT-3 half only: the E2 half reviews a draft on the unpushed drafts branch and is
+  withheld (`d59d3200` still holds it in local history). The E2 rows cite that draft by path and line, with no quotation.
+  The open list now leads with the items that touch the tower's floors and summary pages. Nothing pushed or fetched.
 
 LINE STATUS: DONE

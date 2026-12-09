@@ -1,0 +1,29 @@
+=== B2-BRIDGE Rust Referee & QVM Driver ===
+GATE B1 (Rust S1 dyadic tie): GREEN | box0_f64=dd1a5c1010944ea5 box1_f64=5a2b7a812f5b86a5 box0_i32=174a7983d35ea906 | P-B1=CONVICTED
+GATE B2 (Rust S1R pins computed for T=16,128,512,4096): GREEN | P-B2(place=0!=place=15)=CONVICTED
+GATE B3 (B2 G0 pins computed: 19 digests): READY FOR WASM
+GATE B4 (QVM self-consistency & stabrank): GREEN (cliff=6.661e-16, magic=2.887e-15, exact_cyc=true, stab=true) | P-B4=CONVICTED (CxP=0.5000, SP=1.0000, MSC=0.3536, MG=0.6036, stab_rej=true)
+GATE B5 (Fourier sign & unitarity): GREEN (unitary=true, id_err=0.000e0, a_err=1.531e-17) | P-B5=CONVICTED (rev_x_err=0.765367)
+GATE B6 (S1R axis & Kraus sanity): GREEN (norm=1.110e-16, rot=1.110e-16, kraus=1.110e-16) | P-B6=CONVICTED (e3_err=0.148461)
+LINE PLANTS: PL1=CONVICTED (err=0.765367, stab_flip=true) | PL2=CONVICTED (chan_err=0.171428, cmax=0.000e0) | PL3=CONVICTED (|+0>_X=0.2500, |++>_Y=0.2500)
+LINE L1: L1-THREEWAY-EXACT | exact_32768=32768/32768 | max_S1_B2=8.882e-16 | max_B2_QVM=2.220e-16 | magic_exact_cyc=true | stabrank=7/7
+  L2 T=  16: e=0.82857143 g_meas=0.29712252 g_th=0.29712252 |dg|=8.771e-15 chan_err=9.960e-15 m=3 C_max=0.559883 max_W_err=0.105920 (bar=0.148561)
+  L2 T= 128: e=0.97683398 g_meas=0.10783326 g_th=0.10783326 |dg|=1.053e-14 chan_err=1.449e-15 m=7 C_max=0.213999 max_W_err=0.030564 (bar=0.053917)
+  L2 T= 512: e=0.99415774 g_meas=0.05407382 g_th=0.05407382 |dg|=2.758e-14 chan_err=4.879e-16 m=15 C_max=0.107937 max_W_err=0.025708 (bar=0.027037)
+  L2 T=4096: e=0.99926785 g_meas=0.01913430 g_th=0.01913430 |dg|=9.158e-14 chan_err=1.431e-16 m=41 C_max=0.038259 max_W_err=0.000892 (bar=0.009567)
+LINE L2: L2-DERIVED-AND-GAP | g_max(T=16)=0.297123 rad | Delta_g(pi/4 - g_max)=0.488276 rad (h_max=3/16 vs h_pi4=2.0)
+LINE L3: L3-EXTENSION-NAMED-AND-QVM-MATCH | 108_2q_max=3.331e-16 | wy_exact_cyc=true | stabrank=7/7 | wx_refused=(true,true) | nand1_max=2.887e-15 (exact_cyc=true) | nand2_max=1.354e-14
+Wrote B2-BRIDGE pins to /tmp/b2_bridge_pins_2564179.json
+
+GATE B0 (baseline 25/25 SHA-256, B2 isolated, S1/S1R/S1P/S2/S3/S4/L1 gates): GREEN | P-B0=CONVICTED
+GATE B1 (kernel.wasm S1 vs Walk3 & XC3/16): GREEN (col0=dd1a5c1010944ea5 col1=5a2b7a812f5b86a5 i32=174a7983d35ea906) | P-B1=CONVICTED
+GATE B2 (kernel.wasm S1R 8/8 FLAV1R digests): GREEN | r1_init(2,15,0)==0: true | P-B2=CONVICTED
+GATE B3 (isolated b2.wasm 19/19 digests): GREEN | P-B3=CONVICTED
+LINE L1 (kernel.wasm S1 direct Fourier vs B2/QVM 28/28): max_err=8.882e-16 (<= 1e-12: true)
+  WASM S1R T=16: e_meas=0.82857143 g_meas=0.29712252 |dg_th|=8.771e-15 |dg_ref|=0.000e+0
+  WASM S1R T=128: e_meas=0.97683398 g_meas=0.10783326 |dg_th|=1.053e-14 |dg_ref|=0.000e+0
+  WASM S1R T=512: e_meas=0.99415774 g_meas=0.05407382 |dg_th|=2.758e-14 |dg_ref|=0.000e+0
+  WASM S1R T=4096: e_meas=0.99926785 g_meas=0.01913430 |dg_th|=9.158e-14 |dg_ref|=0.000e+0
+LINE L2 (kernel.wasm S1R direct coupling): max_|dg|=9.158e-14 (<= 1e-11: true), r1_init(2,15,0)==0: true
+LINE L3 (kernel.wasm S0-S4 export audit): 101 exports, two-spinor B2 export present=false -> K-GEN names {E-SHIFT, E-BATH, E-COUP}
+B2-BRIDGE WASM+RUST+QVM THREE-WAY READ: ALL GREEN

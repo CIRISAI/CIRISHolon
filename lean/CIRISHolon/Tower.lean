@@ -31,6 +31,7 @@ import CIRISHolon.StraightLine
 import CIRISHolon.OffsetWalk
 import CIRISHolon.Forced
 import CIRISHolon.Ripples
+import CIRISHolon.ReadEdges
 
 namespace CIRISHolon.Tower
 
@@ -150,6 +151,17 @@ theorem eight_return_times :
     Proofs: `StraightLine.step7_returns`, `step8_speeds`. -/
 theorem what_comes_back : Step7 ∧ Step8 := ⟨step7_returns, step8_speeds⟩
 
+/-- **Floor 1e. The walk's own velocity never beats light.** The three components of
+    the velocity, each the slope of the frame's phase, have squares summing to at most
+    one. Where one cosine vanishes the wave moves along that axis at `|c_a c_b|`; where
+    two vanish it is at rest.
+    Proofs: `StraightLine.walk_speed_le_one`, `StraightLine.period_four_speed`. -/
+theorem walk_speed (k : Axis → ℝ)
+    (h : (cos (k 0) * cos (k 1) * cos (k 2)) ^ 2 ≠ 1) :
+    vel (k 0) (cos (k 1) * cos (k 2)) ^ 2 + vel (k 1) (cos (k 0) * cos (k 2)) ^ 2
+      + vel (k 2) (cos (k 0) * cos (k 1)) ^ 2 ≤ 1 :=
+  walk_speed_le_one k h
+
 /-! ## Floor 2. The read relative to the beat: charge in thirds
 
 Picture: three-phase power. Three wires, each a third of a turn behind the last.
@@ -177,17 +189,33 @@ theorem thirds (k : Axis → ℝ) (hk : Phi k ≠ 0) :
 theorem beat_and_thirds : Step2 ∧ Step3 ∧ Step9 :=
   ⟨step2_three_frames_one_beat, step3_thirds, step9_charge_between_reads⟩
 
+/-- **Floor 2c. Charge is where in the beat a word is read.** For every momentum
+    that turns, a word's charge is its beat bit plus the share its group holds at the
+    word's read place, minus one beat.
+    Proof: `StraightLine.charge_is_read_place`. -/
+theorem charge_is_where_read (k : Axis → ℝ) (hk : Phi k ≠ 0) (w : Word) :
+    (charge6 w : ℝ) = 6 * ((w.2.2.2.1.toNat : ℝ) + orbitShare k (5 * stepCount w) - 1) :=
+  charge_is_read_place k hk w
+
 /-! ## Floor 3. The read relative to the closed group: colour
 
 Picture: three friends who each carry part of a load. Weigh the three together and
-the load is exactly a third of the whole. Weigh one alone and it is a half, or a
-half, or nothing. -/
+the load is exactly a third of the whole. For a held pattern on the walk's grid, or
+at the six corners whose groups have three members, weighing one alone never gives a
+third. -/
 
-/-- **Floor 3. Thirds at every corner that turns, and never in a lone word.** At
-    seven of the walk's eight corners the three colours read together hold exactly
-    `1/3` and `2/3`. Read alone, the three one-`π` corners hold `1/2`, `1/2` and
-    `0`. The closed group is the object.
-    Proofs: `Forced.corner_thirds`, `Forced.corner_alone`. -/
+/-- **Floor 3. Thirds in the closed group.** At seven of the walk's eight corners
+    the three colours read together hold exactly `1/3` and `2/3`. Read alone, the
+    three one-`π` corners hold `1/2`, `1/2` and `0`. The closed group of three holds
+    exact thirds at every momentum that turns (`orbitShare_five`). Over free modes,
+    a lone word holds a third on the surface of `lone_third_iff`, which contains the
+    diagonal the colour turn fixes and off-diagonal free modes such as `(0, 0, π/2)`
+    (`lone_third_off_diagonal`), which is not held (`HeldPatterns.kHalf_not_held`).
+    Over the 108 held patterns the diagonal read holds on the walk's grid, 0 of 108
+    hold `1/3` at a word (`HeldPatterns.held_no_lone_third`), and every one of the
+    36 groups of three holds exact thirds (`HeldPatterns.held_group_thirds`).
+    Proofs: `Forced.corner_thirds`, `Forced.corner_alone`,
+    `HeldPatterns.held_patterns_thirds`. -/
 theorem colour :
     (∀ n : Axis → Bool, Forced.pis n ≠ 0 →
       orbitShare (Forced.corner n) 5 = 1 / 3 ∧ orbitShare (Forced.corner n) 10 = 2 / 3) ∧
@@ -195,6 +223,29 @@ theorem colour :
       share (Forced.corner (Forced.oneAt 1)) 5 = 1 / 2 ∧
       share (Forced.corner (Forced.oneAt 2)) 5 = 0) :=
   ⟨Forced.corner_thirds, Forced.corner_alone⟩
+
+/-- **Floor 3b. Where a lone word holds a third.** Over free modes, after one frame
+    a lone word holds exactly a third on the surface
+    `2a₀ + 2a₁ - 4a₂ + 2d₂ - d₀ - d₁ = 0` (`a_i = 1 - cos k_i`, `d_i = 1 - cos 2k_i`),
+    which contains the diagonal the colour turn fixes (including the all-`π` corner)
+    and off-diagonal free modes such as `(0, 0, π/2)` (`lone_third_off_diagonal`).
+    The corners with one or two `π`s, whose groups have three members, lie off it,
+    and none of the 108 held patterns on the walk's grid lies on it
+    (`HeldPatterns.held_no_lone_third`).
+    Proofs: `StraightLine.lone_third_iff`, `StraightLine.sigma_fixed_lone_third`,
+    `StraightLine.lone_third_off_diagonal`, `Forced.all_pi_lone_third`,
+    `Forced.corner_alone_two_pi`, `Forced.corner_alone_all`,
+    `HeldPatterns.held_no_lone_third`. -/
+theorem lone_word (k : Axis → ℝ) (hk : Phi k ≠ 0) :
+    (share k 5 = 1 / 3 ↔
+      2 * (1 - cos (k 0)) + 2 * (1 - cos (k 1)) - 4 * (1 - cos (k 2))
+        + 2 * (1 - cos (2 * k 2)) - (1 - cos (2 * k 0)) - (1 - cos (2 * k 1)) = 0) ∧
+    (sigma k = k → share k 5 = 1 / 3) ∧
+    share (Forced.corner fun _ => true) 5 = 1 / 3 ∧
+    (∀ n : Axis → Bool, Forced.pis n = 1 ∨ Forced.pis n = 2 →
+      share (Forced.corner n) 5 ≠ 1 / 3) :=
+  ⟨lone_third_iff k hk, fun h => sigma_fixed_lone_third k h hk, Forced.all_pi_lone_third,
+    Forced.corner_alone_all⟩
 
 /-! ## Floor 4. The read relative to the node it meets: the sixteen
 
@@ -226,6 +277,28 @@ theorem sixteen_reading_forced :
       bs = Forced.forcedL Forced.table) :=
   ⟨step6_sixteen, Forced.forced_iff, Forced.reading_forced⟩
 
+/-- **Floor 4c. The sixteen is one Standard Model generation, and squared charge
+    gives `16/3`.** The forced reading gives exactly a generation's weak isospins and
+    hypercharges, written by hand from the textbook table, and it is the only reading
+    that does. The three encodings of the sixteen (the allowed words, the forced
+    states, the hand table of `Locks`) carry one multiset of charges. Summed squared
+    charge, in units of `1/36`, is `192` for the sixteen and `36` for the proton: the
+    sixteen is `16/3` of the proton, the dark ratio.
+    Proofs: `Forced.forced_is_generation`, `Forced.reading_forced_sm`,
+    `Forced.sixteen_encodings_agree`, `Forced.squared_charge`. -/
+theorem sixteen_is_a_generation :
+    (Forced.qnList (Forced.forcedL Forced.table) : Multiset (ℤ × ℤ)) = Forced.smGen ∧
+    (∀ bs : List Bool, bs.length = 16 →
+      (Forced.qnList bs : Multiset (ℤ × ℤ)) = Forced.smGen → bs = Forced.forcedL Forced.table) ∧
+    ((Finset.univ.filter (fun w : Word => Allowed w)).val.map fun w => (charge6 w : ℚ) / 6)
+      = (Forced.locksCharges : Multiset ℚ) ∧
+    ((∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), charge6 w ^ 2) = 192 ∧
+      charge6 (Forced.up 0) ^ 2 + charge6 (Forced.up 1) ^ 2 + charge6 (Forced.down 2) ^ 2 = 36 ∧
+      charge6 (Forced.up 0) ^ 2 + charge6 (Forced.down 1) ^ 2 + charge6 (Forced.down 2) ^ 2 = 24) ∧
+    (192 : ℚ) / 36 = 16 / 3 :=
+  ⟨Forced.forced_is_generation, Forced.reading_forced_sm, Forced.sixteen_encodings_agree,
+    Forced.squared_charge, Forced.dark_ratio_and_neutron.1⟩
+
 /-! ## Floor 5. The read relative to the travel's order: antimatter
 
 Picture: film one frame and play it backward. Forward, the frame is a travel and
@@ -252,6 +325,13 @@ theorem antimatter_order :
       theta F⁻¹ = F → theta U⁻¹ = U → theta (U * F)⁻¹ = F * U) :=
   ⟨fun n e T T' hT v w => Read.read_order_adj n e T T' hT v w,
     fun theta F U hF hU => Locks.antiparticle_frame theta F U hF hU⟩
+
+/-- **Floor 5c. The antimatter order needs the axis in the real plane.** The axis's
+    matrix `n · σ` is fixed by conjugation exactly when `n_y = 0`.
+    Proof: `ReadEdges.conj_pauli_iff`. -/
+theorem antimatter_axis (n : Read.Vec) :
+    (ReadEdges.pauli n).map star = ReadEdges.pauli n ↔ n 1 = 0 :=
+  ReadEdges.conj_pauli_iff n
 
 /-! ## Floor 6. The read relative to the other sector: matter over antimatter
 
@@ -303,6 +383,22 @@ theorem three_families :
   ⟨fun cls c0 S hS n e c hc ψ hψ => OneClass.one_class_the_read cls c0 S hS n e c hc ψ hψ,
     OneClass.plane_in_one_class, Locks.J_is_read, Locks.J_sq⟩
 
+/-- **Floor 7b. Rank one on every class.** On the read's class `l` the rate matrix
+    on the three copies is `(Γ/3) ω^(l(a-b))`. For every `l` and every `Γ ≠ 0` it has
+    rank exactly one, its one nonzero rate `Γ` on the class vector; on the read's own
+    class it is `Γ/3` times the all-ones matrix. The plane's offsets are read off the
+    walk's frame.
+    Proofs: `Locks.rate_rank_one`, `Locks.rate_class_vector`, `Locks.rate_zero`,
+    `OneClass.plane_in_one_class_from_frame`. -/
+theorem rank_one_every_class (Γ : ℂ) (hΓ : Γ ≠ 0) (l : ℕ) :
+    (Locks.rate Γ l).rank = 1 ∧
+    (Locks.rate Γ l).mulVec (fun a => Locks.omega ^ (l * a.val))
+      = (fun a => Γ * Locks.omega ^ (l * a.val)) ∧
+    Locks.rate Γ 0 = (fun a b => Γ / 3 * ((Locks.J a b : ℚ) : ℂ)) ∧
+    (∀ r : Fin 3, OneClass.planeOffsets r = [0, 3, 6, 12, 15]) :=
+  ⟨Locks.rate_rank_one Γ hΓ l, Locks.rate_class_vector Γ l, Locks.rate_zero Γ,
+    OneClass.plane_in_one_class_from_frame.1⟩
+
 /-! ## Floor 8. The read relative to the cut it reads from: our world
 
 Picture: the same dance, counted in more and smaller steps. Every way of cutting
@@ -336,6 +432,26 @@ theorem costs_nothing (n : Read.Vec) (e : ℝ) (he : e ≠ 1) (v : Read.Vec) :
     (Read.read n e v = v ↔ ∀ i, v i = Read.dot n v * n i) ∧
     Phi (Forced.corner fun _ => false) = 0 :=
   ⟨Read.read_fixes_iff n e he v, Forced.origin_no_turn⟩
+
+/-- **Floor 9b. The turn vanishes at the origin and nowhere else; a mode is left
+    alone exactly when its turn closes.** The whole turn of a beat is zero exactly
+    where every cosine is one. A read about an axis not along the turn's gives back
+    its axis after a turn by `θ` exactly when `θ` is a whole number of turns.
+    Proofs: `StraightLine.Phi_eq_zero_iff`, `ReadEdges.read_rot_fixed_iff`. -/
+theorem left_alone_exactly (k : Axis → ℝ) (n : Read.Vec) (hn : Read.dot n n = 1)
+    (h2 : n 2 ^ 2 < 1) (e θ : ℝ) :
+    (Phi k = 0 ↔ ∀ a, cos (k a) = 1) ∧
+    (Read.read n e (ReadEdges.rotZ θ n) = n ↔ ∃ m : ℤ, (m : ℝ) * (2 * π) = θ) :=
+  ⟨Phi_eq_zero_iff k, ReadEdges.read_rot_fixed_iff n hn h2 e θ⟩
+
+/-- **Floor 9c. Exactly one momentum left alone.** With the beat's turn `δ Φ(k)` and
+    `30 δ < 2π`, the read about an inclined axis gives back its axis exactly at the
+    origin of the zone; anywhere else, with `e² < 1`, it shrinks it.
+    Proofs: `ReadEdges.left_alone_iff_origin`, `ReadEdges.read_rot_shrinks`. -/
+theorem one_momentum_left_alone (n : Read.Vec) (hn : Read.dot n n = 1) (h2 : n 2 ^ 2 < 1)
+    (e δ : ℝ) (hδ : 0 < δ) (hδ' : δ * 30 < 2 * π) (k : Axis → ℝ) :
+    Read.read n e (ReadEdges.rotZ (δ * Phi k) n) = n ↔ ∀ a, cos (k a) = 1 :=
+  ReadEdges.left_alone_iff_origin n hn h2 e δ hδ hδ' k
 
 /-! ## The ripples: what the first frame owes the sky (campaign 122)
 

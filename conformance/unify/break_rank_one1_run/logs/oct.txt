@@ -1,0 +1,17 @@
+grace-sched: 003158-dc03c0 queued: holon:c131 oct, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 003158-dc03c0 running (cap 5.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/wt-br1/conformance/unify/break_rank_one1_run/run.sh oct /home/emoore/CIRISHolon/.claude/tgt-br1/release/examples/br1ref /home/emoore/CIRISHolon/.claude/br1_d
+digest 668aeb8aa13153a7683ee4dc68023d22d879c1e685eab25790fee52a6d4230fc  br1_host.mjs
+digest ce93adcee940dda89e36ceec2a69a739daed45d7f90212992dd7d6b068cea5be  mr1_run.mjs
+digest 6e83934a1fb0c82e52572140909dfb31a3201d021282488598ba3eb85d090481  kernel.wasm
+br1ref built from br1ref.rs sha256 58ae47ebd30e3e641930f33f0123e8dfa80b00fcfba155271ad9cc7dfa889b33 (49f61e95); binary sha256 ee82a41f8477b50f99ebb73103ad54b3839c01d26198df6a89466eb870ea69c8
+G-OCT oct L = 12: 1296 modes; read class (2 sigma_0 mod 3) = 0
+  bin cos^2 = 0.333333333, angle = 3.141592654 (pi = 3.141592654): 1296 modes
+br1ref emitd: 1296 modes, sigma2 0
+mr1_run: 3888 of 3888 records answered on /home/emoore/CIRISHolon/.claude/wt-br1/conformance/unify/break_rank_one1_run/tools/kernel.wasm
+br1ref emitd: 1296 modes, sigma2 0
+mr1_run: 3888 of 3888 records answered on /home/emoore/CIRISHolon/.claude/wt-br1/conformance/unify/break_rank_one1_run/tools/kernel.wasm
+G-OCT histogram: 1 bin(s): bin cos^2 = 0.333333333, angle = 3.141592654 (pi = 3.141592654): 1296 modes -> one bin (1/3, pi)
+G-OCT ell: 1296 of 1296 modes with the read class within z_R relative of 1.197917e-1 and the others within z_R; largest relative miss 8.109e-16, largest other 1.310e-32
+G-OCT plant (diluted read): 0 of 1296 modes pass the ell check; largest relative miss 8.841e-1 -> CONVICTED
+G-OCT GREEN
+grace-sched: 003158-dc03c0 done: rc 0, 9 s, need 0.06 GB (memory.peak 0.09, estimate 4)

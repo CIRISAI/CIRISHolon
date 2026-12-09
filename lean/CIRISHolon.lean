@@ -40,6 +40,12 @@ import CIRISHolon.ChipLimits
 import CIRISHolon.OffsetWalk
 import CIRISHolon.Forced
 import CIRISHolon.Read
+import CIRISHolon.ReadAny
 import CIRISHolon.OneClass
 import CIRISHolon.Ripples
+import CIRISHolon.ReadEdges
+import CIRISHolon.Antiparticle
+import CIRISHolon.HeldPatterns
+import CIRISHolon.Periods
+import CIRISHolon.OrderBlind
 import CIRISHolon.Tower

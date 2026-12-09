@@ -1,0 +1,50 @@
+DRIFT-2 plants threads 8 ring 2048 cells grid 64 frames 63 lattice 32 seeds 64 evals 2000
+PLANT 1 flat-sign-dropped CONVICTED by G-GP (read 49191 bad 12302: failing points 12288 [flat_2 k=-3.140826 d=6.7e-1; flat_2 k=-3.139292 d=6.7e-1; flat_2 k=-3.137758 d=6.7e-1; flat_2 k=-3.136224 d=6.7e-1; flat_2 k=-3.134690 d=6.7e-1; flat_2 k=-3.133156 d=6.7e-1; flat_2 k=-3.131622 d=6.7e-1; flat_2 k=-3.130088 d=6.7e-1; flat_2 k=-3.128554 d=6.7e-1; flat_2 k=-3.127020 d=6.7e-1; flat_2 k=-3.125486 d=6.7e-1; flat_2 k=-3.123952 d=6.7e-1]; closed form against sum 3.092e0; |g(0)|,|g(pi)| 1.959e-15; |int_0^pi g'| 2.069e-15; flat Taylor 3.395e0; gamma_R(1,2,4,8) = 2.000000, 2.666667, 3.657143, 5.092152)
+BRANCH plants: every plant convicted by its named check
+seconds 0.0
+PEAK resident memory of this run: 5292 kB
+DRIFT-2 plants threads 8 ring 2048 cells grid 64 frames 63 lattice 32 seeds 64 evals 2000
+PLANT 2 gamma-2R CONVICTED by G-GP (read 49191 bad 15964: failing points 15964 [flat_1 k=-3.140826 d=1.0e0; flat_1 k=-3.139292 d=1.0e0; flat_1 k=-3.137758 d=1.0e0; flat_1 k=-3.136224 d=1.0e0; flat_1 k=-3.134690 d=1.0e0; flat_1 k=-3.133156 d=1.0e0; flat_1 k=-3.131622 d=1.0e0; flat_1 k=-3.130088 d=1.0e0; flat_1 k=-3.128554 d=1.0e0; flat_1 k=-3.127020 d=1.0e0; flat_1 k=-3.125486 d=1.0e0; flat_1 k=-3.123952 d=1.0e0]; closed form against sum 5.072e0; |g(0)|,|g(pi)| 1.959e-15; |int_0^pi g'| 2.069e-15; flat Taylor 3.331e-16; gamma_R(1,2,4,8) = 1.000000, 0.666667, 0.228571, 0.019891)
+BRANCH plants: every plant convicted by its named check
+seconds 0.0
+PEAK resident memory of this run: 5732 kB
+DRIFT-2 plants threads 8 ring 2048 cells grid 64 frames 63 lattice 32 seeds 64 evals 2000
+PLANT 3 extra-on-axis-a+1 CONVICTED by G-REP (read 25272 bad 23544: worst component difference 4.001e-1; counts <=1e-15 1728, (1e-15,2.2e-15] 0, (2.2e-15, 8.8e-15] 0, above 23544)
+BRANCH plants: every plant convicted by its named check
+seconds 0.0
+PEAK resident memory of this run: 4236 kB
+DRIFT-2 plants threads 8 ring 2048 cells grid 64 frames 63 lattice 32 seeds 64 evals 2000
+PLANT 4 extra-only-z2 CONVICTED by G-REP (read 25272 bad 15744: worst component difference 1.946e-1; counts <=1e-15 9528, (1e-15,2.2e-15] 0, (2.2e-15, 8.8e-15] 0, above 15744)
+BRANCH plants: every plant convicted by its named check
+seconds 0.0
+PEAK resident memory of this run: 4256 kB
+DRIFT-2 plants threads 8 ring 2048 cells grid 64 frames 63 lattice 32 seeds 64 evals 2000
+PLANT 15 d2-hops-doubled-angle-not CONVICTED by G-DBL (read 196614 bad 1: lattice 32: symbol against q_P(S_a k) 2.000e0; line map against q_P(S_a k) 5.718e-15; D_2 axis 1 front 126 (want 126); D_2 axis 2 front 126 (want 126); D_2 axis 3 front 126 (want 126); D_3 axis 1 front 189 (want 189); D_3 axis 2 front 189 (want 189); D_3 axis 3 front 189 (want 189))
+BRANCH plants: every plant convicted by its named check
+seconds 30.8
+PEAK resident memory of this run: 8764 kB
+DRIFT-2 plants threads 8 ring 2048 cells grid 64 frames 63 lattice 32 seeds 64 evals 2000
+PLANT 17 o1-about-b CONVICTED by G-O1 (read 294948 bad 36: axis wave worst ||v_a| - 1| with fold sign 3.728e-2 (excluded at the fold 0); max |v_b| over the lattice 1.000000001)
+BRANCH plants: every plant convicted by its named check
+seconds 1.1
+PEAK resident memory of this run: 4272 kB
+DRIFT-2 plants threads 8 ring 2048 cells grid 64 frames 63 lattice 32 seeds 64 evals 2000
+PLANT 18 cut-drops-substep CONVICTED by G-CUT (read 4626216 bad 128: 128 cuts: max |U_cut - U_P| 1.978e0, max |v| 1.000000000000; offsets: 0x14+1: |dw| 8.88e-16 |dv| 2.22e-16 |U_off-U| 1.983; 0x14+4: |dw| 6.66e-16 |dv| 2.22e-16 |U_off-U| 1.968; 0x14+9: |dw| 6.66e-16 |dv| 2.22e-16 |U_off-U| 1.951; 0x00+1: |dw| 6.66e-16 |dv| 0.00e0 |U_off-U| 1.983; 0x00+4: |dw| 6.66e-16 |dv| 0.00e0 |U_off-U| 1.998; 0x00+9: |dw| 8.88e-16 |dv| 0.00e0 |U_off-U| 1.999; 0x7f+1: |dw| 8.88e-16 |dv| 0.00e0 |U_off-U| 1.353; 0x7f+4: |dw| 8.88e-16 |dv| 0.00e0 |U_off-U| 1.983; 0x7f+9: |dw| 8.88e-16 |dv| 0.00e0 |U_off-U| 1.995)
+BRANCH plants: every plant convicted by its named check
+seconds 0.9
+PEAK resident memory of this run: 4852 kB
+DRIFT-2 plants threads 8 ring 2048 cells grid 64 frames 63 lattice 32 seeds 64 evals 2000
+PLANT 19 edge-same-lift CONVICTED by G-EDGE (read 26292 bad 1717: lattice 32: odd part 0.000e0; Delta(1), Delta(2) 0.000e0; max |Delta(0.5)| 0.0000e0; max |sin(omega) v_a| on the plane 0.3947; qualifying modes (> 0.1) 1716; ratio to first order in [-0.00000, 0.00000])
+BRANCH plants: every plant convicted by its named check
+seconds 0.0
+PEAK resident memory of this run: 4308 kB
+DRIFT-2 plants threads 8 ring 2048 cells grid 64 frames 63 lattice 32 seeds 64 evals 2000
+PLANT 40 fold-sign-of-E CONVICTED by G-AX (read 477 bad 121: worst |v_fd - s(1 + lam g')| 4.000e0; worst ||v| - (1 + lam g')| 2.352e-10; sign mismatches 117; negative reads 120; s at pi/2 all -1 false; s at 3pi/4 all +1 true; excluded 3 [D_2 k_a=1.5708 a=0; D_2 k_a=1.5708 a=1; D_2 k_a=1.5708 a=2])
+BRANCH plants: every plant convicted by its named check
+seconds 0.0
+PEAK resident memory of this run: 4268 kB
+DRIFT-2 plants threads 8 ring 2048 cells grid 64 frames 63 lattice 32 seeds 64 evals 2000
+PLANT 41 edge-threshold-0.5 CONVICTED by G-EDGE (read 24576 bad 1: lattice 32: odd part 1.887e-15; Delta(1), Delta(2) 1.166e-15; max |Delta(0.5)| 2.0000e0; max |sin(omega) v_a| on the plane 0.3947; qualifying modes (> 0.5) 0; ratio to first order in [inf, 0.00000])
+BRANCH plants: every plant convicted by its named check
+seconds 0.0
+PEAK resident memory of this run: 4164 kB

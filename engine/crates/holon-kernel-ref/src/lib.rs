@@ -8,6 +8,14 @@
 // the compiled comparison (holon-kernel-cmp, K8) needs S0 only.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod atom4;
+// BARRINGTON-4 and -5 amendment 1: the twins' transcendentals (uses atom4 and loop1).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod bk_trig;
+// BARRINGTON-4 and -5 amendment 1: the twins (BARRINGTON4_AMEND1.md, BARRINGTON5_AMEND1.md).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod barrington4k;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod barrington5k;
 pub mod coarse;
 pub mod exact;
 pub mod exact3;

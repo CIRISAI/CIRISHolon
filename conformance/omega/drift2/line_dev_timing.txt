@@ -1,0 +1,4 @@
+TIME front G_2^flat lam=0.05 grid 8 ring 2048: 11.2 s (development timing, not a read)
+TIME front G_4^flat lam=0.05 grid 8 ring 2048: 22.7 s (development timing, not a read)
+TIME front G_8^flat lam=0.05 grid 8 ring 2048: 47.9 s (development timing, not a read)
+TIME front N lam=0.05 grid 8 ring 2048: 10.2 s (development timing, not a read)

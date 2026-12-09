@@ -11,6 +11,12 @@ pub const CLOCK_BLOCK_BINS: usize = 100;
 pub const HIST_BUCKET_NS: u64 = 100;
 pub const HIST_BUCKETS: usize = 4001;
 
+/// Amendment 5's switch: read the chip's timing on the cycle counter (`ARRAY_DRIVE1_READ=clk`).
+pub fn clk_read() -> bool {
+    static R: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *R.get_or_init(|| std::env::var("ARRAY_DRIVE1_READ").map(|v| v == "clk").unwrap_or(false))
+}
+
 #[derive(Clone)]
 #[derive(Debug)]
 pub struct GridAcc {
@@ -18,6 +24,8 @@ pub struct GridAcc {
     pub n_bins: usize,
     pub t_rec: u64,
     pub sum_dur: Vec<u32>,
+    /// Per bin: the summed cycle counts of the work unit (amendment 5; always kept).
+    pub sum_clk: Vec<u32>,
     pub cnt: Vec<u16>,
     pub clk_sum: Vec<u64>,
     pub dur_sum: Vec<u64>,
@@ -35,6 +43,7 @@ impl GridAcc {
             n_bins,
             t_rec,
             sum_dur: vec![0; n_sm * n_bins],
+            sum_clk: vec![0; n_sm * n_bins],
             cnt: vec![0; n_sm * n_bins],
             clk_sum: vec![0; n_sm * nb],
             dur_sum: vec![0; n_sm * nb],
@@ -55,7 +64,11 @@ impl GridAcc {
             return;
         }
         let i = sm * self.n_bins + b;
-        self.sum_dur[i] = self.sum_dur[i].saturating_add(dur);
+        // Amendment 5: with ARRAY_DRIVE1_READ=clk the stored series is the work unit's time on the cycle counter,
+        // in half cycles (so the stored mean, kept in units of two, steps by one cycle); otherwise the wall timer's ns.
+        let v = if clk_read() { clk.saturating_mul(2) } else { dur };
+        self.sum_dur[i] = self.sum_dur[i].saturating_add(v);
+        self.sum_clk[i] = self.sum_clk[i].saturating_add(clk);
         self.cnt[i] = self.cnt[i].saturating_add(1);
         let nb = self.n_bins.div_ceil(CLOCK_BLOCK_BINS);
         let k = sm * nb + b / CLOCK_BLOCK_BINS;
@@ -75,6 +88,8 @@ pub struct TrialGrid {
     pub n_bins: usize,
     /// Mean duration per bin in 2 ns units, 0 = empty, `[sm * n_bins + b]`.
     pub mean2: Vec<u16>,
+    /// Mean cycle count per bin, in cycles, 0 = empty (amendment 5); empty when read back from a stored grid.
+    pub clk1: Vec<u16>,
     /// Per SM: mean sample phase within its bin (0..1).
     pub phase: Vec<f64>,
     /// Per SM: position in the trial's drain order.
@@ -98,12 +113,14 @@ impl TrialGrid {
 /// (onset to 2 ms after the off stamp) are emptied.
 pub fn finish(acc: &GridAcc, drain_pos: &[usize], stamps: Option<(u64, u64)>, source_sms: &[usize]) -> TrialGrid {
     let (n_sm, n_bins) = (acc.n_sm, acc.n_bins);
+    let mut clk1 = vec![0u16; n_sm * n_bins];
     let mut mean2 = vec![0u16; n_sm * n_bins];
     for i in 0..n_sm * n_bins {
         let c = acc.cnt[i];
         if c > 0 {
             let m = acc.sum_dur[i] as f64 / c as f64;
             mean2[i] = ((m / 2.0).round() as u64).clamp(1, u16::MAX as u64) as u16;
+            clk1[i] = ((acc.sum_clk[i] as f64 / c as f64).round() as u64).clamp(1, u16::MAX as u64) as u16;
         }
     }
     let (onset_bin, off_bin, on_rel, off_rel) = match stamps {
@@ -129,6 +146,7 @@ pub fn finish(acc: &GridAcc, drain_pos: &[usize], stamps: Option<(u64, u64)>, so
         n_sm,
         n_bins,
         mean2,
+        clk1,
         phase,
         drain_pos: drain_pos.to_vec(),
         onset_bin,

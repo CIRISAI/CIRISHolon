@@ -270,6 +270,371 @@ fn support() -> i32 {
     if chosen == 0 { 4 } else { 0 }
 }
 
+
+// ------------------------------------------------------------------------------------ the drive sweep (discovery)
+// Amendment 2's D2 read as amendment 5 fixes it: the injectors switched on and off at a stepped frequency, every sensor
+// read on the wall timer (ns a work unit), on the cycle counter (cycles a work unit) and on their ratio (the SM's clock
+// against the global timer). Discovery: every read here counts as zero until restaked alone.
+
+fn fft(re: &mut [f64], im: &mut [f64]) {
+    let n = re.len();
+    let mut j = 0usize;
+    for i in 1..n {
+        let mut bit = n >> 1;
+        while j & bit != 0 {
+            j ^= bit;
+            bit >>= 1;
+        }
+        j ^= bit;
+        if i < j {
+            re.swap(i, j);
+            im.swap(i, j);
+        }
+    }
+    let mut len = 2;
+    while len <= n {
+        let ang = -2.0 * std::f64::consts::PI / len as f64;
+        let (wr, wi) = (ang.cos(), ang.sin());
+        for start in (0..n).step_by(len) {
+            let (mut cr, mut ci) = (1.0f64, 0.0f64);
+            for k in 0..len / 2 {
+                let (a, b) = (start + k, start + k + len / 2);
+                let (xr, xi) = (re[b] * cr - im[b] * ci, re[b] * ci + im[b] * cr);
+                re[b] = re[a] - xr;
+                im[b] = im[a] - xi;
+                re[a] += xr;
+                im[a] += xi;
+                let t = cr * wr - ci * wi;
+                ci = cr * wi + ci * wr;
+                cr = t;
+            }
+        }
+        len <<= 1;
+    }
+}
+
+/// The Hann-windowed amplitude and phase of `x` (bins of `G_NS`) at exactly `f` Hz, over `x[lo..hi]`; a sine of
+/// amplitude `a` reads `a`. The phase is that of `a cos(2 pi f t - phase)` with `t` counted from `t0_s` before `x[0]`.
+fn line(x: &[f64], lo: usize, hi: usize, f: f64, t0_s: f64) -> (f64, f64) {
+    let n = hi - lo;
+    let dt = grid::G_NS as f64 * 1e-9;
+    let (mut sr, mut si, mut sw) = (0.0, 0.0, 0.0);
+    for b in 0..n {
+        let w = 0.5 - 0.5 * (2.0 * std::f64::consts::PI * (b as f64 + 0.5) / n as f64).cos();
+        let ph = 2.0 * std::f64::consts::PI * f * (t0_s + (lo + b) as f64 * dt + 0.5 * dt);
+        sr += w * x[lo + b] * ph.cos();
+        si += w * x[lo + b] * ph.sin();
+        sw += w;
+    }
+    (2.0 * (sr * sr + si * si).sqrt() / sw, si.atan2(sr))
+}
+
+fn median(v: &mut Vec<f64>) -> f64 {
+    v.retain(|x| x.is_finite());
+    if v.is_empty() {
+        return f64::NAN;
+    }
+    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    v[v.len() / 2]
+}
+
+fn sweep(args: &[String]) -> i32 {
+    if args.len() < 7 {
+        eprintln!("usage: array-drive1 sweep <tag> <arm c0|s|f8|all> <occupancy> <seconds a step> <f1,f2,... Hz; 0 = no drive>");
+        return 2;
+    }
+    let (tag, arm) = (args[2].as_str(), args[3].as_str());
+    let occ: f32 = args[4].parse().expect("occupancy");
+    let secs: f64 = args[5].parse().expect("seconds");
+    // `band:<lo>:<hi>`: 8 steps an octave from lo to hi, one step in ten with no drive, in an order drawn from the
+    // committed seed and the tag; otherwise a list of frequencies taken in the order given.
+    let freqs: Vec<f64> = if let Some(r) = args[6].strip_prefix("band:") {
+        let v: Vec<f64> = r.split(':').map(|x| x.parse().expect("band edge")).collect();
+        let mut f: Vec<f64> = (0..).map(|j| v[0] * 2f64.powf(j as f64 / 8.0)).take_while(|&x| x <= v[1] * 1.0001).collect();
+        let zeros = f.len().div_ceil(10);
+        f.extend(std::iter::repeat(0.0).take(zeros));
+        Rng::derive(SEED, &format!("sweep/{}", args[2])).shuffle(&mut f);
+        f
+    } else {
+        args[6].split(',').map(|x| x.parse().expect("frequency")).collect()
+    };
+    let iters = work_iters();
+    if iters == 0 {
+        eprintln!("no work unit sized: run `array-drive1 support` first");
+        return 4;
+    }
+    let dir = data_dir().join(format!("sweep/{tag}"));
+    std::fs::create_dir_all(&dir).unwrap();
+    let nv = Nvml::open(0).expect("nvml");
+    let ins = Instrument::new(0).expect("instrument");
+    let l1 = Layout::l1(ins.n_sm).expect("L1");
+    let source = l1.source.clone();
+    let inj: Vec<usize> = match arm {
+        "c0" => Vec::new(),
+        "s" => l1.walls().into_iter().chain(l1.interior.iter().copied()).collect(),
+        "f8" => l1.far8.clone(),
+        // the partner SM of every sensor pair: the pilot found SM 2k and 2k + 1 in lockstep
+        "all" => (4..ins.n_sm).filter(|s| s % 2 == 1).collect(),
+        _ => {
+            eprintln!("arm?");
+            return 2;
+        }
+    };
+    let sensors: Vec<usize> = (0..ins.n_sm).filter(|s| !source.contains(s) && !inj.contains(s)).collect();
+    let presettle_ns: u64 = 2_000_000_000;
+    let t0_s = presettle_ns as f64 * 1e-9;
+    let capture_ns = (secs * 1e9) as u64;
+    let n_bins = (capture_ns / grid::G_NS) as usize;
+    let n_fft = n_bins.next_power_of_two();
+    let df = 1e9 / grid::G_NS as f64 / n_fft as f64;
+    let n_keep = (n_fft / 2).min(32768);
+    let names = ["dur", "clk", "rate"];
+    use std::io::Write;
+    let mut tsv = std::io::BufWriter::new(std::fs::File::create(dir.join("lines.tsv")).unwrap());
+    write!(tsv, "step\tf_hz\tsm\tmean_ns\tmean_cycles").unwrap();
+    for nm in names {
+        write!(tsv, "\t{nm}_half\t{nm}_f\t{nm}_2f\t{nm}_3f\t{nm}_ph_f\t{nm}_ph_half\t{nm}_floor_f\t{nm}_floor_half").unwrap();
+    }
+    writeln!(tsv).unwrap();
+    let mut spec = std::io::BufWriter::new(std::fs::File::create(dir.join("spectra.f32")).unwrap());
+    let mut steps = Vec::new();
+    for (k, &f) in freqs.iter().enumerate() {
+        // the thermal mark: a step starts at or below 72 C
+        let mut waited = 0u32;
+        while nv.temperature().unwrap_or(0) > 72 {
+            std::thread::sleep(std::time::Duration::from_secs(5));
+            waited += 5;
+        }
+        let temp_b = nv.temperature().unwrap_or(0);
+        let mut roles = roles_all_sense(ins.n_smid, &source);
+        let mut occv = vec![0.0f32; ins.n_smid];
+        for &s in &inj {
+            roles[s] = instrument::ROLE_INJECTOR;
+            occv[s] = occ;
+        }
+        let period = if f > 0.0 && !inj.is_empty() { (1e9 / f).round() as u64 } else { 0 };
+        let fd = if period > 0 { 1e9 / period as f64 } else { f };
+        let plan = TrialPlan {
+            roles,
+            occ: occv,
+            presettle_ns,
+            capture_ns,
+            drive_period_ns: period,
+            pulse: None,
+            work_iters: iters,
+            burn_iters: BURN_ITERS,
+            sensor_sleep_ns: sensor_sleep_ns(),
+            drain_order: (0..ins.n_smid).collect(),
+            ring_cap: RING_CAP,
+        };
+        let out = run_one(&ins, &nv, &plan, &sensors, &source);
+        let g = out.grid.as_ref().expect("grid");
+        let temp_a = nv.temperature().unwrap_or(0);
+        let nb = g.n_bins.min(n_bins);
+        // the three series of every sensor, each as its relative deviation from its own mean
+        let mut mean_abs = vec![vec![0f64; n_fft / 2]; 3];
+        let mut common = vec![vec![0f64; nb]; 3];
+        let mut ratios: Vec<Vec<f64>> = vec![Vec::new(); 12]; // per series: half, f, 2f, 3f against their floors
+        let win: Vec<f64> = (0..nb).map(|b| 0.5 - 0.5 * (2.0 * std::f64::consts::PI * (b as f64 + 0.5) / nb as f64).cos()).collect();
+        let sw: f64 = win.iter().sum();
+        let near = |b: usize| -> bool {
+            // a bin within four of a line of the drive
+            if fd <= 0.0 {
+                return false;
+            }
+            let h = b as f64 * df / (fd / 2.0);
+            (h - h.round()).abs() * (fd / 2.0) < 4.0 * df && h.round() >= 1.0
+        };
+        let mut thin: Vec<usize> = Vec::new();
+        for &s in &sensors {
+            let raw: Vec<(f64, f64)> = (0..nb)
+                .map(|b| (g.mean2[s * g.n_bins + b] as f64 * 2.0, g.clk1[s * g.n_bins + b] as f64))
+                .collect();
+            let ok: Vec<bool> = raw.iter().map(|&(d, c)| d > 0.0 && c > 0.0).collect();
+            // a sensor with fewer than half its bins filled is not read (its SM was not claimed, or it stalled)
+            if 2 * ok.iter().filter(|&&o| o).count() < nb {
+                thin.push(s);
+                continue;
+            }
+            let cnt = ok.iter().filter(|&&o| o).count().max(1) as f64;
+            let md = raw.iter().zip(&ok).filter(|(_, &o)| o).map(|(v, _)| v.0).sum::<f64>() / cnt;
+            let mc = raw.iter().zip(&ok).filter(|(_, &o)| o).map(|(v, _)| v.1).sum::<f64>() / cnt;
+            let mr = raw.iter().zip(&ok).filter(|(_, &o)| o).map(|(v, _)| v.1 / v.0).sum::<f64>() / cnt;
+            write!(tsv, "{k}\t{fd:.6}\t{s}\t{md:.3}\t{mc:.3}").unwrap();
+            for q in 0..3 {
+                let x: Vec<f64> = (0..nb)
+                    .map(|b| {
+                        if !ok[b] {
+                            0.0
+                        } else {
+                            match q {
+                                0 => raw[b].0 / md - 1.0,
+                                1 => raw[b].1 / mc - 1.0,
+                                _ => raw[b].1 / raw[b].0 / mr - 1.0,
+                            }
+                        }
+                    })
+                    .collect();
+                for b in 0..nb {
+                    common[q][b] += x[b] / sensors.len() as f64;
+                }
+                let mut re = vec![0f64; n_fft];
+                let mut im = vec![0f64; n_fft];
+                for b in 0..nb {
+                    re[b] = x[b] * win[b];
+                }
+                fft(&mut re, &mut im);
+                let amp: Vec<f64> = (0..n_fft / 2).map(|i| 2.0 * (re[i] * re[i] + im[i] * im[i]).sqrt() / sw).collect();
+                for i in 0..n_fft / 2 {
+                    mean_abs[q][i] += amp[i] / sensors.len() as f64;
+                }
+                let floor = |fc: f64| -> f64 {
+                    let (lo, hi) = (((0.8 * fc) / df) as usize, (((1.25 * fc) / df) as usize).min(n_fft / 2 - 1));
+                    let mut v: Vec<f64> = (lo.max(2)..=hi).filter(|&b| !near(b)).map(|b| amp[b]).collect();
+                    median(&mut v)
+                };
+                if fd > 0.0 {
+                    let (ah, ph) = line(&x, 0, nb, fd / 2.0, t0_s);
+                    let (a1, p1) = line(&x, 0, nb, fd, t0_s);
+                    let (a2, _) = line(&x, 0, nb, 2.0 * fd, t0_s);
+                    let (a3, _) = line(&x, 0, nb, 3.0 * fd, t0_s);
+                    let (f1, fh) = (floor(fd), floor(fd / 2.0));
+                    write!(tsv, "\t{ah:.4e}\t{a1:.4e}\t{a2:.4e}\t{a3:.4e}\t{p1:.4}\t{ph:.4}\t{f1:.4e}\t{fh:.4e}").unwrap();
+                    ratios[4 * q].push(ah / fh);
+                    ratios[4 * q + 1].push(a1 / f1);
+                    ratios[4 * q + 2].push(a2 / floor(2.0 * fd));
+                    ratios[4 * q + 3].push(a3 / floor(3.0 * fd));
+                } else {
+                    write!(tsv, "\t\t\t\t\t\t\t\t").unwrap();
+                }
+            }
+            writeln!(tsv).unwrap();
+        }
+        // the spectra: per series, the sensors' mean amplitude and the amplitude of the sensors' mean series
+        let mut growth = Vec::new();
+        for q in 0..3 {
+            let mut re = vec![0f64; n_fft];
+            let mut im = vec![0f64; n_fft];
+            for b in 0..nb {
+                re[b] = common[q][b] * win[b];
+            }
+            fft(&mut re, &mut im);
+            for i in 0..n_keep {
+                spec.write_all(&(mean_abs[q][i] as f32).to_le_bytes()).unwrap();
+            }
+            for i in 0..n_keep {
+                spec.write_all(&((2.0 * (re[i] * re[i] + im[i] * im[i]).sqrt() / sw) as f32).to_le_bytes()).unwrap();
+            }
+            if fd > 0.0 {
+                // the common series' lines in the three thirds of the capture: growth, and the phase held or not
+                let t = nb / 3;
+                let th: Vec<Value> = (0..3)
+                    .map(|j| {
+                        let (ah, ph) = line(&common[q], j * t, (j + 1) * t, fd / 2.0, t0_s);
+                        let (a1, p1) = line(&common[q], j * t, (j + 1) * t, fd, t0_s);
+                        json!({"half": ah, "ph_half": ph, "f": a1, "ph_f": p1})
+                    })
+                    .collect();
+                let (ah, ph) = line(&common[q], 0, nb, fd / 2.0, t0_s);
+                let (a1, p1) = line(&common[q], 0, nb, fd, t0_s);
+                growth.push(json!({"series": names[q], "half": ah, "ph_half": ph, "f": a1, "ph_f": p1, "thirds": th}));
+            }
+        }
+        spec.flush().unwrap();
+        tsv.flush().unwrap();
+        let r = &out.record;
+        let wall_s = (r["cpu_us_end"].as_u64().unwrap_or(0).saturating_sub(r["cpu_us_start"].as_u64().unwrap_or(0))) as f64 * 1e-6;
+        let power_w = r["energy_mj"].as_u64().map(|e| e as f64 * 1e-3 / wall_s.max(1e-9));
+        let med: Vec<f64> = ratios.iter_mut().map(median).collect();
+        let max: Vec<f64> = ratios.iter().map(|v| v.iter().cloned().fold(f64::NAN, f64::max)).collect();
+        println!(
+            "step {k:3} f {fd:9.3} Hz  {temp_b}->{temp_a} C  {:6.1} W  clock dev {:.4}  median line/floor: dur f {:8.1} half {:6.1} | clk f {:8.1} half {:6.1} | rate f {:8.1} half {:6.1}{}",
+            power_w.unwrap_or(f64::NAN), r["clock_worst_dev"].as_f64().unwrap_or(f64::NAN),
+            med[1], med[0], med[5], med[4], med[9], med[8],
+            if out.void_idle { "  (another process on the card)" } else { "" }
+        );
+        steps.push(json!({
+            "step": k, "f_hz": fd, "period_ns": period, "temp_before": temp_b, "temp_after": temp_a, "cool_wait_s": waited,
+            "power_w": power_w, "void_clock": out.void_clock, "void_idle": out.void_idle,
+            "clock_worst_dev": r["clock_worst_dev"], "clock_worst_sm": r["clock_worst_sm"], "pstate_changed": r["pstate_changed"],
+            "throttle_before": r["throttle_before"], "throttle_after": r["throttle_after"],
+            "snapshot_before": r["snapshot_before"], "snapshot_after": r["snapshot_after"],
+            "coverage": r["coverage"], "lost": r["lost"], "unplaced": r["unplaced"], "duration_median_ns": r["duration_median_ns"],
+            "inj_cycles_total": r["inj_cycles"].as_array().map(|a| a.iter().map(|v| v.as_u64().unwrap_or(0)).sum::<u64>()),
+            "median_line_over_floor": {"order": "per series dur, clk, rate: half, f, 2f, 3f", "values": med},
+            "max_line_over_floor": max, "common": growth, "sensors_not_read": thin,
+        }));
+        write_json(&dir.join("sweep.json"), &json!({
+            "tag": tag, "arm": arm, "occupancy": occ, "seconds": secs, "work_iters": iters, "burn_iters": BURN_ITERS,
+            "injectors": inj, "sensors": sensors, "n_bins": n_bins, "n_fft": n_fft, "df_hz": df,
+            "n_keep": n_keep, "frequencies": freqs,
+            "spectra": "per step, per series (dur, clk, rate): n_keep f32 of the sensors' mean amplitude, then n_keep f32 of the amplitude of the sensors' mean series; bin i is i * df_hz",
+            "steps": steps,
+        }));
+        if temp_a >= 85 {
+            eprintln!("card at {temp_a} C: stopping");
+            return 5;
+        }
+    }
+    0
+}
+
+
+/// The sweep reader's plants, on synthetic series (no card): a line planted at half the drive frequency must come
+/// back in amplitude and phase; the same series without it must read at its floor; a line planted on one sensor only
+/// must not appear on the others.
+fn sweep_plants() -> i32 {
+    let nb = 60_000usize;
+    let dt = grid::G_NS as f64 * 1e-9;
+    let (t0, fd) = (2.0f64, 37.0f64);
+    let mut rng = Rng::derive(SEED, "sweep/plants");
+    let noise: Vec<f64> = (0..nb).map(|_| (rng.uniform() - 0.5) * 2e-4).collect();
+    let with = |a: f64, th: f64| -> Vec<f64> {
+        (0..nb).map(|b| noise[b] + a * (2.0 * std::f64::consts::PI * (fd / 2.0) * (t0 + (b as f64 + 0.5) * dt) - th).cos()).collect()
+    };
+    let mut bad = 0;
+    // P-S1: amplitude 1e-5 (a twentieth of the noise a bin) and phase 1.0 rad come back
+    let x = with(1e-5, 1.0);
+    let (a, th) = line(&x, 0, nb, fd / 2.0, t0);
+    let ok = (a / 1e-5 - 1.0).abs() < 0.05 && (th - 1.0).abs() < 0.05;
+    println!("P-S1 planted half line: amplitude {a:.4e} (planted 1e-5), phase {th:.4} (planted 1.0): {}", if ok { "caught" } else { "MISSED" });
+    bad += !ok as i32;
+    // P-S2: nothing planted reads below a fifth of P-S1's line
+    let (a0, _) = line(&with(0.0, 0.0), 0, nb, fd / 2.0, t0);
+    let ok = a0 < 2e-6;
+    println!("P-S2 nothing planted: amplitude {a0:.4e}: {}", if ok { "reads its floor" } else { "MISSED" });
+    bad += !ok as i32;
+    // P-S3: growth is read: a line that doubles from the first third to the last reads a ratio near 2 in the thirds
+    let g: Vec<f64> = (0..nb)
+        .map(|b| noise[b] + 1e-5 * (1.0 + (b / (nb / 3)).min(2) as f64 * 0.5) * (2.0 * std::f64::consts::PI * (fd / 2.0) * (t0 + (b as f64 + 0.5) * dt)).cos())
+        .collect();
+    let t = nb / 3;
+    let (a1, _) = line(&g, 0, t, fd / 2.0, t0);
+    let (a3, _) = line(&g, 2 * t, 3 * t, fd / 2.0, t0);
+    let ok = (a3 / a1 - 2.0).abs() < 0.2;
+    println!("P-S3 planted growth: last third over first {:.3} (planted 2): {}", a3 / a1, if ok { "caught" } else { "MISSED" });
+    bad += !ok as i32;
+    // P-S4: the spectrum's scale: the FFT's peak near the planted line reads its amplitude within the window's scallop
+    let n_fft = nb.next_power_of_two();
+    let x = with(1e-4, 0.3);
+    let win: Vec<f64> = (0..nb).map(|b| 0.5 - 0.5 * (2.0 * std::f64::consts::PI * (b as f64 + 0.5) / nb as f64).cos()).collect();
+    let sw: f64 = win.iter().sum();
+    let mut re = vec![0f64; n_fft];
+    let mut im = vec![0f64; n_fft];
+    for b in 0..nb {
+        re[b] = x[b] * win[b];
+    }
+    fft(&mut re, &mut im);
+    let df = 1.0 / dt / n_fft as f64;
+    let kb = (fd / 2.0 / df).round() as usize;
+    let pk = (kb - 2..=kb + 2).map(|i| 2.0 * (re[i] * re[i] + im[i] * im[i]).sqrt() / sw).fold(0.0, f64::max);
+    let ok = (pk / 1e-4 - 1.0).abs() < 0.1;
+    println!("P-S4 spectrum scale: peak {pk:.4e} (planted 1e-4): {}", if ok { "caught" } else { "MISSED" });
+    bad += !ok as i32;
+    println!("sweep plants missed: {bad}");
+    bad
+}
+
 // ------------------------------------------------------------------------------------ P0
 
 struct TrialOut {
@@ -392,7 +757,7 @@ fn p0_block(block: usize, attempt: usize) -> i32 {
         if let Some(g) = &out.grid {
             let all: Vec<usize> = (0..ins.n_sm).collect();
             grid::write_grid(&dir.join(format!("{tag}.adg")), g, &all).unwrap();
-            let meta = json!({"onset_bin": g.onset_bin, "off_bin": g.off_bin, "n_bins": g.n_bins,
+            let meta = json!({"read": if holon_gpu::array_drive::grid::clk_read() { "clk, half cycles" } else { "wall timer, ns" }, "onset_bin": g.onset_bin, "off_bin": g.off_bin, "n_bins": g.n_bins,
                 "phase": g.phase, "drain_pos": g.drain_pos.iter().map(|&p| if p == usize::MAX { -1i64 } else { p as i64 }).collect::<Vec<_>>()});
             write_json(&dir.join(format!("{tag}.grid.json")), &meta);
         }
@@ -475,6 +840,7 @@ fn load_p0() -> (Vec<P0Trial>, Value) {
                 n_sm,
                 n_bins,
                 mean2,
+                clk1: Vec::new(),
                 phase: meta["phase"].as_array().unwrap().iter().map(|v| v.as_f64().unwrap_or(f64::NAN)).collect(),
                 drain_pos: meta["drain_pos"].as_array().unwrap().iter().map(|v| v.as_i64().unwrap().max(0) as usize).collect(),
                 onset_bin: meta["onset_bin"].as_u64().map(|v| v as usize),
@@ -701,6 +1067,8 @@ fn main() {
         Some("p0-block") => p0_block(num(2), num(3)),
         Some("p0-commit") => p0_commit(),
         Some("null-block") => null_block(num(2), num(3)),
+        Some("sweep") => sweep(&args),
+        Some("sweep-plants") => sweep_plants(),
         _ => {
             eprintln!("usage: array-drive1 support | p0-block <n> <attempt> | p0-commit | null-block <n> <attempt>");
             2

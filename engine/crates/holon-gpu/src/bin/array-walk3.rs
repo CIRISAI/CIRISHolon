@@ -2,8 +2,12 @@
 //! as a list, so that a block can be driven, driven backward, skipped, or echoed. Mode SYNC only.
 //!   array-walk3 spec                                   G-D-SPEC and G-W3-W2, on the CPU
 //!   array-walk3 run <arm> <source cell> <plant> <out_stem>   one capture on the card, its gates and reads
-//! Arms: c0; eT; kNmM (M from -2 to 4) and kNmMeT; zN and zNeT; rNeT (amendment 13, section 3).
-//! Writes <out_stem>.json (the gates and the reads) and <out_stem>.clk (u64, the cycle counter after each tick).
+//!   array-walk3 front <arm> <stem> [shuffle]            amendment 14: the slowdown's onsets, order and pace, on both clocks
+//!   array-walk3 early <arm> <c0 stems,> <arm stems,>    amendment 14, line Q: far positions ahead of the front
+//! Arms: c0; eT; kNmM (M from -2 to 4) and kNmMeT; zN and zNeT; rNeT (amendment 13, section 3); mN, a block of N in
+//! the middle at two steps a tick (amendment 14).
+//! Writes <out_stem>.json (the gates and the reads), <out_stem>.clk (u64, the cycle counter after each tick) and
+//! <out_stem>.gts (u64, the global timer in ns after each tick).
 use cudarc::driver::{CudaContext, LaunchConfig, PushKernelArg};
 use cudarc::nvrtc::Ptx;
 use std::io::Write;
@@ -39,6 +43,7 @@ fn arm_of(name: &str) -> Arm {
     let (kind, p0, p1) = if body == "c0" { (Kind::Plain, 0, 0) }
         else if let Some(r) = body.strip_prefix('k') { let (n, m) = r.split_once('m').expect("kNmM"); let n: usize = n.parse().unwrap(); (Kind::Drive(m.parse().unwrap()), NPOS - n, NPOS) }
         else if let Some(r) = body.strip_prefix('z') { let n: usize = r.parse().unwrap(); assert!(n >= 2 && n < NPOS); (Kind::Skip, NPOS - n, NPOS) }
+        else if let Some(r) = body.strip_prefix('m') { let n: usize = r.parse().unwrap(); (Kind::Drive(2), (NPOS - n) / 2, (NPOS - n) / 2 + n) }
         else if let Some(r) = body.strip_prefix('r') { let n: usize = r.parse().unwrap(); (Kind::Region, (NPOS - n) / 2, (NPOS - n) / 2 + n) }
         else { panic!("arm?") };
     let inb = |p: usize| p >= p0 && p < p1;
@@ -316,7 +321,7 @@ fn src_of(arm: &Arm) -> usize { if arm.e1 < T { 304 } else { 32 } }
 fn spec() -> i32 {
     let (c, s) = cs();
     let mut bad = 0usize;
-    let arms = ["c0", "k36m2", "k8m2", "k8m3", "k8m4", "k36m4", "k8m0", "k8m-1", "k8m-2", "z36", "z8", "e200", "k36m2e120", "k36m4e60", "z36e120", "z36e150", "r30e100"];
+    let arms = ["m8", "c0", "k36m2", "k8m2", "k8m3", "k8m4", "k36m4", "k8m0", "k8m-1", "k8m-2", "z36", "z8", "e200", "k36m2e120", "k36m4e60", "z36e120", "z36e150", "r30e100"];
     println!("G-D-SPEC: the referee (one array, Drive.lean's site maps) against the twin, bits of every recorded weight and final amplitude");
     for name in arms {
         let arm = arm_of(name);
@@ -342,9 +347,107 @@ fn spec() -> i32 {
     bad as i32
 }
 
+
+// ---- amendment 14: the slowdown that crosses the chain ----
+fn read_u64(path: &str) -> Vec<u64> { std::fs::read(path).unwrap_or_else(|e| panic!("{path}: {e}")).chunks_exact(8).map(|b| u64::from_le_bytes([b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7]])).collect() }
+/// A position's tick lengths from a counter kept after each tick: `[tick - 1]`, for ticks 1 to T - 1.
+fn tick_lengths(v: &[u64], p: usize) -> Vec<f64> { (1..T).map(|t| (v[t * NPOS + p] as f64) - (v[(t - 1) * NPOS + p] as f64)).collect() }
+fn med(v: &mut Vec<f64>) -> f64 { v.sort_by(|a, b| a.partial_cmp(b).unwrap()); let n = v.len(); if n % 2 == 1 { v[n / 2] } else { 0.5 * (v[n / 2 - 1] + v[n / 2]) } }
+/// The onset of one position (amendment 14, section 3): (first value, settled value, onset tick if any).
+fn onset(d: &[f64]) -> (f64, f64, Option<usize>) {
+    let first = d[0];
+    let settled = med(&mut d[299..699].to_vec());
+    if settled < 1.3 * first { return (first, settled, None); }
+    let mid = 0.5 * (first + settled);
+    let on = (0..d.len() - 2).find(|&i| d[i] > mid && d[i + 1] > mid && d[i + 2] > mid).map(|i| i + 1);
+    (first, settled, on)
+}
+fn rank_corr(x: &[f64], y: &[f64]) -> f64 {
+    let rk = |v: &[f64]| -> Vec<f64> { let mut o: Vec<usize> = (0..v.len()).collect(); o.sort_by(|&a, &b| v[a].partial_cmp(&v[b]).unwrap()); let mut r = vec![0f64; v.len()];
+        let mut i = 0; while i < o.len() { let mut j = i; while j + 1 < o.len() && v[o[j + 1]] == v[o[i]] { j += 1; } let m = (i + j) as f64 / 2.0; for k in i..=j { r[o[k]] = m; } i = j + 1; } r };
+    let (rx, ry) = (rk(x), rk(y));
+    let n = x.len() as f64;
+    let (mx, my) = (rx.iter().sum::<f64>() / n, ry.iter().sum::<f64>() / n);
+    let num: f64 = rx.iter().zip(&ry).map(|(a, b)| (a - mx) * (b - my)).sum();
+    let den = (rx.iter().map(|a| (a - mx).powi(2)).sum::<f64>() * ry.iter().map(|b| (b - my).powi(2)).sum::<f64>()).sqrt();
+    if den == 0.0 { 0.0 } else { num / den }
+}
+fn sm64(x: &mut u64) -> u64 { *x = x.wrapping_add(0x9E3779B97F4A7C15); let mut z = *x; z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9); z = (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB); z ^ (z >> 31) }
+/// One side of a block: (distance, onset) of the positions that have an onset, then the order, the pace and the null.
+fn side(name: &str, clock: &str, pts: &[(f64, f64)], n_pos: usize, shuffle: bool) -> String {
+    let mut y: Vec<f64> = pts.iter().map(|p| p.1).collect();
+    let x: Vec<f64> = pts.iter().map(|p| p.0).collect();
+    let mut st = 0x5EEDu64;
+    if shuffle { for i in (1..y.len()).rev() { let j = (sm64(&mut st) % (i as u64 + 1)) as usize; y.swap(i, j); } }  // plant P16
+    if pts.len() < 5 { return format!("  {name} on {clock}: {} of {n_pos} positions have an onset: no front to time", pts.len()); }
+    let rc = rank_corr(&x, &y);
+    let n = x.len() as f64;
+    let (mx, my) = (x.iter().sum::<f64>() / n, y.iter().sum::<f64>() / n);
+    let b = x.iter().zip(&y).map(|(a, c)| (a - mx) * (c - my)).sum::<f64>() / x.iter().map(|a| (a - mx).powi(2)).sum::<f64>();
+    let a0 = my - b * mx;
+    let worst = x.iter().zip(&y).map(|(a, c)| (c - (a0 + b * a)).abs()).fold(0f64, f64::max);
+    let mut null: Vec<f64> = (0..2000).map(|_| { let mut yy = y.clone(); for i in (1..yy.len()).rev() { let j = (sm64(&mut st) % (i as u64 + 1)) as usize; yy.swap(i, j); } rank_corr(&x, &yy) }).collect();
+    null.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    format!("  {name} on {clock}: {} of {n_pos} positions have an onset; rank correlation {rc:.4} (shuffles' 99th percentile {:.3}); pace {b:.4} ticks a site, intercept {a0:.2}, worst residual {worst:.2} ticks{}",
+        pts.len(), null[(0.99 * null.len() as f64) as usize], if shuffle { "  [plant P16: the onsets shuffled]" } else { "" })
+}
+/// `front <arm> <stem> [shuffle]`: the arm names the block; the stem names a capture's records (so plant P17 reads a
+/// capture of `c0` as if it were the arm).
+fn front(a: &[String]) -> i32 {
+    let arm = arm_of(&a[2]);
+    let (p0, p1) = if arm.kind == Kind::Plain { (NPOS - 8, NPOS) } else { (arm.p0, arm.p1) };
+    let shuffle = a.get(4).map(|s| s == "shuffle").unwrap_or(false);
+    println!("front {} read with the block of {} at positions {p0} to {}:", a[3], a[2], p1 - 1);
+    for (clock, ext) in [("the cycle counter", "clk"), ("the global timer", "gts")] {
+        let v = read_u64(&format!("{}.{ext}", a[3]));
+        let on: Vec<(f64, f64, Option<usize>)> = (0..NPOS).map(|p| onset(&tick_lengths(&v, p))).collect();
+        let out: Vec<usize> = (0..NPOS).filter(|&p| p < p0 || p >= p1).collect();
+        let mut fs: Vec<f64> = out.iter().map(|&p| on[p].0).collect();
+        let mut ss: Vec<f64> = out.iter().map(|&p| on[p].1).collect();
+        let mut bs: Vec<f64> = (p0..p1).map(|p| on[p].1).collect();
+        println!("  on {clock}: a tick outside the block, first {:.0}, settled {:.0} ({:.3} of its first); inside the block, settled {:.0}", med(&mut fs), med(&mut ss), med(&mut ss.clone()) / med(&mut fs.clone()), med(&mut bs));
+        let left: Vec<(f64, f64)> = (0..p0).filter_map(|p| on[p].2.map(|t| ((p0 - p) as f64, t as f64))).collect();
+        let right: Vec<(f64, f64)> = (p1..NPOS).filter_map(|p| on[p].2.map(|t| ((p + 1 - p1) as f64, t as f64))).collect();
+        if p0 > 0 { println!("{}", side("left of the block", clock, &left, p0, shuffle)); }
+        if p1 < NPOS { println!("{}", side("right of the block", clock, &right, NPOS - p1, shuffle)); }
+    }
+    0
+}
+/// `early <arm> <c0 stems,> <arm stems,>`: line Q. The mean tick of positions 0 to 19 over ticks 2 to three before the
+/// cone's earliest arrival at that position, the arm less `c0`.
+fn early(a: &[String]) -> i32 {
+    let arm = arm_of(&a[2]);
+    let (c0s, arms): (Vec<&str>, Vec<&str>) = (a[3].split(',').collect(), a[4].split(',').collect());
+    for (clock, ext, mark) in [("the cycle counter", "clk", 0.15), ("the global timer", "gts", 0.5)] {
+        let mean_early = |stem: &str, p: usize| -> f64 {
+            let d = tick_lengths(&read_u64(&format!("{stem}.{ext}")), p);
+            let last = (arm.p0 as i64 - p as i64 - 3).max(2) as usize;   // ticks 2 ..= last
+            d[1..last].iter().sum::<f64>() / (last - 1) as f64
+        };
+        let (mut diffs, mut flagged) = (Vec::new(), Vec::new());
+        let mut base = 0.0;
+        for p in 0..20usize.min(arm.p0.saturating_sub(6)) {
+            let c: Vec<f64> = c0s.iter().map(|s| mean_early(s, p)).collect();
+            let x: Vec<f64> = arms.iter().map(|s| mean_early(s, p)).collect();
+            let (mc, mx) = (c.iter().sum::<f64>() / c.len() as f64, x.iter().sum::<f64>() / x.len() as f64);
+            let var = |v: &Vec<f64>, m: f64| v.iter().map(|q| (q - m).powi(2)).sum::<f64>() / v.len() as f64;
+            let se = ((var(&c, mc) + var(&x, mx)) / c.len() as f64).sqrt();
+            diffs.push(100.0 * (mx - mc) / mc);
+            base += mc;
+            if se > 0.0 && ((mx - mc) / se).abs() > 3.0 { flagged.push(format!("{p} ({:+.3} %, {:+.1} spreads)", 100.0 * (mx - mc) / mc, (mx - mc) / se)); }
+        }
+        let m = diffs.iter().sum::<f64>() / diffs.len() as f64;
+        println!("early {} against c0 on {clock}: over {} positions and {} captures each, the far positions' tick differs by {m:+.4} % of a tick of {:.0} (mark {mark} %): {}; positions beyond 3 of their own spread: {}",
+            a[2], diffs.len(), arms.len(), base / diffs.len() as f64, if m.abs() > mark { "EARLY" } else { "nothing" }, if flagged.is_empty() { "none".to_string() } else { flagged.join(", ") });
+    }
+    0
+}
+
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     if a.len() >= 2 && a[1] == "spec" { std::process::exit(spec()); }
+    if a.len() >= 4 && a[1] == "front" { std::process::exit(front(&a)); }
+    if a.len() >= 5 && a[1] == "early" { std::process::exit(early(&a)); }
     if a.len() < 6 || a[1] != "run" { eprintln!("usage: array-walk3 spec | run <arm> <source cell> <plant> <out_stem>"); std::process::exit(2); }
     let name = a[2].as_str();
     let arm = arm_of(name);
@@ -381,13 +484,14 @@ fn main() {
     let mut key = st.alloc_zeros::<u32>(NPOS * d).map_err(e).unwrap();
     let mut rec = st.alloc_zeros::<f64>(T * NCELL).map_err(e).unwrap();
     let mut clk = st.alloc_zeros::<u64>(T * NPOS).map_err(e).unwrap();
+    let mut gts = st.alloc_zeros::<u64>(T * NPOS).map_err(e).unwrap();
     let mut abortf = st.alloc_zeros::<i32>(1).map_err(e).unwrap();
     let mut placed = st.alloc_zeros::<u32>(n_sm).map_err(e).unwrap();
     let (np, cc, tt, e1, e2) = (NPOS as u32, C as u32, T as u32, arm.e1 as u32, arm.e2 as u32);
     let t0 = std::time::Instant::now();
     {
         let mut b = st.launch_builder(&f);
-        b.arg(&pos_d).arg(&prog_d).arg(&blk_d).arg(&mut claim).arg(&mut psi).arg(&mut pubb).arg(&mut key).arg(&mut rec).arg(&mut clk)
+        b.arg(&pos_d).arg(&prog_d).arg(&blk_d).arg(&mut claim).arg(&mut psi).arg(&mut pubb).arg(&mut key).arg(&mut rec).arg(&mut clk).arg(&mut gts)
             .arg(&mut abortf).arg(&np).arg(&cc).arg(&tt).arg(&e1).arg(&e2).arg(&c).arg(&s).arg(&plant).arg(&mut placed);
         unsafe { b.launch(LaunchConfig { grid_dim: (n_sm as u32, 1, 1), block_dim: (1024, 1, 1), shared_mem_bytes: 0 }) }.map_err(e).unwrap();
     }
@@ -395,6 +499,7 @@ fn main() {
     let secs = t0.elapsed().as_secs_f64();
     let gpsi = st.memcpy_dtov(&psi).map_err(e).unwrap();
     let clkv = st.memcpy_dtov(&clk).map_err(e).unwrap();
+    let gtsv = st.memcpy_dtov(&gts).map_err(e).unwrap();
     let ab = st.memcpy_dtov(&abortf).map_err(e).unwrap()[0];
     let plc = st.memcpy_dtov(&placed).map_err(e).unwrap();
     let placed_n = (0..n_sm).filter(|&sm| pos_of_sm[sm] >= 0 && plc[sm] > 0).count();
@@ -444,6 +549,8 @@ fn main() {
     std::fs::write(format!("{stem}.json"), json).unwrap();
     let mut fo = std::fs::File::create(format!("{stem}.clk")).unwrap();
     for v in &clkv { fo.write_all(&v.to_le_bytes()).unwrap(); }
+    let mut fg = std::fs::File::create(format!("{stem}.gts")).unwrap();
+    for v in &gtsv { fg.write_all(&v.to_le_bytes()).unwrap(); }
     let all = g_bits && g_norm && g_placed && g_cone && g_front && g_return;
     std::process::exit(if all { 0 } else { 1 });
 }

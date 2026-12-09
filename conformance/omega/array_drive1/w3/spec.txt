@@ -1,4 +1,5 @@
 G-D-SPEC: the referee (one array, Drive.lean's site maps) against the twin, bits of every recorded weight and final amplitude
+  m8         source  32: 0 weights, 0 amplitudes, 0 end sums differ; norm within 1.69e-14; arrival tick Some(509), gone right 7.451e-3  ok
   c0         source  32: 0 weights, 0 amplitudes, 0 end sums differ; norm within 1.53e-14; arrival tick Some(573), gone right 1.709e-4  ok
   k36m2      source  32: 0 weights, 0 amplitudes, 0 end sums differ; norm within 1.41e-14; arrival tick Some(286), gone right 5.396e-2  ok
   k8m2       source  32: 0 weights, 0 amplitudes, 0 end sums differ; norm within 1.61e-14; arrival tick Some(510), gone right 1.207e-2  ok

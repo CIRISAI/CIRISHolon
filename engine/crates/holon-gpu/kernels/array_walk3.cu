@@ -17,6 +17,7 @@
 #define BR 4
 #define SK 5
 #define SKB 6
+__device__ __forceinline__ unsigned long long gtimer() { unsigned long long t; asm volatile("mov.u64 %0, %%globaltimer;" : "=l"(t)); return t; }
 __device__ __forceinline__ unsigned int smid() { unsigned int s; asm volatile("mov.u32 %0, %%smid;" : "=r"(s)); return s; }
 
 extern "C" __global__ void __launch_bounds__(1024, 1) walk3_run(
@@ -29,6 +30,7 @@ extern "C" __global__ void __launch_bounds__(1024, 1) walk3_run(
     volatile unsigned int* key,    // [npos * D] the step key of each slot (0 = empty)
     double* rec,                   // [T * npos * C] |psi|^2 after each outer tick
     unsigned long long* clk,       // [T * npos] the cycle counter at the end of each outer tick
+    unsigned long long* gts,       // [T * npos] the global timer (ns) at the end of each outer tick (amendment 14)
     volatile int* abortf,          // [1] set to position + 1 by a position whose wait passed the cap
     unsigned int npos, unsigned int C, unsigned int T, unsigned int e1, unsigned int e2, double cth, double sth,
     int plant, unsigned int* placed)
@@ -145,5 +147,6 @@ extern "C" __global__ void __launch_bounds__(1024, 1) walk3_run(
         double* r = rec + ((size_t)t * npos + p) * C;
         for (unsigned int i = 0; i < C; ++i) r[i] = my[2 * i] * my[2 * i] + my[2 * i + 1] * my[2 * i + 1];
         clk[(size_t)t * npos + p] = (unsigned long long)clock64();
+        gts[(size_t)t * npos + p] = gtimer();
     }
 }

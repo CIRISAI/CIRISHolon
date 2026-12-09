@@ -4,6 +4,15 @@
 synthetic scripts, single-threaded (`presencegen1/review_synthetic_1.py`, `_2.py`). The
 author's condensation; the draft is kept as written.*
 
+*Which script gave which number (both rerun 2026-12-09, outputs in
+`conformance/review_ledger/reruns/presencegen1_review_synthetic_{1,2}.out`): finding 1's
+numbers are `_2.py`'s (a fifth of working days start late); finding 2's travel shortfall
+is `_1.py`'s (`0.0289` of minutes against `0.0230` at hour-starts; `_2.py` gives `0.0283`
+against `0.0231`). Both scripts also fit the chain with a has-left bit, and on these
+synthetic days it does not repair what finding 1 names: spells of two hours or less `0.409`
+(`_1`) and `0.422` (`_2`) against `0.363` and `0.355` in the synthetic days; home at 9, 14
+and 18 `0.431` and `0.457` against `0.391` and `0.396`.*
+
 **Verdict.** The generators can stand; the stakes could not.
 
 1. **No stake tested what a chain gets wrong.** On synthetic days a first-order chain

@@ -1,4 +1,4 @@
-# Q7b RESULTS — the family posed the question, the kill fired on SOUNDNESS, and the certificate beat every cutoff
+# Q7b RESULTS — the family posed the question; all six candidates fail the joint gate (D1, D1b, D2, D4, D5, and D3 on soundness alone, 6 false positives), so the kill fired on SOUNDNESS; D3 beat every cutoff
 
 **Verdict up front.**
 

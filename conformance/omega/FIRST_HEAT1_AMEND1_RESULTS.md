@@ -27,9 +27,11 @@ means the injected states push the excess the measured way.
 | `55.24`, `64.2` | both | | | NOT READ (G6 fails at the FH4 cell) |
 
 N1 holds in the decays-and-inverse-decays model only; `Delta L = 2` washout is omitted. What could
-supply such a source is not in the record: the stake of campaign 117 finds the decay of a field
-heavier than the CMB allows, and gravitational production far outside its working range; only
-preheating is not expected to be closed, and nothing in the tower supplies it.
+supply such a source is not in the record: campaign 117 (`FIRST_HEAT2_STAKE.md`, candidate C) reads
+C-OUT at one Planck length and C-UNPRICED at the measured width (`FIRST_HEAT2_RESULTS.md`): the inflaton's
+decay is closed by slow roll (`2M` is `273` times `H_inf`), and a modulus (no field named on the record),
+gravitational production (its suppression law above `M/H_inf = 137` not read) and preheating (sign and
+spectrum not computed) are unpriced; nothing in the tower supplies one.
 
 ## What this adds to the first heat
 

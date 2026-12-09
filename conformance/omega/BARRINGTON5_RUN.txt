@@ -1,0 +1,59 @@
+========================================================================
+BARRINGTON-5: P AGAINST NP, USING THE FRAME'S OWN STRUCTURE MAXIMALLY
+Stake: conformance/omega/BARRINGTON5_STAKE.md (FROZEN 9d2e5a8b)
+Instrument of record: holon_closure::barrington5_ref (Rust exact)
+========================================================================
+
+--- PHASE 1: GATES (D0-D3) AND PLANTS (P-D0a..P-D3) ---
+D0   [GREEN]: rho_ss=0.113704892949 (err=3.395e-13), r=7.873431% (err=4.056e-9), loss_err=2.776e-17, U_err=0.000e0, truth=8/8, S_vN=1.602e-16
+  P-D0a [CONVICTED]: omit uncomputation -> S_vN=1.500000000000 bits, eigs=[0.0, 0.24999999999999994, 0.24999999999999994, 0.4999999999999999]
+  P-D0b [CONVICTED]: pump a=0.0 -> rho_ss=1.525e-9 (err=1.137e-1)
+D1   [GREEN]: counts_ok=true, disagree=0, Tr_sum(F_0^2)=-49152.000000 (err=7.276e-12)
+  P-D1a [CONVICTED]: flip P=3 cosine (-4 -> +4) -> disagree=96, counts_ok=false
+  P-D1b [CONVICTED]: evaluate Tr_sum(F_0^1) -> -0.000000 (err=4.915e4)
+D2   [GREEN]: |Q_8|=Some(8), |2O|=Some(48), nand2_len=91, nand2_ok=16/16, S_4(a,y,x,c)==0: true
+  P-D2a [CONVICTED]: shared eval_s4 on 3x3 (E_12,E_22,E_23,E_33) -> S_4==0: false, E_13=1
+  P-D2b [CONVICTED]: replace a->id in nand_tree(2,0) -> nand2_ok=9/16
+D3   [GREEN]: U_err=4.441e-16, amp(s=0)=1.000000000000 (err=2.220e-16), amp(s=1)=0.875000000000 (err=2.220e-16)
+  P-D3  [CONVICTED]: drop second H^(x 4) -> amp(s=0)=0.250000000000 (err=7.500e-1), amp(s=1)=-0.250000000000 (err=1.125e0)
+
+K-GATE: PASSED (4/4 gates GREEN, 7/7 plants CONVICTED). Proceeding to staked reads.
+
+--- PHASE 2: STAKED READS (LINES N1-N3) ---
+
+[Line N1] Branch: N1-PHYSICAL-UPKEEP-NOT-NP
+  RENT-CUT-1 (4,000 held beats): rho_ss=0.113704892949, rent=8.952475828795e-3, r=7.873431%
+  First-beat cut: rho_cut1=0.104752417121, |(1 - rho_cut1/rho_ss) - r|=2.776e-17
+  Steady-state cumulative upkeep U(T): U(10)=8.952475828795e-2, U(100)=8.952475828795e-1, U(1000)=8.952475828795e0
+  Linearity ratios: U(100)/U(10)=10.000000000000004 (err=3.553e-15), U(1000)/U(100)=10.000000000000002 (err=1.776e-15)
+  Bennett 6-qubit 2-CNF SAT verifier (uncompute=true): U_err=0.000e0, truth=8/8 (sat=4), max_norm_err=0.000e0, ||rho34-|00><00|||_max=1.110e-16, S_vN=1.602e-16 bits
+  Bennett 6-qubit contrast (uncompute=false): S_vN=1.500000000000000 bits (err vs 1.5 = 0.000e0), eigs=[0.0, 0.24999999999999994, 0.24999999999999994, 0.4999999999999999]
+
+[Line N2] Branch: N2-SINGLE-P-MULTI-BQP-NOT-SHARPP
+  PERIODS-32 exact Z[zeta_32] census (disagree=0): {0: 26560, 1: 4, 2: 4, 3: 48, 4: 5768, 6: 48, 8: 48, 16: 96, 32: 192}
+  Returning modes (6208/6208): max ||U^P - I||_max=1.632e-14, min_{1<=q<P, P>=2} ||U^q - I||_max=0.195090, max ||U^96 - I||_max=6.661e-14
+  1D Chebyshev factored trace vs Kahan 32,768-mode sum:
+    T= 1: Tr_1D=      0.000000, Tr_sum=     -0.000000, |diff|=1.177e-14
+    T= 2: Tr_1D= -49152.000000, Tr_sum= -49152.000000, |diff|=7.276e-12
+    T= 3: Tr_1D=      0.000000, Tr_sum=      0.000000, |diff|=6.262e-14
+    T= 4: Tr_1D=  27648.000000, Tr_sum=  27648.000000, |diff|=3.638e-12
+    T= 6: Tr_1D= -19968.000000, Tr_sum= -19968.000000, |diff|=3.638e-12
+    T= 8: Tr_1D=  15852.000000, Tr_sum=  15852.000000, |diff|=1.637e-11
+    T=12: Tr_1D=  11422.875000, Tr_sum=  11422.875000, |diff|=1.091e-11
+    T=16: Tr_1D=   9032.163757, Tr_sum=   9032.163757, |diff|=3.638e-12
+  Multi-particle #SAT phase-oracle return amplitude (s in {0,1,3,7,8}):
+    n= 4 (N= 16): max_amp_err=2.220e-16, Born_gap(s=0 vs 1)=0.23437500000000 (exact=0.23437500000000, err=0.000e0)
+    n= 6 (N= 64): max_amp_err=3.331e-16, Born_gap(s=0 vs 1)=0.06152343750000 (exact=0.06152343750000, err=2.220e-16)
+    n= 8 (N=256): max_amp_err=4.441e-16, Born_gap(s=0 vs 1)=0.01556396484375 (exact=0.01556396484375, err=0.000e0)
+
+[Line N3] Branch: N3-SUB-NC1-AND-PI2-BARRIER
+  Q_8 (|G|=8): depth-1 (-I)=24/64, (+I)=40/64; depth-2 (+I)=4096/4096; order-3 elements=0/8
+  2O derived series: [48, 24, 8, 2, 1]; G^(3) commutators == I_2: 4/4
+  BARRINGTON-1 nand_tree(d=1, 0): len=19 (6*4^d-5=19), truth=4/4
+  BARRINGTON-1 nand_tree(d=2, 0): len=91 (6*4^d-5=91), truth=16/16
+  BARRINGTON-1 nand_tree(d=3, 0): len=379 (6*4^d-5=379), truth=256/256
+  Amitsur-Levitzki S_4(a, y, x, c) == 0 in Cyc<32>: true
+
+========================================================================
+SUMMARY: N1=N1-PHYSICAL-UPKEEP-NOT-NP | N2=N2-SINGLE-P-MULTI-BQP-NOT-SHARPP | N3=N3-SUB-NC1-AND-PI2-BARRIER
+========================================================================

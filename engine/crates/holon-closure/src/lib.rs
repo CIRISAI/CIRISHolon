@@ -105,5 +105,6 @@ pub mod drift;
 pub mod barrington2_ref;
 pub mod barrington3_ref;
 pub mod barrington4_ref;
+pub mod barrington5_ref;
 pub mod b2_bridge_ref;
 pub mod drift2;

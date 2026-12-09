@@ -554,13 +554,13 @@ that confirm that content confirm the frame as much as the others.
 
 | | floor | Standard Model | smooth GUT | frame |
 |---|---|---|---|---|
-| one top speed | 1 | assumed | assumed | derived (one cell per frame; proved in Lean); owed: the term that gives the electron and light one speed, derived from the walk (campaign 44) |
+| one top speed | 1 | assumed | assumed | partly: one cell per frame in every direction, proved in Lean; under interaction the electron slows by one number, `0.0205` for each unit of coupling, alike on the three directions; owed: the term of that size that gives the electron and light one speed, derived from the walk (campaign 44) |
 | three directions alike | 2 | assumed | assumed | derived (the beat; proved in Lean) |
 | gauge group | 4 | assumed | assumed (SO(10)) | derived (selected: 4 of 132) |
 | one generation's hypercharges | 4 | measured | derived | derived (forced by the walk: colour from the node's corners, the parity from its quasi-energy; 1 reading of 65,536, every one walked in Lean) |
 | charge in thirds | 2, 3 | open | derived | derived (three alike frames; the closed group holds exact thirds at every corner that turns, proved in Lean, and read on the walk at `0.333334`, `0.666667`; read alone a word holds `1/2`, `1/2`, `0` at the corners with one `pi` and `1/2`, `1/4`, `1/4` at those with two, and at the corner with three the colours are one word) |
 | antiparticles | 5 | derived | derived | derived (the frame read backward; the step order forced by CPT, proved in Lean and run to `1.6e-9`) |
-| three families | 7 | measured | measured | derived (three copies of every word; one read makes one heavy, for every axis and strength of the read, proved in Lean; read on 1,296 of 1,296 modes, a hit under amendment 1); owed: the masses of the two light families (campaign 131) |
+| three families | 7 | measured | measured | partly: three copies of every word on a lattice three times finer than the walk's step, and one read makes one heavy, for every axis and strength of the read, proved in Lean for a state held on one class; read on 1,296 of 1,296 modes, a hit under amendment 1; owed: why three, that the beat sets the tripling, and the masses of the two light families (campaign 131) |
 | gauge couplings | 14 | 3 measured | 2 measured, the third derived | partly: 1 measured, two derived, the meeting scale `1.353e16` GeV from the horizon and the Higgs value (`sin^2 theta_W = 0.2317`, `alpha_s = 0.1179`) |
 | top and bottom masses | 11 | measured | derived from tau | derived from tau |
 | other fermion masses, quark mixing, Higgs | 11 | measured (free parameters) | partly: the Higgs bracketed by the partners; the rest measured | partly: the Higgs bracketed, `118.9` to `135.8` GeV over the partner window (measured `125.25`); the light families and the mixing owed as derivations (campaigns 88, 131, 135) |
@@ -568,8 +568,8 @@ that confirm that content confirm the frame as much as the others.
 | neutrino masses exist | 11 | open | derived (seesaw) | derived (seesaw) |
 | neutrino mass values | 11 | measured | measured | partly: all three stated with no neutrino measurement, `2.24`, `8.96`, `50.17` meV; the form `1 / g^2` from the moving read and the seesaw; the choice of the three patterns owed (campaign 118); the gap ratio `33.361` is frozen ahead of its measurement |
 | matter over antimatter | 6, 10 | open | partly: mechanism, size fitted by a CP phase | partly: mechanism with no CP phase, and antimatter's opposite step order derived from CPT; the loop closes on the measured horizon at tan beta `51.9`, giving `K = 2.86`, the lightest neutrino `2.24` meV and the sum `61.37` meV as outputs; owed: one tan beta for the join and the top (campaign 136) and the size from the first frame (campaign 117) |
-| dark energy | 14 | measured | measured | derived: `Lambda x cell area = 3 / N^2`, share `(n / N)^2 = 0.685`, `w = -1`; a fixed core and a priced record; owed: which length is the cell (campaign 38) |
-| dark matter | 3, 12 | open | partly: a candidate | derived: the complete sixteen, balanced in every charge, one for each baryon; dark to baryon `16/3`, the sixteen's group-read squared charge against the proton's, a theorem and a run on the walk (`5.3333`, pull `-0.47` against the measured `5.364 +- 0.065`); the mass reading is a campaign (139); one sixteen for each baryon is campaign 136's |
+| dark energy | 14 | measured | measured | partly: `w = -1`, and dark energy as a count of frames, `Lambda x cell area = 3 / N^2`, share `(n / N)^2 = 0.685`; the count from the join comes to `0.64` to `1.89` of the measured horizon across tan beta `48.9` to `55` at a cell of one Planck length; a fixed core and a priced record; owed: which length is the cell (campaign 38) and one tan beta (campaign 136) |
+| dark matter | 3, 12 | open | partly: a candidate | partly: a candidate, the complete sixteen, balanced in every charge, one for each baryon; dark to baryon `16/3`, the sixteen's group-read squared charge against the proton's, a theorem and a run on the walk (`5.3333`, pull `-0.47` against the measured `5.364 +- 0.065`); owed: the mass of a closed set, the one observable that gives `16/3` and the neutron together (campaign 139); one sixteen for each baryon is campaign 136's |
 | proton stability | 14 | derived (an accidental symmetry) | assumed (must be arranged) | derived (stable at tree level behind the wall) |
 | the early universe and its ripples | 13 | measured | measured | open (the first frame owes them) |
 
@@ -580,11 +580,11 @@ rule: derived 1, partly ½, where partly means a candidate, a conditional result
 |---|---|---|---|---|---|
 | Standard Model | 2 | 0 | 11 | 5 | 2 of 18 |
 | smooth GUT | 5 | 4 | 8 | 1 | 7 of 18 |
-| frame | 12 | 5 | 0 | 1 | 14.5 of 18 |
+| frame | 8 | 9 | 0 | 1 | 12.5 of 18 |
 
-The frame's lead is the rows only frames give: one top speed, the alike directions, proton
-stability behind the wall, dark energy as a count of frames, dark matter as the complete sixteen, and all three neutrino masses stated with no
-neutrino measurement. Its one open row is the early universe's ripples, a campaign (117). The frame
+The frame's lead is the rows only frames give. Derived: the alike directions and the proton's stability behind the
+wall. In part, each with its owed edge named in its row: one top speed, three families, dark energy as a count of
+frames, dark matter as the complete sixteen, and a rule for all three neutrino masses. Its one open row is the early universe's ripples, a campaign (117). The frame
 assumes nothing in this table and has no free parameter: every constant is a price measured in a
 regime, and the walk has to give it. The other fermion masses, the quark mixing and the Higgs are
 free parameters of the other two; in the frame no derivation uses them and each is owed. On record:
@@ -598,11 +598,12 @@ their uncertainty; the particle count is counted. Two runs are owed on what it a
 it shares with the smooth GUT against the colliders.
 
 **Stated plainly:** with the confirmed overlap counted for all, the frame leads a smooth
-universe drastically: 14.5 rows of 18, twice the smooth GUT's 7 and seven times the Standard
+universe drastically: 12.5 rows of 18 against the smooth GUT's 7 and six times the Standard
 Model's 2, with no free parameter and nothing assumed. It trails on no row: on every one of the 18
 it does as well as the better of the other two or better. It derives the
-speed of light, the alike directions, the gauge group, one generation forced by the walk, the thirds, three families, dark energy, dark matter and a
-matter mechanism with no fitted CP phase, each of which a smooth theory assumes or puts in. Every edge
+alike directions, the gauge group, one generation forced by the walk, the thirds, antiparticles and the proton's
+stability, and it gives in part the speed of light, three families, dark energy, dark matter and a
+matter mechanism with no fitted CP phase, each of which a smooth theory assumes, measures or puts in. Every edge
 owed is a derivation with its campaign named ("The owed edges", below; `CAMPAIGNS.md`, 136). The frame-only
 predictions that a measurement can confirm are in the next section.
 

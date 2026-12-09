@@ -560,7 +560,7 @@ that confirm that content confirm the frame as much as the others.
 | one generation's hypercharges | 4 | measured | derived | derived (forced by the walk: colour from the node's corners, the parity from its quasi-energy; 1 reading of 65,536, every one walked in Lean) |
 | charge in thirds | 2, 3 | open | derived | derived (three alike frames; the closed group holds exact thirds at every corner that turns, proved in Lean, and read on the walk at `0.333334`, `0.666667`; read alone a word holds `1/2`, `1/2`, `0` at the corners with one `pi` and `1/2`, `1/4`, `1/4` at those with two, and at the corner with three the colours are one word) |
 | antiparticles | 5 | derived | derived | derived (the frame read backward; the step order forced by CPT, proved in Lean and run to `1.6e-9`) |
-| three families | 7 | measured | measured | partly: three copies of every word on a lattice three times finer than the walk's step, and one read makes one heavy, for every axis and strength of the read, proved in Lean for a state held on one class; read on 1,296 of 1,296 modes, a hit under amendment 1; owed: why three, that the beat sets the tripling, and the masses of the two light families (campaign 131) |
+| three families | 7 | measured | measured | derived (three copies of every word: a frame moves the front one cell in each of three directions, three cells along colour's axis, and a walk whose step is three cells is the walk on a lattice three times finer, proved in Lean and run on the kernel and on the chip; one read makes one heavy, for every axis and strength of the read, proved in Lean for a state held on one class; read on 1,296 of 1,296 modes, a hit under amendment 1); owed: the masses of the two light families and the ninefold (campaign 131) |
 | gauge couplings | 14 | 3 measured | 2 measured, the third derived | partly: 1 measured, two derived, the meeting scale `1.353e16` GeV from the horizon and the Higgs value (`sin^2 theta_W = 0.2317`, `alpha_s = 0.1179`) |
 | top and bottom masses | 11 | measured | derived from tau | derived from tau |
 | other fermion masses, quark mixing, Higgs | 11 | measured (free parameters) | partly: the Higgs bracketed by the partners; the rest measured | partly: the Higgs bracketed, `118.9` to `135.8` GeV over the partner window (measured `125.25`); the light families and the mixing owed as derivations (campaigns 88, 131, 135) |
@@ -580,10 +580,10 @@ rule: derived 1, partly ½, where partly means a candidate, a conditional result
 |---|---|---|---|---|---|
 | Standard Model | 2 | 0 | 11 | 5 | 2 of 18 |
 | smooth GUT | 5 | 4 | 8 | 1 | 7 of 18 |
-| frame | 8 | 9 | 0 | 1 | 12.5 of 18 |
+| frame | 9 | 8 | 0 | 1 | 13 of 18 |
 
-The frame's lead is the rows only frames give. Derived: the alike directions and the proton's stability behind the
-wall. In part, each with its owed edge named in its row: one top speed, three families, dark energy as a count of
+The frame's lead is the rows only frames give. Derived: the alike directions, three families and the proton's stability behind the
+wall. In part, each with its owed edge named in its row: one top speed, dark energy as a count of
 frames, dark matter as the complete sixteen, and a rule for all three neutrino masses. Its one open row is the early universe's ripples, a campaign (117). The frame
 assumes nothing in this table and has no free parameter: every constant is a price measured in a
 regime, and the walk has to give it. The other fermion masses, the quark mixing and the Higgs are
@@ -598,11 +598,11 @@ their uncertainty; the particle count is counted. Two runs are owed on what it a
 it shares with the smooth GUT against the colliders.
 
 **Stated plainly:** with the confirmed overlap counted for all, the frame leads a smooth
-universe drastically: 12.5 rows of 18 against the smooth GUT's 7 and six times the Standard
+universe drastically: 13 rows of 18 against the smooth GUT's 7 and six times the Standard
 Model's 2, with no free parameter and nothing assumed. It trails on no row: on every one of the 18
 it does as well as the better of the other two or better. It derives the
-alike directions, the gauge group, one generation forced by the walk, the thirds, antiparticles and the proton's
-stability, and it gives in part the speed of light, three families, dark energy, dark matter and a
+alike directions, the gauge group, one generation forced by the walk, the thirds, antiparticles, three families and the proton's
+stability, and it gives in part the speed of light, dark energy, dark matter and a
 matter mechanism with no fitted CP phase, each of which a smooth theory assumes, measures or puts in. Every edge
 owed is a derivation with its campaign named ("The owed edges", below; `CAMPAIGNS.md`, 136). The frame-only
 predictions that a measurement can confirm are in the next section.
@@ -664,7 +664,7 @@ Each edge the table and the floors name as owed, with its campaign. A campaign i
 |---|---|---|
 | the term that gives the electron and light one speed, derived from the walk; the regulator ladder, the partners' loop, two loops | one top speed; floor 8 | 44 |
 | the price's closed form `32/9` decided at `1e-6` (PRICE-FORM-2) | floor 8 | 128 |
-| what breaks rank one: the two light families' masses, the ninefold, the two uncoupled heavy copies | three families; floor 11 | 131 |
+| what breaks rank one: the two light families' masses, the ninefold, the two uncoupled heavy copies | floor 11 | 131 |
 | one tan beta for the join and the top; the factor `1.731` between rank one's `104.6` GeV and the `181.0` GeV that closes the join | matter over antimatter; floors 10, 11 | 130, 136 |
 | the neutrino rule derived from the walk; which pattern takes which mass | neutrino mass values; floor 11 | 118 |
 | which length is the cell: one statement that fits the horizon, the first heat and the measured width | dark energy; floor 14 | 38 |

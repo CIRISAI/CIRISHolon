@@ -36,6 +36,7 @@ import CIRISHolon.SceneRhythm
 import CIRISHolon.Drive
 import CIRISHolon.DriveProgram
 import CIRISHolon.TravelCPT
+import CIRISHolon.ForcedThree
 import CIRISHolon.StraightLine
 import CIRISHolon.Locks
 import CIRISHolon.ChipLimits

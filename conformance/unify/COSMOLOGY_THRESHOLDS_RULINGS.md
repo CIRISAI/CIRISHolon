@@ -91,8 +91,9 @@ when, with the measured gaps held, it puts it outside that range at 5 sigma in e
 combinations of data. A bound that also excludes `58.75` meV presses every theory alike.
 
 **Under the fixed bar the clause is not met.** No published fit with the gaps held puts the sum outside the range.
-The 5 sigma is the session's reading of "fix it", taken from R3 so that the two clauses that read one excess are
-held to one standard; the number is the research lead's to change.
+The 5 sigma was the session's reading of "fix it", taken from R3 so that the two clauses that read one excess are
+held to one standard. The research lead, shown the clause as written in `STEELMAN.md`: "excellent, that wording
+seems sound".
 
 ## One bet, not two
 

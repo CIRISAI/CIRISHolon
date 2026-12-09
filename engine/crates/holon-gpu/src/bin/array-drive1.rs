@@ -346,18 +346,51 @@ fn sweep(args: &[String]) -> i32 {
     let (tag, arm) = (args[2].as_str(), args[3].as_str());
     let occ: f32 = args[4].parse().expect("occupancy");
     let secs: f64 = args[5].parse().expect("seconds");
-    // `band:<lo>:<hi>`: 8 steps an octave from lo to hi, one step in ten with no drive, in an order drawn from the
-    // committed seed and the tag; otherwise a list of frequencies taken in the order given.
-    let freqs: Vec<f64> = if let Some(r) = args[6].strip_prefix("band:") {
-        let v: Vec<f64> = r.split(':').map(|x| x.parse().expect("band edge")).collect();
-        let mut f: Vec<f64> = (0..).map(|j| v[0] * 2f64.powf(j as f64 / 8.0)).take_while(|&x| x <= v[1] * 1.0001).collect();
-        let zeros = f.len().div_ceil(10);
-        f.extend(std::iter::repeat(0.0).take(zeros));
-        Rng::derive(SEED, &format!("sweep/{}", args[2])).shuffle(&mut f);
-        f
-    } else {
-        args[6].split(',').map(|x| x.parse().expect("frequency")).collect()
+    // The steps, each a drive frequency and a strength (the injectors' occupancy). `band:<lo>:<hi>`: 8 steps an
+    // octave, one step in ten with no drive; `tongue`, `locks`, `gain`: the lists of amendments 10 and 11. Each of
+    // those in an order drawn from the committed seed and the tag. Otherwise a list `f` or `f@strength`, as given.
+    let shuffled = |mut v: Vec<(f64, f32)>| -> Vec<(f64, f32)> {
+        Rng::derive(SEED, &format!("sweep/{}", args[2])).shuffle(&mut v);
+        v
     };
+    let plan_steps: Vec<(f64, f32)> = if let Some(r) = args[6].strip_prefix("band:") {
+        let v: Vec<f64> = r.split(':').map(|x| x.parse().expect("band edge")).collect();
+        let mut f: Vec<(f64, f32)> =
+            (0..).map(|j| v[0] * 2f64.powf(j as f64 / 8.0)).take_while(|&x| x <= v[1] * 1.0001).map(|x| (x, occ)).collect();
+        let zeros = f.len().div_ceil(10);
+        f.extend(std::iter::repeat((0.0, occ)).take(zeros));
+        shuffled(f)
+    } else if args[6] == "tongue" {
+        let mut f: Vec<(f64, f32)> = (0..=20).map(|j| (18.0 + 0.2 * j as f64, occ)).collect();
+        f.extend(std::iter::repeat((0.0, occ)).take(3));
+        shuffled(f)
+    } else if args[6] == "locks" {
+        let mut f = Vec::new();
+        for x in [12.5, 50.0 / 3.0, 25.0, 100.0 / 3.0, 40.0, 50.0, 200.0 / 3.0, 75.0, 100.0] {
+            f.push((x, occ));
+            f.push((1.03 * x, occ));
+        }
+        f.extend(std::iter::repeat((0.0, occ)).take(2));
+        shuffled(f)
+    } else if args[6] == "gain" {
+        let mut f = Vec::new();
+        for x in [1.09, 3.0, 20.0, 50.0] {
+            for o in [1.0 / 32.0, 1.0 / 16.0, 0.125, 0.25, 0.5, 0.75, 1.0f32] {
+                f.push((x, o));
+            }
+        }
+        f.extend(std::iter::repeat((0.0, occ)).take(4));
+        shuffled(f)
+    } else {
+        args[6]
+            .split(',')
+            .map(|x| match x.split_once('@') {
+                Some((a, b)) => (a.parse().expect("frequency"), b.parse().expect("strength")),
+                None => (x.parse().expect("frequency"), occ),
+            })
+            .collect()
+    };
+    let freqs: Vec<f64> = plan_steps.iter().map(|p| p.0).collect();
     let iters = work_iters();
     if iters == 0 {
         eprintln!("no work unit sized: run `array-drive1 support` first");
@@ -398,10 +431,12 @@ fn sweep(args: &[String]) -> i32 {
     writeln!(tsv).unwrap();
     let mut spec = std::io::BufWriter::new(std::fs::File::create(dir.join("spectra.f32")).unwrap());
     let mut steps = Vec::new();
-    for (k, &f) in freqs.iter().enumerate() {
-        // the thermal mark: a step starts at or below 72 C
+    let mut start_mark: u32 = if secs <= 6.5 { 72 } else { 66 };
+    for (k, &(f, occ)) in plan_steps.iter().enumerate() {
+        // the thermal mark: a 6 s step starts at or below 72 C and a longer one at or below 66 C; the mark drops by
+        // 3 C (to no lower than 55 C) each time a step ends at 83 C or above. Nothing polls the card inside a step.
         let mut waited = 0u32;
-        while nv.temperature().unwrap_or(0) > 72 {
+        while nv.temperature().unwrap_or(0) > start_mark {
             std::thread::sleep(std::time::Duration::from_secs(5));
             waited += 5;
         }
@@ -446,6 +481,7 @@ fn sweep(args: &[String]) -> i32 {
             (h - h.round()).abs() * (fd / 2.0) < 4.0 * df && h.round() >= 1.0
         };
         let mut thin: Vec<usize> = Vec::new();
+        let mut rate_sum = 0.0f64;
         for &s in &sensors {
             let raw: Vec<(f64, f64)> = (0..nb)
                 .map(|b| (g.mean2[s * g.n_bins + b] as f64 * 2.0, g.clk1[s * g.n_bins + b] as f64))
@@ -460,6 +496,7 @@ fn sweep(args: &[String]) -> i32 {
             let md = raw.iter().zip(&ok).filter(|(_, &o)| o).map(|(v, _)| v.0).sum::<f64>() / cnt;
             let mc = raw.iter().zip(&ok).filter(|(_, &o)| o).map(|(v, _)| v.1).sum::<f64>() / cnt;
             let mr = raw.iter().zip(&ok).filter(|(_, &o)| o).map(|(v, _)| v.1 / v.0).sum::<f64>() / cnt;
+            rate_sum += mr;
             write!(tsv, "{k}\t{fd:.6}\t{s}\t{md:.3}\t{mc:.3}").unwrap();
             for q in 0..3 {
                 let x: Vec<f64> = (0..nb)
@@ -537,11 +574,36 @@ fn sweep(args: &[String]) -> i32 {
                     .collect();
                 let (ah, ph) = line(&common[q], 0, nb, fd / 2.0, t0_s);
                 let (a1, p1) = line(&common[q], 0, nb, fd, t0_s);
-                growth.push(json!({"series": names[q], "half": ah, "ph_half": ph, "f": a1, "ph_f": p1, "thirds": th}));
+                // the stake's R-BUILD: the half line in consecutive windows of 8 drive cycles
+                let wl = (8.0 * 1e9 / fd / grid::G_NS as f64).round() as usize;
+                let wins: Vec<Value> = (0..nb / wl.max(1))
+                    .map(|j| {
+                        let (a, p) = line(&common[q], j * wl, (j + 1) * wl, fd / 2.0, t0_s);
+                        json!([a, p])
+                    })
+                    .collect();
+                // the series folded on two drive periods, 100 bins (the drive is on in bins 0..25 and 50..75)
+                let dt_s = grid::G_NS as f64 * 1e-9;
+                let mut acc = vec![(0.0f64, 0u32); 100];
+                for b in 0..nb {
+                    let ph = ((t0_s + (b as f64 + 0.5) * dt_s) * fd / 2.0).fract();
+                    let i = ((ph * 100.0) as usize).min(99);
+                    acc[i].0 += common[q][b];
+                    acc[i].1 += 1;
+                }
+                let fold: Vec<Value> = acc.iter().map(|&(a, c)| if c > 0 { json!(a / c as f64) } else { Value::Null }).collect();
+                growth.push(json!({"series": names[q], "half": ah, "ph_half": ph, "f": a1, "ph_f": p1, "thirds": th, "half_windows_of_8_cycles": wins, "folded_two_periods": fold}));
             }
         }
         spec.flush().unwrap();
         tsv.flush().unwrap();
+        // the clock (the sensors' mean ratio, cycles a ns) over 10 ms blocks: its mean in MHz, its lowest and highest
+        let read_n = (sensors.len() - thin.len()).max(1) as f64;
+        let scale = sensors.len() as f64 / read_n;
+        let clock_mhz = rate_sum / read_n * 1000.0;
+        let blocks: Vec<f64> = common[2].chunks(grid::CLOCK_BLOCK_BINS).filter(|c| c.len() == grid::CLOCK_BLOCK_BINS).map(|c| scale * c.iter().sum::<f64>() / c.len() as f64).collect();
+        let lo = blocks.iter().cloned().fold(f64::INFINITY, f64::min);
+        let hi = blocks.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
         let r = &out.record;
         let wall_s = (r["cpu_us_end"].as_u64().unwrap_or(0).saturating_sub(r["cpu_us_start"].as_u64().unwrap_or(0))) as f64 * 1e-6;
         let power_w = r["energy_mj"].as_u64().map(|e| e as f64 * 1e-3 / wall_s.max(1e-9));
@@ -554,9 +616,10 @@ fn sweep(args: &[String]) -> i32 {
             if out.void_idle { "  (another process on the card)" } else { "" }
         );
         steps.push(json!({
-            "step": k, "f_hz": fd, "period_ns": period, "temp_before": temp_b, "temp_after": temp_a, "cool_wait_s": waited,
+            "step": k, "f_hz": fd, "occupancy": occ, "period_ns": period,
+            "clock_mean_mhz": clock_mhz, "clock_lo_mhz": clock_mhz * (1.0 + lo), "clock_hi_mhz": clock_mhz * (1.0 + hi), "temp_before": temp_b, "temp_after": temp_a, "cool_wait_s": waited,
             "power_w": power_w, "void_clock": out.void_clock, "void_idle": out.void_idle,
-            "clock_worst_dev": r["clock_worst_dev"], "clock_worst_sm": r["clock_worst_sm"], "pstate_changed": r["pstate_changed"],
+            "clock_worst_dev": r["clock_worst_dev"], "clock_worst_sm": r["clock_worst_sm"], "pstate_changed": r["pstate_changed"], "start_mark_c": start_mark,
             "throttle_before": r["throttle_before"], "throttle_after": r["throttle_after"],
             "snapshot_before": r["snapshot_before"], "snapshot_after": r["snapshot_after"],
             "coverage": r["coverage"], "lost": r["lost"], "unplaced": r["unplaced"], "duration_median_ns": r["duration_median_ns"],
@@ -575,10 +638,149 @@ fn sweep(args: &[String]) -> i32 {
             eprintln!("card at {temp_a} C: stopping");
             return 5;
         }
+        if temp_a >= 83 && start_mark > 55 {
+            start_mark = start_mark.saturating_sub(3).max(55);
+            println!("  step ended at {temp_a} C: the start mark is now {start_mark} C");
+        }
     }
     0
 }
 
+
+
+/// The largest line of a kept spectrum within `half_width` Hz of `centre`: (frequency, amplitude).
+fn largest_near(a: &[f32], df: f64, centre: f64, half_width: f64) -> (f64, f64) {
+    let lo = (((centre - half_width) / df).ceil().max(1.0)) as usize;
+    let hi = (((centre + half_width) / df).floor() as usize).min(a.len().saturating_sub(1));
+    let mut best = (f64::NAN, 0.0f64);
+    for i in lo..=hi {
+        if a[i] as f64 > best.1 {
+            best = (i as f64 * df, a[i] as f64);
+        }
+    }
+    best
+}
+
+/// The floor of a kept spectrum at `fc`: its median from 0.8 to 1.25 of `fc`, leaving out four bins each side of
+/// every multiple of `sub` (the drive's lines and their fractions).
+fn floor_at(a: &[f32], df: f64, fc: f64, sub: f64) -> f64 {
+    let (lo, hi) = ((0.8 * fc / df) as usize, ((1.25 * fc / df) as usize).min(a.len().saturating_sub(1)));
+    let mut v: Vec<f64> = (lo.max(2)..=hi)
+        .filter(|&b| {
+            if sub <= 0.0 {
+                return true;
+            }
+            let h = b as f64 * df / sub;
+            !((h - h.round()).abs() * sub < 4.0 * df && h.round() >= 1.0)
+        })
+        .map(|b| a[b] as f64)
+        .collect();
+    median(&mut v)
+}
+
+/// The reads of amendments 9, 10 and 11 on a stored sweep: `array-drive1 sweep-read <tag>`.
+fn sweep_read(tag: &str) -> i32 {
+    let dir = data_dir().join(format!("sweep/{tag}"));
+    let j = read_json(&dir.join("sweep.json"));
+    let (n_keep, df) = (j["n_keep"].as_u64().unwrap() as usize, j["df_hz"].as_f64().unwrap());
+    let raw = std::fs::read(dir.join("spectra.f32")).unwrap();
+    // the clock's mean series: series 2 (rate), the second array (the amplitude of the sensors' mean series)
+    let spec = |step: usize| -> Vec<f32> {
+        let o = (step * 6 + 5) * n_keep * 4;
+        raw[o..o + n_keep * 4].chunks(4).map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]])).collect()
+    };
+    let steps = j["steps"].as_array().unwrap();
+    let f_of = |s: &Value| s["f_hz"].as_f64().unwrap_or(0.0);
+    let o_of = |s: &Value| s["occupancy"].as_f64().unwrap_or(1.0);
+    let mut idx: Vec<usize> = (0..steps.len()).collect();
+    idx.sort_by(|&a, &b| (f_of(&steps[a]), o_of(&steps[a])).partial_cmp(&(f_of(&steps[b]), o_of(&steps[b]))).unwrap());
+    let mut still: Vec<f64> = steps.iter().filter(|s| f_of(s) == 0.0).filter_map(|s| s["clock_mean_mhz"].as_f64()).collect();
+    let still_mhz = median(&mut still);
+    println!("sweep {tag}: {} steps, arm {}, {} s a step; the clock with no drive {still_mhz:.1} MHz (median of {} steps)", steps.len(), j["arm"], j["seconds"], still.len());
+    // the clock's own largest line with no drive, 0.3 to 30 Hz
+    let mut own: Vec<(f64, f64)> = steps.iter().enumerate().filter(|(_, s)| f_of(s) == 0.0).map(|(k, _)| {
+        let a = spec(k);
+        largest_near(&a, df, 15.15, 14.85)
+    }).collect();
+    own.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
+    println!("the clock's largest line with no drive, 0.3 to 30 Hz, a step: {}", own.iter().map(|(f, a)| format!("{f:.2} Hz {:.2} %", 100.0 * a)).collect::<Vec<_>>().join("; "));
+    println!("\n   drive  strength  power    clock lowest..highest (share of no drive)   line at f (x floor)   line at f/2 (x floor)   largest within 1 Hz of f/2      f/2 phase in thirds");
+    let mut rows = Vec::new();
+    for &k in &idx {
+        let s = &steps[k];
+        let (f, o) = (f_of(s), o_of(s));
+        if s["void_idle"].as_bool().unwrap_or(false) {
+            println!("{f:8.3}  step {k} not read: another process on the card");
+            continue;
+        }
+        let (lo, hi) = (s["clock_lo_mhz"].as_f64().unwrap_or(f64::NAN) / still_mhz, s["clock_hi_mhz"].as_f64().unwrap_or(f64::NAN) / still_mhz);
+        let pw = s["power_w"].as_f64().unwrap_or(f64::NAN);
+        if f == 0.0 {
+            println!("no drive  {:8}  {pw:5.1} W  {lo:.3} .. {hi:.3}", "");
+            continue;
+        }
+        let a = spec(k);
+        let c = s["common"].as_array().unwrap().iter().find(|c| c["series"] == "rate").unwrap();
+        let (af, ah) = (c["f"].as_f64().unwrap(), c["half"].as_f64().unwrap());
+        let (ff, fh) = (floor_at(&a, df, f, f / 2.0), floor_at(&a, df, f / 2.0, f / 2.0));
+        let (nf, na) = largest_near(&a, df, f / 2.0, 1.0f64.min(f / 4.0));
+        let ph: Vec<String> = c["thirds"].as_array().unwrap().iter().map(|t| format!("{:+.2}", t["ph_half"].as_f64().unwrap())).collect();
+        println!(
+            "{f:8.3}  {o:8.4}  {pw:5.1} W  {lo:.3} .. {hi:.3}   {:7.3} % ({:6.0})   {:7.3} % ({:6.1})   {nf:7.3} Hz {:7.3} % ({:6.1})   {}",
+            100.0 * af, af / ff, 100.0 * ah, ah / fh, 100.0 * na, na / fh, ph.join(" ")
+        );
+        rows.push((f, o, af, af / ff, ah, ah / fh, nf, na / fh, lo, hi));
+    }
+    // amendment 9's candidates: the half line over its floor, against the driven steps' median by 5 MADs
+    let mut x: Vec<f64> = rows.iter().map(|r| r.5).collect();
+    let med = median(&mut x);
+    let mut dev: Vec<f64> = rows.iter().map(|r| (r.5 - med).abs()).collect();
+    let mad = median(&mut dev);
+    println!("\nthe half line over its floor: median {med:.2}, median absolute deviation {mad:.2}; candidates (above {:.2}):", med + 5.0 * mad);
+    for r in rows.iter().filter(|r| r.5 > med + 5.0 * mad) {
+        println!("  drive {:.3} Hz at strength {:.4}: {:.3} % at f/2, {:.1} times its floor", r.0, r.1, 100.0 * r.4, r.5);
+    }
+    // amendment 10's tongue: adjacent steps whose largest line near f/2 sits within 0.1 Hz of f/2 at 5 floors or more
+    let inside: Vec<bool> = rows.iter().map(|r| (r.6 - r.0 / 2.0).abs() <= 0.1 && r.7 >= 5.0).collect();
+    let mut k = 0;
+    println!("\nruns of adjacent steps locked at f/2 (within 0.1 Hz, 5 floors or more):");
+    while k < rows.len() {
+        if inside[k] {
+            let mut e = k;
+            while e + 1 < rows.len() && inside[e + 1] {
+                e += 1;
+            }
+            println!("  {:.3} to {:.3} Hz ({} steps)", rows[k].0, rows[e].0, e - k + 1);
+            k = e + 1;
+        } else {
+            k += 1;
+        }
+    }
+    // amendment 11's gain: per frequency, the line at f against the strength
+    let mut fs: Vec<f64> = rows.iter().map(|r| r.0).collect();
+    fs.dedup_by(|a, b| (*a - *b).abs() < 1e-9);
+    if rows.iter().any(|r| r.1 < 0.999) {
+        println!("\nthe gain, a frequency:");
+        for f in fs {
+            let v: Vec<&(f64, f64, f64, f64, f64, f64, f64, f64, f64, f64)> = rows.iter().filter(|r| (r.0 - f).abs() < 1e-9).collect();
+            let least = v.iter().find(|r| r.3 >= 5.0).map(|r| r.1);
+            println!("  {f:.3} Hz: smallest strength at 5 floors or more: {:?}; largest swing {:.3} .. {:.3}", least, v.iter().map(|r| r.8).fold(f64::INFINITY, f64::min), v.iter().map(|r| r.9).fold(f64::NEG_INFINITY, f64::max));
+            for (i, r) in v.iter().enumerate() {
+                let half = v.iter().find(|q| (q.1 * 2.0 - r.1).abs() < 1e-6);
+                println!("    strength {:.4}: line {:.4} %, gain {:.3} (share of the clock a unit of strength){}", r.1, 100.0 * r.2, r.2 / r.1,
+                    match half { Some(q) => format!(", {} the line at half the strength", growth_ratio(q.2, r.2)), None => String::new() });
+                let _ = i;
+            }
+        }
+    }
+    0
+}
+
+/// The ratio of a line to the line at half the drive's strength, against 2 (proportion).
+fn growth_ratio(at_half: f64, at_full: f64) -> String {
+    let r = at_full / at_half;
+    format!("{r:.2} times{}", if r > 2.2 { " (faster than proportion)" } else if r < 1.8 { " (slower than proportion)" } else { " (in proportion)" })
+}
 
 /// The sweep reader's plants, on synthetic series (no card): a line planted at half the drive frequency must come
 /// back in amplitude and phase; the same series without it must read at its floor; a line planted on one sensor only
@@ -630,6 +832,33 @@ fn sweep_plants() -> i32 {
     let pk = (kb - 2..=kb + 2).map(|i| 2.0 * (re[i] * re[i] + im[i] * im[i]).sqrt() / sw).fold(0.0, f64::max);
     let ok = (pk / 1e-4 - 1.0).abs() < 0.1;
     println!("P-S4 spectrum scale: peak {pk:.4e} (planted 1e-4): {}", if ok { "caught" } else { "MISSED" });
+    bad += !ok as i32;
+    // P-S5: a line at 50 - 2 f and none at f / 2 (f = 20.4 Hz, 20 s): the reader's largest line near f / 2 sits at 9.2 Hz
+    {
+        let nb = 200_000usize;
+        let n_fft = nb.next_power_of_two();
+        let df = 1.0 / dt / n_fft as f64;
+        let f = 20.4f64;
+        let mut r2 = Rng::derive(SEED, "sweep/plants/5");
+        let win: Vec<f64> = (0..nb).map(|b| 0.5 - 0.5 * (2.0 * std::f64::consts::PI * (b as f64 + 0.5) / nb as f64).cos()).collect();
+        let sw: f64 = win.iter().sum();
+        let mut re = vec![0f64; n_fft];
+        let mut im = vec![0f64; n_fft];
+        for b in 0..nb {
+            let x = (r2.uniform() - 0.5) * 2e-4 + 1e-4 * (2.0 * std::f64::consts::PI * (50.0 - 2.0 * f) * (b as f64 + 0.5) * dt).cos();
+            re[b] = x * win[b];
+        }
+        fft(&mut re, &mut im);
+        let a: Vec<f32> = (0..n_fft / 2).map(|i| (2.0 * (re[i] * re[i] + im[i] * im[i]).sqrt() / sw) as f32).collect();
+        let (nf, na) = largest_near(&a, df, f / 2.0, 1.0);
+        let ok = (nf - 9.2).abs() <= 0.1 && (nf - 10.2).abs() > 0.1;
+        println!("P-S5 a line at 50 - 2 f, none at f/2: the largest line near f/2 = 10.2 Hz sits at {nf:.3} Hz ({na:.3e}): {}", if ok { "caught" } else { "MISSED" });
+        bad += !ok as i32;
+    }
+    // P-S6: the growth read: 0.01 at a quarter and 0.04 at a half is faster than proportion; 0.02 at a half is in proportion
+    let (g4, g2) = (growth_ratio(0.01, 0.04), growth_ratio(0.01, 0.02));
+    let ok = g4.starts_with("4.00") && g4.contains("faster") && g2.starts_with("2.00") && g2.contains("in proportion");
+    println!("P-S6 growth against strength: {g4}; {g2}: {}", if ok { "caught" } else { "MISSED" });
     bad += !ok as i32;
     println!("sweep plants missed: {bad}");
     bad
@@ -1069,6 +1298,7 @@ fn main() {
         Some("null-block") => null_block(num(2), num(3)),
         Some("sweep") => sweep(&args),
         Some("sweep-plants") => sweep_plants(),
+        Some("sweep-read") => sweep_read(&args[2]),
         _ => {
             eprintln!("usage: array-drive1 support | p0-block <n> <attempt> | p0-commit | null-block <n> <attempt>");
             2

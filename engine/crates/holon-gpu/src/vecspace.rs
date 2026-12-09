@@ -114,6 +114,73 @@ impl DeviceSpace {
         host.truncate(k);
         host
     }
+
+    /// Additive timing helper for WORKLOADS-1: runs `dot` (partials + sum + dtoh) and returns
+    /// `(value, kernel_ms)` where `kernel_ms` brackets `f_dot` + `f_sum` via CUDA events.
+    pub fn dot_timed(&self, a: &CudaSlice<f64>, b: &CudaSlice<f64>) -> Result<(f64, f32), FciGpuError> {
+        assert_eq!(a.len(), b.len());
+        let n = a.len();
+        let nb = Self::nblocks(n);
+        self.ensure_partials(nb);
+        let t0 = self.stream.record_event(None)?;
+        {
+            let mut p = self.partials.borrow_mut();
+            let nn = n as i64;
+            let mut lb = self.stream.launch_builder(&self.f_dot);
+            lb.arg(a).arg(b).arg(&mut *p).arg(&nn);
+            unsafe { lb.launch(grid_for(nb as i64))? };
+        }
+        let nb_i = nb as i64;
+        let kk = 1i32;
+        {
+            let p = self.partials.borrow();
+            let mut out = self.out.borrow_mut();
+            let mut b = self.stream.launch_builder(&self.f_sum);
+            b.arg(&*p).arg(&nb_i).arg(&kk).arg(&mut *out);
+            let cfg = cudarc::driver::LaunchConfig { grid_dim: (1, 1, 1), block_dim: (MAX_M as u32 + 1, 1, 1), shared_mem_bytes: 0 };
+            unsafe { b.launch(cfg)? };
+        }
+        let t1 = self.stream.record_event(None)?;
+        let out = self.out.borrow();
+        let mut host = vec![0.0f64; MAX_M + 1];
+        self.stream.memcpy_dtoh(&*out, &mut host)?;
+        self.stream.synchronize()?;
+        let ms = t0.elapsed_ms(&t1)?;
+        Ok((host[0], ms))
+    }
+
+    /// Additive timing helper for WORKLOADS-1: runs `reps` calls of `axpy` either per-call synced
+    /// or async-pipelined, returning `(total_kernel_ms, total_wall_ms)`.
+    pub fn axpy_timed(&self, a: f64, x: &CudaSlice<f64>, y: &mut CudaSlice<f64>, reps: usize, sync_each: bool) -> Result<(f64, f64), FciGpuError> {
+        assert_eq!(x.len(), y.len());
+        let n = y.len() as i64;
+        self.stream.synchronize()?;
+        let tw0 = std::time::Instant::now();
+        let mut kern_ms = 0.0f64;
+        if sync_each {
+            for _ in 0..reps {
+                let e0 = self.stream.record_event(None)?;
+                let mut lb = self.stream.launch_builder(&self.f_axpy);
+                lb.arg(&a).arg(x).arg(&mut *y).arg(&n);
+                unsafe { lb.launch(grid_for(n))? };
+                let e1 = self.stream.record_event(None)?;
+                self.stream.synchronize()?;
+                kern_ms += e0.elapsed_ms(&e1)? as f64;
+            }
+        } else {
+            let e0 = self.stream.record_event(None)?;
+            for _ in 0..reps {
+                let mut lb = self.stream.launch_builder(&self.f_axpy);
+                lb.arg(&a).arg(x).arg(&mut *y).arg(&n);
+                unsafe { lb.launch(grid_for(n))? };
+            }
+            let e1 = self.stream.record_event(None)?;
+            self.stream.synchronize()?;
+            kern_ms = e0.elapsed_ms(&e1)? as f64;
+        }
+        let wall_ms = tw0.elapsed().as_secs_f64() * 1e3;
+        Ok((kern_ms, wall_ms))
+    }
 }
 
 impl VectorSpace<f64> for DeviceSpace {

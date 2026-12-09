@@ -1,6 +1,6 @@
 # How this was done: the line from the CIRIS Covenant to Holon
 
-Written 4 December 2026 (second writing that day) from the git histories of the repositories named below and from the
+Written 9 December 2026 from the git histories of the repositories named below and from the
 papers' own records. Every dated statement carries the repository and the commit it rests on.
 Where the record does not show something, this says so. Misses, corrections and withdrawn claims
 are in the line with the results, because they are how the work moved.
@@ -29,6 +29,8 @@ agrees with it.
 | 2 December 2026 | An outside reproduction of the proofs, the kernel and the engine's tests | CIRISHolon issue 138 |
 | 3 December 2026 | The speed of light: one number on three directions, forced by the geometry of the walk | CIRISHolon |
 | 4 December 2026 | The straight line, ending at the weave; the drive, and its first values | CIRISHolon |
+| 5 to 8 December 2026 | The special world; the fair table; the maximal; the tower of one walk and one read | CIRISHolon |
+| 9 December 2026 | One read on every floor; the drive picks the frames; the driven walk exact on a chip | CIRISHolon |
 
 ## 1. The agent and the Covenant (2025)
 
@@ -172,7 +174,7 @@ referee and its kill, before the instrument that tests it exists.
   (`CIRISConstitution@b9a3fe3`): the part of the Constitution that decides what signed
   statements mean, "stated as one function and proved" (`CIRISKernel@37476f4`).
 
-## 8. Holon (August 2026 to 4 December 2026)
+## 8. Holon (August 2026 to 9 December 2026)
 
 - **26 August 2026.** The first commit: "the object as engineering contract, verified"
   (`CIRISHolon@d3993c83`). A holon is a component that is a whole and a part at once. A level of
@@ -285,6 +287,67 @@ referee and its kill, before the instrument that tests it exists.
   the same week: content can be held by a set and by no member of it, so nothing about a set is
   read from silence. The 67 declarations convert by one rule and each answers as before
   (`standard/HSL-DRAFT.md`, spec string `ciris/hsl/0`, not frozen).
+
+- **5 and 6 December 2026.** Step 12 is restated: among the cuts of the beat read from their own
+  start, ours is the coarsest and pays the highest price, and it is the special one
+  (`CIRISHolon@11568ebc`). The case is counted against a smooth universe fairly, shared
+  confirmations counting for every column, and `STEELMAN.md` is written as a tower of seven papers
+  (`@bd30d365`, `@c65abac2`). ARRAY-DRIVE-1 is staked: the walk laid on a graphics card's 38
+  processor pairs, the array of January's ossicle (`@28f36192`).
+- **7 December 2026. The maximal.** After a session scored the frame below its own record, the
+  research lead rules the stance: the frame has no free parameter and assumes nothing; an
+  observable is derived or a derivation is owed; the fair table uses five words, the same for
+  every column, and reads 14.5 of 18 against 7 and 2 (`@ad5f4dc1`, `@87e92690`). The same day the
+  reading of the sixteen is forced by the walk, 1 of 65,536 (`@0ae96f11`); the loop closes on the
+  measured horizon at tan beta `51.9` (`@7e4ae4ae`); and `0.0205` is stated as computed and
+  converged, its closed form a hypothesis until a run decides it, after paper 4's blind review
+  (`@bd4e9da6`). A stake that read the lone word where the spine names the group of three is
+  refused, and the audit gains the rule (`@ead02eff`).
+- **8 December 2026. One walk and one read.** The tower is rebuilt on its ground: the read, one
+  operation `R_n(e) = e I + (1 - e) n n^T`, with twenty-two theorems in `Read.lean`; ten forced
+  floors in nine papers; paper 0 blind-reviewed, twenty items applied. A backpass over the words
+  finds one running against its sense, the read's "strength" for what it keeps, and renames it
+  the keep (`@e833d0e0`).
+- **9 December 2026, morning. What the ground can compute.** The BARRINGTON line lands
+  (`@13bad2a8`, `@d6341e02`): one thing with frames chosen from outside computes `NC^1`; two
+  things in contact through the read's reversible form compute BQP, by Born's rule and not by
+  postselection, inside the light cone. So `n` things cost `2^n` amplitudes on silicon, as for
+  any quantum computer. With the walk's capability known to be no more than that, the research
+  lead lifts the holds that had been kept on the computing line since 4 December.
+- **9 December 2026. One read on every floor.** ONE-READ-1, staked on 7 December, fires its branch
+  ONE: every floor's banked number reproduced through one shared function for the read, 4,307
+  sessions and 353,508,704 calls on five certified kernels, none differing from its referee in
+  any bit (`@74af55da`). One tier's rows had been read before their binding was written; they
+  were read again in order and came out byte for byte (`@42c2d948`). Paper 0's one pending mark
+  is filled (`@1589a890`).
+- **9 December 2026. The drive picks the frames.** A thing held at mode `k` and driven by whole
+  hops `m` feels exactly the undriven frame at mode `m k`: 524,288 of 524,288 on a kernel tier,
+  and a theorem for any group whose turns add their angles (`@74af55da`,
+  `lean/CIRISHolon/DriveProgram.lean`, `@8dd0176e`). With the drive's setting as the only input
+  per frame the NAND trees of BARRINGTON-1 run exactly, 70,738 of 70,738 values. A thing at rest
+  feels nothing under any setting. The drive buys distance per frame, not inputs per frame.
+- **9 December 2026. The driven walk on a chip.** ARRAY-DRIVE-1's first medium for a driven block
+  is found by blind review to have a wall that is not a bijection; it is rebuilt from
+  `Drive.lean`'s own rule. On the card the walk is then bit-equal to its twin in every arm over
+  378 captures, eleven planted faults caught, and run 200 steps forward and 200 back it returns
+  within `8.9e-15` of where it began. In the chip's own cycles an extra step inside a driven block
+  costs `0.81` of a plain tick, so a fully driven run at four steps a tick reaches the same front
+  in `0.852` of the undriven run's time. Two of the four predictions staked that day held and two
+  missed, and all four branches are in the record
+  (`conformance/omega/array_drive1/discover/DIAL_FIRST.md`). The gain is the tick's fixed work
+  shared over more steps: subcycling, Berger and Oliger's, credited. Asked whether this was
+  computing faster than a classical machine, the session answered that both arms were one program
+  on one classical chip; the precedent is 25 July, when "first measured super-classical share"
+  was withdrawn as convergent art before it reached the stance (`CIRISOntology@4a89913`).
+- **9 December 2026. Rank one against the join.** RANK-JOIN-1 is read and fires the branch its
+  stake forecast: rank one's Dirac mass, `104.6` GeV, does not close the join anywhere on the
+  grid, `g > 0` at 37 of 37 points. The value that closes it at the band's edge is `181.0` GeV, a
+  factor `1.731`, inside the join's own band and `1.4 %` above the top at the join, `178.5` GeV
+  (`@0ad66fd5`). The forecast's three figures did not come out.
+- **9 December 2026, afternoon.** The research lead asks for every old reviewer's item to be found
+  and answered, a blind review of the whole tower, and the Lean checked file by file. Those lines
+  are running as this is written. The tower's own list stands at 11 of 24 tasks
+  (`papers/tower/NEW_TOWER.md`).
 
 **Two dark-energy positions stand on the record, and they disagree.** The July registration bets
 on a dark energy that thaws. Holon's frame says it never changes. DESI's third release decides

@@ -108,3 +108,11 @@ result as written on the day.
 |---|---|---|
 | `STEELMAN.md` | the steelman as a tower of seven papers numbered by the old papers, with the keystone carried inside other sections, before it was arranged as the tower of one walk and one read, floors 0 to 14 | `STEELMAN.md` |
 | `PHILOLOGY_BACKPASS.md` | the backpass of the tower of seven papers, before the read was the ground: no entries for the keep, the class, the floors, the first frame or the words of the debt, and the read's share called its strength | `PHILOLOGY_BACKPASS.md` |
+
+## 2026-12-09
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `CLAUDE.md` | the working guide and the straight line as they stood before the runs of 9 December: no experiments section, step 10 without the drive as the hand that picks the frames or the chip's numbers, no rule for where a result was made or what a speed is faster than | `CLAUDE.md` |
+| `PHILOLOGY_BACKPASS.md` | the backpass of the tower of one walk and one read, before the words were traced to the repositories they came from and before the words of the drive, the chip and the experiment | `PHILOLOGY_BACKPASS.md` |
+| `LINEAGE.md` | the history through 4 December, from `docs/history/`, before 5 to 9 December were added: the maximal, the tower of one walk and one read, one read on every floor, the drive as the hand that picks the frames, the driven walk on a chip | `docs/history/LINEAGE.md` |

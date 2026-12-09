@@ -1,0 +1,13 @@
+  red row L 512 m 2 d [1, 0, 0]: s_d 2.661029225559 against 2.000108636373
+  red row L 512 m 2 d [1, 1, 0]: s_d 2.500084491685 against 2.000108636373
+  red row L 512 m 2 d [1, 1, 1]: s_d 2.403770575182 against 2.000108636373
+  red row L 512 m 4 d [1, 0, 0]: s_d 2.339427035859 against 2.000434578220
+  red row L 512 m 4 d [1, 1, 0]: s_d 2.207937210027 against 2.000434578220
+  red row L 512 m 4 d [1, 1, 1]: s_d 2.150206346061 against 2.000434578220
+  red row L 512 m 8 d [1, 0, 0]: s_d 2.118950811243 against 2.001738836822
+  red row L 512 m 8 d [1, 1, 0]: s_d 2.064498321556 against 2.001738836822
+  red row L 512 m 8 d [1, 1, 1]: s_d 2.044600975557 against 2.001738836822
+  red row L 512 m 16 d [1, 0, 0]: s_d 2.039504130974 against 2.006963750620
+  red row L 512 m 16 d [1, 1, 0]: s_d 2.023545127666 against 2.006963750620
+  red row L 512 m 16 d [1, 1, 1]: s_d 2.018089137615 against 2.006963750620
+G-AN on its plant, m = pi/64 (the plant convicts when RED) RED: the largest |s_d - (3 + log2(omega(m d) / omega(2 m d)))| over the read momenta 6.609e-1 (bar 1e-12)

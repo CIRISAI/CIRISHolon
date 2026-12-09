@@ -10,6 +10,7 @@
 //! - tag 2, an export: `id`, `nargs`, args (f64 bits), `nret`, rets (bits), `nmem`, memory words (bits). Ids:
 //!   1 `sxc_pairsum(n)` (mem `PAIR[0..n)`; ret the sum); 2 `sxd_coh(n)` (ret the i32; one ret word more: the FNV-1a of `COH`);
 //!   3 `sxd_pctl(n, l)` (ret the f64); 4 `sxd_kernel(plant)` (ret the i32; mem `KBLD`, 432 words);
+//!   8 `sxc_chain(L, R, axis, p, state, cone, mb, mc, drop)` (mem `PAR` 8 words, then `OUTC` 4 words out; ret i32);
 //!   5 `sxc_slab(L, R, win)` (mem `PAIR[0..L)`; ret the f64); 6 `sxc_line(N, inv)` (mem: `LINE` in, then `LINE` out; ret i32).
 use holon_kernel_ref::walkc::{eval_c, eval_d, fnv, Kernel, TablesD, NI, NO};
 use holon_unify::ripples_c as rc;
@@ -131,6 +132,21 @@ fn main() {
                         let mut line: Vec<rc::C> = (0..nn).map(|i| (f(mem[2 * i]), f(mem[2 * i + 1]))).collect();
                         rc::fft3_line(&Kernel, &mut line, inv);
                         rets[0] == 1 && (0..nn).all(|i| line[i].0.to_bits() == mem[2 * nn + 2 * i] && line[i].1.to_bits() == mem[2 * nn + 2 * i + 1])
+                    }
+                    8 => {
+                        let g = |i: usize| f(args[i]) as i64;
+                        let pm: Vec<f64> = mem[..8].iter().map(|&b| f(b)).collect();
+                        let state = g(4) as u32;
+                        let mut par = rc::Par::default();
+                        match state {
+                            0 => par.p = pm[0],
+                            3 => par.t = pm[0],
+                            4 => par.mu = pm[0],
+                            5 => par.r = pm[0],
+                            _ => {}
+                        }
+                        let (e, c, sw, rot) = rc::chain(&Kernel, g(0), g(1), g(2) as usize, g(3) == 1, state, g(5) as i32, &par, g(6), g(7), g(8));
+                        rets[0] == 1 && mem[8] == e.to_bits() && mem[9] == c.to_bits() && mem[10] == (sw as f64).to_bits() && mem[11] == (rot as f64).to_bits()
                     }
                     _ => false,
                 };

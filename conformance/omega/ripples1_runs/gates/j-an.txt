@@ -1,0 +1,1 @@
+G-AN GREEN: the largest |s_d - (3 + log2(omega(m d) / omega(2 m d)))| over the read momenta 4.441e-16 (bar 1e-12)

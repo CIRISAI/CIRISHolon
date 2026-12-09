@@ -95,6 +95,7 @@ while (p < J.length) {
     else if (id === 3) { rets = [bitsOf(K.sxd_pctl(a[0], a[1]))]; memOut = new BigUint64Array(0); }
     else if (id === 4) { rets = [BigInt(K.sxd_kernel(a[0]))]; memOut = get(KBLD, 432); }
     else if (id === 5) { put(PAIR, memIn); rets = [bitsOf(K.sxc_slab(a[0], a[1], a[2]))]; }
+    else if (id === 8) { put(HEADC + 0x40, memIn); const r = K.sxc_chain(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8]); rets = [BigInt(r)]; memOut = BigUint64Array.from([...memIn, ...get(HEADC + 0x80, 4)]); }
     else if (id === 6) { put(LINE, memIn); const r = K.sxc_line(a[0], a[1]); const out = get(LINE, 2 * a[0]); memOut = new BigUint64Array(memIn.length + out.length); memOut.set(memIn); memOut.set(out, memIn.length); rets = [BigInt(r)]; }
     else throw new Error(`ripples_run: unknown export id ${id}`);
     const fr = new BigUint64Array(3 + na + 1 + rets.length + 1 + memOut.length);

@@ -140,3 +140,40 @@ pin or kernel line moves.
 main build. **TP14 is caught at the PTX gate**: with `-fmad=true` the PTX holds 29 `fma.rn.f64` and 160 f64 operations without `.rn`,
 PTX gate RED. TP17's `TAB_EXP4` in the `--ts` output differs from `--slot`'s (`16a8fbb0…` against `80c60823…`). The plants' gate
 reads follow.
+
+**The device plants' reads** (grace-sched 105953-7a6de3, 147 s, card at most 71 C; `TSG0` and `TSG0e` as above, at every shape and
+split, twice):
+
+| plant | gate | read |
+|---|---|---|
+| TP15 a store into the next walk's slot | TSG0 | caught, RED at all 18 runs: 85,291 ops differ and 2,049 of 4,096 slots differ at the first |
+| TP16 the table guard dropped | TSG0 | caught, RED at all 18: 2,048 flag lines without the flag (the `e = len + 15` lines) |
+| TP25 the table guard's `len` from the slot's `m` | TSG0 | caught, RED at all 18: 2,048 flag lines without the flag (the `e = len + 15` lines) |
+| TP26 the slot guard at `0x110000` | TSG0 | caught, RED at all 18: 4,779 flag lines without the flag, 2,708 slots differ, the padding slot written |
+| TP27 the table row's `d & 7` test dropped | TSG0 | caught, RED at all 18: 2,048 flag lines without the flag (the misaligned table lines) |
+| TP28 `tb` from table set 0 for every walk | TSG0 | caught, RED at all 18: 1,049,600 ops differ, all on set 1 |
+| TP14 `-fmad=true` | the PTX gate | caught: 29 `fma.rn.f64`, 160 f64 operations without `.rn` |
+| TP17 one `EXP4` entry moved one ulp | TSG0e | **missed**: 0 of 9,046,429 arguments differ at every shape, twice |
+
+**TP17, what the plant moved.** `build_tsd.sh` moves `TAB_EXP4[45]` and its comment calls that "the table's `j = 37`". The table's
+layout is eight constants, then two words per row `j` (`T`, then `Tlo`; `$a_exp` reads `EXP4 + 64 + 16 j`): index 45 is the low word
+`Tlo` of row `j = 18`, `5.266e-17`, and its ulp is `7.7e-33`. `$a_exp` adds `Tlo` to `T p` and then to `T` (`T = 1.1024` for `j =
+18`), so a move of `7.7e-33` lies far below half an ulp of the result (`1.1e-16`) and reaches no returned bit. The plant as built
+cannot be convicted by any bit gate. Row 37's `T` is index `8 + 2 x 37 = 82`. Restaking TP17 on a word that reaches the result is a
+change to a plant after its read, and it is the research lead's, as ruling 1 was; it is not made here.
+
+## The letter: (c), certified, the lane not
+
+Section 14, read in its order:
+- **Not (d).** TSG1 to TSG6 are green (steps 1 to 6 above), and every plant of TP1 to TP13 and TP19 to TP24 is caught (TP20 under
+  ruling 3, TP24 under ruling 1).
+- **(c), because TP17 is missed.** Section 14's (c) is "TSG0, TSG0e or TSG7 is red, or TP14 to TP18 is missed". TSG0, TSG0e and
+  TSG0t are green, and TSG7's first run is green (0 of 16,332 walks differ); TP17 is missed.
+
+**ONE-READ-1 reads TS on the kernel**, `kernel.wasm` sha256 `06805289f41893112783271144a4a70871bec4987170d4c1d6a8219a36e95a24`, the
+kernel certified at `d21e1c04` and unchanged since.
+
+What is still to be read on the device, and why none of it moves the letter: TSG7's remaining 17 runs (each run so far that reached
+83 C was stopped and is not a read), TP18 on TSG7, and TSG8's lane half. (a) needs TP17 caught; (d) reads TSG1 to TSG6 and the kernel
+and referee plants only. They are read and recorded here as the card allows. The letter moves to (a) only if the research lead
+restakes TP17 and every device gate and plant then reads green and caught.

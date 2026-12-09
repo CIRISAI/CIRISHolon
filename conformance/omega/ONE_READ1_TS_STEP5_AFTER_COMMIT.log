@@ -1,0 +1,33 @@
+grace-sched: 011224-250c1d queued: holon:one-read-1 tiers TS step5 after commit, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 011224-250c1d running (cap 3.5 GB, KSM merge on): ./step5_after_commit.sh
+HEAD dfb6f17f; gatets_ref.rs 4b10108849609813; dirty: 0
+== true referee, TSG3 and TSG4
+referee plant: none
+TSG3 kinds 0 to 2 excess: 11478 values; ratio to the bar: median 0.000e0, 99.9th 9.252e-5, largest 1.542e-4; not finite 0 (within)
+TSG3 kinds 3, 4 excess: 12540 values; ratio to the bar: median 9.560e-7, 99.9th 2.232e-4, largest 2.232e-4; not finite 0 (within)
+TSG3 nets: 7733 values; ratio to the bar: median 0.000e0, 99.9th 1.850e-5, largest 7.710e-5; not finite 0 (within)
+TSG3 kinds 3 and 4 net, relative difference (reported, decides nothing): largest 1.350e1 over 2124
+TSG3 refusal classes: 0 calls refused in one mode only
+(part 3 took 695.4 s)
+TSG4 kind 0 ts_net against two_sector_ticks: 1045 values; largest ratio to the bar 0.000e0; not finite 0 (within)
+TSG4 kind 0 ts_sector against sector_walk: 2508 values; largest ratio to the bar 3.084e-5; not finite 0 (within)
+TSG4 kind 1 against shared_read_bloch walks: 418 values; largest ratio to the bar 1.542e-4; not finite 0 (within)
+TSG4 kind 2 against bloch_minus_identity walks: 418 values; largest ratio to the bar 1.542e-5; not finite 0 (within)
+TSG4 kind 3 against x_dilated::sector: 1254 values; largest ratio to the bar 2.232e-4; not finite 0 (within)
+TSG4 kind 4 against dilation and reduce: 1254 values; largest ratio to the bar 2.232e-4; not finite 0 (within)
+TSG4 ts_word(0b1) against sector_walk(ER): 36 values; largest ratio to the bar 0.000e0; not finite 0 (within)
+(part 4=/home/emoore/CIRISHolon/.claude/tgt-ts/krecs took 52.4 s)
+GATETS_REF GREEN (3 4=/home/emoore/CIRISHolon/.claude/tgt-ts/krecs)
+true_exit=0
+== TP20, TSG3
+referee plant: TP20
+TSG3 kinds 0 to 2 excess: 11478 values; ratio to the bar: median 0.000e0, 99.9th 9.252e-5, largest 1.542e-4; not finite 0 (within)
+TSG3 kinds 3, 4 excess: 12540 values; ratio to the bar: median NaN, 99.9th NaN, largest NaN; not finite 7260 (OVER)
+TSG3 nets: 7733 values; ratio to the bar: median 1.455e9, 99.9th NaN, largest NaN; not finite 2904 (OVER)
+TSG3 kinds 3 and 4 net, relative difference (reported, decides nothing): largest NaN over 2124
+TSG3 refusal classes: 0 calls refused in one mode only
+(part 3 took 698.1 s)
+GATETS_REF RED: TSG3 kinds 3, 4 excess; TSG3 nets
+tp20_exit=1
+grace-sched: 011224-250c1d done: rc 0, 1446 s, need 0.05 GB (memory.peak 0.08, estimate 2)
+sched_exit=0

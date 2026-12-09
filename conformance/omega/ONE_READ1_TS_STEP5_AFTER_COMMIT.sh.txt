@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# TS ruling 3's reruns after the fix's commit (dfb6f17f): the true referee's TSG3, TSG4 on the kernel's records, then TP20's TSG3
+set -u
+cd /home/emoore/CIRISHolon/.claude/wt-ts/engine
+echo "HEAD $(git rev-parse --short HEAD); gatets_ref.rs $(sha256sum crates/holon-kernel-ref/examples/gatets_ref.rs | cut -c1-16); dirty: $(git status --short crates/holon-kernel-ref | wc -l)"
+T=/home/emoore/CIRISHolon/.claude/tgt-ts; P=/home/emoore/CIRISHolon/.claude/tgt-ts-plants
+export RUSTC_WRAPPER= CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0
+CARGO_TARGET_DIR=$T nice cargo build -q --release -p holon-kernel-ref --example gatets_ref 2>/dev/null || { echo BUILD_TRUE_FAILED; exit 2; }
+TS_PLANT=TP20 CARGO_TARGET_DIR=$P nice cargo build -q --release -p holon-kernel-ref --example gatets_ref 2>/dev/null || { echo BUILD_TP20_FAILED; exit 2; }
+echo "== true referee, TSG3 and TSG4"
+nice $T/release/examples/gatets_ref $T/tables 3 4=$T/krecs; echo "true_exit=$?"
+echo "== TP20, TSG3"
+nice $P/release/examples/gatets_ref $T/tables 3; echo "tp20_exit=$?"

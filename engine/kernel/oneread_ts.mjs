@@ -111,7 +111,20 @@ const PTS = STAKED
     };
 
 // ------------------------------------------------------------------------------------------------ tables (the referee writes them)
-const TS_MAXF = 1 << 20, TS_R = 15, TS_BOUND = TS_MAXF - TS_R; // TS ruling 2: 1,048,561
+const TS_MAXF = 1 << 20, TS_R = 15;
+// TS ruling 2: 1,048,561. Plant TP29 (--plant TP29) moves the bound to MAXF and must turn TSGH red.
+const TS_BOUND = PLANT === 'TP29' ? TS_MAXF : TS_MAXF - TS_R;
+const tsAdmit = (m) => Number.isInteger(m) && m >= 1 && m <= TS_BOUND;
+// TS ruling 2's host line TSGH on this host (amendment 7, section 2.2): --tsgh <file above> <file at the bound>, tables in tsframes'
+// format (u64 m first); the first must be refused and the second admitted by the same tsAdmit the staked path uses. No kernel call.
+if (argv.includes('--tsgh')) {
+  const i = argv.indexOf('--tsgh'); const [fa, fb] = [argv[i + 1], argv[i + 2]];
+  const mOf = (f) => Number(readFileSync(f).readBigUInt64LE(0));
+  const va = tsAdmit(mOf(fa)) ? 'admitted' : 'refused', vb = tsAdmit(mOf(fb)) ? 'admitted' : 'refused';
+  const ok = va === 'refused' && vb === 'admitted';
+  console.log(`TSGH (ONE-READ-1's TS host) bound ${TS_BOUND}${PLANT ? ', plant ' + PLANT : ''}: m = ${mOf(fa)} ${va}, m = ${mOf(fb)} ${vb} (want refused, admitted): ${ok ? 'GREEN' : 'RED'}`);
+  process.exit(ok ? 0 : 1);
+}
 const tables = {};
 function table(K, edges, n, variant = 'plain') {
   const name = `${K === K_WASHOUT ? 'washout' : K}_${edges}${n}_${variant}`;
@@ -122,7 +135,7 @@ function table(K, edges, n, variant = 'plain') {
   const r = JSON.parse(execFileSync(REF, args, { encoding: 'utf8' }));
   // TS ruling 2 (the research lead, 2026-12-08; ONE_READ1_TS_RULING2.md item 3): the instrument's domain is 1 <= m <= MAXF - 15;
   // a table above it is refused before any kernel call, with a line naming the file and m.
-  if (!(Number.isInteger(r.m) && r.m >= 1 && r.m <= TS_BOUND)) throw new Error(`TS host refused ${path}: m = ${r.m} outside 1 to ${TS_BOUND} (TS ruling 2)`);
+  if (!tsAdmit(r.m)) throw new Error(`TS host refused ${path}: m = ${r.m} outside 1 to ${TS_BOUND} (TS ruling 2)`);
   tables[name] = { name, path, m: r.m, decays: fromHex(r.decays), fnv: r.fnv };
   return tables[name];
 }

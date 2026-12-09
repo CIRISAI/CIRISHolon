@@ -198,7 +198,9 @@ if (cmd === 'lane' || cmd === 'host') {
   const gatesTxt = process.argv[cmd === 'lane' ? 5 : 4], gaTxt = process.argv[cmd === 'lane' ? 6 : 5];
   mkdirSync(reads, { recursive: true });
   const rawPath = join(reads, 'raw.jsonl');
-  const gatesGreen = existsSync(gatesTxt) && /^RANK-JOIN-1 GATES GREEN/m.test(readFileSync(gatesTxt, 'utf8'));
+  // amendment 3: a red G-MONO is not among RJ-NOT-READ's causes; every other gate must be green
+  const gtxt = existsSync(gatesTxt) ? readFileSync(gatesTxt, 'utf8') : '';
+  const gatesGreen = /^RANK-JOIN-1 GATES GREEN/m.test(gtxt) || /^RANK-JOIN-1 GATES RED \(.*\): G-MONO$/m.test(gtxt);
   const gaGreen = existsSync(gaTxt) && /^G-A row 1 .*: GREEN/m.test(readFileSync(gaTxt, 'utf8')) && /^G-A GREEN/m.test(readFileSync(gaTxt, 'utf8'));
   if (cmd === 'lane' && !(gatesGreen && gaGreen)) { console.error(`lane: not run (gates green ${gatesGreen}, FIRST-HEAT-3 G-A green ${gaGreen})`); process.exit(1); }
   const cache = new Map(); let gridK = null;
@@ -258,7 +260,8 @@ if (cmd === 'lane' || cmd === 'host') {
   let br, by;
   if (!gatesGreen || !gaGreen || !(worst <= 1e-9) || e0.status === 'notread' || e0.status === 'refused') { br = 'RJ-NOT-READ'; by = 'the not-read clause'; }
   else if (e0.status === 'noroot') { br = 'RJ-NO-ROOT'; by = 'the decisive point'; }
-  else if (monoGreen && !crossings.some(inBand)) { br = g(e0) > 0 ? 'RJ-MISS-HIGH' : 'RJ-JOIN-HOLDS'; by = 'the one-root decision (G-MONO green, no crossing in the band)'; }
+  // amendment 3: the one-root decision is not taken (G-MONO red)
+  else if (false && monoGreen && !crossings.some(inBand)) { br = g(e0) > 0 ? 'RJ-MISS-HIGH' : 'RJ-JOIN-HOLDS'; by = 'the one-root decision (G-MONO green, no crossing in the band)'; }
   else {
     by = 'the grid';
     if (crossings.some(inBand)) br = 'RJ-JOIN-HOLDS';
@@ -268,7 +271,18 @@ if (cmd === 'lane' || cmd === 'host') {
     else br = 'RJ-NO-ROW';
   }
   const gridSays = crossings.some(inBand) ? 'RJ-JOIN-HOLDS' : (!crossings.length && pts.every((e) => e.status === 'read') && rd.every((e) => g(e) > 0)) || (crossings.length && crossings.every((c) => c.Kx < K_E)) ? 'RJ-MISS-HIGH' : 'other';
-  say(`one-root decision: ${e0.status === 'read' ? (g(e0) > 0 ? 'g(2.02450) > 0' : 'g(2.02450) <= 0') : 'not available'} (G-MONO ${monoGreen ? 'green' : 'red'}); the grid's reading: ${gridSays}`);
+  // amendment 3: K T* at every read grid point, and whether it rises across the band
+  {
+    const band = rd.filter((e) => e.K >= K_E && e.K <= K_HI);
+    for (const e of rd) say(`K T* at K = ${sig(e.K, 8)}: ${fmtE(e.K * e.T, 5)}`);
+    const dec = [];
+    for (let i = 1; i < band.length; i++) if (!(band[i].K * band[i].T > band[i - 1].K * band[i - 1].T)) dec.push(`[${sig(band[i - 1].K, 6)}, ${sig(band[i].K, 6)}]`);
+    const decAll = [];
+    for (let i = 1; i < rd.length; i++) if (!(rd[i].K * rd[i].T > rd[i - 1].K * rd[i - 1].T)) decAll.push(`[${sig(rd[i - 1].K, 6)}, ${sig(rd[i].K, 6)}]`);
+    say(`K T* across the band [2.02450, 4.04901] (${band.length} read points): ${dec.length ? 'NOT increasing; it does not rise on ' + dec.join(', ') : 'increasing at every step'}; on the whole grid [0.25, 4.04901]: ${decAll.length ? 'does not rise on ' + decAll.join(', ') : 'increasing at every step'}`);
+    say(`g's least read value on the band: ${fmtE(Math.min(...band.map(g)), 4)} at K = ${sig(band.reduce((m, e) => (g(e) < g(m) ? e : m)).K, 6)}`);
+  }
+  say(`one-root decision: not taken (amendment 3: G-MONO red); for the record ${e0.status === 'read' ? (g(e0) > 0 ? 'g(2.02450) > 0' : 'g(2.02450) <= 0') : 'not available'} (G-MONO ${monoGreen ? 'green' : 'red'}); the grid's reading: ${gridSays}`);
   say(`BRANCH ${br} (decided by ${by})`);
   if (br === 'RJ-MISS-HIGH' && e0.status === 'read') {
     say(`MISS-HIGH: keeping the join at tan beta 50 needs the coupling raised by (2.02450 m* T*(2.02450)/sin^2 beta)^(1/2)/104.574 = ${sig(Math.sqrt(K_E * MS * e0.T / S2) / MD, 4)}`);

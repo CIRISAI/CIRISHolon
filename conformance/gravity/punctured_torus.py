@@ -2,7 +2,7 @@
 """PUNCTURED-TORUS-1 instrument. Prereg ADMITTED, frozen before this file."""
 import sys
 import numpy as np
-sys.path.insert(0, "/home/emoore/CIRISHolon/conformance/gravity")
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 from bridge1 import MUL, INV, R2, CLASS
 from einstein_adm1 import (N, GA, GB, IDX, comm, ORBIT, N_ORBITS,
                            apply_perm, T_MAP, S_MAP, gauss_project, gauss_holds, v_adm)

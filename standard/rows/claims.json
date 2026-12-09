@@ -4,7 +4,6 @@
  "names": {
   "0971a75a351812b834aa0bfb37efc29d58bcd714cc72310ed28f388b6cb11891": "standard/registry/sandbox.crystal.json",
   "0b845614fe8abb3aea69897fc47efe4c9f32e267d771b3cfb802963d369be984": "standard/registry/ladder.what_a_read_does.json",
-  "0c8b65e9b600748b6363bf7296723236fa6817daccc7c9eee73ed828cec2db18": "conformance/replace1/OBJECTIVE1_RESULTS.md",
   "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98": "standard/registry/ours.cut.json",
   "15bf5e92676260b27a8ece683555e77a3dd65672e844589d949a8dde299dd1e9": "conformance/water_observatory/SLOW2_RESULTS.md",
   "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6": "conformance/replace1/REPLACE1_RESULTS.md",
@@ -22,6 +21,7 @@
   "322a4b2a466c24cd6256c78ccb93514497350868579259a0382097ee17b1f4d7": "standard/registry/ladder.horizon.json",
   "3520ae4dc9c58f91876e45b5118b48368a744ec9842d9e54d9ec9d805ca62276": "standard/registry/ladder.nucleus.json",
   "35f73de01e68cc124039dd286c704684ddfdec595ece55407336048dee2d68e9": "standard/registry/tiers.fold.json",
+  "377aa95ced49ec380b539ec3b1a6432d73cbf80442bd193166b57a46d4ff391d": "conformance/replace1/OBJECTIVE1_RESULTS.md",
   "380da60213f871c964b87a859e217531aa1dc6c4eb28a688ab2270380d7a0274": "standard/registry/reasoning.chains.json",
   "3ad402408cd17c62f9329d004ebb60aa028892361d3441db82d26f06c4ddf842": "standard/registry/sandbox.landscape.json",
   "3d20c31d664a8e701112a0ad2b2c65644eec828cbe5b22ed4a6b22744a1eced1": "standard/registry/sandbox.planet.json",
@@ -68,6 +68,7 @@
   "c599f2a613868f08f8959db72cf4d84b3100e113d794161353021bc4fa68e6b6": "conformance/omega/FRAME_JOIN1_STAKE.md",
   "c5fee50ca56ea138e22d07e18331ae54a3ed7df83f3605342bc39d220e4b4c1b": "standard/registry/ladder.neighbourhood.json",
   "c84372ac7826a490a6434dcd51037683216e3a826188923320197be9960ff2cd": "standard/registry/sectors.slow_shell_coordinate.json",
+  "cd699def308f2fd39fcc182ca834bf2530d601d0eff9afd8e09c66cf6b58439e": "standard/registry/tiers.fluid_element.json",
   "d26195bdf86761987b93f7603a20b2151f033ce984c86841d27b31f9a9efb14f": "standard/registry/ladder.solar_system.json",
   "d33011602512f1de3d698e0dc8b3e0a3ff0da152c1bfe507355897d9f907ce54": "standard/registry/qvm.dispatch.json",
   "d6865cd837ed5dfbd4bc987595ee2dbf2fa0001458d371e71bb1e361a2960d82": "standard/registry/ladder.milky_way.json",
@@ -80,8 +81,7 @@
   "f6aef8612d6f8ec57a00a7adfa8a2868af5895983a059196e1dc59a30c1f2ebd": "conformance/water_observatory/TSCAN_HBOND_SEARCH_RESULTS.md",
   "f8b0c99ba0352b41e1d63d64e7f804e43b348084425c34052dd5d996b3f86b50": "standard/registry/sandbox.sandbox.json",
   "fb4a8500efe3e2526640afebcdcac97bd183e21ec8b18d739e6b58f8bc79f307": "standard/registry/tiers.molecule.json",
-  "fbb8caadbb49911eecb9b91cea38c6c9c94d25a4e1583359a0d445c71daf809f": "standard/registry/sandbox.gauge.json",
-  "fcad59f2e67eb8deb06377d56285ae7b6bdb1c6f3880ff1f46e414d5882414b0": "standard/registry/tiers.fluid_element.json"
+  "fbb8caadbb49911eecb9b91cea38c6c9c94d25a4e1583359a0d445c71daf809f": "standard/registry/sandbox.gauge.json"
  },
  "claims": [
   {
@@ -325,9 +325,9 @@
    "cut": "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
    "kind": "closure",
    "score": 1000000,
-   "declaration": "fcad59f2e67eb8deb06377d56285ae7b6bdb1c6f3880ff1f46e414d5882414b0",
+   "declaration": "cd699def308f2fd39fcc182ca834bf2530d601d0eff9afd8e09c66cf6b58439e",
    "evidence_refs": [
-    "fcad59f2e67eb8deb06377d56285ae7b6bdb1c6f3880ff1f46e414d5882414b0",
+    "cd699def308f2fd39fcc182ca834bf2530d601d0eff9afd8e09c66cf6b58439e",
     "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
     "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6",
     "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
@@ -358,13 +358,13 @@
    "cut": "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
    "kind": "price",
    "score": 1000000,
-   "declaration": "fcad59f2e67eb8deb06377d56285ae7b6bdb1c6f3880ff1f46e414d5882414b0",
+   "declaration": "cd699def308f2fd39fcc182ca834bf2530d601d0eff9afd8e09c66cf6b58439e",
    "evidence_refs": [
-    "fcad59f2e67eb8deb06377d56285ae7b6bdb1c6f3880ff1f46e414d5882414b0",
-    "0c8b65e9b600748b6363bf7296723236fa6817daccc7c9eee73ed828cec2db18",
+    "cd699def308f2fd39fcc182ca834bf2530d601d0eff9afd8e09c66cf6b58439e",
     "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
     "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6",
     "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
+    "377aa95ced49ec380b539ec3b1a6432d73cbf80442bd193166b57a46d4ff391d",
     "ef1d687fba02e7c04bbf0455044a58e7ca7f32b662c7a36dd40d44389384c8bc"
    ],
    "body": {

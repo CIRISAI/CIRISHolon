@@ -245,7 +245,7 @@
         "path": "conformance/replace1/OBJECTIVE1_RESULTS.md",
         "digest": {
           "alg": "sha-256",
-          "value": "0c8b65e9b600748b6363bf7296723236fa6817daccc7c9eee73ed828cec2db18"
+          "value": "377aa95ced49ec380b539ec3b1a6432d73cbf80442bd193166b57a46d4ff391d"
         },
         "quote": "the largest `β*` of any dropped block is `+0.0033` (C, seed 2, 1 ps), and the smallest `β*` of `H` is `+0.0390`"
       }

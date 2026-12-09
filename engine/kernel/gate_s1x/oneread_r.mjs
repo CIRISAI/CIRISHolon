@@ -57,10 +57,10 @@ const outDir = opt('--out', join(here, '../../../conformance/omega/one_read1'));
 const tmpDir = opt('--tmp', logDir);
 for (const d of [logDir, outDir, tmpDir]) mkdirSync(d, { recursive: true });
 // ONE-READ-1 amendment 5, item 3: lane R's rows on lane R's own certified kernel, bound by sha256. The rows that need nothing past
-// SPEC_S1X amendment 5 on its letter's kernel (a6237fef); campaign 131 (ii) on amendment 6's letter's, bound when that letter is
-// committed (none yet: (ii) is refused). Any other digest is refused before any call (exit 4).
+// SPEC_S1X amendment 5 on its letter's kernel (a6237fef); campaign 131 (ii) on amendment 6's letter's (dc3ee788), bound in
+// one_read1/LETTERS.md. Any other digest is refused before any call (exit 4).
 const LANE_R_A5 = '7a6214de8c4accbfddfb90930a930ce4e3977d5f864faac030c981bd49f1cf6c';
-const LANE_R_A6 = null;
+const LANE_R_A6 = 'c2e47b50e4a8f8f1c08c69c3264b9803445fe1c45b1aa3f4a334fd6d08bb1502'; // SPEC_S1X amendment 6's letter, dc3ee788 (one_read1/LETTERS.md)
 const KDIGEST = WASM ? createHash('sha256').update(readFileSync(WASM)).digest('hex') : null;
 if (WASM && KDIGEST !== LANE_R_A5 && KDIGEST !== LANE_R_A6) {
   console.error(`oneread_r: kernel ${WASM} has sha256 ${KDIGEST}; lane R's certified kernel is ${LANE_R_A5} (SPEC_S1X amendment 5's letter, a6237fef)${LANE_R_A6 ? ' or ' + LANE_R_A6 : ''}; refused (ONE-READ-1 amendment 5, item 3)`);

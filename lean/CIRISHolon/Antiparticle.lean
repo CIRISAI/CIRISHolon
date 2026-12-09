@@ -477,4 +477,50 @@ theorem antiparticle_frame_channel (n : Vec) (hn : dot n n = 1) (θ : ℝ) (hny 
     rw [hrew, partialTraceBath_conj_lift]
     rfl
 
+/-! ## The written two-sector read off the real plane is not completely positive -/
+
+/-- The Pauli matrices as `pauli` of the three unit axes. -/
+noncomputable def sx : Matrix (Fin 2) (Fin 2) ℂ := pauli ![1, 0, 0]
+noncomputable def sy : Matrix (Fin 2) (Fin 2) ℂ := pauli ![0, 1, 0]
+noncomputable def sz : Matrix (Fin 2) (Fin 2) ℂ := pauli ![0, 0, 1]
+
+/-- The Pauli-diagonal map with Bloch action `diag(e, 1, 1)`:
+    `ρ ↦ p₀ ρ + p_x σ_x ρ σ_x + p_y σ_y ρ σ_y + p_z σ_z ρ σ_z` with
+    `(p₀, p_x, p_y, p_z) = ((3 + e)/4, (e - 1)/4, (1 - e)/4, (1 - e)/4)`. -/
+noncomputable def diagMap (e : ℝ) (ρ : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  (((3 + e) / 4 : ℝ) : ℂ) • ρ + (((e - 1) / 4 : ℝ) : ℂ) • (sx * ρ * sx)
+    + (((1 - e) / 4 : ℝ) : ℂ) • (sy * ρ * sy) + (((1 - e) / 4 : ℝ) : ℂ) • (sz * ρ * sz)
+
+/-- **Its Bloch action is `diag(e, 1, 1)`**: on `bloch2 v = 1 + v · σ` it damps the first
+    component by `e` and keeps the other two. -/
+theorem diagMap_bloch (e : ℝ) (v : Vec) :
+    diagMap e (bloch2 v) = bloch2 ![e * v 0, v 1, v 2] := by
+  have hI3 : Complex.I ^ 3 = -Complex.I := by rw [pow_succ, Complex.I_sq]; ring
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [diagMap, bloch2, pauli, sx, sy, sz, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    ring_nf <;> simp [Complex.ext_iff, hI3] <;> (try ring_nf) <;> (try simp)
+
+/-- The Choi matrix `C_{(i,k),(j,l)} = Φ(E_ij)_{kl}`. -/
+noncomputable def choi (Φ : Matrix (Fin 2) (Fin 2) ℂ → Matrix (Fin 2) (Fin 2) ℂ) :
+    Matrix SB SB ℂ :=
+  Matrix.of fun p q => Φ (Matrix.stdBasisMatrix p.1 q.1 1) p.2 q.2
+
+/-- The test vector `|01⟩ + |10⟩`. -/
+def bellX : SB → ℂ := fun p => if p.1 = p.2 then 0 else 1
+
+/-- **`diag(e, 1, 1)` is not completely positive for `e < 1`** (paper 0): its Choi matrix
+    gives `x† C x = e - 1 < 0` on `x = |01⟩ + |10⟩`. -/
+theorem choi_not_psd (e : ℝ) (he : e < 1) :
+    star bellX ⬝ᵥ (choi (diagMap e)).mulVec bellX = ((e - 1 : ℝ) : ℂ) ∧
+    (star bellX ⬝ᵥ (choi (diagMap e)).mulVec bellX).re < 0 := by
+  have h : star bellX ⬝ᵥ (choi (diagMap e)).mulVec bellX = ((e - 1 : ℝ) : ℂ) := by
+    simp [Matrix.dotProduct, Matrix.mulVec, Fintype.sum_prod_type, Fin.sum_univ_two, choi,
+      bellX, diagMap, pauli, sx, sy, sz, Matrix.mul_apply, Matrix.stdBasisMatrix]
+    simp [Complex.ext_iff]
+    ring_nf
+  refine ⟨h, ?_⟩
+  rw [h, Complex.ofReal_re]
+  linarith
+
 end CIRISHolon.Antiparticle

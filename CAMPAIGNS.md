@@ -566,6 +566,19 @@ The sources are opened in
   makes `kappa` vanish and exactly one setting is needed: the band price `X_F = 0.02051`, `kappa = -0.810`, alike on
   the three axes, fixed by the walk). Owed: the regulator ladder on the GPU instrument (`LORENTZ3C_STAKE.md`,
   amendments 1 to 3), the partners' loop on the beat, two loops.
+  State at spin-down, 2026-12-09 (branches `hand1/kernel-read`, on main through PR #368, and `hand1/kernel-lane`, pushed,
+  not on main): light's side of the speed, never read before. HAND-1 frozen after one review (6 blockers fixed), with
+  amendments 1 to 4 committed alone: amendment 1 derives from the 36 nodes that light's response on the beat with
+  nothing held carries a logarithm `L = -1.845477`, all of it from the 35 slow cones. `HAND2_NOTE.md`: a cut on the
+  electron's momentum cannot hold it to the origin's cone; the read (NODES-READ-1) takes the 35 away, `-0.151` at the
+  standing read; a thing is a count and a charge carrier, the read takes the carrier, light reads charge
+  (`lean/CIRISHolon/Contact.lean`, proved); a pair is one line read once a beat. HAND-3 (the read in light's loop)
+  frozen after one review (8 blockers fixed); its strength for one speed is reported, not graded. On the silicon:
+  light's integrand on the kernel bit for bit at 65,536 points, natively on the GPU bit for bit at 65,536, the
+  driver bit for bit with its Rust twin, the single frame's zero at `8.8e-11` of its bar over 108 integrals. Owed,
+  in order: HAND-1's stage 1 and stage 2 on the beat (runner `hand1_runs/stage1_lead.sh`, reader
+  `examples/hand1_read.rs`); the pair's sum on the kernel (stage A2), then HAND-3's lines A and B; the read's contact
+  with a link that keeps a longitudinal link pure gauge.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

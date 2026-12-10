@@ -1,0 +1,5 @@
+the record's standing read (Phi = 2: delta = 3 / T, h = 2 / T, T = 512): share left of each of the 35 cones 0.081803 to 0.082079; electric -17.3281, magnetic +0.5619 cones; L = -0.151053
+ten times delta: share left of each of the 35 cones 0.082082 to 0.082085; electric -17.3810, magnetic +0.5598 cones; L = -0.151482
+h T = 4: share left of each of the 35 cones 0.006692 to 0.006737; electric -0.5001, magnetic +0.9642 cones; L = -0.012364
+h T = 8: share left of each of the 35 cones 0.000045 to 0.000045; electric +0.9900, magnetic +0.9998 cones; L = -0.000083
+h T = 16: share left of each of the 35 cones 0.000000 to 0.000000; electric +1.0000, magnetic +1.0000 cones; L = -0.000000

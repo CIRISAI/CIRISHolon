@@ -3196,6 +3196,74 @@ pub fn pol_integrand_read(list: &[Sub], field: FieldL, q: [f64; 3], k: [f64; 3],
     [r.re, r.im]
 }
 
+/// What ONE LINE keeps (`conformance/unify/HAND2_NOTE.md`, "The pair's weight, from the Lean"). A virtual pair is one line, going forward
+/// at a mode whose turn is `phi_p` and coming back at one whose turn is `phi_h`; its flavour state is a count part and a vector part
+/// (`Read.State`). One beat: the vector turned about `z` by the mean turn; then, with `d` half the difference of the turns, the count
+/// part and the vector's `z` part mixed (`x0 -> x0 cos d - i y_z sin d`, `y_z -> y_z cos d - i x0 sin d`); then the read, which keeps the
+/// count (`Read.count_kept`) and reads the vector about `n`. Light's vertex carries the charge carrier's axis `n`, so the weight at beat
+/// `t` is the vector part along `n` that comes back from a start along `n`, and `S(z) = sum_t w(t) z^t` is a 4 by 4 solve. With equal
+/// turns `w(t) = n . M^t n`.
+pub fn line_kept_sum(phi_p: f64, phi_h: f64, h: f64, z: C) -> C {
+    let chi = std::f64::consts::PI / 3.0;
+    let n = [chi.sin(), 0.0, chi.cos()];
+    let eps = (-h).exp();
+    let (pb, d) = (0.5 * (phi_p + phi_h), 0.5 * (phi_p - phi_h));
+    let (c, s) = (pb.cos(), pb.sin());
+    let (cd, sd) = (d.cos(), d.sin());
+    // step 1 and 2 as a 4 by 4 complex matrix on (x0, x, y, z)
+    let mut t = [[C::ZERO; 4]; 4];
+    t[0][0] = C::new(cd, 0.0);
+    t[0][3] = C::new(0.0, -sd);
+    t[1][1] = C::new(c, 0.0);
+    t[1][2] = C::new(-s, 0.0);
+    t[2][1] = C::new(s, 0.0);
+    t[2][2] = C::new(c, 0.0);
+    t[3][0] = C::new(0.0, -sd);
+    t[3][3] = C::new(cd, 0.0);
+    // step 3, the read on the vector part
+    let mut m = [[C::ZERO; 4]; 4];
+    for j in 0..4 {
+        m[0][j] = t[0][j];
+        for i in 0..3 {
+            let mut v = C::ZERO;
+            for l in 0..3 {
+                v = v + t[1 + l][j].scale((1.0 - eps) * n[i] * n[l] + if i == l { eps } else { 0.0 });
+            }
+            m[1 + i][j] = v;
+        }
+    }
+    let mut a = [[C::ZERO; 5]; 4];
+    for i in 0..4 {
+        for j in 0..4 {
+            let v = z * m[i][j];
+            a[i][j] = if i == j { C::ONE - v } else { C::ZERO - v };
+        }
+        a[i][4] = if i == 0 { C::ZERO } else { C::new(n[i - 1], 0.0) };
+    }
+    if sd == 0.0 {
+        // equal turns: the count part is not mixed in and starts at zero, so it stays zero; its row is taken out
+        a[0][0] = C::ONE;
+    }
+    for col in 0..4 {
+        let p = (col..4).max_by(|&x, &y| a[x][col].norm2().partial_cmp(&a[y][col].norm2()).unwrap()).unwrap();
+        a.swap(col, p);
+        let dinv = a[col][col].inv();
+        for l in col..5 {
+            a[col][l] = a[col][l] * dinv;
+        }
+        for r in 0..4 {
+            if r != col {
+                let f = a[r][col];
+                for l in col..5 {
+                    let tt = a[col][l];
+                    a[r][l] = a[r][l] - f * tt;
+                }
+            }
+        }
+    }
+    (0..3).fold(C::ZERO, |acc, i| acc + a[1 + i][4].scale(n[i]))
+}
+
 #[cfg(test)]
 mod survey2_list_tests {
     //! Structure only (no integrals): sub-step counts, axes and weights per block, the labels in matrix order, the hop weight per axis

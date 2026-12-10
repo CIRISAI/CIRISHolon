@@ -33,14 +33,14 @@ fn fit_l(qs: &[f64], ys: &[f64]) -> (f64, f64) {
 }
 
 /// For each pair (j, a): L and D0 of the 6-point fit and L of the 5-point fit, for a tolerance class; `extra` is a synthetic logarithm added to Z_E.
-fn pairs(m: &HashMap<(usize, usize, usize, usize), Rec>, class: usize, extra: f64) -> Option<Vec<((usize, usize), f64, f64, f64)>> {
+fn pairs(m: &HashMap<(usize, usize, usize, usize), Rec>, class: usize, extra: f64, wobble: f64) -> Option<Vec<((usize, usize), f64, f64, f64)>> {
     let mut out = Vec::new();
     for j in 0..3 {
         for a in 0..3 {
             if a == j { continue; }
             let mut d = Vec::new();
             for (qi, &q) in QS.iter().enumerate() {
-                let ze = -m.get(&(0, a, qi, class))?.re / (3.0 * q * q) + extra * (1.0 / q).ln();
+                let ze = -m.get(&(0, a, qi, class))?.re / (3.0 * q * q) + extra * (1.0 / q).ln() + if qi % 2 == 0 { wobble } else { -wobble };
                 let zb = m.get(&(a + 1, j, qi, class))?.re / (3.0 * q * q);
                 d.push(ze - zb);
             }
@@ -56,6 +56,17 @@ fn main() {
     let args: Vec<String> = std::env::args().collect();
     let opt = |k: &str| args.iter().position(|a| a == k).map(|i| args[i + 1].clone());
     let extra: f64 = opt("--plant-log").map(|s| s.parse().unwrap()).unwrap_or(0.0);
+    // plants of amendment 4, in the reader: P-H5 (`--plant-move-l`: L on axis 0 of the plus polarisation moved by 0.01 + 2 N_L) and
+    // P-H7's second form (`--plant-half-wobble`: the half-tolerance Z_E moved by 0.05 (-1)^i over the 6 points)
+    let move_l = args.iter().any(|a| a == "--plant-move-l");
+    let wobble: f64 = if args.iter().any(|a| a == "--plant-half-wobble") { 0.05 } else { 0.0 };
+    if let Some(spec) = opt("--zb") {
+        // P-H4: print one Z_B, `--zb field,axis,q-index`, from the first file, tolerance class 0
+        let v: Vec<usize> = spec.split(',').map(|x| x.parse().unwrap()).collect();
+        let f = load(&args[1], 3e-3);
+        match f.get(&(v[0], v[1], v[2], 0)) { Some(r) => println!("Z_B = {:+.6}", r.re / (3.0 * QS[v[2]] * QS[v[2]])), None => println!("Z_B absent") }
+        return;
+    }
     let fwd = load(&args[1], 3e-3);
     let mut red = 0;
     let mut gate = |name: &str, text: String, ok: bool| { println!("{name}  {text}  {}", if ok { "ok" } else { "RED" }); if !ok { red += 1; } };
@@ -66,11 +77,12 @@ fn main() {
         for (&(_, _, qi, _), r) in &f { worst = worst.max(r.re.abs() / (3e-3 * QS[qi] * QS[qi])); n += 1; }
         gate("G-H1c at stage 1", format!("the single frame, {n} integrals: largest |E2| over its bar 3e-3 q^2 is {:.2e}", worst), n == 108 && worst <= 1.0);
     }
-    let (Some(full), Some(half)) = (pairs(&fwd, 0, extra), pairs(&fwd, 1, extra)) else {
+    let (Some(mut full), Some(half)) = (pairs(&fwd, 0, extra, 0.0), pairs(&fwd, 1, extra, wobble)) else {
         println!("the forward beat's {} integrals are not all present ({} of 108): no read", "stage-1", fwd.len());
         std::process::exit(2);
     };
     let n_l = full.iter().zip(&half).map(|(f, h)| (f.1 - f.2).abs().max((f.1 - h.1).abs())).fold(0.0, f64::max);
+    if move_l { full[0].1 += 0.01 + 2.0 * n_l; }
     let capped: u64 = fwd.values().map(|r| r.capped).sum();
     let evals: u64 = fwd.values().map(|r| r.evals).sum();
     println!("the forward beat: 108 integrals, {evals} evaluations, {capped} boxes at the depth cap");
@@ -86,7 +98,7 @@ fn main() {
     }
     if let Some(p) = opt("--rev") {
         let r = load(&p, 3e-3);
-        match pairs(&r, 0, 0.0) {
+        match pairs(&r, 0, 0.0, 0.0) {
             Some(rv) => { let w = full.iter().zip(&rv).map(|(f, r)| (f.1 - r.1).abs()).fold(0.0, f64::max);
                 gate("G-H6 at stage 1", format!("the reversed beat's L against the forward's: largest difference {:.6} against N_L", w), w <= n_l); }
             None => gate("G-H6 at stage 1", format!("the reversed beat's integrals are not all present ({} of 54 or more)", r.len()), false),

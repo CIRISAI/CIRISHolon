@@ -1,0 +1,7 @@
+L1  equal turns: the line's sum against sum_t c(t) z^t over 4,000 beats, 10 cases: largest difference 1.55e-14  ok
+L2  no turn: |S - 1 / (1 - z)| at most 6.28e-16  ok
+L3  h = 0.003906: a line at one of the 35 nodes lasts 0.3363 / h to 0.3837 / h beats (two things read apart: 0.2696 / h to 0.3148 / h)
+L3  h = 0.005000: a line at one of the 35 nodes lasts 0.3369 / h to 0.3842 / h beats (two things read apart: 0.2702 / h to 0.3153 / h)
+L3  h = 0.010000: a line at one of the 35 nodes lasts 0.3393 / h to 0.3867 / h beats (two things read apart: 0.2727 / h to 0.3178 / h)
+L3  h = 0.020000: a line at one of the 35 nodes lasts 0.3443 / h to 0.3916 / h beats (two things read apart: 0.2776 / h to 0.3227 / h)
+L4  turns apart by 2e-3 about 0.3: the sum moves by 3.98e-6 (second order in the difference)

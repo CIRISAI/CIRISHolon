@@ -1,7 +1,7 @@
 #!/bin/bash
 # ARRAY-DRIVE-1 amendment 7, step 3: SYNC in every arm, G-D-SPEC (iii), the plants. One hold of the device lock.
 cd ~/.local/share/holon/array_drive1/dial
-B=/home/emoore/CIRISHolon/.claude/tgt-array/release/array-walk2
+B="${ARRAY_WALK2_BIN:?set ARRAY_WALK2_BIN to the array-walk2 binary}"
 t() { nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader; }
 run() { echo "### $* (card $(t) C before)"; timeout 120 $B run "$@"; echo "rc=$? (card $(t) C after)"; }
 for arm in c0 s n w f b; do run $arm z sync 45 0 sync_$arm; done

@@ -28,3 +28,18 @@ early universe, has no second number.
 
 The one-loop integral on the beat serves the first row (HAND-1, PRICE-FORM-2). The closed loop of the join serves
 the couplings, the neutrino values, the matter excess and dark energy, and through its coupling the heavy spectrum.
+
+## The eight debts at spin-down, 2026-12-09
+
+| # | the debt | campaigns | state | the next run |
+|---|---|---|---|---|
+| 1 | electron and light at one speed (the hand) | 44, 133 | light's side read for the first time: a logarithm `-1.845477` from the 35 slow cones (derived), taken away by the read (`-0.151` at the standing read; `Contact.lean` proved); HAND-1 and HAND-3 frozen; the integrand bit for bit on the kernel and on the GPU, the driver bit for bit with its twin, the single frame's zero at `8.8e-11` of its bar | HAND-1 stage 1 on the beat, then stage 2; the pair's sum on the kernel and HAND-3 |
+| 2 | the price as an exact number | 128 | PRICE-FORM-2 on the card, 75 cells read; row A's step ratio `0.76` against the staked `1/8`, so the outcome reads NOT-PINNED; stopped between cells for the night, branch `unify/price-form2-run` pushed after each group | the queue resumed (`rm STOP`), then the read |
+| 3 | one coupling at the join | 130, 136 | the one massive copy reads `104.6` GeV against the join's `205.1`; `181.0` closes it at the band's edge | 136's one tan beta |
+| 4 | what breaks rank one | 131, 135, 88 | another session's line; its last read, D7, gives no hierarchy from a drifting read | 131's next line |
+| 5 | the cell's width | 38 | tied today to debt 1: the wall's one cone a field and light's 35 slow cones are one count | the count on the wall with the read on |
+| 6 | equal cost for every word | 139 | 14 of 16 words alike to `3.05 %`; the two on the origin's corner cost nothing alone | the two words held inside a closed set |
+| 7 | the first frame | 117, 119 to 122 | unchanged today | 117 |
+| 8 | cosmology's thresholds | 58 | ruled (R1 to R4) and the neutrino bar fixed on the research lead's word; the frame's background as one point fits the survey's 13 distances, `p = 0.153` (COSMO-POINT-1, on main) | the perturbations; the survey's later Lyman-alpha values |
+
+The fair table stays at 13 of 18. Every row short of derived has its gap above as a number.

@@ -129,3 +129,9 @@ result as written on the day.
 | file | what it was | where its subject is stated now |
 |---|---|---|
 | `STEELMAN.md` | the steelman with the neutrino sum ended by any 95 % bound under `60.6` meV in two combinations, and a changing `w` without its number | `STEELMAN.md`, "What would end the frame"; `conformance/unify/COSMOLOGY_THRESHOLDS_RULINGS.md` |
+
+## 2026-12-09d
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman before light's side of the speed was read: the logarithm of the 35 slow cones, the read that takes it, the hand's instrument on the kernel and the GPU, and the chip's drive and skip both ways | `STEELMAN.md`, "The owed edges" (the hand), the drive, public question 1 |

@@ -2,7 +2,7 @@
 # ARRAY-DRIVE-1 amendment 8, step 3: the new build's first check (amendment 7's six arms in SYNC), the scripted check
 # against the referee in the new arms, the echo in SYNC, and the plants. One hold of the device lock.
 cd ~/.local/share/holon/array_drive1/a8
-B=/home/emoore/CIRISHolon/.claude/tgt-array/aw2-c16; E=/home/emoore/CIRISHolon/.claude/tgt-array/aw2-e
+D="${ARRAY_DRIVE1_BINDIR:?set ARRAY_DRIVE1_BINDIR to the directory holding the aw2 binaries}"; B=$D/aw2-c16; E=$D/aw2-e
 t() { nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader; }
 run() { bin=$1; shift; echo "### $* (card $(t) C before)"; timeout 180 $bin run "$@"; echo "rc=$? (card $(t) C after)"; }
 for arm in c0 s n w f b; do run $B $arm z sync 45 0 sync_$arm; done

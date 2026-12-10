@@ -96,3 +96,38 @@ thing's own mode (`ForcedThree.kick_proportional_is_turn`).
 **The read owed, for the first row:** light's response on the beat with the read on, once the read's contact with
 the loop is written from the walk. HAND-1's read on the kernel stays as staked: it is the same response with the
 read off, the first line of the table above.
+
+## The pair's weight, from the Lean: the loop is one line, and light reads the charge carrier
+
+HAND-3's review found the pair's weight to be the stake's own choice (`hand3_prefreeze/REVIEW.md`, S2). The Lean
+says more than the stake used.
+
+- `Read.State` is a count and a flavour vector. `Read.readState` acts on the vector and leaves the count
+  (`Read.count_kept`).
+- `StraightLine.gturn` names the flavour vector: "the turn of the charge carrier at one sub-step".
+
+So a thing has two parts, and the read touches one. **A vertex that read the count would lose nothing to the read,
+at any mode, and the 35 cones would keep their logarithm. Light reads charge, the charge carrier is the vector, and
+the vector is what the read takes.** That is why the logarithm goes, and it is forced by which part light couples to.
+
+It also fixes the weight. A virtual pair is one line: the particle at `k +- q` is the line going forward and the
+hole at `k` is the same line coming back. The read acts on the line's state once a beat, not on two things apart.
+Write the line's flavour state as a count part `x_0` and a vector part `x`, turned by `phi_p` going forward and
+`phi_h` coming back, `phi_bar` their mean and `Delta` half their difference. One beat is:
+
+- the vector turned about `z` by `phi_bar`, call it `y`;
+- then `x_0 -> x_0 cos Delta - i y_z sin Delta` and `y_z -> y_z cos Delta - i x_0 sin Delta`, with `y_x`, `y_y` kept;
+- then the read: the count part kept, the vector part read about `n`.
+
+The weight of the pair at beat `t` is the vector part along `n` that comes back from a start along `n`: a 4 by 4
+map, where HAND-3 as frozen uses a 9 by 9 one for two things read apart. At `q = 0` the two turns are equal,
+`Delta = 0`, and the weight is `c(t) = n . M^t n`, the first power, where the frozen stake has `c(t)^2`. The review's
+cone arithmetic says lines A and B are the same for either weight and the constant of line C is not. HAND-3 stands
+as frozen; this weight is the one the next stake uses.
+
+**What the link's invariance then says.** The vertex carries the charge's axis `n`, and the turn about `z` does not
+keep a vector along `n` unless the turn is whole. So charge is kept at the origin and not at a turned mode. The
+review's `Pi_L = +1.2695` is that statement as a number: the 35 cones do not hold a lasting charge. The frame already
+says so in its own words, as a test that separates it from a smooth theory: "charge off the thirds, only on things
+in motion" (`STEELMAN.md`). A contact with the link that respects this is the one to write, and it is not the
+smooth theory's.

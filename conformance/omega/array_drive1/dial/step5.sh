@@ -1,7 +1,7 @@
 #!/bin/bash
 # ARRAY-DRIVE-1 amendment 7, step 5: the DIAL captures. Six arms, two axes, each arm's settings from D0, three captures.
 cd ~/.local/share/holon/array_drive1/dial
-B=/home/emoore/CIRISHolon/.claude/tgt-array/release/array-walk2
+B="${ARRAY_WALK2_BIN:?set ARRAY_WALK2_BIN to the array-walk2 binary}"
 t() { nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader; }
 for arm in c0 s n w f b; do
   read q50 q90 q99 <<< "$(grep "^D0 arm $arm:" step4.log | sed -E 's/.*Q50 ([0-9]+) Q90 ([0-9]+) Q99 ([0-9]+).*/\1 \2 \3/')"

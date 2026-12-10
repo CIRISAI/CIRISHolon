@@ -1,7 +1,7 @@
 #!/bin/bash
 # ARRAY-DRIVE-1 amendment 8, line D: the echo. D0 (three SYNC captures an arm), the medians and settings, then DIAL.
 cd ~/.local/share/holon/array_drive1/a8
-E=/home/emoore/CIRISHolon/.claude/tgt-array/aw2-e
+E="${ARRAY_DRIVE1_BINDIR:?set ARRAY_DRIVE1_BINDIR to the directory holding the aw2 binaries}"/aw2-e
 t() { nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader; }
 for arm in e100 e200; do
   for r in 1 2 3; do echo "### D0 $arm capture $r (card $(t) C before)"; timeout 180 $E run $arm z sync 45 0 d0_${arm}_$r | grep -E '^arm |^G-|^SUM'; done

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Every S1X device run (the lead's rules, 2026-12-07): through the scheduler; inside it the one device lock
-# (flock /home/emoore/CIRISHolon/.claude/gpu.lock); refuse to start if another compute process is present once the lock is held; do
+# (flock on the file named by ARRAY_DRIVE1_LOCK); refuse to start if another compute process is present once the lock is held; do
 # not start above 75 C (bit runs) or 70 C (timed runs), wait for the card; stop at 85 C. A timed run samples temperature and throttle
 # reasons every 200 ms; a run with a thermal or power flag set during it (0x4 sw power cap, 0x8 hw slowdown, 0x20 sw thermal, 0x40 hw
 # thermal, 0x80 hw power brake) does not count: the card settles and the run is made again, up to 8 times; the attempts are printed.
 # usage: gpu_run.sh bit|timed <kind> <timeout_s> -- <cmd ...>
 MODE="$1"; KIND="$2"; TO="$3"; shift 4
-LOCK=/home/emoore/CIRISHolon/.claude/gpu.lock
+LOCK="${ARRAY_DRIVE1_LOCK:?set ARRAY_DRIVE1_LOCK to the GPU lock file}"
 LIM=75; { [ "$MODE" = timed ] || [ "$MODE" = timed1 ]; } && LIM=70
 # timed1: a timed run started at or below 70 C, made once; its throttle flags are reported (the figure is then a lower bound,
 # amendment 1), not retried

@@ -113,3 +113,7 @@ into "we applied this": the registry is grep-armed, not advisory.*
 **M-OWED**: THREE-FAMILIES-1's printed status for its arm M (defined, not run), in `conformance/unify/THREE_FAMILIES1_AMEND1.md` and `three_families_prefreeze/STAKE_PASS3.md`.
 
 **M-ALIGNED**: KEYSTONE-1's branch label for its line M (quark mixing, the heavy directions aligned under the bar), in `conformance/unify/KEYSTONE1_STAKE.md`, frozen 2026-12-07.
+
+**M-AGREE**, **M-OFF**: DRIFT-2's two branch labels for its line M (momentum and speed), in `conformance/omega/DRIFT2_STAKE.md`, frozen 2026-12-04, its pre-freeze drafts, `DRIFT2_RESULTS_LINE.md` and the run outputs under `conformance/omega/drift2/`.
+
+**M-ORDER**, **M-MODE**, **M-TRIPLE**, **M-ROW**, **M-ST**, **M-CORE**, **M-ADD**: the seven model gates of PRICE-FORM-2 (the order of convergence, the mode's contraction, the five extrapolations, the row's contraction, the step law, the core's law and the additivity of the pieces), in `conformance/unify/PRICE_FORM2_STAKE.md`.

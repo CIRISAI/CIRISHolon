@@ -778,8 +778,11 @@ about any sample of material.
   four arms (the count of words, CELL1's rule, the walk on its fine lattice, one walk on the step), each against one
   Planck length. Its tier is built and certified against its referee: tier CELL (`engine/kernel/SPEC_CELL.md`,
   `kernel_cell.wasm`, hand-written, 0 imports), the twin `holon-kernel-ref/src/cell.rs`, 4,616 pins bit for bit, the
-  planted fault caught; the twin and CELL1's instrument agree on the frame to `1.3e-14`. Owed in order: the stake's
-  one review and freeze, the gates, the read.
+  planted fault caught; the twin and CELL1's instrument agree on the frame to `1.3e-14`. The gates that do not
+  touch the beat's entropy are green on the kernel (`conformance/unify/cell_beat1/gates.txt`): CELL1's three axis
+  values again to `4.7e-7`, the chains, the beat as three frames to `1.4e-15`, the screw chain by chain to
+  `3.1e-13`, 8 and 36 cones; plants P2 to P5 and P7 caught. Owed in order: the stake's one review and freeze, the
+  read.
 - **55. `T*` against the gravitational-wave limit.** `T* = 1.88e16` GeV against `r < 0.036` at 95 % (arXiv:2110.00483);
   instant reheating allows at most `4.8e15` GeV at `g* = 228.75`, so `T*` is `3.9` times that. What is the frame's
   fast-growth epoch, stated so its tensor amplitude can be computed, and does a thermal bath at `T*` exist in it?

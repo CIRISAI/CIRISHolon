@@ -540,6 +540,8 @@ The sources are opened in
   word on the corner that does not turn costs to hold when its closed set is held; the moving read, where the beat
   sector shifts a held share by exactly one unit; the cross terms of a closed set. Staked after the spine is read
   (`StraightLine.lean` Step 3, `Forced.lean`), on the certified tier WC.
+  Amendment 1 (`conformance/unify/WORD_COST4_AMEND1.md`) rewrites the stake's audit lines; no gate, bar or number
+  moves.
   State, 2026-12-11: WORD-COST-4 is read (branch `unify/word-cost4`, `d262e130`; stake frozen after one review,
   `conformance/unify/WORD_COST4_STAKE.md`; results `WORD_COST4_RESULTS.md`; tier WC's carrier 0, no change to the
   kernel; 12 gates green, 11 plants caught). Each word held over its corner's part of the zone: the still corner's

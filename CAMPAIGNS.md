@@ -773,6 +773,13 @@ about any sample of material.
   with the supersymmetric coefficient of the reader and the splittings read from the primary NuFIT 6.0 tables.
 - **38. The cell's cut dependence.** Deliverable: the entropy per cell read at the step's midpoint against the three
   axis cuts, staked first. Records so far: `0.194 : 0.389 : 0.720` across the axes (CELL1).
+  State, 2026-12-11: CELL-BEAT-1 is staked in draft (`conformance/unify/CELL_BEAT1_STAKE.md`, branch
+  `unify/cell-beat1`): the entropy for each boundary cell of the beat's walk, the three axes, and the cell under
+  four arms (the count of words, CELL1's rule, the walk on its fine lattice, one walk on the step), each against one
+  Planck length. Its tier is built and certified against its referee: tier CELL (`engine/kernel/SPEC_CELL.md`,
+  `kernel_cell.wasm`, hand-written, 0 imports), the twin `holon-kernel-ref/src/cell.rs`, 4,616 pins bit for bit, the
+  planted fault caught; the twin and CELL1's instrument agree on the frame to `1.3e-14`. Owed in order: the stake's
+  one review and freeze, the gates, the read.
 - **55. `T*` against the gravitational-wave limit.** `T* = 1.88e16` GeV against `r < 0.036` at 95 % (arXiv:2110.00483);
   instant reheating allows at most `4.8e15` GeV at `g* = 228.75`, so `T*` is `3.9` times that. What is the frame's
   fast-growth epoch, stated so its tensor amplitude can be computed, and does a thermal bath at `T*` exist in it?

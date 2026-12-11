@@ -1,6 +1,6 @@
 //! The CELL tier's referee at the command line (`kernel/SPEC_CELL.md`).
 //!   cell_ref cell1 <g> <lfac> <lcap>          the twin against CELL1's instrument on the frame, the three axes
-//!   cell_ref nodes <F|B> <t>                  the simple nodes of the frame or the beat (gate G5)
+//!   cell_ref nodes <F|B> <t> [tol]            the simple nodes of the frame or the beat (gate G5); tol is Newton's stop
 //!   cell_ref rows <F|B> <t> <axis> <g> <lfac> <lcap> <i0> <i1>   the twin's row sum, value and bits
 //!   cell_ref chain <crit|crit2|dimer|inside> <L>     the plants' chains: the segment entropy from a host table
 use holon_kernel_ref::cell::{self, Sub};
@@ -38,7 +38,7 @@ fn solve(j: &[[f64; 3]; 3], r: [f64; 3]) -> Option<[f64; 3]> {
 }
 
 /// Newton's method on `v(q) = 0` from a grid of starts; returns the distinct zeros mod `2 pi` and whether each is simple.
-fn nodes(p: &[Sub], grid: usize) -> Vec<([f64; 3], bool)> {
+fn nodes(p: &[Sub], grid: usize, tol: f64) -> Vec<([f64; 3], bool)> {
     let v = |q: [f64; 3]| cell::walk(p, q).1;
     let jac = |q: [f64; 3]| {
         let h = 1e-6;
@@ -67,7 +67,7 @@ fn nodes(p: &[Sub], grid: usize) -> Vec<([f64; 3], bool)> {
                 for _ in 0..60 {
                     let r = v(q);
                     let n = (r[0] * r[0] + r[1] * r[1] + r[2] * r[2]).sqrt();
-                    if n < 1e-13 {
+                    if n < tol {
                         ok = true;
                         break;
                     }
@@ -122,7 +122,8 @@ fn main() {
         }
         "nodes" => {
             let p = prog(&a[2], a[3].parse().unwrap());
-            let f = nodes(&p, 12);
+            let tol: f64 = if a.len() > 4 { a[4].parse().unwrap() } else { 1e-13 };
+            let f = nodes(&p, 12, tol);
             let simple = f.iter().filter(|x| x.1).count();
             println!("nodes {} simple {}", f.len(), simple);
             let mut list: Vec<String> = f

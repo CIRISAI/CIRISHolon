@@ -162,7 +162,24 @@ if (mode === 'sum') {
   say(ws <= 1e-9, `G7 pointwise, the screw on 48 chains at lcap 24: largest difference ${ws.toExponential(2)} (bar 1e-9)`);
   caught(wsp > 1e-9, `P7 pointwise, the axes not cycled: largest difference ${wsp.toExponential(2)}`);
 
-  // G5: the cones, from the referee's search
+  // G5: the cones, from the referee's search, against the record's 36 points (BEAT_CYCLE1_RUN.txt)
+  const recordNodes = () => {
+    const lines = readFileSync(join(here, '../../conformance/omega/BEAT_CYCLE1_RUN.txt'), 'utf8').split('\n');
+    const at = lines.findIndex((l) => l.startsWith('=== beat P'));
+    const pts = [];
+    for (let i = at + 1; i < lines.length && pts.length < 36; i++) {
+      const m = /k\/pi = \(([^)]+)\)/.exec(lines[i]);
+      if (m) pts.push(m[1].split(',').map(Number)); else if (lines[i].startsWith('===')) break;
+    }
+    return pts;
+  };
+  const sameSet = (file) => {
+    const mine = readFileSync(file, 'utf8').split('\n').slice(1).filter((l) => l.trim()).map((l) => l.trim().split(/\s+/).map(Number));
+    const rec = recordNodes();
+    const close = (x, y) => { const d = Math.abs(x - y); return d < 1e-5 || Math.abs(d - 2) < 1e-5; };
+    const inList = (p, list) => list.some((q) => q.every((x, i) => close(x, p[i])));
+    return { rec: rec.length, missing: rec.filter((p) => !inList(p, mine)).length, extra: mine.filter((p) => !inList(p, rec)).length };
+  };
   const orbits = (file) => {
     if (!existsSync(file)) return null;
     const lines = readFileSync(file, 'utf8').split('\n');
@@ -182,8 +199,11 @@ if (mode === 'sum') {
   };
   const nf = orbits(join(dir, 'nodes_F.txt')), nb = orbits(join(dir, 'nodes_B.txt')), np = orbits(join(dir, 'nodes_B_p5.txt'));
   if (!nf || !nb) say(false, 'G5: the referee\'s node lists are not in the directory');
-  else say(nf.n === 8 && nf.simple === 8 && nb.n === 36 && nb.simple === 36 && nb.corners === 8 && nb.axes === 12 && nb.half === 8 && nb.off === 8 && nb.other === 0,
-    `G5 the cones: frame ${nf.n} (simple ${nf.simple}); beat ${nb.n} (simple ${nb.simple}): corners ${nb.corners}, on the axes ${nb.axes}, half corners ${nb.half}, off-axis ${nb.off}, other ${nb.other}`);
+  else {
+    const ss = sameSet(join(dir, 'nodes_B.txt'));
+    say(nf.n === 8 && nf.simple === 8 && nb.n === 36 && nb.simple === 36 && ss.rec === 36 && ss.missing === 0 && ss.extra === 0,
+      `G5 the cones: frame ${nf.n} (simple ${nf.simple}); beat ${nb.n} (simple ${nb.simple}): corners ${nb.corners}, on the axes ${nb.axes}, half corners ${nb.half}, off-axis ${nb.off}; against the record's ${ss.rec} points: ${ss.missing} missing, ${ss.extra} extra`);
+  }
   if (!np) caught(false, 'P5: the planted search\'s list is not in the directory');
   else caught(np.n !== 36, `P5 the search with its tolerance at 1e-2: ${np.n} nodes`);
   console.log(red === 0 ? 'GATES GREEN (G2 to G5, G7 pointwise; plants P2 to P5, P7 pointwise)' : `GATES RED: ${red}`);
@@ -202,7 +222,6 @@ if (mode === 'sum') {
   const cap = {};
   for (const c of [48, 96, 192]) for (const a of [0, 1, 2]) cap[`${a}:${c}`] = need('B0', a, 64, 16, plant === 'p6' && c === 48 ? 12 : c);
   const fac = [0, 1, 2].map((a) => need('B0', a, 64, 32, 192));
-  if (plant === 'p8') { const f = need('F', 0, 256, 16, 96); for (const g of [64, 128, 256]) kk[`B0:0:${g}`] = f; }
   if (plant === 'p7') for (const g of [64, 128, 256]) for (const a of [0, 1, 2]) kk[`B5:${a}:${g}`] = need('P7', a, 64, 16, 96);
 
   // G6: convergence; p is the largest last relative difference
@@ -218,6 +237,14 @@ if (mode === 'sum') {
     worstStep = Math.max(worstStep, Math.abs(fac[a] - cap[`${a}:192`]) / cap[`${a}:192`]);
     p = Math.max(p, Math.abs(fac[a] - cap[`${a}:192`]) / cap[`${a}:192`]);
   }
+  // the chain's length again at g 128, on the axis whose step from 96 to 192 was largest at g 64
+  let amax = 0;
+  for (const a of [1, 2]) if (Math.abs(cap[`${a}:192`] - cap[`${a}:96`]) / cap[`${a}:96`] > Math.abs(cap[`${amax}:192`] - cap[`${amax}:96`]) / cap[`${amax}:96`]) amax = a;
+  const c128 = need('B0', amax, 128, 16, 192);
+  const s128 = Math.abs(c128 - kk[`B0:${amax}:128`]) / kk[`B0:${amax}:128`];
+  worstStep = Math.max(worstStep, s128);
+  p = Math.max(p, s128);
+  console.log(`G6 steps: lcap 96 to 192 at g 64: ${[0, 1, 2].map((a) => (Math.abs(cap[`${a}:192`] - cap[`${a}:96`]) / cap[`${a}:96`]).toExponential(2)).join(', ')}; at g 128 on axis ${amax}: ${s128.toExponential(2)}; lfac 16 to 32: ${[0, 1, 2].map((a) => (Math.abs(fac[a] - cap[`${a}:192`]) / cap[`${a}:192`]).toExponential(2)).join(', ')}`);
   const g6 = worstStep <= 1e-3;
   if (!g6) red++;
   console.log(`${g6 ? 'PASS' : 'FAIL'} G6 convergence: largest step ${worstStep.toExponential(2)} (bar 1e-3); stated precision p = ${p.toExponential(2)}`);
@@ -226,17 +253,23 @@ if (mode === 'sum') {
   const kB = (v('B0', 0) + v('B0', 1) + v('B0', 2)) / 3;
   // G7: the screw
   let w7 = 0;
-  for (const a of [0, 1, 2]) w7 = Math.max(w7, Math.abs(v('B0', a) - v('B5', (a + 1) % 3)), Math.abs(v('B5', a) - v('B10', (a + 1) % 3)));
-  const g7 = w7 <= 2 * p * kB;
+  for (const g of [64, 128, 256]) for (const a of [0, 1, 2]) {
+    const x = (s) => kk[`${s}:${a}:${g}`], y = (s) => kk[`${s}:${(a + 1) % 3}:${g}`];
+    w7 = Math.max(w7, Math.abs(x('B0') - y('B5')), Math.abs(x('B5') - y('B10')), Math.abs(x('B10') - y('B0')));
+  }
+  const g7 = w7 <= 1e-9 * kB;
   if (!g7) red++;
-  console.log(`${g7 ? 'PASS' : 'FAIL'} G7 the screw: largest difference ${w7.toExponential(2)} (bar 2 p k_B = ${(2 * p * kB).toExponential(2)})`);
+  console.log(`${g7 ? 'PASS' : 'FAIL'} G7 the screw: largest difference ${w7.toExponential(2)} (bar 1e-9 k_B = ${(1e-9 * kB).toExponential(2)}; three links, three grids)`);
 
   console.log('the nine values (nats for each boundary cell), g 256, lfac 16, lcap 96:');
   for (const s of starts) console.log(`  ${s}: ${[0, 1, 2].map((a) => v(s, a).toFixed(6)).join('  ')}   mean ${(([0, 1, 2].reduce((t, a) => t + v(s, a), 0)) / 3).toFixed(6)}`);
-  if (red) { console.log('A0 B0 C0 D0 E0: a gate is red; no line is read'); process.exit(1); }
+  if (red) { console.log(`A0 B0 C0 D0 E0: a gate is red; no line is read. Trend: largest step ${worstStep.toExponential(2)}`); process.exit(1); }
 
-  const NB = 36, wB = kB / NB;
+  const NB = Number(/nodes (\d+)/.exec(readFileSync(join(dir, 'nodes_B.txt'), 'utf8'))[1]);
   const tol = Math.max(1e-3, 2 * p);
+  // P8: one orbit of the screw scaled, after G6 and G7
+  if (plant === 'p8') for (const g of [64, 128, 256]) { kk[`B0:0:${g}`] *= 1 + 10 * tol; kk[`B5:1:${g}`] *= 1 + 10 * tol; kk[`B10:2:${g}`] *= 1 + 10 * tol; }
+  const wB = kB / NB;
   // line A
   let spread = 0;
   for (const s of starts) spread = Math.max(spread, Math.max(...[0, 1, 2].map((a) => v(s, a))) - Math.min(...[0, 1, 2].map((a) => v(s, a))));

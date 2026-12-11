@@ -1,12 +1,18 @@
-DONE sum F axis 0 g 64 lfac 16 lcap 96: 64 rows in 9.6 s
-DONE sum P2 axis 0 g 64 lfac 16 lcap 96: 64 rows in 9.8 s
-DONE sum F axis 1 g 64 lfac 16 lcap 96: 64 rows in 10.5 s
-DONE sum P2 axis 1 g 64 lfac 16 lcap 96: 64 rows in 32.4 s
-DONE sum F axis 2 g 64 lfac 16 lcap 96: 64 rows in 19.3 s
-DONE sum P2 axis 2 g 64 lfac 16 lcap 96: 64 rows in 56.5 s
-DONE sum F axis 0 g 256 lfac 16 lcap 96: 256 rows in 184.4 s
-DONE sum F axis 1 g 256 lfac 16 lcap 96: 256 rows in 213.1 s
-DONE sum F axis 2 g 256 lfac 16 lcap 96: 256 rows in 195.1 s
+PASS G1 sincos: 512 of 512 bit for bit
+PASS G1 ln: 512 of 512 bit for bit
+PASS G1 size: 512 of 512 bit for bit
+PASS G1 gap: 256 of 256 bit for bit
+PASS G1 len: 256 of 256 bit for bit
+PASS G1 scut: 2572 of 2572 bit for bit
+PASS G1 rows: 8 of 8 bit for bit
+kernel sha256 8ca80cae0610f354ccc9d8a2d8a9d9a0e255ef6debb04aa4deb1bd859e55ebd1
+pins sha256 3f74a5f17d2c50bd1c82b1b4d0445a4bef4b6f3a685aa09a25851ec2e91d5a31 count 4628
+GATE G1 GREEN: 4628 of 4628
+--- plant P1
+FAIL G1 scut: 0 of 2572 bit for bit
+FAIL G1 rows: 0 of 8 bit for bit
+GATE G1 RED: 2580 of 4628 differ
+--- gates
 PASS G2 CELL1 again: 0.193870, 0.388739, 0.720300 against 0.19387, 0.388739, 0.7203; largest difference 4.74e-7 (bar 2e-5)
 CAUGHT P2 one outer half-step reversed: mean 0.655111 against the frame's 0.434202, 50.9 % (G2 fails beyond 1 %)
 PASS G3 critical chain L 24: S(2L) - S(L) = 0.231074 against (1/3) ln 2 = 0.231049 (bar 1e-2)
@@ -20,6 +26,6 @@ PASS G4 the beat is three frames, 200 points: largest difference 1.44e-15 (bar 1
 CAUGHT P4 the second frame's directions not turned: largest difference 1.98e+0
 PASS G7 pointwise, the screw on 48 chains at lcap 24: largest difference 3.12e-13 (bar 1e-9)
 CAUGHT P7 pointwise, the axes not cycled: largest difference 2.78e+0
-PASS G5 the cones: frame 8 (simple 8); beat 36 (simple 36): corners 8, on the axes 12, half corners 8, off-axis 8, other 0
+PASS G5 the cones: frame 8 (simple 8); beat 36 (simple 36): corners 8, on the axes 12, half corners 8, off-axis 8; against the record's 36 points: 0 missing, 0 extra
 CAUGHT P5 the search with its tolerance at 1e-2: 1649 nodes
 GATES GREEN (G2 to G5, G7 pointwise; plants P2 to P5, P7 pointwise)

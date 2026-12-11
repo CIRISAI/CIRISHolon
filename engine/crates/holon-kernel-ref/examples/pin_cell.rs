@@ -83,6 +83,15 @@ fn main() {
         let s = cell::rows(&prog(kind, t), axis as usize, 6, 16.0, 48, i0 as usize, i0 as usize + 1);
         out.push(format!("[\"rows\",{},{},{},6,{},48,{},{},{}]", kind, t, axis, b(16.0), i0, i0 + 1, b(s)));
     }
+    // chains at the cap: transverse points beside a node's projection, so the length is the cap itself
+    for i in 0..12u64 {
+        let (kind, t, axis) = (r.below(2), r.below(15), r.below(3));
+        let (qb, qc) = (r.unit() * 0.01, r.unit() * 0.01);
+        let lfac = if i % 4 == 3 { 32.0 } else { 16.0 };
+        let lcap = [192u64, 144, 192, 128][(i % 4) as usize];
+        let s = cell::scut(&prog(kind, t), axis as usize, qb, qc, lfac, lcap as usize);
+        out.push(format!("[\"scut\",{},{},{},{},{},{},{},{}]", kind, t, axis, b(qb), b(qc), b(lfac), lcap, b(s)));
+    }
     println!("{{\"spec\":\"SPEC_CELL\",\"seed\":1,\"count\":{},\"pins\":[", out.len());
     println!("{}", out.join(",\n"));
     println!("]}}");

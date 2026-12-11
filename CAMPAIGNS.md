@@ -579,6 +579,13 @@ The sources are opened in
   in order: HAND-1's stage 1 and stage 2 on the beat (runner `hand1_runs/stage1_lead.sh`, reader
   `examples/hand1_read.rs`); the pair's sum on the kernel (stage A2), then HAND-3's lines A and B; the read's contact
   with a link that keeps a longitudinal link pure gauge.
+  State, 2026-12-11 (branch `hand1/drive-amend2`, not on main): two more drivers for the integral over the zone, each
+  bit for bit with its Rust twin and gated. The second puts a cube at each node and at its neighbours at `+-q` (gate
+  G-D2 green). The third adds up the difference from `q = 0`, with a shell of octaves about each node, so its cost
+  does not grow as `q` falls (gate G-D3 green; on the beat, blind, the two drivers agree to `3.8e-8`, `0.0013` of
+  the tolerance). What costs is a set of ridges, lines that run from node to node, the same at every `q`. Gate G-H1c
+  at stage 1 is green with the second driver (108 integrals, `8.81e-11` of the bar). Stage 1's integrals on lists 0
+  and 1 are being taken (`hand1_runs/stage1_chain.sh`); no value of theirs is read until every integral is in.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

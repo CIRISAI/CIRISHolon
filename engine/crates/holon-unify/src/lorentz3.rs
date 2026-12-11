@@ -3196,6 +3196,30 @@ pub fn pol_integrand_read(list: &[Sub], field: FieldL, q: [f64; 3], k: [f64; 3],
     [r.re, r.im]
 }
 
+/// [`pol_integrand_read`] with the one-line weight: each between-band sum is `S(z) / lambda_l(k)` with `S` from [`line_kept_sum`],
+/// the line going forward at `k +- q` and coming back at `k`. With `delta = 0` this is `pol_integrand_l`.
+pub fn pol_integrand_line(list: &[Sub], field: FieldL, q: [f64; 3], k: [f64; 3], rd: &ReadOn) -> [f64; 2] {
+    let o = PolPlant::default();
+    let b0 = band_l(list, k);
+    let phi0 = rd.delta * turn_g(list, k);
+    let mut tot = b0.pl.mul(pol_d2(list, field, q, k, &o)).tr();
+    let mut pff = C::ZERO;
+    for sg in [1.0f64, -1.0] {
+        let qs = [sg * q[0], sg * q[1], sg * q[2]];
+        let kq = add3(k, qs);
+        let bq = band_l(list, kq);
+        let out = pol_v1(list, field, qs, k, &o);
+        let back = pol_v1(list, field, neg3(qs), kq, &o);
+        let s = line_kept_sum(rd.delta * turn_g(list, kq), phi0, rd.h, bq.lu * b0.ll.inv());
+        tot = tot + tr4(b0.pl, back, bq.pu, out) * s * b0.ll.inv();
+        if sg > 0.0 {
+            pff = tr4(b0.pl, back, bq.pl, out) * (b0.ll * bq.ll).inv();
+        }
+    }
+    let r = C::I * b0.ll.inv() * tot - C::I * pff;
+    [r.re, r.im]
+}
+
 /// What ONE LINE keeps (`conformance/unify/HAND2_NOTE.md`, "The pair's weight, from the Lean"). A virtual pair is one line, going forward
 /// at a mode whose turn is `phi_p` and coming back at one whose turn is `phi_h`; its flavour state is a count part and a vector part
 /// (`Read.State`). One beat: the vector turned about `z` by the mean turn; then, with `d` half the difference of the turns, the count

@@ -540,6 +540,22 @@ The sources are opened in
   word on the corner that does not turn costs to hold when its closed set is held; the moving read, where the beat
   sector shifts a held share by exactly one unit; the cross terms of a closed set. Staked after the spine is read
   (`StraightLine.lean` Step 3, `Forced.lean`), on the certified tier WC.
+  State, 2026-12-11: WORD-COST-4 is read (branch `unify/word-cost4`, `d262e130`; stake frozen after one review,
+  `conformance/unify/WORD_COST4_STAKE.md`; results `WORD_COST4_RESULTS.md`; tier WC's carrier 0, no change to the
+  kernel; 12 gates green, 11 plants caught). Each word held over its corner's part of the zone: the still corner's
+  two words pay `91.617 %` of a quark's word, the sixteen cost `5.2613` protons (`z = -1.58` against
+  `5.364 +- 0.065`) and the neutron one proton: A2, B1, C2, D2, CMP4-BOTH-AT-A-PRICE. The ratio is
+  `(16/3) (1 - rho_all) / (1 - rho_ud)`, a function of the pump against the read (`a / delta`) alone, going to the
+  count `16/3` as the hold weakens, `16/3 - R4` as `a^0.796`. Owed, as numbers: what in the walk fixes the strength
+  of the hold (the measured ratio allows `a / delta` from `0` to `0.74`) and the width a word is held over (the
+  sharp corner gives `4.6192`).
+  The derivation, 2026-12-11 (`conformance/unify/CLOSED_SET_MASS.md`; `lean/CIRISHolon/WordCost.lean`, 21 theorems,
+  branch `hand1/drive-amend2`): a rent is the pump's throughput; the pump cancels in a ratio; the pump is the contact
+  and the share a word holds is the hand's kept sum at `1 - a`; at first order in the contact, the order of the
+  one-loop price, every turning word of nonzero width costs one unit, so the sixteen over the proton is `16/3` and
+  the neutron `1`. Owed: the next order, `0.072` under the count at a contact rate of half the read's turn, whose
+  size is the coupling, one debt with campaign 44. Ruled by the research lead, 2026-12-11: the dark-matter row is
+  derived, and the fair table is 13.5 of 18 (`STEELMAN.md`, `CLAUDE.md`, archived whole in `archive/2026-12-11/`).
 
 ### The speed of light
 
@@ -579,6 +595,13 @@ The sources are opened in
   in order: HAND-1's stage 1 and stage 2 on the beat (runner `hand1_runs/stage1_lead.sh`, reader
   `examples/hand1_read.rs`); the pair's sum on the kernel (stage A2), then HAND-3's lines A and B; the read's contact
   with a link that keeps a longitudinal link pure gauge.
+  State, 2026-12-11 (branch `hand1/drive-amend2`, not on main): two more drivers for the integral over the zone, each
+  bit for bit with its Rust twin and gated. The second puts a cube at each node and at its neighbours at `+-q` (gate
+  G-D2 green). The third adds up the difference from `q = 0`, with a shell of octaves about each node, so its cost
+  does not grow as `q` falls (gate G-D3 green; on the beat, blind, the two drivers agree to `3.8e-8`, `0.0013` of
+  the tolerance). What costs is a set of ridges, lines that run from node to node, the same at every `q`. Gate G-H1c
+  at stage 1 is green with the second driver (108 integrals, `8.81e-11` of the bar). Stage 1's integrals on lists 0
+  and 1 are being taken (`hand1_runs/stage1_chain.sh`); no value of theirs is read until every integral is in.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

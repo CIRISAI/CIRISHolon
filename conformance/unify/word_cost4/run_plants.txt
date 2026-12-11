@@ -1,0 +1,61 @@
+# WORD-COST-4 on /home/emoore/CIRISHolon/.claude/wt-wc4/engine/kernel/kernel.wasm; point delta 0.02 h 0.02 a 0.01 (the staked point)
+G2 PASS: rho_ss 0.1137048929493 rent/rho_ss 0.078734306 H1 1.39e-17 H2 5.72e-17 H3 1.10e-12 H4 1.39e-17 half 41
+G4 PASS: the part from the carried g table against the part from m: 0 of 4096 states differ
+run P : part  r_c                      rho_ss
+run P :  0    8.721918274631835e-3   0.1365300908
+run P :  1    9.432895643665007e-3   0.06614333128
+run P :  2    9.433064308470525e-3   0.06612663346
+run P :  3    9.519911129634115e-3   0.05752879817
+run P :  4    9.433064308470544e-3   0.06612663346
+run P :  5    9.519911129634124e-3   0.05752879817
+run P :  6    9.519994578619786e-3   0.05752053672
+run P :  7    9.550082821288240e-3   0.05454180069
+run P : C_p 2.855981683789e-2  C_16 1.502616843888e-1  R 5.2613  x 91.617 %  spread 8.818 %  orbit {1,2,4} 1.79e-5  orbit {3,5,6} 8.77e-6
+run PA: part  r_c                      rho_ss
+run PA:  0    8.603590004448892e-3   0.1482445896
+run PA:  1    8.981366293348466e-3   0.1108447370
+run PA:  2    8.980935074877433e-3   0.1108874276
+run PA:  3    9.014770218606909e-3   0.1075377484
+run PA:  4    8.980935074877440e-3   0.1108874276
+run PA:  5    9.014770218606903e-3   0.1075377484
+run PA:  6    9.015132381281396e-3   0.1075018943
+run PA:  7    9.026720602017849e-3   0.1063546604
+run PA: C_p 2.704467281850e-2  C_16 1.432364397361e-1  R 5.2963  x 95.438 %  spread 4.727 %  orbit {1,2,4} 4.80e-5  orbit {3,5,6} 4.02e-5
+G3 PASS: 8 parts of 512, each state once: true; the parts' mean against the whole carrier's: run P 5.54e-15, run PA 1.94e-16 (bar 1e-12)
+G5 PASS: the books per part: largest H1 4.16e-17 H2 1.27e-16 H3 3.43e-13 H4 4.44e-16
+run P : half of each part falls at beats 10, 4, 4, 4, 4, 4, 4, 4
+G8 PASS: the 8 tip states hold the 8 smallest rents (least 8.2453e-4, their largest 8.2453e-4, the next state 5.1083e-3)
+G10 PASS: run P's whole carrier: rho_ss 0.07025582784 against 0.070255828, rent / rho_ss 0.13367368 against 0.133674
+G11 PASS: the masks read back: 0 of 4096 differ in run P, 0 in run PA
+G12 PASS: the identity RENT = a (1 - rho) / (1 - a), every state of run P: largest departure 1.18e-13 (bar 1e-10)
+G6 PASS: in ninths: sum Q 0, sum Q^2 432/81; proton 9/9, 81/81; neutron 0/9, 54/81
+G7 PASS: this driver's runs A and S on CORNERS against WORD-COST-1's record: 0 of 32 rents differ
+G9 PASS: kernel against held_reads.rs on the eight parts: largest relative difference 1.24e-14 (bar 9.1e-13)
+the referee's R at 16, 32 and 64 modes an axis: 5.261297, 5.261401, 5.261432; x: 91.617, 91.635, 91.640 %
+line D: a 0.0025: R4 5.3089  x 96.902 %  spread 3.186 %  16/3 - R4 0.0244
+line D: a 0.005: R4 5.2917  x 94.923 %  spread 5.268 %  16/3 - R4 0.0416
+line D: a 0.01: R4 5.2613  x 91.617 %  spread 8.818 %  16/3 - R4 0.0720
+line D: a 0.02: R4 5.2054  x 86.041 %  spread 15.019 %  16/3 - R4 0.1279
+line D: R4 spans 0.1035 over the four (tolerance 0.0646); the exponent of 16/3 - R4 in a is 0.796
+reported, the same a / delta = 0.50: delta = h = 0.01, a = 0.005: R4 5.2614  x 91.633 %
+reported, the same a / delta = 0.50: delta = h = 0.03, a = 0.015: R4 5.2612  x 91.602 %
+reported, the same a / delta = 0.50: delta = h = 0.04, a = 0.02: R4 5.2610  x 91.586 %
+reported: the share of the origin's part with rent below half a quark's word: 1.56 %
+plant (i) the read at place 5 in G2: caught (rho_ss 0.1137429869774 rent/rho_ss 0.078704554 H1 1.25e-16 H2 7.98e-16 H3 2.28e-13 H4 2.50e-16 half 41)
+plant (ii) the origin's part left out: caught (G3 reads 1.16e-1)
+plant (iii) the parts cut at 5..12: caught (G4: 1352 states differ)
+plant (iv) the prediction with a 10 % off: caught (G5 H3 1.29e-2)
+plant (v) the complement map: caught (G6: proton 0/9, 54/81)
+plant (vi) delta = 0.021 on CORNERS: caught (G7: 28 of 32 differ)
+plant (vii) the tip taken at the all-pi corner: caught (G8: 0 of its 8 states are among the 8 smallest)
+plant (ix) G10 judged on G2's run: caught (rho_ss 0.113705)
+plant (x) one state of Z_3 left at {0}: caught (G11: 1 differ)
+plant (xi) the identity judged with a 10 % high: caught (G12 reads 9.18e-2)
+plant (viii) the referee at h 5 % off: caught (G9 reads 1.68e-3)
+
+LINE A: A2, paid, not alike. x = 91.617 %, r_0 = 8.721918e-3, a quark's word 9.519939e-3
+LINE B: B1, consistent. R4 = 5.2613, z = -1.58 (u_k 6.50e-14, u_g 1.04e-4); N4 = 1, |N4 - 1.0014| = 0.0014
+LINE C: C2. |R4 - 16/3| = 0.0720 against 0.0646; R4 = (16/3) (1 - 0.070255828) / (1 - 0.057526044) = 5.2613; R4 - 14/3 = 0.5946
+LINE D: D2, a price. R4 spans 0.1035 over a = 0.0025, 0.005, 0.01, 0.02
+COMPARE-4: CMP4-BOTH-AT-A-PRICE
+run PA, reported: R 5.2963, x 95.438 %, spread 4.727 %; run P's spread over the sixteen 8.818 %

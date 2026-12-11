@@ -1,0 +1,26 @@
+# hand1_read on the single frame's 108 integrals of the second driver (G_H1c_frame_list_d2.txt), 2026-12-11
+## as the forward list and as --frame: gate G-H1c at stage 1, and plant P-H6's first half (no outcome 2 on the frame)
+G-H1c at stage 1  the single frame, 108 integrals: largest |E2| over its bar 3e-3 q^2 is 8.81e-11  ok
+the forward beat: 108 integrals, 2883633152 evaluations, 0 boxes at the depth cap
+  q along 0, link A_1 (plus): L = -0.000000 (5 points -0.000000, half tolerance -0.000000), D0 of the fit +0.000000
+  q along 0, link A_2 (minus): L = -0.000000 (5 points -0.000000, half tolerance -0.000000), D0 of the fit +0.000000
+  q along 1, link A_0 (minus): L = -0.000000 (5 points -0.000000, half tolerance -0.000000), D0 of the fit +0.000000
+  q along 1, link A_2 (plus): L = -0.000000 (5 points -0.000000, half tolerance -0.000000), D0 of the fit +0.000000
+  q along 2, link A_0 (plus): L = -0.000000 (5 points -0.000000, half tolerance -0.000000), D0 of the fit +0.000000
+  q along 2, link A_1 (minus): L = -0.000000 (5 points -0.000000, half tolerance -0.000000), D0 of the fit +0.000000
+G-H5 at stage 1  N_L = 0.000000 against 0.0369  ok
+G-H7 at stage 1  plus: the 3 values of L over the axes spread 0.000000 against N_L  ok
+G-H7 at stage 1  minus: the 3 values of L over the axes spread 0.000000 against N_L  ok
+stage 1 does not fire outcome 2; stage 2 is the stake as frozen
+## with --plant-log 0.5: plant P-H6's second half (outcome 2 with a synthetic logarithm)
+the forward beat: 108 integrals, 2883633152 evaluations, 0 boxes at the depth cap
+  q along 0, link A_1 (plus): L = +0.500000 (5 points +0.500000, half tolerance +0.500000), D0 of the fit +0.000000
+  q along 0, link A_2 (minus): L = +0.500000 (5 points +0.500000, half tolerance +0.500000), D0 of the fit +0.000000
+  q along 1, link A_0 (minus): L = +0.500000 (5 points +0.500000, half tolerance +0.500000), D0 of the fit +0.000000
+  q along 1, link A_2 (plus): L = +0.500000 (5 points +0.500000, half tolerance +0.500000), D0 of the fit +0.000000
+  q along 2, link A_0 (plus): L = +0.500000 (5 points +0.500000, half tolerance +0.500000), D0 of the fit +0.000000
+  q along 2, link A_1 (minus): L = +0.500000 (5 points +0.500000, half tolerance +0.500000), D0 of the fit +0.000000
+G-H5 at stage 1  N_L = 0.000000 against 0.0369  ok
+G-H7 at stage 1  plus: the 3 values of L over the axes spread 0.000000 against N_L  ok
+G-H7 at stage 1  minus: the 3 values of L over the axes spread 0.000000 against N_L  ok
+OUTCOME 2: RUNS at stage 1. |L| / 2 stands more than 10 N_L clear of zero on each of the 6 pairs; mean L = +0.500000; amendment 1's -1.845477: not within 5 % on every pair; reported against the nodes' table

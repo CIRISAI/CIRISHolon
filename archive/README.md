@@ -135,3 +135,13 @@ result as written on the day.
 | file | what it was | where its subject is stated now |
 |---|---|---|
 | `STEELMAN.md` | the steelman before light's side of the speed was read: the logarithm of the 35 slow cones, the read that takes it, the hand's instrument on the kernel and the GPU, and the chip's drive and skip both ways | `STEELMAN.md`, "The owed edges" (the hand), the drive, public question 1 |
+
+## 2026-12-11
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with dark matter in part, the mass of a closed set owed as equal cost for every word, six owed edges and the score 13 of 18 | `STEELMAN.md`, the fair table (dark matter derived, 13.5 of 18), "Dark matter is the complete sixteen", "The owed edges" (five; the hand carries the next order); `conformance/unify/CLOSED_SET_MASS.md` |
+| `CLAUDE.md` | the working rules with dark matter in part, six owed edges and the score 13 of 18 | `CLAUDE.md`, step 11 and "The maximal" |
+| `README.md` | the front page with the score 14.5 of 18 | `README.md`; `STEELMAN.md`, the fair table |
+| `STANCE.md` | the stance with the score 14.5 of 18 in its last table | `STANCE.md`; `STEELMAN.md`, the fair table |
+

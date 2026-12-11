@@ -277,7 +277,7 @@ whose one-pass end is credited in `PRIOR_ART.md`. The hits are listed with their
 | W4: search, select, price holds everywhere the square does | three rungs: the molecule, the fluid's chart, the fluid's flux | a tier whose object is a mixed direction; a coupling outside budget |
 | W5: selection and cross-view moves are one recursion of `Factors` | the QVM `views.rs`, `INTERFACE.md`, the scene certificate | reuse breaking bit-identity; a view pair violating `|a_A − a_B| ≤ ε_A + ε_B + τ` |
 | the selection rule in compression form | 20 of 20 on plants | a blind pass on an unread carrier is owed |
-| the frame: the geometry of the walk forces the speed of light, the thirds, antimatter and one generation, and derives dark energy and dark matter | `STEELMAN.md`, the fair table: 14.5 of 18 against 7 and 2 | any test in `STEELMAN.md`, "What would end the frame" |
+| the frame: the geometry of the walk forces the speed of light, the thirds, antimatter and one generation, and derives dark energy and dark matter | `STEELMAN.md`, the fair table: 13.5 of 18 against 7 and 2 | any test in `STEELMAN.md`, "What would end the frame" |
 
 ## Credits and priority
 

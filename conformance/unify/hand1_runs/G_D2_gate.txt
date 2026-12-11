@@ -1,0 +1,13 @@
+PASS G-D2a(i) centres: 18 of 18 tables equal byte for byte
+PASS G-D2a(ii) nodes: OK nodes list=0 n=36 max_vn=8.882e-16 bad=0 plant_nodes0=0 | OK nodes list=1 n=36 max_vn=8.882e-16 bad=0 plant_nodes0=0 | OK nodes list=4 n=8 max_vn=2.121e-16 bad=0 plant_nodes0=0
+PASS P-D2a plant convicted: FAIL nodes list=1 n=36 max_vn=9.991e-1 bad=8 plant_nodes0=1
+PASS G-D2 twin field=0: driver 1t, 4t and twin 1t, 4t: re_bits=0x3c87a2e764f4c8a5 im_bits=0x3c5a3139177f7820 evals=4296704 cube_evals=2691072
+PASS G-D2 |E2| field=0: 4.100e-17 against 1e-12
+PASS G-D2 twin field=2: driver 1t, 4t and twin 1t, 4t: re_bits=0x3c55830395ff7c3c im_bits=0xbc4b30239edf7e4f evals=4296704 cube_evals=2691072
+PASS G-D2 |E2| field=2: 4.665e-18 against 1e-12
+PASS G-D2b(a) field=0: |partitioned - plain| = 7.002e-19 against tol 4.8e-4
+PASS G-D2b(a) field=2: |partitioned - plain| = 2.049e-18 against tol 4.8e-4
+PASS G-D2b(b) C tol=4.8e-4: plain (re 2.394552740e-17, im 5.000000000e-1) (evals 557056, capped 0); A_MAX 0.25 (re 2.442108110e-17, im 4.999999999e-1) (evals 4296704, capped 0); A_MAX 0.18 (re 2.372873086e-17, im 4.999999723e-1) (evals 4296704, capped 0); |0.25 - 0.18| = 2.760e-8, |0.25 - plain| = 1.191e-10, |0.18 - plain| = 2.772e-8
+PASS G-D2b(b) C tol=4.8e-6: plain (re 2.416931737e-17, im 5.000000000e-1) (evals 10780672, capped 64); A_MAX 0.25 (re 2.486866105e-17, im 5.000000001e-1) (evals 5083136, capped 0); A_MAX 0.18 (re 2.328115091e-17, im 5.000000000e-1) (evals 17534976, capped 0); |0.25 - 0.18| = 2.922e-11, |0.25 - plain| = 6.317e-11, |0.18 - plain| = 3.395e-11
+PASS P-D2 plant convicted: cube 0 dropped (re 5.467801786e-5, im 4.999697743e-1) misses the plain value by 5.468e-5 = 11.4 tol (bar: more than 10 tol)
+GATE G-D2: GREEN

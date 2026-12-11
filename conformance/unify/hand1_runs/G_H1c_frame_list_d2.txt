@@ -1,0 +1,433 @@
+grace-sched: 123151-354415 queued: holon:hand1-stage1, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 123151-354415 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 0 0.4 4.800000e-4 0 16 2000000000
+OK list=4 field=0 axis=0 q=0.4 tol=4.800000e-4 plants=0 threads=16 re_bits=0x3c87a2e764f4c8a5 im_bits=0x3c5a3139177f7820 re=4.1002519604821162e-17 im=5.6795448122233304e-18 evals=4296704 boxes=67136 capped=0 ext_evals=1605632 ext_boxes=25088 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.363
+grace-sched: 123151-354415 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 2)
+grace-sched: 123151-341b9a queued: holon:hand1-stage1, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 123151-341b9a running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 0 0.4 4.800000e-4 0 16 2000000000
+OK list=4 field=2 axis=0 q=0.4 tol=4.800000e-4 plants=0 threads=16 re_bits=0x3c55830395ff7c3c im_bits=0xbc4b30239edf7e4f re=4.6646223053753571e-18 im=-2.9477335857806789e-18 evals=4296704 boxes=67136 capped=0 ext_evals=1605632 ext_boxes=25088 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.628
+grace-sched: 123151-341b9a done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 2)
+grace-sched: 123152-c6e4c4 queued: holon:hand1-stage1, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 123152-c6e4c4 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 0 0.4 4.800000e-4 0 16 2000000000
+OK list=4 field=3 axis=0 q=0.4 tol=4.800000e-4 plants=0 threads=16 re_bits=0x3c617af7040eef1f im_bits=0x3c647acf374b1ec4 re=7.5808854258274162e-18 im=8.8816646594103500e-18 evals=4296704 boxes=67136 capped=0 ext_evals=1605632 ext_boxes=25088 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.550
+grace-sched: 123152-c6e4c4 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 2)
+grace-sched: 123153-f54480 queued: holon:hand1-stage1, peak 0.5 GB (learned (3 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123153-f54480 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 1 0.4 4.800000e-4 0 16 2000000000
+OK list=4 field=0 axis=1 q=0.4 tol=4.800000e-4 plants=0 threads=16 re_bits=0x3c87189bfb625fb9 im_bits=0x3c57e4f47ca1e003 re=4.0065399081702279e-17 im=5.1812624445201907e-18 evals=4296704 boxes=67136 capped=0 ext_evals=1605632 ext_boxes=25088 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.378
+grace-sched: 123153-f54480 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.19, estimate 0.5)
+grace-sched: 123154-2ddf51 queued: holon:hand1-stage1, peak 0.5 GB (learned (4 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123154-2ddf51 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 1 0.4 4.800000e-4 0 16 2000000000
+OK list=4 field=1 axis=1 q=0.4 tol=4.800000e-4 plants=0 threads=16 re_bits=0x3c548310da40c1af im_bits=0xbc453ee61594fc23 re=4.4478257664448676e-18 im=-2.3034632261364441e-18 evals=4296704 boxes=67136 capped=0 ext_evals=1605632 ext_boxes=25088 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.639
+grace-sched: 123154-2ddf51 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123154-5f43e7 queued: holon:hand1-stage1, peak 0.5 GB (learned (5 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123154-5f43e7 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 1 0.4 4.800000e-4 0 16 2000000000
+OK list=4 field=3 axis=1 q=0.4 tol=4.800000e-4 plants=0 threads=16 re_bits=0x3c630745921d7b53 im_bits=0x3c64aa48a04f878f re=8.2522553528379625e-18 im=8.9620891819168208e-18 evals=4296704 boxes=67136 capped=0 ext_evals=1605632 ext_boxes=25088 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.560
+grace-sched: 123154-5f43e7 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123155-de7662 queued: holon:hand1-stage1, peak 0.5 GB (learned (6 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123155-de7662 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 2 0.4 4.800000e-4 0 16 2000000000
+OK list=4 field=0 axis=2 q=0.4 tol=4.800000e-4 plants=0 threads=16 re_bits=0x3c8709a50405286d im_bits=0x3c512866a67691ea re=3.9963994248976724e-17 im=3.7205083455167766e-18 evals=4296704 boxes=67136 capped=0 ext_evals=1605632 ext_boxes=25088 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.366
+grace-sched: 123155-de7662 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.19, estimate 0.5)
+grace-sched: 123156-a8535b queued: holon:hand1-stage1, peak 0.5 GB (learned (7 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123156-a8535b running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 2 0.4 4.800000e-4 0 16 2000000000
+OK list=4 field=1 axis=2 q=0.4 tol=4.800000e-4 plants=0 threads=16 re_bits=0x3c60e238bd4ea916 im_bits=0xbc66b05f520536d8 re=7.3221282664587687e-18 im=-9.8397654927483157e-18 evals=4296704 boxes=67136 capped=0 ext_evals=1605632 ext_boxes=25088 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.632
+grace-sched: 123156-a8535b done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123157-68cacc queued: holon:hand1-stage1, peak 0.5 GB (learned (8 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123157-68cacc running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 2 0.4 4.800000e-4 0 16 2000000000
+OK list=4 field=2 axis=2 q=0.4 tol=4.800000e-4 plants=0 threads=16 re_bits=0x3c617f17d589c095 im_bits=0x3c4c65c0fddadbd8 re=7.5878788625671096e-18 im=3.0788605246499264e-18 evals=4296704 boxes=67136 capped=0 ext_evals=1605632 ext_boxes=25088 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.647
+grace-sched: 123157-68cacc done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123158-815154 queued: holon:hand1-stage1, peak 0.5 GB (learned (9 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123158-815154 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 0 0.4 2.400000e-4 0 16 2000000000
+OK list=4 field=0 axis=0 q=0.4 tol=2.400000e-4 plants=0 threads=16 re_bits=0x3c87a2e764f4c8a5 im_bits=0x3c5a3139177f7820 re=4.1002519604821162e-17 im=5.6795448122233304e-18 evals=4296704 boxes=67136 capped=0 ext_evals=1605632 ext_boxes=25088 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.377
+grace-sched: 123158-815154 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.19, estimate 0.5)
+grace-sched: 123158-15b38a queued: holon:hand1-stage1, peak 0.5 GB (learned (10 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123158-15b38a running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 0 0.4 2.400000e-4 0 16 2000000000
+OK list=4 field=2 axis=0 q=0.4 tol=2.400000e-4 plants=0 threads=16 re_bits=0x3c55830395ff7c3c im_bits=0xbc4b30239edf7e4f re=4.6646223053753571e-18 im=-2.9477335857806789e-18 evals=4296704 boxes=67136 capped=0 ext_evals=1605632 ext_boxes=25088 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.644
+grace-sched: 123158-15b38a done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123159-478819 queued: holon:hand1-stage1, peak 0.5 GB (learned (11 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123159-478819 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 0 0.4 2.400000e-4 0 16 2000000000
+OK list=4 field=3 axis=0 q=0.4 tol=2.400000e-4 plants=0 threads=16 re_bits=0x3c617af7040eef1f im_bits=0x3c647acf374b1ec4 re=7.5808854258274162e-18 im=8.8816646594103500e-18 evals=4296704 boxes=67136 capped=0 ext_evals=1605632 ext_boxes=25088 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.593
+grace-sched: 123159-478819 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.19, estimate 0.5)
+grace-sched: 123200-76a49c queued: holon:hand1-stage1, peak 0.5 GB (learned (12 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123200-76a49c running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 1 0.4 2.400000e-4 0 16 2000000000
+OK list=4 field=0 axis=1 q=0.4 tol=2.400000e-4 plants=0 threads=16 re_bits=0x3c87189bfb625fb9 im_bits=0x3c57e4f47ca1e003 re=4.0065399081702279e-17 im=5.1812624445201907e-18 evals=4296704 boxes=67136 capped=0 ext_evals=1605632 ext_boxes=25088 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.371
+grace-sched: 123200-76a49c done: rc 0, 1 s, need 0.18 GB (memory.peak 0.19, estimate 0.5)
+grace-sched: 123201-08789c queued: holon:hand1-stage1, peak 0.5 GB (learned (13 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123201-08789c running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 1 0.4 2.400000e-4 0 16 2000000000
+OK list=4 field=1 axis=1 q=0.4 tol=2.400000e-4 plants=0 threads=16 re_bits=0x3c548310da40c1af im_bits=0xbc453ee61594fc23 re=4.4478257664448676e-18 im=-2.3034632261364441e-18 evals=4296704 boxes=67136 capped=0 ext_evals=1605632 ext_boxes=25088 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.658
+grace-sched: 123201-08789c done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123202-f69fd4 queued: holon:hand1-stage1, peak 0.5 GB (learned (14 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123202-f69fd4 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 1 0.4 2.400000e-4 0 16 2000000000
+OK list=4 field=3 axis=1 q=0.4 tol=2.400000e-4 plants=0 threads=16 re_bits=0x3c630745921d7b53 im_bits=0x3c64aa48a04f878f re=8.2522553528379625e-18 im=8.9620891819168208e-18 evals=4296704 boxes=67136 capped=0 ext_evals=1605632 ext_boxes=25088 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.586
+grace-sched: 123202-f69fd4 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.19, estimate 0.5)
+grace-sched: 123202-da2f84 queued: holon:hand1-stage1, peak 0.5 GB (learned (15 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123202-da2f84 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 2 0.4 2.400000e-4 0 16 2000000000
+OK list=4 field=0 axis=2 q=0.4 tol=2.400000e-4 plants=0 threads=16 re_bits=0x3c8709a50405286d im_bits=0x3c512866a67691ea re=3.9963994248976724e-17 im=3.7205083455167766e-18 evals=4296704 boxes=67136 capped=0 ext_evals=1605632 ext_boxes=25088 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.381
+grace-sched: 123202-da2f84 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123203-fd7c6c queued: holon:hand1-stage1, peak 0.5 GB (learned (16 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123203-fd7c6c running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 2 0.4 2.400000e-4 0 16 2000000000
+OK list=4 field=1 axis=2 q=0.4 tol=2.400000e-4 plants=0 threads=16 re_bits=0x3c60e238bd4ea916 im_bits=0xbc66b05f520536d8 re=7.3221282664587687e-18 im=-9.8397654927483157e-18 evals=4296704 boxes=67136 capped=0 ext_evals=1605632 ext_boxes=25088 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.659
+grace-sched: 123203-fd7c6c done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123204-d3fabb queued: holon:hand1-stage1, peak 0.5 GB (learned (17 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123204-d3fabb running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 2 0.4 2.400000e-4 0 16 2000000000
+OK list=4 field=2 axis=2 q=0.4 tol=2.400000e-4 plants=0 threads=16 re_bits=0x3c617f17d589c095 im_bits=0x3c4c65c0fddadbd8 re=7.5878788625671096e-18 im=3.0788605246499264e-18 evals=4296704 boxes=67136 capped=0 ext_evals=1605632 ext_boxes=25088 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.659
+grace-sched: 123204-d3fabb done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123205-1c273f queued: holon:hand1-stage1, peak 0.5 GB (learned (18 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123205-1c273f running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 0 0.2 1.200000e-4 0 16 2000000000
+OK list=4 field=0 axis=0 q=0.2 tol=1.200000e-4 plants=0 threads=16 re_bits=0x3c87e9db7563b8bf im_bits=0x3c674436a003a426 re=4.1483318380675069e-17 im=1.0090217945988579e-17 evals=4820992 boxes=75328 capped=0 ext_evals=2129920 ext_boxes=33280 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.418
+grace-sched: 123205-1c273f done: rc 0, 1 s, need 0.18 GB (memory.peak 0.19, estimate 0.5)
+grace-sched: 123206-2714c9 queued: holon:hand1-stage1, peak 0.5 GB (learned (19 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123206-2714c9 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 0 0.2 1.200000e-4 0 16 2000000000
+OK list=4 field=2 axis=0 q=0.2 tol=1.200000e-4 plants=0 threads=16 re_bits=0x3c448310da40c1af im_bits=0x3c3b5e94d38532bd re=2.2239128832224338e-18 im=1.4837013133055330e-18 evals=4820992 boxes=75328 capped=0 ext_evals=2129920 ext_boxes=33280 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.719
+grace-sched: 123206-2714c9 done: rc 0, 1 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123207-5626d2 queued: holon:hand1-stage1, peak 0.5 GB (learned (20 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123207-5626d2 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 0 0.2 1.200000e-4 0 16 2000000000
+OK list=4 field=3 axis=0 q=0.2 tol=1.200000e-4 plants=0 threads=16 re_bits=0x3c58c2d8782b5a83 im_bits=0x3c7f48dcbeea1d72 re=5.3692110568994454e-18 im=2.7135080912254861e-17 evals=4820992 boxes=75328 capped=0 ext_evals=2129920 ext_boxes=33280 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.640
+grace-sched: 123207-5626d2 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.19, estimate 0.5)
+grace-sched: 123207-86fefb queued: holon:hand1-stage1, peak 0.5 GB (learned (21 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123207-86fefb running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 1 0.2 1.200000e-4 0 16 2000000000
+OK list=4 field=0 axis=1 q=0.2 tol=1.200000e-4 plants=0 threads=16 re_bits=0x3c884d522c8adf6f im_bits=0x3c611856f774bafb re=4.2157310846463000e-17 im=7.4138078512181837e-18 evals=4820992 boxes=75328 capped=0 ext_evals=2129920 ext_boxes=33280 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.405
+grace-sched: 123207-86fefb done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123208-b21b14 queued: holon:hand1-stage1, peak 0.5 GB (learned (22 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123208-b21b14 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 1 0.2 1.200000e-4 0 16 2000000000
+OK list=4 field=1 axis=1 q=0.2 tol=1.200000e-4 plants=0 threads=16 re_bits=0x3c61023714c68067 im_bits=0xbc4ca2630296c04b re=7.3763274011913901e-18 im=-3.1045395501784872e-18 evals=4820992 boxes=75328 capped=0 ext_evals=2129920 ext_boxes=33280 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.733
+grace-sched: 123208-b21b14 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123209-22ae8d queued: holon:hand1-stage1, peak 0.5 GB (learned (23 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123209-22ae8d running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 1 0.2 1.200000e-4 0 16 2000000000
+OK list=4 field=3 axis=1 q=0.2 tol=1.200000e-4 plants=0 threads=16 re_bits=0x3c53b6b859014165 im_bits=0x3c68ff06e5fdd00d re=4.2747382071374618e-18 im=1.0840373308769730e-17 evals=4820992 boxes=75328 capped=0 ext_evals=2129920 ext_boxes=33280 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.639
+grace-sched: 123209-22ae8d done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123210-6eb039 queued: holon:hand1-stage1, peak 0.5 GB (learned (24 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123210-6eb039 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 2 0.2 1.200000e-4 0 16 2000000000
+OK list=4 field=0 axis=2 q=0.2 tol=1.200000e-4 plants=0 threads=16 re_bits=0x3c87bd9bb0074398 im_bits=0x3c2c9f8c7292504a re=4.1183474780460726e-17 im=7.7583438830971311e-19 evals=4820992 boxes=75328 capped=0 ext_evals=2129920 ext_boxes=33280 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.409
+grace-sched: 123210-6eb039 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123211-1c4528 queued: holon:hand1-stage1, peak 0.5 GB (learned (25 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123211-1c4528 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 2 0.2 1.200000e-4 0 16 2000000000
+OK list=4 field=1 axis=2 q=0.2 tol=1.200000e-4 plants=0 threads=16 re_bits=0x3c5ee9c0a4b27fac im_bits=0xbc62f5a9948d95d8 re=6.7032091149959212e-18 im=-8.2224239742452084e-18 evals=4558848 boxes=71232 capped=0 ext_evals=1867776 ext_boxes=29184 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.705
+grace-sched: 123211-1c4528 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123212-a104d3 queued: holon:hand1-stage1, peak 0.5 GB (learned (26 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123212-a104d3 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 2 0.2 1.200000e-4 0 16 2000000000
+OK list=4 field=2 axis=2 q=0.2 tol=1.200000e-4 plants=0 threads=16 re_bits=0x3c5bdb75944872eb im_bits=0x3c2bef11774fd5db re=6.0405809839099917e-18 im=7.5714879952084539e-19 evals=4820992 boxes=75328 capped=0 ext_evals=2129920 ext_boxes=33280 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.726
+grace-sched: 123212-a104d3 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.19, estimate 0.5)
+grace-sched: 123213-6fae8f queued: holon:hand1-stage1, peak 0.5 GB (learned (27 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123213-6fae8f running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 0 0.2 6.000000e-5 0 16 2000000000
+OK list=4 field=0 axis=0 q=0.2 tol=6.000000e-5 plants=0 threads=16 re_bits=0x3c87e9db7563b8bf im_bits=0x3c674436a003a426 re=4.1483318380675069e-17 im=1.0090217945988579e-17 evals=4820992 boxes=75328 capped=0 ext_evals=2129920 ext_boxes=33280 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.419
+grace-sched: 123213-6fae8f done: rc 0, 1 s, need 0.18 GB (memory.peak 0.19, estimate 0.5)
+grace-sched: 123213-3c2691 queued: holon:hand1-stage1, peak 0.5 GB (learned (28 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123213-3c2691 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 0 0.2 6.000000e-5 0 16 2000000000
+OK list=4 field=2 axis=0 q=0.2 tol=6.000000e-5 plants=0 threads=16 re_bits=0x3c448310da40c1af im_bits=0x3c3b5e94d38532bd re=2.2239128832224338e-18 im=1.4837013133055330e-18 evals=4820992 boxes=75328 capped=0 ext_evals=2129920 ext_boxes=33280 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.748
+grace-sched: 123213-3c2691 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123214-e28a42 queued: holon:hand1-stage1, peak 0.5 GB (learned (29 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123214-e28a42 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 0 0.2 6.000000e-5 0 16 2000000000
+OK list=4 field=3 axis=0 q=0.2 tol=6.000000e-5 plants=0 threads=16 re_bits=0x3c58c2d8782b5a83 im_bits=0x3c7f48dcbeea1d72 re=5.3692110568994454e-18 im=2.7135080912254861e-17 evals=4820992 boxes=75328 capped=0 ext_evals=2129920 ext_boxes=33280 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.636
+grace-sched: 123214-e28a42 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123215-e8cc1d queued: holon:hand1-stage1, peak 0.5 GB (learned (30 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123215-e8cc1d running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 1 0.2 6.000000e-5 0 16 2000000000
+OK list=4 field=0 axis=1 q=0.2 tol=6.000000e-5 plants=0 threads=16 re_bits=0x3c884d522c8adf6f im_bits=0x3c611856f774bafb re=4.2157310846463000e-17 im=7.4138078512181837e-18 evals=4820992 boxes=75328 capped=0 ext_evals=2129920 ext_boxes=33280 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.440
+grace-sched: 123215-e8cc1d done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123216-e6e168 queued: holon:hand1-stage1, peak 0.5 GB (learned (31 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123216-e6e168 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 1 0.2 6.000000e-5 0 16 2000000000
+OK list=4 field=1 axis=1 q=0.2 tol=6.000000e-5 plants=0 threads=16 re_bits=0x3c61023714c68067 im_bits=0xbc4ca2630296c04b re=7.3763274011913901e-18 im=-3.1045395501784872e-18 evals=4820992 boxes=75328 capped=0 ext_evals=2129920 ext_boxes=33280 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.723
+grace-sched: 123216-e6e168 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123217-69ead3 queued: holon:hand1-stage1, peak 0.5 GB (learned (32 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123217-69ead3 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 1 0.2 6.000000e-5 0 16 2000000000
+OK list=4 field=3 axis=1 q=0.2 tol=6.000000e-5 plants=0 threads=16 re_bits=0x3c53b6b859014165 im_bits=0x3c68ff06e5fdd00d re=4.2747382071374618e-18 im=1.0840373308769730e-17 evals=4820992 boxes=75328 capped=0 ext_evals=2129920 ext_boxes=33280 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.667
+grace-sched: 123217-69ead3 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123218-3c1b7e queued: holon:hand1-stage1, peak 0.5 GB (learned (33 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123218-3c1b7e running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 2 0.2 6.000000e-5 0 16 2000000000
+OK list=4 field=0 axis=2 q=0.2 tol=6.000000e-5 plants=0 threads=16 re_bits=0x3c87bd9bb0074398 im_bits=0x3c2c9f8c7292504a re=4.1183474780460726e-17 im=7.7583438830971311e-19 evals=4820992 boxes=75328 capped=0 ext_evals=2129920 ext_boxes=33280 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.433
+grace-sched: 123218-3c1b7e done: rc 0, 1 s, need 0.18 GB (memory.peak 0.19, estimate 0.5)
+grace-sched: 123218-6573a9 queued: holon:hand1-stage1, peak 0.5 GB (learned (34 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123218-6573a9 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 2 0.2 6.000000e-5 0 16 2000000000
+OK list=4 field=1 axis=2 q=0.2 tol=6.000000e-5 plants=0 threads=16 re_bits=0x3c5497b4f1a6d8fd im_bits=0xbc632f7509450a4a re=4.4653093582941011e-18 im=-8.3203320886009127e-18 evals=4820992 boxes=75328 capped=0 ext_evals=2129920 ext_boxes=33280 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.726
+grace-sched: 123218-6573a9 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123219-f499a3 queued: holon:hand1-stage1, peak 0.5 GB (learned (35 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123219-f499a3 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 2 0.2 6.000000e-5 0 16 2000000000
+OK list=4 field=2 axis=2 q=0.2 tol=6.000000e-5 plants=0 threads=16 re_bits=0x3c5bdb75944872eb im_bits=0x3c2bef11774fd5db re=6.0405809839099917e-18 im=7.5714879952084539e-19 evals=4820992 boxes=75328 capped=0 ext_evals=2129920 ext_boxes=33280 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.722
+grace-sched: 123219-f499a3 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123220-b7807e queued: holon:hand1-stage1, peak 0.5 GB (learned (36 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123220-b7807e running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 0 0.1 3.000000e-5 0 16 2000000000
+OK list=4 field=0 axis=0 q=0.1 tol=3.000000e-5 plants=0 threads=16 re_bits=0x3c883abe7de230dd im_bits=0x3c5e75d30a148399 re=4.2031428985148525e-17 im=6.6050141604614402e-18 evals=5607424 boxes=87616 capped=0 ext_evals=2916352 ext_boxes=45568 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.500
+grace-sched: 123220-b7807e done: rc 0, 1 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123221-985354 queued: holon:hand1-stage1, peak 0.5 GB (learned (37 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123221-985354 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 0 0.1 3.000000e-5 0 16 2000000000
+OK list=4 field=2 axis=0 q=0.1 tol=3.000000e-5 plants=0 threads=16 re_bits=0x3c5de8c5b49510c2 im_bits=0x3c444bf2ad5ef110 re=6.4855383964729705e-18 im=2.2005695562924817e-18 evals=5607424 boxes=87616 capped=0 ext_evals=2916352 ext_boxes=45568 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.815
+grace-sched: 123221-985354 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123222-2a9555 queued: holon:hand1-stage1, peak 0.5 GB (learned (38 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123222-2a9555 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 0 0.1 3.000000e-5 0 16 2000000000
+OK list=4 field=3 axis=0 q=0.1 tol=3.000000e-5 plants=0 threads=16 re_bits=0x3c59cb0cd6dfb7fb im_bits=0x3c7006c20cebe2ba re=5.5930010325696275e-18 im=1.3900684835192112e-17 evals=5607424 boxes=87616 capped=0 ext_evals=2916352 ext_boxes=45568 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.749
+grace-sched: 123222-2a9555 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123223-1a1d1e queued: holon:hand1-stage1, peak 0.5 GB (learned (39 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123223-1a1d1e running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 1 0.1 3.000000e-5 0 16 2000000000
+OK list=4 field=0 axis=1 q=0.1 tol=3.000000e-5 plants=0 threads=16 re_bits=0x3c879821c2584e16 im_bits=0x3c649bd7d38a67db re=4.0929525608850618e-17 im=8.9376258123840266e-18 evals=5607424 boxes=87616 capped=0 ext_evals=2916352 ext_boxes=45568 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.494
+grace-sched: 123223-1a1d1e done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123224-39c4df queued: holon:hand1-stage1, peak 0.5 GB (learned (40 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123224-39c4df running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 1 0.1 3.000000e-5 0 16 2000000000
+OK list=4 field=1 axis=1 q=0.1 tol=3.000000e-5 plants=0 threads=16 re_bits=0x3c6191ed914a1c3f im_bits=0xbc51e8cc295d91ea re=7.6197864176919600e-18 im=-3.8834745442302125e-18 evals=5607424 boxes=87616 capped=0 ext_evals=2916352 ext_boxes=45568 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.864
+grace-sched: 123224-39c4df done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123225-d9eb8d queued: holon:hand1-stage1, peak 0.5 GB (learned (41 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123225-d9eb8d running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 1 0.1 3.000000e-5 0 16 2000000000
+OK list=4 field=3 axis=1 q=0.1 tol=3.000000e-5 plants=0 threads=16 re_bits=0x3c6292e881678b28 im_bits=0x3c6fa2248152cc6f re=8.0551278547378600e-18 im=1.3718787184679427e-17 evals=5607424 boxes=87616 capped=0 ext_evals=2916352 ext_boxes=45568 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.736
+grace-sched: 123225-d9eb8d done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123226-ac4391 queued: holon:hand1-stage1, peak 0.5 GB (learned (42 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123226-ac4391 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 2 0.1 3.000000e-5 0 16 2000000000
+OK list=4 field=0 axis=2 q=0.1 tol=3.000000e-5 plants=0 threads=16 re_bits=0x3c885c40e2452118 im_bits=0x3c6e0c85eab5b0b8 re=4.2258497134290439e-17 im=1.3031641047836175e-17 evals=5607424 boxes=87616 capped=0 ext_evals=2916352 ext_boxes=45568 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.469
+grace-sched: 123226-ac4391 done: rc 0, 1 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123227-d425ca queued: holon:hand1-stage1, peak 0.5 GB (learned (43 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123227-d425ca running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 2 0.1 3.000000e-5 0 16 2000000000
+OK list=4 field=1 axis=2 q=0.1 tol=3.000000e-5 plants=0 threads=16 re_bits=0x3c428b6d05b8ef83 im_bits=0xbc4e66b6eb59faf0 re=2.0106130626617918e-18 im=-3.2961078124327780e-18 evals=5607424 boxes=87616 capped=0 ext_evals=2916352 ext_boxes=45568 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.852
+grace-sched: 123227-d425ca done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123228-64015b queued: holon:hand1-stage1, peak 0.5 GB (learned (44 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123228-64015b running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 2 0.1 3.000000e-5 0 16 2000000000
+OK list=4 field=2 axis=2 q=0.1 tol=3.000000e-5 plants=0 threads=16 re_bits=0x3c5dea5203231f4e im_bits=0x3c551d3227604a16 re=6.4868496658616628e-18 im=4.5783790249565620e-18 evals=5607424 boxes=87616 capped=0 ext_evals=2916352 ext_boxes=45568 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.872
+grace-sched: 123228-64015b done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123230-ec422c queued: holon:hand1-stage1, peak 0.5 GB (learned (45 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123230-ec422c running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 0 0.1 1.500000e-5 0 16 2000000000
+OK list=4 field=0 axis=0 q=0.1 tol=1.500000e-5 plants=0 threads=16 re_bits=0x3c883abe7de230dd im_bits=0x3c5e75d30a148399 re=4.2031428985148525e-17 im=6.6050141604614402e-18 evals=5607424 boxes=87616 capped=0 ext_evals=2916352 ext_boxes=45568 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.458
+grace-sched: 123230-ec422c done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123230-3ee6a3 queued: holon:hand1-stage1, peak 0.5 GB (learned (46 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123230-3ee6a3 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 0 0.1 1.500000e-5 0 16 2000000000
+OK list=4 field=2 axis=0 q=0.1 tol=1.500000e-5 plants=0 threads=16 re_bits=0x3c5de8c5b49510c2 im_bits=0x3c444bf2ad5ef110 re=6.4855383964729705e-18 im=2.2005695562924817e-18 evals=5607424 boxes=87616 capped=0 ext_evals=2916352 ext_boxes=45568 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.862
+grace-sched: 123230-3ee6a3 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123232-49ed21 queued: holon:hand1-stage1, peak 0.5 GB (learned (47 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123232-49ed21 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 0 0.1 1.500000e-5 0 16 2000000000
+OK list=4 field=3 axis=0 q=0.1 tol=1.500000e-5 plants=0 threads=16 re_bits=0x3c59cb0cd6dfb7fb im_bits=0x3c7006c20cebe2ba re=5.5930010325696275e-18 im=1.3900684835192112e-17 evals=5607424 boxes=87616 capped=0 ext_evals=2916352 ext_boxes=45568 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.769
+grace-sched: 123232-49ed21 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123233-1d0893 queued: holon:hand1-stage1, peak 0.5 GB (learned (48 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123233-1d0893 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 1 0.1 1.500000e-5 0 16 2000000000
+OK list=4 field=0 axis=1 q=0.1 tol=1.500000e-5 plants=0 threads=16 re_bits=0x3c879821c2584e16 im_bits=0x3c649bd7d38a67db re=4.0929525608850618e-17 im=8.9376258123840266e-18 evals=5607424 boxes=87616 capped=0 ext_evals=2916352 ext_boxes=45568 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.498
+grace-sched: 123233-1d0893 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123233-6af04f queued: holon:hand1-stage1, peak 0.5 GB (learned (49 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123233-6af04f running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 1 0.1 1.500000e-5 0 16 2000000000
+OK list=4 field=1 axis=1 q=0.1 tol=1.500000e-5 plants=0 threads=16 re_bits=0x3c6191ed914a1c3f im_bits=0xbc51e8cc295d91ea re=7.6197864176919600e-18 im=-3.8834745442302125e-18 evals=5607424 boxes=87616 capped=0 ext_evals=2916352 ext_boxes=45568 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.872
+grace-sched: 123233-6af04f done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123235-d2684b queued: holon:hand1-stage1, peak 0.5 GB (learned (50 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123235-d2684b running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 1 0.1 1.500000e-5 0 16 2000000000
+OK list=4 field=3 axis=1 q=0.1 tol=1.500000e-5 plants=0 threads=16 re_bits=0x3c6292e881678b28 im_bits=0x3c6fa2248152cc6f re=8.0551278547378600e-18 im=1.3718787184679427e-17 evals=5607424 boxes=87616 capped=0 ext_evals=2916352 ext_boxes=45568 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.731
+grace-sched: 123235-d2684b done: rc 0, 1 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123236-bc307b queued: holon:hand1-stage1, peak 0.5 GB (learned (51 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123236-bc307b running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 2 0.1 1.500000e-5 0 16 2000000000
+OK list=4 field=0 axis=2 q=0.1 tol=1.500000e-5 plants=0 threads=16 re_bits=0x3c885c40e2452118 im_bits=0x3c6e0c85eab5b0b8 re=4.2258497134290439e-17 im=1.3031641047836175e-17 evals=5607424 boxes=87616 capped=0 ext_evals=2916352 ext_boxes=45568 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.474
+grace-sched: 123236-bc307b done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123237-a5202b queued: holon:hand1-stage1, peak 0.5 GB (learned (52 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123237-a5202b running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 2 0.1 1.500000e-5 0 16 2000000000
+OK list=4 field=1 axis=2 q=0.1 tol=1.500000e-5 plants=0 threads=16 re_bits=0x3c428b6d05b8ef83 im_bits=0xbc4e66b6eb59faf0 re=2.0106130626617918e-18 im=-3.2961078124327780e-18 evals=5607424 boxes=87616 capped=0 ext_evals=2916352 ext_boxes=45568 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.847
+grace-sched: 123237-a5202b done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123238-f658b5 queued: holon:hand1-stage1, peak 0.5 GB (learned (53 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123238-f658b5 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 2 0.1 1.500000e-5 0 16 2000000000
+OK list=4 field=2 axis=2 q=0.1 tol=1.500000e-5 plants=0 threads=16 re_bits=0x3c5dea5203231f4e im_bits=0x3c551d3227604a16 re=6.4868496658616628e-18 im=4.5783790249565620e-18 evals=5607424 boxes=87616 capped=0 ext_evals=2916352 ext_boxes=45568 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.850
+grace-sched: 123238-f658b5 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123239-a30a93 queued: holon:hand1-stage1, peak 0.5 GB (learned (54 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123239-a30a93 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 0 0.05 7.500000e-6 0 16 2000000000
+OK list=4 field=0 axis=0 q=0.05 tol=7.500000e-6 plants=0 threads=16 re_bits=0x3c87e5cf48004d61 im_bits=0x3c37ac5ea54966ef re=4.1455890995961588e-17 im=1.2833332041380637e-18 evals=7704576 boxes=120384 capped=0 ext_evals=5013504 ext_boxes=78336 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.640
+grace-sched: 123239-a30a93 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123240-533c00 queued: holon:hand1-stage1, peak 0.5 GB (learned (55 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123240-533c00 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 0 0.05 7.500000e-6 0 16 2000000000
+OK list=4 field=2 axis=0 q=0.05 tol=7.500000e-6 plants=0 threads=16 re_bits=0x3c618bfe64298f25 im_bits=0x3c2017b6d957da12 re=7.6097333523786502e-18 im=4.3619171329013131e-19 evals=10063872 boxes=157248 capped=0 ext_evals=7372800 ext_boxes=115200 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=1.471
+grace-sched: 123240-533c00 done: rc 0, 2 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123241-da1df6 queued: holon:hand1-stage1, peak 0.5 GB (learned (56 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123241-da1df6 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 0 0.05 7.500000e-6 0 16 2000000000
+OK list=4 field=3 axis=0 q=0.05 tol=7.500000e-6 plants=0 threads=16 re_bits=0x3c518b173656b154 im_bits=0xbc2617d29516b2a1 re=3.8041017690459218e-18 im=-5.9883350942042763e-19 evals=10063872 boxes=157248 capped=0 ext_evals=7372800 ext_boxes=115200 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=1.313
+grace-sched: 123241-da1df6 done: rc 0, 2 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123243-6cd9c3 queued: holon:hand1-stage1, peak 0.5 GB (learned (57 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123243-6cd9c3 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 1 0.05 7.500000e-6 0 16 2000000000
+OK list=4 field=0 axis=1 q=0.05 tol=7.500000e-6 plants=0 threads=16 re_bits=0x3c87d5bd8895b909 im_bits=0xbc1aa03356e72b03 re=4.1347001000475580e-17 im=-3.6084665228282639e-19 evals=7704576 boxes=120384 capped=0 ext_evals=5013504 ext_boxes=78336 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.666
+grace-sched: 123243-6cd9c3 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123244-6d0947 queued: holon:hand1-stage1, peak 0.5 GB (learned (58 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123244-6d0947 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 1 0.05 7.500000e-6 0 16 2000000000
+OK list=4 field=1 axis=1 q=0.05 tol=7.500000e-6 plants=0 threads=16 re_bits=0x3c55ad32f29e88a8 im_bits=0xbc6160a81f15cce5 re=4.7003543962172266e-18 im=-7.5363176330500203e-18 evals=10063872 boxes=157248 capped=0 ext_evals=7372800 ext_boxes=115200 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=1.535
+grace-sched: 123244-6d0947 done: rc 0, 2 s, need 0.18 GB (memory.peak 0.19, estimate 0.5)
+grace-sched: 123246-6b546f queued: holon:hand1-stage1, peak 0.5 GB (learned (59 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123246-6b546f running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 1 0.05 7.500000e-6 0 16 2000000000
+OK list=4 field=3 axis=1 q=0.05 tol=7.500000e-6 plants=0 threads=16 re_bits=0x3c6739e49450987f im_bits=0x3c5b43bf81e6e13f re=1.0072734354139346e-17 im=5.9120765838181292e-18 evals=10063872 boxes=157248 capped=0 ext_evals=7372800 ext_boxes=115200 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=1.305
+grace-sched: 123246-6b546f done: rc 0, 2 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123247-b3aec8 queued: holon:hand1-stage1, peak 0.5 GB (learned (60 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123247-b3aec8 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 2 0.05 7.500000e-6 0 16 2000000000
+OK list=4 field=0 axis=2 q=0.05 tol=7.500000e-6 plants=0 threads=16 re_bits=0x3c87ece17ed12d29 im_bits=0x3c4ac69babd79546 re=4.1503806964873390e-17 im=2.9030394467340608e-18 evals=7704576 boxes=120384 capped=0 ext_evals=5013504 ext_boxes=78336 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.643
+grace-sched: 123247-b3aec8 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123248-20656d queued: holon:hand1-stage1, peak 0.5 GB (learned (61 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123248-20656d running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 2 0.05 7.500000e-6 0 16 2000000000
+OK list=4 field=1 axis=2 q=0.05 tol=7.500000e-6 plants=0 threads=16 re_bits=0x3c56b5a95e6a9337 im_bits=0xbc5affa285969080 re=4.9243629167855238e-18 im=-5.8543824380976768e-18 evals=10063872 boxes=157248 capped=0 ext_evals=7372800 ext_boxes=115200 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=1.509
+grace-sched: 123248-20656d done: rc 0, 2 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123250-275337 queued: holon:hand1-stage1, peak 0.5 GB (learned (62 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123250-275337 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 2 0.05 7.500000e-6 0 16 2000000000
+OK list=4 field=2 axis=2 q=0.05 tol=7.500000e-6 plants=0 threads=16 re_bits=0x3c55aabf763d9c4a im_bits=0x3c418968d9086d87 re=4.6982782196851301e-18 im=1.9013389062220690e-18 evals=10063872 boxes=157248 capped=0 ext_evals=7372800 ext_boxes=115200 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=1.637
+grace-sched: 123250-275337 done: rc 0, 2 s, need 0.18 GB (memory.peak 0.19, estimate 0.5)
+grace-sched: 123252-c0aa01 queued: holon:hand1-stage1, peak 0.5 GB (learned (63 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123252-c0aa01 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 0 0.05 3.750000e-6 0 16 2000000000
+OK list=4 field=0 axis=0 q=0.05 tol=3.750000e-6 plants=0 threads=16 re_bits=0x3c87e653622fa790 im_bits=0x3c37da4bbfbfc12e re=4.1459387714331436e-17 im=1.2930584521041995e-18 evals=9801728 boxes=153152 capped=0 ext_evals=7110656 ext_boxes=111104 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.923
+grace-sched: 123252-c0aa01 done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123253-51a85a queued: holon:hand1-stage1, peak 0.5 GB (learned (64 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123253-51a85a running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 0 0.05 3.750000e-6 0 16 2000000000
+OK list=4 field=2 axis=0 q=0.05 tol=3.750000e-6 plants=0 threads=16 re_bits=0x3c629432c2ddec9d im_bits=0x3c140f0659e869e2 re=8.0573133037190144e-18 im=2.7184594990734133e-19 evals=15044608 boxes=235072 capped=0 ext_evals=12353536 ext_boxes=193024 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=2.476
+grace-sched: 123253-51a85a done: rc 0, 3 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123256-1de68a queued: holon:hand1-stage1, peak 0.5 GB (learned (65 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123256-1de68a running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 0 0.05 3.750000e-6 0 16 2000000000
+OK list=4 field=3 axis=0 q=0.05 tol=3.750000e-6 plants=0 threads=16 re_bits=0x3c4ef55cf1dbecc7 im_bits=0xbc30246bde25e6d0 re=3.3565218177055572e-18 im=-8.7507426063830846e-19 evals=15044608 boxes=235072 capped=0 ext_evals=12353536 ext_boxes=193024 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=2.148
+grace-sched: 123256-1de68a done: rc 0, 2 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123259-8bb5bc queued: holon:hand1-stage1, peak 0.5 GB (learned (66 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123259-8bb5bc running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 1 0.05 3.750000e-6 0 16 2000000000
+OK list=4 field=0 axis=1 q=0.05 tol=3.750000e-6 plants=0 threads=16 re_bits=0x3c87d749d723c796 im_bits=0xbc1a4879f37547fa re=4.1357491155585124e-17 im=-3.5620257319787387e-19 evals=9801728 boxes=153152 capped=0 ext_evals=7110656 ext_boxes=111104 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.907
+grace-sched: 123259-8bb5bc done: rc 0, 1 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123300-7a9b3e queued: holon:hand1-stage1, peak 0.5 GB (learned (67 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123300-7a9b3e running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 1 0.05 3.750000e-6 0 16 2000000000
+OK list=4 field=1 axis=1 q=0.05 tol=3.750000e-6 plants=0 threads=16 re_bits=0x3c539cca3535cdb8 im_bits=0xbc6205c8da468750 re=4.2527744448768624e-18 im=-7.8160551026377479e-18 evals=15044608 boxes=235072 capped=0 ext_evals=12353536 ext_boxes=193024 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=2.501
+grace-sched: 123300-7a9b3e done: rc 0, 3 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123303-6201aa queued: holon:hand1-stage1, peak 0.5 GB (learned (68 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123303-6201aa running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 1 0.05 3.750000e-6 0 16 2000000000
+OK list=4 field=3 axis=1 q=0.05 tol=3.750000e-6 plants=0 threads=16 re_bits=0x3c631913197f229f im_bits=0x3c58b35d669ec909 re=8.2824145487778888e-18 im=5.3560983630125207e-18 evals=15044608 boxes=235072 capped=0 ext_evals=12353536 ext_boxes=193024 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=2.162
+grace-sched: 123303-6201aa done: rc 0, 2 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123305-4511e6 queued: holon:hand1-stage1, peak 0.5 GB (learned (69 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123305-4511e6 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 2 0.05 3.750000e-6 0 16 2000000000
+OK list=4 field=0 axis=2 q=0.05 tol=3.750000e-6 plants=0 threads=16 re_bits=0x3c87f1445d63abb6 im_bits=0x3c4aa5d72d18b6ae re=4.1533529071017084e-17 im=2.8891618457037320e-18 evals=9801728 boxes=153152 capped=0 ext_evals=7110656 ext_boxes=111104 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=0.887
+grace-sched: 123305-4511e6 done: rc 0, 1 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123306-502da5 queued: holon:hand1-stage1, peak 0.5 GB (learned (70 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123306-502da5 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 2 0.05 3.750000e-6 0 16 2000000000
+OK list=4 field=1 axis=2 q=0.05 tol=3.750000e-6 plants=0 threads=16 re_bits=0x3c5294d7e3991d58 im_bits=0xbc57105adc86ec27 re=4.0292030141047962e-18 im=-5.0011831558551079e-18 evals=15044608 boxes=235072 capped=0 ext_evals=12353536 ext_boxes=193024 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=2.458
+grace-sched: 123306-502da5 done: rc 0, 3 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123309-b430e5 queued: holon:hand1-stage1, peak 0.5 GB (learned (71 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123309-b430e5 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 2 0.05 3.750000e-6 0 16 2000000000
+OK list=4 field=2 axis=2 q=0.05 tol=3.750000e-6 plants=0 threads=16 re_bits=0x3c54a28b17893ed2 im_bits=0x3c4a3ea2b81a422b re=4.4744882440149480e-18 im=2.8454528660806495e-18 evals=15044608 boxes=235072 capped=0 ext_evals=12353536 ext_boxes=193024 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=2.451
+grace-sched: 123309-b430e5 done: rc 0, 3 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123312-8a2cb2 queued: holon:hand1-stage1, peak 0.5 GB (learned (72 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123312-8a2cb2 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 0 0.025 1.875000e-6 0 16 2000000000
+OK list=4 field=0 axis=0 q=0.025 tol=1.875000e-6 plants=0 threads=16 re_bits=0x3c87db1c39127b80 im_bits=0xbc62a2d9f82bed06 re=4.1383388726011800e-17 im=-8.0821367174345443e-18 evals=16879616 boxes=263744 capped=0 ext_evals=14188544 ext_boxes=221696 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=1.779
+grace-sched: 123312-8a2cb2 done: rc 0, 2 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123314-949dd9 queued: holon:hand1-stage1, peak 0.5 GB (learned (73 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123314-949dd9 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 0 0.025 1.875000e-6 0 16 2000000000
+OK list=4 field=2 axis=0 q=0.025 tol=1.875000e-6 plants=0 threads=16 re_bits=0x3c6c6138f7eb0bed im_bits=0xbc5cfe51aa11091f re=1.2307765709053401e-17 im=-6.2869487390984659e-18 evals=29200384 boxes=456256 capped=0 ext_evals=26509312 ext_boxes=414208 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=7.604
+grace-sched: 123314-949dd9 done: rc 0, 8 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123322-d330d4 queued: holon:hand1-stage1, peak 0.5 GB (learned (74 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123322-d330d4 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 0 0.025 1.875000e-6 0 16 2000000000
+OK list=4 field=3 axis=0 q=0.025 tol=1.875000e-6 plants=0 threads=16 re_bits=0x3c6a515033e0305b im_bits=0xbc41491091f0e9dd re=1.1413452667852871e-17 im=-1.8740878087017913e-18 evals=29200384 boxes=456256 capped=0 ext_evals=26509312 ext_boxes=414208 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=6.561
+grace-sched: 123322-d330d4 done: rc 0, 7 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123329-f94d2c queued: holon:hand1-stage1, peak 0.5 GB (learned (75 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123329-f94d2c running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 1 0.025 1.875000e-6 0 16 2000000000
+OK list=4 field=0 axis=1 q=0.025 tol=1.875000e-6 plants=0 threads=16 re_bits=0x3c87e68d2da45f04 im_bits=0xbc6267912bddc73f re=4.1460917528618241e-17 im=-7.9817050924584134e-18 evals=16879616 boxes=263744 capped=0 ext_evals=14188544 ext_boxes=221696 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=2.526
+grace-sched: 123329-f94d2c done: rc 0, 3 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123331-461635 queued: holon:hand1-stage1, peak 0.5 GB (learned (76 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123331-461635 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 1 0.025 1.875000e-6 0 16 2000000000
+OK list=4 field=1 axis=1 q=0.025 tol=1.875000e-6 plants=0 threads=16 re_bits=0x3c5ce62df2a3a807 im_bits=0xbc6febaceb6650a7 re=6.2665017723367992e-18 im=-1.3843356709491452e-17 evals=29200384 boxes=456256 capped=0 ext_evals=26509312 ext_boxes=414208 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=7.786
+grace-sched: 123331-461635 done: rc 0, 8 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123340-cb4fa9 queued: holon:hand1-stage1, peak 0.5 GB (learned (77 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123340-cb4fa9 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 1 0.025 1.875000e-6 0 16 2000000000
+OK list=4 field=3 axis=1 q=0.025 tol=1.875000e-6 plants=0 threads=16 re_bits=0x3c56b477e1dd12ab im_bits=0xbc486ddb748d045b re=4.9233521466317401e-18 im=-2.6486115678910682e-18 evals=29200384 boxes=456256 capped=0 ext_evals=26509312 ext_boxes=414208 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=6.706
+grace-sched: 123340-cb4fa9 done: rc 0, 7 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123347-0ba769 queued: holon:hand1-stage1, peak 0.5 GB (learned (78 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123347-0ba769 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 2 0.025 1.875000e-6 0 16 2000000000
+OK list=4 field=0 axis=2 q=0.025 tol=1.875000e-6 plants=0 threads=16 re_bits=0x3c87f9d2e396de1f im_bits=0x3c68db8e5991a024 re=4.1591511764298330e-17 im=1.0780283279234588e-17 evals=16879616 boxes=263744 capped=0 ext_evals=14188544 ext_boxes=221696 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=2.393
+grace-sched: 123347-0ba769 done: rc 0, 3 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123349-725d6d queued: holon:hand1-stage1, peak 0.5 GB (learned (79 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123349-725d6d running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 2 0.025 1.875000e-6 0 16 2000000000
+OK list=4 field=1 axis=2 q=0.025 tol=1.875000e-6 plants=0 threads=16 re_bits=0x3c618b5101cb68c8 im_bits=0xbc55aa0ca8cc84ba re=7.6085859916635448e-18 im=-4.6976866118164039e-18 evals=29200384 boxes=456256 capped=0 ext_evals=26509312 ext_boxes=414208 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=7.571
+grace-sched: 123349-725d6d done: rc 0, 8 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123357-392407 queued: holon:hand1-stage1, peak 0.5 GB (learned (80 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123357-392407 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 2 0.025 1.875000e-6 0 16 2000000000
+OK list=4 field=2 axis=2 q=0.025 tol=1.875000e-6 plants=0 threads=16 re_bits=0x3c57bcc5057a510c im_bits=0x3c4e515d2ff2c7a3 re=5.1472240766387156e-18 im=3.2870655172732531e-18 evals=29200384 boxes=456256 capped=0 ext_evals=26509312 ext_boxes=414208 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=7.690
+grace-sched: 123357-392407 done: rc 0, 8 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123405-da73ba queued: holon:hand1-stage1, peak 0.5 GB (learned (81 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123405-da73ba running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 0 0.025 9.375000e-7 0 16 2000000000
+OK list=4 field=0 axis=0 q=0.025 tol=9.375000e-7 plants=0 threads=16 re_bits=0x3c87dada2bface68 im_bits=0xbc62a34d8f155bef re=4.1381640366826873e-17 im=-8.0829016245779484e-18 evals=24743936 boxes=386624 capped=0 ext_evals=22052864 ext_boxes=344576 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=3.488
+grace-sched: 123405-da73ba done: rc 0, 4 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123409-f82cce queued: holon:hand1-stage1, peak 0.5 GB (learned (82 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123409-f82cce running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 0 0.025 9.375000e-7 0 16 2000000000
+OK list=4 field=2 axis=0 q=0.025 tol=9.375000e-7 plants=0 threads=16 re_bits=0x3c69ccb60b282241 im_bits=0xbc5d405ec1be207d re=1.1188815830702490e-17 im=-6.3428962330160114e-18 evals=41783296 boxes=652864 capped=0 ext_evals=39092224 ext_boxes=610816 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=10.954
+grace-sched: 123409-f82cce done: rc 0, 11 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123421-397f28 queued: holon:hand1-stage1, peak 0.5 GB (learned (83 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123421-397f28 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 0 0.025 9.375000e-7 0 16 2000000000
+OK list=4 field=3 axis=0 q=0.025 tol=9.375000e-7 plants=0 threads=16 re_bits=0x3c6a515033e0305b im_bits=0xbc3a7184ba1573a9 re=1.1413452667852871e-17 im=-1.4335012941011203e-18 evals=41783296 boxes=652864 capped=0 ext_evals=39092224 ext_boxes=610816 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=9.817
+grace-sched: 123421-397f28 done: rc 0, 10 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123431-49665c queued: holon:hand1-stage1, peak 0.5 GB (learned (84 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123431-49665c running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 1 0.025 9.375000e-7 0 16 2000000000
+OK list=4 field=0 axis=1 q=0.025 tol=9.375000e-7 plants=0 threads=16 re_bits=0x3c87e7e7f260abbf im_bits=0xbc626811253ba69c re=4.1470096414339091e-17 im=-7.9825519539386102e-18 evals=24743936 boxes=386624 capped=0 ext_evals=22052864 ext_boxes=344576 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=3.705
+grace-sched: 123431-49665c done: rc 0, 4 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123435-3744d2 queued: holon:hand1-stage1, peak 0.5 GB (learned (85 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123435-3744d2 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 1 0.025 9.375000e-7 0 16 2000000000
+OK list=4 field=1 axis=1 q=0.025 tol=9.375000e-7 plants=0 threads=16 re_bits=0x3c60837fb6ba8ef3 im_bits=0xbc6ff2e659fd3f35 re=7.1616616750175268e-18 im=-1.3855595223785915e-17 evals=41783296 boxes=652864 capped=0 ext_evals=39092224 ext_boxes=610816 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=11.070
+grace-sched: 123435-3744d2 done: rc 0, 11 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123446-9b031a queued: holon:hand1-stage1, peak 0.5 GB (learned (86 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123446-9b031a running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 1 0.025 9.375000e-7 0 16 2000000000
+OK list=4 field=3 axis=1 q=0.025 tol=9.375000e-7 plants=0 threads=16 re_bits=0x3c5ad5495cae888b im_bits=0xbc49e585eb357941 re=5.8185120493124685e-18 im=-2.8077122537190881e-18 evals=41783296 boxes=652864 capped=0 ext_evals=39092224 ext_boxes=610816 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=10.018
+grace-sched: 123446-9b031a done: rc 0, 10 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123457-1bfcba queued: holon:hand1-stage1, peak 0.5 GB (learned (87 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123457-1bfcba running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 2 0.025 9.375000e-7 0 16 2000000000
+OK list=4 field=0 axis=2 q=0.025 tol=9.375000e-7 plants=0 threads=16 re_bits=0x3c87faeb9b3b7dc3 im_bits=0x3c68db548e1ce8af re=4.1598942290834258e-17 im=1.0779900825662885e-17 evals=24743936 boxes=386624 capped=0 ext_evals=22052864 ext_boxes=344576 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=3.512
+grace-sched: 123457-1bfcba done: rc 0, 4 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123500-14ba06 queued: holon:hand1-stage1, peak 0.5 GB (learned (88 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123500-14ba06 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 2 0.025 9.375000e-7 0 16 2000000000
+OK list=4 field=1 axis=2 q=0.025 tol=9.375000e-7 plants=0 threads=16 re_bits=0x3c620f6b31259784 im_bits=0xbc55c0c128f004c2 re=7.8323759673337269e-18 im=-4.7169185628505599e-18 evals=41783296 boxes=652864 capped=0 ext_evals=39092224 ext_boxes=610816 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=11.319
+grace-sched: 123500-14ba06 done: rc 0, 12 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123512-73a0e1 queued: holon:hand1-stage1, peak 0.5 GB (learned (89 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123512-73a0e1 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 2 0.025 9.375000e-7 0 16 2000000000
+OK list=4 field=2 axis=2 q=0.025 tol=9.375000e-7 plants=0 threads=16 re_bits=0x3c5ef6339c68df53 im_bits=0x3c4e281501269908 re=6.7137539063299895e-18 im=3.2695819254240200e-18 evals=41783296 boxes=652864 capped=0 ext_evals=39092224 ext_boxes=610816 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=11.373
+grace-sched: 123512-73a0e1 done: rc 0, 12 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123524-ff4fa7 queued: holon:hand1-stage1, peak 0.5 GB (learned (90 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123524-ff4fa7 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 0 0.0125 4.687500e-7 0 16 2000000000
+OK list=4 field=0 axis=0 q=0.0125 tol=4.687500e-7 plants=0 threads=16 re_bits=0x3c87d1bbce448c8d im_bits=0xbc6e5b7a9f682f93 re=4.1319850211648775e-17 im=-1.3165397515077937e-17 evals=47550464 boxes=742976 capped=0 ext_evals=44859392 ext_boxes=700928 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=6.853
+grace-sched: 123524-ff4fa7 done: rc 0, 7 s, need 0.18 GB (memory.peak 0.19, estimate 0.5)
+grace-sched: 123531-eda8c6 queued: holon:hand1-stage1, peak 0.5 GB (learned (91 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123531-eda8c6 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 0 0.0125 4.687500e-7 0 16 2000000000
+OK list=4 field=2 axis=0 q=0.0125 tol=4.687500e-7 plants=0 threads=16 re_bits=0x3c46b4be0fc63a94 im_bits=0xbc591579e98646c9 re=2.4617921752929939e-18 im=-5.4392019279699868e-18 evals=106270720 boxes=1660480 capped=0 ext_evals=103579648 ext_boxes=1618432 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=28.391
+grace-sched: 123531-eda8c6 done: rc 0, 29 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123600-98c2ac queued: holon:hand1-stage1, peak 0.5 GB (learned (92 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123600-98c2ac running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 0 0.0125 4.687500e-7 0 16 2000000000
+OK list=4 field=3 axis=0 q=0.0125 tol=4.687500e-7 plants=0 threads=16 re_bits=0x3c57bcbed44018d2 im_bits=0xbc4c9fae53e98543 re=5.1472035880545175e-18 im=-3.1033936033891137e-18 evals=106270720 boxes=1660480 capped=0 ext_evals=103579648 ext_boxes=1618432 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=27.455
+grace-sched: 123600-98c2ac done: rc 0, 28 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123628-cbacc1 queued: holon:hand1-stage1, peak 0.5 GB (learned (93 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123628-cbacc1 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 1 0.0125 4.687500e-7 0 16 2000000000
+OK list=4 field=0 axis=1 q=0.0125 tol=4.687500e-7 plants=0 threads=16 re_bits=0x3c87d16f2d1414bd im_bits=0xbc6ae4c8f538d576 re=4.1317821841813142e-17 im=-1.1663279445617607e-17 evals=47550464 boxes=742976 capped=0 ext_evals=44859392 ext_boxes=700928 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=7.357
+grace-sched: 123628-cbacc1 done: rc 0, 8 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123635-93f33f queued: holon:hand1-stage1, peak 0.5 GB (learned (94 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123635-93f33f running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 1 0.0125 4.687500e-7 0 16 2000000000
+OK list=4 field=1 axis=1 q=0.0125 tol=4.687500e-7 plants=0 threads=16 re_bits=0x3c54a427e95d38a4 im_bits=0xbc6c964b20fe6f0e re=4.4758541496281693e-18 im=-1.2397671377253333e-17 evals=106270720 boxes=1660480 capped=0 ext_evals=103579648 ext_boxes=1618432 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=29.733
+grace-sched: 123635-93f33f done: rc 0, 30 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123705-c4188f queued: holon:hand1-stage1, peak 0.5 GB (learned (95 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123705-c4188f running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 1 0.0125 4.687500e-7 0 16 2000000000
+OK list=4 field=3 axis=1 q=0.0125 tol=4.687500e-7 plants=0 threads=16 re_bits=0x3c65ac62794bce56 im_bits=0xbc585fd5e659ddc9 re=9.3993292277650992e-18 im=-5.2853462930188925e-18 evals=106270720 boxes=1660480 capped=0 ext_evals=103579648 ext_boxes=1618432 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=25.576
+grace-sched: 123705-c4188f done: rc 0, 26 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123731-7480a2 queued: holon:hand1-stage1, peak 0.5 GB (learned (96 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123731-7480a2 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 2 0.0125 4.687500e-7 0 16 2000000000
+OK list=4 field=0 axis=2 q=0.0125 tol=4.687500e-7 plants=0 threads=16 re_bits=0x3c87c7d17b20aeb5 im_bits=0x3c588414b4e26697 re=4.1252661314534418e-17 im=5.3160472892927824e-18 evals=47550464 boxes=742976 capped=0 ext_evals=44859392 ext_boxes=700928 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=7.255
+grace-sched: 123731-7480a2 done: rc 0, 8 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123739-2782c5 queued: holon:hand1-stage1, peak 0.5 GB (learned (97 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123739-2782c5 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 2 0.0125 4.687500e-7 0 16 2000000000
+OK list=4 field=1 axis=2 q=0.0125 tol=4.687500e-7 plants=0 threads=16 re_bits=0x3c50835eb02eb867 im_bits=0xbc6204c6cfe89c96 re=3.5807215650597054e-18 im=-7.8143475338763135e-18 evals=106270720 boxes=1660480 capped=0 ext_evals=103579648 ext_boxes=1618432 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=30.693
+grace-sched: 123739-2782c5 done: rc 0, 31 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123810-327f4b queued: holon:hand1-stage1, peak 0.5 GB (learned (98 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123810-327f4b running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 2 0.0125 4.687500e-7 0 16 2000000000
+OK list=4 field=2 axis=2 q=0.0125 tol=4.687500e-7 plants=0 threads=16 re_bits=0x3c5ad56a633a5f17 im_bits=0xbc42d9fe98550d8d re=5.8186213217615264e-18 im=-2.0438881774261918e-18 evals=106270720 boxes=1660480 capped=0 ext_evals=103579648 ext_boxes=1618432 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=32.197
+grace-sched: 123810-327f4b done: rc 0, 32 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123843-347697 queued: holon:hand1-stage1, peak 0.5 GB (learned (99 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123843-347697 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 0 0.0125 2.343750e-7 0 16 2000000000
+OK list=4 field=0 axis=0 q=0.0125 tol=2.343750e-7 plants=0 threads=16 re_bits=0x3c87d1230ffdcc47 im_bits=0xbc6e5bda58617f6c re=4.1315807131033640e-17 im=-1.3166030953806069e-17 evals=84512768 boxes=1320512 capped=0 ext_evals=81821696 ext_boxes=1278464 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=12.276
+grace-sched: 123843-347697 done: rc 0, 13 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123855-035315 queued: holon:hand1-stage1, peak 0.5 GB (learned (100 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123855-035315 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 0 0.0125 2.343750e-7 0 16 2000000000
+OK list=4 field=2 axis=0 q=0.0125 tol=2.343750e-7 plants=0 threads=16 re_bits=0x3c46b4be0fc63a94 im_bits=0xbc58d99e0c11699c re=2.4617921752929939e-18 im=-5.3884995116072113e-18 evals=138514432 boxes=2164288 capped=0 ext_evals=135823360 ext_boxes=2122240 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=38.094
+grace-sched: 123855-035315 done: rc 0, 38 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 123934-76814e queued: holon:hand1-stage1, peak 0.5 GB (learned (101 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 123934-76814e running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 0 0.0125 2.343750e-7 0 16 2000000000
+OK list=4 field=3 axis=0 q=0.0125 tol=2.343750e-7 plants=0 threads=16 re_bits=0x3c58c4f332f4764a im_bits=0xbc4ec4bb28b85780 re=5.3709935637246995e-18 im=-3.3359253749839122e-18 evals=138514432 boxes=2164288 capped=0 ext_evals=135823360 ext_boxes=2122240 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=34.771
+grace-sched: 123934-76814e done: rc 0, 35 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 124009-1365b3 queued: holon:hand1-stage1, peak 0.5 GB (learned (102 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 124009-1365b3 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 1 0.0125 2.343750e-7 0 16 2000000000
+OK list=4 field=0 axis=1 q=0.0125 tol=2.343750e-7 plants=0 threads=16 re_bits=0x3c87d10c1970911a im_bits=0xbc6ae6a1a2ea4425 re=4.1315199303035758e-17 im=-1.1666407369471884e-17 evals=84512768 boxes=1320512 capped=0 ext_evals=81821696 ext_boxes=1278464 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=13.221
+grace-sched: 124009-1365b3 done: rc 0, 13 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 124022-525ed0 queued: holon:hand1-stage1, peak 0.5 GB (learned (103 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 124022-525ed0 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 1 0.0125 2.343750e-7 0 16 2000000000
+OK list=4 field=1 axis=1 q=0.0125 tol=2.343750e-7 plants=0 threads=16 re_bits=0x3c57bcc5057a510c im_bits=0xbc6c98dfa3eb31f8 re=5.1472240766387156e-18 im=-1.2402042275215642e-17 evals=138514432 boxes=2164288 capped=0 ext_evals=135823360 ext_boxes=2122240 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=37.826
+grace-sched: 124022-525ed0 done: rc 0, 38 s, need 0.18 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 124101-806714 queued: holon:hand1-stage1, peak 0.5 GB (learned (104 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 124101-806714 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 3 1 0.0125 2.343750e-7 0 16 2000000000
+OK list=4 field=3 axis=1 q=0.0125 tol=2.343750e-7 plants=0 threads=16 re_bits=0x3c639bf9bbe31366 im_bits=0xbc5981d7624dd862 re=8.5041693250843708e-18 im=-5.5309907585006160e-18 evals=138514432 boxes=2164288 capped=0 ext_evals=135823360 ext_boxes=2122240 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=33.565
+grace-sched: 124101-806714 done: rc 0, 34 s, need 0.18 GB (memory.peak 0.19, estimate 0.5)
+grace-sched: 124135-bc262f queued: holon:hand1-stage1, peak 0.5 GB (learned (105 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 124135-bc262f running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 0 2 0.0125 2.343750e-7 0 16 2000000000
+OK list=4 field=0 axis=2 q=0.0125 tol=2.343750e-7 plants=0 threads=16 re_bits=0x3c87c81388385bcc im_bits=0x3c5870a3644b4637 re=4.1254409673719339e-17 im=5.2995787360523744e-18 evals=84512768 boxes=1320512 capped=0 ext_evals=81821696 ext_boxes=1278464 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=12.923
+grace-sched: 124135-bc262f done: rc 0, 13 s, need 0.18 GB (memory.peak 0.19, estimate 0.5)
+grace-sched: 124148-cd8017 queued: holon:hand1-stage1, peak 0.5 GB (learned (106 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 124148-cd8017 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 1 2 0.0125 2.343750e-7 0 16 2000000000
+OK list=4 field=1 axis=2 q=0.0125 tol=2.343750e-7 plants=0 threads=16 re_bits=0x3c54a4302b002e47 im_bits=0xbc6226d5901ddca3 re=4.4758814677404338e-18 im=-7.8720433869787831e-18 evals=138514432 boxes=2164288 capped=0 ext_evals=135823360 ext_boxes=2122240 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=41.618
+grace-sched: 124148-cd8017 done: rc 0, 42 s, need 0.18 GB (memory.peak 0.19, estimate 0.5)
+grace-sched: 124230-20fda1 queued: holon:hand1-stage1, peak 0.5 GB (learned (107 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 124230-20fda1 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 4 2 2 0.0125 2.343750e-7 0 16 2000000000
+OK list=4 field=2 axis=2 q=0.0125 tol=2.343750e-7 plants=0 threads=16 re_bits=0x3c56b498e868e937 im_bits=0xbc432c8ef5ed6ac2 re=4.9234614190807980e-18 im=-2.0788553611246575e-18 evals=138514432 boxes=2164288 capped=0 ext_evals=135823360 ext_boxes=2122240 ext_capped=0 cube_evals=2691072 cube_boxes=42048 cube_capped=0 centres=24 amax=0.25 drop=none secs=36.937
+grace-sched: 124230-20fda1 done: rc 0, 37 s, need 0.18 GB (memory.peak 0.19, estimate 0.5)
+DONE list=4 set=trans plants=0 qs=all driver=hand1_drive2.mjs

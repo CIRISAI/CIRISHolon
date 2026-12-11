@@ -1,4 +1,4 @@
-;; d0_hand1.wat -- SPEC_HAND1 (stage A + optimized bit-exact evaluator + box64 rule):
+;; d0_hand1.wat -- SPEC_HAND1 (stage A + optimized bit-exact evaluator + box64 rule) and SPEC_HAND1_READ (stage A2):
 ;; the static polarisation integrand pol_integrand_l at one point and over one 4x4x4 GL box.
 ;; Hand-written against the frozen SPEC_HAND1.md byte contract (bit-for-bit identical on all pins).
 ;; Lives solely on page 499 (0x1F30000 .. 0x1F3FFFF); never reads or writes any earlier lane's memory.
@@ -77,6 +77,18 @@
 ;; ---- 6-entry step caches (3 axes x 2 alphas: slot = ax*2 + (al==1.0 ? 1 : 0), 6 x 64 B = 0x180)
 (global $H1_SC_K     i32 (i32.const 0x1F34000)) ;; step cache for k
 (global $H1_SC_TMP   i32 (i32.const 0x1F34200)) ;; step cache scratch
+
+;; ---- stage A2 (SPEC_HAND1_READ.md): the read block and the read's scratch
+(global $H1_RD       i32 (i32.const 0x1F30040)) ;; 24 B: delta@0 eps@8 weight@16 rplants@20
+(global $H1R_A       i32 (i32.const 0x1F35000)) ;; 9 rows x 10 complex (row stride 160 B)
+(global $H1R_P       i32 (i32.const 0x1F35600)) ;; 9 f64: the read on a vector
+(global $H1R_N       i32 (i32.const 0x1F35650)) ;; 3 f64: the read's axis
+(global $H1R_RZ      i32 (i32.const 0x1F35670)) ;; 9 f64: the turn about z
+(global $H1R_M1      i32 (i32.const 0x1F356C0)) ;; 9 f64: the hole's beat
+(global $H1R_M2      i32 (i32.const 0x1F35710)) ;; 9 f64: the particle's beat
+(global $H1R_CS      i32 (i32.const 0x1F35760)) ;; 6 f64: cos((2 alpha) k_ax), slot = ax*2 + (alpha == 1.0)
+(global $H1R_T       i32 (i32.const 0x1F35800)) ;; 4 x 4 complex
+(global $H1R_MM      i32 (i32.const 0x1F35900)) ;; 4 x 4 complex
 
 ;; ---- 4-pt Gauss-Legendre nodes & weights (8 x 8 B = 64 B)
 (global $H1_GX       i32 (i32.const 0x1F34400))
@@ -819,6 +831,412 @@
 ;; ---------------------------------------------------------------------------------------------
 ;; exports (SPEC_HAND1 section 5)
 
+;; ---------------------------------------------------------------------------------------------
+;; stage A2 (SPEC_HAND1_READ.md): the read inside light's loop
+
+;; section 3: G(v) = sum over the list's sub-steps of 1 - cos((2 alpha) v[axis]), from +0.0, in list order
+(func $h1_turn_g (param $v i32) (result f64)
+  (local $ax i32) (local $t i32) (local $n i32) (local $g f64) (local $s f64) (local $c f64) (local $al f64)
+  (local.set $ax (i32.const 0))
+  (block $da (loop $la
+    (br_if $da (i32.ge_u (local.get $ax) (i32.const 3)))
+    (call $l1_sincos (f64.mul (f64.mul (f64.const 2.0) (f64.const 0.5)) (call $h1_v (local.get $v) (local.get $ax))))
+    (local.set $c) (local.set $s)
+    (f64.store (i32.add (global.get $H1R_CS) (i32.shl (local.get $ax) (i32.const 4))) (local.get $c))
+    (call $l1_sincos (f64.mul (f64.mul (f64.const 2.0) (f64.const 1.0)) (call $h1_v (local.get $v) (local.get $ax))))
+    (local.set $c) (local.set $s)
+    (f64.store offset=8 (i32.add (global.get $H1R_CS) (i32.shl (local.get $ax) (i32.const 4))) (local.get $c))
+    (local.set $ax (i32.add (local.get $ax) (i32.const 1)))
+    (br $la)))
+  (local.set $n (call $h1_n))
+  (local.set $g (f64.const 0.0))
+  (local.set $t (i32.const 0))
+  (block $dt (loop $lt
+    (br_if $dt (i32.ge_u (local.get $t) (local.get $n)))
+    (local.set $al (call $h1_al (local.get $t)))
+    (local.set $c (f64.load (i32.add (global.get $H1R_CS)
+      (i32.add (i32.shl (call $h1_ax (local.get $t)) (i32.const 4))
+               (i32.shl (f64.eq (local.get $al) (f64.const 1.0)) (i32.const 3))))))
+    (local.set $g (f64.add (local.get $g) (f64.sub (f64.const 1.0) (local.get $c))))
+    (local.set $t (i32.add (local.get $t) (i32.const 1)))
+    (br $lt)))
+  (local.get $g))
+
+;; address of a[row][col] in the augmented array
+(func $h1r_at (param $row i32) (param $col i32) (result i32)
+  (i32.add (global.get $H1R_A)
+    (i32.add (i32.mul (local.get $row) (i32.const 160)) (i32.shl (local.get $col) (i32.const 4)))))
+(func $h1r_f (param $base i32) (param $i i32) (result f64)
+  (f64.load (i32.add (local.get $base) (i32.shl (local.get $i) (i32.const 3)))))
+
+;; section 1 and P-R2b: the read's axis
+(func $h1r_axis (param $rplants i32)
+  (if (i32.and (local.get $rplants) (i32.const 8))
+    (then
+      (f64.store offset=0  (global.get $H1R_N) (f64.const 0.0))
+      (f64.store offset=8  (global.get $H1R_N) (f64.const 0.0))
+      (f64.store offset=16 (global.get $H1R_N) (f64.const 1.0)))
+    (else
+      (f64.store offset=0  (global.get $H1R_N) (f64.const 0x1.bb67ae8584caap-1))
+      (f64.store offset=8  (global.get $H1R_N) (f64.const 0.0))
+      (f64.store offset=16 (global.get $H1R_N) (f64.const 0x1.0000000000001p-1)))))
+
+;; section 4.2 step 1 and P-R2: P[i][l] = (((1 - eps) * n[i]) * n[l]) + ((i == l) ? eps : +0.0)
+(func $h1r_p (param $eps f64) (param $rplants i32)
+  (local $i i32) (local $l i32) (local $d f64) (local $x f64)
+  (local.set $i (i32.const 0))
+  (block $di (loop $li
+    (br_if $di (i32.ge_u (local.get $i) (i32.const 3)))
+    (local.set $l (i32.const 0))
+    (block $dl (loop $ll
+      (br_if $dl (i32.ge_u (local.get $l) (i32.const 3)))
+      (local.set $d (f64.const 0.0))
+      (if (i32.eq (local.get $i) (local.get $l)) (then (local.set $d (local.get $eps))))
+      (if (i32.and (local.get $rplants) (i32.const 4))
+        (then (local.set $x (local.get $d)))
+        (else
+          (local.set $x (f64.add
+            (f64.mul (f64.mul (f64.sub (f64.const 1.0) (local.get $eps)) (call $h1r_f (global.get $H1R_N) (local.get $i)))
+                     (call $h1r_f (global.get $H1R_N) (local.get $l)))
+            (local.get $d)))))
+      (f64.store (i32.add (global.get $H1R_P) (i32.shl (i32.add (i32.mul (local.get $i) (i32.const 3)) (local.get $l)) (i32.const 3)))
+        (local.get $x))
+      (local.set $l (i32.add (local.get $l) (i32.const 1)))
+      (br $ll)))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br $li))))
+
+;; section 4.2 steps 2 to 4: M[i][j] = ((+0.0 + P[i][0] rz[0][j]) + P[i][1] rz[1][j]) + P[i][2] rz[2][j]
+(func $h1r_beat (param $dst i32) (param $phi f64)
+  (local $s f64) (local $c f64) (local $i i32) (local $j i32) (local $pi i32)
+  (call $l1_sincos (local.get $phi))
+  (local.set $c) (local.set $s)
+  (f64.store offset=0  (global.get $H1R_RZ) (local.get $c))
+  (f64.store offset=8  (global.get $H1R_RZ) (f64.neg (local.get $s)))
+  (f64.store offset=16 (global.get $H1R_RZ) (f64.const 0.0))
+  (f64.store offset=24 (global.get $H1R_RZ) (local.get $s))
+  (f64.store offset=32 (global.get $H1R_RZ) (local.get $c))
+  (f64.store offset=40 (global.get $H1R_RZ) (f64.const 0.0))
+  (f64.store offset=48 (global.get $H1R_RZ) (f64.const 0.0))
+  (f64.store offset=56 (global.get $H1R_RZ) (f64.const 0.0))
+  (f64.store offset=64 (global.get $H1R_RZ) (f64.const 1.0))
+  (local.set $i (i32.const 0))
+  (block $di (loop $li
+    (br_if $di (i32.ge_u (local.get $i) (i32.const 3)))
+    (local.set $pi (i32.add (global.get $H1R_P) (i32.mul (local.get $i) (i32.const 24))))
+    (local.set $j (i32.const 0))
+    (block $dj (loop $lj
+      (br_if $dj (i32.ge_u (local.get $j) (i32.const 3)))
+      (f64.store (i32.add (local.get $dst) (i32.shl (i32.add (i32.mul (local.get $i) (i32.const 3)) (local.get $j)) (i32.const 3)))
+        (f64.add
+          (f64.add
+            (f64.add (f64.const 0.0)
+              (f64.mul (f64.load offset=0 (local.get $pi)) (call $h1r_f (global.get $H1R_RZ) (local.get $j))))
+            (f64.mul (f64.load offset=8 (local.get $pi)) (call $h1r_f (global.get $H1R_RZ) (i32.add (local.get $j) (i32.const 3)))))
+          (f64.mul (f64.load offset=16 (local.get $pi)) (call $h1r_f (global.get $H1R_RZ) (i32.add (local.get $j) (i32.const 6))))))
+      (local.set $j (i32.add (local.get $j) (i32.const 1)))
+      (br $lj)))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br $li))))
+
+;; section 4.1: the pivot rule and the solve on rows 0..r-1, columns 0..r.
+;; Pointers walk the rows (160 B) and the entries (16 B); each complex product is $l1_cmul's own two lines written in
+;; place, and the reciprocal is $h1_inv's: the same operations in the same order.
+(func $h1r_solve (param $r i32)
+  (local $c i32) (local $p i32) (local $x i32) (local $row i32)
+  (local $pc i32) (local $co i32) (local $a i32) (local $b i32) (local $end i32) (local $rp i32)
+  (local $np f64) (local $nx f64) (local $tr f64) (local $ti f64)
+  (local $dr f64) (local $di f64) (local $fr f64) (local $fi f64) (local $n f64)
+  (local.set $c (i32.const 0))
+  (block $dc (loop $lc
+    (br_if $dc (i32.ge_u (local.get $c) (local.get $r)))
+    (local.set $pc (i32.add (global.get $H1R_A) (i32.mul (local.get $c) (i32.const 160))))
+    (local.set $co (i32.shl (local.get $c) (i32.const 4)))
+    (local.set $end (i32.add (local.get $pc) (i32.shl (i32.add (local.get $r) (i32.const 1)) (i32.const 4))))
+    ;; 1. the pivot: the later row wins unless the held one is strictly larger
+    (local.set $p (local.get $c))
+    (local.set $a (i32.add (local.get $pc) (local.get $co)))
+    (local.set $np (f64.add (f64.mul (f64.load offset=0 (local.get $a)) (f64.load offset=0 (local.get $a)))
+                            (f64.mul (f64.load offset=8 (local.get $a)) (f64.load offset=8 (local.get $a)))))
+    (local.set $x (i32.add (local.get $c) (i32.const 1)))
+    (block $dx (loop $lx
+      (br_if $dx (i32.ge_u (local.get $x) (local.get $r)))
+      (local.set $a (i32.add (local.get $a) (i32.const 160)))
+      (local.set $nx (f64.add (f64.mul (f64.load offset=0 (local.get $a)) (f64.load offset=0 (local.get $a)))
+                              (f64.mul (f64.load offset=8 (local.get $a)) (f64.load offset=8 (local.get $a)))))
+      (if (i32.eqz (f64.gt (local.get $np) (local.get $nx)))
+        (then (local.set $p (local.get $x)) (local.set $np (local.get $nx))))
+      (local.set $x (i32.add (local.get $x) (i32.const 1)))
+      (br $lx)))
+    ;; 2. rows c and p exchange
+    (if (i32.ne (local.get $p) (local.get $c))
+      (then
+        (local.set $a (local.get $pc))
+        (local.set $b (i32.add (global.get $H1R_A) (i32.mul (local.get $p) (i32.const 160))))
+        (block $ds (loop $ls
+          (br_if $ds (i32.ge_u (local.get $a) (local.get $end)))
+          (local.set $tr (f64.load offset=0 (local.get $a)))
+          (local.set $ti (f64.load offset=8 (local.get $a)))
+          (f64.store offset=0 (local.get $a) (f64.load offset=0 (local.get $b)))
+          (f64.store offset=8 (local.get $a) (f64.load offset=8 (local.get $b)))
+          (f64.store offset=0 (local.get $b) (local.get $tr))
+          (f64.store offset=8 (local.get $b) (local.get $ti))
+          (local.set $a (i32.add (local.get $a) (i32.const 16)))
+          (local.set $b (i32.add (local.get $b) (i32.const 16)))
+          (br $ls)))))
+    ;; 3. d = inv(a[c][c])
+    (local.set $a (i32.add (local.get $pc) (local.get $co)))
+    (local.set $tr (f64.load offset=0 (local.get $a)))
+    (local.set $ti (f64.load offset=8 (local.get $a)))
+    (local.set $n (f64.add (f64.mul (local.get $tr) (local.get $tr)) (f64.mul (local.get $ti) (local.get $ti))))
+    (local.set $dr (f64.div (local.get $tr) (local.get $n)))
+    (local.set $di (f64.div (f64.neg (local.get $ti)) (local.get $n)))
+    ;; 4. a[c][l] = a[c][l] * d
+    (block $dn (loop $ln
+      (br_if $dn (i32.ge_u (local.get $a) (local.get $end)))
+      (local.set $tr (f64.load offset=0 (local.get $a)))
+      (local.set $ti (f64.load offset=8 (local.get $a)))
+      (f64.store offset=0 (local.get $a)
+        (f64.sub (f64.mul (local.get $tr) (local.get $dr)) (f64.mul (local.get $ti) (local.get $di))))
+      (f64.store offset=8 (local.get $a)
+        (f64.add (f64.mul (local.get $tr) (local.get $di)) (f64.mul (local.get $ti) (local.get $dr))))
+      (local.set $a (i32.add (local.get $a) (i32.const 16)))
+      (br $ln)))
+    ;; 5. every other row: a[row][l] = a[row][l] - (f * a[c][l])
+    (local.set $row (i32.const 0))
+    (local.set $rp (global.get $H1R_A))
+    (block $dr_ (loop $lr_
+      (br_if $dr_ (i32.ge_u (local.get $row) (local.get $r)))
+      (if (i32.ne (local.get $row) (local.get $c))
+        (then
+          (local.set $a (i32.add (local.get $rp) (local.get $co)))
+          (local.set $fr (f64.load offset=0 (local.get $a)))
+          (local.set $fi (f64.load offset=8 (local.get $a)))
+          (local.set $b (i32.add (local.get $pc) (local.get $co)))
+          (block $de (loop $le
+            (br_if $de (i32.ge_u (local.get $b) (local.get $end)))
+            (local.set $tr (f64.load offset=0 (local.get $b)))
+            (local.set $ti (f64.load offset=8 (local.get $b)))
+            (f64.store offset=0 (local.get $a)
+              (f64.sub (f64.load offset=0 (local.get $a))
+                (f64.sub (f64.mul (local.get $fr) (local.get $tr)) (f64.mul (local.get $fi) (local.get $ti)))))
+            (f64.store offset=8 (local.get $a)
+              (f64.sub (f64.load offset=8 (local.get $a))
+                (f64.add (f64.mul (local.get $fr) (local.get $ti)) (f64.mul (local.get $fi) (local.get $tr)))))
+            (local.set $a (i32.add (local.get $a) (i32.const 16)))
+            (local.set $b (i32.add (local.get $b) (i32.const 16)))
+            (br $le)))))
+      (local.set $rp (i32.add (local.get $rp) (i32.const 160)))
+      (local.set $row (i32.add (local.get $row) (i32.const 1)))
+      (br $lr_)))
+    (local.set $c (i32.add (local.get $c) (i32.const 1)))
+    (br $lc))))
+
+;; section 4.3: weight 0, two things read apart (the axis and P are already set)
+(func $h1r_pair (param $phi1 f64) (param $phi2 f64) (param $zre f64) (param $zim f64) (result f64 f64)
+  (local $i i32) (local $j i32) (local $l i32) (local $m i32) (local $a i32)
+  (local $s f64) (local $vr f64) (local $vi f64) (local $w f64) (local $sr f64) (local $si f64)
+  (call $h1r_beat (global.get $H1R_M1) (local.get $phi1))
+  (call $h1r_beat (global.get $H1R_M2) (local.get $phi2))
+  (local.set $i (i32.const 0))
+  (block $di (loop $li
+    (br_if $di (i32.ge_u (local.get $i) (i32.const 3)))
+    (local.set $j (i32.const 0))
+    (block $dj (loop $lj
+      (br_if $dj (i32.ge_u (local.get $j) (i32.const 3)))
+      ;; a walks row 3 i + j from column 0 to column 8, then column 9
+      (local.set $a (i32.add (global.get $H1R_A)
+        (i32.mul (i32.add (i32.mul (local.get $i) (i32.const 3)) (local.get $j)) (i32.const 160))))
+      (local.set $l (i32.const 0))
+      (block $dl (loop $ll
+        (br_if $dl (i32.ge_u (local.get $l) (i32.const 3)))
+        (local.set $w (f64.neg (f64.load (i32.add (global.get $H1R_M1)
+          (i32.shl (i32.add (i32.mul (local.get $i) (i32.const 3)) (local.get $l)) (i32.const 3))))))
+        (local.set $m (i32.const 0))
+        (block $dm (loop $lm
+          (br_if $dm (i32.ge_u (local.get $m) (i32.const 3)))
+          (local.set $s (f64.mul (local.get $w)
+            (f64.load (i32.add (global.get $H1R_M2)
+              (i32.shl (i32.add (i32.mul (local.get $j) (i32.const 3)) (local.get $m)) (i32.const 3))))))
+          (local.set $vr (f64.mul (local.get $zre) (local.get $s)))
+          (local.set $vi (f64.mul (local.get $zim) (local.get $s)))
+          (if (i32.and (i32.eq (local.get $i) (local.get $l)) (i32.eq (local.get $j) (local.get $m)))
+            (then
+              (local.set $vr (f64.add (f64.const 1.0) (local.get $vr)))
+              (local.set $vi (f64.add (f64.const 0.0) (local.get $vi)))))
+          (f64.store offset=0 (local.get $a) (local.get $vr))
+          (f64.store offset=8 (local.get $a) (local.get $vi))
+          (local.set $a (i32.add (local.get $a) (i32.const 16)))
+          (local.set $m (i32.add (local.get $m) (i32.const 1)))
+          (br $lm)))
+        (local.set $l (i32.add (local.get $l) (i32.const 1)))
+        (br $ll)))
+      (f64.store offset=0 (local.get $a)
+        (f64.mul (call $h1r_f (global.get $H1R_N) (local.get $i)) (call $h1r_f (global.get $H1R_N) (local.get $j))))
+      (f64.store offset=8 (local.get $a) (f64.const 0.0))
+      (local.set $j (i32.add (local.get $j) (i32.const 1)))
+      (br $lj)))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br $li)))
+  (call $h1r_solve (i32.const 9))
+  (local.set $sr (f64.const 0.0))
+  (local.set $si (f64.const 0.0))
+  (local.set $i (i32.const 0))
+  (block $ei (loop $fi
+    (br_if $ei (i32.ge_u (local.get $i) (i32.const 3)))
+    (local.set $j (i32.const 0))
+    (block $ej (loop $fj
+      (br_if $ej (i32.ge_u (local.get $j) (i32.const 3)))
+      (local.set $w (f64.mul (call $h1r_f (global.get $H1R_N) (local.get $i)) (call $h1r_f (global.get $H1R_N) (local.get $j))))
+      (local.set $a (call $h1r_at (i32.add (i32.mul (local.get $i) (i32.const 3)) (local.get $j)) (i32.const 9)))
+      (local.set $sr (f64.add (local.get $sr) (f64.mul (f64.load offset=0 (local.get $a)) (local.get $w))))
+      (local.set $si (f64.add (local.get $si) (f64.mul (f64.load offset=8 (local.get $a)) (local.get $w))))
+      (local.set $j (i32.add (local.get $j) (i32.const 1)))
+      (br $fj)))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br $fi)))
+  (local.get $sr) (local.get $si))
+
+;; section 4.4: weight 1, one line read once a beat (the axis and P are already set).
+;; T and Mm are 4 x 4 complex (row 64 B, entry 16 B); the array's rows are 160 B. Addresses are formed in place.
+(func $h1r_line (param $phip f64) (param $phih f64) (param $zre f64) (param $zim f64) (result f64 f64)
+  (local $pb f64) (local $d f64) (local $s f64) (local $c f64) (local $sd f64) (local $cd f64)
+  (local $i i32) (local $j i32) (local $l i32) (local $a i32) (local $b i32) (local $tj i32) (local $pi i32)
+  (local $vr f64) (local $vi f64) (local $pe f64) (local $sr f64) (local $si f64) (local $w f64)
+  (local $mr f64) (local $mi f64)
+  (local.set $pb (f64.mul (f64.const 0.5) (f64.add (local.get $phip) (local.get $phih))))
+  (local.set $d  (f64.mul (f64.const 0.5) (f64.sub (local.get $phip) (local.get $phih))))
+  (call $l1_sincos (local.get $pb))
+  (local.set $c) (local.set $s)
+  (call $l1_sincos (local.get $d))
+  (local.set $cd) (local.set $sd)
+  ;; T, all zero but eight entries
+  (local.set $i (i32.const 0))
+  (block $dz (loop $lz
+    (br_if $dz (i32.ge_u (local.get $i) (i32.const 256)))
+    (f64.store (i32.add (global.get $H1R_T) (local.get $i)) (f64.const 0.0))
+    (local.set $i (i32.add (local.get $i) (i32.const 8)))
+    (br $lz)))
+  (f64.store offset=0   (global.get $H1R_T) (local.get $cd))           ;; T[0][0].re
+  (f64.store offset=56  (global.get $H1R_T) (f64.neg (local.get $sd))) ;; T[0][3].im
+  (f64.store offset=80  (global.get $H1R_T) (local.get $c))            ;; T[1][1].re
+  (f64.store offset=96  (global.get $H1R_T) (f64.neg (local.get $s)))  ;; T[1][2].re
+  (f64.store offset=144 (global.get $H1R_T) (local.get $s))            ;; T[2][1].re
+  (f64.store offset=160 (global.get $H1R_T) (local.get $c))            ;; T[2][2].re
+  (f64.store offset=200 (global.get $H1R_T) (f64.neg (local.get $sd))) ;; T[3][0].im
+  (f64.store offset=240 (global.get $H1R_T) (local.get $cd))           ;; T[3][3].re
+  ;; Mm: row 0 is T's; rows 1..3 are the read on T's rows 1..3
+  (local.set $j (i32.const 0))
+  (block $dj (loop $lj
+    (br_if $dj (i32.ge_u (local.get $j) (i32.const 4)))
+    (local.set $tj (i32.add (global.get $H1R_T) (i32.shl (local.get $j) (i32.const 4))))   ;; T[0][j]
+    (local.set $b (i32.add (global.get $H1R_MM) (i32.shl (local.get $j) (i32.const 4))))   ;; Mm[0][j]
+    (f64.store offset=0 (local.get $b) (f64.load offset=0 (local.get $tj)))
+    (f64.store offset=8 (local.get $b) (f64.load offset=8 (local.get $tj)))
+    (local.set $i (i32.const 0))
+    (local.set $pi (global.get $H1R_P))
+    (block $di (loop $li
+      (br_if $di (i32.ge_u (local.get $i) (i32.const 3)))
+      (local.set $vr (f64.const 0.0))
+      (local.set $vi (f64.const 0.0))
+      (local.set $l (i32.const 0))
+      (local.set $a (local.get $tj))
+      (block $dl (loop $ll
+        (br_if $dl (i32.ge_u (local.get $l) (i32.const 3)))
+        (local.set $a (i32.add (local.get $a) (i32.const 64)))                              ;; T[1 + l][j]
+        (local.set $pe (f64.load (i32.add (local.get $pi) (i32.shl (local.get $l) (i32.const 3)))))
+        (local.set $vr (f64.add (local.get $vr) (f64.mul (f64.load offset=0 (local.get $a)) (local.get $pe))))
+        (local.set $vi (f64.add (local.get $vi) (f64.mul (f64.load offset=8 (local.get $a)) (local.get $pe))))
+        (local.set $l (i32.add (local.get $l) (i32.const 1)))
+        (br $ll)))
+      (local.set $b (i32.add (local.get $b) (i32.const 64)))                                ;; Mm[1 + i][j]
+      (f64.store offset=0 (local.get $b) (local.get $vr))
+      (f64.store offset=8 (local.get $b) (local.get $vi))
+      (local.set $pi (i32.add (local.get $pi) (i32.const 24)))
+      (local.set $i (i32.add (local.get $i) (i32.const 1)))
+      (br $li)))
+    (local.set $j (i32.add (local.get $j) (i32.const 1)))
+    (br $lj)))
+  ;; a = 1 - z Mm, with the right-hand side (0, n)
+  (local.set $i (i32.const 0))
+  (local.set $b (global.get $H1R_MM))
+  (block $ei (loop $fi
+    (br_if $ei (i32.ge_u (local.get $i) (i32.const 4)))
+    (local.set $a (i32.add (global.get $H1R_A) (i32.mul (local.get $i) (i32.const 160))))
+    (local.set $j (i32.const 0))
+    (block $ej (loop $fj
+      (br_if $ej (i32.ge_u (local.get $j) (i32.const 4)))
+      (local.set $mr (f64.load offset=0 (local.get $b)))
+      (local.set $mi (f64.load offset=8 (local.get $b)))
+      (local.set $vr (f64.sub (f64.mul (local.get $zre) (local.get $mr)) (f64.mul (local.get $zim) (local.get $mi))))
+      (local.set $vi (f64.add (f64.mul (local.get $zre) (local.get $mi)) (f64.mul (local.get $zim) (local.get $mr))))
+      (if (i32.eq (local.get $i) (local.get $j))
+        (then (f64.store offset=0 (local.get $a) (f64.sub (f64.const 1.0) (local.get $vr))))
+        (else (f64.store offset=0 (local.get $a) (f64.sub (f64.const 0.0) (local.get $vr)))))
+      (f64.store offset=8 (local.get $a) (f64.sub (f64.const 0.0) (local.get $vi)))
+      (local.set $a (i32.add (local.get $a) (i32.const 16)))
+      (local.set $b (i32.add (local.get $b) (i32.const 16)))
+      (local.set $j (i32.add (local.get $j) (i32.const 1)))
+      (br $fj)))
+    (if (i32.eqz (local.get $i))
+      (then (f64.store offset=0 (local.get $a) (f64.const 0.0)))
+      (else (f64.store offset=0 (local.get $a)
+        (f64.load (i32.add (global.get $H1R_N) (i32.shl (i32.sub (local.get $i) (i32.const 1)) (i32.const 3)))))))
+    (f64.store offset=8 (local.get $a) (f64.const 0.0))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br $fi)))
+  (if (f64.eq (local.get $sd) (f64.const 0.0))
+    (then
+      (f64.store offset=0 (global.get $H1R_A) (f64.const 1.0))
+      (f64.store offset=8 (global.get $H1R_A) (f64.const 0.0))))
+  (call $h1r_solve (i32.const 4))
+  (local.set $sr (f64.const 0.0))
+  (local.set $si (f64.const 0.0))
+  (local.set $i (i32.const 0))
+  (block $gi (loop $hi
+    (br_if $gi (i32.ge_u (local.get $i) (i32.const 3)))
+    (local.set $w (f64.load (i32.add (global.get $H1R_N) (i32.shl (local.get $i) (i32.const 3)))))
+    ;; a[1 + i][4]
+    (local.set $a (i32.add (global.get $H1R_A) (i32.add (i32.mul (i32.add (local.get $i) (i32.const 1)) (i32.const 160)) (i32.const 64))))
+    (local.set $sr (f64.add (local.get $sr) (f64.mul (f64.load offset=0 (local.get $a)) (local.get $w))))
+    (local.set $si (f64.add (local.get $si) (f64.mul (f64.load offset=8 (local.get $a)) (local.get $w))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1)))
+    (br $hi)))
+  (local.get $sr) (local.get $si))
+
+;; the pair's sum by weight, with P-R1: phih is the hole's turn, phip the particle's
+(func $h1r_sum (param $phih f64) (param $phip f64) (param $eps f64) (param $zre f64) (param $zim f64)
+               (param $weight i32) (param $rplants i32) (result f64 f64)
+  (local $sr f64) (local $si f64)
+  (call $h1r_axis (local.get $rplants))
+  (call $h1r_p (local.get $eps) (local.get $rplants))
+  (if (i32.eqz (local.get $weight))
+    (then
+      (call $h1r_pair (local.get $phih) (local.get $phip) (local.get $zre) (local.get $zim))
+      (local.set $si) (local.set $sr)
+      (if (i32.and (local.get $rplants) (i32.const 1))
+        (then (local.set $sr (f64.sub (local.get $sr) (f64.const 0.0199))))))
+    (else
+      (call $h1r_line (local.get $phip) (local.get $phih) (local.get $zre) (local.get $zim))
+      (local.set $si) (local.set $sr)
+      (if (i32.and (local.get $rplants) (i32.const 1))
+        (then (local.set $sr (f64.sub (local.get $sr) (f64.const 0.01)))))))
+  (local.get $sr) (local.get $si))
+
+;; the end of both exports: a value that is not finite is stored as zeros with return 2
+(func $h1r_finish (param $re f64) (param $im f64) (result i32)
+  (if (i32.and (f64.eq (f64.sub (local.get $re) (local.get $re)) (f64.const 0.0))
+               (f64.eq (f64.sub (local.get $im) (local.get $im)) (f64.const 0.0)))
+    (then
+      (f64.store offset=0 (global.get $H1_OUT) (local.get $re))
+      (f64.store offset=8 (global.get $H1_OUT) (local.get $im))
+      (i32.store offset=4 (global.get $H1_STATUS) (i32.const 1))
+      (return (i32.const 1))))
+  (f64.store offset=0 (global.get $H1_OUT) (f64.const 0.0))
+  (f64.store offset=8 (global.get $H1_OUT) (f64.const 0.0))
+  (i32.store offset=4 (global.get $H1_STATUS) (i32.const 2))
+  (i32.const 2))
+
 (func $h1_refuse (result i32)
   (f64.store offset=0 (global.get $H1_OUT) (f64.const 0.0))
   (f64.store offset=8 (global.get $H1_OUT) (f64.const 0.0))
@@ -839,6 +1257,10 @@
   (i32.store offset=0 (global.get $H1_STATUS) (i32.const 0))
   (i32.store offset=4 (global.get $H1_STATUS) (i32.const 0))
   (i32.store offset=16 (global.get $H1_META) (i32.const -1))
+  (i32.store offset=20 (global.get $H1_META) (i32.const 0))
+  (i64.store offset=0  (global.get $H1_RD) (i64.const 0))
+  (i64.store offset=8  (global.get $H1_RD) (i64.const 0))
+  (i64.store offset=16 (global.get $H1_RD) (i64.const 0))
   (call $h1_consts))
 
 (func (export "h1_in_ptr") (result i32) (global.get $H1_IN))
@@ -860,6 +1282,7 @@
   (local $t2r f64) (local $t2i f64) (local $t3r f64) (local $t3i f64)
   (local $xarr i32) (local $pre_kq i32) (local $pre_back i32)
   (local $va i32) (local $drop7 i32) (local $mid f64)
+  (local $rd i32) (local $phi0 f64) (local $phiq f64) (local $ir f64) (local $ii f64)
 
   ;; load input block
   (local.set $list_id (i32.load offset=0 (global.get $H1_IN)))
@@ -935,6 +1358,11 @@
     (global.get $H1_B0_LU) (global.get $H1_B0_LL))
   (local.set $b0llr (f64.load offset=0 (global.get $H1_B0_LL)))
   (local.set $b0lli (f64.load offset=8 (global.get $H1_B0_LL)))
+
+  ;; stage A2: with the read on, phi0 = delta * G(k)
+  (local.set $rd (i32.load offset=20 (global.get $H1_META)))
+  (if (local.get $rd)
+    (then (local.set $phi0 (f64.mul (f64.load offset=0 (global.get $H1_RD)) (call $h1_turn_g (global.get $H1_VK))))))
 
   ;; 2-3. d2 = pol_d2(field, q, k, plants); tot = (b0.pl * d2).tr()
   (call $h1_pol_d2 (global.get $H1_D2) (local.get $field) (local.get $plants))
@@ -1014,10 +1442,29 @@
     ;; tot = tot + tr4(b0.pl, back, bq.pu, out) * inv(b0.ll - bq.lu)
     (call $h1_tr4 (global.get $H1_B0_PL) (global.get $H1_MBACK) (global.get $H1_BQ_PU) (global.get $H1_MOUT))
     (local.set $xi) (local.set $xr)
-    (call $h1_inv (f64.sub (local.get $b0llr) (local.get $bqlur)) (f64.sub (local.get $b0lli) (local.get $bqlui)))
-    (local.set $yi) (local.set $yr)
-    (call $l1_cmul (local.get $xr) (local.get $xi) (local.get $yr) (local.get $yi))
-    (local.set $zi) (local.set $zr)
+    (if (local.get $rd)
+      (then
+        ;; stage A2: tot = tot + ((tr4 * S) * inv(b0.ll)), S the pair's sum at z = bq.lu * inv(b0.ll)
+        (if (i32.and (i32.load offset=20 (global.get $H1_RD)) (i32.const 2))
+          (then (local.set $phiq (local.get $phi0)))
+          (else (local.set $phiq (f64.mul (f64.load offset=0 (global.get $H1_RD)) (call $h1_turn_g (global.get $H1_VKQ))))))
+        (call $h1_inv (local.get $b0llr) (local.get $b0lli))
+        (local.set $ii) (local.set $ir)
+        (call $l1_cmul (local.get $bqlur) (local.get $bqlui) (local.get $ir) (local.get $ii))
+        (local.set $yi) (local.set $yr)
+        (call $h1r_sum (local.get $phi0) (local.get $phiq) (f64.load offset=8 (global.get $H1_RD))
+          (local.get $yr) (local.get $yi)
+          (i32.load offset=16 (global.get $H1_RD)) (i32.load offset=20 (global.get $H1_RD)))
+        (local.set $yi) (local.set $yr)
+        (call $l1_cmul (local.get $xr) (local.get $xi) (local.get $yr) (local.get $yi))
+        (local.set $yi) (local.set $yr)
+        (call $l1_cmul (local.get $yr) (local.get $yi) (local.get $ir) (local.get $ii))
+        (local.set $zi) (local.set $zr))
+      (else
+        (call $h1_inv (f64.sub (local.get $b0llr) (local.get $bqlur)) (f64.sub (local.get $b0lli) (local.get $bqlui)))
+        (local.set $yi) (local.set $yr)
+        (call $l1_cmul (local.get $xr) (local.get $xi) (local.get $yr) (local.get $yi))
+        (local.set $zi) (local.set $zr)))
     (local.set $totr (f64.add (local.get $totr) (local.get $zr)))
     (local.set $toti (f64.add (local.get $toti) (local.get $zi)))
 
@@ -1069,6 +1516,70 @@
   (f64.store offset=48 (global.get $H1_IN) (local.get $k1))
   (f64.store offset=56 (global.get $H1_IN) (local.get $k2))
   (call $h1_eval_impl))
+
+(func (export "h1_pair_sum")
+  (param $phi1 f64) (param $phi2 f64) (param $eps f64) (param $zre f64) (param $zim f64)
+  (param $weight i32) (param $rplants i32)
+  (result i32)
+  (local $sr f64) (local $si f64)
+  (if (i32.eqz
+        (i32.and
+          (i32.and (i32.and (f64.lt (f64.abs (local.get $phi1)) (f64.const 64.0))
+                            (f64.lt (f64.abs (local.get $phi2)) (f64.const 64.0)))
+                   (i32.and (f64.ge (local.get $eps) (f64.const 0.0))
+                            (f64.le (local.get $eps) (f64.const 1.0))))
+          (i32.and (i32.and (f64.lt (f64.abs (local.get $zre)) (f64.const 4.0))
+                            (f64.lt (f64.abs (local.get $zim)) (f64.const 4.0)))
+                   (i32.and (i32.le_u (local.get $weight) (i32.const 1))
+                            (i32.eqz (i32.and (local.get $rplants) (i32.const -16)))))))
+    (then (return (call $h1_refuse))))
+  (call $h1r_sum (local.get $phi1) (local.get $phi2) (local.get $eps) (local.get $zre) (local.get $zim)
+    (local.get $weight) (local.get $rplants))
+  (local.set $si) (local.set $sr)
+  (call $h1r_finish (local.get $sr) (local.get $si)))
+
+(func (export "h1_read_eval_args")
+  (param $list_id i32) (param $field i32) (param $plants i32)
+  (param $q0 f64) (param $q1 f64) (param $q2 f64)
+  (param $k0 f64) (param $k1 f64) (param $k2 f64)
+  (param $delta f64) (param $eps f64) (param $weight i32) (param $rplants i32)
+  (result i32)
+  (local $rc i32)
+  (i32.store offset=0  (global.get $H1_IN) (local.get $list_id))
+  (i32.store offset=4  (global.get $H1_IN) (local.get $field))
+  (i32.store offset=8  (global.get $H1_IN) (local.get $plants))
+  (i32.store offset=12 (global.get $H1_IN) (i32.const 0))
+  (f64.store offset=16 (global.get $H1_IN) (local.get $q0))
+  (f64.store offset=24 (global.get $H1_IN) (local.get $q1))
+  (f64.store offset=32 (global.get $H1_IN) (local.get $q2))
+  (f64.store offset=40 (global.get $H1_IN) (local.get $k0))
+  (f64.store offset=48 (global.get $H1_IN) (local.get $k1))
+  (f64.store offset=56 (global.get $H1_IN) (local.get $k2))
+  (f64.store offset=0  (global.get $H1_RD) (local.get $delta))
+  (f64.store offset=8  (global.get $H1_RD) (local.get $eps))
+  (i32.store offset=16 (global.get $H1_RD) (local.get $weight))
+  (i32.store offset=20 (global.get $H1_RD) (local.get $rplants))
+  (if (i32.eqz
+        (i32.and
+          (i32.and
+            (i32.and (i32.and (f64.lt (f64.abs (local.get $q0)) (f64.const 16.0))
+                              (f64.lt (f64.abs (local.get $q1)) (f64.const 16.0)))
+                     (f64.lt (f64.abs (local.get $q2)) (f64.const 16.0)))
+            (i32.and (i32.and (f64.lt (f64.abs (local.get $k0)) (f64.const 16.0))
+                              (f64.lt (f64.abs (local.get $k1)) (f64.const 16.0)))
+                     (f64.lt (f64.abs (local.get $k2)) (f64.const 16.0))))
+          (i32.and
+            (i32.and (f64.le (f64.abs (local.get $delta)) (f64.const 2.0))
+                     (i32.and (f64.ge (local.get $eps) (f64.const 0.0))
+                              (f64.le (local.get $eps) (f64.const 1.0))))
+            (i32.and (i32.le_u (local.get $weight) (i32.const 1))
+                     (i32.eqz (i32.and (local.get $rplants) (i32.const -16)))))))
+    (then (return (call $h1_refuse))))
+  (i32.store offset=20 (global.get $H1_META) (i32.const 1))
+  (local.set $rc (call $h1_eval_impl))
+  (i32.store offset=20 (global.get $H1_META) (i32.const 0))
+  (if (i32.eqz (local.get $rc)) (then (return (i32.const 0))))
+  (call $h1r_finish (f64.load offset=0 (global.get $H1_OUT)) (f64.load offset=8 (global.get $H1_OUT))))
 
 ;; 4x4x4 Gauss-Legendre rule over box (c0,c1,c2) +/- (h0,h1,h2) in exact SPEC_HAND1_DRIVE.md order.
 ;; Writes (r0, r1) to H1_OUT; returns 1 on success, 0 on refusal/non-finite.

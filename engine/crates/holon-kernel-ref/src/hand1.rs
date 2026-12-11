@@ -133,6 +133,14 @@ fn walk_matrix(list: &[Sub], k: [f64; 3]) -> M2 {
     r
 }
 
+/// `|v|` of the walk matrix of `list_id` at `k` (the vector part of `U = s - i v . sigma`): zero exactly at a node.
+/// Read by gate G-D2a of `engine/kernel/SPEC_HAND1_DRIVE_AMEND3.md`; no integrand is formed.
+pub fn walk_vn(list_id: usize, k: [f64; 3]) -> f64 {
+    let (list, _) = build_list(list_id);
+    let (v, _) = vs_of(walk_matrix(&list, k));
+    ((v[0] * v[0] + v[1] * v[1]) + v[2] * v[2]).sqrt()
+}
+
 struct Band {
     pu: M2,
     pl: M2,
@@ -348,5 +356,297 @@ impl Hand1 {
         self.out = pol_integrand(list_id as usize, field as usize, plants as u32, q, k);
         self.last_rc = 1;
         1
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Stage A2 (`engine/kernel/SPEC_HAND1_READ.md`): the read inside light's loop. Written from the specification's sections
+// 3 to 5 with `loop1::sincos`, no platform transcendental and no `mul_add`.
+// ---------------------------------------------------------------------------------------------------------------------
+
+/// The read's axis, `sin(pi / 3)` and `cos(pi / 3)` as `f64` (SPEC_HAND1_READ section 1).
+pub const N0: f64 = 0.8660254037844386;
+pub const N2: f64 = 0.5000000000000001;
+
+/// P-R1: the sum's first term scaled.
+pub const RPLANT_R1: u32 = 0x01;
+/// P-R1b: the hole's turn used for both things.
+pub const RPLANT_R1B: u32 = 0x02;
+/// P-R2: the keep applied along `n` as well.
+pub const RPLANT_R2: u32 = 0x04;
+/// P-R2b: the read's axis put along `z`.
+pub const RPLANT_R2B: u32 = 0x08;
+pub const RPLANT_MASK: u32 = 0x0f;
+
+/// Section 3: the list's turn of a mode, `G(k)`.
+pub fn turn_g_list(list: &[Sub], k: [f64; 3]) -> f64 {
+    let mut g = 0.0f64;
+    for s in list {
+        let (_sn, cs) = loop1::sincos((2.0 * s.alpha) * k[s.axis]);
+        g = g + (1.0 - cs);
+    }
+    g
+}
+
+/// Section 3 by list id.
+pub fn turn_g(list_id: usize, k: [f64; 3]) -> f64 {
+    let (list, _) = build_list(list_id);
+    turn_g_list(&list, k)
+}
+
+#[inline]
+fn read_axis(rplants: u32) -> [f64; 3] {
+    if rplants & RPLANT_R2B != 0 {
+        [0.0, 0.0, 1.0]
+    } else {
+        [N0, 0.0, N2]
+    }
+}
+
+/// Section 4.2 step 1: the read on a vector.
+fn read_p(eps: f64, n: [f64; 3], rplants: u32) -> [[f64; 3]; 3] {
+    let mut p = [[0.0f64; 3]; 3];
+    for i in 0..3 {
+        for l in 0..3 {
+            p[i][l] = if rplants & RPLANT_R2 != 0 {
+                if i == l {
+                    eps
+                } else {
+                    0.0
+                }
+            } else {
+                (((1.0 - eps) * n[i]) * n[l]) + (if i == l { eps } else { 0.0 })
+            };
+        }
+    }
+    p
+}
+
+/// Section 4.2 steps 2 to 4: one beat on a flavour vector.
+fn beat_m(phi: f64, p: &[[f64; 3]; 3]) -> [[f64; 3]; 3] {
+    let (s, c) = loop1::sincos(phi);
+    let rz = [[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]];
+    let mut m = [[0.0f64; 3]; 3];
+    for i in 0..3 {
+        for j in 0..3 {
+            m[i][j] = ((0.0 + (p[i][0] * rz[0][j])) + (p[i][1] * rz[1][j])) + (p[i][2] * rz[2][j]);
+        }
+    }
+    m
+}
+
+/// Section 4.1: the pivot rule and the solve on the upper `r` rows and `r + 1` columns of `a`.
+fn solve_read(a: &mut [[C; 10]; 9], r: usize) {
+    for c in 0..r {
+        let mut p = c;
+        for x in (c + 1)..r {
+            if !(a[p][c].norm2() > a[x][c].norm2()) {
+                p = x;
+            }
+        }
+        if p != c {
+            for l in 0..=r {
+                let t = a[c][l];
+                a[c][l] = a[p][l];
+                a[p][l] = t;
+            }
+        }
+        let d = a[c][c].inv();
+        for l in c..=r {
+            a[c][l] = a[c][l] * d;
+        }
+        for row in 0..r {
+            if row != c {
+                let f = a[row][c];
+                for l in c..=r {
+                    let t = a[c][l];
+                    a[row][l] = a[row][l] - (f * t);
+                }
+            }
+        }
+    }
+}
+
+/// Section 4.3: weight 0, two things read apart. `phi1` is the hole's turn, `phi2` the particle's.
+pub fn pair_sum(phi1: f64, phi2: f64, eps: f64, z: C, rplants: u32) -> C {
+    let n = read_axis(rplants);
+    let p = read_p(eps, n, rplants);
+    let (m1, m2) = (beat_m(phi1, &p), beat_m(phi2, &p));
+    let mut a = [[C::ZERO; 10]; 9];
+    for i in 0..3 {
+        for j in 0..3 {
+            for l in 0..3 {
+                for m in 0..3 {
+                    let v = z.scale((-m1[i][l]) * m2[j][m]);
+                    a[3 * i + j][3 * l + m] = if i == l && j == m { C::new(1.0 + v.re, 0.0 + v.im) } else { v };
+                }
+            }
+            a[3 * i + j][9] = C::new(n[i] * n[j], 0.0);
+        }
+    }
+    solve_read(&mut a, 9);
+    let mut s = C::ZERO;
+    for i in 0..3 {
+        for j in 0..3 {
+            s = s + a[3 * i + j][9].scale(n[i] * n[j]);
+        }
+    }
+    if rplants & RPLANT_R1 != 0 {
+        s = C::new(s.re - 0.0199, s.im);
+    }
+    s
+}
+
+/// Section 4.4: weight 1, one line read once a beat, going forward with turn `phi_p` and coming back with `phi_h`.
+pub fn line_sum(phi_p: f64, phi_h: f64, eps: f64, z: C, rplants: u32) -> C {
+    let n = read_axis(rplants);
+    let p = read_p(eps, n, rplants);
+    let (pb, d) = (0.5 * (phi_p + phi_h), 0.5 * (phi_p - phi_h));
+    let (s, c) = loop1::sincos(pb);
+    let (sd, cd) = loop1::sincos(d);
+    let mut t = [[C::ZERO; 4]; 4];
+    t[0][0] = C::new(cd, 0.0);
+    t[0][3] = C::new(0.0, -sd);
+    t[1][1] = C::new(c, 0.0);
+    t[1][2] = C::new(-s, 0.0);
+    t[2][1] = C::new(s, 0.0);
+    t[2][2] = C::new(c, 0.0);
+    t[3][0] = C::new(0.0, -sd);
+    t[3][3] = C::new(cd, 0.0);
+    let mut mm = [[C::ZERO; 4]; 4];
+    for j in 0..4 {
+        mm[0][j] = t[0][j];
+        for i in 0..3 {
+            let mut v = C::ZERO;
+            for l in 0..3 {
+                v = v + t[1 + l][j].scale(p[i][l]);
+            }
+            mm[1 + i][j] = v;
+        }
+    }
+    let mut a = [[C::ZERO; 10]; 9];
+    for i in 0..4 {
+        for j in 0..4 {
+            let v = z * mm[i][j];
+            a[i][j] = if i == j { C::ONE - v } else { C::ZERO - v };
+        }
+        a[i][4] = if i == 0 { C::ZERO } else { C::new(n[i - 1], 0.0) };
+    }
+    if sd == 0.0 {
+        a[0][0] = C::ONE;
+    }
+    solve_read(&mut a, 4);
+    let mut sum = C::ZERO;
+    for i in 0..3 {
+        sum = sum + a[1 + i][4].scale(n[i]);
+    }
+    if rplants & RPLANT_R1 != 0 {
+        sum = C::new(sum.re - 0.01, sum.im);
+    }
+    sum
+}
+
+/// Section 4.5: HAND-1's integrand with the read inside the loop.
+#[allow(clippy::too_many_arguments)]
+pub fn pol_integrand_read(list_id: usize, field: usize, plants: u32, q: [f64; 3], k: [f64; 3], delta: f64, eps: f64, weight: u32, rplants: u32) -> [f64; 2] {
+    assert!(list_id <= 4, "hand1: list_id {list_id} > 4");
+    assert!(field <= 3, "hand1: field {field} > 3");
+    assert!((plants & !PLANT_MASK) == 0, "hand1: invalid plant bits 0x{plants:x}");
+    assert!(weight <= 1, "hand1: weight {weight} > 1");
+    assert!((rplants & !RPLANT_MASK) == 0, "hand1: invalid read plant bits 0x{rplants:x}");
+    let (list, slots) = build_list(list_id);
+    let b0 = band_l(&list, k);
+    let phi0 = delta * turn_g_list(&list, k);
+    let d2 = pol_d2(&list, &slots, field, q, k, plants);
+    let mut tot = b0.pl.mul(d2).tr();
+    let mut pff = C::ZERO;
+    for sg in [1.0f64, -1.0] {
+        let qs = [sg * q[0], sg * q[1], sg * q[2]];
+        let kq = add3(k, qs);
+        let nqs = neg3(qs);
+        let bq = band_l(&list, kq);
+        let out = pol_v1(&list, &slots, field, qs, k, plants);
+        let back = pol_v1(&list, &slots, field, nqs, kq, plants);
+        let phiq = if rplants & RPLANT_R1B != 0 { phi0 } else { delta * turn_g_list(&list, kq) };
+        let z = bq.lu * b0.ll.inv();
+        let s = if weight == 0 { pair_sum(phi0, phiq, eps, z, rplants) } else { line_sum(phiq, phi0, eps, z, rplants) };
+        tot = tot + ((tr4(b0.pl, back, bq.pu, out) * s) * b0.ll.inv());
+        if sg > 0.0 {
+            pff = tr4(b0.pl, back, bq.pl, out) * (b0.ll * bq.ll).inv();
+        }
+    }
+    let r = (C::I * b0.ll.inv()) * tot - C::I * pff;
+    [r.re, r.im]
+}
+
+/// What the pair's sum is given at one point, for the sign `+1`: the hole's turn `delta G(k)`, the particle's turn
+/// `delta G(k + q)` and `z = lambda_u(k + q) / lambda_l(k)` (SPEC_HAND1_READ section 4.5). Read by the gate's plant P-R1b.
+pub fn pair_args(list_id: usize, q: [f64; 3], k: [f64; 3], delta: f64) -> (f64, f64, C) {
+    let (list, _) = build_list(list_id);
+    let b0 = band_l(&list, k);
+    let kq = add3(k, q);
+    let bq = band_l(&list, kq);
+    (delta * turn_g_list(&list, k), delta * turn_g_list(&list, kq), bq.lu * b0.ll.inv())
+}
+
+impl Hand1 {
+    /// The end of both exports (SPEC_HAND1_READ section 5): a value that is not finite is stored as zeros with return `2`.
+    fn finish_read(&mut self, v: [f64; 2]) -> i32 {
+        if (v[0] - v[0]) == 0.0 && (v[1] - v[1]) == 0.0 {
+            self.out = v;
+            self.last_rc = 1;
+            1
+        } else {
+            self.out = [0.0, 0.0];
+            self.last_rc = 2;
+            2
+        }
+    }
+    fn refuse_read(&mut self) -> i32 {
+        self.out = [0.0, 0.0];
+        self.refusals += 1;
+        self.last_rc = 0;
+        0
+    }
+    /// Mirrors `h1_pair_sum`.
+    #[allow(clippy::too_many_arguments)]
+    pub fn pair_sum(&mut self, phi1: f64, phi2: f64, eps: f64, zre: f64, zim: f64, weight: i32, rplants: i32) -> i32 {
+        let ok = phi1.abs() < 64.0
+            && phi2.abs() < 64.0
+            && eps >= 0.0
+            && eps <= 1.0
+            && zre.abs() < 4.0
+            && zim.abs() < 4.0
+            && (0..=1).contains(&weight)
+            && (rplants & !(RPLANT_MASK as i32)) == 0;
+        if !ok {
+            return self.refuse_read();
+        }
+        let z = C::new(zre, zim);
+        let s = if weight == 0 { pair_sum(phi1, phi2, eps, z, rplants as u32) } else { line_sum(phi2, phi1, eps, z, rplants as u32) };
+        self.finish_read([s.re, s.im])
+    }
+    /// Mirrors `h1_read_eval_args`.
+    #[allow(clippy::too_many_arguments)]
+    pub fn eval_read(&mut self, list_id: i32, field: i32, plants: i32, q: [f64; 3], k: [f64; 3], delta: f64, eps: f64, weight: i32, rplants: i32) -> i32 {
+        let ok = (0..=4).contains(&list_id)
+            && (0..=3).contains(&field)
+            && (plants & !(PLANT_MASK as i32)) == 0
+            && q[0].abs() < 16.0
+            && q[1].abs() < 16.0
+            && q[2].abs() < 16.0
+            && k[0].abs() < 16.0
+            && k[1].abs() < 16.0
+            && k[2].abs() < 16.0
+            && delta.abs() <= 2.0
+            && eps >= 0.0
+            && eps <= 1.0
+            && (0..=1).contains(&weight)
+            && (rplants & !(RPLANT_MASK as i32)) == 0;
+        if !ok {
+            return self.refuse_read();
+        }
+        let v = pol_integrand_read(list_id as usize, field as usize, plants as u32, q, k, delta, eps, weight as u32, rplants as u32);
+        self.finish_read(v)
     }
 }

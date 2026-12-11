@@ -1,0 +1,27 @@
+# Stage A2 (engine/kernel/SPEC_HAND1_READ.md section 7) on the bit referee, 2026-12-11: examples/check_hand1_read_ref. Pointwise; no integral.
+eps for h = 0.005: 9.950124791926823e-1  bits 0x3fefd7246927d28b
+eps for h = 0.01: 9.900498337491681e-1  bits 0x3fefae7cfd2b9cfe
+eps for h = 0.02: 9.801986733067553e-1  bits 0x3fef5dc99badec5b
+M1   the pair's sum against holon_unify, 4,096 cases, largest difference over 1 + |S|: 6.242e-15 (bar 1e-10)  ok
+M2   the line's sum against holon_unify, 4,096 cases, largest difference over 1 + |S|: 2.784e-15 (bar 1e-10)  ok
+M3   the integrand, weight 0, against holon_unify, 12,288 points, largest difference over 1 + |value|: 1.068e-14 (bar 1e-10)  ok
+M4   the integrand, weight 1, against holon_unify, 12,288 points, largest difference over 1 + |value|: 1.066e-14 (bar 1e-10)  ok
+M5   points of that set that are not finite: 0.000e0 (bar 0e0)  ok
+G-R1 weight 0  read off against HAND-1's integrand, 4,096 points on the beat, largest difference over 1 + |value|: 1.780e-15 (bar 1e-13)  ok
+P-R1 weight 0  the same with the sum's first term scaled: 1.713e-1 (must exceed 1e-3)  ok
+G-R1 weight 1  read off against HAND-1's integrand, 4,096 points on the beat, largest difference over 1 + |value|: 1.757e-15 (bar 1e-13)  ok
+P-R1 weight 1  the same with the sum's first term scaled: 8.607e-2 (must exceed 1e-3)  ok
+G-R2 weight 0  two unturned things, 20 read strengths, |S - 1 / (1 - z)|: 2.758e-15 (bar 1e-12)  ok
+P-R2 weight 0  the same with the keep applied along n as well: 3.717e0 (must exceed 1e-2)  ok
+G-R2 weight 1  two unturned things, 20 read strengths, |S - 1 / (1 - z)|: 6.280e-16 (bar 1e-12)  ok
+P-R2 weight 1  the same with the keep applied along n as well: 1.963e0 (must exceed 1e-2)  ok
+G-R3 weight 0  the closed form against 4000 beats summed, 10 cases, largest difference: 7.994e-15 (bar 1e-9)  ok
+P-R3 weight 0  the closed form against 10 beats summed, 10 cases, largest difference: 3.770e0 (must exceed 1e-2)  ok
+G-R3 weight 1  the closed form against 4000 beats summed, 10 cases, largest difference: 1.551e-14 (bar 1e-9)  ok
+P-R3 weight 1  the closed form against 10 beats summed, 10 cases, largest difference: 7.044e0 (must exceed 1e-2)  ok
+P-R1b weight 0  S at k = (0.3, -0.7, 1.1), q = (0.4, 0, 0), h = 0.02, delta = 0.03 with the hole's turn for both: 9.627e-3 (must exceed 1e-4)  ok
+P-R1b weight 1  the same for the line: 4.099e-3 (must exceed 1e-4)  ok
+P-R1b integrand  the scalar field's integrand at that point with the plant bit: 2.392e-3 (must exceed 1e-4)  ok
+P-R2b weight 0  the read's axis along z at 20 points with h = 0.02, delta = 0.03: 17 of 20 moved by more than 1e-4, smallest 2.002e-8, largest: 5.894e-1 (must exceed 1e-4)  ok
+P-R2b weight 1  the read's axis along z at 20 points with h = 0.02, delta = 0.03: 17 of 20 moved by more than 1e-4, smallest 9.754e-9, largest: 3.186e-1 (must exceed 1e-4)  ok
+ALL GREEN

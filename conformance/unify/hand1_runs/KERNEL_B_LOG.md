@@ -42,10 +42,13 @@ build carries both weights: two things read apart (HAND-3's, a 9 by 9 solve) and
 - **Plants, each convicted:** P-R1 `0.171` and `0.086` (bar `1e-3`); P-R1b `9.6e-3` and `4.1e-3` (bar `1e-4`); P-R2
   `3.72` and `1.96` (bar `1e-2`); P-R2b `0.589` and `0.319`, 17 of 20 points over `1e-4`; P-R3 `3.77` and `7.04`
   (bar `1e-2`); P-A2, one bit of one pin, 1 differing. Each plant bit changes 226 to 240 of 240 points.
-- **The binary** is `engine/kernel/kernel_read.wasm` (`sha256 35c6e6f5..`). `kernel.wasm` (`3694277f..`) keeps the
+- **The binary** is `engine/kernel/kernel_read.wasm` (`sha256 519ce282..`). `kernel.wasm` (`3694277f..`) keeps the
   bytes stage 1 is being read on.
-- **Rates on one thread, with the stage-1 chains running beside:** HAND-1's point 150 thousand a second for the
-  scalar field and 88 for a link, the same on both binaries; with the read, the pair's weight 42 and 34, the line's
-  86 and 59.
+- **Rates on one thread, with the stage-1 chains running beside (the package at 97 C, clocks at 2.45 GHz):**
+  HAND-1's point 145 to 150 thousand a second for the scalar field and 87 for a link, the same on both binaries.
+  With the read as first built (`35c6e6f5..`): the pair's weight 42 and 34, the line's 86 and 59. With the solve
+  and the two arrays on walking pointers, the same operations in the same order and the gate green again on
+  91,720 calls: the pair's weight 78 to 117 and 56 to 63, the line's 142 and 96. The line's weight costs nothing
+  that these timings resolve.
 
 No integral over the zone has been taken with the read on.

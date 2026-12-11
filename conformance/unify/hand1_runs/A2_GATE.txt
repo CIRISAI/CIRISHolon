@@ -1,4 +1,5 @@
 # Stage A2 (SPEC_HAND1_READ.md section 7) on the WebAssembly kernel, 2026-12-11. Pointwise; no integral.
+# kernel_read.wasm sha256 519ce282d92284b09029eef66242a64e589989935d1da9c06c450eaebd432d3d (the solve and the two arrays built with walking pointers; the same operations in the same order)
 # node gate_hand1_read.mjs kernel_read.wasm
 A2G0 pins: PASS  sha256 e4178c61c6d9cb92.. against pins_hand1_read.sha256
 A2G2 points: PASS  65536 calls, 0 differing

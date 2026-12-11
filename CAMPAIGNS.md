@@ -554,7 +554,8 @@ The sources are opened in
   and the share a word holds is the hand's kept sum at `1 - a`; at first order in the contact, the order of the
   one-loop price, every turning word of nonzero width costs one unit, so the sixteen over the proton is `16/3` and
   the neutron `1`. Owed: the next order, `0.072` under the count at a contact rate of half the read's turn, whose
-  size is the coupling, one debt with campaign 44. The row is the research lead's to move.
+  size is the coupling, one debt with campaign 44. Ruled by the research lead, 2026-12-11: the dark-matter row is
+  derived, and the fair table is 13.5 of 18 (`STEELMAN.md`, `CLAUDE.md`, archived whole in `archive/2026-12-11/`).
 
 ### The speed of light
 

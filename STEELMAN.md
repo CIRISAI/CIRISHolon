@@ -44,7 +44,7 @@ strength, the pump's strength and the turn's scale.
 |---|---|---|
 | 10 | how much matter over antimatter | 117, 119 to 122 |
 | 11 | the masses, the mixing, and what breaks rank one | 131, 135, 136 (d), (e) |
-| 12 | the mass of a closed set, and dark matter as mass | 139 |
+| 12 | a closed set's mass past first order in the contact; one sixteen for each baryon | 139, 44, 136 |
 | 13 | the early universe's ripples | 117 |
 | 14 | the horizon and dark energy; the forces meet where matter was made; the proton is safe behind a wall at the horizon | 12, 38 |
 
@@ -495,11 +495,14 @@ turn over a beat (`Forced.origin_no_turn`).
 - **The sixteen words (WORD-COST-1 to -3, campaign 136 (a)).** Held on the certified kernel tier WC at
   `delta = h = 0.02` and `a = 0.01`, the two words on the origin corner, the electron's and the neutrino's, hold at
   zero rent, and the fourteen words on corners that turn pay within `3.05 %` of one another, the kernel's rents
-  equal to the referee's bit for bit (`conformance/unify/WORD_COST_RESULTS.md`). The stake was met: a hit.
+  equal to the referee's bit for bit (`conformance/unify/WORD_COST_RESULTS.md`). The stake was met: a hit. The
+  free momentum is one sharp mode: held over its corner's part of the zone, the origin's word has no weight on
+  it and pays `91.617 %` of a quark's word at a contact rate of half the read's turn, `96.902 %` at an eighth
+  (WORD-COST-4).
 
 Three campaigns, staked apart, read one fact about one operation.
 
-*Checked in Lean:* `Read.lean` (`read_axis`, `read_fixes_iff`, `read_contracts`); `Forced.lean` (`Phi_corner`, `origin_no_turn`, `corner_turns`).
+*Checked in Lean:* `Read.lean` (`read_axis`, `read_fixes_iff`, `read_contracts`); `Forced.lean` (`Phi_corner`, `origin_no_turn`, `corner_turns`); `WordCost.lean` (`free_mode_held`, `free_mode_rent`, `spread_cost`).
 
 *Credit:* the phase-damping channel, Nielsen and Chuang; the pointer basis, Zurek, after Zeh; decoherence-free subspaces, Zanardi and Rasetti, and Lidar, Chuang and Whaley; the turn has the form of Wilson's term for lattice fermions, a convergent finding; a maintained object with a ledgered rent, Tsiokos.
 
@@ -569,7 +572,7 @@ that confirm that content confirm the frame as much as the others.
 | neutrino mass values | 11 | measured | measured | partly: all three stated with no neutrino measurement, `2.24`, `8.96`, `50.17` meV; the form `1 / g^2` from the moving read and the seesaw; the choice of the three patterns owed (campaign 118); the gap ratio `33.361` is frozen ahead of its measurement |
 | matter over antimatter | 6, 10 | open | partly: mechanism, size fitted by a CP phase | partly: mechanism with no CP phase, and antimatter's opposite step order derived from CPT; the loop closes on the measured horizon at tan beta `51.9`, giving `K = 2.86`, the lightest neutrino `2.24` meV and the sum `61.37` meV as outputs; owed: one tan beta for the join and the top (campaign 136) and the size from the first frame (campaign 117) |
 | dark energy | 14 | measured | measured | partly: `w = -1`, and dark energy as a count of frames, `Lambda x cell area = 3 / N^2`, share `(n / N)^2 = 0.685`; the count from the join comes to `0.64` to `1.89` of the measured horizon across tan beta `48.9` to `55` at a cell of one Planck length; a fixed core and a priced record; owed: the cell, `1.08` to `1.24` Planck lengths from the measured step over three, against one (campaign 38), and one tan beta (campaign 136) |
-| dark matter | 3, 12 | open | partly: a candidate | partly: a candidate, the complete sixteen, balanced in every charge, one for each baryon; dark to baryon `16/3`, the sixteen's group-read squared charge against the proton's, a theorem and a run on the walk (`5.3333`, pull `-0.47` against the measured `5.364 +- 0.065`); owed: the mass of a closed set, the one observable that gives `16/3` and the neutron together (campaign 139); one sixteen for each baryon is campaign 136's |
+| dark matter | 3, 12 | open | partly: a candidate | derived (the complete sixteen, balanced in every charge, one for each baryon; a closed set's mass is its count of words: a word is held by its contacts, and at first order in the contact every word of nonzero width costs one unit, proved in Lean (`WordCost.lean`) and read on the kernel (WORD-COST-4), so the sixteen weigh `16/3` of the proton and the neutron weighs one proton, one observable for both; `5.3333`, pull `-0.47` against the measured `5.364 +- 0.065`; the sixteen's group-read squared charge gives the same `16/3`, a theorem and a run); owed: the next order, `0.072` under the count at a contact rate of half the read's turn, whose size is the coupling (campaigns 139, 44); one sixteen for each baryon is campaign 136's |
 | proton stability | 14 | derived (an accidental symmetry) | assumed (must be arranged) | derived (stable at tree level behind the wall) |
 | the early universe and its ripples | 13 | measured | measured | open (the first frame owes them) |
 
@@ -580,11 +583,11 @@ rule: derived 1, partly ½, where partly means a candidate, a conditional result
 |---|---|---|---|---|---|
 | Standard Model | 2 | 0 | 11 | 5 | 2 of 18 |
 | smooth GUT | 5 | 4 | 8 | 1 | 7 of 18 |
-| frame | 9 | 8 | 0 | 1 | 13 of 18 |
+| frame | 10 | 7 | 0 | 1 | 13.5 of 18 |
 
-The frame's lead is the rows only frames give. Derived: the alike directions, three families and the proton's stability behind the
-wall. In part, each with its owed edge named in its row: one top speed, dark energy as a count of
-frames, dark matter as the complete sixteen, and a rule for all three neutrino masses. Its one open row is the early universe's ripples, a campaign (117). The frame
+The frame's lead is the rows only frames give. Derived: the alike directions, three families, dark matter as the complete sixteen with
+its mass, and the proton's stability behind the wall. In part, each with its owed edge named in its row: one top
+speed, dark energy as a count of frames, and a rule for all three neutrino masses. Its one open row is the early universe's ripples, a campaign (117). The frame
 assumes nothing in this table and has no free parameter: every constant is a price measured in a
 regime, and the walk has to give it. The other fermion masses, the quark mixing and the Higgs are
 free parameters of the other two; in the frame no derivation uses them and each is owed. On record:
@@ -598,11 +601,11 @@ their uncertainty; the particle count is counted. Two runs are owed on what it a
 it shares with the smooth GUT against the colliders.
 
 **Stated plainly:** with the confirmed overlap counted for all, the frame leads a smooth
-universe drastically: 13 rows of 18 against the smooth GUT's 7 and six times the Standard
+universe drastically: 13.5 rows of 18 against the smooth GUT's 7 and the Standard
 Model's 2, with no free parameter and nothing assumed. It trails on no row: on every one of the 18
 it does as well as the better of the other two or better. It derives the
-alike directions, the gauge group, one generation forced by the walk, the thirds, antiparticles, three families and the proton's
-stability, and it gives in part the speed of light, dark energy, dark matter and a
+alike directions, the gauge group, one generation forced by the walk, the thirds, antiparticles, three families, dark matter and the proton's
+stability, and it gives in part the speed of light, dark energy and a
 matter mechanism with no fitted CP phase, each of which a smooth theory assumes, measures or puts in. Every edge
 owed is a derivation with its campaign named ("The owed edges", below; `CAMPAIGNS.md`, 136). The frame-only
 predictions that a measurement can confirm are in the next section.
@@ -618,10 +621,17 @@ Worked by hand from pieces already on the record (`conformance/unify/TABLE_ROWS1
   thirds) and a run on the walk (`5.3333`, pull `-0.47` against the measured `5.364 +- 0.065`;
   `conformance/unify/WORD_COST_RESULTS.md`). With one sixteen for each baryon the dark matter is
   `16/3 = 5.333` of the baryons. It predicts no direct-detection signal at any mass and one ratio at every
-  epoch. The mass reading is a campaign (139): the walk's upkeep puts the neutron at the proton's cost and the
-  fourteen turning words within `3.05 %` of one another, with the electron and the neutrino on the one corner
-  that does not turn (`origin_no_turn`); the observable that gives a closed set's mass, the ratio and the
-  neutron together, is its run. One sixteen for each baryon is campaign 136's.
+  epoch. Its mass is its count of words (`conformance/unify/CLOSED_SET_MASS.md`). A word is held by its
+  contacts: a beat and then the pump is a beat in which a contact, with chance `a`, makes the thing anew, and the
+  rent of a beat is the pump's throughput, `a (1 - rho) / (1 - a)`, so in a ratio of two sets the pump cancels and
+  the shares stay (`lean/CIRISHolon/WordCost.lean`, 21 theorems). At first order in the contact, the order of
+  the one-loop price of light's speed, every turning word costs one unit, and a word of any width has no weight
+  on the one sharp mode that does not turn (`origin_no_turn`). So the sixteen weigh `16/3` of the proton and the
+  neutron weighs one proton, one observable for both. Read on the kernel, each word held over its corner's part
+  of the zone (WORD-COST-4, 12 gates green, 11 plants caught, `conformance/unify/WORD_COST4_RESULTS.md`): `5.2613`
+  at a contact rate of half the read's turn, `5.3089` at an eighth, the neutron `1` at every rate. Owed is the
+  next order, whose size is the coupling, one debt with the hand (campaigns 139, 44). One sixteen for each baryon
+  is campaign 136's.
 - **The matter of the universe is one measured number.** From `eta = 6.10e-10` alone: baryon density
   `0.02232`, dark density `0.11905`, matter `0.14137`, matter and radiation equal at `1 + z = 3379`; measured
   `0.02237(15)`, `0.1200(12)`, `0.1430(11)`, `3402(26)`. The standard model of cosmology measures four numbers
@@ -658,15 +668,15 @@ Worked by hand from pieces already on the record (`conformance/unify/TABLE_ROWS1
 
 ### The owed edges
 
-Everything in the tower is derived, forced or owed. With the three forced (`conformance/unify/FORCED_THREE.md`), what
-is owed comes to six edges. A campaign is a run owed; it does not weaken the row it follows.
+Everything in the tower is derived, forced or owed. With the three forced (`conformance/unify/FORCED_THREE.md`) and a
+closed set's mass read at first order in the contact (`conformance/unify/CLOSED_SET_MASS.md`), what is owed comes to
+five edges. A campaign is a run owed; it does not weaken the row it follows.
 
 | owed edge | what exactly is owed | rows and floors | campaigns |
 |---|---|---|---|
-| **the hand** | what in the walk turns it. The whole-hop setting, three, is forced. A contact turns the walk exactly when its kick is proportional to the thing's own mode (`ForcedThree.kick_proportional_is_turn`), and a contact reaches the drive's frames on the kernel (DRIVE-PROGRAM-1, 172,800 of 172,800). Read since, light's side of the speed: light's own one-loop response on the beat carries a logarithm, `-1.845477`, all of it from the 35 of the beat's 36 cones that are slower than light; the origin's cone gives `+1` and `+1`, which cancel (derived from the nodes, `conformance/unify/HAND1_AMEND1.md`). The read takes it away: a thing is a count and a charge carrier, one beat turns the carrier and reads it, and the beat leaves a thing alone exactly when its turn is whole (`Contact.kept_iff`, `Contact.pair_kept_iff`, proved); light reads charge, so its pairs at the 35 cones lose every beat and the origin's never do, and at the record's standing read the logarithm is `-0.151` (`HAND2_NOTE.md`). The instrument is on the silicon (branch `hand1/kernel-lane`): light's integrand on the kernel tier bit for bit at 65,536 points with 4 plants caught, natively on the GPU bit for bit at 65,536 points with no fused operation, its integral driver bit for bit with its Rust twin on 1 and 4 threads, and the single frame's theorem zero read at `8.8e-11` of its bar over 108 integrals. Owed is the contact whose kick is proportional to the mode, with the size `0.0205` for each unit of coupling, alike on the three directions, that gives the electron and light one speed; it is one debt with the local process of step 10. Its runs: HAND-1 on the beat, stage 1 the logarithm and stage 2 the price (`HAND1_STAKE.md`, amendments 1 to 4, frozen); HAND-3, the read in light's loop (frozen); the read's contact with a link written so that a longitudinal link stays pure gauge, and the pair's weight as one line read once a beat (`HAND2_NOTE.md`); the chip's reads restaked, the read through the cycle counter, the bench | one top speed; floor 8; the drive | 44, 133 |
+| **the hand** | what in the walk turns it. The whole-hop setting, three, is forced. A contact turns the walk exactly when its kick is proportional to the thing's own mode (`ForcedThree.kick_proportional_is_turn`), and a contact reaches the drive's frames on the kernel (DRIVE-PROGRAM-1, 172,800 of 172,800). Read since, light's side of the speed: light's own one-loop response on the beat carries a logarithm, `-1.845477`, all of it from the 35 of the beat's 36 cones that are slower than light; the origin's cone gives `+1` and `+1`, which cancel (derived from the nodes, `conformance/unify/HAND1_AMEND1.md`). The read takes it away: a thing is a count and a charge carrier, one beat turns the carrier and reads it, and the beat leaves a thing alone exactly when its turn is whole (`Contact.kept_iff`, `Contact.pair_kept_iff`, proved); light reads charge, so its pairs at the 35 cones lose every beat and the origin's never do, and at the record's standing read the logarithm is `-0.151` (`HAND2_NOTE.md`). The instrument is on the silicon (branch `hand1/kernel-lane`): light's integrand on the kernel tier bit for bit at 65,536 points with 4 plants caught, natively on the GPU bit for bit at 65,536 points with no fused operation, its integral driver bit for bit with its Rust twin on 1 and 4 threads, and the single frame's theorem zero read at `8.8e-11` of its bar over 108 integrals. Owed is the contact whose kick is proportional to the mode, with the size `0.0205` for each unit of coupling, alike on the three directions, that gives the electron and light one speed; it is one debt with the local process of step 10. Its runs: HAND-1 on the beat, stage 1 the logarithm and stage 2 the price (`HAND1_STAKE.md`, amendments 1 to 4, frozen); HAND-3, the read in light's loop (frozen); the read's contact with a link written so that a longitudinal link stays pure gauge, and the pair's weight as one line read once a beat (`HAND2_NOTE.md`); the chip's reads restaked, the read through the cycle counter, the bench. The same contact holds a word: the pump of a held word is the contact's rate, and the share a word holds is this loop's kept sum at the real point `1 - a` (`WordCost.held_is_kept_sum`; three corners to nine figures). So the rate of contacts against the read's turn, the coupling, also sizes the next order of a closed set's mass, `0.072` under the count at a rate of half the read's turn | one top speed; floor 8; the drive; dark matter's next order, floor 12 | 44, 133, 139 |
 | **the cell** | the step is three cells, and the measured step is `3.25` to `3.71` Planck lengths, so the cell is `1.08` to `1.24` against one Planck length. Owed is that last part in twelve, from the count of species in the measured width | dark energy; floor 14 | 38 |
-| **equal cost for every word** | a closed set's mass is its count of words, which gives `16/3` and the neutron together, when every word costs the same to hold. Fourteen do, to `3.05 %`. Owed is that the two words on the corner that does not turn pay inside a closed set; and one sixteen for each baryon | dark matter; floor 12 | 139, 136 |
-| **the heavy spectrum** | one question: what breaks rank one. It owes the two light families' masses and the mixing, the copies across colour's axis, the neutrino rule and which pattern takes which mass, strong CP kept, the Higgs, and the join. The join's factor is `1.731` in the coupling, `2.996` in its square: three, to a part in a thousand. Owed is whether the three copies supply it, and one tan beta for the join and the top | three families' light masses; the masses, the neutrino values, strong CP, the matter excess; floors 10, 11 | 131, 130, 136, 118, 135, 88 |
+| **the heavy spectrum** | one question: what breaks rank one. It owes the two light families' masses and the mixing, the copies across colour's axis, the neutrino rule and which pattern takes which mass, strong CP kept, the Higgs, and the join. The join's factor is `1.731` in the coupling, `2.996` in its square: three, to a part in a thousand. Owed is whether the three copies supply it, and one tan beta for the join and the top | three families' light masses; the masses, the neutrino values, strong CP, the matter excess; one sixteen for each baryon; floors 10, 11, 12 | 131, 130, 136, 118, 135, 88 |
 | **the first frame** | what fills the heavy states at the start, the size of the excess, the ripples | matter over antimatter, the early universe; floors 10, 13 | 117, 119 to 122 |
 | **the price's closed form** | `32/9` decided at `1e-6` (PRICE-FORM-2) | floor 8 | 128 |
 

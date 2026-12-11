@@ -77,4 +77,4 @@ The next order. Beyond first order the ratio falls below the count by `(16/3) (r
 needs the rate of contacts against the read's turn, which is the coupling: the same number the hand owes (campaign
 44), so debts 1 and 6 are one debt at this order. The measured ratio allows a rate up to `0.74` of the read's turn.
 
-The fair table's row is the research lead's to move.
+Ruled by the research lead, 2026-12-11: the dark-matter row is derived, and the fair table is 13.5 of 18.

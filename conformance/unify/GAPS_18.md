@@ -1,8 +1,9 @@
-# The nine rows short of derived: each gap as a number, and the run that decides it
+# The eight rows short of derived: each gap as a number, and the run that decides it
 
 2026-12-09, with the day's two reads (HAND-1's amendment 1 and COSMO-POINT-1). The research lead's goal for the eight owed runs: 18 of 18, or a clear gap. The fair table stands at
-13 of 18 (9 derived, 8 partly, 1 open; `STEELMAN.md`). This file states, for each of the 9 rows that are not
-derived, what is read, the gap as a number, and the run that closes or fixes it. It scores nothing and moves no
+13.5 of 18 (10 derived, 7 partly, 1 open; `STEELMAN.md`): dark matter moved to derived on the research lead's
+ruling of 2026-12-11 (`CLOSED_SET_MASS.md`), and its row below keeps what the next order owes. This file states, for
+each of the 8 rows that are not derived, what is read, the gap as a number, and the run that closes or fixes it. It scores nothing and moves no
 row. Every figure is from the record named beside it.
 
 | row | read today | the gap | the run |
@@ -19,7 +20,7 @@ row. Every figure is from the record named beside it.
 
 ## One thread
 
-Eight of the nine gaps set two numbers side by side that were read on different footings: the electron on the beat
+Eight of the gaps set two numbers side by side that were read on different footings: the electron on the beat
 and light on the single frame; the join's tan beta and the top's; a unit coupling and the engine's own; a cell of
 one and the measured step; fourteen words and two (read on one footing by WORD-COST-4). Each run above reads both sides on one footing. The ninth, the
 early universe, has no second number.
@@ -42,4 +43,4 @@ the couplings, the neutrino values, the matter excess and dark energy, and throu
 | 7 | the first frame | 117, 119 to 122 | unchanged today | 117 |
 | 8 | cosmology's thresholds | 58 | ruled (R1 to R4) and the neutrino bar fixed on the research lead's word; the frame's background as one point fits the survey's 13 distances, `p = 0.153` (COSMO-POINT-1, on main) | the perturbations; the survey's later Lyman-alpha values |
 
-The fair table stays at 13 of 18. Every row short of derived has its gap above as a number.
+The fair table stands at 13.5 of 18. Every row short of derived has its gap above as a number.

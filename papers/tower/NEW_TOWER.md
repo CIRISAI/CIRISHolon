@@ -34,7 +34,7 @@ Record: `conformance/omega/BARRINGTON_LINE_SUMMARY.md`.
 | 6 | the other sector | matter over antimatter exists | 6 | proved (step 5), read |
 | 7 | the three copies | three families, one heavy | 7 | proved for every read on one class of sites (`OneClass.one_class_read`, `plane_in_one_class`; the all-ones algebra `Locks.J_sq`); staked and read on 1,296 of 1,296 modes |
 | 8 | the cut it reads from | our world among 2,048; the price of light's speed | 4 | proved (step 12); the price computed to six resolutions |
-| 9 | the momentum it leaves alone | the leptons that cost nothing to hold | 8, new | proved (`Read.read_fixes_iff`, `Forced.origin_no_turn`), read three ways |
+| 9 | the momentum it leaves alone | the one momentum that costs nothing to hold | 8, new | proved (`Read.read_fixes_iff`, `Forced.origin_no_turn`), read three ways |
 
 **The sized floors.** What exists is forced; how much is set by the first frame, through the read's axis and
 strength, the pump's strength and the turn's scale.

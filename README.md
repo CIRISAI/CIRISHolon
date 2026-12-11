@@ -7,7 +7,7 @@ physics and graphics engine in which every level of detail is a certified view o
 below. Out of that work came a theory of the universe itself, the frame: space is cells, time
 is frames, and the geometry of that walk forces the speed of light, charge in thirds, antimatter
 and one generation of matter. Counted fairly against the Standard Model and a smooth grand
-unified theory, it derives 14.5 of 18 rows against their 2 and 7, with no free parameter
+unified theory, it derives 13.5 of 18 rows against their 2 and 7, with no free parameter
 (`STEELMAN.md`). What it still owes is named as runs, each a campaign.
 
 | Start here | |

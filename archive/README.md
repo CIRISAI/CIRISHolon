@@ -142,4 +142,6 @@ result as written on the day.
 |---|---|---|
 | `STEELMAN.md` | the steelman with dark matter in part, the mass of a closed set owed as equal cost for every word, six owed edges and the score 13 of 18 | `STEELMAN.md`, the fair table (dark matter derived, 13.5 of 18), "Dark matter is the complete sixteen", "The owed edges" (five; the hand carries the next order); `conformance/unify/CLOSED_SET_MASS.md` |
 | `CLAUDE.md` | the working rules with dark matter in part, six owed edges and the score 13 of 18 | `CLAUDE.md`, step 11 and "The maximal" |
+| `README.md` | the front page with the score 14.5 of 18 | `README.md`; `STEELMAN.md`, the fair table |
+| `STANCE.md` | the stance with the score 14.5 of 18 in its last table | `STANCE.md`; `STEELMAN.md`, the fair table |
 

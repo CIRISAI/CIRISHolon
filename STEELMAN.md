@@ -35,7 +35,7 @@ read, two say which beat. The sixteen words allowed by one parity are one genera
 | 6 | the other sector | a changing read leaves an excess: matter over antimatter exists | 6, Matter over antimatter | Lean (step 5) and runs |
 | 7 | the three copies | three families, one heavy | 7, Three copies and one read | Lean for every read on one class of sites (`OneClass.one_class_read`, `plane_in_one_class`; the all-ones algebra `Locks.J_sq`); read on 1,296 of 1,296 modes, a hit under amendment 1 |
 | 8 | the cut it reads from | our world among 2,048; an interacting particle slows by `0.0205`, alike in three directions, the price of light's speed | 4, The interacting walk | Lean (step 12); computed, converged over six resolutions on the GPU kernel; the closed form `32/9` within the error, decided by PRICE-FORM-2 |
-| 9 | the momentum it leaves alone | the leptons that cost nothing to hold | 8, What the read leaves alone | Lean (`Read.read_fixes_iff`, `Forced.origin_no_turn`), read three ways |
+| 9 | the momentum it leaves alone | the one momentum that costs nothing to hold | 8, What the read leaves alone | Lean (`Read.read_fixes_iff`, `Forced.origin_no_turn`), read three ways |
 
 **The sized floors.** What exists is forced; how much is set by the first frame, through the read's axis and
 strength, the pump's strength and the turn's scale.

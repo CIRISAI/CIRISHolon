@@ -549,6 +549,12 @@ The sources are opened in
   count `16/3` as the hold weakens, `16/3 - R4` as `a^0.796`. Owed, as numbers: what in the walk fixes the strength
   of the hold (the measured ratio allows `a / delta` from `0` to `0.74`) and the width a word is held over (the
   sharp corner gives `4.6192`).
+  The derivation, 2026-12-11 (`conformance/unify/CLOSED_SET_MASS.md`; `lean/CIRISHolon/WordCost.lean`, 21 theorems,
+  branch `hand1/drive-amend2`): a rent is the pump's throughput; the pump cancels in a ratio; the pump is the contact
+  and the share a word holds is the hand's kept sum at `1 - a`; at first order in the contact, the order of the
+  one-loop price, every turning word of nonzero width costs one unit, so the sixteen over the proton is `16/3` and
+  the neutron `1`. Owed: the next order, `0.072` under the count at a contact rate of half the read's turn, whose
+  size is the coupling, one debt with campaign 44. The row is the research lead's to move.
 
 ### The speed of light
 

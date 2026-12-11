@@ -177,8 +177,10 @@ transcendental and no `mul_add`. Its existing functions keep their text.
 - **Bit-for-bit gate** (`gate_hand1_read.mjs`, `pins_hand1_read.json` and its `sha256`, written by
   `examples/pin_hand1_read.rs`): 65,536 points over the 5 lists, the 4 fields, the 2 weights, the 4 values of `q`
   above on each axis and the 5 read settings above, `k` drawn in `[-pi, pi]^3` (seed `0x4831_2028`); 4,096 cases of
-  `h1_pair_sum` at each weight; special points (`k = (0, 0, 0)` with `q = 0`, where the result is not finite and
-  both sides return `2`; `k` at each of the beat's 36 nodes shifted by `1e-3` and `1e-6` along `(0.48, -0.6, 0.64)`);
+  `h1_pair_sum` at each weight; special points (`k = (0, 0, 0)` with `q = 0` on every list, field and weight, at the
+  read settings `(0, 0)` and `(0.03, 0.02)`: at the first the solve divides by zero and both sides return `2`; at the
+  second the solve's pivots are rounding's own, the result is finite and both sides return the same bits; `k` at
+  each of the beat's 36 nodes shifted by `1e-3` and `1e-6` along `(0.48, -0.6, 0.64)`);
   the refusals. Every input and output is pinned as 16 hexadecimal digits. Green is `0` differing, `0` imports,
   `500` pages before and after, and `gate_hand1.mjs` rerun on the same binary at `0` differing of its 65,536.
 - **Plants.** For each of P-R1, P-R1b, P-R2, P-R2b, on a fixed set of 240 points covering every list, field,
@@ -199,3 +201,13 @@ transcendental and no `mul_add`. Its existing functions keep their text.
 6. The driver's amendment for the read (the third driver's `D(k)` with the read's four arguments), committed alone.
 
 A staked value with the read on is taken only after steps 1 to 4 are green and step 6's gate is green.
+
+## 9. The binary
+
+Stage A2's kernel is built from the same fragments into `engine/kernel/kernel_read.wasm`, its `sha256` beside the
+pins' in `pins_hand1_read.sha256`. `engine/kernel/kernel.wasm` keeps the bytes HAND-1's stage 1 is being read on
+until that read is complete; the two join by digest after it.
+
+*Corrected 2026-12-11, alone, after the bit referee's pin writer ran and before the fragment's commit: section 7 said
+the origin at `q = 0` is not finite at every read setting. The pin writer shows 40 of those 80 rows not finite (the
+read off, `eps = 1`) and 40 finite (the read on). Section 5's rule is unchanged and binds; section 9 is added.*

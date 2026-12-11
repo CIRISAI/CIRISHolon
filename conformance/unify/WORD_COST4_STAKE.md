@@ -7,7 +7,16 @@ no change to the kernel. No code of this campaign exists, and no number below ha
 
 **Disclosure.** The drafter knew every number of WORD-COST-1, -2 and -3 (`WORD_COST_RESULTS.md`), RENT-CUT-1
 (`conformance/omega/RENT_CUT1_RESULTS.md`) and HELD-READS-1's comb `m = 3`, and worked the prediction of section 8 by
-hand from them before writing. Nothing was run.
+hand from them before writing. Nothing was run before the first draft (`d775b0c6`).
+
+**Seen since, off the staked point, before the freeze.** The driver (`engine/kernel/wordcost4.mjs`) and the referee
+example (`word_cost4_held.rs`) were written after the first draft and exercised once at `delta = h = 0.025`,
+`a = 0.012`, with every rent and ratio hidden by the driver. What was printed: the tier's own gate green on this
+worktree's binary (5 of 5); the whole carrier at that point, `rho_ss = 0.11188`, rent over `rho_ss` `0.09641`, half
+at beat 32; G3, G4, G5, G6, G8 and G9 green there (kernel against referee `1.1e-14`); plants (ii), (iii), (iv), (v)
+and (viii) caught. Plant (ii)'s figure gives one number of the read at that point: the origin's part is `0.116` of
+the eight parts' sum, `0.93` of the mean part. The kernel refuses an empty read mask, so plant (vii) as first
+drafted could not be run; it is restated below. Nothing was run at the staked point.
 
 ## 1. The question
 
@@ -112,7 +121,7 @@ A red gate means no line is read.
 | (iv) | the prediction made with `a = 0.011` | G5 (H3) |
 | (v) | the complement map `c -> 7 - c` for the sets | G6 |
 | (vi) | `delta = 0.021` in the CORNERS runs | G7 |
-| (vii) | the origin's part never read (mask `0` on `Z_0`) | G8 (`RENT = 0` there) |
+| (vii) | the tip taken at the all-`pi` corner (the eight states with every `m_j` in `{7, 8}`) | G8 (none of them is among the eight smallest) |
 | (viii) | the referee run at `h = 0.021` | G9 |
 
 ## 6. Lines and branches (exactly one branch a line)

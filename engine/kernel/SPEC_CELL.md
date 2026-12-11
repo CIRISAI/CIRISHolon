@@ -53,7 +53,7 @@ the program turned `t` places: sub-steps `t, t + 1, ..., nsub - 1, 0, ..., t - 1
 
 **The table.** For `M` points, `j = 0 .. M - 1`: `q_j = (TWO_PI j) / M - PI` (j and M converted to f64), and
 `NT[j]` is the band's vector `n` at `qvec(axis, q_j, qb, qc)`. `TAB[j] = (c_j, s_j)` from
-`sincos((TWO_PI j) / M)`.
+`sincos((TWO_PI j) / M)`. `M` is a power of two, at most 4096; the kernel executes `unreachable` otherwise.
 
 **The projector.** `P(n)`, row major, entries `(re, im)`: `P_00 = ((1 - n_2) / 2, 0)`,
 `P_01 = (-n_0 / 2, n_1 / 2)`, `P_10 = (-n_0 / 2, -n_1 / 2)`, `P_11 = ((1 + n_2) / 2, 0)`.
@@ -111,8 +111,8 @@ three axis values of CELL1.
 point), `T` at `0x40000` (64 bytes a `dx`), `D` at `0x50000`, `E` at `0x52000`, `A` at `0x100000`.
 
 Exports: `mem`; `cell_sin(x)`, `cell_cos(x)`, `cell_ln(x)`; `cell_size(nsub, q0, q1, q2)` (the size; `NH` filled);
-`cell_gap(nsub, axis, qb, qc)`; `cell_fill(nsub, axis, qb, qc, M)` (fills `NT` and `TAB`);
-`cell_seg(L, M)` (`S_seg` from the `NT` and `TAB` in memory, which the host may have written);
+`cell_gap(nsub, axis, qb, qc)`; `cell_fill(nsub, axis, qb, qc, M)` (fills `NT`);
+`cell_seg(L, M)` (builds `TAB` for `M`, then `S_seg` from the `NT` in memory, which the host may have written);
 `cell_len(gap, lfac, lcap)` (`L`); `cell_scut(nsub, axis, qb, qc, lfac, lcap)`;
 `cell_rows(nsub, axis, g, lfac, lcap, i0, i1)`.
 

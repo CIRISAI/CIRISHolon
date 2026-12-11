@@ -1,11 +1,17 @@
 # CELL-BEAT-1 stake: the entropy for each boundary cell on the beat, and the cell the count of words gives
 
-Draft, committed alone before any code and before any number below is computed by machine. Campaign 38.
+Frozen 2026-12-11 after one adversarial review by a fresh agent (`cell_beat1_prefreeze/REVIEW.md`, answered item by
+item in `cell_beat1_prefreeze/RESPONSE.md`), its fixes applied in one pass. Campaign 38. First draft committed alone
+before any code (`ed729d15`). Revised before the freeze, after the tier and the gates that do not touch the beat's
+entropy were run. Seen before the freeze: CELL1 again on the frame, the chains, the beat as three frames, the screw
+chain by chain, the node counts 8 and 36, the plants P1 to P5 and P7 chain by chain. No transverse average of the
+beat's entropy was seen.
 
 witness: `StraightLine.cell_holds` (Step 11, with `cellWidth`: a cell `2 sqrt k` Planck lengths wide holds `k` nats).
 witness: `StraightLine.step2_three_frames_one_beat` (Step 2: three frames to a beat; on the beat the directions are alike in the price).
 witness: `ForcedThree.frame_spans_three_cells` (the step is three cells).
 witness: `WordCost.count_when_no_share` (a closed set is counted by its words).
+witness: `StraightLine.beat_turn` (the beat turned one place is the beat from its next frame; G7 holds the instrument to it, and no line reads it).
 The hypothesis of these that the run constructs is `0 <= k` of `cell_holds`: `k` is an entropy. The stake reads the
 entropy of a cut, which none of these gives; it tests none of these files.
 
@@ -39,6 +45,7 @@ under the count of words, and for the walk on its own fine lattice with no count
   `B(q) = F(q; 3, 1, 2) F(q; 2, 3, 1) F(q; 1, 2, 3)`, fifteen sub-steps, an SU(2) element `B = b0 - i b . sigma`,
   `n = b / |b|`.
 - **The state.** The filled band `P(q) = (1 - n . sigma) / 2`, as CELL1.
+- **Numbering.** Axes are numbered 1 to 3 here and 0 to 2 in the instrument.
 - **The cut and its entropy.** As CELL1, section 1 and section 2: a plane normal to axis `a`, one cell of boundary
   for each transverse site, `k_a = (1 / (2 pi)^2) Int d^2 q_perp S_cut(q_perp)` by the correlation matrix of a segment.
   `k_a^B` is that number for the beat's walk; `k_B` is the mean of the three.
@@ -48,8 +55,8 @@ under the count of words, and for the walk on its own fine lattice with no count
   over the three axes is the same number at each of the three starts (gate G7). `k_B` is that mean, taken at the
   beat's start; the nine values are reported, and so are the three axis values at each of the beat's other twelve
   sub-step starts.
-- **The cones.** `N_B` is the number of momenta in the zone where `|b| = 0`, found by the instrument's search
-  (gate G5 holds it to the record's 36).
+- **The cones.** `N_B` is the number of momenta in the zone where `|b| = 0`, the count the referee's search returns
+  (gate G5 holds its list to the record's 36 points).
 - **One cone's share.** `w_B = k_B / N_B`. CELL1's is `w_F = k1 / 8`.
 - **The counts.** Arm W, the count of words: `k_W = 48 w_B`. Arm R, CELL1's species rule with `w_B` in place of
   `w_F`: `k_lo = 45 w_B + 4 (0.75 w_S) + 24 (0.005)`, `k_hi = 48 w_B + 4 (1.25 w_S) + 24 (0.03)`,
@@ -58,7 +65,9 @@ under the count of words, and for the walk on its own fine lattice with no count
 - **The target of arm W.** `c = 1` exactly when `k_W = 9/4`, that is `w_B = 3/64`, `k_B = 3 N_B / 64` (`27/16` at
   36 cones).
 - **Arm T, the walk on its own fine lattice, no count.** The walk at mode `3 k` on the fine lattice is 27 classes of
-  sites, each an exact copy of the beat's walk on a lattice of spacing three. A plane between two fine sites cuts
+  sites, one for each residue of the three coordinates mod 3 (`ForcedThree.step_three_is_the_walk_on_a_class` on each
+  axis; `Drive.frame_period_32_mul` with independent multipliers), each an exact copy of the beat's walk on a lattice
+  of spacing three. Arm T counts sites and reads nothing of the ninefold of words (campaign 131). A plane between two fine sites cuts
   each class once, and a class has one boundary cell for every nine fine cells of the plane, so the fine lattice
   holds `k_T = 27 k_B / 9 = 3 k_B` nats for each fine boundary cell, and the fine cell is `c_T = 2 sqrt(3 k_B)`
   Planck lengths. `c_T = 1` exactly when `k_B = 1/12`.
@@ -73,8 +82,8 @@ specification committed alone before the fragment. Its referee is a Rust twin in
 and the twin is held to CELL1's instrument `engine/crates/holon-unify/src/cell.rs` by gate G2. The GPU form is the
 kernel's translation, joined by digest. Rust is the referee.
 
-- **G1, the tier.** Kernel against referee, bit for bit, at 4,096 fixed points (seed 1) over the rows, axes and
-  chain lengths the run uses; 0 imports.
+- **G1, the tier.** Kernel against referee, bit for bit, at the pins of `engine/kernel/pins_cell.json` (seed 1),
+  among them chains at every length the run uses, from 12 sites to the cap of 192 (`M` to 4096); 0 imports.
 - **G2, CELL1 again.** On the frame's walk at `G = 256`, `Lfac = 16`, `Lcap = 96`: the three axis values within
   `2e-5` of `0.193870`, `0.388739`, `0.720300`.
 - **G3, the chains.** CELL1's P1 and P2 on the tier, from tables the host writes with the kernel's own sine and
@@ -85,39 +94,46 @@ kernel's translation, joined by digest. Rust is the referee.
   within `1e-12`, each frame's `cos(omega)` equals the product of its three cosines within `1e-12`
   (`StraightLine.wave_frame_re`), and `b0^2 + |b|^2 = 1` within `1e-12`.
 - **G5, the cones.** The referee's search (a grid of starts and Newton's method, as BEAT-CYCLE-1's) returns 36
-  simple nodes for the beat, the set of `BEAT_CYCLE1_RESULTS.md`, and 8 for the frame.
+  simple nodes for the beat, each within `1e-5` of one of the record's 36 points
+  (`conformance/omega/BEAT_CYCLE1_RUN.txt`) with none missing and none extra, and 8 for the frame.
 - **G6, convergence.** CELL1's rule, each step within `1e-3` relative: `G` at 64, 128, 256 for the nine values
   (`Lfac = 16`, `Lcap = 96`); `Lcap` at 48, 96, 192 and `Lfac` at 16 against 32 (at `Lcap = 192`) for the three axes
-  at the beat's start, at `G = 64`. The stated precision `p` is the largest last relative difference. The staked
-  values are those at `G = 256`, `Lfac = 16`, `Lcap = 96`, as CELL1's.
+  at the beat's start, at `G = 64`; and `Lcap` 96 against 192 at `G = 128` on the axis whose step from 96 to 192
+  was largest at `G = 64`. The stated precision `p` is the largest last relative difference. The staked values are
+  those at `G = 256`, `Lfac = 16`, `Lcap = 96`, as CELL1's. A step that does not meet `1e-3` at the largest size run
+  gives A0 on every line, with the trend; it is not rounded into a number.
 - **G7, the screw.** Axis `a` of the beat read from its start equals axis `a + 1` of the beat read from its next
-  frame's start, and so on to the third, for the three axes, within `2 p k_B`. Before the read the same identity is
-  held chain by chain: 48 chains at `Lcap = 24`, within `1e-9`.
+  frame's start, the next to the third, and the third back to the first, for the three axes at each of the three
+  grids, within `1e-9 k_B`: the grid is carried to itself, so the sums differ by rounding alone. Before the read the
+  same identity is held chain by chain: 48 chains at `Lcap = 24`, within `1e-9`.
 
 ## 4. Plants (each must turn its gate or line red)
 
 - **P1:** one multiply dropped in the fragment's eigenvalue routine. G1 must fail.
-- **P2:** the frame's walk with one outer half-step reversed (CELL1's P4). G2 must fail by more than `1 %`.
+- **P2:** the frame's walk with one outer half-step reversed (CELL1's P4), read at `G = 64`: its mean over the
+  three axes must differ from the frame's mean at `G = 64` by more than `1 %`, far beyond G2's `2e-5`.
 - **P3:** the critical chain's band doubled (two cones). G3 must read `(2/3) ln 2`, a failure of `(1/3) ln 2`.
 - **P4:** the beat built with its second frame's directions not turned. G4 must fail.
-- **P5:** the cone search with its tolerance at `1e-2`. G5 must fail (a count above 36) or be reported equal with
-  the reason; if equal the gate is restated by an amendment before the read.
+- **P5:** the cone search with its tolerance at `1e-2`. G5 must fail (a count above 36).
 - **P6:** `Lcap` at 12 in place of 48 in the convergence steps. G6 must fail.
 - **P7:** the beat read from its next frame's start replaced by the frame taken three times, the axes not cycled.
-  G7 must fail, chain by chain and on the read.
-- **P8:** axis 1's value on the beat replaced by the frame's. Line A must read NOT ALIKE.
+  G7 must fail, chain by chain and on the read; on the read the planted sum at `G = 64` stands at all three grids.
+- **P8:** one orbit of the screw (axis 1 at the beat's start, axis 2 at the next frame's start, axis 3 at the
+  third, so G6 and G7 stay green) multiplied by `1 + 10 max(1e-3, 2 p)`, applied after G6 and G7. Line A must read
+  NOT ALIKE.
 
 Each plant is built for this instrument, names the gate or line it must turn, and is nonzero in the sector the plant
 acts on: P1 in the eigenvalues every cut's entropy is summed from, P2 in the frame's band, P3 in the chain's count of
 cones, P4 and P7 in the beat's own program, P5 in the search's stop, P6 in the chain's length, P8 in line A's own
-three values. A plant fails when its gate or line stays green with the fault planted; 0 of the 8 may be left green.
+three values at each start. A plant fails when its gate or line stays green with the fault planted; 0 of the 8 may be left green.
 
 ## 5. Forecast, before the run
 
 No number for `k_B` is on the record and none is forecast. The targets are fixed before the read: a cell of one
 needs `k_B = 27/16` under the count of words at 36 cones, `1/12` for the walk on its fine lattice, `9/4` for one
-walk on the step. CELL1's frame value, `w_F = 0.054288`, gives `c = 1.076` under the count of words. Four arms are
-read, so a ONE on one arm is one outcome in four tries at a bar of a part in a thousand.
+walk on the step. CELL1's frame value, `w_F = 0.054288`, gives `c = 1.076` under the count of words. Three arms (W,
+T, O) set three targets on the one number `k_B`: `27/16`, `1/12` and `9/4`, each at a part in a thousand. Arm R is
+a bracket set by the borrowed boson weights. A ONE on any of the three is one outcome in three targets.
 
 ## 6. Outcomes: one per line
 
@@ -134,18 +150,20 @@ the read from each of the fifteen sub-step starts at `G = 64`.
 
 ## 7. What each outcome states, and what none does
 
-- **B1** states that 48 words, one of the beat's cones each, hold `9/4` nat on a step's face, so the cell is one
-  Planck length: the count of species is the count of words.
+- **B1** states that the count of words, 48 at the beat's mean share for a cone, gives a cell of one Planck length
+  within the bar.
 - **B2 or B3** states the cell under the count of words as a number, and that the count of species is owed.
 - **D1** states that the walk on its own fine lattice holds a quarter of a nat on a cell's face with no count of
   species at all; **E1** states the same for one walk on the step. **D2, D3, E2, E3** give those cells as numbers.
 - **A2** states that the cut's entropy depends on the axis on the beat as it does on the frame, with its sizes.
+- Each of B1, D1 and E1 states the value read from the beat's start; the means from the other sub-step starts are
+  reported beside it and fire no line.
 - No outcome moves a row of the fair table by itself. The read goes to the research lead with its numbers.
 - Not read here: the bosons' own weights, borrowed from CELL1 in arm R; the entropy with the read on.
 
 misfits: M-SPINE-UNREAD (section 0: the spine gives the cell's algebra and not `k`; the stake reads `k`),
-M-VOLUME-SCALE (contacted: the grid, the chain's length and its factor are doubled under G6, and a chain's length
-follows its own gap), M-PLANT-OBS and M-PLANT-SECTOR (each plant names its gate and its sector, section 4),
+M-VOLUME-SCALE (contacted: the grid, the chain's length and its factor are doubled under G6, a chain's length
+follows its own gap, and the slow cones' tail is stepped again at `G = 128`), M-PLANT-OBS and M-PLANT-SECTOR (each plant names its gate and its sector, section 4),
 M-DEVICE-CLASS (contacted: the lines are read on the kernel's WebAssembly, bit for bit with the twin; the
 translation for the card joins by digest and reads no line here).
 

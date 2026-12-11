@@ -1,0 +1,127 @@
+# HAND-3's integrand (holon_unify::lorentz3::pol_integrand_read) on beat_list, pointwise, no integral, 2026-12-11, the lead session.
+# h = 0.005, delta = 1.5 h; 'off' is delta = 0, which is HAND-1's integrand. D = (f(k;q) + f(k;-q))/2 - f(k;0), q along axis 0.
+# Made by a scratch example (source below, not kept in the crate).
+h = 0.005, delta = 0.0075
+scalar: generic k: |f(k;0)| read on / off, then |D|/q^2 at q = 1.25e-3, 3.125e-4, 7.8125e-5 read on, and at 1.25e-3 read off
+  |f0| 2.12e-15 / 2.12e-15   D/q^2: 5.71496e-2  5.71493e-2  5.71496e-2   off: 5.71520e-2
+  |f0| 1.83e-15 / 1.83e-15   D/q^2: 9.94845e-1  9.94845e-1  9.94845e-1   off: 9.96885e-1
+  |f0| 7.14e-15 / 7.14e-15   D/q^2: 5.84126e-1  5.84126e-1  5.84126e-1   off: 5.84100e-1
+  |f0| 6.80e-15 / 6.80e-15   D/q^2: 1.13188e0  1.13188e0  1.13187e0   off: 1.13188e0
+link A_1 (across q): generic k: |f(k;0)| read on / off, then |D|/q^2 at q = 1.25e-3, 3.125e-4, 7.8125e-5 read on, and at 1.25e-3 read off
+  |f0| 3.21e0 / 3.21e0   D/q^2: 1.17475e-1  1.17474e-1  1.17475e-1   off: 1.16662e-1
+  |f0| 2.37e-1 / 2.37e-1   D/q^2: 7.92625e-2  7.92627e-2  7.92627e-2   off: 8.00376e-2
+  |f0| 3.93e-1 / 3.97e-1   D/q^2: 1.04555e-1  1.04555e-1  1.04555e-1   off: 9.63834e-2
+  |f0| 2.93e0 / 2.93e0   D/q^2: 1.30813e0  1.30812e0  1.30812e0   off: 1.30742e0
+scalar, node origin, q = 0.00125: r, |D|/q^2 read on (re, im), |D|/q^2 read off, |D| r^3/q^2 on
+  r=3.0e-1  on (-1.097e1, +5.218e-5)  off 1.097e1  on r^3 2.962e-1
+  r=9.5e-2  on (-6.424e2, +1.183e-4)  off 6.424e2  on r^3 5.485e-1
+  r=3.0e-2  on (-2.128e4, +1.091e-4)  off 2.128e4  on r^3 5.745e-1
+  r=9.5e-3  on (-6.779e5, -7.039e-5)  off 6.779e5  on r^3 5.788e-1
+  r=3.0e-3  on (-2.156e7, -1.811e-3)  off 2.156e7  on r^3 5.820e-1
+  r=9.5e-4  on (-3.807e8, -1.011e-2)  off 3.807e8  on r^3 3.251e-1
+  r=3.0e-4  on (-1.049e9, -3.583e-2)  off 1.049e9  on r^3 2.831e-2
+  r=9.5e-5  on (-1.366e9, -6.476e-2)  off 1.366e9  on r^3 1.166e-3
+  r=3.0e-5  on (-1.480e9, -7.867e-2)  off 1.480e9  on r^3 3.997e-5
+  r=9.5e-6  on (-1.518e9, -8.370e-2)  off 1.518e9  on r^3 1.296e-6
+  r=3.0e-6  on (-1.530e9, -8.532e-2)  off 1.530e9  on r^3 4.132e-8
+scalar, node origin, q = 0.000078125: r, |D|/q^2 read on (re, im), |D|/q^2 read off, |D| r^3/q^2 on
+  r=3.0e-1  on (-1.097e1, +5.210e-5)  off 1.097e1  on r^3 2.962e-1
+  r=9.5e-2  on (-6.424e2, +1.171e-4)  off 6.424e2  on r^3 5.485e-1
+  r=3.0e-2  on (-2.127e4, +1.096e-4)  off 2.127e4  on r^3 5.743e-1
+  r=9.5e-3  on (-6.757e5, -6.985e-5)  off 6.757e5  on r^3 5.769e-1
+  r=3.0e-3  on (-2.138e7, -1.743e-3)  off 2.138e7  on r^3 5.773e-1
+  r=9.5e-4  on (-6.769e8, -1.127e-2)  off 6.769e8  on r^3 5.780e-1
+  r=3.0e-4  on (-2.158e10, -2.353e-2)  off 2.158e10  on r^3 5.827e-1
+  r=9.5e-5  on (-5.905e11, -7.000e-2)  off 5.905e11  on r^3 5.042e-1
+  r=3.0e-5  on (-3.335e12, +6.311e-1)  off 3.335e12  on r^3 9.004e-2
+  r=9.5e-6  on (-5.209e12, +1.854e0)  off 5.209e12  on r^3 4.448e-3
+  r=3.0e-6  on (-5.930e12, -1.245e0)  off 5.930e12  on r^3 1.601e-4
+scalar, node (pi/3, 0, 0), q = 0.00125: r, |D|/q^2 read on (re, im), |D|/q^2 read off, |D| r^3/q^2 on
+  r=3.0e-1  on (+1.629e0, +2.528e-3)  off 1.627e0  on r^3 4.398e-2
+  r=9.5e-2  on (+8.048e1, +3.199e-1)  off 7.930e1  on r^3 6.872e-2
+  r=3.0e-2  on (+3.592e3, -2.171e1)  off 2.967e3  on r^3 9.698e-2
+  r=9.5e-3  on (+4.988e4, -1.052e5)  off 1.289e5  on r^3 9.944e-2
+  r=3.0e-3  on (+1.170e7, -2.088e7)  off 9.522e7  on r^3 6.462e-1
+  r=9.5e-4  on (+1.255e8, -2.854e8)  off 1.520e9  on r^3 2.662e-1
+  r=3.0e-4  on (+1.259e8, -2.871e8)  off 1.532e9  on r^3 8.465e-3
+  r=9.5e-5  on (+1.260e8, -2.875e8)  off 1.535e9  on r^3 2.680e-4
+  r=3.0e-5  on (+1.260e8, -2.877e8)  off 1.536e9  on r^3 8.480e-6
+  r=9.5e-6  on (+1.260e8, -2.877e8)  off 1.536e9  on r^3 2.682e-7
+  r=3.0e-6  on (+1.260e8, -2.877e8)  off 1.536e9  on r^3 8.481e-9
+scalar, node (pi/3, 0, 0), q = 0.000078125: r, |D|/q^2 read on (re, im), |D|/q^2 read off, |D| r^3/q^2 on
+  r=3.0e-1  on (+1.628e0, +2.527e-3)  off 1.626e0  on r^3 4.396e-2
+  r=9.5e-2  on (+8.025e1, +3.187e-1)  off 7.907e1  on r^3 6.852e-2
+  r=3.0e-2  on (+3.463e3, -1.627e1)  off 2.879e3  on r^3 9.349e-2
+  r=9.5e-3  on (+6.019e4, -8.868e4)  off 9.518e4  on r^3 9.151e-2
+  r=3.0e-3  on (+5.804e5, -7.978e5)  off 3.085e6  on r^3 2.664e-2
+  r=9.5e-4  on (+5.221e6, -1.613e7)  off 1.092e8  on r^3 1.447e-2
+  r=3.0e-4  on (+3.573e7, -4.198e8)  off 1.008e10  on r^3 1.137e-2
+  r=9.5e-5  on (+2.747e9, -9.207e10)  off 6.130e12  on r^3 7.864e-2
+  r=3.0e-5  on (+2.764e9, -9.338e10)  off 6.263e12  on r^3 2.522e-3
+  r=9.5e-6  on (+2.765e9, -9.355e10)  off 6.283e12  on r^3 7.991e-5
+  r=3.0e-6  on (+2.765e9, -9.360e10)  off 6.289e12  on r^3 2.528e-6
+scalar, node off-axis theta, q = 0.00125: r, |D|/q^2 read on (re, im), |D|/q^2 read off, |D| r^3/q^2 on
+  r=3.0e-1  on (+1.554e3, +1.136e1)  off 1.484e3  on r^3 4.195e1
+  r=9.5e-2  on (+5.684e3, +8.974e0)  off 4.612e3  on r^3 4.853e0
+  r=3.0e-2  on (+7.446e4, -8.271e4)  off 8.488e4  on r^3 3.005e0
+  r=9.5e-3  on (+5.972e5, -5.811e5)  off 2.661e6  on r^3 7.114e-1
+  r=3.0e-3  on (+1.655e7, -3.983e7)  off 2.643e8  on r^3 1.165e0
+  r=9.5e-4  on (+6.486e7, -2.884e8)  off 3.153e9  on r^3 2.524e-1
+  r=3.0e-4  on (+6.706e7, -3.155e8)  off 3.614e9  on r^3 8.709e-3
+  r=9.5e-5  on (+6.731e7, -3.216e8)  off 3.731e9  on r^3 2.805e-4
+  r=3.0e-5  on (+6.736e7, -3.235e8)  off 3.769e9  on r^3 8.921e-6
+  r=9.5e-6  on (+6.738e7, -3.241e8)  off 3.782e9  on r^3 2.826e-7
+  r=3.0e-6  on (+6.738e7, -3.242e8)  off 3.786e9  on r^3 8.941e-9
+scalar, node off-axis theta, q = 0.000078125: r, |D|/q^2 read on (re, im), |D|/q^2 read off, |D| r^3/q^2 on
+  r=3.0e-1  on (+1.553e3, +1.136e1)  off 1.484e3  on r^3 4.194e1
+  r=9.5e-2  on (+5.668e3, +9.528e0)  off 4.602e3  on r^3 4.840e0
+  r=3.0e-2  on (+7.651e4, -7.992e4)  off 8.330e4  on r^3 2.987e0
+  r=9.5e-3  on (+5.056e5, -4.888e5)  off 2.232e6  on r^3 6.005e-1
+  r=3.0e-3  on (+6.510e6, -1.210e7)  off 6.746e7  on r^3 3.710e-1
+  r=9.5e-4  on (+2.898e7, -1.640e8)  off 2.233e9  on r^3 1.422e-1
+  r=3.0e-4  on (+1.279e8, -2.570e9)  off 1.230e11  on r^3 6.947e-2
+  r=9.5e-5  on (+1.011e9, -6.497e10)  off 9.818e12  on r^3 5.548e-2
+  r=3.0e-5  on (+1.135e9, -8.362e10)  off 1.437e13  on r^3 2.258e-3
+  r=9.5e-6  on (+1.140e9, -8.618e10)  off 1.516e13  on r^3 7.359e-5
+  r=3.0e-6  on (+1.141e9, -8.691e10)  off 1.540e13  on r^3 2.347e-6
+
+# ---- source of the scratch example
+//! SCRATCH (not committed): pointwise values of HAND-3's integrand (`holon_unify::lorentz3::pol_integrand_read`), no integral.
+use holon_unify::lorentz3::{beat_list, pol_integrand_read, FieldL, ReadOn};
+fn main() {
+    let list = beat_list();
+    let h: f64 = std::env::args().nth(1).map(|s| s.parse().unwrap()).unwrap_or(0.005);
+    let rd = ReadOn { delta: 1.5 * h, h };
+    let off = ReadOn { delta: 0.0, h };
+    let f = |fl: FieldL, q: f64, k: [f64; 3], r: &ReadOn| pol_integrand_read(&list, fl, [q, 0.0, 0.0], k, r);
+    let d = |fl: FieldL, q: f64, k: [f64; 3], r: &ReadOn| {
+        let (a, b, c) = (f(fl, q, k, r), f(fl, -q, k, r), f(fl, 0.0, k, r));
+        [0.5 * (a[0] + b[0]) - c[0], 0.5 * (a[1] + b[1]) - c[1]]
+    };
+    let hyp = |v: [f64; 2]| (v[0] * v[0] + v[1] * v[1]).sqrt();
+    println!("h = {h}, delta = {}", rd.delta);
+    let ks = [[0.37, -1.91, 0.83], [-2.2, 0.4, 1.3], [1.1, 2.3, -2.9], [0.6, 0.2, -0.45]];
+    for (name, fl) in [("scalar", FieldL::Phi), ("link A_1 (across q)", FieldL::A(1))] {
+        println!("{name}: generic k: |f(k;0)| read on / off, then |D|/q^2 at q = 1.25e-3, 3.125e-4, 7.8125e-5 read on, and at 1.25e-3 read off");
+        for k in ks {
+            let qs = [1.25e-3, 3.125e-4, 7.8125e-5];
+            let r: Vec<String> = qs.iter().map(|&q| format!("{:.5e}", hyp(d(fl, q, k, &rd)) / (q * q))).collect();
+            println!("  |f0| {:.2e} / {:.2e}   D/q^2: {}   off: {:.5e}", hyp(f(fl, 0.0, k, &rd)), hyp(f(fl, 0.0, k, &off)), r.join("  "), hyp(d(fl, 1.25e-3, k, &off)) / (1.25e-3 * 1.25e-3));
+        }
+    }
+    let th = 0.6662394324925153f64;
+    let dir = [0.48, -0.6, 0.64];
+    for (name, c) in [("origin", [0.0, 0.0, 0.0]), ("(pi/3, 0, 0)", [std::f64::consts::PI / 3.0, 0.0, 0.0]), ("off-axis theta", [-th, -th, -th])] {
+        for q in [1.25e-3, 7.8125e-5] {
+            println!("scalar, node {name}, q = {q}: r, |D|/q^2 read on (re, im), |D|/q^2 read off, |D| r^3/q^2 on");
+            let mut r = 0.3f64;
+            while r > 2e-6 {
+                let k = [c[0] + r * dir[0], c[1] + r * dir[1], c[2] + r * dir[2]];
+                let on = d(FieldL::Phi, q, k, &rd);
+                let of = d(FieldL::Phi, q, k, &off);
+                println!("  r={:.1e}  on ({:+.3e}, {:+.3e})  off {:.3e}  on r^3 {:.3e}", r, on[0] / (q * q), on[1] / (q * q), hyp(of) / (q * q), hyp(on) * r * r * r / (q * q));
+                r /= 3.1622776601683795;
+            }
+        }
+    }
+}

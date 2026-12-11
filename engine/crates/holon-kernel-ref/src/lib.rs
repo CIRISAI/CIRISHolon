@@ -16,6 +16,8 @@ pub mod bk_trig;
 pub mod barrington4k;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod barrington5k;
+/// The CELL tier's referee (`kernel/SPEC_CELL.md`): the entropy of a cut of a walk's filled band.
+pub mod cell;
 pub mod coarse;
 pub mod exact;
 pub mod exact3;

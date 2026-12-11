@@ -1,0 +1,113 @@
+# Pointwise values of the kernel's integrand on beat_list, no integral, 2026-12-11 (the lead session's probes: lines, kinks, the angular shape at each node, the ridges)
+## |D|/q^2 along 3 lines, q = 0.1 and 0.0125, beat (list 0) and frame (list 4), scalar
+list 0 field 0 q=0.1 line [0.37,-1.91,0.83]: median 1.01e+0 p90 8.41e+0 p99 1.08e+1 max 1.08e+1; peaks>5med: 1; top: 1.08e+1@s=1.322 w=0.8325
+list 0 field 0 q=0.1 line [-2.2,0.4,1.3]: median 4.60e-1 p90 3.41e+0 p99 4.83e+0 max 4.85e+0; peaks>5med: 1; top: 4.85e+0@s=0.737 w=0.7517
+list 0 field 0 q=0.1 line [1.1,2.3,-2.9]: median 1.17e+0 p90 1.13e+1 p99 2.72e+1 max 2.75e+1; peaks>5med: 2; top: 2.75e+1@s=1.566 w=0.4292  8.92e+0@s=4.355 w=0.5350
+list 0 field 0 q=0.0125 line [0.37,-1.91,0.83]: median 1.01e+0 p90 8.55e+0 p99 1.11e+1 max 1.12e+1; peaks>5med: 1; top: 1.12e+1@s=1.317 w=0.8125
+list 0 field 0 q=0.0125 line [-2.2,0.4,1.3]: median 4.56e-1 p90 3.44e+0 p99 4.89e+0 max 4.91e+0; peaks>5med: 1; top: 4.91e+0@s=0.741 w=0.7450
+list 0 field 0 q=0.0125 line [1.1,2.3,-2.9]: median 1.12e+0 p90 1.11e+1 p99 2.64e+1 max 2.67e+1; peaks>5med: 2; top: 2.67e+1@s=1.577 w=0.4325  9.08e+0@s=4.365 w=0.5100
+list 4 field 0 q=0.1 line [0.37,-1.91,0.83]: median 3.71e-5 p90 5.72e-4 p99 1.92e-3 max 2.42e-3; peaks>5med: 1; top: 5.94e-4@s=2.730 w=0.9858
+list 4 field 0 q=0.1 line [-2.2,0.4,1.3]: median 6.90e-5 p90 8.10e-4 p99 9.76e-4 max 1.18e-3; peaks>5med: 2; top: 9.76e-4@s=0.233 w=0.6217  5.69e-4@s=1.956 w=0.6692
+list 4 field 0 q=0.1 line [1.1,2.3,-2.9]: median 3.19e-6 p90 1.05e-3 p99 4.35e-3 max 4.79e-3; peaks>5med: 0; top: 
+list 4 field 0 q=0.0125 line [0.37,-1.91,0.83]: median 3.68e-5 p90 5.75e-4 p99 1.93e-3 max 2.43e-3; peaks>5med: 1; top: 5.98e-4@s=2.730 w=0.9842
+list 4 field 0 q=0.0125 line [-2.2,0.4,1.3]: median 5.02e-5 p90 7.93e-4 p99 9.63e-4 max 1.12e-3; peaks>5med: 2; top: 9.63e-4@s=0.231 w=0.6200  5.01e-4@s=1.937 w=0.6542
+list 4 field 0 q=0.0125 line [1.1,2.3,-2.9]: median 2.56e-6 p90 1.01e-3 p99 4.18e-3 max 4.60e-3; peaks>5med: 0; top: 
+## second differences along 4 lines (a kink or a jump stands out)
+list 0 field 0 q=0.1 line [0.37,-1.91,0.83] comp ReD/q2: max|v| 1.08e+1  |d1| med 6.09e-4 max 5.60e-3  |d2| med 7.97e-7 max 7.93e-6  spikes(>50 med): 0  first: 
+list 0 field 0 q=0.1 line [0.37,-1.91,0.83] comp Re f(q): max|v| 1.08e-1  |d1| med 6.09e-6 max 5.60e-5  |d2| med 7.97e-9 max 7.93e-8  spikes(>50 med): 0  first: 
+list 0 field 0 q=0.1 line [0.37,-1.91,0.83] comp Re f(0): max|v| 7.55e-15  |d1| med 1.33e-15 max 1.15e-14  |d2| med 2.66e-15 max 1.95e-14  spikes(>50 med): 0  first: 
+list 0 field 0 q=0.1 line [-2.2,0.4,1.3] comp ReD/q2: max|v| 4.85e+0  |d1| med 2.70e-4 max 2.88e-3  |d2| med 2.14e-7 max 5.70e-6  spikes(>50 med): 0  first: 
+list 0 field 0 q=0.1 line [-2.2,0.4,1.3] comp Re f(q): max|v| 4.85e-2  |d1| med 2.70e-6 max 2.88e-5  |d2| med 2.14e-9 max 5.70e-8  spikes(>50 med): 0  first: 
+list 0 field 0 q=0.1 line [-2.2,0.4,1.3] comp Re f(0): max|v| 7.55e-15  |d1| med 1.33e-15 max 1.07e-14  |d2| med 2.22e-15 max 1.91e-14  spikes(>50 med): 0  first: 
+list 0 field 0 q=0.1 line [1.1,2.3,-2.9] comp ReD/q2: max|v| 2.75e+1  |d1| med 7.88e-4 max 2.84e-2  |d2| med 8.57e-7 max 9.20e-5  spikes(>50 med): 28  first: 9.2e-5@1.554 9.2e-5@1.547 9.2e-5@1.560 9.1e-5@1.566
+list 0 field 0 q=0.1 line [1.1,2.3,-2.9] comp Re f(q): max|v| 2.75e-1  |d1| med 7.88e-6 max 2.84e-4  |d2| med 8.57e-9 max 9.20e-7  spikes(>50 med): 28  first: 9.2e-7@1.554 9.2e-7@1.547 9.2e-7@1.560 9.1e-7@1.566
+list 0 field 0 q=0.1 line [1.1,2.3,-2.9] comp Re f(0): max|v| 7.55e-15  |d1| med 1.33e-15 max 1.07e-14  |d2| med 2.22e-15 max 2.09e-14  spikes(>50 med): 0  first: 
+list 0 field 0 q=0.1 line [-3,-0.7,2.2] comp ReD/q2: max|v| 4.24e+1  |d1| med 4.62e-4 max 4.72e-2  |d2| med 3.55e-7 max 1.51e-4  spikes(>50 med): 40+  first: 1.5e-4@2.510 1.5e-4@2.516 1.5e-4@2.503 1.5e-4@2.522
+list 0 field 0 q=0.1 line [-3,-0.7,2.2] comp Re f(q): max|v| 4.24e-1  |d1| med 4.62e-6 max 4.72e-4  |d2| med 3.55e-9 max 1.51e-6  spikes(>50 med): 40+  first: 1.5e-6@2.510 1.5e-6@2.516 1.5e-6@2.503 1.5e-6@2.522
+list 0 field 0 q=0.1 line [-3,-0.7,2.2] comp Re f(0): max|v| 7.99e-15  |d1| med 1.33e-15 max 9.77e-15  |d2| med 2.22e-15 max 1.78e-14  spikes(>50 med): 0  first: 
+## the angular shape of |D| r^3 / q^2 on the cube r = 0.1 about each node, q = 0.0125
+node  0 (0.000,0.000,0.000): |D|r^3/q^2 mean 2.30e-1 max 6.97e-1 max/mean 3.0 sharpest step/max 0.10
+node  1 (1.047,0.000,0.000): |D|r^3/q^2 mean 1.43e+1 max 3.83e+2 max/mean 26.7 sharpest step/max 0.56
+node  2 (-1.047,0.000,0.000): |D|r^3/q^2 mean 1.43e+1 max 3.83e+2 max/mean 26.7 sharpest step/max 0.56
+node  3 (2.094,0.000,0.000): |D|r^3/q^2 mean 1.94e+0 max 3.78e+1 max/mean 19.5 sharpest step/max 0.32
+node  4 (-2.094,0.000,0.000): |D|r^3/q^2 mean 1.94e+0 max 3.78e+1 max/mean 19.5 sharpest step/max 0.32
+node  5 (0.000,1.047,0.000): |D|r^3/q^2 mean 5.58e-1 max 2.93e+1 max/mean 52.4 sharpest step/max 0.76
+node  6 (0.000,-1.047,0.000): |D|r^3/q^2 mean 5.58e-1 max 2.93e+1 max/mean 52.4 sharpest step/max 0.76
+node  7 (0.000,2.094,0.000): |D|r^3/q^2 mean 5.12e-1 max 1.12e+1 max/mean 21.8 sharpest step/max 0.27
+node  8 (0.000,-2.094,0.000): |D|r^3/q^2 mean 5.12e-1 max 1.12e+1 max/mean 21.8 sharpest step/max 0.27
+node  9 (0.000,0.000,1.047): |D|r^3/q^2 mean 5.55e-1 max 2.92e+1 max/mean 52.6 sharpest step/max 0.76
+node 10 (0.000,0.000,-1.047): |D|r^3/q^2 mean 5.55e-1 max 2.92e+1 max/mean 52.6 sharpest step/max 0.76
+node 11 (0.000,0.000,2.094): |D|r^3/q^2 mean 5.12e-1 max 1.11e+1 max/mean 21.8 sharpest step/max 0.27
+node 12 (0.000,0.000,-2.094): |D|r^3/q^2 mean 5.12e-1 max 1.11e+1 max/mean 21.8 sharpest step/max 0.27
+node 13 (3.142,0.000,0.000): |D|r^3/q^2 mean 2.15e+0 max 1.75e+1 max/mean 8.1 sharpest step/max 0.25
+node 14 (0.000,3.142,0.000): |D|r^3/q^2 mean 2.54e-1 max 2.23e+0 max/mean 8.8 sharpest step/max 0.20
+node 15 (3.142,3.142,0.000): |D|r^3/q^2 mean 7.32e-1 max 2.17e+0 max/mean 3.0 sharpest step/max 0.10
+node 16 (0.000,0.000,3.142): |D|r^3/q^2 mean 2.44e-1 max 2.22e+0 max/mean 9.1 sharpest step/max 0.20
+node 17 (3.142,0.000,3.142): |D|r^3/q^2 mean 7.34e-1 max 2.18e+0 max/mean 3.0 sharpest step/max 0.10
+node 18 (0.000,3.142,3.142): |D|r^3/q^2 mean 7.43e-1 max 2.20e+0 max/mean 3.0 sharpest step/max 0.10
+node 19 (3.142,3.142,3.142): |D|r^3/q^2 mean 7.94e-1 max 2.25e+0 max/mean 2.8 sharpest step/max 0.10
+node 20 (-1.571,-1.571,-1.571): |D|r^3/q^2 mean 7.56e-1 max 2.20e+0 max/mean 2.9 sharpest step/max 0.10
+node 21 (1.571,-1.571,-1.571): |D|r^3/q^2 mean 7.56e-1 max 2.20e+0 max/mean 2.9 sharpest step/max 0.10
+node 22 (-1.571,1.571,-1.571): |D|r^3/q^2 mean 7.56e-1 max 2.20e+0 max/mean 2.9 sharpest step/max 0.10
+node 23 (1.571,1.571,-1.571): |D|r^3/q^2 mean 7.56e-1 max 2.20e+0 max/mean 2.9 sharpest step/max 0.10
+node 24 (-1.571,-1.571,1.571): |D|r^3/q^2 mean 7.56e-1 max 2.20e+0 max/mean 2.9 sharpest step/max 0.10
+node 25 (1.571,-1.571,1.571): |D|r^3/q^2 mean 7.56e-1 max 2.20e+0 max/mean 2.9 sharpest step/max 0.10
+node 26 (-1.571,1.571,1.571): |D|r^3/q^2 mean 7.56e-1 max 2.20e+0 max/mean 2.9 sharpest step/max 0.10
+node 27 (1.571,1.571,1.571): |D|r^3/q^2 mean 7.56e-1 max 2.20e+0 max/mean 2.9 sharpest step/max 0.10
+node 28 (-0.666,-0.666,-0.666): |D|r^3/q^2 mean 5.31e+0 max 7.47e+1 max/mean 14.1 sharpest step/max 0.27
+node 29 (0.666,0.666,-0.666): |D|r^3/q^2 mean 5.31e+0 max 7.47e+1 max/mean 14.1 sharpest step/max 0.27
+node 30 (0.666,-0.666,0.666): |D|r^3/q^2 mean 5.31e+0 max 7.47e+1 max/mean 14.1 sharpest step/max 0.27
+node 31 (-0.666,0.666,0.666): |D|r^3/q^2 mean 5.31e+0 max 7.47e+1 max/mean 14.1 sharpest step/max 0.27
+node 32 (-2.475,-2.475,-2.475): |D|r^3/q^2 mean 7.86e-1 max 3.90e+0 max/mean 5.0 sharpest step/max 0.13
+node 33 (2.475,2.475,-2.475): |D|r^3/q^2 mean 7.86e-1 max 3.90e+0 max/mean 5.0 sharpest step/max 0.13
+node 34 (2.475,-2.475,2.475): |D|r^3/q^2 mean 7.86e-1 max 3.90e+0 max/mean 5.0 sharpest step/max 0.13
+node 35 (-2.475,2.475,2.475): |D|r^3/q^2 mean 7.86e-1 max 3.90e+0 max/mean 5.0 sharpest step/max 0.13
+## where the ridge sits on the faces
+node 1 (1.047,0.000,0.000):
+  face +x: max 4.38e-2 at (al,be)=(-1.000,-1.000), share of face above half max 0.1706
+  face +y: max 3.85e+2 at (al,be)=(-0.863,0.000), share of face above half max 0.0367
+  face +z: max 3.85e+2 at (al,be)=(0.000,-0.863), share of face above half max 0.0367
+node 3 (2.094,0.000,0.000):
+  face +x: max 1.23e-1 at (al,be)=(-0.563,1.000), share of face above half max 0.4613
+  face +y: max 3.81e+1 at (al,be)=(0.863,0.000), share of face above half max 0.0403
+  face +z: max 3.81e+1 at (al,be)=(0.000,0.863), share of face above half max 0.0403
+node 5 (0.000,1.047,0.000):
+  face +x: max 3.36e+1 at (al,be)=(-0.050,-0.950), share of face above half max 0.0092
+  face +y: max 2.46e-2 at (al,be)=(0.000,0.000), share of face above half max 1.0000
+  face +z: max 3.70e+1 at (al,be)=(-0.887,-0.050), share of face above half max 0.0116
+node 7 (0.000,2.094,0.000):
+  face +x: max 9.87e+0 at (al,be)=(0.000,0.950), share of face above half max 0.0269
+  face +y: max 1.95e-1 at (al,be)=(0.000,0.000), share of face above half max 0.8198
+  face +z: max 1.13e+1 at (al,be)=(0.863,0.000), share of face above half max 0.0360
+node 13 (3.142,0.000,0.000):
+  face +x: max 1.21e-1 at (al,be)=(-1.000,-1.000), share of face above half max 0.2711
+  face +y: max 1.75e+1 at (al,be)=(0.000,0.000), share of face above half max 0.1358
+  face +z: max 1.75e+1 at (al,be)=(0.000,0.000), share of face above half max 0.1358
+node 28 (-0.666,-0.666,-0.666):
+  face +x: max 2.51e+1 at (al,be)=(-0.425,-0.412), share of face above half max 0.1173
+  face +y: max 5.00e+1 at (al,be)=(0.000,-0.775), share of face above half max 0.1190
+  face +z: max 5.00e+1 at (al,be)=(-0.762,-0.012), share of face above half max 0.1191
+## local maxima of |f|/q^2 in the cube of half-width 0.5 about two on-axis nodes, each climbed by a pattern search
+node (1.0472,0.0000,0.0000) R=0.5 h=0.0125: median 1.68e+0 p99 1.74e+4 max 1.54e+6
+  peak 1.54e+6 at d=(0.000,0.000,0.000) -> polished 1.536e+6 at d=(-0.00311,0.00000,0.00000) |d|=0.0031
+  peak 2.32e+4 at d=(-0.113,-0.425,0.425) -> polished 1.536e+6 at d=(-0.00599,-0.00000,0.00000) |d|=0.0060
+  peak 2.32e+4 at d=(-0.113,0.425,-0.425) -> polished 1.536e+6 at d=(-0.00599,0.00000,-0.00000) |d|=0.0060
+  peak 2.23e+4 at d=(-0.125,-0.450,0.438) -> polished 1.536e+6 at d=(-0.00599,-0.00000,0.00000) |d|=0.0060
+  peak 2.23e+4 at d=(-0.125,0.450,-0.438) -> polished 1.536e+6 at d=(-0.00599,0.00000,-0.00000) |d|=0.0060
+  peak 2.20e+4 at d=(-0.138,-0.463,0.463) -> polished 1.536e+6 at d=(-0.00600,-0.00000,0.00000) |d|=0.0060
+  peak 2.20e+4 at d=(-0.138,0.463,-0.463) -> polished 1.536e+6 at d=(-0.00600,0.00000,-0.00000) |d|=0.0060
+node (0.0000,1.0472,0.0000) R=0.5 h=0.0125: median 2.43e+0 p99 1.08e+3 max 9.21e+6
+  peak 9.21e+6 at d=(0.000,0.000,0.000) -> polished 9.395e+6 at d=(0.00000,-0.00000,0.00000) |d|=0.0000
+  peak 4.12e+3 at d=(0.250,-0.038,-0.238) -> polished 9.395e+6 at d=(0.00000,-0.00000,-0.00000) |d|=0.0000
+  peak 4.12e+3 at d=(-0.250,-0.038,0.238) -> polished 9.395e+6 at d=(-0.00000,-0.00000,0.00000) |d|=0.0000
+  peak 3.39e+3 at d=(-0.288,-0.050,0.288) -> polished 9.395e+6 at d=(-0.00000,-0.00000,0.00000) |d|=0.0000
+  peak 3.39e+3 at d=(0.288,-0.050,-0.288) -> polished 9.395e+6 at d=(0.00000,-0.00000,-0.00000) |d|=0.0000
+  peak 3.18e+3 at d=(-0.413,-0.100,0.388) -> polished 3.809e+6 at d=(-0.65375,-0.38096,0.66624) |d|=1.0082
+  peak 3.18e+3 at d=(0.413,-0.100,-0.388) -> polished 3.809e+6 at d=(0.65375,-0.38096,-0.66624) |d|=1.0082
+  peak 3.12e+3 at d=(-0.325,-0.063,0.313) -> polished 9.396e+6 at d=(0.00000,-0.00000,-0.00000) |d|=0.0000
+  peak 3.12e+3 at d=(0.325,-0.063,-0.313) -> polished 9.396e+6 at d=(-0.00000,-0.00000,0.00000) |d|=0.0000
+  peak 3.06e+3 at d=(0.388,-0.088,-0.375) -> polished 3.809e+6 at d=(0.65375,-0.38096,-0.66624) |d|=1.0082
+  peak 3.06e+3 at d=(-0.388,-0.088,0.375) -> polished 3.809e+6 at d=(-0.65375,-0.38096,0.66624) |d|=1.0082
+  peak 3.02e+3 at d=(0.363,-0.075,-0.338) -> polished 9.395e+6 at d=(0.00000,-0.00000,-0.00000) |d|=0.0000
+  peak 3.02e+3 at d=(-0.363,-0.075,0.338) -> polished 9.395e+6 at d=(-0.00000,-0.00000,0.00000) |d|=0.0000
+  peak 2.89e+0 at d=(0.000,-0.413,0.000) -> polished 2.888e+0 at d=(0.00000,-0.40751,-0.00000) |d|=0.4075

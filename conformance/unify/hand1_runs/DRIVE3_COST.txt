@@ -1,0 +1,21 @@
+# hand1_drive3_ref (the twin of amendment 4, three kernel calls a point for every field) on beat_list (list 0), --cost-only (values hidden), 16 threads, cap 2e9 rule points, 2026-12-11
+OK list=0 field=0 axis=0 q=0.0125 tol=3.515625e-7 plants=0 threads=16 re_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN evals=361996288 kcalls=1066428576 boxes=5656192 capped=0 ext_evals=141443072 ext_boxes=2210048 ext_capped=0 cube_evals=12175360 cube_boxes=190240 cube_capped=0 shell_evals=208377856 shell_boxes=3255904 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=9 drop=none secs=590.813
+OK list=0 field=0 axis=0 q=0.1 tol=2.25e-5 plants=0 threads=16 re_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN evals=173348864 kcalls=500070420 boxes=2708576 capped=0 ext_evals=99123200 ext_boxes=1548800 ext_capped=0 cube_evals=12175360 cube_boxes=190240 cube_capped=0 shell_evals=62050304 shell_boxes=969536 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=6 drop=none secs=286.459
+# the same at q = 0.1 with HAND1_SHELL_STATS (rule points by octave, by pyramid, by node; the costliest exterior top boxes)
+stats by_octave [22599680, 30939136, 6395904, 1120256, 497664, 497664]
+stats by_pyramid [20248576, 20248576, 5396480, 5396480, 5380096, 5380096]
+stats ext_top10 [(5374528, 355), (5374528, 348), (5374528, 164), (5374528, 155), (4796992, 299), (4796992, 276), (4796992, 236), (4796992, 211), (4776512, 290), (4776512, 285)]
+stats ext_top_hist(log8 of boxes) [248, 44, 12, 184, 12, 12, 0, 0]
+node 0 shell 279552 ; node 1 shell 4121600 ; node 2 shell 4121600 ; node 3 shell 631808 ; node 4 shell 631808 ; node 5 shell 9135104 ; 
+node 6 shell 9135104 ; node 7 shell 705536 ; node 8 shell 705536 ; node 9 shell 9143296 ; node 10 shell 9143296 ; node 11 shell 705536 ; 
+node 12 shell 705536 ; node 13 shell 721920 ; node 14 shell 721920 ; node 15 shell 345088 ; node 16 shell 574464 ; node 17 shell 345088 ; 
+node 18 shell 345088 ; node 19 shell 443392 ; node 20 shell 390144 ; node 21 shell 398336 ; node 22 shell 398336 ; node 23 shell 390144 ; 
+node 24 shell 398336 ; node 25 shell 390144 ; node 26 shell 390144 ; node 27 shell 398336 ; node 28 shell 1074176 ; node 29 shell 484352 ; 
+node 30 shell 1074176 ; node 31 shell 484352 ; node 32 shell 1074176 ; node 33 shell 484352 ; node 34 shell 1074176 ; node 35 shell 484352 ; 
+# the same with --abig 0.45
+stats by_octave [24090624, 31496192, 9902080, 1513472, 497664, 497664, 276480]
+stats by_pyramid [21457920, 21457920, 6368256, 6368256, 6310912, 6310912]
+OK list=0 field=0 axis=0 q=0.1 tol=2.25e-5 plants=0 threads=16 re_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN evals=180129792 kcalls=511398744 boxes=2814528 capped=0 ext_evals=99680256 ext_boxes=1557504 ext_capped=0 cube_evals=12175360 cube_boxes=190240 cube_capped=0 shell_evals=68274176 shell_boxes=1066784 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.45 octaves=7 drop=none secs=291.274
+# mode --i0, the link A_2 (field 2) on beat_list (run beside the stage-1 chain, so its seconds are not a rate)
+OK list=0 field=2 axis=0 q=0 tol=5.9e-7 plants=0 threads=16 re_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN evals=576067584 kcalls=576067584 boxes=9001056 capped=0 ext_evals=537378816 ext_boxes=8396544 ext_capped=0 cube_evals=38688768 cube_boxes=604512 cube_capped=0 shell_evals=0 shell_boxes=0 shell_capped=0 centres=36 nested=0 i0_mode=1 amax=0.25 abig=0.3 octaves=0 drop=none secs=1610.302
+# the GPU's native point (hand1/kernel-lane, build_hand1/hand1_gpu), 2,000,000 points of beat_list at q = 0.0125, scalar then link A_2, block sizes 256 and 64: secs_kernel 0.3460 0.2831 0.3652 0.3818

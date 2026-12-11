@@ -75,17 +75,22 @@ kernel's translation, joined by digest. Rust is the referee.
   chain lengths the run uses; 0 imports.
 - **G2, CELL1 again.** On the frame's walk at `G = 256`, `Lfac = 16`, `Lcap = 96`: the three axis values within
   `2e-5` of `0.193870`, `0.388739`, `0.720300`.
-- **G3, the chains.** CELL1's P1 and P2 on the tier: the critical chain's `S(2L) - S(L) = (1/3) ln 2` within `1e-2`
-  at `L = 32, 64, 128`; the dimer's cut `ln 2` and `0` within `1e-10`.
+- **G3, the chains.** CELL1's P1 and P2 on the tier, from tables the host writes with the kernel's own sine and
+  cosine: the critical chain's `S(2L) - S(L) = (1/3) ln 2` within `1e-2` at `L = 24, 48, 96` (the tier holds chains
+  to 192 sites; the table holds the chain beside its complement, twice the entropy, halved by the gate); the dimer's
+  cut `ln 2` and `0` within `1e-10`.
 - **G4, the beat is three frames.** `B`'s quaternion equals the product of the three frames' at 200 fixed points
   within `1e-12`, each frame's `cos(omega)` equals the product of its three cosines within `1e-12`
   (`StraightLine.wave_frame_re`), and `b0^2 + |b|^2 = 1` within `1e-12`.
 - **G5, the cones.** The referee's search (a grid of starts and Newton's method, as BEAT-CYCLE-1's) returns 36
   simple nodes for the beat, the set of `BEAT_CYCLE1_RESULTS.md`, and 8 for the frame.
-- **G6, convergence.** CELL1's rule: successive doublings of `G`, `Lcap` and `Lfac` agree within `1e-3` relative for
-  every reported `k`. The stated precision `p` is the largest last difference.
+- **G6, convergence.** CELL1's rule, each step within `1e-3` relative: `G` at 64, 128, 256 for the nine values
+  (`Lfac = 16`, `Lcap = 96`); `Lcap` at 48, 96, 192 and `Lfac` at 16 against 32 (at `Lcap = 192`) for the three axes
+  at the beat's start, at `G = 64`. The stated precision `p` is the largest last relative difference. The staked
+  values are those at `G = 256`, `Lfac = 16`, `Lcap = 96`, as CELL1's.
 - **G7, the screw.** Axis `a` of the beat read from its start equals axis `a + 1` of the beat read from its next
-  frame's start, for the three axes, within `2 p k_B`.
+  frame's start, and so on to the third, for the three axes, within `2 p k_B`. Before the read the same identity is
+  held chain by chain: 48 chains at `Lcap = 24`, within `1e-9`.
 
 ## 4. Plants (each must turn its gate or line red)
 
@@ -95,8 +100,9 @@ kernel's translation, joined by digest. Rust is the referee.
 - **P4:** the beat built with its second frame's directions not turned. G4 must fail.
 - **P5:** the cone search with its tolerance at `1e-2`. G5 must fail (a count above 36) or be reported equal with
   the reason; if equal the gate is restated by an amendment before the read.
-- **P6:** `Lcap` held at 12. G6 must fail.
-- **P7:** the beat read from its next frame's start built with the axes not cycled. G7 must fail.
+- **P6:** `Lcap` at 12 in place of 48 in the convergence steps. G6 must fail.
+- **P7:** the beat read from its next frame's start replaced by the frame taken three times, the axes not cycled.
+  G7 must fail, chain by chain and on the read.
 - **P8:** axis 1's value on the beat replaced by the frame's. Line A must read NOT ALIKE.
 
 ## 5. Forecast, before the run
@@ -117,7 +123,7 @@ read, so a ONE on one arm is one outcome in four tries at a bar of a part in a t
 | **E, one walk on the step** | E0: as A0. E1 ONE: `abs(k_B - 9/4) <= 9/4 x max(1e-3, 2 p)`. E2 WIDER: above. E3 NARROWER: below |
 
 Reported whatever fires: the nine `k`, `N_B`, `w_B`, each arm's `k` and cell, the frame's values beside them, and
-the read from each of the fifteen sub-step starts.
+the read from each of the fifteen sub-step starts at `G = 64`.
 
 ## 7. What each outcome states, and what none does
 

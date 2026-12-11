@@ -1,0 +1,21 @@
+# Gate G-D3 (engine/kernel/SPEC_HAND1_DRIVE_AMEND5.md section 3), node engine/kernel/gate_hand1_drive3.mjs --threads 8 --stage1 conformance/unify/hand1_runs/stage1_d2_list0_trans.txt --beat-i0 conformance/unify/hand1_runs/stage1_d3_i0.txt, 2026-12-11
+frame_list I0(C) = (re 2.176357513e-17, im 5.000000000e-1), 128856064 points, capped 0; I0(0) = (re 4.643641995e-18, im -2.684585866e-18), 128069632 points, capped 0
+PASS G-D3 twin (i) --i0, field 2, plants 1: driver 1t, driver 4t, twin 1t, twin 4t equal on every bit pattern and count; re_bits 0x3c797a8ce204c380 im_bits 0x3fe00000002a7f8c evals 9318400 kcalls 9318400 nested 0
+PASS G-D3 twin (ii) field 0, q = 0.05, plants 0: driver 1t, driver 4t, twin 1t, twin 4t equal on every bit pattern and count; re_bits 0x3c87dec34269a5d3 im_bits 0x3c3a7c3bf8e47ca2 evals 8216576 kcalls 7352000 nested 1
+PASS G-D3 twin (iii) C, q = 0.05: driver 1t, driver 4t, twin 1t, twin 4t equal on every bit pattern and count; re_bits 0x3c782e3b02e5e5f0 im_bits 0x3fe000000000920a evals 9003008 kcalls 24857664 nested 1
+PASS G-D3 twin (iv) field 2, plants 0, q = 0.05: driver 1t, driver 4t, twin 1t, twin 4t equal on every bit pattern and count; re_bits 0x3c5430807ca8647a im_bits 0xbc310b43ce0fc130 evals 9003008 kcalls 24857664 nested 1
+PASS G-D3 twin (v) C, q = 0.4: driver 1t, driver 4t, twin 1t, twin 4t equal on every bit pattern and count; re_bits 0x3c793a90331514de im_bits 0x3fe000000000920a evals 4296704 kcalls 12890112 nested 0
+PASS G-D3a zero by T1 (ii): |E2| = 4.141e-17 (bar 1e-12)
+PASS G-D3a zero by T1 (iv): |E2| = 4.378e-18 (bar 1e-12)
+PASS G-D3b C at q = 0.4, tol = 4.800000e-4: third (re 2.188246356e-17, im 5.000000000e-1) (4296704 points, capped 0); third - second 1.200e-10, third - plain 8.514e-13, second - plain 1.191e-10; capped boxes second 0, plain 0
+PASS G-D3b C at q = 0.05, tol = 7.500000e-6: third (re 2.097331678e-17, im 5.000000000e-1) (9003008 points, capped 0); third - second 7.325e-13, third - plain 8.489e-13, second - plain 1.164e-13; capped boxes second 0, plain 256
+PASS G-D3b C at q = 0.0125, tol = 4.687500e-7: third (re 2.218667806e-17, im 5.000000000e-1) (9224192 points, capped 0); third - second 2.456e-12, third - plain 5.755e-12, second - plain 3.299e-12; capped boxes second 0, plain 640
+PASS G-D3b C at q = 0.05, the long tolerance 7.5e-8: third (re 2.034390748e-17, im 5.000000000e-1) (29974528 points, capped 0); third - second 2.536e-12 = 0.000 tol; second: 125669376 points, capped 0
+PASS G-D3c --abig 0.3 against 0.24: difference 1.678e-19 (tol 7.500000e-6); points 9003008 and 17653760
+PASS P-D3 plant convicted: shell 0 dropped misses the second driver's value by 5.389e-5 = 718.5 tol (bar: more than 10 tol)
+PASS P-D3b plant convicted: I0 left out misses the second driver's value by 5.000e-1 = 6.67e+6 tol (bar: more than 10 tol)
+beat_list I0 of A_2: 2373752832 points, capped 0 (value in ../conformance/unify/hand1_runs/stage1_d3_i0.txt, not printed)
+PASS G-D3d the beat, scalar field, q = 0.1: |E2(third) - E2(second)| = 3.764e-8 = 0.0013 tol; points third 157489152 (kernel calls 151144396, capped 0), second 266160128
+PASS G-D3d the beat, link A_2, q = 0.1: |E2(third) - E2(second)| = 3.494e-8 = 0.0012 tol; points third 162224128 (kernel calls 472322316, capped 0), second 173459456
+PASS P-D3d plant convicted: shell 1 dropped on the beat differs from the second driver by 3.236e-3 = 107.9 tol (bar: more than tol, G-D3d's own)
+GATE G-D3: GREEN

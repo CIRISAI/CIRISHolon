@@ -7,6 +7,8 @@
 # HAND1_DRIVER names the driver in the kernel directory: hand1_drive.mjs (the plain octree, the default) or
 # hand1_drive2.mjs (the exterior and the cubes, SPEC_HAND1_DRIVE_AMEND3.md). Every run carries an evaluation cap
 # (HAND1_MAX_EVALS) and a wall-clock limit (HAND1_TIMEOUT seconds), as SPEC_HAND1_DRIVE_AMEND1.md requires.
+# HAND1_QS (optional) keeps only the q in its space-separated list; the others are left for a later call.
+# HAND1_SCHED (optional) is a command prefix every integral is run under (the machine's job scheduler).
 set -u
 K="${HAND1_KERNEL_DIR:?set HAND1_KERNEL_DIR to the engine/kernel directory of the certified kernel}"
 T="${HAND1_THREADS:-16}"
@@ -19,7 +21,8 @@ touch "$out"
 run() { # field axis q tol
   local key="list=$list field=$1 axis=$2 q=$3 tol=$4 plants=$plants "
   grep -q -F "$key" "$out" && return 0
-  timeout "$LIMIT" nice -n 19 node "$K/$D" "$list" "$1" "$2" "$3" "$4" "$plants" "$T" "$CAP" >> "$out" 2>&1 \
+  case " ${HAND1_QS:-$3} " in *" $3 "*) ;; *) return 0;; esac
+  ${HAND1_SCHED:-} timeout "$LIMIT" nice -n 19 node "$K/$D" "$list" "$1" "$2" "$3" "$4" "$plants" "$T" "$CAP" >> "$out" 2>&1 \
     || echo "FAILED rc=$? $key" >> "$out"
 }
 tol() { node -e "console.log(($1*$2*$2*$3).toExponential(6))"; }
@@ -39,4 +42,4 @@ elif [ "$set_" = long ]; then
     for a in 0 1 2; do run $((a+1)) "$a" "$q" "$t"; done
   done
 fi
-echo "DONE list=$list set=$set_ plants=$plants" >> "$out"
+echo "DONE list=$list set=$set_ plants=$plants qs=${HAND1_QS:-all} driver=$D" >> "$out"

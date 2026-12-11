@@ -2,10 +2,11 @@
 
 Draft, committed alone before any code and before any number below is computed by machine. Campaign 38.
 
-`witness:` `StraightLine.lean` Step 11 (`cellWidth`, `cell_holds`: a cell `2 sqrt k` Planck lengths wide holds `k`
-nats), Step 2 (three frames to a beat; the price alike on the three directions on the beat); `ForcedThree.lean`
-(`frame_spans_three_cells`: the step is three cells); `Forced.lean` (the sixteen words); `WordCost.lean`
-(`count_when_no_share`, `spread_cost`: a closed set is counted by its words).
+witness: `StraightLine.cell_holds` (Step 11, with `cellWidth`: a cell `2 sqrt k` Planck lengths wide holds `k` nats).
+witness: `StraightLine.step2_three_frames_one_beat` (Step 2: three frames to a beat; on the beat the directions are alike in the price).
+witness: `ForcedThree.frame_spans_three_cells` (the step is three cells).
+witness: `WordCost.count_when_no_share` (a closed set is counted by its words).
+The stake reads the entropy of a cut, which none of these gives; it tests no theorem of these files.
 
 ## 0. The spine and the record, read first
 
@@ -57,7 +58,7 @@ under the count of words, and for the walk on its own fine lattice with no count
   36 cones).
 - **Arm T, the walk on its own fine lattice, no count.** The walk at mode `3 k` on the fine lattice is 27 classes of
   sites, each an exact copy of the beat's walk on a lattice of spacing three. A plane between two fine sites cuts
-  every class once, and a class has one boundary cell for every nine fine cells of the plane, so the fine lattice
+  each class once, and a class has one boundary cell for every nine fine cells of the plane, so the fine lattice
   holds `k_T = 27 k_B / 9 = 3 k_B` nats for each fine boundary cell, and the fine cell is `c_T = 2 sqrt(3 k_B)`
   Planck lengths. `c_T = 1` exactly when `k_B = 1/12`.
 - **Arm O, one walk on the step.** The beat's walk alone on the step's face: `k_O = k_B`, `c_O = 2 sqrt(k_B) / 3`.
@@ -65,7 +66,7 @@ under the count of words, and for the walk on its own fine lattice with no count
 
 ## 3. Instrument, gates and checks (a red gate means no staked read is taken)
 
-**Kernel tier.** Tier CELL: a self-contained kernel on pages of its own, 0 imports, carrying the loop tier's sine
+**Kernel tier.** Tier CELL: a self-contained kernel on pages of its own, 0 imports, carrying tier L1's sine
 and cosine, with one fragment that gives `S_cut` for a row, a start, an axis and a transverse momentum, under a
 specification committed alone before the fragment. Its referee is a Rust twin in `holon-kernel-ref`, bit for bit,
 and the twin is held to CELL1's instrument `engine/crates/holon-unify/src/cell.rs` by gate G2. The GPU form is the
@@ -105,6 +106,11 @@ kernel's translation, joined by digest. Rust is the referee.
   G7 must fail, chain by chain and on the read.
 - **P8:** axis 1's value on the beat replaced by the frame's. Line A must read NOT ALIKE.
 
+Each plant is built for this instrument, names the gate or line it must turn, and is nonzero in the sector the plant
+acts on: P1 in the eigenvalues every cut's entropy is summed from, P2 in the frame's band, P3 in the chain's count of
+cones, P4 and P7 in the beat's own program, P5 in the search's stop, P6 in the chain's length, P8 in line A's own
+three values.
+
 ## 5. Forecast, before the run
 
 No number for `k_B` is on the record and none is forecast. The targets are fixed before the read: a cell of one
@@ -135,3 +141,12 @@ the read from each of the fifteen sub-step starts at `G = 64`.
 - **A2** states that the cut's entropy depends on the axis on the beat as it does on the frame, with its sizes.
 - No outcome moves a row of the fair table by itself. The read goes to the research lead with its numbers.
 - Not read here: the bosons' own weights, borrowed from CELL1 in arm R; the entropy with the read on.
+
+misfits: M-SPINE-UNREAD (section 0: the spine gives the cell's algebra and not `k`; the stake reads `k`),
+M-VOLUME-SCALE (contacted: the grid, the chain's length and its factor are doubled under G6, and a chain's length
+follows its own gap), M-PLANT-OBS and M-PLANT-SECTOR (each plant names its gate and its sector, section 4),
+M-DEVICE-CLASS (contacted: the lines are read on the kernel's WebAssembly, bit for bit with the twin; the
+translation for the card joins by digest and reads no line here).
+
+The regime of every number read here: the filled band of the beat's walk, read from the beat's start, with the read
+off; `G = 256`, `Lfac = 16`, `Lcap = 96`.

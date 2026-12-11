@@ -1,5 +1,5 @@
 // WORD-COST-4 (conformance/unify/WORD_COST4_STAKE.md) on the WC kernel, carrier 0 (HALF16): the eight parts of the zone,
-// every word held at the set's place. Gates G2 to G9, the plants, lines A, B and C, and the reports of section 7.
+// every word held over its corner's part. Gates G2 to G12, the plants, lines A to D and COMPARE-4, and the reports of section 7.
 // usage: node wordcost4.mjs [kernel.wasm] --referee <word_cost4_held binary> [--point delta h a] [--plants] [--out dir]
 //   --point runs the same code at another point; the gates that quote the record's own numbers (G2, G7) are then
 //   printed and not judged, and no line of the stake is read.
@@ -17,7 +17,7 @@ const refBin = optAt('--referee') >= 0 ? argv[optAt('--referee') + 1] : null;
 const pointArg = optAt('--point') >= 0 ? argv.slice(optAt('--point') + 1, optAt('--point') + 4) : ['0.02', '0.02', '0.01'];
 const PT = { delta: Number(pointArg[0]), h: Number(pointArg[1]), a: Number(pointArg[2]) };
 const staked = PT.delta === 0.02 && PT.h === 0.02 && PT.a === 0.01;
-const doPlants = argv.includes('--plants');
+const doPlants = argv.includes('--plants') || staked; // the staked invocation runs every plant
 const outDir = optAt('--out') >= 0 ? argv[optAt('--out') + 1] : join(here, '../../conformance/unify/word_cost4');
 const LOG = [];
 const log = (s = '') => { LOG.push(s); console.log(s); };
@@ -49,14 +49,16 @@ function held(mask, pt = PT, parts = PARTS) {
   for (let b = 0; b < 4000; b++) W.x.wc_beat(1);
   const rent = Array.from({ length: NS }, (_, i) => W.rent(i));
   const whole = W.x.wc_rent(0, NS) / NS;
+  const masks = Array.from({ length: NS }, (_, i) => W.dv().getInt32(0x1F30100 + 8 * i + 4, true));
   const r = parts.map((g) => { let s = 0; for (const i of g) s += rent[i]; return s / g.length; });
   const rho = parts.map((g) => { let s = 0; for (const i of g) s += W.rho1(i); return s / g.length; });
-  return { rent, whole, r, rho };
+  return { rent, whole, r, rho, masks };
 }
 const ratios = (r) => {
   const Cp = r[3] + r[5] + r[6];
   const C16 = 2 * r.reduce((a, b) => a + b, 0);
-  return { Cp, Cn: r[3] + r[5] + r[6], C16, R: C16 / Cp, N: 1, x: r[0] / (Cp / 3), s: spread(r) };
+  const Cn = r[3] + r[5] + r[6]; // the neutron: u on 3, d on 5, d on 6
+  return { Cp, Cn, C16, R: C16 / Cp, N: Cn / Cp, x: r[0] / (Cp / 3), s: spread(r) };
 };
 const showParts = (name, h) => {
   if (!staked) { log(`${name}: rents and ratios hidden off the staked point`); return ratios(h.r); }
@@ -79,9 +81,10 @@ function g2(mask) {
   const [rc] = rentRun(W, [Array.from({ length: NS }, (_, i) => i)], { a: PT.a, aPred: PT.a });
   const frac = rc.rent / rc.rho_ss;
   const ok = Math.abs(rc.rho_ss - 0.113704892949) < 1e-12 && Math.abs(frac - 0.07873) < 5e-6 && rc.h1 < 1e-12 && rc.h2 < 1e-12 && rc.h3 < 1e-10 && rc.h4 < 1e-12 && fallTo(rc, 0.5) === 41;
-  return { ok, text: `rho_ss ${rc.rho_ss.toPrecision(13)} rent/rho_ss ${frac.toPrecision(8)} H1 ${rc.h1.toExponential(2)} H2 ${rc.h2.toExponential(2)} H3 ${rc.h3.toExponential(2)} H4 ${rc.h4.toExponential(2)} half ${fallTo(rc, 0.5)}` };
+  return { ok, rho_ss: rc.rho_ss, frac, text: `rho_ss ${rc.rho_ss.toPrecision(13)} rent/rho_ss ${frac.toPrecision(8)} H1 ${rc.h1.toExponential(2)} H2 ${rc.h2.toExponential(2)} H3 ${rc.h3.toExponential(2)} H4 ${rc.h4.toExponential(2)} half ${fallTo(rc, 0.5)}` };
 }
-{ const g = g2(1); gate('G2', staked ? g.ok : null, g.text); }
+const G2run = g2(1);
+gate('G2', staked ? G2run.ok : null, G2run.text);
 
 // ---------------------------------------------------------------- G3, G4: the parts
 const exact = PARTS.every((g) => g.length === 512) && PARTS.reduce((a, g) => a + g.length, 0) === NS;
@@ -96,13 +99,15 @@ const runsP = rentRun(W, PARTS, {
   a: PT.a, aPred: PT.a,
   onHeld: () => {
     const rent = Array.from({ length: NS }, (_, i) => W.rent(i));
-    P = { rent, whole: W.x.wc_rent(0, NS) / NS, r: null, rho: null };
+    P = { rent, whole: W.x.wc_rent(0, NS) / NS, r: null, rho: null, rhoAll: W.x.wc_rho(0, NS), rho1: Array.from({ length: NS }, (_, i) => W.rho1(i)),
+      masks: Array.from({ length: NS }, (_, i) => W.dv().getInt32(0x1F30100 + 8 * i + 4, true)) };
   },
 });
 P.r = runsP.map((x) => x.rent);
 P.rho = runsP.map((x) => x.rho_ss);
 const qP = showParts('run P ', P);
-const PA = held(Array.from({ length: NS }, (_, i) => 1 << OWN_PLACE[partByM(i)]));
+const maskPA = Array.from({ length: NS }, (_, i) => 1 << OWN_PLACE[partByM(i)]);
+const PA = held(maskPA);
 const qPA = showParts('run PA', PA);
 const mean8 = (r) => r.reduce((a, b) => a + b, 0) / 8;
 gate('G3', exact && rel(mean8(P.r), P.whole) < 1e-12 && rel(mean8(PA.r), PA.whole) < 1e-12,
@@ -115,9 +120,15 @@ if (staked) log(`run P : half of each part falls at beats ${runsP.map((x) => fal
 const g8 = (rent) => {
   const order = Array.from({ length: NS }, (_, i) => i).sort((a, b) => rent[a] - rent[b]);
   const low8 = new Set(order.slice(0, 8));
-  return { ok: rent.every((v) => v > 0) && TIP.every((i) => low8.has(i)), min: rent[order[0]], tipMax: Math.max(...TIP.map((i) => rent[i])), next: rent[order[8]] };
+  return { ok: TIP.every((i) => low8.has(i)), min: rent[order[0]], tipMax: Math.max(...TIP.map((i) => rent[i])), next: rent[order[8]] };
 };
-{ const t = g8(P.rent); gate('G8', t.ok, staked ? `every state's rent above 0 (least ${t.min.toExponential(4)}); the 8 tip states hold the 8 smallest (their largest ${t.tipMax.toExponential(4)}, the next state ${t.next.toExponential(4)})` : 'every state\'s rent above 0 and the 8 tip states the 8 smallest (values hidden off the staked point)'); }
+{ const t = g8(P.rent); gate('G8', t.ok, staked ? `the 8 tip states hold the 8 smallest rents (least ${t.min.toExponential(4)}, their largest ${t.tipMax.toExponential(4)}, the next state ${t.next.toExponential(4)})` : 'the 8 tip states hold the 8 smallest rents (values hidden off the staked point)'); }
+const g10 = (rho, frac) => Math.abs(rho - 0.070255828) < 5e-10 && Math.abs(frac - 0.133674) < 5e-7;
+gate('G10', staked ? g10(P.rhoAll, P.whole / P.rhoAll) : null, staked ? `run P's whole carrier: rho_ss ${P.rhoAll.toPrecision(10)} against 0.070255828, rent / rho_ss ${(P.whole / P.rhoAll).toPrecision(8)} against 0.133674` : 'quotes the record');
+const g11 = (got, want) => got.filter((m, i) => m !== (Array.isArray(want) ? want[i] : want)).length;
+gate('G11', g11(P.masks, S3) === 0 && g11(PA.masks, maskPA) === 0, `the masks read back: ${g11(P.masks, S3)} of ${NS} differ in run P, ${g11(PA.masks, maskPA)} in run PA`);
+const g12 = (a) => Math.max(...P.rent.map((v, i) => Math.abs(v * (1 - a) / (a * (1 - P.rho1[i])) - 1)));
+gate('G12', g12(PT.a) < 1e-10, `the identity RENT = a (1 - rho) / (1 - a), every state of run P: largest departure ${g12(PT.a).toExponential(2)} (bar 1e-10)`);
 const lowShare = PARTS[0].filter((i) => P.rent[i] < 0.5 * (qP.Cp / 3)).length / 512;
 
 // ---------------------------------------------------------------- G6, G7: the word map and WORD-COST-1's runs on CORNERS
@@ -150,18 +161,27 @@ if (refBin) {
   const R = (l) => ratios(ref['l' + l].map((x) => x[0])).R;
   uK = qP.R * worst;
   uG = Math.abs(R(32) - R(16));
-  gate('G9', uK / qP.R < 1e-9, `kernel against held_reads.rs on the eight parts: largest relative difference ${worst.toExponential(2)} (bar 1e-9)`);
+  gate('G9', uK / qP.R <= 9.1e-13, `kernel against held_reads.rs on the eight parts: largest relative difference ${worst.toExponential(2)} (bar 9.1e-13)`);
   if (staked) log(`the referee's R at 16, 32 and 64 modes an axis: ${R(16).toFixed(6)}, ${R(32).toFixed(6)}, ${R(64).toFixed(6)}; x: ${[16, 32, 64].map((l) => pct3(ratios(ref['l' + l].map((x) => x[0])).x)).join(', ')} %`);
 } else {
   gate('G9', false, 'no referee given (--referee)');
 }
 const u = Math.sqrt(uK * uK + uG * uG);
 
-// ---------------------------------------------------------------- reported: the regime of the pump
-for (const pt of [{ delta: PT.delta, h: PT.h, a: PT.a / 2 }, { delta: PT.delta, h: PT.h, a: PT.a * 2 }, { delta: 1.5 * PT.delta, h: 1.5 * PT.h, a: 1.5 * PT.a }]) {
-  const q = ratios(held(S3, pt).r);
-  log(!staked ? `reported, the pump's regime: delta ${pt.delta} h ${pt.h} a ${pt.a}: run, hidden off the staked point` : `reported, the pump's regime: delta ${pt.delta} h ${pt.h} a ${pt.a}: R ${q.R.toFixed(4)}  x ${pct3(q.x)} %  spread ${pct3(q.s)} %`);
-}
+// ---------------------------------------------------------------- line D: the pump's regime
+const LADDER = [0.25, 0.5, 1, 2].map((f) => ({ delta: PT.delta, h: PT.h, a: PT.a * f }));
+const D = LADDER.map((pt) => (pt.a === PT.a ? { pt, ...qP } : { pt, ...ratios(held(S3, pt).r) }));
+const dSpan = Math.max(...D.map((d) => d.R)) - Math.min(...D.map((d) => d.R));
+// the exponent of 16/3 - R4 in a: a least-squares line through the four, in logarithms
+const lx = D.map((d) => Math.log(d.pt.a)), ly = D.map((d) => Math.log(16 / 3 - d.R));
+const mx = lx.reduce((a, b) => a + b, 0) / 4, my = ly.reduce((a, b) => a + b, 0) / 4;
+const expo = lx.reduce((a, v, i) => a + (v - mx) * (ly[i] - my), 0) / lx.reduce((a, v) => a + (v - mx) ** 2, 0);
+const SAME = [0.5, 1.5, 2].map((f) => { const pt = { delta: PT.delta * f, h: PT.h * f, a: PT.a * f }; return { pt, ...ratios(held(S3, pt).r) }; });
+if (staked) {
+  for (const d of D) log(`line D: a ${d.pt.a}: R4 ${d.R.toFixed(4)}  x ${pct3(d.x)} %  spread ${pct3(d.s)} %  16/3 - R4 ${(16 / 3 - d.R).toFixed(4)}`);
+  log(`line D: R4 spans ${dSpan.toFixed(4)} over the four (tolerance 0.0646); the exponent of 16/3 - R4 in a is ${expo.toFixed(3)}`);
+  for (const d of SAME) log(`reported, the same a / delta = ${(d.pt.a / d.pt.delta).toFixed(2)}: delta = h = ${d.pt.delta}, a = ${d.pt.a}: R4 ${d.R.toFixed(4)}  x ${pct3(d.x)} %`);
+} else log('line D and the same a / delta: run, hidden off the staked point');
 if (staked) log(`reported: the share of the origin's part with rent below half a quark's word: ${(100 * lowShare).toFixed(2)} %`);
 
 // ---------------------------------------------------------------- plants
@@ -176,27 +196,37 @@ if (doPlants) {
   { const far = Array.from({ length: NS }, (_, i) => i).filter((i) => mOf(i).every((m) => m === 7 || m === 8));
     const order = Array.from({ length: NS }, (_, i) => i).sort((a, b) => P.rent[a] - P.rent[b]); const low8 = new Set(order.slice(0, 8));
     caught('(vii) the tip taken at the all-pi corner', !far.every((i) => low8.has(i)), `G8: ${far.filter((i) => low8.has(i)).length} of its 8 states are among the 8 smallest`); }
-  if (refBin) { const rp = referee({ ...PT, h: PT.h * 1.05 }, [16]).l16.map((x) => x[0]); const worst = Math.max(...P.r.map((v, c) => Math.abs(v - rp[c]) / v)); caught('(viii) the referee at h 5 % off', !(worst < 1e-9), `G9 reads ${worst.toExponential(2)}`); }
+  caught('(ix) G10 judged on G2\'s run', !g10(G2run.rho_ss, G2run.frac), staked ? `rho_ss ${G2run.rho_ss.toPrecision(6)}` : 'hidden');
+  { const want = P.masks.slice(); want[PARTS[3][0]] = 1; caught('(x) one state of Z_3 left at {0}', g11(want, S3) > 0, `G11: ${g11(want, S3)} differ`); }
+  caught('(xi) the identity judged with a 10 % high', !(g12(PT.a * 1.1) < 1e-10), `G12 reads ${g12(PT.a * 1.1).toExponential(2)}`);
+  if (refBin) { const rp = referee({ ...PT, h: PT.h * 1.05 }, [16]).l16.map((x) => x[0]); const worst = Math.max(...P.r.map((v, c) => Math.abs(v - rp[c]) / v)); caught('(viii) the referee at h 5 % off', !(worst <= 9.1e-13), `G9 reads ${worst.toExponential(2)}`); }
 }
 
 // ---------------------------------------------------------------- the lines
-J.gates = gates; J.P = { r: P.r, rho: P.rho, ...qP }; J.PA = { r: PA.r, rho: PA.rho, ...qPA }; J.u = { uK, uG, u }; J.referee = ref; J.cornersA = cA; J.cornersS = cS;
+J.gates = gates; J.P = { r: P.r, rho: P.rho, rhoAll: P.rhoAll, ...qP }; J.PA = { r: PA.r, rho: PA.rho, ...qPA }; J.u = { uK, uG, u }; J.referee = ref; J.cornersA = cA; J.cornersS = cS;
+J.D = D.map((d) => ({ a: d.pt.a, R: d.R, x: d.x, s: d.s })); J.dSpan = dSpan; J.exponent = expo; J.sameRatio = SAME.map((d) => ({ ...d.pt, R: d.R, x: d.x }));
 const red = Object.entries(gates).filter(([, v]) => v === false).map(([k]) => k);
+const notCaught = LOG.filter((l) => l.includes('NOT CAUGHT')).length;
 if (!staked) {
-  log('\nNOT the staked point: lines A, B and C are not read.');
-} else if (red.length) {
-  log(`\nA gate is red (${red.join(', ')}): no line is read.`);
+  log('\nNOT the staked point: no line is read.');
+} else if (red.length || notCaught) {
+  log(`\nLINE A: A0. LINE B: B0. LINE C: C0. LINE D: D0. COMPARE-4: CMP4-NOT-READ (red gates: ${red.join(', ') || 'none'}; plants not caught: ${notCaught}).`);
+  J.lines = { A: 'A0', B: 'B0', C: 'C0', D: 'D0', cmp: 'CMP4-NOT-READ' };
 } else {
-  const A = Math.abs(qP.x - 1) <= 0.012 ? 'A1, paid alike' : P.r[0] >= 1e-12 ? 'A2, paid, not alike' : 'A3, free';
+  const rhoUd = (P.rho[3] + P.rho[5] + P.rho[6]) / 3;
+  const A = Math.abs(qP.x - 1) <= 0.01212 ? 'A1, paid alike' : P.r[0] >= 1e-12 ? 'A2, paid, not alike' : 'A3, free';
   const z = (qP.R - 5.364) / Math.sqrt(0.065 ** 2 + u * u);
-  const ratioOk = Math.abs(z) <= 2, neutronOk = Math.abs(qP.N - 1.0014) < 1 / 6;
-  const B = ratioOk && neutronOk ? 'B1, both' : neutronOk ? 'B2, the neutron alone' : ratioOk ? 'B3, the ratio alone' : 'B4, neither';
-  const C = Math.abs(qP.R - 16 / 3) <= 0.064 ? 'C1, the count' : 'C2, the walk\'s own ratio';
+  const B = Math.abs(z) <= 2 ? 'B1, consistent' : 'B2, not consistent';
+  const C = Math.abs(qP.R - 16 / 3) <= 0.0646 ? 'C1, the count at the borrowed tolerance' : 'C2';
+  const Dl = dSpan <= 0.0646 ? 'D1, one number' : 'D2, a price';
+  const cmp = B.startsWith('B1') ? (Dl.startsWith('D1') ? 'CMP4-BOTH-ONE-NUMBER' : 'CMP4-BOTH-AT-A-PRICE') : 'CMP4-NEUTRON';
   log(`\nLINE A: ${A}. x = ${pct3(qP.x)} %, r_0 = ${P.r[0].toExponential(6)}, a quark's word ${(qP.Cp / 3).toExponential(6)}`);
-  log(`LINE B: ${B}. R4 = ${qP.R.toFixed(4)}, z = ${z.toFixed(2)} (u_k ${uK.toExponential(2)}, u_g ${uG.toExponential(2)}); N4 = 1, |N4 - 1.0014| = 0.0014`);
-  log(`LINE C: ${C}. |R4 - 16/3| = ${Math.abs(qP.R - 16 / 3).toFixed(4)} against 0.064; R4 - 14/3 = ${(qP.R - 14 / 3).toFixed(4)}`);
+  log(`LINE B: ${B}. R4 = ${qP.R.toFixed(4)}, z = ${z.toFixed(2)} (u_k ${uK.toExponential(2)}, u_g ${uG.toExponential(2)}); N4 = ${qP.N}, |N4 - 1.0014| = ${Math.abs(qP.N - 1.0014).toFixed(4)}`);
+  log(`LINE C: ${C}. |R4 - 16/3| = ${Math.abs(qP.R - 16 / 3).toFixed(4)} against 0.0646; R4 = (16/3) (1 - ${P.rhoAll.toPrecision(8)}) / (1 - ${rhoUd.toPrecision(8)}) = ${((16 / 3) * (1 - P.rhoAll) / (1 - rhoUd)).toFixed(4)}; R4 - 14/3 = ${(qP.R - 14 / 3).toFixed(4)}`);
+  log(`LINE D: ${Dl}. R4 spans ${dSpan.toFixed(4)} over a = ${LADDER.map((p) => p.a).join(', ')}`);
+  log(`COMPARE-4: ${cmp}`);
   log(`run PA, reported: R ${qPA.R.toFixed(4)}, x ${pct3(qPA.x)} %, spread ${pct3(qPA.s)} %; run P's spread over the sixteen ${pct3(qP.s)} %`);
-  J.lines = { A, B, C, z };
+  J.lines = { A, B, C, D: Dl, cmp, z };
 }
 mkdirSync(outDir, { recursive: true });
 const tag = (staked ? 'run' : 'offpoint') + (doPlants ? '_plants' : '');

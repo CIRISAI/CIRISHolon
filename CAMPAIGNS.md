@@ -540,6 +540,11 @@ The sources are opened in
   word on the corner that does not turn costs to hold when its closed set is held; the moving read, where the beat
   sector shifts a held share by exactly one unit; the cross terms of a closed set. Staked after the spine is read
   (`StraightLine.lean` Step 3, `Forced.lean`), on the certified tier WC.
+  State, 2026-12-11: WORD-COST-4 is drafted and committed alone (branch `unify/word-cost4`, `d775b0c6`,
+  `conformance/unify/WORD_COST4_STAKE.md`), not frozen, its one review owed. It reads each word held at the set's
+  place: every mode of its corner's part of the zone, on tier WC's carrier 0 with no change to the kernel. The
+  sixteen held at one place is RENT-CUT-1's held state, and a closed three is three of its eight parts. By hand
+  from the record the sixteen over the proton comes to about `5.27` with the neutron at `1`.
 
 ### The speed of light
 

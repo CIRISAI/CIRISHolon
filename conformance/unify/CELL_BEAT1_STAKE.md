@@ -6,7 +6,8 @@ witness: `StraightLine.cell_holds` (Step 11, with `cellWidth`: a cell `2 sqrt k`
 witness: `StraightLine.step2_three_frames_one_beat` (Step 2: three frames to a beat; on the beat the directions are alike in the price).
 witness: `ForcedThree.frame_spans_three_cells` (the step is three cells).
 witness: `WordCost.count_when_no_share` (a closed set is counted by its words).
-The stake reads the entropy of a cut, which none of these gives; it tests no theorem of these files.
+The hypothesis of these that the run constructs is `0 <= k` of `cell_holds`: `k` is an entropy. The stake reads the
+entropy of a cut, which none of these gives; it tests none of these files.
 
 ## 0. The spine and the record, read first
 
@@ -109,7 +110,7 @@ kernel's translation, joined by digest. Rust is the referee.
 Each plant is built for this instrument, names the gate or line it must turn, and is nonzero in the sector the plant
 acts on: P1 in the eigenvalues every cut's entropy is summed from, P2 in the frame's band, P3 in the chain's count of
 cones, P4 and P7 in the beat's own program, P5 in the search's stop, P6 in the chain's length, P8 in line A's own
-three values.
+three values. A plant fails when its gate or line stays green with the fault planted; 0 of the 8 may be left green.
 
 ## 5. Forecast, before the run
 

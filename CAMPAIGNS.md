@@ -540,11 +540,15 @@ The sources are opened in
   word on the corner that does not turn costs to hold when its closed set is held; the moving read, where the beat
   sector shifts a held share by exactly one unit; the cross terms of a closed set. Staked after the spine is read
   (`StraightLine.lean` Step 3, `Forced.lean`), on the certified tier WC.
-  State, 2026-12-11: WORD-COST-4 is drafted and committed alone (branch `unify/word-cost4`, `d775b0c6`,
-  `conformance/unify/WORD_COST4_STAKE.md`), not frozen, its one review owed. It reads each word held at the set's
-  place: every mode of its corner's part of the zone, on tier WC's carrier 0 with no change to the kernel. The
-  sixteen held at one place is RENT-CUT-1's held state, and a closed three is three of its eight parts. By hand
-  from the record the sixteen over the proton comes to about `5.27` with the neutron at `1`.
+  State, 2026-12-11: WORD-COST-4 is read (branch `unify/word-cost4`, `d262e130`; stake frozen after one review,
+  `conformance/unify/WORD_COST4_STAKE.md`; results `WORD_COST4_RESULTS.md`; tier WC's carrier 0, no change to the
+  kernel; 12 gates green, 11 plants caught). Each word held over its corner's part of the zone: the still corner's
+  two words pay `91.617 %` of a quark's word, the sixteen cost `5.2613` protons (`z = -1.58` against
+  `5.364 +- 0.065`) and the neutron one proton: A2, B1, C2, D2, CMP4-BOTH-AT-A-PRICE. The ratio is
+  `(16/3) (1 - rho_all) / (1 - rho_ud)`, a function of the pump against the read (`a / delta`) alone, going to the
+  count `16/3` as the hold weakens, `16/3 - R4` as `a^0.796`. Owed, as numbers: what in the walk fixes the strength
+  of the hold (the measured ratio allows `a / delta` from `0` to `0.74`) and the width a word is held over (the
+  sharp corner gives `4.6192`).
 
 ### The speed of light
 

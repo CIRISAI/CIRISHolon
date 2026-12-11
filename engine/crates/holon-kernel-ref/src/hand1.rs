@@ -133,6 +133,14 @@ fn walk_matrix(list: &[Sub], k: [f64; 3]) -> M2 {
     r
 }
 
+/// `|v|` of the walk matrix of `list_id` at `k` (the vector part of `U = s - i v . sigma`): zero exactly at a node.
+/// Read by gate G-D2a of `engine/kernel/SPEC_HAND1_DRIVE_AMEND3.md`; no integrand is formed.
+pub fn walk_vn(list_id: usize, k: [f64; 3]) -> f64 {
+    let (list, _) = build_list(list_id);
+    let (v, _) = vs_of(walk_matrix(&list, k));
+    ((v[0] * v[0] + v[1] * v[1]) + v[2] * v[2]).sqrt()
+}
+
 struct Band {
     pu: M2,
     pl: M2,

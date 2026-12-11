@@ -24,3 +24,28 @@ STAGE B STATUS: DONE (B1 to B5 green; B6 committed unrerun)
 - 2026-12-11, the lead session, cost (`DRIVE2_COST.txt`, `DRIVE3_COST.txt`, `DRIVE3_POINTWISE2.txt`). What costs is a set of ridges, lines that run from node to node, the same at every `q`; the second driver's exterior goes as `q^-0.56 tol^-0.44` and stops at its cap at `q <= 0.025`; the third's cost does not grow as `q` falls (361,996,288 points at `q = 0.0125` where the second passes `2e9`). The GPU's native point runs `5.2` to `7.1` million points a second against the kernel's `2.75` to `4.8` million on 16 threads.
 - 2026-12-11, the lead session, stage 1 (`stage1_chain.sh`, `stage1_lead.sh`, `stage1_lead3.sh`; which driver takes which integral is amendment 5, section 2). Gate G-H1c at stage 1 with the second driver: GREEN, 108 integrals on the single frame, 0 boxes at the depth cap, largest `|E2|` at `8.81e-11` of its bar; plant P-H6 convicted both ways (`G_H1c_frame_list_d2.txt`, `G_H1c_read_d2.txt`). The integrals on lists 0 and 1 are being taken; their lines are stored and no value of theirs is read until every integral is in.
 - 2026-12-11, the lead session, what was seen of stage 1 while the chains ran: a progress check printed the head of one stored line, so one value was seen, `E2[phi, 0.025 e_0]` on `beat_list` at the full tolerance (`re_bits 0x3f8097c6a72f3af2`, about `8.1e-3`); and a process listing showed the beat's `I0` of `A_2`, `re_bits 0x3dc15b46667f343d`, about `3e-11`. Both drivers were gated and committed before either was seen (`dc20ced4`), and nothing was changed after. Every later check counts lines and prints no value.
+
+## 2026-12-11, stage A2: the read inside light's loop on the kernel (the lead session)
+
+`engine/kernel/SPEC_HAND1_READ.md` (committed alone, `09348697`; corrected alone before the fragment's commit). One
+build carries both weights: two things read apart (HAND-3's, a 9 by 9 solve) and one line read once a beat
+(`HAND2_NOTE.md`'s, a 4 by 4 solve), behind one switch, with the pair's sum as an export of its own.
+
+- **The bit referee** (`holon_kernel_ref::hand1`: `turn_g`, `pair_sum`, `line_sum`, `pol_integrand_read`,
+  `Hand1::pair_sum`, `Hand1::eval_read`) agrees with `holon_unify::lorentz3` to `1.1e-14` on 12,288 points at each
+  weight and `6.2e-15` on the sums (`A2_REFEREE_CHECK.txt`). `holon_unify` gains `pol_integrand_line`.
+- **The gate** (`engine/kernel/gate_hand1_read.mjs`, `pins_hand1_read.json`, `A2_GATE.txt`): **GREEN.** 91,720 calls
+  bit for bit, 0 differing, 40 of them not finite on both sides; 24 refusals; 0 imports, 500 pages. HAND-1's own
+  gate on the same binary: 65,536 of 65,536, its 4 plants caught.
+- **HAND-3's pointwise gates on the kernel:** G-R1 `1.8e-15` at both weights against a bar of `1e-13`; G-R2
+  `2.8e-15` and `6.3e-16` against `1e-12`; G-R3 `8.0e-15` and `1.6e-14` against `1e-9`.
+- **Plants, each convicted:** P-R1 `0.171` and `0.086` (bar `1e-3`); P-R1b `9.6e-3` and `4.1e-3` (bar `1e-4`); P-R2
+  `3.72` and `1.96` (bar `1e-2`); P-R2b `0.589` and `0.319`, 17 of 20 points over `1e-4`; P-R3 `3.77` and `7.04`
+  (bar `1e-2`); P-A2, one bit of one pin, 1 differing. Each plant bit changes 226 to 240 of 240 points.
+- **The binary** is `engine/kernel/kernel_read.wasm` (`sha256 35c6e6f5..`). `kernel.wasm` (`3694277f..`) keeps the
+  bytes stage 1 is being read on.
+- **Rates on one thread, with the stage-1 chains running beside:** HAND-1's point 150 thousand a second for the
+  scalar field and 88 for a link, the same on both binaries; with the read, the pair's weight 42 and 34, the line's
+  86 and 59.
+
+No integral over the zone has been taken with the read on.

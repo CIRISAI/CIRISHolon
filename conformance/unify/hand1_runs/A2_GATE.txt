@@ -1,0 +1,52 @@
+# Stage A2 (SPEC_HAND1_READ.md section 7) on the WebAssembly kernel, 2026-12-11. Pointwise; no integral.
+# node gate_hand1_read.mjs kernel_read.wasm
+A2G0 pins: PASS  sha256 e4178c61c6d9cb92.. against pins_hand1_read.sha256
+A2G2 points: PASS  65536 calls, 0 differing
+A2G2 special: PASS  224 calls, 0 differing
+A2G2 gr1: PASS  16384 calls, 0 differing
+A2G2 plants: PASS  1200 calls, 0 differing
+A2G2 pr2b: PASS  80 calls, 0 differing
+A2G2 sums: PASS  8192 calls, 0 differing
+A2G2 gr2: PASS  80 calls, 0 differing
+A2G2 gr3: PASS  20 calls, 0 differing
+A2G2 pr1b: PASS  4 calls, 0 differing
+A2G2 all: PASS  91720 calls bit for bit, 0 differing; 40 of them return 2 (not finite) on both sides
+A2G3 refusals of the integrand: PASS  16 calls, 0 wrong
+A2G3 refusals of the sum: PASS  8 calls, 0 wrong
+G-R1 weight 0: PASS  read off against HAND-1's integrand on the kernel, 4096 points on the beat: largest difference over 1 + |value| 1.780e-15 (bar 1e-13)
+P-R1 weight 0: PASS  the same with the sum's first term scaled: 1.713e-1 (must exceed 1e-3)
+G-R1 weight 1: PASS  read off against HAND-1's integrand on the kernel, 4096 points on the beat: largest difference over 1 + |value| 1.757e-15 (bar 1e-13)
+P-R1 weight 1: PASS  the same with the sum's first term scaled: 8.607e-2 (must exceed 1e-3)
+G-R2 weight 0: PASS  two unturned things, 20 read strengths: |S - 1 / (1 - z)| at most 2.758e-15 (bar 1e-12)
+P-R2 weight 0: PASS  the same with the keep applied along n as well: 3.717e+0 (must exceed 1e-2)
+G-R2 weight 1: PASS  two unturned things, 20 read strengths: |S - 1 / (1 - z)| at most 6.280e-16 (bar 1e-12)
+P-R2 weight 1: PASS  the same with the keep applied along n as well: 1.963e+0 (must exceed 1e-2)
+G-R3 weight 0: PASS  the closed form against 4,000 beats summed, 10 cases: largest difference 7.994e-15 (bar 1e-9)
+P-R3 weight 0: PASS  the same against 10 beats: 3.770e+0 (must exceed 1e-2)
+G-R3 weight 1: PASS  the closed form against 4,000 beats summed, 10 cases: largest difference 1.551e-14 (bar 1e-9)
+P-R3 weight 1: PASS  the same against 10 beats: 7.044e+0 (must exceed 1e-2)
+P-R1b weight 0: PASS  S at k = (0.3, -0.7, 1.1), q = (0.4, 0, 0), h = 0.02, delta = 0.03 moves by 9.627e-3 (must exceed 1e-4)
+P-R1b weight 1: PASS  S at k = (0.3, -0.7, 1.1), q = (0.4, 0, 0), h = 0.02, delta = 0.03 moves by 4.099e-3 (must exceed 1e-4)
+P-R2b weight 0: PASS  the read's axis along z at 20 points with h = 0.02, delta = 0.03: 17 of 20 move by more than 1e-4, smallest 2.002e-8, largest 5.894e-1 (must exceed 1e-4)
+P-R2b weight 1: PASS  the read's axis along z at 20 points with h = 0.02, delta = 0.03: 17 of 20 move by more than 1e-4, smallest 9.754e-9, largest 3.186e-1 (must exceed 1e-4)
+A2G4 P-R1 bit: PASS  240 of 240 points change under the bit
+A2G4 P-R1b bit: PASS  226 of 240 points change under the bit
+A2G4 P-R2 bit: PASS  240 of 240 points change under the bit
+A2G4 P-R2b bit: PASS  240 of 240 points change under the bit
+P-A2: PASS  a pinned output with its lowest bit changed: 1 differing (must be 1)
+A2G1 regime: PASS  0 imports, 500 pages before and 500 after
+STAGE A2 GATE: GREEN
+
+# node gate_hand1.mjs kernel_read.wasm (HAND-1's own gate on the same binary)
+HAND1G1 points  PASS  65536 calls, 0 differ
+HAND1G1 special PASS  40 calls, 0 differ
+HAND1G1 refuse  PASS  12 calls, 0 differ
+GATE HAND1G1 PASS
+HAND1G4 regime (kernel side): PASS imports 0, pages 500 before, 500 after
+
+# node gate_hand1.mjs kernel_read.wasm --plants
+PLANT P-H2 (mask=0x1) CAUGHT: total=120 diff_vs_planted_ref=0 diff_vs_unplanted_ref=90
+PLANT P-H3 (mask=0x2) CAUGHT: total=120 diff_vs_planted_ref=0 diff_vs_unplanted_ref=24
+PLANT P-H4 (mask=0x4) CAUGHT: total=120 diff_vs_planted_ref=0 diff_vs_unplanted_ref=90
+PLANT P-H8 (mask=0x8) CAUGHT: total=120 diff_vs_planted_ref=0 diff_vs_unplanted_ref=96
+HAND1 PLANTS PASS (imports=0, pages=500->500)

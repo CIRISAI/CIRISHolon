@@ -1,0 +1,47 @@
+# HAND-5 note: the read's turn as a mass, and what is left of the hand
+
+2026-12-12. A derivation note with its proof (`lean/CIRISHolon/WilsonRead.lean`, 5 theorems, three plants refused),
+written before stage 1 of HAND-1 is read. No integral is taken.
+
+## The finding
+
+The read's turn is a mass that gaps every cone of the beat but the origin's, and it keeps the link.
+
+- A thing and its mirror (the frame read backward, `antiparticle_frame`) make four components. A read of rate `m`
+  between them gives the step `[[v . σ, m], [m, -v . σ]]`, which squares to `(|v|^2 + m^2) 1` (`dirac_sq`): at a cone
+  (`v = 0`) the levels are `±m`, and they meet exactly when `m = 0` (`gap_iff`).
+- The read's turn is the walk's own hop function (`LinkRead.turn_is_gturn`). Taken as the mass,
+  `m(k) = h Σ_a (1 - cos k_a)` is zero exactly at the origin (`wilson_zero_iff`) and positive at every other mode
+  (`wilson_pos`); carried on the link with the hops (`LinkRead.turnOp_dress`), a pure gauge leaves it unchanged.
+  It is the form of Wilson's term, the walk's own.
+
+## Why this is the route the gauge principle leaves open
+
+The three ways tried before each met the gauge principle (`CONE_COUNT.md`, "Where the hand stands"): wear acts on
+pair and vacuum alike; a cut on charged lines leaves a mass for light or a Fermi surface; the partner is gapped
+where the logarithm sits. A mass is different. It is a level, not a loss: it opens a gap between the bands at each
+turned cone, and a cone with a gap stops running below its mass. Built from the link-carried hops it keeps the
+Ward identity, so light stays massless. Below the 35 masses only the origin's cone runs, and the origin's
+logarithm is zero (`ConeCount.origin_cancels`): light's logarithm goes, gauge-invariantly.
+
+## What is left of the hand
+
+Light's price then depends on the masses: `delta_gamma(h)`, with the 35 cones' logarithm replaced by its value at
+their masses. One speed is `delta_gamma(h*) = X_F`. The mechanism is proved; the size is owed in two parts:
+
+1. **Light's price with the masses**, `delta_gamma(h)`, on the kernel: HAND-1's integrand on the thing and its
+   mirror with the read's turn as the mass between them, at three strengths, staked after stage 1's read (stage 1
+   is the massless whole zone the masses are measured against).
+2. **The strength `h*` from the walk.** R-ONE (a read's rate is a Dirac mass) is used on the record, not derived
+   (`KEYSTONE1_STAKE.md`, table of assumptions), and the read's strength is not fixed by the walk anywhere on the
+   record. The hand is derived when `h*` is: the size `0.0205` per unit of coupling, as `STEELMAN.md` states the
+   debt.
+
+misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-LOOP-BLIND, M-BARE-CHARGE.
+
+- M-PLANT-OBS, M-PLANT-SECTOR: the three plants (a doubled mass in the square, a zero mass at `(π, π, π)`, a zero
+  level at every mass) are each nonzero in the sector the plant acts on, and each is refused.
+- M-BARE-CHARGE: 'charged lines' names the electron lines of light's loop; no charge is read here.
+- M-LOOP-BLIND: no loop is computed here; the loop is part 1, owed.
+
+witness: `CIRISHolon.WilsonRead.dirac_sq`, `CIRISHolon.WilsonRead.wilson_zero_iff`, `CIRISHolon.LinkRead.turnOp_dress`.

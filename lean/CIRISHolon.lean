@@ -58,5 +58,6 @@ import CIRISHolon.LinkRead
 import CIRISHolon.PairLine
 import CIRISHolon.ConeCount
 import CIRISHolon.AxisCopies
+import CIRISHolon.WilsonRead
 import CIRISHolon.WordCost
 import CIRISHolon.HandFit

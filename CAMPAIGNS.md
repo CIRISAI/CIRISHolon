@@ -627,7 +627,10 @@ The sources are opened in
   Later: `AxisCopies.lean` (on each axis the beat is one turn by `3 k`; the six whole-zone logarithm points are the
   origin's axis copies). COUNT-1's draft (light's pair held to the region where the electron's phase is below a
   quarter turn) reviewed RESTAKE (`count1_prefreeze/REVIEW.md`): a cut on charged lines leaves a mass for light or
-  a Fermi surface; not frozen. Next: the count carried into light's loop through the charged species' own cones.
+  a Fermi surface; not frozen. The read's turn as a mass (`conformance/unify/HAND5_NOTE.md`,
+  `lean/CIRISHolon/WilsonRead.lean`, 5 theorems): it gaps every cone but the origin's and keeps the link, so light's
+  logarithm goes gauge-invariantly. Owed: light's price with the masses, staked after stage 1's read, and the
+  strength `h*` from the walk (R-ONE is used, not derived).
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

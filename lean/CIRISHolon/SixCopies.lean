@@ -24,6 +24,13 @@ PROVED:
                                 along one axis.
   * `word_places_even`          The places where words are read, the frame starts 0, 5
                                 and 10, are even.
+  * `half_step_keeps_offset`    A half-step moves a site three half-cells either way
+                                and the front three half-cells on: the site's sector
+                                counted from the front is kept.
+  * `on_front_stays_on_front`, `off_front_stays_off_front`
+                                A site in the front's sector stays in it through a
+                                half-step, and a site a half-step off stays a
+                                half-step off.
   * `off_three_changes_class`   A hop that is not a multiple of three half-cells
                                 changes the class: the one thing that moves weight
                                 between classes.
@@ -39,8 +46,10 @@ PROVED:
 The run: with the read on its plane, the heavy copy's class vector keeps `0.500000`
 on the sector of the other parity after 512 beats, at 1,296 of 1,296 modes.
 
-So the half a read at a frame's start does not touch is the half that sits at the
-places between a frame's half-steps, where no word is read.
+So the half a read does not touch is the half that sits a half-step off the read's
+plane. A half-step moves every site and the plane together, so that half stays a
+half-step off a read that rides the front, at every place of the beat. The read
+that wears it is one whose plane is a half-step off the front.
 
 NOT IN THIS FILE. The beat's own matrix on the block, which is what keeps `s mod 6`
 (read on the kernel, to nine figures), and a read taken at an odd place, which is a
@@ -96,6 +105,23 @@ theorem every_place_one_class : ∀ p : Fin 16, sumAfter p.val % 3 = 0 := by
 theorem odd_places : ∀ p : Fin 16,
     sumAfter p.val % 2 = 1 ↔ p.val ∈ [1, 4, 6, 9, 11, 14] := by
   decide
+
+/-- **A half-step keeps a site's sector counted from the front.** The half-step moves
+    a site three half-cells forward or back, by its spin, and the front three
+    half-cells on. -/
+theorem half_step_keeps_offset (s p : ℤ) :
+    ((s + 3) - (p + 3)) % 6 = (s - p) % 6 ∧ ((s - 3) - (p + 3)) % 6 = (s - p) % 6 := by
+  constructor <;> omega
+
+/-- **On the front stays on the front.** -/
+theorem on_front_stays_on_front (s p : ℤ) (h : (s - p) % 6 = 0) :
+    ((s + 3) - (p + 3)) % 6 = 0 ∧ ((s - 3) - (p + 3)) % 6 = 0 := by
+  constructor <;> omega
+
+/-- **A half-step off the front stays a half-step off.** -/
+theorem off_front_stays_off_front (s p : ℤ) (h : (s - p) % 6 = 3) :
+    ((s + 3) - (p + 3)) % 6 = 3 ∧ ((s - 3) - (p + 3)) % 6 = 3 := by
+  constructor <;> omega
 
 /-- **The words' places are even.** A word is read at a frame's start: after 0, 5
     or 10 steps. -/

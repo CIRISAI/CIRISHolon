@@ -61,3 +61,16 @@ on the staked box are kept as they are (`eps = 0`; nothing in them depends on th
 Lines Q, S and F are read over the included modes, which on this box are among the 432 the turn splits. The 864
 the turn does not split are reported as a count: one turn along direction 1 leaves their six copies exactly
 degenerate, so on them the read's one heavy copy stays alone and no light rate exists to read.
+
+## 5. The drawn modes and the requests (added before any code or request, with nothing more seen)
+
+By the same print, 13 of BREAK-RANK-ONE-1's 32 drawn modes are split on this box, 7 of them among the first 16,
+each by `2 pi eps`.
+
+- **Plant P4, 13 modes in place of 16.** The weak read, `h = 2/512`, on every drawn mode included at rung `j = 3`:
+  13 by the count above. G-ONE-EXP must fail on every one; the plant fails when any of them stays one rate, 0 of
+  the 13 may.
+- **G-BITS keeps its 16 drawn modes**, split or not: 96 of 96 answers bit for bit, as frozen.
+- **The requests at the staked rungs and strengths** (R0 to R3, Q34, Q14) are made for the 432 split modes; the
+  864 others have no light start of the walk's own (their six levels are one level) and are counted, not asked.
+- **Rungs 6 and 8, beside:** the 32 drawn modes are asked as before; 13 of them split.

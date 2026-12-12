@@ -44,4 +44,4 @@ the couplings, the neutrino values, the matter excess and dark energy, and throu
 | 7 | the first frame | 117, 119 to 122 | unchanged today | 117 |
 | 8 | cosmology's thresholds | 58 | ruled (R1 to R4) and the neutrino bar fixed on the research lead's word; the frame's background as one point fits the survey's 13 distances, `p = 0.153` (COSMO-POINT-1, on main) | the perturbations; the survey's later Lyman-alpha values |
 
-The fair table stands at 13.5 of 18. Every row short of derived has its gap above as a number.
+The fair table stands at 14 of 18. Every row short of derived has its gap above as a number.

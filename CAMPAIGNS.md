@@ -801,8 +801,16 @@ about any sample of material.
   `0.042828` nats after 512 beats at the standing strengths and `0.028464` held by the pump, against `0.856883` with
   the read off; under the count of words on the one whole cone that is a cell of `0.9558` and `0.7792` Planck
   lengths. Amendment 1 (`CELL_BEAT2_AMEND1.md`, committed alone before any value was seen) takes CELL-BEAT-1's
-  ladder, chains of 48, 96 and 192 sites. Owed next: the tier forked for chains of 192, its pins, the sums at 192,
-  the lines under amendment 1; then which regime the horizon's wall is in.
+  ladder, chains of 48, 96 and 192 sites. Read under amendment 1, 2026-12-12
+  (`conformance/unify/CELL_BEAT2_AMEND1_RESULTS.md`, branch `unify/cell-beat1`): the tier forked for chains of 192
+  sites (`SPEC_CELL_ON_AMEND1.md`, `SPEC_CELL_ON_AMEND2.md`; 256 new pins bit for bit, the frozen 1,416 and 4,628 on
+  the fork, 66 stored rows taken again with none differing, each plant caught); gates G6 and G7 green on both arms
+  (largest step `6.91e-4` and `9.02e-4` against `1e-3`; the step from 96 to 192 sites `1.61e-4` and `2.25e-4`
+  against the forecast `1.5e-4` and `2.2e-4`), plants P6, P7 and P8 caught. Branches, both arms: A2 NOT ALIKE, B3,
+  C3, D3 and E3 NARROWER. Under the count of words on the one whole cone the cell is `0.9559` Planck lengths at the
+  standing read and `0.7792` held by the pump; no count gives one at a part in a thousand. A pilot off the staked
+  point: the share runs smoothly with the pump and crosses `3/64` near a pump of `0.016`, `0.8` of the read. Owed:
+  which regime the horizon's wall is in, what in the walk sets the pump against the read on the wall.
 - **55. `T*` against the gravitational-wave limit.** `T* = 1.88e16` GeV against `r < 0.036` at 95 % (arXiv:2110.00483);
   instant reheating allows at most `4.8e15` GeV at `g* = 228.75`, so `T*` is `3.9` times that. What is the frame's
   fast-growth epoch, stated so its tensor amplitude can be computed, and does a thermal bath at `T*` exist in it?

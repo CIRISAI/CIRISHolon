@@ -1,0 +1,12 @@
+G6 steps on arm H: g 64 to 128: 1.80e-4, 9.12e-5, 1.48e-4; g 128 to 256: 2.51e-4, 9.34e-5, 2.18e-4; lcap 48 to 96: 6.91e-4, 4.27e-4, 6.56e-4; lcap 96 to 192: 1.61e-4, 1.01e-4, 1.54e-4; at g 128 on axis 0: 2.15e-4; lfac 16 to 32: 4.60e-5, 2.94e-5, 4.39e-5
+PASS G6 convergence on arm H: largest step 6.91e-4 (bar 1e-3); stated precision p = 2.51e-4
+PASS G7 the screw on arm H: largest difference 8.19e-16 nats (bar 1e-8; three links)
+arm H, the three axis values (nats for each boundary cell), g 256, lfac 16, lcap 96: 0.035242  0.056210  0.037031
+line A_H: A2 NOT ALIKE: spread across the axes 2.097e-2 against 4.283e-5
+line B_H: B3 NARROWER: k_on = 0.042828 (27/16 = 1.6875), 48 k_on / 36 = 0.057103 against 9/4, cell 0.1593 Planck lengths
+line C_H: C3 NARROWER: 48 k_on = 2.055725 against 9/4 (k_on against 3/64 = 0.046875), cell 0.9559 Planck lengths
+line D_H: D3 NARROWER: 3 k_on = 0.128483 against 1/4, fine cell 0.7169 Planck lengths
+line E_H: E3 NARROWER: k_on = 0.042828 against 9/4, cell 0.1380 Planck lengths
+beside, arm H: k_on over CELL-BEAT-1's k_B = 0.049981; the part of k_on from transverse momenta within pi/6 of the origin: 0.004903 (0.1145 of it, on 0.0269 of the grid)
+beside, arm H: the wear's own share k_wear = 0.000961 (0.000961  0.000961  0.000961); k_on - k_wear = 0.041866
+beside, arm H: the mean kept length over the grid of 256: 0.272676

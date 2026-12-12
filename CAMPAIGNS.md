@@ -783,8 +783,13 @@ about any sample of material.
   values again to `4.7e-7`, the chains, the beat as three frames to `1.4e-15`, the screw chain by chain to
   `3.1e-13`, 8 and 36 cones; plants P2 to P5 and P7 caught. The stake is frozen (2026-12-11, `1a08af24`) after its one
   review, every finding fixed (`cell_beat1_prefreeze/REVIEW.md`, `RESPONSE.md`); the gates are green again on 4,628
-  pins. The read is running on the kernel (87 row sums, `engine/kernel/cellbeat1_read.sh`). Owed: the read's lines
-  and plants, the results.
+  pins. Read, 2026-12-11 (`conformance/unify/CELL_BEAT1_RESULTS.md`, branch `unify/cell-beat1`; 81 row sums on the
+  kernel, 0 failed; gates green, `p = 1.61e-4`; plants P6, P7, P8 caught): `k_B = 0.856883` nats for each boundary
+  cell, the three axes `0.731001`, `1.088167`, `0.751481`, each axis taking each value in turn over the beat's
+  three frame starts to `1.65e-14`. Branches: A2 NOT ALIKE (spread `0.357`), B3 NARROWER (the count of words gives
+  a cell of `0.7126` Planck lengths; the frame's value gave `1.076`), C3 (`0.7491` to `0.9385`), D2 WIDER
+  (`3.2066`), E3 NARROWER (`0.6171`). No arm gives one. Owed: the entropy with the read on and the bosons' weights
+  on the beat.
 - **55. `T*` against the gravitational-wave limit.** `T* = 1.88e16` GeV against `r < 0.036` at 95 % (arXiv:2110.00483);
   instant reheating allows at most `4.8e15` GeV at `g* = 228.75`, so `T*` is `3.9` times that. What is the frame's
   fast-growth epoch, stated so its tensor amplitude can be computed, and does a thermal bath at `T*` exist in it?

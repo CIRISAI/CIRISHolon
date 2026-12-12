@@ -38,8 +38,9 @@ PROVED:
   * `phase_stays`         A Hermitian non-negative form can hold a phase no
                           turn of the states' phases removes.
 
-The rule that the two sides of a mass term see one form is the walk's mirror
-(`MirrorKeeps.lean`). Hermitian mass forms from a mirror: Beg and Tsao (1978),
+The mass is one form on a family's states, what the read takes from them
+(relation R-ONE of MOVING-READ-1); the frame treats left and right the same
+(`STEELMAN.md`, floor 2). Hermitian mass forms from a mirror: Beg and Tsao (1978),
 Mohapatra and Senjanovic (1978), Babu and Mohapatra (1990), a convergent finding.
 The commutator's determinant as the measure of the mixing's phase: Jarlskog (1985).
 -/

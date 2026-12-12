@@ -67,9 +67,10 @@ which is a thing in contact with others.
 
 ## Regime
 
-One form for a family: the two sides of a mass term see the same form, which is the walk's mirror
-(`MirrorKeeps.lean`: the walk and the read commute with the mirror) with R-ONE. The theorem holds at every strength
-of the read and every size of turn.
+One form for a family: the mass is what the read takes from the family's states (R-ONE), one form and not a pair
+of them, and the frame treats left and right the same: its list of steps reads the same forward and back
+(`STEELMAN.md`, floor 2; the fair table's row, "the walk carries no phase and is its own mirror"). The theorem holds
+at every strength of the read and every size of turn.
 
 ## Convergent findings, credited
 

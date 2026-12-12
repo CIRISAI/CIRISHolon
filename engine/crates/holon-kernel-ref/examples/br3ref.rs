@@ -404,10 +404,10 @@ fn main() {
         }
         "mirror" => {
             // MIRROR-1 (`conformance/unify/MIRROR1_STAKE.md`): the walk's mirror modes, the six copies counted from the middle.
-            //   br3ref mirror <L> <schedules> <h-bits> <gamma-bits> <eps-bits> <tag> <out> [mid=3] [ch=0] [axes=0] [draw=<n>] [sect=1] [sum=1]
+            //   br3ref mirror <L> <schedules> <h-bits> <gamma-bits> <eps-bits> <tag> <out> [mid=3] [ch=0] [axes=0] [draw=<n>] [sect=1] [sum=1] [own=1]
             // base modes (0, n2, n3) with exactly one of n2, n3 a multiple of L/3, off V-C's cone, keyed n2 L + n3; the block is
             // built on the base moved back <mid> copies, so index j is copy j - mid; starts: b, the odd pair o_1, o_2, the even three
-            // (sect=1: the six sector starts; sum=1: the odd pair built as sums, a plant); `<out>.ref`, one line a mode:
+            // (sect=1: the six sector starts; own=1: b and the walk's own five light vectors; sum=1: the odd pair built as sums); `<out>.ref`, one line a mode:
             // `<tag> <key> eps gamma E_j - E_mid (6) |E_+1 - E_-1| |E_+2 - E_-2| angle(u_+1, u_-1) rate_0 .. rate_5`
             let l: usize = a[2].parse().unwrap();
             let toks = as1_tokens(&a[3]);
@@ -423,6 +423,7 @@ fn main() {
             let draw: usize = opt("draw=").map_or(usize::MAX, |v| v.parse().unwrap());
             let sect = opt("sect=").is_some();
             let sum = opt("sum=").is_some();
+            let own = opt("own=").is_some();
             let subs = turned(eps, &axes);
             let vc = Carrier::Vc { start: 0 }.subs();
             let third = l / 3;
@@ -460,6 +461,16 @@ fn main() {
                     if sect {
                         for s in 0..NC {
                             cs.push(sector(s));
+                        }
+                    } else if own {
+                        // the walk's own five light vectors, as BREAK-RANK-ONE-3's `emit` builds them
+                        cs.push(sector(0));
+                        for v in light(&t.de).iter() {
+                            let mut c = [Z(0.0, 0.0); NC];
+                            for j in 0..NC {
+                                c[j] = Z(v[j], 0.0);
+                            }
+                            cs.push(c);
                         }
                     } else {
                         cs.push(sector(0));

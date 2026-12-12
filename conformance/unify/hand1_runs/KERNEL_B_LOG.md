@@ -51,4 +51,8 @@ build carries both weights: two things read apart (HAND-3's, a 9 by 9 solve) and
   91,720 calls: the pair's weight 78 to 117 and 56 to 63, the line's 142 and 96. The line's weight costs nothing
   that these timings resolve.
 
-No integral over the zone has been taken with the read on.
+- **Gate G-D4 (the fourth driver), 2026-12-11: GREEN, 19 PASS, 0 FAIL** (`G_D4_gate.txt`). Without `--read` the
+  fourth driver prints the third's line; on the beat its difference from the third driver's E2 is at most
+  `2.5e-17`, `0.0000` of the tolerance, with the same counts of points.
+
+No integral over the zone has been taken for a stake with the read on.

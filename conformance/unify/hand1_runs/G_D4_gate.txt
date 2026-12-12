@@ -1,0 +1,22 @@
+# eps2 = exp(-0.02), bits 0x3fef5dc99badec5b; threads 3
+frame_list I0(C): 128856064 points, capped 0
+PASS G-D4 (ii) field 0, q 0.05: the fourth driver without --read prints the third's line; evals 8216576 kcalls 7352000
+PASS G-D4 (iii) C at q 0.05: the fourth driver without --read prints the third's line; evals 9003008 kcalls 24857664
+PASS G-D4 (v) C at q 0.4: the fourth driver without --read prints the third's line; evals 4296704 kcalls 12890112
+PASS G-D4t (i) weight 0, field 0, q 0.05: driver 1t, driver 4t, twin 4t equal on every bit pattern and count; re_bits 0x3c87c892dc757ff9 im_bits 0xbf220018f216e069 evals 16605184 kcalls 15732160 nested 1
+PASS G-D4t (ii) weight 1, field 0, q 0.05: driver 1t, driver 4t, twin 4t equal on every bit pattern and count; re_bits 0x3c87dfcb76c85a30 im_bits 0xbf22eb29cc1e907c evals 11952128 kcalls 11087552 nested 1
+PASS G-D4t (iii) weight 0, field 2, q 0.05, I0 given as zero: driver 1t, driver 4t, twin 4t equal on every bit pattern and count; re_bits 0x3c2882dbc93babe0 im_bits 0x3f23eb024aab5c06 evals 132341760 kcalls 393475392 nested 1
+PASS G-D4t (iv) weight 1, --i0, field 2: driver 1t, driver 4t, twin 4t equal on every bit pattern and count; re_bits 0x3c3ce5ba5bba391e im_bits 0x3f25466d4a581d9c evals 369176576 kcalls 369176576 nested 0
+PASS G-D4t (v) weight 1, field 2, q 0.4, I0 given as zero: driver 1t, driver 4t, twin 4t equal on every bit pattern and count; re_bits 0x3c48725883506609 im_bits 0x3f50c0484a242db7 evals 69701632 kcalls 209104896 nested 0
+PASS G-D4a weight 0: the scalar field's |f(k; 0)| with the read on, 4,096 points of beat_list: at most 1.601e-14 (bar 1e-12), 0 not returned
+PASS G-D4a weight 1: the scalar field's |f(k; 0)| with the read on, 4,096 points of beat_list: at most 3.217e-14 (bar 1e-12), 0 not returned
+PASS P-D4b: the 64-point rule with its last point dropped, on the exterior's first box: moves by 5.974e-5 of the box's size (must exceed 1e-12)
+PASS G-D4b frame, weight 0: C with every sum 1 / (1 - z): (re 2.346298026e-17, im 5.000000003e-1), 3.092e-10 from 0.5 and 3.051e-10 from the third driver's (bar 1.50e-5); evals 9003008
+PASS P-D4 weight 0: C with the keep applied along n as well: (re 2.460990389e-17, im 5.024907686e-1), 2.491e-3 from 0.5 = 332.1 tol (must exceed 10 tol)
+PASS G-D4b frame, weight 1: C with every sum 1 / (1 - z): (re 2.058168432e-17, im 5.000000003e-1), 3.092e-10 from 0.5 and 3.051e-10 from the third driver's (bar 1.50e-5); evals 9003008
+PASS P-D4 weight 1: C with the keep applied along n as well: (re 2.330912465e-17, im 5.012704340e-1), 1.270e-3 from 0.5 = 169.4 tol (must exceed 10 tol)
+PASS G-D4b beat, scalar, weight 0: the difference from the third driver's E2 is 3.133e-17 = 0.0000 tol (bar 2 tol); evals 49186816 against 49186816
+PASS G-D4b beat, link A_2, weight 0: the difference from the third driver's E2 is 2.481e-17 = 0.0000 tol (bar 2 tol); evals 73336832 against 73336832
+PASS G-D4b beat, scalar, weight 1: the difference from the third driver's E2 is 1.802e-17 = 0.0000 tol (bar 2 tol); evals 49186816 against 49186816
+PASS G-D4b beat, link A_2, weight 1: the difference from the third driver's E2 is 7.234e-18 = 0.0000 tol (bar 2 tol); evals 73336832 against 73336832
+GATE G-D4: GREEN

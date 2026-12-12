@@ -604,6 +604,9 @@ The sources are opened in
   the tolerance). What costs is a set of ridges, lines that run from node to node, the same at every `q`. Gate G-H1c
   at stage 1 is green with the second driver (108 integrals, `8.81e-11` of the bar). Stage 1's integrals on lists 0
   and 1 are being taken (`hand1_runs/stage1_chain.sh`); no value of theirs is read until every integral is in.
+  The fourth driver takes the integral with the read on (the pair's weight and the line's): gate G-D4 green, 19
+  of 19, with the read off it prints the third driver's line and on the beat it matches the third to `2.5e-17`
+  (`hand1_runs/G_D4_gate.txt`). No integral for HAND-3 has been taken.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

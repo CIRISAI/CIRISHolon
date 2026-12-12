@@ -28,6 +28,9 @@
 //!       fidelity vectors `B_0 .. B_5`, the series of the start
 //!   br3ref pin <L> <schedules> <h,h,..> <out>                     at eps = 0: AS1's three-copy class starts on copies 0, 2, 4,
 //!       keys `A|<hi>|<mode>|<l>` (h in decimal, as G-PIN's); fidelity vectors `psi_0, psi_1, psi_2, B_3`, the series of the start
+//!   (ODD-PLACE-1, `conformance/unify/ODD_PLACE1_STAKE.md`: `zero` and `pin` take `place=<p>`, the read's place in the beat, and
+//!   `shift=<n>`, the plane moved by `n` half-cells, and `both=<n>`, a second read each beat `n` half-cells on from the first;
+//!   with any of them, `pin` adds `B_0` after `B_3`)
 use mr1_frozen::held_reads::{self, beat_from_n, dot3};
 use mr1_frozen::moving_read as mr;
 use mr1_frozen::moving_read::{Block, Carrier, C};
@@ -401,10 +404,20 @@ fn main() {
         }
         "zero" | "pin" => {
             let l: usize = a[2].parse().unwrap();
-            let toks = as1_tokens(&a[3]);
-            let beats = toks.split(' ').count();
             let pin = a[1] == "pin";
             let ch: i32 = a.iter().skip(6).find_map(|o| o.strip_prefix("ch=").map(|v| v.parse().unwrap())).unwrap_or(0);
+            // ODD-PLACE-1: the read's place in the beat, and the plane moved by a number of half-cells
+            let place: usize = a.iter().skip(6).find_map(|o| o.strip_prefix("place=").map(|v| v.parse().unwrap())).unwrap_or(0);
+            let shift: usize = a.iter().skip(6).find_map(|o| o.strip_prefix("shift=").map(|v| v.parse().unwrap())).unwrap_or(0);
+            let both: usize = a.iter().skip(6).find_map(|o| o.strip_prefix("both=").map(|v| v.parse().unwrap())).unwrap_or(0);
+            let odd = place != 0 || shift != 0 || both != 0;
+            let toks = if !odd {
+                as1_tokens(&a[3])
+            } else {
+                let tok = |t: &str, n: usize| ((t.parse::<usize>().unwrap() + n) % (2 * l)).to_string();
+                as1_tokens(&a[3]).split(' ').map(|t| if both == 0 { tok(t, shift) } else { format!("{},{}", tok(t, shift), tok(t, shift + both)) }).collect::<Vec<_>>().join(" ")
+            };
+            let beats = toks.split(' ').count();
             let hs: Vec<f64> = if pin { a[4].split(',').map(|x| x.parse().unwrap()).collect() } else { a[4].split(',').map(fb).collect() };
             let subs = turned(0.0, &[0]);
             let modes = vc_modes(l);
@@ -412,22 +425,25 @@ fn main() {
             let mut count = 0;
             for (hi, h) in hs.iter().enumerate() {
                 for (mi, k) in modes.iter().enumerate() {
-                    let blk = Block::new(l, *k, subs.clone(), 0, mr::diag());
+                    let blk = Block::new(l, *k, subs.clone(), place, mr::diag());
                     let t = six(&blk).expect("a V-C mode off the cone");
                     let n = if pin { 3 } else { NC };
                     let v: Vec<Vec<C>> = (0..n).map(|s| embed(&blk, &t, &if pin { class3(s) } else { sector(s) })).collect();
                     let mut all: Vec<String> = v.iter().map(|x| cvec(x)).collect();
                     if pin {
                         all.push(cvec(&embed(&blk, &t, &sector(3))));
+                        if odd {
+                            all.push(cvec(&embed(&blk, &t, &sector(0))));
+                        }
                     }
-                    let sp = spec(l, *k, 0, mr::diag(), &subs);
+                    let sp = spec(l, *k, place, mr::diag(), &subs);
                     for s in 0..n {
                         writeln!(f, "{}|{}|{}|{} B {} {} {} {} {} {} {} 1 {} {}", if pin { "A" } else { "Z" }, hi, mi, s, sp, ch, hx(*h), beats, cvec(&v[s]), all.len(), all.join(" "), s, toks).unwrap();
                         count += 1;
                     }
                 }
             }
-            println!("br3ref {}: {} modes, {} requests", a[1], modes.len(), count);
+            println!("br3ref {}: {} modes, {} requests, place {}, plane shifted {} half-cells, second read {} half-cells on", a[1], modes.len(), count, place, shift, both);
         }
         other => panic!("unknown stage {}", other),
     }

@@ -18,6 +18,7 @@ pub mod barrington4k;
 pub mod barrington5k;
 /// The CELL tier's referee (`kernel/SPEC_CELL.md`): the entropy of a cut of a walk's filled band.
 pub mod cell;
+pub mod cell_on;
 pub mod coarse;
 pub mod exact;
 pub mod exact3;

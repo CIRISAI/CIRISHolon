@@ -811,7 +811,9 @@ about any sample of material.
   standing read and `0.7792` held by the pump; no count gives one at a part in a thousand. A pilot off the staked
   point: the share runs smoothly with the pump and crosses `3/64` near a pump of `0.016`, `0.8` of the read. A
   second pilot: the share is set by the two ratios, turn to read and pump to turn; at the standing turn to read,
-  `1.5`, the cell is one at a pump of `0.58` to `0.59` of the turn and `0.92` to `0.93` at half. Owed: which regime
+  `1.5`, the cell is one at a pump of `0.58` to `0.59` of the turn and `0.92` to `0.93` at half. In Lean
+  (`HeldRatio.lean`, 4 theorems): the state a pump holds depends on the beat and the pump through
+  `((1 - a) / a) (1 - M)` alone. Owed: which regime
   the horizon's wall is in, what in the walk sets the pump against the turn on the wall.
 - **55. `T*` against the gravitational-wave limit.** `T* = 1.88e16` GeV against `r < 0.036` at 95 % (arXiv:2110.00483);
   instant reheating allows at most `4.8e15` GeV at `g* = 228.75`, so `T*` is `3.9` times that. What is the frame's

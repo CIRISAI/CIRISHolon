@@ -95,6 +95,10 @@ apart.
   the record's standing ratio of turn to read, `1.5`, and a pump of half the turn, the cell is `0.924` and `0.933`
   Planck lengths, and it is one at a pump of `0.58` to `0.59` of the turn. With the turn equal to the read it is one at a
   pump of `0.80` of the turn.
+- **Why the ratios** (`lean/CIRISHolon/HeldRatio.lean`, 4 theorems, no `sorry`; a planted sign is refused): the
+  state a pump of strength `a` holds under a beat `M` is the inverse of `1 + ((1 - a) / a) (1 - M)` on the whole
+  vector. A beat that removes `ε G` enters as `(1 - a) (ε / a) G`, so two scales at one ratio hold one state; what
+  the pilot sees move is the factor `1 - a` and the beat's second order.
 
 ## What is owed
 

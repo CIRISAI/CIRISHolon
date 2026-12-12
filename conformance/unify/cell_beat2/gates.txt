@@ -1,0 +1,34 @@
+CELL-BEAT-2 (conformance/unify/CELL_BEAT2_STAKE.md), gates taken 2026-12-11 on the read-on tier (kernel/SPEC_CELL_ON.md)
+--- G1, the tier: node gate_cell_on.mjs
+PASS G1 phi: 256 of 256 bit for bit
+PASS G1 w: 768 of 768 bit for bit
+PASS G1 fill: 64 of 64 bit for bit
+PASS G1 share: 24 of 24 bit for bit
+PASS G1 scut: 296 of 296 bit for bit
+PASS G1 rows: 4 of 4 bit for bit
+PASS G1 wsum: 4 of 4 bit for bit
+the longest chain among the pins: 96 sites, segments to 192
+PASS G1 tier CELL's pins on this kernel: GATE G1 GREEN: 4628 of 4628
+kernel sha256 a8597f586bf63d145b8b3d56baee2fbb5e4ed833e317293e6b4ca9b3a94264f0
+pins sha256 efe2dcf086c01108fc6e48137369e14b1b746b46c7a1c2dd5eccb48021529ba7 count 1416
+PINS GREEN: 1416 of 1416 bit for bit
+--- plant P1 (one multiply dropped in the eigenvalue routine): node gate_cell_on.mjs --wasm <planted kernel>
+FAIL G1 share: 0 of 24 bit for bit
+FAIL G1 scut: 0 of 296 bit for bit
+FAIL G1 rows: 0 of 4 bit for bit
+FAIL G1 tier CELL's pins on this kernel: GATE G1 RED: 2580 of 4628 differ
+PINS RED: 1092 of 1416 bit for bit; first misses share#1088, share#1089, share#1090, share#1091, share#1092
+--- G2, G3, G4, G5, G8 and plants P2, P3, P4, P5, P9: node cellbeat2.mjs gates <dir> conformance/unify/cell_beat1
+PASS G2 the read off again: 0.731015, 1.088117, 0.751500 against CELL-BEAT-1's 0.731104, 1.088206, 0.751588; relative differences 1.21e-4, 8.12e-5, 1.18e-4 (bar 1e-3)
+CAUGHT P2 the kept length at 0.99: relative differences 7.48e-2, 5.87e-2, 7.15e-2 on the 3 axes
+PASS G3 one link: through a link, the largest miss of log 2 - held w at w = 0, 1/4, 1/2, 3/4, 1 is 1.23e-14; between links the largest share is 9.73e-14 (bar 1e-10)
+CAUGHT P3 the link's weight entered as w^2 at w = 1/2: G3 misses by 9.92e-2
+PASS G4 the wear: the kept length at Phi = 0 is 1 to the bit; at Phi = 3.499999999999999 the leading rate is 4.889531124e-3 against the record's 4.889531e-3, difference 1.24e-10 (bar 5e-10); at 200 momenta over 512 beats the largest growth is 0 units in the last place (bar 4)
+CAUGHT P4 the read's keep at exp(-2 h): the rate is 9.821303e-3, 4.93e-3 from the record's
+PASS G5 the pump: the fixed point's largest residual at 205 momenta is 5.89e-17 (bar 1e-13); the mean of f* . n_R over RENT-CUT-1's 4,096 modes is 0.1137048929493 against 0.113704892949, difference 3.39e-13 (bar 1e-12)
+CAUGHT P5 the pump at a = 0.011: the mean is 0.120794012627, 7.09e-3 from the record's
+PASS G8 arm H: the kept length against the host's own form at 8 momenta (Phi from 6.53 to 22.11): largest difference 8.88e-16 (bar 1e-12)
+CAUGHT P9 arm H, the order swapped in the fragment: the smallest difference from the host's form is 1.47e-5
+PASS G8 arm P: the kept length against the host's own form at 8 momenta (Phi from 6.53 to 22.11): largest difference 9.16e-16 (bar 1e-12)
+CAUGHT P9 arm P, the order swapped in the fragment: the smallest difference from the host's form is 2.97e-3
+GATES GREEN (G2, G3, G4, G5, G8; plants P2, P3, P4, P5, P9)

@@ -16,6 +16,8 @@
 //!   br3ref rungs <L> <gamma-bits> [scale=1]            eps_*: the fraction at which the median over the modes of
 //!       x = |D| / Gamma_b is 1/256, D = (E_5 - E_0) / 5 (bisection); prints eps_* and the median at each rung
 //!       eps_* 2^j, j = 0, 1, 2, 3, 6, 8 (scale: G-RUNG's plant, every rung's fraction times it)
+//!   (amendment 2: `rungs` sets the rungs on the modes the turn splits, prints their list as `split i,j,..` and, at each rung,
+//!   the largest `|D|` over the unsplit modes)
 //!   br3ref emit <L> <schedules> <h-bits> <gamma-bits> <eps-bits> <tag> <out> [axes=0] [ch=0] [first=0] [draw=<i,j,..>]
 //!       for every mode (or the drawn ones) B requests keyed `<tag>|<mode>|<i>`, i from <first> to 5: start i = 0 is `b`,
 //!       i = 1 .. 5 are `e_1 .. e_5`; fidelity vectors: the start, then `B_0 .. B_5`; the series of the start; AS1's
@@ -299,7 +301,14 @@ fn main() {
         "rungs" => {
             let l: usize = a[2].parse().unwrap();
             let gamma = fb(&a[3]);
-            let modes = vc_modes(l);
+            let all = vc_modes(l);
+            // amendment 2: the rungs are set on the modes the turn splits, |D| >= eps at eps = 1e-5
+            let d_at = |k: &[f64; 3], e: f64| six(&Block::new(l, *k, turned(e, &[0]), 0, mr::diag())).map(|t| t.d.abs());
+            let is_split: Vec<bool> = all.iter().map(|k| d_at(k, 1e-5).map_or(false, |d| d >= 1e-5)).collect();
+            let modes: Vec<[f64; 3]> = all.iter().zip(&is_split).filter(|(_, s)| **s).map(|(k, _)| *k).collect();
+            let unsplit: Vec<[f64; 3]> = all.iter().zip(&is_split).filter(|(_, s)| !**s).map(|(k, _)| *k).collect();
+            println!("br3ref rungs: split modes {} of {}, unsplit {}", modes.len(), all.len(), unsplit.len());
+            println!("split {}", is_split.iter().enumerate().filter(|(_, s)| **s).map(|(i, _)| i.to_string()).collect::<Vec<_>>().join(","));
             let (mut lo, mut hi) = (1e-9f64, 1e-1f64);
             let target = 1.0 / 256.0;
             let scale: f64 = a.iter().skip(4).find_map(|o| o.strip_prefix("scale=").map(|v| v.parse().unwrap())).unwrap_or(1.0);
@@ -319,6 +328,8 @@ fn main() {
             for j in [0, 1, 2, 3, 6, 8] {
                 let e = es * scale * (2.0f64).powi(j);
                 println!("rung {} eps {:.9e} bits {} median x {:.9e} target {:.9e}", j, e, hx(e), median_x(l, &modes, e, &[0], gamma), (2.0f64).powi(j) / 256.0);
+                let worst = unsplit.iter().filter_map(|k| d_at(k, e)).fold(0.0f64, f64::max);
+                println!("unsplit {} largest |D| {:.3e}", j, worst);
             }
         }
         "emit" => {

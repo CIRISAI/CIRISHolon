@@ -9,6 +9,8 @@ machine; the limits below come from times measured on the loaded machine, the re
 limit stops a job and reads nothing), M-RESERVE-BREACHED (no reserve is declared here; "stay unread" is the
 order of the read, `KERNEL_B_LOG.md`).
 
+witness: none (this amendment sets a cap and a time limit for runs; it adds no gate and reads nothing).
+
 ## What was seen
 
 Counts and times only. No value of a line on lists 0 and 1 was read; the stored lines stay unread until every

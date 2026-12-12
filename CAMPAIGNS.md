@@ -617,6 +617,13 @@ The sources are opened in
   HAND-3 measured as `Pi_L = +1.2695`. The second piece: a pair is one line, and its weight is the first power
   `c(t) = n . M^t n`, not HAND-3's `c(t)^2` (`lean/CIRISHolon/PairLine.lean`, 6 theorems). Owed: light's loop with both,
   staked after stage 1.
+  State, 2026-12-12, later: HAND-4's draft is not frozen (its review, `hand4_prefreeze/REVIEW.md`: carried through
+  the link, the read wears pair and vacuum alike and the logarithm stays). CONE-COUNT (`conformance/unify/CONE_COUNT.md`,
+  `lean/CIRISHolon/ConeCount.lean`, 12 theorems): of the 1,024 counts of the beat's ten node orbits exactly four give
+  light no logarithm, none, the origin, the eight corners and both, exact on the nodes' velocity matrices, every other
+  count at least `0.0022` away and certified against the table's rounding; the cell admits only the origin's; the
+  ratio ninety is retired (`ninety_excluded`). Owed: COUNT-1, three readings of one count (light's deficit on the
+  origin's cone, the electron's line through the origin's copies at `±(2π/3) e_a`, the beat's per-cone weight).
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

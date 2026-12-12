@@ -520,7 +520,12 @@ The sources are opened in
   (forecast, met), V-PART (forecast V-FOURTH), B-NONE (forecast, met). Which law the light copies take is set by
   the branch, and the branch is the hand's (44, 133). `lean/CIRISHolon/MirrorKeeps.lean` (15 theorems) proves what
   an exact mirror keeps, and `lean/CIRISHolon/MirrorSpin.lean` (11 theorems) the spin's part: the read reaches an
-  odd pair by the difference of its two spin vectors, and the second pair is worn at 4 times the first. Next line: the sizes of the two laws against the measured mass ratios, with the mixing
+  odd pair by the difference of its two spin vectors, and the second pair is worn at 4 times the first.
+  **The branch is derived for a turn that keeps the walk's half-turns of space** (`conformance/unify/TURN_BRANCH.md`,
+  `lean/CIRISHolon/TurnBranch.lean`, 11 theorems): the beat keeps the half-turn of space about each axis at every
+  mode, to the bit; a half-turn sends copy `c` to copy `-c`; only the 2 centred windows are odd, and the window
+  `0 .. 5` is not; the edge copy is its own mirror image. Owed: that the hand keeps the half-turns (44, 133), and
+  what the edge copy takes. Next line: the sizes of the two laws against the measured mass ratios, with the mixing
   (135).
 - **135. The quark mixing.** The frame has no free parameter, so the mixing angles and the CP phase of the quarks
   are owed as a derivation; nothing on the record computes them. At rank one, up and down are aligned because it is

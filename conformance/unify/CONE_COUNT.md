@@ -40,16 +40,24 @@ algebraic node weights over `12 pi^2`, `X_F = (16 ln 3 - 3) / (72 pi^2)` carries
 at `κ e_a` is one turn about `a` by `3 κ` (`axis_beat`): the other axes' sub-steps turn by nothing and axis `a`
 takes six half-cells, three cells a beat, the forced three. So on each axis the beat repeats every `2π/3`, exactly
 (`axis_copies`), its `+1` nodes are the whole multiples of `2π/3` (`axis_node_iff`) and its `-1` nodes the odd
-multiples of `π/3` (`axis_half_iff`). The six points where the electron's price takes its `ln 3` carry the origin's
-beat (`six_are_copies`): the internal electron sits at `-(2π/3) e_a`, the origin's copy along the axis, and the
-photon at `(2π/3) e_a`, a whole period of the axis walk. The copy holds on the axis line and is not a translation of
-the zone (`lorentz3c_runs/geometry/REGION.md`, finding 1); across the axis the copy's cone is three times as wide
-as the photon's (`RESIDUE1.md`, `R = diag(-1, 3, 3)`), and that width is the `ln 3`.
+multiples of `π/3` (`axis_half_iff`). The six points where the electron's whole-zone logarithm sits (`LORENTZ3C_ROUTE_R.md`, "Where a logarithm can
+come from"; `RESIDUE1.md`, its coefficient `G_A` carrying `ln 3`) carry the origin's beat (`six_are_copies`): there
+the internal electron sits at `-(2π/3) e_a`, the origin's copy along the axis, and the photon at `(2π/3) e_a`, a whole
+period of the axis walk. The copy holds on the axis line and is not a translation of the zone (`REGION.md`, finding
+1); across the axis the copy's cone is three times as wide as the photon's (`R = diag(-1, 3, 3)`), the `ln 3` of
+`G_A`. Route R's band `F` (axis radius `π/3`) does not reach these points: `X_F` is read inside `F`, where only the
+origin is soft, and the `ln 3` of its closed form is the band integral's, `-(16/9) π ln 3`.
 
-So under the one count, light's pair counts the origin's cone once, and the electron's line, with the photon held
-to its first band, reaches the origin's copies through a whole period of the axis walk. Light's first band, read
-in the pair's momentum, is the region where the electron's phase is below a quarter turn; it holds the origin and
-no other node, has radius `0.5236` to `0.5328` and volume `F / 8 = 0.61996`.
+## COUNT-1's first draft, and what its review found
+
+COUNT-1 (`COUNT1_STAKE.md`, draft, not frozen) held light's pair to the region `G` where the electron's phase is
+below a quarter turn, the one region around the origin whose pairs keep their phase inside light's band. Its review
+(`count1_prefreeze/REVIEW.md`, verdict RESTAKE) found that a cut on the momentum of charged lines is either fixed in
+the canonical momentum, and then a uniform link leaves surface terms (a mass for light), or rides with the link as a
+window on the beat's eigen-phases, and then the window's edge is a Fermi surface that screens. Route R's band holds
+an uncharged line, the photon, and its Ward gate passes (CG7, `1.3e-15`); light's loop has only charged lines. So the
+count does not act on light through a cut on its pair. The count stands as proved; what carries it into light's loop
+gauge-invariantly is the next derivation.
 
 ## Scope
 

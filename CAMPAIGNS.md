@@ -624,6 +624,10 @@ The sources are opened in
   count at least `0.0022` away and certified against the table's rounding; the cell admits only the origin's; the
   ratio ninety is retired (`ninety_excluded`). Owed: COUNT-1, three readings of one count (light's deficit on the
   origin's cone, the electron's line through the origin's copies at `±(2π/3) e_a`, the beat's per-cone weight).
+  Later: `AxisCopies.lean` (on each axis the beat is one turn by `3 k`; the six whole-zone logarithm points are the
+  origin's axis copies). COUNT-1's draft (light's pair held to the region where the electron's phase is below a
+  quarter turn) reviewed RESTAKE (`count1_prefreeze/REVIEW.md`): a cut on charged lines leaves a mass for light or
+  a Fermi surface; not frozen. Next: the count carried into light's loop through the charged species' own cones.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

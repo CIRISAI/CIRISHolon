@@ -636,6 +636,9 @@ The sources are opened in
   campaign 100b's remainder and the hand's size together.
   The read's width is derived: it is the overlap of the two records the read writes (`ReadWidth.lean`), so a read
   that writes one bit has width zero (a quarter-turn coupling). Owed: the read's turn `δ` and axis angle `χ`.
+  HAND-1 stage 1 taken whole (108 of 108 integrals on each beat, none capped; plants caught; G-H1c, G-H5, G-H6, G-H7
+  green); G-H3's ratio clause was read below the integrator's floor, so amendment 5 (`HAND1_AMEND5.md`) reruns its
+  longitudinal lines ten times tighter and reads it once the axes agree; the stage-1 read waits on that rerun.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

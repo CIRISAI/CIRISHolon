@@ -54,5 +54,6 @@ import CIRISHolon.Periods
 import CIRISHolon.OrderBlind
 import CIRISHolon.Tower
 import CIRISHolon.Contact
+import CIRISHolon.LinkRead
 import CIRISHolon.WordCost
 import CIRISHolon.HandFit

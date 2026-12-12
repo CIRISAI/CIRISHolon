@@ -610,6 +610,12 @@ The sources are opened in
   green, 9 of 9, under amendment 8; the two parts add to the whole within `1.26e-16` of their sizes, bit for bit
   with the twin on each part, and the exterior holds 2 of every 3 rule points (`hand1_runs/G_D5_gate.txt`). No
   integral for HAND-3 has been taken.
+  State, 2026-12-12 (branch `hand1/drive-amend2`): the read carries the link (`conformance/unify/LINK_READ.md`,
+  `lean/CIRISHolon/LinkRead.lean`, 25 theorems, three plants refused). The read's turn `1 - cos(m k)` is built of the
+  walk's own hops, so a link on the hops is a link on the read; with it on both a longitudinal link keeps the beat's
+  spectrum for every `z` at every order, and left off the read it moves a trace (`3` to `1` on two sites), the fault
+  HAND-3 measured as `Pi_L = +1.2695`. The first of the hand's two pieces; the pair's weight forced by the walk is the
+  second, then light's loop with both, after stage 1.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

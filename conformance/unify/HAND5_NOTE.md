@@ -40,7 +40,9 @@ their masses. One speed is `delta_gamma(h*) = X_F`. The mechanism is proved; the
 The record already names the form: NODES-READ-1 (`conformance/omega/NODES_READ1_RESULTS.md`) reads the turning law
 `G(k) = Σ_a [4 (1 - cos k_a) + (1 - cos 2 k_a)]`, zero only at the origin, and says it "has the form of Wilson's term
 for lattice fermions"; its strength there is a parameter of the read model (`Γ = 1.25 h` at the 35 nodes, half-life
-`142` beats). Deriving the law and its strength from the walk is campaign 100b. So the hand's size and 100b are one
+`142` beats). The law's form is the walk's: it is the sum over the beat's fifteen sub-steps of each hop's turn
+`1 - cos (w k_a)`, four hops of one half-cell and one of two on each axis (`lean/CIRISHolon/ReadLaw.lean`,
+`law_is_subs`; its one zero is the origin, `law_zero_iff`). Its strength from the walk is the rest of campaign 100b. So the hand's size and 100b are one
 derivation: the turning law's strength from the walk, read through light's price against `X_F`.
 
 misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-LOOP-BLIND, M-BARE-CHARGE.
@@ -50,4 +52,4 @@ misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-LOOP-BLIND, M-BARE-CHARGE.
 - M-BARE-CHARGE: 'charged lines' names the electron lines of light's loop; no charge is read here.
 - M-LOOP-BLIND: no loop is computed here; the loop is part 1, owed.
 
-witness: `CIRISHolon.WilsonRead.dirac_sq`, `CIRISHolon.WilsonRead.wilson_zero_iff`, `CIRISHolon.LinkRead.turnOp_dress`.
+witness: `CIRISHolon.ReadLaw.law_is_subs`, `CIRISHolon.WilsonRead.dirac_sq`, `CIRISHolon.WilsonRead.wilson_zero_iff`, `CIRISHolon.LinkRead.turnOp_dress`.

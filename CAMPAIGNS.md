@@ -631,6 +631,9 @@ The sources are opened in
   `lean/CIRISHolon/WilsonRead.lean`, 5 theorems): it gaps every cone but the origin's and keeps the link, so light's
   logarithm goes gauge-invariantly. Owed: light's price with the masses, staked after stage 1's read, and the
   strength `h*` from the walk (R-ONE is used, not derived).
+  The read's turning law is derived in form from the walk: the sum over the beat's fifteen sub-steps of each hop's
+  turn (`lean/CIRISHolon/ReadLaw.lean`, `law_is_subs`), NODES-READ-1's `G`, which has Wilson's form; its strength is
+  campaign 100b's remainder and the hand's size together.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

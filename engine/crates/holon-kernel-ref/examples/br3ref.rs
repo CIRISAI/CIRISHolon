@@ -1,0 +1,423 @@
+//! Campaign 131, BREAK-RANK-ONE-3 (`conformance/unify/BREAK_RANK_ONE3_STAKE.md`): the referee stage. It builds the carrier
+//! T(eps) (V-C with every sub-step along the turned directions at its size times `1 + eps`), the six copies on the block's
+//! diagonal with their own band `+`, the sector vectors, the walk's own light vectors and the six-level form, with
+//! MOVING-READ-1's bound functions (`Block::new`, `beat_from_n`, `up_along`), and writes `B` requests in campaign 131's request
+//! language (`br1ref.rs`, header). The requests are answered by lane R's runner on the kernel (`gate_s1x/mr1_run.mjs`) and, for
+//! the bit gate, by `br1ref answer kernel`. This stage answers nothing.
+//!
+//! The six copies: `j = 0 .. 5` at `q = 2 pi j / 3` (block index `m = j L / 3`). On V-C the beat at each is the same matrix.
+//! The sector vector `B_s = 6^(-1/2) sum_j e^(-2 pi i s j / 6) |j, u_j>` sits on the sites with `n1 + n2 + n3 = s (mod 6)`,
+//! in half-cells; C3's plane reads sector 0, `b = B_0`. The light vectors `e_1 .. e_5` are the eigenvectors of
+//! `P diag(E_j) P` off `b`, the largest eigenvalue first: they need the copies' eigenphases alone and nothing of the read.
+//! The form: one beat is `M = diag(e^(-i E_j)) (1 - c b b^T)`, `c = 1 - e^(-Gamma_b / 2)`; its six eigenvalues `mu` give the
+//! rates `-2 ln |mu|`.
+//!
+//! usage:
+//!   br3ref rungs <L> <gamma-bits> [scale=1]            eps_*: the fraction at which the median over the modes of
+//!       x = |D| / Gamma_b is 1/256, D = (E_5 - E_0) / 5 (bisection); prints eps_* and the median at each rung
+//!       eps_* 2^j, j = 0, 1, 2, 3, 6, 8 (scale: G-RUNG's plant, every rung's fraction times it)
+//!   br3ref emit <L> <schedules> <h-bits> <gamma-bits> <eps-bits> <tag> <out> [axes=0] [ch=0] [first=0] [draw=<i,j,..>]
+//!       for every mode (or the drawn ones) B requests keyed `<tag>|<mode>|<i>`, i from <first> to 5: start i = 0 is `b`,
+//!       i = 1 .. 5 are `e_1 .. e_5`; fidelity vectors: the start, then `B_0 .. B_5`; the series of the start; AS1's
+//!       schedule from <schedules>; channel <ch> (0 is (a), 2 the diluted read of the plant). And `<out>.ref`, one line a
+//!       mode: `<tag> <mode> eps gamma E_1-E_0 .. E_5-E_0 D x T_form rho_form rate_0 .. rate_5` (the form's six rates, the
+//!       heavy one first, the light ones rising), every f64 as the hex of its bits.
+//!   br3ref zero <L> <schedules> <h-bits,h-bits,..> <out> [ch=0]   at eps = 0: the six sector starts, keys `Z|<hi>|<mode>|<s>`,
+//!       fidelity vectors `B_0 .. B_5`, the series of the start
+//!   br3ref pin <L> <schedules> <h,h,..> <out>                     at eps = 0: AS1's three-copy class starts on copies 0, 2, 4,
+//!       keys `A|<hi>|<mode>|<l>` (h in decimal, as G-PIN's); fidelity vectors `psi_0, psi_1, psi_2, B_3`, the series of the start
+use mr1_frozen::held_reads::{self, beat_from_n, dot3};
+use mr1_frozen::moving_read as mr;
+use mr1_frozen::moving_read::{Block, Carrier, C};
+use std::f64::consts::PI;
+use std::io::Write;
+
+const NC: usize = 6;
+
+fn hx(x: f64) -> String {
+    format!("{:x}", x.to_bits())
+}
+fn fb(w: &str) -> f64 {
+    f64::from_bits(u64::from_str_radix(w, 16).unwrap())
+}
+fn cvec(v: &[C]) -> String {
+    v.iter().map(|c| format!("{} {}", hx(c.re), hx(c.im))).collect::<Vec<_>>().join(" ")
+}
+fn spec(l: usize, k: [f64; 3], place: usize, ax: [f64; 3], subs: &[(usize, f64)]) -> String {
+    let s: Vec<String> = subs.iter().map(|t| format!("{} {}", hx(t.0 as f64), hx(t.1))).collect();
+    format!("{} {} {} {} {} {} {} {} {} {}", l, hx(k[0]), hx(k[1]), hx(k[2]), place, hx(ax[0]), hx(ax[1]), hx(ax[2]), subs.len(), s.join(" "))
+}
+/// AS1's modes: the grid's modes off V-C's cone (the frozen driver's list, as `br1ref`).
+fn vc_modes(l: usize) -> Vec<[f64; 3]> {
+    let subs = Carrier::Vc { start: 0 }.subs();
+    (0..l * l * l)
+        .map(|i| held_reads::mode_k(i, l))
+        .filter(|k| {
+            let q = beat_from_n(&subs, *k, 0.0);
+            dot3([q[1], q[2], q[3]], [q[1], q[2], q[3]]).sqrt() > held_reads::CONE_BAR
+        })
+        .collect()
+}
+/// T(eps): V-C with every sub-step along the listed directions at its size times `1 + eps`.
+fn turned(eps: f64, axes: &[usize]) -> Vec<(usize, f64)> {
+    Carrier::Vc { start: 0 }.subs().into_iter().map(|(a, s)| if axes.contains(&a) { (a, s * (1.0 + eps)) } else { (a, s) }).collect()
+}
+
+#[derive(Clone, Copy)]
+struct Z(f64, f64);
+impl Z {
+    fn add(self, o: Z) -> Z {
+        Z(self.0 + o.0, self.1 + o.1)
+    }
+    fn sub(self, o: Z) -> Z {
+        Z(self.0 - o.0, self.1 - o.1)
+    }
+    fn mul(self, o: Z) -> Z {
+        Z(self.0 * o.0 - self.1 * o.1, self.0 * o.1 + self.1 * o.0)
+    }
+    fn div(self, o: Z) -> Z {
+        let d = o.0 * o.0 + o.1 * o.1;
+        Z((self.0 * o.0 + self.1 * o.1) / d, (self.1 * o.0 - self.0 * o.1) / d)
+    }
+    fn n2(self) -> f64 {
+        self.0 * self.0 + self.1 * self.1
+    }
+}
+
+/// One mode on T(eps): the six copies.
+struct Six {
+    u: [[C; 2]; NC],
+    qi: [usize; NC],
+    de: [f64; NC],
+    d: f64,
+}
+
+fn six(blk: &Block) -> Option<Six> {
+    let step = blk.l / 3;
+    let mut u = [[C::ZERO; 2]; NC];
+    let mut qi = [0usize; NC];
+    let mut lam = [C::ZERO; NC];
+    for j in 0..NC {
+        qi[j] = (j * step) % blk.qs.len();
+        let q = blk.qs[qi[j]];
+        let quat = beat_from_n(&blk.subs, [blk.k[0] + q, blk.k[1] + q, blk.k[2] + q], blk.place as f64);
+        let v = [quat[1], quat[2], quat[3]];
+        let vn = dot3(v, v).sqrt();
+        if vn < held_reads::CONE_BAR {
+            return None;
+        }
+        u[j] = mr::up_along([v[0] / vn, v[1] / vn, v[2] / vn]);
+        // the period's eigenvalue on band +: <u| B_q |u>
+        let b = blk.bq[qi[j]];
+        let bu = [b[0][0] * u[j][0] + b[0][1] * u[j][1], b[1][0] * u[j][0] + b[1][1] * u[j][1]];
+        lam[j] = u[j][0].conj() * bu[0] + u[j][1].conj() * bu[1];
+    }
+    // a beat takes |j, u_j> to e^(-i E_j) |j, u_j>; E_j - E_0 from the eigenvalues' ratio (no branch cut for a small split)
+    let mut de = [0.0f64; NC];
+    for j in 1..NC {
+        let w = lam[j] * lam[0].conj();
+        de[j] = -w.im.atan2(w.re);
+    }
+    let d = de[NC - 1] / (NC - 1) as f64;
+    Some(Six { u, qi, de, d })
+}
+
+/// The walk's own light vectors: the eigenvectors of `P diag(de) P` off `b`, the largest eigenvalue first (real, by Jacobi).
+fn light(de: &[f64; NC]) -> [[f64; NC]; NC - 1] {
+    // an orthonormal basis off b = (1,..,1)/sqrt 6: the Helmert rows
+    let mut h = [[0.0f64; NC]; NC - 1];
+    for i in 0..NC - 1 {
+        let nn = (((i + 1) * (i + 2)) as f64).sqrt();
+        for j in 0..=i {
+            h[i][j] = 1.0 / nn;
+        }
+        h[i][i + 1] = -((i + 1) as f64) / nn;
+    }
+    let n = NC - 1;
+    let mut a = [[0.0f64; NC - 1]; NC - 1];
+    for i in 0..n {
+        for k in 0..n {
+            a[i][k] = (0..NC).map(|j| h[i][j] * de[j] * h[k][j]).sum();
+        }
+    }
+    let mut v = [[0.0f64; NC - 1]; NC - 1];
+    for i in 0..n {
+        v[i][i] = 1.0;
+    }
+    for _ in 0..100 {
+        let mut off = 0.0;
+        for p in 0..n {
+            for q in p + 1..n {
+                off += a[p][q] * a[p][q];
+            }
+        }
+        if off == 0.0 {
+            break;
+        }
+        for p in 0..n {
+            for q in p + 1..n {
+                if a[p][q] == 0.0 {
+                    continue;
+                }
+                let th = 0.5 * (2.0 * a[p][q]).atan2(a[q][q] - a[p][p]);
+                let (c, s) = (th.cos(), th.sin());
+                for k in 0..n {
+                    let (akp, akq) = (a[k][p], a[k][q]);
+                    a[k][p] = c * akp - s * akq;
+                    a[k][q] = s * akp + c * akq;
+                }
+                for k in 0..n {
+                    let (apk, aqk) = (a[p][k], a[q][k]);
+                    a[p][k] = c * apk - s * aqk;
+                    a[q][k] = s * apk + c * aqk;
+                }
+                for k in 0..n {
+                    let (vkp, vkq) = (v[k][p], v[k][q]);
+                    v[k][p] = c * vkp - s * vkq;
+                    v[k][q] = s * vkp + c * vkq;
+                }
+            }
+        }
+    }
+    let mut idx: Vec<usize> = (0..n).collect();
+    idx.sort_by(|x, y| a[*y][*y].partial_cmp(&a[*x][*x]).unwrap());
+    let mut out = [[0.0f64; NC]; NC - 1];
+    for (o, i) in idx.iter().enumerate() {
+        for j in 0..NC {
+            out[o][j] = (0..n).map(|k| v[k][*i] * h[k][j]).sum();
+        }
+        // a fixed sign: the first component that is not small is positive
+        let lead = (0..NC).find(|j| out[o][*j].abs() > 1e-9).unwrap();
+        if out[o][lead] < 0.0 {
+            for j in 0..NC {
+                out[o][j] = -out[o][j];
+            }
+        }
+    }
+    out
+}
+
+/// The form's six rates for a beat, the heavy one first and the light ones rising: `M = W (1 - c b b^T)`, `W = diag(w_j)`,
+/// `w_j = e^(-i de_j)`; its eigenvalues are the roots of `prod(mu - w_j) + (c / 6) sum_j w_j prod_{l != j}(mu - w_l)`.
+fn form_rates(de: &[f64; NC], gamma: f64) -> [f64; NC] {
+    let c = 1.0 - (-gamma / 2.0).exp();
+    let w: Vec<Z> = de.iter().map(|e| Z(e.cos(), -e.sin())).collect();
+    let p = |mu: Z| -> Z {
+        let t: Vec<Z> = w.iter().map(|x| mu.sub(*x)).collect();
+        let mut prod = Z(1.0, 0.0);
+        for x in &t {
+            prod = prod.mul(*x);
+        }
+        let mut sum = Z(0.0, 0.0);
+        for j in 0..NC {
+            let mut q = w[j];
+            for (l, x) in t.iter().enumerate() {
+                if l != j {
+                    q = q.mul(*x);
+                }
+            }
+            sum = sum.add(q);
+        }
+        prod.add(Z(c / NC as f64, 0.0).mul(sum))
+    };
+    let mut z: Vec<Z> = (0..NC).map(|i| { let a = 0.4 + 2.0 * PI * i as f64 / NC as f64; Z(0.9 * a.cos(), 0.9 * a.sin()) }).collect();
+    for _ in 0..5000 {
+        let old = z.clone();
+        for i in 0..NC {
+            let mut den = Z(1.0, 0.0);
+            for j in 0..NC {
+                if j != i {
+                    den = den.mul(z[i].sub(old[j]));
+                }
+            }
+            z[i] = z[i].sub(p(z[i]).div(den));
+        }
+    }
+    let mut r: Vec<f64> = z.iter().map(|m| -m.n2().ln()).collect();
+    r.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    let mut out = [0.0f64; NC];
+    out[0] = r[NC - 1];
+    for i in 1..NC {
+        out[i] = r[i - 1];
+    }
+    out
+}
+
+/// A vector of the block from six coefficients on `|j, u_j>`, normalised.
+fn embed(blk: &Block, t: &Six, c: &[Z; NC]) -> Vec<C> {
+    let mut psi = vec![C::ZERO; blk.dim()];
+    for j in 0..NC {
+        let cj = C::new(c[j].0, c[j].1);
+        psi[2 * t.qi[j]] += cj * t.u[j][0];
+        psi[2 * t.qi[j] + 1] += cj * t.u[j][1];
+    }
+    let nn = mr::vnorm(&psi);
+    for x in psi.iter_mut() {
+        *x = x.scale(1.0 / nn);
+    }
+    psi
+}
+fn sector(s: usize) -> [Z; NC] {
+    let mut c = [Z(0.0, 0.0); NC];
+    for j in 0..NC {
+        let ph = -2.0 * PI * (s * j) as f64 / NC as f64;
+        c[j] = Z(ph.cos(), ph.sin());
+    }
+    c
+}
+/// AS1's three-copy class vector `psi_l`, on copies 0, 2, 4 (`q = 4 pi r / 3`).
+fn class3(lc: usize) -> [Z; NC] {
+    let mut c = [Z(0.0, 0.0); NC];
+    for r in 0..3 {
+        let ph = -2.0 * PI / 3.0 * (lc * r) as f64;
+        c[2 * r] = Z(ph.cos(), ph.sin());
+    }
+    c
+}
+fn median(mut v: Vec<f64>) -> f64 {
+    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    let n = v.len();
+    if n % 2 == 1 {
+        v[n / 2]
+    } else {
+        0.5 * (v[n / 2 - 1] + v[n / 2])
+    }
+}
+fn median_x(l: usize, modes: &[[f64; 3]], eps: f64, axes: &[usize], gamma: f64) -> f64 {
+    let subs = turned(eps, axes);
+    median(modes.iter().filter_map(|k| six(&Block::new(l, *k, subs.clone(), 0, mr::diag())).map(|t| t.d.abs() / gamma)).collect())
+}
+fn as1_tokens(path: &str) -> String {
+    let s = std::fs::read_to_string(path).unwrap();
+    let line = s.lines().find(|x| x.starts_with("AS1 ")).expect("no AS1 schedule");
+    line.split_once(' ').unwrap().1.to_string()
+}
+
+fn main() {
+    let a: Vec<String> = std::env::args().collect();
+    match a[1].as_str() {
+        "rungs" => {
+            let l: usize = a[2].parse().unwrap();
+            let gamma = fb(&a[3]);
+            let modes = vc_modes(l);
+            let (mut lo, mut hi) = (1e-9f64, 1e-1f64);
+            let target = 1.0 / 256.0;
+            let scale: f64 = a.iter().skip(4).find_map(|o| o.strip_prefix("scale=").map(|v| v.parse().unwrap())).unwrap_or(1.0);
+            for _ in 0..200 {
+                let mid = (lo * hi).sqrt();
+                if median_x(l, &modes, mid, &[0], gamma) < target {
+                    lo = mid;
+                } else {
+                    hi = mid;
+                }
+                if hi / lo - 1.0 < 1e-12 {
+                    break;
+                }
+            }
+            let es = (lo * hi).sqrt();
+            println!("br3ref rungs: L {}, Gamma_b {:.9e}, {} modes; eps_* = {:.9e} (bits {})", l, gamma, modes.len(), es, hx(es));
+            for j in [0, 1, 2, 3, 6, 8] {
+                let e = es * scale * (2.0f64).powi(j);
+                println!("rung {} eps {:.9e} bits {} median x {:.9e} target {:.9e}", j, e, hx(e), median_x(l, &modes, e, &[0], gamma), (2.0f64).powi(j) / 256.0);
+            }
+        }
+        "emit" => {
+            let l: usize = a[2].parse().unwrap();
+            let toks = as1_tokens(&a[3]);
+            let beats = toks.split(' ').count();
+            let h = fb(&a[4]);
+            let gamma = fb(&a[5]);
+            let eps = fb(&a[6]);
+            let tag = &a[7];
+            let mut axes = vec![0usize];
+            let (mut ch, mut first) = (0i32, 0usize);
+            let mut draw: Option<Vec<usize>> = None;
+            for o in a.iter().skip(9) {
+                if let Some(v) = o.strip_prefix("axes=") {
+                    axes = v.split(',').map(|x| x.parse().unwrap()).collect();
+                } else if let Some(v) = o.strip_prefix("ch=") {
+                    ch = v.parse().unwrap();
+                } else if let Some(v) = o.strip_prefix("first=") {
+                    first = v.parse().unwrap();
+                } else if let Some(v) = o.strip_prefix("draw=") {
+                    draw = Some(v.split(',').map(|x| x.parse().unwrap()).collect());
+                }
+            }
+            let subs = turned(eps, &axes);
+            let modes = vc_modes(l);
+            let mut f = std::fs::File::create(&a[8]).unwrap();
+            let mut g = std::fs::File::create(format!("{}.ref", a[8])).unwrap();
+            let (mut count, mut skipped) = (0, 0);
+            for (mi, k) in modes.iter().enumerate() {
+                if let Some(d) = &draw {
+                    if !d.contains(&mi) {
+                        continue;
+                    }
+                }
+                let blk = Block::new(l, *k, subs.clone(), 0, mr::diag());
+                let t = match six(&blk) {
+                    Some(t) => t,
+                    None => {
+                        skipped += 1;
+                        continue;
+                    }
+                };
+                let lv = light(&t.de);
+                let mut cs: Vec<[Z; NC]> = vec![sector(0)];
+                for i in 0..NC - 1 {
+                    let mut c = [Z(0.0, 0.0); NC];
+                    for j in 0..NC {
+                        c[j] = Z(lv[i][j], 0.0);
+                    }
+                    cs.push(c);
+                }
+                let v: Vec<Vec<C>> = cs.iter().map(|c| embed(&blk, &t, c)).collect();
+                let sv: Vec<String> = (0..NC).map(|s| cvec(&embed(&blk, &t, &sector(s)))).collect();
+                let sp = spec(l, *k, 0, mr::diag(), &subs);
+                for i in first..NC {
+                    let me = cvec(&v[i]);
+                    writeln!(f, "{}|{}|{} B {} {} {} {} {} {} {} {} 1 0 {}", tag, mi, i, sp, ch, hx(h), beats, me, NC + 1, me, sv.join(" "), toks).unwrap();
+                    count += 1;
+                }
+                let fr = form_rates(&t.de, gamma);
+                let tform: f64 = fr[1..].iter().sum();
+                let rho = fr[1] / fr[NC - 1];
+                let des: Vec<String> = t.de[1..].iter().map(|x| hx(*x)).collect();
+                let frs: Vec<String> = fr.iter().map(|x| hx(*x)).collect();
+                writeln!(g, "{} {} {} {} {} {} {} {} {} {}", tag, mi, hx(eps), hx(gamma), des.join(" "), hx(t.d), hx(t.d.abs() / gamma), hx(tform), hx(rho), frs.join(" ")).unwrap();
+            }
+            println!("br3ref emit: tag {}, eps {:.9e}, axes {:?}, channel {}; {} requests, {} modes skipped (a copy on the cone)", tag, eps, axes, ch, count, skipped);
+        }
+        "zero" | "pin" => {
+            let l: usize = a[2].parse().unwrap();
+            let toks = as1_tokens(&a[3]);
+            let beats = toks.split(' ').count();
+            let pin = a[1] == "pin";
+            let ch: i32 = a.iter().skip(6).find_map(|o| o.strip_prefix("ch=").map(|v| v.parse().unwrap())).unwrap_or(0);
+            let hs: Vec<f64> = if pin { a[4].split(',').map(|x| x.parse().unwrap()).collect() } else { a[4].split(',').map(fb).collect() };
+            let subs = turned(0.0, &[0]);
+            let modes = vc_modes(l);
+            let mut f = std::fs::File::create(&a[5]).unwrap();
+            let mut count = 0;
+            for (hi, h) in hs.iter().enumerate() {
+                for (mi, k) in modes.iter().enumerate() {
+                    let blk = Block::new(l, *k, subs.clone(), 0, mr::diag());
+                    let t = six(&blk).expect("a V-C mode off the cone");
+                    let n = if pin { 3 } else { NC };
+                    let v: Vec<Vec<C>> = (0..n).map(|s| embed(&blk, &t, &if pin { class3(s) } else { sector(s) })).collect();
+                    let mut all: Vec<String> = v.iter().map(|x| cvec(x)).collect();
+                    if pin {
+                        all.push(cvec(&embed(&blk, &t, &sector(3))));
+                    }
+                    let sp = spec(l, *k, 0, mr::diag(), &subs);
+                    for s in 0..n {
+                        writeln!(f, "{}|{}|{}|{} B {} {} {} {} {} {} {} 1 {} {}", if pin { "A" } else { "Z" }, hi, mi, s, sp, ch, hx(*h), beats, cvec(&v[s]), all.len(), all.join(" "), s, toks).unwrap();
+                        count += 1;
+                    }
+                }
+            }
+            println!("br3ref {}: {} modes, {} requests", a[1], modes.len(), count);
+        }
+        other => panic!("unknown stage {}", other),
+    }
+}

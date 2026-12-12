@@ -88,4 +88,9 @@ at every strength of the read and every size of turn.
   read, staked before it is taken.
 - R-ONE as a derivation for a left word and a right word together (campaign 131): KEYSTONE-1's stake lists it as a
   relation used.
-- The word in the fair table's row and the score are the research lead's ruling.
+
+## The ruling
+
+The research lead ruled the row derived on 2026-12-12: the fair table is 14 of 18 (11 derived, 6 partly, 1 open).
+`STEELMAN.md`, `CLAUDE.md`, `README.md`, `STANCE.md` and `PRIOR_ART.md` (row C60) carry it; each stands whole as it
+was in `archive/2026-12-12/`.

@@ -544,7 +544,8 @@ The sources are opened in
   keeps the whole, every set of states and every number of beats, what the read takes is a Hermitian non-negative
   form, so `arg det(M_u M_d) = 0` whatever breaks rank one, and such a form holds a mixing phase no turn of the
   states' phases removes (the triple product `1 + i` on three states). Convergent with Beg and Tsao, Mohapatra and
-  Senjanovic, Babu and Mohapatra, Nelson, Barr. Owed here: the size of that phase on the walk's own up and down forms.
+  Senjanovic, Babu and Mohapatra, Nelson, Barr. The research lead ruled the strong CP row derived on 2026-12-12 (the
+  fair table is 14 of 18). Owed here: the size of that phase on the walk's own up and down forms.
 - **136. The remaining rows of the fair table.** Each row of `STEELMAN.md`'s comparison that is not yet derived for
   the frame is owed as a derivation with a record behind it: dark matter (what it is and its amount, against the
   measured dark-to-baryon ratio `5.36`), the size of the matter excess, the neutrino mass values, the two measured

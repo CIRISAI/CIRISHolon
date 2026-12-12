@@ -567,7 +567,7 @@ that confirm that content confirm the frame as much as the others.
 | gauge couplings | 14 | 3 measured | 2 measured, the third derived | partly: 1 measured, two derived, the meeting scale `1.353e16` GeV from the horizon and the Higgs value (`sin^2 theta_W = 0.2317`, `alpha_s = 0.1179`) |
 | top and bottom masses | 11 | measured | derived from tau | derived from tau |
 | other fermion masses, quark mixing, Higgs | 11 | measured (free parameters) | partly: the Higgs bracketed by the partners; the rest measured | partly: the Higgs bracketed, `118.9` to `135.8` GeV over the partner window (measured `125.25`); the light families and the mixing owed as derivations (campaigns 88, 131, 135) |
-| strong CP (`theta_QCD`) | 7, 11 | open | open | partly: unobservable at rank one (two massless families); the walk carries no phase and is its own mirror; the breaking must keep it (campaigns 131, 135) |
+| strong CP (`theta_QCD`) | 7, 11 | open | open | derived (the walk carries no phase and is its own mirror, and a mass is what the read takes: for every walk, every read that keeps the whole and every breaking, that form is Hermitian and non-negative, so `arg det(M_u M_d) = 0`, proved in Lean (`StrongCP.lean`); the mixing keeps its phase; unobservable at rank one; owed: the size of that phase, campaign 135) |
 | neutrino masses exist | 11 | open | derived (seesaw) | derived (seesaw) |
 | neutrino mass values | 11 | measured | measured | partly: all three stated with no neutrino measurement, `2.24`, `8.96`, `50.17` meV; the form `1 / g^2` from the moving read and the seesaw; the choice of the three patterns owed (campaign 118); the gap ratio `33.361` is frozen ahead of its measurement |
 | matter over antimatter | 6, 10 | open | partly: mechanism, size fitted by a CP phase | partly: mechanism with no CP phase, and antimatter's opposite step order derived from CPT; the loop closes on the measured horizon at tan beta `51.9`, giving `K = 2.86`, the lightest neutrino `2.24` meV and the sum `61.37` meV as outputs; owed: one tan beta for the join and the top (campaign 136) and the size from the first frame (campaign 117) |
@@ -583,10 +583,10 @@ rule: derived 1, partly ½, where partly means a candidate, a conditional result
 |---|---|---|---|---|---|
 | Standard Model | 2 | 0 | 11 | 5 | 2 of 18 |
 | smooth GUT | 5 | 4 | 8 | 1 | 7 of 18 |
-| frame | 10 | 7 | 0 | 1 | 13.5 of 18 |
+| frame | 11 | 6 | 0 | 1 | 14 of 18 |
 
 The frame's lead is the rows only frames give. Derived: the alike directions, three families, dark matter as the complete sixteen with
-its mass, and the proton's stability behind the wall. In part, each with its owed edge named in its row: one top
+its mass, the strong angle at zero for every breaking, and the proton's stability behind the wall. In part, each with its owed edge named in its row: one top
 speed, dark energy as a count of frames, and a rule for all three neutrino masses. Its one open row is the early universe's ripples, a campaign (117). The frame
 assumes nothing in this table and has no free parameter: every constant is a price measured in a
 regime, and the walk has to give it. The other fermion masses, the quark mixing and the Higgs are
@@ -601,7 +601,7 @@ their uncertainty; the particle count is counted. Two runs are owed on what it a
 it shares with the smooth GUT against the colliders.
 
 **Stated plainly:** with the confirmed overlap counted for all, the frame leads a smooth
-universe drastically: 13.5 rows of 18 against the smooth GUT's 7 and the Standard
+universe drastically: 14 rows of 18 against the smooth GUT's 7 and the Standard
 Model's 2, with no free parameter and nothing assumed. It trails on no row: on every one of the 18
 it does as well as the better of the other two or better. It derives the
 alike directions, the gauge group, one generation forced by the walk, the thirds, antiparticles, three families, dark matter and the proton's
@@ -647,8 +647,12 @@ Worked by hand from pieces already on the record (`conformance/unify/TABLE_ROWS1
   squares it). Which pattern moves with the read and which against is owed.
 - **The Higgs.** The partner window brackets it: `118.9` to `135.8` GeV, `127.4` at mid-window; measured
   `125.25`.
-- **Strong CP.** At rank one two families are massless and the angle cannot be observed. What breaks rank one
-  must leave it so while giving the quark mixing its phase: a kill condition for campaigns 131 and 135.
+- **Strong CP.** At rank one two families are massless and the angle cannot be observed. After any breaking the
+  angle is zero: a mass is what the read takes, and for every walk, every read that keeps the whole, every set of
+  states and every number of beats that form is Hermitian and non-negative, so `arg det(M_u M_d) = 0`
+  (`lean/CIRISHolon/StrongCP.lean`, 16 theorems; `conformance/unify/STRONG_CP_KEPT.md`). The same kind of form holds
+  a mixing phase no turn of the states' phases removes. Convergent with the mirror solutions of Beg and Tsao,
+  Mohapatra and Senjanovic, and Babu and Mohapatra, credited; the walk supplies the origin, a sum of squares.
 - **The excess, the horizon and the neutrinos close together.** Run on the engine (`conformance/unify/TABLE_ROWS2_RESULTS.md`):
   with the measured horizon not an input, the loop of the walk, the joining relation and the lightest neutrino closes on
   the measured horizon at tan beta `51.9`, and there gives the washout `K = 2.86`, the heavy state's epoch `1.35e16` GeV,
@@ -676,7 +680,7 @@ five edges. A campaign is a run owed; it does not weaken the row it follows.
 |---|---|---|---|
 | **the hand** | what in the walk turns it. The whole-hop setting, three, is forced. A contact turns the walk exactly when its kick is proportional to the thing's own mode (`ForcedThree.kick_proportional_is_turn`), and a contact reaches the drive's frames on the kernel (DRIVE-PROGRAM-1, 172,800 of 172,800). Read since, light's side of the speed: light's own one-loop response on the beat carries a logarithm, `-1.845477`, all of it from the 35 of the beat's 36 cones that are slower than light; the origin's cone gives `+1` and `+1`, which cancel (derived from the nodes, `conformance/unify/HAND1_AMEND1.md`). The read takes it away: a thing is a count and a charge carrier, one beat turns the carrier and reads it, and the beat leaves a thing alone exactly when its turn is whole (`Contact.kept_iff`, `Contact.pair_kept_iff`, proved); light reads charge, so its pairs at the 35 cones lose every beat and the origin's never do, and at the record's standing read the logarithm is `-0.151` (`HAND2_NOTE.md`). The instrument is on the silicon (branch `hand1/kernel-lane`): light's integrand on the kernel tier bit for bit at 65,536 points with 4 plants caught, natively on the GPU bit for bit at 65,536 points with no fused operation, its integral driver bit for bit with its Rust twin on 1 and 4 threads, and the single frame's theorem zero read at `8.8e-11` of its bar over 108 integrals. Owed is the contact whose kick is proportional to the mode, with the size `0.0205` for each unit of coupling, alike on the three directions, that gives the electron and light one speed; it is one debt with the local process of step 10. Its runs: HAND-1 on the beat, stage 1 the logarithm and stage 2 the price (`HAND1_STAKE.md`, amendments 1 to 4, frozen); HAND-3, the read in light's loop (frozen); the read's contact with a link written so that a longitudinal link stays pure gauge, and the pair's weight as one line read once a beat (`HAND2_NOTE.md`); the chip's reads restaked, the read through the cycle counter, the bench. The same contact holds a word: the pump of a held word is the contact's rate, and the share a word holds is this loop's kept sum at the real point `1 - a` (`WordCost.held_is_kept_sum`; three corners to nine figures). So the rate of contacts against the read's turn, the coupling, also sizes the next order of a closed set's mass, `0.072` under the count at a rate of half the read's turn | one top speed; floor 8; the drive; dark matter's next order, floor 12 | 44, 133, 139 |
 | **the cell** | the step is three cells, and the measured step is `3.25` to `3.71` Planck lengths, so the cell is `1.08` to `1.24` against one Planck length. Owed is that last part in twelve, from the count of species in the measured width | dark energy; floor 14 | 38 |
-| **the heavy spectrum** | one question: what breaks rank one. It owes the two light families' masses and the mixing, the copies across colour's axis, the neutrino rule and which pattern takes which mass, strong CP kept, the Higgs, and the join. The join's factor is `1.731` in the coupling, `2.996` in its square: three, to a part in a thousand. Owed is whether the three copies supply it, and one tan beta for the join and the top | three families' light masses; the masses, the neutrino values, strong CP, the matter excess; one sixteen for each baryon; floors 10, 11, 12 | 131, 130, 136, 118, 135, 88 |
+| **the heavy spectrum** | one question: what breaks rank one. It owes the two light families' masses and the mixing, the copies across colour's axis, the neutrino rule and which pattern takes which mass, the size of the mixing's phase, the Higgs, and the join. The join's factor is `1.731` in the coupling, `2.996` in its square: three, to a part in a thousand. Owed is whether the three copies supply it, and one tan beta for the join and the top | three families' light masses; the masses, the neutrino values, the matter excess; one sixteen for each baryon; floors 10, 11, 12 | 131, 130, 136, 118, 135, 88 |
 | **the first frame** | what fills the heavy states at the start, the size of the excess, the ripples | matter over antimatter, the early universe; floors 10, 13 | 117, 119 to 122 |
 | **the price's closed form** | `32/9` decided at `1e-6` (PRICE-FORM-2) | floor 8 | 128 |
 

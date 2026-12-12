@@ -145,3 +145,12 @@ result as written on the day.
 | `README.md` | the front page with the score 14.5 of 18 | `README.md`; `STEELMAN.md`, the fair table |
 | `STANCE.md` | the stance with the score 14.5 of 18 in its last table | `STANCE.md`; `STEELMAN.md`, the fair table |
 
+## 2026-12-12
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with strong CP in part and the score 13.5 of 18 | `STEELMAN.md`, the fair table (strong CP derived, 14 of 18), "What the locks give" |
+| `CLAUDE.md` | the working rules with strong CP in part and the score 13.5 of 18 | `CLAUDE.md`, "The maximal" |
+| `README.md` | the front page with the score 13.5 of 18 | `README.md`; `STEELMAN.md`, the fair table |
+| `STANCE.md` | the stance with the score 13.5 of 18 in its last table | `STANCE.md`; `STEELMAN.md`, the fair table |
+| `PRIOR_ART.md` | the credits before row C60 (the mirror solutions of the strong angle) | `PRIOR_ART.md`, row C60 |

@@ -91,7 +91,7 @@ apart.
   `0.0598`, a cell of `1.129`.
 - **A second pilot, the ratios** (`pilot_ratio_g32.txt`; the same grid, the turn and the read at `0.01, 0.01`,
   `0.015, 0.01` and `0.03, 0.02`, the pump at `0.25`, `0.5`, `0.74` and `1` of the turn): the share is set by the
-  two ratios, the turn to the read and the pump to the turn. Doubling all three strengths moves it by `1.7 %`. At
+  two ratios, the turn to the read and the pump to the turn. Doubling all three strengths moves it by `1.6 %` to `2.0 %`. At
   the record's standing ratio of turn to read, `1.5`, and a pump of half the turn, the cell is `0.924` and `0.933`
   Planck lengths, and it is one at a pump of `0.58` to `0.59` of the turn. With the turn equal to the read it is one at a
   pump of `0.80` of the turn.

@@ -20,5 +20,5 @@ mkdir -p "$D"
   for X in H P; do for a in 0 1 2; do echo "sum ${X}W 0 $a 256 16 96"; done; done
 } > "$D/jobs.txt"
 echo "jobs $(wc -l < "$D/jobs.txt"), threads $T, started $(date -Is)"
-xargs -P "$T" -L 1 sh -c 'nice -n 19 node "$0/cellbeat2.mjs" "$@" > /dev/null 2>>"${@: -1}/sum_errors.txt" && echo "done $* $(date +%H:%M:%S)" || echo "FAILED $*"' "$HERE" < <(sed "s|\$| $D|" "$D/jobs.txt") | sed "s| $D||"
+xargs -P "$T" -L 1 bash -c 'nice -n 19 node "$0/cellbeat2.mjs" "$@" > /dev/null 2>>"${@: -1}/sum_errors.txt" && echo "done $* $(date +%H:%M:%S)" || echo "FAILED $*"' "$HERE" < <(sed "s|\$| $D|" "$D/jobs.txt") | sed "s| $D||"
 echo "SUMS-DONE $(date -Is)"

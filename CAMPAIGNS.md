@@ -510,10 +510,17 @@ The sources are opened in
   off the front wears the other half at the same rate to the bit; with both read the class rate is `2.007228` times
   the keystone's and the other two classes stay at zero. Line R fired R-SAME (`1.000000` at three strengths; the
   forecast was R-FASTER, read `1.036` on the box of 9). The count is proved in `lean/CIRISHolon/SixCopies.lean`.
-  **MIRROR-1 is drafted** (`conformance/unify/MIRROR1_STAKE.md`, `e408c5d4`, not frozen): the walk's mirror modes,
-  where a turn's levels are the same on copies `j` and `-j`, and the two laws the read gives the mirror-odd pair
-  and the mirror-even three; `lean/CIRISHolon/MirrorKeeps.lean` (15 theorems) proves what a mirror that fixes the
-  read's class keeps.
+  **MIRROR-1 is read** (2026-12-11, `conformance/unify/MIRROR1_RESULTS.md`, stake frozen at `7c3a978c` after its
+  one review, branch `unify/break-rank-one3`): every gate green and 8 of 8 plants convicted on the box of 21, 108
+  mirror modes. The turned step reaches across cells, so it is built on a branch; centred on the middle copy, the
+  read reaches exactly 2 of the 5 light copies directly, the mirror's odd pair, at 108 of 108 modes: order `1.998`
+  and `1.997` in the turn, `1.093` and `1.094` in the read, the second at 4 times the first. Two of the other three
+  are fourth order in the turn (`3.837`, `3.906`) and fall as the read grows; the start that carries the copy with
+  no partner sits between (`2.629`). On BREAK-RANK-ONE-3's branch no copy is reached directly. Lines: O-PAIR
+  (forecast, met), V-PART (forecast V-FOURTH), B-NONE (forecast, met). Which law the light copies take is set by
+  the branch, and the branch is the hand's (44, 133). `lean/CIRISHolon/MirrorKeeps.lean` (15 theorems) proves what
+  an exact mirror keeps. Next line: the sizes of the two laws against the measured mass ratios, with the mixing
+  (135).
 - **135. The quark mixing.** The frame has no free parameter, so the mixing angles and the CP phase of the quarks
   are owed as a derivation; nothing on the record computes them. At rank one, up and down are aligned because it is
   the same read, so the mixing is zero until rank one is broken: the mixing is a property of the breaking, read

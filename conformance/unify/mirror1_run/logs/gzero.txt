@@ -1,0 +1,17 @@
+br3ref mirror: tag Z34, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag Z12, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag Z14, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag P1, L 21, eps 0.000000000e0, axes [0], channel 2, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 223646-5de14a running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/mirror1_run/../break_rank_one1_run/tools/mr1_run.mjs Z34.req /home/emoore/CIRISHol
+mr1_run: 648 of 648 records answered
+grace-sched: 223756-cc2d3f running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/mirror1_run/../break_rank_one1_run/tools/mr1_run.mjs Z12.req /home/emoore/CIRISHol
+mr1_run: 648 of 648 records answered
+grace-sched: 223911-ebe74e running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/mirror1_run/../break_rank_one1_run/tools/mr1_run.mjs Z14.req /home/emoore/CIRISHol
+mr1_run: 648 of 648 records answered
+grace-sched: 224021-5ec27c running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/mirror1_run/../break_rank_one1_run/tools/mr1_run.mjs P1.req /home/emoore/CIRISHolo
+mr1_run: 648 of 648 records answered
+G-ZERO strength 3/4: the 5 sector starts keep their weight at 108 of 108 mirror modes (largest 1.185e-13 against z_W 9.550e-12); Gamma_b = 1.423162222e-1 (1.423162e-1 to 1.423162e-1)
+G-ZERO strength 1/2: the 5 sector starts keep their weight at 108 of 108 mirror modes (largest 1.104e-13 against z_W 9.550e-12); Gamma_b = 8.178687320e-2 (8.178687e-2 to 8.178687e-2)
+G-ZERO strength 1/4: the 5 sector starts keep their weight at 108 of 108 mirror modes (largest 1.105e-13 against z_W 9.550e-12); Gamma_b = 3.688337124e-2 (3.688337e-2 to 3.688337e-2)
+plant P1 (the diluted read, strength 1/2): G-ZERO fails at 108 of 108 modes
+G-ZERO GREEN; plant P1 CONVICTED

@@ -1,0 +1,14 @@
+G-TURN C0: 648 of 648 requests carry the turn 0.0009765625 to the bit, the branch's base and V-C's plane
+G-TURN C1: 648 of 648 requests carry the turn 0.001953125 to the bit, the branch's base and V-C's plane
+G-TURN C2: 648 of 648 requests carry the turn 0.00390625 to the bit, the branch's base and V-C's plane
+G-TURN C34: 648 of 648 requests carry the turn 0.001953125 to the bit, the branch's base and V-C's plane
+G-TURN C14: 648 of 648 requests carry the turn 0.001953125 to the bit, the branch's base and V-C's plane
+G-TURN Y0: 648 of 648 requests carry the turn 0.0009765625 to the bit, the branch's base and V-C's plane
+G-TURN Y1: 648 of 648 requests carry the turn 0.001953125 to the bit, the branch's base and V-C's plane
+G-TURN Y2: 648 of 648 requests carry the turn 0.00390625 to the bit, the branch's base and V-C's plane
+G-TURN Y34: 648 of 648 requests carry the turn 0.001953125 to the bit, the branch's base and V-C's plane
+G-TURN Y14: 648 of 648 requests carry the turn 0.001953125 to the bit, the branch's base and V-C's plane
+G-TURN Z34: 648 of 648 requests carry the turn 0 to the bit, the branch's base and V-C's plane
+G-TURN Z12: 648 of 648 requests carry the turn 0 to the bit, the branch's base and V-C's plane
+G-TURN Z14: 648 of 648 requests carry the turn 0 to the bit, the branch's base and V-C's plane
+G-TURN GREEN: 0 of 8424 differ; plant P3 (all 3 directions turned) fails 648 of 648: CONVICTED

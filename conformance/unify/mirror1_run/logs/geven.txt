@@ -1,0 +1,7 @@
+G-EVEN branch C, turn 0.0009765625: the levels of the 2 pairs are the same within 7.461e-14 and E_1 - E_0 is over 7.461e-12 at 108 of 108 modes (largest difference 2.146e-14; smallest split 8.462e-6; median angle between u_1 and u_-1 2.064e-2 rad)
+G-EVEN branch C, turn 0.001953125: the levels of the 2 pairs are the same within 7.461e-14 and E_1 - E_0 is over 7.461e-12 at 108 of 108 modes (largest difference 2.137e-14; smallest split 3.384e-5; median angle between u_1 and u_-1 4.128e-2 rad)
+G-EVEN branch C, turn 0.00390625: the levels of the 2 pairs are the same within 7.461e-14 and E_1 - E_0 is over 7.461e-12 at 108 of 108 modes (largest difference 2.143e-14; smallest split 1.353e-4; median angle between u_1 and u_-1 8.260e-2 rad)
+plant P2 (branch Z's levels given as branch C's), turn 0.0009765625: G-EVEN fails at 108 of 108 modes (largest difference 8.961e-4)
+plant P2 (branch Z's levels given as branch C's), turn 0.001953125: G-EVEN fails at 108 of 108 modes (largest difference 3.576e-3)
+plant P2 (branch Z's levels given as branch C's), turn 0.00390625: G-EVEN fails at 108 of 108 modes (largest difference 1.416e-2)
+G-EVEN GREEN; plant P2 CONVICTED

@@ -1,0 +1,18 @@
+grace-sched: 224304-047ec8 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/mirror1_run/../break_rank_one1_run/tools/mr1_run.mjs C0.req /home/emoore/CIRISHolo
+mr1_run: 648 of 648 records answered
+grace-sched: 224414-4326da running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/mirror1_run/../break_rank_one1_run/tools/mr1_run.mjs C2.req /home/emoore/CIRISHolo
+mr1_run: 648 of 648 records answered
+grace-sched: 224522-6bf749 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/mirror1_run/../break_rank_one1_run/tools/mr1_run.mjs C34.req /home/emoore/CIRISHol
+mr1_run: 648 of 648 records answered
+grace-sched: 224630-c9b9b5 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/mirror1_run/../break_rank_one1_run/tools/mr1_run.mjs C14.req /home/emoore/CIRISHol
+mr1_run: 648 of 648 records answered
+grace-sched: 224739-2cf257 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/mirror1_run/../break_rank_one1_run/tools/mr1_run.mjs Y0.req /home/emoore/CIRISHolo
+mr1_run: 648 of 648 records answered
+grace-sched: 224849-dbcbe2 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/mirror1_run/../break_rank_one1_run/tools/mr1_run.mjs Y1.req /home/emoore/CIRISHolo
+mr1_run: 648 of 648 records answered
+grace-sched: 224959-b9c914 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/mirror1_run/../break_rank_one1_run/tools/mr1_run.mjs Y2.req /home/emoore/CIRISHolo
+mr1_run: 648 of 648 records answered
+grace-sched: 225107-12c833 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/mirror1_run/../break_rank_one1_run/tools/mr1_run.mjs Y34.req /home/emoore/CIRISHol
+mr1_run: 648 of 648 records answered
+grace-sched: 225217-8c4789 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/mirror1_run/../break_rank_one1_run/tools/mr1_run.mjs Y14.req /home/emoore/CIRISHol
+mr1_run: 648 of 648 records answered

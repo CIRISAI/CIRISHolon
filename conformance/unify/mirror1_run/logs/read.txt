@@ -1,0 +1,27 @@
+G-ONE o_1: read at 108 of 108 modes
+G-ONE o_2: read at 108 of 108 modes
+G-ONE e_1: read at 108 of 108 modes
+G-ONE e_2: read at 108 of 108 modes
+G-ONE e_3: read at 108 of 108 modes
+G-ONE z_1: read at 108 of 108 modes
+G-ONE z_2: read at 108 of 108 modes
+G-ONE z_3: read at 108 of 108 modes
+G-ONE z_4: read at 108 of 108 modes
+G-ONE z_5: read at 108 of 108 modes
+G-ONE GREEN: 10 of 10 light starts are read at more than half of the 108 modes
+line O: O-PAIR: the direct-second starts on branch C are o_1, o_2
+line V: V-PART: 2 of the even three are fourth starts
+line B: B-NONE: 0 of branch Z's 5 light starts are direct-second starts
+beside, branch C, o_1: read at 108 of 108; p median 1.998 (1.988 to 2.003), q median 1.093 (0.734 to 1.133); direct-second at 108, fourth at 0; median rate at the 5 runs 8.569e-7, 3.421e-6, 1.368e-5, 6.368e-6, 1.463e-6
+beside, branch C, o_2: read at 108 of 108; p median 1.997 (1.991 to 2.010), q median 1.094 (0.733 to 1.133); direct-second at 108, fourth at 0; median rate at the 5 runs 3.430e-6, 1.372e-5, 5.519e-5, 2.554e-5, 5.859e-6
+beside, branch C, e_1: read at 108 of 108; p median 2.629 (2.019 to 3.562), q median 0.275 (-0.785 to 1.026); direct-second at 27, fourth at 18; median rate at the 5 runs 3.399e-6, 1.631e-5, 8.504e-5, 2.495e-5, 1.111e-5
+beside, branch C, e_2: read at 108 of 108; p median 3.837 (2.763 to 3.993), q median -0.929 (-1.122 to 0.062); direct-second at 0, fourth at 90; median rate at the 5 runs 1.398e-7, 1.828e-6, 2.742e-5, 1.182e-6, 3.959e-6
+beside, branch C, e_3: read at 108 of 108; p median 3.906 (3.047 to 4.001), q median -0.999 (-1.120 to -0.245); direct-second at 0, fourth at 90; median rate at the 5 runs 1.529e-8, 2.176e-7, 3.371e-6, 1.309e-7, 4.851e-7
+beside, branch Z, z_1: read at 108 of 108; p median 3.504 (2.323 to 3.898), q median -0.690 (-1.045 to 0.639); direct-second at 9, fourth at 54; median rate at the 5 runs 2.822e-6, 2.279e-5, 2.859e-4, 2.160e-5, 4.371e-5
+beside, branch Z, z_2: read at 108 of 108; p median 3.367 (2.246 to 3.883), q median -0.573 (-1.016 to 0.745); direct-second at 9, fourth at 36; median rate at the 5 runs 2.884e-6, 1.909e-5, 2.257e-4, 2.193e-5, 3.430e-5
+beside, branch Z, z_3: read at 108 of 108; p median 3.201 (2.170 to 3.844), q median -0.393 (-0.982 to 0.851); direct-second at 9, fourth at 36; median rate at the 5 runs 2.442e-6, 1.297e-5, 1.382e-4, 1.839e-5, 2.043e-5
+beside, branch Z, z_4: read at 108 of 108; p median 2.942 (2.095 to 3.750), q median -0.105 (-0.909 to 0.953); direct-second at 18, fourth at 18; median rate at the 5 runs 1.594e-6, 7.900e-6, 6.029e-5, 1.189e-5, 8.559e-6
+beside, branch Z, z_5: read at 108 of 108; p median 2.511 (2.028 to 3.459), q median 0.401 (-0.676 to 1.043); direct-second at 36, fourth at 0; median rate at the 5 runs 5.352e-7, 2.546e-6, 1.268e-5, 4.004e-6, 1.508e-6
+beside: Gamma_b = 1.423162e-1, 8.178687e-2, 3.688337e-2 at strengths 3/4, 1/2, 1/4
+beside, branch C: the odd pair's summed rate over the even three's, median at the 3 turns: 1.1458, 0.8056, 0.3740
+beside, branch C, the six-level form's rates at the middle turn, medians (heavy first, light rising): 8.178e-2, 0.000e+0, 5.551e-17, 2.434e-7, 1.975e-6, 3.747e-6

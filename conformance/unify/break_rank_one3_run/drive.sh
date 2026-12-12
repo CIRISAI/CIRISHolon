@@ -46,7 +46,7 @@ ALL=("draw=$(grep '^split ' "$D/rungs.txt" | cut -d' ' -f2)")
 need gturn "G-TURN GREEN"; need gturn ": CONVICTED"; echo "G-TURN green, plants P3 and P3b convicted"
 
 # G-BITS and plant P2: the referee in kernel mode against lane R on the first 16 drawn modes at rung 2
-{ lane R2; lane bits; sched "referee, kernel mode (G-BITS)" 1.5 "$BIN/br1ref" answer kernel "$D/bits.req" "$D/bits.ref.tab" "$TH"; sched "referee, kernel mode (plant P2)" 1.5 "$BIN/br1ref" answer kernel "$D/bits_p2.req" "$D/bits_p2.ref.tab" "$TH"; node "$HOST" gbits "$D"; } > "$LG/gbits.txt" 2>&1
+{ rm -f "${D:?}/bits.ref.tab" "${D:?}/bits_p2.ref.tab"; lane R2; lane bits; sched "referee, kernel mode (G-BITS)" 1.5 "$BIN/br1ref" answer kernel "$D/bits.req" "$D/bits.ref.tab" "$TH"; sched "referee, kernel mode (plant P2)" 1.5 "$BIN/br1ref" answer kernel "$D/bits_p2.req" "$D/bits_p2.ref.tab" "$TH"; node "$HOST" gbits "$D"; } > "$LG/gbits.txt" 2>&1
 need gbits "G-BITS GREEN"; need gbits ": CONVICTED"; echo "G-BITS green, plant P2 convicted"
 
 # the answers of the other rungs and strengths; G-ONE-EXP and plant P4

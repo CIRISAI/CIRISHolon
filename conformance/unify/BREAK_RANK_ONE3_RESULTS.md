@@ -68,7 +68,8 @@ this read alone.
 1. Half of the heavy copy's vector lies in sector 3, which no read touches (the review's finding B1, now measured:
    `0.500000` at every mode). Its bearing on KEYSTONE-1's count of copies.
    The count is proved (`lean/CIRISHolon/SixCopies.lean`): six sectors are three classes by two parities; a class
-   is two sectors of opposite parity, half a frame's span apart; a plane sits in one sector; a vector spread over a
+   is two sectors of opposite parity, one half-step of the keystone's walk apart (the odd places of the beat are
+   after steps 1, 4, 6, 9, 11 and 14, and the words' places 0, 5 and 10 are even); a plane sits in one sector; a vector spread over a
    class has exactly half its weight on each; a read on one sector leaves the other half alone.
 2. One turn gives one light scale. What gives the second is 131's next stake.
 3. On the box of 12 a turn along one direction splits a third of the modes.

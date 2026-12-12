@@ -13,11 +13,17 @@ PROVED:
   * `class_is_two_sectors`      A class of three is exactly two of the six sectors.
   * `two_sectors_opposite_parity`
                                 The two sectors of a class have opposite parity.
-  * `whole_frame_keeps_sector`  A frame's span, six half-cells, keeps the sector.
-  * `half_frame_keeps_class_flips_parity`
-                                Half a frame's span, three half-cells, keeps the class
-                                and flips the parity: it carries a sector to the other
-                                sector of its class.
+  * `whole_step_keeps_sector`   On the keystone's walk a whole step moves six
+                                half-cells and keeps the sector.
+  * `half_step_keeps_class_flips_parity`
+                                A half-step there moves three half-cells: it keeps the
+                                class and flips the parity, so it carries a sector to
+                                the other sector of its class.
+  * `odd_places`                Of a beat's fifteen places, the sum is odd after steps
+                                1, 4, 6, 9, 11 and 14: between a frame's two half-steps
+                                along one axis.
+  * `word_places_even`          The places where words are read, the frame starts 0, 5
+                                and 10, are even.
   * `off_three_changes_class`   A hop that is not a multiple of three half-cells
                                 changes the class: the one thing that moves weight
                                 between classes.
@@ -33,9 +39,12 @@ PROVED:
 The run: with the read on its plane, the heavy copy's class vector keeps `0.500000`
 on the sector of the other parity after 512 beats, at 1,296 of 1,296 modes.
 
+So the half a read at a frame's start does not touch is the half that sits at the
+places between a frame's half-steps, where no word is read.
+
 NOT IN THIS FILE. The beat's own matrix on the block, which is what keeps `s mod 6`
-(read on the kernel, to nine figures), and which thing of the record the second
-parity is.
+(read on the kernel, to nine figures), and a read taken at an odd place, which is a
+run.
 -/
 import CIRISHolon.OneClass
 import Mathlib.Tactic
@@ -56,15 +65,42 @@ theorem class_is_two_sectors (n r : ℤ) :
 theorem two_sectors_opposite_parity (r : ℤ) : (r + 3) % 2 ≠ r % 2 := by
   omega
 
-/-- **A whole frame keeps the sector.** A frame's hops total three cells
-    (`ForcedThree.frame_spans_three_cells`), six half-cells. -/
-theorem whole_frame_keeps_sector (s m : ℤ) : (s + 6 * m) % 6 = s % 6 := by
+/-- **A whole step keeps the sector.** On the keystone's walk `U(3k)` every sub-step
+    is three times as long: a whole step moves six half-cells. -/
+theorem whole_step_keeps_sector (s m : ℤ) : (s + 6 * m) % 6 = s % 6 := by
   omega
 
-/-- **Half a frame's span keeps the class and flips the parity.** -/
-theorem half_frame_keeps_class_flips_parity (s : ℤ) :
+/-- **A half-step keeps the class and flips the parity.** On the keystone's walk a
+    half-step moves three half-cells (`KEYSTONE1_STAKE.md`: "whose sub-steps move
+    three half-cells"). -/
+theorem half_step_keeps_class_flips_parity (s : ℤ) :
     (s + 3) % 3 = s % 3 ∧ (s + 3) % 2 ≠ s % 2 := by
   constructor <;> omega
+
+/-- The hops of one frame of the keystone's walk, in half-cells: half, half, whole,
+    half, half. -/
+def frameHops : List ℕ := [3, 3, 6, 3, 3]
+
+/-- The hops of a beat: three frames, fifteen steps. -/
+def beatHops : List ℕ := frameHops ++ frameHops ++ frameHops
+
+/-- The sum along the diagonal, in half-cells, after `p` steps of the beat. -/
+def sumAfter (p : ℕ) : ℕ := (beatHops.take p).sum
+
+/-- **Every place of the beat is in the read's class.** -/
+theorem every_place_one_class : ∀ p : Fin 16, sumAfter p.val % 3 = 0 := by
+  decide
+
+/-- **The odd places.** The sum is odd exactly after steps 1, 4, 6, 9, 11 and 14:
+    between a frame's two half-steps along one axis. -/
+theorem odd_places : ∀ p : Fin 16,
+    sumAfter p.val % 2 = 1 ↔ p.val ∈ [1, 4, 6, 9, 11, 14] := by
+  decide
+
+/-- **The words' places are even.** A word is read at a frame's start: after 0, 5
+    or 10 steps. -/
+theorem word_places_even : sumAfter 0 % 2 = 0 ∧ sumAfter 5 % 2 = 0 ∧ sumAfter 10 % 2 = 0 := by
+  decide
 
 /-- **A hop off three changes the class.** -/
 theorem off_three_changes_class (s h : ℤ) (hh : h % 3 ≠ 0) : (s + h) % 3 ≠ s % 3 := by

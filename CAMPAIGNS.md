@@ -634,6 +634,8 @@ The sources are opened in
   The read's turning law is derived in form from the walk: the sum over the beat's fifteen sub-steps of each hop's
   turn (`lean/CIRISHolon/ReadLaw.lean`, `law_is_subs`), NODES-READ-1's `G`, which has Wilson's form; its strength is
   campaign 100b's remainder and the hand's size together.
+  The read's width is derived: it is the overlap of the two records the read writes (`ReadWidth.lean`), so a read
+  that writes one bit has width zero (a quarter-turn coupling). Owed: the read's turn `δ` and axis angle `χ`.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

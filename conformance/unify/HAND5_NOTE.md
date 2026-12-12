@@ -45,11 +45,35 @@ for lattice fermions"; its strength there is a parameter of the read model (`Γ 
 `law_is_subs`; its one zero is the origin, `law_zero_iff`). Its strength from the walk is the rest of campaign 100b. So the hand's size and 100b are one
 derivation: the turning law's strength from the walk, read through light's price against `X_F`.
 
-misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-LOOP-BLIND, M-BARE-CHARGE.
+## The read's strength from the walk
+
+The record's read has two strengths, each a setting of the model where it is used: its width `e` (floor 1
+`h = 0.02`, floor 2 `kappa = 0.0358`, floors 4 and 5 `h = 2/512`; `ONE_READ1_STAKE.md`, section 3) and its turn `δ`
+(`δ = 3/512` on floor 5). DIAL-1 sets the history's totals (`Φ = 2`, damping `2`) as model choices
+(`DIAL1_STAKE.md`). The record's theorems hold for every member of the class, so none of them fixes a strength.
+
+**The width is derived.** The read is the walker coupled to a fresh bath bit by `exp(-i θ A ⊗ σ_x)`, width
+`e = cos 2θ` (ONE-READ-1, "Dilation"). The two records it leaves in the bath overlap by exactly `cos 2θ`
+(`lean/CIRISHolon/ReadWidth.lean`, `record_overlap`): the width is the overlap of the records. A cell holds one unit
+of information (step 11); a read that writes its record whole into one cell leaves orthogonal records, so `e = 0`
+(`one_bit_iff`), the coupling is a quarter turn, `θ = π/4` (`quarter_turn`), and the two outcomes weigh `1/2` each
+(`weights_half`).
+
+**At `e = 0` the mass at a turned mode is set by the turn alone.** One complete read a beat keeps the part of the
+flavour vector along `n` and nothing else; a turn `φ` about `z` of a vector at polar angle `χ` leaves
+`1 - sin^2 χ (1 - cos φ)` of it along `n`. The rate at mode `k` is `Γ(k) = -2 ln |1 - sin^2 χ (1 - cos (δ G(k)))|`,
+zero at the origin and nowhere else on the cones (`ReadLaw.law_zero_iff`).
+
+**Owed: the turn `δ`, and `χ`.** With the width derived, the read's strength is its turn per unit of the walk's own
+hop turn, `δ`, and the read's axis angle `χ` (the record's `60°`). The hand's size is `Γ` at the 35 cones read
+through light's price against `X_F`; deriving `δ` (and `χ`) from the walk is what remains of campaign 100b.
+
+misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-LOOP-BLIND, M-BARE-CHARGE, M-VOLUME-SCALE.
 
 - M-PLANT-OBS, M-PLANT-SECTOR: the three plants (a doubled mass in the square, a zero mass at `(π, π, π)`, a zero
   level at every mass) are each nonzero in the sector the plant acts on, and each is refused.
 - M-BARE-CHARGE: 'charged lines' names the electron lines of light's loop; no charge is read here.
+- M-VOLUME-SCALE: 'lattice' is NODES-READ-1's quoted name for Wilson's term; nothing here scales with a volume.
 - M-LOOP-BLIND: no loop is computed here; the loop is part 1, owed.
 
-witness: `CIRISHolon.ReadLaw.law_is_subs`, `CIRISHolon.WilsonRead.dirac_sq`, `CIRISHolon.WilsonRead.wilson_zero_iff`, `CIRISHolon.LinkRead.turnOp_dress`.
+witness: `CIRISHolon.ReadWidth.record_overlap`, `CIRISHolon.ReadLaw.law_is_subs`, `CIRISHolon.WilsonRead.dirac_sq`, `CIRISHolon.WilsonRead.wilson_zero_iff`, `CIRISHolon.LinkRead.turnOp_dress`.

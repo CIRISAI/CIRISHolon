@@ -402,6 +402,117 @@ fn main() {
             }
             println!("br3ref emit: tag {}, eps {:.9e}, axes {:?}, channel {}; {} requests, {} modes skipped (a copy on the cone)", tag, eps, axes, ch, count, skipped);
         }
+        "mirror" => {
+            // MIRROR-1 (`conformance/unify/MIRROR1_STAKE.md`): the walk's mirror modes, the six copies counted from the middle.
+            //   br3ref mirror <L> <schedules> <h-bits> <gamma-bits> <eps-bits> <tag> <out> [mid=3] [ch=0] [axes=0] [draw=<n>] [sect=1] [sum=1]
+            // base modes (0, n2, n3) with exactly one of n2, n3 a multiple of L/3, off V-C's cone, keyed n2 L + n3; the block is
+            // built on the base moved back <mid> copies, so index j is copy j - mid; starts: b, the odd pair o_1, o_2, the even three
+            // (sect=1: the six sector starts; sum=1: the odd pair built as sums, a plant); `<out>.ref`, one line a mode:
+            // `<tag> <key> eps gamma E_j - E_mid (6) |E_+1 - E_-1| |E_+2 - E_-2| angle(u_+1, u_-1) rate_0 .. rate_5`
+            let l: usize = a[2].parse().unwrap();
+            let toks = as1_tokens(&a[3]);
+            let beats = toks.split(' ').count();
+            let h = fb(&a[4]);
+            let gamma = fb(&a[5]);
+            let eps = fb(&a[6]);
+            let tag = &a[7];
+            let opt = |name: &str| a.iter().skip(9).find_map(|o| o.strip_prefix(name).map(|v| v.to_string()));
+            let mid: usize = opt("mid=").map_or(3, |v| v.parse().unwrap());
+            let ch: i32 = opt("ch=").map_or(0, |v| v.parse().unwrap());
+            let axes: Vec<usize> = opt("axes=").map_or(vec![0], |v| v.split(',').map(|x| x.parse().unwrap()).collect());
+            let draw: usize = opt("draw=").map_or(usize::MAX, |v| v.parse().unwrap());
+            let sect = opt("sect=").is_some();
+            let sum = opt("sum=").is_some();
+            let subs = turned(eps, &axes);
+            let vc = Carrier::Vc { start: 0 }.subs();
+            let third = l / 3;
+            let (m0, m3) = (mid % NC, (mid + 3) % NC);
+            let pairs = [((mid + 1) % NC, (mid + NC - 1) % NC), ((mid + 2) % NC, (mid + NC - 2) % NC)];
+            let mut f = std::fs::File::create(&a[8]).unwrap();
+            let mut g = std::fs::File::create(format!("{}.ref", a[8])).unwrap();
+            let (mut count, mut nm, mut skipped) = (0, 0usize, 0);
+            'modes: for n2 in 0..l {
+                for n3 in 0..l {
+                    if (n2 % third == 0) == (n3 % third == 0) {
+                        continue;
+                    }
+                    let k0 = [0.0, 2.0 * PI * n2 as f64 / l as f64, 2.0 * PI * n3 as f64 / l as f64];
+                    let q = beat_from_n(&vc, k0, 0.0);
+                    if dot3([q[1], q[2], q[3]], [q[1], q[2], q[3]]).sqrt() <= held_reads::CONE_BAR {
+                        continue;
+                    }
+                    if nm >= draw {
+                        break 'modes;
+                    }
+                    nm += 1;
+                    let key = n2 * l + n3;
+                    let sh = mid as f64 * 2.0 * PI / 3.0;
+                    let k = [k0[0] - sh, k0[1] - sh, k0[2] - sh];
+                    let blk = Block::new(l, k, subs.clone(), 0, mr::diag());
+                    let t = match six(&blk) {
+                        Some(t) => t,
+                        None => {
+                            skipped += 1;
+                            continue;
+                        }
+                    };
+                    let mut cs: Vec<[Z; NC]> = Vec::new();
+                    if sect {
+                        for s in 0..NC {
+                            cs.push(sector(s));
+                        }
+                    } else {
+                        cs.push(sector(0));
+                        let r2 = 0.5f64.sqrt();
+                        for (pa, pb) in pairs {
+                            let mut c = [Z(0.0, 0.0); NC];
+                            c[pa] = Z(r2, 0.0);
+                            c[pb] = Z(if sum { r2 } else { -r2 }, 0.0);
+                            cs.push(c);
+                        }
+                        // the even three: the walk's own light vectors of the levels made the same on j and -j, less the odd pair,
+                        // the largest eigenvalue first
+                        let mut sde = t.de;
+                        for (pa, pb) in pairs {
+                            let m = 0.5 * (t.de[pa] + t.de[pb]);
+                            sde[pa] = m;
+                            sde[pb] = m;
+                        }
+                        let lv = light(&sde);
+                        let is_odd = |v: &[f64; NC]| v[m0].abs() + v[m3].abs() < 1e-6 && pairs.iter().all(|(pa, pb)| (v[*pa] + v[*pb]).abs() < 1e-6);
+                        let even: Vec<&[f64; NC]> = lv.iter().filter(|v| !is_odd(v)).collect();
+                        if even.len() != 3 {
+                            skipped += 1;
+                            continue;
+                        }
+                        for v in even {
+                            let mut c = [Z(0.0, 0.0); NC];
+                            for j in 0..NC {
+                                c[j] = Z(v[j], 0.0);
+                            }
+                            cs.push(c);
+                        }
+                    }
+                    let v: Vec<Vec<C>> = cs.iter().map(|c| embed(&blk, &t, c)).collect();
+                    let sv: Vec<String> = (0..NC).map(|s| cvec(&embed(&blk, &t, &sector(s)))).collect();
+                    let sp = spec(l, k, 0, mr::diag(), &subs);
+                    for (i, vi) in v.iter().enumerate() {
+                        let me = cvec(vi);
+                        writeln!(f, "{}|{}|{} B {} {} {} {} {} {} {} {} 1 0 {}", tag, key, i, sp, ch, hx(h), beats, me, NC + 1, me, sv.join(" "), toks).unwrap();
+                        count += 1;
+                    }
+                    let dm: Vec<String> = (0..NC).map(|j| hx(t.de[j] - t.de[m0])).collect();
+                    let ev: Vec<String> = pairs.iter().map(|(pa, pb)| hx((t.de[*pa] - t.de[*pb]).abs())).collect();
+                    let (ua, ub) = (t.u[pairs[0].0], t.u[pairs[0].1]);
+                    let ip = ua[0].conj() * ub[0] + ua[1].conj() * ub[1];
+                    let ang = 2.0 * (ip.re * ip.re + ip.im * ip.im).sqrt().min(1.0).acos();
+                    let fr = form_rates(&t.de, gamma);
+                    let frs: Vec<String> = fr.iter().map(|x| hx(*x)).collect();
+                    writeln!(g, "{} {} {} {} {} {} {} {}", tag, key, hx(eps), hx(gamma), dm.join(" "), ev.join(" "), hx(ang), frs.join(" ")).unwrap();
+                }
+            }
+            println!("br3ref mirror: tag {}, L {}, eps {:.9e}, axes {:?}, channel {}, base moved back {} copies; {} mirror modes, {} requests, {} skipped", tag, l, eps, axes, ch, mid, nm, count, skipped);
+        }
         "zero" | "pin" => {
             let l: usize = a[2].parse().unwrap();
             let pin = a[1] == "pin";

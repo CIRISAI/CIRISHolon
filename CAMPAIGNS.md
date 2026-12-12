@@ -789,7 +789,12 @@ about any sample of material.
   three frame starts to `1.65e-14`. Branches: A2 NOT ALIKE (spread `0.357`), B3 NARROWER (the count of words gives
   a cell of `0.7126` Planck lengths; the frame's value gave `1.076`), C3 (`0.7491` to `0.9385`), D2 WIDER
   (`3.2066`), E3 NARROWER (`0.6171`). No arm gives one. Owed: the entropy with the read on and the bosons' weights
-  on the beat.
+  on the beat. The read-on run is staked and frozen, 2026-12-11: CELL-BEAT-2
+  (`conformance/unify/CELL_BEAT2_STAKE.md`, `acae123c`, after its one review, every finding taken,
+  `cell_beat2_prefreeze/`). It reads what the two sides of a wall share with each mode entering at the length the
+  read leaves it, on two arms (512 beats from a whole start; held by RENT-CUT-1's pump), against four counts. The
+  read's entropy and share are in Lean (`ReadEntropy.lean`, 19 theorems). Owed next: the tier's specification, its
+  fragment and twin, the gates, the read.
 - **55. `T*` against the gravitational-wave limit.** `T* = 1.88e16` GeV against `r < 0.036` at 95 % (arXiv:2110.00483);
   instant reheating allows at most `4.8e15` GeV at `g* = 228.75`, so `T*` is `3.9` times that. What is the frame's
   fast-growth epoch, stated so its tensor amplitude can be computed, and does a thermal bath at `T*` exist in it?

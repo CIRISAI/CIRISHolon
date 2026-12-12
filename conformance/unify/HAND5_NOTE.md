@@ -37,6 +37,12 @@ their masses. One speed is `delta_gamma(h*) = X_F`. The mechanism is proved; the
    record. The hand is derived when `h*` is: the size `0.0205` per unit of coupling, as `STEELMAN.md` states the
    debt.
 
+The record already names the form: NODES-READ-1 (`conformance/omega/NODES_READ1_RESULTS.md`) reads the turning law
+`G(k) = Σ_a [4 (1 - cos k_a) + (1 - cos 2 k_a)]`, zero only at the origin, and says it "has the form of Wilson's term
+for lattice fermions"; its strength there is a parameter of the read model (`Γ = 1.25 h` at the 35 nodes, half-life
+`142` beats). Deriving the law and its strength from the walk is campaign 100b. So the hand's size and 100b are one
+derivation: the turning law's strength from the walk, read through light's price against `X_F`.
+
 misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-LOOP-BLIND, M-BARE-CHARGE.
 
 - M-PLANT-OBS, M-PLANT-SECTOR: the three plants (a doubled mass in the square, a zero mass at `(π, π, π)`, a zero

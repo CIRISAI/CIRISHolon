@@ -487,13 +487,16 @@ The sources are opened in
   frame moves the front three cells along colour's axis, one for each direction; a step of three cells is a lattice
   three times finer (the frame at mode `3k` is the driven frame at three); and on that walk each class of sites
   carries an exact copy of the walk. The keystone's factor three is the walk's own.
-  **BREAK-RANK-ONE-3 is drafted** (2026-12-11, `conformance/unify/BREAK_RANK_ONE3_STAKE.md`, branch
-  `unify/break-rank-one3`; its referee stage `br3ref.rs` on `kernel/s1x-br3`): a turn of the walk off three, step
-  10's own object, and the masses it gives the two light families. On paper a contact that kicks is diagonal in
-  position and keeps the classes at every order, so the one thing that moves weight between the classes is a hop
-  that is not three cells; a turn splits the three copies in a straight line `(0, D, 2D)`, which gives the two light
-  families one mass, `(4/3) (D / Gamma)^2` of the heavy one's. Owed in order: the stake's one review and freeze, the
-  gates, the read on lane R's kernel.
+  **BREAK-RANK-ONE-3 is frozen** (2026-12-11, `conformance/unify/BREAK_RANK_ONE3_STAKE.md` at `d90bde34`, branch
+  `unify/break-rank-one3`; its referee stage `br3ref.rs` on `kernel/s1x-br3`; its one review and the response in
+  `conformance/unify/break_rank_one3_prefreeze/`): a turn of the walk off three, step 10's own object, and the
+  masses it gives the light copies. On paper a contact that kicks is diagonal in position and keeps the sectors at
+  every order, so the one thing that moves weight between them is a hop that is not a multiple of three
+  half-cells. The review found that the block's diagonal holds six copies (`q = 2 pi j / 3`, `j = 0 .. 5`), and the
+  stake is written on the six: a turn splits them in a straight line, and the form gives the five light ones masses
+  within `0.785` to `1` of one another, second order in the turn over the read's rate. Lines Q (the order in the
+  read), S (the order in the turn) and F (the light copies against one another), read at strengths `3/4`, `1/2` and
+  `1/4` on lane R's kernel. Owed in order: the gates and plants, the read.
 - **135. The quark mixing.** The frame has no free parameter, so the mixing angles and the CP phase of the quarks
   are owed as a derivation; nothing on the record computes them. At rank one, up and down are aligned because it is
   the same read, so the mixing is zero until rank one is broken: the mixing is a property of the breaking, read

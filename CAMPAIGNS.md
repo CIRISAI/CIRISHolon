@@ -793,8 +793,16 @@ about any sample of material.
   (`conformance/unify/CELL_BEAT2_STAKE.md`, `acae123c`, after its one review, every finding taken,
   `cell_beat2_prefreeze/`). It reads what the two sides of a wall share with each mode entering at the length the
   read leaves it, on two arms (512 beats from a whole start; held by RENT-CUT-1's pump), against four counts. The
-  read's entropy and share are in Lean (`ReadEntropy.lean`, 19 theorems). Owed next: the tier's specification, its
-  fragment and twin, the gates, the read.
+  read's entropy and share are in Lean (`ReadEntropy.lean`, 19 theorems). Read, 2026-12-12
+  (`conformance/unify/CELL_BEAT2_RESULTS.md`, branch `unify/cell-beat1`): the read-on tier certified (1,416 pins),
+  gates G1 to G5, G7 and G8 green, 8 plants caught, 90 row sums with 607 rows taken twice and none differing. Gate
+  G6, convergence, is red on both arms as staked (the chain's step from 24 sites to 48 is `3.15e-3` and `3.73e-3`
+  against `1e-3`), so every line fires its 0 branch. The trend beside it: with the read on a boundary cell shares
+  `0.042828` nats after 512 beats at the standing strengths and `0.028464` held by the pump, against `0.856883` with
+  the read off; under the count of words on the one whole cone that is a cell of `0.9558` and `0.7792` Planck
+  lengths. Amendment 1 (`CELL_BEAT2_AMEND1.md`, committed alone before any value was seen) takes CELL-BEAT-1's
+  ladder, chains of 48, 96 and 192 sites. Owed next: the tier forked for chains of 192, its pins, the sums at 192,
+  the lines under amendment 1; then which regime the horizon's wall is in.
 - **55. `T*` against the gravitational-wave limit.** `T* = 1.88e16` GeV against `r < 0.036` at 95 % (arXiv:2110.00483);
   instant reheating allows at most `4.8e15` GeV at `g* = 228.75`, so `T*` is `3.9` times that. What is the frame's
   fast-growth epoch, stated so its tensor amplitude can be computed, and does a thermal bath at `T*` exist in it?

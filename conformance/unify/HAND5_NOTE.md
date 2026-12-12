@@ -68,6 +68,15 @@ zero at the origin and nowhere else on the cones (`ReadLaw.law_zero_iff`).
 hop turn, `δ`, and the read's axis angle `χ` (the record's `60°`). The hand's size is `Γ` at the 35 cones read
 through light's price against `X_F`; deriving `δ` (and `χ`) from the walk is what remains of campaign 100b.
 
+What the record holds on the turn: its scale is a setting on every floor (floor 1 `DELTA = 0.02`, equal to its
+width, `holon-closure/src/held_reads.rs`; floor 5 `δ = 3/512`; HELD-CHARGE-1 `δ_t = (2/T)(...)`), and every read
+result on the record is a ratio in which it cancels (the shares `cum / Phi`, the rent over the stationary state, the
+class rates' pattern). The spine names the carrier's turn at a sub-step as `1 - cos (w k_a)` with no scale
+(`StraightLine.gturn`), which is `δ = 1`; that reading, and the form `g = 1 - cos` itself (the drop of a transverse
+Bloch vector's overlap with itself under the hop's rotation), are what a derivation of the turn has to show. The
+read's axis: floor 4 fixes it by colour to `(1, 1, 1)` (`ONE_READ1_STAKE.md`, section 4), which on a carrier turning
+about one axis is `sin^2 χ = 2/3`; the record's flavour floors use `60°` (`3/4`).
+
 misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-LOOP-BLIND, M-BARE-CHARGE, M-VOLUME-SCALE.
 
 - M-PLANT-OBS, M-PLANT-SECTOR: the three plants (a doubled mass in the square, a zero mass at `(π, π, π)`, a zero

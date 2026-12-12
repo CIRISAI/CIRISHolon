@@ -9,7 +9,7 @@
 //   node br3_host.mjs gturn <D>            G-TURN on R0..R3, Q34, Q14 request files; plants P3 (p3.req) and P3b (tokens plus 1)
 //   node br3_host.mjs gbits <D>            G-BITS: bits.ref.tab against R2.tab; plant P2: bits_p2.ref.tab must differ
 //   node br3_host.mjs draw [16]             BREAK-RANK-ONE-1's 32 drawn modes, or the first 16 of them
-//   node br3_host.mjs p4draw <D>           the first 16 drawn modes included at rung 3 (for plant P4's requests)
+//   node br3_host.mjs p4draw <D>           the split drawn modes included at rung 3 (for plant P4's requests; amendment 2)
 //   node br3_host.mjs gone <D>             G-ONE-EXP on every fitted rate; plant P4 from P4.tab
 //   node br3_host.mjs read <D> [--plant p7|p8|p9]    lines Q, S, F and what is printed beside; writes <D>/rates_<tag>.tsv
 // exit 0: the gate green and its plants convicted, or the read printed; 1: red, or a plant not convicted
@@ -114,7 +114,8 @@ if (cmd === 'gzero') {
   console.log(DRAW.slice(0, Number(process.argv[3] ?? 32)).join(','));
 } else if (cmd === 'p4draw') {
   const g = gammas()[1], r = refs('R3');
-  console.log(DRAW.filter((m) => { const x = Math.abs(r.get(m).D) / g; return x >= XLO && x <= XHI; }).slice(0, 16).join(','));
+  // amendment 2, section 5: the requests hold the split modes only, so the plant's modes are the split drawn modes in range
+  console.log(DRAW.filter((m) => { if (!r.has(m)) return false; const x = Math.abs(r.get(m).D) / g; return x >= XLO && x <= XHI; }).slice(0, 16).join(','));
 } else if (cmd === 'gone' || cmd === 'read') {
   const gam = gammas(), g12 = gam[1];
   const tags = [['R0', 1], ['R1', 1], ['R2', 1], ['R3', 1], ['Q34', 0], ['Q14', 2]];
@@ -129,7 +130,7 @@ if (cmd === 'gzero') {
     let green = true;
     for (const [tag] of tags) { const r = inRange(tag), o = incl(tag).length; const d = r.filter(halves).map((m) => Math.max(...[1, 2, 3, 4, 5].map((i) => Math.abs(m.ga[i] - m.gb[i]) / Math.max(m.ga[i], m.gb[i])))); if (!(2 * o > r.length)) green = false; console.log(`G-ONE-EXP ${tag}: ${o} of ${r.length} modes in range are one rate on all 5 light starts (the two halves of the window within 3f = ${FLOOR}); ${r.length - o} are not and are left out; ${data[tag].length - r.length} modes outside x in [1/512, 1/16]; among the included the halves differ by ${e(median(d), 2)} at the median, ${e(Math.max(...d), 2)} at most`); }
     const p4 = [...(await rates('P4')).values()], failP = p4.filter((m) => !halves(m)).length;
-    const conv = failP === p4.length && p4.length === 16;
+    const conv = failP === p4.length && p4.length === 13;   // amendment 2, section 5: 13 modes in place of 16
     console.log(`G-ONE-EXP ${green ? 'GREEN' : 'RED'}: the one-rate modes are ${green ? 'more than half of the modes in range at every rung and strength' : 'half or fewer of the modes in range at a rung or strength'}; plant P4 (the weak read, h = 2/512): ${failP} of ${p4.length} modes fail: ${conv ? 'CONVICTED' : 'NOT CONVICTED'}`);
     process.exit(green && conv ? 0 : 1);
   }

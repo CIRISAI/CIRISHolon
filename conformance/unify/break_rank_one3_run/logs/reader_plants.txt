@@ -1,0 +1,9 @@
+PLANT p7 applied to the reader
+line S (strength 1/2; 1674 included mode-rungs of 5184): p = 0.9762; T Gamma_b / D^2 median 9.2800 (the form's straight line: 35/3 = 11.6667)
+BRANCH line S: S-OTHER
+PLANT p8 applied to the reader
+line F (strength 1/2; 1674 included mode-rungs): rho median 0.0395, from 0.0393 to 0.0405; rho_form median 0.7843; rho / rho_form median 0.0504; within 3f of the form's: 0; at or under 0.05: 1674; the rest: 0; largest |rho / rho_form - 1| 9.500e-1
+BRANCH line F: F-WORLD
+PLANT p9 applied to the reader
+line Q (rung 2, strengths 3/4, 1/2, 1/4; 378 included modes): q median 1.0665, from 1.0665 to 1.0672; 0 in (-1.5, -0.5), 378 in (0.5, 1.5), 0 elsewhere
+BRANCH line Q: Q-DIRECT

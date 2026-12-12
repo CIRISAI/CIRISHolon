@@ -1,0 +1,25 @@
+grace-sched: 201338-9744de running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs R0.req /home/emoore/CIRIS
+mr1_run: 2592 of 2592 records answered
+grace-sched: 201516-034860 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs R1.req /home/emoore/CIRIS
+mr1_run: 2592 of 2592 records answered
+grace-sched: 201742-73fadb running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs R3.req /home/emoore/CIRIS
+mr1_run: 2592 of 2592 records answered
+grace-sched: 202022-851986 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs Q34.req /home/emoore/CIRI
+mr1_run: 2592 of 2592 records answered
+grace-sched: 202147-7c3616 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs Q14.req /home/emoore/CIRI
+mr1_run: 2592 of 2592 records answered
+grace-sched: 202314-af5dfc running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs X6.req /home/emoore/CIRIS
+mr1_run: 192 of 192 records answered
+grace-sched: 202342-b577c3 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs X8.req /home/emoore/CIRIS
+mr1_run: 192 of 192 records answered
+plant P4's modes: 45,130,233,334,346,701,709,854,856,996,1054,1210,1280
+br3ref emit: tag P4, eps 6.964546322e-4, axes [0], channel 0; 65 requests, 0 modes skipped (a copy on the cone)
+grace-sched: 202400-d5227c running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs P4.req /home/emoore/CIRIS
+mr1_run: 65 of 65 records answered
+G-ONE-EXP R0: 432 of 432 modes in range are one rate on all 5 light starts (the two halves of the window within 3f = 0.125); 0 are not and are left out; 0 modes outside x in [1/512, 1/16]; among the included the halves differ by 1.82e-3 at the median, 1.31e-2 at most
+G-ONE-EXP R1: 432 of 432 modes in range are one rate on all 5 light starts (the two halves of the window within 3f = 0.125); 0 are not and are left out; 0 modes outside x in [1/512, 1/16]; among the included the halves differ by 6.81e-3 at the median, 1.65e-2 at most
+G-ONE-EXP R2: 432 of 432 modes in range are one rate on all 5 light starts (the two halves of the window within 3f = 0.125); 0 are not and are left out; 0 modes outside x in [1/512, 1/16]; among the included the halves differ by 1.82e-2 at the median, 6.14e-2 at most
+G-ONE-EXP R3: 378 of 378 modes in range are one rate on all 5 light starts (the two halves of the window within 3f = 0.125); 0 are not and are left out; 54 modes outside x in [1/512, 1/16]; among the included the halves differ by 1.65e-2 at the median, 1.93e-2 at most
+G-ONE-EXP Q34: 432 of 432 modes in range are one rate on all 5 light starts (the two halves of the window within 3f = 0.125); 0 are not and are left out; 0 modes outside x in [1/512, 1/16]; among the included the halves differ by 9.07e-3 at the median, 3.19e-2 at most
+G-ONE-EXP Q14: 378 of 432 modes in range are one rate on all 5 light starts (the two halves of the window within 3f = 0.125); 54 are not and are left out; 0 modes outside x in [1/512, 1/16]; among the included the halves differ by 4.04e-2 at the median, 4.04e-2 at most
+G-ONE-EXP GREEN: the one-rate modes are more than half of the modes in range at every rung and strength; plant P4 (the weak read, h = 2/512): 13 of 13 modes fail: CONVICTED

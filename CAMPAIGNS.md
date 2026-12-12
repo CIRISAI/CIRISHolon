@@ -496,7 +496,13 @@ The sources are opened in
   stake is written on the six: a turn splits them in a straight line, and the form gives the five light ones masses
   within `0.785` to `1` of one another, second order in the turn over the read's rate. Lines Q (the order in the
   read), S (the order in the turn) and F (the light copies against one another), read at strengths `3/4`, `1/2` and
-  `1/4` on lane R's kernel. Owed in order: the gates and plants, the read.
+  `1/4` on lane R's kernel. **The read is in and the stake is met on all three lines: Q-FROZEN, S-SECOND and F-FORM**
+  (`BREAK_RANK_ONE3_RESULTS.md`; amendments 1 and 2; every gate green, 9 of 9 plants convicted). A light copy's mass
+  goes as one over the read's rate (`q = -1.0820`, 378 of 378 modes) and is second order in the turn (`p = 1.9762`);
+  the five light copies lie within `0.791` of one another (1,674 of 1,674 mode-rungs within `3f` of the form). One
+  turn gives one heavy and one light scale. On the box of 12 a turn along one direction splits 432 of the 1,296
+  modes and leaves 864 exactly unsplit (amendment 2). Owed: the second light scale, 131's next stake; the heavy
+  copy's half on the unread sector against KEYSTONE-1's count, the research lead's.
 - **135. The quark mixing.** The frame has no free parameter, so the mixing angles and the CP phase of the quarks
   are owed as a derivation; nothing on the record computes them. At rank one, up and down are aligned because it is
   the same read, so the mixing is zero until rank one is broken: the mixing is a property of the breaking, read

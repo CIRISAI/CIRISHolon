@@ -1,5 +1,5 @@
 #!/bin/bash
-# BREAK-RANK-ONE-3 (conformance/unify/BREAK_RANK_ONE3_STAKE.md, frozen 2026-12-11, with amendment 1), stage by stage. Every kernel and referee job
+# BREAK-RANK-ONE-3 (conformance/unify/BREAK_RANK_ONE3_STAKE.md, frozen 2026-12-11, with amendments 1 and 2), stage by stage. Every kernel and referee job
 # goes through the scheduler at nice 19. A red gate or a plant not convicted stops the run before the next stage, and no staked
 # read is taken. The reader's plants (P7, P8, P9) print their own line alone and come before the read.
 # usage: drive.sh <directory holding br3ref and br1ref> <data dir> <log dir> [threads]
@@ -19,7 +19,8 @@ H34=$(bits "Math.log(4)"); H12=$(bits "Math.log(2)"); H14=$(bits "Math.log(4/3)"
 need digests "^6e83934a"; need digests "^ce93adce"; echo "digests bound"
 if [ "$L" = 12 ]; then node "$TL/br1_host.mjs" sched "$D/sched.txt" > /dev/null; else node -e 'const L = Number(process.argv[1]); console.log("AS1 " + Array.from({ length: 512 }, (_, b) => (54 * b) % (2 * L)).join(" "));' "$L" > "$D/sched.txt"; fi
 
-# G-ZERO and plant P1
+# G-ZERO and plant P1 (amendment 2: BR3_KEEP_ZERO=1 keeps a green G-ZERO's answers, which no rung enters)
+[ "${BR3_KEEP_ZERO:-}" = 1 ] && grep -q "G-ZERO GREEN; plant P1 CONVICTED" "$LG/gzero.txt" && [ -s "$D/gamma.txt" ] ||
 { "$BIN/br3ref" pin "$L" "$D/sched.txt" 0.00390625,0.001953125 "$D/pin.req"; "$BIN/br3ref" zero "$L" "$D/sched.txt" "$H34,$H12,$H14" "$D/zero.req"; "$BIN/br3ref" zero "$L" "$D/sched.txt" "$H12" "$D/zerop.req" ch=2
   keep pin 3; keep zero 3; keep zerop 3; lane pin; lane zero; lane zerop; node "$HOST" gzero "$D"; } > "$LG/gzero.txt" 2>&1
 need gzero "G-ZERO GREEN; plant P1 CONVICTED"; echo "G-ZERO green, plant P1 convicted"
@@ -29,7 +30,9 @@ G34=$(sed -n 1p "$D/gamma.txt" | cut -d' ' -f2); G12=$(sed -n 2p "$D/gamma.txt" 
 { "$BIN/br3ref" rungs "$L" "$G12" > "$D/rungs.txt"; "$BIN/br3ref" rungs "$L" "$G12" scale=2 > "$D/rungs_p6.txt"; cat "$D/rungs.txt"; node "$HOST" grung "$D"; } > "$LG/grung.txt" 2>&1
 need grung "G-RUNG GREEN"; need grung "plant P6 (eps_\* doubled) fails 4 of 4: CONVICTED"; echo "G-RUNG green, plant P6 convicted"
 E() { grep "^rung $1 " "$D/rungs.txt" | cut -d' ' -f6; }
-DR=$(node "$HOST" draw); DR16=$(node "$HOST" draw 16); ALL=(); [ -z "$SUB" ] || ALL=("draw=$SUB")
+DR=$(node "$HOST" draw); DR16=$(node "$HOST" draw 16)
+# amendment 2: the staked requests are made for the modes the turn splits
+ALL=("draw=$(grep '^split ' "$D/rungs.txt" | cut -d' ' -f2)")
 
 # the requests, then G-TURN with plants P3 and P3b (on the requests, before any answer)
 { for j in 0 1 2 3; do emit "R$j" "$H12" "$G12" "$(E $j)" "R$j" "${ALL[@]}"; done

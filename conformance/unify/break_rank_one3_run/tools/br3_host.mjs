@@ -75,7 +75,9 @@ if (cmd === 'gzero') {
   const rd = (file) => readFileSync(file, 'utf8').split('\n').filter((l) => l.startsWith('rung ')).map((l) => { const w = l.split(' '); return { j: Number(w[1]), bits: w[5], med: Number(w[8]), target: Number(w[10]) }; });
   const check = (rows) => rows.filter((r) => r.j <= 3).map((r) => Math.abs(r.med / r.target - 1) <= FLOOR);
   const rows = rd(`${D}/rungs.txt`), ok = check(rows);
-  for (const r of rows) console.log(`rung ${r.j}: median x ${e(r.med)} against ${e(r.target)} (${r.j <= 3 ? `off by ${e(Math.abs(r.med / r.target - 1), 2)}, bar 3f = ${FLOOR}` : 'reported beside'})`);
+  // amendment 2: the median is over the modes the turn splits; the counts and the unsplit modes' largest |D| are printed
+  for (const l of readFileSync(`${D}/rungs.txt`, 'utf8').split('\n')) { if (l.startsWith('br3ref rungs: split') || (l.startsWith('unsplit ') && Number(l.split(' ')[1]) <= 3)) console.log(l.startsWith('unsplit ') ? `rung ${l.split(' ')[1]}: the unsplit modes' largest |D| ${l.split(' ').pop()}` : l); }
+  for (const r of rows) console.log(`rung ${r.j}: median x over the split modes ${e(r.med)} against ${e(r.target)} (${r.j <= 3 ? `off by ${e(Math.abs(r.med / r.target - 1), 2)}, bar 3f = ${FLOOR}` : 'reported beside'})`);
   const p = check(rd(`${D}/rungs_p6.txt`));
   const green = ok.length === 4 && ok.every(Boolean), conv = p.length === 4 && p.every((x) => !x);
   if (green) writeFileSync(`${D}/eps.txt`, `eps_* ${rows.find((r) => r.j === 0).bits}\n`);

@@ -55,4 +55,11 @@ build carries both weights: two things read apart (HAND-3's, a 9 by 9 solve) and
   fourth driver prints the third's line; on the beat its difference from the third driver's E2 is at most
   `2.5e-17`, `0.0000` of the tolerance, with the same counts of points.
 
+- **Gate G-D5 (the fifth driver), 2026-12-11: GREEN, 9 PASS, 0 FAIL** (`G_D5_gate.txt`), under amendment 8's
+  bar. With `--part all` the fifth driver prints the fourth's line. The exterior and the near part are each the
+  same on every bit pattern and count between the driver on 1 thread, on 4 threads and the twin. The two parts
+  add to the whole within `2.08e-17` and `1.26e-16` of `|ext| + |near|` (bar `7.11e-15`), with counts that add
+  exactly; the exterior takes 11,304,960 of 16,605,184 rule points for the scalar field and 88,571,904 of
+  132,341,760 for a link. Plant P-D5 (a shell left out of the near part) misses by `3.10e-1` and is convicted.
+
 No integral over the zone has been taken for a stake with the read on.

@@ -233,10 +233,14 @@ pub fn eig(a: &mut [f64], n: usize) -> Vec<f64> {
     d
 }
 
+/// The bound on a segment's sites past which the kernel executes `unreachable`: 192 on the frozen tiers, 384 on the
+/// fork for chains of 192 sites (`kernel/SPEC_CELL_ON_AMEND1.md`, section 2).
+pub static SEG_MAX: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(192);
+
 /// Sections 5 to 7: the entropy of a block of `l` sites from the table `nt` on `m = nt.len()` points.
 pub fn seg(nt: &[[f64; 3]], l: usize) -> f64 {
     let m = nt.len();
-    assert!(l >= 1 && l <= 192);
+    assert!(l >= 1 && l <= SEG_MAX.load(std::sync::atomic::Ordering::Relaxed));
     let tab: Vec<(f64, f64)> = (0..m)
         .map(|j| {
             let (s, c) = sincos((TWO_PI * (j as f64)) / (m as f64));

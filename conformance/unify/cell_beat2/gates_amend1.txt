@@ -1,0 +1,36 @@
+CELL-BEAT-2 amendment 1 (conformance/unify/CELL_BEAT2_AMEND1.md, section 4), the fork for chains of 192 sites (kernel/SPEC_CELL_ON_AMEND1.md, SPEC_CELL_ON_AMEND2.md), taken 2026-12-12
+--- G1 again, the fork's pins: node gate_cell_on.mjs --wasm kernel_cell_on192.wasm --pins pins_cell_on192.json --nt 0x30000
+PASS G1 scut: 216 of 216 bit for bit
+PASS G1 share: 24 of 24 bit for bit
+PASS G1 rows: 16 of 16 bit for bit
+the longest chain among the pins: 192 sites, segments to 384
+PASS G1 tier CELL's pins on this kernel: GATE G1 GREEN: 4628 of 4628
+kernel sha256 32c31faeba96197e1817854a0db07066e523d64491433b2a0c8821e4ab073cb8
+pins sha256 ba64c7503c953da6e1e356c8a74b18f143aaf7f8e0988ed5a6fbb8079a7d9422 count 256
+PINS GREEN: 256 of 256 bit for bit
+--- G1 again, the frozen fragment's pins and tier CELL's on the fork: node gate_cell_on.mjs --wasm kernel_cell_on192.wasm --nt 0x30000
+PASS G1 phi: 256 of 256 bit for bit
+PASS G1 w: 768 of 768 bit for bit
+PASS G1 fill: 64 of 64 bit for bit
+PASS G1 share: 24 of 24 bit for bit
+PASS G1 scut: 296 of 296 bit for bit
+PASS G1 rows: 4 of 4 bit for bit
+PASS G1 wsum: 4 of 4 bit for bit
+the longest chain among the pins: 96 sites, segments to 192
+PASS G1 tier CELL's pins on this kernel: GATE G1 GREEN: 4628 of 4628
+kernel sha256 32c31faeba96197e1817854a0db07066e523d64491433b2a0c8821e4ab073cb8
+pins sha256 efe2dcf086c01108fc6e48137369e14b1b746b46c7a1c2dd5eccb48021529ba7 count 1416
+PINS GREEN: 1416 of 1416 bit for bit
+--- plant P1 again (one multiply dropped in the eigenvalue routine of the fork): node gate_cell_on.mjs --wasm <planted fork> --pins pins_cell_on192.json --nt 0x30000
+FAIL G1 scut: 0 of 216 bit for bit
+FAIL G1 share: 0 of 24 bit for bit
+FAIL G1 rows: 0 of 16 bit for bit
+the longest chain among the pins: 192 sites, segments to 384
+FAIL G1 tier CELL's pins on this kernel: GATE G1 RED: 2580 of 4628 differ
+kernel sha256 36d73d6217d45d89ac583bff58b25e452642aa6267cc0071c93fa06bac2dce01
+pins sha256 ba64c7503c953da6e1e356c8a74b18f143aaf7f8e0988ed5a6fbb8079a7d9422 count 256
+PINS RED: 0 of 256 bit for bit; first misses scut#0, scut#1, scut#2, scut#3, scut#4
+--- the stored sums stand: CELL2_FORK=192 node cellbeat2.mjs replay <dir>, and with --plant
+replay on the fork for chains of 192: 66 stored rows taken again (both arms, 3 axes, g 64, lfac 16, lcap 96), 0 differ
+replay on the fork for chains of 192, one stored row with its last bit flipped: 66 stored rows taken again (both arms, 3 axes, g 64, lfac 16, lcap 96), 1 differ
+--- the twin's frozen pins written again after the bound became a value the caller sets: sha256 efe2dcf086c01108fc6e48137369e14b1b746b46c7a1c2dd5eccb48021529ba7, the frozen digest

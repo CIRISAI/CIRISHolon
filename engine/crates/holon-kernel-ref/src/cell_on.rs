@@ -113,9 +113,18 @@ pub fn fill(par: &Par, prog: &[Sub], axis: usize, qb: f64, qc: f64, m: usize) ->
         .collect()
 }
 
+/// The bound on `on_share`'s chain: 96 on the frozen tier, 192 on the fork (`kernel/SPEC_CELL_ON_AMEND1.md`, section 2).
+pub static SHARE_MAX: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(96);
+
+/// The fork's bounds: segments to 384 sites, chains to 192.
+pub fn fork192() {
+    cell::SEG_MAX.store(384, std::sync::atomic::Ordering::Relaxed);
+    SHARE_MAX.store(192, std::sync::atomic::Ordering::Relaxed);
+}
+
 /// Section 6: the share of a cut from a table.
 pub fn share(nt: &[[f64; 3]], l: usize) -> f64 {
-    assert!((1..=96).contains(&l), "on_share: L out of range (the kernel executes unreachable)");
+    assert!((1..=SHARE_MAX.load(std::sync::atomic::Ordering::Relaxed)).contains(&l), "on_share: L out of range (the kernel executes unreachable)");
     cell::seg(nt, l) - 0.5 * cell::seg(nt, 2 * l)
 }
 

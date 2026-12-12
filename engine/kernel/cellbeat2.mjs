@@ -2,7 +2,8 @@
 //   node cellbeat2.mjs sum <tag> <t> <axis> <g> <lfac> <lcap> <dir>   row sums of the share, one line a row, resumable
 //   node cellbeat2.mjs wsum <tag> <g> <dir>                           row sums of the kept length, resumable
 //   node cellbeat2.mjs gates <dir> <CELL-BEAT-1's sums>               gates G2, G3, G4, G5, G8 and plants P2, P3, P4, P5, P9
-//   node cellbeat2.mjs read <H|P> <dir> [--plant p6|p7|p8]            gates G6 and G7 for the arm, then its lines
+//   node cellbeat2.mjs read <H|P> <dir> [--plant p6|p7|p8] [--amend1] gates G6 and G7 for the arm, then its lines
+//   (--amend1: gate G6 on amendment 1's ladder; CELL2_FORK=192 runs the fork for chains of 192; CELL2_ROWS=i0:i1 a row range of a sum)
 // Tags: H the history (512 beats from a whole start, delta 3/512, h 2/512, the turn and then the read); P held by the pump
 // (delta = h = 0.02, a = 0.01, the read and then the turn); HW, PW the same on the fixed band vector (the wear's own share);
 // ONE the kept length one everywhere; W99 the kept length 0.99 everywhere (plant P2); HP7, PP7 the arms with axis 1's part of
@@ -12,9 +13,11 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const k = new WebAssembly.Instance(new WebAssembly.Module(readFileSync(join(here, 'kernel_cell_on.wasm'))), {}).exports;
+// CELL2_FORK=192: the fork for chains of 192 sites (SPEC_CELL_ON_AMEND1.md), NT at 0x30000
+const FORK = process.env.CELL2_FORK === '192';
+const k = new WebAssembly.Instance(new WebAssembly.Module(readFileSync(join(here, FORK ? 'kernel_cell_on192.wasm' : 'kernel_cell_on.wasm'))), {}).exports;
 const dv = new DataView(k.mem.buffer);
-const PROG = 0x100, PAR = 0x500, FV = 0x580, NT = 0x20000;
+const PROG = 0x100, PAR = 0x500, FV = 0x580, NT = FORK ? 0x30000 : 0x20000;
 const TWO_PI = 6.283185307179586, PI = 3.141592653589793;
 const KEEP_H = Math.exp(-2 / 512), KEEP_P = Math.exp(-0.02), K_B = 0.856883;
 
@@ -97,13 +100,34 @@ if (mode === 'sum') {
   if (existsSync(f)) for (const line of readFileSync(f, 'utf8').split('\n')) if (line.trim()) have.add(JSON.parse(line).i);
   const n = setProg(beat(t)); setPar(PARS[tag]);
   const nl = nearCount(g), t0 = Date.now();
-  for (let i = 0; i < g; i++) {
+  const [r0, r1] = (process.env.CELL2_ROWS ?? `0:${g}`).split(':').map(Number); // CELL2_ROWS=i0:i1 takes rows i0 .. i1 - 1
+  for (let i = Math.max(0, r0); i < Math.min(g, r1); i++) {
     if (have.has(i)) continue;
     const ts = Date.now();
     const parts = [[0, nl], [nl, g - nl], [g - nl, g]].map(([j0, j1]) => k.on_rows(n, axis, g, lfac, lcap, i, i + 1, j0, j1));
     appendFileSync(f, JSON.stringify({ tag, t, axis, g, lfac, lcap, i, bits: parts.map(bits), secs: (Date.now() - ts) / 1000 }) + '\n');
   }
   console.log(`DONE sum ${tag} start ${t} axis ${axis} g ${g} lfac ${lfac} lcap ${lcap}: ${g - have.size} rows in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+} else if (mode === 'replay') {
+  // CELL_BEAT2_AMEND1.md section 4: stored rows taken again on the kernel this run loads (CELL2_FORK=192: the fork), bit for bit.
+  // usage: node cellbeat2.mjs replay <dir> [--plant]   (--plant: one stored row's last bit flipped; 1 row must differ)
+  const dir = process.argv[3], planted = process.argv.includes('--plant');
+  let rows = 0, differ = 0, first = true;
+  for (const tag of ['H', 'P']) for (const axis of [0, 1, 2]) {
+    const stored = new Map();
+    for (const line of readFileSync(sumFile(dir, tag, 0, axis, 64, 16, 96), 'utf8').split('\n')) if (line.trim()) { const r = JSON.parse(line); stored.set(r.i, r.bits); }
+    const n = setProg(beat(0)); setPar(PARS[tag]);
+    const nl = nearCount(64);
+    for (let c = 0; c < 11; c++) {
+      const i = (5 + 6 * c + 3 * axis) % 64;
+      const got = [[0, nl], [nl, 64 - nl], [64 - nl, 64]].map(([j0, j1]) => bits(k.on_rows(n, axis, 64, 16, 96, i, i + 1, j0, j1)));
+      const want = [...stored.get(i)];
+      if (planted && first) { const b = BigInt('0x' + want[1]) ^ 1n; want[1] = b.toString(16).padStart(16, '0'); first = false; }
+      rows++; if (got.join() !== want.join()) differ++;
+    }
+  }
+  console.log(`replay on ${FORK ? 'the fork for chains of 192' : 'the frozen tier'}${planted ? ', one stored row with its last bit flipped' : ''}: ${rows} stored rows taken again (both arms, 3 axes, g 64, lfac 16, lcap 96), ${differ} differ`);
+  process.exit((planted ? differ === 1 : differ === 0) ? 0 : 1);
 } else if (mode === 'wsum') {
   const [tag, gS, dir] = process.argv.slice(3); const g = Number(gS);
   mkdirSync(dir, { recursive: true });
@@ -186,19 +210,22 @@ if (mode === 'sum') {
   const need = (tag, t, a, g, lfac, lcap) => { const v = loadSum(dir, tag, t, a, g, lfac, lcap); if (v === null) { console.log(`${zero}: the sum ${tag} start ${t} axis ${a} g ${g} lfac ${lfac} lcap ${lcap} is not complete; no line is read`); process.exit(2); } return v; };
   const rel = (a, b) => Math.abs(a - b) / Math.abs(b);
   const grid = {}; for (const g of [64, 128, 256]) for (const a of [0, 1, 2]) grid[`${a}:${g}`] = need(X, 0, a, g, 16, 96);
-  const cap = {}; for (const c of [24, 48, 96]) for (const a of [0, 1, 2]) cap[`${a}:${c}`] = need(X, 0, a, 64, 16, plant === 'p6' && c === 24 ? 12 : c).k;
-  const fac = [0, 1, 2].map((a) => need(X, 0, a, 64, 32, 96).k);
+  // --amend1 (CELL_BEAT2_AMEND1.md): CELL-BEAT-1's ladder, chains of 48, 96 and 192 sites, read on the fork
+  const amend1 = process.argv.includes('--amend1');
+  const [C0, C1, C2] = amend1 ? [48, 96, 192] : [24, 48, 96];
+  const cap = {}; for (const c of [C0, C1, C2]) for (const a of [0, 1, 2]) cap[`${a}:${c}`] = need(X, 0, a, 64, 16, plant === 'p6' && c === C0 ? 12 : c).k;
+  const fac = [0, 1, 2].map((a) => need(X, 0, a, 64, 32, C2).k);
   // G6: convergence; p is the largest last relative difference
   let worst = 0, p = 0;
   for (const a of [0, 1, 2]) {
     const [v64, v128, v256] = [64, 128, 256].map((g) => grid[`${a}:${g}`].k);
-    worst = Math.max(worst, rel(v128, v64), rel(v256, v128), rel(cap[`${a}:48`], cap[`${a}:24`]), rel(cap[`${a}:96`], cap[`${a}:48`]), rel(fac[a], cap[`${a}:96`]));
-    p = Math.max(p, rel(v256, v128), rel(cap[`${a}:96`], cap[`${a}:48`]), rel(fac[a], cap[`${a}:96`]));
+    worst = Math.max(worst, rel(v128, v64), rel(v256, v128), rel(cap[`${a}:${C1}`], cap[`${a}:${C0}`]), rel(cap[`${a}:${C2}`], cap[`${a}:${C1}`]), rel(fac[a], cap[`${a}:${C2}`]));
+    p = Math.max(p, rel(v256, v128), rel(cap[`${a}:${C2}`], cap[`${a}:${C1}`]), rel(fac[a], cap[`${a}:${C2}`]));
   }
-  let amax = 0; for (const a of [1, 2]) if (rel(cap[`${a}:96`], cap[`${a}:48`]) > rel(cap[`${amax}:96`], cap[`${amax}:48`])) amax = a;
-  const s128 = rel(grid[`${amax}:128`].k, need(X, 0, amax, 128, 16, 48).k);
+  let amax = 0; for (const a of [1, 2]) if (rel(cap[`${a}:${C2}`], cap[`${a}:${C1}`]) > rel(cap[`${amax}:${C2}`], cap[`${amax}:${C1}`])) amax = a;
+  const s128 = amend1 ? rel(need(X, 0, amax, 128, 16, 192).k, grid[`${amax}:128`].k) : rel(grid[`${amax}:128`].k, need(X, 0, amax, 128, 16, 48).k);
   worst = Math.max(worst, s128); p = Math.max(p, s128);
-  console.log(`G6 steps on arm ${X}: g 64 to 128: ${[0, 1, 2].map((a) => e(rel(grid[`${a}:128`].k, grid[`${a}:64`].k), 2)).join(', ')}; g 128 to 256: ${[0, 1, 2].map((a) => e(rel(grid[`${a}:256`].k, grid[`${a}:128`].k), 2)).join(', ')}; lcap ${plant === 'p6' ? 12 : 24} to 48: ${[0, 1, 2].map((a) => e(rel(cap[`${a}:48`], cap[`${a}:24`]), 2)).join(', ')}; lcap 48 to 96: ${[0, 1, 2].map((a) => e(rel(cap[`${a}:96`], cap[`${a}:48`]), 2)).join(', ')}; at g 128 on axis ${amax}: ${e(s128, 2)}; lfac 16 to 32: ${[0, 1, 2].map((a) => e(rel(fac[a], cap[`${a}:96`]), 2)).join(', ')}`);
+  console.log(`G6 steps on arm ${X}: g 64 to 128: ${[0, 1, 2].map((a) => e(rel(grid[`${a}:128`].k, grid[`${a}:64`].k), 2)).join(', ')}; g 128 to 256: ${[0, 1, 2].map((a) => e(rel(grid[`${a}:256`].k, grid[`${a}:128`].k), 2)).join(', ')}; lcap ${plant === 'p6' ? 12 : C0} to ${C1}: ${[0, 1, 2].map((a) => e(rel(cap[`${a}:${C1}`], cap[`${a}:${C0}`]), 2)).join(', ')}; lcap ${C1} to ${C2}: ${[0, 1, 2].map((a) => e(rel(cap[`${a}:${C2}`], cap[`${a}:${C1}`]), 2)).join(', ')}; at g 128 on axis ${amax}: ${e(s128, 2)}; lfac 16 to 32: ${[0, 1, 2].map((a) => e(rel(fac[a], cap[`${a}:${C2}`]), 2)).join(', ')}`);
   let red = 0;
   const g6 = worst <= 1e-3; if (!g6) red++;
   console.log(`${g6 ? 'PASS' : 'FAIL'} G6 convergence on arm ${X}: largest step ${e(worst, 2)} (bar 1e-3); stated precision p = ${e(p, 2)}`);

@@ -63,6 +63,54 @@ fn main() {
     let mut r = Rng(2);
     let mut out: Vec<String> = Vec::new();
     let beat = |t: u64| -> Vec<Sub> { cell::beat(t as usize) };
+    if std::env::args().any(|a| a == "--fork192") {
+        // SPEC_CELL_ON_AMEND1.md section 3: the fork's own pins, seed 3; chains to 192 sites, segments to 384
+        cell_on::fork192();
+        let mut r = Rng(3);
+        // chains at the cap of 192: transverse points beside a node's projection
+        for i in 0..16u64 {
+            let pi = (i % 2) as usize;
+            let (t, axis) = (r.below(15), r.below(3));
+            let (qb, qc) = (r.unit() * 0.01, r.unit() * 0.01);
+            let lfac = [16.0, 32.0][((i / 2) % 2) as usize];
+            let s = cell_on::scut(&pars[pi], &beat(t), axis as usize, qb, qc, lfac, 192);
+            out.push(format!("[\"scut\",{},{},{},{},{},{},{},{}]", pi, t, axis, b(qb), b(qc), b(lfac), 192, b(s)));
+        }
+        // drawn points, the cap in 48, 96, 144, 192
+        for _ in 0..200 {
+            let pi = r.below(5) as usize;
+            let (t, axis) = (r.below(15), r.below(3));
+            let (qb, qc) = (r.unit() * cell::TWO_PI, r.unit() * cell::TWO_PI);
+            let lfac = [16.0, 32.0][r.below(2) as usize];
+            let lcap = [48u64, 96, 144, 192][r.below(4) as usize];
+            let s = cell_on::scut(&pars[pi], &beat(t), axis as usize, qb, qc, lfac, lcap as usize);
+            out.push(format!("[\"scut\",{},{},{},{},{},{},{},{}]", pi, t, axis, b(qb), b(qc), b(lfac), lcap, b(s)));
+        }
+        // on_share on drawn tables at L from 97 to 192
+        for _ in 0..24 {
+            let pi = r.below(5) as usize;
+            let (t, axis) = (r.below(15), r.below(3));
+            let (qb, qc) = (r.unit() * cell::TWO_PI, r.unit() * cell::TWO_PI);
+            let l = 97 + r.below(96) as usize;
+            let m = 8192usize;
+            let nt = cell_on::fill(&pars[pi], &beat(t), axis as usize, qb, qc, m);
+            out.push(format!("[\"share\",{},{},{},{},{},{},{},{}]", pi, t, axis, b(qb), b(qc), m, l, b(cell_on::share(&nt, l))));
+        }
+        // rows with the cap at 192
+        for _ in 0..16 {
+            let pi = r.below(2) as usize;
+            let (t, axis) = (r.below(15), r.below(3));
+            let i0 = r.below(5);
+            let lfac = [16.0, 32.0][r.below(2) as usize];
+            let s = cell_on::rows(&pars[pi], &beat(t), axis as usize, 6, lfac, 192, i0 as usize, i0 as usize + 1, 1, 4);
+            out.push(format!("[\"rows\",{},{},{},6,{},192,{},{},1,4,{}]", pi, t, axis, b(lfac), i0, i0 + 1, b(s)));
+        }
+        let pj: Vec<String> = pars.iter().map(par_json).collect();
+        println!("{{\"spec\":\"SPEC_CELL_ON_AMEND1\",\"seed\":3,\"count\":{},\"pars\":[{}],\"pins\":[", out.len(), pj.join(","));
+        println!("{}", out.join(",\n"));
+        println!("]}}");
+        return;
+    }
     for i in 0..256 {
         let pi = [0usize, 1, 7][r.below(3) as usize];
         let q = if i == 0 { [0.0; 3] } else { [(r.unit() - 0.5) * 12.0, (r.unit() - 0.5) * 12.0, (r.unit() - 0.5) * 12.0] };

@@ -1,6 +1,6 @@
 // The read-on tier's pin gate (kernel/SPEC_CELL_ON.md section 8; CELL-BEAT-2's gate G1): the kernel against the twin's
 // pins, bit for bit, on every added export, and tier CELL's own pins on this kernel.
-// usage: node gate_cell_on.mjs [--wasm path] [--pins path] [--cell-pins path]
+// usage: node gate_cell_on.mjs [--wasm path] [--pins path] [--cell-pins path] [--nt address]
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -18,7 +18,7 @@ const mod = new WebAssembly.Module(wasmBytes);
 if (WebAssembly.Module.imports(mod).length !== 0) { console.log('FAIL imports'); process.exit(1); }
 const k = new WebAssembly.Instance(mod, {}).exports;
 const dv = new DataView(k.mem.buffer);
-const PROG = 0x100, PAR = 0x500, FV = 0x580, NT = 0x20000;
+const PROG = 0x100, PAR = 0x500, FV = 0x580, NT = Number(arg('--nt', '0x20000')); // the fork for chains of 192 has NT at 0x30000 (SPEC_CELL_ON_AMEND1.md)
 
 const f64 = (hex) => { const b = new DataView(new ArrayBuffer(8)); b.setBigUint64(0, BigInt('0x' + hex)); return b.getFloat64(0); };
 const bits = (x) => { const b = new DataView(new ArrayBuffer(8)); b.setFloat64(0, x); return b.getBigUint64(0).toString(16).padStart(16, '0'); };

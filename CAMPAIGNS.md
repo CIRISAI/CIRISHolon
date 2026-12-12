@@ -539,6 +539,12 @@ The sources are opened in
   differently by up and down. Deliverable: for each breaking that campaign 131 reads, the up and down mass matrices
   on the tripled walk and the mixing matrix between them, staked before the run against the measured angles
   (`0.2250`, `0.0418`, `0.0037`) and phase. It follows campaign 131's first read.
+  Its kill condition on the strong angle is met by a theorem (2026-12-12, `conformance/unify/STRONG_CP_KEPT.md`,
+  `lean/CIRISHolon/StrongCP.lean`, 16 theorems, branch `unify/break-rank-one3`): for every walk, every read that
+  keeps the whole, every set of states and every number of beats, what the read takes is a Hermitian non-negative
+  form, so `arg det(M_u M_d) = 0` whatever breaks rank one, and such a form holds a mixing phase no turn of the
+  states' phases removes (the triple product `1 + i` on three states). Convergent with Beg and Tsao, Mohapatra and
+  Senjanovic, Babu and Mohapatra, Nelson, Barr. Owed here: the size of that phase on the walk's own up and down forms.
 - **136. The remaining rows of the fair table.** Each row of `STEELMAN.md`'s comparison that is not yet derived for
   the frame is owed as a derivation with a record behind it: dark matter (what it is and its amount, against the
   measured dark-to-baryon ratio `5.36`), the size of the matter excess, the neutrino mass values, the two measured

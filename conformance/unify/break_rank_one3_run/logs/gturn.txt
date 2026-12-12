@@ -1,0 +1,20 @@
+br3ref emit: tag R0, eps 8.705682902e-5, axes [0], channel 0; 2592 requests, 0 modes skipped (a copy on the cone)
+br3ref emit: tag R1, eps 1.741136580e-4, axes [0], channel 0; 2592 requests, 0 modes skipped (a copy on the cone)
+br3ref emit: tag R2, eps 3.482273161e-4, axes [0], channel 0; 2592 requests, 0 modes skipped (a copy on the cone)
+br3ref emit: tag R3, eps 6.964546322e-4, axes [0], channel 0; 2592 requests, 0 modes skipped (a copy on the cone)
+br3ref emit: tag Q34, eps 3.482273161e-4, axes [0], channel 0; 2592 requests, 0 modes skipped (a copy on the cone)
+br3ref emit: tag Q14, eps 3.482273161e-4, axes [0], channel 0; 2592 requests, 0 modes skipped (a copy on the cone)
+br3ref emit: tag X6, eps 5.571637057e-3, axes [0], channel 0; 192 requests, 0 modes skipped (a copy on the cone)
+br3ref emit: tag X8, eps 2.228654823e-2, axes [0], channel 0; 192 requests, 0 modes skipped (a copy on the cone)
+br3ref emit: tag R2, eps 3.482273161e-4, axes [0, 1, 2], channel 0; 96 requests, 0 modes skipped (a copy on the cone)
+br3ref emit: tag R2, eps 3.482273161e-4, axes [0], channel 0; 96 requests, 0 modes skipped (a copy on the cone)
+br3ref emit: tag R2, eps 3.482283161e-4, axes [0], channel 0; 96 requests, 0 modes skipped (a copy on the cone)
+G-TURN R0: 2592 of 2592 requests on T(eps_0) to the bit with V-C's plane
+G-TURN R1: 2592 of 2592 requests on T(eps_1) to the bit with V-C's plane
+G-TURN R2: 2592 of 2592 requests on T(eps_2) to the bit with V-C's plane
+G-TURN R3: 2592 of 2592 requests on T(eps_3) to the bit with V-C's plane
+G-TURN Q34: 2592 of 2592 requests on T(eps_2) to the bit with V-C's plane
+G-TURN Q14: 2592 of 2592 requests on T(eps_2) to the bit with V-C's plane
+G-TURN X6: 192 of 192 requests on T(eps_6) to the bit with V-C's plane
+G-TURN X8: 192 of 192 requests on T(eps_8) to the bit with V-C's plane
+G-TURN GREEN: 0 of 15936 differ; plant P3 (all three directions turned) fails 96 of 96; plant P3b (the plane one half-cell over) fails 2592 of 2592: CONVICTED

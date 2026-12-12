@@ -1,0 +1,22 @@
+grace-sched: 195002-b64f71 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs R2.req /home/emoore/CIRIS
+mr1_run: 2592 of 2592 records answered
+grace-sched: 195228-c5ba62 queued: holon:c131 br3 referee, kernel mode (G-BITS), peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 195228-c5ba62 waits: cpu: tasks waited on the cores 36% of the last 10 s (over 25%) with 3 job(s) running; waiting for cores
+grace-sched: 195228-c5ba62 waits: 4 jobs running, the most this box runs at once
+grace-sched: 195228-c5ba62 waits: cpu: tasks waited on the cores 32% of the last 10 s (over 25%) with 3 job(s) running; waiting for cores
+grace-sched: 195228-c5ba62 waits: cpu: tasks waited on the cores 31% of the last 10 s (over 25%) with 3 job(s) running; waiting for cores
+grace-sched: 195228-c5ba62 waits: cpu: tasks waited on the cores 30% of the last 10 s (over 25%) with 3 job(s) running; waiting for cores
+grace-sched: 195228-c5ba62 waits: cpu: tasks waited on the cores 29% of the last 10 s (over 25%) with 3 job(s) running; waiting for cores
+grace-sched: 195228-c5ba62 waits: cpu: tasks waited on the cores 28% of the last 10 s (over 25%) with 2 job(s) running; waiting for cores
+grace-sched: 195228-c5ba62 waits: cpu: tasks waited on the cores 27% of the last 10 s (over 25%) with 2 job(s) running; waiting for cores
+grace-sched: 195228-c5ba62 waits: cpu: tasks waited on the cores 26% of the last 10 s (over 25%) with 2 job(s) running; waiting for cores
+grace-sched: 195228-c5ba62 waits: cpu: tasks waited on the cores 25% of the last 10 s (over 25%) with 1 job(s) running; waiting for cores
+grace-sched: 195228-c5ba62 waits: cpu: tasks waited on the cores 26% of the last 10 s (over 25%) with 1 job(s) running; waiting for cores
+grace-sched: 195228-c5ba62 running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-br3/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-br3/bits.req /home/emoore/CIRISHolon/.claude/data-br3/bits.ref.tab 4
+br1ref answer kernel: 96 requests
+grace-sched: 195228-c5ba62 done: rc 0, 1 s, need 0 GB (memory.peak 0, estimate 1.5)
+grace-sched: 195351-02b63e queued: holon:c131 br3 referee, kernel mode (plant P2), peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 195351-02b63e running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-br3/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-br3/bits_p2.req /home/emoore/CIRISHolon/.claude/data-br3/bits_p2.ref.ta
+br1ref answer kernel: 96 requests
+grace-sched: 195351-02b63e done: rc 0, 2 s, need 0 GB (memory.peak 0, estimate 1.5)
+G-BITS RED: 42 of 96 referee series (kernel mode) equal to lane R's bit for bit; plant P2 (the referee's turn moved by 1e-9): 96 of 96 differ: CONVICTED

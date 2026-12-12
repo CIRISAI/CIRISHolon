@@ -103,7 +103,8 @@ if (cmd === 'gzero') {
   process.exit(green && conv ? 0 : 1);
 } else if (cmd === 'gbits') {
   const want = new Set(DRAW.slice(0, 16)), lane = new Map();
-  await each(`${D}/R2.tab`, (line) => { const [k, rest] = kv(line); if (want.has(Number(k.split('|')[1]))) lane.set(k, rest.trim()); });
+  // amendment 2, section 5: the 16 drawn modes, split or not, so lane R answers the gate's own request file (bits.tab)
+  await each(`${D}/bits.tab`, (line) => { const [k, rest] = kv(line); if (want.has(Number(k.split('|')[1]))) lane.set(k, rest.trim()); });
   const cmp = async (file) => { let same = 0, tot = 0; await each(file, (line) => { const [k, rest] = kv(line); tot++; if (lane.get(k) === rest.trim()) same++; }); return [same, tot]; };
   const [same, tot] = await cmp(`${D}/bits.ref.tab`), [sameP, totP] = await cmp(`${D}/bits_p2.ref.tab`);
   const green = same === 96 && tot === 96, conv = sameP === 0 && totP === 96;

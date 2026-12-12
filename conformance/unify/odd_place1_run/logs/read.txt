@@ -1,0 +1,16 @@
+grace-sched: 215637-7fcde3 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/odd_place1_run/../break_rank_one1_run/tools/mr1_run.mjs BK.req /home/emoore/CIRISHolo
+mr1_run: 7776 of 7776 records answered
+line R: Gamma_O / Gamma_b at strengths 3/4, 1/2, 1/4 = 1.000000, 1.000000, 1.000000
+line R: R-SAME
+beside: Gamma_O(3/4) = 2.468601e-1 (2.468601e-1 to 2.468601e-1 over 1296 modes); over Gamma_b 2.468601e-1: 1.000000
+beside: Gamma_O(1/2) = 1.400305e-1 (1.400305e-1 to 1.400305e-1 over 1296 modes); over Gamma_b 1.400305e-1: 1.000000
+beside: Gamma_O(1/4) = 6.257473e-2 (6.257473e-2 to 6.257473e-2 over 1296 modes); over Gamma_b 6.257473e-2: 1.000000
+beside: arm O, the class rate a(h) of psi_0: median 1.184742e-1 (1.184476e-1 to 1.193628e-1 over 1296 modes); over the keystone's 1.194707e-1: 0.991659
+beside: arm O, the class rate a(h) of psi_1: median -1.088636e-15 (-3.657616e-13 to 3.701623e-13 over 1296 modes)
+beside: arm O, the class rate a(h) of psi_2: median -1.077169e-15 (-3.610161e-13 to 3.654053e-13 over 1296 modes)
+beside: arm B, the class rate a(h) of psi_0: median 2.398049e-1 (2.398049e-1 to 2.398049e-1 over 1296 modes); over the keystone's 1.194707e-1: 2.007228
+beside: arm B, the class rate a(h) of psi_1: median -2.318721e-15 (-4.564364e-13 to 2.755966e-13 over 1296 modes)
+beside: arm B, the class rate a(h) of psi_2: median -2.786561e-15 (-4.562428e-13 to 2.757260e-13 over 1296 modes)
+beside: arm O, psi_0 after 512 beats at h = 2/512: on the start's sector 0 0.328171 to 0.339091, on sector 3 0.500000000000 to 0.500000000000
+beside: arm B, psi_0 after 512 beats at h = 2/512: on the start's sector 0 0.326081 to 0.326081, on sector 3 0.326081 to 0.326081
+beside: arm B at strength 1/2, -ln F(1): the start B_0 1.400305e-1, the start B_3 1.400305e-1 (Gamma_b 1.400305e-1)

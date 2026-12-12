@@ -1,0 +1,11 @@
+G-TOKEN S.req: place 0 and the tokens 54 b + 3 mod 24 on 23328 of 23328 requests; 0 differ
+G-TOKEN GREEN
+G-TOKEN B.req: place 0 and the tokens 54 b + 0 and 54 b + 3 mod 24 on 7776 of 7776 requests; 0 differ
+G-TOKEN BK.req: place 0 and the tokens 54 b + 0 and 54 b + 3 mod 24 on 7776 of 7776 requests; 0 differ
+G-TOKEN GREEN
+G-TOKEN O.req: place 1 and the tokens 54 b + 3 mod 24 on 23328 of 23328 requests; 0 differ
+G-TOKEN OK.req: place 1 and the tokens 54 b + 3 mod 24 on 7776 of 7776 requests; 0 differ
+G-TOKEN OB.req: place 1 and the tokens 54 b + 3 mod 24 on 96 of 96 requests; 0 differ
+G-TOKEN PK.req: place 1 and the tokens 54 b + 3 mod 24 on 7776 of 7776 requests; 0 differ
+plant PT PO.req (the plane left at 54 b): G-TOKEN fails on 7776 of 7776 requests
+G-TOKEN GREEN; plant PT CONVICTED

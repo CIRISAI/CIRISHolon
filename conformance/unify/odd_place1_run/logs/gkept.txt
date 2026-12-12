@@ -1,0 +1,7 @@
+grace-sched: 215051-cb9e35 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/odd_place1_run/../break_rank_one1_run/tools/mr1_run.mjs OK.req /home/emoore/CIRISHolo
+mr1_run: 7776 of 7776 records answered
+grace-sched: 215330-d3b745 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/odd_place1_run/../break_rank_one1_run/tools/mr1_run.mjs PK.req /home/emoore/CIRISHolo
+mr1_run: 7776 of 7776 records answered
+G-KEPT arm O: psi_0 keeps its weight on the start's sector 3, abs(ln(2 w)) <= z_W 5.457e-12, on 1296 of 1296 modes (0.500000000000 to 0.500000000000); its weight on the start's sector 0 is worn on 1296 of 1296 (0.328171 to 0.339091)
+plant PK (the read with no place): the kept weight holds on 0 of 1296 modes (0.486514 to 0.486514)
+G-KEPT GREEN; plant PK CONVICTED

@@ -503,6 +503,17 @@ The sources are opened in
   turn gives one heavy and one light scale. On the box of 12 a turn along one direction splits 432 of the 1,296
   modes and leaves 864 exactly unsplit (amendment 2). Owed: the second light scale, 131's next stake; the heavy
   copy's half on the unread sector against KEYSTONE-1's count, the research lead's.
+  **ODD-PLACE-1 is read** (2026-12-11, `conformance/unify/ODD_PLACE1_RESULTS.md`, stake frozen at `7f1408f8`, branch
+  `unify/break-rank-one3`): every gate green and 5 of 5 plants convicted on the box of 12. The half of the class
+  vector the front's read leaves alone is the half a half-step off the front; a read that rides the front wears the
+  same half at the odd place and keeps the other at `0.500000000000` on 1,296 of 1,296 modes; a read a half-step
+  off the front wears the other half at the same rate to the bit; with both read the class rate is `2.007228` times
+  the keystone's and the other two classes stay at zero. Line R fired R-SAME (`1.000000` at three strengths; the
+  forecast was R-FASTER, read `1.036` on the box of 9). The count is proved in `lean/CIRISHolon/SixCopies.lean`.
+  **MIRROR-1 is drafted** (`conformance/unify/MIRROR1_STAKE.md`, `e408c5d4`, not frozen): the walk's mirror modes,
+  where a turn's levels are the same on copies `j` and `-j`, and the two laws the read gives the mirror-odd pair
+  and the mirror-even three; `lean/CIRISHolon/MirrorKeeps.lean` (15 theorems) proves what a mirror that fixes the
+  read's class keeps.
 - **135. The quark mixing.** The frame has no free parameter, so the mixing angles and the CP phase of the quarks
   are owed as a derivation; nothing on the record computes them. At rank one, up and down are aligned because it is
   the same read, so the mixing is zero until rank one is broken: the mixing is a property of the breaking, read

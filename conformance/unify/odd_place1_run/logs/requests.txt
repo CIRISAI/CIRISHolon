@@ -1,0 +1,19 @@
+br3ref zero: 1296 modes, 23328 requests, place 0, plane shifted 3 half-cells, second read 0 half-cells on
+br3ref zero: 1296 modes, 23328 requests, place 1, plane shifted 3 half-cells, second read 0 half-cells on
+br3ref pin: 1296 modes, 7776 requests, place 1, plane shifted 3 half-cells, second read 0 half-cells on
+br3ref zero: 1296 modes, 7776 requests, place 0, plane shifted 0 half-cells, second read 3 half-cells on
+br3ref pin: 1296 modes, 7776 requests, place 0, plane shifted 0 half-cells, second read 3 half-cells on
+br3ref zero: 1296 modes, 7776 requests, place 0, plane shifted 1 half-cells, second read 0 half-cells on
+br3ref zero: 1296 modes, 7776 requests, place 1, plane shifted 0 half-cells, second read 0 half-cells on
+br3ref pin: 1296 modes, 7776 requests, place 1, plane shifted 3 half-cells, second read 0 half-cells on
+     7776 BK.req
+     7776 B.req
+       96 OB.req
+     7776 OK.req
+    23328 O.req
+       96 PB.req
+     7776 PK.req
+     7776 PO.req
+     7776 PS.req
+    23328 S.req
+    93504 total

@@ -1,0 +1,11 @@
+grace-sched: 215631-4f6dd2 queued: holon:c131 odd1 referee, kernel mode (G-BITS), peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 215631-4f6dd2 running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-br3/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-odd1/OB.req /home/emoore/CIRISHolon/.claude/data-odd1/OB.ref.tab 6
+br1ref answer kernel: 96 requests
+grace-sched: 215631-4f6dd2 done: rc 0, 1 s, need 0 GB (memory.peak 0, estimate 1.5)
+grace-sched: 215631-507c8a queued: holon:c131 odd1 referee, kernel mode (plant PB), peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 215631-507c8a running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-br3/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-odd1/PB.req /home/emoore/CIRISHolon/.claude/data-odd1/PB.ref.tab 6
+br1ref answer kernel: 96 requests
+grace-sched: 215631-507c8a done: rc 0, 1 s, need 0 GB (memory.peak 0, estimate 1.5)
+G-BITS (arm O): 96 of 96 series equal lane R's bit for bit
+plant PB (the same requests with the place written as 0): 96 of 96 series differ from lane R's
+G-BITS GREEN; plant PB CONVICTED

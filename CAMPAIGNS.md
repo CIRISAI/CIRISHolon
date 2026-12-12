@@ -527,8 +527,12 @@ The sources are opened in
   `0 .. 5` is not; the edge copy is its own mirror image. Owed: that the hand keeps the half-turns (44, 133), and
   what the edge copy takes. In sectors the mirror keeps the heavy class and exchanges the two light classes at
   each parity, so the odd pair is the difference of the two light families and the even vectors their sum
-  (`lean/CIRISHolon/MirrorFamilies.lean`, 8 theorems). Next line: the sizes of the two laws against the measured mass ratios, with the mixing
-  (135).
+  (`lean/CIRISHolon/MirrorFamilies.lean`, 8 theorems). The sizes of the two laws are derived
+  (`conformance/unify/SIX_SPIN_FORM.md`, `lean/CIRISHolon/SixSpin.lean`, 7 theorems): the read on the plane has
+  rank two, the kept branch alone gives the odd pair's measured rate within `8.3e-5` at 216 of 216, and the levels
+  of one 6 by 6 form, the six copies with their spin, give the measured rate of every light start at a median
+  within `0.04 %` at the smallest turn (`0.98681` to `1.01509` over the 5 runs). Next line: the form's levels at
+  the size of turn the hand gives (44), against the measured mass ratios, with the mixing (135).
 - **135. The quark mixing.** The frame has no free parameter, so the mixing angles and the CP phase of the quarks
   are owed as a derivation; nothing on the record computes them. At rank one, up and down are aligned because it is
   the same read, so the mixing is zero until rank one is broken: the mixing is a property of the breaking, read

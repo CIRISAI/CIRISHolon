@@ -22,10 +22,11 @@ on the parts they see.
                              pole at `z = 1` that gives a cone its logarithm is gone.
 
 NOT IN THIS FILE. That the zone's integrand off the cones has the form `a + b q^2` to the order the
-fit resolves, and the factor `rho` at each of the 35 nodes: those are the kernel's. A symmetry of the
-zone would let one axis stand for three, but the beat's integrand has none point by point (inversion,
-the three reflections and the turn of the axes each fail at 2,000 of 2,000 points), so each axis is
-read.
+fit resolves, and the factor `rho` at each of the 35 nodes: those are the kernel's. The three axes: the list with
+its axes turned, at the turned point and the turned field, is the list's integrand (`axis_is_turned_list`
+adds that up over any rule the turn maps onto itself), and the turned list is the list started one
+frame later. So one axis on the three starts is the three axes on one start. The integrand on the list
+started a frame later is a different integrand point by point (500 of 500 points), so each axis is read.
 -/
 import Mathlib
 
@@ -121,5 +122,25 @@ theorem pair_sum_bounded (w : ℕ → ℝ) (ρ : ℝ) (h0 : 0 ≤ ρ) (h1 : ρ <
     _ ≤ ∑' t, ρ ^ t :=
         sum_le_tsum _ (fun t _ => pow_nonneg h0 t) (summable_geometric_of_lt_one h0 h1)
     _ = (1 - ρ)⁻¹ := tsum_geometric_of_lt_one h0 h1
+
+/-- **One axis on the turned list is the turned axis on the list.** `f` is the list's integrand along
+one axis and `g` the turned list's along the turned axis. If the turn `σ` maps the rule's points onto
+themselves, keeps their weights, and carries `f` to `g`, the two rules give one number. -/
+theorem axis_is_turned_list {K : Type*} (s : Finset K) (w f g : K → ℝ) (σ : K ≃ K)
+    (hs : ∀ k, σ k ∈ s ↔ k ∈ s) (hw : ∀ k, w (σ k) = w k) (hfg : ∀ k, g (σ k) = f k) :
+    ∑ k ∈ s, w k * g k = ∑ k ∈ s, w k * f k := by
+  refine (Finset.sum_equiv σ (fun k => (hs k).symm) (fun k _ => ?_)).symm
+  rw [hw, hfg]
+
+/-- **The exterior at two points.** The line in `q^2` through the exterior's values `e1` at `q1` and `e5`
+at `q5` is a term `a + b q^2` at every point, whatever `e1` and `e5` are, so (with their errors) it never
+moves the logarithm's coefficient. -/
+theorem exterior_two_points (q : Fin 5 → ℝ) (fit : (Fin 5 → ℝ) →+ (Fin 4 → ℝ))
+    (hfit : ∀ c, fit (model q c) = c) (y : Fin 5 → ℝ) (e1 e5 q1 q5 : ℝ) :
+    fit (y + fun i => e5 + (e1 - e5) * (q i ^ 2 - q5 ^ 2) / (q1 ^ 2 - q5 ^ 2)) 3 = fit y 3 := by
+  have h : (fun i => e5 + (e1 - e5) * (q i ^ 2 - q5 ^ 2) / (q1 ^ 2 - q5 ^ 2))
+      = fun i => (e5 - (e1 - e5) * q5 ^ 2 / (q1 ^ 2 - q5 ^ 2)) + ((e1 - e5) / (q1 ^ 2 - q5 ^ 2)) * q i ^ 2 := by
+    funext i; ring
+  rw [h]; exact log_blind_to_analytic q fit hfit y _ _
 
 end CIRISHolon.HandFit

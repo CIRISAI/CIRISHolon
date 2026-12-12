@@ -72,6 +72,33 @@ carrier's `z` part mixed by half the difference of the turns, then the read.
 HAND-3 as frozen uses `c(t)^2`; its stake says the weight moves its constant by factors of 2 to 3.5. The line's
 weight is the walk's.
 
+## What it says about HAND-4's integrand
+
+Worked by hand on 2026-12-12, before any code. Two forms were weighed.
+
+1. **HAND-3's form with read vertices added.** HAND-3 keeps the walk's vertices and replaces each pair's sum
+   `1 / (lambda_l - lambda_u)` by a weight `S(z) / lambda_l`. The read carried through the link adds a vertex on
+   the carrier, the turn's generator about `z` times `r_a(k, q) = delta sum_s 2 sin(2 alpha_s (k_a + q_a / 2))
+   sin(alpha_s q_a) / q_a`, which `LinkRead.dress_apply` forces through its Ward identity
+   `q_a r_a = delta (G(k + q) - G(k))`, and which goes to `LinkRead.turn_vertex` as `q_a` goes to zero. The read does
+   not act on the walk's two components, so in the trace its vertex is the identity there, and at `q = 0` it meets
+   `P_l(k) P_u(k) = 0`. So no read vertex reaches `M_a = E2[A_a, 0]`: HAND-3's `M_a` cannot be cancelled in this
+   form. The fault is the weight itself. Perturbation theory gives `1 / (lambda_l - lambda_u)` and the gauge
+   identity at `q = 0` rests on exactly that; a weight put in its place breaks the identity whatever vertices are
+   added.
+2. **The shift of an eigenvalue of the whole beat.** The beat is the walk on the two components and the turn and
+   read on the thing's state, a count and a carrier (`Read.State`), together one matrix `B(k)` on eight components.
+   `LinkRead.spectrum_kept` says the dressed `B` has the spectrum of `B`; at `q = 0` a uniform link is `k -> k + A`
+   on every factor, and the zone's integral of an eigenvalue does not move. So `M_a = 0` and a longitudinal link
+   is pure gauge in this form by the theorem, not by a check. The read's vertex and contact enter as `B`'s own
+   derivatives, the walk's as now.
+
+**HAND-4 takes form 2.** What the form leaves to be fixed, each to be stated in the stake from the record before any
+read: which eigenvector of `B` is the vacuum (the filled band with the thing's state the read keeps), and how light's
+vertex carries the charge's axis `n` on the carrier (`HAND2_NOTE.md`: light reads the carrier, the read keeps the
+count). With equal turns the line's weight `c(t) = n . M^t n` (`PairLine.weight_is_first_power`) is the check that
+form 2 reduces to the line at `q = 0`.
+
 ## Owed
 
 - Light's loop with this contact and that weight, integrated over the zone and read against `X_F = 0.0205139`:

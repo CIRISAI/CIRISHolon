@@ -1,0 +1,15 @@
+turn 0.01 read 0.01 pump 0.0025 (pump over turn 0.25): mean 0.011407, over 3/64 0.2434, cell 0.4933
+turn 0.01 read 0.01 pump 0.005 (pump over turn 0.50): mean 0.027896, over 3/64 0.5951, cell 0.7714
+turn 0.01 read 0.01 pump 0.0074 (pump over turn 0.74): mean 0.043361, over 3/64 0.9250, cell 0.9618
+turn 0.01 read 0.01 pump 0.01 (pump over turn 1.00): mean 0.058706, over 3/64 1.2524, cell 1.1191
+turn 0.015 read 0.01 pump 0.00375 (pump over turn 0.25): mean 0.017857, over 3/64 0.3809, cell 0.6172
+turn 0.015 read 0.01 pump 0.0075 (pump over turn 0.50): mean 0.040057, over 3/64 0.8545, cell 0.9244
+turn 0.015 read 0.01 pump 0.0111 (pump over turn 0.74): mean 0.058218, over 3/64 1.2420, cell 1.1144
+turn 0.015 read 0.01 pump 0.015 (pump over turn 1.00): mean 0.074691, over 3/64 1.5934, cell 1.2623
+turn 0.03 read 0.02 pump 0.0075 (pump over turn 0.25): mean 0.018139, over 3/64 0.3870, cell 0.6221
+turn 0.03 read 0.02 pump 0.015 (pump over turn 0.50): mean 0.040762, over 3/64 0.8696, cell 0.9325
+turn 0.03 read 0.02 pump 0.0222 (pump over turn 0.74): mean 0.059305, over 3/64 1.2652, cell 1.1248
+turn 0.03 read 0.02 pump 0.03 (pump over turn 1.00): mean 0.076156, over 3/64 1.6247, cell 1.2746
+turn and read 0.01 0.01: the mean crosses 3/64 at a pump over turn of 0.800 (straight line between 0.74 and 1.00)
+turn and read 0.015 0.01: the mean crosses 3/64 at a pump over turn of 0.590 (straight line between 0.50 and 0.74)
+turn and read 0.03 0.02: the mean crosses 3/64 at a pump over turn of 0.579 (straight line between 0.50 and 0.74)

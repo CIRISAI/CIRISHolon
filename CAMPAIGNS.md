@@ -809,8 +809,10 @@ about any sample of material.
   against the forecast `1.5e-4` and `2.2e-4`), plants P6, P7 and P8 caught. Branches, both arms: A2 NOT ALIKE, B3,
   C3, D3 and E3 NARROWER. Under the count of words on the one whole cone the cell is `0.9559` Planck lengths at the
   standing read and `0.7792` held by the pump; no count gives one at a part in a thousand. A pilot off the staked
-  point: the share runs smoothly with the pump and crosses `3/64` near a pump of `0.016`, `0.8` of the read. Owed:
-  which regime the horizon's wall is in, what in the walk sets the pump against the read on the wall.
+  point: the share runs smoothly with the pump and crosses `3/64` near a pump of `0.016`, `0.8` of the read. A
+  second pilot: the share is set by the two ratios, turn to read and pump to turn; at the standing turn to read,
+  `1.5`, the cell is one at a pump of `0.58` to `0.59` of the turn and `0.92` to `0.93` at half. Owed: which regime
+  the horizon's wall is in, what in the walk sets the pump against the turn on the wall.
 - **55. `T*` against the gravitational-wave limit.** `T* = 1.88e16` GeV against `r < 0.036` at 95 % (arXiv:2110.00483);
   instant reheating allows at most `4.8e15` GeV at `g* = 228.75`, so `T*` is `3.9` times that. What is the frame's
   fast-growth epoch, stated so its tensor amplitude can be computed, and does a thermal bath at `T*` exist in it?

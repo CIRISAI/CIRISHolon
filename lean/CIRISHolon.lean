@@ -55,5 +55,6 @@ import CIRISHolon.OrderBlind
 import CIRISHolon.Tower
 import CIRISHolon.Contact
 import CIRISHolon.LinkRead
+import CIRISHolon.PairLine
 import CIRISHolon.WordCost
 import CIRISHolon.HandFit

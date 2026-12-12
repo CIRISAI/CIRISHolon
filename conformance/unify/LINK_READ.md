@@ -53,9 +53,26 @@ contact claimed `m cos(m k)`.
 A hop term of the form `1 - cos` carrying the link like the hops: Wilson's term for lattice fermions (Wilson 1974,
 1977), which the steelman already credits for the turn's form.
 
+## The second piece: a pair is one line (`PairLine.lean`)
+
+witness: `PairLine.weight_is_first_power` (6 theorems, zero errors, no `sorry`; three planted false statements
+refused with four errors).
+
+A contact's hole and particle are one line, forward and back. A thing is a count and a charge carrier and the read
+keeps the count (`Read.count_kept`). One beat of the line: the carrier turned by the mean turn, the count and the
+carrier's `z` part mixed by half the difference of the turns, then the read.
+
+| theorem | what it says |
+|---|---|
+| `mix_keeps`, `mix_zero` | the mixing by `Delta` keeps the length; at `Delta = 0` it does nothing |
+| `lineBeat_zero`, `lineBeat_iter` | at `q = 0` the line keeps its count and its carrier takes `Contact.beat`, beat after beat |
+| `weight_is_first_power` | the pair's weight is `c(t) = n . M^t n`, the first power of one thing's share |
+| `two_apart_differs` | two things read apart weigh `c(t)^2`, not `c(t)`: `c(1) = -1` against `1` at a half turn |
+
+HAND-3 as frozen uses `c(t)^2`; its stake says the weight moves its constant by factors of 2 to 3.5. The line's
+weight is the walk's.
+
 ## Owed
 
-- The pair's weight forced by the walk, the second piece: one line read once a beat, the 4 by 4 map of
-  `HAND2_NOTE.md`, `c(t) = n . M^t n` at `q = 0`.
 - Light's loop with this contact and that weight, integrated over the zone and read against `X_F = 0.0205139`:
   a stake after HAND-1's stage 1, which is the same loop with the read off.

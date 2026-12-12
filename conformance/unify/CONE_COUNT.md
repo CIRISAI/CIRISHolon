@@ -59,6 +59,22 @@ an uncharged line, the photon, and its Ward gate passes (CG7, `1.3e-15`); light'
 count does not act on light through a cut on its pair. The count stands as proved; what carries it into light's loop
 gauge-invariantly is the next derivation.
 
+## Where the hand stands after this note
+
+Light's logarithm is the whole zone's, `L = -1.845477`, and three ways of taking the 35 slow cones out of light's
+loop each meet the gauge principle:
+
+- the read carried through the link wears pair and vacuum alike, so it does not reach light at one loop
+  (`LinkRead.spectrum_kept`; `hand4_prefreeze/REVIEW.md`);
+- a cut on the pair's momentum leaves a mass for light (fixed in the canonical momentum) or a Fermi surface (a window
+  on the beat's eigen-phases) (`count1_prefreeze/REVIEW.md`);
+- the walk's selectron runs on the frame clock, so it is soft only at the 14 nodes where the beat is `+1`; it has a
+  gap (`π/3` a frame) at the 22 where it is `-1`, which carry the logarithm's bulk (`-2.136` of `-1.845`), so it
+  cannot cancel them (`lorentz3d.rs`, `selectron_phase`); its light loop on the beat is campaign 87's.
+
+The count (one cone per field, the origin's) is proved to be the only one with no logarithm that the cell admits.
+What carries it into light's loop with the Ward identity kept is the hand's derivation, owed (44, with 79 and 87).
+
 ## Scope
 
 `LinkRead.spectrum_kept` keeps the beat's spectrum under a longitudinal link on the dressed walk and read; that a

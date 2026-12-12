@@ -33,7 +33,8 @@ i0_bits() { # field -> "re_bits im_bits" of the list's I0, taken once
 }
 run() { # field axis q tol
   local key="list=$list field=$1 axis=$2 q=$3 tol=$4 plants=$plants "
-  grep -q -F "$key" "$out" && return 0
+  # a link's stored line carries id_tol between tol and plants
+  grep -q -E "list=$list field=$1 axis=$2 q=$3 tol=$4 (id_tol=[^ ]* )?plants=$plants " "$out" && return 0
   case " ${HAND1_QS:-$3} " in *" $3 "*) ;; *) return 0;; esac
   if [ "$1" = 0 ]; then
     ${HAND1_SCHED:-} timeout "$LIMIT" nice -n 19 node "$K/$D" "$list" 0 "$2" "$3" "$4" "$plants" "$T" "$CAP" 2>> "$out.log" \

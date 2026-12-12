@@ -35,6 +35,7 @@ DR=$(node "$HOST" draw); DR16=$(node "$HOST" draw 16)
 ALL=("draw=$(grep '^split ' "$D/rungs.txt" | cut -d' ' -f2)")
 
 # the requests, then G-TURN with plants P3 and P3b (on the requests, before any answer)
+for t in R0 R1 R2 R3 Q34 Q14 X6 X8 P4 bits; do rm -f "${D:?}/$t.tab"; done   # the lane appends: every answer file of a turned carrier is made fresh
 { for j in 0 1 2 3; do emit "R$j" "$H12" "$G12" "$(E $j)" "R$j" "${ALL[@]}"; done
   emit Q34 "$H34" "$G34" "$(E 2)" Q34 "${ALL[@]}"; emit Q14 "$H14" "$G14" "$(E 2)" Q14 "${ALL[@]}"
   emit X6 "$H12" "$G12" "$(E 6)" X6 "draw=$DR"; emit X8 "$H12" "$G12" "$(E 8)" X8 "draw=$DR"

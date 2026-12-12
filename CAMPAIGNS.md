@@ -525,7 +525,9 @@ The sources are opened in
   `lean/CIRISHolon/TurnBranch.lean`, 11 theorems): the beat keeps the half-turn of space about each axis at every
   mode, to the bit; a half-turn sends copy `c` to copy `-c`; only the 2 centred windows are odd, and the window
   `0 .. 5` is not; the edge copy is its own mirror image. Owed: that the hand keeps the half-turns (44, 133), and
-  what the edge copy takes. Next line: the sizes of the two laws against the measured mass ratios, with the mixing
+  what the edge copy takes. In sectors the mirror keeps the heavy class and exchanges the two light classes at
+  each parity, so the odd pair is the difference of the two light families and the even vectors their sum
+  (`lean/CIRISHolon/MirrorFamilies.lean`, 8 theorems). Next line: the sizes of the two laws against the measured mass ratios, with the mixing
   (135).
 - **135. The quark mixing.** The frame has no free parameter, so the mixing angles and the CP phase of the quarks
   are owed as a derivation; nothing on the record computes them. At rank one, up and down are aligned because it is

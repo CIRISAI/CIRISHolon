@@ -72,6 +72,13 @@ Over the 25 rows the median is between `0.98681` and `1.01509`; at the smallest 
 `0.04 %`. The level next to the odd pair's, over the kept branch's own fitted rate, is `0.906` to `1.019` at the
 smallest turn, median `1.00015`: at single modes the rate fitted over 448 beats and the level differ by up to 9 %.
 
+**On BREAK-RANK-ONE-3's branch** (`six_spin/sixspin_branch_z.txt`; the same script with the block built on the
+base, MIRROR-1's branch Z tables): the same form gives the five light starts' measured rates. At the smallest turn
+the medians are `1.00010` to `1.00122`, with 90 to 108 of 108 modes within 1 %. Over the 25 rows the medians are
+`1.00010` to `1.05899`; the largest are at the turn `1/256`, where the form's level sits `3.2 %` to `5.9 %` over
+the measured rate, on the side `kept_le_fidelity` gives. The form is one; the branch enters only through the six
+levels and the six spin vectors it is given.
+
 ## The sizes of the two laws
 
 - **The odd pair, reached directly.** The level next to the odd pair's is, to first order,
@@ -97,7 +104,7 @@ the medians are `8.2e-2` for the heavy copy, `8.6e-7` and `3.4e-6` for the odd p
 - Owed, campaign 131's next line: the form's levels at the size of turn the hand gives (44), read against the
   measured mass ratios, with the mixing (135). Which of the five light levels are the two light families is the
   research lead's to rule.
-- Owed: the same form off the mirror modes, and on BREAK-RANK-ONE-3's branch, where MIRROR-1 read no pair.
+- Owed: the same form off the mirror modes.
 
 ## The record
 
@@ -105,5 +112,6 @@ the medians are `8.2e-2` for the heavy copy, `8.6e-7` and `3.4e-6` for the odd p
   in `cluster_form`) is refused.
 - `six_spin/kept_branch.mjs`, `six_spin/sixspin.mjs`: the arithmetic, from the walk's quaternions alone
   (`node <script> <dir of MIRROR-1's tables> <run tag> <turn> <strength>`). `six_spin/kept_branch.txt`,
-  `six_spin/sixspin.txt`: their output.
+  `six_spin/sixspin.txt`, `six_spin/sixspin_branch_z.txt`: their output (a sixth argument `Z` takes
+  BREAK-RANK-ONE-3's branch).
 - The read's two maps: `engine/crates/holon-kernel-ref/src/walkr/mod.rs`, `Block::read`, channel (a).

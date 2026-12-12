@@ -3,6 +3,8 @@
 // A = 1 - c R_reg(z). Compare -2 ln|z| of H's six eigenvalues with the kernel's measured rates.
 import { readFileSync } from 'node:fs';
 const D = process.argv[2], TAG = process.argv[3] ?? '0', EPS = Number(process.argv[4] ?? 2 ** -10), TP = Number(process.argv[5] ?? 0.5); const T = 512, L = 21, NQ = 42;
+// branch C (default): the block built on the base moved back 3 copies, tables C*; branch Z (6th argument Z): built on the base, tables Y*
+const BR = process.argv[6] ?? 'C';
 const dv = new DataView(new ArrayBuffer(8));
 const fx = (w) => { dv.setBigUint64(0, BigInt('0x' + w)); return dv.getFloat64(0); };
 const lines = (f) => readFileSync(f, 'utf8').split('\n').filter(Boolean);
@@ -26,10 +28,10 @@ const rot = (a, t) => { const q = [Math.cos(t), 0, 0, 0]; q[a + 1] = Math.sin(t)
 const beat = (k, eps) => { let acc = [1, 0, 0, 0]; for (const [a, s] of SUBS) acc = qmul(rot(a, k[a] * s * (a === 0 ? 1 + eps : 1) / 2), acc); return acc; };
 const su2 = ([w, x, y, z]) => [[c(w, -z), c(-y, -x)], [c(y, -x), c(w, z)]];
 const up = (v) => { const [x, y, z] = v; if (z > -0.5) { const s = Math.sqrt(2 * (1 + z)); return [c((1 + z) / s), c(x / s, y / s)]; } const s = Math.sqrt(2 * (1 - z)); return [c(x / s, -y / s), c((1 - z) / s)]; };
-const tab = table(`${D}/C${TAG}.tab`), cc = 1 - Math.sqrt(1 - TP), two = 2 * Math.PI;
+const tab = table(`${D}/${BR === 'Z' ? 'Y' : 'C'}${TAG}.tab`), cc = 1 - Math.sqrt(1 - TP), two = 2 * Math.PI;
 const res = [];
 for (const [key, v] of tab) {
-  const n2 = Math.floor(Number(key) / L), n3 = Number(key) % L; const kb = [0, two * n2 / L, two * n3 / L].map((x) => x - two);
+  const n2 = Math.floor(Number(key) / L), n3 = Number(key) % L; const kb = [0, two * n2 / L, two * n3 / L].map((x) => (BR === 'Z' ? x : x - two));
   const Q = [], B = [], th = [];
   for (let m = 0; m < NQ; m++) { const q = two * m / L; Q.push(beat(kb.map((x) => x + q), EPS)); B.push(su2(Q[m])); th.push(two * m * 2 / 7); }
   const u = [], z = [];
@@ -39,7 +41,7 @@ for (const [key, v] of tab) {
       if (m % 7 === 0) { const J = m / 7, zb = conj(z[J]); R = madd(R, sc(madd(one, sc(proj(u[J]), c(-1))), mulc(mulc(zb, inv(sub(zb, zz))), c(1 / NQ)))); continue; }
       const X = sc(B[m], e); const Xz = [[sub(X[0][0], zz), X[0][1]], [X[1][0], sub(X[1][1], zz)]]; R = madd(R, sc(m2mul(X, m2inv(Xz)), c(1 / NQ))); }
     return R; };
-  const zmid = z[3]; // copy 0
+  const zmid = z[BR === 'Z' ? 0 : 3]; // the base copy
   const Hof = (zz) => { const Ai = m2inv(madd(one, sc(Rreg(zz), c(-cc)))); const H = [];
     for (let a = 0; a < 6; a++) { H.push([]); for (let b = 0; b < 6; b++) { const g = ip(u[a], m2v(Ai, u[b])); let h = [-cc * g[0] / NQ, -cc * g[1] / NQ]; if (a === b) h = add(h, c(1)); H[a].push(mulc(h, z[b])); } } return H; };
   // roots of det(zeta - (H - zmid) / s) by Durand-Kerner, s the scale
@@ -57,8 +59,8 @@ for (const [key, v] of tab) {
 }
 // match: each measured light rate against the nearest root's rate (in ratio)
 const near = (x, rs) => rs.reduce((b, r) => (Math.abs(Math.log(r / x)) < Math.abs(Math.log(b / x)) ? r : b), rs[0]);
-const names = ['o_1', 'o_2', 'e_1', 'e_2', 'e_3'];
-console.log(`table C${TAG}, turn ${EPS}, strength ${TP}`);
+const names = BR === 'Z' ? ['z_1', 'z_2', 'z_3', 'z_4', 'z_5'] : ['o_1', 'o_2', 'e_1', 'e_2', 'e_3'];
+console.log(`table ${BR === 'Z' ? 'Y' : 'C'}${TAG}, turn ${EPS}, strength ${TP}`);
 for (let i = 0; i < 5; i++) { const r = res.map((x) => near(x.meas[i], x.rates.slice(0, 5)) / x.meas[i]).sort((a, b) => a - b); const in1 = r.filter((y) => Math.abs(y - 1) < 0.01).length, in10 = r.filter((y) => Math.abs(y - 1) < 0.1).length; console.log(`${names[i]}: nearest light root / measured: min ${r[0].toFixed(4)} median ${r[54].toFixed(5)} max ${r[107].toFixed(4)}; within 1 %: ${in1} of 108; within 10 %: ${in10} of 108`); }
 { const r = res.map((x) => x.rates[5] / x.gb).sort((a, b) => a - b); console.log(`heavy root's rate / (-ln F_b(1)): min ${r[0].toFixed(5)} median ${r[54].toFixed(5)} max ${r[107].toFixed(5)}`); }
 res.filter((_, i) => i % 18 === 0).forEach((x) => console.log(x.key, 'meas', x.meas.map((y) => y.toExponential(3)).join(' '), '| roots', x.rates.map((y) => y.toExponential(3)).join(' ')));

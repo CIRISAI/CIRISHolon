@@ -482,9 +482,13 @@ The sources are opened in
   fields and the unified theory's states above the meeting scale, for `1.747 +- 1.077` between them (`1.580` at
   `1.08333`, `1.345` at `1.23667`, `1.303` at `1.26919`); the band is the paper's own next order carried to the join's
   couplings.
-  Owed: which word is read as one copy; that product, computed (campaign 136); the reader's convention carried to
-  FRAME-JOIN-1, CELL-WIDTH-1, RANK-JOIN-1 and THIRD-JOIN-1 by an amendment of each; the cell from the walk
-  (campaign 38); what breaks rank one (campaign 131).
+  The reader's convention is carried to the four records by an amendment of each (2026-12-13:
+  `FRAME_JOIN1_AMEND1.md`, `CELL_WIDTH1_AMEND1.md`, `RANK_JOIN1_AMEND4.md`, `THIRD_JOIN1_AMEND3.md`): each record's
+  numbers stand as printed, at a reader twice the paper's damping at its coefficient; in the paper's units
+  THIRD-JOIN-1's coefficients double (a cell of one at `2.68052`) and RANK-JOIN-1's closing asks for `5.992` in the
+  product `c y^2`.
+  Owed: which word is read as one copy; that product, computed (campaign 136); the join located at the cell's own
+  length, `1.110`; what breaks rank one (campaign 131).
 - **131. What breaks rank one.** The two light families get their masses from whatever breaks rank one inside the
   frame. The keystone lists nine candidates (B1 to B9) and four ninefold readings (N-a to N-d) and prefers none.
   Deliverable: each staked on the driven and read walk with a placed read, smallest decisive first, with the
@@ -761,6 +765,16 @@ The sources are opened in
   at levels 3 and 4 follow, then the light lines on the same card.
   The card works about one part in eight: a 30-second slice takes it from 75 C to 84 C, and the heat of the machine's
   processors sets how fast it cools to the start line.
+  `ClosedGroup.lean` (`conformance/unify/CLOSED_GROUP.md`; 41 theorems, proved 2026-12-13): a group of any size is
+  left alone by its beat exactly when its members' turns add to a whole turn, so three thirds are kept together and
+  none alone; and a hop followed by a width-zero read along colour's axis is the record's contact with chance exactly
+  that hop's leak, the chances adding over the beat to `G / 3`. That is the contact that takes a thing, and the
+  meeting of `Meeting.lean` is that same contact: what a thing loses across the line goes into the pair's joint
+  numbers, exactly, and no meeting is the pump (52 theorems with part 6). Two identifications stand as named
+  hypotheses. That the pump which puts a thing back has the leak's strength: conservation does not give it, since
+  put-back balances take at every pump strength (`balance_every_pump`); owed is the put-back contact defined in the
+  walk, which step with which partner off the read's line, and a theorem for its strength in units of the hop's
+  turn. And that HAND-5's mass at strength one is `G / 3`, which is HAND-5's read.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.
@@ -939,7 +953,16 @@ about any sample of material.
   (`cell_beat3/GATES_cheap.part`, banked at `a227ff30`), and 146 of its 205 row-sum jobs are taken: the grid of 64
   whole on chains of 96, half taken on chains of 192; the grid of 128 at 29 of 48 on chains of 96 and none of 16 on
   chains of 192. The driver is stopped to keep the machine cool for HAND-5's device runs; it resumes from its rows,
-  and no gate value or read is formed from them. A survey of the record
+  and no gate value or read is formed from them. The cell's line is proved as algebra
+  (`ClosedGroup.cell_of_sixteen`): a step that holds one word counted whole is `4 sqrt(ln 2) = 3.3302` Planck lengths
+  and the cell `1.1101`, inside the record's intervals; which quantity the wall's cell holds, the word's count or the
+  share the staked reads use, was the research lead's to say, and is ruled (2026-12-13): the cell holds the word
+  counted whole, `1.110` Planck lengths. The fair table's row for dark energy reads derived on it and the edge is
+  paid (`STEELMAN.md`, 15 of 18). Owed beside it: the counts the record quotes in cells and frames, restated at the
+  cell's own length by a rerun of the engine's summary. Mapped in one variable
+  (`conformance/kernel_spike/SURVEY_CONTACT_RATE.md`, branch `kernel/final-spike`), no single contact rate serves
+  every place as the stakes stand; at a third of the hop's turn a closed set's mass sits `1.27` sigma under the
+  measured ratio and the wall's cell under the share's reading is under one. A survey of the record
   (`conformance/kernel_spike/SURVEY_CELL.md`, branch `kernel/final-spike`) finds no candidate for the wall's state
   forced: the count, the ratio of the turn to the read and the pump were each chosen. `ReadLeak.beat_leak` gives the
   turn against the read with no free number (a width-zero read along colour's axis after each hop), which the cell

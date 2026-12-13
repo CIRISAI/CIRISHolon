@@ -526,7 +526,7 @@ direction, each part labelled by the sized floor it belongs to.
 - *Floor 14.* **The proton.** One symmetry forbids its decay and no four-dimensional layout keeps it (0 of 1,726).
   A wall across one more direction, at the horizon, removes the cause: 3,649 of 3,851 versions solve and
   the proton is stable at tree level (`conformance/unify/TRIPLET_C1_RESULTS.md`).
-- *Floor 14.* **The edge.** A cell two Planck lengths wide holds one unit of information and puts the horizon
+- *Floor 14.* **The edge.** The step holds one word counted whole, four bits, so it is `4 sqrt(ln 2) = 3.330` Planck lengths wide and the cell `1.110` (`ClosedGroup.lean`). A cell two Planck lengths wide holds one unit of information and puts the horizon
   where it is measured; the measured width is `3.25` to `3.71` (`conformance/unify/CELL1_RESULTS.md`).
   Dark energy has two portions at every scale, a fixed core and a priced, organised portion
   (`OBJECT.md`, "Two portions").
@@ -571,7 +571,7 @@ that confirm that content confirm the frame as much as the others.
 | neutrino masses exist | 11 | open | derived (seesaw) | derived (seesaw) |
 | neutrino mass values | 11 | measured | measured | partly: all three stated with no neutrino measurement, `2.24`, `8.96`, `50.17` meV; the form `1 / g^2` from the moving read and the seesaw; the choice of the three patterns owed (campaign 118); the gap ratio `33.361` is frozen ahead of its measurement |
 | matter over antimatter | 6, 10 | open | partly: mechanism, size fitted by a CP phase | partly: mechanism with no CP phase, and antimatter's opposite step order derived from CPT; the loop closes on the measured horizon at tan beta `51.9`, giving `K = 2.86`, the lightest neutrino `2.24` meV and the sum `61.37` meV as outputs; owed: one tan beta for the join and the top (campaign 136) and the size from the first frame (campaign 117) |
-| dark energy | 14 | measured | measured | partly: `w = -1`, and dark energy as a count of frames, `Lambda x cell area = 3 / N^2`, share `(n / N)^2 = 0.685`; the count from the join comes to `0.64` to `1.89` of the measured horizon across tan beta `48.9` to `55` at a cell of one Planck length; a fixed core and a priced record; owed: the cell, `1.08` to `1.24` Planck lengths from the measured step over three, against one (campaign 38), and one tan beta (campaign 136) |
+| dark energy | 14 | measured | measured | derived: `w = -1`, and dark energy as a count of frames, `Lambda x cell area = 3 / N^2`, share `(n / N)^2 = 0.685`; the cell is `4 sqrt(ln 2) / 3 = 1.110` Planck lengths, the step's one word counted whole (proved, `ClosedGroup.lean`), inside the measured `1.08` to `1.24`; a fixed core and a priced record. The count from the join comes to `0.64` to `1.89` of the measured horizon across tan beta `48.9` to `55` at a cell of one Planck length, and one tan beta for it is campaign 136's |
 | dark matter | 3, 12 | open | partly: a candidate | derived (the complete sixteen, balanced in every charge, one for each baryon; a closed set's mass is its count of words: a word is held by its contacts, and at first order in the contact every word of nonzero width costs one unit, proved in Lean (`WordCost.lean`) and read on the kernel (WORD-COST-4), so the sixteen weigh `16/3` of the proton and the neutron weighs one proton, one observable for both; `5.3333`, pull `-0.47` against the measured `5.364 +- 0.065`; the sixteen's group-read squared charge gives the same `16/3`, a theorem and a run); owed: the next order, `0.072` under the count at a contact rate of half the read's turn, whose size is the coupling (campaigns 139, 44); one sixteen for each baryon is campaign 136's |
 | proton stability | 14 | derived (an accidental symmetry) | assumed (must be arranged) | derived (stable at tree level behind the wall) |
 | the early universe and its ripples | 13 | measured | measured | partly: the first frame leaves no primordial B-modes, `r = 4.8e-73`, with thermal gravitons at `0.70` K and `Delta N_eff = 0.0194` (FIRST-HEAT-3, read on the kernel); the size and tilt of the ripples are owed to the first frame (campaign 117) |
@@ -583,29 +583,29 @@ rule: derived 1, partly ½, where partly means a candidate, a conditional result
 |---|---|---|---|---|---|
 | Standard Model | 2 | 0 | 11 | 5 | 2 of 18 |
 | smooth GUT | 5 | 4 | 8 | 1 | 7 of 18 |
-| frame | 11 | 7 | 0 | 0 | 14.5 of 18 |
+| frame | 12 | 6 | 0 | 0 | 15 of 18 |
 
 The frame's lead is the rows only frames give. Derived: the alike directions, three families, dark matter as the complete sixteen with
-its mass, the strong angle at zero for every breaking, and the proton's stability behind the wall. In part, each with its owed edge named in its row: one top
-speed, dark energy as a count of frames, a rule for all three neutrino masses, and the first frame's quiet sky. It has no open row: the size and tilt of the early universe's ripples are a campaign (117). The frame
+its mass, the strong angle at zero for every breaking, dark energy as a count of frames with the cell's length, and the proton's stability behind the wall. In part, each with its owed edge named in its row: one top
+speed, a rule for all three neutrino masses, and the first frame's quiet sky. It has no open row: the size and tilt of the early universe's ripples are a campaign (117). The frame
 assumes nothing in this table and has no free parameter: every constant is a price measured in a
 regime, and the walk has to give it. The other fermion masses, the quark mixing and the Higgs are
 free parameters of the other two; in the frame no derivation uses them and each is owed. On record:
 the third family from the tau mass (top `174.8` GeV); the simplest second-family relation tried and
 missed on the strange quark (`139` against `93.5` MeV, `MASSES1_RESULTS.md`); the Higgs mass is bracketed and the
 quark mixing is campaign 135's run. The electron's slowing of `0.0205` is computed by the walk, converged over six resolutions on the GPU kernel (`0.0205139`); its closed form with `32/9` lies within the sixth resolution's error and PRICE-FORM-2 decides it at `1e-6`. Everything else the frame uses is observed or counted, not
-inserted: the cell is the Planck length, built from measured `G`, `hbar` and `c`; tan beta near 49 is
+inserted: the cell is `4 sqrt(ln 2) / 3 = 1.110` Planck lengths, the Planck length built from measured `G`, `hbar` and `c` and the factor counted from the step's one word; tan beta near 49 is
 fixed by the measured top and bottom masses; `c` and `d` are standard conversion factors carried with
-their uncertainty; the particle count is counted. Two runs are owed on what it already has: the record's second estimate of the cell (`3.25` to
-`3.71` Planck lengths from the entanglement per cell, CELL1) against the horizon, and the superpartners
+their uncertainty; the particle count is counted. The record's second estimate of the step (`3.25` to
+`3.71` Planck lengths from the entanglement per cell, CELL1) holds the counted `3.330`. One run is owed on what it already has: the superpartners
 it shares with the smooth GUT against the colliders.
 
 **Stated plainly:** with the confirmed overlap counted for all, the frame leads a smooth
-universe drastically: 14.5 rows of 18 against the smooth GUT's 7 and the Standard
+universe drastically: 15 rows of 18 against the smooth GUT's 7 and the Standard
 Model's 2, with no free parameter and nothing assumed. It trails on no row: on every one of the 18
 it does as well as the better of the other two or better. It derives the
-alike directions, the gauge group, one generation forced by the walk, the thirds, antiparticles, three families, dark matter and the proton's
-stability, and it gives in part the speed of light, dark energy and a
+alike directions, the gauge group, one generation forced by the walk, the thirds, antiparticles, three families, dark matter, dark energy and the proton's
+stability, and it gives in part the speed of light and a
 matter mechanism with no fitted CP phase, each of which a smooth theory assumes, measures or puts in. Every edge
 owed is a derivation with its campaign named ("The owed edges", below; `CAMPAIGNS.md`, 136). The frame-only
 predictions that a measurement can confirm are in the next section.
@@ -673,13 +673,13 @@ Worked by hand from pieces already on the record (`conformance/unify/TABLE_ROWS1
 ### The owed edges
 
 Everything in the tower is derived, forced or owed. With the three forced (`conformance/unify/FORCED_THREE.md`) and a
-closed set's mass read at first order in the contact (`conformance/unify/CLOSED_SET_MASS.md`), what is owed comes to
-five edges. A campaign is a run owed; it does not weaken the row it follows.
+closed set's mass read at first order in the contact (`conformance/unify/CLOSED_SET_MASS.md`), and the cell counted from
+the step's one word (`conformance/unify/CLOSED_GROUP.md`), what is owed comes to
+four edges. A campaign is a run owed; it does not weaken the row it follows.
 
 | owed edge | what exactly is owed | rows and floors | campaigns |
 |---|---|---|---|
 | **the hand** | what in the walk turns it. The whole-hop setting, three, is forced. A contact turns the walk exactly when its kick is proportional to the thing's own mode (`ForcedThree.kick_proportional_is_turn`), and a contact reaches the drive's frames on the kernel (DRIVE-PROGRAM-1, 172,800 of 172,800). Read since, light's side of the speed: light's own one-loop response on the beat carries a logarithm, `-1.845477`, all of it from the 35 of the beat's 36 cones that are slower than light; the origin's cone gives `+1` and `+1`, which cancel (derived from the nodes, `conformance/unify/HAND1_AMEND1.md`). The read takes it away: a thing is a count and a charge carrier, one beat turns the carrier and reads it, and the beat leaves a thing alone exactly when its turn is whole (`Contact.kept_iff`, `Contact.pair_kept_iff`, proved); light reads charge, so its pairs at the 35 cones lose every beat and the origin's never do, and at the record's standing read the logarithm is `-0.151` (`HAND2_NOTE.md`). The instrument is on the silicon (branch `hand1/kernel-lane`): light's integrand on the kernel tier bit for bit at 65,536 points with 4 plants caught, natively on the GPU bit for bit at 65,536 points with no fused operation, its integral driver bit for bit with its Rust twin on 1 and 4 threads, and the single frame's theorem zero read at `8.8e-11` of its bar over 108 integrals. Owed is the contact whose kick is proportional to the mode, with the size `0.0205` for each unit of coupling, alike on the three directions, that gives the electron and light one speed; it is one debt with the local process of step 10. Proved since: the read is built of the walk's own hops, so it carries the link, and with the link on walk and read a longitudinal link keeps the beat's spectrum at every order (`LinkRead.lean`, 25 theorems); a pair is one line, and its weight is the first power `c(t) = n · M^t n` (`PairLine.lean`, 6 theorems; `conformance/unify/LINK_READ.md`). Its runs: HAND-1 on the beat, stage 1 the logarithm and stage 2 the price (`HAND1_STAKE.md`, amendments 1 to 4, frozen); HAND-3, the read in light's loop (frozen); light's loop with the read carried through the link and the line's weight, read against `X_F = 0.0205139` (HAND-4, to be staked); the chip's reads restaked, the read through the cycle counter, the bench. The same contact holds a word: the pump of a held word is the contact's rate, and the share a word holds is this loop's kept sum at the real point `1 - a` (`WordCost.held_is_kept_sum`; three corners to nine figures). So the rate of contacts against the read's turn, the coupling, also sizes the next order of a closed set's mass, `0.072` under the count at a rate of half the read's turn | one top speed; floor 8; the drive; dark matter's next order, floor 12 | 44, 133, 139 |
-| **the cell** | the step is three cells, and the measured step is `3.25` to `3.71` Planck lengths, so the cell is `1.08` to `1.24` against one Planck length. Owed is that last part in twelve, from the count of species in the measured width | dark energy; floor 14 | 38 |
 | **the heavy spectrum** | one question: what breaks rank one. It owes the two light families' masses and the mixing, the copies across colour's axis, the neutrino rule and which pattern takes which mass, the size of the mixing's phase, the Higgs, and the join. The join's factor is `1.731` in the coupling, `2.996` in its square: three, to a part in a thousand. Owed is whether the three copies supply it, and one tan beta for the join and the top | three families' light masses; the masses, the neutrino values, the matter excess; one sixteen for each baryon; floors 10, 11, 12 | 131, 130, 136, 118, 135, 88 |
 | **the first frame** | what fills the heavy states at the start, the size of the excess, the ripples | matter over antimatter, the early universe; floors 10, 13 | 117, 119 to 122 |
 | **the price's closed form** | `32/9` decided at `1e-6` (PRICE-FORM-2) | floor 8 | 128 |

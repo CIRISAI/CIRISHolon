@@ -94,6 +94,38 @@ mass is, in the frame.
 A thing turns around only where it meets something. Each turn is a read. Light is the one
 pattern no read turns.
 
+## Three copies
+
+Each frame moves a thing one cell in each of three directions. Along the line that runs through
+all three, that is three cells at once.
+
+So a thing lands on every third cell. The cells in between hold two more copies of it. Every
+piece of matter comes in three copies.
+
+A read has a place. One read sits on one copy and gives it its mass. The other two get none.
+
+That is why matter comes in three families, with one heavy.
+
+## One read, shared
+
+A thing can sit on one copy. It can also be spread evenly over all three.
+
+A thing on the read's own copy is read whole. A thing spread over all three copies is read by a
+third. Three thirds make the whole, with nothing left over.
+
+The same rule comes back with charge, further on: no single thing holds a third, and three read
+together hold it exactly. Here three copies share one read.
+
+The frame's claim: the heavy family's charged pieces, the top quark, the bottom quark and the tau,
+are read by a third, and its neutral piece is read whole. Give the heavy family's charged pieces
+that third. Then one measured mass gives the mass of the heaviest piece of matter. From
+the tau's mass the engine gets the top quark's: 173.3 GeV, against the measured 172.6. Its answer
+is very close to the one we measure.
+
+It is a gentle test. The top quark's mass moves little when the share moves: a third gives a
+strength of 0.577, and any strength from 0.49 to 0.66 lands within three parts in a hundred. Why
+the charged pieces take a third is a derivation the frame owes.
+
 ## Why there is something and not nothing
 
 Matter does the two halves in one order: it travels, and then it is read. Antimatter, its mirror
@@ -140,38 +172,6 @@ antimatter.
 
 Read this way, matter comes as a set of sixteen pieces. Of 65,536 ways to read the last mark,
 the walk's own is the only one that gives this set.
-
-## Three copies
-
-Each frame moves a thing one cell in each of three directions. Along the line that runs through
-all three, that is three cells at once.
-
-So a thing lands on every third cell. The cells in between hold two more copies of it. Every
-piece of matter comes in three copies.
-
-A read has a place. One read sits on one copy and gives it its mass. The other two get none.
-
-That is why matter comes in three families, with one heavy.
-
-## One read, shared
-
-A thing can sit on one copy. It can also be spread evenly over all three.
-
-A thing on the read's own copy is read whole. A thing spread over all three copies is read by a
-third. Three thirds make the whole, with nothing left over.
-
-It is the rule of the thirds again. No single thing holds a third of a charge, and three read
-together hold it exactly. Here three copies share one read.
-
-The frame's claim: the heavy family's charged pieces, the top quark, the bottom quark and the tau,
-are read by a third, and its neutral piece is read whole. Give the heavy family's charged pieces
-that third. Then one measured mass tells the engine the mass of the heaviest piece of matter. From
-the tau's mass the engine gets the top quark's: 173.3 GeV, against the measured 172.6. Its answer
-is very close to the one we measure.
-
-It is a gentle test. The top quark's mass moves little when the share moves: a third gives a
-strength of 0.577, and any strength from 0.49 to 0.66 lands within three parts in a hundred. Why
-the charged pieces take a third is a derivation the frame owes.
 
 ## The three forces were one
 

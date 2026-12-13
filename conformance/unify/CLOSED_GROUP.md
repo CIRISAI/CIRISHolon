@@ -1,8 +1,8 @@
 # CLOSED-GROUP: a whole is left alone
 
 witness: `ClosedGroup.group_kept_iff` (`lean/CIRISHolon/ClosedGroup.lean`: 52 theorems, and
-`lean/CIRISHolon/ClosedGroupTurned.lean`: 31 theorems, and `lean/CIRISHolon/ClosedGroupBeat.lean`: 23 theorems; zero
-errors, no `sorry`; sixteen planted false statements refused). Spine: `Contact.kept_iff` and `Contact.pair_kept_iff` (one
+`lean/CIRISHolon/ClosedGroupTurned.lean`: 31 theorems, and `lean/CIRISHolon/ClosedGroupBeat.lean`: 23 theorems, and
+`lean/CIRISHolon/ClosedGroupHand.lean`: 14 theorems; zero errors, no `sorry`; twenty planted false statements refused). Spine: `Contact.kept_iff` and `Contact.pair_kept_iff` (one
 beat on one thing and on the two a contact makes), `ThirdShare.thirds_make_whole` and `ThirdShare.copy_holds_third`
 (the three copies' rates), `StraightLine.cellWidth` and `cell_holds` (step 11's cell), `Tower.sixteen`,
 `Tower.one_cell_per_frame`, `Tower.never_faster_than_one`, `Tower.top_speed_exactly_when` (floors 1 and 4),
@@ -13,16 +13,18 @@ leak to a width-zero colour read), `ReadLaw.G`, `MirrorCarrier.node_carrier` (HA
 of the straight line: thirds are read as a closed group, never as the lone member. Campaigns 44, 38 and 139. No stake:
 nothing here is a read. It is a theorem about the beat of `Contact.lean`, its arithmetic, and the algebra of the cell.
 
-misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-PARITY-PROTECT, M-BARE-CHARGE, M-COND-PROBE. The sector the plant acts on is
+misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-PARITY-PROTECT, M-BARE-CHARGE, M-COND-PROBE, M-HOMOG. The sector the plant acts on is
 the Lean statement itself: each planted statement is false, and the checker refuses each (two thirds make the whole;
 the cell of sixteen as `4 sqrt (log 3)`; a kept group faster than one; the hop and read in the pump's form; the beat's leak as `G / 2`; the pair's whole grows; the taken part goes to the partner's along-line part; a
 meeting is the pump; two kept quarter turns bring the thing back along colour; four let-go quarter turns bring it
 back; the meeting keeps only `c` along `n`; the lone thing's take is at most `G / 6`; the kept group's leading rate is a
 third; the kept group holds a third at `kappa = pi/3`; the branch weights add to two; the lone thing loses more than
-the kept group). M-PARITY-PROTECT: "parity" names the one
+the kept group; the kept beat is the drive at three; across its line the kept beat keeps the length; on the line the
+thing holds a third; a branch's setting is three). M-PARITY-PROTECT: "parity" names the one
 parity rule on the five-bit word, quoted from the survey, and nothing here is protected by a parity. M-BARE-CHARGE:
 "singlet" names the colour singlet in the prior art, and no charge is read. M-COND-PROBE: "inside" names a number
-lying in an interval, and nothing is conditioned on a probe.
+lying in an interval, and nothing is conditioned on a probe. M-HOMOG: "local" names a meeting acting on a thing and its partner
+at one place; every statement here is in the mode, and no result is read off a place in space.
 
 ## The finding
 
@@ -46,6 +48,11 @@ beat is at most the beat's summed leak, `G(k) / 3`.**
 colour return over the eight sign flips of the mode. Along each axis it is exactly `1 - (2/3)(1 - cos 6 kappa)`:
 `1 - 3 G` at leading order, against the lone thing's `1 - (2/3) G` at most, and back to `1` at `kappa = pi/3` where
 `G = 7/2`. No pure number `x` gives `1 - x G` at every mode.**
+
+**In each branch the kept beat is `ForcedThree`'s kick proportional to the mode at the whole-hop setting `m_a = +1` or
+`-1`, never three: the `6 kappa` is the walk's own six half-cells an axis a beat. With every kept partner on its line
+the group's beat is the bare beat in one branch and leaks nothing at any mode; with a partner across its line the beat
+along that axis is a read, and the length is lost across colour's axis.**
 
 ## Proved
 
@@ -195,6 +202,29 @@ Part 8, the thing with three kept partners (`ClosedGroupBeat.lean`).
     loss exceeds the lone thing's (`kept_loses_more`).
 32. **`one_function` is left** with `H_mass` and `H_pump` both hypotheses (`one_function_left`).
 
+Part 9, the kept beat against the turn `ForcedThree` names (`ClosedGroupHand.lean`).
+
+33. **The setting.** In branch `epsilon` the kept beat's mode is the whole-hop setting `m_a = epsilon_a` times the mode
+    (`branch_setting`, `branch_setting_cast`, `flipK_is_setting`). In `Drive`'s terms, for every walk whose turns add
+    their angles, the frame at that mode is the frame driven at the setting `(epsilon_0, epsilon_1, epsilon_2)`
+    (`branch_frame_is_driven`), and it is `ForcedThree.kick_proportional_is_turn`'s frame after the kick
+    `(m - 1) k`, `0` or `-2 k_a` on each line (`branch_kick`).
+34. **The six is the walk's.** Each axis takes six half-cells a beat (`subs_axis_sum`): the `6` of `bareBeat_axis` is
+    the walk's own travel, two half-cells an axis a frame, the same six that `ForcedThree.frame_spans_three_cells`
+    counts over the three axes of one frame.
+35. **Not the drive at three.** If the kept group's colour part along an axis equals the bare beat's at mode `m kappa`
+    for every `kappa`, then `m = 1` or `m = -1` (`kept_is_not_drive`).
+36. **On the line, no leak.** With every partner on its line one branch carries all the weight (`weight_on_line`,
+    `thingG_on_line`), and after a beat, at every mode, the thing is the bare beat at mode `(epsilon_a k_a)` with its
+    length kept (`bareBeat_length`, `kept_on_line_no_leak`).
+37. **Along an axis, one meeting at `6 kappa`.** For every partner state the kept beat along `e_a` is one meeting along
+    `e_a` at the angle `6 kappa` with partner `a` (`kept_axis_is_one_meeting`): with partner `a` on its line it is the
+    hop by `6 kappa` (`kept_axis_on_line`); across its line it is the read along `e_a` with keep `cos 6 kappa`, length
+    squared `1 - (2/3) sin^2 6 kappa` (`kept_axis_across_length`). The colour part is the same in both
+    (`ClosedGroupBeat.kept_axis`); the length is not, and the loss lies across colour's axis.
+38. **`H_line` replaces `H_pump` for a closed group.** `H_line`: each kept partner lies on its line. Under it the
+    group's beat leaks nothing at any mode (`one_function_on_line`).
+
 ### The three identifications
 
 | identification | state |
@@ -210,6 +240,11 @@ The three files come in byte-identical from branch `hand1/drive-amend2` (`ReadLa
 `MirrorCarrier.lean`), so that `ClosedGroup.lean` can import them; they join `main` with that branch.
 
 ### What would settle `H_pump`
+
+Part 9: for a closed group the question is `H_line` (point 38), what holds each kept partner on its line. The leading
+coefficient off the axes for partners across their lines needs the bare beat's fifteen turns expanded to second order
+with a bound on the rest; that expansion is not proved. Worked by hand, it is the branch mean of
+`1 - 18 |k|^2 + 6 (sum_a epsilon_a k_a)^2`, which is `1 - 12 |k|^2 = 1 - 3 G` for partners across their lines.
 
 Part 8 defines the beat with three kept partners and computes it (points 26 to 31). The kept group's colour loss is
 not a contact's: at leading order it is `3 G`, four and a half times the lone thing's `(2/3) G`, and it returns whole
@@ -296,6 +331,15 @@ What part 8 gives, one sentence each, ruling nothing:
 - **Campaign 139:** the record reads `5.281` at a contact rate of a third; the lone thing's take is the one bounded by
   `G / 3`, and the kept group's is not of that form.
 
+What part 9 gives, one sentence each, ruling nothing:
+- **The hand:** the contact that turns the walk here is a meeting with a partner held on the hop's line, which is the
+  hop itself (`meeting_on_line_is_hop`), local to the thing and its partner, and in each branch it gives the drive at
+  `m = +1` or `-1` only; the drive at a setting other than `±1`, which `ForcedThree` names as the hand, is not given by
+  a kept group.
+- **What stays owed:** the size, `0.0205` per unit of coupling, is HAND-5's read and campaign 44's.
+- **`H_pump`:** for a closed group it is replaced by `H_line`, each kept partner on its line; under `H_line` nothing
+  leaks and no pump is asked for.
+
 ## A run
 
 HAND-5 (campaign 44; stake `conformance/unify/HAND5_STAKE.md` on branch `hand1/drive-amend2`) reads a thing kept at
@@ -331,6 +375,10 @@ committed.
 | 14 | at `kappa = pi/3` the kept group holds a third along colour's axis | 1 (`unsolved goals`) |
 | 15 | the branch weights add to two | 1 (`unsolved goals`) |
 | 16 | at `kappa = 1/6` the lone thing loses more than the kept group | 1 (`linarith failed`) |
+| 17 | along an axis the kept beat is the drive at three | 1 (`unsolved goals`) |
+| 18 | with partner `a` across its line the kept beat keeps the length | 1 (`unsolved goals`) |
+| 19 | on the line the thing holds a third of its length after a beat | 1 (`unsolved goals`) |
+| 20 | a branch's whole-hop setting is three | 1 (`unsolved goals`) |
 
 ## Prior art
 

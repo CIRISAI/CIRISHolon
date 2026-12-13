@@ -742,9 +742,25 @@ The sources are opened in
   `2e-5`? Its four-band integrand is certified on `kernel_h5.wasm`; three reuses that change no bit make it 3 times
   faster (digest `3cb5be4c`), and the driver's gates G-DW and G-DWa pass on it (2,095 s and 3,702 s against 7,421 s
   and 6,900 s). Amendment 1 (`HAND5_AMEND1.md`) names the electron's readout, restates plant P-W9, fixes where the
-  read's turn sits in the frame, and sets each light line's tolerance by what the fit needs. The 108 light lines need
-  about `1e12` kernel calls, so the card is the instrument: its point and a batched driver are being built; the
-  electron's side has its contract, instrument, referee and kernel written, with one review answered by amendment.
+  read's turn sits in the frame, and sets each light line's tolerance by what the fit needs. With those tolerances
+  the 108 light lines are about `2.7e11` kernel calls, the same at both ends of the window to `0.1 %`
+  (`hand5_runs/COST_AMEND1.txt`), so the card is the instrument.
+  Light's side (`hand1/h5-light-gpu`): the device point is bit for bit on every pin and plant, at `2.5` million scalar
+  and `1.35` million link points a second on its faster build. The batched driver matches the CPU driver in every bit
+  pattern and count on four cases and on two device builds (gate G-DWg). Its plant is restated by the driver's
+  amendment 5: a fault of one unit in the last place of one box's sum, `8.7e-19`, sits below a line's resolution, so
+  the plants reorder every box and every rule. The reader, the line sets and the resumable runner are written. Gate
+  G-W6's identity is measured at the staked strength as differences only (100,000 points, the largest `2.9e-14`; one
+  line pair equal in every count), and it is ruled to be taken as that identity with three line pairs, by a stake
+  amendment, in place of 54 reversed lines.
+  The electron's side (`hand1/h5-electron`): its contract with two amendments; `kernel_h5e.wasm` bit for bit on 8,303
+  pinned calls; every referee gate green and every plant caught. On the device: 8,262 pins bit for bit, the
+  fused-multiply and trap-flag plants caught, and the speed read with the read off reproducing Route R's recorded
+  level-2 price on three axes in every printed figure (`0.0204695950`, `0.0204696000`, `0.0204695958`). Its gate at
+  the anchor (G-W1's electron clause, level 3) is being taken on the card; its two readout plants and the staked read
+  at levels 3 and 4 follow, then the light lines on the same card.
+  The card works about one part in eight: a 30-second slice takes it from 75 C to 84 C, and the heat of the machine's
+  processors sets how fast it cools to the start line.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.
@@ -918,8 +934,12 @@ about any sample of material.
   axis cuts, staked first. Records so far: `0.194 : 0.389 : 0.720` across the axes (CELL1).
   State, 2026-12-13 (branch `unify/cell-beat1`): CELL-BEAT-2 under its amendment 1 reads a cell of `0.9559` at the
   standing read and `0.7792` held by RENT-CUT-1's pump. CELL-BEAT-3 is frozen (`a89f1a00`, one review, every item
-  answered) and its gates are running: the wall held by a pump equal to the turn, at the standing strengths and in
-  the limit of small strength, against the record's cell edges. A survey of the record
+  answered): the wall held by a pump equal to the turn, at the standing strengths and in the limit of small
+  strength, against the record's cell edges. Its cheap gates are green with every plant caught
+  (`cell_beat3/GATES_cheap.part`, banked at `a227ff30`), and 146 of its 205 row-sum jobs are taken: the grid of 64
+  whole on chains of 96, half taken on chains of 192; the grid of 128 at 29 of 48 on chains of 96 and none of 16 on
+  chains of 192. The driver is stopped to keep the machine cool for HAND-5's device runs; it resumes from its rows,
+  and no gate value or read is formed from them. A survey of the record
   (`conformance/kernel_spike/SURVEY_CELL.md`, branch `kernel/final-spike`) finds no candidate for the wall's state
   forced: the count, the ratio of the turn to the read and the pump were each chosen. `ReadLeak.beat_leak` gives the
   turn against the read with no free number (a width-zero read along colour's axis after each hop), which the cell

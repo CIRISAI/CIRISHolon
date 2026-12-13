@@ -33,6 +33,23 @@ const PARS = {
   ONE: { ...ARM.H, kind: 2, wc: 1 }, W99: { ...ARM.H, kind: 2, wc: 0.99 },
   HP7: { ...ARM.H, pw: [1, 2, 1] }, PP7: { ...ARM.P, pw: [1, 2, 1] },
 };
+// CELL-BEAT-3 (conformance/unify/CELL_BEAT3_STAKE.md): arm E, the pump equal to the turn, h = 2 delta / 3, the read and
+// then the turn, at delta_1 = 3/2048, delta_2 = 3/1024, delta_3 = 3/512; EQ the turn equal to the read at 3/512 (printed, not
+// certified); E3W arm E at delta_3 on the fixed band vector (the wear's own share); E1P7, E3P7 axis 1's part of Phi doubled (P7)
+const armE = (delta) => ({ delta, keep: Math.exp(-2 * delta / 3), a: delta, wc: 0, pw: [1, 1, 1], beats: 1, kind: 1, order: 1, band: 0 });
+const DELTA_E = { E1: 3 / 2048, E2: 3 / 1024, E3: 3 / 512 };
+for (const [t, d] of Object.entries(DELTA_E)) PARS[t] = armE(d);
+PARS.EQ = { ...armE(3 / 512), keep: Math.exp(-3 / 512) };
+PARS.E3W = { ...PARS.E3, band: 1 };
+PARS.E1P7 = { ...PARS.E1, pw: [1, 2, 1] };
+PARS.E3P7 = { ...PARS.E3, pw: [1, 2, 1] };
+// CELL-BEAT-3 section 6: the branch of a line's cell x with margin e, against one, campaign 38's interval and U = a_M + e_a + e_sys.
+// Exactly one condition holds; a cell where none or two hold returns NO-BRANCH (G-BR then fails).
+const EDGE_LO = 1.08333, EDGE_HI = 1.23667, EDGE_U = 1.28533;
+function branch3(x, e, lo = EDGE_LO, hi = EDGE_HI) {
+  const c = [['BELOW', x < 1 - e], ['ONE', Math.abs(x - 1) <= e], ['BETWEEN', 1 + e < x && x < lo - e], ['IN', lo - e <= x && x <= hi + e], ['ABOVE-ON', hi + e < x && x <= EDGE_U + e], ['ABOVE-OFF', x > EDGE_U + e]].filter(([, ok]) => ok);
+  return c.length === 1 ? c[0][0] : `NO-BRANCH(${c.map(([n]) => n).join('+') || 'none'})`;
+}
 function setPar(p) {
   [p.delta, p.keep, p.a, p.wc, ...p.pw].forEach((x, i) => dv.setFloat64(PAR + 8 * i, x, true));
   [p.beats, p.kind, p.order, p.band].forEach((x, i) => dv.setInt32(PAR + 56 + 4 * i, x, true));
@@ -86,6 +103,16 @@ function lengthHost(par, q) {
   return norm(solve3(A, NR.map((x) => par.a * x)));
 }
 const fv = () => [0, 1, 2].map((i) => dv.getFloat64(FV + 8 * i, true));
+// the residual of a pump's fixed point f (the kernel's, left at FV), in the host's arithmetic and the kernel's basis: the turn
+// about (T0, 0, 1/2), the read keeping the third part. `hpar` is the host's own pump, apart from the one in the kernel's block
+// (CELL-BEAT-3 plant P10 sets the kernel's and keeps the host's); the turn's angle takes the kernel's Phi at q.
+function residualHost(hpar, q, f) {
+  const th = hpar.delta * k.on_phi(...q), t = [NR[0], 0, 0.5], cs = Math.cos(th), sn = Math.sin(th);
+  const turn = (v) => { const d = t[0] * v[0] + t[2] * v[2], x = [-t[2] * v[1], t[2] * v[0] - t[0] * v[2], t[0] * v[1]]; return v.map((y, i) => cs * y + sn * x[i] + (1 - cs) * d * t[i]); };
+  const rd = (v) => [hpar.keep * v[0], hpar.keep * v[1], v[2]];
+  const g = hpar.order === 0 ? rd(turn(f)) : turn(rd(f));
+  return Math.hypot(f[0] - (1 - hpar.a) * g[0], f[1] - (1 - hpar.a) * g[1], f[2] - ((1 - hpar.a) * g[2] + hpar.a));
+}
 // a fixed list of momenta (splitmix64, seed 38)
 function momenta(count, seed = 38n) { let st = seed; const M = (1n << 64n) - 1n; const next = () => { st = (st + 0x9E3779B97F4A7C15n) & M; let z = st; z = ((z ^ (z >> 30n)) * 0xBF58476D1CE4E5B9n) & M; z = ((z ^ (z >> 27n)) * 0x94D049BB133111EBn) & M; z ^= z >> 31n; return Number(z >> 11n) / 9007199254740992; }; return Array.from({ length: count }, () => [next() * TWO_PI, next() * TWO_PI, next() * TWO_PI]); }
 
@@ -181,13 +208,7 @@ if (mode === 'sum') {
 
   // G5: the pump; plant P5
   const pump = (par) => { let s = 0, res = 0, c = 0; for (let m0 = 0; m0 < 16; m0++) for (let m1 = 0; m1 < 16; m1++) for (let m2 = 0; m2 < 16; m2++) { const q = [m0, m1, m2].map((m) => (TWO_PI * (m + 0.5)) / 16); setPar(par); k.on_w(...q); const f = fv(); s += f[2];
-    if (c++ % 20 === 0) { // the residual of the fixed point, in the host's arithmetic and the kernel's basis: the turn about (T0, 0, 1/2), the read keeping the third part
-      const th = par.delta * k.on_phi(...q), t = [NR[0], 0, 0.5], cs = Math.cos(th), sn = Math.sin(th);
-      const turn = (v) => { const d = t[0] * v[0] + t[2] * v[2], x = [-t[2] * v[1], t[2] * v[0] - t[0] * v[2], t[0] * v[1]]; return v.map((y, i) => cs * y + sn * x[i] + (1 - cs) * d * t[i]); };
-      const rd = (v) => [par.keep * v[0], par.keep * v[1], v[2]];
-      const g = par.order === 0 ? rd(turn(f)) : turn(rd(f));
-      res = Math.max(res, Math.hypot(f[0] - (1 - par.a) * g[0], f[1] - (1 - par.a) * g[1], f[2] - ((1 - par.a) * g[2] + par.a)));
-    } } return { rho: s / 4096, res }; };
+    if (c++ % 20 === 0) res = Math.max(res, residualHost(par, q, f)); } return { rho: s / 4096, res }; };
   const g5 = pump(ARM.P);
   say(g5.res < 1e-13 && Math.abs(g5.rho - 0.113704892949) <= 1e-12, `G5 the pump: the fixed point's largest residual at 205 momenta is ${e(g5.res, 2)} (bar 1e-13); the mean of f* . n_R over RENT-CUT-1's 4,096 modes is ${g5.rho.toFixed(13)} against 0.113704892949, difference ${e(Math.abs(g5.rho - 0.113704892949), 2)} (bar 1e-12)`);
   const p5 = pump({ ...ARM.P, a: 0.011 });
@@ -259,7 +280,159 @@ if (mode === 'sum') {
   console.log(`beside, arm ${X}: k_on over CELL-BEAT-1's k_B = ${(kon / K_B).toFixed(6)}; the part of k_on from transverse momenta within pi/6 of the origin: ${near.toFixed(6)} (${(near / kon).toFixed(4)} of it, on ${((2 * nearCount(256) / 256) ** 2).toFixed(4)} of the grid)`);
   if (wear.every((x) => x !== null)) { const kw = (wear[0].k + wear[1].k + wear[2].k) / 3; console.log(`beside, arm ${X}: the wear's own share k_wear = ${kw.toFixed(6)} (${wear.map((x) => x.k.toFixed(6)).join('  ')}); k_on - k_wear = ${(kon - kw).toFixed(6)}`); } else console.log(`beside, arm ${X}: the wear's own share is not complete`);
   console.log(wm === null ? `beside, arm ${X}: the mean kept length is not complete` : `beside, arm ${X}: the mean kept length over the grid of 256: ${wm.toFixed(6)}`);
+} else if (mode === 'gates3') {
+  // CELL-BEAT-3 section 3: G5P, G5E, G8E, G-BR with plants P5, P10, P9, P-BR; and the host's arm E against the pins of G1E.
+  // usage: CELL2_FORK=192 node cellbeat2.mjs gates3 <arm E's pins json>
+  const pinsE = JSON.parse(readFileSync(process.argv[3], 'utf8'));
+  let red = 0;
+  const verdict = (name, ok, good, bad, text) => { if (!ok) red++; console.log(`${ok ? 'PASS' : 'FAIL'} ${name} ${text}`); console.log(`VERDICT ${name} ${ok ? good : bad}`); };
+  const gate = (name, ok, text) => verdict(name, ok, 'GREEN', 'RED', text);
+  const plant = (name, ok, text) => verdict(name, ok, 'CAUGHT', 'NOT-CAUGHT', text);
+  // the host's arm E is the twin's: the parameter block's bits at each strength equal the pins' blocks
+  const blk = (p) => [p.delta, p.keep, p.a, p.wc, ...p.pw].map(bits).concat([p.beats, p.kind, p.order, p.band]);
+  const same = ['E1', 'E2', 'E3'].map((t, i) => JSON.stringify(blk(PARS[t])) === JSON.stringify(pinsE.pars[i]));
+  gate('G1E-PARS', same.every(Boolean), `the host's arm E at the three strengths has the parameter blocks of G1E's pins: ${same.join(', ')} (keep bits ${['E1', 'E2', 'E3'].map((t) => bits(PARS[t].keep)).join(', ')})`);
+
+  // G5P: the instrument held to the record, at arm P's strengths; plant P5
+  const pump = (par) => { let s = 0; for (let m0 = 0; m0 < 16; m0++) for (let m1 = 0; m1 < 16; m1++) for (let m2 = 0; m2 < 16; m2++) { const q = [m0, m1, m2].map((m) => (TWO_PI * (m + 0.5)) / 16); setPar(par); k.on_w(...q); s += fv()[2]; } return s / 4096; };
+  const rho = pump(ARM.P), rho5 = pump({ ...ARM.P, a: 0.011 });
+  gate('G5P', Math.abs(rho - 0.113704892949) <= 1e-12, `the mean of f* . n_R over RENT-CUT-1's 4,096 modes at delta = h = 0.02, a = 0.01 is ${rho.toFixed(13)} against 0.113704892949, difference ${e(Math.abs(rho - 0.113704892949), 2)} (bar 1e-12)`);
+  plant('P5', Math.abs(rho5 - 0.113704892949) > 1e-12, `the pump at a = 0.011: the mean is ${rho5.toFixed(12)}, ${e(Math.abs(rho5 - 0.113704892949), 2)} from the record's (must exceed 1e-12)`);
+
+  // G5E: arm E's fixed point at 200 fixed momenta (splitmix64 seed 38), the kernel's f* against the host's own pump
+  const qs5 = momenta(200);
+  const res5 = (kpar, hpar) => { let lo = Infinity, hi = 0; for (const q of qs5) { setPar(kpar); k.on_w(...q); const r = residualHost(hpar, q, fv()); lo = Math.min(lo, r); hi = Math.max(hi, r); } return { lo, hi }; };
+  // G8E: 8 fixed momenta with Phi between 0.5 and 24, off the nodes (CELL-BEAT-2's G8 list)
+  const qs8 = []; for (const q of momenta(400, 380n)) { const ph = phiHost(q); if (ph > 0.5 && ph < 24 && q.every((x) => Math.min(Math.abs(x % (PI / 6)), PI / 6 - Math.abs(x % (PI / 6))) > 0.05) && qs8.length < 8) qs8.push(q); }
+  const len8 = (kpar, hpar) => { let lo = Infinity, hi = 0; for (const q of qs8) { setPar(kpar); const d = Math.abs(k.on_w(...q) - lengthHost(hpar, q)); lo = Math.min(lo, d); hi = Math.max(hi, d); } return { lo, hi }; };
+  for (const t of ['E1', 'E2', 'E3']) {
+    const par = PARS[t], bar8 = 16 * (1 / par.a) * 2 ** -53;
+    const g5 = res5(par, par), g8 = len8(par, par);
+    gate(`G5E-${t}`, g5.hi < 1e-13, `arm E at delta = ${par.delta}: the fixed point's largest residual at ${qs5.length} momenta is ${e(g5.hi, 2)} (bar 1e-13)`);
+    gate(`G8E-${t}`, g8.hi <= bar8 && qs8.length === 8, `arm E at delta = ${par.delta}: the kept length against |a (1 - (1 - a) Z R)^(-1) n_R| at ${qs8.length} momenta (Phi from ${Math.min(...qs8.map((q) => phiHost(q))).toFixed(2)} to ${Math.max(...qs8.map((q) => phiHost(q))).toFixed(2)}): largest difference ${e(g8.hi, 2)} (bar 16 / a 2^-53 = ${e(bar8, 2)})`);
+    // P10: the pump at 1.1 delta in the kernel's block, the host's forms kept at a = delta
+    const k10 = { ...par, a: 1.1 * par.delta }, p5 = res5(k10, par), p8 = len8(k10, par);
+    plant(`P10-${t}`, p5.lo > 1e-13 && p8.lo > bar8, `the kernel's pump at 1.1 delta, the host's at delta: G5E's smallest residual ${e(p5.lo, 2)} (must exceed 1e-13 at each of ${qs5.length}); G8E's smallest difference ${e(p8.lo, 2)} (must exceed ${e(bar8, 2)} at each of ${qs8.length})`);
+    // P9: the order swapped in the kernel's block, the turn before the read
+    const p9 = len8({ ...par, order: 0 }, par);
+    plant(`P9-${t}`, p9.hi > bar8, `the order swapped in the kernel's block: G8E's largest difference ${e(p9.hi, 2)}, smallest ${e(p9.lo, 2)} (bar ${e(bar8, 2)})`);
+  }
+
+  // G-BR: the branch function on 7 fixed cells with a margin of 1e-3; plant P-BR, the interval's two edges swapped
+  const cells = [0.95, 1.0005, 1.04, 1.15, 1.25, 1.2734, 1.30], want = ['BELOW', 'ONE', 'BETWEEN', 'IN', 'ABOVE-ON', 'ABOVE-ON', 'ABOVE-OFF'];
+  const got = cells.map((x) => branch3(x, 1e-3)), gotS = cells.map((x) => branch3(x, 1e-3, EDGE_HI, EDGE_LO));
+  gate('G-BR', got.every((b, i) => b === want[i]), `cells ${cells.join(', ')} with margin 1e-3 return ${got.join(', ')} (want ${want.join(', ')})`);
+  plant('P-BR', !gotS.every((b, i) => b === want[i]), `the interval's edges swapped: ${gotS.join(', ')}; the cell 1.15 returns ${gotS[3]}`);
+  console.log(red === 0 ? 'GATES3 GREEN' : `GATES3 RED: ${red}`);
+  process.exit(red === 0 ? 0 : 1);
+} else if (mode === 'read3') {
+  // CELL-BEAT-3 sections 3 and 6: G6E, G7E, G-E0 and plants P6, P7, P-E0, then the two lines and every print.
+  // usage: CELL2_FORK=192 node cellbeat2.mjs read3 <sum dir> [--gates-only | --plant p6|p7|pe0 | --gates GATES.txt --locm LOCM.txt]
+  const dir = process.argv[3];
+  const opt = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : null);
+  const plantA = opt('--plant'), gatesOnly = process.argv.includes('--gates-only');
+  const need = (tag, t, a, g, lfac, lcap) => { const v = loadSum(dir, tag, t, a, g, lfac, lcap); if (v === null) { console.log(`NOT-READ: the sum ${tag} start ${t} axis ${a} g ${g} lfac ${lfac} lcap ${lcap} is not complete`); process.exit(2); } return v; };
+  const rel = (x, y) => Math.abs(x - y) / Math.abs(y);
+  const AX = [0, 1, 2];
+  const val = (tag, g, lfac, lcap, t = 0) => AX.map((a) => need(tag, t, a, g, lfac, lcap).k);
+  const list = (xs) => xs.map((x) => e(x, 2)).join(', ');
+  let redE = 0, redE0 = 0;
+  const verdict = (name, ok, good, bad, text, lines) => { if (!ok) { if (lines.includes('E')) redE++; if (lines.includes('E0')) redE0++; } console.log(`${ok ? 'PASS' : 'FAIL'} ${name} ${text}`); console.log(`VERDICT ${name} ${ok ? good : bad}`); };
+  // G6E at delta_3: G 64 to 128 (lcap 96); lcap 48, 96, 192 and lfac 16 against 32 at lcap 192 (g 64); lcap 96 against 192 at g 128 on the axis of the largest step
+  const g6 = {};
+  {
+    const c48 = plantA === 'p6' ? 12 : 48;
+    const v64 = val('E3', 64, 16, 96), v128 = val('E3', 128, 16, 96), cA = val('E3', 64, 16, c48), cC = val('E3', 64, 16, 192), fC = val('E3', 64, 32, 192);
+    const sG = AX.map((a) => rel(v128[a], v64[a])), sA = AX.map((a) => rel(v64[a], cA[a])), sB = AX.map((a) => rel(cC[a], v64[a])), sF = AX.map((a) => rel(fC[a], cC[a]));
+    let amax = 0; for (const a of [1, 2]) if (sB[a] > sB[amax]) amax = a;
+    const s128 = rel(need('E3', 0, amax, 128, 16, 192).k, v128[amax]);
+    const worst = Math.max(...sG, ...sA, ...sB, ...sF, s128), p = Math.max(...sG, ...sB, ...sF, s128);
+    g6.E3 = { worst, p, amax };
+    console.log(`G6E steps at delta_3: g 64 to 128: ${list(sG)}; lcap ${c48} to 96: ${list(sA)}; lcap 96 to 192: ${list(sB)}; lfac 16 to 32 at lcap 192: ${list(sF)}; lcap 96 to 192 at g 128 on axis ${amax}: ${e(s128, 2)}`);
+    verdict(plantA === 'p6' ? 'P6' : 'G6E-E3', plantA === 'p6' ? worst > 1e-3 : worst <= 1e-3, plantA === 'p6' ? 'CAUGHT' : 'GREEN', plantA === 'p6' ? 'NOT-CAUGHT' : 'RED', `convergence at delta_3${plantA === 'p6' ? ' with lcap 12 in place of 48' : ''}: largest step ${e(worst, 2)} (bar 1e-3); p_3 = ${e(p, 2)}`, ['E', 'E0']);
+    if (plantA === 'p6') process.exit(worst > 1e-3 ? 0 : 1);
+  }
+  if (plantA !== 'p7' && plantA !== 'pe0') {
+    const v64 = val('E1', 64, 16, 96), v128 = val('E1', 128, 16, 96), cC = val('E1', 64, 16, 192);
+    const sG = AX.map((a) => rel(v128[a], v64[a])), sB = AX.map((a) => rel(cC[a], v64[a]));
+    const worst = Math.max(...sG, ...sB);
+    g6.E1 = { worst, p: worst };
+    console.log(`G6E steps at delta_1: g 64 to 128: ${list(sG)}; lcap 96 to 192 at g 64: ${list(sB)}`);
+    verdict('G6E-E1', worst <= 1e-3, 'GREEN', 'RED', `convergence at delta_1: largest step ${e(worst, 2)} (bar 1e-3); p_1 = ${e(worst, 2)}`, ['E0']);
+    const w64 = val('E2', 64, 16, 96), w128 = val('E2', 128, 16, 96);
+    const sG2 = AX.map((a) => rel(w128[a], w64[a])), worst2 = Math.max(...sG2);
+    g6.E2 = { worst: worst2, p: worst2 };
+    console.log(`G6E steps at delta_2: g 64 to 128: ${list(sG2)}`);
+    verdict('G6E-E2', worst2 <= 1e-3, 'GREEN', 'RED', `convergence at delta_2: largest step ${e(worst2, 2)} (bar 1e-3); p_2 = ${e(worst2, 2)}`, ['E0']);
+  }
+  // G7E: the screw at g 64, at delta_3 and delta_1; plant P7 with axis 1's part of Phi doubled
+  if (plantA !== 'pe0') {
+    for (const t of ['E3', 'E1']) {
+      const tag = plantA === 'p7' ? `${t}P7` : t;
+      const sc = {}; for (const s of [0, 5, 10]) AX.forEach((a) => { sc[`${s}:${a}`] = need(tag, s, a, 64, 16, 96).k; });
+      let w7 = 0; for (const a of AX) { const b = (a + 1) % 3; w7 = Math.max(w7, Math.abs(sc[`0:${a}`] - sc[`5:${b}`]), Math.abs(sc[`5:${a}`] - sc[`10:${b}`]), Math.abs(sc[`10:${a}`] - sc[`0:${b}`])); }
+      const lines = t === 'E3' ? ['E', 'E0'] : ['E0'];
+      if (plantA === 'p7') verdict(`P7-${t}`, w7 > 1e-8, 'CAUGHT', 'NOT-CAUGHT', `the screw at ${t === 'E3' ? 'delta_3' : 'delta_1'} with axis 1's part of Phi doubled: largest difference ${e(w7, 2)} nats (must exceed 1e-8)`, lines);
+      else verdict(`G7E-${t}`, w7 <= 1e-8, 'GREEN', 'RED', `the screw at ${t === 'E3' ? 'delta_3' : 'delta_1'}, g 64: largest difference ${e(w7, 2)} nats (bar 1e-8; three links)`, lines);
+    }
+    if (plantA === 'p7') process.exit(redE0 ? 1 : 0);
+  }
+  // the cells at the staked resolution: g 128, lfac 16, lcap 96, the beat's start
+  const K = { E1: val('E1', 128, 16, 96), E2: val('E2', 128, 16, 96), E3: val('E3', 128, 16, 96) };
+  const kon = (t) => (K[t][0] + K[t][1] + K[t][2]) / 3, cellC = (kv) => Math.sqrt(kv / (3 / 64));
+  const c1 = cellC(kon('E1')), c2 = cellC(kon('E2')), c3 = plantA === 'pe0' ? cellC(kon('E3')) + 2 * Math.abs(cellC(kon('E2')) - c1) : cellC(kon('E3'));
+  const step = Math.abs(c2 - c1), r3 = c3 - (3 * c2 - 2 * c1);
+  const mono = (c1 < c2 && c2 < c3) || (c1 > c2 && c2 > c3);
+  // G-E0: monotone in the strength, and |r_3| <= |c(delta_2) - c(delta_1)|
+  const ge0 = mono && Math.abs(r3) <= step;
+  if (plantA === 'pe0') { verdict('P-E0', !ge0, 'CAUGHT', 'NOT-CAUGHT', `the third cell replaced by c(delta_3) + 2 |c(delta_2) - c(delta_1)|: monotone ${mono}, |r_3| = ${e(Math.abs(r3), 3)} against the step ${e(step, 3)}`, ['E0']); process.exit(ge0 ? 1 : 0); }
+  verdict('G-E0', ge0, 'GREEN', 'RED', `the limit approached in order: monotone in the strength ${mono}; |r_3| = ${e(Math.abs(r3), 3)} against |c(delta_2) - c(delta_1)| = ${e(step, 3)} (1 comparison)`, ['E0']);
+  if (gatesOnly) process.exit(redE0 ? 1 : 0);
+
+  // every other gate and plant, from GATES.txt: each VERDICT line GREEN or CAUGHT, and each named one present
+  const gp = opt('--gates');
+  const vl = gp && existsSync(gp) ? readFileSync(gp, 'utf8').split('\n').filter((l) => l.startsWith('VERDICT ')).map((l) => l.split(' ')) : [];
+  const vmap = new Map(vl.map(([, n, v]) => [n, v]));
+  const forE = ['G1', 'P1', 'G1E', 'G1E-PARS', 'G5P', 'P5', 'G5E-E1', 'G5E-E2', 'G5E-E3', 'G8E-E1', 'G8E-E2', 'G8E-E3', 'P10-E1', 'P10-E2', 'P10-E3', 'P9-E1', 'P9-E2', 'P9-E3', 'G-BR', 'P-BR', 'P6', 'P7-E3'];
+  const forE0 = [...forE, 'P7-E1', 'P-E0'];
+  const okV = (n) => vmap.get(n) === 'GREEN' || vmap.get(n) === 'CAUGHT';
+  const missE = forE.filter((n) => !okV(n)), missE0 = forE0.filter((n) => !okV(n));
+  console.log(`the gates and plants of GATES.txt: ${vmap.size} verdicts read; under line E not green or not caught: ${missE.length ? missE.map((n) => `${n} ${vmap.get(n) ?? 'absent'}`).join(', ') : 'none'}; under line E0: ${missE0.length ? missE0.map((n) => `${n} ${vmap.get(n) ?? 'absent'}`).join(', ') : 'none'}`);
+  redE += missE.length; redE0 += missE0.length;
+
+  console.log('');
+  console.log('CELL-BEAT-3, the read (conformance/unify/CELL_BEAT3_STAKE.md, frozen a89f1a00). Regime: the beat\'s walk read from the beat\'s start, the state P_w; arm E held by a pump equal to the turn\'s coefficient, the read before the turn, the turn at 3/2 of the read; g 128, lfac 16, lcap 96; the count of words on the one whole cone, c = sqrt(k_on / (3/64)) Planck lengths');
+  const pS = { E1: g6.E1.p, E2: g6.E2.p, E3: g6.E3.p };
+  for (const t of ['E1', 'E2', 'E3']) {
+    const v = K[t], spread = Math.max(...v) - Math.min(...v);
+    console.log(`at delta = ${PARS[t].delta} (${t}): the three axis values ${v.map((x) => x.toFixed(6)).join('  ')}, spread ${e(spread, 3)}; k_on = ${kon(t).toFixed(6)}; cell ${cellC(kon(t)).toFixed(5)}; p = ${e(pS[t], 2)}`);
+  }
+  const cE = c3, eE = g6.E3.p * cE;
+  const c0 = 2 * c1 - c2, e0 = 2 * Math.abs(c2 - c1) + 3 * g6.E1.p * c0;
+  const bE = redE ? 'NOT-READ' : branch3(cE, eE), b0 = redE0 ? 'NOT-READ' : branch3(c0, e0);
+  console.log(`LINE E: ${bE}: c_E = ${cE.toFixed(5)}, e_E = p_3 c_E = ${e(eE, 3)}; edges 1, ${EDGE_LO}, ${EDGE_HI}, U = ${EDGE_U}`);
+  console.log(`LINE E0: ${b0}: c_0 = 2 c(delta_1) - c(delta_2) = ${c0.toFixed(5)}, e_0 = 2 |c(delta_2) - c(delta_1)| + 3 p_1 c_0 = ${e(e0, 3)}`);
+  console.log(`beside: r_3 = c(delta_3) - (3 c(delta_2) - 2 c(delta_1)) = ${e(r3, 3)}; c_E - c_0 = ${e(cE - c0, 4)}`);
+  for (const [nm, x] of [['E', cE], ['E0', c0]]) console.log(`beside, line ${nm}: the cell under the other three counts: 3/4 ${(0.75 * x).toFixed(5)}, 1/6 ${(x / 6).toFixed(5)}, 1 / sqrt 48 ${(x / Math.sqrt(48)).toFixed(5)}`);
+  const wear = AX.map((a) => loadSum(dir, 'E3W', 0, a, 128, 16, 96));
+  if (wear.every((x) => x !== null)) { const kw = (wear[0].k + wear[1].k + wear[2].k) / 3; console.log(`beside: the wear's own share at delta_3 (band 1) k_wear = ${kw.toFixed(6)} (${wear.map((x) => x.k.toFixed(6)).join('  ')}); k_on - k_wear = ${(kon('E3') - kw).toFixed(6)}`); } else console.log('beside: the wear\'s own share is not complete');
+  for (const t of ['E1', 'E2', 'E3']) { const wm = loadW(dir, t, 128); console.log(wm === null ? `beside, ${t}: the mean kept length is not complete` : `beside, ${t}: the mean kept length over the grid of 128: ${wm.toFixed(6)}`); }
+  for (const t of ['E1', 'E2', 'E3']) { const near = AX.reduce((s, a) => s + need(t, 0, a, 128, 16, 96).near, 0) / 3; console.log(`beside, ${t}: the part of k_on from momenta within pi/6 of the origin on every axis: ${near.toFixed(6)} (${(near / kon(t)).toFixed(4)} of it, on ${((2 * nearCount(128) / 128) ** 2).toFixed(4)} of the grid)`); }
+  const eq = AX.map((a) => loadSum(dir, 'EQ', 0, a, 64, 16, 96));
+  if (eq.every((x) => x !== null)) { const kq = (eq[0].k + eq[1].k + eq[2].k) / 3; console.log(`beside, arm E1 of section 2 (tag EQ: delta = h = a = 3/512), g 64, lfac 16, lcap 96, NOT CERTIFIED (no pin at its point): k_on = ${kq.toFixed(6)}, cell ${cellC(kq).toFixed(5)}`); } else console.log('beside, arm EQ: the sum is not complete');
+  // the reader's coefficient at which the join closes at each line's cell (THIRD-JOIN-1's LOCM.txt, with amendment 1's (1, 1.26919))
+  const lp = opt('--locm');
+  const pts = [[1, 1.26919]];
+  if (lp && existsSync(lp)) for (const l of readFileSync(lp, 'utf8').split('\n')) { const m = l.match(/m_a = ([0-9.eE+-]+) \+- \S+ at a cell of ([0-9.eE+-]+) Planck lengths/); if (m) pts.push([Number(m[1]), Number(m[2])]); }
+  pts.sort((x, y) => x[1] - y[1]);
+  console.log(`beside: the join's located points (m, a) read from ${lp && existsSync(lp) ? lp : 'no LOCM.txt (the file does not exist)'}: ${pts.map(([m, a]) => `(${m}, ${a})`).join(', ')}`);
+  const coef = (x) => {
+    if (x > 1.26919) return 'above the Standard Model\'s point';
+    for (let i = 0; i + 1 < pts.length; i++) { const [m1, a1] = pts[i], [m2, a2] = pts[i + 1]; if (a1 <= x && x <= a2 && a1 < a2) { const lm = Math.log(m1) + ((Math.log(x) - Math.log(a1)) * (Math.log(m2) - Math.log(m1))) / (Math.log(a2) - Math.log(a1)); return `m = ${Math.exp(lm).toFixed(5)} of the Standard Model's coefficient, between (${m1}, ${a1}) and (${m2}, ${a2})`; } }
+    return 'not located';
+  };
+  for (const [nm, x] of [['E', cE], ['E0', c0]]) console.log(`beside, line ${nm}: the reader's coefficient at which the join closes at ${x.toFixed(5)}: ${coef(x)}`);
 } else {
-  console.log('usage: cellbeat2.mjs sum|wsum|gates|read ...');
+  console.log('usage: cellbeat2.mjs sum|wsum|gates|read|gates3|read3 ...');
   process.exit(2);
 }

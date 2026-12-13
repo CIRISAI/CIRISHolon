@@ -63,6 +63,68 @@ fn main() {
     let mut r = Rng(2);
     let mut out: Vec<String> = Vec::new();
     let beat = |t: u64| -> Vec<Sub> { cell::beat(t as usize) };
+    if std::env::args().any(|a| a == "--arm-e") {
+        // CELL-BEAT-3 (conformance/unify/CELL_BEAT3_STAKE.md, gate G1E): arm E's own points on the fork, seed 4;
+        // 64 pins at each of the three strengths, chains from 12 to 192 sites. Arm E: the pump equal to the turn,
+        // h = 2 delta / 3, keep = exp(-2 delta / 3) (the host's Math.exp bits), the read and then the turn.
+        cell_on::fork192();
+        let arm = |delta: f64, keep_bits: u64| Par {
+            delta,
+            keep: f64::from_bits(keep_bits),
+            a: delta,
+            wc: 0.0,
+            pw: [1.0; 3],
+            beats: 1,
+            kind: 1,
+            order: 1,
+            band: 0,
+        };
+        let pars: Vec<Par> = vec![
+            arm(3.0 / 2048.0, 0x3fef_f800_ffea_ac00), // E1, delta_1
+            arm(3.0 / 1024.0, 0x3fef_f003_ff55_6aa9), // E2, delta_2
+            arm(3.0 / 512.0, 0x3fef_e00f_faab_ffbc),  // E3, delta_3
+        ];
+        let mut r = Rng(4);
+        for pi in 0..3usize {
+            // 8 kept lengths at drawn momenta
+            for _ in 0..8 {
+                let q = [r.unit() * cell::TWO_PI, r.unit() * cell::TWO_PI, r.unit() * cell::TWO_PI];
+                let (w, f) = cell_on::w(&pars[pi], q);
+                out.push(format!("[\"w\",{},{},{},{},{},{},{},{}]", pi, b(q[0]), b(q[1]), b(q[2]), b(w), b(f[0]), b(f[1]), b(f[2])));
+            }
+            // 8 chains at the cap of 192: transverse points beside a node's projection
+            for i in 0..8u64 {
+                let (t, axis) = (r.below(15), r.below(3));
+                let (qb, qc) = (r.unit() * 0.01, r.unit() * 0.01);
+                let lfac = [16.0, 32.0][(i % 2) as usize];
+                let s = cell_on::scut(&pars[pi], &beat(t), axis as usize, qb, qc, lfac, 192);
+                out.push(format!("[\"scut\",{},{},{},{},{},{},{},{}]", pi, t, axis, b(qb), b(qc), b(lfac), 192, b(s)));
+            }
+            // 40 drawn cuts, the cap in 12, 24, 48, 96, 192
+            for _ in 0..40 {
+                let (t, axis) = (r.below(15), r.below(3));
+                let (qb, qc) = (r.unit() * cell::TWO_PI, r.unit() * cell::TWO_PI);
+                let lfac = [16.0, 32.0][r.below(2) as usize];
+                let lcap = [12u64, 24, 48, 96, 192][r.below(5) as usize];
+                let s = cell_on::scut(&pars[pi], &beat(t), axis as usize, qb, qc, lfac, lcap as usize);
+                out.push(format!("[\"scut\",{},{},{},{},{},{},{},{}]", pi, t, axis, b(qb), b(qc), b(lfac), lcap, b(s)));
+            }
+            // 8 rows, the cap in 12, 24, 48, 96, 192
+            for _ in 0..8 {
+                let (t, axis) = (r.below(15), r.below(3));
+                let i0 = r.below(5);
+                let lfac = [16.0, 32.0][r.below(2) as usize];
+                let lcap = [12u64, 24, 48, 96, 192][r.below(5) as usize];
+                let s = cell_on::rows(&pars[pi], &beat(t), axis as usize, 6, lfac, lcap as usize, i0 as usize, i0 as usize + 1, 1, 4);
+                out.push(format!("[\"rows\",{},{},{},6,{},{},{},{},1,4,{}]", pi, t, axis, b(lfac), lcap, i0, i0 + 1, b(s)));
+            }
+        }
+        let pj: Vec<String> = pars.iter().map(par_json).collect();
+        println!("{{\"spec\":\"CELL_BEAT3_ARM_E\",\"seed\":4,\"count\":{},\"pars\":[{}],\"pins\":[", out.len(), pj.join(","));
+        println!("{}", out.join(",\n"));
+        println!("]}}");
+        return;
+    }
     if std::env::args().any(|a| a == "--fork192") {
         // SPEC_CELL_ON_AMEND1.md section 3: the fork's own pins, seed 3; chains to 192 sites, segments to 384
         cell_on::fork192();

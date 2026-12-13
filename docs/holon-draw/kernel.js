@@ -120,9 +120,10 @@ export async function loadKernel(source, layout = S0_LAYOUT) {
    * The marks as one tile for draw.js: an array of batches, one for each run of records of one
    * kind, in the kernel's order. Each batch's `bytes` is a view over the kernel's memory (no
    * copy), valid until the kernel's next frame. Pass the array to drawer.draw(batches, vp, opts).
-   * @param {{offset?:ArrayLike<number>, params?:ArrayLike<number>, byKind?:Object<number, {offset?:ArrayLike<number>, params?:ArrayLike<number>}>, screen?:boolean}} [opts]
-   *   `byKind[k]` gives the batches of kind k their own offset or settings (a faint holon disc
-   *   under bright cells, for one); the records stay as the kernel wrote them.
+   * @param {{offset?:ArrayLike<number>, params?:ArrayLike<number>, byKind?:Object<number, Object>, screen?:boolean}} [opts]
+   *   `byKind[k]` gives the batches of kind k their own batch fields (offset, params, vp,
+   *   pixelsPerUnit, blend: a faint holon disc under bright cells, for one). It never sets
+   *   kind, count, bytes or coarse: the records stay as the kernel wrote them.
    */
   function tile(opts = {}) {
     const { bytes, count: n } = marks();
@@ -133,9 +134,9 @@ export async function loadKernel(source, layout = S0_LAYOUT) {
       let e = s + 1, coarse = (bytes[s * RECORD_BYTES + 50] & 2) !== 0;
       while (e < n && bytes[e * RECORD_BYTES + 48] === kind) { coarse = coarse && (bytes[e * RECORD_BYTES + 50] & 2) !== 0; e++; }
       const own = (opts.byKind && opts.byKind[kind]) || {};
-      const b = { kind, count: e - s, bytes: bytes.subarray(s * RECORD_BYTES, e * RECORD_BYTES), offset: own.offset ?? opts.offset ?? [0, 0, 0], screen: opts.screen === true, coarse };
-      const params = own.params ?? opts.params;
-      if (params) b.params = params;
+      const b = { offset: opts.offset ?? [0, 0, 0], screen: opts.screen === true };
+      if (opts.params) b.params = opts.params;
+      Object.assign(b, own, { kind, count: e - s, bytes: bytes.subarray(s * RECORD_BYTES, e * RECORD_BYTES), coarse });
       out.push(b);
       s = e;
     }

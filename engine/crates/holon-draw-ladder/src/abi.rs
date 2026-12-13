@@ -373,7 +373,7 @@ pub extern "C" fn hl_story_len() -> u32 {
     with(0, |s| s.ladder.story_len() as u32)
 }
 
-/// The number (1 to 13) of the `i`th scene told, in the order told.
+/// The number (1 to 15) of the `i`th scene told, in the order told.
 #[no_mangle]
 pub extern "C" fn hl_story_scene(i: u32) -> u32 {
     with(0, |s| s.ladder.story_home(i as usize).0 as u32)
@@ -659,6 +659,13 @@ pub extern "C" fn hl_story_zoom(i: u32, t: f64) -> f64 {
     with(f64::NAN, |s| s.ladder.story_zoom(i as usize, t))
 }
 
+/// The pose the story on rails shows the `i`th scene told at, `t` seconds into its hold:
+/// `which` 0 the yaw, 1 the pitch; NaN when the scene keeps its home pose.
+#[no_mangle]
+pub extern "C" fn hl_story_pose(i: u32, t: f64, which: u32) -> f64 {
+    with(f64::NAN, |s| s.ladder.story_pose(i as usize, t).map_or(f64::NAN, |p| if which == 0 { p.0 } else { p.1 }))
+}
+
 /// The story on rails begins (or begins again) the `i`th scene told: its clock starts from the start.
 #[no_mangle]
 pub extern "C" fn hl_story_begin(i: u32) {
@@ -695,4 +702,59 @@ pub extern "C" fn hl_rung_name() -> u32 {
         c.next().map_or(String::new(), |f| f.to_uppercase().chain(c).collect())
     });
     put(t)
+}
+
+// ---------------------------------------------------------------------------------------
+// the kernel's tier LADDER (`crate::tier`): the page relays the scene's calls to
+// `kernel_ladder.wasm` and its bytes back; it computes nothing
+// ---------------------------------------------------------------------------------------
+
+/// How many kernel calls the scene in view made in the last `hl_advance` (ten `f64` words each at
+/// `hl_tier_calls_ptr`: the slot (0 the tier LADDER, 1 to 3 a base kernel), the call's code, 1 to
+/// 16 in `tier::Call`'s order, then its arguments).
+#[no_mangle]
+pub extern "C" fn hl_tier_calls() -> u32 {
+    crate::tier::bus_ptr().1 as u32
+}
+
+/// Where the last `hl_advance`'s kernel calls are.
+#[no_mangle]
+pub extern "C" fn hl_tier_calls_ptr() -> *const f64 {
+    crate::tier::bus_ptr().0
+}
+
+/// The slots the scene in view owns, one bit each (bit 0 the tier LADDER, bits 1 to 3 the three
+/// base kernels): the page instantiates a slot's kernel while its bit is set and lets it go after.
+#[no_mangle]
+pub extern "C" fn hl_tier_slots() -> u32 {
+    crate::tier::slots_owned()
+}
+
+/// Room for `len` bytes of a kernel's marks: the page writes them here, then calls `hl_tier_attach`.
+#[no_mangle]
+pub extern "C" fn hl_tier_marks_buf(len: u32) -> *mut u8 {
+    crate::tier::marks_buf(len as usize)
+}
+
+/// The page made the last `hl_advance`'s calls on the kernel in `slot`, wrote its `len` bytes of
+/// marks to `hl_tier_marks_buf`, and its digest is `digest` (`ld_digest`, or `w3_marks_digest`);
+/// `cells` is a base kernel's `w3_cells_digest` (0 for the tier LADDER). The scene draws those
+/// bytes when the digest and every byte are its referee's.
+#[no_mangle]
+pub extern "C" fn hl_tier_attach(slot: u32, len: u32, digest: i64, cells: i64) {
+    crate::tier::attach(slot as usize, len as usize, digest as u64, cells as u64)
+}
+
+/// The page's kernels were loaded (or loaded again): every kernel scene starts its runs afresh.
+#[no_mangle]
+pub extern "C" fn hl_tier_reset() {
+    crate::tier::reset()
+}
+
+/// Where the bytes the scene on screen draws came from: 1 the kernel's own (its digest is the
+/// referee's), 0 the referee's (no kernel attached), 2 the referee's (the kernel's digest
+/// differs), 3 a scene not drawn from the kernel.
+#[no_mangle]
+pub extern "C" fn hl_tier_source() -> u32 {
+    with(3, |s| s.ladder.tier_source(s.last.0).unwrap_or(3))
 }

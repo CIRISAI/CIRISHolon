@@ -16,5 +16,5 @@ CARGO_PROFILE_RELEASE_STRIP=true \
 CARGO_PROFILE_RELEASE_DEBUG=false \
 cargo build --manifest-path "$workspace/Cargo.toml" --package holon-draw --target wasm32-unknown-unknown --release
 mkdir -p "$out"
-cp "$workspace/target/web-dist/wasm32-unknown-unknown/release/holon_draw.wasm" "$here/web/draw.js" "$here/web/draw-webgpu.js" "$here/web/text.js" "$out/"
+cp "$workspace/target/web-dist/wasm32-unknown-unknown/release/holon_draw.wasm" "$here/web/draw.js" "$here/web/draw-webgpu.js" "$here/web/text.js" "$here/web/kernel.js" "$out/"
 printf 'Built %s (%s bytes)\n' "$out/holon_draw.wasm" "$(wc -c < "$out/holon_draw.wasm")"

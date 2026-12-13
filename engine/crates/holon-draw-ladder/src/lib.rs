@@ -15,6 +15,18 @@ pub mod abi;
 pub mod nav;
 pub mod scenes;
 pub mod story;
+pub mod tier;
+/// The referee of the kernel's tier LADDER, compiled here from its one source so the page's wasm
+/// runs it beside `kernel_ladder.wasm` (`tier`). It needs only `std` and `holon_draw`.
+#[path = "../../holon-kernel-ref/src/ladder.rs"]
+#[allow(clippy::all, dead_code)]
+pub mod ladder;
+/// The referee of the base kernel's 3D walk (tier S1 and S1P), compiled here from its one source
+/// for scene 14's three copies (`tier`, slots 1 to 3). It needs only `std`, `holon_closure` and
+/// `holon_draw`.
+#[path = "../../holon-kernel-ref/src/kernel3.rs"]
+#[allow(clippy::all, dead_code)]
+pub mod kernel3;
 pub mod view;
 
 pub use story::{Chip, Control, Readout};
@@ -101,7 +113,7 @@ pub trait Scene {
 
     // ---- the story of the frame (stage 1; `story.rs`) ----
 
-    /// The story scenes (1 to 13, `story::SCENES`) this rung tells; none for a rung that only
+    /// The story scenes (1 to 15, `story::SCENES`) this rung tells; none for a rung that only
     /// carries its count of cells and frames.
     fn story(&self) -> &'static [u8] {
         &[]
@@ -144,6 +156,13 @@ pub trait Scene {
     fn zoom_at(&self, _t: f64) -> Option<f64> {
         None
     }
+    /// The yaw and pitch the story on rails shows this scene at `t` seconds into its hold, for a
+    /// scene whose view turns while it is held (the three copies: from the 3D walk to a look
+    /// along the line). `None`: the scene's home pose. Like [`Scene::zoom_at`], it is where the
+    /// camera sits, not a picture.
+    fn pose_at(&self, _t: f64) -> Option<(f64, f64)> {
+        None
+    }
     /// The story on rails begins (or begins again) story scene `n` on this rung: a scene whose
     /// picture runs on a clock starts it from the start.
     fn begin(&mut self, _n: u8) {}
@@ -151,6 +170,12 @@ pub trait Scene {
     /// its marks, a timeline. The picture has to say what it shows without a caption.
     fn overlay(&self, _z: f64, _view: &View) -> Overlay {
         Overlay::default()
+    }
+    /// For a scene drawn from the kernel's tier LADDER (`tier`): where the bytes it draws now came
+    /// from, `tier::Source::code` (1 the kernel's own, bit for bit; 0 the referee's, no kernel; 2
+    /// the referee's, the kernel's digest differs). `None` for every other scene.
+    fn tier_source(&self) -> Option<u32> {
+        None
     }
     /// The next finer rung, kept on the screen under this one ([`Underlay`]): so a zoom out of
     /// one rung into the next does not lose what was being looked at.
@@ -347,6 +372,8 @@ impl Ladder {
     }
 
     pub fn advance(&mut self, dt: f64) {
+        // a new tick of the kernel scenes' calls (`tier`): only the scene in view makes any
+        tier::tick();
         for s in self.scenes.iter_mut() {
             s.advance(dt);
         }
@@ -586,22 +613,24 @@ impl Ladder {
         }
     }
 
+    /// The yaw and pitch the story on rails shows the `i`th scene told at, `t` seconds into its
+    /// hold ([`Scene::pose_at`]), or `None` for its home pose.
+    pub fn story_pose(&self, i: usize, t: f64) -> Option<(f64, f64)> {
+        let (n, _) = self.story_home(i);
+        self.scenes.iter().filter(|s| s.story().contains(&n)).find_map(|s| s.pose_at(t))
+    }
+
     /// Which sentence of the `i`th scene told is on the card `t` seconds into its hold. The
     /// sentences are BEATS, one at a time: each is held for its share of the scene's hold, by its
     /// words plus four (a short sentence is still looked at).
     pub fn story_beat(&self, i: usize, t: f64) -> usize {
         let (n, _) = self.story_home(i);
-        let s = story::scene(n).sentences;
-        let weight = |x: &str| x.split_whitespace().count() as f64 + 4.0;
-        let total: f64 = s.iter().map(|x| weight(x)).sum();
-        let mut at = t.max(0.0) / self.story_hold(i).max(1e-9) * total;
-        for (k, x) in s.iter().enumerate() {
-            at -= weight(x);
-            if at < 0.0 {
-                return k;
-            }
-        }
-        s.len().saturating_sub(1)
+        story::beat_at(n, t, self.story_hold(i))
+    }
+
+    /// Where the dominant rung's kernel bytes came from ([`Scene::tier_source`]), or `None`.
+    pub fn tier_source(&self, z: f64) -> Option<u32> {
+        self.dominant(z).and_then(|i| self.scenes[i].tier_source())
     }
 
     /// The live line at `z` for a view `width_px` wide: what the dominant rung says it is doing

@@ -1,0 +1,88 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "ladder.three_copies",
+  "name": "three copies",
+  "plain": "Three base kernels side by side, each the 3D walk on the cycled beat (tier S1P, kernel.wasm), the same calls on each and one digest; then, along the line through the three directions, the walk at a hop of three on the kernel's tier LADDER: each class carries a copy (ForcedThree.lean) and the read on one class gives that copy alone its turns.",
+  "status": "simulated",
+  "standing": "rung",
+  "carrier": {
+    "state": "three copies of the 3D walk on the cycled beat, each its own kernel, interleaved at thirds of a cell along the line through the three directions, and that line with the cells a copy lands on; then the walk at a hop of three, three lanes, the read's comb on one",
+    "unit_log10_m": -19
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/copies3.rs"
+  },
+  "below": [
+    {
+      "id": "ladder.what_mass_is",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "lean/CIRISHolon/ForcedThree.lean",
+      "note": "a hop of three cells keeps a cell's class, and each class carries an exact copy of the walk"
+    },
+    {
+      "path": "engine/kernel/SPEC_S1P.md",
+      "note": "the base kernel's 3D walk on the cycled beat, which each of the three copies runs"
+    },
+    {
+      "path": "conformance/unify/KEYSTONE1_READ.md",
+      "note": "one read gives exactly one of three copies a mass, on 1,296 of 1,296 modes"
+    },
+    {
+      "path": "engine/kernel/SPEC_LADDER.md",
+      "note": "the kernel tier the picture is drawn from, bit for bit with its referee"
+    }
+  ],
+  "views": [
+    {
+      "id": "picture",
+      "reads": "the rung's marks at the zoom's metres per pixel"
+    }
+  ],
+  "reads": [
+    {
+      "id": "picture/holon_draw",
+      "readers": [
+        {
+          "id": "holon_draw",
+          "kind": "renderer",
+          "budget": {
+            "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
+            "bound": 1.0,
+            "unit": "px"
+          },
+          "reads": [
+            "picture"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
+  "draw": {
+    "rung": "three copies",
+    "marks": [
+      "box",
+      "rod",
+      "sphere"
+    ],
+    "span_z": [
+      -20.9,
+      -20.2
+    ],
+    "join_below": "cut",
+    "join_above": "cut",
+    "label": "simulated live"
+  }
+}

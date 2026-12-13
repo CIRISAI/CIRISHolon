@@ -14,7 +14,23 @@ CARGO_PROFILE_RELEASE_DEBUG=false \
 cargo build --manifest-path "$workspace/Cargo.toml" --package holon-draw-ladder --target wasm32-unknown-unknown --release
 mkdir -p "$out"
 cp "$workspace/target/web-dist/wasm32-unknown-unknown/release/holon_draw_ladder.wasm" "$out/"
-cp "$workspace/crates/holon-draw/web/draw.js" "$workspace/crates/holon-draw/web/text.js" "$out/"
+cp "$workspace/crates/holon-draw/web/draw.js" "$workspace/crates/holon-draw/web/text.js" "$workspace/crates/holon-draw/web/kernel.js" "$out/"
+# kernel.js is kept committed in two places, holon-draw's web/ and docs/holon-draw/ (its pages and
+# Node checks read it there with no build step): the two must be the same bytes
+if ! cmp -s "$workspace/crates/holon-draw/web/kernel.js" "$workspace/../docs/holon-draw/kernel.js"; then
+  echo "kernel.js: engine/crates/holon-draw/web/kernel.js and docs/holon-draw/kernel.js differ" >&2
+  exit 1
+fi
+# the kernel's tier LADDER, which four scenes are drawn from (engine/kernel/build_ladder.sh builds
+# it); without it the page draws the referee's bytes and says so
+if [ -f "$workspace/kernel/kernel_ladder.wasm" ]; then
+  cp "$workspace/kernel/kernel_ladder.wasm" "$out/"
+else
+  rm -f "$out/kernel_ladder.wasm"
+fi
+# the base kernel, three instances of which are the three copies of scene 14 (made by the page
+# only while that scene is in view)
+cp "$workspace/kernel/kernel.wasm" "$out/"
 # the adapter a host calls (window.HOLON_LADDER), beside the files it imports
 cp "$here/web/holon-ladder.js" "$out/"
 printf 'Built %s (%s bytes)\n' "$out/holon_draw_ladder.wasm" "$(wc -c < "$out/holon_draw_ladder.wasm")"

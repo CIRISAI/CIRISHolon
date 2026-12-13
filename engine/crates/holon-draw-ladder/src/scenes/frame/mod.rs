@@ -1,21 +1,26 @@
 //! The rungs below the record: scene 1 (one cell and one frame, the walk in 3D with its braid), scene 2 (the counted gap, the same picture from afar),
-//! scene 3 (what a read does: the engine's held state, run live), scene 6 (the 3D three-phase braided thread emerging from the vacuum),
+//! scenes 3, 4, 14 and 15 (what a read does, what mass is, three copies, one read shared: drawn from
+//! the marks the kernel's tier LADDER writes, `kscene`, `meet`, `kwalk`), scene 6 (the 3D three-phase braided thread emerging from the vacuum),
 //! and scene 13 (the first frame: the object's ladder of blocks, run live), told between scenes 1 and 2.
 mod baryo;
 mod beat;
+pub mod copies3;
 pub mod first;
 mod grid;
-mod mass;
-mod read;
+pub mod kscene;
+pub mod kwalk;
+pub mod mass2;
+pub mod meet;
 
 pub use baryo::{Baryo, BARYO_HI, BARYO_LO, BARYO_UNIT};
 pub use beat::{Beat, BEAT_HI, BEAT_LO, BEAT_UNIT};
+pub use copies3::Copies3;
 pub use first::{First, FIRST_HI, FIRST_LO, FIRST_UNIT};
 pub use grid::{
     braid_place, braid_substeps, cell_units, decade_levels, ring_levels, scene1_marks, scene2_from, scene2_marks, Densities, Gap, Grid, Place, Scene1Params, Scene2Params, Sections, CELL_TAG, GAP_RUN_S, GAP_UNIT, GRID_UNIT, RATE_HI, RUN_FRAMES, WALL_TAG, WORLD_LINE_TAG,
 };
-pub use mass::{Mass, MASS_HI, MASS_LO, MASS_UNIT};
-pub use read::{Phase, Read, ReadParams, AGAIN_BEATS, BEATS_PER_S, CYCLE_BEATS, DRAWN, HELD_BEATS, LET_GO_BEATS, READ_HI, READ_LO, READ_UNIT};
+pub use kwalk::{Kindof, Walk, COPIES_HI, COPIES_LO, COPIES_UNIT, MASS_HI, MASS_LO, MASS_UNIT, SHARED_HI, SHARED_LO, SHARED_UNIT, TOP_ENGINE_GEV, TOP_MEASURED_GEV};
+pub use meet::{Meet, C2, MEET_HI, MEET_LO, MEET_UNIT, PARTNER, THING};
 
 use crate::Scene;
 
@@ -23,18 +28,26 @@ use crate::Scene;
 pub const GRID_TOP: f64 = -35.45;
 /// Where the first frame's rung ends and the counted gap (scene 2) begins.
 pub const FIRST_TOP: f64 = -33.9;
-/// Where the counted gap ends and the read's rung begins (`-20.9 .. -20.2`), followed by
-/// scene 4 (`-20.2 .. -19.5`), scene 5 (`-19.5 .. -18.8`), and scene 6 (`-18.8 .. -18.0`).
-pub const GAP_TOP: f64 = -20.9;
+/// Where the counted gap ends and the read's rung begins (`-22.3 .. -21.6`), followed by
+/// scene 4 (`-21.6 .. -20.9`), scene 14 (`-20.9 .. -20.2`), scene 15 (`-20.2 .. -19.5`), scene 5
+/// (`-19.5 .. -18.8`), and scene 6 (`-18.8 .. -18.0`): the zoom's order is the order told.
+pub const GAP_TOP: f64 = -22.3;
+/// The zoom each of the four kernel scenes is held at: its picture's cells at a size a phone shows.
+pub const MEET_HOME: f64 = -21.9;
+pub const MASS_HOME: f64 = -21.45;
+pub const COPIES_HOME: f64 = copies3::Z_3D;
+pub const SHARED_HOME: f64 = -20.15;
 
-/// Scenes 1, 13 (the first frame), 2, 3 (what a read does), 4 (what mass is), 5 (something not nothing), and 6 (36-well beat).
+/// Scenes 1, 13 (the first frame), 2, 3 (what a read does), 4 (what mass is), 14 (three copies), 15 (one read, shared), 5 (something not nothing), and 6 (36-well beat).
 pub fn story() -> Vec<Box<dyn Scene>> {
     let grid = Grid::new();
     let first = First::new();
     let gap = Gap::above(&grid);
-    let read = Read::new();
-    let mass = Mass::new();
+    let read = Meet::new();
+    let mass = mass2::Mass2::new();
+    let copies = Copies3::new();
+    let shared = Walk::shared();
     let baryo = Baryo::new();
     let beat = Beat::new();
-    vec![Box::new(grid), Box::new(first), Box::new(gap), Box::new(read), Box::new(mass), Box::new(baryo), Box::new(beat)]
+    vec![Box::new(grid), Box::new(first), Box::new(gap), Box::new(read), Box::new(mass), Box::new(copies), Box::new(shared), Box::new(baryo), Box::new(beat)]
 }

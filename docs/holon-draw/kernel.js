@@ -42,7 +42,8 @@ async function bytesOf(source) {
 }
 
 function reader(exports, layout, part) {
-  const exp = layout[part + 'Export'], at = layout[part + 'Ptr'];
+  // the export that says where the marks are is named `marksPtrExport` (the header's form); `marksExport` is read too
+  const exp = layout[part + 'Export'] ?? (part === 'marks' ? layout.marksPtrExport : undefined), at = layout[part + 'Ptr'];
   if (exp !== undefined) {
     const f = exports[exp];
     if (typeof f !== 'function') throw new Error('holon-draw kernel: layout names export `' + exp + '`, which the module does not have');

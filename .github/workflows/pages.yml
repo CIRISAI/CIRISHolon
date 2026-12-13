@@ -26,6 +26,7 @@ on:
       - "engine/crates/holon-draw-atoms/**"
       - "engine/crates/holon-draw-ladder/**"
       - "engine/kernel/kernel.wasm"
+      - "engine/kernel/kernel_ladder.wasm"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
@@ -50,7 +51,9 @@ jobs:
       - name: Build the holon-draw atom world
         run: sh engine/crates/holon-draw-atoms/build-web.sh
 
-      # The ladder: one zoom from the vacuum to the universe (docs/ladder), the same way.
+      # The ladder: one zoom from the vacuum to the universe (docs/ladder), the same way. The
+      # build also puts holon-draw's kernel.js beside it (and in docs/holon-draw/), and the
+      # kernel's tier LADDER (engine/kernel/kernel_ladder.wasm) that four scenes are drawn from.
       - name: Build the holon-draw ladder
         run: sh engine/crates/holon-draw-ladder/build-web.sh
 

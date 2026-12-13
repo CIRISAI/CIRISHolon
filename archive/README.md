@@ -185,3 +185,9 @@ result as written on the day.
 |---|---|---|
 | `FRAME.md` | the frame in plain words as written on 2026-12-08: one read met four ways, with the three copies under "What mass is" | `FRAME.md`, written fresh on 2026-12-13: the read as a meeting of two sides, "Three copies" and "One read, shared" as sections of their own, the closed loop's horizon, and the whole a closed set holds |
 
+## 2026-12-13e
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `FRAME.md` | the frame in plain words as written fresh on 2026-12-13 after the ladder's revamp, with five things to look for | `FRAME.md`, written on 2026-12-13 with a sixth thing to look for, the first frame's shake of space and the faint hum it leaves, and the two numbers of FIRST-HEAT-3's tensor arm |
+

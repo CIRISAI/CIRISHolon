@@ -45,6 +45,10 @@ pub const POSE_LINE: (f64, f64) = (-std::f64::consts::FRAC_PI_2, 1.05);
 /// Seconds the turn and the fade take, from the start of beat 3.
 pub const TURN_S: f64 = 1.4;
 
+/// The tile fades of the boxes and of the holon, the stand-alone page's (`kernel3d.html`).
+pub const BOX_FADE: f64 = 45.0;
+pub const HOLON_FADE: f64 = 0.035;
+
 const CLASS: [[u8; 3]; 3] = [[224, 122, 95], [130, 179, 102], [106, 155, 204]];
 const BONE: [u8; 3] = [237, 233, 223];
 
@@ -125,12 +129,12 @@ impl Copies3 {
     fn guide(&self, alpha: f64) -> Tile {
         let n = FRAMES_3D as f32;
         let mut marks = Vec::new();
-        let mut rod = Instance::new(Kind::Rod, [-2.0 * n - 1.0; 3], [0.12, 0.0, 0.0]).colour([BONE[0], BONE[1], BONE[2], 150]);
+        let mut rod = Instance::new(Kind::Rod, [-2.0 * n - 1.0; 3], [0.3, 0.0, 0.0]).colour([BONE[0], BONE[1], BONE[2], 230]);
         rod.aux = [2.0 * n + 1.0; 3];
         marks.push(rod);
         for k in -(FRAMES_3D)..=FRAMES_3D {
             let p = 2.0 * k as f32;
-            marks.push(Instance::new(Kind::Sphere, [p, p, p], [0.45, 0.0, 0.0]).colour([BONE[0], BONE[1], BONE[2], 210]));
+            marks.push(Instance::new(Kind::Sphere, [p, p, p], [0.8, 0.0, 0.0]).colour([BONE[0], BONE[1], BONE[2], 255]));
         }
         let mut params = holon_draw::PARAMS_NEUTRAL;
         params[PARAM_DIM + 3] = alpha.clamp(0.0, 1.0) as f32;
@@ -268,11 +272,15 @@ impl Scene for Copies3 {
             for k in 0..3 {
                 boxes.params[PARAM_DIM + k] = c[k] as f32 / 255.0;
             }
+            // a lit site's alpha is the kernel's sqrt of its weight, a few hundredths: the tile's
+            // fade lifts all of them alike, as the stand-alone page of the three copies does
+            // (docs/holon-draw/checks/kernel3d.html, FULL = 45)
+            boxes.params[PARAM_DIM + 3] = (a * BOX_FADE) as f32;
             if let Some(hm) = holon {
                 let mut ht = boxes.clone();
                 ht.id += 8;
                 ht.marks = vec![hm];
-                ht.params[PARAM_DIM + 3] = (a * 0.12) as f32;
+                ht.params[PARAM_DIM + 3] = (a * HOLON_FADE) as f32;
                 out.push(ht);
             }
             out.push(boxes);

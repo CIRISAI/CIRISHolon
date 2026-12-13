@@ -1,7 +1,7 @@
 # JOIN-RATE-1: the join's reader rate, its half and its couplings
 
-**REVISED after one adversarial review, 2026-12-13.** It is not frozen; the lead freezes it. The draft as reviewed is
-`1d88086d`. The review is `join_rate1_prefreeze/REVIEW.md` and the lead's ruling on its 18 findings is
+**FROZEN 2026-12-13 by the lead, after one adversarial review.** The draft as reviewed is `1d88086d` and the revision
+frozen here is `8c45c94a`. The review is `join_rate1_prefreeze/REVIEW.md` and the lead's ruling on its 18 findings is
 `join_rate1_prefreeze/REVIEW_RESPONSE.md`. Every finding is accepted and applied in one pass ("What the review changed",
 at the end). No code for this stake exists, and no value of `F_half`, `F_coup` or `X` has been computed for it beyond
 what "Seen when this was written" quotes. Campaign 136, with 130 and 38. Records will be `conformance/unify/join_rate1_runs/`.

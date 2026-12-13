@@ -7,7 +7,7 @@
   "standing": "rung",
   "carrier": {
     "state": "one line of cells in three classes, every third cell one class; a pulse on each class, the three lanes drawn apart; the read on one class, drawn as a comb",
-    "unit_log10_m": -20
+    "unit_log10_m": -19
   },
   "step": {
     "kind": "computed",

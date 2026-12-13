@@ -147,7 +147,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
     if ([1, 2, 3, 4, 11, 12, 13, 14, 15].includes(n)) check(`scene ${n}: the live line changes across the hold (${distinct} lines in ${hold} s)`, distinct >= Math.floor(hold), `${distinct}`);
     if (n === 3) {
       // the tier's MEET scene: two things meet, the read's line lights, fresh partners come
-      const parsed = lines.map((x) => x.match(/^across ([0-9.]+) · along ([0-9.]+) · meetings (\d+) · /)).filter(Boolean);
+      const parsed = lines.map((x) => x.match(/^across ([0-9.]+) · along (-?[0-9.]+) · meetings (\d+) · /)).filter(Boolean);
       check("scene 3: the line gives the kernel's across, along and meetings", parsed.length === lines.length, lines.find((x) => !/^across /.test(x)));
       const met = parsed.map((m) => Number(m[3])), along = parsed.map((m) => Number(m[2])), across = parsed.map((m) => Number(m[1]));
       check("scene 3: the meetings climb, and what lies along the line is kept whole", met.every((x, k) => k === 0 || x >= met[k - 1]) && met[met.length - 1] >= 10 && along.every((x) => x === along[0]), JSON.stringify([met[met.length - 1], [...new Set(along)]]));
@@ -161,7 +161,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
       check("scene 4: the picture names light, never turns, matter and where it turns", ["light", "never turns", "matter", "heavier matter", "it turns where it meets the read"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
     if (n === 14) {
-      check("scene 14: the line gives each copy's turned part, from the kernel", lines.every((x) => /^turned: copy one [0-9.]+ · copy two [0-9.]+ · copy three [0-9.]+ · /.test(x)) && lines.some((x) => / copy one 0\.[0-9]*[1-9]/.test(x)), lines[lines.length - 1]);
+      check("scene 14: the line gives each copy's turned part, from the kernel", lines.every((x) => /^frame \d+ · turned: one [0-9.]+ · two [0-9.]+ · three [0-9.]+ · /.test(x)) && lines.some((x) => / one 0\.[0-9]*[1-9]/.test(x)), lines[lines.length - 1]);
       check("scene 14: the picture names every third cell, the three copies, the heavy one and no mass", ["every third cell", "copy one", "copy two", "copy three", "the read sits here: heavy", "no mass"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
     if (n === 15) {

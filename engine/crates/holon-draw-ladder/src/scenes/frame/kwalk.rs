@@ -32,7 +32,7 @@ pub const SHARED_LO: f64 = COPIES_HI; // -20.2
 pub const SHARED_HI: f64 = -19.5;
 /// `log10` of each scene's unit in metres: one unit is one cell of the walk.
 pub const MASS_UNIT: i32 = -20;
-pub const COPIES_UNIT: i32 = -20;
+pub const COPIES_UNIT: i32 = -19;
 pub const SHARED_UNIT: i32 = -19;
 
 /// Cells in use, and the first cell of every start (section 3).
@@ -55,20 +55,21 @@ fn init(hop: i32, period: i32, cls: i32, order: i32, start: i32, a: f64) -> Call
     Call::WalkInit { hop, period, cls, n: N, order, start, a }
 }
 
-/// The STYLE and PAINT every walk scene sets (section 6): taller cells and holons than the
-/// tier's defaults, so a cell of the picture reads on a phone; the page's palette kept.
-fn preamble(lane: f64) -> Vec<Call> {
+/// The STYLE every walk scene sets (section 6): taller cells and holons than the tier's
+/// defaults, so a cell of the picture reads on a phone, and lanes far enough apart to be seen
+/// side by side from above; the page's palette (PAINT's defaults) kept.
+fn preamble(hmax: f64, lane: f64, holonz: f64, holonr: f64) -> Vec<Call> {
     vec![
         Call::StyleReset,
         Call::SetBudget(2048),
-        Call::Style(1, 5.0),  // HMAX: a cell holding all the thing stands five cells tall
-        Call::Style(2, lane), // LANE: how far apart the three lanes are drawn
-        Call::Style(3, 0.86), // CELLW
-        Call::Style(4, 0.3),  // COMBR
-        Call::Style(5, 0.35), // FLASH0
-        Call::Style(6, 0.9),  // FLASH1
-        Call::Style(7, 1.4),  // HOLONR
-        Call::Style(8, 7.0),  // HOLONZ
+        Call::Style(1, hmax),   // HMAX: how tall a cell holding all the thing stands
+        Call::Style(2, lane),   // LANE: how far apart the three lanes are drawn
+        Call::Style(3, 0.86),   // CELLW
+        Call::Style(4, 0.3),    // COMBR
+        Call::Style(5, 0.35),   // FLASH0
+        Call::Style(6, 0.9),    // FLASH1
+        Call::Style(7, holonr), // HOLONR
+        Call::Style(8, holonz), // HOLONZ
     ]
 }
 
@@ -107,24 +108,25 @@ impl Kindof {
             // 0 and 1: light, a = 1, one cell a frame, never turning. 2 and 3: matter, a = 0.8,
             // turning at every cell it meets, spreading and slower. 4 and 5: heavier, a = 0.5.
             Kindof::Mass => Script {
-                preamble: preamble(3.0),
+                preamble: preamble(7.0, 3.0, 9.5, 1.4),
                 segs: vec![
-                    Seg::new(0.0, 8.0, vec![init(1, 1, 0, 0, 1, 1.0)]),
-                    Seg::new(at(2), 8.0, vec![init(1, 1, 0, 0, 1, 0.8)]),
-                    Seg::new(at(4), 8.0, vec![init(1, 1, 0, 0, 1, 0.5)]),
+                    Seg::new(0.0, 4.0, vec![init(1, 1, 0, 0, 1, 1.0)]),
+                    Seg::new(at(2), 4.0, vec![init(1, 1, 0, 0, 1, 0.8)]),
+                    Seg::new(at(4), 4.0, vec![init(1, 1, 0, 0, 1, 0.5)]),
                 ],
                 cycle: hold,
             },
             // 0 and 1: one pulse on class 0, a = 1: it lands on every third cell, the read's comb.
-            // 2: three pulses, one on each class, the lanes drawn apart. 3 and 4: the read on
-            // class 0 turns that copy alone. 5: the read moved to class 1.
+            // 2: three pulses, one on each class, the lanes drawn apart. 3 and 4: three pulses
+            // again, the read on class 0 turns that copy alone. 5: three pulses again, the read
+            // on class 1: the heavy copy is another.
             Kindof::Copies => Script {
-                preamble: preamble(8.0),
+                preamble: preamble(6.0, 7.0, 8.5, 1.0),
                 segs: vec![
-                    Seg::new(0.0, 3.0, vec![init(3, 3, 0, 1, 1, 1.0)]),
-                    Seg::new(at(2), 2.5, vec![init(3, 3, 0, 1, 2, 1.0)]).lanes(1.6, 0.0, 1.0),
-                    Seg::new(at(3), 2.5, vec![Call::SetA(0.8)]).lanes(0.01, 1.0, 1.0),
-                    Seg::new(at(5), 2.5, vec![Call::SetCls(1)]).lanes(0.01, 1.0, 1.0),
+                    Seg::new(0.0, 1.5, vec![init(3, 3, 0, 1, 1, 1.0)]),
+                    Seg::new(at(2), 1.5, vec![init(3, 3, 0, 1, 2, 1.0)]).lanes(1.6, 0.0, 1.0),
+                    Seg::new(at(3), 1.5, vec![init(3, 3, 0, 1, 2, 0.8)]).lanes(0.01, 1.0, 1.0),
+                    Seg::new(at(5), 1.5, vec![init(3, 3, 1, 1, 2, 0.8)]).lanes(0.01, 1.0, 1.0),
                 ],
                 cycle: hold,
             },
@@ -132,24 +134,25 @@ impl Kindof {
             // the read's own class. 2: spread again, and the three shares. 3 to 5: spread again,
             // the top quark's line.
             Kindof::Shared => Script {
-                preamble: preamble(8.0),
+                preamble: preamble(6.0, 7.0, 8.5, 1.0),
                 segs: vec![
-                    Seg::new(0.0, 2.5, vec![init(3, 3, 0, 1, 3, 0.8)]).lanes(0.8, 0.0, 1.0),
-                    Seg::new(at(1), 2.5, vec![init(3, 3, 0, 1, 6, 0.8)]).lanes(0.01, 1.0, 1.0),
-                    Seg::new(at(2), 2.5, vec![init(3, 3, 0, 1, 3, 0.8)]).lanes(0.01, 1.0, 1.0),
-                    Seg::new(at(4), 2.5, vec![init(3, 3, 0, 1, 3, 0.8)]).lanes(0.01, 1.0, 1.0),
+                    Seg::new(0.0, 1.2, vec![init(3, 3, 0, 1, 3, 0.8)]).lanes(0.8, 0.0, 1.0),
+                    Seg::new(at(1), 1.2, vec![init(3, 3, 0, 1, 6, 0.8)]).lanes(0.01, 1.0, 1.0),
+                    Seg::new(at(2), 1.2, vec![init(3, 3, 0, 1, 3, 0.8)]).lanes(0.01, 1.0, 1.0),
+                    Seg::new(at(4), 1.2, vec![init(3, 3, 0, 1, 3, 0.8)]).lanes(0.01, 1.0, 1.0),
                 ],
                 cycle: hold,
             },
         }
     }
 
-    /// The tile's origin, in cells: the walk's start a little left of the middle of the picture.
-    fn origin(self) -> [f64; 3] {
+    /// The tile's origin, in cells, in segment `seg`: where the camera sits. Light starts left of
+    /// the middle and crosses it; matter and the copies start near the middle.
+    fn origin(self, seg: usize) -> [f64; 3] {
         match self {
-            Kindof::Mass => [145.0, 0.0, -3.0],
-            Kindof::Copies => [104.5, 0.0, -4.0],
-            Kindof::Shared => [122.0, 0.0, -4.0],
+            Kindof::Mass => [if seg == 0 { 141.5 } else { 149.5 }, 0.0, -4.0],
+            Kindof::Copies => [136.5, 0.0, -3.0],
+            Kindof::Shared => [125.5, 0.0, -3.0],
         }
     }
 }
@@ -243,7 +246,7 @@ impl Walk {
         let sp = |k| self.speed(k).map_or("…".to_string(), |v| format!("{v:.2}"));
         match self.kind {
             Kindof::Mass => format!("frame {} · turned this frame {:.3} · speed {} of light's · {src}", self.frames(), self.turned(), sp(3)),
-            Kindof::Copies => format!("turned: copy one {:.3} · copy two {:.3} · copy three {:.3} · {src}", self.out(7), self.out(8), self.out(9)),
+            Kindof::Copies => format!("frame {} · turned: one {:.3} · two {:.3} · three {:.3} · {src}", self.frames(), self.out(7), self.out(8), self.out(9)),
             Kindof::Shared => {
                 let f = self.frames();
                 if self.beat() >= 4 {
@@ -364,13 +367,15 @@ impl Scene for Walk {
         })
     }
     fn overlay(&self, _z: f64, view: &View) -> Overlay {
-        let o = self.kind.origin();
+        let o = self.kind.origin(self.player.seg());
         let b = self.beat();
         let tier = self.player.run.tier();
         let mut labels = Vec::new();
         let mut extra: Vec<crate::Label> = Vec::new();
         let mut marks = Vec::new();
-        let hz = 7.0 + 2.2; // above the holon (HOLONZ 7, its radius)
+        // above the holon: HOLONZ and HOLONR as the tier holds them
+        let st = tier.style_values();
+        let hz = st[8] + st[7] + 0.5;
         let mut put = |p: [f64; 3], text: &str, dy: f32, c: [u8; 3]| {
             if let Some(l) = label_at(view, p, o, text, 0.0, dy, c) {
                 labels.push(l);
@@ -386,7 +391,7 @@ impl Scene for Walk {
                 };
                 put([m, 0.0, hz], what, -18.0, AMBER);
                 if self.player.seg() >= 1 && b >= 3 {
-                    put([m, 0.0, 5.5], "it turns where it meets the read", -2.0, BONE);
+                    put([m, 0.0, -1.0], "it turns where it meets the read", 22.0, BONE);
                 }
                 if self.player.seg() == 0 && b >= 1 {
                     put([m, 0.0, 0.0], "never turns", 14.0, BONE);
@@ -462,6 +467,7 @@ impl Scene for Walk {
     }
     fn tiles(&mut self, _z: f64, _clock: f64, alpha: f64) -> Vec<Tile> {
         let id = 0x5300_0400 + self.kind.scene() as u64;
-        vec![self.player.tile(id, self.kind.origin(), alpha).0]
+        let o = self.kind.origin(self.player.seg());
+        vec![self.player.tile(id, o, alpha).0]
     }
 }

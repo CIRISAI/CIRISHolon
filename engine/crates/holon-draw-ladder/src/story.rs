@@ -234,7 +234,7 @@ pub static SCENES: [StoryScene; 15] = [
         credit: "Feynman",
         control: None,
         fine: &["The walk is the base kernel's own law (engine/kernel/SPEC.md section 4), run on the ladder's kernel tier at a hop of one with the read on every cell, bit for bit: a read mixes the two directions of travel at a cell. Mass as a reversal amplitude in one space dimension is Feynman's."],
-        home: (crate::scenes::frame::MASS_HOME, -FLAT, 0.5),
+        home: (crate::scenes::frame::MASS_HOME, -FLAT, 0.3),
     },
     StoryScene {
         n: 5,
@@ -421,7 +421,7 @@ pub static SCENES: [StoryScene; 15] = [
         credit: "Harari, Haut and Weyers",
         control: None,
         fine: &["ForcedThree.lean: a frame's hops total three cells, a step of three cells is a lattice three times finer, and each class of cells carries an exact copy of the walk (checked bit for bit on the kernel, gate G-L4). KEYSTONE-1: one read gives one of three a mass on 1,296 of 1,296 modes. The democratic mass matrix is Harari, Haut and Weyers's."],
-        home: (crate::scenes::frame::COPIES_HOME, -FLAT, 0.5),
+        home: (crate::scenes::frame::COPIES_HOME, -FLAT, 1.05),
     },
     StoryScene {
         n: 15,
@@ -439,7 +439,7 @@ pub static SCENES: [StoryScene; 15] = [
         credit: "",
         control: None,
         fine: &["ThirdShare.lean: one read on three copies gives each spread form a third, and the three make the whole (gate G-L5 on the kernel). THIRD-JOIN-1: with the charged heavy family's coupling at 1/sqrt 3 the tau's mass fixes tan beta at 49.26, and the top comes out at 173.27 GeV against the measured 172.57 +- 0.29. The top's mass leans gently on the coupling (the fixed point of Pendleton, Ross and Hill): couplings from 0.49 to 0.66 land within 3 %. OWED (campaign 130): why the charged pieces take a third."],
-        home: (crate::scenes::frame::SHARED_HOME, -FLAT, 0.5),
+        home: (crate::scenes::frame::SHARED_HOME, -FLAT, 1.05),
     },
 ];
 

@@ -28,7 +28,7 @@ pub const MEET_UNIT: i32 = -20;
 pub const SCENE: u8 = 3;
 
 /// The thing's arrow and the partner's at the start, and the read (`cos 2 chi`, `sin 2 chi`).
-pub const THING: [f64; 3] = [0.0, 0.8, 0.6];
+pub const THING: [f64; 3] = [0.0, 0.8, -0.6];
 pub const PARTNER: [f64; 3] = [0.0, 1.0, 0.0];
 pub const C2: f64 = 0.85;
 /// The thing's and the partner's own turn each frame, radians.
@@ -200,25 +200,26 @@ impl Scene for Meet {
             }
         };
         let arrow = 2.6;
-        put([xt - 0.8, 0.0, 1.0], "the thing", -40.0, 18.0, AMBER);
-        put([xt + 2.0, 0.0, 1.0], "a partner", 40.0, 18.0, SAGE);
+        let foot = xt + arrow * self.along();
+        put([xt, 0.0, 1.0], "the thing", -34.0, 30.0, AMBER);
+        put([xt + 1.0, 0.0, 1.0], "a partner", 46.0, 30.0, SAGE);
         if b >= 1 && self.met() {
-            put([0.0, 0.0, 1.0], "the read", 0.0, -34.0, BONE);
+            put([0.0, 0.0, 1.0], "the read", 0.0, -56.0, BONE);
         }
         if b >= 2 {
-            put([xt + arrow * self.along(), 0.0, 1.0], "the line", 0.0, 14.0, BONE);
+            put([xt - 1.5, 0.0, 1.0], "the line", -60.0, 54.0, BONE);
         }
         if b >= 3 {
-            put([xt + arrow * self.along(), 0.0, 1.0], "kept whole", 0.0, 32.0, AMBER);
+            put([foot, 0.0, 1.0], "kept whole", -30.0, 6.0, AMBER);
         }
         if (4..7).contains(&b) && self.across() > 0.05 {
-            put([xt + arrow * self.along(), 0.0, 1.0 + arrow * self.across()], "fades", 26.0, -10.0, AMBER);
+            put([foot, 0.0, 1.0 + arrow * self.across()], "fades", -40.0, -24.0, AMBER);
         }
         if b == 5 {
-            put([xt, 0.0, 1.0 + arrow], "paid back", 0.0, -40.0, AMBER);
+            put([xt, 0.0, 1.0 + arrow], "paid back", 0.0, -60.0, AMBER);
         }
         if b >= 7 {
-            put([xt + arrow * self.along(), 0.0, 1.0], "on the line, it lasts", 0.0, -40.0, AMBER);
+            put([foot, 0.0, 1.0], "on the line, it lasts", -20.0, -40.0, AMBER);
         }
         Overlay { marks: Vec::new(), labels }
     }

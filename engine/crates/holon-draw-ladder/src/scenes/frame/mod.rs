@@ -30,10 +30,10 @@ pub const FIRST_TOP: f64 = -33.9;
 /// (`-19.5 .. -18.8`), and scene 6 (`-18.8 .. -18.0`): the zoom's order is the order told.
 pub const GAP_TOP: f64 = -22.3;
 /// The zoom each of the four kernel scenes is held at: its picture's cells at a size a phone shows.
-pub const MEET_HOME: f64 = -21.68;
-pub const MASS_HOME: f64 = -21.0;
-pub const COPIES_HOME: f64 = -20.85;
-pub const SHARED_HOME: f64 = -19.9;
+pub const MEET_HOME: f64 = -21.9;
+pub const MASS_HOME: f64 = -21.45;
+pub const COPIES_HOME: f64 = -20.4;
+pub const SHARED_HOME: f64 = -20.15;
 
 /// Scenes 1, 13 (the first frame), 2, 3 (what a read does), 4 (what mass is), 14 (three copies), 15 (one read, shared), 5 (something not nothing), and 6 (36-well beat).
 pub fn story() -> Vec<Box<dyn Scene>> {

@@ -70,11 +70,19 @@ L2IN void l2_trap(Ctx &c, int code) {
 #include <string.h>
 L2IN double l2_f64_of(uint64_t b) { double r; memcpy(&r, &b, 8); return r; }
 L2IN uint64_t l2_bits_of(double x) { uint64_t r; memcpy(&r, &x, 8); return r; }
-L2IN double l2_add(double a, double b) { return a + b; }
-L2IN double l2_sub(double a, double b) { return a - b; }
-L2IN double l2_mul(double a, double b) { return a * b; }
-L2IN double l2_div(double a, double b) { return a / b; }
-L2IN double l2_sqrt(double a) { return __builtin_sqrt(a); }
+#ifdef H5_COUNT
+// the operation count (G-W6 part (a)'s bar, HAND5_AMEND2): every rounded f64 operation and the largest |result|
+static unsigned long long h5_nops = 0;
+static double h5_maxabs = 0.0;
+L2IN double h5_cnt(double r) { h5_nops++; const double a = r < 0 ? -r : r; if (a > h5_maxabs) h5_maxabs = a; return r; }
+#else
+#define h5_cnt(r) (r)
+#endif
+L2IN double l2_add(double a, double b) { return h5_cnt(a + b); }
+L2IN double l2_sub(double a, double b) { return h5_cnt(a - b); }
+L2IN double l2_mul(double a, double b) { return h5_cnt(a * b); }
+L2IN double l2_div(double a, double b) { return h5_cnt(a / b); }
+L2IN double l2_sqrt(double a) { return h5_cnt(__builtin_sqrt(a)); }
 L2IN double l2_rni(double a) { return __builtin_nearbyint(a); }
 L2IN double l2_rmi(double a) { return __builtin_floor(a); }
 L2IN double l2_rpi(double a) { return __builtin_ceil(a); }

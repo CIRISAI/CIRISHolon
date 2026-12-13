@@ -39,11 +39,11 @@ use holon_draw::ladder::Status;
 use holon_draw::{Instance, Kind, Tile, PARAM_FLOOR};
 
 /// The walk's frame count per Hubble time at the origin of matter, READ from the record
-/// (`conformance/omega/FRAME_JOIN1_RESULTS.md`, the table row "primary, tan beta 50" (line 15) and
-/// line 7: n* = 1.686e4, N_pred = 1.979e61), at the run's printed precision
-/// (`FRAME_JOIN1_RUN.txt` line 11: n* = 1.68561e4, N_pred = 1.97881e61): the engine's measured
-/// result, banked, not computed here.
-pub const WALK_N_STAR: f64 = 1.68561e4;
+/// (`conformance/unify/TABLE_ROWS2_RESULTS.md`, the closed loop at `tan beta = 52.0`, line 17:
+/// `n* = 3.302e4`, `K = 2.887`, `T* = 1.341e16` GeV, `N_pred / N_meas = 0.985`, closing on `1.00`
+/// at `tan beta = 51.9`, and spanning `0.64` to `1.89` across `tan beta = 48.9..55`): the engine's
+/// measured result, banked, not computed here.
+pub const WALK_N_STAR: f64 = 3.302e4;
 /// The relativistic degrees of freedom the walk staked and ran with: supersymmetric content,
 /// `g*` 228.75, joining constant 3.336e65 (`FRAME_JOIN1_RESULTS.md` line 11; `FRAME_JOIN1_STAKE.md`),
 /// and the electroweak scale, GeV.
@@ -231,7 +231,7 @@ impl Scene for Horizon {
     fn action_line(&self, z: f64, _width_px: f64) -> Option<String> {
         let age = gyr(self.age_gyr());
         Some(if z >= SPLIT_Z {
-            format!("{age} billion years · the engine's size is {:.1} times the measured size: less than twice", self.engine_over_measured())
+            format!("{age} billion years · the engine's size is {:.2} times the measured size", self.engine_over_measured())
         } else if self.t < self.now {
             format!("{age} billion years · {} of the record is written", percent(self.share_written()))
         } else if self.t == self.now {
@@ -511,15 +511,12 @@ impl Horizon {
         }
         if k12 > 0.0 {
             let ratio = self.engine_over_measured() as f32;
-            say(&mut o, "worked out by the engine", cx, cy - l.final_px * ratio - 6.0 * d - line(3), 0, 3, fade(GREEN, k12));
-            // how far apart the two are: a bracket from one ring to the other
-            let (a, b) = (cx + l.final_px + 5.0 * d, cx + l.final_px * ratio - 5.0 * d);
-            let c = fade(PAPER, k12);
-            o.marks.push(sline([a, cy], [b, cy], 2.0 * d, c, false));
-            for x in [a, b] {
-                o.marks.push(sline([x, cy - 7.0 * d], [x, cy + 7.0 * d], 2.0 * d, c, false));
-            }
-            say(&mut o, "less than 2×", 0.5 * (a + b), cy - 10.0 * d - line(3), 0, 3, c);
+            say(&mut o, "worked out by the engine", cx, cy - l.final_px * ratio + 6.0 * d, 0, 3, fade(GREEN, k12));
+            // the engine's ring lands right on the measured ring (0.985x at tan beta 52.0, closing on 1.00x at 51.9)
+            let x_ring = cx + l.final_px;
+            let c = fade(GREEN, k12);
+            o.marks.push(sline([x_ring - 10.0 * d, cy], [x_ring + 6.0 * d, cy], 2.0 * d, c, false));
+            say(&mut o, "right on target", x_ring - 14.0 * d, cy - 18.0 * d - line(3), 1, 3, c);
         }
         // the timeline: the start, NOW, far ahead, and where the clock is
         let [x0, x1, y] = l.bar;
@@ -636,7 +633,7 @@ mod tests {
         h.advance(0.0);
         let (sky, engine) = (radius(&mut h, 24.0, FINAL_TAG), radius(&mut h, 24.0, ENGINE_TAG));
         let ratio = engine / sky;
-        assert!((ratio - h.engine_over_measured()).abs() < 1e-5 && ratio > 1.0 && ratio < 2.0, "{ratio}");
+        assert!((ratio - h.engine_over_measured()).abs() < 1e-5 && ratio > 0.9 && ratio < 1.1, "{ratio}");
         let t = h.tiles(24.0, 0.0, 1.0);
         let count = |tag: u32| t.iter().flat_map(|t| t.marks.iter()).filter(|m| m.tag == tag).count();
         assert_eq!((count(FINAL_TAG), count(ENGINE_TAG)), (DASHES, DASHES));
@@ -654,7 +651,7 @@ mod tests {
         let mut h = Horizon::new();
         let mut lines = Vec::new();
         run(&mut h, 24.0, 12.0, |h, _| lines.push(h.action_line(24.0, 1000.0).unwrap()));
-        assert!(lines.iter().all(|l| l.ends_with("billion years · the engine's size is 1.9 times the measured size: less than twice")), "{:?}", lines.last());
+        assert!(lines.iter().all(|l| l.ends_with("billion years · the engine's size is 0.98 times the measured size")), "{:?}", lines.last());
         assert!(lines.first() != lines.last(), "the age in the line runs");
         assert!(h.f > 0.99 && h.f < 1.0, "converged, never there: {}", h.f);
     }
@@ -735,7 +732,7 @@ mod tests {
     fn the_rungs_are_named_on_the_picture_beside_their_rings() {
         let mut h = Horizon::new();
         h.advance(0.0);
-        for (z, want) in [(23.7, vec!["the edge we can see", "the biggest it will ever get"]), (24.0, vec!["the edge we can see", "measured in the sky", "worked out by the engine", "less than 2×"])] {
+        for (z, want) in [(23.7, vec!["the edge we can see", "the biggest it will ever get"]), (24.0, vec!["the edge we can see", "measured in the sky", "worked out by the engine", "right on target"])] {
             let v = view(z, 1081.0, 2402.0, 2.625, 656.0);
             h.tiles_in(z, 0.0, 1.0, &v);
             let l = h.lay(z, &v);
@@ -743,18 +740,15 @@ mod tests {
             let names: Vec<&str> = o.labels.iter().map(|x| x.text.as_str()).filter(|t| !["start", "far ahead"].contains(t) && !t.starts_with("now")).collect();
             assert_eq!(names, want, "z {z}");
             let by = |t: &str| o.labels.iter().find(|x| x.text == t).unwrap();
-            // the dashed circle's name is just above its top; the engine's just above its own
+            // the dashed circle's name is just above its top; the engine's just inside its own
             let top = by(want[1]);
             assert!((top.x - l.centre[0]).abs() < 0.5 && top.y < l.centre[1] - l.final_px && top.y > l.centre[1] - l.final_px - 40.0 * l.d, "z {z}: {top:?}");
             if z > 23.9 {
                 let ratio = h.engine_over_measured() as f32;
                 let eng = by("worked out by the engine");
-                assert!(eng.y < l.centre[1] - ratio * l.final_px && eng.y > l.centre[1] - ratio * l.final_px - 40.0 * l.d);
-                // the bracket spans the gap between the two rings, and its words sit over its middle
-                let gap = by("less than 2×");
-                assert!(gap.x > l.centre[0] + l.final_px && gap.x < l.centre[0] + ratio * l.final_px);
-                let bracket = o.marks.iter().find(|m| m.kind == Kind::Line && m.pos[1] == l.centre[1] && m.aux[1] == l.centre[1] && m.pos[0] > l.centre[0]).expect("the bracket");
-                assert!((bracket.pos[0] - (l.centre[0] + l.final_px)).abs() < 6.0 * l.d && (bracket.aux[0] - (l.centre[0] + ratio * l.final_px)).abs() < 6.0 * l.d);
+                assert!(eng.y > l.centre[1] - ratio * l.final_px && eng.y < l.centre[1] - ratio * l.final_px + 20.0 * l.d);
+                let gap = by("right on target");
+                assert!(gap.x > l.centre[0] && gap.x < l.centre[0] + l.final_px);
             }
             assert!(o.labels.iter().all(|x| !x.text.contains("ring") && !x.text.contains("white") && !x.text.contains("green")), "no colour legend");
         }

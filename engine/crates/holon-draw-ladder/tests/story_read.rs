@@ -225,10 +225,10 @@ fn the_scene_is_told_as_scene_3_at_its_home_and_cycles_on_rails() {
     assert_eq!(l.story_at(home.0), Some(3));
     let i = (0..l.story_len()).find(|&i| l.story_home(i).0 == 3).expect("scene 3 is told");
     assert_eq!(l.story_home(i - 1).0, 2);
-    assert_eq!(l.story_home(i + 1).0, 6);
+    assert_eq!(l.story_home(i + 1).0, 4);
     let r = l.rungs.iter().position(|r| r.name == "what a read does").unwrap();
     assert_eq!(l.rungs[r - 1].name, "the counted gap");
-    assert_eq!(l.rungs[r + 1].name, "the three phase beat");
+    assert_eq!(l.rungs[r + 1].name, "what mass is");
     // the three phases on the clock, and the live line changes across them
     l.story_begin(i);
     let mut lines = Vec::new();

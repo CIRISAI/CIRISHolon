@@ -90,6 +90,12 @@ marks digests and mark counts are equal; frames 1 to 12 equal `engine/kernel/pin
 `marks()` returns equals `w3_marks_digest`; every record is a valid mark, Boxes then the holon
 Sphere. `--plant` puts one copy a frame ahead and the check fails.
 
+The page pulls the copies apart and puts them together by moving only each tile's origin:
+apart, copy `r` sits a further `(r - 1) * 26` half-cells along `(1, 1, 1)`; together, `2r / 3`.
+Together, the kernel's middle layer is drawn at full fade and the rest faint, through the
+tiles' settings, so the interleaved layer shows its three colours. A second view looks along
+`(1, 1, 1)`.
+
 Here the drawing engine consolidates the three lists into one picture. A consolidator kernel,
 one module that writes the one fine lattice and carries the read between the copies, is the
 next tier, and it is not built.

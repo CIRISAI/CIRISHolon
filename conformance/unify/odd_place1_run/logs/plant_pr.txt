@@ -1,0 +1,2 @@
+plant PR (Gamma_b one strength round): Gamma_O / Gamma_b at strengths 3/4, 1/2, 1/4 = 1.762902, 2.237812, 0.253483
+plant PR (Gamma_b one strength round): R-MIXED

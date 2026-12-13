@@ -1,0 +1,17 @@
+br3ref pin: 1296 modes, 7776 requests
+br3ref zero: 1296 modes, 23328 requests
+br3ref zero: 1296 modes, 7776 requests
+grace-sched: 185432-e71562 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs pin.req /home/emoore/CIRI
+mr1_run: 7776 of 7776 records answered
+grace-sched: 190228-b7cdcb running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs zero.req /home/emoore/CIR
+mr1_run: 23328 of 23328 records answered
+grace-sched: 192251-364c26 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs zerop.req /home/emoore/CI
+mr1_run: 7776 of 7776 records answered
+G-ZERO (i): (1.194707e-1, <= z_R, <= z_R) on 1296 of 1296 modes; Gamma_1 in [1.194707e-1, 1.194707e-1]; largest |a(h)| of the other two classes 4.579e-13 (z_R 1.364e-11)
+printed beside: the weight of AS1's psi_0 on sector 3 after 512 beats (h = 2/512), over the modes: 0.500000 to 0.500000
+G-ZERO (ii): the sector starts B_1 .. B_5 keep their weight, |ln F(512)| <= z_W 5.457e-12, on 3888 of 3888 mode-strengths (19440 starts); largest 2.567e-13
+Gamma_b(3/4) = 2.468601e-1 (median of 1296 modes; 2.468601e-1 to 2.468601e-1)
+Gamma_b(1/2) = 1.400305e-1 (median of 1296 modes; 1.400305e-1 to 1.400305e-1)
+Gamma_b(1/4) = 6.257473e-2 (median of 1296 modes; 6.257473e-2 to 6.257473e-2)
+plant P1 (the diluted read, strength 1/2): part (ii) fails on 1296 of 1296 modes; largest |ln F(512)| 6.924e-1
+G-ZERO GREEN; plant P1 CONVICTED

@@ -487,12 +487,65 @@ The sources are opened in
   frame moves the front three cells along colour's axis, one for each direction; a step of three cells is a lattice
   three times finer (the frame at mode `3k` is the driven frame at three); and on that walk each class of sites
   carries an exact copy of the walk. The keystone's factor three is the walk's own.
+  **BREAK-RANK-ONE-3 is frozen** (2026-12-11, `conformance/unify/BREAK_RANK_ONE3_STAKE.md` at `d90bde34`, branch
+  `unify/break-rank-one3`; its referee stage `br3ref.rs` on `kernel/s1x-br3`; its one review and the response in
+  `conformance/unify/break_rank_one3_prefreeze/`): a turn of the walk off three, step 10's own object, and the
+  masses it gives the light copies. On paper a contact that kicks is diagonal in position and keeps the sectors at
+  every order, so the one thing that moves weight between them is a hop that is not a multiple of three
+  half-cells. The review found that the block's diagonal holds six copies (`q = 2 pi j / 3`, `j = 0 .. 5`), and the
+  stake is written on the six: a turn splits them in a straight line, and the form gives the five light ones masses
+  within `0.785` to `1` of one another, second order in the turn over the read's rate. Lines Q (the order in the
+  read), S (the order in the turn) and F (the light copies against one another), read at strengths `3/4`, `1/2` and
+  `1/4` on lane R's kernel. **The read is in and the stake is met on all three lines: Q-FROZEN, S-SECOND and F-FORM**
+  (`BREAK_RANK_ONE3_RESULTS.md`; amendments 1 and 2; every gate green, 9 of 9 plants convicted). A light copy's mass
+  goes as one over the read's rate (`q = -1.0820`, 378 of 378 modes) and is second order in the turn (`p = 1.9762`);
+  the five light copies lie within `0.791` of one another (1,674 of 1,674 mode-rungs within `3f` of the form). One
+  turn gives one heavy and one light scale. On the box of 12 a turn along one direction splits 432 of the 1,296
+  modes and leaves 864 exactly unsplit (amendment 2). Owed: the second light scale, 131's next stake; the heavy
+  copy's half on the unread sector against KEYSTONE-1's count, the research lead's.
+  **ODD-PLACE-1 is read** (2026-12-11, `conformance/unify/ODD_PLACE1_RESULTS.md`, stake frozen at `7f1408f8`, branch
+  `unify/break-rank-one3`): every gate green and 5 of 5 plants convicted on the box of 12. The half of the class
+  vector the front's read leaves alone is the half a half-step off the front; a read that rides the front wears the
+  same half at the odd place and keeps the other at `0.500000000000` on 1,296 of 1,296 modes; a read a half-step
+  off the front wears the other half at the same rate to the bit; with both read the class rate is `2.007228` times
+  the keystone's and the other two classes stay at zero. Line R fired R-SAME (`1.000000` at three strengths; the
+  forecast was R-FASTER, read `1.036` on the box of 9). The count is proved in `lean/CIRISHolon/SixCopies.lean`.
+  **MIRROR-1 is read** (2026-12-11, `conformance/unify/MIRROR1_RESULTS.md`, stake frozen at `7c3a978c` after its
+  one review, branch `unify/break-rank-one3`): every gate green and 8 of 8 plants convicted on the box of 21, 108
+  mirror modes. The turned step reaches across cells, so it is built on a branch; centred on the middle copy, the
+  read reaches exactly 2 of the 5 light copies directly, the mirror's odd pair, at 108 of 108 modes: order `1.998`
+  and `1.997` in the turn, `1.093` and `1.094` in the read, the second at 4 times the first. Two of the other three
+  are fourth order in the turn (`3.837`, `3.906`) and fall as the read grows; the start that carries the copy with
+  no partner sits between (`2.629`). On BREAK-RANK-ONE-3's branch no copy is reached directly. Lines: O-PAIR
+  (forecast, met), V-PART (forecast V-FOURTH), B-NONE (forecast, met). Which law the light copies take is set by
+  the branch, and the branch is the hand's (44, 133). `lean/CIRISHolon/MirrorKeeps.lean` (15 theorems) proves what
+  an exact mirror keeps, and `lean/CIRISHolon/MirrorSpin.lean` (11 theorems) the spin's part: the read reaches an
+  odd pair by the difference of its two spin vectors, and the second pair is worn at 4 times the first.
+  **The branch is derived for a turn that keeps the walk's half-turns of space** (`conformance/unify/TURN_BRANCH.md`,
+  `lean/CIRISHolon/TurnBranch.lean`, 11 theorems): the beat keeps the half-turn of space about each axis at every
+  mode, to the bit; a half-turn sends copy `c` to copy `-c`; only the 2 centred windows are odd, and the window
+  `0 .. 5` is not; the edge copy is its own mirror image. Owed: that the hand keeps the half-turns (44, 133), and
+  what the edge copy takes. In sectors the mirror keeps the heavy class and exchanges the two light classes at
+  each parity, so the odd pair is the difference of the two light families and the even vectors their sum
+  (`lean/CIRISHolon/MirrorFamilies.lean`, 8 theorems). The sizes of the two laws are derived
+  (`conformance/unify/SIX_SPIN_FORM.md`, `lean/CIRISHolon/SixSpin.lean`, 7 theorems): the read on the plane has
+  rank two, the kept branch alone gives the odd pair's measured rate within `8.3e-5` at 216 of 216, and the levels
+  of one 6 by 6 form, the six copies with their spin, give the measured rate of every light start at a median
+  within `0.04 %` at the smallest turn (`0.98681` to `1.01509` over the 5 runs). Next line: the form's levels at
+  the size of turn the hand gives (44), against the measured mass ratios, with the mixing (135).
 - **135. The quark mixing.** The frame has no free parameter, so the mixing angles and the CP phase of the quarks
   are owed as a derivation; nothing on the record computes them. At rank one, up and down are aligned because it is
   the same read, so the mixing is zero until rank one is broken: the mixing is a property of the breaking, read
   differently by up and down. Deliverable: for each breaking that campaign 131 reads, the up and down mass matrices
   on the tripled walk and the mixing matrix between them, staked before the run against the measured angles
   (`0.2250`, `0.0418`, `0.0037`) and phase. It follows campaign 131's first read.
+  Its kill condition on the strong angle is met by a theorem (2026-12-12, `conformance/unify/STRONG_CP_KEPT.md`,
+  `lean/CIRISHolon/StrongCP.lean`, 16 theorems, branch `unify/break-rank-one3`): for every walk, every read that
+  keeps the whole, every set of states and every number of beats, what the read takes is a Hermitian non-negative
+  form, so `arg det(M_u M_d) = 0` whatever breaks rank one, and such a form holds a mixing phase no turn of the
+  states' phases removes (the triple product `1 + i` on three states). Convergent with Beg and Tsao, Mohapatra and
+  Senjanovic, Babu and Mohapatra, Nelson, Barr. The research lead ruled the strong CP row derived on 2026-12-12 (the
+  fair table is 14 of 18). Owed here: the size of that phase on the walk's own up and down forms.
 - **136. The remaining rows of the fair table.** Each row of `STEELMAN.md`'s comparison that is not yet derived for
   the frame is owed as a derivation with a record behind it: dark matter (what it is and its amount, against the
   measured dark-to-baryon ratio `5.36`), the size of the matter excess, the neutrino mass values, the two measured

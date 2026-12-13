@@ -1,0 +1,7 @@
+o_1: order in the turn, mode by mode: median 2.010 (1.964 to 2.011); order in the read: median 1.089 (0.959 to 1.108)
+o_2: order in the turn, mode by mode: median 2.006 (1.970 to 2.011); order in the read: median 1.089 (0.959 to 1.108)
+e_1: order in the turn, mode by mode: median 3.937 (2.280 to 3.965); order in the read: median -0.524 (-1.084 to 0.633)
+e_2: order in the turn, mode by mode: median 3.929 (3.646 to 3.955); order in the read: median -0.986 (-1.081 to -0.832)
+e_3: order in the turn, mode by mode: median 3.797 (3.004 to 3.977); order in the read: median -0.317 (-1.092 to -0.181)
+odd pair, summed: order in the turn median 2.007 (1.969 to 2.010); in the read 1.089 (0.959 to 1.108)
+even three, summed: order in the turn median 3.353 (2.418 to 3.524); in the read -0.410 (-0.679 to 0.468)

@@ -1,0 +1,35 @@
+table Y0, turn 0.0009765625, strength 0.5
+z_1: nearest light root / measured: min 0.9927 median 1.00092 max 1.0263; within 1 %: 99 of 108; within 10 %: 108 of 108
+z_2: nearest light root / measured: min 0.9976 median 1.00072 max 1.0139; within 1 %: 99 of 108; within 10 %: 108 of 108
+z_3: nearest light root / measured: min 0.9973 median 1.00122 max 1.0034; within 1 %: 108 of 108; within 10 %: 108 of 108
+z_4: nearest light root / measured: min 0.9721 median 1.00065 max 1.0102; within 1 %: 90 of 108; within 10 %: 108 of 108
+z_5: nearest light root / measured: min 0.9333 median 1.00010 max 1.0158; within 1 %: 90 of 108; within 10 %: 108 of 108
+heavy root's rate / (-ln F_b(1)): min 1.18975 median 1.20574 max 1.24515
+table Y1, turn 0.001953125, strength 0.5
+z_1: nearest light root / measured: min 0.9964 median 1.00758 max 1.0296; within 1 %: 90 of 108; within 10 %: 108 of 108
+z_2: nearest light root / measured: min 0.9982 median 1.00650 max 1.0098; within 1 %: 108 of 108; within 10 %: 108 of 108
+z_3: nearest light root / measured: min 0.9981 median 1.00701 max 1.0127; within 1 %: 72 of 108; within 10 %: 108 of 108
+z_4: nearest light root / measured: min 0.9721 median 1.00872 max 1.0149; within 1 %: 54 of 108; within 10 %: 108 of 108
+z_5: nearest light root / measured: min 0.9327 median 1.00514 max 1.0200; within 1 %: 54 of 108; within 10 %: 108 of 108
+heavy root's rate / (-ln F_b(1)): min 1.18975 median 1.20255 max 1.24824
+table Y2, turn 0.00390625, strength 0.5
+z_1: nearest light root / measured: min 0.9788 median 1.04129 max 1.0434; within 1 %: 18 of 108; within 10 %: 108 of 108
+z_2: nearest light root / measured: min 1.0056 median 1.05899 max 1.0815; within 1 %: 18 of 108; within 10 %: 108 of 108
+z_3: nearest light root / measured: min 1.0064 median 1.05218 max 1.0703; within 1 %: 27 of 108; within 10 %: 108 of 108
+z_4: nearest light root / measured: min 0.9820 median 1.03774 max 1.0573; within 1 %: 18 of 108; within 10 %: 108 of 108
+z_5: nearest light root / measured: min 0.9412 median 1.03186 max 1.0517; within 1 %: 18 of 108; within 10 %: 108 of 108
+heavy root's rate / (-ln F_b(1)): min 1.17777 median 1.20089 max 1.24569
+table Y34, turn 0.001953125, strength 0.75
+z_1: nearest light root / measured: min 0.9776 median 1.00601 max 1.0691; within 1 %: 81 of 108; within 10 %: 108 of 108
+z_2: nearest light root / measured: min 0.9946 median 1.00732 max 1.0106; within 1 %: 90 of 108; within 10 %: 108 of 108
+z_3: nearest light root / measured: min 0.9870 median 1.00954 max 1.0159; within 1 %: 54 of 108; within 10 %: 108 of 108
+z_4: nearest light root / measured: min 0.9247 median 1.00688 max 1.0418; within 1 %: 54 of 108; within 10 %: 108 of 108
+z_5: nearest light root / measured: min 0.8405 median 1.00445 max 1.0633; within 1 %: 63 of 108; within 10 %: 99 of 108
+heavy root's rate / (-ln F_b(1)): min 1.22009 median 1.33378 max 1.47847
+table Y14, turn 0.001953125, strength 0.25
+z_1: nearest light root / measured: min 1.0086 median 1.02491 max 1.0300; within 1 %: 9 of 108; within 10 %: 108 of 108
+z_2: nearest light root / measured: min 1.0080 median 1.02002 max 1.0290; within 1 %: 9 of 108; within 10 %: 108 of 108
+z_3: nearest light root / measured: min 1.0056 median 1.01852 max 1.0325; within 1 %: 18 of 108; within 10 %: 108 of 108
+z_4: nearest light root / measured: min 0.9984 median 1.01819 max 1.0351; within 1 %: 18 of 108; within 10 %: 108 of 108
+z_5: nearest light root / measured: min 0.9878 median 1.01677 max 1.0313; within 1 %: 27 of 108; within 10 %: 108 of 108
+heavy root's rate / (-ln F_b(1)): min 1.10257 median 1.11325 max 1.12080

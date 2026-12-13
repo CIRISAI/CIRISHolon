@@ -1,0 +1,13 @@
+grace-sched: 224149-56b9bd running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/mirror1_run/../break_rank_one1_run/tools/mr1_run.mjs C1.req /home/emoore/CIRISHolo
+mr1_run: 648 of 648 records answered
+grace-sched: 224258-0b1b04 queued: holon:c131 mirror1 referee, kernel mode (G-BITS), peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 224258-0b1b04 running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-br3/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-mirror1/BT.req /home/emoore/CIRISHolon/.claude/data-mirror1/BT.ref.tab 
+br1ref answer kernel: 96 requests
+grace-sched: 224258-0b1b04 done: rc 0, 2 s, need 0 GB (memory.peak 0, estimate 1.5)
+grace-sched: 224301-63cfad queued: holon:c131 mirror1 referee, kernel mode (plant P4), peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 224301-63cfad running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-br3/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-mirror1/P4.req /home/emoore/CIRISHolon/.claude/data-mirror1/P4.ref.tab 
+br1ref answer kernel: 96 requests
+grace-sched: 224301-63cfad done: rc 0, 2 s, need 0 GB (memory.peak 0, estimate 1.5)
+G-BITS: 96 of 96 referee series equal lane R's bit for bit
+plant P4 (the turn moved by 1e-9 in the referee's copy): 96 of 96 series differ from lane R's
+G-BITS GREEN; plant P4 CONVICTED

@@ -1,0 +1,15 @@
+box 8, 512 modes, 2 half-turns each, turn 0.01 along direction 0
+(1) unturned beat against its half-turned image: largest difference 0.00e+0
+(2) centred copies c = -2 .. 2: copy c against copy -c of the half-turned mode: largest difference 1.33e-14
+(3) the edge copy, +3 against +3 of the half-turned mode (its own mirror place): median difference 3.748e-1, largest 1.072e+0
+(4) window 0 .. 5: copy 2 against copy 4 of the half-turned mode: median difference 3.748e-1, largest 1.072e+0
+box 15, 3375 modes, 2 half-turns each, turn 0.003 along direction 0
+(1) unturned beat against its half-turned image: largest difference 0.00e+0
+(2) centred copies c = -2 .. 2: copy c against copy -c of the half-turned mode: largest difference 1.63e-14
+(3) the edge copy, +3 against +3 of the half-turned mode (its own mirror place): median difference 9.981e-2, largest 3.377e-1
+(4) window 0 .. 5: copy 2 against copy 4 of the half-turned mode: median difference 9.989e-2, largest 3.377e-1
+box 21, 9261 modes, 2 half-turns each, turn 0.001953125 along direction 0
+(1) unturned beat against its half-turned image: largest difference 0.00e+0
+(2) centred copies c = -2 .. 2: copy c against copy -c of the half-turned mode: largest difference 1.65e-14
+(3) the edge copy, +3 against +3 of the half-turned mode (its own mirror place): median difference 6.664e-2, largest 2.204e-1
+(4) window 0 .. 5: copy 2 against copy 4 of the half-turned mode: median difference 6.644e-2, largest 2.204e-1

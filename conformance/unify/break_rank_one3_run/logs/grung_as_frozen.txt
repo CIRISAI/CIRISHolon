@@ -1,0 +1,14 @@
+br3ref rungs: L 12, Gamma_b 1.400305124e-1, 1296 modes; eps_* = 1.000000000e-1 (bits 3fb999999999923c)
+rung 0 eps 1.000000000e-1 bits 3fb999999999923c median x 5.549905546e-15 target 3.906250000e-3
+rung 1 eps 2.000000000e-1 bits 3fc999999999923c median x 5.092320066e-15 target 7.812500000e-3
+rung 2 eps 4.000000000e-1 bits 3fd999999999923c median x 5.391336816e-15 target 1.562500000e-2
+rung 3 eps 8.000000000e-1 bits 3fe999999999923c median x 5.369038088e-15 target 3.125000000e-2
+rung 6 eps 6.400000000e0 bits 401999999999923c median x 5.391336816e-15 target 2.500000000e-1
+rung 8 eps 2.560000000e1 bits 403999999999923c median x 5.554860818e-15 target 1.000000000e0
+rung 0: median x 5.549906e-15 against 3.906250e-3 (off by 1.00e+0, bar 3f = 0.125)
+rung 1: median x 5.092320e-15 against 7.812500e-3 (off by 1.00e+0, bar 3f = 0.125)
+rung 2: median x 5.391337e-15 against 1.562500e-2 (off by 1.00e+0, bar 3f = 0.125)
+rung 3: median x 5.369038e-15 against 3.125000e-2 (off by 1.00e+0, bar 3f = 0.125)
+rung 6: median x 5.391337e-15 against 2.500000e-1 (reported beside)
+rung 8: median x 5.554861e-15 against 1.000000e+0 (reported beside)
+G-RUNG RED: 0 of 4 staked rungs; plant P6 (eps_* doubled) fails 4 of 4: CONVICTED

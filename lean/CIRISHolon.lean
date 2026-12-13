@@ -46,6 +46,8 @@ import CIRISHolon.Forced
 import CIRISHolon.Read
 import CIRISHolon.ReadAny
 import CIRISHolon.OneClass
+import CIRISHolon.SixCopies
+import CIRISHolon.StrongCP
 import CIRISHolon.Ripples
 import CIRISHolon.ReadEdges
 import CIRISHolon.Antiparticle

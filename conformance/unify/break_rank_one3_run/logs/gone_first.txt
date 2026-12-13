@@ -1,0 +1,52 @@
+grace-sched: 195920-fa90bc running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs R0.req /home/emoore/CIRIS
+mr1_run: 2592 of 2592 records answered
+grace-sched: 200033-b9566c running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs R1.req /home/emoore/CIRIS
+mr1_run: 2592 of 2592 records answered
+grace-sched: 200144-ccc74c running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs R3.req /home/emoore/CIRIS
+mr1_run: 2592 of 2592 records answered
+grace-sched: 200353-64e007 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs Q34.req /home/emoore/CIRI
+mr1_run: 2592 of 2592 records answered
+grace-sched: 200651-5fd4ee running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs Q14.req /home/emoore/CIRI
+mr1_run: 2592 of 2592 records answered
+grace-sched: 200936-b4e6db running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs X6.req /home/emoore/CIRIS
+mr1_run: 192 of 192 records answered
+grace-sched: 200946-1cb904 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs X8.req /home/emoore/CIRIS
+mr1_run: 192 of 192 records answered
+file:///home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/tools/br3_host.mjs:117
+  console.log(DRAW.filter((m) => { const x = Math.abs(r.get(m).D) / g; return x >= XLO && x <= XHI; }).slice(0, 16).join(','));
+                                                              ^
+
+TypeError: Cannot read properties of undefined (reading 'D')
+    at file:///home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/tools/br3_host.mjs:117:63
+    at Array.filter (<anonymous>)
+    at file:///home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/tools/br3_host.mjs:117:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v20.20.2
+plant P4's modes: 
+
+thread 'main' (894712) panicked at crates/holon-kernel-ref/examples/br3ref.rs:354:64:
+called `Result::unwrap()` on an `Err` value: ParseIntError { kind: Empty }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+grace-sched: 200954-d3cac4 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one3_run/../break_rank_one1_run/tools/mr1_run.mjs P4.req /home/emoore/CIRIS
+    at file:///home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/break_rank_one1_run/tools/mr1_run.mjs:101:17
+G-ONE-EXP R0: 432 of 432 modes in range are one rate on all 5 light starts (the two halves of the window within 3f = 0.125); 0 are not and are left out; 0 modes outside x in [1/512, 1/16]; among the included the halves differ by 1.82e-3 at the median, 1.31e-2 at most
+G-ONE-EXP R1: 432 of 432 modes in range are one rate on all 5 light starts (the two halves of the window within 3f = 0.125); 0 are not and are left out; 0 modes outside x in [1/512, 1/16]; among the included the halves differ by 6.81e-3 at the median, 1.65e-2 at most
+G-ONE-EXP R2: 432 of 432 modes in range are one rate on all 5 light starts (the two halves of the window within 3f = 0.125); 0 are not and are left out; 0 modes outside x in [1/512, 1/16]; among the included the halves differ by 1.82e-2 at the median, 6.14e-2 at most
+G-ONE-EXP R3: 378 of 378 modes in range are one rate on all 5 light starts (the two halves of the window within 3f = 0.125); 0 are not and are left out; 54 modes outside x in [1/512, 1/16]; among the included the halves differ by 1.65e-2 at the median, 1.93e-2 at most
+G-ONE-EXP Q34: 432 of 432 modes in range are one rate on all 5 light starts (the two halves of the window within 3f = 0.125); 0 are not and are left out; 0 modes outside x in [1/512, 1/16]; among the included the halves differ by 9.07e-3 at the median, 3.19e-2 at most
+G-ONE-EXP Q14: 378 of 432 modes in range are one rate on all 5 light starts (the two halves of the window within 3f = 0.125); 54 are not and are left out; 0 modes outside x in [1/512, 1/16]; among the included the halves differ by 4.04e-2 at the median, 4.04e-2 at most
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+[Error: ENOENT: no such file or directory, open '/home/emoore/CIRISHolon/.claude/data-br3/P4.tab'] {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/home/emoore/CIRISHolon/.claude/data-br3/P4.tab'
+}
+
+Node.js v20.20.2

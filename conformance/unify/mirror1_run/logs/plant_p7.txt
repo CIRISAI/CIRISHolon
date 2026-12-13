@@ -1,0 +1,12 @@
+G-ONE o_1: read at 108 of 108 modes
+G-ONE o_2: read at 108 of 108 modes
+G-ONE e_1: read at 108 of 108 modes
+G-ONE e_2: read at 108 of 108 modes
+G-ONE e_3: read at 108 of 108 modes
+G-ONE z_1: read at 108 of 108 modes
+G-ONE z_2: read at 108 of 108 modes
+G-ONE z_3: read at 108 of 108 modes
+G-ONE z_4: read at 108 of 108 modes
+G-ONE z_5: read at 108 of 108 modes
+G-ONE GREEN: 10 of 10 light starts are read at more than half of the 108 modes
+plant P7 (the turns' labels squared): line V gives V-NONE (0 fourth starts) against V-PART; e_1's median p 1.314 against 2.629: CONVICTED

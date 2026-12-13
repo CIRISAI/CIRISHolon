@@ -1,0 +1,6 @@
+e_1: order in the turn, mode by mode: median 3.128 (2.891 to 3.874); order in the read: median -0.259 (-1.045 to -0.019)
+e_2: order in the turn, mode by mode: median 3.492 (2.969 to 3.833); order in the read: median -0.570 (-1.022 to -0.113)
+e_3: order in the turn, mode by mode: median 3.642 (2.790 to 3.781); order in the read: median -0.758 (-0.968 to 0.086)
+e_4: order in the turn, mode by mode: median 3.662 (2.561 to 3.807); order in the read: median -0.810 (-0.975 to 0.359)
+e_5: order in the turn, mode by mode: median 3.711 (2.250 to 3.871); order in the read: median -0.486 (-1.001 to 0.740)
+all five, summed: order in the turn median 3.695 (2.909 to 3.818); in the read -0.821 (-1.000 to -0.036)

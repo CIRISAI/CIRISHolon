@@ -122,9 +122,9 @@ strength, the pump's strength and the turn's scale.
   25 should-fix.
 - [ ] D4. The review's items, each answered under the table's own rubric: applied where a sentence goes beyond its
   record, answered by a run where it names one, ruled by the research lead where it asks for a choice. The fair
-  table, scored under its own rubric, is 13 of 18, each owed edge named with its campaign (`STEELMAN.md`, "The owed
-  edges"); the forced three is derived (`conformance/unify/FORCED_THREE.md`), and three derivations move it to 14.5
-  (campaigns 139, 38, 44).
+  table, scored under its own rubric, is 14 of 18, each owed edge named with its campaign (`STEELMAN.md`, "The owed
+  edges"); the forced three is derived (`conformance/unify/FORCED_THREE.md`), and two derivations move it to 15
+  (campaigns 38, 44).
 
 **E. The tests that separate**
 - [ ] E1. The bench drive (campaigns 110, 133): the hardware is the research lead's.

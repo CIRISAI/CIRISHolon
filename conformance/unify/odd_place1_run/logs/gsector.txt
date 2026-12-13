@@ -1,0 +1,16 @@
+grace-sched: 212433-e577ac running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/odd_place1_run/../break_rank_one1_run/tools/mr1_run.mjs S.req /home/emoore/CIRISHolon
+mr1_run: 23328 of 23328 records answered
+grace-sched: 213102-d03ef7 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/odd_place1_run/../break_rank_one1_run/tools/mr1_run.mjs O.req /home/emoore/CIRISHolon
+mr1_run: 23328 of 23328 records answered
+grace-sched: 214147-85a8c3 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/odd_place1_run/../break_rank_one1_run/tools/mr1_run.mjs B.req /home/emoore/CIRISHolon
+mr1_run: 7776 of 7776 records answered
+grace-sched: 214742-8073b7 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-br3/conformance/unify/odd_place1_run/../break_rank_one1_run/tools/mr1_run.mjs PS.req /home/emoore/CIRISHolo
+mr1_run: 7776 of 7776 records answered
+G-SECTOR arm S: the read sectors are {3} on 3888 of 3888 mode-strengths (23328 starts); {3} on 3888
+G-SECTOR arm O: the read sectors are {0} on 3888 of 3888 mode-strengths (23328 starts); {0} on 3888
+G-SECTOR arm B: the read sectors are {0,3} on 1296 of 1296 modes (7776 starts); {0,3} on 1296
+G-SHIFT: Gamma_S(3/4) = 2.468600779e-1 against G-ZERO's Gamma_b 2.468600779e-1: difference 0.000e+0 (bar 1.40e-14)
+G-SHIFT: Gamma_S(1/2) = 1.400305124e-1 against G-ZERO's Gamma_b 1.400305124e-1: difference 0.000e+0 (bar 1.40e-14)
+G-SHIFT: Gamma_S(1/4) = 6.257473356e-2 against G-ZERO's Gamma_b 6.257473356e-2: difference 0.000e+0 (bar 1.40e-14)
+plant PS (the plane one half-cell over, strength 1/2): the read sectors are {3} on 0 of 1296 modes; {1} on 1296; its Gamma misses Gamma_b by 1.400e-1
+G-SECTOR GREEN; G-SHIFT GREEN; plant PS CONVICTED

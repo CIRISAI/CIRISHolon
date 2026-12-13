@@ -191,3 +191,24 @@ result as written on the day.
 |---|---|---|
 | `FRAME.md` | the frame in plain words as written fresh on 2026-12-13 after the ladder's revamp, with five things to look for | `FRAME.md`, written on 2026-12-13 with a sixth thing to look for, the first frame's shake of space and the faint hum it leaves, and the two numbers of FIRST-HEAT-3's tensor arm |
 
+## 2026-12-13f
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with the early universe's row open and the score 14 of 18 | `STEELMAN.md`, the fair table (the early universe in part: the first frame leaves no primordial B-modes, read on the kernel; 14.5 of 18, no open row), and the tests that separate the frame from a smooth universe |
+| `CLAUDE.md` | the working rules with the early universe's row open and the score 14 of 18 | `CLAUDE.md`, "The maximal" and "How to hold the line" |
+| `README.md` | the front page with the score 14 of 18 | `README.md`; `STEELMAN.md`, the fair table |
+| `STANCE.md` | the stance with the score 14 of 18 in its last table | `STANCE.md`; `STEELMAN.md`, the fair table |
+| `GANTT3.md` | where the programme stood with the early universe's row open and the score 14 of 18 | `GANTT3.md`, the first paragraph and "The rows that remain" |
+
+## 2026-12-13g
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with dark energy in part, the cell owed as an edge against one Planck length, five owed edges and the score 14.5 of 18 | `STEELMAN.md`, the fair table (dark energy derived: the cell at `4 sqrt(ln 2) / 3 = 1.110` Planck lengths, the step's one word counted whole; 15 of 18), floor 14 and "The owed edges" (four) |
+| `CLAUDE.md` | the working rules with dark energy in part, five owed edges and the score 14.5 of 18 | `CLAUDE.md`, step 11, "The maximal" and "How to hold the line" |
+| `README.md` | the front page with the score 14.5 of 18 | `README.md`; `STEELMAN.md`, the fair table |
+| `STANCE.md` | the stance with the score 14.5 of 18 in its last table | `STANCE.md`; `STEELMAN.md`, the fair table |
+| `GANTT3.md` | where the programme stood with the cell as a front and the score 14.5 of 18 | `GANTT3.md`, the first paragraph, "The rows that remain" and the fronts |
+| `OBJECT.md` | the object with one cell as one Planck length and a quarter nat per cell | `OBJECT.md`, items 1 and 3 and the list of what follows: the cell at `1.110` Planck lengths, a quarter nat per Planck area, one word for every square of the step; the counts stated as in Planck lengths and Planck times |
+

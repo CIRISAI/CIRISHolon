@@ -51,16 +51,18 @@ selection by the consumer, the plants, and the stakes frozen before the run.
 are the frame's statements; records are under `conformance/omega/` and `conformance/baryo/`.
 
 1. **The walk.** The commuting square has two axes, scale and time, and the universe takes it one
-   frame at a time. One frame is the Planck time `5.39e-44` s, one cell the Planck length
-   `1.62e-35` m, and light is one cell per frame. In one space dimension the walk gives the Dirac
-   equation exactly, with an exact light cone. The cell is one Planck length along the path light
-   takes; two and three and a half are sides of the area one unit of record, and one cell's record,
-   occupy.
+   frame at a time. One cell is `4 sqrt(ln 2) / 3 = 1.110` Planck lengths, `1.79e-35` m, one frame
+   `1.110` Planck times, `5.98e-44` s, and light is one cell per frame. In one space dimension the walk gives the Dirac
+   equation exactly, with an exact light cone. The step, three cells, holds one word
+   counted whole, four bits, and the area its record occupies has side `4 sqrt(ln 2) = 3.330`
+   Planck lengths (`ClosedGroup.lean`); two is the side of the area one unit of record occupies.
+   The counts below are in Planck lengths and Planck times, as the engine's summary prints them;
+   in cells and frames each is smaller by `1.110`.
 2. **Mass.** A wall that steps the same way every frame is light; one that sometimes reverses is
    matter, and `m c² = ħ × rate`. A proton reverses once in `1.3e19` frames, an electron once in
    `2.4e22`, a `0.05` eV neutrino once in `2.4e29`. Between reads the walk is a wave, at a read a
    particle; the two orders of the halves belong to matter and antimatter.
-3. **Gravity.** `G = c⁵ τ² / ħ` defines the Planck time; Jacobson's route (a quarter nat per cell)
+3. **Gravity.** `G = c⁵ τ² / ħ` defines the Planck time; Jacobson's route (a quarter nat per Planck area, one word for every square of the step)
    gives `n / N = tanh(3t / 2N)`.
 4. **The order of a read.** The difference between read-then-evolve and evolve-then-read is the
    change in the read's strength between frames times the yield's log-slope in the reader's rate,
@@ -98,7 +100,7 @@ priced at one number alike on the three axes, the band price `X_F = 0.02051`, `k
 5. Wave and particle: read more slowly than it evolves a thing interferes, read faster it freezes
    (the Zeno crossover of Blanchet, Di Bari and Raffelt).
 6. The arrow of time: the Record is append-only; a surviving order difference leaves equilibrium.
-7. Horizons and entropy: an area `A` holds `A` over four cell areas; the final horizon holds
+7. Horizons and entropy: an area `A` holds `A` over four Planck areas, one word for every square of the step; the final horizon holds
    `π N² = 3.307e122`.
 8. The smallness of dark energy: `3 / N² = 2.850e-122`, its share `(n / N)² = 0.685`.
 9. Gravity's weakness: `(7.7e-20)² × 137 = 8.1e-37`, beside the known `1e-36`.

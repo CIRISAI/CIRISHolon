@@ -368,25 +368,28 @@
   (f64.mul (call $e_mlam) (local.get $acc)))
 
 ;; phi1, phi2, e1, e2 (SPEC_HAND5 section 3.4)
+;; (written with single-value control flow, which the device's translator takes; the operations are the same)
 (func $e_phi1 (param $z f64) (result f64 f64)
-  (local $z2 f64) (local $er f64) (local $ei f64)
-  (if (result f64 f64) (f64.lt (f64.abs (local.get $z)) (f64.const 1e-3))
+  (local $z2 f64) (local $er f64) (local $ei f64) (local $rr f64) (local $ri f64)
+  (if (f64.lt (f64.abs (local.get $z)) (f64.const 1e-3))
     (then
       (local.set $z2 (f64.mul (local.get $z) (local.get $z)))
-      (f64.add (f64.sub (f64.const 1.0) (f64.div (local.get $z2) (f64.const 6.0))) (f64.div (f64.mul (local.get $z2) (local.get $z2)) (f64.const 120.0)))
-      (f64.sub (f64.div (local.get $z) (f64.const 2.0)) (f64.div (f64.mul (local.get $z) (local.get $z2)) (f64.const 24.0))))
+      (local.set $rr (f64.add (f64.sub (f64.const 1.0) (f64.div (local.get $z2) (f64.const 6.0))) (f64.div (f64.mul (local.get $z2) (local.get $z2)) (f64.const 120.0))))
+      (local.set $ri (f64.sub (f64.div (local.get $z) (f64.const 2.0)) (f64.div (f64.mul (local.get $z) (local.get $z2)) (f64.const 24.0)))))
     (else
       (call $b2_expi (local.get $z))
       (local.set $ei) (local.set $er)
       (call $l1_cmul (f64.sub (local.get $er) (f64.const 1.0)) (f64.sub (local.get $ei) (f64.const 0.0))
-                     (f64.const 0.0) (f64.div (f64.const -1.0) (local.get $z))))))
+                     (f64.const 0.0) (f64.div (f64.const -1.0) (local.get $z)))
+      (local.set $ri) (local.set $rr)))
+  (local.get $rr) (local.get $ri))
 (func $e_phi2 (param $z f64) (result f64 f64)
-  (local $z2 f64) (local $er f64) (local $ei f64) (local $qr f64) (local $qi f64) (local $sr f64) (local $si f64)
-  (if (result f64 f64) (f64.lt (f64.abs (local.get $z)) (f64.const 1e-2))
+  (local $z2 f64) (local $er f64) (local $ei f64) (local $qr f64) (local $qi f64) (local $sr f64) (local $si f64) (local $rr f64) (local $ri f64)
+  (if (f64.lt (f64.abs (local.get $z)) (f64.const 1e-2))
     (then
       (local.set $z2 (f64.mul (local.get $z) (local.get $z)))
-      (f64.add (f64.sub (f64.const 1.0) (f64.div (local.get $z2) (f64.const 12.0))) (f64.div (f64.mul (local.get $z2) (local.get $z2)) (f64.const 360.0)))
-      (f64.sub (f64.div (local.get $z) (f64.const 3.0)) (f64.div (f64.mul (local.get $z) (local.get $z2)) (f64.const 60.0))))
+      (local.set $rr (f64.add (f64.sub (f64.const 1.0) (f64.div (local.get $z2) (f64.const 12.0))) (f64.div (f64.mul (local.get $z2) (local.get $z2)) (f64.const 360.0))))
+      (local.set $ri (f64.sub (f64.div (local.get $z) (f64.const 3.0)) (f64.div (f64.mul (local.get $z) (local.get $z2)) (f64.const 60.0)))))
     (else
       ;; iz iz, inverted, scaled by 2
       (call $l1_cmul (f64.const 0.0) (local.get $z) (f64.const 0.0) (local.get $z))
@@ -399,7 +402,9 @@
       (local.set $ei) (local.set $er)
       (call $l1_cmul (f64.sub (f64.sub (local.get $er) (f64.const 1.0)) (f64.const 0.0))
                      (f64.sub (f64.sub (local.get $ei) (f64.const 0.0)) (local.get $z))
-                     (local.get $qr) (local.get $qi)))))
+                     (local.get $qr) (local.get $qi))
+      (local.set $ri) (local.set $rr)))
+  (local.get $rr) (local.get $ri))
 (func $e_e1 (param $h f64) (param $x f64) (param $y f64) (result f64 f64)
   (local $er f64) (local $ei f64) (local $tr f64) (local $ti f64) (local $pr f64) (local $pi f64)
   (call $b2_expi (f64.mul (local.get $h) (local.get $x)))
@@ -1010,7 +1015,7 @@
 ;; section 4: Q, the readout, the steps, the photon, the point
 
 ;; Q at p into $E_4 + 0xA00 ($zero: the Z stencil's Q0); U = UTp of the in set, m = mp
-(func $e_q (param $zero i32)
+(func $e_q (param $zero i32) (param $j i32)
   (local $v0 f64) (local $v1 f64) (local $v2 f64) (local $s f64) (local $vn f64) (local $n0 f64) (local $n1 f64) (local $n2 f64)
   (local $sm f64) (local $ssm f64) (local $an f64) (local $a f64) (local $b f64) (local $q i32)
   (local.set $q (call $e_4 (i32.const 0xA00)))
@@ -1031,9 +1036,10 @@
     (then (local.set $a (f64.div (local.get $ssm) (local.get $an))) (local.set $b (f64.div (local.get $vn) (local.get $an))))
     (else (local.set $a (f64.const 0.0)) (local.set $b (f64.const 1.0))))
   (call $e_nsig (local.get $n0) (local.get $n1) (local.get $n2))
+;; amendment 1 section 8: P-W9a's spin axis fixed at e_j (e_2 at p = 0)
   (if (call $e_has (i32.const 0x01))
     (then
-      (call $l1_msub (global.get $E_PS) (global.get $E_ID) (global.get $E_NS))
+      (call $l1_msub (global.get $E_PS) (global.get $E_ID) (call $e_sig (local.get $j)))
       (call $l1_mcs (global.get $E_PS) (f64.const 0.5) (f64.const 0.0) (global.get $E_PS))
       (call $e_kron (call $e_4 (i32.const 0xF00))
         (f64.mul (f64.const 0.5) (f64.add (f64.const 1.0) (local.get $b))) (f64.const 0.0)
@@ -1200,7 +1206,7 @@
   ;; the Z stencil at p = 0
   (call $e_vset (call $e_sc (i32.const 0x560)) (f64.const 0.0) (f64.const 0.0) (f64.const 0.0))
   (call $e_prep (local.get $w))
-  (call $e_q (i32.const 1))
+  (call $e_q (i32.const 1) (i32.const 2))
   (local.set $k (i32.const 0))
   (block $dk (loop $lk
     (br_if $dk (i32.ge_u (local.get $k) (i32.const 4)))
@@ -1240,7 +1246,7 @@
       (f64.store (i32.add (call $e_sc (i32.const 0x560)) (i32.shl (local.get $j) (i32.const 3))) (local.get $pv))
       (call $e_prep (local.get $w))
       (call $e_sigz (f64.const 1.0) (local.get $w))
-      (call $e_q (i32.const 0))
+      (call $e_q (i32.const 0) (local.get $j))
       (call $e_readout (local.get $j))
       (local.set $ci) (local.set $cr) (local.set $ai) (local.set $ar)
       (f64.store (i32.add (local.get $cs) (i32.shl (local.get $k) (i32.const 4))) (local.get $cr))
@@ -1273,7 +1279,8 @@
       (f64.div (f64.mul (f64.const 0.25) (f64.sub (local.get $r2) (f64.mul (f64.mul (f64.const 3.0) (local.get $lj)) (local.get $lj)))) (local.get $r5)))
     (local.set $j (i32.add (local.get $j) (i32.const 1)))
     (br $lq)))
-  (f64.store offset=56 (global.get $EOUT) (f64.const 0.0))
+  ;; amendment 1 section 8: channel 7 carries A
+  (f64.store offset=56 (global.get $EOUT) (local.get $a))
   (f64.store offset=64 (global.get $EOUT) (local.get $hz))
   (f64.store offset=72 (global.get $EOUT) (local.get $hp)))
 
@@ -1311,7 +1318,8 @@
   (local.set $w (call $e_photon))
   (call $e_prep (local.get $w))
   (call $e_sigz (local.get $z) (local.get $w))
-  (call $e_q (i32.and (i32.and (f64.eq (local.get $p0) (f64.const 0.0)) (f64.eq (local.get $p1) (f64.const 0.0))) (f64.eq (local.get $p2) (f64.const 0.0))))
+  (call $e_q (i32.and (i32.and (f64.eq (local.get $p0) (f64.const 0.0)) (f64.eq (local.get $p1) (f64.const 0.0))) (f64.eq (local.get $p2) (f64.const 0.0)))
+    (select (i32.const 0) (select (i32.const 1) (i32.const 2) (f64.ne (local.get $p1) (f64.const 0.0))) (f64.ne (local.get $p0) (f64.const 0.0))))
   (call $e_readout (i32.const 0))
   (local.set $ci) (local.set $cr) (local.set $ai) (local.set $ar)
   (local.set $i (i32.const 0))

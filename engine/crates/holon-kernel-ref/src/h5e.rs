@@ -623,7 +623,7 @@ impl H5e {
     }
 
     /// `Q(p)` of section 4 (with `zero` the Z stencil's `Q0`).
-    fn q_of(&self, p: [f64; 3], utp: &M2, mp: f64, zero: bool) -> M4 {
+    fn q_of(&self, p: [f64; 3], utp: &M2, mp: f64, zero: bool, j: usize) -> M4 {
         let q0 = kron(&[[C::ONE, ZC], [ZC, ZC]], &M2::id());
         let (v, s) = vs_of(utp);
         let vn = (((v[0] * v[0]) + (v[1] * v[1])) + (v[2] * v[2])).sqrt();
@@ -638,7 +638,8 @@ impl H5e {
         }
         let _ = p;
         if self.has(PW9A) {
-            let ps = M2::id().sub(ns).sc(C::new(0.5, 0.0));
+            // amendment 1 section 8: the spin axis fixed at e_j over the p_j stencil, e_2 at p = 0
+            let ps = M2::id().sub(M2::sigma(j)).sc(C::new(0.5, 0.0));
             let t = [[C::new(0.5 * (1.0 + b), 0.0), C::new((-0.5) * a, 0.0)], [C::new((-0.5) * a, 0.0), C::new(0.5 * (1.0 - b), 0.0)]];
             return kron(&t, &ps).sc4(C::new(2.0, 0.0));
         }
@@ -698,7 +699,8 @@ impl H5e {
         let pr = self.prep(p, l, w);
         let sig = self.sigma_z(&pr, z, w);
         let zero = p[0] == 0.0 && p[1] == 0.0 && p[2] == 0.0;
-        let q = self.q_of(p, &pr.utp, pr.mp, zero);
+        let jj = if zero { 2 } else { (0..3).find(|&i| p[i] != 0.0).unwrap_or(2) };
+        let q = self.q_of(p, &pr.utp, pr.mp, zero, jj);
         let (a, r, _) = self.readout(&q, &sig, 0);
         let mut out = [0.0f64; 40];
         for i in 0..4 {
@@ -770,7 +772,7 @@ impl H5e {
         let w = self.photon(l);
         let (hz, hp) = self.steps(l, w);
         let pr = self.prep([0.0; 3], l, w);
-        let q0 = self.q_of([0.0; 3], &pr.utp, pr.mp, true);
+        let q0 = self.q_of([0.0; 3], &pr.utp, pr.mp, true, 2);
         let zs = [1.0 + (2.0 * hz), 1.0 + hz, 1.0 - hz, 1.0 - (2.0 * hz)];
         let mut az = [ZC; 4];
         let mut sa = 0.0f64;
@@ -790,7 +792,7 @@ impl H5e {
                 p[j] = pvs[i];
                 let pr = self.prep(p, l, w);
                 let sig = self.sigma_z(&pr, 1.0, w);
-                let q = self.q_of(p, &pr.utp, pr.mp, false);
+                let q = self.q_of(p, &pr.utp, pr.mp, false, j);
                 cs[i] = self.readout(&q, &sig, j).2;
                 sb[j] = fmax(sb[j], cabs(cs[i]));
             }
@@ -803,7 +805,8 @@ impl H5e {
         for j in 0..3 {
             v[4 + j] = (0.25 * (r2 - ((3.0 * l[j]) * l[j]))) / r5;
         }
-        v[7] = 0.0;
+        // amendment 1 section 8: channel 7 carries A
+        v[7] = a;
         PointE { v, hz, hp, sa, sb }
     }
 

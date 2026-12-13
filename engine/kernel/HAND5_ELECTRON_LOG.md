@@ -1,24 +1,39 @@
 # HAND-5 electron: the log
 
-Branch `hand1/h5-electron`, worktree `.claude/wt-h5e`. Contract `engine/kernel/SPEC_HAND5_ELECTRON.md` (acdf883a).
+Branch `hand1/h5-electron`, worktree `.claude/wt-h5e`. Contract `engine/kernel/SPEC_HAND5_ELECTRON.md` (acdf883a);
+its review and amendment 1 (85909b69). Records in `conformance/unify/hand5_runs/ELECTRON_*`.
 
-## State at this commit
+## Built
 
-1. **Contract**: committed alone, acdf883a.
-2. **Rust instrument** `engine/crates/holon-unify/src/hand5e.rs` (the chain of factors, four runs, closed form, readout `Q`,
-   steps, frame Ward, time-domain reference `sigma_ref_w`, Route R's `g_all` re-stated as `route_r_g`) and its checks
-   `examples/hand5e_checks.rs` (H5E-G2, G3, G4, G5, G6, G9, the referee's plants): **written, not yet compiled**. The
-   first `cargo build` waited in the scheduler's queue and was stopped when the disk fell under 35 GB (stop rule).
-3. **Bit referee** `engine/crates/holon-kernel-ref/src/h5e.rs` and pin writer `examples/pin_h5e.rs`: written, not compiled.
-   L2's referee `beat2.rs` brought verbatim from `hand1/kernel-lane` (sha256 e89e29c5...), registered in `lib.rs`.
-4. **WAT fragment** `engine/kernel/h5e/f0_h5e.wat` with `h5e/00_memory.wat` (502 pages, `$HEADL2`), L2's `c0_beat2.wat`
-   (2889e685...) and `c1_table_l2.wat` (95eb28cd...) verbatim from `hand1/kernel-lane`; `build_h5e.sh`; gate
-   `gate_h5e.mjs`. Built: `kernel_h5e.wasm` sha256 `f7c744b8...`, 170,701 bytes, 0 imports, validates under the regime.
-   Smoke read (scratch, not a gate): at `lam = 0` `h5e_point` equals L2's `l2_point` (Route R) to 13 printed digits at
-   4 points from `|l| = 2.4e-3` to 0.73; at `lam = 0.25, 1` the point moves smoothly and the change falls toward the
-   origin. Single-thread WASM: 1.1 to 1.7 ms a point (L2: 0.19 ms).
+- Instrument `holon_unify::hand5e` + `examples/hand5e_checks.rs` (`carrier g2 g3 g4 g5 g6 g6scan g7w g9`).
+- Bit referee `holon_kernel_ref::h5e`, pin writer `examples/pin_h5e.rs`, G1(d) `examples/check_h5e_ref.rs`.
+- Kernel `kernel_h5e.wasm` sha256 `fce15ab3...` (build `build_h5e.sh`: src/ minus 00_memory, h5e/00_memory (502 pages),
+  L2's c0_beat2/c1_table_l2 from f6db6910, h5e/f0_h5e.wat). Pins `pins_h5e.json` `8871f8ef...`.
+- Device fork `h5e/gpu/`: translate.mjs (L2's translator with this tier's roots and `select`), h5ert.cuh (the map with
+  page 501: header/OUT/PART/SIGOUT private, WORK aliased onto L2 WORK), h5egpu.cu, h5egpu_lib.mjs, gate_h5egpu.mjs,
+  build.sh. Translation runs (128 functions); nvcc not yet run.
+
+## Gates read (no staked read taken)
+
+| gate | number | result |
+|---|---|---|
+| carrier W = hand5::Carrier | 0 at 600 points | PASS |
+| H5E-G1(a) kernel = referee bits | sigma 5,632, point 2,630, dir 32, refuse 9; 0 differing | PASS |
+| H5E-G1(b) regime | 0 imports, 502 pages | PASS |
+| H5E-G1(c) L2's pins on the fork | 13,957 calls, 0 differing | PASS |
+| H5E-G1(d) platform referee vs instrument | Sigma 5e-15; g within 1.9e-2 of bar at lam 0.25, 1, all plants; at lam 0 g 126x the bar at L2's special point (0, pi/3 - 1e-7, 0), Sigma there 3.9e-10 | FAIL at one point (reported to lead) |
+| H5E-G2(a) | Sigma 1.29e-14; g 5.0e-2 of the scaled bar | PASS |
+| H5E-G2(b) mirror vs Route R reversed | 4.37e-12 at |l| = 4.1e-3 (abs diff ~ 1e-16 |l|^-4: cancellation, order of products differs) | FAIL (reported) |
+| H5E-G3 frame Ward | 7.9e-16 (P), 1.4e-15 (rev) | PASS; NOE, P-W2 caught 0.118; MIRORD missed 8.8e-16 (reported: a valid chain) |
+| H5E-G4 vs time domain | 5.2e-15 | PASS; LEFTE0 0.46, SWAPB 4.6, NOEPAIR 0.19 caught |
+| H5E-G5 origin slope | -1.0009 (>= -1.5) | PASS |
+| H5E-G6 | links 1.2e-13; scalar with minus sign 0.11 at q = 0.05, linear in q (1.1e-3 at 5e-4) | FAIL scalar line (reported) |
+| H5E-G7w second-order Ward | 7.7e-15 | PASS; NOE2 caught 0.51 |
+| MIRORD on G2(b) | 2.07 | CAUGHT |
+
+Departures: one build of kernel_h5e.wasm (1 s) and one translation were run outside the scheduler.
 
 ## Next
 
-Compile `holon-unify --example hand5e_checks` and run it (G2 to G9); compile `holon-kernel-ref --example pin_h5e`, write
-the pins, run `node gate_h5e.mjs` (H5E-G1(a), (b)) and `h5e/l2_gatel2.mjs` against the fork (G1(c)); then the device port.
+The lead's word on G6's scalar line, G2(b)'s and G1(d)'s bars near cancellation, MIRORD's gate. Meanwhile: nvcc the
+device fork, gate the device's bits against the pins, speed read at level 2 (no staked value).

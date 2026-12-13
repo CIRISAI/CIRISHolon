@@ -1,0 +1,26 @@
+CHECK carrier PASS the electron's chain W against hand5::Carrier's at 600 points: worst 0.000e0
+ALL PASS
+GATE H5E-G2(a) PASS lambda=0, 276 points x 6 (Z, p): thing block vs Route R on P worst 1.294e-14 (bar 1e-12 max(1,|v|)); g vs g_all worst 5.047e-2 of the scaled bar 1e-12 (SA/hz + SB/(3hp))
+GATE H5E-G2(b) FAIL lambda=0: mirror block vs Route R on beat_rev_list at (-p, -l) worst 4.368e-12 (bar 1e-12 max(1,|v|))
+PLANT MIRORD CAUGHT H5E-G2(b) worst 2.066e0 (must exceed 1e-6)
+  (reported) P-W8 on H5E-G2(b): 4.368e-12
+ALL FAIL
+GATE H5E-G3 PASS frame Ward, four runs, lambda=1, P list: worst 7.934e-16 (bar 1e-12)
+GATE H5E-G3 PASS frame Ward, four runs, lambda=1, reversed list: worst 1.357e-15 (bar 1e-12)
+PLANT NOE CAUGHT H5E-G3 residual 1.176e-1 (must exceed 1e-3)
+PLANT P-W2 CAUGHT H5E-G3 residual 1.176e-1 (must exceed 1e-3)
+PLANT MIRORD MISSED H5E-G3 residual 8.832e-16 (must exceed 1e-3)
+ALL FAIL
+GATE H5E-G4 PASS closed form vs time domain at 100 points: worst 5.184e-15 (bar 1e-10)
+PLANT LEFTE0 CAUGHT H5E-G4 worst 4.645e-1 (must exceed 1e-6)
+PLANT SWAPB CAUGHT H5E-G4 worst 4.579e0 (must exceed 1e-6)
+PLANT NOEPAIR CAUGHT H5E-G4 worst 1.947e-1 (must exceed 1e-6)
+ALL PASS
+GATE H5E-G5 PASS origin: slope of max_j |g(lam=1) - g(lam=0)| from r = 1e-3 to 1e-4, smallest over 26 directions = -1.0009 (green at >= -1.5); max D(1e-3) = 1.975e2, D(1e-4) = 1.979e3
+ALL PASS
+GATE H5E-G6 FAIL partner on W (G-W8) worst 9.992e-16; scalar V^+ = -A V A^-1 worst 1.428e-1; links V^+ = +A V A^-1 worst 1.245e-13, 1000 points (bar 1e-12)
+PLANT P-W8 CAUGHT H5E-G6 scalar residual 5.997e0 (must exceed 1e-3)
+ALL FAIL
+GATE H5E-G7w PASS second-order Ward identity, lambda=1, 20 points x 4 fields: worst 7.697e-15 (bar 1e-12)
+PLANT NOE2 CAUGHT H5E-G7w worst 5.118e-1 (must exceed 1e-3)
+ALL PASS

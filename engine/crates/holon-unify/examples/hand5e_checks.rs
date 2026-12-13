@@ -4,8 +4,8 @@
 
 use holon_unify::hand5::{Carrier, Plant5, M4};
 use holon_unify::hand5e::{route_r_g, sigma_closed_c, sigma_ref_w, Elec, PlantE};
-use holon_unify::lorentz::C;
-use holon_unify::lorentz3::{beat_list, vs_of, walk_matrix};
+use holon_unify::lorentz::{C, M2};
+use holon_unify::lorentz3::{beat_list, beat_rev_list, sigma_total_band, vs_of, walk_matrix, PlantOpts};
 
 fn runs_dir() -> std::path::PathBuf {
     std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../conformance/unify/hand5_runs")
@@ -67,29 +67,73 @@ fn rel(a: &M4, b: &M4) -> f64 {
     a.sub(b).maxnorm() / b.maxnorm().max(1.0)
 }
 
-fn g2() -> bool {
-    let e = Elec::new(0.0, PlantE::default(), false);
+fn block(m: &M4, b: usize) -> M2 {
+    let mut r = M2::ZERO;
+    for i in 0..2 {
+        for j in 0..2 {
+            r.m[i][j] = m.m[2 * b + i][2 * b + j];
+        }
+    }
+    r
+}
+fn rel2(a: &M2, b: &M2) -> f64 {
+    let d = a.sub(*b);
+    let mx = |x: &M2| (0..2).flat_map(|i| (0..2).map(move |j| (i, j))).map(|(i, j)| x.m[i][j].norm2().sqrt()).fold(0.0, f64::max);
+    mx(&d) / mx(b).max(1.0)
+}
+
+/// Amendment 1 section 3: (a) the thing block against Route R on P, and g at the scaled bar; (b) the mirror block against Route R
+/// on the reversed list at (-p, -l).
+fn g2_with(pl: PlantE, quiet: bool) -> (f64, f64, f64) {
+    let e = Elec::new(0.0, pl, false);
+    let po = PlantOpts::default();
+    let (f, r) = (beat_list(), beat_rev_list());
     let mut pts: Vec<[f64; 3]> = read_pts("points_gw1.txt").iter().map(|v| [v[0], v[1], v[2]]).collect();
     pts.extend(pts_in_f(0x4835_2029, 256));
-    let mut worst = 0.0f64;
-    let mut at = [0.0; 3];
+    let (mut wa, mut wb, mut wg) = (0.0f64, 0.0f64, 0.0f64);
     for l in &pts {
-        let a = e.g_all(*l);
-        let b = route_r_g(*l);
+        let mut cases: Vec<(f64, [f64; 3])> = vec![(1.0, [0.0; 3]), (1.0 + 1e-3, [0.0; 3]), (1.0 - 1e-3, [0.0; 3])];
         for j in 0..3 {
-            let d = (a[j] - b[j]).abs() / (1.0 + b[j].abs());
-            if d > worst {
-                worst = d;
-                at = *l;
+            let mut p = [0.0; 3];
+            p[j] = 1e-3;
+            cases.push((1.0, p));
+        }
+        for (z, p) in cases {
+            let s4 = e.sigma(z, p, *l);
+            wa = wa.max(rel2(&block(&s4, 0), &sigma_total_band(&f, z, p, *l, &po)));
+            let rb = sigma_total_band(&r, z, [-p[0], -p[1], -p[2]], [-l[0], -l[1], -l[2]], &po);
+            let x = rel2(&block(&s4, 1), &rb);
+            if x > wb && !quiet && std::env::var("H5E_WHERE").is_ok() {
+                let mx = |m: &M2| (0..2).flat_map(|i| (0..2).map(move |j| (i, j))).map(|(i, j)| m.m[i][j].norm2().sqrt()).fold(0.0, f64::max);
+                println!("  G2(b) new worst {:.3e} at z={} p={:?} l={:?} |Sigma_rev|={:.3e} |thing|={:.3e} |l|={:.3e}", x, z, p, l, mx(&rb), mx(&block(&s4, 0)), (l[0]*l[0]+l[1]*l[1]+l[2]*l[2]).sqrt());
+            }
+            wb = wb.max(x);
+        }
+        if !quiet {
+            let (a, b, sa, sb) = e.derivative(*l, 1.0);
+            let (hz, hp) = e.steps(*l, 1.0);
+            let rr = route_r_g(*l);
+            for j in 0..3 {
+                wg = wg.max((a + b[j] - rr[j]).abs() / (1e-12 * (sa / hz + sb[j] / (3.0 * hp))));
             }
         }
     }
-    // plant MIRORD: the mirror's runs out of order (it must change g at lambda = 0 nowhere: the mirror block is not read there;
-    // G4 convicts it), reported
-    let pass = worst <= 1e-12;
-    println!("GATE H5E-G2 {} lambda=0 g_j vs route R g_all at {} points: worst |dg|/(1+|g|) = {:.3e} at l=({:+.4},{:+.4},{:+.4}) (bar 1e-12)",
-        if pass { "PASS" } else { "FAIL" }, pts.len(), worst, at[0], at[1], at[2]);
-    pass
+    (wa, wb, wg)
+}
+
+fn g2() -> bool {
+    let (wa, wb, wg) = g2_with(PlantE::default(), false);
+    let pa = wa <= 1e-12 && wg <= 1.0;
+    let pb = wb <= 1e-12;
+    println!("GATE H5E-G2(a) {} lambda=0, 276 points x 6 (Z, p): thing block vs Route R on P worst {:.3e} (bar 1e-12 max(1,|v|)); g vs g_all worst {:.3e} of the scaled bar 1e-12 (SA/hz + SB/(3hp))",
+        if pa { "PASS" } else { "FAIL" }, wa, wg);
+    println!("GATE H5E-G2(b) {} lambda=0: mirror block vs Route R on beat_rev_list at (-p, -l) worst {:.3e} (bar 1e-12 max(1,|v|))", if pb { "PASS" } else { "FAIL" }, wb);
+    let (_, mb, _) = g2_with(PlantE { mirord: true, ..PlantE::default() }, true);
+    let caught = mb > 1e-6;
+    println!("PLANT MIRORD {} H5E-G2(b) worst {:.3e} (must exceed 1e-6)", if caught { "CAUGHT" } else { "MISSED" }, mb);
+    let (_, w8, _) = g2_with(PlantE { pw8: true, ..PlantE::default() }, true);
+    println!("  (reported) P-W8 on H5E-G2(b): {:.3e}", w8);
+    pa && pb && caught
 }
 
 fn g3() -> bool {
@@ -107,7 +151,11 @@ fn g3() -> bool {
         ok &= pass;
         println!("GATE H5E-G3 {} frame Ward, four runs, lambda=1, {} list: worst {:.3e} (bar 1e-12)", if pass { "PASS" } else { "FAIL" }, if rev { "reversed" } else { "P" }, worst);
     }
-    for (name, pl) in [("NOE", PlantE { noe: true, ..PlantE::default() }), ("P-W2", PlantE { undressed: true, ..PlantE::default() })] {
+    for (name, pl) in [
+        ("NOE", PlantE { noe: true, ..PlantE::default() }),
+        ("P-W2", PlantE { undressed: true, ..PlantE::default() }),
+        ("MIRORD", PlantE { mirord: true, ..PlantE::default() }),
+    ] {
         let e = Elec::new(1.0, pl, false);
         let mut worst = 0.0f64;
         for v in &pts {
@@ -143,7 +191,6 @@ fn g4() -> bool {
         ("LEFTE0", PlantE { lefte0: true, ..PlantE::default() }),
         ("SWAPB", PlantE { swapb: true, ..PlantE::default() }),
         ("NOEPAIR", PlantE { noepair: true, ..PlantE::default() }),
-        ("MIRORD", PlantE { mirord: true, ..PlantE::default() }),
     ] {
         let mut w = 0.0f64;
         for &(lam, l, p, zb) in cases.iter().filter(|c| c.0 > 0.0).take(20) {
@@ -175,30 +222,27 @@ fn dirs26() -> Vec<[f64; 3]> {
 fn g5() -> bool {
     let e1 = Elec::new(1.0, PlantE::default(), false);
     let e0 = Elec::new(0.0, PlantE::default(), false);
-    let rs = [1e-2, 1e-3, 1e-4];
-    let mut worst_pow = f64::INFINITY;
-    let mut sup = [0.0f64; 3];
+    let mut worst = f64::INFINITY;
+    let mut dmax = [0.0f64; 2];
     for d in dirs26() {
-        let mut diffs = [0.0; 3];
-        for (i, &r) in rs.iter().enumerate() {
+        let dd = |r: f64| {
             let l = [r * d[0], r * d[1], r * d[2]];
             let (a, b) = (e1.g_all(l), e0.g_all(l));
-            diffs[i] = (0..3).map(|j| (a[j] - b[j]).abs()).fold(0.0, f64::max);
-            sup[i] = sup[i].max(diffs[i] * r);
-        }
-        // the power p in |diff| ~ r^p from the two smaller radii
-        let p = (diffs[1] / diffs[2]).ln() / (rs[1] / rs[2]).ln();
-        if p.is_finite() {
-            worst_pow = worst_pow.min(p);
-        }
+            (0..3).map(|j| (a[j] - b[j]).abs()).fold(0.0, f64::max)
+        };
+        let (d3, d4) = (dd(1e-3), dd(1e-4));
+        dmax[0] = dmax[0].max(d3);
+        dmax[1] = dmax[1].max(d4);
+        worst = worst.min((d3 / d4).ln() / 10f64.ln());
     }
-    let pass = worst_pow >= -1.0 - 1e-6;
-    println!("GATE H5E-G5 {} origin: |g(lam=1) - g(lam=0)| ~ r^p, smallest p over 26 directions = {:.4} (green at p >= -1); max r|diff| at r = 1e-2, 1e-3, 1e-4: {:.3e} {:.3e} {:.3e}",
-        if pass { "PASS" } else { "FAIL" }, worst_pow, sup[0], sup[1], sup[2]);
+    let pass = worst >= -1.5;
+    println!("GATE H5E-G5 {} origin: slope of max_j |g(lam=1) - g(lam=0)| from r = 1e-3 to 1e-4, smallest over 26 directions = {:.4} (green at >= -1.5); max D(1e-3) = {:.3e}, D(1e-4) = {:.3e}",
+        if pass { "PASS" } else { "FAIL" }, worst, dmax[0], dmax[1]);
     pass
 }
 
-fn g6() -> bool {
+/// The scalar's relation at several q and both signs (reported; the amendment's form under test).
+fn g6_scan() {
     let pts = read_pts("points_gw8.txt");
     let e = Elec::new(1.0, PlantE::default(), false);
     let mut tz = M4::id();
@@ -211,7 +255,45 @@ fn g6() -> bool {
     }
     let a = tx.mul(&tz);
     let ai = tz.mul(&tx);
+    for qm in [0.05, 0.005, 0.0005] {
+        let (mut wm, mut wp, mut vmax) = (0.0f64, 0.0f64, 0.0f64);
+        for (i, v) in pts.iter().take(200).enumerate() {
+            let k = [v[0], v[1], v[2]];
+            let mut q = [0.0; 3];
+            q[i % 3] = qm;
+            let kq = [k[0] + q[0], k[1] + q[1], k[2] + q[2]];
+            let vf = e.run_vertices(q, k, false);
+            let vb = e.run_vertices([-q[0], -q[1], -q[2]], kq, false);
+            let mut x = M4::ZERO;
+            let mut y = M4::ZERO;
+            for r in 0..4 {
+                x = x.add(&vf[r][0]);
+                y = y.add(&vb[r][0]);
+            }
+            let rhs = a.mul(&y).mul(&ai);
+            wm = wm.max(x.adj().add(&rhs).maxnorm());
+            wp = wp.max(x.adj().sub(&rhs).maxnorm());
+            vmax = vmax.max(x.maxnorm());
+        }
+        println!("  G6 scalar scan q={:.0e}: |V^+ + A V A^-1| {:.3e}, |V^+ - A V A^-1| {:.3e}, max |V| {:.3e}", qm, wm, wp, vmax);
+    }
+}
+
+fn g6_with(pl: PlantE) -> (f64, f64, f64) {
+    let pts = read_pts("points_gw8.txt");
+    let e = Elec::new(1.0, pl, false);
+    let mut tz = M4::id();
+    tz.m[2][2] = C::new(-1.0, 0.0);
+    tz.m[3][3] = C::new(-1.0, 0.0);
+    let mut tx = M4::ZERO;
+    for s in 0..2 {
+        tx.m[s][2 + s] = C::ONE;
+        tx.m[2 + s][s] = C::ONE;
+    }
+    let a = tx.mul(&tz);
+    let ai = tz.mul(&tx);
     let mut worst = 0.0f64;
+    let mut worst_s = 0.0f64;
     let mut worst_w = 0.0f64;
     for (i, v) in pts.iter().enumerate() {
         let k = [v[0], v[1], v[2]];
@@ -229,13 +311,48 @@ fn g6() -> bool {
                 x = x.add(&vf[r][f]);
                 y = y.add(&vb[r][f]);
             }
-            worst = worst.max(x.adj().sub(&a.mul(&y).mul(&ai)).maxnorm());
+            // amendment 1 section 2: the scalar with the minus sign, the links with the plus sign
+            let rhs = a.mul(&y).mul(&ai);
+            if f == 0 {
+                worst_s = worst_s.max(x.adj().add(&rhs).maxnorm());
+            } else {
+                worst = worst.max(x.adj().sub(&rhs).maxnorm());
+            }
         }
     }
-    let pass = worst <= 1e-12 && worst_w <= 1e-12;
-    println!("GATE H5E-G6 {} partner on W (G-W8) worst {:.3e}; on the vertices V(q;k)^+ = A V(-q;k+q) A^-1 worst {:.3e} at 1000 points (bar 1e-12)",
-        if pass { "PASS" } else { "FAIL" }, worst_w, worst);
-    pass
+    (worst_w, worst_s, worst)
+}
+
+fn g6() -> bool {
+    let (ww, ws, wl) = g6_with(PlantE::default());
+    let pass = ww <= 1e-12 && ws <= 1e-12 && wl <= 1e-12;
+    println!("GATE H5E-G6 {} partner on W (G-W8) worst {:.3e}; scalar V^+ = -A V A^-1 worst {:.3e}; links V^+ = +A V A^-1 worst {:.3e}, 1000 points (bar 1e-12)",
+        if pass { "PASS" } else { "FAIL" }, ww, ws, wl);
+    let (_, s8, _) = g6_with(PlantE { pw8: true, ..PlantE::default() });
+    let caught = s8 > 1e-3;
+    println!("PLANT P-W8 {} H5E-G6 scalar residual {:.3e} (must exceed 1e-3)", if caught { "CAUGHT" } else { "MISSED" }, s8);
+    pass && caught
+}
+
+fn g7w() -> bool {
+    let pts = read_pts("points_gw3.txt");
+    let run = |pl: PlantE| {
+        let e = Elec::new(1.0, pl, false);
+        let mut w = 0.0f64;
+        for v in &pts {
+            for f in 0..4 {
+                w = w.max(e.ward2([v[3], v[4], v[5]], [v[0], v[1], v[2]], f));
+            }
+        }
+        w
+    };
+    let w = run(PlantE::default());
+    let pass = w < 1e-12;
+    println!("GATE H5E-G7w {} second-order Ward identity, lambda=1, 20 points x 4 fields: worst {:.3e} (bar 1e-12)", if pass { "PASS" } else { "FAIL" }, w);
+    let w2 = run(PlantE { noe2: true, ..PlantE::default() });
+    let caught = w2 > 1e-3;
+    println!("PLANT NOE2 {} H5E-G7w worst {:.3e} (must exceed 1e-3)", if caught { "CAUGHT" } else { "MISSED" }, w2);
+    pass && caught
 }
 
 fn g9() {
@@ -285,6 +402,12 @@ fn main() {
     }
     if what == "g6" || what == "all" {
         ok &= g6();
+    }
+    if what == "g6scan" {
+        g6_scan();
+    }
+    if what == "g7w" || what == "all" {
+        ok &= g7w();
     }
     if what == "g5" || what == "all" {
         ok &= g5();

@@ -27,6 +27,10 @@ pub struct PlantE {
     pub noepair: bool,
     /// P-W2: the vertices of `m` left out.
     pub undressed: bool,
+    /// P-W8 (amendment 1 section 2): the mirror's phase taken as the adjoint, `e^{+i phi}`.
+    pub pw8: bool,
+    /// NOE2 (amendment 1 section 4): `E`'s pair sum left out of its own second-order term.
+    pub noe2: bool,
 }
 
 impl PlantE {
@@ -41,6 +45,8 @@ impl PlantE {
             mirord: b & 0x40 != 0,
             noepair: b & 0x80 != 0,
             undressed: false,
+            pw8: false,
+            noe2: false,
         }
     }
 }
@@ -48,7 +54,7 @@ impl PlantE {
 #[derive(Clone, Copy, Debug)]
 enum Fac {
     Mix,
-    Phase { block: usize },
+    Phase { block: usize, sign: f64 },
     Hop { block: usize, sub: Sub, dag: bool },
 }
 
@@ -92,8 +98,8 @@ impl Elec {
         assert_eq!(bl.len(), 3);
         let mut fac = vec![(Fac::Mix, 0usize)];
         for r in 1..=3usize {
-            fac.push((Fac::Phase { block: 0 }, r));
-            fac.push((Fac::Phase { block: 1 }, r));
+            fac.push((Fac::Phase { block: 0, sign: 1.0 }, r));
+            fac.push((Fac::Phase { block: 1, sign: if plant.pw8 { -1.0 } else { 1.0 } }, r));
             let (s, e) = bl[r - 1];
             for t in s..e {
                 fac.push((Fac::Hop { block: 0, sub: list[t], dag: false }, r));
@@ -162,7 +168,7 @@ impl Elec {
                 let w = if ward { 2.0 / sub.alpha * (sub.alpha * q[a] / 2.0).sin() } else { 1.0 };
                 Some(M4::emb_zero(block, d.sc(C::new(-w, 0.0))))
             }
-            Fac::Phase { block } if field == 0 => Some(M4::emb_zero(block, M2::id().sc(C::new(0.0, -1.0)))),
+            Fac::Phase { block, sign } if field == 0 => Some(M4::emb_zero(block, M2::id().sc(C::new(0.0, -sign)))),
             Fac::Mix if field >= 1 && !self.plant.noe => {
                 let a = field - 1;
                 let kq = add3(k, q);
@@ -179,12 +185,12 @@ impl Elec {
                 let d = hop(&sub, k[sub.axis], 2);
                 Some(M4::emb_zero(block, if dag { d.adj() } else { d }))
             }
-            Fac::Phase { block } if field == 0 => Some(M4::emb_zero(block, M2::id().sc(C::new(-1.0, 0.0)))),
+            Fac::Phase { block, .. } if field == 0 => Some(M4::emb_zero(block, M2::id().sc(C::new(-1.0, 0.0)))),
             Fac::Mix if field >= 1 && !self.plant.noe => {
                 let a = field - 1;
                 let mk = self.m(k);
                 let mut t = f_der(mk).sc(C::new(self.m2(a, k), 0.0));
-                for sg in [1.0f64, -1.0] {
+                for sg in if self.plant.noe2 { vec![] } else { vec![1.0f64, -1.0] } {
                     let qs = [sg * q[0], sg * q[1], sg * q[2]];
                     let kq = add3(k, qs);
                     let back = self.m1(a, neg3(qs), kq, false);
@@ -282,6 +288,7 @@ impl Elec {
 
     /// The four-band readout projector `Q(p)` (amendment 1), with the plants.
     pub fn q_of(&self, p: [f64; 3]) -> M4 {
+        let j = (0..3).find(|&i| p[i] != 0.0).unwrap_or(2);
         let zero = p[0] == 0.0 && p[1] == 0.0 && p[2] == 0.0;
         let u = walk_matrix(&beat_list(), p);
         let (v, s) = vs_of(u);
@@ -304,8 +311,9 @@ impl Elec {
                 .sc(C::new(0.5, 0.0))
         };
         if self.plant.pw9a {
-            let (a, b) = if zero { (0.0, 1.0) } else { (a, b) };
-            let n = if zero { [0.0, 0.0, 1.0] } else { n };
+            // amendment 1 section 8: the spin axis fixed at e_j over the p_j stencil (e_2 at p = 0)
+            let mut n = [0.0; 3];
+            n[j] = 1.0;
             let mut ns = M2::ZERO;
             for i in 0..3 {
                 ns = ns.add(M2::sigma(i).sc(C::new(n[i], 0.0)));
@@ -415,6 +423,101 @@ impl Elec {
         }
         let rhs = self.w(add3(k, q)).sub(&self.w(k)).sc(C::new(cv[3], 0.0));
         lhs.sub(&rhs).maxnorm()
+    }
+}
+
+impl Elec {
+    /// Ward-weighted first-order vertex of one factor summed over the three link fields (a static gauge transformation).
+    fn v1_gauge(&self, f: &Fac, q: [f64; 3], k: [f64; 3]) -> Option<M4> {
+        let mut t: Option<M4> = None;
+        for b in 1..4 {
+            if let Some(x) = self.v1(f, b, q, k, true) {
+                t = Some(match t { Some(y) => y.add(&x), None => x });
+            }
+        }
+        t
+    }
+
+    /// One factor's own second-order term with the `+q` leg contracted by the gauge weights and the `-q` leg on `field`.
+    fn v2_gauge(&self, f: &Fac, field: Field, q: [f64; 3], k: [f64; 3]) -> Option<M4> {
+        match *f {
+            Fac::Hop { block, sub, dag } if field == 1 + sub.axis => {
+                let a = sub.axis;
+                let d = hop(&sub, k[a], 2);
+                let w = 2.0 / sub.alpha * (sub.alpha * q[a] / 2.0).sin();
+                Some(M4::emb_zero(block, if dag { d.adj() } else { d }).sc(C::new(w, 0.0)))
+            }
+            Fac::Mix if field >= 1 && !self.plant.noe => {
+                let a = field - 1;
+                let mk = self.m(k);
+                // m1 summed over the three axes with Ward weights: -(m(k' + q) - m(k')); m2 with the turn's weight sin(al q_a)/al
+                let m1w = |kp: [f64; 3]| (0..3).map(|b| self.m1(b, q, kp, true)).sum::<f64>();
+                let m2w = if self.plant.undressed {
+                    0.0
+                } else {
+                    self.lam / 3.0
+                        * beat_list().iter().filter(|s| s.axis == a).map(|s| (s.alpha * q[a]).sin() / s.alpha * 4.0 * s.alpha * s.alpha * (2.0 * s.alpha * k[a]).cos()).sum::<f64>()
+                };
+                let mut t = f_der(mk).sc(C::new(m2w, 0.0));
+                if !self.plant.noe2 {
+                    let kq = add3(k, q);
+                    let kmq = add3(k, neg3(q));
+                    // the +q leg first: k -> k + q, then the -q leg on a
+                    t = t.add(&f_d2(mk, self.m(kq)).sc(C::new(self.m1(a, neg3(q), kq, false) * m1w(k), 0.0)));
+                    // the -q leg first: k -> k - q, then the +q leg
+                    t = t.add(&f_d2(mk, self.m(kmq)).sc(C::new(m1w(kmq) * self.m1(a, neg3(q), k, false), 0.0)));
+                }
+                Some(t)
+            }
+            _ => None,
+        }
+    }
+
+    /// Amendment 1 section 4: the second-order Ward identity. The full second-order vertex for modes `+q` (contracted by the
+    /// gauge weights) and `-q` (on `field`), from `k` to `k`, minus `V1(-q; k) - V1(-q; k + q)`. Max-norm.
+    pub fn ward2(&self, q: [f64; 3], k: [f64; 3], field: Field) -> f64 {
+        let nq = neg3(q);
+        let kq = add3(k, q);
+        let kmq = add3(k, nq);
+        let pre = self.prefix(k);
+        let suf = self.suffix(k);
+        let n = self.fac.len();
+        let mut lhs = M4::ZERO;
+        for i in 0..n {
+            if let Some(x) = self.v2_gauge(&self.fac[i].0, field, q, k) {
+                lhs = lhs.add(&pre[i].mul(&x).mul(&suf[i + 1]));
+            }
+        }
+        for i in 0..n {
+            for j in i + 1..n {
+                // the +q leg on the right (first): between at k + q
+                if let (Some(l), Some(r)) = (self.v1(&self.fac[i].0, field, nq, kq, false), self.v1_gauge(&self.fac[j].0, q, k)) {
+                    let mut m = pre[i].mul(&l);
+                    for t in i + 1..j {
+                        m = m.mul(&self.val(&self.fac[t].0, kq));
+                    }
+                    lhs = lhs.add(&m.mul(&r).mul(&suf[j + 1]));
+                }
+                // the -q leg on the right: between at k - q
+                if let (Some(l), Some(r)) = (self.v1_gauge(&self.fac[i].0, q, kmq), self.v1(&self.fac[j].0, field, nq, k, false)) {
+                    let mut m = pre[i].mul(&l);
+                    for t in i + 1..j {
+                        m = m.mul(&self.val(&self.fac[t].0, kmq));
+                    }
+                    lhs = lhs.add(&m.mul(&r).mul(&suf[j + 1]));
+                }
+            }
+        }
+        let mut v_k = M4::ZERO;
+        let mut v_kq = M4::ZERO;
+        let a = self.run_vertices(nq, k, false);
+        let b = self.run_vertices(nq, kq, false);
+        for r in 0..4 {
+            v_k = v_k.add(&a[r][field]);
+            v_kq = v_kq.add(&b[r][field]);
+        }
+        // as the first order: the contracted leg gives W(k) - W(k + q) there, V1(-q; k) - V1(-q; k + q) here
+        lhs.sub(&v_k.sub(&v_kq)).maxnorm()
     }
 }
 

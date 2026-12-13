@@ -78,6 +78,8 @@ pub struct Player {
     /// The scene's clock now, seconds.
     pub t: f64,
     started: bool,
+    /// How many times the run has started afresh (a reader of its history starts over too).
+    pub restarts: u64,
     /// The story's time on rails, as `zoom_at` last said it.
     pub rail: Cell<Option<f64>>,
     /// The scene's picture was drawn since the last tick, and seconds since it last was.
@@ -88,7 +90,7 @@ pub struct Player {
 impl Player {
     /// A player of `script` on a run of the kernel in `slot` (0 the tier LADDER, 1 to 3 a base kernel).
     pub fn new(id: u32, slot: u32, script: Script) -> Player {
-        Player { run: Run::new(id, slot), script, seg: 0, frames: 0, lanes: None, t: 0.0, started: false, rail: Cell::new(None), drawn: Cell::new(false), away: 1e9 }
+        Player { run: Run::new(id, slot), script, seg: 0, frames: 0, lanes: None, t: 0.0, started: false, restarts: 0, rail: Cell::new(None), drawn: Cell::new(false), away: 1e9 }
     }
 
     /// Start the run afresh at the clock's zero.
@@ -105,6 +107,7 @@ impl Player {
         self.frames = 0;
         self.lanes = None;
         self.started = true;
+        self.restarts += 1;
         self.send_lanes(0.0);
     }
 

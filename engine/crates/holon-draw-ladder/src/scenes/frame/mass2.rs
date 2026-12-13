@@ -19,10 +19,10 @@ use holon_draw::{Instance, Kind, Tile, PARAMS_NEUTRAL, PARAM_DIM};
 
 pub const SCENE: u8 = 4;
 /// Frames a second, and how far the two tracks stand apart across (cells).
-pub const FPS: f64 = 4.0;
+pub const FPS: f64 = 3.5;
 pub const TRACK_Y: f64 = 4.5;
 /// Where the camera sits: the walks' start a little left of the middle.
-const ORIGIN_X: f64 = 139.5;
+const ORIGIN_X: f64 = 144.5;
 /// Matter's read at the start and once it is heavier.
 pub const A_MATTER: f64 = 0.8;
 pub const A_HEAVIER: f64 = 0.5;
@@ -68,11 +68,12 @@ pub struct Mass2 {
     pub matter: Player,
     /// (the tier's frame, light's mean, matter's mean) at the last few frames: the speeds.
     history: Vec<(i64, f64, f64)>,
+    seen: u64,
 }
 
 impl Mass2 {
     pub fn new() -> Mass2 {
-        Mass2 { light: Player::new(0x0400, 4, script(true)), matter: Player::new(0x0401, 0, script(false)), history: Vec::new() }
+        Mass2 { light: Player::new(0x0400, 4, script(true)), matter: Player::new(0x0401, 0, script(false)), history: Vec::new(), seen: 0 }
     }
     pub fn beat(&self) -> usize {
         story::beat_at(SCENE, self.matter.t, story::reading_hold(SCENE))
@@ -96,6 +97,11 @@ impl Mass2 {
         let t = self.frames();
         if self.light.run.tier().ld_t() != t {
             return;
+        }
+        let r = self.light.restarts + self.matter.restarts;
+        if r != self.seen {
+            self.history.clear();
+            self.seen = r;
         }
         if self.history.last().is_some_and(|h| h.0 > t) {
             self.history.clear();

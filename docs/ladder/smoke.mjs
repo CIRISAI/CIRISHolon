@@ -233,7 +233,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
       if (n === 14) {
         // the three base kernels are made when the scene owns their slots, then every run starts afresh
         await relay.ready();
-        check("scene 14: three instances of kernel.wasm are made for its three copies", relay.slots.slice(1).every((k) => k !== null) && (w.hl_tier_slots() & 0b1111) === 0b1111, `slots ${w.hl_tier_slots()}`);
+        check("scene 14: three instances of kernel.wasm are made for its three copies", relay.slots.slice(1, 4).every((k) => k !== null) && (w.hl_tier_slots() & 0b1111) === 0b1111, `slots ${w.hl_tier_slots()}`);
         w.hl_story_begin(i);
         w.hl_view(z, yaw, pitch, W, H, 1, 0);
         w.hl_advance(1 / 60);
@@ -253,7 +253,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
       }
       check(`scene ${n}: replayed on the kernel, every frame's digest is the referee's and the kernel's bytes are drawn (${kernelFrames} of ${frames} frames, ${calls} calls)`, bad === null && kernelFrames >= frames - 2 && calls > 0, bad);
       check(`scene ${n}: and its line says so`, str(w.hl_story_status()).endsWith("drawn by the kernel, bit for bit"), str(w.hl_story_status()));
-      if (n === 15) check("after scene 14 the three base kernels are let go", relay.slots.slice(1).every((k) => k === null), JSON.stringify(relay.slots.map((k) => k !== null)));
+      if (n === 15) check("after scene 14 the three base kernels are let go", relay.slots.slice(1, 4).every((k) => k === null), JSON.stringify(relay.slots.map((k) => k !== null)));
     }
   }
   w.hl_overlay(1, 1); // the engine's own caption again, for the checks below

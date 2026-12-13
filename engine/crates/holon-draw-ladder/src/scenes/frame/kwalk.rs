@@ -67,8 +67,8 @@ fn preamble(hmax: f64, lane: f64, holonz: f64, holonr: f64, gain: f64) -> Vec<Ca
         Call::Style(2, lane),   // LANE: how far apart the three lanes are drawn
         Call::Style(3, 0.86),   // CELLW
         Call::Style(4, 0.3),    // COMBR
-        Call::Style(5, 0.35),   // FLASH0
-        Call::Style(6, 0.9),    // FLASH1
+        Call::Style(5, 0.1),    // FLASH0
+        Call::Style(6, 0.22),   // FLASH1: a spark is at most a third of a cell
         Call::Style(7, holonr), // HOLONR
         Call::Style(8, holonz), // HOLONZ
     ]
@@ -122,7 +122,7 @@ impl Kindof {
             // apart. 3 and 4: the read on class 0 turns that copy alone, the other two run on. 5:
             // `ld_set_cls` moves the read to class 1.
             Kindof::Copies => Script {
-                preamble: preamble(1.5, 5.0, 3.0, 0.8, 12.0),
+                preamble: preamble(1.5, 7.0, 3.0, 0.8, 12.0),
                 segs: vec![
                     Seg::new(0.0, 0.0, vec![init(3, 3, 0, 1, 2, 1.0)]).lanes(0.01, 1.0, 1.0),
                     Seg::new(at(3), 1.0, vec![Call::SetA(0.8)]).lanes(0.01, 1.0, 1.0),
@@ -135,7 +135,7 @@ impl Kindof {
             // the top quark's line.
             Kindof::Shared => Script {
                 // the spread thing holds 1/48 a cell: GAIN 80 stands it up
-                preamble: preamble(1.5, 5.0, 3.0, 0.8, 80.0),
+                preamble: preamble(1.5, 7.0, 3.0, 0.8, 80.0),
                 segs: vec![
                     Seg::new(0.0, 1.2, vec![init(3, 3, 0, 1, 3, 0.8)]).lanes(0.8, 0.0, 1.0),
                     Seg::new(at(1), 1.2, vec![init(3, 3, 0, 1, 6, 0.8)]).lanes(0.01, 1.0, 1.0),
@@ -165,11 +165,12 @@ pub struct Walk {
     /// The tier's frame count and holon middles at the last few frames: the holon's speed is the
     /// kernel's mean from one frame to the next.
     history: Vec<(i64, f64, [f64; 3])>,
+    seen: u64,
 }
 
 impl Walk {
     pub fn new(kind: Kindof) -> Walk {
-        Walk { kind, player: Player::new(kind.scene() as u32, 0, kind.script()), history: Vec::new() }
+        Walk { kind, player: Player::new(kind.scene() as u32, 0, kind.script()), history: Vec::new(), seen: 0 }
     }
     pub fn mass() -> Walk {
         Walk::new(Kindof::Mass)
@@ -214,8 +215,9 @@ impl Walk {
         let t = self.frames();
         let tier = self.player.run.tier();
         let m = (tier.ld_mean(), [tier.ld_mean_class(0), tier.ld_mean_class(1), tier.ld_mean_class(2)]);
-        if self.history.last().is_some_and(|h| h.0 > t) {
+        if self.history.last().is_some_and(|h| h.0 > t) || self.seen != self.player.restarts {
             self.history.clear();
+            self.seen = self.player.restarts;
         }
         if self.history.last().map_or(true, |h| h.0 != t) {
             self.history.push((t, m.0, m.1));

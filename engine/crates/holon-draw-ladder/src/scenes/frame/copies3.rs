@@ -161,7 +161,7 @@ impl Copies3 {
         marks.push(rod);
         for k in -(FRAMES_3D)..=FRAMES_3D {
             let p = 2.0 * k as f32;
-            marks.push(Instance::new(Kind::Sphere, [p, p, p], [0.8, 0.0, 0.0]).colour([BONE[0], BONE[1], BONE[2], 255]));
+            marks.push(Instance::new(Kind::Sphere, [p, p, p], [0.5, 0.0, 0.0]).colour([BONE[0], BONE[1], BONE[2], 255]));
         }
         let mut params = holon_draw::PARAMS_NEUTRAL;
         params[PARAM_DIM + 3] = alpha.clamp(0.0, 1.0) as f32;

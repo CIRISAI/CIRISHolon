@@ -761,6 +761,13 @@ The sources are opened in
   at levels 3 and 4 follow, then the light lines on the same card.
   The card works about one part in eight: a 30-second slice takes it from 75 C to 84 C, and the heat of the machine's
   processors sets how fast it cools to the start line.
+  `ClosedGroup.lean` (`conformance/unify/CLOSED_GROUP.md`; 41 theorems, proved 2026-12-13): a group of any size is
+  left alone by its beat exactly when its members' turns add to a whole turn, so three thirds are kept together and
+  none alone; and a hop followed by a width-zero read along colour's axis is the record's contact with chance exactly
+  that hop's leak, the chances adding over the beat to `G / 3`. That is the contact that takes a thing. Two
+  identifications stand as named hypotheses: that the pump which puts a thing back has the leak's strength, owed as a
+  conservation theorem from the meeting (`Meeting.lean`); and that HAND-5's mass at strength one is `G / 3`, which is
+  HAND-5's read.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.
@@ -939,7 +946,13 @@ about any sample of material.
   (`cell_beat3/GATES_cheap.part`, banked at `a227ff30`), and 146 of its 205 row-sum jobs are taken: the grid of 64
   whole on chains of 96, half taken on chains of 192; the grid of 128 at 29 of 48 on chains of 96 and none of 16 on
   chains of 192. The driver is stopped to keep the machine cool for HAND-5's device runs; it resumes from its rows,
-  and no gate value or read is formed from them. A survey of the record
+  and no gate value or read is formed from them. The cell's line is proved as algebra
+  (`ClosedGroup.cell_of_sixteen`): a step that holds one word counted whole is `4 sqrt(ln 2) = 3.3302` Planck lengths
+  and the cell `1.1101`, inside the record's intervals; which quantity the wall's cell holds, the word's count or the
+  share the staked reads use, is the research lead's ruling. Mapped in one variable
+  (`conformance/kernel_spike/SURVEY_CONTACT_RATE.md`, branch `kernel/final-spike`), no single contact rate serves
+  every place as the stakes stand; at a third of the hop's turn a closed set's mass sits `1.27` sigma under the
+  measured ratio and the wall's cell under the share's reading is under one. A survey of the record
   (`conformance/kernel_spike/SURVEY_CELL.md`, branch `kernel/final-spike`) finds no candidate for the wall's state
   forced: the count, the ratio of the turn to the read and the pump were each chosen. `ReadLeak.beat_leak` gives the
   turn against the read with no free number (a width-zero read along colour's axis after each hop), which the cell

@@ -138,6 +138,11 @@ A definition and a theorem, not a run.
 
 ## A ruling the research lead owns
 
+**Ruled, 2026-12-13.** The research lead's word on the cell: it holds the word counted whole. The cell is
+`4 sqrt (log 2) / 3 = 1.110` Planck lengths, and the fair table's row for dark energy reads derived on it
+(`STEELMAN.md`; the score 15 of 18). What follows is the question as it stood before the ruling, kept as the record of
+what was weighed.
+
 Which quantity the wall's cell holds: the word's count, `log 16`, or the share the staked reads use. The record gives
 two numbers for the cell's interval.
 

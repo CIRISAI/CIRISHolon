@@ -11,7 +11,7 @@
   },
   "step": {
     "kind": "computed",
-    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/copies.rs"
+    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/kwalk.rs"
   },
   "below": [
     {
@@ -68,7 +68,11 @@
   ],
   "draw": {
     "rung": "three copies",
-    "marks": [],
+    "marks": [
+      "box",
+      "disc",
+      "sphere"
+    ],
     "span_z": [
       -20.9,
       -20.2

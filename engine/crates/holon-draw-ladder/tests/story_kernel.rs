@@ -1,0 +1,289 @@
+//! The four scenes drawn from the kernel's tier LADDER (3 what a read does, 4 what mass is, 14
+//! three copies, 15 one read shared), played as the page plays them.
+//!
+//! * every sentence of each card has its own beat in the picture: the marks at the middle of each
+//!   beat differ from those at the middle of the beat before, and none is empty;
+//! * the picture is the tier's: the marks drawn are the referee's bytes decoded, record for record;
+//! * the page's path: the calls the scene in view puts on the bus, made again on a second run of
+//!   the tier (the kernel's stand-in here; `docs/ladder/smoke.mjs` makes them on
+//!   `kernel_ladder.wasm`), give bytes and a digest that the scene draws and calls the kernel's,
+//!   bit for bit; a digest off by one bit, or one byte changed, and it draws its referee's and
+//!   says so (plants);
+//! * what each scene says it shows is what the tier read out: light never turns and goes one cell
+//!   a frame, matter turns and is slower, heavier slower still; the two copies the read does not
+//!   sit on never turn and go three cells a frame; a spread thing is read by a third, a thing on
+//!   the read's copy whole, and the three thirds make the whole.
+use holon_draw::ladder::Band;
+use holon_draw_ladder::tier::{self, Call, Referee, Source};
+use holon_draw_ladder::{story, Ladder};
+
+pub fn ladder() -> Ladder {
+    Ladder::standard(Band { z_lo: 0.0, z_hi: 0.0, clamp: false })
+}
+
+pub fn told(l: &Ladder, n: u8) -> usize {
+    (0..l.story_len()).find(|&i| l.story_home(i).0 == n).unwrap_or_else(|| panic!("scene {n} is told"))
+}
+
+/// A stand-in for the page's kernel: a second run of the tier, given every call the bus carries.
+pub struct Page {
+    pub kernel: Referee,
+    pub calls: usize,
+    /// A fault to plant in what the page hands back: flip this bit of the digest, or this byte of the marks.
+    pub flip_digest: u64,
+    pub flip_byte: Option<usize>,
+}
+
+impl Page {
+    pub fn new() -> Page {
+        tier::reset();
+        Page { kernel: Referee::new(), calls: 0, flip_digest: 0, flip_byte: None }
+    }
+    /// What the page does between `hl_advance` and `hl_view`.
+    pub fn relay(&mut self) {
+        let w = tier::bus_words();
+        for c in w.chunks_exact(tier::WORDS) {
+            Call::from_words(c).expect("a call").apply(&mut self.kernel);
+            self.calls += 1;
+        }
+        let mut bytes = self.kernel.marks_bytes().to_vec();
+        if let Some(k) = self.flip_byte {
+            if k < bytes.len() {
+                bytes[k] ^= 1;
+            }
+        }
+        tier::attach_bytes(&bytes, (self.kernel.ld_digest() as u64) ^ self.flip_digest);
+    }
+}
+
+/// Plays the told scene `n` on rails from its start, as the page does (the zoom asked, a view, an
+/// advance, the relay if there is a page), calling `each` after every view with the rail time.
+pub fn play(l: &mut Ladder, n: u8, page: Option<&mut Page>, dt: f64, mut each: impl FnMut(&mut Ladder, f64)) {
+    let i = told(l, n);
+    let (_, z) = l.story_home(i);
+    let h = story::scene(n).home;
+    let hold = l.story_hold(i);
+    l.story_begin(i);
+    let mut page = page;
+    // the first view brings the scene into view; the next advance starts its run
+    l.passes(z, h.1, h.2, 780.0, 1688.0, 2.0, 0.0);
+    l.advance(dt);
+    if let Some(p) = page.as_deref_mut() {
+        p.relay();
+    }
+    let mut t = 0.0;
+    while t <= hold {
+        let zt = l.story_zoom(i, t);
+        assert!((zt - z).abs() < 1e-12, "scene {n} is held at its home");
+        l.passes(zt, h.1, h.2, 780.0, 1688.0, 2.0, t);
+        each(l, t);
+        l.advance(dt);
+        if let Some(p) = page.as_deref_mut() {
+            p.relay();
+        }
+        t += dt;
+    }
+}
+
+/// The world marks of the dominant rung at `z`, as drawn.
+pub fn drawn(l: &mut Ladder, n: u8) -> Vec<holon_draw::Instance> {
+    let i = told(l, n);
+    let (_, z) = l.story_home(i);
+    let h = story::scene(n).home;
+    let r = l.dominant(z).unwrap();
+    let view = holon_draw_ladder::View::posed(z, l.rungs[r].unit, h.1, h.2);
+    l.scenes[r].tiles_in(z, 0.0, 1.0, &view).into_iter().flat_map(|t| t.marks).collect()
+}
+
+#[test]
+fn every_sentence_has_its_own_beat_in_the_picture() {
+    for n in [3u8, 4, 14, 15] {
+        let mut l = ladder();
+        let i = told(&l, n);
+        let hold = l.story_hold(i);
+        let count = story::scene(n).sentences.len();
+        // the middle of each beat, on the page's own beat clock
+        let mids: Vec<f64> = (0..count)
+            .map(|k| {
+                let ts: Vec<f64> = (0..=(hold * 100.0) as usize).map(|j| j as f64 / 100.0).filter(|&t| l.story_beat(i, t) == k).collect();
+                0.5 * (ts[0] + ts[ts.len() - 1])
+            })
+            .collect();
+        let mut pics: Vec<Vec<holon_draw::Instance>> = Vec::new();
+        let mut lines: Vec<String> = Vec::new();
+        let mut next = 0;
+        play(&mut l, n, None, 1.0 / 60.0, |l, t| {
+            if next < mids.len() && t >= mids[next] {
+                pics.push(drawn(l, n));
+                let z = l.story_home(i).1;
+                lines.push(l.story_status(z, 780.0));
+                next += 1;
+            }
+        });
+        assert_eq!(pics.len(), count, "scene {n}");
+        for (k, p) in pics.iter().enumerate() {
+            // light is one cell and its holon: two marks; every other beat draws more
+            assert!(p.len() >= 2, "scene {n} beat {k}: {} marks", p.len());
+            if k > 0 {
+                assert_ne!(p, &pics[k - 1], "scene {n}: beat {k} shows the picture of beat {}", k - 1);
+            }
+        }
+        eprintln!("scene {n}: {:?}", lines);
+    }
+}
+
+#[test]
+fn the_picture_is_the_tiers_bytes_and_on_the_page_the_kernels() {
+    for n in [3u8, 4, 14, 15] {
+        // with no page: the referee's bytes, and the line says so
+        let mut l = ladder();
+        let i = told(&l, n);
+        let z = l.story_home(i).1;
+        let mut seen = 0;
+        play(&mut l, n, None, 1.0 / 30.0, |l, _| {
+            assert_eq!(l.tier_source(z), Some(Source::Referee.code()), "scene {n}");
+            seen += 1;
+        });
+        assert!(seen > 100);
+        assert!(l.story_status(z, 780.0).ends_with("drawn by the referee"), "{}", l.story_status(z, 780.0));
+
+        // with the page: its kernel's bytes, every frame, and the marks drawn are those bytes
+        let mut l = ladder();
+        let mut page = Page::new();
+        let mut frames = (0, 0);
+        play(&mut l, n, Some(&mut page), 1.0 / 30.0, |l, _| {
+            frames.0 += 1;
+            if l.tier_source(z) == Some(Source::Kernel.code()) {
+                frames.1 += 1;
+            }
+        });
+        assert!(frames.1 >= frames.0 - 1, "scene {n}: the kernel's bytes on {} of {} frames", frames.1, frames.0);
+        assert!(page.calls > 3, "scene {n}: {} calls relayed", page.calls);
+        assert!(l.story_status(z, 780.0).ends_with("drawn by the kernel, bit for bit"), "{}", l.story_status(z, 780.0));
+        let marks = drawn(&mut l, n);
+        let want = holon_draw::kernel::decode(page.kernel.marks_bytes()).unwrap();
+        assert_eq!(marks.len(), want.len());
+        assert!(marks.iter().zip(&want).all(|(a, b)| *a == b.0), "scene {n}: the marks drawn are the kernel's records");
+
+        // plants: one bit of the digest, one byte of the marks
+        for (fd, fb) in [(1u64 << 17, None), (0, Some(41))] {
+            let mut l = ladder();
+            let mut page = Page::new();
+            page.flip_digest = fd;
+            page.flip_byte = fb;
+            let mut kernel = 0;
+            play(&mut l, n, Some(&mut page), 1.0 / 30.0, |l, _| {
+                if l.tier_source(z) == Some(Source::Kernel.code()) {
+                    kernel += 1;
+                }
+            });
+            assert_eq!(kernel, 0, "scene {n}: a planted fault ({fd:#x}, {fb:?}) was drawn as the kernel's");
+            assert!(l.story_status(z, 780.0).ends_with("the kernel differs"), "{}", l.story_status(z, 780.0));
+        }
+    }
+}
+
+#[test]
+fn the_calls_on_the_bus_round_trip_through_their_words() {
+    let calls = [
+        Call::WalkInit { hop: 3, period: 3, cls: 2, n: 601, order: 1, start: 5, a: 0.8 },
+        Call::MeetInit { t: [0.1, -0.2, 0.3], p: [0.4, 0.5, -0.6] },
+        Call::MeetSet { c2: 0.85, s2: 0.52, ct: 0.9, st: -0.43, cp: 0.8, sp: 0.6, pump: 0.25, kept: 1 },
+        Call::SetLanes(0.5),
+        Call::SetCls(1),
+        Call::SetA(0.3),
+        Call::Frame(12),
+        Call::Marks,
+        Call::Style(7, 1.4),
+        Call::Paint(3, 0xFF8040C0),
+        Call::StyleReset,
+        Call::SetBudget(16),
+    ];
+    for c in calls {
+        assert_eq!(Call::from_words(&c.words()), Some(c));
+    }
+    assert_eq!(Call::from_words(&[13.0; 9]), None);
+}
+
+/// Drives a scene by itself on rails to rail time `until` (a view, the rail's time, an advance).
+fn drive<S: holon_draw_ladder::Scene>(s: &mut S, until: f64) {
+    let dt = 1.0 / 60.0;
+    s.begin(0);
+    let mut t = 0.0;
+    loop {
+        s.tiles(0.0, 0.0, 1.0);
+        s.zoom_at(t);
+        s.advance(dt);
+        if t >= until {
+            break;
+        }
+        t = (t + dt).min(until);
+    }
+}
+
+/// The middle of beat `k` of scene `n`, on rails.
+fn mid(n: u8, k: usize) -> f64 {
+    let hold = story::reading_hold(n);
+    let ts: Vec<f64> = (0..=(hold * 200.0) as usize).map(|j| j as f64 / 200.0).filter(|&t| story::beat_at(n, t, hold) == k).collect();
+    0.5 * (ts[0] + ts[ts.len() - 1])
+}
+
+#[test]
+fn what_mass_is_light_never_turns_matter_turns_and_is_slower() {
+    use holon_draw_ladder::scenes::frame::Walk;
+    let mut w = Walk::mass();
+    drive(&mut w, mid(4, 1));
+    let light = w.speed(3).unwrap();
+    eprintln!("light: turned {}, speed {light}", w.turned());
+    assert_eq!(w.turned(), 0.0, "light turns nothing");
+    assert!((light - 1.0).abs() < 1e-12, "light goes one cell a frame: {light}");
+    drive(&mut w, mid(4, 3));
+    let matter = w.speed(3).unwrap();
+    eprintln!("matter: turned {}, speed {matter}", w.turned());
+    assert!(w.turned() > 1e-3 && matter < 0.95 && matter > 0.0, "matter turns and is slower: {matter}");
+    drive(&mut w, mid(4, 5));
+    let heavier = w.speed(3).unwrap();
+    eprintln!("heavier: turned {}, speed {heavier}", w.turned());
+    assert!(heavier < matter, "heavier is slower: {heavier} against {matter}");
+    // the count is kept: the walk is reversible
+    assert!((w.out(0) - 1.0).abs() < 1e-12, "{}", w.out(0));
+}
+
+#[test]
+fn three_copies_two_never_turn_and_go_three_cells_a_frame() {
+    use holon_draw_ladder::scenes::frame::Walk;
+    let mut w = Walk::copies();
+    drive(&mut w, mid(14, 4));
+    // the read sits on class 0: class 1 and 2 hold no part turned, exactly, and move at three cells a frame
+    assert_eq!((w.out(8), w.out(9)), (0.0, 0.0), "the two copies the read does not sit on never turn");
+    assert!(w.out(7) > 1e-3, "the copy the read sits on turns: {}", w.out(7));
+    for k in [1usize, 2] {
+        let v = w.speed(k).unwrap();
+        assert!((v - 1.0).abs() < 1e-12, "copy {k} goes at light's speed, three cells a frame: {v}");
+    }
+    let heavy = w.speed(0).unwrap();
+    assert!(heavy < 0.95, "the heavy copy is slower: {heavy}");
+    // the read moves to class 1: that copy now turns
+    drive(&mut w, mid(14, 5) + 1.0);
+    assert!(w.out(8) > 1e-3, "the copy the read moved to turns: {}", w.out(8));
+    assert_eq!(w.out(9), 0.0);
+}
+
+#[test]
+fn one_read_shared_a_third_the_whole_and_three_thirds() {
+    use holon_draw_ladder::scenes::frame::Walk;
+    let mut w = Walk::shared();
+    drive(&mut w, mid(15, 0));
+    assert!((w.caught() - 1.0 / 3.0).abs() < 1e-12, "the spread thing: {} on the read's copy", w.caught());
+    drive(&mut w, mid(15, 1));
+    assert_eq!(w.caught(), 1.0, "the thing on the read's copy is read whole");
+    drive(&mut w, mid(15, 2));
+    let s = w.shares();
+    for v in s {
+        assert!((v - 1.0 / 3.0).abs() <= 1e-15, "{s:?}");
+    }
+    assert!((s[0] + s[1] + s[2] - 1.0).abs() <= 1e-15, "{s:?}");
+    drive(&mut w, mid(15, 5));
+    let line = w.line_text();
+    assert!(line.starts_with("top quark: engine 173.27 GeV, measured 172.57"), "{line}");
+}

@@ -22,7 +22,7 @@ use holon_draw::{Instance, Kind, Tile, PARAM_FLOOR};
 
 /// Zoom span of Scene 5: sits between `one read, shared` (`-20.2 .. -19.5`) and
 /// `the three phase beat` (`-18.8 .. -18.0`).
-pub const BARYO_LO: f64 = super::copies::SHARED_HI; // -19.5
+pub const BARYO_LO: f64 = super::kwalk::SHARED_HI; // -19.5
 pub const BARYO_HI: f64 = super::beat::BEAT_LO; // -18.8
 /// `log10` of the scene's unit in metres (`1e-16 m`).
 pub const BARYO_UNIT: i32 = -16;

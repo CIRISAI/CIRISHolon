@@ -2,16 +2,16 @@
   "spec": "ciris/hsl/0",
   "id": "ladder.what_mass_is",
   "name": "what mass is",
-  "plain": "Mass as a reversal rate on the cubic walk: light sits on the unturned mode and moves straight at one cell per frame, while matter reverses at partner contacts and slows down (Feynman checkerboard; StraightLine.lean step 8; WordCost.lean).",
+  "plain": "The base kernel's walk (SPEC.md section 4) on the kernel's tier LADDER at a hop of one, the read on every cell: light (a = 1) goes one cell a frame and never turns; matter (a = 0.8, then 0.5) turns where it meets the read, spreads and is slower (Feynman).",
   "status": "simulated",
   "standing": "rung",
   "carrier": {
-    "state": "a straight light beam beside a reversing matter particle meeting partner contacts on a cubic lattice",
-    "unit_log10_m": -17
+    "state": "one line of cells, the walk's two directions of travel on each; one pulse, its cells, the flashes where the read turned it, and its middle",
+    "unit_log10_m": -20
   },
   "step": {
     "kind": "computed",
-    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/mass.rs"
+    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/kwalk.rs"
   },
   "below": [
     {
@@ -20,6 +20,14 @@
     }
   ],
   "source": [
+    {
+      "path": "engine/kernel/SPEC.md",
+      "note": "the walk's fine law: a read that mixes the two directions of travel at a cell, then a travel"
+    },
+    {
+      "path": "engine/kernel/SPEC_LADDER.md",
+      "note": "the kernel tier the picture is drawn from, the base kernel's law bit for bit at a hop of one (gate G-L2)"
+    },
     {
       "path": "conformance/unify/CLOSED_SET_MASS.md",
       "note": "mass as the upkeep of held words at contacts"
@@ -61,9 +69,7 @@
   "draw": {
     "rung": "what mass is",
     "marks": [
-      "arc",
-      "line",
-      "rod",
+      "box",
       "sphere"
     ],
     "span_z": [

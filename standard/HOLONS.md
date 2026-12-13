@@ -22,16 +22,16 @@
 | `ladder.neighbourhood` | the solar neighbourhood | simulated; parts: oort_cloud illustration | input | computed | ladder.solar_system (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `c5fee50ca56ea138…` |
 | `ladder.nucleus` | inside the atom: the nucleus | declared; parts: cloud catalogue | input | declared | ladder.baryon (context); depicts tiers.nucleus | picture/holon_draw: holon_draw (1 px) | none | holds | `3520ae4dc9c58f91…` |
 | `ladder.one_cell` | one cell, one frame | simulated | rung | computed | nothing | picture/holon_draw: holon_draw (1 px) | none | holds | `73f9786e96d2c5b1…` |
-| `ladder.one_read_shared` | one read, shared | simulated | rung | computed | ladder.three_copies (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `5b92d9eedf2c4ef2…` |
+| `ladder.one_read_shared` | one read, shared | simulated | rung | computed | ladder.three_copies (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `1fc7f0d189cb6be5…` |
 | `ladder.sea` | the gauge vacuum: the sea | simulated | rung | computed | ladder.three_phase_beat (theory_change) | picture/holon_draw: holon_draw (1 px) | none | holds | `3ef141439983d298…` |
 | `ladder.solar_system` | the solar system | simulated; parts: kuiper_belt illustration | input | computed | ladder.earth_moon (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `d26195bdf8676198…` |
 | `ladder.something_not_nothing` | matter and antimatter | simulated | rung | computed | ladder.one_read_shared (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `47b919e895f63c4c…` |
 | `ladder.the_first_frame` | the first frame | simulated | rung | computed | ladder.one_cell (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `04177380e443aec2…` |
-| `ladder.three_copies` | three copies | simulated | rung | computed | ladder.what_mass_is (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `a87cf5d595943e6b…` |
+| `ladder.three_copies` | three copies | simulated | rung | computed | ladder.what_mass_is (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `6df10c8dd6ee3f3a…` |
 | `ladder.three_phase_beat` | the three phase beat | simulated | rung | computed | ladder.something_not_nothing (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `2a037f89ae422e89…` |
 | `ladder.water` | liquid water, molecule by molecule | simulated | rung | computed | ladder.atoms (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `f49314ff84b91833…` |
-| `ladder.what_a_read_does` | what a read does | simulated | rung | computed | ladder.counted_gap (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `472b7feee5e1cf6e…` |
-| `ladder.what_mass_is` | what mass is | simulated | rung | computed | ladder.what_a_read_does (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `d000e3a954eba227…` |
+| `ladder.what_a_read_does` | what a read does | simulated | rung | computed | ladder.counted_gap (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `df76b3a30c56a1f3…` |
+| `ladder.what_mass_is` | what mass is | simulated | rung | computed | ladder.what_a_read_does (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `4c7568b9608ab0e3…` |
 | `qvm.bit_planes` | classical bit-planes | declared | recorded | declared | nothing | none | none | holds | `92258e8e06cdd742…` |
 | `qvm.dense` | the dense statevector | declared | recorded | declared | nothing | none | none | holds | `31fdae7105001fa0…` |
 | `qvm.dispatch` | the dispatch | measured | recorded | measured | qvm.bit_planes (context), qvm.tableau (context), qvm.rank_sum (context), qvm.mps (context), qvm.dense (context) | none | none | holds | `d33011602512f1de…` |

@@ -697,3 +697,48 @@ pub extern "C" fn hl_rung_name() -> u32 {
     put(t)
 }
 
+// ---------------------------------------------------------------------------------------
+// the kernel's tier LADDER (`crate::tier`): the page relays the scene's calls to
+// `kernel_ladder.wasm` and its bytes back; it computes nothing
+// ---------------------------------------------------------------------------------------
+
+/// How many tier calls the scene in view made in the last `hl_advance` (nine `f64` words each at
+/// `hl_tier_calls_ptr`: the call's code, 1 to 12 in `tier::Call`'s order, then its arguments).
+#[no_mangle]
+pub extern "C" fn hl_tier_calls() -> u32 {
+    crate::tier::bus_ptr().1 as u32
+}
+
+/// Where the last `hl_advance`'s tier calls are.
+#[no_mangle]
+pub extern "C" fn hl_tier_calls_ptr() -> *const f64 {
+    crate::tier::bus_ptr().0
+}
+
+/// Room for `len` bytes of the kernel's marks: the page writes them here, then calls `hl_tier_attach`.
+#[no_mangle]
+pub extern "C" fn hl_tier_marks_buf(len: u32) -> *mut u8 {
+    crate::tier::marks_buf(len as usize)
+}
+
+/// The page made the last `hl_advance`'s calls on the kernel, wrote its `len` bytes of marks to
+/// `hl_tier_marks_buf`, and its `ld_digest` is `digest`. The scene draws those bytes when the
+/// digest is its referee's.
+#[no_mangle]
+pub extern "C" fn hl_tier_attach(len: u32, digest: i64) {
+    crate::tier::attach(len as usize, digest as u64)
+}
+
+/// The page's kernel was loaded (or loaded again): every kernel scene starts its run afresh.
+#[no_mangle]
+pub extern "C" fn hl_tier_reset() {
+    crate::tier::reset()
+}
+
+/// Where the bytes the scene on screen draws came from: 1 the kernel's own (its digest is the
+/// referee's), 0 the referee's (no kernel attached), 2 the referee's (the kernel's digest
+/// differs), 3 a scene not drawn from the kernel.
+#[no_mangle]
+pub extern "C" fn hl_tier_source() -> u32 {
+    with(3, |s| s.ladder.tier_source(s.last.0).unwrap_or(3))
+}

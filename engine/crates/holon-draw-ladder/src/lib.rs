@@ -15,6 +15,12 @@ pub mod abi;
 pub mod nav;
 pub mod scenes;
 pub mod story;
+pub mod tier;
+/// The referee of the kernel's tier LADDER, compiled here from its one source so the page's wasm
+/// runs it beside `kernel_ladder.wasm` (`tier`). It needs only `std` and `holon_draw`.
+#[path = "../../holon-kernel-ref/src/ladder.rs"]
+#[allow(clippy::all, dead_code)]
+pub mod ladder;
 pub mod view;
 
 pub use story::{Chip, Control, Readout};
@@ -353,6 +359,8 @@ impl Ladder {
     }
 
     pub fn advance(&mut self, dt: f64) {
+        // a new tick of the kernel scenes' calls (`tier`): only the scene in view makes any
+        tier::tick();
         for s in self.scenes.iter_mut() {
             s.advance(dt);
         }

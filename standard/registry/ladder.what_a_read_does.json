@@ -2,16 +2,16 @@
   "spec": "ciris/hsl/0",
   "id": "ladder.what_a_read_does",
   "name": "what a read does",
-  "plain": "The engine's own held state (holon_closure::held_reads::Held, RENT-CUT-1's row): 4,096 patterns read about one axis, turned and pumped each beat; held it settles at 0.113704892949 and pays 7.873 % a beat; cut, it falls to half at beat 41.",
+  "plain": "Two things and the reversible step they share, run on the kernel's tier LADDER (engine/kernel/SPEC_LADDER.md section 4; Meeting.lean): each keeps what it holds along the read's line and loses across it by what the other holds along it; fresh partners come, with the pump on or off.",
   "status": "simulated",
   "standing": "rung",
   "carrier": {
-    "state": "a count, drawn as a ball, and the flavour vectors of the held state's patterns about it; one axis through the ball, the line the read looks along; the pattern that does not turn, on that line",
-    "unit_log10_m": -18
+    "state": "a thing and a partner on a line of sixteen cells, each with an arrow; the read's line between them when they meet; the part of the thing's arrow across the line",
+    "unit_log10_m": -20
   },
   "step": {
     "kind": "computed",
-    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/read.rs"
+    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/meet.rs"
   },
   "below": [
     {
@@ -21,16 +21,20 @@
   ],
   "source": [
     {
+      "path": "lean/CIRISHolon/Meeting.lean",
+      "note": "the read as a meeting of two sides: each keeps what it holds along the line exactly, and loses across it by what the other holds along it; the pair's whole is kept"
+    },
+    {
       "path": "lean/CIRISHolon/Read.lean",
       "note": "the read, defined once: the axis is left alone and is the only direction left alone; reads about one axis compose; the count is kept"
     },
     {
       "path": "conformance/omega/RENT_CUT1_RESULTS.md",
-      "note": "a held state settles at 0.113704892949 and loses half in 41 beats when the pump is cut"
+      "note": "in the record's own regime the pump pays 7.873 % a beat, and let go, half is left after 41 beats"
     },
     {
-      "path": "conformance/unify/WORD_COST_RESULTS.md",
-      "note": "the words on the origin, which does not turn, cost nothing to hold"
+      "path": "engine/kernel/SPEC_LADDER.md",
+      "note": "the kernel tier the picture is drawn from, bit for bit with its referee"
     }
   ],
   "views": [
@@ -69,7 +73,7 @@
   "draw": {
     "rung": "what a read does",
     "marks": [
-      "line",
+      "box",
       "rod",
       "sphere"
     ],

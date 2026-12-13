@@ -79,8 +79,8 @@ Axes of a vector are 0, 1, 2 = x, y, z. The read's line is axis z.
 ## 3. WALK
 
 Constants, as `f64.const` with these bits: `H = 0x3FE6A09E667F3BCD` (the base kernel's `1 / sqrt 2`),
-`C3 = 0x3FE279A74590331D` (`0.5773502691896258`, the f64 nearest `1 / sqrt 3`), `A48 = 0x3FC279A74590331D`
-(`0.14433756729740646`, `C3 / 4`, the f64 nearest `1 / sqrt 48`), `S32 = 0x3FEBB67AE8584CAA` (`0.8660254037844386`,
+`C3 = 0x3FE279A74590331C` (`0.5773502691896257`, the f64 nearest `1 / sqrt 3`), `A48 = 0x3FC279A74590331C`
+(`0.14433756729740643`, `C3 / 4`, the f64 nearest `1 / sqrt 48`), `S32 = 0x3FEBB67AE8584CAA` (`0.8660254037844386`,
 the f64 nearest `sqrt 3 / 2`), `I0 = 150`, `W = 48`.
 
 `ld_walk_init(hop: i32, period: i32, cls: i32, n: i32, order: i32, start: i32, a: f64)`:

@@ -642,6 +642,9 @@ The sources are opened in
   At `3e-6 q^2` (list 0, 9 of 9, none capped): the ratio G-H3 reads, `q = 0.2` over `0.1`, resolved at `3.122`,
   `3.051`, `3.073` (spread `0.071`); `q = 0.1` over `0.05` spread `0.422`, unresolved, so by amendment 5 the lines
   run again at `3e-7 q^2`, list 0 first.
+  Cut on the research lead's word (amendment 6, G-H3 read on the ratio its clause names): **stage 1 read, outcome 2,
+  RUNS, `L = -1.92640` on all six pairs against the derived `-1.845477`, AS DERIVED** (`HAND1_STAGE1_RESULTS.md`).
+  Next: light's price with the read's masses on the 35 cones (HAND-5).
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

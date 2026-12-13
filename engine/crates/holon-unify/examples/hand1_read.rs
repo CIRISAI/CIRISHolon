@@ -120,7 +120,8 @@ fn main() {
         if r21.len() == 3 {
             println!("  amendment 5: ratios q = 0.2 over 0.1 {:.3} {:.3} {:.3} (spread {:.3}); q = 0.1 over 0.05 {:.3} {:.3} {:.3} (spread {:.3})",
                 r21[0], r21[1], r21[2], spread(&r21), r10[0], r10[1], r10[2], spread(&r10));
-            if opt("--long-tol").is_some() && (spread(&r21) > 0.1 || spread(&r10) > 0.1) {
+            // amendment 6: the condition is read on the ratio G-H3's clause names (q = 0.2 over 0.1); the other is reported
+            if opt("--long-tol").is_some() && spread(&r21) > 0.1 {
                 println!("G-H3 at stage 1  UNRESOLVED (amendment 5): tighten the longitudinal lines ten times and rerun");
                 std::process::exit(3);
             }

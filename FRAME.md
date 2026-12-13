@@ -88,11 +88,10 @@ about a thing. Those few facts are what a read keeps.
 
 Left alone, light keeps going the same way. It does not turn around on its own.
 
-Matter turns around. The more often a thing turns around, the heavier it is. That is what
-mass is, in the frame.
+Matter turns around where it meets something. The more often a thing turns around, the heavier
+it is. That is what mass is, in the frame.
 
-A thing turns around only where it meets something. Each turn is a read. Light is the one
-pattern no read turns.
+Each turn is a read. Light is the one pattern no read turns.
 
 ## Three copies
 

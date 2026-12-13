@@ -591,6 +591,12 @@ The sources are opened in
   states' phases removes (the triple product `1 + i` on three states). Convergent with Beg and Tsao, Mohapatra and
   Senjanovic, Babu and Mohapatra, Nelson, Barr. The research lead ruled the strong CP row derived on 2026-12-12 (the
   fair table is 14 of 18). Owed here: the size of that phase on the walk's own up and down forms.
+  MIXING-MIRROR (2026-12-13, `conformance/unify/MIXING_MIRROR.md`, `lean/CIRISHolon/MixingMirror.lean`, 9 theorems, zero
+  errors): when the up words' form and the down words' form both keep the walk's mirror, every mass state has one
+  mirror parity, an up state and a down state of opposite parity do not mix, and with one family odd and two even
+  the mixing holds no phase. So the largest mixing, `V_us`, and the whole of the phase sit on the part of the forms
+  that breaks the mirror. Owed: that part for the up words and for the down words, and how they differ (the word's
+  dependence in the read, channel (b)).
 - **136. The remaining rows of the fair table.** Each row of `STEELMAN.md`'s comparison that is not yet derived for
   the frame is owed as a derivation with a record behind it: dark matter (what it is and its amount, against the
   measured dark-to-baryon ratio `5.36`), the size of the matter excess, the neutrino mass values, the two measured
@@ -1009,6 +1015,14 @@ about any sample of material.
   gaps `33.3610`, read against the first result at 0.5 % precision). Deliverable: the light masses derived from the
   walk (the self-energy of a returning pattern under a read), and a selection rule for the fourth state the rule
   assigns at `3.60` meV, each staked before it is run.
+  NU-ORBITS (2026-12-13, `conformance/unify/NU_ORBITS.md`, `lean/CIRISHolon/NuOrbits.lean`, 24 theorems, zero errors):
+  under the walk's own CPT, for a read across the middle axis, a pattern moving with the read becomes one moving
+  against it, and the rule's five rows fall into exactly three orbits: the heavy state with the lightest neutrino,
+  the third neutrino with the state at `3.60` meV, and the second alone. The state at `3.60` meV is the third
+  neutrino read in antimatter's order, so the rule holds three light states. Owed: which member of the third orbit
+  carries its light mass (the rule takes the matter-order member, `22.392`, gap ratio `33.361`; the orbit's sum gives
+  `38.333`), that the rule's read runs across the middle axis, the rows the rule leaves out, and the single-pass dose
+  law `1 / g` as a read.
 
 - **119. Thermalisation at the first frame.** Above about `1e15` GeV the gauge rates, of order `alpha^2 T`, are
   slower than the expansion, and at the first frame the expansion rate is near half the Planck mass. Deliverable:

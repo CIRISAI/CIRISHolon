@@ -61,3 +61,5 @@ import CIRISHolon.ThirdShare
 import CIRISHolon.Whole
 import CIRISHolon.Meeting
 import CIRISHolon.ClosedGroup
+import CIRISHolon.NuOrbits
+import CIRISHolon.MixingMirror

@@ -5,6 +5,7 @@
 | id | name | status | standing | step | stands on | views: consumer (budget) | certificate | answer | declaration sha256 |
 |---|---|---|---|---|---|---|---|---|---|
 | `air` | the air | catalogue | medium | static | nothing | transmittance/holon_draw: holon_draw (1 level); inscatter/holon_draw: holon_draw (1 level) | none | holds | `27a0cb47b2b828e4…` |
+| `cosmos.first_frame_shake` | the first frame's shake of space: its gravitons today | measured | rung | computed | cosmos.frame (context) | strain_power_band/telescope_bound: telescope_bound (1 relative) | bound, realised, 1.06e-70 relative for telescope_bound | pending | `4792d3fd537305b5…` |
 | `cosmos.frame` | the universe as a grid of frames | measured | recorded | declared | ladder.cosmic_web (context) | order_difference_fixed_count_ladder/frame_order_statement_fixed_count: frame_order_statement_fixed_count (0.29 coefficient) | floor, realised, 0.294581 coefficient for frame_order_statement_fixed_count | holds | `803b52778258b5fa…` |
 | `cosmos.frame_join` | the frame's walk joined to dark energy and the neutrino masses | measured | rung | measured | cosmos.frame_walk (context) | joining_ratio_at_fixed_inputs/staked_band: staked_band (2 relative) | bound, realised, 1.92861 relative for staked_band | holds | `258831c6e4fcc2d0…` |
 | `cosmos.frame_walk` | the frame's own walk: two step orders on frames of fixed duration | measured | rung | measured | cosmos.frame (context) | order_difference_fixed_duration_walk/predicted_coefficient: predicted_coefficient (0.1 relative) | bound, realised, 0.00478934 relative for predicted_coefficient | holds | `a483fb1983b740f9…` |
@@ -12,9 +13,10 @@
 | `ladder.atoms` | hydrogen, atom by atom | simulated | rung | computed | ladder.nucleus (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `b5e6ce8c5084f27c…` |
 | `ladder.baryon` | below the nucleus: a baryon on a chain | simulated | rung | computed | ladder.sea (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `4f02d75b8cec14ef…` |
 | `ladder.cosmic_web` | the cosmic web | simulated | rung | computed | ladder.local_group (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `52141c78d115ad7a…` |
-| `ladder.counted_gap` | the counted gap | simulated | rung | computed | ladder.the_first_frame (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `1e339d291d349fcc…` |
+| `ladder.counted_gap` | the counted gap | simulated | rung | computed | ladder.first_frame_shake (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `4934f28d11b2d4aa…` |
 | `ladder.drop` | a drop of water | simulated | rung | computed | ladder.water (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `5391ab703a4ab021…` |
 | `ladder.earth_moon` | the Earth and the Moon | simulated | input | computed | ladder.ground (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `74805bcb79112697…` |
+| `ladder.first_frame_shake` | the first frame's shake | simulated | rung | computed | ladder.the_first_frame (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `077ba441e6fd4399…` |
 | `ladder.ground` | the ground underfoot | simulated | rung | computed | ladder.drop (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `77ffbef9c3ed0cda…` |
 | `ladder.horizon` | the horizon | simulated | rung | computed | ladder.cosmic_web (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `322a4b2a466c24cd…` |
 | `ladder.local_group` | the Local Group | simulated; parts: places catalogue | rung | computed | ladder.milky_way (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `e9bb4074c9601b31…` |
@@ -78,7 +80,7 @@
 | `twin.wm_presence` | the twin's layer wm-presence | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `765bc7d82f930a2a…` |
 | `twin.wm_uneven` | the twin's layer wm-uneven | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `1dbf8a4e8d2f2d09…` |
 
-73 declarations: 6 catalogue, 4 declared, 1 illustration, 18 measured, 43 simulated, 1 wager, and 1 statements that are not declarations of a holon (cuts and stakes).
+75 declarations: 6 catalogue, 4 declared, 1 illustration, 19 measured, 44 simulated, 1 wager, and 1 statements that are not declarations of a holon (cuts and stakes).
 
 ## Reads
 
@@ -88,6 +90,7 @@
 |---|---|---|---|---|---|---|
 | `air` | transmittance/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
 | `air` | inscatter/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `cosmos.first_frame_shake` | strain_power_band/telescope_bound | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | telescope_bound | none | single |
 | `cosmos.frame` | order_difference_fixed_count_ladder/frame_order_statement_fixed_count | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | frame_order_statement_fixed_count | none | single |
 | `cosmos.frame_join` | joining_ratio_at_fixed_inputs/staked_band | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | staked_band | none | single |
 | `cosmos.frame_walk` | order_difference_fixed_duration_walk/predicted_coefficient | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | predicted_coefficient | none | single |
@@ -97,6 +100,7 @@
 | `ladder.counted_gap` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
 | `ladder.drop` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
 | `ladder.earth_moon` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `ladder.first_frame_shake` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
 | `ladder.ground` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
 | `ladder.horizon` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
 | `ladder.local_group` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
@@ -153,6 +157,7 @@
 - `air`: The evaluator: the two integrals along a ray, in an engine of this repository. Nothing draws the air yet, so the renderer named here reads nothing today.
 - `air`: The display transform (exposure, tone map, transfer function) under which a display level is defined.
 - `air`: A bound certificate for each view. Until they exist the status stays catalogue and nothing is claimed of any picture.
+- `cosmos.first_frame_shake`: The device step of TENSOR (XT1 from the device bit for bit against the kernel); A2 on lane W, which decides the A branches; a history whose first frame fits the record's capacity at the measured width, as a new stake (FIRST_HEAT3_B3_RESULTS.md, Owed).
 - `cosmos.frame_join`: FRAME-JOIN-1 repeated with the supersymmetric coefficient of the reader and the splittings read from the primary NuFIT 6.0 tables (CAMPAIGNS.md, campaign 25).
 - `cosmos.frame_walk`: The washout 50 to 60 stake (running, blind).
 - `cosmos.ledger_wager`: What 'DESI DR3 fires' means: the threshold is not stated anywhere in this repository. Until it is, this kill points at a condition held elsewhere.

@@ -170,7 +170,11 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
       check("scene 15: the three shares fill one whole, and the top quark's line is the banked run's", lines.some((x) => /^frame \d+ · shares 0\.3333 \+ 0\.3333 \+ 0\.3333 = 1\.0000 /.test(x)) && lines.some((x) => /^frame \d+ · top quark: engine 173\.27 GeV, measured 172\.57 /.test(x)), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
       check("scene 15: the picture names a third read, runs on, read whole and the top quark", ["caught: a third, 0.3333", "runs on", "caught whole", "from the tau's mass: 173.27 GeV", "measured: 172.57 GeV"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
-    if ([3, 4, 14, 15].includes(n)) check(`scene ${n}: drawn by the referee when no kernel is attached, and it says so`, lines.every((x) => x.endsWith("drawn by the referee")), lines[0]);
+    if (n === 16) {
+      check("scene 16: the line gives the frame and how far the shake has gone, one cell a frame", lines.every((x) => { const m = x.match(/^frame (\d+) · the shake is (-?\d+) cells out · /); return m && m[1] === m[2]; }), lines.find((x) => !/^frame /.test(x)));
+      check("scene 16: the picture names the two twists, one cell a frame, the telescope's reach, the hum and the banked run", ["one twist", "the other twist", "one cell a frame", "what a telescope can reach: 5.3502e-11", "the hum today: 7.1009e-82, 1.327e-71 of the bar", "the engine's banked run"].every((x) => named.has(x)), JSON.stringify([...named]));
+    }
+    if ([3, 4, 14, 15, 16].includes(n)) check(`scene ${n}: drawn by the referee when no kernel is attached, and it says so`, lines.every((x) => x.endsWith("drawn by the referee")), lines[0]);
     if (n === 1) check("scene 1: the line counts frames, and the light is as many cells out", lines.every((x) => { const m = x.match(/^Frame (\d+) · the light is (\d+) cells? out$/); return m && m[1] === m[2]; }), lines[3]);
     if (n === 2) {
       check("scene 2: the view zooms out all the way through the hold", zs.every((x, k) => k === 0 || x > zs[k - 1]) && zs[zs.length - 1] - zs[0] > 11, `${zs[0]} to ${zs[zs.length - 1]}`);
@@ -184,6 +188,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
       check("scene 13: across the cut, one cell's words are not written on the first frame", !named.has("one beat is three frames") && !named.has("light's limit: one cell per frame"), JSON.stringify([...named]));
       check("scene 13: its control is the card's button", str(w.hl_control_label()) === "Sharp or soft blocks");
     } else if (n === 14) check("scene 14: it starts at its home and its zoom fits the shape, inside its own span", zs[0] === z && zs.every((x) => x >= -20.9 && x <= -20.2) && new Set(zs).size > 3, `${zs[0]} to ${zs[zs.length - 1]}`);
+    else if (n === 16) check("scene 16: the view pulls back as space grows, inside its own span", zs[0] === z && zs.every((x, k) => k === 0 || x >= zs[k - 1]) && zs[zs.length - 1] > z + 0.2 && zs.every((x) => x >= -33.9 && x <= -33.5), `${zs[0]} to ${zs[zs.length - 1]}`);
     else check(`scene ${n}: it is held at its home`, zs.every((x) => x === z));
     if (n === 11) {
       check("scene 11: the line says now at 13.8 billion years, with the share of the record written", lines.includes("13.8 billion years · now · 69% of the record is written"), lines.find((x) => /now/.test(x)));
@@ -222,7 +227,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
     const bpath = process.env.KERNEL_WASM || join(here, "kernel.wasm");
     const relay = await tierRelay(w, { ladder: readFileSync(kpath), base: existsSync(bpath) ? readFileSync(bpath) : new Uint8Array(0) }, loadKernel);
     check("kernel_ladder.wasm loads with its own layout", relay !== null);
-    for (const n of [3, 4, 14, 15]) {
+    for (const n of [3, 4, 14, 15, 16]) {
       const i = told.indexOf(n);
       const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
       w.hl_overlay(0, 0);
@@ -260,7 +265,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
 }
 
 // ---- 3 and 4. the engine's own caption (a host's): every scene told, its sentences, its counts
-check("the story tells scenes 1, 13 (the first frame), 2, 3, 4, 14 (three copies), 15 (one read, shared), 5, 6, 9, 10, 11 and 12", JSON.stringify(told) === "[1,13,2,3,4,14,15,5,6,9,10,11,12]", JSON.stringify(told));
+check("the story tells scenes 1, 13 (the first frame), 16 (the first frame's shake), 2, 3, 4, 14 (three copies), 15 (one read, shared), 5, 6, 9, 10, 11 and 12", JSON.stringify(told) === "[1,13,16,2,3,4,14,15,5,6,9,10,11,12]", JSON.stringify(told));
 for (let i = 0; i < told.length; i++) {
   const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
   view(z, yaw, pitch);

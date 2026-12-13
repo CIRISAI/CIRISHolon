@@ -113,7 +113,7 @@ pub trait Scene {
 
     // ---- the story of the frame (stage 1; `story.rs`) ----
 
-    /// The story scenes (1 to 15, `story::SCENES`) this rung tells; none for a rung that only
+    /// The story scenes (1 to 16, `story::SCENES`) this rung tells; none for a rung that only
     /// carries its count of cells and frames.
     fn story(&self) -> &'static [u8] {
         &[]

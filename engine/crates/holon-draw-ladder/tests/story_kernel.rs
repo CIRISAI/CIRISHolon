@@ -86,8 +86,8 @@ pub fn play(l: &mut Ladder, n: u8, page: Option<&mut Page>, dt: f64, mut each: i
     let mut t = 0.0;
     while t <= hold {
         let zt = l.story_zoom(i, t);
-        // every scene but the three copies is held at its home; that one's zoom stays in its span
-        assert!((zt - z).abs() < 1e-12 || (n == 14 && l.scenes[l.dominant(zt).unwrap()].story() == [14]), "scene {n} is held at its home");
+        // every scene but the three copies and the first frame's shake is held at its home; those two zoom inside their spans
+        assert!((zt - z).abs() < 1e-12 || ([14, 16].contains(&n) && l.scenes[l.dominant(zt).unwrap()].story() == [n]), "scene {n} is held at its home");
         l.passes(zt, h.1, h.2, 780.0, 1688.0, 2.0, t);
         each(l, t);
         l.advance(dt);
@@ -110,7 +110,7 @@ pub fn drawn(l: &mut Ladder, n: u8) -> Vec<holon_draw::Instance> {
 
 #[test]
 fn every_sentence_has_its_own_beat_in_the_picture() {
-    for n in [3u8, 4, 14, 15] {
+    for n in [3u8, 4, 14, 15, 16] {
         let mut l = ladder();
         let i = told(&l, n);
         let hold = l.story_hold(i);
@@ -147,7 +147,7 @@ fn every_sentence_has_its_own_beat_in_the_picture() {
 
 #[test]
 fn the_picture_is_the_tiers_bytes_and_on_the_page_the_kernels() {
-    for n in [3u8, 4, 14, 15] {
+    for n in [3u8, 4, 14, 15, 16] {
         // with no page: the referee's bytes, and the line says so
         let mut l = ladder();
         let i = told(&l, n);
@@ -325,4 +325,22 @@ fn three_copies_in_3d_are_three_kernels_with_one_digest_and_no_mark_cut() {
     assert!((late.0 + std::f64::consts::FRAC_PI_2).abs() < 1e-12 && (late.1 - 1.05).abs() < 1e-12);
     drive(&mut c, mid(14, 4));
     assert!(c.handover() > 0.99 && c.line_text().starts_with("frame "), "{}", c.line_text());
+}
+
+#[test]
+fn the_first_frame_shake_moves_like_light_and_the_view_pulls_back() {
+    use holon_draw_ladder::scenes::frame::shake::{Shake, Z_FAR, Z_NEAR};
+    use holon_draw_ladder::Scene;
+    let mut s = Shake::new();
+    drive(&mut s, mid(16, 1));
+    let f = s.frames();
+    assert!(f >= 3 && (s.out() - f as f64).abs() < 1e-12, "one cell a frame: {} cells after {f} frames", s.out());
+    for p in [&s.one, &s.two] {
+        assert_eq!(p.run.tier().ld_out(2), 0.0, "a massless pulse never turns");
+        assert!((p.run.tier().ld_norm() - 1.0).abs() < 1e-12);
+    }
+    assert_eq!(s.zoom_at(0.0), Some(Z_NEAR));
+    let end = story::reading_hold(16);
+    assert!((s.zoom_at(end).unwrap() - Z_FAR).abs() < 1e-12, "the view has pulled back by the end of beat 3");
+    assert!(s.line_text().starts_with(&format!("frame {f} · the shake is {f} cells out")), "{}", s.line_text());
 }

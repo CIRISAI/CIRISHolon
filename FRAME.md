@@ -109,7 +109,7 @@ That is why matter comes in three families, with one heavy.
 
 A thing can sit on one copy. It can also be spread evenly over all three.
 
-A thing on the read's own copy is read whole. A thing spread over all three copies is read by a
+A thing on the read's own copy is read whole. A thing spread over three copies is read by a
 third. Three thirds make the whole, with nothing left over.
 
 The same rule comes back with charge, further on: no single thing holds a third, and three read

@@ -1,0 +1,114 @@
+HALF-1 gates and plants (stake FROZEN at 8ef7044b; instrument examples/half1.rs at 5cd181af; holon-unify, release)
+Run: grace-sched job 105809-3825b5, nice 19, `half1 gates` and `half1 gates --plant P-...`, rc 0.
+
+Summary
+  G-PIN   GREEN  lines 3 to 6 of table_rows2/one_coupling.txt equal as strings
+  G-BITS  GREEN  0x403921FB54442D18
+  G-TAU   GREEN  217 calls of solve_yu, every y inside (0.05, 1.5) and bracketed within one f64 spacing; largest |f(y)| 4.441e-16 GeV
+  G-ERR   GREEN  0 Err, every value finite
+  C-MONO  printed: all four monotone
+  P-PIN   convicts  G-PIN RED: line 4 prints M_U 1.0800e16, 25.4216, 0.23261, 0.11423 against M_U 1.3530e16, 25.2511, 0.23165, 0.11793
+  P-BITS  convicts  G-BITS RED: bits 0x40392147AE147AE1
+  P-TAU   convicts  G-TAU RED: 217 of 217 unbracketed; y = 0.1, f = -1.2506 GeV at y and both neighbours (m_S 300)
+  P-ERR   convicts  G-ERR RED: solve_yu Err at m_S = -1, OutOfRange("m_tau too small at the lower bracket")
+  P-MONO  convicts  C-MONO: alpha_s on the grid NOT MONOTONE
+Every gate green and every plant convicts: the read is taken.
+
+Printed, as run
+HALF-1 gates (stake 8ef7044b), plant none
+G-PIN  GREEN
+  line 3 equal: M_U 1.4938e16: 1/alpha_U 25.1761 1/alpha_em 127.9510 sin2 theta_W 0.23123 (measured 0.23122) alpha_s 0.11963 (measured 0.1180) y_U 0.6007
+  line 4 equal: M_U 1.3530e16: 1/alpha_U 25.2511 1/alpha_em 127.9510 sin2 theta_W 0.23165 (measured 0.23122) alpha_s 0.11793 (measured 0.1180) y_U 0.5987
+  line 5 equal: M_U 1.0800e16: 1/alpha_U 25.4216 1/alpha_em 127.9510 sin2 theta_W 0.23261 (measured 0.23122) alpha_s 0.11423 (measured 0.1180) y_U 0.5944
+  line 6 equal: M_U 1.8600e16: 1/alpha_U 25.0099 1/alpha_em 127.9510 sin2 theta_W 0.23030 (measured 0.23122) alpha_s 0.12359 (measured 0.1180) y_U 0.6053
+G-BITS GREEN  coupling 2.51327412287183449e1 bits 0x403921FB54442D18 (staked 0x403921FB54442D18)
+G-TAU  GREEN  217 calls of solve_yu, 0 outside or unbracketed; largest |f(y)| 4.441e-16 GeV at m_S 3.000000e2
+G-ERR  GREEN  0 Err or non-finite
+window edges bits 0x408A064B5A1A075F 0x40A598C99C26E2A8 (staked 0x408A064B5A1A075F 0x40A598C99C26E2A8)
+C-MONO 1/alpha_em on the grid: monotone
+C-MONO sin2 theta_W on the grid: monotone
+C-MONO alpha_s on the grid: monotone
+C-MONO 1/alpha_em on the bisection's points: monotone
+
+HALF-1 gates (stake 8ef7044b), plant P-PIN
+G-PIN  RED
+  line 3 equal: M_U 1.4938e16: 1/alpha_U 25.1761 1/alpha_em 127.9510 sin2 theta_W 0.23123 (measured 0.23122) alpha_s 0.11963 (measured 0.1180) y_U 0.6007
+  line 4 DIFFERS: M_U 1.0800e16: 1/alpha_U 25.4216 1/alpha_em 127.9510 sin2 theta_W 0.23261 (measured 0.23122) alpha_s 0.11423 (measured 0.1180) y_U 0.5944
+         file: M_U 1.3530e16: 1/alpha_U 25.2511 1/alpha_em 127.9510 sin2 theta_W 0.23165 (measured 0.23122) alpha_s 0.11793 (measured 0.1180) y_U 0.5987
+  line 5 equal: M_U 1.0800e16: 1/alpha_U 25.4216 1/alpha_em 127.9510 sin2 theta_W 0.23261 (measured 0.23122) alpha_s 0.11423 (measured 0.1180) y_U 0.5944
+  line 6 equal: M_U 1.8600e16: 1/alpha_U 25.0099 1/alpha_em 127.9510 sin2 theta_W 0.23030 (measured 0.23122) alpha_s 0.12359 (measured 0.1180) y_U 0.6053
+G-BITS GREEN  coupling 2.51327412287183449e1 bits 0x403921FB54442D18 (staked 0x403921FB54442D18)
+G-TAU  GREEN  217 calls of solve_yu, 0 outside or unbracketed; largest |f(y)| 4.441e-16 GeV at m_S 3.000000e2
+G-ERR  GREEN  0 Err or non-finite
+window edges bits 0x408A064B5A1A075F 0x40A598C99C26E2A8 (staked 0x408A064B5A1A075F 0x40A598C99C26E2A8)
+C-MONO 1/alpha_em on the grid: monotone
+C-MONO sin2 theta_W on the grid: monotone
+C-MONO alpha_s on the grid: monotone
+C-MONO 1/alpha_em on the bisection's points: monotone
+
+HALF-1 gates (stake 8ef7044b), plant P-BITS
+G-PIN  GREEN
+  line 3 equal: M_U 1.4938e16: 1/alpha_U 25.1761 1/alpha_em 127.9510 sin2 theta_W 0.23123 (measured 0.23122) alpha_s 0.11963 (measured 0.1180) y_U 0.6007
+  line 4 equal: M_U 1.3530e16: 1/alpha_U 25.2511 1/alpha_em 127.9510 sin2 theta_W 0.23165 (measured 0.23122) alpha_s 0.11793 (measured 0.1180) y_U 0.5987
+  line 5 equal: M_U 1.0800e16: 1/alpha_U 25.4216 1/alpha_em 127.9510 sin2 theta_W 0.23261 (measured 0.23122) alpha_s 0.11423 (measured 0.1180) y_U 0.5944
+  line 6 equal: M_U 1.8600e16: 1/alpha_U 25.0099 1/alpha_em 127.9510 sin2 theta_W 0.23030 (measured 0.23122) alpha_s 0.12359 (measured 0.1180) y_U 0.6053
+G-BITS RED  coupling 2.51299999999999990e1 bits 0x40392147AE147AE1 (staked 0x403921FB54442D18)
+G-TAU  GREEN  217 calls of solve_yu, 0 outside or unbracketed; largest |f(y)| 4.441e-16 GeV at m_S 7.406250e2
+G-ERR  GREEN  0 Err or non-finite
+window edges bits 0x408A064B5A1A075F 0x40A598C99C26E2A8 (staked 0x408A064B5A1A075F 0x40A598C99C26E2A8)
+C-MONO 1/alpha_em on the grid: monotone
+C-MONO sin2 theta_W on the grid: monotone
+C-MONO alpha_s on the grid: monotone
+C-MONO 1/alpha_em on the bisection's points: monotone
+
+HALF-1 gates (stake 8ef7044b), plant P-TAU
+G-PIN  GREEN
+  line 3 equal: M_U 1.4938e16: 1/alpha_U 25.1761 1/alpha_em 127.9510 sin2 theta_W 0.23123 (measured 0.23122) alpha_s 0.11963 (measured 0.1180) y_U 0.6007
+  line 4 equal: M_U 1.3530e16: 1/alpha_U 25.2511 1/alpha_em 127.9510 sin2 theta_W 0.23165 (measured 0.23122) alpha_s 0.11793 (measured 0.1180) y_U 0.5987
+  line 5 equal: M_U 1.0800e16: 1/alpha_U 25.4216 1/alpha_em 127.9510 sin2 theta_W 0.23261 (measured 0.23122) alpha_s 0.11423 (measured 0.1180) y_U 0.5944
+  line 6 equal: M_U 1.8600e16: 1/alpha_U 25.0099 1/alpha_em 127.9510 sin2 theta_W 0.23030 (measured 0.23122) alpha_s 0.12359 (measured 0.1180) y_U 0.6053
+G-BITS GREEN  coupling 2.51327412287183449e1 bits 0x403921FB54442D18 (staked 0x403921FB54442D18)
+G-TAU  RED  217 calls of solve_yu, 217 outside or unbracketed; largest |f(y)| 1.253e0 GeV at m_S 5.000000e3
+  m_S 3.000000e2 1/alpha_U 25.132741: y 1.00000000000000006e-1 inside true f(y-) Some(-1.2505994420978506) f(y) Some(-1.2505994420978506) f(y+) Some(-1.2505994420978503)
+  m_S 5.000000e3 1/alpha_U 25.132741: y 1.00000000000000006e-1 inside true f(y-) Some(-1.2514896262381225) f(y) Some(-1.2514896262381225) f(y+) Some(-1.2514896262381223)
+  m_S 2.650000e3 1/alpha_U 25.132741: y 1.00000000000000006e-1 inside true f(y-) Some(-1.2513038611381142) f(y) Some(-1.2513038611381142) f(y+) Some(-1.2513038611381142)
+  m_S 1.475000e3 1/alpha_U 25.132741: y 1.00000000000000006e-1 inside true f(y-) Some(-1.251125144238328) f(y) Some(-1.251125144238328) f(y+) Some(-1.2511251442383278)
+  m_S 8.875000e2 1/alpha_U 25.132741: y 1.00000000000000006e-1 inside true f(y-) Some(-1.250963965437723) f(y) Some(-1.250963965437723) f(y+) Some(-1.2509639654377227)
+G-ERR  GREEN  0 Err or non-finite
+window edges bits 0x408A064B5A1A075F 0x40A598C99C26E2A8 (staked 0x408A064B5A1A075F 0x40A598C99C26E2A8)
+C-MONO 1/alpha_em on the grid: monotone
+C-MONO sin2 theta_W on the grid: monotone
+C-MONO alpha_s on the grid: monotone
+C-MONO 1/alpha_em on the bisection's points: monotone
+
+HALF-1 gates (stake 8ef7044b), plant P-ERR
+G-PIN  GREEN
+  line 3 equal: M_U 1.4938e16: 1/alpha_U 25.1761 1/alpha_em 127.9510 sin2 theta_W 0.23123 (measured 0.23122) alpha_s 0.11963 (measured 0.1180) y_U 0.6007
+  line 4 equal: M_U 1.3530e16: 1/alpha_U 25.2511 1/alpha_em 127.9510 sin2 theta_W 0.23165 (measured 0.23122) alpha_s 0.11793 (measured 0.1180) y_U 0.5987
+  line 5 equal: M_U 1.0800e16: 1/alpha_U 25.4216 1/alpha_em 127.9510 sin2 theta_W 0.23261 (measured 0.23122) alpha_s 0.11423 (measured 0.1180) y_U 0.5944
+  line 6 equal: M_U 1.8600e16: 1/alpha_U 25.0099 1/alpha_em 127.9510 sin2 theta_W 0.23030 (measured 0.23122) alpha_s 0.12359 (measured 0.1180) y_U 0.6053
+G-BITS GREEN  coupling 2.51327412287183449e1 bits 0x403921FB54442D18 (staked 0x403921FB54442D18)
+G-TAU  GREEN  216 calls of solve_yu, 0 outside or unbracketed; largest |f(y)| 4.441e-16 GeV at m_S 3.000000e2
+G-ERR  RED  1 Err or non-finite
+  solve_yu Err at m_S -1e0 1/alpha_U 25.132741228718345: OutOfRange("m_tau too small at the lower bracket")
+window edges bits 0x408A064B5A1A075F 0x40A598C99C26E2A8 (staked 0x408A064B5A1A075F 0x40A598C99C26E2A8)
+C-MONO 1/alpha_em on the grid: monotone
+C-MONO sin2 theta_W on the grid: monotone
+C-MONO alpha_s on the grid: monotone
+C-MONO 1/alpha_em on the bisection's points: monotone
+
+HALF-1 gates (stake 8ef7044b), plant P-MONO
+G-PIN  GREEN
+  line 3 equal: M_U 1.4938e16: 1/alpha_U 25.1761 1/alpha_em 127.9510 sin2 theta_W 0.23123 (measured 0.23122) alpha_s 0.11963 (measured 0.1180) y_U 0.6007
+  line 4 equal: M_U 1.3530e16: 1/alpha_U 25.2511 1/alpha_em 127.9510 sin2 theta_W 0.23165 (measured 0.23122) alpha_s 0.11793 (measured 0.1180) y_U 0.5987
+  line 5 equal: M_U 1.0800e16: 1/alpha_U 25.4216 1/alpha_em 127.9510 sin2 theta_W 0.23261 (measured 0.23122) alpha_s 0.11423 (measured 0.1180) y_U 0.5944
+  line 6 equal: M_U 1.8600e16: 1/alpha_U 25.0099 1/alpha_em 127.9510 sin2 theta_W 0.23030 (measured 0.23122) alpha_s 0.12359 (measured 0.1180) y_U 0.6053
+G-BITS GREEN  coupling 2.51327412287183449e1 bits 0x403921FB54442D18 (staked 0x403921FB54442D18)
+G-TAU  GREEN  217 calls of solve_yu, 0 outside or unbracketed; largest |f(y)| 4.441e-16 GeV at m_S 3.000000e2
+G-ERR  GREEN  0 Err or non-finite
+window edges bits 0x408A064B5A1A075F 0x40A598C99C26E2A8 (staked 0x408A064B5A1A075F 0x40A598C99C26E2A8)
+C-MONO 1/alpha_em on the grid: monotone
+C-MONO sin2 theta_W on the grid: monotone
+C-MONO alpha_s on the grid: NOT MONOTONE
+C-MONO 1/alpha_em on the bisection's points: monotone
+

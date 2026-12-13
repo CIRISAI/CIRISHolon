@@ -639,6 +639,9 @@ The sources are opened in
   HAND-1 stage 1 taken whole (108 of 108 integrals on each beat, none capped; plants caught; G-H1c, G-H5, G-H6, G-H7
   green); G-H3's ratio clause was read below the integrator's floor, so amendment 5 (`HAND1_AMEND5.md`) reruns its
   longitudinal lines ten times tighter and reads it once the axes agree; the stage-1 read waits on that rerun.
+  At `3e-6 q^2` (list 0, 9 of 9, none capped): the ratio G-H3 reads, `q = 0.2` over `0.1`, resolved at `3.122`,
+  `3.051`, `3.073` (spread `0.071`); `q = 0.1` over `0.05` spread `0.422`, unresolved, so by amendment 5 the lines
+  run again at `3e-7 q^2`, list 0 first.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

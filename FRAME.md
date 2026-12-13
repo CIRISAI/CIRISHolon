@@ -119,7 +119,7 @@ The frame's claim: the heavy family's charged pieces, the top quark, the bottom 
 are read by a third, and its neutral piece is read whole. Give the heavy family's charged pieces
 that third. Then one measured mass gives the mass of the heaviest piece of matter. From
 the tau's mass the engine gets the top quark's: 173.3 GeV, against the measured 172.6. Its answer
-is very close to the one we measure.
+is close to the one we measure.
 
 It is a gentle test. The top quark's mass moves little when the share moves: a third gives a
 strength of 0.577, and any strength from 0.49 to 0.66 lands within three parts in a hundred. Why

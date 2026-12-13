@@ -443,7 +443,13 @@ The sources are opened in
   `51.9`. The forecast's three figures did not come out: no crossing where `K_x` about `1.46` was forecast, and
   `n*(2.02450)` is `1.39e4` against `3.4e4`. A convergent finding, credited: Branco, Gonzalez Felipe, Joaquim and
   Rebelo, and Akhmedov, Frigerio and Smirnov, found that up-type Dirac couplings fall short of the observed excess.
-  Owed: what breaks rank one (campaign 131), and one tan beta for the join and the top (campaign 136).
+  **The third's share is proved** (2026-12-13, `lean/CIRISHolon/ThirdShare.lean`, `conformance/unify/THIRD_SHARE.md`):
+  one read on three copies gives each copy `Gamma / 3` and its class the whole, so one copy's coupling is the whole's
+  over `sqrt 3`, `1.7321` beside the read's `1.731`. **THIRD-JOIN-1 is frozen** (branch `unify/third-join1`,
+  `13a8fe73`, after one review): the unified coupling at `1 / sqrt 3 = 0.5774` with the joining relation's unit Dirac
+  coupling, read at the top over the partner window (line T) and at the closed loop's horizon on the two edges of
+  campaign 38's cell (line J, on lane W).
+  Owed: THIRD-JOIN-1's two reads; which word is read as one copy; what breaks rank one (campaign 131).
 - **131. What breaks rank one.** The two light families get their masses from whatever breaks rank one inside the
   frame. The keystone lists nine candidates (B1 to B9) and four ninefold readings (N-a to N-d) and prefers none.
   Deliverable: each staked on the driven and read walk with a placed read, smallest decisive first, with the
@@ -554,7 +560,9 @@ The sources are opened in
   smallest run that completes it, staked first.
   One tan beta for the join and the top: campaign 130's read prints the coupling that closes the join at the band's
   edge at tan beta 50, `181.0` GeV, beside the top at the join, `178.5` GeV at tan beta `51.9`
-  (`TABLE_ROWS2_RESULTS.md`); whether one tan beta serves both is this campaign's run.
+  (`TABLE_ROWS2_RESULTS.md`); whether one tan beta serves both is this campaign's run. THIRD-JOIN-1 (campaign 130,
+  frozen 2026-12-13) makes it at one coupling fixed in advance: the unified coupling `1 / sqrt 3` fixes tan beta from
+  the tau, and its two lines read the top and the join there.
   Worked by hand on 2026-12-07 (`conformance/unify/TABLE_ROWS1_NOTE.md`, branch `docs/steelman-keystone`): dark
   matter as the complete sixteen, `16/3` of the baryons (`5.333` against `5.364 +- 0.065`); the matter of the universe
   from `eta` alone; one measured coupling with the meeting scale from the horizon; the neutrino rule's form from the

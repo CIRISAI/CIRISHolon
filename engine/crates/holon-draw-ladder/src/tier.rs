@@ -1,10 +1,10 @@
 //! The kernels the ladder's kernel scenes are drawn from, as those scenes use them: a run of a
 //! kernel, the calls a scene makes on it, and the bytes it draws.
 //!
-//! There are four SLOTS. Slot 0 is the kernel's tier LADDER (`engine/kernel/SPEC_LADDER.md`,
+//! There are five SLOTS. Slots 0 and 4 are the kernel's tier LADDER (`engine/kernel/SPEC_LADDER.md`,
 //! `kernel_ladder.wasm`), which scenes 3, 4, 14 and 15 draw from. Slots 1 to 3 are three
 //! instances of the base kernel's 3D walk on the cycled beat (tier S1P, `engine/kernel/SPEC_S1P.md`,
-//! `kernel.wasm`), the three copies of scene 14.
+//! `kernel.wasm`), the three copies of scene 14. Slot 4 is scene 4's second track.
 //!
 //! A scene does not compute its picture. It chooses which exports to call and when; the kernel
 //! writes the marks. Natively (the tests, `rungs_dump`) every call goes to the kernel's Rust
@@ -32,8 +32,14 @@ use std::cell::RefCell;
 pub use crate::kernel3::Kernel3;
 pub use crate::ladder::Ladder as Referee;
 
-/// How many slots there are: the tier LADDER, then the three base kernels.
-pub const SLOTS: usize = 4;
+/// How many slots there are: the tier LADDER, the three base kernels, and a second tier LADDER
+/// (scene 4's two tracks, light and matter, side by side).
+pub const SLOTS: usize = 5;
+
+/// Slot `s` holds a tier LADDER (0 and 4), not a base kernel (1 to 3).
+pub fn is_ladder(slot: u32) -> bool {
+    slot == 0 || slot == 4
+}
 
 /// One call on a kernel, with its arguments as its contract names them (SPEC_LADDER section 7;
 /// SPEC_S1 and SPEC_S1P for the `W3` calls, which go to slots 1 to 3).
@@ -139,7 +145,7 @@ pub enum Ref {
 impl Ref {
     /// A fresh referee for slot `slot`.
     pub fn for_slot(slot: u32) -> Ref {
-        if slot == 0 {
+        if is_ladder(slot) {
             Ref::Ladder(Box::new(Referee::new()))
         } else {
             Ref::Walk3(Box::new(Kernel3::new()))
@@ -283,7 +289,7 @@ struct Bus {
 }
 
 thread_local! {
-    static BUS: RefCell<Bus> = const { RefCell::new(Bus { words: Vec::new(), owner: [0; SLOTS], attached: [None, None, None, None], buf: Vec::new(), generation: 0, claimed: 0 }) };
+    static BUS: RefCell<Bus> = const { RefCell::new(Bus { words: Vec::new(), owner: [0; SLOTS], attached: [None, None, None, None, None], buf: Vec::new(), generation: 0, claimed: 0 }) };
 }
 
 /// A new tick: the last tick's calls are dropped (`Ladder::advance` calls this first). The owners
@@ -356,7 +362,7 @@ pub fn reset() {
     BUS.with(|b| {
         let mut b = b.borrow_mut();
         b.generation += 1;
-        b.attached = [None, None, None, None];
+        b.attached = [None, None, None, None, None];
     })
 }
 
@@ -385,7 +391,7 @@ pub struct Run {
 impl Run {
     pub fn new(id: u32, slot: u32) -> Run {
         // the tier LADDER's referee is 256 KB and is made at once; a base kernel's (8 MB) when it starts
-        let referee = if slot == 0 { Some(Ref::for_slot(0)) } else { None };
+        let referee = if is_ladder(slot) { Some(Ref::for_slot(slot)) } else { None };
         Run { id, slot, referee, generation: generation(), live: false, log: Vec::new(), cells: RefCell::new(None) }
     }
 
@@ -406,7 +412,7 @@ impl Run {
 
     /// Let the referee go (its scene left the view); the next start makes a new one.
     pub fn release(&mut self) {
-        if self.slot > 0 {
+        if !is_ladder(self.slot) {
             self.referee = None;
         }
         *self.cells.borrow_mut() = None;

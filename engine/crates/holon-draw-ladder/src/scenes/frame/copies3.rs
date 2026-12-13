@@ -38,7 +38,7 @@ pub const BUDGET_3D: i32 = 4915;
 /// The work budget that keeps the kernel's walk fine (SPEC_S1 section 3).
 pub const WORK_3D: i32 = 262_144;
 /// The zoom and the pose of the 3D half, and of the half along the line.
-pub const Z_3D: f64 = -20.25;
+pub const Z_3D: f64 = -20.22;
 pub const Z_LINE: f64 = -20.4;
 pub const POSE_3D: (f64, f64) = (0.72, 0.5);
 pub const POSE_LINE: (f64, f64) = (-std::f64::consts::FRAC_PI_2, 1.05);
@@ -52,17 +52,32 @@ pub const HOLON_FADE: f64 = 0.035;
 const CLASS: [[u8; 3]; 3] = [[224, 122, 95], [130, 179, 102], [106, 155, 204]];
 const BONE: [u8; 3] = [237, 233, 223];
 
-/// When each copy reaches frame 8: the end of beat 1, so beat 2 shows the three grown.
-fn grown_at() -> f64 {
-    beat_start(SCENE, 2)
-}
+/// The frame the copies stand at while they are shown apart, and how far apart they stand
+/// (half-cells along each axis, copy `r` at `(r - 1) x APART`): the stand-alone page's
+/// composition (`docs/holon-draw/checks/kernel3d.html`), at a size the phone shows whole.
+pub const FRAME_APART: i32 = 5;
+pub const APART: f64 = 12.0;
+/// The tile fades of the boxes off the middle layer once the three are together, and on it.
+pub const FAINT: f64 = 4.0;
 
-/// The script every copy runs, the same calls on each kernel.
+/// Beat 2's steps, seconds from its start: the two copies fade in as the three move apart, stand
+/// apart, slide together, then all three run on to frame 8.
+const APPEAR: (f64, f64) = (0.0, 0.6);
+const SLIDE: (f64, f64) = (0.9, 1.9);
+const ON: (f64, f64) = (2.0, 2.8);
+
+/// The script every copy runs, the same calls on each kernel: to frame 5 by the end of beat 1,
+/// held while the three stand apart and slide together, then on to frame 8.
 pub fn script3() -> Script {
-    let t8 = grown_at();
+    let b2 = beat_start(SCENE, 2);
     Script {
         preamble: vec![Call::W3SetBudget(BUDGET_3D, WORK_3D)],
-        segs: vec![Seg::new(0.0, FRAMES_3D as f64 / t8 * 1.0001, vec![Call::W3Init, Call::W3Cycle(1)]), Seg::new(t8, 0.0, vec![])],
+        segs: vec![
+            Seg::new(0.0, FRAME_APART as f64 / b2 * 1.0001, vec![Call::W3Init, Call::W3Cycle(1)]),
+            Seg::new(b2, 0.0, vec![]),
+            Seg::new(b2 + ON.0, (FRAMES_3D - FRAME_APART) as f64 / (ON.1 - ON.0) * 1.0001, vec![]),
+            Seg::new(b2 + ON.1, 0.0, vec![]),
+        ],
         cycle: story::reading_hold(SCENE),
     }
 }
@@ -97,6 +112,18 @@ impl Copies3 {
     }
     fn at(&self, t: f64) -> f64 {
         smooth((t - beat_start(SCENE, 3)) / TURN_S)
+    }
+
+    /// How far apart the three stand (1 apart, 0 together), and how far the layers off the middle
+    /// have faded once they are together (0 not at all, 1 to FAINT).
+    pub fn apart(&self) -> (f64, f64) {
+        let u = self.t() - beat_start(SCENE, 2);
+        if u < 0.0 {
+            return (0.0, 0.0);
+        }
+        let out = smooth((u - APPEAR.0) / (APPEAR.1 - APPEAR.0));
+        let back = smooth((u - SLIDE.0) / (SLIDE.1 - SLIDE.0));
+        (out * (1.0 - back), back)
     }
 
     /// The frame each copy is on, and its cells digest (the kernel's when its bytes are drawn).
@@ -233,10 +260,12 @@ impl Scene for Copies3 {
         if b < 2 {
             put([0.0, 0.0, -10.0], "one copy", 0.0, CLASS[0]);
         } else {
-            // the three named down the line, each in its colour
+            // the three named beside their shapes while apart, and down the line once together
+            let (apart, _) = self.apart();
             for (r, name) in ["copy one", "copy two", "copy three"].iter().enumerate() {
-                let k = -2.0 * (FRAMES_3D as f64) + 2.0 * r as f64;
-                put([k, k, k - 4.0 - 3.0 * r as f64], name, 0.0, CLASS[r]);
+                let o = 2.0 * r as f64 / 3.0 + (r as f64 - 1.0) * APART * apart;
+                let below = -(2.0 * FRAME_APART as f64 + 2.0) - 3.0 * r as f64 * (1.0 - apart);
+                put([o, o, o + below], name, 0.0, CLASS[r]);
             }
         }
         Overlay { marks: Vec::new(), labels }
@@ -257,33 +286,44 @@ impl Scene for Copies3 {
         if a3 > 0.01 {
             out.push(self.guide(a3 * if self.beat() < 3 { 1.0 } else { 0.5 }));
         }
+        let (apart, together) = self.apart();
         for r in 0..3usize {
-            let o = 2.0 * r as f64 / 3.0;
+            let o = 2.0 * r as f64 / 3.0 + (r as f64 - 1.0) * APART * apart;
             let a = a3 * if r == 0 { 1.0 } else { appear };
             let (t, _) = self.three[r].tile(0x5300_1410 + r as u64, [o, o, o], a);
             if a <= 0.01 {
                 continue;
             }
-            // the kernel's records as they stand: the boxes of the lit sites, tinted with the
-            // class colour, and the holon (the last record) on a tile of its own, faint
+            // the kernel's records as they stand, cut (read, not changed) into three tiles: the
+            // boxes off the middle layer, the middle layer's (the kernel's layer at z = 0), and
+            // the holon (the last record), each tinted with the class colour
             let c = CLASS[r];
             let mut boxes = t;
             let holon = boxes.marks.pop();
             for k in 0..3 {
                 boxes.params[PARAM_DIM + k] = c[k] as f32 / 255.0;
             }
+            let (mid, rest): (Vec<Instance>, Vec<Instance>) = boxes.marks.drain(..).partition(|m| m.pos[2] == 0.0);
+            let fade = BOX_FADE - (BOX_FADE - FAINT) * together;
+            let mut rest_t = boxes.clone();
+            rest_t.marks = rest;
             // a lit site's alpha is the kernel's sqrt of its weight, a few hundredths: the tile's
-            // fade lifts all of them alike, as the stand-alone page of the three copies does
-            // (docs/holon-draw/checks/kernel3d.html, FULL = 45)
-            boxes.params[PARAM_DIM + 3] = (a * BOX_FADE) as f32;
+            // fade lifts all of them alike, as the stand-alone page does (FULL = 45, FAINT = 4)
+            rest_t.params[PARAM_DIM + 3] = (a * fade) as f32;
+            let mut mid_t = boxes;
+            mid_t.id += 4;
+            mid_t.layer = 2;
+            mid_t.marks = mid;
+            mid_t.params[PARAM_DIM + 3] = (a * BOX_FADE) as f32;
             if let Some(hm) = holon {
-                let mut ht = boxes.clone();
-                ht.id += 8;
+                let mut ht = mid_t.clone();
+                ht.id += 4;
                 ht.marks = vec![hm];
                 ht.params[PARAM_DIM + 3] = (a * HOLON_FADE) as f32;
                 out.push(ht);
             }
-            out.push(boxes);
+            out.push(rest_t);
+            out.push(mid_t);
         }
         out
     }

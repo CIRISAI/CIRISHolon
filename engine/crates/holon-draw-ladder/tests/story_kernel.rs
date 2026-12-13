@@ -218,7 +218,7 @@ fn the_calls_on_the_bus_round_trip_through_their_words() {
         assert_eq!(Call::from_words(&c.words(slot)), Some((slot, c)));
     }
     assert_eq!(Call::from_words(&[0.0, 17.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), None);
-    assert_eq!(Call::from_words(&[4.0, 7.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), None, "no slot 4");
+    assert_eq!(Call::from_words(&[5.0, 7.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), None, "no slot 5");
 }
 
 /// Drives a scene by itself on rails to rail time `until` (a view, the rail's time, an advance).
@@ -246,23 +246,19 @@ fn mid(n: u8, k: usize) -> f64 {
 
 #[test]
 fn what_mass_is_light_never_turns_matter_turns_and_is_slower() {
-    use holon_draw_ladder::scenes::frame::Walk;
-    let mut w = Walk::mass();
+    use holon_draw_ladder::scenes::frame::mass2::Mass2;
+    let mut w = Mass2::new();
     drive(&mut w, mid(4, 1));
-    let light = w.speed(3).unwrap();
-    eprintln!("light: turned {}, speed {light}", w.turned());
-    assert_eq!(w.turned(), 0.0, "light turns nothing");
-    assert!((light - 1.0).abs() < 1e-12, "light goes one cell a frame: {light}");
-    drive(&mut w, mid(4, 2));
-    let matter = w.speed(3).unwrap();
-    eprintln!("matter: turned {}, speed {matter}", w.turned());
-    assert!(w.turned() > 1e-3 && matter < 0.95 && matter > 0.0, "matter turns and is slower: {matter}");
+    let (l, m) = w.speeds().unwrap();
+    eprintln!("light {l}, matter {m}, turned {:?}", w.turned());
+    assert_eq!(w.turned().0, 0.0, "light turns nothing");
+    assert!((l - 1.0).abs() < 1e-12, "light goes one cell a frame: {l}");
+    assert!(w.turned().1 > 1e-3 && m < 0.95 && m > 0.0, "matter turns and is slower: {m}");
     drive(&mut w, mid(4, 4));
-    let heavier = w.speed(3).unwrap();
-    eprintln!("heavier: turned {}, speed {heavier}", w.turned());
-    assert!(heavier < matter, "heavier is slower: {heavier} against {matter}");
-    // the count is kept: the walk is reversible
-    assert!((w.out(0) - 1.0).abs() < 1e-12, "{}", w.out(0));
+    let (l2, h) = w.speeds().unwrap();
+    eprintln!("light {l2}, heavier {h}");
+    assert!((l2 - 1.0).abs() < 1e-12 && h < m, "heavier is slower: {h} against {m}");
+    assert!((w.light.run.tier().ld_norm() - 1.0).abs() < 1e-12 && (w.matter.run.tier().ld_norm() - 1.0).abs() < 1e-12);
 }
 
 #[test]
@@ -309,7 +305,8 @@ fn three_copies_in_3d_are_three_kernels_with_one_digest_and_no_mark_cut() {
     use holon_draw_ladder::scenes::frame::copies3::{Copies3, BUDGET_3D, FRAMES_3D};
     use holon_draw_ladder::Scene;
     let mut c = Copies3::new();
-    drive(&mut c, mid(14, 2));
+    // beat 2, after the three slid together and ran on to frame 8
+    drive(&mut c, mid(14, 2) + 1.4);
     let k = c.copies();
     eprintln!("{k:?} {}", c.line_text());
     assert!(k.iter().all(|x| x.0 == FRAMES_3D as u64 && x.1 == k[0].1 && x.1.is_some()), "three copies at frame 8, one cells digest: {k:?}");

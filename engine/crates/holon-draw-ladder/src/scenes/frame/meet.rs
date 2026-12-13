@@ -17,7 +17,7 @@ use crate::tier::Call;
 use crate::view::View;
 use crate::{Label, Overlay, Scene};
 use holon_draw::ladder::Status;
-use holon_draw::Tile;
+use holon_draw::{Instance, Kind, Tile};
 
 /// The rung's span: from the counted gap's top to scene 4 (what mass is).
 pub const MEET_LO: f64 = super::GAP_TOP; // -22.3
@@ -34,6 +34,9 @@ pub const C2: f64 = 0.85;
 /// The thing's and the partner's own turn each frame, radians.
 pub const TURN_T: f64 = 0.45;
 pub const TURN_P: f64 = -0.6;
+
+/// The arrows' length (STYLE ARROW): a whole arrow is this many cells long.
+pub const ARROW: f64 = 2.6;
 
 /// The tile's origin: the meeting place, in the middle of the picture.
 const ORIGIN: [f64; 3] = [0.0, 0.0, -1.0];
@@ -52,7 +55,7 @@ pub fn script() -> Script {
     let hold = story::reading_hold(SCENE);
     let at = |k: usize| beat_start(k, hold);
     Script {
-        preamble: vec![Call::StyleReset, Call::SetBudget(2048), Call::Style(9, 2.6), Call::Style(10, 0.5)],
+        preamble: vec![Call::StyleReset, Call::SetBudget(2048), Call::Style(9, ARROW), Call::Style(10, 0.38)],
         segs: vec![
             Seg::new(0.0, 3.0001 / at(1).max(1e-9), vec![Call::MeetInit { t: THING, p: PARTNER }, set(0.0)]),
             Seg::new(at(1), 1.15, vec![]),
@@ -193,38 +196,98 @@ impl Scene for Meet {
     }
     fn overlay(&self, _z: f64, view: &View) -> Overlay {
         let b = self.beat();
-        let xt = -0.5; // the thing stands at cell 7 once it has come (x = 7 - 7.5)
+        let g = self.geometry();
         let mut labels = Vec::new();
         let mut put = |p: [f64; 3], text: &str, dx: f32, dy: f32, c: [u8; 3]| {
             if let Some(l) = label_at(view, p, ORIGIN, text, dx, dy, c) {
                 labels.push(l);
             }
         };
-        let arrow = 2.6;
-        let foot = xt + arrow * self.along();
-        put([xt, 0.0, 1.0], "the thing", -34.0, 30.0, AMBER);
-        put([xt + 1.0, 0.0, 1.0], "a partner", 46.0, 30.0, SAGE);
-        if b >= 1 && self.met() {
-            put([0.0, 0.0, 1.0], "the read", 0.0, -56.0, BONE);
-        }
-        if b >= 2 {
-            put([xt - 1.5, 0.0, 1.0], "the line", -60.0, 54.0, BONE);
+        put([g.xt, 0.0, 1.0], "the thing", -10.0, 26.0, AMBER);
+        put([g.xp, 0.0, 1.0], "a partner", 30.0, 26.0, SAGE);
+        if b >= 1 && g.met {
+            put([5.5, 0.0, 1.0], "the read's line", 0.0, -22.0, BONE);
         }
         if b >= 3 {
-            put([foot, 0.0, 1.0], "kept whole", -30.0, 6.0, AMBER);
+            put([g.xt + ARROW * g.along, 0.0, 1.0], "kept whole", -20.0, 14.0, AMBER);
         }
-        if (4..7).contains(&b) && self.across() > 0.2 {
-            put([foot, 0.0, 1.0 + arrow * self.across()], "fades", -40.0, -24.0, AMBER);
+        if (4..6).contains(&b) && g.across > 0.2 {
+            put(g.tip, "fades", -36.0, -18.0, BONE);
         }
-        if b == 5 {
-            put([xt, 0.0, 1.0 + arrow], "paid back", 0.0, -60.0, AMBER);
+        if let Some(q) = g.gone {
+            if b >= 1 && q < 4.0 {
+                put([g.xt + 1.0 + 1.5 * q, 0.8 * q, 1.0 + 0.6 * q], "takes a mark", 26.0, -24.0, SAGE);
+            }
         }
-        if b == 6 && self.across() <= 0.2 {
-            put([foot, 0.0, 1.0], "on the line, it lasts", -20.0, -40.0, AMBER);
+        if g.paid {
+            put([g.xt, 0.0, 1.0 + 0.9], "pays", 0.0, -40.0, AMBER);
+        }
+        if b == 6 && g.across <= 0.2 {
+            put([g.xt + ARROW * g.along, 0.0, 1.0], "on the line, it lasts", -30.0, -40.0, AMBER);
         }
         Overlay { marks: Vec::new(), labels }
     }
     fn tiles(&mut self, _z: f64, _clock: f64, alpha: f64) -> Vec<Tile> {
-        vec![self.player.tile(0x5300_0300, ORIGIN, alpha).0]
+        let kernel = self.player.tile(0x5300_0300, ORIGIN, alpha).0;
+        let g = self.geometry();
+        // the scene's own marks, placed by the kernel's numbers: the read's line through both
+        // things and well past them while they meet; the part of each arrow along that line,
+        // bright in its colour (the tier draws the part across, pale); a pulse into the thing
+        // when the pump pays
+        let mut m = Vec::new();
+        if g.met {
+            let mut line = Instance::new(Kind::Rod, [-7.5, 0.0, 1.0], [0.035, 0.0, 0.0]).colour([255, 255, 255, 150]);
+            line.aux = [7.5, 0.0, 1.0];
+            m.push(line);
+        }
+        for (x, along, c) in [(g.xt, g.along, AMBER), (g.xp, g.p_along, SAGE)] {
+            if along.abs() > 1e-9 {
+                let mut r = Instance::new(Kind::Rod, [x as f32, 0.0, 1.0], [0.11, 0.0, 0.0]).colour([c[0], c[1], c[2], 255]);
+                r.aux = [(x + ARROW * along) as f32, 0.0, 1.0];
+                m.push(r);
+            }
+        }
+        if g.paid {
+            m.push(Instance::new(Kind::Sphere, [g.xt as f32, 0.0, 1.0], [0.75, 0.0, 0.0]).colour([AMBER[0], AMBER[1], AMBER[2], 90]));
+        }
+        let mut params = holon_draw::PARAMS_NEUTRAL;
+        params[holon_draw::PARAM_DIM + 3] = alpha.clamp(0.0, 1.0) as f32;
+        vec![kernel, Tile { id: 0x5300_0301, origin: ORIGIN, version: 1, layer: 1, screen: false, params, marks: m }]
+    }
+}
+
+/// Where the kernel's two things stand and what they hold, read from the tier (its header and
+/// `ld_out`), for the scene's own marks and words.
+struct Geometry {
+    xt: f64,
+    xp: f64,
+    met: bool,
+    along: f64,
+    across: f64,
+    p_along: f64,
+    tip: [f64; 3],
+    /// Frames since a partner left, while one is leaving.
+    gone: Option<f64>,
+    /// The pump just paid the thing back.
+    paid: bool,
+}
+
+impl Meet {
+    fn geometry(&self) -> Geometry {
+        let r = self.player.run.tier();
+        let a = r.a_t();
+        let xt = r.x_t() as f64 - 7.5;
+        let gone = (r.gone_age() >= 0 && r.gone_age() < 6).then(|| r.gone_age() as f64);
+        Geometry {
+            xt,
+            xp: r.x_p() as f64 - 7.5,
+            met: r.met() == 1,
+            along: a[2],
+            across: (a[0] * a[0] + a[1] * a[1]).sqrt(),
+            p_along: r.a_p()[2],
+            tip: [xt + ARROW * a[2], ARROW * a[0], 1.0 + ARROW * a[1]],
+            gone,
+            paid: r.gone_age() == 0 && self.player.seg() == 2,
+        }
     }
 }

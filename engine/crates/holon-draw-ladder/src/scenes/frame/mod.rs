@@ -9,6 +9,7 @@ pub mod first;
 mod grid;
 pub mod kscene;
 pub mod kwalk;
+pub mod mass2;
 pub mod meet;
 
 pub use baryo::{Baryo, BARYO_HI, BARYO_LO, BARYO_UNIT};
@@ -43,7 +44,7 @@ pub fn story() -> Vec<Box<dyn Scene>> {
     let first = First::new();
     let gap = Gap::above(&grid);
     let read = Meet::new();
-    let mass = Walk::mass();
+    let mass = mass2::Mass2::new();
     let copies = Copies3::new();
     let shared = Walk::shared();
     let baryo = Baryo::new();

@@ -119,7 +119,7 @@ impl Player {
 
     /// `k` frames on this run's kernel: `ld_frame` on the tier LADDER, `w3_frame` on a base kernel.
     fn frame_call(&self, k: i32) -> Call {
-        if self.run.slot() == 0 {
+        if crate::tier::is_ladder(self.run.slot()) {
             Call::Frame(k)
         } else {
             Call::W3Frame(k)
@@ -175,7 +175,7 @@ impl Player {
             self.run.live = false;
             self.rail.set(None);
             // a base kernel's referee holds 8 MB: let it go a second after the scene left the view
-            if self.run.slot() > 0 && self.away > 1.0 && self.started {
+            if !crate::tier::is_ladder(self.run.slot()) && self.away > 1.0 && self.started {
                 self.run.release();
                 self.started = false;
             }
@@ -237,4 +237,20 @@ impl Player {
     pub fn source(&self) -> Source {
         self.run.source()
     }
+}
+
+/// A strip of cells under a track of the tier's walk: one flat box a cell, from cell `i0` to
+/// `i1` (only those of class `class` when the lane holds every `every`th cell), at the tier's own placing across (`i - (n - 1) / 2`) and `y` across the track. It is the
+/// ground the walk runs on, drawn by the scene and never moved; the walk's own marks stand on it.
+pub fn strip(id: u64, origin: [f64; 3], y: f64, i0: i32, i1: i32, n: i32, every: i32, class: i32, alpha: f64) -> Tile {
+    let marks = (i0..=i1)
+        .filter(|i| i.rem_euclid(every) == class)
+        .map(|i| {
+            let x = i as f32 - (n - 1) as f32 * 0.5;
+            holon_draw::Instance::new(holon_draw::Kind::Box, [x, y as f32, -0.06], [0.9, 0.9, 0.06]).colour([70, 82, 77, 255])
+        })
+        .collect();
+    let mut params = PARAMS_NEUTRAL;
+    params[PARAM_DIM + 3] = alpha.clamp(0.0, 1.0) as f32;
+    Tile { id, origin, version: 1, layer: 0, screen: false, params, marks }
 }

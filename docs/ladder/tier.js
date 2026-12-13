@@ -19,7 +19,9 @@
 // The codes are tier::Call's, in its order (engine/crates/holon-draw-ladder/src/tier.rs).
 
 export const WORDS = 10;
-export const SLOTS = 4;
+export const SLOTS = 5;
+/** Slots 0 and 4 hold the tier LADDER; 1 to 3 the base kernel. */
+export const isLadder = (slot) => slot === 0 || slot === 4;
 /** Where the tier LADDER says its marks are, and the S1P tier's marks (MARKS3, the count at 160). */
 export const LADDER_LAYOUT = Object.freeze({ marksPtrExport: "ld_marks_ptr", countExport: "ld_mark_count" });
 export const S1P_LAYOUT = Object.freeze({ marksPtr: 0x1900000, countPtr: 160 });
@@ -57,7 +59,7 @@ function baseCall(e, c) {
 
 /** Makes call `c` on the kernel in `slot`. Returns false for a code that kernel does not take. */
 export function makeCall(slot, e, c) {
-  return slot === 0 ? ladderCall(e, c) : baseCall(e, c);
+  return isLadder(slot) ? ladderCall(e, c) : baseCall(e, c);
 }
 
 async function bytesOf(source) {
@@ -78,10 +80,12 @@ async function bytesOf(source) {
  * @param {Function} loadKernel kernel.js's loader
  */
 export async function tierRelay(w, sources, loadKernel) {
-  const slots = [null, null, null, null];
+  const slots = [null, null, null, null, null];
   let baseBytes = null, loading = null;
   try {
-    slots[0] = await loadKernel(await bytesOf(sources.ladder), LADDER_LAYOUT);
+    const ladderBytes = await bytesOf(sources.ladder);
+    slots[0] = await loadKernel(ladderBytes, LADDER_LAYOUT);
+    slots[4] = await loadKernel(ladderBytes, LADDER_LAYOUT); // scene 4's second track
   } catch (e) {
     return null;
   }
@@ -101,7 +105,7 @@ export async function tierRelay(w, sources, loadKernel) {
       slots[1] = slots[2] = slots[3] = null; // let the 96 MB go
     }
     const n = w.hl_tier_calls();
-    const touched = [false, false, false, false];
+    const touched = [false, false, false, false, false];
     if (n > 0) {
       // the calls, copied out before the ladder's memory can move
       const calls = new Float64Array(w.memory.buffer, w.hl_tier_calls_ptr(), n * WORDS).slice();
@@ -119,7 +123,7 @@ export async function tierRelay(w, sources, loadKernel) {
       const { bytes } = k.marks();
       const at = w.hl_tier_marks_buf(bytes.length);
       new Uint8Array(w.memory.buffer, at, bytes.length).set(bytes);
-      if (slot === 0) w.hl_tier_attach(0, bytes.length, e.ld_digest(), 0n);
+      if (isLadder(slot)) w.hl_tier_attach(slot, bytes.length, e.ld_digest(), 0n);
       else w.hl_tier_attach(slot, bytes.length, e.w3_marks_digest(), e.w3_cells_digest());
     }
     return n;

@@ -215,7 +215,7 @@ pub static SCENES: [StoryScene; 15] = [
             "The picture is two things and the reversible step they share, run on the kernel (tier LADDER, engine/kernel/SPEC_LADDER.md section 4; lean/CIRISHolon/Meeting.lean): each side keeps what lies along the line exactly and loses across it by what the other holds along it, and the pair's whole is kept. In the record's own regime (RENT-CUT-1, 4,096 patterns) the pump pays 7.873 % a beat, and let go, half is left after 41 beats.",
             "WHOSE RESULTS THESE ARE. A damping that keeps one axis and shrinks the plane across it is the phase-damping channel; its two-operator form is Kraus's; that it is one reversible step with a partner that is then let go is Stinespring's theorem; a fresh partner at every step is the collision model of Rau and of Scarani, Ziman, Stelmachovic, Gisin and Buzek; that the axis kept is chosen by how a thing meets its surroundings is Zurek's pointer basis, after Joos and Zeh; that a state is a relation between two things that meet, with no observer outside, is Rovelli's. The paper is papers/0/the_read.tex.",
         ],
-        home: (crate::scenes::frame::MEET_HOME, -FLAT, 0.42),
+        home: (crate::scenes::frame::MEET_HOME, -FLAT, 0.75),
     },
     StoryScene {
         n: 4,
@@ -232,7 +232,7 @@ pub static SCENES: [StoryScene; 15] = [
         credit: "Feynman",
         control: None,
         fine: &["The walk is the base kernel's own law (engine/kernel/SPEC.md section 4), run on the ladder's kernel tier at a hop of one with the read on every cell, bit for bit: a read mixes the two directions of travel at a cell. Mass as a reversal amplitude in one space dimension is Feynman's."],
-        home: (crate::scenes::frame::MASS_HOME, -FLAT, 0.3),
+        home: (crate::scenes::frame::MASS_HOME, -FLAT, 0.85),
     },
     StoryScene {
         n: 5,
@@ -426,7 +426,7 @@ pub static SCENES: [StoryScene; 15] = [
         name: "one read, shared",
         built: true,
         sentences: &[
-            "A thing spread over all three copies is read by a third.",
+            "A thing spread over three copies is read by a third.",
             "A thing on the read's own copy is read whole.",
             "Three thirds make the whole, with nothing left over.",
             "Give the heavy family's charged pieces that third.",

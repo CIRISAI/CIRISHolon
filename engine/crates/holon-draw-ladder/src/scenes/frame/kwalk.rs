@@ -51,17 +51,18 @@ pub fn x_of(i: f64) -> f64 {
     i - (N - 1) as f64 * 0.5
 }
 
-fn init(hop: i32, period: i32, cls: i32, order: i32, start: i32, a: f64) -> Call {
+pub(crate) fn init(hop: i32, period: i32, cls: i32, order: i32, start: i32, a: f64) -> Call {
     Call::WalkInit { hop, period, cls, n: N, order, start, a }
 }
 
 /// The STYLE every walk scene sets (section 6): taller cells and holons than the tier's
 /// defaults, so a cell of the picture reads on a phone, and lanes far enough apart to be seen
 /// side by side from above; the page's palette (PAINT's defaults) kept.
-fn preamble(hmax: f64, lane: f64, holonz: f64, holonr: f64) -> Vec<Call> {
+fn preamble(hmax: f64, lane: f64, holonz: f64, holonr: f64, gain: f64) -> Vec<Call> {
     vec![
         Call::StyleReset,
         Call::SetBudget(2048),
+        Call::Style(0, gain),   // GAIN: how much weight a cell needs to stand full height
         Call::Style(1, hmax),   // HMAX: how tall a cell holding all the thing stands
         Call::Style(2, lane),   // LANE: how far apart the three lanes are drawn
         Call::Style(3, 0.86),   // CELLW
@@ -108,7 +109,7 @@ impl Kindof {
             // 0 and 1: light, a = 1, one cell a frame, never turning. 2: matter, a = 0.8, turning at
             // every cell it meets, spreading and slower. 3 and 4: heavier, a = 0.5.
             Kindof::Mass => Script {
-                preamble: preamble(7.0, 3.0, 9.5, 1.4),
+                preamble: preamble(7.0, 3.0, 9.5, 1.4, 12.0),
                 segs: vec![
                     Seg::new(0.0, 4.0, vec![init(1, 1, 0, 0, 1, 1.0)]),
                     Seg::new(at(2), 4.0, vec![init(1, 1, 0, 0, 1, 0.8)]),
@@ -121,7 +122,7 @@ impl Kindof {
             // apart. 3 and 4: the read on class 0 turns that copy alone, the other two run on. 5:
             // `ld_set_cls` moves the read to class 1.
             Kindof::Copies => Script {
-                preamble: preamble(6.0, 7.0, 8.5, 1.0),
+                preamble: preamble(1.5, 5.0, 3.0, 0.8, 12.0),
                 segs: vec![
                     Seg::new(0.0, 0.0, vec![init(3, 3, 0, 1, 2, 1.0)]).lanes(0.01, 1.0, 1.0),
                     Seg::new(at(3), 1.0, vec![Call::SetA(0.8)]).lanes(0.01, 1.0, 1.0),
@@ -133,7 +134,8 @@ impl Kindof {
             // the read's own class. 2: spread again, and the three shares. 3 to 5: spread again,
             // the top quark's line.
             Kindof::Shared => Script {
-                preamble: preamble(6.0, 7.0, 8.5, 1.0),
+                // the spread thing holds 1/48 a cell: GAIN 80 stands it up
+                preamble: preamble(1.5, 5.0, 3.0, 0.8, 80.0),
                 segs: vec![
                     Seg::new(0.0, 1.2, vec![init(3, 3, 0, 1, 3, 0.8)]).lanes(0.8, 0.0, 1.0),
                     Seg::new(at(1), 1.2, vec![init(3, 3, 0, 1, 6, 0.8)]).lanes(0.01, 1.0, 1.0),
@@ -402,13 +404,10 @@ impl Scene for Walk {
                     for k in 0..3usize {
                         let m = x_of(tier.ld_mean_class(k as i32));
                         let y = self.lanes_y(k);
-                        let text = if k == heavy {
-                            "the read sits here: heavy"
-                        } else if b >= 4 {
-                            "no mass"
-                        } else {
-                            ["copy one", "copy two", "copy three"][k]
-                        };
+                        let text = if k == heavy { "heavy" } else { "light" };
+                        if k == heavy {
+                            put([m - 5.0, y, 0.0], "the read sits here", 16.0, BONE);
+                        }
                         put([m, y, hz], text, -18.0, CLASS[k]);
                     }
                 }
@@ -417,14 +416,15 @@ impl Scene for Walk {
                 let seg = self.player.seg();
                 let m = x_of(tier.ld_mean_class(0));
                 if b <= 1 {
-                    put([m, self.lanes_y(0), hz], if seg == 1 { "read whole" } else { "a third is read" }, -18.0, CLASS[0]);
+                    let caught = if seg == 1 { "caught whole".to_string() } else { format!("caught: a third, {:.4}", self.caught()) };
+                    put([m, self.lanes_y(0), hz], &caught, -18.0, CLASS[0]);
                     if seg == 0 {
                         for k in 1..3usize {
                             put([x_of(tier.ld_mean_class(k as i32)), self.lanes_y(k), hz], "runs on", -18.0, CLASS[k]);
                         }
                     }
                 }
-                if b == 2 || b == 3 {
+                if b == 2 {
                     // the three shares the kernel reads, as three parts filling one whole
                     let d = view.dpr as f32;
                     let w = ((view.width - view.inset_right) as f32 * 0.6).min(420.0 * d);
@@ -448,12 +448,19 @@ impl Scene for Walk {
                 if b >= 3 {
                     put([m, self.lanes_y(0), hz], "the charged pieces: a third", -18.0, CLASS[0]);
                 }
-                if b >= 4 {
+                if b >= 3 {
+                    // the top quark's mass: two bars of nearly equal length, with their numbers
                     let d = view.dpr as f32;
-                    let x0 = 16.0 * d;
-                    extra.push(crate::Label { text: format!("the top quark, from the tau: {TOP_ENGINE_GEV:.2} GeV"), x: x0, y: 20.0 * d, align: -1, style: holon_draw::ui::HEADING, colour: [AMBER[0], AMBER[1], AMBER[2], 240] });
-                    if b >= 5 {
-                        extra.push(crate::Label { text: format!("measured: {TOP_MEASURED_GEV:.2} GeV"), x: x0, y: 40.0 * d, align: -1, style: holon_draw::ui::HEADING, colour: [BONE[0], BONE[1], BONE[2], 240] });
+                    let w = ((view.width - view.inset_right) as f32 * 0.7).min(520.0 * d);
+                    let x0 = 0.5 * ((view.width - view.inset_right) as f32 - w);
+                    let full = 180.0f32;
+                    for (k, (v, text, c)) in [(TOP_ENGINE_GEV, format!("from the tau's mass: {TOP_ENGINE_GEV:.2} GeV"), AMBER), (TOP_MEASURED_GEV, format!("measured: {TOP_MEASURED_GEV:.2} GeV"), BONE)].into_iter().enumerate() {
+                        let y = 20.0 * d + k as f32 * 46.0 * d;
+                        let len = w * v as f32 / full;
+                        let mut q = Instance::new(Kind::Quad, [x0 + 0.5 * len, y + 9.0 * d, 0.0], [len, 18.0 * d, 0.0]).colour([c[0], c[1], c[2], 220]);
+                        q.aux[0] = 4.0 * d;
+                        marks.push(q);
+                        extra.push(crate::Label { text, x: x0, y: y + 20.0 * d, align: -1, style: holon_draw::ui::HEADING, colour: [c[0], c[1], c[2], 240] });
                     }
                 }
             }
@@ -464,6 +471,15 @@ impl Scene for Walk {
     fn tiles(&mut self, _z: f64, _clock: f64, alpha: f64) -> Vec<Tile> {
         let id = 0x5300_0400 + self.kind.scene() as u64;
         let o = self.kind.origin(self.player.seg());
-        vec![self.player.tile(id, o, alpha).0]
+        let kernel = self.player.tile(id, o, alpha).0;
+        let mut out = Vec::new();
+        // each lane's strip of cells, under the tier's own lanes
+        if self.kind != Kindof::Mass {
+            for k in 0..3usize {
+                out.push(super::kscene::strip(id + 0x10 + k as u64, o, self.lanes_y(k), I0 - 36, I0 + 90, N, 3, k as i32, alpha));
+            }
+        }
+        out.push(kernel);
+        out
     }
 }

@@ -152,23 +152,23 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
       const met = parsed.map((m) => Number(m[3])), along = parsed.map((m) => Number(m[2])), across = parsed.map((m) => Number(m[1]));
       check("scene 3: the meetings climb, and what lies along the line is kept whole", met.every((x, k) => k === 0 || x >= met[k - 1]) && met[met.length - 1] >= 10 && along.every((x) => x === along[0]), JSON.stringify([met[met.length - 1], [...new Set(along)]]));
       check("scene 3: what lies across fades, is paid back, and fades to the line", Math.min(...across) < 0.15 && across[0] > 0.7 && across.some((x, k) => k > 0 && x > across[k - 1] + 0.1), JSON.stringify(across.filter((x, k) => k % 6 === 0)));
-      check("scene 3: the picture names the thing, a partner, the read, the line, kept whole and fades", ["the thing", "a partner", "the read", "the line", "kept whole", "fades"].every((x) => named.has(x)), JSON.stringify([...named]));
+      check("scene 3: the picture names the thing, a partner, the read's line, kept whole, fades, takes a mark and pays", ["the thing", "a partner", "the read's line", "kept whole", "fades", "takes a mark", "pays"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
     if (n === 4) {
-      const m = lines.map((x) => x.match(/^frame (\d+) · turned this frame ([0-9.]+) · speed (-?[0-9.…]+) of light's · /));
-      check("scene 4: the line gives the frame, what turned and the holon's speed", m.every(Boolean), lines.find((x, k) => !m[k]));
-      check("scene 4: light never turns and goes at light's speed; matter turns and is slower", m.some((x) => x[2] === "0.000" && x[3] === "1.00") && m.some((x) => Number(x[2]) > 0 && Number(x[3]) < 0.9), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
-      check("scene 4: the picture names light, never turns, matter and where it turns", ["light", "never turns", "matter", "heavier matter", "it turns where it meets the read"].every((x) => named.has(x)), JSON.stringify([...named]));
+      const m = lines.map((x) => x.match(/^frame (\d+) · (light ([0-9.]+) · (matter|heavier) (-?[0-9.]+) of light's speed|light and (matter|heavier) start together) · /));
+      check("scene 4: the line gives light's and matter's speeds, from the two kernels", m.every(Boolean), lines.find((x, k) => !m[k]));
+      check("scene 4: light goes at light's speed while matter is slower, and heavier slower still", m.some((x) => x[3] === "1.00" && x[4] === "matter" && Number(x[5]) < 0.9) && m.some((x) => x[3] === "1.00" && x[4] === "heavier" && Number(x[5]) < 0.3), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
+      check("scene 4: the picture names light, matter, turns here and heavier", ["light", "matter", "turns here", "heavier"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
     if (n === 14) {
       check("scene 14: the line gives the 3D copies' frame and digest, then each lane's turned part, from the kernels", lines.every((x) => /^frame \d+ · (one copy · digest [0-9a-f…]+|three copies, one digest [0-9a-f]+|turned: one [0-9.]+ · two [0-9.]+ · three [0-9.]+) · /.test(x)) && lines.some((x) => /three copies, one digest [0-9a-f]{8} /.test(x)) && lines.some((x) => / one 0\.[0-9]*[1-9]/.test(x)), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
-      check("scene 14: the picture names the line through the three directions, where a copy lands, the three copies, the heavy one and no mass", ["the line through the three directions", "it lands here", "one copy", "copy one", "copy two", "copy three", "the read sits here: heavy", "no mass"].every((x) => named.has(x)), JSON.stringify([...named]));
+      check("scene 14: the picture names the line through the three directions, where a copy lands, the three copies, the heavy one and no mass", ["the line through the three directions", "it lands here", "one copy", "copy one", "copy two", "copy three", "the read sits here", "heavy", "light"].every((x) => named.has(x)), JSON.stringify([...named]));
       check("scene 14: the view turns from the 3D copies to look along the line", Math.abs(w.hl_story_pose(i, 0, 0) - 0.72) < 1e-12 && Math.abs(w.hl_story_pose(i, hold, 0) + Math.PI / 2) < 1e-12 && Math.abs(w.hl_story_pose(i, hold, 1) - 1.05) < 1e-12);
     }
     if (n === 15) {
       check("scene 15: the line says caught: a third, then the whole, with the kernel's number", lines.some((x) => /^frame \d+ · caught: a third · 0\.3333 /.test(x)) && lines.some((x) => /^frame \d+ · caught: the whole · 1\.0000 /.test(x)), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
       check("scene 15: the three shares fill one whole, and the top quark's line is the banked run's", lines.some((x) => /^frame \d+ · shares 0\.3333 \+ 0\.3333 \+ 0\.3333 = 1\.0000 /.test(x)) && lines.some((x) => /^frame \d+ · top quark: engine 173\.27 GeV, measured 172\.57 /.test(x)), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
-      check("scene 15: the picture names a third read, runs on, read whole and the top quark", ["a third is read", "runs on", "read whole", "the top quark, from the tau: 173.27 GeV", "measured: 172.57 GeV"].every((x) => named.has(x)), JSON.stringify([...named]));
+      check("scene 15: the picture names a third read, runs on, read whole and the top quark", ["caught: a third, 0.3333", "runs on", "caught whole", "from the tau's mass: 173.27 GeV", "measured: 172.57 GeV"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
     if ([3, 4, 14, 15].includes(n)) check(`scene ${n}: drawn by the referee when no kernel is attached, and it says so`, lines.every((x) => x.endsWith("drawn by the referee")), lines[0]);
     if (n === 1) check("scene 1: the line counts frames, and the light is as many cells out", lines.every((x) => { const m = x.match(/^Frame (\d+) · the light is (\d+) cells? out$/); return m && m[1] === m[2]; }), lines[3]);

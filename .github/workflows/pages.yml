@@ -25,6 +25,7 @@ on:
       - "engine/crates/holon-draw/**"
       - "engine/crates/holon-draw-atoms/**"
       - "engine/crates/holon-draw-ladder/**"
+      - "engine/kernel/kernel.wasm"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
@@ -86,6 +87,14 @@ jobs:
           HOLON_RENDER_WASM_OUT="$PWD/docs/workbench/holon_render.wasm" \
             bash engine/crates/holon-render/build-web.sh
           sha256sum docs/workbench/holon_render.wasm
+
+      # docs/holon-draw/checks/kernel.html draws the kernel from its own marks. The kernel is
+      # the committed engine/kernel/kernel.wasm (pinned in engine/kernel/pins*.sha256); the
+      # site serves docs/ only, so the same bytes are put next to the page.
+      - name: Put the kernel next to its page
+        run: |
+          cp engine/kernel/kernel.wasm docs/holon-draw/checks/kernel.wasm
+          sha256sum docs/holon-draw/checks/kernel.wasm
 
       - name: Report what is being deployed
         run: |

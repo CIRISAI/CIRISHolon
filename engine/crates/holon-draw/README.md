@@ -18,6 +18,11 @@ graphics backend of its own yet.
   vertex), built on this side of the seam. A compatibility backend: the twin's program,
   uniforms and draw order are untouched.
 - `abi.rs`: the wasm boundary, plain `extern "C"`.
+- `kernel.rs`: marks from the kernel (`engine/kernel/kernel.wasm`), whose records are this
+  crate's own (`engine/kernel/SPEC.md` section 7). `decode` is the exact inverse of
+  `Instance::pack_as`; `tile` makes a `Tile` of the records with the kernel's coarse flags kept
+  beside it; `batches` cuts the kernel's bytes, untouched, into one batch per run of one kind.
+  The browser side is `docs/holon-draw/kernel.js` (its README, "Marks from the kernel").
 
 ## Screen shapes, round caps, dashes, strokes and radial gradients: what was built and checked, 2026-11-23
 

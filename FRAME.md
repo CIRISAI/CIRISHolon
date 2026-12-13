@@ -88,11 +88,10 @@ about a thing. Those few facts are what a read keeps.
 
 Left alone, light keeps going the same way. It does not turn around on its own.
 
-Matter turns around. The more often a thing turns around, the heavier it is. That is what
-mass is, in the frame.
+Matter turns around where it meets something. The more often a thing turns around, the heavier
+it is. That is what mass is, in the frame.
 
-A thing turns around only where it meets something. Each turn is a read. Light is the one
-pattern no read turns.
+Each turn is a read. Light is the one pattern no read turns.
 
 ## Three copies
 
@@ -120,7 +119,7 @@ The frame's claim: the heavy family's charged pieces, the top quark, the bottom 
 are read by a third, and its neutral piece is read whole. Give the heavy family's charged pieces
 that third. Then one measured mass gives the mass of the heaviest piece of matter. From
 the tau's mass the engine gets the top quark's: 173.3 GeV, against the measured 172.6. Its answer
-is very close to the one we measure.
+is close to the one we measure.
 
 It is a gentle test. The top quark's mass moves little when the share moves: a third gives a
 strength of 0.577, and any strength from 0.49 to 0.66 lands within three parts in a hundred. Why

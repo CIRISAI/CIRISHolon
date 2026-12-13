@@ -198,7 +198,9 @@ impl Copies3 {
         if self.beat() < 2 {
             format!("frame {} · one copy · digest {} · {src}", c[0].0, hex(c[0].1))
         } else if c.iter().all(|x| x.1 == c[0].1 && x.0 == c[0].0) {
-            format!("frame {} · three copies, one digest {} · {src}", c[0].0, hex(c[0].1))
+            let (apart, together, _) = self.phase();
+            let now = if apart > 0.5 { "apart" } else if together < 0.95 { "coming together" } else { "one lattice" };
+            format!("frame {} · three copies, one digest {} · {now} · {src}", c[0].0, hex(c[0].1))
         } else {
             format!("frame {} · three copies, digests differ · {src}", c[0].0)
         }

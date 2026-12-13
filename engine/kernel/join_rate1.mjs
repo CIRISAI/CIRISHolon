@@ -327,7 +327,9 @@ function gates(scratch, outDir) {
   // line H: G-INT, G-ENG-N, then the engine's walk (G-ENG-T, G-ENG-K)
   const host = computeAll(P, 0.5);
   const ref = referee(P, 0.5);
-  writeFileSync(join(outDir, 'raw', 'ref_gates.txt'), ref.args.join(' ') + '\n' + ref.txt);
+  // the gate record holds the gates' own values only: the reads' values (F_half, the rows, X) are compared by G-ARITH and not written here
+  const READ_KEYS = /^(fhalf|prim_|r26_|r23_|rht_|sec_|secrow_|Xa_|ea_|smT_)/;
+  writeFileSync(join(outDir, 'raw', 'ref_gates.txt'), ref.args.join(' ') + '\n' + ref.txt.split('\n').filter((l) => l && !READ_KEYS.test(l)).join('\n') + '\n');
   const v = (n) => ref.m.get(n).v;
   const ir = Math.abs(v('int_rate_p') / v('int_closed_p') - 1);
   const intOk = ir <= 1e-9;

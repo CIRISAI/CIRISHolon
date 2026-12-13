@@ -305,22 +305,22 @@ fn three_copies_in_3d_are_three_kernels_with_one_digest_and_no_mark_cut() {
     use holon_draw_ladder::scenes::frame::copies3::{Copies3, BUDGET_3D, FRAMES_3D};
     use holon_draw_ladder::Scene;
     let mut c = Copies3::new();
-    // beat 2, after the three slid together and ran on to frame 8
+    // beat 2, the three together at frame 3
     drive(&mut c, mid(14, 2) + 1.4);
     let k = c.copies();
     eprintln!("{k:?} {}", c.line_text());
-    assert!(k.iter().all(|x| x.0 == FRAMES_3D as u64 && x.1 == k[0].1 && x.1.is_some()), "three copies at frame 8, one cells digest: {k:?}");
+    assert!(k.iter().all(|x| x.0 == FRAMES_3D as u64 && x.1 == k[0].1 && x.1.is_some()), "three copies at frame 3, one cells digest: {k:?}");
     let counts: Vec<u32> = c.three.iter().map(|p| p.run.walk3().unwrap().mark_count()).collect();
-    assert!(counts.iter().all(|&n| n == 4914 && (n as i32) < BUDGET_3D), "{counts:?}: the budget never cuts a mark");
-    // each copy's marks and cells digests are the kernel's pins for frame 8 (engine/kernel/pins3p.json,
-    // straight3p[7]: taken at the default budget, which at frame 8 cuts nothing either)
+    assert!(counts.iter().all(|&n| n == 325 && (n as i32) < BUDGET_3D), "{counts:?}: the budget never cuts a mark");
+    // each copy's marks and cells digests are the kernel's pins for frame 3 (engine/kernel/pins3p.json,
+    // straight3p[2]: taken at the default budget, which at frame 3 cuts nothing either)
     for p in &c.three {
         let w = p.run.walk3().unwrap();
-        assert_eq!((w.marks_digest(), w.cells_digest()), (0xa0848499ab46169e, 0x07e2e56a4b24e0f2));
+        assert_eq!((w.marks_digest(), w.cells_digest()), (0xede88c0f535f6fc7, 0x921de62a9e44b5e1));
     }
     assert!(c.line_text().contains("three copies, one digest"), "{}", c.line_text());
     // the view turns and the line's half takes over from beat 3
-    assert_eq!(c.pose_at(0.0), Some((0.72, 0.5)));
+    assert_eq!(c.pose_at(0.0), Some(holon_draw_ladder::scenes::frame::copies3::POSE_3D));
     let late = c.pose_at(mid(14, 4)).unwrap();
     assert!((late.0 + std::f64::consts::FRAC_PI_2).abs() < 1e-12 && (late.1 - 1.05).abs() < 1e-12);
     drive(&mut c, mid(14, 4));

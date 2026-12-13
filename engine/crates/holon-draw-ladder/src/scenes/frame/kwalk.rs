@@ -125,8 +125,8 @@ impl Kindof {
                 preamble: preamble(1.5, 7.0, 3.0, 0.8, 12.0),
                 segs: vec![
                     Seg::new(0.0, 0.0, vec![init(3, 3, 0, 1, 2, 1.0)]).lanes(0.01, 1.0, 1.0),
-                    Seg::new(at(3), 1.0, vec![Call::SetA(0.8)]).lanes(0.01, 1.0, 1.0),
-                    Seg::new(at(5), 1.0, vec![Call::SetCls(1)]).lanes(0.01, 1.0, 1.0),
+                    Seg::new(at(3), 1.2, vec![Call::SetA(0.8)]).lanes(0.01, 1.0, 1.0),
+                    Seg::new(at(5), 1.2, vec![Call::SetCls(1)]).lanes(0.01, 1.0, 1.0),
                 ],
                 cycle: hold,
             },
@@ -152,8 +152,9 @@ impl Kindof {
     fn origin(self, seg: usize) -> [f64; 3] {
         match self {
             Kindof::Mass => [if seg == 0 { 141.5 } else { 149.5 }, 0.0, -4.0],
-            Kindof::Copies => [137.5, 0.0, -3.0],
-            Kindof::Shared => [125.5, 0.0, -3.0],
+            Kindof::Copies => [134.5, 0.0, -3.0],
+            // the spread thing (cells 150 to 197) in the middle; the thing on the read's own copy (cell 150) in the middle too
+            Kindof::Shared => [if seg == 1 { 149.5 } else { 125.5 }, 0.0, -3.0],
         }
     }
 }
@@ -406,7 +407,7 @@ impl Scene for Walk {
                     for k in 0..3usize {
                         let m = x_of(tier.ld_mean_class(k as i32));
                         let y = self.lanes_y(k);
-                        let text = if k == heavy { "heavy" } else { "light" };
+                        let text = if k == heavy { "heavy" } else { "no mass" };
                         if k == heavy {
                             put([m - 5.0, y, 0.0], "the read sits here", 16.0, BONE);
                         }

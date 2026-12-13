@@ -355,8 +355,10 @@ fn the_counted_gap_is_a_zoom_whose_count_of_cells_climbs() {
         last = Some((z, cells, line));
         t += 0.25;
     }
-    // every other scene told is held at its home, but the first frame (13), a journey of its own (tests/story_first.rs)
-    for j in (0..l.story_len()).filter(|&j| j != i && l.story_home(j).0 != 13) {
+    // every other scene told is held at its home, but the first frame (13), a journey of its own
+    // (tests/story_first.rs), and the three copies (14), whose zoom fits the 3D walk as it grows
+    // (tests/story_kernel.rs)
+    for j in (0..l.story_len()).filter(|&j| j != i && ![13, 14].contains(&l.story_home(j).0)) {
         assert_eq!((l.story_travel(j), l.story_zoom(j, 3.0)), (None, l.story_home(j).1));
     }
 }

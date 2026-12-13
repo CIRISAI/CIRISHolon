@@ -162,8 +162,8 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
     }
     if (n === 14) {
       check("scene 14: the line gives the 3D copies' frame and digest, then each lane's turned part, from the kernels", lines.every((x) => /^frame \d+ · (one copy · digest [0-9a-f…]+|three copies, one digest [0-9a-f]+|turned: one [0-9.]+ · two [0-9.]+ · three [0-9.]+) · /.test(x)) && lines.some((x) => /three copies, one digest [0-9a-f]{8} /.test(x)) && lines.some((x) => / one 0\.[0-9]*[1-9]/.test(x)), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
-      check("scene 14: the picture names the line through the three directions, where a copy lands, the three copies, the heavy one and no mass", ["the line through the three directions", "it lands here", "one copy", "copy one", "copy two", "copy three", "the read sits here", "heavy", "light"].every((x) => named.has(x)), JSON.stringify([...named]));
-      check("scene 14: the view turns from the 3D copies to look along the line", Math.abs(w.hl_story_pose(i, 0, 0) - 0.72) < 1e-12 && Math.abs(w.hl_story_pose(i, hold, 0) + Math.PI / 2) < 1e-12 && Math.abs(w.hl_story_pose(i, hold, 1) - 1.05) < 1e-12);
+      check("scene 14: the picture names the line through the three directions, where a copy lands, the three copies, the heavy one and no mass", ["the line through the three directions", "it lands here", "one copy", "copy one", "copy two", "copy three", "three copies, one finer lattice", "the read sits here", "heavy", "no mass"].every((x) => named.has(x)), JSON.stringify([...named]));
+      check("scene 14: the view turns from the 3D copies to look along the line", Math.abs(w.hl_story_pose(i, 0, 0) + Math.PI / 4) < 1e-12 && Math.abs(w.hl_story_pose(i, hold, 0) + Math.PI / 2) < 1e-12 && Math.abs(w.hl_story_pose(i, hold, 1) - 1.05) < 1e-12);
     }
     if (n === 15) {
       check("scene 15: the line says caught: a third, then the whole, with the kernel's number", lines.some((x) => /^frame \d+ · caught: a third · 0\.3333 /.test(x)) && lines.some((x) => /^frame \d+ · caught: the whole · 1\.0000 /.test(x)), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
@@ -183,7 +183,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
       check("scene 13: the picture names the blocks, the light, both halves and the strip", ["three cells wide", "how far light has gone", "how much each size adds", "sharp blocks", "soft blocks"].every((x) => named.has(x)), JSON.stringify([...named]));
       check("scene 13: across the cut, one cell's words are not written on the first frame", !named.has("one beat is three frames") && !named.has("light's limit: one cell per frame"), JSON.stringify([...named]));
       check("scene 13: its control is the card's button", str(w.hl_control_label()) === "Sharp or soft blocks");
-    } else if (n === 14) check("scene 14: it starts at its home and moves in to look along the line, inside its own span", zs[0] === z && zs.every((x) => x >= -20.9 && x <= -20.2) && zs[zs.length - 1] < z, `${zs[0]} to ${zs[zs.length - 1]}`);
+    } else if (n === 14) check("scene 14: it starts at its home and its zoom fits the shape, inside its own span", zs[0] === z && zs.every((x) => x >= -20.9 && x <= -20.2) && new Set(zs).size > 3, `${zs[0]} to ${zs[zs.length - 1]}`);
     else check(`scene ${n}: it is held at its home`, zs.every((x) => x === z));
     if (n === 11) {
       check("scene 11: the line says now at 13.8 billion years, with the share of the record written", lines.includes("13.8 billion years · now · 69% of the record is written"), lines.find((x) => /now/.test(x)));

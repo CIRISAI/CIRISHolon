@@ -61,6 +61,10 @@ impl Script {
         let end = self.segs.get(i + 1).map_or(f64::INFINITY, |n| n.at);
         (s.fps * (t.min(end) - s.at).max(0.0) + 1e-9).floor() as i64
     }
+    /// The frames segment `i` has taken by `t`.
+    pub fn frames_by_pub(&self, i: usize, t: f64) -> i64 {
+        self.frames_by(i, t)
+    }
     fn lanes_at(&self, i: usize, t: f64) -> Option<f64> {
         let s = &self.segs[i];
         s.lanes.map(|(secs, a, b)| a + (b - a) * ((t - s.at) / secs.max(1e-9)).clamp(0.0, 1.0))

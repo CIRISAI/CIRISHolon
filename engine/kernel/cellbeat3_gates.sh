@@ -30,13 +30,13 @@ sha256sum pins_cell_on192_arme.json | tee pins_cell_on192_arme.sha256
 node gate_cell_on.mjs --wasm kernel_cell_on192.wasm --pins pins_cell_on192_arme.json --nt 0x30000; c=$?
 if [ $c -eq 0 ]; then v G1E GREEN; else v G1E RED; fi
 
-echo "--- P1: one multiply dropped in the fork's eigenvalue routine (\$eig, the Householder norm h += t t taken as h += t)"
+echo "--- P1: one multiply dropped in the fork's eigenvalue routine (\$eig, the off-diagonal scale g taken without its multiply by scale; a first choice, h += t t taken as h += t, left the bisection unconverged and ran past 30 minutes on the first pin set, and was stopped)"
 P=build/cellbeat3_p1; rm -rf "${P:?}"; mkdir -p "$P"; cp src_cell_on192/*.wat "$P/"
 node -e '
   const fs = require("fs"); const f = process.argv[1]; const s = fs.readFileSync(f, "utf8");
-  const o = "(local.set $h (f64.add (local.get $h) (f64.mul (local.get $t) (local.get $t))))";
+  const o = "(call $es (local.get $i) (f64.mul (local.get $scale) (local.get $g)))";
   const i = s.indexOf(o); if (i < 0) { console.error("PLANT EDIT FOUND NOTHING"); process.exit(1); }
-  fs.writeFileSync(f, s.slice(0, i) + "(local.set $h (f64.add (local.get $h) (local.get $t)))" + s.slice(i + o.length));' "$P/00_cell.wat" || { v P1 NOT-CAUGHT; exit 1; }
+  fs.writeFileSync(f, s.slice(0, i) + "(call $es (local.get $i) (local.get $g))" + s.slice(i + o.length));' "$P/00_cell.wat" || { v P1 NOT-CAUGHT; exit 1; }
 bash build.sh "$P" "build/cellbeat3_p1.wasm" > /dev/null
 echo "planted kernel sha256 $(sha256sum build/cellbeat3_p1.wasm | cut -d' ' -f1)"
 node gate_cell_on.mjs --wasm build/cellbeat3_p1.wasm --pins pins_cell_on192.json --nt 0x30000; p1a=$?

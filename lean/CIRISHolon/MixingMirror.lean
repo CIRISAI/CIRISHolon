@@ -17,6 +17,20 @@ Everything here is exact. Which form the walk gives the up words and which it gi
 down words is the business of a run (`conformance/unify/MIXING_MIRROR.md`), not of this
 file.
 
+HYPOTHESES, each named where it is used; the file constructs none of them for the walk.
+
+  * `hR : Rᴴ = R`           The mirror is its own conjugate transpose (proved for the
+                            walk's mirror on the six sectors, `sectorMirror_hermitian`).
+  * `hRR : R * R = 1`       The mirror is its own inverse (`sectorMirror_sq`).
+  * `hHR : H * R = R * H`   The form commutes with the mirror: the up form and the down
+                            form each keep it. This is the case the rule looks at.
+  * `hsimple`               The level is held by one state alone: every state at that
+                            level is a multiple of it.
+  * `hu`, `hd`, `hpu`       Each mass state has parity `+1` or `-1`, which
+                            `simple_level_parity` gives from `hHR`, `hRR` and `hsimple`.
+  * `hV : V * Vᴴ = 1`       The mixing is unitary: the up and down states are each an
+                            orthonormal set.
+
 PROVED.
 
   * `parity_orthogonal`     For a mirror that is its own conjugate transpose, a state of
@@ -25,9 +39,10 @@ PROVED.
   * `simple_level_parity`   A level of a form that commutes with the mirror, held by one
                             state alone, has a definite parity: the mirror gives back the
                             state or its negative.
-  * `mixing_selection`      If the up form and the down form both commute with the mirror
-                            and every level is held by one state, the mixing between an up
-                            state and a down state of opposite parity is zero.
+  * `mixing_selection`      If every up state and every down state has parity `+1` or
+                            `-1` (as `simple_level_parity` gives when both forms commute with
+                            the mirror and every level is held by one state), the mixing
+                            between an up state and a down state of opposite parity is zero.
   * `isolated_no_phase`     A mixing of three families in which one family mixes with
                             neither of the other two holds no phase: every quartet is real.
   * `mirror_kept_no_phase`  So when both forms keep the mirror, one family is mirror-odd in

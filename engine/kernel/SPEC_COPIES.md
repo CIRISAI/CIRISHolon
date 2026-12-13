@@ -1,6 +1,6 @@
 # The kernel, tier COPIES: three copies as lanes of one kernel, the read as the lane swap. The contract every fragment is written against
 
-REVISED after one adversarial review, not frozen. The review is `copies_prefreeze/REVIEW.md` (B 3, M 5, S 8, N 4), and
+FROZEN 2026-12-13 by the lead, after one adversarial review (the revision is `a614040b`). The review is `copies_prefreeze/REVIEW.md` (B 3, M 5, S 8, N 4), and
 every finding was accepted by the research lead; the answer to each is `copies_prefreeze/REVIEW_RESPONSE.md`. This
 draft was committed alone before any fragment, referee line or pin existed, and it is revised in one pass. Names,
 offsets and operation order are binding once frozen: the gates compare bits.

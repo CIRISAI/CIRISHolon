@@ -32,7 +32,10 @@ const images = new H5IMG();
 images.add(X);
 const t0 = performance.now();
 const log = (s) => { console.error(s); writeFileSync(join(dir, 'progress.log'), s + '\n', { flag: 'a' }); };
+// --slice s runs that one slice and exits; --combine runs none and combines the slices on disk
+const only = opt('--slice', null), combineOnly = a.includes('--combine');
 for (let s = 0; s < nsl; s++) {
+  if (combineOnly || (only !== null && Number(only) !== s)) continue;
   const d0 = Math.floor((ndir * s) / nsl), d1 = Math.floor((ndir * (s + 1)) / nsl);
   const fout = join(dir, `slice${s}.out`), fdone = join(dir, `slice${s}.json`);
   if (existsSync(fdone)) continue;
@@ -45,10 +48,14 @@ for (let s = 0; s < nsl; s++) {
   writeFileSync(fdone, JSON.stringify({ d0, d1, ...js, totals: undefined }) + '\n');
   log(`slice ${s} [${d0}, ${d1}) ${js.points} points ${js.secs_run} s ${js.pts_per_s} pts/s flags ${js.error_flags}`);
 }
+if (only !== null) process.exit(0);
 // gather in rising d
 const parts = [], counts = [], dirs = [];
 let flags = 0, secs = 0;
+// --slice s runs that one slice and exits; --combine runs none and combines the slices on disk
+const only = opt('--slice', null), combineOnly = a.includes('--combine');
 for (let s = 0; s < nsl; s++) {
+  if (combineOnly || (only !== null && Number(only) !== s)) continue;
   const d0 = Math.floor((ndir * s) / nsl);
   const out = readFileSync(join(dir, `slice${s}.out`));
   const js = JSON.parse(readFileSync(join(dir, `slice${s}.json`), 'utf8'));

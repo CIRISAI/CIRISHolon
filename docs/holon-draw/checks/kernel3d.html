@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CIRISHolon · three kernels side by side (holon-draw, 3D)</title>
+  <style>
+    :root { --bg: #0b1319; --ink: #e8f3fa; --muted: #8fb0c7; --accent: #4ec3f7; --border: rgba(130, 195, 240, 0.24); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 1100px; margin: 0 auto; padding: 16px 14px; }
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    h1 { font-size: 20px; margin: 10px 0 8px; }
+    p { color: var(--muted); line-height: 1.5; margin: 0 0 12px; }
+    canvas { display: block; width: 100%; height: min(68vh, 640px, 115vw); border: 1px solid var(--border); border-radius: 10px; background: #04080b; touch-action: none; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    #hud { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 16px; margin: 10px 0; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); }
+    #hud b { color: var(--ink); font-weight: 600; }
+    .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+    #one { font-size: 14px; margin: 4px 0 10px; }
+    #one b { color: var(--ink); }
+    button { background: rgba(255, 255, 255, 0.08); color: var(--ink); border: 1px solid var(--border); border-radius: 7px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    button:hover { background: rgba(78, 195, 247, 0.22); border-color: var(--accent); }
+    #err { color: #ff9c9c; }
+    code { font-size: 12px; }
+  </style>
+</head>
+<body>
+<main>
+  <a href="./kernel.html">← the kernel in one line</a>
+  <h1>Three kernels side by side</h1>
+  <p>
+    Space here is a grid of tiny boxes. On every frame a pattern moves one step along each of
+    the three directions, so it spreads out into a growing shape. Three separate copies of the
+    same small program are running side by side on this page, each in its own memory. Each
+    copy is drawn in its own colour, nudged a third of a step along the bright line that points
+    equally along all three directions, so you can see the three stacked together. Where they
+    overlap, their colours mix. The picture is drawn from the lists of marks
+    the three programs write themselves, byte for byte. Below, each copy's fingerprint of its
+    grid is shown: they are the same.
+  </p>
+  <canvas id="c"></canvas>
+  <div id="one"></div>
+  <div id="hud">
+    <span>Frame <b id="t">0</b> of 13</span>
+    <span id="m0"></span><span id="m1"></span><span id="m2"></span>
+    <span id="d0"></span><span id="d1"></span><span id="d2"></span>
+  </div>
+  <div>
+    <button id="bstep">Step</button>
+    <button id="bplay">Pause</button>
+    <button id="bagain">Start again</button>
+  </div>
+  <p style="margin-top:12px">
+    Drag to turn the view. Each copy is the kernel <code>kernel.wasm</code> running its 3D walk
+    on the cycled beat (tier S1P); each draws at most 19,685 marks, one more than the walk's
+    largest frame, so no mark is ever left out. The drawing engine puts the three lists in one
+    picture.
+  </p>
+  <p id="err"></p>
+</main>
+<script type="module">
+  import { createDrawer, PARAMS_NEUTRAL, PARAM, KIND } from "../draw.js";
+  import { loadKernel } from "../kernel.js";
+
+  const S1P_LAYOUT = { marksPtr: 0x1900000, countPtr: 160 };
+  // One more than the 19,684 marks of frame 13 (the tier's cap): the budget never cuts a
+  // mark, so each list is the whole walk and its digest is the pinned one.
+  const BUDGET = 19685, WORK = 262144, CAP = 13;
+  const COLOURS = [[224, 122, 95], [130, 179, 102], [106, 155, 204]];
+  const $ = (id) => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+
+  async function wasmBytes() {
+    for (const url of ["./kernel.wasm", "../../../engine/kernel/kernel.wasm"]) {
+      const r = await fetch(url).catch(() => null);
+      if (r && r.ok) return new Uint8Array(await r.arrayBuffer());
+    }
+    throw new Error("kernel.wasm was not found next to this page or in engine/kernel/");
+  }
+
+  // ---- the page's own marks: the lattice's frame and the line through the three directions
+  function record(dv, i, kind, pos, size, aux, rgba) {
+    const o = i * 52;
+    [...pos, ...size, ...aux, 0].forEach((v, k) => dv.setFloat32(o + 4 * k, v, true));
+    rgba.forEach((v, k) => dv.setUint8(o + 40 + k, v));
+    dv.setUint32(o + 44, 0, true);
+    dv.setUint8(o + 48, kind); dv.setUint8(o + 49, 0); dv.setUint8(o + 50, 0); dv.setUint8(o + 51, 0x02);
+  }
+  const E = 27; // the walk reaches 26 half-cells at frame 13; the frame sits just outside
+  const edges = [];
+  for (const a of [-E, E]) for (const b of [-E, E]) {
+    edges.push([[-E, a, b], [E, a, b]], [[a, -E, b], [a, E, b]], [[a, b, -E], [a, b, E]]);
+  }
+  const frameBytes = new Uint8Array(52 * (edges.length + 1));
+  {
+    const dv = new DataView(frameBytes.buffer);
+    edges.forEach(([p, e], i) => record(dv, i, KIND.LINE, p, [0.12, 0, 0], e, [150, 180, 210, 90]));
+    const D = 40;
+    record(dv, edges.length, KIND.LINE, [-D, -D, -D], [0.22, 0, 0], [D, D, D], [255, 236, 190, 230]);
+  }
+  const frameParams = PARAMS_NEUTRAL.slice(); frameParams[PARAM.FLOOR] = 0.6;
+
+  // ---- the camera: perspective, orbiting (0, 0, 0), z up
+  function vpMatrix(yaw, pitch, dist, aspect) {
+    const cp = Math.cos(pitch), sp = Math.sin(pitch), cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const eye = [dist * cp * cy, dist * cp * sy, dist * sp];
+    const n = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
+    const f = n(eye.map((x) => -x));
+    const s = n([f[1], -f[0], 0]); // f x z
+    const u = [s[1] * f[2] - s[2] * f[1], s[2] * f[0] - s[0] * f[2], s[0] * f[1] - s[1] * f[0]];
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const view = [s[0], s[1], s[2], -dot(s, eye), u[0], u[1], u[2], -dot(u, eye), -f[0], -f[1], -f[2], dot(f, eye), 0, 0, 0, 1];
+    const near = dist * 0.05, far = dist * 4, t = 1 / Math.tan(0.5 * 0.75);
+    const proj = [t / aspect, 0, 0, 0, 0, t, 0, 0, 0, 0, (far + near) / (near - far), (2 * far * near) / (near - far), 0, 0, -1, 0];
+    const m = new Float32Array(16);
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+      let v = 0; for (let k = 0; k < 4; k++) v += proj[4 * r + k] * view[4 * k + c];
+      m[c * 4 + r] = v; // column-major
+    }
+    return m;
+  }
+
+  try {
+    const bytes = await wasmBytes();
+    const ks = [];
+    for (let r = 0; r < 3; r++) ks.push(await loadKernel(bytes, S1P_LAYOUT));
+
+    const canvas = $("c");
+    const gl = canvas.getContext("webgl2", { antialias: true }) || canvas.getContext("webgl", { antialias: true });
+    if (!gl) throw new Error("this browser gives no WebGL");
+    const drawer = createDrawer(gl, {});
+    const frameHandle = drawer.resident(frameBytes);
+
+    // Copy r: its own tile, at r / 3 of a cell (2r / 3 half-cells) along (1, 1, 1), tinted
+    // with its class colour through the tile's settings. The records are the kernel's.
+    const tiles = COLOURS.map((c, r) => {
+      const boxes = PARAMS_NEUTRAL.slice();
+      boxes[0] = c[0] / 255; boxes[1] = c[1] / 255; boxes[2] = c[2] / 255; boxes[PARAM.FADE] = 45;
+      const holon = boxes.slice(); holon[PARAM.FADE] = 0.035;
+      const o = (2 * r) / 3;
+      return { offset: [o, o, o], params: boxes, byKind: { [KIND.SPHERE]: { params: holon, blend: "add" } } };
+    });
+    const handles = [0, 0, 0];
+
+    // Painter's order. A kernel writes its boxes site by site with z the slowest index, so its
+    // list is already ordered in height. Each list is cut (read, not changed) into its layers of
+    // one z, and the layers of the three copies are drawn interleaved, the lowest first when the
+    // eye is above and the highest first when it is below, with the depth test off: a box the
+    // kernel wrote clear (alpha 0) then hides nothing. Each piece is a range of the copy's
+    // resident buffer, drawn with no upload.
+    let layers = [], spheres = [];
+    function upload() {
+      const byZ = new Map();
+      spheres = [];
+      ks.forEach((k, r) => {
+        const { bytes: b, count } = k.marks();
+        if (handles[r]) drawer.update(handles[r], b); else handles[r] = drawer.resident(b);
+        const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+        for (const x of k.tile(tiles[r])) {
+          const first = (x.bytes.byteOffset - S1P_LAYOUT.marksPtr) / 52;
+          const { bytes: _, ...rest } = x;
+          if (x.kind !== KIND.BOX) { spheres.push({ ...rest, handle: handles[r], first }); continue; }
+          let i = first;
+          while (i < first + x.count) {
+            const z = dv.getFloat32(i * 52 + 8, true);
+            let j = i + 1;
+            while (j < first + x.count && dv.getFloat32(j * 52 + 8, true) === z) j++;
+            if (!byZ.has(z)) byZ.set(z, []);
+            byZ.get(z).push({ ...rest, handle: handles[r], first: i, count: j - i });
+            i = j;
+          }
+        }
+      });
+      layers = [...byZ.keys()].sort((a, b) => a - b).map((z) => byZ.get(z));
+      hud();
+    }
+    function ordered(eyeAbove) {
+      const out = [];
+      for (let n = 0; n < layers.length; n++) {
+        const L = layers[eyeAbove ? n : layers.length - 1 - n];
+        for (let r = 0; r < L.length; r++) out.push(L[eyeAbove ? r : L.length - 1 - r]);
+      }
+      return out.concat(spheres);
+    }
+    function restart() {
+      for (const k of ks) { k.exports.w3_init(); k.exports.w3_cycle(1); k.exports.w3_set_budget(BUDGET, WORK); k.exports.w3_frame(1); }
+      upload();
+    }
+    function step() {
+      if (Number(ks[0].exports.w3_t()) >= CAP) return false;
+      for (const k of ks) k.exports.w3_frame(1);
+      upload();
+      return true;
+    }
+    const hex = (v) => "0x" + BigInt.asUintN(64, v).toString(16).padStart(16, "0");
+    function hud() {
+      $("t").textContent = Number(ks[0].exports.w3_t());
+      const ds = ks.map((k) => hex(k.exports.w3_cells_digest()));
+      ks.forEach((k, r) => {
+        const sw = `<span class="sw" style="background:rgb(${COLOURS[r].join(",")})"></span>`;
+        $("m" + r).innerHTML = `${sw}Copy ${r + 1} wrote <b>${k.marks().count.toLocaleString("en")}</b> marks`;
+        $("d" + r).innerHTML = `${sw}Copy ${r + 1}'s fingerprint <b>${ds[r]}</b>`;
+      });
+      $("one").innerHTML = ds[0] === ds[1] && ds[1] === ds[2]
+        ? "<b>Three copies, one digest:</b> the three grids are the same, bit for bit."
+        : "<b>The copies differ:</b> the three fingerprints are not the same.";
+    }
+
+    // controls
+    let playing = true, last = 0, hold = 0;
+    $("bplay").onclick = () => { playing = !playing; $("bplay").textContent = playing ? "Pause" : "Play"; };
+    $("bstep").onclick = () => { playing = false; $("bplay").textContent = "Play"; if (!step()) restart(); };
+    $("bagain").onclick = () => { restart(); last = performance.now(); };
+    restart();
+    // ?frame=N starts at frame N, paused; ?still keeps the view from turning (for a check)
+    const start = Math.min(CAP, Math.max(1, Number(q.get("frame")) || 1));
+    if (q.has("frame")) { while (Number(ks[0].exports.w3_t()) < start) step(); playing = false; $("bplay").textContent = "Play"; }
+    const still = q.has("still");
+
+    // the view starts across the line through the three directions, so the copies stand side by side along it
+    let yaw = -0.6, pitch = 0.3, drag = null;
+    canvas.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, yaw, pitch }; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      yaw = drag.yaw - (e.clientX - drag.x) * 0.008;
+      pitch = Math.max(-1.4, Math.min(1.4, drag.pitch + (e.clientY - drag.y) * 0.008));
+    });
+    const end = () => { drag = null; };
+    canvas.addEventListener("pointerup", end); canvas.addEventListener("pointercancel", end);
+
+    let prev = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.1, (now - prev) / 1000); prev = now;
+      if (!drag && !still) yaw += 0.12 * dt;
+      if (playing && now - last > 650) {
+        last = now;
+        if (!step() && ++hold > 4) { hold = 0; restart(); }
+      }
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      // far enough that the lattice frame (radius 27 * sqrt 3 half-cells) fits the narrower side
+      const half = Math.atan(Math.min(1, w / h) * Math.tan(0.375));
+      const dist = (0.95 * E * Math.sqrt(3)) / Math.sin(half);
+      const vp = vpMatrix(yaw, pitch, dist, w / h);
+      gl.viewport(0, 0, w, h);
+      gl.clearColor(0.015, 0.03, 0.045, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      const all = [{ kind: KIND.LINE, handle: frameHandle, first: 0, count: edges.length + 1, offset: [0, 0, 0], params: frameParams }, ...ordered(pitch >= 0)];
+      drawer.draw(all, vp, { viewport: [0, 0, w, h], ambient: 0.55, depthTest: false, flatLines: false });
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    window.kernel3d = { ks, step, restart };
+  } catch (e) {
+    $("err").textContent = String(e && e.message || e);
+  }
+</script>
+</body>
+</html>

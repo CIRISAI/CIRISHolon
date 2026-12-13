@@ -153,7 +153,8 @@ impl Kindof {
         match self {
             Kindof::Mass => [if seg == 0 { 141.5 } else { 149.5 }, 0.0, -4.0],
             Kindof::Copies => [137.5, 0.0, -3.0],
-            Kindof::Shared => [125.5, 0.0, -3.0],
+            // the spread thing (cells 150 to 197) in the middle; the thing on the read's own copy (cell 150) in the middle too
+            Kindof::Shared => [if seg == 1 { 149.5 } else { 125.5 }, 0.0, -3.0],
         }
     }
 }
@@ -406,7 +407,7 @@ impl Scene for Walk {
                     for k in 0..3usize {
                         let m = x_of(tier.ld_mean_class(k as i32));
                         let y = self.lanes_y(k);
-                        let text = if k == heavy { "heavy" } else { "light" };
+                        let text = if k == heavy { "heavy" } else { "no mass" };
                         if k == heavy {
                             put([m - 5.0, y, 0.0], "the read sits here", 16.0, BONE);
                         }

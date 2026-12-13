@@ -203,8 +203,8 @@ impl Scene for Meet {
                 labels.push(l);
             }
         };
-        put([g.xt, 0.0, 1.0], "the thing", -10.0, 26.0, AMBER);
-        put([g.xp, 0.0, 1.0], "a partner", 30.0, 26.0, SAGE);
+        put([g.xt, 0.0, -0.5], "the thing", -30.0, 34.0, AMBER);
+        put([g.xp, 0.0, -0.5], "a partner", 30.0, 34.0, SAGE);
         if b >= 1 && g.met {
             put([5.5, 0.0, 1.0], "the read's line", 0.0, -22.0, BONE);
         }
@@ -216,7 +216,7 @@ impl Scene for Meet {
         }
         if let Some(q) = g.gone {
             if b >= 1 && q < 4.0 {
-                put([g.xt + 1.0 + 1.5 * q, 0.8 * q, 1.0 + 0.6 * q], "takes a mark", 26.0, -24.0, SAGE);
+                put([g.xt + 1.0 + 1.5 * q, 0.8 * q, 1.0 + 0.6 * q], "takes a mark", 0.0, -46.0, SAGE);
             }
         }
         if g.paid {

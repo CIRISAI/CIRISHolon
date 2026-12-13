@@ -8,6 +8,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 K="$(cd "$HERE/.." && pwd)"
 REC="$(realpath -m "$1")"; SCR="$(realpath -m "$2")"
 mkdir -p "$REC" "$SCR"
+git -C "$K" show 95270a45:engine/kernel/kernel.wasm > "$SCR/old_certified.wasm"   # XT0 (c)'s old module, fetched here (it was a manual step)
 F=f0_tensorx.wat
 
 mk() { # name: copy src/ into $SCR/<name>/src

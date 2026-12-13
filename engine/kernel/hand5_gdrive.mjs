@@ -512,16 +512,25 @@ const gpuTemp = () => {
     if (sliceS <= 0) { dev = new Rules(rulesPath, devThreads, geoBuf, lineBuf); sliceStart = now(); slices++; return; }
     for (;;) {
       while (useTemp && gpuTemp() > 75) await sleep(10000);
-      lockProc = spawn('flock', [LOCK, '-c', 'echo locked; exec sleep 100000000'], { stdio: ['ignore', 'pipe', 'inherit'] });
+      // the holder waits on its stdin, a pipe from this process: if the driver dies, the pipe closes, the holder exits and
+      // the lock is released (a holder that only slept outlived a killed driver and kept the lock)
+      lockProc = spawn('flock', [LOCK, '-c', 'echo locked; exec cat > /dev/null'], { stdio: ['pipe', 'pipe', 'inherit'] });
       await new Promise((res) => lockProc.stdout.once('data', res));
       if (!useTemp || gpuTemp() <= 75) break;
-      lockProc.kill('SIGKILL'); await new Promise((res) => lockProc.once('exit', res)); lockProc = null;
+      await dropLock();
     }
     dev = new Rules(rulesPath, devThreads, geoBuf, lineBuf); sliceStart = now(); slices++; endSlice = false;
   }
+  async function dropLock() {
+    if (!lockProc) return;
+    const w = new Promise((res) => lockProc.once('exit', res));
+    lockProc.stdin.end();
+    await w;
+    lockProc = null;
+  }
   async function release() {
     if (dev) { await dev.closeWait(); dev = null; devSecs += now() - sliceStart; }
-    if (lockProc) { lockProc.kill('SIGKILL'); await new Promise((res) => lockProc.once('exit', res)); lockProc = null; }
+    await dropLock();
   }
   const watch = setInterval(() => {
     if (!dev || !useTemp) return;
@@ -675,7 +684,7 @@ const gpuTemp = () => {
   }
   clearInterval(watch);
   if (!killed) await release();
-  else if (lockProc) lockProc.kill('SIGKILL');
+  else await dropLock();
   const secs = Number(process.hrtime.bigint() - t0) / 1e9;
   console.error(`device: ${slices} session(s), ${devTime().toFixed(1)} s on the card, ${secs.toFixed(1)} s wall`);
   const dropStr = dropCube >= 0 ? `cube${dropCube}` : (dropShell >= 0 ? `shell${dropShell}` : 'none');

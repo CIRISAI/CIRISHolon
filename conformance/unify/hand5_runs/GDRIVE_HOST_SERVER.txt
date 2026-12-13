@@ -1,0 +1,1 @@
+The batched driver on the host server (gpu/h5rules_host: the same rule code and translated kernel on the CPU, 1 thread), case (ii) of G-DWg with --box-digest, against the CPU driver's line (build/gdwg/cpu_dii.txt): every field equal, the box digest included (0x0393d8a9d879e2dc), the threads= and secs= fields set aside; 795 s. 2026-12-13.

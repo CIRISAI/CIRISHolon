@@ -161,3 +161,8 @@ result as written on the day.
 |---|---|---|
 | `STEELMAN.md` | the steelman with the hand's two pieces (the read's contact with a link, the pair's weight) listed as runs owed | `STEELMAN.md`, "The owed edges", the hand (both proved: `LinkRead.lean`, `PairLine.lean`) |
 
+## 2026-12-13
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `PRIOR_ART.md` | the credits before row C61 (dark energy as a vacuum response with no new field) | `PRIOR_ART.md`, row C61 |

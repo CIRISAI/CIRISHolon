@@ -20,7 +20,17 @@ const HBARC_GEV_M: f64 = 1.973_269_804e-16;
 const MPC_M: f64 = 3.085_677_581_491_367e22;
 const KB_GEV_K: f64 = 8.617_333_262e-14;
 const ZETA_HALF: f64 = -1.4603545088095868;
-const NPRIME: [(f64, f64); 2] = [(1.0, 1.68561e4), (3.53, 1.43741e5)];
+const NPRIME_STAKED: [(f64, f64); 2] = [(1.0, 1.68561e4), (3.53, 1.43741e5)];
+/// FIRST-HEAT-3 amendment 5: the staked widths, then `--cell a,n'` when given.
+fn nprime() -> Vec<(f64, f64)> {
+    let a: Vec<String> = std::env::args().collect();
+    let mut v = NPRIME_STAKED.to_vec();
+    if let Some(i) = a.iter().position(|x| x == "--cell") {
+        let p: Vec<f64> = a[i + 1].split(',').map(|x| x.parse().unwrap()).collect();
+        v.push((p[0], p[1]));
+    }
+    v
+}
 const OM_RATIO: f64 = 0.8 / 5.4;
 
 fn e(x: f64, sig: usize) -> String {
@@ -51,19 +61,24 @@ fn gates(out: &mut String) -> bool {
     let mut green = true;
     let hh = h();
     // G-H1
-    let want = [("1.723e18", "1.09e-2"), ("9.17e17", "7.0e-3")];
-    let wsig = [(4usize, 3usize), (3, 2)];
-    for (j, &(a, np)) in NPRIME.iter().enumerate() {
+    let want = [("1.723e18", "1.09e-2"), ("9.17e17", "7.0e-3"), ("1.6353e18", "")];
+    let wsig = [(4usize, 3usize), (3, 2), (5, 1)];
+    for (j, &(a, np)) in nprime().iter().enumerate() {
         let t1 = M_PL / (2.0 * hh * a).sqrt();
         let z = (2.0 * a / np).sqrt();
-        let ok = e(t1, wsig[j].0) == want[j].0 && e(z, wsig[j].1) == want[j].1;
+        let ok = e(t1, wsig[j].0) == want[j].0 && (want[j].1.is_empty() || e(z, wsig[j].1) == want[j].1);
         green &= ok;
         writeln!(out, "G-H1 a={} T_1 {} GeV z_first {} (printed {} / {}): {}", a, e(t1, 5), e(z, 5), want[j].0, want[j].1, if ok { "ok" } else { "RED" }).unwrap();
     }
     // G-H2
-    let widths = [1.0, 2.0, 3.53, 3.71];
-    let wc = ["7.519e-1", "2.127e0", "4.987e0", "5.373e0"];
-    let wp = ["7.519e-1", "5.316e-1", "4.002e-1", "3.903e-1"];
+    let mut widths = vec![1.0, 2.0, 3.53, 3.71];
+    let mut wc = vec!["7.519e-1", "2.127e0", "4.987e0", "5.373e0"];
+    let mut wp = vec!["7.519e-1", "5.316e-1", "4.002e-1", "3.903e-1"];
+    if nprime().len() > 2 {
+        widths.push(nprime()[2].0);
+        wc.push("8.794e-1");
+        wp.push("7.136e-1");
+    }
     for (j, &a) in widths.iter().enumerate() {
         let r = 2.0 * a;
         let t3 = (2.0 * hh * a).powf(-1.5);
@@ -185,7 +200,7 @@ fn read(out: &mut String) {
     writeln!(out, "READ beside: Q(k*) under S-0 {}, under S-EQ (n_bar = 1) {}; Delta N_eff {}", e(q_s0, 5), e(q_eq, 5), e(dneff(), 4)).unwrap();
     let hh = h();
     let qdec = (2.0 + OM_RATIO) / (2.0 * (1.0 + OM_RATIO));
-    for &(a, np) in &NPRIME {
+    for &(a, np) in &nprime() {
         let _ = np;
         let t1 = M_PL / (2.0 * hh * a).sqrt();
         let nre = M_PL / (2.0 * a * hre);

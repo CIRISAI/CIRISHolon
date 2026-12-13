@@ -15,7 +15,9 @@ const args = process.argv.slice(2);
 const stage = args[0];
 const pi = args.indexOf('--plant');
 const PLANT = pi >= 0 ? args[pi + 1] : '';
-const pos = args.filter((a, i) => i > 0 && a !== '--plant' && args[i - 1] !== '--plant');
+const ci = args.indexOf('--cell');
+const CELL = ci >= 0 ? args[ci + 1].split(',').map(Number) : null; // FIRST-HEAT-3 amendment 5: [a, n']
+const pos = args.filter((a, i) => i > 0 && !['--plant', '--cell'].includes(a) && !['--plant', '--cell'].includes(args[i - 1]));
 const wasmPath = pos[0] || join(here, '..', 'kernel.wasm');
 
 const e = (x, sig) => x.toExponential(sig - 1).replace('e+', 'e');
@@ -25,6 +27,7 @@ const f64of = (s) => { const d = new DataView(new ArrayBuffer(8)); d.setBigUint6
 const M_PL = 1.220890e19, G_STAR = 228.75, H_COEF = 1.66, LN_1E10_AS = 3.044, T0_K = 2.7255, GS0 = 3.909, G_RHO = 3.3826;
 const K_PIVOT_MPC = 0.05, HBARC_GEV_M = 1.973269804e-16, MPC_M = 3.085677581491367e22, KB_GEV_K = 8.617333262e-14;
 const ZETA_HALF = -1.4603545088095868, NPRIME = [[1.0, 1.68561e4], [3.53, 1.43741e5]], OM_RATIO = 0.8 / 5.4;
+if (CELL) NPRIME.push([CELL[0], CELL[1]]);
 const PI = Math.PI, FRAC_PI_2 = Math.PI / 2;
 const h = () => H_COEF * Math.sqrt(G_STAR);
 const m_red = () => (PLANT === 'TP-T2' ? M_PL : M_PL / Math.sqrt(8 * PI));
@@ -84,16 +87,17 @@ const ratios = (hh, a) => {
 function gates(K) {
   let out = '', green = true;
   const hh = h();
-  const want = [['1.723e18', '1.09e-2'], ['9.17e17', '7.0e-3']], wsig = [[4, 3], [3, 2]];
+  const want = [['1.723e18', '1.09e-2'], ['9.17e17', '7.0e-3'], ['1.6353e18', '']], wsig = [[4, 3], [3, 2], [5, 0]];
   NPRIME.forEach(([a, np], j) => {
     const t1 = PLANT === 'TP-H1' ? M_PL / Math.sqrt(hh * a) : M_PL / Math.sqrt(2.0 * hh * a);
     const z = PLANT === 'TP-H1' ? Math.sqrt(a / np) : Math.sqrt((2.0 * a) / np);
-    const ok = e(t1, wsig[j][0]) === want[j][0] && e(z, wsig[j][1]) === want[j][1];
+    const ok = e(t1, wsig[j][0]) === want[j][0] && (want[j][1] === '' || e(z, wsig[j][1]) === want[j][1]);
     green &&= ok;
     out += `G-H1 a=${a} T_1 ${e(t1, 5)} GeV z_first ${e(z, 5)} (printed ${want[j][0]} / ${want[j][1]}): ${ok ? 'ok' : 'RED'}\n`;
   });
   const widths = [1.0, 2.0, 3.53, 3.71];
   const wc = ['7.519e-1', '2.127e0', '4.987e0', '5.373e0'], wp = ['7.519e-1', '5.316e-1', '4.002e-1', '3.903e-1'];
+  if (CELL) { widths.push(CELL[0]); wc.push('8.794e-1'); wp.push('7.136e-1'); }
   widths.forEach((a, j) => {
     const [cell, planck] = ratios(hh, a);
     const ok = e(cell, 4) === wc[j] && e(planck, 4) === wp[j];

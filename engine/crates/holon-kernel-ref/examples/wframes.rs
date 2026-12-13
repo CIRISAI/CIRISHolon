@@ -6,6 +6,7 @@
 //!        wframes cell <dir> <prefix> <K> <z0> <thermal|N_i> <n,n,...>   <prefix>_t<n> = FIRST-HEAT-2's cell
 //!        wframes a2cell <dir> <prefix> <K> <z_ext> <z0> <thermal|N_i> <n,n,...> [step_mult]   FIRST-HEAT-2 A2's builder (crate 4 x_heat2)
 //!        wframes a2zfirst                                       A2_CELLS and z_first per width (round-trip decimals)
+//!        wframes kwash | zfirst <a> <M>                         FIRST-HEAT-3 amendment 5: the record K; z_first at a width
 //!        wframes a2grid <z_ext> <step_mult>                     G-A2x's figures on the frozen spans
 //! Each line printed: name, K, m, decays (bits), FNV-1a 64 of the file, sha256 is the caller's.
 use holon_kernel_ref::two_sector_scripts::{fnv, Table};
@@ -45,7 +46,7 @@ fn rungs(s: &str) -> Vec<f64> {
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     let dir = a.get(2).cloned().expect("usage: wframes <scripts|ladder|cell> <dir> ...");
-    if a[1] != "a2grid" && a[1] != "a2zfirst" {
+    if !["a2grid", "a2zfirst", "kwash", "zfirst"].contains(&a[1].as_str()) {
         std::fs::create_dir_all(&dir).unwrap();
     }
     match a[1].as_str() {
@@ -80,6 +81,13 @@ fn main() {
                 print!("i_s={} z_s={:016x} z_s_fmt={:.8} ", i_s, z_s.to_bits(), z_s);
                 put(&dir, &format!("{}_t{}", pre, n), k, &tb);
             }
+        }
+        "kwash" => {
+            println!("{:e}", ts_closure::frame::washout_k(2.24, 228.75, 0.9996, 2.0, 174.0).unwrap());
+        }
+        "zfirst" => {
+            let (zf, np) = x_heat2::z_first_pub(a[2].parse::<f64>().unwrap(), a[3].parse::<f64>().unwrap());
+            println!("{{\"z_first\":{:e},\"np\":{:e}}}", zf, np);
         }
         "a2zfirst" => {
             for (a_w, m, kappa, p_th, z_pr) in x_heat2::a2_cells() {

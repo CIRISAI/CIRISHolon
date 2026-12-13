@@ -385,12 +385,12 @@ function gates(scratch, outDir) {
   const lineC = rec.ok && pinOk && tabOk && ga.ok;
   say(G, `LINE H GATES (G-INT, G-ENG-N, G-ENG-T, G-ENG-K): ${lineH ? 'GREEN' : 'RED'}`);
   say(G, `LINE C GATES (G-SM-PIN, G-TABLE, G-ARITH, G-REC): ${lineC ? 'GREEN' : 'RED'}`);
-  const convicted = PL.filter((l) => l.includes('red: convicts')).length;
-  say(PL, `PLANTS: ${convicted} of ${PL.length} convict`);
+  const convicted = PL.filter((l) => l.includes('red: convicts')).length, nPlants = PL.length;
+  say(PL, `PLANTS: ${convicted} of ${nPlants} convict`);
   writeFileSync(join(outDir, 'GATES.txt'), G.join('\n') + '\n');
   writeFileSync(join(outDir, 'PLANTS.txt'), PL.join('\n') + '\n');
   console.log(G.concat(PL).join('\n'));
-  return lineH && lineC && convicted === PL.length;
+  return lineH && lineC && convicted === nPlants;
 }
 
 // ---------------------------------------------------------------- the reads

@@ -1,6 +1,6 @@
 # HIGGS-1: the light Higgs on HALF-1's boundary, and the stop mixing the measured value asks for
 
-**REVISED after one adversarial review, not frozen. 2026-12-13, revision 3, committed with the review and the response
+**FROZEN 2026-12-13 by the lead, after one adversarial review (revision 3, `16b54223`), committed with the review and the response
 in one commit.** Revision 1 is `04cb6024`, revision 2 `263d49b7`; the review of revision 2 is
 `higgs1_prefreeze/REVIEW.md` (B 3, M 6, S 9, N 7), the research lead accepted every finding, and the response, item by
 item, is `higgs1_prefreeze/REVIEW_RESPONSE.md`. No code for this stake exists. The engine has not been run at any point

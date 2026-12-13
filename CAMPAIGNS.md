@@ -974,6 +974,11 @@ about any sample of material.
   turn against the read with no free number (a width-zero read along colour's axis after each hop), which the cell
   tier needs one new kind to run. Owed: the contact's rate on the wall in units of the hop's turn, the same contact
   as the hand's (campaigns 44, 139).
+  The counts are restated at the cell's own length (2026-12-13, `engine/crates/holon-closure/src/cell_length.rs`,
+  `conformance/omega/FRAME_SUMMARY.txt`): `N = 9.242892e60` cells, `n = 7.649854e60` cells, the age `7.274900e60`
+  frames, `Lambda x cell area = 3 / N^2 = 3.511604e-122`; the share `0.685`, the years and the capacity do not move.
+  The join located at the cell's own length is THIRD-JOIN-1's amendment 4 (`conformance/unify/THIRD_JOIN1_AMEND4.md`,
+  committed alone; its read is on `omega/cell-length-counts`).
 - **55. `T*` against the gravitational-wave limit.** `T* = 1.88e16` GeV against `r < 0.036` at 95 % (arXiv:2110.00483);
   instant reheating allows at most `4.8e15` GeV at `g* = 228.75`, so `T*` is `3.9` times that. What is the frame's
   fast-growth epoch, stated so its tensor amplitude can be computed, and does a thermal bath at `T*` exist in it?

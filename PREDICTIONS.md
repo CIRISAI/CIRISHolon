@@ -6,7 +6,7 @@ and the engine record it comes from. `FRAME.md` says what the frame is.
 ## In the sky
 
 **1. Dark energy never changes.** Its equation of state is `w = −1` at every redshift, and
-the cosmological constant is `3 / N²` with `N = 1.026028e61` cells. DESI's third data
+the cosmological constant is `3 / N²` with `N = 9.242892e60` cells (`1.026028e61` Planck lengths). DESI's third data
 release and Euclid measure `w`.
 Record: `conformance/omega/FRAME_SUMMARY.txt`.
 
@@ -76,9 +76,9 @@ Record: `conformance/baryo/overshoot1/CONST_TAU_WALK.md`.
 
 ## When matter began
 
-**11. The origin of matter is at the unification scale.** `1.25e16` to `1.85e16` GeV in the first run, `1.88e16` GeV in the staked run (`1.686e4` frames per expansion time; the first run's range is
-`5.56e4` to `2.55e4` frames per expansion time). In the staked run the left-over matter fixes
-the final horizon at `1.979e61` cells, `1.929` times the measured `1.026e61`: inside the staked band `1/2` to `2`, `3.6 %` from its upper edge, the band narrower than the propagated input uncertainty (factor `1.6` at one sigma).
+**11. The origin of matter is at the unification scale.** `1.25e16` to `1.85e16` GeV in the first run, `1.88e16` GeV in the staked run (`1.519e4` frames per expansion time, `1.686e4` Planck times; the first run's range is
+`5.01e4` to `2.30e4` frames per expansion time, `5.56e4` to `2.55e4` Planck times). In the staked run the left-over matter fixes
+the final horizon at `1.783e61` cells (`1.979e61` Planck lengths), `1.929` times the measured `9.243e60` (`1.026e61`): inside the staked band `1/2` to `2`, `3.6 %` from its upper edge, the band narrower than the propagated input uncertainty (factor `1.6` at one sigma).
 Records: `conformance/baryo/overshoot1/CONST_TAU_WALK.md`, `conformance/omega/FRAME_JOIN1_RESULTS.md`.
 
 ## Staked in the engine, reading now
@@ -123,7 +123,7 @@ Record: `conformance/rank/STABFID6B_PREREG.md`.
 | 8 | Right-handed neutrino mass | `1.25e16` to `1.85e16` GeV | the matter excess itself |
 | 9 | Step order with a constant read | difference exactly `0` | quantum processors |
 | 10 | Mixing phase the matter excess needs | none | DUNE, Hyper-Kamiokande |
-| 11 | Final horizon from the left-over matter | `1.979e61` cells | the measured `1.026e61` |
+| 11 | Final horizon from the left-over matter | `1.783e61` cells (`1.979e61` Planck lengths) | the measured `9.243e60` (`1.026e61`) |
 | 12 | Order coefficient at washout 50, 55, 60 | `0.3508`, `0.3523`, `0.3536` | the engine |
 | 13 | SU(3) meson on the chain | `3.7236` | the engine |
 | 14 | Cell width | `3.25` to `3.71` Planck lengths | the engine |

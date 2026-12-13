@@ -188,9 +188,9 @@ an interpretation, not measured; **STAKED, UNREAD** is a prediction with its tes
    unexplained sits in the third. THE PROJECT'S READING. Two probes are STAKED, UNREAD: the
    ice-front test and the collapse of statement 5.
 10. **The frame.** The universe runs in frames on a grid of cells, and the frame rate forces what
-    is seen. The matter excess comes from decays at `1.25e16` to `1.85e16` GeV (`5.56e4` to
-    `2.55e4` frames per Hubble time); `N × n* = 4.883e65` gives a final horizon of `8.8e60` to
-    `1.9e61` cells against the measured `1.026e61`; the lightest neutrino is `2.24` meV. The
+    is seen. The matter excess comes from decays at `1.25e16` to `1.85e16` GeV (`5.01e4` to
+    `2.30e4` frames per Hubble time, `5.56e4` to `2.55e4` Planck times); `N × n* = 4.883e65` in Planck units gives a final horizon of `7.9e60` to
+    `1.7e61` cells (`8.8e60` to `1.9e61` Planck lengths) against the measured `9.243e60` (`1.026e61`); the lightest neutrino is `2.24` meV. The
     order of read and evolve differs by `c / n` (12 of 12 cells, worst error `5.3e-5`). Measured
     in `omega/FRAME_JOIN1_RESULTS.md`: horizon ratio `1.929`, normal ordering `61.36` meV under
     `64.2` meV. Records: `baryo/overshoot1/CONST_TAU_WALK.md`, `TWO_SECTOR_WALK.md`. Owed: the

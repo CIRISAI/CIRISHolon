@@ -17,7 +17,7 @@ held for one step.
 Light moves one cell every frame. That is why light has one speed, and why nothing goes
 faster.
 
-The universe is about eight million billion billion billion billion billion billion
+The universe is about seven million billion billion billion billion billion billion
 frames old. That is 13.8 billion years.
 
 ## Every frame has two halves
@@ -238,14 +238,15 @@ The frame says what experiments will find:
 
 | What | Number | Where it is measured |
 |---|---|---|
-| Age of the universe | 8.075669e60 frames (13.80 billion years) | `conformance/omega/FRAME_SUMMARY.txt` |
-| Final size of the horizon | 1.026028e61 cells | `conformance/omega/FRAME_SUMMARY.txt` |
+| The cell | 4 sqrt(ln 2) / 3 = 1.110073 Planck lengths, 1.794161e-35 m; a frame is 1.110073 Planck times | `lean/CIRISHolon/ClosedGroup.lean` (`cell_of_sixteen`) |
+| Age of the universe | 7.274900e60 frames (8.075669e60 Planck times; 13.80 billion years) | `conformance/omega/FRAME_SUMMARY.txt` |
+| Final size of the horizon | 9.242892e60 cells (1.026028e61 Planck lengths) | `conformance/omega/FRAME_SUMMARY.txt` |
 | Room in the record | 3.307262e122 pieces | `conformance/omega/FRAME_SUMMARY.txt` |
 | Share of the record written | 0.685 | `conformance/omega/FRAME_SUMMARY.txt` |
 | The two orders, when reads do not change | difference exactly 0.0 | `conformance/baryo/overshoot1/CONST_TAU_WALK.md` |
 | The two orders, when reads change | predicted, then measured within 0.48% | `conformance/baryo/overshoot1/CONST_TAU_WALK.md` |
 | When matter began | 1.25e16 to 1.85e16 GeV | `conformance/baryo/overshoot1/CONST_TAU_WALK.md` |
-| Horizon from the left-over matter, the first pass | 1.979e61 cells, 1.929 times the measured size | `conformance/omega/FRAME_JOIN1_RESULTS.md` |
+| Horizon from the left-over matter, the first pass | 1.783e61 cells (1.979e61 Planck lengths), 1.929 times the measured size | `conformance/omega/FRAME_JOIN1_RESULTS.md` |
 | The same, with the loop closed | on the measured size at tan beta 51.9 (0.985 of it at 52.0) | `conformance/unify/TABLE_ROWS2_RESULTS.md` |
 | The closed loop at the top quark's own tan beta | 1.733 times the measured size with a cell of one Planck length; on it with a cell of 1.269, or with the bath's read of flavour 1.340 times the plain model's | `conformance/unify/THIRD_JOIN1_RESULTS.md` and its two amendments |
 | Lightest neutrino | 2.2404 meV; the three add up to 61.36 meV | `conformance/omega/FRAME_JOIN1_RESULTS.md` |

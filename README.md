@@ -106,10 +106,10 @@ from the order of travel and read.
 
 **The frame.** The universe runs at a frame rate, and the frame rate forces what is seen. On
 the frame's own walk (frames of fixed duration) the matter excess comes from decays at the
-grand-unification scale: `5.56e4` to `2.55e4` frames per Hubble time, `1.25e16` to `1.85e16`
+grand-unification scale: `5.01e4` to `2.30e4` frames per Hubble time (`5.56e4` to `2.55e4` Planck times), `1.25e16` to `1.85e16`
 GeV, and no lower than `1.25e16` GeV. The same frame counts give dark energy: with `N × n* =
-4.883e65` the final horizon is `8.8e60` to `1.9e61` cells, and the measured `1.026e61` sits at
-`n* = 4.76e4` and `1.35e16` GeV, with a lightest neutrino of `2.24` meV. The reader is
+4.883e65` in Planck units the final horizon is `7.9e60` to `1.7e61` cells (`8.8e60` to `1.9e61` Planck lengths), and the measured `9.243e60` (`1.026e61`) sits at
+`n* = 4.29e4` frames (`4.76e4` Planck times) and `1.35e16` GeV, with a lightest neutrino of `2.24` meV. The reader is
 predicted: a reader rate of `0.03` to `0.5` of the expansion rate, where the Standard Model's
 tau Yukawa gives `2.5e-5`; the frame predicts a lepton-flavour interaction a thousand times
 stronger at `1e16` GeV, a tau Yukawa of `0.4` to `0.7`, Yukawa unification at tan β of 45 to
@@ -119,10 +119,10 @@ step is the change in the read's strength per frame times the yield's sensitivit
 / d ln κ`: 12 of 12 cells, worst error `5.3e-5`; on the walk it is first order in one over the
 frame count, with coefficient `−∫ρ(z) z⁻² dz`, predicted and measured within 1%. Beneath these
 stands the grid's arithmetic: in frame units the cosmological constant is `3 / N²` with `N =
-1.026e61` the horizon's final size in cells, `n / N = tanh(3t / 2N)`, the dark-energy fraction
-`0.8276² = 0.685`, the age `8.075669e60` frames and the Record's capacity `π N² = 3.307e122`
+9.243e60` the horizon's final size in cells (`1.026e61` Planck lengths), `n / N = tanh(3t / 2N)`, the dark-energy fraction
+`0.8276² = 0.685`, the age `7.274900e60` frames (`8.075669e60` Planck times) and the Record's capacity `π (1.110 N)² = 3.307e122`
 nats, the horizon's entropy; `N` follows from the flat Friedmann equation and the matter the
-frame counts, `1.024e61` beside `1.026e61` (`OBJECT.md`, "The frame").
+frame counts, `9.225e60` beside `9.243e60` cells (`1.024e61` beside `1.026e61` Planck lengths) (`OBJECT.md`, "The frame").
 
 The lead's judgement of where the weight sits among the rival readings is a
 table in `OBJECT.md`. All ten statements, with their standings, are in `STANCE.md`, "The current
@@ -294,6 +294,6 @@ underlying object is real, not a priority contest. The two-way concept map and t
 cross-validation protocol are in `conformance/omega/PRIOR_ART_CONVERGENCE.md`.
 
 
-**The frame's own walk, measured result:** the frame gives the matter excess at the grand-unification scale, `1.25e16` to `1.85e16` GeV, on three stakes met, and ties it to dark energy: the walk's frame counts give a final horizon of `8.8e60` to `1.9e61` cells against the measured `1.026e61`. It predicts the reader: a lepton-flavour interaction a thousand times the Standard Model's at `1e16` GeV. See the block at the end of `OBJECT.md`.
+**The frame's own walk, measured result:** the frame gives the matter excess at the grand-unification scale, `1.25e16` to `1.85e16` GeV, on three stakes met, and ties it to dark energy: the walk's frame counts give a final horizon of `7.9e60` to `1.7e61` cells (`8.8e60` to `1.9e61` Planck lengths) against the measured `9.243e60` (`1.026e61`). It predicts the reader: a lepton-flavour interaction a thousand times the Standard Model's at `1e16` GeV. See the block at the end of `OBJECT.md`.
 
 **The discovery on one page:** `DISCOVERY.md` (plain) and `DISCOVERY_FOR_SCIENTISTS.md` (the law of step order, its null tests with the commands that reproduce them, and the joining relation stated whole).

@@ -487,8 +487,13 @@ The sources are opened in
   numbers stand as printed, at a reader twice the paper's damping at its coefficient; in the paper's units
   THIRD-JOIN-1's coefficients double (a cell of one at `2.68052`) and RANK-JOIN-1's closing asks for `5.992` in the
   product `c y^2`.
-  Owed: which word is read as one copy; that product, computed (campaign 136); the join located at the cell's own
-  length, `1.110`; what breaks rank one (campaign 131).
+  The join is located at the cell's own length (2026-12-13, THIRD-JOIN-1 amendment 4, committed alone;
+  `THIRD_JOIN1_AMEND4_RESULTS.md`, `unify/third-join1-amend4` at `40e06dcf`): at a cell of `4 sqrt(ln 2) / 3` Planck
+  lengths the join closes at `1.17630 +- 2.53e-4` times the record's `4.83e-3`, so the product asked of the three
+  owed factors is `X = 1.5332`, against JOIN-RATE-1's leading-order `1.7469 +- 1.0771`. Gates green, both plants
+  convict.
+  Owed: which word is read as one copy; that product, computed to the order that reads `1.5332` (campaign 136);
+  what breaks rank one (campaign 131).
 - **131. What breaks rank one.** The two light families get their masses from whatever breaks rank one inside the
   frame. The keystone lists nine candidates (B1 to B9) and four ninefold readings (N-a to N-d) and prefers none.
   Deliverable: each staked on the driven and read walk with a placed read, smallest decisive first, with the
@@ -998,7 +1003,7 @@ about any sample of material.
   `conformance/omega/FRAME_SUMMARY.txt`): `N = 9.242892e60` cells, `n = 7.649854e60` cells, the age `7.274900e60`
   frames, `Lambda x cell area = 3 / N^2 = 3.511604e-122`; the share `0.685`, the years and the capacity do not move.
   The join located at the cell's own length is THIRD-JOIN-1's amendment 4 (`conformance/unify/THIRD_JOIN1_AMEND4.md`,
-  committed alone; its read is on `omega/cell-length-counts`).
+  committed alone), read: the coefficient is `1.17630 +- 2.53e-4` (`THIRD_JOIN1_AMEND4_RESULTS.md`).
 - **55. `T*` against the gravitational-wave limit.** `T* = 1.88e16` GeV against `r < 0.036` at 95 % (arXiv:2110.00483);
   instant reheating allows at most `4.8e15` GeV at `g* = 228.75`, so `T*` is `3.9` times that. What is the frame's
   fast-growth epoch, stated so its tensor amplitude can be computed, and does a thermal bath at `T*` exist in it?

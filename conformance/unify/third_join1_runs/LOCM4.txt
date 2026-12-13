@@ -1,0 +1,73 @@
+THIRD-JOIN-1 amendment 4 (0b7a12bf): the reader's coefficient at the cell's own length a_c = 4 sqrt(ln 2) / 3 = 1.1100728148769303 (bits 3ff1c2dbb6413385)
+THIRD-JOIN-1 amendment 2 (f0688875): the reader's coefficient at the record's cells; kernel.wasm 488faa8aaea2e4f77d7a1d5f323349764bf65ac4e775610dcfe15e13c33ebf35; LANE W LETTER: (a), certified with the device (kernel 488faa8a, sxw PTX 270ec233), S1X_RESULTS.md "Lane W's outcome".; y_H = 0.5773502691896258; c = 0.00483 (the Standard Model's, m = 1); scan 1, 1e10, 1400; stop 1e-6, 60 passes
+  G-M1 a = 1.00000000 m = 1.000000000: r_c = 1.733037363  r_c - 1 = 7.3304e-1  K = 2.1760390  n' = 1.875832e4  kappa = 4.400769e-2  passes 13  q = 0.342550  e_J = 3.0421e-4  residual worst 1.01e-5  further 2.06e-7: gates green
+G-M1: r_c 1.73303736286 against 1.73303736286, K 2.176038987 against 2.176038987, n' 1.875832023e4 against 1.875832023e4: GREEN
+  G-MY a = 1.00000000 m = 1.300000000: r_c = 1.047771493  r_c - 1 = 4.7771e-2  K = 2.7985773  n' = 3.102668e4  kappa = 7.357708e-2  passes 7  q = 0.148565  e_J = 2.3490e-4  residual worst 3.06e-7  further 6.05e-8: gates green
+  G-MY a = 1.00000000 m = 1.000000000 y = 0.658280588604: r_c = 1.047771493  r_c - 1 = 4.7771e-2  K = 2.7985773  n' = 3.102668e4  kappa = 7.357708e-2  passes 7  q = 0.148565  e_J = 2.3490e-4  residual worst 3.06e-7  further 6.05e-8: gates green
+G-MY: r_c at (1.3 c, y_H) over r_c at (c, y_H sqrt 1.3) - 1 = 0.000e0 against 1e-6: GREEN
+  P-MD a = 1.00000000 m = 1.300000000 (on d): r_c = 0.9536156539  r_c - 1 = -4.6384e-2  K = 2.9334844  n' = 3.409012e4  kappa = 5.932610e-2  passes 7  q = 0.126344  e_J = 2.2892e-4  residual worst 3.47e-6  further 2.05e-8: gates green
+P-MD: the multiplier on d: r_c 0.9536156539, off the reader's by 8.986e-2 against 1e-6; G-MY red: convicts
+locm: a = 1.11007281: bisection of r_c - 1 in m on [1.0251235, 1.3557258] (m_0 = 1.17889)
+  locm a = 1.11007281 m = 1.025123475: r_c = 1.271067579  r_c - 1 = 2.7107e-1  K = 2.5408931  n' = 2.557604e4  kappa = 5.267740e-2  passes 9  q = 0.225884  e_J = 2.5836e-4  residual worst 2.85e-6  further 2.20e-7: gates green
+  locm a = 1.11007281 m = 1.355725796: r_c = 0.8146798698  r_c - 1 = -1.8532e-1  K = 3.1737809  n' = 3.990386e4  kappa = 8.701835e-2  passes 6  q = 0.0672161  e_J = 2.1441e-4  residual worst 8.35e-6  further 2.18e-8: gates green
+  locm a = 1.11007281 m = 1.190424636: r_c = 0.9814061066  r_c - 1 = -1.8594e-2  K = 2.8916518  n' = 3.312479e4  kappa = 6.961615e-2  passes 6  q = 0.129889  e_J = 2.2986e-4  residual worst 3.70e-6  further 8.11e-8: gates green
+  locm halving 1: bracket [1.025123475, 1.190424636], width 1.653e-1
+  locm a = 1.11007281 m = 1.107774056: r_c = 1.103974742  r_c - 1 = 1.0397e-1  K = 2.7264090  n' = 2.944711e4  kappa = 6.108072e-2  passes 8  q = 0.172606  e_J = 2.4172e-4  residual worst 3.17e-7  further 5.65e-8: gates green
+  locm halving 2: bracket [1.107774056, 1.190424636], width 8.265e-2
+  locm a = 1.11007281 m = 1.149099346: r_c = 1.038283301  r_c - 1 = 3.8283e-2  K = 2.8113353  n' = 3.131021e4  kappa = 6.533293e-2  passes 7  q = 0.150045  e_J = 2.3531e-4  residual worst 3.56e-6  further 5.26e-8: gates green
+  locm halving 3: bracket [1.149099346, 1.190424636], width 4.133e-2
+  locm a = 1.11007281 m = 1.169761991: r_c = 1.008851710  r_c - 1 = 8.8517e-3  K = 2.8520486  n' = 3.222364e4  kappa = 6.747087e-2  passes 6  q = 0.139551  e_J = 2.3244e-4  residual worst 5.02e-6  further 5.28e-8: gates green
+  locm halving 4: bracket [1.169761991, 1.190424636], width 2.066e-2
+  locm a = 1.11007281 m = 1.180093313: r_c = 0.9948928632  r_c - 1 = -5.1071e-3  K = 2.8719859  n' = 3.267575e4  kappa = 6.854262e-2  passes 6  q = 0.134608  e_J = 2.3111e-4  residual worst 4.77e-6  further 2.68e-8: gates green
+  locm halving 5: bracket [1.169761991, 1.180093313], width 1.033e-2
+  locm a = 1.11007281 m = 1.174927652: r_c = 1.001811752  r_c - 1 = 1.8118e-3  K = 2.8620521  n' = 3.245008e4  kappa = 6.800652e-2  passes 5  q = 0.137006  e_J = 2.3175e-4  residual worst 4.99e-6  further 6.39e-8: gates green
+  locm halving 6: bracket [1.174927652, 1.180093313], width 5.166e-3
+  locm a = 1.11007281 m = 1.177510483: r_c = 0.9983374885  r_c - 1 = -1.6625e-3  K = 2.8670264  n' = 3.256301e4  kappa = 6.827451e-2  passes 5  q = 0.135795  e_J = 2.3143e-4  residual worst 4.90e-6  further 7.80e-8: gates green
+  locm halving 7: bracket [1.174927652, 1.177510483], width 2.583e-3
+  locm a = 1.11007281 m = 1.176219067: r_c = 1.000070940  r_c - 1 = 7.0940e-5  K = 2.8645406  n' = 3.250656e4  kappa = 6.814050e-2  passes 4  q = 0.136432  e_J = 2.3160e-4  residual worst 4.95e-6  further 7.29e-8: gates green
+  locm halving 8: bracket [1.176219067, 1.177510483], width 1.291e-3
+  locm a = 1.11007281 m = 1.176864775: r_c = 0.9992032441  r_c - 1 = -7.9676e-4  K = 2.8657844  n' = 3.253479e4  kappa = 6.820750e-2  passes 5  q = 0.136089  e_J = 2.3151e-4  residual worst 4.93e-6  further 4.73e-8: gates green
+  locm halving 9: bracket [1.176219067, 1.176864775], width 6.457e-4
+  locm a = 1.11007281 m = 1.176541921: r_c = 0.9996368184  r_c - 1 = -3.6318e-4  K = 2.8651630  n' = 3.252068e4  kappa = 6.817400e-2  passes 5  q = 0.136307  e_J = 2.3156e-4  residual worst 4.94e-6  further 2.94e-8: gates green
+  locm halving 10: bracket [1.176219067, 1.176541921], width 3.229e-4
+  locm a = 1.11007281 m = 1.176380494: r_c = 0.9998537839  r_c - 1 = -1.4622e-4  K = 2.8648522  n' = 3.251362e4  kappa = 6.815725e-2  passes 5  q = 0.136327  e_J = 2.3157e-4  residual worst 4.95e-6  further 1.99e-8: gates green
+  locm halving 11: bracket [1.176219067, 1.176380494], width 1.614e-4
+locm: a = 1.11007281: 11 halvings; first bracket r_c(lo) > 1 > r_c(hi): true; final bracket [1.176219067, 1.176380494], r_c - 1 = 7.0940e-5, -1.4622e-4; loops 13, all green: true
+locm: a = 1.11007281: G-LOC-M: GREEN
+m_a at a = 1.11007281: 1.176299781 (the final bracket's midpoint); s = 1.3451381 per unit of m (on [1.174927652, 1.177510483]); e_m = half width 8.0713e-5 + e_J / s = 1.7217e-4: e_m = 2.5289e-4
+m_a = 1.17630 +- 2.53e-4 at a cell of 1.11007281 Planck lengths
+the closing cell against the coefficient, neighbouring located points:
+  (m, a) = (1.03155, 1.23667) to (1.17630, 1.11007): d ln a / d ln m = -0.82245
+  (m, a) = (1.17630, 1.11007) to (1.21224, 1.08333): d ln a / d ln m = -0.81027
+beside, deciding nothing: X_c = m_c / (F_half F_coup) = 1.17630 / (0.5 x 1.53446) = 1.5332 (JOIN-RATE-1's F_half and F_coup)
+P-LM: a = 1.00000000: bisection of r_c - 1 in m on [1.1654536, 1.5413124] (m_0 = 1.34027) keeping the half WITHOUT the sign change (plant P-LM)
+  P-LM a = 1.00000000 m = 1.165453610: r_c = 1.260153014  r_c - 1 = 2.6015e-1  K = 2.5518728  n' = 2.579756e4  kappa = 6.014726e-2  passes 9  q = 0.217825  e_J = 2.5570e-4  residual worst 1.48e-6  further 1.59e-7: gates green
+  P-LM a = 1.00000000 m = 1.541312400: r_c = 0.8265153664  r_c - 1 = -1.7348e-1  K = 3.1509751  n' = 3.933244e4  kappa = 9.821950e-2  passes 6  q = 0.0671084  e_J = 2.1439e-4  residual worst 6.71e-6  further 2.12e-8: gates green
+  P-LM a = 1.00000000 m = 1.353383005: r_c = 0.9856701809  r_c - 1 = -1.4330e-2  K = 2.8853905  n' = 3.298149e4  kappa = 7.897459e-2  passes 6  q = 0.126600  e_J = 2.2899e-4  residual worst 7.34e-6  further 5.30e-8: gates green
+  P-LM halving 1: bracket [1.353383005, 1.541312400], width 1.879e-1
+  P-LM a = 1.00000000 m = 1.447347702: r_c = 0.8965775582  r_c - 1 = -1.0342e-1  K = 3.0253554  n' = 3.625885e4  kappa = 8.855466e-2  passes 6  q = 0.0942789  e_J = 2.2082e-4  residual worst 1.14e-5  further 7.72e-8: gates green
+  P-LM halving 2: bracket [1.447347702, 1.541312400], width 9.396e-2
+  P-LM a = 1.00000000 m = 1.494330051: r_c = 0.8595767688  r_c - 1 = -1.4042e-1  K = 3.0897835  n' = 3.781962e4  kappa = 9.337631e-2  passes 6  q = 0.0800987  e_J = 2.1741e-4  residual worst 6.82e-6  further 4.39e-8: gates green
+  P-LM halving 3: bracket [1.494330051, 1.541312400], width 4.698e-2
+  P-LM a = 1.00000000 m = 1.517821225: r_c = 0.8425923436  r_c - 1 = -1.5741e-1  K = 3.1207693  n' = 3.858197e4  kappa = 9.579533e-2  passes 6  q = 0.0734857  e_J = 2.1586e-4  residual worst 6.20e-6  further 3.07e-8: gates green
+  P-LM halving 4: bracket [1.517821225, 1.541312400], width 2.349e-2
+  P-LM a = 1.00000000 m = 1.529566812: r_c = 0.8344437762  r_c - 1 = -1.6556e-1  K = 3.1359699  n' = 3.895873e4  kappa = 9.700685e-2  passes 6  q = 0.0702677  e_J = 2.1512e-4  residual worst 2.43e-6  further 2.39e-8: gates green
+  P-LM halving 5: bracket [1.529566812, 1.541312400], width 1.175e-2
+  P-LM a = 1.00000000 m = 1.535439606: r_c = 0.8304524635  r_c - 1 = -1.6955e-1  K = 3.1434969  n' = 3.914597e4  kappa = 9.761304e-2  passes 6  q = 0.0686805  e_J = 2.1475e-4  residual worst 3.90e-6  further 2.31e-8: gates green
+  P-LM halving 6: bracket [1.535439606, 1.541312400], width 5.873e-3
+  P-LM a = 1.00000000 m = 1.538376003: r_c = 0.8284771901  r_c - 1 = -1.7152e-1  K = 3.1472421  n' = 3.923931e4  kappa = 9.791624e-2  passes 6  q = 0.0678925  e_J = 2.1457e-4  residual worst 5.32e-6  further 2.33e-8: gates green
+  P-LM halving 7: bracket [1.538376003, 1.541312400], width 2.936e-3
+  P-LM a = 1.00000000 m = 1.539844201: r_c = 0.8274946019  r_c - 1 = -1.7251e-1  K = 3.1491101  n' = 3.928590e4  kappa = 9.806786e-2  passes 6  q = 0.0675001  e_J = 2.1448e-4  residual worst 6.02e-6  further 2.16e-8: gates green
+  P-LM halving 8: bracket [1.539844201, 1.541312400], width 1.468e-3
+  P-LM a = 1.00000000 m = 1.540578300: r_c = 0.8270045656  r_c - 1 = -1.7300e-1  K = 3.1500430  n' = 3.930918e4  kappa = 9.814367e-2  passes 6  q = 0.0673041  e_J = 2.1443e-4  residual worst 6.37e-6  further 2.15e-8: gates green
+  P-LM halving 9: bracket [1.540578300, 1.541312400], width 7.341e-4
+  P-LM a = 1.00000000 m = 1.540945350: r_c = 0.8267598618  r_c - 1 = -1.7324e-1  K = 3.1505091  n' = 3.932081e4  kappa = 9.818158e-2  passes 6  q = 0.0672060  e_J = 2.1441e-4  residual worst 6.54e-6  further 2.04e-8: gates green
+  P-LM halving 10: bracket [1.540945350, 1.541312400], width 3.670e-4
+  P-LM a = 1.00000000 m = 1.541128875: r_c = 0.8266375879  r_c - 1 = -1.7336e-1  K = 3.1507421  n' = 3.932663e4  kappa = 9.820054e-2  passes 6  q = 0.0671571  e_J = 2.1440e-4  residual worst 6.62e-6  further 2.13e-8: gates green
+  P-LM halving 11: bracket [1.541128875, 1.541312400], width 1.835e-4
+  P-LM a = 1.00000000 m = 1.541220637: r_c = 0.8265764686  r_c - 1 = -1.7342e-1  K = 3.1508586  n' = 3.932954e4  kappa = 9.821002e-2  passes 6  q = 0.0671327  e_J = 2.1439e-4  residual worst 6.67e-6  further 1.90e-8: gates green
+  P-LM halving 12: bracket [1.541220637, 1.541312400], width 9.176e-5
+P-LM: a = 1.00000000: 12 halvings; first bracket r_c(lo) > 1 > r_c(hi): true; final bracket [1.541220637, 1.541312400], r_c - 1 = -1.7342e-1, -1.7348e-1; loops 14, all green: true
+P-LM: a = 1.00000000: G-LOC-M: RED
+P-LM: final bracket's r_c - 1 = -1.7342e-1, -1.7348e-1 (one sign); G-LOC-M red: convicts
+AMENDMENT 4: G-M1 green, G-MY green, P-MD convicts, P-LM convicts; located at 1 of 1 cells

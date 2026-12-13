@@ -1201,7 +1201,7 @@ mod tests {
         let mut r = SplitMix(2);
         let mut worst = 0.0f64;
         for _ in 0..64 {
-            let mut unit = |r: &mut SplitMix| {
+            let unit = |r: &mut SplitMix| {
                 let th = std::f64::consts::PI * r.u();
                 let ph = 2.0 * std::f64::consts::PI * r.u();
                 [th.sin() * ph.cos(), th.sin() * ph.sin(), th.cos()]

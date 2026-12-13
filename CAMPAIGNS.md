@@ -1069,9 +1069,18 @@ about any sample of material.
   makes the textbook CP asymmetry zero (F0). FIRST-HEAT-3 is frozen (`FIRST_HEAT3_STAKE.md`), its two reference
   values and prior art opened (`FIRST_HEAT3_STEP2_SOURCES.md`, no number moved). By the frame's own capacity rule
   the first frame's bath fits for a cell under `1.21` Planck lengths and overfills by `4.99` at the measured
-  `3.53`. Deliverable: the tensor mode bound to campaign 127's lanes by amendment, then gates and the run; and E2,
-  the Dirac flavour structure that sets the lightest state's washout, which needs a definition of a read that
-  gives a Majorana mass, tests of its two premises and a second review before it freezes.
+  `3.53`. **Arm B3, the tensor mode, is read** (2026-12-13, `conformance/omega/FIRST_HEAT3_B3_RESULTS.md`; the
+  instrument on `omega/first-heat3-run@607533d3`). Under amendments 2 to 4 the tensor mode is bound to S1X lane M
+  as `sxm_tensor` (a new last fragment, `f0_tensorx.wat`; the module without it is the certified `488faa8a` byte
+  for byte; lane letter (b), the device step owed). Every gate is green and 13 of 13 plants are caught. On the
+  kernel the walk carries each tensor helicity as general relativity's radiation-era mode: its phase over `1e6`
+  frames departs from the integral by the Euler-Maclaurin term to `2.6e-13`. B-HOT-QUIET at a cell of one, the
+  stake's prediction: the strain power at the pivot is `7.1009e-82`, `1.327e-71` of the bound; as an inflationary
+  `r` that is `4.78e-73`, so the first frame leaves no primordial B-modes at any reachable level. The thermal
+  gravitons are a background today at `0.70202` K with `Delta N_eff = 0.01938`. B-OVERFULL at `3.53`, the stake's
+  prediction: `4.987` per cell area, so the history's first frames at that width are owed. Next: arm A2 on lane W.
+  Deliverable beside it: E2, the Dirac flavour structure that sets the lightest state's washout, which needs a
+  definition of a read that gives a Majorana mass, tests of its two premises and a second review before it freezes.
   FIRST-HEAT-3's amendment 1 is frozen after its blind review (`FIRST_HEAT3_AMEND1.md`), and its gate G-A is green on
   lane W (`first_heat3_run/GA.txt`, `kernel/lane-w@d4ca1edc`): the kernel's `A` equals the record's in every bit at
   both widths (`+1.1526611e-3`, `+2.7844839e-3`), orders `1.0011` and `1.0010`, both plants caught. Next for A2: an
@@ -1229,6 +1238,7 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 | 110 to 112 | `omega/drift2-amend`, `omega/drift2-line`, `omega/drift2-slab` | the three arms' earlier run records |
 | 113, the census | `worlds/census-run` | ruling 2, the stage 0 record and amendment L2 on main; the level-1 bands file in the bank ref |
 | 117, the first heat | `frame/first-heat1-amend1` | rerun tables of FIRST-HEAT-1 (FIRST-HEAT-2 part 2 and FIRST-HEAT-3 with its sources are on main) |
+| 117, the first heat's tensor arm | `omega/first-heat3-run` | FIRST-HEAT-3 arm B3's instrument (`engine/kernel/src/f0_tensorx.wat`, `holon-kernel-ref` `walkx/tensor.rs`, `engine/kernel/gate_s1x/fh3t.mjs`); its amendments, records and results are on main |
 | 126, the kernel on the GPU | `kernel/l2-build`, `kernel/l2-wasm-gates` | the port, the native layout and their records; the WebAssembly tier's owed gates and lessons |
 | 127, the driven walk on the kernel | `kernel/s1x-build` | the build on the mode lane's frozen contract (`SPEC_S1X.md`, on main) |
 | 129 to 131, 135, the keystone | `unify/keystone1-read` | the reading, its ruling, RANK-JOIN-1 and BREAK-RANK-ONE-1 frozen (THREE-FAMILIES-1 and MOVING-READ-1 records are on main) |

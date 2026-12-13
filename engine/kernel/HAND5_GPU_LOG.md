@@ -101,6 +101,20 @@ is owed before the read (sets its cap).
   translated routines. Selected by `-DH5_LAYOUT_REG` in `hand5_native.cuh`. Not yet built or checked (the host build
   was withdrawn at the disk stop). Next: host build, `h5host_check.mjs` on it (every pin and plant), then the parts.
 
+### Host steps after the disk came back (2026-12-13 evening)
+
+- G-W6 part (a) GREEN, P-W10 caught (`hand5_runs/GW6_PART_A.txt`, `1e7a941f`).
+- G-DWg's CPU part PASS: the CPU driver's lines with the digest equal its certified lines on all four cases; digests
+  recorded (`hand5_runs/G_DWg_cpu_part.txt`, `d337e6e4`).
+- Register layout, first form: host check PASS on every pin and plant (`REG_LAYOUT_HOST_1.txt`, `600a7e53`); device
+  build `H5_LAYOUT=reg RULES=1 gpu/build_hand5.sh gpu/build_h5reg`, regime green with 0 spills after the matrix steps
+  went out of line (`33a1b966`). Its device certificate and rate wait for the card.
+- Batched driver on the host server: case (ii) equal to the CPU driver in every field and the digest; slices and
+  checkpoint resume tested, equal again; the lock holder fixed (`GDRIVE_HOST_SERVER.txt`, `618501d2` and next).
+- Owed on the host: G-W6 part (b)'s absolute-mass option (W, A) in the batched driver; the parts in the layout.
+- Owed on the card, in the lead's order: G-DWg's device part with the digest and plants P-DWg, P-DWr; the layout's
+  device certificate and rate; the I0 cost line; the light-side integral gates and G-W6 part (b); the read.
+
 ### Stops
 
 - 2026-12-13: /home at 34 GB free (the brief's 35 GB line); nothing of this line running. The lead then set the line at

@@ -404,7 +404,7 @@ fn main() {
         }
         "mirror" => {
             // MIRROR-1 (`conformance/unify/MIRROR1_STAKE.md`): the walk's mirror modes, the six copies counted from the middle.
-            //   br3ref mirror <L> <schedules> <h-bits> <gamma-bits> <eps-bits> <tag> <out> [mid=3] [ch=0] [axes=0] [draw=<n>] [sect=1] [sum=1] [own=1]
+            //   br3ref mirror <L> <schedules> <h-bits> <gamma-bits> <eps-bits> <tag> <out> [mid=3] [ch=0] [axes=0] [draw=<n>] [sect=1] [sum=1] [own=1] [nocone=1]
             // base modes (0, n2, n3) with exactly one of n2, n3 a multiple of L/3, off V-C's cone, keyed n2 L + n3; the block is
             // built on the base moved back <mid> copies, so index j is copy j - mid; starts: b, the odd pair o_1, o_2, the even three
             // (sect=1: the six sector starts; own=1: b and the walk's own five light vectors; sum=1: the odd pair built as sums); `<out>.ref`, one line a mode:
@@ -424,6 +424,8 @@ fn main() {
             let sect = opt("sect=").is_some();
             let sum = opt("sum=").is_some();
             let own = opt("own=").is_some();
+            // RANK-RATIO-1's plant P-COUNT: nocone=1 drops the cone exclusion (the default keeps it)
+            let nocone = opt("nocone=").is_some();
             let subs = turned(eps, &axes);
             let vc = Carrier::Vc { start: 0 }.subs();
             let third = l / 3;
@@ -439,7 +441,7 @@ fn main() {
                     }
                     let k0 = [0.0, 2.0 * PI * n2 as f64 / l as f64, 2.0 * PI * n3 as f64 / l as f64];
                     let q = beat_from_n(&vc, k0, 0.0);
-                    if dot3([q[1], q[2], q[3]], [q[1], q[2], q[3]]).sqrt() <= held_reads::CONE_BAR {
+                    if !nocone && dot3([q[1], q[2], q[3]], [q[1], q[2], q[3]]).sqrt() <= held_reads::CONE_BAR {
                         continue;
                     }
                     if nm >= draw {

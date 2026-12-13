@@ -16,7 +16,7 @@ particle content (`conformance/unify/ONE_CONTENT1_RESULTS.md`); at 3 TeV, `M_U =
 fixed by the tau mass it gives the top mass at `174.8` GeV (measured `172.57`), the strong coupling at `0.1196`
 (measured `0.1179`) and the proton mass at `0.977` GeV (measured `0.938`). The same walk joins the matter excess to
 dark energy: its final horizon is `1.979e61` cells, within a factor of `1.93` of the measured `1.026e61`, and it gives
-a lightest neutrino of `2.24` meV. The fair table stands at 14 of 18 for the frame (11 derived, 6 partly, 1 open)
+a lightest neutrino of `2.24` meV. The fair table stands at 14.5 of 18 for the frame (11 derived, 7 partly, none open)
 against the smooth GUT's 7 and the Standard Model's 2 (`STEELMAN.md`, "The frame against a smooth universe, counted
 fairly"; `CLAUDE.md`, "The maximal").
 
@@ -33,7 +33,7 @@ Eleven rows are derived. Seven are not, and each has its owed edge as a number (
 | neutrino mass values | `2.24`, `8.96`, `50.17` meV from the rule | the rule from the walk, and which pattern takes which mass | 118 | light |
 | matter over antimatter | the loop closes on the measured horizon at tan beta `51.9`, `K = 2.86` | one tan beta for the join and the top; what fills the heavy states at the first frame | 136, 117 | light |
 | dark energy | `w = -1`; a count of frames; the share `0.685` | which length is the cell | 38 | light |
-| the early universe and its ripples (open) | the start it needs is the walk's own first frame | the first frame's rates and what it leaves in the sky | 117, 119 to 122 | light, then heavy |
+| the early universe and its ripples (in part) | the start it needs is the walk's own first frame; that frame leaves no primordial B-modes, `r = 4.8e-73`, with thermal gravitons at `0.70` K (FIRST-HEAT-3, arm B3, read on the kernel) | the first frame's rates and the size and tilt of the ripples it leaves in the sky | 117, 119 to 122 | light, then heavy |
 
 ## The light lane: Lean, hand counts and runs on the processor
 

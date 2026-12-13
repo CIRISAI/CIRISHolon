@@ -185,3 +185,13 @@ result as written on the day.
 |---|---|---|
 | `FRAME.md` | the frame in plain words as written on 2026-12-08: one read met four ways, with the three copies under "What mass is" | `FRAME.md`, written fresh on 2026-12-13: the read as a meeting of two sides, "Three copies" and "One read, shared" as sections of their own, the closed loop's horizon, and the whole a closed set holds |
 
+## 2026-12-13f
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with the early universe's row open and the score 14 of 18 | `STEELMAN.md`, the fair table (the early universe in part: the first frame leaves no primordial B-modes, read on the kernel; 14.5 of 18, no open row), and the tests that separate the frame from a smooth universe |
+| `CLAUDE.md` | the working rules with the early universe's row open and the score 14 of 18 | `CLAUDE.md`, "The maximal" and "How to hold the line" |
+| `README.md` | the front page with the score 14 of 18 | `README.md`; `STEELMAN.md`, the fair table |
+| `STANCE.md` | the stance with the score 14 of 18 in its last table | `STANCE.md`; `STEELMAN.md`, the fair table |
+| `GANTT3.md` | where the programme stood with the early universe's row open and the score 14 of 18 | `GANTT3.md`, the first paragraph and "The rows that remain" |
+

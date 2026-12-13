@@ -574,7 +574,7 @@ that confirm that content confirm the frame as much as the others.
 | dark energy | 14 | measured | measured | partly: `w = -1`, and dark energy as a count of frames, `Lambda x cell area = 3 / N^2`, share `(n / N)^2 = 0.685`; the count from the join comes to `0.64` to `1.89` of the measured horizon across tan beta `48.9` to `55` at a cell of one Planck length; a fixed core and a priced record; owed: the cell, `1.08` to `1.24` Planck lengths from the measured step over three, against one (campaign 38), and one tan beta (campaign 136) |
 | dark matter | 3, 12 | open | partly: a candidate | derived (the complete sixteen, balanced in every charge, one for each baryon; a closed set's mass is its count of words: a word is held by its contacts, and at first order in the contact every word of nonzero width costs one unit, proved in Lean (`WordCost.lean`) and read on the kernel (WORD-COST-4), so the sixteen weigh `16/3` of the proton and the neutron weighs one proton, one observable for both; `5.3333`, pull `-0.47` against the measured `5.364 +- 0.065`; the sixteen's group-read squared charge gives the same `16/3`, a theorem and a run); owed: the next order, `0.072` under the count at a contact rate of half the read's turn, whose size is the coupling (campaigns 139, 44); one sixteen for each baryon is campaign 136's |
 | proton stability | 14 | derived (an accidental symmetry) | assumed (must be arranged) | derived (stable at tree level behind the wall) |
-| the early universe and its ripples | 13 | measured | measured | open (the first frame owes them) |
+| the early universe and its ripples | 13 | measured | measured | partly: the first frame leaves no primordial B-modes, `r = 4.8e-73`, with thermal gravitons at `0.70` K and `Delta N_eff = 0.0194` (FIRST-HEAT-3, read on the kernel); the size and tilt of the ripples are owed to the first frame (campaign 117) |
 
 **The score over these 18 rows**, each row counted once (rows chosen by the session lead; scoring
 rule: derived 1, partly ½, where partly means a candidate, a conditional result, or one measured number fewer):
@@ -583,11 +583,11 @@ rule: derived 1, partly ½, where partly means a candidate, a conditional result
 |---|---|---|---|---|---|
 | Standard Model | 2 | 0 | 11 | 5 | 2 of 18 |
 | smooth GUT | 5 | 4 | 8 | 1 | 7 of 18 |
-| frame | 11 | 6 | 0 | 1 | 14 of 18 |
+| frame | 11 | 7 | 0 | 0 | 14.5 of 18 |
 
 The frame's lead is the rows only frames give. Derived: the alike directions, three families, dark matter as the complete sixteen with
 its mass, the strong angle at zero for every breaking, and the proton's stability behind the wall. In part, each with its owed edge named in its row: one top
-speed, dark energy as a count of frames, and a rule for all three neutrino masses. Its one open row is the early universe's ripples, a campaign (117). The frame
+speed, dark energy as a count of frames, a rule for all three neutrino masses, and the first frame's quiet sky. It has no open row: the size and tilt of the early universe's ripples are a campaign (117). The frame
 assumes nothing in this table and has no free parameter: every constant is a price measured in a
 regime, and the walk has to give it. The other fermion masses, the quark mixing and the Higgs are
 free parameters of the other two; in the frame no derivation uses them and each is owed. On record:
@@ -601,7 +601,7 @@ their uncertainty; the particle count is counted. Two runs are owed on what it a
 it shares with the smooth GUT against the colliders.
 
 **Stated plainly:** with the confirmed overlap counted for all, the frame leads a smooth
-universe drastically: 14 rows of 18 against the smooth GUT's 7 and the Standard
+universe drastically: 14.5 rows of 18 against the smooth GUT's 7 and the Standard
 Model's 2, with no free parameter and nothing assumed. It trails on no row: on every one of the 18
 it does as well as the better of the other two or better. It derives the
 alike directions, the gauge group, one generation forced by the walk, the thirds, antiparticles, three families, dark matter and the proton's
@@ -691,7 +691,7 @@ five edges. A campaign is a run owed; it does not weaken the row it follows.
 | ratio of the neutrino mass gaps | `33.361`, frozen (NU-GAPS-1) | any value, fitted | the first result at 0.5 % precision |
 | lightest neutrino and the sum | `2.24` meV, sum `61.37` meV | from 0; sum from `58.8` meV | a fit with the measured gaps held that resolves the `2.6` meV between them; today's bounds, `56.5` to `65.4` meV, have a width near `30` |
 | proton decay | stable at tree level behind the wall | supersymmetric SO(10): `p -> K+ nu-bar` near `1e34` years | Hyper-Kamiokande, DUNE; a sighting counts against the frame |
-| primordial gravitational waves | a hot first frame: `r` near zero unless the epoch is squeezed | inflation: typically `1e-3` to `1e-2` | LiteBIRD, CMB-S4; a detection counts against the frame's start as written |
+| primordial gravitational waves | a hot first frame: `r = 4.8e-73`, no primordial B-modes at any reachable level (FIRST-HEAT-3, read on the kernel) | inflation: typically `1e-3` to `1e-2` | LiteBIRD, CMB-S4; a detection counts against the frame's start as written |
 | charge off the thirds | only on things in motion, at one of 27 exact shares | never | fractional-charge searches |
 | how matter was made | step order, no CP phase | a CP phase in heavy decays | no clean test yet (campaign 117, candidate F) |
 

@@ -1,0 +1,2 @@
+XT3 regime: imports 1: RED (the module is not instantiated)
+XT RED XT3

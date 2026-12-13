@@ -1,0 +1,75 @@
+TP-T1a 3 of 3 G-T1 rungs red
+TP-T1a CAUGHT (G-T1 red): G-T1 n_e=1e4 p1 5.00000e-3 steps 9.999000e3 phase 3.10921913677e-1 (c_- 3.10921913677e-1) offset -6.7907809e-1 offset/p1 -1.3582e2 target 2.6732275e-3 |offset - target| 6.82e-1 bar 2.50e-6 |v| off 2.4
+TP-T1b 3 of 3 G-T1 rungs red
+TP-T1b CAUGHT (G-T1 red): G-T1 n_e=1e4 p1 5.00000e-3 steps 9.999000e3 phase 9.92673227248e-1 (c_- 9.92673227248e-1) offset 2.6732272e-3 offset/p1 5.3465e-1 target 2.6732275e-3 |offset - target| 2.08e-10 bar 2.50e-6 |v| off 6.2
+XT-P1 CAUGHT (XT1 red): XT1 bits: 28 records x 48 outputs, 113 differ; return 28 (pin 28); refusals 0 (pin 0): RED
+XT-P1 CAUGHT (G-T1 red): G-T1 n_e=1e4 p1 5.00000e-3 steps 9.999000e3 phase 9.87723227248e-1 (c_- 9.87723227248e-1) offset -2.2767728e-3 offset/p1 -4.5535e-1 target 2.6732275e-3 |offset - target| 4.95e-3 bar 2.50e-6 |v| off 5.
+XT-P2 CAUGHT (XT2 red): XT2 refusals: 10 refused records, 7 output bits differ; return 1 (pin 0); refusals 10 pinned; bad counts 0 -> -1, refusals 10; 1025 -> -1, refusals 11: RED
+XT-P3a CAUGHT (XT3 red): XT3 regime: imports 1: RED (the module is not instantiated)
+XT-P3b CAUGHT (XT3 red): XT3 regime: imports 0, memory.grow 1, pages 1784 before and 1784 after ((memory (;0;) 1784 1784)): RED
+error: failed to read from `/tmp/claude-1000/s/251638134553/scratchpad/fh3/cellg/plants/old_certified.wasm`
+
+Caused by:
+    0: No such file or directory (os error 2)
+node:internal/errors:984
+  const err = new Error(message);
+              ^
+
+Error: Command failed: wasm-tools print /tmp/claude-1000/s/251638134553/scratchpad/fh3/cellg/plants/old_certified.wasm
+error: failed to read from `/tmp/claude-1000/s/251638134553/scratchpad/fh3/cellg/plants/old_certified.wasm`
+
+Caused by:
+    0: No such file or directory (os error 2)
+
+    at genericNodeError (node:internal/errors:984:15)
+    at wrappedFn (node:internal/errors:538:14)
+    at checkExecSyncError (node:child_process:891:11)
+    at execFileSync (node:child_process:927:15)
+    at xt0c (file:///home/emoore/CIRISHolon/.claude/wt-fh3/engine/kernel/gate_s1x/fh3t.mjs:227:14)
+    at file:///home/emoore/CIRISHolon/.claude/wt-fh3/engine/kernel/gate_s1x/fh3t.mjs:252:41
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(166) [Uint8Array] [
+      101, 114, 114, 111, 114,  58,  32, 102,  97, 105, 108, 101,
+      100,  32, 116, 111,  32, 114, 101,  97, 100,  32, 102, 114,
+      111, 109,  32,  96,  47, 116, 109, 112,  47,  99, 108,  97,
+      117, 100, 101,  45,  49,  48,  48,  48,  47, 115,  47,  50,
+       53,  49,  54,  51,  56,  49,  51,  52,  53,  53,  51,  47,
+      115,  99, 114,  97, 116,  99, 104, 112,  97, 100,  47, 102,
+      104,  51,  47,  99, 101, 108, 108, 103,  47, 112, 108,  97,
+      110, 116, 115,  47, 111, 108, 100,  95,  99, 101, 114, 116,
+      105, 102, 105, 101,
+      ... 66 more items
+    ]
+  ],
+  pid: 358161,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(166) [Uint8Array] [
+    101, 114, 114, 111, 114,  58,  32, 102,  97, 105, 108, 101,
+    100,  32, 116, 111,  32, 114, 101,  97, 100,  32, 102, 114,
+    111, 109,  32,  96,  47, 116, 109, 112,  47,  99, 108,  97,
+    117, 100, 101,  45,  49,  48,  48,  48,  47, 115,  47,  50,
+     53,  49,  54,  51,  56,  49,  51,  52,  53,  53,  51,  47,
+    115,  99, 114,  97, 116,  99, 104, 112,  97, 100,  47, 102,
+    104,  51,  47,  99, 101, 108, 108, 103,  47, 112, 108,  97,
+    110, 116, 115,  47, 111, 108, 100,  95,  99, 101, 114, 116,
+    105, 102, 105, 101,
+    ... 66 more items
+  ]
+}
+
+Node.js v20.20.2
+XT-P4 CAUGHT (XT0 (b) red): XT0 (b) plant: module without f0 6ee97f7e4311d3c2... against 488faa8aaea2e4f7...: RED
+XT-P4 MISSED (XT0 (c) not red)
+XT-P5 CAUGHT (XT0 (a) red): XT0 (a): changed under engine/kernel/src between 95270a45 and HEAD 2635759c: [engine/kernel/src/00_memory.wat engine/kernel/src/f0_tensorx.wat]; uncommitted: []: RED
+TP-H1 CAUGHT (G-H1 red): G-H1 a=1 T_1 2.4366e18 GeV z_first 7.7023e-3 (printed 1.723e18 / 1.09e-2): RED
+TP-H2 CAUGHT (G-H2 red): G-H2 a=1 per cell area 3.7593e-1 per Planck area 3.7593e-1 (printed 7.519e-1 / 7.519e-1): RED
+TP-T2 CAUGHT (G-T2 red): G-T2 r=0.036 T_max 2.3972e16 GeV (printed 4.7818e15): RED
+TP-T3 CAUGHT (G-T3 red): G-T3 rho_g / ((pi^2/15) T^4) 8.750000000e-1 (bar 1e-6): RED; Delta N_eff 1.9381e-2 (printed 1.938e-2): ok
+PLANTS DONE

@@ -1,0 +1,9 @@
+THIRD-JOIN-1 line T read (third_top read, from READ_T_raw.txt's three roots; gates GREEN in GATES.txt)
+m_S = 833: tan_beta_H = 4.9199529279754373e1  (45 halvings)  y_u = 5.7735026918961951e-1  m_t = 1.7336343560199180e2 GeV  M_U = 1.589939e16  alpha_s = 0.12025
+m_S = 1000: tan_beta_H = 4.9258843748787896e1  (45 halvings)  y_u = 5.7735026918962284e-1  m_t = 1.7326612441855113e2 GeV  M_U = 1.497195e16  alpha_s = 0.11963
+m_S = 2764: tan_beta_H = 4.9561071682165093e1  (45 halvings)  y_u = 5.7735026918961485e-1  m_t = 1.7265138219230593e2 GeV  M_U = 1.073500e16  alpha_s = 0.11631
+band: lo = 0.97 min = 167.471841 GeV, hi = 1.03 max = 178.564339 GeV; measured 172.57 +- 0.29: meets when hi >= 172.28 and lo <= 172.86
+BRANCH T-MET
+beside: the bare band [172.651382, 173.363436] GeV
+beside: m_t(1000) - 172.57 = +0.696124 GeV = +0.4034 %; over 0.29: +2.4004
+beside: the record's points under the same rule (m_S = 1000 alone): tan beta 50 m_t = 174.787 band [169.544, 180.031] meets; tan beta 51.9 m_t = 178.504 band [173.149, 183.859] high

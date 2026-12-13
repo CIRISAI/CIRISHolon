@@ -459,10 +459,21 @@ The sources are opened in
   tau fixes tan beta at `49.20`, `49.26` and `49.56` for partners at 833, 1000 and 2764 GeV, and the top is `173.363`,
   `173.266` and `172.651` GeV against the measured `172.57 +- 0.29`, inside MASSES-1's bar. With the reader at that
   coupling and the unit Dirac coupling, the closed loop's horizon is `1.41355` and `1.05424` of the measured at the
-  cell's two edges and reaches it at a cell of `1.275` Planck lengths, `3.1 %` wide of campaign 38's interval. One tan
-  beta now serves the top and the join, at that cell.
-  Owed: which word is read as one copy; the cell that the join asks for against the count's (campaign 38); what breaks
-  rank one (campaign 131).
+  cell's two edges.
+  **Amendments 1 and 2 are read** (2026-12-13, `conformance/unify/THIRD_JOIN1_AMEND_RESULTS.md`; records
+  `third_join1_runs/LOCATE.txt` and `LOCM.txt`; every gate green, every plant caught). The stake carried the join's
+  reader at the Standard Model's flavour damping coefficient, `4.83e-3` (Garbrecht, Glowna and Schwaller), with no
+  regime stated, and the record marks the supersymmetric coefficient as unretrieved, 1 to 3 times larger
+  (`FRAME_JOIN1_STAKE.md` R3). The join gives a curve, the closing cell against that coefficient: `1.26919 +- 2.41e-4`
+  Planck lengths at the Standard Model's; campaign 38's edges `1.23667` and `1.08333` at `1.03155` and `1.21224` times
+  it; **a cell of one at `1.34026 +- 2.98e-4` times it**; CELL-BEAT-2's `0.9559` at `1.41992`. One tan beta serves the
+  top and the join along that curve. The top's line is a gentle test: by a straight line through the two banked rows,
+  couplings from about `0.49` to `0.66` put the top inside MASSES-1's bar (the fixed point of Pendleton, Ross and
+  Hill), and the third lands `0.40 %` from the measured mass where the record's coupling at tan beta 50 lands `1.28 %`
+  away. The records of THIRD-JOIN-1 and HALF-1 are on main; their instruments are on `unify/third-join1` and
+  `unify/half1`.
+  Owed: which word is read as one copy; the supersymmetric flavour damping coefficient at the join's temperature, one
+  number against `1.340` (campaign 136); the cell from the walk (campaign 38); what breaks rank one (campaign 131).
 - **131. What breaks rank one.** The two light families get their masses from whatever breaks rank one inside the
   frame. The keystone lists nine candidates (B1 to B9) and four ninefold readings (N-a to N-d) and prefers none.
   Deliverable: each staked on the driven and read walk with a placed read, smallest decisive first, with the
@@ -576,8 +587,10 @@ The sources are opened in
   (`TABLE_ROWS2_RESULTS.md`); whether one tan beta serves both is this campaign's run. THIRD-JOIN-1 (campaign 130,
   frozen 2026-12-13) makes it at one coupling fixed in advance: the unified coupling `1 / sqrt 3` fixes tan beta from
   the tau, and its two lines read the top and the join there. Read 2026-12-13: tan beta `49.26` at 1 TeV, the top
-  `173.266` GeV (`+0.40 %`), met; the join closes at the same tan beta at a cell of `1.275` Planck lengths, so what
-  stood as three units of tan beta between the join and the top stands as `3.1 %` in the cell's width (campaign 38).
+  `173.266` GeV (`+0.40 %`), met; the join closes at the same tan beta along a curve, the cell against its reader's
+  coefficient: `1.269` Planck lengths at the Standard Model's coefficient, one at `1.340` times it (campaign 130's
+  amendments). What stood as three units of tan beta between the join and the top stands as one number owed, the
+  supersymmetric flavour damping coefficient at the join's temperature, with the cell (campaign 38).
   Worked by hand on 2026-12-07 (`conformance/unify/TABLE_ROWS1_NOTE.md`, branch `docs/steelman-keystone`): dark
   matter as the complete sixteen, `16/3` of the baryons (`5.333` against `5.364 +- 0.065`); the matter of the universe
   from `eta` alone; one measured coupling with the meeting scale from the horizon; the neutrino rule's form from the
@@ -709,6 +722,15 @@ The sources are opened in
   the tolerance). What costs is a set of ridges, lines that run from node to node, the same at every `q`. Gate G-H1c
   at stage 1 is green with the second driver (108 integrals, `8.81e-11` of the bar). Stage 1's integrals on lists 0
   and 1 are being taken (`hand1_runs/stage1_chain.sh`); no value of theirs is read until every integral is in.
+  State, 2026-12-13 (branches `hand1/drive-amend2`, `hand1/h5-light-gpu`, `hand1/h5-electron`): HAND-5 is frozen
+  (`conformance/unify/HAND5_STAKE.md`): on one four-band beat, a thing and its mirror with the read's turn as the mass
+  between them at the strength the leak `G / 3` gives, do light's and the electron's one-loop deficits agree to
+  `2e-5`? Its four-band integrand is certified on `kernel_h5.wasm`; three reuses that change no bit make it 3 times
+  faster (digest `3cb5be4c`), and the driver's gates G-DW and G-DWa pass on it (2,095 s and 3,702 s against 7,421 s
+  and 6,900 s). Amendment 1 (`HAND5_AMEND1.md`) names the electron's readout, restates plant P-W9, fixes where the
+  read's turn sits in the frame, and sets each light line's tolerance by what the fit needs. The 108 light lines need
+  about `1e12` kernel calls, so the card is the instrument: its point and a batched driver are being built; the
+  electron's side has its contract, instrument, referee and kernel written, with one review answered by amendment.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.
@@ -880,6 +902,15 @@ about any sample of material.
   with the supersymmetric coefficient of the reader and the splittings read from the primary NuFIT 6.0 tables.
 - **38. The cell's cut dependence.** Deliverable: the entropy per cell read at the step's midpoint against the three
   axis cuts, staked first. Records so far: `0.194 : 0.389 : 0.720` across the axes (CELL1).
+  State, 2026-12-13 (branch `unify/cell-beat1`): CELL-BEAT-2 under its amendment 1 reads a cell of `0.9559` at the
+  standing read and `0.7792` held by RENT-CUT-1's pump. CELL-BEAT-3 is frozen (`a89f1a00`, one review, every item
+  answered) and its gates are running: the wall held by a pump equal to the turn, at the standing strengths and in
+  the limit of small strength, against the record's cell edges. A survey of the record
+  (`conformance/kernel_spike/SURVEY_CELL.md`, branch `kernel/final-spike`) finds no candidate for the wall's state
+  forced: the count, the ratio of the turn to the read and the pump were each chosen. `ReadLeak.beat_leak` gives the
+  turn against the read with no free number (a width-zero read along colour's axis after each hop), which the cell
+  tier needs one new kind to run. Owed: the contact's rate on the wall in units of the hop's turn, the same contact
+  as the hand's (campaigns 44, 139).
 - **55. `T*` against the gravitational-wave limit.** `T* = 1.88e16` GeV against `r < 0.036` at 95 % (arXiv:2110.00483);
   instant reheating allows at most `4.8e15` GeV at `g* = 228.75`, so `T*` is `3.9` times that. What is the frame's
   fast-growth epoch, stated so its tensor amplitude can be computed, and does a thermal bath at `T*` exist in it?

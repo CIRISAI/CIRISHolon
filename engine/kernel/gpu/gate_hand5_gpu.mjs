@@ -36,7 +36,7 @@ const say = (tag, ok, msg) => {
 const cutHost = (t) => t.replace(/#ifdef H5_HOST\n[\s\S]*?\n#else\n([\s\S]*?)\n#endif/g, '$1');
 const api = new Set(readFileSync(join(here, 'cuda_math_api.txt'), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')));
 const hasRules = existsSync(join(B, 'hand5_rules.ptx'));
-const srcs = ['hand5_gpu.cu', 'hand5_native.cuh', 'h5rt.cuh', 'build/h5dev.cuh', ...(hasRules ? ['hand5_rules.cu', 'hand5_rules.cuh'] : [])];
+const srcs = ['hand5_gpu.cu', 'hand5_native.cuh', 'h5rt.cuh', 'build/h5dev.cuh', ...(hasRules ? ['hand5_rules.cu', 'hand5_rules.cuh'] : []), ...(existsSync(join(B, 'hand5_reg.cuh')) ? ['hand5_reg.cuh'] : [])];
 const apiHits = [];
 for (const f of srcs) {
   const t = cutHost(readFileSync(join(B, f), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '').replace(/"(\\.|[^"\\])*"/g, '""');
@@ -50,6 +50,10 @@ say('regime-i', apiHits.length === 0 && asmOk,
 // regimes ii, iii, iv and v on each PTX the build made: the point runner and, when built, the batched driver's server
 const own = new Set(readFileSync(join(B, 'translate.log'), 'utf8').match(/translated \d+ functions: (.*)/)[1].trim().split(/\s+/).map((n) => 'k_' + n.replace(/[^A-Za-z0-9_]/g, '_')));
 for (const n of ['kh5_items', 'kr_pass0', 'kr_pass1', 'kr_calls']) own.add(n);
+// the register layout's own out-of-line steps (SPEC_HAND5_GPU_AMEND1), when the build is the layout's
+if (existsSync(join(B, 'hand5_reg.cuh')) && /layout=hand5_native reg/.test(readFileSync(join(B, 'build.log'), 'utf8'))) {
+  for (const m of readFileSync(join(B, 'hand5_reg.cuh'), 'utf8').matchAll(/^RGN\s+\w+\s+(\w+)\(/gm)) own.add(m[1]);
+}
 const ksha = execFileSync('sha256sum', [join(KDIR, 'kernel_h5.wasm')]).toString().split(' ')[0];
 for (const [ptxName, logName] of [['hand5_gpu.ptx', 'build.log'], ...(hasRules ? [['hand5_rules.ptx', 'build_rules.log']] : [])]) {
   const tag = ptxName === 'hand5_gpu.ptx' ? '' : ' (rules)';

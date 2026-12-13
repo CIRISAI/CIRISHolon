@@ -7,6 +7,13 @@
 #pragma once
 
 #define RG L2IN
+// the matrix-level steps are separate functions (code placement only): their 4 by 4 operands live in the thread's
+// stack frame and are not held across the whole point in registers, which keeps ptxas from spilling
+#ifdef H5_HOST
+#define RGN static __attribute__((noinline))
+#else
+#define RGN static __device__ __noinline__
+#endif
 
 // ---- complex numbers and the kernel's helpers (e0_hand5.wat; l1_cmul of b0_loop1.wat)
 struct Cx { double r, i; };
@@ -62,7 +69,7 @@ RG void z4(M4 &d) {
 #define RE(M, i, j) (M).v[2 * (4 * (i) + (j))]
 #define IM(M, i, j) (M).v[2 * (4 * (i) + (j)) + 1]
 // cs4(c, s): zero; c on the diagonal; cmul(s, (0, -1)) at (0,2), (2,0), (1,3), (3,1)
-RG void cs4(M4 &d, Cx cc, Cx s) {
+RGN void cs4(M4 &d, Cx cc, Cx s) {
   z4(d);
   const Cx m = cmul(s, cx(0.0, -1.0));
 #pragma unroll
@@ -71,32 +78,32 @@ RG void cs4(M4 &d, Cx cc, Cx s) {
   RE(d, 1, 3) = m.r; IM(d, 1, 3) = m.i; RE(d, 3, 1) = m.r; IM(d, 3, 1) = m.i;
 }
 // fof(dp, dm) = cs4((dp + dm) 0.5, (dp - dm) (0, -0.5))
-RG void fof(M4 &d, Cx p, Cx m) {
+RGN void fof(M4 &d, Cx p, Cx m) {
   const Cx s = cmul(cx(l2_sub(p.r, m.r), l2_sub(p.i, m.i)), cx(0.0, -0.5));
   cs4(d, cx(l2_mul(l2_add(p.r, m.r), 0.5), l2_mul(l2_add(p.i, m.i), 0.5)), s);
 }
-RG void fval(Ctx &c, M4 &d, double x) {
+RGN void fval(Ctx &c, M4 &d, double x) {
   const Cx p = r_expi(c, l2_mul(0.5, x));
   const Cx m = r_expi(c, l2_mul(-0.5, x));
   fof(d, p, m);
 }
-RG void fd1(Ctx &c, M4 &d, double x, double y) { const Cx p = r_e1(c, 0.5, x, y); const Cx m = r_e1(c, -0.5, x, y); fof(d, p, m); }
-RG void fd2(Ctx &c, M4 &d, double x, double y) { const Cx p = r_e2(c, 0.5, x, y); const Cx m = r_e2(c, -0.5, x, y); fof(d, p, m); }
+RGN void fd1(Ctx &c, M4 &d, double x, double y) { const Cx p = r_e1(c, 0.5, x, y); const Cx m = r_e1(c, -0.5, x, y); fof(d, p, m); }
+RGN void fd2(Ctx &c, M4 &d, double x, double y) { const Cx p = r_e2(c, 0.5, x, y); const Cx m = r_e2(c, -0.5, x, y); fof(d, p, m); }
 // sc4: each entry cmul(a_ij, c)
-RG void sc4(M4 &d, const M4 &a, Cx cc) {
+RGN void sc4(M4 &d, const M4 &a, Cx cc) {
 #pragma unroll
   for (int k = 0; k < 16; k++) { const Cx x = cmul(cx(a.v[2 * k], a.v[2 * k + 1]), cc); d.v[2 * k] = x.r; d.v[2 * k + 1] = x.i; }
 }
-RG void add4(M4 &d, const M4 &a, const M4 &b) {
+RGN void add4(M4 &d, const M4 &a, const M4 &b) {
 #pragma unroll
   for (int k = 0; k < 32; k++) d.v[k] = l2_add(a.v[k], b.v[k]);
 }
-RG void sub4(M4 &d, const M4 &a, const M4 &b) {
+RGN void sub4(M4 &d, const M4 &a, const M4 &b) {
 #pragma unroll
   for (int k = 0; k < 32; k++) d.v[k] = l2_sub(a.v[k], b.v[k]);
 }
 // mul4: d_ij = (((0 + a_i0 b_0j) + a_i1 b_1j) + a_i2 b_2j) + a_i3 b_3j, each complex product formed first
-RG void mul4(M4 &d, const M4 &a, const M4 &b) {
+RGN void mul4(M4 &d, const M4 &a, const M4 &b) {
 #pragma unroll
   for (int i = 0; i < 4; i++) {
 #pragma unroll
@@ -114,7 +121,7 @@ RG void mul4(M4 &d, const M4 &a, const M4 &b) {
 // h5_ede (SPEC_HAND5_AMEND2): E in the cs4 pattern, X block-diagonal, F in the cs4 pattern.
 // (E X)_iq for q in {0, 1} from E_{i, r} X_{r, q} and for q in {2, 3} from E_{i, r + 2} X_{r + 2, q}, r = i mod 2, each
 // as 0.0 + (one complex product); then d_ij = (0.0 + (EX)_{i, j mod 2} F_{j mod 2, j}) + (EX)_{i, j mod 2 + 2} F_{j mod 2 + 2, j}
-RG void ede(M4 &d, const M4 &e, const M4 &x, const M4 &f) {
+RGN void ede(M4 &d, const M4 &e, const M4 &x, const M4 &f) {
 #pragma unroll
   for (int i = 0; i < 4; i++) {
     const int r = i & 1;
@@ -136,9 +143,9 @@ RG void ede(M4 &d, const M4 &e, const M4 &x, const M4 &f) {
     }
   }
 }
-RG void addede(M4 &d, const M4 &e, const M4 &x, const M4 &f) { M4 t; ede(t, e, x, f); add4(d, d, t); }
+RGN void addede(M4 &d, const M4 &e, const M4 &x, const M4 &f) { M4 t; ede(t, e, x, f); add4(d, d, t); }
 // h5_trlast: the trace of a b, row by row: row t's r from 0.0 over l in order; tr = r_0, then tr = tr + r_t
-RG Cx trlast(const M4 &a, const M4 &b) {
+RGN Cx trlast(const M4 &a, const M4 &b) {
   double trr = 0.0, tri = 0.0;
 #pragma unroll
   for (int t = 0; t < 4; t++) {
@@ -195,7 +202,7 @@ RG M2 madd2(const M2 &a, const M2 &b) {
   return d;
 }
 // bdiag(x, y): zero, x in the upper block, y in the lower (copies by bits)
-RG void bdiag(M4 &d, const M2 &x, const M2 &y) {
+RGN void bdiag(M4 &d, const M2 &x, const M2 &y) {
   z4(d);
 #pragma unroll
   for (int i = 0; i < 2; i++)
@@ -207,7 +214,7 @@ RG void bdiag(M4 &d, const M2 &x, const M2 &y) {
 }
 
 // ---- h5_filled (SPEC_HAND5 section 3.6): the filled projector of mass m and walk matrix u into d; returns lam_F
-RG Cx filled(Ctx &c, M4 &d, double m, const M2 &u) {
+RGN Cx filled(Ctx &c, M4 &d, double m, const M2 &u) {
   // h1_vs(u)
   const double v0 = l2_mul(-0.5, l2_add(u.v[3], u.v[5]));
   const double v1 = l2_mul(0.5, l2_sub(u.v[4], u.v[2]));

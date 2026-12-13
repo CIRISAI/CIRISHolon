@@ -19,23 +19,25 @@ done
 mkdir -p "$OUT/keep" "$OUT/build"
 node "$HERE/translate_h5.mjs" "$WASM" "$OUT" --inline-max "${H5GPU_INLINE_MAX:-400}" > "$OUT/translate.log"
 FLAGS="-O3 -arch=sm_89 -fmad=false -prec-div=true -prec-sqrt=true -ftz=false -Xcompiler -fno-fast-math,-ffp-contract=off"
-cp "$HERE/hand5_gpu.cu" "$HERE/hand5_native.cuh" "$HERE/h5rt.cuh" "$HERE/h5host.cpp" "$HERE/h5rules_host.cpp" "$OUT/"
+# H5_LAYOUT=reg: the register layout (SPEC_HAND5_GPU_AMEND1) in place of the translated exports
+LAYOUT_DEF=""; [ "${H5_LAYOUT:-}" = reg ] && LAYOUT_DEF="-DH5_LAYOUT_REG"
+cp "$HERE/hand5_gpu.cu" "$HERE/hand5_native.cuh" "$HERE/h5rt.cuh" "$HERE/h5host.cpp" "$HERE/h5rules_host.cpp" "$HERE/hand5_reg.cuh" "$OUT/"
 [ -f "$HERE/hand5_rules.cu" ] && cp "$HERE/hand5_rules.cu" "$HERE/hand5_rules.cuh" "$OUT/"
 cp "$OUT/h5dev.cuh" "$OUT/build/"
 cd "$OUT"
 if [ "$HOST" = 1 ]; then
-  g++ -O2 -ffp-contract=off -fno-fast-math -DH5_HOST -DH5_W499_BYTES=0x10000 -DH5_W500_BYTES=0x10000 -x c++ h5host.cpp -o h5host
-  [ -f h5rules_host.cpp ] && g++ -O2 -ffp-contract=off -fno-fast-math -DH5_HOST -x c++ h5rules_host.cpp -o h5rules_host
+  g++ -O2 -ffp-contract=off -fno-fast-math -DH5_HOST $LAYOUT_DEF -DH5_W499_BYTES=0x10000 -DH5_W500_BYTES=0x10000 -x c++ h5host.cpp -o h5host
+  [ -f h5rules_host.cpp ] && g++ -O2 -ffp-contract=off -fno-fast-math -DH5_HOST $LAYOUT_DEF -x c++ h5rules_host.cpp -o h5rules_host
 fi
 if [ "$DEV" = 1 ]; then
   {
     echo "nvcc_flags=$FLAGS"
-    echo "layout=hand5_native"
+    echo "layout=hand5_native${LAYOUT_DEF:+ reg}"
     echo "inline_max=${H5GPU_INLINE_MAX:-400}"
     echo "wasm_sha256=$(sha256sum "$WASM" | cut -d' ' -f1)"
     nvcc --version | tail -1
   } > build.log
-  nvcc $FLAGS --keep --keep-dir keep -Xptxas -v -o hand5_gpu hand5_gpu.cu >> build.log 2>&1 || { tail -40 build.log; exit 1; }
+  nvcc $FLAGS $LAYOUT_DEF --keep --keep-dir keep -Xptxas -v -o hand5_gpu hand5_gpu.cu >> build.log 2>&1 || { tail -40 build.log; exit 1; }
   cp keep/hand5_gpu.ptx hand5_gpu.ptx
   grep -E 'kh5_items|spill|Used' build.log | head -20
 fi
@@ -43,7 +45,7 @@ fi
 if [ "${RULES:-0}" = 1 ]; then
   echo "nvcc_flags=$FLAGS" > build_rules.log
   echo "wasm_sha256=$(sha256sum "$WASM" | cut -d' ' -f1)" >> build_rules.log
-  nvcc $FLAGS --keep --keep-dir keep -Xptxas -v -o hand5_rules hand5_rules.cu >> build_rules.log 2>&1 || { tail -40 build_rules.log; exit 1; }
+  nvcc $FLAGS $LAYOUT_DEF --keep --keep-dir keep -Xptxas -v -o hand5_rules hand5_rules.cu >> build_rules.log 2>&1 || { tail -40 build_rules.log; exit 1; }
   cp keep/hand5_rules.ptx hand5_rules.ptx
   grep -E 'spill' build_rules.log | sort | uniq -c | head
 fi

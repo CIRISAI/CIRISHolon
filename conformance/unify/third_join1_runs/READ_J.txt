@@ -1,0 +1,57 @@
+THIRD-JOIN-1 line J read; kernel.wasm 488faa8aaea2e4f77d7a1d5f323349764bf65ac4e775610dcfe15e13c33ebf35; LANE W LETTER: (a), certified with the device (kernel 488faa8a, sxw PTX 270ec233), S1X_RESULTS.md "Lane W's outcome".; gates GREEN (conformance/unify/third_join1_runs/GATES.txt)
+reader: y = y_H = 1/sqrt 3 = 0.5773502691896258 (join52.rs's convention: y_U enters kappa_of_n), c 0.00483, d 0.00892, eta 6.1e-10, g* 228.75, h = 1.66 sqrt(g*), ladder 32, 64, 128, p 0.5, kappa grid 150 on [1e-8, 2], scan 1, 1e10, 1400; unit Dirac coupling held at v = 174 in both closed forms, sin^2 beta 0.9996; N_meas = 1.026028300e61 (H0 67.4, Omega_Lambda 0.685)
+a = 1: stopped after 13 passes
+  pass 1: m = 2.240000000 meV  K = 2.864186592  n' = 2.144837585e4  kappa = 4.705749e-2  r = 1.51567979126  T* = 1.663738e16 GeV  lightest 1.8197574 meV  residual 5.68e-6
+  pass 2: m = 1.819757363 meV  K = 2.326841358  n' = 1.957489957e4  kappa = 4.495534e-2  r = 1.66074261078  T* = 1.741536e16 GeV  lightest 1.7384654 meV  residual 5.97e-6
+  pass 3: m = 1.738465398 meV  K = 2.222897002  n' = 1.902768590e4  kappa = 4.432253e-2  r = 1.70850359853  T* = 1.766401e16 GeV  lightest 1.7139939 meV  residual 9.31e-6
+  pass 4: m = 1.713993878 meV  K = 2.191606378  n' = 1.884941345e4  kappa = 4.411441e-2  r = 1.72466214465  T* = 1.774734e16 GeV  lightest 1.7059457 meV  residual 9.91e-6
+  pass 5: m = 1.705945686 meV  K = 2.181315518  n' = 1.878937613e4  kappa = 4.404410e-2  r = 1.73017292345  T* = 1.777567e16 GeV  lightest 1.7032267 meV  residual 1.00e-5
+  pass 6: m = 1.703226713 meV  K = 2.177838891  n' = 1.876893468e4  kappa = 4.402013e-2  r = 1.73205727327  T* = 1.778535e16 GeV  lightest 1.7023000 meV  residual 1.01e-5
+  pass 7: m = 1.702299969 meV  K = 2.176653905  n' = 1.876194899e4  kappa = 4.401194e-2  r = 1.73270217521  T* = 1.778866e16 GeV  lightest 1.7019831 meV  residual 1.01e-5
+  pass 8: m = 1.701983146 meV  K = 2.176248798  n' = 1.875955856e4  kappa = 4.400914e-2  r = 1.73292296439  T* = 1.778979e16 GeV  lightest 1.7018747 meV  residual 1.01e-5
+  pass 9: m = 1.701874719 meV  K = 2.176110157  n' = 1.875874041e4  kappa = 4.400818e-2  r = 1.73299854389  T* = 1.779018e16 GeV  lightest 1.7018376 meV  residual 1.01e-5
+  pass 10: m = 1.701837607 meV  K = 2.176062704  n' = 1.875846027e4  kappa = 4.400785e-2  r = 1.73302442529  T* = 1.779031e16 GeV  lightest 1.7018249 meV  residual 1.01e-5
+  pass 11: m = 1.701824900 meV  K = 2.176046455  n' = 1.875836430e4  kappa = 4.400774e-2  r = 1.73303329097  T* = 1.779036e16 GeV  lightest 1.7018205 meV  residual 1.01e-5
+  pass 12: m = 1.701820547 meV  K = 2.176040889  n' = 1.875833151e4  kappa = 4.400770e-2  r = 1.73303632080  T* = 1.779038e16 GeV  lightest 1.7018191 meV  residual 1.01e-5
+  pass 13: m = 1.701819059 meV  K = 2.176038987  n' = 1.875832023e4  kappa = 4.400769e-2  r = 1.73303736286  T* = 1.779038e16 GeV  lightest 1.7018185 meV  residual 1.01e-5
+  further pass: K = 2.176038333  r = 1.73303771930  |r_next / r - 1| = 2.057e-7
+a = 1.08333: stopped after 11 passes
+  pass 1: m = 2.240000000 meV  K = 2.864186592  n' = 2.469048124e4  kappa = 5.048895e-2  r = 1.31665598220  T* = 1.550663e16 GeV  lightest 1.9524551 meV  residual 7.04e-6
+  pass 2: m = 1.952455108 meV  K = 2.496515957  n' = 2.341552703e4  kappa = 4.916811e-2  r = 1.38834670611  T* = 1.592320e16 GeV  lightest 1.9013771 meV  residual 5.68e-6
+  pass 3: m = 1.901377053 meV  K = 2.431204760  n' = 2.310702292e4  kappa = 4.884314e-2  r = 1.40688265809  T* = 1.602914e16 GeV  lightest 1.8888100 meV  residual 3.63e-6
+  pass 4: m = 1.888810017 meV  K = 2.415135860  n' = 2.302688649e4  kappa = 4.875837e-2  r = 1.41177878474  T* = 1.605701e16 GeV  lightest 1.8855319 meV  residual 2.95e-6
+  pass 5: m = 1.885531924 meV  K = 2.410944310  n' = 2.300570259e4  kappa = 4.873594e-2  r = 1.41307876563  T* = 1.606440e16 GeV  lightest 1.8846644 meV  residual 2.75e-6
+  pass 6: m = 1.884664414 meV  K = 2.409835065  n' = 2.300007701e4  kappa = 4.872998e-2  r = 1.41342439055  T* = 1.606636e16 GeV  lightest 1.8844340 meV  residual 2.70e-6
+  pass 7: m = 1.884433971 meV  K = 2.409540408  n' = 2.299858134e4  kappa = 4.872839e-2  r = 1.41351630949  T* = 1.606689e16 GeV  lightest 1.8843727 meV  residual 2.69e-6
+  pass 8: m = 1.884372699 meV  K = 2.409462062  n' = 2.299818348e4  kappa = 4.872797e-2  r = 1.41354076325  T* = 1.606702e16 GeV  lightest 1.8843564 meV  residual 2.69e-6
+  pass 9: m = 1.884356399 meV  K = 2.409441221  n' = 2.299807761e4  kappa = 4.872786e-2  r = 1.41354727032  T* = 1.606706e16 GeV  lightest 1.8843521 meV  residual 2.68e-6
+  pass 10: m = 1.884352062 meV  K = 2.409435675  n' = 2.299804950e4  kappa = 4.872783e-2  r = 1.41354899810  T* = 1.606707e16 GeV  lightest 1.8843509 meV  residual 2.68e-6
+  pass 11: m = 1.884350911 meV  K = 2.409434203  n' = 2.299804202e4  kappa = 4.872782e-2  r = 1.41354945793  T* = 1.606707e16 GeV  lightest 1.8843506 meV  residual 2.68e-6
+  further pass: K = 2.409433811  r = 1.41354958212  |r_next / r - 1| = 8.785e-8
+a = 1.23667: stopped after 7 passes
+  pass 1: m = 2.240000000 meV  K = 2.864186592  n' = 3.108238646e4  kappa = 5.664854e-2  r = 1.04589362436  T* = 1.382054e16 GeV  lightest 2.1906523 meV  residual 4.81e-6
+  pass 2: m = 2.190652329 meV  K = 2.801087960  n' = 3.087536221e4  kappa = 5.645957e-2  r = 1.05290650859  T* = 1.386680e16 GeV  lightest 2.1833447 meV  residual 4.59e-6
+  pass 3: m = 2.183344720 meV  K = 2.791744051  n' = 3.084266741e4  kappa = 5.642967e-2  r = 1.05402264297  T* = 1.387415e16 GeV  lightest 2.1821884 meV  residual 4.55e-6
+  pass 4: m = 2.182188411 meV  K = 2.790265531  n' = 3.083744472e4  kappa = 5.642489e-2  r = 1.05420115459  T* = 1.387532e16 GeV  lightest 2.1820036 meV  residual 4.54e-6
+  pass 5: m = 2.182003645 meV  K = 2.790029279  n' = 3.083660900e4  kappa = 5.642413e-2  r = 1.05422972480  T* = 1.387551e16 GeV  lightest 2.1819741 meV  residual 4.54e-6
+  pass 6: m = 2.181974078 meV  K = 2.789991473  n' = 3.083647506e4  kappa = 5.642401e-2  r = 1.05423430395  T* = 1.387554e16 GeV  lightest 2.1819693 meV  residual 4.54e-6
+  pass 7: m = 2.181969339 meV  K = 2.789985413  n' = 3.083645374e4  kappa = 5.642399e-2  r = 1.05423503290  T* = 1.387554e16 GeV  lightest 2.1819686 meV  residual 4.54e-6
+  further pass: K = 2.789984449  r = 1.05423514915  |r_next / r - 1| = 1.103e-7
+a = 2: stopped after 6 passes
+  pass 1: m = 2.240000000 meV  K = 2.864186592  n' = 6.962100871e4  kappa = 8.478162e-2  r = 0.466940517336  T* = 9.234472e15 GeV  lightest 3.2785849 meV  residual 3.15e-7
+  pass 2: m = 3.278584908 meV  K = 4.192178096  n' = 7.056695337e4  kappa = 8.535564e-2  r = 0.460681215104  T* = 9.172369e15 GeV  lightest 3.3007829 meV  residual 2.01e-6
+  pass 3: m = 3.300782922 meV  K = 4.220561692  n' = 7.048827905e4  kappa = 8.530805e-2  r = 0.461195396773  T* = 9.177487e15 GeV  lightest 3.2989424 meV  residual 1.79e-6
+  pass 4: m = 3.298942405 meV  K = 4.218208307  n' = 7.049488724e4  kappa = 8.531205e-2  r = 0.461152164342  T* = 9.177057e15 GeV  lightest 3.2990970 meV  residual 1.81e-6
+  pass 5: m = 3.299097038 meV  K = 4.218406028  n' = 7.049433269e4  kappa = 8.531171e-2  r = 0.461155791996  T* = 9.177093e15 GeV  lightest 3.2990841 meV  residual 1.81e-6
+  pass 6: m = 3.299084062 meV  K = 4.218389436  n' = 7.049437903e4  kappa = 8.531174e-2  r = 0.461155488876  T* = 9.177090e15 GeV  lightest 3.2990851 meV  residual 1.81e-6
+  further pass: K = 4.218390822  r = 0.461155513504  |r_next / r - 1| = 5.341e-8
+r_c(y_H, 1.08333) = 1.41354945793, r_c(y_H, 1.23667) = 1.05423503290
+BRANCH J-WIDE
+printed beside, deciding no branch:
+  a = 1: r_c = 1.733037363  K = 2.1760390  n' = 1.875832e4  T* = 1.77904e16 GeV  q = 0.342550  e_J = 3.0421e-4  lightest 1.70182 meV  sum 60.6807 meV  (passes 13)
+  a = 1.08333: r_c = 1.413549458  K = 2.4094342  n' = 2.299804e4  T* = 1.60671e16 GeV  q = 0.266097  e_J = 2.7252e-4  lightest 1.88435 meV  sum 60.9068 meV  (passes 11)
+  a = 1.23667: r_c = 1.054235033  K = 2.7899854  n' = 3.083645e4  T* = 1.38755e16 GeV  q = 0.160277  e_J = 2.3817e-4  lightest 2.18197 meV  sum 61.2846 meV  (passes 7)
+  a = 2: r_c = 0.4611554889  K = 4.2183894  n' = 7.049438e4  T* = 9.17709e15 GeV  q = 0.0840801  e_J = 2.1836e-4  lightest 3.29909 meV  sum 62.7993 meV  (passes 6)
+  a_x (the straight line in (ln a, ln r_c) between the read points bracketing r_c = 1): 1.27523 Planck lengths, between a = 1.23667 and 2
+  RANK-JOIN-1's 181.0 GeV over 174 y_H = 100.459 GeV: 1.802
+  FRAME-JOIN-1's reader figure: y = 0.535 (the tau's coupling at tan beta 50; not this stake's convention)

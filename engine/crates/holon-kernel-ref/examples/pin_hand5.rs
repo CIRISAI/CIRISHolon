@@ -6,11 +6,13 @@
 //! - `special`: the origin `k = (0, 0, 0)` and the signed zeros `k = (-0.0, 0.0, 0.3)` for every field, lam and axis at q = 0.4.
 //! - `refuse`: invalid calls, each with return 0 and the running refusal count.
 //! - `plants`: 72 points (every field, lam in {0.3, 1.0}, every axis, every q; `seed = 0x4835_2028`), unplanted and
-//!   with each plant bit P-W2 (1), P-W3 (2), P-W5 (4), P-W8 (8).
+//!   with each plant bit P-W2 (1), P-W3 (2), P-W5 (4), P-W8 (8), with the bit REV (0x10) and with P-W10 (0x20)
+//!   (SPEC_HAND5_AMEND1).
+//! - `box64`: 64 box rules (`seed = 0x4835_2029`), each `[field, lam_idx, axis, bits, c0, c1, c2, h0, h1, h2, re, im]`.
 //!
 //! No sum or average of any integrand is taken or printed.
 
-use holon_kernel_ref::hand5::{eval5, pol_integrand5, PLANT_PW2, PLANT_PW3, PLANT_PW5, PLANT_PW8};
+use holon_kernel_ref::hand5::{box64_5, eval5, pol_integrand5, CARRIER_REV, PLANT_PW10, PLANT_PW2, PLANT_PW3, PLANT_PW5, PLANT_PW8};
 use std::f64::consts::PI;
 use std::fmt::Write as _;
 
@@ -93,7 +95,7 @@ fn main() {
     let refuse_cases: Vec<(i32, i32, f64, [f64; 3], [f64; 3])> = vec![
         (-1, 0, 1.0, [0.4, 0.0, 0.0], [0.1, 0.2, 0.3]),
         (4, 0, 1.0, [0.4, 0.0, 0.0], [0.1, 0.2, 0.3]),
-        (0, 0x10, 1.0, [0.4, 0.0, 0.0], [0.1, 0.2, 0.3]),
+        (0, 0x80, 1.0, [0.4, 0.0, 0.0], [0.1, 0.2, 0.3]),
         (0, -1, 1.0, [0.4, 0.0, 0.0], [0.1, 0.2, 0.3]),
         (0, 0, -0.5, [0.4, 0.0, 0.0], [0.1, 0.2, 0.3]),
         (0, 0, 4.5, [0.4, 0.0, 0.0], [0.1, 0.2, 0.3]),
@@ -104,6 +106,7 @@ fn main() {
         (0, 0, 1.0, [0.4, 0.0, 0.0], [16.0, 0.2, 0.3]),
         (0, 0, 1.0, [0.4, 0.0, 0.0], [0.1, f64::INFINITY, 0.3]),
         (0, 0, 1.0, [0.4, 0.0, 0.0], [0.1, 0.2, f64::NAN]),
+        (0, 0x40, 1.0, [0.4, 0.0, 0.0], [0.1, 0.2, 0.3]),
     ];
     let mut refuse = Vec::new();
     for (n, (field, plants, lam, q, k)) in refuse_cases.into_iter().enumerate() {
@@ -136,7 +139,14 @@ fn main() {
     let base: Vec<String> =
         p_in.iter().map(|&(f, li, a, qi, k)| row(f, li, a, qi, k, pol_integrand5(f, 0, LAMS[li], qv(a, qi), k))).collect();
     let mut sections = Vec::new();
-    for (name, mask) in [("P-W2", PLANT_PW2), ("P-W3", PLANT_PW3), ("P-W5", PLANT_PW5), ("P-W8", PLANT_PW8)] {
+    for (name, mask) in [
+        ("P-W2", PLANT_PW2),
+        ("P-W3", PLANT_PW3),
+        ("P-W5", PLANT_PW5),
+        ("P-W8", PLANT_PW8),
+        ("REV", CARRIER_REV),
+        ("P-W10", PLANT_PW10),
+    ] {
         let o: Vec<String> = p_in
             .iter()
             .map(|&(f, li, a, qi, k)| {
@@ -145,6 +155,34 @@ fn main() {
             })
             .collect();
         sections.push(format!("\"{name}\":{{\"mask\":{mask},\"out\":[{}]}}", o.join(",")));
+    }
+
+    let mut gb = G(0x4835_2029);
+    let mut boxes = Vec::new();
+    for field in 0..4usize {
+        for li in 1..3usize {
+            for (axis, bits) in [(0usize, 0u32), (1, CARRIER_REV), (2, PLANT_PW8), (0, PLANT_PW10)]
+                .iter()
+                .copied()
+                .chain([(1usize, 0u32), (2, CARRIER_REV), (0, PLANT_PW8), (1, PLANT_PW10)])
+            {
+                let c = [(gb.g() - 0.5) * tp, (gb.g() - 0.5) * tp, (gb.g() - 0.5) * tp];
+                let h = [0.01 + 0.49 * gb.g(), 0.01 + 0.49 * gb.g(), 0.01 + 0.49 * gb.g()];
+                let q = qv(axis, 1);
+                let r = box64_5(field as i32, bits as i32, LAMS[li], q, c, h).expect("box refused");
+                boxes.push(format!(
+                    "[{field},{li},{axis},{bits},{},{},{},{},{},{},{},{}]",
+                    hx(c[0]),
+                    hx(c[1]),
+                    hx(c[2]),
+                    hx(h[0]),
+                    hx(h[1]),
+                    hx(h[2]),
+                    hx(r[0]),
+                    hx(r[1])
+                ));
+            }
+        }
     }
 
     let mut json = String::with_capacity(4 << 20);
@@ -168,16 +206,19 @@ fn main() {
     json.push_str(&base.join(",\n"));
     json.push_str("\n],\n");
     json.push_str(&sections.join(",\n"));
-    json.push_str("\n}\n}\n");
+    json.push_str("\n},\n\"box64\":[\n");
+    json.push_str(&boxes.join(",\n"));
+    json.push_str("\n]\n}\n");
     let out = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../kernel/pins_hand5.json");
     std::fs::write(&out, &json).unwrap();
     println!(
-        "wrote {} ({} bytes, {} points, {} special, {} refuse, {} plant base x 4 plants)",
+        "wrote {} ({} bytes, {} points, {} special, {} refuse, {} plant base x 6 bit sets, {} box rules)",
         out.display(),
         json.len(),
         N_POINTS,
         special.len(),
         refuse.len(),
-        base.len()
+        base.len(),
+        boxes.len()
     );
 }

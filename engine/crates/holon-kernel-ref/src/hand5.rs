@@ -15,7 +15,11 @@ pub const PLANT_PW3: u32 = 0x02;
 pub const PLANT_PW5: u32 = 0x04;
 /// P-W8: the partner's scalar vertices as the adjoints of the thing's.
 pub const PLANT_PW8: u32 = 0x08;
-pub const PLANT_MASK5: u32 = 0x0f;
+/// REV (SPEC_HAND5_AMEND1): the reversed carrier.
+pub const CARRIER_REV: u32 = 0x10;
+/// P-W10: the reversed carrier with `beat_rev_list()`'s matrix in both blocks.
+pub const PLANT_PW10: u32 = 0x20;
+pub const PLANT_MASK5: u32 = 0x3f;
 
 const ZC: C = C { re: 0.0, im: 0.0 };
 
@@ -272,9 +276,11 @@ fn filled(m: f64, u: &M2) -> (M4, C) {
 /// SPEC_HAND5 section 3: the integrand at one point.
 pub fn pol_integrand5(field: usize, plants: u32, lam: f64, q: [f64; 3], k: [f64; 3]) -> [f64; 2] {
     assert!(field <= 3 && (plants & !PLANT_MASK5) == 0);
-    let (lf, sf) = hand1::build_list(0);
-    let (lr, sr) = hand1::build_list(1);
-    let mass = Mass { mlam: lam / 3.0, plants, beat: lf.clone() };
+    let rev = plants & (CARRIER_REV | PLANT_PW10) != 0;
+    let (lt, lp) = if rev { (1, 0) } else { (0, 1) };
+    let (lf, sf) = hand1::build_list(lt);
+    let (lr, sr) = hand1::build_list(lp);
+    let mass = Mass { mlam: lam / 3.0, plants, beat: hand1::build_list(0).0 };
     let sgs = [1.0f64, -1.0];
     let qs: Vec<[f64; 3]> = sgs.iter().map(|&sg| scl3(sg, q)).collect();
     let kq: Vec<[f64; 3]> = (0..2).map(|g| add3(k, qs[g])).collect();
@@ -295,7 +301,9 @@ pub fn pol_integrand5(field: usize, plants: u32, lam: f64, q: [f64; 3], k: [f64;
 
     // 3.2
     let minus = C::new(-1.0, 0.0);
-    let (out_m, back_m, d2m): (Vec<M2>, Vec<M2>, M2) = if field == 0 {
+    let (out_m, back_m, d2m): (Vec<M2>, Vec<M2>, M2) = if plants & PLANT_PW10 != 0 {
+        (out_t.clone(), back_t.clone(), d2t)
+    } else if field == 0 {
         if plants & PLANT_PW8 != 0 {
             ((0..2).map(|g| adj2(&back_t[g])).collect(), (0..2).map(|g| adj2(&out_t[g])).collect(), adj2(&d2t))
         } else {
@@ -304,8 +312,10 @@ pub fn pol_integrand5(field: usize, plants: u32, lam: f64, q: [f64; 3], k: [f64;
     } else {
         ((0..2).map(|g| out_r[g].sc(minus)).collect(), (0..2).map(|g| back_r[g].sc(minus)).collect(), d2r)
     };
-    let dk = bdiag(&uk, &adj2(&uk));
-    let dq: Vec<M4> = (0..2).map(|g| bdiag(&uq[g], &adj2(&uq[g]))).collect();
+    let both = plants & PLANT_PW10 != 0;
+    let pblock = |u: &M2| if both { *u } else { adj2(u) };
+    let dk = bdiag(&uk, &pblock(&uk));
+    let dq: Vec<M4> = (0..2).map(|g| bdiag(&uq[g], &pblock(&uq[g]))).collect();
     let dd2 = bdiag(&d2t, &d2m);
     let d_o: Vec<M4> = (0..2).map(|g| bdiag(&out_t[g], &out_m[g])).collect();
     let d_b: Vec<M4> = (0..2).map(|g| bdiag(&back_t[g], &back_m[g])).collect();
@@ -366,8 +376,31 @@ pub fn pol_integrand5(field: usize, plants: u32, lam: f64, q: [f64; 3], k: [f64;
 /// The stage-A refusal rule of SPEC_HAND5 section 4: `Some(value)` when accepted, `None` when refused.
 pub fn eval5(field: i32, plants: i32, lam: f64, q: [f64; 3], k: [f64; 3]) -> Option<[f64; 2]> {
     let ok_in = |x: f64| x.abs() < 16.0;
-    if !(0..=3).contains(&field) || (plants & !0x0f) != 0 || !(lam >= 0.0 && lam <= 4.0) || !q.iter().chain(k.iter()).all(|&x| ok_in(x)) {
+    if !(0..=3).contains(&field) || (plants & !0x3f) != 0 || !(lam >= 0.0 && lam <= 4.0) || !q.iter().chain(k.iter()).all(|&x| ok_in(x)) {
         return None;
     }
     Some(pol_integrand5(field as usize, plants as u32, lam, q, k))
+}
+
+/// SPEC_HAND5_AMEND1 section 3: the 64-point Gauss-Legendre box rule on the integrand; `None` when a point is refused.
+pub fn box64_5(field: i32, plants: i32, lam: f64, q: [f64; 3], c: [f64; 3], h: [f64; 3]) -> Option<[f64; 2]> {
+    const GX: [f64; 4] = [-0.8611363115940526, -0.3399810435848563, 0.3399810435848563, 0.8611363115940526];
+    const GW: [f64; 4] = [0.3478548451374538, 0.6521451548625461, 0.6521451548625461, 0.3478548451374538];
+    let (mut r0, mut r1) = (0.0f64, 0.0f64);
+    for i in 0..4 {
+        let k0 = c[0] + (h[0] * GX[i]);
+        let gwi = GW[i];
+        for j in 0..4 {
+            let k1 = c[1] + (h[1] * GX[j]);
+            let gwij = gwi * GW[j];
+            for l in 0..4 {
+                let k2 = c[2] + (h[2] * GX[l]);
+                let w = (((gwij * GW[l]) * h[0]) * h[1]) * h[2];
+                let v = eval5(field, plants, lam, q, [k0, k1, k2])?;
+                r0 = r0 + (w * v[0]);
+                r1 = r1 + (w * v[1]);
+            }
+        }
+    }
+    Some([r0, r1])
 }

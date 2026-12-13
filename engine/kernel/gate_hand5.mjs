@@ -1,6 +1,7 @@
 // The HAND-5 (stage A) kernel gate (SPEC_HAND5.md section 5): bit-for-bit check of kernel_h5.wasm against
 // pins_hand5.json (written by holon-kernel-ref examples/pin_hand5.rs) at 16,384 points over 4 fields x 3 lam x 3 axes
-// x 3 q, the origin and signed zeros, and the refusals. With --plants, the planted faults P-W2, P-W3, P-W5, P-W8.
+// x 3 q, the origin and signed zeros, the refusals and 64 box rules (SPEC_HAND5_AMEND1). With --plants, the planted
+// faults P-W2, P-W3, P-W5, P-W8, the bit REV (reported) and P-W10 against the referee with REV.
 // usage: node gate_hand5.mjs [path/to/kernel_h5.wasm] [--plants]
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -26,7 +27,7 @@ try {
   process.exit(1);
 }
 const X = inst.exports;
-const REQUIRED = ['memory', 'h5_init', 'h5_in_ptr', 'h5_out_ptr', 'h5_refusals', 'h5_eval', 'h5_eval_args'];
+const REQUIRED = ['memory', 'h5_init', 'h5_in_ptr', 'h5_out_ptr', 'h5_refusals', 'h5_eval', 'h5_eval_args', 'h5_eval_box64'];
 const missing = REQUIRED.filter((n) => !(n in X));
 if (missing.length) {
   console.log(`HAND5 regime: FAIL (missing exports ${missing.join(', ')})`);
@@ -64,8 +65,9 @@ X.h5_init();
 if (runPlants) {
   const base = pins.plants.base;
   let allOk = true;
-  for (const name of ['P-W2', 'P-W3', 'P-W5', 'P-W8']) {
+  for (const name of ['P-W2', 'P-W3', 'P-W5', 'P-W8', 'REV', 'P-W10']) {
     const p = pins.plants[name];
+    const against = name === 'P-W10' ? pins.plants['REV'].out : null;
     let dP = 0, dB = 0;
     for (let i = 0; i < base.length; i++) {
       const [field, li, axis, qi, k0, k1, k2, bre, bim] = base[i];
@@ -76,11 +78,18 @@ if (runPlants) {
         dP++;
         if (dP <= 5) console.log(`  ${name} pt ${i} (field=${field} lam=${li} axis=${axis} q=${qi}): got (${gre},${gim}) rc=${rc}, ref (${pre},${pim})`);
       }
-      if (gre !== bre || gim !== bim) dB++;
+      const [are, aim] = against ? against[i] : [bre, bim];
+      if (gre !== are || gim !== aim) dB++;
+    }
+    if (name === 'REV') {
+      const ok = dP === 0;
+      if (!ok) allOk = false;
+      console.log(`CARRIER REV (mask=0x10, not a plant) ${ok ? 'EQUAL' : 'FAIL'}: total=${base.length} diff_vs_ref_with_rev=${dP} diff_vs_forward_ref=${dB} (reported, decides nothing)`);
+      continue;
     }
     const ok = dP === 0 && dB > 0;
     if (!ok) allOk = false;
-    console.log(`PLANT ${name} (mask=0x${p.mask.toString(16)}) ${ok ? 'CAUGHT' : 'FAIL'}: total=${base.length} diff_vs_planted_ref=${dP} diff_vs_unplanted_ref=${dB}`);
+    console.log(`PLANT ${name} (mask=0x${p.mask.toString(16)}) ${ok ? 'CAUGHT' : 'FAIL'}: total=${base.length} diff_vs_planted_ref=${dP} diff_vs_${against ? 'rev' : 'unplanted'}_ref=${dB}`);
   }
   const pagesAfter = X.memory.buffer.byteLength / 65536;
   const reg = imports === 0 && ptrOk && pagesBefore === 501 && pagesAfter === 501;
@@ -115,11 +124,23 @@ for (let i = 0; i < pins.refuse.length; i++) {
     console.log(`  refuse[${i}]: rc=${rc} want=${c.ret}, refusals=${rcnt} want=${c.refusals}, out=(${gre},${gim})`);
   }
 }
+let badBox = 0;
+for (let i = 0; i < pins.box64.length; i++) {
+  const [field, li, axis, bits, c0, c1, c2, h0, h1, h2, pre, pim] = pins.box64[i];
+  const q = qv(axis, 1);
+  const rc = X.h5_eval_box64(field, bits, lams[li], q[0], q[1], q[2], F(c0), F(c1), F(c2), F(h0), F(h1), F(h2));
+  const [gre, gim] = got();
+  if (rc !== 1 || gre !== pre || gim !== pim) {
+    badBox++;
+    if (badBox <= 5) console.log(`  box64[${i}] (field=${field} lam=${li} axis=${axis} bits=${bits}): rc=${rc} got=(${gre},${gim}) pin=(${pre},${pim})`);
+  }
+}
 const pagesAfter = X.memory.buffer.byteLength / 65536;
+console.log(`HAND5 box64   ${badBox === 0 ? 'PASS' : 'FAIL'}  ${pins.box64.length} calls, ${badBox} differ`);
 console.log(`HAND5 points  ${badPts === 0 ? 'PASS' : 'FAIL'}  ${pins.points.length} calls, ${badPts} differ`);
 console.log(`HAND5 special ${badSpec === 0 ? 'PASS' : 'FAIL'}  ${pins.special.length} calls, ${badSpec} differ`);
 console.log(`HAND5 refuse  ${badRef === 0 ? 'PASS' : 'FAIL'}  ${pins.refuse.length} calls, ${badRef} differ`);
-const g1 = badPts === 0 && badSpec === 0 && badRef === 0;
+const g1 = badPts === 0 && badSpec === 0 && badRef === 0 && badBox === 0;
 const reg = imports === 0 && ptrOk && pagesBefore === 501 && pagesAfter === 501;
 console.log(`GATE HAND5 ${g1 ? 'PASS' : 'FAIL'}`);
 console.log(`HAND5 regime (kernel side): ${reg ? 'PASS' : 'FAIL'} imports ${imports}, pages ${pagesBefore} before, ${pagesAfter} after`);

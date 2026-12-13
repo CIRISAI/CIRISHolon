@@ -218,6 +218,38 @@ fn main() {
         }
     }
 
+    // G-W6's identity on the integrand (SPEC_HAND5_AMEND1 section 4): the reversed carrier at (q, k) against the
+    // forward carrier at (-q, -k); P-W10
+    {
+        let (mut e, mut ep) = (0.0f64, 0.0f64);
+        for &lam in &lams {
+            let c = Carrier::new(lam, st, false, false);
+            let cr = Carrier::new(lam, st, true, false);
+            let crp = Carrier::new(lam, st, true, true);
+            for r in &p1 {
+                let k = [r[0], r[1], r[2]];
+                let mut q = [0.0; 3];
+                q[r[3] as usize] = 0.05;
+                for field in [FieldL::Phi, FieldL::A(0), FieldL::A(1), FieldL::A(2)] {
+                    let f = pol_integrand_w(&c, field, [-q[0], -q[1], -q[2]], [-k[0], -k[1], -k[2]], None);
+                    let v = pol_integrand_w(&cr, field, q, k, None);
+                    let vp = pol_integrand_w(&crp, field, q, k, None);
+                    let sc = 1.0 + f[0].abs().max(f[1].abs());
+                    e = e.max((v[0] - f[0]).abs().max((v[1] - f[1]).abs()) / sc);
+                    ep = ep.max((vp[0] - f[0]).abs().max((vp[1] - f[1]).abs()));
+                }
+            }
+        }
+        println!("G-W6 identity on the integrand (reversed at (q, k) against forward at (-q, -k), 4 lambdas x 20 points x 4 fields): {e:.2e}; P-W10: {ep:.3}: {}",
+            if ep > 1e-3 { "convicted" } else { "NOT CONVICTED" });
+        if e > 1e-12 {
+            red.push("G-W6 integrand identity".into());
+        }
+        if ep <= 1e-3 {
+            red.push("P-W10 (integrand)".into());
+        }
+    }
+
     // the factored form against the chain, at lambda = 0.3 and 0.7 (off the staked point) and at the four lambdas of the ladder
     {
         let mut e = 0.0f64;

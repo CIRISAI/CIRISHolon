@@ -1,0 +1,10 @@
+P-REC (25.178 in place of 25.179): G-REC red: convicts (invU   conformance/unify/RUNNING1_RESULTS.md:17 '25.178' NOT FOUND)
+P-INT-HALF (the factor 1/2 removed): fitted 0.99999999949678353 against 0.50000000000000000, relative 1.0000e+0 against 1e-9: G-INT red: convicts
+P-ENG-KAP2 (kappa / 2): at n = 10 x_n = 0.0678229 against x0 e^(-kappa n) = 0.0459995, off by 0.02182 against A_10 = 2.680e-15: G-ENG-N red: convicts
+P-ENG-T ((y0 + y1) in place of (y0 - y1)): first record with y0 != -y1 (115200 such) differing: index 0: G-ENG-T red: convicts
+P-ENG-K (the last OUT word replaced by its next f64: 0000000000000000 -> 0000000000000001): G-ENG-K red: convicts
+P-MU (mu = T): 0.00527928 at 1e7, 0.00485735 at 1e13: G-SM-PIN red: convicts
+P-1790 (17/90 in place of 17/54): 0.00520812 at 1e7, 0.00485379 at 1e13: G-SM-PIN red: convicts
+P-G1 (g1 in the unified normalisation): g1 at 1e9 0.508528 against 0.394: G-TABLE red: convicts
+P-LOG10 (log10 in the host's Eq. (97)): worst 4.085e+12 of the bound (r26_X1): G-ARITH red: convicts
+PLANTS: 9 of 9 convict

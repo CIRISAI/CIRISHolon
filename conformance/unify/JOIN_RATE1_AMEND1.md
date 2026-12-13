@@ -13,7 +13,7 @@ before the read". Opened: the PDG 2024 summary table of the leptons (S. Navas et
 `1776.86` is the PDG 2023 average. The secondary uses `1776.93`.
 
 **What this touches.** Only line H's printed secondary: `(h_tau^2 + h_o^2) / h_tau^2` and the feedback coefficient
-`2 m_mu / m_tau`. Both decide nothing. No gate, plant, tolerance, branch or primary number changes.
+`2 m_mu / m_tau`. Both decide nothing. No gate, tolerance, branch or primary number changes, and no gate's control changes.
 
 misfits: M-BAR-FROM-THE-READ
 

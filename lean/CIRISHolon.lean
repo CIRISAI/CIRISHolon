@@ -62,3 +62,4 @@ import CIRISHolon.Whole
 import CIRISHolon.Meeting
 import CIRISHolon.ClosedGroup
 import CIRISHolon.ClosedGroupTurned
+import CIRISHolon.ClosedGroupBeat

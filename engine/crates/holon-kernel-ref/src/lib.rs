@@ -20,6 +20,8 @@ pub mod coarse;
 pub mod exact;
 pub mod exact3;
 pub mod kernel3;
+// LADDER (kernel/SPEC_LADDER.md): the walk on copies and the meeting.
+pub mod ladder;
 pub mod links2;
 // L1 (kernel/SPEC_L1.md) uses atom4's exponential, so it is under the same cfg.
 #[cfg(not(target_arch = "wasm32"))]

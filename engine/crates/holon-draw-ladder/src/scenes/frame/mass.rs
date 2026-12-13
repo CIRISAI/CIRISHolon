@@ -16,10 +16,10 @@ use crate::{Label, Overlay, Scene};
 use holon_draw::ladder::Status;
 use holon_draw::{Instance, Kind, Tile, PARAM_FLOOR};
 
-/// Zoom span of Scene 4: sits between `what a read does` (`-20.9 .. -20.2`) and
-/// `why there is something and not nothing` (`-19.5 .. -18.8`).
-pub const MASS_LO: f64 = super::read::READ_HI; // -20.2
-pub const MASS_HI: f64 = -19.5;
+/// Zoom span of Scene 4: sits between `what a read does` (`-22.3 .. -21.6`) and
+/// the three copies (`-20.9 .. -20.2`).
+pub const MASS_LO: f64 = super::read::READ_HI; // -21.6
+pub const MASS_HI: f64 = -20.9;
 /// `log10` of the scene's unit in metres (`1e-17 m`), matched to `MASS_LO..MASS_HI`.
 pub const MASS_UNIT: i32 = -17;
 

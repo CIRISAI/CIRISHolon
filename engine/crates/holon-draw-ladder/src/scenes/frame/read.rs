@@ -34,8 +34,8 @@ use holon_draw::ladder::Status;
 use holon_draw::{Instance, Kind, Tile, PARAM_FLOOR};
 
 /// The rung's span: from the counted gap's top to scene 4 (what mass is).
-pub const READ_LO: f64 = super::GAP_TOP; // -20.9
-pub const READ_HI: f64 = -20.2;
+pub const READ_LO: f64 = super::GAP_TOP; // -22.3
+pub const READ_HI: f64 = -21.6;
 /// `log10` of the scene's unit in metres (`1e-18 m`), matched to `READ_LO..READ_HI`.
 pub const READ_UNIT: i32 = -18;
 

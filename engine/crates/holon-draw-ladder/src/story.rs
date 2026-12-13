@@ -157,8 +157,9 @@ const FLAT: f64 = std::f64::consts::FRAC_PI_2;
 /// between them (atoms and molecules, the tiers) are scenes 9 and 10; the counted gap, which
 /// `FRAME.md` has no section for, is scene 2. Scene 13, the first frame (the object's ladder of
 /// blocks, from the frozen RIPPLES-1 and RIPPLES-2), has no section in `FRAME.md` either; it is
-/// numbered last and told second, between one cell and the counted gap ([`TOLD`]).
-pub static SCENES: [StoryScene; 13] = [
+/// numbered last and told second, between one cell and the counted gap ([`TOLD`]). Scenes 14 and 15
+/// are `FRAME.md`'s "Three copies" and "One read, shared", told after scene 4 ([`TOLD`]).
+pub static SCENES: [StoryScene; 15] = [
     StoryScene {
         n: 1,
         name: "space and time come in pieces",
@@ -198,24 +199,24 @@ pub static SCENES: [StoryScene; 13] = [
         built: true,
         sentences: &[
             "Each frame, things travel and are then read.",
+            "A read is a meeting: one thing takes a mark from another.",
             "A read looks along one line.",
             "What lies along that line is kept whole.",
             "What lies across it fades a little.",
             "To stay off the line, a pattern pays every beat.",
             "Let go, and it fades.",
             "What lasts is a thing.",
-            "Every picture after this is a thing and its reads.",
         ],
         chips: &[Chip::Measured, Chip::OthersFirst],
         credit: "Kraus, Stinespring and Zurek",
-        control: Some("Hold it or let it go"),
+        control: None,
         fine: &[
             "THE READ, DEFINED ONCE. On a thing's flavour vector v a read about the unit axis n of strength e is e v + (1 - e)(n . v) n: it keeps the part along n and the share e of what lies across. Proved for every axis and strength, with no errors and no sorry, in lean/CIRISHolon/Read.lean: the axis is left alone and is the only direction left alone (read_axis, read_fixes_iff), reads about one axis compose and never undo (read_read), the count is never changed (count_kept), and the read of strength cos 2 theta is the mixture of doing nothing and a half-turn about the axis (read_mixture), so underneath a read is a reversible step whose other half is not kept.",
             "ONE READ ON EVERY FLOOR. Charge is where in the beat a thing is read (StraightLine.lean steps 6 and 9); three colours read together hold exact thirds and no lone member does (step 3; conformance/omega/HELD_CHARGE1_RESULTS.md, 36 of 36 groups, 0 of 108 single patterns); antimatter is the same read taken before the travel (Locks.lean, antiparticle_frame; run to 1.6e-9, conformance/omega/ANTIPARTICLE_FRAME1_RUN.md); one read gives exactly one of three copies a mass (conformance/unify/KEYSTONE1_READ.md, 1,296 of 1,296 modes). Between reads a thing is a wave and at a read it is a particle; a read is a meeting in which one thing takes a mark from another (FRAME.md).",
-            "COMPUTED AS YOU WATCH. The engine's own held state (holon_closure::held_reads, the instrument of conformance/omega/RENT_CUT1_RESULTS.md): each beat every pattern turns, is read about one axis, and is pumped back toward it. Held, the state settles at 0.113704892949 and costs 7.873 % of itself a beat. With the pump cut it falls to half in 41 beats. The pattern that does not turn sits on the axis, no read moves it, and it costs nothing (conformance/unify/WORD_COST_RESULTS.md).",
+            "The picture is two things and the reversible step they share, run on the kernel (tier LADDER, engine/kernel/SPEC_LADDER.md section 4; lean/CIRISHolon/Meeting.lean): each side keeps what lies along the line exactly and loses across it by what the other holds along it, and the pair's whole is kept. In the record's own regime (RENT-CUT-1, 4,096 patterns) the pump pays 7.873 % a beat, and let go, half is left after 41 beats.",
             "WHOSE RESULTS THESE ARE. A damping that keeps one axis and shrinks the plane across it is the phase-damping channel; its two-operator form is Kraus's; that it is one reversible step with a partner that is then let go is Stinespring's theorem; a fresh partner at every step is the collision model of Rau and of Scarani, Ziman, Stelmachovic, Gisin and Buzek; that the axis kept is chosen by how a thing meets its surroundings is Zurek's pointer basis, after Joos and Zeh; that a state is a relation between two things that meet, with no observer outside, is Rovelli's. The paper is papers/0/the_read.tex.",
         ],
-        home: (-20.68, 0.72, 0.36),
+        home: (crate::scenes::frame::MEET_HOME, -FLAT, 0.42),
     },
     StoryScene {
         n: 4,
@@ -225,14 +226,15 @@ pub static SCENES: [StoryScene; 13] = [
             "Left alone, light keeps going the same way.",
             "It does not turn around on its own.",
             "Matter turns around.",
+            "A thing turns around only where it meets something.",
             "The more often a thing turns around, the heavier it is.",
             "That is what mass is.",
         ],
-        chips: &[Chip::OthersFirst],
+        chips: &[Chip::Measured, Chip::OthersFirst],
         credit: "Feynman",
-        control: Some("Which thing"),
-        fine: &["Mass as a reversal amplitude, in one space dimension. The walk shown is this engine's, at a step far coarser than a cell."],
-        home: (-19.68, 0.72, 0.36),
+        control: None,
+        fine: &["The walk is the base kernel's own law (engine/kernel/SPEC.md section 4), run on the ladder's kernel tier at a hop of one with the read on every cell, bit for bit: a read mixes the two directions of travel at a cell. Mass as a reversal amplitude in one space dimension is Feynman's."],
+        home: (crate::scenes::frame::MASS_HOME, -FLAT, 0.5),
     },
     StoryScene {
         n: 5,
@@ -375,6 +377,7 @@ pub static SCENES: [StoryScene; 13] = [
         fine: &[
             "Measured in the frame's own closed loop (STEELMAN.md; conformance/unify/TABLE_ROWS2_RESULTS.md): with the measured horizon taken out of the inputs, the loop of the walk, the joining relation and the lightest neutrino closes on the measured horizon at tan beta 51.9 (0.985 at tan beta 52.0, n* = 3.302e4, giving 1.010e61 cells against the measured 1.026e61), and spans 0.64 to 1.89 across tan beta 48.9 to 55.",
             "Two dashed circles, seen from above and named on the picture: the final horizon measured in the sky (N), and the final horizon the closed loop gives, landing right on top of it. The solid circle is the horizon growing on the engine's clock toward the measured one. The seesaw coincidence of dark energy's scale with the neutrino mass scale is Fardon, Nelson and Weiner's.",
+            "At the top quark's own tan beta (49.26, THIRD-JOIN-1) the loop gives 1.733 times the measured horizon with a cell of one Planck length, and lands on it with a cell of 1.269, or with the bath's read of flavour 1.340 times the Standard Model's coefficient (amendments 1 and 2). One setting for the loop and the top is campaign 136.",
         ],
         home: (24.0, -FLAT, 1.5),
     },
@@ -402,11 +405,48 @@ pub static SCENES: [StoryScene; 13] = [
         ],
         home: (crate::scenes::frame::first::Z_HOME, 0.72, 0.62),
     },
+    StoryScene {
+        n: 14,
+        name: "three copies",
+        built: true,
+        sentences: &[
+            "Each frame moves a thing one cell in each of three directions.",
+            "So a thing lands on every third cell.",
+            "The cells in between hold two more copies of it.",
+            "One read sits on one copy and gives it its mass.",
+            "The other two get none.",
+            "That is why matter comes in three families, with one heavy.",
+        ],
+        chips: &[Chip::Measured, Chip::OthersFirst],
+        credit: "Harari, Haut and Weyers",
+        control: None,
+        fine: &["ForcedThree.lean: a frame's hops total three cells, a step of three cells is a lattice three times finer, and each class of cells carries an exact copy of the walk (checked bit for bit on the kernel, gate G-L4). KEYSTONE-1: one read gives one of three a mass on 1,296 of 1,296 modes. The democratic mass matrix is Harari, Haut and Weyers's."],
+        home: (crate::scenes::frame::COPIES_HOME, -FLAT, 0.5),
+    },
+    StoryScene {
+        n: 15,
+        name: "one read, shared",
+        built: true,
+        sentences: &[
+            "A thing spread over all three copies is read by a third.",
+            "A thing on the read's own copy is read whole.",
+            "Three thirds make the whole, with nothing left over.",
+            "Give the heavy family's charged pieces that third.",
+            "Then one measured mass gives the mass of the heaviest piece of matter.",
+            "Its answer is very close to the one we measure.",
+        ],
+        chips: &[Chip::Measured, Chip::OurClaim],
+        credit: "",
+        control: None,
+        fine: &["ThirdShare.lean: one read on three copies gives each spread form a third, and the three make the whole (gate G-L5 on the kernel). THIRD-JOIN-1: with the charged heavy family's coupling at 1/sqrt 3 the tau's mass fixes tan beta at 49.26, and the top comes out at 173.27 GeV against the measured 172.57 +- 0.29. The top's mass leans gently on the coupling (the fixed point of Pendleton, Ross and Hill): couplings from 0.49 to 0.66 land within 3 %. OWED (campaign 130): why the charged pieces take a third."],
+        home: (crate::scenes::frame::SHARED_HOME, -FLAT, 0.5),
+    },
 ];
 
 /// The order the story tells its scenes in: the first frame (13) between one cell (1) and the
-/// counted gap (2), then the rest by number.
-pub const TOLD: [u8; 13] = [1, 13, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+/// counted gap (2); the three copies (14) and one read shared (15) after what mass is (4), the
+/// order `FRAME.md` tells them in; then the rest by number. It is the order of the zoom too.
+pub const TOLD: [u8; 15] = [1, 13, 2, 3, 4, 14, 15, 5, 6, 7, 8, 9, 10, 11, 12];
 
 /// Where scene `n` stands in [`TOLD`].
 pub fn told_rank(n: u8) -> usize {
@@ -420,6 +460,30 @@ pub fn reading_hold(n: u8) -> f64 {
     (3.0 + 0.25 * words as f64).max(6.0)
 }
 
+/// Which sentence of scene `n` is on the card `t` seconds into a hold of `hold` seconds: each is
+/// held for its share of the hold, by its words plus four (a short sentence is still looked at).
+/// [`crate::Ladder::story_beat`] is this; a scene whose picture keeps time with its sentences
+/// reads it too, so the picture and the card turn together.
+pub fn beat_at(n: u8, t: f64, hold: f64) -> usize {
+    beat_and_part(n, t, hold).0
+}
+
+/// [`beat_at`], and how far through that sentence's own share of the hold `t` is (0 to 1).
+pub fn beat_and_part(n: u8, t: f64, hold: f64) -> (usize, f64) {
+    let s = scene(n).sentences;
+    let weight = |x: &str| x.split_whitespace().count() as f64 + 4.0;
+    let total: f64 = s.iter().map(|x| weight(x)).sum();
+    let mut at = t.max(0.0) / hold.max(1e-9) * total;
+    for (k, x) in s.iter().enumerate() {
+        let w = weight(x);
+        if at < w {
+            return (k, (at / w).clamp(0.0, 1.0));
+        }
+        at -= w;
+    }
+    (s.len().saturating_sub(1), 1.0)
+}
+
 /// The sentence the story ends on, above the end panel's buttons (`FRAME.md`, the last section's
 /// last sentence, word for word). It is the one sentence longer than fifteen words, which the
 /// reading-level gate allows by name and checks for digits, symbols and words like any other.
@@ -427,7 +491,7 @@ pub const END_SENTENCE: &str = "So the smallest thing, one frame, and the bigges
 /// The end panel's three controls, in words: two links to pages and one to start again.
 pub const END_LABELS: [&str; 3] = ["Predictions", "For scientists", "Start again"];
 
-/// The scene numbered `n` (1 to 13).
+/// The scene numbered `n` (1 to 15).
 pub fn scene(n: u8) -> &'static StoryScene {
     &SCENES[(n as usize).clamp(1, SCENES.len()) - 1]
 }

@@ -1,0 +1,80 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "ladder.one_read_shared",
+  "name": "one read, shared",
+  "plain": "A thing spread over the three classes crosses the read on one class on the kernel's tier LADDER (engine/kernel/SPEC_LADDER.md section 3): a third of it is caught and turns (ThirdShare.lean); the top quark's mass from that third is THIRD-JOIN-1's banked run.",
+  "status": "simulated",
+  "standing": "rung",
+  "carrier": {
+    "state": "a thing spread evenly over the three classes of cells crossing the read on one class, and a thing on the read's own class; the three shares the read takes",
+    "unit_log10_m": -19
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/copies.rs"
+  },
+  "below": [
+    {
+      "id": "ladder.three_copies",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "lean/CIRISHolon/ThirdShare.lean",
+      "note": "one read on three copies gives each spread form a third, and the three thirds make the whole"
+    },
+    {
+      "path": "conformance/unify/THIRD_SHARE.md",
+      "note": "one read shared by three copies gives each spread form a third; the read that uses it at the top quark is THIRD-JOIN-1"
+    },
+    {
+      "path": "engine/kernel/SPEC_LADDER.md",
+      "note": "the kernel tier the picture is drawn from, bit for bit with its referee"
+    }
+  ],
+  "views": [
+    {
+      "id": "picture",
+      "reads": "the rung's marks at the zoom's metres per pixel"
+    }
+  ],
+  "reads": [
+    {
+      "id": "picture/holon_draw",
+      "readers": [
+        {
+          "id": "holon_draw",
+          "kind": "renderer",
+          "budget": {
+            "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
+            "bound": 1.0,
+            "unit": "px"
+          },
+          "reads": [
+            "picture"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
+  "draw": {
+    "rung": "one read, shared",
+    "marks": [],
+    "span_z": [
+      -20.2,
+      -19.5
+    ],
+    "join_below": "cut",
+    "join_above": "cut",
+    "label": "simulated live"
+  }
+}

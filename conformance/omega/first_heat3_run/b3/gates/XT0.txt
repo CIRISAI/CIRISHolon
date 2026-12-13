@@ -1,0 +1,5 @@
+XT0 (a): changed under engine/kernel/src between 95270a45 and HEAD 8e964079: [engine/kernel/src/f0_tensorx.wat]; uncommitted: []: GREEN
+XT0 (b): src without f0_tensorx.wat builds 488faa8aaea2e4f77d7a1d5f323349764bf65ac4e775610dcfe15e13c33ebf35; kernel.wasm at 95270a45 is 488faa8aaea2e4f77d7a1d5f323349764bf65ac4e775610dcfe15e13c33ebf35: GREEN
+XT0 new module: src builds 2275b5d1ebd2d637a8fe9082e047aee9f4f8874181ae5d512f6f98edd5af367d, committed kernel.wasm 2275b5d1ebd2d637a8fe9082e047aee9f4f8874181ae5d512f6f98edd5af367d: equal
+XT0 (c): 925 indexed items of the old module (types, functions, globals, memory, data) checked: 0 missing, 0 with a different printed body; 152 old exports, 0 moved or changed; new module 1084 items against 1077: GREEN
+XT0 (d): lane M's XG1 (gatex.mjs, pinsx.json unedited) on the new module: 42 lines, 0 red or differing: GREEN

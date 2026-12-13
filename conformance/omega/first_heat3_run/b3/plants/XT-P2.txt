@@ -1,0 +1,4 @@
+XT1 bits: 28 records x 48 outputs, 0 differ; return 28 (pin 28); refusals 0 (pin 0): GREEN
+XT2 refusals: 10 refused records, 7 output bits differ; return 1 (pin 0); refusals 10 pinned; bad counts 0 -> -1, refusals 10; 1025 -> -1, refusals 11: RED
+XT3 regime: imports 0, memory.grow 0, pages 1784 before and 1784 after ((memory (;0;) 1784 1784)): GREEN
+XT RED XT2

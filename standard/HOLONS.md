@@ -27,7 +27,7 @@
 | `ladder.solar_system` | the solar system | simulated; parts: kuiper_belt illustration | input | computed | ladder.earth_moon (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `d26195bdf8676198…` |
 | `ladder.something_not_nothing` | matter and antimatter | simulated | rung | computed | ladder.one_read_shared (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `47b919e895f63c4c…` |
 | `ladder.the_first_frame` | the first frame | simulated | rung | computed | ladder.one_cell (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `04177380e443aec2…` |
-| `ladder.three_copies` | three copies | simulated | rung | computed | ladder.what_mass_is (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `758deca1b68e84b7…` |
+| `ladder.three_copies` | three copies | simulated | rung | computed | ladder.what_mass_is (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `0414cb9cb6290c90…` |
 | `ladder.three_phase_beat` | the three phase beat | simulated | rung | computed | ladder.something_not_nothing (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `2a037f89ae422e89…` |
 | `ladder.water` | liquid water, molecule by molecule | simulated | rung | computed | ladder.atoms (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `f49314ff84b91833…` |
 | `ladder.what_a_read_does` | what a read does | simulated | rung | computed | ladder.counted_gap (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `df76b3a30c56a1f3…` |

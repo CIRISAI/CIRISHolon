@@ -2,6 +2,7 @@
  "says": "PROTOTYPE of holon:claim payloads (wire leaf holon:claim:v1). Unsigned, unencoded, no signer. Each entry is what a signer would say in one scores row: 'the checks of the declaration's spec held for this claim over these digests'. It does not say the evidence supports the claim. score is fixed6, +1000000 where the checks held (CC 2.6.1); dimension is the leaf holon:claim:v1; cohort_scope is required on every row and has no default, and federation is this register's choice for its own claims (a row MAY be placed at any scope); author, asserted_at and the CWT sub are not emitted. For a price, a held check says the reading the declaration states (carried or dropped) is what the numbers give. bound and realised are [exponent, mantissa]. A price's standard error and null, the budget of a price, and all prose stay in the declaration. An exact-agreement claim carries no body.",
  "realised": "For a realised certificate, bound is the consumer's budget, the bound the check tests, and realised is the exact value measured on the run cited, so the margin shows; for a floor the claim is that the realised value is at least the bound, for the other kinds at most. For a price, bound is the price. The budget is never a claim about the budget: it is the bound the check tests (the Constitution session, CC 2.6.1).",
  "names": {
+  "0414cb9cb6290c9027467558e5672cd7ab291a0d217c1189c502ff2e7172e112": "standard/registry/ladder.three_copies.json",
   "04177380e443aec2c3af8ad2543751dbaf12e4a3cc8f2c97aeb54644f49894d4": "standard/registry/ladder.the_first_frame.json",
   "0971a75a351812b834aa0bfb37efc29d58bcd714cc72310ed28f388b6cb11891": "standard/registry/sandbox.crystal.json",
   "0c8b65e9b600748b6363bf7296723236fa6817daccc7c9eee73ed828cec2db18": "conformance/replace1/OBJECTIVE1_RESULTS.md",
@@ -47,7 +48,6 @@
   "73f4bc99f9953dfd53ad6b48607006592d97b7b03ea2e798a4eac1e0b3c61c86": "engine/crates/holon-baryo/src/lib.rs",
   "73f9786e96d2c5b1a0ed0e210d9d40af5da6447874ef8a22d79c3ef1cbf1dbc3": "standard/registry/ladder.one_cell.json",
   "74805bcb79112697b98bc66af4b946df8bfdabdb0e1cff1dd21f923d81c204f6": "standard/registry/ladder.earth_moon.json",
-  "758deca1b68e84b795e38dee7e711c3065deb2c1ed7df8ddceb9f6a2e324b654": "standard/registry/ladder.three_copies.json",
   "765bc7d82f930a2a4e13a9502fe5dac3c1d844a2678a88536840d5f6b1c68214": "standard/registry/twin.wm_presence.json",
   "77ffbef9c3ed0cdac37053447618fb30ef23b51719ad1caebf0bbf313dfe8181": "standard/registry/ladder.ground.json",
   "7db3422568d21cdf7c9eb27a4fee2e25fc9c997e85aea3fa9d6e9098bfec5efa": "standard/registry/tiers.continuum.json",

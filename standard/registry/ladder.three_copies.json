@@ -2,16 +2,16 @@
   "spec": "ciris/hsl/0",
   "id": "ladder.three_copies",
   "name": "three copies",
-  "plain": "The walk at a hop of three cells on the kernel's tier LADDER (engine/kernel/SPEC_LADDER.md section 3): each class of cells carries an exact copy of the walk (ForcedThree.lean), and the read on one class gives that copy alone its turns.",
+  "plain": "Three base kernels side by side, each the 3D walk on the cycled beat (tier S1P, kernel.wasm), the same calls on each and one digest; then, along the line through the three directions, the walk at a hop of three on the kernel's tier LADDER: each class carries a copy (ForcedThree.lean) and the read on one class gives that copy alone its turns.",
   "status": "simulated",
   "standing": "rung",
   "carrier": {
-    "state": "one line of cells in three classes, every third cell one class; a pulse on each class, the three lanes drawn apart; the read on one class, drawn as a comb",
+    "state": "three copies of the 3D walk on the cycled beat, each its own kernel, interleaved at thirds of a cell along the line through the three directions, and that line with the cells a copy lands on; then the walk at a hop of three, three lanes, the read's comb on one",
     "unit_log10_m": -19
   },
   "step": {
     "kind": "computed",
-    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/kwalk.rs"
+    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/copies3.rs"
   },
   "below": [
     {
@@ -23,6 +23,10 @@
     {
       "path": "lean/CIRISHolon/ForcedThree.lean",
       "note": "a hop of three cells keeps a cell's class, and each class carries an exact copy of the walk"
+    },
+    {
+      "path": "engine/kernel/SPEC_S1P.md",
+      "note": "the base kernel's 3D walk on the cycled beat, which each of the three copies runs"
     },
     {
       "path": "conformance/unify/KEYSTONE1_READ.md",
@@ -70,7 +74,7 @@
     "rung": "three copies",
     "marks": [
       "box",
-      "disc",
+      "rod",
       "sphere"
     ],
     "span_z": [

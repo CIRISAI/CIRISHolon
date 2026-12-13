@@ -1,28 +1,42 @@
-//! The kernel's tier LADDER (`engine/kernel/SPEC_LADDER.md`), as the four scenes that draw from it
-//! use it: a run of the tier, the calls a scene makes on it, and the bytes it draws.
+//! The kernels the ladder's kernel scenes are drawn from, as those scenes use them: a run of a
+//! kernel, the calls a scene makes on it, and the bytes it draws.
 //!
-//! A scene does not compute its picture. It chooses which of the tier's exports to call and
-//! when; the tier writes the marks. Natively (the tests, `rungs_dump`) every call goes to the
-//! tier's Rust referee, `holon_kernel_ref::ladder`. On the page the same calls go to the real
-//! kernel, `kernel_ladder.wasm`:
+//! There are four SLOTS. Slot 0 is the kernel's tier LADDER (`engine/kernel/SPEC_LADDER.md`,
+//! `kernel_ladder.wasm`), which scenes 3, 4, 14 and 15 draw from. Slots 1 to 3 are three
+//! instances of the base kernel's 3D walk on the cycled beat (tier S1P, `engine/kernel/SPEC_S1P.md`,
+//! `kernel.wasm`), the three copies of scene 14.
 //!
-//! 1. in `hl_advance` the scene in view makes its calls on its referee, and each call is also
-//!    written to the BUS, a small buffer of `f64` words ([`bus_words`]), nine words a call;
+//! A scene does not compute its picture. It chooses which exports to call and when; the kernel
+//! writes the marks. Natively (the tests, `rungs_dump`) every call goes to the kernel's Rust
+//! referee (`holon_kernel_ref::ladder::Ladder` for slot 0, `holon_kernel_ref::kernel3::Kernel3`
+//! for slots 1 to 3, both compiled into this crate from their one source). On the page the same
+//! calls go to the real kernels:
+//!
+//! 1. in `hl_advance` the scene in view makes its calls on its referees, and each call is also
+//!    written to the BUS, a small buffer of `f64` words ([`bus_words`]), [`WORDS`] a call: the
+//!    slot, the call's code, its arguments;
 //! 2. the page reads the bus (`hl_tier_calls`, `hl_tier_calls_ptr`), makes the same calls on the
-//!    kernel, and copies the kernel's mark bytes and its `ld_digest` back (`hl_tier_marks_buf`,
-//!    `hl_tier_attach`);
-//! 3. in `hl_view` the scene compares the kernel's digest with its referee's. Equal: it draws the
-//!    kernel's bytes, and says so. Not equal, or no kernel on the page: it draws its referee's.
+//!    kernel in each slot, and copies each slot's mark bytes and its digest back
+//!    (`hl_tier_marks_buf`, `hl_tier_attach`);
+//! 3. in `hl_view` the scene compares each slot's digest and bytes with its referee's. Equal: it
+//!    draws the kernel's bytes, and says so. Not equal, or no kernel on the page: it draws its
+//!    referee's.
 //!
-//! Only the scene in view writes to the bus. A scene that comes into view, or a page whose kernel
-//! has just loaded (`hl_tier_reset`), starts its run afresh, so the kernel and the referee start
-//! from the same state: every fresh run begins with the calls that set every field the marks
-//! read (the style, the paint, the budget, the scene's init and settings).
+//! Only the scene in view writes to the bus. A scene that comes into view, or a page whose
+//! kernels have just loaded (`hl_tier_reset`), starts its runs afresh, so the kernel and the
+//! referee start from the same state: every fresh run begins with the calls that set every field
+//! the marks read. The slots a scene in view owns are [`slots_owned`]: the page instantiates the
+//! three base kernels (32 MB each) only while slots 1 to 3 are owned, and lets them go after.
 use std::cell::RefCell;
 
+pub use crate::kernel3::Kernel3;
 pub use crate::ladder::Ladder as Referee;
 
-/// One call on the tier, with its arguments as the contract names them (section 7).
+/// How many slots there are: the tier LADDER, then the three base kernels.
+pub const SLOTS: usize = 4;
+
+/// One call on a kernel, with its arguments as its contract names them (SPEC_LADDER section 7;
+/// SPEC_S1 and SPEC_S1P for the `W3` calls, which go to slots 1 to 3).
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Call {
     WalkInit { hop: i32, period: i32, cls: i32, n: i32, order: i32, start: i32, a: f64 },
@@ -32,81 +46,174 @@ pub enum Call {
     SetCls(i32),
     SetA(f64),
     Frame(i32),
+    /// The marks written again: `ld_marks` on the tier LADDER, `w3_frame(0)` on a base kernel.
     Marks,
     Style(i32, f64),
     Paint(i32, u32),
     StyleReset,
     SetBudget(i32),
+    /// `w3_init`, `w3_cycle(on)`, `w3_frame(n)`, `w3_set_budget(marks, work)`.
+    W3Init,
+    W3Cycle(i32),
+    W3Frame(i32),
+    W3SetBudget(i32, i32),
 }
 
-/// Words a call takes on the bus: its code, then up to eight arguments, each an `f64` (an `i32`
-/// and a `u32` are exact in one).
-pub const WORDS: usize = 9;
+/// Words a call takes on the bus: its slot, its code, then up to eight arguments, each an `f64`
+/// (an `i32` and a `u32` are exact in one).
+pub const WORDS: usize = 10;
 
 impl Call {
-    /// The call as nine words: the code (1 to 12, in the order of [`Call`]) and its arguments.
-    pub fn words(&self) -> [f64; WORDS] {
-        let mut w = [0.0; WORDS];
-        let mut put = |code: f64, args: &[f64]| {
-            w[0] = code;
-            w[1..1 + args.len()].copy_from_slice(args);
-        };
+    /// The call as its code (1 to 16, in the order of [`Call`]) and its arguments.
+    fn code_args(&self) -> (f64, Vec<f64>) {
         match *self {
-            Call::WalkInit { hop, period, cls, n, order, start, a } => put(1.0, &[hop as f64, period as f64, cls as f64, n as f64, order as f64, start as f64, a]),
-            Call::MeetInit { t, p } => put(2.0, &[t[0], t[1], t[2], p[0], p[1], p[2]]),
-            Call::MeetSet { c2, s2, ct, st, cp, sp, pump, kept } => put(3.0, &[c2, s2, ct, st, cp, sp, pump, kept as f64]),
-            Call::SetLanes(v) => put(4.0, &[v]),
-            Call::SetCls(c) => put(5.0, &[c as f64]),
-            Call::SetA(a) => put(6.0, &[a]),
-            Call::Frame(k) => put(7.0, &[k as f64]),
-            Call::Marks => put(8.0, &[]),
-            Call::Style(s, v) => put(9.0, &[s as f64, v]),
-            Call::Paint(s, rgba) => put(10.0, &[s as f64, rgba as f64]),
-            Call::StyleReset => put(11.0, &[]),
-            Call::SetBudget(m) => put(12.0, &[m as f64]),
+            Call::WalkInit { hop, period, cls, n, order, start, a } => (1.0, vec![hop as f64, period as f64, cls as f64, n as f64, order as f64, start as f64, a]),
+            Call::MeetInit { t, p } => (2.0, vec![t[0], t[1], t[2], p[0], p[1], p[2]]),
+            Call::MeetSet { c2, s2, ct, st, cp, sp, pump, kept } => (3.0, vec![c2, s2, ct, st, cp, sp, pump, kept as f64]),
+            Call::SetLanes(v) => (4.0, vec![v]),
+            Call::SetCls(c) => (5.0, vec![c as f64]),
+            Call::SetA(a) => (6.0, vec![a]),
+            Call::Frame(k) => (7.0, vec![k as f64]),
+            Call::Marks => (8.0, vec![]),
+            Call::Style(s, v) => (9.0, vec![s as f64, v]),
+            Call::Paint(s, rgba) => (10.0, vec![s as f64, rgba as f64]),
+            Call::StyleReset => (11.0, vec![]),
+            Call::SetBudget(m) => (12.0, vec![m as f64]),
+            Call::W3Init => (13.0, vec![]),
+            Call::W3Cycle(on) => (14.0, vec![on as f64]),
+            Call::W3Frame(n) => (15.0, vec![n as f64]),
+            Call::W3SetBudget(m, w) => (16.0, vec![m as f64, w as f64]),
         }
+    }
+
+    /// The call on slot `slot` as [`WORDS`] words.
+    pub fn words(&self, slot: u32) -> [f64; WORDS] {
+        let mut w = [0.0; WORDS];
+        let (code, args) = self.code_args();
+        w[0] = slot as f64;
+        w[1] = code;
+        w[2..2 + args.len()].copy_from_slice(&args);
         w
     }
 
-    /// The call these nine words are, if they are one.
-    pub fn from_words(w: &[f64]) -> Option<Call> {
-        let i = |k: usize| w[k] as i32;
-        Some(match w.first().copied()? as i32 {
-            1 => Call::WalkInit { hop: i(1), period: i(2), cls: i(3), n: i(4), order: i(5), start: i(6), a: w[7] },
-            2 => Call::MeetInit { t: [w[1], w[2], w[3]], p: [w[4], w[5], w[6]] },
-            3 => Call::MeetSet { c2: w[1], s2: w[2], ct: w[3], st: w[4], cp: w[5], sp: w[6], pump: w[7], kept: i(8) },
-            4 => Call::SetLanes(w[1]),
+    /// The slot and the call these words are, if they are one.
+    pub fn from_words(w: &[f64]) -> Option<(u32, Call)> {
+        if w.len() < WORDS {
+            return None;
+        }
+        let i = |k: usize| w[k + 1] as i32;
+        let a = |k: usize| w[k + 1];
+        let call = match w[1] as i32 {
+            1 => Call::WalkInit { hop: i(1), period: i(2), cls: i(3), n: i(4), order: i(5), start: i(6), a: a(7) },
+            2 => Call::MeetInit { t: [a(1), a(2), a(3)], p: [a(4), a(5), a(6)] },
+            3 => Call::MeetSet { c2: a(1), s2: a(2), ct: a(3), st: a(4), cp: a(5), sp: a(6), pump: a(7), kept: i(8) },
+            4 => Call::SetLanes(a(1)),
             5 => Call::SetCls(i(1)),
-            6 => Call::SetA(w[1]),
+            6 => Call::SetA(a(1)),
             7 => Call::Frame(i(1)),
             8 => Call::Marks,
-            9 => Call::Style(i(1), w[2]),
-            10 => Call::Paint(i(1), w[2] as u32),
+            9 => Call::Style(i(1), a(2)),
+            10 => Call::Paint(i(1), a(2) as u32),
             11 => Call::StyleReset,
             12 => Call::SetBudget(i(1)),
+            13 => Call::W3Init,
+            14 => Call::W3Cycle(i(1)),
+            15 => Call::W3Frame(i(1)),
+            16 => Call::W3SetBudget(i(1), i(2)),
             _ => return None,
-        })
+        };
+        let slot = w[0] as i64;
+        if !(0..SLOTS as i64).contains(&slot) {
+            return None;
+        }
+        Some((slot as u32, call))
+    }
+}
+
+/// A referee: the tier LADDER's, or a base kernel's 3D walk.
+pub enum Ref {
+    Ladder(Box<Referee>),
+    Walk3(Box<Kernel3>),
+}
+
+impl Ref {
+    /// A fresh referee for slot `slot`.
+    pub fn for_slot(slot: u32) -> Ref {
+        if slot == 0 {
+            Ref::Ladder(Box::new(Referee::new()))
+        } else {
+            Ref::Walk3(Box::new(Kernel3::new()))
+        }
     }
 
-    /// Make the call on the referee.
-    pub fn apply(&self, r: &mut Referee) {
-        match *self {
-            Call::WalkInit { hop, period, cls, n, order, start, a } => r.ld_walk_init(hop, period, cls, n, order, start, a),
-            Call::MeetInit { t, p } => r.ld_meet_init(t[0], t[1], t[2], p[0], p[1], p[2]),
-            Call::MeetSet { c2, s2, ct, st, cp, sp, pump, kept } => r.ld_meet_set(c2, s2, ct, st, cp, sp, pump, kept),
-            Call::SetLanes(v) => r.ld_set_lanes(v),
-            Call::SetCls(c) => r.ld_set_cls(c),
-            Call::SetA(a) => r.ld_set_a(a),
-            Call::Frame(k) => {
-                r.ld_frame(k);
-            }
-            Call::Marks => {
-                r.ld_marks();
-            }
-            Call::Style(s, v) => r.ld_style(s, v),
-            Call::Paint(s, rgba) => r.ld_paint(s, rgba as i32),
-            Call::StyleReset => r.ld_style_reset(),
-            Call::SetBudget(m) => r.ld_set_budget(m),
+    /// Make a call on it. A call of the other kernel's kind is refused (it would be a fault in
+    /// the scene's script): it changes nothing.
+    pub fn apply(&mut self, c: &Call) {
+        match self {
+            Ref::Ladder(r) => match *c {
+                Call::WalkInit { hop, period, cls, n, order, start, a } => r.ld_walk_init(hop, period, cls, n, order, start, a),
+                Call::MeetInit { t, p } => r.ld_meet_init(t[0], t[1], t[2], p[0], p[1], p[2]),
+                Call::MeetSet { c2, s2, ct, st, cp, sp, pump, kept } => r.ld_meet_set(c2, s2, ct, st, cp, sp, pump, kept),
+                Call::SetLanes(v) => r.ld_set_lanes(v),
+                Call::SetCls(k) => r.ld_set_cls(k),
+                Call::SetA(a) => r.ld_set_a(a),
+                Call::Frame(k) => {
+                    r.ld_frame(k);
+                }
+                Call::Marks => {
+                    r.ld_marks();
+                }
+                Call::Style(s, v) => r.ld_style(s, v),
+                Call::Paint(s, rgba) => r.ld_paint(s, rgba as i32),
+                Call::StyleReset => r.ld_style_reset(),
+                Call::SetBudget(m) => r.ld_set_budget(m),
+                _ => {}
+            },
+            Ref::Walk3(k) => match *c {
+                Call::W3Init => k.init(),
+                Call::W3Cycle(on) => {
+                    k.cycle(on);
+                }
+                Call::W3Frame(n) => {
+                    k.frame(n);
+                }
+                Call::Marks => {
+                    k.frame(0);
+                }
+                Call::W3SetBudget(m, w) => k.set_budget(m, w),
+                _ => {}
+            },
+        }
+    }
+
+    /// The bytes of its marks.
+    pub fn marks_bytes(&self) -> &[u8] {
+        match self {
+            Ref::Ladder(r) => r.marks_bytes(),
+            Ref::Walk3(k) => k.marks_bytes(),
+        }
+    }
+
+    /// The digest the kernel gives for the same state: `ld_digest` (marks then OUT), or
+    /// `w3_marks_digest`.
+    pub fn digest(&self) -> u64 {
+        match self {
+            Ref::Ladder(r) => r.ld_digest() as u64,
+            Ref::Walk3(k) => k.marks_digest(),
+        }
+    }
+
+    pub fn ladder(&self) -> Option<&Referee> {
+        match self {
+            Ref::Ladder(r) => Some(r),
+            _ => None,
+        }
+    }
+
+    pub fn walk3(&self) -> Option<&Kernel3> {
+        match self {
+            Ref::Walk3(k) => Some(k),
+            _ => None,
         }
     }
 }
@@ -114,16 +221,15 @@ impl Call {
 /// Where the bytes a scene draws came from.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Source {
-    /// The kernel's own bytes: its digest is the referee's.
+    /// The kernel's own bytes: its digest and every byte are the referee's.
     Kernel,
     /// The referee's bytes: no kernel on the page.
     Referee,
-    /// The referee's bytes: the kernel's digest is not the referee's.
+    /// The referee's bytes: the kernel's digest or bytes are not the referee's.
     Differs,
 }
 
 impl Source {
-    /// What the scene's live line says about it, in plain words.
     pub fn code(self) -> u32 {
         match self {
             Source::Kernel => 1,
@@ -131,6 +237,7 @@ impl Source {
             Source::Differs => 2,
         }
     }
+    /// What the scene's live line says about it, in plain words.
     pub fn words(self) -> &'static str {
         match self {
             Source::Kernel => "drawn by the kernel, bit for bit",
@@ -138,32 +245,64 @@ impl Source {
             Source::Differs => "drawn by the referee, the kernel differs",
         }
     }
+    /// Of several runs drawn together: the kernel's only if every one is.
+    pub fn all(s: &[Source]) -> Source {
+        if s.iter().any(|x| *x == Source::Differs) {
+            Source::Differs
+        } else if s.iter().all(|x| *x == Source::Kernel) {
+            Source::Kernel
+        } else {
+            Source::Referee
+        }
+    }
+}
+
+/// What the page handed back for one slot: whose calls they were, the bytes, the digest, and for
+/// a base kernel its cells digest (`w3_cells_digest`).
+#[derive(Clone)]
+struct Attached {
+    owner: u32,
+    bytes: Vec<u8>,
+    digest: u64,
+    cells: u64,
 }
 
 struct Bus {
-    /// The calls of this tick, nine words each.
+    /// The calls of this tick, [`WORDS`] words each.
     words: Vec<f64>,
-    /// The scene that made them.
-    owner: u32,
-    /// What the page copied back after making them on the kernel: the owner, the bytes and the digest.
-    attached: Option<(u32, Vec<u8>, u64)>,
-    /// Where the page writes the kernel's bytes before `hl_tier_attach`.
+    /// The run that owns each slot.
+    owner: [u32; SLOTS],
+    /// What the page copied back for each slot after making the calls on its kernel.
+    attached: [Option<Attached>; SLOTS],
+    /// Where the page writes a slot's bytes before `hl_tier_attach`.
     buf: Vec<u8>,
     /// Bumped by `hl_tier_reset`: every run starts afresh.
     generation: u64,
+    /// The slots claimed this tick.
+    claimed: u32,
 }
 
 thread_local! {
-    static BUS: RefCell<Bus> = const { RefCell::new(Bus { words: Vec::new(), owner: 0, attached: None, buf: Vec::new(), generation: 0 }) };
+    static BUS: RefCell<Bus> = const { RefCell::new(Bus { words: Vec::new(), owner: [0; SLOTS], attached: [None, None, None, None], buf: Vec::new(), generation: 0, claimed: 0 }) };
 }
 
-/// A new tick: the last tick's calls are dropped (`Ladder::advance` calls this first). The owner
-/// stays until another scene claims the bus.
+/// A new tick: the last tick's calls are dropped (`Ladder::advance` calls this first). The owners
+/// stay until another run claims a slot.
 pub fn tick() {
-    BUS.with(|b| b.borrow_mut().words.clear())
+    BUS.with(|b| {
+        let mut b = b.borrow_mut();
+        b.words.clear();
+        b.claimed = 0;
+    })
 }
 
-/// The calls of this tick, nine words each.
+/// The slots claimed in the last tick, one bit each (bit `s` for slot `s`): the page keeps a
+/// kernel instantiated in a slot only while it is owned.
+pub fn slots_owned() -> u32 {
+    BUS.with(|b| b.borrow().claimed)
+}
+
+/// The calls of this tick, [`WORDS`] words each.
 pub fn bus_words() -> Vec<f64> {
     BUS.with(|b| b.borrow().words.clone())
 }
@@ -176,7 +315,7 @@ pub fn bus_ptr() -> (*const f64, usize) {
     })
 }
 
-/// Room for `len` bytes of the kernel's marks, for the page to write into.
+/// Room for `len` bytes of a kernel's marks, for the page to write into.
 pub fn marks_buf(len: usize) -> *mut u8 {
     BUS.with(|b| {
         let mut b = b.borrow_mut();
@@ -186,33 +325,38 @@ pub fn marks_buf(len: usize) -> *mut u8 {
     })
 }
 
-/// The page made this tick's calls on the kernel and wrote its first `len` bytes of marks to
-/// [`marks_buf`]; `digest` is the kernel's `ld_digest` after them.
-pub fn attach(len: usize, digest: u64) {
+/// The page made this tick's calls on the kernel in `slot` and wrote its first `len` bytes of
+/// marks to [`marks_buf`]; `digest` is its digest after them, `cells` its cells digest (0 for the
+/// tier LADDER).
+pub fn attach(slot: usize, len: usize, digest: u64, cells: u64) {
     BUS.with(|b| {
         let mut b = b.borrow_mut();
+        if slot >= SLOTS {
+            return;
+        }
         let mut bytes = std::mem::take(&mut b.buf);
         bytes.truncate(len);
-        let owner = b.owner;
-        b.attached = Some((owner, bytes, digest));
+        let owner = b.owner[slot];
+        b.attached[slot] = Some(Attached { owner, bytes, digest, cells });
     })
 }
 
-/// The same as the page does, in Rust: attach what a second run of the calls wrote (a test's stand-in for the kernel).
-pub fn attach_bytes(bytes: &[u8], digest: u64) {
+/// The same as the page does, in Rust: attach what a second run of the calls wrote (a test's
+/// stand-in for the kernel).
+pub fn attach_bytes(slot: usize, bytes: &[u8], digest: u64, cells: u64) {
     BUS.with(|b| {
         let mut b = b.borrow_mut();
-        let owner = b.owner;
-        b.attached = Some((owner, bytes.to_vec(), digest));
+        let owner = b.owner[slot];
+        b.attached[slot] = Some(Attached { owner, bytes: bytes.to_vec(), digest, cells });
     })
 }
 
-/// The page's kernel was (re)loaded: every run starts afresh at its next tick.
+/// The page's kernels were (re)loaded: every run starts afresh at its next tick.
 pub fn reset() {
     BUS.with(|b| {
         let mut b = b.borrow_mut();
         b.generation += 1;
-        b.attached = None;
+        b.attached = [None, None, None, None];
     })
 }
 
@@ -220,32 +364,52 @@ fn generation() -> u64 {
     BUS.with(|b| b.borrow().generation)
 }
 
-/// One scene's run of the tier.
+/// One run of a kernel in one slot.
 pub struct Run {
-    /// Which scene this is (its story number), so attached bytes reach the scene that asked.
+    /// Which run this is, so attached bytes reach the run that made the calls.
     id: u32,
-    referee: Referee,
+    slot: u32,
+    /// The referee: made when the run starts, let go when the scene leaves the view (a base
+    /// kernel's walk holds 8 MB).
+    referee: Option<Ref>,
     /// The bus generation this run started in.
     generation: u64,
-    /// The run issues its calls to the bus (it is the scene in view).
+    /// The run puts its calls on the bus (its scene is in view).
     pub live: bool,
     /// Calls made since the run started (for its tests: a second referee given these is this run).
     pub log: Vec<Call>,
+    /// The referee's cells digest, kept with the frame it was taken at (it reads 8 MB).
+    cells: RefCell<Option<(u64, u64)>>,
 }
 
 impl Run {
-    pub fn new(id: u32) -> Run {
-        Run { id, referee: Referee::new(), generation: generation(), live: false, log: Vec::new() }
+    pub fn new(id: u32, slot: u32) -> Run {
+        // the tier LADDER's referee is 256 KB and is made at once; a base kernel's (8 MB) when it starts
+        let referee = if slot == 0 { Some(Ref::for_slot(0)) } else { None };
+        Run { id, slot, referee, generation: generation(), live: false, log: Vec::new(), cells: RefCell::new(None) }
+    }
+
+    pub fn slot(&self) -> u32 {
+        self.slot
     }
 
     /// Start afresh: a new referee, and the run's opening calls on it (and on the bus).
     pub fn restart(&mut self, opening: &[Call]) {
-        self.referee = Referee::new();
+        self.referee = Some(Ref::for_slot(self.slot));
         self.generation = generation();
         self.log.clear();
+        *self.cells.borrow_mut() = None;
         for c in opening {
             self.call(*c);
         }
+    }
+
+    /// Let the referee go (its scene left the view); the next start makes a new one.
+    pub fn release(&mut self) {
+        if self.slot > 0 {
+            self.referee = None;
+        }
+        *self.cells.borrow_mut() = None;
     }
 
     /// The bus was reset since this run started: the run must start afresh.
@@ -253,63 +417,93 @@ impl Run {
         self.generation != generation()
     }
 
-    /// This run is the scene in view: the bus is its own this tick, calls or none.
+    /// This run's scene is in view: its slot is its own this tick, calls or none.
     pub fn claim(&mut self) {
         self.live = true;
-        let id = self.id;
+        let (id, s) = (self.id, self.slot as usize);
         BUS.with(|b| {
             let mut b = b.borrow_mut();
-            if b.owner != id {
-                b.words.clear();
-                b.owner = id;
-                b.attached = None;
+            b.claimed |= 1 << s;
+            if b.owner[s] != id {
+                // a slot has one owner: drop the calls another run left in it this tick
+                let words = std::mem::take(&mut b.words);
+                b.words = words.chunks_exact(WORDS).filter(|w| w[0] as usize != s).flatten().copied().collect();
+                b.owner[s] = id;
+                b.attached[s] = None;
             }
         });
     }
 
     /// Make a call on the referee, and put it on the bus if this run is live.
     pub fn call(&mut self, c: Call) {
-        c.apply(&mut self.referee);
+        if self.referee.is_none() {
+            self.referee = Some(Ref::for_slot(self.slot));
+        }
+        if let Some(r) = self.referee.as_mut() {
+            r.apply(&c);
+        }
         self.log.push(c);
         if self.live {
-            let id = self.id;
-            BUS.with(|b| {
-                let mut b = b.borrow_mut();
-                if b.owner != id {
-                    // a tick has one owner: the scene in view
-                    b.words.clear();
-                    b.owner = id;
-                    b.attached = None;
-                }
-                b.words.extend_from_slice(&c.words());
-            });
+            self.claim();
+            let slot = self.slot;
+            BUS.with(|b| b.borrow_mut().words.extend_from_slice(&c.words(slot)));
         }
     }
 
-    /// The referee, for the reads that change nothing (`ld_out`, the totals, `ld_share`).
+    /// The referee (made fresh if the run has none).
+    pub fn referee(&self) -> Option<&Ref> {
+        self.referee.as_ref()
+    }
+
+    /// The tier LADDER's referee, for the reads that change nothing (`ld_out`, the totals,
+    /// `ld_share`). A run of a base kernel has none: it panics, a fault of the scene.
     pub fn tier(&self) -> &Referee {
-        &self.referee
+        self.referee.as_ref().and_then(|r| r.ladder()).expect("a run of the tier LADDER, started")
+    }
+
+    /// The base kernel's referee, for its reads (`t`, `norm`, `m2`, the cells digest).
+    pub fn walk3(&self) -> Option<&Kernel3> {
+        self.referee.as_ref().and_then(|r| r.walk3())
+    }
+
+    fn attached(&self) -> Option<Attached> {
+        BUS.with(|b| b.borrow().attached[self.slot as usize].clone()).filter(|a| a.owner == self.id && self.live)
     }
 
     /// The bytes to draw, and where they came from.
     pub fn marks(&self) -> (Vec<u8>, Source) {
-        let own = self.referee.marks_bytes().to_vec();
-        let digest = self.referee.ld_digest() as u64;
-        BUS.with(|b| match &b.borrow().attached {
-            Some((owner, bytes, d)) if *owner == self.id && self.live => {
-                // the digest the kernel gave is the referee's, and so is every byte it sent
-                if *d == digest && *bytes == own {
-                    (bytes.clone(), Source::Kernel)
-                } else {
-                    (own, Source::Differs)
-                }
-            }
-            _ => (own, Source::Referee),
-        })
+        let Some(r) = self.referee.as_ref() else { return (Vec::new(), Source::Referee) };
+        let own = r.marks_bytes().to_vec();
+        match self.attached() {
+            // the digest the kernel gave is the referee's, and so is every byte it sent
+            Some(a) if a.digest == r.digest() && a.bytes == own => (a.bytes, Source::Kernel),
+            Some(_) => (own, Source::Differs),
+            None => (own, Source::Referee),
+        }
     }
 
     /// Where the bytes drawn now come from.
     pub fn source(&self) -> Source {
         self.marks().1
+    }
+
+    /// A base kernel's cells digest: the kernel's when its bytes are drawn (it gave it), else the
+    /// referee's (kept per frame: it reads 8 MB).
+    pub fn cells_digest(&self) -> Option<u64> {
+        let k = self.walk3()?;
+        if self.source() == Source::Kernel {
+            if let Some(a) = self.attached() {
+                return Some(a.cells);
+            }
+        }
+        let t = k.t();
+        if let Some((tt, d)) = *self.cells.borrow() {
+            if tt == t {
+                return Some(d);
+            }
+        }
+        let d = k.cells_digest();
+        *self.cells.borrow_mut() = Some((t, d));
+        Some(d)
     }
 }

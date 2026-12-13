@@ -21,6 +21,12 @@ pub mod tier;
 #[path = "../../holon-kernel-ref/src/ladder.rs"]
 #[allow(clippy::all, dead_code)]
 pub mod ladder;
+/// The referee of the base kernel's 3D walk (tier S1 and S1P), compiled here from its one source
+/// for scene 14's three copies (`tier`, slots 1 to 3). It needs only `std`, `holon_closure` and
+/// `holon_draw`.
+#[path = "../../holon-kernel-ref/src/kernel3.rs"]
+#[allow(clippy::all, dead_code)]
+pub mod kernel3;
 pub mod view;
 
 pub use story::{Chip, Control, Readout};
@@ -148,6 +154,13 @@ pub trait Scene {
     /// The zoom on rails `t` seconds into a journey whose path is not a straight run from
     /// [`Scene::travel`]'s start to its end (it holds, then moves). `None`: the straight run.
     fn zoom_at(&self, _t: f64) -> Option<f64> {
+        None
+    }
+    /// The yaw and pitch the story on rails shows this scene at `t` seconds into its hold, for a
+    /// scene whose view turns while it is held (the three copies: from the 3D walk to a look
+    /// along the line). `None`: the scene's home pose. Like [`Scene::zoom_at`], it is where the
+    /// camera sits, not a picture.
+    fn pose_at(&self, _t: f64) -> Option<(f64, f64)> {
         None
     }
     /// The story on rails begins (or begins again) story scene `n` on this rung: a scene whose
@@ -598,6 +611,13 @@ impl Ladder {
             Some((z0, z1, secs)) if secs > 0.0 => z0 + (z1 - z0) * (t / secs).clamp(0.0, 1.0),
             _ => self.story_home(i).1,
         }
+    }
+
+    /// The yaw and pitch the story on rails shows the `i`th scene told at, `t` seconds into its
+    /// hold ([`Scene::pose_at`]), or `None` for its home pose.
+    pub fn story_pose(&self, i: usize, t: f64) -> Option<(f64, f64)> {
+        let (n, _) = self.story_home(i);
+        self.scenes.iter().filter(|s| s.story().contains(&n)).find_map(|s| s.pose_at(t))
     }
 
     /// Which sentence of the `i`th scene told is on the card `t` seconds into its hold. The

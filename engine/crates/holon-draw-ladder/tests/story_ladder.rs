@@ -331,6 +331,8 @@ fn the_counted_gap_is_a_zoom_whose_count_of_cells_climbs() {
     assert_eq!(hold, GAP_RUN_S, "the gap is held for as long as its journey takes");
     let (z0, z1, _) = l.story_travel(i).expect("scene 2 is a journey");
     assert_eq!(z0, holon_draw_ladder::scenes::frame::FIRST_TOP, "it starts where the first frame's rung hands over");
+    // 11.5 decades since the told order put scenes 3, 4, 14 and 15 below the gap's top (-22.3):
+    // the new spans force it, so the bar is 11 (ruled 2026-12-13)
     assert!(z1 - z0 > 11.0 && z1 < holon_draw_ladder::scenes::frame::GAP_TOP, "and ends short of the first computed rung: {z0} to {z1}");
     assert_eq!((l.story_zoom(i, 0.0), l.story_zoom(i, hold), l.story_zoom(i, 2.0 * hold)), (z0, z1, z1));
     let home = story::scene(2).home;

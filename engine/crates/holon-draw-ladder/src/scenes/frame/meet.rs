@@ -46,7 +46,8 @@ fn set(pump: f64) -> Call {
 /// The script: each sentence of the card has its own beat (`story::beat_and_part`). Beat 0 the two
 /// travel; 1 to 4 they meet, and a fresh partner comes now and then, the pump off: the part across
 /// fades a little at each meeting; 5 the pump on, fresh partners faster: what fades is paid back;
-/// 6 and 7 the pump off and partners faster still: the part across fades to the line.
+/// 6 the pump off and partners faster still: the part across fades until the arrow lies on the
+/// line, and further meetings leave it whole.
 pub fn script() -> Script {
     let hold = story::reading_hold(SCENE);
     let at = |k: usize| beat_start(k, hold);
@@ -56,7 +57,7 @@ pub fn script() -> Script {
             Seg::new(0.0, 3.0001 / at(1).max(1e-9), vec![Call::MeetInit { t: THING, p: PARTNER }, set(0.0)]),
             Seg::new(at(1), 1.15, vec![]),
             Seg::new(at(5), 4.0, vec![set(1.0)]),
-            Seg::new(at(6), 12.0, vec![set(0.0)]),
+            Seg::new(at(6), 24.0, vec![set(0.0)]),
         ],
         cycle: hold,
     }
@@ -77,7 +78,7 @@ pub struct Meet {
 
 impl Meet {
     pub fn new() -> Meet {
-        Meet { player: Player::new(SCENE as u32, script()) }
+        Meet { player: Player::new(SCENE as u32, 0, script()) }
     }
 
     /// The kernel's readouts (`ld_out`, section 5): what the thing holds across and along the line,
@@ -212,13 +213,13 @@ impl Scene for Meet {
         if b >= 3 {
             put([foot, 0.0, 1.0], "kept whole", -30.0, 6.0, AMBER);
         }
-        if (4..7).contains(&b) && self.across() > 0.05 {
+        if (4..7).contains(&b) && self.across() > 0.2 {
             put([foot, 0.0, 1.0 + arrow * self.across()], "fades", -40.0, -24.0, AMBER);
         }
         if b == 5 {
             put([xt, 0.0, 1.0 + arrow], "paid back", 0.0, -60.0, AMBER);
         }
-        if b >= 7 {
+        if b == 6 && self.across() <= 0.2 {
             put([foot, 0.0, 1.0], "on the line, it lasts", -20.0, -40.0, AMBER);
         }
         Overlay { marks: Vec::new(), labels }

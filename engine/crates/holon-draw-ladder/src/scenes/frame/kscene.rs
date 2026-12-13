@@ -86,8 +86,9 @@ pub struct Player {
 }
 
 impl Player {
-    pub fn new(id: u32, script: Script) -> Player {
-        Player { run: Run::new(id), script, seg: 0, frames: 0, lanes: None, t: 0.0, started: false, rail: Cell::new(None), drawn: Cell::new(false), away: 1e9 }
+    /// A player of `script` on a run of the kernel in `slot` (0 the tier LADDER, 1 to 3 a base kernel).
+    pub fn new(id: u32, slot: u32, script: Script) -> Player {
+        Player { run: Run::new(id, slot), script, seg: 0, frames: 0, lanes: None, t: 0.0, started: false, rail: Cell::new(None), drawn: Cell::new(false), away: 1e9 }
     }
 
     /// Start the run afresh at the clock's zero.
@@ -116,6 +117,15 @@ impl Player {
         }
     }
 
+    /// `k` frames on this run's kernel: `ld_frame` on the tier LADDER, `w3_frame` on a base kernel.
+    fn frame_call(&self, k: i32) -> Call {
+        if self.run.slot() == 0 {
+            Call::Frame(k)
+        } else {
+            Call::W3Frame(k)
+        }
+    }
+
     /// Run the script forward to `t` (afresh if `t` is behind where it is).
     pub fn sync(&mut self, t: f64) {
         if !self.started || t < self.t || self.run.stale() {
@@ -127,7 +137,7 @@ impl Player {
         while self.seg < target {
             let want = self.script.frames_by(self.seg, t);
             if want > self.frames {
-                self.run.call(Call::Frame((want - self.frames) as i32));
+                self.run.call(self.frame_call((want - self.frames) as i32));
             }
             self.seg += 1;
             self.frames = 0;
@@ -139,11 +149,11 @@ impl Player {
         self.send_lanes(t);
         let want = self.script.frames_by(self.seg, t);
         if want > self.frames {
-            self.run.call(Call::Frame((want - self.frames) as i32));
+            self.run.call(self.frame_call((want - self.frames) as i32));
             self.frames = want;
         }
         // a setting made after the last frame: the marks are written again
-        if self.run.log.len() > made && !matches!(self.run.log.last(), Some(Call::Frame(_))) {
+        if self.run.log.len() > made && !matches!(self.run.log.last(), Some(Call::Frame(_)) | Some(Call::W3Frame(_))) {
             self.run.call(Call::Marks);
         }
         self.t = t;
@@ -163,6 +173,11 @@ impl Player {
         if !in_view {
             self.run.live = false;
             self.rail.set(None);
+            // a base kernel's referee holds 8 MB: let it go a second after the scene left the view
+            if self.run.slot() > 0 && self.away > 1.0 && self.started {
+                self.run.release();
+                self.started = false;
+            }
             return;
         }
         if !self.run.live {

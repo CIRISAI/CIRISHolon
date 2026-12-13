@@ -4,6 +4,7 @@
 //! and scene 13 (the first frame: the object's ladder of blocks, run live), told between scenes 1 and 2.
 mod baryo;
 mod beat;
+pub mod copies3;
 pub mod first;
 mod grid;
 pub mod kscene;
@@ -12,6 +13,7 @@ pub mod meet;
 
 pub use baryo::{Baryo, BARYO_HI, BARYO_LO, BARYO_UNIT};
 pub use beat::{Beat, BEAT_HI, BEAT_LO, BEAT_UNIT};
+pub use copies3::Copies3;
 pub use first::{First, FIRST_HI, FIRST_LO, FIRST_UNIT};
 pub use grid::{
     braid_place, braid_substeps, cell_units, decade_levels, ring_levels, scene1_marks, scene2_from, scene2_marks, Densities, Gap, Grid, Place, Scene1Params, Scene2Params, Sections, CELL_TAG, GAP_RUN_S, GAP_UNIT, GRID_UNIT, RATE_HI, RUN_FRAMES, WALL_TAG, WORLD_LINE_TAG,
@@ -32,7 +34,7 @@ pub const GAP_TOP: f64 = -22.3;
 /// The zoom each of the four kernel scenes is held at: its picture's cells at a size a phone shows.
 pub const MEET_HOME: f64 = -21.9;
 pub const MASS_HOME: f64 = -21.45;
-pub const COPIES_HOME: f64 = -20.4;
+pub const COPIES_HOME: f64 = copies3::Z_3D;
 pub const SHARED_HOME: f64 = -20.15;
 
 /// Scenes 1, 13 (the first frame), 2, 3 (what a read does), 4 (what mass is), 14 (three copies), 15 (one read, shared), 5 (something not nothing), and 6 (36-well beat).
@@ -42,7 +44,7 @@ pub fn story() -> Vec<Box<dyn Scene>> {
     let gap = Gap::above(&grid);
     let read = Meet::new();
     let mass = Walk::mass();
-    let copies = Walk::copies();
+    let copies = Copies3::new();
     let shared = Walk::shared();
     let baryo = Baryo::new();
     let beat = Beat::new();

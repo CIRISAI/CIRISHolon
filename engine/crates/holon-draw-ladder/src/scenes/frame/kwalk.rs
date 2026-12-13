@@ -105,28 +105,27 @@ impl Kindof {
         let at = |k: usize| beat_start(n, k);
         let hold = story::reading_hold(n);
         match self {
-            // 0 and 1: light, a = 1, one cell a frame, never turning. 2 and 3: matter, a = 0.8,
-            // turning at every cell it meets, spreading and slower. 4 and 5: heavier, a = 0.5.
+            // 0 and 1: light, a = 1, one cell a frame, never turning. 2: matter, a = 0.8, turning at
+            // every cell it meets, spreading and slower. 3 and 4: heavier, a = 0.5.
             Kindof::Mass => Script {
                 preamble: preamble(7.0, 3.0, 9.5, 1.4),
                 segs: vec![
                     Seg::new(0.0, 4.0, vec![init(1, 1, 0, 0, 1, 1.0)]),
                     Seg::new(at(2), 4.0, vec![init(1, 1, 0, 0, 1, 0.8)]),
-                    Seg::new(at(4), 4.0, vec![init(1, 1, 0, 0, 1, 0.5)]),
+                    Seg::new(at(3), 4.0, vec![init(1, 1, 0, 0, 1, 0.5)]),
                 ],
                 cycle: hold,
             },
-            // 0 and 1: one pulse on class 0, a = 1: it lands on every third cell, the read's comb.
-            // 2: three pulses, one on each class, the lanes drawn apart. 3 and 4: three pulses
-            // again, the read on class 0 turns that copy alone. 5: three pulses again, the read
-            // on class 1: the heavy copy is another.
+            // The LADDER half of scene 14 (`copies3`): beats 0 to 2 are the three base kernels in
+            // 3D, and this run stands at its start, three pulses one on each class, the lanes
+            // apart. 3 and 4: the read on class 0 turns that copy alone, the other two run on. 5:
+            // `ld_set_cls` moves the read to class 1.
             Kindof::Copies => Script {
                 preamble: preamble(6.0, 7.0, 8.5, 1.0),
                 segs: vec![
-                    Seg::new(0.0, 1.5, vec![init(3, 3, 0, 1, 1, 1.0)]),
-                    Seg::new(at(2), 1.5, vec![init(3, 3, 0, 1, 2, 1.0)]).lanes(1.6, 0.0, 1.0),
-                    Seg::new(at(3), 1.5, vec![init(3, 3, 0, 1, 2, 0.8)]).lanes(0.01, 1.0, 1.0),
-                    Seg::new(at(5), 1.5, vec![init(3, 3, 1, 1, 2, 0.8)]).lanes(0.01, 1.0, 1.0),
+                    Seg::new(0.0, 0.0, vec![init(3, 3, 0, 1, 2, 1.0)]).lanes(0.01, 1.0, 1.0),
+                    Seg::new(at(3), 1.0, vec![Call::SetA(0.8)]).lanes(0.01, 1.0, 1.0),
+                    Seg::new(at(5), 1.0, vec![Call::SetCls(1)]).lanes(0.01, 1.0, 1.0),
                 ],
                 cycle: hold,
             },
@@ -151,7 +150,7 @@ impl Kindof {
     fn origin(self, seg: usize) -> [f64; 3] {
         match self {
             Kindof::Mass => [if seg == 0 { 141.5 } else { 149.5 }, 0.0, -4.0],
-            Kindof::Copies => [136.5, 0.0, -3.0],
+            Kindof::Copies => [137.5, 0.0, -3.0],
             Kindof::Shared => [125.5, 0.0, -3.0],
         }
     }
@@ -168,7 +167,7 @@ pub struct Walk {
 
 impl Walk {
     pub fn new(kind: Kindof) -> Walk {
-        Walk { kind, player: Player::new(kind.scene() as u32, kind.script()), history: Vec::new() }
+        Walk { kind, player: Player::new(kind.scene() as u32, 0, kind.script()), history: Vec::new() }
     }
     pub fn mass() -> Walk {
         Walk::new(Kindof::Mass)
@@ -390,7 +389,7 @@ impl Scene for Walk {
                     _ => "heavier matter",
                 };
                 put([m, 0.0, hz], what, -18.0, AMBER);
-                if self.player.seg() >= 1 && b >= 3 {
+                if self.player.seg() >= 1 {
                     put([m, 0.0, -1.0], "it turns where it meets the read", 22.0, BONE);
                 }
                 if self.player.seg() == 0 && b >= 1 {
@@ -398,17 +397,14 @@ impl Scene for Walk {
                 }
             }
             Kindof::Copies => {
-                if self.player.seg() == 0 && b >= 1 {
-                    put([x_of(I0 as f64 + 3.0), 0.0, -0.5], "every third cell", 14.0, BONE);
-                }
                 if self.player.seg() >= 1 {
-                    let heavy = if self.player.seg() >= 3 { 1 } else { 0 };
+                    let heavy = if self.player.seg() >= 2 { 1 } else { 0 };
                     for k in 0..3usize {
                         let m = x_of(tier.ld_mean_class(k as i32));
                         let y = self.lanes_y(k);
-                        let text = if self.player.seg() >= 2 && k == heavy {
+                        let text = if k == heavy {
                             "the read sits here: heavy"
-                        } else if self.player.seg() >= 2 && b >= 4 {
+                        } else if b >= 4 {
                             "no mass"
                         } else {
                             ["copy one", "copy two", "copy three"][k]

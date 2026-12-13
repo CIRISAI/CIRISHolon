@@ -14,7 +14,7 @@
 //!   sit on never turn and go three cells a frame; a spread thing is read by a third, a thing on
 //!   the read's copy whole, and the three thirds make the whole.
 use holon_draw::ladder::Band;
-use holon_draw_ladder::tier::{self, Call, Referee, Source};
+use holon_draw_ladder::tier::{self, Call, Ref, Source};
 use holon_draw_ladder::{story, Ladder};
 
 pub fn ladder() -> Ladder {
@@ -25,9 +25,10 @@ pub fn told(l: &Ladder, n: u8) -> usize {
     (0..l.story_len()).find(|&i| l.story_home(i).0 == n).unwrap_or_else(|| panic!("scene {n} is told"))
 }
 
-/// A stand-in for the page's kernel: a second run of the tier, given every call the bus carries.
+/// A stand-in for the page's kernels: a second run of each slot's kernel, given every call the
+/// bus carries for it (slot 0 the tier LADDER, slots 1 to 3 the base kernel's 3D walk).
 pub struct Page {
-    pub kernel: Referee,
+    pub kernels: Vec<Ref>,
     pub calls: usize,
     /// A fault to plant in what the page hands back: flip this bit of the digest, or this byte of the marks.
     pub flip_digest: u64,
@@ -37,22 +38,33 @@ pub struct Page {
 impl Page {
     pub fn new() -> Page {
         tier::reset();
-        Page { kernel: Referee::new(), calls: 0, flip_digest: 0, flip_byte: None }
+        Page { kernels: (0..tier::SLOTS as u32).map(Ref::for_slot).collect(), calls: 0, flip_digest: 0, flip_byte: None }
     }
-    /// What the page does between `hl_advance` and `hl_view`.
+    /// What the page does between `hl_advance` and `hl_view`: each slot's calls on its kernel,
+    /// and its bytes and digests handed back, for every slot that had calls.
     pub fn relay(&mut self) {
         let w = tier::bus_words();
+        let mut touched = [false; tier::SLOTS];
         for c in w.chunks_exact(tier::WORDS) {
-            Call::from_words(c).expect("a call").apply(&mut self.kernel);
+            let (slot, call) = Call::from_words(c).expect("a call");
+            self.kernels[slot as usize].apply(&call);
+            touched[slot as usize] = true;
             self.calls += 1;
         }
-        let mut bytes = self.kernel.marks_bytes().to_vec();
-        if let Some(k) = self.flip_byte {
-            if k < bytes.len() {
-                bytes[k] ^= 1;
+        for slot in 0..tier::SLOTS {
+            if !touched[slot] {
+                continue;
             }
+            let k = &self.kernels[slot];
+            let mut bytes = k.marks_bytes().to_vec();
+            if let Some(i) = self.flip_byte {
+                if i < bytes.len() {
+                    bytes[i] ^= 1;
+                }
+            }
+            let cells = k.walk3().map_or(0, |x| x.cells_digest());
+            tier::attach_bytes(slot, &bytes, k.digest() ^ self.flip_digest, cells);
         }
-        tier::attach_bytes(&bytes, (self.kernel.ld_digest() as u64) ^ self.flip_digest);
     }
 }
 
@@ -74,7 +86,8 @@ pub fn play(l: &mut Ladder, n: u8, page: Option<&mut Page>, dt: f64, mut each: i
     let mut t = 0.0;
     while t <= hold {
         let zt = l.story_zoom(i, t);
-        assert!((zt - z).abs() < 1e-12, "scene {n} is held at its home");
+        // every scene but the three copies is held at its home; that one's zoom stays in its span
+        assert!((zt - z).abs() < 1e-12 || (n == 14 && l.scenes[l.dominant(zt).unwrap()].story() == [14]), "scene {n} is held at its home");
         l.passes(zt, h.1, h.2, 780.0, 1688.0, 2.0, t);
         each(l, t);
         l.advance(dt);
@@ -161,9 +174,10 @@ fn the_picture_is_the_tiers_bytes_and_on_the_page_the_kernels() {
         assert!(page.calls > 3, "scene {n}: {} calls relayed", page.calls);
         assert!(l.story_status(z, 780.0).ends_with("drawn by the kernel, bit for bit"), "{}", l.story_status(z, 780.0));
         let marks = drawn(&mut l, n);
-        let want = holon_draw::kernel::decode(page.kernel.marks_bytes()).unwrap();
-        assert_eq!(marks.len(), want.len());
-        assert!(marks.iter().zip(&want).all(|(a, b)| *a == b.0), "scene {n}: the marks drawn are the kernel's records");
+        // the marks drawn are the kernel's records (the line's half of scene 14 is the tier LADDER's too)
+        let want = holon_draw::kernel::decode(page.kernels[0].marks_bytes()).unwrap();
+        let drawn_set: Vec<&holon_draw::Instance> = marks.iter().collect();
+        assert!(want.iter().all(|w| drawn_set.iter().any(|m| **m == w.0)), "scene {n}: the marks drawn are the kernel's records");
 
         // plants: one bit of the digest, one byte of the marks
         for (fd, fb) in [(1u64 << 17, None), (0, Some(41))] {
@@ -199,10 +213,12 @@ fn the_calls_on_the_bus_round_trip_through_their_words() {
         Call::StyleReset,
         Call::SetBudget(16),
     ];
-    for c in calls {
-        assert_eq!(Call::from_words(&c.words()), Some(c));
+    for (k, c) in calls.into_iter().chain([Call::W3Init, Call::W3Cycle(1), Call::W3Frame(3), Call::W3SetBudget(4915, 262144)]).enumerate() {
+        let slot = (k % tier::SLOTS) as u32;
+        assert_eq!(Call::from_words(&c.words(slot)), Some((slot, c)));
     }
-    assert_eq!(Call::from_words(&[13.0; 9]), None);
+    assert_eq!(Call::from_words(&[0.0, 17.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), None);
+    assert_eq!(Call::from_words(&[4.0, 7.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), None, "no slot 4");
 }
 
 /// Drives a scene by itself on rails to rail time `until` (a view, the rail's time, an advance).
@@ -237,11 +253,11 @@ fn what_mass_is_light_never_turns_matter_turns_and_is_slower() {
     eprintln!("light: turned {}, speed {light}", w.turned());
     assert_eq!(w.turned(), 0.0, "light turns nothing");
     assert!((light - 1.0).abs() < 1e-12, "light goes one cell a frame: {light}");
-    drive(&mut w, mid(4, 3));
+    drive(&mut w, mid(4, 2));
     let matter = w.speed(3).unwrap();
     eprintln!("matter: turned {}, speed {matter}", w.turned());
     assert!(w.turned() > 1e-3 && matter < 0.95 && matter > 0.0, "matter turns and is slower: {matter}");
-    drive(&mut w, mid(4, 5));
+    drive(&mut w, mid(4, 4));
     let heavier = w.speed(3).unwrap();
     eprintln!("heavier: turned {}, speed {heavier}", w.turned());
     assert!(heavier < matter, "heavier is slower: {heavier} against {matter}");
@@ -286,4 +302,30 @@ fn one_read_shared_a_third_the_whole_and_three_thirds() {
     drive(&mut w, mid(15, 5));
     let line = w.line_text();
     assert!(line.contains("top quark: engine 173.27 GeV, measured 172.57"), "{line}");
+}
+
+#[test]
+fn three_copies_in_3d_are_three_kernels_with_one_digest_and_no_mark_cut() {
+    use holon_draw_ladder::scenes::frame::copies3::{Copies3, BUDGET_3D, FRAMES_3D};
+    use holon_draw_ladder::Scene;
+    let mut c = Copies3::new();
+    drive(&mut c, mid(14, 2));
+    let k = c.copies();
+    eprintln!("{k:?} {}", c.line_text());
+    assert!(k.iter().all(|x| x.0 == FRAMES_3D as u64 && x.1 == k[0].1 && x.1.is_some()), "three copies at frame 8, one cells digest: {k:?}");
+    let counts: Vec<u32> = c.three.iter().map(|p| p.run.walk3().unwrap().mark_count()).collect();
+    assert!(counts.iter().all(|&n| n == 4914 && (n as i32) < BUDGET_3D), "{counts:?}: the budget never cuts a mark");
+    // each copy's marks and cells digests are the kernel's pins for frame 8 (engine/kernel/pins3p.json,
+    // straight3p[7]: taken at the default budget, which at frame 8 cuts nothing either)
+    for p in &c.three {
+        let w = p.run.walk3().unwrap();
+        assert_eq!((w.marks_digest(), w.cells_digest()), (0xa0848499ab46169e, 0x07e2e56a4b24e0f2));
+    }
+    assert!(c.line_text().contains("three copies, one digest"), "{}", c.line_text());
+    // the view turns and the line's half takes over from beat 3
+    assert_eq!(c.pose_at(0.0), Some((0.72, 0.5)));
+    let late = c.pose_at(mid(14, 4)).unwrap();
+    assert!((late.0 + std::f64::consts::FRAC_PI_2).abs() < 1e-12 && (late.1 - 1.05).abs() < 1e-12);
+    drive(&mut c, mid(14, 4));
+    assert!(c.handover() > 0.99 && c.line_text().starts_with("frame "), "{}", c.line_text());
 }
